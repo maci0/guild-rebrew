@@ -78,13 +78,13 @@ stateDiagram-v2
 | Inline picture or button ($i) |  | normal | A picture or button is placed in the text flow. The second letter picks the variant (ia, in, ic, ii, ib, it). What each variant looks like was not decoded. |  |
 | Clear and restart ($C) |  | normal | The text collected so far in the window is thrown away and layout starts again at the top. |  |
 | Edit control ($m, $l, $t) |  | normal | An edit control is placed in the text from the window's control slot table: $m an input field (variant $mt), $l an edit line (0x0046cf4c), $t a text input field (0x0046d066). $t is placed only when introduced by % (with or without digit); after $ its slot is skipped. |  |
-| $M command |  | normal | Handler at 0x0046cff3: the $M is cut out of the window's source text and a zero width $M word is added to the line, which d2_RenderMarkupLine skips. What the marker is used for was not decoded. |  |
+| $M command |  | normal | Handler at 0x0046cff3: cuts the $M out of the window's source text and adds a zero width $M word to the line, which d2_RenderMarkupLine skips. The marker's use was not decoded. |  |
 | Tab stop ($T) |  | normal | The pen jumps to a column position, so values line up in tables. |  |
 | Indent ($> and $<) |  | normal | The left margin ($>) or the right margin ($<, 0x0046d2a2) of the following lines is set. |  |
 | Bracket glyph ($[ and $]) |  | normal | A special bracket symbol is inserted: the opening one for $[ and the closing one for $] (0x0046d379). |  |
 | Alignment ($L, $R, $Z, $B) |  | normal | The alignment of the following text changes: left, right, centered or justified. | [Text markup alignment mode](ui-d2-markup-align-mode.md) |
 | Font or color ($F) |  | normal | $nF selects the font default font + n (the digit stands between $ and F). $nFF selects text color n from a nine entry palette, and color 9 switches coloring off again. |  |
-| Percent ($%) |  | normal | Normally a % inside a word that is not doubled ends the word there; $% sets skip_percent_delimiter, which turns that off for the next word. The handler does not consume the %, so that % then starts another command with the character after it (0x0046d50a jumps back to the command test). |  |
+| Percent ($%) |  | normal | Normally a single % inside a word ends the word there; $% sets skip_percent_delimiter, which turns that off for the next word. The handler does not consume the %, so it then starts another command with the character after it (0x0046d50a jumps back to the command test). |  |
 | Unknown command |  | normal | The letter is not a known command. "Unknown textparameter: %%%c" is formatted into a local buffer that is never shown or reported, and the letter is not consumed, so it is laid out as plain text. |  |
 | Text laid out |  | final | The whole string was processed. The window holds the resulting lines and controls. |  |
 
@@ -145,10 +145,10 @@ stateDiagram-v2
 ## Sub-machines
 
 - [Text line drawing tokens](ui-d2-markup-line-tokens.md): Draws one already laid out text line, stored by the layout pass as a list of word records (0x10119e0, 0x10c bytes each, count at 0x772530). Most markup commands were consumed by the layout pass. A few remain as words starting with $ and are handled while drawing: tab positions, highlight, a hidden marker and the two bracket symbols. Any other word, including other $ words, is drawn as text.
-- [Text markup alignment mode](ui-d2-markup-align-mode.md): The alignment that the markup renderer applies to the following text. It starts left aligned and is switched by the commands $L, $R, $B and $Z. The value is kept as flag bits 0, 0x40, 0x80 and 0x100.
+- [Text markup alignment mode](ui-d2-markup-align-mode.md): The alignment the markup renderer applies to the following text. It starts left aligned; the commands $L, $R, $B and $Z switch it. The value is kept as flag bits 0, 0x40, 0x80 and 0x100.
 
 ## Notes
 
-- Read from GOLDTL native code. The command switch uses the byte table at 0x0046dd04 and the jump table at 0x0046dcb0 with base character 0x25. All case targets were decoded from the tables. The handlers of A, N, Y, M, %, the default and the command test were read and agree with the C body; the $i variants are described only as far as marked.
+- Read from GOLDTL native code. The command switch uses the byte table at 0x0046dd04 and the jump table at 0x0046dcb0 with base character 0x25; all case targets were decoded from them. The handlers of A, N, Y, M, %, the default and the command test agree with the C body; the $i variants are described only as far as marked.
 - Handler addresses: A 0x0046c785, N 0x0046c80f, Y 0x0046c88d, i 0x0046c8e5, C 0x0046cd56, m 0x0046cd99, l 0x0046cf4c, M 0x0046cff3, t 0x0046d066, T 0x0046d17b, > 0x0046d240, < 0x0046d2a2, [ 0x0046d308, ] 0x0046d379, Z 0x0046d3a8, R 0x0046d3bb, B 0x0046d3fa, L 0x0046d40d, F 0x0046d429, % 0x0046d50a, default 0x0046d516.
 - The plain text path was read natively and matches d2_RenderMarkupText:549-642: command test at 0x0046c700 ('%' or '$' starts a command; an optional digit after it becomes the numeric argument, 0x0046c736..0x0046c760), end of string at 0x0046c6d8 and 0x0046d546, plain text from 0x0046d53e: runs of spaces are skipped (0x0046d54c..0x0046d55c), the word ends at the next space, at a single '%' unless the $% flag [ebp-0x60] is set (0x0046d587..0x0046d5a0), or at the next '$' (0x0046d5a2..0x0046d5bc); it is measured with d2_MeasureTextWidth (0x0046d613). When it overflows the line, a window with flag 0x2000 is resized with d2_ResizeWindow (0x0046d632..0x0046d676), otherwise the word is split after a '~' or '-' and the line is drawn and advanced (from 0x0046d6de).

@@ -53,7 +53,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | execute | `o1_kind != 0x10` | Refused | The character has not planned to use an office power: the first order is not of kind 0x10. Nothing happens and the routine returns 0. | `ret = 0`<br>`shape = 0`<br>returns `0` |  | `ai_ExecuteAmtAction:7` |
+| 0 | any state | execute | `o1_kind != 0x10` | Refused | The character has not planned to use an office power: the first order is not of kind 0x10, so the routine returns 0. | `ret = 0`<br>`shape = 0`<br>returns `0` |  | `ai_ExecuteAmtAction:7` |
 | 1 | any state | execute | `challenger && variant == 4 && !challenge_found` | Refused | A blackmailer (f_1c8 bit 0x100) wants to use the office of its victim (variant 4), but the blackmail action (0x45, HE_ERPRESSUNG) that names the victim was not found. | `ret = 0`<br>`shape = 0`<br>returns `0` | `he_StartHandlungSearch` `he_fn_Handlung` | `ai_ExecuteAmtAction:18` |
 | 2 | any state | execute | `(k == 0x13 \|\| k == 0x14) && !blocked` | Office action carried out | Office actions 0x13 and 0x14 take two values from the second order. The game accepts the action. | `ret = 1`<br>`shape = 1`<br>returns `1` | `gm_CheckPrivilege` | `ai_ExecuteAmtAction:28` |
 | 3 | any state | execute | `k == 0x13 \|\| k == 0x14` | Refused | Office actions 0x13 and 0x14 take two values from the second order. The game blocks it (result bits 0x60). | `ret = 0`<br>`shape = 1`<br>returns `0` | `gm_CheckPrivilege` | `ai_ExecuteAmtAction:64` |

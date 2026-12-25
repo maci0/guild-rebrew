@@ -48,7 +48,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "Return value of the effect handler. 0 means the use did not happen, for example the player closed the target picker."
+      "doc": "Return value of the effect handler. 0 means no use happened, for example the player closed the target picker."
     },
     {
       "name": "reuse_delay",
@@ -222,7 +222,7 @@
         "d2_ShowUseObjDialog"
       ],
       "src": "gm_UseSpecialObject:64",
-      "doc": "A single-use object is used up: one unit leaves the user's inventory, the entry's flags go onto the user, a crime is recorded if the entry has one, and the player sees the result text."
+      "doc": "A single-use object is consumed: one unit leaves the user's inventory, the user gets the entry's flags, a crime is recorded if the entry has one, and the player sees the result text."
     }
   ],
   "notes": [

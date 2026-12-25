@@ -165,7 +165,7 @@
   {
     "functions": ["he_DispatchEntityInteractReturn"],
     "verdict": "stateless",
-    "reason": "One-shot click handler: if the hovered character has bit 0 (value 1) of +0x1b4 set and the left button was clicked, it clears that bit through he_SetEntityScriptFlag (which also exits the entity's script), sends copy command -5 and attaches the friedhof schlag script with +0xc8c = 1. The bit itself is written by he_RunAction0x93 and gm_UpdateWorkerArrival and read by many action handlers; no machine models it yet."
+    "reason": "One-shot click handler: if the hovered character has bit 0 (value 1) of +0x1b4 set and the left button was clicked, clears that bit through he_SetEntityScriptFlag (which also exits the entity's script), sends copy command -5 and attaches the friedhof schlag script with +0xc8c = 1. he_RunAction0x93 and gm_UpdateWorkerArrival write the bit and many action handlers read it; no machine models it yet."
   },
   {
     "functions": ["he_DispatchFlaggedEvents"],
@@ -183,7 +183,7 @@
     "functions": ["he_FinishCourtAction"],
     "verdict": "part-of",
     "machine": "action-record-lifecycle",
-    "reason": "Run handler of kind 45; it only calls he_FreeAction, which is the handler-frees step of the lifecycle."
+    "reason": "Run handler of kind 45; only calls he_FreeAction, the handler-frees step of the lifecycle."
   },
   {
     "functions": ["he_FreeAction"],
@@ -205,7 +205,7 @@
   {
     "functions": ["he_HandleAccidentOutcome"],
     "verdict": "stateless",
-    "reason": "Called once per accident with the victim's health as argument. Branches on that argument (dead, below half health, lighter), sends the matching commands and messages, and keeps nothing between calls. It reads only the house field of the passed action record."
+    "reason": "Called once per accident with the victim's health. Branches on it (dead, below half health, lighter), sends the matching commands and messages, and keeps nothing between calls. Reads only the house field of the passed action record."
   },
   {
     "functions": ["he_HandleAction0x2e"],

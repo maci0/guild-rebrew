@@ -103,13 +103,13 @@ stateDiagram-v2
 | `wheelFree` | input | bool | 1 |  | d2_HoverWheelWindow (0x67d38c) equals -1: no scrollable window under the cursor claims the wheel. |
 | `isTextButton` | input | bool | 1 |  | The selected control has kind 9 (d2_CONTROL_TEXT_BUTTON, control +0x20). |
 | `buttonFlag10` | input | bool | 0 |  | Bit 0x10 of the selected control's byte +0x1d0. |
-| `controlValue` | input | int | 2 |  | Field +0x08 of the selected control. Used as the dialog action for controls that are not text buttons. |
+| `controlValue` | input | int | 2 |  | Field +0x08 of the selected control: the dialog action for controls that are not text buttons. |
 | `mouseFlag` | internal | bool | 1 |  | d2_RadioGroupCursorInit (0x67d3d0). 1 while the mouse is steering the selection. |
 | `cur` | internal | int | 0 |  | Working copy of the selected index during one call. |
 | `sel` | output | int | 0 | -1..31 | g_102cbc4[group].sel (group +0x08). -1 means nothing is selected. |
 | `selectCalls` | output | int | 0 |  | Number of d2_SelectRadioGroup calls. Each call sets value 1 on the selected control and 0 on all others. |
 | `dialogAction` | output | int | 0 |  | d2_DialogButtonAction (0x100f1dc) written by Enter. |
-| `pressed` | output | bool | 0 |  | io_LeftButtonPressed (0x14ce8d8) set to 1 by Enter, so the frame loop treats Enter as a click on the selected control. |
+| `pressed` | output | bool | 0 |  | io_LeftButtonPressed (0x14ce8d8) set to 1 by Enter, so the frame loop sees a click on the selected control. |
 
 ## Sources
 

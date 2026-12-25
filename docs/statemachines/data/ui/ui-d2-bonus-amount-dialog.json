@@ -5,7 +5,7 @@
   "parent": "ui-dialog-loop",
   "subsystem": "ui",
   "kind": "sequence",
-  "summary": "Modal message box with a slider that asks the local player for a bonus amount. Opens only when the player can pay 0x140, and returns the chosen slider value or 0.",
+  "summary": "Modal message box with a slider asking the local player for a bonus amount. Opens only when the player can pay 0x140, and returns the slider value or 0.",
   "sources": [
     {
       "function": "d2_RunBonusAmountDialog",
@@ -30,7 +30,7 @@
       "init": 10,
       "min": 10,
       "max": 150,
-      "doc": "Value of the slider control. It starts at 10, its lowest value is 10 and its range ends at min(gm_AccumulateTyped2, 0x12c0) / 32."
+      "doc": "Value of the slider control. It starts at its lowest value, 10, and its range ends at min(gm_AccumulateTyped2, 0x12c0) / 32."
     },
     {
       "name": "ret",

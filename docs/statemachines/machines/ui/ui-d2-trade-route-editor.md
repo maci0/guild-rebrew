@@ -69,7 +69,7 @@ stateDiagram-v2
 | 0 | Entry | call | `!haveObj` | Returned: no cart | There is no cart to plan a route for. |  |  | `0x004bfe05` |
 | 1 | Entry | call | `hadRoute` | Map open: no free town selected | One marker per existing route point. |  | `rt_CloneRoutePoints` `d2_InitLandkarteDialog` `d2_BuildCityScrollMap` `d2_AddRoutePointMarker` `d2_LayoutCenteredButtonRow` | `0x004bff51` |
 | 2 | Entry | call |  | Map open: no free town selected | No route yet: field +0x33 is set and a first point is created with target cart field +0x1c and the cart id (+2) in its first field. | `points = 1`<br>`routeFlag = 1` | `cm_BeginPacketFieldDelta` `cm_AppendCommandSyncField` `cm_SendSetAttribute` `rt_AllocRoutePoint` `d2_AddRoutePointMarker` `d2_SelectRadioGroup` | `0x004bfed2` |
-| 3 | Map open: no free town selected | map-click | `!townOnRoute` | Map open: free town selected | The player clicks a town that is not yet a stop; it becomes the candidate for a new stop. | `townPicked = 1` | `d2_UpdateCityScrollMap` | `0x004c00b3` |
+| 3 | Map open: no free town selected | map-click | `!townOnRoute` | Map open: free town selected | The player clicks a town that is not yet a stop; it becomes the candidate for one. | `townPicked = 1` | `d2_UpdateCityScrollMap` | `0x004c00b3` |
 | 4 | Map open: free town selected | map-click | `!townOnRoute` | Map open: free town selected | The player clicks a different town that is not yet a stop. |  | `d2_UpdateCityScrollMap` | `0x004c00b3` |
 | 5 | Map open: no free town selected | map-click | `townOnRoute` | Map open: no free town selected | The radio slot of that route point is selected instead. |  | `gm_SearchTable67` `d2_SelectRadioGroup` | `0x004c0134` |
 | 6 | Map open: free town selected | map-click | `townOnRoute` | Map open: no free town selected | The player clicks a town that is already a stop, so that stop is selected instead. | `townPicked = 0` | `gm_SearchTable67` `d2_SelectRadioGroup` | `0x004c0134` |
@@ -124,7 +124,7 @@ stateDiagram-v2
 
 ## Notes
 
-- Transitions were read from the GOLDTL native code; the C body in the repository agrees with the native control flow where it was compared.
+- Transitions were read from the GOLDTL native code; where compared, the repository's C body agrees with its control flow.
 - Route points can be removed inside d2_EditRoutePointDialog; the points counter here does not model that.
 - d2_UpdateRouteMapControlStates, d2_UpdateAllRoutePointImages and d2_PollRadioSlots run every frame.
 - Addresses: GOLD 0x004bf5b0, GOLDDE 0x004bf5b0, GOLDTL 0x004bfe00 and GOLDDETL 0x004ad980.

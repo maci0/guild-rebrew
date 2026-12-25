@@ -58,7 +58,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Table cleared |  | initial | The table and the count are zeroed (0x180 bytes). |  |
-| No office: low officials |  | normal | A character without office collects the holders of office groups 1, 2 and 3 whose role level is below 3. These are the officials an ordinary citizen can influence. Flag 0x40. |  |
+| No office: low officials |  | normal | A character without office collects the holders of office groups 1, 2 and 3 whose role level is below 3, the officials an ordinary citizen can influence. Flag 0x40. |  |
 | Office holder: own group |  | normal | Colleagues in the character's own office group. Flag 0x10. |  |
 | Office holder: partner groups |  | normal | Holders in the related groups derived from the own group: for groups 1..3 the other two of groups 1..3, for group 4 group 5 and for group 5 group 4, otherwise group 0. Flag 1. |  |
 | Level 3 or 6: adjacent offices |  | normal | For role level 3 or 6 the holders of the next office level up: groups 4 and 5 for a level 3 office of groups 1..3, group 6 for a level 6 office of groups 4..5. Flag 0x40. |  |

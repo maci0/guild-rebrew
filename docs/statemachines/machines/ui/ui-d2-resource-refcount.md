@@ -70,5 +70,5 @@ stateDiagram-v2
 
 ## Notes
 
-- vfs_EvictOldestCacheEntry (GOLDTL 0x00465850) reads both fields: when the cache needs room it frees the loaded, unpinned entry with a count of 0 or less and the oldest stamp below gm_GameTicks (see ui-d2-resource-cache). Count and stamp are the same fields as there (+0x40 and +0x48 of the 0x54 byte VfsEntry).
+- When the cache needs room, vfs_EvictOldestCacheEntry (GOLDTL 0x00465850) reads both fields and frees the loaded, unpinned entry with a count of 0 or less and the oldest stamp below gm_GameTicks. ui-d2-resource-cache uses the same count and stamp (+0x40 and +0x48 of the 0x54 byte VfsEntry).
 - d2_SubRefcount does the decrement (GOLD 0x0046cab0, GOLDTL 0x00469960). Its GOLDTL body is the only code that references the text d2_SubRefcount: invalid refcount! (0x0067d4e0).

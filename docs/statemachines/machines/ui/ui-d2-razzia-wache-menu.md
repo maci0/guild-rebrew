@@ -39,7 +39,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The screen is not on display. Nothing runs until the game calls the function. |  |
-| Menu loop |  | normal | The room is on screen. The player can click its objects and contact points, each of which opens its own dialog. Frame mask 0x67fff. |  |
+| Menu loop |  | normal | The player can click the room's objects and contact points, each of which opens its own dialog. Frame mask 0x67fff. |  |
 | Closed |  | final | The screen is gone and control returns to the caller. |  |
 
 ## Transitions

@@ -4,7 +4,7 @@ Generated from [`data/app/app-winmain-program-flow.json`](../../data/app/app-win
 
 [Atlas](../../README.md) / [app](README.md) / [All systems of the game](game-systems.md) / [Client program overview](app-overview.md)
 
-Top-level flow of the game client from process start to exit: read game.INI and the command line, create the window, start the runtime, play the intro, create the 3D device, open the engine, then alternate between the main menu and a game session until quit is requested. Each call that returns advances the flow.
+Top-level flow of the game client from start to exit: read game.INI and the command line, create the window, start the runtime, play the intro, create the 3D device, open the engine, then alternate between main menu and game session until quit is requested. Each call that returns advances the flow.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/app-winmain-program-flow)
 
@@ -77,12 +77,12 @@ stateDiagram-v2
 | Single instance check |  | choice | The game refuses to run twice. A named mutex tells whether another copy is already running. |  |
 | main_CreateWindow |  | normal | Creates the main window, windowed or fullscreen as chosen by Bildmodus or the command line. Nothing is drawn yet. |  |
 | main_InitRuntime |  | normal | Starts the low-level runtime the rest of the client needs before any graphics exist. |  |
-| Intro movies |  | normal | The intro movies play before the menu. main_PlayIntroMovies runs only when show_intro is set. It calls main_InitComMovieState, which runs CoInitialize and resets the movie state word to 0x29a. |  |
+| Intro movies |  | normal | The intro movies play before the menu, only when show_intro is set. main_PlayIntroMovies calls main_InitComMovieState, which runs CoInitialize and resets the movie state word to 0x29a. |  |
 | main_CreateGameWindowAndDevice |  | normal | Creates the Direct3D device in the configured resolution. From here on the game can draw. |  |
 | main_OpenEngine |  | normal | Loads texts, game tables, sound and scripts behind the first loading picture. | [Engine open sequence (main_OpenEngine)](app-engine-open.md) |
 | Session loop top |  | choice | Start of one menu and game cycle. Decides whether the player sees the main menu or a session starts directly. |  |
 | Main menu (main_Menue) |  | normal | The menu sets gm_ClientModeFlags for the chosen game or sets main_QuitRequested. |  |
-| Recreate device after graphics change |  | normal | The player changed the graphics settings, so the window and the 3D device are built anew. Calls main_ShutdownSubsystems, main_PumpWindowMessages and main_CreateGameWindowAndDevice, then clears main_PendingGfxApply. |  |
+| Recreate device after graphics change |  | normal | The player changed the graphics settings, so the window and 3D device are rebuilt. Calls main_ShutdownSubsystems, main_PumpWindowMessages and main_CreateGameWindowAndDevice, then clears main_PendingGfxApply. |  |
 | Start session? |  | choice | The menu is done. A game starts only if a mode was chosen and quitting was not requested. Entry: `quit_app = 1`. |  |
 | Game session (main_RunGameLoop) |  | normal | The player is in a game. The state lasts until main_RunGameLoop returns to WinMain. | [Game session lifecycle (main_RunGameLoop)](app-game-session.md) |
 | After session |  | choice | A session ended or none was started. Decides between going back to the menu and leaving the program. |  |
@@ -117,7 +117,7 @@ stateDiagram-v2
 | 19 | Recreate device after graphics change | next |  | Start session? | The device was recreated with the new settings and the pending flag is cleared. |  | `main_PumpWindowMessages` | `0x005451c7` |
 | 20 | Start session? | automatic | `mode != 0 && !quit_requested` | Game session (main_RunGameLoop) | A game mode was chosen, so the session starts. |  | `main_RunGameLoop` | `0x00545316` |
 | 21 | Start session? | automatic |  | After session | No game was chosen or quit was requested; the session is skipped. |  |  | `0x0054530b` |
-| 22 | Game session (main_RunGameLoop) | next | `quit_app` | Game session (main_RunGameLoop) | The player loaded another game from the pause menu, so the next session starts without a stop in the main menu. main_RunGameLoop(0) is called again while main_QuitAppFlag is nonzero. |  | `main_RunGameLoop` | `0x00545327` |
+| 22 | Game session (main_RunGameLoop) | next | `quit_app` | Game session (main_RunGameLoop) | The player loaded another game from the pause menu, so the next session starts without the main menu. main_RunGameLoop(0) is called again while main_QuitAppFlag is nonzero. |  | `main_RunGameLoop` | `0x00545327` |
 | 23 | Game session (main_RunGameLoop) | next |  | After session | The session ended and no other game was loaded (main_QuitAppFlag is 0), so the player returns to the menu cycle. |  |  | `0x00545329` |
 | 24 | After session | automatic | `auto_start \|\| ip_arg \|\| quit_requested` | main_ShutdownEngine | Auto start and IP= sessions end the program after one session. d2_DialogCloseRequested (0x774654) and main_FrameLoopDepth (0x774650) are zeroed. | `quit_requested = 1` |  | `0x00545339` |
 | 25 | After session | automatic |  | Session loop top | d2_DialogCloseRequested and main_FrameLoopDepth are zeroed, then back to the menu. |  |  | `0x00545355` |
@@ -159,7 +159,7 @@ stateDiagram-v2
 ## Sub-machines
 
 - [Engine open sequence (main_OpenEngine)](app-engine-open.md): One pass that brings up the game subsystems behind the first loading form: text engine, static game tables, sound and music, frame timer, scene contexts, script engine. It ends with a fade to black driven by the frame loop.
-- [Game session lifecycle (main_RunGameLoop)](app-game-session.md): One game session from the mode chosen in the menu to the return to the menu: optional host DLL start and network connect, disc check, network lobby, loading screen, world setup by mode (new city, savegame, network), the round loop and the teardown. The mode bits of gm_ClientModeFlags select the path.
+- [Game session lifecycle (main_RunGameLoop)](app-game-session.md): One game session from the mode chosen in the menu to the return there: optional host DLL start and network connect, disc check, network lobby, loading screen, world setup by mode (new city, savegame, network), round loop and teardown. The mode bits of gm_ClientModeFlags select the path.
 
 ## Notes
 
@@ -167,4 +167,4 @@ stateDiagram-v2
 - The C source sets main_QuitAppFlag to 1 only inside the session condition. The native code stores 1 at 0x5452ff before testing gm_ClientModeFlags, which is what the session-gate entry models.
 - GoldDETL (0x52b320) uses different addresses for two setup record bytes (0x64e85c and 0x78a76e), as recorded in WinMain.
 - Global 0x7747ec is a quick start switch: skipping the menu with a fixed dynasty and mode 9 is verified, and a byte scan of GoldTL finds only its two reads in WinMain and no write.
-- main_InitComMovieState is reached through main_PlayIntroMovies and main_PlayOutroMovie. No reader of the 0x29a movie state word was found in the reconstructed sources.
+- main_InitComMovieState is reached through main_PlayIntroMovies and main_PlayOutroMovie. The reconstructed sources contain no reader of the 0x29a movie state word.

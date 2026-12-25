@@ -133,7 +133,7 @@
         "he_CancelInvalidBuildingAction",
         "he_EventDispatchHandlers[kind]"
       ],
-      "doc": "The action gets its step for this frame, after a check that its owner still exists. he_CancelInvalidBuildingAction may write -2 into action_state, then the kind's run handler is called with the record.",
+      "doc": "The action gets its step for this frame, after a check that its owner still exists. he_CancelInvalidBuildingAction may write -2 into action_state, then the kind's run handler is called.",
       "src": "he_RunQueuedActions:10"
     },
     {

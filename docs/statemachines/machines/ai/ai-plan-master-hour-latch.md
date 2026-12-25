@@ -4,7 +4,7 @@ Generated from [`data/ai/ai-plan-master-hour-latch.json`](../../data/ai/ai-plan-
 
 [Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md) / [Meister production planning pass](ai-master-production.md) / [Graveyard Meister production pass](ai-plan-master-production.md)
 
-Bit 0x100 of the Meister's flag word f_1b4 makes the graveyard Meister drop his remembered product (f_1bc) exactly once when the clock reaches hour 8 and once at hour 13. In all other hours the bit is cleared and the remembered product is kept as long as it can be produced.
+Bit 0x100 of the Meister's flag word f_1b4 makes the graveyard Meister drop his remembered product (f_1bc) exactly once in hour 8 and once in hour 13. In all other hours the bit is cleared and the product is kept as long as it can be produced.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-plan-master-hour-latch)
 
@@ -71,4 +71,4 @@ stateDiagram-v2
 ## Notes
 
 - ai_StartGrabpflege uses a separate latch of the same kind, bit 0x800 of f_1b4, for hours 7, 12 and 18. It is not part of this machine.
-- The effect of the latch is that a graveyard changes product at most at two fixed times a day unless the product stops being producible.
+- So a graveyard changes product at most at two fixed times a day unless the product stops being producible.

@@ -370,7 +370,7 @@
     {
       "id": "ui-d2-inventory-item-slot",
       "label": "Inventory panel item slot",
-      "doc": "One of six item buttons of the inventory panel. A slot binds to an item instance carried by the shown person, shows its count, greys out while a special item is in use, and is removed when the item is gone.",
+      "doc": "One of six item buttons of the inventory panel. A slot binds to an item instance the shown person carries, shows its count, greys out while a special item is in use, and disappears with the item.",
       "machine": "ui-d2-inventory-item-slot"
     },
     {
@@ -442,7 +442,7 @@
     {
       "id": "ui-d2-person-speech-click",
       "label": "What a clicked person says",
-      "doc": "When the player clicks a person in the street, that person says something: a hint about the job they are doing (crimes included), a comment on the state of the town, or a remark on a recent event.",
+      "doc": "A person the player clicks in the street says something: a hint about the job they are doing (crimes included), a comment on the state of the town, or a remark on a recent event.",
       "machine": "ui-d2-person-speech-click"
     },
     {
@@ -755,6 +755,6 @@
     }
   ],
   "notes": [
-    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+    "A map of the parts below, showing what activates each. Parts that run independently of each other can be active at the same time in the game; the map follows one at a time."
   ]
 }

@@ -1,9 +1,8 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-/* Second copy of the server cm_GetBuildingStatCount body (server
- * 0x100104a0); the client keeps its own cm_GetBuildingStatCount at 0x4f1320
- * with different constants. */
+/* Second copy of the server cm_GetBuildingStatCount body (server 0x100104a0); the client's own
+ * cm_GetBuildingStatCount at 0x4f1320 has different constants. */
 
 /* ADDRESS: GOLDDETL 0x004dd640 */
 /* ADDRESS: GOLDDE 0x004ef470 */

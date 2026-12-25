@@ -180,7 +180,7 @@
     {
       "id": "menu",
       "label": "Menu loop",
-      "doc": "The pause menu is on screen and waits for a button. In single player the game clock is stopped and ambient sound is muted. The form is hidden while a sub screen runs. Frame mask 0x24087."
+      "doc": "The pause menu waits for a button. In single player the game clock is stopped and ambient sound is muted. The form is hidden while a sub screen runs. Frame mask 0x24087."
     },
     {
       "id": "left-game",
@@ -248,7 +248,7 @@
         "d2_ShowLoadGameMenu",
         "main_ExitToFrameHandler"
       ],
-      "doc": "The player picked a save in the load screen. The current game is abandoned and control jumps back to the game loop entry to start the loaded game."
+      "doc": "The player picked a save in the load screen. The current game is abandoned and control returns to the game loop entry to start it."
     },
     {
       "from": "menu",
@@ -411,6 +411,6 @@
     "main_ExitToFrameHandler (GOLDTL 0x005356b0, RELOC) returns to this function: it only sets d2_DialogCloseRequested to the number of frame loops above main_RunGameLoop on the handler stack. The next main_RunFrameLoop call of this menu then returns 0, so the cleanup (d2_RunPauseOptionsMenu:125-136) always runs, here with main_ExitGameLoopFlag set; the final test then skips d2_ResumeTutorialUpdates.",
     "GOLDTL and GOLDDETL share one body. The file holds a second body for GOLD and GOLDDE with the same control flow, buttons, flag tests and exits. Addresses: GOLD 0x005d78c0, GOLDDE 0x005d7770, GOLDTL 0x005e43f0 and GOLDDETL 0x005c5800.",
     "Button index 6 is not used: the buttons are created with indexes 0 to 5 and 7.",
-    "Bit 0x10 of gm_ClientModeFlags marks the hosting side: it is set only by d2_StartLocalSessionSetup, which sets the host name to 127.0.0.1 and publishes the local session, and by ls_LoadNetworkSaveHeader (0x50) when a network save is loaded for hosting. With bit 4 (network game) set, the save button stays enabled only for the host."
+    "Bit 0x10 of gm_ClientModeFlags marks the hosting side. Only d2_StartLocalSessionSetup, which sets the host name to 127.0.0.1 and publishes the local session, and ls_LoadNetworkSaveHeader (0x50), when a network save is loaded for hosting, set it. With bit 4 (network game) set, the save button stays enabled only for the host."
   ]
 }

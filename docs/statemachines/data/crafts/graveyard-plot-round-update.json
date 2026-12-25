@@ -5,7 +5,7 @@
   "parent": "graveyard-round-update",
   "subsystem": "crafts",
   "kind": "sequence",
-  "summary": "The per plot part of gv_UpdateGraveyardPlots. A plot without a living holder is released unless bodies lie in it. A held plot decays, may cost the graveyard owner standing when it is in poor condition, and when its rent runs out today the holder renews it, is asked to renew it, or loses it.",
+  "summary": "The per plot part of gv_UpdateGraveyardPlots. A plot without a living holder is released unless bodies lie in it. A held plot decays, may cost the graveyard owner standing when in poor condition, and when its rent runs out today the holder renews it, is asked to, or loses it.",
   "sources": [
     {
       "function": "gv_UpdateGraveyardPlots",

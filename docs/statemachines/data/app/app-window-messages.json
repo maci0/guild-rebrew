@@ -5,7 +5,7 @@
   "parent": "app-overview",
   "subsystem": "app",
   "kind": "dispatcher",
-  "summary": "The window procedure of the game window. It handles close, paint, background erase, application activation, the mouse wheel message, power requests and a private audio message itself and passes everything else to DefWindowProcA. Mouse and keyboard input do not come through here; they are read from DirectInput.",
+  "summary": "The game window's procedure. It handles close, paint, background erase, application activation, the mouse wheel message, power requests and a private audio message itself and passes everything else to DefWindowProcA. Mouse and keyboard input do not come through here but are read from DirectInput.",
   "sources": [
     {
       "function": "main_WindowProc",
@@ -183,7 +183,7 @@
         "ValidateRect"
       ],
       "doc": "The wheel message is consumed so Windows does not process it.",
-      "src": "main_WindowProc:83"
+      "src": "main_WindowProc:82"
     },
     {
       "from": "idle",
@@ -194,7 +194,7 @@
         "ret = 0x424d5144"
       ],
       "doc": "A suspend query is refused. 0x424D5144 is BROADCAST_QUERY_DENY.",
-      "src": "main_WindowProc:86"
+      "src": "main_WindowProc:85"
     },
     {
       "from": "idle",
@@ -208,7 +208,7 @@
         "msx_ReacquireWaveDriver"
       ],
       "doc": "One audio driver is taken back after another program released it.",
-      "src": "main_WindowProc:92"
+      "src": "main_WindowProc:91"
     },
     {
       "from": "idle",
@@ -218,7 +218,7 @@
         "DefWindowProcA"
       ],
       "doc": "Unhandled messages, and power messages other than the suspend query, go to Windows.",
-      "src": "main_WindowProc:90"
+      "src": "main_WindowProc:89"
     },
     {
       "from": "quit",
@@ -246,35 +246,35 @@
       "to": "idle",
       "event": "handled",
       "doc": "The game has adapted to gaining or losing the focus, and Windows is told the message was handled (0).",
-      "src": "main_WindowProc:65"
+      "src": "main_WindowProc:64"
     },
     {
       "from": "wheel",
       "to": "idle",
       "event": "handled",
       "doc": "The wheel message is used up and Windows is told so (1).",
-      "src": "main_WindowProc:84"
+      "src": "main_WindowProc:83"
     },
     {
       "from": "power",
       "to": "idle",
       "event": "handled",
       "doc": "The PC is kept from suspending while the game runs: Windows gets the deny value.",
-      "src": "main_WindowProc:87"
+      "src": "main_WindowProc:86"
     },
     {
       "from": "wave",
       "to": "idle",
       "event": "handled",
       "doc": "The sound driver has been dealt with, and Windows is told the message was handled (0).",
-      "src": "main_WindowProc:93"
+      "src": "main_WindowProc:92"
     },
     {
       "from": "default",
       "to": "idle",
       "event": "handled",
       "doc": "Windows has handled the message itself; the result of DefWindowProcA is passed on.",
-      "src": "main_WindowProc:90"
+      "src": "main_WindowProc:89"
     }
   ],
   "notes": [

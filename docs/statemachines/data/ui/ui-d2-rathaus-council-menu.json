@@ -114,7 +114,7 @@
     {
       "id": "menu",
       "label": "Menu loop",
-      "doc": "The room is on screen. The player can click its objects and contact points, each of which opens its own dialog. Frame mask 0x67fff. A handle is reset to 0 in every frame in which its condition fails."
+      "doc": "The player can click the room's objects and contact points, each of which opens its own dialog. Frame mask 0x67fff. A handle is reset to 0 in every frame in which its condition fails."
     },
     {
       "id": "closed",
@@ -191,7 +191,7 @@
       "calls": [
         "d2_RunBuergerrechtDialog"
       ],
-      "doc": "Opens the dialog to buy citizenship. It is offered only to a player whose slot has flag 0x4000 and byte +0xd equal to 1. The game meaning of those two fields is not established here."
+      "doc": "Opens the dialog to buy citizenship, offered only to a player whose slot has flag 0x4000 and byte +0xd equal to 1. The game meaning of those two fields is not established here."
     },
     {
       "from": "menu",

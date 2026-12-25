@@ -4,7 +4,7 @@ Generated from [`data/actions/he-run-title-grant-event.json`](../../data/actions
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
 
-Runs action kind 105 on the client of the receiving house only. Announces a new title or citizenship of character f_b0 in a popup with speech (and a fanfare when the character is the player's own), applies the title byte once if the character is the player's own, and frees the record when the player confirms. Read from native code. Kind 0x69 is HE_TITEL_VERGABE (granting of a title) in he_ActionNames.
+Runs action kind 105 (0x69, HE_TITEL_VERGABE, granting of a title, in he_ActionNames) on the client of the receiving house only. Announces a new title or citizenship of character f_b0 in a popup with speech, frees the record when the player confirms and, when the character is the player's own, plays a fanfare and applies the title byte once. Read from native code.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/he-run-title-grant-event)
 
@@ -55,7 +55,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | cancel |  | -1/-2 Cancel requested | Someone outside the handler asks the action to stop: the game cancels it (-1) or the entity's actions are cleared (-2). |  |  | `0x00554f6b` |
+| 0 | any state | cancel |  | -1/-2 Cancel requested | Code outside the handler requests a stop: the game cancels it (-1) or the entity's actions are cleared (-2). |  |  | `0x00554f6b` |
 | 1 | 0 Show announcement | step | `!is_local \|\| !in_world \|\| !due` | 0 Show announcement | Not this client's house, not in the world view, or not due: return. |  |  | `0x00554f2a` |
 | 2 | 1 Wait for confirmation | step | `!is_local \|\| !in_world \|\| !due` | 1 Wait for confirmation | The popup stays as it is while the client is not in the world view or the due time has not come. |  |  | `0x00554f2a` |
 | 3 | -1/-2 Cancel requested | step | `!is_local \|\| !in_world \|\| !due` | -1/-2 Cancel requested | The three gates come before the cancel test. |  |  | `0x00554f2a` |
@@ -65,7 +65,7 @@ stateDiagram-v2
 | 7 | 0 Show announcement | step | `!popup_ok` | Freed | The popup could not be created; the announcement is dropped. |  | `d2_CreateActionPopupSlot` `he_FreeAction` | `0x00555046` |
 | 8 | 0 Show announcement | step | `own_character` | 1 Wait for confirmation | The player learns that his own character has a new title or citizenship, and the title takes effect. Popup SPECIAL\TITEL (0x5fd). If f_b4 is 0 the title byte f_ac is written to character field 0xd and f_b4 becomes 1. Text by title: 9 = 0x42a3, 8 = 0x42a1, 7 = 0x429f, 2 = 0x1618 (citizenship), else 0x1617. Fanfare short for titles up to 3, medium for 4 and 5, long from 6. | `applied = 1` | `d2_CreateActionPopupSlot` `d2_CenterDialogWindows` `d2_SetForm` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `io_AppendText` `d3snd_QueueSound` | `0x0055540d` |
 | 9 | 0 Show announcement | step |  | 1 Wait for confirmation | The player learns that another character has a new title or citizenship. Popup SPECIAL\TITEL_ANDERE (0x5fe). Text by title: 9 = 0x42a4, 8 = 0x42a2, 7 = 0x42a0, 2 = 0x161b, else 0x161a. |  | `d2_CreateActionPopupSlot` `d2_CenterDialogWindows` `d2_SetForm` `io_AppendText` `d3snd_QueueSound` | `0x0055540d` |
-| 10 | 1 Wait for confirmation | step | `popup_lost` | 0 Show announcement | The announcement disappeared before the player confirmed it, so it is shown again. The slot pointer is 0: action_state = 0. |  |  | `0x00554fa4` |
+| 10 | 1 Wait for confirmation | step | `popup_lost` | 0 Show announcement | The announcement disappeared before the player confirmed it (slot pointer 0), so it is shown again: action_state = 0. |  |  | `0x00554fa4` |
 | 11 | 1 Wait for confirmation | step | `!prompt_active && !modal` | 1 Wait for confirmation | The popup is not the active prompt and no modal action is running: keep waiting. |  |  | `0x00554fbf` |
 | 12 | 1 Wait for confirmation | step | `button == 2` | Freed | The player pressed the confirm button: the popup closes and the event is over. |  | `d2_CloseActionPopup` `he_FreeAction` | `0x00554fd1` |
 | 13 | 1 Wait for confirmation | step | `modal && hud_is_popup` | Freed | The player did something else in the interface, which closes the announcement. d2_UiActionModalActive is cleared first. |  | `d2_CloseActionPopup` `he_FreeAction` | `0x00554ff9` |
@@ -107,6 +107,6 @@ stateDiagram-v2
 
 ## Notes
 
-- GOLDTL 0x00554f00 and GOLDDETL 0x0053b2b0 have 1335 bytes. The control flow of the GoldTL bytes was read in full for the gates, the cancel path, state 1 and the state 0 popup and state write; it agrees with he_RunTitleGrantEvent. The sound selection inside state 0 (0x005550a6 to 0x005553f2) was compared against the C body by string references only.
+- GOLDTL 0x00554f00 and GOLDDETL 0x0053b2b0 have 1335 bytes. The GoldTL control flow was read in full for the gates, the cancel path, state 1 and the state 0 popup and state write; it agrees with he_RunTitleGrantEvent. The sound selection inside state 0 (0x005550a6 to 0x005553f2) was compared with the C body by string references only.
 - In state 0 an existing popup (slot pointer set) is reused instead of created.
 - The create handler he_InitAction0x69 is not covered by this machine.

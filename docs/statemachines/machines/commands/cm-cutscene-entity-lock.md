@@ -4,7 +4,7 @@ Generated from [`data/commands/cm-cutscene-entity-lock.json`](../../data/command
 
 [Atlas](../../README.md) / [commands](README.md) / [All systems of the game](../app/game-systems.md) / [Command system overview](commands-overview.md) / [Command id dispatch (client and server tables)](cm-command-dispatch.md)
 
-Command 0x59 reserves up to 16 characters for one cutscene by writing the cutscene id into each record's field +0x20c. A character of kind 6 or 7 that is already reserved for another cutscene makes the whole command fail.
+Command 0x59 reserves up to 16 characters for one cutscene by writing its id into each record's field +0x20c. A character of kind 6 or 7 already reserved for another cutscene makes the whole command fail.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/cm-cutscene-entity-lock)
 

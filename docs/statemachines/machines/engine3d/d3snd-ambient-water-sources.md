@@ -76,7 +76,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Ambient voice slot choice](d3snd-ambient-voice-slot.md): d3snd_AcquireAmbientVoice hands one of the two ambient voice slots (A and B) to a water sample. The caller passes a hint that says which slot was used by the previous source of the same update, so two sources never share a slot. A slot is taken when it is idle (a new voice is prepared for the sample) or when it already plays the wanted sample.
+- [Ambient voice slot choice](d3snd-ambient-voice-slot.md): d3snd_AcquireAmbientVoice hands one of the two ambient voice slots (A and B) to a water sample. The caller's hint says which slot the previous source of the same update used, so two sources never share one. A slot is taken when it is idle (a new voice is prepared for the sample) or already plays the wanted sample.
 - [Water probe direction state](d3snd-water-probe-slot.md): The water search looks in d3sndw_SlotCount directions around the camera and walks outward ring by ring. Each direction has a small state that tells whether its probe is still on the map and whether it has just crossed from land into water. Only a direction that has just reached water (state 2) can become a sound source.
 - [Water splash one-shot timer](d3snd-water-splash-timer.md): Water ids of 4 and above are not looped. When such a water is found at a shore, a single sound is played at most once per window: only if between 60 and 120 seconds (in the unit gm_GameTicks * 13) have passed since the last one. A longer gap only restarts the timer.
 

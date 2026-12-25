@@ -367,7 +367,7 @@
         "cm_RequestChangeAttribute"
       ],
       "src": "ai_RunSelectedMethod:30-58",
-      "doc": "The character carried out (or failed to carry out) a method while the feud was active. The counter rises by 1, 2 or 3 and reaches the feud length, so from the next turn the feud cools down."
+      "doc": "The character carried out a method (or failed to) while the feud was active. The counter rises by 1, 2 or 3 and reaches the feud length, so from the next turn the feud cools down."
     },
     {
       "from": "active",
@@ -382,7 +382,7 @@
         "cm_RequestChangeAttribute"
       ],
       "src": "ai_RunSelectedMethod:30-58",
-      "doc": "The character carried out (or failed to carry out) a method while the feud was active. The counter rises by 1, 2 or 3 and the feud stays active."
+      "doc": "The character carried out a method (or failed to) while the feud was active. The counter rises by 1, 2 or 3 and the feud stays active."
     },
     {
       "from": "brewing",
@@ -407,7 +407,7 @@
       "calls": [
         "he_NotifyFeudEscalated"
       ],
-      "doc": "The build-up is over. The feud escalates, the parties are notified, and the enemy is returned for the first time. Byte +0x217 is copied to +0x218 at this point.",
+      "doc": "The build-up is over. The feud escalates, the parties are notified, and the enemy is returned for the first time. Byte +0x217 is copied to +0x218.",
       "src": "0x0047d2a0"
     },
     {

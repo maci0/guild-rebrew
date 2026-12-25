@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1075 927" width="1075" height="927" role="img" aria-labelledby="t d" data-machine="ai-privilege-dispatch" data-key="a7dfa2f43d0a" data-body="0 74 1075 853">
-<title id="t">AI privilege dispatch (ai_DispatchPrivilege)</title><desc id="d">Turns a privilege order (kind 0x10) into a gm_CheckPrivilege call. The privilege number in the order selects a debug label through a jump table; only five privileges are accepted. The routine succeeds when the result has neither bit 0x20 nor bit 0x40. Used by the run routines for Beleidigen and Erpressen and by other privilege methods in part 2.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1075 927" width="1075" height="927" role="img" aria-labelledby="t d" data-machine="ai-privilege-dispatch" data-key="f4a32a0f4ea8" data-body="0 74 1075 853">
+<title id="t">AI privilege dispatch (ai_DispatchPrivilege)</title><desc id="d">Turns a privilege order (kind 0x10) into a gm_CheckPrivilege call. The privilege number selects a debug label through a jump table; only five privileges are accepted. The routine succeeds when the result has neither bit 0x20 nor bit 0x40. Used by the run routines for Beleidigen and Erpressen and by other privilege methods in part 2.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

@@ -72,7 +72,7 @@ stateDiagram-v2
 | 6 | 1 Producing | tick | `!has_workers` | 2 No workers | Both worker counts are 0 or less. |  |  | `0x005718f9` |
 | 7 | 1 Producing | tick | `has_workers && cmd_pending` | 1 Producing | A ProdObjekt or SellObjekt command is still in flight. |  | `cm_GetCommandStatus` | `0x00571922` |
 | 8 | 1 Producing | tick | `has_workers && !cmd_pending && !building_found` | -1 Abort | Building gone (also written at 0x571948 on the command result path). |  | `gm_ResolveEntityById` | `0x00571d56` |
-| 9 | 1 Producing | tick | `has_workers && !cmd_pending && building_found && !store_valid` | Freed | The workshop has no usable store for its goods, so the order ends at once. The store object is missing or of the wrong type; the record is freed directly. |  | `gm_ResolveEntityById` `he_FreeAction` | `0x0057207a` |
+| 9 | 1 Producing | tick | `has_workers && !cmd_pending && building_found && !store_valid` | Freed | The workshop has no usable store for its goods (object missing or of the wrong type), so the order ends at once and the record is freed directly. |  | `gm_ResolveEntityById` `he_FreeAction` | `0x0057207a` |
 | 10 | 1 Producing | tick | `has_workers && !cmd_pending && building_found && store_valid` | 1 Producing | One pass of the work cycle (child machine). |  | `gm_CalcElapsedWorkMinutes` `cm_SendProdObjekt` `cm_SendSellObjekt` `gm_AddTime` | `0x0057260d` |
 | 11 | 2 No workers | tick | `has_workers` | 1 Producing | Workers have returned to the order, so production continues. |  |  | `0x005726c1` |
 | 12 | 2 No workers | tick | `!has_workers && !building_found` | -1 Abort | The workshop building vanished while the order was idle, so the order is aborted. |  |  | `0x00572655` |

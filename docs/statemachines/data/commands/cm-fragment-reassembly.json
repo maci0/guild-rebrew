@@ -95,7 +95,7 @@
     {
       "id": "incomplete",
       "label": "Chain incomplete",
-      "doc": "Pieces of the attachment are still on their way. The command must wait so that it never runs with half of its data. The command stays in the queue and is tested again on the next pass."
+      "doc": "Pieces of the attachment are still on their way. The command must wait in the queue so that it never runs with half of its data, and is tested again on the next pass."
     },
     {
       "id": "complete-plain",

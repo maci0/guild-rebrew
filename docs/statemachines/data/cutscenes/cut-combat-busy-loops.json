@@ -5,7 +5,7 @@
   "parent": "cut-combat-cutscene",
   "subsystem": "cutscenes",
   "kind": "sequence",
-  "summary": "Two small waiting loops for a battle. One runs until all movements, bombs and pot grenades have finished. The other runs for a fixed time and can be ended with a right click.",
+  "summary": "Two small waiting loops for a battle. One runs until all movements, bombs and pot grenades have finished, the other for a fixed time unless ended with a right click.",
   "sources": [
     {
       "function": "cut_RunBattleFrameLoop",

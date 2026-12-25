@@ -4,7 +4,7 @@ Generated from [`data/cutscenes/cut-pending-cutscenes.json`](../../data/cutscene
 
 [Atlas](../../README.md) / [cutscenes](README.md) / [All systems of the game](../app/game-systems.md) / [Cutscenes overview](cutscenes-overview.md) / [Cutscene queue scheduler](cut-cutscene-scheduler.md)
 
-At the end of a round the game plays all cutscenes marked with flag 1 for the local player, one after another in the order in which they were created. Events the player does not take part in are dropped.
+At the end of a round the game plays all cutscenes marked with flag 1 for the local player, one after another in order of creation. Events without the player are dropped.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/cut-pending-cutscenes)
 

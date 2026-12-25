@@ -128,7 +128,7 @@
     "functions": ["he_RegisterActionMeta"],
     "verdict": "part-of",
     "machine": "action-record-lifecycle",
-    "reason": "Stores kind, job name and three parameters in the first free entry of the 48 entry he_ActionJobNames table, which he_FindActionMetaName reads later."
+    "reason": "Stores kind, job name and three parameters in the first free entry of the 48 entry he_ActionJobNames table for he_FindActionMetaName."
   },
   {
     "functions": ["he_RegisterAhmHandlers"],
@@ -342,7 +342,7 @@
     "functions": ["he_TriggerCathedralEvent"],
     "verdict": "part-of",
     "machine": "action-record-lifecycle",
-    "reason": "If the building of type 0xf has an owner and no action 0x22 exists for it yet, requests a kind 0x22 action record for that building."
+    "reason": "If the building of type 0xf has an owner and no action 0x22 yet, requests a kind 0x22 action record for it."
   },
   {
     "functions": ["he_TryDispatchNpcAction"],
@@ -788,7 +788,7 @@
     "functions": ["ob_TransportFromLager"],
     "verdict": "part-of",
     "machine": "ui-d2-trade-inventory-transfer",
-    "reason": "Moves the amounts entered in the eight cart and sixteen stock slots of the trade panel into the destination Lager or inventory with sell-objekt commands, charging season prices when requested, then waits for the command queue."
+    "reason": "Moves the amounts entered in the trade panel's eight cart and sixteen stock slots to the destination Lager or inventory with sell-objekt commands, charging season prices when requested, then waits for the command queue."
   },
   {
     "functions": ["gm_SpecialObjectOffers"],
@@ -926,7 +926,7 @@
     "functions": ["ls_AssignSavegameSlot"],
     "verdict": "part-of",
     "machine": "ui-d2-save-slot-list",
-    "reason": "Places a savegame header in the slot table: name QUICKSAVE takes slot 1, AUTOSAVE slot 0, other names keep their slot unless it is 0, 1, -1 or already used (returns -1); then copies the 0x210 byte header into the slot (native GoldTL 0x005e0090, EXACT)."
+    "reason": "Places a savegame header in the slot table: QUICKSAVE takes slot 1, AUTOSAVE slot 0, other names keep their slot unless it is 0, 1, -1 or already used (returns -1); then copies the 0x210 byte header there (native GoldTL 0x005e0090, EXACT)."
   },
   {
     "functions": ["ls_CanSaveGame"],
@@ -1421,7 +1421,7 @@
     "functions": ["sb_PrepareVoice"],
     "verdict": "part-of",
     "machine": "voice-playback",
-    "reason": "Takes a pool voice for a named sample and sets default loop count 1, centre pan and full volume on the voice and its AIL sample handle without starting it."
+    "reason": "Takes a pool voice for a named sample and sets loop count 1, centre pan and full volume on it and its AIL sample handle without starting it."
   },
   {
     "functions": ["sb_SetMasterVolume"],

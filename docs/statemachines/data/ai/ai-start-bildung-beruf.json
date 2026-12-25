@@ -182,7 +182,7 @@
     {
       "id": "c-sub",
       "label": "Delegate to sub-method",
-      "doc": "The request is offered to the method table. The answer of the method that takes it becomes the answer of this callback.",
+      "doc": "The request is offered to the method table. This callback returns the answer of the method that takes it.",
       "kind": "choice"
     },
     {
@@ -243,7 +243,7 @@
       "actions": [
         "request_code = 2"
       ],
-      "doc": "An actor without a profession sends {type 0xe} with code 0 under parent id 5. Which method answers this request was not established.",
+      "doc": "An actor without a profession sends {type 0xe} with code 0 under parent id 5. The answering method was not established.",
       "src": "0x00496081"
     },
     {
@@ -291,7 +291,7 @@
       "actions": [
         "request_code = 2"
       ],
-      "doc": "Neither key talent can be trained. The actor sends {type 0xf} with code 0 under parent id 5. Which method answers this request was not established.",
+      "doc": "Neither key talent can be trained. The actor sends {type 0xf} with code 0 under parent id 5. The answering method was not established.",
       "src": "0x00496311"
     },
     {

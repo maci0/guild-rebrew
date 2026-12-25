@@ -39,7 +39,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Action table idle |  | initial | The client walks its action table every frame. No record is being looked at. |  |
 | Action record lifecycle |  | normal | Life of one HE_ACTION record (Handlung/Ereignis: a character action or world event) in the 1024 entry table he_ActionSlots. | [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md) |
-| Action request handlers: query and |  | normal | Shared routing of the he_Handle*Request functions. Each gets an entity and a request whose first int is the mode. Mode 1 asks whether the action is offered and fills the tooltip text; mode 3 executes it by opening the action's dialog. | [Action request handlers: query and execute modes](action-request-mode-dispatch.md) |
+| Action request handlers: query and |  | normal | Shared routing of the he_Handle*Request functions. Each gets an entity and a request whose first int is the mode. Mode 1 asks whether the action is offered and fills the tooltip text; mode 3 opens the action's dialog. | [Action request handlers: query and execute modes](action-request-mode-dispatch.md) |
 | Event deal countdown |  | normal | Life of one event deal record (stride 0xa4, 256 records). Each call of he_TickEventDeals decrements the record's countdown byte and clears the dword 4 bytes before it when the countdown reaches exactly zero. | [Event deal countdown](he-tick-event-deals.md) |
 | Event slot countdown for action points |  | normal | Life of one of the 256 slots in he_ApEvents (0x50 bytes each). | [Event slot countdown for action points and money (he_ApEvents)](he-tick-ap-events.md) |
 
@@ -78,10 +78,10 @@ stateDiagram-v2
 ## Sub-machines
 
 - [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md): Life of one HE_ACTION record (Handlung/Ereignis: a character action or world event) in the 1024 entry table he_ActionSlots. A create command fills a free slot and runs the kind's create handler; three dispatch passes then call the kind's run handler (by due time, every frame, or every round); the handler moves action_state forward, usually by broadcasting cm_SendSetHE; a negative action_state means cancelled and makes the handler free the record. Each action kind has its own child machine over action_state.
-- [Action request handlers: query and execute modes](action-request-mode-dispatch.md): Shared routing of the he_Handle*Request functions. Each gets an entity and a request whose first int is the mode. Mode 1 asks whether the action is offered and fills the tooltip text; mode 3 executes it by opening the action's dialog. The handler returns 1 when the action is not available and 2 (or the dialog's result) when it is.
+- [Action request handlers: query and execute modes](action-request-mode-dispatch.md): Shared routing of the he_Handle*Request functions. Each gets an entity and a request whose first int is the mode. Mode 1 asks whether the action is offered and fills the tooltip text; mode 3 opens the action's dialog. The handler returns 1 when the action is not available and 2 (or the dialog's result) when it is.
 - [Event deal countdown](he-tick-event-deals.md): Life of one event deal record (stride 0xa4, 256 records). Each call of he_TickEventDeals decrements the record's countdown byte and clears the dword 4 bytes before it when the countdown reaches exactly zero.
 - [Event slot countdown for action points and money (he_ApEvents)](he-tick-ap-events.md): Life of one of the 256 slots in he_ApEvents (0x50 bytes each). A slot holds a change of action points (+8), a change of money (+0xc) and a text (+0x10) for one character; he_RegisterApEvent fills it with a lifetime of 2 rounds. gm_RunRoundUpdate calls he_TickApEvents once per round; each call decrements the signed byte at +0 of every slot and clears the slot payload when the byte is zero or negative.
 
 ## Notes
 
-- This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time.
+- A map of the parts below, showing what activates each. Parts that run independently of each other can be active at the same time in the game; the map follows one at a time.

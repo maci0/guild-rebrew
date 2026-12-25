@@ -4,7 +4,7 @@ Generated from [`data/ai/ai-meister-building-update-hour-latch.json`](../../data
 
 [Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md) / [Meister production planning pass](ai-master-production.md) / [Meister production pass, ordinary workshop (ai_UpdateMeisterBuilding)](ai-meister-building-update.md)
 
-Bit 0x100 of the Meister flags at +0x1b4 makes a workshop Meister drop his remembered product (+0x1bc) exactly once when the clock reaches hour 8 and once at hour 13. In all other hours the bit is cleared. ai_StartMeisterProduction and ai_RunWorkshopMaster contain the same code.
+Bit 0x100 of the Meister flags at +0x1b4 makes a workshop Meister drop his remembered product (+0x1bc) exactly once in hour 8 and once in hour 13. In all other hours the bit is cleared. ai_StartMeisterProduction and ai_RunWorkshopMaster contain the same code.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-meister-building-update-hour-latch)
 

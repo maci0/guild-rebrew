@@ -251,21 +251,21 @@
       "label": "0x32 Imperial patrol confiscates goods",
       "value": "0x32",
       "kind": "choice",
-      "doc": "Random event that needs: the entity owns a workshop or raw material site (category 1 or 2) whose object of kind 0x2a holds at least one ware. Effect: from the chosen category 1 or 2 building's object of kind 0x2a every ware stack (up to 12) with more than 1 unit loses (rand(13) + 13) percent of its units, at least 1 (cm_SendSellObjekt with buyer -1). Posts message 0x603 naming the building and the percentage. If the building search after the deduction fails, the goods are already gone and 0x400 is still returned."
+      "doc": "Random event that needs: the entity owns a workshop or raw material site (category 1 or 2) whose object of kind 0x2a holds at least one ware. Effect: every ware stack (up to 12) with more than 1 unit in that object of the chosen building loses (rand(13) + 13) percent of its units, at least 1 (cm_SendSellObjekt with buyer -1). Posts message 0x603 naming the building and the percentage. If the building search after the deduction fails, the goods are already gone and 0x400 is still returned."
     },
     {
       "id": "op-33",
       "label": "0x33 Goods spoiled",
       "value": "0x33",
       "kind": "choice",
-      "doc": "Random event that needs: the entity owns a workshop or raw material site (category 1 or 2) whose object of kind 0x2a holds at least one ware. Effect: from the chosen category 1 or 2 building's object of kind 0x2a every ware stack (up to 12) with more than 1 unit loses (rand(15) + 5) percent of its units, at least 1 (cm_SendSellObjekt with buyer -1). Shows a quick jump message box (0x603) that points at the building. If the building search after the deduction fails, the goods are already gone and 0x400 is still returned."
+      "doc": "Random event that needs: the entity owns a workshop or raw material site (category 1 or 2) whose object of kind 0x2a holds at least one ware. Effect: every ware stack (up to 12) with more than 1 unit in that object of the chosen building loses (rand(15) + 5) percent of its units, at least 1 (cm_SendSellObjekt with buyer -1). Shows a quick jump message box (0x603) that points at the building. If the building search after the deduction fails, the goods are already gone and 0x400 is still returned."
     },
     {
       "id": "op-34",
       "label": "0x34 Goods stolen",
       "value": "0x34",
       "kind": "choice",
-      "doc": "Random event that needs: the entity owns a workshop or raw material site (category 1 or 2) whose object of kind 0x2a holds at least one ware. Effect: from the chosen category 1 or 2 building's object of kind 0x2a every ware stack (up to 12) with more than 1 unit loses (rand(0x14) + dbl_5_0) percent of its units, at least 1 (cm_SendSellObjekt with buyer -1). Shows a quick jump message box (0x603) that points at the building. If the building search after the deduction fails, the goods are already gone and 0x400 is still returned."
+      "doc": "Random event that needs: the entity owns a workshop or raw material site (category 1 or 2) whose object of kind 0x2a holds at least one ware. Effect: every ware stack (up to 12) with more than 1 unit in that object of the chosen building loses (rand(0x14) + dbl_5_0) percent of its units, at least 1 (cm_SendSellObjekt with buyer -1). Shows a quick jump message box (0x603) that points at the building. If the building search after the deduction fails, the goods are already gone and 0x400 is still returned."
     },
     {
       "id": "op-39",
@@ -418,7 +418,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The person holds an active special object 0x290, an item that protects against this misfortune, so the event is declined.",
+      "doc": "The person holds an active special object 0x290, which protects against this misfortune, so the event is declined.",
       "src": "gm_HandleStenchFavorLoss:14"
     },
     {
@@ -562,7 +562,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The person holds an active special object 0x290, an item that protects against this misfortune, so the event is declined.",
+      "doc": "The person holds an active special object 0x290, which protects against this misfortune, so the event is declined.",
       "src": "gm_HandleMsg30DamageWorker:22"
     },
     {
@@ -617,7 +617,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The person holds an active special object 0x290, an item that protects against this misfortune, so the event is declined.",
+      "doc": "The person holds an active special object 0x290, which protects against this misfortune, so the event is declined.",
       "src": "gm_HandleMsg32DeductGood:14"
     },
     {
@@ -673,7 +673,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The person holds an active special object 0x290, an item that protects against this misfortune, so the event is declined.",
+      "doc": "The person holds an active special object 0x290, which protects against this misfortune, so the event is declined.",
       "src": "gm_HandleMsg33DeductBuildingGood:19"
     },
     {
@@ -729,7 +729,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The person holds an active special object 0x290, an item that protects against this misfortune, so the event is declined.",
+      "doc": "The person holds an active special object 0x290, which protects against this misfortune, so the event is declined.",
       "src": "gm_NotifyEntityEventTarget:18"
     },
     {
@@ -872,7 +872,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The person holds an active special object 0x290, an item that protects against this misfortune, so the event is declined.",
+      "doc": "The person holds an active special object 0x290, which protects against this misfortune, so the event is declined.",
       "src": "gm_HandleMsg3bReduceSkill:15"
     },
     {
@@ -1014,7 +1014,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The person holds an active special object 0x290, an item that protects against this misfortune, so the event is declined.",
+      "doc": "The person holds an active special object 0x290, which protects against this misfortune, so the event is declined.",
       "src": "gm_HandleMsg3eGrantBonus:13"
     },
     {
@@ -1069,7 +1069,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The person holds an active special object 0x290, an item that protects against this misfortune, so the event is declined.",
+      "doc": "The person holds an active special object 0x290, which protects against this misfortune, so the event is declined.",
       "src": "gm_HandleMsg3fCheckState:10"
     },
     {

@@ -5,7 +5,7 @@
   "parent": "ui-d2-kerker-zelle-menu",
   "subsystem": "ui",
   "kind": "sequence",
-  "summary": "Modal ransom dialog for a kidnapped prisoner held in the building. Prechecks need an unblocked owner, a prisoner record, no pending ransom action (type 0x3e) and an existing kidnap action (type 0x3d). Three buttons demand ransom, release the prisoner or leave things as they are. Each shows a message box and closes.",
+  "summary": "Modal ransom dialog for a kidnapped prisoner held in the building. Prechecks need an unblocked owner, a prisoner record, no pending ransom action (type 0x3e) and an existing kidnap action (type 0x3d). Three buttons demand ransom, release the prisoner or change nothing. Each shows a message box and closes.",
   "sources": [
     {
       "function": "d2_RunLoesegeldDialog",

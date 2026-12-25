@@ -41,7 +41,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Queues not set up |  | initial | Before a game or lobby session starts. No command can be issued yet. | [Command queue setup and handshake](cm-command-queue-lifecycle.md) |
 | Idle between steps |  | normal | The game is running between two network steps. Game code may queue new requests at any time. |  |
-| Queue outgoing packet |  | normal | Some game code wants a change to the world (buy, build, hire) and hands it in as a command instead of changing the world itself. Returns the status slot index used later with cm_GetCommandStatus and cm_GetCommandResult. | [Queue an outgoing command packet](cm-enqueue-client-packet.md) |
+| Queue outgoing packet |  | normal | Game code wants a change to the world (buy, build, hire) and hands it in as a command instead of making it itself. Returns the status slot index used later with cm_GetCommandStatus and cm_GetCommandResult. | [Queue an outgoing command packet](cm-enqueue-client-packet.md) |
 | 1 Flush outgoing |  | normal | First part of a network step: the player's waiting requests leave for the server, or loop back locally in a single player game. | [Flush outgoing packets](cm-flush-command-queue.md) |
 | 2 Poll incoming |  | normal | Second part: commands the server has approved and relayed are collected from the socket. | [Poll incoming packets](cm-poll-command-queue.md) |
 | 3 Execute ready commands |  | normal | Third part: approved commands are applied to the local world, the same ones in the same order on every machine. | [Execute ready commands (client)](cm-exec-command.md) |
@@ -79,7 +79,7 @@ stateDiagram-v2
 ## Sub-machines
 
 - [Attribute packet builder](cm-attribute-delta-packet.md): Builds the payload of a CHANGE_ATTRIBUTE (0x16) or SET_ATTRIBUTE (0x17) command in a global buffer. Begin clears it, each append adds one field descriptor while the payload stays under 0x77 bytes, and a send call copies it into a packet.
-- [Batch completion window](cm-command-sync-window.md): Lets a caller queue several commands and wait for all of them. cm_BeginCommandSync and cm_EndCommandSync record the tick range, cm_AreQueuedCommandsDone scans the status slots of that range.
+- [Batch completion window](cm-command-sync-window.md): Lets a caller queue several commands and wait for all of them. cm_BeginCommandSync and cm_EndCommandSync record the tick range whose status slots cm_AreQueuedCommandsDone scans.
 - [Cart dispatch](cm-cart-transfer.md): Sends a loaded cart from one building to another. Running actions for the cart are ended, a tutorial hook may veto the dispatch, then a transport action is requested and the escort fee is charged.
 - [Command group hold and all-or-nothing check](cm-command-group-check.md): Commands between a type 5 packet and a type 6 packet form a group. The queue walker holds the group until the type 6 packet is present, then runs every member's check handler. The result is written into the type bytes: 1 for accepted, 2 for rejected.
 - [Command queue setup and handshake](cm-command-queue-lifecycle.md): Builds the command node pool, clears the status slots, sends the type 3 init packet and waits for the server's type 3 reply before commands flow. A missing or wrong reply closes the connection.

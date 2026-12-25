@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-bonus-amount-dialog.json`](../../data/ui/ui-d2-bo
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md)
 
-Modal message box with a slider that asks the local player for a bonus amount. Opens only when the player can pay 0x140, and returns the chosen slider value or 0.
+Modal message box with a slider asking the local player for a bonus amount. Opens only when the player can pay 0x140, and returns the slider value or 0.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-bonus-amount-dialog)
 
@@ -72,7 +72,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `can_pay` | input | bool | 1 |  | gm_CheckEntityStock(local player, 0x140, town) result. |
-| `slider` | input | int | 10 | 10..150 | Value of the slider control. It starts at 10, its lowest value is 10 and its range ends at min(gm_AccumulateTyped2, 0x12c0) / 32. |
+| `slider` | input | int | 10 | 10..150 | Value of the slider control. It starts at its lowest value, 10, and its range ends at min(gm_AccumulateTyped2, 0x12c0) / 32. |
 | `ret` | output | int | 0 |  | Return value: the bonus amount. |
 
 ## Sources

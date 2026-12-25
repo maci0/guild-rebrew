@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-straftat-accuse-dialog.json`](../../data/ui/ui-d2
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md)
 
-Lets the local player accuse another person of a known crime. Five entry checks can reject the call. In the open form the first list entry spends 2 action points and rolls a skill duel; the second entry cancels.
+Lets the local player accuse another person of a known crime. Five entry checks can reject the call. In the form the first list entry spends 2 action points and rolls a skill duel; the second cancels.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-straftat-accuse-dialog)
 

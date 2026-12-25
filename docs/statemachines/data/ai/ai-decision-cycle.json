@@ -149,7 +149,7 @@
       "to": "idle",
       "event": "step",
       "guard": "!changed",
-      "doc": "The method to execute is the same as before the selection and its record lacks flag 0x200, so it is not executed a second time.",
+      "doc": "The method to execute is the same as before the selection and its record lacks flag 0x200, so it is not executed again.",
       "src": "ai_UpdateEntityTurn:76"
     },
     {
@@ -185,7 +185,7 @@
     }
   ],
   "notes": [
-    "Scheduling (ai-entity-turn-scheduler) and the rest of the turn, that is hiring masters and the feud update (ai-entity-turn), are documented separately and only named here.",
+    "Scheduling (ai-entity-turn-scheduler) and the rest of the turn, hiring masters and the feud update (ai-entity-turn), are documented separately and only named here.",
     "The decision has no explicit cancel step. A plan is dropped only by being overwritten in the next selection; ai_SelectEntityMethod skips the method whose id equals saved_method, so the same step is not planned twice in a row.",
     "ai_UpdateEntityTurn compares the byte at +0x132 (saved_method in both ENTITY_RECORD views; current_method is +0x131) before and after selection. The guard is modeled as 'saved_method changed or method flag 0x200'.",
     "A start routine that lacks a prerequisite asks the other methods for help, see ai-sub-method-selection."

@@ -77,7 +77,7 @@
     {
       "id": "idle",
       "label": "Idle",
-      "doc": "The world is not being animated at this moment. No update is running. A negative lock value is reset to 0 on entry of the next call."
+      "doc": "No update is running, so the world is not being animated. A negative lock value is reset to 0 on entry of the next call."
     },
     {
       "id": "gate",
@@ -89,7 +89,7 @@
       "id": "locked",
       "label": "Lock taken",
       "value": "1",
-      "doc": "The scene belongs to this update. Other code that wants to change it must wait. d3_SceneRenderLock is set to 1.",
+      "doc": "The scene belongs to this update (d3_SceneRenderLock is 1). Other code that wants to change it must wait.",
       "machine": "d3-scene-render-lock"
     },
     {
@@ -192,7 +192,7 @@
         "d3_UpdateSceneObjectAnimCallback"
       ],
       "src": "0x0043b236",
-      "doc": "The caller asked for a deep update, so scenes that are not shown (other rooms and maps) keep animating too."
+      "doc": "The caller asked for a deep update, so scenes not shown (other rooms and maps) keep animating too."
     },
     {
       "from": "walk-active",

@@ -40,7 +40,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | No group open |  | initial | Commands run one by one as they arrive. held == 0. |  |
 | Group open, members held |  | normal | A group has started. Its members wait until the whole group has arrived. held points at the type 5 packet. Every later packet is skipped, so nothing after the group start runs either. |  |
-| Run member checks |  | choice | The whole group is here. Every member is tested before any of them is allowed to change the world. Walks from the packet after the head until a packet of type 6. The loop stops early on the first failing check. | [Group check handler dispatch](cm-chain-check-dispatch.md) |
+| Run member checks |  | choice | The whole group is here. Every member is tested before any may change the world. Walks from the packet after the head until a packet of type 6. The loop stops at the first failing check. | [Group check handler dispatch](cm-chain-check-dispatch.md) |
 | Accepted | `1` | normal | Every member passed. The group will now run in order. Head and terminator get type 1. The members keep their command ids. |  |
 | Rejected | `2` | normal | One member would fail, so the whole group is cancelled. The player's combined action (for example pay and receive) does not happen at all. Head, every member and the terminator get type 2. |  |
 
@@ -83,10 +83,10 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Group check handler dispatch](cm-chain-check-dispatch.md): Routes each member of a command group to its precondition check by command id. Ten ids have a real check, all others map to a no-op. cm_CheckCommandGroup calls the table once per member before any member runs.
+- [Group check handler dispatch](cm-chain-check-dispatch.md): Routes each member of a command group to its precondition check by command id. Ten ids have a real check, all others a no-op. cm_CheckCommandGroup calls the table once per member before any member runs.
 
 ## Notes
 
 - cm_CheckCommandGroup returns 1 on both paths, so the 'returned 0' branch of the callers never runs.
-- If a check fails, the loop in cm_CheckCommandGroup exits through its condition and jumps to the error path without visiting the remaining members.
+- If a check fails, the loop in cm_CheckCommandGroup exits through its condition to the error path without visiting the remaining members.
 - The checks run before any member executes, so a later member is validated against the state before the earlier members changed it.

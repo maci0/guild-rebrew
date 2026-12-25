@@ -140,7 +140,7 @@
         "timeGetTime",
         "srand"
       ],
-      "doc": "The game clock starts to tick and the random numbers get a new start value. Stores delay and the one-shot flag, arms the event with resolution min_period + 5 and type 0 (one-shot) or 1 (periodic), then calls srand(timeGetTime()).",
+      "doc": "The game clock starts and the random numbers get a new start value. Stores delay and the one-shot flag, arms the event with resolution min_period + 5 and type 0 (one-shot) or 1 (periodic), then calls srand(timeGetTime()).",
       "src": "tb_StartTimer:11"
     },
     {

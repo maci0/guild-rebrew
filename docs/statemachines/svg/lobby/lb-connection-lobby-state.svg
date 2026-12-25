@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 808 886" width="808" height="886" role="img" aria-labelledby="t d" data-machine="lb-connection-lobby-state" data-key="dcdce9737d19" data-body="0 74 808 812">
-<title id="t">Connection slot: from connect to game start</title><desc id="d">Each of the server's 8 connection slots carries a flag word that records how far a player has come: connected, introduced, in the lobby, joined, ready, in the game, or leaving. The lobby loop starts the game when the configured number of players is connected and all of them are ready.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 808 886" width="808" height="886" role="img" aria-labelledby="t d" data-machine="lb-connection-lobby-state" data-key="948174968343" data-body="0 74 808 812">
+<title id="t">Connection slot: from connect to game start</title><desc id="d">Each of the server's 8 connection slots carries a flag word recording how far a player has come: connected, introduced, in the lobby, joined, ready, in the game, or leaving. The lobby loop starts the game when the configured number of players is connected and all are ready.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

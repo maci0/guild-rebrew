@@ -70,7 +70,7 @@
     {
       "id": "none",
       "label": "No popup open",
-      "doc": "None of the popups on the HUD is open; the player sees only their buttons. tp_d2_ActiveHudSlot is 0 and all popup forms are hidden."
+      "doc": "No popup on the HUD is open; the player sees only their buttons. tp_d2_ActiveHudSlot is 0 and all popup forms are hidden."
     },
     {
       "id": "open",
@@ -91,7 +91,7 @@
         "d2_SetFormVisibility",
         "d2_BringFormToFront"
       ],
-      "doc": "The player selected another popup button. The old form is hidden and its button deselected, the new form is shown in front, and the clock is paused if the new popup is of a pausing kind.",
+      "doc": "The player selected another popup button. The old form is hidden and its button deselected, the new form is shown in front, and a new popup of a pausing kind pauses the clock.",
       "src": "d2_UpdateActionPopupFocus:20"
     },
     {

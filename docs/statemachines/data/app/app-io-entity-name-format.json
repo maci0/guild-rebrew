@@ -82,7 +82,7 @@
       "id": "office-full-name",
       "label": "3 Office, first and family name",
       "value": "3",
-      "doc": "The office or rank title chosen by byte +0x166 (text bank 0x253 or 0x27b), then first name and family name as far as they exist. The possessive ending is added after the family name."
+      "doc": "The office or rank title chosen by byte +0x166 (text bank 0x253 or 0x27b), then first and family name as far as they exist. The possessive ending follows the family name."
     },
     {
       "id": "role-name",

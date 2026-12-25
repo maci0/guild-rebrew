@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 970 840" width="970" height="840" role="img" aria-labelledby="t d" data-machine="ui-d2-alchemy-order" data-key="c128346fa2ca" data-body="0 74 970 766">
-<title id="t">Alchemist hiring confirmation</title><desc id="d">Hires one of the alchemists offered for the player's country seat (Domizil). The player needs enough money and must not have an alchemist under contract yet. After a yes or no question the hiring is sent as a command, the screen keeps drawing until the command is answered, and on success the fee is charged. The function and file names say order; the game texts it shows are those of the alchemist contract (Alchimistenvertrag).</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 970 840" width="970" height="840" role="img" aria-labelledby="t d" data-machine="ui-d2-alchemy-order" data-key="0069e3314fb6" data-body="0 74 970 766">
+<title id="t">Alchemist hiring confirmation</title><desc id="d">Hires one of the alchemists offered for the player's country seat (Domizil). The player needs enough money and must not have an alchemist under contract. After a yes or no question the hiring is sent as a command, the screen keeps drawing until it is answered, and on success the fee is charged. The function and file names say order; the game texts are those of the alchemist contract (Alchimistenvertrag).</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

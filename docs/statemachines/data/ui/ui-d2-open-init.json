@@ -212,7 +212,7 @@
         "shp_InitRenderState",
         "d2_Show"
       ],
-      "doc": "The quoted names of the excluded shape list are counted and stored when the file exists. Then every resource with flag mask 1 at byte +0x44 and a nonzero field +0x38 is loaded up front with d2_Show (the meaning of that field is unknown).",
+      "doc": "If the excluded shape list exists, its quoted names are counted and stored. Then every resource with flag mask 1 at byte +0x44 and a nonzero field +0x38 (meaning unknown) is loaded up front with d2_Show.",
       "src": "d2_Open:286"
     },
     {

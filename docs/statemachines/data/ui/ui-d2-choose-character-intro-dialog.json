@@ -83,7 +83,7 @@
    "id": "cancelled",
    "label": "Returned 0",
    "kind": "final",
-   "doc": "The player pressed the cancel button, whatever radio item is selected. The wizard reads it as the direct profession choice."
+   "doc": "The player pressed cancel, whatever radio item is selected. The wizard reads it as the direct profession choice."
   },
   {
    "id": "backed",

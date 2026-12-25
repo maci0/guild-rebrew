@@ -90,7 +90,7 @@
       "id": "none",
       "label": "No banner",
       "kind": "final",
-      "doc": "The fighter has no combat slot or is in a state without a status text, so no banner is shown."
+      "doc": "The fighter has no combat slot or its state has no status text, so no banner is shown."
     }
   ],
   "transitions": [
@@ -100,7 +100,7 @@
       "event": "call",
       "guard": "!haveSlot",
       "src": "d2_ShowCombatSlotStatus:16",
-      "doc": "No combat slot could be found or created for this fighter, so there is nothing to report."
+      "doc": "No combat slot could be found or created for this fighter, so nothing is reported."
     },
     {
       "from": "entry",

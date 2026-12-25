@@ -71,7 +71,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "ai_FindEntityInFavorRange(kind 6: building of another owner, filter 0xe07c43b4/1, favor window 0..gm_RandomMod(0x20)+0x20) finds a target that resolves. Because the window is narrower than 0..100 the favor test is active, and in native code it compares the favor with an uninitialised stack float for both bounds (GOLDTL 0x004a5f6d, 0x004a5f7b; see ai-building-filter), so only a building whose owner's favor equals that stale value passes."
+      "doc": "ai_FindEntityInFavorRange(kind 6: building of another owner, filter 0xe07c43b4/1, favor window 0..gm_RandomMod(0x20)+0x20) finds a target that resolves. A window narrower than 0..100 activates the favor test, and native code compares the favor with an uninitialised stack float for both bounds (GOLDTL 0x004a5f6d, 0x004a5f7b; see ai-building-filter), so only a building whose owner's favor equals that stale value passes."
     },
     {
       "name": "shot_ok",
@@ -118,7 +118,7 @@
       "id": "c-pre",
       "label": "Not kind 3, parent 0 or 0x42?",
       "kind": "choice",
-      "doc": "The cannon tower serves only itself and is not available to entity kind 3 (the meaning of kind 3 is not established; such entities have no residence and use flag bits at +0x1e8 instead)."
+      "doc": "The cannon tower serves only itself and is not available to entity kind 3 (meaning not established; such entities have no residence and use flag bits at +0x1e8 instead)."
     },
     {
       "id": "c-building",

@@ -23,25 +23,19 @@
 extern int cm_ResolveSpecialEntityId(char* packet, int value_or_selector);
 extern int gm_ResolveEntityById(void**, void**, void**, int);
 extern int gm_LookupEntityRecordById(int);
-/* NOTE (round 183): this declaration is WRONG and is kept deliberately.
- * The original's second parameter is a BYTE: all four reference call
- * sites push it bare with no zero-extend (0x1000cd8d
- * `mov dl,[esi+0x1e]` straight into `push edx`), whereas the
- * neighbouring gm_FindSlotById sites at 0x1000ddb8 do emit
- * `xor edx,edx; xor eax,eax` first -- a deliberate contrast.  The
- * callee cannot settle the width: it loads a dword and masks
- * (`and edx,0xff` at 0x100196df), and both formals compile
- * byte-identically.
+/* NOTE (round 183): this declaration is WRONG and is kept deliberately. The original's second
+ * parameter is a BYTE: all four reference call sites push it bare with no zero-extend (0x1000cd8d
+ * `mov dl,[esi+0x1e]` straight into `push edx`), whereas the neighbouring gm_FindSlotById sites at
+ * 0x1000ddb8 do emit `xor edx,edx; xor eax,eax` first. The callee cannot settle the width: it loads
+ * a dword and masks (`and edx,0xff` at 0x100196df), and both formals compile byte-identically.
  *
- * Declaring it `(int, unsigned char)` is semantically inert (no call
- * site passes >255, and the callee masks anyway) and makes both
- * cm_ExSellObjekt sites byte-exact -- but it costs +37 linked,
- * because dropping those 6 bytes displaces ~325B of otherwise
- * aligned tail in that function.  Measured round 183.  The two other
- * server callers were cm_ChkSellObjekt (now command.c:1158) via a
- * function-pointer cast, cm_ChkMoveCredits (now command.c:1124) via a narrow
- * declaration; both were RELOC in round 183. Recheck before changing
- * this declaration or cm_ExSellObjekt's tail alignment. */
+ * Declaring it `(int, unsigned char)` is semantically inert (no call site passes >255, and the
+ * callee masks anyway) and makes both cm_ExSellObjekt sites byte-exact, but costs +37 linked,
+ * because dropping those 6 bytes displaces ~325B of otherwise aligned tail in that function.
+ * Measured round 183. The two other server callers were cm_ChkSellObjekt (now command.c:1158) via a
+ * function-pointer cast and cm_ChkMoveCredits (now command.c:1124) via a narrow declaration; both
+ * were RELOC in round 183. Recheck before changing this declaration or cm_ExSellObjekt's tail
+ * alignment. */
 extern int gm_QueryEntitySum(int, int);
 extern unsigned short* gm_NextEntityQueryMatch(void);
 extern char* gm_FindSlotById(unsigned int, unsigned int);

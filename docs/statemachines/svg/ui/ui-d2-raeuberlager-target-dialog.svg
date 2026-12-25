@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1217 684" width="1217" height="684" role="img" aria-labelledby="t d" data-machine="ui-d2-raeuberlager-target-dialog" data-key="8552ea656f54" data-body="0 74 1217 610">
-<title id="t">Raeuberlager (robber camp) Schutzgeld order dialog</title><desc id="d">The player sends a man from the robber camp to demand Schutzgeld (protection money) from a building. Modal confirm dialog (form LOCATIONS\RAEUBERLAGER\STANDARD) that starts action 0x62, HE_SCHUTZGELD. Four prechecks can end it early, three of them with a message box. In the loop the first list item sends the action packet and closes, the second item or a right click closes without sending.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1217 684" width="1217" height="684" role="img" aria-labelledby="t d" data-machine="ui-d2-raeuberlager-target-dialog" data-key="3c1dad3ee670" data-body="0 74 1217 610">
+<title id="t">Raeuberlager (robber camp) Schutzgeld order dialog</title><desc id="d">The player sends a man from the robber camp to demand Schutzgeld (protection money) from a building. Modal confirm dialog (form LOCATIONS\RAEUBERLAGER\STANDARD) that starts action 0x62, HE_SCHUTZGELD. Four prechecks can end it early, three with a message box. The first list item sends the action packet and closes; the second or a right click closes without sending.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

@@ -44,12 +44,12 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Building works |  | initial | Nothing in the workshop changes. |  |
-| Alchemist laboratory lifecycle |  | normal | An alchemist laboratory (building category 0x1e) owns a 0x3c byte record at building+0x65: the id of its alchemist, a skill factor, four essence bytes and six recipe slots. The record is filled when an alchemist is hired and wiped when the alchemist is fired. | [Alchemist laboratory lifecycle](alchemy-lab-lifecycle.md) |
+| Alchemist laboratory lifecycle |  | normal | An alchemist laboratory (building category 0x1e) owns a 0x3c byte record at building+0x65: its alchemist's id, a skill factor, four essence bytes and six recipe slots. It is filled when an alchemist is hired and wiped when he is fired. | [Alchemist laboratory lifecycle](alchemy-lab-lifecycle.md) |
 | Building site vegetation visibility |  | normal | lc_UpdateBuildingVegetation decides whether the decorative vegetation of a building site (Bauplatz) is shown. | [Building site vegetation visibility](bauplatz-vegetation-visibility.md) |
 | Command packet length by command id |  | normal | ahm_GetCommandPayloadSize returns the length in bytes of a command packet from its first byte, the command id. The command queue and the network code call it for every packet they enqueue or send. | [Command packet length by command id](command-payload-size.md) |
-| Game pause |  | normal | d2_PauseGameLoop freezes the game. It stops the game timer, shows the Pause banner, leaves the world HUD state and runs the frame loop with changed flags until the space key (scancode 0x39) is pressed or the frame loop ends. | [Game pause](game-pause-loop.md) |
+| Game pause |  | normal | d2_PauseGameLoop freezes the game. It stops the game timer, shows the Pause banner, leaves the world HUD state and runs the frame loop with changed flags until it ends or the space key (scancode 0x39) is pressed. | [Game pause](game-pause-loop.md) |
 | Graveyard plot upkeep pass |  | normal | gv_UpdateGraveyardPlots runs for a graveyard building from gm_UpdateOwnerBuildings. | [Graveyard (Friedhof) plot upkeep pass](graveyard-round-update.md) |
-| Kerkerplan hotspot loop |  | normal | d2_RunKerkerplanHotspot is the modal loop of a building visit that offers the Kerkerplan (dungeon plan) object. Every frame it registers the hotspot text; a click on it opens the Kerkerplan dialog. The loop ends when the frame loop ends. | [Kerkerplan (dungeon plan) hotspot loop](kerkerplan-hotspot-loop.md) |
+| Kerkerplan hotspot loop |  | normal | d2_RunKerkerplanHotspot is the modal loop of a building visit that offers the Kerkerplan (dungeon plan) object. Every frame it registers the hotspot text; clicking it opens the Kerkerplan dialog. It ends with the frame loop. | [Kerkerplan (dungeon plan) hotspot loop](kerkerplan-hotspot-loop.md) |
 
 ## Transitions
 
@@ -93,13 +93,13 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Alchemist laboratory lifecycle](alchemy-lab-lifecycle.md): An alchemist laboratory (building category 0x1e) owns a 0x3c byte record at building+0x65: the id of its alchemist, a skill factor, four essence bytes and six recipe slots. The record is filled when an alchemist is hired and wiped when the alchemist is fired. All alchemy functions first test ahm_CheckFlag, which is true only for a character with flag bit 4 whose home building is such a laboratory with a record.
+- [Alchemist laboratory lifecycle](alchemy-lab-lifecycle.md): An alchemist laboratory (building category 0x1e) owns a 0x3c byte record at building+0x65: its alchemist's id, a skill factor, four essence bytes and six recipe slots. It is filled when an alchemist is hired and wiped when he is fired. All alchemy functions first test ahm_CheckFlag, which is true only for a character with flag bit 4 whose home building is such a laboratory with a record.
 - [Building site vegetation visibility](bauplatz-vegetation-visibility.md): lc_UpdateBuildingVegetation decides whether the decorative vegetation of a building site (Bauplatz) is shown. The plants are hidden as soon as a building stands on the site: the function compares the site's anchor object and every bk_ marker object with the positions of all buildings, using a tolerance of 100 units.
-- [Command packet length by command id](command-payload-size.md): ahm_GetCommandPayloadSize returns the length in bytes of a command packet from its first byte, the command id. The command queue and the network code call it for every packet they enqueue or send. Most ids have a fixed length; four have a length that depends on the packet contents.
-- [Game pause](game-pause-loop.md): d2_PauseGameLoop freezes the game. It stops the game timer, shows the Pause banner, leaves the world HUD state and runs the frame loop with changed flags until the space key (scancode 0x39) is pressed or the frame loop ends.
+- [Command packet length by command id](command-payload-size.md): ahm_GetCommandPayloadSize returns the length in bytes of a command packet from its first byte, the command id. The command queue and network code call it for every packet they enqueue or send. Most ids have a fixed length; for four it depends on the packet contents.
+- [Game pause](game-pause-loop.md): d2_PauseGameLoop freezes the game. It stops the game timer, shows the Pause banner, leaves the world HUD state and runs the frame loop with changed flags until it ends or the space key (scancode 0x39) is pressed.
 - [Graveyard (Friedhof) plot upkeep pass](graveyard-round-update.md): gv_UpdateGraveyardPlots runs for a graveyard building from gm_UpdateOwnerBuildings. It visits every valid grave plot, lets its condition decay, settles rent that is due, then tops up the graveyard's occupants and tells a human owner about renewed and neglected plots.
-- [Kerkerplan (dungeon plan) hotspot loop](kerkerplan-hotspot-loop.md): d2_RunKerkerplanHotspot is the modal loop of a building visit that offers the Kerkerplan (dungeon plan) object. Every frame it registers the hotspot text; a click on it opens the Kerkerplan dialog. The loop ends when the frame loop ends.
+- [Kerkerplan (dungeon plan) hotspot loop](kerkerplan-hotspot-loop.md): d2_RunKerkerplanHotspot is the modal loop of a building visit that offers the Kerkerplan (dungeon plan) object. Every frame it registers the hotspot text; clicking it opens the Kerkerplan dialog. It ends with the frame loop.
 
 ## Notes
 
-- This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time.
+- A map of the parts below, showing what activates each. Parts that run independently of each other can be active at the same time in the game; the map follows one at a time.

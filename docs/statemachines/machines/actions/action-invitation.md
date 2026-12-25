@@ -62,7 +62,7 @@ stateDiagram-v2
 | 1 Waiting for answer | `1` | normal | The invited player sees the invitation popup and can accept or decline until the deadline. |  |
 | 2 Automatic answer | `2` | normal | The guest did not answer in time or is not a player, so the game decides from the favor between the two houses. |  |
 | 2 Automatic answer (same call) | `2` | choice | The game answers at once for a guest who is not a human player. action_state = 2 was written at 0x0054bdad and is handled in the same call. |  |
-| -1 / -2 Cancelled | `-1` | normal | The invitation was withdrawn. The value -1 or -2 is set from outside this function; the next call closes an open popup and frees the record. |  |
+| -1 / -2 Cancelled | `-1` | normal | The invitation was withdrawn. -1 or -2 is set from outside this function; the next call closes an open popup and frees the record. |  |
 | Invitation faults |  | final | A player guest's party invitation reads address 0x27 while building the popup text, stopping the game when that address is unmapped. |  |
 | Freed |  | final | The invitation was answered or dropped. he_FreeAction released the record. |  |
 
@@ -91,9 +91,9 @@ stateDiagram-v2
 | 18 | 2 Automatic answer | tick | `!ai_accepts` | Freed | Decline: remove the guest from the list as in state 1 and send text 0x1786. Not on the list: free without message (0x0054be8d, 0x0054bee5). | `answer = on_list ? 2 : 0`<br>`removed = on_list` | `ai_CheckFavorRankAcceptance` `cm_RequestChangeAttribute` `cm_SendSetHE` `io_FormatTextBuffer` `he_PostEntityMessage` `he_FreeAction` | `0x0054bf57` |
 | 19 | 2 Automatic answer (same call) | automatic | `ai_accepts` | Freed | The computer guest accepts; the host is told when the guest is on the list. | `answer = on_list` | `ai_CheckFavorRankAcceptance` `he_PostEntityMessage` `he_FreeAction` | `0x0054bf57` |
 | 20 | 2 Automatic answer (same call) | automatic | `!ai_accepts` | Freed | The computer guest declines; it is removed from the guest list and the host is told. | `answer = on_list ? 2 : 0`<br>`removed = on_list` | `ai_CheckFavorRankAcceptance` `cm_RequestChangeAttribute` `cm_SendSetHE` `he_PostEntityMessage` `he_FreeAction` | `0x0054bf57` |
-| 21 | 0 Show invitation | cancel |  | -1 / -2 Cancelled | The invitation is withdrawn before it is shown. Code outside this function writes -1 or -2; the scheduler writes -2 when the acting house is gone or dead. |  |  | `0x0054bca8` |
-| 22 | 1 Waiting for answer | cancel |  | -1 / -2 Cancelled | The invitation is withdrawn while the player is still deciding. Code outside this function writes -1 or -2; the scheduler writes -2 when the acting house is gone or dead. |  |  | `0x0054bca8` |
-| 23 | 2 Automatic answer | cancel |  | -1 / -2 Cancelled | The invitation is withdrawn before the game has answered for the guest. Code outside this function writes -1 or -2; the scheduler writes -2 when the acting house is gone or dead. |  |  | `0x0054bca8` |
+| 21 | 0 Show invitation | cancel |  | -1 / -2 Cancelled | The invitation is withdrawn before it is shown. Outside code writes -1 or -2; the scheduler writes -2 when the acting house is gone or dead. |  |  | `0x0054bca8` |
+| 22 | 1 Waiting for answer | cancel |  | -1 / -2 Cancelled | The invitation is withdrawn while the player is still deciding. Outside code writes -1 or -2; the scheduler writes -2 when the acting house is gone or dead. |  |  | `0x0054bca8` |
+| 23 | 2 Automatic answer | cancel |  | -1 / -2 Cancelled | The invitation is withdrawn before the game has answered for the guest. Outside code writes -1 or -2; the scheduler writes -2 when the acting house is gone or dead. |  |  | `0x0054bca8` |
 
 ## Events
 
@@ -128,8 +128,8 @@ stateDiagram-v2
 ## Notes
 
 - he_RunInvitation was SIZE_MISMATCH at the time in GOLDTL and GOLDDETL; transitions were read from the GOLDTL disassembly at 0x0054bc90 (state test chain at 0x0054bdb4). The C body in he_RunInvitation shows the same control flow.
-- The state 2 paths that free the record do not close a popup; after a deadline expiry the popup was already closed at 0x0054bf80.
-- In state 0 with variant 1 the first argument of text 0x1771 is read from host building +0x27 (0x0054c1a9), but the host building pointer is only set for variant 0 and is still 0, so a player guest of a variant 1 invitation makes the game read address 0x27. he_RunInvitation:85 does the same. he_StartFest sends variant 1 to each found guest, including player slots 6 and 7 (he_StartFest:14-33); the request payload is copied to the new action (he_CreateEventFromRequest:64).
+- The state 2 paths that free the record do not close a popup; a deadline expiry already closed it at 0x0054bf80.
+- In state 0 with variant 1 the first argument of text 0x1771 is read from host building +0x27 (0x0054c1a9), but the host building pointer is set only for variant 0 and is still 0, so for a player guest the game reads address 0x27. he_RunInvitation:85 does the same. he_StartFest sends variant 1 to each found guest, including player slots 6 and 7 (he_StartFest:14-33); the request payload is copied to the new action (he_CreateEventFromRequest:64).
 - The host of variant 1 is found with he_StartHandlungSearch(2, 1, +0xc0, 0, 0x37); kind 0x37 is the Fest action, modeled outside this file set.
 - d2_ShowFestInvitation (GOLDTL 0x005c18e0) is the player's feast planning dialog and creates the variant 0 invitations; it does not read them. On commit it sends a kind 0x37 Fest request (0x005c2001), then for each chosen guest writes the guest entity id into guest list entry +0x1c + 4 * i of the venue object and sends a kind 0x36 request (0x005c208c-0x005c2103, matching d2_ShowFestInvitation:218): +8 = guest, +0xc = venue building, +0x58 = next day at 20:00 (gm_AddTime 24 hours, hour word 0x14), +0x68 = 0 (variant +0xbc = 0), flags byte +0x36 = 9 for a guest house of slot kind 6 or 7, else 1. Unused list entries are set to -1.
 - he_RunInvitation: GOLD 0x00543d10, GOLDDE 0x00543ac0, GOLDTL 0x0054bc90 and GOLDDETL 0x00532130. he_InitInvitation has rows in GOLDTL 0x0054bc40 and GOLDDETL 0x005320e0 only.

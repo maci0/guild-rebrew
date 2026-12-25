@@ -178,7 +178,7 @@
     {
       "id": "advance",
       "label": "Advance clock",
-      "doc": "One more minute passes in the game, and every player is told the new time. Calls sim_AdvanceGameClock(&gm_CurrentYear, 0, 1, 0), then sends command 0x1e with the 14 byte clock to every connected slot.",
+      "doc": "One more game minute passes, and every player is told the new time. Calls sim_AdvanceGameClock(&gm_CurrentYear, 0, 1, 0), then sends command 0x1e with the 14 byte clock to every connected slot.",
       "kind": "choice",
       "entry": [
         "minutes++"

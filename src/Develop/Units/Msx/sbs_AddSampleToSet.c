@@ -39,14 +39,11 @@ unsigned int sbs_AddSampleToSet(unsigned int set_name_address, char* sample_path
 						}
 					}
 #else
-					/* Block fill: zero (or, for the value variant, fill with
-					 * the low byte of eax) the ebx bytes at edi: bytewise up
-					 * to a 4-byte boundary, then dwords, then the tail.
-					 * Inputs: edi destination, ebx byte count. Clobbers eax,
-					 * ebx, ecx and edi; the compiler saves the ebx and edi it
-					 * sees used. Asm because the original likely used an
-					 * inline asm fill macro, and no MSVC 6 memset spelling
-					 * emits this sequence (docs/handwritten-asm.md). */
+					/* Block fill: sets the ebx bytes at edi to zero (value variant: to the low byte
+					 * of eax), bytewise up to a 4-byte boundary, then dwords, then the tail.
+					 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi it sees
+					 * used. Asm because the original likely used an inline asm fill macro, and no
+					 * MSVC 6 memset spelling emits this sequence (docs/handwritten-asm.md). */
 					/* clang-format off */
 					__asm {
 			mov edi, clear_target ; edi = destination
@@ -99,14 +96,11 @@ unsigned int sbs_AddSampleToSet(unsigned int set_name_address, char* sample_path
 						}
 					}
 #else
-					/* Block fill: zero (or, for the value variant, fill with
-					 * the low byte of eax) the ebx bytes at edi: bytewise up
-					 * to a 4-byte boundary, then dwords, then the tail.
-					 * Inputs: edi destination, ebx byte count. Clobbers eax,
-					 * ebx, ecx and edi; the compiler saves the ebx and edi it
-					 * sees used. Asm because the original likely used an
-					 * inline asm fill macro, and no MSVC 6 memset spelling
-					 * emits this sequence (docs/handwritten-asm.md). */
+					/* Block fill: sets the ebx bytes at edi to zero (value variant: to the low byte
+					 * of eax), bytewise up to a 4-byte boundary, then dwords, then the tail.
+					 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi it sees
+					 * used. Asm because the original likely used an inline asm fill macro, and no
+					 * MSVC 6 memset spelling emits this sequence (docs/handwritten-asm.md). */
 					/* clang-format off */
 					__asm {
 			mov edi, clear_target ; edi = destination

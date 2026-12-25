@@ -142,7 +142,7 @@
         "d2_GetValueStep"
       ],
       "src": "d2_SetElementValue:42",
-      "doc": "The control is a number field that only allows multiples of a step, so the range and value are rounded to that step."
+      "doc": "The control is a number field that only allows multiples of a step, so range and value are rounded to it."
     },
     {
       "from": "*",

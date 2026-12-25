@@ -274,7 +274,7 @@
     {
       "id": "ui-bmp-rle8-decode",
       "label": "BMP pixel loader with RLE8 decoder",
-      "doc": "Loads the pixel data of an 8 bit BMP file into a caller buffer. Uncompressed files are read in one block.",
+      "doc": "Loads an 8 bit BMP file's pixel data into a caller buffer. Uncompressed files are read in one block.",
       "machine": "ui-bmp-rle8-decode"
     },
     {
@@ -298,7 +298,7 @@
     {
       "id": "ui-video-client-lifecycle",
       "label": "Movie playback client",
-      "doc": "Each movie the game plays (the JoWooD, 4Head and intro movies at start, the outro at the end) is one node in the tp_VideoListHead list, identified by an id taken from main_NextVideoId.",
+      "doc": "Each movie the game plays (the JoWooD, 4Head and intro movies at start, the outro at the end) is one node in the tp_VideoListHead list, with an id from main_NextVideoId.",
       "machine": "ui-video-client-lifecycle"
     },
     {
@@ -611,6 +611,6 @@
     }
   ],
   "notes": [
-    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+    "A map of the parts below, showing what activates each. Parts that run independently of each other can be active at the same time in the game; the map follows one at a time."
   ]
 }

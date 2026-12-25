@@ -4,7 +4,7 @@ Generated from [`data/ai/ai-run-stammtisch.json`](../../data/ai/ai-run-stammtisc
 
 [Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md) / [AI decision: choose and run one method](ai-decision-cycle.md)
 
-Executes method 0x35: the character joins or leaves a Stammtisch (a tavern circle that votes together), or decides to stay as it is. The operation is a four character code in the order. In every case bit 0x2000000 of f_1c8 is set, which marks the decision as made.
+Executes method 0x35: the character joins or leaves a Stammtisch (a tavern circle that votes together), or stays as it is. The operation is a four character code in the order. In every case bit 0x2000000 of f_1c8 marks the decision as made.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-run-stammtisch)
 

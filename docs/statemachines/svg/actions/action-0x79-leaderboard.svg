@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 457 406" width="457" height="406" role="img" aria-labelledby="t d" data-machine="action-0x79-leaderboard" data-key="c8dba273b1dd" data-body="0 74 457 332">
-<title id="t">Action 0x79: periodic player ranking broadcast</title><desc id="d">World event of kind 0x79 that repeatedly ranks the players (gm_RankPlayers) and broadcasts the ranking with wealth (Vermoegen) and victory points (Gewinnpunkte) through nt_SendBroadcast. It broadcasts on each step during the day and pauses over night.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 457 406" width="457" height="406" role="img" aria-labelledby="t d" data-machine="action-0x79-leaderboard" data-key="d2c8382d33c3" data-body="0 74 457 332">
+<title id="t">Action 0x79: periodic player ranking broadcast</title><desc id="d">World event of kind 0x79 that ranks the players (gm_RankPlayers) and broadcasts the ranking with wealth (Vermoegen) and victory points (Gewinnpunkte) through nt_SendBroadcast on each step during the day, pausing over night.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

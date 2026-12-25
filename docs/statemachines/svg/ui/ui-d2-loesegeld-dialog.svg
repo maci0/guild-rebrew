@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1086 752" width="1086" height="752" role="img" aria-labelledby="t d" data-machine="ui-d2-loesegeld-dialog" data-key="5ceefaf46b25" data-body="0 74 1086 678">
-<title id="t">Loesegeld dialog</title><desc id="d">Modal ransom dialog for a kidnapped prisoner held in the building. Prechecks need an unblocked owner, a prisoner record, no pending ransom action (type 0x3e) and an existing kidnap action (type 0x3d). Three buttons demand ransom, release the prisoner or leave things as they are. Each shows a message box and closes.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1086 752" width="1086" height="752" role="img" aria-labelledby="t d" data-machine="ui-d2-loesegeld-dialog" data-key="4247e92039c2" data-body="0 74 1086 678">
+<title id="t">Loesegeld dialog</title><desc id="d">Modal ransom dialog for a kidnapped prisoner held in the building. Prechecks need an unblocked owner, a prisoner record, no pending ransom action (type 0x3e) and an existing kidnap action (type 0x3d). Three buttons demand ransom, release the prisoner or change nothing. Each shows a message box and closes.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

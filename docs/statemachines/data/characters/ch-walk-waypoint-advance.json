@@ -209,7 +209,7 @@
         "ch_RemoveQueueEntry"
       ],
       "src": "ch_UpdateWalkOnPath:85",
-      "doc": "Other walkers block the way and the detour search found that the character already stands on the detour goal, so the walk ends here."
+      "doc": "Other walkers block the way and the detour search found the character already on the detour goal, so the walk ends here."
     },
     {
       "from": "en-route",

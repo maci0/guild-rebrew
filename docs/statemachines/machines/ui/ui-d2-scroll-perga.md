@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-scroll-perga.json`](../../data/ui/ui-d2-scroll-pe
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md)
 
-Modal loop around the scrolling parchment (Perga). It creates the parchment, updates it every frame and destroys it after a right click ends the frame loop.
+Modal loop that creates the scrolling parchment (Perga), updates it every frame and destroys it after a right click ends the frame loop.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-scroll-perga)
 
@@ -50,7 +50,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `enter` | d2_RunScrollPerga() | The game shows a scrolling parchment text. Which text it carries is set up in d2_CreateScrollPerga and is not visible here. |
+| `enter` | d2_RunScrollPerga() | The game shows a scrolling parchment text, set up in d2_CreateScrollPerga and not visible here. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the standard way to dismiss a dialog. |
 | `frame` | main_RunFrameLoop returns | One pass of the shared frame loop ends. It returns 0 once a close was requested, which ends the dialog. |
 

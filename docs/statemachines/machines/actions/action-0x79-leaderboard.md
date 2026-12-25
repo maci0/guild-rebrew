@@ -4,7 +4,7 @@ Generated from [`data/actions/action-0x79-leaderboard.json`](../../data/actions/
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
 
-World event of kind 0x79 that repeatedly ranks the players (gm_RankPlayers) and broadcasts the ranking with wealth (Vermoegen) and victory points (Gewinnpunkte) through nt_SendBroadcast. It broadcasts on each step during the day and pauses over night.
+World event of kind 0x79 that ranks the players (gm_RankPlayers) and broadcasts the ranking with wealth (Vermoegen) and victory points (Gewinnpunkte) through nt_SendBroadcast on each step during the day, pausing over night.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/action-0x79-leaderboard)
 

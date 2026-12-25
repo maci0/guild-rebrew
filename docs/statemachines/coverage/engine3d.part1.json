@@ -244,7 +244,7 @@
     "functions": ["d3_InitFloorChunkGeometry"],
     "verdict": "part-of",
     "machine": "d3-floor-chunk-lod",
-    "reason": "GOLD: allocates a floor chunk's point, polygon, split and bp buffers when missing and resets its LOD fields (current step 255 meaning none, pending step 0, change counter 0), which is the start condition of d3-floor-chunk-lod."
+    "reason": "GOLD: allocates a floor chunk's missing point, polygon, split and bp buffers and resets its LOD fields (current step 255 meaning none, pending step 0, change counter 0), the start condition of d3-floor-chunk-lod."
   },
   {
     "functions": ["d3_InitUniverse"],
@@ -304,7 +304,7 @@
   {
     "functions": ["d3_RasterizeHeightTriangle", "d3_SetupRightEdgeStep"],
     "verdict": "stateless",
-    "reason": "Sorts the three vertices into the global raster vertex arrays, sets up the edges and calls d3_RasterizeTriangleSpans twice; those globals are per-triangle working registers. Native GOLDTL 0x00456080 checked."
+    "reason": "Sorts the three vertices into the global raster vertex arrays (per-triangle working registers), sets up the edges and calls d3_RasterizeTriangleSpans twice. Native GOLDTL 0x00456080 checked."
   },
   {
     "functions": ["d3_RasterizeTriangleSpans"],

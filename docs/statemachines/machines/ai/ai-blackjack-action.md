@@ -46,7 +46,7 @@ stateDiagram-v2
 | Open the game |  | normal | The NPC pays the opening stake and rolls three dice. |  |
 | Raise and roll |  | normal | The NPC pays the second stake and rolls one more die. |  |
 | Stand |  | normal | The NPC pays the second stake but keeps its dice as they are. |  |
-| Give up |  | normal | The NPC pays nothing more and loses the game to the other side. Unreachable in play: the standing test only gets here when (sum + seat) / 17 - 3.5 * opposing dice exceeds 6 - c, which needs c above 5, and c is always 0. |  |
+| Give up |  | normal | The NPC pays nothing more and loses the game. Unreachable in play: the standing test only gets here when (sum + seat) / 17 - 3.5 * opposing dice exceeds 6 - c, which needs c above 5, and c is always 0. |  |
 
 ## Transitions
 

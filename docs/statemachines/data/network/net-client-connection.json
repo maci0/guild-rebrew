@@ -255,6 +255,6 @@
     "nt_ConnectTcp overwrites nt_ClientSocket with -1 at its start without closing an open socket (nt_ConnectTcp:18).",
     "Readers of nt_ConnectionClosed outside this unit: cm_ExecCommand:17, cm_EnqueueClientPacket:9, cm_FlushPendingDataPackets:15, hst_ShowDueHistoryScroll:9.",
     "nt_ConnectTcp: GOLD 0x00424990, GOLDDE 0x00424990, GOLDTL 0x00420db0 and GOLDDETL 0x0041dc80. nt_Recv: GOLD 0x00424c80, GOLDDE 0x00424c80, GOLDTL 0x004210a0 and GOLDDETL 0x0041df70. The GOLD and GOLDDETL copies of nt_ConnectTcp are instruction for instruction equal to the GOLDTL one once addresses are masked.",
-    "net.c holds the server build's copies (nt_Connect, nt_Disconnect, nt_Recv, nt_Send). The linker discards them from server.dll because nothing calls them, as the head comment of net.c says."
+    "net.c holds the server build's copies (nt_Connect, nt_Disconnect, nt_Recv, nt_Send). The linker discards them from server.dll because nothing calls them, as its head comment says."
   ]
 }

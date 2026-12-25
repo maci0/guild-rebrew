@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-finish-history-mission-dialog.json`](../../data/u
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md)
 
-Runs when the local player's history mission job ends. It shows the mission debriefing and the outro movie, then lets the player choose how to go on: play on without a mission, quit to the main loop, or take the next mission level. The choice is reported to the game with system message 10.
+Runs when the local player's history mission job ends. It shows the mission debriefing and the outro movie, then lets the player play on without a mission, quit to the main loop, or take the next mission level. System message 10 reports the choice to the game.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-finish-history-mission-dialog)
 

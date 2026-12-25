@@ -110,8 +110,8 @@ def _check_clang_tidy(root: Path) -> list[str]:
     missing = [name for name in named if name and name not in res.stdout]
     if missing:
         return [f".clang-tidy names check(s) clang-tidy did not enable: {missing}"]
-    # The config must also execute clean on the probe TU: a check that
-    # crashes or errors only at run time previously passed --list-checks.
+    # The config must also run clean on the probe TU: --list-checks passes a
+    # check that fails only at run time.
     res = _run([tool, f"--config-file={root / '.clang-tidy'}", str(probe)], cwd=root)
     if res.returncode != 0:
         detail = (res.stdout + res.stderr).strip()[:200]
@@ -159,8 +159,8 @@ def _check_stub_json(path: Path) -> list[str]:
 
 
 def _check_evidence_json(path: Path) -> list[str]:
-    # src/*.json is a list of {va,size,label} rows; the docs audit is an
-    # object. Parse-only with a top-level shape check, not either one.
+    # src/*.json is a list of {va,size,label} rows, the docs audit an object:
+    # parse and check only the top-level shape.
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError) as exc:
@@ -240,9 +240,9 @@ def _check_gitignore(path: Path) -> list[str]:
 
 
 def _check_gitattributes(path: Path) -> list[str]:
-    # Each non-comment line is pattern plus at least one attribute; a
-    # bare pattern or the provenance union rule gone reverts the ledger
-    # to conflict-on-append. Fail closed on both.
+    # Each non-comment line is a pattern plus at least one attribute. Fail
+    # closed on a bare pattern or a missing provenance union rule: either makes
+    # ledger appends conflict again.
     try:
         text = path.read_text(encoding="utf-8", errors="replace")
     except OSError as exc:
@@ -427,9 +427,9 @@ def validate(root: Path, paths: list[str] | None = None) -> list[str]:
         for path in sorted(root.glob(pattern)):
             rel = path.relative_to(root).as_posix()
             if _wanted(rel):
-                # unresolved.txt is the generator's --log output: empty
-                # is its valid "nothing unresolved" state, not a broken
-                # input. The --footer SCAFFOLD.txt must stay nonempty.
+                # unresolved.txt is the generator's --log output, validly empty
+                # when nothing is unresolved. The --footer SCAFFOLD.txt must
+                # stay nonempty.
                 if rel.endswith("/unresolved.txt"):
                     continue
                 errors += _check_nonempty_text(path)

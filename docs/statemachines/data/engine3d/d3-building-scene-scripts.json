@@ -97,7 +97,7 @@
         "evt_LoadScript",
         "evt_CallScriptFunction"
       ],
-      "doc": "The lowest variant number not used by another character in the room is picked, so two workers do not stand at the same spot, and the script is started for this character.",
+      "doc": "The lowest variant number not used by another character in the room is started for this character, so two workers do not stand at the same spot.",
       "src": "d3_UpdateBuildingSceneScripts:181"
     },
     {

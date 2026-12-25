@@ -37,14 +37,14 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | 0 Pass due | `0` | initial | City entities are waiting to be moved to the other side. he_StartSideChange copies the start time to the due time and sends state 0 unless the hold flag is set. |  |
-| -1/-2 Cancel requested | `-1, -2` | normal | A cancel or abort request is stored in action_state and is handled on the next call. Any negative action_state frees the record on the next call. |  |
+| -1/-2 Cancel requested | `-1, -2` | normal | A cancel or abort request is stored in action_state. The next call frees the record on any negative value. |  |
 | Freed |  | final | The action is over: he_FreeAction released the record and its slot can be reused. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | cancel |  | -1/-2 Cancel requested | Someone outside the handler asks the action to stop: the game cancels it (-1) or the entity's actions are cleared (-2). |  |  | `0x0055a947` |
+| 0 | any state | cancel |  | -1/-2 Cancel requested | Code outside the handler requests a stop: the game cancels it (-1) or the entity's actions are cleared (-2). |  |  | `0x0055a947` |
 | 1 | -1/-2 Cancel requested | step |  | Freed | The side change is over or was cancelled; the record is released. |  | `he_FreeAction` | `0x0055ab2a` |
 | 2 | 0 Pass due | step | `passes <= 0 \|\| remaining <= 0` | Freed | No passes or no entities are left to convert, so the side change is complete. |  | `he_FreeAction` | `0x0055a955` |
 | 3 | 0 Pass due | step | `hold` | 0 Pass due | The side change is on hold, so nobody changes sides in this call. What sets the hold flag was not traced. |  |  | `0x0055a971` |

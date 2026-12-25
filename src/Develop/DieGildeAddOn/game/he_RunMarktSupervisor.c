@@ -1,11 +1,9 @@
-/* Market supervisor tick: refills the per-player market stock (gm_MarketStockTable),
- * re-prices the open slots and runs the trade lager cycles over the three
- * market halls of towns 1 to 3.
+/* Market supervisor tick: refills the per-player market stock (gm_MarketStockTable), re-prices the
+ * open slots and runs the trade lager cycles over the three market halls of towns 1 to 3.
  *
- * The native frame (0x1a8, no EBP frame) packs nine four/eight byte scratch
- * slots, one 0x80 slot record and one 0xf0 spare buffer; the untyped scratch
- * slots are reused with different meanings in the three passes, so they are
- * named after the pass that owns them. */
+ * The native frame (0x1a8, no EBP frame) packs nine four/eight byte scratch slots, one 0x80 slot
+ * record and one 0xf0 spare buffer; the three passes reuse the untyped scratch slots with different
+ * meanings, so they are named after the pass that owns them. */
 #include "Develop/DieGildeAddOn/game/season_slots.h"
 
 #include <string.h>

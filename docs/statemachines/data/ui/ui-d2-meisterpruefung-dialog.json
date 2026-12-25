@@ -162,7 +162,7 @@
         "page = 1"
       ],
       "src": "d2_RunMeisterpruefungDialog:24",
-      "doc": "The player has enough experience for the next title. The dialog offers to take the examination. Text 0x15c0 is added when the rank is odd."
+      "doc": "The player has enough experience for the next title and may take the examination. Text 0x15c0 is added when the rank is odd."
     },
     {
       "from": "select",
@@ -195,7 +195,7 @@
         "d2_AddWindowValueGauge",
         "d2_SetElementValue"
       ],
-      "doc": "The player is not ready yet. A gauge shows how far the experience has come. Gauge shows grade * 100."
+      "doc": "The player is not ready yet. A gauge shows the experience progress as grade * 100."
     },
     {
       "from": "open",
@@ -285,6 +285,6 @@
   ],
   "notes": [
     "The button handling does not look at the page. With a pending exam and a grade of at least 1.0 the confirm action still sends a second action 0x26; the same holds on the top rank page (rank 7 or more) when the grade is at least 1.0.",
-    "GOLD 0x005970d0 was read (the function ends at 0x0059745f, 912 bytes; the 1296 byte inventory extent runs past it). Its 36 calls come in the same order as GOLDTL 0x005a02b0, with the GOLD counterparts d2_CenterDialogWindows, d2_InitWindowBounds, d2_ResetUiInputAndBounds, gm_CalcActionCompletionTime, d2_AddWindowValueGauge and d2_DestroyForm. The confirm test is action 0 in GOLD (test ecx, ecx at 0x0059734d) and 2 in GOLDTL (0x005a052b), as MEISTER_CONFIRM_ACTION says. The machine holds for all three editions."
+    "GOLD 0x005970d0 (ends at 0x0059745f, 912 bytes; the 1296 byte inventory extent runs past it) makes its 36 calls in the same order as GOLDTL 0x005a02b0, with the GOLD counterparts d2_CenterDialogWindows, d2_InitWindowBounds, d2_ResetUiInputAndBounds, gm_CalcActionCompletionTime, d2_AddWindowValueGauge and d2_DestroyForm. The confirm test is action 0 in GOLD (test ecx, ecx at 0x0059734d) and 2 in GOLDTL (0x005a052b), as MEISTER_CONFIRM_ACTION says. The machine holds for all three editions."
   ]
 }

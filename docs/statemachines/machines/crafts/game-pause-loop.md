@@ -4,7 +4,7 @@ Generated from [`data/crafts/game-pause-loop.json`](../../data/crafts/game-pause
 
 [Atlas](../../README.md) / [crafts](README.md) / [All systems of the game](../app/game-systems.md) / [Crafts overview](crafts-overview.md)
 
-d2_PauseGameLoop freezes the game. It stops the game timer, shows the Pause banner, leaves the world HUD state and runs the frame loop with changed flags until the space key (scancode 0x39) is pressed or the frame loop ends.
+d2_PauseGameLoop freezes the game. It stops the game timer, shows the Pause banner, leaves the world HUD state and runs the frame loop with changed flags until it ends or the space key (scancode 0x39) is pressed.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/game-pause-loop)
 
@@ -68,4 +68,4 @@ stateDiagram-v2
 
 - gm_InWorldHud is set to 1 on exit whatever its value was before the pause.
 - Loop flag 0x2000 probably enables keyboard handling in main_RunFrameLoop (an inference, not checked); 0x100000 suppresses picking with the mouse.
-- The function stood in one file with d2_RunKerkerplanHotspot, which is why it is filed with this slice.
+- The function shared a file with d2_RunKerkerplanHotspot, hence its place in this slice.

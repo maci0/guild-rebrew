@@ -111,7 +111,7 @@
       "id": "ending",
       "label": "-1 / -2 Cancelled",
       "value": "-1",
-      "doc": "Staffing the business was called off. The value -1 or -2 is set from outside this function; the next call frees the record."
+      "doc": "Staffing the business was called off. -1 or -2 is set from outside this function; the next call frees the record."
     },
     {
       "id": "freed",
@@ -159,7 +159,7 @@
         "gm_ConvertUnitsToAmount",
         "he_FreeAction"
       ],
-      "doc": "The business gets its new master and the master gets starting money. An existing owner stays owner with the new character as second id, otherwise the new character takes both places. gm_ConvertUnitsToAmount(0xbb8, town) credits go to the new character.",
+      "doc": "The business gets its new master, who gets starting money. An existing owner stays owner with the new character as second id, otherwise the new character takes both places. gm_ConvertUnitsToAmount(0xbb8, town) credits go to the new character.",
       "src": "he_RunInitBetrieb:37"
     },
     {
@@ -198,7 +198,7 @@
       "from": "s0",
       "to": "ending",
       "event": "cancel",
-      "doc": "Staffing the business is called off while the new master is still being created. Code outside this function writes -1 or -2; the scheduler writes -2 when the acting house is gone.",
+      "doc": "Staffing the business is called off while the new master is still being created. Outside code writes -1 or -2; the scheduler writes -2 when the acting house is gone.",
       "src": "he_RunInitBetrieb:51"
     }
   ],

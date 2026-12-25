@@ -177,7 +177,7 @@
         "gm_QueryEntities",
         "d2_DispatchTutorialInput"
       ],
-      "doc": "The room's scene context byte is 0xfe, so the menu starts without any scene setup; d2_VisitedBuilding keeps whatever value it had.",
+      "doc": "The room's scene context byte is 0xfe, so the menu starts without any scene setup; d2_VisitedBuilding keeps its value.",
       "src": "gm_RunGebaeudeVisit:52"
     },
     {

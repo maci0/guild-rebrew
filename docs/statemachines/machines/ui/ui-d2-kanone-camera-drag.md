@@ -43,7 +43,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 No drag | frame | `locked` | 0 No drag | Camera locked (+0x7c nonzero): the function returns without any update. | `mode = 3` |  | `0x005875d3` |
-| 1 | 0 No drag | frame | `left_held && in_band` | 1 Dragging | The player takes hold of the view with the left mouse button and can now turn the cannon by moving the mouse. Stores the cursor in +0x80 and +0x84 and zeroes the speeds +0x54, +0x58, +0x5c, +0x60. | `mode = 1` |  | `0x005876a2` |
+| 1 | 0 No drag | frame | `left_held && in_band` | 1 Dragging | The player grabs the view with the left mouse button and can now turn the cannon by moving the mouse. Stores the cursor in +0x80 and +0x84 and zeroes the speeds +0x54, +0x58, +0x5c, +0x60. | `mode = 1` |  | `0x005876a2` |
 | 2 | 0 No drag | frame | `left_held` | 0 No drag | Button held outside the band: the latch is written 0 and steering is skipped. | `mode = 3` |  | `0x00587671` |
 | 3 | 0 No drag | frame |  | 0 No drag | No drag: steer with the arrow keys and the screen edges. | `mode = 0` |  | `0x00587731` |
 | 4 | 1 Dragging | frame | `locked` | 1 Dragging | Camera locked (+0x7c nonzero): the function returns without any update. | `mode = 3` |  | `0x005875d3` |
@@ -61,7 +61,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `locked` | input | bool | 0 |  | Field +0x7c of the cannon state is nonzero: a shot was released less than 0x54 game ticks ago. The function returns at once. |
+| `locked` | input | bool | 0 |  | Field +0x7c of the cannon state is nonzero: a shot was released less than 0x54 game ticks ago. Returns at once. |
 | `left_held` | input | bool | 0 |  | io_LeftButtonHeld (0x14ce8d0). |
 | `in_band` | input | bool | 1 |  | Cursor y is from 0x50 to screen height - 0x50. |
 | `mode` | output | int | 0 | 0 = key and edge steering, 1 = anchor latched, 2 = drag turn, 3 = no steering | What this frame did. |

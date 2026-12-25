@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 589 450" width="589" height="450" role="img" aria-labelledby="t d" data-machine="action-request-mode-dispatch" data-key="07da477f205e" data-body="0 74 589 376">
-<title id="t">Action request handlers: query and execute modes</title><desc id="d">Shared routing of the he_Handle*Request functions. Each gets an entity and a request whose first int is the mode. Mode 1 asks whether the action is offered and fills the tooltip text; mode 3 executes it by opening the action's dialog. The handler returns 1 when the action is not available and 2 (or the dialog's result) when it is.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 589 450" width="589" height="450" role="img" aria-labelledby="t d" data-machine="action-request-mode-dispatch" data-key="b954392d9a7d" data-body="0 74 589 376">
+<title id="t">Action request handlers: query and execute modes</title><desc id="d">Shared routing of the he_Handle*Request functions. Each gets an entity and a request whose first int is the mode. Mode 1 asks whether the action is offered and fills the tooltip text; mode 3 opens the action's dialog. The handler returns 1 when the action is not available and 2 (or the dialog's result) when it is.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

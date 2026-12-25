@@ -5,7 +5,7 @@
   "parent": "map-engine3d-terrain",
   "subsystem": "engine3d",
   "kind": "fsm",
-  "summary": "Torches and fires flicker: every light of this kind fades between two random brightness values. When the period of the light is over, the reached value becomes the start and a new random target is drawn.",
+  "summary": "Torches and fires flicker: every light of this kind fades between two random brightness values. When its period is over, the reached value becomes the start and a new random target is drawn.",
   "stateVar": "light data +0x194 (start tick)",
   "sources": [
     {

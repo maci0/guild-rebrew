@@ -56,7 +56,7 @@ stateDiagram-v2
 | 4 | Modal dialog open | ok | `blocker_ok` | Dialog closing | The player confirms: the chosen points are spent, up to that many active crime records against the player are removed, and a message box (text 0x1deb) shows how many were removed. | `ap -= amount`<br>`result = 1` | `cm_RequestModifyHealth` `gs_ClearTargetStraftaten` `d2_ShowModalMessageBox` | `gm_HandleAbbitte:35` |
 | 5 | Modal dialog open | cancel |  | Dialog closing | The player backs out with the cancel button. Nothing is spent. |  |  | `gm_HandleAbbitte:45` |
 | 6 | Modal dialog open | right-click |  | Dialog closing | A right click closes the dialog like cancel. Nothing is spent. |  |  | `gm_HandleAbbitte:49` |
-| 7 | Dialog closing | automatic |  | Returned | The form is removed and 1 (carried out) or 0 (cancelled) is returned. gm_HandleAbbittePrivilege ignores this value and returns 2 or 10 either way. | `ret = result` | `d2_DestroyForm` | `gm_HandleAbbitte:53` |
+| 7 | Dialog closing | automatic |  | Returned | The form is removed and 1 (carried out) or 0 (cancelled) returned. gm_HandleAbbittePrivilege ignores it and returns 2 or 10 either way. | `ret = result` | `d2_DestroyForm` | `gm_HandleAbbitte:53` |
 
 ## Events
 

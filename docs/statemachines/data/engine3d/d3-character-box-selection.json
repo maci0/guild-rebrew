@@ -5,7 +5,7 @@
   "parent": "d3-scene-view-context",
   "subsystem": "engine3d",
   "kind": "fsm",
-  "summary": "While the player drags a selection box, d3_UpdateCharacterBoxSelection follows the cursor with the box corner and marks every selectable character whose projected reference point lies inside the box. The mark is the byte at +0x188 of the character.",
+  "summary": "While the player drags a selection box, d3_UpdateCharacterBoxSelection moves the box corner with the cursor and marks (byte +0x188 of the character) every selectable character whose projected reference point lies inside the box.",
   "sources": [
     {
       "function": "d3_UpdateCharacterBoxSelection",

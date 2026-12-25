@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 509 346" width="509" height="346" role="img" aria-labelledby="t d" data-machine="ui-d2-training-row-item-button" data-key="ee3085e6c888" data-body="0 74 509 272">
-<title id="t">Training row item button</title><desc id="d">Lifetime of one of the six item amount buttons of a training row. A button appears for each Objekt (item) type in the unit's inventory and is destroyed when the unit no longer holds that type.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 509 346" width="509" height="346" role="img" aria-labelledby="t d" data-machine="ui-d2-training-row-item-button" data-key="71b41545a2f8" data-body="0 74 509 272">
+<title id="t">Training row item button</title><desc id="d">Lifetime of one of a training row's six item amount buttons. A button appears for each Objekt (item) type in the unit's inventory and is destroyed when the unit no longer holds it.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

@@ -5,7 +5,7 @@
   "parent": "map-ui-session",
   "subsystem": "ui",
   "kind": "protocol",
-  "summary": "The tutorial explains each step in a popup with spoken text and a continue button. d2_OpenTutorialMainDialog creates the popup once, d2_PollTutorialVoiceDone is polled every frame and reports when the player pressed continue or Enter, stopping the voice.",
+  "summary": "The tutorial explains each step in a popup with spoken text and a continue button. d2_OpenTutorialMainDialog creates the popup once; d2_PollTutorialVoiceDone, polled every frame, reports when the player pressed continue or Enter, stopping the voice.",
   "sources": [
     {
       "function": "d2_OpenTutorialMainDialog",
@@ -201,7 +201,7 @@
         "sb_CheckVoicePlaying",
         "sb_StopVoice"
       ],
-      "doc": "The player clicked continue. A voice line that is still playing is cut off.",
+      "doc": "The player clicked continue, which cuts off a voice line still playing.",
       "src": "d2_PollTutorialVoiceDone:23"
     },
     {
@@ -226,7 +226,7 @@
         "sb_CheckVoicePlaying",
         "sb_StopVoice"
       ],
-      "doc": "The player pressed Enter instead of clicking. A voice line that is still playing is cut off.",
+      "doc": "The player pressed Enter instead of clicking, which cuts off a voice line still playing.",
       "src": "d2_PollTutorialVoiceDone:33"
     },
     {

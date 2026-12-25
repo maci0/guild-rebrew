@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 617 364" width="617" height="364" role="img" aria-labelledby="t d" data-machine="net-client-send" data-key="961259356db1" data-body="0 74 617 290">
-<title id="t">Client command send (nt_FlushSend)</title><desc id="d">Sends the command that nt_SendBuffer points to. A partial send keeps the buffer and the offset, a complete send counts the command and clears nt_SendBuffer so that the command layer can hand over the next one.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 617 364" width="617" height="364" role="img" aria-labelledby="t d" data-machine="net-client-send" data-key="265cfb3d67c7" data-body="0 74 617 290">
+<title id="t">Client command send (nt_FlushSend)</title><desc id="d">Sends the command nt_SendBuffer points to. A partial send keeps the buffer and the offset, a complete send counts the command and clears nt_SendBuffer so that the command layer can hand over the next.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

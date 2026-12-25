@@ -4,7 +4,7 @@ Generated from [`data/ai/ai-meister-upkeep.json`](../../data/ai/ai-meister-upkee
 
 [Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md)
 
-The fixed order of housekeeping a workshop master (Meister) of the guard house, thieves' den or robber camp runs each time ai_EvaluateMeister visits its building: stock taking, supply planning, trade, staff, upgrades, upkeep purchases, worker training, and finally the duty specific to the trade. The order was read from the native call sequence of ai_CalcMeisterWache.
+The fixed order of housekeeping a workshop master (Meister) of the guard house, thieves' den or robber camp runs each time ai_EvaluateMeister visits its building: stock taking, supply planning, trade, staff, upgrades, upkeep purchases, worker training, and finally the trade's specific duty. It was read from the native call sequence of ai_CalcMeisterWache.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-meister-upkeep)
 

@@ -1,8 +1,8 @@
 # Verify pinned SDK inputs (docs/directx-inputs.md, docs/platform-sdk-inputs.md)
 # at configure time. Runs in script mode (-P) and as include() from
-# CMakeLists.txt (PROJECT_SOURCE_DIR set). Missing optional archives are OK
-# only where the link already tolerates their absence; a present-but-wrong
-# archive always fails. Hashes are the documented SHA-256 pins.
+# CMakeLists.txt (PROJECT_SOURCE_DIR set). Optional archives may be missing
+# only where the link tolerates it; a wrong archive always fails. Hashes are
+# the documented SHA-256 pins.
 if(NOT DEFINED PROJECT_SOURCE_DIR OR NOT PROJECT_SOURCE_DIR)
   set(PROJECT_SOURCE_DIR "${CMAKE_CURRENT_LIST_DIR}/..")
   get_filename_component(PROJECT_SOURCE_DIR "${PROJECT_SOURCE_DIR}" ABSOLUTE)

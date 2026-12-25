@@ -93,5 +93,5 @@ stateDiagram-v2
 
 ## Notes
 
-- These handlers have no replica check and no cm_SendSetHE: every peer steps its own copy from local time. The -2 state is consumed in the same call that writes it (the write and the free are in one handler pass); the model shows it as a state so the cancel path is visible.
+- These handlers have no replica check and no cm_SendSetHE: every peer steps its own copy from local time. The same handler pass writes -2 and frees the record; the model shows -2 as a state so the cancel path is visible.
 - Unlike 0x95 and 0x97 this handler tests only -2 at he_RunAhmRefineRecipe:16, so a record in state -1 is not freed: inside opening hours with the lab object free it falls through he_RunAhmRefineRecipe:24,39 and returns without rescheduling; otherwise it is rescheduled by 15 minutes (lab busy) or 1 hour (closed).

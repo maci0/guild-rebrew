@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3-weather-sky-layer-crossfade.json`](../../data/
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Terrain, sky and light](map-engine3d-terrain.md) / [Hourly weather and sky blend](d3-weather-sky-blend.md)
 
-The sky has a base cloud layer (d3_SkyLayers) and a weather layer on top (d3_WeatherSkyLayer). The weather layer's alpha byte decides which one receives the next texture. At alpha 0 the hidden weather layer gets a new texture and fades in to 0xff over 1500. At alpha 0xff the hidden base layer gets a new texture and the weather layer fades out to 0. While a fade is under way no texture is swapped.
+The sky has a base cloud layer (d3_SkyLayers) and a weather layer on top (d3_WeatherSkyLayer), whose alpha byte decides which one receives the next texture. At alpha 0 the hidden weather layer gets it and fades in to 0xff over 1500. At alpha 0xff the hidden base layer gets it and the weather layer fades out to 0. While a fade is under way no texture is swapped.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-weather-sky-layer-crossfade)
 
@@ -42,9 +42,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Base layer shown | update | `sky_active` | Weather layer fading in | A cloud picture matching the weather strength is put on the hidden weather layer and faded in. The new texture goes to the weather layer. Three ints of the table entry (+0x40, +0x44, +0x48) are copied to layer fields 0, 6 and 5. | `tex_class = lim < 0x32 ? 0 : (lim < 0x96 ? 1 : 2)`<br>`target = 0xff` | `gm_RandomMod` `strcmpi` `d3_SetSkyLayerTexture` `d3_SetSkyLayerTransition` | `d3_UpdateWeatherAndSkyBlend:61` |
+| 0 | Base layer shown | update | `sky_active` | Weather layer fading in | A cloud picture matching the weather strength is put on the hidden weather layer, which fades in. Three ints of the table entry (+0x40, +0x44, +0x48) are copied to layer fields 0, 6 and 5. | `tex_class = lim < 0x32 ? 0 : (lim < 0x96 ? 1 : 2)`<br>`target = 0xff` | `gm_RandomMod` `strcmpi` `d3_SetSkyLayerTexture` `d3_SetSkyLayerTransition` | `d3_UpdateWeatherAndSkyBlend:61` |
 | 1 | Weather layer fading in | fade-done |  | Weather layer shown | The fade is complete. The weather layer hides the base layer, which is now free for the next picture. |  |  | `d3_UpdateWeatherAndSkyBlend:89` |
-| 2 | Weather layer shown | update | `sky_active` | Weather layer fading out | A cloud picture matching the weather strength is put on the hidden base layer and the weather layer is faded away. The new texture goes to the base layer d3_SkyLayers. | `tex_class = lim < 0x32 ? 0 : (lim < 0x96 ? 1 : 2)`<br>`target = 0` | `gm_RandomMod` `strcmpi` `d3_SetSkyLayerTexture` `d3_SetSkyLayerTransition` | `d3_UpdateWeatherAndSkyBlend:89` |
+| 2 | Weather layer shown | update | `sky_active` | Weather layer fading out | A cloud picture matching the weather strength is put on the hidden base layer d3_SkyLayers and the weather layer is faded away. | `tex_class = lim < 0x32 ? 0 : (lim < 0x96 ? 1 : 2)`<br>`target = 0` | `gm_RandomMod` `strcmpi` `d3_SetSkyLayerTexture` `d3_SetSkyLayerTransition` | `d3_UpdateWeatherAndSkyBlend:89` |
 | 3 | Weather layer fading out | fade-done |  | Base layer shown | The fade is complete. Only the base layer is visible and the weather layer is free for the next picture. |  |  | `d3_UpdateWeatherAndSkyBlend:61` |
 
 ## Events

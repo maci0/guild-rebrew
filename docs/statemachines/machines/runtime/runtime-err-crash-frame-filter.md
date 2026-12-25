@@ -47,7 +47,7 @@ stateDiagram-v2
 | 3 | Expecting a caller of st[4] | frame | `calls_previous` | Expecting a caller of st[4] | Confirmed link: st[4] moves to this function and st[6] is incremented. | `chain++`<br>`emitted = 1`<br>`ret = 1` | `WriteFile` | `EmitCrashModuleLine:42` |
 | 4 | Expecting a caller of st[4] | frame | `budget > 0 && chain <= 1` | Expecting a caller of st[4] | Unconfirmed link accepted against the budget: st[4] moves to this function. | `budget--`<br>`emitted = 2`<br>`ret = 1` | `WriteFile` | `EmitCrashModuleLine:48` |
 | 5 | Expecting a caller of st[4] | frame | `all_frames` | Expecting a caller of st[4] | Printed as uncertain. st[4] keeps its value. | `emitted = 3`<br>`ret = 1` | `WriteFile` | `EmitCrashModuleLine:46` |
-| 6 | Expecting a caller of st[4] | frame |  | Expecting a caller of st[4] | The stack value looks like a return address but is not a proven caller, and the full listing option is off, so it is left out of the crash log. | `emitted = 0`<br>`ret = 0` |  | `EmitCrashModuleLine:54` |
+| 6 | Expecting a caller of st[4] | frame |  | Expecting a caller of st[4] | The stack value looks like a return address but is not a proven caller, and the full listing option is off, so the crash log omits it. | `emitted = 0`<br>`ret = 0` |  | `EmitCrashModuleLine:54` |
 
 ## Events
 

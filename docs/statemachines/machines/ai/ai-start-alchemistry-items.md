@@ -76,7 +76,7 @@ stateDiagram-v2
 | 5 | Inventory usable? | automatic | `(cnt_total == 6 && cnt_free == 0) \|\| cnt_blocked == 0xf` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_CheckEntityObjectSlots` | `ai_StartAlchemistryItems:31` |
 | 6 | Inventory usable? | automatic |  | Owns an alchemy object? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartAlchemistryItems:32` |
 | 7 | Owns an alchemy object? | automatic | `cnt_total < 6 && cnt_free == 0` | Allowed to acquire now? | The actor owns none and has a free slot, so it considers acquiring one. |  |  | `ai_StartAlchemistryItems:33` |
-| 8 | Owns an alchemy object? | automatic | `cnt_total >= 6 && cnt_free == 0` | Rejected (returns 0) | The inventory holds 6 or more items (kind 9 not counted) and none is a usable alchemy object. The earlier check only rejects exactly 6; this one also catches more than 6. Whether an inventory can hold more than 6 such items was not checked. | returns `0` |  | `ai_StartAlchemistryItems:60` |
+| 8 | Owns an alchemy object? | automatic | `cnt_total >= 6 && cnt_free == 0` | Rejected (returns 0) | The inventory holds 6 or more items (kind 9 not counted) and none is a usable alchemy object. The earlier check only rejects exactly 6. Whether an inventory can hold more than 6 such items was not checked. | returns `0` |  | `ai_StartAlchemistryItems:60` |
 | 9 | Owns an alchemy object? | automatic |  | Target by slot index | The actor owns at least one usable alchemy object and picks one at random to use. |  | `gm_RandomMod` | `ai_StartAlchemistryItems:62` |
 | 10 | Allowed to acquire now? | automatic | `game_time < 0x14` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartAlchemistryItems:35` |
 | 11 | Allowed to acquire now? | automatic | `xd <= 4` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartAlchemistryItems:38` |
@@ -126,4 +126,4 @@ stateDiagram-v2
 ## Notes
 
 - Slot order: 0x2b8, 0x2bb, 0x2bc, 0x2bf, 0x2c2, 0x2c3 (slots 0..5, need a victim), 0x2bd (slot 6, favor target), 0x2c1 (slot 7, needs 3 action points, +0x194), 0x2c4, 0x2c5, 0x2c6, 0x2ba, 0x2c0, 0x2be, 0x2b9.
-- The header comment in the C file (execution scene slot chooser) describes a different routine; the body is the alchemy pick callback registered in ai_RegisterDomizilMethods:269.
+- The header comment in the C file (execution scene slot chooser) describes a different routine; the body is the alchemy pick callback registered in ai_RegisterDomizilMethods:259.

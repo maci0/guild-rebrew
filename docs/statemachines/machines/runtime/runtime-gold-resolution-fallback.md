@@ -4,7 +4,7 @@ Generated from [`data/runtime/runtime-gold-resolution-fallback.json`](../../data
 
 [Atlas](../../README.md) / [runtime](README.md) / [All systems of the game](../app/game-systems.md) / [Runtime services overview](runtime-overview.md) / [Game window and display device setup](runtime-display-setup.md)
 
-GOLD edition only. main_CreateGameWindowAndDevice asks DirectDraw which of the three supported 16 bit resolutions exist (800x600, 1024x768, 1152x864) and keeps the configured one when the display has it. Otherwise it falls back to another supported resolution in a fixed order.
+GOLD edition only. main_CreateGameWindowAndDevice asks DirectDraw which of the three supported 16 bit resolutions exist (800x600, 1024x768, 1152x864) and keeps the configured one if the display has it. Otherwise it falls back to another in a fixed order.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/runtime-gold-resolution-fallback)
 
@@ -101,4 +101,4 @@ stateDiagram-v2
 ## Notes
 
 - The branch layout above was read from the native GOLD code. The chosen index is stored back at 0x00531de6.
-- The rest of main_CreateGameWindowAndDevice (window sizing, driver start, d2_Open) was compared with the C only at the level of the call order and is not modeled here. The GOLDTL counterpart of that part is runtime-display-setup.
+- The rest of main_CreateGameWindowAndDevice (window sizing, driver start, d2_Open) was only compared with the C at the level of the call order and is not modeled here. Its GOLDTL counterpart is runtime-display-setup.

@@ -73,7 +73,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Daily lamp fade stage](d3-daylight-lamp-stage.md): d3_DaylightLampStage counts two one-time actions per weather cycle. The first phase change gives every light-like scene node a random positive rate, and the first phase change at phase 3 or later gives them a random negative rate. The random spread keeps the lamps of a town from all changing in the same frame.
+- [Daily lamp fade stage](d3-daylight-lamp-stage.md): d3_DaylightLampStage counts two one-time actions per weather cycle. The first phase change gives every light-like scene node a random positive rate, the first at phase 3 or later a random negative one. The random spread keeps the lamps of a town from all changing in the same frame.
 - [Lightning flash and thunder](d3-lightning-flash.md): During hours marked as stormy in the hourly table gm_HourlyWeatherSlots.samples.weather_variant_by_hour, d3_UpdateLightningAndThunder rolls for a lightning strike every frame. A strike records the start tick and a length of 8 to 15 ticks and plays the thunder sample DonnerMittel_s. While the flash lasts, d3_UpdateDaylightPhase freezes the normal lighting, but only in a daylit scene context; the roll and the thunder run in every context, interiors included.
 - [Sun rays after rain](d3-sun-rays-window.md): On the town map, between 11 and 17 o'clock, when the hourly weather table had a nonzero strength for the previous hour and has zero for this one, and the minute is past 30, the sun may break through: with a chance of about one in four per frame a Sonnenstrahlen (sun rays) object is created. The hour is remembered and the rays are stopped after half past the following hour.
 

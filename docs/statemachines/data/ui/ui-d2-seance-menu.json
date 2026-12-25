@@ -5,7 +5,7 @@
   "parent": "ui-d2-seance-action",
   "subsystem": "ui",
   "kind": "sequence",
-  "summary": "Modal loop over the rent a grave form during a seance. A button press on one of the 8 grave entries stores its index and opens d2_OpenSeanceDialog. A nonzero result closes the loop with return value 1. A right click closes it with 0.",
+  "summary": "Modal loop over the rent a grave form during a seance. Pressing one of the 8 grave entries stores its index and opens d2_OpenSeanceDialog. A nonzero result closes the loop with return value 1, a right click with 0.",
   "sources": [
     {
       "function": "d2_RunSeanceMenu",
@@ -94,7 +94,7 @@
     {
       "id": "ritual",
       "label": "Ritual selection",
-      "doc": "For the chosen grave the player selects which ritual to hold. The form is hidden while d2_OpenSeanceDialog runs and shown again after it."
+      "doc": "For the chosen grave the player selects the ritual. The form is hidden while d2_OpenSeanceDialog runs, then shown again."
     },
     {
       "id": "closed",
@@ -170,7 +170,7 @@
       "event": "frame",
       "guard": "close_requested",
       "src": "d2_RunSeanceMenu:28",
-      "doc": "The close request takes effect and the return value goes back to the caller. This function does not destroy the form; d2_RunSeanceAction does that after it returns."
+      "doc": "The close request takes effect and the return value goes back to the caller, d2_RunSeanceAction, which then destroys the form; this function does not."
     },
     {
       "from": "menu",

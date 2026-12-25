@@ -149,13 +149,13 @@
       "id": "c-cost",
       "label": "Cost within 22% of treasury?",
       "kind": "choice",
-      "doc": "Stirring up a riot costs 1% of the actor's wealth, at least 160. The actor spends at most 22% of its treasury on it."
+      "doc": "Stirring up a riot costs 1% of the actor's wealth, at least 160. The actor spends at most 22% of its treasury."
     },
     {
       "id": "c-target",
       "label": "Target found?",
       "kind": "choice",
-      "doc": "The actor looks for a building whose owner it dislikes as place for the riot. Ownership mode 6 of the building filter accepts only buildings that have an owner other than the actor."
+      "doc": "The actor looks for a building whose owner it dislikes as riot place. Ownership mode 6 of the building filter accepts only buildings that have an owner other than the actor."
     },
     {
       "id": "c-resolve",

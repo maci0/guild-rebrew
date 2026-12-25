@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-shp-scaled-shape-draw.json`](../../data/ui/ui-shp-sc
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Surfaces, shapes and start-up](map-ui-drawing.md)
 
-Draws one shape of a shape bank scaled down by an integer factor. The call checks the bank and the index, then, unless drawing is suppressed, routes by the shape's type byte and by the sign of the scale argument. It also records the scaled size of the last shape.
+Draws one shape of a shape bank scaled down by an integer factor. The call checks the bank and the index, then, unless drawing is suppressed, routes by the shape's type byte and the sign of the scale argument. It also records the last shape's scaled size.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-shp-scaled-shape-draw)
 
@@ -89,5 +89,5 @@ stateDiagram-v2
 
 ## Notes
 
-- For shape types 0, 1 and 2 the function returns from inside the switch, so d2_RenderSurfaceWidth is not restored and the last drawn size is not updated. The size is recorded only when drawing is suppressed or the type is above 2.
+- For shape types 0, 1 and 2 the function returns from inside the switch, so d2_RenderSurfaceWidth is not restored. The last drawn size is recorded only when drawing is suppressed or the type is above 2.
 - The function has a GOLDTL address only (0x00479c30, RELOC).

@@ -48,14 +48,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Free slot | add |  | 1 Open | Somebody commits a crime and it is recorded with culprit and victim, so it can be brought to court. The 0x2d byte record is copied from the packet. cm_SendAddStraftat writes 1 into the state field before sending (cm_SendAddStraftat:8). | `count = law_count` | `cm_FindFreeCrimeSlot` `gm_AddNeighborhoodLawEffect` `gs_AddBeweis` | `cm_ExAddStraftat:27` |
+| 0 | 0 Free slot | add |  | 1 Open | A crime is recorded with culprit and victim, so it can be brought to court. The 0x2d byte record is copied from the packet. cm_SendAddStraftat writes 1 into the state field before sending (cm_SendAddStraftat:8). | `count = law_count` | `cm_FindFreeCrimeSlot` `gm_AddNeighborhoodLawEffect` `gs_AddBeweis` | `cm_ExAddStraftat:27` |
 | 1 | 1 Open | claim | `linked` | Claimed by a trial | A trial starts and takes this crime as one of its charges, because the accuser holds evidence for it. | `ret = 1` |  | `cm_UpdateStraftatState:16` |
 | 2 | 1 Open | claim |  | 1 Open | A trial starts but the accuser has no evidence for this crime. It stays open. | `ret = 0` |  | `cm_UpdateStraftatState:15` |
 | 3 | Claimed by a trial | release |  | 1 Open | The trial is over or was cancelled. Its charges become ordinary open crimes again. Every record whose state equals the given action id returns to 1. | `ret = 1` |  | `cm_UpdateStraftatState:28` |
 | 4 | 1 Open | remove | `count > 1 && !force` | 1 Open | A round has ended and the crime is not yet old enough to expire. Its remaining lifetime drops by one and the record stays. | `count--`<br>`ret = 2` |  | `gs_RemoveStraftat:15` |
 | 5 | 1 Open | remove |  | 0 Free slot | The crime is forgotten: it expired, was pardoned or was dealt with. Its evidence becomes worthless. | `count = 0`<br>`ret = 0` | `cm_SubtractCrimeGrid` `he_NotifyStraftatExpired` | `gs_RemoveStraftat:37` |
 | 6 | Claimed by a trial | remove | `count > 1 && !force` | Claimed by a trial | A normal removal reaches a crime that a trial claimed. Its lifetime still drops by one, and while it is not used up the record stays. | `count--`<br>`ret = 2` |  | `gs_RemoveStraftat:15` |
-| 7 | Claimed by a trial | remove | `!force` | Claimed by a trial | The lifetime of a claimed crime is used up, but a crime that is being tried cannot be removed in the normal way. | `count = 0`<br>`ret = 1` |  | `gs_RemoveStraftat:18` |
+| 7 | Claimed by a trial | remove | `!force` | Claimed by a trial | The lifetime of a claimed crime is used up, but a crime being tried cannot be removed in the normal way. | `count = 0`<br>`ret = 1` |  | `gs_RemoveStraftat:18` |
 | 8 | Claimed by a trial | remove |  | 0 Free slot | The crime is removed by force although a trial claimed it, because the trial no longer exists. | `count = 0`<br>`ret = 0` | `cm_SubtractCrimeGrid` | `gs_RemoveStraftat:37` |
 | 9 | 0 Free slot | remove |  | 0 Free slot | A removal names a crime that is already gone. No record with that id. | `ret = 3` |  | `gs_RemoveStraftat:9` |
 | 10 | 1 Open | init |  | 0 Free slot | A new game starts with an empty crime list. | `count = 0` |  | `cm_InitCrimeRecords:10` |

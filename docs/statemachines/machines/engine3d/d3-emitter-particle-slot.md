@@ -57,15 +57,15 @@ stateDiagram-v2
 | 2 | Fading in | step | `age < fade_in_end` | Fading in | The particle is young: its opacity rises with age so it does not pop into view. |  |  | `d3_StepParticleEmitter:149` |
 | 3 | Fading in | step | `age < fade_out_start` | Full opacity | The particle is in the middle of its life and is shown at the full opacity of the emitter. |  |  | `d3_StepParticleEmitter:153` |
 | 4 | Fading in | step | `age < life_end` | Fading out | The particle is old: its opacity falls linearly to 0 at the end of its lifetime. |  |  | `d3_StepParticleEmitter:156` |
-| 5 | Fading in | step |  | Empty slot | The lifetime is over. The slot is released and counted, which is what lets a one-shot emitter finish. | `expired++` |  | `d3_StepParticleEmitter:161` |
+| 5 | Fading in | step |  | Empty slot | The lifetime is over. The slot is released and counted, which lets a one-shot emitter finish. | `expired++` |  | `d3_StepParticleEmitter:161` |
 | 6 | Full opacity | step | `age < fade_in_end` | Fading in | The particle is young: its opacity rises with age so it does not pop into view. |  |  | `d3_StepParticleEmitter:149` |
 | 7 | Full opacity | step | `age < fade_out_start` | Full opacity | The particle is in the middle of its life and is shown at the full opacity of the emitter. |  |  | `d3_StepParticleEmitter:153` |
 | 8 | Full opacity | step | `age < life_end` | Fading out | The particle is old: its opacity falls linearly to 0 at the end of its lifetime. |  |  | `d3_StepParticleEmitter:156` |
-| 9 | Full opacity | step |  | Empty slot | The lifetime is over. The slot is released and counted, which is what lets a one-shot emitter finish. | `expired++` |  | `d3_StepParticleEmitter:161` |
+| 9 | Full opacity | step |  | Empty slot | The lifetime is over. The slot is released and counted, which lets a one-shot emitter finish. | `expired++` |  | `d3_StepParticleEmitter:161` |
 | 10 | Fading out | step | `age < fade_in_end` | Fading in | The particle is young: its opacity rises with age so it does not pop into view. |  |  | `d3_StepParticleEmitter:149` |
 | 11 | Fading out | step | `age < fade_out_start` | Full opacity | The particle is in the middle of its life and is shown at the full opacity of the emitter. |  |  | `d3_StepParticleEmitter:153` |
 | 12 | Fading out | step | `age < life_end` | Fading out | The particle is old: its opacity falls linearly to 0 at the end of its lifetime. |  |  | `d3_StepParticleEmitter:156` |
-| 13 | Fading out | step |  | Empty slot | The lifetime is over. The slot is released and counted, which is what lets a one-shot emitter finish. | `expired++` |  | `d3_StepParticleEmitter:161` |
+| 13 | Fading out | step |  | Empty slot | The lifetime is over. The slot is released and counted, which lets a one-shot emitter finish. | `expired++` |  | `d3_StepParticleEmitter:161` |
 
 ## Events
 

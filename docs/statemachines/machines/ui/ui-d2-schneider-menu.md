@@ -69,7 +69,7 @@ stateDiagram-v2
 | `click-meisterbrief` | Click ob_MEISTERBRIEF | The player clicks the Meisterbrief (master craftsman certificate). |
 | `click-rohstoffe` | Click contact_ROHSTOFFE_SUCHEN_SCHNEIDER | The player clicks the hot spot for searching raw materials. |
 | `click-plausch` | Click contact_PLAUSCH | The player clicks the Plausch (chat) hot spot. |
-| `loop-end` | main_RunFrameLoop returns 0 | The shared frame loop returns 0, which ends the menu. What ends it is decided inside main_RunFrameLoop and is not visible in this function. |
+| `loop-end` | main_RunFrameLoop returns 0 | The shared frame loop returns 0, which ends the menu. The cause is decided inside main_RunFrameLoop and is not visible here. |
 
 ## Variables
 
@@ -87,5 +87,5 @@ stateDiagram-v2
 
 ## Notes
 
-- The local handle names in the C file (stats, family, title, diary, info, trade, build) do not match their strings. The strings were read from the GOLDTL listing at 0x005e51f0: contact_LAGER, contact_TRANSPORT, ob_PERSONALBUCH, ob_MEISTERBRIEF, contact_PRODUKTION_SCHNEIDER, contact_ROHSTOFFE_SUCHEN_SCHNEIDER, contact_PLAUSCH.
+- The local handle names in the C file (stats, family, title, diary, info, trade, build) do not match their strings, read from the GOLDTL listing at 0x005e51f0: contact_LAGER, contact_TRANSPORT, ob_PERSONALBUCH, ob_MEISTERBRIEF, contact_PRODUKTION_SCHNEIDER, contact_ROHSTOFFE_SUCHEN_SCHNEIDER, contact_PLAUSCH.
 - The click dispatch does not test the flag bits. The guards model the case where the entry is currently registered.

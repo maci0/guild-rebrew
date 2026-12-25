@@ -4,7 +4,7 @@ Generated from [`data/actions/he-run-suchen.json`](../../data/actions/he-run-suc
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
 
-Runs action kind 8. Workers of a building search for a good. he_StartSuchen sets the due time four hours plus up to 59 minutes after the start. When it is due the found amount is credited through cm_SendSellObjekt, the owner is told and the workers are released. Kind 0x08 is HE_VORKOMMEN_SUCHEN (search for deposits) in he_ActionNames.
+Runs action kind 8 (0x08, HE_VORKOMMEN_SUCHEN, search for deposits, in he_ActionNames). Workers of a building search for a good. he_StartSuchen sets the due time four hours plus up to 59 minutes after the start. When due, the found amount is credited through cm_SendSellObjekt, the owner is told and the workers are released.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/he-run-suchen)
 
@@ -40,14 +40,14 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | 0 Started | `0` | initial | The search job was just created; the first call only moves it to the searching state. |  |
 | 1 Searching | `1` | normal | The workers are out searching until the due time. |  |
-| -1/-2 Cancel requested | `-1, -2` | normal | A cancel or abort request is stored in action_state and is handled on the next call. Every entity slot whose assigned action is this record is released with he_AssignActionSlot(0, ...), then the record is freed. |  |
+| -1/-2 Cancel requested | `-1, -2` | normal | A cancel or abort request is stored in action_state. The next call releases every entity slot whose assigned action is this record with he_AssignActionSlot(0, ...), then frees the record. |  |
 | Freed |  | final | The action is over: he_FreeAction released the record and its slot can be reused. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | cancel |  | -1/-2 Cancel requested | Someone outside the handler asks the action to stop: the game cancels it (-1) or the entity's actions are cleared (-2). |  |  | `he_RunSuchen:57` |
+| 0 | any state | cancel |  | -1/-2 Cancel requested | Code outside the handler requests a stop: the game cancels it (-1) or the entity's actions are cleared (-2). |  |  | `he_RunSuchen:57` |
 | 1 | -1/-2 Cancel requested | step |  | Freed | Search cancelled: the workers go back to being free and nothing is credited. |  | `he_AssignActionSlot` `he_FreeAction` | `he_RunSuchen:69` |
 | 2 | 0 Started | step |  | 1 Searching | First call after creation: the search begins. |  |  | `he_RunSuchen:11` |
 | 3 | 1 Searching | step | `workers == 0` | Freed | No workers: freed without releasing slots. |  | `he_FreeAction` | `he_RunSuchen:14` |

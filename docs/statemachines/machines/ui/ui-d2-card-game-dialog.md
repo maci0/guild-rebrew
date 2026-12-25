@@ -117,12 +117,12 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Card game bet gauge](ui-d2-card-game-bet-gauge.md): The slider with which the player sets a bet in the tavern card game. It is created the first time it is asked for and only made visible afterwards.
-- [Card game dialog: per round state handling](ui-d2-card-game-dialog-round.md): What the card game dialog does in each state of the round sequencer. Display states advance on their own in the next frame; betting and exchange states wait for a button.
+- [Card game bet gauge](ui-d2-card-game-bet-gauge.md): The slider with which the player sets a bet in the tavern card game. It is created on first request and only made visible afterwards.
+- [Card game dialog: per round state handling](ui-d2-card-game-dialog-round.md): What the card game dialog does in each round sequencer state. Display states advance on their own in the next frame; betting and exchange states wait for a button.
 
 ## Notes
 
 - The transitions were read from GoldTL 0x005e6e00 and agree with the C body.
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
 - Both loops pass 0x777c7 as loop flags to main_RunFrameLoop.
-- The return value is 1 for every exit from the round loop, including a quit before the round is settled.
+- Every exit from the round loop returns 1, including a quit before the round is settled.

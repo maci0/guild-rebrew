@@ -123,7 +123,7 @@
         "progress = 0"
       ],
       "src": "d3_SetSkyLayerTransition:1",
-      "doc": "A new fade begins from whatever opacity the layer shows right now, so a fade interrupted halfway does not jump."
+      "doc": "A new fade begins from the layer's current opacity, so a fade interrupted halfway does not jump."
     },
     {
       "from": "*",

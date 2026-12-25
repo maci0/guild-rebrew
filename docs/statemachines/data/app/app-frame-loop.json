@@ -150,7 +150,7 @@
     {
       "id": "mouse",
       "label": "Poll mouse",
-      "doc": "The mouse movement and clicks since the last poll are read for the coming frames and the view centre is updated. Calls io_PollMouseInput and d2_UpdateViewportCenter.",
+      "doc": "Mouse movement and clicks since the last poll are read for the coming frames and the view centre is updated (io_PollMouseInput, d2_UpdateViewportCenter).",
       "machine": "app-io-mouse-event-dispatch"
     },
     {
@@ -168,7 +168,7 @@
     {
       "id": "round-end",
       "label": "Round end and mission checks",
-      "doc": "The game checks whether the day is over and whether the active mission has ended. main_FrameCounter goes up by one, then the round end request is tested and the mission turn end dialog is shown when a mission is active.",
+      "doc": "The game checks whether the day is over and the active mission has ended. main_FrameCounter goes up by one, then the round end request is tested and, with a mission active, the mission turn end dialog is shown.",
       "machine": "app-round-end-request"
     },
     {

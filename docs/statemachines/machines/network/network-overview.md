@@ -39,9 +39,9 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | No traffic |  | initial | No socket changes its state. |  |
 | Client TCP connection to the server |  | normal | The game client's single TCP connection to the game server. nt_ConnectTcp opens it at game start, nt_Recv and nt_FlushSend close it on a socket error or when the server closes, and nt_CloseClientConnection closes it at shutdown. | [Client TCP connection to the server](net-client-connection.md) |
-| Client UDP broadcast socket |  | normal | A UDP socket the client opens once when it hosts a network session. The game uses it to broadcast leaderboard records on port 0x3039 (12345). It is closed at game shutdown. | [Client UDP broadcast socket](net-broadcast-socket.md) |
+| Client UDP broadcast socket |  | normal | A UDP socket the client opens once when it hosts a network session, to broadcast leaderboard records on port 0x3039 (12345). It is closed at game shutdown. | [Client UDP broadcast socket](net-broadcast-socket.md) |
 | LAN server discovery |  | normal | How a client finds servers on the local network. A server in its lobby broadcasts a 0x6a byte session record to UDP port 0x3039 every 3 seconds. | [LAN server discovery](net-server-discovery.md) |
-| Server download state |  | normal | The server's buffer for the savegame that travels from the host through the server to the other clients. srv_LoadBuf fills it from the host's upload, srv_RecvGame parses it, the send loop of ServerMainThread reads it for each client and then frees it. | [Server download state (DOWNLOAD_STATE)](net-download-state.md) |
+| Server download state |  | normal | The server's buffer for the savegame travelling from the host to the other clients. srv_LoadBuf fills it from the host's upload, srv_RecvGame parses it, the send loop of ServerMainThread reads it for each client and then frees it. | [Server download state (DOWNLOAD_STATE)](net-download-state.md) |
 
 ## Transitions
 
@@ -78,10 +78,10 @@ stateDiagram-v2
 ## Sub-machines
 
 - [Client TCP connection to the server](net-client-connection.md): The game client's single TCP connection to the game server. nt_ConnectTcp opens it at game start, nt_Recv and nt_FlushSend close it on a socket error or when the server closes, and nt_CloseClientConnection closes it at shutdown. The command layer tests nt_ClientSocket and nt_ConnectionClosed to tell single player, connected and lost.
-- [Client UDP broadcast socket](net-broadcast-socket.md): A UDP socket the client opens once when it hosts a network session. The game uses it to broadcast leaderboard records on port 0x3039 (12345). It is closed at game shutdown.
+- [Client UDP broadcast socket](net-broadcast-socket.md): A UDP socket the client opens once when it hosts a network session, to broadcast leaderboard records on port 0x3039 (12345). It is closed at game shutdown.
 - [LAN server discovery](net-server-discovery.md): How a client finds servers on the local network. A server in its lobby broadcasts a 0x6a byte session record to UDP port 0x3039 every 3 seconds. The server browser listens on that port for 3000 ms, keeps one entry per sender address and stops early when its list of 8 is full.
-- [Server download state (DOWNLOAD_STATE)](net-download-state.md): The server's buffer for the savegame that travels from the host through the server to the other clients. srv_LoadBuf fills it from the host's upload, srv_RecvGame parses it, the send loop of ServerMainThread reads it for each client and then frees it.
+- [Server download state (DOWNLOAD_STATE)](net-download-state.md): The server's buffer for the savegame travelling from the host to the other clients. srv_LoadBuf fills it from the host's upload, srv_RecvGame parses it, the send loop of ServerMainThread reads it for each client and then frees it.
 
 ## Notes
 
-- This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time.
+- A map of the parts below, showing what activates each. Parts that run independently of each other can be active at the same time in the game; the map follows one at a time.

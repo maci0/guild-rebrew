@@ -14,8 +14,8 @@ experiment. See [current work](TODO.md) for the latest snapshot and
 | [2026-11-05 documentation](archive/2026-11-05-documentation.tar.xz) | Guides, notebooks, work queue, handoffs and status graphics |
 
 Section and finding numbers in source comments and vendor patches refer to the
-matching `docs/<name>.md` member of the 2026-11-05 archive, even when an older
-comment omits the `archived` qualifier. Comments covered by reviewed source
+matching `docs/<name>.md` member of the 2026-11-05 archive, even where an older
+comment omits `archived`. Comments covered by reviewed source
 provenance stay verbatim. Read their compiler-search claims as results of the
 recorded probes, under the limits in [negative results](codegen-walls.md).
 
@@ -29,8 +29,8 @@ tar -xOf docs/archive/2026-11-05-documentation.tar.xz docs/msvc6-c-shapes.md | l
 ## Local receipts
 
 Research receipts for the 1.13.0 round (2026-11-14) are under
-`../guild-rebrew-archive/2026-11-14/`, relative to the checkout root. Former
-`.scratch/` paths are under `scratch/` there. This directory is local to the checkout host.
+`../guild-rebrew-archive/2026-11-14/`, relative to the checkout root and local to
+the checkout host. Former `.scratch/` paths are under `scratch/` there.
 
 The 2026-11-05 and 2026-11-13 receipt archives were deleted on 2026-11-14.
 Provenance preserves the recorded results. Review any recovered candidate before

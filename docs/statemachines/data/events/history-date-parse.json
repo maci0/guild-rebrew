@@ -5,7 +5,7 @@
   "parent": "history-text-reader",
   "subsystem": "events",
   "kind": "sequence",
-  "summary": "hst_ParseDate reads a ten character date label DD.MM.YYYY from the history file. The year is returned relative to 1400. A day or month of 00 means the exact day or month is not known, and the displayed date becomes shorter.",
+  "summary": "hst_ParseDate reads a ten character date label DD.MM.YYYY from the history file. The year is returned relative to 1400. A day or month of 00 means it is not known, and the displayed date becomes shorter.",
   "sources": [
     {
       "function": "hst_ParseDate",
@@ -141,7 +141,7 @@
       "guard": "length != 10",
       "returns": "0",
       "doc": "The label is ordinary text. The message 'Label is not a <<DATE>>' is formatted but not shown anywhere.",
-      "src": "hst_ParseDate:212"
+      "src": "hst_ParseDate:206"
     },
     {
       "from": "check",
@@ -167,7 +167,7 @@
         "style = 4"
       ],
       "doc": "The caller only needs the year.",
-      "src": "hst_ParseDate:101"
+      "src": "hst_ParseDate:99"
     },
     {
       "from": "output",
@@ -180,7 +180,7 @@
         "io_FormatTextBuffer"
       ],
       "doc": "Only the year is known: the line reads town name and year.",
-      "src": "hst_ParseDate:104"
+      "src": "hst_ParseDate:102"
     },
     {
       "from": "output",
@@ -193,7 +193,7 @@
         "io_FormatTextBuffer"
       ],
       "doc": "The day is unknown: the line reads town name, month name and year.",
-      "src": "hst_ParseDate:109"
+      "src": "hst_ParseDate:107"
     },
     {
       "from": "output",
@@ -205,7 +205,7 @@
         "io_FormatTextBuffer"
       ],
       "doc": "The full date is known and is written with the town name in front.",
-      "src": "hst_ParseDate:118"
+      "src": "hst_ParseDate:116"
     },
     {
       "from": "remember",
@@ -216,14 +216,14 @@
       ],
       "returns": "1",
       "doc": "The date becomes the key of the current event for the KOMMENTARE (commentary) command.",
-      "src": "hst_ParseDate:127"
+      "src": "hst_ParseDate:125"
     },
     {
       "from": "remember",
       "to": "done",
       "returns": "1",
       "doc": "The date is only used by the caller.",
-      "src": "hst_ParseDate:210"
+      "src": "hst_ParseDate:204"
     }
   ],
   "notes": [

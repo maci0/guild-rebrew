@@ -4,7 +4,7 @@ Generated from [`data/offices/amt-office-table-lifecycle.json`](../../data/offic
 
 [Atlas](../../README.md) / [offices](README.md) / [All systems of the game](../app/game-systems.md) / [Offices and court overview](offices-overview.md)
 
-Lifecycle of the 42 entry office table (Aemter). It is reset to empty slots, filled once at game start or from a savegame, and written back on save. Each slot is 0x18 bytes: id, holder id, office role, applicant count, status, setter id.
+The 42 entry office table (Aemter) is reset to empty slots, filled once at game start or from a savegame, and written back on save. Each slot is 0x18 bytes: id, holder id, office role, applicant count, status, setter id.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/amt-office-table-lifecycle)
 
@@ -102,7 +102,7 @@ stateDiagram-v2
 
 ## Notes
 
-- srv_InitBuildingTypeTable is the recovered name of the office table reset. The name is misleading, the body only touches the office table.
+- srv_InitBuildingTypeTable, the recovered name of the office table reset, is misleading: the body only touches the office table.
 - The server loader (SERVER 0x1000baf0) has the same checks and logs a message per failed field through LogMessageInternal. The client loader fails silently.
 - amt_fio_SaveAemter formats the text 'amt_fio_SaveAemter(): count is %i' into a local buffer and never uses it.
 - A savegame older than 0x10051 fills 37 slots. Slots 37 to 41 (roles 0x23 to 0x27) then keep their reset values.

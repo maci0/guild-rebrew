@@ -60,7 +60,7 @@ stateDiagram-v2
 | 5 | Skilled enough for an own informant? | automatic | `stat_level != 0 && rank > 2 && first_type == 4 && second_type == 1` | Selected (returns 0x32) | Preset request is accepted unchanged. | `ret = 0x32`<br>returns `0x32` |  | `ai_StartDunkleEcke:19` |
 | 6 | Skilled enough for an own informant? | automatic | `stat_level != 0 && rank > 2 && target_ok` | Selected (returns 0x32) | The actor is skilled and can send an informant out from its own tavern. | `ret = 0x32`<br>returns `0x32` | `ai_FindDunkleEckeTarget` | `ai_StartDunkleEcke:22` |
 | 7 | Skilled enough for an own informant? | automatic |  | Evidence on sale? | No informant can be sent, so the actor looks for evidence on sale instead. |  |  | `ai_StartDunkleEcke:27` |
-| 8 | Evidence on sale? | automatic | `crime_ok` | Selected (returns 0x32) | The character found a Dunkle Ecke (dark corner) in somebody else's tavern. Half of the time it will buy the evidence of a crime offered there, otherwise it only notes the visit. | `ret = 0x32`<br>returns `0x32` | `ai_FindDunkleEckeStraftat` | `ai_StartDunkleEcke:28` |
+| 8 | Evidence on sale? | automatic | `crime_ok` | Selected (returns 0x32) | The character found a Dunkle Ecke (dark corner) in somebody else's tavern. Half of the time it will buy the crime evidence offered there, otherwise it only notes the visit. | `ret = 0x32`<br>returns `0x32` | `ai_FindDunkleEckeStraftat` | `ai_StartDunkleEcke:28` |
 | 9 | Evidence on sale? | automatic |  | Rejected (returns 0) | Neither an informant nor evidence on sale is available. | returns `0` |  | `ai_StartDunkleEcke:33` |
 
 ## Events

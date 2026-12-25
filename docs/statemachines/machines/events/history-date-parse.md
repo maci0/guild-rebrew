@@ -4,7 +4,7 @@ Generated from [`data/events/history-date-parse.json`](../../data/events/history
 
 [Atlas](../../README.md) / [events](README.md) / [All systems of the game](../app/game-systems.md) / [Event scripts overview](events-overview.md) / [Town chronicle reader](history-text-reader.md)
 
-hst_ParseDate reads a ten character date label DD.MM.YYYY from the history file. The year is returned relative to 1400. A day or month of 00 means the exact day or month is not known, and the displayed date becomes shorter.
+hst_ParseDate reads a ten character date label DD.MM.YYYY from the history file. The year is returned relative to 1400. A day or month of 00 means it is not known, and the displayed date becomes shorter.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/history-date-parse)
 
@@ -53,15 +53,15 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Check the label | automatic | `!enabled \|\| !label_ok` | Not a date | No history text is loaded, or the label is missing or too long. | returns `0` |  | `hst_ParseDate:18` |
-| 1 | Check the label | automatic | `length != 10` | Not a date | The label is ordinary text. The message 'Label is not a <<DATE>>' is formatted but not shown anywhere. | returns `0` |  | `hst_ParseDate:212` |
+| 1 | Check the label | automatic | `length != 10` | Not a date | The label is ordinary text. The message 'Label is not a <<DATE>>' is formatted but not shown anywhere. | returns `0` |  | `hst_ParseDate:206` |
 | 2 | Check the label | automatic |  | Choose the date line | Day, month and year are cut out of the label at positions 0, 3 and 6; 0x578 is the year 1400. |  |  | `hst_ParseDate:55` |
 | 3 | Choose the date line | automatic | `(flags & 4) != 0` | Remember the date | The caller wants the label unchanged, to compare it with another date. | `style = 3` |  | `hst_ParseDate:56` |
-| 4 | Choose the date line | automatic | `(flags & 2) == 0` | Remember the date | The caller only needs the year. | `style = 4` |  | `hst_ParseDate:101` |
-| 5 | Choose the date line | automatic | `month == 0` | Remember the date | Only the year is known: the line reads town name and year. | `style = 2` | `io_FormatTextBuffer` | `hst_ParseDate:104` |
-| 6 | Choose the date line | automatic | `day == 0` | Remember the date | The day is unknown: the line reads town name, month name and year. | `style = 1` | `io_FormatTextBuffer` | `hst_ParseDate:109` |
-| 7 | Choose the date line | automatic |  | Remember the date | The full date is known and is written with the town name in front. | `style = 0` | `io_FormatTextBuffer` | `hst_ParseDate:118` |
-| 8 | Remember the date | automatic | `(flags & 1) != 0` | Date read | The date becomes the key of the current event for the KOMMENTARE (commentary) command. | `remembered = 1`<br>returns `1` |  | `hst_ParseDate:127` |
-| 9 | Remember the date | automatic |  | Date read | The date is only used by the caller. | returns `1` |  | `hst_ParseDate:210` |
+| 4 | Choose the date line | automatic | `(flags & 2) == 0` | Remember the date | The caller only needs the year. | `style = 4` |  | `hst_ParseDate:99` |
+| 5 | Choose the date line | automatic | `month == 0` | Remember the date | Only the year is known: the line reads town name and year. | `style = 2` | `io_FormatTextBuffer` | `hst_ParseDate:102` |
+| 6 | Choose the date line | automatic | `day == 0` | Remember the date | The day is unknown: the line reads town name, month name and year. | `style = 1` | `io_FormatTextBuffer` | `hst_ParseDate:107` |
+| 7 | Choose the date line | automatic |  | Remember the date | The full date is known and is written with the town name in front. | `style = 0` | `io_FormatTextBuffer` | `hst_ParseDate:116` |
+| 8 | Remember the date | automatic | `(flags & 1) != 0` | Date read | The date becomes the key of the current event for the KOMMENTARE (commentary) command. | `remembered = 1`<br>returns `1` |  | `hst_ParseDate:125` |
+| 9 | Remember the date | automatic |  | Date read | The date is only used by the caller. | returns `1` |  | `hst_ParseDate:204` |
 
 ## Variables
 

@@ -59,7 +59,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The dialog function has not been called. Nothing of it is on screen. |  |
 | Derive mode |  | choice | The game decides which Meisterbrief screen fits this workshop and this player. |  |
-| Queued action override |  | choice | The game looks for a Meisterbrief request that is already under way for this building. |  |
+| Queued action override |  | choice | The game looks for a Meisterbrief request already under way for this building. |  |
 | Route by mode |  | choice | The derived mode selects the dialog function. |  |
 | 0x10 Confirm, level reached | `0x10` | normal | d2_ConfirmMeisterbrief(building, 0x10). | [Meisterbrief request dialog](ui-d2-confirm-meisterbrief-dialog.md) |
 | 0x20 Confirm, level not listed | `0x20` | normal | d2_ConfirmMeisterbrief(building, 0x20). | [Meisterbrief request dialog](ui-d2-confirm-meisterbrief-dialog.md) |
@@ -77,7 +77,7 @@ stateDiagram-v2
 | 1 | Not running | open |  | Derive mode | The player opened the Meisterbrief option of an own workshop. | `mode = 0` | `gm_FindBuildingOwner` | `d2_OpenMeisterbriefDialog:14` |
 | 2 | Derive mode | automatic | `proto_class == 5 \|\| proto_class == 9` | Queued action override | Banks (class 5) and storehouses (class 9) always get the plain information screen. | `mode = 0x40` |  | `d2_OpenMeisterbriefDialog:17` |
 | 3 | Derive mode | automatic | `has_owner_record` | Queued action override | The workshop already has an owner record, so the production settings open instead of a request. | `mode = 0x30` |  | `d2_OpenMeisterbriefDialog:20` |
-| 4 | Derive mode | automatic | `level_listed` | Queued action override | The player's skill level is one of the levels the workshop accepts. The request can be confirmed with a single button. | `mode = 0x10` | `gm_MapEntityStatRange` `gm_CheckStatLevel` | `d2_OpenMeisterbriefDialog:30` |
+| 4 | Derive mode | automatic | `level_listed` | Queued action override | The workshop accepts the player's skill level. The request can be confirmed with a single button. | `mode = 0x10` | `gm_MapEntityStatRange` `gm_CheckStatLevel` | `d2_OpenMeisterbriefDialog:30` |
 | 5 | Derive mode | automatic |  | Queued action override | The player's skill level is not listed for this workshop. The request dialog offers confirm and decline. | `mode = 0x20` | `gm_MapEntityStatRange` `gm_CheckStatLevel` | `d2_OpenMeisterbriefDialog:24` |
 | 6 | Queued action override | automatic | `action_queued` | Route by mode | A request for this building is already queued, so the player only sees the pending notice. | `mode = 0x50` | `he_StartHandlungSearch` `he_fn_Handlung` | `d2_OpenMeisterbriefDialog:37` |
 | 7 | Queued action override | automatic |  | Route by mode | No request is queued. The mode from the previous step stands. |  | `he_StartHandlungSearch` `he_fn_Handlung` | `d2_OpenMeisterbriefDialog:36` |

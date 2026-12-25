@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 834 378" width="834" height="378" role="img" aria-labelledby="t d" data-machine="ui-d2-produktion-stock-slot" data-key="aec92d618273" data-body="0 74 834 304">
-<title id="t">Produktion stock grid slot</title><desc id="d">Ownership of one of the 16 stock tiles of the Produktion (production) grids. A stored item type claims the first free slot and keeps it while the type stays in storage. The tile elements of a claimed slot are handled by ui-d2-produktion-slot-tile.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 834 378" width="834" height="378" role="img" aria-labelledby="t d" data-machine="ui-d2-produktion-stock-slot" data-key="f33b5797b304" data-body="0 74 834 304">
+<title id="t">Produktion stock grid slot</title><desc id="d">Ownership of one of the 16 stock tiles of the Produktion (production) grids. A stored item type claims the first free slot and keeps it while the type stays in storage. ui-d2-produktion-slot-tile handles a claimed slot's tile elements.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

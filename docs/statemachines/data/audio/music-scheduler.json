@@ -128,7 +128,7 @@
     {
       "id": "silence",
       "label": "No current track",
-      "doc": "No background piece plays. Either nothing has been chosen yet or the scheduler waits out a silent pause before the next piece."
+      "doc": "No background piece plays: either nothing has been chosen yet or the scheduler waits out a silent pause."
     },
     {
       "id": "pick",
@@ -158,7 +158,7 @@
       "actions": [
         "season_known = !to_spring"
       ],
-      "doc": "msx_LastMusicSeason is 0, either on the first call or because the season ending is spring: the new season is only recorded and no music is stopped. The state does not change in the game; the simulator starts in silence.",
+      "doc": "msx_LastMusicSeason is 0, either on the first call or because spring is ending: the new season is only recorded and no music is stopped. The state does not change in the game; the simulator starts in silence.",
       "src": "msx_StopOutdoorTrackOnSeason:55"
     },
     {
@@ -173,7 +173,7 @@
       "calls": [
         "msx_StopTrack"
       ],
-      "doc": "The season has changed, so the outdoor piece of the old season fades out and a new one can follow. Outdoor group: score -= 0x1e, active = 0, remembered name cleared. The track fades out, its name goes to msx_LastOutdoorTrackName and msx_PauseStartTime is set to 1.",
+      "doc": "The season has changed, so the old season's outdoor piece fades out and a new one can follow. Outdoor group: score -= 0x1e, active = 0, remembered name cleared. The track's name goes to msx_LastOutdoorTrackName and msx_PauseStartTime is set to 1.",
       "src": "msx_StopOutdoorTrackOnSeason:42"
     },
     {
@@ -229,7 +229,7 @@
         "paused = 1"
       ],
       "src": "msx_StopOutdoorTrackOnSeason:74",
-      "doc": "The outdoor piece played to its end. A silent pause starts whose length depends on the music frequency option: the lower the frequency, the longer the pause (up to 4 minutes)."
+      "doc": "The outdoor piece played to its end. A silent pause starts; the lower the music frequency option, the longer it lasts (up to 4 minutes)."
     },
     {
       "from": "silence",
@@ -247,7 +247,7 @@
       "to": "pick",
       "event": "location-change",
       "guard": "enabled && roll < score && !covered",
-      "doc": "The player has moved and chance decides that the running piece is interrupted. Random decision to interrupt the running track. msx_LastLocationCheckTick = now.",
+      "doc": "The player has moved and a random decision interrupts the running track. msx_LastLocationCheckTick = now.",
       "src": "msx_StopOutdoorTrackOnSeason:134"
     },
     {
@@ -272,7 +272,7 @@
       "event": "location-change",
       "guard": "enabled",
       "src": "msx_StopOutdoorTrackOnSeason:138",
-      "doc": "The player changed location but the roll decided to keep the outdoor piece. The next check comes 15 seconds earlier than the normal 40 second spacing."
+      "doc": "The player changed location but the roll kept the outdoor piece. The next check comes 15 seconds earlier than the normal 40 second spacing."
     },
     {
       "from": "pick",

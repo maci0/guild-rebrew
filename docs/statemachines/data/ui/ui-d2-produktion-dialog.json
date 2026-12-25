@@ -5,7 +5,7 @@
   "parent": "ui-dialog-loop",
   "subsystem": "ui",
   "kind": "fsm",
-  "summary": "Modal workshop production dialog (form Handel\\Handel_PRODUKTION) that assigns workers to type 4 production actions, one per ware row. Its state is the worker selection: with no worker selected a row button selects the idle workers already producing that ware, with workers selected a row button runs the order checks and assigns them. A right click first clears the selection and closes only when nothing is selected and the tutorial allows it. The scroll page is restored from building+0x59 on the first frame and saved there on close.",
+  "summary": "Modal workshop production dialog (form Handel\\Handel_PRODUKTION) that assigns workers to type 4 production actions, one per ware row. Its state is the worker selection: with no worker selected a row button selects the idle workers already producing that ware, otherwise it runs the order checks and assigns the selected workers. A right click first clears the selection and closes only when nothing is selected and the tutorial allows it. The first frame restores the scroll page from building+0x59; closing saves it there.",
   "stateVar": "worker table 0x7e30d0, selected field +0x10",
   "sources": [
     {
@@ -158,12 +158,12 @@
       "id": "room-check",
       "label": "Room lookups",
       "kind": "choice",
-      "doc": "The dialog makes sure the building still has the rooms it works with. Repeated at the top of every frame."
+      "doc": "Every frame starts by checking that the building still has the rooms the dialog works with."
     },
     {
       "id": "none-selected",
       "label": "Open, no worker selected",
-      "doc": "The dialog is on screen and no worker is picked. Clicking a ware picks the workers on it. Frame mask 0x677c7. Each frame recomputes per row the producible amount from the four ingredient stocks and the current stock, then redraws rows and worker grids."
+      "doc": "The dialog is on screen with no worker picked. Clicking a ware picks its workers. Frame mask 0x677c7. Each frame recomputes per row the producible amount from the four ingredient stocks and the current stock, then redraws rows and worker grids."
     },
     {
       "id": "selected",
@@ -295,7 +295,7 @@
       "calls": [
         "he_AssignActionSlot"
       ],
-      "doc": "The order went through. The workers start on the ware and the selection is cleared. Every selected worker is assigned and deselected."
+      "doc": "The order went through. Every selected worker is assigned to start on the ware and deselected."
     },
     {
       "from": "order",
@@ -376,7 +376,7 @@
         "d2_RestoreHudAfterDialog",
         "d2_DispatchTutorialInput"
       ],
-      "doc": "The player closed the dialog. The list position is remembered in the building for next time. building+0x59 = (window scroll + window offset) / row step."
+      "doc": "The player closed the dialog. The building remembers the list position for next time: building+0x59 = (window scroll + window offset) / row step."
     },
     {
       "from": "none-selected",
@@ -420,11 +420,11 @@
     }
   ],
   "notes": [
-    "Transitions were read from the GOLDTL listing 0x005944d0 to 0x00594dd6. Every compare, branch and call of the listing was checked against the C body and agrees with it.",
-    "The per row stock arithmetic at 0x00594b3b to 0x00594c82 (minimum over four ingredients, times the batch size at ware prototype +0x36) was checked only at the level of its calls and branches. It does not change dialog state.",
+    "Transitions were read from the GOLDTL listing 0x005944d0 to 0x00594dd6, whose every compare, branch and call agrees with the C body.",
+    "Only the calls and branches of the per row stock arithmetic at 0x00594b3b to 0x00594c82 (minimum over four ingredients, times the batch size at ware prototype +0x36) were checked. It does not change dialog state.",
     "The selection test reads the worker table field +0x10, the selection writes go to byte +0x188 of the entity record (0x7f4e28 + slot * 0x21c). The model treats both as one selection state.",
     "A missing room exits with return 0 and skips d2_DestroyForm, d2_RestoreHudAfterDialog and the closing d2_DispatchTutorialInput.",
-    "The source comment calls this the town trade dialog. The form name and the type 4 action requests show it is the workshop production dialog.",
+    "The source comment says town trade dialog, but the form name and the type 4 action requests show the workshop production dialog.",
     "GOLDDETL 0x00579f90 (2311 bytes) has the same instruction sequence as GOLDTL 0x005944d0. Only absolute addresses differ (the three message texts, window fields, globals), so the machine holds for both editions."
   ]
 }

@@ -167,29 +167,24 @@ int gm_SameEntityId(int* wanted, int* entry)
 	return entry[1] == wanted[1];
 }
 
-/* gv_eval_SlotFrei -- 14 bytes at 0x10010700, between this function and
- * gv_FindSlotEntryFiltered, in the same translation unit in the reference.  The 7
- * bytes of `nop` that separate the two are msvc6's 16-byte intra-section
- * function alignment.
+/* gv_eval_SlotFrei -- 14 bytes at 0x10010700, between this function and gv_FindSlotEntryFiltered,
+ * in the same translation unit in the reference. The 7 bytes of `nop` between the two are msvc6's
+ * 16-byte intra-section function alignment.
  *
- * It is a filter CALLBACK, not an unreferenced helper.  An earlier version of
- * this comment said "no caller", which was wrong: it has three, none of them a
- * `call` instruction, because all three pass its ADDRESS as the fourth argument
- * of gv_FindSlotEntryFiltered -- gv_SpawnEntities.c:41, gv_HireProductionWorker.c:55
- * and gv_MoveSlotEntry.c:121.  That is also why the catalogue has no name for it
- * and why the callee invokes it indirectly:
+ * It is a filter CALLBACK, not an unreferenced helper. It has three callers, none of them a `call`
+ * instruction: all three pass its ADDRESS as the fourth argument of gv_FindSlotEntryFiltered --
+ * gv_SpawnEntities.c:41, gv_HireProductionWorker.c:55 and gv_MoveSlotEntry.c:121. That is why the
+ * catalogue has no name for it and why the callee invokes it indirectly:
  *
  *     if (((int (__cdecl*) (void*, void*)) filter)(filter_arg, cursor)) { ... }
  *
- * The contract is therefore the callee's: `filter(arg, entry)` returns non-zero
- * to accept `entry`.  This one accepts an entry whose owner id is -1, i.e. one
- * with no owner assigned.
+ * `filter(arg, entry)` returns non-zero to accept `entry`. This one accepts an entry whose owner id
+ * is -1, i.e. one with no owner assigned.
  *
- * Named for that.  `_eval_` is this tree's predicate idiom
- * (`gm_eval_SlotVoll`, `gm_eval_ObjektBesitzer`); German `frei` parallels that
- * name's `Voll`, and the +4 field is the owner id -- gv_ReplaceProductionWorker
- * tests the same dword with `!= -1` before resolving it through
- * gm_ResolveEntityById and storing it into `slot + 4`. */
+ * Named for that. `_eval_` is this tree's predicate idiom (`gm_eval_SlotVoll`,
+ * `gm_eval_ObjektBesitzer`); German `frei` parallels that name's `Voll`, and the +4 field is the
+ * owner id -- gv_ReplaceProductionWorker tests the same dword with `!= -1` before resolving it
+ * through gm_ResolveEntityById and storing it into `slot + 4`. */
 
 /* ADDRESS: SERVERDE 0x1000f510 */
 /* ADDRESS: GOLD 0x004ef760 */
@@ -284,21 +279,17 @@ void* gv_FindSlotEntryFiltered(void* filter_arg, void* entity, void* cursor, voi
 	unsigned char* limit;
 	void* workers;
 
-	/* The walk reuses the `cursor` parameter rather than a separate local.
-	 * That is what fixes the register assignment: with a distinct `cur`
-	 * local msvc6 gives type/workers/entry edi/esi/ebx where the target
-	 * uses ebx/edi/esi, scoring 263/320 (38 register and 6 structural
-	 * diffs, the latter a prologue reschedule that sinks the type load
-	 * below the entity load).  Writing the walker back into the parameter
-	 * shortens the cursor value's live range so the dispatch result
-	 * inherits esi and `limit` inherits ebp, reproducing the target
-	 * exactly.  Permuting or retyping the locals, splitting the guard,
-	 * hoisting the slot index, volatile pins and the CFLAGS sweep all
-	 * leave the cycle in place.
+	/* The walk reuses the `cursor` parameter, not a separate local. That fixes the register
+	 * assignment: with a distinct `cur` local msvc6 gives type/workers/entry edi/esi/ebx where the
+	 * target uses ebx/edi/esi, scoring 263/320 (38 register and 6 structural diffs, the latter a
+	 * prologue reschedule that sinks the type load below the entity load). Writing the walker back
+	 * into the parameter shortens the cursor value's live range so the dispatch result inherits esi
+	 * and `limit` inherits ebp, reproducing the target exactly. Permuting or retyping the locals,
+	 * splitting the guard, hoisting the slot index, volatile pins and the CFLAGS sweep all leave
+	 * the cycle in place.
 	 *
-	 * Now 320/320 RELOC for the server and 319/319 for the T&L client;
-	 * the reloc bytes are the four g_10025* tables, g_entity_type_table
-	 * and the two calls, so RELOC is the ceiling. */
+	 * Now 320/320 RELOC for the server and 319/319 for the T&L client; the reloc bytes are the four
+	 * g_10025* tables, g_entity_type_table and the two calls, so RELOC is the ceiling. */
 
 	entry = (unsigned char*) ((g_entity_type_table + *(unsigned char*) entity) + *(unsigned char*) entity * 588);
 	workers = *(void**) ((char*) entity + 0x65);
@@ -575,10 +566,9 @@ int gm_AssignBuildingResidents(BUILDING_RECORD* building, int count)
 }
 #endif
 
-/* Spawns up to *count* graveyard workers for the entity.  Validates the
- * entity type (0x1d) and maturity level (1..3), then fills each spawned
- * slot's record with a fresh object id, random stats and random role
- * values.  Returns the number of slots spawned. */
+/* Spawns up to *count* graveyard workers for the entity. Validates the entity type (0x1d) and
+ * maturity level (1..3), then gives each spawned slot a fresh object id, random stats and random
+ * role values. Returns the number of slots spawned. */
 
 /* Byte-match note: RELOC 370/370.  The spawn loop must be a bare
  * `while (spawned < count)`; wrapping it in a redundant `if (count > 0)`
@@ -793,23 +783,19 @@ int gv_AllocGraveyardField(unsigned char* field)
 int gv_AllocGraveyardField(unsigned char* field);
 void d3sm_Destroy(int* slot);
 
-/* Upgrades a graveyard field to the next maturity level: allocates a new
- * field slot via gv_AllocGraveyardField, copies the worker data across, then
- * frees the old allocation.  Returns the new field data pointer.
+/* Upgrades a graveyard field to the next maturity level: allocates a new field slot via
+ * gv_AllocGraveyardField, copies the worker data across, then frees the old allocation. Returns the
+ * new field data pointer.
  *
- * RELOC, 570/570. Four shapes were needed together; each is noted at its
- * site below:
- *   - the old_alloc read hoisted above the entry-type guard, which pushes edi
- *     with the other callee-saves and puts the guard zero in it,
- *   - the third counter homed in a plain (not volatile) 4-dword array, which
- *     both reserves the target's `sub esp,0x10` frame and leaves the store
- *     reorderable into the first memcpy's setup,
- *   - the shared 0x88 element count of the last memcpy named in a local, which
- *     stops a tail merge that folded 8 bytes out of the two arms,
- *   - the copy loops written as `while` over a row counter with an explicit
- *     `* 0x14`, which fixes both the SIB base/index roles and the order of the
- *     preheader's two initializations.
- */
+ * RELOC, 570/570. Four shapes were needed together; each is noted at its site below:
+ *   - the old_alloc read hoisted above the entry-type guard, which pushes edi with the other
+ *     callee-saves and puts the guard zero in it,
+ *   - the third counter homed in a plain (not volatile) 4-dword array, which reserves the target's
+ *     `sub esp,0x10` frame and leaves the store reorderable into the first memcpy's setup,
+ *   - the shared 0x88 element count of the last memcpy named in a local, which stops a tail merge
+ *     that folded 8 bytes out of the two arms,
+ *   - the copy loops written as `while` over a row counter with an explicit `* 0x14`, which fixes
+ *     the SIB base/index roles and the order of the preheader's two initializations. */
 #if defined(REBREW_SERVER)
 int gv_UpgradeField(unsigned char* field)
 {
@@ -840,12 +826,11 @@ int gv_UpgradeField(unsigned char* field)
 	int i;
 	int row;
 
-	/* All four guard failures and the failed-alloc path share one epilogue in
-	 * the target (0x10010d70), so they share one `goto fail` here.
+	/* All four guard failures and the failed-alloc path share one epilogue in the target
+	 * (0x10010d70), so they share one `goto fail` here.
 	 *
-	 * The old_alloc read is hoisted above the entry-type guard and the type
-	 * byte is named, which is what puts `mov ebx,[ebp+0x65]` next to
-	 * `mov cl,[ebp]` at 0x10010d23 and pushes edi with the other
+	 * The old_alloc read is hoisted above the entry-type guard and the type byte is named: that
+	 * puts `mov ebx,[ebp+0x65]` next to `mov cl,[ebp]` at 0x10010d23 and pushes edi with the other
 	 * callee-saves, so the constant 0 lands in edi (0x10010d40). */
 	count10 = &slot[2];
 	type = field[0];
@@ -915,9 +900,8 @@ int gv_UpgradeField(unsigned char* field)
 			last_n * 4
 		);
 	}
-	/* Byte-offset stride with a separate count decremented to zero, not
-	 * `i * 0x14` off a signed compare: that is what emits the target's
-	 * `add esi,0x14` / `dec edi` / `jne` back edge at 0x10010e58. */
+	/* Byte-offset stride with a separate count decremented to zero, not `i * 0x14` off a signed
+	 * compare: that emits the target's `add esi,0x14` / `dec edi` / `jne` back edge at 0x10010e58. */
 	if (((char**) old_alloc)[2] != 0 && count8 > 0) {
 		row = 0;
 		i = count8;
@@ -2035,9 +2019,8 @@ int gv_UpdateGraveCondition(void* building)
 				}
 				sum = *(unsigned char*) ((char*) slot + 0xc);
 				sum = *(int*) ((char*) building + 0x13) + sum;
-				/* Spelling the negative clamp as an explicit setle/dec/and
-				 * mask, rather than a ternary, is what emits the target's
-				 * byte-load-then-copy pair ahead of the add. */
+				/* Spelling the negative clamp as an explicit setle/dec/and mask, not a ternary,
+				 * emits the target's byte-load-then-copy pair ahead of the add. */
 				neg = (sum <= 0) ? 1 : 0;
 				sum &= neg - 1;
 				if (sum >= 0xff) {
@@ -2681,11 +2664,10 @@ uint gv_ExAllocGraveyardWorker(void* req)
 	*(unsigned short*) grave = 0xffff;
 #endif
 	*(int*) ((char*) g_slot_table + 4 + off) = -1;
-	/* A loop, not memset: msvc6 turns it into the same rep stosd, but the
-	 * destination stays its own register (`lea edx,[edx+...]; mov edi,edx`
-	 * at 0x10011dbf) where memset computes it straight into edi, 5 bytes
-	 * short (shapes 197).  Through the g_slot_table symbol it is a `lea`;
-	 * through the raw address it is `add edx,0x100358fc`. */
+	/* A loop, not memset: msvc6 turns it into the same rep stosd, but the destination stays its own
+	 * register (`lea edx,[edx+...]; mov edi,edx` at 0x10011dbf) where memset computes it straight
+	 * into edi, 5 bytes short (shapes 197). Through the g_slot_table symbol it is a `lea`; through
+	 * the raw address, `add edx,0x100358fc`. */
 #if defined(REBREW_SERVERDE)
 	*(volatile unsigned short*) grave = 0xffff;
 	for (worker_entry_index = 0; worker_entry_index < 8; worker_entry_index++) {

@@ -4,7 +4,7 @@ Generated from [`data/game-rules/map-game-rules-time.json`](../../data/game-rule
 
 [Atlas](../../README.md) / [game-rules](README.md) / [All systems of the game](../app/game-systems.md) / [Game rules overview](game-rules-overview.md)
 
-Rounds, time and weather: the 10 machines of this part of the game and what activates them. A game minute, day or round passes, and the matching machine takes over.
+Rounds, time and weather: the 10 machines of this part and what activates them. A game minute, day or round passes, and the matching machine takes over.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/map-game-rules-time)
 
@@ -60,7 +60,7 @@ stateDiagram-v2
 | Daily weather roll |  | normal | Once per game day gm_UpdateWeatherAndSky rolls the weather for the active town: the season decides between rain weather and snow, 24 hourly strengths are drawn from the weather chance of the town, and the rain, snow and sky effects are rebuilt to match. | [Daily weather roll](weather-day.md) |
 | Game clock advance |  | normal | gm_AdvanceGameClock is the timer callback that moves the game time forward during a round. It stops adding time once the clock reaches hour 23, which holds the day at its end until the round update starts a new one. | [Game clock advance](game-clock-advance.md) |
 | Interior ambience track |  | normal | While the player is inside a building gm_UpdateAmbientAudio keeps one looping ambience track: tavern noise in the Wirtshaus guest room, a scriptorium track in room 0xf7, workshop noise in production buildings. | [Interior ambience track](interior-ambient-track.md) |
-| Outdoor ambient sound |  | normal | gm_UpdateAmbientAudio runs every frame. In the city view it plays season dependent one shot sounds (birds, dog barks, horses, chickens) on random timers and keeps a cricket loop running, quieter the higher the camera is. | [Outdoor ambient sound](ambient-audio.md) |
+| Outdoor ambient sound |  | normal | gm_UpdateAmbientAudio runs every frame. In the city view it plays season dependent one shot sounds (birds, dog barks, horses, chickens) on random timers and a cricket loop, quieter the higher the camera is. | [Outdoor ambient sound](ambient-audio.md) |
 | Player turn begin sequence |  | normal | gm_BeginPlayerTurn runs once when a new round starts for the local player. It fades out, syncs with the host, makes sure the standing round actions exist, shows the round scroll, settles event costs, queues random events and resets per round NPC data. | [Player turn begin sequence](player-turn-begin.md) |
 | Random turn event dispatcher |  | normal | Routes one random turn event (Zufallsereignis) for an entity to one of 69 handlers. gm_SendRandomTurnEvents queues the events as action 0x42 packets and gm_DispatchEntityMessage runs the handler when the action fires. | [Random turn event dispatcher](entity-turn-event-dispatch.md) |
 | Round change update |  | normal | gm_RunRoundUpdate runs once when a round (game year turn) ends: it clears the per round flags of all 768 characters, shows the round start form, and on the host runs the yearly passes (buildings, ageing, taxes, offices, titles, economy, disasters, immigrants) before the next round begins. | [Round change update](round-update.md) |
@@ -137,4 +137,4 @@ stateDiagram-v2
 
 ## Notes
 
-- This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time.
+- A map of the parts below, showing what activates each. Parts that run independently of each other can be active at the same time in the game; the map follows one at a time.

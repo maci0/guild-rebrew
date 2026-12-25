@@ -34,7 +34,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Record filled, action_state 0 |  | initial | The game has just accepted the request and reserved an action slot; nothing specific to this action has happened yet. he_CreateEventFromRequest has copied the request into a free slot, set action_state 0 and pending_command_id -1. |  |
 | 0 requested, due in 24 hours | `0` | choice | The search did not reach any kind 0x9a record for the pair (not even this one), so this one is scheduled to live for a day. |  |
-| -1 Cancel requested | `-1` | final | The handler always ends by asking for the action to be cancelled; the action has no behavior of its own beyond existing. pending_command_id and the return value are the id of the cancel command. |  |
+| -1 Cancel requested | `-1` | final | The handler always ends by asking for the action to be cancelled; the action has no other behavior beyond existing. pending_command_id and the return value are the cancel command id. |  |
 
 ## Transitions
 

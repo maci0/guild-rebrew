@@ -280,7 +280,7 @@
         "done = 1"
       ],
       "src": "0x004c913d",
-      "doc": "The handler sets the done byte the second argument points to (when it is not null) and returns, and the queue walker goes on to the next queued command."
+      "doc": "The handler sets the done byte the second argument points to (when not null) and returns, and the queue walker goes on to the next command."
     },
     {
       "from": "k3",
@@ -290,7 +290,7 @@
         "done = 1"
       ],
       "src": "0x004c913d",
-      "doc": "The handler sets the done byte the second argument points to (when it is not null) and returns, and the queue walker goes on to the next queued command."
+      "doc": "The handler sets the done byte the second argument points to (when not null) and returns, and the queue walker goes on to the next command."
     },
     {
       "from": "k2",
@@ -300,7 +300,7 @@
         "done = 1"
       ],
       "src": "0x004c913d",
-      "doc": "The handler sets the done byte the second argument points to (when it is not null) and returns, and the queue walker goes on to the next queued command."
+      "doc": "The handler sets the done byte the second argument points to (when not null) and returns, and the queue walker goes on to the next command."
     },
     {
       "from": "k1",
@@ -310,7 +310,7 @@
         "done = 1"
       ],
       "src": "0x004c913d",
-      "doc": "The handler sets the done byte the second argument points to (when it is not null) and returns, and the queue walker goes on to the next queued command."
+      "doc": "The handler sets the done byte the second argument points to (when not null) and returns, and the queue walker goes on to the next command."
     },
     {
       "from": "k0",
@@ -320,7 +320,7 @@
         "done = 1"
       ],
       "src": "0x004c913d",
-      "doc": "The handler sets the done byte the second argument points to (when it is not null) and returns, and the queue walker goes on to the next queued command."
+      "doc": "The handler sets the done byte the second argument points to (when not null) and returns, and the queue walker goes on to the next command."
     },
     {
       "from": "other",
@@ -330,7 +330,7 @@
         "done = 1"
       ],
       "src": "0x004c913d",
-      "doc": "The handler sets the done byte the second argument points to (when it is not null) and returns, and the queue walker goes on to the next queued command."
+      "doc": "The handler sets the done byte the second argument points to (when not null) and returns, and the queue walker goes on to the next command."
     },
     {
       "from": "rejected",

@@ -4,7 +4,7 @@ Generated from [`data/runtime/runtime-vfs-fast-chunk-scan.json`](../../data/runt
 
 [Atlas](../../README.md) / [runtime](README.md) / [All systems of the game](../app/game-systems.md) / [Runtime services overview](runtime-overview.md) / [Engine runtime bring-up and teardown](runtime-engine-lifecycle.md) / [Virtual file system lifecycle](runtime-vfs-lifecycle.md) / [Stream handle lifecycle](runtime-vfs-stream-lifecycle.md)
 
-Asset files are a list of tagged chunks. vfs_OpenFastChunk and vfs_SeekFastChunkOffset open such a file and step from chunk to chunk until they meet the chunk with id 0xfab50005, the precomputed (fast) form of the asset. The first function returns the stream positioned inside that chunk, the second returns the file position of the chunk and closes the file.
+Asset files are a list of tagged chunks. vfs_OpenFastChunk and vfs_SeekFastChunkOffset open such a file and step through the chunks until they meet id 0xfab50005, the precomputed (fast) form of the asset. The first returns the stream positioned inside that chunk, the second returns the chunk's file position and closes the file.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/runtime-vfs-fast-chunk-scan)
 

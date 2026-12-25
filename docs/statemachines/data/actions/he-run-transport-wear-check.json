@@ -104,7 +104,7 @@
         "cm_SendKillTransporter",
         "cm_SendSetHE"
       ],
-      "doc": "On the fifth travel tick a weak transporter can be lost entirely; the owner is told. Message 0x1c46 with code 0x5ec to the owning house.",
+      "doc": "On the fifth travel tick a weak transporter can be lost entirely; the owning house gets message 0x1c46 with code 0x5ec.",
       "src": "0x0055ec5a"
     },
     {

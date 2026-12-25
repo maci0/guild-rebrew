@@ -40,23 +40,23 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | No drag | `0/0` | initial | The cursor moves freely. Only the mouse wheel affects the camera, by raising or lowering it. |  |
-| Dragging the map | `pan 1 / orbit 0` | normal | The right button is held. The cursor is captured and its movement slides the camera over the map, kept inside the scene bounds. |  |
+| Dragging the map | `pan 1 / orbit 0` | normal | The right button is held. The captured cursor's movement slides the camera over the map, kept inside the scene bounds. |  |
 | Turning the camera | `pan 1 / orbit 1` | normal | Right and left buttons are held. Horizontal mouse movement turns the view (yaw), vertical movement and the wheel raise and tilt the camera together; the normal wheel height step is skipped. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | frame | `animating` | same state | A camera flight is in charge of the camera, so the player's mouse input is dropped for this frame. The drag flags keep their values. | `ret = 0`<br>returns `0` |  | `0x0052c07f` |
+| 0 | any state | frame | `animating` | same state | A camera flight controls the camera, so the player's mouse input is dropped for this frame. The drag flags keep their values. | `ret = 0`<br>returns `0` |  | `0x0052c07f` |
 | 1 | No drag | frame | `right_drag && left` | Turning the camera | Both buttons went down in the same frame: the cursor is captured and the turn drag starts at once. | `cursor_bypass = 0` |  | `0x0052c154` |
-| 2 | No drag | frame | `right_drag` | Dragging the map | The right button was pressed. The cursor position is remembered and the cursor is taken away from the operating system so the drag has no screen limit. | `cursor_bypass = 0` |  | `0x0052c0ec` |
+| 2 | No drag | frame | `right_drag` | Dragging the map | The right button was pressed. The cursor position is remembered and the cursor taken from the operating system so the drag has no screen limit. | `cursor_bypass = 0` |  | `0x0052c0ec` |
 | 3 | Dragging the map | frame | `right_drag && left` | Turning the camera | The left button joins the right button: the drag now turns the camera. |  |  | `0x0052c154` |
 | 4 | Turning the camera | frame | `right_drag && !left` | Dragging the map | The left button was released while the right one is still held: back to sliding the map. |  |  | `0x0052c211` |
 | 5 | Dragging the map | frame | `!right_drag` | No drag | The right button was released. The mouse limits are restored and the cursor is put back where the drag began. | `cursor_bypass = 1`<br>`ret = 0`<br>returns `0` | `io_SetMouseCursorPos` | `0x0052c2bd` |
 | 6 | Turning the camera | frame | `!right_drag` | No drag | Releasing the right button ends the turn drag as well; the orbit flag is cleared at 0x0052c2de. | `cursor_bypass = 1`<br>`ret = 0`<br>returns `0` | `io_SetMouseCursorPos` | `0x0052c2bd` |
 | 7 | No drag | frame |  | No drag | No button drag. A turned wheel changes the camera height fraction between 0 and 1 and the new height is saved for the player. The return value is the sticky moved flag adjusted by the wheel counts. |  | `d3_SetCameraHeightFraction` | `0x0052c55f` |
-| 8 | Dragging the map | frame |  | Dragging the map | The drag continues: the mouse offset since the last frame, scaled by the scroll speed option times 2/33, is turned into a ground plane move along the camera's heading and clamped 20 cells inside the scene grid at +0xb0 of the scene. A turned wheel also steps the height fraction by 0.1 per notch during the slide (0x0052c4e9 onward, d3_UpdateCameraFromMouse:144-161). The moved flag (0x00774760) is raised at 0x0052c976. | `ret = 1` | `d3_SetCameraHeightFraction` `D3DXMatrixTranspose` `d3_WrapYawDelta` `CompareVector3WithinTolerance` `d3_SetNodePosition` `gm_GetEntityTableEntry` | `0x0052c8b3` |
-| 9 | Turning the camera | frame |  | Turning the camera | The turn drag continues: the yaw follows the horizontal mouse offset from the anchor (0.0035 radian per pixel), height and pitch fractions follow the vertical offset plus 5 per wheel notch (0.0015 per pixel). The new transform is applied and stored in the local player's record when it differs from the current one. | `ret = 1` | `CompareVector3WithinTolerance` `d3_SetNodePosition` `d3_SetObjectRotation` `gm_GetEntityTableEntry` | `0x0052c44a` |
+| 8 | Dragging the map | frame |  | Dragging the map | The drag continues: the mouse offset since the last frame, scaled by the scroll speed option times 2/33, becomes a ground plane move along the camera's heading, clamped 20 cells inside the scene grid at +0xb0 of the scene. A turned wheel also steps the height fraction by 0.1 per notch (0x0052c4e9 onward, d3_UpdateCameraFromMouse:144-161). The moved flag (0x00774760) is raised at 0x0052c976. | `ret = 1` | `d3_SetCameraHeightFraction` `D3DXMatrixTranspose` `d3_WrapYawDelta` `CompareVector3WithinTolerance` `d3_SetNodePosition` `gm_GetEntityTableEntry` | `0x0052c8b3` |
+| 9 | Turning the camera | frame |  | Turning the camera | The turn drag continues: the yaw follows the horizontal mouse offset from the anchor (0.0035 radian per pixel), height and pitch fractions the vertical offset plus 5 per wheel notch (0.0015 per pixel). A transform that differs from the current one is applied and stored in the local player's record. | `ret = 1` | `CompareVector3WithinTolerance` `d3_SetNodePosition` `d3_SetObjectRotation` `gm_GetEntityTableEntry` | `0x0052c44a` |
 
 ## Events
 
@@ -72,7 +72,7 @@ stateDiagram-v2
 | `right_drag` | input | bool | 0 |  | io_MiddleButtonHeld (0x14ce8e8), the right button drag latch. |
 | `left` | input | bool | 0 |  | io_LeftButtonHeld. |
 | `cursor_bypass` | output | bool | 1 |  | CursorOsBypass: 0 while the game holds the cursor for the drag. |
-| `ret` | output | int | 0 |  | Return value: moved flag - wheel up + wheel down + orbit flag. The moved flag 0x00774760 is set by every pan frame and nothing clears it, so after the first pan it stays 1 for the rest of the session. d3_UpdateCameraController ignores the value. |
+| `ret` | output | int | 0 |  | Return value: moved flag - wheel up + wheel down + orbit flag. Every pan frame sets the moved flag 0x00774760 and nothing clears it, so after the first pan it stays 1 for the session. d3_UpdateCameraController ignores the value. |
 
 ## Sources
 

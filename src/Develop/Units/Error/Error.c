@@ -69,9 +69,8 @@ char g_log_format_table[12][32] = {
 #define DEFAULT_LOG_FILE "_error.log"
 #endif
 
-/* Dispatches a log message to the configured output handlers
- * (file, debugger, etc.). Routes based on severity level.
- * Server keeps 3 severity levels; the client keeps 12. */
+/* Dispatches a log message to the configured output handlers (file, debugger, etc.) by severity
+ * level. Server keeps 3 severity levels; the client keeps 12. */
 
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVER 0x10002640 */
@@ -180,9 +179,7 @@ void DispatchLogOutput(const char* msg, int flags_arg, int level)
 }
 #endif
 
-/* Unhandled exception filter for crash dumps. Creates a
- * minidump file with module info and stack trace when the
- * process crashes. */
+/* Unhandled exception filter: creates a minidump file with module info and stack trace when the process crashes. */
 
 /* Crash handler: rewrites the module path to <name>.dbg, loads and decrypts
  * it, appends a dated record to __crashdump.log (exception name, then one
@@ -1007,8 +1004,7 @@ char* GetDebugRecordByIndex(char* arg1, unsigned int arg2)
 	return 0;
 }
 
-/* Checks if a memory page's protection flags indicate it is
- * readable. Returns 1 if the protection includes read access. */
+/* Returns 1 if a memory page's protection flags include read access. */
 
 /* ADDRESS: SERVER 0x10003170 */
 /* ADDRESS: GOLD 0x00421f00 */
@@ -1073,9 +1069,8 @@ char AnalyzeInstruction(int arg1, int arg2, int arg3, int* arg4)
 	return 0;
 }
 
-/* Initializes the logging and error handling subsystem.
- * Opens log files, sets up exception handlers, and configures
- * output severity filters. */
+/* Initializes logging and error handling: opens log files, sets up exception handlers, and
+ * configures output severity filters. */
 
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVER 0x10003320 */
@@ -1293,8 +1288,7 @@ void ReportError(char* modulePath, unsigned int lineNumber, char* message)
 	}
 }
 
-/* Reports a non-fatal message through the logging system.
- * Dispatches to DispatchLogOutput with default severity. */
+/* Reports a non-fatal message via DispatchLogOutput with default severity. */
 
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVER 0x100035c0 */

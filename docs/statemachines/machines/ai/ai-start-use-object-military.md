@@ -4,7 +4,7 @@ Generated from [`data/ai/ai-start-use-object-military.json`](../../data/ai/ai-st
 
 [Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md) / [AI decision: choose and run one method](ai-decision-cycle.md)
 
-Pick callback of computer player method 0x1b: use military object 0x161 on one of the actor's own buildings. The building is chosen through the favor filter and the object is only used when the entities attached to it average a high value in their byte +0x59 (plus a random 0..3, at least 6).
+Pick callback of computer player method 0x1b: use military object 0x161 on one of the actor's own buildings. The building is chosen through the favor filter and the object is only used when byte +0x59 of the attached entities averages high (plus a random 0..3, at least 6).
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-start-use-object-military)
 

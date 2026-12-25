@@ -171,7 +171,7 @@
       "from": "pending",
       "to": "pending",
       "event": "get-subdir",
-      "doc": "The folder was already seen in this scan, for example as a folder on disk and as an archive of the same name. Both feed the same node.",
+      "doc": "This scan already saw the folder, for example as a folder on disk and as an archive of the same name. Both feed one node.",
       "src": "vfs_GetSubDir:11"
     },
     {
@@ -190,7 +190,7 @@
         "vfs_GetDirPath",
         "sprintf"
       ],
-      "doc": "The same file name was already collected from another source. A \"vfs: name collision\" text is formatted and the override rule decides which copy is kept.",
+      "doc": "Another source already supplied the same file name. A \"vfs: name collision\" text is formatted and the override rule decides which copy is kept.",
       "src": "0x0042eaf7"
     },
     {
@@ -239,7 +239,7 @@
         "m_pool_free",
         "qsort"
       ],
-      "doc": "The pending list is copied into one block that holds the table and the names, the list items go back to the pool and the table is sorted by name.",
+      "doc": "The pending list is copied into one block holding the table and the names, its items return to the pool and the table is sorted by name.",
       "src": "vfs_FinishFiles:46"
     },
     {

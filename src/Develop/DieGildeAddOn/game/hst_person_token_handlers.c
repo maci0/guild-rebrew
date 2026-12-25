@@ -30,10 +30,9 @@ typedef struct {
 
 unsigned short gm_RandomMod(int);
 
-/* The original translation unit held this callee in the same file as
- * hst_HandleGeld, and msvc6's same-TU callee analysis is what keeps `w` in edx
- * across the call site below; without the body in view the allocator spills
- * `w` to a callee-saved register (object 267 bytes instead of 264). */
+/* The original translation unit held this callee in the same file as hst_HandleGeld, and msvc6's
+ * same-TU callee analysis keeps `w` in edx across the call site below; without the body in view `w`
+ * spills to a callee-saved register (object 267 bytes instead of 264). */
 /* ADDRESS: GOLD 0x004adff0 */
 /* ADDRESS: GOLDTL 0x004ae130 */
 /* ADDRESS: GOLDDETL 0x0049c450 */
@@ -142,12 +141,11 @@ int hst_HandleBuergermeister(int mode, int* pairs, int idx, char* text, void* ou
 		}
 	}
 #else
-	/* Block fill: zero (or, for the value variant, fill with the low byte of
-	 * eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
-	 * dwords, then the tail. Inputs: edi destination, ebx byte count. Clobbers
-	 * eax, ebx, ecx and edi; the compiler saves the ebx and edi it sees used.
-	 * Asm because the original likely used an inline asm fill macro, and no
-	 * MSVC 6 memset spelling emits this sequence (docs/handwritten-asm.md). */
+	/* Block fill: sets the ebx bytes at edi to zero (value variant: to the low byte of eax),
+	 * bytewise up to a 4-byte boundary, then dwords, then the tail. Clobbers eax, ebx, ecx and edi;
+	 * the compiler saves the ebx and edi it sees used. Asm because the original likely used an
+	 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+	 * (docs/handwritten-asm.md). */
 	/* clang-format off */
 	__asm {
 		mov edi, p           ; edi = destination
@@ -221,12 +219,11 @@ int hst_HandleBischof(int mode, int* pairs, int idx, char* text, void* out)
 		}
 	}
 #else
-	/* Block fill: zero (or, for the value variant, fill with the low byte of
-	 * eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
-	 * dwords, then the tail. Inputs: edi destination, ebx byte count. Clobbers
-	 * eax, ebx, ecx and edi; the compiler saves the ebx and edi it sees used.
-	 * Asm because the original likely used an inline asm fill macro, and no
-	 * MSVC 6 memset spelling emits this sequence (docs/handwritten-asm.md). */
+	/* Block fill: sets the ebx bytes at edi to zero (value variant: to the low byte of eax),
+	 * bytewise up to a 4-byte boundary, then dwords, then the tail. Clobbers eax, ebx, ecx and edi;
+	 * the compiler saves the ebx and edi it sees used. Asm because the original likely used an
+	 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+	 * (docs/handwritten-asm.md). */
 	/* clang-format off */
 	__asm {
 		mov edi, p           ; edi = destination
@@ -279,12 +276,11 @@ int hst_HandleRndGildenmeister(int mode, int* pairs, int idx, char* text, void* 
 		}
 	}
 #else
-	/* Block fill: zero (or, for the value variant, fill with the low byte of
-	 * eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
-	 * dwords, then the tail. Inputs: edi destination, ebx byte count. Clobbers
-	 * eax, ebx, ecx and edi; the compiler saves the ebx and edi it sees used.
-	 * Asm because the original likely used an inline asm fill macro, and no
-	 * MSVC 6 memset spelling emits this sequence (docs/handwritten-asm.md). */
+	/* Block fill: sets the ebx bytes at edi to zero (value variant: to the low byte of eax),
+	 * bytewise up to a 4-byte boundary, then dwords, then the tail. Clobbers eax, ebx, ecx and edi;
+	 * the compiler saves the ebx and edi it sees used. Asm because the original likely used an
+	 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+	 * (docs/handwritten-asm.md). */
 	/* clang-format off */
 	__asm {
 		mov edi, p           ; edi = destination
@@ -411,12 +407,11 @@ int hst_HandleRndAmtstraegerin(int mode, int* pairs, int idx, char* text, void* 
 		}
 	}
 #else
-	/* Block fill: zero (or, for the value variant, fill with the low byte of
-	 * eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
-	 * dwords, then the tail. Inputs: edi destination, ebx byte count. Clobbers
-	 * eax, ebx, ecx and edi; the compiler saves the ebx and edi it sees used.
-	 * Asm because the original likely used an inline asm fill macro, and no
-	 * MSVC 6 memset spelling emits this sequence (docs/handwritten-asm.md). */
+	/* Block fill: sets the ebx bytes at edi to zero (value variant: to the low byte of eax),
+	 * bytewise up to a 4-byte boundary, then dwords, then the tail. Clobbers eax, ebx, ecx and edi;
+	 * the compiler saves the ebx and edi it sees used. Asm because the original likely used an
+	 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+	 * (docs/handwritten-asm.md). */
 	/* clang-format off */
 	__asm {
 		mov edi, p           ; edi = destination
@@ -557,12 +552,11 @@ int hst_HandleRndAmtstraeger(int mode, int* pairs, int idx, char* text, void* ou
 		}
 	}
 #else
-	/* Block fill: zero (or, for the value variant, fill with the low byte of
-	 * eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
-	 * dwords, then the tail. Inputs: edi destination, ebx byte count. Clobbers
-	 * eax, ebx, ecx and edi; the compiler saves the ebx and edi it sees used.
-	 * Asm because the original likely used an inline asm fill macro, and no
-	 * MSVC 6 memset spelling emits this sequence (docs/handwritten-asm.md). */
+	/* Block fill: sets the ebx bytes at edi to zero (value variant: to the low byte of eax),
+	 * bytewise up to a 4-byte boundary, then dwords, then the tail. Clobbers eax, ebx, ecx and edi;
+	 * the compiler saves the ebx and edi it sees used. Asm because the original likely used an
+	 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+	 * (docs/handwritten-asm.md). */
 	/* clang-format off */
 	__asm {
 		mov edi, p           ; edi = destination
@@ -703,12 +697,11 @@ int hst_HandleRndAmtsperson(int mode, int* pairs, int idx, char* text, void* out
 		}
 	}
 #else
-	/* Block fill: zero (or, for the value variant, fill with the low byte of
-	 * eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
-	 * dwords, then the tail. Inputs: edi destination, ebx byte count. Clobbers
-	 * eax, ebx, ecx and edi; the compiler saves the ebx and edi it sees used.
-	 * Asm because the original likely used an inline asm fill macro, and no
-	 * MSVC 6 memset spelling emits this sequence (docs/handwritten-asm.md). */
+	/* Block fill: sets the ebx bytes at edi to zero (value variant: to the low byte of eax),
+	 * bytewise up to a 4-byte boundary, then dwords, then the tail. Clobbers eax, ebx, ecx and edi;
+	 * the compiler saves the ebx and edi it sees used. Asm because the original likely used an
+	 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+	 * (docs/handwritten-asm.md). */
 	/* clang-format off */
 	__asm {
 		mov edi, p           ; edi = destination
@@ -852,10 +845,9 @@ int hst_HandleGeld(int mode, int pairs, int idx, char* text, int out)
 	r = gm_CalcPersonWealth(w);
 	n = 0x200;
 	p = buf;
-	/* The original's zero-fill is the 24-byte hand-written block-fill prelude
-	 * (archived docs/msvc6-c-shapes.md section 11, archived docs/codegen-walls.md section 6b);
-	 * no msvc6 C spelling emits it.  Reproduced as a block-fill with ordinary
-	 * named operands. */
+	/* The original's zero-fill is the 24-byte hand-written block-fill prelude (archived
+	 * docs/msvc6-c-shapes.md section 11, archived docs/codegen-walls.md section 6b); no msvc6 C
+	 * spelling emits it. Reproduced with ordinary named operands. */
 #ifdef NOASM
 	{
 		char* fill_dst_ = (char*) (p);
@@ -866,12 +858,11 @@ int hst_HandleGeld(int mode, int pairs, int idx, char* text, int out)
 		}
 	}
 #else
-	/* Block fill: zero (or, for the value variant, fill with the low byte of
-	 * eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
-	 * dwords, then the tail. Inputs: edi destination, ebx byte count. Clobbers
-	 * eax, ebx, ecx and edi; the compiler saves the ebx and edi it sees used.
-	 * Asm because the original likely used an inline asm fill macro, and no
-	 * MSVC 6 memset spelling emits this sequence (docs/handwritten-asm.md). */
+	/* Block fill: sets the ebx bytes at edi to zero (value variant: to the low byte of eax),
+	 * bytewise up to a 4-byte boundary, then dwords, then the tail. Clobbers eax, ebx, ecx and edi;
+	 * the compiler saves the ebx and edi it sees used. Asm because the original likely used an
+	 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+	 * (docs/handwritten-asm.md). */
 	/* clang-format off */
 	__asm {
 		mov edi, p           ; edi = destination
@@ -930,12 +921,11 @@ int hst_HandleRndKirchenberuf(int mode, int* pairs, int idx, char* text, void* o
 		}
 	}
 #else
-	/* Block fill: zero (or, for the value variant, fill with the low byte of
-	 * eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
-	 * dwords, then the tail. Inputs: edi destination, ebx byte count. Clobbers
-	 * eax, ebx, ecx and edi; the compiler saves the ebx and edi it sees used.
-	 * Asm because the original likely used an inline asm fill macro, and no
-	 * MSVC 6 memset spelling emits this sequence (docs/handwritten-asm.md). */
+	/* Block fill: sets the ebx bytes at edi to zero (value variant: to the low byte of eax),
+	 * bytewise up to a 4-byte boundary, then dwords, then the tail. Clobbers eax, ebx, ecx and edi;
+	 * the compiler saves the ebx and edi it sees used. Asm because the original likely used an
+	 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+	 * (docs/handwritten-asm.md). */
 	/* clang-format off */
 	__asm {
 		mov edi, p           ; edi = destination
@@ -1074,12 +1064,11 @@ int hst_HandleRndSpieler(int mode, int* pairs, int idx, char* text, void* out)
 		}
 	}
 #else
-	/* Block fill: zero (or, for the value variant, fill with the low byte of
-	 * eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
-	 * dwords, then the tail. Inputs: edi destination, ebx byte count. Clobbers
-	 * eax, ebx, ecx and edi; the compiler saves the ebx and edi it sees used.
-	 * Asm because the original likely used an inline asm fill macro, and no
-	 * MSVC 6 memset spelling emits this sequence (docs/handwritten-asm.md). */
+	/* Block fill: sets the ebx bytes at edi to zero (value variant: to the low byte of eax),
+	 * bytewise up to a 4-byte boundary, then dwords, then the tail. Clobbers eax, ebx, ecx and edi;
+	 * the compiler saves the ebx and edi it sees used. Asm because the original likely used an
+	 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+	 * (docs/handwritten-asm.md). */
 	/* clang-format off */
 	__asm {
 		mov edi, p           ; edi = destination

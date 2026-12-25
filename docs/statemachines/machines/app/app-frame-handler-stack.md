@@ -56,7 +56,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Running | frame-top |  | Running | The loop that is already on top asks for another frame and may go on. | `result = 1` |  | `main_RunFrameLoop:70` |
+| 0 | Running | frame-top |  | Running | The loop already on top asks for another frame and may go on. | `result = 1` |  | `main_RunFrameLoop:70` |
 | 1 | Running | frame-new | `duplicate` | Running | Reports "MASTER: Function already registrated". | `result = 0` | `ReportMessage` | `main_RunFrameLoop:81` |
 | 2 | Running | frame-new |  | Running | A dialog or other modal loop opens on top of the current one. | `depth++`<br>`result = 1` |  | `main_RunFrameLoop:87` |
 | 3 | any state | frame-none | `close_req == 0` | Running | A fade or loading loop without handler runs a frame; it is never closed through the stack. | `result = 1` |  | `main_RunFrameLoop:101` |
@@ -64,8 +64,8 @@ stateDiagram-v2
 | 5 | Running | exit-to-handler | `levels > 0 && levels <= depth` | Unwinding | Searches the stack from the top down for fn and requests that many pops. An fn that is not on the stack changes nothing. | `close_req = levels` |  | `main_ExitToFrameHandler:7` |
 | 6 | Running | exit-to-handler |  | Running | The named loop is already on top or is not on the stack, so nothing has to close. |  |  | `main_ExitToFrameHandler:5` |
 | 7 | Unwinding | exit-to-handler | `levels > 0 && levels <= depth` | Unwinding | A new exit request replaces the pending one with its own level count. | `close_req = levels` |  | `main_ExitToFrameHandler:7` |
-| 8 | Unwinding | exit-to-handler | `levels == 0` | Running | The named loop is already on top, so the count is set to 0 and the pending close is cancelled. A handler that is not on the stack leaves the count unchanged. | `close_req = 0` |  | `main_ExitToFrameHandler:7` |
-| 9 | any state | exit-to-game-loop | `depth > 1` | Unwinding | The player leaves the running game, so every open window and dialog above the game loop closes. main_RunGameLoop sits at level 1, so everything above it unwinds. | `exit_game_loop = 1`<br>`close_req = depth - 1` | `main_ExitToFrameHandler` | `main_ExitToGameLoop:3` |
+| 8 | Unwinding | exit-to-handler | `levels == 0` | Running | The named loop is already on top, so the count is set to 0, cancelling the pending close. A handler not on the stack leaves the count unchanged. | `close_req = 0` |  | `main_ExitToFrameHandler:7` |
+| 9 | any state | exit-to-game-loop | `depth > 1` | Unwinding | The player leaves the running game. main_RunGameLoop sits at level 1, so every open window and dialog above it closes. | `exit_game_loop = 1`<br>`close_req = depth - 1` | `main_ExitToFrameHandler` | `main_ExitToGameLoop:3` |
 | 10 | Running | exit-to-game-loop |  | Running | Only the game loop is on the stack; it will end by its own check of the exit flag. | `exit_game_loop = 1` |  | `main_ExitToGameLoop:3` |
 | 11 | Unwinding | exit-to-game-loop | `depth == 1` | Running | The game loop is on top while a close is pending; main_ExitToFrameHandler sets the count to 0, so nothing more closes and the game loop ends by its exit flag. | `exit_game_loop = 1`<br>`close_req = 0` |  | `main_ExitToGameLoop:3` |
 | 12 | Unwinding | exit-to-game-loop |  | Unwinding | The game loop is not on the stack while loops are already closing; the pending count is kept. | `exit_game_loop = 1` |  | `main_ExitToGameLoop:3` |
@@ -80,7 +80,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `frame-top` | Frame call from the top handler | The frame loop is entered by the handler that is on top of the stack, the screen or dialog the player currently uses. |
+| `frame-top` | Frame call from the top handler | The handler on top of the stack, the screen or dialog the player currently uses, enters the frame loop. |
 | `frame-new` | Frame call from a new handler | A nested modal loop makes its first call. |
 | `frame-none` | Frame call without handler | handler_fn == 0, used by fades and loading. |
 | `exit-to-handler` | main_ExitToFrameHandler(fn) | Code asks to close nested dialogs until the named handler is on top again. |

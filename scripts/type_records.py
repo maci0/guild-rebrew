@@ -7,9 +7,9 @@ Usage:
         [PATHS...]
 
 Without ``--apply``, prints what would change (generated headers and rewritten C
-files) and writes nothing. ``--messages`` additionally runs
-``type_messages.run_tool`` with the same apply/gate settings. Requires clang
-on ``PATH`` (falls back to ``/usr/bin/clang``).
+files) and writes nothing. ``--messages`` also runs ``type_messages.run_tool``
+with the same apply/gate settings. Requires clang on ``PATH`` or at
+``/usr/bin/clang``.
 Configuration (record strides, tables, producer functions, out-parameters,
 field-to-record links, and field name sources) lives in
 ``scripts/records.toml`` unless ``--config`` overrides it.
@@ -31,10 +31,9 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-# Resolve via PATH: the old hardcoded /usr/bin/clang skipped the whole
-# type_records test module on hosts where clang lives elsewhere (nix,
-# Homebrew /opt/homebrew/bin/clang), and failed with FileNotFoundError
-# there instead of a clean gate message.
+# Resolve via PATH: clang may live elsewhere (nix, Homebrew
+# /opt/homebrew/bin/clang), where a hardcoded /usr/bin/clang skips the
+# type_records tests and raises FileNotFoundError.
 CLANG_BIN = shutil.which("clang") or "/usr/bin/clang"
 
 TARGET_DEFINES: dict[str, tuple[str, ...]] = {
@@ -793,11 +792,10 @@ def _select_weighted_intervals(
 ) -> tuple[list[tuple[int, int, list[tuple[int, list[str]]]]], list[str]]:
     """Select maximum-weight mutually disjoint field spans via exact DP.
 
-    For each offset ``off`` and each distinct type width ``w`` present at ``off``,
-    forms candidate span ``[off, off + w)`` containing all types at ``off`` with
-    width <= ``w`` plus any 1-byte accesses inside ``(off, off + w)``.
-    Any ``(off, tp)`` not covered by the optimal disjoint set is reported as an
-    untyped conflict.
+    Each distinct type width ``w`` at an offset ``off`` gives a candidate span
+    ``[off, off + w)`` with all types at ``off`` of width <= ``w`` plus any
+    1-byte accesses inside ``(off, off + w)``. Any ``(off, tp)`` outside the
+    optimal disjoint set is reported as an untyped conflict.
     """
     # Build candidate spans: (start, end, weight, primary_types, interior_bytes)
     cands: list[tuple[int, int, int, list[str], list[tuple[int, list[str]]]]] = []
@@ -1558,9 +1556,9 @@ def find_header_declared_functions(root: Path) -> set[str]:
 def find_provenance_protected_definitions(root: Path) -> set[tuple[str, str]]:
     """Return ``(rel_path, fn_name)`` pairs with reviewed ``[source.definitions]`` entries.
 
-    Definitions recorded under ``[source.definitions]`` in ``rebrew-functions.toml``
-    (or ``rebrew-functions.d/*.toml``) carry original-assembly provenance keyed to the
-    definition text; rewriting them would make that evidence stale (W031/W020).
+    These entries of ``rebrew-functions.toml`` (or ``rebrew-functions.d/*.toml``) carry
+    original-assembly provenance keyed to the definition text; rewriting the definition
+    would make it stale (W031/W020).
     """
     protected: set[tuple[str, str]] = set()
     candidates: list[Path] = []

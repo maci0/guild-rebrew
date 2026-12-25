@@ -5,7 +5,7 @@
   "parent": "map-ui-combat",
   "subsystem": "ui",
   "kind": "sequence",
-  "summary": "Screen shown when a fight is over. It names the winner, lists both parties, and then settles the spoils: loot, the fate of a conquered building (take over, plunder, damage or spare), or the arena payout. A human winner chooses in a message box, a computer family rolls a die.",
+  "summary": "Screen shown after a fight. It names the winner, lists both parties, and settles the spoils: loot, the fate of a conquered building (take over, plunder, damage or spare), or the arena payout. A human winner chooses in a message box, a computer family rolls a die.",
   "sources": [
     {
       "function": "d2_ShowCombatEndCutscene",
@@ -376,7 +376,7 @@
         "io_ClearInputButtonFlags",
         "d2_DestroyForm"
       ],
-      "doc": "The player picked the spare line (value 4). No branch handles 4, so no message is shown, no relation change is sent and the cutscene closes.",
+      "doc": "The player picked the spare line (value 4). No branch handles 4, so the cutscene closes with no message and no relation change.",
       "src": "0x004d6d7e"
     },
     {
@@ -389,7 +389,7 @@
       "calls": [
         "d2_ShowMessageBox"
       ],
-      "doc": "The computer family is able to run this kind of building and keeps it. Only the message is visible on this path; no owner change command was found here.",
+      "doc": "The computer family can run this kind of building and keeps it. Only the message is visible on this path; no owner change command was found here.",
       "src": "0x004d70f4"
     },
     {

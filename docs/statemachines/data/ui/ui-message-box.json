@@ -362,7 +362,7 @@
         "closeRequested = 1"
       ],
       "src": "d2_ShowMessageBox:94",
-      "doc": "The player presses Escape (last scancode 1) to dismiss the message box. The result is 0 and the box closes. The test is skipped in a frame that has a confirm over the box."
+      "doc": "The player presses Escape (last scancode 1): the result is 0 and the message box closes. The test is skipped in a frame that has a confirm over the box."
     },
     {
       "from": "open",
@@ -441,7 +441,7 @@
   ],
   "notes": [
     "The frame loop mode is main_LoopFlags with bits 0x38 cleared, or 0x717c6 when flag 0x08 is set.",
-    "Which button writes d2_DialogButtonAction 1 or 2 is decided by the button's flag bit 0x10 in d2_UpdateRadioGroup (Enter) and by the click handling in the frame loop.",
+    "The button's flag bit 0x10 in d2_UpdateRadioGroup (Enter) and the click handling in the frame loop decide which button writes d2_DialogButtonAction 1 or 2.",
     "d2_ShowMessageBox: GOLD 0x004e5470, GOLDDE 0x004e5470, GOLDTL 0x004e6eb0 and GOLDDETL 0x004d3650."
   ]
 }

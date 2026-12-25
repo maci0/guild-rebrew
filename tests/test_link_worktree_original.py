@@ -5,9 +5,8 @@ linked worktree so reference binaries resolve there. It parses
 `git worktree list --porcelain -z` by taking the first NUL field and
 stripping the `worktree ` prefix; a parse shift would symlink the wrong
 tree (or fail on a worktree path that itself looks like a record). These
-tests pin that parse against synthetic porcelain output, plus the
-occupied-path and missing-source exits. Subprocess is stubbed at the
-module boundary: the parse is the logic under test, not git.
+tests pin that parse against synthetic porcelain output (subprocess is
+stubbed), plus the occupied-path and missing-source exits.
 """
 
 from __future__ import annotations
@@ -31,12 +30,9 @@ def _fake_git(monkeypatch: MonkeyPatch, *, top: Path, porcelain: bytes) -> list[
 
     def fake(argv: list[str], **kwargs: object) -> bytes | str:
         calls.append(list(argv))
-        # Exact kwargs, not **_kwargs silence: the two real calls differ
-        # (rev-parse sends text=True so .rstrip("\n") works on str;
-        # worktree list sends none and splits bytes on b"\0"). A fake
-        # returning str for the bytes call (or accepting text=True
-        # there) passed unseen, and dropping text=True here fed bytes
-        # into .rstrip("\n") at runtime with every test green.
+        # Exact kwargs, not **_kwargs, because the two real calls differ:
+        # rev-parse sends text=True so .rstrip("\n") works on str; worktree
+        # list sends none and splits bytes on b"\0".
         if argv == ["git", "rev-parse", "--show-toplevel"]:
             assert kwargs == {"text": True}, kwargs
             return str(top)
@@ -121,12 +117,11 @@ def test_occupied_via_dangling_symlink_exits(tmp_path: Path, monkeypatch: Monkey
 def test_symlink_to_other_dir_on_primary_path_is_noop(
     tmp_path: Path, monkeypatch: MonkeyPatch
 ) -> None:
-    # Dangling-vs-live distinction: top guard original.is_dir() follows
-    # symlinks, so a live-dir link early-returns silently while a
-    # dangling link (is_dir False) falls through to the occupied exit
-    # (covered above). Bug let through: switching the guard to
+    # The top guard original.is_dir() follows symlinks: a live-dir link
+    # early-returns silently, while a dangling link (is_dir False) falls
+    # through to the occupied exit (covered above). A guard on
     # is_symlink()/lexists would exit on every re-run of a correct link;
-    # switching to exists() would wrongly early-return a dangling link.
+    # exists() would wrongly early-return a dangling link.
     # Pin: live-dir symlink -> no exit, link unchanged, no worktree query.
     primary = tmp_path / "primary"
     linked = tmp_path / "linked"
@@ -139,8 +134,7 @@ def test_symlink_to_other_dir_on_primary_path_is_noop(
     link_mod.main()
     assert (linked / "original").is_symlink()
     assert (linked / "original").resolve() == other.resolve()
-    # Early return at the is_dir() guard: it follows the symlink, so a
-    # live-dir link never reaches the worktree query (unlike the
-    # dangling-symlink test, which exits). Target identity is not
-    # checked here -- pin that so a stricter exists() guard fails loud.
+    # The is_dir() guard follows the symlink, so a live-dir link never reaches
+    # the worktree query (the dangling-symlink test exits). Pin that target
+    # identity is not checked, so a stricter exists() guard fails loud.
     assert calls == [["git", "rev-parse", "--show-toplevel"]]

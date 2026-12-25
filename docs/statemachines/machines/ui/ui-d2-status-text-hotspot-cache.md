@@ -33,7 +33,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | obj 0 | `0` | initial | The slot binds nothing. |  |
-| obj set |  | normal | A scene object of the interior has a hover text and cursor. Hovering it shows the text; the text is also drawn as a label above the object while the object is visible. |  |
+| obj set |  | normal | A scene object of the interior has a hover text and cursor. Hovering it shows the text, which is also drawn as a label above it while it is visible. |  |
 
 ## Transitions
 

@@ -41,7 +41,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | chunk | `outside \|\| sel == 0` | Not drawn | The chunk lies outside the camera view or has no data: it is not drawn this frame. | `lod = 0`<br>`changed = changed \|\| old != 0` | `d3_BuildFloorChunkBounds` `d3_TestBoxAgainstFrustum` | `0x00443847` |
-| 1 | any state | chunk | `(sel == 4 && left == 1) \|\| (sel == 1 && left == 4)` | Drawn | The chunk would be two detail steps away from its left neighbour. It is set to the middle step so no cracks open in the terrain between them. | `lod = max(2, 1 << mode)`<br>`changed = changed \|\| old != lod` | `d3_SelectFloorChunkLod` | `0x00443960` |
+| 1 | any state | chunk | `(sel == 4 && left == 1) \|\| (sel == 1 && left == 4)` | Drawn | The chunk would be two detail steps from its left neighbour. It gets the middle step so no cracks open in the terrain between them. | `lod = max(2, 1 << mode)`<br>`changed = changed \|\| old != lod` | `d3_SelectFloorChunkLod` | `0x00443960` |
 | 2 | any state | chunk | `(sel == 4 && up == 1) \|\| (sel == 1 && up == 4)` | Drawn | The same rule against the neighbour in the row above: a 4 next to a 1 becomes a 2. | `lod = max(2, 1 << mode)`<br>`changed = changed \|\| old != lod` | `d3_SelectFloorChunkLod` | `0x00443987` |
 | 3 | any state | chunk |  | Drawn | The chunk draws at the selected step, but never finer than the graphics detail setting allows. | `lod = max(sel, 1 << mode)`<br>`changed = changed \|\| old != lod` | `d3_SelectFloorChunkLod` | `0x004439a4` |
 

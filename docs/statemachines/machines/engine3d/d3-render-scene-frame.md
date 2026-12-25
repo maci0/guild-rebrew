@@ -85,7 +85,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Idle |  | initial | No frame in progress. A negative lock is reset to 0 on entry to the call. |  |
 | Clear viewport |  | normal | lock = 1, IDirect3DDevice8::Clear on d3_ViewportRect, frame depth range reset. |  |
-| Floor present? |  | choice | Checks whether the scene has terrain. Interiors and menu scenes have no floor, so the cell visibility test is skipped for them. |  |
+| Floor present? |  | choice | Checks whether the scene has terrain. Interiors and menu scenes have no floor, so they skip the cell visibility test. |  |
 | Floor cell visibility |  | normal | d3_UpdateFloorVisibility tests the 8x8 floor cells against the frustum and stores the visible flag and view distance per cell. |  |
 | Collect lights |  | normal | Planar reflection target cleared, d3_CollectSceneLights. Light flickers are updated when the first argument is set. |  |
 | Shadows enabled? |  | choice | Checks the shadow bits of the graphics quality setting. With shadows switched off in the options no shadow textures are built this frame. |  |
@@ -122,7 +122,7 @@ stateDiagram-v2
 | 8 | Shadows enabled? | automatic | `shadows` | Build shadows | Shadows are enabled in the options: build the shadow textures for the visible objects. |  | `d3_BuildSceneShadows` | `0x0043ade7` |
 | 9 | Shadows enabled? | automatic |  | Floor fog? | Shadows are disabled in the options: skip shadow building. |  |  | `0x0043ade5` |
 | 10 | Build shadows | step |  | Floor fog? | Shadow textures are ready; next set the fog distance. |  |  | `0x0043adec` |
-| 11 | Floor fog? | automatic | `has_floor && fog_clamp` | Floor fog range | Outdoor scene with fog and the floor clamp on: the fog end is pulled in to the distance of the farthest visible floor so the map edge fades out. |  | `d3_CalcFloorFogDistance` `d3_SetFogRange` | `0x0043ae1d` |
+| 11 | Floor fog? | automatic | `has_floor && fog_clamp` | Floor fog range | Outdoor scene with fog and the floor clamp on: the fog end is pulled in to the farthest visible floor so the map edge fades out. |  | `d3_CalcFloorFogDistance` `d3_SetFogRange` | `0x0043ae1d` |
 | 12 | Floor fog? | automatic | `has_floor` | Floor fog range | Only the fog start and end render states are written. |  |  | `0x0043ae84` |
 | 13 | Floor fog? | automatic |  | Begin scene pass | No terrain: the fog settings stay as the scene set them and drawing starts. |  | `d3_BeginScenePass` | `0x0043aec5` |
 | 14 | Floor fog range | step |  | Begin scene pass | Fog range is set; open the Direct3D scene pass. |  | `d3_BeginScenePass` | `0x0043aec5` |

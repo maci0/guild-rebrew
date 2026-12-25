@@ -4,7 +4,7 @@ Generated from [`data/server/server-lobby-announce-timer.json`](../../data/serve
 
 [Atlas](../../README.md) / [server](README.md) / [The game server from start to exit](game-server.md) / [Game server overview](server-overview.md) / [ServerMainThread phases](server-main-thread-phases.md) / [Server lobby loop pass](server-lobby-loop.md)
 
-Decides when the lobby loop broadcasts the session record. A broadcast goes out when more than 3000 ms passed since the last one, and once more in the pass that completes the lobby.
+The lobby loop broadcasts the session record when more than 3000 ms passed since the last broadcast, and once more in the pass that completes the lobby.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/server-lobby-announce-timer)
 

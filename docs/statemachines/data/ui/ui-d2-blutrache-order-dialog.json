@@ -126,7 +126,7 @@
       "calls": [
         "d2_ShowModalMessageBox"
       ],
-      "doc": "The player confirms without any character selected. A message box says nobody is selected and the dialog stays open so the player can select someone.",
+      "doc": "The player confirms without any character selected. A message box says so and the dialog stays open for a selection.",
       "src": "d2_OpenBlutracheDialog:50"
     },
     {
@@ -159,7 +159,7 @@
         "sv_ClearObjectSelection",
         "d3_EndCameraAndUiMode"
       ],
-      "doc": "The frame loop sees the close request. The dialog is removed from the screen and control returns to the caller.",
+      "doc": "The frame loop sees the close request. The dialog is removed and control returns to the caller.",
       "src": "d2_OpenBlutracheDialog:58"
     }
   ],

@@ -57,9 +57,9 @@ stateDiagram-v2
 | Not running |  | initial | The dialog is not on screen and the function has not been called. |  |
 | Rebuild rows |  | choice | The list of people for the office is collected again and the grid of person cards is redrawn. Runs when the redraw flag (esi) is set: headers on pages 2 and 3, clear page 1, collect rows, compute texts, draw d2_DrawOfficeCandidateGrid (kinds 1 to 6 and 8) or d2_DrawPersonCardGrid (kinds 0 and 7). | [Office list row status icons](ui-d2-office-list-dialog-row-status.md) |
 | List mode | `0` | normal | The player sees the people tied to the office and can pick one. sel = 0. Frame mask 0x657c7. |  |
-| Detail mode | `1` | normal | The player is holding the button on one person, and the header names that person instead of the office. sel = 1 while the flag stays held. |  |
+| Detail mode | `1` | normal | The player is holding the button on one person, whom the header names instead of the office. sel = 1 while the flag stays held. |  |
 | Closed |  | final | The picker is gone and the caller receives the picked person, or nothing. d2_DestroyForm, returns the result. |  |
-| Rejected |  | final | There was nobody to list, so the picker closes at once without a pick. Sets d2_DialogCloseRequested, runs main_RunFrameLoop once, destroys the form and returns null. |  |
+| Rejected |  | final | There was nobody to list, so the picker closes at once. Sets d2_DialogCloseRequested, runs main_RunFrameLoop once, destroys the form and returns null. |  |
 
 ## Transitions
 
@@ -124,7 +124,7 @@ stateDiagram-v2
 ## Notes
 
 - GOLDTL 0x005cadc0, GOLDDETL 0x005ac850. All transitions were read from the GOLDTL listing. The C body shows the same branches.
-- In list mode a click is only handled while flag 0x14ce8e8 is clear. In detail mode it is only handled while the flag is held, because a clear flag leaves detail mode first (0x005cb302).
+- In list mode a click is only handled while flag 0x14ce8e8 is clear, in detail mode only while it is held, because a clear flag leaves detail mode first (0x005cb302).
 - A click whose element matches no row handle still sets the redraw flag (0x005cb3cb). This is modeled only through the click-row transitions.
 - 0x14ce8e8 (C name io_MiddleButtonHeld) is a right button hold flag, not the middle button. io_PopQueuedInputState (0x00412709) copies it from dword 10 of the queued copy of the raw mouse state at 0x14ce920; that dword (0x14ce948) is written only by io_ClearInputState and io_UpdateMouseClickState, which sets it while the right button (raw dword 9, DirectInput button 1) is down and either more than 0x0f timer ticks have passed since the press (0x00411d2a) or the cursor moved more than 3 pixels from the press point (0x00411d6b). A right release after that is swallowed and the flag cleared (0x00411d8b, 0x00411d91). The middle button (DirectInput button 2) uses raw dwords 12, 13 and 15.
 - The exit condition of main_RunFrameLoop is modeled as d2_DialogCloseRequested being set.

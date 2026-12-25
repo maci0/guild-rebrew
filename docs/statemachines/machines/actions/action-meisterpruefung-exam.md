@@ -44,7 +44,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | 0 Open popup | `0` | initial | The offer is due or waits for its start time. Computes the stake (wealth * 0.05) into f_b0. |  |
-| 1 Wait for answer | `1` | normal | The popup is on screen and the action waits for the player to press a button. The offer lapses three hours after it started. |  |
+| 1 Wait for answer | `1` | normal | The popup is on screen and the action waits for the player's answer. The offer lapses three hours after it started. |  |
 | -1 / -2 Cancelled | `-1` | normal | The action has ended or was called off. It has no further effect on the game and the next tick releases its record. |  |
 | Freed |  | final | The offer was accepted, refused or lapsed. he_FreeAction released the record. |  |
 

@@ -273,7 +273,7 @@
       "from": "scan",
       "to": "scan",
       "event": "semicolon",
-      "doc": "A ';' without a text in front of it still adds an entry under the current label and counts it. Its text stays empty.",
+      "doc": "A ';' without a text before it still adds and counts an entry under the current label, with empty text.",
       "src": "0x0042cbf1",
       "actions": [
         "entries++"

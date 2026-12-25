@@ -4,7 +4,7 @@ Generated from [`data/ai/ai-run-resource-master-plant-latch.json`](../../data/ai
 
 [Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md) / [Meister production planning pass](ai-master-production.md) / [Raw material Meister production pass](ai-run-resource-master.md)
 
-Bit 0x20 of meister->f_1b4 limits planting in a category 0xb building to one round per odd game hour. Passes in even hours clear the bit. The check is only reached when the pass has free workers and tasks.
+Bit 0x20 of meister->f_1b4 limits planting in a category 0xb building to one round per odd game hour. Passes in even hours clear it. The check is only reached with free workers and tasks.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-run-resource-master-plant-latch)
 

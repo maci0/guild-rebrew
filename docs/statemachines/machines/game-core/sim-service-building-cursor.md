@@ -4,7 +4,7 @@ Generated from [`data/game-core/sim-service-building-cursor.json`](../../data/ga
 
 [Atlas](../../README.md) / [game-core](README.md) / [All systems of the game](../app/game-systems.md) / [World records overview](game-core-overview.md) / [Gebaeude (building) record lifecycle](gm-gebaeude-lifecycle.md)
 
-Picks a building for a character to visit. A character with a home building gets that building. Otherwise a global cursor walks the 0x100 building records round robin and returns the next building of prototype category 3, 0x16 or 0xf.
+Picks a building for a character to visit. A character with a home building gets that. Otherwise a global cursor walks the 0x100 building records round robin and returns the next of prototype category 3, 0x16 or 0xf.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/sim-service-building-cursor)
 

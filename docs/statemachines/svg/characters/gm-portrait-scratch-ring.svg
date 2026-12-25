@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 346" width="420" height="346" role="img" aria-labelledby="t d" data-machine="gm-portrait-scratch-ring" data-key="7afe7d14aaed" data-body="0 74 420 272">
-<title id="t">Custom portrait head set ring</title><desc id="d">Characters with a custom portrait name (entity +0x1f4 and portrait id +0x18c) get a head set built on the fly. gm_SelectEntityHeadSet keeps eight scratch head sets and a cursor; each request advances the cursor modulo 8 and overwrites that entry with the name and four copies of the portrait id minus 0x639, so up to eight such head sets are valid at the same time.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 346" width="420" height="346" role="img" aria-labelledby="t d" data-machine="gm-portrait-scratch-ring" data-key="e19b48534f3d" data-body="0 74 420 272">
+<title id="t">Custom portrait head set ring</title><desc id="d">Characters with a custom portrait name (entity +0x1f4 and portrait id +0x18c) get a head set built on the fly. gm_SelectEntityHeadSet keeps eight scratch head sets and a cursor; each request advances the cursor modulo 8 and overwrites that entry with the name and four copies of the portrait id minus 0x639, so up to eight are valid at once.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

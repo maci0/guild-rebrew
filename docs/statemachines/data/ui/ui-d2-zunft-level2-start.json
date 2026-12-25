@@ -77,7 +77,7 @@
         "d2_RunZunftLevel2Dialog"
       ],
       "doc": "The player may use the action, so the map picker opens.",
-      "src": "d2_StartZunftLevel2Action:61"
+      "src": "d2_StartZunftLevel2Action:60"
     },
     {
       "from": "check",
@@ -103,7 +103,7 @@
       "to": "idle",
       "event": "picker-closed",
       "doc": "Control returns to the caller. This entry point does not restore the HUD itself.",
-      "src": "d2_StartZunftLevel2Action:61"
+      "src": "d2_StartZunftLevel2Action:60"
     }
   ],
   "notes": [

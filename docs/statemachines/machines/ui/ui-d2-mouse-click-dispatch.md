@@ -55,7 +55,7 @@ stateDiagram-v2
 | 4 | What is under the cursor? | automatic |  | Button activated | The player clicked a button. Its action code becomes visible to the dialog loop for this frame. | `action = hit_code` |  | `0x00474f78` |
 | 5 | Button activated | automatic | `toggle` | Radio group check | A check box flips between on and off and the click sound plays. | `checked = !checked` | `sb_PlayVoice` | `0x00474fc7` |
 | 6 | Button activated | automatic |  | Radio group check | A plain button plays the left click sound MausclickLinks_s_01; a control whose action code is 1 plays MausclickRechts_s_01 instead (0x00474ff4). |  | `sb_PlayVoice` | `0x00474ff4` |
-| 7 | Radio group check | automatic | `in_radio_group` | Between frames | The clicked entry becomes the selected one of its radio group and all other entries of the group are switched off. |  | `d2_SetElementValue` | `0x0047506e` |
+| 7 | Radio group check | automatic | `in_radio_group` | Between frames | The clicked entry becomes the selected one of its radio group and all others are switched off. |  | `d2_SetElementValue` | `0x0047506e` |
 | 8 | Radio group check | automatic |  | Between frames | The control is in no radio group. The child index of the pressed control is stored and the frame continues. |  |  | `0x004750d4` |
 
 ## Events
@@ -85,6 +85,6 @@ stateDiagram-v2
 
 ## Notes
 
-- Read from GOLDTL native code to the end at 0x00475214. It matches the C body. Transitions without a known instruction address cite the matching C line.
+- Matches the C body; read from GOLDTL native code to the end at 0x00475214. Transitions without a known instruction address cite the C line.
 - After the click handling the function also scans 32 hot rectangles for hover and press (d2_ProcessMouseInput:105-117) and moves the scrollbar thumb of a window with flag 0x20 while the left button is held (d2_ProcessMouseInput:118-131). Both were read natively: rectangle loop up to 0x100f504 with the click test of 0x14ce8d8 (0x00475133..0x00475170), held button 0x14ce8d0 and window flag 0x20 at 0x00475188..0x004751a2, thumb position and line stores at 0x004751d0..0x004751f9, d2_WindowScrollChangedNoop at 0x00475207 when the position changed. They match the C body.
 - The control offsets given are the GOLDTL ones (+0x58, +0x5c, +0x38, +0x3c). GOLD uses +0x48, +0x4c, +0x28.

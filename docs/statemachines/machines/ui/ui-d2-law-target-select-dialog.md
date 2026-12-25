@@ -46,7 +46,7 @@ stateDiagram-v2
 | Not running |  | initial | The screen is not open. The player has not triggered it yet. |  |
 | Collect candidates |  | choice | The game gathers the people tied to the building: its owners and, depending on the building type, residents or workers. |  |
 | Rows shown | `flag = 0` | normal | The player sees the candidates with portrait, name and a favor gauge and can click one. |  |
-| Rows dirty | `flag = 1` | normal | A candidate was just handled by the caller and the rows will be rebuilt on the next frame. The loop top clears window 2 and builds the rows again: button 0x5db, portrait, name text, favor gauge from gm_CalcEntityFavor. Rows rejected by gm_MatchesTargetFilter are skipped or shown disabled. |  |
+| Rows dirty | `flag = 1` | normal | The caller just handled a candidate; the next frame rebuilds the rows. The loop top clears window 2 and builds the rows again: button 0x5db, portrait, name text, favor gauge from gm_CalcEntityFavor. Rows rejected by gm_MatchesTargetFilter are skipped or shown disabled. |  |
 | Closed |  | final | The picker is gone. The caller gets the chosen person or nothing. Radio group cleared, d2_DestroyForm, returns the stored slot pointer or 0. |  |
 | Null record, returns 0 |  | final | No building was given, so there is nobody to choose from. |  |
 
@@ -94,7 +94,7 @@ stateDiagram-v2
 
 ## Notes
 
-- The slot pointer is stored at 0x005d03e4 before the callback test, so the function also returns the last picked slot when a callback is used and the dialog is later closed by a right click.
+- The slot pointer is stored at 0x005d03e4 before the callback test, so with a callback the function still returns the last picked slot when a right click later closes the dialog.
 - Candidate collection read from native: word rec+0x25 (0x005cff5e), word rec+0x27 if different (0x005cff7c), category 1 or 2 slots with field +0x170 equal to rec (0x005cffde), categories 4 to 9, 11 to 14, 16 and 18 to 22 slots with field +0x16c equal to rec (0x005d004d). The row construction between 0x005d0158 and 0x005d036d was checked by its calls and branches, not every operand.
 - Disabled rows (filter failed but filter word 0 nonzero) stay outside the radio group and get control field +0x5c = 0 (d2_RunLawTargetSelectDialog:141). d2_HitTestGui only makes a control current when +0x5c, +0x58, kind 0x41 or the aux field is set, and d2_ProcessMouseInput only sets d2_DialogButtonAction for a control with +0x58 or +0x5c set; d2_CreateElementCore does not set +0x58. So a click on a disabled row produces no button action.
 - GOLDDETL 0x005b1930 was read: its 413 instructions equal GOLDTL after masking addresses. GOLD has the same dialog at 0x005c3d00 (1357 bytes; called from d2_DispatchLawTargetDialog at 0x005c4291) with the same call order, using the GOLD counterparts d2_CenterDialogWindows, d2_AddWindowValueGauge, d2_SetElementEnabled, d2_PositionControl and d2_DestroyForm.

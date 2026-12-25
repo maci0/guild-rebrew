@@ -5,7 +5,7 @@
   "parent": "gm-spieler-slot-lifecycle",
   "subsystem": "game-core",
   "kind": "flags",
-  "summary": "Bit 0x2000 of the slot flags at +0x1c8 marks a free citizen that has been picked as a candidate worker, so a second search does not offer the same person. The employ command clears it.",
+  "summary": "Bit 0x2000 of the slot flags at +0x1c8 marks a free citizen already picked as candidate worker, so a second search does not offer the same person. The employ command clears it.",
   "stateVar": "*(int*) (slot + 0x1c8) & 0x2000",
   "sources": [
     {

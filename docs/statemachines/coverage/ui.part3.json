@@ -104,17 +104,17 @@
   {
     "functions": ["d2_RunIdleBuildingInterior0x4d"],
     "verdict": "stateless",
-    "reason": "Clears the status text slots and spins main_RunFrameLoop with flags 0x67fff until it returns 0. No contact is registered, no input is tested and nothing is dispatched."
+    "reason": "Clears the status text slots and spins main_RunFrameLoop with flags 0x67fff until it returns 0. Registers no contact, tests no input and dispatches nothing."
   },
   {
     "functions": ["d2_RunIdleBuildingInterior0xbb"],
     "verdict": "stateless",
-    "reason": "Clears the status text slots and spins main_RunFrameLoop with flags 0x67fff until it returns 0. No contact is registered, no input is tested and nothing is dispatched."
+    "reason": "Clears the status text slots and spins main_RunFrameLoop with flags 0x67fff until it returns 0. Registers no contact, tests no input and dispatches nothing."
   },
   {
     "functions": ["d2_RunIdleBuildingInterior0xd6"],
     "verdict": "stateless",
-    "reason": "Clears the status text slots and spins main_RunFrameLoop with flags 0x67fff until it returns 0. No contact is registered, no input is tested and nothing is dispatched."
+    "reason": "Clears the status text slots and spins main_RunFrameLoop with flags 0x67fff until it returns 0. Registers no contact, tests no input and dispatches nothing."
   },
   {
     "functions": ["d2_RunKanoneUI"],

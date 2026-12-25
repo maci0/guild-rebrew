@@ -36,7 +36,7 @@
       "role": "internal",
       "type": "bool",
       "init": 1,
-      "doc": "The set of visible wizard windows must be refreshed because the step changed: steps up to the current one are shown, later ones hidden."
+      "doc": "The step changed, so the visible wizard windows must be refreshed: steps up to the current one are shown, later ones hidden."
     },
     {
       "name": "gender",
@@ -296,7 +296,7 @@
         "d2_GetControlValue",
         "strcpy"
       ],
-      "doc": "The player confirms the first name with Enter. It is stored as the player's first name and the family name field appears."
+      "doc": "The player confirms the first name with Enter. It is stored and the family name field appears."
     },
     {
       "from": "s1",
@@ -364,14 +364,14 @@
         "redraw = 1"
       ],
       "src": "d2_RunPlayerEditorDialog:206",
-      "doc": "The player keeps the crest that is currently highlighted and confirms with Enter."
+      "doc": "The player keeps the highlighted crest and confirms with Enter."
     },
     {
       "from": "s4",
       "to": "s5",
       "event": "click-crest",
       "src": "d2_RunPlayerEditorDialog:210",
-      "doc": "The player clicks one of the eight coats of arms. The other crest buttons are released and the choice is taken as final."
+      "doc": "The player clicks one of the eight coats of arms. The other crest buttons are released and the choice is final."
     },
     {
       "from": "s5",
@@ -465,7 +465,7 @@
         "lb_GetPlayerList",
         "lb_GetPlayerRecord"
       ],
-      "doc": "Another player joined, left or changed crest in the lobby. The wizard waits for the refreshed player list and greys out the crests that other players hold."
+      "doc": "Another player joined, left or changed crest in the lobby. The wizard waits for the refreshed player list and greys out the others' crests."
     },
     {
       "from": "s1",
@@ -480,7 +480,7 @@
         "lb_GetPlayerList",
         "lb_GetPlayerRecord"
       ],
-      "doc": "Another player joined, left or changed crest in the lobby. The wizard waits for the refreshed player list and greys out the crests that other players hold."
+      "doc": "Another player joined, left or changed crest in the lobby. The wizard waits for the refreshed player list and greys out the others' crests."
     },
     {
       "from": "s2",
@@ -495,7 +495,7 @@
         "lb_GetPlayerList",
         "lb_GetPlayerRecord"
       ],
-      "doc": "Another player joined, left or changed crest in the lobby. The wizard waits for the refreshed player list and greys out the crests that other players hold."
+      "doc": "Another player joined, left or changed crest in the lobby. The wizard waits for the refreshed player list and greys out the others' crests."
     },
     {
       "from": "s3",
@@ -510,7 +510,7 @@
         "lb_GetPlayerList",
         "lb_GetPlayerRecord"
       ],
-      "doc": "Another player joined, left or changed crest in the lobby. The wizard waits for the refreshed player list and greys out the crests that other players hold."
+      "doc": "Another player joined, left or changed crest in the lobby. The wizard waits for the refreshed player list and greys out the others' crests."
     },
     {
       "from": "s4",
@@ -525,11 +525,11 @@
         "lb_GetPlayerList",
         "lb_GetPlayerRecord"
       ],
-      "doc": "Another player joined, left or changed crest in the lobby. The wizard waits for the refreshed player list and greys out the crests that other players hold."
+      "doc": "Another player joined, left or changed crest in the lobby. The wizard waits for the refreshed player list and greys out the others' crests."
     }
   ],
   "notes": [
-    "If Enter and a crest click arrive in the same frame at step 4, sel is incremented twice to 6. No branch handles 6, so the dialog then stays open with nothing active until back is used. This is in the code at d2_RunPlayerEditorDialog:206-219 and is not modeled as a state.",
+    "If Enter and a crest click arrive in the same frame at step 4, sel is incremented twice to 6. No branch handles 6, so the dialog stays open with nothing active until back is used (d2_RunPlayerEditorDialog:206-219; not modeled as a state).",
     "At step 5 both branches of the gm_SelectedMissionIndex test set result = 1.",
     "GOLD and GOLDDE compile the same body with the GOLD control layout (macros at the top of the file). Addresses: GOLD 0x0058b220, GOLDDE 0x0058af50, GOLDTL 0x005936f0 and GOLDDETL 0x005793a0.",
     "The four button texts are txt_TextEntries[0x1ad5], [0x1ad6], [0x1ad8] and [0x1ad9], next to the row headers 0x1ad4 \"Now enter your gender!\" and 0x1ad7 \"What is your faith?\"; d2_RunChoosePlayerDialog uses the same four. Read from the game's text data: 0x1ad5 Male, 0x1ad6 Female, 0x1ad8 Catholic, 0x1ad9 Catharic. The buttons are created in that order (d2_RunPlayerEditorDialog:46,51), so gender 0 is male and faith 0 Catholic."

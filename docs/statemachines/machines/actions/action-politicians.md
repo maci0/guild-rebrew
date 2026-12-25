@@ -42,7 +42,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | 0 Daytime simulation (hour < 0x11) | `0` | initial | Slots with flag 4 are called back, the others go through gm_SimulatePoliticians. |  |
-| 0 Evening recall (hour >= 0x11) | `0` | normal | It is 17:00 or later. The politicians are called back from their errands and no new ones are sent out. |  |
+| 0 Evening recall (hour >= 0x11) | `0` | normal | It is 17:00 or later. The politicians are called back and no new ones are sent out. |  |
 | -1 / -2 Cancelled | `-1` | normal | The action has ended or was called off. It has no further effect on the game and the next tick releases its record. |  |
 | Freed |  | final | The politicians are no longer simulated by this action. he_FreeAction released the record. |  |
 
@@ -50,10 +50,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Daytime simulation (hour < 0x11) | tick | `suspended \|\| cmd_pending` | 0 Daytime simulation (hour < 0x11) | The action is on hold (hold flag set, or its last command has not been confirmed yet), so nothing happens this tick. What sets the hold flag was not traced. |  |  | `he_RunPoliticians:7` |
-| 1 | 0 Evening recall (hour >= 0x11) | tick | `suspended \|\| cmd_pending` | 0 Evening recall (hour >= 0x11) | The action is on hold (hold flag set, or its last command has not been confirmed yet), so nothing happens this tick. What sets the hold flag was not traced. |  |  | `he_RunPoliticians:7` |
+| 0 | 0 Daytime simulation (hour < 0x11) | tick | `suspended \|\| cmd_pending` | 0 Daytime simulation (hour < 0x11) | The action is on hold (hold flag set, or its last command not confirmed yet), so nothing happens this tick. What sets the hold flag was not traced. |  |  | `he_RunPoliticians:7` |
+| 1 | 0 Evening recall (hour >= 0x11) | tick | `suspended \|\| cmd_pending` | 0 Evening recall (hour >= 0x11) | The action is on hold (hold flag set, or its last command not confirmed yet), so nothing happens this tick. What sets the hold flag was not traced. |  |  | `he_RunPoliticians:7` |
 | 2 | 0 Daytime simulation (hour < 0x11) | tick | `hour >= 0x11 && returning > 0` | 0 Evening recall (hour >= 0x11) | The working day is over. The politicians are called back, and some are still on the way. | `next_tick_minutes = 5` | `gm_AddTime` `he_ReturnPoliticianFromJob` `cm_SendSetHE` | `he_RunPoliticians:18` |
-| 3 | 0 Daytime simulation (hour < 0x11) | tick | `hour >= 0x11` | 0 Daytime simulation (hour < 0x11) | The working day is over and no politician is out, so the simulation rests until the next day. Hour = 0 and day (f_52) + 1. | `next_tick_minutes = 0` | `he_ReturnPoliticianFromJob` `cm_SendSetHE` | `he_RunPoliticians:26` |
+| 3 | 0 Daytime simulation (hour < 0x11) | tick | `hour >= 0x11` | 0 Daytime simulation (hour < 0x11) | The working day is over and no politician is out, so the simulation rests until tomorrow. Hour = 0 and day (f_52) + 1. | `next_tick_minutes = 0` | `he_ReturnPoliticianFromJob` `cm_SendSetHE` | `he_RunPoliticians:26` |
 | 4 | 0 Daytime simulation (hour < 0x11) | tick |  | 0 Daytime simulation (hour < 0x11) | The count of slots with flag 1 is passed to he_TryDispatchNpcAction; the first slot that yields a command stops the loop and its id becomes pending_command_id. | `next_tick_minutes = dispatched ? 1 : 5` | `he_ReturnPoliticianFromJob` `gm_SimulatePoliticians` `he_TryDispatchNpcAction` `gm_AddTime` `cm_SendSetHE` | `he_RunPoliticians:44` |
 | 5 | 0 Evening recall (hour >= 0x11) | tick | `hour >= 0x11 && returning > 0` | 0 Evening recall (hour >= 0x11) | Some politicians are still on their way back, so the action keeps calling them in. | `next_tick_minutes = 5` | `he_ReturnPoliticianFromJob` `cm_SendSetHE` | `he_RunPoliticians:18` |
 | 6 | 0 Evening recall (hour >= 0x11) | tick | `hour >= 0x11` | 0 Daytime simulation (hour < 0x11) | The last politicians have come back, so the simulation rests until the next day. Hour = 0 and day (f_52) + 1. | `next_tick_minutes = 0` | `he_ReturnPoliticianFromJob` `cm_SendSetHE` | `he_RunPoliticians:26` |
@@ -75,7 +75,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `suspended` | input | bool | 0 |  | Mask 4 (bit 2) of the flags byte at +0x78 is set. The function returns without doing anything. |
 | `cmd_pending` | input | bool | 0 |  | pending_command_id (+0x84) is not -1 and cm_GetCommandStatus still returns 0. The function waits. |
-| `hour` | input | int | 11 | 0..23 | f_56 (+0x56), the hour word of the due time after the tick has reset it to now + 5 minutes, so it is the hour 5 minutes after the current time. he_InitPoliticians sets it to 0xb. |
+| `hour` | input | int | 11 | 0..23 | f_56 (+0x56), the hour word of the due time after the tick reset it to now + 5 minutes, so the hour 5 minutes from now. he_InitPoliticians sets it to 0xb. |
 | `returning` | input | int | 0 | 0..10 | Slots for which he_ReturnPoliticianFromJob returned 2 in the evening pass. |
 | `dispatched` | input | bool | 0 |  | he_TryDispatchNpcAction returned a command id for one of the slots. |
 | `next_tick_minutes` | output | int | 5 | 0 = next day, hour 0, minute left as set by now + 5 minutes, 1 = 1 (after a dispatch), 5 = 5 | Minutes from now to the next due time. |
@@ -89,7 +89,7 @@ stateDiagram-v2
 
 ## Notes
 
-- cm_SendSetHE(n, action) queues client packet 0x1d with the new state, the three timestamps and the payload at +0xac. This machine shows the state as changed at once; in the game it changes when that queued command is applied (the applying code is outside these files). Here every tick ends with cm_SendSetHE(0), which also carries the changed due time and slot payload.
+- cm_SendSetHE(n, action) queues client packet 0x1d with the new state, the three timestamps and the payload at +0xac. This machine changes the state at once; in the game it changes when that queued command is applied (by code outside these files). Here every tick ends with cm_SendSetHE(0), which also carries the changed due time and slot payload.
 - The two working states are one native state (action_state 0); they differ in the test f_56 >= 0x11.
 - The per-slot behavior is in gm_SimulatePoliticians and he_ReturnPoliticianFromJob, which were not modeled here.
 - Nothing in this function writes -1 or -2; the cancel event stands for an outside writer.

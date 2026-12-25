@@ -3,9 +3,8 @@
 usage: uv run --frozen python scripts/link_worktree_original.py
 
 Takes no arguments. Symlinks this worktree's `original/` to the primary
-checkout's `original/`; a no-op when `original/` already exists, and fails
-when the primary checkout has no `original/` or the path is occupied by a
-non-directory.
+checkout's. Does nothing when `original/` exists; fails when the primary
+checkout has none or a non-directory occupies the path.
 """
 
 import os

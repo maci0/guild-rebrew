@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-privilegien-dialog.json`](../../data/ui/ui-d2-pri
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md)
 
-List of the privileges the local player may use. Mode 2 lists the player's own privileges; mode 10 lists those the player may use through another office holder who is under the player's influence (action 0x45). Clicking a privilege hides the list and runs that privilege through gm_CheckPrivilege.
+List of the privileges the local player may use. Mode 2 lists the player's own; mode 10 those usable through another office holder under the player's influence (action 0x45). Clicking a privilege hides the list and runs it through gm_CheckPrivilege.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-privilegien-dialog)
 
@@ -81,7 +81,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `call` | Dialog function called | Game code opens this dialog. |
-| `tick` | Periodic check | Every 500 game ticks, or at once after a change, the list entries are checked again with gm_CheckPrivilege for all 0x3a privileges. |
+| `tick` | Periodic check | Every 500 game ticks, or at once after a change, gm_CheckPrivilege rechecks the list entries for all 0x3a privileges. |
 | `rmb` | Right mouse button released | The player releases the right mouse button, the usual way to back out of a dialog. |
 | `toggle` | Switch line clicked | The player clicks the line in window 3 that switches between the own list and the other person's list. |
 | `pick` | Privilege clicked | The player clicks one of the listed privileges. |
@@ -91,7 +91,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `inJail` | input | bool | 0 |  | Player byte +0x1b1 is nonzero; the privileges are blocked and only a message is shown. The exact meaning of the byte was not established here. |
+| `inJail` | input | bool | 0 |  | Player byte +0x1b1 (exact meaning not established here) is nonzero; the privileges are blocked and only a message is shown. |
 | `tutFlag` | input | bool | 1 |  | d2_TutorialAllowsFlag(2) != 0. |
 | `proxy` | input | bool | 0 |  | An action 0x45 whose field +0xac is the local player's id names another person (field +0xb0) whose privileges the player may use (ptr != 0). The search for that action runs only while mask 0x100 of the player's word +0x1c8 is set or a person was already found on the previous check. |
 | `mode` | internal | int | 2 | 2 = own privileges, 10 = privileges of the other office holder | Which list is shown. |

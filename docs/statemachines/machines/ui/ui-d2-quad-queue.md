@@ -48,7 +48,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | 0 empty | `0` | initial | No quad waits. |  |
 | quads queued |  | normal | Some interface images wait to be drawn. |  |
-| 0x400 full | `1024` | normal | The queue is full. d2_QueueClippedTexturedQuad drops further images until a flush; d2_QueueTexturedQuad and d2_QueueScaledQuad call d2_FlushQueuedQuads(0, 0, 0) first and then queue. |  |
+| 0x400 full | `1024` | normal | The queue is full. d2_QueueClippedTexturedQuad drops further images until a flush; d2_QueueTexturedQuad and d2_QueueScaledQuad queue after calling d2_FlushQueuedQuads(0, 0, 0). |  |
 
 ## Transitions
 
@@ -60,7 +60,7 @@ stateDiagram-v2
 | 3 | any state | queue | `!visible` | same state | An image outside the clip rectangle is not queued. |  |  | `d2_QueueClippedTexturedQuad:24` |
 | 4 | 0x400 full | queue |  | 0x400 full | The image is dropped because the queue is full. |  |  | `d2_QueueClippedTexturedQuad:20` |
 | 5 | 0x400 full | queue-auto | `lock_ok && visible` | quads queued | The full queue is drawn and emptied, then the new image becomes its first quad. | `count = 1`<br>`depth++` | `d2_FlushQueuedQuads` `d2_BuildQuadVertices` | `d2_QueueTexturedQuad:32` |
-| 6 | 0x400 full | queue-auto | `lock_ok && !visible` | 0 empty | The full queue is drawn and emptied, but the new image lies outside the clip rectangle and is not queued. | `count = 0` | `d2_FlushQueuedQuads` | `d2_QueueTexturedQuad:38` |
+| 6 | 0x400 full | queue-auto | `lock_ok && !visible` | 0 empty | The full queue is drawn and emptied, but the new image, outside the clip rectangle, is not queued. | `count = 0` | `d2_FlushQueuedQuads` | `d2_QueueTexturedQuad:38` |
 | 7 | 0x400 full | queue-auto |  | 0x400 full | The flush could not lock the vertex buffer, so the queue stays full and the image is dropped. |  |  | `d2_QueueTexturedQuad:34` |
 | 8 | 0 empty | queue-auto | `visible` | quads queued | The image becomes the first queued quad. | `count++`<br>`depth++` |  | `d2_QueueTexturedQuad:83` |
 | 9 | quads queued | queue-auto | `visible && count < 1023` | quads queued | Another image is queued in front of the earlier ones. | `count++`<br>`depth++` |  | `d2_QueueTexturedQuad:83` |
@@ -77,7 +77,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `queue` | d2_QueueClippedTexturedQuad() | An interface image is drawn in hardware mode. |
-| `queue-auto` | d2_QueueTexturedQuad() / d2_QueueScaledQuad() | An interface image is queued by one of the two queuers that empty a full queue themselves before they add the image. |
+| `queue-auto` | d2_QueueTexturedQuad() / d2_QueueScaledQuad() | An interface image is queued by one of the two queuers that empty a full queue themselves first. |
 | `flush` | d2_FlushQueuedQuads(idx, target, surface) | The queued images are drawn, to the screen or to a render target surface. |
 | `reset` | d2_ResetDrawState() | Start of a new 2D frame. |
 

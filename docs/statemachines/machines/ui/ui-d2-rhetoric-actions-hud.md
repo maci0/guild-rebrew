@@ -38,7 +38,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The rhetoric action menu is not shown. |  |
-| Menu loop |  | normal | The player sees three clickable action texts: Drohbrief (threat letter), Pamphlet and Rhetorik, and can click one. Frame mask 0x67fff. Status texts use slot 0xc. |  |
+| Menu loop |  | normal | The player can click one of three action texts: Drohbrief (threat letter), Pamphlet and Rhetorik. Frame mask 0x67fff. Status texts use slot 0xc. |  |
 | Closed |  | final | The action menu is gone, because the player left it or the frame loop was told to end. |  |
 
 ## Transitions
@@ -46,7 +46,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Menu loop | Old status texts are cleared so the three action texts can be registered. | `opened = 0` | `d2_ClearStatusTextSlots` | `d2_RunRhetoricActionsHud:7` |
-| 1 | Menu loop | click-drohbrief |  | Menu loop | The player wants to send a threat letter and is taken to the picker that the code names accuse picker. The camera and UI mode are ended afterwards. | `opened = 1` | `d2_OpenStraftatAccusePicker` `d3_EndCameraAndUiMode` | `d2_RunRhetoricActionsHud:21` |
+| 1 | Menu loop | click-drohbrief |  | Menu loop | To send a threat letter the player is taken to the picker the code names accuse picker. The camera and UI mode are ended afterwards. | `opened = 1` | `d2_OpenStraftatAccusePicker` `d3_EndCameraAndUiMode` | `d2_RunRhetoricActionsHud:21` |
 | 2 | Menu loop | click-pamphlet |  | Menu loop | The player wants to publish a pamphlet and is taken to the picker that the code names duel target picker. | `opened = 2` | `d2_OpenDuelTargetPicker` | `d2_RunRhetoricActionsHud:25` |
 | 3 | Menu loop | click-rhetorik |  | Menu loop | The talents dialog opens on page 4, which this menu uses for rhetoric. | `opened = 3` | `d2_RunTalenteDialog` | `d2_RunRhetoricActionsHud:28` |
 | 4 | Menu loop | key-19 | `cheat` | Menu loop | With the debug switch that makes all entities controllable, the key opens the same picker as the Pamphlet entry. | `opened = 2` | `d2_OpenDuelTargetPicker` | `d2_RunRhetoricActionsHud:13` |
@@ -80,5 +80,5 @@ stateDiagram-v2
 
 ## Notes
 
-- The callee names come from the reconstruction: DROHBRIEF (threat letter) calls d2_OpenStraftatAccusePicker and PAMPHLET calls d2_OpenDuelTargetPicker. The pairing is as written in the matched code.
+- The callee names come from the reconstruction: DROHBRIEF (threat letter) calls d2_OpenStraftatAccusePicker and PAMPHLET calls d2_OpenDuelTargetPicker. The matched code has this pairing.
 - Addresses: GOLD 0x005966d0, GOLDDE 0x005965f0, GOLDTL 0x0059f8b0 and GOLDDETL 0x00584730.

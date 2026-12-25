@@ -5,7 +5,7 @@
   "parent": "engine3d-overview",
   "subsystem": "engine3d",
   "kind": "dispatcher",
-  "summary": "Scene objects: the 16 machines of this part of the game and what activates them. Game code creates, changes or removes a 3D object, and the matching machine takes over.",
+  "summary": "Scene objects: the 16 machines of this part and what activates them. Game code creates, changes or removes a 3D object, and the matching machine takes over.",
   "sources": [
     {
       "function": "d3_ReleaseAnim",
@@ -222,7 +222,7 @@
     {
       "id": "d3-conquer-flag",
       "label": "Battle flag point marker",
-      "doc": "In battles a flag point is a scene object named in an order record. d3_UpdateConquerFlag keeps a flag model on it in step with the unit that holds the point: a new holder gets a fresh ub_FLUCHTFLAGGE (Fluchtflagge, escape flag) model with a waving animation and the colours of the holder's home building, and a point without holder loses its flag.",
+      "doc": "In battles a flag point is a scene object named in an order record. d3_UpdateConquerFlag keeps its flag model in step with the unit holding the point: a new holder gets a fresh ub_FLUCHTFLAGGE (Fluchtflagge, escape flag) model with a waving animation and the holder's home building colours; a point without holder loses its flag.",
       "machine": "d3-conquer-flag"
     },
     {
@@ -234,7 +234,7 @@
     {
       "id": "d3-build-stage-meshes",
       "label": "Construction site stage meshes",
-      "doc": "A building under construction is a scene object named he_<id> on the town map whose child meshes carry stage numbers in their names. d3_UpdateBuildStageMeshes shows the children that belong to the current build stage of the construction action, hides the site before work starts, and destroys it and reveals the finished building once the stage counter passes the total.",
+      "doc": "A building under construction is a scene object named he_<id> on the town map whose child meshes carry stage numbers in their names. d3_UpdateBuildStageMeshes shows the children of the construction action's current build stage, hides the site before work starts, and destroys it and reveals the finished building once the stage counter passes the total.",
       "machine": "d3-build-stage-meshes"
     },
     {
@@ -252,7 +252,7 @@
     {
       "id": "d3-object-transparency-mode",
       "label": "Object transparency mode",
-      "doc": "Whether a scene object draws with its original textures or with per-object color keyed copies. d3_ChangeObjectTransparency switches a mesh to the transparent mode the first time it is given an alpha below 0xff or a color key, cloning each texture, and back to opaque when it is given full alpha without a color key, releasing the copies.",
+      "doc": "Whether a scene object draws with its original textures or with per-object color keyed copies. d3_ChangeObjectTransparency makes a mesh transparent, cloning each texture, when it first gets an alpha below 0xff or a color key, and opaque again, releasing the copies, when it gets full alpha without a color key.",
       "machine": "d3-object-transparency-mode"
     },
     {
@@ -282,7 +282,7 @@
     {
       "id": "d3-object-kind-toggle",
       "label": "Scene object hide and light kind toggle",
-      "doc": "A scene object is hidden by replacing its kind word at +0x218 with d3_OBJECT_HIDDEN (1) after saving the real kind at +0x21c; showing it copies the saved kind back. Showing a hidden light (kind 5 or 6) relights the scene.",
+      "doc": "Hiding a scene object saves its kind word at +0x218 to +0x21c and replaces it with d3_OBJECT_HIDDEN (1); showing it copies the saved kind back. Showing a hidden light (kind 5 or 6) relights the scene.",
       "machine": "d3-object-kind-toggle"
     },
     {
@@ -300,7 +300,7 @@
     {
       "id": "d3-object-teardown",
       "label": "Scene object unlink and teardown",
-      "doc": "How a 3D scene object leaves the scene tree. Mask 2 of flags0 marks an object that is linked. d3_UnlinkObject takes it out of its parent's child list, d3_DestroyObject unlinks and then disposes it.",
+      "doc": "How a 3D scene object leaves the scene tree. Mask 2 of flags0 marks a linked object. d3_UnlinkObject takes it out of its parent's child list, d3_DestroyObject unlinks and then disposes it.",
       "machine": "d3-object-teardown"
     }
   ],
@@ -499,6 +499,6 @@
     }
   ],
   "notes": [
-    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+    "A map of the parts below, showing what activates each. Parts that run independently of each other can be active at the same time in the game; the map follows one at a time."
   ]
 }

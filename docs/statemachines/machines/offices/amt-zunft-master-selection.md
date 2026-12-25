@@ -60,7 +60,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Idle | run |  | Parameters by role | The review of one guild starts. | `outcome = 0` |  | `amt_calc_zuenfte:34` |
-| 1 | Parameters by role | automatic | `kind < 0x1e \|\| kind > 0x21` | Done | The office is not that of a guild master, so there is nothing to choose. |  |  | `amt_calc_zuenfte:63` |
+| 1 | Parameters by role | automatic | `kind < 0x1e \|\| kind > 0x21` | Done | The office is not a guild master's, so there is nothing to choose. |  |  | `amt_calc_zuenfte:63` |
 | 2 | Parameters by role | automatic |  | Count buildings and candidates | The trade, guild house type and profession range of the guild are chosen from its office role. | `trade_category = kind == 0x1e ? 0xe : (kind == 0x1f ? 0x12 : (kind == 0x20 ? 0x14 : 0x15))`<br>`house_category = kind - 7`<br>`house_proto = kind == 0x1e ? 0x38 : (kind == 0x1f ? 0x3b : (kind == 0x20 ? 0x3e : 0x41))` | `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` | `amt_calc_zuenfte:34` |
 | 3 | Count buildings and candidates | automatic | `!any_building` | Done | The town has no workshop of this trade, so there is no guild. |  |  | `amt_calc_zuenfte:69` |
 | 4 | Count buildings and candidates | automatic | `total < 3 \|\| candidates == 0` | Done | Fewer than three workshops or no owner of the right profession: the guild is too small for a master. |  |  | `amt_calc_zuenfte:93` |
@@ -90,7 +90,7 @@ stateDiagram-v2
 | `candidates` | input | int | 1 | 0..16 | Distinct owners whose profession byte +0x164 lies in the range of the guild. |
 | `guild_house` | input | int | 1 | 0 = none, 1 = exists, 2 = exists, mask 1 of +0x5a set (under construction) | Whether the guild house (Zunfthaus) of this guild stands in town, and whether mask 1 of its byte +0x5a (under construction) is set. |
 | `plot_found` | input | bool | 1 |  | A free building plot object was found. |
-| `richer_candidate` | input | bool | 1 |  | A candidate is richer than the current master (or has wealth above 0 when there is none) and is not the master. |
+| `richer_candidate` | input | bool | 1 |  | A candidate other than the master is richer than him (or has wealth above 0 when there is none). |
 | `has_master` | input | bool | 0 |  | The guild master seat currently has a holder. |
 | `trade_category` | output | int | 0 |  | Building category searched for members. |
 | `house_category` | output | int | 0 |  | Building category of the guild house. |

@@ -4,7 +4,7 @@ Generated from [`data/ai/ai-start-domizil.json`](../../data/ai/ai-start-domizil.
 
 [Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md) / [AI decision: choose and run one method](ai-decision-cycle.md)
 
-Pick callback of computer player method 0x40: build or enlarge the country seat (Domizil). With an existing building it orders the next level (below level 3), otherwise it prepares a site for a new one. When 95% of the actor's stock value falls short by less than a quarter of the price, the callback asks the loan method for the difference, but passes caller id 0x40, which the loan method refuses, so a shortfall always ends in a rejection.
+Pick callback of computer player method 0x40: build or enlarge the country seat (Domizil). With an existing building it orders the next level (below level 3), otherwise it prepares a site. When 95% of the actor's stock value falls short by less than a quarter of the price, the callback asks the loan method for the difference, but with caller id 0x40, which that method refuses, so a shortfall always ends in a rejection.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-start-domizil)
 

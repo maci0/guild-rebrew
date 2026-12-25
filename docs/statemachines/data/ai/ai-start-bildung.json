@@ -5,7 +5,7 @@
   "parent": "ai-decision-cycle",
   "subsystem": "ai",
   "kind": "sequence",
-  "summary": "Pick callback of computer player method 4: education (Bildung), training one of the five talents stored at actor+0x80..0x84. It picks a random talent the actor can afford from its action points, makes sure the home holds the training item, and otherwise orders the item. An actor without a home first asks for one.",
+  "summary": "Pick callback of computer player method 4: education (Bildung), training one of the five talents at actor+0x80..0x84. It picks a random talent affordable from the actor's action points and orders the training item if the home lacks it. An actor without a home first asks for one.",
   "sources": [
     {
       "function": "ai_StartBildung",
@@ -153,7 +153,7 @@
     {
       "id": "c-home",
       "label": "Has a home to learn in?",
-      "doc": "Training happens in the residence. Entity kind 3 (the meaning of kind 3 is not established; such entities have no residence and use flag bits at +0x1e8 instead) are exempt.",
+      "doc": "Training happens in the residence. Entity kind 3 (meaning not established; such entities have no residence and use flag bits at +0x1e8 instead) is exempt.",
       "kind": "choice"
     },
     {
@@ -177,7 +177,7 @@
     {
       "id": "c-sub",
       "label": "Delegate to sub-method",
-      "doc": "The request is offered to the method table. The answer of the method that takes it becomes the answer of this callback.",
+      "doc": "The request is offered to the method table. This callback returns the answer of the method that takes it.",
       "kind": "choice"
     },
     {
@@ -289,7 +289,7 @@
       "from": "c-preset",
       "to": "rejected",
       "returns": "0",
-      "doc": "The talent is at its maximum or fails the cost test. In the native this test passes when the cost is at least the action points, the opposite of the test in the main loop; the reason is not established.",
+      "doc": "The talent is at its maximum or fails the cost test. In the native this test passes when the cost is at least the action points, the opposite of the main loop's test; the reason is not established.",
       "src": "0x00495c17"
     },
     {

@@ -65,7 +65,7 @@ stateDiagram-v2
 | 6 | any state | dispatch | `kind == 0x8c` | Group job sent | Raw material search (Rohstoffsuchen, 0x8c): a group message with the goods id only. | `sent = 1`<br>`assigned += min(free_workers, quota)`<br>`calls++` | `gm_QueryEntities` `cm_SendCopyEntityData` | `0x004884a7` |
 | 7 | any state | dispatch | `!running` | New action started | No action for these goods is running, so a new one is requested. Kind 4 names the workshop and a source, kind 8 the workshop and a store, kind 3 both stores. | `sent = 1`<br>`calls++` | `he_StartHandlungSearch` `he_fn_Handlung` `cm_SendCopyEntityData` | `0x004886a8` |
 | 8 | any state | dispatch |  | Workers attached | The action is running; idle workers are assigned to it up to the quota. | `sent = 0`<br>`assigned += min(free_workers, quota)`<br>`calls++` | `gm_QueryEntities` `gm_FindBuildingPrimarySlot` `he_AssignActionSlot` | `0x0048886b` |
-| 9 | any state | cancel |  | Workers withdrawn | For each running action of the kind whose goods plan lacks the keep bit (bit 8 for kinds 3 and 4, bit 0x10 for kind 8) the workers assigned to it are released. |  | `he_StartHandlungSearch` `he_fn_Handlung` `he_AssignActionSlot` | `ai_CancelBlockedActions:8` |
+| 9 | any state | cancel |  | Workers withdrawn | For each running action of the kind whose goods plan lacks the keep bit (bit 8 for kinds 3 and 4, bit 0x10 for kind 8) the assigned workers are released. |  | `he_StartHandlungSearch` `he_fn_Handlung` `he_AssignActionSlot` | `ai_CancelBlockedActions:8` |
 
 ## Events
 

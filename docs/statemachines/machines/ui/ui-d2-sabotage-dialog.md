@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-sabotage-dialog.json`](../../data/ui/ui-d2-sabota
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md)
 
-Modal confirmation for sabotaging a building. It computes the price, runs seven prechecks that return 0 (five of them with a message box), then shows a scroll form with one order entry. Choosing the entry sends action 0x19 and closes with result 1.
+Modal confirmation for sabotaging a building. It computes the price, runs seven prechecks that return 0 (five with a message box), then shows a scroll form with one order entry. Choosing it sends action 0x19 and closes with result 1.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-sabotage-dialog)
 
@@ -48,7 +48,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The sabotage order dialog is not shown. The player has just picked a target building on the city map. |  |
 | Prechecks |  | choice | The game checks whether the player may order this sabotage at all. Price = wealth of the local player's person * flt_0_02 + building value * flt_0_05, halved with the privilege. |  |
-| Dialog loop |  | normal | The player reads a scroll that names the target, its owner and the price, and can place the order or back out. Form misc_perga_rolle. Text 0x1700 carries the price, the owner and the building name. d2_DrawLawCandidateStatus draws the status block. |  |
+| Dialog loop |  | normal | The player reads a scroll naming the target, its owner and the price, and can order or back out. Form misc_perga_rolle. Text 0x1700 carries the price, the owner and the building name. d2_DrawLawCandidateStatus draws the status block. |  |
 | Closed |  | final | The scroll is gone. The caller learns whether the sabotage was ordered. d2_DestroyForm, returns result. |  |
 | Rejected |  | final | The sabotage is not possible. The player saw at most a message that explains why. Returns 0 without loading the form. |  |
 
@@ -60,10 +60,10 @@ stateDiagram-v2
 | 1 | Prechecks | automatic | `!target_ok` | Rejected | There is no valid target or the building has no owner, so there is nobody to sabotage. |  |  | `d2_RunSabotageDialog:16` |
 | 2 | Prechecks | automatic | `!can_pay` | Rejected | The player cannot afford the price. The dialog does not open. gm_CheckEntityStock itself shows the not enough money message (text 0x75). |  | `gm_CalcPersonWealth` `gm_CalculateGebaeudeValue` `gm_CheckPrivilege` `gm_CheckEntityStock` | `d2_RunSabotageDialog:33` |
 | 3 | Prechecks | automatic | `already_ordered` | Rejected | The player already has a sabotage running against this building and is told so. | `msgbox = 0x1702` | `he_StartHandlungSearch` `he_fn_Handlung` `d2_ShowModalMessageBox` | `d2_RunSabotageDialog:42` |
-| 4 | Prechecks | automatic | `blocked_4b` | Rejected | A running event of type 0x4b blocks the sabotage and the player is told so. What that event is, is not named beyond its number. | `msgbox = 0x1703` | `he_HasNoActiveEvent04b` `d2_ShowModalMessageBox` | `d2_RunSabotageDialog:49` |
-| 5 | Prechecks | automatic | `blocked_2e` | Rejected | A running action of type 0x2e blocks the sabotage and the player is told so. What that action is, is not named beyond its number. | `msgbox = 0x1704` | `he_HasNoActiveAction0x2e` `d2_ShowModalMessageBox` | `d2_RunSabotageDialog:57` |
-| 6 | Prechecks | automatic | `blocked_62` | Rejected | A running action of type 0x62 on the building blocks the sabotage and the player is told so. What that action is, is not named beyond its number. | `msgbox = 0x1705` | `he_HasNoActiveAction0x62` `d2_ShowModalMessageBox` | `d2_RunSabotageDialog:65` |
-| 7 | Prechecks | automatic | `blocked_88` | Rejected | A running action of type 0x88 blocks the sabotage and the player is told so. What that action is, is not named beyond its number. | `msgbox = 0x409f` | `he_HasNoActiveAction0x88` `d2_ShowModalMessageBox` | `d2_RunSabotageDialog:70` |
+| 4 | Prechecks | automatic | `blocked_4b` | Rejected | A running event of type 0x4b blocks the sabotage and the player is told so. The event is not named beyond its number. | `msgbox = 0x1703` | `he_HasNoActiveEvent04b` `d2_ShowModalMessageBox` | `d2_RunSabotageDialog:49` |
+| 5 | Prechecks | automatic | `blocked_2e` | Rejected | A running action of type 0x2e blocks the sabotage and the player is told so. The action is not named beyond its number. | `msgbox = 0x1704` | `he_HasNoActiveAction0x2e` `d2_ShowModalMessageBox` | `d2_RunSabotageDialog:57` |
+| 6 | Prechecks | automatic | `blocked_62` | Rejected | A running action of type 0x62 on the building blocks the sabotage and the player is told so. The action is not named beyond its number. | `msgbox = 0x1705` | `he_HasNoActiveAction0x62` `d2_ShowModalMessageBox` | `d2_RunSabotageDialog:65` |
+| 7 | Prechecks | automatic | `blocked_88` | Rejected | A running action of type 0x88 blocks the sabotage and the player is told so. The action is not named beyond its number. | `msgbox = 0x409f` | `he_HasNoActiveAction0x88` `d2_ShowModalMessageBox` | `d2_RunSabotageDialog:70` |
 | 8 | Prechecks | automatic |  | Dialog loop | All checks passed and the order scroll is shown. |  | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `d2_SetOverlayAnimation` `io_AppendText` `d2_GetWindowListItem` `d2_DrawLawCandidateStatus` | `d2_RunSabotageDialog:78` |
 | 9 | Dialog loop | right-click |  | Dialog loop | The player backs out. No sabotage is ordered. | `close_requested = 1` |  | `d2_RunSabotageDialog:98` |
 | 10 | Dialog loop | press-close |  | Dialog loop | The player closes the scroll. No sabotage is ordered. | `close_requested = 1` |  | `d2_RunSabotageDialog:98` |
@@ -106,6 +106,6 @@ stateDiagram-v2
 ## Notes
 
 - The loop is a while loop: main_RunFrameLoop runs before the first input check.
-- The packet buffer ev is also used for the 0x1705 message text, so the packet fields that the loop does not write keep whatever the stack held. The source comment records this as native behavior.
+- The packet buffer ev also holds the 0x1705 message text, so packet fields the loop does not write keep whatever the stack held. The source comment records this as native behavior.
 - No credit move is sent here. The price travels in the packet at +0x7c.
 - Addresses: GOLD 0x005b3780, GOLDDE 0x005b3630, GOLDTL 0x005bf0d0 and GOLDDETL 0x005a1510.

@@ -11,7 +11,7 @@ int ahm_GetCommandPayloadSize(unsigned char* cmd_payload)
 	int entry_size;
 
 	/* One return per command, as in the native code: shared labels give 671 bytes instead of 760.
-	 * server.dll has the groups 0x1b and 0x32 at another place than the other five images, and
+	 * server.dll places the groups 0x1b and 0x32 differently from the other five images, and
 	 * command 0x32 has 0x30 bytes in the clients and 0x34 in the servers. */
 	/* NOLINTBEGIN(bugprone-branch-clone) */
 	switch (*cmd_payload) {

@@ -275,7 +275,7 @@
         "cut_PlayEventScript",
         "d2_RunChoosePlayerDialog"
       ],
-      "doc": "The player backed out of the creation mode, so the player data wizard opens again. retry_selection makes the next frame run the accept path again.",
+      "doc": "The player backed out of the creation mode, so the player data wizard reopens. retry_selection makes the next frame rerun the accept path.",
       "src": "d2_RunChooseHistoryMenu:113"
     },
     {

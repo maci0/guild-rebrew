@@ -33,7 +33,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Order stored, not executed |  | initial | The selector has stored the order records for this method in the entity record. Nothing has been sent to the game yet. |  |
-| Sabotage ordered |  | normal | The sabotage action is on its way (log tag sabotage). The method's four drive effects are scaled by the factor in the order. |  |
+| Sabotage ordered |  | normal | The sabotage action is on its way (log tag sabotage). The order's factor scales the method's four drive effects. |  |
 | Rejected |  | normal | The order does not fit this routine or its target no longer exists. Nothing was sent and the turn is wasted. |  |
 
 ## Transitions

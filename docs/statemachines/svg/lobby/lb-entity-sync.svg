@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 507 498" width="507" height="498" role="img" aria-labelledby="t d" data-machine="lb-entity-sync" data-key="d53040f183b3" data-body="0 74 507 424">
-<title id="t">Lobby entry query</title><desc id="d">Server handler of lobby request 5. The sender names a player id and gets that player's stored lobby record back. Only the sender receives the answer.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 507 498" width="507" height="498" role="img" aria-labelledby="t d" data-machine="lb-entity-sync" data-key="0f1830043702" data-body="0 74 507 424">
+<title id="t">Lobby entry query</title><desc id="d">Server handler of lobby request 5. The sender names a player id and alone receives that player's stored lobby record.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

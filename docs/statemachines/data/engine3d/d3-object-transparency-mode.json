@@ -5,7 +5,7 @@
   "parent": "map-engine3d-objects",
   "subsystem": "engine3d",
   "kind": "flags",
-  "summary": "Whether a scene object draws with its original textures or with per-object color keyed copies. d3_ChangeObjectTransparency switches a mesh to the transparent mode the first time it is given an alpha below 0xff or a color key, cloning each texture, and back to opaque when it is given full alpha without a color key, releasing the copies. Used for character fades, cloaked combat units, building placement previews, entity markers and the sun rays.",
+  "summary": "Whether a scene object draws with its original textures or with per-object color keyed copies. d3_ChangeObjectTransparency makes a mesh transparent, cloning each texture, when it first gets an alpha below 0xff or a color key, and opaque again, releasing the copies, when it gets full alpha without a color key. Used for character fades, cloaked combat units, building placement previews, entity markers and the sun rays.",
   "stateVar": "a[0x215] & 0x20 (GOLD: a[0x211] & 0x80)",
   "sources": [
     {

@@ -36,7 +36,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Normal step | `0` | initial | One statement per step. Commands start an animation or a walk and the script goes on without waiting. |  |
 | Single step | `1` | normal | Scene commands such as PlayAnimation, the WalkTo family, SitDown and TakeObject store themselves as waiting command, so the script continues only when the actor has finished. |  |
-| Multi step | `2` | normal | A whole stretch of script runs in one frame, so nothing is seen of the steps in between. evt_RunGfxScript calls the statement loop again and again while the mode stays 2 and the script is running. The wait field is tested only once before the loop, so a command that sets it during multi step (Sleep, for example) does not stop the following statements of the same step (evt_RunGfxScript:30-33). |  |
+| Multi step | `2` | normal | A whole stretch of script runs in one frame, so the steps in between are not seen. evt_RunGfxScript repeats the statement loop while the mode stays 2 and the script is running. The wait field is tested only once before the loop, so a command that sets it during multi step (Sleep, for example) does not stop the following statements of the same step (evt_RunGfxScript:30-33). |  |
 
 ## Transitions
 

@@ -340,10 +340,9 @@ void msx_StopTrack(Chan_14cc460* track, int fade)
 	}
 }
 
-/* Guarded MSX channel lookup under the global lock: returns 1 when the handle
- * is idle (state 4), and also 1 when the subsystem is not initialised.
- * Native function spans 0x004201a0..0x004201f4 (85 bytes); inventory rows
- * 0x4201a0 (15) and 0x4201af (70) are one function split at the jne target. */
+/* Guarded MSX channel lookup under the global lock: returns 1 when the handle is idle (state 4) or
+ * the subsystem is not initialised. Native function spans 0x004201a0..0x004201f4 (85 bytes);
+ * inventory rows 0x4201a0 (15) and 0x4201af (70) are one function split at the jne target. */
 /* ADDRESS: GOLDTL 0x004201a0 */
 int msx_IsStreamIdle(void* track)
 {

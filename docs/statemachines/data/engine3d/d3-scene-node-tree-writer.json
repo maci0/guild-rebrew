@@ -112,7 +112,7 @@
     {
       "id": "links",
       "label": "Child and sibling",
-      "doc": "Two bytes say whether a child record and a sibling record follow. Each one is written by a recursive call."
+      "doc": "Two bytes say whether child and sibling records follow, each written by a recursive call."
     },
     {
       "id": "done",

@@ -54,7 +54,7 @@ stateDiagram-v2
 | Flag 0x20 clear? |  | choice | Mask 0x20 at +0x1cc marks that the actor has already paid homage: ai_RunEhrerbietung:9 sets it through cm_RequestChangeBits. No code that clears it was found by grep. |  |
 | 2 action points? |  | choice | Paying homage costs at least 2 action points (+0x194). |  |
 | Parent 0 or 0x47? |  | choice | The method serves only itself (0x47) and the top-level loop. |  |
-| Top-level, has stat 0xe, not kind 3? |  | choice | The actor needs skill 0xe and must not be entity kind 3 (the meaning of kind 3 is not established; such entities have no residence and use flag bits at +0x1e8 instead). |  |
+| Top-level, has stat 0xe, not kind 3? |  | choice | The actor needs skill 0xe and must not be entity kind 3 (meaning not established; such entities have no residence and use flag bits at +0x1e8 instead). |  |
 | Building with object 0x276? |  | choice | Homage is paid from an own category 0x1f building that holds object 0x276. |  |
 | Target found? |  | choice | The recipient is drawn from the ranked relations of the actor. |  |
 | Selected (returns 0x45) | `0x45` | normal | The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback. |  |
@@ -109,5 +109,5 @@ stateDiagram-v2
 
 ## Notes
 
-- The callback returns 0x45, the id of Verfluchen, while it accepts parent id 0x47 (ai_StartEhrerbietung:19 against ai_StartEhrerbietung:48). It is registered in ai_RegisterSocialMethods:215 with ai_RunEhrerbietung. With saved_method 0x45 ai_RunSelectedMethod would call the run callback of method 0x45. This is what the matched code does.
+- The callback returns 0x45, the id of Verfluchen, while it accepts parent id 0x47 (ai_StartEhrerbietung:19 against ai_StartEhrerbietung:48). ai_RegisterSocialMethods:207 registers it with ai_RunEhrerbietung. With saved_method 0x45 ai_RunSelectedMethod would call the run callback of method 0x45. The matched code does this.
 - The target search runs for the first matching building only; a failed search returns 0 without trying other buildings.

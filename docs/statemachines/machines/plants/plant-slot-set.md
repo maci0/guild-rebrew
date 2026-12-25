@@ -48,7 +48,7 @@ stateDiagram-v2
 | Scan for the cell |  | choice | The plant map is searched for an entry that already describes this garden cell. |  |
 | Scan for a free slot |  | choice | The cell has no entry yet, so the first free entry of the plant map is looked for. |  |
 | Write id and apply mode |  | choice | The entry is written with the plant type, and depending on the mode its growth stage is set or its 3D model rebuilt. |  |
-| Slot returned |  | normal | The garden cell now has its new content and the caller gets the plant entry. map_x, map_y and footprint_width are written. footprint_width is PlantInfo[0x42], or 0 when no info record exists. |  |
+| Slot returned |  | normal | The garden cell has its new content and the caller gets the plant entry. map_x, map_y and footprint_width (PlantInfo[0x42], or 0 when no info record exists) are written. |  |
 | Returned 0 |  | normal | The call changed nothing: the building has no plant table, or all 64 slots are in use. |  |
 
 ## Transitions
@@ -67,7 +67,7 @@ stateDiagram-v2
 | 9 | Scan for a free slot | automatic |  | Returned 0 | The garden is full: all 64 slots hold plants, so the new plant is refused. | `ret = 0` |  | `plt_SetPlantMapSlot:35` |
 | 10 | Write id and apply mode | automatic | `mode == 0 && id != 0` | Slot returned | Plain planting: the cell gets the plant type as a stage 1 seedling without an owner. | `stage_write = 1`<br>`ret = 1` |  | `plt_SetPlantMapSlot:47` |
 | 11 | Write id and apply mode | automatic | `mode == 0` | Slot returned | Clearing the cell: the plant is gone, its 3D model is removed and nobody owns the cell any more. | `stage_write = 255`<br>`destroyed = had_object`<br>`ret = 1` | `d3_DestroyObject` | `plt_SetPlantMapSlot:50` |
-| 12 | Write id and apply mode | automatic |  | Slot returned | Worker claim: the old 3D plant is removed and the _FALL model variant is loaded. The growth stage is left as it is. | `destroyed = had_object`<br>`ret = 1` | `d3_DestroyObject` `init_SetPflanzenMap` | `plt_SetPlantMapSlot:62` |
+| 12 | Write id and apply mode | automatic |  | Slot returned | Worker claim: the old 3D plant is removed and the _FALL model variant is loaded. The growth stage is unchanged. | `destroyed = had_object`<br>`ret = 1` | `d3_DestroyObject` `init_SetPflanzenMap` | `plt_SetPlantMapSlot:62` |
 
 ## Events
 

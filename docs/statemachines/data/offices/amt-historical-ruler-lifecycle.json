@@ -5,7 +5,7 @@
   "parent": "offices-overview",
   "subsystem": "offices",
   "kind": "lifecycle",
-  "summary": "The two ruler slots (roles 0x26 and 0x27) are filled from a list of historical persons. When a slot is empty and the start year of the next entry is reached a ruler character is created. He is removed and killed when the end year of the current entry is reached. A ruler who dies earlier frees the slot at once.",
+  "summary": "The two ruler slots (roles 0x26 and 0x27) are filled from a list of historical persons. When a slot is empty and the next entry's start year is reached a ruler character is created. He is removed and killed when the current entry's end year is reached. A ruler who dies earlier frees the slot at once.",
   "stateVar": "holder of the slots with role 0x26 and 0x27, RULER_ENTITY.state",
   "sources": [
     {
@@ -139,7 +139,7 @@
     {
       "id": "requested",
       "label": "Ruler character requested",
-      "doc": "The game waits for the character that will play the next historical ruler. cm_RequestAllocSpieler asks for character type 0x15 (slot 0x26) or 0x16 (slot 0x27), the historical entry id, and an age of 25 to 32."
+      "doc": "The game waits for the next historical ruler's character. cm_RequestAllocSpieler asks for character type 0x15 (slot 0x26) or 0x16 (slot 0x27), the historical entry id, and an age of 25 to 32."
     },
     {
       "id": "reigning",

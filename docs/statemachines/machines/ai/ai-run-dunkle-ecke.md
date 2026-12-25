@@ -4,7 +4,7 @@ Generated from [`data/ai/ai-run-dunkle-ecke.json`](../../data/ai/ai-run-dunkle-e
 
 [Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md) / [AI decision: choose and run one method](ai-decision-cycle.md)
 
-Executes method 0x32. In the dark corner of the tavern the character either sends an informant out from its own tavern to hunt for evidence of crimes (action kind 0x74, costs 1 action point), buys the evidence of a crime offered in another owner's tavern, or just marks that it has been there. The visit flag is bit 0x2000000 of flags_1cc.
+Executes method 0x32. In the dark corner of the tavern the character either sends an informant from its own tavern to hunt for evidence of crimes (action kind 0x74, costs 1 action point), buys the evidence of a crime offered in another owner's tavern, or just marks its visit with bit 0x2000000 of flags_1cc.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-run-dunkle-ecke)
 
@@ -80,5 +80,5 @@ stateDiagram-v2
 ## Notes
 
 - Order record kinds seen in this slice (first byte of the 0x18 byte record): 1 special object owned, 2 goods type and amount, 4 building id, 7 person id, 8 pending action, 0x0a office application, 0x0e study choice, 0x10 privilege or office action, 0x12 money amount, 0x13 goods offer, 0x14 credit terms, 0x17 training choice. The names are inferred from how the run routines use the fields.
-- ai_DispatchDunkleEcke always returns 1 (ai_DispatchDunkleEcke:57).
+- ai_DispatchDunkleEcke always returns 1 (ai_DispatchDunkleEcke:56).
 - Bit 0x2000000 of flags_1cc limits the evidence purchase to once per round: ai_FindDunkleEckeStraftat (called by ai_StartDunkleEcke) reads it, the informant path does not check it, and gm_RunRoundUpdate clears it at every round change (see round-entity-flag-reset).

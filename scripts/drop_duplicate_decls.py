@@ -671,7 +671,7 @@ def main(argv: list[str] | None = None) -> int:
     check_intra = not args.header_only
     check_header = not args.intra_only
 
-    # Pre-warm header cache sequentially or per-thread safely (dict per thread or shared lock-free? use per-file or single dict in single thread; reading 5290 files is <2s)
+    # Shared only by the single-threaded path; reading 5290 files takes <2s.
     header_cache: dict[Path, dict[str, str]] = {}
 
     def _run_one(path: Path) -> FileResult:

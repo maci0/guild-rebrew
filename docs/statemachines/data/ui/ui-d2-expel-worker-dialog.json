@@ -206,7 +206,7 @@
     {
       "id": "closed",
       "label": "Form destroyed",
-      "doc": "The dialog for expelling a worker is gone and the player is back in the game. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran.",
+      "doc": "The worker expulsion dialog is gone and the player is back in the game. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran.",
       "kind": "final"
     }
   ],

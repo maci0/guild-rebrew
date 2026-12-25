@@ -5,7 +5,7 @@
   "parent": "ch-action-queue",
   "subsystem": "characters",
   "kind": "fsm",
-  "summary": "Byte +0x85 of the character remembers the started byte (+0x6c) of the animation for which the action's completion callback already ran. ch_ExecuteAction calls the callback once per attached animation, when the animation frame reaches the entry's threshold.",
+  "summary": "Byte +0x85 of the character remembers the started byte (+0x6c) of the animation whose action completion callback already ran. ch_ExecuteAction calls the callback once per attached animation, when the animation frame reaches the entry's threshold.",
   "sources": [
     {
       "function": "ch_ExecuteAction",

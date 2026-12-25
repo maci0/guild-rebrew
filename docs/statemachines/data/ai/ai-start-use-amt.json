@@ -5,7 +5,7 @@
   "parent": "ai-decision-cycle",
   "subsystem": "ai",
   "kind": "sequence",
-  "summary": "Pick callback of computer player method 0x27: use the powers of an office (Amt). It lets ai_SelectPrivilegeAction choose one of the office privilege actions the actor may use and its target.",
+  "summary": "Pick callback of computer player method 0x27: use the powers of an office (Amt). ai_SelectPrivilegeAction chooses one of the office privilege actions the actor may use and its target.",
   "sources": [
     {
       "function": "ai_StartUseAmt",

@@ -68,7 +68,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | call | `!first_plan_value_positive` | Idle | The best sale good has no positive value, so there is no reason to sell. | `ran = 0` |  | `0x0048cdda` |
+| 0 | Idle | call | `!first_plan_value_positive` | Idle | The best sale good has no positive value, so nothing is worth selling. | `ran = 0` |  | `0x0048cdda` |
 | 1 | Idle | call | `first_plan_quantity == 0` | Idle | The best sale good has quantity zero; nothing to sell. | `ran = 0` |  | `0x0048cde6` |
 | 2 | Idle | call |  | Cart loop | There is something worth selling; the master goes through its carts. | `cart_index = 0`<br>`msg_type = 0`<br>`msg_skip = 0`<br>`ran = 1` | `gm_CollectBuildingStock` | `0x0048cdff` |
 | 3 | Cart loop | automatic | `cart_index >= cart_count` | Idle | Every cart of the warehouse is on its way, in repair or left at home, so the master is done. |  |  | `0x0048d5e8` |

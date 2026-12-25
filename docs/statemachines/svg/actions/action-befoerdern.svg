@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2030 1074" width="2030" height="1074" role="img" aria-labelledby="t d" data-machine="action-befoerdern" data-key="3a252bece1a6" data-body="0 74 2030 1000">
-<title id="t">Befoerdern (promote worker) action (kind 0x32)</title><desc id="d">Runs Befoerdern (promote an employee), kind 0x32. It applies the role change, waits for that command, stops the character's running script, then destroys and respawns the character model at the same place with the promotion effect and clears the entity's busy bit 0x1000000 at +0x1cc. Kind 0x32 is HE_BEFOERDERN (promote) in he_ActionNames.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2030 1074" width="2030" height="1074" role="img" aria-labelledby="t d" data-machine="action-befoerdern" data-key="4b35ca0e9ddc" data-body="0 74 2030 1000">
+<title id="t">Befoerdern (promote worker) action (kind 0x32)</title><desc id="d">Runs Befoerdern (promote an employee), kind 0x32, HE_BEFOERDERN (promote) in he_ActionNames. It applies the role change, waits for that command, stops the character's running script, then destroys and respawns the character model at the same place with the promotion effect and clears the entity's busy bit 0x1000000 at +0x1cc.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

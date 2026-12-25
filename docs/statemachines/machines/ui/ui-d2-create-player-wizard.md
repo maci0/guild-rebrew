@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-create-player-wizard.json`](../../data/ui/ui-d2-c
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [New game, mission and network screens](map-ui-session.md)
 
-Runs the player data wizard and the profession dialog for an existing player record, then copies name, coat of arms, gender, faith and profession back into the record.
+Runs the player data wizard and the profession dialog for an existing player record, then copies name, coat of arms, gender, faith and profession back.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-create-player-wizard)
 

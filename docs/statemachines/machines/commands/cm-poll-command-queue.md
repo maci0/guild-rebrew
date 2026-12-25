@@ -36,7 +36,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Idle |  | initial | Nothing is being received. |  |
 | Receive loop |  | choice | Reads commands the server relayed, one packet at a time. nt_RecvBuffer == 0 means the packet in cm_RecvCommandSlot is complete. |  |
-| No free command node, returns 1 |  | normal | A packet arrived but there was no memory to keep it. The connection is given up. cm_EnqueueCommand closes the connection in this case. |  |
+| No free command node, returns 1 |  | normal | A packet arrived but there was no memory to keep it, so cm_EnqueueCommand closes the connection. |  |
 
 ## Transitions
 

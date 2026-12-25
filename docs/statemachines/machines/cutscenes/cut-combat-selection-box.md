@@ -4,7 +4,7 @@ Generated from [`data/cutscenes/cut-combat-selection-box.json`](../../data/cutsc
 
 [Atlas](../../README.md) / [cutscenes](README.md) / [All systems of the game](../app/game-systems.md) / [Cutscenes overview](cutscenes-overview.md) / [Combat cutscene (Kampf) main sequence](cut-combat-cutscene.md) / [Battle screen loop](cut-combat-tactical-loop.md)
 
-Lets the player pull a frame around his fighters, gives an order with a left click and drops the selection with a right click. Selected fighters are tinted.
+Lets the player pull a frame around his fighters, order with a left click and drop the selection with a right click. Selected fighters are tinted.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/cut-combat-selection-box)
 

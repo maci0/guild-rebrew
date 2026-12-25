@@ -5,7 +5,7 @@
   "parent": "ui-dialog-loop",
   "subsystem": "ui",
   "kind": "sequence",
-  "summary": "Modal journal book for the Soeldner (mercenary) staff of a building. Up to twelve staff rows sit on book pages 2 to 4, four per page, each with a radio button. Selecting a row shows the buttons for that row: hire for an empty row, dismiss (and for some kinds of staff promote, text 0x1a25) for an occupied one. A bonus button on page 1 pays all staff. Every frame the rows are refilled from the building's object slots.",
+  "summary": "Modal journal book for the Soeldner (mercenary) staff of a building. Up to twelve staff rows sit on book pages 2 to 4, four per page, each with a radio button. Selecting a row shows its buttons: hire for an empty row, dismiss (and for some kinds of staff promote, text 0x1a25) for an occupied one. A bonus button on page 1 pays all staff. Every frame refills the rows from the building's object slots.",
   "stateVar": "selected row (esp+0x1c) and the three button handles",
   "sources": [
     {
@@ -212,18 +212,18 @@
       "id": "none",
       "label": "No row selected",
       "machine": "ui-d2-soeldnerbuch-dialog-row",
-      "doc": "The book is open and no staff row is chosen; no row buttons are shown. Frame mask 0x677c7. Book pages Buch\\Soeldnerbuch_1 and Buch\\Personalbuch_2 to _4."
+      "doc": "The book is open with no staff row chosen and no row buttons. Frame mask 0x677c7. Book pages Buch\\Soeldnerbuch_1 and Buch\\Personalbuch_2 to _4."
     },
     {
       "id": "picked",
       "label": "Row clicked",
       "kind": "choice",
-      "doc": "The player clicked a row; the game decides which buttons that row gets. Part 2 of pages 1 to 3 is cleared, the three button handles are reset to -1 and the row becomes the selection."
+      "doc": "The player clicked a row; the game decides its buttons. Part 2 of pages 1 to 3 is cleared, the three button handles are reset to -1 and the row becomes the selection."
     },
     {
       "id": "sel-empty",
       "label": "Empty row selected",
-      "doc": "A free position is chosen; the player sees the wage and can hire. Shows text 0x1a22 with the hire wage and the hire button."
+      "doc": "A free position is chosen and the player can hire. Shows text 0x1a22 with the hire wage and the hire button."
     },
     {
       "id": "sel-staff",
@@ -454,7 +454,7 @@
         "cm_RequestCopyEntityData",
         "cm_SendTraceEnd"
       ],
-      "doc": "The player pays a bonus that is split evenly among all staff; each share goes to a mercenary and the total leaves the player's money. share = amount / staff_count. For every row with an entity: cm_RequestMoveCredits(entity id, -1, town, converted share) and cm_RequestCopyEntityData(local id, entity id, share / 3, 0) inside a pay_worker log bracket. Then cm_RequestMoveCredits(-1, local id, town, converted amount) at 0x005b7e35. When the player cannot pay, gm_CheckEntityStock shows its not enough money message (text 0x75) and nothing is paid; a cancelled prompt (amount 0) also pays nothing."
+      "doc": "The player pays a bonus that is split evenly among all staff. share = amount / staff_count. For every row with an entity: cm_RequestMoveCredits(entity id, -1, town, converted share) and cm_RequestCopyEntityData(local id, entity id, share / 3, 0) inside a pay_worker log bracket. Then cm_RequestMoveCredits(-1, local id, town, converted amount) at 0x005b7e35. When the player cannot pay, gm_CheckEntityStock shows its not enough money message (text 0x75) and nothing is paid; a cancelled prompt (amount 0) also pays nothing."
     },
     {
       "from": "sel-empty",
@@ -578,7 +578,7 @@
   ],
   "notes": [
     "This machine was read from the GOLDTL listing (0x005b7880); GOLDDETL is at 0x0059a080. The C body was used for names only.",
-    "The arrow keys and the page buttons are handled on every frame before the row logic (0x005b7ca6 to 0x005b7cd5) and work in every state. The helpers are RELOC: d2_HandleBookPageButton (0x00534c20) turns forward on action 0x767 and back on 0x768, d2_TurnBookPagesForward and d2_TurnBookPagesBack call d2_TurnBookPages(book, 2) and d2_TurnBookPages(book, -2). They change only the book record, not the selected row, which is a local of this function, so they are modeled as self transitions on every state.",
+    "The arrow keys and the page buttons are handled every frame before the row logic (0x005b7ca6 to 0x005b7cd5), in every state. The helpers are RELOC: d2_HandleBookPageButton (0x00534c20) turns forward on action 0x767 and back on 0x768, d2_TurnBookPagesForward and d2_TurnBookPagesBack call d2_TurnBookPages(book, 2) and d2_TurnBookPages(book, -2). They change only the book record, not the selected row (a local of this function), so they are self transitions on every state.",
     "Verified instruction by instruction: 0x005b7c74 to 0x005b7e7f and 0x005b8252 to 0x005b8752. Read from the decompile and the call and branch list only: the setup 0x005b7880 to 0x005b7c74 and the row refill and repaint 0x005b7e7f to 0x005b8252.",
     "Action 0x32 is HE_BEFOERDERN (promote) in he_ActionNames. Entity field +0x174 is the years of apprenticeship (text 0x1a27) and byte +0x165 the job; button texts were read from the game's text data (key _MN_PERSONALBUCH_OPTIONEN).",
     "A hire click on a row that already shows the pending label sets the same flag again or sends another type 6 packet when the action no longer exists."

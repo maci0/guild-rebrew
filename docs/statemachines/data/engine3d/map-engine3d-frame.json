@@ -266,7 +266,7 @@
     {
       "id": "d3-selection-box-character-flag",
       "label": "Selection box character flag",
-      "doc": "While the player drags a selection rectangle in the 3D view, each of up to 32 characters in the current context gets a flag at +0x188 that says whether it lies inside the rectangle.",
+      "doc": "While the player drags a selection rectangle in the 3D view, a flag at +0x188 of each of up to 32 characters in the current context says whether it lies inside.",
       "machine": "d3-selection-box-character-flag"
     },
     {
@@ -284,7 +284,7 @@
     {
       "id": "d3-gold-face-batch-render",
       "label": "Textured face batches",
-      "doc": "GOLD draws the sorted faces of a frame in batches. Faces with the same texture are collected in one vertex buffer. A new texture or a full buffer sends the batch to Direct3D.",
+      "doc": "GOLD draws a frame's sorted faces in batches. Faces sharing a texture are collected in one vertex buffer; a new texture or a full buffer sends the batch to Direct3D.",
       "machine": "d3-gold-face-batch-render"
     }
   ],
@@ -471,6 +471,6 @@
     }
   ],
   "notes": [
-    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+    "A map of the parts below, showing what activates each. Parts that run independently of each other can be active at the same time in the game; the map follows one at a time."
   ]
 }

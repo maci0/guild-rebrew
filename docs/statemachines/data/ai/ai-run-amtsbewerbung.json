@@ -88,7 +88,7 @@
         "amt_ApplyForOffice"
       ],
       "returns": "0x0a",
-      "doc": "The character already holds an office or no candidate place is free. Nothing is sent, yet the turn counts as an executed application.",
+      "doc": "The character already holds an office or no candidate place is free. Nothing is sent, yet the turn counts as executed.",
       "src": "ai_RunAmtsbewerbung:6"
     },
     {

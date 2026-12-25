@@ -46,7 +46,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Idle |  | initial | No search is running. |  |
-| Set up search |  | choice | The grid constants, the start node and the goal node are prepared and a new search generation number marks visited nodes. |  |
+| Set up search |  | choice | The grid constants, start node and goal node are prepared; a new search generation number marks visited nodes. |  |
 | Expanding from start |  | normal | The search front that grows from the character's position takes a step toward the goal. |  |
 | Expanding from goal |  | normal | The search front that grows from the destination takes a step toward the character. |  |
 | Path found |  | normal | A route exists. The parent links run from the start node to the goal, ready for the character to follow. |  |

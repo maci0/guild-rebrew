@@ -5,7 +5,7 @@
   "parent": "action-record-lifecycle",
   "subsystem": "actions",
   "kind": "fsm",
-  "summary": "Runs action kind 0x18. A hired spy is spawned, walks from building to building in the town and, when the job time is over, walks to the watched house and delivers a report. Every state change is requested with cm_SendSetHE and the handler waits for that command before the next step. Kind 0x18 is HE_SPIONAGE (espionage) in he_ActionNames.",
+  "summary": "Runs action kind 0x18, HE_SPIONAGE (espionage) in he_ActionNames. A hired spy is spawned, walks from building to building in the town and, when the job time is over, walks to the watched house and delivers a report. Every state change is requested with cm_SendSetHE and the handler waits for that command before the next step.",
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
@@ -126,7 +126,7 @@
       "id": "s0",
       "label": "0 Wait for spy spawn",
       "value": "0",
-      "doc": "The spy was ordered and paid for on paper; the game is still creating the spy character. f_d8 holds the id of the spawn command."
+      "doc": "The spy was ordered and paid for on paper; the game is still creating the character. f_d8 holds the spawn command id."
     },
     {
       "id": "s1",
@@ -144,7 +144,7 @@
       "id": "s3",
       "label": "3 Walk to watched house",
       "value": "3",
-      "doc": "The observation time is over and the spy heads for the watched house to finish the job. While he walks, each check moves the due time 10 minutes on."
+      "doc": "The observation time is over and the spy heads for the watched house. While he walks, each check moves the due time 10 minutes on."
     },
     {
       "id": "s4",
@@ -156,7 +156,7 @@
       "id": "cx",
       "label": "-1/-2 Cancel requested",
       "value": "-1, -2",
-      "doc": "A cancel or abort request is stored in action_state and is handled on the next call. If this client owns the spy, its actions are cancelled and it is removed with cm_RequestKillSpieler. Then the record is freed."
+      "doc": "A cancel or abort request is stored in action_state for the next call. If this client owns the spy, its actions are cancelled and it is removed with cm_RequestKillSpieler. Then the record is freed."
     },
     {
       "id": "freed",
@@ -171,7 +171,7 @@
       "to": "cx",
       "event": "cancel",
       "src": "he_RunSpionage:10",
-      "doc": "Someone outside the handler asks the action to stop: the game cancels it (-1) or the entity's actions are cleared (-2). The handler also sends -1 to itself to end the job."
+      "doc": "Code outside the handler requests a stop: the game cancels it (-1) or the entity's actions are cleared (-2). The handler also sends itself -1 to end the job."
     },
     {
       "from": "cx",
@@ -187,7 +187,7 @@
         "he_FreeAction"
       ],
       "src": "he_RunSpionage:15",
-      "doc": "The job ends on the client that created the spy: the spy stops what it is doing and is removed from the game."
+      "doc": "The job ends on the client that created the spy: the spy stops and is removed from the game."
     },
     {
       "from": "cx",
@@ -205,7 +205,7 @@
       "event": "step",
       "guard": "hold || !cmd_done",
       "src": "he_RunSpionage:21",
-      "doc": "The record is on hold or the last state change command has not been confirmed yet, so the job does not advance this call."
+      "doc": "The record is on hold or the last state change command is not confirmed yet, so the job does not advance."
     },
     {
       "from": "s1",
@@ -213,7 +213,7 @@
       "event": "step",
       "guard": "hold || !cmd_done",
       "src": "he_RunSpionage:21",
-      "doc": "The record is on hold or the last state change command has not been confirmed yet, so the job does not advance this call."
+      "doc": "The record is on hold or the last state change command is not confirmed yet, so the job does not advance."
     },
     {
       "from": "s2",
@@ -221,7 +221,7 @@
       "event": "step",
       "guard": "hold || !cmd_done",
       "src": "he_RunSpionage:21",
-      "doc": "The record is on hold or the last state change command has not been confirmed yet, so the job does not advance this call."
+      "doc": "The record is on hold or the last state change command is not confirmed yet, so the job does not advance."
     },
     {
       "from": "s3",
@@ -229,7 +229,7 @@
       "event": "step",
       "guard": "hold || !cmd_done",
       "src": "he_RunSpionage:21",
-      "doc": "The record is on hold or the last state change command has not been confirmed yet, so the job does not advance this call."
+      "doc": "The record is on hold or the last state change command is not confirmed yet, so the job does not advance."
     },
     {
       "from": "s4",
@@ -237,7 +237,7 @@
       "event": "step",
       "guard": "hold || !cmd_done",
       "src": "he_RunSpionage:21",
-      "doc": "The record is on hold or the last state change command has not been confirmed yet, so the job does not advance this call."
+      "doc": "The record is on hold or the last state change command is not confirmed yet, so the job does not advance."
     },
     {
       "from": "s0",

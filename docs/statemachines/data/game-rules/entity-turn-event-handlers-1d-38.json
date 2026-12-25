@@ -372,7 +372,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. Object 0x290 is the Crystal Ball.",
+      "doc": "The entity owns the active special object 0x290, the Crystal Ball, which wards off harmful random events. Code 0x400 tells the sender the event did not happen.",
       "src": "gm_HandleDrainWorkerHealthMsg:23"
     },
     {
@@ -383,7 +383,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when the entity owns a workshop or raw material site (category 1 or 2) and a worker lives in the randomly chosen one.",
+      "doc": "The event does not fit and is declined with code 0x400. It only happens when the entity owns a workshop or raw material site (category 1 or 2) and a worker lives in the randomly chosen one.",
       "src": "gm_HandleDrainWorkerHealthMsg:34"
     },
     {
@@ -405,7 +405,7 @@
       "from": "route",
       "to": "op-1e",
       "guard": "op == 0x1e",
-      "doc": "Event 0x1e is handled by gm_HandleMsg1eDamageWorker. A worker in one of the entity's workshops is killed by a blow from a colleague.",
+      "doc": "gm_HandleMsg1eDamageWorker handles event 0x1e. A colleague's blow kills a worker in one of the entity's workshops.",
       "src": "0x00681230"
     },
     {
@@ -427,7 +427,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. Object 0x290 is the Crystal Ball.",
+      "doc": "The entity owns the active special object 0x290, the Crystal Ball, which wards off harmful random events. Code 0x400 tells the sender the event did not happen.",
       "src": "gm_HandleMsg1eDamageWorker:23"
     },
     {
@@ -438,7 +438,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when the entity owns a workshop or raw material site (category 1 or 2) and more than 2 workers live in the chosen one.",
+      "doc": "The event does not fit and is declined with code 0x400. It only happens when the entity owns a workshop or raw material site (category 1 or 2) and more than 2 workers live in the chosen one.",
       "src": "gm_HandleMsg1eDamageWorker:33"
     },
     {
@@ -482,7 +482,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. Object 0x290 is the Crystal Ball.",
+      "doc": "The entity owns the active special object 0x290, the Crystal Ball, which wards off harmful random events. Code 0x400 tells the sender the event did not happen.",
       "src": "gm_HandleMsg1fDrainHealth:21"
     },
     {
@@ -493,7 +493,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when the entity owns a workshop or raw material site (category 1 or 2) with a worker in the chosen one.",
+      "doc": "The event does not fit and is declined with code 0x400. It only happens when the entity owns a workshop or raw material site (category 1 or 2) with a worker in the chosen one.",
       "src": "gm_HandleMsg1fDrainHealth:31"
     },
     {
@@ -536,7 +536,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. Object 0x290 is the Crystal Ball.",
+      "doc": "The entity owns the active special object 0x290, the Crystal Ball, which wards off harmful random events. Code 0x400 tells the sender the event did not happen.",
       "src": "gm_HandleMsg20SpendActionPts:12"
     },
     {
@@ -547,7 +547,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when the entity has at least rand(3) + 2 action points (field +0x194).",
+      "doc": "The event does not fit and is declined with code 0x400. It only happens when the entity has at least rand(3) + 2 action points (field +0x194).",
       "src": "gm_HandleMsg20SpendActionPts:15"
     },
     {
@@ -623,7 +623,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when a trade transport (action type 0x0f) of the entity has an endpoint of type 'G'.",
+      "doc": "The event does not fit and is declined with code 0x400. It only happens when a trade transport (action type 0x0f) of the entity has an endpoint of type 'G'.",
       "src": "gm_HandleMsg24PostHandlungNews:47"
     },
     {
@@ -637,7 +637,7 @@
         "he_PostEntityMessage"
       ],
       "returns": "0",
-      "doc": "The event happens. News of kind 0x5ef names the town of the chosen trade route. Nothing else changes, although the text speaks of a gift. The entity is told by a message.",
+      "doc": "The event happens. News of kind 0x5ef tells the entity the town of the chosen trade route. Nothing else changes, although the text speaks of a gift.",
       "src": "gm_HandleMsg24PostHandlungNews:78"
     },
     {
@@ -666,7 +666,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. Object 0x290 is the Crystal Ball.",
+      "doc": "The entity owns the active special object 0x290, the Crystal Ball, which wards off harmful random events. Code 0x400 tells the sender the event did not happen.",
       "src": "gm_HandleMsg24FineWorkshop:21"
     },
     {
@@ -677,7 +677,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when a trade transport (action type 0x0f) of the entity has an endpoint of type 'G'.",
+      "doc": "The event does not fit and is declined with code 0x400. It only happens when a trade transport (action type 0x0f) of the entity has an endpoint of type 'G'.",
       "src": "gm_HandleMsg24FineWorkshop:41"
     },
     {
@@ -700,7 +700,7 @@
       "from": "route",
       "to": "op-26",
       "guard": "op == 0x26",
-      "doc": "Event 0x26 is handled by gm_HandleEntityMsg26. A cart wheel breaks on a regional transport; the message names a repair time of 2 to 4 hours. The effect beyond the message was not found in this handler.",
+      "doc": "gm_HandleEntityMsg26 handles event 0x26. A cart wheel breaks on a regional transport; the message names a repair time of 2 to 4 hours. No effect beyond the message was found in this handler.",
       "src": "0x00681250"
     },
     {
@@ -722,7 +722,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. Object 0x290 is the Crystal Ball.",
+      "doc": "The entity owns the active special object 0x290, the Crystal Ball, which wards off harmful random events. Code 0x400 tells the sender the event did not happen.",
       "src": "gm_HandleEntityMsg26:20"
     },
     {
@@ -733,7 +733,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when a trade transport of the entity matches the endpoint filter.",
+      "doc": "The event does not fit and is declined with code 0x400. It only happens when a trade transport of the entity matches the endpoint filter.",
       "src": "gm_HandleEntityMsg26:37"
     },
     {
@@ -754,7 +754,7 @@
       "from": "route",
       "to": "op-27",
       "guard": "op == 0x27",
-      "doc": "Event 0x27 is handled by gm_HandleMsg27PostTradeNews. Good road conditions: the message says a regional transport arrives 2 to 4 hours early.",
+      "doc": "gm_HandleMsg27PostTradeNews handles event 0x27. Good road conditions: the message says a regional transport arrives 2 to 4 hours early.",
       "src": "0x00681254"
     },
     {
@@ -776,7 +776,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when a trade transport of the entity matches the endpoint filter.",
+      "doc": "The event does not fit and is declined with code 0x400. It only happens when a trade transport of the entity matches the endpoint filter.",
       "src": "gm_HandleMsg27PostTradeNews:34"
     },
     {
@@ -790,7 +790,7 @@
         "he_PostEntityMessage"
       ],
       "returns": "0",
-      "doc": "The event happens. News of kind 0x5ef says the transport arrives rand(3) + 2 hours early. The entity is told by a message.",
+      "doc": "The event happens. News of kind 0x5ef tells the entity that the transport arrives rand(3) + 2 hours early.",
       "src": "gm_HandleMsg27PostTradeNews:45"
     },
     {
@@ -819,7 +819,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. Object 0x290 is the Crystal Ball.",
+      "doc": "The entity owns the active special object 0x290, the Crystal Ball, which wards off harmful random events. Code 0x400 tells the sender the event did not happen.",
       "src": "gm_HandleLostLongDistanceTransport:20"
     },
     {
@@ -830,7 +830,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when a trade transport of the entity has an endpoint of type 'G'.",
+      "doc": "The event does not fit and is declined with code 0x400. It only happens when a trade transport of the entity has an endpoint of type 'G'.",
       "src": "gm_HandleLostLongDistanceTransport:37"
     },
     {
@@ -851,7 +851,7 @@
       "from": "route",
       "to": "op-2b",
       "guard": "op == 0x2b",
-      "doc": "Event 0x2b is handled by gm_HandleMsg2aSendAction31. A workshop loses a worker who dislikes the owner: he is dismissed (action 0x31, HE_ENTLASSEN).",
+      "doc": "gm_HandleMsg2aSendAction31 handles event 0x2b. A workshop loses a worker who dislikes the owner: he is dismissed (action 0x31, HE_ENTLASSEN).",
       "src": "0x00681264"
     },
     {
@@ -873,7 +873,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. Object 0x290 is the Crystal Ball.",
+      "doc": "The entity owns the active special object 0x290, the Crystal Ball, which wards off harmful random events. Code 0x400 tells the sender the event did not happen.",
       "src": "gm_HandleMsg2aSendAction31:20"
     },
     {
@@ -899,7 +899,7 @@
         "cm_SendCopyEntityData"
       ],
       "returns": "0",
-      "doc": "The event happens. The owner gets a message and action 0x31 (HE_ENTLASSEN) is started for the building with the worker's id, so he leaves. The entity is told by a message.",
+      "doc": "The event happens. The owner gets a message and action 0x31 (HE_ENTLASSEN) is started for the building with the worker's id, so he leaves.",
       "src": "gm_HandleMsg2aSendAction31:70"
     },
     {
@@ -928,7 +928,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when the entity owns a workshop or raw material site (category 1 or 2) and more than one worker lives in the chosen one.",
+      "doc": "The event does not fit and is declined with code 0x400. It only happens when the entity owns a workshop or raw material site (category 1 or 2) and more than one worker lives in the chosen one.",
       "src": "gm_HandleMsg2cPostWorkerNews:29"
     },
     {
@@ -942,7 +942,7 @@
         "he_PostEntityMessage"
       ],
       "returns": "0",
-      "doc": "The event happens. A news message about the workers is posted. Nothing else changes. The entity is told by a message.",
+      "doc": "The event happens. The entity gets a news message about the workers. Nothing else changes.",
       "src": "gm_HandleMsg2cPostWorkerNews:58"
     },
     {
@@ -1014,7 +1014,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when rand(0x100) is not below byte 2 of the slot name field (a per entity chance value) and the entity carries a matching object.",
+      "doc": "The event does not fit and is declined with code 0x400. It only happens when rand(0x100) is not below byte 2 of the slot name field (a per entity chance value) and the entity carries a matching object.",
       "src": "gm_HandleEntityMsg38:14"
     },
     {
@@ -1025,7 +1025,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. Object 0x290 is the Crystal Ball.",
+      "doc": "The entity owns the active special object 0x290, the Crystal Ball, which wards off harmful random events. Code 0x400 tells the sender the event did not happen.",
       "src": "gm_HandleEntityMsg38:17"
     },
     {
@@ -1039,7 +1039,7 @@
         "he_PostEntityMessage"
       ],
       "returns": "0",
-      "doc": "The event happens. One random matching object of the entity is taken away (buyer -1). The entity is told by a message.",
+      "doc": "The event happens. The entity loses one random matching object (buyer -1) and is told by a message.",
       "src": "gm_HandleEntityMsg38:32"
     },
     {
@@ -1130,7 +1130,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when a transport action (kind 0xf) with a cart of this entity is on the way and at least one end of the trip is of type 0x47, the type whose text argument is the name of another town.",
+      "doc": "The event does not fit and is declined with code 0x400. It only happens when a transport action (kind 0xf) with a cart of this entity is on the way and at least one end of the trip is of type 0x47, the type whose text argument is another town's name.",
       "src": "gm_SabotageHandlungItem:38"
     },
     {
@@ -1153,7 +1153,7 @@
       "from": "route",
       "to": "op-23",
       "guard": "op == 0x23",
-      "doc": "Event 0x23 is handled by gm_SabotageHandlungShipment. A cart of the entity is lost with its whole load on the way between two towns.",
+      "doc": "gm_SabotageHandlungShipment handles event 0x23. A cart of the entity is lost with its whole load on the way between two towns.",
       "src": "0x00681244"
     },
     {
@@ -1186,7 +1186,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when a transport action (kind 0xf) with a cart of this entity is on the way and at least one end of the trip is of type 0x47, the type whose text argument is the name of another town.",
+      "doc": "The event does not fit and is declined with code 0x400. It only happens when a transport action (kind 0xf) with a cart of this entity is on the way and at least one end of the trip is of type 0x47, the type whose text argument is another town's name.",
       "src": "gm_SabotageHandlungShipment:40"
     },
     {
@@ -1209,7 +1209,7 @@
       "from": "route",
       "to": "op-2a",
       "guard": "op == 0x2a",
-      "doc": "Event 0x2a is handled by gm_PostRepairBuildingMessage. News about a trip of one of the carts of the entity. Nothing in the world changes.",
+      "doc": "gm_PostRepairBuildingMessage handles event 0x2a. News about a trip of one of the entity's carts. Nothing in the world changes.",
       "src": "0x00681260"
     },
     {
@@ -1231,7 +1231,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when a transport action (kind 0xf) with a cart of this entity is on the way and at least one end of the trip is of type 0x47, the type whose text argument is the name of another town.",
+      "doc": "The event does not fit and is declined with code 0x400. It only happens when a transport action (kind 0xf) with a cart of this entity is on the way and at least one end of the trip is of type 0x47, the type whose text argument is another town's name.",
       "src": "gm_PostRepairBuildingMessage:35"
     },
     {
@@ -1270,7 +1270,7 @@
     "Where a handler has several decline tests they are folded into cond; the transition cites the first one.",
     "Building categories come from gm_GetBuildingTypeCategory (gm_GetBuildingTypeCategory:1), which maps the class byte (+0) of the building type prototype. With the names from the building prototype data and the game's text data: category 1 = production businesses (classes 8 Tinctury line, 0xe Boilery line, 0x12 Foundry line, 0x14 Bricklayer line, 0x15 Joiner line, 0x16 Tavern line, 0x1d Graveyard line, 0x1f Vagabonds' Camp line, 0x20 Sewing-Room line); category 2 = raw material sites (0xb Woodland Area, 0xc Quarry, 0xd Mine). Search filter 5 compares the class byte directly: class 7 is Church, Abbey, Cathedral and class 0x16 is Tavern, Public House, Inn. Object 0x290, the protective object, is named Crystal Ball (Kristallkugel, prototype kind 0); the Crystal Ball sold at the occult market stall is the separate object 0x29b (Kristallkugel_Objekt).",
     "gm_DamageRandomBuilding has a separate Gold body (GOLD.gm_DamageRandomBuilding) with the same tests; the references cite the GoldTL body.",
-    "The file gm_HandleMsg24FineWorkshop holds the handler of opcode 0x25, and gm_HandleMsg2aSendAction31 the handler of opcode 0x2b. The names carry the wrong opcode.",
+    "The names gm_HandleMsg24FineWorkshop (handler of opcode 0x25) and gm_HandleMsg2aSendAction31 (handler of opcode 0x2b) carry the wrong opcode.",
     "Opcode 0x1c and the remaining opcodes from 0x2d are in entity-turn-event-handlers-2d-44."
   ]
 }

@@ -62,14 +62,14 @@ stateDiagram-v2
 | Skipped token ($M) |  | normal | The word takes no space, adds no word gap and draws nothing. What it marks was not decoded. |  |
 | Opening bracket ($[) |  | normal | Glyph 0 of the bracket font for the current font (resource 0x67d3b4 + 2 * (current font - default font)) is drawn and followed by the normal word gap. |  |
 | Closing bracket ($]) |  | normal | Glyph 1 of the same bracket font is drawn and followed by the normal word gap. |  |
-| Other token |  | normal | Any other letter after $ has no case: the word, including the $, is drawn as ordinary text (the default target 0x0046b83b is the ordinary word path). |  |
+| Other token |  | normal | Any other letter after $ has no case: the word, including the $, is drawn as ordinary text (default target 0x0046b83b, the ordinary word path). |  |
 | Line drawn |  | final | The line is on the surface. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No line being drawn | begin | `suppress` | Line drawn | Text output is suppressed, so nothing is drawn; the window flags are restored and the word count is left as it is. |  |  | `0x0046b5f0` |
+| 0 | No line being drawn | begin | `suppress` | Line drawn | Text output is suppressed, so nothing is drawn; the window flags are restored and the word count is unchanged. |  |  | `0x0046b5f0` |
 | 1 | No line being drawn | begin |  | Drawing glyphs | A window is redrawn and one of its text lines is drawn. |  |  | `0x0046b5f0` |
 | 2 | Drawing glyphs | char |  | Drawing glyphs | An ordinary word is drawn glyph by glyph and the pen advances by each glyph's advance plus the font spacing, then by the word gap. |  | `d2_GetBankEntry` `d2_SetTextColor` `d2_SelectFont` `d2_DrawSpriteFromSet` `d2_DrawBankSpriteColored` `d2_DrawHighlightSprite` | `0x0046ba51` |
 | 3 | Drawing glyphs | dollar |  | Which token? | The next word starts with $; its second letter selects the case. |  |  | `0x0046b5f0` |
@@ -111,4 +111,4 @@ stateDiagram-v2
 
 ## Notes
 
-- Read from GOLDTL native code. The token switch uses the byte table at 0x0046bba4 and the jump table at 0x0046bb8c with base character 0x48. The case targets were decoded from the tables. The word loop 0x0046b784..0x0046bb6a, the bracket glyph path 0x0046b94a, the highlight path 0x0046b994 and the plain or colored path 0x0046ba51 were read and agree with the C body; the $T word sets the pen to the x position stored in the record (+0x108).
+- Read from GOLDTL native code. The token switch uses the byte table at 0x0046bba4 and the jump table at 0x0046bb8c with base character 0x48; the case targets were decoded from them. The word loop 0x0046b784..0x0046bb6a, the bracket glyph path 0x0046b94a, the highlight path 0x0046b994 and the plain or colored path 0x0046ba51 agree with the C body; the $T word sets the pen to the x position stored in the record (+0x108).

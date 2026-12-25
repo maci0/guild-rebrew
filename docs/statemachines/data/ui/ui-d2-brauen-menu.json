@@ -222,6 +222,6 @@
   ],
   "notes": [
     "d2_OpenContactEinkaufPanel runs every frame before the click test (d2_RunBrauenMenu:25).",
-    "A contact that was never registered keeps handle 0, so a click cannot match it. The handles are locals kept across frames, so a contact registered once stays clickable for the rest of the loop even if its mask later clears; the guards model only the current flags."
+    "A contact never registered keeps handle 0, so a click cannot match it. The handles are locals kept across frames, so a contact registered once stays clickable for the rest of the loop even if its mask clears; the guards model only the current flags."
   ]
 }

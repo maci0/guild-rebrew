@@ -188,7 +188,7 @@
     {
       "id": "historical-entry-cursor",
       "label": "Historical entry cursor",
-      "doc": "Two cursors walk the lists of historical office holders and historical rulers. Each time amt_InitRulerEntity creates such a person the matching cursor moves on: the pending id becomes the current one and the following list entry becomes pending.",
+      "doc": "Two cursors walk the lists of historical office holders and rulers. Each time amt_InitRulerEntity creates such a person its cursor moves on: the pending id becomes the current one and the following list entry becomes pending.",
       "machine": "historical-entry-cursor"
     },
     {
@@ -375,6 +375,6 @@
     }
   ],
   "notes": [
-    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+    "A map of the parts below, showing what activates each. Parts that run independently of each other can be active at the same time in the game; the map follows one at a time."
   ]
 }

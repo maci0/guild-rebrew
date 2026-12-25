@@ -139,7 +139,7 @@
       "calls": [
         "d3_DispatchBinaryChunks"
       ],
-      "doc": "A block token: the depth counter goes up and a nested call reads the block, with the entry's own sub table when it has one and with the current table otherwise. The nested call lowers the counter again when it returns.",
+      "doc": "A block token: the depth counter goes up and a nested call reads the block, with the entry's own sub table if it has one, otherwise the current table. On return the nested call lowers the counter again.",
       "src": "d3_DispatchBinaryChunks:37"
     },
     {

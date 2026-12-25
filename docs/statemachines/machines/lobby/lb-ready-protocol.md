@@ -85,6 +85,6 @@ stateDiagram-v2
 
 ## Notes
 
-- The lobby screen d2_RunNetLobbySetup (GOLDTL 0x005926f0, native read at 0x00592c62-0x00592d1b) calls lb_RequestToggleReady in two places and waits for each request with cm_GetCommandStatus and cm_StepCommandQueue. The control whose id is at 0x6a9b90 sends the opposite of the local ready field (0x00592c7b, d2_RunNetLobbySetup:206), copies the field into the control and closes the dialog when lb_AreAllPlayersReady returns true. The control at 0x6a9b94 first sends not ready when the player is ready (0x00592cf5, d2_RunNetLobbySetup:217) and then opens the player editor (d2_RunNetLobbySetup:223).
+- The lobby screen d2_RunNetLobbySetup (GOLDTL 0x005926f0, native read at 0x00592c62-0x00592d1b) calls lb_RequestToggleReady in two places and waits for each request with cm_GetCommandStatus and cm_StepCommandQueue. The control whose id is at 0x6a9b90 sends the opposite of the local ready field (0x00592c7b, d2_RunNetLobbySetup:205), copies the field into the control and closes the dialog when lb_AreAllPlayersReady returns true. The control at 0x6a9b94 first sends not ready when the player is ready (0x00592cf5, d2_RunNetLobbySetup:216) and then opens the player editor (d2_RunNetLobbySetup:222).
 - The simulator toggles shown_ready on each accepted round trip. The real value is the one carried in the packet.
 - The reject handler cited for the refusal is the client build of cm_RejectCommand in command.c.

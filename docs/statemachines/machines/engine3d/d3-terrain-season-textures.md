@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3-terrain-season-textures.json`](../../data/engi
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Terrain, sky and light](map-engine3d-terrain.md)
 
-The eight terrain texture slots of the floor carry a season suffix in their file names: _FRUEHLING (spring), none (summer), _HERBST (autumn), _SNOW (winter). When the season from gm_GetSeason does not match the loaded set, every used slot is reloaded with the new suffix. If no file with the suffix exists, the plain name is loaded instead.
+The floor's eight terrain texture slots carry a season suffix in their file names: _FRUEHLING (spring), none (summer), _HERBST (autumn), _SNOW (winter). When the season from gm_GetSeason does not match the loaded set, every used slot is reloaded with the new suffix, or with the plain name if no such file exists.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-terrain-season-textures)
 
@@ -85,7 +85,7 @@ stateDiagram-v2
 
 ## Notes
 
-- The state is not stored in a variable. The function finds it by searching the slot names for a suffix (d3_UpdateTerrainSeasonTextures:20,63,106,149), stopping at the first match.
+- No variable stores the state. The function finds it by searching the slot names for a suffix (d3_UpdateTerrainSeasonTextures:20,63,106,149), stopping at the first match.
 - Season = round & 3, with 0 spring, 1 summer, 2 autumn, 3 winter (confirmed by the maintainer); the suffixes agree: FRUEHLING is German for spring, HERBST for autumn, and summer is the unsuffixed season 1.
 - If a suffixed file is missing the slot gets the plain name, so the next call sees no suffix and reloads all slots again. The model shows the intended state.
 - d3_UpdateSeasonTextures first walks the scene objects twice (mask 0xc0) with d3_ApplyVegetationTextureSet and d3_ApplySeasonTextureSet. Those callbacks are not covered by this machine.

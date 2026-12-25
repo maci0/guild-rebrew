@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1365 323" width="1365" height="323" role="img" aria-labelledby="t d" data-machine="cannon-aim-input" data-key="5a7fabfca237" data-body="0 74 1365 249">
-<title id="t">Cannon aim input</title><desc id="d">Per-call aim handler (GOLDTL 0x00536740) with no caller: no call and no stored pointer to it exists in the GOLDTL program, so the game never runs it. When called, it updates active bombs; while Right Shift is held it sets the aiming cursor, a left click fires at the character under the mouse and a right click drops a bomb on the ground point under the mouse.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1365 323" width="1365" height="323" role="img" aria-labelledby="t d" data-machine="cannon-aim-input" data-key="0033f4ca29c9" data-body="0 74 1365 249">
+<title id="t">Cannon aim input</title><desc id="d">Per-call aim handler (GOLDTL 0x00536740) without caller: the GOLDTL program has no call and no stored pointer to it, so the game never runs it. When called, it updates active bombs; while Right Shift is held it sets the aiming cursor, a left click fires at the character under the mouse and a right click drops a bomb on the ground point there.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

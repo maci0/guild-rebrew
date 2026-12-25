@@ -46,9 +46,9 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | No icon | `-1` | initial | The row has no running order. The progress value of the row is 0. |  |
-| Icon 0x4fc | `0x4fc` | normal | A type 4 action runs for this row, the building is within its opening hours and the action's field +0xc8 is 0. The row shows icon 0x4fc (probably 'in progress', the art was not inspected). |  |
+| Icon 0x4fc | `0x4fc` | normal | A type 4 action runs for this row, the building is open and the action's field +0xc8 is 0. The row shows icon 0x4fc (probably 'in progress', the art was not inspected). |  |
 | Icon 0x50b | `0x50b` | normal | A type 4 action exists for this row but the building is closed or the action's field +0xc8 is set. The row shows icon 0x50b (probably 'paused'). |  |
-| Icon 0x50c | `0x50c` | normal | A type 3 action runs for this row. The row shows icon 0x50c. The game meaning of type 3 against type 4 is not named in the code. |  |
+| Icon 0x50c | `0x50c` | normal | A type 3 action runs for this row, shown with icon 0x50c. The code does not name the game meaning of type 3 against type 4. |  |
 
 ## Transitions
 
@@ -94,7 +94,7 @@ stateDiagram-v2
 
 ## Notes
 
-- Read from GOLDTL native code and in agreement with the C body: the two action searches at 0x005957a6 to 0x00595810, the amount test at 0x005958e2, the opening hours test at 0x005958f4 to 0x00595933 (open hour <= hour < close hour), icon 0x4fc at 0x00595945, 0x50b at 0x00595954, 0x50c at 0x0059595f, the compare of the existing icon's resource id and its removal at 0x0059597d to 0x0059598c, the add at 0x005959ac, the progress writes at 0x005959c8 to 0x00595a2b and the no icon path at 0x00595812 to 0x00595856. Row layout, slot icons and texts of the same function belong to other machines.
+- GOLDTL native code agrees with the C body: the two action searches at 0x005957a6 to 0x00595810, the amount test at 0x005958e2, the opening hours test at 0x005958f4 to 0x00595933 (open hour <= hour < close hour), icon 0x4fc at 0x00595945, 0x50b at 0x00595954, 0x50c at 0x0059595f, the compare of the existing icon's resource id and its removal at 0x0059597d to 0x0059598c, the add at 0x005959ac, the progress writes at 0x005959c8 to 0x00595a2b and the no icon path at 0x00595812 to 0x00595856. Row layout, slot icons and texts of the function belong to other machines.
 - An action of another kind than 3 or 4 would add an icon with resource id 0 (d2_RenderProduktionStockRows:140). The two searches only return types 4 and 3, so this is not modeled.
 - Progress: type 4 uses 1 - f_b4 / f_b8, type 3 uses 1 - f_b0 / f_b4 (d2_RenderProduktionStockRows:163-169).
 - The slot states of the same list are documented by another machine (ui-d2-produktion-stock-slot).

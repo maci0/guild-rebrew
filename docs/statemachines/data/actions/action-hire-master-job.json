@@ -135,7 +135,7 @@
       "id": "ending",
       "label": "-1 / -2 Cancelled",
       "value": "-1",
-      "doc": "The order for new staff was called off. The value -1 or -2 is set from outside this function; the next call frees the record."
+      "doc": "The order for new staff was called off. -1 or -2 is set from outside this function; the next call frees the record."
     },
     {
       "id": "freed",
@@ -310,28 +310,28 @@
       "from": "s0",
       "to": "ending",
       "event": "cancel",
-      "doc": "The hire is called off before it starts. Code outside this function writes -1 or -2; the scheduler writes -2 when the acting house is gone.",
+      "doc": "The hire is called off before it starts. Outside code writes -1 or -2; the scheduler writes -2 when the acting house is gone.",
       "src": "he_RunHireMasterJob:167"
     },
     {
       "from": "s1",
       "to": "ending",
       "event": "cancel",
-      "doc": "The hire is called off while the building waits to request the next employee. Code outside this function writes -1 or -2; the scheduler writes -2 when the acting house is gone.",
+      "doc": "The hire is called off while the building waits to request the next employee. Outside code writes -1 or -2; the scheduler writes -2 when the acting house is gone.",
       "src": "he_RunHireMasterJob:167"
     },
     {
       "from": "s2",
       "to": "ending",
       "event": "cancel",
-      "doc": "The hire is called off while the requested employee is being created, so no job is given and no wage paid. Code outside this function writes -1 or -2; the scheduler writes -2 when the acting house is gone.",
+      "doc": "The hire is called off while the requested employee is being created, so no job is given and no wage paid. Outside code writes -1 or -2; the scheduler writes -2 when the acting house is gone.",
       "src": "he_RunHireMasterJob:167"
     }
   ],
   "notes": [
     "The loops over +0xb0 run for one element only (count < 1); the sibling action kind 6 (action-hire-worker-job) uses 12 counters.",
     "The move target in state 2 depends on +0xb4: 0 looks up the object with the building id in the building object list, -1 looks up object type 0xfd, any other value is used as the target id (he_RunHireMasterJob:132).",
-    "In state 2 the retry delay is added to the existing +0x52 value without resetting it to the current game time (he_RunHireMasterJob:164).",
+    "In state 2 the retry delay is added to the existing +0x52 value, not to the current game time (he_RunHireMasterJob:164).",
     "he_InitAction0x07Kugel is the registered start handler for kind 7 (he_RegisterActionHandlers:9) despite its name.",
     "GOLD 0x00554ab0 and GOLDDETL 0x00542e90 are the same function, status RELOC."
   ]

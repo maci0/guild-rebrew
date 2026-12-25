@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3-fog-enable.json`](../../data/engine3d/d3-fog-e
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Frame and scene rendering](map-engine3d-frame.md)
 
-d3_FogEnabled says whether distance fog is on. A fog range with start below end turns it on: when fog was off the current far plane is saved in d3_FogCutoffZ, and a fog end nearer than the cutoff pulls the far plane in to the fog end. An empty range turns fog off and puts the far plane back to the saved cutoff. Each call also stores the fog colour.
+d3_FogEnabled says whether distance fog is on. A fog range with start below end turns it on: when fog was off the current far plane is saved in d3_FogCutoffZ, and a fog end nearer than the cutoff pulls the far plane in to it. An empty range turns fog off and restores the far plane from the cutoff. Each call also stores the fog colour.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-fog-enable)
 
@@ -40,7 +40,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Fog off | set-fog | `gold_hw && start_lt_end` | Fog on | Fog is switched on. The current far plane is saved as the cutoff, the far plane is moved to the fog end when that is nearer, the scene cache is dropped and (TL) render states 0x24 and 0x25 get the fog start and end. | `fog = 1` | `d3_SetFogRange` `d3_SetViewport` `d3_InvalidateSceneRenderCache` | `d3_SetFog:5` |
+| 0 | Fog off | set-fog | `gold_hw && start_lt_end` | Fog on | Fog is switched on. The current far plane is saved as the cutoff and moved to the fog end when that is nearer, the scene cache is dropped and (TL) render states 0x24 and 0x25 get the fog start and end. | `fog = 1` | `d3_SetFogRange` `d3_SetViewport` `d3_InvalidateSceneRenderCache` | `d3_SetFog:5` |
 | 1 | Fog on | set-fog | `gold_hw && start_lt_end` | Fog on | A new fog range while fog is on: when it changed, the far plane is compared with the saved cutoff (not the current far plane) and moved to the new fog end when that is nearer. |  | `d3_SetFogRange` `d3_SetViewport` `d3_InvalidateSceneRenderCache` | `d3_SetFogRange:12` |
 | 2 | Fog on | set-fog | `gold_hw && !start_lt_end` | Fog off | Fog is switched off and the far plane is restored to the saved cutoff. | `fog = 0` | `d3_SetViewport` | `d3_SetFog:17` |
 | 3 | Fog off | set-fog | `gold_hw && !start_lt_end` | Fog off | An empty range while fog is off only records the scene fog values and colour. |  |  | `d3_SetFog:30` |

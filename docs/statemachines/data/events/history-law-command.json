@@ -83,7 +83,7 @@
       "init": 0,
       "min": -100,
       "max": 100,
-      "doc": "Value of the law that is in force after the command."
+      "doc": "Law value in force after the command."
     }
   ],
   "events": [],
@@ -114,7 +114,7 @@
       "to": "ignored",
       "guard": "relative",
       "returns": "0",
-      "doc": "GESETZ_REL never works in the shipped game. After PLUS or MINUS the handler skips the length of a law name instead of the length of the sign word, does not find the underscore there and gives up.",
+      "doc": "GESETZ_REL never works in the shipped game. After PLUS or MINUS the handler skips the length of a law name, not of the sign word, does not find the underscore there and gives up.",
       "src": "hst_HandleGesetzRel:31"
     },
     {

@@ -4,7 +4,7 @@ Generated from [`data/cutscenes/cut-prozess-ai-choice.json`](../../data/cutscene
 
 [Atlas](../../README.md) / [cutscenes](README.md) / [All systems of the game](../app/game-systems.md) / [Cutscenes overview](cutscenes-overview.md) / [Court trial (Prozess)](cut-prozess-trial.md)
 
-Answers the questions of the trial for a computer character. The phase of the trial selects the rule of thumb that is used.
+Answers the questions of the trial for a computer character. The phase of the trial selects the rule of thumb.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/cut-prozess-ai-choice)
 

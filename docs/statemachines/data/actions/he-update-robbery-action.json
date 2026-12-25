@@ -251,7 +251,7 @@
         "cm_SendSetHE",
         "gm_LookupEntityRecordById"
       ],
-      "doc": "The patrol has finished with the offender it caught and picks its next stop instead of setting out anew. +0xd4 = -1 and cm_SendSetHE(3).",
+      "doc": "The patrol has finished with the offender and picks its next stop instead of setting out anew. +0xd4 = -1 and cm_SendSetHE(3).",
       "src": "he_UpdateRobberyAction:180"
     },
     {
@@ -311,7 +311,7 @@
         "cm_SendSetHE",
         "gm_LookupEntityRecordById"
       ],
-      "doc": "The patrol has finished with the offender it caught. It goes back to choosing a next stop, where the shift time is tested again. +0xd4 = -1 and cm_SendSetHE(3).",
+      "doc": "The patrol has finished with the offender and goes back to choosing a next stop, where the shift time is tested again. +0xd4 = -1 and cm_SendSetHE(3).",
       "src": "he_UpdateRobberyAction:180"
     },
     {
@@ -431,7 +431,7 @@
         "cm_SendSetHE",
         "gm_LookupEntityRecordById"
       ],
-      "doc": "The patrol has finished with the offender it caught and can now choose its next stop. +0xd4 = -1 and cm_SendSetHE(3).",
+      "doc": "The patrol has finished with the offender and can choose its next stop. +0xd4 = -1 and cm_SendSetHE(3).",
       "src": "he_UpdateRobberyAction:180"
     },
     {
@@ -475,7 +475,7 @@
         "cm_SendSetHE",
         "gm_LookupEntityRecordById"
       ],
-      "doc": "The patrol is still busy with the offender it caught, because a member is still moving. +0xd4 is not -1, so action_state is forced to 0x400. cm_SendSetHE(0x400) after 4 minutes.",
+      "doc": "The patrol is still busy with the offender because a member is still moving. +0xd4 is not -1, so action_state is forced to 0x400. cm_SendSetHE(0x400) after 4 minutes.",
       "src": "he_UpdateRobberyAction:170"
     },
     {
@@ -761,7 +761,7 @@
       "to": "end",
       "event": "cancel",
       "src": "he_UpdateRobberyAction:19",
-      "doc": "Another part of the game cancels the action (the record owner no longer exists, the building is gone or the player aborted). The handler sees -1 or -2 on its next call."
+      "doc": "Another part of the game cancels the action (the record owner no longer exists, the building is gone or the player aborted). The next call sees -1 or -2."
     },
     {
       "from": "*",

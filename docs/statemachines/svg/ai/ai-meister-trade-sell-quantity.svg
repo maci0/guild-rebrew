@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 637 364" width="637" height="364" role="img" aria-labelledby="t d" data-machine="ai-meister-trade-sell-quantity" data-key="16eb2b976e31" data-body="0 74 637 290">
-<title id="t">Goods plan sell quantity (+0x44)</title><desc id="d">Field +0x44 of an ai_ProductionGoodsPlans record holds how many units of that good the Meister still wants to put on a trade cart. The goods plan collection zeroes it, the pricing pass sets it, and each cart load subtracts what fitted until it is 0 again.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 637 364" width="637" height="364" role="img" aria-labelledby="t d" data-machine="ai-meister-trade-sell-quantity" data-key="33d191722be1" data-body="0 74 637 290">
+<title id="t">Goods plan sell quantity (+0x44)</title><desc id="d">Field +0x44 of an ai_ProductionGoodsPlans record: units of that good the Meister still wants to put on a trade cart. The goods plan collection zeroes it, the pricing pass sets it, and each cart load subtracts what fitted until it is 0 again.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

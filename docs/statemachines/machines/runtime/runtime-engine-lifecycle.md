@@ -4,7 +4,7 @@ Generated from [`data/runtime/runtime-engine-lifecycle.json`](../../data/runtime
 
 [Atlas](../../README.md) / [runtime](README.md) / [All systems of the game](../app/game-systems.md) / [Runtime services overview](runtime-overview.md)
 
-Order in which the client starts and stops its base services: error handler, tracked allocator, error context stack, virtual file system and the multimedia timer. main_InitRuntime walks the start order in one call, main_ShutdownClientSubsystems walks the stop order in one call.
+Order in which the client starts and stops its base services: error handler, tracked allocator, error context stack, virtual file system and the multimedia timer. main_InitRuntime walks the start order in one call, main_ShutdownClientSubsystems the stop order.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/runtime-engine-lifecycle)
 
@@ -104,7 +104,7 @@ stateDiagram-v2
 - [Log and error handler lifecycle](runtime-err-handler-lifecycle.md): Start and stop of the Error unit. The handler counts as started while the panic callback pointer is nonzero. The output flag word given at start selects log file, message box, debugger and console output for every later report.
 - [Time base timer lifecycle](runtime-tb-timer-lifecycle.md): The time base is a Windows multimedia timer. tb_StartTimer raises the timer resolution, arms a periodic or one-shot event that calls tb_TimerCallback and seeds the random generator. tb_ShutdownTimer kills the event and restores the resolution.
 - [Tracked allocator lifecycle](runtime-m-alloc-heap-lifecycle.md): m_init allocates the table of block slots and resets the statistics and the root group. m_ShutdownAllocator reports blocks that are still allocated, frees them, frees the group list and the slot table. While the slot table pointer is 0 every m_alloc call returns 0.
-- [Virtual file system lifecycle](runtime-vfs-lifecycle.md): vfs_init scans the game data folder and the archives inside it into a directory tree, so that game code can open files by a path relative to that root. vfs_exit frees the tree, reports and closes streams that are still open and releases the entry pool.
+- [Virtual file system lifecycle](runtime-vfs-lifecycle.md): vfs_init scans the game data folder and its archives into a directory tree, so that game code can open files by a path relative to that root. vfs_exit frees the tree, reports and closes streams still open and releases the entry pool.
 
 ## Notes
 

@@ -5,7 +5,7 @@
   "parent": "offices-overview",
   "subsystem": "offices",
   "kind": "sequence",
-  "summary": "A privilege used once per character: the actor publicly backs one office holder. The relation between the actor and that holder rises by 100 and the relation with every other holder of the same office group drops by 20. AI characters apply it directly, the local player picks the target and confirms in a dialog.",
+  "summary": "A privilege used once per character: the actor publicly backs one office holder. His relation with that holder rises by 100 and with every other holder of the same office group drops by 20. AI characters apply it directly, the local player picks the target and confirms in a dialog.",
   "sources": [
     {
       "function": "amt_HandleOfficeSupport",

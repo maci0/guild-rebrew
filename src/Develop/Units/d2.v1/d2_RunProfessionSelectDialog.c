@@ -64,9 +64,8 @@ void d2_DestroyForm(int);
 #include "Develop/DieGildeAddOn/game/gold_client_globals.h"
 extern unsigned int d2_RunProfessionSelectDialog(unsigned short* actor);
 /* clang-format on */
-/* Build the stat-level button row for the character sheet: lay out the
-   fourteen stat gauges, label them from the opposite-stat table, then run
-   the modal input loop that adjusts one stat at a time. */
+/* Build the character sheet's stat-level button row: lay out the fourteen stat gauges, label them
+ * from the opposite-stat table, then run the modal input loop that adjusts one stat at a time. */
 /* ADDRESS: GOLD 0x005cd550 */
 /* ADDRESS: GOLDDE 0x005cd400 */
 /* ADDRESS: GOLDDETL 0x005bb050 */

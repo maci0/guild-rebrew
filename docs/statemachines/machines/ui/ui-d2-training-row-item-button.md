@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-training-row-item-button.json`](../../data/ui/ui-
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Workshop and guard rooms](map-ui-workshops.md) / [Training dialog unit row](ui-d2-training-row.md)
 
-Lifetime of one of the six item amount buttons of a training row. A button appears for each Objekt (item) type in the unit's inventory and is destroyed when the unit no longer holds that type.
+Lifetime of one of a training row's six item amount buttons. A button appears for each Objekt (item) type in the unit's inventory and is destroyed when the unit no longer holds it.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-training-row-item-button)
 
@@ -31,7 +31,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | 0 No button | `0` | initial | No item type is shown at this place of the unit's row. objekt_id is 0 and button is -1. |  |
-| Button for an item type |  | normal | The unit holds an item of this type and the player can set an amount of it. The field element sits at (j * 0x36 + 0x50, i * 0x78 + 0x28) with resource type + 0xdf and style 10. |  |
+| Button for an item type |  | normal | The unit holds an item of this type and the player can set its amount. The field element sits at (j * 0x36 + 0x50, i * 0x78 + 0x28) with resource type + 0xdf and style 10. |  |
 
 ## Transitions
 

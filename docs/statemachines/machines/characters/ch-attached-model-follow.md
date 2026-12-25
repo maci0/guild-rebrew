@@ -4,7 +4,7 @@ Generated from [`data/characters/ch-attached-model-follow.json`](../../data/char
 
 [Atlas](../../README.md) / [characters](README.md) / [All systems of the game](../app/game-systems.md) / [Characters overview](characters-overview.md) / [Character update pass (ch_Update)](ch-update-frame.md)
 
-A character can pull an attached model, referenced by the record at +0x124. The record caches the character's last position. ch_UpdateAttachedModelPosition moves the model behind the character at a distance of 70 units whenever the character left the cached position, and eases its height to the ground.
+A character can pull an attached model, referenced by the record at +0x124, which caches the character's last position. Whenever the character left that position, ch_UpdateAttachedModelPosition moves the model behind it at a distance of 70 units and eases its height to the ground.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ch-attached-model-follow)
 

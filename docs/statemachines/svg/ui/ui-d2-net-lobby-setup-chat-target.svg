@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 563 346" width="563" height="346" role="img" aria-labelledby="t d" data-machine="ui-d2-net-lobby-setup-chat-target" data-key="ab26795b69d9" data-body="0 74 563 272">
-<title id="t">Lobby chat target selection</title><desc id="d">Selection of the player who receives private chat lines (d2_NetLobbySelectedPlayerId). Clicking a player row toggles its control. A set control selects that player, a cleared control selects nobody. All other row controls are cleared.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 563 346" width="563" height="346" role="img" aria-labelledby="t d" data-machine="ui-d2-net-lobby-setup-chat-target" data-key="4b4a67dc072e" data-body="0 74 563 272">
+<title id="t">Lobby chat target selection</title><desc id="d">Selection of the player who receives private chat lines (d2_NetLobbySelectedPlayerId). Clicking a player row toggles its control: set selects that player, cleared selects nobody. All other row controls are cleared.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

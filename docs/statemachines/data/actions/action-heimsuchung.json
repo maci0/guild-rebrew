@@ -218,7 +218,7 @@
         "he_AssignActionSlot",
         "he_FreeAction"
       ],
-      "doc": "The record is freed, but the haunter is not released: he_AssignActionSlot(0, 0, haunter, action) gets this action pointer, not 0, and returns at once when the haunter is still assigned to this action (GOLDTL 0x00529193). A haunter that is no longer assigned to it (released in state 4 or taken off the action) is assigned to it again just before he_FreeAction zeroes the record.",
+      "doc": "The record is freed, but the haunter is not released: he_AssignActionSlot(0, 0, haunter, action) gets this action pointer, not 0, and returns at once when the haunter is still assigned to this action (GOLDTL 0x00529193). A haunter no longer assigned to it (released in state 4 or taken off the action) is assigned again just before he_FreeAction zeroes the record.",
       "src": "he_RunHeimsuchung:16"
     },
     {
@@ -408,28 +408,28 @@
       "from": "s0",
       "to": "ending",
       "event": "cancel",
-      "doc": "The haunting is called off before the haunter sets out. Code outside this function writes -1 or -2: he_AssignActionSlot sends -1 when the haunter is taken off the action, the scheduler writes -2 when the acting house is gone.",
+      "doc": "The haunting is called off before the haunter sets out. Outside code writes -1 or -2: he_AssignActionSlot sends -1 when the haunter is taken off the action, the scheduler writes -2 when the acting house is gone.",
       "src": "he_RunHeimsuchung:14"
     },
     {
       "from": "s2",
       "to": "ending",
       "event": "cancel",
-      "doc": "The haunting is called off while the haunter walks to the target building. Code outside this function writes -1 (haunter taken off the action) or -2 (acting house gone).",
+      "doc": "The haunting is called off while the haunter walks to the target building. Outside code writes -1 (haunter taken off the action) or -2 (acting house gone).",
       "src": "he_RunHeimsuchung:14"
     },
     {
       "from": "s3",
       "to": "ending",
       "event": "cancel",
-      "doc": "The haunting is cut short while it is under way. Code outside this function writes -1 (haunter taken off the action) or -2 (acting house gone).",
+      "doc": "The haunting is cut short while under way. Outside code writes -1 (haunter taken off the action) or -2 (acting house gone).",
       "src": "he_RunHeimsuchung:14"
     },
     {
       "from": "s4",
       "to": "ending",
       "event": "cancel",
-      "doc": "The action is cancelled while the haunter walks home. Code outside this function writes -1 (haunter taken off the action) or -2 (acting house gone).",
+      "doc": "The action is cancelled while the haunter walks home. Outside code writes -1 (haunter taken off the action) or -2 (acting house gone).",
       "src": "he_RunHeimsuchung:14"
     }
   ],

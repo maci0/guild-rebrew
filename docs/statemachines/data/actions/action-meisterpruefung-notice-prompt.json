@@ -97,7 +97,7 @@
       "id": "s1",
       "label": "1 Wait for answer",
       "value": "1",
-      "doc": "The popup is on screen and the action waits for the player to press a button. The question lapses two hours after it was created."
+      "doc": "The popup is on screen and the action waits for the player's answer. The question lapses two hours after creation."
     },
     {
       "id": "cancelled",
@@ -230,7 +230,7 @@
   ],
   "notes": [
     "In GOLD the accept value is 0 instead of 2 (compile time constant in the source). GOLD 0x005522e0 is 355 bytes, GOLDTL and GOLDDETL 358.",
-    "The accept branch writes through the pointer returned by he_StartHandlungSearch without a null check. he_RunAction0x7f creates this prompt and stores its own serial in f_b0, so the search returns that kind 0x7f record.",
+    "The accept branch writes through the he_StartHandlungSearch result without a null check. he_RunAction0x7f creates this prompt and stores its own serial in f_b0, so the search returns that kind 0x7f record.",
     "Nothing in this function writes -1 or -2; the cancel event stands for an outside writer."
   ]
 }

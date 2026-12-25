@@ -5,7 +5,7 @@
   "parent": "gm-gebaeude-lifecycle",
   "subsystem": "game-core",
   "kind": "dispatcher",
-  "summary": "Releases the type specific heap data of a building, then removes every reference to the building from the character slots, frees its object list and marks the record free.",
+  "summary": "Releases a building's type specific heap data, removes every reference to it from the character slots, frees its object list and then marks the record free.",
   "sources": [
     {
       "function": "gm_FreeGebaeude",

@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1705 417" width="1705" height="417" role="img" aria-labelledby="t d" data-machine="gm-cleanup-gebaeude-type" data-key="0e6895a00964" data-body="0 74 1705 343">
-<title id="t">gm_FreeGebaeude type dispatcher</title><desc id="d">Releases the type specific heap data of a building, then removes every reference to the building from the character slots, frees its object list and marks the record free.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1705 417" width="1705" height="417" role="img" aria-labelledby="t d" data-machine="gm-cleanup-gebaeude-type" data-key="f33188c4c0e0" data-body="0 74 1705 343">
+<title id="t">gm_FreeGebaeude type dispatcher</title><desc id="d">Releases a building's type specific heap data, removes every reference to it from the character slots, frees its object list and then marks the record free.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

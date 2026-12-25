@@ -64,7 +64,7 @@
       "id": "cancel-sent",
       "label": "-1 Cancel requested",
       "kind": "final",
-      "doc": "The handler always ends by asking for the action to be cancelled; the action has no behavior of its own beyond existing. pending_command_id and the return value are the id of the cancel command.",
+      "doc": "The handler always ends by asking for the action to be cancelled; the action has no other behavior beyond existing. pending_command_id and the return value are the cancel command id.",
       "value": "-1"
     }
   ],

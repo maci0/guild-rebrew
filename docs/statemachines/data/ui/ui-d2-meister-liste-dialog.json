@@ -5,7 +5,7 @@
   "parent": "map-ui-books",
   "subsystem": "ui",
   "kind": "lifecycle",
-  "summary": "Builds the Meisterliste (list of masters) panel: one row with a budget slider (building field +0x39, ai_budget_allowance, the purchase budget) per building of the local player that has a manager other than the player. It returns the form handle, or destroys the form and returns -1 when no row was built. The frame handling lives in the callers.",
+  "summary": "Builds the Meisterliste (list of masters) panel: one row with a budget slider (building field +0x39, ai_budget_allowance, the purchase budget) per building of the local player with a manager other than the player. Returns the form handle, or destroys the form and returns -1 when no row was built. The callers do the frame handling.",
   "sources": [
     {
       "function": "d2_RunMeisterListeDialog",
@@ -114,7 +114,7 @@
     }
   ],
   "notes": [
-    "Despite the Run name this function has no frame loop. d2_MeisterListeRows is also referenced by GOLD.d2_RunMeisterListeDialog and d2_OpenPlayerStats, which are not covered by this machine.",
+    "Despite the Run name this function has no frame loop. GOLD.d2_RunMeisterListeDialog and d2_OpenPlayerStats, not covered by this machine, also reference d2_MeisterListeRows.",
     "Only GOLDTL and GOLDDETL addresses exist for this function."
   ]
 }

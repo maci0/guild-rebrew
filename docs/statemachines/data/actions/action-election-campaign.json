@@ -291,7 +291,7 @@
   "notes": [
     "Status of he_RunElectionCampaign was SIZE_MISMATCH at the time in GOLD (0x00542340), GOLDTL (0x0054a210) and GOLDDETL (0x005306f0), all 897 bytes. The machine was read from the GOLDTL disassembly; the C body shows the same control flow.",
     "This function never writes action_state. The -1 and -2 values come from outside; the cancel event stands for that.",
-    "With owner_valid the native code tests +0xc0 == 1 and treats every other value as the running phase. Only 0 and 1 are written by this function and he_StartElectionCampaign.",
+    "With owner_valid the native code tests +0xc0 == 1 and treats every other value as the running phase. This function and he_StartElectionCampaign write only 0 and 1.",
     "he_StartElectionCampaign returns without initialising anything when flags & 4 is set (he_StartElectionCampaign:3). Otherwise it sets +0xc0 = 1 (he_StartElectionCampaign:12), +0x52 = now + 1 hour, +0xb0 = now + 24 hours and stores the cm_SendSetHE(0, action) command id in pending_command_id."
   ]
 }

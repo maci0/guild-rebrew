@@ -135,7 +135,7 @@
       "calls": [
         "d2_ShowStatusBanner"
       ],
-      "doc": "Key H switches the action (Handlung) update on or off. A banner on screen shows the new state ('Update He on' or 'off').",
+      "doc": "Key H switches the action (Handlung) update on or off. A banner shows the new state ('Update He on' or 'off').",
       "src": "gm_DispatchDebugSubsystemKeys:15"
     },
     {
@@ -148,7 +148,7 @@
       "calls": [
         "d2_ShowStatusBanner"
       ],
-      "doc": "Key I switches the population simulation on or off. A banner on screen shows the new state ('main update sim on' or 'off').",
+      "doc": "Key I switches the population simulation on or off. A banner shows the new state ('main update sim on' or 'off').",
       "src": "gm_DispatchDebugSubsystemKeys:32"
     },
     {
@@ -161,7 +161,7 @@
       "calls": [
         "d2_ShowStatusBanner"
       ],
-      "doc": "Key A switches the AI of computer persons on or off. A banner on screen shows the new state ('main update ai on' or 'off').",
+      "doc": "Key A switches the AI of computer persons on or off. A banner shows the new state ('main update ai on' or 'off').",
       "src": "gm_DispatchDebugSubsystemKeys:40"
     },
     {
@@ -174,7 +174,7 @@
       "calls": [
         "d2_ShowStatusBanner"
       ],
-      "doc": "Key D switches the 2D interface update (flag at 0x006a343c) on or off. A banner on screen shows the new state ('main update d2 on' or 'off').",
+      "doc": "Key D switches the 2D interface update (flag at 0x006a343c) on or off. A banner shows the new state ('main update d2 on' or 'off').",
       "src": "gm_DispatchDebugSubsystemKeys:48"
     },
     {
@@ -187,7 +187,7 @@
       "calls": [
         "d2_ShowStatusBanner"
       ],
-      "doc": "Key C switches the movement and animation of characters on or off. A banner on screen shows the new state ('update character on' or 'off').",
+      "doc": "Key C switches character movement and animation on or off. A banner shows the new state ('update character on' or 'off').",
       "src": "gm_DispatchDebugSubsystemKeys:56"
     },
     {
@@ -200,7 +200,7 @@
       "calls": [
         "d2_ShowStatusBanner"
       ],
-      "doc": "Key E switches the scene scripts (flag at 0x006a2c10) on or off. A banner on screen shows the new state ('update script on' or 'off').",
+      "doc": "Key E switches the scene scripts (flag at 0x006a2c10) on or off. A banner shows the new state ('update script on' or 'off').",
       "src": "gm_DispatchDebugSubsystemKeys:76"
     },
     {
@@ -213,7 +213,7 @@
       "calls": [
         "d2_ShowStatusBanner"
       ],
-      "doc": "Key 3 switches the drawing of the 3D scene on or off. A banner on screen shows the new state ('update d3 on' or 'off').",
+      "doc": "Key 3 switches the drawing of the 3D scene on or off. A banner shows the new state ('update d3 on' or 'off').",
       "src": "gm_DispatchDebugSubsystemKeys:84"
     },
     {
@@ -226,7 +226,7 @@
       "calls": [
         "d2_ShowStatusBanner"
       ],
-      "doc": "Key P switches the drawing of the interface panels on or off. A banner on screen shows the new state ('update panel on' or 'off').",
+      "doc": "Key P switches the drawing of the interface panels on or off. A banner shows the new state ('update panel on' or 'off').",
       "src": "gm_DispatchDebugSubsystemKeys:92"
     },
     {

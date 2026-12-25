@@ -4,7 +4,7 @@ Generated from [`data/offices/amt-office-holder-flags.json`](../../data/offices/
 
 [Atlas](../../README.md) / [offices](README.md) / [All systems of the game](../app/game-systems.md) / [Offices and court overview](offices-overview.md)
 
-Office related fields of one character record: held city office, highest office reached, applied office, council office, and title bits. They are written by office commands, releases, the daily synchronisation and privileges, and read by salary, favour and election code.
+Office related fields of one character record: held city office, highest office reached, applied office, council office, and title bits. Office commands, releases, the daily synchronisation and privileges write them; salary, favour and election code reads them.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/amt-office-holder-flags)
 

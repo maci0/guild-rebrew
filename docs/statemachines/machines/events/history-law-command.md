@@ -43,7 +43,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Read the argument | automatic | `relative` | Law unchanged | GESETZ_REL never works in the shipped game. After PLUS or MINUS the handler skips the length of a law name instead of the length of the sign word, does not find the underscore there and gives up. | returns `0` |  | `hst_HandleGesetzRel:31` |
+| 0 | Read the argument | automatic | `relative` | Law unchanged | GESETZ_REL never works in the shipped game. After PLUS or MINUS the handler skips the length of a law name, not of the sign word, does not find the underscore there and gives up. | returns `0` |  | `hst_HandleGesetzRel:31` |
 | 1 | Read the argument | automatic | `!syntax_ok \|\| !law_known` | Law unchanged | The command word is written wrongly or the law does not exist. | returns `0` | `gm_GetLawEntry` | `hst_HandleGesetz:34` |
 | 2 | Read the argument | automatic | `strict && (n < lo \|\| n > hi)` | Law unchanged | The law does not accept values outside its range. | returns `0` |  | `hst_HandleGesetz:37` |
 | 3 | Read the argument | automatic |  | Law changed | The town gets the new law value, adjusted to the allowed range if needed. | `law = max(min(hi, n), lo)`<br>returns `1` | `gm_SetLawValue` | `hst_HandleGesetz:42` |
@@ -59,7 +59,7 @@ stateDiagram-v2
 | `n` | input | int | 5 | -100..100 | Value for the law written in the chronicle command. |
 | `lo` | input | int | 0 | -100..100 | Smallest value the game allows for this law. |
 | `hi` | input | int | 10 | -100..100 | Largest value the game allows for this law. |
-| `law` | output | int | 0 | -100..100 | Value of the law that is in force after the command. |
+| `law` | output | int | 0 | -100..100 | Law value in force after the command. |
 
 ## Sources
 

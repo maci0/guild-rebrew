@@ -6,9 +6,8 @@
 #
 # __stdcall is preserved for the game's own stdcall functions, COM vtable casts,
 # and files that do not include <windows.h>.  Win32 entry points and callbacks
-# in translation units that already include <windows.h> (directly or through a
-# project header before the declaration/definition) are upgraded to WINAPI or
-# CALLBACK.
+# declared or defined after <windows.h> (included directly or through a project
+# header) become WINAPI or CALLBACK.
 
 [windows_headers]
 # System headers that define WINAPI and CALLBACK (matched case-insensitively).

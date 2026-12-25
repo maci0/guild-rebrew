@@ -264,7 +264,7 @@
   "notes": [
     "The function keeps going after a failed building search: gv_GetSlotEntry at he_RunGrabpflege:38 dereferences the null building pointer. The machine folds building and slot into grave_found.",
     "he_StartGrabpflege frees the record at once when the worker or the building is missing.",
-    "he_HasActiveGrabpflege scans active kind 0x8d actions for the same grave (+0xb0, +0xb4) and is the duplicate check used before a new action starts; it does not change state.",
+    "he_HasActiveGrabpflege, the duplicate check before a new action starts, scans active kind 0x8d actions for the same grave (+0xb0, +0xb4); it does not change state.",
     "action_state values below -2 or above 0 make the call return after the per-call checks (he_RunGrabpflege:61-66).",
     "GOLD 0x00571940 and GOLDDETL 0x0055fc40 are the same function, status RELOC."
   ]

@@ -87,7 +87,7 @@
       "id": "read-mode",
       "label": "Read",
       "value": "read == 1",
-      "doc": "The file will be looked up in the directory tree and opened for reading. This is the default without any letter."
+      "doc": "The file will be looked up in the directory tree and opened for reading, the default without any letter."
     },
     {
       "id": "write-mode",

@@ -106,7 +106,7 @@ stateDiagram-v2
 ## Notes
 
 - amt_HandleOfficeAction (GOLD 0x004e9ce0) is the Gold body of the same handler. d2_RunOfficeDismissalDialog, d2_RunOfficeFeudDialog and d2_RunOfficeDiscordDialog call the GoldTL or the Gold function through a macro.
-- The council office selects the dialog (d2_RunHighOfficePrivilegeDialog:17-30): 0x1e opens dismissal, 0x1f and 0x21 open discord, 0x20 opens favour. The names dismissal, favour and discord used in this machine describe the code effect.
+- The council office selects the dialog (d2_RunHighOfficePrivilegeDialog:17-30): 0x1e opens dismissal, 0x1f and 0x21 discord, 0x20 favour. This machine's names dismissal, favour and discord describe the code effect.
 - Every accepted attempt costs 8 action points and sets bit 0x10000000 at +0x1c8 before the outcome is reported.
 - The group name in the texts is text id 0x1663 + group number.
 - The dismissal uses a status 4 command, so the seat is closed until the next daily synchronisation and cannot be applied for on the same day.

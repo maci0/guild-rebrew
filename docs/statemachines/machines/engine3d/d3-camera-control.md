@@ -40,7 +40,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Player controls the camera |  | initial | No camera flight is active. Edge scrolling, arrow keys and height following move the camera. | [Camera edge scrolling and scroll cursor](d3-camera-edge-pan.md) |
-| Camera flight running |  | normal | The camera follows a two keyframe spline track to a target position and rotation. The player cannot scroll, and a second flight request for the camera is refused. |  |
+| Camera flight running |  | normal | The camera follows a two keyframe spline track to a target position and rotation. The player cannot scroll, and a second camera flight request is refused. |  |
 | Decide whether to fly back |  | choice | A focus mode ended without the camera being exactly at its stored place; the loop nesting decides whether a return flight starts. |  |
 
 ## Transitions
@@ -95,6 +95,6 @@ stateDiagram-v2
 
 ## Notes
 
-- d3_AnimateObjectTransform and d3_AnimateCameraToStoredTransform both forward to d3_AnimateObjectToTransform (GOLDTL 0x00412b10, RELOC). It does not call StartObjectTransformAnimation but has the same steps: it returns 0 when d3_CameraAnimating is set and the object is the active camera (d3_AnimateObjectToTransform:22), turns the object at once to the wrapped target rotation when flag 8 is given (d3_AnimateObjectToTransform:76), records the camera target in d3_CameraTargetPos and g_14ce890, creates the two keyframe track, and for the active camera sets d3_CameraAnimating, d3_ActiveCameraAnimation and bit 0x08 of byte +0x2d of the track (d3_AnimateObjectToTransform:105-107).
+- d3_AnimateObjectTransform and d3_AnimateCameraToStoredTransform both forward to d3_AnimateObjectToTransform (GOLDTL 0x00412b10, RELOC). It does not call StartObjectTransformAnimation but has the same steps: it returns 0 when d3_CameraAnimating is set and the object is the active camera (d3_AnimateObjectToTransform:22), turns the object at once to the wrapped target rotation when flag 8 is given (d3_AnimateObjectToTransform:75), records the camera target in d3_CameraTargetPos and g_14ce890, creates the two keyframe track, and for the active camera sets d3_CameraAnimating, d3_ActiveCameraAnimation and bit 0x08 of byte +0x2d of the track (d3_AnimateObjectToTransform:104-106).
 - The normal end of a flight is in d3_UpdateCameraAnimAndSunRays (frees the track and clears both flags once track byte +0x2d has mask 0x20), modelled in d3-camera-animation together with d3_StartCameraFlight, d3_StopCameraFlight and d3_RemoveCameraAnim. Other code also clears both flags and is not modelled here: d3_FocusCameraOnEntity, d3_SnapCameraToEntity, d3_AnimateCameraToObject, d3_UpdateCameraAtScreenEdges, d2_UpdateBuildingCameraAndUi, cut_CleanupCutscene, ch_AnimateCameraView, gm_ShutdownGameRuntime and d2_RunParentProfessionSelection (found by grep).
 - main_RunFrameLoop:328,361 also test d3_ActiveCameraAnimation before handling world clicks (seen by grep only).

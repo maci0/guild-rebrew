@@ -58,10 +58,10 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not in a pass |  | initial | The pass is not running. The remembered product (+0x1bc) and bit 0x100 keep their values between passes. |  |
 | Production list and craft store present? |  | choice | Both records are looked up in the building inventory. Without them the building cannot produce. |  |
-| Plan table and routine jobs |  | choice | The goods plan table is rebuilt and the routine jobs are done: workers are hired or dismissed, building slots are upgraded automatically (threshold 0x4b), an extension (Ausbau) is requested (threshold 0x19) and stall goods are bought. | [Goods plan table build](ai-collect-building-goods-plan.md) |
+| Plan table and routine jobs |  | choice | The goods plan table is rebuilt and the routine jobs are done: hire or dismiss workers, upgrade building slots automatically (threshold 0x4b), request an extension (Ausbau) (threshold 0x19) and buy stall goods. | [Goods plan table build](ai-collect-building-goods-plan.md) |
 | Reconsider the product? |  | choice | At hour 8 and hour 13 the Meister drops his remembered product once and chooses afresh. At other hours he tries to keep it. | [Meister product reset latch (bit 0x100)](ai-meister-building-update-hour-latch.md) |
 | Remembered product still producible? |  | choice | The plan table is searched for the remembered good. It is kept when capacity allows a batch and the ingredients are on hand. |  |
-| Human owner's wish? |  | choice | When a human player owns the building, the good the player set as preferred product goes first, even if ingredients still have to be bought. |  |
+| Human owner's wish? |  | choice | When a human player owns the building, his preferred product goes first, even if ingredients still have to be bought. |  |
 | Random producible good? |  | choice | A list of the 32 table indices is shuffled and its first ai_ProductionGoodsCount entries are visited, so a scan can skip rows of this building's plan and visit rows above the count left over from an earlier building's pass. It looks first for a good that can be made right now, then for one whose ingredients must still be bought. A row is eligible when the craft store levels (bytes +0x1c and +0x1d) reach the plan's two minimum levels, the plan capacity covers one batch (object prototype +0x36), a town holder for the good exists (gm_FindCityItemHolder) and has room for one batch plus the planned stock (gm_eval_SlotVoll). Goods of object kind 0x17 or 0x25 are skipped once 5 are in stock. |  |
 | Product chosen, order materials |  | choice | The product id for this pass is stored at +0x1bc (0 when nothing can be made). Ingredient purchases are requested and the restocking of raw materials is planned. |  |
 | Workers and tasks? |  | choice | Blocked worker actions are cancelled, then workers are counted and given an action slot: living entities of kind other than 0x0a whose +0x16c is this building, with +0x165 set and a +0x184 object whose +0x2c equals the building id. Tasks are the rows marked 8 or 0x10, at most one per worker. |  |
@@ -128,7 +128,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Meister product reset latch (bit 0x100)](ai-meister-building-update-hour-latch.md): Bit 0x100 of the Meister flags at +0x1b4 makes a workshop Meister drop his remembered product (+0x1bc) exactly once when the clock reaches hour 8 and once at hour 13. In all other hours the bit is cleared. ai_StartMeisterProduction and ai_RunWorkshopMaster contain the same code.
+- [Meister product reset latch (bit 0x100)](ai-meister-building-update-hour-latch.md): Bit 0x100 of the Meister flags at +0x1b4 makes a workshop Meister drop his remembered product (+0x1bc) exactly once in hour 8 and once in hour 13. In all other hours the bit is cleared. ai_StartMeisterProduction and ai_RunWorkshopMaster contain the same code.
 
 ## Notes
 

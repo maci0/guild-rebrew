@@ -70,7 +70,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not open | open |  | Map headers readable? | The new game setup starts with the map of cities. | `ret = 0` | `d3_ClearSceneObjectCache` `d2_ClearStatusTextSlots` `vfs_ListFilesByExtension` `ls_LoadSavegameHeader` `d3_SpawnCityMapMarker` `RegisterStatusText` | `0x0053ed60` |
-| 1 | Map headers readable? | automatic | `!maps_ok` | Returned 0 early | A city map file could not be opened or its header could not be read, so the player gets no city choice (d2_RunChooseCityDialog:43-50). |  |  | `0x0053ed60` |
+| 1 | Map headers readable? | automatic | `!maps_ok` | Returned 0 early | A city map file could not be opened or its header not read, so the player gets no city choice (d2_RunChooseCityDialog:43-50). |  |  | `0x0053ed60` |
 | 2 | Map headers readable? | automatic |  | City map | The fifth listed city is preselected and the tower model is placed on it. The script Startmenu/A_Stadtwahl.esc plays with loop flags 0x12d6. Two forms are loaded: header and info. |  | `d3_CreateSceneModelObject` `d3_ApplyObjectAnimation` `cut_PlayEventScript` `cut_WaitForScript` `d2_LoadForm` `d2_CreateButtonRow` | `0x0053ed60` |
 | 3 | City map | click-city |  | City map | The player picks another city on the map. |  | `d3_AnimateObjectTransform` `txt_FindEntryIndex` `d3_SetObjectVisible` | `0x0053f1a8` |
 | 4 | City map | click-opponents |  | Opponent bonus dialog | The player opens the opponent strength settings. |  | `d2_SetFormVisibility` `d2_RunChooseOpponentsDialog` | `0x0053f337` |

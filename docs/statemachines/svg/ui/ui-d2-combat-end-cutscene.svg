@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1361 1468" width="1361" height="1468" role="img" aria-labelledby="t d" data-machine="ui-d2-combat-end-cutscene" data-key="1090c36f1c8a" data-body="0 74 1361 1394">
-<title id="t">Combat end cutscene (result pages and spoils)</title><desc id="d">Screen shown when a fight is over. It names the winner, lists both parties, and then settles the spoils: loot, the fate of a conquered building (take over, plunder, damage or spare), or the arena payout. A human winner chooses in a message box, a computer family rolls a die.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1361 1468" width="1361" height="1468" role="img" aria-labelledby="t d" data-machine="ui-d2-combat-end-cutscene" data-key="062fd714f4b3" data-body="0 74 1361 1394">
+<title id="t">Combat end cutscene (result pages and spoils)</title><desc id="d">Screen shown after a fight. It names the winner, lists both parties, and settles the spoils: loot, the fate of a conquered building (take over, plunder, damage or spare), or the arena payout. A human winner chooses in a message box, a computer family rolls a die.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

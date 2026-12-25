@@ -170,7 +170,7 @@
       "id": "check",
       "label": "Compare with last outdoor track",
       "kind": "choice",
-      "doc": "A piece was drawn. It must differ from the outdoor piece that played last, so the same music does not repeat back to back."
+      "doc": "A piece was drawn. It must differ from the last outdoor piece, so the same music does not repeat back to back."
     },
     {
       "id": "reroll",

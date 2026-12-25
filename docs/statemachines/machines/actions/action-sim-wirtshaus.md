@@ -4,7 +4,7 @@ Generated from [`data/actions/action-sim-wirtshaus.json`](../../data/actions/act
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
 
-Standing action kind 0x68 (HE_SIM_WIRTSHAUS) lets the town's people visit the taverns (Wirtshaus, building kind 0x16). Each run handles the next 0x180 of the 768 entity slots: a person matched to a tavern who can afford it buys food (object 0x179) or drink (0x17a) there, money moves to the owner and the action raises the tavern's income (+0x65), sales (+0x6b) and visit (+0x69) counters. Between batches the action waits 15 minutes; after the last slot it starts again from slot 0 on the next day.
+Standing action kind 0x68 (HE_SIM_WIRTSHAUS) lets the town's people visit the taverns (Wirtshaus, building kind 0x16). Each run handles the next 0x180 of the 768 entity slots: a person matched to a tavern who can afford it buys food (object 0x179) or drink (0x17a) there, the owner gets money and the tavern's income (+0x65), sales (+0x6b) and visit (+0x69) counters rise. Between batches the action waits 15 minutes; after the last slot it restarts from slot 0 the next day.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/action-sim-wirtshaus)
 

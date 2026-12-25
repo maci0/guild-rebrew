@@ -110,7 +110,7 @@ stateDiagram-v2
 
 ## Notes
 
-- Transitions were read from the GOLDTL native code; the C body in the repository agrees with the native control flow where it was compared.
+- Transitions were read from the GOLDTL native code; where compared, the repository's C body agrees with its control flow.
 - In the guest list loop the right button test sits inside the branch that runs only when a dialog button action is pending (0x005c1f2c to 0x005c1f49), so a right click alone may not close that form; this reading follows the C body and the jump at 0x005c1f2e and was not confirmed by running the game.
 - All frame loops use flags 0x677c7.
-- GOLD (0x005b5fd0), GOLDDETL (0x005a3d20) and GOLDTL have the same size, 2753 bytes. Their listings were compared instruction by instruction with absolute addresses (0x400000 and above) masked: all 739 instructions are equal, so the machine holds for all three editions.
+- GOLD (0x005b5fd0), GOLDDETL (0x005a3d20) and GOLDTL have the same size, 2753 bytes. With absolute addresses (0x400000 and above) masked, all 739 instructions of their listings are equal, so the machine holds for all three editions.

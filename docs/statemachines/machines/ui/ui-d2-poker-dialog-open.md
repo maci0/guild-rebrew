@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-poker-dialog-open.json`](../../data/ui/ui-d2-poke
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md)
 
-Opens the form of the poker (card game) dialog once. The form id is kept in a global (0x6ad568) that is -1 while the dialog is closed, so a second open while it is shown is refused.
+Opens the poker (card game) dialog form once. The form id is kept in a global (0x6ad568) that is -1 while the dialog is closed, so a second open is refused.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-poker-dialog-open)
 

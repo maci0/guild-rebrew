@@ -4,7 +4,7 @@ Generated from [`data/cutscenes/cut-combat-hover-cursor.json`](../../data/cutsce
 
 [Atlas](../../README.md) / [cutscenes](README.md) / [All systems of the game](../app/game-systems.md) / [Cutscenes overview](cutscenes-overview.md) / [Combat cutscene (Kampf) main sequence](cut-combat-cutscene.md) / [Battle screen loop](cut-combat-tactical-loop.md)
 
-The mouse pointer shows what a click would do with the selected fighters. It is worked out anew every frame.
+The mouse pointer shows what a click would do with the selected fighters. It is recomputed every frame.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/cut-combat-hover-cursor)
 

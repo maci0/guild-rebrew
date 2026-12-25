@@ -83,7 +83,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_EntityAccumulate(cart) returned a building: the one that holds the cart and from which it can be sent off. It is not cargo."
+      "doc": "gm_EntityAccumulate(cart) returned a building: the one that holds the cart and can send it off. It is not cargo."
     },
     {
       "name": "route_len",
@@ -140,7 +140,7 @@
     {
       "id": "leg",
       "label": "Route point 1..n-1",
-      "doc": "The cart is due at one of the later points of its route and does not pause. transport_route_index != 0, no dwell counter."
+      "doc": "The cart is due at a later point of its route and does not pause. transport_route_index != 0, no dwell counter."
     }
   ],
   "transitions": [
@@ -239,7 +239,7 @@
         "gm_EntityAccumulate",
         "cm_SendCopyEntityData"
       ],
-      "doc": "The cart is sent from the building where it stands toward the first point of its route. Action kind 0x0f is requested from the source object found by gm_EntityAccumulate, the building that holds the cart (+0x5c), to the target building (+0x60), flag byte +0x9e = 1.",
+      "doc": "The cart is sent from the building where it stands toward the first point of its route. Action kind 0x0f is requested from that building, found by gm_EntityAccumulate (+0x5c), to the target building (+0x60), flag byte +0x9e = 1.",
       "src": "0x0057085b"
     },
     {
@@ -352,7 +352,7 @@
   ],
   "notes": [
     "The GOLDTL native code at 0x005705a0 (718 bytes) was read in full; its branches, constants and calls agree with the C body. The GOLD function (0x005681f0, 718 bytes) was disassembled: its 206 instructions, up to the ret at 0x005684bd, equal GOLDTL apart from addresses and the _ftol call, with the same float constant. he_RunRouteSupervisor follows at 0x005684c0 and calls it.",
-    "The new route index is not written locally. It is sent with cm_SendSetAttribute and applied by the command; the machine applies it at once.",
+    "The new route index is sent with cm_SendSetAttribute and applied by the command, not written locally; the machine applies it at once.",
     "The dwell counter is incremented and stored before the comparison, and reset to 0 when it reaches the pattern value. After a reset without arrival the next visit counts from 0 again.",
     "The repair path runs before the route lookup, so a worn cart gets a repair request on every sweep until its condition is at or above the rolled threshold (40 to 71)."
   ]

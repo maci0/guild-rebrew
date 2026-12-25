@@ -103,7 +103,7 @@
       "id": "c-pre",
       "label": "Top-level, not kind 3?",
       "kind": "choice",
-      "doc": "Workshop upgrades are planned only by the top-level loop and not for entity kind 3 (the meaning of kind 3 is not established; such entities have no residence and use flag bits at +0x1e8 instead)."
+      "doc": "Workshop upgrades are planned only by the top-level loop and not for entity kind 3 (meaning not established; such entities have no residence and use flag bits at +0x1e8 instead)."
     },
     {
       "id": "c-req",

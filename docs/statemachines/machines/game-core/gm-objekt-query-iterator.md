@@ -4,7 +4,7 @@ Generated from [`data/game-core/gm-objekt-query-iterator.json`](../../data/game-
 
 [Atlas](../../README.md) / [game-core](README.md) / [All systems of the game](../app/game-systems.md) / [World records overview](game-core-overview.md) / [Objekt (object) record lifecycle](gm-objekt-lifecycle.md)
 
-One global iterator over object records. gm_QueryEntities resets the filter globals, parses the tagged arguments, stores the start cursor and returns the first match. gm_NextEntityQueryMatch returns each further match. A new start overwrites a running query, so nested queries are not possible.
+One global iterator over object records. gm_QueryEntities resets the filter globals, parses the tagged arguments, stores the start cursor and returns the first match, gm_NextEntityQueryMatch each further one. A new start overwrites a running query, so queries cannot nest.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/gm-objekt-query-iterator)
 
@@ -96,7 +96,7 @@ stateDiagram-v2
 ## Sub-machines
 
 - [gm_QueryEntities filter tag dispatcher](gm-objekt-query-filter-args.md): gm_QueryEntities reads arg_count tagged arguments from its variable argument list. Each tag byte selects one filter global. Tags 0, 1, 3 and 4 consume one more argument word as the value.
-- [Object query traversal stack](gm-objekt-query-traversal.md): In list mode with tag 6 the iterator walks a tree depth first. It keeps a stack of child list heads in gm_ObjectQueryTraversalStack with the depth in gm_ObjectQueryTraversalDepth. The stack is pushed when a record with children is reached and popped when a sibling list ends.
+- [Object query traversal stack](gm-objekt-query-traversal.md): In list mode with tag 6 the iterator walks a tree depth first, keeping a stack of child list heads in gm_ObjectQueryTraversalStack with the depth in gm_ObjectQueryTraversalDepth. It pushes when it reaches a record with children and pops when a sibling list ends.
 
 ## Notes
 

@@ -5,7 +5,7 @@
   "parent": "action-record-lifecycle",
   "subsystem": "actions",
   "kind": "fsm",
-  "summary": "Action kind 0x10. Repairs one object in steps: while the object's condition byte (+0x12) is below the target in f_b4 it adds condition in proportion to the elapsed minutes and reschedules; then it writes the target condition, clears the object's busy bit 0x20 (field 0x13) and frees itself. Kind 0x10 is HE_REPARATUR (repair) in he_ActionNames.",
+  "summary": "Action kind 0x10, HE_REPARATUR (repair) in he_ActionNames. Repairs one object in steps: while the object's condition byte (+0x12) is below the target in f_b4 it adds condition in proportion to the elapsed minutes and reschedules; then it writes the target condition, clears the object's busy bit 0x20 (field 0x13) and frees itself.",
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
@@ -151,7 +151,7 @@
         "gm_ResolveEntityById",
         "cm_RequestChangeBits"
       ],
-      "doc": "The repair begins and the object is reserved for it. The busy bit and the target condition are set (the simulator uses 10 for f_b0). End time +0xc0 = start + f_b8 * f_b0 minutes.",
+      "doc": "The repair begins and the object is reserved: the busy bit and the target condition are set (the simulator uses 10 for f_b0). End time +0xc0 = start + f_b8 * f_b0 minutes.",
       "src": "he_StartReparatur:21"
     },
     {
@@ -204,7 +204,7 @@
         "cm_RequestChangeAttribute",
         "he_FreeAction"
       ],
-      "doc": "The repair is finished: the object has its planned condition and can be used again. Byte +0xb4 is written as the condition and the busy bit 0x20 cleared. If f_d8 is set the house is told with text 0x1c49.",
+      "doc": "The repair is finished and the object can be used again. Byte +0xb4 is written as the condition and the busy bit 0x20 cleared. If f_d8 is set the house is told with text 0x1c49.",
       "src": "he_RunObjektReparatur:71"
     },
     {

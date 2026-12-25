@@ -44,7 +44,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not started | enter |  | May the owner give orders? | The player chose the order. The game first checks that the owner may act. |  | `d2_CheckOwnerBlocked` | `d2_OpenRazziaDialog:5` |
-| 1 | May the owner give orders? | automatic | `owner_blocked \|\| !has_building` | Back in the room | The owner is blocked or, for the Razzia only, no building was given. Nothing opens. The Ueberfall and graveyard helper launchers do not test the building, and the graveyard helper launcher still calls d3_EndCameraAndUiMode on this exit. |  | `d3_EndCameraAndUiMode` | `d2_OpenRazziaDialog:18` |
+| 1 | May the owner give orders? | automatic | `owner_blocked \|\| !has_building` | Back in the room | The owner is blocked or, for the Razzia only, no building was given. Nothing opens. The Ueberfall and graveyard helper launchers do not test the building, and the latter still calls d3_EndCameraAndUiMode on this exit. |  | `d3_EndCameraAndUiMode` | `d2_OpenRazziaDialog:18` |
 | 2 | May the owner give orders? | automatic |  | Picker running | The player bar replaces the info panel and the picker opens. For the Razzia the map query asks for buildings (size 0x400, kind 7, mask 0x90010, title id 0x727). |  | `d2_InitPlayerBar` `d2_RunCityScrollMapDialog` | `d2_OpenRazziaDialog:13` |
 | 3 | Picker running | picker-closed |  | Back in the room | The picker ended. The player bar is removed, the normal HUD returns and the worker selection is cleared. |  | `d2_RestoreHudAfterDialog` `sv_ClearObjectSelection` | `d2_OpenRazziaDialog:14` |
 

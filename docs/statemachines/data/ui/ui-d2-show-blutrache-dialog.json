@@ -298,7 +298,7 @@
   ],
   "notes": [
     "The theatre HUD opens this dialog from contact_THEATERSTUECK, and the run handler of action 0xa0 announces and plays a performance at the Zirkuszelt (circus tent), see actions/he-update-event0a0. Texts from the English text bank Text_Zigeuner.res: 0x41f4 title \"Prepare play\", 0x41f6 \"Yes, so shall it be!\", 0x41f7 \"No, I've changed my mind\", 0x41fb to 0x4204 the ten play titles (_MN_THEATERSTUECK_HEAD+0 to +9, from \"I Know of Six Terrible Execrations\" to \"We're Showpeople\").",
-    "In the pending and running states the buttons are disabled through d2_SetElementEnabled, which the model expresses by having no button transitions there.",
+    "In the pending and running states d2_SetElementEnabled disables the buttons, which the model expresses by having no button transitions there.",
     "GOLD reads the window width as a short at +8, the other editions as an int at +0xc."
   ]
 }

@@ -4,7 +4,7 @@ Generated from [`data/characters/ch-action-completion-latch.json`](../../data/ch
 
 [Atlas](../../README.md) / [characters](README.md) / [All systems of the game](../app/game-systems.md) / [Characters overview](characters-overview.md) / [Character action dispatch](ch-action-queue.md)
 
-Byte +0x85 of the character remembers the started byte (+0x6c) of the animation for which the action's completion callback already ran. ch_ExecuteAction calls the callback once per attached animation, when the animation frame reaches the entry's threshold.
+Byte +0x85 of the character remembers the started byte (+0x6c) of the animation whose action completion callback already ran. ch_ExecuteAction calls the callback once per attached animation, when the animation frame reaches the entry's threshold.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ch-action-completion-latch)
 

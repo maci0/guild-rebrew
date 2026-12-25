@@ -54,17 +54,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Free | alloc | `!has_tables \|\| !slot_free` | Free | With no free record the servers log 'gm_AllocGebaeude(): geb overflow HELP !!!!!!'. | `ret = 0` |  | `gm_AllocGebaeude:278` |
-| 1 | Free | alloc |  | Being set up | A new building is placed and claims a free record. +0x25 and +0x27 both take the owner argument. | `slot = owner`<br>`ret = 1` | `gm_SearchStruct` | `gm_AllocGebaeude:313` |
-| 2 | Being set up | automatic | `slot != 0xffff` | Bound to a character slot | The building was created for a character and belongs to that character's slot from the start. |  |  | `gm_AllocGebaeude:314` |
-| 3 | Being set up | automatic |  | Allocated, no slot | The building was created without an owner, for example a public building. |  |  | `gm_AllocGebaeude:314` |
+| 0 | Free | alloc | `!has_tables \|\| !slot_free` | Free | With no free record the servers log 'gm_AllocGebaeude(): geb overflow HELP !!!!!!'. | `ret = 0` |  | `gm_AllocGebaeude:276` |
+| 1 | Free | alloc |  | Being set up | A new building is placed and claims a free record. +0x25 and +0x27 both take the owner argument. | `slot = owner`<br>`ret = 1` | `gm_SearchStruct` | `gm_AllocGebaeude:311` |
+| 2 | Being set up | automatic | `slot != 0xffff` | Bound to a character slot | The building was created for a character and belongs to that character's slot from the start. |  |  | `gm_AllocGebaeude:312` |
+| 3 | Being set up | automatic |  | Allocated, no slot | The building was created without an owner, for example a public building. |  |  | `gm_AllocGebaeude:312` |
 | 4 | Allocated, no slot | assign-owner | `new_slot != 0xffff` | Bound to a character slot | A previously ownerless building gets a character slot. | `slot = new_slot` |  | `gm_AssignBuildingOwner:28` |
 | 5 | Allocated, no slot | assign-owner |  | Allocated, no slot | The building gets an owner value but is still bound to no character. Only +0x25 is written. |  |  | `gm_AssignBuildingOwner:14` |
 | 6 | Bound to a character slot | assign-owner | `new_slot != 0xffff` | Bound to a character slot | The building moves from one character slot to another. | `slot = new_slot` |  | `gm_AssignBuildingOwner:28` |
 | 7 | Bound to a character slot | assign-owner |  | Bound to a character slot | Only +0x25 is written. No call in this file sets +0x27 back to 0xffff. |  |  | `gm_AssignBuildingOwner:14` |
 | 8 | Allocated, no slot | cleanup |  | Releasing type data | An ownerless building is removed. |  |  | `SERVER.gm_FreeGebaeude:11` |
 | 9 | Bound to a character slot | cleanup |  | Releasing type data | An owned building is removed. Its owner loses the residence or workplace link. |  |  | `SERVER.gm_FreeGebaeude:11` |
-| 10 | Releasing type data | automatic |  | Free | The building is gone and its record can be used for another one. Byte 0 = 0. The slot field itself is not reset, the model clears it for display. | `slot = 0xffff` |  | `SERVER.gm_FreeGebaeude:47` |
+| 10 | Releasing type data | automatic |  | Free | The building is gone and its record is free for another. Byte 0 = 0. The slot field itself is not reset, the model clears it for display. | `slot = 0xffff` |  | `SERVER.gm_FreeGebaeude:47` |
 | 11 | Allocated, no slot | reset-all |  | Free | The world reset removes the building. | `slot = 0xffff` | `gm_FreeGebaeude` | `gm_ResetAllEntities:8` |
 | 12 | Bound to a character slot | reset-all |  | Free | The world reset removes the building. | `slot = 0xffff` | `gm_FreeGebaeude` | `gm_ResetAllEntities:8` |
 | 13 | Free | reset-all |  | Free | The whole table is zeroed afterwards. |  |  | `gm_ResetAllEntities:15` |
@@ -106,10 +106,10 @@ stateDiagram-v2
 ## Sub-machines
 
 - [Building filter search iterator](gm-gebaeude-filter-search.md): One global iterator over the 0x100 building records. gm_StartFilteredEntitySearch resets the filter globals, parses tagged arguments and returns the first match. gm_FindNextFilteredEntity returns each further match. A new start overwrites a running search.
-- [Fallback public building cursor](sim-service-building-cursor.md): Picks a building for a character to visit. A character with a home building gets that building. Otherwise a global cursor walks the 0x100 building records round robin and returns the next building of prototype category 3, 0x16 or 0xf.
+- [Fallback public building cursor](sim-service-building-cursor.md): Picks a building for a character to visit. A character with a home building gets that. Otherwise a global cursor walks the 0x100 building records round robin and returns the next of prototype category 3, 0x16 or 0xf.
 - [gm_AllocGebaeude setup sequence](gm-alloc-gebaeude-sequence.md): Steps gm_AllocGebaeude runs on a free building record: common defaults, on the clients a name pick, the walk over the prototype's component list, the interior object id, the per type init switch and finally worker limits and starting goods.
 - [gm_AssignBuildingOwner steps](gm-assign-building-owner.md): Binds a building to an owner and a character slot. It updates the slot's residence pointer, releases the master figure of the building, re-owns the building's carts and, on the clients, updates production settings, cart textures and the ownership pennant.
-- [gm_FreeGebaeude type dispatcher](gm-cleanup-gebaeude-type.md): Releases the type specific heap data of a building, then removes every reference to the building from the character slots, frees its object list and marks the record free.
+- [gm_FreeGebaeude type dispatcher](gm-cleanup-gebaeude-type.md): Releases a building's type specific heap data, removes every reference to it from the character slots, frees its object list and then marks the record free.
 - [Hausbau construction action](../game-rules/hausbau-action.md): Hausbau (house building) action record. Each tick of gm_HandleHausbau runs the step for action_state: pay, request the building record, create the scene model, clear the lot, then raise the build stages until the building is complete. Steps that change shared data advance through cm_SendSetHE, so the new state arrives with the processed command.
 
 ## Notes

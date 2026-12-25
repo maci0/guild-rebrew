@@ -5,7 +5,7 @@
   "parent": "ai-decision-cycle",
   "subsystem": "ai",
   "kind": "dispatcher",
-  "summary": "ai_MatchesBuildingFilter decides whether a building suits an AI search. The filter holds a 64 bit set of building categories, an ownership rule (0 to 7) and an optional list of four excluded owners. ai_CollectMatchingBuildings and ai_FindEntityInFavorRange build such a filter and probe the 256 building slots from a random start with a random step.",
+  "summary": "ai_MatchesBuildingFilter decides whether a building suits an AI search. The filter holds a 64 bit set of building categories, an ownership rule (0 to 7) and an optional list of four excluded owners. ai_CollectMatchingBuildings and ai_FindEntityInFavorRange build such a filter and probe the 256 building slots with random start and step.",
   "sources": [
     {
       "function": "ai_MatchesBuildingFilter",
@@ -301,7 +301,7 @@
         "ret = 1"
       ],
       "returns": "1",
-      "doc": "Ownership rule 7 wants: the building belongs to a private rival (not the requester, not the town, not ownerless). This building qualifies.",
+      "doc": "The building meets ownership rule 7: it belongs to a private rival (not the requester, not the town, not ownerless).",
       "src": "0x005cfc63"
     },
     {

@@ -121,7 +121,7 @@
     {
       "id": "open",
       "label": "Dialog loop",
-      "doc": "The player sees the town buildings with their prices and can pick one or scroll. Form BAUEN\\STADT_BAUEN (string at 0x6aa2a8), frame mask 0x657c7. One button with id category + 0x427 and a price label per category."
+      "doc": "The player can pick a town building or scroll. Form BAUEN\\STADT_BAUEN (string at 0x6aa2a8), frame mask 0x657c7. One button with id category + 0x427 and a price label per category."
     },
     {
       "id": "funds",
@@ -133,7 +133,7 @@
       "id": "placing",
       "label": "Placement step",
       "kind": "choice",
-      "doc": "The player places the building on the town map while the list is hidden. The form is hidden while lc_GebaeudeAusrichten runs its own modal placement.",
+      "doc": "The form is hidden while the player places the building on the town map in lc_GebaeudeAusrichten, which runs its own modal placement.",
       "machine": "ui-lc-building-placement"
     },
     {
@@ -293,7 +293,7 @@
     }
   ],
   "notes": [
-    "GOLDTL 0x00599b00 is the only edition with an address. The listing was read in full and agrees with the C body.",
+    "Only GOLDTL has an address, 0x00599b00. The whole listing agrees with the C body.",
     "The category list is the fixed array 8, 9, 10, 1 ended by 0. A new button row starts when the prototype kind byte changes.",
     "The scroll output is the sum of requested steps. The dialog calls d2_ScrollWindow(0, -0x46 or 0x46, window) (0x00599f25). d2_ScrollWindow (0x0046ed00, RELOC) clamps: an upward step is applied only while the vertical offset (+0x258 plus pending +0x260) is above 0 and replaces the pending distance with max(step, -offset); a downward step is applied only while offset + height is below the content limit (+0x254) and adds min(step, limit - height - offset). Other presses do nothing."
   ]

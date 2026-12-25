@@ -147,7 +147,7 @@
         "d3_SelectSceneContext",
         "d3_ReloadSceneResources"
       ],
-      "doc": "The player chose the low model detail option. If that is a change, the world scene reloads its models.",
+      "doc": "The player chose the low model detail option. On a change the world scene reloads its models.",
       "src": "d3_ApplyGraphicsOptions:33"
     },
     {
@@ -163,7 +163,7 @@
         "d3_SelectSceneContext",
         "d3_ReloadSceneResources"
       ],
-      "doc": "The player chose the high model detail option. If that is a change, the world scene reloads its models.",
+      "doc": "The player chose the high model detail option. On a change the world scene reloads its models.",
       "src": "d3_ApplyGraphicsOptions:36"
     },
     {

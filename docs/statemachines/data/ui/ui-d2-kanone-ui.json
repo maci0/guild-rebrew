@@ -198,7 +198,7 @@
       "from": "c-scene",
       "to": "refused",
       "guard": "!has_scene_object",
-      "doc": "The cannon has no scene object, so there is nothing to aim with and the screen does not open.",
+      "doc": "The cannon has no scene object to aim with, so the screen does not open.",
       "src": "d2_RunKanoneUI:29"
     },
     {

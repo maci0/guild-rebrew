@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-taschendiebstahl-dialog.json`](../../data/ui/ui-d
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md)
 
-Asks whether the selected robbers should attack the target building. Confirming either joins an existing attack (action 0x49, HE_ANGRIFF) on that target or sends a new command 0x49 with up to 6 selected characters. The functions and the form file locations\diebesgilde\taschendiebstahl are named after Taschendiebstahl (pickpocketing), but the order sent is kind 0x49, HE_ANGRIFF; pickpocketing is kind 0x61.
+Asks whether the selected robbers should attack the target building. Confirming either joins an existing attack (action 0x49, HE_ANGRIFF) on it or sends a new command 0x49 with up to 6 selected characters. The functions and the form file locations\diebesgilde\taschendiebstahl are named after Taschendiebstahl (pickpocketing), but that is kind 0x61.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-taschendiebstahl-dialog)
 

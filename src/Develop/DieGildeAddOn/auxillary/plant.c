@@ -22,9 +22,8 @@ PLANT_INFO plt_PlantInfo[4] = {
 	{0, "", 0, 1, 0},
 };
 
-/* Finds a record in a linked table by matching type fields.
- * Iterates from base pointer, comparing type1/type2 bytes.
- * Returns pointer to matching record or NULL. */
+/* Finds the record with matching type1/type2 bytes in a linked table, starting at the base pointer.
+ * Returns the record or NULL. */
 
 /* Checks if a zone is available for planting. Validates
  * the zone record, checks plant capacity, and verifies
@@ -149,9 +148,7 @@ int plt_FindCoveringPlant(char* base, int map_x, int map_y)
 	return 0;
 }
 
-/* Finds a zone record by x/y coordinates. Searches linked
- * records for a matching grid position. Returns record index
- * or -1 if not found. */
+/* Finds a zone record by x/y grid position in the linked records. Returns the record index, or -1 if not found. */
 
 /* ADDRESS: SERVER 0x10014ff0 */
 /* ADDRESS: GOLD 0x004bc710 */

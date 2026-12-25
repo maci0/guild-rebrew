@@ -109,7 +109,7 @@
       "id": "c-home",
       "label": "Residence and object 0x15?",
       "kind": "choice",
-      "doc": "Threatening is done from the residence with object 0x15. Actors without a residence get one first; entity kind 3 (the meaning of kind 3 is not established; such entities have no residence and use flag bits at +0x1e8 instead) needs mask 4 at +0x1e8 instead."
+      "doc": "Threatening is done from the residence with object 0x15. Actors without a residence get one first; entity kind 3 (meaning not established; such entities have no residence and use flag bits at +0x1e8 instead) needs mask 4 at +0x1e8."
     },
     {
       "id": "c-target",

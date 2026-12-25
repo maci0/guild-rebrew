@@ -108,7 +108,7 @@
     {
       "id": "other",
       "label": "Other token",
-      "doc": "Any other letter after $ has no case: the word, including the $, is drawn as ordinary text (the default target 0x0046b83b is the ordinary word path)."
+      "doc": "Any other letter after $ has no case: the word, including the $, is drawn as ordinary text (default target 0x0046b83b, the ordinary word path)."
     },
     {
       "id": "done",
@@ -123,7 +123,7 @@
       "to": "done",
       "event": "begin",
       "guard": "suppress",
-      "doc": "Text output is suppressed, so nothing is drawn; the window flags are restored and the word count is left as it is.",
+      "doc": "Text output is suppressed, so nothing is drawn; the window flags are restored and the word count is unchanged.",
       "src": "0x0046b5f0"
     },
     {
@@ -251,6 +251,6 @@
     }
   ],
   "notes": [
-    "Read from GOLDTL native code. The token switch uses the byte table at 0x0046bba4 and the jump table at 0x0046bb8c with base character 0x48. The case targets were decoded from the tables. The word loop 0x0046b784..0x0046bb6a, the bracket glyph path 0x0046b94a, the highlight path 0x0046b994 and the plain or colored path 0x0046ba51 were read and agree with the C body; the $T word sets the pen to the x position stored in the record (+0x108)."
+    "Read from GOLDTL native code. The token switch uses the byte table at 0x0046bba4 and the jump table at 0x0046bb8c with base character 0x48; the case targets were decoded from them. The word loop 0x0046b784..0x0046bb6a, the bracket glyph path 0x0046b94a, the highlight path 0x0046b994 and the plain or colored path 0x0046ba51 agree with the C body; the $T word sets the pen to the x position stored in the record (+0x108)."
   ]
 }

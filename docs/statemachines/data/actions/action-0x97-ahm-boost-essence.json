@@ -245,7 +245,7 @@
     }
   ],
   "notes": [
-    "These handlers have no replica check and no cm_SendSetHE: every peer steps its own copy from local time. The -2 state is consumed in the same call that writes it (the write and the free are in one handler pass); the model shows it as a state so the cancel path is visible.",
+    "These handlers have no replica check and no cm_SendSetHE: every peer steps its own copy from local time. The same handler pass writes -2 and frees the record; the model shows -2 as a state so the cancel path is visible.",
     "State -1 also frees the record (he_RunAhmBoostEssence:16)."
   ]
 }

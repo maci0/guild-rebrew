@@ -5,10 +5,10 @@ Usage:
         [--decisions PATH ...] [PATHS...]
 
 Without ``--apply``, prints planned header and source changes and writes nothing.
-``--decisions`` replaces the decisions files in
-``scripts/consolidate_decls.toml`` (repeat to add several files; missing
-conflicts/decisions TSVs are treated as empty). Walks upward from the first target path,
-then the CWD, then this script's directory to locate ``rebrew-project.toml``.
+``--decisions`` (repeatable) replaces the decisions files in
+``scripts/consolidate_decls.toml``; missing conflicts/decisions TSVs count as empty.
+Finds ``rebrew-project.toml`` by walking upward from the first target path, then the
+CWD, then this script's directory.
 """
 
 from __future__ import annotations
@@ -1162,9 +1162,8 @@ def scan_headers(
         decls, _pp_blocks, def_types = _parse_top_level_statements(
             text, all_targets, all_target_set, keywords
         )
-        # Skip the outer include-guard #ifndef from reducing active targets:
-        # An outer guard wraps line 1..last_line; its macro is never defined in TargetSpec,
-        # so eval_pp_condition returns True for #ifndef GUARD! That already works!
+        # An outer include guard (line 1..last_line) does not reduce active targets: TargetSpec
+        # never defines its macro, so eval_pp_condition returns True for #ifndef GUARD.
         decls_by_name: dict[str, list[tuple[str, frozenset[str]]]] = defaultdict(list)
         for d in decls:
             if d.kind in ("var_extern", "proto"):

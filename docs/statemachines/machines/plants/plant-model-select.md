@@ -4,7 +4,7 @@ Generated from [`data/plants/plant-model-select.json`](../../data/plants/plant-m
 
 [Atlas](../../README.md) / [plants](README.md) / [All systems of the game](../app/game-systems.md) / [Plants overview](plants-overview.md) / [Plant slot lifecycle (Pflanzen map)](plant-slot-lifecycle.md)
 
-init_SetPflanzenMap loads the 3D object for one plant slot. The file name is built from the plant name and the model stage, with the _FALL suffix when the mode argument is nonzero, and the object is placed on the floor cell of the slot.
+init_SetPflanzenMap loads the 3D object for one plant slot and places it on the slot's floor cell. The file name is built from the plant name and the model stage, with the _FALL suffix when the mode argument is nonzero.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/plant-model-select)
 
@@ -39,7 +39,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Idle |  | initial | No model load is running for the slot. |  |
-| Build file name |  | choice | The plant's model file is chosen from its name, its growth stage and whether the normal or the _FALL look is wanted. |  |
+| Build file name |  | choice | The plant's name, growth stage and the wanted look (normal or _FALL) choose its model file. |  |
 | Load object |  | choice | The 3D object file is loaded from the vegetation group directory. |  |
 | Load failed |  | normal | Reports "init_SetPflanzenMap(): Could not load 3D-Objekt-roup '%s'..." through ReportMessage. Slot +0x14 is not written. |  |
 | Loaded, not placed |  | normal | The plant model is loaded, but it stays at its default position. Slot +0x14 is set, the object name gets the suffix _ID<slot id> and object +0x224 is set to 1. No floor is active, so no position is set. |  |
@@ -54,7 +54,7 @@ stateDiagram-v2
 | 2 | Build file name | automatic |  | Load object | "%svegetation/*pfl_%s_0%i_FALL.ogr" | `fall = 1` |  | `0x004bcf8a` |
 | 3 | Load object | automatic | `!load_ok` | Load failed | The model file is missing or broken. The player gets an error message and the plant stays invisible. |  | `d3_LoadObjectFile` `ReportMessage` | `0x004bcfbf` |
 | 4 | Load object | automatic | `!floor` | Loaded, not placed | The model loaded but no building floor is active, so the plant object is not moved to its cell. |  | `d3_LoadObjectFile` | `0x004bd037` |
-| 5 | Load object | automatic |  | Loaded and placed | The model loaded and is placed on its garden cell at the height of the floor there. It becomes clickable (pick mask 1). |  | `d3_LoadObjectFile` `d3_SetNodePosition` | `0x004bd12f` |
+| 5 | Load object | automatic |  | Loaded and placed | The model loaded, is placed on its garden cell at floor height and becomes clickable (pick mask 1). |  | `d3_LoadObjectFile` `d3_SetNodePosition` | `0x004bd12f` |
 
 ## Events
 

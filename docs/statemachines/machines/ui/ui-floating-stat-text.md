@@ -53,10 +53,10 @@ stateDiagram-v2
 | 3 | Scheduled, no element | update | `style == 2` | Text element exists | Style 2: the text is a minus sign and the number between chars 0x5e and 0x5f. | `format = 3`<br>`visible = 1`<br>`riseHalf--` | `d3_GetObjectScreenRect` `sprintf` `d2_CreateShowTxtElement` `d2_SetSlotVisibility` | `d2_UpdateFloatingStatTexts:28` |
 | 4 | Scheduled, no element | update |  | Text element exists | Any other style: the plain number. | `format = 1`<br>`visible = 1`<br>`riseHalf--` | `d3_GetObjectScreenRect` `sprintf` `d2_CreateShowTxtElement` `d2_SetSlotVisibility` | `d2_UpdateFloatingStatTexts:31` |
 | 5 | Text element exists | update | `!onScreen` | Text element exists | Owner left the screen: the element is hidden and the function returns without advancing this or any later slot. | `visible = 0` | `d2_SetSlotVisibility` | `d2_UpdateFloatingStatTexts:17` |
-| 6 | Text element exists | update | `riseHalf <= 1` | 0 Slot free | The number has finished rising and disappears. Its speed reached 0: the element is destroyed, ticks = 0, handle = -1, owner = 0. | `riseHalf = 0`<br>`visible = 0` | `d2_PositionControl` `d2_DestroyElement` | `d2_UpdateFloatingStatTexts:42` |
+| 6 | Text element exists | update | `riseHalf <= 1` | 0 Slot free | The number has finished rising (speed 0) and disappears: the element is destroyed, ticks = 0, handle = -1, owner = 0. | `riseHalf = 0`<br>`visible = 0` | `d2_PositionControl` `d2_DestroyElement` | `d2_UpdateFloatingStatTexts:42` |
 | 7 | Text element exists | update |  | Text element exists | The element follows the owner and the offset shrinks by 0.5. | `visible = 1`<br>`riseHalf--` | `d3_GetObjectScreenRect` `d2_PositionControl` `d2_SetSlotVisibility` | `d2_UpdateFloatingStatTexts:36` |
 | 8 | Scheduled, no element | clear-all |  | 0 Slot free | Slot without element: ticks and owner are reset. | `riseHalf = 0`<br>`visible = 0` |  | `d3_ClearActionTimers:9` |
-| 9 | Text element exists | clear-all |  | 0 Slot free | All floating numbers are removed from the screen at once. For each of the 16 slots the element is destroyed if there is one, handle = -1, ticks = 0, owner = 0. | `riseHalf = 0`<br>`visible = 0` | `d2_DestroyElement` | `d3_ClearActionTimers:6` |
+| 9 | Text element exists | clear-all |  | 0 Slot free | All floating numbers are removed at once. For each of the 16 slots the element, if any, is destroyed, handle = -1, ticks = 0, owner = 0. | `riseHalf = 0`<br>`visible = 0` | `d2_DestroyElement` | `d3_ClearActionTimers:6` |
 | 10 | 0 Slot free | clear-all |  | 0 Slot free | A free slot is rewritten with the same free values. |  |  | `d3_ClearActionTimers:9` |
 
 ## Events
@@ -88,7 +88,7 @@ stateDiagram-v2
 
 ## Notes
 
-- The machine shows one slot. The speed field is a float. The model keeps it as an integer count of half units.
+- The machine shows one slot. The model keeps the float speed field as an integer count of half units.
 - If d2_CreateShowTxtElement returns -1 the slot stays without an element, still loses 0.5 per update and a new create is tried on the next update; when its speed reaches 0 the code calls d2_DestroyElement(-1) (d2_UpdateFloatingStatTexts:43). The model does not show that failure.
 - d3_ScheduleActionTimer does nothing when all 16 slots are in use.
 - d2_UpdateFloatingStatTexts: GOLD 0x004cee20, GOLDDE 0x004cee20, GOLDTL 0x004cfca0 and GOLDDETL 0x004bd180. d3_ScheduleActionTimer: GOLD 0x004cedc0, GOLDDE 0x004cedc0, GOLDTL 0x004cfc40 and GOLDDETL 0x004bd120. d3_ClearActionTimers: GOLD 0x004cefa0, GOLDDE 0x004cefa0, GOLDTL 0x004cfe20 and GOLDDETL 0x004bd300.

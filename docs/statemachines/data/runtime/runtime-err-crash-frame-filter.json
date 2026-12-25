@@ -196,7 +196,7 @@
         "ret = 0"
       ],
       "src": "EmitCrashModuleLine:54",
-      "doc": "The stack value looks like a return address but is not a proven caller, and the full listing option is off, so it is left out of the crash log."
+      "doc": "The stack value looks like a return address but is not a proven caller, and the full listing option is off, so the crash log omits it."
     }
   ],
   "notes": [

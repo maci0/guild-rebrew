@@ -69,7 +69,7 @@
     {
       "id": "recv-zero",
       "label": "recv returned 0",
-      "doc": "recv on the client's socket returned 0, which on a TCP socket means the client closed its side of the connection."
+      "doc": "recv on the client's socket returned 0, which on a TCP socket means the client closed its side."
     },
     {
       "id": "send-zero",
@@ -172,6 +172,6 @@
   ],
   "notes": [
     "The comparisons are unsigned in the code. The simulator compares signed 32 bit values.",
-    "A recv or send that fails with WSAEWOULDBLOCK (0x2733) returns at once without testing the deadline. The accepted sockets inherit non blocking mode from the listen socket (ioctlsocket FIONBIO, srv_CreateListenSocket:55), so an idle but open connection never reaches the timeout path."
+    "A recv or send failing with WSAEWOULDBLOCK (0x2733) returns at once without testing the deadline. The accepted sockets inherit non blocking mode from the listen socket (ioctlsocket FIONBIO, srv_CreateListenSocket:55), so an idle but open connection never times out."
   ]
 }

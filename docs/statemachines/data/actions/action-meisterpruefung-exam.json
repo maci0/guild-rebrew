@@ -104,7 +104,7 @@
       "id": "s1",
       "label": "1 Wait for answer",
       "value": "1",
-      "doc": "The popup is on screen and the action waits for the player to press a button. The offer lapses three hours after it started."
+      "doc": "The popup is on screen and the action waits for the player's answer. The offer lapses three hours after it started."
     },
     {
       "id": "cancelled",

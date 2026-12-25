@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 564 364" width="564" height="364" role="img" aria-labelledby="t d" data-machine="sim-service-building-cursor" data-key="52dc5697ddfe" data-body="0 74 564 290">
-<title id="t">Fallback public building cursor</title><desc id="d">Picks a building for a character to visit. A character with a home building gets that building. Otherwise a global cursor walks the 0x100 building records round robin and returns the next building of prototype category 3, 0x16 or 0xf.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 564 364" width="564" height="364" role="img" aria-labelledby="t d" data-machine="sim-service-building-cursor" data-key="2004d210c97f" data-body="0 74 564 290">
+<title id="t">Fallback public building cursor</title><desc id="d">Picks a building for a character to visit. A character with a home building gets that. Otherwise a global cursor walks the 0x100 building records round robin and returns the next of prototype category 3, 0x16 or 0xf.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

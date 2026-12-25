@@ -122,7 +122,7 @@
     {
       "id": "recorded",
       "label": "Straftat recorded",
-      "doc": "The crime is on record with time, culprit, victim, place and the initial evidence count of the law entry. The id of the request is returned."
+      "doc": "The crime is on record with time, culprit, victim, place and the law entry's initial evidence count. The request id is returned."
     },
     {
       "id": "dropped",

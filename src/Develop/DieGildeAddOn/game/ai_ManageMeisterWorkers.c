@@ -36,9 +36,8 @@ char* he_StartHandlungSearch(int, int, int, int, int);
 float gm_GetHireWage(unsigned char*, int, int, int);
 void cm_SendCopyEntityData(char*);
 
-/* Offers a building slot to the local player: counts the records and work
- * slots already bound to the entity's owner, and either reports the pending
- * offer or asks for a new builder. */
+/* Offers a building slot to the local player: counts the records and work slots bound to the
+ * entity's owner, then reports the pending offer or asks for a new builder. */
 #define ADDR_7F4E0C ((int) gm_EntitySlotTable + 0x16c)
 #define ADDR_85A20C ((int) gm_EntitySlotTable + 0x6556c)
 #define ADDR_7F4CA0 ((int) gm_EntitySlotTable)

@@ -223,7 +223,7 @@
         "d2_PositionControl",
         "d2_DestroyElement"
       ],
-      "doc": "The number has finished rising and disappears. Its speed reached 0: the element is destroyed, ticks = 0, handle = -1, owner = 0.",
+      "doc": "The number has finished rising (speed 0) and disappears: the element is destroyed, ticks = 0, handle = -1, owner = 0.",
       "src": "d2_UpdateFloatingStatTexts:42"
     },
     {
@@ -264,7 +264,7 @@
       "calls": [
         "d2_DestroyElement"
       ],
-      "doc": "All floating numbers are removed from the screen at once. For each of the 16 slots the element is destroyed if there is one, handle = -1, ticks = 0, owner = 0.",
+      "doc": "All floating numbers are removed at once. For each of the 16 slots the element, if any, is destroyed, handle = -1, ticks = 0, owner = 0.",
       "src": "d3_ClearActionTimers:6"
     },
     {
@@ -276,7 +276,7 @@
     }
   ],
   "notes": [
-    "The machine shows one slot. The speed field is a float. The model keeps it as an integer count of half units.",
+    "The machine shows one slot. The model keeps the float speed field as an integer count of half units.",
     "If d2_CreateShowTxtElement returns -1 the slot stays without an element, still loses 0.5 per update and a new create is tried on the next update; when its speed reaches 0 the code calls d2_DestroyElement(-1) (d2_UpdateFloatingStatTexts:43). The model does not show that failure.",
     "d3_ScheduleActionTimer does nothing when all 16 slots are in use.",
     "d2_UpdateFloatingStatTexts: GOLD 0x004cee20, GOLDDE 0x004cee20, GOLDTL 0x004cfca0 and GOLDDETL 0x004bd180. d3_ScheduleActionTimer: GOLD 0x004cedc0, GOLDDE 0x004cedc0, GOLDTL 0x004cfc40 and GOLDDETL 0x004bd120. d3_ClearActionTimers: GOLD 0x004cefa0, GOLDDE 0x004cefa0, GOLDTL 0x004cfe20 and GOLDDETL 0x004bd300.",

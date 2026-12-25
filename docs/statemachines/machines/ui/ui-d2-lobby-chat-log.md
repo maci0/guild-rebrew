@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-lobby-chat-log.json`](../../data/ui/ui-d2-lobby-c
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md) / [Network lobby setup screen](ui-d2-net-lobby-setup.md)
 
-The network lobby keeps its last chat lines in lb_ChatLogRecords, a ring of 15 records of 0x6c bytes (chat text, sender name, target id and scene entry id). lb_AppendChatLog writes at lb_ChatLogWriteIndex, wraps it at 15 and counts up to 15 kept lines. d2_RefreshNetLobbyChatLog reads the ring through a cursor: lb_GetFirstChatRecord puts it on the first line and lb_GetNextChatRecord walks forward until it reaches the write index. lb_ResetChatLog empties the ring when the lobby opens.
+The network lobby keeps its last chat lines in lb_ChatLogRecords, a ring of 15 records of 0x6c bytes (chat text, sender name, target id and scene entry id). lb_AppendChatLog writes at lb_ChatLogWriteIndex, wraps it at 15 and counts up to 15 kept lines. d2_RefreshNetLobbyChatLog reads through a cursor: lb_GetFirstChatRecord puts it on the first line and lb_GetNextChatRecord advances it until the write index. lb_ResetChatLog empties the ring when the lobby opens.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-lobby-chat-log)
 

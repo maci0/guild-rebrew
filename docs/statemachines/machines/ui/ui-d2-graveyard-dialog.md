@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-graveyard-dialog.json`](../../data/ui/ui-d2-grave
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Workshop and guard rooms](map-ui-workshops.md)
 
-Entry point at the Friedhof (cemetery) for the family grave: a dynasty that already rents a grave here gets the grave menu, one without any grave gets the rent offer, one with a grave elsewhere gets a message.
+Entry point at the Friedhof (cemetery) for the family grave: a dynasty already renting a grave here gets the grave menu, one without any grave the rent offer, one with a grave elsewhere a message.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-graveyard-dialog)
 

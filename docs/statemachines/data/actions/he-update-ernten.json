@@ -5,7 +5,7 @@
   "parent": "action-record-lifecycle",
   "subsystem": "actions",
   "kind": "fsm",
-  "summary": "Action kind 0x28: a worker harvests one plant of a building's plant map. he_StartErnten claims the plant and binds the worker; he_UpdateErnten then steps action_state 0 to 3, one state per call, with the due time at +0x52 setting the waits. Kind 0x28 is HE_ERNTEN (harvest) in he_ActionNames.",
+  "summary": "Action kind 0x28, HE_ERNTEN (harvest) in he_ActionNames: a worker harvests one plant of a building's plant map. he_StartErnten claims the plant and binds the worker; he_UpdateErnten then steps action_state 0 to 3, one state per call, with the due time at +0x52 setting the waits.",
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
@@ -138,7 +138,7 @@
       "id": "s3",
       "label": "3 Collect crop",
       "value": "3",
-      "doc": "The crop is put into the building's storage, the plant is released and the worker is freed for the next job."
+      "doc": "The crop is put into the building's storage, the plant is released and the worker is freed."
     },
     {
       "id": "end",
@@ -349,7 +349,7 @@
       "to": "end",
       "event": "cancel",
       "src": "0x00565b5a",
-      "doc": "Another part of the game cancels the action (the record owner no longer exists, the building is gone or the player aborted). The handler sees -1 or -2 on its next call."
+      "doc": "Another part of the game cancels the action (the record owner no longer exists, the building is gone or the player aborted). The next call sees -1 or -2."
     }
   ],
   "notes": [

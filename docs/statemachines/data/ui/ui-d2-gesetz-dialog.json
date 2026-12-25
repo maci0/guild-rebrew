@@ -193,7 +193,7 @@
         "result = 0x60"
       ],
       "src": "0x005d6540",
-      "doc": "The privilege request names neither the actor's own office nor a valid other office holder, so it is refused. The request must also say which of the two law privileges (level 1 or 2) is being used."
+      "doc": "The privilege request names neither the actor's own office nor a valid other office holder, so it is refused. It must also say which of the two law privileges (level 1 or 2) is used."
     },
     {
       "from": "entry",
@@ -218,7 +218,7 @@
         "gm_GetLawEntry"
       ],
       "src": "0x005d65d3",
-      "doc": "The computer player asked for a value that is unchanged or outside the allowed range of the law."
+      "doc": "The computer player asked for a value that is unchanged or outside the law's allowed range."
     },
     {
       "from": "entry",
@@ -322,7 +322,7 @@
     }
   ],
   "notes": [
-    "Transitions were read from the GOLDTL native code; the C body in the repository agrees with the native control flow where it was compared.",
+    "Transitions were read from the GOLDTL native code; where compared, the repository's C body agrees with its control flow.",
     "The C body uses confirm code 0 for GOLD and 2 for the other editions; only the GOLDTL value 2 was verified natively.",
     "When the action blocker refuses, button 2 does nothing and the form stays open."
   ]

@@ -70,4 +70,4 @@ stateDiagram-v2
 
 ## Notes
 
-- The code never makes a fighter visible again who loses the item during the fight; the last rule only means that he is left as he is.
+- The code never makes a fighter who loses the item during the fight visible again; the last rule only leaves him as he is.

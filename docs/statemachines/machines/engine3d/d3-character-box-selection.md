@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3-character-box-selection.json`](../../data/engi
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Camera and view](map-engine3d-camera.md) / [World and building view setup](d3-scene-view-context.md)
 
-While the player drags a selection box, d3_UpdateCharacterBoxSelection follows the cursor with the box corner and marks every selectable character whose projected reference point lies inside the box. The mark is the byte at +0x188 of the character.
+While the player drags a selection box, d3_UpdateCharacterBoxSelection moves the box corner with the cursor and marks (byte +0x188 of the character) every selectable character whose projected reference point lies inside the box.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-character-box-selection)
 

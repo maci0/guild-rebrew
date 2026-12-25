@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 406" width="420" height="406" role="img" aria-labelledby="t d" data-machine="ui-d2-poker-dialog-open" data-key="d700f1f7cffa" data-body="0 74 420 332">
-<title id="t">Poker dialog form slot</title><desc id="d">Opens the form of the poker (card game) dialog once. The form id is kept in a global (0x6ad568) that is -1 while the dialog is closed, so a second open while it is shown is refused.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 406" width="420" height="406" role="img" aria-labelledby="t d" data-machine="ui-d2-poker-dialog-open" data-key="c20d9042422a" data-body="0 74 420 332">
+<title id="t">Poker dialog form slot</title><desc id="d">Opens the poker (card game) dialog form once. The form id is kept in a global (0x6ad568) that is -1 while the dialog is closed, so a second open is refused.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

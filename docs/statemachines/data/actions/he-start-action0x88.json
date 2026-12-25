@@ -5,7 +5,7 @@
   "parent": "action-heimsuchung",
   "subsystem": "actions",
   "kind": "lifecycle",
-  "summary": "Create handler of the Heimsuchung (haunting) action. A house may haunt a given target only once at a time; otherwise the acting house pays f_b8 action points and the action is armed. Create step of the parent machine action-heimsuchung.",
+  "summary": "Create handler of the Heimsuchung (haunting) action. A house may haunt a given target only once at a time; otherwise the acting house pays f_b8 action points and the action is armed. Create step of action-heimsuchung.",
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
@@ -78,7 +78,7 @@
       "id": "armed",
       "label": "0 Requested",
       "kind": "final",
-      "doc": "The haunting is running against the target and the acting house has paid its cost in action points. Due time now + 1 minute; the acting house loses f_b8 action points.",
+      "doc": "The haunting is running against the target. Due time now + 1 minute; the acting house loses f_b8 action points.",
       "value": "0"
     }
   ],
@@ -106,7 +106,7 @@
         "io_FormatTextBuffer",
         "he_PostEntityMessage"
       ],
-      "doc": "The house is already haunting this target, so the second cast is refused and the house is told (text 0x4096). Text 0x4096 goes to the acting house.",
+      "doc": "The house is already haunting this target, so the second cast is refused and the acting house gets text 0x4096.",
       "src": "he_StartAction0x88:10"
     },
     {

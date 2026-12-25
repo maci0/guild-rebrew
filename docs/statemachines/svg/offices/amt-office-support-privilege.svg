@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1018 822" width="1018" height="822" role="img" aria-labelledby="t d" data-machine="amt-office-support-privilege" data-key="22cbcf9b3d75" data-body="0 74 1018 748">
-<title id="t">Office support privilege</title><desc id="d">A privilege used once per character: the actor publicly backs one office holder. The relation between the actor and that holder rises by 100 and the relation with every other holder of the same office group drops by 20. AI characters apply it directly, the local player picks the target and confirms in a dialog.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1018 822" width="1018" height="822" role="img" aria-labelledby="t d" data-machine="amt-office-support-privilege" data-key="755e07d5aaa5" data-body="0 74 1018 748">
+<title id="t">Office support privilege</title><desc id="d">A privilege used once per character: the actor publicly backs one office holder. His relation with that holder rises by 100 and with every other holder of the same office group drops by 20. AI characters apply it directly, the local player picks the target and confirms in a dialog.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

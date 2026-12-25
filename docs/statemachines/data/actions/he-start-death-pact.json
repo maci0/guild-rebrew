@@ -5,7 +5,7 @@
   "parent": "action-death-pact",
   "subsystem": "actions",
   "kind": "lifecycle",
-  "summary": "Create handler of the death pact action. It collects up to five buildings of the acting house into the record and frees the record when none is found. Create step of the parent machine action-death-pact.",
+  "summary": "Create handler of the death pact action. It collects up to five buildings of the acting house into the record and frees the record when none is found. Create step of action-death-pact.",
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
@@ -105,7 +105,7 @@
         "he_FreeAction"
       ],
       "src": "0x00578e55",
-      "doc": "No matching building of the acting house was found, so there is nothing for the pact to work on."
+      "doc": "No matching building of the acting house was found, so the pact has nothing to work on."
     },
     {
       "from": "created",

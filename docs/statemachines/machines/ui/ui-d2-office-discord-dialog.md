@@ -37,7 +37,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The dialog is not on screen and the function has not been called. |  |
 | Dialog loop |  | normal | The player sees a yes or no confirmation before acting against the holders of an office (Amt). On success the holders like each other less. Form s_6aaf90 (GOLD: string at 0x62be50), frame mask 0x677c7. Page 1 shows text 0x166a, page 2 text 0x166d with the local player's title (grade + 0x253 for gender 0, grade + 0x27b otherwise). |  |
-| Closed |  | final | The confirmation is gone (d2_DestroyForm). After an accept d2_DialogCloseRequested is still 1, so the chamber menu (d2_RunAmtChamberMenu) that opened it closes on its next frame; after a cancel the player is back in that menu. |  |
+| Closed |  | final | The confirmation is gone (d2_DestroyForm). After an accept d2_DialogCloseRequested is still 1, so the chamber menu (d2_RunAmtChamberMenu) below it closes on its next frame; after a cancel the player is back there. |  |
 
 ## Transitions
 
@@ -77,5 +77,5 @@ stateDiagram-v2
 ## Notes
 
 - GOLD differs through the REBREW_GOLD macros in the same file: accept code 0 instead of 2, and it reads the characters through g_slot_table instead of gm_EntitySlotTable.
-- A right click in the same frame as the accept button is overwritten by the accept value because the right click test runs first.
+- The right click test runs first, so the accept value overwrites a right click in the same frame.
 - Addresses: GOLD 0x005a1680, GOLDDE 0x005a1530, GOLDTL 0x005aa9a0 and GOLDDETL 0x0058f4b0.

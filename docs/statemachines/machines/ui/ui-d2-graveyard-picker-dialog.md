@@ -94,7 +94,7 @@ stateDiagram-v2
 ## Notes
 
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
-- The native control flow of GoldTL 0x0058bb10..0x0058bfc4 was compared with the C body branch by branch and agrees: tab scan 0x58bcba, entry scan 0x58bd04, row scan 0x58bd55 (mode 0), button test 0x58be5e (mode 1), rebuild tests for bits 4, 2, 1 at 0x58bf30.
+- The native control flow of GoldTL 0x0058bb10..0x0058bfc4 agrees with the C body branch by branch: tab scan 0x58bcba, entry scan 0x58bd04, row scan 0x58bd55 (mode 0), button test 0x58be5e (mode 1), rebuild tests for bits 4, 2, 1 at 0x58bf30.
 - Pane contents, from the populate functions: d2_InitGraveyardSelectionList (RELOC in all editions) makes the four tabs from the grave object prototypes d2_GraveSlotObjektIds 0x1f6, 0x1f9, 0x1fd, 0x201 (GOLDTL 0x00665f88) and enables tabs 1 to 3 from bytes 0x19 to 0x1b of the cemetery record. d2_PopulateBuildingSlotList lists the graves of the chosen type through gv_FindSlotEntryFiltered, with a free or used icon by slot field +4 == -1 and icon 0x7de when he_HasActiveGrabpflege reports grave care; The GOLD body (0x00582b80) has the same logic. d2_PopulateHireCandidateRows (rows read natively at 0x0058b5ae..0x0058b7c2) lists the persons of the grave, at most gm_PowerOfTwoMasks[grave type] of them, each with portrait, name, role and five bars (texts 0x16b7 to 0x16bb). Callers: d2_StartGrabpflege, d2_RunLiegeplanDialog, d2_OpenFriedhofGehilfenDialog. The DialogState offsets used by the callees (+0x0c window, +0x138 button id, +0x140 rows) match the native accesses.
 - With neither callback nor result a final click has no effect.
 - Loop flags 0x677c7.

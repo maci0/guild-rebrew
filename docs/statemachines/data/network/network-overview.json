@@ -76,7 +76,7 @@
     {
       "id": "net-broadcast-socket",
       "label": "Client UDP broadcast socket",
-      "doc": "A UDP socket the client opens once when it hosts a network session. The game uses it to broadcast leaderboard records on port 0x3039 (12345). It is closed at game shutdown.",
+      "doc": "A UDP socket the client opens once when it hosts a network session, to broadcast leaderboard records on port 0x3039 (12345). It is closed at game shutdown.",
       "machine": "net-broadcast-socket"
     },
     {
@@ -88,7 +88,7 @@
     {
       "id": "net-download-state",
       "label": "Server download state",
-      "doc": "The server's buffer for the savegame that travels from the host through the server to the other clients. srv_LoadBuf fills it from the host's upload, srv_RecvGame parses it, the send loop of ServerMainThread reads it for each client and then frees it.",
+      "doc": "The server's buffer for the savegame travelling from the host to the other clients. srv_LoadBuf fills it from the host's upload, srv_RecvGame parses it, the send loop of ServerMainThread reads it for each client and then frees it.",
       "machine": "net-download-state"
     }
   ],
@@ -143,6 +143,6 @@
     }
   ],
   "notes": [
-    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+    "A map of the parts below, showing what activates each. Parts that run independently of each other can be active at the same time in the game; the map follows one at a time."
   ]
 }

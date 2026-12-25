@@ -4,7 +4,7 @@ Generated from [`data/offices/amt-council-office-reconcile.json`](../../data/off
 
 [Atlas](../../README.md) / [offices](README.md) / [All systems of the game](../app/game-systems.md) / [Offices and court overview](offices-overview.md)
 
-Runs once per round from gm_RunRoundUpdate. It checks the seven council offices (roles 0x1c to 0x22): a holder who died, no longer carries the office or changed to a profession outside the range of the office is removed. Then the guild master offices and the richest citizen offices are filled again.
+Runs once per round from gm_RunRoundUpdate. It checks the seven council offices (roles 0x1c to 0x22) and removes a holder who died, no longer carries the office or changed to a profession outside its range. Then the guild master offices and the richest citizen offices are filled again.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/amt-council-office-reconcile)
 
@@ -100,12 +100,12 @@ stateDiagram-v2
 ## Sub-machines
 
 - [Council office 0x22 by wealth](amt-council-office-22-fill.md): Gives council office 0x22 to the richest owner of a building of category 7 whose profession lies in 0xd to 0x12. A richer candidate replaces the current holder.
-- [Council offices 0x1c and 0x1d by wealth](amt-council-richest-fill.md): Gives one of the two council offices 0x1c and 0x1d to the richest owner among two building classes. Only one of the two offices is held at a time. A richer candidate replaces the holder, and the office switches when the candidate belongs to the other class.
+- [Council offices 0x1c and 0x1d by wealth](amt-council-richest-fill.md): Gives one of the two council offices 0x1c and 0x1d to the richest owner among two building classes. Only one office is held at a time. A richer candidate replaces the holder, and the office switches when he belongs to the other class.
 - [Guild master selection (amt_calc_zuenfte)](amt-zunft-master-selection.md): Fills one guild master office (Zunftmeister, roles 0x1e to 0x21). It needs at least three buildings of the guild trade. If the guild house does not exist yet it orders its construction for the city. Otherwise the richest eligible building owner replaces the current master when richer.
 
 ## Notes
 
 - amt_UpdateAllOffices (GOLD 0x004e9260) is the Gold body of the same routine with the same switch and call order.
-- The switch on the role (amt_UpdateAllOffices:24) is a pure range table. Roles outside 0x1c to 0x22 are skipped by its default case.
+- The switch on the role (amt_UpdateAllOffices:24) is a pure range table. Its default case skips roles outside 0x1c to 0x22.
 - amt_CheckZunftTaxLaw (amt_CheckZunftTaxLaw:1, called from gm_CalcEntityTaxSlots) triggers the guild master step under the opposite condition: when an action of type 0x80 is running it calls amt_calc_zuenfte for the four guild roles and returns 0. Otherwise it maps its argument to a guild house category (1 to 0x18, 2 to 0x19, 3 to 0x1a, 4 to 0x17, 5 returns 0) and returns 1 when such a building exists and mask 1 of its byte +0x5a is clear. In Gold the cases 4 and 5 are exchanged.
 - amt_NotifyOfficeLost is called even when the holder record is missing. It returns at once for a null pointer.

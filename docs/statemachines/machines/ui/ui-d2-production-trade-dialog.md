@@ -58,8 +58,8 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The screen is not on display. Nothing runs until the game calls the function. |  |
 | Owner check |  | choice | A building whose owner is blocked from acting cannot be managed, so the dialog may refuse to open. |  |
-| Room lookups |  | choice | The dialog makes sure the building still has the rooms it works with. Repeated at the top of every frame. |  |
-| Open, no worker selected |  | normal | The dialog is on screen and no worker is picked. Clicking a ware picks the workers on it. Frame mask 0x677c7. Each frame refreshes stock and capacity per row, the row count label, the stock rows and the worker grids. |  |
+| Room lookups |  | choice | Every frame starts by checking that the building still has the rooms the dialog works with. |  |
+| Open, no worker selected |  | normal | The dialog is on screen with no worker picked. Clicking a ware picks its workers. Frame mask 0x677c7. Each frame refreshes stock and capacity per row, the row count label, the stock rows and the worker grids. |  |
 | Open, workers selected |  | normal | One or more workers are picked. The next ware the player clicks becomes their job. |  |
 | Waiting for the request result |  | normal | The game has been asked to create the job. The dialog idles until the answer arrives. Inner loop main_RunFrameLoop(0, 0x20007) until cm_GetCommandStatus is nonzero, then cm_GetCommandResult gives the action record. |  |
 | Closed |  | final | The dialog is gone and the normal HUD is back. Returns 0. |  |
@@ -73,12 +73,12 @@ stateDiagram-v2
 | 0 | Not running | enter |  | Owner check | The player opens the dialog that puts workers of a building on trade jobs, one job per ware. | `rows = 0`<br>`close_requested = 0`<br>`request_sent = 0`<br>`assigned = 0`<br>`form_destroyed = 0` | `d2_CheckOwnerBlocked` | `0x0059ba52` |
 | 1 | Owner check | automatic | `owner_blocked` | Rejected | The owner may not act right now, so the dialog does not open. |  |  | `0x0059ba5c` |
 | 2 | Owner check | automatic |  | Room lookups | The dialog appears with the player bar, the ware list and its scrollbar. Header text 0xca, panel frame 0x70b to 0x742, scrollbar at 0x270, 0x15e. |  | `d2_LoadForm` `d2_CenterDialogWindows` `d2_InitPlayerBar` `d2_SetForm` `io_AppendText` `d2_ResetBuildingUiSlots` `d2_DrawPanelFrame` `d2_CreateWindowScrollbar` | `0x0059ba6b` |
-| 3 | Room lookups | automatic | `!rooms_ok` | Aborted | The building lost one of the rooms the dialog needs, for example because it was destroyed. The function gives up at once. Exits at 0x0059bb5f, 0x0059bb7f or 0x0059bb9e. |  |  | `0x0059bb5f` |
+| 3 | Room lookups | automatic | `!rooms_ok` | Aborted | The building lost a room the dialog needs, for example because it was destroyed. The function gives up at once. Exits at 0x0059bb5f, 0x0059bb7f or 0x0059bb9e. |  |  | `0x0059bb5f` |
 | 4 | Room lookups | automatic |  | Open, no worker selected | The building still has its rooms, so the frame goes on to handle input. |  |  | `0x0059bba4` |
 | 5 | Open, no worker selected | select-worker |  | Open, workers selected | The player picked a worker portrait. From now on a ware click means an order. |  |  | `0x0059bbdf` |
-| 6 | Open, no worker selected | press-ware | `rows > 0 && workers_on_ware` | Open, workers selected | With nobody picked, clicking a ware picks every worker who already works on it, a shortcut to move a whole team. Sets byte +0x188 of each matching entity record to 1. |  |  | `0x0059bc70` |
+| 6 | Open, no worker selected | press-ware | `rows > 0 && workers_on_ware` | Open, workers selected | With nobody picked, clicking a ware picks every worker already on it, a shortcut to move a whole team. Sets byte +0x188 of each matching entity record to 1. |  |  | `0x0059bc70` |
 | 7 | Open, no worker selected | press-ware |  | Open, no worker selected | The player clicked a ware nobody works on. Nothing is picked. |  |  | `0x0059bc1f` |
-| 8 | Open, workers selected | press-ware | `rows > 0 && action_exists` | Open, no worker selected | A job for this ware already runs, so the picked workers join it. A worker voice acknowledges the order. Every selected worker is assigned to the found action and deselected. Field +0x70 of the action is set to 1 if it was 0. | `assigned++` | `d3snd_PlayWorkerOrderVoice` `he_StartHandlungSearch` `he_fn_Handlung` `he_AssignActionSlot` | `0x0059bcbd` |
+| 8 | Open, workers selected | press-ware | `rows > 0 && action_exists` | Open, no worker selected | A job for this ware already runs, so every selected worker is assigned to that action and deselected. A worker voice acknowledges the order. Field +0x70 of the action is set to 1 if it was 0. | `assigned++` | `d3snd_PlayWorkerOrderVoice` `he_StartHandlungSearch` `he_fn_Handlung` `he_AssignActionSlot` | `0x0059bcbd` |
 | 9 | Open, workers selected | press-ware | `rows > 0` | Waiting for the request result | No job for this ware runs yet, so the game is asked to create one before the workers can join it. Request: type byte 3, owner entity id, building id, game time, byte +0x36 = 1, ware id at +0x58, building id at +0x64, ids of the 0xfe and 0x2a objects at +0x68 and +0x6c. | `request_sent = 1` | `d3snd_PlayWorkerOrderVoice` `he_StartHandlungSearch` `cm_SendCopyEntityData` `cm_GetCommandStatus` | `0x0059bd74` |
 | 10 | Waiting for the request result | command-done |  | Open, no worker selected | The new job exists. The picked workers join it and the selection is cleared. | `assigned++` | `cm_GetCommandResult` `he_AssignActionSlot` | `0x0059bda1` |
 | 11 | Open, workers selected | right-click |  | Open, no worker selected | The first right click only drops the worker selection. The dialog stays open. Clears byte +0x188 of every listed worker. |  |  | `0x0059be67` |
@@ -124,7 +124,7 @@ stateDiagram-v2
 
 ## Notes
 
-- All transitions were read from the GOLDTL listing 0x0059ba40 to 0x0059bff5. The control flow of the C body agrees with it.
+- All transitions were read from the GOLDTL listing 0x0059ba40 to 0x0059bff5, whose control flow agrees with the C body.
 - The whole listing was read. No part is unverified.
 - The selection test reads the worker table field +0x10, the selection writes go to byte +0x188 of the entity record (0x7f4e28 + slot * 0x21c). The model treats both as one selection state.
 - The row limit is the address compare against 0x7796e0 at 0x0059bedd, which is 16 rows of 0x58 bytes from 0x779160.

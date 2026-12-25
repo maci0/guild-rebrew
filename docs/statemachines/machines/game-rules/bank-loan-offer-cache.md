@@ -73,7 +73,7 @@ stateDiagram-v2
 
 ## Notes
 
-- Only player borrowers (kind byte 6 at borrower +2) read or write the stored offers. Computer borrowers (ai_StartKreditNehmen) get freshly rolled offers on every call and nothing is stored.
+- Only player borrowers (kind byte 6 at borrower +2) read or write the stored offers. Computer borrowers (ai_StartKreditNehmen) get fresh rolls on every call, not stored.
 - The end of the round clears the three principals (confirmed by replaying a recorded game; the clearing code was not located here), so a lender rolls new offers in the next round once all three are 0. Within a round a taken offer stays -1.
 - The stored offers and the -1 mark are written directly to the local building record, not through a command, so other clients in a network game do not see them.
 - For a player borrower in game years below 6, a lender whose owner slot kind is not 6 or 7 is topped up with up to 20 percent of the borrower's wealth (at most 64000) through cm_RequestMoveCredits when its cash is lower than that.

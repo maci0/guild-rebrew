@@ -130,7 +130,7 @@
         "from = weight",
         "to = 0"
       ],
-      "doc": "Code asks for the animation to be blended out over a short time, typically when another animation takes over. Start values are examples. Only the test t0 != t1 is native evidence.",
+      "doc": "Code asks to blend the animation out over a short time, typically when another takes over. Start values are examples. Only the test t0 != t1 is native evidence.",
       "src": "0x004325d9"
     },
     {

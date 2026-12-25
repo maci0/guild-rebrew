@@ -5,7 +5,7 @@
   "parent": "offices-overview",
   "subsystem": "offices",
   "kind": "protocol",
-  "summary": "A third character makes two office holders of the same group and level exchange their seats. The request costs the initiator 6 of his action points. For the local player the caller waits for the command result.",
+  "summary": "A third character makes two office holders of the same group and level exchange seats, at a cost of 6 of his action points. For the local player the caller waits for the command result.",
   "sources": [
     {
       "function": "amt_SendSameOfficeCommand",
@@ -245,13 +245,13 @@
         "amt_NotifyOfficeSwap"
       ],
       "returns": "1",
-      "doc": "The two holders exchange office bytes and slots. The first holder of type 6, if any, gets text 0x1dcc naming the initiator and the other holder. If neither holder is of type 6 and the initiator is not either, only the local player gets text 0x1dcd naming all three (class 0x5fe). An initiator of type 6 gets no text.",
+      "doc": "The two holders exchange office bytes and slots. The first holder of type 6, if any, gets text 0x1dcc naming the initiator and the other holder. If neither holder nor the initiator is of type 6, only the local player gets text 0x1dcd naming all three (class 0x5fe). An initiator of type 6 gets no text.",
       "src": "amt_SwapOfficeOccupants:46"
     }
   ],
   "notes": [
     "amt_SendAndWaitOfficeCommand returns cm_GetCommandStatus(handle) != 2 for the local player, so a command status of 2 means the swap was refused.",
-    "The swap changes only +0x166 of both holders and the two slot holder ids. Status, applicant count and the highest office byte +0x167 are not touched.",
+    "Only +0x166 of both holders and the two slot holder ids change, not status, applicant count or the highest office byte +0x167.",
     "The server body amt_SwapOfficeHolders (amt_SwapOfficeHolders:1) does the same without the notification.",
     "The calling dialog d2_RunGegenspionageDialog (GOLDTL 0x005d7640) is the privilege \"change seats\": it loads the form privillegien\\sessel_vertauschen (0x005d7778), so the source name is misleading (see ui-d2-gegenspionage-dialog)."
   ]

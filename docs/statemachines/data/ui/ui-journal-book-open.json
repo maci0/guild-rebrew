@@ -204,7 +204,7 @@
     {
       "from": "find-object",
       "to": "page-loop",
-      "doc": "The book already standing in the scene is used for the pages, without a copy. +0x04 = 0 and bit 0x08 of byte +0x215 is cleared.",
+      "doc": "The pages use the book already standing in the scene, without a copy. +0x04 = 0 and bit 0x08 of byte +0x215 is cleared.",
       "src": "d2_OpenJournalBook:29"
     },
     {

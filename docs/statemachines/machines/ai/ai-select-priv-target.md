@@ -101,7 +101,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `req_type` | input | int | 0 | 0 = choose, 16 = preset | First byte of the request record: 0 = choose a privilege, 0x10 = privilege id already set. |
-| `has_witness` | input | bool | 0 |  | The entity is blackmailing someone: flag 0x100 at +0x1c8 is set and an active action 0x45 (HE_ERPRESSUNG) names it as the blackmailer. The record of the victim (rec.ptr) is available. |
+| `has_witness` | input | bool | 0 |  | The entity is blackmailing someone: flag 0x100 at +0x1c8 is set and an active action 0x45 (HE_ERPRESSUNG) names it as the blackmailer. The victim's record (rec.ptr) is available. |
 | `n1` | input | int | 1 | 0..3 | Number of ids in the table whose gm_CheckPrivilege result has bit 2 in mode 1. |
 | `n2` | input | int | 0 | 0..3 | Same count in mode 2 (only evaluated with the second entity record). |
 | `rnd2` | input | int | 0 | 0..1 | gm_RandomMod(2), read when both lists are non-empty. |

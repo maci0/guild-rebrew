@@ -230,7 +230,7 @@
       "to": "end",
       "event": "cancel",
       "src": "he_UpdateEvent0a3:8",
-      "doc": "Another part of the game cancels the action (the record owner no longer exists, the building is gone or the player aborted). The handler sees -1 or -2 on its next call."
+      "doc": "Another part of the game cancels the action (the record owner no longer exists, the building is gone or the player aborted). The next call sees -1 or -2."
     }
   ],
   "notes": [

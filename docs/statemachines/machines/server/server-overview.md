@@ -4,7 +4,7 @@ Generated from [`data/server/server-overview.json`](../../data/server/server-ove
 
 [Atlas](../../README.md) / [server](README.md) / [The game server from start to exit](game-server.md)
 
-The game server as it runs in its own thread: the start and stop of the thread, its phases and the state of each client connection.
+The game server in its own thread: the thread's start and stop, its phases and the state of each client connection.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/server-overview)
 
@@ -35,7 +35,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Server thread sleeping |  | initial | The server thread waits for the next pass of its loop. |  |
-| Server connection slot flag word |  | normal | Life of one client connection slot on the server, expressed by the flag dword at the start of the slot. The server thread and the lobby and system message handlers set and clear the bits. Each phase of ServerMainThread waits on one of them. | [Server connection slot flag word](server-connection-slot.md) |
+| Server connection slot flag word |  | normal | Life of one client connection slot on the server, expressed by the flag dword at its start. The server thread and the lobby and system message handlers set and clear the bits. Each phase of ServerMainThread waits on one of them. | [Server connection slot flag word](server-connection-slot.md) |
 | Server thread lifecycle |  | normal | Creation and shutdown of the server thread in server.dll. Init starts ServerMainThread and keeps the handle. Exit raises srv_ShutdownRequested, waits until the thread clears it, then terminates the thread and closes the handle. | [Server thread lifecycle (Init, Exit)](server-thread-lifecycle.md) |
 | ServerMainThread phases |  | normal | The phases of the dedicated server thread: read configuration, open the listen socket, run the lobby, pick the host, receive the host's savegame, relay it to every connected client, the host included, wait for player allocation, then run the game loop. | [ServerMainThread phases](server-main-thread-phases.md) |
 
@@ -69,10 +69,10 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Server connection slot flag word](server-connection-slot.md): Life of one client connection slot on the server, expressed by the flag dword at the start of the slot. The server thread and the lobby and system message handlers set and clear the bits. Each phase of ServerMainThread waits on one of them.
+- [Server connection slot flag word](server-connection-slot.md): Life of one client connection slot on the server, expressed by the flag dword at its start. The server thread and the lobby and system message handlers set and clear the bits. Each phase of ServerMainThread waits on one of them.
 - [Server thread lifecycle (Init, Exit)](server-thread-lifecycle.md): Creation and shutdown of the server thread in server.dll. Init starts ServerMainThread and keeps the handle. Exit raises srv_ShutdownRequested, waits until the thread clears it, then terminates the thread and closes the handle.
 - [ServerMainThread phases](server-main-thread-phases.md): The phases of the dedicated server thread: read configuration, open the listen socket, run the lobby, pick the host, receive the host's savegame, relay it to every connected client, the host included, wait for player allocation, then run the game loop. Each phase is a polling loop that ends when its slot flag condition holds.
 
 ## Notes
 
-- This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time.
+- A map of the parts below, showing what activates each. Parts that run independently of each other can be active at the same time in the game; the map follows one at a time.

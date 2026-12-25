@@ -52,7 +52,7 @@ stateDiagram-v2
 | 3 | Prompt open | accept |  | Prompt open | The player accepts. A message box confirms the hiring and the chosen amount is returned to the roster book. | `ret = amount`<br>`close_requested = 1` | `d2_ShowModalMessageBox` `d2_GetControlValue` | `d2_PromptSoeldnerAmountDialog:31` |
 | 4 | Prompt open | cancel |  | Prompt open | The player presses cancel or Escape. Nothing is spent and 0 is returned. | `ret = 0`<br>`close_requested = 1` |  | `d2_PromptSoeldnerAmountDialog:25` |
 | 5 | Prompt open | right-click |  | Prompt open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_PromptSoeldnerAmountDialog:35` |
-| 6 | Prompt open | automatic | `close_requested` | Returned | The frame loop sees the close request. The dialog is removed from the screen and control returns to the caller. |  | `d2_DestroyForm` | `d2_PromptSoeldnerAmountDialog:38` |
+| 6 | Prompt open | automatic | `close_requested` | Returned | The frame loop sees the close request. The dialog is removed and control returns to the caller. |  | `d2_DestroyForm` | `d2_PromptSoeldnerAmountDialog:38` |
 
 ## Events
 

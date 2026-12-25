@@ -108,5 +108,5 @@ stateDiagram-v2
 - The not-started box uses style 0x30 in ReportFatalError and 0x10030 in the other four functions.
 - LogMessageInternal and LogClientMessage do not test flags == 0 separately and never show a report box.
 - The format string without timestamp starts with a literal 't' ("tModule"), as stored in the binary (LogMessageInternal:15).
-- SERVER builds call ReportFatalError from the allocator and the pool code. The client build compiles those calls out (m_alloc:17, m_alloc:85, m_alloc:185, m_FreeTracked:42 inside the server-only m_FreeTracked body, m_pool_free:9), so no client function in src/Develop calls ReportFatalError.
+- SERVER builds call ReportFatalError from the allocator and the pool code. The client build compiles those calls out (m_alloc:17, m_alloc:82, m_alloc:176, m_FreeTracked:42 inside the server-only m_FreeTracked body, m_pool_free:9), so no client function in src/Develop calls ReportFatalError.
 - Only GOLDTL has rows for ReportError and LogClientMessage; ReportFatalError has rows in GOLDTL and SERVER. GOLD and GOLDDE compile no LogClientMessage.

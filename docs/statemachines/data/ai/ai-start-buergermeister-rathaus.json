@@ -267,7 +267,7 @@
       ],
       "returns": "0",
       "src": "ai_StartBuergermeisterRathaus:28",
-      "doc": "No owned category 15 building (filter kind 2, mask 0x8000) was found in the building records, or its id does not resolve, so the plan is dropped."
+      "doc": "No owned category 15 building (filter kind 2, mask 0x8000) was found, or its id does not resolve, so the plan is dropped."
     },
     {
       "from": "c-target",

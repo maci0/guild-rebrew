@@ -191,7 +191,7 @@
         "d3_ApplySceneLightingPreset",
         "d3_UpdateDaylightPhase"
       ],
-      "doc": "The stored day is applied again: effects, the three sky layers and the lighting of every loaded scene are rebuilt.",
+      "doc": "The stored day is applied again: effects, the three sky layers and every loaded scene's lighting are rebuilt.",
       "src": "gm_UpdateWeatherAndSky:93"
     },
     {

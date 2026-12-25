@@ -119,7 +119,7 @@
         "zustand = -1"
       ],
       "src": "0x00407a17",
-      "doc": "Another clip or morph is still playing, so the run is skipped; the counter goes back to 0 after the queue increments it, and the next run tries again."
+      "doc": "Another clip or morph is still playing, so this run is skipped; the queue increments the counter back to 0 and the next run tries again."
     },
     {
       "from": "new",

@@ -5,7 +5,7 @@
   "parent": "action-record-lifecycle",
   "subsystem": "actions",
   "kind": "fsm",
-  "summary": "Action kind 0x4c. Polls the mission job of the action's house in gm_MissionJobs. When the mission condition holds it marks the job, then asks for system message 8 (the mission result) once no other mission message is active, and follows the command status of that request. Kind 0x4c is HE_MISSION_SUPERVISOR (mission supervisor) in he_ActionNames.",
+  "summary": "Action kind 0x4c, HE_MISSION_SUPERVISOR (mission supervisor) in he_ActionNames. Polls the mission job of the action's house in gm_MissionJobs. When the mission condition holds it marks the job, asks for system message 8 (the mission result) once no other mission message is active, and follows the command status of that request.",
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {

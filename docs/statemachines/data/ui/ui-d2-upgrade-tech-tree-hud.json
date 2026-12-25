@@ -46,7 +46,7 @@
     {
       "id": "idle",
       "label": "Frame loop: waiting for UPGRADE",
-      "doc": "The player is in the room and can click the object named UPGRADE. Each frame compares the name in sv_ClickedObjekt with \"UPGRADE\" using strcmpi; no status text hotspots are registered. Loop flags 0x67fff."
+      "doc": "The player can click the room's object named UPGRADE. Each frame compares the name in sv_ClickedObjekt with \"UPGRADE\" using strcmpi; no status text hotspots are registered. Loop flags 0x67fff."
     },
     {
       "id": "in-upgrade",

@@ -38,7 +38,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The screen is not on display. Nothing runs until the game calls the function. |  |
-| Menu loop |  | normal | The room is on screen. The player can click its objects and contact points, each of which opens its own dialog. Frame mask 0x67fff. A handle is reset to 0 in every frame in which its condition fails. |  |
+| Menu loop |  | normal | The player can click the room's objects and contact points, each of which opens its own dialog. Frame mask 0x67fff. A handle is reset to 0 in every frame in which its condition fails. |  |
 | Closed |  | final | The screen is gone and control returns to the caller. |  |
 
 ## Transitions
@@ -49,7 +49,7 @@ stateDiagram-v2
 | 1 | Menu loop | click-steuern | `tut_1000` | Menu loop | Opens the law book at the tax laws (page id 0x112). | `opened = 0x112` | `d2_RunGesetzbuchDialog` | `d2_RunRathausCouncilMenu:37` |
 | 2 | Menu loop | click-strafrecht | `tut_1000` | Menu loop | Opens the law book at the criminal laws (page id 0x111). | `opened = 0x111` | `d2_RunGesetzbuchDialog` | `d2_RunRathausCouncilMenu:40` |
 | 3 | Menu loop | click-verfassung | `tut_1000` | Menu loop | Opens the law book at the constitution (page id 0x113). | `opened = 0x113` | `d2_RunGesetzbuchDialog` | `d2_RunRathausCouncilMenu:43` |
-| 4 | Menu loop | click-buergerrecht | `slot_flag_4000 && slot_d_is_1 && tut_2000` | Menu loop | Opens the dialog to buy citizenship. It is offered only to a player whose slot has flag 0x4000 and byte +0xd equal to 1. The game meaning of those two fields is not established here. | `opened = 1` | `d2_RunBuergerrechtDialog` | `d2_RunRathausCouncilMenu:46` |
+| 4 | Menu loop | click-buergerrecht | `slot_flag_4000 && slot_d_is_1 && tut_2000` | Menu loop | Opens the dialog to buy citizenship, offered only to a player whose slot has flag 0x4000 and byte +0xd equal to 1. The game meaning of those two fields is not established here. | `opened = 1` | `d2_RunBuergerrechtDialog` | `d2_RunRathausCouncilMenu:46` |
 | 5 | Menu loop | click-bewerben | `tut_8000` | Menu loop | Opens the dialog to apply for a town office. | `opened = 2` | `d2_ShowOfficeApplicationDialog` | `d2_RunRathausCouncilMenu:49` |
 | 6 | Menu loop | loop-end |  | Closed | The player leaves the council room. |  |  | `d2_RunRathausCouncilMenu:52` |
 

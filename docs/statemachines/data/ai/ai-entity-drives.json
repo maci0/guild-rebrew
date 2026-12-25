@@ -153,7 +153,7 @@
     {
       "id": "compare",
       "label": "Does another drive win?",
-      "doc": "The current drive counts with weight 2.0 - focus * 0.002, so a fresh focus is hard to break and an old one is easy to break.",
+      "doc": "The current drive counts with weight 2.0 - focus * 0.002, so a fresh focus is hard to break and an old one easy.",
       "kind": "choice"
     }
   ],

@@ -4,7 +4,7 @@ Generated from [`data/actions/he-run-spionage.json`](../../data/actions/he-run-s
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
 
-Runs action kind 0x18. A hired spy is spawned, walks from building to building in the town and, when the job time is over, walks to the watched house and delivers a report. Every state change is requested with cm_SendSetHE and the handler waits for that command before the next step. Kind 0x18 is HE_SPIONAGE (espionage) in he_ActionNames.
+Runs action kind 0x18, HE_SPIONAGE (espionage) in he_ActionNames. A hired spy is spawned, walks from building to building in the town and, when the job time is over, walks to the watched house and delivers a report. Every state change is requested with cm_SendSetHE and the handler waits for that command before the next step.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/he-run-spionage)
 
@@ -57,26 +57,26 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| 0 Wait for spy spawn | `0` | initial | The spy was ordered and paid for on paper; the game is still creating the spy character. f_d8 holds the id of the spawn command. |  |
+| 0 Wait for spy spawn | `0` | initial | The spy was ordered and paid for on paper; the game is still creating the character. f_d8 holds the spawn command id. |  |
 | 1 Pick next building | `1` | normal | The spy needs a new building to visit. The scan walks the building list with a fixed stride so the spy wanders through town. |  |
 | 2 Walk to building | `2` | normal | The spy is on the way to a building in town. While he walks, each check moves the due time 10 minutes on (5 at the start of the step and 5 more on the retry). |  |
-| 3 Walk to watched house | `3` | normal | The observation time is over and the spy heads for the watched house to finish the job. While he walks, each check moves the due time 10 minutes on. |  |
+| 3 Walk to watched house | `3` | normal | The observation time is over and the spy heads for the watched house. While he walks, each check moves the due time 10 minutes on. |  |
 | 4 Spawn failed | `4` | normal | The spy could not be created; the job only waits for its end. Entered with the due time set to the job end time. |  |
-| -1/-2 Cancel requested | `-1, -2` | normal | A cancel or abort request is stored in action_state and is handled on the next call. If this client owns the spy, its actions are cancelled and it is removed with cm_RequestKillSpieler. Then the record is freed. |  |
+| -1/-2 Cancel requested | `-1, -2` | normal | A cancel or abort request is stored in action_state for the next call. If this client owns the spy, its actions are cancelled and it is removed with cm_RequestKillSpieler. Then the record is freed. |  |
 | Freed |  | final | The action is over: he_FreeAction released the record and its slot can be reused. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | cancel |  | -1/-2 Cancel requested | Someone outside the handler asks the action to stop: the game cancels it (-1) or the entity's actions are cleared (-2). The handler also sends -1 to itself to end the job. |  |  | `he_RunSpionage:10` |
-| 1 | -1/-2 Cancel requested | step | `owns_spy && spy_ok` | Freed | The job ends on the client that created the spy: the spy stops what it is doing and is removed from the game. | `spy_killed = 1` | `cm_SendCancelCharacterActions` `cm_RequestKillSpieler` `he_FreeAction` | `he_RunSpionage:15` |
+| 0 | any state | cancel |  | -1/-2 Cancel requested | Code outside the handler requests a stop: the game cancels it (-1) or the entity's actions are cleared (-2). The handler also sends itself -1 to end the job. |  |  | `he_RunSpionage:10` |
+| 1 | -1/-2 Cancel requested | step | `owns_spy && spy_ok` | Freed | The job ends on the client that created the spy: the spy stops and is removed from the game. | `spy_killed = 1` | `cm_SendCancelCharacterActions` `cm_RequestKillSpieler` `he_FreeAction` | `he_RunSpionage:15` |
 | 2 | -1/-2 Cancel requested | step |  | Freed | The job ends without a spy to remove (other client, or the spy was never spawned). |  | `he_FreeAction` | `he_RunSpionage:18` |
-| 3 | 0 Wait for spy spawn | step | `hold \|\| !cmd_done` | 0 Wait for spy spawn | The record is on hold or the last state change command has not been confirmed yet, so the job does not advance this call. |  |  | `he_RunSpionage:21` |
-| 4 | 1 Pick next building | step | `hold \|\| !cmd_done` | 1 Pick next building | The record is on hold or the last state change command has not been confirmed yet, so the job does not advance this call. |  |  | `he_RunSpionage:21` |
-| 5 | 2 Walk to building | step | `hold \|\| !cmd_done` | 2 Walk to building | The record is on hold or the last state change command has not been confirmed yet, so the job does not advance this call. |  |  | `he_RunSpionage:21` |
-| 6 | 3 Walk to watched house | step | `hold \|\| !cmd_done` | 3 Walk to watched house | The record is on hold or the last state change command has not been confirmed yet, so the job does not advance this call. |  |  | `he_RunSpionage:21` |
-| 7 | 4 Spawn failed | step | `hold \|\| !cmd_done` | 4 Spawn failed | The record is on hold or the last state change command has not been confirmed yet, so the job does not advance this call. |  |  | `he_RunSpionage:21` |
+| 3 | 0 Wait for spy spawn | step | `hold \|\| !cmd_done` | 0 Wait for spy spawn | The record is on hold or the last state change command is not confirmed yet, so the job does not advance. |  |  | `he_RunSpionage:21` |
+| 4 | 1 Pick next building | step | `hold \|\| !cmd_done` | 1 Pick next building | The record is on hold or the last state change command is not confirmed yet, so the job does not advance. |  |  | `he_RunSpionage:21` |
+| 5 | 2 Walk to building | step | `hold \|\| !cmd_done` | 2 Walk to building | The record is on hold or the last state change command is not confirmed yet, so the job does not advance. |  |  | `he_RunSpionage:21` |
+| 6 | 3 Walk to watched house | step | `hold \|\| !cmd_done` | 3 Walk to watched house | The record is on hold or the last state change command is not confirmed yet, so the job does not advance. |  |  | `he_RunSpionage:21` |
+| 7 | 4 Spawn failed | step | `hold \|\| !cmd_done` | 4 Spawn failed | The record is on hold or the last state change command is not confirmed yet, so the job does not advance. |  |  | `he_RunSpionage:21` |
 | 8 | 0 Wait for spy spawn | step | `spawn_ok` | 1 Pick next building | The spy exists, is paid for and starts work for the house. f_d8 becomes the spy's entity id, the fee f_e4 is charged and added to the house statistic at +0x28, and the spy is bound to this record. | `paid = 1` | `cm_GetCommandResult` `gm_GetEntityTableEntry` `cm_RequestTransferCurrencyNoKill` `he_AssignActionSlot` `cm_SendSetHE` | `he_RunSpionage:50` |
 | 9 | 0 Wait for spy spawn | step |  | 4 Spawn failed | No spy could be created, so the job only waits for its end and no fee is charged. f_d8 = -1, due time = job end time. |  | `cm_SendSetHE` | `he_RunSpionage:55` |
 | 10 | 1 Pick next building | step | `!target_found` | -1/-2 Cancel requested | There is no building in town the spy could visit, so the job ends. cm_SendSetHE(-1) one minute ahead. |  | `gm_AddTime` `cm_SendSetHE` | `he_RunSpionage:88` |

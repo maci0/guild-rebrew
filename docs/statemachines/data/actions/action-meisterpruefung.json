@@ -5,7 +5,7 @@
   "parent": "action-record-lifecycle",
   "subsystem": "actions",
   "kind": "fsm",
-  "summary": "The lease of a grave plot is ending and its holder is asked whether to renew it. Action kind 0x92, registered with the Friedhof (graveyard) handlers. The code calls it Meisterpruefung (master craftsman exam), but it has nothing to do with that exam; only the popup Berufe\\Messagebox_Meisterpruefung is shared. The popup shows text 0x411c and waits for a button or for the deadline at +0x52. Button 2 renews the lease through gv_SendExtendProductionTime. Button 1 or the deadline gives the plot back: gv_SendSetGraveOwner with no owner. The round update in graveyard-plot-round-update creates the request.",
+  "summary": "The lease of a grave plot is ending and its holder is asked whether to renew it. Action kind 0x92, registered with the Friedhof (graveyard) handlers. The code calls it Meisterpruefung (master craftsman exam), but it shares only the popup Berufe\\Messagebox_Meisterpruefung with that exam. The popup shows text 0x411c and waits for a button or the deadline at +0x52. Button 2 renews the lease through gv_SendExtendProductionTime. Button 1 or the deadline gives the plot back: gv_SendSetGraveOwner with no owner. The round update in graveyard-plot-round-update creates the request.",
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
@@ -166,7 +166,7 @@
       "to": "s0",
       "event": "tick",
       "guard": "!slot_alive",
-      "doc": "The grave lease popup disappeared without an answer, so the player is asked again. The slot pointer at +0x74 is 0 and the popup is reopened.",
+      "doc": "The grave lease popup disappeared without an answer (slot pointer at +0x74 is 0), so it is reopened and the player is asked again.",
       "src": "he_RunMeisterpruefung:19"
     },
     {
@@ -224,21 +224,21 @@
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
-      "doc": "The grave lease offer was called off, so it disappears from the screen and has no effect. The popup is closed if one exists and the record is freed.",
+      "doc": "The grave lease offer was called off, so it has no effect. The popup is closed if one exists and the record is freed.",
       "src": "he_RunMeisterpruefung:6"
     },
     {
       "from": "s0",
       "to": "cancelled",
       "event": "cancel",
-      "doc": "The grave lease offer is called off before the player sees it. Code outside this function writes -2; the scheduler does so when the acting house is gone.",
+      "doc": "The grave lease offer is called off before the player sees it. Outside code writes -2; the scheduler does so when the acting house is gone.",
       "src": "he_RunMeisterpruefung:6"
     },
     {
       "from": "s1",
       "to": "cancelled",
       "event": "cancel",
-      "doc": "The grave lease offer is called off while the player is still deciding. Code outside this function writes -2; the scheduler does so when the acting house is gone.",
+      "doc": "The grave lease offer is called off while the player is still deciding. Outside code writes -2; the scheduler does so when the acting house is gone.",
       "src": "he_RunMeisterpruefung:6"
     }
   ],

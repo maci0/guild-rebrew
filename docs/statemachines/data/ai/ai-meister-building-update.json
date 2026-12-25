@@ -168,7 +168,7 @@
     {
       "id": "housekeeping",
       "label": "Plan table and routine jobs",
-      "doc": "The goods plan table is rebuilt and the routine jobs are done: workers are hired or dismissed, building slots are upgraded automatically (threshold 0x4b), an extension (Ausbau) is requested (threshold 0x19) and stall goods are bought.",
+      "doc": "The goods plan table is rebuilt and the routine jobs are done: hire or dismiss workers, upgrade building slots automatically (threshold 0x4b), request an extension (Ausbau) (threshold 0x19) and buy stall goods.",
       "kind": "choice",
       "machine": "ai-collect-building-goods-plan"
     },
@@ -188,7 +188,7 @@
     {
       "id": "c-owner",
       "label": "Human owner's wish?",
-      "doc": "When a human player owns the building, the good the player set as preferred product goes first, even if ingredients still have to be bought.",
+      "doc": "When a human player owns the building, his preferred product goes first, even if ingredients still have to be bought.",
       "kind": "choice"
     },
     {

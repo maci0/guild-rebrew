@@ -154,7 +154,7 @@
     "io_PollMouseInput sets the held and released fields before each call and calls this function for wheel and button events and once after the event loop, not for cursor movement events, so a press that moves and is released within one poll still counts as a click.",
     "Middle button differences: fields 12 (released), 13 (held), 14 (drag), timer 0x6b5ca0. Its release field is always cleared by this function (0x411e61), with or without a drag, so the game never sees a middle click edge from here.",
     "While the latch is set and the button stays down the timer restarts on each update without further effect.",
-    "The repository symbol for index 10 is io_MiddleButtonHeld although the field is written from the right button. main_RunFrameLoop tests it to skip hover handling.",
+    "The repository symbol for index 10 is io_MiddleButtonHeld although the right button writes the field. main_RunFrameLoop tests it to skip hover handling.",
     "The press point globals are shared with the left button detector."
   ]
 }

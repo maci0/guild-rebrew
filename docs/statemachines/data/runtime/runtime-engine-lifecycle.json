@@ -5,7 +5,7 @@
   "parent": "runtime-overview",
   "subsystem": "runtime",
   "kind": "lifecycle",
-  "summary": "Order in which the client starts and stops its base services: error handler, tracked allocator, error context stack, virtual file system and the multimedia timer. main_InitRuntime walks the start order in one call, main_ShutdownClientSubsystems walks the stop order in one call.",
+  "summary": "Order in which the client starts and stops its base services: error handler, tracked allocator, error context stack, virtual file system and the multimedia timer. main_InitRuntime walks the start order in one call, main_ShutdownClientSubsystems the stop order.",
   "sources": [
     {
       "function": "main_InitRuntime",

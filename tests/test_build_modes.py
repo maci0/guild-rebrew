@@ -187,9 +187,8 @@ _BUILD_TEXT_SUFFIXES = {
     ".toml",
     ".yaml",
     ".yml",
-    # A new guide or script need not use one of the suffixes above: a
-    # `.json` config, an extensionless hook, or a `.def`/`.rsp` snippet
-    # naming a build escaped an allow-list scan entirely.
+    # No suffix allow-list: a `.json` config, an extensionless hook, or a
+    # `.def`/`.rsp` snippet naming a build would escape the scan.
     ".json",
     ".mk",
     ".csv",
@@ -316,8 +315,8 @@ def test_documented_configures_name_shipped_mode() -> None:
                     offenders.append(f"{rel}: {segment.strip()}")
     assert found > 0, "no cmake configure invocations found to pin"
     assert not offenders, "documented configures without Release:\n" + "\n".join(offenders)
-    # Last assignment wins; `-U` after it unsets; quotes and the
-    # separate-word `-D NAME=VAL` spelling name the same value.
+    # Last assignment wins; a later `-U` unsets it; quotes and a
+    # separate-word `-D NAME=VAL` change nothing.
     assert _names_release_configure("cmake -B b -DCMAKE_BUILD_TYPE=Release")
     assert _names_release_configure("cmake -B b -D CMAKE_BUILD_TYPE=Release")
     assert _names_release_configure('cmake -B b -DCMAKE_BUILD_TYPE="Release"')
@@ -343,8 +342,8 @@ def test_documented_configures_name_shipped_mode() -> None:
 
 
 def test_documented_builds_name_shipped_mode() -> None:
-    # A bare `cmake --build <tree>` takes the generator default. Single-config
-    # trees configured Release honor it; a multi-config or reconfigured tree
+    # A bare `cmake --build <tree>` takes the generator default: a single-config
+    # tree configured Release honors it, but a multi-config or reconfigured tree
     # silently builds Debug unless the command names Release, as gate.sh does.
     offenders: list[str] = []
     found = 0
@@ -360,9 +359,8 @@ def test_documented_builds_name_shipped_mode() -> None:
 
 
 def test_documented_builds_name_parallelism() -> None:
-    # Every documented build fans out (`--parallel "$(nproc)"`); a guide
-    # dropping it serializes thousands of translation units. Pin it the
-    # same way as the shipped-mode pin above.
+    # Every documented build fans out (`--parallel "$(nproc)"`); without it
+    # thousands of translation units build serially.
     offenders: list[str] = []
     found = 0
     for path in _build_text_files():
@@ -374,8 +372,8 @@ def test_documented_builds_name_parallelism() -> None:
                     offenders.append(f"{rel}: {segment.strip()}")
     assert found > 0, "no cmake --build invocations found to pin"
     assert not offenders, "documented builds without --parallel/-j:\n" + "\n".join(offenders)
-    # Detection covers the fan-out spellings, not only `--parallel N`.
-    # Bare `--parallel`/`-j` mean unlimited jobs in CMake and fan out too.
+    # Not only `--parallel N`: bare `--parallel`/`-j` mean unlimited jobs in
+    # CMake and fan out too.
     for par in (
         "cmake --build b --parallel 8",
         "cmake --build b --parallel=8",
@@ -386,8 +384,8 @@ def test_documented_builds_name_parallelism() -> None:
     ):
         assert _names_parallel(par), par
     assert not _names_parallel("cmake --build b --config Release")
-    # Glued `-S.`/`-B<dir>` and `--preset` configures are configures too:
-    # they must be seen (and then demand Release), not slip past as prose.
+    # Glued `-S.`/`-B<dir>` and `--preset` are configures too: they must be
+    # seen (and then demand Release).
     for conf in (
         "cmake -S . -B build",
         "cmake -S. -Bbuild",
@@ -401,9 +399,8 @@ def test_documented_builds_name_parallelism() -> None:
     ):
         segments = _plain_segments(conf, "docs/build.md")
         assert segments and all("-DCMAKE_BUILD_TYPE=Release" not in s for s in segments), conf
-    # `cmake -P <script>` runs a script and takes no build type: not a
-    # configure, so the bare-dir alternative must not read the script
-    # path as a source dir and demand Release for it.
+    # `cmake -P <script>` is not a configure and takes no build type: the
+    # bare-dir alternative must not read the script path as a source dir.
     assert not _plain_segments("cmake -P ../script.cmake", "docs/build.md")
 
 
@@ -420,8 +417,7 @@ def test_untracked_build_surfaces_are_scanned(tmp_path: Path, monkeypatch: Monke
     try:
         rels = {p.relative_to(repo).as_posix() for p in _build_text_files()}
         assert "docs/probe-untracked-build-guide.md" in rels
-        # Ignored files stay out: --exclude-standard is the only thing
-        # keeping gitignored scratch out of the scanned set.
+        # Only --exclude-standard keeps gitignored scratch out of the scan.
         (repo / ".gitignore").write_text("docs/ignored-guide.md\n", encoding="utf-8")
         (repo / "docs" / "ignored-guide.md").write_text("cmake --build build\n", encoding="utf-8")
         _BUILD_TEXT_FILES_CACHE.clear()
@@ -465,9 +461,8 @@ def test_cmake_build_detection_covers_spelling_variants() -> None:
         assert _is_invocation(line, "docs/build.md"), line
         segments = _invocation_segments(line, "docs/build.md")
         assert segments and all(_names_release(s) for s in segments), line
-    # Flags credit only their own segment: a later echo or comment naming
-    # Release/--parallel, or a second released build, must not credit an
-    # earlier bare build on the same line.
+    # Flags credit only their own segment: a later echo, comment or released
+    # build on the same line must not credit an earlier bare build.
     mixed = [
         "cmake --build build; echo use --config Release --parallel 8",
         "cmake --build build # --config Release --parallel 8",
@@ -489,16 +484,14 @@ def test_cmake_build_detection_covers_spelling_variants() -> None:
     assert not _names_release("cmake --build b --config Release --config Debug")
     assert not _is_invocation('echo "a; cmake --build build"', "docs/build.md")
     # An escaped quote keeps the separator quoted (`echo "a\"; ..."` prints
-    # the `;`), so nothing here runs; judged naively it judged the text
-    # after the `;` as a bare build.
+    # the `;`), so nothing here runs; the text after the `;` is not a build.
     assert not _is_invocation('echo "a\\"; cmake --build build"', "docs/build.md")
     assert not _plain_segments('echo "a; cmake -B build"', "docs/build.md")
     assert _plain_segments("echo done; cmake -B build", "docs/build.md")
     assert _plain_segments("echo done && cmake -B build", "docs/build.md")
     assert not _is_invocation('echo "cmake --build build"', "scripts/gate.sh")
-    # Command substitution runs what echo prints: a bare configure inside
-    # `$(...)` is an invocation, and the released spelling passes judged
-    # by its own flags.
+    # Command substitution runs its text: a configure inside `$(...)` is an
+    # invocation judged by its own flags.
     bare_conf = _plain_segments('echo "$(cmake -B build)"', "docs/build.md")
     assert bare_conf and not _names_release_configure(bare_conf[0])
     released_conf = _plain_segments(
@@ -567,9 +560,9 @@ def test_on_request_custom_targets_stay_off_default_build() -> None:
 
 def test_debug_mode_refused_in_every_generator_shape() -> None:
     text = (ROOT / "CMakeLists.txt").read_text(encoding="utf-8")
-    # Single-config: any CMAKE_BUILD_TYPE other than Release is refused
-    # (Debug /Od, RelWithDebInfo /Zi+/debug, MinSizeRel /O1 all change the
-    # shipped bytes). The check must not special-case Debug alone.
+    # Single-config: every CMAKE_BUILD_TYPE other than Release is refused, not
+    # only Debug (Debug /Od, RelWithDebInfo /Zi+/debug, MinSizeRel /O1 all
+    # change the shipped bytes).
     assert 'NOT CMAKE_BUILD_TYPE STREQUAL "Release"' in text
     # Multi-config generators leave CMAKE_BUILD_TYPE empty; check CMAKE_CONFIGURATION_TYPES.
     assert "CMAKE_CONFIGURATION_TYPES" in text
@@ -599,9 +592,8 @@ def test_every_declared_test_is_collected() -> None:
         # Class-qualified ids (Class::test_x) collect the same test_x method.
         collected.add((file_part.strip(), node.strip().split("::")[-1].split("[", 1)[0]))
     declared: list[tuple[str, str]] = []
-    # pytest collects recursively under testpaths (`tests`) and both file
-    # spellings (`test_*.py`, `*_test.py`); a non-recursive `test_*.py`
-    # glob missed a nested or suffixed file whose tests ran nowhere.
+    # Like pytest, collect recursively under testpaths (`tests`) and in both file
+    # spellings (`test_*.py`, `*_test.py`), or nested and suffixed files are missed.
     test_files = sorted(
         set((ROOT / "tests").rglob("test_*.py")) | set((ROOT / "tests").rglob("*_test.py")),
         key=str,
@@ -634,19 +626,17 @@ def test_make_lint_propagates_cmake_lint_failure(tmp_path: Path) -> None:
     fake = tmp_path / "pre-commit"
     fake.write_text("#!/bin/sh\nexit 7\n", encoding="utf-8")
     fake.chmod(0o755)
-    # `make lint` now fails closed when shellcheck is absent; fake it so the
-    # cmake-lint dispatch (not the shellcheck guard) is what fails here.
+    # `make lint` fails closed without shellcheck; fake it so the cmake-lint
+    # dispatch is what fails here.
     fake_sc = tmp_path / "shellcheck"
     fake_sc.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
     fake_sc.chmod(0o755)
     # Fake `uv` too: a real ruff/black/ty/c89 failure in an earlier `make lint`
-    # stage also exits nonzero and stops the recipe before the cmake-lint line,
-    # so the old real-uv run failed on any unrelated lint drift while proving
-    # nothing about the dispatch. A passing fake uv means the only failure
-    # left is the pre-commit exit 7, surfacing as `Error 7` at the lint target.
-    # The fake must fail loudly on any unexpected argv: test_gate's fake uv
-    # exits 99 on unknown shapes, and silently exit 0 would let a new recipe
-    # stage pass this test without ever running.
+    # stage stops the recipe before the cmake-lint line and proves nothing about
+    # the dispatch. With a passing fake uv the only failure left is the
+    # pre-commit exit 7, surfacing as `Error 7` at the lint target.
+    # Like test_gate's fake uv, it exits 99 on unexpected argv, so a new recipe
+    # stage cannot pass this test without running.
     fake_uv = tmp_path / "uv"
     fake_uv.write_text(
         "#!/bin/sh\n"
@@ -672,17 +662,14 @@ def test_make_lint_propagates_cmake_lint_failure(tmp_path: Path) -> None:
 
 def test_every_uv_run_in_gate_scripts_is_frozen_and_nosync() -> None:
     # `uv run` without --no-sync may silently resync .venv to a drifted
-    # manifest. Gate scripts and the pre-push hook run unattended against
-    # the pinned tree, so every `uv run` there needs BOTH flags; the
-    # Makefile `setup` target is the one deliberate exception (it syncs).
+    # manifest, so every `uv run` in the gate scripts and the pre-push hook
+    # needs BOTH flags; only the Makefile `setup` target syncs.
     offenders: list[str] = []
     seen_uv_runs = 0
     for path in (ROOT / "scripts/gate.sh", ROOT / ".githooks/pre-push"):
         # Join backslash continuations first: flags on the following line
-        # belong to the same invocation. A per-line scan flags a wrapped
-        # call whose flags wrapped (false failure) and, worse, passes a
-        # wrapped call whose first line carries both flags only by luck of
-        # another token while the continuation drops --no-sync.
+        # belong to the same invocation, and a per-line scan gives false
+        # failures and false passes on wrapped calls.
         lines = path.read_text(encoding="utf-8").splitlines()
         logical: list[tuple[int, str]] = []
         buf, start = "", 1
@@ -704,10 +691,8 @@ def test_every_uv_run_in_gate_scripts_is_frozen_and_nosync() -> None:
             seen_uv_runs += 1
             if "--frozen" not in stripped or "--no-sync" not in stripped:
                 offenders.append(f"{path.name}:{line_number}: {stripped}")
-    # seen counters: a returncode-style `assert not offenders` passed
-    # vacuously if the scan matched nothing (comment prefix or a
-    # reformatted invocation). Bug let through: `uv run rebrew` without
-    # --no-sync in gate.sh silently resyncs .venv to a drifted manifest.
+    # Count matches: `assert not offenders` passes vacuously if the scan
+    # matches nothing (comment prefix or a reformatted invocation).
     assert seen_uv_runs >= 6, seen_uv_runs
     assert not offenders, offenders
 
@@ -722,8 +707,8 @@ def test_hermetic_env_is_pinned_in_entry_points() -> None:
     assert "unexport SOURCE_DATE_EPOCH" in makefile
     assert "export SOURCE_DATE_EPOCH ?=" not in makefile
     # Hard pin, not ?= : an inherited wine/host runner stamps objects from
-    # the caller's clock, so `make`-driven compiles must ignore it like
-    # the CMake compiler launcher does (gate.sh honours an explicit opt-in).
+    # the caller's clock, so `make` ignores it like the CMake compiler
+    # launcher does (gate.sh honours an explicit opt-in).
     assert "export REBREW_RUNNER ?= wibo" in makefile
     for path in ("scripts/gate.sh", ".githooks/pre-push"):
         text = (ROOT / path).read_text(encoding="utf-8")
@@ -737,11 +722,10 @@ def test_hermetic_env_is_pinned_in_entry_points() -> None:
 
 
 def test_make_invocations_are_pinned_or_setup_only() -> None:
-    # Every Makefile `run` invocation must name both flags or be the setup
-    # line: the sync target's --frozen-only `rebrew --version` probe after
-    # an explicit `uv sync --frozen` is the deliberate exception, and no
-    # other recipe line may drift unfrozen or syncing (`$(UV) run` has no
-    # `uv run` substring, so a substring check never saw these lines).
+    # Every Makefile `run` invocation must name both flags, except the setup
+    # target's --frozen-only `rebrew --version` probe after an explicit
+    # `uv sync --frozen`. `$(UV) run` has no `uv run` substring, so a
+    # substring check misses these lines.
     offenders: list[str] = []
     seen_runs = 0
     for line_number, line in enumerate(
@@ -763,24 +747,23 @@ def test_make_invocations_are_pinned_or_setup_only() -> None:
             both = "--frozen" in stripped and "--no-sync" in stripped
         if not both:
             offenders.append(f"Makefile:{line_number}: {stripped}")
-    # seen_runs: without it a reformatted `$(UV) run` line (e.g. tabs
-    # changed so " run " no longer matches) silently exits the scan and
-    # `assert not offenders` passes on an empty sample.
+    # seen_runs: without it a reformatted `$(UV) run` line (e.g. changed tabs,
+    # so " run " no longer matches) passes on an empty sample.
     assert seen_runs >= 10, seen_runs
     assert not offenders, offenders
 
 
 def test_dev_extras_are_exactly_pinned() -> None:
-    # Floating `>=` in pyproject silently permits `uv lock` to drift the
-    # dev toolchain; the lockfile must be reproducible from the manifest.
+    # Floating `>=` in pyproject lets `uv lock` silently drift the dev
+    # toolchain; the lockfile must be reproducible from the manifest.
     import tomllib
 
     pyproject = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     dev = pyproject["project"]["optional-dependencies"]["dev"]
     assert dev
     assert all("==" in req for req in dev), dev
-    # binsync extra floated on `rebrew[binsync]`; the version must be pinned
-    # like every other extra so a lock refresh cannot drift it silently.
+    # Pin the binsync extra's version like every other extra, so a lock
+    # refresh cannot drift it silently.
     binsync = pyproject["project"]["optional-dependencies"]["binsync"]
     assert binsync and all("==" in req for req in binsync), binsync
     dashboard = pyproject["project"]["optional-dependencies"]["dashboard"]
@@ -793,9 +776,9 @@ def test_pytest_keeps_every_duration() -> None:
 
 
 def test_setup_warms_cmake_lint_cache_before_offline_use() -> None:
-    # The cmake-lint hook runs `uvx --offline`; on a cold cache it fails with
-    # "cmakelang was not found in the cache". `make setup` must warm the cache
-    # online once, and fail fast (not after syncing) if uv/pre-commit missing.
+    # The cmake-lint hook's `uvx --offline` fails on a cold cache ("cmakelang was
+    # not found in the cache"). `make setup` must warm the cache online once, and
+    # fail before syncing if uv/pre-commit is missing.
     makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
     assert "cmakelang==0.6.13 cmake-lint --version" in makefile
     assert makefile.index("command -v $(UV)") < makefile.index("sync --frozen --extra dev")
@@ -811,10 +794,9 @@ def test_setup_warms_cmake_lint_cache_before_offline_use() -> None:
 
 
 def test_test_and_lint_name_setup_when_dev_env_missing() -> None:
-    # `--no-sync` runs against a possibly unsynced .venv; without a preflight
-    # the failure is uv's cryptic `Failed to spawn: pytest`, not the remedy.
-    # The remedy is the lighter Python-only target: crane/unshare probes
-    # only block `make test`/`make lint` when the hint sends the reader there.
+    # With an unsynced .venv, `--no-sync` fails with uv's cryptic
+    # `Failed to spawn: pytest`; a preflight must name the remedy instead: the
+    # Python-only target, which has no crane/unshare probes.
     makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
     assert "run 'make setup-python' first" in makefile
     # bash -n takes one file (gate.sh loops); lint must loop too, not pass both.
@@ -822,9 +804,9 @@ def test_test_and_lint_name_setup_when_dev_env_missing() -> None:
 
 
 def test_single_test_file_runs_serially() -> None:
-    # A narrowed FILE= must not pay xdist worker startup: `make test`
-    # serialises (-n 0) whenever FILE is not the whole `tests` path,
-    # while the whole suite keeps the pyproject -n auto parallel run.
+    # A narrowed FILE= must not pay xdist worker startup: `make test` runs
+    # serially (-n 0) unless FILE is the whole `tests` path, which keeps the
+    # pyproject -n auto.
     makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
     assert '[ "$(FILE)" = "tests" ]' in makefile
     assert "-n 0 $(FILE)" in makefile
@@ -835,11 +817,10 @@ def test_single_test_file_runs_serially() -> None:
 
 
 def test_gate_recovery_hint_works_on_cmake_319() -> None:
-    # docs/build.md and CMakeLists.txt require CMake 3.21+ (the version
-    # --toolchain first shipped in). The gate's restore hint must use
-    # -DCMAKE_TOOLCHAIN_FILE (the documented equivalent) and name the
-    # server flags, or a contributor copying defaults rebuilds the
-    # wrong tree from the hint.
+    # docs/build.md and CMakeLists.txt require CMake 3.21+ (the first with
+    # --toolchain). The gate's restore hint must use -DCMAKE_TOOLCHAIN_FILE
+    # (the documented equivalent) and name the server flags, or copying it
+    # rebuilds the wrong tree.
     gate = (ROOT / "scripts/gate.sh").read_text(encoding="utf-8")
     assert "--toolchain cmake/" not in gate
     assert "-DCMAKE_TOOLCHAIN_FILE=" in gate
@@ -861,9 +842,8 @@ def test_configure_names_missing_reference_binary() -> None:
 
 def test_make_lint_runs_gate_configs_parse() -> None:
     # The gate-configs hook validates .clang-format/.clang-tidy/pyproject/
-    # Makefile/TOML stores on commit; make lint is the documented
-    # whole-tree check, so it must run the same parse instead of letting
-    # a broken config pass locally and fail only at commit time.
+    # Makefile/TOML stores on commit; make lint, the documented whole-tree
+    # check, must run the same parse so a broken config fails before commit.
     makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
     assert "scripts/check_gate_configs.py" in makefile
 
@@ -878,10 +858,10 @@ def test_make_check_stops_on_lint_failure() -> None:
 
 
 def test_setup_python_skips_native_probes() -> None:
-    # Python-only loops must not fail on missing crane/unshare: setup-python
-    # syncs+installs hooks like setup, setup keeps the native probes before
-    # the sync, and both docs name the Python-only path. make check must not
-    # claim the staged-only hooks it never runs.
+    # Python-only work must not need crane/unshare: setup-python syncs and
+    # installs hooks like setup, setup keeps the native probes before the sync,
+    # and both docs name the Python-only path. make check must not claim the
+    # staged-only hooks it never runs.
     makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
     python_target = makefile.split("setup-python:")[1].split("\n\n")[0]
     assert "sync --frozen --extra dev" in python_target
@@ -891,9 +871,8 @@ def test_setup_python_skips_native_probes() -> None:
     assert "unshare --user" not in recipe
     assert "command -v cmake" not in recipe
     assert "REBREW_TOOLCHAINS_DIR" not in recipe
-    # clang-format/clang-tidy serve only the staged C hooks; make test/lint
-    # never invoke them, so setup-python must not probe them either (the
-    # commit hook names them when a C file is staged).
+    # Only the staged C hooks use clang-format/clang-tidy, and they name them
+    # when a C file is staged, so setup-python must not probe them.
     assert "clang-format" not in recipe
     assert "clang-tidy" not in recipe
     assert makefile.index("command -v crane") < makefile.index("sync --frozen --extra dev")
@@ -914,25 +893,20 @@ def test_documented_setup_is_single_dev_sync() -> None:
 
 
 def test_fmt_c_check_tolerates_spaces_renames_and_deletions(tmp_path: Path) -> None:
-    # Porcelain `cut -c4-` fed clang-format `old -> new` for renames, a
-    # deleted path, and split tokens for names with spaces (`xargs:
-    # unmatched double quote`); `-z` + `--diff-filter=d` keeps real
-    # paths only. Pin the shape, then run it on a spaced file.
-    # Run in an isolated repo: the real tree's `git diff HEAD` sweeps in
-    # unrelated uncommitted C edits (and concurrent runs collide on one
-    # shared probe path), so a pass/fail here proved nothing about this
-    # recipe alone.
+    # Porcelain `cut -c4-` feeds clang-format `old -> new` for renames,
+    # deleted paths, and split names with spaces (`xargs: unmatched double
+    # quote`); `-z` + `--diff-filter=d` keeps real paths only. Pin the shape,
+    # then run it on a spaced file in an isolated repo: the real tree's
+    # `git diff HEAD` includes unrelated uncommitted C edits, and concurrent
+    # runs collide on one shared probe path.
     import shutil as _shutil
 
-    # Text pins first: they need no clang-format and must run on every
-    # host. Skipping above them made a clang-format-less CI leg report
-    # this test skipped while the recipe shape went completely
-    # unproven -- dropping --diff-filter=d or re-adding cut -c4- passed.
+    # Text pins first: they need no clang-format, so hosts without it still
+    # prove the recipe shape before the skip below.
     makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
     assert "--diff-filter=d" in makefile
-    # --no-renames: rename detection collapses a rename to the new path
-    # only (old path vanishes silently); without it a renamed-in file
-    # whose old path a check still reads is missed by the name list.
+    # --no-renames: rename detection lists only the new path, so the name
+    # list misses an old path that a check still reads.
     assert "git diff --no-renames HEAD --name-only" in makefile
     assert "git ls-files --others --exclude-standard -z" in makefile
     assert "xargs -0 -r clang-format" in makefile
@@ -958,10 +932,9 @@ def test_fmt_c_check_tolerates_spaces_renames_and_deletions(tmp_path: Path) -> N
     )
     assert result.returncode == 0, result.stdout + result.stderr
     assert "fmt probe.c" in result.stdout
-    # A misformatted file must fail, not silently pass: `int  x;` is a
-    # clang-format violation under this style, so --dry-run --Werror
-    # exits nonzero. A recipe that dropped --Werror (or fed clang-format
-    # no files) would pass here while checking nothing.
+    # `int  x;` violates this clang-format style, so --dry-run --Werror exits
+    # nonzero. A recipe without --Werror, or that feeds clang-format no files,
+    # would check nothing.
     probe.write_text("int  x;\n", encoding="utf-8")
     bad = subprocess.run(
         ["make", "fmt-c-check"], cwd=tmp_path, capture_output=True, text=True, check=False
@@ -983,9 +956,9 @@ def test_gate_uses_pinned_python3() -> None:
 
 
 def test_gate_refuses_unpinned_path_rebrew() -> None:
-    # With no REBREW_BIN/uv/.venv, gate.sh formerly fell through to whatever
-    # `rebrew` was on PATH (unpinned) or exported it as REBREW_EXECUTABLE
-    # for CMake. Like CMake, it must fail closed naming the setup remedy.
+    # With no REBREW_BIN/uv/.venv, gate.sh must fail closed like CMake, naming
+    # the setup remedy: never use an unpinned `rebrew` from PATH or export it
+    # as REBREW_EXECUTABLE.
     gate = (ROOT / "scripts/gate.sh").read_text(encoding="utf-8")
     assert "command -v rebrew" not in gate
     assert "pinned rebrew not found" in gate
@@ -1008,9 +981,8 @@ def test_source_date_epoch_default_pinned() -> None:
     compiler_probe = cmake.index("project(rebrew C)")
     assert cmake.index("unset(ENV{SOURCE_DATE_EPOCH})") < compiler_probe
     assert compiler_probe < cmake.index('set(ENV{SOURCE_DATE_EPOCH} "${_rebrew_configure_epoch}")')
-    # The compile launcher must unset SOURCE_DATE_EPOCH itself: pinned
-    # rebrew rejects it with the wibo runner, so an inherited host/outer
-    # value would fail every compile instead of stamping objects.
+    # The compile launcher must unset SOURCE_DATE_EPOCH itself: pinned rebrew
+    # rejects it with the wibo runner, so an inherited value fails every compile.
     assert '"${CMAKE_COMMAND};-E;env;${REBREW_CMAKE_UNTIMED_ENV}"' in cmake
     assert "SOURCE_DATE_EPOCH=0;REBREW_RUNNER=wibo" not in cmake
 
@@ -1018,7 +990,7 @@ def test_source_date_epoch_default_pinned() -> None:
 def test_cmake_refuses_unpinned_host_rebrew() -> None:
     # A bare host `rebrew` on PATH is unpinned (uv.lock pins the version);
     # CMakeLists must refuse it like the toolchain file does, naming the
-    # setup remedy instead of silently building with a foreign tool.
+    # setup remedy.
     cmake = (ROOT / "CMakeLists.txt").read_text(encoding="utf-8")
     assert "find_program(REBREW_BIN rebrew" not in cmake
     assert ".venv/bin/rebrew" in cmake
@@ -1027,14 +999,14 @@ def test_cmake_refuses_unpinned_host_rebrew() -> None:
 
 def test_toolchain_prefers_checkout_venv_rebrew() -> None:
     # A bare `cmake` configure (no `uv run`, so no .venv on PATH) must still
-    # resolve the frozen-venv rebrew; any host rebrew on PATH may be a
-    # different version whose schema/images differ from uv.lock.
+    # resolve the frozen-venv rebrew; schema/images of a host rebrew on PATH
+    # may differ from uv.lock.
     text = (ROOT / "cmake/toolchain-rebrew-msvc.cmake").read_text(encoding="utf-8")
     assert "${CMAKE_CURRENT_LIST_DIR}/../.venv/bin/rebrew" in text
     # REBREW_EXECUTABLE explicit override stays first.
     assert text.index("REBREW_EXECUTABLE") < text.index(".venv/bin/rebrew")
-    # No PATH fallback: a bare host rebrew is unpinned and refuses with the
-    # setup remedy, like CMakeLists.txt's REBREW_BIN resolution.
+    # No PATH fallback: refuse a bare host rebrew with the setup remedy, like
+    # CMakeLists.txt's REBREW_BIN resolution.
     assert "find_program(_REBREW_EXECUTABLE" not in text
     assert "run 'make setup'" in text
 
@@ -1082,25 +1054,24 @@ def test_custom_commands_depend_on_their_tools() -> None:
 
 
 def test_build_records_buildinfo_manifest() -> None:
-    # Configure must record the toolchain versions and pinned-input hashes
-    # so a rebuild can be attempted faithfully; no recorded environment
-    # would leave reproducibility untestable.
+    # Configure must record toolchain versions and pinned-input hashes, or
+    # reproducibility cannot be tested.
     cmake = (ROOT / "CMakeLists.txt").read_text(encoding="utf-8")
     assert "rebrew-buildinfo.txt" in cmake
     assert "CMAKE_C_COMPILER_VERSION" in cmake
     assert "uv.lock" in cmake and "rebrew-project.toml" in cmake
-    # Image ID, not only the recipe tag: a rebuilt image under the same
-    # tag otherwise left no trace, so no rebuild could be attempted
-    # faithfully. Absence records empty (never fatal at configure).
+    # Image ID, not only the recipe tag: an image rebuilt under the same tag
+    # otherwise leaves no trace. A missing image records empty (never fatal at
+    # configure).
     assert "toolchain_image_id=" in cmake
     assert "--unshare --json" in cmake
     assert "_rebrew_cmake_profile" in cmake
 
 
 def test_server_export_stamp_and_final_target_pin_hermetic_env() -> None:
-    # Server export stamp named only runner/epoch, so the build shell's
-    # locale/hash seed reached the LIB driver; the `final` verify target
-    # recompiles bare and inherited the caller's runner/clock wholesale.
+    # The server export stamp must pin locale/hash seed too, not only
+    # runner/epoch; the `final` verify target recompiles bare and would inherit
+    # the caller's runner/clock.
     server = (ROOT / "cmake/server.cmake").read_text(encoding="utf-8")
     assert 'rebrew_clock_arg(wine "${export_epoch}" export_clock)' in server
     assert '-E env "${export_clock}" ${REBREW_CMAKE_ENV} REBREW_RUNNER=wine' in server
@@ -1110,9 +1081,8 @@ def test_server_export_stamp_and_final_target_pin_hermetic_env() -> None:
     # the uv.lock hash that implies it.
     assert '"${_rebrew_venv_bin}" --version' in cmake
     assert "rebrew=${_rebrew_tool_version}" in cmake
-    # Buildinfo always carries the rebrew= line (empty on probe failure):
-    # a conditional append makes a failed probe indistinguishable from a
-    # tree that never configured, when diffing buildinfos across hosts.
+    # Buildinfo always carries the rebrew= line (empty on probe failure), so
+    # diffs across hosts tell a failed probe from a tree that never configured.
     needle = r'file(APPEND "${CMAKE_BINARY_DIR}/rebrew-buildinfo.txt" '
     needle += r'"rebrew=${_rebrew_tool_version}\n")'
     assert needle in cmake
@@ -1123,9 +1093,9 @@ def test_server_export_stamp_and_final_target_pin_hermetic_env() -> None:
 
 
 def test_gate_pins_runner_clock() -> None:
-    # Gate `rebrew verify` recompiles functions; unset REBREW_RUNNER left
-    # the driver on the host backend/clock, so gate verdicts depended on
-    # the caller's environment instead of the tree.
+    # Gate `rebrew verify` recompiles functions; with REBREW_RUNNER unset the
+    # driver uses the host backend/clock, so verdicts depend on the caller's
+    # environment.
     gate = (ROOT / "scripts/gate.sh").read_text(encoding="utf-8")
     assert 'export REBREW_RUNNER="${build_runner:-${REBREW_RUNNER:-wibo}}"' in gate
     # Pinned rebrew rejects SOURCE_DATE_EPOCH with wibo; the gate lane must
@@ -1135,18 +1105,17 @@ def test_gate_pins_runner_clock() -> None:
 
 
 def test_gate_wine_prefix_is_tree_local() -> None:
-    # Default prefix was $HOME/.wine-rebrew: developer-local state the
-    # wine-load verdict reads, so a fresh clone/CI runner without that
-    # prefix measures differently. Tree-local .scratch is ignored state.
+    # The wine-load verdict reads the prefix, so a developer-local default
+    # ($HOME/.wine-rebrew) measures differently on a fresh clone/CI runner.
+    # Tree-local .scratch is ignored state.
     gate = (ROOT / "scripts/gate.sh").read_text(encoding="utf-8")
     assert ".scratch/wine-rebrew" in gate
     assert "$HOME/.wine-rebrew" not in gate
 
 
 def test_cmakelang_python_is_patch_pinned() -> None:
-    # `--python 3.14` floats to the newest 3.14.x uv resolves that day;
-    # cmakelang output need not survive a patch bump unchanged. Every
-    # entry point must name the same patch version, no bare 3.14 remains.
+    # `--python 3.14` floats to the newest 3.14.x, and a patch bump may change
+    # cmakelang output. Every entry point must name the same patch version.
     for rel in ("Makefile", ".pre-commit-config.yaml", "scripts/gate.sh", "docs/build.md"):
         text = (ROOT / rel).read_text(encoding="utf-8")
         assert "--python 3.14.10" in text, rel
@@ -1201,20 +1170,18 @@ def test_custom_commands_use_explicit_only_deps() -> None:
 
 
 def test_gate_uses_pipefail_without_aborting_on_first_error() -> None:
-    # gate.sh deliberately runs without -e: every lane latches rc=1 and
-    # the gate prints GATE: FAIL at the end (test_gate_entry_point_*).
-    # Adding -e aborts on the first unguarded failure (e.g. `find cmake`
-    # in a fake tree) and loses that verdict line. pipefail stays so a
-    # piped failure is not masked.
+    # gate.sh deliberately runs without -e: every lane latches rc=1 and the
+    # gate prints GATE: FAIL at the end (test_gate_entry_point_*). -e would
+    # lose that line by aborting on the first unguarded failure (e.g.
+    # `find cmake` in a fake tree). pipefail stays so pipes mask no failure.
     gate = (ROOT / "scripts/gate.sh").read_text(encoding="utf-8")
     assert "set -uo pipefail" in gate
     assert "set -euo pipefail" not in gate
 
 
 def test_buildinfo_records_clang_format_version() -> None:
-    # Buildinfo named cmake/compiler/rebrew but not the host formatter
-    # whose version gates the clang-format target (<18 reformats
-    # differently); a rebuild elsewhere could not see why output differed.
+    # Buildinfo must also name the host formatter: its version gates the
+    # clang-format target (<18 reformats differently).
     cmake = (ROOT / "CMakeLists.txt").read_text(encoding="utf-8")
     assert "clang_format=${_rebrew_clang_format_version}" in cmake
     assert '"${_rebrew_clang_format}" --version' in cmake
@@ -1253,7 +1220,7 @@ def test_gate_timings_name_build_mode_on_every_line() -> None:
 
 
 def test_readme_refresh_pins_hermetic_env() -> None:
-    # Direct run inherited ambient LC_ALL/TZ/hash seed; SVGs could differ.
+    # Ambient LC_ALL/TZ/hash seed in a direct run could change the SVGs.
     text = (ROOT / "scripts/refresh_readme_status.py").read_text(encoding="utf-8")
     assert '"LC_ALL": "C"' in text
     assert '"PYTHONHASHSEED": "0"' in text
@@ -1262,14 +1229,12 @@ def test_readme_refresh_pins_hermetic_env() -> None:
 
 
 def test_pre_push_diff_is_rename_blind_and_covers_stats_inputs() -> None:
-    # Pre-push refuses on uncommitted reconstruction inputs, then
-    # regenerates stats. With rename detection, a rename can read clean
-    # against a pathspec naming one side; --no-renames keeps the
-    # deletion visible. Paths it must cover: every input the refresh
-    # script reads beyond src/db/layout/rebrew stores -- scripts/
-    # already covers scripts/records.toml and the refresh script
-    # itself, so only docs/de maps (de_bind_twins inputs the stats
-    # date/log paths name) were missing.
+    # Pre-push refuses on uncommitted reconstruction inputs, then regenerates
+    # stats. With rename detection a rename can read clean against a pathspec
+    # naming one side; --no-renames keeps the deletion visible. It must cover
+    # every input the refresh script reads beyond src/db/layout/rebrew stores:
+    # scripts/ (scripts/records.toml and the refresh script itself) and the
+    # docs/de maps (de_bind_twins inputs the stats date/log paths name).
     hook = (ROOT / ".githooks/pre-push").read_text(encoding="utf-8")
     assert hook.count("git diff --no-renames --quiet") == 2, hook
     assert " docs/de " in hook
@@ -1281,11 +1246,10 @@ def test_pre_push_diff_is_rename_blind_and_covers_stats_inputs() -> None:
 
 
 def test_setup_rejects_cmake_below_3_21_before_sync(tmp_path: Path) -> None:
-    # `make setup` claimed CMake 3.21+ but only probed existence: a 3.19
-    # install passed setup, then CMakeLists.txt's cmake_minimum_required
-    # failed at configure time. Run the recipe with a fake old cmake first
-    # on PATH; every earlier probe faked to pass, so the version line is
-    # the only failure left, and it must fire before any `uv sync`.
+    # `make setup` must check for CMake 3.21+, not only that cmake exists, or a
+    # 3.19 install fails later on CMakeLists.txt's cmake_minimum_required. Run
+    # the recipe with a fake old cmake first on PATH and every earlier probe
+    # faked to pass: only the version line can fail, before any `uv sync`.
     for name in ("clang-format", "clang-tidy", "shellcheck", "crane", "unshare"):
         fake = tmp_path / name
         fake.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
@@ -1314,9 +1278,9 @@ def test_setup_rejects_cmake_below_3_21_before_sync(tmp_path: Path) -> None:
 
 
 def test_setup_names_native_tools_when_absent() -> None:
-    # The client links need llvm-mc and gate.sh needs wine+mingw; setup
-    # previously never probed them, so a Python-only-complete setup still
-    # failed first at configure/gate time naming neither remedy here.
+    # The client links need llvm-mc and gate.sh needs wine+mingw; setup must
+    # probe them, or the first failure comes at configure/gate time without
+    # naming a remedy.
     makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
     assert "for tool in llvm-mc 7z cabextract" in makefile
     assert "sudo apt-get install llvm p7zip-full cabextract" in makefile

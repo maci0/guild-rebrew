@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1287 972" width="1287" height="972" role="img" aria-labelledby="t d" data-machine="amt-office-slot-status" data-key="e006c5054d2b" data-body="0 74 1287 898">
-<title id="t">Office slot status</title><desc id="d">Status byte of one office slot (Amt). It tells whether the office is held, under a dismissal motion, vacant and open for applications, or vacant and closed. It changes when an office command is executed, when a character loses all offices, and in the daily synchronisation after the council session.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1287 972" width="1287" height="972" role="img" aria-labelledby="t d" data-machine="amt-office-slot-status" data-key="c6dd2cc96fad" data-body="0 74 1287 898">
+<title id="t">Office slot status</title><desc id="d">Status byte of one office slot (Amt): held, under a dismissal motion, vacant and open for applications, or vacant and closed. It changes when an office command is executed, when a character loses all offices, and in the daily synchronisation after the council session.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

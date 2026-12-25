@@ -5,7 +5,7 @@
   "parent": "ui-dialog-loop",
   "subsystem": "ui",
   "kind": "sequence",
-  "summary": "The player sends a man from the robber camp to demand Schutzgeld (protection money) from a building. Modal confirm dialog (form LOCATIONS\\RAEUBERLAGER\\STANDARD) that starts action 0x62, HE_SCHUTZGELD. Four prechecks can end it early, three of them with a message box. In the loop the first list item sends the action packet and closes, the second item or a right click closes without sending.",
+  "summary": "The player sends a man from the robber camp to demand Schutzgeld (protection money) from a building. Modal confirm dialog (form LOCATIONS\\RAEUBERLAGER\\STANDARD) that starts action 0x62, HE_SCHUTZGELD. Four prechecks can end it early, three with a message box. The first list item sends the action packet and closes; the second or a right click closes without sending.",
   "sources": [
     {
       "function": "d2_RunRaeuberlagerTargetDialog",
@@ -35,7 +35,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "At least one of the 0x300 entity records has a nonzero byte at unk_17c[12], which is entity byte +0x188, the selection mark the building dialogs set on picked workers."
+      "doc": "At least one of the 0x300 entity records has a nonzero byte at unk_17c[12], entity byte +0x188, the selection mark the building dialogs set on picked workers."
     },
     {
       "name": "action_free",
@@ -115,7 +115,7 @@
     {
       "id": "open",
       "label": "Dialog loop",
-      "doc": "The dialog is on screen and waits for the player's choice. Frame mask 0x677c7. Text 0x1a8b fills the list, d2_DialogButtonAction starts at -1."
+      "doc": "The dialog waits for the player's choice. Frame mask 0x677c7. Text 0x1a8b fills the list, d2_DialogButtonAction starts at -1."
     },
     {
       "id": "closed",
@@ -141,7 +141,7 @@
         "close_requested = 0"
       ],
       "src": "d2_RunRaeuberlagerTargetDialog:13",
-      "doc": "The player picked a building to demand Schutzgeld (protection money) from, action 0x62. The source comment calls it the Jahrmarkt (fair) dialog, which does not fit."
+      "doc": "The player picked a building to demand Schutzgeld (protection money) from, action 0x62. The source comment's name, Jahrmarkt (fair) dialog, does not fit."
     },
     {
       "from": "precheck",
@@ -177,7 +177,7 @@
       "calls": [
         "d2_ShowModalMessageBox"
       ],
-      "doc": "No entity record carries the selection byte +0x188, so no man of the camp is picked to carry out the order. A fixed message (txt_TextEntries[0x1a79]) is shown."
+      "doc": "No entity record carries the selection byte +0x188, so no man of the camp is picked for the order. A fixed message (txt_TextEntries[0x1a79]) is shown."
     },
     {
       "from": "precheck",

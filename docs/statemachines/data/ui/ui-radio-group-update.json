@@ -121,7 +121,7 @@
       "role": "input",
       "type": "int",
       "init": 2,
-      "doc": "Field +0x08 of the selected control. Used as the dialog action for controls that are not text buttons."
+      "doc": "Field +0x08 of the selected control: the dialog action for controls that are not text buttons."
     },
     {
       "name": "mouseFlag",
@@ -165,7 +165,7 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "io_LeftButtonPressed (0x14ce8d8) set to 1 by Enter, so the frame loop treats Enter as a click on the selected control."
+      "doc": "io_LeftButtonPressed (0x14ce8d8) set to 1 by Enter, so the frame loop sees a click on the selected control."
     }
   ],
   "events": [

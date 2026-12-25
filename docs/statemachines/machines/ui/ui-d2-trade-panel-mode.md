@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-trade-panel-mode.json`](../../data/ui/ui-d2-trade
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md) / [Handel/Transport panel (carts, storage and trade)](ui-d2-trade-inventory-panel.md)
 
-Decides at panel start, and again every frame, what kind of counterpart the storage side is: the own business, a foreign building, the market, or the import and export counters. The result is three permission flags that the transfer code tests.
+Decides at panel start, and again every frame, what the storage side is: the own business, a foreign building, the market, or the import and export counters. The result is three permission flags for the transfer code.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-trade-panel-mode)
 
@@ -56,13 +56,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not yet classified | setup | `mode == 2` | Import counter | Opened at the import counter: everything taken is bought. The level bonus of the player is fetched for the lucky sale rule. | `priced = 1` | `gm_CalcLevelProductionBonus` | `0x005bada3` |
+| 0 | Not yet classified | setup | `mode == 2` | Import counter | Opened at the import counter: everything taken is bought. The player's level bonus is fetched for the lucky sale rule. | `priced = 1` | `gm_CalcLevelProductionBonus` | `0x005bada3` |
 | 1 | Not yet classified | setup | `mode == 4` | Export counter | Opened at the export counter: the player may deliver. | `deliver = 1` | `gm_CalcLevelProductionBonus` | `0x005bada3` |
 | 2 | Not yet classified | setup | `own` | Own building | The building is the player's own. | `free = 1` |  | `0x005bada3` |
 | 3 | Not yet classified | setup | `market` | Market | A foreign building of the market kind: priced trade in both directions. | `priced = 1`<br>`deliver = 1` | `gm_StartFilteredEntitySearch` `gm_CalcLevelProductionBonus` `d2_SetSlotVisibility` | `0x005bae4e` |
 | 4 | Not yet classified | setup |  | Foreign building | Any other foreign building accepts deliveries only. | `deliver = 1` | `d2_SetSlotVisibility` | `0x005bae4e` |
 | 5 | any state | frame | `own` | Own building | The own building is always usable, open or not. The test for special object 0x299 runs after the owner test in every case (0x005bb21d), so its holder also gets the delivery right here. | `free = 1`<br>`deliver = permit ? 1 : deliver` | `gm_IsGebaeudeOpen` `gm_HasActiveSpecialObject` | `0x005bb193` |
-| 6 | any state | frame | `!open` | Foreign building, closed | A foreign building that closed for the night stops all trade while the panel is still up. Only the holder of special object 0x299 keeps the right to deliver. | `priced = 0`<br>`deliver = permit`<br>`free = 0` | `gm_IsGebaeudeOpen` `gm_HasActiveSpecialObject` | `0x005bb193` |
+| 6 | any state | frame | `!open` | Foreign building, closed | A foreign building that closed for the night stops all trade while the panel is up. Only the holder of special object 0x299 may still deliver. | `priced = 0`<br>`deliver = permit`<br>`free = 0` | `gm_IsGebaeudeOpen` `gm_HasActiveSpecialObject` | `0x005bb193` |
 | 7 | any state | frame | `market` | Market | The open market keeps priced trade in both directions. | `priced = 1`<br>`deliver = 1` | `gm_IsGebaeudeOpen` `gm_HasActiveSpecialObject` | `0x005bb193` |
 | 8 | Import counter | frame |  | Import counter | The open counter is a foreign building, so the per frame test adds the delivery right to the import setup. | `deliver = 1` | `gm_IsGebaeudeOpen` | `0x005bb193` |
 | 9 | any state | frame |  | Foreign building | An open foreign building accepts deliveries. | `deliver = 1` | `gm_IsGebaeudeOpen` | `0x005bb193` |

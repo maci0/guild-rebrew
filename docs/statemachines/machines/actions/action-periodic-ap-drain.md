@@ -41,7 +41,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Repeating | tick | `repeats_left == 1` | Freed | The character suffers the last of the daily losses and the sentence ends. One more loss of f_ac action points is booked and the counter f_b0 is used up. | `repeats_left--`<br>`losses++` | `he_RegisterApEvent` `he_FreeAction` | `he_RunPeriodicApDrain:6` |
+| 0 | 0 Repeating | tick | `repeats_left == 1` | Freed | The character suffers the last daily loss and the sentence ends. One more loss of f_ac action points is booked and the counter f_b0 is used up. | `repeats_left--`<br>`losses++` | `he_RegisterApEvent` `he_FreeAction` | `he_RunPeriodicApDrain:6` |
 | 1 | 0 Repeating | tick | `repeats_left != 1` | 0 Repeating | The character loses f_ac action points and the next day follows: due time = now + 24 hours. | `repeats_left--`<br>`losses++` | `he_RegisterApEvent` `gm_AddTime` | `he_RunPeriodicApDrain:20` |
 | 2 | -1 / -2 Cancelled | tick |  | Freed | The ended action is cleaned up and its record is released. |  | `he_FreeAction` | `he_RunPeriodicApDrain:6` |
 | 3 | 0 Repeating | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunPeriodicApDrain:4` |
@@ -72,4 +72,4 @@ stateDiagram-v2
 - The loop ends when the decremented counter equals 0, so a start value of 0 or less never ends by itself.
 - Nothing in this function writes -1 or -2; the cancel event stands for an outside writer.
 - GOLD 0x005492d0 and GOLDDETL 0x005376e0 have the same size (137 bytes).
-- The third argument of he_RegisterApEvent is the change of action points, the fourth the money. This handler passes (-f_ac, 0), so the pillory costs no money. The sum is applied at the start of the round (main_RundenBeginn:119).
+- The third argument of he_RegisterApEvent is the change of action points, the fourth the money. This handler passes (-f_ac, 0), so the pillory costs no money. The sum is applied at round start (main_RundenBeginn:119).

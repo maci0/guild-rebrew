@@ -144,9 +144,9 @@ def test_marker_matrix_selects_one_artifact() -> None:
 
 def test_markers_do_not_claim_musl_or_free_threading() -> None:
     # PEP 508 cannot express libc/GIL, so the linux/x86_64 wheel marker matches
-    # musl and free-threaded interpreters too. That is the documented hole the
-    # SOABI hash test (test_flirt_native) covers; pin that it stays a hole of
-    # exactly this shape -- no marker may pretend to exclude either variant.
+    # musl and free-threaded interpreters too. The SOABI hash test
+    # (test_flirt_native) covers that documented hole; pin that no marker
+    # pretends to exclude either variant.
     linux = {
         "implementation_name": "cpython",
         "python_version": "3.15",

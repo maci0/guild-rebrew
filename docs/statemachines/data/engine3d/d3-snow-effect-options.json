@@ -35,7 +35,7 @@
         "3": "raise limit",
         "4": "other (ignored)"
       },
-      "doc": "Option code read from the argument list. It says which property of the weather effect the caller wants to change."
+      "doc": "Option code from the argument list: which property of the weather effect the caller wants to change."
     },
     {
       "name": "value",

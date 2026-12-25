@@ -72,6 +72,6 @@ stateDiagram-v2
 
 ## Notes
 
-- The three checks are separate if statements, so more than one can run in the same call; the simulator takes the first.
+- The three checks are separate if statements, so one call can run more than one; the simulator takes the first.
 - d2_OpenContactEinkaufPanel runs for building types 0x1e, 0x1f, 0x20 and categories 0x1d and 0x1f (d3_UpdateBuildingInteriorState:40).
 - GOLD 0x005913a0 and GOLDDETL 0x0057f400 are RELOC twins.

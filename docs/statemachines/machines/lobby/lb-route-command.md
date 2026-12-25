@@ -4,7 +4,7 @@ Generated from [`data/lobby/lb-route-command.json`](../../data/lobby/lb-route-co
 
 [Atlas](../../README.md) / [lobby](README.md) / [All systems of the game](../app/game-systems.md) / [Multiplayer lobby overview](lobby-overview.md) / [Server lobby request dispatch (command 0x5f)](lb-server-lobby-command-dispatch.md)
 
-Server handler of lobby request 6 (cm_RouteCommand). A message with a target id is delivered to that player and echoed to the sender. A message without target goes to every lobby member. Clients append it to the chat log.
+Server handler of lobby request 6 (cm_RouteCommand). A message with a target id goes to that player and back to the sender, one without target to every lobby member. Clients append it to the chat log.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/lb-route-command)
 
@@ -49,7 +49,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Idle | request |  | Choose recipients | A player has written a chat line. |  |  | `cm_RouteCommand:6` |
-| 1 | Choose recipients | automatic | `in_game_or_leaving` | Refused | The sender is in no state to make lobby requests: it has not joined yet or the game already runs. The server logs 'invalid client state' and answers with a refusal (packet type 2). | `reply = 2`<br>`recipients = 0` |  | `cm_RouteCommand:8` |
+| 1 | Choose recipients | automatic | `in_game_or_leaving` | Refused | The sender may not make lobby requests: it has not joined yet or the game already runs. The server logs 'invalid client state' and answers with a refusal (packet type 2). | `reply = 2`<br>`recipients = 0` |  | `cm_RouteCommand:8` |
 | 2 | Choose recipients | automatic | `target != 0 && target_found` | Delivered to one player | The message names a player id that a connection slot holds. It goes to that slot, and a copy returns to the sender so the sender sees its own line, unless the sender named itself (cm_RouteCommand:13-28). The slot's state flags are not checked. | `recipients = 1`<br>`reply = 1` | `srv_PutConnSCommand` | `cm_RouteCommand:18` |
 | 3 | Choose recipients | automatic | `target != 0` | Refused | No connection slot holds the named id. | `reply = 2`<br>`recipients = 0` |  | `cm_RouteCommand:29` |
 | 4 | Choose recipients | automatic |  | Delivered to the lobby | No target: the line is sent to everybody in the lobby. | `recipients = 2`<br>`reply = 1` | `srv_PutConnSCommand` | `cm_RouteCommand:32` |

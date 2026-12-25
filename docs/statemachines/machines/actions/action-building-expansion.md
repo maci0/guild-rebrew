@@ -4,7 +4,7 @@ Generated from [`data/actions/action-building-expansion.json`](../../data/action
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
 
-Runs action kind 0x12, which grows an object of a building (id at +0xac) step by step. Two hours after the start it adds one unit to the first size byte (+0x1c) per step while the counter at +0xb0 lasts, then to the second (+0x1d) while +0xb4 lasts, one step every 15 minutes, then reports to the owner and frees the record. Kind 0x12 is HE_LAGERSLOTS_BAUEN (build storage slots) in he_ActionNames.
+Runs action kind 0x12, HE_LAGERSLOTS_BAUEN (build storage slots) in he_ActionNames, which grows an object of a building (id at +0xac) step by step. From two hours after the start it adds one unit every 15 minutes, to the first size byte (+0x1c) while the counter at +0xb0 lasts, then to the second (+0x1d) while +0xb4 lasts, then reports to the owner and frees the record.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/action-building-expansion)
 

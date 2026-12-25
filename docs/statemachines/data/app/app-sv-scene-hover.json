@@ -151,7 +151,7 @@
       "calls": [
         "gm_GetEntityUiFlags"
       ],
-      "doc": "The item can be entered or used by the player. The tooltip adds the hint text txt_TextEntries[0x83] and the cursor changes to the use shape.",
+      "doc": "The player can enter or use the item. The tooltip adds the hint text txt_TextEntries[0x83] and the cursor changes to the use shape.",
       "src": "0x00530193"
     },
     {

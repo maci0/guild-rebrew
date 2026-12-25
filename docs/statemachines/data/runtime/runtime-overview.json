@@ -197,7 +197,7 @@
     {
       "id": "runtime-engine-lifecycle",
       "label": "Engine runtime bring-up and teardown",
-      "doc": "Order in which the client starts and stops its base services: error handler, tracked allocator, error context stack, virtual file system and the multimedia timer. main_InitRuntime walks the start order in one call, main_ShutdownClientSubsystems walks the stop order in one call.",
+      "doc": "Order in which the client starts and stops its base services: error handler, tracked allocator, error context stack, virtual file system and the multimedia timer. main_InitRuntime walks the start order in one call, main_ShutdownClientSubsystems the stop order.",
       "machine": "runtime-engine-lifecycle"
     },
     {
@@ -233,7 +233,7 @@
     {
       "id": "runtime-ls-net-save-load",
       "label": "Network save game load",
-      "doc": "ls_WaitAndLoadNetSave is the client side of joining a multiplayer game. It waits until the save game sent by the host has arrived completely in cm_LoadBuf, opens that buffer as a memory stream and reads the game state block by block in a fixed order.",
+      "doc": "ls_WaitAndLoadNetSave is the client side of joining a multiplayer game. It waits until the host's save game has arrived completely in cm_LoadBuf, opens that buffer as a memory stream and reads the game state block by block in a fixed order.",
       "machine": "runtime-ls-net-save-load"
     },
     {
@@ -257,13 +257,13 @@
     {
       "id": "runtime-d3sndw-tables",
       "label": "Water sound slot tables",
-      "doc": "d3sndw_Init allocates three tables with one entry per sound slot: a sine table over one full turn (d3snd_ProbeSinTable), a table of water ids (d3sndw_SlotWaterIds) and a table of slot states (d3sndw_SlotStates). d3sndw_Shutdown frees them. d3snd_UpdateAmbientSources uses them to look for water in a circle around the camera and play its ambient sound.",
+      "doc": "d3sndw_Init allocates three tables with one entry per sound slot: a sine table over one full turn (d3snd_ProbeSinTable), water ids (d3sndw_SlotWaterIds) and slot states (d3sndw_SlotStates). d3sndw_Shutdown frees them. d3snd_UpdateAmbientSources uses them to look for water in a circle around the camera and play its ambient sound.",
       "machine": "runtime-d3sndw-tables"
     },
     {
       "id": "runtime-hp-prod-share-normalize",
       "label": "Workshop production share update",
-      "doc": "hp_UpdateProdSetting keeps the production plan of a building valid. A plan holds up to seven goods, each with a share in percent.",
+      "doc": "hp_UpdateProdSetting keeps a building's production plan valid. A plan holds up to seven goods, each with a share in percent.",
       "machine": "runtime-hp-prod-share-normalize"
     }
   ],
@@ -438,6 +438,6 @@
     }
   ],
   "notes": [
-    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+    "A map of the parts below, showing what activates each. Parts that run independently of each other can be active at the same time in the game; the map follows one at a time."
   ]
 }

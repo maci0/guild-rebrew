@@ -226,7 +226,7 @@
         "price = role_third + (gauge == 0 ? 5 : (gauge == 1 ? 7 : 10))"
       ],
       "src": "0x0058a4b2",
-      "doc": "The player cannot pay or the check he_HasNoActiveAssassinAction fails for this building; the order is refused without a message from this function. A failed check leaves the dialog open."
+      "doc": "The player cannot pay or the check he_HasNoActiveAssassinAction fails for this building; this function refuses the order without a message and the dialog stays open."
     },
     {
       "from": "open",
@@ -262,9 +262,9 @@
     }
   ],
   "notes": [
-    "GOLDTL 0x0058a250. The GOLDTL listing was read in full and agrees with the C body: the C prices n + 3, n + 5, n + 8 with n = level / 3 + 2 equal the native level / 3 + 5, + 7, + 10.",
+    "The whole GOLDTL listing of 0x0058a250 agrees with the C body: the C prices n + 3, n + 5, n + 8 with n = level / 3 + 2 equal the native level / 3 + 5, + 7, + 10.",
     "A right click in the same frame wins over the buttons: the button tests are skipped (jne at 0x0058a469).",
     "The value passed to gm_ModifyHealth is a price in action points: the command lowers field +0x194.",
-    "The GOLD body at 0x00581c10 has 1117 bytes and ends with the tail jump at 0x00582068. Its listing has the same calls, compares, pushed constants and branches in the same order as GOLDTL; only helper names and absolute addresses differ."
+    "The GOLD body at 0x00581c10 has 1117 bytes and ends with the tail jump at 0x00582068. It has the calls, compares, pushed constants and branches of GOLDTL in the same order; only helper names and absolute addresses differ."
   ]
 }

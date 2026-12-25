@@ -124,7 +124,7 @@
     {
       "id": "open",
       "label": "Dialog loop",
-      "doc": "The debug window is on screen with its seven buttons and a small map picture of the current scene. Frame mask is the saved main_LoopFlags. Cell types 0, 10 and 13 are drawn red (13 with blue 0xff), 12 green, 11 green with red 0x60, others grey from the per cell data byte (its meaning is not named here)."
+      "doc": "The debug window shows its seven buttons and a small map picture of the current scene. Frame mask is the saved main_LoopFlags. Cell types 0, 10 and 13 are drawn red (13 with blue 0xff), 12 green, 11 green with red 0x60, others grey from the per cell data byte (its meaning is not named here)."
     },
     {
       "id": "closed",
@@ -218,7 +218,7 @@
         "d2_SetFormVisibility",
         "d2_RunTheatreCutscenePicker"
       ],
-      "doc": "Lets the developer pick and play a cutscene. The form is hidden while the sub view runs. The same holds for the potions and player buttons."
+      "doc": "Lets the developer pick and play a cutscene. The form is hidden while the sub view runs, as for the potions and player buttons."
     },
     {
       "from": "open",

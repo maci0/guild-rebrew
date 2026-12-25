@@ -52,7 +52,7 @@ stateDiagram-v2
 | Rejected (returns 0) |  | normal | The method is not a candidate this turn. |  |
 | busy == 0? |  | choice | Entry test: the method only starts from the right caller. A request code or parent method id that this callback does not serve is refused. |  |
 | Flag 0x100 roll passed? |  | choice | Flag 0x100 at +0x1e8 (meaning not established) makes the actor hold back three times out of four. |  |
-| Residence and object 0x15? |  | choice | Pamphlets are made at the residence with object 0x15. Actors without a residence get one first; entity kind 3 (the meaning of kind 3 is not established; such entities have no residence and use flag bits at +0x1e8 instead) needs mask 4 at +0x1e8 instead. |  |
+| Residence and object 0x15? |  | choice | Pamphlets are made at the residence with object 0x15. Actors without a residence get one first; entity kind 3 (meaning not established; such entities have no residence and use flag bits at +0x1e8 instead) needs mask 4 at +0x1e8. |  |
 | Delegate to sub-method |  | choice | The actor lacks a prerequisite, so the callback asks the method table for another method that provides it. |  |
 | Target chosen? |  | choice | The victim of the pamphlets is chosen. |  |
 | Selected (returns 0x29 or sub-method id) |  | normal | The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback. |  |

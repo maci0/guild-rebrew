@@ -43,7 +43,7 @@ function prune(dir: string, keep: Set<string>, ext: string): void {
   }
 }
 
-/** Drawing of a machine. A committed one is used again while the machine looks the same: laying out takes most of the build. */
+/** Drawing of a machine. Layout takes most of the build, so a committed one is reused while the machine looks the same. */
 async function drawing(m: Machine): Promise<string> {
   const path = join(ATLAS, "svg", m.subsystem, `${m.id}.svg`);
   const key = drawingKey(m);

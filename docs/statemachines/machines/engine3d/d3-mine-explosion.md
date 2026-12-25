@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3-mine-explosion.json`](../../data/engine3d/d3-m
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Effects and battle objects](map-engine3d-effects.md)
 
-d3_UpdateMineExplosions watches the pot grenades (item 0x176, Topfgranate in A_Obj.dat) placed in a battle; the function name says mine, but the weapon it looks up is the pot grenade. Each slot holds a grenade object whose fuse is an object animation. When the animation reports finished, the grenade goes off: smoke, earth debris and an explosion effect appear, the floor cell is cleared and rebuilt, the sound Explosion_s plays, fighters within 100 units are hurt and the grenade object is destroyed. The timed bomb (item 0x174) is handled separately by cut_UpdateActiveBombs (cut-active-bombs).
+d3_UpdateMineExplosions watches the pot grenades (item 0x176, Topfgranate in A_Obj.dat) placed in a battle; the function name says mine, but it looks up the pot grenade. Each slot holds a grenade object whose fuse is an object animation. When that finishes, the grenade goes off: smoke, earth debris and an explosion effect appear, the floor cell is cleared and rebuilt, the sound Explosion_s plays, fighters within 100 units are hurt and the grenade object is destroyed. cut_UpdateActiveBombs handles the timed bomb (item 0x174) separately (cut-active-bombs).
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-mine-explosion)
 
@@ -32,7 +32,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Empty slot | `o = 0` | initial | No pot grenade in this slot. |  |
-| Fuse burning | `o != 0` | normal | The pot grenade lies on the map and its fuse animation is playing. It is counted in the return value. |  |
+| Fuse burning | `o != 0` | normal | The pot grenade lies on the map with its fuse animation playing. It counts in the return value. |  |
 
 ## Transitions
 

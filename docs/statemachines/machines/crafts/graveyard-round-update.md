@@ -93,7 +93,7 @@ stateDiagram-v2
 ## Sub-machines
 
 - [Grave plot tenancy and condition](graveyard-plot-lifecycle.md): A grave plot entry of a graveyard (Friedhof, building category 0x1d) has a holder id (+4, -1 for none), a paid-until time (+0xa) and a condition byte (+0xc, 0 to 255). The three slot command handlers in friedhof_logic.c change them: set holder, extend time and update condition.
-- [Grave plot upkeep decision](graveyard-plot-round-update.md): The per plot part of gv_UpdateGraveyardPlots. A plot without a living holder is released unless bodies lie in it. A held plot decays, may cost the graveyard owner standing when it is in poor condition, and when its rent runs out today the holder renews it, is asked to renew it, or loses it.
+- [Grave plot upkeep decision](graveyard-plot-round-update.md): The per plot part of gv_UpdateGraveyardPlots. A plot without a living holder is released unless bodies lie in it. A held plot decays, may cost the graveyard owner standing when in poor condition, and when its rent runs out today the holder renews it, is asked to, or loses it.
 - [Graveyard upkeep command throttle](graveyard-command-batch.md): The upkeep pass counts the commands it sends. Before handling a plot with 0x40 or more commands outstanding it waits until the last sent command has been executed, pumping the command queue itself, and then starts counting again.
 
 ## Notes

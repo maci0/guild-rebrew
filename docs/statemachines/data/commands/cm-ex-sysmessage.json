@@ -88,7 +88,7 @@
       "id": "t0",
       "label": "0 weather day and RNG seed",
       "value": "0",
-      "doc": "At the start of a round every client gets the same weather and the same random numbers. Calls srv_SeedRandom with +0x15 and gm_UpdateWeatherAndSky with day +0x11."
+      "doc": "At the start of a round every client gets the same weather and random numbers. Calls srv_SeedRandom with +0x15 and gm_UpdateWeatherAndSky with day +0x11."
     },
     {
       "id": "t1",
@@ -554,7 +554,7 @@
         "status = 1"
       ],
       "src": "0x004c9830",
-      "doc": "A player's save header report (entity id and checksum) goes into the first free entry of the eight entry table that ls_SaveNetworkGame waits on. When all eight entries are used, nothing is stored."
+      "doc": "A player's save header report (entity id and checksum) goes into the first free entry of the eight entry table that ls_SaveNetworkGame waits on. When all are used, nothing is stored."
     },
     {
       "from": "t16",

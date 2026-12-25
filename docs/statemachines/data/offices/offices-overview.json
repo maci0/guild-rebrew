@@ -217,7 +217,7 @@
     {
       "id": "amt-historical-ruler-lifecycle",
       "label": "Historical rulers of slots 0x26 and 0x27",
-      "doc": "The two ruler slots (roles 0x26 and 0x27) are filled from a list of historical persons. When a slot is empty and the start year of the next entry is reached a ruler character is created.",
+      "doc": "The two ruler slots (roles 0x26 and 0x27) are filled from a list of historical persons. When a slot is empty and the next entry's start year is reached a ruler character is created.",
       "machine": "amt-historical-ruler-lifecycle"
     },
     {
@@ -241,25 +241,25 @@
     {
       "id": "amt-office-slot-status",
       "label": "Office slot status",
-      "doc": "Status byte of one office slot (Amt). It tells whether the office is held, under a dismissal motion, vacant and open for applications, or vacant and closed.",
+      "doc": "Status byte of one office slot (Amt): held, under a dismissal motion, vacant and open for applications, or vacant and closed.",
       "machine": "amt-office-slot-status"
     },
     {
       "id": "amt-office-support-privilege",
       "label": "Office support privilege",
-      "doc": "A privilege used once per character: the actor publicly backs one office holder. The relation between the actor and that holder rises by 100 and the relation with every other holder of the same office group drops by 20.",
+      "doc": "A privilege used once per character: the actor publicly backs one office holder. His relation with that holder rises by 100 and with every other holder of the same office group drops by 20.",
       "machine": "amt-office-support-privilege"
     },
     {
       "id": "amt-office-swap",
       "label": "Office swap between two holders",
-      "doc": "A third character makes two office holders of the same group and level exchange their seats. The request costs the initiator 6 of his action points. For the local player the caller waits for the command result.",
+      "doc": "A third character makes two office holders of the same group and level exchange seats, at a cost of 6 of his action points. For the local player the caller waits for the command result.",
       "machine": "amt-office-swap"
     },
     {
       "id": "amt-office-table-lifecycle",
       "label": "Office table lifecycle",
-      "doc": "Lifecycle of the 42 entry office table (Aemter). It is reset to empty slots, filled once at game start or from a savegame, and written back on save. Each slot is 0x18 bytes: id, holder id, office role, applicant count, status, setter id.",
+      "doc": "The 42 entry office table (Aemter) is reset to empty slots, filled once at game start or from a savegame, and written back on save. Each slot is 0x18 bytes: id, holder id, office role, applicant count, status, setter id.",
       "machine": "amt-office-table-lifecycle"
     },
     {
@@ -271,7 +271,7 @@
     {
       "id": "amt-council-office-reconcile",
       "label": "Round update of the council offices",
-      "doc": "Runs once per round from gm_RunRoundUpdate. It checks the seven council offices (roles 0x1c to 0x22): a holder who died, no longer carries the office or changed to a profession outside the range of the office is removed.",
+      "doc": "Runs once per round from gm_RunRoundUpdate. It checks the seven council offices (roles 0x1c to 0x22) and removes a holder who died, no longer carries the office or changed to a profession outside its range.",
       "machine": "amt-council-office-reconcile"
     },
     {
@@ -283,7 +283,7 @@
     {
       "id": "amt-title-office-cycle",
       "label": "Title offices 0x23 to 0x25: nominate,",
-      "doc": "Cycle that awards one of the three title offices per year. In years not divisible by 4 one title is selected by year modulo 4.",
+      "doc": "Awards one of the three title offices per year. In years not divisible by 4 one title is selected by year modulo 4.",
       "machine": "amt-title-office-cycle"
     }
   ],
@@ -470,6 +470,6 @@
     }
   ],
   "notes": [
-    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+    "A map of the parts below, showing what activates each. Parts that run independently of each other can be active at the same time in the game; the map follows one at a time."
   ]
 }

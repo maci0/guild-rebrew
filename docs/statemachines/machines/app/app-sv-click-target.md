@@ -77,7 +77,7 @@ stateDiagram-v2
 | 11 | Character clicked, not selected | done |  | No click this frame | The click is handled and nobody is selected any more. |  |  | `0x00530960` |
 | 12 | Gebaeude focused | done |  | No click this frame | The focus stays on the building. |  |  | `0x005309a1` |
 | 13 | Objekt focused | done |  | No click this frame | The focus stays on the item. |  |  | `0x005309b7` |
-| 14 | Door or gate clicked | done |  | No click this frame | The click on the door is stored for the next step: sv_UpdateObjectSelection acts on it later in the same frame. |  |  | `0x0053082b` |
+| 14 | Door or gate clicked | done |  | No click this frame | The door click is stored; sv_UpdateObjectSelection acts on it later in the same frame. |  |  | `0x0053082b` |
 | 15 | Selection reset | done |  | No click this frame | The selection is dropped and nothing is selected. |  |  | `0x005309ed` |
 
 ## Events
@@ -111,6 +111,6 @@ stateDiagram-v2
 - One click can combine several reactions in the code (for example camera flight plus building focus); the dispatcher shows the main one per target.
 - sv_ClearObjectSelection clears d2_SelectedPerson, the selected flag of all 0x300 entity slots and sv_SelectedPersonCount.
 - The purpose of sv_SelectionGuardFlag is not visible in this function.
-- Every handled click on a scene object stores the hovered Gebaeude and the hovered Objekt (either may be null) into the two selection globals at 0x7e2aa0 and 0x7e2a9c, so clicking something else drops the previous building or item selection.
+- Every handled click on a scene object stores the hovered Gebaeude and Objekt (either may be null) into the two selection globals at 0x7e2aa0 and 0x7e2a9c, so clicking something else drops the previous building or item selection.
 - With addresses masked, GoldDETL 0x518f50 is instruction for instruction equal to GoldTL. Gold 0x52aea0 is equal except for the flag test of the camera flight: Gold tests bit 1 of +0x211 (0x0052b0fb) where GoldTL tests bit 0x40 of +0x214 (0x0053082b).
 - The building-entry path (d2_InsideBuildingActive with d2_EnteredBuilding.entity, d2_EnteredBuilding.objekt and its name) looks up the entrance object by name with d3_FindSceneObject(0, 0x60, 0, name) and clears the flag.

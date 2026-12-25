@@ -5,7 +5,7 @@
   "parent": "cut-combat-tactical-loop",
   "subsystem": "cutscenes",
   "kind": "sequence",
-  "summary": "Hands out battle tasks to the men of a computer-led party. It draws as many tasks as there are men, using the weights of the party, and gives each task to the man who suits it best. Afterwards every man gets the matching order.",
+  "summary": "Hands out battle tasks to the men of a computer-led party. It draws one task per man using the party's weights and gives each task to the man who suits it best. Then every man gets the matching order.",
   "sources": [
     {
       "function": "cut_AssignCombatTeamOrders",

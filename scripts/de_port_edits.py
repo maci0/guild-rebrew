@@ -2,13 +2,12 @@
 
 usage: uv run --frozen python scripts/de_port_edits.py <base-ref> <edited-ref> <files.txt> [--names names.json] [--apply]
 
-For every file listed (paths as of <base-ref>), the functions whose text differs between
-<base-ref> and <edited-ref> (ADDRESS anchor lines ignored) are located in the current tree by
-their definition name. If the current definition still equals the <base-ref> one (whitespace and
-anchors ignored), it is replaced by the <edited-ref> definition; otherwise it is reported for a
-manual merge. Lines added outside function bodies (declarations, includes, macros) are inserted at
-the top of the current file unless already present. Prints a report; nothing is written without
---apply.
+For every listed file (paths as of <base-ref>), functions whose text differs between <base-ref>
+and <edited-ref> (ADDRESS anchor lines ignored) are found in the current tree by definition name.
+A current definition that still equals the <base-ref> one (whitespace and anchors ignored) is
+replaced by the <edited-ref> one; any other is reported for a manual merge. Lines added outside
+function bodies (declarations, includes, macros) go to the top of the current file unless already
+present. Prints a report; writes nothing without --apply.
 """
 
 import json

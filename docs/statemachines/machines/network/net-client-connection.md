@@ -90,7 +90,7 @@ stateDiagram-v2
 ## Sub-machines
 
 - [Client command receive (nt_Recv)](net-client-recv.md): Reads one command from the server into the buffer the command layer provides. The first 3 bytes give type and total length, then the rest is read. A complete command is checked against the expected sequence number, counted in the statistics and handed over by clearing nt_RecvBuffer.
-- [Client command send (nt_FlushSend)](net-client-send.md): Sends the command that nt_SendBuffer points to. A partial send keeps the buffer and the offset, a complete send counts the command and clears nt_SendBuffer so that the command layer can hand over the next one.
+- [Client command send (nt_FlushSend)](net-client-send.md): Sends the command nt_SendBuffer points to. A partial send keeps the buffer and the offset, a complete send counts the command and clears nt_SendBuffer so that the command layer can hand over the next.
 - [Client packet statistics counters](net-packet-stats.md): Per command type counters of received and sent packets and bytes. They are cleared when a connection attempt starts and again at every round start, and updated for each complete command. main_RundenBeginn formats them with nt_FormatPacketStats just before clearing them, so each set covers one round.
 - [nt_ConnectTcp connect sequence](net-connect-tcp.md): Opens the non blocking TCP socket to the server: reset state, start winsock, create the socket, set five options, resolve the host, start the connect and wait for it with up to 16 select calls of 500 ms.
 
@@ -99,4 +99,4 @@ stateDiagram-v2
 - nt_ConnectTcp overwrites nt_ClientSocket with -1 at its start without closing an open socket (nt_ConnectTcp:18).
 - Readers of nt_ConnectionClosed outside this unit: cm_ExecCommand:17, cm_EnqueueClientPacket:9, cm_FlushPendingDataPackets:15, hst_ShowDueHistoryScroll:9.
 - nt_ConnectTcp: GOLD 0x00424990, GOLDDE 0x00424990, GOLDTL 0x00420db0 and GOLDDETL 0x0041dc80. nt_Recv: GOLD 0x00424c80, GOLDDE 0x00424c80, GOLDTL 0x004210a0 and GOLDDETL 0x0041df70. The GOLD and GOLDDETL copies of nt_ConnectTcp are instruction for instruction equal to the GOLDTL one once addresses are masked.
-- net.c holds the server build's copies (nt_Connect, nt_Disconnect, nt_Recv, nt_Send). The linker discards them from server.dll because nothing calls them, as the head comment of net.c says.
+- net.c holds the server build's copies (nt_Connect, nt_Disconnect, nt_Recv, nt_Send). The linker discards them from server.dll because nothing calls them, as its head comment says.

@@ -97,7 +97,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Copy plain text |  | initial | Ordinary characters are kept as they are until a directive marker (percent, dollar or opening brace) is found. |  |
-| Literal percent | `'%'` | normal | A doubled percent sign. It is replaced by control character 0x16 so the later printf-style passes do not treat it as a directive. |  |
+| Literal percent | `'%'` | normal | A doubled percent sign, replaced by control character 0x16 so the later printf-style passes do not treat it as a directive. |  |
 | Article case 4 | `'B'` | normal | Asks for an article of table B with a capital first letter before the next noun. Only honoured when written with a percent sign. | [Pending article for the next noun](app-io-format-text-article.md) |
 | Clear | `'C'` | normal | Clear command: the first 0x80 bytes of the output buffer are zeroed. |  |
 | Season of a date | `'D'` | normal | Inserts the name of the season that belongs to a game time argument. |  |
@@ -105,7 +105,7 @@ stateDiagram-v2
 | Render directive F | `'F'` | normal | Left in the text for the text renderer. Its meaning is decided there, not here. |  |
 | Gebaeude name | `'G'` | normal | Inserts the type name of a Gebaeude (building) argument, followed by the building's own name if it has one, with the pending article in front. |  |
 | Number with thousands dots | `'I'` | normal | Inserts an integer argument with a dot after every three digits, as money amounts are shown. |  |
-| Person name | `'N'` | normal | Inserts the title and name of a character argument through gm_FormatEntityTitleAndName. It needs a digit before N (grammatical variant) and one after it (name layout). |  |
+| Person name | `'N'` | normal | Inserts a character argument's title and name through gm_FormatEntityTitleAndName. It needs a digit before N (grammatical variant) and one after it (name layout). |  |
 | Text or noun | `'S'/'s'` | normal | Inserts a text argument (text number or string). For a noun with variants the digit picks the grammatical form, s uses the short variant list unless a number that is 0 or above 1 was printed before, and a pending article is put in front. |  |
 | Money amount | `'T'` | normal | Inserts an amount of money in the currency format of the active town (d2_FormatCurrencyString). Only honoured directly after a percent sign. |  |
 | Article case 2 | `'U'` | normal | Asks for an article of table U with a capital first letter before the next noun. | [Pending article for the next noun](app-io-format-text-article.md) |
@@ -118,7 +118,7 @@ stateDiagram-v2
 | Article case 1 | `'u'` | normal | Asks for an article of table U before the next noun. | [Pending article for the next noun](app-io-format-text-article.md) |
 | Render directive v | `'v'` | normal | A vv pair uses up one argument without printing anything here; the renderer handles it. |  |
 | Objekt name | `'w'` | normal | Inserts the name of the Objekt (item) type of an entity argument. |  |
-| Unknown letter |  | normal | A marker followed by a letter that is no directive, such as the dollar codes the text renderer handles later. The text is left unchanged. |  |
+| Unknown letter |  | normal | A marker followed by a letter that is no directive, such as the dollar codes the text renderer handles later, is left unchanged. |  |
 | Text finished |  | final | The end of the text was reached and the result is handed to the caller. |  |
 
 ## Transitions

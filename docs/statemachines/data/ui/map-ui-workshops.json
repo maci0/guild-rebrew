@@ -350,7 +350,7 @@
     {
       "id": "ui-d2-graveyard-dialog",
       "label": "Graveyard grave entry",
-      "doc": "Entry point at the Friedhof (cemetery) for the family grave: a dynasty that already rents a grave here gets the grave menu, one without any grave gets the rent offer, one with a grave elsewhere gets a message.",
+      "doc": "Entry point at the Friedhof (cemetery) for the family grave: a dynasty already renting a grave here gets the grave menu, one without any grave the rent offer, one with a grave elsewhere a message.",
       "machine": "ui-d2-graveyard-dialog"
     },
     {
@@ -380,13 +380,13 @@
     {
       "id": "ui-d2-produktion-stock-slot",
       "label": "Produktion stock grid slot",
-      "doc": "Ownership of one of the 16 stock tiles of the Produktion (production) grids. A stored item type claims the first free slot and keeps it while the type stays in storage. The tile elements of a claimed slot are handled by ui-d2-produktion-slot-tile.",
+      "doc": "Ownership of one of the 16 stock tiles of the Produktion (production) grids. A stored item type claims the first free slot and keeps it while the type stays in storage. ui-d2-produktion-slot-tile handles a claimed slot's tile elements.",
       "machine": "ui-d2-produktion-stock-slot"
     },
     {
       "id": "ui-d2-steinbruch-interior-hud",
       "label": "Steinbruch interior HUD",
-      "doc": "Frame loop of the quarry and mine interior. Registers contact hotspots while UI flag 0x200 is set and routes a click on one of them to the matching dialog.",
+      "doc": "Frame loop of the quarry and mine interior. Registers contact hotspots while UI flag 0x200 is set and routes a click on one to its dialog.",
       "machine": "ui-d2-steinbruch-interior-hud"
     },
     {
@@ -759,6 +759,6 @@
     }
   ],
   "notes": [
-    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+    "A map of the parts below, showing what activates each. Parts that run independently of each other can be active at the same time in the game; the map follows one at a time."
   ]
 }

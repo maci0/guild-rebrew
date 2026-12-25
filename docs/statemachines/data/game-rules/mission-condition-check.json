@@ -181,7 +181,7 @@
         "trigger = 0",
         "ret = 1"
       ],
-      "doc": "A one time override: when the trigger flag is set in a mission game, the condition counts as fulfilled once and the flag is cleared. Who sets the flag was not found in the C sources; it reads like a test or cheat hook.",
+      "doc": "A one time override: when the trigger flag is set in a mission game, the condition counts as fulfilled once and the flag is cleared. No setter was found in the C sources; it reads like a test or cheat hook.",
       "src": "gm_CheckMissionCondition:12"
     },
     {

@@ -14,7 +14,7 @@ patch and manifest, not a generated source tree or a stock archive.
 | `references/minizip/` | Generated unzip.c/unzip.h |
 
 Generated outputs are tracked because managed function bindings compile them.
-CMake checks both manifests during configuration and refuses drift.
+CMake checks both manifests at configure and refuses drift.
 
 ```sh
 uv run --frozen rebrew library vendor references/vendor/zlib/vendor.toml references/vendor/minizip/vendor.toml

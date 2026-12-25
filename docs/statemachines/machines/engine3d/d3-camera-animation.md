@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3-camera-animation.json`](../../data/engine3d/d3
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Camera and view](map-engine3d-camera.md) / [Player camera controller](d3-camera-controller.md)
 
-A cutscene or script can take the camera away from the player by attaching an animation to it. d3_CameraAnimating is set while it plays, which blocks mouse control, and d3_UpdateCameraAnimAndSunRays frees the animation and returns control when it has finished.
+A cutscene or script can take the camera from the player by attaching an animation to it. d3_CameraAnimating is set while it plays, which blocks mouse control, and d3_UpdateCameraAnimAndSunRays frees the finished animation and returns control.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-camera-animation)
 
@@ -47,8 +47,8 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Player control | start-anim |  | Animation playing | A timed move to a target pose begins. Mask 8 of the animation byte +0x2d is set on the new record (d3_StartCameraAnimation:44); its meaning was not traced. | `animating = 1` | `d3_CreateObjectAnimation` | `d3_StartCameraAnimation:42` |
 | 1 | Animation playing | start-anim |  | Animation playing | A new move replaces the one that was playing. | `animating = 1` | `d3_CreateObjectAnimation` | `d3_StartCameraAnimation:42` |
-| 2 | Player control | start-flight | `waypoints_found` | Animation playing | A script starts a camera flight through a variable number of named waypoints (one key each), used for cutscenes and establishing shots. | `animating = 1`<br>`ret = 1` | `d3_FindSceneObject` `d3_CreateObjectAnimation` | `d3_StartCameraFlight:179` |
-| 3 | Player control | start-flight |  | Player control | A waypoint name does not exist in this scene, so the flight is refused and the script is told. | `ret = 0`<br>returns `0` |  | `d3_StartCameraFlight:137` |
+| 2 | Player control | start-flight | `waypoints_found` | Animation playing | A script starts a camera flight through a variable number of named waypoints (one key each), used for cutscenes and establishing shots. | `animating = 1`<br>`ret = 1` | `d3_FindSceneObject` `d3_CreateObjectAnimation` | `d3_StartCameraFlight:175` |
+| 3 | Player control | start-flight |  | Player control | A waypoint name does not exist in this scene, so the flight is refused and the script is told. | `ret = 0`<br>returns `0` |  | `d3_StartCameraFlight:133` |
 | 4 | Animation playing | start-flight |  | Animation playing | A flight is refused while another camera animation is still playing. | `ret = 0`<br>returns `0` |  | `d3_StartCameraFlight:34` |
 | 5 | Animation playing | frame | `finished` | Player control | The animation reached its last key. It is freed and the player gets the camera back. | `animating = 0` | `d3_FreeObjectAnimation` | `d3_UpdateCameraAnimAndSunRays:5` |
 | 6 | Animation playing | frame |  | Animation playing | The animation is still running; the flag is refreshed every frame. | `animating = 1` |  | `d3_UpdateCameraAnimAndSunRays:4` |

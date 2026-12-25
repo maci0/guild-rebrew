@@ -50,12 +50,10 @@ void d3_SaveSceneLightingPreset(int idx)
 		}
 	}
 #else
-	/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
-	 * destination boundary, then dwords, then the tail. Inputs: edi
-	 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and edi;
-	 * the compiler saves the ebx, esi and edi it sees used. Asm because the
-	 * original likely used an inline asm copy macro, and no MSVC 6 memcpy
-	 * spelling emits this sequence (docs/handwritten-asm.md). */
+	/* Block copy: copies ebx bytes from esi to edi, bytewise up to a 4-byte destination boundary,
+	 * then dwords, then the tail. Clobbers ebx, ecx, esi and edi; the compiler saves the ebx, esi
+	 * and edi it sees used. Asm because the original likely used an inline asm copy macro, and no
+	 * MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
 	/* clang-format off */
 	__asm {
 		mov edi, dst                        ; edi = destination

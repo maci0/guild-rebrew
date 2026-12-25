@@ -187,7 +187,7 @@
         "srv_PutConnSCommand"
       ],
       "src": "ServerMainThread:171",
-      "doc": "No host exists when the lobby ends. Instead of asking anyone for a savegame the server tears down its sockets and its game state with srv_CleanupSockets."
+      "doc": "No host exists when the lobby ends. Instead of asking for a savegame the server tears down its sockets and game state with srv_CleanupSockets."
     }
   ],
   "notes": [

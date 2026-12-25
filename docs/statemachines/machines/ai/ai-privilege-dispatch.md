@@ -4,7 +4,7 @@ Generated from [`data/ai/ai-privilege-dispatch.json`](../../data/ai/ai-privilege
 
 [Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md) / [AI decision: choose and run one method](ai-decision-cycle.md)
 
-Turns a privilege order (kind 0x10) into a gm_CheckPrivilege call. The privilege number in the order selects a debug label through a jump table; only five privileges are accepted. The routine succeeds when the result has neither bit 0x20 nor bit 0x40. Used by the run routines for Beleidigen and Erpressen and by other privilege methods in part 2.
+Turns a privilege order (kind 0x10) into a gm_CheckPrivilege call. The privilege number selects a debug label through a jump table; only five privileges are accepted. The routine succeeds when the result has neither bit 0x20 nor bit 0x40. Used by the run routines for Beleidigen and Erpressen and by other privilege methods in part 2.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-privilege-dispatch)
 
@@ -92,6 +92,6 @@ stateDiagram-v2
 
 ## Notes
 
-- Addresses: GOLD 0x004aa430, GOLDDE 0x004aa430, GOLDTL 0x004aa550 and GOLDDETL 0x00498890. The model was read from the GOLDTL disassembly: kind test, blackmail flag test, action search, jump table at 0x004aa674 (9 entries) and the final 'and al, 0x60'.
+- Addresses: GOLD 0x004aa430, GOLDDE 0x004aa430, GOLDTL 0x004aa550 and GOLDDETL 0x00498890. Read from the GOLDTL disassembly: kind test, blackmail flag test, action search, jump table at 0x004aa674 (9 entries) and the final 'and al, 0x60'.
 - Action kind 0x45 is HE_ERPRESSUNG (blackmail), see actions/action-duell-challenge: bit 0x100 marks the blackmailer, 0x200 the victim. The entity found through field +0xb0 of that action, the victim, is stored at +0x21c of the query.
 - The target id comes from field +4 of the second order and is stored at +0x214 of the query.

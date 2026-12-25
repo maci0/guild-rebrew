@@ -98,7 +98,7 @@
         "ok = 1"
       ],
       "src": "cm_StageRawPacketPayload:9",
-      "doc": "Game code deposits data that is too long for one packet. It will be attached to the next command."
+      "doc": "Game code deposits data too long for one packet, to be attached to the next command."
     },
     {
       "from": "empty",
@@ -140,7 +140,7 @@
         "fragments = (len + 0x7f) / 0x80",
         "len = 0"
       ],
-      "doc": "Each fragment takes the next command tick, carries 0x80 bytes and links to the next one through next_fragment_tick. The function returns the tick of the first fragment.",
+      "doc": "Each fragment takes the next command tick, carries 0x80 bytes and links to the next through next_fragment_tick. The function returns the first fragment's tick.",
       "src": "cm_FlushPendingDataPackets:50"
     },
     {

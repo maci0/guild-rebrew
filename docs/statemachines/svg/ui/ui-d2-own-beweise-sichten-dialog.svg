@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 764 714" width="764" height="714" role="img" aria-labelledby="t d" data-machine="ui-d2-own-beweise-sichten-dialog" data-key="4a8358ae72b9" data-body="0 74 764 640">
-<title id="t">Own Beweise sichten dialog</title><desc id="d">Modal list of the Beweise (evidence) the local player holds, grouped by accused person. Each person is drawn as a card. Pressing a card opens the evidence details for that person. A right click closes the dialog.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 764 714" width="764" height="714" role="img" aria-labelledby="t d" data-machine="ui-d2-own-beweise-sichten-dialog" data-key="5420b377a8fb" data-body="0 74 764 640">
+<title id="t">Own Beweise sichten dialog</title><desc id="d">Modal list of the Beweise (evidence) the local player holds, one card per accused person. Pressing a card opens the evidence details for that person. A right click closes the dialog.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

@@ -5,7 +5,7 @@
   "parent": "round-update",
   "subsystem": "game-rules",
   "kind": "sequence",
-  "summary": "Once per round the host runs gm_UpdateOwnerBuildings for every living character. It resets the counters of his buildings, lets them decay, hands ownerless ones to the city, pays the wages of the workers, shifts their mood and sends unhappy workers into quitting or stealing, and finally empties the cash boxes into his purse.",
+  "summary": "Once per round the host runs gm_UpdateOwnerBuildings for every living character. It resets his buildings' counters, lets the buildings decay, hands ownerless ones to the city, pays the workers' wages, shifts their mood, sends unhappy workers into quitting or stealing, and finally empties the cash boxes into his purse.",
   "sources": [
     {
       "function": "gm_UpdateOwnerBuildings",
@@ -377,7 +377,7 @@
         "gm_FindBuildingOwner",
         "cm_RequestChangeAttribute"
       ],
-      "doc": "The manager of a city service building gets bit 0 of +0x1b4 set again, so the city building is always run by its master (see character-script-flag).",
+      "doc": "The manager of a city service building gets bit 0 of +0x1b4 set again, so its master always runs it (see character-script-flag).",
       "src": "0x005424f7"
     },
     {
@@ -641,7 +641,7 @@
   ],
   "notes": [
     "The GoldTL native code (0x005422c0, 3510 bytes) was read in full and agrees with the C body. The skill limit 42 is the float at 0x00665368.",
-    "Quirk in native and C: the intensity term divides the gap by 5 with the sign reversed, so the limit to at least 1 always applies and the term is never larger than one point.",
+    "Quirk in native and C: the intensity term divides the gap by 5 with the sign reversed, so the limit to at least 1 always applies and the term never exceeds one point.",
     "Quirk in native and C: the quit test is -rand(74) < relation, so the chance to quit or steal falls as the relation gets worse and is zero at -73 or below.",
     "An ownerless building of the city can get both steps of the ownership test; the machine shows the stronger one.",
     "Workers of kind 0x14 in the first two slot groups are not paid, but their wage is still stored at +0x19c and their mood still changes.",

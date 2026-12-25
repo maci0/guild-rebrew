@@ -4,7 +4,7 @@ Generated from [`data/ai/ai-collect-building-goods-plan-class-flags.json`](../..
 
 [Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md) / [Meister production planning pass](ai-master-production.md) / [Goods plan table build](ai-collect-building-goods-plan.md)
 
-Bits of ai_ProductionGoodsPlans[i].flags (+0x54) that describe what kind of good a plan row is, as opposed to the per pass marks 8 and 0x10. They are reset on every table build and set again by the build, by ai_RunResourceMaster and by ai_PlanGoodIngredients.
+Bits of ai_ProductionGoodsPlans[i].flags (+0x54) that describe what kind of good a plan row is, as opposed to the per pass marks 8 and 0x10. Every table build resets and sets them again; ai_RunResourceMaster and ai_PlanGoodIngredients also set them.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-collect-building-goods-plan-class-flags)
 
@@ -57,7 +57,7 @@ stateDiagram-v2
 | `good_class` | input | int | 0 | 0 = ordinary good, 1 = 0x1c4 to 0x1c7, 0x2af, 0x2b0, 2 = 0x1c1 to 0x1c3, 3 = 0x225 to 0x227, 0x293 to 0x295 | Which fixed goods id list the good is in. |
 | `building_class` | input | int | 0 | 0 = other category, 1 = category 0x0e, 0x08 or 0x20, 2 = category 0x1d or 0x1f | Building category group of the Meister's home building. |
 | `is_ingredient` | input | bool | 0 |  | The good is an ingredient of another good made in the same building. |
-| `bit2` | internal | bool | 0 |  | 0x02: a chosen product needs this good as an ingredient. No reader was found in the five functions covered here. |
+| `bit2` | internal | bool | 0 |  | 0x02: a chosen product needs this good as an ingredient. The five functions covered here contain no reader. |
 | `bit4` | internal | bool | 0 |  | 0x04: not a direct product. ai_RunResourceMaster skips such rows in its ranked scan (0x0047f9fe) and fallback scan (0x0047fc80). |
 | `bit20` | internal | bool | 0 |  | 0x20: first special group. On requests ai_PlanResourceRestock skips them (ai_PlanResourceRestock:10). |
 | `bit40` | internal | bool | 0 |  | 0x40: the good is both made here and used here as an ingredient. No reader was found in the five functions covered here. |

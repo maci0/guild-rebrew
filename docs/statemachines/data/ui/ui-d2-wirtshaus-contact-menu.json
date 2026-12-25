@@ -80,7 +80,7 @@
     {
       "id": "idle",
       "label": "Frame loop: hotspots registered",
-      "doc": "The player is in the room and can click the labelled objects and contact points. Each frame registers the status text hotspots and compares sv_ClickedObjekt with the returned handles. Loop flags 0x67fff."
+      "doc": "The player can click the room's labelled objects and contact points. Each frame registers the status text hotspots and compares sv_ClickedObjekt with the returned handles. Loop flags 0x67fff."
     },
     {
       "id": "in-wuerfel",
@@ -183,14 +183,14 @@
         "d2_OpenDunkleEcke"
       ],
       "doc": "The player clicked debug key scancode 0x17 while it is offered, so the game opens d2_OpenDunkleEcke on top of the room view.",
-      "src": "d2_RunWirtshausContactMenu:81"
+      "src": "d2_RunWirtshausContactMenu:78"
     },
     {
       "from": "in-key17",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunWirtshausContactMenu:81"
+      "src": "d2_RunWirtshausContactMenu:78"
     },
     {
       "from": "idle",
@@ -210,7 +210,7 @@
       "calls": [
         "cm_SendCopyEntityData"
       ],
-      "doc": "Developer hotkey: with debug keys enabled it starts action 0x74 between the player and the tavern target without any dialog. Action 0x74 is the evidence hunt bought at the Dunkle Ecke (dark corner), see actions/action-dunkle-ecke.",
+      "doc": "Developer hotkey: with debug keys enabled it starts action 0x74, the evidence hunt bought at the Dunkle Ecke (dark corner, see actions/action-dunkle-ecke), between the player and the tavern target without any dialog.",
       "src": "d2_RunWirtshausContactMenu:26"
     }
   ],

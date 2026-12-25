@@ -4,7 +4,7 @@ Generated from [`data/game-rules/cannon-aim-input.json`](../../data/game-rules/c
 
 [Atlas](../../README.md) / [game-rules](README.md) / [All systems of the game](../app/game-systems.md) / [Game rules overview](game-rules-overview.md) / [Fights and movement](map-game-rules-combat.md)
 
-Per-call aim handler (GOLDTL 0x00536740) with no caller: no call and no stored pointer to it exists in the GOLDTL program, so the game never runs it. When called, it updates active bombs; while Right Shift is held it sets the aiming cursor, a left click fires at the character under the mouse and a right click drops a bomb on the ground point under the mouse.
+Per-call aim handler (GOLDTL 0x00536740) without caller: the GOLDTL program has no call and no stored pointer to it, so the game never runs it. When called, it updates active bombs; while Right Shift is held it sets the aiming cursor, a left click fires at the character under the mouse and a right click drops a bomb on the ground point there.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/cannon-aim-input)
 

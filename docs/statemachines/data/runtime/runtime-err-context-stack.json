@@ -136,7 +136,7 @@
       "id": "ready",
       "label": "Buffer allocated",
       "value": "err_TraceStackBase != 0",
-      "doc": "Game code can push a note about what it is about to do and pop it when done. The depth shows how many notes are open."
+      "doc": "Game code can push a note about its next step and pop it when done. The depth shows how many notes are open."
     }
   ],
   "transitions": [
@@ -222,7 +222,7 @@
         "trap = 1"
       ],
       "src": "PushErrorContext:3",
-      "doc": "More than the reserved number of notes are open at once. This is a programming error and stops in the debugger."
+      "doc": "More notes than reserved are open at once. This programming error stops in the debugger."
     },
     {
       "from": "ready",

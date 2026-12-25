@@ -5,7 +5,7 @@
   "parent": "ui-d2-card-game-dialog",
   "subsystem": "ui",
   "kind": "lifecycle",
-  "summary": "The slider with which the player sets a bet in the tavern card game. It is created the first time it is asked for and only made visible afterwards.",
+  "summary": "The slider with which the player sets a bet in the tavern card game. It is created on first request and only made visible afterwards.",
   "stateVar": "d2_CardGameBetGaugeId",
   "sources": [
     {

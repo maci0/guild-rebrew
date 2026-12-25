@@ -45,7 +45,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The screen is not on display. Nothing runs until the game calls the function. |  |
-| HUD loop |  | normal | The room is on screen. The player can click its objects and contact points, each of which opens its own dialog. Frame mask 0x67fff. d3_UpdateBuildingInteriorState runs every frame before the click test. |  |
+| HUD loop |  | normal | The player can click the room's objects and contact points, each of which opens its own dialog. Frame mask 0x67fff. d3_UpdateBuildingInteriorState runs every frame before the click test. |  |
 | Closed |  | final | The screen is gone and control returns to the caller. |  |
 
 ## Transitions
@@ -59,7 +59,7 @@ stateDiagram-v2
 | 4 | HUD loop | click-ausruesten | `ui_flag_200` | HUD loop | Opens the equipment dialog to arm the robbers. | `opened = 4` | `d2_RunEquipmentDialog` | `d2_RunRaeuberInteriorHud:63` |
 | 5 | HUD loop | click-zielscheibe | `ui_flag_200 && has_zielscheibe` | HUD loop | Opens the worker training dialog. The archery target is one of three ways into it. | `opened = 5` | `d2_RunWorkerTrainingDialog` | `d2_RunRaeuberInteriorHud:66` |
 | 6 | HUD loop | click-strohpuppe | `ui_flag_200 && has_strohpuppe` | HUD loop | Opens the worker training dialog. The straw dummy is one of three ways into it. | `opened = 5` | `d2_RunWorkerTrainingDialog` | `d2_RunRaeuberInteriorHud:66` |
-| 7 | HUD loop | click-regeneration | `ui_flag_200` | HUD loop | Opens the worker training dialog. Why the rest spot shares this dialog with the two training objects is not clear from this file. | `opened = 5` | `d2_RunWorkerTrainingDialog` | `d2_RunRaeuberInteriorHud:66` |
+| 7 | HUD loop | click-regeneration | `ui_flag_200` | HUD loop | Opens the worker training dialog. Why the rest spot shares it with the two training objects is not clear here. | `opened = 5` | `d2_RunWorkerTrainingDialog` | `d2_RunRaeuberInteriorHud:66` |
 | 8 | HUD loop | click-auf-lauer | `ui_flag_200` | HUD loop | Opens the Ueberfall (ambush) dialog to post robbers on a road. | `opened = 6` | `d2_OpenUeberfallDialog` | `d2_RunRaeuberInteriorHud:69` |
 | 9 | HUD loop | click-angriff | `ui_flag_200` | HUD loop | Starts choosing a victim for an attack. The handler behind contact_ANGRIFF is named d2_SelectPickpocketTarget in the source. | `opened = 7` | `d2_SelectPickpocketTarget` | `d2_RunRaeuberInteriorHud:72` |
 | 10 | HUD loop | click-schutzgeld | `ui_flag_200` | HUD loop | Starts choosing the building whose owner is to pay protection money. | `opened = 8` | `d2_SelectSchutzgeldTarget` | `d2_RunRaeuberInteriorHud:75` |
@@ -104,6 +104,6 @@ stateDiagram-v2
 
 ## Notes
 
-- Status text names were read from the GOLDTL string pushes at 0x0059de6a to 0x0059df9d. The C file refers to them by address only.
-- Handles are kept across frames, so a handle registered in an earlier frame can still match after its flag bit clears. The guards model the currently registered case.
-- The click chain is an else-if chain in the order lager, gelage, transport, ausruesten, training, auf lauer, angriff, schutzgeld, ausspionieren, raubueberfall.
+- Status text names were read from the GOLDTL string pushes at 0x0059de6a to 0x0059df9d. The C file only has their addresses.
+- Handles are kept across frames, so an earlier registration can still match after its flag bit clears. The guards model the currently registered case.
+- The click tests form an else-if chain: lager, gelage, transport, ausruesten, training, auf lauer, angriff, schutzgeld, ausspionieren, raubueberfall.

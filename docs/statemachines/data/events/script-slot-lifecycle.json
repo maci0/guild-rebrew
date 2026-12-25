@@ -174,7 +174,7 @@
       "id": "blocked",
       "label": "Parked on a command",
       "value": "1",
-      "doc": "A command is in progress, for example a walk, an animation or a Sleep. Each step calls that command again with its saved arguments and no new statement runs."
+      "doc": "A command is in progress, for example a walk, an animation or a Sleep. Each step repeats it with its saved arguments and no new statement runs."
     },
     {
       "id": "exiting",
@@ -208,7 +208,7 @@
         "evt_FindDefinition",
         "evt_EnterFunction"
       ],
-      "doc": "The script starts at main. The step mode is reset to normal and the start is written to the script log as Run script.",
+      "doc": "The script starts at main. The step mode is reset to normal and Run script is written to the script log.",
       "src": "evt_RunScript:19"
     },
     {
@@ -286,7 +286,7 @@
         "evt_EnterFunction",
         "evt_RunGfxScript"
       ],
-      "doc": "The script should end and it has an exit function. That function is entered at once in multi step mode so the clean-up runs without delay.",
+      "doc": "The script should end and has an exit function, which is entered at once in multi step mode so the clean-up runs without delay.",
       "src": "evt_RequestScriptExit:16"
     },
     {
@@ -320,7 +320,7 @@
         "evt_EnterFunction",
         "evt_RunGfxScript"
       ],
-      "doc": "A script that is loaded but stopped still gets its exit function run before it is removed.",
+      "doc": "A loaded but stopped script still gets its exit function run before removal.",
       "src": "evt_RequestScriptExit:17"
     },
     {
@@ -376,7 +376,7 @@
         "d3_SelectSceneContext",
         "evt_ExecuteStatements"
       ],
-      "doc": "The exit function keeps running. A script in this state is stepped even when its scene is not the active one; the scene context is switched for the step and restored after it.",
+      "doc": "The exit function keeps running. A script in this state is stepped even when its scene is not active; the scene context is switched for the step and restored after it.",
       "src": "evt_RunGfxScript:23"
     },
     {

@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1172 762" width="1172" height="762" role="img" aria-labelledby="t d" data-machine="d3-terrain-season-textures" data-key="ab4f55bd5224" data-body="0 74 1172 688">
-<title id="t">Terrain textures by season</title><desc id="d">The eight terrain texture slots of the floor carry a season suffix in their file names: _FRUEHLING (spring), none (summer), _HERBST (autumn), _SNOW (winter). When the season from gm_GetSeason does not match the loaded set, every used slot is reloaded with the new suffix. If no file with the suffix exists, the plain name is loaded instead.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1172 762" width="1172" height="762" role="img" aria-labelledby="t d" data-machine="d3-terrain-season-textures" data-key="9a25286e63b2" data-body="0 74 1172 688">
+<title id="t">Terrain textures by season</title><desc id="d">The floor's eight terrain texture slots carry a season suffix in their file names: _FRUEHLING (spring), none (summer), _HERBST (autumn), _SNOW (winter). When the season from gm_GetSeason does not match the loaded set, every used slot is reloaded with the new suffix, or with the plain name if no such file exists.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

@@ -110,7 +110,7 @@
       "from": "idle",
       "to": "check",
       "event": "enter",
-      "doc": "The player clicks the confessional in a church. Before anything is drawn the game looks at the church owner and the player's crime count.",
+      "doc": "The player clicks a church's confessional. Before drawing anything the game checks the church owner and the player's crime count.",
       "src": "d2_OpenBeichteDialog:16"
     },
     {
@@ -134,7 +134,7 @@
     {
       "from": "check",
       "to": "open-clean",
-      "doc": "The player has no crimes. The dialog only shows a text saying there is nothing to confess.",
+      "doc": "The player has no crimes. The dialog only says there is nothing to confess.",
       "src": "d2_OpenBeichteDialog:35"
     },
     {
@@ -206,7 +206,7 @@
         "d3_EndCameraAndUiMode",
         "d2_DestroyForm"
       ],
-      "doc": "The frame loop sees the close request. The dialog is removed from the screen and control returns to the caller.",
+      "doc": "The frame loop sees the close request. The dialog is removed and control returns to the caller.",
       "src": "d2_OpenBeichteDialog:70"
     },
     {
@@ -217,7 +217,7 @@
         "d3_EndCameraAndUiMode",
         "d2_DestroyForm"
       ],
-      "doc": "The frame loop sees the close request. The dialog is removed from the screen and control returns to the caller.",
+      "doc": "The frame loop sees the close request. The dialog is removed and control returns to the caller.",
       "src": "d2_OpenBeichteDialog:70"
     }
   ]

@@ -69,7 +69,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Head set portrait icon cache](gm-head-set-icon-cache.md): Each head set (a character model name such as handwerker_MANN) caches the indexes of up to four portrait icons in head[0..3]. The static tables start every slot at 255. The first lookup searches the head icon table for <base>_HEAD<i>_<kind>_ICON.bmp and stores the hits; a portrait then picks one of the found icons by the character's seed. A set whose first icon is missing stays at 255 and is searched again on every lookup.
+- [Head set portrait icon cache](gm-head-set-icon-cache.md): Each head set (a character model name such as handwerker_MANN) caches the indexes of up to four portrait icons in head[0..3]. The static tables start every slot at 255. The first lookup searches the head icon table for <base>_HEAD<i>_<kind>_ICON.bmp and stores the hits; a portrait then picks one by the character's seed. A set whose first icon is missing stays at 255 and is searched again on every lookup.
 
 ## Notes
 

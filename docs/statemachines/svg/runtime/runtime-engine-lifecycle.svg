@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 828" width="880" height="828" role="img" aria-labelledby="t d" data-machine="runtime-engine-lifecycle" data-key="f41f8dd2f94a" data-body="0 74 880 754">
-<title id="t">Engine runtime bring-up and teardown</title><desc id="d">Order in which the client starts and stops its base services: error handler, tracked allocator, error context stack, virtual file system and the multimedia timer. main_InitRuntime walks the start order in one call, main_ShutdownClientSubsystems walks the stop order in one call.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 828" width="880" height="828" role="img" aria-labelledby="t d" data-machine="runtime-engine-lifecycle" data-key="e79a1a2441ae" data-body="0 74 880 754">
+<title id="t">Engine runtime bring-up and teardown</title><desc id="d">Order in which the client starts and stops its base services: error handler, tracked allocator, error context stack, virtual file system and the multimedia timer. main_InitRuntime walks the start order in one call, main_ShutdownClientSubsystems the stop order.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

@@ -58,8 +58,8 @@ def test_good_fixture_passes(tmp_path: Path) -> None:
     _fixture(tmp_path)
     result = _run(tmp_path)
     assert result.returncode == 0, result.stdout + result.stderr
-    # rc==0 alone also passes if validate() returns [] without checking
-    # anything: pin the success banner printed only on empty errors.
+    # rc==0 also passes if validate() returns [] unchecked: pin the success
+    # banner, printed only on empty errors.
     assert "gate configs parse" in result.stdout, result.stdout
 
 
@@ -68,8 +68,8 @@ def test_broken_toml_store_fails_closed(tmp_path: Path) -> None:
     (tmp_path / "rebrew-types.toml").write_text("bad toml = [\n", encoding="utf-8")
     result = _run(tmp_path)
     assert result.returncode == 1, result.stdout
-    # Filename alone also matches a missing-file rejection: dropping the
-    # TOML parse from the store glob still exits 1 naming the file.
+    # The filename alone also matches a missing-file rejection, so it cannot
+    # prove that the store glob parses the TOML.
     assert "rebrew-types.toml unreadable as TOML" in result.stdout, result.stdout
 
 
@@ -206,9 +206,8 @@ def test_broken_inventory_and_layout_fail_closed(tmp_path: Path) -> None:
             check=False,
         )
         assert result.returncode == 1, (wanted, result.stdout)
-        # Attribution: bare rc==1 passed on any rejection cause. Pin
-        # the per-file unreadable message so a dropped glob (different
-        # message, same exit) cannot pass.
+        # rc==1 fits any rejection. Pin the per-file unreadable message so a
+        # dropped glob (different message, same exit) cannot pass.
         assert Path(wanted).name in result.stdout, (wanted, result.stdout)
         assert "unreadable" in result.stdout, (wanted, result.stdout)
 
@@ -288,7 +287,7 @@ def test_stub_generator_inputs_fail_closed(tmp_path: Path) -> None:
 
 def test_gitignore_and_gitattributes_fail_closed(tmp_path: Path) -> None:
     # .gitignore gates the pre-push untracked refusal; .gitattributes
-    # pins the provenance union merge. Neither ran any check before.
+    # pins the provenance union merge.
     def run(wanted: str, text: str) -> subprocess.CompletedProcess[str]:
         (tmp_path / wanted).write_text(text, encoding="utf-8")
         return subprocess.run(
@@ -325,9 +324,9 @@ def test_uncovered_toml_wanted_fails_closed(tmp_path: Path) -> None:
 
 
 def test_missing_clang_configs_fail_closed(tmp_path: Path) -> None:
-    # A deleted .clang-tidy crashed with a traceback (FileNotFoundError)
-    # and a deleted .clang-format passed green (clang-format falls back
-    # to its default style). Both must reject cleanly, naming the file.
+    # A deleted .clang-tidy (not a FileNotFoundError traceback) or .clang-format
+    # (clang-format falls back to its default style) must reject cleanly, naming
+    # the file.
     _fixture(tmp_path)
     (tmp_path / ".clang-tidy").unlink()
     result = _run(tmp_path)
@@ -350,7 +349,7 @@ def test_broken_gate_shell_script_fails(tmp_path: Path) -> None:
     result = _run(tmp_path)
     assert result.returncode == 1, result.stdout
     # Pin the bash -n verdict, not just the filename: a missing-script
-    # rejection names gate.sh with the same exit 1 and passed here.
+    # rejection also names gate.sh with exit 1.
     assert "gate.sh fails `bash -n`" in result.stdout, result.stdout
 
 
@@ -428,8 +427,8 @@ def test_vendored_tree_selects_vendor_check(tmp_path: Path) -> None:
 
     assert run("references/zlib/inflate.c").returncode == 0
     assert run("references/zlib-1.1.3/contrib/minizip/unzip.c").returncode == 0
-    # An unrelated wanted path must not run the vendor check (fake would
-    # pass anyway, so pin by making it fail: only vendor paths see it).
+    # An unrelated wanted path must not run the vendor check: the fake fails,
+    # so a call would show.
     fake.write_text("#!/bin/sh\necho drift >&2\nexit 1\n", encoding="utf-8")
     bad = run("references/minizip/unzip.c")
     assert bad.returncode == 1, bad.stdout

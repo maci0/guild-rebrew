@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1056 780" width="1056" height="780" role="img" aria-labelledby="t d" data-machine="wunder-action" data-key="0d81a20d953f" data-body="0 74 1056 706">
-<title id="t">Wunder (miracle) action</title><desc id="d">gm_HandleWunder lets a church office holder work a Wunder (miracle): it costs 4 action points (entity value +0x194) and applies one of six random miracle effects. AI persons do it at once, the local player confirms in a dialog.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1056 780" width="1056" height="780" role="img" aria-labelledby="t d" data-machine="wunder-action" data-key="e8d145541848" data-body="0 74 1056 706">
+<title id="t">Wunder (miracle) action</title><desc id="d">gm_HandleWunder lets a church office holder work a Wunder (miracle) for 4 action points (entity value +0x194), applying one of six random miracle effects. AI persons do it at once, the local player confirms in a dialog.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

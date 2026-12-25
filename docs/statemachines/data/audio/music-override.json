@@ -121,7 +121,7 @@
       "to": "apply",
       "event": "override",
       "src": "msx_OverrideMusicTrack:8",
-      "doc": "A second override request during an override only changes the piece or ducks again. The saved ambient setting is kept."
+      "doc": "A second override request only changes the piece or ducks again. The saved ambient setting is kept."
     },
     {
       "from": "apply",

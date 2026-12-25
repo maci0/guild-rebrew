@@ -2,9 +2,8 @@
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 /* clang-format on */
-/* The inventory start at 0x49d059 is the branch target of the je at
-   0x49d03b, not an independent function. The real function entry is
-   0x49d030 and its extent runs to the ret at 0x49d0c8 (152 bytes). */
+/* The inventory start at 0x49d059 is the branch target of the je at 0x49d03b, not an independent
+ * function. The real entry is 0x49d030, extending to the ret at 0x49d0c8 (152 bytes). */
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_law.h"
 #include "Develop/DieGildeAddOn/game/game_law_record.h"

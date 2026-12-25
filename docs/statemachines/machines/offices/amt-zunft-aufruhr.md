@@ -4,7 +4,7 @@ Generated from [`data/offices/amt-zunft-aufruhr.json`](../../data/offices/amt-zu
 
 [Atlas](../../README.md) / [offices](README.md) / [All systems of the game](../app/game-systems.md) / [Offices and court overview](offices-overview.md) / [Guild master privileges (three tiers)](amt-zunft-privileges.md)
 
-Execution of the tier 2 guild privilege. The guild master pays a sum to incite the workers of another owner's building. Each worker's relation to the owner drops, the money is split among the workers, and the owner and all players are told.
+Execution of the tier 2 guild privilege. The guild master pays to incite the workers of another owner's building. Each worker's relation to the owner drops, the workers share the money, and the owner and all players are told.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/amt-zunft-aufruhr)
 

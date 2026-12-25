@@ -4,7 +4,7 @@ Generated from [`data/actions/action-markt-supervisor-pass.json`](../../data/act
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md) / [Markt supervisor (market stock and price tick)](action-markt-supervisor.md)
 
-The work he_RunMarktSupervisor does in one call while action_state is 0. The phases run in a fixed order inside that single call; the scale factor of every change is the number of game minutes since the last pass divided by 60. Kind 0x3b is HE_MARKT_SUPERVISOR (market supervisor) in he_ActionNames.
+The work he_RunMarktSupervisor does in one call while action_state is 0. The phases run in a fixed order; every change is scaled by the game minutes since the last pass divided by 60. Kind 0x3b is HE_MARKT_SUPERVISOR (market supervisor) in he_ActionNames.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/action-markt-supervisor-pass)
 

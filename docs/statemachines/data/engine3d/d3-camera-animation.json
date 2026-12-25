@@ -5,7 +5,7 @@
   "parent": "d3-camera-controller",
   "subsystem": "engine3d",
   "kind": "lifecycle",
-  "summary": "A cutscene or script can take the camera away from the player by attaching an animation to it. d3_CameraAnimating is set while it plays, which blocks mouse control, and d3_UpdateCameraAnimAndSunRays frees the animation and returns control when it has finished.",
+  "summary": "A cutscene or script can take the camera from the player by attaching an animation to it. d3_CameraAnimating is set while it plays, which blocks mouse control, and d3_UpdateCameraAnimAndSunRays frees the finished animation and returns control.",
   "sources": [
     {
       "function": "d3_StartCameraAnimation",
@@ -158,7 +158,7 @@
         "d3_CreateObjectAnimation"
       ],
       "doc": "A script starts a camera flight through a variable number of named waypoints (one key each), used for cutscenes and establishing shots.",
-      "src": "d3_StartCameraFlight:179"
+      "src": "d3_StartCameraFlight:175"
     },
     {
       "from": "idle",
@@ -169,7 +169,7 @@
       ],
       "returns": "0",
       "doc": "A waypoint name does not exist in this scene, so the flight is refused and the script is told.",
-      "src": "d3_StartCameraFlight:137"
+      "src": "d3_StartCameraFlight:133"
     },
     {
       "from": "animating",

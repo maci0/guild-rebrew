@@ -111,7 +111,7 @@
       "init": 1,
       "min": -1,
       "max": 1,
-      "doc": "Request field +0xc (preset to 0) after gm_UseSpecialObject. It is a show-result-text flag: gm_UseSpecialObject sets it to 1, but for object 0x175 to 0 when its gm_RandomFloat01 roll is below 0.66. No known effect handler writes -1."
+      "doc": "Request field +0xc (preset to 0) after gm_UseSpecialObject, a show-result-text flag: gm_UseSpecialObject sets it to 1, but for object 0x175 to 0 when its gm_RandomFloat01 roll is below 0.66. No known effect handler writes -1."
     },
     {
       "name": "object_id",
@@ -129,7 +129,7 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Sign of the value stored in g_1009780 (g_1009760 * objDef[3]). 0 means the global is left unchanged. -1 has no known writer of the flag that selects it."
+      "doc": "Sign of the value stored in g_1009780 (g_1009760 * objDef[3]). 0 leaves the global unchanged. -1 has no known writer of the flag that selects it."
     },
     {
       "name": "ret",

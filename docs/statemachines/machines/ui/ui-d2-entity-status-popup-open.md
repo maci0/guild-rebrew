@@ -53,7 +53,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `enter` | d2_OpenEntityStatusPopup(owner, target) | Only caller: d2_UpdateEntityOverlays closes all popups and then calls this once for each of the first 32 entity slots whose selected byte (+0x188) is set. The function itself does not check for an existing popup of the same character. |
+| `enter` | d2_OpenEntityStatusPopup(owner, target) | Only caller: d2_UpdateEntityOverlays closes all popups, then calls this once for each of the first 32 entity slots whose selected byte (+0x188) is set. The function does not check for an existing popup of the same character. |
 
 ## Variables
 

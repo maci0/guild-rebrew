@@ -45,7 +45,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not evaluated |  | initial | The callback has not been evaluated for this entity in the current AI turn. |  |
 | Rejected (returns 0) |  | normal | The method is not a candidate this turn. |  |
-| Preconditions |  | choice | A play needs skill 0xe, at least 2 action points (+0x194), a top-level or own call, and is not for entity kind 3 (the meaning of kind 3 is not established; such entities have no residence and use flag bits at +0x1e8 instead). |  |
+| Preconditions |  | choice | A play needs skill 0xe, at least 2 action points (+0x194) and a top-level or own call, and is not for entity kind 3 (meaning not established; such entities have no residence and use flag bits at +0x1e8 instead). |  |
 | Free theater building? |  | choice | The play is staged in an own category 0x1f building with object 0x27f where no play (action 0xa0) is running. A level 2 building allows a bigger play. |  |
 | Cap by action points |  | choice | The actor's points limit how big the play may be. |  |
 | Roll size |  | choice | The size of the play is rolled below the cap and mapped to a tier. |  |

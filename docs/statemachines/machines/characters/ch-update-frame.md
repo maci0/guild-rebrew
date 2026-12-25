@@ -133,9 +133,9 @@ stateDiagram-v2
 ## Sub-machines
 
 - [Animation slots and morph transitions](ch-ani-morph.md): A character has three animation slots: the current clip (+0x70), the morph clip that blends between two clips (+0x7c) and the pending animation stream (+0x80). ch_CheckAniMorph runs once per ch_Update pass and moves a pending stream through a morph into the current slot. ch_FinishAni starts a morph back to the standing pose.
-- [Attached model follow (cart)](ch-attached-model-follow.md): A character can pull an attached model, referenced by the record at +0x124. The record caches the character's last position. ch_UpdateAttachedModelPosition moves the model behind the character at a distance of 70 units whenever the character left the cached position, and eases its height to the ground.
+- [Attached model follow (cart)](ch-attached-model-follow.md): A character can pull an attached model, referenced by the record at +0x124, which caches the character's last position. Whenever the character left that position, ch_UpdateAttachedModelPosition moves the model behind it at a distance of 70 units and eases its height to the ground.
 - [Global fade slots](ch-fade-slots.md): ch_FadeSlots holds 16 fades that run outside the action queue. ch_StartFade claims the first free slot, ch_UpdateFades steps every used slot at the end of ch_Update and frees it when alpha reaches 0 or 255.
-- [Idle noise animation](ch-idle-noise-animation.md): ch_Update plays a looping idle animation on a character that has no action and no animation. Flag 0x1000 of the flag word arms the feature and flag 0x2000 records that the idle animation is attached.
+- [Idle noise animation](ch-idle-noise-animation.md): ch_Update plays a looping idle animation on a character without action or animation. Flag 0x1000 of the flag word arms the feature and flag 0x2000 records that the idle animation is attached.
 - [Low poly model switch](ch-lowpoly-switch.md): A character can carry a second, low poly model (+0x22c). ch_Updatelowpoly decides on every call which of the two models is shown: by the global low poly mode, the force flag, the camera distance in the city and whether the character is in the rendered sector.
 
 ## Notes

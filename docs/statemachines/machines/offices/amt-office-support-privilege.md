@@ -4,7 +4,7 @@ Generated from [`data/offices/amt-office-support-privilege.json`](../../data/off
 
 [Atlas](../../README.md) / [offices](README.md) / [All systems of the game](../app/game-systems.md) / [Offices and court overview](offices-overview.md)
 
-A privilege used once per character: the actor publicly backs one office holder. The relation between the actor and that holder rises by 100 and the relation with every other holder of the same office group drops by 20. AI characters apply it directly, the local player picks the target and confirms in a dialog.
+A privilege used once per character: the actor publicly backs one office holder. His relation with that holder rises by 100 and with every other holder of the same office group drops by 20. AI characters apply it directly, the local player picks the target and confirms in a dialog.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/amt-office-support-privilege)
 

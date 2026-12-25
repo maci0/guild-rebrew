@@ -5,7 +5,7 @@
   "parent": null,
   "subsystem": "server",
   "kind": "lifecycle",
-  "summary": "What the server does in a network game: it opens its port, collects players in the lobby, takes the savegame from the host, hands it to the other players and then runs the shared world until it is stopped.",
+  "summary": "What the server does in a network game: it opens its port, collects players in the lobby, takes the savegame from the host, hands it to the others and runs the shared world until stopped.",
   "sources": [
     {
       "function": "ServerMainThread",

@@ -315,7 +315,7 @@
       "to": "ending",
       "event": "tick",
       "guard": "!building_found",
-      "doc": "The workers' building is gone, so there is no home to bring the herbs to and the trip is broken off. action_state = -1.",
+      "doc": "The workers' building is gone, so there is nowhere to bring the herbs and the trip is broken off. action_state = -1.",
       "src": "0x00560509"
     },
     {
@@ -406,28 +406,28 @@
       "from": "s1",
       "to": "ending",
       "event": "cancel",
-      "doc": "The trip is called off before the workers leave. Code outside this function writes -1 (he_AssignActionSlot, when a worker is taken off the action) or -2 (scheduler, when the acting house is gone).",
+      "doc": "The trip is called off before the workers leave. Outside code writes -1 (he_AssignActionSlot, when a worker is taken off the action) or -2 (scheduler, when the acting house is gone).",
       "src": "0x00560317"
     },
     {
       "from": "s2",
       "to": "ending",
       "event": "cancel",
-      "doc": "The trip is called off while the workers walk to the site. Code outside this function writes -1 (he_AssignActionSlot, when a worker is taken off the action) or -2 (scheduler, when the acting house is gone).",
+      "doc": "The trip is called off while the workers walk to the site. Outside code writes -1 (he_AssignActionSlot, when a worker is taken off the action) or -2 (scheduler, when the acting house is gone).",
       "src": "0x00560317"
     },
     {
       "from": "s3",
       "to": "ending",
       "event": "cancel",
-      "doc": "The trip is called off while the workers gather. Code outside this function writes -1 or -2; the scheduler writes -2 when the acting house is gone.",
+      "doc": "The trip is called off while the workers gather. Outside code writes -1 or -2; the scheduler writes -2 when the acting house is gone.",
       "src": "0x00560317"
     },
     {
       "from": "s4",
       "to": "ending",
       "event": "cancel",
-      "doc": "The trip is called off while the workers walk home, so no herbs are stored. Code outside this function writes -1 or -2; the scheduler writes -2 when the acting house is gone.",
+      "doc": "The trip is called off while the workers walk home, so no herbs are stored. Outside code writes -1 or -2; the scheduler writes -2 when the acting house is gone.",
       "src": "0x00560317"
     }
   ],

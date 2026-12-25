@@ -5,7 +5,7 @@
   "parent": "map-game-rules-missions",
   "subsystem": "game-rules",
   "kind": "protocol",
-  "summary": "The scene script commands AttachAnim and AttachAnimLooped start an animation on a character. In blocking script mode the script then sleeps and the same function is called again as a poll until none of the character's three animation slots is busy.",
+  "summary": "The scene script commands AttachAnim and AttachAnimLooped start an animation on a character. In blocking script mode the script then sleeps and the same function is polled until none of the character's three animation slots is busy.",
   "stateVar": "evt_CurrentScript + 0xc60 (wait function pointer)",
   "sources": [
     {

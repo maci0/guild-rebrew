@@ -43,11 +43,11 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The function has not been called yet, so nothing of this dialog is on screen. |  |
-| Setup |  | choice | The incantation is prepared: eight random formula lines are picked and the crypt scene script starts with the heads of the player and the summoned person. d2_RollSeanceAudioPairs(8, snd, ids, 0x40d7), form Locations\Friedhof\Seance2, script start with the head sets of the player and the subject. |  |
+| Setup |  | choice | Eight random formula lines are picked and the crypt scene script starts with the heads of the player and the summoned person. d2_RollSeanceAudioPairs(8, snd, ids, 0x40d7), form Locations\Friedhof\Seance2, script start with the head sets of the player and the subject. |  |
 | Voiced: waiting for clip start |  | normal | The game waits for the narrator to begin the next formula line. All 8 clips SEANCE_FORMEL_PART_<n>_0<m> are queued first. Frames run with mask 0x743c7 and the return value is ignored. |  |
 | Voiced: line shown, clip playing |  | normal | The player reads the current formula line while it is spoken. |  |
 | Timed: waiting for the next line |  | normal | Without sound the formula lines appear on a timer. Frame loop with mask 0x743c7. |  |
-| Closed |  | final | The incantation is over and the result dialog takes over. The crypt script keeps running until the result dialog stops it. d2_DestroyForm, returns the script handle. |  |
+| Closed |  | final | The incantation is over. d2_DestroyForm, returns the script handle. The crypt script keeps running until the result dialog, which comes next, stops it. |  |
 
 ## Transitions
 

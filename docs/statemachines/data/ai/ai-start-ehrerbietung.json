@@ -137,7 +137,7 @@
       "id": "c-pre",
       "label": "Top-level, has stat 0xe, not kind 3?",
       "kind": "choice",
-      "doc": "The actor needs skill 0xe and must not be entity kind 3 (the meaning of kind 3 is not established; such entities have no residence and use flag bits at +0x1e8 instead)."
+      "doc": "The actor needs skill 0xe and must not be entity kind 3 (meaning not established; such entities have no residence and use flag bits at +0x1e8 instead)."
     },
     {
       "id": "c-building",
@@ -292,7 +292,7 @@
     }
   ],
   "notes": [
-    "The callback returns 0x45, the id of Verfluchen, while it accepts parent id 0x47 (ai_StartEhrerbietung:19 against ai_StartEhrerbietung:48). It is registered in ai_RegisterSocialMethods:215 with ai_RunEhrerbietung. With saved_method 0x45 ai_RunSelectedMethod would call the run callback of method 0x45. This is what the matched code does.",
+    "The callback returns 0x45, the id of Verfluchen, while it accepts parent id 0x47 (ai_StartEhrerbietung:19 against ai_StartEhrerbietung:48). ai_RegisterSocialMethods:207 registers it with ai_RunEhrerbietung. With saved_method 0x45 ai_RunSelectedMethod would call the run callback of method 0x45. The matched code does this.",
     "The target search runs for the first matching building only; a failed search returns 0 without trying other buildings."
   ]
 }

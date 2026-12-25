@@ -100,7 +100,7 @@
       "calls": [
         "d3_EndCameraAndUiMode"
       ],
-      "doc": "The owner is blocked or, for the Razzia only, no building was given. Nothing opens. The Ueberfall and graveyard helper launchers do not test the building, and the graveyard helper launcher still calls d3_EndCameraAndUiMode on this exit.",
+      "doc": "The owner is blocked or, for the Razzia only, no building was given. Nothing opens. The Ueberfall and graveyard helper launchers do not test the building, and the latter still calls d3_EndCameraAndUiMode on this exit.",
       "src": "d2_OpenRazziaDialog:18"
     },
     {

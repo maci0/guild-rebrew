@@ -138,7 +138,7 @@
       "id": "lod",
       "label": "Model LOD mode applied",
       "machine": "d3-lod-mode",
-      "doc": "The model detail option was turned into the engine LOD mode; a change forces the world scene to reload its models."
+      "doc": "The model detail option became the engine LOD mode; a change forces the world scene to reload its models."
     },
     {
       "id": "quality",

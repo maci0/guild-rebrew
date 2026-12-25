@@ -88,7 +88,7 @@ stateDiagram-v2
 
 ## Notes
 
-- sbs_Compile was SIZE_MISMATCH when this was read. Call order, both early returns, the allocation failure path and the final release on -1 were read from the native code at the addresses cited. The C source shows the same structure at sbs_Compile:24 to sbs_Compile:178.
+- sbs_Compile was SIZE_MISMATCH when this was read. Call order, both early returns, the allocation failure path and the final release on -1 were read from the native code at the addresses cited. The C source shows the same structure at sbs_Compile:24 to sbs_Compile:176.
 - Unverified remainder: the offset arithmetic inside the two load loops (0x00424a29 to 0x00424d4b) was read in the C source only.
-- The first load loop stops at the first failing sample. The set loop keeps walking sets only while the result is 0 (sbs_Compile:81, sbs_Compile:118).
+- The first load loop stops at the first failing sample. The set loop keeps walking sets only while the result is 0 (sbs_Compile:79, sbs_Compile:116).
 - Directory entry layout from the C source: +0 data offset, +4 name (0x32 bytes), +0x36 type, +0x38 and +0x3c cleared.

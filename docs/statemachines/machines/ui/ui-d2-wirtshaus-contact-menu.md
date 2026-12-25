@@ -43,7 +43,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| Frame loop: hotspots registered |  | initial | The player is in the room and can click the labelled objects and contact points. Each frame registers the status text hotspots and compares sv_ClickedObjekt with the returned handles. Loop flags 0x67fff. |  |
+| Frame loop: hotspots registered |  | initial | The player can click the room's labelled objects and contact points. Each frame registers the status text hotspots and compares sv_ClickedObjekt with the returned handles. Loop flags 0x67fff. |  |
 | In d2_ShowWirtshausDialog |  | normal | The player is inside the screen opened by d2_ShowWirtshausDialog. The room HUD is suspended until that screen ends. | [Wirtshaus dice partner chance](ui-d2-wirtshaus-dice-partner-chance.md) |
 | In d2_OpenStammtischDialog |  | normal | The player is inside the screen opened by d2_OpenStammtischDialog. The room HUD is suspended until that screen ends. |  |
 | In d2_OpenDunkleEcke |  | normal | The player is inside the screen opened by d2_OpenDunkleEcke. The room HUD is suspended until that screen ends. |  |
@@ -60,10 +60,10 @@ stateDiagram-v2
 | 3 | In d2_OpenStammtischDialog | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunWirtshausContactMenu:19` |
 | 4 | Frame loop: hotspots registered | click-ecke |  | In d2_OpenDunkleEcke | The player clicked ob_DUNKLE_ECKE (dark corner) while it is offered, so the game opens d2_OpenDunkleEcke on top of the room view. | `opened = 3` | `d2_OpenDunkleEcke` | `d2_RunWirtshausContactMenu:22` |
 | 5 | In d2_OpenDunkleEcke | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunWirtshausContactMenu:22` |
-| 6 | Frame loop: hotspots registered | click-key17 | `debugKeys` | In d2_OpenDunkleEcke | The player clicked debug key scancode 0x17 while it is offered, so the game opens d2_OpenDunkleEcke on top of the room view. | `opened = 4` | `d2_OpenDunkleEcke` | `d2_RunWirtshausContactMenu:81` |
-| 7 | In d2_OpenDunkleEcke | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunWirtshausContactMenu:81` |
+| 6 | Frame loop: hotspots registered | click-key17 | `debugKeys` | In d2_OpenDunkleEcke | The player clicked debug key scancode 0x17 while it is offered, so the game opens d2_OpenDunkleEcke on top of the room view. | `opened = 4` | `d2_OpenDunkleEcke` | `d2_RunWirtshausContactMenu:78` |
+| 7 | In d2_OpenDunkleEcke | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunWirtshausContactMenu:78` |
 | 8 | Frame loop: hotspots registered | exit |  | HUD loop ended | The frame loop reports that the room view is finished, for example because the player walked out or another screen took over. |  |  | `d2_RunWirtshausContactMenu:9` |
-| 9 | Frame loop: hotspots registered | key12 | `debugKeys` | Frame loop: hotspots registered | Developer hotkey: with debug keys enabled it starts action 0x74 between the player and the tavern target without any dialog. Action 0x74 is the evidence hunt bought at the Dunkle Ecke (dark corner), see actions/action-dunkle-ecke. | `sent74++` | `cm_SendCopyEntityData` | `d2_RunWirtshausContactMenu:26` |
+| 9 | Frame loop: hotspots registered | key12 | `debugKeys` | Frame loop: hotspots registered | Developer hotkey: with debug keys enabled it starts action 0x74, the evidence hunt bought at the Dunkle Ecke (dark corner, see actions/action-dunkle-ecke), between the player and the tavern target without any dialog. | `sent74++` | `cm_SendCopyEntityData` | `d2_RunWirtshausContactMenu:26` |
 
 ## Events
 

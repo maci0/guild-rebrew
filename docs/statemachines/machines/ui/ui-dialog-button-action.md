@@ -52,7 +52,7 @@ stateDiagram-v2
 | --- | --- | --- |
 | `frame-no-click` | Frame without left button press | A frame in which the player did not press the left mouse button. |
 | `frame-click` | Frame with left button press | A frame in which the player pressed the left mouse button somewhere on screen. |
-| `reset` | Dialog clears the action | d2_ResetSelectionAndInput, or a dialog body before its loop or after it handled a click, writes -1 so the same click is not handled twice. |
+| `reset` | Dialog clears the action | d2_ResetSelectionAndInput, or a dialog body before its loop or after handling a click, writes -1 so no click is handled twice. |
 
 ## Variables
 

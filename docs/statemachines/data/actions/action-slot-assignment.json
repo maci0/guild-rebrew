@@ -237,7 +237,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "doc": "A shared building action (kinds 22 training, 136, 137, 141, 143) is freed at once as soon as one character leaves it.",
+      "doc": "A shared building action (kinds 22 training, 136, 137, 141, 143) is freed as soon as one character leaves it.",
       "src": "0x0052943f"
     },
     {

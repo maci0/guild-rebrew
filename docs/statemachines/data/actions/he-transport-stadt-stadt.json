@@ -124,7 +124,7 @@
         "gm_FindRecordById",
         "gm_QueryEntities"
       ],
-      "doc": "The transporter cannot be found, but the transport is still marked as in transit so the next ticks keep looking for it. Transporter not found: +0xd0 stays 0 but +0xc4 is still set to the transit id.",
+      "doc": "The transporter cannot be found: +0xd0 stays 0 but +0xc4 is still set to the transit id, so the next ticks keep looking for it.",
       "src": "0x0055e1a7"
     },
     {

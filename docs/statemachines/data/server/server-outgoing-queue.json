@@ -5,7 +5,7 @@
   "parent": "server-connection-slot",
   "subsystem": "server",
   "kind": "fsm",
-  "summary": "Each slot owns 0x2000 outgoing command nodes of 0x99 bytes. srv_PutConnSCommand takes a node from the free list and appends it to the queue. ProcessSendData copies the head into the send buffer when the buffer is idle and returns the node to the free list.",
+  "summary": "Each slot owns 0x2000 outgoing command nodes of 0x99 bytes. srv_PutConnSCommand moves a node from the free list to the queue. When the send buffer is idle ProcessSendData copies the head into it and returns the node to the free list.",
   "stateVar": "queue head at slot + 0x2641f4, free list head at slot + 0x2641fc",
   "sources": [
     {
@@ -169,6 +169,6 @@
   ],
   "notes": [
     "Node links: previous at +0x91, next at +0x95.",
-    "A -1 result ends the server thread in every caller except two: the savegame relay logs \"Error is not critical!\" and retries the chunk (ServerMainThread:287), and the refusal to the overflow slot ignores the result (srv_LoadBuf:169)."
+    "A -1 result ends the server thread in every caller except two: the savegame relay logs \"Error is not critical!\" and retries the chunk (ServerMainThread:287), and the refusal to the overflow slot ignores the result (srv_LoadBuf:166)."
   ]
 }

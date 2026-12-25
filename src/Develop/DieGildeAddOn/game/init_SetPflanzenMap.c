@@ -15,8 +15,8 @@ extern void d3_SetNodePosition(void*, float*);
 #define FLOOR_GRID 0x50
 #endif
 
-/* Loads the 3D object named by the plant info record, appends the caller's
- * object name and places it with the two axes of the placement cell. */
+/* Loads the 3D object named by the plant info record, appends the caller's object name and places
+ * it on the placement cell's two axes. */
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x4aada0: addresses read from its body (D18) */
 #define ADDR_6B8300 ((int) &d3_CurrentFloor)
 #elif defined(REBREW_GOLD)

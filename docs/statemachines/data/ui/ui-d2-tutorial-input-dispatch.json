@@ -220,7 +220,7 @@
       "actions": [
         "done = 1"
       ],
-      "doc": "A timed step (expected key 3) has waited long enough. The tutorial advances to the step's follow up state by itself.",
+      "doc": "A timed step (expected key 3) has waited long enough and advances to its follow up state by itself.",
       "src": "d2_DispatchTutorialInput:22"
     },
     {
@@ -283,7 +283,7 @@
       "actions": [
         "done = 1"
       ],
-      "doc": "A timed step (expected key 3) has waited long enough. The tutorial advances to the step's follow up state by itself.",
+      "doc": "A timed step (expected key 3) has waited long enough and advances to its follow up state by itself.",
       "src": "d2_DispatchTutorialInput:22"
     },
     {
@@ -344,7 +344,7 @@
         "arg = b ? b : arg",
         "ticks++"
       ],
-      "doc": "The player started the action the tutorial step asks for, so the step goes on. This is a mode 1 step; a nonzero second argument is remembered for it.",
+      "doc": "The player started the action this mode 1 tutorial step asks for, so it goes on. It remembers a nonzero second argument.",
       "src": "d2_DispatchTutorialInput:53"
     },
     {
@@ -359,7 +359,7 @@
         "d2_HideTutorialPrompt",
         "d2_UpdateTutorialArrow"
       ],
-      "doc": "The player undid or closed the expected action, so the step waits for it again. This is a mode 1 step; the prompt is hidden and the arrow is updated.",
+      "doc": "The player undid or closed the expected action, so this mode 1 step waits for it again. The prompt is hidden and the arrow is updated.",
       "src": "d2_DispatchTutorialInput:61"
     },
     {
@@ -370,7 +370,7 @@
       "actions": [
         "ticks++"
       ],
-      "doc": "The player did something the tutorial step did not ask for, so the step keeps waiting. This is a mode 1 step; the input is only counted.",
+      "doc": "The player did something this mode 1 tutorial step did not ask for, so it keeps waiting. The input is only counted.",
       "src": "d2_DispatchTutorialInput:67"
     },
     {
@@ -390,7 +390,7 @@
         "arg = b ? b : arg",
         "ticks++"
       ],
-      "doc": "The player started the action the tutorial step asks for while the step was in state 9, so the step goes on. This is a mode 1 step; a nonzero second argument is remembered for it.",
+      "doc": "The player started the action this mode 1 tutorial step asks for while it was in state 9, so it goes on. It remembers a nonzero second argument.",
       "src": "d2_DispatchTutorialInput:53"
     },
     {
@@ -405,7 +405,7 @@
         "d2_HideTutorialPrompt",
         "d2_UpdateTutorialArrow"
       ],
-      "doc": "The player undid or closed the expected action while the step was in state 9, so the step waits for it again. This is a mode 1 step; the prompt is hidden and the arrow is updated.",
+      "doc": "The player undid or closed the expected action while this mode 1 step was in state 9, so it waits for it again. The prompt is hidden and the arrow is updated.",
       "src": "d2_DispatchTutorialInput:61"
     },
     {
@@ -416,7 +416,7 @@
       "actions": [
         "ticks++"
       ],
-      "doc": "The player did something the tutorial step did not ask for, so the step stays in state 9. This is a mode 1 step; the input is only counted.",
+      "doc": "The player did something this mode 1 tutorial step did not ask for, so it stays in state 9. The input is only counted.",
       "src": "d2_DispatchTutorialInput:67"
     },
     {
@@ -436,7 +436,7 @@
         "arg = b ? b : arg",
         "ticks++"
       ],
-      "doc": "The player started the action the tutorial step asks for while the step was in state 10, so the step goes on. This is a mode 1 step; a nonzero second argument is remembered for it.",
+      "doc": "The player started the action this mode 1 tutorial step asks for while it was in state 10, so it goes on. It remembers a nonzero second argument.",
       "src": "d2_DispatchTutorialInput:53"
     },
     {
@@ -451,7 +451,7 @@
         "d2_HideTutorialPrompt",
         "d2_UpdateTutorialArrow"
       ],
-      "doc": "The player undid or closed the expected action while the step was in state 10, so the step waits for it again. This is a mode 1 step; the prompt is hidden and the arrow is updated.",
+      "doc": "The player undid or closed the expected action while this mode 1 step was in state 10, so it waits for it again. The prompt is hidden and the arrow is updated.",
       "src": "d2_DispatchTutorialInput:61"
     },
     {
@@ -462,7 +462,7 @@
       "actions": [
         "ticks++"
       ],
-      "doc": "The player did something the tutorial step did not ask for, so the step stays in state 10. This is a mode 1 step; the input is only counted.",
+      "doc": "The player did something this mode 1 tutorial step did not ask for, so it stays in state 10. The input is only counted.",
       "src": "d2_DispatchTutorialInput:67"
     },
     {
@@ -473,7 +473,7 @@
       "actions": [
         "ticks++"
       ],
-      "doc": "The player used the alternative input of the tutorial step while the requested window was open. This is a mode 3 step; a close now finishes it.",
+      "doc": "The player used the alternative input of this mode 3 tutorial step while the requested window was open. A close now finishes it.",
       "src": "d2_DispatchTutorialInput:76"
     },
     {
@@ -488,7 +488,7 @@
         "d2_HideTutorialPrompt",
         "d2_UpdateTutorialArrow"
       ],
-      "doc": "The player closed the window the tutorial had asked for before using the alternative input, so the step waits for it again. This is a mode 3 step; the prompt is hidden and the arrow is updated.",
+      "doc": "The player closed the window this mode 3 step had asked for before using the alternative input, so it waits for it again. The prompt is hidden and the arrow is updated.",
       "src": "d2_DispatchTutorialInput:85"
     },
     {
@@ -499,7 +499,7 @@
       "actions": [
         "ticks++"
       ],
-      "doc": "The player used the alternative input and then closed the window, so the tutorial step is done. This is a mode 3 step; it reaches state 0xb.",
+      "doc": "The player used the alternative input and then closed the window, so this mode 3 tutorial step is done (state 0xb).",
       "src": "d2_DispatchTutorialInput:98"
     },
     {
@@ -510,7 +510,7 @@
       "actions": [
         "ticks++"
       ],
-      "doc": "The player opened the window the tutorial step asked for. This is a mode 3 step; it now waits for the close.",
+      "doc": "The player opened the window this mode 3 tutorial step asked for. It now waits for the close.",
       "src": "d2_DispatchTutorialInput:106"
     },
     {
@@ -572,7 +572,7 @@
       "to": "w9",
       "event": "input",
       "guard": "active && cfg_kind != 2",
-      "doc": "The step in state 9 is of another kind, so the player's input is ignored. State 9 accepts input only for steps of kind 2.",
+      "doc": "In state 9 only steps of kind 2 accept input. This step is of another kind, so the player's input is ignored.",
       "src": "d2_DispatchTutorialInput:13"
     },
     {
@@ -639,7 +639,7 @@
   "notes": [
     "Both functions are RELOC in GOLD, GOLDDETL and GOLDTL.",
     "The function writes want (+4) and, in most paths, state (+0). States other than 4, 5, 9, 10 and 0xb are handled by d2_StepTutorialStateMachine, which belongs to another part of this slice.",
-    "The names for states 4, 5, 9, 10 and 0xb are derived from the transitions in this function. The game meaning of the third argument (0 and 1) is inferred from the paired open and close reports.",
+    "The names for states 4, 5, 9, 10 and 0xb derive from this function's transitions. The game meaning of the third argument (0 and 1) is inferred from the paired open and close reports.",
     "d2_AdvanceTutCh3BookCue and d2_CheckTutorialStep0x1a read the same record but do not change it."
   ]
 }

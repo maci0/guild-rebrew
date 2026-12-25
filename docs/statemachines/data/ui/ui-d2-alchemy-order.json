@@ -5,7 +5,7 @@
   "parent": "ui-dialog-loop",
   "subsystem": "ui",
   "kind": "sequence",
-  "summary": "Hires one of the alchemists offered for the player's country seat (Domizil). The player needs enough money and must not have an alchemist under contract yet. After a yes or no question the hiring is sent as a command, the screen keeps drawing until the command is answered, and on success the fee is charged. The function and file names say order; the game texts it shows are those of the alchemist contract (Alchimistenvertrag).",
+  "summary": "Hires one of the alchemists offered for the player's country seat (Domizil). The player needs enough money and must not have an alchemist under contract. After a yes or no question the hiring is sent as a command, the screen keeps drawing until it is answered, and on success the fee is charged. The function and file names say order; the game texts are those of the alchemist contract (Alchimistenvertrag).",
   "sources": [
     {
       "function": "d2_DispatchAlchemyOrder",
@@ -106,7 +106,7 @@
     {
       "id": "waiting",
       "label": "Waiting for the command",
-      "doc": "The hiring command is on its way. The screen keeps running with frame mask 0x20007 until the command has a status."
+      "doc": "The hiring command is on its way. The screen runs with frame mask 0x20007 until it has a status."
     },
     {
       "id": "placed",

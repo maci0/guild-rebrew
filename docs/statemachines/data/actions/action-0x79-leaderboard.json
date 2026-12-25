@@ -5,7 +5,7 @@
   "parent": "action-record-lifecycle",
   "subsystem": "actions",
   "kind": "fsm",
-  "summary": "World event of kind 0x79 that repeatedly ranks the players (gm_RankPlayers) and broadcasts the ranking with wealth (Vermoegen) and victory points (Gewinnpunkte) through nt_SendBroadcast. It broadcasts on each step during the day and pauses over night.",
+  "summary": "World event of kind 0x79 that ranks the players (gm_RankPlayers) and broadcasts the ranking with wealth (Vermoegen) and victory points (Gewinnpunkte) through nt_SendBroadcast on each step during the day, pausing over night.",
   "stateVar": "*(int*) (o + 0x70)",
   "sources": [
     {

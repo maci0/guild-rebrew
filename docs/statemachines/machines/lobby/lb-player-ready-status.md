@@ -38,7 +38,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Idle |  | initial | No ready request is being handled. |  |
 | Validate |  | choice | The server checks who is asking and what for. |  |
-| Refused | `2` | normal | The request is answered with a refusal to the sender only. The player's box does not change for anybody else. |  |
+| Refused | `2` | normal | Only the sender receives a refusal. The player's box does not change for anybody else. |  |
 | Stored and broadcast | `1` | normal | The ready mark is recorded and every lobby member receives the update, so the box changes on all screens. |  |
 
 ## Transitions
@@ -46,10 +46,10 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Idle | request |  | Validate | A player says that he is ready, or no longer ready. |  |  | `lb_ExPlayerReadyStatus:7` |
-| 1 | Validate | automatic | `in_game_or_leaving` | Refused | The sender is in no state to make lobby requests: it has not joined yet or the game already runs. The server logs 'invalid client state' and answers with a refusal (packet type 2). | `reply = 2` |  | `lb_ExPlayerReadyStatus:9` |
+| 1 | Validate | automatic | `in_game_or_leaving` | Refused | The sender may not make lobby requests: it has not joined yet or the game already runs. The server logs 'invalid client state' and answers with a refusal (packet type 2). | `reply = 2` |  | `lb_ExPlayerReadyStatus:9` |
 | 2 | Validate | automatic | `!own_id` | Refused | A player tried to set somebody else's ready mark. Players may only change their own. | `reply = 2` |  | `lb_ExPlayerReadyStatus:14` |
 | 3 | Validate | automatic | `value > 1` | Refused | The value is neither 'ready' nor 'not ready'. The server logs 'invalid client data'. | `reply = 2` |  | `lb_ExPlayerReadyStatus:20` |
-| 4 | Validate | automatic |  | Stored and broadcast | A valid request. The mark is stored and sent to every connection that is active and in the lobby. | `ready = value`<br>`reply = 1` | `srv_PutConnSCommand` | `lb_ExPlayerReadyStatus:24` |
+| 4 | Validate | automatic |  | Stored and broadcast | A valid request. The mark is stored and sent to every active connection in the lobby. | `ready = value`<br>`reply = 1` | `srv_PutConnSCommand` | `lb_ExPlayerReadyStatus:24` |
 | 5 | Refused | return |  | Idle | The server is done with this lobby request and returns to reading the player's socket. |  |  | `lb_ExPlayerReadyStatus:11` |
 | 6 | Stored and broadcast | return |  | Idle | The server is done with this lobby request and returns to reading the player's socket. |  |  | `lb_ExPlayerReadyStatus:45` |
 

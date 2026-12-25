@@ -72,8 +72,8 @@ stateDiagram-v2
 | In pool |  | initial | Not playing. sb_AllocVoice may hand the voice out when mask 0x10 is clear; it prefers the voice with the oldest last_start_tick. |  |
 | Allocated |  | normal | flags 0, repeat_interval 0, loop_count 1, sample handle initialised. |  |
 | Playing | `4` | normal | The sound is heard at its set loudness, without a fade. |  |
-| Fading in |  | normal | The sound is swelling up from silence to its set loudness. Mask 1 set. Volume = elapsed / sb_SampleFadeDuration * vol. |  |
-| Fading out |  | normal | The sound is dying away and will end when it is silent. Mask 2 set. Volume = (duration - elapsed) / duration * vol. When mask 1 is still set the fade in formula keeps being used until the duration is over. |  |
+| Fading in |  | normal | The sound swells from silence to its set loudness. Mask 1 set. Volume = elapsed / sb_SampleFadeDuration * vol. |  |
+| Fading out |  | normal | The sound dies away and ends when silent. Mask 2 set. Volume = (duration - elapsed) / duration * vol. While mask 1 is still set the fade in formula is used until the duration is over. |  |
 | Waiting to repeat |  | normal | Sample finished, repeat_interval is set and no stop bit is set. | [Voice timed repeat](voice-repeat-timer.md) |
 | Halted by reset |  | normal | AIL_stop_sample was called. vol 0x7f, pan 0x3f, last_start_tick 0. |  |
 | Ended | `8` | normal | Mask 8 set by an explicit stop. |  |
@@ -100,7 +100,7 @@ stateDiagram-v2
 | 15 | Fading in | tick |  | Fading in | The fade in continues: the loudness is raised in proportion to the time since the start. |  | `msx_SetSampleVolume` | `sb_UpdateVoices:32` |
 | 16 | Fading out | tick | `fade_over` | Ended | The fade out time is over. The sound is ended and the voice can be reused. | `flags = (flags \| 8) & ~3` | `msx_EndSample` | `sb_UpdateVoices:48` |
 | 17 | Fading out | tick |  | Fading out | The fade out continues: the loudness is lowered in proportion to the time since the stop request. |  | `msx_SetSampleVolume` | `sb_UpdateVoices:39` |
-| 18 | Playing | sample-done | `repeat_interval != 0 && loop_count != 1 && (flags & 0xe) == 0` | Waiting to repeat | The sample finished and the voice has a repeat interval, so it waits to play again. Used for sounds that recur at intervals. |  |  | `sb_UpdateVoices:61` |
+| 18 | Playing | sample-done | `repeat_interval != 0 && loop_count != 1 && (flags & 0xe) == 0` | Waiting to repeat | The sample finished and the voice has a repeat interval, so it waits to play again. |  |  | `sb_UpdateVoices:61` |
 | 19 | Playing | sample-done |  | In pool | On the next update the callback, if set, is called once and cleared. | `has_callback = 0` |  | `sb_UpdateVoices:78` |
 | 20 | Fading in | sample-done | `repeat_interval != 0 && loop_count != 1 && (flags & 0xe) == 0` | Waiting to repeat | A repeating sound that ends during its fade in also waits for its repeat: mask 1 is not part of the 0xe test. The fade in bit stays set and is cleared on the first update after the restart. |  |  | `sb_UpdateVoices:61` |
 | 21 | Fading in | sample-done |  | In pool | The sample finished while fading in. The end callback is called and the voice returns to the pool. | `has_callback = 0` |  | `sb_UpdateVoices:78` |
@@ -173,7 +173,7 @@ stateDiagram-v2
 ## Sub-machines
 
 - [sb_StartVoice start sequence](voice-start.md): sb_StartVoice makes sure the sample payload is loaded, picks the variation, selects the decoder by the entry type, hands the data to the sample handle, applies volume, pan and loop settings and starts the sample. Any failed step returns -1.
-- [Stop all voices with fade](voice-stop-all-fade.md): sb_StopAllVoices(duration) with a nonzero duration switches sb_UpdateVoices into a global mode. In that mode the normal per voice handling is skipped. Every playing voice is stopped once the duration has passed, and the mode ends on the first update that finds no playing voice.
+- [Stop all voices with fade](voice-stop-all-fade.md): sb_StopAllVoices(duration) with a nonzero duration switches sb_UpdateVoices into a global mode that skips the normal per voice handling. Every playing voice is stopped once the duration has passed, and the mode ends on the first update that finds no playing voice.
 - [Voice timed repeat](voice-repeat-timer.md): A voice started with a nonzero loopLimit plays its sample once and is started again repeat_interval ms after the update first saw it finished. repeat_start_tick is 0 until that first update.
 
 ## Notes

@@ -41,7 +41,7 @@ stateDiagram-v2
 | Amtsbewerbung dialog |  | normal | Shows the applicants for one office as up to four person cards and polls them every frame. The form is created on the first frame with an office record and redrawn when the number of applicants changes. | [Amtsbewerbung (office application) dialog](ui-d2-amtsbewerbung-dialog.md) |
 | Council session cutscene sequence |  | normal | Plays the yearly council sessions (Sitzungen) for the six office groups in the fixed order 6, 5, 4, 3, 2, 1 with the scenes Wohnsitz, Kirche, Rat, Diebe, Wache and Zunft. A group without human office holders is resolved silently. | [Council session cutscene sequence](ui-cut-office-sessions.md) |
 | High office privilege entry |  | normal | Entry for the special privilege of the four guild master titles (grade 0x1e to 0x21). After an eligibility check it routes to the dialog that belongs to the player's title. | [High office privilege entry](ui-d2-high-office-privilege-dialog.md) |
-| Title award popup |  | normal | Announces that a person received a title of the realm (Reichsamt). The action record is polled every frame. When its time has come a popup with fanfare and spoken address is created, and the record is freed once the player confirms it. | [Title award popup](ui-d2-title-award-popup.md) |
+| Title award popup |  | normal | Announces that a person received a title of the realm (Reichsamt). The action record is polled every frame. When its time has come a popup with fanfare and spoken address appears, and the player's confirmation frees the record. | [Title award popup](ui-d2-title-award-popup.md) |
 
 ## Transitions
 
@@ -80,8 +80,8 @@ stateDiagram-v2
 - [Amtsbewerbung (office application) dialog](ui-d2-amtsbewerbung-dialog.md): Shows the applicants for one office as up to four person cards and polls them every frame. The form is created on the first frame with an office record and redrawn when the number of applicants changes. Three buttons: apply, show the office list, show office info.
 - [Council session cutscene sequence](ui-cut-office-sessions.md): Plays the yearly council sessions (Sitzungen) for the six office groups in the fixed order 6, 5, 4, 3, 2, 1 with the scenes Wohnsitz, Kirche, Rat, Diebe, Wache and Zunft. A group without human office holders is resolved silently. Otherwise the scene is flown in, every open dismissal motion (slot kind 2) is presented and voted on, then every vacant office (slot kind 3) is filled by acclamation, by lot or by vote. Results are sent as office commands by the machine that hosts the event.
 - [High office privilege entry](ui-d2-high-office-privilege-dialog.md): Entry for the special privilege of the four guild master titles (grade 0x1e to 0x21). After an eligibility check it routes to the dialog that belongs to the player's title.
-- [Title award popup](ui-d2-title-award-popup.md): Announces that a person received a title of the realm (Reichsamt). The action record is polled every frame. When its time has come a popup with fanfare and spoken address is created, and the record is freed once the player confirms it.
+- [Title award popup](ui-d2-title-award-popup.md): Announces that a person received a title of the realm (Reichsamt). The action record is polled every frame. When its time has come a popup with fanfare and spoken address appears, and the player's confirmation frees the record.
 
 ## Notes
 
-- This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time.
+- A map of the parts below, showing what activates each. Parts that run independently of each other can be active at the same time in the game; the map follows one at a time.

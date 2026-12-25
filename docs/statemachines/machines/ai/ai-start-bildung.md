@@ -4,7 +4,7 @@ Generated from [`data/ai/ai-start-bildung.json`](../../data/ai/ai-start-bildung.
 
 [Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md) / [AI decision: choose and run one method](ai-decision-cycle.md)
 
-Pick callback of computer player method 4: education (Bildung), training one of the five talents stored at actor+0x80..0x84. It picks a random talent the actor can afford from its action points, makes sure the home holds the training item, and otherwise orders the item. An actor without a home first asks for one.
+Pick callback of computer player method 4: education (Bildung), training one of the five talents at actor+0x80..0x84. It picks a random talent affordable from the actor's action points and orders the training item if the home lacks it. An actor without a home first asks for one.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-start-bildung)
 
@@ -55,11 +55,11 @@ stateDiagram-v2
 | Not evaluated |  | initial | The callback has not been evaluated for this entity in the current AI turn. |  |
 | Rejected (returns 0) |  | normal | The method is not a candidate this turn. |  |
 | Top-level call? |  | choice | Education is only evaluated with request code 0. |  |
-| Has a home to learn in? |  | choice | Training happens in the residence. Entity kind 3 (the meaning of kind 3 is not established; such entities have no residence and use flag bits at +0x1e8 instead) are exempt. |  |
+| Has a home to learn in? |  | choice | Training happens in the residence. Entity kind 3 (meaning not established; such entities have no residence and use flag bits at +0x1e8 instead) is exempt. |  |
 | Named talent trainable? |  | choice | Training a talent costs 1, 2, 4, 6, 9 or 12 points for talent values below 42, 84, 126, 168, 210 and from 210 up. A privilege (ids 0x3a, 0x1a, 0x17, 0x18, 0x19 for talents 0..4) makes it one point cheaper. A talent at 252 is at its maximum. |  |
 | Any talent affordable? |  | choice | Training a talent costs 1, 2, 4, 6, 9 or 12 points for talent values below 42, 84, 126, 168, 210 and from 210 up. A privilege (ids 0x3a, 0x1a, 0x17, 0x18, 0x19 for talents 0..4) makes it one point cheaper. A talent at 252 is at its maximum. |  |
 | Can the talent be trained at home? |  | choice | Talents 2, 3 and 4 need a training item in the home: object 0x14, 0x17 and 0x15. Entities of kind 3 have no home and need a flag bit at +0x1e8 for these talents. |  |
-| Delegate to sub-method |  | choice | The request is offered to the method table. The answer of the method that takes it becomes the answer of this callback. |  |
+| Delegate to sub-method |  | choice | The request is offered to the method table. This callback returns the answer of the method that takes it. |  |
 | Selected (returns 4 or sub-method id) |  | normal | The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback. |  |
 
 ## Transitions
@@ -76,7 +76,7 @@ stateDiagram-v2
 | 7 | Has a home to learn in? | automatic | `req_type == 0xe` | Named talent trainable? | The incoming record already names a talent, so only that talent is priced. |  | `gm_CheckPrivilege` `he_StartHandlungSearch` | `0x00495b57` |
 | 8 | Has a home to learn in? | automatic |  | Any talent affordable? | All five talents are priced against the action points. |  | `gm_GetCitySkillAverage` `gm_CheckPrivilege` `he_StartHandlungSearch` | `0x00495c68` |
 | 9 | Named talent trainable? | automatic | `req_cost_ok && !req_maxed` | Selected (returns 4 or sub-method id) | The cost is written to the request (+0x10) and the method is accepted. | `ret = 4`<br>returns `4` |  | `0x00495c4e` |
-| 10 | Named talent trainable? | automatic |  | Rejected (returns 0) | The talent is at its maximum or fails the cost test. In the native this test passes when the cost is at least the action points, the opposite of the test in the main loop; the reason is not established. | returns `0` |  | `0x00495c17` |
+| 10 | Named talent trainable? | automatic |  | Rejected (returns 0) | The talent is at its maximum or fails the cost test. In the native this test passes when the cost is at least the action points, the opposite of the main loop's test; the reason is not established. | returns `0` |  | `0x00495c17` |
 | 11 | Any talent affordable? | automatic | `affordable == 0` | Rejected (returns 0) | The actor has too few action points for every talent, or all are at the maximum. | returns `0` |  | `0x00495de3` |
 | 12 | Any talent affordable? | automatic |  | Can the talent be trained at home? | A random affordable talent is chosen, starting from a random index. |  | `gm_RandomMod` | `0x00495df2` |
 | 13 | Can the talent be trained at home? | automatic | `kind3 && pick >= 2 && !flag_ok` | Rejected (returns 0) | A kind 3 entity lacks the flag for this talent. The meaning of the bits at +0x1e8 is not established. | returns `0` |  | `0x00495e35` |

@@ -4,7 +4,7 @@ Generated from [`data/ai/ai-start-upgrade-zunft.json`](../../data/ai/ai-start-up
 
 [Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md) / [AI decision: choose and run one method](ai-decision-cycle.md)
 
-Pick callback of computer player method 0x39: a guild master looks after the guild house (Zunfthaus). In order it tries a repair, a missing furnishing, and an extension to the next building type. The guild's own funds (object 0x142) pay a repair or an extension first; when they fall short the master donates from his treasury above a reserve of 80000. For a furnishing the test is the other way round: the purchase is delegated when the price reaches the fund value, and the master donates when the price is below it.
+Pick callback of computer player method 0x39: a guild master looks after the guild house (Zunfthaus). In order it tries a repair, a missing furnishing, and an extension to the next building type. The guild's own funds (object 0x142) pay a repair or an extension first; when they fall short the master donates from his treasury above a reserve of 80000. For a furnishing the test is reversed: the purchase is delegated when the price reaches the fund value, and the master donates when it is lower.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-start-upgrade-zunft)
 

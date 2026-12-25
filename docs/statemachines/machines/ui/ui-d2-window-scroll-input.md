@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-window-scroll-input.json`](../../data/ui/ui-d2-wi
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md)
 
-Turns the two scroll arrow buttons of a list window and the mouse wheel into scroll steps of one line.
+Turns a list window's two scroll arrow buttons and the mouse wheel into scroll steps of one line.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-window-scroll-input)
 

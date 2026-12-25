@@ -4,7 +4,7 @@ Generated from [`data/actions/he-start-pamphlet.json`](../../data/actions/he-sta
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md) / [Action 0x35 (HE_PAMPHLET) smear campaign](action-0x35-pamphlet.md)
 
-Create handler of the pamphlet (smear) action. It rejects a missing target, a fifth concurrent pamphlet and a protected target; otherwise it charges the actor, records the crime and arms the record. Kind 0x35 is HE_PAMPHLET (pamphlet) in he_ActionNames. Create step of the parent machine action-0x35-pamphlet.
+Create handler of the pamphlet (smear) action, kind 0x35, HE_PAMPHLET (pamphlet) in he_ActionNames. It rejects a missing target, a fifth concurrent pamphlet and a protected target; otherwise it charges the actor, records the crime and arms the record. Create step of action-0x35-pamphlet.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/he-start-pamphlet)
 

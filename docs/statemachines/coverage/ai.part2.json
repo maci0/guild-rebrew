@@ -20,7 +20,7 @@
   {
     "functions": ["ai_RunUseSeance"],
     "verdict": "stateless",
-    "reason": "The whole function is 'return 0' (GOLDTL only, 3 bytes, EXACT). It reads and writes no state. ai_RegisterGraveyardMethods registers it as the run callback of the Seance method, with ai_ComputeBaseActionScore as the score callback."
+    "reason": "The whole function is 'return 0' (GOLDTL only, 3 bytes, EXACT), without reading or writing state. ai_RegisterGraveyardMethods registers it as the Seance method's run callback, with ai_ComputeBaseActionScore as the score callback."
   },
   {
     "functions": ["ai_RunUseTrank"],
@@ -377,7 +377,7 @@
   {
     "functions": ["ai_StartUseSeance"],
     "verdict": "stateless",
-    "reason": "The whole function is 'return 0' (GOLDTL only, 3 bytes, EXACT). It reads and writes no state. ai_RegisterGraveyardMethods registers it as the start callback of the Seance method, with ai_ComputeBaseActionScore as the score callback."
+    "reason": "The whole function is 'return 0' (GOLDTL only, 3 bytes, EXACT), without reading or writing state. ai_RegisterGraveyardMethods registers it as the Seance method's start callback, with ai_ComputeBaseActionScore as the score callback."
   },
   {
     "functions": ["ai_StartVerfluchen"],

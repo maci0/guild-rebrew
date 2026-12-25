@@ -163,7 +163,7 @@
         "cm_RequestModifyHealth",
         "gm_RandomFloat01"
       ],
-      "doc": "The player can pay, so the action points are taken and the breakout is rolled. cm_RequestModifyHealth(player, -cost) is sent before the roll, so the cost is paid on failure too.",
+      "doc": "The player can pay the action points. cm_RequestModifyHealth(player, -cost) is sent before the breakout roll, so the cost is paid on failure too.",
       "src": "d2_AttemptThiefRescue:26"
     },
     {

@@ -4,7 +4,7 @@ Generated from [`data/lobby/lb-connection-lobby-state.json`](../../data/lobby/lb
 
 [Atlas](../../README.md) / [lobby](README.md) / [All systems of the game](../app/game-systems.md) / [Multiplayer lobby overview](lobby-overview.md)
 
-Each of the server's 8 connection slots carries a flag word that records how far a player has come: connected, introduced, in the lobby, joined, ready, in the game, or leaving. The lobby loop starts the game when the configured number of players is connected and all of them are ready.
+Each of the server's 8 connection slots carries a flag word recording how far a player has come: connected, introduced, in the lobby, joined, ready, in the game, or leaving. The lobby loop starts the game when the configured number of players is connected and all are ready.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/lb-connection-lobby-state)
 
@@ -118,8 +118,8 @@ stateDiagram-v2
 
 ## Notes
 
-- Other flag bits in the same word are transport state and are not modelled: 0x80 packet ready, 0x20 and 0x40 set by system messages 1 and 0xe during the game.
-- The start condition reads the slot count, not the joined count: connected_players counts every slot whose flag word is nonzero (ServerMainThread:76-82), and each of them must have 0x800 (ServerMainThread:87-99). A connection that has not joined therefore blocks the start.
+- Other flag bits in the word are transport state, not modelled: 0x80 packet ready, 0x20 and 0x40 set by system messages 1 and 0xe during the game.
+- The start condition reads the slot count, not the joined count: connected_players counts every slot with a nonzero flag word (ServerMainThread:76-82), and each must have 0x800 (ServerMainThread:87-99). A connection that has not joined therefore blocks the start.
 - While waiting, the server broadcasts its announce packet every 3000 ms with the current player count (ServerMainThread:107-111).
 - The start transition sets (flags & ~0x200) | 0x4004 on every slot with mask 1, including one that never set ready, although the condition before it excludes that case.
 - The server tells nobody when a connection drops without a leave request. cm_ClosePlayerConnection (cm_ClosePlayerConnection:1, SERVER 0x1000a2e0, EXACT) shuts the socket, clears the flag word, the id and 87 bytes of the slot and logs Connection dropped.; it sends nothing despite its comment. Its drop callers srv_ReceivePacketHeader (0x1000a340, EXACT, srv_ReceivePacketHeader:26,35,59,68) and srv_SendPlayerData (0x1000a490, EXACT, srv_SendPlayerData:21,29) only log the timeout or Winsock error first. The cleared slot drops out of the player count of the next announce packet and of the start condition. Whether the remaining clients detect the loss by other means is not traced here.

@@ -48,8 +48,8 @@ stateDiagram-v2
 | 0 | any state | registry | `reg_mode == 1` | 1 d3io_LOD_SWITCH | The registry asks for distance based switching. | `mode = 1` |  | `d3_ReadRegistryConfig:75` |
 | 1 | any state | registry | `reg_mode == 2` | 2 d3io_LOD_LOW | The registry asks for low detail models. | `mode = 2` |  | `d3_ReadRegistryConfig:78` |
 | 2 | any state | registry | `reg_mode == 4` | 4 d3io_LOD_HIGH | The registry asks for high detail models. | `mode = 4` |  | `d3_ReadRegistryConfig:81` |
-| 3 | any state | options | `opt_lod == 0` | 2 d3io_LOD_LOW | The player chose the low model detail option. If that is a change, the world scene reloads its models. | `reloads += mode != 2`<br>`mode = 2` | `d3_SelectSceneContext` `d3_ReloadSceneResources` | `d3_ApplyGraphicsOptions:33` |
-| 4 | any state | options | `opt_lod == 1` | 4 d3io_LOD_HIGH | The player chose the high model detail option. If that is a change, the world scene reloads its models. | `reloads += mode != 4`<br>`mode = 4` | `d3_SelectSceneContext` `d3_ReloadSceneResources` | `d3_ApplyGraphicsOptions:36` |
+| 3 | any state | options | `opt_lod == 0` | 2 d3io_LOD_LOW | The player chose the low model detail option. On a change the world scene reloads its models. | `reloads += mode != 2`<br>`mode = 2` | `d3_SelectSceneContext` `d3_ReloadSceneResources` | `d3_ApplyGraphicsOptions:33` |
+| 4 | any state | options | `opt_lod == 1` | 4 d3io_LOD_HIGH | The player chose the high model detail option. On a change the world scene reloads its models. | `reloads += mode != 4`<br>`mode = 4` | `d3_SelectSceneContext` `d3_ReloadSceneResources` | `d3_ApplyGraphicsOptions:36` |
 | 5 | any state | options |  | 0 No LOD selection | Any other option value leaves the local default 0, which is stored like the others. | `reloads += mode != 0`<br>`mode = 0` | `d3_SelectSceneContext` `d3_ReloadSceneResources` | `d3_ApplyGraphicsOptions:38` |
 
 ## Events

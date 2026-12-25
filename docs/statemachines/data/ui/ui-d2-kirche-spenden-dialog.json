@@ -109,7 +109,7 @@
     {
       "id": "refused",
       "label": "Refusal text shown",
-      "doc": "The player is too poor to donate. Only an explanation is shown and the player can dismiss it. Text 0x1987. No slider and no buttons exist, the element ids stay -1."
+      "doc": "The player is too poor to donate and can only dismiss an explanation (text 0x1987). No slider and no buttons exist, the element ids stay -1."
     },
     {
       "id": "open",
@@ -146,7 +146,7 @@
       "to": "rejected",
       "guard": "!building_ok",
       "src": "d2_RunKircheSpendenDialog:42",
-      "doc": "There is no church record or the church has no owner, so there is nobody to donate to."
+      "doc": "There is no church record or owner, so there is nobody to donate to."
     },
     {
       "from": "precheck",
@@ -257,7 +257,7 @@
         "gm_ConvertUnitsToAmount",
         "gm_CheckEntityStock"
       ],
-      "doc": "The player pressed donate but holds less money than the chosen amount. gm_CheckEntityStock shows text 0x75 in a message box; nothing is sent and the dialog stays open."
+      "doc": "The player pressed donate but holds less money than chosen. gm_CheckEntityStock shows text 0x75 in a message box; nothing is sent and the dialog stays open."
     },
     {
       "from": "open",
@@ -290,6 +290,6 @@
     }
   ],
   "notes": [
-    "GOLD reads the entities from g_slot_table and the T&L clients from gm_EntitySlotTable, both through macros. The control flow in the C body is shared by all three editions (all RELOC)."
+    "Through macros, GOLD reads the entities from g_slot_table and the T&L clients from gm_EntitySlotTable. All three editions (all RELOC) share the control flow in the C body."
   ]
 }

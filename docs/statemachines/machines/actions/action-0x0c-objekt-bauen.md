@@ -43,7 +43,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | 0 Wait for start | `0` | initial | The order exists but the object has not been requested yet. The action waits one minute after creation. |  |
 | 1 Wait for create command | `1` | normal | Command id in +0xc8. |  |
-| 2 Building | `2` | normal | Object id in +0xb8, limit 0x20 in +0xc0, counter 0 in +0xc4 (set at 0x00573b44). Nothing counts the counter up, so the action stays in this state and polls once per minute without end; this looks like a bug of the original. |  |
+| 2 Building | `2` | normal | Object id in +0xb8, limit 0x20 in +0xc0, counter 0 in +0xc4 (set at 0x00573b44). Nothing raises the counter, so the action polls once per minute in this state without end; this looks like a bug of the original. |  |
 | -2 Owner invalid | `-2` | normal | The character who ordered the object no longer exists, so the order is void. Set by he_CancelInvalidBuildingAction; the next dispatch removes the record. |  |
 | Freed |  | final | The building order is over, either with the finished object or without one. he_FreeAction cleared the record. |  |
 
@@ -87,6 +87,6 @@ stateDiagram-v2
 
 ## Notes
 
-- he_RunAction0x0c never increments +0xc4: state 2 sets it to 0 at 0x00573b44 and neither the game sources nor the native code (searched by the maintainer) contain a writer that counts it up, so progress_done never becomes true and state 2 never ends. It looks like a bug of the original.
+- he_RunAction0x0c never increments +0xc4: state 2 sets it to 0 at 0x00573b44 and neither the game sources nor the native code (searched by the maintainer) raise it, so progress_done never becomes true and state 2 never ends. It looks like a bug of the original.
 - State -1 is freed like -2 (he_RunAction0x0c:49) but no writer of -1 for this kind was found; it is left out of the state list.
-- In state 2 the loop at he_RunAction0x0c:38-46 leaves at once after he_FreeAction (the break exits the do-while), so the freed record is not read again.
+- In state 2 the break at he_RunAction0x0c:38-46 leaves the do-while at once after he_FreeAction, so the freed record is not read again.

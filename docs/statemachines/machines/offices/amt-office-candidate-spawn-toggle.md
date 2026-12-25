@@ -4,7 +4,7 @@ Generated from [`data/offices/amt-office-candidate-spawn-toggle.json`](../../dat
 
 [Atlas](../../README.md) / [offices](README.md) / [All systems of the game](../app/game-systems.md) / [Offices and court overview](offices-overview.md) / [Outside candidates for unwanted offices](amt-office-npc-candidate.md)
 
-A static value that alternates between 0 and 1 on every outside candidate spawned, so that consecutive candidates alternate in gender. It starts at 2, which means not yet seeded, and is seeded with a random 0 or 1 on first use.
+A static value alternating between 0 and 1 on every outside candidate spawned, so that consecutive candidates alternate in gender. It starts at 2 (not yet seeded) and is seeded with a random 0 or 1 on first use.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/amt-office-candidate-spawn-toggle)
 
@@ -66,6 +66,6 @@ stateDiagram-v2
 
 ## Notes
 
-- The last argument of cm_RequestAllocSpieler is the gender of the new character: gm_AllocSpieler writes it to byte +9, and the value 2 makes it roll gm_RandomMod(2) instead (gm_AllocSpieler:235-239, SERVER 0x10018850 EXACT). The toggle therefore alternates the gender of outside candidates; amt_InitOfficeHolders passes 0, 1 or 2 (random) in the same position.
+- The last argument of cm_RequestAllocSpieler is the gender of the new character: gm_AllocSpieler writes it to byte +9, and the value 2 makes it roll gm_RandomMod(2) instead (gm_AllocSpieler:232-236, SERVER 0x10018850 EXACT). The toggle therefore alternates the gender of outside candidates; amt_InitOfficeHolders passes 0, 1 or 2 (random) in the same position.
 - The value is not saved. It restarts at 2 with each program start.
 - When amt_GetRankLimits fails the function returns before touching the value.

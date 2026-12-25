@@ -117,7 +117,7 @@
       "id": "kind0",
       "label": "Kind 0 block",
       "value": "0",
-      "doc": "The record holds a visibility flag byte, one dword, the position and two more vectors stored at +0x5c and +0x90. No rotation is read; the rotation set later is the one the spawned object already has."
+      "doc": "The record holds a visibility flag byte, one dword, the position and two more vectors stored at +0x5c and +0x90. No rotation is read; the rotation set later is the spawned object's own."
     },
     {
       "id": "light",
@@ -319,7 +319,7 @@
         "d3_RegisterSceneObject"
       ],
       "src": "rd_object:315",
-      "doc": "The object has children, which are read and attached below it. A root object that is not a placeholder is then registered with the scene."
+      "doc": "The object's children are read and attached below it. A root object that is not a placeholder is then registered with the scene."
     },
     {
       "from": "children",
@@ -359,7 +359,7 @@
         "d3_RegisterSceneObject"
       ],
       "src": "rd_object:322",
-      "doc": "More objects follow on the same level, which are read and chained to this one. A placeholder is registered with the scene."
+      "doc": "More objects on the same level are read and chained to this one. A placeholder is registered with the scene."
     },
     {
       "from": "siblings",

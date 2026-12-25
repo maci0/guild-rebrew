@@ -7,9 +7,9 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 
-/* Builds the animation stream name from the object name, loads the stream when
- * it is absent and attaches it, falling back to loading a whole object
- * animation named "<prefix><name>.oam" when no stream context is set. */
+/* Builds the animation stream name from the object name, loads the stream when absent and attaches
+ * it. When no stream context is set, falls back to loading a whole object animation named
+ * "<prefix><name>.oam". */
 /* ADDRESS: GOLD 0x00411960 */
 /* ADDRESS: GOLDTL 0x00412f10 */
 /* ADDRESS: GOLDDETL 0x00411680 */
@@ -46,12 +46,10 @@ int d3_ApplyObjectAnimation(char* obj, char* name, int flags)
 			}
 		}
 #else
-		/* Block fill: zero (or, for the value variant, fill with the low byte
-		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
-		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
-		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
-		 * it sees used. Asm because the original likely used an inline asm
-		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		/* Block fill: sets the ebx bytes at edi to zero (value variant: to the low byte of eax),
+		 * bytewise up to a 4-byte boundary, then dwords, then the tail. Clobbers eax, ebx, ecx and
+		 * edi; the compiler saves the ebx and edi it sees used. Asm because the original likely
+		 * used an inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
 		 * (docs/handwritten-asm.md). */
 		/* clang-format off */
 		__asm {

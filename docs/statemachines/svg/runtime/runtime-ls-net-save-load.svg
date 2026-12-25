@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1694 1632" width="1694" height="1632" role="img" aria-labelledby="t d" data-machine="runtime-ls-net-save-load" data-key="97af5b734bab" data-body="0 74 1694 1558">
-<title id="t">Network save game load</title><desc id="d">ls_WaitAndLoadNetSave is the client side of joining a multiplayer game. It waits until the save game sent by the host has arrived completely in cm_LoadBuf, opens that buffer as a memory stream and reads the game state block by block in a fixed order. Any block that fails ends the load. The file sits under Units/vfs by address, it is save game code.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1694 1632" width="1694" height="1632" role="img" aria-labelledby="t d" data-machine="runtime-ls-net-save-load" data-key="06c6d5bd2bff" data-body="0 74 1694 1558">
+<title id="t">Network save game load</title><desc id="d">ls_WaitAndLoadNetSave is the client side of joining a multiplayer game. It waits until the host's save game has arrived completely in cm_LoadBuf, opens that buffer as a memory stream and reads the game state block by block in a fixed order. Any failing block ends the load. The file sits under Units/vfs by address but is save game code.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

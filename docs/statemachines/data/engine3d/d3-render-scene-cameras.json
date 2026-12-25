@@ -195,7 +195,7 @@
         "busy = 0"
       ],
       "src": "0x00444494",
-      "doc": "Nothing is selected in the editor, which is the case in normal play: no status text."
+      "doc": "Nothing is selected in the editor, as in normal play: no status text."
     },
     {
       "from": "info",

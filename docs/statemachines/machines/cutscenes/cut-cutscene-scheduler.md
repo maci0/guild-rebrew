@@ -59,7 +59,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Planned | hour-before | `is_owner && (flags & 5) == 0 && invited == 0` | Checking participants | One hour before the event the hosting machine starts the attendance check. |  | `cut_CutsceneReady` | `cut_UpdateCutscenes:15` |
 | 1 | Checking participants | automatic | `ready == -1` | Planned | The old host cannot lead the event any more. A new host was requested, so the event is tried again five minutes later. | `delay = delay + 5 + (late_hour ? 540 : 0)` | `gm_AddTime` | `cut_UpdateCutscenes:18` |
-| 2 | Checking participants | automatic | `ready == 0` | Planned | Somebody is still busy in another scene. The event moves by half an hour, and by nine more hours if that would be at night. | `delay = delay + 30 + (late_hour ? 540 : 0)` | `gm_AddTime` | `cut_UpdateCutscenes:25` |
+| 2 | Checking participants | automatic | `ready == 0` | Planned | Somebody is still busy in another scene. The event moves by half an hour, plus nine hours if that would be at night. | `delay = delay + 30 + (late_hour ? 540 : 0)` | `gm_AddTime` | `cut_UpdateCutscenes:25` |
 | 3 | Checking participants | automatic | `has_check && check_ok == 0` | Removed | The event has lost its point, for example because the defendant died. It is cancelled on all machines. |  | `cm_RequestRemoveCutscene` | `cut_UpdateCutscenes:32` |
 | 4 | Checking participants | automatic |  | Announced | Everybody can attend, so the event stays on the calendar. | `invited = 1` |  | `cut_UpdateCutscenes:32` |
 | 5 | Planned | due | `(flags & 5) == 0` | Deciding at the due time | The time has come on a machine that does not host the event, or the host check was never needed. |  |  | `cut_UpdateCutscenes:44` |
@@ -105,7 +105,7 @@ stateDiagram-v2
 ## Sub-machines
 
 - [Attendance check before a cutscene](cut-cutscene-ready.md): The hosting machine checks that all participants of a planned cutscene can attend. Busy participants are struck off or make the event wait, an absent host is replaced, and at the end all machines have to confirm that they are ready.
-- [Cutscenes played at the round change](cut-pending-cutscenes.md): At the end of a round the game plays all cutscenes marked with flag 1 for the local player, one after another in the order in which they were created. Events the player does not take part in are dropped.
+- [Cutscenes played at the round change](cut-pending-cutscenes.md): At the end of a round the game plays all cutscenes marked with flag 1 for the local player, one after another in order of creation. Events without the player are dropped.
 - [Playing one cutscene](cut-execute-cutscene.md): Frame around every cutscene. It decides whether the local player sees the scene or only its result is computed, freezes the world, opens the text window, calls the handler of the event type, and puts the world back afterwards.
 
 ## Notes

@@ -1,45 +1,38 @@
 /* gm_ChangePlayerIdentityImpl - identity swap between two dynasty records.
  *
- * Two 0x21c-byte stack copies are built: rec_a from the destination record
- * patched with the source header, rec_b from the source record patched with
- * the destination header. rec_a is written to the chain slot of g_slot_table
- * (0x100358a0), rec_b to the destination slot. The object chains at slot+0x178
- * are re-parented, the 0x300 x 8 id table at 0x100358fc has the two ids
- * swapped, and the record left in the chain slot is released.
+ * Two 0x21c-byte stack copies are built: rec_a from the destination record patched with the source
+ * header, rec_b from the source record patched with the destination header. rec_a is written to the
+ * chain slot of g_slot_table (0x100358a0), rec_b to the destination slot. The object chains at
+ * slot+0x178 are re-parented, the 0x300 x 8 id table at 0x100358fc has the two ids swapped, and the
+ * record left in the chain slot is released.
  *
- * The third parameter is unreferenced; the swap partner is parameter two.
- * Frame: sub esp,0x44c plus four callee-saved pushes; rec_a at [esp+0x24],
- * rec_b at [esp+0x240].
+ * The third parameter is unreferenced; the swap partner is parameter two. Frame: sub esp,0x44c plus
+ * four callee-saved pushes; rec_a at [esp+0x24], rec_b at [esp+0x240].
  *
- * Five dword slots live below rec_a. Tracking esp through the unbalanced
- * pushes they are: 0x10 counter, 0x14 to_slot (stored 16-bit wide), 0x18 the
- * first gm_GetOppositeStatIndex result, 0x1c chain, 0x20 stat_ent. chain and
- * the gm_WalkEntityChain result are separate values: chain indexes the slot
- * table and is the return value, while the walk result is only stored to
- * 0x10035a48. Merging them loses a slot and shrinks the frame to 0x448.
+ * Five dword slots live below rec_a. Tracking esp through the unbalanced pushes they are: 0x10
+ * counter, 0x14 to_slot (stored 16-bit wide), 0x18 the first gm_GetOppositeStatIndex result, 0x1c
+ * chain, 0x20 stat_ent. chain and the gm_WalkEntityChain result are separate values: chain indexes
+ * the slot table and is the return value, while the walk result is only stored to 0x10035a48.
+ * Merging them loses a slot and shrinks the frame to 0x448.
  *
- * chain is unsigned short, and the local gm_WalkEntityChain prototype narrows
- * its parameter to match. An int chain widens the argument with an extra xor
- * and needs a chain &= 0xffff mask before the slot indexing; the 16-bit local
- * spills as a dword and reloads through the target's own and ebp,0xffff. The
- * pushed value is unchanged either way, since a 0..0xffff unsigned short
- * promotes to the same int. The definition in spiel622.c takes int.
+ * chain is unsigned short, and the local gm_WalkEntityChain prototype narrows its parameter to
+ * match. An int chain widens the argument with an extra xor and needs a chain &= 0xffff mask before
+ * the slot indexing; the 16-bit local spills as a dword and reloads through the target's own and
+ * ebp,0xffff. The pushed value is unchanged, since a 0..0xffff unsigned short promotes to the same
+ * int. The definition in spiel622.c takes int.
  *
- * The 0x18 slot only appears when the second gm_GetOppositeStatIndex call sits
- * directly in the comparison. Naming its result in a local coalesces the two
- * calls into one register and drops the mov edx,eax.
+ * The 0x18 slot only appears when the second gm_GetOppositeStatIndex call sits directly in the
+ * comparison. Naming its result in a local coalesces the two calls into one register and drops the
+ * mov edx,eax.
  *
- * The building scan indexes with i * 0xa9 over a plain i++ counter, not an
- * i += 0xa9 byte offset: the multiply is what gives the counter the SIB base
- * role in mov al,[edi+ecx] / lea esi,[edi+ecx].
+ * The building scan indexes with i * 0xa9 over a plain i++ counter, not an i += 0xa9 byte offset:
+ * the multiply gives the counter the SIB base role in mov al,[edi+ecx] / lea esi,[edi+ecx].
  *
- * The rec_a header patch order is +4, +0, +2, +0xd, +0x170. That order decides
- * which loads msvc6 hoists above the rep movsd (byte [ebp+2] and word [ebp],
- * not the dword [ebp+4]).
+ * The rec_a header patch order (+4, +0, +2, +0xd, +0x170) decides which loads msvc6 hoists above
+ * the rep movsd (byte [ebp+2] and word [ebp], not the dword [ebp+4]).
  *
- * gm_AddObjekt takes the owner id out of rec_a+4 (target loads
- * [esp+0x30] with two arguments already pushed), not the to_id parameter.
- */
+ * gm_AddObjekt takes the owner id out of rec_a+4 (target loads [esp+0x30] with two arguments
+ * already pushed), not the to_id parameter. */
 
 #include "rebrew_globals.h"
 #include "rebrew_types.h"

@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1640 726" width="1640" height="726" role="img" aria-labelledby="t d" data-machine="ui-d2-sabotage-dialog" data-key="24e30e8d29c5" data-body="0 74 1640 652">
-<title id="t">Sabotage order dialog</title><desc id="d">Modal confirmation for sabotaging a building. It computes the price, runs seven prechecks that return 0 (five of them with a message box), then shows a scroll form with one order entry. Choosing the entry sends action 0x19 and closes with result 1.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1640 726" width="1640" height="726" role="img" aria-labelledby="t d" data-machine="ui-d2-sabotage-dialog" data-key="29978942625a" data-body="0 74 1640 652">
+<title id="t">Sabotage order dialog</title><desc id="d">Modal confirmation for sabotaging a building. It computes the price, runs seven prechecks that return 0 (five with a message box), then shows a scroll form with one order entry. Choosing it sends action 0x19 and closes with result 1.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

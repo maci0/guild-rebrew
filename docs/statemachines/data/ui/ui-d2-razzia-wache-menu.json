@@ -92,7 +92,7 @@
     {
       "id": "menu",
       "label": "Menu loop",
-      "doc": "The room is on screen. The player can click its objects and contact points, each of which opens its own dialog. Frame mask 0x67fff."
+      "doc": "The player can click the room's objects and contact points, each of which opens its own dialog. Frame mask 0x67fff."
     },
     {
       "id": "closed",

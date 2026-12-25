@@ -50,16 +50,15 @@ extern char* gm_RichterEvangelisch;
 extern char* gm_DuelistEquippedItems[8];
 #endif
 
-/* ls_LoadEntities -- deserializes the static-entity table from the save
- * stream.  Reads the header (2-byte id/count slot reused for the per-record
- * id read, 4-byte header field living in the ctx arg slot, extra fields),
- * then loops `header_field` times reading one entity record (0x21c stride)
+/* ls_LoadEntities -- deserializes the static-entity table from the save stream. Reads the header
+ * (2-byte id/count slot reused for the per-record id read, 4-byte header field living in the ctx
+ * arg slot, extra fields), then loops `header_field` times reading one entity record (0x21c stride)
  * with version-gated sections.
  *
- * Byte-match note: RELOC 2268/2268.  The reference reuses ONE local slot
- * for the initial 2-byte read and the per-iteration id read (so the C uses a
- * single `id` variable), bounds the loop with `header_field`, and allocates
- * header_field to the dead ctx arg slot (sub esp,0xc -- 3 frame dwords). */
+ * Byte-match note: RELOC 2268/2268. The reference reuses ONE local slot for the initial 2-byte read
+ * and the per-iteration id read (hence the single `id` variable), bounds the loop with
+ * `header_field`, and allocates header_field to the dead ctx arg slot (sub esp,0xc -- 3 frame
+ * dwords). */
 
 extern int g_save_info[2];
 
@@ -999,12 +998,12 @@ int ls_SaveDynamicEntities(void* f)
 	return 1;
 }
 
-/* Client-only (TL 0x51f480, discarded): writes the player slots that ls_LoadEntities reads back, after
- * the slot count and the ids of the records the header pointers name (-1 for none). Two fields follow
- * the server's loader, not the client's: the client writes its local player slot (0x774970) first, and
- * the server reads that field into a local because it has no such variable; and the client writes the
- * fields at slot + 0x54 and + 0x18c less 0x59a and 0x639, which its loader adds back and the server's
- * loader does not. */
+/* Client-only (TL 0x51f480, discarded): writes the player slots that ls_LoadEntities reads back,
+ * after the slot count and the ids of the records the header pointers name (-1 for none). Two
+ * fields follow the server's loader, not the client's: the client writes its local player slot
+ * (0x774970) first, which the server reads into a local because it has no such variable; and the
+ * client writes the fields at slot + 0x54 and + 0x18c less 0x59a and 0x639, which its loader adds
+ * back and the server's does not. */
 /* ADDRESS: GOLD 0x0051a4e0 */
 /* ADDRESS: GOLDTL 0x0051f480 */
 /* ADDRESS: GOLDDETL 0x00508750 */
@@ -3357,13 +3356,9 @@ int ls_LoadClientBuildingEntityState(void* stream)
 }
 #endif
 
-/* Loads building entity state from a save file. Reads
- * building type, owner, upgrade level, and production
- * state for each building entity. */
+/* Loads each building entity's type, owner, upgrade level, and production state from a save file. */
 
-/* Loads town-level data from a save file. Reads town name,
- * treasury, population, building counts, and political
- * state (offices, elections). */
+/* Loads town name, treasury, population, building counts, and political state (offices, elections) from a save file. */
 
 #include "../../Units/Error/error.h"
 #include "../../Units/m_alloc/m_alloc.h"
@@ -3378,29 +3373,26 @@ int ls_LoadClientBuildingEntityState(void* stream)
 int ahm_AllocAhmInfo(void* stream, int slot);
 /* The box-buffer pointer is declared by bk_box.h. */
 
-/* Loads graveyard-specific data from a save file. Reads
- * production slots, worker assignments, and field states
- * for graveyard buildings.
+/* Loads production slots, worker assignments, and field states of graveyard buildings from a save
+ * file.
  *
  * Shape notes (whole-image linked residue 5404 -> 4740 over the byte-offset form):
- * - The outer loop, the 0x1e arm and the aux loop are counted index loops
- *   (`ptr + i * 0xa9`; `base + i * 0x18 + N` with `i < 0x40`;
- *   `buf + i * 0x60 + N`).  Strength reduction then gives the reference's
- *   `xor ebx,ebx` / `lea [ebx+edx+N]` induction, its `mov ecx,ebx;
- *   add ecx,edx` first site, `lea esi,[edx+ecx]`, and `xor esi,esi` inside
- *   the aux guard.  Byte-offset loops (`i += 0x18`) put the load on the left
- *   of every address sum and lose 2 bytes at the first site.
- * - The state block is `memset` + `|= 1` (archived docs/msvc6-c-shapes.md section 71).
- *   Its extra candidates are what give the -1 sentinel `ebp` (`or ebp,-1` once,
- *   three `mov [..],ebp`), so the field reads need no `volatile` any more; with
- *   the plain loads the scheduler also hoists each load above the pushes, as
- *   the reference does.
- * - The state block addresses `esi + 0x99` directly (no `state_ptr` local).
- *   That lets c2 prove `[eax]` and `[esi+0xa5]` disjoint without /Ow, which
- *   is what places the 0xa5 store inside the `|= 1` read-modify-write.
- * - Byte-exact at the link under the default `/O2 /Gd` (measured, whole-image
- *   .text 4740 -> 4735).  Under `/O2 /Gd /Ow` the 0x4b-0x4d arm emits
- *   `add esp,8` before `mov [ebx],eax` (the stores stop aliasing), 5 bytes. */
+ * - The outer loop, the 0x1e arm and the aux loop are counted index loops (`ptr + i * 0xa9`; `base
+ *   + i * 0x18 + N` with `i < 0x40`; `buf + i * 0x60 + N`). Strength reduction then gives the
+ *   reference's `xor ebx,ebx` / `lea [ebx+edx+N]` induction, its `mov ecx,ebx;
+ *   add ecx,edx` first site, `lea esi,[edx+ecx]`, and `xor esi,esi` inside the aux guard.
+ *   Byte-offset loops (`i += 0x18`) put the load on the left of every address sum and lose 2 bytes
+ *   at the first site.
+ * - The state block is `memset` + `|= 1` (archived docs/msvc6-c-shapes.md section 71). Its extra
+ *   candidates give the -1 sentinel `ebp` (`or ebp,-1` once, three `mov [..],ebp`), so the field
+ *   reads no longer need `volatile`; with plain loads the scheduler also hoists each load above the
+ *   pushes, as in the reference.
+ * - The state block addresses `esi + 0x99` directly (no `state_ptr` local). That lets c2 prove
+ *   `[eax]` and `[esi+0xa5]` disjoint without /Ow, which places the 0xa5 store inside the `|= 1`
+ *   read-modify-write.
+ * - Byte-exact at the link under the default `/O2 /Gd` (measured, whole-image .text 4740 -> 4735).
+ *   Under `/O2 /Gd /Ow` the 0x4b-0x4d arm emits `add esp,8` before `mov [ebx],eax` (the stores stop
+ *   aliasing), 5 bytes. */
 
 /* ADDRESS: SERVER 0x100128f0 */
 /* ADDRESS: SERVERDE 0x10011620 */
@@ -5885,10 +5877,9 @@ int he_StartHandlungSearch(int, int, int);
 void d3_UpdateBuildStageMeshes(char*);
 extern char he_EventDispatchHandlers[];
 
-/* Relink the world state after a savegame was loaded: the ids stored in the
- * entity, object, action, deal and command tables are turned back into
- * pointers, the objects are chained to their parents again, and the actions
- * with scene state run their handler once. */
+/* Relink the world state after loading a savegame: the ids stored in the entity, object, action,
+ * deal and command tables become pointers again, the objects are chained to their parents, and the
+ * actions with scene state run their handler once. */
 /* ADDRESS: GOLDTL 0x00525670 */
 /* ADDRESS: GOLD 0x005206e0 */
 /* ADDRESS: GOLDDETL 0x0050e940 */

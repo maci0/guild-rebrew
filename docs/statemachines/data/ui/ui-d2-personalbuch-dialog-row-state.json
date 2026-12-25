@@ -163,7 +163,7 @@
         "gm_GetEntityRelation",
         "d2_SetElementValue"
       ],
-      "doc": "The place stays filled and the relation bar is updated. If another worker moved into this place, the old portrait, gauge and extra elements are destroyed first (0x005b9448) and rebuilt."
+      "doc": "The place stays filled and the relation bar is updated. If another worker moved in, the old portrait, gauge and extra elements are first destroyed (0x005b9448), then rebuilt."
     },
     {
       "from": "s1",
@@ -174,7 +174,7 @@
         "has_portrait = 0"
       ],
       "src": "0x005b967c",
-      "doc": "The worker left and a replacement hire is already running; the row switches to the pending text. The old elements were destroyed by the changed record check at 0x005b9448."
+      "doc": "The worker left and a replacement hire is already running; the row switches to the pending text. The changed record check at 0x005b9448 destroyed the old elements."
     },
     {
       "from": "s1",

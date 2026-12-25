@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 963 534" width="963" height="534" role="img" aria-labelledby="t d" data-machine="ui-d2-taschendiebstahl-order-dialog" data-key="664748712c54" data-body="0 74 963 460">
-<title id="t">Angriff (attack) order dialog from the city map</title><desc id="d">Two button dialog that sends the selected characters of the visited building to attack a target building, packet type 0x49 (HE_ANGRIFF). If such an attack on the same target already exists, the selected characters join it instead. The functions and the form file locations\diebesgilde\taschendiebstahl are named after Taschendiebstahl (pickpocketing), but the order sent is kind 0x49, HE_ANGRIFF; pickpocketing is kind 0x61.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 963 534" width="963" height="534" role="img" aria-labelledby="t d" data-machine="ui-d2-taschendiebstahl-order-dialog" data-key="ad53438cfb8d" data-body="0 74 963 460">
+<title id="t">Angriff (attack) order dialog from the city map</title><desc id="d">Two button dialog that sends the selected characters of the visited building to attack a target building, packet type 0x49 (HE_ANGRIFF). If such an attack on the target already exists, they join it instead. The functions and the form file locations\diebesgilde\taschendiebstahl are named after Taschendiebstahl (pickpocketing), but that is kind 0x61.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

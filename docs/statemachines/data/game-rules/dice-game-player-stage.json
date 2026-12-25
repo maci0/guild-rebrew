@@ -164,7 +164,7 @@
         "cm_RequestTransferCurrencyNoKill",
         "gm_AdvanceDiceStage"
       ],
-      "doc": "The player pays the second stake and keeps the dice as they are. Allowed by table edge 2 at 0x006641b0.",
+      "doc": "The player pays the second stake and keeps the dice. Allowed by table edge 2 at 0x006641b0.",
       "src": "gm_ExecuteDiceStage:23"
     },
     {
@@ -211,7 +211,7 @@
         "cm_RequestTransferCurrencyNoKill",
         "gm_AdvanceDiceStage"
       ],
-      "doc": "The player pays the second stake and keeps the dice as they are. Allowed by table edge 5 at 0x006641c8.",
+      "doc": "The player pays the second stake and keeps the dice. Allowed by table edge 5 at 0x006641c8.",
       "src": "gm_ExecuteDiceStage:23"
     },
     {
@@ -241,7 +241,7 @@
         "cm_RequestTransferCurrencyNoKill",
         "gm_AdvanceDiceStage"
       ],
-      "doc": "The player pays the second stake and keeps the dice as they are. Allowed by table edge 7 at 0x006641d8.",
+      "doc": "The player pays the second stake and keeps the dice. Allowed by table edge 7 at 0x006641d8.",
       "src": "gm_ExecuteDiceStage:23"
     },
     {

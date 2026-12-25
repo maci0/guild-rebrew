@@ -44,7 +44,7 @@ stateDiagram-v2
 | Formula playback |  | normal | The incantation is shown before the result. | [Seance formula playback](ui-d2-seance.md) |
 | Outcome roll |  | choice | The game decides whether the spirit appears and what it gives. |  |
 | Result shown |  | normal | The player reads what the spirit did and hears the matching voice line. Form Locations\Friedhof\Friedhof, frame mask 0x777c7. Voice GEIST_KOMMT or GEIST_KOMMT_NICHT with a random variant 0 to 7. |  |
-| Closed |  | final | The result screen is removed and the crypt scene script is stopped. d2_DestroyForm, then evt_RequestScriptExit when the script is running. |  |
+| Closed |  | final | The result screen is removed (d2_DestroyForm), then evt_RequestScriptExit stops the crypt scene script when it is running. |  |
 
 ## Transitions
 
@@ -53,11 +53,11 @@ stateDiagram-v2
 | 0 | Not running | enter |  | Formula playback | The spirit's voice is selected and the incantation starts. | `outcome = -1`<br>`close_requested = 0` | `d3snd_SelectVoiceCode` `d2_RunSeance` | `d2_RunSeanceDialog:14` |
 | 1 | Formula playback | ritual-done |  | Outcome roll | The game looks for the player's most wanted crime target and rolls for the spirit's appearance; a higher seance bonus makes success more likely. |  | `gm_FindMostWantedCrimeTarget` `gv_CalcSeanceBonus` `gm_RandomFloat01` `d2_LoadForm` | `d2_RunSeanceDialog:16` |
 | 2 | Outcome roll | automatic | `roll_fail` | Result shown | The spirit does not come. The player gets nothing. | `outcome = 2` | `io_AppendText` `d3snd_QueueSound` | `d2_RunSeanceDialog:55` |
-| 3 | Outcome roll | automatic | `target_found` | Result shown | The spirit reveals evidence: up to 4 pieces of evidence against the target are linked to the player. gm_IncreaseEntityStat(local slot, 1). | `outcome = 0` | `cm_RequestLinkEvidence` `gm_IncreaseEntityStat` `io_AppendText` `d3snd_QueueSound` | `d2_RunSeanceDialog:36` |
-| 4 | Outcome roll | automatic |  | Result shown | The spirit comes but there is nobody to accuse, so it leaves a money gift instead. Amount (gm_RandomMod(0x200) + 0x200) << 5. | `outcome = 1` | `cm_RequestMoveCredits` `io_AppendText` `d3snd_QueueSound` | `d2_RunSeanceDialog:44` |
+| 3 | Outcome roll | automatic | `target_found` | Result shown | The spirit links up to 4 pieces of evidence against the target to the player. gm_IncreaseEntityStat(local slot, 1). | `outcome = 0` | `cm_RequestLinkEvidence` `gm_IncreaseEntityStat` `io_AppendText` `d3snd_QueueSound` | `d2_RunSeanceDialog:36` |
+| 4 | Outcome roll | automatic |  | Result shown | The spirit comes but there is nobody to accuse, so it leaves money instead: (gm_RandomMod(0x200) + 0x200) << 5. | `outcome = 1` | `cm_RequestMoveCredits` `io_AppendText` `d3snd_QueueSound` | `d2_RunSeanceDialog:44` |
 | 5 | Result shown | right-click |  | Result shown | The player dismisses the result with the right mouse button. | `close_requested = 1` |  | `d2_RunSeanceDialog:59` |
 | 6 | Result shown | frame | `close_requested && script_running` | Closed | The close request takes effect: the form is removed and the crypt scene script started by the incantation is told to exit. |  | `d2_DestroyForm` `evt_RequestScriptExit` | `d2_RunSeanceDialog:63` |
-| 7 | Result shown | frame | `close_requested` | Closed | The close request takes effect and the form is removed. No crypt script was started, so there is nothing to stop. |  | `d2_DestroyForm` | `d2_RunSeanceDialog:63` |
+| 7 | Result shown | frame | `close_requested` | Closed | The close request takes effect and the form is removed. No crypt script was started, so nothing needs stopping. |  | `d2_DestroyForm` | `d2_RunSeanceDialog:63` |
 | 8 | Result shown | frame |  | Result shown | Nothing was decided in this frame, so the dialog stays open. |  |  | `d2_RunSeanceDialog:62` |
 
 ## Events

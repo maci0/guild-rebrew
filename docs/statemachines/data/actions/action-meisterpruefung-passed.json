@@ -182,7 +182,7 @@
         "he_FreeAction"
       ],
       "src": "he_RunMeisterpruefungPassed:38",
-      "doc": "No popup could be opened, so the diploma is not shown and the action ends. The new job level is not set in this case."
+      "doc": "No popup could be opened, so the diploma is not shown, the new job level is not set and the action ends."
     },
     {
       "from": "s0",
@@ -264,7 +264,7 @@
         "he_FreeAction"
       ],
       "src": "he_RunMeisterpruefungPassed:159",
-      "doc": "The player closes the diploma with the other button; a menu action that was waiting behind it is cleared too."
+      "doc": "The player closes the diploma with the other button; a menu action waiting behind it is cleared too."
     },
     {
       "from": "s2",

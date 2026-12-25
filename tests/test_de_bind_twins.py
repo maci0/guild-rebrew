@@ -4,8 +4,7 @@ pairs() picks one German twin per English function from 9 overlapping
 client maps (13 server maps share the code). A wrong rank binds the wrong
 German body to a shared definition, and a dropped uniqueness guard binds
 one English function to two German addresses. These tests pin the ranking
-order from pair_rank's docstring and the one-to-one invariants on the real
-maps, instead of only exercising the maps by running the binder.
+order from pair_rank's docstring and one-to-one pairing on the real maps.
 """
 
 from __future__ import annotations

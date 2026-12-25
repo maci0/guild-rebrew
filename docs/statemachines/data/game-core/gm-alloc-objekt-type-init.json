@@ -109,7 +109,7 @@
       "id": "c-b8",
       "label": "0xb8",
       "value": "0xb8",
-      "doc": "Object 0xb8 starts with the value 6 in its first data byte. The meaning of the 6 is unknown here."
+      "doc": "Object 0xb8 starts with 6 in its first data byte, meaning unknown here."
     },
     {
       "id": "c-cart",
@@ -122,13 +122,13 @@
       "id": "c-15e",
       "label": "0x15e, 0x160",
       "value": "0x15e",
-      "doc": "Objects 0x15e and 0x160 start with 15 in their second data field. Both are market products in gm_ProducerInitDataTable, the meaning of the 15 is unknown here."
+      "doc": "Objects 0x15e and 0x160, both market products in gm_ProducerInitDataTable, start with 15 in their second data field. Its meaning is unknown here."
     },
     {
       "id": "c-174",
       "label": "0x174, 0x176",
       "value": "0x174",
-      "doc": "Objects 0x174 and 0x176 start with 6 in their second data field. Both are market products in gm_ProducerInitDataTable, the meaning of the 6 is unknown here."
+      "doc": "Objects 0x174 and 0x176, both market products in gm_ProducerInitDataTable, start with 6 in their second data field. Its meaning is unknown here."
     },
     {
       "id": "c-24b",
@@ -191,7 +191,7 @@
       "actions": [
         "f1c = 6"
       ],
-      "doc": "The object is of type 0xb8 and starts with the value 6 in its first data byte (+0x1c). The meaning is unknown.",
+      "doc": "The object is of type 0xb8 and starts with 6 in its first data byte (+0x1c), meaning unknown.",
       "src": "gm_AllocObjekt:153"
     },
     {
@@ -208,7 +208,7 @@
         "gm_ResolveEntityById",
         "gm_AllocObjekt"
       ],
-      "doc": "The object is a cart (Karren). It is tied to its building and gets a load object and, on clients, a visible model.",
+      "doc": "The object is a cart (Karren), tied to its building, with a load object and, on clients, a visible model.",
       "src": "gm_AllocObjekt:156"
     },
     {

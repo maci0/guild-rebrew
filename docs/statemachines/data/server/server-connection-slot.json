@@ -5,7 +5,7 @@
   "parent": "server-overview",
   "subsystem": "server",
   "kind": "lifecycle",
-  "summary": "Life of one client connection slot on the server, expressed by the flag dword at the start of the slot. The server thread and the lobby and system message handlers set and clear the bits. Each phase of ServerMainThread waits on one of them.",
+  "summary": "Life of one client connection slot on the server, expressed by the flag dword at its start. The server thread and the lobby and system message handlers set and clear the bits. Each phase of ServerMainThread waits on one of them.",
   "stateVar": "*(unsigned int*)(srv_ConnectionSlots + n * 0x264264)",
   "sources": [
     {
@@ -379,7 +379,7 @@
       "actions": [
         "flags = (flags & 0xfffffdff) | 0x4004"
       ],
-      "doc": "The loop at ServerMainThread:153 tests only mask 1 (used), so a client that never sent its hello is moved on as well.",
+      "doc": "The loop at ServerMainThread:153 tests only mask 1 (used), so a client that never sent its hello also moves on.",
       "src": "ServerMainThread:156"
     },
     {
@@ -400,7 +400,7 @@
       "actions": [
         "flags &= ~8"
       ],
-      "src": "srv_LoadBuf:114",
+      "src": "srv_LoadBuf:113",
       "doc": "The host has sent the whole savegame."
     },
     {
@@ -445,7 +445,7 @@
       "calls": [
         "srv_QueueCommandForProcessing"
       ],
-      "src": "srv_LoadBuf:138",
+      "src": "srv_LoadBuf:136",
       "doc": "The client's player creation command arrived and was queued for execution."
     },
     {
@@ -521,8 +521,8 @@
   "notes": [
     "Bit meanings read from the code: 0x1 used, 0x2 hello expected, 0x4 needs the savegame, 0x8 uploads the savegame, 0x10 awaits player allocation, 0x20 ready for the next clock tick, 0x40 sync command held, 0x80 complete packet waiting, 0x100 send buffer idle, 0x200 lobby mode, 0x400 host, 0x800 ready, 0x1000 leave requested, 0x2000 not yet joined, 0x4000 in game.",
     "Lobby commands are refused with a type 2 reply when 0x2000 or 0x4000 does not match (lb_ExPlayerReadyStatus:6, lb_ExPlayerHasJoined:14, lb_BroadcastStateChange:7). The lobby handlers belong to the lobby slice and were read only for their flag writes.",
-    "During the phases awaiting-data and data-complete a packet from a slot with flag 4 is answered with type 2, log \"Unexpected Request from connection nr %i\" (srv_LoadBuf:119).",
-    "A drop caused by a timeout or a socket error inside srv_LoadBuf or ProcessSendData makes them return -1 and the server thread ends (\"Datatransfer failed => terminating\", see server-main-thread-phases). A drop of a leaving lobby player (ServerMainThread:145) or of a client refused because the game is full (lb_ExPlayerHasJoined:43) does not end the thread.",
+    "During the phases awaiting-data and data-complete a packet from a slot with flag 4 is answered with type 2, log \"Unexpected Request from connection nr %i\" (srv_LoadBuf:118).",
+    "After a timeout or a socket error inside srv_LoadBuf or ProcessSendData they return -1 and the server thread ends (\"Datatransfer failed => terminating\", see server-main-thread-phases). A drop of a leaving lobby player (ServerMainThread:145) or of a client refused because the game is full (lb_ExPlayerHasJoined:43) does not end the thread.",
     "The ready command is also refused with a type 2 reply when its id at +0x14 differs from the slot id or its value at +0x18 is above 1 (lb_ExPlayerReadyStatus:13, lb_ExPlayerReadyStatus:18); the flag word stays unchanged."
   ]
 }

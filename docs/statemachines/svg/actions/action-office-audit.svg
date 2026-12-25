@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 624 1568" width="624" height="1568" role="img" aria-labelledby="t d" data-machine="action-office-audit" data-key="106ab40a2af2" data-body="0 74 624 1494">
-<title id="t">Office audit event (action 125)</title><desc id="d">Action kind 125. Announces an audit of the city's offices to all player houses, then works through the six office kinds in a shuffled order, one kind per hour. For each office holder every character that depends on the holder loses favor toward the holder; in audit kind 1 holders of role rank 6 or 9 can also be removed from office.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 624 1568" width="624" height="1568" role="img" aria-labelledby="t d" data-machine="action-office-audit" data-key="15654a1dfa19" data-body="0 74 624 1494">
+<title id="t">Office audit event (action 125)</title><desc id="d">Action kind 125. Announces an audit of the city's offices to all player houses, then works through the six office kinds in a shuffled order, one per hour. Every character that depends on an office holder loses favor toward the holder; in audit kind 1 holders of role rank 6 or 9 can also be removed from office.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

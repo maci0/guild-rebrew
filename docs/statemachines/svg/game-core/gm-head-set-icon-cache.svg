@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 497 562" width="497" height="562" role="img" aria-labelledby="t d" data-machine="gm-head-set-icon-cache" data-key="7017ff70fd23" data-body="0 74 497 488">
-<title id="t">Head set portrait icon cache</title><desc id="d">Each head set (a character model name such as handwerker_MANN) caches the indexes of up to four portrait icons in head[0..3]. The static tables start every slot at 255. The first lookup searches the head icon table for &lt;base&gt;_HEAD&lt;i&gt;_&lt;kind&gt;_ICON.bmp and stores the hits; a portrait then picks one of the found icons by the character's seed. A set whose first icon is missing stays at 255 and is searched again on every lookup.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 497 562" width="497" height="562" role="img" aria-labelledby="t d" data-machine="gm-head-set-icon-cache" data-key="b91c7e595129" data-body="0 74 497 488">
+<title id="t">Head set portrait icon cache</title><desc id="d">Each head set (a character model name such as handwerker_MANN) caches the indexes of up to four portrait icons in head[0..3]. The static tables start every slot at 255. The first lookup searches the head icon table for &lt;base&gt;_HEAD&lt;i&gt;_&lt;kind&gt;_ICON.bmp and stores the hits; a portrait then picks one by the character's seed. A set whose first icon is missing stays at 255 and is searched again on every lookup.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

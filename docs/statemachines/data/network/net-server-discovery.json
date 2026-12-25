@@ -203,7 +203,7 @@
         "WSACleanup"
       ],
       "doc": "The discovery port could not be opened, for example because another program on the machine holds it.",
-      "src": "nt_ListenForServerAnnouncements:64"
+      "src": "nt_ListenForServerAnnouncements:62"
     },
     {
       "from": "setup",
@@ -215,7 +215,7 @@
         "ioctlsocket"
       ],
       "doc": "The client now hears server broadcasts.",
-      "src": "nt_ListenForServerAnnouncements:85"
+      "src": "nt_ListenForServerAnnouncements:83"
     },
     {
       "from": "listening",
@@ -223,7 +223,7 @@
       "event": "poll",
       "guard": "size >= 0 && size < 6",
       "doc": "A datagram too short to hold the three header words is ignored.",
-      "src": "nt_ListenForServerAnnouncements:88"
+      "src": "nt_ListenForServerAnnouncements:86"
     },
     {
       "from": "listening",
@@ -231,7 +231,7 @@
       "event": "poll",
       "guard": "word4 != 0x6a",
       "doc": "The record does not have the session record size, so it is not a server announcement.",
-      "src": "nt_ListenForServerAnnouncements:91"
+      "src": "nt_ListenForServerAnnouncements:89"
     },
     {
       "from": "listening",
@@ -239,7 +239,7 @@
       "event": "poll",
       "guard": "word2 != 1 && word2 != 4",
       "doc": "Only record types 1 and 4 describe a joinable session. Type 3 is the leaderboard broadcast, for example.",
-      "src": "nt_ListenForServerAnnouncements:94"
+      "src": "nt_ListenForServerAnnouncements:92"
     },
     {
       "from": "listening",
@@ -247,7 +247,7 @@
       "event": "poll",
       "guard": "word0 != 1",
       "doc": "The first word is not the expected marker 1.",
-      "src": "nt_ListenForServerAnnouncements:97"
+      "src": "nt_ListenForServerAnnouncements:95"
     },
     {
       "from": "listening",
@@ -255,7 +255,7 @@
       "event": "poll",
       "guard": "known_sender",
       "doc": "This server is already listed. Each address appears once.",
-      "src": "nt_ListenForServerAnnouncements:100"
+      "src": "nt_ListenForServerAnnouncements:98"
     },
     {
       "from": "listening",
@@ -267,7 +267,7 @@
         "entry_size = 0x3f"
       ],
       "doc": "A server with a short record is added: its address text and the first 0x2a bytes of the record.",
-      "src": "nt_ListenForServerAnnouncements:106"
+      "src": "nt_ListenForServerAnnouncements:104"
     },
     {
       "from": "listening",
@@ -278,7 +278,7 @@
         "entry_size = 0x7f"
       ],
       "doc": "A server with a long record is added: its address text and all 0x6a bytes of the record.",
-      "src": "nt_ListenForServerAnnouncements:111"
+      "src": "nt_ListenForServerAnnouncements:109"
     },
     {
       "from": "full",
@@ -292,13 +292,13 @@
         "WSACleanup"
       ],
       "doc": "The list is full, so the scan stops before the time is up.",
-      "src": "nt_ListenForServerAnnouncements:86"
+      "src": "nt_ListenForServerAnnouncements:84"
     },
     {
       "from": "full",
       "to": "listening",
       "doc": "There is room for more servers.",
-      "src": "nt_ListenForServerAnnouncements:86"
+      "src": "nt_ListenForServerAnnouncements:84"
     },
     {
       "from": "listening",
@@ -312,12 +312,12 @@
         "WSACleanup"
       ],
       "doc": "The scan time is over and the browser shows what was found.",
-      "src": "nt_ListenForServerAnnouncements:86"
+      "src": "nt_ListenForServerAnnouncements:84"
     }
   ],
   "notes": [
-    "The length test casts the recvfrom result to unsigned (nt_ListenForServerAnnouncements:88). A result of -1 (no datagram on the non blocking socket) is therefore not below 6 and the buffer is examined again with its previous contents. Before the first datagram these are uninitialized stack bytes. After one, the duplicate address test stops a second entry.",
-    "On the failure paths after socket() the socket is not closed, only WSACleanup runs (nt_ListenForServerAnnouncements:77).",
+    "The length test casts the recvfrom result to unsigned (nt_ListenForServerAnnouncements:86). A result of -1 (no datagram on the non blocking socket) is therefore not below 6 and the buffer is examined again with its previous contents. Before the first datagram these are uninitialized stack bytes. After one, the duplicate address test stops a second entry.",
+    "On the failure paths after socket() the socket is not closed, only WSACleanup runs (nt_ListenForServerAnnouncements:75).",
     "Server side: ServerMainThread writes the connected player count into byte 0x27 of the record and calls SendBroadcastPacket(0x3039, record) when more than 3000 ms passed (ServerMainThread:107). See server-lobby-announce-timer. The record is the one the host game passed to Init. Its type word 1 or 4 also selects where the server reads the player limit (ServerMainThread:54).",
     "The stored values 0x3f and 0x7f mark the kind of session, not a size: 0x3f for a record with type word 1 (a new game, 0x2a bytes kept) and 0x7f for type word 4 (a loaded network save, all 0x6a bytes kept). The host side uses the same values: d2_StartLocalSessionSetup:16 and d2_StartLocalSessionSetup:16 publish 0x3f, ls_LoadNetworkSaveHeader:37 publishes 0x7f. The server browser d2_ShowServerBrowser (GOLDTL 0x00539930; native 0x00539ad1-0x00539af3) lists only 0x3f entries when a new game is joined and only 0x7f entries when a saved game is loaded, disables a 0x3f entry whose byte at +0x36 is not above the byte at +0x37 (0x00539c7f), and after choosing a 0x7f entry copies the text at +0x16 of the entry into d2_SelectedPlayerName (0x00539e2d).",
     "GOLD (0x00401ea0) and GOLDDETL (0x00401ce0) build the same body, status RELOC."

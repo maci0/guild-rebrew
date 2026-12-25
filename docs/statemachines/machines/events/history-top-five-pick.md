@@ -49,13 +49,13 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | No search | start | `mode == 2` | Nobody found | A relative placeholder makes no sense for a person. | returns `0` |  | `hst_HandleRndReich:28` |
-| 1 | No search | start | `mode == 1 && saved_ok` | Name written | The person remembered earlier is named again. | returns `1` | `gm_LookupEntityRecordById` | `hst_HandleRndReich:100` |
-| 2 | No search | start | `mode == 1` | Nobody found | The remembered person no longer exists. | returns `0` |  | `hst_HandleRndReich:97` |
-| 3 | No search | start |  | Collecting the richest | The list starts empty, with fortunes of -10000000 as place holders. | `listed = 0` |  | `hst_HandleRndReich:102` |
-| 4 | Collecting the richest | person | `eligible && richer` | Collecting the richest | The person enters the list, the poorest of the five drops out and the list is sorted again. | `listed = min(listed + 1, 5)` | `gm_CalcPersonWealth` `hst_IsCandidateUnlisted` | `hst_HandleRndReich:107` |
-| 5 | Collecting the richest | person |  | Collecting the richest | The person is too poor, has the wrong profession or already plays a part in an entry. |  |  | `hst_HandleRndReich:105` |
-| 6 | Collecting the richest | end | `listed == 0` | Nobody found | Nobody in town qualifies. | returns `0` |  | `hst_HandleRndReich:123` |
-| 7 | Collecting the richest | end |  | Name written | One of the five places is drawn at random and that person is named, so it is not always the richest one. | `saved = mode == 0`<br>returns `1` | `gm_RandomMod` `io_FormatTextBuffer` | `hst_HandleRndReich:126` |
+| 1 | No search | start | `mode == 1 && saved_ok` | Name written | The person remembered earlier is named again. | returns `1` | `gm_LookupEntityRecordById` | `hst_HandleRndReich:98` |
+| 2 | No search | start | `mode == 1` | Nobody found | The remembered person no longer exists. | returns `0` |  | `hst_HandleRndReich:95` |
+| 3 | No search | start |  | Collecting the richest | The list starts empty, with fortunes of -10000000 as place holders. | `listed = 0` |  | `hst_HandleRndReich:100` |
+| 4 | Collecting the richest | person | `eligible && richer` | Collecting the richest | The person enters the list, the poorest of the five drops out and the list is sorted again. | `listed = min(listed + 1, 5)` | `gm_CalcPersonWealth` `hst_IsCandidateUnlisted` | `hst_HandleRndReich:105` |
+| 5 | Collecting the richest | person |  | Collecting the richest | The person is too poor, has the wrong profession or already plays a part in an entry. |  |  | `hst_HandleRndReich:103` |
+| 6 | Collecting the richest | end | `listed == 0` | Nobody found | Nobody in town qualifies. | returns `0` |  | `hst_HandleRndReich:121` |
+| 7 | Collecting the richest | end |  | Name written | One of the five places is drawn at random and that person named, so it is not always the richest. | `saved = mode == 0`<br>returns `1` | `gm_RandomMod` `io_FormatTextBuffer` | `hst_HandleRndReich:124` |
 
 ## Events
 
@@ -86,4 +86,4 @@ stateDiagram-v2
 ## Notes
 
 - The draw always uses five places. With fewer than five candidates an empty place (index 0xffff) can be drawn, which addresses a record far outside the people table. The code has no check for it.
-- hst_HandleRndReich has the option digit 0 any, 1 computer characters, 2 players; a missing or out of range digit selects 1 (hst_HandleRndReich:82-84). hst_HandleRndHandelsherr only accepts professions 0x13 to 0x45 without 0x1f to 0x21, 0x28 to 0x2d and 0x34 to 0x39.
+- hst_HandleRndReich has the option digit 0 any, 1 computer characters, 2 players; a missing or out of range digit selects 1 (hst_HandleRndReich:80-82). hst_HandleRndHandelsherr only accepts professions 0x13 to 0x45 without 0x1f to 0x21, 0x28 to 0x2d and 0x34 to 0x39.

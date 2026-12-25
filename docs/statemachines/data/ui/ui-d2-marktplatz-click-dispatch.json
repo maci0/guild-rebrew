@@ -145,7 +145,7 @@
       "calls": [
         "d2_RunSchwarzesBrettDialog"
       ],
-      "doc": "The player clicked the Schwarzes Brett (notice board), by its object name ob_SCHWARZES_BRETT or contact_ob_SCHWARZES_BRETT: the notice board dialog opens.",
+      "doc": "The player clicked the Schwarzes Brett (notice board), object name ob_SCHWARZES_BRETT or contact_ob_SCHWARZES_BRETT: its dialog opens.",
       "src": "d2_HandleMarketSquareObjects:50"
     },
     {

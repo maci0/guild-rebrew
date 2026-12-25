@@ -69,7 +69,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Thread and runtime |  | initial | The server gets its priority, its log and its memory. SetThreadPriority(current, 2), InitializeLogAndErrorHandler(srv_CleanupSockets, 0, 0, 3), m_init(0x7fa6). |  |
 | Open game files |  | normal | The server loads the same building and object data as the clients. gm_Open on srv_GameDataPath + "data\\". |  |
-| Reset world |  | normal | The world is emptied: all characters are removed and the table of public offices is reset. Calls gm_KillAllSpieler and srv_InitBuildingTypeTable. |  |
+| Reset world |  | normal | gm_KillAllSpieler removes all characters and srv_InitBuildingTypeTable resets the table of public offices, which empties the world. |  |
 | Reset 8 slots |  | normal | For the 8 player slots: flags = 0, socket = -1. The ninth (overflow) slot is not touched. |  |
 | WSAStartup(0x101) |  | normal | Winsock is started and the TCP socket is created. |  |
 | SO_REUSEADDR |  | normal | The port may be reused right after a restart. |  |

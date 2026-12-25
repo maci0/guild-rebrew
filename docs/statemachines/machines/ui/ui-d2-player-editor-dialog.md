@@ -83,25 +83,25 @@ stateDiagram-v2
 | 5 | 3 Faith | back |  | 2 Gender | The player goes back from the faith choice to the gender choice. | `redraw = 1` |  | `d2_RunPlayerEditorDialog:134` |
 | 6 | 4 Coat of arms | back |  | 3 Faith | The player goes back from the crest choice to the faith choice. | `redraw = 1` |  | `d2_RunPlayerEditorDialog:134` |
 | 7 | 5 Commit | back |  | 4 Coat of arms | A back input in the very frame after the crest was confirmed undoes the confirmation before it is committed. | `redraw = 1` |  | `d2_RunPlayerEditorDialog:134` |
-| 8 | 0 First name | key-enter |  | 1 Family name | The player confirms the first name with Enter. It is stored as the player's first name and the family name field appears. | `redraw = 1` | `d2_GetControlValue` `strcpy` | `d2_RunPlayerEditorDialog:157` |
+| 8 | 0 First name | key-enter |  | 1 Family name | The player confirms the first name with Enter. It is stored and the family name field appears. | `redraw = 1` | `d2_GetControlValue` `strcpy` | `d2_RunPlayerEditorDialog:157` |
 | 9 | 1 Family name | key-enter |  | 2 Gender | The player confirms the family name (the dynasty name) with Enter and the gender buttons appear. | `redraw = 1` | `d2_GetControlValue` `strcpy` | `d2_RunPlayerEditorDialog:166` |
 | 10 | 2 Gender | click-sex0 |  | 3 Faith | The player picks Male (value 0, button text txt_TextEntries[0x1ad5]) and the faith buttons appear. | `gender = 0`<br>`redraw = 1` |  | `d2_RunPlayerEditorDialog:177` |
 | 11 | 2 Gender | click-sex1 |  | 3 Faith | The player picks Female (value 1, button text txt_TextEntries[0x1ad6]) and the faith buttons appear. | `gender = 1`<br>`redraw = 1` |  | `d2_RunPlayerEditorDialog:182` |
 | 12 | 3 Faith | click-faith1 |  | 4 Coat of arms | The player picks the Catharic faith (value 1) and the crest grid appears. | `faith = 1`<br>`redraw = 1` |  | `d2_RunPlayerEditorDialog:192` |
 | 13 | 3 Faith | click-faith0 |  | 4 Coat of arms | The player picks the Catholic faith (value 0) and the crest grid appears. | `faith = 0`<br>`redraw = 1` |  | `d2_RunPlayerEditorDialog:197` |
-| 14 | 4 Coat of arms | key-enter |  | 5 Commit | The player keeps the crest that is currently highlighted and confirms with Enter. | `redraw = 1` |  | `d2_RunPlayerEditorDialog:206` |
-| 15 | 4 Coat of arms | click-crest |  | 5 Commit | The player clicks one of the eight coats of arms. The other crest buttons are released and the choice is taken as final. |  |  | `d2_RunPlayerEditorDialog:210` |
+| 14 | 4 Coat of arms | key-enter |  | 5 Commit | The player keeps the highlighted crest and confirms with Enter. | `redraw = 1` |  | `d2_RunPlayerEditorDialog:206` |
+| 15 | 4 Coat of arms | click-crest |  | 5 Commit | The player clicks one of the eight coats of arms. The other crest buttons are released and the choice is final. |  |  | `d2_RunPlayerEditorDialog:210` |
 | 16 | 5 Commit | frame |  | 5 Commit | The finished character is committed: the selected crest becomes the player's coat of arms, the setup is marked complete (result 1) and the wizard asks to close. | `result = 1`<br>`close_requested = 1` |  | `d2_RunPlayerEditorDialog:221` |
 | 17 | 0 First name | frame |  | 0 First name | An idle frame at the first name: only the first window is visible and the first name field has the text cursor. | `redraw = 0` | `d2_GetWindowListItem` `D2_SET_SLOT_VISIBILITY` `d2_SelectControl` | `d2_RunPlayerEditorDialog:138` |
 | 18 | 1 Family name | frame |  | 1 Family name | An idle frame at the family name: two windows are visible and the family name field has the text cursor. | `redraw = 0` | `D2_SET_SLOT_VISIBILITY` `d2_SelectControl` | `d2_RunPlayerEditorDialog:138` |
 | 19 | 2 Gender | frame |  | 2 Gender | An idle frame at the gender choice: the two gender buttons are live. | `redraw = 0` | `d2_UpdateRadioGroup` | `d2_RunPlayerEditorDialog:175` |
 | 20 | 3 Faith | frame |  | 3 Faith | An idle frame at the faith choice: the two faith buttons are live. | `redraw = 0` | `d2_UpdateRadioGroup` | `d2_RunPlayerEditorDialog:190` |
 | 21 | 4 Coat of arms | frame |  | 4 Coat of arms | An idle frame at the crest choice: the crest grid is live. | `redraw = 0` | `d2_UpdateRadioGroup` | `d2_RunPlayerEditorDialog:205` |
-| 22 | 0 First name | lobby-update | `scene_changed` | 0 First name | Another player joined, left or changed crest in the lobby. The wizard waits for the refreshed player list and greys out the crests that other players hold. |  | `lb_RequestPlayerList` `cm_GetCommandStatus` `cm_StepCommandQueue` `lb_GetPlayerList` `lb_GetPlayerRecord` | `d2_RunPlayerEditorDialog:105` |
-| 23 | 1 Family name | lobby-update | `scene_changed` | 1 Family name | Another player joined, left or changed crest in the lobby. The wizard waits for the refreshed player list and greys out the crests that other players hold. |  | `lb_RequestPlayerList` `cm_GetCommandStatus` `cm_StepCommandQueue` `lb_GetPlayerList` `lb_GetPlayerRecord` | `d2_RunPlayerEditorDialog:105` |
-| 24 | 2 Gender | lobby-update | `scene_changed` | 2 Gender | Another player joined, left or changed crest in the lobby. The wizard waits for the refreshed player list and greys out the crests that other players hold. |  | `lb_RequestPlayerList` `cm_GetCommandStatus` `cm_StepCommandQueue` `lb_GetPlayerList` `lb_GetPlayerRecord` | `d2_RunPlayerEditorDialog:105` |
-| 25 | 3 Faith | lobby-update | `scene_changed` | 3 Faith | Another player joined, left or changed crest in the lobby. The wizard waits for the refreshed player list and greys out the crests that other players hold. |  | `lb_RequestPlayerList` `cm_GetCommandStatus` `cm_StepCommandQueue` `lb_GetPlayerList` `lb_GetPlayerRecord` | `d2_RunPlayerEditorDialog:105` |
-| 26 | 4 Coat of arms | lobby-update | `scene_changed` | 4 Coat of arms | Another player joined, left or changed crest in the lobby. The wizard waits for the refreshed player list and greys out the crests that other players hold. |  | `lb_RequestPlayerList` `cm_GetCommandStatus` `cm_StepCommandQueue` `lb_GetPlayerList` `lb_GetPlayerRecord` | `d2_RunPlayerEditorDialog:105` |
+| 22 | 0 First name | lobby-update | `scene_changed` | 0 First name | Another player joined, left or changed crest in the lobby. The wizard waits for the refreshed player list and greys out the others' crests. |  | `lb_RequestPlayerList` `cm_GetCommandStatus` `cm_StepCommandQueue` `lb_GetPlayerList` `lb_GetPlayerRecord` | `d2_RunPlayerEditorDialog:105` |
+| 23 | 1 Family name | lobby-update | `scene_changed` | 1 Family name | Another player joined, left or changed crest in the lobby. The wizard waits for the refreshed player list and greys out the others' crests. |  | `lb_RequestPlayerList` `cm_GetCommandStatus` `cm_StepCommandQueue` `lb_GetPlayerList` `lb_GetPlayerRecord` | `d2_RunPlayerEditorDialog:105` |
+| 24 | 2 Gender | lobby-update | `scene_changed` | 2 Gender | Another player joined, left or changed crest in the lobby. The wizard waits for the refreshed player list and greys out the others' crests. |  | `lb_RequestPlayerList` `cm_GetCommandStatus` `cm_StepCommandQueue` `lb_GetPlayerList` `lb_GetPlayerRecord` | `d2_RunPlayerEditorDialog:105` |
+| 25 | 3 Faith | lobby-update | `scene_changed` | 3 Faith | Another player joined, left or changed crest in the lobby. The wizard waits for the refreshed player list and greys out the others' crests. |  | `lb_RequestPlayerList` `cm_GetCommandStatus` `cm_StepCommandQueue` `lb_GetPlayerList` `lb_GetPlayerRecord` | `d2_RunPlayerEditorDialog:105` |
+| 26 | 4 Coat of arms | lobby-update | `scene_changed` | 4 Coat of arms | Another player joined, left or changed crest in the lobby. The wizard waits for the refreshed player list and greys out the others' crests. |  | `lb_RequestPlayerList` `cm_GetCommandStatus` `cm_StepCommandQueue` `lb_GetPlayerList` `lb_GetPlayerRecord` | `d2_RunPlayerEditorDialog:105` |
 
 ## Events
 
@@ -124,7 +124,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `scene_changed` | input | bool | 0 |  | The lobby signalled that its player list changed (tp_d3_SceneState[1]). |
 | `close_requested` | internal | bool | 0 |  | The wizard was asked to close (d2_DialogCloseRequested). |
-| `redraw` | internal | bool | 1 |  | The set of visible wizard windows must be refreshed because the step changed: steps up to the current one are shown, later ones hidden. |
+| `redraw` | internal | bool | 1 |  | The step changed, so the visible wizard windows must be refreshed: steps up to the current one are shown, later ones hidden. |
 | `gender` | output | int | 0 | 0 = Male, 1 = Female | The character's gender choice (d2_PlayerGender, ini key Geschlecht): 0 male, 1 female, from the button texts. |
 | `faith` | output | int | 0 | 0 = Catholic, 1 = Catharic | The character's faith choice (d2_PlayerFaith, ini key Glauben): 0 Catholic, 1 Catharic, from the button texts. |
 | `result` | output | int | 0 |  | Return value: 1 if the player completed the wizard, 0 if the player backed out. |
@@ -138,7 +138,7 @@ stateDiagram-v2
 
 ## Notes
 
-- If Enter and a crest click arrive in the same frame at step 4, sel is incremented twice to 6. No branch handles 6, so the dialog then stays open with nothing active until back is used. This is in the code at d2_RunPlayerEditorDialog:206-219 and is not modeled as a state.
+- If Enter and a crest click arrive in the same frame at step 4, sel is incremented twice to 6. No branch handles 6, so the dialog stays open with nothing active until back is used (d2_RunPlayerEditorDialog:206-219; not modeled as a state).
 - At step 5 both branches of the gm_SelectedMissionIndex test set result = 1.
 - GOLD and GOLDDE compile the same body with the GOLD control layout (macros at the top of the file). Addresses: GOLD 0x0058b220, GOLDDE 0x0058af50, GOLDTL 0x005936f0 and GOLDDETL 0x005793a0.
 - The four button texts are txt_TextEntries[0x1ad5], [0x1ad6], [0x1ad8] and [0x1ad9], next to the row headers 0x1ad4 "Now enter your gender!" and 0x1ad7 "What is your faith?"; d2_RunChoosePlayerDialog uses the same four. Read from the game's text data: 0x1ad5 Male, 0x1ad6 Female, 0x1ad8 Catholic, 0x1ad9 Catharic. The buttons are created in that order (d2_RunPlayerEditorDialog:46,51), so gender 0 is male and faith 0 Catholic.

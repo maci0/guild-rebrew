@@ -129,7 +129,7 @@
       "to": "closed",
       "event": "affair-gone",
       "guard": "!affair_exists",
-      "doc": "The lover died or the affair ended elsewhere, so there is nothing to show.",
+      "doc": "The lover died or the affair ended elsewhere, so nothing is shown.",
       "src": "d2_RunGeliebteDetailDialog:106"
     },
     {

@@ -48,10 +48,10 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The screen is not on display. Nothing runs until the game calls the function. |  |
-| Type check |  | choice | Only a character of type 6 may use this dialog. Which character class type 6 is, is not established here. |  |
-| Dialog loop |  | normal | The dialog is on screen and waits for the player's choice. Frame mask 0x657c7. Fifteen buttons in a 5 by 3 grid. The button of the current profession is disabled, empty slots show an icon from the icon table. |  |
+| Type check |  | choice | Only a character of type 6 may use this dialog. Which class that is, is not established here. |  |
+| Dialog loop |  | normal | The dialog waits for the player's choice. Frame mask 0x657c7. Fifteen buttons in a 5 by 3 grid. The button of the current profession is disabled, empty slots show an icon from the icon table. |  |
 | Evaluate click |  | choice | The game works out what the player's click means. The form group is hidden with d2_SetGroupVisibility(dialog, 0) while the click is evaluated, and shown again afterwards. |  |
-| Confirm message box |  | choice | The player is asked to confirm the change and its price. Text 0x1d37 with the cost and the profession name, message box type 1. |  |
+| Confirm message box |  | choice | The player is asked to confirm the change. Text 0x1d37 with the cost and the profession name, message box type 1. |  |
 | Closed |  | final | The screen is gone and control returns to the caller. d2_DestroyForm and d2_DispatchTutorialInput(9, 0, 1, 0). |  |
 | Rejected |  | final | The dialog never appeared because a precondition failed. Actor type is not 6. Returns 0 without opening the form. |  |
 
@@ -63,11 +63,11 @@ stateDiagram-v2
 | 1 | Type check | automatic | `!type_is_6` | Rejected | The character is not of the required type, so no dialog appears. |  |  | `d2_RunProfessionSelectDialog:147` |
 | 2 | Type check | automatic |  | Dialog loop | The dialog appears with one button per profession slot. The tutorial is told that dialog 9 opened. |  | `d2_DispatchTutorialInput` `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `io_AppendText` `gm_CheckStatLevel` `d2_AddElementToWindow` `d2_SetControlText` `d2_SetElementEnabled` | `d2_RunProfessionSelectDialog:24` |
 | 3 | Dialog loop | right-click |  | Dialog loop | The player backs out with the right mouse button. The profession stays as it is. | `close_requested = 1` |  | `d2_RunProfessionSelectDialog:84` |
-| 4 | Dialog loop | left-click | `busy` | Dialog loop | The player's character is in the middle of a profession change already, so the click is refused and a message names the current profession. Message box type 4 with text 0x15bd naming the current profession. |  | `he_StartHandlungSearch` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `d2_RunProfessionSelectDialog:88` |
+| 4 | Dialog loop | left-click | `busy` | Dialog loop | The player's character is already changing profession, so the click is refused. Message box type 4 with text 0x15bd names the current profession. |  | `he_StartHandlungSearch` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `d2_RunProfessionSelectDialog:88` |
 | 5 | Dialog loop | left-click |  | Evaluate click | The player clicked something in the dialog. The buttons are hidden while the click is worked out. |  | `d2_SetGroupVisibility` | `d2_RunProfessionSelectDialog:108` |
 | 6 | Evaluate click | automatic | `!is_button` | Dialog loop | The click was not on a profession button. Nothing happens. |  | `d2_SetGroupVisibility` | `d2_RunProfessionSelectDialog:114` |
 | 7 | Evaluate click | automatic | `is_current \|\| !can_pay` | Dialog loop | The player clicked the profession the character already has, or cannot afford the action points. Nothing happens. |  | `gm_CheckStatLevel` `d2_CheckActionBlocker` `d2_SetGroupVisibility` | `d2_RunProfessionSelectDialog:118` |
-| 8 | Evaluate click | automatic |  | Confirm message box | The player picked a new profession and can afford it. A message box asks for confirmation and shows the price in action points. An empty slot resolves its profession through gm_GetRangeStatId(index + 1, 1). |  | `gm_CheckStatLevel` `gm_GetRangeStatId` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `d2_RunProfessionSelectDialog:127` |
+| 8 | Evaluate click | automatic |  | Confirm message box | The player picked a new, affordable profession. A message box asks for confirmation and shows the price in action points. An empty slot resolves its profession through gm_GetRangeStatId(index + 1, 1). |  | `gm_CheckStatLevel` `gm_GetRangeStatId` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `d2_RunProfessionSelectDialog:127` |
 | 9 | Confirm message box | automatic | `confirm_yes` | Dialog loop | The player confirmed. The new profession and the action point cost are sent to the game and the dialog closes. | `cost = slot_has_prof ? 4 : 8`<br>`result = 0x10`<br>`close_requested = 1` | `cm_RequestSetEntityLevel` `cm_RequestModifyHealth` `d2_SetGroupVisibility` | `d2_RunProfessionSelectDialog:129` |
 | 10 | Confirm message box | automatic |  | Dialog loop | The player declined. The dialog stays open for another choice. |  | `d2_SetGroupVisibility` | `d2_RunProfessionSelectDialog:134` |
 | 11 | Dialog loop | frame | `close_requested` | Closed | The choice is made or the player backed out. The form is removed and the tutorial is told that dialog 9 closed. |  | `d2_DestroyForm` `d2_DispatchTutorialInput` | `d2_RunProfessionSelectDialog:83` |
@@ -106,5 +106,5 @@ stateDiagram-v2
 ## Notes
 
 - The source comment describes the buttons as stat gauges, while the request sent is cm_RequestSetEntityLevel with the value from gm_CheckStatLevel. The function name says profession. The model keeps the function name's reading and records the cost and the sent requests as the code has them.
-- The setup loop creates 15 buttons (index 0 to 14), the click loops test index 0 to 0xf, so one more id (0x5b1) is accepted than is created.
-- The right click test and the left click test run in the same frame after main_RunFrameLoop returned nonzero. GOLDDETL uses other absolute addresses for the form name, format string and icon table.
+- The setup loop creates 15 buttons (index 0 to 14), but the click loops test index 0 to 0xf and so accept one more id (0x5b1).
+- The right and left click tests run in the same frame after main_RunFrameLoop returned nonzero. GOLDDETL uses other absolute addresses for the form name, format string and icon table.

@@ -45,10 +45,10 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Dialog open | The player clicked the begging contact point. The HUD switches to the player bar and the two button scroll appears. |  | `d2_InitPlayerBar` `d2_LoadForm` `d2_CreateButtonRow` | `d2_OpenBlutracheDialog:10` |
 | 1 | Dialog open | confirm | `selected_count != 0` | Dialog open | The player confirms with at least one character selected. The order for up to four characters is sent to the game server and the dialog closes. | `sent = 1`<br>`close_requested = 1` | `cm_SendCopyEntityData` | `d2_OpenBlutracheDialog:37` |
-| 2 | Dialog open | confirm |  | Dialog open | The player confirms without any character selected. A message box says nobody is selected and the dialog stays open so the player can select someone. | `msgbox = 1` | `d2_ShowModalMessageBox` | `d2_OpenBlutracheDialog:50` |
+| 2 | Dialog open | confirm |  | Dialog open | The player confirms without any character selected. A message box says so and the dialog stays open for a selection. | `msgbox = 1` | `d2_ShowModalMessageBox` | `d2_OpenBlutracheDialog:50` |
 | 3 | Dialog open | cancel |  | Dialog open | The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenBlutracheDialog:54` |
 | 4 | Dialog open | right-click |  | Dialog open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenBlutracheDialog:22` |
-| 5 | Dialog open | automatic | `close_requested` | Closed | The frame loop sees the close request. The dialog is removed from the screen and control returns to the caller. |  | `d2_DestroyForm` `d2_RestoreHudAfterDialog` `sv_ClearObjectSelection` `d3_EndCameraAndUiMode` | `d2_OpenBlutracheDialog:58` |
+| 5 | Dialog open | automatic | `close_requested` | Closed | The frame loop sees the close request. The dialog is removed and control returns to the caller. |  | `d2_DestroyForm` `d2_RestoreHudAfterDialog` `sv_ClearObjectSelection` `d3_EndCameraAndUiMode` | `d2_OpenBlutracheDialog:58` |
 
 ## Events
 

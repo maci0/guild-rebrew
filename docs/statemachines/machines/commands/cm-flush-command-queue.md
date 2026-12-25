@@ -89,4 +89,4 @@ stateDiagram-v2
 
 ## Notes
 
-- The online loop sends the list head and unlinks it before the send completes. The ring slot stays referenced by nt_SendBuffer, which is why cm_EnqueueClientPacket refuses to reuse that slot.
+- The online loop sends the list head and unlinks it before the send completes. nt_SendBuffer still references the ring slot, which is why cm_EnqueueClientPacket refuses to reuse it.

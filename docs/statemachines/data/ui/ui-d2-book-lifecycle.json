@@ -146,7 +146,7 @@
         "d3_SetZEnable",
         "sb_PlayVoice"
       ],
-      "doc": "Every page form is drawn into the upper and lower page textures of the model and the opening sound Aufklappen_s plays.",
+      "doc": "Every page form is drawn into the model's upper and lower page textures and the opening sound Aufklappen_s plays.",
       "src": "GOLD.d2_OpenJournalBook:69"
     },
     {

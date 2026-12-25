@@ -128,7 +128,7 @@
       "id": "recheck",
       "label": "Reload the alchemist",
       "kind": "choice",
-      "doc": "After a refresh the alchemist is looked up again, because he may have left or been dismissed in the meantime."
+      "doc": "After a refresh the alchemist is looked up again, because he may have left or been dismissed meanwhile."
     },
     {
       "id": "skill-confirm",

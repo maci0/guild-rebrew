@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-dependency-diagram-open.json`](../../data/ui/ui-d
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md)
 
-Opens the diagram that shows which goods or buildings are needed for another one. It loads and centers the form, writes the title, lets d2_BuildDependencyDiagram lay out the nodes and draws a line from every parent node to its child.
+Opens the diagram showing which goods or buildings another one needs. It loads and centers the form, writes the title, lets d2_BuildDependencyDiagram lay out the nodes and draws a line from every parent node to its child.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-dependency-diagram-open)
 

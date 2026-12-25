@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-worker-overlay-slot.json`](../../data/ui/ui-d2-wo
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Workshop and guard rooms](map-ui-workshops.md)
 
-Lifetime of the location link next to one of up to three entries in the Personalbuch (staff book). The label names where the worker or cart is. When that place is not the building the book was opened for, a clickable overlay is created; a click enters that building.
+Lifetime of the location link next to one of up to three entries in the Personalbuch (staff book). The label names where the worker or cart is. If that is not the building the book was opened for, a clickable overlay that enters it is created.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-worker-overlay-slot)
 
@@ -50,7 +50,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `init` | d2_InitWorkerOverlaySlots(window, building) | The Personalbuch opens (d2_RunPersonalbuchDialog, d2_ShowPersonalbuch): all overlay and label ids are set to -1, up to three carts of the building are collected and each gets its row, label and, when it is elsewhere, its overlay. |
+| `init` | d2_InitWorkerOverlaySlots(window, building) | The Personalbuch opens (d2_RunPersonalbuchDialog, d2_ShowPersonalbuch): all overlay and label ids are set to -1, up to three of the building's carts are collected and each gets its row, label and, when elsewhere, its overlay. |
 | `refresh` | d2_UpdateWorkerOverlaySlots(book_window, current_building) | Called each frame by d2_RunPersonalbuchDialog and d2_ShowPersonalbuch. |
 | `click` | Click on the overlay | d2_DialogButtonAction == 5 and d2_CurrentElementId is the overlay element. |
 
@@ -76,4 +76,4 @@ stateDiagram-v2
 - Place resolution (d2_UpdateWorkerOverlaySlots:9-22): a worker with an assignment (+0x24) uses gm_StartFilteredEntitySearch(1, 1, assignment+0xb4) and text id 0x1a3e; otherwise gm_EntityAccumulate(worker) with text id 0x1a3f, replaced by gm_MarketEntity when its first byte is 0x44.
 - When the assignment search returns nothing the label buffer is not formatted but still written to the label (d2_UpdateWorkerOverlaySlots:24).
 - GOLDTL is RELOC. The GOLDDETL twin (0x00598930) uses the addresses 0x720264, 0x720270 and 0x72027c for the three arrays.
-- When the assignment search returns nothing, the place pointer is 0, which differs from the building, so an overlay is created with associated object 0 (d2_UpdateWorkerOverlaySlots:25-32; same in d2_InitWorkerOverlaySlots).
+- When the assignment search returns nothing, the place pointer 0 differs from the building, so an overlay is created with associated object 0 (d2_UpdateWorkerOverlaySlots:25-32; same in d2_InitWorkerOverlaySlots).

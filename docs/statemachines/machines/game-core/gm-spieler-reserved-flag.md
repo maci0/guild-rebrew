@@ -4,7 +4,7 @@ Generated from [`data/game-core/gm-spieler-reserved-flag.json`](../../data/game-
 
 [Atlas](../../README.md) / [game-core](README.md) / [All systems of the game](../app/game-systems.md) / [World records overview](game-core-overview.md) / [Spieler (character) slot lifecycle](gm-spieler-slot-lifecycle.md)
 
-Bit 0x2000 of the slot flags at +0x1c8 marks a free citizen that has been picked as a candidate worker, so a second search does not offer the same person. The employ command clears it.
+Bit 0x2000 of the slot flags at +0x1c8 marks a free citizen already picked as candidate worker, so a second search does not offer the same person. The employ command clears it.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/gm-spieler-reserved-flag)
 

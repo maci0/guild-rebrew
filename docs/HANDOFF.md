@@ -14,6 +14,6 @@ source and native code. See [current work](TODO.md) for priorities.
 | 0x005e5a50 | Callee 0x00533a60 writes two IDs used by later gates. Verify both IDs and their uses across the whole body. |
 
 The original scratch receipts were in a local archive removed on November 14,
-2026. Use `git show 5e1cfc302:docs/HANDOFF.md` to look up their former paths.
+2026; `git show 5e1cfc302:docs/HANDOFF.md` has their former paths.
 [Provenance](provenance.md) records decisions and superseded candidates.
 [Research history](goal-history.md#full-notebooks) lists the tracked notebooks.

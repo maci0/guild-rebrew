@@ -82,7 +82,7 @@
     {
       "id": "checks",
       "label": "Check owner and visitor",
-      "doc": "The owner must be present in the scene, be in a usable state and, if a visitor is given, be assigned to that visitor.",
+      "doc": "The owner must be in the scene, usable and, if a visitor is given, assigned to that visitor.",
       "kind": "choice"
     },
     {

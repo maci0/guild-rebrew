@@ -46,7 +46,7 @@ stateDiagram-v2
 | Pick outcome |  | choice | Tries roll, roll+1, ... modulo 5, skipping 0, for at most five tries. Outcome 3 is always possible. |  |
 | 1 Discovery | `1` | final | The alchemist makes a discovery and one of his special laboratory objects is unlocked. +0x1c = 1 and +0x20 = 3..6 are set on one eligible object and he_NotifyAlchemistDiscovery tells a player owner. |  |
 | 2 Accident | `2` | final | An accident in the laboratory damages the building. Its condition (+0x5c, in percent) falls by 4 to 10: 4 to 6 at prototype level 3, 6 to 8 at level 2, 8 to 10 otherwise. The sent byte (0xfc, 0xfa or 0xf8 minus 0..2) is a negative number that cm_ExChangeAttribute adds. he_NotifyDomizilAccident tells a player owner. |  |
-| 3 Stat gain | `3` | final | The alchemist learns from his work and one of his stats improves. gm_IncreaseEntityStat(city, 1..3) is called and he_NotifyDomizilEvent tells a player owner. |  |
+| 3 Stat gain | `3` | final | The alchemist learns from his work: gm_IncreaseEntityStat(city, 1..3) improves one of his stats and he_NotifyDomizilEvent tells a player owner. |  |
 | 4 Recipe slot value loss | `4` | final | Lowers the value of one eligible recipe slot by 0.05 to 0.15 through ahm_RequestSetMatchingSlotValue and calls he_NotifyDomizilSkillGain. |  |
 
 ## Transitions
@@ -56,8 +56,8 @@ stateDiagram-v2
 | 0 | Idle | trigger | `!is_lab` | Idle | Not an alchemist building: return. |  |  | `he_TriggerAhmLabEvent:16` |
 | 1 | Idle | trigger |  | Pick outcome | The building is an alchemist laboratory, so one random laboratory incident is rolled. |  | `gm_QueryEntities` `gm_RandomMod` | `he_TriggerAhmLabEvent:44` |
 | 2 | Pick outcome | automatic | `roll == 4 && elig4` | 4 Recipe slot value loss | The roll landed on the recipe mishap and the alchemist has a recipe slot that can lose quality. | `selected = 4` | `gm_RandomMod` `gm_RandomFloat01` `ahm_RequestSetMatchingSlotValue` `he_NotifyDomizilSkillGain` | `he_TriggerAhmLabEvent:104` |
-| 3 | Pick outcome | automatic | `(roll == 1 \|\| roll == 4) && elig1` | 1 Discovery | The roll (or the fallback after an impossible outcome) gives a discovery: one of the special laboratory objects is unlocked and the owner is told. | `selected = 1` | `gm_RandomMod` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `he_NotifyAlchemistDiscovery` | `he_TriggerAhmLabEvent:53` |
-| 4 | Pick outcome | automatic | `roll != 3 && elig2` | 2 Accident | The laboratory is in good enough condition to be damaged, so the incident is an accident that damages the building. | `selected = 2` | `gm_RandomMod` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` `he_NotifyDomizilAccident` | `he_TriggerAhmLabEvent:77` |
+| 3 | Pick outcome | automatic | `(roll == 1 \|\| roll == 4) && elig1` | 1 Discovery | The roll (or the fallback after an impossible outcome) gives a discovery: a special laboratory object is unlocked and the owner is told. | `selected = 1` | `gm_RandomMod` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `he_NotifyAlchemistDiscovery` | `he_TriggerAhmLabEvent:53` |
+| 4 | Pick outcome | automatic | `roll != 3 && elig2` | 2 Accident | The laboratory is in good enough condition to be damaged, so an accident damages the building. | `selected = 2` | `gm_RandomMod` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` `he_NotifyDomizilAccident` | `he_TriggerAhmLabEvent:77` |
 | 5 | Pick outcome | automatic |  | 3 Stat gain | Fallback that is always possible: the alchemist simply gains a stat point and gets a message. | `selected = 3` | `gm_RandomMod` `gm_IncreaseEntityStat` `he_NotifyDomizilEvent` | `he_TriggerAhmLabEvent:96` |
 
 ## Events

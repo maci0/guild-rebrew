@@ -145,7 +145,7 @@
       "id": "c-x168",
       "label": "Byte +0x168 clear?",
       "kind": "choice",
-      "doc": "A person can apply for only one office at a time. Byte +0x168 holds the office the actor already applies for, so a nonzero value blocks a new application."
+      "doc": "A person can apply for only one office at a time. Byte +0x168 holds the office applied for, so a nonzero value blocks a new application."
     },
     {
       "id": "c-age",
@@ -233,7 +233,7 @@
     {
       "from": "c-title",
       "to": "c-time",
-      "src": "ai_StartAmtsbewerbung:73",
+      "src": "ai_StartAmtsbewerbung:71",
       "doc": "The title is sufficient for an office."
     },
     {
@@ -246,14 +246,14 @@
       "calls": [
         "ai_SelectBestMethod"
       ],
-      "src": "ai_StartAmtsbewerbung:68",
+      "src": "ai_StartAmtsbewerbung:66",
       "doc": "Another method can provide the prerequisite. That method and its request records are returned in place of this one."
     },
     {
       "from": "c-sub",
       "to": "rejected",
       "returns": "0",
-      "src": "ai_StartAmtsbewerbung:71",
+      "src": "ai_StartAmtsbewerbung:69",
       "doc": "No method can provide the prerequisite right now, so the plan is dropped for this turn."
     },
     {
@@ -261,13 +261,13 @@
       "to": "rejected",
       "guard": "hour < 0xd",
       "returns": "0",
-      "src": "ai_StartAmtsbewerbung:73",
+      "src": "ai_StartAmtsbewerbung:71",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-time",
       "to": "c-x168",
-      "src": "ai_StartAmtsbewerbung:73",
+      "src": "ai_StartAmtsbewerbung:71",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -275,13 +275,13 @@
       "to": "rejected",
       "guard": "x168 != 0",
       "returns": "0",
-      "src": "ai_StartAmtsbewerbung:76",
+      "src": "ai_StartAmtsbewerbung:74",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-x168",
       "to": "c-age",
-      "src": "ai_StartAmtsbewerbung:76",
+      "src": "ai_StartAmtsbewerbung:74",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -292,7 +292,7 @@
         "gm_EstimateEntityDeathAge"
       ],
       "returns": "0",
-      "src": "ai_StartAmtsbewerbung:79",
+      "src": "ai_StartAmtsbewerbung:77",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -301,7 +301,7 @@
       "calls": [
         "amt_SelectOfficeCandidates"
       ],
-      "src": "ai_StartAmtsbewerbung:82",
+      "src": "ai_StartAmtsbewerbung:80",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -311,7 +311,7 @@
       "calls": [
         "gm_RandomMod"
       ],
-      "src": "ai_StartAmtsbewerbung:97",
+      "src": "ai_StartAmtsbewerbung:95",
       "doc": "At least one office is open to the actor."
     },
     {
@@ -322,13 +322,13 @@
         "gm_RandomMod"
       ],
       "returns": "0",
-      "src": "ai_StartAmtsbewerbung:85",
+      "src": "ai_StartAmtsbewerbung:83",
       "doc": "No office is open and the one in four roll for the privilege fallback failed."
     },
     {
       "from": "c-cand",
       "to": "c-priv",
-      "src": "ai_StartAmtsbewerbung:87",
+      "src": "ai_StartAmtsbewerbung:85",
       "doc": "No office is open and the roll allows the privilege fallback."
     },
     {
@@ -342,14 +342,14 @@
         "ai_SelectPrivilegeAction"
       ],
       "returns": "0x27",
-      "src": "ai_StartAmtsbewerbung:93",
+      "src": "ai_StartAmtsbewerbung:91",
       "doc": "The privilege action is possible. The actor will run method 0x27 (UseAmt) with it."
     },
     {
       "from": "c-priv",
       "to": "rejected",
       "returns": "0",
-      "src": "ai_StartAmtsbewerbung:104",
+      "src": "ai_StartAmtsbewerbung:102",
       "doc": "The privilege action is not possible either."
     },
     {
@@ -361,13 +361,13 @@
       ],
       "returns": "10",
       "doc": "The character will apply for the office that was drawn. out1 = {type 10, a office type}.",
-      "src": "ai_StartAmtsbewerbung:101"
+      "src": "ai_StartAmtsbewerbung:99"
     },
     {
       "from": "c-office",
       "to": "rejected",
       "returns": "0",
-      "src": "ai_StartAmtsbewerbung:104",
+      "src": "ai_StartAmtsbewerbung:102",
       "doc": "The drawn candidate is not a regular office."
     }
   ],

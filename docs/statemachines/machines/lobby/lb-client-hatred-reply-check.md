@@ -43,7 +43,7 @@ stateDiagram-v2
 | Idle |  | initial | The function is not running. |  |
 | Returns 1 | `1` | normal | The default answer: the mode is unknown or a precondition is missing. Game meaning unknown. |  |
 | Returns 9 | `9` | normal | Modes 1 and 3 with flag 0x200 set on the character. Game meaning of the flag and the code unknown. |  |
-| Returns 2 | `2` | normal | Modes 1 and 3 pass. In mode 3 the player is shown the 'inciting hatred' dialog first, which by its name belongs to the action of stirring up hatred against somebody. |  |
+| Returns 2 | `2` | normal | Modes 1 and 3 pass. In mode 3 the player first sees the 'inciting hatred' dialog, which by its name belongs to stirring up hatred against somebody. |  |
 | Returns 0xa | `0xa` | normal | Modes 2 and 4 pass. In mode 4 the 'inciting hatred' dialog is shown first. |  |
 
 ## Transitions

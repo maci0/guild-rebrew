@@ -156,7 +156,7 @@
     {
       "id": "queued",
       "label": "Queued behind the active track",
-      "doc": "The new piece is open and paused. It waits until the piece that is still playing has faded out, then takes over."
+      "doc": "The new piece is open and paused. It waits until the piece still playing has faded out, then takes over."
     },
     {
       "id": "playing",
@@ -175,7 +175,7 @@
       "label": "Fading out",
       "value": "2",
       "machine": "music-track-fade",
-      "doc": "The music is getting quieter and will stop when it reaches silence. Used when another piece takes over or the game stops the music softly."
+      "doc": "The music is getting quieter and will stop at silence. Used when another piece takes over or the game stops the music softly."
     }
   ],
   "transitions": [
@@ -205,7 +205,7 @@
         "msx_OpenStream",
         "msx_StartTrackFade"
       ],
-      "doc": "Another piece is playing: it begins to fade out and the new piece waits for its turn. The active track gets fade_mode 2 and next = this track.",
+      "doc": "Another piece is playing: it begins to fade out and the new piece waits. The active track gets fade_mode 2 and next = this track.",
       "src": "msx_StartTrackInternal:68"
     },
     {
@@ -253,7 +253,7 @@
         "msx_StartTrackFade"
       ],
       "src": "msx_StartTrackInternal:68",
-      "doc": "The piece is asked for again while it still waits behind the playing one. It keeps waiting and the playing piece keeps fading out."
+      "doc": "The piece is asked for again while it still waits behind the playing one, which keeps fading out."
     },
     {
       "from": "queued",
@@ -291,7 +291,7 @@
         "msx_PauseStream"
       ],
       "src": "0x004202df",
-      "doc": "The previous piece has faded out and was closed. This piece takes over and fades in from the position where it was interrupted earlier."
+      "doc": "The previous piece has faded out and was closed. This piece takes over and fades in from where it was interrupted earlier."
     },
     {
       "from": "queued",

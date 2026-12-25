@@ -1,6 +1,5 @@
-/* Canonical types of client globals whose declaring files view them
- * through different local structs.  Each global has one declaration,
- * typed here; a file with another view reads it through a cast at the
+/* Canonical types of client globals whose declaring files view them through different local
+ * structs. Each global has one declaration, typed here; a file with another view casts it at the
  * use site. */
 #ifndef CLIENT_TYPES_H
 #define CLIENT_TYPES_H

@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1311 764" width="1311" height="764" role="img" aria-labelledby="t d" data-machine="gm-objekt-lifecycle" data-key="3dede04fce20" data-body="0 74 1311 690">
-<title id="t">Objekt (object) record lifecycle</title><desc id="d">Life of one record in lpObjekteINST (0x5008 records of 0x43 bytes). Objekte are goods, rooms, storage areas, carts and other things that hang in a tree below a building, a character slot or another object. The record's type word is 0 while free. Amount changes go through gm_AddObjekt, gm_SubObjekt and gm_SubObjectNoKill.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1311 764" width="1311" height="764" role="img" aria-labelledby="t d" data-machine="gm-objekt-lifecycle" data-key="57dece27fe5c" data-body="0 74 1311 690">
+<title id="t">Objekt (object) record lifecycle</title><desc id="d">Life of one record in lpObjekteINST (0x5008 records of 0x43 bytes). Objekte are goods, rooms, storage areas, carts and other things in a tree below a building, a character slot or another object. The type word is 0 while free. gm_AddObjekt, gm_SubObjekt and gm_SubObjectNoKill change amounts.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

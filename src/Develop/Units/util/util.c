@@ -1,9 +1,7 @@
-/* Random-number helpers: their own object, the last game object of the link.
- * Both clients place these functions together, in this order, between the
- * trace unit (tr_*) and a vfs unit, apart from spiel.c. gm_RandomRange and
- * gm_RandomFloat01Squared are the clients' functions the server never calls;
- * /OPT:REF discards them. The file name is not attested; it sorts after
- * spiel.c, where the object links. */
+/* Random-number helpers: their own object, the last game object of the link. Both clients place
+ * these functions together, in this order, between the trace unit (tr_*) and a vfs unit, apart from
+ * spiel.c. The server never calls the clients' gm_RandomRange and gm_RandomFloat01Squared; /OPT:REF
+ * discards them. The file name is not attested; it sorts after spiel.c, where the object links. */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern float gm_RandUnitScale;

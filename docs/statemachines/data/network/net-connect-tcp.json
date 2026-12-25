@@ -144,7 +144,7 @@
     {
       "id": "connected",
       "label": "Connected",
-      "doc": "The client is connected to the server and can exchange commands. nt_ClientSocket holds the socket. The effective buffer sizes are read back with getsockopt and formatted into a local text that is not logged in the client.",
+      "doc": "The client is connected to the server and can exchange commands through nt_ClientSocket. getsockopt reads back the effective buffer sizes, formatted into a local text that the client does not log.",
       "kind": "final"
     },
     {
@@ -358,6 +358,6 @@
   "notes": [
     "The write set is rebuilt before every select call and the same 500000 microsecond timeout structure is reused (nt_ConnectTcp:71).",
     "net.c holds one body for all four clients: GOLD 0x00424990, GOLDDE 0x00424990, GOLDTL 0x00420db0 and GOLDDETL 0x0041dc80.",
-    "The server build's nt_Connect (nt_Connect:1) writes the wait as a for loop with the same 16 rounds and logs each failed step through NT_LAYOUT_LOG. That code is discarded at link time."
+    "The server build's nt_Connect (nt_Connect:1) writes the wait as a for loop of the same 16 rounds and logs each failed step through NT_LAYOUT_LOG. The linker discards that code."
   ]
 }

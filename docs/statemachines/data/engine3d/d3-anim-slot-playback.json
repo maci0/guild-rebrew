@@ -208,7 +208,7 @@
     {
       "id": "paused",
       "label": "Attached, not playing",
-      "doc": "An animation is bound but stands still on its current frame. Bit 0x02 of slot+0x74 is clear and bit 0x20 of slot+0x6d is clear."
+      "doc": "An animation is bound but stands still on its current frame. Bit 0x02 of slot+0x74 and bit 0x20 of slot+0x6d are clear."
     },
     {
       "id": "forward",
@@ -251,7 +251,7 @@
         "d3_BindAnimTrackNodes",
         "d3_UpdateObjectAnimPose"
       ],
-      "doc": "A named animation is bound to the first free slot of the model part. Needs a free slot among the three, a found animation and a matching vertex count. Otherwise the call returns 0 and nothing changes.",
+      "doc": "A named animation is bound to the first free slot of the model part. Needs a free slot among the three, a found animation and a matching vertex count; otherwise returns 0 and nothing changes.",
       "src": "d3_AttachAnimationToContext:21"
     },
     {
@@ -384,7 +384,7 @@
       "calls": [
         "d3_StepAnimFrame"
       ],
-      "doc": "A looping backward animation reached its start and jumps to its end. Wrap to the upper bound. The duration of that frame is added to the clock.",
+      "doc": "A looping backward animation reached its start and wraps to the upper bound. The duration of that frame is added to the clock.",
       "src": "0x00432741"
     },
     {
@@ -405,14 +405,14 @@
       "from": "forward",
       "to": "stopping",
       "event": "target-reached",
-      "doc": "The moving model arrived at the position it was sent to, so the animation ends. Sets bit 0x08 of slot+0x74.",
+      "doc": "The moving model arrived at its target position, so the animation ends. Sets bit 0x08 of slot+0x74.",
       "src": "0x004329e1"
     },
     {
       "from": "reverse",
       "to": "stopping",
       "event": "target-reached",
-      "doc": "The moving model arrived at the position it was sent to while playing backward, so the animation ends. Sets bit 0x08 of slot+0x74.",
+      "doc": "The moving model arrived at its target position while playing backward, so the animation ends. Sets bit 0x08 of slot+0x74.",
       "src": "0x004329e1"
     },
     {

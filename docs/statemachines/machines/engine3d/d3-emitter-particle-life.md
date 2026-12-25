@@ -48,7 +48,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Dead slot | update | `can_spawn` | Fading in | A new particle is born with random colour, direction and wave offsets, still invisible. Random phases, colour and direction. birthTick = tick, or tick - lifetimeEndAge * random when prewarm is set. The particle is not aged in the update that spawns it. | `alpha = 0` | `rand` `d3_NormalizeVector` | `d3_UpdateDirectedEmitter:49` |
+| 0 | Dead slot | update | `can_spawn` | Fading in | A new particle is born, still invisible, with random colour, direction, phases and wave offsets. birthTick = tick, or tick - lifetimeEndAge * random when prewarm is set. The particle is not aged in the update that spawns it. | `alpha = 0` | `rand` `d3_NormalizeVector` | `d3_UpdateDirectedEmitter:49` |
 | 1 | Fading in | update |  | Classify by age | A frame passes for a young particle: it moves and its age is checked. |  |  | `d3_UpdateDirectedEmitter:115` |
 | 2 | Full opacity wave | update |  | Classify by age | A frame passes for a fully visible particle: it moves and its age is checked. |  |  | `d3_UpdateDirectedEmitter:115` |
 | 3 | Fading out | update |  | Classify by age | A frame passes for a fading particle: it moves and its age is checked. |  |  | `d3_UpdateDirectedEmitter:115` |
@@ -67,7 +67,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `can_spawn` | input | bool | 1 |  | Fewer than spawn_limit slots were spawned so far in this update (spawned_count is a local counter reset on every call; spawn_limit is the slot count, or count * capacity fraction when mask 0x80 of +0xd4 is set). With mask 0x80 the trigger mask 0x02 of +0xd5 must also be set; the update clears that trigger at its end, so it releases one burst. |
+| `can_spawn` | input | bool | 1 |  | Fewer than spawn_limit slots were spawned so far in this update (spawned_count is a local counter reset on every call; spawn_limit is the slot count, or count * capacity fraction when mask 0x80 of +0xd4 is set). Mask 0x80 also requires the trigger mask 0x02 of +0xd5; the update clears it at its end, so it releases one burst. |
 | `prewarm` | input | bool | 0 |  | Mask 0x60 of +0xd4. The particle is born with a random age and radius. The update clears mask 0x20 at its end, so that part prewarms one update only; mask 0x40 stays. |
 | `age` | input | int | 0 | 0.. | tick minus birthTick. |
 | `fade_in_end` | input | int | 100 | 1.. | fadeInEndAge (+0xc4). |

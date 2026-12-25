@@ -63,7 +63,7 @@
     {
       "id": "ordered",
       "label": "Sabotage ordered",
-      "doc": "The sabotage action is on its way (log tag sabotage). The method's four drive effects are scaled by the factor in the order."
+      "doc": "The sabotage action is on its way (log tag sabotage). The order's factor scales the method's four drive effects."
     },
     {
       "id": "rejected",

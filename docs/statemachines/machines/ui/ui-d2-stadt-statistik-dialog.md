@@ -41,7 +41,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The dialog is not on screen; the game runs normally. |  |
 | Tutorial gate |  | choice | The tutorial may forbid the statistics panel at this point. A zero mask is replaced by 1 before the gate. |  |
-| Dialog loop |  | normal | The player reads the town's figures and switches chart lines on and off. Form panel\statistik_stadt, frame mask 0x657c7. Part 2 shows population and four summary values from gm_GetCityStatsSummary, part 3 the charts, part 4 five check boxes (texts 0x1f25..0x1f29) with a color bar each. |  |
+| Dialog loop |  | normal | The player reads the town's figures and toggles chart lines. Form panel\statistik_stadt, frame mask 0x657c7. Part 2 shows population and four summary values from gm_GetCityStatsSummary, part 3 the charts, part 4 five check boxes (texts 0x1f25..0x1f29) with a color bar each. |  |
 | Closed |  | final | The statistics panel is gone; the chosen chart lines are remembered for next time. d2_DestroyForm and d2_DispatchTutorialInput(0xc, 0, 1, 0). |  |
 | Blocked by tutorial |  | final | The tutorial does not allow the panel yet, so nothing opens. |  |
 
@@ -52,7 +52,7 @@ stateDiagram-v2
 | 0 | Not running | enter |  | Tutorial gate | The panel is requested; if no chart line is remembered the first one is switched on. | `mask = mask == 0 ? 1 : mask`<br>`close_requested = 0` |  | `0x005d42e6` |
 | 1 | Tutorial gate | automatic | `!tutorial_allows` | Blocked by tutorial | The tutorial blocks the statistics panel. |  | `d2_TutorialAllowsFlag` | `0x005d434e` |
 | 2 | Tutorial gate | automatic |  | Dialog loop | The panel opens with the town summary, the history charts and five check boxes. | `charts_drawn = mask` | `d2_DispatchTutorialInput` `d2_LoadForm` `d2_SetOverlayAnimation` `d2_CenterDialogWindows` `d2_SetForm` `io_AppendText` `gm_GetCityStatsSummary` `d2_DrawCityHistoryCharts` `d2_AddElementToWindow` `d2_ShowTxt` `d2_SetElementValue` `d2_DrawLine` | `0x005d44d5` |
-| 3 | Dialog loop | toggle-series |  | Dialog loop | The player switches one chart line on or off and the charts are drawn again. The low word is cleared and rebuilt as the OR of 1 << i for every checked box i in 0..4 (0x005d4618), then the charts are redrawn (0x005d466c). | `mask = mask ^ (1 << row)`<br>`charts_drawn = mask` | `d2_GetControlValue` `d2_SetForm` `d2_DrawCityHistoryCharts` | `0x005d4600` |
+| 3 | Dialog loop | toggle-series |  | Dialog loop | The player toggles one chart line. The low word is cleared and rebuilt as the OR of 1 << i for every checked box i in 0..4 (0x005d4618), then the charts are redrawn (0x005d466c). | `mask = mask ^ (1 << row)`<br>`charts_drawn = mask` | `d2_GetControlValue` `d2_SetForm` `d2_DrawCityHistoryCharts` | `0x005d4600` |
 | 4 | Dialog loop | right-click |  | Dialog loop | The player backs out with the right mouse button. Nothing is sent to the game. | `close_requested = 1` |  | `0x005d467b` |
 | 5 | Dialog loop | frame | `close_requested` | Closed | The panel closes and the tutorial is told so. |  | `d2_DestroyForm` `d2_DispatchTutorialInput` | `0x005d46a6` |
 | 6 | Dialog loop | frame |  | Dialog loop | Nothing was decided this frame; the dialog stays on screen. |  |  | `0x005d4691` |

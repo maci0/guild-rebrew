@@ -84,7 +84,7 @@
     {
       "id": "menu",
       "label": "Menu loop",
-      "doc": "The player sees three clickable action texts: Drohbrief (threat letter), Pamphlet and Rhetorik, and can click one. Frame mask 0x67fff. Status texts use slot 0xc."
+      "doc": "The player can click one of three action texts: Drohbrief (threat letter), Pamphlet and Rhetorik. Frame mask 0x67fff. Status texts use slot 0xc."
     },
     {
       "id": "closed",
@@ -119,7 +119,7 @@
         "d2_OpenStraftatAccusePicker",
         "d3_EndCameraAndUiMode"
       ],
-      "doc": "The player wants to send a threat letter and is taken to the picker that the code names accuse picker. The camera and UI mode are ended afterwards."
+      "doc": "To send a threat letter the player is taken to the picker the code names accuse picker. The camera and UI mode are ended afterwards."
     },
     {
       "from": "menu",
@@ -184,7 +184,7 @@
     }
   ],
   "notes": [
-    "The callee names come from the reconstruction: DROHBRIEF (threat letter) calls d2_OpenStraftatAccusePicker and PAMPHLET calls d2_OpenDuelTargetPicker. The pairing is as written in the matched code.",
+    "The callee names come from the reconstruction: DROHBRIEF (threat letter) calls d2_OpenStraftatAccusePicker and PAMPHLET calls d2_OpenDuelTargetPicker. The matched code has this pairing.",
     "Addresses: GOLD 0x005966d0, GOLDDE 0x005965f0, GOLDTL 0x0059f8b0 and GOLDDETL 0x00584730."
   ]
 }

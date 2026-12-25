@@ -73,7 +73,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `op` | input | int | 1 | 0 = set count, 1 = count transition, 2 = wind and size, 3 = raise limit, 4 = other (ignored) | Option code read from the argument list. It says which property of the weather effect the caller wants to change. |
+| `op` | input | int | 1 | 0 = set count, 1 = count transition, 2 = wind and size, 3 = raise limit, 4 = other (ignored) | Option code from the argument list: which property of the weather effect the caller wants to change. |
 | `value` | input | int | 300 | 0.. | First value after the option code, for the count options the wanted number of particles. |
 | `alloc_ok` | input | bool | 1 |  | m_alloc for the grown list succeeded. |
 | `count` | internal | int | 100 |  | Number of particles currently simulated and drawn (effect +0x00). |

@@ -42,7 +42,7 @@ stateDiagram-v2
 | 0 | Not yet visited | visit |  | Visited | The first object using the resource adds its size or precaches it, and the mark is set. | `counted++` |  | `d3_GetMeshMemorySize:12` |
 | 1 | Visited | visit |  | Visited | Another object shares the resource; it returns size 0 or skips the precache. |  |  | `d3_GetMeshMemorySize:6` |
 | 2 | Visited | start-pass | `!keep` | Not yet visited | A new pass clears the mark of every model, animation or texture slot whose kind is not kept. | `counted = 0` |  | `d3_ResetMemoryCountFlags:9` |
-| 3 | Visited | start-pass | `keep` | Visited | The caller keeps this kind's marks, so resources counted by an earlier step of the same query are not counted again. |  |  | `d3_ResetMemoryCountFlags:7` |
+| 3 | Visited | start-pass | `keep` | Visited | The caller keeps this kind's marks, so resources an earlier step of the query counted are not counted again. |  |  | `d3_ResetMemoryCountFlags:7` |
 | 4 | Not yet visited | start-pass |  | Not yet visited | A new pass begins; the resource has no mark to clear. | `counted = 0` |  | `d3_ResetMemoryCountFlags:1` |
 
 ## Events

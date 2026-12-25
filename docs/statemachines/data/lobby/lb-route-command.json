@@ -5,7 +5,7 @@
   "parent": "lb-server-lobby-command-dispatch",
   "subsystem": "lobby",
   "kind": "sequence",
-  "summary": "Server handler of lobby request 6 (cm_RouteCommand). A message with a target id is delivered to that player and echoed to the sender. A message without target goes to every lobby member. Clients append it to the chat log.",
+  "summary": "Server handler of lobby request 6 (cm_RouteCommand). A message with a target id goes to that player and back to the sender, one without target to every lobby member. Clients append it to the chat log.",
   "sources": [
     {
       "function": "cm_RouteCommand",
@@ -131,7 +131,7 @@
         "reply = 2",
         "recipients = 0"
       ],
-      "doc": "The sender is in no state to make lobby requests: it has not joined yet or the game already runs. The server logs 'invalid client state' and answers with a refusal (packet type 2).",
+      "doc": "The sender may not make lobby requests: it has not joined yet or the game already runs. The server logs 'invalid client state' and answers with a refusal (packet type 2).",
       "src": "cm_RouteCommand:8"
     },
     {

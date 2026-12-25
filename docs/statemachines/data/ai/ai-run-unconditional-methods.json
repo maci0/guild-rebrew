@@ -178,7 +178,7 @@
         "gm_GetEntityTableEntry"
       ],
       "returns": "0x0f",
-      "doc": "The owner has a building renovated (log tag renovieren): message 0x1c is sent and the cost in the order is taken from the paying entity. The cost is also added to field +0x44 of the owner's table entry.",
+      "doc": "The owner has a building renovated (log tag renovieren): message 0x1c is sent, the cost in the order is taken from the paying entity and added to field +0x44 of the owner's table entry.",
       "src": "ai_RunRepairBuilding:6"
     },
     {

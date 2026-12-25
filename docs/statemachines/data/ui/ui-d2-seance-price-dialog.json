@@ -258,7 +258,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "doc": "The frame loop sees the close request. The dialog is removed from the screen and control returns to the caller.",
+      "doc": "The frame loop sees the close request. The dialog is removed and control returns to the caller.",
       "src": "d2_OpenSeanceDialog:70"
     }
   ]

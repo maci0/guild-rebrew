@@ -109,7 +109,7 @@
       "entry": [
         "ok_enabled = radio_sel != -1"
       ],
-      "doc": "The player sees up to three recipes with four essence bars each and picks one with a radio button. OK is greyed out until one is picked."
+      "doc": "The player sees up to three recipes with four essence bars each and picks one by radio button. OK is greyed out until then."
     },
     {
       "id": "closed",
@@ -220,6 +220,6 @@
   ],
   "notes": [
     "Read from GOLDTL native code. Verified: the slot scan and early exit 0x005848de to 0x0058495a and the loop 0x00584e2a to 0x00584eec. The row layout code between them was only skimmed.",
-    "The OK handler loops id over 0..2 and dispatches for the id that equals the radio index, also when that index is beyond the number of listed recipes."
+    "The OK handler loops id over 0..2 and dispatches for the id equal to the radio index, even when it exceeds the number of listed recipes."
   ]
 }

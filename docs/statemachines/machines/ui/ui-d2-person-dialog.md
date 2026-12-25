@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-person-dialog.json`](../../data/ui/ui-d2-person-d
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md)
 
-Modal read only person sheet (form ToolTip\ToolTip_Personen). It is skipped for entity_state 10 or above. All text, the status tile and five skill bars are built once, then the loop only waits for a right click.
+Modal read only person sheet (form ToolTip\ToolTip_Personen), skipped for entity_state 10 or above. All text, the status tile and five skill bars are built once, then the loop only waits for a right click.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-person-dialog)
 
@@ -67,9 +67,9 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `entity_state` | input | int | 0 | 0..20 | State code of the inspected person. 10 or above means no sheet is shown. The age line is skipped for 0x14, but that value never gets past the >= 10 test, so the age is always shown. The meaning of the individual codes is not established in this file. |
+| `entity_state` | input | int | 0 | 0..20 | State code of the inspected person. 10 or above means no sheet is shown. The age line is skipped for 0x14, but that value never passes the >= 10 test, so the age is always shown. The individual codes' meanings are not established in this file. |
 | `spouse_alive` | input | bool | 0 |  | The person has a spouse record whose health is above 0, so the sheet names the spouse (text 0x30). |
-| `engaged` | input | bool | 0 |  | A running action of type 0x41 names this person and its partner record exists, so the sheet names that partner (text 0x31). Type 0x41 is presumably courtship or engagement; not verified. |
+| `engaged` | input | bool | 0 |  | A running action of type 0x41 (presumably courtship or engagement; not verified) names this person and its partner record exists, so the sheet names that partner (text 0x31). |
 | `close_requested` | internal | bool | 0 |  | The sheet was asked to close (d2_DialogCloseRequested). |
 | `partner_text` | output | int | 0 | 0 = none, 48 = 0x30 spouse, 49 = 0x31 partner from action 0x41, 50 = 0x32 none | Which partner line the sheet shows. |
 | `age_shown` | output | bool | 0 |  | The age line (text 0x2b) is part of the sheet. Always 1: the code skips it for state 0x14, which the entry check already rejected. |

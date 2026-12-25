@@ -56,7 +56,7 @@ stateDiagram-v2
 | 5 | Run effect | automatic | `!has_effect \|\| effect_ok` | Settle use | The effect handler returned nonzero, or the entry has no handler and counts as used (return value 1); gm_UseSpecialObject returns the handler's value. | `ret = 1` |  | `gm_UseSpecialObject:29` |
 | 6 | Run effect | automatic |  | Idle | The effect handler declined, for example because no target was picked. The object is kept and nothing else changes. | `ret = 0` |  | `gm_UseSpecialObject:30` |
 | 7 | Settle use | automatic | `reuse_delay != 0` | Idle | The reusable item stays in the inventory. The attribute command adds the reuse delay, active fields and current clock fields to the object. The entry can also set user flags, record a crime or show result text. | `timed = 1` | `d2_DispatchTutorialInput` `cm_RequestChangeBits` `cm_RequestChangeAttribute` `gm_TryRecordCrime` `d2_ShowUseObjDialog` | `gm_UseSpecialObject:40` |
-| 8 | Settle use | automatic |  | Idle | A single-use object is used up: one unit leaves the user's inventory, the entry's flags go onto the user, a crime is recorded if the entry has one, and the player sees the result text. | `consumed = 1` | `d2_DispatchTutorialInput` `cm_RequestChangeBits` `cm_SendSellObjekt` `gm_TryRecordCrime` `d2_ShowUseObjDialog` | `gm_UseSpecialObject:64` |
+| 8 | Settle use | automatic |  | Idle | A single-use object is consumed: one unit leaves the user's inventory, the user gets the entry's flags, a crime is recorded if the entry has one, and the player sees the result text. | `consumed = 1` | `d2_DispatchTutorialInput` `cm_RequestChangeBits` `cm_SendSellObjekt` `gm_TryRecordCrime` `d2_ShowUseObjDialog` | `gm_UseSpecialObject:64` |
 
 ## Events
 
@@ -72,7 +72,7 @@ stateDiagram-v2
 | `known` | input | bool | 1 |  | gm_LookupSpecialObject found the object id in gm_SpecialObjectOffers (66 entries). |
 | `blocked` | input | bool | 0 |  | The user's flag word at +0x1ec already holds one of the entry's flag bits, so an effect that may only be active once is still running. |
 | `has_effect` | input | bool | 1 |  | The entry names an effect handler (the gm_Obj* and gm_UseSkillModifier* functions). Entries without one always succeed. |
-| `effect_ok` | input | bool | 1 |  | Return value of the effect handler. 0 means the use did not happen, for example the player closed the target picker. |
+| `effect_ok` | input | bool | 1 |  | Return value of the effect handler. 0 means no use happened, for example the player closed the target picker. |
 | `reuse_delay` | input | int | 4320 | 0..100000 | Entry reuse delay in game minutes (4320 is three days). 0 means the object is used up. |
 | `timed` | output | bool | 0 |  | Object +0x20 and +0x21 were set with the delay at +0x1c and the game time stamp at +0x2d; timed-object-expiry later counts it down. |
 | `consumed` | output | bool | 0 |  | One unit of the object was taken from the user by cm_SendSellObjekt. |

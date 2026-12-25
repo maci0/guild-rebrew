@@ -46,7 +46,7 @@ stateDiagram-v2
 | 0 | Not open | open |  | Rows pending | The game calls the function, which starts this dialog. |  | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetOverlayAnimation` | `0x005a4993` |
 | 1 | Rows pending | frame |  | Rows shown | The first frame fills the list with the borrower's running loans. | `rows = loans` | `d2_CloseWindow` `d2_DestroyElement` `he_GetActiveKrediteByBorrower` `d2_AddElementToWindow` `d2_CreateChildWindow` | `0x005a4a19` |
 | 2 | Rows shown | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `0x005a4b65` |
-| 3 | Rows pending | right-click |  | Closed | The player right clicks during the first frame. The rows are still built in that frame, then the close request ends the loop at the next frame. | `rows = loans` | `he_GetActiveKrediteByBorrower` `d2_AddElementToWindow` `d2_CreateChildWindow` `d2_DestroyForm` `d3_EndCameraAndUiMode` | `0x005a4b65` |
+| 3 | Rows pending | right-click |  | Closed | The player right clicks during the first frame. The rows are still built, then the close request ends the loop at the next frame. | `rows = loans` | `he_GetActiveKrediteByBorrower` `d2_AddElementToWindow` `d2_CreateChildWindow` `d2_DestroyForm` `d3_EndCameraAndUiMode` | `0x005a4b65` |
 
 ## Events
 

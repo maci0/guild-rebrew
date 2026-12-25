@@ -4,7 +4,7 @@ Generated from [`data/offices/amt-office-swap.json`](../../data/offices/amt-offi
 
 [Atlas](../../README.md) / [offices](README.md) / [All systems of the game](../app/game-systems.md) / [Offices and court overview](offices-overview.md)
 
-A third character makes two office holders of the same group and level exchange their seats. The request costs the initiator 6 of his action points. For the local player the caller waits for the command result.
+A third character makes two office holders of the same group and level exchange seats, at a cost of 6 of his action points. For the local player the caller waits for the command result.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/amt-office-swap)
 
@@ -61,7 +61,7 @@ stateDiagram-v2
 | 5 | Swap command sent | execute |  | Execution check | The command runs on all machines. |  |  | `amt_SwapOfficeOccupants:11` |
 | 6 | Execution check | automatic | `points < 6` | Refused | The initiator cannot pay the 6 action points. | `ret = initiator_is_local_player ? 0 : ret`<br>returns `0` |  | `amt_SwapOfficeOccupants:15` |
 | 7 | Execution check | automatic | `!holders_alive` | Refused | A seat or its holder vanished since the request. | `ret = initiator_is_local_player ? 0 : ret`<br>returns `0` |  | `amt_SwapOfficeOccupants:25` |
-| 8 | Execution check | automatic |  | Seats exchanged | The two holders exchange office bytes and slots. The first holder of type 6, if any, gets text 0x1dcc naming the initiator and the other holder. If neither holder is of type 6 and the initiator is not either, only the local player gets text 0x1dcd naming all three (class 0x5fe). An initiator of type 6 gets no text. | `ret = 1`<br>returns `1` | `amt_NotifyOfficeSwap` | `amt_SwapOfficeOccupants:46` |
+| 8 | Execution check | automatic |  | Seats exchanged | The two holders exchange office bytes and slots. The first holder of type 6, if any, gets text 0x1dcc naming the initiator and the other holder. If neither holder nor the initiator is of type 6, only the local player gets text 0x1dcd naming all three (class 0x5fe). An initiator of type 6 gets no text. | `ret = 1`<br>returns `1` | `amt_NotifyOfficeSwap` | `amt_SwapOfficeOccupants:46` |
 
 ## Events
 
@@ -96,6 +96,6 @@ stateDiagram-v2
 ## Notes
 
 - amt_SendAndWaitOfficeCommand returns cm_GetCommandStatus(handle) != 2 for the local player, so a command status of 2 means the swap was refused.
-- The swap changes only +0x166 of both holders and the two slot holder ids. Status, applicant count and the highest office byte +0x167 are not touched.
+- Only +0x166 of both holders and the two slot holder ids change, not status, applicant count or the highest office byte +0x167.
 - The server body amt_SwapOfficeHolders (amt_SwapOfficeHolders:1) does the same without the notification.
 - The calling dialog d2_RunGegenspionageDialog (GOLDTL 0x005d7640) is the privilege "change seats": it loads the form privillegien\sessel_vertauschen (0x005d7778), so the source name is misleading (see ui-d2-gegenspionage-dialog).

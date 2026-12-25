@@ -52,37 +52,30 @@ extern int cm_SimulationTickIntervalMs; /* 0x1002c3f0 */
 
 extern char srv_ConfigPathBuffer[0x104]; /* 0x101de9a0 */
 
-/* srv_LoadBuf: drains the receive buffers of all connected
- * player slots. For each connected slot, loops calling
- * srv_ReceivePacketHeader; when a full CommandPacket arrives, validates
- * the connection state flags (0x80 = packet pending) and dispatches:
- * bulk-transfer setup (cmd 0x08/0x09), lobby commands (0x5f),
- * unexpected-request handling, and queuing via
- * srv_QueueCommandForProcessing. Also services the admin connection at
- * 0x114ffe20.
+/* srv_LoadBuf: drains the receive buffers of all connected player slots. For each, loops calling
+ * srv_ReceivePacketHeader; when a full CommandPacket arrives, validates the connection state flags
+ * (0x80 = packet pending) and dispatches: bulk-transfer setup (cmd 0x08/0x09), lobby commands
+ * (0x5f), unexpected-request handling, and queuing via srv_QueueCommandForProcessing. Also services
+ * the admin connection at 0x114ffe20.
  *
  * Byte-exact at the link (750/750 masked). Load-bearing shapes:
- *   - The slot walk starts at the named `srv_ConnectionSlots` and compares against
- *     `(int) (srv_ConnectionSlots + 8 * 0x264264)`. With a literal-address start
- *     the scheduler (c2 0x10727977) orders the pktbuf byte store after the
- *     unexpected-request `*conn` store, which then ties `push ebp` on
- *     priority and issues first on sequence. The `(int)` casts keep the
+ *   - The slot walk starts at the named `srv_ConnectionSlots` and compares against `(int)
+ *     (srv_ConnectionSlots + 8 * 0x264264)`. With a literal-address start the scheduler (c2
+ *     0x10727977) orders the pktbuf byte store after the unexpected-request `*conn` store, which
+ *     then ties `push ebp` on priority and issues first on sequence. The `(int)` casts keep the
  *     signed `jl`.
- *   - cmd-3 arm: stores through conn, flag read and call through
- *     `header = pkt - 0x18`, no `volatile` (a volatile read orders the
- *     pushes behind it).
- *   - Scratch registers (eax/ecx/edx) come from c2's pick cursor
- *     (fcn.10721c0f), which advances once per picked temporary across the
- *     whole function; copies into a named variable's register do not
- *     advance it. The cmd-3 tail stores `*conn` directly and the memcpy
- *     addends are plain locals so the picks, and every later scratch
- *     register, land where the reference has them.
- *   - Download arm 8: both global stores plain and issued before the memset,
- *     so the rep stosd sinks below the two pushes.
+ *   - cmd-3 arm: stores through conn, flag read and call through `header = pkt - 0x18`, no
+ *     `volatile` (a volatile read orders the pushes behind it).
+ *   - Scratch registers (eax/ecx/edx) come from c2's pick cursor (fcn.10721c0f), which advances
+ *     once per picked temporary across the whole function; copies into a named variable's register
+ *     do not advance it. The cmd-3 tail stores `*conn` directly and the memcpy addends are plain
+ *     locals so the picks, and every later scratch register, match the reference.
+ *   - Download arm 8: both global stores plain and issued before the memset, so the rep stosd sinks
+ *     below the two pushes.
  *   - The per-arm slot store `conn+0x1b = i` stops c2 hoisting the shared
  *     srv_QueueCommandForProcessing prefix.
- *   - Admin loop: one cached flag byte feeds both flag tests, and all three
- *     exits share one `xor eax,eax` epilogue. */
+ *   - Admin loop: one cached flag byte feeds both flag tests, and all three exits share one `xor
+ *     eax,eax` epilogue. */
 
 void m_ShutdownAllocator();
 int srv_CreateListenSocket(int port);
@@ -1118,9 +1111,8 @@ int cm_ClosePlayerConnection(unsigned int* player_slot)
 	return 0;
 }
 
-/* Receives a packet header from a client socket. Reads the
- * fixed-size header, validates it, and returns the packet
- * size. Handles partial reads and disconnects. */
+/* Reads and validates a fixed-size packet header from a client socket and returns the packet size.
+ * Handles partial reads and disconnects. */
 
 /* recv = 0x10024168, GetTickCount = 0x1002405c, WSAGetLastError = 0x10024170 */
 
@@ -1208,8 +1200,7 @@ int srv_ReceivePacketHeader(unsigned int* conn)
 	}
 	return 0;
 }
-/* Sends queued data to a client socket. Transmits buffered
- * outgoing packets with retry logic for partial sends. */
+/* Sends buffered outgoing packets to a client socket, with retry logic for partial sends. */
 
 /* send = 0x10024164, GetTickCount = 0x1002405c, WSAGetLastError = 0x10024170 */
 
@@ -1259,9 +1250,8 @@ int srv_SendPlayerData(unsigned int* conn)
 }
 
 #if defined(REBREW_SERVER)
-/* Processes received network data from all connected clients.
- * Reads incoming packets, reassembles fragmented data, and
- * dispatches complete commands for processing. */
+/* Reads incoming packets from all connected clients, reassembles fragmented data, and dispatches
+ * complete commands for processing. */
 
 /* ADDRESS: SERVERDE 0x10009ca0 */
 int srv_LoadBuf(void)
@@ -1351,11 +1341,10 @@ int srv_LoadBuf(void)
 					if (*LB_SLOT(0x18) == 8) {
 						unsigned int total;
 						total = *(unsigned int*) LB_SLOT(0x28);
-						/* Both stores plain and issued before the memset: that is
-						 * what lets msvc6 sink the rep stosd below the two pushes
-						 * the way the original does. Making either store volatile,
-						 * or moving the memset first, rotates the registers here
-						 * and in the memcpy arm below. */
+						/* Both stores plain and issued before the memset: that lets msvc6 sink the
+						 * rep stosd below the two pushes as in the original. Making either store
+						 * volatile, or moving the memset first, rotates the registers here and in
+						 * the memcpy arm below. */
 						srv_DownloadState.total_size = total;
 						srv_DownloadReceivedBytes = 0;
 						memset(srv_DownloadState.slots, 0xff, 32);
@@ -1392,10 +1381,9 @@ int srv_LoadBuf(void)
 					}
 					goto done_inner;
 				}
-				/* The slot store is duplicated per arm rather than issued once
-				 * above the test: that is what stops msvc6 hoisting the shared
-				 * srv_QueueCommandForProcessing prefix, so each arm keeps the
-				 * original's own `mov [ebp+0x1b],bl` / `lea` / `push` / `call`. */
+				/* The slot store is duplicated per arm, not issued once above the test: that stops
+				 * msvc6 hoisting the shared srv_QueueCommandForProcessing prefix, so each arm keeps
+				 * the original's own `mov [ebp+0x1b],bl` / `lea` / `push` / `call`. */
 				if (connection_flags & 0x10) {
 					*LB_SLOT(0x1b) = (unsigned char) i;
 					if (srv_QueueCommandForProcessing(conn, LB_SLOT(0x18)) != 0) {
@@ -1421,10 +1409,9 @@ int srv_LoadBuf(void)
 		}
 	}
 
-	/* One byte load feeds both flag tests: the original checks 0x80 before
-	 * looping back on bit 0, so the loop condition is re-tested at the bottom
-	 * off the same `mov al`. All three exits of this loop share the single
-	 * `xor eax,eax` epilogue below. */
+	/* One byte load feeds both flag tests: the original checks 0x80 before looping back on bit 0,
+	 * so the bottom re-tests the loop condition off the same `mov al`. All three exits of this loop
+	 * share the single `xor eax,eax` epilogue below. */
 	while ((*(unsigned char*) &srv_OverflowConnectionFlags & 1) != 0) {
 		if (srv_ReceivePacketHeader((unsigned int*) &srv_OverflowConnectionFlags) == -1) {
 			goto done;
@@ -1533,8 +1520,7 @@ int srv_QueueCommandForProcessing(unsigned int* player_slot, unsigned char* cmd_
 	return 0;
 }
 
-/* Queues a player command for processing. Wraps the command
- * with player slot info and adds to the processing queue. */
+/* Wraps a player command with player slot info and adds it to the processing queue. */
 
 int srv_PutConnSCommand(unsigned int* player_slot, unsigned char* cmd_data)
 {
@@ -1565,8 +1551,7 @@ int srv_PutConnSCommand(unsigned int* player_slot, unsigned char* cmd_data)
 	return 0;
 }
 
-/* Unlinks a node from its current position in a doubly-linked
- * list and relinks it at the head. Used for LRU ordering. */
+/* Unlinks a node from its doubly-linked list and relinks it at the head, for LRU ordering. */
 
 /* ADDRESS: SERVERDE 0x1000a140 */
 void list_unlink_relink(char* ctx, char* node)

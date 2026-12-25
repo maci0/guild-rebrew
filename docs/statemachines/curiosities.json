@@ -3,7 +3,7 @@
     "title": "A lease bought for -1",
     "category": "exploit",
     "machine": "cut-auction",
-    "text": "If nobody bids in a later round of a lease auction, the stored bid of the current leader becomes -1 while he stays the winner. The lease goes to him at a price of -1, that -1 is written into the building and the payment is sent with amount -1. The round loop writes -1 into the bid of everyone who did not bid this round, and the result reads the winner's bid from that same array.",
+    "text": "If nobody bids in a later round of a lease auction, the round loop writes -1 into the bid of everyone who did not bid, including the current leader, while he stays the winner. The result reads the winner's bid from that same array, so he gets the lease at a price of -1, which is written into the building, and the payment is sent with amount -1.",
     "evidence": ["GOLDTL 0x004e3a19", "GOLDTL 0x004e3b24", "replayed recorded game (maintainer, 2026-12-17)"],
     "basis": "observed"
   },
@@ -11,7 +11,7 @@
     "title": "A shared monopoly",
     "category": "exploit",
     "machine": "mission-condition-check",
-    "text": "In a game with several human players, the building monopoly mission goal counts the buildings of all human players together. gm_HasBuildingGroupMonopoly ignores the player it is asked about, and the ownership count accepts any building whose owner is a human player (kind 6 or 7), so humans who split the six building classes between them all meet the goal.",
+    "text": "In a game with several human players, the building monopoly mission goal counts all their buildings together. gm_HasBuildingGroupMonopoly ignores the player it is asked about, and the ownership count accepts any building owned by a human player (kind 6 or 7), so humans who split the six building classes between them all meet the goal.",
     "evidence": ["gm_HasBuildingGroupMonopoly:1", "gm_SummarizeBuildingOwnership:21"],
     "basis": "source"
   },
@@ -28,7 +28,7 @@
     "title": "A cart inside a person hangs the game",
     "category": "bug",
     "machine": "gm-alloc-karren-spawn",
-    "text": "Creating a cart walks up its parent chain to find the building it stands in. If the chain reaches a person instead of a building, the loop resolves the same id again forever and the game hangs; the server build logs \"Karren in Spieler erzeugt?!?\" (cart created inside a player) on every pass.",
+    "text": "Creating a cart walks up its parent chain to find the building it stands in. If the chain reaches a person instead, the loop resolves the same id forever and the game hangs; the server build logs \"Karren in Spieler erzeugt?!?\" (cart created inside a player) on every pass.",
     "evidence": ["gm_AllocObjekt:169", "gm_AllocObjekt:182", "GOLDTL 0x00503259"],
     "basis": "source"
   },
@@ -37,7 +37,7 @@
     "category": "bug",
     "machine": "gm-alloc-spieler-sequence",
     "text": "Creating a 17th dynasty fails only after a person slot has been claimed. By the time gm_AllocSpieler sees that the dynasty counter is already 16 and returns 0xffff, it has written the slot's index, id and traits and raised the character count, so a half-built person stays in the people table.",
-    "evidence": ["gm_AllocSpieler:91", "gm_AllocSpieler:371"],
+    "evidence": ["gm_AllocSpieler:88", "gm_AllocSpieler:366"],
     "basis": "source"
   },
   {
@@ -52,7 +52,7 @@
     "title": "Two weapons for one click",
     "category": "bug",
     "machine": "ui-d2-equipment-dialog",
-    "text": "One click in the equipment dialog can hand a worker two weapons. After a weapon from the building's store is handed out, the same click also scans the trade cart slots and hands out a selected cart weapon, and the cart path skips the \"already armed\" test that the store path makes.",
+    "text": "One click in the equipment dialog can hand a worker two weapons. After handing out a weapon from the building's store, the same click also scans the trade cart slots and hands out a selected cart weapon, without the store path's \"already armed\" test.",
     "evidence": ["d2_RunEquipmentDialog:79", "d2_RunEquipmentDialog:112"],
     "basis": "source"
   },
@@ -69,14 +69,14 @@
     "category": "bug",
     "machine": "alliance-command-dispatch",
     "text": "When a Stammtisch (regulars' table) meets, favour between the owner and each member rises by 3, but favour between two members rises by 6 in each direction. The member loop visits every ordered pair and sends both directions each time, so each direction gets two +3 updates.",
-    "evidence": ["gm_HandleAllianceCommand:174", "cm_ExCopyEntityData:178"],
+    "evidence": ["gm_HandleAllianceCommand:174", "cm_ExCopyEntityData:175"],
     "basis": "source"
   },
   {
     "title": "Control number -1",
     "category": "bug",
     "machine": "ui-element-lifecycle",
-    "text": "When all 1023 interface control slots are in use, creating another control does not fail cleanly. The free-slot search returns -1, and the table limit test compares that with 0x400 as a signed number, so -1 passes and the new control is written just before the start of the control table.",
+    "text": "When all 1023 interface control slots are in use, creating another control does not fail cleanly. The free-slot search returns -1, which passes the signed comparison of the table limit test with 0x400, so the new control is written just before the start of the control table.",
     "evidence": ["GOLDTL 0x0046989a", "GOLDTL 0x004699fa"],
     "basis": "native"
   },
@@ -245,7 +245,7 @@
     "title": "A turn scheduler wrap that cannot happen",
     "category": "dead",
     "machine": "ai-entity-turn-scheduler",
-    "text": "After stepping the people's turns, the scheduler tests whether its cursor reached 768 to advance its hour and reset its carry. The cursor is already taken modulo 768 inside the loop, so the test is never true and that block never runs.",
+    "text": "After stepping the people's turns, the scheduler tests whether its cursor reached 768 to advance its hour and reset its carry. The loop already takes the cursor modulo 768, so that block never runs.",
     "evidence": ["ai_StepEntityTurns:57", "ai_StepEntityTurns:60"],
     "basis": "source"
   },
@@ -253,7 +253,7 @@
     "title": "The knockout shot comes one shot late",
     "category": "odd",
     "machine": "cut-duel-move",
-    "text": "In a duel, the test for a knockout (health below 20 percent) runs before the current shot's damage is applied. A duellist who was brought below 20 percent stays up for that shot and collapses at the next shot fired at him, even if it misses, and the shot that knocks him out takes no health.",
+    "text": "In a duel, the knockout test (health below 20 percent) runs before the current shot's damage is applied. A duellist brought below 20 percent stays up for that shot and collapses at the next one fired at him, even if it misses, and the shot that knocks him out takes no health.",
     "evidence": ["cut_ResolveDuelShot:49", "gm_CheckDuelKnockout:5"],
     "basis": "source"
   },
@@ -315,7 +315,7 @@
     "title": "An empty regulars' table cannot be joined",
     "category": "bug",
     "machine": "ui-d2-player-stammtisch-dialog",
-    "text": "The Stammtisch dialog draws its seat list and the \"Join the regulars' table\" line only when a seat changed since the last frame. At a table that is empty when the dialog opens nothing ever changes, so the join line never appears and the player cannot start the table from this dialog.",
+    "text": "The Stammtisch dialog draws its seat list and the \"Join the regulars' table\" line only when a seat changed since the last frame. If the table is empty when the dialog opens nothing ever changes, so the join line never appears and the player cannot start the table there.",
     "evidence": ["GOLDTL 0x005a210d", "GOLDTL 0x005a2213", "GOLDTL 0x005a23d4"],
     "basis": "native"
   },
@@ -373,7 +373,7 @@
     "title": "A ninth cannon registers in front of the cannon table",
     "category": "bug",
     "machine": "d3-cannon-projectile-slots",
-    "text": "In GoldTL, registering a new cannon with all eight records occupied returns success and writes its ID one record before the table. The free index stays at -1 and the bounds check accepts -1.",
+    "text": "In GoldTL, registering a new cannon with all eight records occupied returns success and writes its ID one record before the table, because the bounds check accepts the free index of -1.",
     "evidence": ["GOLDTL 0x004f0995", "GOLDTL 0x004f09a5"],
     "basis": "native"
   },
@@ -389,7 +389,7 @@
     "title": "Script keywords are prefix-matched",
     "category": "odd",
     "machine": "script-expression-eval",
-    "text": "The GoldTL script lexer accepts a token that starts with a keyword, even if more characters follow. Its comparison succeeds as soon as it reaches the end of the keyword.",
+    "text": "The GoldTL script lexer accepts a token that starts with a keyword, even if more characters follow, because its comparison succeeds at the end of the keyword.",
     "evidence": ["GOLDTL 0x00426680", "evt_ReadToken:58", "evt_MatchTokenPrefix:6"],
     "basis": "source"
   },
@@ -696,7 +696,7 @@
     "title": "The lender checks the same loan count against both limits",
     "category": "bug",
     "machine": "ui-d2-loan-dialog",
-    "text": "The dialog counts loans across all lenders and loans at the current bank. Both the nine-loan and three-loan refusal checks use the current bank’s count, so nine loans elsewhere do not trigger the overall limit.",
+    "text": "The dialog counts loans across all lenders and loans at the current bank. Both the nine-loan and three-loan refusal checks use the latter, so nine loans elsewhere do not trigger the overall limit.",
     "evidence": ["GOLDTL 0x005a45c8", "GOLDTL 0x005a45e9", "GOLDTL 0x005a4609", "GOLDTL 0x005a4622"],
     "basis": "native"
   },
@@ -1051,7 +1051,7 @@
     "title": "The cannon dialog updates a local settings cache",
     "category": "odd",
     "machine": "ui-d2-kanone-ui",
-    "text": "Updating the cannon dialog writes a group of settings directly to a shared cache for later use by the cannon UI. The cache write itself is local and is not a command.",
+    "text": "Updating the cannon dialog writes a group of settings directly to a shared cache for later use by the cannon UI. This write is local, not a command.",
     "evidence": ["GOLDTL 0x00588200", "GOLDTL 0x009a921c", "d2_UpdateKanoneDialog:87"],
     "basis": "source"
   },
@@ -1494,7 +1494,7 @@
     "category": "dead",
     "machine": "ai-run-selected-method",
     "text": "The graveyard method table registers a séance starter. That function only returns zero, so selecting this method never starts the action.",
-    "evidence": ["GOLDTL 0x004901b0", "ai_StartUseSeance:1", "ai_RegisterGraveyardMethods:161"],
+    "evidence": ["GOLDTL 0x004901b0", "ai_StartUseSeance:1", "ai_RegisterGraveyardMethods:155"],
     "basis": "source"
   },
   {
@@ -1765,7 +1765,7 @@
       "GOLDTL 0x004b1b60",
       "GOLDTL 0x004b1e60",
       "GOLDTL 0x004b1f80",
-      "hst_LoadHistoryText:64",
+      "hst_LoadHistoryText:63",
       "hst_TriggerDueEvent:10"
     ],
     "basis": "source"

@@ -78,8 +78,8 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Waiting for evaluation |  | initial | No production pass is running for this Meister (workshop master). The next ai_EvaluateMeister call may start one. |  |
 | Pick pass by building |  | choice | The evaluation looks at the Meister's home building and chooses which planning function handles it. |  |
-| Find the building's stores |  | choice | The pass looks up the production list and the craft store of the building. Without them nothing can be planned. |  |
-| Build goods plan table |  | normal | The Meister (workshop master) takes stock of what the building can make and what it needs for that. ai_CollectBuildingGoodsPlan fills ai_ProductionGoodsPlans (one row per producible good) and ai_ResourceRequests (one row per ingredient) with stock, incoming amounts and a profit ranking. | [Goods plan table build](ai-collect-building-goods-plan.md) |
+| Find the building's stores |  | choice | The pass looks up the building's production list and craft store. Without them nothing can be planned. |  |
+| Build goods plan table |  | normal | The Meister (workshop master) takes stock of what the building can make and what that needs. ai_CollectBuildingGoodsPlan fills ai_ProductionGoodsPlans (one row per producible good) and ai_ResourceRequests (one row per ingredient) with stock, incoming amounts and a profit ranking. | [Goods plan table build](ai-collect-building-goods-plan.md) |
 | Staff and upgrade upkeep |  | normal | Before choosing a product the Meister hires or manages workers, asks for building upgrades and may pay for a repair or a missing building extension (ai_BuyStallGoods). |  |
 | Graveyard Meister chooses product |  | normal | The master of a graveyard (building category 0x1d) decides which good his workers make next. ai_PlanMasterProduction marks its plan row with flag 8. | [Graveyard Meister production pass](ai-plan-master-production.md) |
 | Resource Meister chooses product |  | normal | The master of a raw material building (type category 2) decides what his workers mine, harvest or make next. ai_RunResourceMaster marks the plan rows with flag 8 or 0x10. | [Raw material Meister production pass](ai-run-resource-master.md) |
@@ -88,7 +88,7 @@ stateDiagram-v2
 | Count workers and tasks |  | normal | Blocked worker actions are cancelled, free workers are counted and the marked plan rows are counted as tasks. | [Task and worker count for dispatch](ai-master-production-task-count.md) |
 | Anything to dispatch |  | choice | With no free worker or no task the pass goes straight to trading. |  |
 | Dispatch worker actions |  | normal | Each marked plan row is handed to ai_DispatchMeisterAction with an action kind: 4 produce, 3 or 0x28 for crops, 8 fetch a missing crop, 0x8c for the graveyard's special goods. | [Meister action dispatch (ai_DispatchMeisterAction)](ai-meister-action-dispatch.md) |
-| Trade pass |  | normal | The master sends his carts to buy the requested ingredients and sell finished goods. ai_MeisterCollectTrans and ai_MeisterTrade do this, and every pass ends here. | [AI Meister trade pass](ai-meister-trade.md) |
+| Trade pass |  | normal | The master sends his carts to buy the requested ingredients and sell finished goods (ai_MeisterCollectTrans and ai_MeisterTrade). Every pass ends here. | [AI Meister trade pass](ai-meister-trade.md) |
 | Ordinary workshop pass |  | normal | An ordinary workshop gets its orders for goods, workers and carts. ai_UpdateMeisterBuilding runs the whole pass: product choice, ingredients, jobs and trade. | [Meister production pass, ordinary workshop (ai_UpdateMeisterBuilding)](ai-meister-building-update.md) |
 | Pass for categories 0xe, 8, 0x20 |  | normal | A workshop that needs special goods, which its own workers must fetch, gets its orders. ai_StartMeisterProduction runs the whole pass for categories 0xe, 8 and 0x20. | [Meister production pass, categories 0xe, 8 and 0x20 (ai_StartMeisterProduction)](ai-meister-start-production.md) |
 | Pass for category 0x1f |  | normal | A building of category 0x1f gets its orders for goods, workers and carts. ai_RunWorkshopMaster runs the whole pass. | [Meister production pass, category 0x1f (ai_RunWorkshopMaster)](ai-run-workshop-master.md) |
@@ -98,7 +98,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Waiting for evaluation | evaluate | `eligible` | Pick pass by building | The master starts to plan the work of his building. ai_EvaluateMeister accepts him because it is past 06:30, gm_CanEvaluateMaster agrees and bit 0 (value 1) of his flag word +0x1b4 is set. | `ctx_want = 0`<br>`ctx_avail = 0`<br>`dispatch_ran = 0`<br>`trade_ran = 0` |  | `ai_EvaluateMeister:7` |
+| 0 | Waiting for evaluation | evaluate | `eligible` | Pick pass by building | The master starts to plan his building's work. ai_EvaluateMeister accepts him because it is past 06:30, gm_CanEvaluateMaster agrees and bit 0 (value 1) of his flag word +0x1b4 is set. | `ctx_want = 0`<br>`ctx_avail = 0`<br>`dispatch_ran = 0`<br>`trade_ran = 0` |  | `ai_EvaluateMeister:7` |
 | 1 | Waiting for evaluation | evaluate |  | Waiting for evaluation | The Meister is not evaluated this tick: too early in the day, not allowed, or not AI controlled. |  |  | `ai_EvaluateMeister:14` |
 | 2 | Pick pass by building | automatic | `building_kind == 0` | Find the building's stores | A graveyard (category 0x1d, among building type categories 1 and 4) is planned by ai_PlanMasterProduction. |  | `ai_PlanMasterProduction` | `ai_EvaluateMeister:47` |
 | 3 | Pick pass by building | automatic | `building_kind == 1` | Find the building's stores | A raw material building (type category 2) is planned by ai_RunResourceMaster. |  | `ai_RunResourceMaster` | `ai_EvaluateMeister:57` |
@@ -188,6 +188,6 @@ stateDiagram-v2
 - ai_DispatchMeisterAction is documented as machine ai-meister-action-dispatch. The dispatch state links to it.
 - The control flow of ai_PlanMasterProduction, ai_RunResourceMaster and ai_PlanGoodIngredients was read from GOLDTL native code and agrees with the C source.
 - The trade state links to ai-meister-trade. ai_CancelBlockedActions is listed in calls only.
-- The resource pass can leave without trading when the scene record of a category 0xb building is missing (0x00480024). The top machine does not model that exit, ai-run-resource-master does.
+- The resource pass can leave without trading when a category 0xb building has no scene record (0x00480024). The top machine does not model that exit, ai-run-resource-master does.
 - ai_CollectBuildingGoodsPlan is also called by ai_StartMeisterProduction, ai_RunWorkshopMaster and ai_UpdateMeisterBuilding (C call sites, not covered here).
 - The call from ai_CalcMeisterWache was confirmed natively at 0x00480370. The calls from ai_CalcMeisterDiebe (0x0048144b) and ai_CalcMeisterRaeuber (0x00482407) are documented in ai-collect-goods-resources.

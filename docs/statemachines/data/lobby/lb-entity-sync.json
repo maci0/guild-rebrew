@@ -5,7 +5,7 @@
   "parent": "lb-server-lobby-command-dispatch",
   "subsystem": "lobby",
   "kind": "sequence",
-  "summary": "Server handler of lobby request 5. The sender names a player id and gets that player's stored lobby record back. Only the sender receives the answer.",
+  "summary": "Server handler of lobby request 5. The sender names a player id and alone receives that player's stored lobby record.",
   "sources": [
     {
       "function": "lb_HandleEntitySync",
@@ -100,7 +100,7 @@
       "calls": [
         "srv_PutConnSCommand"
       ],
-      "doc": "The sender is in no state to make lobby requests: it has not joined yet or the game already runs. The server logs 'invalid client state' and answers with a refusal (packet type 2).",
+      "doc": "The sender may not make lobby requests: it has not joined yet or the game already runs. The server logs 'invalid client state' and answers with a refusal (packet type 2).",
       "src": "lb_HandleEntitySync:11"
     },
     {
@@ -114,7 +114,7 @@
         "srv_PutConnSCommand"
       ],
       "doc": "The player exists. Its record is copied into the answer, which goes back to the sender only.",
-      "src": "lb_HandleEntitySync:30"
+      "src": "lb_HandleEntitySync:28"
     },
     {
       "from": "lookup",
@@ -126,21 +126,21 @@
         "srv_PutConnSCommand"
       ],
       "doc": "No player has this id, for example because it just left.",
-      "src": "lb_HandleEntitySync:36"
+      "src": "lb_HandleEntitySync:34"
     },
     {
       "from": "answered",
       "to": "idle",
       "event": "return",
       "doc": "The server is done with this lobby request and returns to reading the player's socket.",
-      "src": "lb_HandleEntitySync:31"
+      "src": "lb_HandleEntitySync:29"
     },
     {
       "from": "refused",
       "to": "idle",
       "event": "return",
       "doc": "The server is done with this lobby request and returns to reading the player's socket.",
-      "src": "lb_HandleEntitySync:37"
+      "src": "lb_HandleEntitySync:35"
     }
   ],
   "notes": [

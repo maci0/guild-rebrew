@@ -20,10 +20,9 @@ typedef struct STEP_VEC4 {
 	float w;
 } STEP_VEC4;
 
-/* Project one entity point through the active camera basis.  The view matrix
- * is built from the entity's own view object (or from the pass-through view
- * when the entity has none), the direction vector is rotated into that basis
- * and both out-points receive the tracker and the position marker. */
+/* Project one entity point through the active camera basis. The view matrix is built from the
+ * entity's own view object (or the pass-through view when it has none), the direction vector is
+ * rotated into that basis and both out-points receive the tracker and the position marker. */
 /* ADDRESS: GOLDTL 0x00448cc0 */
 char d3_StepObjectBasisTransform(void* selfArg, float* dir, float* pos, void* view, float* outA, float* outB)
 {
@@ -162,6 +161,5 @@ char d3_StepObjectBasisTransform(void* selfArg, float* dir, float* pos, void* vi
 	}
 	return (flag << 1) | written;
 }
-/* Layout scaffolding: shifts the next source object to its reference
- * VA. 0x90 filler, not reconstruction. Layout filler only. */
+/* Layout filler only (0x90), not reconstruction: shifts the next source object to its reference VA. */
 #pragma data_seg(".text")

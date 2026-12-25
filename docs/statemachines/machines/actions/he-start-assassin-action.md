@@ -4,7 +4,7 @@ Generated from [`data/actions/he-start-assassin-action.json`](../../data/actions
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md) / [Assassin action (kind 0x99)](action-assassin.md)
 
-Create handler of the assassin action. A house may run one assassin at a time; otherwise the action requests an ASSASSIN character and is armed. Create step of the parent machine action-assassin.
+Create handler of the assassin action. A house may run one assassin at a time; otherwise the action requests an ASSASSIN character and is armed. Create step of action-assassin.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/he-start-assassin-action)
 

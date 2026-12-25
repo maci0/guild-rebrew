@@ -93,7 +93,7 @@
         "d2_UpdateProgressBar",
         "ai_CompareOfficeCandidates"
       ],
-      "doc": "The player is asked to vote between two candidates and the time starts to run. The computer's comparison of the two is stored as the vote in case the time runs out. *out is cleared.",
+      "doc": "The player is asked to vote between two candidates and the time starts. The computer's comparison of the two is stored as the vote in case it runs out. *out is cleared.",
       "src": "d2_RunCouncilVoteDialog:12"
     },
     {
@@ -137,6 +137,6 @@
   "notes": [
     "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
     "The loop flags are cut_EventLoopFlags. There is no right click handling.",
-    "The meaning of the values 0, 1 and 2 is decided by the caller; this function only maps the items."
+    "The caller decides what the values 0, 1 and 2 mean; this function only maps the items."
   ]
 }

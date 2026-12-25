@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-card-game-bet-gauge.json`](../../data/ui/ui-d2-ca
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md) / [Tavern card game dialog](ui-d2-card-game-dialog.md)
 
-The slider with which the player sets a bet in the tavern card game. It is created the first time it is asked for and only made visible afterwards.
+The slider with which the player sets a bet in the tavern card game. It is created on first request and only made visible afterwards.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-card-game-bet-gauge)
 

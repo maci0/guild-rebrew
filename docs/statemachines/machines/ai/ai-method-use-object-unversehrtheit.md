@@ -129,9 +129,9 @@ stateDiagram-v2
 | `item_found` | input | bool | 1 |  | gm_QueryEntities finds the item named in args[1] in the entity inventory. |
 | `def_found` | input | bool | 1 |  | gm_LookupSpecialObject returns a definition. |
 | `use_ok` | input | bool | 1 |  | gm_UseSpecialObject returns 1. |
-| `effect_direction` | input | int | 1 | -1..1 | Request field +0xc (preset to 0) after gm_UseSpecialObject. It is a show-result-text flag: gm_UseSpecialObject sets it to 1, but for object 0x175 to 0 when its gm_RandomFloat01 roll is below 0.66. No known effect handler writes -1. |
+| `effect_direction` | input | int | 1 | -1..1 | Request field +0xc (preset to 0) after gm_UseSpecialObject, a show-result-text flag: gm_UseSpecialObject sets it to 1, but for object 0x175 to 0 when its gm_RandomFloat01 roll is below 0.66. No known effect handler writes -1. |
 | `object_id` | internal | int | 0 | 373 = 0x175, 382 = 0x17e | Chosen special object id. |
-| `effect_sign` | output | int | 0 |  | Sign of the value stored in g_1009780 (g_1009760 * objDef[3]). 0 means the global is left unchanged. -1 has no known writer of the flag that selects it. |
+| `effect_sign` | output | int | 0 |  | Sign of the value stored in g_1009780 (g_1009760 * objDef[3]). 0 leaves the global unchanged. -1 has no known writer of the flag that selects it. |
 | `ret` | output | int | 0 |  | Return value of ai_StartUseObjectUnversehrtheit. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
 | `run_ret` | output | int | 0 |  | Return value of ai_RunUseObjectUnversehrtheit. Nonzero makes ai_RunSelectedMethod apply the desire effects. |
 

@@ -77,5 +77,5 @@ stateDiagram-v2
 ## Notes
 
 - GOLD differs through the REBREW_GOLD macros in the same file: accept code 0 instead of 2, and it reads the characters through g_slot_table instead of gm_EntitySlotTable.
-- A right click in the same frame as the accept button is overwritten by the accept value because the right click test runs first.
+- The right click test runs first, so the accept value overwrites a right click in the same frame.
 - Addresses: GOLD 0x005a1540, GOLDDE 0x005a13f0, GOLDTL 0x005aa860 and GOLDDETL 0x0058f370.

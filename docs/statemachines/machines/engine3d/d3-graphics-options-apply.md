@@ -41,7 +41,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Options not being applied |  | initial | The engine runs with the settings of the last apply. |  |
 | Shadow detail mapped |  | normal | The shadow option became a shadow texture size and the default character mirror flag. |  |
-| Model LOD mode applied |  | normal | The model detail option was turned into the engine LOD mode; a change forces the world scene to reload its models. | [Model LOD mode](d3-lod-mode.md) |
+| Model LOD mode applied |  | normal | The model detail option became the engine LOD mode; a change forces the world scene to reload its models. | [Model LOD mode](d3-lod-mode.md) |
 | Render quality and fog set |  | normal | Floor mipmapping, texture scale and shadow size were sent to the renderer and outdoor fog distance follows the fog slider. |  |
 | Character detail applied |  | normal | World characters got the mirror flag and the low poly stand-in mode from the character detail option. | [Low poly character mode](ch-low-poly-mode.md) |
 | Camera limits and floor mipmapping set |  | normal | Minimum and maximum camera height presets follow the camera limit option. |  |

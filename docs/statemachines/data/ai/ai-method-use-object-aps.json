@@ -465,7 +465,7 @@
       ],
       "returns": "0x1d",
       "src": "ai_RunUseObjectAps:27",
-      "doc": "Branch for a flag value of -1. No known writer sets -1, so this path is not reached by the recovered handlers; it would store a negative half value."
+      "doc": "Branch for a flag value of -1, which no known writer sets, so the recovered handlers do not reach it; it would store a negative half value."
     },
     {
       "from": "r-use",

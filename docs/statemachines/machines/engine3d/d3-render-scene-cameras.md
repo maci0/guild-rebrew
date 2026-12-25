@@ -57,7 +57,7 @@ stateDiagram-v2
 | 2 | Idle | call |  | Idle | Busy, not initialised or lock held: nothing is drawn. |  |  | `0x004441ef` |
 | 3 | Four viewports | drawn |  | Node kind? | The four panes are drawn; continue with the editor status line. |  |  | `0x004443f4` |
 | 4 | One viewport | drawn |  | Node kind? | The single view is drawn; continue with the editor status line. |  |  | `0x00444484` |
-| 5 | Node kind? | automatic | `!has_node` | Idle | Nothing is selected in the editor, which is the case in normal play: no status text. | `busy = 0` |  | `0x00444494` |
+| 5 | Node kind? | automatic | `!has_node` | Idle | Nothing is selected in the editor, as in normal play: no status text. | `busy = 0` |  | `0x00444494` |
 | 6 | Node kind? | automatic | `node_kind >= 1 && node_kind <= 4` | Idle | A positioned and oriented node (kinds 1 to 4, including cameras and models) is selected: its position and angles are formatted. | `text = 1`<br>`busy = 0` |  | `0x004444fc` |
 | 7 | Node kind? | automatic | `node_kind == 5 \|\| node_kind == 6` | Idle | A light-like node (kinds 5 and 6) is selected: position, radius, intensity and falloff are formatted. The exact kinds are not named in the sources. | `text = 2`<br>`busy = 0` |  | `0x00444556` |
 | 8 | Node kind? | automatic | `node_kind == 0` | Idle | A plain node is selected: position and radius are formatted. | `text = 3`<br>`busy = 0` |  | `0x00444595` |

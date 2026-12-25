@@ -192,7 +192,7 @@
         "io_FormatTextBuffer",
         "d2_ShowModalMessageBox"
       ],
-      "doc": "The player already runs five spy missions, the maximum, and is told so. Text 0x42c0 with the limit 5, flags 0x104."
+      "doc": "The player already runs five spy missions, the maximum. Text 0x42c0 says so with the limit 5, flags 0x104."
     },
     {
       "from": "precheck",

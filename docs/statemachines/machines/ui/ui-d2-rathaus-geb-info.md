@@ -40,7 +40,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The dialog is not on screen. The game waits for the caller to open it. |  |
 | Rebuild rows |  | choice | Clears the window children and scans buildings and type 0x1b actions. |  |
-| List shown |  | normal | The player sees the buildings that are currently for sale in the town hall and can click one to visit it. |  |
+| List shown |  | normal | In the town hall the player sees the buildings currently for sale and can click one to visit it. |  |
 | Closed |  | final | The dialog is gone and control is back with the caller. |  |
 
 ## Transitions
@@ -50,11 +50,11 @@ stateDiagram-v2
 | 0 | Not running | enter |  | Rebuild rows | The player opens the building sale list in the Rathaus (town hall). The empty list frame is centered on screen. |  | `d2_LoadForm` `d2_CenterDialogWindows` | `d2_OpenRathausGebInfo:14` |
 | 1 | Rebuild rows | automatic |  | List shown | The rows are filled with every building that is flagged for sale, so the list matches the current market. | `refresh = 0` | `d2_ClearWindowChildren` `gm_StartFilteredEntitySearch` `he_StartHandlungSearch` `d2_GetWindowListItem` | `d2_OpenRathausGebInfo:27` |
 | 2 | List shown | flags-changed |  | Rebuild rows | A listed building changed its state, for example it was sold. The list is rebuilt so the player never sees stale rows. | `refresh = 1` |  | `d2_OpenRathausGebInfo:61` |
-| 3 | List shown | row-click | `!own_building && stock_ok` | List shown | The player clicks a building that belongs to someone else and has enough money for it. The game takes the player into that building. | `entered = 1` | `gm_CheckEntityStock` `d2_EnterBuildingObjekt` | `d2_OpenRathausGebInfo:72` |
+| 3 | List shown | row-click | `!own_building && stock_ok` | List shown | The player clicks a building that belongs to someone else and has enough money for it. The game enters that building. | `entered = 1` | `gm_CheckEntityStock` `d2_EnterBuildingObjekt` | `d2_OpenRathausGebInfo:72` |
 | 4 | List shown | row-click | `!own_building` | List shown | The player clicks a foreign building but has less money than its price (action +0xb0). gm_CheckEntityStock shows message 0x75 and the list stays. |  | `gm_CheckEntityStock` | `d2_OpenRathausGebInfo:74` |
 | 5 | List shown | row-click |  | List shown | The player clicks one of their own buildings. Nothing happens. |  |  | `d2_OpenRathausGebInfo:73` |
-| 6 | List shown | right-click |  | List shown | The player right-clicks to leave the list. The camera and UI mode are restored and the list closes at the end of this frame. | `close_requested = 1` | `d3_EndCameraAndUiMode` | `d2_OpenRathausGebInfo:66` |
-| 7 | List shown | automatic | `close_requested` | Closed | The frame loop sees the close request. The dialog is removed from the screen and control returns to the caller. |  | `d2_DestroyForm` | `d2_OpenRathausGebInfo:83` |
+| 6 | List shown | right-click |  | List shown | The player right-clicks to leave. The camera and UI mode are restored and the list closes at the end of this frame. | `close_requested = 1` | `d3_EndCameraAndUiMode` | `d2_OpenRathausGebInfo:66` |
+| 7 | List shown | automatic | `close_requested` | Closed | The frame loop sees the close request. The dialog is removed and control returns to the caller. |  | `d2_DestroyForm` | `d2_OpenRathausGebInfo:83` |
 
 ## Events
 

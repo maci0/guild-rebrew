@@ -61,7 +61,7 @@ stateDiagram-v2
 | Top-level call? |  | choice | Only the top-level decision loop may start this method. A nested request from another method is refused. |  |
 | Inventory usable? |  | choice | The inventory has six slots. The method is pointless when it is full without one of these objects, or when every one of them is blocked. |  |
 | Owns a reputation object? |  | choice | An owned object is used. Otherwise the actor buys one when a slot is free. |  |
-| Which object to buy? |  | choice | The office level picks where in the list the search starts: more valuable objects for higher offices, slot 7 for actors without an office. |  |
+| Which object to buy? |  | choice | The office level sets where in the list the search starts: more valuable objects for higher offices, slot 7 without an office. |  |
 | Delegate: buy the object |  | choice | b = {type 2, object id, 1, f 0.05}, a = {type 7, actor id, 1}, request code 2. |  |
 | Target by slot |  | choice | Most objects are used on the actor itself. Slot 9 (0x167) and slot 10 (0x229) need another person, slot 8 (0x170) goes through a sub-method. |  |
 | Selected (returns 0x1c or sub-method id) |  | normal | The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback. |  |

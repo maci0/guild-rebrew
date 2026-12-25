@@ -15,7 +15,7 @@
     "functions": ["ai_ScoreDrohen"],
     "verdict": "part-of",
     "machine": "ai-method-selection",
-    "reason": "Score routine of the threaten method: if law entry 0x13 is set the score comes from ai_ComputeActionScore with that law, otherwise from the base action score."
+    "reason": "Score routine of the threaten method: ai_ComputeActionScore with law entry 0x13 if that law is set, otherwise the base action score."
   },
   {
     "functions": ["ai_ScoreDunkleEcke"],
@@ -27,7 +27,7 @@
     "functions": ["ai_ScoreErpressen"],
     "verdict": "part-of",
     "machine": "ai-method-selection",
-    "reason": "Score routine of the blackmail method: returns minus 1e30 when skipped, else scores through law entry 0x16 if that law is set or through the base action score."
+    "reason": "Score routine of the blackmail method: minus 1e30 when skipped, else the score through law entry 0x16 if set or the base action score."
   },
   {
     "functions": ["ai_ScorePamphlete"],
@@ -192,7 +192,7 @@
     "functions": ["am_RegisterGameMethods"],
     "verdict": "part-of",
     "machine": "ai-method-selection",
-    "reason": "Registers 60 game methods one after another, each with type id, name, score, start and run callbacks and flags, filling the table whose callbacks the method selection and run steps dispatch to."
+    "reason": "Registers 60 game methods, each with type id, name, score, start and run callbacks and flags, in the table whose callbacks the method selection and run steps dispatch to."
   },
   {
     "functions": ["am_RegisterMethod"],

@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-room-slot-dialog.json`](../../data/ui/ui-d2-room-
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md)
 
-Modal dialog Handel_Lager_Neuer_Slot that offers up to two purchase buttons for a new slot. The offered buttons depend on the room type and on the slot counts against the building prototype limits. It returns 0 for no purchase, 1 for the first button and 2 for the second.
+Modal dialog Handel_Lager_Neuer_Slot that offers up to two purchase buttons for a new slot, depending on the room type and on the slot counts against the building prototype limits. Returns 0 for no purchase, 1 for the first button and 2 for the second.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-room-slot-dialog)
 
@@ -42,7 +42,7 @@ stateDiagram-v2
 | Not running |  | initial | The storage slot dialog is not shown. |  |
 | Build form |  | choice | The dialog decides which kinds of new storage slot it can still offer for this room and building type. Text 0x10b is the header. A full slot kind gets text 0x110 or 0x111 instead of a button. Text 0x10f closes the list. |  |
 | Dialog loop |  | normal | The player sees the offer for a new storage slot, with a button per slot kind that is still available and a notice for each kind that is full. |  |
-| Closed |  | final | The dialog is gone and the caller learns which slot kind the player bought, if any. d2_DestroyForm, then the result is returned. |  |
+| Closed |  | final | The dialog is gone (d2_DestroyForm) and the caller gets the slot kind the player bought, if any, as the result. |  |
 
 ## Transitions
 
@@ -65,7 +65,7 @@ stateDiagram-v2
 | `enter` | d2_RunRoomSlotDialog(room, building, slotCountA, slotCountB) | The player asked for a new slot in a storage room of a building. |
 | `press-a` | First purchase button pressed | The player accepts the first slot offer. |
 | `press-b` | Second purchase button pressed | The player accepts the second slot offer. |
-| `press-close` | Other button with action 1 | The player presses the dialog's own close control. d2_DialogButtonAction equals 1 on an element that is neither purchase button. |
+| `press-close` | Other button with action 1 | The player presses the dialog's own close control: d2_DialogButtonAction equals 1 on neither purchase button. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the general cancel gesture of the 2D UI. |
 | `frame` | main_RunFrameLoop returns | One frame of the game ran (input, rendering, network) and control came back to the dialog. Frame mask 0x677c7. |
 

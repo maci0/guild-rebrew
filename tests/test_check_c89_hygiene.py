@@ -63,11 +63,9 @@ def test_fixes_cpp_comments_em_dashes_ws_and_blanks(tmp_path: Path) -> None:
     assert c_file.read_text(encoding="utf-8") == expected
     assert _run_tool(["--check", "-j", "1", str(c_file)], cwd=tmp_path).returncode == 0
 
-    # Boundary the first case cannot see: an em dash or comment marker
-    # inside a string literal is data, not a comment -- counting/rewriting
-    # it corrupts runtime text (e.g. a UI string). Likewise exactly 3
-    # blank lines stay, 4 collapse; empty and spaceless // comments
-    # still convert.
+    # An em dash or comment marker inside a string literal is data: rewriting
+    # it corrupts runtime text (e.g. a UI string). Exactly 3 blank lines stay,
+    # 4 collapse; empty and spaceless // comments still convert.
     edge = tmp_path / "edge.c"
     edge.write_text(
         'const char *s = "a\u2014b // not a comment";\nint a;\n\n\n\nint b;\n//\n//note\n',
@@ -136,10 +134,9 @@ def test_skips_type_bound_headers_by_default(tmp_path: Path) -> None:
 
 
 def test_include_type_bound_opts_in_and_fixes(tmp_path: Path) -> None:
-    # --include-type-bound is the documented escape hatch: --check must fail
-    # and --apply must rewrite type-bound files. Without it, a broken flag
-    # (parsed but ignored) passes the default-skip test above vacuously:
-    # both files stay dirty/read-only either way.
+    # With the documented --include-type-bound, --check must fail and --apply
+    # must rewrite type-bound files. The default-skip test above cannot detect
+    # a flag that is parsed but ignored: both files stay dirty/read-only.
     trans = tmp_path / "trans.h"
     trans.write_text("// included by bound.h\nint y;\n", encoding="utf-8")
     hdr = tmp_path / "bound.h"
@@ -177,9 +174,9 @@ def test_include_type_bound_opts_in_and_fixes(tmp_path: Path) -> None:
 
 
 def test_unreadable_types_store_fails_closed(tmp_path: Path) -> None:
-    # A malformed rebrew-types.toml must not collapse the type-bound set
-    # to empty: that would make a clean bound file actionable and let
-    # --apply rewrite it. The check fails closed and writes nothing.
+    # A malformed rebrew-types.toml must not empty the type-bound set, which
+    # would let --apply rewrite bound files. The check fails closed and writes
+    # nothing.
     bound = tmp_path / "bound.h"
     original = "// clean bound\nint x;\n"
     bound.write_text(original, encoding="utf-8")
@@ -212,9 +209,8 @@ def test_cpp_tu_in_scan_suffixes(tmp_path: Path) -> None:
 
 def test_nonscannable_wanted_path_fails_closed(tmp_path: Path) -> None:
     # rebrew-types.toml selects the hook (bound-set trigger) but is never
-    # passed as a filename (pass_filenames: false). Passed explicitly it
-    # scanned zero files and passed clean -- a silent skip that reads as
-    # a checked tree. It must fail closed naming the suffix.
+    # passed as a filename (pass_filenames: false). Passed explicitly it has
+    # nothing to scan and must fail closed naming the suffix.
     (tmp_path / "rebrew-types.toml").write_text("ok = 1\n", encoding="utf-8")
     res = _run_tool(["--check", "--json", "rebrew-types.toml"], cwd=tmp_path)
     assert res.returncode == 1, res.stdout + res.stderr
@@ -245,9 +241,8 @@ def test_default_scope_covers_project_dirs_not_vendored(tmp_path: Path) -> None:
 
     chk = _run_tool(["--check", "-j", "1"], cwd=tmp_path)
     assert chk.returncode == 1, chk.stdout + chk.stderr
-    # rc==1 alone passed on stubs/ alone: dropping "src" from
-    # DEFAULT_SCAN_DIRS (the bulk of game C) still failed via stubs/b.c
-    # and never named src/a.c. Pin both project dirs + vendored absence.
+    # Pin both project dirs + vendored absence: without "src" (the bulk of
+    # game C) in DEFAULT_SCAN_DIRS, stubs/b.c alone still gives rc==1.
     assert "src/a.c" in chk.stdout, chk.stdout
     assert "stubs/b.c" in chk.stdout
     assert "references/vendored/c.c" not in chk.stdout

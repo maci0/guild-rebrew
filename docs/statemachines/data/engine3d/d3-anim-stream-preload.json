@@ -154,7 +154,7 @@
       "calls": [
         "d3_RemoveObjectAnimation"
       ],
-      "doc": "Preloading only wanted the side effects of attaching, so the animation is taken off the model at once. The player never sees it play.",
+      "doc": "Preloading only wanted the side effects of attaching, so the animation is removed at once. The player never sees it play.",
       "src": "PreloadAnim:26"
     },
     {

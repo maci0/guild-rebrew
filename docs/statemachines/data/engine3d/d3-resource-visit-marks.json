@@ -134,7 +134,7 @@
       "to": "marked",
       "event": "start-pass",
       "guard": "keep",
-      "doc": "The caller keeps this kind's marks, so resources counted by an earlier step of the same query are not counted again.",
+      "doc": "The caller keeps this kind's marks, so resources an earlier step of the query counted are not counted again.",
       "src": "d3_ResetMemoryCountFlags:7"
     },
     {

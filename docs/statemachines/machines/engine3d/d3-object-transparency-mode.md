@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3-object-transparency-mode.json`](../../data/eng
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Scene objects](map-engine3d-objects.md)
 
-Whether a scene object draws with its original textures or with per-object color keyed copies. d3_ChangeObjectTransparency switches a mesh to the transparent mode the first time it is given an alpha below 0xff or a color key, cloning each texture, and back to opaque when it is given full alpha without a color key, releasing the copies. Used for character fades, cloaked combat units, building placement previews, entity markers and the sun rays.
+Whether a scene object draws with its original textures or with per-object color keyed copies. d3_ChangeObjectTransparency makes a mesh transparent, cloning each texture, when it first gets an alpha below 0xff or a color key, and opaque again, releasing the copies, when it gets full alpha without a color key. Used for character fades, cloaked combat units, building placement previews, entity markers and the sun rays.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-object-transparency-mode)
 

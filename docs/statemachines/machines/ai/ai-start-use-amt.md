@@ -4,7 +4,7 @@ Generated from [`data/ai/ai-start-use-amt.json`](../../data/ai/ai-start-use-amt.
 
 [Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md) / [AI decision: choose and run one method](ai-decision-cycle.md)
 
-Pick callback of computer player method 0x27: use the powers of an office (Amt). It lets ai_SelectPrivilegeAction choose one of the office privilege actions the actor may use and its target.
+Pick callback of computer player method 0x27: use the powers of an office (Amt). ai_SelectPrivilegeAction chooses one of the office privilege actions the actor may use and its target.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-start-use-amt)
 

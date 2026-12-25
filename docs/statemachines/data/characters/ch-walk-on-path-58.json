@@ -177,7 +177,7 @@
         "ch_RemoveQueueEntry"
       ],
       "src": "0x0040ab0a",
-      "doc": "The character is no longer in the scene context the walk was queued for, so the walk is dropped. Its morph and animation slots, flag 0x8 and blocker cache were already cleared before this test."
+      "doc": "The character is no longer in the scene context the walk was queued for, so the walk is dropped. Its morph and animation slots, flag 0x8 and blocker cache were already cleared."
     },
     {
       "from": "new",
@@ -222,7 +222,7 @@
         "ch_RemoveQueueEntry"
       ],
       "src": "0x0040ad63",
-      "doc": "The walk was cancelled before the first step. The cancel test comes after the walk clip was attached, so that clip is removed again, the character is put on the ground, the buffer is freed and the action removed."
+      "doc": "The walk was cancelled before the first step, but after the walk clip was attached, so that clip is removed again, the character is put on the ground, the buffer is freed and the action removed."
     },
     {
       "from": "start-anim",
@@ -230,7 +230,7 @@
       "event": "tick",
       "guard": "foreign_clip",
       "src": "0x0040ae02",
-      "doc": "Another clip is still playing in +0x70 and has not finished, so the walk waits without attaching its own clip. A cancel request still removes the entry first."
+      "doc": "Another clip in +0x70 has not finished, so the walk waits without attaching its own clip. A cancel request still removes the entry first."
     },
     {
       "from": "start-anim",
@@ -357,7 +357,7 @@
   ],
   "notes": [
     "Native evidence: GOLDTL 0x0040aa00, 3370 bytes, read from the decompiler output and the disassembly. The C body in ch_WalkOnPath58 agrees with it on every branch used here.",
-    "Nothing in this function writes a non-zero waypoint into the buffer at +0xf4, and no other writer was found in the reconstructed C. With an all-zero buffer the entry goes from walking to holding and stays there until it is cancelled. Whether another function fills the buffer is unverified.",
+    "Nothing in this function writes a non-zero waypoint into the buffer at +0xf4, and the reconstructed C has no other writer. With an all-zero buffer the entry goes from walking to holding and stays there until cancelled. Whether another function fills the buffer is unverified.",
     "No writer of the block time stamp (+0x154) for kind 58 was found. ch_ReplanBlockedPath only accepts kind 0x2d.",
     "The missed waypoint check uses 1.2 times the segment length here, 1.4 in ch_WalkOnPathRotation.",
     "Unverified remainder: the float constants of the inlined turn and speed code (0x0040b241 to 0x0040b6ff) were compared structurally with the C body, not value by value.",

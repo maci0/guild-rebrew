@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-meister-liste-dialog.json`](../../data/ui/ui-d2-m
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Books and lists](map-ui-books.md)
 
-Builds the Meisterliste (list of masters) panel: one row with a budget slider (building field +0x39, ai_budget_allowance, the purchase budget) per building of the local player that has a manager other than the player. It returns the form handle, or destroys the form and returns -1 when no row was built. The frame handling lives in the callers.
+Builds the Meisterliste (list of masters) panel: one row with a budget slider (building field +0x39, ai_budget_allowance, the purchase budget) per building of the local player with a manager other than the player. Returns the form handle, or destroys the form and returns -1 when no row was built. The callers do the frame handling.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-meister-liste-dialog)
 
@@ -69,5 +69,5 @@ stateDiagram-v2
 
 ## Notes
 
-- Despite the Run name this function has no frame loop. d2_MeisterListeRows is also referenced by GOLD.d2_RunMeisterListeDialog and d2_OpenPlayerStats, which are not covered by this machine.
+- Despite the Run name this function has no frame loop. GOLD.d2_RunMeisterListeDialog and d2_OpenPlayerStats, not covered by this machine, also reference d2_MeisterListeRows.
 - Only GOLDTL and GOLDDETL addresses exist for this function.

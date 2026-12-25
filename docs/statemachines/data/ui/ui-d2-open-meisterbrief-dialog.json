@@ -95,7 +95,7 @@
       "id": "queued-check",
       "label": "Queued action override",
       "kind": "choice",
-      "doc": "The game looks for a Meisterbrief request that is already under way for this building."
+      "doc": "The game looks for a Meisterbrief request already under way for this building."
     },
     {
       "id": "route",
@@ -202,7 +202,7 @@
         "gm_MapEntityStatRange",
         "gm_CheckStatLevel"
       ],
-      "doc": "The player's skill level is one of the levels the workshop accepts. The request can be confirmed with a single button.",
+      "doc": "The workshop accepts the player's skill level. The request can be confirmed with a single button.",
       "src": "d2_OpenMeisterbriefDialog:30"
     },
     {

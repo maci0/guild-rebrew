@@ -5,7 +5,7 @@
   "parent": "cm-command-group-check",
   "subsystem": "commands",
   "kind": "dispatcher",
-  "summary": "Routes each member of a command group to its precondition check by command id. Ten ids have a real check, all others map to a no-op. cm_CheckCommandGroup calls the table once per member before any member runs.",
+  "summary": "Routes each member of a command group to its precondition check by command id. Ten ids have a real check, all others a no-op. cm_CheckCommandGroup calls the table once per member before any member runs.",
   "sources": [
     {
       "function": "cm_CheckCommandGroup",

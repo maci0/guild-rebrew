@@ -140,7 +140,7 @@
       "id": "ending",
       "label": "-1 / -2 Cancelled",
       "value": "-1",
-      "doc": "The order for workers was called off. The value -1 or -2 is set from outside this function; the next call frees the record."
+      "doc": "The order for workers was called off. -1 or -2 is set from outside this function; the next call frees the record."
     },
     {
       "id": "freed",
@@ -360,28 +360,28 @@
       "from": "s0",
       "to": "ending",
       "event": "cancel",
-      "doc": "The hire is called off before it starts. Code outside this function writes -1 or -2; the scheduler writes -2 when the acting house is gone.",
+      "doc": "The hire is called off before it starts. Outside code writes -1 or -2; the scheduler writes -2 when the acting house is gone.",
       "src": "he_RunHireWorkerJob:182"
     },
     {
       "from": "s1",
       "to": "ending",
       "event": "cancel",
-      "doc": "The hire is called off while the building waits to request the next worker. Code outside this function writes -1 or -2; the scheduler writes -2 when the acting house is gone.",
+      "doc": "The hire is called off while the building waits to request the next worker. Outside code writes -1 or -2; the scheduler writes -2 when the acting house is gone.",
       "src": "he_RunHireWorkerJob:182"
     },
     {
       "from": "s2",
       "to": "ending",
       "event": "cancel",
-      "doc": "The hire is called off while the requested worker is being created. Code outside this function writes -1 or -2; the scheduler writes -2 when the acting house is gone.",
+      "doc": "The hire is called off while the requested worker is being created. Outside code writes -1 or -2; the scheduler writes -2 when the acting house is gone.",
       "src": "he_RunHireWorkerJob:182"
     },
     {
       "from": "s3",
       "to": "ending",
       "event": "cancel",
-      "doc": "The hire is called off after the worker was sent to the building but before the wage was paid. Code outside this function writes -1 or -2; the scheduler writes -2 when the acting house is gone.",
+      "doc": "The hire is called off after the worker was sent to the building but before the wage was paid. Outside code writes -1 or -2; the scheduler writes -2 when the acting house is gone.",
       "src": "he_RunHireWorkerJob:182"
     }
   ],

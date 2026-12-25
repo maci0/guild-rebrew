@@ -5,7 +5,7 @@
   "parent": "map-ui-hud",
   "subsystem": "ui",
   "kind": "lifecycle",
-  "summary": "One of six item buttons of the inventory panel. A slot binds to an item instance carried by the shown person, shows its count, greys out while a special item is in use, and is removed when the item is gone.",
+  "summary": "One of six item buttons of the inventory panel. A slot binds to an item instance the shown person carries, shows its count, greys out while a special item is in use, and disappears with the item.",
   "stateVar": "d2_InventoryItemButtons[i]",
   "sources": [
     {

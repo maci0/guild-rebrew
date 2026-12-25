@@ -42,7 +42,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Slot free |  | initial | This driver slot is unused. msx_WaveDrivers has 16 slots; msx_FindFreeWaveDriver and msx_ReacquireAllWaveDrivers scan all 16. |  |
 | Record allocated |  | choice | The driver record with the requested sound format exists and the sound card output is being opened. |  |
-| Driver open |  | normal | The sound output device is open and sounds can be played on it. sample_handle_limit copied from msx_SampleHandleLimit, active_handle_count 0, both handle tables zeroed. | [Stream handle slot](msx-stream-handle.md) |
+| Driver open |  | normal | The sound output device is open and can play sounds. sample_handle_limit copied from msx_SampleHandleLimit, active_handle_count 0, both handle tables zeroed. | [Stream handle slot](msx-stream-handle.md) |
 | Digital handle released |  | normal | The game stores no flag for this. Only AIL knows the handle is released. |  |
 
 ## Transitions

@@ -223,7 +223,7 @@
         "gm_ResolveEntityById",
         "he_FreeAction"
       ],
-      "doc": "The workshop has no usable store for its goods, so the order ends at once. The store object is missing or of the wrong type; the record is freed directly.",
+      "doc": "The workshop has no usable store for its goods (object missing or of the wrong type), so the order ends at once and the record is freed directly.",
       "src": "0x0057207a"
     },
     {

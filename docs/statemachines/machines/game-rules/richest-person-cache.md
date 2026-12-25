@@ -39,7 +39,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No cached person | query | `candidate_found` | Richest person cached | A scan over all persons picks the one with the highest wealth; the caller gets that person and the wealth. | `cache_year = year`<br>`cache_value = best_wealth`<br>returns `1` | `gm_CalcPersonWealth` | `0x004fd431` |
+| 0 | No cached person | query | `candidate_found` | Richest person cached | A scan over all persons picks the wealthiest; the caller gets that person and the wealth. | `cache_year = year`<br>`cache_value = best_wealth`<br>returns `1` | `gm_CalcPersonWealth` | `0x004fd431` |
 | 1 | No cached person | query | `!candidate_found` | No cached person | No living person qualifies: the caller gets id -1 and the fallback wealth 0xc80. | `cache_year = year`<br>`cache_value = 0xc80`<br>returns `0` |  | `0x004fd4ba` |
 | 2 | Richest person cached | query | `cache_year >= year && cached_valid` | Richest person cached | Within the same year the cached person and wealth are returned without a new scan, even if fortunes have changed. | returns `1` |  | `0x004fd498` |
 | 3 | Richest person cached | query | `(cache_year < year \|\| !cached_valid) && candidate_found` | Richest person cached | A new year, or the death or removal of the cached person, forces a rescan. | `cache_year = year`<br>`cache_value = best_wealth`<br>returns `1` | `gm_CalcPersonWealth` | `0x004fd41b` |
@@ -58,7 +58,7 @@ stateDiagram-v2
 | `cache_year` | internal | int | 0 |  | RICHEST_CACHE_YEAR (GOLDTL 0x69643c): the game year (gm_GameTime first field) of the last scan. |
 | `cache_value` | output | int | 0 |  | RICHEST_CACHE_VALUE (GOLDTL 0x696440): wealth of the cached person from gm_CalcPersonWealth, or 0xc80 when the last scan found nobody. |
 | `year` | input | int | 0 |  | Current game year, the first field of gm_GameTime. |
-| `cached_valid` | input | bool | 1 |  | The cached record still holds a used slot (id not 0xffff) and its byte +8 is nonzero. Only the slot is checked, so a slot reused by another person passes. |
+| `cached_valid` | input | bool | 1 |  | The cached record still holds a used slot (id not 0xffff) with nonzero byte +8. Only the slot is checked, so a slot reused by another person passes. |
 | `best_wealth` | input | int | 0 |  | Highest gm_CalcPersonWealth value found by the scan. |
 | `candidate_found` | input | bool | 1 |  | The scan found a used slot with kind byte below 10, byte +8 nonzero and gm_CalcPersonWealth above -100000 (start value 0xfffe7960 at 0x004fd40f). Ties keep the lowest slot index. |
 
@@ -70,5 +70,5 @@ stateDiagram-v2
 
 ## Notes
 
-- The cache globals are written only by this function in the C sources; nothing resets them when a new game or save is loaded, so a fresh game can reuse the previous game's cached pointer until the year check or the validity check fails.
+- In the C sources only this function writes the cache globals; nothing resets them when a new game or save is loaded, so a fresh game can reuse the previous game's cached pointer until the year or validity check fails.
 - GOLD and GOLDDETL use the same code with their own addresses (RICHEST_* defines in the file).

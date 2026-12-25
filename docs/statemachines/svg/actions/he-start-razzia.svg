@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 659 558" width="659" height="558" role="img" aria-labelledby="t d" data-machine="he-start-razzia" data-key="211cb594c90a" data-body="0 74 659 484">
-<title id="t">Razzia: create decision (kind 0x44)</title><desc id="d">Create handler of the Razzia (raid) action. A record with flags &amp; 2 requests state 0 one second ahead; a missing target building also sends a cancel first. Kind 0x44 is HE_RAZZIA (raid by the guards) in he_ActionNames. Create step of the parent machine action-razzia.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 659 558" width="659" height="558" role="img" aria-labelledby="t d" data-machine="he-start-razzia" data-key="6e1973f733d0" data-body="0 74 659 484">
+<title id="t">Razzia: create decision (kind 0x44)</title><desc id="d">Create handler of the Razzia (raid) action, kind 0x44, HE_RAZZIA (raid by the guards) in he_ActionNames. A record with flags &amp; 2 requests state 0 one second ahead; a missing target building also sends a cancel first. Create step of action-razzia.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

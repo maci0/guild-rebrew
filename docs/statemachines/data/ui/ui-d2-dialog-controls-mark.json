@@ -5,7 +5,7 @@
   "parent": "map-ui-widgets",
   "subsystem": "ui",
   "kind": "lifecycle",
-  "summary": "d2_MarkDialogFormControls(1) hides every control that belongs to a used form with +0x1a0 set and is not hidden yet, and remembers those control ids in d2_MarkedDialogControlIds. d2_MarkDialogFormControls(0) shows exactly the remembered controls again. The progress overlay, the town view fade and the pause screen use it to clear open dialogs off the screen and bring them back.",
+  "summary": "d2_MarkDialogFormControls(1) hides every control not hidden yet that belongs to a used form with +0x1a0 set, and remembers the ids in d2_MarkedDialogControlIds. d2_MarkDialogFormControls(0) shows exactly those controls again. The progress overlay, the town view fade and the pause screen use it to clear open dialogs off the screen and bring them back.",
   "stateVar": "d2_MarkedDialogControlCount",
   "sources": [
     {
@@ -61,7 +61,7 @@
     {
       "id": "restored",
       "label": "Controls shown again",
-      "doc": "The hide flags of the remembered controls were cleared. The count is kept, so a second restore clears the same flags again."
+      "doc": "The remembered controls' hide flags were cleared. The count is kept, so a second restore clears them again."
     }
   ],
   "transitions": [
@@ -74,7 +74,7 @@
         "marked = visible_controls"
       ],
       "src": "d2_MarkDialogFormControls:34",
-      "doc": "The list is restarted and every matching control is hidden and remembered. Controls that were already hidden are not remembered, so a restore leaves them hidden."
+      "doc": "The list is restarted and every matching control is hidden and remembered. Controls already hidden are not remembered, so a restore leaves them hidden."
     },
     {
       "from": "*",
@@ -85,7 +85,7 @@
         "marked = 0"
       ],
       "src": "d2_MarkDialogFormControls:34",
-      "doc": "No form control is visible; the list is emptied. A second mark before a restore also ends here when the first mark hid everything, which drops the ids the first mark remembered."
+      "doc": "No form control is visible; the list is emptied. A second mark before a restore also ends here when the first hid everything, which drops the ids it remembered."
     },
     {
       "from": "hidden",

@@ -5,7 +5,7 @@
   "parent": "map-ui-hud",
   "subsystem": "ui",
   "kind": "sequence",
-  "summary": "Screen transition between the 3D world HUD and the in-game options menu (the only callers are d2_RunPauseOptionsMenu and d2_ShowGameOptions). Each direction creates a full screen BLACK overlay sprite, runs frames until the sprite reports that its fade is done (flag 4), swaps the screen content, then starts the opposite fade.",
+  "summary": "Screen transition between the 3D world HUD and the in-game options menu (called only by d2_RunPauseOptionsMenu and d2_ShowGameOptions). Each direction creates a full screen BLACK overlay sprite, runs frames until its fade is done (flag 4), swaps the screen content, then starts the opposite fade.",
   "sources": [
     {
       "function": "d2_EnterMenuScreen",
@@ -150,7 +150,7 @@
         "d2_ClearScreen",
         "d2_ReleaseOverlaySprite"
       ],
-      "doc": "The game is shutting down during the fade, so the HUD is not restored and rendering is skipped for six frames.",
+      "doc": "The game is shutting down during the fade, so the HUD is not restored and six frames skip rendering.",
       "src": "d2_RestoreHudAfterPause:9"
     },
     {
@@ -174,7 +174,7 @@
   ],
   "notes": [
     "d2_EnterMenuScreen: GOLD 0x005d70f0, GOLDDE 0x005d6fa0, GOLDTL 0x005e3b70 and GOLDDETL 0x005c50c0. d2_RestoreHudAfterPause: GOLD 0x005d71d0, GOLDDE 0x005d7080, GOLDTL 0x005e3c40 and GOLDDETL 0x005c5190. The instruction addresses on this page are those of GOLD.",
-    "The function names come from the reconstruction. The only callers in GOLD are the in-game options menu function 0x005d78c0 (fade in at 0x005d78e5, return at 0x005d7c72, so it pairs the two halves) and d2_ShowGameOptions (fade in only, at 0x005d7060). The screen between the fades is therefore the options menu over backdrop sprite 0x794, not a separate town overview.",
+    "The function names come from the reconstruction. GOLD has only two callers: the in-game options menu function 0x005d78c0 (fade in at 0x005d78e5, return at 0x005d7c72, so it pairs the two halves) and d2_ShowGameOptions (fade in only, at 0x005d7060). So the options menu over backdrop sprite 0x794 is between the fades, not a separate town overview.",
     "d2_StartScreenFade (GOLD 0x004767c0, RELOC) stores the sixth argument as the duration in timer ticks (+0x54) and the seventh as the flags word (+0). The GOLD per frame update at 0x00476890 computes v = elapsed / duration for flag 1 (fade to black over 0x1e = 30 ticks) and 1 - elapsed / duration for flag 2, sets flag 4 when v reaches 1.0 or 0.0, and frees the sprite once flags 4 and 8 are both set (0x004769b2..0x00476a4d). So (0x32, 10) fades the black overlay out over 50 ticks and frees itself."
   ]
 }

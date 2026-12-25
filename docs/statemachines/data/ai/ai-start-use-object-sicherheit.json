@@ -221,7 +221,7 @@
       "calls": [
         "gm_RandomMod"
       ],
-      "doc": "The character owns nothing that gives it safety, so it first wants to buy a random missing object. a = {type 2, object id, 1, f 0.05}, b = {type 7, actor id, 1}.",
+      "doc": "The character owns no safety object, so it first wants to buy a random missing one. a = {type 2, object id, 1, f 0.05}, b = {type 7, actor id, 1}.",
       "src": "ai_StartUseObjectSicherheit:30"
     },
     {

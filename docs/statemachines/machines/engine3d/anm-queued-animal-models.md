@@ -4,7 +4,7 @@ Generated from [`data/engine3d/anm-queued-animal-models.json`](../../data/engine
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Scene objects](map-engine3d-objects.md)
 
-Animal models (dog, cat, cow, horse, sheep, pig) are acquired into a queue, which keeps them in the model cache, and later released again through d3_ReleaseModelIfUsed, which calls d3_ReleaseAGFMesh. The queue count only grows. In GOLDTL none of the three functions is reached from outside this file.
+Animal models (dog, cat, cow, horse, sheep, pig) are acquired into a queue, which keeps them in the model cache, and later released through d3_ReleaseModelIfUsed, which calls d3_ReleaseAGFMesh. The queue count only grows. In GOLDTL nothing outside this file reaches the three functions.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/anm-queued-animal-models)
 
@@ -43,7 +43,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | queue |  | Models waiting | One model is acquired by name and appended at the current count. | `count += 1` | `d3_AcquireModel` | `anm_QueueAnimalModel:3` |
-| 1 | Models waiting | spawn |  | Handed over | Every non-null entry is passed to d3_ReleaseModelIfUsed, which drops one model reference (d3_ReleaseAGFMesh, freeing the model at 0) when the count at +0x1e0 is above 0, and the entry is then set to 0. |  | `d3_ReleaseModelIfUsed` `d3_ReleaseAGFMesh` | `anm_SpawnQueuedAnimals:7` |
+| 1 | Models waiting | spawn |  | Handed over | Every non-null entry is passed to d3_ReleaseModelIfUsed, which drops one model reference (d3_ReleaseAGFMesh, freeing the model at 0) when the count at +0x1e0 is above 0, and is then set to 0. |  | `d3_ReleaseModelIfUsed` `d3_ReleaseAGFMesh` | `anm_SpawnQueuedAnimals:7` |
 | 2 | Nothing queued | spawn |  | Nothing queued | With a count of 0 the loop does nothing. |  |  | `anm_SpawnQueuedAnimals:5` |
 | 3 | Handed over | spawn |  | Handed over | The loop walks the zeroed entries and passes nothing on. |  |  | `anm_SpawnQueuedAnimals:5` |
 | 4 | any state | queue-defaults |  | Models waiting | Earlier entries are released first when the count is not 0, then seven models are queued: dog (Hund), cat (Katze), cow (Kuh), horse (Pferd), sheep (Schaf), horse again and pig (Schwein). | `count += 7` | `anm_SpawnQueuedAnimals` `anm_QueueAnimalModel` | `anm_QueueDefaultAnimalModels:6` |
@@ -72,6 +72,6 @@ stateDiagram-v2
 
 ## Notes
 
-- The only store to gm_QueuedAnimalModelCount (0x007728f4) in GOLDTL is the increment at 0x004bcad3, so nothing resets the count and each call of anm_QueueDefaultAnimalModels appends 7 more entries behind the zeroed ones. gm_QueuedAnimalModels (0x01006920) is char *[32] (128 bytes), so a fifth call of anm_QueueDefaultAnimalModels would write past its end. No call or stored pointer to anm_QueueDefaultAnimalModels (0x004bcb20) exists in the GOLDTL image, and the other two functions are called only from it, so the queue is unreached code in GOLDTL.
+- The only store to gm_QueuedAnimalModelCount (0x007728f4) in GOLDTL is the increment at 0x004bcad3, so nothing resets the count and each call of anm_QueueDefaultAnimalModels appends 7 more entries behind the zeroed ones. gm_QueuedAnimalModels (0x01006920) is char *[32] (128 bytes), so a fifth call would write past its end. The GOLDTL image has no call or stored pointer to anm_QueueDefaultAnimalModels (0x004bcb20), the only caller of the other two functions, so the queue is unreached code in GOLDTL.
 - The three functions have GOLDTL addresses only.
 - d3_AcquireModel raises the model reference count only when it loads the model; a cache hit returns it unchanged (see d3-cached-model-refcount), so releasing a queued model that was already cached drops a reference the queue did not add.

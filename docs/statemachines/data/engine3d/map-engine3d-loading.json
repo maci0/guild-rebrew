@@ -137,13 +137,13 @@
     {
       "id": "d3-resource-visit-marks",
       "label": "Resource visit marks for memory count and",
-      "doc": "Models, animations and texture slots carry a one-bit visit mark so that a walk over the scene counts or precaches each shared resource once.",
+      "doc": "Models, animations and texture slots carry a one-bit visit mark so that a scene walk counts or precaches each shared resource once.",
       "machine": "d3-resource-visit-marks"
     },
     {
       "id": "d3-scene-node-tree-writer",
       "label": "Scene tree writer record types",
-      "doc": "Writes a scene tree to a stream, one record per node, recursing first into the first saved child and then into the next saved sibling. Only nodes with flag bit 0x80 are saved.",
+      "doc": "Writes a scene tree to a stream, one record per node, recursing first into the first saved child, then the next saved sibling. Only nodes with flag bit 0x80 are saved.",
       "machine": "d3-scene-node-tree-writer"
     },
     {
@@ -264,6 +264,6 @@
     }
   ],
   "notes": [
-    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+    "A map of the parts below, showing what activates each. Parts that run independently of each other can be active at the same time in the game; the map follows one at a time."
   ]
 }

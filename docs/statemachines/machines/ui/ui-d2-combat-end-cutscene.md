@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-combat-end-cutscene.json`](../../data/ui/ui-d2-co
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Fight and cannon screens](map-ui-combat.md)
 
-Screen shown when a fight is over. It names the winner, lists both parties, and then settles the spoils: loot, the fate of a conquered building (take over, plunder, damage or spare), or the arena payout. A human winner chooses in a message box, a computer family rolls a die.
+Screen shown after a fight. It names the winner, lists both parties, and settles the spoils: loot, the fate of a conquered building (take over, plunder, damage or spare), or the arena payout. A human winner chooses in a message box, a computer family rolls a die.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-combat-end-cutscene)
 
@@ -96,8 +96,8 @@ stateDiagram-v2
 | 10 | What to do with the building | pick | `choice == 2` | Message 0x11a5: plundered | The player plunders the building. | `fate = 2` | `d2_ShowMessageBox` | `0x004d6afe` |
 | 11 | What to do with the building | pick | `choice == 3` | Message 0x11a6: damaged | The player damages the building. | `fate = 3` | `d2_ShowMessageBox` | `0x004d73c3` |
 | 12 | What to do with the building | pick | `choice == 0` | Message 0x11a7: spared | The player cancels the choice box (right click, Esc or button 1); the code treats that as sparing the building. For building types 0x1e, 0x1f and 0x20 a cancel is shifted to 1 and takes the building over instead. | `fate = 4` | `d2_ShowMessageBox` | `0x004d6dab` |
-| 13 | What to do with the building | pick |  | Cutscene closed | The player picked the spare line (value 4). No branch handles 4, so no message is shown, no relation change is sent and the cutscene closes. |  | `io_ClearInputButtonFlags` `d2_DestroyForm` | `0x004d6d7e` |
-| 14 | Computer family decides | automatic | `!aiCannotOwn` | Message 0x11a4: taken over | The computer family is able to run this kind of building and keeps it. Only the message is visible on this path; no owner change command was found here. | `fate = 1` | `d2_ShowMessageBox` | `0x004d70f4` |
+| 13 | What to do with the building | pick |  | Cutscene closed | The player picked the spare line (value 4). No branch handles 4, so the cutscene closes with no message and no relation change. |  | `io_ClearInputButtonFlags` `d2_DestroyForm` | `0x004d6d7e` |
+| 14 | Computer family decides | automatic | `!aiCannotOwn` | Message 0x11a4: taken over | The computer family can run this kind of building and keeps it. Only the message is visible on this path; no owner change command was found here. | `fate = 1` | `d2_ShowMessageBox` | `0x004d70f4` |
 | 15 | Computer family decides | automatic | `aiPick == 1` | Message 0x11a7: spared | The computer winner spares the conquered building. The die rolled 1. | `fate = 4` | `gm_RandomMod` `d2_ShowMessageBox` | `0x004d743f` |
 | 16 | Computer family decides | automatic | `aiPick == 2` | Message 0x11a5: plundered | The computer winner plunders the conquered building. The die rolled 2. | `fate = 2` | `gm_RandomMod` `d2_ShowMessageBox` | `0x004d7152` |
 | 17 | Computer family decides | automatic |  | Message 0x11a6: damaged | The computer winner damages the conquered building. This is the remaining result of the die. | `fate = 3` | `gm_RandomMod` `d2_ShowMessageBox` | `0x004d73c3` |

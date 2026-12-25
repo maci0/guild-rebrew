@@ -100,7 +100,7 @@
         "SetMasterVolume",
         "sb_PlayVoice"
       ],
-      "doc": "The mixer volumes follow the sliders and a test sample is played so the player hears the music level. The flag holds the handle sb_PlayVoice returns, so the sample is retried on later frames only if that handle was 0.",
+      "doc": "The mixer volumes follow the sliders and a test sample lets the player hear the music level. The flag holds the handle sb_PlayVoice returns, so later frames retry the sample only if that handle was 0.",
       "src": "d2_ShowSoundOptions:92"
     },
     {

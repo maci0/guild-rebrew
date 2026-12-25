@@ -4,7 +4,7 @@ Generated from [`data/actions/action-objekt-reparatur.json`](../../data/actions/
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
 
-Action kind 0x10. Repairs one object in steps: while the object's condition byte (+0x12) is below the target in f_b4 it adds condition in proportion to the elapsed minutes and reschedules; then it writes the target condition, clears the object's busy bit 0x20 (field 0x13) and frees itself. Kind 0x10 is HE_REPARATUR (repair) in he_ActionNames.
+Action kind 0x10, HE_REPARATUR (repair) in he_ActionNames. Repairs one object in steps: while the object's condition byte (+0x12) is below the target in f_b4 it adds condition in proportion to the elapsed minutes and reschedules; then it writes the target condition, clears the object's busy bit 0x20 (field 0x13) and frees itself.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/action-objekt-reparatur)
 
@@ -51,11 +51,11 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Created | start | `object_found && already_busy` | Freed | The object is already under repair. |  | `gm_ResolveEntityById` `he_FreeAction` | `he_StartReparatur:18` |
-| 1 | Created | start |  | 0 Repairing | The repair begins and the object is reserved for it. The busy bit and the target condition are set (the simulator uses 10 for f_b0). End time +0xc0 = start + f_b8 * f_b0 minutes. | `busy_bit = object_found`<br>`target = min(condition + 10, 100)` | `gm_AddTime` `gm_ResolveEntityById` `cm_RequestChangeBits` | `he_StartReparatur:21` |
+| 1 | Created | start |  | 0 Repairing | The repair begins and the object is reserved: the busy bit and the target condition are set (the simulator uses 10 for f_b0). End time +0xc0 = start + f_b8 * f_b0 minutes. | `busy_bit = object_found`<br>`target = min(condition + 10, 100)` | `gm_AddTime` `gm_ResolveEntityById` `cm_RequestChangeBits` | `he_StartReparatur:21` |
 | 2 | 0 Repairing | tick | `!object_found` | Freed | The object being repaired no longer exists, so the repair is dropped. |  | `gm_QueryEntities` `he_FreeAction` | `he_RunObjektReparatur:18` |
 | 3 | 0 Repairing | tick | `condition < target` | 0 Repairing | The repair goes on: the object's condition improves by the time worked since the last tick. |  | `gm_GetElapsedMinutes` `gm_ChangeObjektZustand` `gm_AddTime` | `he_RunObjektReparatur:22` |
 | 4 | 0 Repairing | tick | `condition >= target` | 1 Finish | The object has reached the planned condition, so the work stops and the repair is wrapped up next. |  |  | `he_RunObjektReparatur:27` |
-| 5 | 1 Finish | tick |  | Freed | The repair is finished: the object has its planned condition and can be used again. Byte +0xb4 is written as the condition and the busy bit 0x20 cleared. If f_d8 is set the house is told with text 0x1c49. | `message_sent = notify`<br>`busy_bit = 0` | `gm_ResolveEntityById` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `cm_RequestChangeBits` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `he_FreeAction` | `he_RunObjektReparatur:71` |
+| 5 | 1 Finish | tick |  | Freed | The repair is finished and the object can be used again. Byte +0xb4 is written as the condition and the busy bit 0x20 cleared. If f_d8 is set the house is told with text 0x1c49. | `message_sent = notify`<br>`busy_bit = 0` | `gm_ResolveEntityById` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `cm_RequestChangeBits` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `he_FreeAction` | `he_RunObjektReparatur:71` |
 | 6 | -1 / -2 Cancelled | tick |  | Freed | The repair was called off, so the object can be used again with the condition it has reached. The busy bit is cleared if the object still exists. | `busy_bit = 0` | `gm_ResolveEntityById` `cm_RequestChangeBits` `he_FreeAction` | `he_RunObjektReparatur:79` |
 | 7 | 0 Repairing | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunObjektReparatur:73` |
 | 8 | 1 Finish | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunObjektReparatur:73` |

@@ -163,7 +163,7 @@
       "calls": [
         "d2_RunTaufeDialog"
       ],
-      "doc": "The player clicks the holy water font and the Taufe (baptism) dialog opens. With both conditions true the baptism dialog is called from d2_RunKircheMenu:34 and again from d2_RunKircheMenu:45."
+      "doc": "The player clicks the holy water font and the Taufe (baptism) dialog opens. With both conditions true it is called from d2_RunKircheMenu:34 and again from d2_RunKircheMenu:45."
     },
     {
       "from": "menu",

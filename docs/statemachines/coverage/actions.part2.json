@@ -231,7 +231,7 @@
   {
     "functions": ["he_RunNone"],
     "verdict": "stateless",
-    "reason": "Handler for action kind 0. Formats the text str_he_RunNone_invalid with the kind byte and the house name into a local buffer and returns. It reads no state field, writes nothing to the record and does not free it."
+    "reason": "Handler for action kind 0. Only formats the text str_he_RunNone_invalid with the kind byte and the house name into a local buffer. Reads no state field and neither writes nor frees the record."
   },
   {
     "functions": ["he_RunObjektReparatur"],

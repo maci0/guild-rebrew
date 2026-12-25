@@ -4,7 +4,7 @@ Generated from [`data/game-core/gm-open-load-sequence.json`](../../data/game-cor
 
 [Atlas](../../README.md) / [game-core](README.md) / [All systems of the game](../app/game-systems.md) / [World records overview](game-core-overview.md) / [Game world tables lifecycle](gm-world-tables-lifecycle.md)
 
-The fixed steps of gm_Open. Each step either advances or returns a distinct negative code. The step counter is the program position, there is no stored state variable.
+The fixed steps of gm_Open. Each either advances or returns a distinct negative code. The step counter is the program position; no state variable is stored.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/gm-open-load-sequence)
 

@@ -151,7 +151,7 @@
         "d2_SetForm",
         "io_AppendText"
       ],
-      "doc": "The board opens and is filled on its first frame. The refresh time starts at the current tick, so the first loop pass rebuilds the list."
+      "doc": "The board opens. The refresh time starts at the current tick, so the first loop pass fills the list."
     },
     {
       "from": "open",
@@ -219,7 +219,7 @@
         "cm_GetCommandStatus",
         "gm_ModifyHealth"
       ],
-      "doc": "The server accepted. Taking down the pamphlet costs the player 2 action points, and the board is refreshed at once. gm_ModifyHealth(local entity, -2) at 0x5c1449. The refresh time is set to the current tick, so the list is rebuilt on the next pass."
+      "doc": "The server accepted. Taking down the pamphlet costs the player 2 action points: gm_ModifyHealth(local entity, -2) at 0x5c1449. The refresh time is set to the current tick, so the next pass rebuilds the list."
     },
     {
       "from": "sending",

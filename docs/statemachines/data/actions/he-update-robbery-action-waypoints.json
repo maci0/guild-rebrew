@@ -5,7 +5,7 @@
   "parent": "he-update-robbery-action",
   "subsystem": "actions",
   "kind": "fsm",
-  "summary": "Cursor +0xd8 into the four waypoint ids at +0xb4 of a Streife action. State 3 of the patrol reads the cursor, sends the members to that waypoint and advances it; when the cursor passes the last valid waypoint it is reset and the lap counter at +0xdc goes up. Kind 0x43 is HE_STREIFE (patrol) in he_ActionNames.",
+  "summary": "Cursor +0xd8 into the four waypoint ids at +0xb4 of a Streife action (kind 0x43, HE_STREIFE, patrol, in he_ActionNames). State 3 of the patrol sends the members to the cursor's waypoint and advances it; when the cursor passes the last valid waypoint it is reset and the lap counter at +0xdc goes up.",
   "stateVar": "((HE_ACTION_RECORD*) rec)->f_d8",
   "sources": [
     {

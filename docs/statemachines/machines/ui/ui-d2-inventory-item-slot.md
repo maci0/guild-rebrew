@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-inventory-item-slot.json`](../../data/ui/ui-d2-in
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Town view and HUD](map-ui-hud.md)
 
-One of six item buttons of the inventory panel. A slot binds to an item instance carried by the shown person, shows its count, greys out while a special item is in use, and is removed when the item is gone.
+One of six item buttons of the inventory panel. A slot binds to an item instance the shown person carries, shows its count, greys out while a special item is in use, and disappears with the item.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-inventory-item-slot)
 

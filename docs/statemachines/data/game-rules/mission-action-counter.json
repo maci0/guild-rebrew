@@ -5,7 +5,7 @@
   "parent": "map-game-rules-missions",
   "subsystem": "game-rules",
   "kind": "fsm",
-  "summary": "Campaign missions of five kinds count deeds of the player: gm_IncrementMissionActionCount adds one to the counter of the active mission when the deed kind matches the mission kind. Other mission kinds are checked from game state and ignore this call.",
+  "summary": "Campaign missions of five kinds count the player's deeds: gm_IncrementMissionActionCount adds one to the active mission's counter when the deed kind matches the mission kind. Other kinds are checked from game state and ignore this call.",
   "stateVar": "mission + 0x1c",
   "sources": [
     {
@@ -84,7 +84,7 @@
       "id": "counting",
       "label": "Deeds counted",
       "value": "> 0",
-      "doc": "At least one deed is counted. The comparison with the goal of the mission is made by the mission check, outside this file."
+      "doc": "At least one deed is counted. The mission check, outside this file, compares it with the mission's goal."
     }
   ],
   "transitions": [

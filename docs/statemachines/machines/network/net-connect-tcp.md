@@ -57,7 +57,7 @@ stateDiagram-v2
 | Resolve host |  | normal | The host text from game.ini is read as a dotted address or looked up by name. |  |
 | connect() |  | normal | The connect is started. On a non blocking socket it normally reports WSAEWOULDBLOCK and completes later. |  |
 | Wait for connect |  | normal | The client waits until the socket becomes writable, at most 16 rounds of 500 ms (8 seconds). |  |
-| Connected |  | final | The client is connected to the server and can exchange commands. nt_ClientSocket holds the socket. The effective buffer sizes are read back with getsockopt and formatted into a local text that is not logged in the client. |  |
+| Connected |  | final | The client is connected to the server and can exchange commands through nt_ClientSocket. getsockopt reads back the effective buffer sizes, formatted into a local text that the client does not log. |  |
 | No host |  | final | A single player game needs no connection. Called with host 0: only the reset ran. |  |
 | Failed |  | final | The socket is shut down and closed, nt_WsaInitialized is 0, WSACleanup ran and -1 is returned. |  |
 
@@ -112,4 +112,4 @@ stateDiagram-v2
 
 - The write set is rebuilt before every select call and the same 500000 microsecond timeout structure is reused (nt_ConnectTcp:71).
 - net.c holds one body for all four clients: GOLD 0x00424990, GOLDDE 0x00424990, GOLDTL 0x00420db0 and GOLDDETL 0x0041dc80.
-- The server build's nt_Connect (nt_Connect:1) writes the wait as a for loop with the same 16 rounds and logs each failed step through NT_LAYOUT_LOG. That code is discarded at link time.
+- The server build's nt_Connect (nt_Connect:1) writes the wait as a for loop of the same 16 rounds and logs each failed step through NT_LAYOUT_LOG. The linker discards that code.

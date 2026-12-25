@@ -108,7 +108,7 @@
       "id": "closed",
       "label": "Closed",
       "kind": "final",
-      "doc": "The result screen is removed and the crypt scene script is stopped. d2_DestroyForm, then evt_RequestScriptExit when the script is running."
+      "doc": "The result screen is removed (d2_DestroyForm), then evt_RequestScriptExit stops the crypt scene script when it is running."
     }
   ],
   "transitions": [
@@ -169,7 +169,7 @@
         "io_AppendText",
         "d3snd_PlaySoundEffect"
       ],
-      "doc": "The spirit hands over one special object the player does not own yet. The object is the first not yet taken entry from a random start index. gm_IncreaseEntityStat(local slot, 2)."
+      "doc": "The spirit hands over one special object the player does not own yet, the first untaken entry from a random start index. gm_IncreaseEntityStat(local slot, 2)."
     },
     {
       "from": "resolve",
@@ -183,7 +183,7 @@
         "io_AppendText",
         "d3snd_PlaySoundEffect"
       ],
-      "doc": "The spirit comes but cannot give an object, so it leaves a money gift instead. Amount (gm_RandomMod(0x400) + 1000) << 5."
+      "doc": "The spirit comes but cannot give an object, so it leaves money instead: (gm_RandomMod(0x400) + 1000) << 5."
     },
     {
       "from": "shown",
@@ -216,7 +216,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "doc": "The close request takes effect and the form is removed. No crypt script was started, so there is nothing to stop."
+      "doc": "The close request takes effect and the form is removed. No crypt script was started, so nothing needs stopping."
     },
     {
       "from": "shown",

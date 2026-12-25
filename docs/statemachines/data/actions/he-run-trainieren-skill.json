@@ -112,7 +112,7 @@
       "to": "cx",
       "event": "cancel",
       "src": "he_RunTrainierenSkill:89",
-      "doc": "Someone outside the handler asks the action to stop: the game cancels it (-1) or the entity's actions are cleared (-2)."
+      "doc": "Code outside the handler requests a stop: the game cancels it (-1) or the entity's actions are cleared (-2)."
     },
     {
       "from": "cx",
@@ -202,7 +202,7 @@
         "he_FreeAction"
       ],
       "src": "he_RunTrainierenSkill:87",
-      "doc": "The building is run by a manager (owner bit 0x01 at +0x1b4), so no message is shown; the trainee is released."
+      "doc": "A manager runs the building (owner bit 0x01 at +0x1b4), so no message is shown; the trainee is released."
     },
     {
       "from": "s1",

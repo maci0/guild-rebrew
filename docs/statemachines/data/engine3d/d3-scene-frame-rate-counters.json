@@ -86,7 +86,7 @@
     {
       "id": "published",
       "label": "Window closed",
-      "doc": "A new updates-per-second figure is available for display or pacing. At least one of the two windows closed on this pass and its rate was rewritten."
+      "doc": "A new updates-per-second figure is available for display or pacing: at least one of the two windows closed on this pass, rewriting its rate."
     }
   ],
   "transitions": [
@@ -119,6 +119,6 @@
     }
   ],
   "notes": [
-    "The stored last tick of a window is set to the current tick when it closes. In the simulator the elapsed inputs stand for that difference and must be reset by hand."
+    "A closing window's stored last tick is set to the current tick. In the simulator the elapsed inputs stand for that difference and must be reset by hand."
   ]
 }

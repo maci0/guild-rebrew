@@ -5,7 +5,7 @@
   "parent": "map-engine3d-frame",
   "subsystem": "engine3d",
   "kind": "fsm",
-  "summary": "d3_FogEnabled says whether distance fog is on. A fog range with start below end turns it on: when fog was off the current far plane is saved in d3_FogCutoffZ, and a fog end nearer than the cutoff pulls the far plane in to the fog end. An empty range turns fog off and puts the far plane back to the saved cutoff. Each call also stores the fog colour.",
+  "summary": "d3_FogEnabled says whether distance fog is on. A fog range with start below end turns it on: when fog was off the current far plane is saved in d3_FogCutoffZ, and a fog end nearer than the cutoff pulls the far plane in to it. An empty range turns fog off and restores the far plane from the cutoff. Each call also stores the fog colour.",
   "stateVar": "d3_FogEnabled",
   "sources": [
     {
@@ -100,7 +100,7 @@
         "d3_SetViewport",
         "d3_InvalidateSceneRenderCache"
       ],
-      "doc": "Fog is switched on. The current far plane is saved as the cutoff, the far plane is moved to the fog end when that is nearer, the scene cache is dropped and (TL) render states 0x24 and 0x25 get the fog start and end.",
+      "doc": "Fog is switched on. The current far plane is saved as the cutoff and moved to the fog end when that is nearer, the scene cache is dropped and (TL) render states 0x24 and 0x25 get the fog start and end.",
       "src": "d3_SetFog:5"
     },
     {

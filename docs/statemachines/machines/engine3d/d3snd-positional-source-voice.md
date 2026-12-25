@@ -40,7 +40,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | No voice |  | initial | The source is silent and holds no mixer voice. |  |
-| Voice active |  | normal | The source has a voice that is being steered by distance and direction. |  |
+| Voice active |  | normal | The source's voice is steered by distance and direction. |  |
 | Voice stopped, kept |  | normal | The source is out of earshot or in another scene, but it keeps its voice because it asked to. |  |
 
 ## Transitions

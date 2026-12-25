@@ -162,7 +162,7 @@
         "FindPath"
       ],
       "src": "ch_BuildWalkPath:113",
-      "doc": "When a walk finds no route the glide is cancelled at once. Offset and target position are left as they are."
+      "doc": "When a walk finds no route the glide is cancelled at once. Offset and target position stay unchanged."
     }
   ],
   "notes": [

@@ -33,7 +33,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| Frame loop: waiting for UPGRADE |  | initial | The player is in the room and can click the object named UPGRADE. Each frame compares the name in sv_ClickedObjekt with "UPGRADE" using strcmpi; no status text hotspots are registered. Loop flags 0x67fff. |  |
+| Frame loop: waiting for UPGRADE |  | initial | The player can click the room's object named UPGRADE. Each frame compares the name in sv_ClickedObjekt with "UPGRADE" using strcmpi; no status text hotspots are registered. Loop flags 0x67fff. |  |
 | In d2_RunTechTreeDialog |  | normal | The player is inside the screen opened by d2_RunTechTreeDialog. The room HUD is suspended until that screen ends. |  |
 | HUD loop ended |  | final | The player has left this room view. |  |
 

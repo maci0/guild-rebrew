@@ -4,7 +4,7 @@ Generated from [`data/audio/voice-stop-all-fade.json`](../../data/audio/voice-st
 
 [Atlas](../../README.md) / [audio](README.md) / [All systems of the game](../app/game-systems.md) / [Sound and music overview](audio-overview.md) / [Sample voice playback](voice-playback.md)
 
-sb_StopAllVoices(duration) with a nonzero duration switches sb_UpdateVoices into a global mode. In that mode the normal per voice handling is skipped. Every playing voice is stopped once the duration has passed, and the mode ends on the first update that finds no playing voice.
+sb_StopAllVoices(duration) with a nonzero duration switches sb_UpdateVoices into a global mode that skips the normal per voice handling. Every playing voice is stopped once the duration has passed, and the mode ends on the first update that finds no playing voice.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/voice-stop-all-fade)
 
@@ -35,7 +35,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | 0 Normal | `0` | initial | Sound effects are handled one by one: own fades, repeats and end callbacks. |  |
-| 1 All voices fading out | `1` | normal | A global stop is in progress. Every playing sound is ended after the given time and nothing else is processed for voices. |  |
+| 1 All voices fading out | `1` | normal | A global stop is in progress. Every playing sound ends after the given time and no other voice processing happens. |  |
 
 ## Transitions
 
@@ -75,5 +75,5 @@ stateDiagram-v2
 ## Notes
 
 - During the fade the code sets the volume to elapsed / sb_StopAllFadeDuration * vol, which rises from 0 to vol. The body is RELOC matched, so this is what the game does.
-- Only voices playing when sb_StopAllVoices is called get fade_start_tick = now. A sound started during the global stop keeps its own older fade_start_tick, so it is usually past the duration and is ended on the next update (sb_UpdateVoices:96-105).
+- Only voices playing when sb_StopAllVoices is called get fade_start_tick = now. A sound started during the global stop keeps its older fade_start_tick, so it is usually past the duration and ends on the next update (sb_UpdateVoices:96-105).
 - sb_UpdateVoices checks sb_VoicesFadingOut before sb_SampleFadeDuration, so this mode also runs when the normal fade duration is 0.

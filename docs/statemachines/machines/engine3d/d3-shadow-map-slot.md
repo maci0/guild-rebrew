@@ -76,7 +76,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Shadow texture cache slot](d3-shadow-texture-cache-slot.md): Shadow textures are kept in a fixed pool (d3s_ShadowCacheEntries). A shadow that needs a render texture of a given size asks d3_AcquireCachedShadowTexture. The pool gives out an empty slot first, then an old slot of the same size, then any old slot, and takes the slot away from its previous owner. A slot used in the current frame is never taken.
+- [Shadow texture cache slot](d3-shadow-texture-cache-slot.md): Shadow textures are kept in a fixed pool (d3s_ShadowCacheEntries). A shadow that needs a render texture of a given size asks d3_AcquireCachedShadowTexture. It gives out an empty slot first, then an old slot of the same size, then any old slot, taking it from its previous owner. A slot used in the current frame is never taken.
 
 ## Notes
 

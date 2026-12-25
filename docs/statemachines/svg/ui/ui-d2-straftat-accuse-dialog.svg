@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1242 756" width="1242" height="756" role="img" aria-labelledby="t d" data-machine="ui-d2-straftat-accuse-dialog" data-key="2e898ebf4934" data-body="0 74 1242 682">
-<title id="t">Straftat (crime) accusation dialog</title><desc id="d">Lets the local player accuse another person of a known crime. Five entry checks can reject the call. In the open form the first list entry spends 2 action points and rolls a skill duel; the second entry cancels.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1242 756" width="1242" height="756" role="img" aria-labelledby="t d" data-machine="ui-d2-straftat-accuse-dialog" data-key="df671630bf8e" data-body="0 74 1242 682">
+<title id="t">Straftat (crime) accusation dialog</title><desc id="d">Lets the local player accuse another person of a known crime. Five entry checks can reject the call. In the form the first list entry spends 2 action points and rolls a skill duel; the second cancels.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

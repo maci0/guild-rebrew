@@ -35,7 +35,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The dialog is not on screen; the game runs normally. |  |
-| Dialog loop |  | normal | The player reads text 0x1b99, 'Continue without assignment', the same text as the second button of ui-d2-mission-dialog, and can only dismiss it. Form special_mission. The frame mask is the caller's flags with bit 0x80 added. |  |
+| Dialog loop |  | normal | The player can only dismiss text 0x1b99, 'Continue without assignment', which is also the second button of ui-d2-mission-dialog. Form special_mission. The frame mask is the caller's flags with bit 0x80 added. |  |
 | Closed |  | final | The notice is gone and the form is freed. d2_DestroyForm. |  |
 
 ## Transitions

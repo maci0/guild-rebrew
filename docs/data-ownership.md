@@ -35,8 +35,8 @@ on x86. It is distinct from `VFS_DIR` and from the pooled stream, which requests
 320 bytes and accesses mode flags at +0x13c. A pointer contract can remain opaque
 while its full layout is unknown.
 
-Likewise, changing stream parameters, adding declaration identities or binding a
-literal does not create storage or earn a data verdict. Keep native access width,
+Changing stream parameters, adding declaration identities or binding a literal
+does not create storage or earn a data verdict. Keep native access width,
 C type, complete extent and allocation ownership as separate claims.
 
 ## Review and verify

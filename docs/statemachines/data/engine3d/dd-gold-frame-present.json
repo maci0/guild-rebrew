@@ -70,7 +70,7 @@
       "id": "cleared",
       "label": "Viewport cleared",
       "value": "1",
-      "doc": "The viewport rectangle was cleared (zero bytes in GDI and memory buffer modes, the requested colour in surface modes); more clear calls in this frame are ignored so that already drawn content survives."
+      "doc": "The viewport rectangle was cleared (zero bytes in GDI and memory buffer modes, the requested colour in surface modes); more clear calls this frame are ignored so drawn content survives."
     },
     {
       "id": "presenting",

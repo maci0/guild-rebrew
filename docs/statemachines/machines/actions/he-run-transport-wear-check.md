@@ -49,7 +49,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | tick | `ticks + 1 == 5 && lost_roll` | Transporter lost | On the fifth travel tick a weak transporter can be lost entirely; the owner is told. Message 0x1c46 with code 0x5ec to the owning house. | `ticks++` | `gm_RandomMod` `he_PostEntityMessage` `cm_SendKillTransporter` `cm_SendSetHE` | `0x0055ec5a` |
+| 0 | any state | tick | `ticks + 1 == 5 && lost_roll` | Transporter lost | On the fifth travel tick a weak transporter can be lost entirely; the owning house gets message 0x1c46 with code 0x5ec. | `ticks++` | `gm_RandomMod` `he_PostEntityMessage` `cm_SendKillTransporter` `cm_SendSetHE` | `0x0055ec5a` |
 | 1 | 0 Not rolled | tick | `ticks + 1 >= 5 && wear_roll` | 2 Damaged | The transporter fails its one wear test: it loses condition and a human owner is warned. Message 0x1c45 with code 0x608 only when the owner slot kind is 6 or 7 and bit 0x01 of transporter +0x20 is clear. | `ticks++`<br>`damage = -10` | `gm_RandomMod` `he_PostEntityMessage` `gm_ChangeObjektZustand` | `0x0055ee68` |
 | 2 | 0 Not rolled | tick | `ticks + 1 >= 5` | 1 Roll passed | The transporter passes its one wear test for this journey. | `ticks++` |  | `0x0055ee7a` |
 | 3 | 0 Not rolled | tick |  | 0 Not rolled | Too early in the journey for any roll; only the tick counter advances. | `ticks++` |  | `0x0055ed14` |

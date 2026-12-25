@@ -302,7 +302,7 @@
       "calls": [
         "gm_ResetDynastySlot"
       ],
-      "doc": "The cutscene flagged the dynasty for a reset, so the player's dynasty slot is reset. The code does not say more about what the flag stands for. d2_RoundSummaryPendingFlag is cleared afterwards."
+      "doc": "The cutscene flagged the player's dynasty slot for a reset, so it is reset. The code does not say more about the flag's meaning. d2_RoundSummaryPendingFlag is cleared afterwards."
     },
     {
       "from": "debt",

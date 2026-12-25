@@ -76,4 +76,4 @@ stateDiagram-v2
 ## Notes
 
 - The comment in the C file names the keys O, P and R. The values 0x4f, 0x50 and 0x52 are read here as keyboard scancodes (numpad 1, 2, 0) because the two key handlers it calls switch on scancodes of the same variable (0x23 H for the he toggle, 0x1e A for the ai toggle).
-- The function exists only in GoldTL (0x005365d0) and nothing in that release calls it: rebrew binary xrefs finds no call, jump or push of 0x005365d0, and the four byte address does not occur anywhere in Europa1400Gold_TL.exe, so no pointer table holds it either. A player of the release build cannot reach these hotkeys through it.
+- The function exists only in GoldTL (0x005365d0) and nothing in that release calls it: rebrew binary xrefs finds no call, jump or push of 0x005365d0, and the four byte address occurs nowhere in Europa1400Gold_TL.exe, so no pointer table holds it. A player of the release build cannot reach these hotkeys through it.

@@ -111,7 +111,7 @@
       "id": "impact",
       "label": "Hit terrain",
       "value": "2",
-      "doc": "The ball struck the terrain. Its kinetic energy at that moment (0.5 * mass +0x54 * speed squared) is stored at +0x58 for the damage calculation."
+      "doc": "The ball struck the terrain. Its kinetic energy then (0.5 * mass +0x54 * speed squared) is stored at +0x58 for the damage calculation."
     },
     {
       "id": "lost",

@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 943 568" width="943" height="568" role="img" aria-labelledby="t d" data-machine="amt-title-office-cycle" data-key="16b36f47431d" data-body="0 74 943 494">
-<title id="t">Title offices 0x23 to 0x25: nominate, vacate, assign</title><desc id="d">Cycle that awards one of the three title offices per year. In years not divisible by 4 one title is selected by year modulo 4. Up to four holders of the matching top city office are nominated, the current title holder is removed, and the ruler picks the nominee with the best score. The selected index is shared with all machines through a system message.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 943 568" width="943" height="568" role="img" aria-labelledby="t d" data-machine="amt-title-office-cycle" data-key="7a26bc598d1f" data-body="0 74 943 494">
+<title id="t">Title offices 0x23 to 0x25: nominate, vacate, assign</title><desc id="d">Awards one of the three title offices per year. In years not divisible by 4 one title is selected by year modulo 4. Up to four holders of the matching top city office are nominated, the current title holder is removed, and the ruler picks the nominee with the best score. A system message shares the selected index with all machines.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

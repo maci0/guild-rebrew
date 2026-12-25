@@ -5,7 +5,7 @@
   "parent": "action-schutzgeld",
   "subsystem": "actions",
   "kind": "fsm",
-  "summary": "The answer to a protection money demand, kept in f_b8 of the Schutzgeld action record. State 2 of the action writes it for computer owners, the owner's dialog action writes it for human owners, and state 3 and 4 read it. Kind 0x62 is HE_SCHUTZGELD (protection money) in he_ActionNames.",
+  "summary": "The answer to a protection money demand, kept in f_b8 of the Schutzgeld action record (kind 0x62, HE_SCHUTZGELD, protection money, in he_ActionNames). State 2 of the action writes it for computer owners, the owner's dialog action for human owners, and state 3 and 4 read it.",
   "stateVar": "((HE_ACTION_RECORD*) self)->f_b8",
   "sources": [
     {
@@ -173,6 +173,6 @@
     }
   ],
   "notes": [
-    "The dialog handler does not check the current value of f_b8 before writing it; the b2 source state reflects the only path on which the dialog is created."
+    "The dialog handler does not check the value of f_b8 before writing it; the b2 source state reflects the only path that creates the dialog."
   ]
 }

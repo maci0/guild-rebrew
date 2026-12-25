@@ -94,7 +94,7 @@
     {
       "id": "armed",
       "label": "Armed",
-      "doc": "A stretch of the animation is marked during which a node will be carried along. Playback has not reached it yet. Window set, mask 0x40 clear."
+      "doc": "A stretch of the animation is marked for carrying a node along. Playback has not reached it yet. Window set, mask 0x40 clear."
     },
     {
       "id": "following",
@@ -176,7 +176,7 @@
         "moved = 0"
       ],
       "src": "0x00432a61",
-      "doc": "The window is over. The node is let go where it stands and the window is cleared so it cannot fire again."
+      "doc": "The window is over. The node stays where it stands and the window is cleared so it cannot fire again."
     },
     {
       "from": "armed",
@@ -185,7 +185,7 @@
       "actions": [
         "moved = 0"
       ],
-      "doc": "Playback is outside the marked range, so the node is left alone. Before the start frame nothing happens. At or past the end frame with mask 0x40 clear nothing happens either, so the window stays armed.",
+      "doc": "Playback is outside the marked range, so the node is left alone. Nothing happens before the start frame, nor at or past the end frame with mask 0x40 clear, so the window stays armed.",
       "src": "0x00432a52"
     },
     {
@@ -195,7 +195,7 @@
       "actions": [
         "moved = 0"
       ],
-      "doc": "Playback went back before the marked range, so the object is left alone for now. Cursor moved back before the start frame.",
+      "doc": "Playback went back before the start frame of the marked range, so the object is left alone for now.",
       "src": "0x00432a52"
     }
   ]

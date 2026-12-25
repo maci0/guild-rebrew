@@ -110,7 +110,7 @@ stateDiagram-v2
 
 ## Notes
 
-- The level is not stored. Each call computes it as io_OptGameSpeed / 40 + 0.5 truncated, so the states mirror io_OptGameSpeed, which the options menu can also change.
+- The level is not stored. Each call computes io_OptGameSpeed / 40 + 0.5 truncated, so the states mirror io_OptGameSpeed, which the options menu can also change.
 - A network guest (bit 0x04 without 0x10) gets d2_ShowStatusBanner(txt_TextEntries[0x86]) for either key and no state change (main_HandleHotkeyAction:40).
 - Addresses: GOLD 0x00589fc0, GOLDDE 0x00589cf0, GOLDTL 0x005924d0 and GOLDDETL 0x00578180.
 - Nothing happens while d2_InsideBuildingActive == 1 or without a key (main_HandleHotkeyAction:6).

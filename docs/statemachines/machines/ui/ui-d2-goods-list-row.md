@@ -37,7 +37,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Free | `0` | initial | key is 0 and both element ids are -1. |  |
 | Shown | `1` | normal | The row shows a goods type with its amount and name; no amount is chosen. |  |
-| Amount chosen | `2` | normal | The slider of the row is not 0. In selection mode the row's goods go on the cursor counter, every other row is disabled and the pass returns this row's index. |  |
+| Amount chosen | `2` | normal | The row's slider is not 0. In selection mode its goods go on the cursor counter, every other row is disabled and the pass returns its index. |  |
 
 ## Transitions
 
@@ -77,5 +77,5 @@ stateDiagram-v2
 ## Notes
 
 - When all 16 rows are in use a new goods type gets no row, but the pass still counts as changed and re-sorts the list.
-- The sort order of d2_LayoutEntityList (the town's own good first as "AAAAAAAAA", empty rows last as "ZZZZZZZZZ", others ascending by name, swap when the inlined strcmp returns 1) was checked in GOLDTL native code at 0x005a5256, 0x005a527d and 0x005a5351, and the rows are then placed 0x4c apart by d2_PositionControl (0x005a53f3).
+- Checked in GOLDTL native code: the sort order of d2_LayoutEntityList (the town's own good first as "AAAAAAAAA", empty rows last as "ZZZZZZZZZ", others ascending by name, swap when the inlined strcmp returns 1) at 0x005a5256, 0x005a527d and 0x005a5351. d2_PositionControl (0x005a53f3) then places the rows 0x4c apart.
 - Callers: d2_RunGeldleiheWechselDialog, d2_ShowMoneyExchangeDialog, d2_RunGeldInfoDialog and d2_OpenPlayerStats.

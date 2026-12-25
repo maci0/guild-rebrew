@@ -206,7 +206,7 @@
       "from": "reading",
       "to": "check",
       "event": "arg",
-      "doc": "It is now known what kind of object is wanted. All filter arguments are read, and the list to search is chosen next.",
+      "doc": "All filter arguments are read, so the kind of object wanted is known. The list to search is chosen next.",
       "src": "gm_QueryEntities:64"
     },
     {

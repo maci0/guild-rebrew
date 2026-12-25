@@ -43,7 +43,7 @@
     {
       "id": "frame",
       "label": "Loop pass",
-      "doc": "The dialog refreshes its rows once per frame from the game state. The refresh part of one dialog loop pass."
+      "doc": "The dialog refreshes its rows from the game state once per frame, as part of a loop pass."
     }
   ],
   "initial": "available",

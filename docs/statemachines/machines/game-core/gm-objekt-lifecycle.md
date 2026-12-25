@@ -4,7 +4,7 @@ Generated from [`data/game-core/gm-objekt-lifecycle.json`](../../data/game-core/
 
 [Atlas](../../README.md) / [game-core](README.md) / [All systems of the game](../app/game-systems.md) / [World records overview](game-core-overview.md)
 
-Life of one record in lpObjekteINST (0x5008 records of 0x43 bytes). Objekte are goods, rooms, storage areas, carts and other things that hang in a tree below a building, a character slot or another object. The record's type word is 0 while free. Amount changes go through gm_AddObjekt, gm_SubObjekt and gm_SubObjectNoKill.
+Life of one record in lpObjekteINST (0x5008 records of 0x43 bytes). Objekte are goods, rooms, storage areas, carts and other things in a tree below a building, a character slot or another object. The type word is 0 while free. gm_AddObjekt, gm_SubObjekt and gm_SubObjectNoKill change amounts.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/gm-objekt-lifecycle)
 
@@ -112,7 +112,7 @@ stateDiagram-v2
 ## Sub-machines
 
 - [gm_AllocObjekt type specific init](gm-alloc-objekt-type-init.md): After the common fields are written and the 0x1f data bytes at +0x1c are zeroed, gm_AllocObjekt switches on the object type id to preset the type data. A final test on the prototype kind zeroes the first data dword for kinds 0x17, 0x20 and 0x25.
-- [gm_QueryEntities object query iterator](gm-objekt-query-iterator.md): One global iterator over object records. gm_QueryEntities resets the filter globals, parses the tagged arguments, stores the start cursor and returns the first match. gm_NextEntityQueryMatch returns each further match. A new start overwrites a running query, so nested queries are not possible.
+- [gm_QueryEntities object query iterator](gm-objekt-query-iterator.md): One global iterator over object records. gm_QueryEntities resets the filter globals, parses the tagged arguments, stores the start cursor and returns the first match, gm_NextEntityQueryMatch each further one. A new start overwrites a running query, so queries cannot nest.
 
 ## Notes
 

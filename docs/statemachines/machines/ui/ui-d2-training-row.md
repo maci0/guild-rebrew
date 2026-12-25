@@ -68,7 +68,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Training row item button](ui-d2-training-row-item-button.md): Lifetime of one of the six item amount buttons of a training row. A button appears for each Objekt (item) type in the unit's inventory and is destroyed when the unit no longer holds that type.
+- [Training row item button](ui-d2-training-row-item-button.md): Lifetime of one of a training row's six item amount buttons. A button appears for each Objekt (item) type in the unit's inventory and is destroyed when the unit no longer holds it.
 
 ## Notes
 

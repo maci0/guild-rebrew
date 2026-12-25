@@ -39,7 +39,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Created |  | initial | The action record exists but its start handler has not run yet. |  |
-| No fog script |  | normal | There is no fog over the tower at the moment. +0xb0 holds no live script id. |  |
+| No fog script |  | normal | There is no fog over the tower: +0xb0 holds no live script id. |  |
 | Fog script running |  | normal | Fog drifts over the tower. +0xb0 holds the id of the loaded script. |  |
 | Freed |  | final | The tower no longer needs its fog. he_FreeAction released the record. |  |
 

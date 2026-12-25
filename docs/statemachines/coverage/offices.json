@@ -208,7 +208,7 @@
   {
     "functions": ["amt_TriggerOfficeActionByType"],
     "verdict": "stateless",
-    "reason": "Finds the first city office slot with a given role and sends office command mode 3 for it. Only caller is the tutorial step d2_RunTutorialOfficeStep. The command itself is modelled in amt-office-command."
+    "reason": "Finds the first city office slot with a given role and sends office command mode 3 for it, modelled in amt-office-command. Only caller is the tutorial step d2_RunTutorialOfficeStep."
   },
   {
     "functions": ["amt_VacateSpecialOffice"],

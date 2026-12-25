@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 671 936" width="671" height="936" role="img" aria-labelledby="t d" data-machine="ui-d2-building-menu" data-key="2c4864443267" data-body="0 74 671 862">
-<title id="t">Building menu (construct a new building)</title><desc id="d">Build menu of the town view. The left window holds category buttons, the right window the buildable types of the selected category with their price. Clicking an affordable type hides the form and starts placement; a placed building sends command 0x0d and closes the menu.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 671 936" width="671" height="936" role="img" aria-labelledby="t d" data-machine="ui-d2-building-menu" data-key="2bd6a2926c81" data-body="0 74 671 862">
+<title id="t">Building menu (construct a new building)</title><desc id="d">Build menu of the town view. The left window holds category buttons, the right window the selected category's buildable types with prices. Clicking an affordable type hides the form and starts placement; a placed building sends command 0x0d and closes the menu.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

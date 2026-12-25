@@ -5,7 +5,7 @@
   "parent": "game-rules-overview",
   "subsystem": "game-rules",
   "kind": "dispatcher",
-  "summary": "Rounds, time and weather: the 10 machines of this part of the game and what activates them. A game minute, day or round passes, and the matching machine takes over.",
+  "summary": "Rounds, time and weather: the 10 machines of this part and what activates them. A game minute, day or round passes, and the matching machine takes over.",
   "sources": [
     {
       "function": "gm_UpdateAmbientAnimals",
@@ -154,7 +154,7 @@
     {
       "id": "ambient-audio",
       "label": "Outdoor ambient sound",
-      "doc": "gm_UpdateAmbientAudio runs every frame. In the city view it plays season dependent one shot sounds (birds, dog barks, horses, chickens) on random timers and keeps a cricket loop running, quieter the higher the camera is.",
+      "doc": "gm_UpdateAmbientAudio runs every frame. In the city view it plays season dependent one shot sounds (birds, dog barks, horses, chickens) on random timers and a cricket loop, quieter the higher the camera is.",
       "machine": "ambient-audio"
     },
     {
@@ -311,6 +311,6 @@
     }
   ],
   "notes": [
-    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+    "A map of the parts below, showing what activates each. Parts that run independently of each other can be active at the same time in the game; the map follows one at a time."
   ]
 }

@@ -157,7 +157,7 @@
         "anim_ticks += (game_ticks % 3) == 0",
         "half_ticks += game_ticks & 1"
       ],
-      "doc": "Everything in the game that runs on time is called. This covers every slot of tb_TimerCallbacks whose function is set, whose period divides gm_GameTicks and that is not paused. Then the animation tick is counted on every third game tick and the half rate tick on odd game ticks.",
+      "doc": "Everything timed in the game is called: every slot of tb_TimerCallbacks whose function is set, whose period divides gm_GameTicks and that is not paused. Then the animation tick is counted on every third game tick and the half rate tick on odd game ticks.",
       "src": "tb_TimerCallback:19"
     },
     {

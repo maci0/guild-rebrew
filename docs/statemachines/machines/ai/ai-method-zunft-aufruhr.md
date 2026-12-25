@@ -61,8 +61,8 @@ stateDiagram-v2
 | Rejected (returns 0) |  | normal | The method is not a candidate this turn. |  |
 | Top-level call? |  | choice | Entry test: the method only starts from the right caller. A request code or parent method id that this callback does not serve is refused. |  |
 | Guild rank allows it? |  | choice | Only a guild member of sufficient rank can stir up the guild. The rank test is shared with the tier 2 building upgrade. |  |
-| Cost within 22% of treasury? |  | choice | Stirring up a riot costs 1% of the actor's wealth, at least 160. The actor spends at most 22% of its treasury on it. |  |
-| Target found? |  | choice | The actor looks for a building whose owner it dislikes as place for the riot. Ownership mode 6 of the building filter accepts only buildings that have an owner other than the actor. |  |
+| Cost within 22% of treasury? |  | choice | Stirring up a riot costs 1% of the actor's wealth, at least 160. The actor spends at most 22% of its treasury. |  |
+| Target found? |  | choice | The actor looks for a building whose owner it dislikes as riot place. Ownership mode 6 of the building filter accepts only buildings that have an owner other than the actor. |  |
 | Target record resolved? |  | choice | The id found by the favor search must belong to a live building record. |  |
 | Any entity belongs to the target? |  | choice | A riot needs people: at least one entity must work in the building (workplace pointer +0x16c). |  |
 | Selected (returns 0x37) | `0x37` | normal | The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback. |  |

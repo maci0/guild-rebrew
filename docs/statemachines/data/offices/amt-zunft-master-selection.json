@@ -76,7 +76,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "A candidate is richer than the current master (or has wealth above 0 when there is none) and is not the master."
+      "doc": "A candidate other than the master is richer than him (or has wealth above 0 when there is none)."
     },
     {
       "name": "has_master",
@@ -186,7 +186,7 @@
       "from": "params",
       "to": "done",
       "guard": "kind < 0x1e || kind > 0x21",
-      "doc": "The office is not that of a guild master, so there is nothing to choose.",
+      "doc": "The office is not a guild master's, so there is nothing to choose.",
       "src": "amt_calc_zuenfte:63"
     },
     {

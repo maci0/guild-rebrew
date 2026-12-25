@@ -5,7 +5,7 @@
   "parent": "ai-overview",
   "subsystem": "ai",
   "kind": "sequence",
-  "summary": "The fixed order of housekeeping a workshop master (Meister) of the guard house, thieves' den or robber camp runs each time ai_EvaluateMeister visits its building: stock taking, supply planning, trade, staff, upgrades, upkeep purchases, worker training, and finally the duty specific to the trade. The order was read from the native call sequence of ai_CalcMeisterWache.",
+  "summary": "The fixed order of housekeeping a workshop master (Meister) of the guard house, thieves' den or robber camp runs each time ai_EvaluateMeister visits its building: stock taking, supply planning, trade, staff, upgrades, upkeep purchases, worker training, and finally the trade's specific duty. It was read from the native call sequence of ai_CalcMeisterWache.",
   "sources": [
     {
       "function": "ai_CalcMeisterWache",

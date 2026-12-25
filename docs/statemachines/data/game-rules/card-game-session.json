@@ -203,7 +203,7 @@
         "gm_FindHeadIconIndex",
         "gm_ResetCardGameRound"
       ],
-      "doc": "The budget (+0xa8) is derived from the cash of the player (at least 10000 units, damped by log10), the stake is a seventh to a ninth of it, and two opponents are rolled; the second always has the other sex of the first.",
+      "doc": "The budget (+0xa8) is derived from the player's cash (at least 10000 units, damped by log10), the stake is a seventh to a ninth of it, and two opponents are rolled; the second always has the other sex.",
       "src": "gm_InitCardGame:79"
     },
     {
@@ -231,7 +231,7 @@
         "cm_RequestTransferCurrencyNoKill",
         "gm_DealInitialCards"
       ],
-      "doc": "Ante: the pot becomes three stakes and the player pays one stake to the bank; then three cards go to each seat.",
+      "doc": "Ante: the pot becomes three stakes and the player pays one to the bank; then each seat gets three cards.",
       "src": "gm_CollectCardGameAnte:3"
     },
     {

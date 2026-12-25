@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1722 1182" width="1722" height="1182" role="img" aria-labelledby="t d" data-machine="verhoer-action" data-key="7b40a881958e" data-body="0 74 1722 1108">
-<title id="t">Verhoer (interrogation) action</title><desc id="d">gm_HandleVerhoer lets an office holder order a Verhoer (interrogation) of another office holder. It costs 8 action points (entity value +0x194), sends an office command that removes the target from his office seat, and marks the privilege as used for this round (mask 0x40000 of +0x1cc).</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1722 1182" width="1722" height="1182" role="img" aria-labelledby="t d" data-machine="verhoer-action" data-key="6fbe3e342bf4" data-body="0 74 1722 1108">
+<title id="t">Verhoer (interrogation) action</title><desc id="d">gm_HandleVerhoer lets an office holder order a Verhoer (interrogation) of another. It costs 8 action points (entity value +0x194), sends an office command that removes the target from his office seat, and marks the privilege as used this round (mask 0x40000 of +0x1cc).</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

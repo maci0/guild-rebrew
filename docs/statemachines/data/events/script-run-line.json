@@ -171,7 +171,7 @@
         "evt_RequestScriptExit"
       ],
       "returns": "0",
-      "doc": "The caller passed the wrong number of arguments. The log gets Wrong parameter count and the script is ended, which runs its exit function if it has one.",
+      "doc": "The caller passed the wrong number of arguments. The log gets Wrong parameter count and the script is ended, running any exit function it has.",
       "src": "0x00428395"
     },
     {

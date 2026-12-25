@@ -82,7 +82,7 @@ stateDiagram-v2
 | 0 Wait for thug | `0` | initial | A house has ordered a beating and waits for the thug to appear. he_AllocPruegelAction queued cm_SendAllocCharacter(0x11, ..., "PRUEGEL") and stored the command id in +0xcc. |  |
 | 1 Send thug to victim | `1` | normal | The thug exists and has been paid. He is about to be sent to the building where the victim is. |  |
 | 2 Walking to victim | `2` | normal | Polls the thug every 4 minutes until he stops moving. |  |
-| 4 Resolve beating | `4` | normal | The thug has reached the victim. Once the wait time is over, the beating is decided by a skill check and by protective items the victim holds. |  |
+| 4 Resolve beating | `4` | normal | The thug has reached the victim. After the wait, the beating is decided by a skill check and by protective items the victim holds. |  |
 | 5 Wait until thug stops | `5` | normal | Polls the thug every 4 minutes until he stops moving. Only the state 9 exit starts a walk home; after the beating in state 4 nothing starts one, so the thug is usually already standing. |  |
 | 7 Patrol check | `7` | normal | The thug has arrived. The game checks whether a patrol is close enough to catch him before he can strike. |  |
 | 8 Caught, wait for crime record | `8` | normal | A patrol saw the thug. The action waits until the crime has been recorded so the evidence can be linked to the patrol. |  |
@@ -118,7 +118,7 @@ stateDiagram-v2
 | 20 | 9 Held by patrol | tick | `patrol_holds == 0` | 5 Wait until thug stops | Patrol let go: thug walks back to +0x10, +0x52 = now + 4 minutes. |  | `ch_StartMovement` `gm_AddTime` | `he_RunPruegel:145` |
 | 21 | 4 Resolve beating | tick | `!fighter_id_set` | Freed | The thug's entity id is missing, so the action cannot continue. It is cancelled and released in the same call. |  | `he_FreeAction` | `he_RunPruegel:25` |
 | 22 | 4 Resolve beating | tick | `!due` | 4 Resolve beating | The thug is still waiting for the moment of the beating. |  |  | `he_RunPruegel:153` |
-| 23 | 4 Resolve beating | tick | `due && !target_found` | -1 Abort or done | The victim no longer exists, so there is nobody to beat and the action is aborted. |  |  | `he_RunPruegel:159` |
+| 23 | 4 Resolve beating | tick | `due && !target_found` | -1 Abort or done | The victim no longer exists, so the action is aborted. |  |  | `he_RunPruegel:159` |
 | 24 | 4 Resolve beating | tick | `due && target_found && target_has_2c0` | 5 Wait until thug stops | Victim holds object 0x2c0: the house entity loses 1 action point. Messages 0x1012 (to the instigator) and 0x1010 (to the victim) go only to entity types 6 and 7. | `outcome = 1`<br>`attacker_ap_delta = -1` | `gm_EvalSkill3PrivilegeCheck` `gm_HasActiveSpecialObject` `gm_ModifyHealth` `he_PostEntityMessage` | `he_RunPruegel:173` |
 | 25 | 4 Resolve beating | tick | `due && target_found && !target_has_2c0 && target_has_17c` | 5 Wait until thug stops | Victim holds object 0x17c: no damage, message 0xff3 to the instigator. | `outcome = 2` | `gm_EvalSkill3PrivilegeCheck` `gm_HasActiveSpecialObject` `he_PostEntityMessage` | `he_RunPruegel:181` |
 | 26 | 4 Resolve beating | tick | `due && target_found && !target_has_2c0 && !target_has_17c && skill_win` | 5 Wait until thug stops | Success: messages 0x173b and 0x173a, victim loses 2 action points (1 with object 0x2b4), crime 0x15 recorded, cm_RequestCopyEntityData(-0x19) unless the victim is type 6 or 7. | `outcome = 3`<br>`target_ap_delta = target_has_2b4 ? -1 : -2`<br>`crime_recorded = 1` | `gm_EvalSkill3PrivilegeCheck` `gm_ModifyHealth` `gm_TryRecordCrime` `cm_RequestCopyEntityData` | `he_RunPruegel:224` |
@@ -149,7 +149,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `fighter_id_set` | input | bool | 1 |  | +0xc8 (thug entity id) is neither 0 nor -1. Checked before the switch whenever action_state > 0; if it is not set the state becomes -2 in the same call. |
+| `fighter_id_set` | input | bool | 1 |  | +0xc8 (thug entity id) is neither 0 nor -1. Checked before the switch whenever action_state > 0; if unset the state becomes -2 in the same call. |
 | `cmd_pending` | input | bool | 0 |  | +0xcc is not -1 and cm_GetCommandStatus(+0xcc) == 0: the queued command has not finished. |
 | `cmd_ok` | input | bool | 1 |  | cm_GetCommandResult(+0xcc) returned a result record (state 0: the allocated thug). |
 | `dest_found` | input | bool | 1 |  | gm_StartFilteredEntitySearch(1, 1, +0xd0) found the building where the victim is. |
@@ -180,9 +180,9 @@ stateDiagram-v2
 
 ## Notes
 
-- Case 3 (he_RunPruegel:147) starts the walk back to +0x10 and advances to 4, but nothing in he_RunPruegel writes 3: states 1 and 7 go straight to 4, so the walk home is started from state 9 only. State 3 is left out of the machine because it is unreachable. State 6 has no case.
-- States 2, 5 and 9 have no due-time test of their own; they only move +0x52 forward. he_RunDueActions (he_RunDueActions:9) calls a handler only when gm_GameTime is past the record's due time at +0x52, so those writes set the delay until the next tick. That gate is not modelled here.
+- Case 3 (he_RunPruegel:147) starts the walk back to +0x10 and advances to 4, but nothing in he_RunPruegel writes 3: states 1 and 7 go straight to 4, so only state 9 starts the walk home. State 3 is unreachable and left out of the machine. State 6 has no case.
+- States 2, 5 and 9 have no due-time test; they only move +0x52 forward. he_RunDueActions (he_RunDueActions:9) calls a handler only when gm_GameTime is past the record's due time at +0x52, so those writes set the delay until the next tick. That gate is not modelled here.
 - The pre-switch check treats +0xc8 == 0 as unset but the -1/-2 case only skips cm_RequestKillSpieler for -1, so a 0 id is passed to cm_RequestKillSpieler. fighter_killed approximates this.
 - he_AllocPruegelAction (creation handler for kind 0x1a) sets +0xc8 = -1, queues the thug allocation and picks the destination building +0xd0.
 - GOLD 0x0055a980 and GOLDDETL 0x00548d70 have the same size (2104) and status RELOC.
-- gm_ModifyHealth changes entity field +0x194, the action points (0 to 50, main_RundenBeginn adds 4 plus a personal bonus each round), not the life of the character; the word Health in its name is wrong.
+- gm_ModifyHealth changes entity field +0x194, the action points (0 to 50, main_RundenBeginn adds 4 plus a personal bonus each round), not the character's life; the word Health in its name is wrong.

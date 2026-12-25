@@ -5,7 +5,7 @@
   "parent": "gs-straftat-record-state",
   "subsystem": "offices",
   "kind": "lifecycle",
-  "summary": "One of 2048 pairs that say a character holds evidence for a crime. A pair is taken when a witness sees a crime and is released when the crime record is erased, when the evidence is used up in a duel challenge, or when the culprit dies.",
+  "summary": "One of 2048 pairs that say a character holds evidence for a crime. A pair is taken when a witness sees a crime and released when the crime record is erased, the evidence is used up in a duel challenge, or the culprit dies.",
   "stateVar": "cm_CrimeEvidenceLinks[i] {owner, key}",
   "sources": [
     {
@@ -99,7 +99,7 @@
     {
       "id": "add",
       "label": "gs_AddBeweis(crime id, owner)",
-      "doc": "A witness of a new crime is given evidence: gs_AddBeweis directly, or the link evidence command (cm_ExLinkEvidence, sent by cm_RequestLinkEvidence from ai_RequestBuyGood and he_RunPruegel), which uses the same slot search."
+      "doc": "A witness of a new crime gets evidence: gs_AddBeweis directly, or the link evidence command (cm_ExLinkEvidence, sent by cm_RequestLinkEvidence from ai_RequestBuyGood and he_RunPruegel) with the same slot search."
     },
     {
       "id": "evidence-spent",

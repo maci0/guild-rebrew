@@ -5,7 +5,7 @@
  "parent": "ui-dialog-loop",
  "subsystem": "ui",
  "kind": "fsm",
- "summary": "List of the privileges the local player may use. Mode 2 lists the player's own privileges; mode 10 lists those the player may use through another office holder who is under the player's influence (action 0x45). Clicking a privilege hides the list and runs that privilege through gm_CheckPrivilege.",
+ "summary": "List of the privileges the local player may use. Mode 2 lists the player's own; mode 10 those usable through another office holder under the player's influence (action 0x45). Clicking a privilege hides the list and runs it through gm_CheckPrivilege.",
  "stateVar": "mode (local): 2 or 10",
  "sources": [
   {
@@ -21,7 +21,7 @@
    "role": "input",
    "type": "bool",
    "init": 0,
-   "doc": "Player byte +0x1b1 is nonzero; the privileges are blocked and only a message is shown. The exact meaning of the byte was not established here."
+   "doc": "Player byte +0x1b1 (exact meaning not established here) is nonzero; the privileges are blocked and only a message is shown."
   },
   {
    "name": "tutFlag",
@@ -72,7 +72,7 @@
   {
    "id": "tick",
    "label": "Periodic check",
-   "doc": "Every 500 game ticks, or at once after a change, the list entries are checked again with gm_CheckPrivilege for all 0x3a privileges."
+   "doc": "Every 500 game ticks, or at once after a change, gm_CheckPrivilege rechecks the list entries for all 0x3a privileges."
   },
   {
    "id": "rmb",

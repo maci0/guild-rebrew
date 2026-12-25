@@ -4,7 +4,7 @@ Generated from [`data/game-rules/owner-building-round-pass.json`](../../data/gam
 
 [Atlas](../../README.md) / [game-rules](README.md) / [All systems of the game](../app/game-systems.md) / [Game rules overview](game-rules-overview.md) / [Rounds, time and weather](map-game-rules-time.md) / [Round change update](round-update.md)
 
-Once per round the host runs gm_UpdateOwnerBuildings for every living character. It resets the counters of his buildings, lets them decay, hands ownerless ones to the city, pays the wages of the workers, shifts their mood and sends unhappy workers into quitting or stealing, and finally empties the cash boxes into his purse.
+Once per round the host runs gm_UpdateOwnerBuildings for every living character. It resets his buildings' counters, lets the buildings decay, hands ownerless ones to the city, pays the workers' wages, shifts their mood, sends unhappy workers into quitting or stealing, and finally empties the cash boxes into his purse.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/owner-building-round-pass)
 
@@ -94,7 +94,7 @@ stateDiagram-v2
 | 4 | Yearly upkeep by category | automatic | `category == 5 && npc_poor` | Who owns it now? | Three counters of the house are cleared and a poor computer owner receives prototype byte +0x247 times 16000 from the bank, so his house can go on. |  | `cm_SendSetAttribute` `cm_RequestMoveCredits` | `0x0054241b` |
 | 5 | Yearly upkeep by category | automatic | `category == 5` | Who owns it now? | Three counters of the house are cleared; players and wealthy owners get no money. |  | `cm_SendSetAttribute` | `0x005423a3` |
 | 6 | Yearly upkeep by category | automatic | `(category == 0xb \|\| category == 0xc \|\| category == 0xd) && city_owned && keeper == 0` | Who owns it now? | A city service building without a manager gets one assigned. |  | `gm_FindBuildingOwner` `cm_RequestAssignWorker` | `0x00542491` |
-| 7 | Yearly upkeep by category | automatic | `(category == 0xb \|\| category == 0xc \|\| category == 0xd) && city_owned && keeper == 1` | Who owns it now? | The manager of a city service building gets bit 0 of +0x1b4 set again, so the city building is always run by its master (see character-script-flag). |  | `gm_FindBuildingOwner` `cm_RequestChangeAttribute` | `0x005424f7` |
+| 7 | Yearly upkeep by category | automatic | `(category == 0xb \|\| category == 0xc \|\| category == 0xd) && city_owned && keeper == 1` | Who owns it now? | The manager of a city service building gets bit 0 of +0x1b4 set again, so its master always runs it (see character-script-flag). |  | `gm_FindBuildingOwner` `cm_RequestChangeAttribute` | `0x005424f7` |
 | 8 | Yearly upkeep by category | automatic | `category == 0x1d` | Who owns it now? | The plots of the graveyard are brought up to date. |  | `gv_UpdateGraveyardPlots` | `0x0054243d` |
 | 9 | Yearly upkeep by category | automatic |  | Who owns it now? | This kind of building needs no yearly upkeep. |  |  | `0x005425bc` |
 | 10 | Who owns it now? | automatic | `owner_gone && category != 0xb && category != 0xc && category != 0xd` | Does it decay? | The owner no longer exists: the city takes the building, offers it for sale at its value (action 0x1b, HE_GEB_VERKAUFEN) and dismisses everyone who works there (action 0x31, HE_ENTLASSEN). | `sent_action = 0x31` | `cm_SendSetGebBesitzer` `gm_CalculateGebaeudeValue` `cm_SendCopyEntityData` | `0x005426b3` |
@@ -166,7 +166,7 @@ stateDiagram-v2
 ## Notes
 
 - The GoldTL native code (0x005422c0, 3510 bytes) was read in full and agrees with the C body. The skill limit 42 is the float at 0x00665368.
-- Quirk in native and C: the intensity term divides the gap by 5 with the sign reversed, so the limit to at least 1 always applies and the term is never larger than one point.
+- Quirk in native and C: the intensity term divides the gap by 5 with the sign reversed, so the limit to at least 1 always applies and the term never exceeds one point.
 - Quirk in native and C: the quit test is -rand(74) < relation, so the chance to quit or steal falls as the relation gets worse and is zero at -73 or below.
 - An ownerless building of the city can get both steps of the ownership test; the machine shows the stronger one.
 - Workers of kind 0x14 in the first two slot groups are not paid, but their wage is still stored at +0x19c and their mood still changes.

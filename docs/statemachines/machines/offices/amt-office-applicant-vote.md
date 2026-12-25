@@ -4,7 +4,7 @@ Generated from [`data/offices/amt-office-applicant-vote.json`](../../data/office
 
 [Atlas](../../README.md) / [offices](README.md) / [All systems of the game](../app/game-systems.md) / [Offices and court overview](offices-overview.md) / [Daily office election round](amt-office-election-round.md) / [AI resolution of one office group](amt-office-application-resolve.md)
 
-Fills one vacant seat that has applicants. A single applicant is appointed directly. With several applicants the holders of the group who rank next to the seat vote through ai_SelectOfficeCandidate. A unique leader wins, a tie is broken by a random pick among the tied leaders.
+Fills one vacant seat that has applicants. A single applicant is appointed directly. With several, the holders of the group who rank next to the seat vote through ai_SelectOfficeCandidate. A unique leader wins; a random pick breaks a tie among the leaders.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/amt-office-applicant-vote)
 
@@ -82,6 +82,6 @@ stateDiagram-v2
 ## Notes
 
 - Read from GoldTL 0x004e9c64 to 0x004e9eb3.
-- amt_IsNextOfficeStep(voter, role) is true for a role 1 to 0x1b in the voter's own office group when, with level meaning template rank modulo 3: the seat is a top seat (0) and the voter is not, or the seat is a middle seat (2) and the voter holds the top seat, or the seat is a bottom seat (1) and the voter holds a middle seat.
+- amt_IsNextOfficeStep(voter, role) is true for a role 1 to 0x1b in the voter's own office group when, with level meaning template rank modulo 3: the seat is a top seat (0) and the voter is not, or a middle seat (2) and the voter holds the top seat, or a bottom seat (1) and the voter holds a middle seat.
 - With no qualified voter all counts are 0, the maximum is 0 and shared, and the pick is random.
 - Unused applicant entries are filled with id -1 and pointer 0 before ai_SelectOfficeCandidate is called (0x004e9d2d to 0x004e9d57).

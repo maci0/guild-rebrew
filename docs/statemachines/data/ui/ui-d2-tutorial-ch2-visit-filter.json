@@ -5,7 +5,7 @@
   "parent": "ui-d2-tutorial-lesson",
   "subsystem": "ui",
   "kind": "fsm",
-  "summary": "Event filter shared in form by two chapter 2 lessons that send the player into a place and out again. Entering the right place starts the countdown, leaving it finishes the lesson.",
+  "summary": "Event filter shared in form by two chapter 2 lessons that send the player into a place and out again. Entering it starts the countdown, leaving it finishes the lesson.",
   "stateVar": "d2_TutorialState[1]",
   "sources": [
     {

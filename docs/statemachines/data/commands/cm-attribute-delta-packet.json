@@ -161,7 +161,7 @@
       "actions": [
         "err = 1"
       ],
-      "doc": "The field does not fit into the packet or has an unsupported size. It is left out and the caller is told. Bad width (cm_AppendPacketFieldDelta:14) or payload would reach 0x77 bytes.",
+      "doc": "The field does not fit into the packet (payload would reach 0x77 bytes) or has an unsupported width (cm_AppendPacketFieldDelta:14). It is left out and the caller is told.",
       "src": "cm_AppendPacketFieldDelta:18"
     },
     {

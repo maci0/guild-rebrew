@@ -5,7 +5,7 @@
   "parent": "map-ui-drawing",
   "subsystem": "ui",
   "kind": "dispatcher",
-  "summary": "Draws one shape of a shape bank scaled down by an integer factor. The call checks the bank and the index, then, unless drawing is suppressed, routes by the shape's type byte and by the sign of the scale argument. It also records the scaled size of the last shape.",
+  "summary": "Draws one shape of a shape bank scaled down by an integer factor. The call checks the bank and the index, then, unless drawing is suppressed, routes by the shape's type byte and the sign of the scale argument. It also records the last shape's scaled size.",
   "stateVar": "entry->type (shape +0x0c), shp_SuppressDraw",
   "sources": [
     {
@@ -256,7 +256,7 @@
     }
   ],
   "notes": [
-    "For shape types 0, 1 and 2 the function returns from inside the switch, so d2_RenderSurfaceWidth is not restored and the last drawn size is not updated. The size is recorded only when drawing is suppressed or the type is above 2.",
+    "For shape types 0, 1 and 2 the function returns from inside the switch, so d2_RenderSurfaceWidth is not restored. The last drawn size is recorded only when drawing is suppressed or the type is above 2.",
     "The function has a GOLDTL address only (0x00479c30, RELOC)."
   ]
 }

@@ -5,7 +5,7 @@
   "parent": "ai-meister-trade",
   "subsystem": "ai",
   "kind": "lifecycle",
-  "summary": "Field +0x44 of an ai_ProductionGoodsPlans record holds how many units of that good the Meister still wants to put on a trade cart. The goods plan collection zeroes it, the pricing pass sets it, and each cart load subtracts what fitted until it is 0 again.",
+  "summary": "Field +0x44 of an ai_ProductionGoodsPlans record: units of that good the Meister still wants to put on a trade cart. The goods plan collection zeroes it, the pricing pass sets it, and each cart load subtracts what fitted until it is 0 again.",
   "stateVar": "ai_ProductionGoodsPlans[i].unk_44",
   "sources": [
     {

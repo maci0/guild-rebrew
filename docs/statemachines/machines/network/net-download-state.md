@@ -4,7 +4,7 @@ Generated from [`data/network/net-download-state.json`](../../data/network/net-d
 
 [Atlas](../../README.md) / [network](README.md) / [All systems of the game](../app/game-systems.md) / [Network overview](network-overview.md)
 
-The server's buffer for the savegame that travels from the host through the server to the other clients. srv_LoadBuf fills it from the host's upload, srv_RecvGame parses it, the send loop of ServerMainThread reads it for each client and then frees it.
+The server's buffer for the savegame travelling from the host to the other clients. srv_LoadBuf fills it from the host's upload, srv_RecvGame parses it, the send loop of ServerMainThread reads it for each client and then frees it.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/net-download-state)
 
@@ -51,10 +51,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Empty | cmd-8 |  | Filling | The server reserves memory for the announced size and marks every client's relay offset as not started (0xffffffff). | `total = size`<br>`received = 0`<br>`buffer = 1` | `m_alloc` | `srv_LoadBuf:93` |
-| 1 | Filling | cmd-9 | `received + 0x80 >= total` | Complete | The last piece of the host's savegame arrived, so the server has the whole world. | `received += 0x80` |  | `srv_LoadBuf:113` |
-| 2 | Filling | cmd-9 |  | Filling | One more piece of the host's savegame arrived and is appended. | `received += 0x80` |  | `srv_LoadBuf:110` |
-| 3 | Filling | cmd-8 |  | Filling | A second size announcement restarts the upload with a new buffer. The old buffer is not freed. | `total = size`<br>`received = 0` | `m_alloc` | `srv_LoadBuf:93` |
+| 0 | Empty | cmd-8 |  | Filling | The server reserves memory for the announced size and marks every client's relay offset as not started (0xffffffff). | `total = size`<br>`received = 0`<br>`buffer = 1` | `m_alloc` | `srv_LoadBuf:92` |
+| 1 | Filling | cmd-9 | `received + 0x80 >= total` | Complete | The last piece of the host's savegame arrived, so the server has the whole world. | `received += 0x80` |  | `srv_LoadBuf:112` |
+| 2 | Filling | cmd-9 |  | Filling | One more piece of the host's savegame arrived and is appended. | `received += 0x80` |  | `srv_LoadBuf:109` |
+| 3 | Filling | cmd-8 |  | Filling | A second size announcement restarts the upload with a new buffer. The old buffer is not freed. | `total = size`<br>`received = 0` | `m_alloc` | `srv_LoadBuf:92` |
 | 4 | Complete | parse |  | Parsed | The server reads the savegame as a gzip stream and loads the world from it. A failed load is not reported to the caller (ServerMainThread:251). |  | `vfs_OpenStream` `srv_RecvGame` | `srv_RecvGame:7` |
 | 5 | Filling | parse |  | Parsed | A shutdown request ended the receive loop early and the server parses the partial data anyway (ServerMainThread:206). |  | `srv_RecvGame` | `srv_RecvGame:7` |
 | 6 | Empty | parse |  | Parsed | Nothing was uploaded, for example because no host exists. srv_RecvGame is still called and fails to open the stream. |  | `srv_RecvGame` | `srv_RecvGame:7` |
@@ -93,7 +93,7 @@ stateDiagram-v2
 
 ## Notes
 
-- received is not reset by the free at ServerMainThread:350. Only total_size and buffer are written there. The model clears it for readability. The next command 8 sets it to 0.
+- The free at ServerMainThread:350 writes only total_size and buffer and does not reset received. The model clears it for readability. The next command 8 sets it to 0.
 - The failure paths of srv_RecvGame free g_recv_game_buffer (0x101de560), which is a different global from srv_DownloadState.buffer (0x101deac0 + 0x28) (srv_RecvGame:19).
 - src/Develop/download_state.h defines the struct. Its users are server.c and loadsave.c. spiel.c includes the header and does not use the fields.
 - Per packet detail of the upload is in server-save-upload and of the relay in server-save-relay (server slice).

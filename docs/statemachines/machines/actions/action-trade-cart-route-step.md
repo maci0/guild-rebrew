@@ -43,7 +43,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Route point 0 |  | initial | The cart is due at the first point of its route and pauses before it may go on. transport_route_index == 0; visits are counted in +0x32. |  |
-| Route point 1..n-1 |  | normal | The cart is due at one of the later points of its route and does not pause. transport_route_index != 0, no dwell counter. |  |
+| Route point 1..n-1 |  | normal | The cart is due at a later point of its route and does not pause. transport_route_index != 0, no dwell counter. |  |
 
 ## Transitions
 
@@ -55,7 +55,7 @@ stateDiagram-v2
 | 3 | Route point 0 | visit | `progress + 1 < need` | Route point 0 | Dwell counter not yet at the pattern's value. | `progress++` |  | `0x0057073d` |
 | 4 | Route point 0 | visit | `near_door && warehouse_ok && route_len > 1` | Route point 1..n-1 | Arrived: sends the new index by attribute command and stores the command id in the supervisor record (+0x84). | `progress = 0`<br>`route_index = 1` | `cm_BeginPacketFieldDelta` `cm_AppendCommandSyncField` `cm_SendSetAttribute` `rt_CountRoutePoints` | `0x00570785` |
 | 5 | Route point 0 | visit | `near_door && warehouse_ok` | Route point 0 | One-point route: the index wraps to 0. | `progress = 0`<br>`route_index = 0` | `cm_BeginPacketFieldDelta` `cm_AppendCommandSyncField` `cm_SendSetAttribute` `rt_CountRoutePoints` | `0x00570787` |
-| 6 | Route point 0 | visit | `source_found` | Route point 0 | The cart is sent from the building where it stands toward the first point of its route. Action kind 0x0f is requested from the source object found by gm_EntityAccumulate, the building that holds the cart (+0x5c), to the target building (+0x60), flag byte +0x9e = 1. | `progress = 0`<br>`transport_orders++` | `gm_EntityAccumulate` `cm_SendCopyEntityData` | `0x0057085b` |
+| 6 | Route point 0 | visit | `source_found` | Route point 0 | The cart is sent from the building where it stands toward the first point of its route. Action kind 0x0f is requested from that building, found by gm_EntityAccumulate (+0x5c), to the target building (+0x60), flag byte +0x9e = 1. | `progress = 0`<br>`transport_orders++` | `gm_EntityAccumulate` `cm_SendCopyEntityData` | `0x0057085b` |
 | 7 | Route point 0 | visit |  | Route point 0 | The cart stands in no building it could be sent off from, so nothing is ordered on this visit. gm_EntityAccumulate, which looks for the building that holds the cart, returns 0. | `progress = 0` | `gm_EntityAccumulate` | `0x005707dc` |
 | 8 | Route point 1..n-1 | visit | `busy` | Route point 1..n-1 | The cart is already busy with another job, so its route waits. +0x24 != 0. |  |  | `0x005705b6` |
 | 9 | Route point 1..n-1 | visit | `condition < threshold` | Route point 1..n-1 | Worn cart: pays price * 0.008 * (100 - condition) from the owner (cm_RequestMoveCredits to -1) and requests action kind 0x10 for the cart, due 10 seconds later, with amount 100 - condition. | `repair_orders++` | `gm_ResolveParentEntity` `gm_RandomMod` `gm_AddTime` `eval_ObjektPreis2Credits` `cm_RequestMoveCredits` `cm_SendCopyEntityData` | `0x005705dd` |
@@ -82,7 +82,7 @@ stateDiagram-v2
 | `need` | input | int | 4 | 0 = pattern 4, 2 = pattern 3, 4 = pattern 2, 8 = pattern 1, 12 = pattern 0 | Dwell length from the table {12, 8, 4, 2, 0} indexed by the cart's step pattern (+0x31). |
 | `near_door` | input | bool | 0 |  | ch_IsEntityNearBuildingDoor(cart, target building). |
 | `warehouse_ok` | input | bool | 1 |  | The target is not a warehouse, or the cart's parent entity is the one in he_TradeCartSearchList. |
-| `source_found` | input | bool | 1 |  | gm_EntityAccumulate(cart) returned a building: the one that holds the cart and from which it can be sent off. It is not cargo. |
+| `source_found` | input | bool | 1 |  | gm_EntityAccumulate(cart) returned a building: the one that holds the cart and can send it off. It is not cargo. |
 | `route_len` | input | int | 3 | 1..16 | rt_CountRoutePoints(route). |
 | `route_index` | internal | int | 0 |  | Cart field +0x2d, the current route point. |
 | `progress` | internal | int | 0 |  | Cart field +0x32, visits counted at route point 0. |
@@ -98,6 +98,6 @@ stateDiagram-v2
 ## Notes
 
 - The GOLDTL native code at 0x005705a0 (718 bytes) was read in full; its branches, constants and calls agree with the C body. The GOLD function (0x005681f0, 718 bytes) was disassembled: its 206 instructions, up to the ret at 0x005684bd, equal GOLDTL apart from addresses and the _ftol call, with the same float constant. he_RunRouteSupervisor follows at 0x005684c0 and calls it.
-- The new route index is not written locally. It is sent with cm_SendSetAttribute and applied by the command; the machine applies it at once.
+- The new route index is sent with cm_SendSetAttribute and applied by the command, not written locally; the machine applies it at once.
 - The dwell counter is incremented and stored before the comparison, and reset to 0 when it reaches the pattern value. After a reset without arrival the next visit counts from 0 again.
 - The repair path runs before the route lookup, so a worn cart gets a repair request on every sweep until its condition is at or above the rolled threshold (40 to 71).

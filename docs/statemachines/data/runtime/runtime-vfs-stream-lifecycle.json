@@ -325,7 +325,7 @@
         "unzOpenCurrentFile",
         "m_PoolAlloc"
       ],
-      "doc": "The archive named by the entry is opened, the member is reached by its recorded position (or by walking the archive when no position is recorded) and a stream is created with the zip and first-read bits set.",
+      "doc": "The entry's archive is opened, the member is reached by its recorded position (or by walking the archive when none is recorded) and a stream is created with the zip and first-read bits set.",
       "src": "0x004301a0"
     },
     {
@@ -418,7 +418,7 @@
         "gzopen",
         "m_PoolAlloc"
       ],
-      "doc": "A new file is created and everything written to it will be compressed. This is the default Z mode: the tree entry is pointed at the file on disk and the file is created through the gzip layer. vfs_MakeDirs runs unless the name is already a loose file, and vfs_AddFilePath only for a name that is not yet in the tree.",
+      "doc": "A new file is created and everything written to it will be compressed. This is the default Z mode: the tree entry is pointed at the file on disk, which is created through the gzip layer. vfs_MakeDirs runs unless the name is already a loose file, and vfs_AddFilePath only for a name not yet in the tree.",
       "src": "0x004304bc"
     },
     {
@@ -702,7 +702,7 @@
     "GOLD: the memory open function is vfs_OpenStream at 0x004311d0. Its letter jump table (0x00431464), pool allocation (0x0043125f) and cleanup (0x004313d0) match vfs_OpenStream.",
     "Mode byte at stream + 0x13c: mask 1 read, mask 2 binary, mask 4 first read not yet probed, mask 8 compressed, mask 0x10 zip member, mask 0x20 memory.",
     "On close with ret = 1 the real return value is the byte count at stream + 0x114.",
-    "Zip member open: when unzGoToFilePos succeeds but the member name read back differs from the entry, the native code skips unzOpenCurrentFile and still returns a stream (0x0043017f jumps to 0x0043018c, which tests only the unzGoToFilePos result); reads of that stream then fail.",
+    "Zip member open: when unzGoToFilePos succeeds but the member name read back differs from the entry, the native code skips unzOpenCurrentFile yet returns a stream (0x0043017f jumps to 0x0043018c, which tests only the unzGoToFilePos result); its reads then fail.",
     "A write open marks the directory entry as written before fopen or gzopen runs, so a failed create still leaves the entry changed (see runtime-vfs-file-entry-override)."
   ]
 }

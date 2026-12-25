@@ -77,7 +77,7 @@ stateDiagram-v2
 | 1 | Created | start | `!duplicate && !haunter_found` | -1 / -2 Ending | No haunting character was chosen, so the haunting ends before it begins. +0xb4 is -1: cm_SendSetHE(-1). |  | `cm_SendSetHE` | `he_StartAction0x88:28` |
 | 2 | Created | start | `!duplicate && haunter_found` | 0 Depart | First call at now + 1 minute, cm_SendSetHE(0), and the house entity pays action points: gm_ModifyHealth(house entity, -(+0xb8)). |  | `gm_AddTime` `cm_SendSetHE` `gm_ModifyHealth` | `he_StartAction0x88:31` |
 | 3 | any state | tick | `!haunter_found` | Freed | Checked first on every call, in every state. |  | `gm_LookupEntityRecordById` `he_FreeAction` | `he_RunHeimsuchung:10` |
-| 4 | -1 / -2 Ending | tick |  | Freed | The record is freed, but the haunter is not released: he_AssignActionSlot(0, 0, haunter, action) gets this action pointer, not 0, and returns at once when the haunter is still assigned to this action (GOLDTL 0x00529193). A haunter that is no longer assigned to it (released in state 4 or taken off the action) is assigned to it again just before he_FreeAction zeroes the record. |  | `he_AssignActionSlot` `he_FreeAction` | `he_RunHeimsuchung:16` |
+| 4 | -1 / -2 Ending | tick |  | Freed | The record is freed, but the haunter is not released: he_AssignActionSlot(0, 0, haunter, action) gets this action pointer, not 0, and returns at once when the haunter is still assigned to this action (GOLDTL 0x00529193). A haunter no longer assigned to it (released in state 4 or taken off the action) is assigned again just before he_FreeAction zeroes the record. |  | `he_AssignActionSlot` `he_FreeAction` | `he_RunHeimsuchung:16` |
 | 5 | 0 Depart | tick | `blocked` | 0 Depart | A state change sent earlier has not been confirmed yet, so this call does nothing. |  |  | `he_RunHeimsuchung:20` |
 | 6 | 2 Walking to target | tick | `blocked` | 2 Walking to target | A state change sent earlier has not been confirmed yet, so this call does nothing. |  |  | `he_RunHeimsuchung:20` |
 | 7 | 3 Haunting | tick | `blocked` | 3 Haunting | A state change sent earlier has not been confirmed yet, so this call does nothing. |  |  | `he_RunHeimsuchung:20` |
@@ -94,10 +94,10 @@ stateDiagram-v2
 | 18 | 4 Walking home | tick | `has_home && moving` | 4 Walking home | Still walking: retry in 4 minutes. |  | `gm_AddTime` | `he_RunHeimsuchung:93` |
 | 19 | 4 Walking home | tick | `has_home && !moving` | 5 Done | Release the haunter, cm_SendSetHE(5), and add max(1, (+0xb8) >> 1) + 1 to the day field of the +0x52 time. | `slot_held = 0` | `he_AssignActionSlot` `cm_SendSetHE` | `he_RunHeimsuchung:98` |
 | 20 | 5 Done | tick |  | -1 / -2 Ending | Nothing is left to do; the action asks to be ended. |  | `cm_SendSetHE` | `he_RunHeimsuchung:106` |
-| 21 | 0 Depart | cancel |  | -1 / -2 Ending | The haunting is called off before the haunter sets out. Code outside this function writes -1 or -2: he_AssignActionSlot sends -1 when the haunter is taken off the action, the scheduler writes -2 when the acting house is gone. |  |  | `he_RunHeimsuchung:14` |
-| 22 | 2 Walking to target | cancel |  | -1 / -2 Ending | The haunting is called off while the haunter walks to the target building. Code outside this function writes -1 (haunter taken off the action) or -2 (acting house gone). |  |  | `he_RunHeimsuchung:14` |
-| 23 | 3 Haunting | cancel |  | -1 / -2 Ending | The haunting is cut short while it is under way. Code outside this function writes -1 (haunter taken off the action) or -2 (acting house gone). |  |  | `he_RunHeimsuchung:14` |
-| 24 | 4 Walking home | cancel |  | -1 / -2 Ending | The action is cancelled while the haunter walks home. Code outside this function writes -1 (haunter taken off the action) or -2 (acting house gone). |  |  | `he_RunHeimsuchung:14` |
+| 21 | 0 Depart | cancel |  | -1 / -2 Ending | The haunting is called off before the haunter sets out. Outside code writes -1 or -2: he_AssignActionSlot sends -1 when the haunter is taken off the action, the scheduler writes -2 when the acting house is gone. |  |  | `he_RunHeimsuchung:14` |
+| 22 | 2 Walking to target | cancel |  | -1 / -2 Ending | The haunting is called off while the haunter walks to the target building. Outside code writes -1 (haunter taken off the action) or -2 (acting house gone). |  |  | `he_RunHeimsuchung:14` |
+| 23 | 3 Haunting | cancel |  | -1 / -2 Ending | The haunting is cut short while under way. Outside code writes -1 (haunter taken off the action) or -2 (acting house gone). |  |  | `he_RunHeimsuchung:14` |
+| 24 | 4 Walking home | cancel |  | -1 / -2 Ending | The action is cancelled while the haunter walks home. Outside code writes -1 (haunter taken off the action) or -2 (acting house gone). |  |  | `he_RunHeimsuchung:14` |
 
 ## Events
 
@@ -131,7 +131,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Heimsuchung: create decision (kind 0x88)](he-start-action0x88.md): Create handler of the Heimsuchung (haunting) action. A house may haunt a given target only once at a time; otherwise the acting house pays f_b8 action points and the action is armed. Create step of the parent machine action-heimsuchung.
+- [Heimsuchung: create decision (kind 0x88)](he-start-action0x88.md): Create handler of the Heimsuchung (haunting) action. A house may haunt a given target only once at a time; otherwise the acting house pays f_b8 action points and the action is armed. Create step of action-heimsuchung.
 
 ## Notes
 

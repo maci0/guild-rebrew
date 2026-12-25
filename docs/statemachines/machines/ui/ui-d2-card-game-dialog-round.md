@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-card-game-dialog-round.json`](../../data/ui/ui-d2
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md) / [Tavern card game dialog](ui-d2-card-game-dialog.md)
 
-What the card game dialog does in each state of the round sequencer. Display states advance on their own in the next frame; betting and exchange states wait for a button.
+What the card game dialog does in each round sequencer state. Display states advance on their own in the next frame; betting and exchange states wait for a button.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-card-game-dialog-round)
 
@@ -132,5 +132,5 @@ stateDiagram-v2
 - The state value belongs to card-game-round (game-rules). This machine shows which input lets the dialog call gm_StepCardGameRound again.
 - The buttons are enabled from the flag word of the last step: mask 0x1 bet, mask 0x8 quit, mask 0x10 continue, masks 0x1 and 0x20 together the bet gauge (0x005e6f19 to 0x005e6f67). The handlers compare control ids and do not test the flag word again.
 - In state 6 a swap click with no toggle set still steps the round natively (0x005e75e7 falls through to 0x005e75f2); the button is disabled in that case, so the guard models the reachable path.
-- In states 3, 5, 6 and 9 the quit button closes directly, after the confirmation box of the outer loop and whatever its answer was.
+- In states 3, 5, 6 and 9 the quit button closes directly, after the outer loop's confirmation box and whatever its answer.
 - State 10 calls gm_StepCardGameRound without storing the returned 0x10 (0x005e7998, d2_RunCardGameDialog:300), so in state 11 the flag word is the 0 returned by the state 9 step and d2_SetElementEnabled disables the bet, quit and continue buttons. Whether the click dispatch ignores a disabled button was not traced; the right click of the outer loop closes the dialog in any case.

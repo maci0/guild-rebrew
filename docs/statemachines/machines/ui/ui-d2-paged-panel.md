@@ -76,4 +76,4 @@ stateDiagram-v2
 
 - The page turn clicks are handled inside the same update call and do not change the render toggle.
 - The toggle is one global byte shared by all paged panels.
-- An unfinished turn animation blocks a forward turn (d2_TurnBookPages:25-28,34-35,40-43) and blocks a backward turn only when it is a forward animation: an unfinished backward animation is removed for a backward turn (d2_TurnBookPages:33-37) and the new turn starts. Finished animations are removed first. While turning, up to five neighbouring pages keep their textures bound.
+- An unfinished forward animation blocks a turn in either direction (d2_TurnBookPages:25-28,34-35,40-43). An unfinished backward animation blocks only a forward turn: for a backward turn it is removed (d2_TurnBookPages:33-37) and the new turn starts. Finished animations are removed first. While turning, up to five neighbouring pages keep their textures bound.

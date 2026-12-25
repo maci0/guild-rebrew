@@ -5,7 +5,7 @@
   "parent": "ui-d2-net-lobby-setup",
   "subsystem": "ui",
   "kind": "lifecycle",
-  "summary": "The network lobby keeps its last chat lines in lb_ChatLogRecords, a ring of 15 records of 0x6c bytes (chat text, sender name, target id and scene entry id). lb_AppendChatLog writes at lb_ChatLogWriteIndex, wraps it at 15 and counts up to 15 kept lines. d2_RefreshNetLobbyChatLog reads the ring through a cursor: lb_GetFirstChatRecord puts it on the first line and lb_GetNextChatRecord walks forward until it reaches the write index. lb_ResetChatLog empties the ring when the lobby opens.",
+  "summary": "The network lobby keeps its last chat lines in lb_ChatLogRecords, a ring of 15 records of 0x6c bytes (chat text, sender name, target id and scene entry id). lb_AppendChatLog writes at lb_ChatLogWriteIndex, wraps it at 15 and counts up to 15 kept lines. d2_RefreshNetLobbyChatLog reads through a cursor: lb_GetFirstChatRecord puts it on the first line and lb_GetNextChatRecord advances it until the write index. lb_ResetChatLog empties the ring when the lobby opens.",
   "stateVar": "lb_ChatLogCount",
   "sources": [
     {

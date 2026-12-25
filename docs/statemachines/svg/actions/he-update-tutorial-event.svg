@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 699 834" width="699" height="834" role="img" aria-labelledby="t d" data-machine="he-update-tutorial-event" data-key="868ef523a9e6" data-body="0 74 699 760">
-<title id="t">Tutorial event action</title><desc id="d">Action kind 135. Opens the tutorial main dialog, runs the tutorial step machine of the UI until it reports the end, then cleans up and leaves the game loop. The handler only works while the world HUD is active.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 699 834" width="699" height="834" role="img" aria-labelledby="t d" data-machine="he-update-tutorial-event" data-key="89c90c1b31a1" data-body="0 74 699 760">
+<title id="t">Tutorial event action</title><desc id="d">Action kind 135. Opens the tutorial main dialog, runs the UI's tutorial step machine until it reports the end, then cleans up and leaves the game loop. The handler only works while the world HUD is active.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

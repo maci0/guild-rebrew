@@ -5,7 +5,7 @@
   "parent": "map-engine3d-device",
   "subsystem": "engine3d",
   "kind": "sequence",
-  "summary": "GOLD sets up the screen once at 3D engine start: it picks a plain GDI window, a DirectDraw window or exclusive fullscreen, creates the surfaces for that choice and works out the pixel layout. Any hard failure releases what was created and the start of the engine fails.",
+  "summary": "GOLD sets up the screen once at 3D engine start: it picks a plain GDI window, a DirectDraw window or exclusive fullscreen, creates its surfaces and works out the pixel layout. Any hard failure releases what was created and the engine start fails.",
   "stateVar": "int at 0x014635ac (display mode)",
   "sources": [
     {
@@ -111,13 +111,13 @@
     {
       "id": "no-screen",
       "label": "No screen",
-      "doc": "No display mode is active. This is the state before the first setup and after a failed one."
+      "doc": "No display mode is active: the state before the first setup and after a failed one."
     },
     {
       "id": "check",
       "label": "Check the machine",
       "kind": "choice",
-      "doc": "The size and mode are stored and the surface fields cleared. The processor is checked and the letter lookup table of the glyph renderer is built."
+      "doc": "The size and mode are stored, the surface fields cleared, the processor checked and the glyph renderer's letter lookup table built."
     },
     {
       "id": "gdi",

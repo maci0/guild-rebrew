@@ -261,7 +261,7 @@
     {
       "id": "scheduled",
       "label": "Live, waiting for its next step",
-      "doc": "The action exists and is waiting: for its due time, for the next frame if it is in the active list, or for the next round if flagged. Its action_state is 0 or positive and belongs to the kind's own machine.",
+      "doc": "The action is waiting: for its due time, for the next frame if in the active list, or for the next round if flagged. Its action_state is 0 or positive and belongs to the kind's own machine.",
       "machine": "action-queued-dispatch"
     },
     {
@@ -339,7 +339,7 @@
         "action_state = 0",
         "in_active_list = wants_active_list"
       ],
-      "doc": "A record is claimed: it gets the next serial number, the request parameters, actor ids and payload, action_state 0 and no pending command. Then the create handler of its kind is called.",
+      "doc": "A record is claimed: it gets the next serial number, the request parameters, actor ids and payload, action_state 0 and no pending command. Then its kind's create handler is called.",
       "src": "he_CreateEventFromRequest:53"
     },
     {
@@ -560,6 +560,6 @@
     "The state 'scheduled' links to action-queued-dispatch, the pass for records in the active list. The timed pass and the round pass have the same shape and are covered by the transitions here.",
     "he_FreeAction returns early without zeroing the record when flag 8 is set but the record is not found in he_ActiveActions (he_FreeAction:19). This is not modelled because no path reaches it: the only writers of he_ActiveActions (GOLDTL 0x007d1980, by xref) are he_CreateEventFromRequest:39-48, which links a flag 8 record before it copies the flags and drops the request when the list is full, ls_LoadActionsAndEvents:93-94 (0x00524dff), which links every loaded flag 8 record, and he_FreeAction itself, which unlinks before zeroing the record and its flags. Nothing sets flag 8 on a live record.",
     "The two transitions taken from he_AssignActionSlot were read from GOLDTL native code at 0x00529160; see action-slot-assignment.",
-    "he_FreeActionsByKind is named after its use; its body only calls he_CancelInvalidBuildingAction on each record that he_StartHandlungSearch(1, 2, id) returns, it frees nothing itself."
+    "he_FreeActionsByKind is named after its use; it frees nothing itself, only calling he_CancelInvalidBuildingAction on each record that he_StartHandlungSearch(1, 2, id) returns."
   ]
 }

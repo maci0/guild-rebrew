@@ -44,13 +44,13 @@ stateDiagram-v2
 | 2 Attacking | `2` | normal | Combat slot state 2: the fighter has an opponent. The banner names both fighters and their weapons (text 0x1177, '... attacks ...!') and the opponent model is tinted red. |  |
 | 3 Escaping | `3` | normal | The fighter has an escape order. The banner shows text 0x1175, '... escapes!' (key _K_C2C_INFOZEILE_FLUCHT). |  |
 | 4 Conquering | `4` | normal | The fighter has an order to take a conquer object (scene object sp_CONQUER). The banner shows text 0x117c, '... leads a battle of conquest!' (key _K_C2C_INFOZEILE_EINGANGSFELD_EROBERN). |  |
-| No banner |  | final | The fighter has no combat slot or is in a state without a status text, so no banner is shown. |  |
+| No banner |  | final | The fighter has no combat slot or its state has no status text, so no banner is shown. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Read slot state | call | `!haveSlot` | No banner | No combat slot could be found or created for this fighter, so there is nothing to report. |  |  | `d2_ShowCombatSlotStatus:16` |
+| 0 | Read slot state | call | `!haveSlot` | No banner | No combat slot could be found or created for this fighter, so nothing is reported. |  |  | `d2_ShowCombatSlotStatus:16` |
 | 1 | Read slot state | call | `state == 1` | 1 Moving | The fighter is in slot state 1 and the matching one line status is shown. | `textId = 0x1174` | `d2_ShowStatusBanner` | `d2_ShowCombatSlotStatus:20` |
 | 2 | Read slot state | call | `state == 2` | 2 Attacking | The fighter is engaged with an opponent; the banner names both and the opponent is highlighted in red. | `textId = 0x1177` | `gm_LookupEntityRecordIn32SlotTable` `d3sm_3D2SuperMap` `d3_SetObjectColorRgb` `d2_ShowStatusBanner` | `d2_ShowCombatSlotStatus:24` |
 | 3 | Read slot state | call | `state == 3` | 3 Escaping | The fighter is in slot state 3 and the matching status line is shown. | `textId = 0x1175` | `d2_ShowStatusBanner` | `d2_ShowCombatSlotStatus:43` |

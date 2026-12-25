@@ -4,7 +4,7 @@ Generated from [`data/server/game-server.json`](../../data/server/game-server.js
 
 [Atlas](../../README.md) / [server](README.md)
 
-What the server does in a network game: it opens its port, collects players in the lobby, takes the savegame from the host, hands it to the other players and then runs the shared world until it is stopped.
+What the server does in a network game: it opens its port, collects players in the lobby, takes the savegame from the host, hands it to the others and runs the shared world until stopped.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/game-server)
 
@@ -86,7 +86,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Game server overview](server-overview.md): The game server as it runs in its own thread: the start and stop of the thread, its phases and the state of each client connection.
+- [Game server overview](server-overview.md): The game server in its own thread: the thread's start and stop, its phases and the state of each client connection.
 
 ## Notes
 

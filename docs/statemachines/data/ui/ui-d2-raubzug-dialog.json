@@ -37,7 +37,7 @@
       "init": 1,
       "min": 0,
       "max": 8,
-      "doc": "Entity slots with the selected flag, counted over all 768 slots. The packet has room for 8 ids and the loop has no cap (see notes)."
+      "doc": "Selected entity slots, counted over all 768. The packet has room for 8 ids and the loop has no cap (see notes)."
     },
     {
       "name": "close_requested",
@@ -211,11 +211,11 @@
         "d2_DestroyForm",
         "sv_ClearObjectSelection"
       ],
-      "doc": "The frame loop sees the close request. The dialog is removed from the screen and control returns to the caller.",
+      "doc": "The frame loop sees the close request. The dialog is removed and control returns to the caller.",
       "src": "d2_OpenRaubzugDialog:63"
     }
   ],
   "notes": [
-    "The id list of packet 0x75 holds 8 entries, but d2_OpenRaubzugDialog:43-48 copies every selected entity without a limit. A ninth selected entity overwrites the target building id (+0x58) and a tenth the interior building id (+0x5c) of the packet."
+    "The id list of packet 0x75 holds 8 entries, but d2_OpenRaubzugDialog:43-48 copies every selected entity without a limit. A ninth overwrites the target building id (+0x58) and a tenth the interior building id (+0x5c) of the packet."
   ]
 }

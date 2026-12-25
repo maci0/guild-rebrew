@@ -130,7 +130,7 @@
         "dirty = 1"
       ],
       "src": "0x0045d693",
-      "doc": "The camera projection changed (GOLD), so the dome mesh no longer fits the screen and is flagged for a rebuild on the next frame."
+      "doc": "The camera projection changed (GOLD), so the dome mesh no longer fits the screen and is flagged for a rebuild next frame."
     },
     {
       "from": "idle",

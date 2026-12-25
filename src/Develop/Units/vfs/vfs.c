@@ -415,11 +415,10 @@ void vfs_AddFile(
 						}
 					}
 #else
-					/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
-					 * destination boundary, then dwords, then the tail. Inputs: edi
-					 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
-					 * edi. Asm because the original likely used an inline asm copy macro, and
-					 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+					/* Block copy: copies ebx bytes from esi to edi, bytewise up to a 4-byte
+					 * destination boundary, then dwords, then the tail. Clobbers ebx, ecx, esi and
+					 * edi. Asm because the original likely used an inline asm copy macro, and no
+					 * MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
 					/* clang-format off */
 					__asm {
 						mov edi, mem         ; edi = destination
@@ -459,11 +458,10 @@ void vfs_AddFile(
 						}
 					}
 #else
-					/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
-					 * destination boundary, then dwords, then the tail. Inputs: edi
-					 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
-					 * edi. Asm because the original likely used an inline asm copy macro, and
-					 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+					/* Block copy: copies ebx bytes from esi to edi, bytewise up to a 4-byte
+					 * destination boundary, then dwords, then the tail. Clobbers ebx, ecx, esi and
+					 * edi. Asm because the original likely used an inline asm copy macro, and no
+					 * MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
 					/* clang-format off */
 					__asm {
 						mov edi, dst2        ; edi = destination
@@ -2094,12 +2092,10 @@ int vfs_ReadData(char* buf, int size, int count, char* stream)
 				}
 			}
 #else
-			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a
-			 * 4-byte destination boundary, then dwords, then the tail. Inputs:
-			 * edi destination, esi source, ebx byte count. Clobbers ebx, ecx,
-			 * esi and edi; the compiler saves the ebx, esi and edi it sees
-			 * used. Asm because the original likely used an inline asm copy
-			 * macro, and no MSVC 6 memcpy spelling emits this sequence
+			/* Block copy: copies ebx bytes from esi to edi, bytewise up to a 4-byte destination
+			 * boundary, then dwords, then the tail. Clobbers ebx, ecx, esi and edi; the compiler
+			 * saves the ebx, esi and edi it sees used. Asm because the original likely used an
+			 * inline asm copy macro, and no MSVC 6 memcpy spelling emits this sequence
 			 * (docs/handwritten-asm.md). */
 			/* clang-format off */
 			__asm {
@@ -2239,12 +2235,10 @@ int vfs_ReadData(char* buf, int size, int count, char* stream)
 				}
 			}
 #else
-			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a
-			 * 4-byte destination boundary, then dwords, then the tail. Inputs:
-			 * edi destination, esi source, ebx byte count. Clobbers ebx, ecx,
-			 * esi and edi; the compiler saves the ebx, esi and edi it sees
-			 * used. Asm because the original likely used an inline asm copy
-			 * macro, and no MSVC 6 memcpy spelling emits this sequence
+			/* Block copy: copies ebx bytes from esi to edi, bytewise up to a 4-byte destination
+			 * boundary, then dwords, then the tail. Clobbers ebx, ecx, esi and edi; the compiler
+			 * saves the ebx, esi and edi it sees used. Asm because the original likely used an
+			 * inline asm copy macro, and no MSVC 6 memcpy spelling emits this sequence
 			 * (docs/handwritten-asm.md). */
 			/* clang-format off */
 			__asm {
@@ -2553,12 +2547,10 @@ unsigned int vfs_fwrite(void* buf, int size, int count, char* stream)
 				}
 			}
 #else
-			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a
-			 * 4-byte destination boundary, then dwords, then the tail. Inputs:
-			 * edi destination, esi source, ebx byte count. Clobbers ebx, ecx,
-			 * esi and edi; the compiler saves the ebx, esi and edi it sees
-			 * used. Asm because the original likely used an inline asm copy
-			 * macro, and no MSVC 6 memcpy spelling emits this sequence
+			/* Block copy: copies ebx bytes from esi to edi, bytewise up to a 4-byte destination
+			 * boundary, then dwords, then the tail. Clobbers ebx, ecx, esi and edi; the compiler
+			 * saves the ebx, esi and edi it sees used. Asm because the original likely used an
+			 * inline asm copy macro, and no MSVC 6 memcpy spelling emits this sequence
 			 * (docs/handwritten-asm.md). */
 			/* clang-format off */
 			__asm {

@@ -79,5 +79,5 @@ stateDiagram-v2
 
 - m_init has no guard against a second call. It would replace the slot table without freeing the old one.
 - SERVER (not SERVERDE): m_alloc without m_init raises the fatal error "m_alloc() called without prior call to m_init()!" (m_alloc:18). The client returns 0 silently.
-- The client build of m_ReportGroupInfo and of the leak sweep formats its texts but does not log them. The LogMessageInternal calls exist only in SERVER builds (m_ReportGroupInfo:33, m_ShutdownAllocator:37).
+- The client build of m_ReportGroupInfo and the leak sweep formats its texts but does not log them. Only SERVER builds have the LogMessageInternal calls (m_ReportGroupInfo:33, m_ShutdownAllocator:37).
 - The group report lists each group as "[name] w/ size (k) bytes in n block(s) (called n times)" and skips groups whose name starts with '!' unless they still hold blocks.

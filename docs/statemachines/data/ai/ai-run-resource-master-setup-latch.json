@@ -145,7 +145,7 @@
         "wish_allowed = 1"
       ],
       "src": "0x0047f829",
-      "doc": "The master has already sent out the search for a new deposit in this round, or had no reason to, so he does not do it again."
+      "doc": "The master has already sent out this round's search for a new deposit, or had no reason to, so he does not do it again."
     }
   ],
   "notes": [

@@ -74,7 +74,7 @@
       "id": "c-sub",
       "label": "Sub-method result",
       "kind": "choice",
-      "doc": "The callback asks ai_SelectBestMethod for the best scoring other method (skipping the saved method and methods already on the active stack) and looks at what that method costs. When 0x1a is itself already active, the nested search returns 0 at once."
+      "doc": "The callback asks ai_SelectBestMethod for the best scoring other method (skipping the saved method and methods already on the active stack) and looks at its costs. When 0x1a is itself active, the nested search returns 0 at once."
     },
     {
       "id": "selected",

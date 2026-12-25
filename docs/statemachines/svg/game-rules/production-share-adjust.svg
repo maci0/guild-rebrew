@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1217 572" width="1217" height="572" role="img" aria-labelledby="t d" data-machine="production-share-adjust" data-key="892d8c489f56" data-body="0 74 1217 498">
-<title id="t">Production share adjust</title><desc id="d">gm_AdjustProductionShare sets the percentage of a workshop's capacity given to one product, as chosen on a slider of the production settings dialog. The difference is taken from or given to the other unlocked products one point at a time, round robin from a cursor that is kept between calls.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1217 572" width="1217" height="572" role="img" aria-labelledby="t d" data-machine="production-share-adjust" data-key="b18d6298a661" data-body="0 74 1217 498">
+<title id="t">Production share adjust</title><desc id="d">gm_AdjustProductionShare sets the percentage of a workshop's capacity given to one product, chosen on a slider of the production settings dialog. The difference is taken from or given to the other unlocked products one point at a time, round robin from a cursor kept between calls.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

@@ -90,7 +90,7 @@
       "id": "empty",
       "label": "No frame",
       "value": "0",
-      "doc": "No script function is active. This is the state before main is entered and after main has returned."
+      "doc": "No script function is active: the state before main is entered and after main has returned."
     },
     {
       "id": "active",

@@ -4,7 +4,7 @@ Generated from [`data/cutscenes/cut-prozess-prompt.json`](../../data/cutscenes/c
 
 [Atlas](../../README.md) / [cutscenes](README.md) / [All systems of the game](../app/game-systems.md) / [Cutscenes overview](cutscenes-overview.md) / [Court trial (Prozess)](cut-prozess-trial.md)
 
-Shows the decision dialog that fits the current phase of the trial to the human player who has to decide. A bar counts down 1500 ticks; when it runs out the default answer counts.
+Shows the human player who has to decide the dialog that fits the current phase of the trial. A bar counts down 1500 ticks; when it runs out the default answer counts.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/cut-prozess-prompt)
 

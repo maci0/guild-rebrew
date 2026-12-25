@@ -5,7 +5,7 @@
   "parent": "offices-overview",
   "subsystem": "offices",
   "kind": "fsm",
-  "summary": "Status byte of one office slot (Amt). It tells whether the office is held, under a dismissal motion, vacant and open for applications, or vacant and closed. It changes when an office command is executed, when a character loses all offices, and in the daily synchronisation after the council session.",
+  "summary": "Status byte of one office slot (Amt): held, under a dismissal motion, vacant and open for applications, or vacant and closed. It changes when an office command is executed, when a character loses all offices, and in the daily synchronisation after the council session.",
   "stateVar": "amt_OfficeSlots[i].status (OFFICE_SLOT +0x10)",
   "sources": [
     {
@@ -189,7 +189,7 @@
       "id": "s1",
       "label": "1 Held",
       "value": "1",
-      "doc": "Normal state of an occupied office. Also written with holder -1 when a council or title slot is emptied by a status 1 command without a character."
+      "doc": "Normal state of an occupied office. Also written with holder -1 when a status 1 command without a character empties a council or title slot."
     },
     {
       "id": "s2",
@@ -466,7 +466,7 @@
     "amt_ReleaseEntityOffices with flag 0 keeps the holder: only setter references and the application of the character are dropped. cm_ExBlockCharacter passes the flag.",
     "amt_ClearEntityOffices has one body for the servers, GOLD and GOLDDE (GOLD.amt_ClearEntityOffices:1) and one for GOLDTL and GOLDDETL (amt_ClearEntityOffices:1). Both walk amt_OfficeSlots and write the same values.",
     "The daily synchronisation also clears the applied office byte (+0x168) of every character and the held office byte (+0x166) of a dead or missing holder record.",
-    "Slots 30 to 41 (council, title and ruler slots) are never touched by the daily synchronisation. Their status only changes through commands.",
+    "The daily synchronisation never touches slots 30 to 41 (council, title and ruler slots). Only commands change their status.",
     "The transitions of amt_SyncAllOfficeSlots and amt_ValidateOfficeApplication were read from the GoldTL code at 0x004ea350 and 0x004e7ff0."
   ]
 }

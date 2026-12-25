@@ -49,7 +49,7 @@
   {
     "functions": ["d3_FindAnimByName"],
     "verdict": "stateless",
-    "reason": "d3_FindAnimByName walks the loaded animation list for a case-insensitive name match; the GOLD-only d3_CreateMorphAnimation in the same file allocates and fills a two-frame morph animation from source and target meshes. Neither keeps state of its own."
+    "reason": "d3_FindAnimByName searches the loaded animation list for a case-insensitive name; the GOLD-only d3_CreateMorphAnimation allocates and fills a two-frame morph animation from source and target meshes. Neither keeps state."
   },
   {
     "functions": ["d3_FindAnimTrackIndex"],
@@ -309,7 +309,7 @@
     "functions": ["d3_GetObjectMesh"],
     "verdict": "part-of",
     "machine": "d3-blended-mesh-lifecycle",
-    "reason": "Returns the mesh to draw for an object: for an animated object (+0x4a0) whose model has an original mesh and flag 2 it creates the blended mesh once at model+0x268, refills its vertices with d3_BlendMeshVertices and returns it; otherwise the original mesh. Checked against GOLDTL 0x00436930, same control flow."
+    "reason": "Returns the mesh to draw for an object: for an animated object (+0x4a0) whose model has an original mesh and flag 2, the blended mesh, created once at model+0x268 and refilled by d3_BlendMeshVertices; otherwise the original mesh. Checked against GOLDTL 0x00436930, same control flow."
   },
   {
     "functions": ["d3_GetObjectScreenRect"],

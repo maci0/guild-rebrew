@@ -77,7 +77,7 @@
     {
       "id": "next",
       "label": "Phase done",
-      "doc": "The current start-up phase of the engine finished and the next one begins. The player sees the loading screen during this."
+      "doc": "The current start-up phase of the engine finished and the next begins. The player sees the loading screen."
     },
     {
       "id": "frame",
@@ -280,7 +280,7 @@
         "d2_DestroyForm",
         "d2_StartScreenFade"
       ],
-      "doc": "The last game data is prepared and the loading picture starts to fade to black. The table of historical persons is first rebuilt from historical.ini by hmt_CreateBinaryFile, but only when ahm_ReloadProtoFlag is set; the flag is then cleared.",
+      "doc": "The last game data is prepared and the loading picture starts to fade to black. hmt_CreateBinaryFile first rebuilds the table of historical persons from historical.ini, but only when ahm_ReloadProtoFlag is set; the flag is then cleared.",
       "src": "main_OpenEngine:70"
     },
     {
@@ -322,7 +322,7 @@
         "main_PumpWindowMessages"
       ],
       "doc": "Script commands are registered and settings applied; the function reports success.",
-      "src": "main_OpenEngine:130"
+      "src": "main_OpenEngine:129"
     }
   ],
   "notes": [

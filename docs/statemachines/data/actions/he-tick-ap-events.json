@@ -56,7 +56,7 @@
         "countdown--"
       ],
       "src": "he_TickApEvents:9",
-      "doc": "The event stored in this slot has run for its last round. Its data is wiped so the slot is free again."
+      "doc": "The event in this slot has run for its last round. Its data is wiped so the slot is free."
     },
     {
       "from": "active",

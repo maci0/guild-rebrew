@@ -59,7 +59,7 @@ stateDiagram-v2
 | `accept` | Connection accepted | A client connected and got this slot. |
 | `recv-data` | Body recv returned data | The rest of a packet arrived from the client. |
 | `send-data` | send returned more than 0 | The client's socket accepted outgoing bytes. |
-| `recv-zero` | recv returned 0 | recv on the client's socket returned 0, which on a TCP socket means the client closed its side of the connection. |
+| `recv-zero` | recv returned 0 | recv on the client's socket returned 0, which on a TCP socket means the client closed its side. |
 | `send-zero` | send returned 0 | A write on the client's socket accepted nothing. |
 
 ## Variables
@@ -81,4 +81,4 @@ stateDiagram-v2
 ## Notes
 
 - The comparisons are unsigned in the code. The simulator compares signed 32 bit values.
-- A recv or send that fails with WSAEWOULDBLOCK (0x2733) returns at once without testing the deadline. The accepted sockets inherit non blocking mode from the listen socket (ioctlsocket FIONBIO, srv_CreateListenSocket:55), so an idle but open connection never reaches the timeout path.
+- A recv or send failing with WSAEWOULDBLOCK (0x2733) returns at once without testing the deadline. The accepted sockets inherit non blocking mode from the listen socket (ioctlsocket FIONBIO, srv_CreateListenSocket:55), so an idle but open connection never times out.

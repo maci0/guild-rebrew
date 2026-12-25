@@ -63,7 +63,7 @@ stateDiagram-v2
 | 7 | Chronicle on | read |  | Compare entry date | A dated entry was found; its year decides what happens. |  | `hst_ParseDate` | `0x004b3768` |
 | 8 | Compare entry date | automatic | `age == 1 && !pass_ok` | Move to next entry | The entry is due, but a placeholder could not be filled (for example no person holds the named Amt, office). The entry is dropped silently. | `result = 5` | `hst_ParseTextPasses` | `0x004b3784` |
 | 9 | Compare entry date | automatic | `age == 1 && text_empty` | Move to next entry | The entry is due but has no text, so it is not shown. Its command line has already run if the caller asked for command lines (hst_ParseTextPasses runs it before the text is tested). | `result = 6` |  | `0x004b3793` |
-| 10 | Compare entry date | automatic | `age == 1` | Move to next entry | An event of last year is due. Its text is built with real names of town people and, if the caller asks for it, its command line is executed. | `result = 1` | `hst_ParseTextPasses` `hst_ParseCommandline_2nd_Pass` | `0x004b376a` |
+| 10 | Compare entry date | automatic | `age == 1` | Move to next entry | An event of last year is due. Its text is built with real names of town people and, if the caller asks, its command line is executed. | `result = 1` | `hst_ParseTextPasses` `hst_ParseCommandline_2nd_Pass` | `0x004b376a` |
 | 11 | Compare entry date | automatic | `age < 1` | Chronicle on | The next entry lies in this year or the future. The cursor stays on it until its time comes. | `result = 2`<br>returns `2` |  | `0x004b378d` |
 | 12 | Compare entry date | automatic |  | Move to next entry | The entry is two or more years old and was missed, so it is skipped. | `result = 0` |  | `0x004b3791` |
 | 13 | Move to next entry | automatic | `at_end` | Chronicle off | That was the last entry. The chronicle goes silent for the rest of the game. | `entries_passed = entries_passed + 1` |  | `0x004b37b4` |
@@ -76,7 +76,7 @@ stateDiagram-v2
 | `load` | hst_LoadHistoryText() | The game loop prepares the chronicle of the active town for a game. |
 | `enable` | hst_SetHistoryScrollModeFlag(1) | WinMain switches the chronicle on in its start-up path. |
 | `disable` | hst_SetHistoryScrollModeFlag(0) | main_RunGameLoop switches the chronicle off when mask 4 of the client mode byte (0x7747b0) is set. |
-| `read` | hst_ReadNextChronicleEntry / hst_ReadDueText | A scroll window asks for the next entry that is due. |
+| `read` | hst_ReadNextChronicleEntry / hst_ReadDueText | A scroll window asks for the next due entry. |
 
 ## Variables
 
@@ -84,7 +84,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `file_ok` | input | bool | 1 |  | The history text file of the active town is loaded or could be loaded. |
 | `date_ok` | input | bool | 1 |  | The label at the cursor is a valid date (hst_ParseDate). |
-| `age` | input | int | 1 | -50..50 | Current game year minus the year of the entry. 1 means last year, which is the entry that is due now. |
+| `age` | input | int | 1 | -50..50 | Current game year minus the entry's year. 1 means last year, the entry due now. |
 | `pass_ok` | input | bool | 1 |  | The placeholders in the entry text could be filled in (hst_ParseTextPasses). |
 | `text_empty` | input | bool | 0 |  | The entry has a date and perhaps commands, but no text to show. |
 | `at_end` | input | bool | 0 |  | The cursor has moved past the last label of the file. |
@@ -106,7 +106,7 @@ stateDiagram-v2
 ## Sub-machines
 
 - [Chronicle command line](history-command-dispatch.md): The third label of a chronicle entry is a command line with space separated words. hst_ParseCommandline_2nd_Pass looks each word up in a table of 27 command names and calls the handler, which changes the town: fires, sieges, taxes, laws, punishments. Commands may name a person slot of the group that the entry text filled before.
-- [Chronicle date label](history-date-parse.md): hst_ParseDate reads a ten character date label DD.MM.YYYY from the history file. The year is returned relative to 1400. A day or month of 00 means the exact day or month is not known, and the displayed date becomes shorter.
+- [Chronicle date label](history-date-parse.md): hst_ParseDate reads a ten character date label DD.MM.YYYY from the history file. The year is returned relative to 1400. A day or month of 00 means it is not known, and the displayed date becomes shorter.
 - [Chronicle text placeholder](history-context-dispatch.md): Chronicle texts contain placeholders such as _NEW0_BUERGERMEISTER. hst_ParseContext picks a fitting person, building or amount from the running game and writes its name into the text. A group remembers up to eight picks so that later placeholders and the command line mean the same person.
 
 ## Notes

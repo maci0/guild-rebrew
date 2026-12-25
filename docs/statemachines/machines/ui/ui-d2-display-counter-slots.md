@@ -37,7 +37,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | key -1 free | `-1` | initial | Nothing of this good hangs at the cursor. |  |
-| key set |  | normal | The cursor shows this good's icon with the amount. CountDisplayCounters counts the slot, which the dialogs use to tell whether the player holds something. |  |
+| key set |  | normal | The cursor shows this good's icon with the amount. CountDisplayCounters counts the slot, telling the dialogs whether the player holds something. |  |
 
 ## Transitions
 

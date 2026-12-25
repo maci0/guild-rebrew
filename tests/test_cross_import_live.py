@@ -1,10 +1,9 @@
 """Drive shipped cross-import on one function that already lives in both clients.
 
 The fixture is a real source file with one body and one metadata binding per client.
-The test does not reimplement matching: it loads both binaries through
-rebrew, builds the signatures cross-import uses, and asks cross_match
-whether the destination bytes are that source function. A dry-run of
-import_shared_function must name the same file.
+The test loads both binaries through rebrew, builds the signatures cross-import
+uses, and asks cross_match whether the destination bytes are that source function.
+A dry-run of import_shared_function must name the same file.
 """
 
 from __future__ import annotations
@@ -44,9 +43,8 @@ def test_shared_bound_function_is_the_transferred_body() -> None:
         goldtl = _bindings("Europa1400Gold_TL.exe")
     except MetadataConflictError as exc:
         # Live replica conflict (e.g. lane worktree sqlite/toml diverge):
-        # bindings unreadable, nothing proven. Skip naming the cause,
-        # matching the missing-binary skip below; reconciling replicas
-        # is operator action, not a test fix.
+        # bindings unreadable, nothing proven. Skip naming the cause, like
+        # the missing-binary skip below; the operator reconciles replicas.
         pytest.skip(f"metadata replicas conflict, bindings unreadable: {exc}")
     assert len(gold) == 1 and len(goldtl) == 1
     assert gold[0].module == "GOLD"
@@ -63,9 +61,9 @@ def test_shared_bound_function_is_the_transferred_body() -> None:
         str(cfg.target_binary) for cfg in (cfg_gold, cfg_tl) if not cfg.target_binary.is_file()
     ]
     if missing:
-        # Binding/size asserts above already ran; only the live-binary
-        # half (signature match at score 100) is skipped, and the reason
-        # names the absent file so -rs shows what is unproven.
+        # Skips only the live-binary half (signature match at score 100),
+        # after the binding/size asserts; the reason names the absent file
+        # so -rs shows what is unproven.
         pytest.skip(f"original client binaries not present: {', '.join(missing)}")
     gold_bytes = target_bytes_by_va(cfg_gold, {gold[0].va: gold[0].size})
     tl_bytes = target_bytes_by_va(cfg_tl, {goldtl[0].va: goldtl[0].size})

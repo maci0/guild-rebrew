@@ -5,7 +5,7 @@
   "parent": "map-ui-office",
   "subsystem": "ui",
   "kind": "fsm",
-  "summary": "Announces that a person received a title of the realm (Reichsamt). The action record is polled every frame. When its time has come a popup with fanfare and spoken address is created, and the record is freed once the player confirms it.",
+  "summary": "Announces that a person received a title of the realm (Reichsamt). The action record is polled every frame. When its time has come a popup with fanfare and spoken address appears, and the player's confirmation frees the record.",
   "stateVar": "HE_ACTION_RECORD.action_state",
   "sources": [
     {

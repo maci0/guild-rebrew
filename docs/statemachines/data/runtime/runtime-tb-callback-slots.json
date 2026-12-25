@@ -217,7 +217,7 @@
         "ret = 1"
       ],
       "src": "tb_SetCallbackPaused:9",
-      "doc": "Pausing a routine that is already paused stores the flag again and reports success."
+      "doc": "Pausing an already paused routine stores the flag again and reports success."
     },
     {
       "from": "active",
@@ -227,7 +227,7 @@
         "ret = 1"
       ],
       "src": "tb_SetCallbackPaused:9",
-      "doc": "Resuming a routine that is not paused stores the flag again and reports success."
+      "doc": "Resuming a routine not paused stores the flag again and reports success."
     },
     {
       "from": "empty",

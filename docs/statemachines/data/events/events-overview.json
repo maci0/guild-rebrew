@@ -41,7 +41,7 @@
     {
       "id": "to-history-text-reader",
       "label": "Town chronicle reader",
-      "doc": "The date moves on and the game looks for the next entry in the history file of the town: Town chronicle reader."
+      "doc": "The date moves on and the game looks for the next entry in the town's history file: Town chronicle reader."
     },
     {
       "id": "done",
@@ -114,6 +114,6 @@
     }
   ],
   "notes": [
-    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+    "A map of the parts below, showing what activates each. Parts that run independently of each other can be active at the same time in the game; the map follows one at a time."
   ]
 }

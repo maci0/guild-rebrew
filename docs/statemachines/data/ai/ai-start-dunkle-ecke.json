@@ -218,7 +218,7 @@
       ],
       "returns": "0x32",
       "src": "ai_StartDunkleEcke:28",
-      "doc": "The character found a Dunkle Ecke (dark corner) in somebody else's tavern. Half of the time it will buy the evidence of a crime offered there, otherwise it only notes the visit."
+      "doc": "The character found a Dunkle Ecke (dark corner) in somebody else's tavern. Half of the time it will buy the crime evidence offered there, otherwise it only notes the visit."
     },
     {
       "from": "c-crime",

@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1355 2448" width="1355" height="2448" role="img" aria-labelledby="t d" data-machine="app-winmain-program-flow" data-key="64b1ac575fc9" data-body="0 74 1355 2374">
-<title id="t">Client program flow (WinMain)</title><desc id="d">Top-level flow of the game client from process start to exit: read game.INI and the command line, create the window, start the runtime, play the intro, create the 3D device, open the engine, then alternate between the main menu and a game session until quit is requested. Each call that returns advances the flow.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1355 2448" width="1355" height="2448" role="img" aria-labelledby="t d" data-machine="app-winmain-program-flow" data-key="04903f2e8c88" data-body="0 74 1355 2374">
+<title id="t">Client program flow (WinMain)</title><desc id="d">Top-level flow of the game client from start to exit: read game.INI and the command line, create the window, start the runtime, play the intro, create the 3D device, open the engine, then alternate between main menu and game session until quit is requested. Each call that returns advances the flow.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

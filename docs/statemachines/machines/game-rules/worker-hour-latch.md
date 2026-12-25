@@ -39,7 +39,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Armed | update | `(hour == 7 \|\| hour == 12 \|\| hour == 18) && servant_found && lucky` | Handled this hour | At a shift hour the first churchyard helper of the same building is picked and, one time in four, its script flag is set to 0. What the helper then does is decided by its script and was not read here. | `latched = 1`<br>`triggers++` | `he_SetEntityScriptFlag` | `gm_UpdateWorkerArrival:25` |
+| 0 | Armed | update | `(hour == 7 \|\| hour == 12 \|\| hour == 18) && servant_found && lucky` | Handled this hour | At a shift hour the first churchyard helper of the same building is picked and, one time in four, its script flag is set to 0. Its script, not read here, decides what it then does. | `latched = 1`<br>`triggers++` | `he_SetEntityScriptFlag` | `gm_UpdateWorkerArrival:25` |
 | 1 | Armed | update | `hour == 7 \|\| hour == 12 \|\| hour == 18` | Handled this hour | A shift hour without an idle helper or without luck still sets the latch. | `latched = 1` |  | `gm_UpdateWorkerArrival:15` |
 | 2 | Armed | update |  | Armed | No shift begins at this hour, so nobody is called. Shift hours are 7:00, 12:00 and 18:00. |  |  | `gm_UpdateWorkerArrival:9` |
 | 3 | Handled this hour | update | `hour == 7 \|\| hour == 12 \|\| hour == 18` | Handled this hour | Same hour again: nothing happens. |  |  | `gm_UpdateWorkerArrival:12` |

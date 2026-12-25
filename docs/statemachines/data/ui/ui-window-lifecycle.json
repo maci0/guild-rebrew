@@ -141,7 +141,7 @@
       "calls": [
         "d2_CreateSurface"
       ],
-      "doc": "A background, overlay or effect surface could not be created. The call gives up and returns 0; the record keeps the fields already written but is not marked used.",
+      "doc": "A background, overlay or effect surface could not be created. The call returns 0; the record keeps the fields already written but is not marked used.",
       "src": "0x0046ea58"
     },
     {
@@ -169,7 +169,7 @@
         "d2_DestroyElement",
         "d2_DestroyWindow"
       ],
-      "doc": "The window is closed by destroying its control. The kind 0x40 branch of the control destructor releases the window record (d2_DestroyElement:25 calls d2_DestroyWindow; GOLD GOLD.d2_DestroyElement:26 calls d2_DestroyElementWindow).",
+      "doc": "Destroying its control closes the window. The kind 0x40 branch of the control destructor releases the window record (d2_DestroyElement:25 calls d2_DestroyWindow; GOLD GOLD.d2_DestroyElement:26 calls d2_DestroyElementWindow).",
       "src": "d2_CloseWindow:6"
     },
     {

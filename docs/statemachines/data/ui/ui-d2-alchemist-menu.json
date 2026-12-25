@@ -42,7 +42,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Dword room+0x1c is nonzero: the Domizil cabinet of this room is occupied, so every click leads to the cabinet dialog."
+      "doc": "Dword room+0x1c is nonzero: the room's Domizil cabinet is occupied, so every click leads to the cabinet dialog."
     },
     {
       "name": "progress",
@@ -190,7 +190,7 @@
       "calls": [
         "d2_RunDomizilKabinettDialog"
       ],
-      "doc": "The player clicks the production spot while the room's cabinet is occupied. The Domizil cabinet dialog opens instead of the production dialog.",
+      "doc": "The player clicks the production spot while the room's cabinet is occupied. The Domizil cabinet dialog opens instead.",
       "src": "d2_RunAlchemistMenu:41"
     },
     {
@@ -204,7 +204,7 @@
       "calls": [
         "d2_RunDomizilKabinettDialog"
       ],
-      "doc": "The player clicks the recipe book while the room's cabinet is occupied. The Domizil cabinet dialog opens instead of the book.",
+      "doc": "The player clicks the recipe book while the room's cabinet is occupied. The Domizil cabinet dialog opens instead.",
       "src": "d2_RunAlchemistMenu:41"
     },
     {
@@ -247,7 +247,7 @@
         "he_GetActionProgress",
         "d2_ShowModalMessageBox"
       ],
-      "doc": "The player clicks the production spot while the alchemist is busy with another task. A message box names the task and production stays closed.",
+      "doc": "The player clicks the production spot while the alchemist is busy. A message box names his task and production stays closed.",
       "src": "d2_RunAlchemistMenu:46"
     },
     {

@@ -4,7 +4,7 @@ Generated from [`data/actions/action-request-mode-dispatch.json`](../../data/act
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md)
 
-Shared routing of the he_Handle*Request functions. Each gets an entity and a request whose first int is the mode. Mode 1 asks whether the action is offered and fills the tooltip text; mode 3 executes it by opening the action's dialog. The handler returns 1 when the action is not available and 2 (or the dialog's result) when it is.
+Shared routing of the he_Handle*Request functions. Each gets an entity and a request whose first int is the mode. Mode 1 asks whether the action is offered and fills the tooltip text; mode 3 opens the action's dialog. The handler returns 1 when the action is not available and 2 (or the dialog's result) when it is.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/action-request-mode-dispatch)
 

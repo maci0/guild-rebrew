@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1449 858" width="1449" height="858" role="img" aria-labelledby="t d" data-machine="runtime-vfs-file-entry-override" data-key="29070ab7f04c" data-body="0 74 1449 784">
-<title id="t">File entry source override</title><desc id="d">When the same file name is offered more than once, vfs_AddFile decides which copy the game will read: the loose file on disk or a member of one of the archives. The newer date wins, an archive listed earlier in the extension table wins over a later one, a loose file wins a tie, and a file the game has written carries the highest date, so only an archive that ranks before its kept archive number can take it back.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1449 858" width="1449" height="858" role="img" aria-labelledby="t d" data-machine="runtime-vfs-file-entry-override" data-key="9f6485b16269" data-body="0 74 1449 784">
+<title id="t">File entry source override</title><desc id="d">When the same file name is offered more than once, vfs_AddFile decides which copy the game will read: the loose file on disk or an archive member. The newer date wins, an archive listed earlier in the extension table wins over a later one, a loose file wins a tie, and a file the game has written carries the highest date, so only an archive ranking before its kept archive number can take it back.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

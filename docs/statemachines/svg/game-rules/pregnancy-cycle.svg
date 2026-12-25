@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1595 402" width="1595" height="402" role="img" aria-labelledby="t d" data-machine="pregnancy-cycle" data-key="6a75c592077d" data-body="0 74 1595 328">
-<title id="t">Pregnancy and birth</title><desc id="d">Each time a married woman is aged, gm_UpdateEntityPregnancy adds a fertility step to the float at character +0x7c (cm_RequestChangeFloat adds its value). Once the sum is above 1.0 a child is born on the next update and the value drops to between -0.5 and 0.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1595 402" width="1595" height="402" role="img" aria-labelledby="t d" data-machine="pregnancy-cycle" data-key="4a1a27bcc310" data-body="0 74 1595 328">
+<title id="t">Pregnancy and birth</title><desc id="d">Each time a married woman is aged, gm_UpdateEntityPregnancy adds a fertility step to the float at character +0x7c (cm_RequestChangeFloat adds its value). Once the sum exceeds 1.0 the next update brings a child and the value drops to between -0.5 and 0.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

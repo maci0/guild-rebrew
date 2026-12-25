@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 671 732" width="671" height="732" role="img" aria-labelledby="t d" data-machine="cut-combat-team-mode-assignment" data-key="d8e1b289a503" data-body="0 74 671 658">
-<title id="t">Task mix of a computer-led party</title><desc id="d">Hands out battle tasks to the men of a computer-led party. It draws as many tasks as there are men, using the weights of the party, and gives each task to the man who suits it best. Afterwards every man gets the matching order.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 671 732" width="671" height="732" role="img" aria-labelledby="t d" data-machine="cut-combat-team-mode-assignment" data-key="b9fab20c8314" data-body="0 74 671 658">
+<title id="t">Task mix of a computer-led party</title><desc id="d">Hands out battle tasks to the men of a computer-led party. It draws one task per man using the party's weights and gives each task to the man who suits it best. Then every man gets the matching order.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

@@ -68,11 +68,11 @@ stateDiagram-v2
 | Round running |  | initial | Normal play. The round change has not started. |  |
 | Per round reset |  | normal | Building grid statistics are refreshed, every character gets its stat text reformatted and its once per round latches cleared, and the local player slot is found again. | [Per round character flag reset](round-entity-flag-reset.md) |
 | Copy protection roll |  | choice | In single player the game checks for the original disc in roughly three of ten rounds. |  |
-| Insert disc prompt |  | normal | A modal box (text 0x79) asks for the game disc and is shown again every second until the disc is found. |  |
+| Insert disc prompt |  | normal | A modal box (text 0x79) asks for the game disc and reappears every second until the disc is found. |  |
 | Town prices and plants |  | normal | Farm plants grow a stage and the goods prices of every town follow the price curves of the year. | [Yearly town price update](town-season-price-update.md) |
 | Pending cutscenes and round form |  | normal | Event slots are reset, queued cutscenes play, deal and action point events tick, and the form Runden\Spielerrunde_Beginn_NEU announces the new round with the date. |  |
 | Host or client? |  | choice | Only the machine that owns the simulation may run the yearly passes; a network client just advances its counters. |  |
-| Building pass for every owner |  | normal | For each living character: upkeep of the buildings he owns, wages for his workers, worker mood and the emptying of cash boxes. | [Round pass over the buildings of one owner](owner-building-round-pass.md) |
+| Building pass for every owner |  | normal | For each living character: upkeep of his buildings, his workers' wages and mood, and the emptying of cash boxes. | [Round pass over the buildings of one owner](owner-building-round-pass.md) |
 | Ageing and kinship |  | normal | All characters grow a year older, newborns become children, and the kinship statistics are rebuilt. | [Character kind changes](entity-kind-lifecycle.md) |
 | Advance round counters |  | normal | Statistic histories move on by one year, tax slots are recomputed and the per round building counters are cleared (mode 3 on the host). | [Round counters advance](round-counters-advance.md) |
 | Advance round counters on a client |  | normal | A network client runs the same counter step in mode 2; everything else arrives from the host. | [Round counters advance](round-counters-advance.md) |
@@ -106,8 +106,8 @@ stateDiagram-v2
 | 16 | Disaster scheduler | automatic |  | Immigrants and sync | Immigrants are spawned and the full character table is sent to the clients (copy mode 3 per slot, mode 4 as end marker). |  | `ai_SpawnRoundImmigrants` `cm_RequestCopyEntityData` `gm_ReplenishOfficeCandidates` | `gm_RunRoundUpdate:153` |
 | 17 | Immigrants and sync | automatic |  | Wrap up | The host has finished the yearly changes for buildings, people and offices, and everybody has the new state. The round is wrapped up. |  |  | `gm_RunRoundUpdate:162` |
 | 18 | Wrap up | automatic | `show_ui && game_won && !multiplayer` | End of game scroll | The single player game is over: the final scroll opens with the fanfare FanfarePositivHeldenhaftLang. |  | `d2_CreateScrollPerga` `d3snd_QueueSound` | `gm_RunRoundUpdate:179` |
-| 19 | Wrap up | automatic |  | Round running | When the round forms may be shown, a history scroll is shown if one is due for this year (argument 1 on the host, 0 on a client); the host applies the hourly character updates, and the next round starts. |  | `hst_ShowDueHistoryScroll` `gm_ApplyHourlyEntityUpdates` | `gm_RunRoundUpdate:197` |
-| 20 | End of game scroll | scroll-closed |  | Game loop ends | The outro movie plays and the game loop is told to exit. No history scroll follows, but the host still applies the hourly character updates before the function returns. | `exit_game = 1` | `d2_DestroyForm` `main_PlayOutroMovie` `gm_ApplyHourlyEntityUpdates` | `gm_RunRoundUpdate:194` |
+| 19 | Wrap up | automatic |  | Round running | When the round forms may be shown, any history scroll due this year is shown (argument 1 on the host, 0 on a client); the host applies the hourly character updates, and the next round starts. |  | `hst_ShowDueHistoryScroll` `gm_ApplyHourlyEntityUpdates` | `gm_RunRoundUpdate:197` |
+| 20 | End of game scroll | scroll-closed |  | Game loop ends | The outro movie plays and the game loop is told to exit. No history scroll follows, but the host still applies the hourly character updates before returning. | `exit_game = 1` | `d2_DestroyForm` `main_PlayOutroMovie` `gm_ApplyHourlyEntityUpdates` | `gm_RunRoundUpdate:194` |
 
 ## Events
 
@@ -149,8 +149,8 @@ stateDiagram-v2
 - [Per round character flag reset](round-entity-flag-reset.md): At each round change gm_RunRoundUpdate masks two flag words of every character. The cleared bits are once per round latches: a privilege or action sets its bit when used and can be used again after the round change.
 - [Random disaster scheduler](disaster-scheduler.md): Once per round the host adds a random amount to a disaster meter. When the meter passes its threshold a city wide disaster action is started: Pest (plague, kind 0x59), Brand (fire, kind 0x4e) or a storm (kind 0x50). While that action runs the scheduler waits, then starts over.
 - [Round counters advance](round-counters-advance.md): gm_AdvanceRoundCounters runs inside the yearly round update. It shifts five statistic histories by one year, recomputes the tax slots of all 768 persons, applies the faith law and clears the per round counters of all 256 buildings.
-- [Round pass over the buildings of one owner](owner-building-round-pass.md): Once per round the host runs gm_UpdateOwnerBuildings for every living character. It resets the counters of his buildings, lets them decay, hands ownerless ones to the city, pays the wages of the workers, shifts their mood and sends unhappy workers into quitting or stealing, and finally empties the cash boxes into his purse.
-- [Yearly town price update](town-season-price-update.md): gm_UpdateTownSeasonPrices refreshes the goods table of one town. It reads the size of the town for the current date from a curve of yearly points, then moves basis stock, supply and price of all 85 goods, and on the host refreshes what is on offer.
+- [Round pass over the buildings of one owner](owner-building-round-pass.md): Once per round the host runs gm_UpdateOwnerBuildings for every living character. It resets his buildings' counters, lets the buildings decay, hands ownerless ones to the city, pays the workers' wages, shifts their mood, sends unhappy workers into quitting or stealing, and finally empties the cash boxes into his purse.
+- [Yearly town price update](town-season-price-update.md): gm_UpdateTownSeasonPrices refreshes one town's goods table. It reads the town's size for the current date from a curve of yearly points, then moves basis stock, supply and price of all 85 goods, and on the host refreshes what is on offer.
 
 ## Notes
 

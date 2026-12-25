@@ -86,11 +86,11 @@ stateDiagram-v2
 ## Sub-machines
 
 - [Client lobby update dispatch (command 0x5f)](lb-client-lobby-update-dispatch.md): Client handler of command 0x5f. Every answer or broadcast of the server's lobby handlers arrives here. The request number at +0x10 selects how the local player list or chat log is updated, and the lobby screen is marked for redraw.
-- [Connection slot: from connect to game start](lb-connection-lobby-state.md): Each of the server's 8 connection slots carries a flag word that records how far a player has come: connected, introduced, in the lobby, joined, ready, in the game, or leaving. The lobby loop starts the game when the configured number of players is connected and all of them are ready.
+- [Connection slot: from connect to game start](lb-connection-lobby-state.md): Each of the server's 8 connection slots carries a flag word recording how far a player has come: connected, introduced, in the lobby, joined, ready, in the game, or leaving. The lobby loop starts the game when the configured number of players is connected and all are ready.
 - [Incite hatred privilege check](lb-client-hatred-reply-check.md): Client handler of privilege 37 (generate hatred between 2 people). It looks at a mode from 1 to 4 and at two characters, may open the 'inciting hatred' dialog, and returns a result code.
 - [Ready and game start protocol](lb-ready-protocol.md): How a click on 'ready' travels: the client sends lobby request 1 with its id, the server validates and stores it and broadcasts the change, every client updates the player's row, and the server's lobby loop starts the game once all seats are taken and all players are ready.
 - [Server lobby request dispatch (command 0x5f)](lb-server-lobby-command-dispatch.md): While a connection is in the lobby, the server passes every packet of type 0x5f to lb_ExLobbyServerCommand. The dword at +0x10 selects one of seven lobby requests: player list, ready status, join, leave, record change, entry query and chat.
 
 ## Notes
 
-- This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time.
+- A map of the parts below, showing what activates each. Parts that run independently of each other can be active at the same time in the game; the map follows one at a time.

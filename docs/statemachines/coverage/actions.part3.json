@@ -285,7 +285,7 @@
   {
     "functions": ["he_StartCourtAction"],
     "verdict": "stateless",
-    "reason": "Create handler of kind 0x2d (dispatch he_FinishCourtAction): a one line thunk that calls he_FreeAction. It reads and keeps no state."
+    "reason": "Create handler of kind 0x2d (dispatch he_FinishCourtAction): a one line thunk to he_FreeAction. Reads and keeps no state."
   },
   {
     "functions": ["he_StartCourtTrial"],
@@ -356,7 +356,7 @@
   {
     "functions": ["he_StartFreeAction"],
     "verdict": "stateless",
-    "reason": "Create handler of kind 0x30 (dispatch he_RunFreeAction): a one line thunk that calls he_FreeAction. It reads and keeps no state."
+    "reason": "Create handler of kind 0x30 (dispatch he_RunFreeAction): a one line thunk to he_FreeAction. Reads and keeps no state."
   },
   {
     "functions": ["he_StartFriedhofStealAction"],
@@ -456,7 +456,7 @@
     "functions": ["he_StartLoesegeld"],
     "verdict": "part-of",
     "machine": "action-record-lifecycle",
-    "reason": "Create handler of kind 0x3e, called once by he_CreateEventFromRequest. due = now + gm_AddTime(1, random(0x1e)-0x14, 0). action_state stays 0. Create handler paired with gm_HandleLoesegeld, which has no machine of its own in this slice; it is the create step of the record lifecycle."
+    "reason": "Create handler of kind 0x3e, called once by he_CreateEventFromRequest. due = now + gm_AddTime(1, random(0x1e)-0x14, 0). action_state stays 0. This create step of the record lifecycle is paired with gm_HandleLoesegeld, which has no machine of its own in this slice."
   },
   {
     "functions": ["he_StartMarktSupervisor"],
@@ -558,7 +558,7 @@
     "functions": ["he_StartSimUnfall"],
     "verdict": "part-of",
     "machine": "action-record-lifecycle",
-    "reason": "Create handler of kind 0x66, called once by he_CreateEventFromRequest. due = now at hour word 10 with +0x58 = +0x5c = 0; f_ac, f_b0, f_b4 = 0. action_state stays 0. Create handler paired with RunSimUnfall, which has no machine of its own in this slice; it is the create step of the record lifecycle."
+    "reason": "Create handler of kind 0x66, called once by he_CreateEventFromRequest. due = now at hour word 10 with +0x58 = +0x5c = 0; f_ac, f_b0, f_b4 = 0. action_state stays 0. This create step of the record lifecycle is paired with RunSimUnfall, which has no machine of its own in this slice."
   },
   {
     "functions": ["he_StartSkillDuelEvent"],
@@ -576,7 +576,7 @@
     "functions": ["he_StartTalentLevelAction"],
     "verdict": "part-of",
     "machine": "action-record-lifecycle",
-    "reason": "Create handler of kind 0x6a, called once by he_CreateEventFromRequest. due = created stamp, f_b4 = random(6). action_state stays 0. Create handler paired with d2_HandleTalentLevelDialog, which has no machine of its own in this slice; it is the create step of the record lifecycle."
+    "reason": "Create handler of kind 0x6a, called once by he_CreateEventFromRequest. due = created stamp, f_b4 = random(6). action_state stays 0. This create step of the record lifecycle is paired with d2_HandleTalentLevelDialog, which has no machine of its own in this slice."
   },
   {
     "functions": ["he_StartTaschendieb"],

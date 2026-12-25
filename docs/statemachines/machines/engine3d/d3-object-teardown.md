@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3-object-teardown.json`](../../data/engine3d/d3-
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Scene objects](map-engine3d-objects.md)
 
-How a 3D scene object leaves the scene tree. Mask 2 of flags0 marks an object that is linked. d3_UnlinkObject takes it out of its parent's child list, d3_DestroyObject unlinks and then disposes it. The helpers in the same file release what the object owns: the draw data with its model parts, textures and animations, and the four auxiliary slots.
+How a 3D scene object leaves the scene tree. Mask 2 of flags0 marks a linked object. d3_UnlinkObject takes it out of its parent's child list, d3_DestroyObject unlinks and then disposes it. Helpers in the same file release what it owns: the draw data with its model parts, textures and animations, and the four auxiliary slots.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-object-teardown)
 

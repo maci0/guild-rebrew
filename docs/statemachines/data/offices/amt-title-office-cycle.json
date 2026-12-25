@@ -5,7 +5,7 @@
   "parent": "offices-overview",
   "subsystem": "offices",
   "kind": "sequence",
-  "summary": "Cycle that awards one of the three title offices per year. In years not divisible by 4 one title is selected by year modulo 4. Up to four holders of the matching top city office are nominated, the current title holder is removed, and the ruler picks the nominee with the best score. The selected index is shared with all machines through a system message.",
+  "summary": "Awards one of the three title offices per year. In years not divisible by 4 one title is selected by year modulo 4. Up to four holders of the matching top city office are nominated, the current title holder is removed, and the ruler picks the nominee with the best score. A system message shares the selected index with all machines.",
   "stateVar": "amt_SelectedSpecialOfficeIdx (GoldTL 0x007728d0)",
   "sources": [
     {

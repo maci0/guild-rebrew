@@ -41,7 +41,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | try |  | May it upgrade? | A computer dynasty wants more room in its home, and the conditions for that are checked. |  |  | `gm_TryAutoUpgradeBuildingSlots:1` |
+| 0 | Idle | try |  | May it upgrade? | A computer dynasty wants more room in its home; the conditions are checked. |  |  | `gm_TryAutoUpgradeBuildingSlots:1` |
 | 1 | Extension ordered | try |  | May it upgrade? | The AI asks again, for the same or another building. |  |  | `gm_TryAutoUpgradeBuildingSlots:1` |
 | 2 | May it upgrade? | automatic | `!has_building \|\| used \|\| roll < chance` | Idle | No building, already upgraded this round, or the roll failed. |  | `gm_RandomMod` | `gm_TryAutoUpgradeBuildingSlots:20` |
 | 3 | May it upgrade? | automatic | `(room_x <= 0 && room_y <= 0) \|\| budget < 24000` | Idle | The home is at its size limit, counting extensions already under way, or the dynasty cannot afford it. |  | `he_StartHandlungSearch` `he_fn_Handlung` | `gm_TryAutoUpgradeBuildingSlots:37` |

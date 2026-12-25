@@ -118,7 +118,7 @@
         "gm_CompareGameTime",
         "he_FreeAction"
       ],
-      "doc": "The effect has run its time; one last round of residents is driven out and the effect ends. The pass over the slots still runs before the expiry test.",
+      "doc": "The effect has run its time; it ends after one last round, because the pass over the slots runs before the expiry test.",
       "src": "0x00558359"
     },
     {

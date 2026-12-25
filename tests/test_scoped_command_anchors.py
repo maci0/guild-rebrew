@@ -2,9 +2,8 @@
 
 Each function binds GOLD, GOLDTL and GOLDDETL rows in rebrew-functions.toml
 to one shared definition. The source must stack all three ADDRESS anchors
-directly above that definition (GOLD, GOLDTL, GOLDDETL order as in
-cm_ExSetMarktSlot.c); a GOLDDETL-only anchor leaves the English twins
-unanchored in source and the merge invisible to TU tooling.
+directly above it (GOLD, GOLDTL, GOLDDETL order as in cm_ExSetMarktSlot.c);
+a GOLDDETL-only anchor hides the merge from TU tooling.
 """
 
 from __future__ import annotations

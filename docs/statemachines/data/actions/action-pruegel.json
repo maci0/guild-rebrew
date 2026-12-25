@@ -33,7 +33,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "+0xc8 (thug entity id) is neither 0 nor -1. Checked before the switch whenever action_state > 0; if it is not set the state becomes -2 in the same call."
+      "doc": "+0xc8 (thug entity id) is neither 0 nor -1. Checked before the switch whenever action_state > 0; if unset the state becomes -2 in the same call."
     },
     {
       "name": "cmd_pending",
@@ -219,7 +219,7 @@
       "id": "s4",
       "label": "4 Resolve beating",
       "value": "4",
-      "doc": "The thug has reached the victim. Once the wait time is over, the beating is decided by a skill check and by protective items the victim holds."
+      "doc": "The thug has reached the victim. After the wait, the beating is decided by a skill check and by protective items the victim holds."
     },
     {
       "id": "s5",
@@ -511,7 +511,7 @@
       "to": "sm1",
       "event": "tick",
       "guard": "due && !target_found",
-      "doc": "The victim no longer exists, so there is nobody to beat and the action is aborted.",
+      "doc": "The victim no longer exists, so the action is aborted.",
       "src": "he_RunPruegel:159"
     },
     {
@@ -708,11 +708,11 @@
     }
   ],
   "notes": [
-    "Case 3 (he_RunPruegel:147) starts the walk back to +0x10 and advances to 4, but nothing in he_RunPruegel writes 3: states 1 and 7 go straight to 4, so the walk home is started from state 9 only. State 3 is left out of the machine because it is unreachable. State 6 has no case.",
-    "States 2, 5 and 9 have no due-time test of their own; they only move +0x52 forward. he_RunDueActions (he_RunDueActions:9) calls a handler only when gm_GameTime is past the record's due time at +0x52, so those writes set the delay until the next tick. That gate is not modelled here.",
+    "Case 3 (he_RunPruegel:147) starts the walk back to +0x10 and advances to 4, but nothing in he_RunPruegel writes 3: states 1 and 7 go straight to 4, so only state 9 starts the walk home. State 3 is unreachable and left out of the machine. State 6 has no case.",
+    "States 2, 5 and 9 have no due-time test; they only move +0x52 forward. he_RunDueActions (he_RunDueActions:9) calls a handler only when gm_GameTime is past the record's due time at +0x52, so those writes set the delay until the next tick. That gate is not modelled here.",
     "The pre-switch check treats +0xc8 == 0 as unset but the -1/-2 case only skips cm_RequestKillSpieler for -1, so a 0 id is passed to cm_RequestKillSpieler. fighter_killed approximates this.",
     "he_AllocPruegelAction (creation handler for kind 0x1a) sets +0xc8 = -1, queues the thug allocation and picks the destination building +0xd0.",
     "GOLD 0x0055a980 and GOLDDETL 0x00548d70 have the same size (2104) and status RELOC.",
-    "gm_ModifyHealth changes entity field +0x194, the action points (0 to 50, main_RundenBeginn adds 4 plus a personal bonus each round), not the life of the character; the word Health in its name is wrong."
+    "gm_ModifyHealth changes entity field +0x194, the action points (0 to 50, main_RundenBeginn adds 4 plus a personal bonus each round), not the character's life; the word Health in its name is wrong."
   ]
 }

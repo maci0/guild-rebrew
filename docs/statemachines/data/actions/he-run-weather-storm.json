@@ -105,7 +105,7 @@
         "gm_RandomMod",
         "CompareVector3WithinTolerance"
       ],
-      "doc": "The storm picks a center building and the neighbours within its radius as the buildings it will damage. Collects Gebaeude that are not excluded by gm_CheckEntityType, are no warehouse and have a scene object. The center id at +0xac is kept or drawn at random; up to 15 more ids within the radius stored at +0xf0 are written to +0xb0 and following. +0x100 = 0, +0x104 = 0, due = now.",
+      "doc": "The storm picks a center building and the neighbours within its radius to damage. Collects Gebaeude that are not excluded by gm_CheckEntityType, are no warehouse and have a scene object. The center id at +0xac is kept or drawn at random; up to 15 more ids within the radius stored at +0xf0 are written to +0xb0 and following. +0x100 = 0, +0x104 = 0, due = now.",
       "src": "he_StartWeatherStorm:12"
     },
     {
@@ -129,7 +129,7 @@
       "from": "s0",
       "to": "s1",
       "event": "step",
-      "doc": "The storm breaks: the weather turns to a strong storm for the next three hours. Hourly weather slots hour+1..hour+3 get strength 1000 and variant 3. The due time's hour word (+0x56) = hour + 2 and +0x58 = 0. action_state is incremented directly.",
+      "doc": "The storm breaks: hourly weather slots hour+1..hour+3 get strength 1000 and variant 3, a strong storm for three hours. The due time's hour word (+0x56) = hour + 2 and +0x58 = 0. action_state is incremented directly.",
       "src": "he_RunWeatherStorm:9"
     },
     {
@@ -157,7 +157,7 @@
         "he_FreeAction"
       ],
       "src": "he_RunWeatherStorm:30",
-      "doc": "The storm ends without damage, because this machine is not the one that applies it or the damage was already applied."
+      "doc": "The storm ends without damage, because this machine does not apply it or the damage was already applied."
     }
   ],
   "notes": [

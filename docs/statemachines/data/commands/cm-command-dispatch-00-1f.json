@@ -234,7 +234,7 @@
       "id": "c1b",
       "label": "0x1b cmdt_COPY_ENTITY_DATA",
       "value": "0x1b",
-      "doc": "Changes how much characters like each other: one sympathy value, a whole column, or the periodic decay of all values. Client handler: cm_ExUpdateRelationMatrix. Server handler: cm_ExCopyEntityData."
+      "doc": "Changes characters' sympathy for each other: one value, a whole column, or the periodic decay of all values. Client handler: cm_ExUpdateRelationMatrix. Server handler: cm_ExCopyEntityData."
     },
     {
       "id": "c1c",
@@ -258,7 +258,7 @@
       "id": "c1f",
       "label": "0x1f cm_ExExitToMainFrame",
       "value": "0x1f",
-      "doc": "Client only: closes every frame stacked above the main game loop (main_ExitToFrameHandler with main_RunGameLoop), so open dialogs and screens return to the running game. It does not leave the game. Client handler: cm_ExExitToMainFrame. Server handler: cm_ChainNoop."
+      "doc": "Client only: closes every frame stacked above the main game loop (main_ExitToFrameHandler with main_RunGameLoop), so open dialogs and screens return to the running game without leaving it. Client handler: cm_ExExitToMainFrame. Server handler: cm_ChainNoop."
     }
   ],
   "transitions": [
@@ -709,7 +709,7 @@
       "calls": [
         "cm_ClientExMoveCredits"
       ],
-      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Moves money: takes the amount from the paying owner and gives it to the receiving owner. Fails when the payer does not have enough.",
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Moves money from the paying owner to the receiving owner. Fails when the payer does not have enough.",
       "src": "0x0068aa1c"
     },
     {
@@ -720,7 +720,7 @@
       "calls": [
         "cm_ExMoveCredits"
       ],
-      "doc": "The server first applies the command to its own copy of the world (cm_ExMoveCredits), filling in ids or random seeds where clients must agree, and relays it only if that worked. Moves money: takes the amount from the paying owner and gives it to the receiving owner. Fails when the payer does not have enough.",
+      "doc": "The server first applies the command to its own copy of the world (cm_ExMoveCredits), filling in ids or random seeds where clients must agree, and relays it only if that worked. Moves money from the paying owner to the receiving owner. Fails when the payer does not have enough.",
       "src": "SERVER.cm_CommandDispatchTable:17"
     },
     {
@@ -1057,7 +1057,7 @@
       "calls": [
         "cm_ExUpdateRelationMatrix"
       ],
-      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Changes how much characters like each other: one sympathy value, a whole column, or the periodic decay of all values.",
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Changes characters' sympathy for each other: one value, a whole column, or the periodic decay of all values.",
       "src": "0x0068aa4c"
     },
     {
@@ -1174,7 +1174,7 @@
         "cm_ExExitToMainFrame",
         "main_ExitToFrameHandler"
       ],
-      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Every frame above the game loop is asked to close and the player is back on the game screen.",
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Every frame above the game loop is asked to close, returning the player to the game screen.",
       "src": "0x0068aa5c"
     },
     {

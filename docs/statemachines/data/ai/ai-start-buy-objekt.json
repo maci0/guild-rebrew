@@ -247,7 +247,7 @@
       "to": "rejected",
       "guard": "target_type != 1 && target_type != 4 && target_type != 7",
       "returns": "0",
-      "doc": "The purchase is refused, because the request does not say whether the object is for a room, a building or a person (types 1, 4 and 7).",
+      "doc": "The purchase is refused because the request does not name a room, a building or a person as target (types 1, 4 and 7).",
       "src": "0x004972a4"
     },
     {

@@ -103,7 +103,7 @@
     {
       "id": "map-game-rules-time",
       "label": "Rounds, time and weather",
-      "doc": "Rounds, time and weather: the 10 machines of this part of the game and what activates them. A game minute, day or round passes, and the matching machine takes over.",
+      "doc": "Rounds, time and weather: the 10 machines of this part and what activates them. A game minute, day or round passes, and the matching machine takes over.",
       "machine": "map-game-rules-time"
     },
     {
@@ -133,7 +133,7 @@
     {
       "id": "map-game-rules-games",
       "label": "Tavern games",
-      "doc": "Tavern games: the 3 machines of this part of the game and what activates them. The player sits down at a tavern game, and the matching machine takes over.",
+      "doc": "Tavern games: the 3 machines of this part and what activates them. The player sits down at a tavern game, and the matching machine takes over.",
       "machine": "map-game-rules-games"
     },
     {
@@ -230,6 +230,6 @@
     }
   ],
   "notes": [
-    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+    "A map of the parts below, showing what activates each. Parts that run independently of each other can be active at the same time in the game; the map follows one at a time."
   ]
 }

@@ -5,7 +5,7 @@
   "parent": "crafts-overview",
   "subsystem": "crafts",
   "kind": "fsm",
-  "summary": "d2_PauseGameLoop freezes the game. It stops the game timer, shows the Pause banner, leaves the world HUD state and runs the frame loop with changed flags until the space key (scancode 0x39) is pressed or the frame loop ends.",
+  "summary": "d2_PauseGameLoop freezes the game. It stops the game timer, shows the Pause banner, leaves the world HUD state and runs the frame loop with changed flags until it ends or the space key (scancode 0x39) is pressed.",
   "stateVar": "tb_TimerPaused",
   "sources": [
     {
@@ -137,6 +137,6 @@
   "notes": [
     "gm_InWorldHud is set to 1 on exit whatever its value was before the pause.",
     "Loop flag 0x2000 probably enables keyboard handling in main_RunFrameLoop (an inference, not checked); 0x100000 suppresses picking with the mouse.",
-    "The function stood in one file with d2_RunKerkerplanHotspot, which is why it is filed with this slice."
+    "The function shared a file with d2_RunKerkerplanHotspot, hence its place in this slice."
   ]
 }

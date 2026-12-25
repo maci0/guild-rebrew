@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-label-redraw-mode.json`](../../data/ui/ui-d2-labe
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Surfaces, shapes and start-up](map-ui-drawing.md) / [UI control drawing by kind](ui-d2-render-element-kinds.md)
 
-A text label has a mode value: 0 or less hides it, 2 marks a label that was just created or changed, 1 a label that was already drawn once. The renderer turns 2 into 1 when it draws the label.
+Mode value of a text label: 0 or less hides it, 2 marks it as just created or changed, 1 as already drawn once. The renderer turns 2 into 1 when it draws the label.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-label-redraw-mode)
 

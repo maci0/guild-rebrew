@@ -139,7 +139,7 @@
         "wrote_console = 0"
       ],
       "src": "DispatchLogOutput:9",
-      "doc": "A report function hands over one finished text line together with the enabled outputs and the topic of the line."
+      "doc": "A report function hands over one finished text line with the enabled outputs and the line's topic."
     },
     {
       "from": "file-sink",

@@ -22,7 +22,7 @@ compiled function with canonical whole-TU flags. These patterns depend on compil
 
 A declaration change can alter addressing, aliasing, induction or register liveness.
 A change that preserves bytes at one call site may change them elsewhere.
-Likewise, algebraic equality does not establish equivalence under signed overflow,
+Algebraic equality does not establish equivalence under signed overflow,
 FP rounding or observable reloads.
 
 ## Common traps
@@ -37,11 +37,11 @@ FP rounding or observable reloads.
   the original TU context during probes.
 - A `return` inside a loop can trigger epilogue merging. Check return placement
   before treating shared epilogues as a compiler limit. In the
-  [November 5 archive](goal-history.md#full-notebooks), read the archived
-  `docs/codegen-walls.md` epilogue discussion together with section 200 of the
-  archived `docs/msvc6-c-shapes.md`.
+  [November 5 archive](goal-history.md#full-notebooks), read the epilogue
+  discussion of `docs/codegen-walls.md` with section 200 of
+  `docs/msvc6-c-shapes.md`.
 - Keep logging literals, argument order and even native API-format mismatches
-  faithful. Correcting the game is a different task from reconstructing it.
+  faithful. Correcting the game is a separate task.
 
 Check [negative results](codegen-walls.md) before reopening an exhausted probe family.
 

@@ -5,7 +5,7 @@
   "parent": "map-ui-workshops",
   "subsystem": "ui",
   "kind": "dispatcher",
-  "summary": "Entry point at the Friedhof (cemetery) for the family grave: a dynasty that already rents a grave here gets the grave menu, one without any grave gets the rent offer, one with a grave elsewhere gets a message.",
+  "summary": "Entry point at the Friedhof (cemetery) for the family grave: a dynasty already renting a grave here gets the grave menu, one without any grave the rent offer, one with a grave elsewhere a message.",
   "sources": [
     {
       "function": "d2_RunGraveyardDialog",

@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-save-slot-list.json`](../../data/ui/ui-d2-save-sl
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md)
 
-Fills the 16 rows of the load and save screens. First every .SAV file is read and placed in its slot with title, preview picture, date and dynasty data. Then every slot still free gets a placeholder row with an 'empty' label.
+Fills the 16 rows of the load and save screens. First every .SAV file is placed in its slot with title, preview picture, date and dynasty data. Then every free slot gets a placeholder row with an 'empty' label.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-save-slot-list)
 

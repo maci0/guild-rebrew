@@ -4,7 +4,7 @@ Generated from [`data/runtime/runtime-debug-sit-toggle.json`](../../data/runtime
 
 [Atlas](../../README.md) / [runtime](README.md) / [All systems of the game](../app/game-systems.md) / [Runtime services overview](runtime-overview.md) / [Debug hotkey dispatch](runtime-d2-debug-hotkey-dispatch.md)
 
-The A debug key keeps a marker byte in the local player's entity slot and flips it between 0 and 0x0f on every press. With a person selected, the press also cancels that person's queued actions and makes the person stand up when seated or sit down when standing.
+The A debug key flips a marker byte in the local player's entity slot between 0 and 0x0f on every press. With a person selected, the press also cancels that person's queued actions and makes the person stand up when seated or sit down when standing.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/runtime-debug-sit-toggle)
 

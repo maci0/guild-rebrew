@@ -66,7 +66,7 @@ stateDiagram-v2
 | `click-gelage` | Click contact_GELAGE | The player clicks the Gelage (feast) hot spot. |
 | `click-strohpuppe` | Click ob_STROHPUPPE | The player clicks the Strohpuppe (straw dummy), a training object. |
 | `click-zielscheibe` | Click ob_ZIELSCHEIBE | The player clicks the Zielscheibe (target), a training object. |
-| `loop-end` | main_RunFrameLoop returns 0 | The shared frame loop returns 0, which ends the menu. What ends it is decided inside main_RunFrameLoop and is not visible in this function. |
+| `loop-end` | main_RunFrameLoop returns 0 | The shared frame loop returns 0, which ends the menu. The cause is decided inside main_RunFrameLoop and is not visible here. |
 
 ## Variables
 
@@ -85,4 +85,4 @@ stateDiagram-v2
 
 ## Notes
 
-- The click dispatch itself does not test bit 0x200. Handles keep their last registered value when the bit clears, so the guards model the registered case.
+- The click dispatch does not test bit 0x200. Handles keep their last registered value when it clears, so the guards model the registered case.

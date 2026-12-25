@@ -40,7 +40,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The screen is not open. The player has not triggered it yet. |  |
-| List dirty | `first = 1` | normal | The borrower list is out of date and will be rebuilt on the next frame. The next frame clears window 2, collects borrowers, sorts them by name and appends one row per borrower (text 0x18df) or text 0x48d when there are none. |  |
+| List dirty | `first = 1` | normal | The borrower list is out of date. The next frame clears window 2, collects borrowers, sorts them by name and appends one row per borrower (text 0x18df) or text 0x48d when there are none. |  |
 | List shown | `first = 0` | normal | The lender sees one row per borrower with the number of loans and the sum lent. | [Kreditfreigabe dialog](ui-d2-kredit-freigabe-dialog.md) |
 | Closed |  | final | The lender dialog is gone and the camera returns to normal play. d2_DestroyForm and d3_EndCameraAndUiMode. |  |
 
@@ -91,4 +91,4 @@ stateDiagram-v2
 
 - GOLD accepts button action 0 instead of 2 (KREDIT_ACCEPT) and uses d2_DrawPanelFrame, d2_GetFormWindow and d2_CreateWindowScrollbar. Addresses: GOLD 0x0059bc20, GOLDDE 0x0059bad0, GOLDTL 0x005a4e00 and GOLDDETL 0x00589b10.
 - The loop calls main_RunFrameLoop before the first rebuild, so the list appears after the first frame.
-- In the dirty state the rebuild and the button test run in the same frame. A button press in that frame is tested against the fresh rows.
+- In the dirty state the rebuild and the button test run in the same frame, so a button press is tested against the fresh rows.

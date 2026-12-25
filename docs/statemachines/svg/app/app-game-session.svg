@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 937 2112" width="937" height="2112" role="img" aria-labelledby="t d" data-machine="app-game-session" data-key="aa39ecc8ec65" data-body="0 74 937 2038">
-<title id="t">Game session lifecycle (main_RunGameLoop)</title><desc id="d">One game session from the mode chosen in the menu to the return to the menu: optional host DLL start and network connect, disc check, network lobby, loading screen, world setup by mode (new city, savegame, network), the round loop and the teardown. The mode bits of gm_ClientModeFlags select the path.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 937 2112" width="937" height="2112" role="img" aria-labelledby="t d" data-machine="app-game-session" data-key="a318bfba9c65" data-body="0 74 937 2038">
+<title id="t">Game session lifecycle (main_RunGameLoop)</title><desc id="d">One game session from the mode chosen in the menu to the return there: optional host DLL start and network connect, disc check, network lobby, loading screen, world setup by mode (new city, savegame, network), round loop and teardown. The mode bits of gm_ClientModeFlags select the path.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

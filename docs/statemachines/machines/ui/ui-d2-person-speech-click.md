@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-person-speech-click.json`](../../data/ui/ui-d2-pe
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Town view and HUD](map-ui-hud.md)
 
-When the player clicks a person in the street, that person says something: a hint about the job they are doing (crimes included), a comment on the state of the town, or a remark on a recent event. The function picks one text and hands it to the label above the character.
+A person the player clicks in the street says something: a hint about the job they are doing (crimes included), a comment on the state of the town, or a remark on a recent event. The function picks one text and hands it to the label above the character.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-person-speech-click)
 
@@ -91,7 +91,7 @@ stateDiagram-v2
 | 15 | Talk about the job | automatic | `action == 0x48` | Event remark or planned line | The person is on a job of kind Ueberfall (highway ambush) and says so. | `line = 0x126e + variant` | `gm_RandomMod` `io_FormatTextBuffer` | `0x005321a4` |
 | 16 | Talk about the job | automatic | `action == 0x64 && target_ok` | Event remark or planned line | The person is on a job of kind Betriebspruefung (business inspection) and says so, naming the building and its owner. | `line = 0x1271 + variant` | `gm_SearchTable67` `gm_RandomMod` `io_FormatTextBuffer` | `0x005321c8` |
 | 17 | Talk about the job | automatic | `action == 0x65` | Event remark or planned line | The person is on a job of kind patrol of the surrounding land (he_RunUmlandPatrol) and says so. | `line = 0x1274 + variant` | `gm_RandomMod` `io_FormatTextBuffer` | `0x0053220e` |
-| 18 | Talk about the job | automatic | `action == 0x1a && target_ok` | Event remark or planned line | The person is on a job of kind Pruegel (hired beating) and says so, naming the person to be beaten. | `line = 0x1277 + variant` | `gm_LookupEntityRecordById` `gm_RandomMod` `io_FormatTextBuffer` | `0x00532232` |
+| 18 | Talk about the job | automatic | `action == 0x1a && target_ok` | Event remark or planned line | The person is on a job of kind Pruegel (hired beating) and says so, naming the victim. | `line = 0x1277 + variant` | `gm_LookupEntityRecordById` `gm_RandomMod` `io_FormatTextBuffer` | `0x00532232` |
 | 19 | Talk about the job | automatic | `action == 0x89 && target_ok` | Event remark or planned line | The person is on a job of kind Hauch des Verfalls (breath of decay) and says so, naming the target person. | `line = 0x127a + variant` | `gm_LookupEntityRecordById` `gm_RandomMod` `io_FormatTextBuffer` | `0x005322bc` |
 | 20 | Talk about the job | automatic | `action == 0x8e` | Event remark or planned line | The person is on a job of kind collecting on a Pakt mit dem Tod (death pact) and says so. | `line = 0x127d + variant` | `gm_RandomMod` `io_FormatTextBuffer` | `0x00532300` |
 | 21 | Talk about the job | automatic | `action == 0xa1` | Event remark or planned line | The person is on a job of kind the travelling circus troupe event and says so. | `line = 0x1280 + variant` | `gm_RandomMod` `io_FormatTextBuffer` | `0x00532324` |
@@ -146,9 +146,9 @@ stateDiagram-v2
 
 ## Notes
 
-- GOLDTL 0x00531d20. The gates, the byte table at 0x005325a8 with all 21 action kinds, the jump table at 0x00532554, every text base and the final selection were read from the native code and agree with the C.
+- GOLDTL 0x00531d20. The gates, the byte table at 0x005325a8 with all 21 action kinds, the jump table at 0x00532554, every text base and the final selection in the native code agree with the C.
 - Action kinds were named from the actions slice and from the handler registration in he_RegisterEventHandlers. The spoken lines were read from the game's text data (Text_U_EwKommentare, keys _EINWOHNERKOMMENTARE_*): small talk bases 0x11f8 ARBEITSLOSIGKEIT (unemployment), 0x1207 ARMUT (poverty), 0x1216 KRIMINALITAET (crime), 0x1225 STEUERRATE (tax rate); job lines _TAETIGKEIT_* match the action kinds, for example 0x124a ANGRIFF_GEBAEUDE, 0x1250 EINBRUCH, 0x124d BAUM_FAELLEN for Ernten, 0x127d VERSICHERUNG (pact with Death) and 0x1280 BETTELN for action 0xa1. The base 0x11e9 itself (subject 0) holds lines on the citizens' distrust of the player (MISSTRAUEN_GEGENUEBER_SPIELER); the random roll gives only subjects 1 to 4. The ids 0x11e4..0x1228 are also used by Text_I3_Spezial_Meisterpruefung, which the text definition file does not load.
-- The town value is multiplied by 15 before it is truncated, so wordings of neighbouring quality steps overlap and a full value of 1.0 reaches into the next subject's lines.
+- The town value is multiplied by 15 before truncation, so wordings of neighbouring quality steps overlap and a full value of 1.0 reaches into the next subject's lines.
 - When the event remark is chosen but no event is current, the native code keeps the planned line; for small talk that is the first text of the subject (line = topic * 0xf + 0x11e9).
-- City statistics 0, 1 and 2 of gm_GetCityStatsSummary are named by the lines they select: 0 the tax rate, 1 unemployment, 2 crime. Subject 2 uses gm_GetBuildingLevelRatio but its lines speak of poverty and prosperity.
+- City statistics 0, 1 and 2 of gm_GetCityStatsSummary are named by the lines they select: tax rate, unemployment, crime. Subject 2 uses gm_GetBuildingLevelRatio but its lines speak of poverty and prosperity.
 - The function name says hover, but it acts only on a left click (io_LeftButtonClicked).

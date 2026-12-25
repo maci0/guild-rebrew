@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 463 678" width="463" height="678" role="img" aria-labelledby="t d" data-machine="amt-office-applicant-count" data-key="7dda64b686f8" data-body="0 74 463 604">
-<title id="t">Applicant counter of an office seat</title><desc id="d">Counter of applicants on one vacant office seat. It is raised by each accepted application up to 4, lowered when an applicant is released or appointed to the twin seat, and zeroed when the seat is vacated.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 463 678" width="463" height="678" role="img" aria-labelledby="t d" data-machine="amt-office-applicant-count" data-key="9558bd803c37" data-body="0 74 463 604">
+<title id="t">Applicant counter of an office seat</title><desc id="d">Counter of applicants on one vacant office seat. Each accepted application raises it up to 4, an applicant's release or appointment to the twin seat lowers it, and vacating the seat zeroes it.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

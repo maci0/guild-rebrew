@@ -5,7 +5,7 @@
   "parent": "action-record-lifecycle",
   "subsystem": "actions",
   "kind": "fsm",
-  "summary": "Action kind 0x20. The start handler marks the building, state 0 sends everyone who has it as home to a fallback public building, state 1 informs the other players and requests the demolition. Kind 0x20 is HE_GEB_ABREISSEN (demolish a building) in he_ActionNames.",
+  "summary": "Action kind 0x20, HE_GEB_ABREISSEN (demolish a building) in he_ActionNames. The start handler marks the building, state 0 sends everyone who has it as home to a fallback public building, state 1 informs the other players and requests the demolition.",
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
@@ -78,7 +78,7 @@
       "id": "s1",
       "label": "1 Demolish",
       "value": "1",
-      "doc": "The occupants have been given time to leave. The building is now torn down and the other players are told."
+      "doc": "The occupants have had time to leave. The building is torn down and the other players are told."
     },
     {
       "id": "end",
@@ -102,7 +102,7 @@
         "gm_StartFilteredEntitySearch",
         "cm_RequestChangeBits"
       ],
-      "doc": "The owner has ordered the demolition and the building is marked for it. Bit 0x400 is set in the building word at +0x5a when the building exists; due time is now. action_state keeps its allocation value 0.",
+      "doc": "The owner has ordered the demolition. Bit 0x400 is set in the building word at +0x5a when the building exists; due time is now. action_state keeps its allocation value 0.",
       "src": "he_StartGebAbreissen:9"
     },
     {
@@ -159,7 +159,7 @@
       "to": "end",
       "event": "cancel",
       "src": "he_UpdateGebAbreissen:56",
-      "doc": "Another part of the game cancels the action (the record owner no longer exists, the building is gone or the player aborted). The handler sees -1 or -2 on its next call."
+      "doc": "Another part of the game cancels the action (the record owner no longer exists, the building is gone or the player aborted). The next call sees -1 or -2."
     }
   ],
   "notes": [

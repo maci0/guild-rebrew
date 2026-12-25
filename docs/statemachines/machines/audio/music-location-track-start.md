@@ -49,7 +49,7 @@ stateDiagram-v2
 | Search msx_LocationTrackTable |  | choice | The group has no remembered piece, so the location table is searched for a row that fits the building category, its owner and the season. |  |
 | Remembered track resumed |  | normal | The group's earlier piece is playing or queued again. msx_StartTrack continues it where it was interrupted. |  |
 | New track started |  | normal | A newly drawn piece for this kind of building is playing or queued. |  |
-| Nothing started |  | normal | No location music was started. Whatever played before keeps playing, but when this state is reached after the settle step its group has already lost its active flag and its points. |  |
+| Nothing started |  | normal | No location music was started. Whatever played before keeps playing, but when this state follows the settle step its group has already lost its active flag and its points. |  |
 
 ## Transitions
 
@@ -61,7 +61,7 @@ stateDiagram-v2
 | 3 | Settle previous group | automatic | `prev_outdoor \|\| prev_owned` | Find group for category | The group that played before no longer counts as active. active = 0 for the previous group in every case. | `prev_delta = -0x1e` |  | `msx_StartLocationTrack:38` |
 | 4 | Settle previous group | automatic |  | Find group for category | The previous group was a location group with no link to the player's own buildings. It loses 20 points of interrupt score. | `prev_delta = -0x14` |  | `msx_StartLocationTrack:43` |
 | 5 | Find group for category | automatic | `!group` | Nothing started | No music group covers this building category, so the building has no music of its own. |  |  | `msx_StartLocationTrack:52` |
-| 6 | Find group for category | automatic | `has_name` | Remembered track resumed | The piece that was playing on the last visit goes on. active = 1. Logs with the format at s_68a14c ("Resuming location-track ..."). | `new_delta = owned ? 0x1e : 0x14`<br>`started = 1` | `msx_StartTrack` | `msx_StartLocationTrack:72` |
+| 6 | Find group for category | automatic | `has_name` | Remembered track resumed | The piece from the last visit goes on. active = 1. Logs with the format at s_68a14c ("Resuming location-track ..."). | `new_delta = owned ? 0x1e : 0x14`<br>`started = 1` | `msx_StartTrack` | `msx_StartLocationTrack:72` |
 | 7 | Find group for category | automatic |  | Search msx_LocationTrackTable | The group has no remembered piece. A new one must be drawn from the table. |  |  | `msx_StartLocationTrack:80` |
 | 8 | Search msx_LocationTrackTable | automatic | `!row \|\| !name_ok` | Nothing started | No table row fits this building, owner and season, or the drawn name is empty. Nothing is started. |  |  | `msx_StartLocationTrack:92` |
 | 9 | Search msx_LocationTrackTable | automatic |  | New track started | A new piece is drawn for this kind of building. The variant is names[gm_RandomMod(count)] with up to 6 names per row. The name is copied into the group, active = 1. | `new_delta = owned ? 0x1e : 0x14`<br>`started = 2` | `gm_RandomMod` `msx_StartTrack` | `msx_StartLocationTrack:111` |

@@ -125,7 +125,7 @@
         "he_MessageBoxQuickjump",
         "he_FreeAction"
       ],
-      "doc": "The employee steals one random item from the storage and the employer is told what is missing and what it was worth. Random item: cm_SendSellObjekt(-1, storage id, item, 1, active town, 0), then text 0x1bb9 with the item and its season price (code 0x5f2, _NACHRICHTEN_HS_09).",
+      "doc": "The employee steals one random item from the storage and the employer is told. Random item: cm_SendSellObjekt(-1, storage id, item, 1, active town, 0), then text 0x1bb9 with the item and its season price (code 0x5f2, _NACHRICHTEN_HS_09).",
       "src": "he_RunWorkerStealAction:42"
     },
     {

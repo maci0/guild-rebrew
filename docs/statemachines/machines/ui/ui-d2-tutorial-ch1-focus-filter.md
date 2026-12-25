@@ -59,7 +59,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `sub_kind` | input | int | 5 |  | Byte +2 (entity_state) of the person entity slot passed with event 7 by d2_ShowPersonTooltip. Only 5 counts; a null slot pointer is ignored. What entity state 5 stands for is not established here. |
+| `sub_kind` | input | int | 5 |  | Byte +2 (entity_state) of the person entity slot d2_ShowPersonTooltip passes with event 7. Only 5 counts (meaning not established here); a null slot pointer is ignored. |
 | `ret` | output | int | 3 |  | 1 when the filter changed the lesson state, 3 otherwise. |
 
 ## Sources
@@ -71,4 +71,4 @@ stateDiagram-v2
 ## Notes
 
 - The filter compares d2_TutorialState[1] (the resume state) and writes both state words plus the timer state[3].
-- All 60 GOLDTL calls to d2_DispatchTutorialInput (0x0057e880) were listed. Event 0xa is raised only by d2_RunPlayerRankingDialog (RELOC): (0xa, 0, 0, 0) at 0x005d4753 when it opens and (0xa, 0, 1, 0) at 0x005d4a01 when it closes. Event 7 is raised only by d2_ShowPersonTooltip (RELOC) at 0x0059189f with the person's entity slot. In GOLD the same events come from d2_RunCompareDialog and d2_CreatePersonTooltip.
+- Of all 60 GOLDTL calls to d2_DispatchTutorialInput (0x0057e880), only d2_RunPlayerRankingDialog (RELOC) raises event 0xa: (0xa, 0, 0, 0) at 0x005d4753 when it opens and (0xa, 0, 1, 0) at 0x005d4a01 when it closes. Only d2_ShowPersonTooltip (RELOC) raises event 7, at 0x0059189f with the person's entity slot. In GOLD the same events come from d2_RunCompareDialog and d2_CreatePersonTooltip.

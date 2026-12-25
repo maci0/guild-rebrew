@@ -90,7 +90,7 @@ stateDiagram-v2
 | `defeated` | input | bool | 0 |  | cut_HandleUnitDefeat(target) reports that the target went down. |
 | `target_free` | input | bool | 1 |  | The target has no current action, or only an idle one (action byte +9 is ";"). |
 | `combat_active` | input | bool | 0 |  | cut_CombatActive equals the id at cut_ActivePlayerEntity +4: the fight is part of the active battle. |
-| `ranged` | input | bool | 0 |  | The attacker's gear class at +0x58 is 1 or 2, gear that uses up the attacker's active item on each blow. |
+| `ranged` | input | bool | 0 |  | The attacker's gear class at +0x58 is 1 or 2, which uses up its active item on each blow. |
 | `hit` | output | bool | 0 |  | The blow landed. |
 | `reaction` | output | int | 0 | 0 = nothing, 1 = flinch (arm or belly grab), 2 = parry, 3 = dodge sideways, 4 = knocked out, 5 = defeated | What the target does. |
 | `item_used` | output | bool | 0 |  | This blow cleared the attacker's active item (gm_FindEntityActiveItem, field +0x20 set to -1). |
@@ -105,4 +105,4 @@ stateDiagram-v2
 
 - The damage value comes from the attack task: combat-unit-task writes the rolled damage into task +0x24 and the hit flag into +0x20 before it sends cut command 2.
 - Weapon type names are inferred from the sample banks used (cut_SwordSampleBank for 0x156 and 0x158, cut_DaggerSampleBank for 0x154, 0x16e and 0x172, cut_PistolSampleBank for 0x15e). Type 0x160 plays "Treffer" only on a hit; unarmed (type 0) always plays it.
-- The damage itself is applied by the timer scheduled with d3_ScheduleActionTimer, outside this function.
+- The timer scheduled with d3_ScheduleActionTimer, outside this function, applies the damage itself.

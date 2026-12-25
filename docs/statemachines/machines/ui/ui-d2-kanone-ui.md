@@ -71,7 +71,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not open | open |  | Cannon usable? | The player opens the aiming screen of a cannon. | `shots = 0` |  | `d2_RunKanoneUI:23` |
-| 1 | Cannon usable? | automatic | `!has_scene_object` | Not opened | The cannon has no scene object, so there is nothing to aim with and the screen does not open. |  |  | `d2_RunKanoneUI:29` |
+| 1 | Cannon usable? | automatic | `!has_scene_object` | Not opened | The cannon has no scene object to aim with, so the screen does not open. |  |  | `d2_RunKanoneUI:29` |
 | 2 | Cannon usable? | automatic | `slot_found` | Fading out | The cannon is known; a slot callback is installed, the object selection and UI input are cleared and the fade starts. |  | `gm_SetSlotCallback` `d2_SetOverlayAnimation` `sv_ClearObjectSelection` `ResetDisplayCounters` `d2_ResetUiInputAndBounds` `d2_StartScreenFade` | `d2_RunKanoneUI:49` |
 | 3 | Cannon usable? | automatic | `cmd_failed` | Slot record there now? | The slot request could not be queued; the game skips the wait and looks the slot record up again at once. |  | `cm_SendSlotAddNCta` `gm_LookupSlot170ByKey` | `d2_RunKanoneUI:35` |
 | 4 | Cannon usable? | automatic |  | Creating slot record | The cannon has no slot record yet, so one is requested. |  | `cm_SendSlotAddNCta` | `d2_RunKanoneUI:34` |
@@ -127,7 +127,7 @@ stateDiagram-v2
 
 - [Kanone camera mouse drag latch](ui-d2-kanone-camera-drag.md): Mouse drag latch of the Kanone (cannon) aiming camera. Holding the left button inside the play area latches an anchor and then turns the camera by the cursor delta. Without a drag the camera is steered by the arrow keys and the screen edges.
 - [Kanone dialog control gates](ui-d2-kanone-dialog-controls.md): Enable and check flags of the Kanone (cannon) dialog controls, recomputed on every refresh: the three barrel radio buttons (single, double, triple barrel), the fire button and the second action button.
-- [Kanone view pull-back key ramp](ui-d2-kanone-shift-ramp.md): Ramp value at +0x20 of the Kanone (cannon) state. It rises while the O key (scan code 0x18, global d2_KanoneShiftSpeedKey) is down and falls twice as fast when it is up. The ramp pulls the aim camera back, and the fire button of the cannon dialog is only enabled while the value is at most 0.01.
+- [Kanone view pull-back key ramp](ui-d2-kanone-shift-ramp.md): Ramp value at +0x20 of the Kanone (cannon) state. It rises while the O key (scan code 0x18, global d2_KanoneShiftSpeedKey) is down and falls twice as fast when it is up. The ramp pulls the aim camera back, and the cannon dialog's fire button is only enabled at values of at most 0.01.
 
 ## Notes
 

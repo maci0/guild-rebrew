@@ -4,7 +4,7 @@ Generated from [`data/offices/amt-zunft-preismanipulation.json`](../../data/offi
 
 [Atlas](../../README.md) / [offices](README.md) / [All systems of the game](../app/game-systems.md) / [Offices and court overview](offices-overview.md) / [Guild master privileges (three tiers)](amt-zunft-privileges.md)
 
-Execution of the tier 1 guild privilege (Preismanipulation). The best building of the chosen guild's trade is found, one or two of its products are picked at random, and their market price in the active town is scaled up or down by an amount that grows with the actor's skill. All players are told.
+Execution of the tier 1 guild privilege (Preismanipulation). In the best building of the chosen guild's trade one or two products are picked at random, and their market price in the active town is scaled up or down by an amount growing with the actor's skill. All players are told.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/amt-zunft-preismanipulation)
 

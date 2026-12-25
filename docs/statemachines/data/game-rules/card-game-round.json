@@ -200,7 +200,7 @@
         "gm_CollectCardGameBets"
       ],
       "src": "gm_StepCardGameRound:30",
-      "doc": "Lets computer players fold and collects the second round of bets. Return 0x1c asks the dialog to redraw cards, bets and pot."
+      "doc": "Lets computer players fold and collects the second bets. Return 0x1c asks the dialog to redraw cards, bets and pot."
     },
     {
       "from": "s6",

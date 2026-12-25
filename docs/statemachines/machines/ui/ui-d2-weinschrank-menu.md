@@ -33,7 +33,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| Frame loop: hotspots registered |  | initial | The player is in the room and can click the labelled objects and contact points. Each frame registers the status text hotspots and compares sv_ClickedObjekt with the returned handles. Loop flags 0x67fff. |  |
+| Frame loop: hotspots registered |  | initial | The player can click the room's labelled objects and contact points. Each frame registers the status text hotspots and compares sv_ClickedObjekt with the returned handles. Loop flags 0x67fff. |  |
 | In d2_RunWeinkellerDialog |  | normal | The player is inside the screen opened by d2_RunWeinkellerDialog. The room HUD is suspended until that screen ends. |  |
 | HUD loop ended |  | final | The player has left this room view; the hotspots no longer exist. |  |
 

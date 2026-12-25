@@ -57,7 +57,7 @@ stateDiagram-v2
 | Send request |  | choice | The request to start a new production job goes to the game. |  |
 | Waiting for the request result |  | normal | The game has been asked to create the job. The dialog idles until the answer arrives. Inner loop main_RunFrameLoop(0, 0x20007) until cm_GetCommandStatus is nonzero. |  |
 | Workers assigned |  | final | The picked workers have their new job. d3snd_PlayWorkerOrderVoice, then he_AssignActionSlot for each selected worker, which is then deselected. Field +0x70 of a non null action record is set to 1 if it was 0. |  |
-| Refused |  | final | The order was turned down and the player was told why. A message box was shown. The selection is kept. |  |
+| Refused |  | final | The order was refused and a message box told the player why. The selection is kept. |  |
 
 ## Transitions
 
@@ -65,7 +65,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Waiting for a press | press-ware |  | Storage room check | A production order starts its checks. | `msgbox = 0`<br>`request_sent = 0`<br>`assigned = 0` | `gm_eval_SlotVoll` | `0x005947c0` |
 | 1 | Storage room check | automatic | `!slot_free && !ware_kind_special` | Refused | The store is full. The player sees the general no room message. | `msgbox = 1` | `d2_ShowModalMessageBox` | `0x005947de` |
-| 2 | Storage room check | automatic | `!slot_free` | Refused | The store cannot take this ware and the ware is of kind 0x25 or 0x17, which has its own message. What those two kinds are is not established here. | `msgbox = 2` | `d2_ShowModalMessageBox` | `0x005947f4` |
+| 2 | Storage room check | automatic | `!slot_free` | Refused | The store cannot take this ware, which is of kind 0x25 or 0x17 and has its own message. What those two kinds are is not established here. | `msgbox = 2` | `d2_ShowModalMessageBox` | `0x005947f4` |
 | 3 | Storage room check | automatic |  | Ingredient check | There is room for the product, so the ingredients are checked next. |  |  | `0x005947ca` |
 | 4 | Ingredient check | automatic | `!materials_ok` | Refused | An ingredient is missing or too scarce. The player sees the missing materials message. | `msgbox = 3` | `gm_QueryEntities` `d2_ShowModalMessageBox` | `0x00594856` |
 | 5 | Ingredient check | automatic |  | Search running action | All ingredients are in stock. |  | `he_StartHandlungSearch` `he_fn_Handlung` | `0x00594870` |

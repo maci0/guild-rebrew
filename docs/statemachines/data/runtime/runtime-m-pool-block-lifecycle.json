@@ -183,7 +183,7 @@
         "ret = 1"
       ],
       "doc": "The slot header receives the owning block pointer, the item is zero filled and the block's count is raised.",
-      "src": "m_PoolAlloc:63"
+      "src": "m_PoolAlloc:58"
     },
     {
       "from": "full",
@@ -383,7 +383,7 @@
   "notes": [
     "Block header: +0 used count, +4 max items, +8 slot size, +0xc next block. A slot is free when its first dword is 0.",
     "m_PoolAlloc only reuses blocks whose slot size equals the requested one (m_PoolAlloc:25).",
-    "The model counts slots over all blocks. In the code a new block is added when no block of the right size has room, which is the same condition when all blocks share one size.",
+    "The model counts slots over all blocks. The code adds a block when no block of the right size has room, the same condition when all blocks share one size.",
     "Users in this slice: vfs_StreamPool (0x140 byte streams, 0x10 per block) and vfs_ItemPool (pending directory entries, 0x80 per block)."
   ]
 }

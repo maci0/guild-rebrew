@@ -1,10 +1,10 @@
 """Unit and CLI tests for scripts/de_dedupe_anchors.py.
 
 The script keeps a German ADDRESS anchor only on the definition its target
-compiles. `evaluate`/`active_lines` decide which copy that is, so a wrong
-branch verdict removes the live anchor (or keeps the dead one) and the
-German target then binds the wrong body. These tests pin those decisions
-directly and drive the real CLI over a fixture tree.
+compiles. `evaluate`/`active_lines` decide which copy that is: a wrong branch
+verdict removes the live anchor (or keeps the dead one), so the German target
+binds the wrong body. These tests pin those decisions and drive the real CLI
+over a fixture tree.
 """
 
 from __future__ import annotations
@@ -60,8 +60,8 @@ def test_active_lines_if_elif_else_and_nesting() -> None:
     ]
     assert dedupe.active_lines(nested, set()) == [False, False, False, False, False, True, True]
 
-    # #ifndef and a second #elif were unexercised: swapping ifndef to
-    # ifdef, or forgetting `taken` on the second elif, kept every case above.
+    # Cases above cannot detect swapping ifndef to ifdef, or forgetting `taken`
+    # on the second elif.
     ifndef = "#ifndef FOO\nint a;\n#else\nint b;\n#endif\n"
     assert dedupe.active_lines(ifndef, set()) == [True, True, False, False, True, True]
     assert dedupe.active_lines(ifndef, {"FOO"}) == [False, False, True, True, True, True]

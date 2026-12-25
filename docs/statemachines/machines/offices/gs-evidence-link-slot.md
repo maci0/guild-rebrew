@@ -4,7 +4,7 @@ Generated from [`data/offices/gs-evidence-link-slot.json`](../../data/offices/gs
 
 [Atlas](../../README.md) / [offices](README.md) / [All systems of the game](../app/game-systems.md) / [Offices and court overview](offices-overview.md) / [Crime record state (Straftat)](gs-straftat-record-state.md)
 
-One of 2048 pairs that say a character holds evidence for a crime. A pair is taken when a witness sees a crime and is released when the crime record is erased, when the evidence is used up in a duel challenge, or when the culprit dies.
+One of 2048 pairs that say a character holds evidence for a crime. A pair is taken when a witness sees a crime and released when the crime record is erased, the evidence is used up in a duel challenge, or the culprit dies.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/gs-evidence-link-slot)
 
@@ -54,7 +54,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `add` | gs_AddBeweis(crime id, owner) | A witness of a new crime is given evidence: gs_AddBeweis directly, or the link evidence command (cm_ExLinkEvidence, sent by cm_RequestLinkEvidence from ai_RequestBuyGood and he_RunPruegel), which uses the same slot search. |
+| `add` | gs_AddBeweis(crime id, owner) | A witness of a new crime gets evidence: gs_AddBeweis directly, or the link evidence command (cm_ExLinkEvidence, sent by cm_RequestLinkEvidence from ai_RequestBuyGood and he_RunPruegel) with the same slot search. |
 | `evidence-spent` | cm_ExClearEvidenceLink(key, owner) | One piece of evidence is used up. he_StartDuellChallenge sends it for up to 3 random pieces the challenger holds against the challenged character. |
 | `culprit-killed` | gm_KillSpieler(culprit) | The character a crime record names at +0x16 dies. Every such crime record and all evidence for it are erased without a notice. |
 | `reset` | cm_InitCrimeRecords() | The crime and evidence tables are reset to empty. |

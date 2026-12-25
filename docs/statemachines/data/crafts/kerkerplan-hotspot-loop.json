@@ -5,7 +5,7 @@
   "parent": "crafts-overview",
   "subsystem": "crafts",
   "kind": "sequence",
-  "summary": "d2_RunKerkerplanHotspot is the modal loop of a building visit that offers the Kerkerplan (dungeon plan) object. Every frame it registers the hotspot text; a click on it opens the Kerkerplan dialog. The loop ends when the frame loop ends.",
+  "summary": "d2_RunKerkerplanHotspot is the modal loop of a building visit that offers the Kerkerplan (dungeon plan) object. Every frame it registers the hotspot text; clicking it opens the Kerkerplan dialog. It ends with the frame loop.",
   "sources": [
     {
       "function": "d2_RunKerkerplanHotspot",
@@ -127,6 +127,6 @@
   ],
   "notes": [
     "Kerker is German for dungeon or jail. The dialog itself (d2_RunKerkerplanDialog) belongs to the UI code.",
-    "The function belongs to the locations (lc), which is why it is filed with this slice."
+    "The function belongs to the locations (lc), hence its place in this slice."
   ]
 }

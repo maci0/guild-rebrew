@@ -124,7 +124,7 @@
         "he_ApplyTransportSpeedModifiers",
         "ch_IsEntityNearBuildingDoor"
       ],
-      "doc": "The carrier is still walking (or the transporter is gone), so nothing is booked yet; the speed modifiers are applied again when the transporter exists.",
+      "doc": "The carrier is still walking (or the transporter is gone), so nothing is booked yet; an existing transporter gets the speed modifiers again.",
       "src": "he_StepTransportCarrier:35"
     }
   ],

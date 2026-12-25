@@ -115,7 +115,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `single` | input | bool | 1 |  | Single player game. All decisions are made on this machine. |
-| `simultaneous` | input | bool | 0 |  | Network games: the event type lets all players decide at the same time. True for combat (type 3) and auctions (type 10); other types go one after another. |
+| `simultaneous` | input | bool | 0 |  | Network games: the event type lets all players decide at once. True for combat (type 3) and auctions (type 10); other types go one after another. |
 | `count` | input | int | 3 | 0..16 | Number of places on the participant list. |
 | `exists` | input | bool | 1 |  | The participant whose turn it is still exists. |
 | `human` | input | bool | 1 |  | The participant whose turn it is, is a human player. |

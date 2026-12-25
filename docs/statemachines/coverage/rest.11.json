@@ -13,7 +13,7 @@
     "functions": ["d3_ReparentFackelLights"],
     "verdict": "part-of",
     "machine": "d3-object-teardown",
-    "reason": "Collects the torch (Fackel) objects under a node, moves each torch's \"rLicht\" light children to that node with d3_ReparentObject and then destroys the torch object."
+    "reason": "Collects the torch (Fackel) objects under a node, moves each torch's \"rLicht\" light children to that node with d3_ReparentObject and destroys the torch."
   },
   {
     "functions": ["d3_ReparentObject"],
@@ -744,7 +744,7 @@
   {
     "functions": ["d3_TestBoxAgainstFrustum", "d3_UpdateViewFrustum"],
     "verdict": "stateless",
-    "reason": "Rebuilds the six view frustum planes and four corner rays from the viewport half sizes and projection distance, and tests a transformed box against them, returning the outside mask and widening the frame's near and far depth; plane data is recomputed from the viewport on each call."
+    "reason": "Rebuilds the six view frustum planes and four corner rays from the viewport half sizes and projection distance on each call and tests a transformed box against them, returning the outside mask and widening the frame's near and far depth."
   },
   {
     "functions": ["d3_SetFogEnabled", "d3_SetViewportAndProjection"],

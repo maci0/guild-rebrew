@@ -73,6 +73,6 @@ stateDiagram-v2
 
 ## Notes
 
-- The game computes the percentage in float and truncates. The model uses integer arithmetic, which can differ by one near a step.
-- There is one start tick and one duration for the whole client, so two timed prompts cannot count independently.
+- The game computes the percentage in float and truncates. The model's integer arithmetic can differ by one near a step.
+- The whole client has one start tick and one duration, so two timed prompts cannot count independently.
 - Same code in GOLD (0x004e53e0) and GOLDDETL (0x004d35c0).

@@ -5,7 +5,7 @@
   "parent": "map-engine3d-device",
   "subsystem": "engine3d",
   "kind": "fsm",
-  "summary": "Gold only: the display layer keeps a mode number at 0x14635ac. dd_ReleaseDisplayResources first steps an active mode down to its released base mode (4 to 3, 2 to 1) and then frees what that base mode owns: COM objects for the DirectDraw based modes 3 and 1, a GDI object for mode 0.",
+  "summary": "Gold only: the display layer keeps a mode number at 0x14635ac. dd_ReleaseDisplayResources first steps an active mode down to its released base mode (4 to 3, 2 to 1), then frees what that owns: COM objects for the DirectDraw based modes 3 and 1, a GDI object for mode 0.",
   "stateVar": "int at 0x14635ac (Gold)",
   "sources": [
     {

@@ -38,7 +38,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Not probing |  | initial | The three flags hold the result of the last probe. |  |
-| DirectDraw object needed |  | choice | The probe needs a DirectDraw object. When the game has none yet, dd_SelectDirectDrawDriver lists the display drivers and takes the only one, the one saved in the registry, or the one the player picks in a dialog. |  |
+| DirectDraw object needed |  | choice | The probe needs a DirectDraw object. If the game has none yet, dd_SelectDirectDrawDriver lists the display drivers and takes the only one, the one saved in the registry, or the player's pick in a dialog. |  |
 | Receiving modes |  | normal | DirectDraw calls back for each mode the display supports. |  |
 
 ## Transitions

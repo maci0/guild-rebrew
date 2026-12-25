@@ -618,9 +618,8 @@ unsigned int d2_ShowRoutingChooseGoodDialog(void* buildingArg, int a1, unsigned 
 #if !defined(REBREW_GOLD)
 #define ROUTE_VALUE(entry) ROUTE_FIELD(entry, 0x1e4, 0x1d4)
 #endif
-/* Builds the "choose good routing" dialog: one button per routed target of
- * every list node, plus an OK button, then pumps the frame delay until the
- * dialog closes and returns the picked target. */
+/* Builds the "choose good routing" dialog (one button per routed target of every list node, plus
+ * OK), then pumps the frame delay until the dialog closes and returns the picked target. */
 /* ADDRESS: GOLDTL 0x004bea00 */
 /* ADDRESS: GOLDDETL 0x004ac580 */
 /* ADDRESS: GOLDDE 0x004be180 */

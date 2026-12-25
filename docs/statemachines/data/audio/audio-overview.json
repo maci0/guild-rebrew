@@ -127,7 +127,7 @@
     {
       "id": "music-track-channel",
       "label": "Music track channel",
-      "doc": "One of the 10 music track slots in msx_Tracks. A slot is started by name, may wait behind the track that is still playing, fades in or out, and is closed when its stream ends or its fade out finishes.",
+      "doc": "One of the 10 music track slots in msx_Tracks. A slot is started by name, may wait behind the track still playing, fades in or out, and is closed when its stream ends or its fade out finishes.",
       "machine": "music-track-channel"
     },
     {
@@ -230,6 +230,6 @@
     }
   ],
   "notes": [
-    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+    "A map of the parts below, showing what activates each. Parts that run independently of each other can be active at the same time in the game; the map follows one at a time."
   ]
 }

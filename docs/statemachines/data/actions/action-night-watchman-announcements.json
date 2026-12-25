@@ -104,7 +104,7 @@
       "id": "s2",
       "label": "2 Wait for night call",
       "value": "2",
-      "doc": "Due time is today 22:30; the call is made at any tick with hour 22 or later and minutes 30 to 49."
+      "doc": "Due time is today 22:30; any tick with hour 22 or later and minutes 30 to 49 makes the call."
     },
     {
       "id": "cancelled",
@@ -207,7 +207,7 @@
         "gm_AddTime"
       ],
       "src": "he_RunNightWatchmanAnnouncements:125",
-      "doc": "The time is outside the night window (hour 22 or later, minutes 30 to 49). The watchman stays silent; the due time is set to now and gm_AddTime(&gm_GameTime, 0, 0, 1) runs, as in state 0."
+      "doc": "Outside the night window (hour 22 or later, minutes 30 to 49) the watchman stays silent; the due time is set to now and gm_AddTime(&gm_GameTime, 0, 0, 1) runs, as in state 0."
     },
     {
       "from": "cancelled",

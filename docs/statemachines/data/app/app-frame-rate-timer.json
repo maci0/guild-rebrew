@@ -5,7 +5,7 @@
   "parent": "app-engine-open",
   "subsystem": "app",
   "kind": "lifecycle",
-  "summary": "A timer callback, main_SampleFrameCounter, copies the number of frames counted by main_RunFrameLoop into main_FrameRate and resets the counter. The callback is registered when the engine opens and removed at shutdown.",
+  "summary": "A timer callback, main_SampleFrameCounter, copies the frames counted by main_RunFrameLoop into main_FrameRate and resets the counter. It is registered when the engine opens and removed at shutdown.",
   "sources": [
     {
       "function": "main_InitFrameProfile",

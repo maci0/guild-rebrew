@@ -161,7 +161,7 @@
       "calls": [
         "d3_BuildEulerRotationMatrix"
       ],
-      "doc": "Flakes fall and drift. They are kept in a box around the camera, so snow that leaves on one side comes back on the other. Loop from 0x0041683b to 0x00416a0b over the active count: x and y wrap by steps of 2.0 into -1..1 (0x0041685c, 0x004168db), z likewise (0x00416956), then the screen position and the streak end point are written to flake +0x18..+0x24.",
+      "doc": "Flakes fall and drift in a box around the camera, so snow leaving on one side comes back on the other. Loop from 0x0041683b to 0x00416a0b over the active count: x and y wrap by steps of 2.0 into -1..1 (0x0041685c, 0x004168db), z likewise (0x00416956), then the screen position and the streak end point are written to flake +0x18..+0x24.",
       "src": "0x00416585"
     }
   ],

@@ -5,7 +5,7 @@
   "parent": "ls-start-network-game",
   "subsystem": "loadsave",
   "kind": "flags",
-  "summary": "A bit set on the client that the server controls with commands. During a network start it tells the client its role and when to go. During play one bit says whether this client is the first in the server's list at the last round end.",
+  "summary": "A client bit set the server controls with commands. During a network start it tells the client its role and when to go. During play one bit says whether this client was first in the server's list at the last round end.",
   "stateVar": "nt_NetSyncFlags",
   "sources": [
     {

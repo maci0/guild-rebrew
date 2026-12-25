@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 929 636" width="929" height="636" role="img" aria-labelledby="t d" data-machine="amt-office-table-lifecycle" data-key="5235add0fff5" data-body="0 74 929 562">
-<title id="t">Office table lifecycle (reset, populate, save, load)</title><desc id="d">Lifecycle of the 42 entry office table (Aemter). It is reset to empty slots, filled once at game start or from a savegame, and written back on save. Each slot is 0x18 bytes: id, holder id, office role, applicant count, status, setter id.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 929 636" width="929" height="636" role="img" aria-labelledby="t d" data-machine="amt-office-table-lifecycle" data-key="eae5062de276" data-body="0 74 929 562">
+<title id="t">Office table lifecycle (reset, populate, save, load)</title><desc id="d">The 42 entry office table (Aemter) is reset to empty slots, filled once at game start or from a savegame, and written back on save. Each slot is 0x18 bytes: id, holder id, office role, applicant count, status, setter id.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

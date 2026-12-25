@@ -61,7 +61,7 @@ stateDiagram-v2
 | Header read, object spawned |  | normal | Name, two aux dwords by version, type and hidden marker. |  |
 | Hidden or model block | `1, 4` | normal | Flag bytes and model or LOD names. |  |
 | Position and rotation block | `2, 3` | normal | Shared tail of kinds 1 to 4. |  |
-| Kind 0 block | `0` | normal | The record holds a visibility flag byte, one dword, the position and two more vectors stored at +0x5c and +0x90. No rotation is read; the rotation set later is the one the spawned object already has. |  |
+| Kind 0 block | `0` | normal | The record holds a visibility flag byte, one dword, the position and two more vectors stored at +0x5c and +0x90. No rotation is read; the rotation set later is the spawned object's own. |  |
 | Light block | `5..8` | normal | Light slots, 7 per object. |  |
 | Unknown kind |  | normal | Reports "Unkown Object-Type in rd_object()!". |  |
 | Placeholder for an absent record |  | normal | The file marks the record as absent, so an empty node stands in for it. |  |
@@ -87,10 +87,10 @@ stateDiagram-v2
 | 11 | Light block | next |  | Child subtree | Missing light slots up to 7 are filled from the last one read. |  | `d3_GetSceneVersionSlotCount` `vfs_ReadDword` `vfs_ReadVec3` `d3_SetObjectRotation` `d3_SetNodePosition` `d3_SetObjectVisible` | `rd_object:292` |
 | 12 | Unknown kind | next |  | Child subtree | Nothing was read for the unknown kind. Rotation and position are still applied from the spawned object's fields and the reader goes on to the children. |  | `d3_SetObjectRotation` `d3_SetNodePosition` `d3_SetObjectVisible` | `rd_object:292` |
 | 13 | Placeholder for an absent record | next |  | Child subtree | The empty node has no data of its own and the reader goes on to the children. |  |  | `rd_object:313` |
-| 14 | Child subtree | next | `has_child` | Sibling chain | The object has children, which are read and attached below it. A root object that is not a placeholder is then registered with the scene. |  | `rd_object` `d3_AttachSceneNode` `d3_RegisterSceneObject` | `rd_object:315` |
+| 14 | Child subtree | next | `has_child` | Sibling chain | The object's children are read and attached below it. A root object that is not a placeholder is then registered with the scene. |  | `rd_object` `d3_AttachSceneNode` `d3_RegisterSceneObject` | `rd_object:315` |
 | 15 | Child subtree | next |  | Sibling chain | The object has no children. A root object that is not a placeholder is registered with the scene. |  | `d3_RegisterSceneObject` | `rd_object:317` |
 | 16 | Sibling chain | next | `placeholder && !has_child && !has_sibling` | Events and pick mask | An empty placeholder is freed and the call returns null. | `returned_object = 0` | `m_FreeTracked` | `rd_object:325` |
-| 17 | Sibling chain | next | `has_sibling` | Events and pick mask | More objects follow on the same level, which are read and chained to this one. A placeholder is registered with the scene. | `returned_object = 1` | `rd_object` `d3_AppendObjectSibling` `d3_RegisterSceneObject` | `rd_object:322` |
+| 17 | Sibling chain | next | `has_sibling` | Events and pick mask | More objects on the same level are read and chained to this one. A placeholder is registered with the scene. | `returned_object = 1` | `rd_object` `d3_AppendObjectSibling` `d3_RegisterSceneObject` | `rd_object:322` |
 | 18 | Sibling chain | next |  | Events and pick mask | No further object follows on this level. A placeholder that has children is registered with the scene. | `returned_object = 1` | `d3_RegisterSceneObject` | `rd_object:328` |
 | 19 | Events and pick mask | next |  | Not reading | Events are read from version 0x3a6c00a7. The pick mask is 0 for typed objects whose scene kind is not 2, 3 or 4 and -1 otherwise. With the resources argument set, the textures of up to three LODs are loaded. |  | `d3_ReadObjectEvents` `d3_LoadTextureSurface` | `rd_object:360` |
 

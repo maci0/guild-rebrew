@@ -5,7 +5,7 @@
   "parent": "map-engine3d-objects",
   "subsystem": "engine3d",
   "kind": "fsm",
-  "summary": "In battles a flag point is a scene object named in an order record. d3_UpdateConquerFlag keeps a flag model on it in step with the unit that holds the point: a new holder gets a fresh ub_FLUCHTFLAGGE (Fluchtflagge, escape flag) model with a waving animation and the colours of the holder's home building, and a point without holder loses its flag.",
+  "summary": "In battles a flag point is a scene object named in an order record. d3_UpdateConquerFlag keeps its flag model in step with the unit holding the point: a new holder gets a fresh ub_FLUCHTFLAGGE (Fluchtflagge, escape flag) model with a waving animation and the holder's home building colours; a point without holder loses its flag.",
   "sources": [
     {
       "function": "d3_UpdateConquerFlag",

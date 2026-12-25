@@ -5,7 +5,7 @@
   "parent": "ai-meister-building-update",
   "subsystem": "ai",
   "kind": "fsm",
-  "summary": "Bit 0x100 of the Meister flags at +0x1b4 makes a workshop Meister drop his remembered product (+0x1bc) exactly once when the clock reaches hour 8 and once at hour 13. In all other hours the bit is cleared. ai_StartMeisterProduction and ai_RunWorkshopMaster contain the same code.",
+  "summary": "Bit 0x100 of the Meister flags at +0x1b4 makes a workshop Meister drop his remembered product (+0x1bc) exactly once in hour 8 and once in hour 13. In all other hours the bit is cleared. ai_StartMeisterProduction and ai_RunWorkshopMaster contain the same code.",
   "stateVar": "meister+0x1b4 bit 0x100",
   "sources": [
     {

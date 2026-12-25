@@ -154,7 +154,7 @@
     "RELOC match, so the C source is the evidence. Addresses: GOLD 0x00486180, GOLDDE 0x00486190, GOLDTL 0x00485650 and GOLDDETL 0x00474600.",
     "ai_CollectGoodsResources:51 prices an armor request with ai_WeaponGoodsIds[j], the weapon id at the same index, not with the armor id.",
     "The function does not reset ai_ResourceCount and does not check the 0x80 row limit of ai_ResourceRequests.",
-    "Callers confirmed natively: ai_CalcMeisterWache 0x00480370 (after zeroing both counters at 0x00480364 and 0x0048036a, followed by ai_PlanMeisterSupplies, ai_ArmMeisterWorkers, ai_MeisterCollectTrans and ai_MeisterTrade at 0x00480395), ai_CalcMeisterDiebe 0x0048144b and ai_CalcMeisterRaeuber 0x00482407. Only these call sites were read in the three callers. The rest of those functions is not covered here.",
+    "Callers confirmed natively: ai_CalcMeisterWache 0x00480370 (after zeroing both counters at 0x00480364 and 0x0048036a, followed by ai_PlanMeisterSupplies, ai_ArmMeisterWorkers, ai_MeisterCollectTrans and ai_MeisterTrade at 0x00480395), ai_CalcMeisterDiebe 0x0048144b and ai_CalcMeisterRaeuber 0x00482407. Only these call sites were read; the rest of the three callers is not covered here.",
     "ai_PlanMeisterSupplies rewrites entries of ai_WeaponGoodsIds (ai_PlanMeisterSupplies:32), so the lists are not constant. That function is outside this assignment."
   ]
 }

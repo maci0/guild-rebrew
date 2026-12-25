@@ -42,7 +42,7 @@ stateDiagram-v2
 | Idle |  | initial | No deed is being judged. |  |
 | Is it against the law? |  | choice | The law entry of the deed kind is compared with the deed parameter. Laws can be changed by office holders, so the same deed is not always a crime. |  |
 | Was it noticed? |  | choice | The culprit can get away unseen. |  |
-| Straftat recorded |  | normal | The crime is on record with time, culprit, victim, place and the initial evidence count of the law entry. The id of the request is returned. |  |
+| Straftat recorded |  | normal | The crime is on record with time, culprit, victim, place and the law entry's initial evidence count. The request id is returned. |  |
 | Nothing recorded |  | normal | The deed has no consequences. The function returned -1. |  |
 
 ## Transitions

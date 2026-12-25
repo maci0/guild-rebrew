@@ -95,7 +95,7 @@
     "functions": ["gm_ChangeBuildingRoom"],
     "verdict": "part-of",
     "machine": "gebaeude-visit",
-    "reason": "Sets the current room of the visited building and asks the room loop of gebaeude-visit to close and reload. Also a source of d3-camera-edge-preset-view: it resets both view indices to 0."
+    "reason": "Sets the visited building's current room and asks the room loop of gebaeude-visit to close and reload. Also a source of d3-camera-edge-preset-view: resets both view indices to 0."
   },
   {
     "functions": ["gm_CheckMissionCondition"],

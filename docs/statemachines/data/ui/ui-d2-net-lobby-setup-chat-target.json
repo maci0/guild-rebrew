@@ -5,7 +5,7 @@
   "parent": "ui-d2-net-lobby-setup",
   "subsystem": "ui",
   "kind": "fsm",
-  "summary": "Selection of the player who receives private chat lines (d2_NetLobbySelectedPlayerId). Clicking a player row toggles its control. A set control selects that player, a cleared control selects nobody. All other row controls are cleared.",
+  "summary": "Selection of the player who receives private chat lines (d2_NetLobbySelectedPlayerId). Clicking a player row toggles its control: set selects that player, cleared selects nobody. All other row controls are cleared.",
   "stateVar": "d2_NetLobbySelectedPlayerId (0x779c40)",
   "sources": [
     {
@@ -100,6 +100,6 @@
   ],
   "notes": [
     "The loop that clears the other rows runs from 0x00592ece to 0x00592ef7.",
-    "The selection is reset to -1 on entry to d2_RunNetLobbySetup (0x0059273e). A list refresh after a scene change does not reset it in this function."
+    "d2_RunNetLobbySetup resets the selection to -1 on entry (0x0059273e), but not on a list refresh after a scene change."
   ]
 }

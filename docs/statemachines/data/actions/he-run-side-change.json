@@ -86,7 +86,7 @@
       "id": "cx",
       "label": "-1/-2 Cancel requested",
       "value": "-1, -2",
-      "doc": "A cancel or abort request is stored in action_state and is handled on the next call. Any negative action_state frees the record on the next call."
+      "doc": "A cancel or abort request is stored in action_state. The next call frees the record on any negative value."
     },
     {
       "id": "freed",
@@ -101,7 +101,7 @@
       "to": "cx",
       "event": "cancel",
       "src": "0x0055a947",
-      "doc": "Someone outside the handler asks the action to stop: the game cancels it (-1) or the entity's actions are cleared (-2)."
+      "doc": "Code outside the handler requests a stop: the game cancels it (-1) or the entity's actions are cleared (-2)."
     },
     {
       "from": "cx",

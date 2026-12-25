@@ -42,7 +42,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The function has not been called yet, so nothing of this dialog is on screen. |  |
-| Dialog loop |  | normal | The debug window is on screen with its seven buttons and a small map picture of the current scene. Frame mask is the saved main_LoopFlags. Cell types 0, 10 and 13 are drawn red (13 with blue 0xff), 12 green, 11 green with red 0x60, others grey from the per cell data byte (its meaning is not named here). |  |
+| Dialog loop |  | normal | The debug window shows its seven buttons and a small map picture of the current scene. Frame mask is the saved main_LoopFlags. Cell types 0, 10 and 13 are drawn red (13 with blue 0xff), 12 green, 11 green with red 0x60, others grey from the per cell data byte (its meaning is not named here). |  |
 | Closed |  | final | The debug window is removed. |  |
 
 ## Transitions
@@ -54,7 +54,7 @@ stateDiagram-v2
 | 2 | Dialog loop | btn-script |  | Dialog loop | Shows how much memory the scripts use. | `opened = 2` | `d2_ShowScriptMemory` | `d2_RunSceneChecker:41` |
 | 3 | Dialog loop | btn-memory |  | Dialog loop | Shows general memory statistics. | `opened = 3` | `d2_ShowMemoryStats` | `d2_RunSceneChecker:44` |
 | 4 | Dialog loop | btn-market |  | Dialog loop | Shows the storage (Lager) inventory debug view. | `opened = 4` | `d2_ShowLagerInventoryDebug` | `d2_RunSceneChecker:47` |
-| 5 | Dialog loop | btn-theatre |  | Dialog loop | Lets the developer pick and play a cutscene. The form is hidden while the sub view runs. The same holds for the potions and player buttons. | `opened = 5` | `d2_SetFormVisibility` `d2_RunTheatreCutscenePicker` | `d2_RunSceneChecker:50` |
+| 5 | Dialog loop | btn-theatre |  | Dialog loop | Lets the developer pick and play a cutscene. The form is hidden while the sub view runs, as for the potions and player buttons. | `opened = 5` | `d2_SetFormVisibility` `d2_RunTheatreCutscenePicker` | `d2_RunSceneChecker:50` |
 | 6 | Dialog loop | btn-potions |  | Dialog loop | Shows object counts per player. | `opened = 6` | `d2_SetFormVisibility` `d2_ShowPlayerObjektCounts` | `d2_RunSceneChecker:55` |
 | 7 | Dialog loop | btn-player |  | Dialog loop | Shows what the characters are currently doing. | `opened = 7` | `d2_SetFormVisibility` `d2_ShowCharacterActionDebug` | `d2_RunSceneChecker:60` |
 | 8 | Dialog loop | right-click |  | Dialog loop | The developer dismisses the tool with the right mouse button. | `close_requested = 1` |  | `d2_RunSceneChecker:114` |

@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1410 388" width="1410" height="388" role="img" aria-labelledby="t d" data-machine="cut-combat-hover-cursor" data-key="e8c15eeca557" data-body="0 74 1410 314">
-<title id="t">Mouse pointer on the battle map</title><desc id="d">The mouse pointer shows what a click would do with the selected fighters. It is worked out anew every frame.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1410 388" width="1410" height="388" role="img" aria-labelledby="t d" data-machine="cut-combat-hover-cursor" data-key="c9379d04b15b" data-body="0 74 1410 314">
+<title id="t">Mouse pointer on the battle map</title><desc id="d">The mouse pointer shows what a click would do with the selected fighters. It is recomputed every frame.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

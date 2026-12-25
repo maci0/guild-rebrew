@@ -1,7 +1,7 @@
 # Workflow checks
 
 [AGENTS.md](../AGENTS.md) owns project rules. This checklist covers mistakes that
-repeatedly invalidated otherwise plausible work.
+repeatedly invalidated plausible work.
 
 ## Before editing
 

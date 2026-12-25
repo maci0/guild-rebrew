@@ -268,7 +268,7 @@
         "arm_t = -1",
         "press_t = 0"
       ],
-      "doc": "The double click window ran out while the button was down. The press time is cleared and restarts at the next update, so this press is treated as a first press.",
+      "doc": "The double click window ran out while the button was down. The press time is cleared and restarts at the next update, so this counts as a first press.",
       "src": "0x00411c6d"
     },
     {

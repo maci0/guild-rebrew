@@ -86,7 +86,7 @@
     {
       "id": "checking",
       "label": "Run member checks",
-      "doc": "The whole group is here. Every member is tested before any of them is allowed to change the world. Walks from the packet after the head until a packet of type 6. The loop stops early on the first failing check.",
+      "doc": "The whole group is here. Every member is tested before any may change the world. Walks from the packet after the head until a packet of type 6. The loop stops at the first failing check.",
       "kind": "choice",
       "machine": "cm-chain-check-dispatch"
     },
@@ -177,7 +177,7 @@
   ],
   "notes": [
     "cm_CheckCommandGroup returns 1 on both paths, so the 'returned 0' branch of the callers never runs.",
-    "If a check fails, the loop in cm_CheckCommandGroup exits through its condition and jumps to the error path without visiting the remaining members.",
+    "If a check fails, the loop in cm_CheckCommandGroup exits through its condition to the error path without visiting the remaining members.",
     "The checks run before any member executes, so a later member is validated against the state before the earlier members changed it."
   ]
 }

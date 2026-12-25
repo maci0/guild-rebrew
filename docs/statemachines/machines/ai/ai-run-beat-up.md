@@ -33,7 +33,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Order stored, not executed |  | initial | The selector has stored the order records for this method in the entity record. Nothing has been sent to the game yet. |  |
-| Beating ordered |  | normal | The beating is on its way (log tag 'pruegel'). The method's drive effects are scaled by the factor in the order. |  |
+| Beating ordered |  | normal | The beating is on its way (log tag 'pruegel'). The order's factor scales the method's drive effects. |  |
 | Rejected |  | normal | The order does not fit this routine or its target no longer exists. Nothing was sent and the turn is wasted. |  |
 
 ## Transitions

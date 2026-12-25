@@ -3,12 +3,10 @@
 #include "Develop/Units/d3/d3_object.h"
 /* clang-format on */
 
-/* Finish the animation parked on the object. A fresh clip is started when
- * none is running and the event has no follow-up; otherwise the clip is
- * closed and the call returns -1. The flag-clear path reloads the clip
- * into its own local and branches to the byte return on the nonzero
- * side: that is what keeps the null test, the far jne back to the byte
- * return, and a separate copy of the -1 epilogue. */
+/* Finish the animation parked on the object. A fresh clip is started when none is running and the
+ * event has no follow-up; otherwise the clip is closed and the call returns -1. The flag-clear path
+ * reloads the clip into its own local and branches to the byte return on the nonzero side: that
+ * keeps the null test, the far jne back to the byte return, and a separate copy of the -1 epilogue. */
 
 /* ADDRESS: GOLDTL 0x00404f60 */
 /* ADDRESS: GOLDDETL 0x00404370 */

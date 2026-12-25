@@ -5,7 +5,7 @@
   "parent": "cut-combat-tactical-loop",
   "subsystem": "cutscenes",
   "kind": "fsm",
-  "summary": "Lets the player pull a frame around his fighters, gives an order with a left click and drops the selection with a right click. Selected fighters are tinted.",
+  "summary": "Lets the player pull a frame around his fighters, order with a left click and drop the selection with a right click. Selected fighters are tinted.",
   "sources": [
     {
       "function": "cut_UpdateCombatSelectionBox",

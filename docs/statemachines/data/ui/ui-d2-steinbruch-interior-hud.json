@@ -5,7 +5,7 @@
   "parent": "map-ui-workshops",
   "subsystem": "ui",
   "kind": "dispatcher",
-  "summary": "Frame loop of the quarry and mine interior. Registers contact hotspots while UI flag 0x200 is set and routes a click on one of them to the matching dialog.",
+  "summary": "Frame loop of the quarry and mine interior. Registers contact hotspots while UI flag 0x200 is set and routes a click on one to its dialog.",
   "stateVar": "sv_ClickedObjekt",
   "sources": [
     {
@@ -84,7 +84,7 @@
     {
       "id": "click-training",
       "label": "Click ob_ZIELSCHEIBE or ob_STROHPUPPE (target or straw dummy)",
-      "doc": "The player clicks the room object or contact point ob_ZIELSCHEIBE or ob_STROHPUPPE (target or straw dummy). The hotspots exist only when gm_QueryEntities finds upgrade 0x34 (target) or 0x35 (straw dummy) in the building."
+      "doc": "The player clicks the room object or contact point ob_ZIELSCHEIBE or ob_STROHPUPPE (target or straw dummy). The hotspots exist only when gm_QueryEntities finds upgrade 0x34 or 0x35 respectively in the building."
     },
     {
       "id": "returned",
@@ -97,7 +97,7 @@
     {
       "id": "idle",
       "label": "Frame loop: hotspots registered",
-      "doc": "The player is in the room and can click the labelled objects and contact points. Each frame registers the status text hotspots and compares sv_ClickedObjekt with the returned handles. Loop flags 0x67fff."
+      "doc": "The player can click the room's labelled objects and contact points. Each frame registers the status text hotspots and compares sv_ClickedObjekt with the returned handles. Loop flags 0x67fff."
     },
     {
       "id": "in-lager",
@@ -313,7 +313,7 @@
     }
   ],
   "notes": [
-    "The locals that hold hotspot handles start at 0 and keep the last registered handle. A click only matches a handle that was registered in this or an earlier frame, so the guards here use the flag test of the registering frame.",
+    "The locals holding hotspot handles start at 0 and keep the last registered handle. A click only matches a handle registered in this or an earlier frame, so the guards here use the flag test of the registering frame.",
     "d3_UpdateBuildingInteriorState runs every frame before the click test."
   ]
 }

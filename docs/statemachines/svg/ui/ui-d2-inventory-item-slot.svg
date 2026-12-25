@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 703 586" width="703" height="586" role="img" aria-labelledby="t d" data-machine="ui-d2-inventory-item-slot" data-key="1012bf4c866a" data-body="0 74 703 512">
-<title id="t">Inventory panel item slot</title><desc id="d">One of six item buttons of the inventory panel. A slot binds to an item instance carried by the shown person, shows its count, greys out while a special item is in use, and is removed when the item is gone.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 703 586" width="703" height="586" role="img" aria-labelledby="t d" data-machine="ui-d2-inventory-item-slot" data-key="757aeaedd4bc" data-body="0 74 703 512">
+<title id="t">Inventory panel item slot</title><desc id="d">One of six item buttons of the inventory panel. A slot binds to an item instance the shown person carries, shows its count, greys out while a special item is in use, and disappears with the item.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

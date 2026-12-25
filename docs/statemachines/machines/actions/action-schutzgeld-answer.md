@@ -4,7 +4,7 @@ Generated from [`data/actions/action-schutzgeld-answer.json`](../../data/actions
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md) / [Schutzgeld (protection money) action](action-schutzgeld.md)
 
-The answer to a protection money demand, kept in f_b8 of the Schutzgeld action record. State 2 of the action writes it for computer owners, the owner's dialog action writes it for human owners, and state 3 and 4 read it. Kind 0x62 is HE_SCHUTZGELD (protection money) in he_ActionNames.
+The answer to a protection money demand, kept in f_b8 of the Schutzgeld action record (kind 0x62, HE_SCHUTZGELD, protection money, in he_ActionNames). State 2 of the action writes it for computer owners, the owner's dialog action for human owners, and state 3 and 4 read it.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/action-schutzgeld-answer)
 
@@ -85,4 +85,4 @@ stateDiagram-v2
 
 ## Notes
 
-- The dialog handler does not check the current value of f_b8 before writing it; the b2 source state reflects the only path on which the dialog is created.
+- The dialog handler does not check the value of f_b8 before writing it; the b2 source state reflects the only path that creates the dialog.

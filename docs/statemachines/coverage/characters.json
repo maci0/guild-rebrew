@@ -62,7 +62,7 @@
   {
     "functions": ["ch_PlayRandomGesture"],
     "verdict": "lookup",
-    "reason": "A random roll selects one entry of a fixed gesture list and queues it; no state is kept between calls."
+    "reason": "Randomly selects one entry of a fixed gesture list and queues it; keeps no state between calls."
   },
   {
     "functions": ["ch_QueueStandUpAnimation"],

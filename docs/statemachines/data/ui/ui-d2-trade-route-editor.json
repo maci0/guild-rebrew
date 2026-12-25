@@ -213,7 +213,7 @@
         "d2_UpdateCityScrollMap"
       ],
       "src": "0x004c00b3",
-      "doc": "The player clicks a town that is not yet a stop; it becomes the candidate for a new stop."
+      "doc": "The player clicks a town that is not yet a stop; it becomes the candidate for one."
     },
     {
       "from": "picked",
@@ -374,7 +374,7 @@
     }
   ],
   "notes": [
-    "Transitions were read from the GOLDTL native code; the C body in the repository agrees with the native control flow where it was compared.",
+    "Transitions were read from the GOLDTL native code; where compared, the repository's C body agrees with its control flow.",
     "Route points can be removed inside d2_EditRoutePointDialog; the points counter here does not model that.",
     "d2_UpdateRouteMapControlStates, d2_UpdateAllRoutePointImages and d2_PollRadioSlots run every frame.",
     "Addresses: GOLD 0x004bf5b0, GOLDDE 0x004bf5b0, GOLDTL 0x004bfe00 and GOLDDETL 0x004ad980."

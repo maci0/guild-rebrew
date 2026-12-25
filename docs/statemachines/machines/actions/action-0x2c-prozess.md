@@ -98,7 +98,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Court trial: create decision (kind 0x2c)](he-start-court-trial.md): Create handler of the court trial (Prozess) action. It gives the trial a date one day ahead, rejects a second accusation by the same accuser at the same court and queues the trial behind trials already scheduled there. Kind 0x2c is HE_PROZESS (trial) in he_ActionNames. Create step of the parent machine action-0x2c-prozess.
+- [Court trial: create decision (kind 0x2c)](he-start-court-trial.md): Create handler of the court trial (Prozess) action, kind 0x2c, HE_PROZESS (trial) in he_ActionNames. It dates the trial one day ahead, rejects a second accusation by the same accuser at the same court and queues the trial behind trials already scheduled there. Create step of action-0x2c-prozess.
 
 ## Notes
 

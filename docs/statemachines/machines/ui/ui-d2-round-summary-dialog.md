@@ -73,7 +73,7 @@ stateDiagram-v2
 | 9 | Scroll open | frame |  | Scroll open | The player is still reading. The scroll animation is advanced. |  | `d2_UpdateScrollPerga` | `0x00541e95` |
 | 10 | Fold counters | automatic | `debt_due` | Debt cutscene | The costs of the round could not be covered, so the debt cutscene is started. | `debt_cutscene = 1` | `gm_CheckAndCollectEntityDebt` `d2_ReleaseOverlaySprite` `cut_ExecuteCutscene` | `0x00541f3f` |
 | 11 | Fold counters | automatic |  | Done | The costs of the round were covered. Nothing else happens. |  | `gm_CheckAndCollectEntityDebt` | `0x00541f3f` |
-| 12 | Debt cutscene | automatic | `pending_flag` | Done | The cutscene flagged the dynasty for a reset, so the player's dynasty slot is reset. The code does not say more about what the flag stands for. d2_RoundSummaryPendingFlag is cleared afterwards. | `dynasty_reset = 1` | `gm_ResetDynastySlot` | `0x00541fc4` |
+| 12 | Debt cutscene | automatic | `pending_flag` | Done | The cutscene flagged the player's dynasty slot for a reset, so it is reset. The code does not say more about the flag's meaning. d2_RoundSummaryPendingFlag is cleared afterwards. | `dynasty_reset = 1` | `gm_ResetDynastySlot` | `0x00541fc4` |
 | 13 | Debt cutscene | automatic |  | Done | The cutscene ended without the reset flag. |  |  | `0x00541fdb` |
 
 ## Events

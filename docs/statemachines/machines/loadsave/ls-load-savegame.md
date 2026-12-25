@@ -274,7 +274,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [ls_LoadSavegameHeader](ls-load-savegame-header.md): Reads the save header field by field. The first dword is the format version and decides which later fields exist. The header also carries the 160 by 120 preview picture shown in the load dialog.
+- [ls_LoadSavegameHeader](ls-load-savegame-header.md): Reads the save header field by field. The first dword is the format version and decides which later fields exist. The header also carries the load dialog's 160 by 120 preview picture.
 - [Preset character slot state on load](ls-avatar-slot-restore.md): While ls_LoadAvatarStates reads the saved avatar list, each of the 32 preset character slots is first marked unseen. A saved record with the slot's key restores its state. Slots that no record named end with state 0.
 
 ## Notes
@@ -282,5 +282,5 @@ stateDiagram-v2
 - ls_FileVersion is the save format version in every gate, in ls_WaitAndLoadNetSave too. The source of ls_LoadSavegame keeps two address names: g_76f920 is the header buffer and g_76f924 its flag byte.
 - The loaders are opaque steps here. ls_LoadCharacter and ls_LoadActionsAndEvents, ls_LoadCommandQueue and ls_LoadRenderSlots (reached through ls_LoadTabAndWeatherState) were not used as evidence beyond their call sites.
 - On the short save path the file is closed twice when gm_RebuildLoadedReferences fails (ls_LoadSavegame:80, ls_LoadSavegame:84).
-- ls_LoadNetworkGame calls this function with a second argument 5 through a cast (ls_LoadNetworkGame:31). The function takes one parameter.
+- ls_LoadNetworkGame passes a second argument 5 through a cast (ls_LoadNetworkGame:31). The function takes one parameter.
 - GOLD 0x0051c980 and GOLDDETL 0x0050abf0 build the same body, status RELOC.

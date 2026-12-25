@@ -4,7 +4,7 @@ Generated from [`data/actions/he-start-action0x90.json`](../../data/actions/he-s
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md) / [Action 0x90 fog of horror pulses](action-0x90-building-aura.md)
 
-Create handler of action kind 0x90, the cemetery's "fog of horror". Only one such action may exist per target building; otherwise the action spawns a kind 0x91 action, the acting house pays action points and the action is armed. Create step of the parent machine action-0x90-building-aura.
+Create handler of action kind 0x90, the cemetery's "fog of horror". Only one such action may exist per target building; otherwise the action spawns a kind 0x91 action, the acting house pays action points and the action is armed. Create step of action-0x90-building-aura.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/he-start-action0x90)
 
@@ -36,7 +36,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Record filled, action_state 0 |  | initial | The game has just accepted the request and reserved an action slot; nothing specific to this action has happened yet. he_CreateEventFromRequest has copied the request into a free slot, set action_state 0 and pending_command_id -1. |  |
-| 0 Untouched (hold flag) | `0` | final | The record is on hold, so the handler only resets action_state and leaves the rest alone. action_state was still rewritten to 0 at he_StartAction0x90:6. |  |
+| 0 Untouched (hold flag) | `0` | final | The record is on hold, so the handler only rewrites action_state to 0 (he_StartAction0x90:6). |  |
 | -1 Cancel requested | `-1` | final | The building already has an action of this kind running, so the new one cancels itself. |  |
 | 0 Requested | `0` | final | The action is running on the target building: its companion kind 0x91 action has been requested and the acting house has paid the cost in action points, which grows with the two level fields. Due time now + 5 minutes. f_b8 = 0, f_b4 and f_b0 are clamped to at most 2, the acting house loses (f_b4 + 2) * (f_b0 + 2) action points. |  |
 
@@ -46,7 +46,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Record filled, action_state 0 | create | `hold` | 0 Untouched (hold flag) | The record is flagged as on hold, so this side skips the whole setup. |  |  | `he_StartAction0x90:7` |
 | 1 | Record filled, action_state 0 | create | `other_exists` | -1 Cancel requested | Only one action of this kind may run per building; the newcomer is cancelled. | `requested_state = -1` | `he_StartHandlungSearch` `he_fn_Handlung` `cm_SendSetHE` | `he_StartAction0x90:11` |
-| 2 | Record filled, action_state 0 | create |  | 0 Requested | The cast goes ahead: the companion action that he_UpdateNecromancerFog runs is spawned and the caster pays action points. The exact spell name is not confirmed. The request sent with cm_SendCopyEntityData has kind 0x91 (the action run by he_UpdateNecromancerFog), code 0xa, this action's serial and f_b0. | `requested_state = 0` | `he_StartHandlungSearch` `he_fn_Handlung` `cm_SendCopyEntityData` `gm_ModifyHealth` `gm_AddTime` `cm_SendSetHE` | `he_StartAction0x90:17` |
+| 2 | Record filled, action_state 0 | create |  | 0 Requested | The cast goes ahead: the caster pays action points and cm_SendCopyEntityData requests the companion action, kind 0x91 (run by he_UpdateNecromancerFog), with code 0xa, this action's serial and f_b0. The exact spell name is not confirmed. | `requested_state = 0` | `he_StartHandlungSearch` `he_fn_Handlung` `cm_SendCopyEntityData` `gm_ModifyHealth` `gm_AddTime` `cm_SendSetHE` | `he_StartAction0x90:17` |
 
 ## Events
 

@@ -5,7 +5,7 @@
   "parent": "cut-cutscene-scheduler",
   "subsystem": "cutscenes",
   "kind": "sequence",
-  "summary": "At the end of a round the game plays all cutscenes marked with flag 1 for the local player, one after another in the order in which they were created. Events the player does not take part in are dropped.",
+  "summary": "At the end of a round the game plays all cutscenes marked with flag 1 for the local player, one after another in order of creation. Events without the player are dropped.",
   "sources": [
     {
       "function": "cut_RunPendingCutscenes",

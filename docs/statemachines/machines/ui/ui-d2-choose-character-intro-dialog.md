@@ -42,7 +42,7 @@ stateDiagram-v2
 | Not open |  | initial | The function has not been called yet, so nothing of it is on screen. |  |
 | Options shown |  | normal | Texts 0x1adf, 0x1ae0 when a mission is selected, and 0x1ae1 with a two item radio group. |  |
 | Returned 1 |  | final | The player pressed accept or Enter, whatever radio item is selected. The wizard then opens the parent profession selection. |  |
-| Returned 0 |  | final | The player pressed the cancel button, whatever radio item is selected. The wizard reads it as the direct profession choice. |  |
+| Returned 0 |  | final | The player pressed cancel, whatever radio item is selected. The wizard reads it as the direct profession choice. |  |
 | Returned -1 |  | final | The player wants to go one step back in the wizard. |  |
 
 ## Transitions

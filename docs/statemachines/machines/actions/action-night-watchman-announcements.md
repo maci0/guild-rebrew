@@ -45,7 +45,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | 0 Wait for opening hour | `0` | initial | The night watchman waits to call out the start of the working day. he_StartNightWatchmanAnnouncements sets both timestamps to now, +0xac to gm_RandomMod(5) - 5 (the sound channel id) and the due hour to the season's opening hour. |  |
 | 1 Wait for closing hour | `1` | normal | Due time is today at the closing hour. |  |
-| 2 Wait for night call | `2` | normal | Due time is today 22:30; the call is made at any tick with hour 22 or later and minutes 30 to 49. |  |
+| 2 Wait for night call | `2` | normal | Due time is today 22:30; any tick with hour 22 or later and minutes 30 to 49 makes the call. |  |
 | -1 / -2 Cancelled | `-1` | normal | The action has ended or was called off. It has no further effect on the game and the next tick releases its record. |  |
 | Freed |  | final | The night watchman has made his last call or the day has changed. he_FreeAction released the record. |  |
 
@@ -59,7 +59,7 @@ stateDiagram-v2
 | 3 | 1 Wait for closing hour | tick | `close_hour` | 2 Wait for night call | Evening lines chosen by the closing hour (19, 20 with a season 2 variant, 21). Due time = today 0x16:0x1e. | `announced += hud` | `gm_GetSeason` `d3snd_QueueSound` `gm_RandomMod` | `he_RunNightWatchmanAnnouncements:120` |
 | 4 | 1 Wait for closing hour | tick |  | 1 Wait for closing hour | It is not closing time yet. The watchman stays silent; the due time is set to now and gm_AddTime(&gm_GameTime, 0, 0, 1) runs, as in state 0. |  | `gm_AddTime` | `he_RunNightWatchmanAnnouncements:73` |
 | 5 | 2 Wait for night call | tick | `night_window` | Freed | Signal sound and, with voice_roll, NACHTWAECHTER_NACHTS_ENDE. | `announced += hud` | `d3snd_QueueSound` `gm_RandomMod` `he_FreeAction` | `he_RunNightWatchmanAnnouncements:133` |
-| 6 | 2 Wait for night call | tick |  | 2 Wait for night call | The time is outside the night window (hour 22 or later, minutes 30 to 49). The watchman stays silent; the due time is set to now and gm_AddTime(&gm_GameTime, 0, 0, 1) runs, as in state 0. |  | `gm_AddTime` | `he_RunNightWatchmanAnnouncements:125` |
+| 6 | 2 Wait for night call | tick |  | 2 Wait for night call | Outside the night window (hour 22 or later, minutes 30 to 49) the watchman stays silent; the due time is set to now and gm_AddTime(&gm_GameTime, 0, 0, 1) runs, as in state 0. |  | `gm_AddTime` | `he_RunNightWatchmanAnnouncements:125` |
 | 7 | -1 / -2 Cancelled | tick |  | Freed | The ended action is cleaned up and its record is released. |  | `he_FreeAction` | `he_RunNightWatchmanAnnouncements:137` |
 | 8 | 0 Wait for opening hour | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunNightWatchmanAnnouncements:135` |
 | 9 | 1 Wait for closing hour | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunNightWatchmanAnnouncements:135` |

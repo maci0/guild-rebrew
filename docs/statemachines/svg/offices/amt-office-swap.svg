@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 984 890" width="984" height="890" role="img" aria-labelledby="t d" data-machine="amt-office-swap" data-key="a323d97fe31a" data-body="0 74 984 816">
-<title id="t">Office swap between two holders</title><desc id="d">A third character makes two office holders of the same group and level exchange their seats. The request costs the initiator 6 of his action points. For the local player the caller waits for the command result.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 984 890" width="984" height="890" role="img" aria-labelledby="t d" data-machine="amt-office-swap" data-key="e2c7b9a98de2" data-body="0 74 984 816">
+<title id="t">Office swap between two holders</title><desc id="d">A third character makes two office holders of the same group and level exchange seats, at a cost of 6 of his action points. For the local player the caller waits for the command result.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

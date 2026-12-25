@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1377 816" width="1377" height="816" role="img" aria-labelledby="t d" data-machine="entity-kind-lifecycle" data-key="b258bf5fa429" data-body="0 74 1377 742">
-<title id="t">Character kind changes</title><desc id="d">The kind byte at character +2 says what a person is: human player, computer dynasty, ordinary citizen, newborn. This machine collects the kind changes made by the yearly update, by inheritance, by succession after the death of a player character and by the loss of a player dynasty.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1377 816" width="1377" height="816" role="img" aria-labelledby="t d" data-machine="entity-kind-lifecycle" data-key="98676e0befd7" data-body="0 74 1377 742">
+<title id="t">Character kind changes</title><desc id="d">The kind byte at character +2 says what a person is: human player, computer dynasty, ordinary citizen, newborn. This machine collects the kind changes made by the yearly update, inheritance, succession after a player character's death and the loss of a player dynasty.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

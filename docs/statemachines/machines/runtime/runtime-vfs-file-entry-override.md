@@ -4,7 +4,7 @@ Generated from [`data/runtime/runtime-vfs-file-entry-override.json`](../../data/
 
 [Atlas](../../README.md) / [runtime](README.md) / [All systems of the game](../app/game-systems.md) / [Runtime services overview](runtime-overview.md) / [Engine runtime bring-up and teardown](runtime-engine-lifecycle.md) / [Virtual file system lifecycle](runtime-vfs-lifecycle.md) / [Mount of one path](runtime-vfs-mount-path.md) / [Directory node lifecycle](runtime-vfs-dir-node-lifecycle.md)
 
-When the same file name is offered more than once, vfs_AddFile decides which copy the game will read: the loose file on disk or a member of one of the archives. The newer date wins, an archive listed earlier in the extension table wins over a later one, a loose file wins a tie, and a file the game has written carries the highest date, so only an archive that ranks before its kept archive number can take it back.
+When the same file name is offered more than once, vfs_AddFile decides which copy the game will read: the loose file on disk or an archive member. The newer date wins, an archive listed earlier in the extension table wins over a later one, a loose file wins a tie, and a file the game has written carries the highest date, so only an archive ranking before its kept archive number can take it back.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/runtime-vfs-file-entry-override)
 
@@ -76,7 +76,7 @@ stateDiagram-v2
 | 14 | Written by the game | open-write |  | Written by the game | The game writes the same file again. |  |  | `0x0043047b` |
 | 15 | Written by the game | add | `new_packed && new_archive < archive` | Archive member | A member of an archive that ranks before the kept archive number takes the entry back, and reads go to the archive again. | `date = new_date`<br>`archive = new_archive`<br>`replaced = 1` |  | `0x0042ea14` |
 | 16 | Written by the game | add | `!new_packed && new_archive < archive` | Loose file on disk | The written file kept the archive number of the member it replaced. A loose file offer with archive number 0 ranks before it and takes the entry, with its own date. | `date = new_date`<br>`archive = 0`<br>`replaced = 1` |  | `0x0042ea14` |
-| 17 | Written by the game | add |  | Written by the game | No scan result is newer than the highest date value and the archive number of the offer is not lower than the stored one, so the written file stays. | `replaced = 0` |  | `0x0042ea19` |
+| 17 | Written by the game | add |  | Written by the game | No scan result is newer than the highest date value and the offer's archive number is not lower than the stored one, so the written file stays. | `replaced = 0` |  | `0x0042ea19` |
 | 18 | Loose file on disk | remove |  | Name unknown | The file is deleted from disk and from the directory table. | `replaced = 0` | `remove` | `vfs_RemoveFile:21` |
 | 19 | Written by the game | remove |  | Name unknown | A file the game wrote, such as a save game, is deleted again. | `replaced = 0` | `remove` | `vfs_RemoveFile:21` |
 | 20 | Archive member | remove |  | Archive member | Archive members cannot be deleted. The call reports failure. | `replaced = 0` |  | `vfs_RemoveFile:9` |

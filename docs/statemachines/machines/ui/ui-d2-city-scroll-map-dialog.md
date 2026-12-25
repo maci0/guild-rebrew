@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-city-scroll-map-dialog.json`](../../data/ui/ui-d2
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md)
 
-Scrollable Landkarte (city map) used as a target picker. The flags argument selects which kind of map element reacts to a left click and whether the click returns a value, opens a nested dialog or calls the callback.
+Scrollable Landkarte (city map) used as a target picker. The flags argument selects which map elements react to a left click and whether the click returns a value, opens a nested dialog or calls the callback.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-city-scroll-map-dialog)
 

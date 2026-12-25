@@ -69,7 +69,7 @@ stateDiagram-v2
 | 9 | 1 Open, frame loop | frame | `action == 1 && overBox` | Close requested | Cancel button over the box: result 0 and close. | `result = 0`<br>`closeRequested = 1` | `d2_UpdateRadioGroup` `d2_BringFormToFront` `d2_SetElementValue` | `d2_ShowMessageBox:95` |
 | 10 | 1 Open, frame loop | frame | `(flags & 4) && elapsed > 500` | Close requested | Timeout. The result keeps its value (0 unless a confirm came first). | `closeRequested = 1` | `d2_UpdateRadioGroup` `d2_SetElementValue` | `d2_ShowMessageBox:109` |
 | 11 | 1 Open, frame loop | frame |  | 1 Open, frame loop | Nothing decided. With flag 0x40 the form is raised each frame. With flag 0x80 the gauge shows the elapsed ticks out of 500. |  | `d2_UpdateRadioGroup` `d2_BringFormToFront` `d2_SetElementValue` | `d2_ShowMessageBox:82` |
-| 12 | 1 Open, frame loop | key-escape |  | Close requested | The player presses Escape (last scancode 1) to dismiss the message box. The result is 0 and the box closes. The test is skipped in a frame that has a confirm over the box. | `result = 0`<br>`closeRequested = 1` |  | `d2_ShowMessageBox:94` |
+| 12 | 1 Open, frame loop | key-escape |  | Close requested | The player presses Escape (last scancode 1): the result is 0 and the message box closes. The test is skipped in a frame that has a confirm over the box. | `result = 0`<br>`closeRequested = 1` |  | `d2_ShowMessageBox:94` |
 | 13 | 1 Open, frame loop | right-click |  | Close requested | A right button release closes without changing the result. | `closeRequested = 1` |  | `d2_ShowMessageBox:99` |
 | 14 | Close requested | frame | `action == 2 && overBox` | Close requested | A confirm on a later pass still overwrites the result. | `result = selIndex + 1` |  | `d2_ShowMessageBox:91` |
 | 15 | Close requested | frame | `action == 1 && overBox` | Close requested | A cancel on a later pass sets the result back to 0. | `result = 0` |  | `d2_ShowMessageBox:94` |
@@ -111,5 +111,5 @@ stateDiagram-v2
 ## Notes
 
 - The frame loop mode is main_LoopFlags with bits 0x38 cleared, or 0x717c6 when flag 0x08 is set.
-- Which button writes d2_DialogButtonAction 1 or 2 is decided by the button's flag bit 0x10 in d2_UpdateRadioGroup (Enter) and by the click handling in the frame loop.
+- The button's flag bit 0x10 in d2_UpdateRadioGroup (Enter) and the click handling in the frame loop decide which button writes d2_DialogButtonAction 1 or 2.
 - d2_ShowMessageBox: GOLD 0x004e5470, GOLDDE 0x004e5470, GOLDTL 0x004e6eb0 and GOLDDETL 0x004d3650.

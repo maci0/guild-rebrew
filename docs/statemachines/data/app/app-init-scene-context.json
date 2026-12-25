@@ -61,7 +61,7 @@
     {
       "id": "mark-dirty",
       "label": "Reload byte set",
-      "doc": "Some code sets the reload byte of the scene context so that the interior is rebuilt at the next request."
+      "doc": "Some code sets the scene context's reload byte so that the next request rebuilds the interior."
     }
   ],
   "initial": "unloaded",
@@ -135,7 +135,7 @@
       "from": "loaded",
       "to": "stale",
       "event": "mark-dirty",
-      "doc": "Something asked for a rebuild of this interior. The writer of the reload byte is outside this slice; the cited line is where the byte is read.",
+      "doc": "Something asked for a rebuild of this interior. The writer of the reload byte is outside this slice; the cited line reads it.",
       "src": "init_LoadGebaeudeScene:64"
     },
     {
@@ -162,7 +162,7 @@
         "d3_TransformPoint",
         "ch_SetPosition"
       ],
-      "doc": "The scene is loaded again into the same context and its walk map is rebuilt. Characters in that context keep their position; those still at the origin are placed at dummy_TRANSPORTER, a random dummy, dummy_EINGANG (entrance) or dummy_TRANSPORTER_ENTRY.",
+      "doc": "The scene is reloaded into the same context and its walk map rebuilt. Characters in that context keep their position; those still at the origin are placed at dummy_TRANSPORTER, a random dummy, dummy_EINGANG (entrance) or dummy_TRANSPORTER_ENTRY.",
       "src": "init_LoadGebaeudeScene:121"
     },
     {

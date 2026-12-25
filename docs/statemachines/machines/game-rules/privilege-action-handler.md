@@ -122,7 +122,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Wunder (miracle) action](wunder-action.md): gm_HandleWunder lets a church office holder work a Wunder (miracle): it costs 4 action points (entity value +0x194) and applies one of six random miracle effects. AI persons do it at once, the local player confirms in a dialog.
+- [Wunder (miracle) action](wunder-action.md): gm_HandleWunder lets a church office holder work a Wunder (miracle) for 4 action points (entity value +0x194), applying one of six random miracle effects. AI persons do it at once, the local player confirms in a dialog.
 
 ## Notes
 
@@ -131,4 +131,4 @@ stateDiagram-v2
 - 53 gm_HandleVerhoerPrivilege and 55 gm_HandleVerhoerMode2Privilege accept only modes 1 and 3. They return 1 when flag 0x100 of +0x1c8 is set, need flag 0x200 (53) or 0x400 (55) of +0x1cc, use flag 0x40000 of +0x1c8, and run d2_OpenVerhoerDialog (53) or gm_HandleVerhoerMode2 (55).
 - The order of the label write and the requirement test differs: the two law handlers, gm_HandleOfficeSupportPrivilege and both Verhoer handlers write the label after the requirement test, gm_HandleUnterschlagungPrivilege, gm_HandleSeniorGegenspionagePrivilege and gm_HandleWunderPrivilege before it, so for the local player those three also fill the label when they return 1 for a missing office. The law handlers write the law name with gm_FormatLawName. The machine writes the label on entry to the own office branch.
 - The use flags 0x80000, 0x100000 and 0x400000 of +0x1c8 and 0x80000 of +0x1cc are cleared for every entity by gm_RunRoundUpdate (see round-entity-flag-reset). They are set on the privilege holder when the privilege is used: 0x80000 (law kind 1) or 0x100000 (law kind 2) by d2_ShowGesetzDialog after a law change (d2_ShowGesetzDialog:35-61,136; GoldTL 0x005d658c, 0x005d659f, 0x005d6638, 0x005d68e6), 0x400000 by d2_RunUnterschlagungDialog (d2_RunUnterschlagungDialog:34,48; GoldTL 0x005d6d27, 0x005d6ddb), and 0x80000 of +0x1cc by amt_ApplyOfficeSupportEffect:34 (GoldTL 0x005dab30, RELOC).
-- The generic flow of the other office privilege handlers is documented in privilege-request; the meaning of flag 0x200 and of the proxy is taken from there.
+- privilege-request documents the generic flow of the other office privilege handlers; the meaning of flag 0x200 and of the proxy is taken from there.

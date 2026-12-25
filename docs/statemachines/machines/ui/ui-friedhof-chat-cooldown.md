@@ -70,4 +70,4 @@ stateDiagram-v2
 
 - The script is locations\friedhof\gespraeche.esc (push 0x00653b68 at 0x005762ca in GOLDDETL). Counterparts (RELOC): GOLD 0x00587f60, GOLDTL 0x00590500.
 - The 4500 tick compare is unsigned (d3_TriggerFriedhofChatScript:18).
-- Both menu loops pass an argument that the function does not take; the C body has no parameters. The function is cdecl and ends with a plain ret (GOLDDETL 0x005762f9), so the caller removes the extra argument and it is ignored.
+- Both menu loops pass an argument, but the C body has no parameters. The function is cdecl and ends with a plain ret (GOLDDETL 0x005762f9), so the caller removes the ignored argument.

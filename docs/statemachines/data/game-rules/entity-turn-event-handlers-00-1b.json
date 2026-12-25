@@ -494,7 +494,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when the entity does not hold office 0x0e (Amt byte +0x166).",
+      "doc": "The event does not fit and is declined with code 0x400. It only happens when the entity does not hold office 0x0e (Amt byte +0x166).",
       "src": "gm_HandleMsg01DebitWealth:13"
     },
     {
@@ -582,7 +582,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when the entity does not hold office 0x0e.",
+      "doc": "The event does not fit and is declined with code 0x400. It only happens when the entity does not hold office 0x0e.",
       "src": "gm_HandleMsg03DebitWealth:14"
     },
     {
@@ -625,7 +625,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when the entity's occupation is not in stat range 7 (gm_MapEntityStatRange).",
+      "doc": "The event does not fit and is declined with code 0x400. It only happens when the entity's occupation is not in stat range 7 (gm_MapEntityStatRange).",
       "src": "gm_HandleMsg04DebitWealth:12"
     },
     {
@@ -742,7 +742,7 @@
       "from": "route",
       "to": "op-0c",
       "guard": "op == 0x0c",
-      "doc": "Event 0x0c is handled by gm_HandleEntityMsg0c. A loss of 1 to 3 percent of wealth that holders of office 0x0e never suffer.",
+      "doc": "gm_HandleEntityMsg0c handles event 0x0c. A loss of 1 to 3 percent of wealth that holders of office 0x0e never suffer.",
       "src": "0x006811e8"
     },
     {
@@ -764,7 +764,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when the entity does not hold office 0x0e.",
+      "doc": "The event does not fit and is declined with code 0x400. It only happens when the entity does not hold office 0x0e.",
       "src": "gm_HandleEntityMsg0c:13"
     },
     {
@@ -775,7 +775,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. Object 0x290 is the Crystal Ball.",
+      "doc": "The entity owns the active special object 0x290, the Crystal Ball, which wards off harmful random events. Code 0x400 tells the sender the event did not happen.",
       "src": "gm_HandleEntityMsg0c:16"
     },
     {
@@ -818,7 +818,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. Object 0x290 is the Crystal Ball.",
+      "doc": "The entity owns the active special object 0x290, the Crystal Ball, which wards off harmful random events. Code 0x400 tells the sender the event did not happen.",
       "src": "gm_HandleMsg0dGrantBonus:13"
     },
     {
@@ -861,7 +861,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. Object 0x290 is the Crystal Ball.",
+      "doc": "The entity owns the active special object 0x290, the Crystal Ball, which wards off harmful random events. Code 0x400 tells the sender the event did not happen.",
       "src": "gm_HandleMsg0eGrantBonus:11"
     },
     {
@@ -875,14 +875,14 @@
         "he_PostEntityMessage"
       ],
       "returns": "0",
-      "doc": "The event happens. The entity loses (rand(2) + 1) percent of its wealth and is told by a message. If the amount exceeds the wealth (possible only with negative wealth) it returns 0 without a transfer and without a message (gm_HandleMsg0eGrantBonus:15).",
+      "doc": "The event happens. The entity loses (rand(2) + 1) percent of its wealth and is told by a message. If the amount exceeds the wealth (possible only with negative wealth) it returns 0 without transfer or message (gm_HandleMsg0eGrantBonus:15).",
       "src": "gm_HandleMsg0eGrantBonus:19"
     },
     {
       "from": "route",
       "to": "op-11",
       "guard": "op == 0x11",
-      "doc": "Event 0x11 is handled by gm_HandleMsg11GrantBonus. A loss of 1 to 3 percent of wealth in a story that involves another person.",
+      "doc": "gm_HandleMsg11GrantBonus handles event 0x11. A loss of 1 to 3 percent of wealth in a story that involves another person.",
       "src": "0x006811fc"
     },
     {
@@ -904,7 +904,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. Object 0x290 is the Crystal Ball.",
+      "doc": "The entity owns the active special object 0x290, the Crystal Ball, which wards off harmful random events. Code 0x400 tells the sender the event did not happen.",
       "src": "gm_HandleMsg11GrantBonus:17"
     },
     {
@@ -915,7 +915,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when ai_FindEntityInFavorRange finds another person and gm_ResolveEntityById resolves it. The message names that person.",
+      "doc": "The event does not fit and is declined with code 0x400. It only happens when ai_FindEntityInFavorRange finds another person, whom the message names, and gm_ResolveEntityById resolves it.",
       "src": "gm_HandleMsg11GrantBonus:23"
     },
     {
@@ -958,7 +958,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. Object 0x290 is the Crystal Ball.",
+      "doc": "The entity owns the active special object 0x290, the Crystal Ball, which wards off harmful random events. Code 0x400 tells the sender the event did not happen.",
       "src": "gm_HandleMsg14FineEntity:11"
     },
     {
@@ -1001,7 +1001,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when gm_FindEntityCandidatesInRange finds one other person.",
+      "doc": "The event does not fit and is declined with code 0x400. It only happens when gm_FindEntityCandidatesInRange finds one other person.",
       "src": "gm_HandleMsg15BoostFavor:15"
     },
     {
@@ -1015,7 +1015,7 @@
         "he_PostEntityMessage"
       ],
       "returns": "0",
-      "doc": "The event happens. The favor between the entity and that person rises by rand(4) * 2 + 4. The entity is told by a message.",
+      "doc": "The event happens. The favor between the entity and that person rises by rand(4) * 2 + 4. A message tells the entity.",
       "src": "gm_HandleMsg15BoostFavor:20"
     },
     {
@@ -1044,7 +1044,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when gm_FindEntityCandidatesInRange finds a person whose favor is between 33 and 100.",
+      "doc": "The event does not fit and is declined with code 0x400. It only happens when gm_FindEntityCandidatesInRange finds a person whose favor is between 33 and 100.",
       "src": "gm_HandleMsg16BoostFavor:15"
     },
     {
@@ -1058,14 +1058,14 @@
         "he_PostEntityMessage"
       ],
       "returns": "0",
-      "doc": "The event happens. The favor between the two rises by 2 * rand(5) + 6. The entity is told by a message.",
+      "doc": "The event happens. The favor between the two rises by 2 * rand(5) + 6. A message tells the entity.",
       "src": "gm_HandleMsg16BoostFavor:20"
     },
     {
       "from": "route",
       "to": "op-17",
       "guard": "op == 0x17",
-      "doc": "Event 0x17 is handled by gm_HandleEntityMsg17. Someone already friendly comes to like the entity more, by a wider random amount.",
+      "doc": "gm_HandleEntityMsg17 handles event 0x17. Someone already friendly comes to like the entity more, by a wider random amount.",
       "src": "0x00681214"
     },
     {
@@ -1087,7 +1087,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when gm_FindEntityCandidatesInRange finds a person whose favor is between 33 and 100.",
+      "doc": "The event does not fit and is declined with code 0x400. It only happens when gm_FindEntityCandidatesInRange finds a person whose favor is between 33 and 100.",
       "src": "gm_HandleEntityMsg17:15"
     },
     {
@@ -1101,7 +1101,7 @@
         "he_PostEntityMessage"
       ],
       "returns": "0",
-      "doc": "The event happens. The favor between the two rises by 2 * rand(7) + 6. The entity is told by a message.",
+      "doc": "The event happens. The favor between the two rises by 2 * rand(7) + 6. A message tells the entity.",
       "src": "gm_HandleEntityMsg17:20"
     },
     {
@@ -1130,7 +1130,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. Object 0x290 is the Crystal Ball.",
+      "doc": "The entity owns the active special object 0x290, the Crystal Ball, which wards off harmful random events. Code 0x400 tells the sender the event did not happen.",
       "src": "gm_HandleEntityMsg18:20"
     },
     {
@@ -1141,7 +1141,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when at least one church (class 7: Church, Abbey, Cathedral) has an owner.",
+      "doc": "The event does not fit and is declined with code 0x400. It only happens when at least one church (class 7: Church, Abbey, Cathedral) has an owner.",
       "src": "gm_HandleEntityMsg18:36"
     },
     {
@@ -1156,7 +1156,7 @@
         "cm_RequestTransferCurrencyNoKill"
       ],
       "returns": "0",
-      "doc": "The event happens. Favor with each distinct owner of a church (class 7) rises by rand(4) * 2 + 6, and the entity pays (rand(4) + 2) percent of its wealth. The entity is told by a message.",
+      "doc": "The event happens. Favor with each distinct owner of a church (class 7) rises by rand(4) * 2 + 6; the entity pays (rand(4) + 2) percent of its wealth and is told by a message.",
       "src": "gm_HandleEntityMsg18:50"
     },
     {
@@ -1185,7 +1185,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when byte +0x169 is in 0x1e to 0x21 (the range the imperial rank privilege tests) and the occupation maps to a stat range.",
+      "doc": "The event does not fit and is declined with code 0x400. It only happens when byte +0x169 is in 0x1e to 0x21 (the range the imperial rank privilege tests) and the occupation maps to a stat range.",
       "src": "gm_HandleMsg19GrantBonusAndFavor:18"
     },
     {
@@ -1196,7 +1196,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. Object 0x290 is the Crystal Ball.",
+      "doc": "The entity owns the active special object 0x290, the Crystal Ball, which wards off harmful random events. Code 0x400 tells the sender the event did not happen.",
       "src": "gm_HandleMsg19GrantBonusAndFavor:25"
     },
     {
@@ -1240,7 +1240,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. Object 0x290 is the Crystal Ball.",
+      "doc": "The entity owns the active special object 0x290, the Crystal Ball, which wards off harmful random events. Code 0x400 tells the sender the event did not happen.",
       "src": "gm_HandleMsg1aDropFavor:18"
     },
     {
@@ -1251,7 +1251,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when gm_FindEntityCandidatesInRange finds one other person.",
+      "doc": "The event does not fit and is declined with code 0x400. It only happens when gm_FindEntityCandidatesInRange finds one other person.",
       "src": "gm_HandleMsg1aDropFavor:22"
     },
     {
@@ -1265,7 +1265,7 @@
         "he_PostEntityMessage"
       ],
       "returns": "0",
-      "doc": "The event happens. The favor between the entity and that person drops by rand(5) * 2 + 6. The entity is told by a message.",
+      "doc": "The event happens. The favor between the entity and that person drops by rand(5) * 2 + 6. A message tells the entity.",
       "src": "gm_HandleMsg1aDropFavor:29"
     },
     {
@@ -1294,7 +1294,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. Object 0x290 is the Crystal Ball.",
+      "doc": "The entity owns the active special object 0x290, the Crystal Ball, which wards off harmful random events. Code 0x400 tells the sender the event did not happen.",
       "src": "gm_HandleMsg1bDropFavor:14"
     },
     {
@@ -1305,7 +1305,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when gm_FindEntityCandidatesInRange finds one other person whose record resolves.",
+      "doc": "The event does not fit and is declined with code 0x400. It only happens when gm_FindEntityCandidatesInRange finds one other person whose record resolves.",
       "src": "gm_HandleMsg1bDropFavor:18"
     },
     {
@@ -1319,14 +1319,14 @@
         "he_PostEntityMessage"
       ],
       "returns": "0",
-      "doc": "The event happens. The favor between the entity and that person drops by 2 * rand(15) + 10. The entity is told by a message.",
+      "doc": "The event happens. The favor between the entity and that person drops by 2 * rand(15) + 10. A message tells the entity.",
       "src": "gm_HandleMsg1bDropFavor:26"
     },
     {
       "from": "route",
       "to": "op-05",
       "guard": "op == 0x05",
-      "doc": "Event 0x05 is handled by gm_ApplyEntityPercentDebit. An inheritance from a distant relative: the entity gains 2 to 5 percent of its wealth.",
+      "doc": "gm_ApplyEntityPercentDebit handles event 0x05. An inheritance from a distant relative: the entity gains 2 to 5 percent of its wealth.",
       "src": "0x006811cc"
     },
     {
@@ -1412,7 +1412,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when the town has a tavern (class 0x16: Tavern, Public House, Inn; search filter 5).",
+      "doc": "The event does not fit and is declined with code 0x400. It only happens when the town has a tavern (class 0x16: Tavern, Public House, Inn; search filter 5).",
       "src": "gm_ApplyType16PercentDebit:30"
     },
     {
@@ -1433,7 +1433,7 @@
       "from": "route",
       "to": "op-08",
       "guard": "op == 0x08",
-      "doc": "Event 0x08 is handled by gm_HandleEntityMsg08. A windfall: the entity gains 1 to 3 percent of its wealth, 2 to 4 percent in GOLD.",
+      "doc": "gm_HandleEntityMsg08 handles event 0x08. A windfall: the entity gains 1 to 3 percent of its wealth, 2 to 4 percent in GOLD.",
       "src": "0x006811d8"
     },
     {
@@ -1465,7 +1465,7 @@
       "from": "route",
       "to": "op-0f",
       "guard": "op == 0x0f",
-      "doc": "Event 0x0f is handled by gm_ApplyEntityPercentCredit. A loss that spares one group of occupations: the entity loses 1 to 4 percent of its wealth.",
+      "doc": "gm_ApplyEntityPercentCredit handles event 0x0f. A loss that spares one group of occupations: the entity loses 1 to 4 percent of its wealth.",
       "src": "0x006811f4"
     },
     {
@@ -1498,7 +1498,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when gm_MapEntityStatRange of the occupation is not 7.",
+      "doc": "The event does not fit and is declined with code 0x400. It only happens when gm_MapEntityStatRange of the occupation is not 7.",
       "src": "gm_ApplyEntityPercentCredit:17"
     },
     {
@@ -1519,7 +1519,7 @@
       "from": "route",
       "to": "op-10",
       "guard": "op == 0x10",
-      "doc": "Event 0x10 is handled by gm_ApplyOfficePercentCredit. A loss that only hits office holders: the entity loses 1 to 4 percent of its wealth.",
+      "doc": "gm_ApplyOfficePercentCredit handles event 0x10. A loss that only hits office holders: the entity loses 1 to 4 percent of its wealth.",
       "src": "0x006811f8"
     },
     {
@@ -1541,7 +1541,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when the entity holds an office (byte +0x166 or the grade byte is not 0).",
+      "doc": "The event does not fit and is declined with code 0x400. It only happens when the entity holds an office (byte +0x166 or the grade byte is not 0).",
       "src": "gm_ApplyOfficePercentCredit:14"
     },
     {
@@ -1616,7 +1616,7 @@
       "from": "route",
       "to": "op-13",
       "guard": "op == 0x13",
-      "doc": "Event 0x13 is handled by gm_ApplyWealthPercentDebit. A small loss with another text than event 0x12: the entity loses 1 or 2 percent of its wealth.",
+      "doc": "gm_ApplyWealthPercentDebit handles event 0x13. A small loss with another text than event 0x12: the entity loses 1 or 2 percent of its wealth.",
       "src": "0x00681204"
     },
     {

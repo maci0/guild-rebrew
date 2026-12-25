@@ -5,7 +5,7 @@
   "parent": "map-engine3d-frame",
   "subsystem": "engine3d",
   "kind": "dispatcher",
-  "summary": "d3sm_DrawMeshTriangles draws one mesh into a small software depth image (the d3sm viewport, used for shadow and height maps). A mesh is skipped when the viewport's pass flags hit the object's exclusion bits. Each triangle is then drawn normally, drawn widened when it is nearly vertical, or skipped when it faces away or has a corner outside the image.",
+  "summary": "d3sm_DrawMeshTriangles draws one mesh into a small software depth image (the d3sm viewport, used for shadow and height maps). A mesh is skipped when the viewport's pass flags hit the object's exclusion bits. Each triangle is drawn normally, widened when nearly vertical, or skipped when it faces away or has a corner outside the image.",
   "stateVar": "none (control flow)",
   "sources": [
     {
@@ -181,7 +181,7 @@
     {
       "from": "classify",
       "to": "mesh",
-      "doc": "A triangle with a corner outside the image is dropped whole. There is no clipping.",
+      "doc": "A triangle with a corner outside the image is dropped whole, without clipping.",
       "src": "0x0045adf7"
     },
     {

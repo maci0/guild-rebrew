@@ -172,7 +172,7 @@
         "d2_SyncProduktionSlotGrid",
         "d2_UpdateTrainingRows"
       ],
-      "doc": "The player ticks a weapon in the store or a gear slot of a worker. The next click decides who gets it or where it goes.",
+      "doc": "The player ticks a weapon in the store or a worker's gear slot. The next click decides who gets it or where it goes.",
       "src": "d2_RunEquipmentDialog:63"
     },
     {

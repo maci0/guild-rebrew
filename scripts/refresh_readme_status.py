@@ -65,9 +65,8 @@ def edition_label(name: str) -> str:
 
 
 def capture(*args: str) -> str:
-    # Hermetic env: the pre-push caller pins these, but a direct run must
-    # not let ambient LC_ALL/TZ/hash seed or a foreign rebrew on PATH
-    # change the generated SVGs. Same pins as Makefile/gate.sh.
+    # Same pins as pre-push/Makefile/gate.sh: in a direct run, ambient
+    # LC_ALL/TZ/hash seed or a foreign rebrew must not change the SVGs.
     env = {
         **os.environ,
         "LC_ALL": "C",
@@ -79,9 +78,9 @@ def capture(*args: str) -> str:
     # (bare PATH rebrew is unpinned: missing here, foreign version elsewhere).
     # `git` stays on PATH (host tool, no pinned alternative in-tree).
     if args and args[0] == "rebrew":
-        # Anchor to this script's checkout, not the process cwd: a
-        # relative ".venv/bin/rebrew" fails spuriously from any subdir
-        # and picks up a foreign .venv (FAKE-REBREW) when run elsewhere.
+        # Anchor to this script's checkout: a cwd-relative
+        # ".venv/bin/rebrew" fails in a subdir and picks up a foreign .venv
+        # elsewhere.
         venv_rebrew = Path(__file__).resolve().parent.parent / ".venv/bin/rebrew"
         if not venv_rebrew.exists():
             msg = "pinned rebrew not found at .venv/bin/rebrew; run 'make setup' first"

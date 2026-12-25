@@ -5,7 +5,7 @@
   "parent": "ch-update-frame",
   "subsystem": "characters",
   "kind": "fsm",
-  "summary": "ch_Update plays a looping idle animation on a character that has no action and no animation. Flag 0x1000 of the flag word arms the feature and flag 0x2000 records that the idle animation is attached.",
+  "summary": "ch_Update plays a looping idle animation on a character without action or animation. Flag 0x1000 of the flag word arms the feature and flag 0x2000 records that the idle animation is attached.",
   "sources": [
     {
       "function": "ch_Update",
@@ -105,7 +105,7 @@
     {
       "id": "disabled",
       "label": "Disabled (0x1000 clear)",
-      "doc": "The character stands or sits still when it has nothing to do. ch_Update never sets 0x1000 again; only ch_CreateMesh and the debug hotkey handler (d2_DispatchDebugHotkey:114) set it. Coming from the attached state, flag 0x2000 stays set.",
+      "doc": "The character stands or sits still when idle. ch_Update never sets 0x1000 again; only ch_CreateMesh and the debug hotkey handler (d2_DispatchDebugHotkey:114) set it. Coming from the attached state, flag 0x2000 stays set.",
       "value": "0"
     }
   ],
@@ -225,7 +225,7 @@
         "ch_CheckAniMorph"
       ],
       "src": "ch_CheckAniMorph:21",
-      "doc": "The idle animation played to its end and the morph check cleared it. The flag stays set and the next frame attaches it again."
+      "doc": "The idle animation ended and the morph check cleared it. The flag stays set and the next frame attaches it again."
     }
   ],
   "notes": [

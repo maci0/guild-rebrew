@@ -78,12 +78,12 @@ stateDiagram-v2
 | 7 | Find source slot | automatic | `kind == 1` | 1 Add delta to both matrices | Kind 1: change and remember. | `ret = 0` |  | `0x004c909d` |
 | 8 | Find source slot | automatic | `kind == 0` | 0 Add delta to first matrix | Kind 0: one character's opinion of another simply changes by the given amount. | `ret = 0` |  | `0x004c9113` |
 | 9 | Find source slot | automatic |  | Other kind: no change | The kind is none of the known ones, so no opinion changes. | `ret = 0` |  | `0x004c9115` |
-| 10 | 4 Decay all pairs | return |  | Idle | The handler sets the done byte the second argument points to (when it is not null) and returns, and the queue walker goes on to the next queued command. | `done = 1` |  | `0x004c913d` |
-| 11 | 3 Scale target column of the second matrix | return |  | Idle | The handler sets the done byte the second argument points to (when it is not null) and returns, and the queue walker goes on to the next queued command. | `done = 1` |  | `0x004c913d` |
-| 12 | 2 Add delta, clear second matrix cell | return |  | Idle | The handler sets the done byte the second argument points to (when it is not null) and returns, and the queue walker goes on to the next queued command. | `done = 1` |  | `0x004c913d` |
-| 13 | 1 Add delta to both matrices | return |  | Idle | The handler sets the done byte the second argument points to (when it is not null) and returns, and the queue walker goes on to the next queued command. | `done = 1` |  | `0x004c913d` |
-| 14 | 0 Add delta to first matrix | return |  | Idle | The handler sets the done byte the second argument points to (when it is not null) and returns, and the queue walker goes on to the next queued command. | `done = 1` |  | `0x004c913d` |
-| 15 | Other kind: no change | return |  | Idle | The handler sets the done byte the second argument points to (when it is not null) and returns, and the queue walker goes on to the next queued command. | `done = 1` |  | `0x004c913d` |
+| 10 | 4 Decay all pairs | return |  | Idle | The handler sets the done byte the second argument points to (when not null) and returns, and the queue walker goes on to the next command. | `done = 1` |  | `0x004c913d` |
+| 11 | 3 Scale target column of the second matrix | return |  | Idle | The handler sets the done byte the second argument points to (when not null) and returns, and the queue walker goes on to the next command. | `done = 1` |  | `0x004c913d` |
+| 12 | 2 Add delta, clear second matrix cell | return |  | Idle | The handler sets the done byte the second argument points to (when not null) and returns, and the queue walker goes on to the next command. | `done = 1` |  | `0x004c913d` |
+| 13 | 1 Add delta to both matrices | return |  | Idle | The handler sets the done byte the second argument points to (when not null) and returns, and the queue walker goes on to the next command. | `done = 1` |  | `0x004c913d` |
+| 14 | 0 Add delta to first matrix | return |  | Idle | The handler sets the done byte the second argument points to (when not null) and returns, and the queue walker goes on to the next command. | `done = 1` |  | `0x004c913d` |
+| 15 | Other kind: no change | return |  | Idle | The handler sets the done byte the second argument points to (when not null) and returns, and the queue walker goes on to the next command. | `done = 1` |  | `0x004c913d` |
 | 16 | Unknown or dead slot, returns 1 | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `0x004c8f89` |
 
 ## Events

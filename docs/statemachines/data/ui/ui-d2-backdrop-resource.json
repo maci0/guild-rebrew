@@ -128,7 +128,7 @@
       "calls": [
         "d2_SubRefcount"
       ],
-      "doc": "The reference on the resource is given back and the surface pointer is cleared, so the next frame has no backdrop.",
+      "doc": "The resource reference is given back and the surface pointer cleared, so the next frame has no backdrop.",
       "src": "d2_ClearBackdropResource:3"
     },
     {

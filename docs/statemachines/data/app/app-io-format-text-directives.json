@@ -85,7 +85,7 @@
       "id": "pct",
       "label": "Literal percent",
       "value": "'%'",
-      "doc": "A doubled percent sign. It is replaced by control character 0x16 so the later printf-style passes do not treat it as a directive."
+      "doc": "A doubled percent sign, replaced by control character 0x16 so the later printf-style passes do not treat it as a directive."
     },
     {
       "id": "upper-b",
@@ -135,7 +135,7 @@
       "id": "name",
       "label": "Person name",
       "value": "'N'",
-      "doc": "Inserts the title and name of a character argument through gm_FormatEntityTitleAndName. It needs a digit before N (grammatical variant) and one after it (name layout)."
+      "doc": "Inserts a character argument's title and name through gm_FormatEntityTitleAndName. It needs a digit before N (grammatical variant) and one after it (name layout)."
     },
     {
       "id": "string",
@@ -216,7 +216,7 @@
     {
       "id": "other",
       "label": "Unknown letter",
-      "doc": "A marker followed by a letter that is no directive, such as the dollar codes the text renderer handles later. The text is left unchanged."
+      "doc": "A marker followed by a letter that is no directive, such as the dollar codes the text renderer handles later, is left unchanged."
     },
     {
       "id": "finished",

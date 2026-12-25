@@ -126,7 +126,7 @@
         "he_PostEntityMessage"
       ],
       "returns": "1",
-      "doc": "The gear breaks: every weapon item is removed from the inventory and the counter is reset. A player owner gets message 0x1bca naming the broken weapon. The fought bit stays set.",
+      "doc": "The gear breaks: every weapon item leaves the inventory and the counter is reset. A player owner gets message 0x1bca naming the broken weapon. The fought bit stays set.",
       "src": "gm_CheckCombatGearWear:20"
     },
     {

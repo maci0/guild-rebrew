@@ -57,7 +57,7 @@ stateDiagram-v2
 | Profession and home present? |  | choice | The profession's talent weights (gm_GetStatRecord) decide what to train, and training happens at home. |  |
 | Which key talent can be trained? |  | choice | Training a talent costs 1, 2, 4, 6, 9 or 12 points for talent values below 42, 84, 126, 168, 210 and from 210 up. A privilege (ids 0x3a, 0x1a, 0x17, 0x18, 0x19 for talents 0..4) makes it one point cheaper. A talent at 252 is at its maximum. |  |
 | Can the talent be trained at home? |  | choice | Talents 2, 3 and 4 need a training item in the home: object 0x14, 0x17 and 0x15. Entities of kind 3 have no home and need a flag bit at +0x1e8 for these talents. |  |
-| Delegate to sub-method |  | choice | The request is offered to the method table. The answer of the method that takes it becomes the answer of this callback. |  |
+| Delegate to sub-method |  | choice | The request is offered to the method table. This callback returns the answer of the method that takes it. |  |
 | Selected (returns 5 or sub-method id) |  | normal | The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback. |  |
 
 ## Transitions
@@ -69,11 +69,11 @@ stateDiagram-v2
 | 2 | Selected (returns 5 or sub-method id) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `0x00495fe0` |
 | 3 | Top-level call? | automatic | `phase != 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `0x00496034` |
 | 4 | Top-level call? | automatic |  | Profession and home present? | This test is passed and the evaluation moves on to the next question. |  |  | `0x00496043` |
-| 5 | Profession and home present? | automatic | `!has_job` | Delegate to sub-method | An actor without a profession sends {type 0xe} with code 0 under parent id 5. Which method answers this request was not established. | `request_code = 2` |  | `0x00496081` |
+| 5 | Profession and home present? | automatic | `!has_job` | Delegate to sub-method | An actor without a profession sends {type 0xe} with code 0 under parent id 5. The answering method was not established. | `request_code = 2` |  | `0x00496081` |
 | 6 | Profession and home present? | automatic | `!has_home && !kind3` | Delegate to sub-method | Without a home the actor sends an empty request with code 1 under parent id 4 (f 0.66), which lets a housing method answer. | `request_code = 1` | `gm_GetStatRecord` | `0x004960f9` |
 | 7 | Profession and home present? | automatic | `training` | Rejected (returns 0) | The actor is already in training (action 0x60). | returns `0` | `he_StartHandlungSearch` `gm_GetStatRecord` | `0x00496116` |
 | 8 | Profession and home present? | automatic |  | Which key talent can be trained? | The two talents with the highest weight in the profession record are found and all talents are priced. |  | `gm_RandomMod` `gm_GetCitySkillAverage` `gm_CheckPrivilege` `gm_GetStatRecord` `he_StartHandlungSearch` | `0x0049612f` |
-| 9 | Which key talent can be trained? | automatic | `!best_ok && !second_ok` | Delegate to sub-method | Neither key talent can be trained. The actor sends {type 0xf} with code 0 under parent id 5. Which method answers this request was not established. | `request_code = 2` |  | `0x00496311` |
+| 9 | Which key talent can be trained? | automatic | `!best_ok && !second_ok` | Delegate to sub-method | Neither key talent can be trained. The actor sends {type 0xf} with code 0 under parent id 5. The answering method was not established. | `request_code = 2` |  | `0x00496311` |
 | 10 | Which key talent can be trained? | automatic | `best_ok && second_ok && coin == 0` | Can the talent be trained at home? | Both qualify and the coin picks the second talent. | `talent = 2` | `gm_RandomMod` | `0x00496326` |
 | 11 | Which key talent can be trained? | automatic | `best_ok` | Can the talent be trained at home? | The most important talent is trained. | `talent = 1` |  | `0x00496333` |
 | 12 | Which key talent can be trained? | automatic |  | Can the talent be trained at home? | Only the second talent qualifies. | `talent = 2` |  | `0x00496337` |

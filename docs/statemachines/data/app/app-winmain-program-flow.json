@@ -5,7 +5,7 @@
   "parent": "app-overview",
   "subsystem": "app",
   "kind": "sequence",
-  "summary": "Top-level flow of the game client from process start to exit: read game.INI and the command line, create the window, start the runtime, play the intro, create the 3D device, open the engine, then alternate between the main menu and a game session until quit is requested. Each call that returns advances the flow.",
+  "summary": "Top-level flow of the game client from start to exit: read game.INI and the command line, create the window, start the runtime, play the intro, create the 3D device, open the engine, then alternate between main menu and game session until quit is requested. Each call that returns advances the flow.",
   "sources": [
     {
       "function": "WinMain",
@@ -162,7 +162,7 @@
     {
       "id": "intro",
       "label": "Intro movies",
-      "doc": "The intro movies play before the menu. main_PlayIntroMovies runs only when show_intro is set. It calls main_InitComMovieState, which runs CoInitialize and resets the movie state word to 0x29a."
+      "doc": "The intro movies play before the menu, only when show_intro is set. main_PlayIntroMovies calls main_InitComMovieState, which runs CoInitialize and resets the movie state word to 0x29a."
     },
     {
       "id": "create-device",
@@ -189,7 +189,7 @@
     {
       "id": "gfx-restart",
       "label": "Recreate device after graphics change",
-      "doc": "The player changed the graphics settings, so the window and the 3D device are built anew. Calls main_ShutdownSubsystems, main_PumpWindowMessages and main_CreateGameWindowAndDevice, then clears main_PendingGfxApply."
+      "doc": "The player changed the graphics settings, so the window and 3D device are rebuilt. Calls main_ShutdownSubsystems, main_PumpWindowMessages and main_CreateGameWindowAndDevice, then clears main_PendingGfxApply."
     },
     {
       "id": "session-gate",
@@ -476,7 +476,7 @@
       "calls": [
         "main_RunGameLoop"
       ],
-      "doc": "The player loaded another game from the pause menu, so the next session starts without a stop in the main menu. main_RunGameLoop(0) is called again while main_QuitAppFlag is nonzero.",
+      "doc": "The player loaded another game from the pause menu, so the next session starts without the main menu. main_RunGameLoop(0) is called again while main_QuitAppFlag is nonzero.",
       "src": "0x00545327"
     },
     {
@@ -522,6 +522,6 @@
     "The C source sets main_QuitAppFlag to 1 only inside the session condition. The native code stores 1 at 0x5452ff before testing gm_ClientModeFlags, which is what the session-gate entry models.",
     "GoldDETL (0x52b320) uses different addresses for two setup record bytes (0x64e85c and 0x78a76e), as recorded in WinMain.",
     "Global 0x7747ec is a quick start switch: skipping the menu with a fixed dynasty and mode 9 is verified, and a byte scan of GoldTL finds only its two reads in WinMain and no write.",
-    "main_InitComMovieState is reached through main_PlayIntroMovies and main_PlayOutroMovie. No reader of the 0x29a movie state word was found in the reconstructed sources."
+    "main_InitComMovieState is reached through main_PlayIntroMovies and main_PlayOutroMovie. The reconstructed sources contain no reader of the 0x29a movie state word."
   ]
 }

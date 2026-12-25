@@ -5,7 +5,7 @@
   "parent": "runtime-overview",
   "subsystem": "runtime",
   "kind": "sequence",
-  "summary": "ls_WaitAndLoadNetSave is the client side of joining a multiplayer game. It waits until the save game sent by the host has arrived completely in cm_LoadBuf, opens that buffer as a memory stream and reads the game state block by block in a fixed order. Any block that fails ends the load. The file sits under Units/vfs by address, it is save game code.",
+  "summary": "ls_WaitAndLoadNetSave is the client side of joining a multiplayer game. It waits until the host's save game has arrived completely in cm_LoadBuf, opens that buffer as a memory stream and reads the game state block by block in a fixed order. Any failing block ends the load. The file sits under Units/vfs by address but is save game code.",
   "sources": [
     {
       "function": "ls_WaitAndLoadNetSave",
@@ -233,7 +233,7 @@
     {
       "from": "header",
       "to": "globals",
-      "doc": "The save sent by the host carries header flag mask 2 and is not from a newer version, so its content is read. What mask 2 stands for is not established here; ls_SaveNetworkGame sets it in the .SRV copy (flags 6) and not in the .SAV copy (flags 5).",
+      "doc": "The host's save carries header flag mask 2 and is not from a newer version, so its content is read. What mask 2 stands for is not established here; ls_SaveNetworkGame sets it in the .SRV copy (flags 6) and not in the .SAV copy (flags 5).",
       "src": "ls_WaitAndLoadNetSave:26"
     },
     {
@@ -318,7 +318,7 @@
     {
       "from": "entities",
       "to": "town",
-      "doc": "Entity records are loaded and the local human player records (kind 6) were turned into computer dynasty records (kind 5).",
+      "doc": "Entity records are loaded and the local human player records (kind 6) became computer dynasty records (kind 5).",
       "src": "ls_WaitAndLoadNetSave:81"
     },
     {

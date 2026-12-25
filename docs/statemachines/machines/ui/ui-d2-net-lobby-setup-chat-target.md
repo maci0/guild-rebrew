@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-net-lobby-setup-chat-target.json`](../../data/ui/
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md) / [Network lobby setup screen](ui-d2-net-lobby-setup.md)
 
-Selection of the player who receives private chat lines (d2_NetLobbySelectedPlayerId). Clicking a player row toggles its control. A set control selects that player, a cleared control selects nobody. All other row controls are cleared.
+Selection of the player who receives private chat lines (d2_NetLobbySelectedPlayerId). Clicking a player row toggles its control: set selects that player, cleared selects nobody. All other row controls are cleared.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-net-lobby-setup-chat-target)
 
@@ -64,4 +64,4 @@ stateDiagram-v2
 ## Notes
 
 - The loop that clears the other rows runs from 0x00592ece to 0x00592ef7.
-- The selection is reset to -1 on entry to d2_RunNetLobbySetup (0x0059273e). A list refresh after a scene change does not reset it in this function.
+- d2_RunNetLobbySetup resets the selection to -1 on entry (0x0059273e), but not on a list refresh after a scene change.

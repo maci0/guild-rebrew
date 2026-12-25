@@ -87,4 +87,4 @@ stateDiagram-v2
 
 - The reader that clears lb_LobbyChanged is not covered by this machine; lb_LobbyChanged and g_9baa08 are written only in these two files among the C sources searched.
 - The entry field meanings (21 ints, a short and a byte) are not named in the source.
-- GOLDTL lb_ResetLobby (0x004ce150, RELOC, d3_ResetSceneState:11) also clears the tables: it zeroes the player id table (0x9baa20, 36 bytes) and the 0x2b8 bytes of scene entries, sets lb_SessionState (0x9baa00) and lb_LocalClientId to 0 and clears 0x9badd4. It leaves lb_LobbyChanged and g_9baa08 unchanged, so it does not change the state of this machine.
+- GOLDTL lb_ResetLobby (0x004ce150, RELOC, d3_ResetSceneState:11) also clears the tables: it sets the player id table (0x9baa20, 36 bytes), the 0x2b8 bytes of scene entries, lb_SessionState (0x9baa00), lb_LocalClientId and 0x9badd4 to 0. It leaves lb_LobbyChanged and g_9baa08 unchanged, so this machine's state does not change.

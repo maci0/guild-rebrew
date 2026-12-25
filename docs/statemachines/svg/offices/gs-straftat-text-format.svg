@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1589 580" width="1589" height="580" role="img" aria-labelledby="t d" data-machine="gs-straftat-text-format" data-key="cb43d228d4df" data-body="0 74 1589 506">
-<title id="t">Charge text by crime kind</title><desc id="d">Builds the sentence that names a crime in the trial. The crime kind selects one of three range handlers and inside it one text id. Text ids come in pairs: the id as listed is used for a repeated offence and the next id for a single one.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1589 580" width="1589" height="580" role="img" aria-labelledby="t d" data-machine="gs-straftat-text-format" data-key="ef394ef4fd05" data-body="0 74 1589 506">
+<title id="t">Charge text by crime kind</title><desc id="d">Builds the sentence that names a crime in the trial. The crime kind selects one of three range handlers and one text id inside it. Text ids come in pairs: the listed id is for a repeated offence and the next for a single one.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

@@ -5,7 +5,7 @@
   "parent": "crafts-overview",
   "subsystem": "crafts",
   "kind": "lifecycle",
-  "summary": "An alchemist laboratory (building category 0x1e) owns a 0x3c byte record at building+0x65: the id of its alchemist, a skill factor, four essence bytes and six recipe slots. The record is filled when an alchemist is hired and wiped when the alchemist is fired. All alchemy functions first test ahm_CheckFlag, which is true only for a character with flag bit 4 whose home building is such a laboratory with a record.",
+  "summary": "An alchemist laboratory (building category 0x1e) owns a 0x3c byte record at building+0x65: its alchemist's id, a skill factor, four essence bytes and six recipe slots. It is filled when an alchemist is hired and wiped when he is fired. All alchemy functions first test ahm_CheckFlag, which is true only for a character with flag bit 4 whose home building is such a laboratory with a record.",
   "stateVar": "building+0x65 (ALCHEMY info record), first dword = alchemist entity id",
   "sources": [
     {
@@ -154,7 +154,7 @@
         "gm_ObjectsAvailble"
       ],
       "doc": "A new alchemist character is created and moves into the laboratory. The record is cleared, takes the four essence values from the command and gets the alchemist's first recipe in slot 0. See alchemy-alloc-alchemist.",
-      "src": "ahm_ExAllocAlchemist:284"
+      "src": "ahm_ExAllocAlchemist:283"
     },
     {
       "from": "staffed",
@@ -211,7 +211,7 @@
         "gm_RemoveObjectByType",
         "gm_KillSpieler"
       ],
-      "doc": "The alchemist is dismissed. Every known recipe is removed from the laboratory's product list, the whole record is zeroed and the character is removed from the game.",
+      "doc": "The alchemist is dismissed. Every known recipe leaves the laboratory's product list, the whole record is zeroed and the character is removed from the game.",
       "src": "ahm_HandleFireCommand:8"
     },
     {

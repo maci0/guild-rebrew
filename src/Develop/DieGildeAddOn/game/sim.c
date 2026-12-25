@@ -106,17 +106,17 @@ float gm_GetEntityAge(int);
 #endif
 
 /* Simulation entity records are 0x21c bytes, based at g_slot_table
- * (0x100358a0).  Fields used here: +0x00 slot id (0xffff = free),
- * +0x02 state byte, +0x04 entity id, +0x08 usable flag, +0x0a weight,
- * +0x20 float threshold, +0x68 five linked children.
+ * (0x100358a0). Fields used here: +0x00 slot id (0xffff = free), +0x02 state
+ * byte, +0x04 entity id, +0x08 usable flag, +0x0a weight, +0x20 float
+ * threshold, +0x68 five linked children.
  *
- * Records are addressed by byte offset into g_slot_table rather than
- * through a struct pointer.  Subscripting the array keeps the pure record
- * offset in a register and leaves the symbol as each access's displacement
- * (`lea ecx,[eax+eax*8]` / `shl ecx,2` / `cmp word[ecx+g_slot_table+0x0]`),
- * which is what the target does.  A struct pointer built from the address
- * of a scalar folds the final *4 into the SIB scale and adds the symbol
- * into the pointer instead, which cost every access in both scan loops. */
+ * Records are addressed by byte offset into g_slot_table, not through a struct
+ * pointer. Subscripting the array keeps the pure record offset in a register
+ * and leaves the symbol as each access's displacement (`lea ecx,[eax+eax*8]` /
+ * `shl ecx,2` / `cmp word[ecx+g_slot_table+0x0]`), as in the target. A struct
+ * pointer built from the address of a scalar folds the final *4 into the SIB
+ * scale and adds the symbol into the pointer, which cost every access in both
+ * scan loops. */
 #define SIM_ENT_OFF(i) (((i) & 0xffff) * 0x21c)
 
 /* Client-only family check (the Gold T&L client's sim order).  No server
@@ -709,9 +709,9 @@ found:
 }
 #endif
 
-/* Starts an entity query filtered by type byte from arg1.
- * Dispatches entity iteration across buildings, citizens, or
- * other entity categories based on the type selector. */
+/* Starts an entity query filtered by the type byte from arg1, which
+ * selects iteration across buildings, citizens, or other entity
+ * categories. */
 
 /* ADDRESS: GOLDDETL 0x004ebdf0 */
 /* ADDRESS: SERVERDE 0x10013ee0 */
@@ -725,23 +725,23 @@ unsigned short* sim_StartEntityQueryByType(unsigned char* entity)
 	unsigned int idx;
 	unsigned int off;
 
-	/* The function returns the query handle, and that is what produced the
-	 * `xor eax,eax` that ten earlier probing rounds chased as a constant-0
-	 * argument.  eax holds the fall-through return value 0, materialised
-	 * before the dispatch; the cls==1 arm reuses that still-live register for
-	 * its third argument (`push eax`) while the three later arms, whose eax
-	 * was clobbered by the preceding call, push the literal.  The extra live
-	 * value across all four calls is also what forces the second callee-saved
-	 * register (edi) the target saves.  Nothing about the argument spelling
-	 * was ever reachable; the signature was wrong.
+	/* The function returns the query handle, which produced the `xor eax,eax`
+	 * that ten earlier probing rounds chased as a constant-0 argument. eax
+	 * holds the fall-through return value 0, materialised before the dispatch;
+	 * the cls==1 arm reuses that still-live register for its third argument
+	 * (`push eax`) while the three later arms, whose eax was clobbered by the
+	 * preceding call, push the literal. The extra live value across all four
+	 * calls also forces the second callee-saved register (edi) the target
+	 * saves. Nothing about the argument spelling was ever reachable; the
+	 * signature was wrong.
 	 *
-	 * Prior rounds measured a ceiling of 18/145 on the void signature and
-	 * logged the zero argument as unreachable; that conclusion was an artefact
-	 * of the missing return value.  Also confirmed while closing this: the
-	 * volatile record read gives the target's `lea` + `mov cl,[ecx]` pair where
-	 * a plain read folds into a scaled `mov cl,[edi+ecx*4]`, and the table must
-	 * be read as a plain pointer, not through a volatile alias, or
-	 * `mov ecx,[esp+4]` sinks below `push edi`. */
+	 * Prior rounds measured a ceiling of 18/145 on the void signature, and
+	 * logged the zero argument as unreachable, an artefact of the missing
+	 * return value. Also confirmed: the volatile record read gives the
+	 * target's `lea` + `mov cl,[ecx]` pair where a plain read folds into a
+	 * scaled `mov cl,[edi+ecx*4]`, and the table must be read as a plain
+	 * pointer, not through a volatile alias, or `mov ecx,[esp+4]` sinks below
+	 * `push edi`. */
 	idx = entity[0];
 	base = (unsigned char*) g_entity_type_table + idx;
 	off = idx * 588;
@@ -1283,9 +1283,9 @@ void sim_AdvanceGameClock(SIM_CLOCK* clock, int hours_to_add, int minutes_to_add
 #pragma optimize("", on)
 #endif
 
-/* Sets the simulation sync parameters for the entity query
- * engine. Stores target, type, and field values for later use
- * by the query dispatcher. */
+/* Stores the target, type, and field values of the
+ * entity query for later use by the query
+ * dispatcher. */
 
 /* ADDRESS: GOLDTL 0x00500c50 */
 /* ADDRESS: GOLD 0x004fe1e0 */

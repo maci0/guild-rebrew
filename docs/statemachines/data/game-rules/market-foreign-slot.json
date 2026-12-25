@@ -5,7 +5,7 @@
   "parent": "map-game-rules-economy",
   "subsystem": "game-rules",
   "kind": "fsm",
-  "summary": "For towns other than the active one, each of the 85 goods slots of the market table has a byte counter that decides whether the good is on offer there. Every market update adds 24 to 31 to the counter with byte wrap around; the good is offered while the counter is at most 0x80.",
+  "summary": "For towns other than the active one, a byte counter for each of the 85 goods slots of the market table decides whether the good is on offer there. Every market update adds 24 to 31 to it with byte wrap around; the good is offered while it is at most 0x80.",
   "stateVar": "slot.value, slot.active",
   "sources": [
     {

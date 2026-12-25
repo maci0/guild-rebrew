@@ -77,7 +77,7 @@
     {
       "id": "open",
       "label": "Slot list",
-      "doc": "The player sees the list of saved network games and can click one. Form menu\\loadgame_new, filled by d2_PopulateSaveSlotList. The frame mask is the saved main_LoopFlags."
+      "doc": "The player can click a saved network game in the list. Form menu\\loadgame_new, filled by d2_PopulateSaveSlotList. The frame mask is the saved main_LoopFlags."
     },
     {
       "id": "confirm",
@@ -168,7 +168,7 @@
     }
   ],
   "notes": [
-    "Addresses: GOLD 0x005d4400, GOLDDE 0x005d42b0, GOLDTL 0x005e0930 and GOLDDETL 0x005c1e90; 520 bytes in GOLD and GOLDDE, 513 bytes in GOLDTL and GOLDDETL. GOLD and GOLDDE use their own window and control table layout (the REBREW_GOLD macros in the C file).",
+    "Addresses: GOLD 0x005d4400 and GOLDDE 0x005d42b0 (520 bytes), GOLDTL 0x005e0930 and GOLDDETL 0x005c1e90 (513 bytes). GOLD and GOLDDE use their own window and control table layout (the REBREW_GOLD macros in the C file).",
     "A left press that hits no slot skips the rest of the frame body with continue."
   ]
 }

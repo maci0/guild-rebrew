@@ -5,7 +5,7 @@
   "parent": "amt-zunft-privileges",
   "subsystem": "offices",
   "kind": "sequence",
-  "summary": "Execution of the tier 2 guild privilege. The guild master pays a sum to incite the workers of another owner's building. Each worker's relation to the owner drops, the money is split among the workers, and the owner and all players are told.",
+  "summary": "Execution of the tier 2 guild privilege. The guild master pays to incite the workers of another owner's building. Each worker's relation to the owner drops, the workers share the money, and the owner and all players are told.",
   "sources": [
     {
       "function": "gm_ExecZunftAufruhr",

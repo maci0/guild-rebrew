@@ -4,7 +4,7 @@ Generated from [`data/game-rules/mission-action-counter.json`](../../data/game-r
 
 [Atlas](../../README.md) / [game-rules](README.md) / [All systems of the game](../app/game-systems.md) / [Game rules overview](game-rules-overview.md) / [Missions, scripts and debug keys](map-game-rules-missions.md)
 
-Campaign missions of five kinds count deeds of the player: gm_IncrementMissionActionCount adds one to the counter of the active mission when the deed kind matches the mission kind. Other mission kinds are checked from game state and ignore this call.
+Campaign missions of five kinds count the player's deeds: gm_IncrementMissionActionCount adds one to the active mission's counter when the deed kind matches the mission kind. Other kinds are checked from game state and ignore this call.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/mission-action-counter)
 
@@ -36,7 +36,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | No deed counted | `0` | initial | The mission counter is still 0: the player has not done the required deed. |  |
-| Deeds counted | `> 0` | normal | At least one deed is counted. The comparison with the goal of the mission is made by the mission check, outside this file. |  |
+| Deeds counted | `> 0` | normal | At least one deed is counted. The mission check, outside this file, compares it with the mission's goal. |  |
 
 ## Transitions
 

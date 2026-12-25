@@ -277,8 +277,7 @@ extern int gm_ObjectQueryTraversalStackPopBase[1];
  * address; gm_InitObjektHersteller emits it. */
 /* 0x100256cc */
 
-/* Allocates and initializes a game entity structure. Allocates
- * memory via m_AllocTracked and zeroes the initial fields. */
+/* Allocates a game entity structure via m_AllocTracked and zeroes the initial fields. */
 
 /* Client-only game-clock helpers (the Gold T&L client's spiel order).  No
  * server function calls them, so /OPT:REF discards them; their absolute
@@ -461,214 +460,169 @@ int gm_GetSeason(int* time)
  *
  * RELOC, 642/642, obj size equals the target (642).
  *
- * The last 28 bytes came from three changes to the scan loop, in this order.
- * Earlier rounds read the residual as "msvc6 rotates the loop and the target
- * does not"; the rotation was a symptom, and each of the three has its own
- * cause:
+ * The last 28 bytes came from three changes to the scan loop, in this order. Earlier rounds read
+ * the residual as "msvc6 rotates the loop and the target does not"; the rotation was a symptom, and
+ * each of the three has its own cause:
  *
- *   1. The rotation itself (614 -> 498, un-rotated but 2 bytes short).
- *      With `scan = record` and `entity_type = *record`, msvc6 proves the
- *      loop's first byte test true and peels it above the head. A
- *      loop-invariant head test it cannot fold defeats that: spelling the
- *      loop as `while (byte_offset < 0xca78)` with the counter break at the
- *      bottom keeps the byte test at the head, exactly as the target has it.
- *      0x58 * 0x24d == 0xca78, so the target's `cmp ebp,0xca78` is the
- *      counter bound strength-reduced onto the live byte offset, not a
- *      separate guard.
- *   2. The `mov eax,[esp+0x1c]` load hoisting above the guard (615 -> 635).
- *      Wrapping the loop in a redundant `if (byte_offset < 0xca78)` gives
- *      the loads a block that post-dominates the guard, so they sink below
- *      the `jge` where the target has them. The inner test then folds into
- *      the back edge and costs nothing.
- *   3. Bottom-branch polarity, `jge out; jmp head` against the target's
- *      `jl head; jmp out` (639 -> 642). Decided by the outer entity-type
- *      branch, not by the loop: with the `goto diff_type` skeleton msvc6
- *      lays the loop exit ahead of the same_count++ block. Spelling it as a
- *      plain `if (entity_type != prev_type) { ... } else { same_count++; }`
- *      puts the two blocks in the target's order and flips both branches.
+ *   1. The rotation itself (614 -> 498, un-rotated but 2 bytes short). With `scan = record` and
+ *   `entity_type = *record`, msvc6 proves the loop's first byte test true and peels it above the
+ *   head. A loop-invariant head test it cannot fold defeats that: spelling the loop as `while
+ *   (byte_offset < 0xca78)` with the counter break at the bottom keeps the byte test at the head,
+ *   as in the target. 0x58 * 0x24d == 0xca78, so the target's `cmp ebp,0xca78` is the counter bound
+ *   strength-reduced onto the live byte offset, not a separate guard.
+ *   2. The `mov eax,[esp+0x1c]` load hoisting above the guard (615 -> 635). Wrapping the loop in a
+ *   redundant `if (byte_offset < 0xca78)` gives the loads a block that post-dominates the guard, so
+ *   they sink below the `jge` as in the target. The inner test then folds into the back edge and
+ *   costs nothing.
+ *   3. Bottom-branch polarity, `jge out; jmp head` against the target's `jl head; jmp out` (639 ->
+ *   642). Decided by the outer entity-type branch, not by the loop: with the `goto diff_type`
+ *   skeleton msvc6 lays the loop exit ahead of the same_count++ block. A plain `if (entity_type !=
+ *   prev_type) { ... } else { same_count++; }` puts the two blocks in the target's order and flips
+ *   both branches.
  *
- * All six `~~` operands resolved: the four calls are LogMessageInternal
- * 0x10003640 (disps -0x120b5, -0x1212f, -0x121c6, -0x122ca from 0x100156f0,
- * 0x1001576a, 0x10015801, 0x10015905) and both absolute loads are
- * g_item_def_table 0x101de450. The four string arguments are unrelocated
+ * All six `~~` operands resolved: the four calls are LogMessageInternal 0x10003640 (disps -0x120b5,
+ * -0x1212f, -0x121c6, -0x122ca from 0x100156f0, 0x1001576a, 0x10015801, 0x10015905) and both
+ * absolute loads are g_item_def_table 0x101de450. The four string arguments are unrelocated
  * literals and read out of original/server.exe as the file name
- * "D:\Develop\DieGildeAddOn\game\spiel.c" at 0x10031004 plus three
- * gm_InitObjektHersteller() messages at 0x1003102c, 0x10030fb0 and
- * 0x10030f54.
+ * "D:\Develop\DieGildeAddOn\game\spiel.c" at 0x10031004 plus three gm_InitObjektHersteller()
+ * messages at 0x1003102c, 0x10030fb0 and 0x10030f54.
  *
- * Dead ends measured this round, all reverted: `volatile` on the scan-site
- * byte read (246/651) or on the outer read (239/647); deriving `scan` from
- * `record_base + byte_offset` instead of `record` (290/649); indexing the
- * scan by `record_base + idx * 0x24d` (214/662); comparing against a
- * byte-punned `entity_type` (217/641); guarding on `record_index < 0x58`
- * with the head test on the counter (223/651); the bottom test spelled
- * `continue`/`break`, `!(idx < 0x58)` or `idx == 0x58`, and both breaks as
- * `goto after_branch` (all inert at 639); `for (; byte_offset < 0xca78;
- * scan += 0x24d, idx++)` (227/638); folding the two tests into
- * `while (byte_offset < 0xca78 && idx < 0x58)` (279/641); inverting only
- * the outer test while keeping the goto skeleton (570/642).
+ * Dead ends measured this round, all reverted: `volatile` on the scan-site byte read (246/651) or
+ * on the outer read (239/647); deriving `scan` from `record_base + byte_offset` instead of `record`
+ * (290/649); indexing the scan by `record_base + idx * 0x24d` (214/662); comparing against a
+ * byte-punned `entity_type` (217/641); guarding on `record_index < 0x58` with the head test on the
+ * counter (223/651); the bottom test spelled `continue`/`break`, `!(idx < 0x58)` or `idx == 0x58`,
+ * and both breaks as `goto after_branch` (all inert at 639); `for (; byte_offset < 0xca78; scan +=
+ * 0x24d, idx++)` (227/638); folding the two tests into `while (byte_offset < 0xca78 && idx < 0x58)`
+ * (279/641); inverting only the outer test while keeping the goto skeleton (570/642).
  *
  * Levers that moved it from the 131/653 baseline:
- *   - `record_index` declared volatile homed it in the target's [esp+0x1c]
- *     slot, which made the outer loop head fall through instead of jumping
- *     to a reloaded index (131 -> 147). Removed again at 584 once the other
- *     levers below were in place; by then it cost 24 bytes (584 -> 608).
- *   - Spelling the entity-type test as `!=` with the same_count++ arm inline
- *     puts the shared tail where the target has it (147 -> 167).
- *   - Reading `idx` before `scan` in the scan loop's setup gives the target's
- *     `mov eax,[esp+0x1c]; mov ecx,edi` order (167 -> 170).
- *   - The scan loop as do/while drops the pre-test the target does not have
- *     (170 -> 181).
- *   - Zeroing `comp_count` before the record_base reload lets the target's
- *     `mov [esp+0x28],ebx; mov ebx,[g_entity_type_table]` pair emit in order
- *     and closed the size gap (181 -> 464, obj 642 = target).
+ *   - `record_index` declared volatile homed it in the target's [esp+0x1c] slot, which made the
+ *     outer loop head fall through instead of jumping to a reloaded index (131 -> 147). Removed
+ *     again at 584 once the other levers below were in place; by then it cost 24 bytes (584 ->
+ *     608).
+ *   - Spelling the entity-type test as `!=` with the same_count++ arm inline puts the shared tail
+ *     where the target has it (147 -> 167).
+ *   - Reading `idx` before `scan` in the scan loop's setup gives the target's `mov eax,[esp+0x1c];
+ *     mov ecx,edi` order (167 -> 170).
+ *   - The scan loop as do/while drops the pre-test the target does not have (170 -> 181).
+ *   - Zeroing `comp_count` before the record_base reload lets the target's `mov [esp+0x28],ebx; mov
+ *     ebx,[g_entity_type_table]` pair emit in order and closed the size gap (181 -> 464, obj 642 =
+ *     target).
  *   - The same read-order fix in the inner manufacturer scan (464 -> 466).
- *   - Accumulating into `mfr_start` and loading the table entry into its own
- *     local gives the target's `add ecx,eax; cmp ecx,eax` roles (466 -> 470).
- *   - `record_index++` before `byte_offset += 0x24d` in the outer loop tail
- *     (470 -> 478).
- *   - Writing the ten constant stores through a local base pointer
- *     (`mfr_table[8] = 0x2f`) instead of ten independent literal-address
- *     stores lets the second LogMessageInternal's four argument pushes hoist
- *     ahead of them, as the target does at 0x100156f5 (478 -> 577). The
- *     literal addresses are preserved: an `extern int g_mfr[]` declaration
- *     also hoists but emits relocations against a symbol that does not exist.
- *   - The component-count guard as unsigned `> 0` gives the target's
- *     `test al,al; jbe` at 0x10015818 where `!= 0` gives `je`; the loop-bottom
- *     compare stays signed `jl` (577 -> 578).
- *   - `j++` before the cursor advance in the inner manufacturer scan gives the
- *     target's `inc eax; inc edi; add ebp,0x24d` at 0x10015881 (578 -> 584).
- *   - Dropping the now-stale `volatile` on `record_index` (584 -> 608): with
- *     the loop bodies in the target's shape it no longer bought the [esp+0x1c]
- *     home, and its ordering pin cost 24 bytes across the outer loop tail.
- *   - Assigning `prev_type = 0x58` *after* the 0x2dc fill loop instead of
- *     before it emits the target's `mov ecx,0x2dc; mov eax,0x58` count-then-
- *     value order (608 -> 614). Written first, msvc6 materializes 0x58 into
- *     eax ahead of the rep-stosd count and the two immediates swap.
+ *   - Accumulating into `mfr_start` and loading the table entry into its own local gives the
+ *     target's `add ecx,eax; cmp ecx,eax` roles (466 -> 470).
+ *   - `record_index++` before `byte_offset += 0x24d` in the outer loop tail (470 -> 478).
+ *   - Writing the ten constant stores through a local base pointer (`mfr_table[8] = 0x2f`) instead
+ *     of ten independent literal-address stores lets the second LogMessageInternal's four argument
+ *     pushes hoist ahead of them, as in the target at 0x100156f5 (478 -> 577). The literal
+ *     addresses are preserved: an `extern int g_mfr[]` declaration also hoists but emits
+ *     relocations against a symbol that does not exist.
+ *   - The component-count guard as unsigned `> 0` gives the target's `test al,al; jbe` at
+ *     0x10015818 where `!= 0` gives `je`; the loop-bottom compare stays signed `jl` (577 -> 578).
+ *   - `j++` before the cursor advance in the inner manufacturer scan gives the target's `inc eax;
+ *     inc edi; add ebp,0x24d` at 0x10015881 (578 -> 584).
+ *   - Dropping the now-stale `volatile` on `record_index` (584 -> 608): with the loop bodies in the
+ *     target's shape it no longer bought the [esp+0x1c] home, and its ordering pin cost 24 bytes
+ *     across the outer loop tail.
+ *   - Assigning `prev_type = 0x58` *after* the 0x2dc fill loop emits the target's `mov ecx,0x2dc;
+ *     mov eax,0x58` count-then-value order (608 -> 614). Written first, msvc6 materializes 0x58
+ *     into eax ahead of the rep-stosd count and the two immediates swap.
  *
- * Residual: 28 bytes in one cluster, indices 57-67. MSVC6 rotates the scan
- * loop, peeling the first byte test above the head and copying it to the
- * bottom as the back-edge; the target does not rotate and uses the counter
- * test there, reloading run_length from [esp+0x14] inside the body.
- *   - Rotating forms that keep the target's `mov eax,[esp+0x1c]; mov ecx,edi`
- *     roles but stay rotated (all 614, no change): do/while+break, while,
- *     for(;;) with either exit order, `goto` out of the enclosing block,
- *     operand order swapped, the byte hoisted to a local, an `int*` alias on
- *     entity_type, `unsigned char* scan`, `idx != 0x58` as the exit test, a
- *     `char`-aliased store on run_length, and `prev_type` moved below the
- *     scan loop.
- *   - Forms that DO un-rotate all grow the function and score far worse:
- *     recomputing the cursor as `record_base + byte_offset` instead of
- *     reusing `record`, a `char**` alias read of `record`, and a volatile
- *     read of `record` each defeat the value numbering that peels the test,
- *     but cost 7 bytes (obj 649) and swap the eax/ecx roles: 290/649.
- *     A `for (idx = record_index; idx < 0x58; idx++)` counter loop keeps the
- *     target's eax/ecx roles and un-rotates, but msvc6 then emits its own
- *     redundant `cmp eax,0x58` pre-test above the head: 9 bytes, 223/651.
- *     Volatile on the byte read un-rotates but adds `and edx,0xff` per read.
- *     That round read the peel and the register roles as coupled. They are
- *     not; see the top of this comment.
- *   - 2026-09-05 round, all 614/642 at obj 642, criteria_left.e. byte-identical output:
- *     an `int*` alias carrying every `run_length` read and write (aimed at
- *     the target's [esp+0x14] reload), a `*(char*) &prev_type` narrow store
- *     before the widening one, an `int*` alias on `prev_type` used for the
- *     store, testing the scan byte against `prev_type` instead of the
- *     equal-valued `entity_type`, and both remaining body permutations
- *     (`scan += 0x24d` first, and `idx++` ahead of `run_length++`).
- *     Re-measured on the un-rotating cursor recompute: initializing `idx`
- *     before `scan` rather than after does not move it off 290/649, and a
- *     `while (*scan == entity_type)` head with the counter break at the
- *     bottom lands on the same 290/649. A `goto`-based loop whose only
+ * Residual: 28 bytes in one cluster, indices 57-67. MSVC6 rotates the scan loop, peeling the first
+ * byte test above the head and copying it to the bottom as the back-edge; the target does not
+ * rotate and uses the counter test there, reloading run_length from [esp+0x14] inside the body.
+ *   - Rotating forms that keep the target's `mov eax,[esp+0x1c]; mov ecx,edi` roles but stay
+ *     rotated (all 614, no change): do/while+break, while, for(;;) with either exit order, `goto`
+ *     out of the enclosing block, operand order swapped, the byte hoisted to a local, an `int*`
+ *     alias on entity_type, `unsigned char* scan`, `idx != 0x58` as the exit test, a `char`-aliased
+ *     store on run_length, and `prev_type` moved below the scan loop.
+ *   - Forms that DO un-rotate all grow the function and score far worse: recomputing the cursor as
+ *     `record_base + byte_offset` instead of reusing `record`, a `char**` alias read of `record`,
+ *     and a volatile read of `record` each defeat the value numbering that peels the test, but cost
+ *     7 bytes (obj 649) and swap the eax/ecx roles: 290/649. A `for (idx = record_index; idx <
+ *     0x58; idx++)` counter loop keeps the target's eax/ecx roles and un-rotates, but msvc6 then
+ *     emits its own redundant `cmp eax,0x58` pre-test above the head: 9 bytes, 223/651. Volatile on
+ *     the byte read un-rotates but adds `and edx,0xff` per read. That round read the peel and the
+ *     register roles as coupled. They are not; see the top of this comment.
+ *   - 2026-09-05 round, all 614/642 at obj 642, criteria_left.e. byte-identical output: an `int*`
+ *     alias carrying every `run_length` read and write (aimed at the target's [esp+0x14] reload), a
+ *     `*(char*) &prev_type` narrow store before the widening one, an `int*` alias on `prev_type`
+ *     used for the store, testing the scan byte against `prev_type` instead of the equal-valued
+ *     `entity_type`, and both remaining body permutations (`scan += 0x24d` first, and `idx++` ahead
+ *     of `run_length++`). Re-measured on the un-rotating cursor recompute: initializing `idx`
+ *     before `scan` does not move it off 290/649, and a `while (*scan == entity_type)` head with
+ *     the counter break at the bottom lands on the same 290/649. A `goto`-based loop whose only
  *     back-edge is the counter test still rotates: 614/642.
- *   - 2026-09-06 round. The residual is a pure cyclic rotation: both sides
- *     emit the same eleven instructions with the same register roles and the
- *     object size already equals the target's 642, so the whole 28-byte
- *     deficit is where the block starts, not what it contains. Still 614/642:
- *     a `while (*scan == entity_type)` head with the counter break at the
- *     bottom, `for (;;)` with both breaks explicit, a redundant
- *     `if (*scan == entity_type)` wrapper above the loop, the scan byte
- *     hoisted into a block-local `int`, the compare operands reversed, an
- *     `int*` alias carrying run_length, an explicit `goto` loop, and
- *     initializing `scan` before `idx`.
- *     Regressions, all rejected: `while (idx < 0x58)` as the head and
- *     `for (idx = record_index; idx < 0x58; idx++)` both make msvc6 duplicate
- *     the byte test at the bottom (223/651); `while (idx < 0x58 && *scan ==
- *     entity_type)` likewise (223/651); a redundant `if (idx < 0x58)` wrapper
- *     224/651; `volatile` on the outer `entity_type` read 239/647; a
- *     `char* volatile` cursor 223/656; a `volatile` counter 215/659;
- *     `*scan - entity_type != 0` 234/642; a do/while with the byte test at
- *     the bottom 219/666; and aliased pre-stores through `&run_length`,
- *     `&prev_type` or `&same_count` cost 281/646, 239/642 and 285/646.
- *     The peel comes from msvc6 proving `*record == entity_type` on entry,
- *     since `scan = record` and `entity_type = *record`. Every form that
- *     defeats that proof also defeats the value numbering that keeps the
- *     cursor in the target's registers, so the block grows past 642. 614
+ *   - 2026-09-06 round. The residual is a pure cyclic rotation: both sides emit the same eleven
+ *     instructions with the same register roles and the object size already equals the target's
+ *     642, so the whole 28-byte deficit is where the block starts, not what it contains. Still
+ *     614/642: a `while (*scan == entity_type)` head with the counter break at the bottom, `for
+ *     (;;)` with both breaks explicit, a redundant `if (*scan == entity_type)` wrapper above the
+ *     loop, the scan byte hoisted into a block-local `int`, the compare operands reversed, an
+ *     `int*` alias carrying run_length, an explicit `goto` loop, and initializing `scan` before
+ *     `idx`.
+ *     Regressions, all rejected: `while (idx < 0x58)` as the head and `for (idx = record_index; idx
+ *     < 0x58; idx++)` both make msvc6 duplicate the byte test at the bottom (223/651); `while (idx
+ *     < 0x58 && *scan ==
+ *     entity_type)` likewise (223/651); a redundant `if (idx < 0x58)` wrapper 224/651; `volatile`
+ *     on the outer `entity_type` read 239/647; a `char* volatile` cursor 223/656; a `volatile`
+ *     counter 215/659; `*scan - entity_type != 0` 234/642; a do/while with the byte test at the
+ *     bottom 219/666; and aliased pre-stores through `&run_length`, `&prev_type` or `&same_count`
+ *     cost 281/646, 239/642 and 285/646.
+ *     The peel comes from msvc6 proving `*record == entity_type` on entry, since `scan = record`
+ *     and `entity_type = *record`. Every form that defeats that proof also defeats the value
+ *     numbering that keeps the cursor in the target's registers, so the block grows past 642. 614
  *     stands.
- *   - 2026-09-06 round, aimed squarely at the rotation. Still 614/642 at obj
- *     642: `goto` into the middle of a `for (;;)` so the byte test is the loop
- *     entry, the scan byte hoisted into a block-local `int` read once per
- *     iteration, the compare operands reversed with a `goto` exit past the
- *     block, re-deriving `entity_type` from `scan` inside the block, an
- *     `unsigned char` copy of `entity_type` as the compare operand, and
- *     `idx++` moved ahead of `run_length++`.
- *     Regressions, all rejected: `while (idx < 0x58 && *scan == entity_type)`
- *     un-rotates but msvc6 then adds its own `cmp eax,0x58` pre-test above the
- *     head (223/651); `for (;;)` with both breaks at the bottom 219/666; a
- *     do/while with the counter break inside and the byte test as the back-edge
- *     219/666; advancing `record` itself and restoring it after 263/646; two
- *     reaching definitions for `scan` (an `if (idx != 0)` picking between
- *     `record` and a recomputed `record_base + byte_offset`) does defeat the
- *     peel but costs 13 bytes, 218/655; `scan = record + (idx - record_index)`
- *     290/649; a `t = entity_type + run_length - run_length` launder 614/642.
- *     Dropping the enclosing `if (byte_offset < 0xca78)` and letting the
- *     `idx < 0x58` head serve as the guard emits the target's un-rotated loop
- *     instruction-for-instruction, but msvc6 then reorders the two [esp] spills
- *     above it and folds the guard to `cmp ebp,0x58`, so the block lands two
- *     bytes short and 8 instructions out of phase: 498/642 at obj 640. That is
- *     the closest any un-rotating form has come.
- *     Flag sweep (/G5 /G6 /Ob1 /Oy- /Ox /Gy) does not un-rotate either; /G6
- *     shortens the function to 186 instructions and diverges much earlier.
- *   - 2026-09-05 round, aimed at the ebp allocation rather than the rotation.
- *     The un-rotated 498/640 form's residual was localized precisely: at that
- *     form the eleven scan-loop instructions (target IDX 57-68) match the
- *     target one-for-one with identical register roles, and the entire deficit
- *     is that ebp holds `record_index` where the target holds `byte_offset`.
- *     That single role swap costs the 2 bytes (`cmp ebp,0x58` 3 bytes against
- *     the target's `cmp ebp,0xca78` 6) and shifts every later instruction by
- *     one slot, which is what collapses the positional score. The two outer
- *     spill slots are swapped for the same reason: the target keeps
- *     record_index at [esp+0x1c] and byte_offset at [esp+0x2c] (IDX 141-147),
- *     ours the reverse.
- *     Levers tried against that swap, none of which moved ebp to byte_offset:
- *     swapping the two initializers (498), swapping their declaration order
- *     (498), swapping `record_index++` and `byte_offset += 0x24d` in the outer
- *     tail (495), recomputing `record_base + byte_offset` for the entity_type
- *     read rather than reusing `record` (498), assigning `scan` before `idx`
- *     (498), and `idx++` ahead of `scan += 0x24d` (498). Forcing
- *     record_index to memory to free ebp regresses badly: an `int*` alias
- *     carrying its reads 231/628, address-taken with `(*ri)++` 233/628,
- *     `volatile` 254/639.
- *     Rewriting the scan loop to induct on the byte offset directly
- *     (`off = byte_offset; while (off < 0xca78) { ...; off += 0x24d; }`) does
- *     put a 0xca78 compare in the loop but loses the counter entirely: 197/629.
- *     `while (idx * 0x24d < 0xca78)` 235/655.
- *     Keeping the `if (byte_offset < 0xca78)` guard above the un-rotated
- *     `while (idx < 0x58)` head emits BOTH tests (target's `cmp ebp,0xca78`
- *     plus msvc6's own `cmp eax,0x58` pre-test, 9 bytes): 223/651. Guarding on
- *     `record_index < 0x58` instead lets msvc6 fold the guard into the head,
- *     which is the 499/640 variant of the same un-rotated shape.
- *     `#pragma optimize` sweep on the whole function: "a",off, "l",off,
- *     "w",off and "table_cursor",on are all inert at 614/642; "g",off explodes to obj 926
- *     at 26/926.
- *     That round concluded the rotation and the ebp role were one coupled
- *     decision and that 614 was the ceiling. Superseded: they are separate,
- *     and both are reachable together. See the three-step account at the top
- *     of this comment, which closed the function at 642/642.
+ *   - 2026-09-06 round, aimed squarely at the rotation. Still 614/642 at obj 642: `goto` into the
+ *     middle of a `for (;;)` so the byte test is the loop entry, the scan byte hoisted into a
+ *     block-local `int` read once per iteration, the compare operands reversed with a `goto` exit
+ *     past the block, re-deriving `entity_type` from `scan` inside the block, an `unsigned char`
+ *     copy of `entity_type` as the compare operand, and `idx++` moved ahead of `run_length++`.
+ *     Regressions, all rejected: `while (idx < 0x58 && *scan == entity_type)` un-rotates but msvc6
+ *     then adds its own `cmp eax,0x58` pre-test above the head (223/651); `for (;;)` with both
+ *     breaks at the bottom 219/666; a do/while with the counter break inside and the byte test as
+ *     the back-edge 219/666; advancing `record` itself and restoring it after 263/646; two reaching
+ *     definitions for `scan` (an `if (idx != 0)` picking between `record` and a recomputed
+ *     `record_base + byte_offset`) defeats the peel but costs 13 bytes, 218/655; `scan = record +
+ *     (idx - record_index)` 290/649; a `t = entity_type + run_length - run_length` launder 614/642.
+ *     Dropping the enclosing `if (byte_offset < 0xca78)` and letting the `idx < 0x58` head serve as
+ *     the guard emits the target's un-rotated loop instruction-for-instruction, but msvc6 then
+ *     reorders the two [esp] spills above it and folds the guard to `cmp ebp,0x58`, so the block
+ *     lands two bytes short and 8 instructions out of phase: 498/642 at obj 640, the closest any
+ *     un-rotating form has come.
+ *     Flag sweep (/G5 /G6 /Ob1 /Oy- /Ox /Gy) does not un-rotate either; /G6 shortens the function
+ *     to 186 instructions and diverges much earlier.
+ *   - 2026-09-05 round, aimed at the ebp allocation, not the rotation. In the un-rotated 498/640
+ *     form the eleven scan-loop instructions (target IDX 57-68) match the target one-for-one with
+ *     identical register roles, and the entire deficit is that ebp holds `record_index` where the
+ *     target holds `byte_offset`. That single role swap costs the 2 bytes (`cmp ebp,0x58` 3 bytes
+ *     against the target's `cmp ebp,0xca78` 6) and shifts every later instruction by one slot,
+ *     which collapses the positional score. The two outer spill slots are swapped for the same
+ *     reason: the target keeps record_index at [esp+0x1c] and byte_offset at [esp+0x2c] (IDX
+ *     141-147), ours the reverse.
+ *     Levers tried against that swap, none of which moved ebp to byte_offset: swapping the two
+ *     initializers (498), swapping their declaration order (498), swapping `record_index++` and
+ *     `byte_offset += 0x24d` in the outer tail (495), recomputing `record_base + byte_offset` for
+ *     the entity_type read (498), assigning `scan` before `idx` (498), and `idx++` ahead of `scan
+ *     += 0x24d` (498). Forcing record_index to memory to free ebp regresses badly: an `int*` alias
+ *     carrying its reads 231/628, address-taken with `(*ri)++` 233/628, `volatile` 254/639.
+ *     Rewriting the scan loop to induct on the byte offset directly (`off = byte_offset; while (off
+ *     < 0xca78) { ...; off += 0x24d; }`) puts a 0xca78 compare in the loop but loses the counter
+ *     entirely: 197/629. `while (idx * 0x24d < 0xca78)` 235/655.
+ *     Keeping the `if (byte_offset < 0xca78)` guard above the un-rotated `while (idx < 0x58)` head
+ *     emits BOTH tests (target's `cmp ebp,0xca78` plus msvc6's own `cmp eax,0x58` pre-test, 9
+ *     bytes): 223/651. Guarding on `record_index < 0x58` instead lets msvc6 fold the guard into the
+ *     head, which is the 499/640 variant of the same un-rotated shape.
+ *     `#pragma optimize` sweep on the whole function: "a",off, "l",off, "w",off and
+ *     "table_cursor",on are all inert at 614/642; "g",off explodes to obj 926 at 26/926.
+ *     That round concluded the rotation and the ebp role were one coupled decision and that 614 was
+ *     the ceiling. Superseded: they are separate, and both are reachable together. See the
+ *     three-step account at the top of this comment, which closed the function at 642/642.
  *
- * PROVEN 2026-08-29: symbolic equivalence (mem on 0x10139840 + 0x101dd8e0)
- * with --loop-bound 4000. The scan loop's per-state back-edge count is
- * cumulative (88+87+...+1 = 3916) across the outer loop's iterations, so a
- * bound below ~3900 makes LoopSeer discard the state before the function
+ * PROVEN 2026-08-29: symbolic equivalence (mem on 0x10139840 + 0x101dd8e0) with --loop-bound 4000.
+ * The scan loop's per-state back-edge count is cumulative (88+87+...+1 = 3916) across the outer
+ * loop's iterations, so a bound below ~3900 makes LoopSeer discard the state before the function
  * terminates; lower bounds report "no terminal states". */
 
 #if defined(REBREW_SERVER)
@@ -823,9 +777,8 @@ void gm_InitObjektHersteller(void)
 
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 0x458, "gm_InitObjektHersteller(): fill tab...", 1);
 
-	/* Indexing through a local base pointer, rather than ten independent
-	 * literal-address stores, lets the second call's argument pushes hoist
-	 * ahead of the stores the way the target does. */
+	/* Indexing through a local base pointer, not ten independent literal-address stores, lets the
+	 * second call's argument pushes hoist ahead of the stores as in the target. */
 	mfr_table = (int*) &gm_ManufacturerPrototypeByType;
 	mfr_table[8] = 0x2f;
 	mfr_table[7] = 0x32;
@@ -1119,49 +1072,39 @@ void init_BuildObjectProducerTables(void)
    (round 924). */
 
 #if defined(REBREW_SERVER)
-/* RELOC, 861/861.  The category byte load must be split
- * across `def_row`/`cat_p` and dereferenced through `volatile char*` so
- * msvc6 materializes the address (`mov ecx,eax; add ecx,ebx; mov cl,[ecx]`)
- * instead of folding it into `[eax+ebx]`.  Both halves are required:
- * folding it back into one expression, even with the volatile cast, is
- * 5 bytes short and scores 750.
+/* RELOC, 861/861. The category byte load must be split across `def_row`/`cat_p` and dereferenced
+ * through `volatile char*` so msvc6 materializes the address (`mov ecx,eax; add ecx,ebx; mov
+ * cl,[ecx]`) instead of folding it into `[eax+ebx]`. Both halves are required: one expression, even
+ * with the volatile cast, is 5 bytes short and scores 750.
  *
- * The prologue player-copy loop now matches byte for byte.  Two separate
- * locals are required, and each one decides a different thing:
- *   - `copy_dst` (= dst + 3) is the memcpy destination.  It must have a
- *     second use in the loop body, or msvc6 folds the lea into the call
- *     argument instead of emitting it.  Reading the first store through it
- *     (`copy_dst[-4]`) as well as the third (`copy_dst[-1]`) is what pulls
- *     the lea above the stores, matching the reference (846 -> 849).
- *   - `base` (= dst + 2) carries the two middle stores as `base[-2]` and
- *     `base[-1]`.  That is what sets the store base register 8 bytes higher
- *     so the displacements land on [-4]/[0]/[+4]/[+8] as the reference has
- *     them (849 -> 858).
- * Both are needed: with `copy_dst` alone the schedule is right but every
- * displacement is 8 low, and with `base` alone the lea trails the stores.
- * Dead ends measured on the way: routing all four stores through `copy_dst`
- * (843), only the first store through it (846), `copy_dst` assigned after
- * the first store (SIZE_MISMATCH, 211), a `char*` typed `copy_dst` with byte
- * displacements (SIZE_MISMATCH, 786), and biasing `market_seed` itself by
- * +2 (849, same as no bias) or +1/-1/-2 (worse).
+ * The prologue player-copy loop now matches byte for byte. Two separate locals are required, each
+ * deciding a different thing:
+ *   - `copy_dst` (= dst + 3) is the memcpy destination. It must have a second use in the loop body,
+ *     or msvc6 folds the lea into the call argument. Writing the first store through it
+ *     (`copy_dst[-4]`) as well as the third (`copy_dst[-1]`) pulls the lea above the stores,
+ *     matching the reference (846 -> 849).
+ *   - `base` (= dst + 2) carries the two middle stores as `base[-2]` and `base[-1]`. That sets the
+ *     store base register 8 bytes higher so the displacements land on [-4]/[0]/[+4]/[+8] as in the
+ *     reference (849 -> 858). With `copy_dst` alone the schedule is right but every displacement is
+ *     8 low; with `base` alone the lea trails the stores. Dead ends measured on the way: routing
+ *     all four stores through `copy_dst` (843), only the first store through it (846), `copy_dst`
+ *     assigned after the first store (SIZE_MISMATCH, 211), a `char*` typed `copy_dst` with byte
+ *     displacements (SIZE_MISMATCH, 786), and biasing `market_seed` itself by +2 (849, same as no
+ *     bias) or +1/-1/-2 (worse).
  *
- * The producible-count loop's SIB base/index roles (`[esi+eax+0x21]`, counter
- * as base and table as index) come from the induction variable's form, not
- * from the addend order.  Counting rows in `row_index` and spelling every
- * address as `g_entity_type_table + row_index * 0x24d + disp` makes msvc6
- * strength-reduce the multiply into the loop-carried register and give it the
- * base role; accumulating a byte offset (`table_offset += 0x24d`) gives the
- * reloaded table pointer the base role instead, whatever the addend order.
- * The final read-modify-write is spelled out twice rather than routed through
- * a pointer local.  A pointer local forces a `lea` into a register plus
- * `[reg]` accesses and lands 2 bytes short (859); the double spelling keeps
- * the load and store as direct `[counter + table + disp]` operands.
- * Dead ends on this loop: addend-order swaps and array-subscript spellings
- * (no change, 858), `(char*) table_offset` casts and a pointer-local rmw on
- * the offset-accumulating shape (785, SIZE_MISMATCH), caching the table
- * pointer in a local (671), an `unsigned char` count (697), seeding the count
- * from the byte instead of zero (711), and keeping `row_index * 0x24d` in
- * `table_offset` rather than inlining it at each use (798). */
+ * The producible-count loop's SIB base/index roles (`[esi+eax+0x21]`, counter as base and table as
+ * index) come from the induction variable's form, not from the addend order. Counting rows in
+ * `row_index` and spelling every address as `g_entity_type_table + row_index * 0x24d + disp` makes
+ * msvc6 strength-reduce the multiply into the loop-carried register and give it the base role;
+ * accumulating a byte offset (`table_offset += 0x24d`) gives the reloaded table pointer the base
+ * role, whatever the addend order. The final read-modify-write is spelled out twice: a pointer
+ * local forces a `lea` into a register plus `[reg]` accesses and lands 2 bytes short (859); the
+ * double spelling keeps the load and store as direct `[counter + table + disp]` operands. Dead ends
+ * on this loop: addend-order swaps and array-subscript spellings (no change, 858), `(char*)
+ * table_offset` casts and a pointer-local rmw on the offset-accumulating shape (785,
+ * SIZE_MISMATCH), caching the table pointer in a local (671), an `unsigned char` count (697),
+ * seeding the count from the byte instead of zero (711), and keeping `row_index * 0x24d` in
+ * `table_offset` instead of inlining it at each use (798). */
 /* ADDRESS: SERVERDE 0x100142f0 */
 int gm_Open(char* map_id)
 {
@@ -1601,8 +1544,7 @@ Record* gm_FindRecordById(int id)
 	return (Record*) 0;
 }
 
-/* Cleans up object entities. Frees inventory objects and
- * linked item chains from all active entities. */
+/* Frees the inventory objects and linked item chains of all active entities. */
 
 /* ADDRESS: GOLDDETL 0x004ecb90 */
 /* ADDRESS: SERVERDE 0x100146c0 */
@@ -1635,8 +1577,7 @@ void gm_CleanupAllEntities(void)
 	}
 }
 
-/* Cleans up all entities. Complete teardown of all game
- * entities including buildings, citizens, and objects. */
+/* Tears down all game entities, including buildings, citizens, and objects. */
 
 /* ADDRESS: GOLDDETL 0x004ecc20 */
 /* ADDRESS: SERVERDE 0x10014750 */
@@ -3984,15 +3925,13 @@ int gm_SubObjekt(int parent_entity_id, int object_type, int amount)
 }
 #endif
 
-/* Like gm_SubObjekt but keeps the list entry alive: a missing entry is
- * allocated with a negative count instead of failing.  Returns 1.
+/* Like gm_SubObjekt but keeps the list entry alive: a missing entry is allocated with a negative
+ * count instead of failing. Returns 1.
  *
- * The query result reuses `existing_or_matching_object` rather than a
- * separate `int r`: the extra local claimed its own frame slot and shifted
- * the whole stack layout.  Reusing the resolve output gives the target's slot
- * assignment (exi = [esp+0x18]) and its lazy `push esi` before the query
- * call.  The tail is one merged `if (count == 0) remove;` + `return 1`,
- * not an early `return 1` on the non-zero path. */
+ * The query result reuses `existing_or_matching_object`, not a separate `int r`, whose own frame
+ * slot shifted the whole stack layout. Reusing the resolve output gives the target's slot
+ * assignment (exi = [esp+0x18]) and its lazy `push esi` before the query call. The tail is one
+ * merged `if (count == 0) remove;` + `return 1`, not an early `return 1` on the non-zero path. */
 
 /* ADDRESS: GOLDDETL 0x004eecb0 */
 /* ADDRESS: SERVERDE 0x10015660 */
@@ -4239,30 +4178,26 @@ void* gm_FindKind47ByOwner(int owner)
 	return 0;
 }
 
-/* Scans the entity array for the next entity matching the active filter
- * state (set up by gm_StartFilteredEntitySearch).  Advances the search
- * cursor, counts inspected candidates, and returns the first match or
- * NULL once the array is exhausted.
+/* Scans the entity array for the next entity matching the active filter state (set up by
+ * gm_StartFilteredEntitySearch). Advances the search cursor, counts inspected candidates, and
+ * returns the first match or NULL once the array is exhausted.
  *
- * Byte-identical to the reference apart from relocations.  What the match
- * depends on:
- *   - `match` and `end` are set before the two entry guards, which gives the
- *     reference's prologue (`push esi; xor cl,cl; lea esi,[eax+0xa900]`).
- *   - No `return` inside the pre-scan cursor loops.  A return in the
- *     no-flag advance loop made msvc6 merge every `return 0` into one far
- *     block; without it each entry guard keeps its own inline
+ * Byte-identical to the reference apart from relocations. The match depends on:
+ *   - `match` and `end` are set before the two entry guards, which gives the reference's prologue
+ *     (`push esi; xor cl,cl; lea esi,[eax+0xa900]`).
+ *   - No `return` inside the pre-scan cursor loops. A return in the no-flag advance loop made msvc6
+ *     merge every `return 0` into one far block; without it each entry guard keeps its own inline
  *     `xor eax,eax; pop esi; ret`, as in the reference.
- *   - Both pre-scan loops walk gm_FilterCursor itself, and the local is
- *     read from it afterwards.  With a local cursor msvc6 hoisted the global
- *     load above the flag test and threaded the flag-49 loop's exit.
- *   - The scan loop is `while (match == 0)`, so its back edge is the
- *     reference's `test cl,cl; je top` with the epilogue duplicated after it.
- *   - Each filter mismatch is its own `else { match = 0; goto counted; }`.
- *     msvc6 cross-jumps the four copies into one out-of-line block, which is
- *     where the reference has it; a shared `no_match:` label kept the block
- *     inline after the last filter.
- *   - The advance loop's odd `while (*list_head == 0 || 1)` head is
- *     load-bearing: `for (;;)` and a do/while both change the object. */
+ *   - Both pre-scan loops walk gm_FilterCursor itself, and the local is read from it afterwards.
+ *     With a local cursor msvc6 hoisted the global load above the flag test and threaded the
+ *     flag-49 loop's exit.
+ *   - The scan loop is `while (match == 0)`, so its back edge is the reference's `test cl,cl; je
+ *     top` with the epilogue duplicated after it.
+ *   - Each filter mismatch is its own `else { match = 0; goto counted; }`. msvc6 cross-jumps the
+ *     four copies into one out-of-line block, as in the reference; a shared `no_match:` label kept
+ *     the block inline after the last filter.
+ *   - The advance loop's odd `while (*list_head == 0 || 1)` head is load-bearing: `for (;;)` and a
+ *     do/while both change the object. */
 
 /* ADDRESS: GOLDDETL 0x004ef200 */
 /* ADDRESS: SERVERDE 0x10015710 */
@@ -4600,9 +4535,7 @@ void gm_InitBuildingStartingGoods(BUILDING_RECORD* e)
 }
 #endif /* !REBREW_SERVER */
 
-/* Allocates default values for a building entity. Sets up
- * initial worker capacity, production slots, and storage
- * based on building type. */
+/* Sets a building entity's default initial worker capacity, production slots, and storage based on building type. */
 
 void gm_AllocBuildingDefaults(unsigned char* building)
 {
@@ -4798,13 +4731,11 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 			}
 		}
 #else
-		/* Block fill: zero (or, for the value variant, fill with the low
-		 * byte of eax) the ebx bytes at edi: bytewise up to a 4-byte
-		 * boundary, then dwords, then the tail. Inputs: edi destination,
-		 * ebx byte count. Clobbers eax, ebx, ecx and edi; the compiler
-		 * saves the ebx and edi it sees used. Asm because the original
-		 * likely used an inline asm fill macro, and no MSVC 6 memset
-		 * spelling emits this sequence (docs/handwritten-asm.md). */
+		/* Block fill: sets the ebx bytes at edi to zero (value variant: to the low byte of eax),
+		 * bytewise up to a 4-byte boundary, then dwords, then the tail. Clobbers eax, ebx, ecx and
+		 * edi; the compiler saves the ebx and edi it sees used. Asm because the original likely
+		 * used an inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
 		/* clang-format off */
 		__asm {
 		mov edi, fill_dst    ; edi = destination
@@ -5057,9 +4988,9 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 	/* target: mov [ebp+8],0x30; lea eax,[esi+0x65]; mov [ebp-0x10],eax; stos */
 	count = 0x30;
 	s.dest = geb + 0x65;
-	/* The original's fill here is the 24-byte hand-written block-fill prelude
-	 * (archived docs/msvc6-allocator.md Finding 19); no msvc6 C memset spelling emits
-	 * it.  Reproduced as a block-fill with ordinary named operands. */
+	/* The original's fill here is the 24-byte hand-written block-fill prelude (archived
+	 * docs/msvc6-allocator.md Finding 19); no msvc6 C memset spelling emits it. Reproduced with
+	 * ordinary named operands. */
 #ifdef REBREW_SERVER
 #ifdef NOASM
 	{
@@ -5071,12 +5002,11 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 		}
 	}
 #else
-	/* Block fill: zero (or, for the value variant, fill with the low byte of
-	 * eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
-	 * dwords, then the tail. Inputs: edi destination, ebx byte count. Clobbers
-	 * eax, ebx, ecx and edi; the compiler saves the ebx and edi it sees used.
-	 * Asm because the original likely used an inline asm fill macro, and no
-	 * MSVC 6 memset spelling emits this sequence (docs/handwritten-asm.md). */
+	/* Block fill: sets the ebx bytes at edi to zero (value variant: to the low byte of eax),
+	 * bytewise up to a 4-byte boundary, then dwords, then the tail. Clobbers eax, ebx, ecx and edi;
+	 * the compiler saves the ebx and edi it sees used. Asm because the original likely used an
+	 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+	 * (docs/handwritten-asm.md). */
 	/* clang-format off */
 	__asm {
 		mov edi, s.dest      ; edi = destination
@@ -5102,11 +5032,9 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 #endif
 	/* The full-width count reuses the dead input argument slot. */
 	{
-		/* The target walks a pointer (`lea edi,[record+0x23]`, `add edi,2`
-		 * in the for-increment) rather than indexing by the counter, and it
-		 * keeps the pointer increment AHEAD of the counter increment.  Both
-		 * increments have to be in the header, or the `continue` below skips
-		 * the pointer. */
+		/* The target walks a pointer (`lea edi,[record+0x23]`, `add edi,2` in the for-increment)
+		 * instead of indexing by the counter, and increments the pointer AHEAD of the counter. Both
+		 * increments have to be in the header, or the `continue` below skips the pointer. */
 		unsigned short* rec;
 
 		count = 0;
@@ -5179,12 +5107,10 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 	case 0x14:
 	case 0x15:
 	case 0x16: {
-		/* The reference keeps this pointer in a register: there is no
-			 * store of it anywhere, and the four field stores issue from the
-			 * same register with no reload between them.  A local whose
-			 * address is never taken cannot be aliased by a store through
-			 * itself; an address-taken struct member can, which is why the
-			 * previous `s.record` spelling reloaded [ebp-8] three times. */
+		/* The reference keeps this pointer in a register: it is never stored, and the four field
+		 * stores issue from the same register with no reload between them. A local whose address is
+		 * never taken cannot be aliased by a store through itself; an address-taken struct member
+		 * can, so the previous `s.record` spelling reloaded [ebp-8] three times. */
 		char* rec = (char*) gm_AllocObjekt(*(int*) (geb + 1), 0x1b5, 1);
 		if (rec != NULL) {
 			rec[0x22] = 0;
@@ -5356,8 +5282,7 @@ unsigned short* gm_SetupEntityQuery(unsigned char* entity)
 	return query_cursor;
 }
 
-/* Returns the category of a building type. Maps a building
- * type ID to its category (production, storage, service, etc.). */
+/* Maps a building type ID to its category (production, storage, service, etc.). */
 
 /* ADDRESS: GOLDDETL 0x004eff50 */
 /* ADDRESS: SERVERDE 0x100160e0 */
@@ -5795,8 +5720,7 @@ int gm_IsWarehouse(unsigned char* building)
 }
 #endif
 
-/* Checks if an entity's type matches the expected class.
- * Returns non-zero if the entity type field matches. */
+/* Returns non-zero if an entity's type field matches the expected class. */
 
 /* ADDRESS: GOLDDETL 0x004f06f0 */
 /* ADDRESS: SERVERDE 0x100161e0 */
@@ -6354,10 +6278,9 @@ char* gm_AllocRaum(char* geb, int obj_id)
 	row = g_entity_type_table + (unsigned char) geb[0] * 0x24d;
 	i = 0;
 
-	/* Skip past the caller's own component id in the type row.  Advancing the
-	 * cursor before the read, rather than reading `scan + 2`, is what makes
-	 * msvc6 split the row base and the cursor into `lea ebp,[eax+edx*4]` plus
-	 * `lea eax,[ebp+0x23]` as the reference does. */
+	/* Skip past the caller's own component id in the type row. Advancing the cursor before the
+	 * read, not reading `scan + 2`, makes msvc6 split the row base and the cursor into `lea
+	 * ebp,[eax+edx*4]` plus `lea eax,[ebp+0x23]` as in the reference. */
 	scan = row + 0x23;
 	comp = *(unsigned short*) scan & 0x7fff;
 	if (comp != obj_id) {
@@ -6431,10 +6354,9 @@ char* gm_AllocRaum(char* geb, int obj_id)
 		alloc_count = 0;
 		prod = (char*) &gm_ProducerInitDataTable;
 		slot += 4;
-		/* Signed bound: the reference ends the walk with `jl`, so the
-		 * limit compare must be on int, not on the pointer (which would
-		 * emit `jb`).  Testing at the bottom keeps the rotation the
-		 * reference has (the loop always runs at least once). */
+		/* Signed bound: the reference ends the walk with `jl`, so the limit compare must be on int,
+		 * not on the pointer (which would emit `jb`). Testing at the bottom keeps the reference's
+		 * rotation (the loop always runs at least once). */
 		do {
 			if (*(unsigned short*) (slot + 0x38) == *(unsigned short*) obj && *(int*) slot != 0) {
 				if (alloc_count < 0x10) {
@@ -6830,8 +6752,7 @@ void gm_CleanupPlayerActions(unsigned short* e)
 /* Keep the original diagnostic source coordinates. */
 #line 3464
 
-/* Removes a link from an entity. Clears a specific entity
- * reference field, breaking the association. */
+/* Clears a specific entity reference field, removing the link from an entity. */
 
 /* ADDRESS: SERVERDE 0x10016670 */
 void gm_RemoveEntityLink(int entity)
@@ -7160,11 +7081,9 @@ int gm_GetDefaultStatRangeResult(void)
 #endif
 #endif /* !REBREW_SERVER */
 
-/* Checks if a value is within a range [min, max]. Returns
- * non-zero if within bounds. */
+/* Returns non-zero if a value is within [min, max]. */
 
-/* Checks if an entity type is of a specific class. Returns
- * non-zero if the type matches the expected entity class. */
+/* Returns non-zero if an entity type is of the expected entity class. */
 
 /* ADDRESS: GOLDDETL 0x004f2120 */
 /* ADDRESS: SERVERDE 0x10016860 */
@@ -8448,15 +8367,13 @@ int gm_MapEntityToCategorySlot(unsigned int k)
 }
 #endif
 
-/* Returns the opposite stat index for paired stats.
- * E.g., maps strength to weakness, charisma to shyness.
- * Used for character stat balancing. */
+/* Returns the opposite index for paired stats, e.g. strength to weakness, charisma to shyness. Used
+ * for character stat balancing. */
 
 /*
- * Mirrors/reverses the position of an index within its group of 6.
- * Each group of 6 consecutive values gets its position flipped:
- *   groupStart -> groupStart+5, groupStart+1 -> groupStart+4, etc.
- * Returns 0 if the index doesn't belong to any known group.
+ * Mirrors/reverses an index's position within its group of 6 consecutive values:
+ *   groupStart -> groupStart+5, groupStart+1 -> groupStart+4, etc. Returns 0 if the index doesn't
+ *   belong to any known group.
  */
 /* ADDRESS: GOLDDETL 0x004f2eb0 */
 /* ADDRESS: SERVERDE 0x10016a40 */
@@ -9376,9 +9293,7 @@ void gm_RandomizeIntArray(unsigned int n, int* arr)
 }
 #endif /* !REBREW_SERVER */
 
-/* Generates a random stat modifier. Produces a random
- * delta value for stat variation during entity creation
- * or level-up events. */
+/* Produces a random delta for stat variation during entity creation or level-up events. */
 
 /* PROVEN (msvc6: float-cast compare with fcomp [const], shared ternary call) */
 
@@ -9403,9 +9318,7 @@ char gm_RandomStatModifier(char stat_value)
 	return result;
 }
 
-/* Looks up an entity record by its integer ID. Searches
- * the global entity table and returns a pointer to the
- * matching entity, or 0 if not found. */
+/* Looks up an integer ID in the global entity table. Returns a pointer to the matching entity, or 0 if not found. */
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)
 /* ADDRESS: SERVERDE 0x10016bb0 */
 /* ADDRESS: GOLDDE 0x00505df0 */
@@ -10941,17 +10854,14 @@ unsigned short gm_AllocSpieler(
 	}
 	slot = (char*) g_slot_table + idx * 0x21c;
 	memset(slot, 0, 0x21c);
-	/* The reference stores 0xffff here before the -1 fills.  msvc6
-	 * dead-store-eliminates it against the id store further down unless the
-	 * id store is addressed so the two are not provably the same location:
-	 * with `*(unsigned short*) (g_slot_table + idx * 0x21c) = idx` below, both
-	 * stores survive (spelling that store through `slot` removes this one).
-	 * The reference's own disassembly keeps both, so the scaled-index form is
-	 * the reconstruction, not a trick.
+	/* The reference stores 0xffff here before the -1 fills. msvc6 dead-store-eliminates it against
+	 * the id store further down unless the two are not provably the same location: with `*(unsigned
+	 * short*) (g_slot_table + idx * 0x21c) = idx` below, both stores survive (spelling that store
+	 * through `slot` removes this one). The reference's disassembly keeps both, so the scaled-index
+	 * form is the reconstruction, not a trick.
 	 *
-	 * The -1 fills are addressed off the scaled index, not off slot: the
-	 * reference keeps idx * 0x21c live in edx and reuses it as the base for
-	 * both. */
+	 * The -1 fills are addressed off the scaled index, not off slot: the reference keeps idx *
+	 * 0x21c live in edx and reuses it as the base for both. */
 	*(unsigned short*) (g_slot_table + idx * 0x21c) = 0xffff;
 	*(int*) (g_slot_table + 0x4 + idx * 0x21c) = -1;
 	/* The -1 fills here, on the no-parent path and on the parent path, and
@@ -11141,12 +11051,10 @@ unsigned short gm_AllocSpieler(
 		slot[0x165] = (char) worker_role_id;
 		n = gm_MapEntityStatRange(occupation_code & 0xff);
 		rnd = gm_RandomMod(8) & 0xffff;
-		/* four-way class/rank pick (reference 0x10019228..0x100192b3).
-		 * The outer test is slot[2] == 3; each arm then splits on the
-		 * stat range being 0xb/0xc.  Each leaf is spelled "base +
-		 * (rnd < K ? V : 0)", which is what emits the reference's
-		 * setge / dec / and V / add base; the equivalent ">= K ? 0 : V"
-		 * compiles to setl / and ~V instead. */
+		/* four-way class/rank pick (reference 0x10019228..0x100192b3). The outer test is slot[2] ==
+		 * 3; each arm then splits on the stat range being 0xb/0xc. Each leaf is spelled "base +
+		 * (rnd < K ? V : 0)", which emits the reference's setge / dec / and V / add base; the
+		 * equivalent ">= K ? 0 : V" compiles to setl / and ~V. */
 		if (slot[2] != 3) {
 			if (n == 0xb || n == 0xc) {
 				*(unsigned char*) (slot + 0x217) = rnd < 4 ? 0x4e : 0x56;
@@ -11373,10 +11281,9 @@ unsigned short gm_AllocSpieler(
 			slot[0x80 + i] = (char) ((double) (*(unsigned char*) (mother + 0x80 + i) * 0.5f));
 		}
 		else {
-			/* The father byte goes through an int with a memory home, which
-			 * is what makes msvc6 emit fimul (shapes 82); without the
-			 * (double) casts the mother term compiles to fild + fmul [weight]
-			 * and all three arms share the reference's tail fmul (0x10018f5e). */
+			/* The father byte goes through an int with a memory home, which makes msvc6 emit fimul
+			 * (shapes 82); without the (double) casts the mother term compiles to fild + fmul
+			 * [weight] and all three arms share the reference's tail fmul (0x10018f5e). */
 			*trait_home = *(unsigned char*) (father + 0x80 + i);
 			slot[0x80 + i] =
 				(char) ((float) ((1.0 - weight) * trait_byte + *(unsigned char*) (mother + 0x80 + i) * weight) * 0.5f);
@@ -12372,10 +12279,9 @@ double eval_ObjektPreis2Credits(int entity_index, int price_percentage)
 		volatile int* percentage_alias;
 		char kind;
 
-		/* The volatile alias keeps price_percentage memory-resident past the multiply,
-		   which makes msvc6 fuse it into `fimul <mem>` rather than emitting a
-		   separate fild + fmulp, and schedules the mask after the fild.
-		   See docs/msvc6-c-shapes.md. */
+		/* The volatile alias keeps price_percentage memory-resident past the multiply, so msvc6
+		 * fuses it into `fimul <mem>` instead of a separate fild + fmulp, and schedules the mask
+		 * after the fild. See docs/msvc6-c-shapes.md. */
 		entity_index = *(int*) (entity + 0x38) << 5;
 		cached = entity_index;
 		percentage_alias = (volatile int*) &price_percentage;
@@ -12389,11 +12295,10 @@ double eval_ObjektPreis2Credits(int entity_index, int price_percentage)
 		return cached;
 	}
 
-	/* Reading the numerator through a volatile lvalue pins its load ahead of
-	   the divisor computation, and assigning the divisor through a volatile
-	   alias keeps it memory-resident, so msvc6 emits `fild qword` on the homed
-	   numerator followed by `fidiv <mem>` rather than fild + fdivrp.
-	   See docs/msvc6-c-shapes.md. */
+	/* Reading the numerator through a volatile lvalue pins its load ahead of the divisor
+	 * computation, and assigning the divisor through a volatile alias keeps it memory-resident, so
+	 * msvc6 emits `fild qword` on the homed numerator, then `fidiv <mem>`, not fild + fdivrp. See
+	 * docs/msvc6-c-shapes.md. */
 	quot = (double) (unsigned int) *(volatile int*) (entity + 0x22);
 	divisor = (*(unsigned short*) (entity + 0x36) == 0) + *(unsigned short*) (entity + 0x36);
 	divisor_ptr = &divisor;
@@ -12460,14 +12365,12 @@ double eval_ObjektPreis2Credits(int entity_index, int price_percentage)
 		i++;
 		ingredient_cursor++;
 	}
-	/* Homing the masked price_percentage through a PLAIN int alias and widening it in a
-	   separate statement makes it the FPU stack top, so the epilogue is
-	   `fild <slot>` / `fmul <value>` as in the target rather than
-	   `fld value` / `fimul price_percentage`. A volatile alias here is ordered against
-	   the +0x38 store and schedules the `and` before the ftol call, which the
-	   target does not do. The store must precede the mask for the same reason.
-	   `mod_value` is dead by this point and is reused as the float temp so the
-	   frame does not grow another slot. */
+	/* Homing the masked price_percentage through a PLAIN int alias and widening it in a separate
+	 * statement makes it the FPU stack top, so the epilogue is `fild <slot>` / `fmul <value>` as in
+	 * the target, not `fld value` / `fimul price_percentage`. A volatile alias here is ordered
+	 * against the +0x38 store and schedules the `and` before the ftol call, unlike the target. The
+	 * store must precede the mask for the same reason. `mod_value` is dead by this point and is
+	 * reused as the float temp so the frame does not grow. */
 	percentage_home = &price_percentage;
 	mod_value = value;
 	*(int*) (entity + 0x38) = (int) (mod_value * gm_ItemPriceCacheWriteScale);
@@ -13417,9 +13320,9 @@ int gm_SumBuildingComponentValues(int idx, int type)
 #define MAXF(a, b) ((a) > (b) ? (a) : (b))
 #define MINF(a, b) ((a) < (b) ? (a) : (b))
 #define CLAMPF(v, lo, hi) MINF(MAXF((lo), (v)), (hi))
-/* Interpolates the sync time between two dated times: the start record's
- * minute-of-day is scaled, the remainder is distributed over the days
- * between the records, and the end record's minute-of-day is scaled too. */
+/* Interpolates the sync time between two dated times: scales the start record's minute-of-day,
+ * distributes the remainder over the days between the records, and scales the end record's
+ * minute-of-day too. */
 /* ADDRESS: GOLDTL 0x0050c830 */
 /* ADDRESS: GOLD 0x00509430 */
 /* ADDRESS: GOLDDETL 0x004f75d0 */
@@ -13816,8 +13719,7 @@ int gm_CollectStockEntries(char* o, BUILDING_STOCK* out, int producers)
 }
 #endif
 
-/* Sums production values across all buildings of a type.
- * Aggregates daily/weekly output for economic reporting. */
+/* Sums daily/weekly production values across all buildings of a type for economic reporting. */
 
 /* RELOC 355/355. Four fixes took it from 218: indexing the item table inline */
 /* rather than through a `char*` local emits the original's folded */
@@ -14304,8 +14206,7 @@ unsigned short gm_GetEntityType(short* entity)
 	return (short) 0xffff;
 }
 
-/* Walks an entity chain, calling a callback for each node.
- * Traverses linked entity lists for processing. */
+/* Walks a linked entity chain, calling a callback for each node. */
 
 /* ADDRESS: GOLDDETL 0x004f82c0 */
 /* ADDRESS: SERVERDE 0x100181e0 */
@@ -14616,15 +14517,13 @@ int gm_CheckAndCollectEntityDebt(DEBT_ENTITY* e, int extra)
 }
 #endif /* !REBREW_SERVER */
 
-/* Accumulates values along an entity chain. Walks linked
- * entities and sums a specified field. */
+/* Walks an entity chain and sums a specified field. */
 
 #if defined(REBREW_SERVER)
-/* The walk is a pointer sweep bounded by the end address, with the
- * index carried alongside only to build the result; an indexed loop
- * emits the address recomputation inside the body instead.  The result
- * local zeroed before the arg1 test lets both no-match exits share one
- * `xor eax,eax` and puts arg1 in edi / the index in esi. */
+/* The walk is a pointer sweep bounded by the end address, with the index carried only to build the
+ * result; an indexed loop recomputes the address inside the body. The result local zeroed before
+ * the arg1 test lets both no-match exits share one `xor eax,eax` and puts arg1 in edi / the index
+ * in esi. */
 /* ADDRESS: SERVERDE 0x100182c0 */
 char* gm_FindEntityByOwner(int arg1)
 {
@@ -14851,8 +14750,7 @@ int gm_CalcEntityInventoryStats(char* e, WORKSHOP_STOCK* s)
 }
 #endif
 
-/* Finds an entity by its owner. Searches for an entity
- * whose owner field matches the given ID. */
+/* Finds an entity whose owner field matches the given ID. */
 
 /* ADDRESS: GOLDDETL 0x004f8cc0 */
 /* ADDRESS: SERVERDE 0x10018330 */
@@ -14902,8 +14800,7 @@ int gm_GetMsgObjektField(void* msg, int obj_id)
 }
 #endif
 
-/* Gets a message field from a command packet. Reads a
- * specific field from the packet's payload section. */
+/* Reads a specific message field from a command packet's payload section. */
 
 /* ADDRESS: SERVERDE 0x10018360 */
 /* ADDRESS: GOLD 0x0050ab50 */
@@ -15224,19 +15121,16 @@ int gm_GetStoreRoom(char* store, int item, int limit)
 }
 #endif
 
-/* Byte-exact.  The scan is a plain index loop over the zero-terminated
- * list: msvc6 folds the first `list[i] != 0` test (list[0] is the
- * constant 8), keeps 8 in eax as the loop-carried element and walks a
- * pointer from &list[0], which is the reference's `mov eax,8` /
- * `lea ecx,[esp+0x10]` head.  The entity byte is read twice through one
- * `entity` pointer (the 9 test and the scan compare); msvc6 CSEs both
- * into one `mov al,[eax]` kept in eax across the list stores.  Naming the
- * byte in a local instead spills it to [esp+0x38] (97 linked bytes).
+/* Byte-exact. The scan is a plain index loop over the zero-terminated list: msvc6 folds the first
+ * `list[i] != 0` test (list[0] is the constant 8), keeps 8 in eax as the loop-carried element and
+ * walks a pointer from &list[0], which is the reference's `mov eax,8` / `lea ecx,[esp+0x10]` head.
+ * The entity byte is read twice through one `entity` pointer (the 9 test and the scan compare);
+ * msvc6 CSEs both into one `mov al,[eax]` kept in eax across the list stores. Naming the byte in a
+ * local spills it to [esp+0x38] (97 linked bytes).
  *
- * Two paths were read out of the binary rather than inferred: `count >= 6`
- * returns 0 (the `jge` at 0x1001a02d skips `mov ebp,3`), and the query,
- * used+requested and count paths share one clamp epilogue at 0x1001a03f,
- * so they all fall into `return ((cap < 0) - 1) & cap;`. */
+ * Two paths were read out of the binary, not inferred: `count >= 6` returns 0 (the `jge` at
+ * 0x1001a02d skips `mov ebp,3`), and the query, used+requested and count paths share one clamp
+ * epilogue at 0x1001a03f, so they all fall into `return ((cap < 0) - 1) & cap;`. */
 /* ADDRESS: GOLDDETL 0x004f8f40 */
 /* ADDRESS: SERVERDE 0x10018500 */
 /* ADDRESS: GOLDDE 0x0050ad70 */

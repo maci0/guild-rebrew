@@ -70,7 +70,7 @@ stateDiagram-v2
 | Form privillegien arbeiter_ausweisen open |  | normal | Text 0x1ddd with cost 5. Loop flags 0x657c7. |  |
 | Waiting for command status |  | normal | The request went to the server and the game blocks here until the server reports a status for it. |  |
 | Message 0x1dde |  | normal | The player is told that the expulsion order was issued. |  |
-| Form destroyed |  | final | The dialog for expelling a worker is gone and the player is back in the game. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran. |  |
+| Form destroyed |  | final | The worker expulsion dialog is gone and the player is back in the game. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran. |  |
 
 ## Transitions
 

@@ -5,7 +5,7 @@
   "parent": "runtime-overview",
   "subsystem": "runtime",
   "kind": "lifecycle",
-  "summary": "d3sndw_Init allocates three tables with one entry per sound slot: a sine table over one full turn (d3snd_ProbeSinTable), a table of water ids (d3sndw_SlotWaterIds) and a table of slot states (d3sndw_SlotStates). d3sndw_Shutdown frees them. d3snd_UpdateAmbientSources uses them to look for water in a circle around the camera and play its ambient sound. The files sit under Units/m_alloc by address.",
+  "summary": "d3sndw_Init allocates three tables with one entry per sound slot: a sine table over one full turn (d3snd_ProbeSinTable), water ids (d3sndw_SlotWaterIds) and slot states (d3sndw_SlotStates). d3sndw_Shutdown frees them. d3snd_UpdateAmbientSources uses them to look for water in a circle around the camera and play its ambient sound. The files sit under Units/m_alloc by address.",
   "stateVar": "d3snd_ProbeSinTable",
   "sources": [
     {
@@ -127,7 +127,7 @@
         "m_FreeTracked"
       ],
       "doc": "No memory for the water id table. The sine table is freed again.",
-      "src": "d3sndw_Init:114"
+      "src": "d3sndw_Init:108"
     },
     {
       "from": "down",
@@ -143,7 +143,7 @@
         "m_FreeTracked"
       ],
       "doc": "No memory for the state table. The two earlier tables are freed again.",
-      "src": "d3sndw_Init:107"
+      "src": "d3sndw_Init:101"
     },
     {
       "from": "down",
@@ -158,7 +158,7 @@
         "sin"
       ],
       "doc": "All tables are allocated and the sine table filled in steps of 2 pi / n.",
-      "src": "d3sndw_Init:105"
+      "src": "d3sndw_Init:99"
     },
     {
       "from": "ready",
@@ -221,6 +221,6 @@
   ],
   "notes": [
     "d3sndw_Shutdown does not reset d3sndw_SlotCount.",
-    "The cleanup after a failed state table allocation writes d3sndw_SlotWaterIds = 0 twice and d3snd_ProbeSinTable = 0 once (d3sndw_Init:108 to d3sndw_Init:111), as in the binary."
+    "The cleanup after a failed state table allocation writes d3sndw_SlotWaterIds = 0 twice and d3snd_ProbeSinTable = 0 once (d3sndw_Init:102 to d3sndw_Init:105), as in the binary."
   ]
 }

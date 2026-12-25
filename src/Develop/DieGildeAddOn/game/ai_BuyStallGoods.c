@@ -25,10 +25,9 @@ void cm_SendTraceEnd(char*);
 void cm_RequestMoveCredits(int, int, char, int);
 void cm_SendCopyEntityData(void*);
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-/* Picks a trade partner for the selected market stall and sends the offer.
- * The candidate list of the stall belongs to the entity table row of the
- * current shop; the first pass prefers a partner that the guild filter does
- * not already lock out, the fallback pass only accepts the first free one. */
+/* Picks a trade partner for the selected market stall and sends the offer. The stall's candidate
+ * list belongs to the entity table row of the current shop. The first pass prefers a partner not
+ * already locked out by the guild filter; the fallback pass only accepts the first free one. */
 #if defined(REBREW_GOLD)
 #define ENTITY_TABLE_BASE ((int) gm_EntitySlotTable)
 #elif defined(REBREW_GOLDDETL)

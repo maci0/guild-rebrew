@@ -73,7 +73,7 @@ stateDiagram-v2
 | `lager_found` | input | bool | 1 |  | gm_ResolveEntityById found the warehouse object named by +0xac. |
 | `building_found` | input | bool | 1 |  | gm_StartFilteredEntitySearch(1, 1, +0x10) found the building. Only read when the counter reaches 0. |
 | `owner_flag` | input | bool | 0 |  | The building owner exists and bit 0 of its +0x1b4 byte is set. Selects message 0x60b instead of 0x606 (see character-script-flag). |
-| `steps_left` | internal | int | 3 | 0.. | f_b0 (+0xb0): remaining capacity units. The start value is set by the code that creates the action; 3 is a simulator default. |
+| `steps_left` | internal | int | 3 | 0.. | f_b0 (+0xb0): remaining capacity units. The code that creates the action sets the start value; 3 is a simulator default. |
 | `message_id` | output | int | 0 | 0 = none, 1542 = 0x606, 1547 = 0x60b | Message type passed to he_MessageBoxQuickjump when the extension completes (the text is always 0x1bbb). |
 | `units_added` | output | int | 0 |  | Number of +1 attribute changes sent for the warehouse object (field +0xe). |
 

@@ -56,7 +56,7 @@ stateDiagram-v2
 | Kind 0 fields |  | normal | A short record: one flag byte, one int and three vectors. |  |
 | Kind 5 to 8 fields |  | normal | Light style record: colours as ints, three vectors, and seven sub records with timing and vector values. |  |
 | Unknown kind |  | normal | The kind is not known to the writer. Nothing is written for the body and a message is reported. |  |
-| Child and sibling |  | normal | Two bytes say whether a child record and a sibling record follow. Each one is written by a recursive call. |  |
+| Child and sibling |  | normal | Two bytes say whether child and sibling records follow, each written by a recursive call. |  |
 | Event table written |  | final | The node's event table closes the record. |  |
 
 ## Transitions

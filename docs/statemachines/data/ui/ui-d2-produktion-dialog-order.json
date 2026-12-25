@@ -150,7 +150,7 @@
       "id": "refused",
       "label": "Refused",
       "kind": "final",
-      "doc": "The order was turned down and the player was told why. A message box was shown. The selection is kept."
+      "doc": "The order was refused and a message box told the player why. The selection is kept."
     }
   ],
   "transitions": [
@@ -193,7 +193,7 @@
       "calls": [
         "d2_ShowModalMessageBox"
       ],
-      "doc": "The store cannot take this ware and the ware is of kind 0x25 or 0x17, which has its own message. What those two kinds are is not established here."
+      "doc": "The store cannot take this ware, which is of kind 0x25 or 0x17 and has its own message. What those two kinds are is not established here."
     },
     {
       "from": "check-slot",

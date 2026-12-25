@@ -49,7 +49,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `frame` | Loop pass | The dialog refreshes its rows once per frame from the game state. The refresh part of one dialog loop pass. |
+| `frame` | Loop pass | The dialog refreshes its rows from the game state once per frame, as part of a loop pass. |
 
 ## Variables
 

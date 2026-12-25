@@ -174,7 +174,7 @@
         "ret = 0"
       ],
       "doc": "With no free record the servers log 'gm_AllocGebaeude(): geb overflow HELP !!!!!!'.",
-      "src": "gm_AllocGebaeude:278"
+      "src": "gm_AllocGebaeude:276"
     },
     {
       "from": "free",
@@ -188,20 +188,20 @@
         "gm_SearchStruct"
       ],
       "doc": "A new building is placed and claims a free record. +0x25 and +0x27 both take the owner argument.",
-      "src": "gm_AllocGebaeude:313"
+      "src": "gm_AllocGebaeude:311"
     },
     {
       "from": "allocating",
       "to": "owned",
       "guard": "slot != 0xffff",
       "doc": "The building was created for a character and belongs to that character's slot from the start.",
-      "src": "gm_AllocGebaeude:314"
+      "src": "gm_AllocGebaeude:312"
     },
     {
       "from": "allocating",
       "to": "unowned",
       "doc": "The building was created without an owner, for example a public building.",
-      "src": "gm_AllocGebaeude:314"
+      "src": "gm_AllocGebaeude:312"
     },
     {
       "from": "unowned",
@@ -259,7 +259,7 @@
       "actions": [
         "slot = 0xffff"
       ],
-      "doc": "The building is gone and its record can be used for another one. Byte 0 = 0. The slot field itself is not reset, the model clears it for display.",
+      "doc": "The building is gone and its record is free for another. Byte 0 = 0. The slot field itself is not reset, the model clears it for display.",
       "src": "SERVER.gm_FreeGebaeude:47"
     },
     {

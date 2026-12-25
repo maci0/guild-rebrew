@@ -4,7 +4,7 @@ Generated from [`data/crafts/graveyard-plot-round-update.json`](../../data/craft
 
 [Atlas](../../README.md) / [crafts](README.md) / [All systems of the game](../app/game-systems.md) / [Crafts overview](crafts-overview.md) / [Graveyard (Friedhof) plot upkeep pass](graveyard-round-update.md)
 
-The per plot part of gv_UpdateGraveyardPlots. A plot without a living holder is released unless bodies lie in it. A held plot decays, may cost the graveyard owner standing when it is in poor condition, and when its rent runs out today the holder renews it, is asked to renew it, or loses it.
+The per plot part of gv_UpdateGraveyardPlots. A plot without a living holder is released unless bodies lie in it. A held plot decays, may cost the graveyard owner standing when in poor condition, and when its rent runs out today the holder renews it, is asked to, or loses it.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/graveyard-plot-round-update)
 

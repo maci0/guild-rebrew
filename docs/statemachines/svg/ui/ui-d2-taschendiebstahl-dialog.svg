@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 828 696" width="828" height="696" role="img" aria-labelledby="t d" data-machine="ui-d2-taschendiebstahl-dialog" data-key="4d478550275f" data-body="0 74 828 622">
-<title id="t">Angriff (attack) order dialog of the robber camp</title><desc id="d">Asks whether the selected robbers should attack the target building. Confirming either joins an existing attack (action 0x49, HE_ANGRIFF) on that target or sends a new command 0x49 with up to 6 selected characters. The functions and the form file locations\diebesgilde\taschendiebstahl are named after Taschendiebstahl (pickpocketing), but the order sent is kind 0x49, HE_ANGRIFF; pickpocketing is kind 0x61.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 828 696" width="828" height="696" role="img" aria-labelledby="t d" data-machine="ui-d2-taschendiebstahl-dialog" data-key="203f86e567b9" data-body="0 74 828 622">
+<title id="t">Angriff (attack) order dialog of the robber camp</title><desc id="d">Asks whether the selected robbers should attack the target building. Confirming either joins an existing attack (action 0x49, HE_ANGRIFF) on it or sends a new command 0x49 with up to 6 selected characters. The functions and the form file locations\diebesgilde\taschendiebstahl are named after Taschendiebstahl (pickpocketing), but that is kind 0x61.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

@@ -74,7 +74,7 @@
       "calls": [
         "gm_CalcElapsedWorkMinutes"
       ],
-      "doc": "An hour of work has accumulated, so the workers' efficiency is recalculated on the next pass. The elapsed work minutes are added if positive.",
+      "doc": "An hour of work has accumulated, so the next pass recalculates the workers' efficiency. The elapsed work minutes are added if positive.",
       "src": "0x0057201e"
     },
     {

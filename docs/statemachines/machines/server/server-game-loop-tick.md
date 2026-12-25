@@ -58,7 +58,7 @@ stateDiagram-v2
 | Clock running | `1` | normal | The day goes on for all players. srv_AllPlayersSynced is 1. |  |
 | Held sync commands |  | choice | The server looks at which clients have reached a common sync point. |  |
 | Tick due? |  | choice | The server decides whether the game clock may move in this pass. |  |
-| Advance clock |  | choice | One more minute passes in the game, and every player is told the new time. Calls sim_AdvanceGameClock(&gm_CurrentYear, 0, 1, 0), then sends command 0x1e with the 14 byte clock to every connected slot. Entry: `minutes++`. |  |
+| Advance clock |  | choice | One more game minute passes, and every player is told the new time. Calls sim_AdvanceGameClock(&gm_CurrentYear, 0, 1, 0), then sends command 0x1e with the 14 byte clock to every connected slot. Entry: `minutes++`. |  |
 | Network and commands |  | choice | The server receives what the players did, sends out what is waiting and carries out the commands. Calls srv_LoadBuf, ProcessSendData and cm_ProcessCommandQueue. | [Server command queue processing](../commands/cm-server-process-command-queue.md) |
 | Returned |  | final | The server has followed the request to stop and the game loop is over. srv_ShutdownRequested was cleared. |  |
 | cleanup_and_exit |  | final | A command could not be queued or a client connection failed, which ends the server thread. |  |

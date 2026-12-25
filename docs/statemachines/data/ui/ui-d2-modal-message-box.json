@@ -182,7 +182,7 @@
     "d2_DestroyForm"
    ],
    "src": "d2_ShowModalMessageBox:106",
-   "doc": "The box was opened with the auto close flag and its 500 game ticks are over, so it disappears by itself."
+   "doc": "The box was opened with the auto close flag and closes itself because its 500 game ticks are over."
   }
  ],
  "notes": [

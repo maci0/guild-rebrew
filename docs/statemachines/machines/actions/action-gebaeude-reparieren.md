@@ -34,7 +34,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| 0 Repairing | `0` | initial | The building is under repair and gains condition bit by bit. he_StartGebaeudeReparieren set the repair bit, set the times +0x44, +0x52 and +0x60 to now and planned the next call 10 minutes later. |  |
+| 0 Repairing | `0` | initial | The building is under repair and gains condition bit by bit. he_StartGebaeudeReparieren set the repair bit, times +0x44, +0x52 and +0x60 to now and the next call to 10 minutes later. |  |
 | -1 / -2 Ending | `-1` | normal | Written by this function on completion (-1) or from outside (-1 or -2). |  |
 | Freed |  | final | The repair work has ended. he_FreeAction released the record. |  |
 

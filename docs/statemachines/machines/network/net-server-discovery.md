@@ -60,18 +60,18 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not listening | call | `max <= 0` | Scan failed | The caller gave no room for results. | `ret = -2` |  | `nt_ListenForServerAnnouncements:18` |
 | 1 | Not listening | call |  | Open listen socket | A new scan starts with an empty list. | `hosts = 0` |  | `nt_ListenForServerAnnouncements:21` |
-| 2 | Open listen socket | automatic | `!setup_ok` | Scan failed | The discovery port could not be opened, for example because another program on the machine holds it. | `ret = -1` | `WSACleanup` | `nt_ListenForServerAnnouncements:64` |
-| 3 | Open listen socket | automatic |  | Listening | The client now hears server broadcasts. |  | `WSAStartup` `socket` `bind` `ioctlsocket` | `nt_ListenForServerAnnouncements:85` |
-| 4 | Listening | poll | `size >= 0 && size < 6` | Listening | A datagram too short to hold the three header words is ignored. |  |  | `nt_ListenForServerAnnouncements:88` |
-| 5 | Listening | poll | `word4 != 0x6a` | Listening | The record does not have the session record size, so it is not a server announcement. |  |  | `nt_ListenForServerAnnouncements:91` |
-| 6 | Listening | poll | `word2 != 1 && word2 != 4` | Listening | Only record types 1 and 4 describe a joinable session. Type 3 is the leaderboard broadcast, for example. |  |  | `nt_ListenForServerAnnouncements:94` |
-| 7 | Listening | poll | `word0 != 1` | Listening | The first word is not the expected marker 1. |  |  | `nt_ListenForServerAnnouncements:97` |
-| 8 | Listening | poll | `known_sender` | Listening | This server is already listed. Each address appears once. |  |  | `nt_ListenForServerAnnouncements:100` |
-| 9 | Listening | poll | `word2 == 1` | List full? | A server with a short record is added: its address text and the first 0x2a bytes of the record. | `hosts++`<br>`entry_size = 0x3f` |  | `nt_ListenForServerAnnouncements:106` |
-| 10 | Listening | poll |  | List full? | A server with a long record is added: its address text and all 0x6a bytes of the record. | `hosts++`<br>`entry_size = 0x7f` |  | `nt_ListenForServerAnnouncements:111` |
-| 11 | List full? | automatic | `hosts >= max` | Scan finished | The list is full, so the scan stops before the time is up. | `ret = hosts` | `closesocket` `WSACleanup` | `nt_ListenForServerAnnouncements:86` |
-| 12 | List full? | automatic |  | Listening | There is room for more servers. |  |  | `nt_ListenForServerAnnouncements:86` |
-| 13 | Listening | timeout |  | Scan finished | The scan time is over and the browser shows what was found. | `ret = hosts` | `closesocket` `WSACleanup` | `nt_ListenForServerAnnouncements:86` |
+| 2 | Open listen socket | automatic | `!setup_ok` | Scan failed | The discovery port could not be opened, for example because another program on the machine holds it. | `ret = -1` | `WSACleanup` | `nt_ListenForServerAnnouncements:62` |
+| 3 | Open listen socket | automatic |  | Listening | The client now hears server broadcasts. |  | `WSAStartup` `socket` `bind` `ioctlsocket` | `nt_ListenForServerAnnouncements:83` |
+| 4 | Listening | poll | `size >= 0 && size < 6` | Listening | A datagram too short to hold the three header words is ignored. |  |  | `nt_ListenForServerAnnouncements:86` |
+| 5 | Listening | poll | `word4 != 0x6a` | Listening | The record does not have the session record size, so it is not a server announcement. |  |  | `nt_ListenForServerAnnouncements:89` |
+| 6 | Listening | poll | `word2 != 1 && word2 != 4` | Listening | Only record types 1 and 4 describe a joinable session. Type 3 is the leaderboard broadcast, for example. |  |  | `nt_ListenForServerAnnouncements:92` |
+| 7 | Listening | poll | `word0 != 1` | Listening | The first word is not the expected marker 1. |  |  | `nt_ListenForServerAnnouncements:95` |
+| 8 | Listening | poll | `known_sender` | Listening | This server is already listed. Each address appears once. |  |  | `nt_ListenForServerAnnouncements:98` |
+| 9 | Listening | poll | `word2 == 1` | List full? | A server with a short record is added: its address text and the first 0x2a bytes of the record. | `hosts++`<br>`entry_size = 0x3f` |  | `nt_ListenForServerAnnouncements:104` |
+| 10 | Listening | poll |  | List full? | A server with a long record is added: its address text and all 0x6a bytes of the record. | `hosts++`<br>`entry_size = 0x7f` |  | `nt_ListenForServerAnnouncements:109` |
+| 11 | List full? | automatic | `hosts >= max` | Scan finished | The list is full, so the scan stops before the time is up. | `ret = hosts` | `closesocket` `WSACleanup` | `nt_ListenForServerAnnouncements:84` |
+| 12 | List full? | automatic |  | Listening | There is room for more servers. |  |  | `nt_ListenForServerAnnouncements:84` |
+| 13 | Listening | timeout |  | Scan finished | The scan time is over and the browser shows what was found. | `ret = hosts` | `closesocket` `WSACleanup` | `nt_ListenForServerAnnouncements:84` |
 
 ## Events
 
@@ -106,8 +106,8 @@ stateDiagram-v2
 
 ## Notes
 
-- The length test casts the recvfrom result to unsigned (nt_ListenForServerAnnouncements:88). A result of -1 (no datagram on the non blocking socket) is therefore not below 6 and the buffer is examined again with its previous contents. Before the first datagram these are uninitialized stack bytes. After one, the duplicate address test stops a second entry.
-- On the failure paths after socket() the socket is not closed, only WSACleanup runs (nt_ListenForServerAnnouncements:77).
+- The length test casts the recvfrom result to unsigned (nt_ListenForServerAnnouncements:86). A result of -1 (no datagram on the non blocking socket) is therefore not below 6 and the buffer is examined again with its previous contents. Before the first datagram these are uninitialized stack bytes. After one, the duplicate address test stops a second entry.
+- On the failure paths after socket() the socket is not closed, only WSACleanup runs (nt_ListenForServerAnnouncements:75).
 - Server side: ServerMainThread writes the connected player count into byte 0x27 of the record and calls SendBroadcastPacket(0x3039, record) when more than 3000 ms passed (ServerMainThread:107). See server-lobby-announce-timer. The record is the one the host game passed to Init. Its type word 1 or 4 also selects where the server reads the player limit (ServerMainThread:54).
 - The stored values 0x3f and 0x7f mark the kind of session, not a size: 0x3f for a record with type word 1 (a new game, 0x2a bytes kept) and 0x7f for type word 4 (a loaded network save, all 0x6a bytes kept). The host side uses the same values: d2_StartLocalSessionSetup:16 and d2_StartLocalSessionSetup:16 publish 0x3f, ls_LoadNetworkSaveHeader:37 publishes 0x7f. The server browser d2_ShowServerBrowser (GOLDTL 0x00539930; native 0x00539ad1-0x00539af3) lists only 0x3f entries when a new game is joined and only 0x7f entries when a saved game is loaded, disables a 0x3f entry whose byte at +0x36 is not above the byte at +0x37 (0x00539c7f), and after choosing a 0x7f entry copies the text at +0x16 of the entry into d2_SelectedPlayerName (0x00539e2d).
 - GOLD (0x00401ea0) and GOLDDETL (0x00401ce0) build the same body, status RELOC.

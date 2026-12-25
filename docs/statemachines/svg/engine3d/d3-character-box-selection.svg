@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 513 318" width="513" height="318" role="img" aria-labelledby="t d" data-machine="d3-character-box-selection" data-key="2b7f661f130b" data-body="0 74 513 244">
-<title id="t">Rubber band character selection mark</title><desc id="d">While the player drags a selection box, d3_UpdateCharacterBoxSelection follows the cursor with the box corner and marks every selectable character whose projected reference point lies inside the box. The mark is the byte at +0x188 of the character.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 513 318" width="513" height="318" role="img" aria-labelledby="t d" data-machine="d3-character-box-selection" data-key="2a97e2ddcffb" data-body="0 74 513 244">
+<title id="t">Rubber band character selection mark</title><desc id="d">While the player drags a selection box, d3_UpdateCharacterBoxSelection moves the box corner with the cursor and marks (byte +0x188 of the character) every selectable character whose projected reference point lies inside the box.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

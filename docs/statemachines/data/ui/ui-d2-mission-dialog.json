@@ -124,13 +124,13 @@
       "id": "job-scan",
       "label": "Scan gm_MissionJobs",
       "kind": "choice",
-      "doc": "The game looks for the mission job that belongs to the local player, to learn which mission just ended. A found job is zeroed with memset (0x24 bytes)."
+      "doc": "The game looks for the local player's mission job to learn which mission just ended. A found job is zeroed with memset (0x24 bytes)."
     },
     {
       "id": "briefing",
       "label": "Briefing replay",
       "kind": "choice",
-      "doc": "The briefing of the finished mission is shown once more before the player decides how to go on. d2_RunMissionBriefingDialog(spec, (flags & ~9) | 0x100) runs to completion before the form is loaded."
+      "doc": "The finished mission's briefing is shown once more before the player decides how to go on. d2_RunMissionBriefingDialog(spec, (flags & ~9) | 0x100) completes before the form is loaded."
     },
     {
       "id": "open",
@@ -196,7 +196,7 @@
       "from": "job-scan",
       "to": "briefing",
       "src": "d2_RunMissionDialog:25",
-      "doc": "The player has no mission job on record, so no follow-up mission can be offered. No job: the spec pointer stays 0 and level stays -1."
+      "doc": "The player has no mission job, so no follow-up mission can be offered: the spec pointer stays 0 and level stays -1."
     },
     {
       "from": "briefing",
@@ -290,7 +290,7 @@
         "cm_StepCommandQueue",
         "d2_ShowMissionSpecDialog"
       ],
-      "doc": "A random follow-up mission of the next level is allocated for the player, announced to the server and its description is shown."
+      "doc": "A random mission of the next level is allocated for the player, announced to the server and its description shown."
     },
     {
       "from": "after",

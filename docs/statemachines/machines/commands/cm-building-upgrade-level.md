@@ -4,7 +4,7 @@ Generated from [`data/commands/cm-building-upgrade-level.json`](../../data/comma
 
 [Atlas](../../README.md) / [commands](README.md) / [All systems of the game](../app/game-systems.md) / [Command system overview](commands-overview.md) / [Command id dispatch (client and server tables)](cm-command-dispatch.md)
 
-Command 0x3a raises a building by one level. The building's type id is incremented, which selects the next level's type entry, and half of the missing condition is restored. A building at its highest level is refused.
+Command 0x3a raises a building by one level. Incrementing the building's type id selects the next level's type entry, and half of the missing condition is restored. A building at its highest level is refused.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/cm-building-upgrade-level)
 

@@ -26,7 +26,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "parent == 0: this is the outermost call made by vfs_init."
+      "doc": "parent == 0: the outermost call, made by vfs_init."
     },
     {
       "name": "ends_with_slash",
@@ -276,7 +276,7 @@
         "FindClose",
         "vfs_FinishFiles"
       ],
-      "doc": "The outermost call is done: all pending entry lists in the tree are turned into sorted file tables, so lookups start to work.",
+      "doc": "The outermost call is done: all pending entry lists in the tree become sorted file tables, so lookups start to work.",
       "src": "vfs_MountPath:107"
     },
     {
@@ -291,7 +291,7 @@
     }
   ],
   "notes": [
-    "Archive extensions are stored 6 bytes apart in vfs_ArchiveExtensions in the order .BIN5, .BIN4, .BIN3, .BIN2, .BIN1, .BIN0, .BIN. The index in this list is the archive number stored with each packed entry (0 for .BIN5, 6 for .BIN).",
+    "Archive extensions are stored 6 bytes apart in vfs_ArchiveExtensions in the order .BIN5, .BIN4, .BIN3, .BIN2, .BIN1, .BIN0, .BIN. The index in this list is each packed entry's archive number (0 for .BIN5, 6 for .BIN).",
     "vfs_ScanArchive passes the zip position as the `stamp` argument and the member's DOS date (info[4]) as the `offset` argument of the add call. The loose file branch passes the packed last write time in the same `offset` argument (vfs_MountPath:98, vfs_ScanArchive:34). The field named offset therefore holds a DOS date and time.",
     "The model handles one folder level. Recursive calls are shown as calls on the entry transitions."
   ]

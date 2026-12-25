@@ -5,7 +5,7 @@
   "parent": "app-window-messages",
   "subsystem": "app",
   "kind": "fsm",
-  "summary": "Tracks whether the game window has the focus (main_WindowMinimized, 1 while the game is in the background). Losing the focus releases keyboard, mouse and audio, pauses the game timer and pushes the window to the back. Getting it back waits for the Direct3D device, rebuilds device objects if needed, and resumes input, audio and the timer.",
+  "summary": "Tracks whether the game window has the focus (main_WindowMinimized, 1 while in the background). Losing it releases keyboard, mouse and audio, pauses the game timer and pushes the window to the back. Regaining it waits for the Direct3D device, rebuilds device objects if needed, and resumes input, audio and the timer.",
   "sources": [
     {
       "function": "main_WindowProc",
@@ -99,7 +99,7 @@
       "to": "foreground",
       "event": "activate",
       "doc": "An activation while already in the foreground is ignored.",
-      "src": "main_WindowProc:26"
+      "src": "main_WindowProc:25"
     },
     {
       "from": "background",
@@ -107,7 +107,7 @@
       "event": "activate",
       "guard": "!engine_up",
       "doc": "The engine is not open yet, so there is nothing to recover; only the flag is cleared.",
-      "src": "main_WindowProc:29"
+      "src": "main_WindowProc:28"
     },
     {
       "from": "background",
@@ -125,7 +125,7 @@
         "io_AcquireMouse"
       ],
       "doc": "The 3D device survived the switch. Audio and input are taken back and the game timer runs again.",
-      "src": "main_WindowProc:33"
+      "src": "main_WindowProc:32"
     },
     {
       "from": "background",
@@ -136,7 +136,7 @@
         "d3_TestCooperativeLevel"
       ],
       "doc": "The device was lost but can be reset right away.",
-      "src": "main_WindowProc:41"
+      "src": "main_WindowProc:40"
     },
     {
       "from": "background",
@@ -147,7 +147,7 @@
         "Sleep"
       ],
       "doc": "The device is lost and cannot be reset yet, typically while another fullscreen program still owns the display.",
-      "src": "main_WindowProc:45"
+      "src": "main_WindowProc:44"
     },
     {
       "from": "wait-device",
@@ -158,7 +158,7 @@
         "d3_TestCooperativeLevel"
       ],
       "doc": "The device became resettable.",
-      "src": "main_WindowProc:47"
+      "src": "main_WindowProc:46"
     },
     {
       "from": "wait-device",
@@ -169,7 +169,7 @@
         "d3_TestCooperativeLevel"
       ],
       "doc": "Still not resettable; the window procedure keeps blocking.",
-      "src": "main_WindowProc:45"
+      "src": "main_WindowProc:44"
     },
     {
       "from": "reset-device",
@@ -194,7 +194,7 @@
         "io_AcquireMouse"
       ],
       "doc": "Device objects are rebuilt, then audio, input and the timer resume and the player can go on playing.",
-      "src": "main_WindowProc:49"
+      "src": "main_WindowProc:48"
     },
     {
       "from": "foreground",
@@ -212,7 +212,7 @@
         "SetWindowPos"
       ],
       "doc": "The player switched away: input and audio are released, the game timer stops and the window goes behind all others.",
-      "src": "main_WindowProc:72"
+      "src": "main_WindowProc:71"
     },
     {
       "from": "foreground",
@@ -222,14 +222,14 @@
         "SetWindowPos"
       ],
       "doc": "Focus is lost before the engine is open; only the flag is set and the window is moved back.",
-      "src": "main_WindowProc:80"
+      "src": "main_WindowProc:79"
     },
     {
       "from": "background",
       "to": "background",
       "event": "deactivate",
       "doc": "A second deactivation while already in the background is ignored.",
-      "src": "main_WindowProc:67"
+      "src": "main_WindowProc:66"
     }
   ],
   "notes": [

@@ -46,19 +46,19 @@
     {
       "id": "dispatch",
       "label": "Position and clip set",
-      "doc": "The control has its new x and y. A window (kind 0x40) clips to its own rectangle, every other kind to the whole screen; when the control has a parent rectangle the clip is then cut to it and to the screen edges.",
+      "doc": "The control has its new x and y. A window (kind 0x40) clips to its own rectangle, every other kind to the whole screen; a parent rectangle, if any, then cuts the clip to itself and to the screen edges.",
       "kind": "choice"
     },
     {
       "id": "animation",
       "label": "Animation follows",
-      "doc": "Kind 4: the animation slot of the control gets the same screen position, so the moving picture stays on its control.",
+      "doc": "Kind 4: the control's animation slot gets the same screen position, so the moving picture stays on it.",
       "kind": "final"
     },
     {
       "id": "window",
       "label": "Window and children moved",
-      "doc": "Kind 0x40: the window record moves and every child control is moved by the same offset through a recursive call.",
+      "doc": "Kind 0x40: the window record moves and a recursive call moves every child control by the same offset.",
       "kind": "final"
     },
     {

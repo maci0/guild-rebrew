@@ -4,7 +4,7 @@ Generated from [`data/actions/he-update-ernten.json`](../../data/actions/he-upda
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
 
-Action kind 0x28: a worker harvests one plant of a building's plant map. he_StartErnten claims the plant and binds the worker; he_UpdateErnten then steps action_state 0 to 3, one state per call, with the due time at +0x52 setting the waits. Kind 0x28 is HE_ERNTEN (harvest) in he_ActionNames.
+Action kind 0x28, HE_ERNTEN (harvest) in he_ActionNames: a worker harvests one plant of a building's plant map. he_StartErnten claims the plant and binds the worker; he_UpdateErnten then steps action_state 0 to 3, one state per call, with the due time at +0x52 setting the waits.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/he-update-ernten)
 
@@ -52,7 +52,7 @@ stateDiagram-v2
 | 0 Wait for claim, start script | `0` | normal | The worker has been assigned to the plant. The game waits until the server confirms that the plant is reserved, then starts the harvesting animation script if the field is visible. |  |
 | 1 Set harvest duration | `1` | normal | The harvest has begun. This step computes how long the work takes from the plant's growth stage. |  |
 | 2 Harvest done, end script | `2` | normal | The working time is over. The harvesting animation is replaced by the finishing animation. |  |
-| 3 Collect crop | `3` | normal | The crop is put into the building's storage, the plant is released and the worker is freed for the next job. |  |
+| 3 Collect crop | `3` | normal | The crop is put into the building's storage, the plant is released and the worker is freed. |  |
 | -1 / -2 End requested | `-1, -2` | normal | End or cancel was requested. The next handler call cleans up and frees the record. |  |
 | Freed |  | final | The harvest job is over. he_FreeAction released the record. |  |
 
@@ -73,7 +73,7 @@ stateDiagram-v2
 | 10 | 2 Harvest done, end script | step |  | 3 Collect crop | Stops the start script if +0xb4 is not -1, loads Ernten_end_<plant>_<building>.esc when in scene. Next call after 10 minutes. | `script_running = in_scene` | `evt_RequestScriptExit` `evt_LoadScript` `evt_CallScriptFunction` `gm_AddTime` | `0x00565e70` |
 | 11 | 3 Collect crop | step |  | Freed | Releases the plant (lookup with type 0 and serial -1), adds 1 << (stage - 1) units of the crop to the storage object 0x2a, queues a new kind 0x28 action for one neighbouring plant of the same type with at least the same stage, releases the worker slot. | `result = 1` | `cm_SendChainRecordLookup` `cm_SendSellObjekt` `cm_SendCopyEntityData` `he_AssignActionSlot` `he_FreeAction` | `0x0056603d` |
 | 12 | -1 / -2 End requested | step |  | Freed | Resends the plant lookup with mode 0 and this action's serial, then frees. Unlike the other exits it does not release the worker slot. | `result = 2` | `cm_SendChainRecordLookup` `he_FreeAction` | `0x00566072` |
-| 13 | any state | cancel |  | -1 / -2 End requested | Another part of the game cancels the action (the record owner no longer exists, the building is gone or the player aborted). The handler sees -1 or -2 on its next call. |  |  | `0x00565b5a` |
+| 13 | any state | cancel |  | -1 / -2 End requested | Another part of the game cancels the action (the record owner no longer exists, the building is gone or the player aborted). The next call sees -1 or -2. |  |  | `0x00565b5a` |
 
 ## Events
 

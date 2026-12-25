@@ -232,7 +232,7 @@
       "label": "Anything to send?",
       "kind": "choice",
       "machine": "ai-meister-trade-dispatch-counter",
-      "doc": "The cart has been filled and its purchases listed. A trip is only worth sending when there is at least one line."
+      "doc": "The cart has been filled and its purchases listed. A trip is sent only with at least one line."
     },
     {
       "id": "send-trade",

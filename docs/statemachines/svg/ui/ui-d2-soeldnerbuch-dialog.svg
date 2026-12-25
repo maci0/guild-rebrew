@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1501 1004" width="1501" height="1004" role="img" aria-labelledby="t d" data-machine="ui-d2-soeldnerbuch-dialog" data-key="6731ce4ab1df" data-body="0 74 1501 930">
-<title id="t">Soeldnerbuch dialog</title><desc id="d">Modal journal book for the Soeldner (mercenary) staff of a building. Up to twelve staff rows sit on book pages 2 to 4, four per page, each with a radio button. Selecting a row shows the buttons for that row: hire for an empty row, dismiss (and for some kinds of staff promote, text 0x1a25) for an occupied one. A bonus button on page 1 pays all staff. Every frame the rows are refilled from the building's object slots.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1501 1004" width="1501" height="1004" role="img" aria-labelledby="t d" data-machine="ui-d2-soeldnerbuch-dialog" data-key="5371358cb547" data-body="0 74 1501 930">
+<title id="t">Soeldnerbuch dialog</title><desc id="d">Modal journal book for the Soeldner (mercenary) staff of a building. Up to twelve staff rows sit on book pages 2 to 4, four per page, each with a radio button. Selecting a row shows its buttons: hire for an empty row, dismiss (and for some kinds of staff promote, text 0x1a25) for an occupied one. A bonus button on page 1 pays all staff. Every frame refills the rows from the building's object slots.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

@@ -4,7 +4,7 @@ Generated from [`data/network/net-broadcast-socket.json`](../../data/network/net
 
 [Atlas](../../README.md) / [network](README.md) / [All systems of the game](../app/game-systems.md) / [Network overview](network-overview.md)
 
-A UDP socket the client opens once when it hosts a network session. The game uses it to broadcast leaderboard records on port 0x3039 (12345). It is closed at game shutdown.
+A UDP socket the client opens once when it hosts a network session, to broadcast leaderboard records on port 0x3039 (12345). It is closed at game shutdown.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/net-broadcast-socket)
 
@@ -35,7 +35,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | No socket | `-1` | initial | The client cannot broadcast. Broadcast calls do nothing. |  |
-| Socket open |  | normal | The socket is bound to any address and port 0, has broadcast permission (option 0x20) and the destination 255.255.255.255 with the given port is stored in nt_BroadcastAddr. |  |
+| Socket open |  | normal | The socket is bound to any address and port 0 and has broadcast permission (option 0x20); nt_BroadcastAddr stores the destination 255.255.255.255 with the given port. |  |
 
 ## Transitions
 
@@ -75,6 +75,6 @@ stateDiagram-v2
 
 ## Notes
 
-- The server does not keep a socket. SendBroadcastPacket (SendBroadcastPacket:1) creates a UDP socket, sends 0x6a bytes to 255.255.255.255 and closes it on every call. Beside it stands CloseBroadcastSocket for the same global, the server build's copy of nt_CloseBroadcastSocket.
+- The server keeps no socket. SendBroadcastPacket (SendBroadcastPacket:1) creates a UDP socket, sends 0x6a bytes to 255.255.255.255 and closes it on every call. Beside it stands CloseBroadcastSocket for the same global, the server build's copy of nt_CloseBroadcastSocket.
 - nt_InitBroadcastSocket does not check setsockopt or bind.
 - he_BroadcastLeaderboard (0x00559200) sends by UDP first a header record with column titles (one is "Gewinnpunkte", victory points), then eight ranking rows. Not every field has been worked out.

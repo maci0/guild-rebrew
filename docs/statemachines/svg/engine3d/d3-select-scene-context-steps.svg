@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 577 1184" width="577" height="1184" role="img" aria-labelledby="t d" data-machine="d3-select-scene-context-steps" data-key="ddfc9fc0b6a1" data-body="0 74 577 1110">
-<title id="t">d3_SelectSceneContext call phases</title><desc id="d">Phases of one d3_SelectSceneContext call that really switches context. The call event enters the first phase, each step event is the next phase inside the same call.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 577 1184" width="577" height="1184" role="img" aria-labelledby="t d" data-machine="d3-select-scene-context-steps" data-key="e69e2f45c1ee" data-body="0 74 577 1110">
+<title id="t">d3_SelectSceneContext call phases</title><desc id="d">Phases of one d3_SelectSceneContext call that really switches context. The call event enters the first phase, each step event the next.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

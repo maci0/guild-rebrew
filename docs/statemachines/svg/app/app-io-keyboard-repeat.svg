@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 645 696" width="645" height="696" role="img" aria-labelledby="t d" data-machine="app-io-keyboard-repeat" data-key="45b4eb5ec0e6" data-body="0 74 645 622">
-<title id="t">Keyboard poll and key repeat</title><desc id="d">io_PollKeyboardInput drains the buffered DirectInput keyboard events, keeps a key-down table, and reports at most one key per frame in io_LastKeyScancode. A key that stays down is reported again by the game's own repeat timer: first after 15 timer ticks, then every 6 ticks, measured with tb_TimerTicks.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 645 696" width="645" height="696" role="img" aria-labelledby="t d" data-machine="app-io-keyboard-repeat" data-key="b908eeffe9bb" data-body="0 74 645 622">
+<title id="t">Keyboard poll and key repeat</title><desc id="d">io_PollKeyboardInput drains the buffered DirectInput keyboard events, keeps a key-down table, and reports at most one key per frame in io_LastKeyScancode. The game's own repeat timer reports a held key again: first after 15 timer ticks, then every 6 ticks, measured with tb_TimerTicks.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

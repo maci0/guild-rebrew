@@ -9,11 +9,10 @@ extern void d3_AnimateObjectTransform(int, float*, float*, int, int);
 extern float flt_0_0;
 extern int d3_ActiveCamera;
 
-/* Emit one oriented effect for a node.  The anchor offset of the node is
- * resolved by d3_TransformPoint, shifted by 600 units of the anchor span plus the
- * 900 unit height offset, and the heading/pitch pair is derived from the
- * horizontal delta by two arccosines; arguments outside [-1,1] clamp to the
- * domain edge and the sign of the delta selects the branch. */
+/* Emit one oriented effect for a node. d3_TransformPoint resolves the node's anchor offset, which
+ * is shifted by 600 units of the anchor span plus the 900 unit height offset. Two arccosines derive
+ * the heading/pitch pair from the horizontal delta; arguments outside [-1,1] clamp to the domain
+ * edge and the sign of the delta selects the branch. */
 /* ADDRESS: GOLDTL 0x0052d1f0 */
 void d3_EmitOrientedNodeEffect(char* effectNode)
 {

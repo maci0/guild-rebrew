@@ -5,7 +5,7 @@
   "parent": "ch-update-frame",
   "subsystem": "characters",
   "kind": "fsm",
-  "summary": "A character can pull an attached model, referenced by the record at +0x124. The record caches the character's last position. ch_UpdateAttachedModelPosition moves the model behind the character at a distance of 70 units whenever the character left the cached position, and eases its height to the ground.",
+  "summary": "A character can pull an attached model, referenced by the record at +0x124, which caches the character's last position. Whenever the character left that position, ch_UpdateAttachedModelPosition moves the model behind it at a distance of 70 units and eases its height to the ground.",
   "sources": [
     {
       "function": "ch_UpdateAttachedModelPosition",

@@ -1,12 +1,12 @@
 /*
  * Task progression pass.
  *
- * Walks the 0x2c-byte task records of the current round at a0 + 0x94, resolves
- * the target object of each live task and hands it to the per-type progress
- * handler. One loop, eight-way dispatch on the task state.
+ * Walks the 0x2c-byte task records of the current round at a0 + 0x94, resolves each live task's
+ * target object and hands it to the per-type progress handler. One loop, eight-way dispatch on the
+ * task state.
  *
- * The range check of state 2 tests weapon 0x174 last: the native code has that
- * block behind the three ranged forms (GOLDTL 0x004d90f6).
+ * The range check of state 2 tests weapon 0x174 last: the native code has that block behind the
+ * three ranged forms (GOLDTL 0x004d90f6).
  */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/weapon_spec.h"

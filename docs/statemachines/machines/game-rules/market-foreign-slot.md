@@ -4,7 +4,7 @@ Generated from [`data/game-rules/market-foreign-slot.json`](../../data/game-rule
 
 [Atlas](../../README.md) / [game-rules](README.md) / [All systems of the game](../app/game-systems.md) / [Game rules overview](game-rules-overview.md) / [Buildings, goods and the market](map-game-rules-economy.md)
 
-For towns other than the active one, each of the 85 goods slots of the market table has a byte counter that decides whether the good is on offer there. Every market update adds 24 to 31 to the counter with byte wrap around; the good is offered while the counter is at most 0x80.
+For towns other than the active one, a byte counter for each of the 85 goods slots of the market table decides whether the good is on offer there. Every market update adds 24 to 31 to it with byte wrap around; the good is offered while it is at most 0x80.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/market-foreign-slot)
 

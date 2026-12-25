@@ -10,9 +10,9 @@ from pathlib import Path
 
 import pytest
 
-# The CLI drives type_records' clang AST parser; without clang the run
-# fails with FileNotFoundError instead of skipping. Skip loudly here and
-# syntax-check the rewrite where clang exists (sibling suites do both).
+# The CLI drives type_records' clang AST parser and fails with
+# FileNotFoundError without clang. Like the sibling suites, skip loudly there
+# and syntax-check the rewrite elsewhere.
 CLANG_BIN = shutil.which("clang") or "/usr/bin/clang"
 requires_clang = pytest.mark.skipif(
     not Path(CLANG_BIN).is_file(),
@@ -92,8 +92,7 @@ def test_command_view_cli(tmp_path: Path, record_id: str) -> None:
     run(["--apply"])
     assert source.read_text() == rewritten
     assert header.read_bytes() == header_bytes
-    # Rewritten C must compile: text assertions alone passed a rewrite
-    # that referenced an undeclared field type.
+    # Rewritten C must compile: text assertions miss an undeclared field type.
     chk = subprocess.run(
         [CLANG_BIN, "-fsyntax-only", "-std=c89", "-I", str(tmp_path / "src"), str(source)],
         capture_output=True,

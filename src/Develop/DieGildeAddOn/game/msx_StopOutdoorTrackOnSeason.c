@@ -19,9 +19,8 @@ typedef struct {
 	unsigned char kind;
 	unsigned char unknown01[0x24c];
 } BUILDING_ROW;
-/* Season/outdoor-track pump: retires the playing track when the season or the
- * running channel changed, otherwise decides at random whether to interrupt
- * the current track and pick a new one. */
+/* Season/outdoor-track pump: retires the playing track when the season or running channel changed,
+ * otherwise decides at random whether to interrupt it and pick a new one. */
 /* Format strings are verified data rows on all three client targets. */
 /* ADDRESS: GOLDTL 0x004c2860 */
 /* ADDRESS: GOLDDETL 0x004b0380 */

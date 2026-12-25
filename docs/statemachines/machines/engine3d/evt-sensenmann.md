@@ -43,7 +43,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Walking to the target | `0` | initial | The reaper moves toward the current target building, re-run every 2 game minutes. |  |
-| Turning to the next target | `2` | normal | The reaper arrived, the next target is set and he was set turning toward it. The event waits 15 game minutes, then aims him at the new target. |  |
+| Turning to the next target | `2` | normal | The reaper arrived, the next target is set and he turns toward it. The event waits 15 game minutes, then aims him at the new target. |  |
 | Ending | `-1` | normal | The event is over (also entered with -2 from outside). The next run removes the figure. |  |
 | Removed |  | final | The figure is destroyed, the normal music is restored and the action record is freed. |  |
 

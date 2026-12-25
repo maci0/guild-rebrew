@@ -2,12 +2,11 @@
 
 usage: uv run --frozen python scripts/de_dedupe_anchors.py [--apply]
 
-`de_bind_twins.py` placed a German anchor above every definition of the bound name; where a file
-holds alternative definitions under #if (server / client / Gold), only one is compiled for the
-German target. The #if stack above each copy is evaluated with that target's defines (GOLDDETL:
-REBREW_GOLDDETL; GOLDDE: REBREW_GOLD, REBREW_GOLDDE; SERVERDE: REBREW_SERVER, REBREW_SERVERDE);
-the anchor is kept on the compiled copy and removed from the others. Ambiguous cases are
-reported and left alone.
+`de_bind_twins.py` places a German anchor above every definition of the bound name, but of
+alternative definitions under #if (server / client / Gold) the German target compiles only one.
+The #if stack above each copy is evaluated with that target's defines (GOLDDETL: REBREW_GOLDDETL;
+GOLDDE: REBREW_GOLD, REBREW_GOLDDE; SERVERDE: REBREW_SERVER, REBREW_SERVERDE), and only the
+compiled copy keeps the anchor. Ambiguous cases are reported and left alone.
 """
 
 import ast
@@ -44,8 +43,8 @@ def evaluate(expr: str, defs: set[str]) -> bool:
         expr,
     )
     expr = re.sub(r"\b[A-Za-z_]\w*\b", "0", expr)
-    # Only 0/1, parentheses and and/or/not survive substitution above, so
-    # parse the expression instead of evaluating it.
+    # Only 0/1, parentheses and and/or/not survive substitution, so parse the
+    # expression, never evaluate it.
     tree = ast.parse(
         expr.replace("&&", " and ").replace("||", " or ").replace("!", " not ").strip(),
         mode="eval",

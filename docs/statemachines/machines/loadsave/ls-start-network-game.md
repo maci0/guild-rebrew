@@ -79,7 +79,7 @@ stateDiagram-v2
 | First sync |  | normal | The host initializes city and trade state (status text 7350 "Initialising town..."). Then all clients meet at a sync point. |  |
 | Local data and second sync |  | normal | Status text 7351 "Initialising local data...". Each client builds its local data (init_LocalData) and all clients meet at a second sync point. |  |
 | Host stocks the markets |  | choice | Host only: the town market is restocked, every town's stock slots are updated and sent, and the game speed is set to 2. |  |
-| Game started |  | final | The overlay is shown again. For a mission index 0 to 5 the mission briefing is displayed first, on the host as on every other client. The player is in the game. |  |
+| Game started |  | final | The overlay returns. For a mission index 0 to 5 the mission briefing comes first, on the host as on every other client. The player is in the game. |  |
 | Start failed |  | final | The caller gets 1 or 2 and the network game does not start. |  |
 
 ## Transitions
@@ -110,7 +110,7 @@ stateDiagram-v2
 | 21 | First sync | step |  | Local data and second sync | All clients are at the same point and build their local data. |  | `d2_ShowNetworkLoadStatus` `init_LocalData` | `ls_StartNetworkGame:133` |
 | 22 | Local data and second sync | step | `!synced` | Local data and second sync | Not every client finished its local data. |  | `sv_WaitForNetworkSync` | `ls_StartNetworkGame:135` |
 | 23 | Local data and second sync | step |  | Host stocks the markets | All clients are ready to play. |  |  | `ls_StartNetworkGame:136` |
-| 24 | Host stocks the markets | automatic | `is_host` | Game started | The host fills the markets for everybody and sets the game speed to 2, then shows the mission briefing when the mission index is 0 to 5. | `ret = 0` | `gm_RestockTownMarket` `gm_UpdateMarketStockSlots` `cm_SendRandomMarktSlotDelta` `cm_SetGameSpeedSetting` `d2_ShowMissionForEntity` | `ls_StartNetworkGame:136` |
+| 24 | Host stocks the markets | automatic | `is_host` | Game started | The host fills everybody's markets, sets the game speed to 2, then shows the mission briefing when the mission index is 0 to 5. | `ret = 0` | `gm_RestockTownMarket` `gm_UpdateMarketStockSlots` `cm_SendRandomMarktSlotDelta` `cm_SetGameSpeedSetting` `d2_ShowMissionForEntity` | `ls_StartNetworkGame:136` |
 | 25 | Host stocks the markets | automatic |  | Game started | A joining client has nothing more to prepare and shows the mission briefing when the mission index is 0 to 5. | `ret = 0` | `d2_ShowMissionForEntity` | `ls_StartNetworkGame:151` |
 
 ## Events
@@ -144,7 +144,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Client network sync flags (nt_NetSyncFlags)](ls-net-sync-flags.md): A bit set on the client that the server controls with commands. During a network start it tells the client its role and when to go. During play one bit says whether this client is the first in the server's list at the last round end.
+- [Client network sync flags (nt_NetSyncFlags)](ls-net-sync-flags.md): A client bit set the server controls with commands. During a network start it tells the client its role and when to go. During play one bit says whether this client was first in the server's list at the last round end.
 - [ls_SendGame: host uploads the savegame](ls-send-game.md): The host client reads a savegame file into memory, announces its size rounded up to the next multiple of 128 and queues it in 128 byte chunks for the server, pumping the command queue between chunks. It returns when the client packet queue is empty.
 
 ## Notes

@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-kanone-shift-ramp.json`](../../data/ui/ui-d2-kano
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Fight and cannon screens](map-ui-combat.md) / [Kanone (cannon) aiming screen](ui-d2-kanone-ui.md)
 
-Ramp value at +0x20 of the Kanone (cannon) state. It rises while the O key (scan code 0x18, global d2_KanoneShiftSpeedKey) is down and falls twice as fast when it is up. The ramp pulls the aim camera back, and the fire button of the cannon dialog is only enabled while the value is at most 0.01.
+Ramp value at +0x20 of the Kanone (cannon) state. It rises while the O key (scan code 0x18, global d2_KanoneShiftSpeedKey) is down and falls twice as fast when it is up. The ramp pulls the aim camera back, and the cannon dialog's fire button is only enabled at values of at most 0.01.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-kanone-shift-ramp)
 
@@ -46,7 +46,7 @@ stateDiagram-v2
 | 1 | Between 0 and 1 | frame | `!locked && shift && level + 8 >= 100` | 1.0 | Clamp to the float 1.0 at 0x6628a0. | `level = 100` |  | `0x00587633` |
 | 2 | Between 0 and 1 | frame | `!locked && shift` | Between 0 and 1 | Key still down: rise by dt * 0.8. | `level += 8` |  | `0x005875e6` |
 | 3 | Between 0 and 1 | frame | `!locked && level - 16 <= 0` | 0.0 | Clamp to the float 0.0 at 0x6628a8. | `level = 0`<br>`fire_allowed = 1` |  | `0x00587640` |
-| 4 | Between 0 and 1 | frame | `!locked` | Between 0 and 1 | The player has let go of the key, so the value falls back towards 0, where the cannon may fire again. It falls by dt * 1.6. | `level -= 16` |  | `0x005875f1` |
+| 4 | Between 0 and 1 | frame | `!locked` | Between 0 and 1 | The player released the key, so the value falls by dt * 1.6 towards 0, where the cannon may fire again. | `level -= 16` |  | `0x005875f1` |
 | 5 | 1.0 | frame | `!locked && !shift` | Between 0 and 1 | Key released at full ramp: start to fall by dt * 1.6. | `level -= 16` |  | `0x005875f1` |
 
 ## Events

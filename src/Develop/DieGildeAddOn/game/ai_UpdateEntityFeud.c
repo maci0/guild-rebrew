@@ -1,8 +1,7 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-/* Settlement/party interaction step: resolves the current interaction entity,
- * scores the houses around the actor on the 0x90e0a0/0x869480 influence
- * matrices, then raises the script events (0x210..0x218) and the ambient
- * dialogue for the chosen house. */
+/* Settlement/party interaction step: resolves the interaction entity, scores the houses around the
+ * actor on the 0x90e0a0/0x869480 influence matrices, then raises the script events (0x210..0x218)
+ * and ambient dialogue for the chosen house. */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_matrices.h"
 

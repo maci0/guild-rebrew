@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
-/* AI step: upgrade a guild workshop. Picks the workshop kind for the entity's
- * profession, then tries an upgrade order, a repair/expand order or a sale
- * order, writing the two 0x18-byte order records on success. */
+/* AI step: upgrade a guild workshop. Picks the workshop kind for the entity's profession, then
+ * tries an upgrade, a repair/expand or a sale order, writing the two 0x18-byte order records on
+ * success. */
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"

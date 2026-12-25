@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1125 758" width="1125" height="758" role="img" aria-labelledby="t d" data-machine="ai-start-use-object-military" data-key="a17ae487017d" data-body="0 74 1125 684">
-<title id="t">AI method 0x1b UseObject (Military) (pick)</title><desc id="d">Pick callback of computer player method 0x1b: use military object 0x161 on one of the actor's own buildings. The building is chosen through the favor filter and the object is only used when the entities attached to it average a high value in their byte +0x59 (plus a random 0..3, at least 6).</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1125 758" width="1125" height="758" role="img" aria-labelledby="t d" data-machine="ai-start-use-object-military" data-key="2737cdd4bf05" data-body="0 74 1125 684">
+<title id="t">AI method 0x1b UseObject (Military) (pick)</title><desc id="d">Pick callback of computer player method 0x1b: use military object 0x161 on one of the actor's own buildings. The building is chosen through the favor filter and the object is only used when byte +0x59 of the attached entities averages high (plus a random 0..3, at least 6).</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

@@ -377,7 +377,7 @@
       "calls": [
         "gm_HandleAbbitte"
       ],
-      "doc": "The person uses the privilege of its victim: the action runs for the person and the handler reports success by proxy. As in the own path, the action's result is discarded.",
+      "doc": "The person uses its victim's privilege: the action runs for the person and the handler reports success by proxy. As in the own path, the action's result is discarded.",
       "src": "gm_HandleAbbittePrivilege:28"
     },
     {

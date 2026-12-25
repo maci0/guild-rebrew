@@ -28,9 +28,9 @@ int d3_GetObjectEntity(char* p)
 }
 #endif
 
-/* 0x4d4790 lives in this file because it calls d3_GetObjectEntity and keeps a value
- * in edx across that call: msvc6 does that only for a callee compiled earlier in
- * the same translation unit, whose register use it has already seen. */
+/* 0x4d4790 lives in this file because it calls d3_GetObjectEntity and keeps a value in edx across
+ * that call: msvc6 does that only for a callee compiled earlier in the same translation unit, whose
+ * register use it knows. */
 
 void* gm_GetEquippedCombatGear(char*);
 void d3_SpawnBlutEffect(int, int, float, float, float, float);

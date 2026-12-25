@@ -51,9 +51,9 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Between frames |  | initial | The engine has nothing to draw or load. |  |
 | Frame and scene rendering |  | normal | Frame and scene rendering: the 15 machines of this part of the game and what activates them. The frame loop draws the scene, and the matching machine takes over. | [Frame and scene rendering](map-engine3d-frame.md) |
-| Scene objects |  | normal | Scene objects: the 16 machines of this part of the game and what activates them. Game code creates, changes or removes a 3D object, and the matching machine takes over. | [Scene objects](map-engine3d-objects.md) |
+| Scene objects |  | normal | Scene objects: the 16 machines of this part and what activates them. Game code creates, changes or removes a 3D object, and the matching machine takes over. | [Scene objects](map-engine3d-objects.md) |
 | Terrain, sky and light |  | normal | Terrain, sky and light: the 11 machines of this part of the game and what activates them. Time, season or the camera position changes, and the matching machine takes over. | [Terrain, sky and light](map-engine3d-terrain.md) |
-| Effects and battle objects |  | normal | Effects and battle objects: the 10 machines of this part of the game and what activates them. Game code starts an effect, and the matching machine takes over. | [Effects and battle objects](map-engine3d-effects.md) |
+| Effects and battle objects |  | normal | Effects and battle objects: the 10 machines of this part and what activates them. Game code starts an effect, and the matching machine takes over. | [Effects and battle objects](map-engine3d-effects.md) |
 | Sounds in the 3D world |  | normal | Sounds in the 3D world: the 5 machines of this part of the game and what activates them. The listener or a sound source moves, and the matching machine takes over. | [Sounds in the 3D world](map-engine3d-sound.md) |
 | Camera and view |  | normal | Camera and view: the 6 machines of this part of the game and what activates them. The player or a script moves the camera, and the matching machine takes over. | [Camera and view](map-engine3d-camera.md) |
 | Model, scene and texture files |  | normal | Model, scene and texture files: the 8 machines of this part of the game and what activates them. A file is read or written, and the matching machine takes over. | [Model, scene and texture files](map-engine3d-loading.md) |
@@ -111,13 +111,13 @@ stateDiagram-v2
 
 - [Camera and view](map-engine3d-camera.md): Camera and view: the 6 machines of this part of the game and what activates them. The player or a script moves the camera, and the matching machine takes over.
 - [Display device and options](map-engine3d-device.md): Display device and options: the 11 machines of this part of the game and what activates them. The display device or a graphics option changes, and the matching machine takes over.
-- [Effects and battle objects](map-engine3d-effects.md): Effects and battle objects: the 10 machines of this part of the game and what activates them. Game code starts an effect, and the matching machine takes over.
+- [Effects and battle objects](map-engine3d-effects.md): Effects and battle objects: the 10 machines of this part and what activates them. Game code starts an effect, and the matching machine takes over.
 - [Frame and scene rendering](map-engine3d-frame.md): Frame and scene rendering: the 15 machines of this part of the game and what activates them. The frame loop draws the scene, and the matching machine takes over.
 - [Model, scene and texture files](map-engine3d-loading.md): Model, scene and texture files: the 8 machines of this part of the game and what activates them. A file is read or written, and the matching machine takes over.
-- [Scene objects](map-engine3d-objects.md): Scene objects: the 16 machines of this part of the game and what activates them. Game code creates, changes or removes a 3D object, and the matching machine takes over.
+- [Scene objects](map-engine3d-objects.md): Scene objects: the 16 machines of this part and what activates them. Game code creates, changes or removes a 3D object, and the matching machine takes over.
 - [Sounds in the 3D world](map-engine3d-sound.md): Sounds in the 3D world: the 5 machines of this part of the game and what activates them. The listener or a sound source moves, and the matching machine takes over.
 - [Terrain, sky and light](map-engine3d-terrain.md): Terrain, sky and light: the 11 machines of this part of the game and what activates them. Time, season or the camera position changes, and the matching machine takes over.
 
 ## Notes
 
-- This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time.
+- A map of the parts below, showing what activates each. Parts that run independently of each other can be active at the same time in the game; the map follows one at a time.

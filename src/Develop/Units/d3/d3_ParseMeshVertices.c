@@ -32,6 +32,5 @@ void d3_ParseMeshVertices(void* r, char* o)
 	}
 	vfs_ReadConfigLine(r);
 }
-/* Layout scaffolding: shifts the next source object to its reference
- * VA. 0x90 filler, not reconstruction. Layout filler only. */
+/* Layout filler only (0x90), not reconstruction: shifts the next source object to its reference VA. */
 #pragma data_seg(".text")

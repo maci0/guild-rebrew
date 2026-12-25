@@ -5,7 +5,7 @@
  "parent": "ui-d2-trade-inventory-panel",
  "subsystem": "ui",
  "kind": "dispatcher",
- "summary": "Decides at panel start, and again every frame, what kind of counterpart the storage side is: the own business, a foreign building, the market, or the import and export counters. The result is three permission flags that the transfer code tests.",
+ "summary": "Decides at panel start, and again every frame, what the storage side is: the own business, a foreign building, the market, or the import and export counters. The result is three permission flags for the transfer code.",
  "stateVar": "v3c, v40, v4c",
  "sources": [
   {
@@ -146,7 +146,7 @@
    "calls": [
     "gm_CalcLevelProductionBonus"
    ],
-   "doc": "Opened at the import counter: everything taken is bought. The level bonus of the player is fetched for the lucky sale rule.",
+   "doc": "Opened at the import counter: everything taken is bought. The player's level bonus is fetched for the lucky sale rule.",
    "src": "0x005bada3"
   },
   {
@@ -234,7 +234,7 @@
     "gm_IsGebaeudeOpen",
     "gm_HasActiveSpecialObject"
    ],
-   "doc": "A foreign building that closed for the night stops all trade while the panel is still up. Only the holder of special object 0x299 keeps the right to deliver.",
+   "doc": "A foreign building that closed for the night stops all trade while the panel is up. Only the holder of special object 0x299 may still deliver.",
    "src": "0x005bb193"
   },
   {

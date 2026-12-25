@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2982 4885" width="2982" height="4885" role="img" aria-labelledby="t d" data-machine="command-payload-size" data-key="1a538e3259a7" data-body="0 74 2982 4811">
-<title id="t">Command packet length by command id</title><desc id="d">ahm_GetCommandPayloadSize returns the length in bytes of a command packet from its first byte, the command id. The command queue and the network code call it for every packet they enqueue or send. Most ids have a fixed length; four have a length that depends on the packet contents.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2982 4885" width="2982" height="4885" role="img" aria-labelledby="t d" data-machine="command-payload-size" data-key="064052d13394" data-body="0 74 2982 4811">
+<title id="t">Command packet length by command id</title><desc id="d">ahm_GetCommandPayloadSize returns the length in bytes of a command packet from its first byte, the command id. The command queue and network code call it for every packet they enqueue or send. Most ids have a fixed length; for four it depends on the packet contents.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

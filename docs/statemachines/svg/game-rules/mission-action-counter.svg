@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 987 414" width="987" height="414" role="img" aria-labelledby="t d" data-machine="mission-action-counter" data-key="390fc8264a37" data-body="0 74 987 340">
-<title id="t">Mission deed counter</title><desc id="d">Campaign missions of five kinds count deeds of the player: gm_IncrementMissionActionCount adds one to the counter of the active mission when the deed kind matches the mission kind. Other mission kinds are checked from game state and ignore this call.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 987 414" width="987" height="414" role="img" aria-labelledby="t d" data-machine="mission-action-counter" data-key="2dc2413df494" data-body="0 74 987 340">
+<title id="t">Mission deed counter</title><desc id="d">Campaign missions of five kinds count the player's deeds: gm_IncrementMissionActionCount adds one to the active mission's counter when the deed kind matches the mission kind. Other kinds are checked from game state and ignore this call.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

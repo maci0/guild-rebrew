@@ -49,7 +49,7 @@ stateDiagram-v2
 | 0 Start | `0` | initial | A building has ordered new staff and the first hire is 15 minutes away. he_InitAction0x07Kugel set the due time +0x52 to the start time +0x44 plus 15 minutes. |  |
 | 1 Wait and request | `1` | normal | Waits for the hiring delay, then checks that the building owner can pay the wage and requests the new employee. |  |
 | 2 Wait for worker | `2` | normal | Waits until the requested character exists, then gives it the job and pays the wage. |  |
-| -1 / -2 Cancelled | `-1` | normal | The order for new staff was called off. The value -1 or -2 is set from outside this function; the next call frees the record. |  |
+| -1 / -2 Cancelled | `-1` | normal | The order for new staff was called off. -1 or -2 is set from outside this function; the next call frees the record. |  |
 | Freed |  | final | The staff order is filled, failed or was cancelled. he_FreeAction released the record. |  |
 
 ## Transitions
@@ -68,9 +68,9 @@ stateDiagram-v2
 | 9 | 2 Wait for worker | tick | `cmd_done && worker_created && building_found && to_hire > 1` | 1 Wait and request | The new employee starts work and the building wants at least one more. The job goes into the character (+0x164, with +0x165 = 0), the house pays the wage and the character moves into the building. The next hire is due gm_RandomMod(10) + 10 minutes later. | `wage_notice = house_is_player && to_hire > 0`<br>`to_hire--`<br>`hired++` | `gm_GetHireWage` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `cm_RequestTransferCurrencyNoKill` `gm_QueryEntities` `cm_RequestChrMoveToUniverse` `gm_RandomMod` `gm_AddTime` | `he_RunHireMasterJob:165` |
 | 10 | 2 Wait for worker | tick | `cmd_done && worker_created && building_found && to_hire <= 1` | Freed | Same as above for the last hire, then free. | `wage_notice = house_is_player && to_hire > 0`<br>`hired += to_hire > 0`<br>`to_hire = max(to_hire - 1, 0)` | `gm_GetHireWage` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `cm_RequestTransferCurrencyNoKill` `gm_QueryEntities` `cm_RequestChrMoveToUniverse` `he_FreeAction` | `he_RunHireMasterJob:161` |
 | 11 | -1 / -2 Cancelled | tick |  | Freed | The hire was cancelled from outside; the record is freed. |  | `he_FreeAction` | `he_RunHireMasterJob:169` |
-| 12 | 0 Start | cancel |  | -1 / -2 Cancelled | The hire is called off before it starts. Code outside this function writes -1 or -2; the scheduler writes -2 when the acting house is gone. |  |  | `he_RunHireMasterJob:167` |
-| 13 | 1 Wait and request | cancel |  | -1 / -2 Cancelled | The hire is called off while the building waits to request the next employee. Code outside this function writes -1 or -2; the scheduler writes -2 when the acting house is gone. |  |  | `he_RunHireMasterJob:167` |
-| 14 | 2 Wait for worker | cancel |  | -1 / -2 Cancelled | The hire is called off while the requested employee is being created, so no job is given and no wage paid. Code outside this function writes -1 or -2; the scheduler writes -2 when the acting house is gone. |  |  | `he_RunHireMasterJob:167` |
+| 12 | 0 Start | cancel |  | -1 / -2 Cancelled | The hire is called off before it starts. Outside code writes -1 or -2; the scheduler writes -2 when the acting house is gone. |  |  | `he_RunHireMasterJob:167` |
+| 13 | 1 Wait and request | cancel |  | -1 / -2 Cancelled | The hire is called off while the building waits to request the next employee. Outside code writes -1 or -2; the scheduler writes -2 when the acting house is gone. |  |  | `he_RunHireMasterJob:167` |
+| 14 | 2 Wait for worker | cancel |  | -1 / -2 Cancelled | The hire is called off while the requested employee is being created, so no job is given and no wage paid. Outside code writes -1 or -2; the scheduler writes -2 when the acting house is gone. |  |  | `he_RunHireMasterJob:167` |
 
 ## Events
 
@@ -105,6 +105,6 @@ stateDiagram-v2
 
 - The loops over +0xb0 run for one element only (count < 1); the sibling action kind 6 (action-hire-worker-job) uses 12 counters.
 - The move target in state 2 depends on +0xb4: 0 looks up the object with the building id in the building object list, -1 looks up object type 0xfd, any other value is used as the target id (he_RunHireMasterJob:132).
-- In state 2 the retry delay is added to the existing +0x52 value without resetting it to the current game time (he_RunHireMasterJob:164).
+- In state 2 the retry delay is added to the existing +0x52 value, not to the current game time (he_RunHireMasterJob:164).
 - he_InitAction0x07Kugel is the registered start handler for kind 7 (he_RegisterActionHandlers:9) despite its name.
 - GOLD 0x00554ab0 and GOLDDETL 0x00542e90 are the same function, status RELOC.

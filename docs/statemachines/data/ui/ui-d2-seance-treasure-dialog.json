@@ -5,7 +5,7 @@
   "parent": "ui-d2-seance-action",
   "subsystem": "ui",
   "kind": "sequence",
-  "summary": "Result of seance kind 3. After the formula playback the player either receives a quarter of the own wealth, clamped to 0x27100..0xc3500, together with a type 0x8e event message, or the spirit does not come.",
+  "summary": "Result of seance kind 3. After the formula playback the player receives a quarter of the own wealth, clamped to 0x27100..0xc3500, with a type 0x8e event message, or the spirit does not come.",
   "sources": [
     {
       "function": "d2_RunSeanceTreasureDialog",
@@ -100,7 +100,7 @@
       "id": "closed",
       "label": "Closed",
       "kind": "final",
-      "doc": "The result screen is removed and the crypt scene script is stopped. d2_DestroyForm, then evt_RequestScriptExit when the script is running."
+      "doc": "The result screen is removed (d2_DestroyForm), then evt_RequestScriptExit stops the crypt scene script when it is running."
     }
   ],
   "transitions": [

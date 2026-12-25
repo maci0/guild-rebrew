@@ -5,7 +5,7 @@
   "parent": "map-game-rules-people",
   "subsystem": "game-rules",
   "kind": "lifecycle",
-  "summary": "The kind byte at character +2 says what a person is: human player, computer dynasty, ordinary citizen, newborn. This machine collects the kind changes made by the yearly update, by inheritance, by succession after the death of a player character and by the loss of a player dynasty.",
+  "summary": "The kind byte at character +2 says what a person is: human player, computer dynasty, ordinary citizen, newborn. This machine collects the kind changes made by the yearly update, inheritance, succession after a player character's death and the loss of a player dynasty.",
   "stateVar": "entity + 2",
   "sources": [
     {
@@ -222,7 +222,7 @@
       "id": "husk",
       "label": "9 Replaced record",
       "value": "9",
-      "doc": "The old slot of an heir after succession. It holds the data of the deceased, is marked 9 and killed at once."
+      "doc": "The old slot of an heir after succession. It holds the deceased's data, is marked 9 and killed at once."
     },
     {
       "id": "ended",
@@ -394,7 +394,7 @@
       "from": "dependant",
       "to": "dependant",
       "event": "inherit",
-      "doc": "No building other than city property went to the heir: the treasury and the wealth figure of the deceased (+0x1a8) are still passed on, but the kind stays.",
+      "doc": "No building other than city property went to the heir: the deceased's treasury and wealth figure (+0x1a8) are still passed on, but the kind stays.",
       "src": "0x00509c9b",
       "calls": [
         "gm_SumTreasury",
@@ -451,7 +451,7 @@
         "amt_ClearEntityOffices",
         "gm_KillSpieler"
       ],
-      "doc": "Succession: the data of the heir moves into the slot of the dead player (which keeps id, kind and slot index, so the player goes on as the heir). The old heir slot gets the data of the deceased, kind 9, and is killed.",
+      "doc": "Succession: the heir's data moves into the dead player's slot (which keeps id, kind and slot index, so the player goes on as the heir). The old heir slot gets the deceased's data, kind 9, and is killed.",
       "src": "0x00509891"
     },
     {
@@ -462,7 +462,7 @@
         "gm_CalcPersonWealth",
         "gm_AddObjekt"
       ],
-      "doc": "Seen from the player slot: it now holds the heir, with 4 action points, cleared per round flags, the wealth figure of the deceased and the kind 9 objects (heirlooms) of the deceased.",
+      "doc": "Seen from the player slot: it now holds the heir, with 4 action points, cleared per round flags and the deceased's wealth figure and kind 9 objects (heirlooms).",
       "src": "0x005099b0"
     },
     {

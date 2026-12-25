@@ -5,7 +5,7 @@
   "parent": "map-game-rules-combat",
   "subsystem": "game-rules",
   "kind": "dispatcher",
-  "summary": "Per-call aim handler (GOLDTL 0x00536740) with no caller: no call and no stored pointer to it exists in the GOLDTL program, so the game never runs it. When called, it updates active bombs; while Right Shift is held it sets the aiming cursor, a left click fires at the character under the mouse and a right click drops a bomb on the ground point under the mouse.",
+  "summary": "Per-call aim handler (GOLDTL 0x00536740) without caller: the GOLDTL program has no call and no stored pointer to it, so the game never runs it. When called, it updates active bombs; while Right Shift is held it sets the aiming cursor, a left click fires at the character under the mouse and a right click drops a bomb on the ground point there.",
   "stateVar": "io_RightShiftKeyDown",
   "sources": [
     {

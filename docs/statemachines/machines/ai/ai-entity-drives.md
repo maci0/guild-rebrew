@@ -34,7 +34,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Following the current drive |  | initial | The entity pursues one drive. Method scores are weighted by drive, so this decides what kind of action it prefers. |  |
 | Update scores |  | choice | The focus value and every drive except the current one are advanced: score = clamp(increment + score - damping * score, 0, 1000). |  |
-| Does another drive win? |  | choice | The current drive counts with weight 2.0 - focus * 0.002, so a fresh focus is hard to break and an old one is easy to break. |  |
+| Does another drive win? |  | choice | The current drive counts with weight 2.0 - focus * 0.002, so a fresh focus is hard to break and an old one easy. |  |
 
 ## Transitions
 

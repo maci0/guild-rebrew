@@ -74,7 +74,7 @@ stateDiagram-v2
 | --- | --- | --- |
 | `increase` | cm_RequestIncreaseGameSpeed() | The player asks for a faster game. |
 | `decrease` | cm_SendDecreaseGameSpeed() | The player asks for a slower game. |
-| `set` | cm_SetGameSpeedSetting(target) | A specific speed is requested. The only caller in the source is ls_StartNetworkGame, which requests index 2 when a network game starts. |
+| `set` | cm_SetGameSpeedSetting(target) | A specific speed is requested. The only caller in the source, ls_StartNetworkGame, requests index 2 when a network game starts. |
 
 ## Variables
 

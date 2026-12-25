@@ -91,7 +91,7 @@
     {
       "id": "bound",
       "label": "obj set",
-      "doc": "A scene object of the interior has a hover text and cursor. Hovering it shows the text; the text is also drawn as a label above the object while the object is visible."
+      "doc": "A scene object of the interior has a hover text and cursor. Hovering it shows the text, which is also drawn as a label above it while it is visible."
     }
   ],
   "transitions": [

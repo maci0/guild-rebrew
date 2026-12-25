@@ -53,7 +53,7 @@ stateDiagram-v2
 | 4 | Candidates on offer | hire | `recipe_known && order_ok && offered > 1` | Candidates on offer | The player hires a candidate. The hire command is sent with the candidate's essences, recipe and two name indexes, and the candidate disappears from the offer. | `offered--` | `cm_SendAllocAlchemist` `ahm_ClearDrawSlot` `cm_RequestMoveCredits` | `ahm_ClearDrawSlot:7` |
 | 5 | Candidates on offer | hire | `recipe_known && order_ok` | No candidates | The last candidate on offer is hired. | `offered = 0` | `cm_SendAllocAlchemist` `ahm_ClearDrawSlot` `cm_RequestMoveCredits` | `ahm_ClearDrawSlot:7` |
 | 6 | Candidates on offer | hire |  | Candidates on offer | The candidate's recipe is not in the recipe table, or the order is refused (not enough money, the workshop already has an alchemist, the player says no, or the server rejects it), so the candidate stays. |  |  | `ahm_DispatchAlchemistCommand:8` |
-| 7 | No candidates | load |  | No candidates | Loading reseeds with the saved seed and shuffles, which rebuilds the same candidate order as before the save. Cursors and list position come from the save. |  | `srand` `ahm_ShufflePlayerPrototypes` | `ahm_ResetAlchemyState:6` |
+| 7 | No candidates | load |  | No candidates | Loading shuffles with the saved seed, which rebuilds the candidate order from before the save. Cursors and list position come from the save. |  | `srand` `ahm_ShufflePlayerPrototypes` | `ahm_ResetAlchemyState:6` |
 | 8 | Candidates on offer | load |  | Candidates on offer | Loading reseeds with the saved seed and shuffles, which rebuilds the same candidate order as before the save. |  | `srand` `ahm_ShufflePlayerPrototypes` | `ahm_ResetAlchemyState:6` |
 
 ## Events
@@ -62,7 +62,7 @@ stateDiagram-v2
 | --- | --- | --- |
 | `turn` | gm_BeginPlayerTurn -> ahm_DealPlayerPrototypes() | A player turn begins and new candidates are dealt. |
 | `hire` | d2_DispatchAlchemyOrder -> ahm_DispatchAlchemistCommand | The player hires the candidate shown in one draw slot. |
-| `load` | ls_LoadAlchemyDrawSlots -> ahm_ResetAlchemyState(0) | A saved game is loaded: the three draw slots, the name cursors, the list position and the seed are read from the save, then the list is shuffled again with the saved seed. |
+| `load` | ls_LoadAlchemyDrawSlots -> ahm_ResetAlchemyState(0) | A saved game is loaded: the three draw slots, name cursors, list position and seed are read from the save, then the list is shuffled again with that seed. |
 
 ## Variables
 

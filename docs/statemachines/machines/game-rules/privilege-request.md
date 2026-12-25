@@ -69,7 +69,7 @@ stateDiagram-v2
 | 7 | Own office path | automatic |  | 2 Available | Query only: the privilege is available and the menu can offer it. | `ret = 2` |  | `gm_HandleAbbittePrivilege:19` |
 | 8 | Proxy path | automatic | `!proxy_flag \|\| !proxy_present` | 1 Not available | The person is blackmailing nobody, or no victim was passed along. | `ret = 1` |  | `gm_HandleAbbittePrivilege:22` |
 | 9 | Proxy path | automatic | `!proxy_eligible` | 1 Not available | The blackmailed person does not hold the required office. | `ret = 1` |  | `gm_HandleAbbittePrivilege:25` |
-| 10 | Proxy path | automatic | `mode == 4` | 10 Available by proxy | The person uses the privilege of its victim: the action runs for the person and the handler reports success by proxy. As in the own path, the action's result is discarded. | `executed = 1`<br>`ret = 10` | `gm_HandleAbbitte` | `gm_HandleAbbittePrivilege:28` |
+| 10 | Proxy path | automatic | `mode == 4` | 10 Available by proxy | The person uses its victim's privilege: the action runs for the person and the handler reports success by proxy. As in the own path, the action's result is discarded. | `executed = 1`<br>`ret = 10` | `gm_HandleAbbitte` | `gm_HandleAbbittePrivilege:28` |
 | 11 | Proxy path | automatic |  | 10 Available by proxy | Query only: the menu can offer the privilege as one available through the blackmailed person, with its tooltip. | `tooltip = is_local`<br>`ret = 10` |  | `gm_HandleAbbittePrivilege:32` |
 
 ## Events

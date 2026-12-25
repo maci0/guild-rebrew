@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-hud-rect-slots.json`](../../data/ui/ui-d2-hud-rec
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Town view and HUD](map-ui-hud.md)
 
-Counter-based allocator for d2_HudRectSlots, screen rectangles that d2_ProcessMouseInput hit-tests each frame to report a hovered or pressed HUD area. The only allocation in the reconstruction is the 48x48 clock rectangle created with the HUD panels and freed when they are destroyed. Allocation always uses the slot numbered count + 1; freeing clears the given slot and decrements the count without checking that it was the last one.
+Counter-based allocator for d2_HudRectSlots, screen rectangles that d2_ProcessMouseInput hit-tests each frame to report a hovered or pressed HUD area. The reconstruction allocates only the 48x48 clock rectangle, created and freed with the HUD panels. Allocation always uses slot count + 1; freeing clears the given slot and decrements the count without checking that it was the last one.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-hud-rect-slots)
 
@@ -81,4 +81,4 @@ stateDiagram-v2
 
 - Slot 0 is never handed out: the first allocation returns 1.
 - d2_ProcessMouseInput:107 hit-tests only slots 0..31, so slots 32..0x40 accepted by the allocator are never reported as hovered or pressed.
-- The allocator writes the new count into sv_ActiveSceneDialogId (d2_AllocHudRectSlot:8). What that global means at this point is not established.
+- The allocator writes the new count into sv_ActiveSceneDialogId (d2_AllocHudRectSlot:8). What that global means here is not established.

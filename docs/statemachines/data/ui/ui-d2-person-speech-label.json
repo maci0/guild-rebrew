@@ -33,7 +33,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The speaker is in the scene that is shown now."
+      "doc": "The speaker is in the current scene."
     },
     {
       "name": "same_person",
@@ -166,7 +166,7 @@
     }
   ],
   "notes": [
-    "When all labels are in use the last one whose time stamp lies before the current tick is reused, not the oldest.",
+    "When all labels are in use the last one stamped before the current tick is reused, not the oldest.",
     "All of d2_RenderHoverTooltips (GOLDTL 0x00532650) was read and agrees with the C.",
     "If every label was set in the current tick, the new line is dropped (d2_SetHoverTooltip:33)."
   ]

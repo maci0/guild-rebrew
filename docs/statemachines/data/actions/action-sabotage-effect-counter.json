@@ -56,7 +56,7 @@
       "from": "c0",
       "to": "c0",
       "event": "duel",
-      "doc": "The outcome of the sabotage is about to be decided, so no explosion counts as shown. The counter is cleared at the start of the duel step.",
+      "doc": "The outcome of the sabotage is about to be decided, so no explosion counts as shown. The duel step clears the counter at its start.",
       "src": "0x0056183a"
     },
     {
@@ -78,7 +78,7 @@
       "from": "c0",
       "to": "c0",
       "event": "tick5",
-      "doc": "The target building is gone, so there is nothing to blow up and no explosion is shown. action_state = -1, the counter is unchanged.",
+      "doc": "The target building is gone, so no explosion is shown. action_state = -1, the counter is unchanged.",
       "src": "0x00561d51"
     },
     {

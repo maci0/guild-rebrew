@@ -45,11 +45,11 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Menu loop | Old status texts are cleared so the four action texts can be registered. | `opened = 0` | `d2_ClearStatusTextSlots` | `d2_RunSabotageActionsHud:8` |
-| 1 | Menu loop | click-sabotage |  | Menu loop | The player is sent to the city map to pick a building to sabotage. The pick continues in the sabotage order dialog. Building request: a = 1, size = -1, kind = 6, c = 0xe07c43b4, d = 3, id = 0x727, prompt text 0x16ff. | `opened = 1` | `io_FormatTextBuffer` `d2_RunCityScrollMapDialog` | `d2_RunSabotageActionsHud:16` |
-| 2 | Menu loop | click-verpruegeln |  | Menu loop | The player is asked to pick a person to have beaten up. The pick continues in the beat up dialog. Person request: size = 0x400, kind = 6, mask from gm_TargetPersonTypeMask and gm_TargetPersonFilter, id = 0x727, prompt text 0x1707. | `opened = 2` | `io_FormatTextBuffer` `d2_OpenTargetPicker` `d3_EndCameraAndUiMode` | `d2_RunSabotageActionsHud:71` |
-| 3 | Menu loop | click-nacht-und-nebel |  | Menu loop | The talents dialog opens on page 2, which this menu uses for the night actions. | `opened = 3` | `d2_RunTalenteDialog` | `d2_RunSabotageActionsHud:85` |
-| 4 | Menu loop | click-bestechung |  | Menu loop | The player is asked to pick who should receive a bribe. | `opened = 4` | `d2_OpenPaymentTargetPicker` | `d2_RunSabotageActionsHud:88` |
-| 5 | Menu loop | loop-end |  | Closed | The menu ends and the caller continues. |  |  | `d2_RunSabotageActionsHud:92` |
+| 1 | Menu loop | click-sabotage |  | Menu loop | The player picks a building to sabotage on the city map and continues in the sabotage order dialog. Building request: a = 1, size = -1, kind = 6, c = 0xe07c43b4, d = 3, id = 0x727, prompt text 0x16ff. | `opened = 1` | `io_FormatTextBuffer` `d2_RunCityScrollMapDialog` | `d2_RunSabotageActionsHud:16` |
+| 2 | Menu loop | click-verpruegeln |  | Menu loop | The player picks a person to have beaten up and continues in the beat up dialog. Person request: size = 0x400, kind = 6, mask from gm_TargetPersonTypeMask and gm_TargetPersonFilter, id = 0x727, prompt text 0x1707. | `opened = 2` | `io_FormatTextBuffer` `d2_OpenTargetPicker` `d3_EndCameraAndUiMode` | `d2_RunSabotageActionsHud:68` |
+| 3 | Menu loop | click-nacht-und-nebel |  | Menu loop | The talents dialog opens on page 2, which this menu uses for the night actions. | `opened = 3` | `d2_RunTalenteDialog` | `d2_RunSabotageActionsHud:82` |
+| 4 | Menu loop | click-bestechung |  | Menu loop | The player is asked to pick who should receive a bribe. | `opened = 4` | `d2_OpenPaymentTargetPicker` | `d2_RunSabotageActionsHud:85` |
+| 5 | Menu loop | loop-end |  | Closed | The menu ends and the caller continues. |  |  | `d2_RunSabotageActionsHud:89` |
 
 ## Events
 

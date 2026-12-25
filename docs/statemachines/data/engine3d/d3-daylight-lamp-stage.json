@@ -5,7 +5,7 @@
   "parent": "d3-daylight-phase",
   "subsystem": "engine3d",
   "kind": "fsm",
-  "summary": "d3_DaylightLampStage counts two one-time actions per weather cycle. The first phase change gives every light-like scene node a random positive rate, and the first phase change at phase 3 or later gives them a random negative rate. The random spread keeps the lamps of a town from all changing in the same frame.",
+  "summary": "d3_DaylightLampStage counts two one-time actions per weather cycle. The first phase change gives every light-like scene node a random positive rate, the first at phase 3 or later a random negative one. The random spread keeps the lamps of a town from all changing in the same frame.",
   "sources": [
     {
       "function": "d3_UpdateDaylightPhase",
@@ -99,7 +99,7 @@
         "d3_VisitSceneObjects",
         "d3_ToggleSceneObjFlag"
       ],
-      "doc": "The day has passed its midpoint: the same nodes get a negative random rate, the opposite direction of the morning change.",
+      "doc": "The day has passed its midpoint: the same nodes get a negative random rate, opposite to the morning change.",
       "src": "d3_UpdateDaylightPhase:81"
     },
     {

@@ -4,7 +4,7 @@ Generated from [`data/actions/action-route-supervisor.json`](../../data/actions/
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
 
-Runs action kind 0xa6, the supervisor of player trade cart routes. It stays in state 0 for the whole game: each dispatch visits every cart that has a route and hands it to he_ProcessTradeCartRoute, then reschedules itself. A cancel value frees it.
+Runs action kind 0xa6, the supervisor of player trade cart routes. It stays in state 0 for the whole game: each dispatch hands every cart that has a route to he_ProcessTradeCartRoute, then reschedules itself. A cancel value frees it.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/action-route-supervisor)
 

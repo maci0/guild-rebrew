@@ -62,7 +62,7 @@
     {
       "id": "dispatch",
       "label": "Which kind of control?",
-      "doc": "The clip rectangle is set to the control's rectangle cut down by the rectangles of all enclosing windows. A pending tooltip of a previous window group is drawn first. The control kind selects the draw routine through a jump table.",
+      "doc": "The clip rectangle is the control's rectangle cut down by those of all enclosing windows. A pending tooltip of a previous window group is drawn first. The control kind selects the draw routine through a jump table.",
       "kind": "choice"
     },
     {

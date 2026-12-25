@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1146 1288" width="1146" height="1288" role="img" aria-labelledby="t d" data-machine="ui-d2-worker-roster-book" data-key="9985324bb46e" data-body="0 74 1146 1214">
-<title id="t">Worker roster book</title><desc id="d">The book in which the player manages the workers of a building, hires and fires them, sets wages and can hire Soeldner (mercenaries). It runs as a modal loop over a 3D book whose pages are turned with the arrow keys or the page buttons. On exit the wage gauges are sent to the server and the book closes.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1146 1288" width="1146" height="1288" role="img" aria-labelledby="t d" data-machine="ui-d2-worker-roster-book" data-key="b2a1c38591fc" data-body="0 74 1146 1214">
+<title id="t">Worker roster book</title><desc id="d">The book in which the player hires and fires a building's workers, sets wages and can hire Soeldner (mercenaries). It is a modal loop over a 3D book whose pages turn with the arrow keys or the page buttons. On exit the wage gauges are sent to the server and the book closes.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

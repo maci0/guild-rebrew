@@ -47,12 +47,12 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Rules waiting |  | initial | No rule is being applied. The world waits for a tick, a round end or an order. |  |
-| Rounds, time and weather |  | normal | Rounds, time and weather: the 10 machines of this part of the game and what activates them. A game minute, day or round passes, and the matching machine takes over. | [Rounds, time and weather](map-game-rules-time.md) |
+| Rounds, time and weather |  | normal | Rounds, time and weather: the 10 machines of this part and what activates them. A game minute, day or round passes, and the matching machine takes over. | [Rounds, time and weather](map-game-rules-time.md) |
 | People and dynasties |  | normal | People and dynasties: the 12 machines of this part of the game and what activates them. A fact about a person changes, and the matching machine takes over. | [People and dynasties](map-game-rules-people.md) |
 | Buildings, goods and the market |  | normal | Buildings, goods and the market: the 9 machines of this part of the game and what activates them. A building, its stock or a price is updated, and the matching machine takes over. | [Buildings, goods and the market](map-game-rules-economy.md) |
 | Crimes, privileges and laws |  | normal | Crimes, privileges and laws: the 3 machines of this part of the game and what activates them. A deed, a privilege or a law is checked, and the matching machine takes over. | [Crimes, privileges and laws](map-game-rules-law.md) |
 | Fights and movement |  | normal | Fights and movement: the 4 machines of this part of the game and what activates them. A fight or a movement order runs, and the matching machine takes over. | [Fights and movement](map-game-rules-combat.md) |
-| Tavern games |  | normal | Tavern games: the 3 machines of this part of the game and what activates them. The player sits down at a tavern game, and the matching machine takes over. | [Tavern games](map-game-rules-games.md) |
+| Tavern games |  | normal | Tavern games: the 3 machines of this part and what activates them. The player sits down at a tavern game, and the matching machine takes over. | [Tavern games](map-game-rules-games.md) |
 | Missions, scripts and debug keys |  | normal | Missions, scripts and debug keys: the 4 machines of this part of the game and what activates them. A mission, a script command or a debug key is checked, and the matching machine takes over. | [Missions, scripts and debug keys](map-game-rules-missions.md) |
 
 ## Transitions
@@ -106,9 +106,9 @@ stateDiagram-v2
 - [Fights and movement](map-game-rules-combat.md): Fights and movement: the 4 machines of this part of the game and what activates them. A fight or a movement order runs, and the matching machine takes over.
 - [Missions, scripts and debug keys](map-game-rules-missions.md): Missions, scripts and debug keys: the 4 machines of this part of the game and what activates them. A mission, a script command or a debug key is checked, and the matching machine takes over.
 - [People and dynasties](map-game-rules-people.md): People and dynasties: the 12 machines of this part of the game and what activates them. A fact about a person changes, and the matching machine takes over.
-- [Rounds, time and weather](map-game-rules-time.md): Rounds, time and weather: the 10 machines of this part of the game and what activates them. A game minute, day or round passes, and the matching machine takes over.
-- [Tavern games](map-game-rules-games.md): Tavern games: the 3 machines of this part of the game and what activates them. The player sits down at a tavern game, and the matching machine takes over.
+- [Rounds, time and weather](map-game-rules-time.md): Rounds, time and weather: the 10 machines of this part and what activates them. A game minute, day or round passes, and the matching machine takes over.
+- [Tavern games](map-game-rules-games.md): Tavern games: the 3 machines of this part and what activates them. The player sits down at a tavern game, and the matching machine takes over.
 
 ## Notes
 
-- This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time.
+- A map of the parts below, showing what activates each. Parts that run independently of each other can be active at the same time in the game; the map follows one at a time.

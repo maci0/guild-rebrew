@@ -4,7 +4,7 @@ Generated from [`data/characters/ch-walk-on-path.json`](../../data/characters/ch
 
 [Atlas](../../README.md) / [characters](README.md) / [All systems of the game](../app/game-systems.md) / [Characters overview](characters-overview.md) / [Character action dispatch](ch-action-queue.md)
 
-Handler of action kind 0x2d. The first call builds a grid path to the target cell, later calls start the walk animation, advance along the waypoints, turn the character and finish with a morph back to standing. The phase is spread over the call counter (+0xc), the started flag (+0x104), the block time stamp (+0x154) and the flag word (+0x160).
+Handler of action kind 0x2d. The first call builds a grid path to the target cell, later calls start the walk animation, advance along the waypoints, turn the character and finish with a morph back to standing. The phase is spread over call counter (+0xc), started flag (+0x104), block time stamp (+0x154) and flag word (+0x160).
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ch-walk-on-path)
 

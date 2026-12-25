@@ -4,7 +4,7 @@ Generated from [`data/characters/ch-idle-noise-animation.json`](../../data/chara
 
 [Atlas](../../README.md) / [characters](README.md) / [All systems of the game](../app/game-systems.md) / [Characters overview](characters-overview.md) / [Character update pass (ch_Update)](ch-update-frame.md)
 
-ch_Update plays a looping idle animation on a character that has no action and no animation. Flag 0x1000 of the flag word arms the feature and flag 0x2000 records that the idle animation is attached.
+ch_Update plays a looping idle animation on a character without action or animation. Flag 0x1000 of the flag word arms the feature and flag 0x2000 records that the idle animation is attached.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ch-idle-noise-animation)
 
@@ -38,7 +38,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Armed (0x1000 set, 0x2000 clear) | `0x1000` | initial | The character may play an idle animation when it has nothing to do, but none is attached now. |  |
 | Idle animation attached (0x2000 set) | `0x3000` | normal | The character is playing its looping idle animation. |  |
-| Disabled (0x1000 clear) | `0` | normal | The character stands or sits still when it has nothing to do. ch_Update never sets 0x1000 again; only ch_CreateMesh and the debug hotkey handler (d2_DispatchDebugHotkey:114) set it. Coming from the attached state, flag 0x2000 stays set. |  |
+| Disabled (0x1000 clear) | `0` | normal | The character stands or sits still when idle. ch_Update never sets 0x1000 again; only ch_CreateMesh and the debug hotkey handler (d2_DispatchDebugHotkey:114) set it. Coming from the attached state, flag 0x2000 stays set. |  |
 
 ## Transitions
 
@@ -51,7 +51,7 @@ stateDiagram-v2
 | 4 | Armed (0x1000 set, 0x2000 clear) | frame | `!has_action && in_scene && !cur_anim && !busy` | Idle animation attached (0x2000 set) | An idle character that stands gets the standing idle animation. | `anim = 2`<br>`cur_anim = 1` | `ch_AttachAni` | `ch_Update:84` |
 | 5 | Idle animation attached (0x2000 set) | frame | `!has_action && in_scene && !cur_anim && !busy && sitting` | Idle animation attached (0x2000 set) | Re-attached after the previous clip ended. | `anim = 1`<br>`cur_anim = 1` | `ch_AttachAni` | `ch_Update:73` |
 | 6 | Idle animation attached (0x2000 set) | frame | `!has_action && in_scene && !cur_anim && !busy` | Idle animation attached (0x2000 set) | The idle animation is missing although the flag says attached, so the standing idle animation is attached again. | `anim = 2`<br>`cur_anim = 1` | `ch_AttachAni` | `ch_Update:84` |
-| 7 | Idle animation attached (0x2000 set) | anim-ended |  | Idle animation attached (0x2000 set) | The idle animation played to its end and the morph check cleared it. The flag stays set and the next frame attaches it again. | `cur_anim = 0`<br>`anim = 0` | `ch_CheckAniMorph` | `ch_CheckAniMorph:21` |
+| 7 | Idle animation attached (0x2000 set) | anim-ended |  | Idle animation attached (0x2000 set) | The idle animation ended and the morph check cleared it. The flag stays set and the next frame attaches it again. | `cur_anim = 0`<br>`anim = 0` | `ch_CheckAniMorph` | `ch_CheckAniMorph:21` |
 
 ## Events
 

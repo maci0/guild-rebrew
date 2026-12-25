@@ -55,7 +55,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Keyword token |  | initial, choice | A keyword was read at statement level and the child script prefix was cleared. |  |
-| While loop | `1` | final | A while loop head. The condition in parentheses is evaluated. If it is false the body is skipped; if true a loop entry with the position of the while keyword is pushed (at most 8 nested loops, else Too many looplevel is logged). |  |
+| While loop | `1` | final | A while loop head. The condition in parentheses is evaluated. If false the body is skipped; if true a loop entry with the while keyword's position is pushed (at most 8 nested loops, else Too many looplevel is logged). |  |
 | If | `2` | final | An if statement. evt_ParseIfHead requires '(' after the keyword, evaluates the condition and pushes a block level of kind 2 with the keyword position and the result (at most 8 levels, else Too many looplevel... is logged). If the condition is false it skips the block after an opening brace, or everything up to the next semicolon for a single statement. |  |
 | Return | `3` | final | Return from a script function. The expression after the keyword is evaluated and stored in evt_ReturnValue, and the call frame is popped. Returning from main ends the script. |  |
 | Else | `4` | final | An else branch. evt_TrySkipIfFalseBlock reads the condition word of block slot count + 1 of the current frame (frame + count * 16 + 0x44, block slots start at +0x30), one slot above the entry the closed if wrote at slot count. If that word is nonzero the else body is skipped: a following if keyword skips a whole brace block, otherwise everything up to the next semicolon. The if's own condition is not read. |  |

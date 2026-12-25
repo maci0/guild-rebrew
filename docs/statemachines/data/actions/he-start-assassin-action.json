@@ -5,7 +5,7 @@
   "parent": "action-assassin",
   "subsystem": "actions",
   "kind": "lifecycle",
-  "summary": "Create handler of the assassin action. A house may run one assassin at a time; otherwise the action requests an ASSASSIN character and is armed. Create step of the parent machine action-assassin.",
+  "summary": "Create handler of the assassin action. A house may run one assassin at a time; otherwise the action requests an ASSASSIN character and is armed. Create step of action-assassin.",
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {

@@ -71,16 +71,16 @@ stateDiagram-v2
 | 6 | Sound | automatic |  | Music | Sound is switched off in game.INI; no sound system is started. | `sound_on = 0`<br>`music_on = music_enabled` |  | `main_OpenEngine:50` |
 | 7 | Music | automatic | `music_on` | Timers, scenes, AI, alchemy, history | Music is enabled; the music drivers start and the track path is set. |  | `msx_InitDrivers` `SetTrackPath` `msx_ApplyAudioSettings` | `main_OpenEngine:64` |
 | 8 | Music | automatic |  | Timers, scenes, AI, alchemy, history | No music; only the stored volume settings are applied. |  | `msx_ApplyAudioSettings` | `main_OpenEngine:69` |
-| 9 | Timers, scenes, AI, alchemy, history | next |  | Fade to black | The last game data is prepared and the loading picture starts to fade to black. The table of historical persons is first rebuilt from historical.ini by hmt_CreateBinaryFile, but only when ahm_ReloadProtoFlag is set; the flag is then cleared. |  | `main_InitFrameProfile` `d3_ResetSceneContextIndices` `ch_InitActionQueue` `d3_InitRenderVertexBuffers` `ai_InitContextAndGoodsLists` `ahm_ReloadAlchemyPrototypes` `hmt_CreateBinaryFile` `gm_LoadHistoricalTable` `cut_InitCombatActionWeights` `d2_DestroyForm` `d2_StartScreenFade` | `main_OpenEngine:70` |
+| 9 | Timers, scenes, AI, alchemy, history | next |  | Fade to black | The last game data is prepared and the loading picture starts to fade to black. hmt_CreateBinaryFile first rebuilds the table of historical persons from historical.ini, but only when ahm_ReloadProtoFlag is set; the flag is then cleared. |  | `main_InitFrameProfile` `d3_ResetSceneContextIndices` `ch_InitActionQueue` `d3_InitRenderVertexBuffers` `ai_InitContextAndGoodsLists` `ahm_ReloadAlchemyPrototypes` `hmt_CreateBinaryFile` `gm_LoadHistoricalTable` `cut_InitCombatActionWeights` `d2_DestroyForm` `d2_StartScreenFade` | `main_OpenEngine:70` |
 | 10 | Fade to black | frame | `!fade_done` | Fade to black | The loading picture is still fading to black; another frame is drawn. |  | `main_RunFrameLoop` | `main_OpenEngine:85` |
 | 11 | Fade to black | frame | `fade_done` | Script engine | The screen is black; the fade sprite is released. |  | `d2_ReleaseOverlaySprite` | `main_OpenEngine:87` |
-| 12 | Script engine | next |  | Return 1 | Script commands are registered and settings applied; the function reports success. | `result = 1` | `evt_InitScriptEngine` `evt_RegisterCoreCommands` `evt_RegisterSceneCommands` `ch_RegisterScriptCommands` `evt_RegisterSoundCommands` `gm_ApplyGameSettings` `main_PumpWindowMessages` | `main_OpenEngine:130` |
+| 12 | Script engine | next |  | Return 1 | Script commands are registered and settings applied; the function reports success. | `result = 1` | `evt_InitScriptEngine` `evt_RegisterCoreCommands` `evt_RegisterSceneCommands` `ch_RegisterScriptCommands` `evt_RegisterSoundCommands` `gm_ApplyGameSettings` `main_PumpWindowMessages` | `main_OpenEngine:129` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `next` | Phase done | The current start-up phase of the engine finished and the next one begins. The player sees the loading screen during this. |
+| `next` | Phase done | The current start-up phase of the engine finished and the next begins. The player sees the loading screen. |
 | `frame` | main_RunFrameLoop(0, 0x24087) | One frame of the fade loop. |
 
 ## Variables
@@ -104,7 +104,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Frame rate sampling timer](app-frame-rate-timer.md): A timer callback, main_SampleFrameCounter, copies the number of frames counted by main_RunFrameLoop into main_FrameRate and resets the counter. The callback is registered when the engine opens and removed at shutdown.
+- [Frame rate sampling timer](app-frame-rate-timer.md): A timer callback, main_SampleFrameCounter, copies the frames counted by main_RunFrameLoop into main_FrameRate and resets the counter. It is registered when the engine opens and removed at shutdown.
 
 ## Notes
 

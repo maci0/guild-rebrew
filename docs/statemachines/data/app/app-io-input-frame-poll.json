@@ -5,7 +5,7 @@
   "parent": "app-overview",
   "subsystem": "app",
   "kind": "sequence",
-  "summary": "Order in which one frame reads input. At the start of the frame the oldest queued mouse snapshot becomes the frame's mouse state and the keyboard buffer is drained. Near the end of the frame the DirectInput mouse buffer is drained event by event; each button or wheel event updates the click detectors, and changed states are queued as snapshots for later frames. So game code always sees one consistent mouse state per frame and no click is lost when several happen within one frame.",
+  "summary": "Order in which one frame reads input. At its start the oldest queued mouse snapshot becomes the frame's mouse state and the keyboard buffer is drained. Near its end the DirectInput mouse buffer is drained event by event; each button or wheel event updates the click detectors, and changed states are queued as snapshots for later frames. So game code always sees one consistent mouse state per frame and no click is lost when several happen within one frame.",
   "sources": [
     {
       "function": "io_PopQueuedInputState",
@@ -246,7 +246,7 @@
         "SetCursorPos",
         "io_UpdateMouseClickState"
       ],
-      "doc": "Relative mode: the movement of the Windows cursor is added to the game cursor and the Windows cursor is put back where the game cursor was.",
+      "doc": "Relative mode: the Windows cursor's movement is added to the game cursor and the Windows cursor is put back where the game cursor was.",
       "src": "io_PollMouseInput:122"
     },
     {
@@ -279,7 +279,7 @@
       "actions": [
         "frames++"
       ],
-      "doc": "The poll is finished. In main_RunFrameLoop the menu mouse position d2_MouseX/Y is then copied from the polled state when the Windows cursor is used.",
+      "doc": "The poll is finished. main_RunFrameLoop then copies the menu mouse position d2_MouseX/Y from the polled state when the Windows cursor is used.",
       "src": "main_RunFrameLoop:375"
     },
     {
@@ -302,7 +302,7 @@
         "ClientToScreen",
         "SetCursorPos"
       ],
-      "doc": "Alternative poll that reads the instantaneous mouse state (GetDeviceState) instead of buffered events, writes cursor position and the left button held flag straight into the published state, sets CursorOsBypass and moves the Windows cursor there. No caller of it exists in the reconstructed sources.",
+      "doc": "Alternative poll that reads the instantaneous mouse state (GetDeviceState) instead of buffered events, writes cursor position and the left button held flag straight into the published state, sets CursorOsBypass and moves the Windows cursor there. The reconstructed sources contain no caller.",
       "src": "io_PollDirectInputMouse:11"
     }
   ],

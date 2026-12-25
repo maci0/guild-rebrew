@@ -1,6 +1,6 @@
-/* Build the trade/shop inventory page: a header record with the five column
- * captions, the player's name and the two total labels, then one detail record
- * per listed entity, each handed to the page builder nt_SendBroadcast. */
+/* Build the trade/shop inventory page: a header record with the five column captions, the player's
+ * name and the two total labels, then one detail record per listed entity, each passed to
+ * nt_SendBroadcast. */
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include <string.h>

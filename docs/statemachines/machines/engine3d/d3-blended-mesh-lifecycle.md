@@ -87,6 +87,6 @@ stateDiagram-v2
 ## Notes
 
 - d3_GetObjectMesh was read from GOLDTL native 0x00436930; it follows the C body.
-- d3_ReleaseAGFMesh tests bit 2 of +0x2a1 directly and d3_GetObjectMesh tests D3_MESH.flags, which is the same byte (+0x2a1).
+- d3_ReleaseAGFMesh tests bit 2 of +0x2a1 directly and d3_GetObjectMesh tests D3_MESH.flags, the same byte (+0x2a1).
 - GOLD (0x00435550) uses the same lazy creation.
 - When d3_CreateObjectMesh returns 0 on an animated draw, the call falls through to the original mesh (0x004369b3); with a null object or no model at +0x318 it returns 0 (0x00436947, 0x00436955).

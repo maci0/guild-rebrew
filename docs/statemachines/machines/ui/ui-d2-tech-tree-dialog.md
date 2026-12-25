@@ -72,7 +72,7 @@ stateDiagram-v2
 | Yes/no box: buy for action points |  | normal | The player is asked whether to buy the upgrade for action points. |  |
 | Message 0x74: not enough action points |  | normal | The player is told how many action points are missing for this upgrade. |  |
 | Waiting for command status |  | normal | Runs main_RunFrameLoop(0, 0x657c7) until cm_GetCommandStatus is nonzero; skipped when the send returned -1. |  |
-| In d2_EnterBuildingObjekt |  | normal | The player clicked an upgrade that is already built and visits that object. d2_EnterBuildingObjekt is called with the object name "ob_" plus the upper case prototype name. |  |
+| In d2_EnterBuildingObjekt |  | normal | The player clicked a built upgrade and visits that object. d2_EnterBuildingObjekt is called with "ob_" plus the upper case prototype name. |  |
 | Diagram closed |  | final | d2_CloseDependencyDiagram, d2_HudTreasuryCitySlot = 0 and, for the visited building, tutorial input 0x11 with phase 1. |  |
 
 ## Transitions
@@ -88,7 +88,7 @@ stateDiagram-v2
 | 6 | Diagram techtree\TechTree open | btn-effects |  | In d2_ShowTechTreeEffects | The player asks for the description of the upgrade effects. |  | `d2_ShowTechTreeEffects` | `0x0059ab52` |
 | 7 | In d2_ShowTechTreeEffects | returned |  | Diagram techtree\TechTree open | The player has closed the list of effects and sees the upgrade diagram again. |  |  | `0x0059ab52` |
 | 8 | Diagram techtree\TechTree open | node | `tutEvent` | Node clicked | The player clicks an upgrade and the tutorial allows the click. |  | `d2_DispatchTutorialEvent` `gm_QueryEntities` | `0x0059abc9` |
-| 9 | Node clicked | automatic | `built && canEnter` | In d2_EnterBuildingObjekt | The upgrade is already built and is an object one can step up to, so the camera goes to that object. |  | `d2_EnterBuildingObjekt` | `0x0059afe1` |
+| 9 | Node clicked | automatic | `built && canEnter` | In d2_EnterBuildingObjekt | The upgrade is already built and is an object one can step up to, so the camera goes there. |  | `d2_EnterBuildingObjekt` | `0x0059afe1` |
 | 10 | Node clicked | automatic | `built` | Diagram techtree\TechTree open | The upgrade is already built; nothing more to do. |  |  | `0x0059ac0f` |
 | 11 | Node clicked | automatic | `apCost != 0` | Yes/no box: buy for action points | The upgrade is paid in action points. | `textId = 0x1b` | `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `0x0059aec3` |
 | 12 | Node clicked | automatic | `fundsOk` | Yes/no box: buy for money | The upgrade is paid in money and the payer has enough. | `textId = cityOwned ? 0x1c : 0x1a` | `eval_ObjektPreis2Credits` `gm_CheckEntityStock` `d2_CheckFundsAndNotify` `d2_ShowModalMessageBox` | `0x0059ade8` |
@@ -143,7 +143,7 @@ stateDiagram-v2
 
 ## Notes
 
-- Transitions were read from the GOLDTL native code; the C body in the repository agrees with the native control flow where it was compared.
+- Transitions were read from the GOLDTL native code; where compared, the repository's C body agrees with its control flow.
 - A node click refused by the tutorial (event 0x2b returns 0) skips the diagram update of that frame.
 - The log markers around a purchase use the string "upgrade".
 - For the visited building, tutorial input 0x11 with phase 0 is sent at 0x0059aa4a before the root query. The exits for a missing root object (0x0059aaa6) and a failed diagram (0x0059aade) return without the phase 1 input and without clearing d2_HudTreasuryCitySlot.

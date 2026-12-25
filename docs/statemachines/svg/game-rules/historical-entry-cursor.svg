@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 748 512" width="748" height="512" role="img" aria-labelledby="t d" data-machine="historical-entry-cursor" data-key="10d1d993d438" data-body="0 74 748 438">
-<title id="t">Historical entry cursor</title><desc id="d">Two cursors walk the lists of historical office holders and historical rulers. Each time amt_InitRulerEntity creates such a person the matching cursor moves on: the pending id becomes the current one and the following list entry becomes pending.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 748 512" width="748" height="512" role="img" aria-labelledby="t d" data-machine="historical-entry-cursor" data-key="c70b51dc1b91" data-body="0 74 748 438">
+<title id="t">Historical entry cursor</title><desc id="d">Two cursors walk the lists of historical office holders and rulers. Each time amt_InitRulerEntity creates such a person its cursor moves on: the pending id becomes the current one and the following list entry becomes pending.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

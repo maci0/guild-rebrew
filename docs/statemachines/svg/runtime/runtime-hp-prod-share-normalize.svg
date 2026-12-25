@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 704 682" width="704" height="682" role="img" aria-labelledby="t d" data-machine="runtime-hp-prod-share-normalize" data-key="a7c7ff3d3449" data-body="0 74 704 608">
-<title id="t">Workshop production share update</title><desc id="d">hp_UpdateProdSetting keeps the production plan of a building valid. A plan holds up to seven goods, each with a share in percent. The function adds goods the building can make that are missing from the plan and then shifts the shares one percent at a time until they add up to 100. The file sits under Units/m_alloc by address, it is production planning code.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 704 682" width="704" height="682" role="img" aria-labelledby="t d" data-machine="runtime-hp-prod-share-normalize" data-key="2e02dfef5052" data-body="0 74 704 608">
+<title id="t">Workshop production share update</title><desc id="d">hp_UpdateProdSetting keeps a building's production plan valid. A plan holds up to seven goods, each with a share in percent. The function adds missing goods the building can make, then shifts the shares one percent at a time until they add up to 100. The file sits under Units/m_alloc by address but is production planning code.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

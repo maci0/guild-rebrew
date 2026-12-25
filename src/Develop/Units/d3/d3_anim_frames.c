@@ -1,8 +1,7 @@
-/* The native callers 0x434970, 0x436A00 and 0x4339E0 keep live register state across
- * calls to 0x4321A0 (d3_StepAnimFrame), which MSVC 6 only emits when the
- * callee is defined in the same translation unit. The scene callback 0x432480
- * (Gold 0x432750) keeps edx across its call in the same way. The bodies live
- * in this file in ascending VA order. */
+/* The native callers 0x434970, 0x436A00 and 0x4339E0 keep live register state across calls to
+ * 0x4321A0 (d3_StepAnimFrame), which MSVC 6 only emits when the callee is defined in the same
+ * translation unit. The scene callback 0x432480 (Gold 0x432750) keeps edx across its call likewise.
+ * The bodies live here in ascending VA order. */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/client_lighting.h"

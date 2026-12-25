@@ -73,7 +73,7 @@
       "id": "while",
       "label": "While loop",
       "value": "1",
-      "doc": "A while loop head. The condition in parentheses is evaluated. If it is false the body is skipped; if true a loop entry with the position of the while keyword is pushed (at most 8 nested loops, else Too many looplevel is logged).",
+      "doc": "A while loop head. The condition in parentheses is evaluated. If false the body is skipped; if true a loop entry with the while keyword's position is pushed (at most 8 nested loops, else Too many looplevel is logged).",
       "kind": "final"
     },
     {

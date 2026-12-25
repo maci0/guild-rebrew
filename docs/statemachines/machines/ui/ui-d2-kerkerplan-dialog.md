@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-kerkerplan-dialog.json`](../../data/ui/ui-d2-kerk
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md)
 
-Modal read only list of the Kerkerplan (dungeon roster). It needs a query hit of type 0xba in the building, lists every person of the entity table who is held (+0x1b1 above 0) and is not kept as hostage in a thieves guild building, and closes on a right click.
+Modal read only list of the Kerkerplan (dungeon roster). It needs a query hit of type 0xba in the building, lists every person of the entity table who is held (+0x1b1 above 0) and not hostage in a thieves guild building, and closes on a right click.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-kerkerplan-dialog)
 
@@ -81,4 +81,4 @@ stateDiagram-v2
 ## Notes
 
 - The GOLDTL decompile of 0x005aceb0 shows the same control flow as the C body: slot walk from 0x7f4ca0 to 0x85a0a0 in steps of 0x21c.
-- GOLD 0x005a3b90 was read and has the same flow: gm_QueryEntities(list, 1, 0, 0xba) at 0x005a3ba3, form "locations\kerker\kerkerplan" (0x62bffc) at 0x005a3bb5, texts 0x19ad, 0x19ae per entry and 0x19af when none, slot walk 0x770b80..0x7d5f80 in steps of 0x21c (0x005a3be6..0x005a3c1d), loop flags 0x677c7, then d3_EndCameraAndUiMode and d2_DestroyForm (the GOLD name of the form destroy call, 0x005a3c5f).
+- GOLD 0x005a3b90 has the same flow: gm_QueryEntities(list, 1, 0, 0xba) at 0x005a3ba3, form "locations\kerker\kerkerplan" (0x62bffc) at 0x005a3bb5, texts 0x19ad, 0x19ae per entry and 0x19af when none, slot walk 0x770b80..0x7d5f80 in steps of 0x21c (0x005a3be6..0x005a3c1d), loop flags 0x677c7, then d3_EndCameraAndUiMode and d2_DestroyForm (the GOLD name of the form destroy call, 0x005a3c5f).

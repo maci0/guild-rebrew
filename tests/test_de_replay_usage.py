@@ -1,12 +1,10 @@
 """Replay scripts must print usage, not a traceback, on missing arguments.
 
-de_replay_rows also gets a dry-run fixture test: its docstring promises
-anchors are added in memory and nothing is written without --apply, LIBRARY
-rows bind without anchors, and definitions that cannot be found are
-reported rather than crashing. A usage-only test passed if the script
-wrote files on a dry run or anchored a library row.
+A dry-run fixture test covers de_replay_rows: without --apply, anchors are
+added in memory and nothing is written; LIBRARY rows bind without anchors;
+definitions that cannot be found are reported, not a crash.
 
-de_replay_map gets a mapping fixture test: its twin/symbol/library/
+A mapping fixture test covers de_replay_map: its twin/symbol/library/
 UNMAPPED fallbacks decide every German row's new_file, so dropping or
 reordering a fallback silently rebinds German bodies to wrong files.
 """
@@ -32,8 +30,8 @@ def _run(script: str, *args: str) -> subprocess.CompletedProcess[str]:
 def test_port_edits_usage() -> None:
     result = _run("de_port_edits.py")
     assert result.returncode == 2
-    # Full line, not bare "usage:": any other exit-2 prints that and passed
-    # while this script's own guard was broken/deleted.
+    # Full line, not bare "usage:", which any other exit-2 prints without this
+    # script's own guard.
     assert (
         "usage: uv run --frozen python scripts/de_port_edits.py "
         "<base-ref> <edited-ref> <files.txt> [--names names.json] [--apply]"
@@ -56,9 +54,8 @@ def test_replay_map_maps_twin_symbol_library_and_unmapped(tmp_path: Path) -> Non
     # definition, a twinless row falls back to its unique symbol, a
     # LIBRARY row keeps its vendored file, and a row with neither twin
     # nor symbol nor existing path is UNMAPPED (new_file None, which
-    # de_replay_rows then drops). Bug let through: swapping fallback
-    # order (symbol before twin) or dropping UNMAPPED emitted rows
-    # pointing at deleted paths with no test noticing.
+    # de_replay_rows then drops). Swapping the order (symbol before twin)
+    # or dropping UNMAPPED emits rows pointing at deleted paths.
     subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True, timeout=60)
     (tmp_path / "rebrew-project.toml").write_text(
         '[project]\nname = "fixture"\ndefault_target = "GildeGold_TL.exe"\n'
@@ -216,9 +213,8 @@ def test_replay_rows_dry_run_writes_nothing_and_skips_library_rows(tmp_path: Pat
 def test_replay_fixups_names_requires_data_from(tmp_path: Path) -> None:
     # de_replay_fixups.py runs at import and writes as it goes (no dry-run):
     # its include/limit/guard passes scan src/ relative to CWD before the
-    # --names check. Running it in the repo root mutated real src/ files
-    # (and needed `git grep` to succeed); run it in an empty tmp tree with
-    # a git repo so `git grep` is a no-op and nothing real is touched.
+    # --names check, so the repo root would mutate real src/ files. Run it in
+    # an empty tmp tree with a git repo, where `git grep` is a no-op.
     subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True, timeout=60)
     (tmp_path / "src").mkdir()
     script = ROOT / "de_replay_fixups.py"
@@ -242,10 +238,8 @@ def test_replay_fixups_names_requires_data_from(tmp_path: Path) -> None:
 
 def test_replay_fixups_names_adds_only_new_renames(tmp_path: Path) -> None:
     # --names/--data-from pass: renames of data globals since REF seed the
-    # name map via setdefault. Only usage (missing --data-from) was pinned;
-    # the pass itself ran nowhere. Bugs let through: overwriting an
-    # existing map entry (setdefault -> item assignment), counting
-    # unchanged/deleted rows, or dropping the write entirely.
+    # name map via setdefault. It must not overwrite an existing map entry,
+    # count unchanged/deleted rows, or drop the write.
     subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True, timeout=60)
     (tmp_path / "src").mkdir()
     old_data = (
@@ -300,7 +294,7 @@ def test_replay_fixups_names_adds_only_new_renames(tmp_path: Path) -> None:
 
 
 def test_replay_fixups_adds_include_and_guard(tmp_path: Path) -> None:
-    # The guard/include passes themselves: a C file using
+    # The guard/include passes: a C file using
     # d2_ELEMENT_CAPACITY without the include gets it prepended, and
     # Error.c's LogMessageInternal gets the SERVERDE guard. Idempotent.
     subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True, timeout=60)
@@ -316,10 +310,9 @@ def test_replay_fixups_adds_include_and_guard(tmp_path: Path) -> None:
     )
     err.write_text(err_body, encoding="latin-1")
     # Second fixup pass (d2_SetElementValue.c limit): client-branch
-    # 0x400 becomes d2_ELEMENT_CAPACITY, GOLD-branch 0x300 untouched.
-    # Docstring promises both; an inverted regex (0x300, or any branch)
-    # rewrote the wrong limit silently here because this fixture had
-    # no d2_SetElementValue.c at all.
+    # 0x400 becomes d2_ELEMENT_CAPACITY, GOLD-branch 0x300 untouched, as the
+    # docstring promises. An inverted regex (0x300, or any branch) would
+    # silently rewrite the wrong limit.
     limit_file = tmp_path / "src/Develop/Units/d2.v1/d2_SetElementValue.c"
     limit_file.parent.mkdir(parents=True)
     limit_file.write_text(
@@ -372,10 +365,9 @@ def test_replay_fixups_adds_include_and_guard(tmp_path: Path) -> None:
 
 
 def test_replay_rows_orphan_row_excluded_from_count(tmp_path: Path) -> None:
-    # Companion to the dry-run test above: the orphan row (new_file None)
-    # is dropped from the count silently today -- pin the exact stdout
-    # so a change that starts anchoring orphans (or drops missing_fn
-    # reporting in sibling dry-run test fails here if counts change.
+    # Companion to the dry-run test above: the orphan row (new_file None) is
+    # silently left out of the count. Pin the exact stdout, so anchoring
+    # orphans or dropping missing_fn reporting fails here if counts change.
     source = tmp_path / "src/game.c"
     source.parent.mkdir()
     source.write_text("int __cdecl foo(void) { return 1; }\n", encoding="latin-1")
@@ -427,11 +419,9 @@ def test_replay_rows_already_anchored_is_idempotent(tmp_path: Path) -> None:
     # and --apply double-anchors. --apply writes the file text first, then
     # records rows through the locked metadata writer, which rejects the
     # fixture's absolute new_file ("must be relative to the project").
-    # That rejection is the pinned outcome: the file must stay
-    # byte-identical (no double anchor) and stderr must name the cause,
-    # not a Traceback-free pass via `if rc == 0`. Bug let through by the
-    # conditional guard: --apply crashing for any reason (or silently
-    # double-anchoring before crashing) passed this test green.
+    # Pin that rejection: the file must stay byte-identical (no double
+    # anchor) and stderr must name the cause. A guard on `if rc == 0` would
+    # pass any --apply crash, even after double-anchoring.
     source = tmp_path / "src/game.c"
     source.parent.mkdir()
     anchored = "/* ADDRESS: GOLDDETL 0x00401000 */\nint __cdecl foo(void) { return 1; }\n"
@@ -467,13 +457,12 @@ def test_replay_rows_already_anchored_is_idempotent(tmp_path: Path) -> None:
         check=False,
         timeout=60,
     )
-    # Anchor pass runs before the metadata writers, so its stdout line
-    # and the untouched file are the idempotency evidence even though
-    # the writer half cannot complete on this fixture (no project
-    # config above tmp_path -> exit 2; under a basetemp inside the
-    # project tree the absolute new_file is rejected instead -> the
-    # "must be relative" ValueError). Pin one of those causes, never
-    # rc==0: a silent success would mean the fixture mutated metadata.
+    # The anchor pass runs before the metadata writers, so its stdout line
+    # and the untouched file prove idempotency although the writers cannot
+    # complete on this fixture: no project config above tmp_path gives
+    # exit 2; under a basetemp inside the project tree the absolute new_file
+    # raises the "must be relative" ValueError. Pin one of those causes,
+    # never rc==0, which would mean the fixture mutated metadata.
     assert applied.returncode != 0, applied.stdout + applied.stderr
     assert (
         "Could not find rebrew-project.toml" in applied.stderr
@@ -486,9 +475,9 @@ def test_replay_rows_already_anchored_is_idempotent(tmp_path: Path) -> None:
 
 
 def test_replay_rows_missing_list_capped_at_ten(tmp_path: Path) -> None:
-    # Script prints missing[:10] names but counts all missing. Pin count
-    # line + exactly 10 names. Bug let through: cap removed drowns
-    # operator in 100s of lines; cap [:0] hides every missing name.
+    # The script prints missing[:10] names but counts all missing. Pin the
+    # count line and exactly 10 names: no cap prints 100s of lines, and [:0]
+    # hides every missing name.
     source = tmp_path / "src/game.c"
     source.parent.mkdir()
     source.write_text("int __cdecl foo(void) { return 1; }\n", encoding="latin-1")

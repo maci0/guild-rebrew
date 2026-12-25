@@ -143,7 +143,7 @@
       "calls": [
         "io_ClearInputButtonFlags"
       ],
-      "doc": "An action popup of type 0x11, 0x26 or 0x69 is open: the click is handed to the popup as its confirmation by setting the modal flag.",
+      "doc": "An action popup of type 0x11, 0x26 or 0x69 is open: setting the modal flag hands it the click as its confirmation.",
       "src": "0x00533125"
     },
     {
@@ -195,7 +195,7 @@
       "calls": [
         "io_ClearInputButtonFlags"
       ],
-      "doc": "An action popup of type 0x11, 0x26 or 0x69 is open: the click is handed to the popup as its confirmation by setting the modal flag.",
+      "doc": "An action popup of type 0x11, 0x26 or 0x69 is open: setting the modal flag hands it the click as its confirmation.",
       "src": "0x00533125"
     },
     {
@@ -247,7 +247,7 @@
       "calls": [
         "io_ClearInputButtonFlags"
       ],
-      "doc": "An action popup of type 0x11, 0x26 or 0x69 is open: the click is handed to the popup as its confirmation by setting the modal flag.",
+      "doc": "An action popup of type 0x11, 0x26 or 0x69 is open: setting the modal flag hands it the click as its confirmation.",
       "src": "0x00533125"
     },
     {
@@ -355,7 +355,7 @@
         "d2_DispatchTutorialEvent",
         "io_ClearMouseAndKeyState"
       ],
-      "doc": "The tutorial event for the open view returned 0 (the clock is paused or a lesson filter refused). This runs every frame, not only on a click: mouse and key input are cleared, so the click has no effect.",
+      "doc": "The tutorial event for the open view returned 0 (the clock is paused or a lesson filter refused). Every frame, not only on a click, mouse and key input are cleared, so the click has no effect.",
       "src": "0x00533390"
     },
     {
@@ -399,7 +399,7 @@
         "d3_SetNodePosition",
         "d3_SetObjectRotation"
       ],
-      "doc": "In a d2_VisitedBuilding view, clearing the room also clears d2_VisitedBuilding, so one right click leaves the room and the building for the town. A room of type 0xf2 instead changes room through gm_ChangeBuildingRoom (not modelled).",
+      "doc": "In a d2_VisitedBuilding view, clearing the room also clears d2_VisitedBuilding, so one right click leaves room and building for the town. A room of type 0xf2 instead changes room through gm_ChangeBuildingRoom (not modelled).",
       "src": "0x00533688"
     },
     {
@@ -439,7 +439,7 @@
         "d2_DispatchTutorialEvent",
         "io_ClearMouseAndKeyState"
       ],
-      "doc": "The tutorial event for the open view returned 0 (the clock is paused or a lesson filter refused). This runs every frame, not only on a click: mouse and key input are cleared, so the click has no effect.",
+      "doc": "The tutorial event for the open view returned 0 (the clock is paused or a lesson filter refused). Every frame, not only on a click, mouse and key input are cleared, so the click has no effect.",
       "src": "0x00533390"
     },
     {
@@ -482,7 +482,7 @@
         "d3_SetNodePosition",
         "d3_SetObjectRotation"
       ],
-      "doc": "The camera is at its stored spot: both building pointers are cleared, the view closes one level and the camera is placed on the stored transform.",
+      "doc": "The camera is at its stored spot: both building pointers are cleared, the view closes one level and the camera is placed on it.",
       "src": "0x0053365b"
     },
     {

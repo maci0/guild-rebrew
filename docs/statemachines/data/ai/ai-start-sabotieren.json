@@ -160,7 +160,7 @@
       "id": "c-home",
       "label": "Residence and object 0x14?",
       "kind": "choice",
-      "doc": "Sabotage is planned from the residence with object 0x14. Actors without a residence get one first; entity kind 3 (the meaning of kind 3 is not established; such entities have no residence and use flag bits at +0x1e8 instead) needs mask 2 at +0x1e8 instead."
+      "doc": "Sabotage is planned from the residence with object 0x14. Actors without a residence get one first; entity kind 3 (meaning not established; such entities have no residence and use flag bits at +0x1e8 instead) needs mask 2 at +0x1e8."
     },
     {
       "id": "c-sub",
@@ -184,7 +184,7 @@
       "id": "c-target",
       "label": "Target building?",
       "kind": "choice",
-      "doc": "The victim's building is a building of the feud target or, failing that, a building of another owner the actor likes little (favor at most 19..50). The actor must have no action 0x88 running against that owner (0x88 lies beyond the he_ActionNames table, so it has no name)."
+      "doc": "The target building belongs to the feud target or, failing that, to another owner the actor likes little (favor at most 19..50). The actor must have no action 0x88 running against that owner (0x88 lies beyond the he_ActionNames table, so it has no name)."
     },
     {
       "id": "c-cost",

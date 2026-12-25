@@ -4,7 +4,7 @@ Generated from [`data/game-core/gm-cleanup-gebaeude-type.json`](../../data/game-
 
 [Atlas](../../README.md) / [game-core](README.md) / [All systems of the game](../app/game-systems.md) / [World records overview](game-core-overview.md) / [Gebaeude (building) record lifecycle](gm-gebaeude-lifecycle.md)
 
-Releases the type specific heap data of a building, then removes every reference to the building from the character slots, frees its object list and marks the record free.
+Releases a building's type specific heap data, removes every reference to it from the character slots, frees its object list and then marks the record free.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/gm-cleanup-gebaeude-type)
 

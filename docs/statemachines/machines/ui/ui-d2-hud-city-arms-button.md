@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-hud-city-arms-button.json`](../../data/ui/ui-d2-h
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [New game, mission and network screens](map-ui-session.md)
 
-The town HUD shows the coat of arms of the active town as a button that opens the city statistics dialog. d2_RefreshTownView creates it while no building is open and destroys it inside buildings or when the HUD is rebuilt; d2_DestroyHudOverlay removes it with the rest of the HUD.
+The town HUD shows the active town's coat of arms as a button that opens the city statistics dialog. d2_RefreshTownView creates it while no building is open and destroys it inside buildings or when the HUD is rebuilt; d2_DestroyHudOverlay removes it with the rest.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-hud-city-arms-button)
 

@@ -4,7 +4,7 @@ Generated from [`data/server/server-connection-slot.json`](../../data/server/ser
 
 [Atlas](../../README.md) / [server](README.md) / [The game server from start to exit](game-server.md) / [Game server overview](server-overview.md)
 
-Life of one client connection slot on the server, expressed by the flag dword at the start of the slot. The server thread and the lobby and system message handlers set and clear the bits. Each phase of ServerMainThread waits on one of them.
+Life of one client connection slot on the server, expressed by the flag dword at its start. The server thread and the lobby and system message handlers set and clear the bits. Each phase of ServerMainThread waits on one of them.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/server-connection-slot)
 
@@ -87,13 +87,13 @@ stateDiagram-v2
 | 7 | Leave requested | reap | `flags & 0x400` | Server terminates | The leaving player is the host, so the whole session ends. |  |  | `ServerMainThread:136` |
 | 8 | Leave requested | reap |  | Free | The leaving player's seat is released for another client. | `flags = 0` | `cm_ClosePlayerConnection` | `ServerMainThread:145` |
 | 9 | Lobby | lobby-end |  | In game, needs savegame | The lobby is over and the client now waits for the world data. | `flags = (flags & 0xfffffdff) \| 0x4004` |  | `ServerMainThread:156` |
-| 10 | Hello expected | lobby-end |  | In game, needs savegame | The loop at ServerMainThread:153 tests only mask 1 (used), so a client that never sent its hello is moved on as well. | `flags = (flags & 0xfffffdff) \| 0x4004` |  | `ServerMainThread:156` |
+| 10 | Hello expected | lobby-end |  | In game, needs savegame | The loop at ServerMainThread:153 tests only mask 1 (used), so a client that never sent its hello also moves on. | `flags = (flags & 0xfffffdff) \| 0x4004` |  | `ServerMainThread:156` |
 | 11 | In game, needs savegame | host-selected | `flags & 0x400` | Uploads savegame | The host is told to upload its savegame to the server. | `flags \|= 8` |  | `ServerMainThread:221` |
-| 12 | Uploads savegame | upload-done |  | In game, needs savegame | The host has sent the whole savegame. | `flags &= ~8` |  | `srv_LoadBuf:114` |
+| 12 | Uploads savegame | upload-done |  | In game, needs savegame | The host has sent the whole savegame. | `flags &= ~8` |  | `srv_LoadBuf:113` |
 | 13 | In game, needs savegame | data-done |  | Savegame present | The player's client has the world and needs no more data. Flag 4 is cleared when the relay offset reaches total_size, or at ServerMainThread:339 without a transfer when g_host_flags & 4 is set. | `flags &= ~4` |  | `ServerMainThread:301` |
 | 14 | Savegame present | alloc-phase | `!save_flag4` | Awaits player allocation | A new game needs every client to create its player character. | `flags \|= 0x10` |  | `ServerMainThread:362` |
 | 15 | Savegame present | go | `save_flag4` | Playing | A saved network game already contains the players, so the client can start at once. |  | `srv_PutConnSCommand` | `ServerMainThread:412` |
-| 16 | Awaits player allocation | alloc-command |  | Player allocated | The client's player creation command arrived and was queued for execution. | `flags &= 0xffffff6f` | `srv_QueueCommandForProcessing` | `srv_LoadBuf:138` |
+| 16 | Awaits player allocation | alloc-command |  | Player allocated | The client's player creation command arrived and was queued for execution. | `flags &= 0xffffff6f` | `srv_QueueCommandForProcessing` | `srv_LoadBuf:136` |
 | 17 | Player allocated | go |  | Playing | The server tells the client that the game begins. |  | `srv_PutConnSCommand` | `ServerMainThread:412` |
 | 18 | Playing | sysmsg-ready |  | Playing | The client reports that it finished its round start work and is ready for the clock. | `flags \|= 0x20` |  | `SERVER.cm_ExSysMessage:5` |
 | 19 | Playing | sysmsg-sync |  | Playing | The client waits for the other players at a sync point, and the server keeps its sync command back. cm_ProcessCommandQueue copies the command to slot + 0x264154 instead of broadcasting it (cm_ProcessCommandQueue:77). | `flags \|= 0x40` |  | `SERVER.cm_ExSysMessage:9` |
@@ -151,16 +151,16 @@ stateDiagram-v2
 
 - [Server connection idle deadline](server-connection-timeout.md): Each slot holds a tick deadline 300000 ms (0x493e0) in the future. Received body data and sent data move it forward. When a recv or send returns 0 after the deadline, the connection is closed. The sockets are non blocking, so a client that is merely idle gets WSAEWOULDBLOCK and is never closed here; recv returns 0 only after the client closed its side.
 - [Server incoming command queue of a slot](server-incoming-queue.md): Each slot owns 0x2000 incoming command nodes. srv_QueueCommandForProcessing appends a received command. cm_ProcessCommandQueue unlinks a node before it calls the handler and puts it back on the free list.
-- [Server outgoing command queue of a slot](server-outgoing-queue.md): Each slot owns 0x2000 outgoing command nodes of 0x99 bytes. srv_PutConnSCommand takes a node from the free list and appends it to the queue. ProcessSendData copies the head into the send buffer when the buffer is idle and returns the node to the free list.
-- [Server overflow connection slot](server-overflow-slot.md): The ninth slot takes a connection when all 8 player slots are used. Its first complete packet is answered with a type 2 command and the connection is closed.
+- [Server outgoing command queue of a slot](server-outgoing-queue.md): Each slot owns 0x2000 outgoing command nodes of 0x99 bytes. srv_PutConnSCommand moves a node from the free list to the queue. When the send buffer is idle ProcessSendData copies the head into it and returns the node to the free list.
+- [Server overflow connection slot](server-overflow-slot.md): The ninth slot takes a connection when all 8 player slots are used. Its first complete packet gets a type 2 command and the connection is closed.
 - [Server packet receive framing](server-recv-framing.md): Reassembles one command packet per connection from a non blocking socket. The first 3 bytes (type byte and 16 bit total length) are read first, then the rest. A complete packet sets flag 0x80 and stops further reads until srv_LoadBuf has handled it.
 - [Server packet send framing](server-send-framing.md): Sends one outgoing command at a time from the slot's send buffer. ProcessSendData first continues a partly sent packet, then moves queued commands into the buffer while the buffer is idle (flag 0x100).
-- [srv_LoadBuf packet routing](server-packet-dispatch.md): Routes each complete packet of a slot by the slot's flag bits. The bits are tested in a fixed order: hello expected, lobby mode, upload, needs savegame, awaits allocation, then the default arm that queues the command for the game.
+- [srv_LoadBuf packet routing](server-packet-dispatch.md): Routes each complete packet of a slot by the slot's flag bits, tested in a fixed order: hello expected, lobby mode, upload, needs savegame, awaits allocation, then the default arm that queues the command for the game.
 
 ## Notes
 
 - Bit meanings read from the code: 0x1 used, 0x2 hello expected, 0x4 needs the savegame, 0x8 uploads the savegame, 0x10 awaits player allocation, 0x20 ready for the next clock tick, 0x40 sync command held, 0x80 complete packet waiting, 0x100 send buffer idle, 0x200 lobby mode, 0x400 host, 0x800 ready, 0x1000 leave requested, 0x2000 not yet joined, 0x4000 in game.
 - Lobby commands are refused with a type 2 reply when 0x2000 or 0x4000 does not match (lb_ExPlayerReadyStatus:6, lb_ExPlayerHasJoined:14, lb_BroadcastStateChange:7). The lobby handlers belong to the lobby slice and were read only for their flag writes.
-- During the phases awaiting-data and data-complete a packet from a slot with flag 4 is answered with type 2, log "Unexpected Request from connection nr %i" (srv_LoadBuf:119).
-- A drop caused by a timeout or a socket error inside srv_LoadBuf or ProcessSendData makes them return -1 and the server thread ends ("Datatransfer failed => terminating", see server-main-thread-phases). A drop of a leaving lobby player (ServerMainThread:145) or of a client refused because the game is full (lb_ExPlayerHasJoined:43) does not end the thread.
+- During the phases awaiting-data and data-complete a packet from a slot with flag 4 is answered with type 2, log "Unexpected Request from connection nr %i" (srv_LoadBuf:118).
+- After a timeout or a socket error inside srv_LoadBuf or ProcessSendData they return -1 and the server thread ends ("Datatransfer failed => terminating", see server-main-thread-phases). A drop of a leaving lobby player (ServerMainThread:145) or of a client refused because the game is full (lb_ExPlayerHasJoined:43) does not end the thread.
 - The ready command is also refused with a type 2 reply when its id at +0x14 differs from the slot id or its value at +0x18 is above 1 (lb_ExPlayerReadyStatus:13, lb_ExPlayerReadyStatus:18); the flag word stays unchanged.

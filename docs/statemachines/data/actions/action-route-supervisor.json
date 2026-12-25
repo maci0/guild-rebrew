@@ -5,7 +5,7 @@
   "parent": "action-record-lifecycle",
   "subsystem": "actions",
   "kind": "fsm",
-  "summary": "Runs action kind 0xa6, the supervisor of player trade cart routes. It stays in state 0 for the whole game: each dispatch visits every cart that has a route and hands it to he_ProcessTradeCartRoute, then reschedules itself. A cancel value frees it.",
+  "summary": "Runs action kind 0xa6, the supervisor of player trade cart routes. It stays in state 0 for the whole game: each dispatch hands every cart that has a route to he_ProcessTradeCartRoute, then reschedules itself. A cancel value frees it.",
   "stateVar": "((HE_ACTION_RECORD*) h)->action_state",
   "sources": [
     {

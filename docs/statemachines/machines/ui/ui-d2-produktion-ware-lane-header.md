@@ -40,7 +40,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | No header element | `0` | initial | header_id is -1; the next grid pass creates the element. |  |
 | Header hidden | `1` | normal | The header exists but the lane holds fewer than two slots, so the element's hide flag is set. |  |
-| Header shown | `2` | normal | The lane holds two or more slots. The header is centered over the window and placed in the lane's row, showing image 0x741 + count. |  |
+| Header shown | `2` | normal | The lane holds two or more slots. The header is centered over the window in the lane's row, showing image 0x741 + count. |  |
 
 ## Transitions
 
@@ -53,7 +53,7 @@ stateDiagram-v2
 | 4 | Header hidden | pass | `wanted < 2` | Header hidden | The header stays hidden; its image is still updated when the count changed. | `shown = wanted` |  | `d2_DrawProduktionSlotGrid:54` |
 | 5 | Header shown | pass | `wanted < 2` | Header hidden | The lane shrank below two slots and the header is hidden. | `shown = wanted` | `d2_SetElementImage` | `d2_DrawProduktionSlotGrid:54` |
 | 6 | Header shown | pass | `wanted >= 2` | Header shown | The header is repositioned; it is re-imaged only when the count differs from the shown one. | `shown = wanted` |  | `d2_DrawProduktionSlotGrid:49` |
-| 7 | Header hidden | reset |  | No header element | A panel opens: the lane forgets its header id so the next pass creates a new element in the new form. | `header_id = -1`<br>`shown = -1` |  | `d2_ResetBuildingUiSlots:7` |
+| 7 | Header hidden | reset |  | No header element | A panel opens: the lane forgets its header id so the next pass creates one in the new form. | `header_id = -1`<br>`shown = -1` |  | `d2_ResetBuildingUiSlots:7` |
 | 8 | Header shown | reset |  | No header element | Same as from hidden; the old element is not destroyed here. | `header_id = -1`<br>`shown = -1` |  | `d2_ResetBuildingUiSlots:7` |
 
 ## Events

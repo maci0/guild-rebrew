@@ -44,7 +44,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | invalidate |  | Idle | The camera projection changed (GOLD), so the dome mesh no longer fits the screen and is flagged for a rebuild on the next frame. | `dirty = 1` |  | `0x0045d693` |
+| 0 | Idle | invalidate |  | Idle | The camera projection changed (GOLD), so the dome mesh no longer fits the screen and is flagged for a rebuild next frame. | `dirty = 1` |  | `0x0045d693` |
 | 1 | Idle | frame | `!has_dome` | Idle | No sky dome was passed, as in interiors: nothing is drawn. | `ret = 0` |  | `d3_UpdateAndRenderSky:64` |
 | 2 | Idle | frame | `dirty && has_layers` | Advance layers | The dome was invalidated: rebuild its mesh for the current camera, then advance the cloud and weather layers. | `dirty = 0`<br>`ret = 1` | `d3_RebuildSkyDomeMesh` | `d3_UpdateAndRenderSky:13` |
 | 3 | Idle | frame | `has_layers` | Advance layers | The dome mesh is still valid: only advance the cloud and weather layers. | `ret = 1` |  | `d3_UpdateAndRenderSky:20` |

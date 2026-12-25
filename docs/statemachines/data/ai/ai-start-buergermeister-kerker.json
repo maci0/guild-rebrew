@@ -286,7 +286,7 @@
       ],
       "returns": "0",
       "src": "ai_StartBuergermeisterKerker:33",
-      "doc": "No owned category 6 building (filter kind 2, mask 0x40) was found in the building records, or its id does not resolve, so the plan is dropped."
+      "doc": "No owned category 6 building (filter kind 2, mask 0x40) was found, or its id does not resolve, so the plan is dropped."
     },
     {
       "from": "c-target",

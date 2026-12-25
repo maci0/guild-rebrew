@@ -5,7 +5,7 @@
   "parent": "map-ui-session",
   "subsystem": "ui",
   "kind": "sequence",
-  "summary": "Runs the player data wizard and the profession dialog for an existing player record, then copies name, coat of arms, gender, faith and profession back into the record.",
+  "summary": "Runs the player data wizard and the profession dialog for an existing player record, then copies name, coat of arms, gender, faith and profession back.",
   "sources": [
     {
       "function": "d2_RunCreatePlayerWizard",

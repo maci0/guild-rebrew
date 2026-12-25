@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-produktion-stock-slot.json`](../../data/ui/ui-d2-
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Workshop and guard rooms](map-ui-workshops.md)
 
-Ownership of one of the 16 stock tiles of the Produktion (production) grids. A stored item type claims the first free slot and keeps it while the type stays in storage. The tile elements of a claimed slot are handled by ui-d2-produktion-slot-tile.
+Ownership of one of the 16 stock tiles of the Produktion (production) grids. A stored item type claims the first free slot and keeps it while the type stays in storage. ui-d2-produktion-slot-tile handles a claimed slot's tile elements.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-produktion-stock-slot)
 
@@ -76,5 +76,5 @@ stateDiagram-v2
 
 - d2_UpdateProduktionSlotGrid never frees a slot. A slot whose type left the storage keeps its id and its last x30 and x34 until d2_SyncWareProduktionSlotGrid or the reset clears it.
 - A new type is dropped silently when all 16 slots are claimed (d2_UpdateProduktionSlotGrid:32).
-- The function also fills the four lane kinds g_778d4c[i].kind from a constant 17 by 4 table indexed by the byte ep+0x1c (d2_UpdateProduktionSlotGrid:13). That part is a pure lookup.
+- The function also fills the four lane kinds g_778d4c[i].kind, a pure lookup in a constant 17 by 4 table indexed by the byte ep+0x1c (d2_UpdateProduktionSlotGrid:13).
 - Only GOLDTL has a row for d2_UpdateProduktionSlotGrid (RELOC). d2_BuildProduktionSlotGrid claims slots in the same way and was not modelled.

@@ -116,7 +116,7 @@
         "gm_LookupEntityRecordById"
       ],
       "src": "ch_StartMovement:33",
-      "doc": "The person's entity record has byte +8 cleared, so the order is dropped and nothing is sent. The meaning of that byte is not verified. A person without any record is not rejected here."
+      "doc": "The person's entity record has byte +8 cleared (meaning not verified), so the order is dropped and nothing is sent. A person without any record is not rejected here."
     },
     {
       "from": "*",

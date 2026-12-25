@@ -60,7 +60,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Read flags | step | `(flags & 1) != 0` | Born to two citizens | The citizen is to be a child of residents. |  |  | `SERVER.sim_CreateCitizen:14` |
 | 1 | Read flags | step |  | Generated without parents | The citizen is to be generated from scratch. |  |  | `SERVER.sim_CreateCitizen:25` |
-| 2 | Born to two citizens | step | `parents_found && !alloc_ok` | Null returned | Both parents were found but no character slot is free. When no parents are found the routine does not fail: sim_FindAndMatchParents returns 0, and slot 0 takes the other exits as if it were the new child. |  | `sim_FindAndMatchParents` | `SERVER.sim_CreateCitizen:16` |
+| 2 | Born to two citizens | step | `parents_found && !alloc_ok` | Null returned | Both parents were found but no character slot is free. Finding no parents is not a failure here: sim_FindAndMatchParents returns 0, and slot 0 takes the other exits as if it were the new child. |  | `sim_FindAndMatchParents` | `SERVER.sim_CreateCitizen:16` |
 | 3 | Born to two citizens | step | `(flags & 2) != 0` | Force occupation and role | The child exists and the caller wants a specific job for it. |  | `sim_FindAndMatchParents` | `SERVER.sim_CreateCitizen:19` |
 | 4 | Born to two citizens | step | `(flags & 4) != 0 && is_client` | Place figure in building | The child exists and is to appear in a building. |  | `sim_FindAndMatchParents` | `sim_CreateCitizen:30` |
 | 5 | Born to two citizens | step |  | Record returned | The child is born and needs no special job or place. | `ret = 1` | `sim_FindAndMatchParents` | `SERVER.sim_CreateCitizen:40` |

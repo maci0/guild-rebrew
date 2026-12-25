@@ -155,7 +155,7 @@
       "id": "s2",
       "label": "2 Failed or executing",
       "value": "2",
-      "doc": "The request failed, or it is just now being executed, or it is one of the character commands whose handler writes 2 on success. Callers that see 2 after the step treat the action as refused."
+      "doc": "The request failed, is just being executed, or is one of the character commands whose handler writes 2 on success. Callers that see 2 after the step treat the action as refused."
     }
   ],
   "transitions": [
@@ -170,7 +170,7 @@
       "from": "s2",
       "to": "s0",
       "event": "enqueue",
-      "doc": "The handle number comes round again after 0x8000 requests and is taken by a new request. Slots are reused after 0x8000 ticks.",
+      "doc": "A new request takes the handle number again after 0x8000 requests. Slots are reused after 0x8000 ticks.",
       "src": "cm_EnqueueClientPacket:33"
     },
     {

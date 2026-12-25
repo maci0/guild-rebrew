@@ -214,7 +214,7 @@
         "gzwrite"
       ],
       "doc": "The data is compressed by the gzip layer and written to a file on disk.",
-      "src": "vfs_fwrite:101"
+      "src": "vfs_fwrite:99"
     },
     {
       "from": "select",
@@ -227,7 +227,7 @@
         "fwrite"
       ],
       "doc": "Plain C file. The result is the item count returned by fwrite.",
-      "src": "vfs_fwrite:104"
+      "src": "vfs_fwrite:102"
     }
   ],
   "notes": [

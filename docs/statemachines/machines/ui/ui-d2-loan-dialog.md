@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-loan-dialog.json`](../../data/ui/ui-d2-loan-dialo
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md)
 
-Lists the active credits the local player has with this lender, up to three as radio rows, and offers a new loan while fewer than 3 exist. The list is rebuilt after each nested dialog.
+Lists the local player's active credits with this lender, up to three as radio rows, and offers a new loan while fewer than 3 exist. The list is rebuilt after each nested dialog.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-loan-dialog)
 
@@ -41,7 +41,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Form geldleihe_kreditaufnehmen open |  | initial | Loop flags 0x677c7. The second button is enabled only while count > 0 and a radio row is selected. |  |
 | In d2_ChooseNewLoan (form hidden) |  | normal | The player is choosing the terms of a new loan in a separate dialog while this list is hidden. |  |
-| In d2_AcceptLoanOffer (form hidden) |  | normal | The player is asked whether to pay back the selected credit in full. d2_AcceptLoanOffer is called with the lender and the credit record of the selected row; the credit list is hidden meanwhile. |  |
+| In d2_AcceptLoanOffer (form hidden) |  | normal | The player is asked whether to pay back the selected credit in full. d2_AcceptLoanOffer gets the lender and the selected row's credit record; the credit list is hidden meanwhile. |  |
 | Form destroyed |  | final | The radio group is cleared and d3_EndCameraAndUiMode runs. |  |
 
 ## Transitions
@@ -86,7 +86,7 @@ stateDiagram-v2
 
 ## Notes
 
-- Transitions were read from the GOLDTL native code; the C body in the repository agrees with the native control flow where it was compared.
+- Transitions were read from the GOLDTL native code; where compared, the repository's C body agrees with its control flow.
 - A radio group is created only for 1, 2 or 3 rows. With 3 or more credits only the second button is created.
 - Each row shows text 0x18d6 with the credit fields +0xb4, +0xc0 and the string at +0xc4.
 - Despite its name d2_AcceptLoanOffer repays the selected credit: after a yes or no question (text 0x18d5) the amount at +0xb4 moves from the borrower to the lender and the credit record is freed. The button text is the global txt_TextEntries[0x18cf].

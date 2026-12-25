@@ -120,7 +120,7 @@
     {
       "id": "world-reset",
       "label": "Reset world",
-      "doc": "The world is emptied: all characters are removed and the table of public offices is reset. Calls gm_KillAllSpieler and srv_InitBuildingTypeTable."
+      "doc": "gm_KillAllSpieler removes all characters and srv_InitBuildingTypeTable resets the table of public offices, which empties the world."
     },
     {
       "id": "slot-reset",

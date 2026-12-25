@@ -56,7 +56,7 @@ stateDiagram-v2
 | Alchemist present? |  | choice | The Domizil may or may not have a hired alchemist. The dialog content depends on that. |  |
 | Open without alchemist |  | normal | Loop identity is d2_ShowAlchemyFormulaBook (d2_RunAlchemistryWorkshopDialog:56). |  |
 | Workshop panel open |  | normal | The player sees the hired alchemist with four skill bars, a training button and a dismiss button, plus a progress gauge while he works. Entry: `progress_shown = action_kind`. |  |
-| Reload the alchemist |  | choice | After a refresh the alchemist is looked up again, because he may have left or been dismissed in the meantime. |  |
+| Reload the alchemist |  | choice | After a refresh the alchemist is looked up again, because he may have left or been dismissed meanwhile. |  |
 | Skill confirm dialog |  | normal | d2_RunDomizilSkillConfirmDialog(building, workshop, index). |  |
 | Skill training dialog |  | normal | d2_RunDomizilSkillDialog(building, workshop). |  |
 | Dismiss confirmation |  | normal | d2_ConfirmFireAlchemist(building, workshop). |  |

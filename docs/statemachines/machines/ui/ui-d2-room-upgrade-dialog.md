@@ -63,7 +63,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `enter` | d2_RunRoomUpgradeDialog(productionBuilding) | The player chose to extend a production building with a new room. |
-| `press-room` | Room row button pressed | The player clicks the picture button of a room in the list. d2_CurrentElementId equals the button id of a row. |
+| `press-room` | Room row button pressed | The player clicks a room's picture button in the list: d2_CurrentElementId equals the button id of a row. |
 | `press-close` | Button action 1 | The player presses the dialog's close control. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the general cancel gesture of the 2D UI. |
 | `frame` | main_RunFrameLoop returns | One frame of the game ran (input, rendering, network) and control came back to the dialog. Frame mask 0x657c7. |
@@ -95,4 +95,4 @@ stateDiagram-v2
 - The loop from 0x005c2d28 to 0x005c30c0 was read in the GOLDTL listing and agrees with the C body. The setup from 0x005c2a40 to 0x005c2d28 was compared through the decompile and the call order only.
 - The loop is a do while loop: the input checks run once before the first frame.
 - GOLDDETL uses other data addresses for the labels (0x14501c0, 0x14501c4, 0x14501c8). Addresses: GOLD 0x005b7130, GOLDDE 0x005b6fe0, GOLDTL 0x005c2a40 and GOLDDETL 0x005a4e80.
-- The row button test does not look at the enabled flag. The guard row_available models that the GUI does not report a press on a control whose field +0x5c is 0. That GUI rule lives outside this function.
+- The row button test ignores the enabled flag. The guard row_available models a GUI rule from outside this function: a press on a control whose field +0x5c is 0 is not reported.

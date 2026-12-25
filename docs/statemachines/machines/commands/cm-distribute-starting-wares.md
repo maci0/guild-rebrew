@@ -80,5 +80,5 @@ stateDiagram-v2
 
 ## Notes
 
-- The wait loops call cm_FlushCommandQueue, cm_PollCommandQueue and cm_ExecCommand (0x004c4b00, call sites 0x00511a6e and 0x00511b55). cm_ExecCommand runs the handlers of the received commands during the wait.
+- The wait loops call cm_FlushCommandQueue, cm_PollCommandQueue and cm_ExecCommand (0x004c4b00, call sites 0x00511a6e and 0x00511b55), which runs the handlers of the received commands.
 - The loop treats -1 (a failed command) the same as 1 and moves on.

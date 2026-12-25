@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 908 1146" width="908" height="1146" role="img" aria-labelledby="t d" data-machine="amt-council-office-reconcile" data-key="797767179c6a" data-body="0 74 908 1072">
-<title id="t">Round update of the council offices</title><desc id="d">Runs once per round from gm_RunRoundUpdate. It checks the seven council offices (roles 0x1c to 0x22): a holder who died, no longer carries the office or changed to a profession outside the range of the office is removed. Then the guild master offices and the richest citizen offices are filled again.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 908 1146" width="908" height="1146" role="img" aria-labelledby="t d" data-machine="amt-council-office-reconcile" data-key="9072470dfb3b" data-body="0 74 908 1072">
+<title id="t">Round update of the council offices</title><desc id="d">Runs once per round from gm_RunRoundUpdate. It checks the seven council offices (roles 0x1c to 0x22) and removes a holder who died, no longer carries the office or changed to a profession outside its range. Then the guild master offices and the richest citizen offices are filled again.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

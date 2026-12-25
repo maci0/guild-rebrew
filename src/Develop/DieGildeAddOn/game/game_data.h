@@ -1,21 +1,14 @@
-/* Declarations for game globals used from more than one translation unit.
- * No storage lives here.
+/* Declarations for game globals used from more than one translation unit. No storage lives here.
  *
  * A definition belongs in exactly one .c file:
- *   - the TU whose link position already covers that address
- *     (spiel_data.c owns g_next_object_id, src/bss_layout/bss_head2.c
- *     owns g_alloc_counter, command/command.c owns g_game_speed_index);
+ *   - the TU whose link position already covers that address (spiel_data.c owns g_next_object_id,
+ *     src/bss_layout/bss_head2.c owns g_alloc_counter, command/command.c owns g_game_speed_index);
  *   - consult the managed data row for the current storage owner.
+ *   - a string the reference stores as a literal stays a literal in the TU that uses it. A named
+ *     array there is emitted before the literals.
  *
- *
- *   - a string the reference stores as a literal stays a literal in the
- *     TU that uses it.  A named array in that TU is emitted before the
- *     literals.
- *
- * A file-scope declaration without extern and without an initializer is a
- * tentative definition.  Several of those for one name, or one of them
- * beside the real initializer, is a second symbol.  Use extern here.
- */
+ * A file-scope declaration without extern and initializer is a tentative definition. Several of
+ * those for one name, or one beside the real initializer, is a second symbol. Use extern here. */
 
 #ifndef GAME_DATA_H
 #define GAME_DATA_H

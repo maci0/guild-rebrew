@@ -215,12 +215,11 @@ char* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, int 
 			}
 		}
 #else
-		/* Block fill: zero (or, for the value variant, fill with the low byte of
-	 * eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
-	 * dwords, then the tail. Inputs: edi destination, ebx byte count. Clobbers
-	 * eax, ebx, ecx and edi; the compiler saves the ebx and edi it sees used.
-	 * Asm because the original likely used an inline asm fill macro, and no
-	 * MSVC 6 memset spelling emits this sequence (docs/handwritten-asm.md). */
+		/* Block fill: sets the ebx bytes at edi to zero (value variant: to the low byte of eax),
+		 * bytewise up to a 4-byte boundary, then dwords, then the tail. Clobbers eax, ebx, ecx and
+		 * edi; the compiler saves the ebx and edi it sees used. Asm because the original likely
+		 * used an inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
 		/* clang-format off */
 	__asm {
         mov edi, block_dst    ; edi = destination
@@ -375,12 +374,11 @@ char* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, int 
 				}
 			}
 #else
-			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
-	 * destination boundary, then dwords, then the tail. Inputs: edi
-	 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and edi;
-	 * the compiler saves the ebx, esi and edi it sees used. Asm because the
-	 * original likely used an inline asm copy macro, and no MSVC 6 memcpy
-	 * spelling emits this sequence (docs/handwritten-asm.md). */
+			/* Block copy: copies ebx bytes from esi to edi, bytewise up to a 4-byte destination
+			 * boundary, then dwords, then the tail. Clobbers ebx, ecx, esi and edi; the compiler
+			 * saves the ebx, esi and edi it sees used. Asm because the original likely used an
+			 * inline asm copy macro, and no MSVC 6 memcpy spelling emits this sequence
+			 * (docs/handwritten-asm.md). */
 			/* clang-format off */
 	__asm {
         mov edi, block_dst   ; edi = destination
@@ -423,12 +421,11 @@ char* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, int 
 				}
 			}
 #else
-			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
-	 * destination boundary, then dwords, then the tail. Inputs: edi
-	 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and edi;
-	 * the compiler saves the ebx, esi and edi it sees used. Asm because the
-	 * original likely used an inline asm copy macro, and no MSVC 6 memcpy
-	 * spelling emits this sequence (docs/handwritten-asm.md). */
+			/* Block copy: copies ebx bytes from esi to edi, bytewise up to a 4-byte destination
+			 * boundary, then dwords, then the tail. Clobbers ebx, ecx, esi and edi; the compiler
+			 * saves the ebx, esi and edi it sees used. Asm because the original likely used an
+			 * inline asm copy macro, and no MSVC 6 memcpy spelling emits this sequence
+			 * (docs/handwritten-asm.md). */
 			/* clang-format off */
 	__asm {
         mov edi, block_dst    ; edi = destination
@@ -480,12 +477,11 @@ char* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, int 
 					}
 				}
 #else
-				/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
-	 * destination boundary, then dwords, then the tail. Inputs: edi
-	 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and edi;
-	 * the compiler saves the ebx, esi and edi it sees used. Asm because the
-	 * original likely used an inline asm copy macro, and no MSVC 6 memcpy
-	 * spelling emits this sequence (docs/handwritten-asm.md). */
+				/* Block copy: copies ebx bytes from esi to edi, bytewise up to a 4-byte destination
+				 * boundary, then dwords, then the tail. Clobbers ebx, ecx, esi and edi; the
+				 * compiler saves the ebx, esi and edi it sees used. Asm because the original likely
+				 * used an inline asm copy macro, and no MSVC 6 memcpy spelling emits this sequence
+				 * (docs/handwritten-asm.md). */
 				/* clang-format off */
 	__asm {
         mov edi, block_dst        ; edi = destination

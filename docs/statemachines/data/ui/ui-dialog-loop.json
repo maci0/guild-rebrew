@@ -144,7 +144,7 @@
       "id": "register",
       "label": "First call: register handler",
       "kind": "choice",
-      "doc": "The first frame call decides whether the dialog may start: a pending close request or a handler that is already running refuses it."
+      "doc": "The first frame call decides whether the dialog may start: a pending close request or an already running handler refuses it."
     },
     {
       "id": "running",
@@ -229,7 +229,7 @@
         "depth++",
         "ret = 1"
       ],
-      "doc": "The dialog becomes the active modal layer: it is pushed on the handler stack and the loop body starts to run.",
+      "doc": "The dialog becomes the active modal layer: it is pushed on the handler stack and its loop body starts.",
       "src": "main_RunFrameLoop:87"
     },
     {
@@ -280,7 +280,7 @@
       "actions": [
         "close_requested = unwind_levels"
       ],
-      "doc": "Outside code asks for open dialogs to close while this dialog is not running. The request stays pending and blocks the next dialog from starting.",
+      "doc": "Outside code asks for open dialogs to close while this one is not running. The pending request blocks the next dialog from starting.",
       "src": "main_RunFrameLoop:38"
     },
     {
@@ -321,7 +321,7 @@
   ],
   "notes": [
     "main_RunFrameLoop: GOLD 0x005309d0, GOLDDE 0x005309a0, GOLDTL 0x005373e0 and GOLDDETL 0x0051ed60. The GOLD listing was read for the handler part (0x00530aba to 0x00530b90): mouse input with flag 4, the same handler stack at 0x75f780 (8 byte slots, 0x400 bytes, depth 0x6f229c), the \"already registered\" report, and the decrement of d2_DialogCloseRequested (0x6f22a0) with a pop of the stack. A handler of 0 returns 1 (0x00530b8b). The protocol matches the GOLDTL C body.",
-    "d2_ProcessMouseInput was SIZE_MISMATCH when this was read. The write of d2_DialogButtonAction was read from GOLDTL 0x00474f2a..0x004750fc and matches the C body.",
+    "d2_ProcessMouseInput was SIZE_MISMATCH when read. Its write of d2_DialogButtonAction in GOLDTL 0x00474f2a..0x004750fc matches the C body.",
     "d2_ChoosePlayerCount stands in for the dialog side of the protocol. Every d2_Run* dialog repeats d2_ChoosePlayerCount:9-38 with its own form and buttons.",
     "Button action codes used by the dialogs: 1 is cancel in all editions, the accept code is 2 in GOLDTL and GOLDDETL and 0 in GOLD (see the *_ACCEPT macros in the dialog files).",
     "A call with handler 0 never touches the stack and always returns 1 (main_RunFrameLoop:101). Fade loops and command waits use it.",

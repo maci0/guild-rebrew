@@ -4,7 +4,7 @@ Generated from [`data/ai/ai-run-berufsausbildung.json`](../../data/ai/ai-run-ber
 
 [Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md) / [AI decision: choose and run one method](ai-decision-cycle.md)
 
-Executes method 0x3a: the character sends a family member into vocational training. Message kind 0x5e carries the trainee, the payer, the chosen trade and the fee.
+Executes method 0x3a: the character sends a family member into vocational training. Message kind 0x5e carries trainee, payer, trade and fee.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-run-berufsausbildung)
 

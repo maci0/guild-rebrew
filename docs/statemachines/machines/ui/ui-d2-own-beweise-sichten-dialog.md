@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-own-beweise-sichten-dialog.json`](../../data/ui/u
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md)
 
-Modal list of the Beweise (evidence) the local player holds, grouped by accused person. Each person is drawn as a card. Pressing a card opens the evidence details for that person. A right click closes the dialog.
+Modal list of the Beweise (evidence) the local player holds, one card per accused person. Pressing a card opens the evidence details for that person. A right click closes the dialog.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-own-beweise-sichten-dialog)
 
@@ -39,7 +39,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The dialog is not on screen and the function has not been called. |  |
-| Build list |  | choice | The game gathers the evidence (Beweise) the player holds and groups it by accused person. gm_CollectEntityCrimesByGroup fills ids and two counters per group. Each found record gets a card at y = 10 + i * 0x69 and a right aligned text "%i (%i) %s". |  |
+| Build list |  | choice | The game groups the evidence (Beweise) the player holds by accused person. gm_CollectEntityCrimesByGroup fills ids and two counters per group. Each found record gets a card at y = 10 + i * 0x69 and a right aligned text "%i (%i) %s". |  |
 | Dialog loop |  | normal | The player sees one card per accused person with the amount of evidence, and can open the details of any of them. Form privillegien\Beweise_Sichten with scroll buttons, frame mask 0x657c7. |  |
 | Closed |  | final | The evidence list is gone and the camera and interface return to normal play. d2_DestroyForm and d3_EndCameraAndUiMode. |  |
 

@@ -4,7 +4,7 @@ Generated from [`data/offices/amt-title-office-cycle.json`](../../data/offices/a
 
 [Atlas](../../README.md) / [offices](README.md) / [All systems of the game](../app/game-systems.md) / [Offices and court overview](offices-overview.md)
 
-Cycle that awards one of the three title offices per year. In years not divisible by 4 one title is selected by year modulo 4. Up to four holders of the matching top city office are nominated, the current title holder is removed, and the ruler picks the nominee with the best score. The selected index is shared with all machines through a system message.
+Awards one of the three title offices per year. In years not divisible by 4 one title is selected by year modulo 4. Up to four holders of the matching top city office are nominated, the current title holder is removed, and the ruler picks the nominee with the best score. A system message shares the selected index with all machines.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/amt-title-office-cycle)
 

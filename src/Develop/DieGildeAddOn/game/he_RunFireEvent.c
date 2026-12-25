@@ -23,11 +23,10 @@ void cm_SendCopyEntityData(char*);
 
 /* ADDRESS: GOLDTL 0x0056caf0 */
 /* ADDRESS: GOLDDETL 0x00552af0 */
-/* Five-state job machine. State 0 queues the search request, state 1 picks
- * the nearest of the sixteen stored entity ids and stores it as the new
- * target, state 2 drops that target and reports the removal, state 3
- * re-resolves an existing target and copies its clock position. States -2
- * and -1 share the release body. */
+/* Five-state job machine. State 0 queues the search request, state 1 stores the nearest of the
+ * sixteen stored entity ids as the new target, state 2 drops that target and reports the removal,
+ * state 3 re-resolves an existing target and copies its clock position. States -2 and -1 share the
+ * release body. */
 /* ADDRESS: GOLDDE 0x005644e0 */
 void he_RunFireEvent(char* a0)
 {

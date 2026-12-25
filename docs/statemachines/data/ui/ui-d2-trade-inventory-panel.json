@@ -92,7 +92,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Sign bit of gm_ClientModeFlags is set. Repair, new cart and sell cart are ignored then; the meaning of the bit is not established (network client is likely)."
+      "doc": "Sign bit of gm_ClientModeFlags is set (meaning not established, network client is likely). Repair, new cart and sell cart are then ignored."
     },
     {
       "name": "escort",
@@ -208,7 +208,7 @@
     {
       "id": "open",
       "label": "Panel open",
-      "doc": "Form Handel\\Handel_Transport. Every frame the cart list is rebuilt (carts that left are removed), buttons are greyed out to match the selection, and clicks move goods; see machine ui-d2-trade-inventory-transfer.",
+      "doc": "Form Handel\\Handel_Transport. Every frame rebuilds the cart list (removing carts that left), greys out buttons to match the selection, and clicks move goods; see machine ui-d2-trade-inventory-transfer.",
       "machine": "ui-d2-trade-inventory-transfer"
     },
     {
@@ -288,7 +288,7 @@
       "calls": [
         "gm_QueryEntities"
       ],
-      "doc": "The player picks another market stall. The stall building is looked up and a close is requested, so the caller can reopen the panel for that stall.",
+      "doc": "The player picks another market stall. Its building is looked up and a close is requested, so the caller can reopen the panel for it.",
       "src": "0x005bb279"
     },
     {
@@ -314,7 +314,7 @@
         "cm_AppendCommandSyncField",
         "cm_SendSetAttribute"
       ],
-      "doc": "The escort of the cart steps to the next level and wraps after the strongest. The new level is sent to the server; gm_CalcEscortCost supplies the price shown beside the cart.",
+      "doc": "The cart's escort steps to the next level and wraps after the strongest. The new level is sent to the server; gm_CalcEscortCost supplies the price beside the cart.",
       "src": "0x005bb8fb"
     },
     {

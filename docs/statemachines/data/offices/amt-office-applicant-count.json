@@ -5,7 +5,7 @@
   "parent": "amt-office-application",
   "subsystem": "offices",
   "kind": "fsm",
-  "summary": "Counter of applicants on one vacant office seat. It is raised by each accepted application up to 4, lowered when an applicant is released or appointed to the twin seat, and zeroed when the seat is vacated.",
+  "summary": "Counter of applicants on one vacant office seat. Each accepted application raises it up to 4, an applicant's release or appointment to the twin seat lowers it, and vacating the seat zeroes it.",
   "stateVar": "amt_OfficeSlots[i].pcount (OFFICE_SLOT +0x0c)",
   "sources": [
     {

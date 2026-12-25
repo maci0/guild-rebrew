@@ -148,7 +148,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "doc": "The player presses the cancel button. The slider changes are discarded and the dialog closes at the end of this frame.",
+      "doc": "The player presses cancel. The slider changes are discarded and the dialog closes at the end of this frame.",
       "src": "d2_RunAdvancedGfxOptionsDialog:58"
     },
     {

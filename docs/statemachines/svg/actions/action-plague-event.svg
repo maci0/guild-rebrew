@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1571 1209" width="1571" height="1209" role="img" aria-labelledby="t d" data-machine="action-plague-event" data-key="ac3bffed342a" data-body="0 74 1571 1135">
-<title id="t">Plague event (action 89)</title><desc id="d">Action kind 89 (0x59), the Pest (plague). At the start time it picks a random building of category 7 as the origin, announces the outbreak and spawns four PEST characters there. The group then walks from building to building; at each stop residents can be infected. After f_ac stops the group walks back to the origin and the event ends. Kind 0x59 is HE_EVT_PEST (event: plague) in he_ActionNames.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1571 1209" width="1571" height="1209" role="img" aria-labelledby="t d" data-machine="action-plague-event" data-key="61bb581c355b" data-body="0 74 1571 1135">
+<title id="t">Plague event (action 89)</title><desc id="d">Action kind 89 (0x59), the Pest (plague), HE_EVT_PEST (event: plague) in he_ActionNames. At the start time it picks a random building of category 7 as the origin, announces the outbreak and spawns four PEST characters there. The group walks from building to building; at each stop residents can be infected. After f_ac stops it walks back to the origin and the event ends.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

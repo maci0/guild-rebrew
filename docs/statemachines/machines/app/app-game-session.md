@@ -4,7 +4,7 @@ Generated from [`data/app/app-game-session.json`](../../data/app/app-game-sessio
 
 [Atlas](../../README.md) / [app](README.md) / [All systems of the game](game-systems.md) / [Client program overview](app-overview.md) / [Client program flow (WinMain)](app-winmain-program-flow.md)
 
-One game session from the mode chosen in the menu to the return to the menu: optional host DLL start and network connect, disc check, network lobby, loading screen, world setup by mode (new city, savegame, network), the round loop and the teardown. The mode bits of gm_ClientModeFlags select the path.
+One game session from the mode chosen in the menu to the return there: optional host DLL start and network connect, disc check, network lobby, loading screen, world setup by mode (new city, savegame, network), round loop and teardown. The mode bits of gm_ClientModeFlags select the path.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/app-game-session)
 
@@ -87,7 +87,7 @@ stateDiagram-v2
 | Loading screen |  | normal | d2_SuppressOverlay = 1, d2_ShowLoadingScreen, progress 5 and 10, gm_InitGameSession, gm_CreateSetupFamily when bit 0x01 and main_NetworkModeGateFlag. |  |
 | World source |  | choice | Chooses where the world comes from: a fresh city file, a savegame, or data sent by the network server. |  |
 | New game from city file |  | normal | Loads gamedata/cities/<town>.cty with ls_LoadSavegame(name, 2), creates the setup family, city and trade state, local data, market stock and optionally the bonus start buildings. |  |
-| Network game data |  | normal | The world of the network game is loaded: a saved one with ls_LoadNetworkGame (bit 0x40), a new one with ls_StartNetworkGame. The difficulty is fixed, gm_DifficultyLevel becomes 2. |  |
+| Network game data |  | normal | The world of the network game is loaded: a saved one with ls_LoadNetworkGame (bit 0x40), a new one with ls_StartNetworkGame. gm_DifficultyLevel is fixed at 2. |  |
 | Load savegame |  | normal | A single player savegame is loaded with the difficulty from the options. gm_DifficultyLevel = io_OptDifficultyLevel, ls_LoadSavegame(ls_NetworkSavePath, 1), then the daylight schedule and the season are set from the loaded date. |  |
 | World and HUD setup |  | normal | Scene slot, starting credits for dynasties of kind 6 and 7 in a new local game (750000 with MO_MONEY, else (5 - difficulty) * 250 units), history text, city map, fade, HUD panels, world scene rebuild for new non-network-load games, viewport. A loaded game re-enters the building it was saved in. The tutorial start (bit 0x80) sends entity copy command 0x87. |  |
 | Round loop |  | normal | The game is being played, one round after another. | [Round loop of a session](app-round-loop.md) |
@@ -167,7 +167,7 @@ stateDiagram-v2
 ## Notes
 
 - All transitions were read from the GoldTL bytes at 0x5438c0.
-- The disc prompt loop only repeats the message box. CheckGameDisc is called once before the loop, so answering with retry never continues the session.
+- The disc prompt loop only repeats the message box. CheckGameDisc is called once before the loop, so retry never continues the session.
 - The test at 0x543bd1 uses mask 0x41, which already contains bit 0x40, so the separate bit 0x40 branch at 0x543cc0 cannot be reached.
 - Which menu choice sets mode bit 0x08 is outside this slice. WinMain sets it in the auto start mode (value 9).
 - gm_InitGameSession clears main_ExitGameLoopFlag and main_QuitAppFlag (gm_InitGameSession:7), which is why an ended session returns to the menu unless the pause menu sets main_QuitAppFlag again.

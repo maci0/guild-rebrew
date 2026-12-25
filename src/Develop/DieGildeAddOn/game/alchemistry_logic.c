@@ -129,30 +129,24 @@ typedef struct {
 
 unsigned short* gm_QueryEntities(int, int, ...);
 
-/* Clamps a floating-point alchemy value to valid bounds.
- * Prevents stat overflow/underflow during recipe processing.
- * g_const_0_0 (0x100256cc) and g_const_1_0f (0x100256a0) hold
- * 0.0f and 1.0f, so this is a clamp into [0.0, 1.0].
+/* Clamps a floating-point alchemy value into [0.0, 1.0]. Prevents stat overflow/underflow during
+ * recipe processing. g_const_0_0 (0x100256cc) and g_const_1_0f (0x100256a0) hold 0.0f and 1.0f.
  *
- * The in-range test is one short-circuit `&&`, not a nested if, and the two
- * clamp arms select a value into a local that a single trailing store writes.
- * That shape alone gives the target's bytes; no volatile, flag local or
- * merge blocker is needed.
+ * The in-range test is one short-circuit `&&`, not a nested if, and the two clamp arms select a
+ * value into a local that a single trailing store writes. That shape alone gives the target's
+ * bytes; no volatile, flag local or merge blocker is needed.
  *
- * Why the nested-if spellings could not get there. The target keeps three
- * blocks: the in-range one stores then sets eax, while both clamp blocks set
- * eax before the store. A nested if makes all three tails identical, so the
- * cross-jump pass merges the clamp arms into a 74-byte body. Splitting the
- * value selection from the store is what makes the clamp tails differ from
- * the in-range tail, which blocks the merge for free and simultaneously
- * fixes the eax scheduling.
+ * Why the nested-if spellings could not get there: of the target's three blocks, the in-range one
+ * stores then sets eax, while both clamp blocks set eax before the store. A nested if makes all
+ * three tails identical, so the cross-jump pass merges the clamp arms into a 74-byte body.
+ * Splitting the value selection from the store makes the clamp tails differ from the in-range tail,
+ * which blocks the merge and also fixes the eax scheduling.
  *
- * Dead ends from earlier passes, all on nested-if variants: routing the
- * constants through a float local, per-arm float temps, a `static const int`
- * return blocker (83 bytes and the right block order, but the return then
- * loads from memory instead of an immediate), volatile on the constant, the
- * destination or the local, goto chains for block layout, and a
- * /G3../G6 /Ox /Gy /Gf /Op /Za flag sweep. None beat 64/83. */
+ * Dead ends from earlier passes, all on nested-if variants: routing the constants through a float
+ * local, per-arm float temps, a `static const int` return blocker (83 bytes and the right block
+ * order, but the return then loads from memory instead of an immediate), volatile on the constant,
+ * the destination or the local, goto chains for block layout, and a /G3../G6 /Ox /Gy /Gf /Op /Za
+ * flag sweep. None beat 64/83. */
 
 /* Resets an alchemy entity to its initial state by zeroing
  * out its operational fields via memset. */
@@ -171,9 +165,8 @@ void ahm_ResetEntityState(void* a)
 	}
 }
 
-/* Checks the flag state of an alchemy entity's linked record.  Returns
- * non-zero when the entity type table marks it as an alchemy building
- * (0x1e) and the record carries an allocated data pointer. */
+/* Checks an alchemy entity's linked record. Returns non-zero when the entity type table marks it as
+ * an alchemy building (0x1e) and the record carries an allocated data pointer. */
 
 /* ADDRESS: GOLDDETL 0x004d8ca0 */
 /* ADDRESS: SERVERDE 0x1000b080 */
@@ -671,9 +664,8 @@ drop_second:
 	return 0;
 }
 
-/* Loads the alchemy card deck tables. The file starts with a magic dword,
- * then the prototype row count and rows, then the recipe row count and
- * rows. Any short read frees both tables again. */
+/* Loads the alchemy card deck tables. The file holds a magic dword, the prototype row count and
+ * rows, then the recipe row count and rows. Any short read frees both tables. */
 /* ADDRESS: GOLDTL 0x004ed800 */
 /* ADDRESS: GOLD 0x004eba80 */
 /* ADDRESS: GOLDDETL 0x004d9c50 */
@@ -1428,11 +1420,10 @@ unsigned int ahm_ExAllocAlchemist(int cmd_payload)
 	alch_data_ptr = *(int*) ((char*) dynamic + 0x65);
 	memset((void*) alch_data_ptr, 0, 0x3c);
 
-	/* The slot-id store goes ahead of the alch_props byte read, matching the
-	 * reference's `mov [ecx],edx` at 0x1000c0eb before `mov al,[edi+0xf]`.
-	 * Reversing the two puts the whole alch-data block one slot out of phase.
-	 * The reload of dynamic+0x65 between the store and the float is what the
-	 * reference does; dropping it costs 233 bytes. */
+	/* The slot-id store goes ahead of the alch_props byte read, matching the reference's `mov
+	 * [ecx],edx` at 0x1000c0eb before `mov al,[edi+0xf]`. Reversing the two puts the whole
+	 * alch-data block one slot out of phase. The reference also reloads dynamic+0x65 between the
+	 * store and the float; dropping that costs 233 bytes. */
 	alch_data_ptr = *(int*) ((char*) dynamic + 0x65);
 	*(int*) alch_data_ptr = *(int*) (slot + 4);
 	alch_props = (unsigned char) *(char*) (cmd_payload + 0xf);
@@ -1553,9 +1544,7 @@ int ahm_UnlockSlotRecipe(char* p, int id)
 }
 #endif
 
-/* Allocates an entity slot in the alchemy system. Finds a
- * free slot in the entity table and initializes it with the
- * given parameters. */
+/* Finds a free slot in the alchemy entity table and initializes it with the given parameters. */
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* ADDRESS: SERVERDE 0x1000b540 */
@@ -1903,8 +1892,7 @@ int ahm_FireEntityAndCleanup(int cmd, int* entity_id_ptr, int parent_record)
 
 /* Keep diagnostic line values fixed when formatting this reconstruction. */
 
-/* Allocates and initializes the alchemy info structure for
- * a building. Sets up recipe slots and ingredient storage. */
+/* Allocates and initializes a building's alchemy info structure: recipe slots and ingredient storage. */
 
 #if defined(REBREW_SERVER) /* the client body has no log calls */
 /* Client-only (TL 0x4eed10, discarded): writes the alchemist record of a building that ahm_AllocAhmInfo

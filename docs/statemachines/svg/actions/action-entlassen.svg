@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 724 714" width="724" height="714" role="img" aria-labelledby="t d" data-machine="action-entlassen" data-key="8014580b3b1a" data-body="0 74 724 640">
-<title id="t">Entlassen (dismiss worker) action</title><desc id="d">Runs action kind 0x31, Entlassen (dismissal of an employee). The create handler schedules the record one second ahead. The single dispatch detaches the worker at +0xac from the workplace, lowers the relation to the employer to -30, cancels the worker's current event and sends the worker to a public building, then frees the record. Kind 0x31 is HE_ENTLASSEN (dismiss) in he_ActionNames.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 724 714" width="724" height="714" role="img" aria-labelledby="t d" data-machine="action-entlassen" data-key="ae11e011b1cc" data-body="0 74 724 640">
+<title id="t">Entlassen (dismiss worker) action</title><desc id="d">Runs action kind 0x31, Entlassen (dismissal of an employee), HE_ENTLASSEN in he_ActionNames. The create handler schedules the record one second ahead. The single dispatch detaches the worker at +0xac from the workplace, lowers the relation to the employer to -30, cancels the worker's current event, sends the worker to a public building and frees the record.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

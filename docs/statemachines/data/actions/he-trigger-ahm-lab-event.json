@@ -106,7 +106,7 @@
       "id": "o3",
       "label": "3 Stat gain",
       "value": "3",
-      "doc": "The alchemist learns from his work and one of his stats improves. gm_IncreaseEntityStat(city, 1..3) is called and he_NotifyDomizilEvent tells a player owner.",
+      "doc": "The alchemist learns from his work: gm_IncreaseEntityStat(city, 1..3) improves one of his stats and he_NotifyDomizilEvent tells a player owner.",
       "kind": "final"
     },
     {
@@ -168,7 +168,7 @@
         "he_NotifyAlchemistDiscovery"
       ],
       "src": "he_TriggerAhmLabEvent:53",
-      "doc": "The roll (or the fallback after an impossible outcome) gives a discovery: one of the special laboratory objects is unlocked and the owner is told."
+      "doc": "The roll (or the fallback after an impossible outcome) gives a discovery: a special laboratory object is unlocked and the owner is told."
     },
     {
       "from": "pick",
@@ -185,7 +185,7 @@
         "he_NotifyDomizilAccident"
       ],
       "src": "he_TriggerAhmLabEvent:77",
-      "doc": "The laboratory is in good enough condition to be damaged, so the incident is an accident that damages the building."
+      "doc": "The laboratory is in good enough condition to be damaged, so an accident damages the building."
     },
     {
       "from": "pick",

@@ -4,7 +4,7 @@ Generated from [`data/runtime/runtime-d3sndw-tables.json`](../../data/runtime/ru
 
 [Atlas](../../README.md) / [runtime](README.md) / [All systems of the game](../app/game-systems.md) / [Runtime services overview](runtime-overview.md)
 
-d3sndw_Init allocates three tables with one entry per sound slot: a sine table over one full turn (d3snd_ProbeSinTable), a table of water ids (d3sndw_SlotWaterIds) and a table of slot states (d3sndw_SlotStates). d3sndw_Shutdown frees them. d3snd_UpdateAmbientSources uses them to look for water in a circle around the camera and play its ambient sound. The files sit under Units/m_alloc by address.
+d3sndw_Init allocates three tables with one entry per sound slot: a sine table over one full turn (d3snd_ProbeSinTable), water ids (d3sndw_SlotWaterIds) and slot states (d3sndw_SlotStates). d3sndw_Shutdown frees them. d3snd_UpdateAmbientSources uses them to look for water in a circle around the camera and play its ambient sound. The files sit under Units/m_alloc by address.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/runtime-d3sndw-tables)
 
@@ -46,9 +46,9 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | No tables | init | `n <= 4` | No tables | Fewer than five slots are refused. | `ret = 0` |  | `d3sndw_Init:11` |
 | 1 | No tables | init | `fail_alloc == 1` | No tables | No memory for the sine table. The slot count was already stored. | `slots = n`<br>`ret = 0` | `m_alloc` | `d3sndw_Init:16` |
-| 2 | No tables | init | `fail_alloc == 2` | No tables | No memory for the water id table. The sine table is freed again. | `slots = n`<br>`ret = 0` | `m_alloc` `m_FreeTracked` | `d3sndw_Init:114` |
-| 3 | No tables | init | `fail_alloc == 3` | No tables | No memory for the state table. The two earlier tables are freed again. | `slots = n`<br>`ret = 0` | `m_alloc` `m_FreeTracked` | `d3sndw_Init:107` |
-| 4 | No tables | init |  | Tables allocated | All tables are allocated and the sine table filled in steps of 2 pi / n. | `slots = n`<br>`ret = 1` | `m_alloc` `sin` | `d3sndw_Init:105` |
+| 2 | No tables | init | `fail_alloc == 2` | No tables | No memory for the water id table. The sine table is freed again. | `slots = n`<br>`ret = 0` | `m_alloc` `m_FreeTracked` | `d3sndw_Init:108` |
+| 3 | No tables | init | `fail_alloc == 3` | No tables | No memory for the state table. The two earlier tables are freed again. | `slots = n`<br>`ret = 0` | `m_alloc` `m_FreeTracked` | `d3sndw_Init:101` |
+| 4 | No tables | init |  | Tables allocated | All tables are allocated and the sine table filled in steps of 2 pi / n. | `slots = n`<br>`ret = 1` | `m_alloc` `sin` | `d3sndw_Init:99` |
 | 5 | Tables allocated | init | `n > 4 && fail_alloc == 0` | Tables allocated | A second init has no guard: it allocates new tables and the old ones are leaked. | `slots = n`<br>`ret = 1` | `m_alloc` | `d3sndw_Init:14` |
 | 6 | Tables allocated | init | `n <= 4` | Tables allocated | A second init with fewer than five slots is refused and the old tables stay. | `ret = 0` |  | `d3sndw_Init:11` |
 | 7 | Tables allocated | init |  | No tables | A failed second init: the failed m_alloc result (0) overwrites the old table pointer and the cleanup clears the others, so no tables are left and the old ones are leaked. | `slots = n`<br>`ret = 0` | `m_alloc` `m_FreeTracked` | `d3sndw_Init:14` |
@@ -81,4 +81,4 @@ stateDiagram-v2
 ## Notes
 
 - d3sndw_Shutdown does not reset d3sndw_SlotCount.
-- The cleanup after a failed state table allocation writes d3sndw_SlotWaterIds = 0 twice and d3snd_ProbeSinTable = 0 once (d3sndw_Init:108 to d3sndw_Init:111), as in the binary.
+- The cleanup after a failed state table allocation writes d3sndw_SlotWaterIds = 0 twice and d3snd_ProbeSinTable = 0 once (d3sndw_Init:102 to d3sndw_Init:105), as in the binary.

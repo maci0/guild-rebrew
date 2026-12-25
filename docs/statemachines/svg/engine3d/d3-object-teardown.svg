@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 544" width="420" height="544" role="img" aria-labelledby="t d" data-machine="d3-object-teardown" data-key="3fec57a9db1e" data-body="0 74 420 470">
-<title id="t">Scene object unlink and teardown</title><desc id="d">How a 3D scene object leaves the scene tree. Mask 2 of flags0 marks an object that is linked. d3_UnlinkObject takes it out of its parent's child list, d3_DestroyObject unlinks and then disposes it. The helpers in the same file release what the object owns: the draw data with its model parts, textures and animations, and the four auxiliary slots.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 544" width="420" height="544" role="img" aria-labelledby="t d" data-machine="d3-object-teardown" data-key="151998ddbafe" data-body="0 74 420 470">
+<title id="t">Scene object unlink and teardown</title><desc id="d">How a 3D scene object leaves the scene tree. Mask 2 of flags0 marks a linked object. d3_UnlinkObject takes it out of its parent's child list, d3_DestroyObject unlinks and then disposes it. Helpers in the same file release what it owns: the draw data with its model parts, textures and animations, and the four auxiliary slots.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

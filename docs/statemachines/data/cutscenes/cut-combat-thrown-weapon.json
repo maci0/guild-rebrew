@@ -5,7 +5,7 @@
   "parent": "cut-combat-attack",
   "subsystem": "cutscenes",
   "kind": "sequence",
-  "summary": "Last step of a throw. A bomb or a pot grenade appears in the world and the host takes one piece from the stock of the thrower.",
+  "summary": "Last step of a throw. A bomb or a pot grenade appears in the world and the host takes one piece from the thrower's stock.",
   "sources": [
     {
       "function": "cut_FinishBombThrow",

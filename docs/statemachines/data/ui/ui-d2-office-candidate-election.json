@@ -59,7 +59,7 @@
       "role": "output",
       "type": "int",
       "init": -2,
-      "doc": "Candidate the vote goes to: an index 0 to 3 picked by the player, 4 when the precomputed choice is kept, -1 when the prompt could not run.",
+      "doc": "Candidate voted for: an index 0 to 3 picked by the player, 4 when the precomputed choice is kept, -1 when the prompt could not run.",
       "values": {
         "-2": "not run",
         "-1": "error return -1",

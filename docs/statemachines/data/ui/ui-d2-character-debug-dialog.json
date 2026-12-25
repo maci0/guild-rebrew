@@ -128,7 +128,7 @@
       "calls": [
         "gm_ApplyEntityHealthDelta"
       ],
-      "doc": "The kill button takes 2000 health from the character, which is meant to kill it, and closes the box.",
+      "doc": "The kill button takes 2000 health from the character, meant to kill it, and closes the box.",
       "src": "d2_RunCharacterDebugDialog:46"
     },
     {

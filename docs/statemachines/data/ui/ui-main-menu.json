@@ -292,7 +292,7 @@
         "d2_StartScreenFade",
         "msx_SetFadeDuration"
       ],
-      "src": "main_Menue:153",
+      "src": "main_Menue:152",
       "doc": "The menu appears with the track Rittersleut."
     },
     {
@@ -308,7 +308,7 @@
         "d2_StartScreenFade",
         "msx_SetFadeDuration"
       ],
-      "src": "main_Menue:156",
+      "src": "main_Menue:155",
       "doc": "The menu appears with the track MauerUndTor."
     },
     {
@@ -324,7 +324,7 @@
         "d2_StartScreenFade",
         "msx_SetFadeDuration"
       ],
-      "src": "main_Menue:159",
+      "src": "main_Menue:158",
       "doc": "The menu appears with the track KraeuterUndPhiolen."
     },
     {
@@ -335,8 +335,8 @@
         "d2_StartScreenFade",
         "msx_SetFadeDuration"
       ],
-      "doc": "Music is switched off, so the menu appears in silence. With or without music the black cover is replaced by a fade in.",
-      "src": "main_Menue:163"
+      "doc": "Music is off, so the menu appears in silence. With or without music a fade in replaces the black cover.",
+      "src": "main_Menue:162"
     },
     {
       "from": "menu",
@@ -354,7 +354,7 @@
         "gm_ResetHistoricalCursors",
         "d2_StartSinglePlayerChooseCity"
       ],
-      "src": "main_Menue:175",
+      "src": "main_Menue:174",
       "doc": "City choice confirmed: set mask 1 of the client mode flags and request the close. The menu stays hidden."
     },
     {
@@ -371,7 +371,7 @@
         "d2_StartSinglePlayerChooseCity"
       ],
       "doc": "City choice cancelled: the menu is shown again. The backdrop was cleared and is not reloaded on this path.",
-      "src": "main_Menue:184"
+      "src": "main_Menue:183"
     },
     {
       "from": "menu",
@@ -389,7 +389,7 @@
         "d2_InitDefaultMenueProfile"
       ],
       "doc": "Player count 1, player name \"Tutorial\".",
-      "src": "main_Menue:189"
+      "src": "main_Menue:188"
     },
     {
       "from": "menu",
@@ -402,7 +402,7 @@
         "d2_SetSlotVisibility",
         "d2_ChooseTutorial"
       ],
-      "src": "main_Menue:198",
+      "src": "main_Menue:197",
       "doc": "Tutorial choice cancelled: show the menu again."
     },
     {
@@ -418,7 +418,7 @@
         "d2_SetSlotVisibility",
         "d2_ShowLoadGameMenu"
       ],
-      "src": "main_Menue:235",
+      "src": "main_Menue:234",
       "doc": "A save was loaded: request the close. The menu window is made visible again first."
     },
     {
@@ -432,7 +432,7 @@
         "d2_SetSlotVisibility",
         "d2_ShowLoadGameMenu"
       ],
-      "src": "main_Menue:238",
+      "src": "main_Menue:237",
       "doc": "The player backed out of the load dialog and sees the menu again."
     },
     {
@@ -448,7 +448,7 @@
         "d2_SetSlotVisibility",
         "d2_ShowChooseNetworkDialog"
       ],
-      "src": "main_Menue:242",
+      "src": "main_Menue:241",
       "doc": "A network game is ready, so the menu closes for good."
     },
     {
@@ -464,7 +464,7 @@
         "d2_ShowChooseNetworkDialog"
       ],
       "doc": "Network dialog cancelled: the client mode flags are reset to 0.",
-      "src": "main_Menue:246"
+      "src": "main_Menue:245"
     },
     {
       "from": "menu",
@@ -477,7 +477,7 @@
         "d2_SetSlotVisibility",
         "d2_ShowGameOptions"
       ],
-      "src": "main_Menue:264",
+      "src": "main_Menue:263",
       "doc": "Open the game options dialog, then show the menu again."
     },
     {
@@ -495,7 +495,7 @@
         "d2_ShowGraphicsOptions"
       ],
       "doc": "A pending graphics change closes the menu so the caller can apply it.",
-      "src": "main_Menue:255"
+      "src": "main_Menue:254"
     },
     {
       "from": "menu",
@@ -512,7 +512,7 @@
         "d2_SetBackdropResource"
       ],
       "doc": "The flag is set here and cleared at the top of the next frame, which reloads backdrop 0x797.",
-      "src": "main_Menue:250"
+      "src": "main_Menue:249"
     },
     {
       "from": "menu",
@@ -526,7 +526,7 @@
         "d2_SetSlotVisibility",
         "d2_ShowSoundOptions"
       ],
-      "src": "main_Menue:259",
+      "src": "main_Menue:258",
       "doc": "Open the sound options dialog, then show the menu again."
     },
     {
@@ -544,7 +544,7 @@
         "msx_StartTrackInternal"
       ],
       "doc": "With music on, cd2 ZumGutenEnd plays during the credits (fade 1000) and the menu track restarts afterwards.",
-      "src": "main_Menue:277"
+      "src": "main_Menue:276"
     },
     {
       "from": "menu",
@@ -555,7 +555,7 @@
         "quit = 1",
         "closeRequested = 1"
       ],
-      "src": "main_Menue:269",
+      "src": "main_Menue:268",
       "doc": "The player leaves the program, so both the menu and the outer game loop end."
     },
     {
@@ -572,8 +572,8 @@
         "GetPrivateProfileStringA",
         "main_LoadCitySelectionScene"
       ],
-      "doc": "File selector for an INI under main_CitiesDataPath. On a pick the city name is read from section A_ALLGEMEIN, key Stadtname, and main_LoadCitySelectionScene(name, 0) runs.",
-      "src": "main_Menue:201"
+      "doc": "File selector for an INI under main_CitiesDataPath. A pick reads the city name from section A_ALLGEMEIN, key Stadtname, and runs main_LoadCitySelectionScene(name, 0).",
+      "src": "main_Menue:200"
     },
     {
       "from": "menu",
@@ -590,7 +590,7 @@
         "main_LoadCitySelectionScene"
       ],
       "doc": "Same with main_LoadCitySelectionScene(name, 1).",
-      "src": "main_Menue:217"
+      "src": "main_Menue:216"
     },
     {
       "from": "menu",
@@ -601,7 +601,7 @@
         "d2_ShowAmountDialog"
       ],
       "doc": "The text file check runs over the open menu.",
-      "src": "main_Menue:274"
+      "src": "main_Menue:273"
     },
     {
       "from": "menu",
@@ -612,7 +612,7 @@
         "closeRequested = 1"
       ],
       "doc": "Escape requests quit without setting main_ExitGameLoopFlag.",
-      "src": "main_Menue:291"
+      "src": "main_Menue:290"
     },
     {
       "from": "closing",
@@ -629,7 +629,7 @@
         "msx_StopTrack"
       ],
       "doc": "The menu screen is taken down and its music starts to fade.",
-      "src": "main_Menue:296"
+      "src": "main_Menue:295"
     },
     {
       "from": "closing",
@@ -643,7 +643,7 @@
         "d3_ClearSceneState",
         "msx_SetFadeDuration"
       ],
-      "src": "main_Menue:313",
+      "src": "main_Menue:312",
       "doc": "No menu music is playing, so the function returns at once."
     },
     {
@@ -651,11 +651,11 @@
       "to": "left",
       "event": "music-stopped",
       "doc": "The music is silent. After one more second the caller continues with the chosen game or the exit.",
-      "src": "main_Menue:311"
+      "src": "main_Menue:310"
     }
   ],
   "notes": [
-    "The teardown test reads main_MenuMusicTrack, not the local roll. With music disabled the global keeps whatever value it had before the call. The model treats it as 0 in that case.",
+    "The teardown test reads main_MenuMusicTrack, not the local roll. With music disabled the global keeps its value from before the call, which the model treats as 0.",
     "The click tests run in a fixed if/else order: New Game, Tutorial, Create Save with INI, Create Save for Network, Load Game, Network, Graphics Options, Sound Options, Game Options, Quit, Check Textfile, Credits. Button ids that were not created stay -1 and never match because the dispatch requires d2_CurrentElementId != -1.",
     "In save tool mode the Game Options button (slot 4) is still created first and the Create Save with INI button is added on the same slot. The radio group then lists New Game, Load Game, Tutorial, Network, Game Options, both Create Save buttons, Credits and Quit, so Check Textfile is clickable but not in the group. d2_AddMainMenuButton (GOLDTL 0x0053a3a0, RELOC) places slot n at x 0x20, y n * 0x2b + 10 with resource 0xbf and width 0x12c, so the two slot 4 buttons occupy exactly the same rectangle. The later Create Save with INI button is on top: d2_AddWindowTextButton (0x00468df0) allocates through d2_AllocateElement (above the highest used z-order entry) and d2_AddWindowChild then calls d2_InsertControlAfterWindow (0x00465efb), which places it right after the window's last child in d2_ZOrderStack. d2_RenderAllElements draws the stack from index 0 upward and d2_HitTestGui tests it from 0x2ff downward, so Create Save with INI hides Game Options and takes the clicks on that rectangle.",
     "Button labels come from text pointers at fixed addresses (GOLDTL 0x14ac4ac and others, GOLDDETL 0x145140c and others). main_Menue: GOLD 0x005338c0, GOLDDE 0x00533850, GOLDTL 0x0053a400 and GOLDDETL 0x00521c00. This page was read from the GOLDTL body; the GOLD branch was not compared."

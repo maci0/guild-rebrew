@@ -7,8 +7,8 @@ impl = ""
 [specials.IID_IDirectDraw4]
 impl = ""
 
-# All selected callers now name the real shared fcn_004c24c0 provider.
-# Keep the historical unresolved log intact; emit no obsolete placeholder.
+# All selected callers name the shared fcn_004c24c0 provider: keep the
+# historical unresolved log intact, emit no placeholder.
 [specials.fcn_004c2d90]
 impl = ""
 
@@ -220,19 +220,19 @@ impl = ""
 [specials.fcn_00406120]
 impl = ""
 
-# The GOLD source translation unit supplies this definition.
+# Defined by the GOLD source translation unit.
 [specials.fcn_005af320]
 impl = ""
 
-# The GOLD source translation unit supplies this definition.
+# Defined by the GOLD source translation unit.
 [specials.fcn_00438920]
 impl = ""
 
-# The GOLD source translation unit supplies this definition.
+# Defined by the GOLD source translation unit.
 [specials.fcn_00445600]
 impl = ""
 
-# Real Gold translation units now define these symbols; no placeholder is emitted.
+# Gold translation units define these; no placeholder is emitted.
 [specials.CloseVideo]
 impl = ""
 
@@ -2275,14 +2275,14 @@ impl = ""
 [specials.gm_AppliedWeatherHour]
 impl = ""
 
-# gm_AdvanceTitle.c declares gm_SlotTableKindView as char[]; keep the
-# 768-int capacity the previous Gold placeholder had. Not a recovered allocation.
+# gm_AdvanceTitle.c declares gm_SlotTableKindView as char[]; the 768-int
+# capacity is the previous Gold placeholder's, not a recovered allocation.
 [specials.gm_SlotTableKindView]
 impl = """
 /* Placeholder for gm_SlotTableKindView. Comparison capacity, not an image owner. */
 char gm_SlotTableKindView[3072] = {0};
 """
 
-# Source now defines d3_CloneTextureIfOpaque; drop the Gold comparison stub.
+# The source defines d3_CloneTextureIfOpaque; no Gold comparison stub.
 [specials.d3_CloneTextureIfOpaque]
 impl = ""

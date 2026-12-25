@@ -44,7 +44,7 @@ stateDiagram-v2
 | Ambient water sound sources |  | normal | Finds water near the camera and plays up to two looping water sounds. The camera cell and rings of probe points around the camera (radius growing by 39.37 units per ring) are tested for water cells. | [Ambient water sound sources](d3snd-ambient-water-sources.md) |
 | Interior ambient voice list |  | normal | Ambient sounds started for a building interior are recorded in d3snd_ActiveAmbientVoices so they can be stopped together. d3snd_PlayAmbientVoice starts a voice with its volume scaled by d3snd_AmbientVolumeScale and records its handle while fewer than 16 are recorded. d3snd_StopAllAmbientVoices, called from d3_CleanupBuildingScene when the player leaves, stops every recorded voice and empties the list. | [Interior ambient voice list](d3snd-interior-ambient-voices.md) |
 | Positional sound source voice |  | normal | Each positional sound source (a sound attached to a 3D object, such as a workshop or an animal) owns at most one mixer voice. On every update a source in the active scene gets its volume from the distance to the camera and its pan from the direction. | [Positional sound source voice](d3snd-positional-source-voice.md) |
-| Queued voice playback |  | normal | A linked list of voices that are played one after another (d3snd_TrackedVoiceListHead). The head entry waits for its delay, is started, and is removed when it has finished. A sample whose name contains Fanfare fades the music out over 2000 ms when it starts. | [Queued voice playback](d3snd-voice-queue.md) |
+| Queued voice playback |  | normal | A linked list of voices played one after another (d3snd_TrackedVoiceListHead). The head entry waits for its delay, is started, and is removed when finished. A sample whose name contains Fanfare fades the music out over 2000 ms when it starts. | [Queued voice playback](d3snd-voice-queue.md) |
 | Rain sound intensity tiers |  | normal | Picks the rain loop sounds from the number of drops in the rain effect. | [Rain sound intensity tiers](d3snd-rain-sound-tier.md) |
 
 ## Transitions
@@ -93,4 +93,4 @@ stateDiagram-v2
 
 ## Notes
 
-- This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time.
+- A map of the parts below, showing what activates each. Parts that run independently of each other can be active at the same time in the game; the map follows one at a time.

@@ -285,7 +285,7 @@
     }
   ],
   "notes": [
-    "No code path from this action creates the duel action (kind 0x47) or its prompt (kind 0x46); the only creator found is amt_SendAction0x45. The name Duell in the function names does not fit the kind.",
+    "This action never creates the duel action (kind 0x47) or its prompt (kind 0x46); the only creator found is amt_SendAction0x45. The name Duell in the function names does not fit the kind.",
     "States 0 and 1 are not handled by he_RunDuellChallenge: the switch has cases -2, -1 and 2 only.",
     "The handler does not use pending_command_id as a gate; it only stores the cm_SendSetHE result there.",
     "In mode 0 the follow-up message for a player actor (text 0x1d5c) is posted to the target's entity id, as written in he_RunDuellChallenge:53.",

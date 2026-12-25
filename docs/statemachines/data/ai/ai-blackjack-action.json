@@ -122,7 +122,7 @@
     {
       "id": "a4",
       "label": "Give up",
-      "doc": "The NPC pays nothing more and loses the game to the other side. Unreachable in play: the standing test only gets here when (sum + seat) / 17 - 3.5 * opposing dice exceeds 6 - c, which needs c above 5, and c is always 0."
+      "doc": "The NPC pays nothing more and loses the game. Unreachable in play: the standing test only gets here when (sum + seat) / 17 - 3.5 * opposing dice exceeds 6 - c, which needs c above 5, and c is always 0."
     }
   ],
   "transitions": [

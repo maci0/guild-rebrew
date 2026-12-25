@@ -5,7 +5,7 @@
   "parent": "offices-overview",
   "subsystem": "offices",
   "kind": "flags",
-  "summary": "Office related fields of one character record: held city office, highest office reached, applied office, council office, and title bits. They are written by office commands, releases, the daily synchronisation and privileges, and read by salary, favour and election code.",
+  "summary": "Office related fields of one character record: held city office, highest office reached, applied office, council office, and title bits. Office commands, releases, the daily synchronisation and privileges write them; salary, favour and election code reads them.",
   "stateVar": "entity bytes +0x166, +0x167, +0x168, +0x169 and bits of the dword at +0x1cc",
   "sources": [
     {

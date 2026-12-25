@@ -63,7 +63,7 @@
     {
       "id": "spraying",
       "label": "Spraying",
-      "doc": "Drops are in the air or a burst is pending. Each drop moves along its velocity, is pulled down and disappears once it is more than 10 units below its origin."
+      "doc": "Drops are in the air or a burst is pending. Each drop moves along its velocity, is pulled down and disappears more than 10 units below its origin."
     },
     {
       "id": "finished",

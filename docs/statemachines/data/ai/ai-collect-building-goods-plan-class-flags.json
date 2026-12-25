@@ -5,7 +5,7 @@
   "parent": "ai-collect-building-goods-plan",
   "subsystem": "ai",
   "kind": "flags",
-  "summary": "Bits of ai_ProductionGoodsPlans[i].flags (+0x54) that describe what kind of good a plan row is, as opposed to the per pass marks 8 and 0x10. They are reset on every table build and set again by the build, by ai_RunResourceMaster and by ai_PlanGoodIngredients.",
+  "summary": "Bits of ai_ProductionGoodsPlans[i].flags (+0x54) that describe what kind of good a plan row is, as opposed to the per pass marks 8 and 0x10. Every table build resets and sets them again; ai_RunResourceMaster and ai_PlanGoodIngredients also set them.",
   "stateVar": "ai_ProductionGoodsPlans[i].flags & 0x666",
   "sources": [
     {
@@ -79,7 +79,7 @@
       "role": "internal",
       "type": "bool",
       "init": 0,
-      "doc": "0x02: a chosen product needs this good as an ingredient. No reader was found in the five functions covered here."
+      "doc": "0x02: a chosen product needs this good as an ingredient. The five functions covered here contain no reader."
     },
     {
       "name": "bit4",

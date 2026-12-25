@@ -45,7 +45,7 @@ stateDiagram-v2
 | 2 | -1 AIL started | shutdown |  | 0 AIL down | All streams, samples and wave drivers are closed and the library is shut down. | `ret = 0` | `msx_CloseAllStreams` `msx_ReleaseAllWaveSamples` `msx_CloseAllWaveDrivers` `AIL_shutdown` | `msx_ShutdownAIL:10` |
 | 3 | 0 AIL down | shutdown |  | 0 AIL down | A shutdown without a running library is refused. | `ret = -1` |  | `msx_ShutdownAIL:13` |
 | 4 | 0 AIL down | wrapper-call |  | 0 AIL down | Example: msx_StartStream. All handle wrappers share this test. | `ret = -1` |  | `msx_StartStream:14` |
-| 5 | -1 AIL started | wrapper-call |  | -1 AIL started | The game uses one of the sound functions while the library is running, and the call is passed on. Returns -1 instead when the handle is not in the game's handle tables. | `ret = 0` |  | `msx_StartStream:7` |
+| 5 | -1 AIL started | wrapper-call |  | -1 AIL started | The game uses a sound function while the library is running, and the call is passed on. Returns -1 instead when the handle is not in the game's handle tables. | `ret = 0` |  | `msx_StartStream:7` |
 
 ## Events
 

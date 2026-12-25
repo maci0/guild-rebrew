@@ -4,7 +4,7 @@ Generated from [`data/cutscenes/cut-combat-team-mode-assignment.json`](../../dat
 
 [Atlas](../../README.md) / [cutscenes](README.md) / [All systems of the game](../app/game-systems.md) / [Cutscenes overview](cutscenes-overview.md) / [Combat cutscene (Kampf) main sequence](cut-combat-cutscene.md) / [Battle screen loop](cut-combat-tactical-loop.md)
 
-Hands out battle tasks to the men of a computer-led party. It draws as many tasks as there are men, using the weights of the party, and gives each task to the man who suits it best. Afterwards every man gets the matching order.
+Hands out battle tasks to the men of a computer-led party. It draws one task per man using the party's weights and gives each task to the man who suits it best. Then every man gets the matching order.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/cut-combat-team-mode-assignment)
 

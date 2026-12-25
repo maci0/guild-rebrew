@@ -9,8 +9,7 @@ typedef struct Hit4ad6a0 {
 	float f;
 } Hit4ad6a0;
 
-/* Message record handed to the guild request buffer: the 0xf8-byte guild request
- * record, only the fields written below are evidenced. */
+/* Message record handed to the guild request buffer (0xf8 bytes); only the fields written below are evidenced. */
 typedef struct Msg4ad6a0 {
 	char pad0[4];
 	unsigned char type; /* +0x04 */

@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 558" width="550" height="558" role="img" aria-labelledby="t d" data-machine="ui-d2-tagesordnung-dialog" data-key="98b7419a7c68" data-body="0 74 550 484">
-<title id="t">Tagesordnung (council agenda) dialog</title><desc id="d">Read only agenda of an office meeting. It lists pending dismissal votes (slot state 2) and vacant offices (slot state 3) or, for office level 8 and above, the holders of the special office. Only a right click closes it.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 558" width="550" height="558" role="img" aria-labelledby="t d" data-machine="ui-d2-tagesordnung-dialog" data-key="4ff5823feb6f" data-body="0 74 550 484">
+<title id="t">Tagesordnung (council agenda) dialog</title><desc id="d">Read only agenda of an office meeting. It lists pending dismissal votes (slot state 2) and vacant offices (slot state 3) or, from office level 8, the holders of the special office. Only a right click closes it.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

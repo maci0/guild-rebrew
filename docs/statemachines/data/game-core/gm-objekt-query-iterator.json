@@ -5,7 +5,7 @@
   "parent": "gm-objekt-lifecycle",
   "subsystem": "game-core",
   "kind": "fsm",
-  "summary": "One global iterator over object records. gm_QueryEntities resets the filter globals, parses the tagged arguments, stores the start cursor and returns the first match. gm_NextEntityQueryMatch returns each further match. A new start overwrites a running query, so nested queries are not possible.",
+  "summary": "One global iterator over object records. gm_QueryEntities resets the filter globals, parses the tagged arguments, stores the start cursor and returns the first match, gm_NextEntityQueryMatch each further one. A new start overwrites a running query, so queries cannot nest.",
   "stateVar": "gm_QueryCursor, gm_QueryActive",
   "sources": [
     {

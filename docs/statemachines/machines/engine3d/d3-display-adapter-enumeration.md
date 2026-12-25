@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3-display-adapter-enumeration.json`](../../data/
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Display device and options](map-engine3d-device.md)
 
-At start the TL builds list every graphics adapter and its display modes through Direct3D 8. Each mode runs through a filter: duplicates, modes below the wanted size, modes the hardware device cannot use, and in windowed play modes that differ from the desktop format are dropped. For the rest a depth buffer format is chosen. An adapter that ends with no modes, or cannot render in a window when windowed play is wanted, is removed.
+At start the TL builds list every graphics adapter and its display modes through Direct3D 8. A filter drops duplicates, modes below the wanted size, modes the hardware device cannot use, and in windowed play modes that differ from the desktop format. The rest get a depth buffer format. An adapter left without modes, or unable to render in a window when windowed play is wanted, is removed.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-display-adapter-enumeration)
 

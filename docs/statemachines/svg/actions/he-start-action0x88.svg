@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 406" width="680" height="406" role="img" aria-labelledby="t d" data-machine="he-start-action0x88" data-key="d52ad8be989a" data-body="0 74 680 332">
-<title id="t">Heimsuchung: create decision (kind 0x88)</title><desc id="d">Create handler of the Heimsuchung (haunting) action. A house may haunt a given target only once at a time; otherwise the acting house pays f_b8 action points and the action is armed. Create step of the parent machine action-heimsuchung.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 406" width="680" height="406" role="img" aria-labelledby="t d" data-machine="he-start-action0x88" data-key="baa8695b92d2" data-body="0 74 680 332">
+<title id="t">Heimsuchung: create decision (kind 0x88)</title><desc id="d">Create handler of the Heimsuchung (haunting) action. A house may haunt a given target only once at a time; otherwise the acting house pays f_b8 action points and the action is armed. Create step of action-heimsuchung.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

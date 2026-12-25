@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 834 720" width="834" height="720" role="img" aria-labelledby="t d" data-machine="app-window-activation" data-key="6b30c223395f" data-body="0 74 834 646">
-<title id="t">Window focus and device recovery</title><desc id="d">Tracks whether the game window has the focus (main_WindowMinimized, 1 while the game is in the background). Losing the focus releases keyboard, mouse and audio, pauses the game timer and pushes the window to the back. Getting it back waits for the Direct3D device, rebuilds device objects if needed, and resumes input, audio and the timer.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 834 720" width="834" height="720" role="img" aria-labelledby="t d" data-machine="app-window-activation" data-key="ac729045b3f2" data-body="0 74 834 646">
+<title id="t">Window focus and device recovery</title><desc id="d">Tracks whether the game window has the focus (main_WindowMinimized, 1 while in the background). Losing it releases keyboard, mouse and audio, pauses the game timer and pushes the window to the back. Regaining it waits for the Direct3D device, rebuilds device objects if needed, and resumes input, audio and the timer.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

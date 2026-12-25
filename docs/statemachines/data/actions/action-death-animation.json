@@ -283,7 +283,7 @@
     }
   ],
   "notes": [
-    "has_object only selects whether the collapse animation is queued in state 2; both paths go to state 3. It is declared for documentation and does not gate a transition.",
+    "has_object only selects whether the collapse animation is queued in state 2; both paths go to state 3. It is declared for documentation and gates no transition.",
     "Kind 0x71 is not in the list of he_CancelInvalidBuildingAction, so the cancel event fires only when the owner slot no longer matches or has entity type 0xf.",
     "GOLD 0x00565e00 and GOLDDETL 0x00554170 are the same function (428 bytes each)."
   ]

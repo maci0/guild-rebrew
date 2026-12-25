@@ -224,7 +224,7 @@
     "eval_ObjektPreis2Credits",
     "gm_CheckEntityStock"
    ],
-   "doc": "Not enough money: nothing visible happens in this function.",
+   "doc": "Not enough money: this function shows nothing.",
    "src": "d2_ShowNewCartDialog:53"
   },
   {

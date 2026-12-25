@@ -4,7 +4,7 @@ Generated from [`data/crafts/kerkerplan-hotspot-loop.json`](../../data/crafts/ke
 
 [Atlas](../../README.md) / [crafts](README.md) / [All systems of the game](../app/game-systems.md) / [Crafts overview](crafts-overview.md)
 
-d2_RunKerkerplanHotspot is the modal loop of a building visit that offers the Kerkerplan (dungeon plan) object. Every frame it registers the hotspot text; a click on it opens the Kerkerplan dialog. The loop ends when the frame loop ends.
+d2_RunKerkerplanHotspot is the modal loop of a building visit that offers the Kerkerplan (dungeon plan) object. Every frame it registers the hotspot text; clicking it opens the Kerkerplan dialog. It ends with the frame loop.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/kerkerplan-hotspot-loop)
 
@@ -73,4 +73,4 @@ stateDiagram-v2
 ## Notes
 
 - Kerker is German for dungeon or jail. The dialog itself (d2_RunKerkerplanDialog) belongs to the UI code.
-- The function belongs to the locations (lc), which is why it is filed with this slice.
+- The function belongs to the locations (lc), hence its place in this slice.

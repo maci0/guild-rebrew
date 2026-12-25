@@ -319,12 +319,10 @@ void d2_BlitRleSprite(int x, int y, int dst_bits, int sprite)
 		} while (rows != 0);
 	}
 #else
-	/* Whole-body blitter. The arguments are read from the frame before
-	 * ebp is reused as a scratch register; every general register is
-	 * saved and restored by hand on top of the compiler saves of ebx, esi
-	 * and edi. Asm because the original was written this way: the hand
-	 * register saves, ebp as a register, 16-bit adds of 32-bit values and
-	 * bt have no C spelling that MSVC 6 compiles to these bytes. */
+	/* Whole-body blitter. The arguments are read from the frame before ebp is reused as a scratch
+	 * register; every general register is saved and restored by hand on top of the compiler saves
+	 * of ebx, esi and edi. Asm because the original was: these hand saves, ebp as a register,
+	 * 16-bit adds of 32-bit values and bt have no C spelling that MSVC 6 compiles to these bytes. */
 	/* clang-format off */
 	__asm {
 		push edi                                  ; hand save of every register used
@@ -704,14 +702,12 @@ void d2_BlitRleSprite(int x, int y, int dst_bits, int sprite)
 		dst += d2_RleSpriteRowSkip;
 	} while (--rows != 0);
 #else
-	/* Whole-body blitter. Inputs: x, y, dst_bits (surface base), sprite
-	 * (shape header). Outputs: pixels in the surface, the row skip and row
-	 * count scratch words d2_RleSpriteRowSkip and d2_RleSpriteRows, d2_RleSpriteDataOffset,
-	 * and d2_LastDrawnShapeWidth/Height. All general registers including
-	 * ebp are saved and restored by hand; the arguments are read before ebp
-	 * is reused as the row skip. Asm because the original was written this
-	 * way: the hand register saves, the 16-bit compares and the dead blend
-	 * loops have no C spelling. */
+	/* Whole-body blitter. Inputs: x, y, dst_bits (surface base), sprite (shape header). Outputs:
+	 * pixels in the surface, the row skip and row count scratch words d2_RleSpriteRowSkip and
+	 * d2_RleSpriteRows, d2_RleSpriteDataOffset, and d2_LastDrawnShapeWidth/Height. All general
+	 * registers including ebp are saved and restored by hand; the arguments are read before ebp is
+	 * reused as the row skip. Asm because the original was: the hand register saves, the 16-bit
+	 * compares and the dead blend loops have no C spelling. */
 	/* clang-format off */
 	__asm {
 		push edi                          ; hand save of every register used
@@ -1189,12 +1185,10 @@ mode5:
 	}
 	return;
 #else
-	/* Whole-body blitter. The arguments are read from the frame before
-	 * ebp is reused as a scratch register; every general register is
-	 * saved and restored by hand on top of the compiler saves of ebx, esi
-	 * and edi. Asm because the original was written this way: the hand
-	 * register saves, ebp as a register, 16-bit adds of 32-bit values and
-	 * bt have no C spelling that MSVC 6 compiles to these bytes. */
+	/* Whole-body blitter. The arguments are read from the frame before ebp is reused as a scratch
+	 * register; every general register is saved and restored by hand on top of the compiler saves
+	 * of ebx, esi and edi. Asm because the original was: these hand saves, ebp as a register,
+	 * 16-bit adds of 32-bit values and bt have no C spelling that MSVC 6 compiles to these bytes. */
 	/* clang-format off */
 	__asm {
 		push edi                                  ; hand save of every register used
@@ -1628,12 +1622,10 @@ void d2_BlitRleShape8(int x, int y, int dstBase, void* shape)
 		dst += adj;
 	} while (--rows != 0);
 #else
-	/* Whole-body blitter. The arguments are read from the frame before
-	 * ebp is reused as a scratch register; every general register is
-	 * saved and restored by hand on top of the compiler saves of ebx, esi
-	 * and edi. Asm because the original was written this way: the hand
-	 * register saves, ebp as a register, 16-bit adds of 32-bit values and
-	 * bt have no C spelling that MSVC 6 compiles to these bytes. */
+	/* Whole-body blitter. The arguments are read from the frame before ebp is reused as a scratch
+	 * register; every general register is saved and restored by hand on top of the compiler saves
+	 * of ebx, esi and edi. Asm because the original was: these hand saves, ebp as a register,
+	 * 16-bit adds of 32-bit values and bt have no C spelling that MSVC 6 compiles to these bytes. */
 	/* clang-format off */
 	__asm {
 		push edi                                  ; hand save of every register used
@@ -1872,12 +1864,10 @@ void d2_BlitRleShapePal16(int x, int y, int dstBase, void* shape)
 		break;
 	}
 #else
-	/* Whole-body blitter. The arguments are read from the frame before
-	 * ebp is reused as a scratch register; every general register is
-	 * saved and restored by hand on top of the compiler saves of ebx, esi
-	 * and edi. Asm because the original was written this way: the hand
-	 * register saves, ebp as a register, 16-bit adds of 32-bit values and
-	 * bt have no C spelling that MSVC 6 compiles to these bytes. */
+	/* Whole-body blitter. The arguments are read from the frame before ebp is reused as a scratch
+	 * register; every general register is saved and restored by hand on top of the compiler saves
+	 * of ebx, esi and edi. Asm because the original was: these hand saves, ebp as a register,
+	 * 16-bit adds of 32-bit values and bt have no C spelling that MSVC 6 compiles to these bytes. */
 	/* clang-format off */
 	__asm {
 		push edi                                  ; hand save of every register used
@@ -2156,12 +2146,10 @@ void d2_DarkenRect16(unsigned int* dst, unsigned int width, int height)
 		height--;
 	} while (height != 0);
 #else
-	/* Whole-body darken loop. The arguments are read from the frame before
-	 * ebp is reused as a scratch register; every general register is
-	 * saved and restored by hand on top of the compiler saves of ebx, esi
-	 * and edi. Asm because the original was written this way: the hand
-	 * register saves, ebp as a register, 16-bit adds of 32-bit values and
-	 * bt have no C spelling that MSVC 6 compiles to these bytes. */
+	/* Whole-body darken loop. The arguments are read from the frame before ebp is reused as a
+	 * scratch register; every general register is saved and restored by hand on top of the compiler
+	 * saves of ebx, esi and edi. Asm because the original was: these hand saves, ebp as a register,
+	 * 16-bit adds of 32-bit values and bt have no C spelling that MSVC 6 compiles to these bytes. */
 	/* clang-format off */
 	__asm {
 		push edi                                 ; hand save of every register used

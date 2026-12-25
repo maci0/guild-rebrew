@@ -4,7 +4,7 @@ Generated from [`data/game-rules/map-game-rules-games.json`](../../data/game-rul
 
 [Atlas](../../README.md) / [game-rules](README.md) / [All systems of the game](../app/game-systems.md) / [Game rules overview](game-rules-overview.md)
 
-Tavern games: the 3 machines of this part of the game and what activates them. The player sits down at a tavern game, and the matching machine takes over.
+Tavern games: the 3 machines of this part and what activates them. The player sits down at a tavern game, and the matching machine takes over.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/map-game-rules-games)
 
@@ -75,4 +75,4 @@ stateDiagram-v2
 
 ## Notes
 
-- This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time.
+- A map of the parts below, showing what activates each. Parts that run independently of each other can be active at the same time in the game; the map follows one at a time.

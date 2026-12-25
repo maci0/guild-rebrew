@@ -54,7 +54,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "At least one of the four seat lookups differs from the record stored at the same position of the compacted member list (0x005a210d). Only then are the cards and the lower line redrawn and the button handle replaced. The stored list starts zeroed, so at a table that has had no member since the dialog opened this stays 0."
+      "doc": "At least one of the four seat lookups differs from the record stored at the same position of the compacted member list (0x005a210d). Only then are the cards and the lower line redrawn and the button handle replaced. The stored list starts zeroed, so at a table without members since the dialog opened this stays 0."
     },
     {
       "name": "join_button",
@@ -283,7 +283,7 @@
       "to": "s3",
       "event": "button-other",
       "src": "0x005a2410",
-      "doc": "The join button fired with an action code other than 2. Nothing is sent and no message appears. Which input produces such a code is unknown."
+      "doc": "The join button fired with an action code other than 2 (from which input is unknown). Nothing is sent and no message appears."
     },
     {
       "from": "*",

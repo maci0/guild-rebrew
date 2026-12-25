@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-seance-menu.json`](../../data/ui/ui-d2-seance-men
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md) / [Seance action flow](ui-d2-seance-action.md)
 
-Modal loop over the rent a grave form during a seance. A button press on one of the 8 grave entries stores its index and opens d2_OpenSeanceDialog. A nonzero result closes the loop with return value 1. A right click closes it with 0.
+Modal loop over the rent a grave form during a seance. Pressing one of the 8 grave entries stores its index and opens d2_OpenSeanceDialog. A nonzero result closes the loop with return value 1, a right click with 0.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-seance-menu)
 
@@ -39,7 +39,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The function has not been called yet, so nothing of this dialog is on screen. |  |
 | Entry list loop |  | normal | The player sees up to 8 graves and can press the button of one of them. Frame mask 0x677c7. A right click takes priority over a button press in the same frame. |  |
-| Ritual selection |  | normal | For the chosen grave the player selects which ritual to hold. The form is hidden while d2_OpenSeanceDialog runs and shown again after it. |  |
+| Ritual selection |  | normal | For the chosen grave the player selects the ritual. The form is hidden while d2_OpenSeanceDialog runs, then shown again. |  |
 | Closed |  | final | The menu is over. The return value tells the caller whether a ritual was chosen. |  |
 
 ## Transitions
@@ -51,7 +51,7 @@ stateDiagram-v2
 | 2 | Entry list loop | press-entry |  | Ritual selection | The player picks a grave. The list is hidden and the ritual selection opens for that grave. | `selected = entry` | `d2_SetFormVisibility` `d2_OpenSeanceDialog` | `d2_RunSeanceMenu:14` |
 | 3 | Ritual selection | ritual-chosen |  | Entry list loop | A ritual was chosen and can be afforded, so the menu will close and report success. | `ret = 1`<br>`close_requested = 1` | `d2_SetFormVisibility` | `d2_RunSeanceMenu:22` |
 | 4 | Ritual selection | ritual-cancelled |  | Entry list loop | The player cancelled the ritual selection and sees the grave list again. |  | `d2_SetFormVisibility` | `d2_RunSeanceMenu:18` |
-| 5 | Entry list loop | frame | `close_requested` | Closed | The close request takes effect and the return value goes back to the caller. This function does not destroy the form; d2_RunSeanceAction does that after it returns. |  |  | `d2_RunSeanceMenu:28` |
+| 5 | Entry list loop | frame | `close_requested` | Closed | The close request takes effect and the return value goes back to the caller, d2_RunSeanceAction, which then destroys the form; this function does not. |  |  | `d2_RunSeanceMenu:28` |
 | 6 | Entry list loop | frame |  | Entry list loop | Nothing was decided in this frame, so the dialog stays open. |  |  | `d2_RunSeanceMenu:27` |
 
 ## Events

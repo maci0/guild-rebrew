@@ -2103,8 +2103,8 @@ __inline static void d2_ReadTextureDesc(GFX_SURFACE* tex)
 	tex->valid = 0;
 }
 
-/* Copies the source descriptor, derives the surface format, rounds the size up to the power of two the device needs and
- * allocates the texture. */
+/* Copies the source descriptor, derives the surface format, rounds the size up to the required
+ * power of two and allocates the texture. */
 /* ADDRESS: GOLDTL 0x004770a0 */
 /* ADDRESS: GOLDDETL 0x00468e70 */
 GFX_SURFACE* d2_CreateSurface(GFX_SURFACE* src, int flags)

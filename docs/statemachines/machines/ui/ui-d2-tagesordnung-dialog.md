@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-tagesordnung-dialog.json`](../../data/ui/ui-d2-ta
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md)
 
-Read only agenda of an office meeting. It lists pending dismissal votes (slot state 2) and vacant offices (slot state 3) or, for office level 8 and above, the holders of the special office. Only a right click closes it.
+Read only agenda of an office meeting. It lists pending dismissal votes (slot state 2) and vacant offices (slot state 3) or, from office level 8, the holders of the special office. Only a right click closes it.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-tagesordnung-dialog)
 
@@ -36,7 +36,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Count office slots |  | initial | The player asks to see the agenda of the next council meeting. |  |
-| Returned: no slots |  | final | This office level has no seats, so there is no agenda to show. |  |
+| Returned: no slots |  | final | This office level has no seats, so there is no agenda. |  |
 | Form special\tagesordnung open |  | normal | The player reads the agenda: window 2 lists the dismissal votes (text 0x139f per vote), window 3 the vacancies or the special office holders; both windows have scroll buttons. Loop flags 0x657c7. The loop is registered under d2_OpenTagesordnungDialog. |  |
 | Form destroyed |  | final | The Tagesordnung (council agenda) is put away and the player is back in the game. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran. |  |
 

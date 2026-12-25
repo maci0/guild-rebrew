@@ -140,7 +140,7 @@
         "d3_SelectFloorChunkLod"
       ],
       "src": "0x00443960",
-      "doc": "The chunk would be two detail steps away from its left neighbour. It is set to the middle step so no cracks open in the terrain between them."
+      "doc": "The chunk would be two detail steps from its left neighbour. It gets the middle step so no cracks open in the terrain between them."
     },
     {
       "from": "*",

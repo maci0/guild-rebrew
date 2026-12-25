@@ -167,7 +167,7 @@
       ],
       "returns": "1",
       "doc": "The same person as in an earlier placeholder is named again.",
-      "src": "hst_HandleRndGildenmeister:63"
+      "src": "hst_HandleRndGildenmeister:62"
     },
     {
       "from": "idle",
@@ -176,7 +176,7 @@
       "guard": "mode == 1",
       "returns": "0",
       "doc": "The remembered person has died or lost the office since.",
-      "src": "hst_HandleRndGildenmeister:60"
+      "src": "hst_HandleRndGildenmeister:59"
     },
     {
       "from": "idle",
@@ -190,7 +190,7 @@
         "gm_RandomMod"
       ],
       "doc": "A random starting point in the list is drawn.",
-      "src": "hst_HandleRndGildenmeister:67"
+      "src": "hst_HandleRndGildenmeister:66"
     },
     {
       "from": "search",
@@ -198,7 +198,7 @@
       "event": "next-person",
       "guard": "fits && who == 0",
       "doc": "Anybody may be picked and this person fits.",
-      "src": "hst_HandleRndGildenmeister:70"
+      "src": "hst_HandleRndGildenmeister:69"
     },
     {
       "from": "search",
@@ -206,7 +206,7 @@
       "event": "next-person",
       "guard": "fits && who == 1 && !is_player",
       "doc": "Only computer characters are wanted and this one fits.",
-      "src": "hst_HandleRndGildenmeister:84"
+      "src": "hst_HandleRndGildenmeister:83"
     },
     {
       "from": "search",
@@ -214,7 +214,7 @@
       "event": "next-person",
       "guard": "fits && who == 2 && is_player",
       "doc": "A player with the wanted office was found; players are preferred here.",
-      "src": "hst_HandleRndGildenmeister:104"
+      "src": "hst_HandleRndGildenmeister:103"
     },
     {
       "from": "search",
@@ -226,7 +226,7 @@
         "left = left - 1"
       ],
       "doc": "A suitable computer character is kept in reserve in case no player fits.",
-      "src": "hst_HandleRndGildenmeister:101"
+      "src": "hst_HandleRndGildenmeister:100"
     },
     {
       "from": "search",
@@ -237,7 +237,7 @@
         "left = left - 1"
       ],
       "doc": "This person does not fit and the search goes on.",
-      "src": "hst_HandleRndGildenmeister:75"
+      "src": "hst_HandleRndGildenmeister:74"
     },
     {
       "from": "search",
@@ -248,7 +248,7 @@
         "left = 0"
       ],
       "doc": "The whole list was searched without a fitting player, so the reserve computer character is used.",
-      "src": "hst_HandleRndGildenmeister:114"
+      "src": "hst_HandleRndGildenmeister:113"
     },
     {
       "from": "search",
@@ -259,7 +259,7 @@
       ],
       "returns": "0",
       "doc": "Nobody in town fits the placeholder.",
-      "src": "hst_HandleRndGildenmeister:117"
+      "src": "hst_HandleRndGildenmeister:116"
     },
     {
       "from": "picked",
@@ -273,7 +273,7 @@
       ],
       "returns": "1",
       "doc": "The person is remembered in the slot so that later text and commands can refer to him.",
-      "src": "hst_HandleRndGildenmeister:121"
+      "src": "hst_HandleRndGildenmeister:120"
     },
     {
       "from": "picked",
@@ -283,7 +283,7 @@
       ],
       "returns": "1",
       "doc": "The person is named once and not remembered.",
-      "src": "hst_HandleRndGildenmeister:124"
+      "src": "hst_HandleRndGildenmeister:123"
     }
   ],
   "notes": [
@@ -291,6 +291,6 @@
     "Tests: guild master office field +0x169 in 0x1e to 0x21; office holders field +0x166 above 0 and not 0xf, 0x15 or 0x1a, plus sex 1 (Amtstraegerin) or 0 (Amtstraeger); church professions class 0xd to 0x12.",
     "hst_HandleRndGildenmeister does not test whether the person is already in a group; the other four handlers do.",
     "hst_HandleRndAmtsperson returns 0 for mode 2; the other four handlers search for mode 2 as for a pick without remembering.",
-    "For _USE, hst_HandleRndKirchenberuf only checks that the remembered person is still active, not that he still has a church profession (hst_HandleRndKirchenberuf:61); the others test the office byte (+0x169 or +0x166)."
+    "For _USE, hst_HandleRndKirchenberuf only checks that the remembered person is still active, not that he still has a church profession (hst_HandleRndKirchenberuf:60); the others test the office byte (+0x169 or +0x166)."
   ]
 }

@@ -98,7 +98,7 @@
       "id": "stored",
       "label": "Stored and broadcast",
       "value": "1",
-      "doc": "The sender's record is replaced, except that its ready mark stays as it was, and all lobby members receive the new entry."
+      "doc": "The sender's record is replaced, except for its ready mark, and all lobby members receive the new entry."
     }
   ],
   "transitions": [
@@ -116,7 +116,7 @@
       "actions": [
         "reply = 2"
       ],
-      "doc": "The sender is in no state to make lobby requests: it has not joined yet or the game already runs. The server logs 'invalid client state' and answers with a refusal (packet type 2).",
+      "doc": "The sender may not make lobby requests: it has not joined yet or the game already runs. The server logs 'invalid client state' and answers with a refusal (packet type 2).",
       "src": "lb_ExPlayerRecordBroadcast:9"
     },
     {
@@ -181,7 +181,7 @@
     }
   ],
   "notes": [
-    "The ready value of the stored record is copied back from the old record before the memcpy (lb_ExPlayerRecordBroadcast:50-51), so a record change cannot set or clear ready.",
+    "The ready value is copied back from the old stored record before the memcpy (lb_ExPlayerRecordBroadcast:50-51), so a record change cannot set or clear ready.",
     "The 'keep-slot' step is modelled with the return event only to give the simulator a visible stop. In the code it falls through.",
     "In the clients the handler of the incite hatred privilege carried the same name until 2026-12-25, see lb-client-hatred-reply-check."
   ]

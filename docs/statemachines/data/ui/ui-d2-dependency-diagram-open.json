@@ -5,7 +5,7 @@
   "parent": "ui-dialog-loop",
   "subsystem": "ui",
   "kind": "sequence",
-  "summary": "Opens the diagram that shows which goods or buildings are needed for another one. It loads and centers the form, writes the title, lets d2_BuildDependencyDiagram lay out the nodes and draws a line from every parent node to its child.",
+  "summary": "Opens the diagram showing which goods or buildings another one needs. It loads and centers the form, writes the title, lets d2_BuildDependencyDiagram lay out the nodes and draws a line from every parent node to its child.",
   "sources": [
     {
       "function": "d2_OpenDependencyDiagram",

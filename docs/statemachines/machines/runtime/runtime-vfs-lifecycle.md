@@ -4,7 +4,7 @@ Generated from [`data/runtime/runtime-vfs-lifecycle.json`](../../data/runtime/ru
 
 [Atlas](../../README.md) / [runtime](README.md) / [All systems of the game](../app/game-systems.md) / [Runtime services overview](runtime-overview.md) / [Engine runtime bring-up and teardown](runtime-engine-lifecycle.md)
 
-vfs_init scans the game data folder and the archives inside it into a directory tree, so that game code can open files by a path relative to that root. vfs_exit frees the tree, reports and closes streams that are still open and releases the entry pool.
+vfs_init scans the game data folder and its archives into a directory tree, so that game code can open files by a path relative to that root. vfs_exit frees the tree, reports and closes streams still open and releases the entry pool.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/runtime-vfs-lifecycle)
 
@@ -84,5 +84,5 @@ stateDiagram-v2
 ## Notes
 
 - vfs_init has no guard against a second call. It would replace the root pointer without freeing the old tree.
-- The SERVER builds use the names vfs_ItemPool and vfs_StreamPool for the same pools and log "vfs_init(): enter" style lines through LogMessageInternal. The client build compiles the log macro to nothing.
+- The SERVER builds name the same pools vfs_ItemPool and vfs_StreamPool and log "vfs_init(): enter" style lines through LogMessageInternal. The client build compiles the log macro to nothing.
 - The source comment says the SERVER link discards the body of vfs_exit.

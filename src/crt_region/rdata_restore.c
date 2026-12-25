@@ -1,20 +1,15 @@
 /* Historical .rdata restoration experiment; current server excludes this file.
-
-The game's .rdata between the zlib tables and the CRT strings (original
-offsets 0x252e8..0x26608 (ends at the import descriptors)) is referenced by
-inline-asm dumps and string literals that the decompiled sources never
-define: the VFS ".BIN" extension
-strings, the compression float tables, the game balance tables, a table of
-CRT lock-function pointers, and the CRT error/locale strings.  The original
-experiment assumed the binary kept these as unreferenced .rdata contributions;
-this TU reproduces the exact bytes so the section lands at the original RVA.
-
-The experiment emitted one blob and placed it in the link right after
-trees.c.obj, so its .rdata contribution starts at
-0x252e8 in that recipe. Historically compiled so byte-identity
-builds consumed it; current builds use the selected source/library owners.
-
-*/
+ *
+ * The game's .rdata between the zlib tables and the CRT strings (original offsets 0x252e8..0x26608
+ * (ends at the import descriptors)) is referenced by inline-asm dumps and string literals that the
+ * decompiled sources never define: the VFS ".BIN" extension strings, the compression float tables,
+ * the game balance tables, a table of CRT lock-function pointers, and the CRT error/locale strings.
+ * The original experiment assumed the binary kept these as unreferenced .rdata contributions; this
+ * TU reproduces the exact bytes so the section lands at the original RVA.
+ *
+ * The experiment emitted one blob and linked it right after trees.c.obj, so its .rdata contribution
+ * starts at 0x252e8 in that recipe. Historically compiled for byte-identity builds; current builds
+ * use the selected source/library owners. */
 const unsigned char g_rdata_restore[] = {
 
 	0xcd, 0xcc, 0x0c, 0x40, 0x00, 0x00, 0xc0, 0x3f, 0x0a, 0xd7, 0x23, 0x3c, 0x00, 0x01, 0x00, 0x38, 0xff, 0xff, 0xff,

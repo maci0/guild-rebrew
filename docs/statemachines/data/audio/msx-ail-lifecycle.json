@@ -150,7 +150,7 @@
       "actions": [
         "ret = 0"
       ],
-      "doc": "The game uses one of the sound functions while the library is running, and the call is passed on. Returns -1 instead when the handle is not in the game's handle tables.",
+      "doc": "The game uses a sound function while the library is running, and the call is passed on. Returns -1 instead when the handle is not in the game's handle tables.",
       "src": "msx_StartStream:7"
     }
   ],

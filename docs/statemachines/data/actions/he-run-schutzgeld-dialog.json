@@ -100,7 +100,7 @@
       "id": "s0",
       "label": "0 Open popup",
       "value": "0",
-      "doc": "A collector demands protection money from a human owner; the message box has not been shown yet. The start handler he_StartSchutzgeldDialog only sets the due time two minutes ahead."
+      "doc": "A collector demands protection money from a human owner; the message box has not been shown yet. he_StartSchutzgeldDialog only sets the due time two minutes ahead."
     },
     {
       "id": "s1",
@@ -112,7 +112,7 @@
       "id": "cx",
       "label": "-1/-2 Cancel requested",
       "value": "-1, -2",
-      "doc": "A cancel or abort request is stored in action_state and is handled on the next call. Handled at the top of the next call: close the popup if one is open, free the record."
+      "doc": "A cancel or abort request is stored in action_state. The top of the next call handles it: close the popup if one is open, free the record."
     },
     {
       "id": "freed",
@@ -127,7 +127,7 @@
       "to": "cx",
       "event": "cancel",
       "src": "he_RunSchutzgeldDialog:12",
-      "doc": "Someone outside the handler asks the action to stop: the game cancels it (-1) or the entity's actions are cleared (-2)."
+      "doc": "Code outside the handler requests a stop: the game cancels it (-1) or the entity's actions are cleared (-2)."
     },
     {
       "from": "cx",
@@ -187,7 +187,7 @@
         "he_FreeAction"
       ],
       "src": "he_RunSchutzgeldDialog:12",
-      "doc": "The collector's demand or the building vanished while the player was reading: the message box is closed without an answer."
+      "doc": "The collector's demand or the building vanished while the player was reading: the box closes without an answer."
     },
     {
       "from": "s1",

@@ -93,7 +93,7 @@
       "id": "closed",
       "label": "Closed",
       "kind": "final",
-      "doc": "The button row is done. The player either finished a graveyard sub dialog or cancelled. The function returns nothing. The form is left to the caller."
+      "doc": "The player finished a graveyard sub dialog or cancelled. The function returns nothing and leaves the form to the caller."
     }
   ],
   "transitions": [
@@ -110,7 +110,7 @@
         "d2_CreateButtonRow",
         "d2_SetElementEnabled"
       ],
-      "doc": "The two buttons are created. The second one is greyed out when the caller's state value is 3, whose meaning is unknown here."
+      "doc": "The two buttons are created, the second greyed out when the caller's state value is 3 (meaning unknown here)."
     },
     {
       "from": "menu",
@@ -135,7 +135,7 @@
         "d2_SetFormVisibility",
         "d2_ShowGraveyardConfirm"
       ],
-      "doc": "The graveyard form is hidden while the confirm dialog runs. The form is shown again afterwards in both cases. If the player completed the dialog (it returned 1), the menu closes on the next frame."
+      "doc": "The graveyard form is hidden while the confirm dialog runs and shown again afterwards in both cases. If the player completed it (it returned 1), the menu closes on the next frame."
     },
     {
       "from": "menu",
@@ -151,7 +151,7 @@
         "d2_SetFormVisibility",
         "d2_RunRentGraveDialog"
       ],
-      "doc": "The graveyard form is hidden while the rent grave dialog runs. The form is shown again afterwards in both cases. If the player completed the dialog (it returned 1), the menu closes on the next frame."
+      "doc": "The graveyard form is hidden while the rent grave dialog runs and shown again afterwards in both cases. If the player completed it (it returned 1), the menu closes on the next frame."
     },
     {
       "from": "menu",

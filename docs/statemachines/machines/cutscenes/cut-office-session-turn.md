@@ -88,7 +88,7 @@ stateDiagram-v2
 | `human` | input | bool | 1 |  | The member is a human player. |
 | `guest` | input | bool | 0 |  | The person only attends and has no vote (slot field +0x9c). |
 | `holds_office` | input | bool | 1 |  | The person's record is found (gm_LookupEntityRecordById of slot field +0x10) and he holds an office (byte +0x166 not 0). |
-| `blocked` | input | bool | 0 |  | Byte +0x1b1 of the person is above 0. It is the block counter that cm_ExBlockCharacter adds to (cm_SendBlockCharacter, used for prison sentences); a blocked person does not vote. |
+| `blocked` | input | bool | 0 |  | Byte +0x1b1 of the person is above 0. cm_ExBlockCharacter adds to this block counter (cm_SendBlockCharacter, used for prison sentences); a blocked person does not vote. |
 | `parties_exist` | input | bool | 1 |  | The office holder in question and the one who made the motion both exist. |
 | `may_vote` | input | bool | 1 |  | The own office entitles the person to vote on the vacant one. |
 | `choice` | input | int | 0 | 0..100000 | Vote: 0 yes, 1 no, 2 abstention for a removal; the chosen candidate for an election. |

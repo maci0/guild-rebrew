@@ -108,7 +108,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Building menu (construct a new building)](ui-d2-building-menu.md): Build menu of the town view. The left window holds category buttons, the right window the buildable types of the selected category with their price. Clicking an affordable type hides the form and starts placement; a placed building sends command 0x0d and closes the menu.
+- [Building menu (construct a new building)](ui-d2-building-menu.md): Build menu of the town view. The left window holds category buttons, the right window the selected category's buildable types with prices. Clicking an affordable type hides the form and starts placement; a placed building sends command 0x0d and closes the menu.
 - [World HUD chimney smoke phase](ui-d2-world-hud-smoke-phase.md): Local phase counter of the town view loop that switches building smoke scripts off outside opening hours and on inside them. It only advances; after one full day cycle it stays in phase 3.
 
 ## Notes

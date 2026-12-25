@@ -206,7 +206,7 @@
         "ran = 0"
       ],
       "src": "0x0048cdda",
-      "doc": "The best sale good has no positive value, so there is no reason to sell."
+      "doc": "The best sale good has no positive value, so nothing is worth selling."
     },
     {
       "from": "idle",

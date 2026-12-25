@@ -219,7 +219,7 @@
     {
       "id": "object",
       "label": "In d2_EnterBuildingObjekt",
-      "doc": "The player clicked an upgrade that is already built and visits that object. d2_EnterBuildingObjekt is called with the object name \"ob_\" plus the upper case prototype name."
+      "doc": "The player clicked a built upgrade and visits that object. d2_EnterBuildingObjekt is called with \"ob_\" plus the upper case prototype name."
     },
     {
       "id": "closed",
@@ -330,7 +330,7 @@
         "d2_EnterBuildingObjekt"
       ],
       "src": "0x0059afe1",
-      "doc": "The upgrade is already built and is an object one can step up to, so the camera goes to that object."
+      "doc": "The upgrade is already built and is an object one can step up to, so the camera goes there."
     },
     {
       "from": "node",
@@ -482,7 +482,7 @@
     }
   ],
   "notes": [
-    "Transitions were read from the GOLDTL native code; the C body in the repository agrees with the native control flow where it was compared.",
+    "Transitions were read from the GOLDTL native code; where compared, the repository's C body agrees with its control flow.",
     "A node click refused by the tutorial (event 0x2b returns 0) skips the diagram update of that frame.",
     "The log markers around a purchase use the string \"upgrade\".",
     "For the visited building, tutorial input 0x11 with phase 0 is sent at 0x0059aa4a before the root query. The exits for a missing root object (0x0059aaa6) and a failed diagram (0x0059aade) return without the phase 1 input and without clearing d2_HudTreasuryCitySlot.",

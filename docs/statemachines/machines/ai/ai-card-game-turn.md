@@ -37,7 +37,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Evaluating the hand |  | initial | The seat's cards are counted by rank and suit. |  |
-| Card replaced |  | normal | The player has thrown away a hand card and drawn a new one. gm_ReplaceCardSlot put it in the chosen position. |  |
+| Card replaced |  | normal | The player has replaced a hand card with a new one, which gm_ReplaceCardSlot put in the chosen position. |  |
 | Hand kept |  | normal | Both hand cards fit the plan; no card is replaced. |  |
 
 ## Transitions
@@ -76,7 +76,7 @@ stateDiagram-v2
 
 ## Notes
 
-- The variable 'move' is not reset between the two seats (ai_PlayCardGameTurn:20), so when the second seat decides to keep its hand, the first seat's move is applied to it again. The function is RELOC matched in all editions (GOLD 0x004a77e0, GOLDDETL 0x00495c50). The model handles one seat and does not carry the stale value.
+- 'move' is not reset between the two seats (ai_PlayCardGameTurn:20), so when the second seat keeps its hand, the first seat's move is applied to it again. The function is RELOC matched in all editions (GOLD 0x004a77e0, GOLDDETL 0x00495c50). The model handles one seat and does not carry the stale value.
 - The suit counting loop overwrites the first four rank counts (ai_PlayCardGameTurn:54); the counts are not used afterwards.
 - The strategy field (seat +0x2c, recs[k].f24 at game +0x30 + k * 0x34) is set to 0 by gm_ResetCardGameRound (RELOC, GOLDTL 0x004a6ea0; gm_ResetCardGameRound:24,27) at the start of every round, after gm_InitCardGame has cleared the whole game record. No other card game function (GOLDTL 0x004a6bb0..0x004a7b3c) and no store in d2_RunCardGameDialog (GOLDTL 0x005e6e00, native checked for +0x2c, +0x30, +0x64 and +0x98 stores) writes it. So every NPC plays strategy 0 (a random choice of first card, second card or the gm_ReplaceCardSlot index 2); strategies 1 to 3 are unreachable in the shipped game, and whether they were meant for difficulty or character cannot be told from the code.
 - The surrounding round is documented in game-rules/card-game-round (state 6, AI turn).

@@ -5,7 +5,7 @@
   "parent": "action-record-lifecycle",
   "subsystem": "actions",
   "kind": "fsm",
-  "summary": "Runs action kind 8. Workers of a building search for a good. he_StartSuchen sets the due time four hours plus up to 59 minutes after the start. When it is due the found amount is credited through cm_SendSellObjekt, the owner is told and the workers are released. Kind 0x08 is HE_VORKOMMEN_SUCHEN (search for deposits) in he_ActionNames.",
+  "summary": "Runs action kind 8 (0x08, HE_VORKOMMEN_SUCHEN, search for deposits, in he_ActionNames). Workers of a building search for a good. he_StartSuchen sets the due time four hours plus up to 59 minutes after the start. When due, the found amount is credited through cm_SendSellObjekt, the owner is told and the workers are released.",
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
@@ -82,7 +82,7 @@
       "id": "cx",
       "label": "-1/-2 Cancel requested",
       "value": "-1, -2",
-      "doc": "A cancel or abort request is stored in action_state and is handled on the next call. Every entity slot whose assigned action is this record is released with he_AssignActionSlot(0, ...), then the record is freed."
+      "doc": "A cancel or abort request is stored in action_state. The next call releases every entity slot whose assigned action is this record with he_AssignActionSlot(0, ...), then frees the record."
     },
     {
       "id": "freed",
@@ -97,7 +97,7 @@
       "to": "cx",
       "event": "cancel",
       "src": "he_RunSuchen:57",
-      "doc": "Someone outside the handler asks the action to stop: the game cancels it (-1) or the entity's actions are cleared (-2)."
+      "doc": "Code outside the handler requests a stop: the game cancels it (-1) or the entity's actions are cleared (-2)."
     },
     {
       "from": "cx",

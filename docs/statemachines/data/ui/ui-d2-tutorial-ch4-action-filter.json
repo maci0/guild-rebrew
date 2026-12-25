@@ -5,7 +5,7 @@
   "parent": "ui-d2-tutorial-lesson",
   "subsystem": "ui",
   "kind": "fsm",
-  "summary": "Event filter used by three chapter 4 lessons. The player must open the panel of an own building of a given category, buy one of a few listed upgrades there (event 0x2b from the tech tree dialog) and close the panel. A flag remembers that the upgrade was bought.",
+  "summary": "Event filter of three chapter 4 lessons. The player must open the panel of an own building of a given category, buy one of a few listed upgrades there (event 0x2b from the tech tree dialog) and close the panel. A flag remembers the purchase.",
   "stateVar": "d2_TutorialState[1]",
   "sources": [
     {

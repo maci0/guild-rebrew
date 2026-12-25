@@ -105,7 +105,7 @@
       "id": "visible",
       "label": "Header shown",
       "value": "2",
-      "doc": "The lane holds two or more slots. The header is centered over the window and placed in the lane's row, showing image 0x741 + count."
+      "doc": "The lane holds two or more slots. The header is centered over the window in the lane's row, showing image 0x741 + count."
     }
   ],
   "transitions": [
@@ -206,7 +206,7 @@
         "shown = -1"
       ],
       "src": "d2_ResetBuildingUiSlots:7",
-      "doc": "A panel opens: the lane forgets its header id so the next pass creates a new element in the new form."
+      "doc": "A panel opens: the lane forgets its header id so the next pass creates one in the new form."
     },
     {
       "from": "visible",

@@ -249,7 +249,7 @@
         "unzReadCurrentFile",
         "m_FreeTracked"
       ],
-      "doc": "Target lies behind: the member is closed and opened again, which rewinds it, then bytes up to the target are read and thrown away.",
+      "doc": "Target lies behind: the member is closed and reopened, which rewinds it, then bytes up to the target are read and discarded.",
       "src": "vfs_fseek:32"
     },
     {

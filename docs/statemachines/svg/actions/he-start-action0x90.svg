@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 669 406" width="669" height="406" role="img" aria-labelledby="t d" data-machine="he-start-action0x90" data-key="a06af88d3095" data-body="0 74 669 332">
-<title id="t">Action 0x90: create decision</title><desc id="d">Create handler of action kind 0x90, the cemetery's &quot;fog of horror&quot;. Only one such action may exist per target building; otherwise the action spawns a kind 0x91 action, the acting house pays action points and the action is armed. Create step of the parent machine action-0x90-building-aura.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 669 406" width="669" height="406" role="img" aria-labelledby="t d" data-machine="he-start-action0x90" data-key="bc3a46e8991f" data-body="0 74 669 332">
+<title id="t">Action 0x90: create decision</title><desc id="d">Create handler of action kind 0x90, the cemetery's &quot;fog of horror&quot;. Only one such action may exist per target building; otherwise the action spawns a kind 0x91 action, the acting house pays action points and the action is armed. Create step of action-0x90-building-aura.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

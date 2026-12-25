@@ -4,7 +4,7 @@ Generated from [`data/cutscenes/cut-combat-busy-loops.json`](../../data/cutscene
 
 [Atlas](../../README.md) / [cutscenes](README.md) / [All systems of the game](../app/game-systems.md) / [Cutscenes overview](cutscenes-overview.md) / [Combat cutscene (Kampf) main sequence](cut-combat-cutscene.md)
 
-Two small waiting loops for a battle. One runs until all movements, bombs and pot grenades have finished. The other runs for a fixed time and can be ended with a right click.
+Two small waiting loops for a battle. One runs until all movements, bombs and pot grenades have finished, the other for a fixed time unless ended with a right click.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/cut-combat-busy-loops)
 

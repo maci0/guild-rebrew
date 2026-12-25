@@ -48,7 +48,7 @@ stateDiagram-v2
 | 2 | Box open | btn2 |  | Not shown | The player confirms. The caller gets the chosen button number, so any nonzero value means yes. | `result = sel + 1`<br>`locked = 0` | `d2_ClearRadioGroup` `d2_DestroyForm` | `d2_ShowModalMessageBox:88` |
 | 3 | Box open | btn1 |  | Not shown | The player cancels with the cancel button or Escape; the caller gets 0, meaning no. | `result = 0`<br>`locked = 0` | `d2_ClearRadioGroup` `d2_DestroyForm` | `d2_ShowModalMessageBox:92` |
 | 4 | Box open | rmb |  | Not shown | The result keeps its value, 0 unless a button fired in the same frame. | `locked = 0` | `d2_ClearRadioGroup` `d2_DestroyForm` | `d2_ShowModalMessageBox:96` |
-| 5 | Box open | timeout | `(flags & 4) != 0` | Not shown | The box was opened with the auto close flag and its 500 game ticks are over, so it disappears by itself. | `locked = 0` | `d2_ClearRadioGroup` `d2_DestroyForm` | `d2_ShowModalMessageBox:106` |
+| 5 | Box open | timeout | `(flags & 4) != 0` | Not shown | The box was opened with the auto close flag and closes itself because its 500 game ticks are over. | `locked = 0` | `d2_ClearRadioGroup` `d2_DestroyForm` | `d2_ShowModalMessageBox:106` |
 
 ## Events
 

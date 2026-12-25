@@ -51,7 +51,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 Slot free | create |  | Slot in use | A dialog or HUD part created a control in this slot. That happens outside this function. | `teardown = 0`<br>`resourceReleased = 0`<br>`selectionCleared = 0` |  | `d2_DestroyElement:11` |
-| 1 | 0 Slot free | destroy |  | 0 Slot free | The slot holds no control, so there is nothing to destroy. |  |  | `d2_DestroyElement:11` |
+| 1 | 0 Slot free | destroy |  | 0 Slot free | The slot holds no control, so nothing is destroyed. |  |  | `d2_DestroyElement:11` |
 | 2 | Slot in use | destroy |  | switch (kind) | Slot in use: read the kind and enter the switch. | `teardown = 0`<br>`resourceReleased = 0`<br>`selectionCleared = 0` |  | `d2_DestroyElement:14` |
 | 3 | switch (kind) | automatic | `kind == 0x43` | Common release | Text control: free the buffer at +0x88 when present. | `teardown = 1` | `m_FreeTracked` | `d2_DestroyElement:16` |
 | 4 | switch (kind) | automatic | `kind == 4` | Common release | Animation control: release the animation slot in +0x88. | `teardown = 2` | `d2_ClearAnimationSlot` | `d2_DestroyElement:21` |
@@ -88,7 +88,7 @@ stateDiagram-v2
 
 ## Notes
 
-- The Z order loop scans indices 0 to capacity - 2, so the test for the last index inside the loop can never be true.
+- The Z order loop scans indices 0 to capacity - 2, so its test for the last index can never be true.
 - The child list search never fails safely: when the id is not in the parent's list the loop ends with i = n, the decrement makes it n - 1, and the code removes the last child id and decrements the count anyway (d2_DestroyElement:57-65). When the id is found, the memmove copies (n - i) entries, one more than remain after it.
 - The names of kinds 4 and 0x41 are inferred from the teardown calls. control_kinds.h names only 9, 0x40, 0x43, 0x46 and 0x47.
 - Same code in GOLDDETL (0x0045e930). GOLD uses d2_DestroyElement (0x0046e700, RELOC, so its C body is proven), which has the same switch with three differences: kind 0x45 also has a teardown (d2_ReleaseSurface of the surface at +0x98), kind 0x47 frees a buffer at +0x7c with m_FreeTracked and clears it instead of releasing a surface at +0x8c, and the Z order stack holds 0x300 entries (last index 0x2ff, which the loop also cannot reach). The common part (resource reference for kinds below 0x40, child list removal, dirty rectangle, highest id update, slot clear) is the same.

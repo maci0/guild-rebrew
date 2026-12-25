@@ -5,7 +5,7 @@
   "parent": "game-core-overview",
   "subsystem": "game-core",
   "kind": "lifecycle",
-  "summary": "Life of one record in lpObjekteINST (0x5008 records of 0x43 bytes). Objekte are goods, rooms, storage areas, carts and other things that hang in a tree below a building, a character slot or another object. The record's type word is 0 while free. Amount changes go through gm_AddObjekt, gm_SubObjekt and gm_SubObjectNoKill.",
+  "summary": "Life of one record in lpObjekteINST (0x5008 records of 0x43 bytes). Objekte are goods, rooms, storage areas, carts and other things in a tree below a building, a character slot or another object. The type word is 0 while free. gm_AddObjekt, gm_SubObjekt and gm_SubObjectNoKill change amounts.",
   "stateVar": "*(unsigned short*) record (type id, 0 = free)",
   "sources": [
     {

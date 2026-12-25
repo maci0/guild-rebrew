@@ -123,7 +123,7 @@
         "gm_RandomMod",
         "gm_AddTime"
       ],
-      "doc": "The workers are sent to search and will be back in 7 and a half to 8 hours. The request time (+0x44) is copied to +0x52 and +0x60, then 7 hours and 30 + gm_RandomMod(0x1e) minutes are added to +0x52.",
+      "doc": "The workers are sent to search and return in 7 and a half to 8 hours. The request time (+0x44) is copied to +0x52 and +0x60, then 7 hours and 30 + gm_RandomMod(0x1e) minutes are added to +0x52.",
       "src": "he_StartResourceSuchen:5"
     },
     {
@@ -215,7 +215,7 @@
         "he_AssignActionSlot",
         "he_FreeAction"
       ],
-      "doc": "The search was broken off and the workers are free for other work. The action slot of every entity that points at this record is cleared, then the record is freed.",
+      "doc": "The search was broken off and the workers are free. The action slot of every entity that points at this record is cleared, then the record is freed.",
       "src": "he_RunResourceSuchen:103"
     },
     {

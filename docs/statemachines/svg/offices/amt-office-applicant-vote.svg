@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 491 656" width="491" height="656" role="img" aria-labelledby="t d" data-machine="amt-office-applicant-vote" data-key="5e27f247ed93" data-body="0 74 491 582">
-<title id="t">AI vote among applicants for a vacant seat</title><desc id="d">Fills one vacant seat that has applicants. A single applicant is appointed directly. With several applicants the holders of the group who rank next to the seat vote through ai_SelectOfficeCandidate. A unique leader wins, a tie is broken by a random pick among the tied leaders.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 491 656" width="491" height="656" role="img" aria-labelledby="t d" data-machine="amt-office-applicant-vote" data-key="cee4cb12be5a" data-body="0 74 491 582">
+<title id="t">AI vote among applicants for a vacant seat</title><desc id="d">Fills one vacant seat that has applicants. A single applicant is appointed directly. With several, the holders of the group who rank next to the seat vote through ai_SelectOfficeCandidate. A unique leader wins; a random pick breaks a tie among the leaders.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

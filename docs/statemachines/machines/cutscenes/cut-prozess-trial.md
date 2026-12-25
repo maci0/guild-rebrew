@@ -142,8 +142,8 @@ stateDiagram-v2
 ## Sub-machines
 
 - [Carrying out a sentence](cut-prozess-punishment.md): Turns the sentence of the judge into consequences for the convicted person. The hosting machine sends the needed commands.
-- [Computer decisions in court](cut-prozess-ai-choice.md): Answers the questions of the trial for a computer character. The phase of the trial selects the rule of thumb that is used.
-- [Questions to a human in court](cut-prozess-prompt.md): Shows the decision dialog that fits the current phase of the trial to the human player who has to decide. A bar counts down 1500 ticks; when it runs out the default answer counts.
+- [Computer decisions in court](cut-prozess-ai-choice.md): Answers the questions of the trial for a computer character. The phase of the trial selects the rule of thumb.
+- [Questions to a human in court](cut-prozess-prompt.md): Shows the human player who has to decide the dialog that fits the current phase of the trial. A bar counts down 1500 ticks; when it runs out the default answer counts.
 - [Summons to court](cut-prozess-notify.md): One hour before a trial the host checks whether all parties can come. If so, the human players among them get a summons. If not, they learn why the trial is cancelled and the crime returns to its former state.
 - [Torture during a trial (Folter)](cut-prozess-torture.md): The accuser picks an instrument, the torturer may secretly go easy on the defendant, and then the pain of each round is added up. The defendant confesses when the total passes his endurance or a single round is too much for him.
 

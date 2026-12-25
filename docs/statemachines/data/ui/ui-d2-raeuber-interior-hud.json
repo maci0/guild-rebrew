@@ -147,7 +147,7 @@
     {
       "id": "menu",
       "label": "HUD loop",
-      "doc": "The room is on screen. The player can click its objects and contact points, each of which opens its own dialog. Frame mask 0x67fff. d3_UpdateBuildingInteriorState runs every frame before the click test."
+      "doc": "The player can click the room's objects and contact points, each of which opens its own dialog. Frame mask 0x67fff. d3_UpdateBuildingInteriorState runs every frame before the click test."
     },
     {
       "id": "closed",
@@ -266,7 +266,7 @@
       "calls": [
         "d2_RunWorkerTrainingDialog"
       ],
-      "doc": "Opens the worker training dialog. Why the rest spot shares this dialog with the two training objects is not clear from this file."
+      "doc": "Opens the worker training dialog. Why the rest spot shares it with the two training objects is not clear here."
     },
     {
       "from": "menu",
@@ -347,8 +347,8 @@
     }
   ],
   "notes": [
-    "Status text names were read from the GOLDTL string pushes at 0x0059de6a to 0x0059df9d. The C file refers to them by address only.",
-    "Handles are kept across frames, so a handle registered in an earlier frame can still match after its flag bit clears. The guards model the currently registered case.",
-    "The click chain is an else-if chain in the order lager, gelage, transport, ausruesten, training, auf lauer, angriff, schutzgeld, ausspionieren, raubueberfall."
+    "Status text names were read from the GOLDTL string pushes at 0x0059de6a to 0x0059df9d. The C file only has their addresses.",
+    "Handles are kept across frames, so an earlier registration can still match after its flag bit clears. The guards model the currently registered case.",
+    "The click tests form an else-if chain: lager, gelage, transport, ausruesten, training, auf lauer, angriff, schutzgeld, ausspionieren, raubueberfall."
   ]
 }

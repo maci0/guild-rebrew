@@ -84,7 +84,7 @@
     {
       "id": "reset",
       "label": "Dialog clears the action",
-      "doc": "d2_ResetSelectionAndInput, or a dialog body before its loop or after it handled a click, writes -1 so the same click is not handled twice."
+      "doc": "d2_ResetSelectionAndInput, or a dialog body before its loop or after handling a click, writes -1 so no click is handled twice."
     }
   ],
   "initial": "none",

@@ -183,7 +183,7 @@
         "m_ShutdownAllocator",
         "ShutdownClientLogAndErrorHandler"
       ],
-      "doc": "No Direct3D 8.1 device can be created, for example on a machine without a suitable graphics card. The failure text is reported and the base services are shut down at once.",
+      "doc": "No Direct3D 8.1 device can be created, for example without a suitable graphics card. The failure text is reported and the base services are shut down at once.",
       "src": "main_CreateGameWindowAndDevice:88"
     },
     {

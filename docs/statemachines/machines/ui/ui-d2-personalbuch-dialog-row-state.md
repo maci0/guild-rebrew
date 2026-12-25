@@ -51,8 +51,8 @@ stateDiagram-v2
 | 3 | 2 Hire pending | frame | `has_record` | 1 Occupied | The hired worker has arrived and takes the place. | `has_portrait = 1` |  | `0x005b95dc` |
 | 4 | 2 Hire pending | frame | `hire_action` | 2 Hire pending | The hire is still in progress; the pending text stays. |  |  | `0x005b967c` |
 | 5 | 2 Hire pending | frame |  | 0 Empty | The hire action ended without a worker arriving; the place is shown vacant again. |  |  | `0x005b9720` |
-| 6 | 1 Occupied | frame | `has_record` | 1 Occupied | The place stays filled and the relation bar is updated. If another worker moved into this place, the old portrait, gauge and extra elements are destroyed first (0x005b9448) and rebuilt. | `has_portrait = 1` | `d2_DestroyElement` `gm_GetEntityRelation` `d2_SetElementValue` | `0x005b9522` |
-| 7 | 1 Occupied | frame | `hire_action` | 2 Hire pending | The worker left and a replacement hire is already running; the row switches to the pending text. The old elements were destroyed by the changed record check at 0x005b9448. | `has_portrait = 0` |  | `0x005b967c` |
+| 6 | 1 Occupied | frame | `has_record` | 1 Occupied | The place stays filled and the relation bar is updated. If another worker moved in, the old portrait, gauge and extra elements are first destroyed (0x005b9448), then rebuilt. | `has_portrait = 1` | `d2_DestroyElement` `gm_GetEntityRelation` `d2_SetElementValue` | `0x005b9522` |
+| 7 | 1 Occupied | frame | `hire_action` | 2 Hire pending | The worker left and a replacement hire is already running; the row switches to the pending text. The changed record check at 0x005b9448 destroyed the old elements. | `has_portrait = 0` |  | `0x005b967c` |
 | 8 | 1 Occupied | frame |  | 0 Empty | The worker left (dismissed, died or reassigned); portrait and bar are removed and the place is vacant. | `has_portrait = 0`<br>`relation_value = 0` | `d2_DestroyElement` `d2_SetLabelText` | `0x005b9720` |
 
 ## Events

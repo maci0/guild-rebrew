@@ -4,7 +4,7 @@ Generated from [`data/game-rules/town-season-price-update.json`](../../data/game
 
 [Atlas](../../README.md) / [game-rules](README.md) / [All systems of the game](../app/game-systems.md) / [Game rules overview](game-rules-overview.md) / [Rounds, time and weather](map-game-rules-time.md) / [Round change update](round-update.md)
 
-gm_UpdateTownSeasonPrices refreshes the goods table of one town. It reads the size of the town for the current date from a curve of yearly points, then moves basis stock, supply and price of all 85 goods, and on the host refreshes what is on offer.
+gm_UpdateTownSeasonPrices refreshes one town's goods table. It reads the town's size for the current date from a curve of yearly points, then moves basis stock, supply and price of all 85 goods, and on the host refreshes what is on offer.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/town-season-price-update)
 

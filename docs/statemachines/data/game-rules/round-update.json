@@ -156,7 +156,7 @@
     {
       "id": "disc-prompt",
       "label": "Insert disc prompt",
-      "doc": "A modal box (text 0x79) asks for the game disc and is shown again every second until the disc is found."
+      "doc": "A modal box (text 0x79) asks for the game disc and reappears every second until the disc is found."
     },
     {
       "id": "season-prices",
@@ -179,7 +179,7 @@
       "id": "owner-pass",
       "label": "Building pass for every owner",
       "machine": "owner-building-round-pass",
-      "doc": "For each living character: upkeep of the buildings he owns, wages for his workers, worker mood and the emptying of cash boxes."
+      "doc": "For each living character: upkeep of his buildings, his workers' wages and mood, and the emptying of cash boxes."
     },
     {
       "id": "people-pass",
@@ -441,7 +441,7 @@
         "hst_ShowDueHistoryScroll",
         "gm_ApplyHourlyEntityUpdates"
       ],
-      "doc": "When the round forms may be shown, a history scroll is shown if one is due for this year (argument 1 on the host, 0 on a client); the host applies the hourly character updates, and the next round starts.",
+      "doc": "When the round forms may be shown, any history scroll due this year is shown (argument 1 on the host, 0 on a client); the host applies the hourly character updates, and the next round starts.",
       "src": "gm_RunRoundUpdate:197"
     },
     {
@@ -456,7 +456,7 @@
         "main_PlayOutroMovie",
         "gm_ApplyHourlyEntityUpdates"
       ],
-      "doc": "The outro movie plays and the game loop is told to exit. No history scroll follows, but the host still applies the hourly character updates before the function returns.",
+      "doc": "The outro movie plays and the game loop is told to exit. No history scroll follows, but the host still applies the hourly character updates before returning.",
       "src": "gm_RunRoundUpdate:194"
     }
   ],

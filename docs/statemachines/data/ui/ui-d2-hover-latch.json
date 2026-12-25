@@ -99,7 +99,7 @@
       "calls": [
         "io_ClearInputButtonFlags"
       ],
-      "doc": "The player let go of the button. The pending right click is discarded so that reading a tooltip does not also close the dialog.",
+      "doc": "The player released the button. The pending right click is discarded so that reading a tooltip does not also close the dialog.",
       "src": "d2_UpdateMouseHoverAndScroll:31"
     },
     {

@@ -68,7 +68,7 @@ stateDiagram-v2
 | 0 | Idle | call | `!first_request_value_positive` | Idle | The most wanted resource has no positive value, so there is no reason to buy. | `ret = 0`<br>returns `0` |  | `0x0048c5da` |
 | 1 | Idle | call | `first_request_quantity == 0` | Idle | The most wanted resource is needed in quantity zero; nothing to buy. | `ret = 0`<br>returns `0` |  | `0x0048c5e6` |
 | 2 | Idle | call |  | Cart loop | There is something worth buying; the master goes through its carts. | `cart_index = 0`<br>`msg_type = 0`<br>`msg_skip = 0`<br>`ret = 0` | `gm_CollectBuildingStock` | `0x0048c5ff` |
-| 3 | Cart loop | automatic | `cart_index >= cart_count` | Idle | Every cart of the warehouse is on its way, in repair or left at home, so the master is done. The routine returns 1. | `ret = 1`<br>returns `1` |  | `0x0048cd93` |
+| 3 | Cart loop | automatic | `cart_index >= cart_count` | Idle | Every cart of the warehouse is on its way, in repair or left at home, so the routine returns 1. | `ret = 1`<br>returns `1` |  | `0x0048cd93` |
 | 4 | Cart loop | cart |  | Check cart | The next cart is looked at with an empty message. | `msg_type = 0`<br>`msg_skip = 0` |  | `0x0048c620` |
 | 5 | Check cart | automatic | `cart_byte12 < 0x21` | Send kind 0x10 message | The cart's condition is below 33: it is sent to repair (Objekt-Reparatur, action 0x10) instead of trading. |  |  | `0x0048c63c` |
 | 6 | Check cart | automatic |  | Sell the cart's load | The cart is fit for a trip. It is marked to be skipped when more trade trips run than the town allows. | `msg_skip = active_trades > max_trades` | `he_CountActiveTradeActions` `ai_GetMaxActiveTradeActions` `gm_CalcEntityInventoryStats` `gm_QueryEntities` | `0x0048c705` |

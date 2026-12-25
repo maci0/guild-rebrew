@@ -44,7 +44,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | No buffer | `err_TraceStackBase == 0` | initial | No context stack exists (before client start and after exit). Pushing or popping here stops in the debugger. |  |
-| Buffer allocated | `err_TraceStackBase != 0` | normal | Game code can push a note about what it is about to do and pop it when done. The depth shows how many notes are open. |  |
+| Buffer allocated | `err_TraceStackBase != 0` | normal | Game code can push a note about its next step and pop it when done. The depth shows how many notes are open. |  |
 
 ## Transitions
 
@@ -56,7 +56,7 @@ stateDiagram-v2
 | 3 | Buffer allocated | alloc | `count == 0` | Buffer allocated | A request for zero frames is refused, also when a stack already exists. | `ret = -1`<br>`trap = 0` |  | `tr_AllocTraceBuffer:10` |
 | 4 | Buffer allocated | alloc |  | Buffer allocated | A second allocation is refused. The existing stack stays in use. | `ret = -2`<br>`trap = 0` |  | `tr_AllocTraceBuffer:13` |
 | 5 | No buffer | push |  | No buffer | Top and end are both 0, so the full check fires. | `trap = 1` |  | `PushErrorContext:3` |
-| 6 | Buffer allocated | push | `depth >= capacity` | Buffer allocated | More than the reserved number of notes are open at once. This is a programming error and stops in the debugger. | `trap = 1` |  | `PushErrorContext:3` |
+| 6 | Buffer allocated | push | `depth >= capacity` | Buffer allocated | More notes than reserved are open at once. This programming error stops in the debugger. | `trap = 1` |  | `PushErrorContext:3` |
 | 7 | Buffer allocated | push |  | Buffer allocated | The game notes what it is about to do. Stores line at +0x70, up to 0x2f bytes of msg at +0xe and of module at +0x3e. | `depth++`<br>`trap = 0` |  | `PushErrorContext:24` |
 | 8 | No buffer | pop |  | No buffer | A pop without any stack is a programming error and stops in the debugger. | `trap = 1` |  | `PopErrorContext:21` |
 | 9 | Buffer allocated | pop | `depth > 0` | Buffer allocated | The noted step went well, so its note is erased. Clears the two text fields and the line of the popped frame. | `depth--`<br>`trap = 0` |  | `PopErrorContext:4` |

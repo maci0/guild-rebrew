@@ -4,7 +4,7 @@ Generated from [`data/cutscenes/cut-combat-thrown-weapon.json`](../../data/cutsc
 
 [Atlas](../../README.md) / [cutscenes](README.md) / [All systems of the game](../app/game-systems.md) / [Cutscenes overview](cutscenes-overview.md) / [Combat cutscene (Kampf) main sequence](cut-combat-cutscene.md) / [Battle screen loop](cut-combat-tactical-loop.md) / [One attack of a fighter](cut-combat-attack.md)
 
-Last step of a throw. A bomb or a pot grenade appears in the world and the host takes one piece from the stock of the thrower.
+Last step of a throw. A bomb or a pot grenade appears in the world and the host takes one piece from the thrower's stock.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/cut-combat-thrown-weapon)
 

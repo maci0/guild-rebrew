@@ -136,7 +136,7 @@
     {
       "id": "dispatch",
       "label": "Dispatch by id",
-      "doc": "The server applies the command to its own copy of the world. This is the authoritative decision whether the player's action is allowed. cm_CommandDispatchTable[type](pkt, 0).",
+      "doc": "The server applies the command to its own copy of the world, which decides authoritatively whether the player's action is allowed. cm_CommandDispatchTable[type](pkt, 0).",
       "machine": "cm-command-dispatch"
     },
     {
@@ -360,7 +360,7 @@
   "notes": [
     "A failed srv_PutConnSCommand makes the function return -1 at once (cm_ProcessCommandQueue:91,100,117).",
     "SERVERDE indexes the per slot queue tables by slot number instead of walking a pointer (cm_ProcessCommandQueue:18-26). The logic is the same.",
-    "The server passes a null result pointer, so handlers never write a status record there. The client that issued the command runs the same command again when it comes back and fills its own status slot.",
+    "The server passes a null result pointer, so handlers never write a status record there. The client that issued the command runs it again when it comes back and fills its own status slot.",
     "Unlike the client walker, the server does not test fragment chains here.",
     "The dispatch table cm_CommandDispatchTable has 106 entries (types 0 to 0x69). The handlers belong to the command slice.",
     "held is a local that starts at 0 for every slot and every call, so a group whose end marker has not arrived is examined again on the next call.",

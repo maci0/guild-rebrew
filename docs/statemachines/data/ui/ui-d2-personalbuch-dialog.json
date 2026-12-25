@@ -31,7 +31,7 @@
       "init": 2,
       "min": 0,
       "max": 12,
-      "doc": "Number of staff slots the building reported in the previous frame (nSlots from gm_CollectBuildingObjectSlots). The bonus is divided by this number."
+      "doc": "Number of staff slots the building reported in the previous frame (nSlots from gm_CollectBuildingObjectSlots), the divisor of the bonus."
     },
     {
       "name": "bonus_amount",
@@ -61,7 +61,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "A manager is displayed in the gauge on page 1. The manager gauge holds a record: the record from gm_FindBuildingOwner is not the local player's slot and its byte +8 is nonzero."
+      "doc": "The manager gauge on page 1 holds a record: the record from gm_FindBuildingOwner is not the local player's slot and its byte +8 is nonzero."
     },
     {
       "name": "manager_row_state",
@@ -339,7 +339,7 @@
         "d2_UpdateGauge",
         "d2_ClearGauge"
       ],
-      "doc": "An idle frame: the book stays open, page buttons are served and the manager gauge and worker rows are refreshed from the building's current staff."
+      "doc": "An idle frame: page buttons are served and the manager gauge and worker rows are refreshed from the building's current staff."
     },
     {
       "from": "none",
@@ -374,7 +374,7 @@
       "event": "click-manager-row",
       "guard": "!page_turning",
       "src": "0x005b8fdf",
-      "doc": "The player clicks the manager place while neither hiring nor firing applies (for example a hire is already pending, gauge row state 2). The action area is cleared and nothing is offered."
+      "doc": "The player clicks the manager place while neither hiring nor firing applies (for example a hire is pending, gauge row state 2). The action area is cleared and nothing offered."
     },
     {
       "from": "none",
@@ -394,7 +394,7 @@
         "io_AppendText",
         "d2_GetWindowListItem"
       ],
-      "doc": "The player selects an employed worker and is offered to dismiss that worker. sel = row index. Text 0x413f with the worker's name creates the dismiss button in window 2 of the row's page. Needs a record and row state 1."
+      "doc": "The player selects an employed worker and may dismiss them. sel = row index. Text 0x413f with the worker's name creates the dismiss button in window 2 of the row's page. Needs a record and row state 1."
     },
     {
       "from": "none",
@@ -473,7 +473,7 @@
         "d2_UpdateGauge",
         "d2_ClearGauge"
       ],
-      "doc": "An idle frame: the book stays open, page buttons are served and the manager gauge and worker rows are refreshed from the building's current staff."
+      "doc": "An idle frame: page buttons are served and the manager gauge and worker rows are refreshed from the building's current staff."
     },
     {
       "from": "hire-offer",
@@ -508,7 +508,7 @@
       "event": "click-manager-row",
       "guard": "!page_turning",
       "src": "0x005b8fdf",
-      "doc": "The player clicks the manager place while neither hiring nor firing applies (for example a hire is already pending, gauge row state 2). The action area is cleared and nothing is offered."
+      "doc": "The player clicks the manager place while neither hiring nor firing applies (for example a hire is pending, gauge row state 2). The action area is cleared and nothing offered."
     },
     {
       "from": "hire-offer",
@@ -528,7 +528,7 @@
         "io_AppendText",
         "d2_GetWindowListItem"
       ],
-      "doc": "The player selects an employed worker and is offered to dismiss that worker. sel = row index. Text 0x413f with the worker's name creates the dismiss button in window 2 of the row's page. Needs a record and row state 1."
+      "doc": "The player selects an employed worker and may dismiss them. sel = row index. Text 0x413f with the worker's name creates the dismiss button in window 2 of the row's page. Needs a record and row state 1."
     },
     {
       "from": "hire-offer",
@@ -607,7 +607,7 @@
         "d2_UpdateGauge",
         "d2_ClearGauge"
       ],
-      "doc": "An idle frame: the book stays open, page buttons are served and the manager gauge and worker rows are refreshed from the building's current staff."
+      "doc": "An idle frame: page buttons are served and the manager gauge and worker rows are refreshed from the building's current staff."
     },
     {
       "from": "fire-offer",
@@ -642,7 +642,7 @@
       "event": "click-manager-row",
       "guard": "!page_turning",
       "src": "0x005b8fdf",
-      "doc": "The player clicks the manager place while neither hiring nor firing applies (for example a hire is already pending, gauge row state 2). The action area is cleared and nothing is offered."
+      "doc": "The player clicks the manager place while neither hiring nor firing applies (for example a hire is pending, gauge row state 2). The action area is cleared and nothing offered."
     },
     {
       "from": "fire-offer",
@@ -662,7 +662,7 @@
         "io_AppendText",
         "d2_GetWindowListItem"
       ],
-      "doc": "The player selects an employed worker and is offered to dismiss that worker. sel = row index. Text 0x413f with the worker's name creates the dismiss button in window 2 of the row's page. Needs a record and row state 1."
+      "doc": "The player selects an employed worker and may dismiss them. sel = row index. Text 0x413f with the worker's name creates the dismiss button in window 2 of the row's page. Needs a record and row state 1."
     },
     {
       "from": "fire-offer",
@@ -761,7 +761,7 @@
       "event": "click-manager-row",
       "guard": "!page_turning",
       "src": "0x005b8fdf",
-      "doc": "The player clicks the manager place while neither hiring nor firing applies (for example a hire is already pending, gauge row state 2). The action area is cleared and nothing is offered."
+      "doc": "The player clicks the manager place while neither hiring nor firing applies (for example a hire is pending, gauge row state 2). The action area is cleared and nothing offered."
     },
     {
       "from": "worker-selected",
@@ -781,7 +781,7 @@
         "io_AppendText",
         "d2_GetWindowListItem"
       ],
-      "doc": "The player selects an employed worker and is offered to dismiss that worker. sel = row index. Text 0x413f with the worker's name creates the dismiss button in window 2 of the row's page. Needs a record and row state 1."
+      "doc": "The player selects an employed worker and may dismiss them. sel = row index. Text 0x413f with the worker's name creates the dismiss button in window 2 of the row's page. Needs a record and row state 1."
     },
     {
       "from": "worker-selected",
@@ -808,7 +808,7 @@
         "io_FormatTextBuffer",
         "d2_ShowModalMessageBox"
       ],
-      "doc": "The player orders the search for a manager. The server is asked to start a hire action (packet type 7) and a message box (text 0x1939) names the profession being sought. Packet type 7, byte +0x36 = 1, building id at +0xc, local entity id at +8, field +0x5c = -1 if gm_CheckEntityType(building) else sv_SelectedBuilding+2. Then message box text 0x1939 with the profession name."
+      "doc": "The player orders the search for a manager. The server is asked to start a hire action: packet type 7, byte +0x36 = 1, building id at +0xc, local entity id at +8, field +0x5c = -1 if gm_CheckEntityType(building) else sv_SelectedBuilding+2. Then message box text 0x1939 names the profession being sought."
     },
     {
       "from": "hire-offer",
@@ -837,7 +837,7 @@
       "to": "fire-offer",
       "event": "click-fire",
       "src": "0x005b923e",
-      "doc": "The fire click has no effect: the manager is no longer shown or the player answered no to the confirmation."
+      "doc": "The fire click has no effect: the manager is no longer shown or the player declined the confirmation."
     },
     {
       "from": "worker-selected",
@@ -868,7 +868,7 @@
       "event": "frame",
       "guard": "!row_occupied",
       "src": "0x005b97a3",
-      "doc": "The selected worker left the building in the meantime, so the dismiss offer is withdrawn. The selected row lost its record: hA = -1, sel = -1, window 2 cleared."
+      "doc": "The selected worker left the building, so the row lost its record and the dismiss offer is withdrawn: hA = -1, sel = -1, window 2 cleared."
     },
     {
       "from": "worker-selected",
@@ -887,12 +887,12 @@
     }
   ],
   "notes": [
-    "All transitions were read from the GOLDTL listing 0x005b88b0 to 0x005b9979; the setup part 0x005b88b0 to 0x005b8d37 was only checked against the C body at the level of calls and loop bounds.",
-    "Button handles are not invalidated when window 2 is cleared by another selection (only the fire handle is reset after firing). The states model the button that is currently displayed.",
+    "All transitions were read from the GOLDTL listing 0x005b88b0 to 0x005b9979; the setup part 0x005b88b0 to 0x005b8d37 was only checked against the C body for calls and loop bounds.",
+    "When another selection clears window 2, button handles are not invalidated (only firing resets the fire handle). The states model the button currently displayed.",
     "During a page turn (byte win+0x270) the bonus, manager row and hire handling is skipped (0x005b8da7); the fire check, the row refresh and the worker row handling still run.",
-    "gm_FindBuildingOwner (GOLDTL 0x0050dc90, RELOC) returns the first entity record of the 768 slots whose byte +0x164 is nonzero, whose dword +0x16c is this building and whose kind byte +2 is 1, 2, 6 or 7 (6 and 7 are the kinds of player characters). Byte +8 is the record's active/health byte (entity_record.h). The gauge row therefore shows such a person assigned to the workshop who is not the local player and is active; calling that person the manager follows the hire and fire texts and is an interpretation.",
-    "gm_ApplyEntityHealthDelta(worker, -1000) brings the real health to zero or below, and that creates action 0x72 (HE_KILL_PLAYER). A dismissed worker is therefore removed by the same path as a dead character.",
+    "gm_FindBuildingOwner (GOLDTL 0x0050dc90, RELOC) returns the first entity record of the 768 slots whose byte +0x164 is nonzero, whose dword +0x16c is this building and whose kind byte +2 is 1, 2, 6 or 7 (6 and 7 are player characters). Byte +8 is the record's active/health byte (entity_record.h). The gauge row therefore shows an active person assigned to the workshop who is not the local player; calling that person the manager follows the hire and fire texts and is an interpretation.",
+    "gm_ApplyEntityHealthDelta(worker, -1000) brings the real health to zero or below, which creates action 0x72 (HE_KILL_PLAYER). A dismissed worker is therefore removed like a dead character.",
     "GOLDDETL 0x0059b0b0 was read: its 1213 instructions equal GOLDTL after masking addresses (only trailing padding differs); the two label strings come from 0x1450b10 and 0x1450b34 as the C macros say.",
-    "d2_ShowPersonalbuch (GOLDTL 0x005b6300, 5499 bytes; the workshop book the ledger assigns to this machine) was compared with its C body: the order of the 152 native calls equals the C call order apart from argument evaluation order, the duplicated main_RunFrameLoop loop test, the two d2_OpenJournalBook calls merged into one (form Buch\\Personalbuch_1 or Buch\\Personalbuch_1_Diebesgilde), the two io_FormatTextBuffer calls for texts 0x1a28 and 0x1a29 merged into one, and inline memset/strcpy; every immediate in the native body other than stack offsets and branch targets also occurs in the C."
+    "d2_ShowPersonalbuch (GOLDTL 0x005b6300, 5499 bytes; the workshop book the ledger assigns to this machine) was compared with its C body: the 152 native calls come in the C call order apart from argument evaluation order, the duplicated main_RunFrameLoop loop test, the two d2_OpenJournalBook calls merged into one (form Buch\\Personalbuch_1 or Buch\\Personalbuch_1_Diebesgilde), the two io_FormatTextBuffer calls for texts 0x1a28 and 0x1a29 merged into one, and inline memset/strcpy; every native immediate other than stack offsets and branch targets also occurs in the C."
   ]
 }

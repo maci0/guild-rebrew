@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-seance-treasure-dialog.json`](../../data/ui/ui-d2
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md) / [Seance action flow](ui-d2-seance-action.md)
 
-Result of seance kind 3. After the formula playback the player either receives a quarter of the own wealth, clamped to 0x27100..0xc3500, together with a type 0x8e event message, or the spirit does not come.
+Result of seance kind 3. After the formula playback the player receives a quarter of the own wealth, clamped to 0x27100..0xc3500, with a type 0x8e event message, or the spirit does not come.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-seance-treasure-dialog)
 
@@ -42,7 +42,7 @@ stateDiagram-v2
 | Formula playback |  | normal | The incantation is shown before the result. | [Seance formula playback](ui-d2-seance.md) |
 | Outcome roll |  | choice | The game decides whether the spirit appears. |  |
 | Result shown |  | normal | The player reads what the spirit did and hears the matching voice line. Form Locations\Friedhof\Friedhof, frame mask 0x777c7. |  |
-| Closed |  | final | The result screen is removed and the crypt scene script is stopped. d2_DestroyForm, then evt_RequestScriptExit when the script is running. |  |
+| Closed |  | final | The result screen is removed (d2_DestroyForm), then evt_RequestScriptExit stops the crypt scene script when it is running. |  |
 
 ## Transitions
 

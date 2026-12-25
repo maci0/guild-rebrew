@@ -40,8 +40,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | adjust | `has_camera && (diff > 5 \|\| diff < -5) && !animating` | Height adjusting | The difference is outside the dead band and no camera flight runs: the camera is moved up or down by the step and the step is stored. | `height_step = diff / 15 > 10 ? 10 : (diff / 15 < -10 ? -10 : diff / 15)` | `d3_SampleAverageTerrainHeight` `d3_SetNodePosition` | `d3_AdjustCameraHeight:13` |
-| 1 | any state | adjust | `has_camera && (diff > 5 \|\| diff < -5) && animating` | Height adjusting | Outside the dead band while a camera flight runs: the flight keeps control of the position, only the step is recorded. | `height_step = diff / 15 > 10 ? 10 : (diff / 15 < -10 ? -10 : diff / 15)` | `d3_SampleAverageTerrainHeight` | `d3_AdjustCameraHeight:29` |
+| 0 | any state | adjust | `has_camera && (diff > 5 \|\| diff < -5) && !animating` | Height adjusting | The difference is outside the dead band and no camera flight runs: the camera moves up or down by the step, which is stored. | `height_step = diff / 15 > 10 ? 10 : (diff / 15 < -10 ? -10 : diff / 15)` | `d3_SampleAverageTerrainHeight` `d3_SetNodePosition` | `d3_AdjustCameraHeight:13` |
+| 1 | any state | adjust | `has_camera && (diff > 5 \|\| diff < -5) && animating` | Height adjusting | Outside the dead band while a camera flight runs: the flight controls the position, only the step is recorded. | `height_step = diff / 15 > 10 ? 10 : (diff / 15 < -10 ? -10 : diff / 15)` | `d3_SampleAverageTerrainHeight` | `d3_AdjustCameraHeight:29` |
 | 2 | any state | adjust | `has_camera` | Height settled | Close enough: the step is zeroed and the camera is left alone. | `height_step = 0` | `d3_SampleAverageTerrainHeight` | `d3_AdjustCameraHeight:35` |
 | 3 | Height settled | adjust |  | Height settled | Without a camera the function does nothing. |  |  | `d3_AdjustCameraHeight:8` |
 | 4 | Height adjusting | adjust |  | Height adjusting | Without a camera the function does nothing and the last step value stays. |  |  | `d3_AdjustCameraHeight:8` |

@@ -42,7 +42,7 @@
     "functions": ["gm_IsLocalSimEntity"],
     "verdict": "part-of",
     "machine": "ai-entity-turn-scheduler",
-    "reason": "Guard that lets this client simulate an entity only when offline, the entity is a player or hashes to the local shard, and flags 0x3000 at +0x1cc are clear."
+    "reason": "Lets this client simulate an entity only when offline, the entity is a player or hashes to the local shard, and flags 0x3000 at +0x1cc are clear."
   },
   {
     "functions": ["gm_IssueEscapeOrder"],

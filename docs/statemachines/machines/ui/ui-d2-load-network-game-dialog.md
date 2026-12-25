@@ -38,7 +38,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The screen is not open. The player has not triggered it yet. |  |
-| Slot list |  | normal | The player sees the list of saved network games and can click one. Form menu\loadgame_new, filled by d2_PopulateSaveSlotList. The frame mask is the saved main_LoopFlags. |  |
+| Slot list |  | normal | The player can click a saved network game in the list. Form menu\loadgame_new, filled by d2_PopulateSaveSlotList. The frame mask is the saved main_LoopFlags. |  |
 | Confirm replace |  | choice | A save was clicked. During a running game the player is asked whether to abandon it. Only asked while gm_InWorldHud is set. |  |
 | Closed |  | final | The list is gone. The caller learns whether a save was chosen. d2_DestroyForm, returns result. |  |
 
@@ -80,5 +80,5 @@ stateDiagram-v2
 
 ## Notes
 
-- Addresses: GOLD 0x005d4400, GOLDDE 0x005d42b0, GOLDTL 0x005e0930 and GOLDDETL 0x005c1e90; 520 bytes in GOLD and GOLDDE, 513 bytes in GOLDTL and GOLDDETL. GOLD and GOLDDE use their own window and control table layout (the REBREW_GOLD macros in the C file).
+- Addresses: GOLD 0x005d4400 and GOLDDE 0x005d42b0 (520 bytes), GOLDTL 0x005e0930 and GOLDDETL 0x005c1e90 (513 bytes). GOLD and GOLDDE use their own window and control table layout (the REBREW_GOLD macros in the C file).
 - A left press that hits no slot skips the rest of the frame body with continue.

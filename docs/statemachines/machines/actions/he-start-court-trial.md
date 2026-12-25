@@ -4,7 +4,7 @@ Generated from [`data/actions/he-start-court-trial.json`](../../data/actions/he-
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md) / [Action 0x2c (HE_PROZESS) court trial filing](action-0x2c-prozess.md)
 
-Create handler of the court trial (Prozess) action. It gives the trial a date one day ahead, rejects a second accusation by the same accuser at the same court and queues the trial behind trials already scheduled there. Kind 0x2c is HE_PROZESS (trial) in he_ActionNames. Create step of the parent machine action-0x2c-prozess.
+Create handler of the court trial (Prozess) action, kind 0x2c, HE_PROZESS (trial) in he_ActionNames. It dates the trial one day ahead, rejects a second accusation by the same accuser at the same court and queues the trial behind trials already scheduled there. Create step of action-0x2c-prozess.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/he-start-court-trial)
 
@@ -37,8 +37,8 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Record filled, action_state 0 |  | initial | The game has just accepted the request and reserved an action slot; nothing specific to this action has happened yet. he_CreateEventFromRequest has copied the request into a free slot, set action_state 0 and pending_command_id -1. |  |
-| 0 Seeded, no decision | `0` | final | This copy of the record is not the one that decides (flags & 2 clear), so it only gets its default timing and waits for the deciding side. flags & 2 clear: trial stamp +0xc5 = now + 24 hours, word +0xc9 = 0xa, dword +0xcb = 0, due time now. |  |
-| -1 Cancel requested | `-1` | final | The accuser already has a trial pending at this court, so the new accusation is refused and the accuser is told so. Text 0x1bbe goes to the accuser. |  |
+| 0 Seeded, no decision | `0` | final | This copy of the record is not the one that decides (flags & 2 clear), so it only gets its default timing and waits for the deciding side: trial stamp +0xc5 = now + 24 hours, word +0xc9 = 0xa, dword +0xcb = 0, due time now. |  |
+| -1 Cancel requested | `-1` | final | The accuser already has a trial pending at this court, so the new accusation is refused and the accuser gets text 0x1bbe. |  |
 | 0 Requested: trial scheduled | `0` | final | The Prozess (trial) is on the court calendar and the crime record is marked as being tried. f_d4 = cm_RequestUpdateStraftatState(f_ac, f_b0, serial, 1). |  |
 
 ## Transitions
@@ -47,7 +47,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Record filled, action_state 0 | create | `!host` | 0 Seeded, no decision | This side does not own the decision for the action, so it only keeps the seeded defaults. |  | `gm_LookupEntityRecordById` `gm_AddTime` | `he_StartCourtTrial:17` |
 | 1 | Record filled, action_state 0 | create | `same_accuser_trial` | -1 Cancel requested | The same accuser already has a case at this court; the game refuses a second one and informs the accuser. | `requested_state = -1` | `gm_LookupEntityRecordById` `gm_AddTime` `he_StartHandlungSearch` `he_fn_Handlung` `io_FormatTextBuffer` `he_PostEntityMessage` `cm_SendSetHE` | `he_StartCourtTrial:27` |
-| 2 | Record filled, action_state 0 | create | `later_trial_exists` | 0 Requested: trial scheduled | Other trials are already booked at this court, so this one is scheduled one day after the latest of them. Each later trial found pushes the stamp to that trial's stamp plus another 24 hours. | `queued_behind = 1`<br>`requested_state = 0` | `gm_LookupEntityRecordById` `gm_AddTime` `he_StartHandlungSearch` `he_fn_Handlung` `cm_RequestUpdateStraftatState` `cm_SendSetHE` | `he_StartCourtTrial:37` |
+| 2 | Record filled, action_state 0 | create | `later_trial_exists` | 0 Requested: trial scheduled | Other trials are already booked at this court, so this one is scheduled one day after the latest. Each later trial found pushes the stamp to that trial's stamp plus another 24 hours. | `queued_behind = 1`<br>`requested_state = 0` | `gm_LookupEntityRecordById` `gm_AddTime` `he_StartHandlungSearch` `he_fn_Handlung` `cm_RequestUpdateStraftatState` `cm_SendSetHE` | `he_StartCourtTrial:37` |
 | 3 | Record filled, action_state 0 | create |  | 0 Requested: trial scheduled | The court is free: the trial keeps its default date of tomorrow at hour 10. | `requested_state = 0` | `gm_LookupEntityRecordById` `gm_AddTime` `he_StartHandlungSearch` `he_fn_Handlung` `cm_RequestUpdateStraftatState` `cm_SendSetHE` | `he_StartCourtTrial:42` |
 
 ## Events

@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1564 562" width="1564" height="562" role="img" aria-labelledby="t d" data-machine="ui-d2-steinbruch-interior-hud" data-key="03c82670e94a" data-body="0 74 1564 488">
-<title id="t">Steinbruch (quarry) interior HUD</title><desc id="d">Frame loop of the quarry and mine interior. Registers contact hotspots while UI flag 0x200 is set and routes a click on one of them to the matching dialog.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1564 562" width="1564" height="562" role="img" aria-labelledby="t d" data-machine="ui-d2-steinbruch-interior-hud" data-key="0173ee9853b4" data-body="0 74 1564 488">
+<title id="t">Steinbruch (quarry) interior HUD</title><desc id="d">Frame loop of the quarry and mine interior. Registers contact hotspots while UI flag 0x200 is set and routes a click on one to its dialog.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

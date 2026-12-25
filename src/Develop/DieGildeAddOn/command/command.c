@@ -6367,18 +6367,16 @@ int cm_ValidateOfficeCandidateCmd(char* p)
 }
 #endif
 
-/* Validation handler: checks if the entity described by the command
- * payload at offset 0x10 is eligible for an office position. Returns
- * 1 when the candidate is valid, 0 otherwise. */
+/* Validation handler: returns 1 when the entity described by the payload at offset 0x10 is eligible
+ * for an office position, 0 otherwise. */
 
 int cm_ChkOfficeCandidate(void* obj)
 {
 	return amt_ValidateOfficeCandidate((int*) obj + 4) == 0;
 }
 
-/* Validation handler: generic command validation by delegating
- * to amt_ValidateCommand with payload at cmd+0x10. Returns 1
- * if validation failed, 0 on success. */
+/* Validation handler: delegates to amt_ValidateCommand with the payload at cmd+0x10. Returns 1 if
+ * validation failed, 0 on success. */
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int cm_ValidateGeneric(void* cmd, char* result)
@@ -6442,9 +6440,8 @@ int cm_ChkClientElectionOrTrade(char* x)
 }
 #endif
 
-/* Validation handler: checks preconditions for election ('elec')
- * or trade ('buy ') commands by resolving the entity and
- * verifying timing constraints against g_current_year. */
+/* Validation handler for election ('elec') and trade ('buy ') commands: resolves the entity and
+ * verifies timing constraints against g_current_year. */
 
 /* ADDRESS: SERVERDE 0x1000c250 */
 int cm_ChkElectionOrTrade(int cmd)
@@ -6658,10 +6655,8 @@ cler_query:
 }
 #endif
 
-/* Validation handler: checks if up to 16 entities referenced
- * by IDs in the command payload are all in cutscene-ready state
- * (entity type 0x06 or 0x07). Returns 0 when all are ready,
- * 1 if any entity is missing or not ready. */
+/* Validation handler: returns 0 when all of the up to 16 entities whose IDs are in the payload are
+ * cutscene-ready (entity type 0x06 or 0x07), 1 if any is missing or not ready. */
 
 #ifdef REBREW_SERVER
 /* ADDRESS: SERVERDE 0x1000c450 */
@@ -6716,9 +6711,8 @@ int cm_ChkCutsceneReady(char* command)
 }
 #endif
 
-/* Validation handler: checks that the first byte of the command
- * is a valid command type (0x00, 0x05, 0x06, or 0x07). Logs
- * error and returns 1 for invalid types. */
+/* Validation handler: checks that the first command byte is a valid command type (0x00, 0x05, 0x06,
+ * or 0x07). Otherwise logs an error and returns 1. */
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int cm_ChkCommandType(char* cmd, char* result)
@@ -6973,8 +6967,7 @@ int cm_ExAllocRaum(int cmd, char* result)
 	return 0;
 }
 
-/* Execution handler: allocates a new player entity (Spieler).
- * Initializes player structure with defaults, links entity
+/* Execution handler: allocates a new player entity (Spieler), sets structure defaults, links entity
  * records, and assigns the initial player state. */
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
@@ -8405,9 +8398,8 @@ notify_local_seller:
 
 /* Round-534: ascending REF VA decl order (R521/R531/R532 mid-pocket lever). */
 
-/* Execution handler: moves an object from one inventory slot
- * to another. Validates source and destination entities, then
- * transfers the object via gm_SubObjekt + gm_AddObjekt. */
+/* Execution handler: moves an object between inventory slots. Validates the source and destination
+ * entities, then calls gm_SubObjekt + gm_AddObjekt. */
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int cm_ExProdObjekt(int msg, char* result)
@@ -9098,23 +9090,19 @@ int cm_ExAllocObjekt(int cmd, char* result)
 	return 0;
 }
 
-/* Execution handler: applies a batch of attribute deltas to an
- * entity.  Resolves the entity, then walks the command payload's
- * field descriptors (kind/value-count/offset) and adds each value
- * sequence to the entity's memory at the given sizes (1/2/4).
+/* Execution handler: applies a batch of attribute deltas to an entity. Resolves the entity, then
+ * walks the payload's field descriptors (kind/value-count/offset) and adds each value sequence to
+ * the entity's memory at the given sizes (1/2/4).
  *
- * Byte-match note: the head matches the reference's resolved out-param
- * pattern (separate `resolved` variable keeps cmd in the base register
- * and folds the pre-resolve field store `mov [ebp+0x10],esi`).  Reading
- * the descriptor with post-increments and a single `+= 2` (rather than
- * an interleaved `puVar5` alias) reproduces the reference's
- * `inc/inc/mov cx,[reg]/add reg,2` schedule.
+ * Byte-match note: the head matches the reference's resolved out-param pattern (a separate
+ * `resolved` variable keeps cmd in the base register and folds the pre-resolve field store `mov
+ * [ebp+0x10],esi`). Reading the descriptor with post-increments and a single `+= 2`, not an
+ * interleaved `puVar5` alias, reproduces the reference's `inc/inc/mov cx,[reg]/add reg,2` schedule.
  *
- * The descriptor-cursor/destination register pair (eax/ecx) is decided
- * by the field offset: reading it into `off`, bumping `src`, and only
- * then forming `dst2 = entity + off` puts the cursor in eax and the
- * destination in ecx as the original does.  Folding the offset load
- * directly into `dst2 = entity + *(unsigned short*) src` swaps them. */
+ * The field offset decides the descriptor-cursor/destination register pair (eax/ecx): reading it
+ * into `off`, bumping `src`, and only then forming `dst2 = entity + off` puts the cursor in eax and
+ * the destination in ecx as in the original. Folding the offset load into `dst2 = entity +
+ * *(unsigned short*) src` swaps them. */
 
 int cm_ExChangeAttribute(int cmd, char* result)
 {
@@ -9198,17 +9186,15 @@ int cm_ExChangeAttribute(int cmd, char* result)
 	return 0;
 }
 
-/* Command handler: applies attribute updates to a game entity.
- * Resolves the target entity by ID from the command packet (offset 0x10),
- * then iterates over a list of field descriptors starting at offset 0x15.
- * Each descriptor contains: fieldSize (1/2/4 bytes), count, and a 16-bit
- * offset into the entity struct. Copies 'count' elements of the given size
- * from the command buffer into the entity at the specified offset.
- * Sets *param_2 = 1 on success (if non-null). Returns 1 on invalid entity ID.
+/* Command handler: applies attribute updates to a game entity. Resolves the entity by the ID at
+ * packet offset 0x10, then iterates over the field descriptors from offset 0x15. Each contains
+ * fieldSize (1/2/4 bytes), count, and a 16-bit offset into the entity struct; 'count' elements of
+ * that size are copied from the command buffer to that offset. Sets *param_2 = 1 on success (if
+ * non-null). Returns 1 on invalid entity ID.
  *
- * Shape follows the byte-matching sibling cm_ExChangeAttribute (0x1000e7d0):
- * a separate `resolved` out-param variable keeps cmd in the base register,
- * and the pre-resolve field store is emitted after the resolve call. */
+ * Shape follows the byte-matching sibling cm_ExChangeAttribute (0x1000e7d0): a separate `resolved`
+ * out-param variable keeps cmd in the base register, and the pre-resolve field store is emitted
+ * after the resolve call. */
 
 #if defined(REBREW_SERVER)
 int cm_ExSetAttribute(int cmd, char* result)
@@ -9533,19 +9519,15 @@ int cm_ExModifyEntityFieldBits(char* x, char* out)
 }
 #endif
 
-/* Execution handler: modifies a bit-field on an entity.  Resolves
- * the entity, then sets/clears bits at the command-specified offset
- * with the given size (1/2/4 bytes), mask and value.
+/* Execution handler: modifies a bit-field on an entity. Resolves the entity, then sets/clears bits
+ * at the command-specified offset with the given size (1/2/4 bytes), mask and value.
  *
- * Byte-match note (RELOC, 208/208): three shapes are load-bearing.
- * The `+ [base+0x14]` add is hoisted out of the three-way select and
- * applied once at the merge, matching the target's single
- * `mov ecx,[esi+0x14]; add eax,ecx`.  The select must assign puVar3
- * itself; routing it through a separate `char* sel` local scored
- * 202/208 with the pointer stuck in ecx instead of eax.  The size-1
- * and size-4 blocks re-read through the pointer for the `or` rather
- * than caching the masked value in a local; the cached form costs
- * one instruction each and scored 126/208. */
+ * Byte-match note (RELOC, 208/208): three shapes are load-bearing. The `+ [base+0x14]` add is
+ * hoisted out of the three-way select and applied once at the merge, matching the target's single
+ * `mov ecx,[esi+0x14]; add eax,ecx`. The select must assign puVar3 itself; a separate `char* sel`
+ * local scored 202/208 with the pointer stuck in ecx instead of eax. The size-1 and size-4 blocks
+ * re-read through the pointer for the `or`; caching the masked value in a local costs one
+ * instruction each and scored 126/208. */
 
 /* ADDRESS: SERVERDE 0x1000da10 */
 int cm_ExChangeBits(int cmd, char* result)
@@ -9863,9 +9845,8 @@ int cm_ExCreateEvent(char* packet, char* reply)
 }
 #endif
 
-/* Execution handler: modifies a floating-point attribute on an
- * entity. Resolves the entity, then adds the command's float delta
- * to the field at the given offset. */
+/* Execution handler: resolves an entity and adds the command's float delta to its floating-point
+ * attribute at the given offset. */
 
 /* ADDRESS: SERVERDE 0x1000dad0 */
 int cm_ExChangeFloat(int cmd, char* result)
@@ -9975,16 +9956,13 @@ int cm_ExCopyEntityData(char* cmd_ptr, char* response)
 		int clamped;
 		level = *(uint*) (cmd_ptr + 0x24);
 
-		/* The reference keeps BOTH guard pairs at 0x1000ec37-0x1000ec4d:
-		 * `test edi,edi; jbe default; cmp edi,ebx; jae set28` followed by
-		 * an identical `test edi,edi; jbe default; cmp edi,ebx; jne lvl3`.
-		 * MSVC6 collapses the second pair in every straightforward
-		 * formulation (it proves `level` unchanged and the test subsumed).
-		 * Re-reading `level` from cmd_ptr+0x24 between the two pairs
-		 * defeats that: the load is opaque to the analysis, so both pairs
-		 * survive and the block matches the reference instruction for
-		 * instruction.  The re-read is behaviour-preserving - nothing
-		 * between the two guards writes cmd_ptr+0x24 or calls out. */
+		/* The reference keeps BOTH guard pairs at 0x1000ec37-0x1000ec4d: `test edi,edi; jbe
+		 * default; cmp edi,ebx; jae set28` followed by an identical `test edi,edi; jbe default; cmp
+		 * edi,ebx; jne lvl3`. MSVC6 collapses the second pair in every straightforward formulation
+		 * (it proves `level` unchanged and the test subsumed). Re-reading `level` from cmd_ptr+0x24
+		 * between the two pairs is opaque to that analysis, so both survive and the block matches
+		 * the reference instruction for instruction. The re-read preserves behaviour: nothing
+		 * between the guards writes cmd_ptr+0x24 or calls out. */
 		if (level > 0) {
 			if (level >= (uint) ebx_type) {
 				goto set28;
@@ -10168,8 +10146,7 @@ int cm_ExCopyEntityData(char* cmd_ptr, char* response)
 	return 0;
 }
 
-/* Chain handler: assigns the next sequential chain ID to the command
- * packet at offset 0x10, then increments the global counter. */
+/* Chain handler: writes the next sequential chain ID at packet offset 0x10, then increments the global counter. */
 
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000dec0 */
@@ -10577,8 +10554,7 @@ int cm_ExRemoveSpieler(char* x, char* out)
 }
 #endif
 
-/* Execution handler: removes/kills a player entity (Spieler).
- * Deallocates the player and cleans up associated resources. */
+/* Execution handler: removes/kills a player entity (Spieler) and cleans up its resources. */
 
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)
 int cm_ExKillSpieler(int cmd)
@@ -10600,8 +10576,7 @@ int cm_ExKillSpieler(int cmd)
 }
 #endif
 
-/* Assigns the next sequential ID counter value to the command packet
- * at offset 0x10, then increments the global counter. */
+/* Writes the next sequential ID at packet offset 0x10, then increments the global counter. */
 
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000df90 */
@@ -10642,12 +10617,10 @@ void cm_CrimeGridCellToWorld(unsigned int, unsigned int, Area*);
 HE_ACTION* he_fn_Handlung(void);
 void he_NotifyCrimeRecorded(char*, char*);
 
-/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
- * destination boundary, then dwords, then the tail. Inputs: edi destination,
- * esi source, ebx byte count. Clobbers ebx, ecx, esi and edi; the compiler
- * saves the ebx, esi and edi it sees used. Asm because the original likely
- * used an inline asm copy macro, and no MSVC 6 memcpy spelling emits this
- * sequence (docs/handwritten-asm.md). */
+/* Block copy: copies ebx bytes from esi to edi, bytewise up to a 4-byte destination boundary, then
+ * dwords, then the tail. Clobbers ebx, ecx, esi and edi; the compiler saves the ebx, esi and edi it
+ * sees used. Asm because the original likely used an inline asm copy macro, and no MSVC 6 memcpy
+ * spelling emits this sequence (docs/handwritten-asm.md). */
 /* ADDRESS: GOLDTL 0x004c9a10 */
 /* ADDRESS: GOLDDETL 0x004b71f0 */
 /* ADDRESS: GOLD 0x004c8e70 */
@@ -11013,20 +10986,18 @@ int cm_ExRemoveLinkedObject(int cmd, char* status_ptr)
 	int result;
 	void* dynEntity;
 
-	/* The volatile read loads param_2 straight into edi at the top instead
-	 * of staging it through eax, which is what makes the prologue push
-	 * ecx/esi/edi before any load. */
+	/* The volatile read loads param_2 straight into edi at the top instead of staging it through
+	 * eax, which makes the prologue push ecx/esi/edi before any load. */
 	statusOut = *(char* volatile*) &status_ptr;
 	if (statusOut != (char*) 0x0) {
 		*statusOut = '\x02';
 	}
 	result = cmd;
 	gm_ResolveEntityById((void**) &cmd, (void**) &status_ptr, &dynEntity, *(int*) (result + 0x10));
-	/* Each arm spells out its own gm_RemoveLinkedNodeById call; the compiler
-	 * tail-merges them onto the shared push/call, which is what emits the
-	 * target's per-branch `push <nodeId>` followed by `jmp` into the merge
-	 * point.  A hand-written goto merge with a shared nodeId local instead
-	 * parks the id in esi and sinks the push past the jmp. */
+	/* Each arm spells out its own gm_RemoveLinkedNodeById call; the compiler tail-merges them onto
+	 * the shared push/call, emitting the target's per-branch `push <nodeId>` followed by `jmp` into
+	 * the merge point. A hand-written goto merge with a shared nodeId local parks the id in esi and
+	 * sinks the push past the jmp. */
 	if (cmd != 0) {
 		if (*(int*) (result + 0x14) == -1) {
 			result = gm_RemoveLinkedNodeById((int*) (cmd + 0x5d), *(int*) (result + 0x18));
@@ -11047,10 +11018,9 @@ int cm_ExRemoveLinkedObject(int cmd, char* status_ptr)
 		result = gm_RemoveLinkedNodeById((int*) ((int) dynEntity + 0x178), *(int*) (result + 0x18));
 	}
 	else if (status_ptr != (char*) 0x0) {
-		/* This arm keeps its own push/call in the target rather than joining
-		 * the merge point the other three share; checking result here instead
-		 * of at the common tail is what stops it being merged in.  The guard
-		 * is positive so the -1 return sits out of line past the tail. */
+		/* This arm keeps its own push/call in the target instead of joining the other three at the
+		 * merge point; checking result here, not at the common tail, stops the merge. The guard is
+		 * positive so the -1 return sits out of line past the tail. */
 		result = gm_RemoveLinkedNodeById((int*) ((int) status_ptr + 0x14), *(int*) (result + 0x18));
 		if (result != 0) {
 			return result;
@@ -12449,10 +12419,9 @@ int cm_ExSetWohnsitz(int cmd, char* result)
 	return 0;
 }
 
-/* Execution handler: upgrades a building to the next tier.
- * Increments the building type byte, recalculates worker limits
- * via gm_SetBuildingWorkerLimits, and adjusts building quality.
- * Returns 1 if already at max upgrade level. */
+/* Execution handler: upgrades a building one tier. Increments the type byte, recalculates worker
+ * limits via gm_SetBuildingWorkerLimits, and adjusts building quality. Returns 1 if already at max
+ * upgrade level. */
 
 /* ADDRESS: SERVERDE 0x1000e430 */
 int cm_ExSetGebUpgrade(int cmd, char* result)
@@ -12501,9 +12470,8 @@ int cm_ExSetGebUpgrade(int cmd, char* result)
 	return 0;
 }
 
-/* Execution handler: destroys a building entity. Resolves
- * building by ID, calls gm_FreeGebaeude to deallocate
- * contents, and removes it from the game world. */
+/* Execution handler: resolves a building by ID, deallocates its contents with gm_FreeGebaeude and
+ * removes it from the game world. */
 
 #ifndef REBREW_SERVER
 
@@ -13163,9 +13131,8 @@ int cm_ExSetEntityLevel(CM_SET_ENTITY_LEVEL_CMD* command, char* result)
 }
 #endif
 
-/* Execution handler: executes an office action by delegating
- * to amt_SwapOfficeHolders with the payload at cmd+0x10.
- * Returns 1 if the swap failed, 0 on success. */
+/* Execution handler: executes an office action via amt_SwapOfficeHolders with the payload at
+ * cmd+0x10. Returns 1 if the swap failed, 0 on success. */
 
 /* ADDRESS: SERVERDE 0x1000e7c0 */
 int cm_ExExecuteOffice(void* cmd, char* result)
@@ -13339,8 +13306,7 @@ int cm_ExAllocCharacter(unsigned char* request, char* response)
 }
 #endif
 
-/* Execution handler: removes a transporter entity. Resolves
- * entity by ID and deallocates it from the game world. */
+/* Execution handler: resolves a transporter entity by ID and removes it from the game world. */
 
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000e930 */
@@ -14180,9 +14146,8 @@ int cm_ExDestroyEntityCharacter(char* packet, char* reply)
 	return 1;
 }
 
-/* Releases the record behind the command's 0x10 field: clears the back-pointer
- * 0x20c of every entity named in the 0x34 count table, then tears the record
- * down and reports success into the result packet. */
+/* Releases the record behind the command's 0x10 field: clears the back-pointer 0x20c of every
+ * entity in the 0x34 count table, tears the record down and reports success in the result packet. */
 /* ADDRESS: GOLDTL 0x004cd500 */
 /* ADDRESS: GOLDDETL 0x004bace0 */
 /* ADDRESS: GOLDDE 0x004cc980 */
@@ -14286,9 +14251,8 @@ int cm_InitDefaultResponse(int cmd, char* result)
 	return 0;
 }
 
-/* Execution handler: processes election or trade transactions.
- * Handles 'elec' (election) and 'buy ' (trade/purchase)
- * command types with entity resolution and state updates. */
+/* Execution handler: processes 'elec' (election) and 'buy ' (trade/purchase) commands with entity
+ * resolution and state updates. */
 
 /* ADDRESS: SERVERDE 0x1000ea30 */
 int cm_ExElectionOrTrade(int cmd, char* result)
@@ -14354,9 +14318,8 @@ int cm_ExElectionOrTrade(int cmd, char* result)
 	return 0;
 }
 
-/* Execution handler: processes join/leave actions for elections.
- * For 'join', finds an empty election slot and assigns the player.
- * For 'leav', finds the player's slot and clears it. */
+/* Execution handler: join/leave actions for elections. 'join' finds an empty election slot and
+ * assigns the player; 'leav' finds the player's slot and clears it. */
 
 /* ADDRESS: SERVERDE 0x1000eb70 */
 int cm_ExJoinLeaveElection(int cmd, char* result)
@@ -14591,9 +14554,7 @@ int cm_ExCutsceneReady(int* a, unsigned char* result)
 }
 #endif
 
-/* Execution handler: modifies an entity's health value.
- * Looks up entity by ID at cmd+0x10 and applies the health
- * delta from the command payload. */
+/* Execution handler: applies the payload's health delta to the entity whose ID is at cmd+0x10. */
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* ADDRESS: SERVERDE 0x1000ede0 */
@@ -14683,9 +14644,7 @@ int cm_ExBlockCharacter(CM_BLOCK_CHARACTER_CMD* command, char* result)
 }
 #endif
 
-/* Execution handler: modifies an entity's stamina value.
- * Looks up entity by ID at cmd+0x10 and applies the stamina
- * delta from the command payload. */
+/* Execution handler: applies the payload's stamina delta to the entity whose ID is at cmd+0x10. */
 
 int cm_ExModifyStamina(int cmd)
 {
@@ -14713,8 +14672,7 @@ int cm_ExModifyStamina(int cmd)
 	return 0;
 }
 
-/* Execution handler: processes a simulation command by
- * delegating to amt_SwapOfficeHolders. Returns 1 if the
+/* Execution handler: processes a simulation command via amt_SwapOfficeHolders. Returns 1 if the
  * swap failed (result == 0), 0 on success. */
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
@@ -14998,15 +14956,13 @@ store:
 #undef CM_STAT_SUM
 }
 
-/* Execution handler: allocates a war/battle event entity.  Resolves
- * attacker and target entities, reuses an existing matching event if
- * one is already queued, and initializes the event parameters.
+/* Execution handler: allocates a war/battle event entity. Resolves the attacker and target
+ * entities, reuses a matching event if one is already queued, and initializes the event parameters.
  *
- * The clamp epilogue needs a 32-bit `clamped` temp assigned in both
- * arms of the if/else and stored once after the join.  That form emits
- * the reference's `mov ecx,0x64` / `xor ecx,ecx; mov cl,[eax+0x37]`
- * register-width materialization; storing the constant or the reloaded
- * byte directly at each return folds to an immediate store instead. */
+ * The clamp epilogue needs a 32-bit `clamped` temp assigned in both arms of the if/else and stored
+ * once after the join. That emits the reference's `mov ecx,0x64` / `xor ecx,ecx; mov cl,[eax+0x37]`
+ * register-width materialization; storing the constant or the reloaded byte at each return folds to
+ * an immediate store. */
 
 int cm_ExAllocWarEvent(int cmd, char* result)
 {
@@ -15063,8 +15019,7 @@ int cm_ExAllocWarEvent(int cmd, char* result)
 	return 0;
 }
 
-/* Dispatch handler: routes production commands based on the
- * sub-command type at cmd+0x10. Dispatches to:
+/* Dispatch handler: routes production commands by the sub-command type at cmd+0x10:
  * 0=AssignProductionSlot, 1=gv_HireProductionWorker,
  * 2=gv_ExtendProductionTime, 3=gv_ReplaceProductionWorker,
  * 4=gv_ActivateSection, 5=gv_UpdateProductionProgress,
@@ -15121,8 +15076,7 @@ int cm_DispatchMoveSlot(void* cmd, char* result_buf)
 	return gv_MoveSlotEntry((char*) cmd + 0x10);
 }
 
-/* Execution handler: allocates a graveyard worker entity by
- * delegating to gv_ExAllocGraveyardWorker. */
+/* Execution handler: allocates a graveyard worker entity via gv_ExAllocGraveyardWorker. */
 
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000f140 */
@@ -15412,8 +15366,7 @@ int cm_ExClearObjektResources(char* packet, char* reply)
 }
 #endif
 
-/* Execution handler: allocates an alchemist entity by delegating
- * to ahm_ExAllocAlchemist. */
+/* Execution handler: allocates an alchemist entity via ahm_ExAllocAlchemist. */
 
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000f180 */
@@ -15464,10 +15417,8 @@ int cm_ExAllocAlchemist(int cmd, char* result)
 
 /* returns 1 on slot found, 0 otherwise (alchemistry_logic2.c:81) */
 
-/* Execution handler: dispatches special simulation actions
- * based on a 4-byte action type code. Handles alchemy search
- * (aSRc), alchemy clamp (aSmS), fire entity (FirE), and
- * other alchemist-related operations. */
+/* Execution handler: dispatches special simulation actions by a 4-byte action type code: alchemy
+ * search (aSRc), alchemy clamp (aSmS), fire entity (FirE), and other alchemist-related operations. */
 
 #ifdef REBREW_SERVER
 /* ADDRESS: SERVERDE 0x1000f1c0 */

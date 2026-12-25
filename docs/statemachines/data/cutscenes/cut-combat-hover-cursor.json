@@ -5,7 +5,7 @@
   "parent": "cut-combat-tactical-loop",
   "subsystem": "cutscenes",
   "kind": "fsm",
-  "summary": "The mouse pointer shows what a click would do with the selected fighters. It is worked out anew every frame.",
+  "summary": "The mouse pointer shows what a click would do with the selected fighters. It is recomputed every frame.",
   "stateVar": "d2_CursorStateId",
   "sources": [
     {

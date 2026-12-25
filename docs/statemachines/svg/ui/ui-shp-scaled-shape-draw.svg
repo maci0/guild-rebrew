@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1185 496" width="1185" height="496" role="img" aria-labelledby="t d" data-machine="ui-shp-scaled-shape-draw" data-key="d0a803c7e08b" data-body="0 74 1185 422">
-<title id="t">Scaled shape draw from a shape bank</title><desc id="d">Draws one shape of a shape bank scaled down by an integer factor. The call checks the bank and the index, then, unless drawing is suppressed, routes by the shape's type byte and by the sign of the scale argument. It also records the scaled size of the last shape.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1185 496" width="1185" height="496" role="img" aria-labelledby="t d" data-machine="ui-shp-scaled-shape-draw" data-key="9b73c1755ac7" data-body="0 74 1185 422">
+<title id="t">Scaled shape draw from a shape bank</title><desc id="d">Draws one shape of a shape bank scaled down by an integer factor. The call checks the bank and the index, then, unless drawing is suppressed, routes by the shape's type byte and the sign of the scale argument. It also records the last shape's scaled size.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

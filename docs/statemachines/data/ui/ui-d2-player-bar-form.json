@@ -93,7 +93,7 @@
         "d2_SetFormVisibility",
         "d2_AddWindowImage"
       ],
-      "doc": "A pick dialog opens. The filter mode argument is stored, the info panel is hidden and selected entities with a stat category are deselected.",
+      "doc": "A pick dialog opens. The filter mode argument is stored, the info panel hidden and selected entities with a stat category deselected.",
       "src": "d2_InitPlayerBar:10"
     },
     {

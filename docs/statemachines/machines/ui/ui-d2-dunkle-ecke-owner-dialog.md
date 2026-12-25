@@ -43,8 +43,8 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not open | open |  | Offers shown | The tavern owner looks at the offers. | `ordered = 0` | `d2_LoadForm` `gm_GetStraftatEvidenceOffer` `d2_BuildPersonStatusDesc` `d2_DrawPersonCard` `he_StartHandlungSearch` | `d2_RunDunkleEckeOwnerDialog:30` |
 | 1 | Offers shown | offers-changed |  | Offers shown | The cards and the button line are redrawn. |  | `d2_ClearWindowChildren` `d2_DrawPersonCard` `d2_ShowWrappedText` | `d2_RunDunkleEckeOwnerDialog:63` |
-| 2 | Offers shown | click-order | `!searching && cooled_down` | Closed | The owner orders a new search for evidence. | `ordered = 1` | `cm_SendCopyEntityData` | `d2_RunDunkleEckeOwnerDialog:143` |
-| 3 | Offers shown | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  |  | `d2_RunDunkleEckeOwnerDialog:156` |
+| 2 | Offers shown | click-order | `!searching && cooled_down` | Closed | The owner orders a new search for evidence. | `ordered = 1` | `cm_SendCopyEntityData` | `d2_RunDunkleEckeOwnerDialog:141` |
+| 3 | Offers shown | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  |  | `d2_RunDunkleEckeOwnerDialog:154` |
 
 ## Events
 

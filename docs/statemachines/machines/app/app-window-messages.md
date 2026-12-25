@@ -4,7 +4,7 @@ Generated from [`data/app/app-window-messages.json`](../../data/app/app-window-m
 
 [Atlas](../../README.md) / [app](README.md) / [All systems of the game](game-systems.md) / [Client program overview](app-overview.md)
 
-The window procedure of the game window. It handles close, paint, background erase, application activation, the mouse wheel message, power requests and a private audio message itself and passes everything else to DefWindowProcA. Mouse and keyboard input do not come through here; they are read from DirectInput.
+The game window's procedure. It handles close, paint, background erase, application activation, the mouse wheel message, power requests and a private audio message itself and passes everything else to DefWindowProcA. Mouse and keyboard input do not come through here but are read from DirectInput.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/app-window-messages)
 
@@ -69,18 +69,18 @@ stateDiagram-v2
 | 1 | Waiting for a message | message | `msg == 0x0f` | Paint | A repaint request is acknowledged without drawing. | `ret = 0` | `ValidateRect` | `main_WindowProc:12` |
 | 2 | Waiting for a message | message | `msg == 0x14` | Message 0x14 | The background is not erased by Windows; the game clears its own surface if it exists. | `ret = 1` | `ValidateRect` `d2_ClearSurface` | `main_WindowProc:15` |
 | 3 | Waiting for a message | message | `msg == 0x1c` | Application activated or deactivated | Focus changed; devices, audio and the game timer follow the new focus state. | `ret = 0` |  | `main_WindowProc:20` |
-| 4 | Waiting for a message | message | `msg == 0x20a` | Message 0x20a | The wheel message is consumed so Windows does not process it. | `ret = 1` | `ValidateRect` | `main_WindowProc:83` |
-| 5 | Waiting for a message | message | `msg == 0x218 && wparam == 0` | Power request | A suspend query is refused. 0x424D5144 is BROADCAST_QUERY_DENY. | `ret = 0x424d5144` |  | `main_WindowProc:86` |
-| 6 | Waiting for a message | message | `msg == 0x7e7` | Private message 0x7e7 | One audio driver is taken back after another program released it. | `ret = 0` | `msx_ReacquireWaveDriver` | `main_WindowProc:92` |
-| 7 | Waiting for a message | message |  | DefWindowProcA | Unhandled messages, and power messages other than the suspend query, go to Windows. |  | `DefWindowProcA` | `main_WindowProc:90` |
+| 4 | Waiting for a message | message | `msg == 0x20a` | Message 0x20a | The wheel message is consumed so Windows does not process it. | `ret = 1` | `ValidateRect` | `main_WindowProc:82` |
+| 5 | Waiting for a message | message | `msg == 0x218 && wparam == 0` | Power request | A suspend query is refused. 0x424D5144 is BROADCAST_QUERY_DENY. | `ret = 0x424d5144` |  | `main_WindowProc:85` |
+| 6 | Waiting for a message | message | `msg == 0x7e7` | Private message 0x7e7 | One audio driver is taken back after another program released it. | `ret = 0` | `msx_ReacquireWaveDriver` | `main_WindowProc:91` |
+| 7 | Waiting for a message | message |  | DefWindowProcA | Unhandled messages, and power messages other than the suspend query, go to Windows. |  | `DefWindowProcA` | `main_WindowProc:89` |
 | 8 | Close or destroy | handled |  | Waiting for a message | The program is on its way to end, and Windows is told the message was handled (0). |  |  | `main_WindowProc:10` |
 | 9 | Paint | handled |  | Waiting for a message | Nothing had to be redrawn, and Windows is told the message was handled (0). |  |  | `main_WindowProc:13` |
 | 10 | Message 0x14 | handled |  | Waiting for a message | Windows is told that the background is already erased (1), so it does not paint over the game picture. |  |  | `main_WindowProc:19` |
-| 11 | Application activated or deactivated | handled |  | Waiting for a message | The game has adapted to gaining or losing the focus, and Windows is told the message was handled (0). |  |  | `main_WindowProc:65` |
-| 12 | Message 0x20a | handled |  | Waiting for a message | The wheel message is used up and Windows is told so (1). |  |  | `main_WindowProc:84` |
-| 13 | Power request | handled |  | Waiting for a message | The PC is kept from suspending while the game runs: Windows gets the deny value. |  |  | `main_WindowProc:87` |
-| 14 | Private message 0x7e7 | handled |  | Waiting for a message | The sound driver has been dealt with, and Windows is told the message was handled (0). |  |  | `main_WindowProc:93` |
-| 15 | DefWindowProcA | handled |  | Waiting for a message | Windows has handled the message itself; the result of DefWindowProcA is passed on. |  |  | `main_WindowProc:90` |
+| 11 | Application activated or deactivated | handled |  | Waiting for a message | The game has adapted to gaining or losing the focus, and Windows is told the message was handled (0). |  |  | `main_WindowProc:64` |
+| 12 | Message 0x20a | handled |  | Waiting for a message | The wheel message is used up and Windows is told so (1). |  |  | `main_WindowProc:83` |
+| 13 | Power request | handled |  | Waiting for a message | The PC is kept from suspending while the game runs: Windows gets the deny value. |  |  | `main_WindowProc:86` |
+| 14 | Private message 0x7e7 | handled |  | Waiting for a message | The sound driver has been dealt with, and Windows is told the message was handled (0). |  |  | `main_WindowProc:92` |
+| 15 | DefWindowProcA | handled |  | Waiting for a message | Windows has handled the message itself; the result of DefWindowProcA is passed on. |  |  | `main_WindowProc:89` |
 
 ## Events
 
@@ -105,7 +105,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Window focus and device recovery](app-window-activation.md): Tracks whether the game window has the focus (main_WindowMinimized, 1 while the game is in the background). Losing the focus releases keyboard, mouse and audio, pauses the game timer and pushes the window to the back. Getting it back waits for the Direct3D device, rebuilds device objects if needed, and resumes input, audio and the timer.
+- [Window focus and device recovery](app-window-activation.md): Tracks whether the game window has the focus (main_WindowMinimized, 1 while in the background). Losing it releases keyboard, mouse and audio, pauses the game timer and pushes the window to the back. Regaining it waits for the Direct3D device, rebuilds device objects if needed, and resumes input, audio and the timer.
 
 ## Notes
 

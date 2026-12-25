@@ -22,9 +22,9 @@ function(rebrew_add_client target output source_var)
 endfunction()
 
 # Link a client against LIBRARIES in this order. LINK searches SEARCH, then the
-# Visual Studio .NET 2003 directory, before VC6's. Libraries there go by name: under a
+# Visual Studio .NET 2003 directory, then VC6's. Libraries there go by name: under a
 # second spelling of its path LINK would take the default library that CMake appends
-# for another one and load members from it too late. docs/directx-inputs.md#library-order
+# for another one and load its members too late. docs/directx-inputs.md#library-order
 function(rebrew_client_libraries target)
   cmake_parse_arguments(PARSE_ARGV 1 arg "" "" "SEARCH;LIBRARIES")
   set(_dirs ${arg_SEARCH} "${PROJECT_SOURCE_DIR}/references/vs2003-psdk/lib")
@@ -141,7 +141,7 @@ if(REBREW_BUILD_GOLD)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_RenderFormRecord.c
     src/Develop/Units/d2.v1/d2_RunRohstoffsuchenDialog.c)
   # d2_ShowAlignedText merged the GOLD 0x5bd210..0x5bd340 trio from
-  # Unassigned; keep it at the former slot.
+  # Unassigned; keep its slot.
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_ShowCenteredText.c
     src/Develop/Units/d3/d3_ProjectPointsToScreen.c)
   # Gold winsock reporter moved from nt_ReportWinsockError.c into net.c.
@@ -153,21 +153,20 @@ if(REBREW_BUILD_GOLD)
   # Gold fake second pass left the commandline TU; keep it before parse passes.
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/hst_ParseText_Fake_2nd_Pass.c
     src/Develop/DieGildeAddOn/game/hst_ParseTextPasses.c)
-  # d3_model_lifecycle merged GOLD 0x44c5d0, 0x44cbb0, 0x44cd40; keep it at
-  # the former d3_FindModelByName slot.
+  # d3_model_lifecycle merged GOLD 0x44c5d0, 0x44cbb0, 0x44cd40; keep the
+  # d3_FindModelByName slot.
   rebrew_gold_source_before(src/Develop/Units/d3/d3_ReleaseStockModel.c
     src/Develop/Units/d3/d3_FindNearestConquerNode.c)
-  # d3_sine_table merged GOLD 0x453910 and 0x453980; keep it at the former
+  # d3_sine_table merged GOLD 0x453910 and 0x453980; keep the
   # d3_ResetGeometryScratchState slot.
   rebrew_gold_source_before(src/Develop/Units/d3/d3_sine_table.c
     src/Develop/Units/d3/d3_ResetObjectAnimationContext.c)
   # PrepareFloorWater merged GOLD 0x4402f0 and 0x440360 from
-  # Units/d3/d3_InterpolateByteSpan.c; keep the merged TU at the former
-  # d3 slot, before d3_InflateObject.c.
+  # Units/d3/d3_InterpolateByteSpan.c; keep that slot, before d3_InflateObject.c.
   rebrew_gold_source_before(src/Develop/Units/d3/PrepareFloorWater.c
     src/Develop/Units/d3/d3_InflateObject.c)
-  # GOLD.* edition twins folded into shared files; keep each contribution
-  # at the former GOLD.* slot (apply later slots first).
+  # GOLD.* edition twins folded into shared files; each keeps its former
+  # GOLD.* slot (apply later slots first).
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/he_RunCourtship.c
     src/Develop/DieGildeAddOn/game/he_StepSensenmannMove.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/gm_AllocMissionJob.c
@@ -264,8 +263,8 @@ if(REBREW_BUILD_GOLD)
     src/Develop/DieGildeAddOn/game/gm_FindEntityCandidatesInRange.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/ai_StartUseObjectMilitary.c
     src/Develop/DieGildeAddOn/game/ch_SpawnEntityCharacter.c)
-  # Gold Dd_vesa functions left Units/d3 fragments; keep the merged TU at the
-  # former d3_ClearSoftwareViewport slot.
+  # Gold Dd_vesa functions left Units/d3 fragments; the merged TU keeps the
+  # d3_ClearSoftwareViewport slot.
   rebrew_gold_source_before(src/Develop/Units/dd_vesa/Dd_vesa.c
     src/Develop/Units/d3/d3_CloneObject.c)
   # Gold copies folded into the T&L files; each keeps the former Gold slot.
@@ -577,9 +576,8 @@ if(REBREW_BUILD_GOLDTL)
   rebrew_add_client_scaffolds(GOLDTL_SOURCES goldtl symbol_stubs.c ../hourly_weather.c)
 
   # The reference carries zlib's minigzip functions at 0x462500-0x462930
-  # (error, gz_uncompress, file_compress, file_uncompress, main), so the TL
-  # scaffold compiles minigzip.c even though the helper omits it for the
-  # other targets.
+  # (error, gz_uncompress, file_compress, file_uncompress, main), so add the
+  # minigzip.c that the helper omits.
   list(APPEND GOLDTL_SOURCES "${PROJECT_SOURCE_DIR}/references/zlib/minigzip.c")
 
   # Sort inputs by first-function VA using bindings and explicit overrides.
@@ -602,9 +600,9 @@ if(REBREW_BUILD_GOLDTL)
     rebrew_add_client(europa1400gold_tl Europa1400Gold_TL GOLDTL_SOURCES)
 
     rebrew_client_libraries(europa1400gold_tl LIBRARIES ${GOLDTL_EXTERNAL_LIBS})
-    # The original was linked with /DEBUG, which implies /OPT:NOREF. Its program
-    # database takes no more than 1,024 objects (LNK1140), so /DEBUG has to wait
-    # for the original's translation units.
+    # The original was linked with /DEBUG, which implies /OPT:NOREF. A program
+    # database takes at most 1,024 objects (LNK1140), so /DEBUG must wait for
+    # the original's translation units.
     target_link_options(europa1400gold_tl PRIVATE "/OPT:NOREF")
   else()
     message(STATUS "Europa1400Gold_TL: cmake-sources selected no TUs -- skipping")

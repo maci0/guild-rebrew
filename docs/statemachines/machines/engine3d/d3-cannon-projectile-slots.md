@@ -65,7 +65,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `at_rest` | input | int | 0 | 0..3 | Balls of the slot that are idle or hit the ground in this update. |
 | `light_bit` | input | bool | 0 |  | Mask 4 of the slot flags: release requested. d3_ReleaseLightSlot (a misleading name, RELOC at 0x004efd70) sets this mask and frees the slot (id -1, flags 0) unless one of its balls is in state 2 or 3. |
-| `as_attacker` | internal | bool | 0 |  | Mask 1 of the slot flags. It is passed to gm_ApplyCannonImpact as the first argument and cleared with the volley mask; its exact meaning is set by the caller that fires. |
+| `as_attacker` | internal | bool | 0 |  | Mask 1 of the slot flags. Passed to gm_ApplyCannonImpact as the first argument and cleared with the volley mask; the firing caller sets its exact meaning. |
 | `volleys` | output | int | 0 |  | Finished volleys. |
 
 ## Sources
@@ -82,7 +82,7 @@ stateDiagram-v2
 
 ## Notes
 
-- Slots with id -1 are unused and skipped (d3_UpdateCannonProjectiles:22). The function switches to scene context 0 (the town map) for the update and restores the previous context after.
+- Slots with id -1 are unused and skipped (d3_UpdateCannonProjectiles:22). The update runs in scene context 0 (the town map); the previous context is restored after.
 - The three floats x, y, z of a slot rise by elapsed minutes / 60 * 0.1 per call and are capped at 1.0 (d3_UpdateCannonProjectiles:24-29). Their reader is not covered by this machine, so the reload reading is an inference.
 - GOLD 0x004edf80 and GOLDDETL 0x004dc150 are RELOC twins. GOLD sets different object flag bytes on the ball model (d3_UpdateCannonProjectiles:62-70).
 - The state 3 branch writes data[i * 4 + 2] = -1 and the state 2 branch writes *data = -1 without checking data for null (d3_UpdateCannonProjectiles:82,109).

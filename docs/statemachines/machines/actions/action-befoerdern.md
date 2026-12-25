@@ -4,7 +4,7 @@ Generated from [`data/actions/action-befoerdern.json`](../../data/actions/action
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
 
-Runs Befoerdern (promote an employee), kind 0x32. It applies the role change, waits for that command, stops the character's running script, then destroys and respawns the character model at the same place with the promotion effect and clears the entity's busy bit 0x1000000 at +0x1cc. Kind 0x32 is HE_BEFOERDERN (promote) in he_ActionNames.
+Runs Befoerdern (promote an employee), kind 0x32, HE_BEFOERDERN (promote) in he_ActionNames. It applies the role change, waits for that command, stops the character's running script, then destroys and respawns the character model at the same place with the promotion effect and clears the entity's busy bit 0x1000000 at +0x1cc.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/action-befoerdern)
 

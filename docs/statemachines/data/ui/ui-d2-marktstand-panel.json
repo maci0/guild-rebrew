@@ -5,7 +5,7 @@
   "parent": "ui-dialog-loop",
   "subsystem": "ui",
   "kind": "sequence",
-  "summary": "Opens the trade panel of a market stall. The stall is looked up in the market by its type id and becomes the selected building. The trade inventory panel is run again and again until the selection is cleared, then an info panel, if one exists again by then, is made visible.",
+  "summary": "Opens the trade panel of a market stall. The stall is looked up in the market by its type id and becomes the selected building. The trade inventory panel runs repeatedly until the selection is cleared, then an info panel, if one exists again by then, is made visible.",
   "sources": [
     {
       "function": "d2_OpenMarktstandPanel",
@@ -53,7 +53,7 @@
     {
       "id": "lookup",
       "label": "Find the stall",
-      "doc": "The old selection and its panel are dropped before the stall is looked up. d2_DestroySelectionPanel has already set d2_InfoPanelFormId to -1, so the following hide test finds no panel and hides nothing.",
+      "doc": "The old selection and its panel are dropped before the stall lookup. d2_DestroySelectionPanel has already set d2_InfoPanelFormId to -1, so the following hide test finds no panel and hides nothing.",
       "kind": "choice"
     },
     {

@@ -109,7 +109,7 @@
     {
       "id": "ls-load-network-save-header",
       "label": "ls_LoadNetworkSaveHeader: host picks a",
-      "doc": "Runs the load network game dialog and, for the chosen save, reads its header to set up the session the host is about to publish: player count, names, save name and session settings.",
+      "doc": "Runs the load network game dialog and reads the chosen save's header to set up the session the host is about to publish: player count, names, save name and session settings.",
       "machine": "ls-load-network-save-header"
     },
     {
@@ -139,7 +139,7 @@
     {
       "id": "ls-server-recv-game",
       "label": "srv_RecvGame: server loads the uploaded",
-      "doc": "The server parses the savegame the host uploaded into srv_DownloadState. It reads the same blocks as the client up to the Aemter and then turns saved ids into pointers. It reads no scene and no client only blocks.",
+      "doc": "The server parses the savegame the host uploaded into srv_DownloadState. It reads the same blocks as the client up to the Aemter, then turns saved ids into pointers. It reads no scene or client only blocks.",
       "machine": "ls-server-recv-game"
     }
   ],
@@ -230,6 +230,6 @@
     }
   ],
   "notes": [
-    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+    "A map of the parts below, showing what activates each. Parts that run independently of each other can be active at the same time in the game; the map follows one at a time."
   ]
 }

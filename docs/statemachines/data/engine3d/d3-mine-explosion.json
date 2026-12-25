@@ -5,7 +5,7 @@
   "parent": "map-engine3d-effects",
   "subsystem": "engine3d",
   "kind": "lifecycle",
-  "summary": "d3_UpdateMineExplosions watches the pot grenades (item 0x176, Topfgranate in A_Obj.dat) placed in a battle; the function name says mine, but the weapon it looks up is the pot grenade. Each slot holds a grenade object whose fuse is an object animation. When the animation reports finished, the grenade goes off: smoke, earth debris and an explosion effect appear, the floor cell is cleared and rebuilt, the sound Explosion_s plays, fighters within 100 units are hurt and the grenade object is destroyed. The timed bomb (item 0x174) is handled separately by cut_UpdateActiveBombs (cut-active-bombs).",
+  "summary": "d3_UpdateMineExplosions watches the pot grenades (item 0x176, Topfgranate in A_Obj.dat) placed in a battle; the function name says mine, but it looks up the pot grenade. Each slot holds a grenade object whose fuse is an object animation. When that finishes, the grenade goes off: smoke, earth debris and an explosion effect appear, the floor cell is cleared and rebuilt, the sound Explosion_s plays, fighters within 100 units are hurt and the grenade object is destroyed. cut_UpdateActiveBombs handles the timed bomb (item 0x174) separately (cut-active-bombs).",
   "sources": [
     {
       "function": "d3_UpdateMineExplosions",
@@ -70,7 +70,7 @@
       "id": "armed",
       "label": "Fuse burning",
       "value": "o != 0",
-      "doc": "The pot grenade lies on the map and its fuse animation is playing. It is counted in the return value."
+      "doc": "The pot grenade lies on the map with its fuse animation playing. It counts in the return value."
     }
   ],
   "transitions": [

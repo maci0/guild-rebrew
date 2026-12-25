@@ -43,7 +43,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | No payment parchment is on screen. |  |
 | Argument check |  | choice | Makes sure there is a recipient before anything is shown. |  |
-| Dialog loop |  | normal | The parchment (text 0x174d naming the recipient) is on screen with an amount control. The suggested amount is a small share of both parties' combined wealth, limited by what the player can spend. Side windows show the recipient's status. Frame mask 0x677c7. |  |
+| Dialog loop |  | normal | The parchment (text 0x174d naming the recipient) shows an amount control. The suggested amount is a small share of both parties' combined wealth, limited by what the player can spend. Side windows show the recipient's status. Frame mask 0x677c7. |  |
 | Closed |  | final | The parchment is gone; the caller learns through the result whether money changed hands. |  |
 | Rejected |  | final | No recipient was given, so nothing was shown and the result is 0. |  |
 
@@ -65,7 +65,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `enter` | d2_RunPaymentTargetDialog(entity) | The player starts a payment to another person. The crime record written on success suggests this is a bribe; that reading is not verified. |
+| `enter` | d2_RunPaymentTargetDialog(entity) | The player starts a payment to another person. The crime record written on success suggests a bribe; that reading is not verified. |
 | `right-click` | Right mouse button released | The player dismisses the parchment without paying. |
 | `accept` | Accept button | The player confirms the amount shown in the amount control. |
 | `cancel` | Cancel button | The player clicks the cancel line (text 0x174e). |
@@ -77,7 +77,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `entity_valid` | input | bool | 1 |  | A recipient was passed in (the entity argument is not null). |
 | `can_afford` | input | bool | 1 |  | The local player has the chosen amount (gm_CheckEntityStock). |
-| `target_kind` | input | int | 0 | 0..20 | Kind byte of the recipient (entity+2). Kinds 6 and 7 additionally receive a written message; what those kinds are (probably player dynasties) is not verified. |
+| `target_kind` | input | int | 0 | 0..20 | Kind byte of the recipient (entity+2). Kinds 6 and 7 (probably player dynasties, not verified) additionally receive a written message. |
 | `close_requested` | internal | bool | 0 |  | The dialog was asked to close (d2_DialogCloseRequested, 0x774654). |
 | `message_posted` | output | bool | 0 |  | The recipient was sent message text 0x1751 naming the payer and the amount. |
 | `result` | output | int | 0 |  | Return value: 1 if money was paid, 0 if the player backed out. |

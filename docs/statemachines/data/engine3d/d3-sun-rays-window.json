@@ -110,7 +110,7 @@
       "calls": [
         "StopSonnenstrahlen"
       ],
-      "doc": "An hour has passed since the clearing and the window is closed. When a rays object exists, StopSonnenstrahlen(obj, 1) only starts its fade-out; the object stays and is faded by d3_UpdateSunRays (see d3-sun-rays-fade), so rays stays set here.",
+      "doc": "An hour has passed since the clearing and the window is closed. If a rays object exists, StopSonnenstrahlen(obj, 1) only starts its fade-out; d3_UpdateSunRays then fades the object (see d3-sun-rays-fade), so rays stays set here.",
       "src": "d3_UpdateLightningAndThunder:33"
     },
     {

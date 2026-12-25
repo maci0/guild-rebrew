@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 865 526" width="865" height="526" role="img" aria-labelledby="t d" data-machine="lb-route-command" data-key="935226706be4" data-body="0 74 865 452">
-<title id="t">Lobby chat routing</title><desc id="d">Server handler of lobby request 6 (cm_RouteCommand). A message with a target id is delivered to that player and echoed to the sender. A message without target goes to every lobby member. Clients append it to the chat log.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 865 526" width="865" height="526" role="img" aria-labelledby="t d" data-machine="lb-route-command" data-key="7f45724e6e1a" data-body="0 74 865 452">
+<title id="t">Lobby chat routing</title><desc id="d">Server handler of lobby request 6 (cm_RouteCommand). A message with a target id goes to that player and back to the sender, one without target to every lobby member. Clients append it to the chat log.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

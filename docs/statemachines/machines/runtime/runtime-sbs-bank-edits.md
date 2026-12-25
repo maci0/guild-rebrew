@@ -55,11 +55,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No bank | create | `alloc_ok` | Bank, unsaved edits | A new root set record is allocated and named. The creation itself counts as an unsaved edit. | `count = 1`<br>`ret = 0` | `sbs_DestroySB` `m_alloc` | `sbs_CreateSB:52` |
-| 1 | No bank | create | `!alloc_ok` | No bank | Without memory for the root record (or without a name) no bank exists. | `ret = -1` |  | `sbs_CreateSB:56` |
+| 0 | No bank | create | `alloc_ok` | Bank, unsaved edits | A new root set record is allocated and named. The creation itself counts as an unsaved edit. | `count = 1`<br>`ret = 0` | `sbs_DestroySB` `m_alloc` | `sbs_CreateSB:50` |
+| 1 | No bank | create | `!alloc_ok` | No bank | Without memory for the root record (or without a name) no bank exists. | `ret = -1` |  | `sbs_CreateSB:54` |
 | 2 | Bank, saved | create | `alloc_ok` | Bank, unsaved edits | Creating a bank first destroys the current one, then starts a new one. | `count = 1`<br>`ret = 0` | `sbs_DestroySB` `m_alloc` | `sbs_CreateSB:5` |
-| 3 | Bank, saved | create |  | No bank | The old bank is destroyed first; when the new root record cannot be allocated (or no name is given) the call fails and no bank is left. | `count = 0`<br>`ret = -1` | `sbs_DestroySB` `m_alloc` | `sbs_CreateSB:56` |
-| 4 | Bank, unsaved edits | create | `!alloc_ok` | No bank | The old bank and its unsaved edits are destroyed first; when the new root record cannot be allocated (or no name is given) the call fails and no bank is left. | `count = 0`<br>`ret = -1` | `sbs_DestroySB` `m_alloc` | `sbs_CreateSB:56` |
+| 3 | Bank, saved | create |  | No bank | The old bank is destroyed first; when the new root record cannot be allocated (or no name is given) the call fails and no bank is left. | `count = 0`<br>`ret = -1` | `sbs_DestroySB` `m_alloc` | `sbs_CreateSB:54` |
+| 4 | Bank, unsaved edits | create | `!alloc_ok` | No bank | The old bank and its unsaved edits are destroyed first; when the new root record cannot be allocated (or no name is given) the call fails and no bank is left. | `count = 0`<br>`ret = -1` | `sbs_DestroySB` `m_alloc` | `sbs_CreateSB:54` |
 | 5 | No bank | load | `alloc_ok` | Bank, saved | The sample list file is read into a new bank description. Loading never touches the edit counter, so the bank starts without unsaved edits. | `ret = 0` | `fopen` `m_alloc` `sbs_GetFileSize` | `0x00424e2e` |
 | 6 | any state | load |  | same state | A bank is already in memory, the file does not open or the root record cannot be allocated: nothing is loaded and the call returns -1. | `ret = -1` |  | `0x00424df9` |
 | 7 | Bank, unsaved edits | create | `alloc_ok` | Bank, unsaved edits | Unsaved edits of the old bank are dropped without a warning and the new bank starts at one edit. | `count = 1`<br>`ret = 0` | `sbs_DestroySB` `m_alloc` | `sbs_CreateSB:5` |

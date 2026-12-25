@@ -4,7 +4,7 @@ Generated from [`data/actions/he-start-entfuehren.json`](../../data/actions/he-s
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md) / [Entfuehren (kidnapping) action, kind 0x3c](action-entfuehren.md)
 
-Create handler of the Entfuehren (kidnapping) action. The record is marked cancelled when the victim or the holding building is already used by another kidnapping, when the hideout already holds a captive (building field +0x65 not -1), or when the victim is already held or jailed (hours-blocked byte +0x1b1 nonzero). Kind 0x3c is HE_ENTFUEHREN (kidnap) in he_ActionNames. Create step of the parent machine action-entfuehren.
+Create handler of the Entfuehren (kidnapping) action, kind 0x3c, HE_ENTFUEHREN (kidnap) in he_ActionNames. The record is marked cancelled when the victim or the holding building is already used by another kidnapping, when the hideout already holds a captive (building field +0x65 not -1), or when the victim is already held or jailed (hours-blocked byte +0x1b1 nonzero). Create step of action-entfuehren.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/he-start-entfuehren)
 
@@ -34,7 +34,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Record filled, action_state 0 |  | initial | The game has just accepted the request and reserved an action slot; nothing specific to this action has happened yet. he_CreateEventFromRequest has copied the request into a free slot, set action_state 0 and pending_command_id -1. |  |
-| -1 Written directly | `-1` | final | The Entfuehren (kidnapping) cannot go ahead and is marked to cancel itself on its first step. he_RunEntfuehren sees -1 on its first call. |  |
+| -1 Written directly | `-1` | final | The Entfuehren (kidnapping) cannot go ahead and is marked to cancel itself on its first step, where he_RunEntfuehren sees -1. |  |
 | 0 Armed | `0` | final | The kidnapping is accepted and its per-step handler starts almost immediately. |  |
 
 ## Transitions
@@ -69,4 +69,4 @@ stateDiagram-v2
 ## Notes
 
 - Create handler registered for action kind 0x3c; the per-step handler is he_RunEntfuehren, which owns the states after this decision.
-- The due time is now + 1 second on every path (he_StartEntfuehren:21,22). Building field +0x65 is the hideout's captive slot: gm_AllocGebaeude:233 sets it to -1 for building kinds 0xb-0xd, he_RunEntfuehren:179 writes the victim's entity id there when the kidnapping succeeds, and gm_HandleLoesegeld:61,152 clear it on release. Entity byte +0x1b1 is the hours-blocked counter: cm_ExBlockCharacter:15 adds the requested delta (kidnapping 5 at he_RunEntfuehren:181, court sentences 1, 2, 3 or 0xff at cut_ExecuteProzessPunishment:72-90), gm_ApplyHourlyEntityUpdates:20 counts it down each hour, and releases send minus its value. A nonzero byte means the victim is already held or jailed.
+- The due time is now + 1 second on every path (he_StartEntfuehren:21,22). Building field +0x65 is the hideout's captive slot: gm_AllocGebaeude:231 sets it to -1 for building kinds 0xb-0xd, he_RunEntfuehren:179 writes the victim's entity id there when the kidnapping succeeds, and gm_HandleLoesegeld:61,152 clear it on release. Entity byte +0x1b1 is the hours-blocked counter: cm_ExBlockCharacter:15 adds the requested delta (kidnapping 5 at he_RunEntfuehren:181, court sentences 1, 2, 3 or 0xff at cut_ExecuteProzessPunishment:72-90), gm_ApplyHourlyEntityUpdates:20 counts it down each hour, and releases send minus its value. A nonzero byte means the victim is already held or jailed.

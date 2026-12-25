@@ -132,7 +132,7 @@
         "he_AssignActionSlot",
         "gm_AddTime"
       ],
-      "doc": "The training starts: the character is tied to the building and the training gets a time limit. +0x44, +0x52 and +0x60 = now. The character takes the action slot (with the object at +0xb4 when it is found in the building). Due = now + 30 minutes; deadline +0xb8 = due + 3 hours.",
+      "doc": "The training starts with a time limit. +0x44, +0x52 and +0x60 = now. The character takes the action slot (with the object at +0xb4 when it is found in the building). Due = now + 30 minutes; deadline +0xb8 = due + 3 hours.",
       "src": "he_StartUpgraden:9"
     },
     {
@@ -189,7 +189,7 @@
         "cm_RequestChangeAttribute",
         "gm_AddTime"
       ],
-      "doc": "One training period: the skill rises by an amount that depends on time worked and the building's equipment, and less the higher the skill already is. Gain = (work minutes since +0x60 / 30 * 8) * (1 + tech effect 0xc / 100), divided by (1 + skill / 252) and capped so the skill does not pass 252. +0x52 and +0x60 = now, due = now + 30 minutes.",
+      "doc": "One training period: the skill rises with the time worked and the building's equipment, and less the higher it already is. Gain = (work minutes since +0x60 / 30 * 8) * (1 + tech effect 0xc / 100), divided by (1 + skill / 252) and capped so the skill does not pass 252. +0x52 and +0x60 = now, due = now + 30 minutes.",
       "src": "he_RunUpgraden:32"
     },
     {

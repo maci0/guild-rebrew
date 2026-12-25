@@ -70,4 +70,4 @@ stateDiagram-v2
 
 - The function does not clear d2_DialogCloseRequested itself. Any other code that sets it during the frame also ends the loop.
 - Only a GOLDTL address is recorded for this function.
-- d2_RunRightClickDismissLoop (0x005c8090) is referenced only from inside itself (its own address passed to main_RunFrameLoop at 0x005c80a9); no other call, jump or data reference exists in GoldTL, so it is probably unused in the shipped game.
+- d2_RunRightClickDismissLoop (0x005c8090) is referenced only by itself (its own address passed to main_RunFrameLoop at 0x005c80a9); GoldTL has no other call, jump or data reference, so it is probably unused in the shipped game.

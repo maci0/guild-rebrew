@@ -493,7 +493,7 @@
   {
     "functions": ["gm_UpdateGraveyardFlags"],
     "verdict": "stateless",
-    "reason": "Recomputes +0x20 on every graveyard object from scratch: clears it and sets value 1 (bit 0) when a role 1 character of that graveyard object has bit 0 of +0x1b4 set. The old value is not read."
+    "reason": "Recomputes +0x20 on every graveyard object without reading the old value: clears it and sets value 1 (bit 0) when a role 1 character of that object has bit 0 of +0x1b4 set."
   },
   {
     "functions": ["gm_UpdateOwnerBuildings"],

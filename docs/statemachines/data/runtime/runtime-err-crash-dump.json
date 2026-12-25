@@ -139,7 +139,7 @@
       "id": "dbg-alloc",
       "label": "Allocate symbol buffer",
       "kind": "choice",
-      "doc": "Memory for the symbol data is requested directly from Windows, because the game heap may be damaged after a crash."
+      "doc": "Symbol data memory is requested directly from Windows, because the game heap may be damaged after a crash."
     },
     {
       "id": "dbg-read",
@@ -150,7 +150,7 @@
     {
       "id": "log-open",
       "label": "Decrypt blob, open crash log",
-      "doc": "Every dword after the 16 byte header is XORed with a key that starts as the first dword and is rotated left by 15 bits per step.",
+      "doc": "Every dword after the 16 byte header is XORed with a key that starts as the first dword and rotates left 15 bits per step.",
       "kind": "choice"
     },
     {
@@ -168,7 +168,7 @@
       "id": "notify",
       "label": "Notify crash callback",
       "kind": "choice",
-      "doc": "The stack listing is complete. The game's crash callback gets a chance to add its own lines to the crash log."
+      "doc": "The stack listing is complete. The game's crash callback may add its own lines to the crash log."
     },
     {
       "id": "free-blob",
@@ -239,7 +239,7 @@
       "from": "dbg-open",
       "to": "late-notify",
       "src": "CrashDumpClientUnhandledExceptionFilter:62",
-      "doc": "There is no readable symbol file next to the executable, so no crash log entry is written. Whether retail installs ship the .dbg file is not shown by the code."
+      "doc": "No readable symbol file lies next to the executable, so no crash log entry is written. The code does not show whether retail installs ship the .dbg file."
     },
     {
       "from": "dbg-size",

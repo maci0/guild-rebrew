@@ -44,7 +44,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Nobody selected | `0` | initial | No character is selected. Clicks on the floor do nothing. |  |
-| People selected |  | normal | One or more of the player's people are selected. They are tinted in the scene and their action counters are shown. |  |
+| People selected |  | normal | One or more of the player's people are selected. The scene tints them and shows their action counters. |  |
 | Selection box open |  | normal | The player holds the left button and drags a rectangle; characters inside it are being collected. |  |
 | Recount |  | choice | The selected flags of all 0x300 entity slots are counted again and the grey tint of each character is brought in line with its flag. |  |
 
@@ -103,7 +103,7 @@ stateDiagram-v2
 
 - Read from the GoldTL bytes at 0x531620 (sv_UpdateObjectSelection) and 0x5305d0 (sv_HandleObjects).
 - The left drag latch is state index 5 of the mouse state (symbol io_LeftButtonDoubleClicked); see app-io-mouse-left-click.
-- With addresses masked, GoldDETL 0x519fa0 and Gold 0x52bef0 are instruction for instruction equal to GoldTL 0x531620; only the call targets carry other names in the Gold symbol set (d3_ClearSelectionBox, d3sm_RaycastScreenPoint) and the library routines sit at other addresses.
+- With addresses masked, GoldDETL 0x519fa0 and Gold 0x52bef0 equal GoldTL 0x531620 instruction for instruction; only the call targets carry other names in the Gold symbol set (d3_ClearSelectionBox, d3sm_RaycastScreenPoint) and the library routines sit at other addresses.
 - Which characters a selection box marks is decided in d3_UpdateCharacterBoxSelection and d3_UpdateSelectionBoxCharacters, called from main_RunFrameLoop, outside this slice.
 - The gate order loop walks the 32 entries of ch_ContextCharacters and uses each entry with byte +0x188 set, not only entities whose slot flag is selected.
 - A display counter is added for a selected person only while its action record matches its owner (+0x2c) and the player is inside a building or has a building other than type 0x120 selected.

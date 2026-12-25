@@ -151,7 +151,7 @@
         "he_PostEntityMessage",
         "he_FreeAction"
       ],
-      "doc": "The employee quits: the job is given up, the person walks off to a public building, likes the employer a little less, and the employer is told. Clears the person's action and event, writes 0 to the workplace field +0x16c, walks the person to a fallback public building (tag \"Entlassen\"), changes the relation by -5 and posts text 0x1bac (code 0x5f2, _NACHRICHTEN_HS_01) to the employer.",
+      "doc": "The employee quits, likes the employer a little less, and the employer is told. Clears the person's action and event, writes 0 to the workplace field +0x16c, walks the person to a fallback public building (tag \"Entlassen\"), changes the relation by -5 and posts text 0x1bac (code 0x5f2, _NACHRICHTEN_HS_01) to the employer.",
       "src": "he_RunWorkerQuitAction:18"
     },
     {

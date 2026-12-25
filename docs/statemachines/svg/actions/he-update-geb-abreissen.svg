@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 516 696" width="516" height="696" role="img" aria-labelledby="t d" data-machine="he-update-geb-abreissen" data-key="7e580c43a465" data-body="0 74 516 622">
-<title id="t">GebAbreissen (demolish building) action</title><desc id="d">Action kind 0x20. The start handler marks the building, state 0 sends everyone who has it as home to a fallback public building, state 1 informs the other players and requests the demolition. Kind 0x20 is HE_GEB_ABREISSEN (demolish a building) in he_ActionNames.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 516 696" width="516" height="696" role="img" aria-labelledby="t d" data-machine="he-update-geb-abreissen" data-key="6df1bfa84bbe" data-body="0 74 516 622">
+<title id="t">GebAbreissen (demolish building) action</title><desc id="d">Action kind 0x20, HE_GEB_ABREISSEN (demolish a building) in he_ActionNames. The start handler marks the building, state 0 sends everyone who has it as home to a fallback public building, state 1 informs the other players and requests the demolition.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

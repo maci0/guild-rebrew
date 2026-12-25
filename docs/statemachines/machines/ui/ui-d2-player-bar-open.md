@@ -31,7 +31,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | No player bar | `-1` | initial | d2_PlayerBarFormId is -1. The side of the screen shows the normal info panel. |  |
-| Player bar shown |  | normal | The bar with its two scroll buttons and the worker list is on screen. The filter argument decides which workers are listed. |  |
+| Player bar shown |  | normal | The bar with its two scroll buttons and the worker list, chosen by the filter argument, is on screen. |  |
 
 ## Transitions
 
@@ -65,4 +65,4 @@ stateDiagram-v2
 ## Notes
 
 - d2_InitPlayerBar holds one body for all four clients: GOLD 0x00525260, GOLDDE 0x00525220, GOLDTL 0x0052a0c0 and GOLDDETL 0x005132d0. ui-d2-player-bar-form models it together with d2_RestoreHudAfterDialog.
-- Closing the bar is done by d2_RestoreHudAfterDialog, which is not part of this file.
+- d2_RestoreHudAfterDialog, not part of this file, closes the bar.

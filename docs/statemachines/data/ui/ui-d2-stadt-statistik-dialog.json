@@ -95,7 +95,7 @@
     {
       "id": "open",
       "label": "Dialog loop",
-      "doc": "The player reads the town's figures and switches chart lines on and off. Form panel\\statistik_stadt, frame mask 0x657c7. Part 2 shows population and four summary values from gm_GetCityStatsSummary, part 3 the charts, part 4 five check boxes (texts 0x1f25..0x1f29) with a color bar each."
+      "doc": "The player reads the town's figures and toggles chart lines. Form panel\\statistik_stadt, frame mask 0x657c7. Part 2 shows population and four summary values from gm_GetCityStatsSummary, part 3 the charts, part 4 five check boxes (texts 0x1f25..0x1f29) with a color bar each."
     },
     {
       "id": "closed",
@@ -169,7 +169,7 @@
         "d2_SetForm",
         "d2_DrawCityHistoryCharts"
       ],
-      "doc": "The player switches one chart line on or off and the charts are drawn again. The low word is cleared and rebuilt as the OR of 1 << i for every checked box i in 0..4 (0x005d4618), then the charts are redrawn (0x005d466c)."
+      "doc": "The player toggles one chart line. The low word is cleared and rebuilt as the OR of 1 << i for every checked box i in 0..4 (0x005d4618), then the charts are redrawn (0x005d466c)."
     },
     {
       "from": "open",

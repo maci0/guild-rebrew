@@ -62,7 +62,7 @@
       "to": "closing",
       "event": "frame",
       "guard": "clock_expired || cancelled",
-      "doc": "Time is up or a side gave up, so the turn screen is closed. The overlays of this frame are still drawn first.",
+      "doc": "Time is up or a side gave up, so the turn screen closes. This frame's overlays are still drawn first.",
       "src": "d2_UpdateCombatFrame:15",
       "calls": [
         "d2_SetElementValue",
@@ -114,7 +114,7 @@
         "gm_FindOrCreateEntitySlot",
         "cm_SendUpdateCutsceneEntitySlot"
       ],
-      "doc": "The player presses the give up button: his entity slot of the fight is sent to the server with order code 5, surrender. The overlays of this frame are drawn first; a frame that ends the turn sends nothing.",
+      "doc": "The player presses the give up button: his entity slot of the fight is sent to the server with order code 5, surrender. This frame's overlays are drawn first; a frame that ends the turn sends nothing.",
       "src": "d2_UpdateCombatFrame:22"
     }
   ],

@@ -5,7 +5,7 @@
   "parent": "ai-decision-cycle",
   "subsystem": "ai",
   "kind": "dispatcher",
-  "summary": "Executes method 0x35: the character joins or leaves a Stammtisch (a tavern circle that votes together), or decides to stay as it is. The operation is a four character code in the order. In every case bit 0x2000000 of f_1c8 is set, which marks the decision as made.",
+  "summary": "Executes method 0x35: the character joins or leaves a Stammtisch (a tavern circle that votes together), or stays as it is. The operation is a four character code in the order. In every case bit 0x2000000 of f_1c8 marks the decision as made.",
   "sources": [
     {
       "function": "ai_RunStammtisch",

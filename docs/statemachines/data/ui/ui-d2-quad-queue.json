@@ -75,7 +75,7 @@
     {
       "id": "queue-auto",
       "label": "d2_QueueTexturedQuad() / d2_QueueScaledQuad()",
-      "doc": "An interface image is queued by one of the two queuers that empty a full queue themselves before they add the image."
+      "doc": "An interface image is queued by one of the two queuers that empty a full queue themselves first."
     },
     {
       "id": "flush",
@@ -105,7 +105,7 @@
       "id": "full",
       "label": "0x400 full",
       "value": "1024",
-      "doc": "The queue is full. d2_QueueClippedTexturedQuad drops further images until a flush; d2_QueueTexturedQuad and d2_QueueScaledQuad call d2_FlushQueuedQuads(0, 0, 0) first and then queue."
+      "doc": "The queue is full. d2_QueueClippedTexturedQuad drops further images until a flush; d2_QueueTexturedQuad and d2_QueueScaledQuad queue after calling d2_FlushQueuedQuads(0, 0, 0)."
     }
   ],
   "transitions": [
@@ -192,7 +192,7 @@
         "d2_FlushQueuedQuads"
       ],
       "src": "d2_QueueTexturedQuad:38",
-      "doc": "The full queue is drawn and emptied, but the new image lies outside the clip rectangle and is not queued."
+      "doc": "The full queue is drawn and emptied, but the new image, outside the clip rectangle, is not queued."
     },
     {
       "from": "full",

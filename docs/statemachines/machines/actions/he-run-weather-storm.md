@@ -48,12 +48,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | New record | start |  | 0 Raise storm | The storm picks a center building and the neighbours within its radius as the buildings it will damage. Collects Gebaeude that are not excluded by gm_CheckEntityType, are no warehouse and have a scene object. The center id at +0xac is kept or drawn at random; up to 15 more ids within the radius stored at +0xf0 are written to +0xb0 and following. +0x100 = 0, +0x104 = 0, due = now. |  | `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` `gm_CheckEntityType` `gm_IsWarehouse` `gm_RandomMod` `CompareVector3WithinTolerance` | `he_StartWeatherStorm:12` |
+| 0 | New record | start |  | 0 Raise storm | The storm picks a center building and the neighbours within its radius to damage. Collects Gebaeude that are not excluded by gm_CheckEntityType, are no warehouse and have a scene object. The center id at +0xac is kept or drawn at random; up to 15 more ids within the radius stored at +0xf0 are written to +0xb0 and following. +0x100 = 0, +0x104 = 0, due = now. |  | `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` `gm_CheckEntityType` `gm_IsWarehouse` `gm_RandomMod` `CompareVector3WithinTolerance` | `he_StartWeatherStorm:12` |
 | 1 | any state | cancel |  | -1 / -2 End | The action is cancelled from outside before it finished its work. |  |  | `he_RunWeatherStorm:32` |
 | 2 | -1 / -2 End | step |  | Freed | A cancelled action is dropped without doing anything more. |  | `he_FreeAction` | `he_RunWeatherStorm:34` |
-| 3 | 0 Raise storm | step |  | 1 Apply damage | The storm breaks: the weather turns to a strong storm for the next three hours. Hourly weather slots hour+1..hour+3 get strength 1000 and variant 3. The due time's hour word (+0x56) = hour + 2 and +0x58 = 0. action_state is incremented directly. |  |  | `he_RunWeatherStorm:9` |
+| 3 | 0 Raise storm | step |  | 1 Apply damage | The storm breaks: hourly weather slots hour+1..hour+3 get strength 1000 and variant 3, a strong storm for three hours. The due time's hour word (+0x56) = hour + 2 and +0x58 = 0. action_state is incremented directly. |  |  | `he_RunWeatherStorm:9` |
 | 4 | 1 Apply damage | step | `authority && damage_armed` | Freed | In the middle of the storm each building in its path loses some condition. Each listed Gebaeude that still resolves loses gm_RandomMod(5) + 5 condition; +0xec is cleared. | `damaged = 1` | `gm_StartFilteredEntitySearch` `gm_RandomMod` `gm_AdjustGebaeudeCondition` `he_FreeAction` | `he_RunWeatherStorm:18` |
-| 5 | 1 Apply damage | step |  | Freed | The storm ends without damage, because this machine is not the one that applies it or the damage was already applied. |  | `he_FreeAction` | `he_RunWeatherStorm:30` |
+| 5 | 1 Apply damage | step |  | Freed | The storm ends without damage, because this machine does not apply it or the damage was already applied. |  | `he_FreeAction` | `he_RunWeatherStorm:30` |
 
 ## Events
 

@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-tech-tree-effects-dialog.json`](../../data/ui/ui-
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md)
 
-Dialog techtree\auswirkungen (effects). It lists every effect class a building has upgrades for, each with a gauge of the current and possible level, and refreshes the gauges every frame. Clicking a label opens a text box that explains the effect.
+Dialog techtree\auswirkungen (effects). It lists every effect class a building has upgrades for, each with a gauge of the current and possible level, refreshed every frame. Clicking a label opens a text box that explains the effect.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-tech-tree-effects-dialog)
 
@@ -73,5 +73,5 @@ stateDiagram-v2
 
 ## Notes
 
-- GOLDTL 0x005c3820, GOLDDETL 0x005a5c60. Call order, the class limits 3 and 0x24, the +0x5b bit test, both close writes and the loop flags 0x677c7 were read from the native body and agree with the C.
+- GOLDTL 0x005c3820, GOLDDETL 0x005a5c60. Call order, the class limits 3 and 0x24, the +0x5b bit test, both close writes and the loop flags 0x677c7 in the native body agree with the C.
 - The effect class names are read at 0x005c3a44 from 0x14a9180 + class * 8, which is txt_TextEntries (0x14a5320) entry 0xf98 + class * 2, the same title text the click opens. From the English text bank (_OBJ_AUSWIRKUNGEN_*_NAME): 1 Productivity Bonus, 2 Accident Protection Bonus, 3 Bonus on your action points, 4 Standing Bonus, 5 Improved Camouflage, 6 Improved Combat Skills, 7 Protection from Burglaries, 8 Improvement in Health, 9 Higher Guest Revenue, 0xa Divine Blessing, 0xb Increased Yield of Herbs, 0xc Training Status, 0xd Chance of Escape, 0xe Probability of a Confession, 0xf Kidnap Opportunity, 0x10 Faster Currency Acquisition, 0x11 Faster Transport Speed, 0x12 Collect Bones, 0x13 Robustness of Helpers, 0x14 Helpers' Teamwork, 0x15 The Raven's Watchfulness, 0x16 Successful Seance, 0x17 Degree of Fortification, 0x18 Water Supply, 0x19 Alchemist's Satisfaction, 0x1a Laboratory Safety, 0x1b Cannon Range, 0x1c Cannon Accuracy, 0x1d Pity for Beggars, 0x1e Find Raw Material, 0x1f Extension of the Blood Feud, 0x20 Choice of Costumes, 0x21 Greater Variety of Plays, 0x22 Seating Capacity, 0x23 More Powerful Curses, 0x24 Have a Chat.

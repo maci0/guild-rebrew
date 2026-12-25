@@ -43,7 +43,7 @@
       "init": 11,
       "min": 0,
       "max": 23,
-      "doc": "f_56 (+0x56), the hour word of the due time after the tick has reset it to now + 5 minutes, so it is the hour 5 minutes after the current time. he_InitPoliticians sets it to 0xb."
+      "doc": "f_56 (+0x56), the hour word of the due time after the tick reset it to now + 5 minutes, so the hour 5 minutes from now. he_InitPoliticians sets it to 0xb."
     },
     {
       "name": "returning",
@@ -98,7 +98,7 @@
       "id": "evening",
       "label": "0 Evening recall (hour >= 0x11)",
       "value": "0",
-      "doc": "It is 17:00 or later. The politicians are called back from their errands and no new ones are sent out."
+      "doc": "It is 17:00 or later. The politicians are called back and no new ones are sent out."
     },
     {
       "id": "cancelled",
@@ -120,7 +120,7 @@
       "event": "tick",
       "guard": "suspended || cmd_pending",
       "src": "he_RunPoliticians:7",
-      "doc": "The action is on hold (hold flag set, or its last command has not been confirmed yet), so nothing happens this tick. What sets the hold flag was not traced."
+      "doc": "The action is on hold (hold flag set, or its last command not confirmed yet), so nothing happens this tick. What sets the hold flag was not traced."
     },
     {
       "from": "evening",
@@ -128,7 +128,7 @@
       "event": "tick",
       "guard": "suspended || cmd_pending",
       "src": "he_RunPoliticians:7",
-      "doc": "The action is on hold (hold flag set, or its last command has not been confirmed yet), so nothing happens this tick. What sets the hold flag was not traced."
+      "doc": "The action is on hold (hold flag set, or its last command not confirmed yet), so nothing happens this tick. What sets the hold flag was not traced."
     },
     {
       "from": "day",
@@ -158,7 +158,7 @@
         "he_ReturnPoliticianFromJob",
         "cm_SendSetHE"
       ],
-      "doc": "The working day is over and no politician is out, so the simulation rests until the next day. Hour = 0 and day (f_52) + 1.",
+      "doc": "The working day is over and no politician is out, so the simulation rests until tomorrow. Hour = 0 and day (f_52) + 1.",
       "src": "he_RunPoliticians:26"
     },
     {
@@ -249,7 +249,7 @@
     }
   ],
   "notes": [
-    "cm_SendSetHE(n, action) queues client packet 0x1d with the new state, the three timestamps and the payload at +0xac. This machine shows the state as changed at once; in the game it changes when that queued command is applied (the applying code is outside these files). Here every tick ends with cm_SendSetHE(0), which also carries the changed due time and slot payload.",
+    "cm_SendSetHE(n, action) queues client packet 0x1d with the new state, the three timestamps and the payload at +0xac. This machine changes the state at once; in the game it changes when that queued command is applied (by code outside these files). Here every tick ends with cm_SendSetHE(0), which also carries the changed due time and slot payload.",
     "The two working states are one native state (action_state 0); they differ in the test f_56 >= 0x11.",
     "The per-slot behavior is in gm_SimulatePoliticians and he_ReturnPoliticianFromJob, which were not modeled here.",
     "Nothing in this function writes -1 or -2; the cancel event stands for an outside writer.",

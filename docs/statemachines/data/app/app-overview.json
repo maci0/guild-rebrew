@@ -146,7 +146,7 @@
     {
       "id": "app-winmain-program-flow",
       "label": "Client program flow",
-      "doc": "Top-level flow of the game client from process start to exit: read game.INI and the command line, create the window, start the runtime, play the intro, create the 3D device, open the engine, then alternate between the main menu and a game session until quit is requested.",
+      "doc": "Top-level flow of the game client from start to exit: read game.INI and the command line, create the window, start the runtime, play the intro, create the 3D device, open the engine, then alternate between main menu and game session until quit is requested.",
       "machine": "app-winmain-program-flow"
     },
     {
@@ -158,7 +158,7 @@
     {
       "id": "app-frame-loop",
       "label": "Frame loop body",
-      "doc": "One call of main_RunFrameLoop(handler, flags) is one frame of the client. Every modal loop in the game (world HUD, dialogs, fades, loading) calls it with its own flag word.",
+      "doc": "One call of main_RunFrameLoop(handler, flags) is one client frame. Every modal loop in the game (world HUD, dialogs, fades, loading) calls it with its own flag word.",
       "machine": "app-frame-loop"
     },
     {
@@ -170,13 +170,13 @@
     {
       "id": "app-window-messages",
       "label": "Main window message dispatch",
-      "doc": "The window procedure of the game window. It handles close, paint, background erase, application activation, the mouse wheel message, power requests and a private audio message itself and passes everything else to DefWindowProcA.",
+      "doc": "The game window's procedure. It handles close, paint, background erase, application activation, the mouse wheel message, power requests and a private audio message itself and passes everything else to DefWindowProcA.",
       "machine": "app-window-messages"
     },
     {
       "id": "app-io-input-frame-poll",
       "label": "Per-frame input polling order",
-      "doc": "Order in which one frame reads input. At the start of the frame the oldest queued mouse snapshot becomes the frame's mouse state and the keyboard buffer is drained.",
+      "doc": "Order in which one frame reads input. At its start the oldest queued mouse snapshot becomes the frame's mouse state and the keyboard buffer is drained.",
       "machine": "app-io-input-frame-poll"
     },
     {
@@ -327,6 +327,6 @@
     }
   ],
   "notes": [
-    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+    "A map of the parts below, showing what activates each. Parts that run independently of each other can be active at the same time in the game; the map follows one at a time."
   ]
 }

@@ -73,7 +73,7 @@ stateDiagram-v2
 | 1 GM_SUMMER | `1` | choice | It is summer. One of the four summer pieces is drawn. |  |
 | 2 GM_AUTUMN | `2` | choice | It is autumn. One of the four autumn pieces is drawn. |  |
 | 3 GM_WINTER | `3` | choice | It is winter. One of the four winter pieces is drawn. |  |
-| Compare with last outdoor track |  | choice | A piece was drawn. It must differ from the outdoor piece that played last, so the same music does not repeat back to back. |  |
+| Compare with last outdoor track |  | choice | A piece was drawn. It must differ from the last outdoor piece, so the same music does not repeat back to back. |  |
 | Draw again |  | normal | The do/while loop repeats with new random values. |  |
 | Track started |  | normal | The outdoor piece is playing or queued as the current background music. |  |
 

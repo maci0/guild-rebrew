@@ -51,7 +51,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not evaluated |  | initial | The callback has not been evaluated for this entity in the current AI turn. |  |
 | Rejected (returns 0) |  | normal | The method is not a candidate this turn. |  |
-| Top-level, not kind 3? |  | choice | Workshop upgrades are planned only by the top-level loop and not for entity kind 3 (the meaning of kind 3 is not established; such entities have no residence and use flag bits at +0x1e8 instead). |  |
+| Top-level, not kind 3? |  | choice | Workshop upgrades are planned only by the top-level loop and not for entity kind 3 (meaning not established; such entities have no residence and use flag bits at +0x1e8 instead). |  |
 | Incoming request empty? |  | choice | A request already filled in by a caller is refused, whether or not the call is nested (busy == 0 and busy != 0 both test it). |  |
 | Building found? |  | choice | A random building owned by the actor (filter kind 4, category mask 0xa07d7bb0 and category 32, not flagged 1 at +0x5a, with a scene object) is picked by probing the 256 building records from a random start. |  |
 | Missing upgrade? |  | choice | The building is searched for an upgrade it still lacks. |  |

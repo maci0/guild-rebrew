@@ -117,7 +117,7 @@
     {
       "id": "citizen-officials",
       "label": "No office: low officials",
-      "doc": "A character without office collects the holders of office groups 1, 2 and 3 whose role level is below 3. These are the officials an ordinary citizen can influence. Flag 0x40."
+      "doc": "A character without office collects the holders of office groups 1, 2 and 3 whose role level is below 3, the officials an ordinary citizen can influence. Flag 0x40."
     },
     {
       "id": "own-group",

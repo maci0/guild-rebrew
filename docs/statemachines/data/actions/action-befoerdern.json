@@ -5,7 +5,7 @@
   "parent": "action-record-lifecycle",
   "subsystem": "actions",
   "kind": "fsm",
-  "summary": "Runs Befoerdern (promote an employee), kind 0x32. It applies the role change, waits for that command, stops the character's running script, then destroys and respawns the character model at the same place with the promotion effect and clears the entity's busy bit 0x1000000 at +0x1cc. Kind 0x32 is HE_BEFOERDERN (promote) in he_ActionNames.",
+  "summary": "Runs Befoerdern (promote an employee), kind 0x32, HE_BEFOERDERN (promote) in he_ActionNames. It applies the role change, waits for that command, stops the character's running script, then destroys and respawns the character model at the same place with the promotion effect and clears the entity's busy bit 0x1000000 at +0x1cc.",
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {

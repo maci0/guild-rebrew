@@ -5,7 +5,7 @@
   "parent": "action-record-lifecycle",
   "subsystem": "actions",
   "kind": "fsm",
-  "summary": "Action kind 89 (0x59), the Pest (plague). At the start time it picks a random building of category 7 as the origin, announces the outbreak and spawns four PEST characters there. The group then walks from building to building; at each stop residents can be infected. After f_ac stops the group walks back to the origin and the event ends. Kind 0x59 is HE_EVT_PEST (event: plague) in he_ActionNames.",
+  "summary": "Action kind 89 (0x59), the Pest (plague), HE_EVT_PEST (event: plague) in he_ActionNames. At the start time it picks a random building of category 7 as the origin, announces the outbreak and spawns four PEST characters there. The group walks from building to building; at each stop residents can be infected. After f_ac stops it walks back to the origin and the event ends.",
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
@@ -181,7 +181,7 @@
       "event": "start",
       "guard": "suspended",
       "src": "he_AllocPlagueEvent:5",
-      "doc": "The record is on hold when it is created, so the plague is not set up. What sets the hold flag was not traced."
+      "doc": "The record is created on hold, so the plague is not set up. What sets the hold flag was not traced."
     },
     {
       "from": "created",
@@ -202,7 +202,7 @@
       "calls": [
         "cm_SendSetHE"
       ],
-      "doc": "No other plague is active, so this one is set to break out at its start time. State 5, due time = start time (+0x44).",
+      "doc": "No other plague is active, so this one will break out at its start time. State 5, due time = start time (+0x44).",
       "src": "he_AllocPlagueEvent:15"
     },
     {
@@ -260,7 +260,7 @@
         "he_BroadcastPlagueOutbreak"
       ],
       "doc": "The plague breaks out at a building and every player house is told. he_RunPlagueSpread sets f_b0 (random start slot, gm_RandomMod(0x100)) and f_b4 (slot step, ai_SmallCellSearchSteps[gm_RandomMod(0x10)]), sends message kind 0x78 code 9 to every player house, spawns four characters (type 0xe, model PEST) at the origin and stores the origin in f_d0. cm_SendSetHE(0), due in 1 minute.",
-      "src": "he_RunPlagueSpread:81"
+      "src": "he_RunPlagueSpread:79"
     },
     {
       "from": "s5",
@@ -272,7 +272,7 @@
         "cm_SendSetHE"
       ],
       "doc": "No category 7 building: cm_SendSetHE(-1).",
-      "src": "he_RunPlagueSpread:88"
+      "src": "he_RunPlagueSpread:86"
     },
     {
       "from": "s0",
@@ -403,7 +403,7 @@
         "gm_AddTime",
         "cm_SendSetHE"
       ],
-      "doc": "Some plague characters are still walking back to where the outbreak began. State written as 3, cm_SendSetHE(3), check again in 5 minutes.",
+      "doc": "Some plague characters are still walking back to the origin. State written as 3, cm_SendSetHE(3), check again in 5 minutes.",
       "src": "he_RunPlagueEvent:225"
     },
     {
@@ -459,7 +459,7 @@
     }
   ],
   "notes": [
-    "cm_SendSetHE(n, action) queues client packet 0x1d with the new state, the three timestamps and the payload at +0xac. This machine shows the state as changed at once; in the game it changes when that queued command is applied (the applying code is outside these files).",
+    "cm_SendSetHE(n, action) queues client packet 0x1d with the new state, the three timestamps and the payload at +0xac. This machine changes the state at once; in the game it changes when that queued command is applied (by code outside these files).",
     "Infection step in state 2 (only when the building has an owner slot): the residents of kind 0 in the building are listed (16 at most); a random share of them, at least one, goes through gm_ApplyPlagueInfection; a kind 1 entity in the building is infected with chance 1 in 8 and the owner with 1 in 256; he_NotifyPlagueInfection runs when anyone was hit and he_ResolveAccidentOutcome for each score below 1000.",
     "The 's2 -> s3' transition folds the case 'origin does not resolve' (cm_SendSetHE(-1)) into the following s3 tick.",
     "The function writes -1 itself; -2 and outside writes of -1 are the cancel event.",

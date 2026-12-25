@@ -64,7 +64,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The saved object list head of the slot (+0x80, read through d3_SceneContextSlots, which starts 0x80 bytes into d3_Universes) is nonzero. d3_DisposeSceneContext only tears down a parked slot when it is set."
+      "doc": "The slot's saved object list head (+0x80, read through d3_SceneContextSlots, which starts 0x80 bytes into d3_Universes) is nonzero. Only then does d3_DisposeSceneContext tear down a parked slot."
     },
     {
       "name": "switched",
@@ -163,7 +163,7 @@
         "d3_InitSceneLevel"
       ],
       "doc": "The target has no object list, so d3_InitSceneLevel spawns its MegaCam and default lighting before the globals are loaded from the slot.",
-      "src": "d3_SelectSceneContext:139"
+      "src": "d3_SelectSceneContext:135"
     },
     {
       "from": "parked",
@@ -174,7 +174,7 @@
         "switched = quiet ? switched : 1"
       ],
       "doc": "Globals are loaded from the slot and d3_CurrentContextIndex and d3_ActiveScene are updated.",
-      "src": "d3_SelectSceneContext:142"
+      "src": "d3_SelectSceneContext:138"
     },
     {
       "from": "current",
@@ -185,7 +185,7 @@
         "switched = quiet ? switched : 1"
       ],
       "doc": "Selecting the current index does no work apart from the switched flag.",
-      "src": "d3_SelectSceneContext:278"
+      "src": "d3_SelectSceneContext:270"
     },
     {
       "from": "current",
@@ -246,7 +246,7 @@
       "calls": [
         "d3_ClearSceneState"
       ],
-      "doc": "Disposing the current index clears the scene in place: all objects, floor and sky are freed, lighting, fog and universe flags are reset, the four scene cameras are recreated and the slot bytes +0, +0x3d4 and +0x3d5 are zeroed. The slot stays current.",
+      "doc": "Disposing the current index clears the scene in place: all objects, floor and sky are freed, lighting, fog and universe flags reset, the four scene cameras recreated and the slot bytes +0, +0x3d4 and +0x3d5 zeroed. The slot stays current.",
       "src": "d3_DisposeSceneContext:38"
     },
     {

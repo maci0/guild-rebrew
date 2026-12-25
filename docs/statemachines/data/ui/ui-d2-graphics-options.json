@@ -179,7 +179,7 @@
         "io_LoadIniSettings",
         "d2_DestroyForm"
       ],
-      "doc": "The settings are saved and applied, and because the resolution changed the game is told to rebuild its display with the new resolution.",
+      "doc": "The settings are saved and applied. Because the resolution changed, the game is told to rebuild its display with it.",
       "src": "0x005e3119"
     },
     {
@@ -199,7 +199,7 @@
     }
   ],
   "notes": [
-    "Transitions were read from the GOLDTL native code; the C body in the repository agrees with the native control flow where it was compared.",
+    "Transitions were read from the GOLDTL native code; where compared, the repository's C body agrees with its control flow.",
     "The fog option is stored as 100 minus the slider value."
   ]
 }

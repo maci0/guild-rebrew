@@ -92,7 +92,7 @@
     {
       "id": "alchemy-lab-lifecycle",
       "label": "Alchemist laboratory lifecycle",
-      "doc": "An alchemist laboratory (building category 0x1e) owns a 0x3c byte record at building+0x65: the id of its alchemist, a skill factor, four essence bytes and six recipe slots. The record is filled when an alchemist is hired and wiped when the alchemist is fired.",
+      "doc": "An alchemist laboratory (building category 0x1e) owns a 0x3c byte record at building+0x65: its alchemist's id, a skill factor, four essence bytes and six recipe slots. It is filled when an alchemist is hired and wiped when he is fired.",
       "machine": "alchemy-lab-lifecycle"
     },
     {
@@ -110,7 +110,7 @@
     {
       "id": "game-pause-loop",
       "label": "Game pause",
-      "doc": "d2_PauseGameLoop freezes the game. It stops the game timer, shows the Pause banner, leaves the world HUD state and runs the frame loop with changed flags until the space key (scancode 0x39) is pressed or the frame loop ends.",
+      "doc": "d2_PauseGameLoop freezes the game. It stops the game timer, shows the Pause banner, leaves the world HUD state and runs the frame loop with changed flags until it ends or the space key (scancode 0x39) is pressed.",
       "machine": "game-pause-loop"
     },
     {
@@ -122,7 +122,7 @@
     {
       "id": "kerkerplan-hotspot-loop",
       "label": "Kerkerplan hotspot loop",
-      "doc": "d2_RunKerkerplanHotspot is the modal loop of a building visit that offers the Kerkerplan (dungeon plan) object. Every frame it registers the hotspot text; a click on it opens the Kerkerplan dialog. The loop ends when the frame loop ends.",
+      "doc": "d2_RunKerkerplanHotspot is the modal loop of a building visit that offers the Kerkerplan (dungeon plan) object. Every frame it registers the hotspot text; clicking it opens the Kerkerplan dialog. It ends with the frame loop.",
       "machine": "kerkerplan-hotspot-loop"
     }
   ],
@@ -201,6 +201,6 @@
     }
   ],
   "notes": [
-    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+    "A map of the parts below, showing what activates each. Parts that run independently of each other can be active at the same time in the game; the map follows one at a time."
   ]
 }

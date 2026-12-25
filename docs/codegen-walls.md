@@ -1,7 +1,7 @@
 # Bounded negative results
 
-A failed set of C variants is evidence about those variants under those inputs.
-It is not proof that C cannot reproduce the reference, that the residue is a floor,
+A failed set of C variants is evidence about those variants under those inputs,
+not proof that C cannot reproduce the reference, that the residue is a floor,
 or that the original used assembly. [Assembly evidence](assembly-audit.md) has a
 separate acceptance rule.
 

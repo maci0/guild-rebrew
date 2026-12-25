@@ -46,7 +46,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Network games: the event type lets all players decide at the same time. True for combat (type 3) and auctions (type 10); other types go one after another."
+      "doc": "Network games: the event type lets all players decide at once. True for combat (type 3) and auctions (type 10); other types go one after another."
     },
     {
       "name": "count",

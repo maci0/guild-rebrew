@@ -5,7 +5,7 @@
   "parent": "action-record-lifecycle",
   "subsystem": "actions",
   "kind": "fsm",
-  "summary": "Action kind 135. Opens the tutorial main dialog, runs the tutorial step machine of the UI until it reports the end, then cleans up and leaves the game loop. The handler only works while the world HUD is active.",
+  "summary": "Action kind 135. Opens the tutorial main dialog, runs the UI's tutorial step machine until it reports the end, then cleans up and leaves the game loop. The handler only works while the world HUD is active.",
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
@@ -134,7 +134,7 @@
       "calls": [
         "d2_OpenTutorialMainDialog"
       ],
-      "doc": "The tutorial main dialog could not be opened (no bound action, popup already open, or popup creation failed), so no lessons are run and the tutorial is closed. action_state = (ret != 0) + 1, here 2.",
+      "doc": "The tutorial main dialog could not be opened (no bound action, popup already open, or popup creation failed), so the tutorial is closed without lessons. action_state = (ret != 0) + 1, here 2.",
       "src": "he_UpdateTutorialEvent:18"
     },
     {

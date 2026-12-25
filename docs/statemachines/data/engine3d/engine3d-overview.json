@@ -126,7 +126,7 @@
     {
       "id": "map-engine3d-objects",
       "label": "Scene objects",
-      "doc": "Scene objects: the 16 machines of this part of the game and what activates them. Game code creates, changes or removes a 3D object, and the matching machine takes over.",
+      "doc": "Scene objects: the 16 machines of this part and what activates them. Game code creates, changes or removes a 3D object, and the matching machine takes over.",
       "machine": "map-engine3d-objects"
     },
     {
@@ -138,7 +138,7 @@
     {
       "id": "map-engine3d-effects",
       "label": "Effects and battle objects",
-      "doc": "Effects and battle objects: the 10 machines of this part of the game and what activates them. Game code starts an effect, and the matching machine takes over.",
+      "doc": "Effects and battle objects: the 10 machines of this part and what activates them. Game code starts an effect, and the matching machine takes over.",
       "machine": "map-engine3d-effects"
     },
     {
@@ -265,6 +265,6 @@
     }
   ],
   "notes": [
-    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+    "A map of the parts below, showing what activates each. Parts that run independently of each other can be active at the same time in the game; the map follows one at a time."
   ]
 }

@@ -238,7 +238,7 @@
         "gm_RandomStatModifier",
         "gm_RandomMod"
       ],
-      "doc": "Not both parents: the person is a founder with random attributes from the template of its profession or category. If the second parent argument (fourth argument) resolves, the founder still gets that person's generation +1 in +0x58 and is entered in the first free child slot (+0x68 to +0x78) of that person (0x005082ee..0x0050831d).",
+      "doc": "Not both parents: the person is a founder with random attributes from the template of its profession or category. If the second parent argument (fourth argument) resolves, the founder still gets that person's generation +1 in +0x58 and that person's first free child slot (+0x68 to +0x78) (0x005082ee..0x0050831d).",
       "src": "0x00508072"
     },
     {

@@ -46,7 +46,7 @@ stateDiagram-v2
 | 1 | 0 Empty | refresh | `hire_pending` | 2 Hire pending | The player ordered a hiring for this position; the row says so. |  | `d2_SetLabelText` | `0x005b8116` |
 | 2 | 2 Hire pending | refresh | `has_entity` | 1 Staffed | The hiring succeeded and the new mercenary appears. | `widgets = 1` | `d2_SetForm` `d2_AddElementToWindow` `gm_FormatEntityTitleAndName` `d2_SetLabelText` `d2_AddWindowValueGauge` `gm_GetEntityRelation` `d2_SetElementValue` | `0x005b7fee` |
 | 3 | 2 Hire pending | refresh | `!hire_pending` | 0 Empty | The hiring ended without a new mercenary; the row is vacant again. |  | `d2_DestroyElement` `d2_SetLabelText` | `0x005b8182` |
-| 4 | 1 Staffed | refresh | `!has_entity && hire_pending` | 2 Hire pending | The mercenary left and a new hiring is already under way. The widgets of a row whose entity changed are destroyed in the diff pass at 0x005b7f29. | `widgets = 0` |  | `0x005b8116` |
+| 4 | 1 Staffed | refresh | `!has_entity && hire_pending` | 2 Hire pending | The mercenary left and a new hiring is already under way. The diff pass at 0x005b7f29 destroys the widgets of a row whose entity changed. | `widgets = 0` |  | `0x005b8116` |
 | 5 | 1 Staffed | refresh | `!has_entity` | 0 Empty | The mercenary left or was dismissed; the row is vacant again. | `widgets = 0` | `d2_DestroyElement` `d2_SetLabelText` | `0x005b8182` |
 
 ## Events
@@ -72,4 +72,4 @@ stateDiagram-v2
 ## Notes
 
 - Read from the GOLDTL decompile of 0x005b7880 plus the call and branch addresses of 0x005b7e7f to 0x005b8252. The state byte writes are at row offset +0x20: 1 after the gauge is created, 2 on the pending path, 0 on the empty path.
-- The refill keeps an entity in the row it already had and puts a new entity into the first free row.
+- The refill keeps an entity in its row and puts a new entity into the first free row.

@@ -115,7 +115,7 @@
         "d2_AddDisplayCounter",
         "d2_SetElementValue"
       ],
-      "doc": "The unit stays in the selected group and its card is shown as marked. Its portrait is added to the display counters, the icon value is set to 1 and the unit is counted.",
+      "doc": "The unit stays in the selected group and its card is marked. Its portrait is added to the display counters, the icon value is set to 1 and the unit is counted.",
       "src": "d2_UpdateCombatUnitHud:35"
     },
     {

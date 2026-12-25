@@ -4,7 +4,7 @@ Generated from [`data/server/server-accept-connection.json`](../../data/server/s
 
 [Atlas](../../README.md) / [server](README.md) / [The game server from start to exit](game-server.md) / [Game server overview](server-overview.md) / [ServerMainThread phases](server-main-thread-phases.md) / [Server lobby loop pass](server-lobby-loop.md)
 
-Accepts at most one pending TCP connection per call and prepares a connection slot. The first slot with a zero flag word is used. When all 8 are taken the ninth (overflow) slot is used if it is free.
+Accepts at most one pending TCP connection per call and prepares a connection slot, the first with a zero flag word. When all 8 are taken the ninth (overflow) slot is used if free.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/server-accept-connection)
 

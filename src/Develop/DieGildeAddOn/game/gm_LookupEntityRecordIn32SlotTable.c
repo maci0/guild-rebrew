@@ -40,8 +40,7 @@ int gm_LookupEntityRecordIn32SlotTable(int search_id)
 	return 0;
 }
 
-/* Gets a pointer to an entity's type table entry.
- * Indexes into g_entity_type_table by the entity's type byte. */
+/* Returns a pointer to the entity's g_entity_type_table entry, indexed by its type byte. */
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 

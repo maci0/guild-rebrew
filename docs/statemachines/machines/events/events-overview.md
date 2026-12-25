@@ -56,7 +56,7 @@ stateDiagram-v2
 | --- | --- | --- |
 | `to-script-slot-lifecycle` | Event script slot lifecycle | The game starts, steps or ends a script: Event script slot lifecycle. |
 | `to-shop-intro-script-start` | Shop greeting script start | A visitor walks into a shop: Shop greeting script start. |
-| `to-history-text-reader` | Town chronicle reader | The date moves on and the game looks for the next entry in the history file of the town: Town chronicle reader. |
+| `to-history-text-reader` | Town chronicle reader | The date moves on and the game looks for the next entry in the town's history file: Town chronicle reader. |
 | `done` | part finished | The active part has done its work and returns to the code that called it. |
 
 ## Sources
@@ -75,4 +75,4 @@ stateDiagram-v2
 
 ## Notes
 
-- This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time.
+- A map of the parts below, showing what activates each. Parts that run independently of each other can be active at the same time in the game; the map follows one at a time.

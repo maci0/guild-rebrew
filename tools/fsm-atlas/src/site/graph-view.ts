@@ -1664,7 +1664,7 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
     // 4. Screen-space crisp labels (collision-free).
     g2d.globalAlpha = 1;
     const placed: Box[] = [];
-    // Labels keep clear of the highlighted machines. Functions stand too close together to leave room in a dense view.
+    // Labels keep clear of the highlighted machines; functions stand too close together for that in a dense view.
     for (const idx of focusNeighbors) {
       const sn = simNodes[idx];
       if (sn.level === FUNCTION_LEVEL && visibleCount > 120) continue;
@@ -1843,7 +1843,7 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
   ro.observe(canvasWrap);
 
   applyFilters(true);
-  // Pre-warm a few ticks synchronously so the initial frame is already neatly relaxed.
+  // Run a few ticks synchronously so the first frame is already relaxed.
   const cfg = () => ({ clusterPull, repulsion, egoSeed: egoHops ? selectedIdx : null, egoHops });
   for (let i = 0; i < 24; i++) sim.step(visibleEdges, cfg());
 

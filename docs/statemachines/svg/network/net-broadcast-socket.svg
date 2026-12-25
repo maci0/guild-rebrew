@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 437 332" width="437" height="332" role="img" aria-labelledby="t d" data-machine="net-broadcast-socket" data-key="4dae4190a45d" data-body="0 74 437 258">
-<title id="t">Client UDP broadcast socket</title><desc id="d">A UDP socket the client opens once when it hosts a network session. The game uses it to broadcast leaderboard records on port 0x3039 (12345). It is closed at game shutdown.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 437 332" width="437" height="332" role="img" aria-labelledby="t d" data-machine="net-broadcast-socket" data-key="388440367b16" data-body="0 74 437 258">
+<title id="t">Client UDP broadcast socket</title><desc id="d">A UDP socket the client opens once when it hosts a network session, to broadcast leaderboard records on port 0x3039 (12345). It is closed at game shutdown.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

@@ -4,7 +4,7 @@ Generated from [`data/offices/amt-council-richest-fill.json`](../../data/offices
 
 [Atlas](../../README.md) / [offices](README.md) / [All systems of the game](../app/game-systems.md) / [Offices and court overview](offices-overview.md) / [Round update of the council offices](amt-council-office-reconcile.md)
 
-Gives one of the two council offices 0x1c and 0x1d to the richest owner among two building classes. Only one of the two offices is held at a time. A richer candidate replaces the holder, and the office switches when the candidate belongs to the other class.
+Gives one of the two council offices 0x1c and 0x1d to the richest owner among two building classes. Only one office is held at a time. A richer candidate replaces the holder, and the office switches when he belongs to the other class.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/amt-council-richest-fill)
 
@@ -81,6 +81,6 @@ stateDiagram-v2
 
 ## Notes
 
-- The current holder is the holder of 0x1c when that slot is held, otherwise the holder of 0x1d (amt_FillOffice0x1c0x1dFromRichest:106). When the chosen id has no record the seats count as empty.
+- The current holder is that of 0x1c when that slot is held, otherwise that of 0x1d (amt_FillOffice0x1c0x1dFromRichest:106). When the chosen id has no record the seats count as empty.
 - The commands are status 1 system commands and are not waited for.
-- In the same class branch the candidate's office slot is chosen by the candidate's profession, while the notification texts use the old holder's +0x169 byte.
+- In the same class branch the candidate's profession chooses his office slot, while the notification texts use the old holder's +0x169 byte.

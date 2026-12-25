@@ -18,16 +18,14 @@ int atoi(char*);
 int gm_AmountToUnits(int, unsigned char);
 void io_FormatTextBuffer(void*, int, ...);
 
-/* The reference builds a frame (push ebp; mov ebp,esp; sub esp,0x20c) and
- * addresses the 0x200 scratch buffer off ebp; section 13 of
- * archived docs/msvc6-c-shapes.md.
+/* The reference builds a frame (push ebp; mov ebp,esp; sub esp,0x20c) and addresses the 0x200
+ * scratch buffer off ebp; section 13 of archived docs/msvc6-c-shapes.md.
  *
- * The out-length of gm_IsSlotNpcPerson lives in the dead a4 argument home
- * ([ebp+0x14]) while the frame keeps only three slots.  msvc6 only packs it
- * there when the local is declared in its own block after the block-fill
- * (declaring it with the other locals spends a fourth slot and compiles the
- * frame to 0x210); the same block shape is what keeps the caller's copy of
- * a4 in esi, so the tail adds the length in edx instead of reusing esi. */
+ * The out-length of gm_IsSlotNpcPerson lives in the dead a4 argument home ([ebp+0x14]) while the
+ * frame keeps only three slots. msvc6 only packs it there when the local is declared in its own
+ * block after the block-fill (declaring it with the other locals spends a fourth slot and grows the
+ * frame to 0x210); the same block shape keeps the caller's copy of a4 in esi, so the tail adds the
+ * length in edx instead of reusing esi. */
 #pragma optimize("y", off)
 /* ADDRESS: GOLDDETL 0x0049d720 */
 /* ADDRESS: GOLDDE 0x004af2c0 */
@@ -59,10 +57,9 @@ int hst_HandleStadtkasse(int unused1, int unused2, int unused3, char* token_text
 	}
 	len = 0x200;
 	p = buf;
-	/* The original's zero-fill is the 24-byte hand-written block-fill prelude
-	 * (archived docs/msvc6-c-shapes.md section 11, archived docs/codegen-walls.md section 6b);
-	 * recorded C probes did not emit it.  Reproduced as a block-fill with ordinary
-	 * named operands. */
+	/* The original's zero-fill is the 24-byte hand-written block-fill prelude (archived
+	 * docs/msvc6-c-shapes.md section 11, archived docs/codegen-walls.md section 6b); recorded C
+	 * probes did not emit it. Reproduced with ordinary named operands. */
 #ifdef NOASM
 	{
 		char* fill_dst_ = (char*) (p);
@@ -73,12 +70,11 @@ int hst_HandleStadtkasse(int unused1, int unused2, int unused3, char* token_text
 		}
 	}
 #else
-	/* Block fill: zero (or, for the value variant, fill with the low byte of
-	 * eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
-	 * dwords, then the tail. Inputs: edi destination, ebx byte count. Clobbers
-	 * eax, ebx, ecx and edi; the compiler saves the ebx and edi it sees used.
-	 * Asm because the original likely used an inline asm fill macro, and no
-	 * MSVC 6 memset spelling emits this sequence (docs/handwritten-asm.md). */
+	/* Block fill: sets the ebx bytes at edi to zero (value variant: to the low byte of eax),
+	 * bytewise up to a 4-byte boundary, then dwords, then the tail. Clobbers eax, ebx, ecx and edi;
+	 * the compiler saves the ebx and edi it sees used. Asm because the original likely used an
+	 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+	 * (docs/handwritten-asm.md). */
 	/* clang-format off */
 	__asm {
 		mov edi, p           ; edi = destination

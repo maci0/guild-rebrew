@@ -31,7 +31,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| Spraying |  | initial | Drops are in the air or a burst is pending. Each drop moves along its velocity, is pulled down and disappears once it is more than 10 units below its origin. |  |
+| Spraying |  | initial | Drops are in the air or a burst is pending. Each drop moves along its velocity, is pulled down and disappears more than 10 units below its origin. |  |
 | Finished |  | final | All drops are gone and no new burst was asked for. The return value 0 makes the effect free itself. |  |
 
 ## Transitions

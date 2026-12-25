@@ -4,9 +4,9 @@ import { ATLAS, ROOT } from "./cli";
 import { type Definition, MODULES, type Sources, loadSources } from "./source";
 
 // A reference names a definition and counts lines from its first line: `gm_Open:12`,
-// `gm_Open:12-20,31`, or `GOLD.gm_Open:12` where GOLD has a body of its own. It stays right
-// when the definition moves to another place or file. refs.json keeps what each cited
-// definition looked like, so that `bun run refs` can follow a line when the body changes.
+// `gm_Open:12-20,31`, or `GOLD.gm_Open:12` where GOLD has its own body. It stays right when
+// the definition moves. refs.json keeps what each cited definition looked like, so that
+// `bun run refs` can follow a line when the body changes.
 const LOCK = join(ATLAS, "refs.json");
 const OPEN = join(ATLAS, "refs-open.json");
 
@@ -289,7 +289,7 @@ export function ledgerByFunction(files: Map<string, FileRow[]>, sources: Sources
   return new Map([...files].map(([page, list]) => [page, list.flatMap(converted)]));
 }
 
-/** Two names of one function became one: its ruling stays where the present name is, the row of the former name loses it. */
+/** Two names of one function became one: its ruling stays with the present name and leaves the row of the former one. */
 export function joinRulings(files: Map<string, FileRow[]>, renamed: Map<string, string>): Map<string, FileRow[]> {
   const ruled = new Set([...files.values()].flat().flatMap((row) => row.functions ?? []));
   const joined = (row: FileRow): FileRow[] => {

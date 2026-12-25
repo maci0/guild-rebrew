@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-message-filter-mask.json`](../../data/ui/ui-d2-me
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md)
 
-Nine independent bits in main_MessageFilterMask, one per message type id 0x605 to 0x60d. The mask is read from the ini file ([Game] message_filter_mask) at start, the message filter dialog writes single bits, and message code tests them to decide whether a message of that type is shown.
+Nine independent bits in main_MessageFilterMask, one per message type id 0x605 to 0x60d. The mask is read from the ini file ([Game] message_filter_mask) at start, the message filter dialog writes single bits, and message code tests them before showing a message of that type.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-message-filter-mask)
 
@@ -83,5 +83,5 @@ stateDiagram-v2
 
 ## Notes
 
-- The id reader is d2_IsPrivilegeMessageEnabled in GOLDTL (0x0057de80) and GOLDDETL (0x00563c70); GOLD has the same body as d2_IsPrivilegeMessageEnabled (0x00575900), reading main_MessageFilterMask. io_SaveMessageFilterMask (GOLDTL 0x0057de00) writes the mask back to the ini file.
+- d2_IsPrivilegeMessageEnabled reads the id in GOLDTL (0x0057de80) and GOLDDETL (0x00563c70); GOLD has the same body (0x00575900), reading main_MessageFilterMask. io_SaveMessageFilterMask (GOLDTL 0x0057de00) writes the mask back to the ini file.
 - The nine message types by their senders in the recovered C (all pass the id to he_MessageBoxQuickjump or a similar message call): 0x605 law changes (he_NotifyLawChange); 0x606 warehouse extension finished (he_RunLagerErweitern), building upgrade (he_RunUpgradeDummy); 0x607 house construction (gm_HandleHausbau, he_RunSetGebUpgrade); 0x608 transport arrival (he_RunTransport, he_TransportStadtStadt, he_StepTransportCart); 0x609 carrier transport steps (he_StepTransportCarrier, he_StepTransportEntry); 0x60a accidents and aging of persons (he_HandleAccidentOutcome, gm_AgeAndUpdateEntity); 0x60b building repair and upgrade messages used instead of 0x5f6 or 0x606 when the building owner has bit 0 of entity byte +0x1b4 set (he_RunGebaeudeReparieren, he_RunSetGebUpgrade, he_RunLagerErweitern, he_RunUpgradeDummy, gm_TryAutoUpgradeBuildingSlots); 0x60c worker hiring (he_RunHireWorkerJob); 0x60d production messages used instead of 0x5f1 under the same owner bit (he_RunProduktion). The check box texts are in ui-d2-message-filter-dialog.

@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 646 464" width="646" height="464" role="img" aria-labelledby="t d" data-machine="d3-light-flicker" data-key="3cb4d7823753" data-body="0 74 646 390">
-<title id="t">Flickering lights</title><desc id="d">Torches and fires flicker: every light of this kind fades between two random brightness values. When the period of the light is over, the reached value becomes the start and a new random target is drawn.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 646 464" width="646" height="464" role="img" aria-labelledby="t d" data-machine="d3-light-flicker" data-key="40c550339575" data-body="0 74 646 390">
+<title id="t">Flickering lights</title><desc id="d">Torches and fires flicker: every light of this kind fades between two random brightness values. When its period is over, the reached value becomes the start and a new random target is drawn.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

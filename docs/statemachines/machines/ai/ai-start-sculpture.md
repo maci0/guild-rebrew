@@ -4,7 +4,7 @@ Generated from [`data/ai/ai-start-sculpture.json`](../../data/ai/ai-start-sculpt
 
 [Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md) / [AI decision: choose and run one method](ai-decision-cycle.md)
 
-Pick callback of computer player method 0x43: build or enlarge a monument (building type 0x54, registered as Sculpture). With an existing building it orders the next level (below level 3), otherwise it prepares a site for a new one. When 50% of the actor's stock value falls short by less than a quarter of the price, the callback passes the difference to the loan callback, which always refuses parent id 0x43, so that path never selects anything.
+Pick callback of computer player method 0x43: build or enlarge a monument (building type 0x54, registered as Sculpture). With an existing building it orders the next level (below level 3), otherwise it prepares a site. When 50% of the actor's stock value falls short by less than a quarter of the price, the callback passes the difference to the loan callback, which always refuses parent id 0x43, so that path never selects anything.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-start-sculpture)
 
@@ -56,7 +56,7 @@ stateDiagram-v2
 | Building exists? |  | choice | An existing building is upgraded. Without one a new building of type 0x54 is planned. |  |
 | Upgrade: site and funds? |  | choice | The build site must be prepared and the price is compared with 50% of the actor's stock value. |  |
 | New building: site and funds? |  | choice | The build site must be prepared and the price is compared with 50% of the actor's stock value. |  |
-| Ask for a loan |  | choice | ai_StartKreditNehmen is called directly with parent id 0x43 and a shortfall request (out1 = {type 0x12, +8 shortfall}). Its answer becomes the answer of this callback, but it accepts only parent ids 0x33, 0x13, 0x10 and 0x11 (ai_StartKreditNehmen:23), so it always returns 0 here. | [AI method 0x33 Kredit Nehmen (pick)](ai-start-kredit-nehmen.md) |
+| Ask for a loan |  | choice | ai_StartKreditNehmen is called directly with parent id 0x43 and a shortfall request (out1 = {type 0x12, +8 shortfall}). Its answer becomes this callback's answer, but it accepts only parent ids 0x33, 0x13, 0x10 and 0x11 (ai_StartKreditNehmen:23), so it is always 0. | [AI method 0x33 Kredit Nehmen (pick)](ai-start-kredit-nehmen.md) |
 | Selected (returns 0x43) |  | normal | The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback. |  |
 
 ## Transitions

@@ -60,7 +60,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not evaluated |  | initial | The callback has not been evaluated for this entity in the current AI turn. |  |
 | Rejected (returns 0) |  | normal | The method is not a candidate this turn. |  |
-| Not kind 3? |  | choice | Rooms are not bought for entity kind 3 (the meaning of kind 3 is not established; such entities have no residence and use flag bits at +0x1e8 instead). |  |
+| Not kind 3? |  | choice | Rooms are not bought for entity kind 3 (meaning not established; such entities have no residence and use flag bits at +0x1e8 instead). |  |
 | Request code 1? |  | choice | The method only answers a request to put an item into a building (request code 1). |  |
 | Item request type 2? |  | choice | The first record must name an object to buy. |  |
 | Prototype kind 2? |  | choice | The object must be a room (object prototype kind 2). |  |

@@ -5,7 +5,7 @@
   "parent": "ui-dialog-loop",
   "subsystem": "ui",
   "kind": "sequence",
-  "summary": "Modal list of the Beweise (evidence) the local player holds, grouped by accused person. Each person is drawn as a card. Pressing a card opens the evidence details for that person. A right click closes the dialog.",
+  "summary": "Modal list of the Beweise (evidence) the local player holds, one card per accused person. Pressing a card opens the evidence details for that person. A right click closes the dialog.",
   "sources": [
     {
       "function": "d2_RunOwnBeweiseSichtenDialog",
@@ -89,7 +89,7 @@
       "id": "build",
       "label": "Build list",
       "kind": "choice",
-      "doc": "The game gathers the evidence (Beweise) the player holds and groups it by accused person. gm_CollectEntityCrimesByGroup fills ids and two counters per group. Each found record gets a card at y = 10 + i * 0x69 and a right aligned text \"%i (%i) %s\"."
+      "doc": "The game groups the evidence (Beweise) the player holds by accused person. gm_CollectEntityCrimesByGroup fills ids and two counters per group. Each found record gets a card at y = 10 + i * 0x69 and a right aligned text \"%i (%i) %s\"."
     },
     {
       "id": "open",

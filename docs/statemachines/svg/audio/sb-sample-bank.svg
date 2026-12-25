@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1345 368" width="1345" height="368" role="img" aria-labelledby="t d" data-machine="sb-sample-bank" data-key="37e03e165cb8" data-body="0 74 1345 294">
-<title id="t">Sound effect sample bank</title><desc id="d">One sample bank (.sbf file) in the list at sb_BankListHead. sb_LoadSampleBank reads the bank header and its sample slots once and counts further loads of the same path as references; sb_ReleaseSampleBank drops one reference and frees the bank with the last one. The sound data of each sample is read on demand by sb_LoadEntry and evicted oldest first by sb_EnsureSampleMemory when sb_MaxSampleMemory would be exceeded.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1345 368" width="1345" height="368" role="img" aria-labelledby="t d" data-machine="sb-sample-bank" data-key="aba4978585bb" data-body="0 74 1345 294">
+<title id="t">Sound effect sample bank</title><desc id="d">One sample bank (.sbf file) in the list at sb_BankListHead. sb_LoadSampleBank reads its header and sample slots once and counts further loads of the same path as references; sb_ReleaseSampleBank drops one reference and frees the bank with the last one. sb_LoadEntry reads each sample's sound data on demand, and sb_EnsureSampleMemory evicts it oldest first when sb_MaxSampleMemory would be exceeded.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-loesegeld-dialog.json`](../../data/ui/ui-d2-loese
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md) / [Kerker cell menu loop](ui-d2-kerker-zelle-menu.md)
 
-Modal ransom dialog for a kidnapped prisoner held in the building. Prechecks need an unblocked owner, a prisoner record, no pending ransom action (type 0x3e) and an existing kidnap action (type 0x3d). Three buttons demand ransom, release the prisoner or leave things as they are. Each shows a message box and closes.
+Modal ransom dialog for a kidnapped prisoner held in the building. Prechecks need an unblocked owner, a prisoner record, no pending ransom action (type 0x3e) and an existing kidnap action (type 0x3d). Three buttons demand ransom, release the prisoner or change nothing. Each shows a message box and closes.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-loesegeld-dialog)
 

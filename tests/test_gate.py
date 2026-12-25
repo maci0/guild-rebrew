@@ -124,8 +124,8 @@ def test_verification_rejects_drift(tmp_path: Path, failure: str | None) -> None
     # A malformed report must be a clean rejection, not a traceback.
     assert "Traceback" not in result.stdout + result.stderr
     # Drift rejections must name the drifted field; "missing-summary-members"
-    # (deleted summary["failed"]) in particular must not pass as a KeyError
-    # traceback or a silent exit-1 from an unrelated check.
+    # (deleted summary["failed"]) must not pass as a KeyError traceback or a
+    # silent exit-1 from an unrelated check.
     if failure == "missing-summary-members":
         # Adapter reports `verification report incomplete: KeyError('failed')`.
         assert "incomplete" in result.stdout + result.stderr, result.stdout + result.stderr
@@ -137,9 +137,9 @@ def test_verification_rejects_drift(tmp_path: Path, failure: str | None) -> None
 
 
 def test_verification_baseline_equality_passes_and_below_fails(tmp_path: Path) -> None:
-    # Adapter gate is `passed >= baseline`: a strict `>` let through by
-    # the drift matrix above (passed=3 vs baseline "2") rejects a report
-    # that exactly meets the baseline. Pin both sides of the boundary.
+    # Adapter gate is `passed >= baseline`: a strict `>`, which the drift matrix
+    # above (passed=3 vs baseline "2") cannot detect, would reject a report that
+    # exactly meets the baseline. Pin both sides.
     report: dict[str, object] = {
         "functions_checked": True,
         "summary": {"passed": 2, "total": 2, "failed": 0},
@@ -176,10 +176,9 @@ def test_verification_baseline_equality_passes_and_below_fails(tmp_path: Path) -
 def test_pe_geometry_adapter_pins_size_and_imports(
     tmp_path: Path, sections: list[dict[str, object]], imports: int, expected: int
 ) -> None:
-    # Second heredoc adapter (objective PE geometry): gate harness covers
-    # only imports=99 via its fake. A typo'd 0x22846 constant, or a
-    # `<=`/membership weakening, passed until now -- pin size, imports,
-    # and both list-shape edges (duplicate .text, no .text) directly.
+    # Second heredoc adapter (objective PE geometry): the gate harness covers
+    # only imports=99 via its fake. Pin size (0x22846, exact, not `<=` or
+    # membership), imports, and both list edges (duplicate .text, no .text).
     path = tmp_path / "pe.json"
     path.write_text(json.dumps({"sections": sections, "counts": {"imports": imports}}))
     result = _adapter_run(1, path)
@@ -212,7 +211,7 @@ def test_pe_geometry_adapter_rejects_unreadable_report(tmp_path: Path, payload: 
     ],
 )
 def test_verification_rejects_unreadable_report(tmp_path: Path, payload: str, needle: str) -> None:
-    # Verify distinct error attribution: "unreadable" for malformed JSON, "incomplete" + repr for wrong shape.
+    # Distinct errors: "unreadable" for malformed JSON, "incomplete" + repr for wrong shape.
     path = tmp_path / "report.json"
     path.write_text(payload)
     result = _adapter_run(0, path, "2")
@@ -254,7 +253,7 @@ def test_toolchain_pins_are_scoped_to_the_generated_server(
         timeout=60,
     )
     assert result.returncode == (0 if wrong_server_pin is None else 1), result.stdout
-    # Verify failure specifically attributes the wrong-family pin (not a missing file or syntax error).
+    # The failure must name the wrong-family pin (not a missing file or syntax error).
     if wrong_server_pin is None:
         assert "pin:" in result.stdout, result.stdout
     else:
@@ -280,7 +279,7 @@ def test_pin_check_rejects_missing_generated_input(tmp_path: Path, missing: str)
     )
     assert result.returncode == 1, result.stdout + result.stderr
     assert "no per-file toolchain pins" not in result.stdout
-    # Verify missing-input guard names the missing file (not merely grep failing under pipefail).
+    # The missing-input guard must name the missing file (not merely grep failing under pipefail).
     assert missing in result.stdout, result.stdout
 
 
@@ -430,8 +429,8 @@ esac""",
         command = commands / name
         command.write_text("#!/bin/bash\n" + body + "\n")
         command.chmod(0o755)
-    # Gate calls bare `python3`; pin it to this interpreter so an unrelated
-    # system python3 on PATH cannot silently change the adapter semantics.
+    # Gate calls bare `python3`; pin it to this interpreter so a system python3
+    # cannot silently change the adapter semantics.
     (commands / "python3").symlink_to(sys.executable)
     monkeypatch.setenv("PATH", str(commands) + os.pathsep + os.environ["PATH"])
     monkeypatch.setenv("REBREW_RUNNER", "wine")
@@ -461,19 +460,18 @@ esac""",
         assert (tmp_path / ".scratch/gate-verify.json").is_file()
     assert ("GATE: pass" if passed else "GATE: FAIL") in result.stdout
     assert "[timing]" in result.stdout
-    # Exactly one total per run: a FAIL exit must not print `total:` and
-    # then have the EXIT trap append an `aborted` total for the same run.
+    # Exactly one total per run: after a FAIL exit prints `total:`, the EXIT
+    # trap must not append an `aborted` total.
     assert result.stdout.count("[timing] total:") == 1, result.stdout
     assert "[timing] gate aborted" not in result.stdout, result.stdout
     timings_log = (tmp_path / ".scratch/gate-timings.log").read_text()
     assert timings_log.count("[timing] total:") == 1, timings_log
     assert "[timing] gate aborted" not in timings_log, timings_log
-    # Kept timing lines carry the build mode: a gate run timed in any
-    # other mode must not read beside Release-parallel runs as the same
-    # measurement.
+    # Kept timing lines carry the build mode, so runs in other modes are not
+    # compared with Release-parallel runs.
     assert "mode=Release-parallel" in timings_log, timings_log
     assert "mode=Release-parallel" in result.stdout, result.stdout
-    # Verify each failing stage sets rc=1 and prints its own REGRESSION (not a sibling stage's).
+    # Each failing stage sets rc=1 and prints its own REGRESSION (not a sibling stage's).
     _stage_markers = {
         "build": "REGRESSION: cmake --build" + " failed",
         "lint": "REGRESSION: lint errors or warnings",
@@ -499,8 +497,8 @@ esac""",
 
 
 def test_gate_fails_when_build_tree_unconfigured(tmp_path: Path) -> None:
-    # A missing flags.make must fail, not pass: the integrity check that
-    # guards hand-edited build.make cannot run on an unconfigured tree.
+    # A missing flags.make must fail: the integrity check for hand-edited
+    # build.make cannot run on an unconfigured tree.
     scripts = tmp_path / "scripts"
     scripts.mkdir(parents=True)
     shutil.copyfile(GATE, scripts / "gate.sh")
@@ -550,9 +548,9 @@ def test_gate_fails_when_build_tree_unconfigured(tmp_path: Path) -> None:
 
 
 def test_gate_preflight_names_missing_reference() -> None:
-    # A fresh clone has no original/; gate.sh must fail fast naming the
-    # missing reference and remedy instead of burning minutes in
-    # rebrew-lint "target binary not found" noise first.
+    # A fresh clone has no original/; gate.sh must fail fast naming the missing
+    # reference and remedy, not after minutes of rebrew-lint "target binary not
+    # found" errors.
     text = GATE.read_text(encoding="utf-8")
     assert "reference binary missing: original/Server/server.dll" in text
     assert "docs/build.md#reference-inputs" in text
@@ -563,21 +561,19 @@ def test_gate_runs_gate_configs_check() -> None:
     text = GATE.read_text()
     assert "scripts/check_gate_configs.py" in text
     assert "gate configs check failed" in text
-    # Kept timings need a per-run boundary or successive runs' step
-    # lines merge into one apparent run.
+    # Kept timings need a per-run boundary, or successive runs look like one.
     assert "[timing] gate run start" in text
-    # A skipped step must leave a timed skip line in the kept log, or a
-    # run that skipped d3dx8/toolchain reads beside a full run with no
-    # mark that its total covered less.
+    # A skipped step must leave a timed skip line in the kept log, to mark that
+    # the total of a run without d3dx8/toolchain covers less.
     assert 'echo "[timing] skipped $1:' in text
     # Fully skipped steps must not emit a phantom 0s completion line.
     assert 'step_done "d3dx8 lib-match"' not in text
     assert 'step_done_if_ran "d3dx8 lib-match"' in text
     assert 'step_done "python lint"' not in text
     assert 'step_done_if_ran "python lint"' in text
-    # Same phantom inside python lint: step_skip for a missing shellcheck
-    # or uvx resets the sub clock, and an unconditional step_sub then
-    # logged ~0s for a check that never ran.
+    # Same inside python lint: step_skip for a missing shellcheck or uvx resets
+    # the sub clock, so an unconditional step_sub would log ~0s for a check that
+    # never ran.
     assert 'step_sub "python lint/bash-n+shellcheck" "$sub_started"; sub_started' not in text
     assert 'step_sub "python lint/cmake-lint" "$sub_started"\nelse' not in text
     # Python-lint sub-timings must log without resetting the parent step clock.

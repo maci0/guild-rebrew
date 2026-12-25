@@ -5,7 +5,7 @@
   "parent": "action-markt-supervisor",
   "subsystem": "actions",
   "kind": "sequence",
-  "summary": "The work he_RunMarktSupervisor does in one call while action_state is 0. The phases run in a fixed order inside that single call; the scale factor of every change is the number of game minutes since the last pass divided by 60. Kind 0x3b is HE_MARKT_SUPERVISOR (market supervisor) in he_ActionNames.",
+  "summary": "The work he_RunMarktSupervisor does in one call while action_state is 0. The phases run in a fixed order; every change is scaled by the game minutes since the last pass divided by 60. Kind 0x3b is HE_MARKT_SUPERVISOR (market supervisor) in he_ActionNames.",
   "sources": [
     {
       "function": "he_RunMarktSupervisor",

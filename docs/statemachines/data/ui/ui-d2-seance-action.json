@@ -115,7 +115,7 @@
       "id": "menu",
       "label": "Seance menu",
       "machine": "ui-d2-seance-menu",
-      "doc": "The player sees the rented graves and chooses whose spirit to call and which ritual to hold. Rent a grave form created by d2_CreateRentAGraveDialog, driven by d2_RunSeanceMenu. The form is destroyed when the menu returns."
+      "doc": "The player chooses among the rented graves whose spirit to call and which ritual to hold. Rent a grave form created by d2_CreateRentAGraveDialog, driven by d2_RunSeanceMenu and destroyed when the menu returns."
     },
     {
       "id": "charge",
@@ -234,7 +234,7 @@
         "cm_RequestChangeBits",
         "gm_ModifyHealth"
       ],
-      "doc": "The player committed to a ritual. The player is marked as having held a seance (status bit 0x800000, exact meaning of the bit not established) and pays the ritual's price in action points. gm_ModifyHealth at 0x58ef93 is skipped when cost is 0 (test at 0x58ef73)."
+      "doc": "The player committed to a ritual, is marked as having held a seance (status bit 0x800000, exact meaning not established) and pays the ritual's price in action points. gm_ModifyHealth at 0x58ef93 is skipped when cost is 0 (test at 0x58ef73)."
     },
     {
       "from": "charge",

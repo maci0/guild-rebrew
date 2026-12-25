@@ -46,7 +46,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not started (zustand 0) | tick | `owner_busy && !started` | Not started (zustand 0) | Another clip or morph is still playing, so the run is skipped; the counter goes back to 0 after the queue increments it, and the next run tries again. | `zustand = -1` |  | `0x00407a17` |
+| 0 | Not started (zustand 0) | tick | `owner_busy && !started` | Not started (zustand 0) | Another clip or morph is still playing, so this run is skipped; the queue increments the counter back to 0 and the next run tries again. | `zustand = -1` |  | `0x00407a17` |
 | 1 | Not started (zustand 0) | tick | `angle_mrad >= 200 && attach_ok` | Turning | A clearly positive angle attaches bewegung/dreh_90_links; the rotation key time comes from the clip's last frame. | `started = 1`<br>`clip = 1`<br>`anim = 1` | `ch_AttachAni` `d3_CreateObjectAnimation` | `0x00407b14` |
 | 2 | Not started (zustand 0) | tick | `angle_mrad < -200 && attach_ok` | Turning | A clearly negative angle attaches bewegung/dreh_90_rechts; the rotation key time comes from the clip's last frame. | `started = 1`<br>`clip = 1`<br>`anim = 1` | `ch_AttachAni` `d3_CreateObjectAnimation` | `0x00407b0c` |
 | 3 | Not started (zustand 0) | tick |  | Turning | The angle is below 0.2 radians either way or no clip could be attached, so the character only rotates, with the second key at time 8. | `started = 1`<br>`anim = 1` | `d3_CreateObjectAnimation` | `0x00407cc5` |

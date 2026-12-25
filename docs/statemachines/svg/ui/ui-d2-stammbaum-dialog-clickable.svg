@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 487 392" width="487" height="392" role="img" aria-labelledby="t d" data-machine="ui-d2-stammbaum-dialog-clickable" data-key="8de762e7be17" data-body="0 74 487 318">
-<title id="t">Stammbaum portrait click enable</title><desc id="d">Decides during each Stammbaum rebuild which portrait frames accept clicks. The value is written to control field +0x5c of the frame element and depends only on the mode byte and, for the bottom row in the choose mode, on the record's word +0xa.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 487 392" width="487" height="392" role="img" aria-labelledby="t d" data-machine="ui-d2-stammbaum-dialog-clickable" data-key="4e22e46349f5" data-body="0 74 487 318">
+<title id="t">Stammbaum portrait click enable</title><desc id="d">Decides during each Stammbaum rebuild which portrait frames accept clicks. The value, control field +0x5c of the frame element, depends only on the mode byte and, for the bottom row in the choose mode, on the record's word +0xa.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

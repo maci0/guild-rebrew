@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 767 658" width="767" height="658" role="img" aria-labelledby="t d" data-machine="ui-d2-trade-panel-mode" data-key="f424b0520317" data-body="0 74 767 584">
-<title id="t">Trade panel: who may move goods in which direction</title><desc id="d">Decides at panel start, and again every frame, what kind of counterpart the storage side is: the own business, a foreign building, the market, or the import and export counters. The result is three permission flags that the transfer code tests.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 767 658" width="767" height="658" role="img" aria-labelledby="t d" data-machine="ui-d2-trade-panel-mode" data-key="a83e2d33ffa7" data-body="0 74 767 584">
+<title id="t">Trade panel: who may move goods in which direction</title><desc id="d">Decides at panel start, and again every frame, what the storage side is: the own business, a foreign building, the market, or the import and export counters. The result is three permission flags for the transfer code.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

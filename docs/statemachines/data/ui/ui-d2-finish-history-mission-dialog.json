@@ -5,7 +5,7 @@
   "parent": "ui-dialog-loop",
   "subsystem": "ui",
   "kind": "sequence",
-  "summary": "Runs when the local player's history mission job ends. It shows the mission debriefing and the outro movie, then lets the player choose how to go on: play on without a mission, quit to the main loop, or take the next mission level. The choice is reported to the game with system message 10.",
+  "summary": "Runs when the local player's history mission job ends. It shows the mission debriefing and the outro movie, then lets the player play on without a mission, quit to the main loop, or take the next mission level. System message 10 reports the choice to the game.",
   "sources": [
     {
       "function": "d2_FinishHistoryMissionDialog",

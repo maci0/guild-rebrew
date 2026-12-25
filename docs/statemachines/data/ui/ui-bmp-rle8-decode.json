@@ -225,7 +225,7 @@
         "col = 0",
         "row++"
       ],
-      "doc": "The current row of the picture is complete and decoding goes on with the next row. This is escape 0, end of line.",
+      "doc": "Escape 0, end of line: the current picture row is complete and decoding goes on with the next.",
       "src": "d2_GetBMPData:28"
     },
     {
@@ -316,7 +316,7 @@
     "The open call at 0x004754be goes to 0x0064e2f9, which pushes share mode 0x40 and calls __fsopen 0x0064e2c8; that calls __openfile 0x00656f4b, which parses the mode a byte at a time (0x00656f64). So the call is fopen with a narrow path and the narrow mode \"rb\" at 0x006750e8 (bytes 72 62 00). The library listing names 0x0064e2f9 __wfopen because fopen and _wfopen have the same bytes apart from the call target.",
     "The function has a GOLDTL address only.",
     "vfs_LoadBmpBuffer is RELOC. Its decode loop was read in native code (GOLDTL 0x004018b1 to 0x004019d6: pair read 0x004018ba, escape 0 at 0x00401959, escape 1 at 0x0040194a, escape 2 at 0x0040191a, literal run reading code + (code & 1) bytes at 0x004018e2, encoded run at 0x0040195f, loop test 0x004019d4) and matches the transitions except escape 1. The C source shows the same loop at vfs_LoadBmpBuffer:105 to vfs_LoadBmpBuffer:132.",
-    "The loop does not check the column against the bitmap width or the result of the read call. A damaged file can write outside the row.",
+    "The loop checks neither the column against the bitmap width nor the read call's result. A damaged file can write outside the row.",
     "Only biPlanes == 1 with 24 bit uncompressed or 8 bit (uncompressed or RLE8) bitmaps are accepted (vfs_LoadBmpBuffer:39 to vfs_LoadBmpBuffer:46). Header checks, palette conversion and the vertical flip around the loop were read in C only and are not modeled.",
     "GOLD 0x004014d0 and GOLDDETL 0x004014d0 hold the same function."
   ]

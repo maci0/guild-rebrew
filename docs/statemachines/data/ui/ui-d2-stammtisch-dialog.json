@@ -90,7 +90,7 @@
       "id": "scan",
       "label": "Scan seats",
       "kind": "choice",
-      "doc": "The game looks up who sits on the four seats right now. Compacts the resolved records into sel[0..n-1] and clears the rest."
+      "doc": "The game looks up who sits on the four seats, compacts the resolved records into sel[0..n-1] and clears the rest."
     },
     {
       "id": "open",
@@ -140,7 +140,7 @@
         "d2_BuildPersonStatusDesc",
         "d2_DrawPersonCard"
       ],
-      "doc": "Someone sat down or left, so the cards are drawn again. An empty table shows a notice, a full table an extra line. Cards are laid out in two columns, row height 130, first row at y 100."
+      "doc": "Someone sat down or left, so the cards are redrawn. An empty table shows a notice, a full table an extra line. Cards stand in two columns, row height 130, first row at y 100."
     },
     {
       "from": "scan",
@@ -178,7 +178,7 @@
     }
   ],
   "notes": [
-    "The change test compares each resolved record with the card at the current write position, and the cards start zeroed. With an empty table on the first frame nothing differs, so nothing is drawn, not even text 0x188e. Text 0x188e appears only after the table had guests and lost them.",
+    "The change test compares each resolved record with the card at the current write position, and the cards start zeroed. With an empty table on the first frame nothing differs, so nothing is drawn. Text 0x188e appears only after the table had guests and lost them.",
     "The file holds a second body for GOLD and GOLDDE (0x00598c60 and 0x00598b80) that reads the available width as a short at d2_CurrentWindow+8 instead of an int at +0xc. The control flow is the same."
   ]
 }

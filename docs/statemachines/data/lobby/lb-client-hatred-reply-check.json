@@ -95,7 +95,7 @@
       "id": "r2",
       "label": "Returns 2",
       "value": "2",
-      "doc": "Modes 1 and 3 pass. In mode 3 the player is shown the 'inciting hatred' dialog first, which by its name belongs to the action of stirring up hatred against somebody."
+      "doc": "Modes 1 and 3 pass. In mode 3 the player first sees the 'inciting hatred' dialog, which by its name belongs to stirring up hatred against somebody."
     },
     {
       "id": "r10",

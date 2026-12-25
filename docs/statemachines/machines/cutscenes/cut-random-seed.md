@@ -52,7 +52,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `seed` | cut_SetRandSeed(new_seed) | A cutscene starts with the seed stored in its record, or a caller puts back a saved seed after a decision so that thinking time does not change the outcome. |
+| `seed` | cut_SetRandSeed(new_seed) | A cutscene starts with its record's seed, or a caller puts back a saved seed after a decision so that thinking time does not change the outcome. |
 | `rand-mod` | cut_RandMod(n) | A cutscene step draws a whole number below n, for example a duel move or a fight's damage spread. |
 | `rand-float` | cut_RandFloat() | A cutscene step draws a fraction between 0 and 1. |
 | `get` | cut_GetRandSeed() | A caller reads the seed to save it before a player decision. |
@@ -79,6 +79,6 @@ stateDiagram-v2
 
 ## Notes
 
-- Callers that seed: cut_ExecuteCutscene:229 (from cutscene record +0x78); cut_RunTurnRound:193 and cut_RunCombatCutscene:66 restore a saved seed.
+- Callers that seed: cut_ExecuteCutscene:228 (from cutscene record +0x78); cut_RunTurnRound:193 and cut_RunCombatCutscene:66 restore a saved seed.
 - Every draw and the seed calls format a debug string with sprintf into a local buffer that is never shown.
 - cut_SetRandSeed: GOLD 0x004e52a0, GOLDDE 0x004e52a0, GOLDTL 0x004e6c60 and GOLDDETL 0x004d3480.

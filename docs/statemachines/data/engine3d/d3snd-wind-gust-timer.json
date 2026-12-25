@@ -110,7 +110,7 @@
         "rand",
         "sb_PlayVoice"
       ],
-      "doc": "A gust blows. In dry or light weather it is always the light gust, with more rain a medium one may be picked, and above 650 (scaled) also the strong one.",
+      "doc": "A gust blows. In dry or light weather it is always light, with more rain a medium one may be picked, and above 650 (scaled) also the strong one.",
       "src": "d3snd_UpdateRainSoundTier:344"
     },
     {

@@ -6,11 +6,11 @@
 #   include            - #include path written into rewritten .c files
 #   stride             - record byte extent (sizeof(struct_name) == stride)
 #   tables             - global array/pointer symbols holding records at index * stride
-#   table_addrs        - raw numeric base addresses equivalent to `tables`
+#   table_addrs        - numeric base addresses equivalent to `tables`
 #   table_struct_types - existing struct names used to index `tables` via ((T*)table)[i]
-#   producer_functions - functions whose return value is a pointer to this record
+#   producer_functions - functions returning a pointer to this record
 #   out_params         - functions writing a pointer to this record via an out-parameter
-#   field_records      - map of hex offset -> record id for pointer fields pointing to another record
+#   field_records      - map of hex offset -> record id for pointer fields to another record
 #   name_sources       - existing headers/structs or rebrew-types.toml type IDs naming offsets
 #   seed_params        - optional interprocedural parameter seeds ("fn_name:param_index")
 #   seed_locals        - reviewed allocation/stack sites ("fn_name:local_name")
@@ -153,8 +153,8 @@ producer_functions = [
     "gm_LookupEntityRecordById",
     "gm_LookupEntityRecordIn32SlotTable",
 ]
-# Deterministically discovered via whole-tree fixed-point all-callers propagation
-# (reproducible with `type_records.py --scan-root src --print-seeds`).
+# Found by whole-tree fixed-point all-callers propagation
+# (reproduce with `type_records.py --scan-root src --print-seeds`).
 seed_params = [
     "InitNewDynastyEntity:3",
     "ahm_CalcResearchDuration:0",

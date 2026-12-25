@@ -179,7 +179,7 @@
       "calls": [
         "nt_CloseClientConnection"
       ],
-      "doc": "No valid answer came. The client gives up on this server. cm_RecvSceneInitPacket returned 1 (cm_RecvSceneInitPacket:6,9). A type 3 reply with the wrong magic is left in the execute queue, and cm_NextLocalTickDeadline is set to gm_GameTicks on this path too.",
+      "doc": "No valid answer came, so the client gives up on this server. cm_RecvSceneInitPacket returned 1 (cm_RecvSceneInitPacket:6,9). A type 3 reply with the wrong magic stays in the execute queue, and cm_NextLocalTickDeadline is set to gm_GameTicks here too.",
       "src": "cm_ResetCommandQueue:33"
     },
     {

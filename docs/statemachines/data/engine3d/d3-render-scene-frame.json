@@ -138,7 +138,7 @@
       "id": "c-floor-vis",
       "label": "Floor present?",
       "kind": "choice",
-      "doc": "Checks whether the scene has terrain. Interiors and menu scenes have no floor, so the cell visibility test is skipped for them."
+      "doc": "Checks whether the scene has terrain. Interiors and menu scenes have no floor, so they skip the cell visibility test."
     },
     {
       "id": "floor-vis",
@@ -355,7 +355,7 @@
         "d3_SetFogRange"
       ],
       "src": "0x0043ae1d",
-      "doc": "Outdoor scene with fog and the floor clamp on: the fog end is pulled in to the distance of the farthest visible floor so the map edge fades out."
+      "doc": "Outdoor scene with fog and the floor clamp on: the fog end is pulled in to the farthest visible floor so the map edge fades out."
     },
     {
       "from": "c-fog",

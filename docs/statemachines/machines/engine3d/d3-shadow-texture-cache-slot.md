@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3-shadow-texture-cache-slot.json`](../../data/en
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Frame and scene rendering](map-engine3d-frame.md) / [Scene frame render pass order](d3-render-scene-frame.md) / [Shadow map slot per object and light](d3-shadow-map-slot.md)
 
-Shadow textures are kept in a fixed pool (d3s_ShadowCacheEntries). A shadow that needs a render texture of a given size asks d3_AcquireCachedShadowTexture. The pool gives out an empty slot first, then an old slot of the same size, then any old slot, and takes the slot away from its previous owner. A slot used in the current frame is never taken.
+Shadow textures are kept in a fixed pool (d3s_ShadowCacheEntries). A shadow that needs a render texture of a given size asks d3_AcquireCachedShadowTexture. It gives out an empty slot first, then an old slot of the same size, then any old slot, taking it from its previous owner. A slot used in the current frame is never taken.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-shadow-texture-cache-slot)
 
@@ -38,7 +38,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Empty | acquire |  | Bound to a shadow | The first empty slot of the pool is taken. A new texture named shadow* is created in the requested size. |  | `d3_BindShadowMapTexture` `d3_CreateTexture` | `d3_AcquireCachedShadowTexture:16` |
-| 1 | Bound to a shadow | acquire | `no_empty && same_size && oldest && age > max_age` | Bound to a shadow | The oldest slot of the right size has not been used for long enough. It changes owner and keeps its texture, so nothing is allocated. |  | `d3_BindShadowMapTexture` | `d3_AcquireCachedShadowTexture:20` |
+| 1 | Bound to a shadow | acquire | `no_empty && same_size && oldest && age > max_age` | Bound to a shadow | The oldest slot of the right size was unused for long enough. It changes owner and keeps its texture, so nothing is allocated. |  | `d3_BindShadowMapTexture` | `d3_AcquireCachedShadowTexture:20` |
 | 2 | Bound to a shadow | acquire | `no_empty && same_flag && oldest && age > 1` | Bound to a shadow | No slot of the right size is free. The oldest slot of any size that was not used in the last frame is taken, its texture released and a new one created. |  | `d3_BindShadowMapTexture` `d3_ReleaseTexture` `d3_CreateTexture` | `d3_AcquireCachedShadowTexture:32` |
 
 ## Events

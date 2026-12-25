@@ -38,10 +38,9 @@ int d3_ScanMapRowMinMax(Map* map, int* lo, int* hi, int x0, int x1, int y)
 	return 0;
 }
 
-/* Terrain height probe: converts three map points to cell coordinates,
- * sorts them by row, then walks every scanline between them through
- * d3_ScanMapRowMinMax while keeping the lowest and highest terrain height.  Each
- * early guard bails out with 1; on success the two float outputs carry the
+/* Terrain height probe: converts three map points to cell coordinates, sorts them by row, then
+ * walks every scanline between them through d3_ScanMapRowMinMax while keeping the lowest and
+ * highest terrain height. Each early guard returns 1; on success the two float outputs carry the
  * height range scaled back through the tile map. */
 
 typedef struct GOLDTL_TileMap {

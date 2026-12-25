@@ -73,7 +73,7 @@
       "id": "p1-start",
       "label": "Page 1 start",
       "kind": "choice",
-      "doc": "The game puts up introduction text 1 and tries to play its narration. Text 0x1b9b. Plays AUFTRAEGE_ALLGEMEIN part 0 when the sound system is ready."
+      "doc": "The game shows introduction text 1 (0x1b9b) and plays its narration, AUFTRAEGE_ALLGEMEIN part 0, when the sound system is ready."
     },
     {
       "id": "p1",
@@ -84,7 +84,7 @@
       "id": "p2-start",
       "label": "Page 2 start",
       "kind": "choice",
-      "doc": "The game puts up introduction text 2 and tries to play its narration. Text 0x1b9c. Plays AUFTRAEGE_ALLGEMEIN part 1 when the sound system is ready."
+      "doc": "The game shows introduction text 2 (0x1b9c) and plays its narration, AUFTRAEGE_ALLGEMEIN part 1, when the sound system is ready."
     },
     {
       "id": "p2",
@@ -95,7 +95,7 @@
       "id": "p3-start",
       "label": "Page 3 start",
       "kind": "choice",
-      "doc": "The game puts up introduction text 3 and tries to play its narration. Text 0x1b9d. Plays AUFTRAEGE_ALLGEMEIN part 2 when the sound system is ready."
+      "doc": "The game shows introduction text 3 (0x1b9d) and plays its narration, AUFTRAEGE_ALLGEMEIN part 2, when the sound system is ready."
     },
     {
       "id": "p3",
@@ -106,7 +106,7 @@
       "id": "p4-start",
       "label": "Page 4 start",
       "kind": "choice",
-      "doc": "The game puts up the mission specific text and tries to play its narration. Text 0x1b9e plus the mission text at mission+8. Plays AUFTRAEGE_ERFOLG_HS_<mission+0x10>."
+      "doc": "The game shows the mission specific text (0x1b9e plus the mission text at mission+8) and tries to play its narration, AUFTRAEGE_ERFOLG_HS_<mission+0x10>."
     },
     {
       "id": "p4",

@@ -247,14 +247,14 @@
         "d3_FindSceneObject",
         "ch_QueueWalkToDummyRotate"
       ],
-      "doc": "The player clicks a male figure; that profession becomes the father's and the figure walks to the father's place. Writes the mode into slot 4 and 4 into figure field +0x23c. The figure walks to dummy_VATER."
+      "doc": "The player clicks a male figure; its profession becomes the father's and it walks to the father's place, dummy_VATER. Writes the mode into slot 4 and 4 into figure field +0x23c."
     },
     {
       "from": "pick-father",
       "to": "pick-father",
       "event": "click-figure",
       "src": "0x0053c9d1",
-      "doc": "The player clicks a female figure while the father is being chosen; it is not accepted. A female figure only sets the redraw flag."
+      "doc": "The player clicks a female figure while the father is being chosen; it is not accepted and only sets the redraw flag."
     },
     {
       "from": "pick-mother",
@@ -269,7 +269,7 @@
         "d3_FindSceneObject",
         "ch_QueueWalkToDummyRotate"
       ],
-      "doc": "The player clicks a female figure; that profession becomes the mother's and the figure walks to the mother's place. Writes the mode into slot 5. The figure walks to dummy_MUTTER. The next frame finds no free slot, so i becomes 6."
+      "doc": "The player clicks a female figure; its profession becomes the mother's and it walks to the mother's place, dummy_MUTTER. Writes the mode into slot 5. The next frame finds no free slot, so i becomes 6."
     },
     {
       "from": "pick-mother",
@@ -434,6 +434,6 @@
     "The slot index is found by scanning slots 4 and 5 for -1 whenever the redraw flag is set (0x0053c8b0). A female figure is checked only while i is 5, a male figure whenever i is even, so with both slots filled (i = 6) a click on a free male figure replaces the father's profession (0x0053ca36-0x0053ca87). The mother's pick cannot be changed.",
     "In chain-retry no slot is free, so every frame runs the dialog chain again until it succeeds or the talent dialog is cancelled.",
     "Exit condition, from main_RunFrameLoop (GOLDTL 0x005373e0, RELOC; main_RunFrameLoop:66-98): when d2_DialogCloseRequested is nonzero and the handler passed in is the one on top of the handler stack, the call decrements d2_DialogCloseRequested, pops the handler and returns 0. So the call after the close request ends the loop. A death cutscene of the local player can also set d2_DialogCloseRequested to the number of nested loops (main_RunFrameLoop:38), which closes this dialog without a button.",
-    "The four grandparent dummy names in the local table (slots 0 to 3) are never used by this function."
+    "This function never uses the four grandparent dummy names in the local table (slots 0 to 3)."
   ]
 }

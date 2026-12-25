@@ -190,7 +190,7 @@
     {
       "id": "started",
       "label": "Game started",
-      "doc": "The overlay is shown again. For a mission index 0 to 5 the mission briefing is displayed first, on the host as on every other client. The player is in the game.",
+      "doc": "The overlay returns. For a mission index 0 to 5 the mission briefing comes first, on the host as on every other client. The player is in the game.",
       "kind": "final"
     },
     {
@@ -489,7 +489,7 @@
         "cm_SetGameSpeedSetting",
         "d2_ShowMissionForEntity"
       ],
-      "doc": "The host fills the markets for everybody and sets the game speed to 2, then shows the mission briefing when the mission index is 0 to 5.",
+      "doc": "The host fills everybody's markets, sets the game speed to 2, then shows the mission briefing when the mission index is 0 to 5.",
       "src": "ls_StartNetworkGame:136"
     },
     {

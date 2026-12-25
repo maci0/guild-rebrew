@@ -28,7 +28,7 @@ German game terms kept as the code spells them.
 | Entity | A character record. The table has 0x300 places and holds human players, computer players, family members, workers and other townspeople. |
 | Ereignis | World event, stored in the same table as the actions. |
 | Erpressung | Blackmail with collected evidence. |
-| Event | Something that happens from outside, such as a click, a tick, a command or a finished animation. It can move the machine to another state. |
+| Event | Something from outside, such as a click, a tick, a command or a finished animation, that can move the machine to another state. |
 | Evidence: native | The steps were read from the machine code of the shipped program. |
 | Evidence: source | The steps were read from the reconstructed C source, which compiles to the same or nearly the same machine code. |
 | EXACT | The reconstructed C compiles to the same bytes as the shipped function. |

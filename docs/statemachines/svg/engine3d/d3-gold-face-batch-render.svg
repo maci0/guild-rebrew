@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 738" width="700" height="738" role="img" aria-labelledby="t d" data-machine="d3-gold-face-batch-render" data-key="a1561042871a" data-body="0 74 700 664">
-<title id="t">Textured face batches (GOLD)</title><desc id="d">GOLD draws the sorted faces of a frame in batches. Faces with the same texture are collected in one vertex buffer. A new texture or a full buffer sends the batch to Direct3D.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 738" width="700" height="738" role="img" aria-labelledby="t d" data-machine="d3-gold-face-batch-render" data-key="40159f799844" data-body="0 74 700 664">
+<title id="t">Textured face batches (GOLD)</title><desc id="d">GOLD draws a frame's sorted faces in batches. Faces sharing a texture are collected in one vertex buffer; a new texture or a full buffer sends the batch to Direct3D.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

@@ -55,7 +55,7 @@ stateDiagram-v2
 | 3 | Guest offers a game | open | `roll < chance && hour > 11 && wealth >= 10000` | Guest offers a game | A later visit with another successful draw. | `offered = 1`<br>`chance = chance * 66 / 100 - 100` |  | `0x005a14ef` |
 | 4 | Guest offers a game | open | `hour > 11` | Dice table empty | A later visit after 11:00 without a guest. | `offered = 0`<br>`chance = chance * 66 / 100 - 20` |  | `0x005a15a6` |
 | 5 | Guest offers a game | open |  | Dice table empty | A later visit before noon. | `offered = 0` |  | `0x005a1597` |
-| 6 | Dice table empty | open | `roll < chance && hour > 11 && wealth >= 10000` | Guest offers a game | A later visit with a successful draw. It needs the chance to be above the draw, which in practice means a new round has reset it to 1.0. | `offered = 1`<br>`chance = chance * 66 / 100 - 100` |  | `0x005a14ef` |
+| 6 | Dice table empty | open | `roll < chance && hour > 11 && wealth >= 10000` | Guest offers a game | A later visit with a successful draw. The chance must be above the draw, which in practice means a new round has reset it to 1.0. | `offered = 1`<br>`chance = chance * 66 / 100 - 100` |  | `0x005a14ef` |
 | 7 | Dice table empty | open | `hour > 11` | Dice table empty | Another empty visit after 11:00 lowers the chance further; it tends to -0.0588. | `chance = chance * 66 / 100 - 20` |  | `0x005a15a6` |
 | 8 | Dice table empty | open |  | Dice table empty | Another visit before noon. |  |  | `0x005a1597` |
 | 9 | any state | new-game |  | Dialog opened | A new game clears the dynasty records, so the chance of every dynasty starts at 0. | `chance = 0`<br>`offered = 0` |  | `gm_KillAllSpieler:12` |
@@ -94,6 +94,6 @@ stateDiagram-v2
 ## Notes
 
 - Readers and writers: d2_ShowWirtshausDialog reads and lowers the value; gm_BeginPlayerTurn (0x00540020) sets it to 1.0 at 0x005400bc through the record returned by gm_GetEntityTableEntry for the local player; gm_KillAllSpieler clears it with the whole record, ls_SaveDynamicEntities (0x0051f170) writes it and ls_LoadDynamicEntities reads it. An earlier search for float stores to [reg + 0x5c] missed the round start because it stores the constant through an integer register. GOLD (0x0059830f) and GOLDDETL (0x0058636f) have the same accesses in d2_ShowWirtshausDialog; their round start was not checked.
-- The dice game is reachable: the round start resets the chance to 1.0, so the dialog offers a game on the first visit of a round from 12:00 on with a wealth of at least 10000; a second visit in the same round succeeds with probability 0.56, a third with about 0.27.
+- The dice game is reachable: the round start resets the chance to 1.0, so the first visit of a round from 12:00 on with a wealth of at least 10000 gets an offer; a second visit in the same round succeeds with probability 0.56, a third with about 0.27.
 - Constants read from GOLDTL data: 0.66 at 0x00664178, 0.1 at 0x00662a3c, 0.02 at 0x006628ac. The simulator uses integer thousandths, so its rounding differs slightly from the float arithmetic.
 - gm_AllocClientSpieler (0x0050a7e0) is listed as a source but does not write +0x5c: through gm_GetEntityTableEntry it sets only the record's word +0 and the float +0x88 = -1.0 (0x0050b4ce).

@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 838 530" width="838" height="530" role="img" aria-labelledby="t d" data-machine="cm-command-sync-window" data-key="f2a7abea8090" data-body="0 74 838 456">
-<title id="t">Batch completion window</title><desc id="d">Lets a caller queue several commands and wait for all of them. cm_BeginCommandSync and cm_EndCommandSync record the tick range, cm_AreQueuedCommandsDone scans the status slots of that range.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 838 530" width="838" height="530" role="img" aria-labelledby="t d" data-machine="cm-command-sync-window" data-key="5c6f7c8c0585" data-body="0 74 838 456">
+<title id="t">Batch completion window</title><desc id="d">Lets a caller queue several commands and wait for all of them. cm_BeginCommandSync and cm_EndCommandSync record the tick range whose status slots cm_AreQueuedCommandsDone scans.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

@@ -174,13 +174,13 @@
       "id": "stores",
       "label": "Find the building's stores",
       "kind": "choice",
-      "doc": "The pass looks up the production list and the craft store of the building. Without them nothing can be planned."
+      "doc": "The pass looks up the building's production list and craft store. Without them nothing can be planned."
     },
     {
       "id": "collect",
       "label": "Build goods plan table",
       "machine": "ai-collect-building-goods-plan",
-      "doc": "The Meister (workshop master) takes stock of what the building can make and what it needs for that. ai_CollectBuildingGoodsPlan fills ai_ProductionGoodsPlans (one row per producible good) and ai_ResourceRequests (one row per ingredient) with stock, incoming amounts and a profit ranking."
+      "doc": "The Meister (workshop master) takes stock of what the building can make and what that needs. ai_CollectBuildingGoodsPlan fills ai_ProductionGoodsPlans (one row per producible good) and ai_ResourceRequests (one row per ingredient) with stock, incoming amounts and a profit ranking."
     },
     {
       "id": "housekeeping",
@@ -233,7 +233,7 @@
       "id": "trade",
       "label": "Trade pass",
       "machine": "ai-meister-trade",
-      "doc": "The master sends his carts to buy the requested ingredients and sell finished goods. ai_MeisterCollectTrans and ai_MeisterTrade do this, and every pass ends here."
+      "doc": "The master sends his carts to buy the requested ingredients and sell finished goods (ai_MeisterCollectTrans and ai_MeisterTrade). Every pass ends here."
     },
     {
       "id": "workshop",
@@ -273,7 +273,7 @@
         "trade_ran = 0"
       ],
       "src": "ai_EvaluateMeister:7",
-      "doc": "The master starts to plan the work of his building. ai_EvaluateMeister accepts him because it is past 06:30, gm_CanEvaluateMaster agrees and bit 0 (value 1) of his flag word +0x1b4 is set."
+      "doc": "The master starts to plan his building's work. ai_EvaluateMeister accepts him because it is past 06:30, gm_CanEvaluateMaster agrees and bit 0 (value 1) of his flag word +0x1b4 is set."
     },
     {
       "from": "idle",
@@ -604,7 +604,7 @@
     "ai_DispatchMeisterAction is documented as machine ai-meister-action-dispatch. The dispatch state links to it.",
     "The control flow of ai_PlanMasterProduction, ai_RunResourceMaster and ai_PlanGoodIngredients was read from GOLDTL native code and agrees with the C source.",
     "The trade state links to ai-meister-trade. ai_CancelBlockedActions is listed in calls only.",
-    "The resource pass can leave without trading when the scene record of a category 0xb building is missing (0x00480024). The top machine does not model that exit, ai-run-resource-master does.",
+    "The resource pass can leave without trading when a category 0xb building has no scene record (0x00480024). The top machine does not model that exit, ai-run-resource-master does.",
     "ai_CollectBuildingGoodsPlan is also called by ai_StartMeisterProduction, ai_RunWorkshopMaster and ai_UpdateMeisterBuilding (C call sites, not covered here).",
     "The call from ai_CalcMeisterWache was confirmed natively at 0x00480370. The calls from ai_CalcMeisterDiebe (0x0048144b) and ai_CalcMeisterRaeuber (0x00482407) are documented in ai-collect-goods-resources."
   ]

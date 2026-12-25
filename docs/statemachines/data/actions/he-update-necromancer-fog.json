@@ -80,7 +80,7 @@
     {
       "id": "no-fx",
       "label": "No fog script",
-      "doc": "There is no fog over the tower at the moment. +0xb0 holds no live script id."
+      "doc": "There is no fog over the tower: +0xb0 holds no live script id."
     },
     {
       "id": "fx",

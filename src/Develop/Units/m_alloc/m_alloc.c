@@ -48,12 +48,10 @@ extern void LogMessageInternal(const char*, int, const char*, int);
 
 /* Allocates memory through malloc and records its group and source tag. */
 
-/* Five truncated stub arrays used to live here -- s_m_alloc_header,
- * s_Pointer_not_freed, s_Memory_Shutdown_Anomaly, s_m_pool_alloc_tp_m_pool and
- * s_m_pool_get_free_tp_m_pool -- each holding only the FIRST BYTE of
- * a string the reference has in full at that VA.  Every one of those strings
- * is already emitted by this TU as a real `??_C@` COMDAT literal, from the
- * call sites above:
+/* Five truncated stub arrays used to live here -- s_m_alloc_header, s_Pointer_not_freed,
+ * s_Memory_Shutdown_Anomaly, s_m_pool_alloc_tp_m_pool and s_m_pool_get_free_tp_m_pool -- each
+ * holding only the FIRST BYTE of a string the reference has in full at that VA. This TU already
+ * emits every one of those strings as a real `??_C@` COMDAT literal, from the call sites above:
  *
  *   0x10028888  "D:\Develop\Units\m_alloc\m_alloc.c"    (LogMessageInternal)
  *   0x10028aec  "-> Pointer not freed:%s"               (sprintf)
@@ -61,12 +59,10 @@ extern void LogMessageInternal(const char*, int, const char*, int);
  *   0x10028b60  "m:pool_alloc(tp_m_pool)"               (m_AllocTracked)
  *   0x10028b78  "m:pool_get_free(tp_m_pool)"            (m_AllocTracked)
  *
- * So the object emitted the text TWICE: 64 bytes of stubs in its regular
- * `.data`, and the COMDATs after them -- where the reference has only the
- * strings.  Nothing referenced the stub names.  Dropping them lets the COMDAT
- * run slide down into the reference's addresses (archived msvc6-c-shapes
- * section 100: an object's regular `.data` precedes its COMDATs, so the
- * stubs were displacing the very text they stood in for). */
+ * So the object emitted the text TWICE: 64 bytes of stubs in its regular `.data`, then the COMDATs,
+ * where the reference has only the strings. Nothing referenced the stub names. Dropping them lets
+ * the COMDAT run slide down into the reference's addresses (archived msvc6-c-shapes section 100: an
+ * object's regular `.data` precedes its COMDATs). */
 
 /* m_init -- allocates and zeroes the packet pool (0x100068E0).
  * Target 162 bytes; compiled 146. Of the 16-byte size delta, 12 bytes are the
@@ -189,9 +185,8 @@ extern void LogMessageInternal(const char*, int, const char*, int);
 
 void* malloc(unsigned int size); /* 0x1001a7f7 - game malloc */
 /* m_AllocRoot: the reference cannot prove its address nonzero and keeps the loop-head test. */
-/* Allocates tracked memory. Wraps the CRT allocator with allocation
- * tracking: records the source location string, updates group
- * counters, and maintains the allocation list. */
+/* Allocates tracked memory: wraps the CRT allocator, records the source location string, updates
+ * group counters, and maintains the allocation list. */
 
 /* 2026-09-25: byte-exact at the link.  The `nodev` int shadow of `node` is */
 /* gone and the count_max guard is the plain `count_total > count_max`; the */
@@ -572,17 +567,14 @@ void* m_alloc(unsigned int size, const char* tag)
 			}
 		}
 	}
-	/* The reference computes this in a register and writes it back
-	 * (`mov eax,[esi+0x20]; inc eax; mov [esi+0x20],eax`, 7 bytes at
-	 * 0x100066d7); a plain `node->count++` is dead and folds to
-	 * `inc dword ptr [esi+0x20]` (3 bytes) under every spelling tried.  A
-	 * volatile READ is the one form that keeps the value live, and it is
-	 * the same value in this single-threaded code.  Effect: obj_size
-	 * 645 -> 649 against the reference's 658, aligned instruction match
-	 * 208 -> 211 of 249, one fewer mismatch run, and the split pipeline's
-	 * masked differing bytes unchanged at 6,528.  The positional
-	 * `match_count` falls 266 -> 257 because the 4-byte insertion shifts
-	 * every later operand -- the round-88 artefact, not a regression. */
+	/* The reference computes this in a register and writes it back (`mov eax,[esi+0x20]; inc eax;
+	 * mov [esi+0x20],eax`, 7 bytes at 0x100066d7); a plain `node->count++` is dead and folds to
+	 * `inc dword ptr [esi+0x20]` (3 bytes) under every spelling tried. Only a volatile READ keeps
+	 * the value live, and it is the same value in this single-threaded code. Effect: obj_size 645
+	 * -> 649 against the reference's 658, aligned instruction match 208 -> 211 of 249, one fewer
+	 * mismatch run, and the split pipeline's masked differing bytes unchanged at 6,528. The
+	 * positional `match_count` falls 266 -> 257 because the 4-byte insertion shifts every later
+	 * operand -- the round-88 artefact, not a regression. */
 	taglen = *(volatile int*) &node->count;
 	node->count = taglen + 1;
 	sz = size;
@@ -595,10 +587,10 @@ void* m_alloc(unsigned int size, const char* tag)
 		return 0;
 	}
 	{
-		/* The original's zero-fill here is the 24-byte hand-written prelude
-		 * (archived docs/msvc6-allocator.md Finding 19); no msvc6 C spelling emits
-		 * it.  Reproduced as a block-fill with ordinary named locals, which
-		 * is what the target's operand homing at [ebp-4]/[ebp-8] is. */
+		/* The original's zero-fill here is the 24-byte hand-written prelude (archived
+		 * docs/msvc6-allocator.md Finding 19); no msvc6 C spelling emits it. Reproduced as a
+		 * block-fill with ordinary named locals, which gives the target's operand homing at
+		 * [ebp-4]/[ebp-8]. */
 #ifdef NOASM
 		{
 			char* fill_dst_ = (char*) (mem);
@@ -609,12 +601,10 @@ void* m_alloc(unsigned int size, const char* tag)
 			}
 		}
 #else
-		/* Block fill: zero (or, for the value variant, fill with the low byte
-		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
-		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
-		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
-		 * it sees used. Asm because the original likely used an inline asm
-		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		/* Block fill: sets the ebx bytes at edi to zero (value variant: to the low byte of eax),
+		 * bytewise up to a 4-byte boundary, then dwords, then the tail. Clobbers eax, ebx, ecx and
+		 * edi; the compiler saves the ebx and edi it sees used. Asm because the original likely
+		 * used an inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
 		 * (docs/handwritten-asm.md). */
 		/* clang-format off */
 		__asm {
@@ -637,17 +627,13 @@ void* m_alloc(unsigned int size, const char* tag)
 		/* clang-format on */
 #endif
 	}
-	/* The guard is `g_stat2 < g_array_count`, but a plain spelling lets msvc6
-	 * fold one side into `cmp dword ptr [mem], reg` and read g_stat2 twice --
-	 * once inside the compare and again into edi for the slot loop.  The
-	 * reference loads *both* into registers first
-	 * (`mov edi,[g_stat2]; mov eax,[g_array_count]; cmp eax,edi` at
-	 * 0x10006755), which is section 8b's lever: a volatile read on the
-	 * operand that must stay in a register.  obj_size 649 -> 654 against the
-	 * reference's 658 and the split pipeline's masked differing bytes
-	 * 6,528 -> 6,515.
-	 * With the volatile read in place, `g_stat2 < slots` emits the
-	 * reference's `cmp eax,edi; jge`; the earlier `g_stat2 - slots < 0`
+	/* The guard is `g_stat2 < g_array_count`, but a plain spelling lets msvc6 fold one side into
+	 * `cmp dword ptr [mem], reg` and read g_stat2 twice -- inside the compare and again into edi
+	 * for the slot loop. The reference loads *both* into registers first (`mov edi,[g_stat2]; mov
+	 * eax,[g_array_count]; cmp eax,edi` at 0x10006755), which is section 8b's lever: a volatile
+	 * read on the operand that must stay in a register. obj_size 649 -> 654 against the reference's
+	 * 658 and the split pipeline's masked differing bytes 6,528 -> 6,515. With the volatile read,
+	 * `g_stat2 < slots` emits the reference's `cmp eax,edi; jge`; the earlier `g_stat2 - slots < 0`
 	 * spelling emitted `sub eax,edi; jns` (-2 linked under /O2 /Gd). */
 	slots = *(volatile int*) &m_TrackedSlotCapacity;
 	if (m_AllocatedBlockCount < slots) {
@@ -702,21 +688,18 @@ void* m_alloc(unsigned int size, const char* tag)
 
 #include "rebrew_globals.h"
 #include "rebrew_types.h"
-/* "_main_:" at 0x10028938 -- the default allocation-group name.  m_init reads
- * it as two dwords (`mov eax,[0x10028938]` / `mov ecx,[0x1002893c]`), which is
- * why it was declared as a pair of ints -- but nothing DEFINED it.
- * link_stubs.c supplied two zeroed ints at 0x100366dc instead, so the eight
- * bytes the reference has here were absent from .data and the group name
- * arrived as zeros.  Defined here because this TU's own literals end exactly
- * at 0x10028938, which is where the reference puts the string.
+/* "_main_:" at 0x10028938 -- the default allocation-group name. m_init reads it as two dwords (`mov
+ * eax,[0x10028938]` / `mov ecx,[0x1002893c]`), so it was declared as a pair of ints -- but nothing
+ * DEFINED it. link_stubs.c supplied two zeroed ints at 0x100366dc, so the reference's eight bytes
+ * were absent from .data and the group name arrived as zeros. Defined here because this TU's own
+ * literals end exactly at 0x10028938, where the reference puts the string.
  *
- * It must be spelled as an anonymous string LITERAL, not a named array: msvc6
- * puts a named global in the object's regular `.data` and every string literal
- * in its own `??_C@` COMDAT, and the linker takes an object's regular `.data`
- * before its COMDATs (archived msvc6-c-shapes section 100).  A named array therefore lands FIRST, at
- * 0x100288e0, where the reference has "Memory-Underflow Error" -- which is
- * what round 511's first attempt did.  The reference puts "_main_:" LAST in
- * this TU's run, after both Memory* strings, so it has to be a literal too. */
+ * It must be an anonymous string LITERAL, not a named array: msvc6 puts a named global in the
+ * object's regular `.data` and every string literal in its own `??_C@` COMDAT, and the linker takes
+ * an object's regular `.data` before its COMDATs (archived msvc6-c-shapes section 100). A named
+ * array therefore lands FIRST, at 0x100288e0, where the reference has "Memory-Underflow Error" --
+ * as in round 511's first attempt. The reference puts "_main_:" LAST in this TU's run, after both
+ * Memory* strings, so it has to be a literal too. */
 extern void LogMessageInternal(char* file, unsigned int line, char* msg, int level);
 extern void ReportFatalError(char* modulePath, unsigned int lineNumber, char* message);
 
@@ -853,27 +836,23 @@ void m_init(int n)
 	m_PeakBlockCount = 0;
 	len = n * 16;
 	m_TrackedSlotArray = malloc((unsigned int) len);
-	/* Homing the length in the parameter slot reproduces the target's
-	 * `mov [ebp+8],edi` / `mov ebx,[ebp+8]` pair; without it the length
-	 * stays in a register across the call. The store must be plain: making
-	 * it volatile orders it ahead of the allocator call and loses the
-	 * `add esp,4` / m_TrackedSlotArray store pairing (90 matched).
-	 * Reading the dest back through a volatile alias into a local emits the
-	 * target's `mov edi,[m_TrackedSlotArray]` reload after the `a3` store instead of
-	 * carrying the malloc result in edi. Paired with a plain read of the homed
-	 * length this closes the 3-byte call-region gap: 105 -> 110 matched.
-	 * The pairing is coupled - the volatile alias with a volatile count read
-	 * scores 90, and a plain dest copy with either count form scores 105. */
+	/* Homing the length in the parameter slot reproduces the target's `mov [ebp+8],edi` / `mov
+	 * ebx,[ebp+8]` pair; without it the length stays in a register across the call. The store must
+	 * be plain: volatile orders it ahead of the allocator call and loses the `add esp,4` /
+	 * m_TrackedSlotArray store pairing (90 matched). Reading the dest back through a volatile alias
+	 * into a local emits the target's `mov edi,[m_TrackedSlotArray]` reload after the `a3` store
+	 * instead of carrying the malloc result in edi. With a plain read of the homed length this
+	 * closes the 3-byte call-region gap: 105 -> 110 matched. The pairing is coupled: the volatile
+	 * alias with a volatile count read scores 90, and a plain dest copy with either count form
+	 * scores 105. */
 	n = len;
-	/* Minimal inline-asm block-fill: the original's zero-fill here is a
-	 * hand-written 24-byte prelude (lea ecx,[edi+edi*2] / and 3 / sub ebx,ecx
-	 * / jle / rep stosb / mov ecx,ebx / and ebx,3 / shr ecx,2 / rep stosd /
-	 * add ecx,ebx / rep stosb). It is byte-invariant at all 725+ sites across
-	 * the four shipped binaries (always ebx as scratch), absent from LIBCMT,
-	 * never emitted by any ms vc6 C spelling, and its operands are homed to
-	 * memory exactly as asm operands are. Reproducing it is the only way to
-	 * match this region in pure C + this block (documented in
-	 * docs/msvc6-allocator.md, Finding 19). */
+	/* Minimal inline-asm block-fill: the original's zero-fill here is a hand-written 24-byte
+	 * prelude (lea ecx,[edi+edi*2] / and 3 / sub ebx,ecx / jle / rep stosb / mov ecx,ebx / and
+	 * ebx,3 / shr ecx,2 / rep stosd / add ecx,ebx / rep stosb). It is byte-invariant at all 725+
+	 * sites across the four shipped binaries (always ebx as scratch), absent from LIBCMT, never
+	 * emitted by any ms vc6 C spelling, and its operands are homed to memory exactly as asm
+	 * operands are. Only reproducing it matches this region in pure C + this block
+	 * (docs/msvc6-allocator.md, Finding 19). */
 	/*
 	 * TODO: replace this inline-asm fill with proper C once a spelling is
 	 * found; no msvc6 C memset/memcpy form emits the prelude
@@ -889,12 +868,11 @@ void m_init(int n)
 		}
 	}
 #else
-	/* Block fill: zero (or, for the value variant, fill with the low byte of
-	 * eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
-	 * dwords, then the tail. Inputs: edi destination, ebx byte count. Clobbers
-	 * eax, ebx, ecx and edi; the compiler saves the ebx and edi it sees used.
-	 * Asm because the original likely used an inline asm fill macro, and no
-	 * MSVC 6 memset spelling emits this sequence (docs/handwritten-asm.md). */
+	/* Block fill: sets the ebx bytes at edi to zero (value variant: to the low byte of eax),
+	 * bytewise up to a 4-byte boundary, then dwords, then the tail. Clobbers eax, ebx, ecx and edi;
+	 * the compiler saves the ebx and edi it sees used. Asm because the original likely used an
+	 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+	 * (docs/handwritten-asm.md). */
 	/* clang-format off */
 	__asm {
 		mov edi, m_TrackedSlotArray ; edi = destination
@@ -1143,30 +1121,25 @@ struct M_POOL_BLOCK {
 	struct M_POOL_BLOCK* next;
 };
 
-/* The target keeps a frame pointer here (push ebp / mov ebp,esp) and homes the
- * memset operands back into the incoming parameter slots at [ebp+8]/[ebp+0xc].
- * The pragma gives this one function the frame without a per-file /Oy-, which
- * would break its file-mates (see docs/msvc6-c-shapes.md sections 12 and 13).
- * Residual at 245/270 (obj 258) is the block-fill prelude and nothing else.
- * The mismatched bytes are offsets 0xe9 and 0xeb-0x101, one contiguous run
- * covering the prelude and the epilogue it displaces; the first 0xe8 bytes are
- * byte-identical.  Sequence-aligning the two instruction streams gives 96 of
- * 102 candidate instructions identical at zero shift, with the 6 differing
- * pairs all inside the prelude window.  See docs/msvc6-allocator.md,
- * "m_PoolAlloc (0x10006d20) / srv_InitBuildingTypeTable (0x1000b040)".
+/* The target keeps a frame pointer here (push ebp / mov ebp,esp) and homes the memset operands back
+ * into the incoming parameter slots at [ebp+8]/[ebp+0xc]. The pragma gives this one function the
+ * frame without a per-file /Oy-, which would break its file-mates (see docs/msvc6-c-shapes.md
+ * sections 12 and 13). Residual at 245/270 (obj 258) is the block-fill prelude and nothing else.
+ * The mismatched bytes are offsets 0xe9 and 0xeb-0x101, one contiguous run covering the prelude and
+ * the epilogue it displaces; the first 0xe8 bytes are byte-identical. Sequence-aligning the two
+ * instruction streams gives 96 of 102 candidate instructions identical at zero shift, with the 6
+ * differing pairs all inside the prelude window. See docs/msvc6-allocator.md, "m_PoolAlloc
+ * (0x10006d20) / srv_InitBuildingTypeTable (0x1000b040)".
  *
- * Re-measured: the delta is 24 bytes, all of them the prelude and the epilogue
- * it displaces.  The candidate is byte-identical through offset 0xe7, which
- * includes both parameter homes (`mov [ebp+0xc],edx` at 0xdf and
- * `mov [ebp+8],esi` at 0xe2) and the `mov edi,[ebp+0xc]` reload at 0xe5.  The
- * first differing byte is at 0xe8, the length reload: the target takes ebx,
- * the candidate ecx, and that choice is forced by the prelude that follows it
- * (`lea ecx,[edi+edi*2]` needs ecx free), so it is not separable.  Nothing
- * outside the window differs, and the residual attributable to the prelude
- * alone is the full 24 bytes.  Probes that all held or regressed 245: the two
- * volatile read-backs swapped (242), a second volatile round-trip on the
- * length (239, obj 264), unsigned length (245), the two homes swapped (241),
- * and an arithmetic no-op on the length (245). */
+ * Re-measured: the delta is 24 bytes, all of them the prelude and the epilogue it displaces. The
+ * candidate is byte-identical through offset 0xe7, including both parameter homes (`mov
+ * [ebp+0xc],edx` at 0xdf and `mov [ebp+8],esi` at 0xe2) and the `mov edi,[ebp+0xc]` reload at 0xe5.
+ * The first differing byte is at 0xe8, the length reload: the target takes ebx, the candidate ecx,
+ * which the following prelude forces (`lea ecx,[edi+edi*2]` needs ecx free), so it is not
+ * separable. Nothing outside the window differs, and the residual attributable to the prelude alone
+ * is the full 24 bytes. Probes that all held or regressed 245: the two volatile read-backs swapped
+ * (242), a second volatile round-trip on the length (239, obj 264), unsigned length (245), the two
+ * homes swapped (241), and an arithmetic no-op on the length (245). */
 #pragma optimize("y", off)
 /* ADDRESS: GOLD 0x00422a20 */
 /* ADDRESS: GOLDTL 0x0041e1d0 */
@@ -1218,23 +1191,18 @@ void* m_PoolAlloc(struct M_POOL_BLOCK** head, int size, int max_items)
 				int count;
 				char* fdest;
 				int flen;
-				/* The target's fill operands live in the incoming parameter
-				 * slots: dest at [ebp+0xc] and len at [ebp+8].  That is not a
-				 * hand-placed home, it is /O2 reusing the dead parameter slots
-				 * for the two block-scoped locals, and the register allocator
-				 * picks them when the locals are ordinary (non-volatile)
-				 * variables named directly by the asm block.  Forcing the same
-				 * slots through `*(volatile int*)&head` aliases instead scores
-				 * 266/270: the volatile edge pins the two stores in source
-				 * order, so the target's descending [ebp+0xc] / [ebp+8] order
-				 * cannot be expressed, and any source swap sinks the
-				 * `alen -= 4` (ADD esi,-4) below the stores (260).  With named
-				 * locals msvc6 emits dest then len, in the target's order, with
-				 * `alen -= 4` still ahead of both: 270/270.
+				/* The target's fill operands live in the incoming parameter slots: dest at
+				 * [ebp+0xc] and len at [ebp+8]. That is not a hand-placed home: /O2 reuses the dead
+				 * parameter slots for the two block-scoped locals when they are ordinary
+				 * (non-volatile) variables named directly by the asm block. Forcing the same slots
+				 * through `*(volatile int*)&head` aliases scores 266/270: the volatile edge pins
+				 * the two stores in source order, so the target's descending [ebp+0xc] / [ebp+8]
+				 * order cannot be expressed, and any source swap sinks the `alen -= 4` (ADD esi,-4)
+				 * below the stores (260). With named locals msvc6 emits dest then len, in the
+				 * target's order, with `alen -= 4` still ahead of both: 270/270.
 				 *
-				 * The prelude itself is the original's hand-written 24-byte
-				 * block-fill (archived docs/msvc6-allocator.md Finding 19); no msvc6 C
-				 * memset/memcpy spelling emits it. */
+				 * The prelude itself is the original's hand-written 24-byte block-fill (archived
+				 * docs/msvc6-allocator.md Finding 19); no msvc6 C memset/memcpy spelling emits it. */
 				alen = (char*) (unsigned) asize;
 				count = block->count;
 				slot += 4;
@@ -1255,14 +1223,11 @@ void* m_PoolAlloc(struct M_POOL_BLOCK** head, int size, int max_items)
 					}
 				}
 #else
-				/* Block fill: zero (or, for the value variant, fill with the
-				 * low byte of eax) the ebx bytes at edi: bytewise up to a
-				 * 4-byte boundary, then dwords, then the tail. Inputs: edi
-				 * destination, ebx byte count. Clobbers eax, ebx, ecx and edi;
-				 * the compiler saves the ebx and edi it sees used. Asm because
-				 * the original likely used an inline asm fill macro, and no
-				 * MSVC 6 memset spelling emits this sequence
-				 * (docs/handwritten-asm.md). */
+				/* Block fill: sets the ebx bytes at edi to zero (value variant: to the low byte of
+				 * eax), bytewise up to a 4-byte boundary, then dwords, then the tail. Clobbers eax,
+				 * ebx, ecx and edi; the compiler saves the ebx and edi it sees used. Asm because
+				 * the original likely used an inline asm fill macro, and no MSVC 6 memset spelling
+				 * emits this sequence (docs/handwritten-asm.md). */
 				/* clang-format off */
 				__asm {
 					mov edi, fdest       ; edi = destination

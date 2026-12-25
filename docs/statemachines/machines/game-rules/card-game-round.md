@@ -71,7 +71,7 @@ stateDiagram-v2
 | 2 | 2 First prompt | step |  | 3 Fourth card | Asks the dialog to present the hands. Bit 0x20 is added when the dialog must wait for input. | `ret = (xb0 ? 0 : 0x20) \| 9` |  | `gm_StepCardGameRound:15` |
 | 3 | 3 Fourth card | step |  | 4 Second bet | Scores the board, lets computer players fold, deals the fourth card and moves the bets to the pot. | `ret = 0` | `gm_EvaluateCardGameBoard` `ai_EvaluateCardGameFold` `gm_DealFourthCard` `gm_CollectCardGameBets` | `gm_StepCardGameRound:18` |
 | 4 | 4 Second bet | step |  | 5 Collect bets | Scores the board again and has every player choose a bet, then asks the dialog to present it. | `ret = (xb0 ? 0 : 0x20) \| 9` | `gm_EvaluateCardGameBoard` `gm_PickCardGameBet` | `gm_StepCardGameRound:25` |
-| 5 | 5 Collect bets | step |  | 6 AI turn | Lets computer players fold and collects the second round of bets. Return 0x1c asks the dialog to redraw cards, bets and pot. | `ret = 0x1c` | `ai_EvaluateCardGameFold` `gm_CollectCardGameBets` | `gm_StepCardGameRound:30` |
+| 5 | 5 Collect bets | step |  | 6 AI turn | Lets computer players fold and collects the second bets. Return 0x1c asks the dialog to redraw cards, bets and pot. | `ret = 0x1c` | `ai_EvaluateCardGameFold` `gm_CollectCardGameBets` | `gm_StepCardGameRound:30` |
 | 6 | 6 AI turn | step |  | 7 Fifth card | Runs the computer players' turn and asks the dialog to continue. | `ret = 0x10` | `ai_PlayCardGameTurn` | `gm_StepCardGameRound:35` |
 | 7 | 7 Fifth card | step |  | 8 Final evaluation | Deals the fifth card. The dialog continues without waiting. | `ret = 0` | `gm_DealFifthCard` | `gm_StepCardGameRound:39` |
 | 8 | 8 Final evaluation | step |  | 9 Final bets | Scores the final board and asks the dialog to present it. | `ret = (xb0 ? 0 : 0x20) \| 9` | `gm_EvaluateCardGameBoard` | `gm_StepCardGameRound:43` |
@@ -99,7 +99,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Card game AI fold decision](card-game-ai-fold.md): ai_EvaluateCardGameFold decides for each AI player (index 1 and 2) whether it leaves the round. Folding stores the current round state in the player's fold marker, which is negative while the player is in.
+- [Card game AI fold decision](card-game-ai-fold.md): ai_EvaluateCardGameFold decides for each AI player (index 1 and 2) whether it leaves the round. Folding stores the round state in its fold marker, which is negative while the player is in.
 - [Card game AI hand rating](card-game-ai-hand-rating.md): gm_EvaluateCardGameBoard rates the hand of each of the two AI players (index 1 and 2) from the 24 slot card table and stores 0 to 3 in the player record. ai_EvaluateCardGameFold switches on this value.
 
 ## Notes

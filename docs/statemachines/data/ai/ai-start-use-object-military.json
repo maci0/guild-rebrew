@@ -5,7 +5,7 @@
   "parent": "ai-decision-cycle",
   "subsystem": "ai",
   "kind": "sequence",
-  "summary": "Pick callback of computer player method 0x1b: use military object 0x161 on one of the actor's own buildings. The building is chosen through the favor filter and the object is only used when the entities attached to it average a high value in their byte +0x59 (plus a random 0..3, at least 6).",
+  "summary": "Pick callback of computer player method 0x1b: use military object 0x161 on one of the actor's own buildings. The building is chosen through the favor filter and the object is only used when byte +0x59 of the attached entities averages high (plus a random 0..3, at least 6).",
   "sources": [
     {
       "function": "ai_StartUseObjectMilitary",

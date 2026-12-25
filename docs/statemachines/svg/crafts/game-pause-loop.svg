@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 567 346" width="567" height="346" role="img" aria-labelledby="t d" data-machine="game-pause-loop" data-key="4472515abc1f" data-body="0 74 567 272">
-<title id="t">Game pause</title><desc id="d">d2_PauseGameLoop freezes the game. It stops the game timer, shows the Pause banner, leaves the world HUD state and runs the frame loop with changed flags until the space key (scancode 0x39) is pressed or the frame loop ends.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 567 346" width="567" height="346" role="img" aria-labelledby="t d" data-machine="game-pause-loop" data-key="9d057d180e65" data-body="0 74 567 272">
+<title id="t">Game pause</title><desc id="d">d2_PauseGameLoop freezes the game. It stops the game timer, shows the Pause banner, leaves the world HUD state and runs the frame loop with changed flags until it ends or the space key (scancode 0x39) is pressed.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

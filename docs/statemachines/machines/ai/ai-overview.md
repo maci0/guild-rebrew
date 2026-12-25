@@ -4,7 +4,7 @@ Generated from [`data/ai/ai-overview.json`](../../data/ai/ai-overview.json). Do 
 
 [Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md)
 
-How computer controlled characters and workshop masters decide what to do: turn scheduling, drives, the choice of a method, production and trade planning, law proposals and the moves in the tavern games.
+How computer controlled characters and workshop masters decide: turn scheduling, drives, the choice of a method, production and trade planning, law proposals and the moves in the tavern games.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-overview)
 
@@ -134,8 +134,8 @@ stateDiagram-v2
 - [AI move in the Wirtshaus dice game (ai_EvalBlackjackAction)](ai-blackjack-action.md): Chooses the next stage for an NPC opponent (entity kind 0x0a) in the Wirtshaus (tavern) dice game, where the dice sum should come close to 17. Its current stage selects the rule: before the start it opens, after a roll it rolls again while far from 17 and otherwise gambles or stands, and once standing it stays in. The give-up answer of the standing stage cannot occur in play (see notes).
 - [AI proposal for the tax rate laws 9 and 10](ai-law-rate-proposal.md): ai_EvaluateLaw0x09 and ai_EvaluateLaw0x0a let an AI office holder decide whether a tax rate should be changed. A target value is placed at 22, 44 or 66 percent of the law's allowed range depending on how developed the town's buildings are, shifted by the character's class and raised when the town treasury is short of the office salaries. A new value is proposed only when the current one is more than 3 away from the target.
 - [Meister production planning pass](ai-master-production.md): One production planning pass of an AI Meister (workshop master), run from ai_EvaluateMeister. The pass rebuilds the goods plan table, chooses a product, plans its ingredients, removes marks that cannot run, counts workers and tasks, dispatches worker actions and ends with the trade pass. Graveyards use ai_PlanMasterProduction, raw material buildings use ai_RunResourceMaster; the other workshops run one of three functions with their own machines.
-- [Upkeep pass of a service master (Wache, Diebe, Raeuber)](ai-meister-upkeep.md): The fixed order of housekeeping a workshop master (Meister) of the guard house, thieves' den or robber camp runs each time ai_EvaluateMeister visits its building: stock taking, supply planning, trade, staff, upgrades, upkeep purchases, worker training, and finally the duty specific to the trade. The order was read from the native call sequence of ai_CalcMeisterWache.
+- [Upkeep pass of a service master (Wache, Diebe, Raeuber)](ai-meister-upkeep.md): The fixed order of housekeeping a workshop master (Meister) of the guard house, thieves' den or robber camp runs each time ai_EvaluateMeister visits its building: stock taking, supply planning, trade, staff, upgrades, upkeep purchases, worker training, and finally the trade's specific duty. It was read from the native call sequence of ai_CalcMeisterWache.
 
 ## Notes
 
-- This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time.
+- A map of the parts below, showing what activates each. Parts that run independently of each other can be active at the same time in the game; the map follows one at a time.

@@ -151,7 +151,7 @@
       "actions": [
         "expired++"
       ],
-      "doc": "The lifetime is over. The slot is released and counted, which is what lets a one-shot emitter finish.",
+      "doc": "The lifetime is over. The slot is released and counted, which lets a one-shot emitter finish.",
       "src": "d3_StepParticleEmitter:161"
     },
     {
@@ -185,7 +185,7 @@
       "actions": [
         "expired++"
       ],
-      "doc": "The lifetime is over. The slot is released and counted, which is what lets a one-shot emitter finish.",
+      "doc": "The lifetime is over. The slot is released and counted, which lets a one-shot emitter finish.",
       "src": "d3_StepParticleEmitter:161"
     },
     {
@@ -219,7 +219,7 @@
       "actions": [
         "expired++"
       ],
-      "doc": "The lifetime is over. The slot is released and counted, which is what lets a one-shot emitter finish.",
+      "doc": "The lifetime is over. The slot is released and counted, which lets a one-shot emitter finish.",
       "src": "d3_StepParticleEmitter:161"
     }
   ],

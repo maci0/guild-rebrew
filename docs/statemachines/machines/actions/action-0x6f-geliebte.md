@@ -149,7 +149,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Geliebte: create decision (kind 0x6f)](he-start-alloc-geliebte.md): Create handler of the Geliebte (lover) action. It rejects a missing or already taken target, otherwise marks the target and requests state 2. Kind 0x6f is HE_GELIEBTE (lover) in he_ActionNames. Create step of the parent machine action-0x6f-geliebte.
+- [Geliebte: create decision (kind 0x6f)](he-start-alloc-geliebte.md): Create handler of the Geliebte (lover) action (kind 0x6f, HE_GELIEBTE, lover, in he_ActionNames). It rejects a missing or already taken target, otherwise marks the target and requests state 2. Create step of action-0x6f-geliebte.
 
 ## Notes
 

@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3-camera-debug-drag.json`](../../data/engine3d/d
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Camera and view](map-engine3d-camera.md) / [Player camera controller](d3-camera-controller.md)
 
-d3_UpdateMouseDragCamera is a second mouse camera routine that only exists in GOLDTL. A latch (d3_CameraDragActive) remembers that the right button went down; while it is held the camera is moved from mouse deltas, with Tab selecting an alternate motion, and the latch drops when the button is released.
+d3_UpdateMouseDragCamera is a second mouse camera routine that only exists in GOLDTL. While the right button is held (latch d3_CameraDragActive) the camera is moved from mouse deltas, with Tab selecting an alternate motion.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-camera-debug-drag)
 
@@ -66,5 +66,5 @@ stateDiagram-v2
 
 - Only a GOLDTL address is listed. Read from bytes: the latch 0x00774740 set at 0x0052b262 and cleared at 0x0052b3ee.
 - Unverified remainder: the two motion branches (left held with Tab, and right only, d3_UpdateMouseDragCamera:24-126) including the save of the pose to the player entity were read from the C text only.
-- Its relation to d3-camera-mouse-drag is open: both read the right button, and d3_UpdateMouseDragCamera (0x0052b230) has no call, jump or data reference in GoldTL (byte scan), so it is probably an unused variant kept in the binary.
+- Its relation to d3-camera-mouse-drag is open: both read the right button, and d3_UpdateMouseDragCamera (0x0052b230) has no call, jump or data reference in GoldTL (byte scan), so it is probably an unused variant.
 - The flag read here, 0x14ce8e8 (C name io_MiddleButtonHeld), is the right button drag latch: io_UpdateMouseClickState sets its source (input state index 10, 0x14ce948) while DirectInput button 1 (the right button, swapped with the left when 0x6b5c94 is set) is down for more than 0x0f ticks or has moved more than 3 pixels (0x00411d2a, 0x00411d6b), and io_PopQueuedInputState copies it to 0x14ce8e8 (0x00412709). The middle button (DirectInput button 2) feeds state indices 12 to 15 only.

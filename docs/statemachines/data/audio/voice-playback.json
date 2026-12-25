@@ -257,12 +257,12 @@
     {
       "id": "fade-in",
       "label": "Fading in",
-      "doc": "The sound is swelling up from silence to its set loudness. Mask 1 set. Volume = elapsed / sb_SampleFadeDuration * vol."
+      "doc": "The sound swells from silence to its set loudness. Mask 1 set. Volume = elapsed / sb_SampleFadeDuration * vol."
     },
     {
       "id": "fade-out",
       "label": "Fading out",
-      "doc": "The sound is dying away and will end when it is silent. Mask 2 set. Volume = (duration - elapsed) / duration * vol. When mask 1 is still set the fade in formula keeps being used until the duration is over."
+      "doc": "The sound dies away and ends when silent. Mask 2 set. Volume = (duration - elapsed) / duration * vol. While mask 1 is still set the fade in formula is used until the duration is over."
     },
     {
       "id": "repeat-wait",
@@ -522,7 +522,7 @@
       "event": "sample-done",
       "guard": "repeat_interval != 0 && loop_count != 1 && (flags & 0xe) == 0",
       "src": "sb_UpdateVoices:61",
-      "doc": "The sample finished and the voice has a repeat interval, so it waits to play again. Used for sounds that recur at intervals."
+      "doc": "The sample finished and the voice has a repeat interval, so it waits to play again."
     },
     {
       "from": "playing",

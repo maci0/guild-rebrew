@@ -308,11 +308,10 @@ int __stdcall d3d_SelectTexturePixelFormat(D3D_PIXEL_FORMAT* format, D3D_TEX_FOR
 				}
 			}
 #else
-			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
-			 * destination boundary, then dwords, then the tail. Inputs: edi
-			 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
-			 * edi. Asm because the original likely used an inline asm copy macro, and
-			 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+			/* Block copy: copies ebx bytes from esi to edi, bytewise up to a 4-byte destination
+			 * boundary, then dwords, then the tail. Clobbers ebx, ecx, esi and edi. Asm because the
+			 * original likely used an inline asm copy macro, and no MSVC 6 memcpy spelling emits
+			 * this sequence (docs/handwritten-asm.md). */
 			/* clang-format off */
 			__asm {
 				mov edi, dst         ; edi = destination
@@ -366,11 +365,10 @@ int __stdcall d3d_SelectTexturePixelFormat(D3D_PIXEL_FORMAT* format, D3D_TEX_FOR
 				}
 			}
 #else
-			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
-			 * destination boundary, then dwords, then the tail. Inputs: edi
-			 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
-			 * edi. Asm because the original likely used an inline asm copy macro, and
-			 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+			/* Block copy: copies ebx bytes from esi to edi, bytewise up to a 4-byte destination
+			 * boundary, then dwords, then the tail. Clobbers ebx, ecx, esi and edi. Asm because the
+			 * original likely used an inline asm copy macro, and no MSVC 6 memcpy spelling emits
+			 * this sequence (docs/handwritten-asm.md). */
 			/* clang-format off */
 			__asm {
 				mov edi, dst         ; edi = destination
@@ -424,11 +422,10 @@ int __stdcall d3d_SelectTexturePixelFormat(D3D_PIXEL_FORMAT* format, D3D_TEX_FOR
 				}
 			}
 #else
-			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
-			 * destination boundary, then dwords, then the tail. Inputs: edi
-			 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
-			 * edi. Asm because the original likely used an inline asm copy macro, and
-			 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+			/* Block copy: copies ebx bytes from esi to edi, bytewise up to a 4-byte destination
+			 * boundary, then dwords, then the tail. Clobbers ebx, ecx, esi and edi. Asm because the
+			 * original likely used an inline asm copy macro, and no MSVC 6 memcpy spelling emits
+			 * this sequence (docs/handwritten-asm.md). */
 			/* clang-format off */
 			__asm {
 				mov edi, dst         ; edi = destination
@@ -472,10 +469,9 @@ void d3d_ChooseTextureFormats(unsigned int bits, unsigned int fourCC, unsigned i
 			}
 		}
 #else
-		/* Block fill: zero ebx bytes at edi: bytewise up to a 4-byte boundary,
-		 * then dwords, then the tail. Inputs: edi destination, ebx byte count.
-		 * Clobbers eax, ebx, ecx and edi. Asm because the original likely used an
-		 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+		/* Block fill: sets the ebx bytes at edi to zero, bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Clobbers eax, ebx, ecx and edi. Asm because the original likely
+		 * used an inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
 		 * (docs/handwritten-asm.md). */
 		/* clang-format off */
 		__asm {
@@ -621,11 +617,10 @@ char d3d_SelectRenderDevice(int bits, HWND owner, int dialogOption)
 			}
 		}
 #else
-		/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
-		 * destination boundary, then dwords, then the tail. Inputs: edi
-		 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
-		 * edi. Asm because the original likely used an inline asm copy macro, and
-		 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+		/* Block copy: copies ebx bytes from esi to edi, bytewise up to a 4-byte destination
+		 * boundary, then dwords, then the tail. Clobbers ebx, ecx, esi and edi. Asm because the
+		 * original likely used an inline asm copy macro, and no MSVC 6 memcpy spelling emits this
+		 * sequence (docs/handwritten-asm.md). */
 		/* clang-format off */
 		__asm {
 			mov edi, offset d3d_UsedCard ; edi = destination
@@ -740,11 +735,10 @@ int __stdcall d3d_SelectDepthPixelFormat(unsigned int* format, unsigned int* sel
 			}
 		}
 #else
-		/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
-		 * destination boundary, then dwords, then the tail. Inputs: edi
-		 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
-		 * edi. Asm because the original likely used an inline asm copy macro, and
-		 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+		/* Block copy: copies ebx bytes from esi to edi, bytewise up to a 4-byte destination
+		 * boundary, then dwords, then the tail. Clobbers ebx, ecx, esi and edi. Asm because the
+		 * original likely used an inline asm copy macro, and no MSVC 6 memcpy spelling emits this
+		 * sequence (docs/handwritten-asm.md). */
 		/* clang-format off */
 		__asm {
 			mov edi, dst         ; edi = destination
@@ -849,11 +843,10 @@ char d3d_CreateRenderDevice(unsigned int bits, unsigned int fourCC, unsigned int
 				}
 			}
 #else
-			/* Block fill: zero ebx bytes at edi: bytewise up to a 4-byte boundary,
-			 * then dwords, then the tail. Inputs: edi destination, ebx byte count.
-			 * Clobbers eax, ebx, ecx and edi. Asm because the original likely used an
-			 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
-			 * (docs/handwritten-asm.md). */
+			/* Block fill: sets the ebx bytes at edi to zero, bytewise up to a 4-byte boundary, then
+			 * dwords, then the tail. Clobbers eax, ebx, ecx and edi. Asm because the original
+			 * likely used an inline asm fill macro, and no MSVC 6 memset spelling emits this
+			 * sequence (docs/handwritten-asm.md). */
 			/* clang-format off */
 			__asm {
 				mov edi, dst         ; edi = destination
@@ -895,11 +888,10 @@ char d3d_CreateRenderDevice(unsigned int bits, unsigned int fourCC, unsigned int
 				}
 			}
 #else
-			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
-			 * destination boundary, then dwords, then the tail. Inputs: edi
-			 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
-			 * edi. Asm because the original likely used an inline asm copy macro, and
-			 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+			/* Block copy: copies ebx bytes from esi to edi, bytewise up to a 4-byte destination
+			 * boundary, then dwords, then the tail. Clobbers ebx, ecx, esi and edi. Asm because the
+			 * original likely used an inline asm copy macro, and no MSVC 6 memcpy spelling emits
+			 * this sequence (docs/handwritten-asm.md). */
 			/* clang-format off */
 			__asm {
 				mov edi, dst2        ; edi = destination
@@ -1180,11 +1172,10 @@ void d3d_ApplyRenderOptions(D3D_RENDER_OPTIONS* options)
 				}
 			}
 #else
-			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
-			 * destination boundary, then dwords, then the tail. Inputs: edi
-			 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
-			 * edi. Asm because the original likely used an inline asm copy macro, and
-			 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+			/* Block copy: copies ebx bytes from esi to edi, bytewise up to a 4-byte destination
+			 * boundary, then dwords, then the tail. Clobbers ebx, ecx, esi and edi. Asm because the
+			 * original likely used an inline asm copy macro, and no MSVC 6 memcpy spelling emits
+			 * this sequence (docs/handwritten-asm.md). */
 			/* clang-format off */
 			__asm {
 				mov edi, offset d3d_AppliedOptions ; edi = destination
@@ -1390,11 +1381,10 @@ void d3d_ApplyRenderOptions(D3D_RENDER_OPTIONS* options)
 				}
 			}
 #else
-			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
-			 * destination boundary, then dwords, then the tail. Inputs: edi
-			 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
-			 * edi. Asm because the original likely used an inline asm copy macro, and
-			 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+			/* Block copy: copies ebx bytes from esi to edi, bytewise up to a 4-byte destination
+			 * boundary, then dwords, then the tail. Clobbers ebx, ecx, esi and edi. Asm because the
+			 * original likely used an inline asm copy macro, and no MSVC 6 memcpy spelling emits
+			 * this sequence (docs/handwritten-asm.md). */
 			/* clang-format off */
 			__asm {
 				mov edi, offset d3d_AppliedOptions ; edi = destination
@@ -1444,11 +1434,10 @@ void d3d_SetViewportProjection(float width, float height, float x, float y, floa
 				}
 			}
 #else
-			/* Block fill: zero ebx bytes at edi: bytewise up to a 4-byte boundary,
-			 * then dwords, then the tail. Inputs: edi destination, ebx byte count.
-			 * Clobbers eax, ebx, ecx and edi. Asm because the original likely used an
-			 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
-			 * (docs/handwritten-asm.md). */
+			/* Block fill: sets the ebx bytes at edi to zero, bytewise up to a 4-byte boundary, then
+			 * dwords, then the tail. Clobbers eax, ebx, ecx and edi. Asm because the original
+			 * likely used an inline asm fill macro, and no MSVC 6 memset spelling emits this
+			 * sequence (docs/handwritten-asm.md). */
 			/* clang-format off */
 			__asm {
 				mov edi, dst         ; edi = destination
@@ -1511,11 +1500,10 @@ void d3d_SetViewportProjection(float width, float height, float x, float y, floa
 				}
 			}
 #else
-			/* Block fill: zero ebx bytes at edi: bytewise up to a 4-byte boundary,
-			 * then dwords, then the tail. Inputs: edi destination, ebx byte count.
-			 * Clobbers eax, ebx, ecx and edi. Asm because the original likely used an
-			 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
-			 * (docs/handwritten-asm.md). */
+			/* Block fill: sets the ebx bytes at edi to zero, bytewise up to a 4-byte boundary, then
+			 * dwords, then the tail. Clobbers eax, ebx, ecx and edi. Asm because the original
+			 * likely used an inline asm fill macro, and no MSVC 6 memset spelling emits this
+			 * sequence (docs/handwritten-asm.md). */
 			/* clang-format off */
 			__asm {
 				mov edi, dst         ; edi = destination
@@ -1682,11 +1670,10 @@ void d3_BuildTextureMipMaps(void* tex, unsigned int* back)
 				}
 			}
 #else
-			/* Block fill: zero ebx bytes at edi: bytewise up to a 4-byte boundary,
-			 * then dwords, then the tail. Inputs: edi destination, ebx byte count.
-			 * Clobbers eax, ebx, ecx and edi. Asm because the original likely used an
-			 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
-		 * (docs/handwritten-asm.md). */
+			/* Block fill: sets the ebx bytes at edi to zero, bytewise up to a 4-byte boundary, then
+			 * dwords, then the tail. Clobbers eax, ebx, ecx and edi. Asm because the original
+			 * likely used an inline asm fill macro, and no MSVC 6 memset spelling emits this
+			 * sequence (docs/handwritten-asm.md). */
 			/* clang-format off */
 		__asm {
 			mov edi, x8          ; edi = destination
@@ -1735,10 +1722,9 @@ void d3_BuildTextureMipMaps(void* tex, unsigned int* back)
 			}
 		}
 #else
-		/* Block fill: zero ebx bytes at edi: bytewise up to a 4-byte boundary,
-		 * then dwords, then the tail. Inputs: edi destination, ebx byte count.
-		 * Clobbers eax, ebx, ecx and edi. Asm because the original likely used an
-		 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+		/* Block fill: sets the ebx bytes at edi to zero, bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Clobbers eax, ebx, ecx and edi. Asm because the original likely
+		 * used an inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
 		 * (docs/handwritten-asm.md). */
 		/* clang-format off */
 	__asm {
@@ -1851,10 +1837,9 @@ void d3d_LoadTextureResources(
 			}
 		}
 #else
-		/* Block fill: zero ebx bytes at edi: bytewise up to a 4-byte boundary,
-		 * then dwords, then the tail. Inputs: edi destination, ebx byte count.
-		 * Clobbers eax, ebx, ecx and edi. Asm because the original likely used an
-		 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+		/* Block fill: sets the ebx bytes at edi to zero, bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Clobbers eax, ebx, ecx and edi. Asm because the original likely
+		 * used an inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
 		 * (docs/handwritten-asm.md). */
 		/* clang-format off */
 		__asm {
@@ -1892,10 +1877,9 @@ void d3d_LoadTextureResources(
 			}
 		}
 #else
-		/* Block fill: zero ebx bytes at edi: bytewise up to a 4-byte boundary,
-		 * then dwords, then the tail. Inputs: edi destination, ebx byte count.
-		 * Clobbers eax, ebx, ecx and edi. Asm because the original likely used an
-		 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+		/* Block fill: sets the ebx bytes at edi to zero, bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Clobbers eax, ebx, ecx and edi. Asm because the original likely
+		 * used an inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
 		 * (docs/handwritten-asm.md). */
 		/* clang-format off */
 		__asm {
@@ -1958,11 +1942,10 @@ void d3d_LoadTextureResources(
 				}
 			}
 #else
-			/* Block fill: zero ebx bytes at edi: bytewise up to a 4-byte boundary,
-			 * then dwords, then the tail. Inputs: edi destination, ebx byte count.
-			 * Clobbers eax, ebx, ecx and edi. Asm because the original likely used an
-			 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
-			 * (docs/handwritten-asm.md). */
+			/* Block fill: sets the ebx bytes at edi to zero, bytewise up to a 4-byte boundary, then
+			 * dwords, then the tail. Clobbers eax, ebx, ecx and edi. Asm because the original
+			 * likely used an inline asm fill macro, and no MSVC 6 memset spelling emits this
+			 * sequence (docs/handwritten-asm.md). */
 			/* clang-format off */
 			__asm {
 				mov edi, dst_sourceDesc; edi = destination
@@ -2010,11 +1993,10 @@ void d3d_LoadTextureResources(
 				}
 			}
 #else
-			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
-			 * destination boundary, then dwords, then the tail. Inputs: edi
-			 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
-			 * edi. Asm because the original likely used an inline asm copy macro, and
-			 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+			/* Block copy: copies ebx bytes from esi to edi, bytewise up to a 4-byte destination
+			 * boundary, then dwords, then the tail. Clobbers ebx, ecx, esi and edi. Asm because the
+			 * original likely used an inline asm copy macro, and no MSVC 6 memcpy spelling emits
+			 * this sequence (docs/handwritten-asm.md). */
 			/* clang-format off */
 			__asm {
 				mov edi, dst         ; edi = destination
@@ -2082,11 +2064,10 @@ void d3d_LoadTextureResources(
 				}
 			}
 #else
-			/* Block fill: zero ebx bytes at edi: bytewise up to a 4-byte boundary,
-			 * then dwords, then the tail. Inputs: edi destination, ebx byte count.
-			 * Clobbers eax, ebx, ecx and edi. Asm because the original likely used an
-			 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
-			 * (docs/handwritten-asm.md). */
+			/* Block fill: sets the ebx bytes at edi to zero, bytewise up to a 4-byte boundary, then
+			 * dwords, then the tail. Clobbers eax, ebx, ecx and edi. Asm because the original
+			 * likely used an inline asm fill macro, and no MSVC 6 memset spelling emits this
+			 * sequence (docs/handwritten-asm.md). */
 			/* clang-format off */
 			__asm {
 				mov edi, dst3        ; edi = destination
@@ -2137,11 +2118,10 @@ void d3d_LoadTextureResources(
 				}
 			}
 #else
-			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
-			 * destination boundary, then dwords, then the tail. Inputs: edi
-			 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
-			 * edi. Asm because the original likely used an inline asm copy macro, and
-			 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+			/* Block copy: copies ebx bytes from esi to edi, bytewise up to a 4-byte destination
+			 * boundary, then dwords, then the tail. Clobbers ebx, ecx, esi and edi. Asm because the
+			 * original likely used an inline asm copy macro, and no MSVC 6 memcpy spelling emits
+			 * this sequence (docs/handwritten-asm.md). */
 			/* clang-format off */
 			__asm {
 				mov edi, dst6        ; edi = destination
@@ -2251,11 +2231,10 @@ void d3d_LoadTextureResources(
 				}
 			}
 #else
-			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
-			 * destination boundary, then dwords, then the tail. Inputs: edi
-			 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
-			 * edi. Asm because the original likely used an inline asm copy macro, and
-			 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+			/* Block copy: copies ebx bytes from esi to edi, bytewise up to a 4-byte destination
+			 * boundary, then dwords, then the tail. Clobbers ebx, ecx, esi and edi. Asm because the
+			 * original likely used an inline asm copy macro, and no MSVC 6 memcpy spelling emits
+			 * this sequence (docs/handwritten-asm.md). */
 			/* clang-format off */
 			__asm {
 				mov edi, dst5        ; edi = destination
@@ -2500,11 +2479,11 @@ void d3d_LoadTextureResources(
 							}
 						}
 #else
-						/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
-					 * destination boundary, then dwords, then the tail. Inputs: edi
-					 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
-					 * edi. Asm because the original likely used an inline asm copy macro, and
-					 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+						/* Block copy: copies ebx bytes from esi to edi, bytewise up to a 4-byte
+						 * destination boundary, then dwords, then the tail. Clobbers ebx, ecx, esi
+						 * and edi. Asm because the original likely used an inline asm copy macro,
+						 * and no MSVC 6 memcpy spelling emits this sequence
+						 * (docs/handwritten-asm.md). */
 						/* clang-format off */
 					__asm {
 						mov edi, dst2        ; edi = destination
@@ -2760,11 +2739,10 @@ void d3d_SetTexturePaletteAndColorKey(unsigned int* desc, void* surface, unsigne
 				}
 			}
 #else
-			/* Block fill: zero ebx bytes at edi: bytewise up to a 4-byte boundary,
-			 * then dwords, then the tail. Inputs: edi destination, ebx byte count.
-			 * Clobbers eax, ebx, ecx and edi. Asm because the original likely used an
-			 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
-			 * (docs/handwritten-asm.md). */
+			/* Block fill: sets the ebx bytes at edi to zero, bytewise up to a 4-byte boundary, then
+			 * dwords, then the tail. Clobbers eax, ebx, ecx and edi. Asm because the original
+			 * likely used an inline asm fill macro, and no MSVC 6 memset spelling emits this
+			 * sequence (docs/handwritten-asm.md). */
 			/* clang-format off */
 			__asm {
 				mov edi, dst         ; edi = destination
@@ -2899,10 +2877,9 @@ void d3d_CreateSquareTexture(
 			}
 		}
 #else
-		/* Block fill: zero ebx bytes at edi: bytewise up to a 4-byte boundary,
-		 * then dwords, then the tail. Inputs: edi destination, ebx byte count.
-		 * Clobbers eax, ebx, ecx and edi. Asm because the original likely used an
-		 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+		/* Block fill: sets the ebx bytes at edi to zero, bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Clobbers eax, ebx, ecx and edi. Asm because the original likely
+		 * used an inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
 		 * (docs/handwritten-asm.md). */
 		/* clang-format off */
 		__asm {
@@ -3357,12 +3334,10 @@ void d3_ResetRenderStates(unsigned char* flags)
 		}
 	}
 #else
-	/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
-     * destination boundary, then dwords, then the tail. Inputs: edi
-     * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and edi;
-     * the compiler saves the ebx, esi and edi it sees used. Asm because the
-     * original likely used an inline asm copy macro, and no MSVC 6 memcpy
-     * spelling emits this sequence (docs/handwritten-asm.md). */
+	/* Block copy: copies ebx bytes from esi to edi, bytewise up to a 4-byte destination boundary,
+	 * then dwords, then the tail. Clobbers ebx, ecx, esi and edi; the compiler saves the ebx, esi
+	 * and edi it sees used. Asm because the original likely used an inline asm copy macro, and no
+	 * MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
 	/* clang-format off */
     __asm {
         mov edi, offset d3_RenderQualityFlags ; edi = destination

@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-worker-training-dialog.json`](../../data/ui/ui-d2
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md)
 
-Guard building dialog with three rows: two training kinds (action 0x16 with kind 2 and 3) and regeneration (action 0x6c). With workers selected, a row click assigns them, at most 3 trainees in total. Without a selection, a row click selects the workers already in that activity.
+Guard building dialog with three rows: two training kinds (action 0x16 with kind 2 and 3) and regeneration (action 0x6c). A row click assigns the selected workers, at most 3 trainees in total, or without a selection selects the workers already in that activity.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-worker-training-dialog)
 
@@ -102,7 +102,7 @@ stateDiagram-v2
 
 ## Notes
 
-- Transitions were read from the GOLDTL native code; the C body in the repository agrees with the native control flow where it was compared.
+- Transitions were read from the GOLDTL native code; where compared, the repository's C body agrees with its control flow.
 - The limit counter starts as kind 2 plus kind 3 trainings. For rows 0 and 1 a selected worker who is already in action 0x16 lowers the counter by one before the limit test; the guards here ignore that correction.
 - The message txt_TextEntries[0x1a49] is shown only when the counter is 0 after the assignment loop.
 - A disabled row has its control disabled by d2_SetElementEnabled; the click guards model that.

@@ -5,7 +5,7 @@
   "parent": "ui-d2-tutorial-lesson",
   "subsystem": "ui",
   "kind": "lifecycle",
-  "summary": "Owns the cue box that explains one screen area at a time. Each cue names a side of the screen. The form is reused while consecutive cues use the same side and rebuilt when the side changes. Past the last cue the form is destroyed.",
+  "summary": "Owns the cue box that explains one screen area at a time. Each cue names a side of the screen. The form is reused while consecutive cues use the same side, rebuilt when it changes, and destroyed past the last cue.",
   "stateVar": "d2_TutorialState[0x11]",
   "sources": [
     {

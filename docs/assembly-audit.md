@@ -12,8 +12,8 @@ Actual alignment bytes can support padding. A failed C search, byte match,
 blocker or `REBREW_ALLOW_NAKED` define establishes neither.
 
 Review source/context freshness and each target independently. Gold evidence does
-not exempt GoldTL. Matching source hashes confirm unchanged source text. They
-do not validate a receipt's reasoning or other inputs.
+not exempt GoldTL. Matching source hashes confirm unchanged source text,
+not a receipt's reasoning or other inputs.
 
 ## Find outstanding work
 
@@ -26,7 +26,7 @@ The todo category reports byte-matched definitions still marked `source = "naked
 Each target defaults to at most 20 items; increase `--limit` to review more.
 Lint E023 uses a heuristic to flag whole-function naked assembly dumps; reviewed
 assembly and minor padding are exempt. A clean lint run does not establish native
-assembly evidence. Use both lists without maintaining a separate count here.
+assembly evidence. Use both lists; do not keep a separate count here.
 
 ## Compilation and retention
 

@@ -4,7 +4,7 @@ Generated from [`data/actions/action-office-audit.json`](../../data/actions/acti
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
 
-Action kind 125. Announces an audit of the city's offices to all player houses, then works through the six office kinds in a shuffled order, one kind per hour. For each office holder every character that depends on the holder loses favor toward the holder; in audit kind 1 holders of role rank 6 or 9 can also be removed from office.
+Action kind 125. Announces an audit of the city's offices to all player houses, then works through the six office kinds in a shuffled order, one per hour. Every character that depends on an office holder loses favor toward the holder; in audit kind 1 holders of role rank 6 or 9 can also be removed from office.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/action-office-audit)
 
@@ -53,12 +53,12 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | 12 Announce | `12` | initial | An audit of the city's offices is planned and the players have not been told yet. he_InitOfficeAudit set this state, a shuffled order of the six office kinds in +0xb0..+0xc4 and the due hour 9. |  |
-| 0 Audit office group 1 | `0` | normal | The audit reaches the next office kind in its shuffled order. Its holders lose standing with the characters who depend on them. |  |
-| 1 Audit office group 2 | `1` | normal | The audit reaches the next office kind in its shuffled order. Its holders lose standing with the characters who depend on them. |  |
-| 2 Audit office group 3 | `2` | normal | The audit reaches the next office kind in its shuffled order. Its holders lose standing with the characters who depend on them. |  |
-| 3 Audit office group 4 | `3` | normal | The audit reaches the next office kind in its shuffled order. Its holders lose standing with the characters who depend on them. |  |
-| 4 Audit office group 5 | `4` | normal | The audit reaches the next office kind in its shuffled order. Its holders lose standing with the characters who depend on them. |  |
-| 5 Audit office group 6 | `5` | normal | The audit reaches the next office kind in its shuffled order. Its holders lose standing with the characters who depend on them. |  |
+| 0 Audit office group 1 | `0` | normal | The audit reaches the next office kind in its shuffled order. Its holders lose standing with their dependents. |  |
+| 1 Audit office group 2 | `1` | normal | The audit reaches the next office kind in its shuffled order. Its holders lose standing with their dependents. |  |
+| 2 Audit office group 3 | `2` | normal | The audit reaches the next office kind in its shuffled order. Its holders lose standing with their dependents. |  |
+| 3 Audit office group 4 | `3` | normal | The audit reaches the next office kind in its shuffled order. Its holders lose standing with their dependents. |  |
+| 4 Audit office group 5 | `4` | normal | The audit reaches the next office kind in its shuffled order. Its holders lose standing with their dependents. |  |
+| 5 Audit office group 6 | `5` | normal | The audit reaches the next office kind in its shuffled order. Its holders lose standing with their dependents. |  |
 | 6 Done | `6` | normal | No branch handles 6: the next tick frees the record. |  |
 | -1 / -2 or other value | `-1` | normal | Any state outside 0..5 and 12 frees the record. |  |
 | Freed |  | final | The audit is over or was called off. he_FreeAction released the record. |  |
@@ -108,6 +108,6 @@ stateDiagram-v2
 
 ## Notes
 
-- Per holder (not modeled as states): skipped when the holder record or its role template is missing; the audit kind 1 removal roll runs before the entity_state check, so it also applies to a holder in entity_state 3; the rest is skipped when the holder's entity_state is 3; each entity whose +0x168 record points at the holder gets cm_RequestCopyEntityData(holder, entity, -(random(3 * rank) + 3 * rank), 1); a holder of kind 6 or 7 with at least one such entity gets message 0x10bd or 0x10bf.
+- Per holder (not modeled as states): skipped when the holder record or its role template is missing; the audit kind 1 removal roll runs before the entity_state check, so it also applies in entity_state 3, where the rest is skipped; each entity whose +0x168 record points at the holder gets cm_RequestCopyEntityData(holder, entity, -(random(3 * rank) + 3 * rank), 1); a holder of kind 6 or 7 with at least one such entity gets message 0x10bd or 0x10bf.
 - Nothing in this function writes -1 or -2; the cancel event stands for an outside writer.
 - GOLD 0x00551fc0 and GOLDDETL 0x005403f0 have the same size (715 bytes).

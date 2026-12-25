@@ -75,7 +75,7 @@
     "functions": ["d2_SelectClickedCombatWorker"],
     "verdict": "part-of",
     "machine": "ui-d2-combat-unit-select-toggle",
-    "reason": "On a left click over an own combat worker that may join the current group it sets the worker's selected byte at 0x188 and plays a click voice, and records the hovered object in sv_ClickedObjekt."
+    "reason": "On a left click over an own combat worker that may join the current group, sets the worker's selected byte at 0x188, plays a click voice and records the hovered object in sv_ClickedObjekt."
   },
   {
     "functions": ["d2_SelectControl"],
@@ -174,7 +174,7 @@
     "functions": ["d2_SetBookmarkSlotEntity"],
     "verdict": "part-of",
     "machine": "app-frame-hotkeys",
-    "reason": "Stores entity e and its primary slot or query entry (or -1) in main_CameraBookmarks[idx]; d2_InitDefaultBookmarks uses it to fill the default camera bookmarks that the bookmark keys jump to."
+    "reason": "Stores entity e and its primary slot or query entry (or -1) in main_CameraBookmarks[idx]; d2_InitDefaultBookmarks fills the default camera bookmarks for the bookmark keys with it."
   },
   {
     "functions": ["d2_SetChildControlHidden"],
@@ -732,7 +732,7 @@
     "functions": ["d2_ShowRoutingChooseGoodDialog"],
     "verdict": "part-of",
     "machine": "ui-d2-trade-route-editor",
-    "reason": "Good picker called from d2_EditRoutePointDialog: builds icons from the goods held by the building (category 0x1c and 9 use their own object lists, others gm_CollectTradeItemsByKind) plus an empty entry, and returns the clicked good id or the passed default; Native call order and the 0x1c and 9 category tests match the C."
+    "reason": "Good picker called from d2_EditRoutePointDialog: builds icons from the building's goods (category 0x1c and 9 use their own object lists, others gm_CollectTradeItemsByKind) plus an empty entry, and returns the clicked good id or the passed default. Native call order and the 0x1c and 9 category tests match the C."
   },
   {
     "functions": ["d2_ShowSchneidereiPlauschDialog"],

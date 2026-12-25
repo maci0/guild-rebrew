@@ -4,7 +4,7 @@ Generated from [`data/offices/amt-office-slot-status.json`](../../data/offices/a
 
 [Atlas](../../README.md) / [offices](README.md) / [All systems of the game](../app/game-systems.md) / [Offices and court overview](offices-overview.md)
 
-Status byte of one office slot (Amt). It tells whether the office is held, under a dismissal motion, vacant and open for applications, or vacant and closed. It changes when an office command is executed, when a character loses all offices, and in the daily synchronisation after the council session.
+Status byte of one office slot (Amt): held, under a dismissal motion, vacant and open for applications, or vacant and closed. It changes when an office command is executed, when a character loses all offices, and in the daily synchronisation after the council session.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/amt-office-slot-status)
 
@@ -54,7 +54,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | 0 Reset | `0` | initial | Value after the table reset. No code tests for 0. City slots leave it when amt_InitOfficeHolders appoints the first holders. |  |
-| 1 Held | `1` | normal | Normal state of an occupied office. Also written with holder -1 when a council or title slot is emptied by a status 1 command without a character. |  |
+| 1 Held | `1` | normal | Normal state of an occupied office. Also written with holder -1 when a status 1 command without a character empties a council or title slot. |  |
 | 2 Dismissal motion pending | `2` | normal | The holder keeps the slot, msetter names the challenger. Resolved by a vote in the next election round. |  |
 | 3 Vacant, open | `3` | normal | No holder. Up to 4 applicants are counted in pcount. |  |
 | 4 Vacant, closed | `4` | normal | No holder and no applications until the daily synchronisation reopens the slot. |  |
@@ -133,5 +133,5 @@ stateDiagram-v2
 - amt_ReleaseEntityOffices with flag 0 keeps the holder: only setter references and the application of the character are dropped. cm_ExBlockCharacter passes the flag.
 - amt_ClearEntityOffices has one body for the servers, GOLD and GOLDDE (GOLD.amt_ClearEntityOffices:1) and one for GOLDTL and GOLDDETL (amt_ClearEntityOffices:1). Both walk amt_OfficeSlots and write the same values.
 - The daily synchronisation also clears the applied office byte (+0x168) of every character and the held office byte (+0x166) of a dead or missing holder record.
-- Slots 30 to 41 (council, title and ruler slots) are never touched by the daily synchronisation. Their status only changes through commands.
+- The daily synchronisation never touches slots 30 to 41 (council, title and ruler slots). Only commands change their status.
 - The transitions of amt_SyncAllOfficeSlots and amt_ValidateOfficeApplication were read from the GoldTL code at 0x004ea350 and 0x004e7ff0.

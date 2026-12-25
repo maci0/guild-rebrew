@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 548 674" width="548" height="674" role="img" aria-labelledby="t d" data-machine="ui-d2-bonus-amount-dialog" data-key="bb6a3e38cab4" data-body="0 74 548 600">
-<title id="t">Bonus amount dialog</title><desc id="d">Modal message box with a slider that asks the local player for a bonus amount. Opens only when the player can pay 0x140, and returns the chosen slider value or 0.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 548 674" width="548" height="674" role="img" aria-labelledby="t d" data-machine="ui-d2-bonus-amount-dialog" data-key="e40eadbc1c8b" data-body="0 74 548 600">
+<title id="t">Bonus amount dialog</title><desc id="d">Modal message box with a slider asking the local player for a bonus amount. Opens only when the player can pay 0x140, and returns the slider value or 0.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

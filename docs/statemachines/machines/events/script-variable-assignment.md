@@ -50,7 +50,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | After the variable name | automatic | `!is_delim` | No effect | The variable name is not followed by a delimiter, so there is nothing to do here. |  |  | `evt_ParseVariableAssignment:9` |
+| 0 | After the variable name | automatic | `!is_delim` | No effect | No delimiter follows the variable name, so there is nothing to do here. |  |  | `evt_ParseVariableAssignment:9` |
 | 1 | After the variable name | automatic | `delim == 2` | Assign | An assignment: the right side is evaluated and written by variable type. |  | `evt_EvaluateExpression` | `evt_ParseVariableAssignment:16` |
 | 2 | After the variable name | automatic | `delim == 3 && (vtype == 1 \|\| vtype == 2)` | Increment | The ++ operator on a counting variable. |  |  | `evt_ParseVariableAssignment:32` |
 | 3 | After the variable name | automatic | `delim == 5 && (vtype == 1 \|\| vtype == 2)` | Decrement | The -- operator on a counting variable. |  |  | `evt_ParseVariableAssignment:40` |

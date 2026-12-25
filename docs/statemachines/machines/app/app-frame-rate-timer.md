@@ -4,7 +4,7 @@ Generated from [`data/app/app-frame-rate-timer.json`](../../data/app/app-frame-r
 
 [Atlas](../../README.md) / [app](README.md) / [All systems of the game](game-systems.md) / [Client program overview](app-overview.md) / [Client program flow (WinMain)](app-winmain-program-flow.md) / [Engine open sequence (main_OpenEngine)](app-engine-open.md)
 
-A timer callback, main_SampleFrameCounter, copies the number of frames counted by main_RunFrameLoop into main_FrameRate and resets the counter. The callback is registered when the engine opens and removed at shutdown.
+A timer callback, main_SampleFrameCounter, copies the frames counted by main_RunFrameLoop into main_FrameRate and resets the counter. It is registered when the engine opens and removed at shutdown.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/app-frame-rate-timer)
 

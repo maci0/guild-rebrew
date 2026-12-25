@@ -61,7 +61,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Byte +0x1b1 of the person is above 0. It is the block counter that cm_ExBlockCharacter adds to (cm_SendBlockCharacter, used for prison sentences); a blocked person does not vote."
+      "doc": "Byte +0x1b1 of the person is above 0. cm_ExBlockCharacter adds to this block counter (cm_SendBlockCharacter, used for prison sentences); a blocked person does not vote."
     },
     {
       "name": "parties_exist",

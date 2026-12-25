@@ -100,7 +100,7 @@
     {
       "id": "d3snd-voice-queue",
       "label": "Queued voice playback",
-      "doc": "A linked list of voices that are played one after another (d3snd_TrackedVoiceListHead). The head entry waits for its delay, is started, and is removed when it has finished. A sample whose name contains Fanfare fades the music out over 2000 ms when it starts.",
+      "doc": "A linked list of voices played one after another (d3snd_TrackedVoiceListHead). The head entry waits for its delay, is started, and is removed when finished. A sample whose name contains Fanfare fades the music out over 2000 ms when it starts.",
       "machine": "d3snd-voice-queue"
     },
     {
@@ -173,6 +173,6 @@
     }
   ],
   "notes": [
-    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+    "A map of the parts below, showing what activates each. Parts that run independently of each other can be active at the same time in the game; the map follows one at a time."
   ]
 }

@@ -59,9 +59,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Request checks | call | `(kind != 3 && kind != 4) \|\| (kind == 4 && !haveOther) \|\| (level != 1 && level != 2)` | Returned 0x60: bad request | The privilege request names neither the actor's own office nor a valid other office holder, so it is refused. The request must also say which of the two law privileges (level 1 or 2) is being used. | `result = 0x60` |  | `0x005d6540` |
+| 0 | Request checks | call | `(kind != 3 && kind != 4) \|\| (kind == 4 && !haveOther) \|\| (level != 1 && level != 2)` | Returned 0x60: bad request | The privilege request names neither the actor's own office nor a valid other office holder, so it is refused. It must also say which of the two law privileges (level 1 or 2) is used. | `result = 0x60` |  | `0x005d6540` |
 | 1 | Request checks | call | `!human && points < 2` | Returned 0x20: AI lacks action points | A computer controlled office holder lacks the action points this privilege costs, so nothing happens. | `result = 0x20` |  | `0x005d65d3` |
-| 2 | Request checks | call | `!human && (!lawFound \|\| !aiValueOk)` | Returned 0x60: bad request | The computer player asked for a value that is unchanged or outside the allowed range of the law. | `result = 0x60` | `gm_GetLawEntry` | `0x005d65d3` |
+| 2 | Request checks | call | `!human && (!lawFound \|\| !aiValueOk)` | Returned 0x60: bad request | The computer player asked for a value that is unchanged or outside the law's allowed range. | `result = 0x60` | `gm_GetLawEntry` | `0x005d65d3` |
 | 3 | Request checks | call | `!human` | AI path: law set, returned 0 | The computer player sets the new law value at once, without any dialog. | `result = 0`<br>`usedFlag = level == 1 ? 0x80000 : 0x100000` | `gm_SetLawValue` `cm_RequestModifyHealth` `cm_RequestChangeBits` | `0x005d6613` |
 | 4 | Request checks | call | `!lawFound \|\| category > 3` | Returned 0: no law entry or unknown category | For an unknown category the form was already loaded and is not destroyed. | `result = 0` | `gm_GetLawEntry` | `0x005d667c` |
 | 5 | Request checks | call |  | Form privillegien\gesetz open | The player sees the law with its current setting and a control to choose a new one. |  | `d2_LoadForm` `io_AppendText` `d2_SetElementValue` | `0x005d66a9` |
@@ -104,6 +104,6 @@ stateDiagram-v2
 
 ## Notes
 
-- Transitions were read from the GOLDTL native code; the C body in the repository agrees with the native control flow where it was compared.
+- Transitions were read from the GOLDTL native code; where compared, the repository's C body agrees with its control flow.
 - The C body uses confirm code 0 for GOLD and 2 for the other editions; only the GOLDTL value 2 was verified natively.
 - When the action blocker refuses, button 2 does nothing and the form stays open.

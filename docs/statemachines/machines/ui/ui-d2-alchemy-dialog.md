@@ -41,7 +41,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The dialog is not on screen. The game waits for the caller to open it. |  |
 | Any active recipe? |  | choice | The dialog only makes sense when at least one of the three recipe slots holds an active recipe. |  |
-| Recipe list open |  | normal | The player sees up to three recipes with four essence bars each and picks one with a radio button. OK is greyed out until one is picked. Entry: `ok_enabled = radio_sel != -1`. |  |
+| Recipe list open |  | normal | The player sees up to three recipes with four essence bars each and picks one by radio button. OK is greyed out until then. Entry: `ok_enabled = radio_sel != -1`. |  |
 | Closed |  | final | The dialog is gone and control is back with the caller. |  |
 
 ## Transitions
@@ -88,4 +88,4 @@ stateDiagram-v2
 ## Notes
 
 - Read from GOLDTL native code. Verified: the slot scan and early exit 0x005848de to 0x0058495a and the loop 0x00584e2a to 0x00584eec. The row layout code between them was only skimmed.
-- The OK handler loops id over 0..2 and dispatches for the id that equals the radio index, also when that index is beyond the number of listed recipes.
+- The OK handler loops id over 0..2 and dispatches for the id equal to the radio index, even when it exceeds the number of listed recipes.

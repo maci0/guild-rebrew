@@ -5,7 +5,7 @@
   "parent": "map-engine3d-objects",
   "subsystem": "engine3d",
   "kind": "lifecycle",
-  "summary": "A building under construction is a scene object named he_<id> on the town map whose child meshes carry stage numbers in their names. d3_UpdateBuildStageMeshes shows the children that belong to the current build stage of the construction action, hides the site before work starts, and destroys it and reveals the finished building once the stage counter passes the total.",
+  "summary": "A building under construction is a scene object named he_<id> on the town map whose child meshes carry stage numbers in their names. d3_UpdateBuildStageMeshes shows the children of the construction action's current build stage, hides the site before work starts, and destroys it and reveals the finished building once the stage counter passes the total.",
   "sources": [
     {
       "function": "d3_UpdateBuildStageMeshes",
@@ -137,13 +137,13 @@
         "d3_VisitSceneObjects",
         "d3_SetSubtreeVisible"
       ],
-      "doc": "Each part is shown or hidden by the numbers at the end of its name: one number means visible from that stage on, two numbers mean visible only between them.",
+      "doc": "The numbers at the end of its name show or hide each part: one number means visible from that stage on, two numbers mean visible only between them.",
       "src": "d3_UpdateBuildStageMeshes:101"
     }
   ],
   "notes": [
-    "Name rule (d3_UpdateBuildStageMeshes:83-114): up to two trailing _NN groups are parsed. With one number N the part is visible when stage >= N. With two numbers the part is visible when the last number >= stage >= the one before it.",
-    "The function switches to scene context 0 (town map) and restores the previous context at the end (d3_UpdateBuildStageMeshes:17,131). Parts also get their pick mask cleared so the site cannot be clicked part by part (d3_UpdateBuildStageMeshes:72).",
+    "Name rule (d3_UpdateBuildStageMeshes:83-114): up to two trailing _NN groups are parsed. With one number N the part is visible when stage >= N, with two when the last number >= stage >= the one before it.",
+    "The function switches to scene context 0 (town map) and finally restores the previous context (d3_UpdateBuildStageMeshes:17,131). The parts' pick masks are cleared so the site cannot be clicked part by part (d3_UpdateBuildStageMeshes:72).",
     "GOLD 0x0056ba20 and GOLDDETL 0x00559d90 are RELOC twins; the flag byte and mask differ per edition (BUILD_MESH_FLAG_OFFSET)."
   ]
 }

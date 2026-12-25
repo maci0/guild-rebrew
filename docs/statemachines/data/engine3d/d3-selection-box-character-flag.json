@@ -96,7 +96,7 @@
       "calls": [
         "gm_GetEntityControlMask"
       ],
-      "doc": "The mark is cleared first on every pass. It stays cleared for characters of other players, in other scenes or outside the rectangle.",
+      "doc": "Every pass first clears the mark. It stays cleared for characters of other players, in other scenes or outside the rectangle.",
       "src": "d3_UpdateSelectionBoxCharacters:32"
     }
   ],

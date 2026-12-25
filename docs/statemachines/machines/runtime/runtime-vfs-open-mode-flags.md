@@ -41,7 +41,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| Read | `read == 1` | initial | The file will be looked up in the directory tree and opened for reading. This is the default without any letter. |  |
+| Read | `read == 1` | initial | The file will be looked up in the directory tree and opened for reading, the default without any letter. |  |
 | Write | `read == 0` | normal | The file will be created on disk below the data root, with missing folders made first. |  |
 
 ## Transitions

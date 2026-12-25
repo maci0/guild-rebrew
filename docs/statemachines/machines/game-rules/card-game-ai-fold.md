@@ -4,7 +4,7 @@ Generated from [`data/game-rules/card-game-ai-fold.json`](../../data/game-rules/
 
 [Atlas](../../README.md) / [game-rules](README.md) / [All systems of the game](../app/game-systems.md) / [Game rules overview](game-rules-overview.md) / [Tavern games](map-game-rules-games.md) / [Card game round sequencer](card-game-round.md)
 
-ai_EvaluateCardGameFold decides for each AI player (index 1 and 2) whether it leaves the round. Folding stores the current round state in the player's fold marker, which is negative while the player is in.
+ai_EvaluateCardGameFold decides for each AI player (index 1 and 2) whether it leaves the round. Folding stores the round state in its fold marker, which is negative while the player is in.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/card-game-ai-fold)
 

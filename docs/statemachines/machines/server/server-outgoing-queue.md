@@ -4,7 +4,7 @@ Generated from [`data/server/server-outgoing-queue.json`](../../data/server/serv
 
 [Atlas](../../README.md) / [server](README.md) / [The game server from start to exit](game-server.md) / [Game server overview](server-overview.md) / [Server connection slot flag word](server-connection-slot.md)
 
-Each slot owns 0x2000 outgoing command nodes of 0x99 bytes. srv_PutConnSCommand takes a node from the free list and appends it to the queue. ProcessSendData copies the head into the send buffer when the buffer is idle and returns the node to the free list.
+Each slot owns 0x2000 outgoing command nodes of 0x99 bytes. srv_PutConnSCommand moves a node from the free list to the queue. When the send buffer is idle ProcessSendData copies the head into it and returns the node to the free list.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/server-outgoing-queue)
 
@@ -74,4 +74,4 @@ stateDiagram-v2
 ## Notes
 
 - Node links: previous at +0x91, next at +0x95.
-- A -1 result ends the server thread in every caller except two: the savegame relay logs "Error is not critical!" and retries the chunk (ServerMainThread:287), and the refusal to the overflow slot ignores the result (srv_LoadBuf:169).
+- A -1 result ends the server thread in every caller except two: the savegame relay logs "Error is not critical!" and retries the chunk (ServerMainThread:287), and the refusal to the overflow slot ignores the result (srv_LoadBuf:166).

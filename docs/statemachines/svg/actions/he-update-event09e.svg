@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 656 558" width="656" height="558" role="img" aria-labelledby="t d" data-machine="he-update-event09e" data-key="1903c825f8da" data-body="0 74 656 484">
-<title id="t">Zigeuner event 0x9e: two-step transfer of action points</title><desc id="d">Run handler of action kind 0x9e. Each call increments action_state, moves the value of the source entity's field +0x194 to the receiver as action points (source loses all of it, receiver gains half, at least 2) and reschedules. After the second call the record is freed.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 656 558" width="656" height="558" role="img" aria-labelledby="t d" data-machine="he-update-event09e" data-key="1ba39c613439" data-body="0 74 656 484">
+<title id="t">Zigeuner event 0x9e: two-step transfer of action points</title><desc id="d">Run handler of action kind 0x9e. Each call increments action_state, moves the source entity's field +0x194 to the receiver as action points (source loses all of it, receiver gains half, at least 2) and reschedules. After the second call the record is freed.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

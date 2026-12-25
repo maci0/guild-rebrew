@@ -360,7 +360,7 @@
     }
   ],
   "notes": [
-    "txt_OpenText has 8.9 KB of native code. Verified in the native code: the order of the steps, every message string with its address, the directive compares, the 0x80 include limit (0x0042c2fa), the 0x4800 entry limit (0x0042cc9b) and the success tail.",
+    "txt_OpenText has 8.9 KB of native code. Verified there: the order of the steps, every message string with its address, the directive compares, the 0x80 include limit (0x0042c2fa), the 0x4800 entry limit (0x0042cc9b) and the success tail.",
     "Unverified remainder: the label nesting and indent bookkeeping in the '_' handler (0x0042c615 to 0x0042c81c), the arithmetic that packs strings into the bank (0x0042cd0a to 0x0042cecb), the byte layout of each .res file and of the header lines (0x0042cecb to 0x0042d0d5), and whether the header step is skipped by the write_header argument alone or by further conditions.",
     "The message boxes use MessageBoxA with style 0x30 and the caption \"Error\", \"Error in textfile\", \"txt_OpenText\" or \"txt_openText\". All eleven failure exits return 0 (xor eax, eax before each ret, the last at 0x0042d3b7) and the success tail returns 1 (0x0042d541). The three \"String too long\" exits (0x0042d247, 0x0042d293, 0x0042d2df) show no box. C (txt_OpenText:205,227,326,332,344,349) and native code agree that the define limit and several syntax boxes do not end the run.",
     "The output directory strings are \"%s\\resources\\textbin_%s\\\" and \"\\project\\DieGilde\\gfx\\textbin\\\" (0x0042c130, 0x0042c15a).",

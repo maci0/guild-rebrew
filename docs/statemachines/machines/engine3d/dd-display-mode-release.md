@@ -4,7 +4,7 @@ Generated from [`data/engine3d/dd-display-mode-release.json`](../../data/engine3
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Display device and options](map-engine3d-device.md)
 
-Gold only: the display layer keeps a mode number at 0x14635ac. dd_ReleaseDisplayResources first steps an active mode down to its released base mode (4 to 3, 2 to 1) and then frees what that base mode owns: COM objects for the DirectDraw based modes 3 and 1, a GDI object for mode 0.
+Gold only: the display layer keeps a mode number at 0x14635ac. dd_ReleaseDisplayResources first steps an active mode down to its released base mode (4 to 3, 2 to 1), then frees what that owns: COM objects for the DirectDraw based modes 3 and 1, a GDI object for mode 0.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/dd-display-mode-release)
 

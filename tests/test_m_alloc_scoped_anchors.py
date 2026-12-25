@@ -1,11 +1,10 @@
 """Scoped shared definitions carry stacked edition anchors.
 
-Each file binds several edition rows in rebrew-functions.toml to one
-shared definition. The source must stack an ADDRESS anchor for every
-bound edition directly above the definition (GOLD, GOLDTL, GOLDDETL,
-SERVER, SERVERDE, GOLDDE order), so TU tooling sees the shared TU and a
-GOLDDETL-only anchor cannot leave the English/server twins unanchored.
-VA lists mirror the rebrew-functions.toml rows for these files.
+Each file binds several edition rows in rebrew-functions.toml (mirrored by
+the VA lists) to one shared definition. The source must stack an ADDRESS
+anchor for every bound edition directly above it (GOLD, GOLDTL, GOLDDETL,
+SERVER, SERVERDE, GOLDDE order), so TU tooling sees the shared TU and no
+English/server twin stays unanchored.
 """
 
 from __future__ import annotations

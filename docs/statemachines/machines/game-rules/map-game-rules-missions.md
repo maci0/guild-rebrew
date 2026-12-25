@@ -40,8 +40,8 @@ stateDiagram-v2
 | Rules waiting |  | initial | No rule is being applied. The world waits for a tick, a round end or an order. |  |
 | Debug key mode |  | normal | gm_DispatchDebugMode (GoldTL) routes a pressed key to one of three sets of developer hotkeys. Numpad 0, 1 and 2 select the set, and the choice is kept in gm_CachedDebugMode for later keys. | [Debug key mode](debug-key-mode.md) |
 | Mission condition check |  | normal | gm_CheckMissionCondition decides whether one victory condition of a mission is fulfilled. The condition number selects one of 24 tests on the player, the dynasty, its buildings or the town. | [Mission condition check](mission-condition-check.md) |
-| Mission deed counter |  | normal | Campaign missions of five kinds count deeds of the player: gm_IncrementMissionActionCount adds one to the counter of the active mission when the deed kind matches the mission kind. Other mission kinds are checked from game state and ignore this call. | [Mission deed counter](mission-action-counter.md) |
-| Script command AttachAnim wait |  | normal | The scene script commands AttachAnim and AttachAnimLooped start an animation on a character. In blocking script mode the script then sleeps and the same function is called again as a poll until none of the character's three animation slots is busy. | [Script command AttachAnim wait](script-attach-anim-wait.md) |
+| Mission deed counter |  | normal | Campaign missions of five kinds count the player's deeds: gm_IncrementMissionActionCount adds one to the active mission's counter when the deed kind matches the mission kind. Other kinds are checked from game state and ignore this call. | [Mission deed counter](mission-action-counter.md) |
+| Script command AttachAnim wait |  | normal | The scene script commands AttachAnim and AttachAnimLooped start an animation on a character. In blocking script mode the script then sleeps and the same function is polled until none of the character's three animation slots is busy. | [Script command AttachAnim wait](script-attach-anim-wait.md) |
 
 ## Transitions
 
@@ -79,9 +79,9 @@ stateDiagram-v2
 
 - [Debug key mode](debug-key-mode.md): gm_DispatchDebugMode (GoldTL) routes a pressed key to one of three sets of developer hotkeys. Numpad 0, 1 and 2 select the set, and the choice is kept in gm_CachedDebugMode for later keys.
 - [Mission condition check](mission-condition-check.md): gm_CheckMissionCondition decides whether one victory condition of a mission is fulfilled. The condition number selects one of 24 tests on the player, the dynasty, its buildings or the town.
-- [Mission deed counter](mission-action-counter.md): Campaign missions of five kinds count deeds of the player: gm_IncrementMissionActionCount adds one to the counter of the active mission when the deed kind matches the mission kind. Other mission kinds are checked from game state and ignore this call.
-- [Script command AttachAnim wait](script-attach-anim-wait.md): The scene script commands AttachAnim and AttachAnimLooped start an animation on a character. In blocking script mode the script then sleeps and the same function is called again as a poll until none of the character's three animation slots is busy.
+- [Mission deed counter](mission-action-counter.md): Campaign missions of five kinds count the player's deeds: gm_IncrementMissionActionCount adds one to the active mission's counter when the deed kind matches the mission kind. Other kinds are checked from game state and ignore this call.
+- [Script command AttachAnim wait](script-attach-anim-wait.md): The scene script commands AttachAnim and AttachAnimLooped start an animation on a character. In blocking script mode the script then sleeps and the same function is polled until none of the character's three animation slots is busy.
 
 ## Notes
 
-- This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time.
+- A map of the parts below, showing what activates each. Parts that run independently of each other can be active at the same time in the game; the map follows one at a time.

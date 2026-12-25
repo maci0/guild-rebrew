@@ -77,7 +77,7 @@
       "id": "hidden",
       "label": "Vegetation hidden",
       "value": "0",
-      "doc": "A building occupies the site. All vegetation objects of the site are switched off so they do not poke through the building."
+      "doc": "A building occupies the site. All its vegetation objects are switched off so they do not poke through the building."
     }
   ],
   "transitions": [

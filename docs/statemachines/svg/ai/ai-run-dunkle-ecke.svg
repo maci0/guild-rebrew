@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 645 473" width="645" height="473" role="img" aria-labelledby="t d" data-machine="ai-run-dunkle-ecke" data-key="bea2917eceab" data-body="0 74 645 399">
-<title id="t">Run: Dunkle Ecke (shady corner dealings)</title><desc id="d">Executes method 0x32. In the dark corner of the tavern the character either sends an informant out from its own tavern to hunt for evidence of crimes (action kind 0x74, costs 1 action point), buys the evidence of a crime offered in another owner's tavern, or just marks that it has been there. The visit flag is bit 0x2000000 of flags_1cc.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 645 473" width="645" height="473" role="img" aria-labelledby="t d" data-machine="ai-run-dunkle-ecke" data-key="b58080f53c79" data-body="0 74 645 399">
+<title id="t">Run: Dunkle Ecke (shady corner dealings)</title><desc id="d">Executes method 0x32. In the dark corner of the tavern the character either sends an informant from its own tavern to hunt for evidence of crimes (action kind 0x74, costs 1 action point), buys the evidence of a crime offered in another owner's tavern, or just marks its visit with bit 0x2000000 of flags_1cc.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

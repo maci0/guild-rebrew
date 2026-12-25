@@ -118,7 +118,7 @@
       "role": "input",
       "type": "int",
       "init": 0,
-      "doc": "Relation value stored last while the inspection compares the owners of the buildings in the quarter. It decides whether the inspection is sent at all.",
+      "doc": "Last relation value stored while the inspection compares the owners of the quarter's buildings. It decides whether the inspection is sent at all.",
       "min": 0,
       "max": 100
     },
@@ -226,7 +226,7 @@
         "gm_GetEntityRelation",
         "cm_SendCopyEntityData"
       ],
-      "doc": "City patrol (Streife): the quarter with the most crime is found on the 8 by 8 grid, a building there is chosen (the one whose owner the master likes best), and up to four free men are sent.",
+      "doc": "City patrol (Streife): the quarter with the most crime is found on the 8 by 8 grid, the building there whose owner the master likes best is chosen, and up to four free men are sent.",
       "src": "0x004806e7"
     },
     {
@@ -287,15 +287,15 @@
         "latched = 1",
         "msg = 0"
       ],
-      "doc": "The free men stay in the guard house this hour, because there are too few of them for any duty.",
+      "doc": "The free men stay in the guard house this hour because they are too few for any duty.",
       "src": "0x00480ab5"
     }
   ],
   "notes": [
-    "The duty block 0x004803d3 to 0x00480c53 was read natively from end to end and its decisions agree with the C body.",
+    "The duty block 0x004803d3 to 0x00480c53 was read natively in full and its decisions agree with the C body.",
     "The inspection almost never happens. Before the worker search the code returns unless the stack slot tested at 0x00480a21 and 0x00480a38 is zero; that slot holds the last relation value stored at 0x00480924 (or the master's name pointer when none was stored). The C expresses this as 'name != 0' (ai_CalcMeisterWache:308). This is original behaviour, not a reconstruction error.",
     "A test for draw 4 exists natively too (0x00480572). gm_RandomMod(3) never yields 4, so it is dead.",
-    "The patrol message (kind 0x43, HE_STREIFE) carries gm_RandomMod(4) + 2 in byte +0x89 (ai_CalcMeisterWache:188), which lands in action record byte +0xdd. Nothing reads that byte: no C source names it, and the native kind 0x43 handlers he_InitStreife (GOLDTL 0x0054d840), he_UpdateRobberyAction (0x0054da10) and he_RedirectStreifeSelection (0x00531320) only touch the neighbouring waypoint counter byte +0xdc. The value has no effect.",
+    "The patrol message (kind 0x43, HE_STREIFE) carries gm_RandomMod(4) + 2 in byte +0x89 (ai_CalcMeisterWache:188), which lands in action record byte +0xdd. The value has no effect: no C source names that byte, and the native kind 0x43 handlers he_InitStreife (GOLDTL 0x0054d840), he_UpdateRobberyAction (0x0054da10) and he_RedirectStreifeSelection (0x00531320) only touch the neighbouring waypoint counter byte +0xdc.",
     "Patrol and inspection share the send call at 0x00480aa2, the Umland patrol sends at 0x00480c28.",
     "Not modelled: when gm_SetupEntityQuery finds no main room for the guard house, the inspection and the Umland patrol return without a message ('gm_GetGebaeudeHauptraum() failed', ai_CalcMeisterWache:342)."
   ]

@@ -5,7 +5,7 @@
   "parent": "ai-wache-duty",
   "subsystem": "ai",
   "kind": "fsm",
-  "summary": "ai_CalcAngriff prepares and launches a raid on a rival building over several calls. The master keeps one target (ai_target_entity_id). It first sends up to eight men to spy on it (Gebaeude-Spionage, action 0x40). Once a spy report on the target exists in the guard house and is good enough, and at least three men are free, it sends the attack (action 0x49) and forgets the target.",
+  "summary": "ai_CalcAngriff prepares and launches a raid on a rival building over several calls. The master keeps one target (ai_target_entity_id). It first sends up to eight men to spy on it (Gebaeude-Spionage, action 0x40). Once the guard house has a good enough spy report on it and at least three men are free, it sends the attack (action 0x49) and forgets the target.",
   "stateVar": "meister->ai_target_entity_id",
   "sources": [
     {
@@ -92,12 +92,12 @@
     {
       "id": "no-target",
       "label": "No target",
-      "doc": "The guard master has no building in mind to raid. ai_target_entity_id is -1, and the next calculation looks for a rival building."
+      "doc": "The guard master has no building to raid. ai_target_entity_id is -1, and the next calculation looks for a rival building."
     },
     {
       "id": "targeted",
       "label": "Target chosen",
-      "doc": "A rival building is stored as target; nothing has been sent yet or the last spy mission did not deliver a good report."
+      "doc": "A rival building is stored as target; nothing has been sent yet or the last spy mission brought no good report."
     },
     {
       "id": "spying",
@@ -190,7 +190,7 @@
         "cm_SendCopyEntityData"
       ],
       "returns": "1",
-      "doc": "There is no usable spy report and no mission is running: up to eight free men are sent to spy ('spioniert bei'). The message is sent even when no free man is found; its member list is then all -1.",
+      "doc": "There is no usable spy report and no mission is running: up to eight free men are sent to spy ('spioniert bei'). The message goes out even with no free man; its member list is then all -1.",
       "src": "0x00481058"
     },
     {
@@ -315,7 +315,7 @@
   "notes": [
     "ai_CalcAngriff: GOLDTL 0x00480c60, 1861 bytes. The whole native body was read and agrees with the C: scoring, report quality test (byte +0x37 below gm_RandomMod(50) + 50 means spy again), limits of 8 and 3 men, message kinds and the places that write ai_target_entity_id (0x00480f06 sets it, 0x0048134d clears it).",
     "When no rival building qualifies at all, the original reads the id through a null pointer at 0x00480f06 and would crash. A town normally has rival buildings, so the case stays hidden. The model shows it as 'no target'.",
-    "After choosing a new target the function continues in the same call with the report test; the model stops at 'targeted' and needs a second event for the spy mission.",
+    "After choosing a new target the same call continues with the report test; the model stops at 'targeted' and needs a second event for the spy mission.",
     "The attack is only sent, and the target only cleared, when at least one man was found. Otherwise the function returns 1 without a message (0x00481395). The spy message has no such test and is sent with an empty member list (0x0048113b).",
     "With a good report the free-men test (men < 3, return 0 at 0x0048117e) runs before the search for running missions, so a running mission only yields 1 when the men suffice.",
     "Action 0x62, whose targets are skipped in the scan, is HE_SCHUTZGELD (protection money). he_HasNoActiveAction0x62 rejects a building while such an action names it (+0xb0) and its field +0xb8 is 1."

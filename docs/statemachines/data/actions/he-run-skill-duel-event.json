@@ -208,7 +208,7 @@
         "cm_RequestCopyEntityData",
         "he_FreeAction"
       ],
-      "doc": "A computer decider does not get a popup and the dice favor the denigrator, so the denigrated loses 20 favor points with the decider. State is forced to 2 and resolved in the same call.",
+      "doc": "A computer decider gets no popup and the dice favor the denigrator, so the denigrated loses 20 favor points with the decider. State is forced to 2 and resolved in the same call.",
       "src": "he_RunSkillDuelEvent:113"
     },
     {
@@ -227,7 +227,7 @@
         "he_FreeAction"
       ],
       "src": "he_RunSkillDuelEvent:113",
-      "doc": "A computer decider does not get a popup. The dice went against the denigrator: denigrator and decider lose 15 favor points toward each other."
+      "doc": "A computer decider gets no popup. The dice went against the denigrator: denigrator and decider lose 15 favor points toward each other."
     },
     {
       "from": "s0",
@@ -392,7 +392,7 @@
     }
   ],
   "notes": [
-    "When the decider stops being a human player while the popup of state 1 is open, the forced jump to state 2 at he_RunSkillDuelEvent:25 does not close the popup; he_FreeAction runs with the slot still set.",
+    "When the decider stops being a human player while the state 1 popup is open, the forced jump to state 2 at he_RunSkillDuelEvent:25 does not close it; he_FreeAction runs with the slot still set.",
     "The abort path frees the record first and reads the slot pointer at +0x74 afterwards (he_RunSkillDuelEvent:17-19)."
   ]
 }

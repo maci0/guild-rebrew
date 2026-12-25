@@ -37,7 +37,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The dialog is not on screen; the game runs normally. |  |
-| Scan seats |  | choice | The game looks up who sits on the four seats right now. Compacts the resolved records into sel[0..n-1] and clears the rest. |  |
+| Scan seats |  | choice | The game looks up who sits on the four seats, compacts the resolved records into sel[0..n-1] and clears the rest. |  |
 | Dialog loop |  | normal | The player sees the persons at the table as portrait cards. Form locations\Wirtshaus\Stammtisch, frame mask 0x677c7. |  |
 | Closed |  | final | The table view is gone. d2_DestroyForm. |  |
 
@@ -46,7 +46,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Scan seats | The table view opens with no cards drawn yet. | `close_requested = 0`<br>`drawn = -1`<br>`view = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `d2_InitWindowBounds` `d2_SetOverlayAnimation` | `d2_RunStammtischDialog:13` |
-| 1 | Scan seats | automatic | `seats_changed \|\| (drawn == -1 && seated > 0)` | Dialog loop | Someone sat down or left, so the cards are drawn again. An empty table shows a notice, a full table an extra line. Cards are laid out in two columns, row height 130, first row at y 100. | `drawn = seated`<br>`view = seated == 0 ? 1 : (seated == 4 ? 3 : 2)` | `d2_SetForm` `d2_ClearWindowChildren` `io_AppendText` `d2_BuildPersonStatusDesc` `d2_DrawPersonCard` | `d2_RunStammtischDialog:46` |
+| 1 | Scan seats | automatic | `seats_changed \|\| (drawn == -1 && seated > 0)` | Dialog loop | Someone sat down or left, so the cards are redrawn. An empty table shows a notice, a full table an extra line. Cards stand in two columns, row height 130, first row at y 100. | `drawn = seated`<br>`view = seated == 0 ? 1 : (seated == 4 ? 3 : 2)` | `d2_SetForm` `d2_ClearWindowChildren` `io_AppendText` `d2_BuildPersonStatusDesc` `d2_DrawPersonCard` | `d2_RunStammtischDialog:46` |
 | 2 | Scan seats | automatic |  | Dialog loop | The same persons sit at the table as before; the picture is kept. |  |  | `d2_RunStammtischDialog:75` |
 | 3 | Dialog loop | right-click |  | Dialog loop | The player closes the table view with the right mouse button. | `close_requested = 1` |  | `d2_RunStammtischDialog:76` |
 | 4 | Dialog loop | frame | `close_requested` | Closed | The player has closed the view of the Stammtisch (regulars' table), so its window is removed. |  | `d2_DestroyForm` | `d2_RunStammtischDialog:79` |
@@ -78,5 +78,5 @@ stateDiagram-v2
 
 ## Notes
 
-- The change test compares each resolved record with the card at the current write position, and the cards start zeroed. With an empty table on the first frame nothing differs, so nothing is drawn, not even text 0x188e. Text 0x188e appears only after the table had guests and lost them.
+- The change test compares each resolved record with the card at the current write position, and the cards start zeroed. With an empty table on the first frame nothing differs, so nothing is drawn. Text 0x188e appears only after the table had guests and lost them.
 - The file holds a second body for GOLD and GOLDDE (0x00598c60 and 0x00598b80) that reads the available width as a short at d2_CurrentWindow+8 instead of an int at +0xc. The control flow is the same.

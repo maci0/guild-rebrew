@@ -45,13 +45,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Dynasty records left | assign | `kind == 0 && human == 0xf` | All 16 dynasties taken | The sixteenth and last dynasty is founded. | `fam = human \| 0x8000`<br>`human++` |  | `gm_AllocSpieler:376` |
-| 1 | Dynasty records left | assign | `kind == 0` | Dynasty records left | A dynasty is founded. Its low four bits select its dynasty record. | `fam = human \| 0x8000`<br>`human++` |  | `gm_AllocSpieler:376` |
-| 2 | Dynasty records left | assign | `kind == 1` | Dynasty records left | A common family gets the next running number. | `fam = other`<br>`other++` |  | `gm_AllocSpieler:384` |
-| 3 | Dynasty records left | assign |  | Dynasty records left | The person belongs to no family. | `fam = 0x7fff` |  | `gm_AllocSpieler:380` |
-| 4 | All 16 dynasties taken | assign | `kind == 0` | All 16 dynasties taken | The founder is refused and gm_AllocSpieler returns 0xffff. | `fam = 0xffff` |  | `gm_AllocSpieler:367` |
-| 5 | All 16 dynasties taken | assign | `kind == 1` | All 16 dynasties taken | Common families are not limited. | `fam = other`<br>`other++` |  | `gm_AllocSpieler:384` |
-| 6 | All 16 dynasties taken | assign |  | All 16 dynasties taken | The person belongs to no family. | `fam = 0x7fff` |  | `gm_AllocSpieler:380` |
+| 0 | Dynasty records left | assign | `kind == 0 && human == 0xf` | All 16 dynasties taken | The sixteenth and last dynasty is founded. | `fam = human \| 0x8000`<br>`human++` |  | `gm_AllocSpieler:371` |
+| 1 | Dynasty records left | assign | `kind == 0` | Dynasty records left | A dynasty is founded. Its low four bits select its dynasty record. | `fam = human \| 0x8000`<br>`human++` |  | `gm_AllocSpieler:371` |
+| 2 | Dynasty records left | assign | `kind == 1` | Dynasty records left | A common family gets the next running number. | `fam = other`<br>`other++` |  | `gm_AllocSpieler:379` |
+| 3 | Dynasty records left | assign |  | Dynasty records left | The person belongs to no family. | `fam = 0x7fff` |  | `gm_AllocSpieler:375` |
+| 4 | All 16 dynasties taken | assign | `kind == 0` | All 16 dynasties taken | The founder is refused and gm_AllocSpieler returns 0xffff. | `fam = 0xffff` |  | `gm_AllocSpieler:362` |
+| 5 | All 16 dynasties taken | assign | `kind == 1` | All 16 dynasties taken | Common families are not limited. | `fam = other`<br>`other++` |  | `gm_AllocSpieler:379` |
+| 6 | All 16 dynasties taken | assign |  | All 16 dynasties taken | The person belongs to no family. | `fam = 0x7fff` |  | `gm_AllocSpieler:375` |
 | 7 | any state | reset |  | Dynasty records left | Both counters restart at 0 and the 16 dynasty records are blanked. | `human = 0`<br>`other = 0` |  | `gm_KillAllSpieler:18` |
 | 8 | any state | load | `loaded_human >= 0x10` | All 16 dynasties taken | A loaded game already has all 16 dynasties. | `human = loaded_human` |  | `srv_RecvGame:47` |
 | 9 | any state | load |  | Dynasty records left | A loaded game continues numbering where the saved game stopped. The common counter is restored too; the model keeps its value. | `human = loaded_human` |  | `srv_RecvGame:46-47` |
@@ -85,4 +85,4 @@ stateDiagram-v2
 
 ## Notes
 
-- Preset citizens (role 0x10) also draw from the common counter (gm_AllocSpieler:165). Children take the family word of a parent and do not touch the counters (gm_AllocSpieler:543).
+- Preset citizens (role 0x10) also draw from the common counter (gm_AllocSpieler:162). Children take the family word of a parent and do not touch the counters (gm_AllocSpieler:537).

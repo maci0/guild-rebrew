@@ -115,7 +115,7 @@
       "from": "idle",
       "to": "gate",
       "event": "try",
-      "doc": "A computer dynasty wants more room in its home, and the conditions for that are checked.",
+      "doc": "A computer dynasty wants more room in its home; the conditions are checked.",
       "src": "gm_TryAutoUpgradeBuildingSlots:1"
     },
     {

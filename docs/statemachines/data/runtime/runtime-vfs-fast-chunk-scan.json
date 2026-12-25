@@ -5,7 +5,7 @@
   "parent": "runtime-vfs-stream-lifecycle",
   "subsystem": "runtime",
   "kind": "fsm",
-  "summary": "Asset files are a list of tagged chunks. vfs_OpenFastChunk and vfs_SeekFastChunkOffset open such a file and step from chunk to chunk until they meet the chunk with id 0xfab50005, the precomputed (fast) form of the asset. The first function returns the stream positioned inside that chunk, the second returns the file position of the chunk and closes the file.",
+  "summary": "Asset files are a list of tagged chunks. vfs_OpenFastChunk and vfs_SeekFastChunkOffset open such a file and step through the chunks until they meet id 0xfab50005, the precomputed (fast) form of the asset. The first returns the stream positioned inside that chunk, the second returns the chunk's file position and closes the file.",
   "sources": [
     {
       "function": "vfs_OpenFastChunk",

@@ -102,7 +102,7 @@
     {
       "id": "open",
       "label": "Dialog loop",
-      "doc": "The player sees the building's value and sets the amount to offer. Frame mask 0x677c7. Text 0x17de. The control range is value * 0.5 to value * 10 with the value as start."
+      "doc": "The player sees the building's value (text 0x17de) and sets the bid. Frame mask 0x677c7. The control range is value * 0.5 to value * 10 with the value as start."
     },
     {
       "id": "closed",
@@ -228,7 +228,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "doc": "The dialog ends, either on the player's decision or because the building was flagged or removed while the dialog was open. The building test at 0x5c36cc sets d2_DialogCloseRequested at the top of every pass."
+      "doc": "The dialog ends, on the player's decision or because the building was flagged or removed while it was open. The building test at 0x5c36cc sets d2_DialogCloseRequested at the top of every pass."
     },
     {
       "from": "open",

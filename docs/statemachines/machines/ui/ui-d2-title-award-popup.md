@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-title-award-popup.json`](../../data/ui/ui-d2-titl
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Office, title and council screens](map-ui-office.md)
 
-Announces that a person received a title of the realm (Reichsamt). The action record is polled every frame. When its time has come a popup with fanfare and spoken address is created, and the record is freed once the player confirms it.
+Announces that a person received a title of the realm (Reichsamt). The action record is polled every frame. When its time has come a popup with fanfare and spoken address appears, and the player's confirmation frees the record.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-title-award-popup)
 

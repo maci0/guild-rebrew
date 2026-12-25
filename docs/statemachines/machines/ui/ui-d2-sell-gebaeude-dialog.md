@@ -43,7 +43,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The function has not been called yet, so nothing of this dialog is on screen. |  |
 | Permission check |  | choice | The game checks that the player is allowed to own this type of building. |  |
-| Dialog loop |  | normal | The player sees the building's value and sets the amount to offer. Frame mask 0x677c7. Text 0x17de. The control range is value * 0.5 to value * 10 with the value as start. |  |
+| Dialog loop |  | normal | The player sees the building's value (text 0x17de) and sets the bid. Frame mask 0x677c7. The control range is value * 0.5 to value * 10 with the value as start. |  |
 | Closed |  | final | The offer dialog is removed. d2_DestroyForm. |  |
 | Rejected |  | final | The player may not own this building type and is told so. No offer dialog opens. |  |
 
@@ -58,7 +58,7 @@ stateDiagram-v2
 | 4 | Dialog loop | ok | `can_pay` | Dialog loop | The player can pay the bid: the offer goes to the owner and the building is marked as having an open offer (bit 0x200, meaning inferred from this use). Message type 0x21, sub type 9, owner entity, building id, bid, bidder entity (0x5c37ba). Then cm_RequestChangeBits(building, 0x5a, 2, 0x200, 0) at 0x5c37ce. | `sent = 1`<br>`close_requested = 1` | `d2_GetControlValue` `gm_ConvertUnitsToAmount` `gm_CheckEntityStock` `cm_SendCopyEntityData` `cm_RequestChangeBits` | `0x005c3744` |
 | 5 | Dialog loop | ok |  | Dialog loop | The player cannot pay the bid. gm_CheckEntityStock shows its not enough money message (text 0x75), nothing is sent and the dialog closes. | `close_requested = 1` | `d2_GetControlValue` `gm_ConvertUnitsToAmount` `gm_CheckEntityStock` `d2_ShowModalMessageBox` | `0x005c3744` |
 | 6 | Dialog loop | cancel |  | Dialog loop | The player withdraws without bidding. | `close_requested = 1` |  | `0x005c37e4` |
-| 7 | Dialog loop | frame | `close_requested \|\| building_gone` | Closed | The dialog ends, either on the player's decision or because the building was flagged or removed while the dialog was open. The building test at 0x5c36cc sets d2_DialogCloseRequested at the top of every pass. |  | `d2_DestroyForm` | `0x005c3800` |
+| 7 | Dialog loop | frame | `close_requested \|\| building_gone` | Closed | The dialog ends, on the player's decision or because the building was flagged or removed while it was open. The building test at 0x5c36cc sets d2_DialogCloseRequested at the top of every pass. |  | `d2_DestroyForm` | `0x005c3800` |
 | 8 | Dialog loop | frame |  | Dialog loop | Nothing was decided in this frame, so the dialog stays open. |  |  | `0x005c37f6` |
 
 ## Events

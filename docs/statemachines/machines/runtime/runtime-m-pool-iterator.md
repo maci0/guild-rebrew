@@ -86,5 +86,5 @@ stateDiagram-v2
 
 ## Notes
 
-- it[1] is set from a local that was loaded once on entry and counted up per scanned slot, so it is the index after the returned slot (m_pool_next:27).
-- vfs_exit uses this pair to close every stream that is still in the pool at vfs_StreamPool (vfs_exit:22).
+- it[1] is set from a local loaded once on entry and counted up per scanned slot, so it is the index after the returned slot (m_pool_next:27).
+- vfs_exit uses this pair to close every stream still in the pool at vfs_StreamPool (vfs_exit:22).

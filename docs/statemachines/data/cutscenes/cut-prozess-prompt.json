@@ -5,7 +5,7 @@
   "parent": "cut-prozess-trial",
   "subsystem": "cutscenes",
   "kind": "dispatcher",
-  "summary": "Shows the decision dialog that fits the current phase of the trial to the human player who has to decide. A bar counts down 1500 ticks; when it runs out the default answer counts.",
+  "summary": "Shows the human player who has to decide the dialog that fits the current phase of the trial. A bar counts down 1500 ticks; when it runs out the default answer counts.",
   "stateVar": "action[0]",
   "sources": [
     {

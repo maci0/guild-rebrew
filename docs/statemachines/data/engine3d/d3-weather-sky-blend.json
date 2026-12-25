@@ -143,7 +143,7 @@
       "calls": [
         "d3_SetSnowEffectOptions"
       ],
-      "doc": "The weather value of the current game hour is looked up and the snowfall is steered towards it. Hour = low word of gm_GameTimeHour. Snow gets opcode 1 (count transition) to the current slot.",
+      "doc": "The current game hour's weather value is looked up and the snowfall steered towards it. Hour = low word of gm_GameTimeHour. Snow gets opcode 1 (count transition) to the current slot.",
       "src": "d3_UpdateWeatherAndSkyBlend:10"
     },
     {

@@ -2,7 +2,7 @@
 
 The German server, both T&L clients and Gold linked their Windows and DirectX
 libraries from the Platform SDK subset of Visual Studio .NET 2003, not from VC6's
-`VC98\Lib`. The English server is the exception: it links VC6's.
+`VC98\Lib`. The English server links VC6's.
 [Evidence](general-knowledge.md#import-libraries) · [T&L library order](directx-inputs.md#library-order) · [Original toolchains](general-knowledge.md#original-toolchains-and-sdks)
 
 These are Microsoft files. Supply them locally under `references/vs2003-psdk/lib/`
@@ -87,6 +87,5 @@ The Visual Studio .NET 2003 Professional disc 1 (item `X09-46364`) carries a
 different `vs_setup.msi` whose merge module holds byte-identical libraries;
 its `Vc7\lib\kernel32.lib` is the same file too.
 
-Keep these files unchanged. Matching hints and Rich stamps do not establish
-which installation the original linker read; they establish which library
-contents it read.
+Keep these files unchanged. Matching hints and Rich stamps establish which library
+contents the original linker read, not which installation.

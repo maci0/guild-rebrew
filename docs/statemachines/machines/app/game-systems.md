@@ -88,9 +88,9 @@ stateDiagram-v2
 | Command system overview |  | normal | Every change to the game world travels as a command packet. The map shows the client pipeline, the server queue and the table that routes a packet to its handler. | [Command system overview](../commands/commands-overview.md) |
 | Game rules overview |  | normal | The rules that move the world: rounds and time, people and dynasties, buildings and the market, crimes and privileges, fights, tavern games and missions. | [Game rules overview](../game-rules/game-rules-overview.md) |
 | World records overview |  | normal | The records the whole game is built on: the world tables, buildings (Gebaeude), objects (Objekte), characters, the market availability and the game clock. | [World records overview](../game-core/game-core-overview.md) |
-| Actions overview |  | normal | An action (Handlung) is an order or event that takes time: a raid, a courtship, a fire, a birth. The map shows the request check, the life of an action record and the two countdown tables next to it. | [Actions (Handlungen) overview](../actions/actions-overview.md) |
-| Computer players overview |  | normal | How computer controlled characters and workshop masters decide what to do: turn scheduling, drives, the choice of a method, production and trade planning, law proposals and the moves in the tavern games. | [Computer players overview](../ai/ai-overview.md) |
-| Characters overview |  | normal | What a person in the 3D world does: the update pass, the action queue, movement, flags, held objects and creation, together with the scene records and paths they use. | [Characters overview](../characters/characters-overview.md) |
+| Actions overview |  | normal | An action (Handlung) is an order or event that takes time: a raid, a courtship, a fire, a birth. The map shows the request check, the life of an action record and the two related countdown tables. | [Actions (Handlungen) overview](../actions/actions-overview.md) |
+| Computer players overview |  | normal | How computer controlled characters and workshop masters decide: turn scheduling, drives, the choice of a method, production and trade planning, law proposals and the moves in the tavern games. | [Computer players overview](../ai/ai-overview.md) |
+| Characters overview |  | normal | What a person in the 3D world does: the update pass, action queue, movement, flags, held objects and creation, with the scene records and paths they use. | [Characters overview](../characters/characters-overview.md) |
 | Offices and court overview |  | normal | City offices, council offices and title offices: applying, electing, dismissing and using the privileges of an office, and the crime records and trials that belong to the court. | [Offices and court overview](../offices/offices-overview.md) |
 | Event scripts overview |  | normal | The script engine that plays scripted scenes such as shop greetings, and the scripts the game starts through it. | [Event scripts overview](../events/events-overview.md) |
 | Cutscenes overview |  | normal | Scripted scenes that take over the screen: fights, court, council, duels and the test scene. | [Cutscenes overview](../cutscenes/cutscenes-overview.md) |
@@ -199,10 +199,10 @@ stateDiagram-v2
 
 - [3D engine overview](../engine3d/engine3d-overview.md): The 3D engine as the game uses it: frame rendering, scene objects, terrain and sky, effects, camera, sound positions, loading and the display device.
 - [Actions (Handlungen) overview](../actions/actions-overview.md): An action (Handlung) is an order or event that takes time: a raid, a courtship, a fire, a birth. The map shows the request check, the life of an action record and the two countdown tables next to it. Each kind of action is a child of the action record lifecycle.
-- [Characters overview](../characters/characters-overview.md): What a person in the 3D world does: the update pass, the action queue, movement, flags, held objects and creation, together with the scene records and paths they use.
+- [Characters overview](../characters/characters-overview.md): What a person in the 3D world does: the update pass, action queue, movement, flags, held objects and creation, with the scene records and paths they use.
 - [Client program overview](app-overview.md): The client process outside the game rules: start and end of the program, one frame, window messages, input, text formatting and interior scene loading.
 - [Command system overview](../commands/commands-overview.md): Every change to the game world travels as a command packet. The map shows the client pipeline, the server queue and the table that routes a packet to its handler.
-- [Computer players overview](../ai/ai-overview.md): How computer controlled characters and workshop masters decide what to do: turn scheduling, drives, the choice of a method, production and trade planning, law proposals and the moves in the tavern games.
+- [Computer players overview](../ai/ai-overview.md): How computer controlled characters and workshop masters decide: turn scheduling, drives, the choice of a method, production and trade planning, law proposals and the moves in the tavern games.
 - [Crafts overview](../crafts/crafts-overview.md): Special crafts and places: the laboratory of the alchemist, the graveyard, planting plots and the helpers that live in the same source files.
 - [Cutscenes overview](../cutscenes/cutscenes-overview.md): Scripted scenes that take over the screen: fights, court, council, duels and the test scene.
 - [Event scripts overview](../events/events-overview.md): The script engine that plays scripted scenes such as shop greetings, and the scripts the game starts through it.
@@ -219,4 +219,4 @@ stateDiagram-v2
 
 ## Notes
 
-- This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time.
+- A map of the parts below, showing what activates each. Parts that run independently of each other can be active at the same time in the game; the map follows one at a time.

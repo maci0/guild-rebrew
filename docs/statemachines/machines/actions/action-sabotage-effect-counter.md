@@ -39,10 +39,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Not played | duel |  | 0 Not played | The outcome of the sabotage is about to be decided, so no explosion counts as shown. The counter is cleared at the start of the duel step. |  |  | `0x0056183a` |
+| 0 | 0 Not played | duel |  | 0 Not played | The outcome of the sabotage is about to be decided, so no explosion counts as shown. The duel step clears the counter at its start. |  |  | `0x0056183a` |
 | 1 | 1 Played | duel |  | 0 Not played | A new duel step resets the counter, so the explosion can play once after it. |  |  | `0x0056183a` |
 | 2 | 0 Not played | tick5 | `target_found` | 1 Played | The target building still exists, so the explosion is shown once. The sound plays only while the scene context index at 0x6b8010 is 0; the 0x4f entity record and the smoke, debris and explosion emitters need the building's scene object, and the emitters also need that index to be 0. The counter is incremented in every case and the next run is 0 or 1 minute later. |  |  | `0x00562096` |
-| 3 | 0 Not played | tick5 |  | 0 Not played | The target building is gone, so there is nothing to blow up and no explosion is shown. action_state = -1, the counter is unchanged. |  |  | `0x00561d51` |
+| 3 | 0 Not played | tick5 |  | 0 Not played | The target building is gone, so no explosion is shown. action_state = -1, the counter is unchanged. |  |  | `0x00561d51` |
 | 4 | 1 Played | tick5 |  | 1 Played | Compare with 1 at function entry of case 5; leaves for state 6. |  |  | `0x00561c33` |
 
 ## Events

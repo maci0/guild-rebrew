@@ -44,9 +44,9 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| Idle |  | initial | The world is not being animated at this moment. No update is running. A negative lock value is reset to 0 on entry of the next call. |  |
+| Idle |  | initial | No update is running, so the world is not being animated. A negative lock value is reset to 0 on entry of the next call. |  |
 | Entry gate |  | choice | Decides whether the 3D world may be animated right now: the engine must be started, a camera must exist and nobody else may be editing the scene. |  |
-| Lock taken | `1` | normal | The scene belongs to this update. Other code that wants to change it must wait. d3_SceneRenderLock is set to 1. | [Scene render lock counter](d3-scene-render-lock.md) |
+| Lock taken | `1` | normal | The scene belongs to this update (d3_SceneRenderLock is 1). Other code that wants to change it must wait. | [Scene render lock counter](d3-scene-render-lock.md) |
 | Texture scroll offsets |  | normal | Moving textures such as water and smoke are shifted by the time that passed since the last update. | [Texture scroll offsets](d3-texture-scroll-offsets.md) |
 | Walk active scene |  | normal | Models, cameras and effects of the scene the player sees are animated. d3_VisitSceneObjects(d3_ActiveScene, 0, flags \| 0x181, d3_UpdateSceneObjectAnimCallback, now). | [Model animation slot playback](d3-anim-slot-playback.md) |
 | Walk other scene contexts |  | normal | Scenes the player does not see right now (other rooms, the town while indoors) are animated as well. For each context entry from 0x1043340 (stride 0x3dc) except d3_CurrentContextIndex, every node of its list is visited with the tick ORed with 0x80000000. The high bit makes the callback skip d3_UpdateAnimatedTextures. | [Object path animation playback](d3-path-anim-playback.md) |
@@ -63,7 +63,7 @@ stateDiagram-v2
 | 3 | Lock taken | step | `!force` | Scene pass | The caller only wants the pass counter advanced, so all animation work is skipped. |  |  | `0x0043b1b5` |
 | 4 | Lock taken | step |  | Texture scroll offsets | Animation starts with the scrolling textures. |  | `d3_UpdateTextureScrollOffsets` | `0x0043b1c4` |
 | 5 | Texture scroll offsets | step |  | Walk active scene | Every object of the visible scene gets its animations and path movement advanced. |  | `d3_VisitSceneObjects` `d3_UpdateSceneObjectAnimCallback` | `0x0043b1e2` |
-| 6 | Walk active scene | step | `deep` | Walk other scene contexts | The caller asked for a deep update, so scenes that are not shown (other rooms and maps) keep animating too. | `walked_contexts = 1` | `d3_VisitSceneObjects` `d3_UpdateSceneObjectAnimCallback` | `0x0043b236` |
+| 6 | Walk active scene | step | `deep` | Walk other scene contexts | The caller asked for a deep update, so scenes not shown (other rooms and maps) keep animating too. | `walked_contexts = 1` | `d3_VisitSceneObjects` `d3_UpdateSceneObjectAnimCallback` | `0x0043b236` |
 | 7 | Walk active scene | step |  | Frame rate counters | Only the visible scene is animated. Hidden scenes stay frozen. |  |  | `0x0043b1f0` |
 | 8 | Walk other scene contexts | step |  | Frame rate counters | All hidden scenes are done. The statistics follow. |  |  | `0x0043b269` |
 | 9 | Frame rate counters | step |  | Scene pass | Statistics are done. The scene pass is advanced next. |  |  | `0x0043b2fd` |

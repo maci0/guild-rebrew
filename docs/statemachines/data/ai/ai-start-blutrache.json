@@ -87,7 +87,7 @@
       "init": 2,
       "min": 0,
       "max": 4,
-      "doc": "ai_CollectEligibleEntities(4, filter, favor 25..75, extensions) result count: up to 4 entities whose favor value gm_CalcEntityFavor(candidate, actor) lies in 25..75 and whose office level differs from the actor's by at most extensions. The current feud target is taken first when it passes the filter."
+      "doc": "Result count of ai_CollectEligibleEntities(4, filter, favor 25..75, extensions): up to 4 entities with gm_CalcEntityFavor(candidate, actor) in 25..75 and an office level at most extensions away from the actor's. The current feud target comes first when it passes the filter."
     },
     {
       "name": "joined",
@@ -142,7 +142,7 @@
       "id": "c-building",
       "label": "Building with object 0x27c?",
       "kind": "choice",
-      "doc": "The feud is declared from an own category 0x1f building that holds object 0x27c; the one with the most extensions is used. Its extension count is the largest office level difference allowed between the actor and an ally."
+      "doc": "The feud is declared from the own category 0x1f building with object 0x27c that has the most extensions. Its extension count is the largest office level difference allowed between the actor and an ally."
     },
     {
       "id": "c-rival",

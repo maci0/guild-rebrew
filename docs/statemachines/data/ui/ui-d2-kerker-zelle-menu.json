@@ -116,7 +116,7 @@
       "id": "menu",
       "label": "Menu loop",
       "machine": "ui-d2-loesegeld-dialog",
-      "doc": "The player stands in the Kerker (dungeon) cell and can click the hotspots for kidnapping, ransom and breakout. main_RunFrameLoop(d2_RunKerkerZelleMenu, 0x67fff). Status texts are registered again every frame."
+      "doc": "In the Kerker (dungeon) cell the player can click the hotspots for kidnapping, ransom and breakout. main_RunFrameLoop(d2_RunKerkerZelleMenu, 0x67fff). Status texts are registered again every frame."
     },
     {
       "id": "closed",
@@ -152,7 +152,7 @@
         "cm_RequestChrMoveToUniverse",
         "d2_ClearStatusTextSlots"
       ],
-      "doc": "The prisoner has no 3D figure yet and is neither in state 6 nor 7 (meaning of these states unknown), so a figure is spawned at the cell entrance. The universe test that follows also runs for the new figure: when its universe (+0x30) differs from the cell's, a move into the cell is requested as well."
+      "doc": "The prisoner has no 3D figure yet and is neither in state 6 nor 7 (meaning unknown), so a figure is spawned at the cell entrance. The universe test that follows also covers the new figure: when its universe (+0x30) differs from the cell's, a move into the cell is requested as well."
     },
     {
       "from": "setup",

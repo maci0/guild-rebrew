@@ -55,7 +55,7 @@ stateDiagram-v2
 | 3 | Host in lobby | hello |  | Host in lobby | The host is told its connection id and that it is the host. | `is_host_reply = 1` | `srv_PutConnSCommand` | `srv_LoadBuf:57` |
 | 4 | Host in lobby | leave |  | Session ended by host | The host left the lobby, so the server shuts the session down. |  |  | `ServerMainThread:136` |
 | 5 | Host in lobby | lobby-end |  | Host uploads savegame | The lobby is over and the host is told to send the savegame. | `start_payload = 9` |  | `ServerMainThread:221` |
-| 6 | No host slot | lobby-end |  | Started without host | No host exists when the lobby ends. Instead of asking anyone for a savegame the server tears down its sockets and its game state with srv_CleanupSockets. | `start_payload = 2` | `srv_CleanupSockets` `srv_PutConnSCommand` | `ServerMainThread:171` |
+| 6 | No host slot | lobby-end |  | Started without host | No host exists when the lobby ends. Instead of asking for a savegame the server tears down its sockets and game state with srv_CleanupSockets. | `start_payload = 2` | `srv_CleanupSockets` `srv_PutConnSCommand` | `ServerMainThread:171` |
 
 ## Events
 

@@ -5,7 +5,7 @@
   "parent": "action-hauch-des-verfalls",
   "subsystem": "actions",
   "kind": "lifecycle",
-  "summary": "Create handler of the Hauch des Verfalls (breath of decay) action. A duplicate cast by the same house on the same target is cancelled and freed; a missing f_b4 entity frees the record; otherwise the house pays action points and the crime is recorded. Create step of the parent machine action-hauch-des-verfalls.",
+  "summary": "Create handler of the Hauch des Verfalls (breath of decay) action. A duplicate cast by the same house on the same target is cancelled and freed; a missing f_b4 entity frees the record; otherwise the house pays action points and the crime is recorded. Create step of action-hauch-des-verfalls.",
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
@@ -78,7 +78,7 @@
       "id": "freed-duplicate",
       "label": "Cancel sent and freed",
       "kind": "final",
-      "doc": "The house already has this spell on the same target, so the second cast is thrown away on the spot and the house is told. cm_SendSetHE(-1) is sent and he_FreeAction runs in the same call. Text 0x40a2 goes to the acting house when the f_b0 entity exists.",
+      "doc": "The house already has this spell on the same target, so the second cast is dropped: cm_SendSetHE(-1) and he_FreeAction run in the same call. Text 0x40a2 goes to the acting house when the f_b0 entity exists.",
       "value": "-1"
     },
     {
@@ -91,7 +91,7 @@
       "id": "armed",
       "label": "0 Armed",
       "kind": "final",
-      "doc": "The Hauch des Verfalls (breath of decay) is active on the target: the caster has paid action points and the cast is logged as a crime. action_state = 0 written directly, f_bc = 0, due time now + 1 minute, the acting house loses f_b8 action points, crime type 0x1b is recorded.",
+      "doc": "The Hauch des Verfalls (breath of decay) is active on the target. action_state = 0 written directly, f_bc = 0, due time now + 1 minute, the acting house loses f_b8 action points, crime type 0x1b is recorded.",
       "value": "0"
     }
   ],

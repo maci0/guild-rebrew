@@ -117,7 +117,7 @@
     {
       "id": "waiting",
       "label": "Wait for the command",
-      "doc": "The order to forge evidence was sent and the dialog waits for the game's answer. main_RunFrameLoop(0, 0x20007) keeps the screen running until the status is nonzero."
+      "doc": "The order to forge evidence was sent. main_RunFrameLoop(0, 0x20007) keeps the screen running until the game answers with a nonzero status."
     },
     {
       "id": "closed",

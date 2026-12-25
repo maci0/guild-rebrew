@@ -39,7 +39,7 @@
       "role": "internal",
       "type": "int",
       "init": 0,
-      "doc": "d2_LoadingScreenFormId: form handle of the loading screen. It lies in the zero filled part of .data, so it starts at 0, and only d2_ShowLoadingScreen stores to it (GOLDTL 0x0053f577 is the only store). The model uses 1 for a loaded form, -1 for a failed load and 2 for a destroyed form whose stale handle is still stored."
+      "doc": "d2_LoadingScreenFormId: form handle of the loading screen. It lies in the zero filled part of .data, so it starts at 0, and only d2_ShowLoadingScreen stores to it (GOLDTL 0x0053f577). The model uses 1 for a loaded form, -1 for a failed load and 2 for a destroyed form whose stale handle is still stored."
     },
     {
       "name": "load_ok",
@@ -99,7 +99,7 @@
     {
       "id": "none",
       "label": "Never shown",
-      "doc": "No loading form has been loaded yet; the handle is still its start value 0, so a progress report would pass the -1 test and address form 0."
+      "doc": "No loading form has been loaded yet; the handle is still 0, so a progress report would pass the -1 test and address form 0."
     },
     {
       "id": "shown",

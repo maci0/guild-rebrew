@@ -5,7 +5,7 @@
   "parent": "map-engine3d-effects",
   "subsystem": "engine3d",
   "kind": "fsm",
-  "summary": "One keyframe record of a smoke track updated by d3_UpdateSmokeParticles. A puff is active only while the tick lies inside its window (startTick to startTick + duration). Inside the window it moves along its direction by the progress fraction, and its level rises linearly until peakProgress and then decays.",
+  "summary": "One keyframe record of a smoke track updated by d3_UpdateSmokeParticles. A puff is active only while the tick lies inside its window (startTick to startTick + duration). There it moves along its direction by the progress fraction, and its level rises linearly until peakProgress, then decays.",
   "stateVar": "keyframe+0x51 mask 0x01",
   "sources": [
     {

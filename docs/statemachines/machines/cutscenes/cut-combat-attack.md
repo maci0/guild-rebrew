@@ -55,7 +55,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Ready | attack | `valid` | Choosing the attack | The fighter carries out his attack order. |  |  | `cut_StartCombatAttack:16` |
 | 1 | Ready | attack |  | Ready | The order is already gone. |  |  | `cut_StartCombatAttack:19` |
-| 2 | Choosing the attack | automatic | `weapon == 3 && hit` | Throwing a bomb | The bomb is thrown only if the host allowed it. On the hosting machine the fighter is at once sent to a nearby balanced tile and his order is cleared; if his position is off the walk map the function returns before that. |  | `ch_CreateQueuedAction` `d3sm_3D2SuperMap` `gm_FindBestBalancedTile` `cm_RequestChTalkAction` | `cut_StartCombatAttack:94` |
+| 2 | Choosing the attack | automatic | `weapon == 3 && hit` | Throwing a bomb | The bomb is thrown only if the host allowed it. The hosting machine at once sends the fighter to a nearby balanced tile and clears his order; if his position is off the walk map the function returns before that. |  | `ch_CreateQueuedAction` `d3sm_3D2SuperMap` `gm_FindBestBalancedTile` `cm_RequestChTalkAction` | `cut_StartCombatAttack:94` |
 | 3 | Choosing the attack | automatic | `weapon == 4 && in_range` | Throwing a pot grenade | The target place is near enough for a throw. | `order_kept = 0` | `ch_CreateQueuedAction` `ch_CreateAction` `cut_RandMod` `sb_PlayVoice` | `cut_StartCombatAttack:125` |
 | 4 | Choosing the attack | automatic | `weapon < 3 && in_range && idle && hit` | Striking | The blow hits. The health bar of the target drops at once. | `target_health = target_health - damage`<br>`order_kept = weapon == 2 ? 0 : 1` | `gm_RandomMod` `d3snd_QueueSound` `ch_CreateQueuedAction` `ch_CreateAction` `cut_RandMod` | `cut_StartCombatAttack:56` |
 | 5 | Choosing the attack | automatic | `weapon < 3 && in_range && idle` | Striking | The blow misses. |  | `gm_RandomMod` `d3snd_QueueSound` `ch_CreateQueuedAction` `ch_CreateAction` `cut_RandMod` | `cut_StartCombatAttack:68` |
@@ -94,7 +94,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Thrown weapon leaves the hand](cut-combat-thrown-weapon.md): Last step of a throw. A bomb or a pot grenade appears in the world and the host takes one piece from the stock of the thrower.
+- [Thrown weapon leaves the hand](cut-combat-thrown-weapon.md): Last step of a throw. A bomb or a pot grenade appears in the world and the host takes one piece from the thrower's stock.
 
 ## Notes
 

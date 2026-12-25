@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 696" width="420" height="696" role="img" aria-labelledby="t d" data-machine="d3-weather-sky-layer-crossfade" data-key="dcfe316af2e4" data-body="0 74 420 622">
-<title id="t">Weather sky layer crossfade</title><desc id="d">The sky has a base cloud layer (d3_SkyLayers) and a weather layer on top (d3_WeatherSkyLayer). The weather layer's alpha byte decides which one receives the next texture. At alpha 0 the hidden weather layer gets a new texture and fades in to 0xff over 1500. At alpha 0xff the hidden base layer gets a new texture and the weather layer fades out to 0. While a fade is under way no texture is swapped.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 696" width="420" height="696" role="img" aria-labelledby="t d" data-machine="d3-weather-sky-layer-crossfade" data-key="884c24f5084a" data-body="0 74 420 622">
+<title id="t">Weather sky layer crossfade</title><desc id="d">The sky has a base cloud layer (d3_SkyLayers) and a weather layer on top (d3_WeatherSkyLayer), whose alpha byte decides which one receives the next texture. At alpha 0 the hidden weather layer gets it and fades in to 0xff over 1500. At alpha 0xff the hidden base layer gets it and the weather layer fades out to 0. While a fade is under way no texture is swapped.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

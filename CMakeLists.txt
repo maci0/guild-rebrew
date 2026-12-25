@@ -326,9 +326,8 @@ function(rebrew_use_native_link_time target image runner)
   string(REPLACE ";" "\;" reference "${reference}")
   set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
     "${PROJECT_SOURCE_DIR}/rebrew-project.toml" "${reference}")
-  # Pin the full hermetic env: `cmake -E env` otherwise inherits the build
-  # shell's LC_ALL/TZ/PYTHONHASHSEED, and the configure-time ENV above does
-  # not persist into the build shell that runs the link.
+  # Pin the full hermetic env: the configure-time ENV above does not reach the
+  # build shell, whose LC_ALL/TZ/PYTHONHASHSEED `cmake -E env` inherits.
   rebrew_clock_arg("${runner}" "${link_epoch}" link_clock)
   string(JOIN " " link_env "${link_clock}" ${REBREW_CMAKE_ENV} "REBREW_RUNNER=${runner}")
   set_property(TARGET ${target} PROPERTY RULE_LAUNCH_LINK
@@ -382,18 +381,17 @@ include("${PROJECT_SOURCE_DIR}/cmake/clients.cmake")
 
 if (MSVC_FOR_DECOMP)
   if(TARGET server_dll)
-    # bss_late too: compiled -MD it names MSVCRT as a default library, and LINK then resolves late CRT
-    # references (such as the OLDNAMES alias targets) to MSVCRT.dll imports instead of LIBCMT members.
+    # bss_late too: with -MD it names MSVCRT as a default library, and LINK resolves late CRT
+    # references (such as the OLDNAMES alias targets) to MSVCRT.dll imports, not LIBCMT members.
     set_property(TARGET server_dll bss_late PROPERTY MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
   endif()
   if(TARGET server_de_dll)
     set_property(TARGET server_de_dll bss_late_de PROPERTY MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
   endif()
 
-  # The compile line is the one `rebrew test` measures with: base_cflags and
-  # cflags of rebrew-project.toml, nothing else. One macro more reorders the
-  # code of d2_CreateTutorialChapter3, and /W3 under wibo that of
-  # gm_AmountToUnits.
+  # Compile with exactly what `rebrew test` uses: base_cflags and cflags of
+  # rebrew-project.toml. One more macro reorders the code of
+  # d2_CreateTutorialChapter3, and /W3 under wibo that of gm_AmountToUnits.
   set(CMAKE_C_FLAGS "/D \"_WIN32_WINNT=0x0400\"")
   set(CMAKE_C_FLAGS_DEBUG "/Gm /Zi /Od /D \"_DEBUG\"")
   set(CMAKE_C_FLAGS_RELEASE "")
@@ -478,8 +476,8 @@ endif()
 # Per-file CFLAGS come from rebrew-functions.toml, not from the sources
 # ---------------------------------------------------------------------------
 # `rebrew build cmake-flags` resolves each TU's effective flags from managed
-# metadata and project defaults. rebrew-functions.toml is a configure
-# dependency, so editing it reconfigures. Source comments do not select flags.
+# metadata and project defaults; source comments select none. Editing
+# rebrew-functions.toml, a configure dependency, reconfigures.
 function(rebrew_apply_cflags target_name cmake_target source_list suffix)
   set(_rebrew_sources_txt "${CMAKE_BINARY_DIR}/rebrew-sources${suffix}.txt")
   set(_rebrew_cflags_cmake "${CMAKE_BINARY_DIR}/rebrew-cflags${suffix}.cmake")

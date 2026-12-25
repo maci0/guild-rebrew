@@ -5,7 +5,7 @@
   "parent": "amt-office-command",
   "subsystem": "offices",
   "kind": "dispatcher",
-  "summary": "Executes one office command. It first strips the office from the previous holder of the slot, then updates the new holder according to the class of the office (city office, council office, title), and finally writes holder, setter and status into the slot.",
+  "summary": "Executes one office command. It strips the office from the slot's previous holder, then updates the new holder according to the class of the office (city office, council office, title), and finally writes holder, setter and status into the slot.",
   "sources": [
     {
       "function": "amt_ApplyOfficeAssignment",
@@ -322,7 +322,7 @@
   ],
   "notes": [
     "The server body (SERVER 0x1000b4d0, SERVER.amt_ApplyOfficeAssignment:1) performs the same updates and never calls he_NotifyOfficeAction.",
-    "The old holder is found through the slot before the new holder is written. If the old holder's id equals the first id of the request, nothing is stripped.",
+    "The old holder is found through the slot before the new holder is written. If his id equals the first id of the request, nothing is stripped.",
     "The emptied old city slot gets status 4, not 3, so it does not accept applications until the next daily synchronisation.",
     "Ruler flags 0x1000 and 0x2000 are set by amt_InitRulerEntity, not here."
   ]

@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-alchemy-order.json`](../../data/ui/ui-d2-alchemy-
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md)
 
-Hires one of the alchemists offered for the player's country seat (Domizil). The player needs enough money and must not have an alchemist under contract yet. After a yes or no question the hiring is sent as a command, the screen keeps drawing until the command is answered, and on success the fee is charged. The function and file names say order; the game texts it shows are those of the alchemist contract (Alchimistenvertrag).
+Hires one of the alchemists offered for the player's country seat (Domizil). The player needs enough money and must not have an alchemist under contract. After a yes or no question the hiring is sent as a command, the screen keeps drawing until it is answered, and on success the fee is charged. The function and file names say order; the game texts are those of the alchemist contract (Alchimistenvertrag).
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-alchemy-order)
 
@@ -49,7 +49,7 @@ stateDiagram-v2
 | Money and workshop check |  | choice | Without enough money the player only gets the money notice from gm_CheckEntityStock. A player who already employs an alchemist gets a notice instead of the question. |  |
 | Already under contract notice |  | normal | A message box with one button (style 0x100) shows text 0x4048 "You already have an alchemist under contract." |  |
 | Confirm hiring |  | normal | A yes or no box asks "Do you want to engage >%s %s<?" (text 0x4044) with the alchemist's name: a first name from texts 0x417a.. (row of the slot, e.g. Arminius) and an epithet from texts 0x4193.. (column, e.g. the Wise). |  |
-| Waiting for the command |  | normal | The hiring command is on its way. The screen keeps running with frame mask 0x20007 until the command has a status. |  |
+| Waiting for the command |  | normal | The hiring command is on its way. The screen runs with frame mask 0x20007 until it has a status. |  |
 | Alchemist hired |  | final | The applicant slot is cleared and the fee is moved from the player's money. |  |
 | Nobody hired |  | final | Nobody was hired and nothing was charged. |  |
 

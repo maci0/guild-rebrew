@@ -105,7 +105,7 @@
         "score += owned ? 0x1e : 0x14"
       ],
       "src": "msx_StartLocationTrack:65",
-      "doc": "The group becomes the current music. It gains 30 points when it is tied to something the player owns, 20 otherwise, which makes it easier to interrupt later."
+      "doc": "The group becomes the current music. It gains 30 points when tied to something the player owns, 20 otherwise, which makes a later interruption easier."
     },
     {
       "from": "*",
@@ -151,7 +151,7 @@
       "from": "active",
       "to": "inactive",
       "event": "track-ended",
-      "doc": "No score change, so a group whose track plays to its end keeps the points it got at the start.",
+      "doc": "No score change, so a group whose track plays to its end keeps its start points.",
       "src": "msx_StopOutdoorTrackOnSeason:65"
     }
   ],

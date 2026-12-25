@@ -150,7 +150,7 @@
         "last = scancode",
         "node_selected = !node_selected"
       ],
-      "doc": "C switches the debug node selection between the active camera and the first node of kind 4 (a model) in the scene. When the camera is selected and no kind 4 node exists, the selection stays on the camera (0x00448bdc).",
+      "doc": "C switches the debug node selection between the active camera and the scene's first node of kind 4 (a model). If the camera is selected and no kind 4 node exists, it stays selected (0x00448bdc).",
       "src": "0x00448bb6"
     },
     {

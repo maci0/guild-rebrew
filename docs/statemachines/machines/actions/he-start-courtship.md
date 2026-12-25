@@ -4,7 +4,7 @@ Generated from [`data/actions/he-start-courtship.json`](../../data/actions/he-st
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md) / [Werbung (courtship) action 0x41](action-courtship.md)
 
-Create handler of the courtship (Werbung) action. It checks the pair, clears existing spouse links, rejects a suitor who is already being courted and seeds the step counters. Kind 0x41 is HE_WERBUNG (courtship) in he_ActionNames. Create step of the parent machine action-courtship.
+Create handler of the courtship (Werbung) action, kind 0x41, HE_WERBUNG (courtship) in he_ActionNames. It checks the pair, clears existing spouse links, rejects a suitor who is already being courted and seeds the step counters. Create step of action-courtship.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/he-start-courtship)
 
@@ -37,9 +37,9 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Record filled, action_state 0 |  | initial | The game has just accepted the request and reserved an action slot; nothing specific to this action has happened yet. he_CreateEventFromRequest has copied the request into a free slot, set action_state 0 and pending_command_id -1. |  |
-| 0 Seeded, no decision | `0` | final | This copy of the record is not the one that decides (flags & 2 clear), so the handler sets no timing and the record waits for the deciding side. flags & 2 clear: action_state 0 only. |  |
+| 0 Seeded, no decision | `0` | final | This copy of the record is not the one that decides (flags & 2 clear), so the handler sets only action_state 0, no timing, and the record waits for the deciding side. |  |
 | -1 Cancel requested | `-1` | final | The Werbung (courtship) cannot start; the action cancels itself two minutes later. Due time now + 2 minutes. |  |
-| 0 Requested: courtship running | `0` | final | The courtship is running: the number of courting steps and the random event scores are fixed, and the first step is due in one day. Due time now + 24 hours, f_56 = 8, f_58 = 0, byte +0xb8 = 0, byte +0xb9 = gm_CalcWerbungSteps(f_ac, f_b0), bytes +0xba and +0xbb = 0, pending_command_id = -1. |  |
+| 0 Requested: courtship running | `0` | final | The courtship is running: step count and random event scores are fixed, and the first step is due in one day. Due time now + 24 hours, f_56 = 8, f_58 = 0, byte +0xb8 = 0, byte +0xb9 = gm_CalcWerbungSteps(f_ac, f_b0), bytes +0xba and +0xbb = 0, pending_command_id = -1. |  |
 
 ## Transitions
 

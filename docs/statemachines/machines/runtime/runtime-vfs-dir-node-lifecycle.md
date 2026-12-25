@@ -53,13 +53,13 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | No node | get-subdir |  | Collecting entries | First mention of this folder or archive: an empty node is appended to the parent's child list. | `pending = 0`<br>`count = 0` | `m_alloc` | `vfs_GetSubDir:15` |
-| 1 | Collecting entries | get-subdir |  | Collecting entries | The folder was already seen in this scan, for example as a folder on disk and as an archive of the same name. Both feed the same node. |  |  | `vfs_GetSubDir:11` |
+| 1 | Collecting entries | get-subdir |  | Collecting entries | This scan already saw the folder, for example as a folder on disk and as an archive of the same name. Both feed one node. |  |  | `vfs_GetSubDir:11` |
 | 2 | Sorted and searchable | get-subdir |  | Sorted and searchable | A later lookup of the same name returns the existing node. |  |  | `vfs_GetSubDir:11` |
-| 3 | Collecting entries | add-file | `name_known` | Collecting entries | The same file name was already collected from another source. A "vfs: name collision" text is formatted and the override rule decides which copy is kept. |  | `vfs_GetDirPath` `sprintf` | `0x0042eaf7` |
+| 3 | Collecting entries | add-file | `name_known` | Collecting entries | Another source already supplied the same file name. A "vfs: name collision" text is formatted and the override rule decides which copy is kept. |  | `vfs_GetDirPath` `sprintf` | `0x0042eaf7` |
 | 4 | Collecting entries | add-file |  | Collecting entries | A new file name is appended to the pending list with its source, date and archive number. | `pending++` | `m_PoolAlloc` | `0x0042eca0` |
 | 5 | Collecting entries | find-file |  | Collecting entries | A directory that is still collecting cannot be searched, so the lookup finds nothing here. | `found = 0` |  | `vfs_FindFile:10` |
 | 6 | Collecting entries | remove-file |  | Collecting entries | Nothing can be found in an unfinished directory, so nothing is removed. | `removed = 0` |  | `vfs_RemoveFile:11` |
-| 7 | Collecting entries | finish |  | Sorted and searchable | The pending list is copied into one block that holds the table and the names, the list items go back to the pool and the table is sorted by name. | `count = pending`<br>`pending = 0` | `m_alloc` `m_pool_free` `qsort` | `vfs_FinishFiles:46` |
+| 7 | Collecting entries | finish |  | Sorted and searchable | The pending list is copied into one block holding the table and the names, its items return to the pool and the table is sorted by name. | `count = pending`<br>`pending = 0` | `m_alloc` `m_pool_free` `qsort` | `vfs_FinishFiles:46` |
 | 8 | Sorted and searchable | finish |  | Sorted and searchable | Finishing a loaded directory again finds no pending items and sets the table count to 0, so vfs_FindFile no longer sees its files although the block is kept. Only the two scan roots call vfs_FinishFiles and no caller re-finishes a loaded node, so this path looks unreachable. | `count = 0` |  | `vfs_FinishFiles:43` |
 | 9 | Sorted and searchable | add-file | `name_known && count > 0` | Sorted and searchable | The name exists in the table. The override rule decides whether the entry now points at the new copy. |  |  | `0x0042ea0b` |
 | 10 | Sorted and searchable | add-file |  | Sorted and searchable | A new name is inserted at its sorted position. The table is rebuilt in a new block one entry larger and the old block freed. | `count++` | `m_alloc` `m_FreeTracked` | `0x0042e862` |
@@ -105,7 +105,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [File entry source override](runtime-vfs-file-entry-override.md): When the same file name is offered more than once, vfs_AddFile decides which copy the game will read: the loose file on disk or a member of one of the archives. The newer date wins, an archive listed earlier in the extension table wins over a later one, a loose file wins a tie, and a file the game has written carries the highest date, so only an archive that ranks before its kept archive number can take it back.
+- [File entry source override](runtime-vfs-file-entry-override.md): When the same file name is offered more than once, vfs_AddFile decides which copy the game will read: the loose file on disk or an archive member. The newer date wins, an archive listed earlier in the extension table wins over a later one, a loose file wins a tie, and a file the game has written carries the highest date, so only an archive ranking before its kept archive number can take it back.
 
 ## Notes
 

@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-target-picker.json`](../../data/ui/ui-d2-target-p
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md)
 
-Modal overview of nine office buildings (form special\amt1) used to pick a person as the target of an action. A picture button opens the office list of that building, the text button opens the tabbed list of all persons. The picker closes once a sub dialog returned a target, unless a callback or query flag 4 keeps it open.
+Modal overview of nine office buildings (form special\amt1) for picking a person as the target of an action. A picture button opens that building's office list, the text button the tabbed list of all persons. The picker closes once a sub dialog returned a target, unless a callback or query flag 4 keeps it open.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-target-picker)
 
@@ -53,12 +53,12 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Office overview open | An action needs a person as target. The overview of the office buildings appears with the action's title. |  | `d2_LoadForm` `d2_AddElementToWindow` `d2_ShowCenteredText` | `0x005cd494` |
-| 1 | Office overview open | office-button |  | Office list dialog | The player clicks one of the office buildings. The overview is hidden and the list of office holders in that building opens. |  | `d2_SetFormVisibility` `d2_RunOfficeListDialog` | `0x005cd7d3` |
+| 1 | Office overview open | office-button |  | Office list dialog | The player clicks an office building. The overview is hidden and the list of its office holders opens. |  | `d2_SetFormVisibility` `d2_RunOfficeListDialog` | `0x005cd7d3` |
 | 2 | Office overview open | list-button |  | Tabbed selection dialog | The player clicks the list button. The overview is hidden and a tabbed list of all persons opens. |  | `d2_SetFormVisibility` `d2_ShowTabbedSelectionDialog` | `0x005cd751` |
 | 3 | Office list dialog | sub-closed |  | Evaluate sub dialog result | The office list closed. The overview is shown again and the picked person, if any, becomes the result. | `result = sub_result` | `d2_SetFormVisibility` | `0x005cd7f5` |
 | 4 | Tabbed selection dialog | sub-closed |  | Evaluate sub dialog result | The tabbed list closed. The overview is shown again and the picked person, if any, becomes the result. | `result = sub_result` | `d2_SetFormVisibility` | `0x005cd76e` |
 | 5 | Evaluate sub dialog result | automatic | `result != 0 && !has_callback && !keep_open` | Closed | A person was picked and the caller wants a single answer. The picker closes and returns that person. |  | `d2_DestroyForm` | `0x005cd778` |
-| 6 | Evaluate sub dialog result | automatic |  | Office overview open | Nothing was picked, or the caller's callback or query flag 4 keeps the picker open for another choice. The overview stays on screen. | `result = 0` |  | `0x005cd6d5` |
+| 6 | Evaluate sub dialog result | automatic |  | Office overview open | Nothing was picked, or the caller's callback or query flag 4 keeps the picker open for another choice. The overview stays. | `result = 0` |  | `0x005cd6d5` |
 | 7 | Office overview open | right-click |  | Office overview open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `0x005cd71f` |
 | 8 | Office overview open | automatic | `close_requested` | Closed | The player dismissed the overview without picking anyone. The picker returns no target. |  | `d2_DestroyForm` | `0x005cd7ac` |
 
@@ -94,5 +94,5 @@ stateDiagram-v2
 
 - Read from GOLDTL native code. The loop from 0x005cd6d5 to 0x005cd7ff was read instruction by instruction and matches the C body.
 - The button order table maps button index 0..8 to office groups 0, 8, 6, 4, 5, 1, 2, 3, 7 (stores at 0x005cd450).
-- Button 1 stays unclickable when query+0x18 is nonzero: the setup loop (0x005cd5fe to 0x005cd69e, checked instruction by instruction) skips the writes of +0x5c = 1 and +0x1d0 = 3 for index 1 in that case (0x005cd5fe to 0x005cd60c) and matches the C body. Every button gets font 0x55 at +0x84 and its office group label through d2_ShowCenteredText.
+- Button 1 stays unclickable when query+0x18 is nonzero: for index 1 the setup loop (0x005cd5fe to 0x005cd69e, checked instruction by instruction) then skips the writes of +0x5c = 1 and +0x1d0 = 3 (0x005cd5fe to 0x005cd60c), matching the C body. Every button gets font 0x55 at +0x84 and its office group label through d2_ShowCenteredText.
 - Wrappers d2_OpenDuelTargetPicker, d2_OpenPaymentTargetPicker, d2_OpenSpionageTargetPicker and d2_OpenStraftatAccusePicker only fill the 0x50 byte query and pass a callback.

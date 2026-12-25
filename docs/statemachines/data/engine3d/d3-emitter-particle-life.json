@@ -33,7 +33,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "Fewer than spawn_limit slots were spawned so far in this update (spawned_count is a local counter reset on every call; spawn_limit is the slot count, or count * capacity fraction when mask 0x80 of +0xd4 is set). With mask 0x80 the trigger mask 0x02 of +0xd5 must also be set; the update clears that trigger at its end, so it releases one burst."
+      "doc": "Fewer than spawn_limit slots were spawned so far in this update (spawned_count is a local counter reset on every call; spawn_limit is the slot count, or count * capacity fraction when mask 0x80 of +0xd4 is set). Mask 0x80 also requires the trigger mask 0x02 of +0xd5; the update clears it at its end, so it releases one burst."
     },
     {
       "name": "prewarm",
@@ -147,7 +147,7 @@
         "rand",
         "d3_NormalizeVector"
       ],
-      "doc": "A new particle is born with random colour, direction and wave offsets, still invisible. Random phases, colour and direction. birthTick = tick, or tick - lifetimeEndAge * random when prewarm is set. The particle is not aged in the update that spawns it.",
+      "doc": "A new particle is born, still invisible, with random colour, direction, phases and wave offsets. birthTick = tick, or tick - lifetimeEndAge * random when prewarm is set. The particle is not aged in the update that spawns it.",
       "src": "d3_UpdateDirectedEmitter:49"
     },
     {

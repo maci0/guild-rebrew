@@ -40,14 +40,14 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | 1 Done (or never used) | `1` | initial | The request succeeded, or the handle was never used. Callers treat 1 as 'done'. |  |
 | 0 Pending | `0` | normal | The request is on its way to the server or back. Callers keep waiting. |  |
-| 2 Failed or executing | `2` | normal | The request failed, or it is just now being executed, or it is one of the character commands whose handler writes 2 on success. Callers that see 2 after the step treat the action as refused. |  |
+| 2 Failed or executing | `2` | normal | The request failed, is just being executed, or is one of the character commands whose handler writes 2 on success. Callers that see 2 after the step treat the action as refused. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 1 Done (or never used) | enqueue |  | 0 Pending | A new request takes this handle. |  |  | `cm_EnqueueClientPacket:33` |
-| 1 | 2 Failed or executing | enqueue |  | 0 Pending | The handle number comes round again after 0x8000 requests and is taken by a new request. Slots are reused after 0x8000 ticks. |  |  | `cm_EnqueueClientPacket:33` |
+| 1 | 2 Failed or executing | enqueue |  | 0 Pending | A new request takes the handle number again after 0x8000 requests. Slots are reused after 0x8000 ticks. |  |  | `cm_EnqueueClientPacket:33` |
 | 2 | 0 Pending | exec-begin |  | 2 Failed or executing | The command has come back from the server and is about to run. Failure is assumed until the handler says otherwise. | `kind = 0`<br>`has_result = 0` |  | `cm_ExecCommand:83` |
 | 3 | 2 Failed or executing | handler-ok |  | 1 Done (or never used) | The handler applied the change and reports success, with a pointer to what it created if anything. Each handler writes result[0] = 1 itself. The cited line is the simplest case, cm_ChkCommandType. | `kind = result_kind`<br>`has_result = result_kind != 0 && result_kind != 8` |  | `cm_ChkCommandType:10` |
 | 4 | 2 Failed or executing | handler-fail |  | 2 Failed or executing | The handler refused the command. The handle keeps the failure mark. Some handlers set a kind byte on failure, for example cm_ExProdObjekt writes 8 or 6 into byte 1. |  |  | `cm_ExecCommand:117` |

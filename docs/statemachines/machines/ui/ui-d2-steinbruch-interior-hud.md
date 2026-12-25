@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-steinbruch-interior-hud.json`](../../data/ui/ui-d
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Workshop and guard rooms](map-ui-workshops.md)
 
-Frame loop of the quarry and mine interior. Registers contact hotspots while UI flag 0x200 is set and routes a click on one of them to the matching dialog.
+Frame loop of the quarry and mine interior. Registers contact hotspots while UI flag 0x200 is set and routes a click on one to its dialog.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-steinbruch-interior-hud)
 
@@ -51,7 +51,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| Frame loop: hotspots registered |  | initial | The player is in the room and can click the labelled objects and contact points. Each frame registers the status text hotspots and compares sv_ClickedObjekt with the returned handles. Loop flags 0x67fff. |  |
+| Frame loop: hotspots registered |  | initial | The player can click the room's labelled objects and contact points. Each frame registers the status text hotspots and compares sv_ClickedObjekt with the returned handles. Loop flags 0x67fff. |  |
 | In d2_ShowLagerOptions |  | normal | The player is inside the screen opened by d2_ShowLagerOptions. The room HUD is suspended until that screen ends. |  |
 | In d2_RunGelageDialog |  | normal | The player is inside the screen opened by d2_RunGelageDialog. The room HUD is suspended until that screen ends. |  |
 | In d2_RunProductionTradeDialog |  | normal | The player is inside the screen opened by d2_RunProductionTradeDialog. The room HUD is suspended until that screen ends. |  |
@@ -92,7 +92,7 @@ stateDiagram-v2
 | `click-suchen` | Click contact_SUCHEN_STEIN (search stone) | The player clicks the room object or contact point contact_SUCHEN_STEIN (search stone). |
 | `click-transport` | Click contact_TRANSPORT | The player clicks the room object or contact point contact_TRANSPORT. |
 | `click-prod` | Click contact_PRODUKTION | The player clicks the room object or contact point contact_PRODUKTION. |
-| `click-training` | Click ob_ZIELSCHEIBE or ob_STROHPUPPE (target or straw dummy) | The player clicks the room object or contact point ob_ZIELSCHEIBE or ob_STROHPUPPE (target or straw dummy). The hotspots exist only when gm_QueryEntities finds upgrade 0x34 (target) or 0x35 (straw dummy) in the building. |
+| `click-training` | Click ob_ZIELSCHEIBE or ob_STROHPUPPE (target or straw dummy) | The player clicks the room object or contact point ob_ZIELSCHEIBE or ob_STROHPUPPE (target or straw dummy). The hotspots exist only when gm_QueryEntities finds upgrade 0x34 or 0x35 respectively in the building. |
 | `returned` | Nested handler returns | The dialog opened from a hotspot has closed. |
 
 ## Variables
@@ -112,5 +112,5 @@ stateDiagram-v2
 
 ## Notes
 
-- The locals that hold hotspot handles start at 0 and keep the last registered handle. A click only matches a handle that was registered in this or an earlier frame, so the guards here use the flag test of the registering frame.
+- The locals holding hotspot handles start at 0 and keep the last registered handle. A click only matches a handle registered in this or an earlier frame, so the guards here use the flag test of the registering frame.
 - d3_UpdateBuildingInteriorState runs every frame before the click test.

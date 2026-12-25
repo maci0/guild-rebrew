@@ -109,7 +109,7 @@
         "vis40 = 1"
       ],
       "src": "0x004384e5",
-      "doc": "The object's scene cell was found wholly outside the view this frame, so the object is marked as outside (mask 0x40) without its own frustum test. The transform dirty mask still moves from 0x04 to 0x08."
+      "doc": "The object's scene cell was wholly outside the view this frame, so the object is marked outside (mask 0x40) without its own frustum test. The transform dirty mask still moves from 0x04 to 0x08."
     },
     {
       "from": "dirty",

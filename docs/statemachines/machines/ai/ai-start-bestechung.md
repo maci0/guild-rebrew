@@ -64,7 +64,7 @@ stateDiagram-v2
 | Not evaluated |  | initial | The callback has not been evaluated for this entity in the current AI turn. |  |
 | Rejected (returns 0) |  | normal | The method is not a candidate this turn. |  |
 | mode == 0? |  | choice | Entry test: the method only starts from the right caller. A request code or parent method id that this callback does not serve is refused. |  |
-| Has residence or is kind 3? |  | choice | Bribing is done from the residence with object 0x14. Actors without a residence get one first; entity kind 3 (the meaning of kind 3 is not established; such entities have no residence and use flag bits at +0x1e8 instead) needs mask 2 instead. |  |
+| Has residence or is kind 3? |  | choice | Bribing is done from the residence with object 0x14. Actors without a residence get one first; entity kind 3 (meaning not established; such entities have no residence and use flag bits at +0x1e8) needs mask 2 instead. |  |
 | Delegate to sub-method |  | choice | The actor lacks a prerequisite, so the callback asks the method table for another method that provides it. |  |
 | Target source |  | choice | The victim is either named by the calling method (record type 7) or chosen here. |  |
 | Office rival found? |  | choice | An actor applying for an office bribes the competing candidate who likes it least, never its feud target. |  |

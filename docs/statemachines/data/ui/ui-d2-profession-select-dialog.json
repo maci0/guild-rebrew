@@ -124,12 +124,12 @@
       "id": "precheck",
       "label": "Type check",
       "kind": "choice",
-      "doc": "Only a character of type 6 may use this dialog. Which character class type 6 is, is not established here."
+      "doc": "Only a character of type 6 may use this dialog. Which class that is, is not established here."
     },
     {
       "id": "open",
       "label": "Dialog loop",
-      "doc": "The dialog is on screen and waits for the player's choice. Frame mask 0x657c7. Fifteen buttons in a 5 by 3 grid. The button of the current profession is disabled, empty slots show an icon from the icon table."
+      "doc": "The dialog waits for the player's choice. Frame mask 0x657c7. Fifteen buttons in a 5 by 3 grid. The button of the current profession is disabled, empty slots show an icon from the icon table."
     },
     {
       "id": "click",
@@ -141,7 +141,7 @@
       "id": "confirm",
       "label": "Confirm message box",
       "kind": "choice",
-      "doc": "The player is asked to confirm the change and its price. Text 0x1d37 with the cost and the profession name, message box type 1."
+      "doc": "The player is asked to confirm the change. Text 0x1d37 with the cost and the profession name, message box type 1."
     },
     {
       "id": "closed",
@@ -214,7 +214,7 @@
         "io_FormatTextBuffer",
         "d2_ShowModalMessageBox"
       ],
-      "doc": "The player's character is in the middle of a profession change already, so the click is refused and a message names the current profession. Message box type 4 with text 0x15bd naming the current profession."
+      "doc": "The player's character is already changing profession, so the click is refused. Message box type 4 with text 0x15bd names the current profession."
     },
     {
       "from": "open",
@@ -258,7 +258,7 @@
         "io_FormatTextBuffer",
         "d2_ShowModalMessageBox"
       ],
-      "doc": "The player picked a new profession and can afford it. A message box asks for confirmation and shows the price in action points. An empty slot resolves its profession through gm_GetRangeStatId(index + 1, 1)."
+      "doc": "The player picked a new, affordable profession. A message box asks for confirmation and shows the price in action points. An empty slot resolves its profession through gm_GetRangeStatId(index + 1, 1)."
     },
     {
       "from": "confirm",
@@ -308,7 +308,7 @@
   ],
   "notes": [
     "The source comment describes the buttons as stat gauges, while the request sent is cm_RequestSetEntityLevel with the value from gm_CheckStatLevel. The function name says profession. The model keeps the function name's reading and records the cost and the sent requests as the code has them.",
-    "The setup loop creates 15 buttons (index 0 to 14), the click loops test index 0 to 0xf, so one more id (0x5b1) is accepted than is created.",
-    "The right click test and the left click test run in the same frame after main_RunFrameLoop returned nonzero. GOLDDETL uses other absolute addresses for the form name, format string and icon table."
+    "The setup loop creates 15 buttons (index 0 to 14), but the click loops test index 0 to 0xf and so accept one more id (0x5b1).",
+    "The right and left click tests run in the same frame after main_RunFrameLoop returned nonzero. GOLDDETL uses other absolute addresses for the form name, format string and icon table."
   ]
 }

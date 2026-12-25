@@ -5,7 +5,7 @@
   "parent": "cm-command-dispatch",
   "subsystem": "commands",
   "kind": "fsm",
-  "summary": "Command 0x3a raises a building by one level. The building's type id is incremented, which selects the next level's type entry, and half of the missing condition is restored. A building at its highest level is refused.",
+  "summary": "Command 0x3a raises a building by one level. Incrementing the building's type id selects the next level's type entry, and half of the missing condition is restored. A building at its highest level is refused.",
   "stateVar": "*(unsigned char*) building (type id)",
   "sources": [
     {

@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-taschendiebstahl-order-dialog.json`](../../data/u
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md)
 
-Two button dialog that sends the selected characters of the visited building to attack a target building, packet type 0x49 (HE_ANGRIFF). If such an attack on the same target already exists, the selected characters join it instead. The functions and the form file locations\diebesgilde\taschendiebstahl are named after Taschendiebstahl (pickpocketing), but the order sent is kind 0x49, HE_ANGRIFF; pickpocketing is kind 0x61.
+Two button dialog that sends the selected characters of the visited building to attack a target building, packet type 0x49 (HE_ANGRIFF). If such an attack on the target already exists, they join it instead. The functions and the form file locations\diebesgilde\taschendiebstahl are named after Taschendiebstahl (pickpocketing), but that is kind 0x61.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-taschendiebstahl-order-dialog)
 
@@ -45,7 +45,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Dialog open | The player picked a target on the city map for an Angriff (attack) order. The two button scroll appears. |  | `d2_LoadForm` `d2_GetWindowListItem` | `d2_OpenTaschendiebstahlDialog:14` |
-| 1 | Dialog open | confirm | `existing_action` | Dialog open | The building already has an attack running against this target. The selected characters join that action instead of starting a second one. There is no selection check on this path: with nobody selected the dialog still closes and returns 1. | `result = 1`<br>`close_requested = 2` | `he_AssignActionSlot` | `d2_OpenTaschendiebstahlDialog:77` |
+| 1 | Dialog open | confirm | `existing_action` | Dialog open | The building already has an attack running against this target, and the selected characters join it instead of starting a second one. This path has no selection check: with nobody selected the dialog still closes and returns 1. | `result = 1`<br>`close_requested = 2` | `he_AssignActionSlot` | `d2_OpenTaschendiebstahlDialog:77` |
 | 2 | Dialog open | confirm | `selected_count == 0` | Dialog open | The player confirms without any character selected. A message box says nobody is selected and the dialog stays open. | `msgbox = 1` | `d2_ShowModalMessageBox` | `d2_OpenTaschendiebstahlDialog:67` |
 | 3 | Dialog open | confirm |  | Dialog open | The player confirms with characters selected and no existing action. A new attack order is sent and a worker voice acknowledges. | `result = 1`<br>`sent = 1`<br>`close_requested = 2` | `cm_SendCopyEntityData` `d3snd_PlayWorkerOrderVoice` | `d2_OpenTaschendiebstahlDialog:71` |
 | 4 | Dialog open | cancel |  | Dialog open | The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenTaschendiebstahlDialog:89` |

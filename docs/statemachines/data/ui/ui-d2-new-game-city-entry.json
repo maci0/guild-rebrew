@@ -66,7 +66,7 @@
     {
       "id": "player-count",
       "label": "Player count dialog",
-      "doc": "The player chooses the number of players, 2 to 8, in Menu\\CHOOSE_PLAYERCOUNT; the value is stored in gm_PlayerCount on accept."
+      "doc": "The player chooses 2 to 8 players in Menu\\CHOOSE_PLAYERCOUNT; accepting stores the number in gm_PlayerCount."
     },
     {
       "id": "city-local",

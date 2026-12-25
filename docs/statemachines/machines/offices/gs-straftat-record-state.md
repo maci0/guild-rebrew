@@ -4,7 +4,7 @@ Generated from [`data/offices/gs-straftat-record-state.json`](../../data/offices
 
 [Atlas](../../README.md) / [offices](README.md) / [All systems of the game](../app/game-systems.md) / [Offices and court overview](offices-overview.md)
 
-State of one of the 512 crime records. A record is created when a crime is committed, counts down while it is active, can be held by a running court action, and is freed when it expires, is pardoned or was tried. Freeing it also drops every evidence link that points to it.
+State of one of the 512 crime records. A record is created when a crime is committed, counts down while active, can be held by a running court action, and is freed when it expires, is pardoned or was tried. Freeing it also drops every evidence link to it.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/gs-straftat-record-state)
 
@@ -43,7 +43,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | 0 Free | `0` | initial | The record is unused. Its id and target are -1. |  |
 | 1 Active | `1` | normal | The crime is on file. Witnesses may hold evidence for it and it can be brought to court. | [Evidence link slot (Beweis)](gs-evidence-link-slot.md) |
-| Held by a court action |  | normal | The state holds the id of the Handlung that is trying the crime, a value above 1. The charge text for the trial is built in this state. | [Charge text by crime kind](gs-straftat-text-format.md) |
+| Held by a court action |  | normal | The state holds the id of the Handlung trying the crime, a value above 1. The charge text for the trial is built here. | [Charge text by crime kind](gs-straftat-text-format.md) |
 
 ## Transitions
 
@@ -57,7 +57,7 @@ stateDiagram-v2
 | 5 | 1 Active | remove |  | 0 Free | The crime expired or the removal was forced. It is erased: the neighbourhood's crime level drops, all evidence for it is destroyed, and a local player who held evidence is told that it expired unless the removal was forced. | `count = count > 0 ? count - 1 : 0`<br>`ret = 0`<br>returns `0` | `cm_SubtractCrimeGrid` `he_NotifyStraftatExpired` | `gs_RemoveStraftat:37` |
 | 6 | Held by a court action | remove | `count > 1 && !force` | Held by a court action | A crime that is being tried also ages, and stays while life is left. | `count--`<br>`ret = 2`<br>returns `2` |  | `gs_RemoveStraftat:15` |
 | 7 | Held by a court action | remove | `!force` | Held by a court action | The crime has run out of life but a trial holds it, so ageing cannot erase it. Only a forced removal can. | `count = 0`<br>`ret = 1`<br>returns `1` |  | `gs_RemoveStraftat:18` |
-| 8 | Held by a court action | remove |  | 0 Free | A forced removal erases the crime even during its trial, together with all evidence for it. Nobody is notified on a forced removal. | `count = count > 0 ? count - 1 : 0`<br>`ret = 0`<br>returns `0` | `cm_SubtractCrimeGrid` | `gs_RemoveStraftat:37` |
+| 8 | Held by a court action | remove |  | 0 Free | A forced removal erases the crime and all evidence for it, even during its trial. Nobody is notified. | `count = count > 0 ? count - 1 : 0`<br>`ret = 0`<br>returns `0` | `cm_SubtractCrimeGrid` | `gs_RemoveStraftat:37` |
 | 9 | 0 Free | remove |  | 0 Free | A free record has id -1, so no removal request can find it. The caller gets the code for an unknown crime id. | `ret = 3`<br>returns `3` |  | `gs_RemoveStraftat:9` |
 | 10 | 1 Active | prune |  | 1 Active | The sweep sends a non forced removal for every active crime, which ages it. |  | `cm_SendRemoveStraftat` | `cm_PruneCompletedStraftaten:10` |
 | 11 | Held by a court action | prune | `action_running` | Held by a court action | The trial is still running, so the sweep leaves the crime alone. |  |  | `cm_PruneCompletedStraftaten:14` |
@@ -100,15 +100,15 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Charge text by crime kind](gs-straftat-text-format.md): Builds the sentence that names a crime in the trial. The crime kind selects one of three range handlers and inside it one text id. Text ids come in pairs: the id as listed is used for a repeated offence and the next id for a single one.
-- [Evidence link slot (Beweis)](gs-evidence-link-slot.md): One of 2048 pairs that say a character holds evidence for a crime. A pair is taken when a witness sees a crime and is released when the crime record is erased, when the evidence is used up in a duel challenge, or when the culprit dies.
+- [Charge text by crime kind](gs-straftat-text-format.md): Builds the sentence that names a crime in the trial. The crime kind selects one of three range handlers and one text id inside it. Text ids come in pairs: the listed id is for a repeated offence and the next for a single one.
+- [Evidence link slot (Beweis)](gs-evidence-link-slot.md): One of 2048 pairs that say a character holds evidence for a crime. A pair is taken when a witness sees a crime and released when the crime record is erased, the evidence is used up in a duel challenge, or the culprit dies.
 
 ## Notes
 
 - gs_RemoveStraftat lowers a positive count first. A nonzero count without force returns 2. Then a state other than 1 returns 1 unless the removal is forced and the state is not 0.
 - The state value of a new record is copied from the add request with the other 0x2d bytes. Every new record starts as active (1): the only sender, gm_TryRecordCrime (GOLDTL 0x004f4f60), writes 1 to request field +0x25 before cm_SendAddStraftat (gm_TryRecordCrime:71, GoldTL 0x004f50ce), and cm_SendAddStraftat has no other caller in GoldTL (0x004f50da). The sweep and the pardon functions treat 1 as active.
 - Forced removals: gs_ClearTargetStraftaten (pardons: gm_HandleAbbitte, ai_RunAblassKaufen, d2_RunAblassDialog, d2_OpenBeichteDialog) erases up to a given number of active crimes of one culprit. gs_ClearStraftatenByIds erases the crimes tried in cut_RunProzess. gs_RemoveEntityStraftaten erases every crime found by gm_FindStraftatId for one key. The first two tell up to 8 other players who held evidence that it expired.
-- cm_ExRemoveStraftat maps the result: 0 sets the output byte to 1 and returns 0, the codes 1, 2 and 3 are returned unchanged.
+- cm_ExRemoveStraftat maps the result: 0 sets the output byte to 1 and returns 0; 1, 2 and 3 are returned unchanged.
 - cm_PruneCompletedStraftaten waits for the last command after every 32 removals.
 - gs_CollectStraftatenByState(state, out) lists up to 32 record indexes with a given state. cut_RunProzess uses it with the action id to get the crimes of a trial.
 - cm_InitCrimeRecords sets all 512 records to free and the id counter to 0.

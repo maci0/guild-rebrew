@@ -312,7 +312,7 @@
         "cut_RemoveParticipant",
         "cm_RequestRemoveCutsceneParticipant"
       ],
-      "doc": "The player did not answer before the event began, so it takes place without him. The local player is removed from the cutscene (directly when gm_ClientModeFlags & 8, by request when & 4) and action_state = -1.",
+      "doc": "The event began before the player answered, so it takes place without him. The local player is removed from the cutscene (directly when gm_ClientModeFlags & 8, by request when & 4) and action_state = -1.",
       "src": "0x0055f9ba"
     },
     {
@@ -493,7 +493,7 @@
       "to": "end",
       "event": "cancel",
       "src": "0x0055f5ff",
-      "doc": "Another part of the game cancels the action (the record owner no longer exists, the building is gone or the player aborted). The handler sees -1 or -2 on its next call."
+      "doc": "Another part of the game cancels the action (the record owner no longer exists, the building is gone or the player aborted). The next call sees -1 or -2."
     }
   ],
   "notes": [

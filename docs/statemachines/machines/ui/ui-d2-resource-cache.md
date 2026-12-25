@@ -43,7 +43,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not loaded (data 0) |  | initial | The entry only has its name, file offset and size; the bitmap or shape bank is not in memory. |  |
 | Loaded and counted |  | normal | The resource bytes (or the converted surface bank) are in memory and their size is part of d2_ResourceCacheBytes. |  |
-| Buffer allocated, file not read |  | normal | d2_Show allocated the buffer but could not open the resource file. The entry now holds an unfilled buffer that is not counted in the cache bytes, and later lookups treat it as loaded. |  |
+| Buffer allocated, file not read |  | normal | d2_Show allocated the buffer but could not open the resource file. Later lookups treat the entry as loaded, although its buffer is unfilled and not counted in the cache bytes. |  |
 
 ## Transitions
 
@@ -95,7 +95,7 @@ stateDiagram-v2
 
 ## Notes
 
-- d2_Show evicts in a loop while size + d2_ResourceCacheBytes exceeds d2_ResourceCacheLimit and stops when vfs_EvictOldestCacheEntry finds no candidate, so a load can go over the limit (d2_Show:9).
+- d2_Show evicts while size + d2_ResourceCacheBytes exceeds d2_ResourceCacheLimit and stops when vfs_EvictOldestCacheEntry finds no candidate, so a load can exceed the limit (d2_Show:9).
 - d2_GetResourceData shifts the index by d2_ResourceResolutionTier for entries with flag 2 and, for kinds 5 and 8 with offset 0, loads the linked entry (+0x4c) instead (d2_GetResourceData:13).
 - Entry 0 is never evicted: the eviction loop starts at index 1.
 - GOLD vfs_EvictOldestCacheEntry (0x00468790) frees every candidate with m_FreeTracked, without the shape bank branch, and its shutdown loop does the same.

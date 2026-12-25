@@ -4,7 +4,7 @@ Generated from [`data/server/server-overflow-slot.json`](../../data/server/serve
 
 [Atlas](../../README.md) / [server](README.md) / [The game server from start to exit](game-server.md) / [Game server overview](server-overview.md) / [Server connection slot flag word](server-connection-slot.md)
 
-The ninth slot takes a connection when all 8 player slots are used. Its first complete packet is answered with a type 2 command and the connection is closed.
+The ninth slot takes a connection when all 8 player slots are used. Its first complete packet gets a type 2 command and the connection is closed.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/server-overflow-slot)
 
@@ -39,9 +39,9 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Free | accept |  | Connected | A client connects while the game is full and is parked in the spare slot. |  |  | `srv_AcceptConnections:38` |
-| 1 | Connected | poll | `recv_fail` | Free | The surplus client has gone by itself or its connection broke. srv_ReceivePacketHeader already closed the slot. srv_LoadBuf returns 0 on this path. |  |  | `srv_LoadBuf:163` |
-| 2 | Connected | poll | `packet_complete` | Free | The surplus client sent a packet, gets a refusal and is disconnected. | `refusals++` | `srv_PutConnSCommand` `cm_ClosePlayerConnection` | `srv_LoadBuf:167` |
-| 3 | Connected | poll |  | Connected | The surplus client has not sent a full packet yet. |  |  | `srv_LoadBuf:162` |
+| 1 | Connected | poll | `recv_fail` | Free | The surplus client left or its connection broke. srv_ReceivePacketHeader already closed the slot. srv_LoadBuf returns 0 on this path. |  |  | `srv_LoadBuf:160` |
+| 2 | Connected | poll | `packet_complete` | Free | The surplus client sent a packet, gets a refusal and is disconnected. | `refusals++` | `srv_PutConnSCommand` `cm_ClosePlayerConnection` | `srv_LoadBuf:164` |
+| 3 | Connected | poll |  | Connected | The surplus client has not sent a full packet yet. |  |  | `srv_LoadBuf:159` |
 
 ## Events
 
@@ -67,5 +67,5 @@ stateDiagram-v2
 
 ## Notes
 
-- The type 2 reply is queued with srv_PutConnSCommand and the slot is closed in the next statement, before ProcessSendData could send it. ProcessSendData also visits only the 8 player slots (ProcessSendData:50). The client never receives the reply. srv_PutConnSCommand (srv_PutConnSCommand:1, SERVER 0x1000a9a0, EXACT) only links the command into the slot's outgoing list at +0x2641f4; sending happens in srv_SendPlayerData, which only ProcessSendData calls (0x1000a86e, 0x1000a8b2). cm_ClosePlayerConnection (srv_LoadBuf:170, 0x1000a2e0, EXACT) shuts down and closes the socket right after, so the peer sees the connection close without the reply.
-- The loop at srv_LoadBuf:162 repeats while flag 1 is set and the packet is not complete, so it spins inside srv_LoadBuf as long as the overflow connection is open and silent. srv_ReceivePacketHeader returns 0 without data in that case, which keeps the loop running until data, an error or the 300000 ms deadline.
+- The type 2 reply is queued with srv_PutConnSCommand and the slot is closed in the next statement, before ProcessSendData could send it. ProcessSendData also visits only the 8 player slots (ProcessSendData:50). The client never receives the reply. srv_PutConnSCommand (srv_PutConnSCommand:1, SERVER 0x1000a9a0, EXACT) only links the command into the slot's outgoing list at +0x2641f4; sending happens in srv_SendPlayerData, which only ProcessSendData calls (0x1000a86e, 0x1000a8b2). cm_ClosePlayerConnection (srv_LoadBuf:167, 0x1000a2e0, EXACT) shuts down and closes the socket right after, so the peer sees the connection close without the reply.
+- The loop at srv_LoadBuf:159 repeats while flag 1 is set and the packet is not complete, so it spins inside srv_LoadBuf as long as the overflow connection is open and silent: srv_ReceivePacketHeader then returns 0 without data until data, an error or the 300000 ms deadline.

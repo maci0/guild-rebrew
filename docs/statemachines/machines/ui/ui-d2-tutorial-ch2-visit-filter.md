@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-tutorial-ch2-visit-filter.json`](../../data/ui/ui
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [New game, mission and network screens](map-ui-session.md) / [Tutorial lesson sequencer](ui-d2-tutorial-lesson.md)
 
-Event filter shared in form by two chapter 2 lessons that send the player into a place and out again. Entering the right place starts the countdown, leaving it finishes the lesson.
+Event filter shared in form by two chapter 2 lessons that send the player into a place and out again. Entering it starts the countdown, leaving it finishes the lesson.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-tutorial-ch2-visit-filter)
 

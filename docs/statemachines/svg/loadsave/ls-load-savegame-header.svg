@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 642 1120" width="642" height="1120" role="img" aria-labelledby="t d" data-machine="ls-load-savegame-header" data-key="6ff9e03dd343" data-body="0 74 642 1046">
-<title id="t">ls_LoadSavegameHeader</title><desc id="d">Reads the save header field by field. The first dword is the format version and decides which later fields exist. The header also carries the 160 by 120 preview picture shown in the load dialog.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 642 1120" width="642" height="1120" role="img" aria-labelledby="t d" data-machine="ls-load-savegame-header" data-key="e91950c4009b" data-body="0 74 642 1046">
+<title id="t">ls_LoadSavegameHeader</title><desc id="d">Reads the save header field by field. The first dword is the format version and decides which later fields exist. The header also carries the load dialog's 160 by 120 preview picture.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

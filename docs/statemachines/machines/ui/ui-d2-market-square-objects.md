@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-market-square-objects.json`](../../data/ui/ui-d2-
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Town view and HUD](map-ui-hud.md)
 
-Per frame handler of the market square (Marktplatz) scene. It registers the hover names of the clickable objects and opens the screen that belongs to the clicked one: seven market stall panels, the notice board, the bard poem, and in Nuernberg three contact stalls.
+Per frame handler of the market square (Marktplatz) scene. It registers the hover names of the clickable objects and opens the clicked one's screen: seven market stall panels, the notice board, the bard poem, and in Nuernberg three contact stalls.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-market-square-objects)
 
@@ -61,7 +61,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| Market square shown |  | initial | The hover names of the stalls, the notice board and the stage are registered every call. In Nuernberg three extra contact spots are registered too. |  |
+| Market square shown |  | initial | Every call registers the hover names of the stalls, the notice board and the stage, and in Nuernberg three extra contact spots. |  |
 | Which object was clicked? |  | choice | The clicked scene object is compared by name. |  |
 | Marktstand 0x92 Wood & Iron | `0x92` | normal | The trade panel of the market stall (Marktstand) "Wood & Iron" (joiner and smith goods) is open. It sells, among others: Silver Ring, Rapier, Long Sword, Pistol, Crossbow, Walking Stick, Protective Cross. Object name ob_MARKTSTAND_TISCHLER_SCHMIEDE. |  |
 | Marktstand 0x93 Heavy Stone + Full Tankard | `0x93` | normal | The trade panel of the market stall (Marktstand) "Heavy Stone + Full Tankard" (stonemason and innkeeper goods) is open. It sells, among others: Grindstone, Diamond, Lucky stone, Weak Beer, Strong Beer, Herbal Liqueur. Object name ob_MARKTSTAND_STEINMETZ_WIRT. |  |
@@ -125,5 +125,5 @@ stateDiagram-v2
 ## Notes
 
 - RELOC in GOLDTL and GOLDDETL (0x00588840, 734 bytes). No GOLD row exists for this function.
-- The opened panels run inside the call. The states for them stand for the time the callee is on screen.
+- The opened panels run inside the call. Their states stand for the time the callee is on screen.
 - The numbers 0x92 to 0x97 and 0x2db are object type ids; the stall names in the labels are their English names in the game's text data (object name text id * 2 + 0x9a8). d2_OpenMarktstandPanel (RELOC in all editions) looks the stall object up with gm_QueryEntities(market object list, 1, 0, type) and runs d2_RunTradeInventoryPanel(building, 9) on it while sv_SelectedBuilding stays set. Which goods a stall carries is set in the code, not the data files: each of the 85 town goods rows of gm_ProducerInitDataTable (gm_ProducerInitDataTable:1-87) names its stall in the target field, and gm_UpdateMarketStockSlots:65-77 puts the good into that stall object (so this rests on its C body). The goods listed per state are a selection of those rows, named from the object prototype and text data. The amounts on offer are run time stock.

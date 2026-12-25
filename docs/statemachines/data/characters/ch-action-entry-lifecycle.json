@@ -173,7 +173,7 @@
         "ch_GetFreeQueueEntry",
         "ch_RemoveQueueEntry"
       ],
-      "doc": "A walk target outside the map removes the entry given as insert position instead of the new one. The new walk entry stays linked in the queue and will run, but the caller gets 0.",
+      "doc": "A walk target outside the map removes the entry given as insert position instead of the new one, which stays linked in the queue and will run, but the caller gets 0.",
       "src": "ch_InsertAction:64"
     },
     {

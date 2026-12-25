@@ -199,7 +199,7 @@
       "calls": [
         "gs_StartCourtTrial"
       ],
-      "doc": "The player presses accuse. The court trial starts, and the special close value 3 also closes the evidence overview behind this dialog.",
+      "doc": "The player presses accuse. The court trial starts, and the special close value 3 also closes the evidence overview behind.",
       "src": "d2_RunBeweiseDetailsTrialDialog:76"
     },
     {

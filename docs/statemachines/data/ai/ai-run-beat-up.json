@@ -63,7 +63,7 @@
     {
       "id": "ordered",
       "label": "Beating ordered",
-      "doc": "The beating is on its way (log tag 'pruegel'). The method's drive effects are scaled by the factor in the order."
+      "doc": "The beating is on its way (log tag 'pruegel'). The order's factor scales the method's drive effects."
     },
     {
       "id": "rejected",

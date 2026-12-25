@@ -38,7 +38,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | update | `box_active && alive && controllable && in_scene && inside` | In box | The player's rectangle covers this character, so it is marked. |  | `gm_GetEntityControlMask` `d3_UpdateObjectCameraTransform` `D3DXVec3Project` | `d3_UpdateSelectionBoxCharacters:71` |
-| 1 | any state | update | `box_active && alive` | Not in box | The mark is cleared first on every pass. It stays cleared for characters of other players, in other scenes or outside the rectangle. |  | `gm_GetEntityControlMask` | `d3_UpdateSelectionBoxCharacters:32` |
+| 1 | any state | update | `box_active && alive` | Not in box | Every pass first clears the mark. It stays cleared for characters of other players, in other scenes or outside the rectangle. |  | `gm_GetEntityControlMask` | `d3_UpdateSelectionBoxCharacters:32` |
 
 ## Events
 

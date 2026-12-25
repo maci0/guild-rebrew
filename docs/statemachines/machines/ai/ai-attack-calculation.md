@@ -4,7 +4,7 @@ Generated from [`data/ai/ai-attack-calculation.json`](../../data/ai/ai-attack-ca
 
 [Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md) / [Upkeep pass of a service master (Wache, Diebe, Raeuber)](ai-meister-upkeep.md) / [Duty choice of the guard master (Wache)](ai-wache-duty.md)
 
-ai_CalcAngriff prepares and launches a raid on a rival building over several calls. The master keeps one target (ai_target_entity_id). It first sends up to eight men to spy on it (Gebaeude-Spionage, action 0x40). Once a spy report on the target exists in the guard house and is good enough, and at least three men are free, it sends the attack (action 0x49) and forgets the target.
+ai_CalcAngriff prepares and launches a raid on a rival building over several calls. The master keeps one target (ai_target_entity_id). It first sends up to eight men to spy on it (Gebaeude-Spionage, action 0x40). Once the guard house has a good enough spy report on it and at least three men are free, it sends the attack (action 0x49) and forgets the target.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-attack-calculation)
 
@@ -42,8 +42,8 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| No target |  | initial | The guard master has no building in mind to raid. ai_target_entity_id is -1, and the next calculation looks for a rival building. |  |
-| Target chosen |  | normal | A rival building is stored as target; nothing has been sent yet or the last spy mission did not deliver a good report. |  |
+| No target |  | initial | The guard master has no building to raid. ai_target_entity_id is -1, and the next calculation looks for a rival building. |  |
+| Target chosen |  | normal | A rival building is stored as target; nothing has been sent yet or the last spy mission brought no good report. |  |
 | Spies under way |  | normal | Action 0x40 runs against the target. |  |
 | Attack launched |  | normal | Action 0x49 was sent. The target id is cleared, so the next calculation picks a new one. |  |
 
@@ -55,7 +55,7 @@ stateDiagram-v2
 | 1 | Spies under way | calc | `!target_valid` | No target | The target vanished while spies were out. | `msg = 0`<br>`ret = 0` | `gm_SearchTable67` | `0x00480c9c` |
 | 2 | No target | calc | `!candidate` | No target | No rival building qualifies. Only owned, enabled buildings of type category 0x13, 4 or 0x10 that are not the town's and not already under action 0x62 are considered. | `msg = 0`<br>`ret = 0`<br>returns `0` | `he_HasNoActiveAction0x62` | `0x00480f44` |
 | 3 | No target | calc |  | Target chosen | The most attractive rival building becomes the target. Attractive means: low protection level, a quarter with low values on the crime grid, and a rich owner with full stores; a random factor is mixed in. The same call goes on with the report test, so the return value is the one of the following step (1 for the usual spy mission); ret = 1 here stands for that case. | `msg = 0`<br>`ret = 1`<br>returns `1` | `gm_PosToStatsGrid` `gm_GetBuildingProtLevel` `gm_RandomMod` `gm_CalcOwnerAndStockValue` | `0x00480eb5` |
-| 4 | Target chosen | calc | `(!report \|\| !report_good) && !busy` | Spies under way | There is no usable spy report and no mission is running: up to eight free men are sent to spy ('spioniert bei'). The message is sent even when no free man is found; its member list is then all -1. | `msg = 0x40`<br>`ret = 1`<br>returns `1` | `gm_QueryEntities` `he_StartHandlungSearch` `cm_SendCopyEntityData` | `0x00481058` |
+| 4 | Target chosen | calc | `(!report \|\| !report_good) && !busy` | Spies under way | There is no usable spy report and no mission is running: up to eight free men are sent to spy ('spioniert bei'). The message goes out even with no free man; its member list is then all -1. | `msg = 0x40`<br>`ret = 1`<br>returns `1` | `gm_QueryEntities` `he_StartHandlungSearch` `cm_SendCopyEntityData` | `0x00481058` |
 | 5 | Target chosen | calc | `busy && (!report \|\| !report_good \|\| men >= 3)` | Target chosen | A mission against the target is already running ('hat schon eine Spionage laufen'); the master waits. | `msg = 0`<br>`ret = 1`<br>returns `1` | `he_StartHandlungSearch` `he_fn_Handlung` | `0x0048138d` |
 | 6 | Spies under way | calc | `busy && (!report \|\| !report_good \|\| men >= 3)` | Spies under way | The spies are still out, or the earlier mission is not finished ('hat aber noch eine Spionage nicht beendet'). | `msg = 0`<br>`ret = 1`<br>returns `1` | `he_StartHandlungSearch` `he_fn_Handlung` | `0x0048138d` |
 | 7 | Spies under way | calc | `!report \|\| !report_good` | Spies under way | The spies are back but the report is missing or too poor: they are sent again. | `msg = 0x40`<br>`ret = 1`<br>returns `1` | `gm_RandomMod` `cm_SendCopyEntityData` | `0x00481058` |
@@ -94,7 +94,7 @@ stateDiagram-v2
 
 - ai_CalcAngriff: GOLDTL 0x00480c60, 1861 bytes. The whole native body was read and agrees with the C: scoring, report quality test (byte +0x37 below gm_RandomMod(50) + 50 means spy again), limits of 8 and 3 men, message kinds and the places that write ai_target_entity_id (0x00480f06 sets it, 0x0048134d clears it).
 - When no rival building qualifies at all, the original reads the id through a null pointer at 0x00480f06 and would crash. A town normally has rival buildings, so the case stays hidden. The model shows it as 'no target'.
-- After choosing a new target the function continues in the same call with the report test; the model stops at 'targeted' and needs a second event for the spy mission.
+- After choosing a new target the same call continues with the report test; the model stops at 'targeted' and needs a second event for the spy mission.
 - The attack is only sent, and the target only cleared, when at least one man was found. Otherwise the function returns 1 without a message (0x00481395). The spy message has no such test and is sent with an empty member list (0x0048113b).
 - With a good report the free-men test (men < 3, return 0 at 0x0048117e) runs before the search for running missions, so a running mission only yields 1 when the men suffice.
 - Action 0x62, whose targets are skipped in the scan, is HE_SCHUTZGELD (protection money). he_HasNoActiveAction0x62 rejects a building while such an action names it (+0xb0) and its field +0xb8 is 1.

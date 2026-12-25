@@ -4,7 +4,7 @@ Generated from [`data/game-core/gm-head-set-icon-cache.json`](../../data/game-co
 
 [Atlas](../../README.md) / [game-core](README.md) / [All systems of the game](../app/game-systems.md) / [World records overview](game-core-overview.md) / [Game world tables lifecycle](gm-world-tables-lifecycle.md) / [Character name table lifecycle](gm-head-icon-table.md)
 
-Each head set (a character model name such as handwerker_MANN) caches the indexes of up to four portrait icons in head[0..3]. The static tables start every slot at 255. The first lookup searches the head icon table for <base>_HEAD<i>_<kind>_ICON.bmp and stores the hits; a portrait then picks one of the found icons by the character's seed. A set whose first icon is missing stays at 255 and is searched again on every lookup.
+Each head set (a character model name such as handwerker_MANN) caches the indexes of up to four portrait icons in head[0..3]. The static tables start every slot at 255. The first lookup searches the head icon table for <base>_HEAD<i>_<kind>_ICON.bmp and stores the hits; a portrait then picks one by the character's seed. A set whose first icon is missing stays at 255 and is searched again on every lookup.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/gm-head-set-icon-cache)
 
@@ -46,7 +46,7 @@ stateDiagram-v2
 | 1 | head[0] = 255 | resolve |  | Searching icon names | Head set selection starts the search. This routine tries the long name first and the short name second for every head. |  |  | `gm_ResolveHeadSetIcons:11` |
 | 2 | Searching icon names | automatic | `found_count > 0` | head[0] < 255 | At least the first head icon exists, so the set is marked as resolved with its found icons. | `head0 = 0`<br>`n = found_count` |  | `ch_AssignHeadIcon:76` |
 | 3 | Searching icon names | automatic | `found_count == 0` | head[0] = 255 | The first head icon is missing, so the set stays unresolved and is searched again next time; a portrait request then gets the default portrait 0x639 (ch_AssignHeadIcon:92). | `head0 = 255`<br>`n = 0`<br>`icon = 0x639` |  | `ch_AssignHeadIcon:70` |
-| 4 | head[0] < 255 | lookup | `n > 0` | head[0] < 255 | The person gets one of the cached faces, chosen by his seed. The model shows table index head[seed % n]; the action uses the slot number as a stand-in for that index. | `icon = 0x639 + seed % n` |  | `ch_AssignHeadIcon:88` |
+| 4 | head[0] < 255 | lookup | `n > 0` | head[0] < 255 | The person's seed chooses one of the cached faces. The model shows table index head[seed % n]; the action uses the slot number as a stand-in for that index. | `icon = 0x639 + seed % n` |  | `ch_AssignHeadIcon:88` |
 | 5 | head[0] < 255 | resolve |  | head[0] < 255 | The icons are already known, so nothing is searched. |  |  | `gm_ResolveHeadSetIcons:12` |
 
 ## Events
@@ -75,7 +75,7 @@ stateDiagram-v2
 
 ## Notes
 
-- The searching state resolves in the same call; in the code the outcome is just the value left in head[0] after the loop over four heads (ch_AssignHeadIcon:66-80, gm_ResolveHeadSetIcons:21-42). Heads 1 to 3 are resolved in the same call; only head 0 decides whether the next call returns early.
+- The searching state resolves in the same call; in the code the outcome is just the value left in head[0] after the loop over four heads (ch_AssignHeadIcon:66-80, gm_ResolveHeadSetIcons:21-42). Heads 1 to 3 are resolved too; only head 0 decides whether the next call returns early.
 - ch_AssignHeadIcon sets head[0] = 0 before the loop (ch_AssignHeadIcon:64) and then overwrites it with 255 or the found index, so 0 is never left as a marker.
 - After a lookup that ends unresolved, ch_AssignHeadIcon still counts leading slots that are not 255 (ch_AssignHeadIcon:82-86); with head[0] = 255 that count is 0 and the figure gets icon 0x639 (ch_AssignHeadIcon:92).
 - ch_AssignHeadIcon has a second path, used when the figure has a model and gm_HeadIconEntries exists: it searches the model's mesh names for kopf or head and uses <mesh>_ICON.bmp directly (ch_AssignHeadIcon:12-46); that path does not touch the head set cache. If no mesh icon matches, the figure gets 0x639 (ch_AssignHeadIcon:92) and the head set is not consulted. A model in the first universe (d3_Universes) returns without setting an icon.

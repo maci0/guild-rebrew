@@ -4,7 +4,7 @@ Generated from [`data/ai/ai-run-buy-object.json`](../../data/ai/ai-run-buy-objec
 
 [Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md) / [AI decision: choose and run one method](ai-decision-cycle.md)
 
-Executes method 0x0b, the generic prerequisite 'get me this item'. The second order says for whom (an inventory record, a building or a person), the first which goods type and how many. When the purchase was requested by the guild upgrade method (field d == 0x39) the price is paid from the buyer's home treasury and the routine answers as method 0x39.
+Executes method 0x0b, the generic prerequisite 'get me this item'. The second order says for whom (an inventory record, a building or a person), the first which goods type and how many. For the guild upgrade method (field d == 0x39) the buyer's home treasury pays the price and the routine answers as method 0x39.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-run-buy-object)
 

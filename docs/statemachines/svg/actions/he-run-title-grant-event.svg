@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1471 632" width="1471" height="632" role="img" aria-labelledby="t d" data-machine="he-run-title-grant-event" data-key="368f4f607f80" data-body="0 74 1471 558">
-<title id="t">Title grant announcement (Titel = title)</title><desc id="d">Runs action kind 105 on the client of the receiving house only. Announces a new title or citizenship of character f_b0 in a popup with speech (and a fanfare when the character is the player's own), applies the title byte once if the character is the player's own, and frees the record when the player confirms. Read from native code. Kind 0x69 is HE_TITEL_VERGABE (granting of a title) in he_ActionNames.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1471 632" width="1471" height="632" role="img" aria-labelledby="t d" data-machine="he-run-title-grant-event" data-key="5f0fc0519b38" data-body="0 74 1471 558">
+<title id="t">Title grant announcement (Titel = title)</title><desc id="d">Runs action kind 105 (0x69, HE_TITEL_VERGABE, granting of a title, in he_ActionNames) on the client of the receiving house only. Announces a new title or citizenship of character f_b0 in a popup with speech, frees the record when the player confirms and, when the character is the player's own, plays a fanfare and applies the title byte once. Read from native code.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

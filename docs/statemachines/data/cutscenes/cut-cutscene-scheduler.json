@@ -201,7 +201,7 @@
         "gm_AddTime"
       ],
       "src": "cut_UpdateCutscenes:25",
-      "doc": "Somebody is still busy in another scene. The event moves by half an hour, and by nine more hours if that would be at night."
+      "doc": "Somebody is still busy in another scene. The event moves by half an hour, plus nine hours if that would be at night."
     },
     {
       "from": "owner-check",

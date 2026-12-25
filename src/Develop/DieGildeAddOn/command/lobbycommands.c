@@ -388,13 +388,11 @@ int lb_HandleEntitySync(int player, int msg)
 		*(char*) msg = 2;
 		return (srv_PutConnSCommand((unsigned int*) player, (unsigned char*) msg) == -1) ? -1 : 0;
 	}
-	/* Reading msg into message before the counters emits the target's schedule:
-	 * the reload (`mov edx,[esp+0x14]`) first, then `xor ecx,ecx` and the
-	 * table constant, then the two edx-relative reads.  A volatile pin on
-	 * msg holds the reload in place but drags both edx-relative reads ahead
-	 * of the constants (152/163); a plain read lets msvc6 sink them past the
-	 * constants, which is what the target does.  `while` rather than
-	 * `do/while` gives the single-compare loop with the `jl` back-edge. */
+	/* Reading msg into message before the counters emits the target's schedule: the reload (`mov
+	 * edx,[esp+0x14]`), then `xor ecx,ecx` and the table constant, then the two edx-relative reads.
+	 * A volatile pin on msg holds the reload in place but drags both edx-relative reads ahead of
+	 * the constants (152/163); a plain read lets msvc6 sink them past the constants, as in the
+	 * target. `while`, not `do/while`, gives the single-compare loop with the `jl` back-edge. */
 	message = (char*) msg;
 	i = 0;
 	tab = (int) srv_ConnectionSlots + 4;

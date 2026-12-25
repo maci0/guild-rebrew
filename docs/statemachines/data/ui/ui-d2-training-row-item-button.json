@@ -5,7 +5,7 @@
   "parent": "ui-d2-training-row",
   "subsystem": "ui",
   "kind": "lifecycle",
-  "summary": "Lifetime of one of the six item amount buttons of a training row. A button appears for each Objekt (item) type in the unit's inventory and is destroyed when the unit no longer holds that type.",
+  "summary": "Lifetime of one of a training row's six item amount buttons. A button appears for each Objekt (item) type in the unit's inventory and is destroyed when the unit no longer holds it.",
   "stateVar": "d2_TrainingRows[i].item[j].objekt_id",
   "sources": [
     {
@@ -76,7 +76,7 @@
     {
       "id": "shown",
       "label": "Button for an item type",
-      "doc": "The unit holds an item of this type and the player can set an amount of it. The field element sits at (j * 0x36 + 0x50, i * 0x78 + 0x28) with resource type + 0xdf and style 10."
+      "doc": "The unit holds an item of this type and the player can set its amount. The field element sits at (j * 0x36 + 0x50, i * 0x78 + 0x28) with resource type + 0xdf and style 10."
     }
   ],
   "transitions": [

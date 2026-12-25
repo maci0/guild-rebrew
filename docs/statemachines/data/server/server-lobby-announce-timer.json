@@ -5,7 +5,7 @@
   "parent": "server-lobby-loop",
   "subsystem": "server",
   "kind": "fsm",
-  "summary": "Decides when the lobby loop broadcasts the session record. A broadcast goes out when more than 3000 ms passed since the last one, and once more in the pass that completes the lobby.",
+  "summary": "The lobby loop broadcasts the session record when more than 3000 ms passed since the last broadcast, and once more in the pass that completes the lobby.",
   "stateVar": "last_announce_tick (local of ServerMainThread)",
   "sources": [
     {

@@ -25,10 +25,10 @@ dev = [
 
 [tool.uv]
 package = false
-# Qualified wheels are CPython 3.15 on four platform tuples. Other interpreters,
-# including PyPy 3.15, and other Python versions or platforms keep Rebrew's
-# source archive. Markers cannot see musl or free-threading, so those hosts
-# are not qualified and this is not a generic ABI guarantee.
+# Qualified wheels are CPython 3.15 on four platform tuples. Other interpreters
+# (including PyPy 3.15), Python versions and platforms keep Rebrew's source
+# archive. Markers cannot see musl or free-threading, so those hosts are not
+# qualified and this is not a generic ABI guarantee.
 override-dependencies = [
   "python-flirt @ https://github.com/maci0/lancelot/releases/download/python-flirt-v0.10.2-relumea.1/python_flirt-0.10.2%2Brelumea.1-cp315-cp315-manylinux_2_28_x86_64.whl#sha256=d5ba895cf144a69be1e93d7ff6edecd403660a9b544d1050c3e024569e9a055a ; implementation_name == 'cpython' and python_version == '3.15' and sys_platform == 'linux' and platform_machine == 'x86_64'",
   "python-flirt @ https://github.com/maci0/lancelot/releases/download/python-flirt-v0.10.2-relumea.1/python_flirt-0.10.2%2Brelumea.1-cp315-cp315-manylinux_2_28_aarch64.whl#sha256=2030d1ebcf94e9fac4684821a7b14b65c06e5ded514eeeca42679299bba2a50c ; implementation_name == 'cpython' and python_version == '3.15' and sys_platform == 'linux' and platform_machine == 'aarch64'",
@@ -77,30 +77,28 @@ line-length = 100
 
 [tool.ruff.lint]
 # Every group below passes on scripts+tests (verified with
-# `ruff check --select <group>` plus the full select). S is enabled with the
-# subprocess and assert uses below scoped per-file: these are local dev
-# scripts and tests driving trusted local tools, not shipped code, so the
-# calls stay but a new unscoped use fails. DOC is on (the individual
-# stable D rules below); the preview-only D rules stay off.
+# `ruff check --select <group>` plus the full select). S is on, with the
+# subprocess and assert uses scoped per-file below: these local dev scripts
+# and tests drive trusted local tools and are not shipped, so the calls stay
+# but a new unscoped use fails. DOC is on (the individual stable D rules
+# below); the preview-only D rules stay off.
 # Still off, with sites counted at probe time: D103 (docstrings on
 # public functions), FBT001/FBT002, COM812 (231 sites),
 # PLC0415, PLR2004 (magic values are idiomatic here: exit codes,
 # argv indices, column limits), T201 (scripts print by design).
 # D203/D213 stay off: they conflict with the tree's D212 summary style.
 # The PLC/PLR singles, COM818/COM819, D204/D206/D207/D208/D418/D419 and
-# T203 above were probed with `--extend-select` (zero findings).
-# D101/PERF401 pass (9 class docstrings + 12 extend sites fixed at
-# enable time, verified with `ruff check --select PERF401,D101`).
-# PERF101/PERF203 pass outright (verified with
-# `--extend-select PERF101,PERF203`); PERF is now complete.
-# D205/D209/D401/D403/D413 pass (11 docstring-shape sites fixed at enable).
-# PLR0904/PLR0914/PLR0916/PLR1702 are preview-only; selecting them without
-# `preview = true` would silently do nothing, so they stay unselected.
-# Probed: they fail tree-wide (79 errors), so not a clean upgrade.
-# PLR5501/PLR1714 pass (3 elif sites + 1 merged comparison fixed at enable
-# time); other PLR rules sit at ceilings equal to current maxima below
-# (ratchet: lower a ceiling when a function shrinks; a new violation above
-# it fails). D212 is the tree's docstring-summary style; D213 conflicts.
+# T203 had zero findings with `--extend-select`.
+# D101/PERF401 pass (9 class docstrings + 12 extend sites fixed when enabled,
+# verified with `ruff check --select PERF401,D101`).
+# PERF101/PERF203 passed unchanged (verified with
+# `--extend-select PERF101,PERF203`); PERF is complete.
+# D205/D209/D401/D403/D413 pass (11 docstring-shape sites fixed when enabled).
+# PLR0904/PLR0914/PLR0916/PLR1702 stay unselected: they are preview-only,
+# silently do nothing without `preview = true`, and fail tree-wide (79 errors).
+# PLR5501/PLR1714 pass (3 elif sites + 1 merged comparison fixed when enabled);
+# other PLR rules have ceilings at the current maxima below (lower a ceiling
+# when a function shrinks; a new violation above it fails).
 select = [
   "E", "F", "W", "I", "UP", "B", "SIM",
   "A", "AIR", "ANN", "ARG", "ASYNC", "BLE", "C4", "C901", "COM818", "COM819", "DJ", "DTZ",
@@ -113,10 +111,9 @@ select = [
   "D205", "D209", "D300", "D301", "D400", "D401", "D402", "D403", "D404", "D405", "D406", "D407", "D413",
   "D408", "D409", "D410", "D411", "D412", "D414", "D415", "D416", "D417", "D418", "D419",
 ]
-# E501 is on at the cap (100). The 14 files below carry legacy lines over
-# it (89 sites, verified isolated at line-length 100); scoped per-file so
-# new files and rewrapped ones are held to the cap. Remove a file's entry
-# once its lines are rewrapped.
+# E501 is on at the cap (100). The 14 files below have legacy lines over it
+# (89 sites, verified isolated at line-length 100); all others are held to the
+# cap. Remove a file's entry once its lines are rewrapped.
 ignore = []
 # Ceilings at current maxima: new violations above them fail; lower when
 # functions shrink. PLR2004 stays off (see above).
@@ -128,20 +125,18 @@ max-statements = 467
 max-args = 11
 max-positional-args = 11
 max-returns = 18
-# TC passes outright on scripts+tests (verified with `ruff check --select TC`);
-# the former tests/test_gate.py TC002 scoped ignore is gone with it.
+# TC passes on scripts+tests (verified with `ruff check --select TC`), so
+# tests/test_gate.py no longer needs its scoped TC002 ignore.
 # C4, FA, N, PT, TRY002 and the RUF006-RUF071 singles above pass on
 # scripts+tests (verified with `ruff check --select`); N802/T019-era sites
-# were fixed at enable time. PT018 (composite assertions) stays scoped
-# per-file below (only files with sites): those sites assert related
-# fields of one object together, where splitting would repeat the lookup.
-# S101 on tests/** is by design (tests assert); script S603/S607 are
-# listed per file with sites, not as a scripts/** blanket.
-# Tests assert by design; the scripts sites are internal invariant checks on
-# already-validated local inputs (type_records.py narrows JSON shapes,
-# type_messages.py checks its own generated tables). Local tooling shells out
-# to git/rebrew/clang/uv with fixed argv and no shell, so S603/S607 stay
-# scoped to those trees instead of silencing the category everywhere.
+# were fixed when enabled. PT018 (composite assertions) is ignored only in
+# files with sites: those assert related fields of one object together, where
+# splitting would repeat the lookup.
+# S101: tests assert by design; the scripts sites are internal invariant checks
+# on already-validated local inputs (type_records.py narrows JSON shapes,
+# type_messages.py checks its own generated tables). S603/S607: local tooling
+# runs git/rebrew/clang/uv with fixed argv and no shell; ignored only in
+# files with sites, not across scripts/**.
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S101"]
 "tests/test_build_modes.py" = ["PT018", "S607"]
@@ -182,10 +177,9 @@ extra-paths = ["scripts"]
 [tool.ty.rules]
 # Every invocation passes `--error-on-warning`, so warnings block like
 # errors (ty has no strict-mode flag). All warn/ignore-default rules are
-# promoted to "error" except three probed failing today:
+# "error" except three that fail today; enable each once its sites are fixed:
 # truthiness-test-of-none-union (40 sites), unsound-assignment (6) and
-# unsound-return (8) -- enable each once its sites are fixed. Untyped
-# defs are already covered: ruff ANN is selected.
+# unsound-return (8). Ruff ANN covers untyped defs.
 redundant-condition-strict = "error"
 ambiguous-protocol-member = "error"
 blanket-ignore-comment = "error"
@@ -240,21 +234,20 @@ unsound-yield = "error"
 [tool.ty.src]
 include = ["scripts", "tests"]
 
-# Black is the sole Python formatter; ruff governs lint/import order
-# only (`ruff format` would be a second formatter disagreeing with
-# black, so it is never wired into any gate). Keep both caps at 100.
+# Black is the sole Python formatter; ruff only lints and orders imports
+# (`ruff format` disagrees with black, so no gate runs it). Keep both caps at 100.
 [tool.black]
 target-version = ["py315"]
 line-length = 100
 
-# Import sorting is ruff's `I` rules above; no separate isort dep/config.
+# Ruff's `I` rules above sort imports; no isort dep/config.
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra --durations=10 -n auto --dist loadfile"
 # -ra prints each skip outside the summary count, so a skip whose
 # condition holds in every gate names itself in the run output.
-# Slowest 10 only by default: `--durations=0` listed every test and
-# buried failures under ~500 lines. Pass --durations=0 for the full list.
+# Slowest 10 only: `--durations=0` lists every test and buries failures
+# under ~500 lines.
 # -n auto: one xdist worker per CPU. --dist loadfile keeps each test file on
 # one worker: test_build_modes.py writes a probe into docs/ that its sibling
 # doc scans read. (loadgroup marks are a no-op on pytest 9.2 + xdist 3.8:

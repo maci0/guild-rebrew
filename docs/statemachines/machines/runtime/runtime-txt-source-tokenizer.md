@@ -75,7 +75,7 @@ stateDiagram-v2
 | 6 | Text read, ';' expected | semicolon | `entries >= 0x4800` | Scan aborted | The entry table is full. "Zuviele Textenums!" (too many text enums) is shown. | `err = 3` | `MessageBoxA` `m_FreeTracked` | `0x0042cc9b` |
 | 7 | Text read, ';' expected | semicolon |  | Between entries | The entry is complete and counted. | `pending = 0`<br>`entries++` |  | `0x0042ccbc` |
 | 8 | Between entries | semicolon | `entries >= 0x4800` | Scan aborted | The entry table is full also for an empty entry. "Zuviele Textenums!" (too many text enums) is shown. | `err = 3` | `MessageBoxA` `m_FreeTracked` | `0x0042cc9b` |
-| 9 | Between entries | semicolon |  | Between entries | A ';' without a text in front of it still adds an entry under the current label and counts it. Its text stays empty. | `entries++` |  | `0x0042cbf1` |
+| 9 | Between entries | semicolon |  | Between entries | A ';' without a text before it still adds and counts an entry under the current label, with empty text. | `entries++` |  | `0x0042cbf1` |
 | 10 | Text read, ';' expected | underscore |  | Scan aborted | A new label starts although the previous text has no ';'. The box says "Syntax error in file %s in line %i: missing ';'". | `err = 1` | `sprintf` `MessageBoxA` `m_FreeTracked` | `0x0042d160` |
 | 11 | Between entries | underscore | `labels_full` | Scan aborted | Too many labels: "Zuviele Label! Zeile:%i" is shown and the compile ends. | `err = 5` | `sprintf` `MessageBoxA` `m_FreeTracked` | `0x0042d1d7` |
 | 12 | Between entries | underscore |  | Between entries | A label name is read and becomes the id of the following text. |  |  | `0x0042c615` |

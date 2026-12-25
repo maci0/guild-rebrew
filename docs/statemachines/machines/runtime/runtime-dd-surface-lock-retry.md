@@ -4,7 +4,7 @@ Generated from [`data/runtime/runtime-dd-surface-lock-retry.json`](../../data/ru
 
 [Atlas](../../README.md) / [runtime](README.md) / [All systems of the game](../app/game-systems.md) / [Runtime services overview](runtime-overview.md)
 
-GOLD edition only. dd_LockPrimarySurface locks a DirectDraw surface for direct pixel access. When DirectDraw answers that the surface memory was lost (0x887601c2, which happens after the player switches away from the full screen game), the surface is restored and the lock is tried again.
+GOLD edition only. dd_LockPrimarySurface locks a DirectDraw surface for direct pixel access. When DirectDraw reports the surface memory as lost (0x887601c2, which happens after the player switches away from the full screen game), the surface is restored and the lock retried.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/runtime-dd-surface-lock-retry)
 
@@ -76,6 +76,6 @@ stateDiagram-v2
 
 ## Notes
 
-- The loop has no retry limit. It ends when Lock succeeds, when Restore fails or when Lock fails for another reason.
+- The loop has no retry limit. It ends when Lock succeeds, Restore fails or Lock fails for another reason.
 - Lock and Restore are virtual calls through slots 25 and 27 of the surface interface (dd_LockPrimarySurface:13, dd_LockPrimarySurface:17).
-- Only GOLD and GOLDDE have a row for the function. It is called by the software viewport clear and the surface lock (dd_PresentDrawingBuffer:24, dd_LockDrawingBuffer:27).
+- Only GOLD and GOLDDE have a row for the function. The software viewport clear and the surface lock call it (dd_PresentDrawingBuffer:24, dd_LockDrawingBuffer:27).

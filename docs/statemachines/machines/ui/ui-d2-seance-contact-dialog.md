@@ -51,7 +51,7 @@ stateDiagram-v2
 | --- | --- | --- |
 | `enter` | d2_RunFriedhofSeanceMenu(building) | In the GOLD edition the player stands at the seance spot of a graveyard. |
 | `click-seance` | Click contact_SEANCE | The player clicks the seance hot spot. |
-| `loop-end` | main_RunFrameLoop returns 0 | The shared frame loop returns 0, which ends the menu. What ends it is decided inside main_RunFrameLoop and is not visible in this function. |
+| `loop-end` | main_RunFrameLoop returns 0 | The shared frame loop returns 0, which ends the menu. The cause is decided inside main_RunFrameLoop and is not visible here. |
 
 ## Variables
 
@@ -67,5 +67,5 @@ stateDiagram-v2
 
 ## Notes
 
-- d2_RunFriedhofSeanceMenu: GOLD 0x00587960, GOLDDE 0x005876a0, GOLDTL 0x0058ff00 and GOLDDETL 0x00575bc0, 95 bytes each. The string at GOLD 0x62a83c reads contact_SEANCE in the GOLD listing. The text id comes from GOLD 0x144a764.
+- d2_RunFriedhofSeanceMenu: GOLD 0x00587960, GOLDDE 0x005876a0, GOLDTL 0x0058ff00 and GOLDDETL 0x00575bc0, 95 bytes each. The GOLD listing has contact_SEANCE at 0x62a83c. The text id comes from GOLD 0x144a764.
 - The seance itself is modelled in ui-d2-seance-action.

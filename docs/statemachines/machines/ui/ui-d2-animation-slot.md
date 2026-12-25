@@ -41,7 +41,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Slot empty |  | initial | No animation object is bound to the slot. |  |
 | Playing |  | normal | The slot shows frame after frame. |  |
-| Stopped |  | normal | The frame index is negative. The slot keeps its animation but is skipped. In GOLDTL the stop branches reset the shown frame to 0, so the first picture of the strip stays on screen. |  |
+| Stopped |  | normal | The frame index is negative. The slot keeps its animation but is skipped. In GOLDTL the stop branches reset the shown frame to 0, so the strip's first picture stays on screen. |  |
 
 ## Transitions
 

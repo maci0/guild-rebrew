@@ -41,7 +41,7 @@ stateDiagram-v2
 | 0 Everything live | `0` | initial | The current scene is fully usable: object render banks and floor geometry are in memory. |  |
 | 1 Object banks released | `1` | normal | Object banks are marked released. In GOLD the per-object render banks were freed and must be inflated again before drawing; GOLDTL and GOLDDETL free nothing for this bit (they only release the terrain surfaces when a floor exists, whatever the argument). |  |
 | 2 Floor buffers released | `2` | normal | The floor (terrain) geometry is marked released. GOLD freed the floor geometry buffers; GOLDTL and GOLDDETL call d3_UniverseCleanupNoop and release the terrain surfaces. |  |
-| 3 Objects and floor released | `3` | normal | Both groups are marked released, the state of a scene that is parked in the background. What was really freed depends on the edition (see s1 and s2). |  |
+| 3 Objects and floor released | `3` | normal | Both groups are marked released, the state of a scene parked in the background. What was really freed depends on the edition (see s1 and s2). |  |
 | Store new value |  | choice | Transient point where the freshly computed flag value picks one of the four flag states. |  |
 
 ## Transitions
@@ -84,6 +84,6 @@ stateDiagram-v2
 
 ## Notes
 
-- The value is saved per context at slot +0x3d8 and restored by d3_SelectSceneContext (d3_SelectSceneContext:31,150).
+- The value is saved per context at slot +0x3d8 and restored by d3_SelectSceneContext (d3_SelectSceneContext:31,146).
 - Both calls format a debug line ('du ...' and 'iu ...') into a local buffer that is never printed.
 - d3_InflateObject (GOLD 0x0043dbc0) is only referenced as a callee. Its body was not used as evidence.

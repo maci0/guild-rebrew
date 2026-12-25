@@ -192,7 +192,7 @@
         "cm_GetCommandStatus",
         "cm_StepCommandQueue"
       ],
-      "doc": "The player confirms. 8 points are deducted (not awaited), then the spouse links of both partners are cleared and 8 percent of the wealth goes to the spouse; these three requests are each awaited before the next one is sent.",
+      "doc": "The player confirms. 8 points are deducted (not awaited), then the spouse links of both partners are cleared and 8 percent of the wealth goes to the spouse; each of these three requests is awaited before the next.",
       "src": "d2_RunDivorceAction:63"
     },
     {

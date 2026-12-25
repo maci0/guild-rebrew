@@ -90,7 +90,7 @@
     {
       "id": "setup",
       "label": "Set up search",
-      "doc": "The grid constants, the start node and the goal node are prepared and a new search generation number marks visited nodes.",
+      "doc": "The grid constants, start node and goal node are prepared; a new search generation number marks visited nodes.",
       "kind": "choice"
     },
     {

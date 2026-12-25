@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-zigeuner-blutrache-dialog.json`](../../data/ui/ui
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md)
 
-Lets the player name a victim (card 0) and up to four people to set against the victim (cards 1 to 4). The action point cost grows with the role level of each chosen person. The form redraws when a card changes and every 140 game ticks.
+Lets the player name a victim (card 0) and up to four people to set against them (cards 1 to 4). The action point cost grows with each chosen person's role level. The form redraws when a card changes and every 140 game ticks.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-zigeuner-blutrache-dialog)
 

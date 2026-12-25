@@ -41,7 +41,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Queued, not yet checked |  | initial | A command has arrived but it is not yet known whether its attachment is complete. |  |
-| Chain incomplete |  | normal | Pieces of the attachment are still on their way. The command must wait so that it never runs with half of its data. The command stays in the queue and is tested again on the next pass. |  |
+| Chain incomplete |  | normal | Pieces of the attachment are still on their way. The command must wait in the queue so that it never runs with half of its data, and is tested again on the next pass. |  |
 | Complete, no chain |  | normal | The command has no attachment and can run as it is. |  |
 | Complete, chain present |  | normal | Every piece of the attachment has arrived. |  |
 | Ready for dispatch |  | final | The command and its full attachment are available to the handler. With a chain, cm_ReassembledCommandLen holds the payload length and every used fragment has type 0 and a cleared link. |  |

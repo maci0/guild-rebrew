@@ -152,7 +152,7 @@
     {
       "id": "d3-engine-init",
       "label": "3D engine initialized flag",
-      "doc": "d3_Init brings the 3D engine up once the device exists and sets d3_Initialized; d3_Shutdown clears it. Rendering and scene update entry points test the flag before doing any work.",
+      "doc": "d3_Init brings up the 3D engine once the device exists and sets d3_Initialized; d3_Shutdown clears it. Rendering and scene update entry points test it before any work.",
       "machine": "d3-engine-init"
     },
     {
@@ -182,13 +182,13 @@
     {
       "id": "dd-gold-display-mode-setup",
       "label": "Display mode setup",
-      "doc": "GOLD sets up the screen once at 3D engine start: it picks a plain GDI window, a DirectDraw window or exclusive fullscreen, creates the surfaces for that choice and works out the pixel layout.",
+      "doc": "GOLD sets up the screen once at 3D engine start: it picks a plain GDI window, a DirectDraw window or exclusive fullscreen, creates its surfaces and works out the pixel layout.",
       "machine": "dd-gold-display-mode-setup"
     },
     {
       "id": "dd-display-mode-release",
       "label": "Display mode teardown",
-      "doc": "Gold only: the display layer keeps a mode number at 0x14635ac. dd_ReleaseDisplayResources first steps an active mode down to its released base mode (4 to 3, 2 to 1) and then frees what that base mode owns: COM objects for the DirectDraw based modes 3 and 1, a GDI object for mode 0.",
+      "doc": "Gold only: the display layer keeps a mode number at 0x14635ac. dd_ReleaseDisplayResources first steps an active mode down to its released base mode (4 to 3, 2 to 1), then frees what that owns: COM objects for the DirectDraw based modes 3 and 1, a GDI object for mode 0.",
       "machine": "dd-display-mode-release"
     },
     {
@@ -351,6 +351,6 @@
     }
   ],
   "notes": [
-    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+    "A map of the parts below, showing what activates each. Parts that run independently of each other can be active at the same time in the game; the map follows one at a time."
   ]
 }

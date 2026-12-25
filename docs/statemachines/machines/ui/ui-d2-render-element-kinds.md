@@ -58,7 +58,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Between controls |  | initial | The renderer walks all controls in z order, back to front. Each control that is in use (+0x04), not hidden (+0x48) and whose owner (+0x50) does not suppress drawing (+0x198) is handed to its draw routine. |  |
-| Which kind of control? |  | choice | The clip rectangle is set to the control's rectangle cut down by the rectangles of all enclosing windows. A pending tooltip of a previous window group is drawn first. The control kind selects the draw routine through a jump table. |  |
+| Which kind of control? |  | choice | The clip rectangle is the control's rectangle cut down by those of all enclosing windows. A pending tooltip of a previous window group is drawn first. The control kind selects the draw routine through a jump table. |  |
 | Picture |  | normal | Kind 1: a picture. It is drawn normal, highlighted, dimmed or scaled depending on the control's mode and flags. |  |
 | Animation |  | normal | Kind 4: an animated picture. The animation slot draws its current frame. |  |
 | Picture button |  | normal | Kinds 5 and 8: a button made of a picture with an optional caption. With flag mask 1 in +0x1d0 it is drawn highlighted while the mouse is over it or its +0x38 value is set (0x0046a583..0x0046a5a9), dimmed while disabled, and with a dimmed fill and a percent label while its progress value (+0x1f4) is nonzero. A button under the mouse with tooltip text registers its tooltip. |  |
@@ -116,7 +116,7 @@ stateDiagram-v2
 ## Sub-machines
 
 - [Full screen backdrop picture](ui-d2-backdrop-resource.md): One full screen backdrop picture (main menu, loading screen, credits, lobby, round summary) drawn behind all GUI elements. Setting a backdrop releases the previous one and takes a reference on the new resource; clearing the screen drops it.
-- [Label first draw mode](ui-d2-label-redraw-mode.md): A text label has a mode value: 0 or less hides it, 2 marks a label that was just created or changed, 1 a label that was already drawn once. The renderer turns 2 into 1 when it draws the label.
+- [Label first draw mode](ui-d2-label-redraw-mode.md): Mode value of a text label: 0 or less hides it, 2 marks it as just created or changed, 1 as already drawn once. The renderer turns 2 into 1 when it draws the label.
 
 ## Notes
 

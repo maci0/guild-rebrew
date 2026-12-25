@@ -88,7 +88,7 @@
     {
       "id": "pool-full",
       "label": "No free command node, returns 1",
-      "doc": "A packet arrived but there was no memory to keep it. The connection is given up. cm_EnqueueCommand closes the connection in this case."
+      "doc": "A packet arrived but there was no memory to keep it, so cm_EnqueueCommand closes the connection."
     }
   ],
   "transitions": [

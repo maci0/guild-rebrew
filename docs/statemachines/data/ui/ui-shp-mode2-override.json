@@ -133,7 +133,7 @@
         "ret = 1"
       ],
       "src": "shp_ShowShapeFromBankMode2:28",
-      "doc": "The shape is drawn and gets its own mode back, so later draws look normal. The saved mode byte is written back and the call returns 1."
+      "doc": "The shape is drawn and its saved mode byte written back, so later draws look normal. The call returns 1."
     }
   ],
   "notes": [

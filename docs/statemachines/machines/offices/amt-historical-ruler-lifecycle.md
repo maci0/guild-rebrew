@@ -4,7 +4,7 @@ Generated from [`data/offices/amt-historical-ruler-lifecycle.json`](../../data/o
 
 [Atlas](../../README.md) / [offices](README.md) / [All systems of the game](../app/game-systems.md) / [Offices and court overview](offices-overview.md)
 
-The two ruler slots (roles 0x26 and 0x27) are filled from a list of historical persons. When a slot is empty and the start year of the next entry is reached a ruler character is created. He is removed and killed when the end year of the current entry is reached. A ruler who dies earlier frees the slot at once.
+The two ruler slots (roles 0x26 and 0x27) are filled from a list of historical persons. When a slot is empty and the next entry's start year is reached a ruler character is created. He is removed and killed when the current entry's end year is reached. A ruler who dies earlier frees the slot at once.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/amt-historical-ruler-lifecycle)
 
@@ -38,7 +38,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Slot empty |  | initial | Slot holder is -1. |  |
-| Ruler character requested |  | normal | The game waits for the character that will play the next historical ruler. cm_RequestAllocSpieler asks for character type 0x15 (slot 0x26) or 0x16 (slot 0x27), the historical entry id, and an age of 25 to 32. |  |
+| Ruler character requested |  | normal | The game waits for the next historical ruler's character. cm_RequestAllocSpieler asks for character type 0x15 (slot 0x26) or 0x16 (slot 0x27), the historical entry id, and an age of 25 to 32. |  |
 | Ruler in office | `3` | normal | The record state byte is 3 and the slot holder is the ruler. |  |
 | Removal sent |  | normal | The ruler's reign ended. His removal from the slot and his death are requested. |  |
 

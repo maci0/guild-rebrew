@@ -147,7 +147,7 @@
         "3": "Produktion von %s starten",
         "4": "Produktion von %s starten obwohl Rohstoffe fehlen"
       },
-      "doc": "Debug text formatted with sprintf for the chosen good. The buffer is not shown anywhere in this function."
+      "doc": "Debug text formatted with sprintf for the chosen good but not shown anywhere in this function."
     },
     {
       "name": "ctx_want",
@@ -561,7 +561,7 @@
     "ai_PlanGoodIngredients can set flag 8 on further rows (locally made ingredients), so more than one kind 4 action can be dispatched in a pass. The simulation tracks one chosen row and one special row.",
     "The scans shuffle the indices 0 to 0x1f with 32 swaps against gm_RandomMod(0x20) (0x00483858 to 0x0048388b) but stop after ai_ProductionGoodsCount entries (0x0048398e, 0x00483a8b). Each current row is therefore examined only with probability count / 32, and indices at or above the count select rows that ai_CollectBuildingGoodsPlan did not rebuild for this building (it resets only the count, ai_CollectBuildingGoodsPlan:15), so a stale row can be chosen and get flag 8 and f_1bc. A stale row at or above the count is outside the prune, count and dispatch loops (they run to ai_ProductionGoodsCount), so its flag 8 starts no action. The C body (ai_PlanMasterProduction:121-223) does the same.",
     "The owner wish search covers all 0x20 table rows (up to 0x100dbc0), not only ai_ProductionGoodsCount rows (0x0048362a).",
-    "When the Meister's building is the one shown in the debug view (ai_MeisterDebugState.owner), up to 4 plan rows and their requests are copied to debug buffers (0x00483c22, 0x00483e3c). This has no effect on planning and is left out of the states.",
+    "When the debug view shows the Meister's building (ai_MeisterDebugState.owner), up to 4 plan rows and their requests are copied to debug buffers (0x00483c22, 0x00483e3c). This does not affect planning and is left out of the states.",
     "With f_1bc equal to 0 the native code still searches the table for goods id 0 and finds nothing. The guard f_1bc != 0 stands for that."
   ]
 }

@@ -5,7 +5,7 @@
   "parent": "ui-dialog-loop",
   "subsystem": "ui",
   "kind": "lifecycle",
-  "summary": "Opens the form of the poker (card game) dialog once. The form id is kept in a global (0x6ad568) that is -1 while the dialog is closed, so a second open while it is shown is refused.",
+  "summary": "Opens the poker (card game) dialog form once. The form id is kept in a global (0x6ad568) that is -1 while the dialog is closed, so a second open is refused.",
   "stateVar": "d2_CardGameFormId",
   "sources": [
     {

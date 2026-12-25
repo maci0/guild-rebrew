@@ -108,7 +108,7 @@
       "id": "closed",
       "label": "Closed",
       "kind": "final",
-      "doc": "The result screen is removed and the crypt scene script is stopped. d2_DestroyForm, then evt_RequestScriptExit when the script is running."
+      "doc": "The result screen is removed (d2_DestroyForm), then evt_RequestScriptExit stops the crypt scene script when it is running."
     }
   ],
   "transitions": [
@@ -168,7 +168,7 @@
         "io_AppendText",
         "d3snd_QueueSound"
       ],
-      "doc": "The spirit reveals evidence: up to 4 pieces of evidence against the target are linked to the player. gm_IncreaseEntityStat(local slot, 1)."
+      "doc": "The spirit links up to 4 pieces of evidence against the target to the player. gm_IncreaseEntityStat(local slot, 1)."
     },
     {
       "from": "resolve",
@@ -182,7 +182,7 @@
         "io_AppendText",
         "d3snd_QueueSound"
       ],
-      "doc": "The spirit comes but there is nobody to accuse, so it leaves a money gift instead. Amount (gm_RandomMod(0x200) + 0x200) << 5."
+      "doc": "The spirit comes but there is nobody to accuse, so it leaves money instead: (gm_RandomMod(0x200) + 0x200) << 5."
     },
     {
       "from": "shown",
@@ -215,7 +215,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "doc": "The close request takes effect and the form is removed. No crypt script was started, so there is nothing to stop."
+      "doc": "The close request takes effect and the form is removed. No crypt script was started, so nothing needs stopping."
     },
     {
       "from": "shown",

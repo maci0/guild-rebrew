@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 639 904" width="639" height="904" role="img" aria-labelledby="t d" data-machine="action-objekt-reparatur" data-key="ecf52d4e1055" data-body="0 74 639 830">
-<title id="t">Objekt Reparatur (object repair) action</title><desc id="d">Action kind 0x10. Repairs one object in steps: while the object's condition byte (+0x12) is below the target in f_b4 it adds condition in proportion to the elapsed minutes and reschedules; then it writes the target condition, clears the object's busy bit 0x20 (field 0x13) and frees itself. Kind 0x10 is HE_REPARATUR (repair) in he_ActionNames.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 639 904" width="639" height="904" role="img" aria-labelledby="t d" data-machine="action-objekt-reparatur" data-key="f0a9deb959a0" data-body="0 74 639 830">
+<title id="t">Objekt Reparatur (object repair) action</title><desc id="d">Action kind 0x10, HE_REPARATUR (repair) in he_ActionNames. Repairs one object in steps: while the object's condition byte (+0x12) is below the target in f_b4 it adds condition in proportion to the elapsed minutes and reschedules; then it writes the target condition, clears the object's busy bit 0x20 (field 0x13) and frees itself.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

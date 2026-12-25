@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 571 660" width="571" height="660" role="img" aria-labelledby="t d" data-machine="plant-model-select" data-key="9a2960f02e3c" data-body="0 74 571 586">
-<title id="t">Plant model load (init_SetPflanzenMap)</title><desc id="d">init_SetPflanzenMap loads the 3D object for one plant slot. The file name is built from the plant name and the model stage, with the _FALL suffix when the mode argument is nonzero, and the object is placed on the floor cell of the slot.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 571 660" width="571" height="660" role="img" aria-labelledby="t d" data-machine="plant-model-select" data-key="45fad7136f49" data-body="0 74 571 586">
+<title id="t">Plant model load (init_SetPflanzenMap)</title><desc id="d">init_SetPflanzenMap loads the 3D object for one plant slot and places it on the slot's floor cell. The file name is built from the plant name and the model stage, with the _FALL suffix when the mode argument is nonzero.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

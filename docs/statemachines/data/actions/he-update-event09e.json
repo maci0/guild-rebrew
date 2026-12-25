@@ -5,7 +5,7 @@
   "parent": "action-record-lifecycle",
   "subsystem": "actions",
   "kind": "sequence",
-  "summary": "Run handler of action kind 0x9e. Each call increments action_state, moves the value of the source entity's field +0x194 to the receiver as action points (source loses all of it, receiver gains half, at least 2) and reschedules. After the second call the record is freed.",
+  "summary": "Run handler of action kind 0x9e. Each call increments action_state, moves the source entity's field +0x194 to the receiver as action points (source loses all of it, receiver gains half, at least 2) and reschedules. After the second call the record is freed.",
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
@@ -127,7 +127,7 @@
       "to": "end",
       "event": "cancel",
       "src": "he_UpdateEvent09e:10",
-      "doc": "Another part of the game cancels the action (the record owner no longer exists, the building is gone or the player aborted). The handler sees -1 or -2 on its next call."
+      "doc": "Another part of the game cancels the action (the record owner no longer exists, the building is gone or the player aborted). The next call sees -1 or -2."
     }
   ],
   "notes": [

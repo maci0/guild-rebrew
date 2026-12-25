@@ -44,7 +44,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | request | `entity_dead` | Rejected locally | The person's entity record has byte +8 cleared, so the order is dropped and nothing is sent. The meaning of that byte is not verified. A person without any record is not rejected here. | `ret = -1` | `gm_LookupEntityRecordById` | `ch_StartMovement:33` |
+| 0 | any state | request | `entity_dead` | Rejected locally | The person's entity record has byte +8 cleared (meaning not verified), so the order is dropped and nothing is sent. A person without any record is not rejected here. | `ret = -1` | `gm_LookupEntityRecordById` | `ch_StartMovement:33` |
 | 1 | any state | request | `mode == 0 && target == -1` | Resolve target | The order names a destination without a target, so the target is looked up first. |  | `gm_LookupEntityRecordById` `gm_SearchTable67` | `ch_StartMovement:35` |
 | 2 | any state | request |  | Packet 0x35 queued | The order is complete and is sent to the server as it is. | `out_mode = mode`<br>`out_target_set = target != -1`<br>`ret = 0` | `gm_LookupEntityRecordById` `cm_EnqueueClientPacket` | `ch_StartMovement:57` |
 | 3 | Resolve target | automatic | `record_found && query_found` | Packet 0x35 queued | The person is sent to the exact object found at its destination. The target comes from gm_QueryEntities(record +0x5d, 1, 0, 0xfd) for records that pass gm_CheckEntityType, and from gm_SetupEntityQuery otherwise. | `out_mode = 0`<br>`out_target_set = 1`<br>`ret = 0` | `gm_CheckEntityType` `gm_QueryEntities` `gm_SetupEntityQuery` `cm_EnqueueClientPacket` | `ch_StartMovement:41` |

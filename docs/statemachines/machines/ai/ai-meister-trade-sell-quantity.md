@@ -4,7 +4,7 @@ Generated from [`data/ai/ai-meister-trade-sell-quantity.json`](../../data/ai/ai-
 
 [Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md) / [AI Meister trade pass](ai-meister-trade.md)
 
-Field +0x44 of an ai_ProductionGoodsPlans record holds how many units of that good the Meister still wants to put on a trade cart. The goods plan collection zeroes it, the pricing pass sets it, and each cart load subtracts what fitted until it is 0 again.
+Field +0x44 of an ai_ProductionGoodsPlans record: units of that good the Meister still wants to put on a trade cart. The goods plan collection zeroes it, the pricing pass sets it, and each cart load subtracts what fitted until it is 0 again.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-meister-trade-sell-quantity)
 

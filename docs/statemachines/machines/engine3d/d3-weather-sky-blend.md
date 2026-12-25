@@ -47,7 +47,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | update |  | Rain count | The weather value of the current game hour is looked up and the snowfall is steered towards it. Hour = low word of gm_GameTimeHour. Snow gets opcode 1 (count transition) to the current slot. | `lim = max(slot_prev, max(slot_cur, slot_next))`<br>`snow_count = snow ? slot_cur : snow_count` | `d3_SetSnowEffectOptions` | `d3_UpdateWeatherAndSkyBlend:10` |
+| 0 | Idle | update |  | Rain count | The current game hour's weather value is looked up and the snowfall steered towards it. Hour = low word of gm_GameTimeHour. Snow gets opcode 1 (count transition) to the current slot. | `lim = max(slot_prev, max(slot_cur, slot_next))`<br>`snow_count = snow ? slot_cur : snow_count` | `d3_SetSnowEffectOptions` | `d3_UpdateWeatherAndSkyBlend:10` |
 | 1 | Rain count | automatic | `!rain` | Sky present | There is no rain effect in this scene. |  |  | `d3_UpdateWeatherAndSkyBlend:14` |
 | 2 | Rain count | automatic | `snow && (slot_cur & 1)` | Sky present | Snow season with an odd weather value: a light rain of one fifth of the value falls with the snow (sleet). | `rain_count = slot_cur / 5` | `d3_SetRainEffectOptions` | `d3_UpdateWeatherAndSkyBlend:17` |
 | 3 | Rain count | automatic | `snow` | Sky present | Snow season with an even weather value: it only snows, rain is faded to nothing. | `rain_count = 0` | `d3_SetRainEffectOptions` | `d3_UpdateWeatherAndSkyBlend:20` |
@@ -88,7 +88,7 @@ stateDiagram-v2
 ## Sub-machines
 
 - [Rain effect option list](d3-rain-effect-options.md): d3_SetRainEffectOptions reads optionCount entries from its variable arguments. Opcode 0 sets the drop count at once, 1 starts a count transition, 2 starts a wind and size transition. Negative and larger opcodes are skipped without consuming operands. Opcodes 0 and 1 first grow the drop list when the requested count reaches the capacity.
-- [Weather sky layer crossfade](d3-weather-sky-layer-crossfade.md): The sky has a base cloud layer (d3_SkyLayers) and a weather layer on top (d3_WeatherSkyLayer). The weather layer's alpha byte decides which one receives the next texture. At alpha 0 the hidden weather layer gets a new texture and fades in to 0xff over 1500. At alpha 0xff the hidden base layer gets a new texture and the weather layer fades out to 0. While a fade is under way no texture is swapped.
+- [Weather sky layer crossfade](d3-weather-sky-layer-crossfade.md): The sky has a base cloud layer (d3_SkyLayers) and a weather layer on top (d3_WeatherSkyLayer), whose alpha byte decides which one receives the next texture. At alpha 0 the hidden weather layer gets it and fades in to 0xff over 1500. At alpha 0xff the hidden base layer gets it and the weather layer fades out to 0. While a fade is under way no texture is swapped.
 
 ## Notes
 

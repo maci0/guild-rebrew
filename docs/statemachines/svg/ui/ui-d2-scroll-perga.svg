@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 572" width="420" height="572" role="img" aria-labelledby="t d" data-machine="ui-d2-scroll-perga" data-key="7c796fafa9e5" data-body="0 74 420 498">
-<title id="t">Scroll parchment loop</title><desc id="d">Modal loop around the scrolling parchment (Perga). It creates the parchment, updates it every frame and destroys it after a right click ends the frame loop.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 572" width="420" height="572" role="img" aria-labelledby="t d" data-machine="ui-d2-scroll-perga" data-key="52fa6d761920" data-body="0 74 420 498">
+<title id="t">Scroll parchment loop</title><desc id="d">Modal loop that creates the scrolling parchment (Perga), updates it every frame and destroys it after a right click ends the frame loop.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

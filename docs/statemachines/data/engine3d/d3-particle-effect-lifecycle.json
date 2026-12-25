@@ -5,7 +5,7 @@
   "parent": "map-engine3d-effects",
   "subsystem": "engine3d",
   "kind": "lifecycle",
-  "summary": "A particle effect (smoke, blood, sparks, debris) is a mesh object with an update callback at +0x310. d3_UpdateAndRenderEffect calls the callback every frame, draws the live particles batched by texture, and frees the whole effect as soon as the callback reports that it is finished.",
+  "summary": "A particle effect (smoke, blood, sparks, debris) is a mesh object with an update callback at +0x310. d3_UpdateAndRenderEffect calls it every frame, draws the live particles batched by texture, and frees the whole effect once the callback reports it finished.",
   "sources": [
     {
       "function": "d3_UpdateAndRenderEffect",
@@ -126,7 +126,7 @@
       "from": "running",
       "to": "running",
       "event": "frame",
-      "doc": "The effect is still running but no particle is visible right now, for example between two bursts. Nothing is drawn.",
+      "doc": "The effect is still running but no particle is visible, for example between two bursts. Nothing is drawn.",
       "src": "0x00452761"
     }
   ],

@@ -165,7 +165,7 @@
         "d2_SelectRadioGroup",
         "d2_ChooseMission"
       ],
-      "doc": "The player picks a mission. The mission briefing (d2_ChooseMission) runs; if the player backs out of it the menu stays open, otherwise it closes with the briefing result.",
+      "doc": "The player picks a mission. The mission briefing (d2_ChooseMission) runs; if the player backs out the menu stays open, otherwise it closes with the briefing result.",
       "src": "d2_RunChooseMissionDialogGold:57"
     },
     {

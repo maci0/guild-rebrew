@@ -14,16 +14,14 @@ typedef struct PlayerSlot {
 
 /* --- Linked-list node (0x43 bytes, 1-byte packed) ---
  *
- * Two TUs spell this layout and four more reach it through the removal
- * helpers, so it leaves the .c files.  The two local copies disagreed ONLY on
- * naming; together the callers fix both words' evidence:
- *   +0x00 word is a TYPE: gm_RemoveObjectByType matches it against 16-bit
- *   object types (cm_ExClearLagerslot `cmd[0x14/2]`, cm_ExProdObjekt
- *   `*material_iter`, cm_ExSellObjekt `*(ushort*)(cmd + 0x18)`).
- *   +0x02 int is a unique entity ID: gm_RemoveLinkedNodeById matches it
- *   against `*(int*)(entity + 2)` (gm_RemoveObjectWrapper).
- * Removal clears the type word -- that is the `active = 0` / `id = 0` store
- * both bodies end with.  Naming follows EntityQueryRecord's vocabulary. */
+ * Two TUs spell this layout and four more reach it through the removal helpers, so it leaves the .c
+ * files. The two local copies disagreed ONLY on naming; the callers fix both words' evidence:
+ *   +0x00 word is a TYPE: gm_RemoveObjectByType matches it against 16-bit object types
+ *   (cm_ExClearLagerslot `cmd[0x14/2]`, cm_ExProdObjekt `*material_iter`, cm_ExSellObjekt
+ *   `*(ushort*)(cmd + 0x18)`).
+ *   +0x02 int is a unique entity ID: gm_RemoveLinkedNodeById matches it against `*(int*)(entity +
+ *   2)` (gm_RemoveObjectWrapper). Removal clears the type word: the `active = 0` / `id = 0` store
+ *   ending both bodies. Naming follows EntityQueryRecord's vocabulary. */
 #pragma pack(push, 1)
 /* SIZE 0x43 */
 typedef struct LinkedNode {

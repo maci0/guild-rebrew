@@ -5,7 +5,7 @@
   "parent": "game-systems",
   "subsystem": "ai",
   "kind": "dispatcher",
-  "summary": "How computer controlled characters and workshop masters decide what to do: turn scheduling, drives, the choice of a method, production and trade planning, law proposals and the moves in the tavern games.",
+  "summary": "How computer controlled characters and workshop masters decide: turn scheduling, drives, the choice of a method, production and trade planning, law proposals and the moves in the tavern games.",
   "sources": [
     {
       "function": "ai_MeisterTrade",
@@ -321,6 +321,6 @@
     }
   ],
   "notes": [
-    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+    "A map of the parts below, showing what activates each. Parts that run independently of each other can be active at the same time in the game; the map follows one at a time."
   ]
 }

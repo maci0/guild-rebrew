@@ -185,10 +185,9 @@ LRESULT CALLBACK main_WindowProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lPa
 		}
 		return 1;
 	case WM_ACTIVATEAPP:
-		/* The two guard exits share one `return 0` epilogue in the target
-		 * (0x538414) and the flag-clear exits share another (0x538386);
-		 * spelled with gotos so the blocks are shared directly instead of
-		 * tail-merged or duplicated. */
+		/* The two guard exits share one `return 0` epilogue in the target (0x538414) and the
+		 * flag-clear exits share another (0x538386); gotos share the blocks directly instead of
+		 * tail-merging or duplicating them. */
 		if (wParam != 0) {
 			if (!main_WindowMinimized) {
 				goto exit0;

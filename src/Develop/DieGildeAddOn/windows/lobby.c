@@ -144,12 +144,11 @@ int d2_RunNetLobbySetup(void)
 		}
 	}
 #else
-	/* Block fill: zero (or, for the value variant, fill with the low byte of
-	 * eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
-	 * dwords, then the tail. Inputs: edi destination, ebx byte count. Clobbers
-	 * eax, ebx, ecx and edi; the compiler saves the ebx and edi it sees used.
-	 * Asm because the original likely used an inline asm fill macro, and no
-	 * MSVC 6 memset spelling emits this sequence (docs/handwritten-asm.md). */
+	/* Block fill: sets the ebx bytes at edi to zero (value variant: to the low byte of eax),
+	 * bytewise up to a 4-byte boundary, then dwords, then the tail. Clobbers eax, ebx, ecx and edi;
+	 * the compiler saves the ebx and edi it sees used. Asm because the original likely used an
+	 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+	 * (docs/handwritten-asm.md). */
 	/* clang-format off */
 	__asm {
 		mov edi, offset d2_NetLobbyPlayerProfile ; edi = destination
@@ -637,9 +636,9 @@ void d2_PopulateNetLobbyPlayerList(void)
 	}
 }
 
-/* Player name editor: loads the stored name, religion, sex and crest, lays out
- * the eight crest buttons and runs the modal edit loop until the dialog
- * closes, then writes the selected name back to the ini file. */
+/* Player name editor: loads the stored name, religion, sex and crest, lays out the eight crest
+ * buttons, runs the modal edit loop until the dialog closes, then writes the selected name to the
+ * ini file. */
 /* ADDRESS: GOLD 0x0058b220 */
 /* ADDRESS: GOLDDE 0x0058af50 */
 /* ADDRESS: GOLDTL 0x005936f0 */

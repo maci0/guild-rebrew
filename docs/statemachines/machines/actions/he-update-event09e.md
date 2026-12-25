@@ -4,7 +4,7 @@ Generated from [`data/actions/he-update-event09e.json`](../../data/actions/he-up
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
 
-Run handler of action kind 0x9e. Each call increments action_state, moves the value of the source entity's field +0x194 to the receiver as action points (source loses all of it, receiver gains half, at least 2) and reschedules. After the second call the record is freed.
+Run handler of action kind 0x9e. Each call increments action_state, moves the source entity's field +0x194 to the receiver as action points (source loses all of it, receiver gains half, at least 2) and reschedules. After the second call the record is freed.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/he-update-event09e)
 
@@ -51,7 +51,7 @@ stateDiagram-v2
 | 2 | 1 Second transfer pending | step | `!source_ok` | Freed | The victim no longer exists, so the curse ends without the second transfer. |  | `gm_LookupEntityRecordById` `he_FreeAction` | `he_UpdateEvent09e:17` |
 | 3 | 1 Second transfer pending | step |  | Freed | The victim loses its action points to the caster a second time and the curse ends. action_state becomes 2 before the record is freed. |  | `gm_LookupEntityRecordById` `gm_ModifyHealth` `he_FreeAction` | `he_UpdateEvent09e:35` |
 | 4 | -1 / -2 End requested | step |  | Freed | The cancelled effect is removed without a further transfer. |  | `he_FreeAction` | `he_UpdateEvent09e:11` |
-| 5 | any state | cancel |  | -1 / -2 End requested | Another part of the game cancels the action (the record owner no longer exists, the building is gone or the player aborted). The handler sees -1 or -2 on its next call. |  |  | `he_UpdateEvent09e:10` |
+| 5 | any state | cancel |  | -1 / -2 End requested | Another part of the game cancels the action (the record owner no longer exists, the building is gone or the player aborted). The next call sees -1 or -2. |  |  | `he_UpdateEvent09e:10` |
 
 ## Events
 

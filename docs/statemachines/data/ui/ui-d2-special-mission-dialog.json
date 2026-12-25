@@ -56,7 +56,7 @@
     {
       "id": "open",
       "label": "Dialog loop",
-      "doc": "The player reads text 0x1b99, 'Continue without assignment', the same text as the second button of ui-d2-mission-dialog, and can only dismiss it. Form special_mission. The frame mask is the caller's flags with bit 0x80 added."
+      "doc": "The player can only dismiss text 0x1b99, 'Continue without assignment', which is also the second button of ui-d2-mission-dialog. Form special_mission. The frame mask is the caller's flags with bit 0x80 added."
     },
     {
       "id": "closed",

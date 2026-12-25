@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 346" width="420" height="346" role="img" aria-labelledby="t d" data-machine="d3-camera-debug-drag" data-key="1a0ce627f7d2" data-body="0 74 420 272">
-<title id="t">Right button drag latch of d3_UpdateMouseDragCamera</title><desc id="d">d3_UpdateMouseDragCamera is a second mouse camera routine that only exists in GOLDTL. A latch (d3_CameraDragActive) remembers that the right button went down; while it is held the camera is moved from mouse deltas, with Tab selecting an alternate motion, and the latch drops when the button is released.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 346" width="420" height="346" role="img" aria-labelledby="t d" data-machine="d3-camera-debug-drag" data-key="bd42436751fe" data-body="0 74 420 272">
+<title id="t">Right button drag latch of d3_UpdateMouseDragCamera</title><desc id="d">d3_UpdateMouseDragCamera is a second mouse camera routine that only exists in GOLDTL. While the right button is held (latch d3_CameraDragActive) the camera is moved from mouse deltas, with Tab selecting an alternate motion.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

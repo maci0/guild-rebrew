@@ -48,7 +48,7 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value: moved flag - wheel up + wheel down + orbit flag. The moved flag 0x00774760 is set by every pan frame and nothing clears it, so after the first pan it stays 1 for the rest of the session. d3_UpdateCameraController ignores the value."
+      "doc": "Return value: moved flag - wheel up + wheel down + orbit flag. Every pan frame sets the moved flag 0x00774760 and nothing clears it, so after the first pan it stays 1 for the session. d3_UpdateCameraController ignores the value."
     }
   ],
   "events": [
@@ -70,7 +70,7 @@
       "id": "panning",
       "label": "Dragging the map",
       "value": "pan 1 / orbit 0",
-      "doc": "The right button is held. The cursor is captured and its movement slides the camera over the map, kept inside the scene bounds."
+      "doc": "The right button is held. The captured cursor's movement slides the camera over the map, kept inside the scene bounds."
     },
     {
       "id": "orbiting",
@@ -89,7 +89,7 @@
         "ret = 0"
       ],
       "returns": "0",
-      "doc": "A camera flight is in charge of the camera, so the player's mouse input is dropped for this frame. The drag flags keep their values.",
+      "doc": "A camera flight controls the camera, so the player's mouse input is dropped for this frame. The drag flags keep their values.",
       "src": "0x0052c07f"
     },
     {
@@ -111,7 +111,7 @@
       "actions": [
         "cursor_bypass = 0"
       ],
-      "doc": "The right button was pressed. The cursor position is remembered and the cursor is taken away from the operating system so the drag has no screen limit.",
+      "doc": "The right button was pressed. The cursor position is remembered and the cursor taken from the operating system so the drag has no screen limit.",
       "src": "0x0052c0ec"
     },
     {
@@ -187,7 +187,7 @@
         "d3_SetNodePosition",
         "gm_GetEntityTableEntry"
       ],
-      "doc": "The drag continues: the mouse offset since the last frame, scaled by the scroll speed option times 2/33, is turned into a ground plane move along the camera's heading and clamped 20 cells inside the scene grid at +0xb0 of the scene. A turned wheel also steps the height fraction by 0.1 per notch during the slide (0x0052c4e9 onward, d3_UpdateCameraFromMouse:144-161). The moved flag (0x00774760) is raised at 0x0052c976.",
+      "doc": "The drag continues: the mouse offset since the last frame, scaled by the scroll speed option times 2/33, becomes a ground plane move along the camera's heading, clamped 20 cells inside the scene grid at +0xb0 of the scene. A turned wheel also steps the height fraction by 0.1 per notch (0x0052c4e9 onward, d3_UpdateCameraFromMouse:144-161). The moved flag (0x00774760) is raised at 0x0052c976.",
       "src": "0x0052c8b3"
     },
     {
@@ -203,7 +203,7 @@
         "d3_SetObjectRotation",
         "gm_GetEntityTableEntry"
       ],
-      "doc": "The turn drag continues: the yaw follows the horizontal mouse offset from the anchor (0.0035 radian per pixel), height and pitch fractions follow the vertical offset plus 5 per wheel notch (0.0015 per pixel). The new transform is applied and stored in the local player's record when it differs from the current one.",
+      "doc": "The turn drag continues: the yaw follows the horizontal mouse offset from the anchor (0.0035 radian per pixel), height and pitch fractions the vertical offset plus 5 per wheel notch (0.0015 per pixel). A transform that differs from the current one is applied and stored in the local player's record.",
       "src": "0x0052c44a"
     }
   ],

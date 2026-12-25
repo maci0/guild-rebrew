@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3-gold-face-batch-render.json`](../../data/engin
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Frame and scene rendering](map-engine3d-frame.md)
 
-GOLD draws the sorted faces of a frame in batches. Faces with the same texture are collected in one vertex buffer. A new texture or a full buffer sends the batch to Direct3D.
+GOLD draws a frame's sorted faces in batches. Faces sharing a texture are collected in one vertex buffer; a new texture or a full buffer sends the batch to Direct3D.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-gold-face-batch-render)
 
@@ -57,7 +57,7 @@ stateDiagram-v2
 | 3 | Collect faces | face |  | No scene open | The last face is done. The rest of the buffer is drawn and the scene is closed. | `draws++`<br>`verts = 0` | `d3d_DrawTriangleList` `d3d_EndScene` | `0x0043b060` |
 | 4 | Texture changes | automatic | `has_texture && new_surface && !textures_off` | Write the face | A new picture is bound, its memory size is added to the frame total and transparency is set from the texture flags. | `binds++` | `SetTexture` `d3d_SetBlendAndAlphaState` | `0x0043a920` |
 | 5 | Texture changes | automatic | `has_texture` | Write the face | The same picture stays bound and only transparency is set again. |  | `d3d_SetBlendAndAlphaState` | `0x0043a9a4` |
-| 6 | Texture changes | automatic |  | Write the face | The face has no texture. The texture position offsets become 0. The bound picture and the transparency stay as they were. |  |  | `0x0043aa06` |
+| 6 | Texture changes | automatic |  | Write the face | The face has no texture. The texture position offsets become 0; the bound picture and transparency stay. |  |  | `0x0043aa06` |
 | 7 | Write the face | automatic | `clipped` | Check buffer space | The face crosses the edge of the view. It is cut and written as a fan of triangles that all start at the first corner. | `verts += 3 * pieces` | `d3_ClipVertexList` | `0x0043acb4` |
 | 8 | Write the face | automatic |  | Check buffer space | The face is fully visible and its three corners are copied. | `verts += 3` |  | `0x0043aa51` |
 | 9 | Check buffer space | automatic | `verts >= limit` | Collect faces | The buffer is nearly full. The batch is drawn and a fresh buffer opened with the same texture. | `draws++`<br>`verts = 0` | `d3d_DrawTriangleList` `d3d_GetVertexBufferStorage` | `0x0043b00a` |
@@ -75,7 +75,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `queued` | input | int | 4 | 0..64 | Faces waiting in the sorted render list, 0x00fc2dcc. |
-| `same_texture` | input | bool | 0 |  | The next face uses the same texture record as the one before. An untextured first face counts as the same. |
+| `same_texture` | input | bool | 0 |  | The next face uses the previous face's texture record. An untextured first face counts as the same. |
 | `has_texture` | input | bool | 1 |  | The next face has a texture record. |
 | `new_surface` | input | bool | 1 |  | The texture record holds another Direct3D texture than the one bound last. |
 | `textures_off` | input | bool | 0 |  | Byte 0x0063345d: texture binding is switched off. |

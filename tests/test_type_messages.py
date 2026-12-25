@@ -1,9 +1,8 @@
 """The real CLI keeps packet kinds separate and leaves unknown tags alone.
 
 Each packet kind in the fixture carries 12 int/float fields (f_58..f_84).
-Asserting only f_58 passed if the rewriter emitted the first field and left
-the other eleven as raw casts; assert every converted field and the header
-field names instead.
+Assert every converted field and the header field names: f_58 alone would
+pass with the other eleven left as raw casts.
 """
 
 from __future__ import annotations
@@ -16,8 +15,8 @@ from pathlib import Path
 import pytest
 
 # type_messages delegates to type_records, which resolves clang via PATH
-# (falling back to /usr/bin/clang); the single CLI test below drives that
-# parser end to end, so it skips where clang is absent.
+# (falling back to /usr/bin/clang); the CLI test below needs that parser and
+# skips without clang.
 CLANG_BIN = shutil.which("clang") or "/usr/bin/clang"
 requires_clang = pytest.mark.skipif(
     not Path(CLANG_BIN).is_file(),
@@ -84,10 +83,9 @@ def test_type_selected_views_and_idempotence(tmp_path: Path) -> None:
     header_text = "\n".join(h.read_text() for h in sorted(headers))
     for index in range(12):
         assert f"f_{0x58 + index * 4:x};" in header_text
-    # @requires_clang already gated clang presence; never branch on it
-    # here -- an `if clang:` guard silently drops the syntax check (and
-    # its failure) on a host where clang vanished after collection,
-    # letting an invalid rewrite pass on the text asserts alone.
+    # @requires_clang already gated clang presence. An `if clang:` guard here
+    # would silently drop the syntax check if clang vanished after collection,
+    # and an invalid rewrite would pass on the text asserts alone.
     assert Path(CLANG_BIN).is_file(), "clang required by @requires_clang but missing"
     checked = subprocess.run(
         [

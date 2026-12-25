@@ -248,7 +248,7 @@
     }
   ],
   "notes": [
-    "The file header comment in he_RunAbbau describes a ball flight machine and does not match this body. The model follows the code.",
+    "The file header comment in he_RunAbbau describes a ball flight machine, not this body. The model follows the code.",
     "State -1 is handled like -2 (he_RunAbbau:152) but has no reachable writer for this kind: he_RunAbbau:136 cannot run, and he_AssignActionSlot writes -1 directly only for kind 40 and sends it with cm_SendSetHE only for kinds 20, 21, 72, 73, 117, 140 and 161. It is left out of the state list.",
     "Kind 3 is not in the kind list of he_CancelInvalidBuildingAction, so the cancel event fires only when the owner slot no longer matches or has type 0xf, not on health <= 0.",
     "GOLD (0x00568e80) and GOLDDETL (0x005571f0) build from the same file."

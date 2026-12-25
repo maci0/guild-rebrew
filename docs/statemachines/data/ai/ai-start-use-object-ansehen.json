@@ -154,7 +154,7 @@
     {
       "id": "c-buy",
       "label": "Which object to buy?",
-      "doc": "The office level picks where in the list the search starts: more valuable objects for higher offices, slot 7 for actors without an office.",
+      "doc": "The office level sets where in the list the search starts: more valuable objects for higher offices, slot 7 without an office.",
       "kind": "choice"
     },
     {

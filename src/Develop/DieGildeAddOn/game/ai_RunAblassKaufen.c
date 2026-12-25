@@ -1,8 +1,8 @@
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/method_ids.h"
-/* Command handler for the entity selection dialog: reacts to the show (0x12)
- * and hide (0x0f) command of the dialog record and drives the GUI helpers. */
+/* Command handler for the entity selection dialog: reacts to the dialog record's show (0x12) and
+ * hide (0x0f) commands and drives the GUI helpers. */
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
 

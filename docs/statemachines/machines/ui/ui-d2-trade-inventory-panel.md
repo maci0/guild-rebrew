@@ -60,7 +60,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Set up for the caller |  | initial | The panel is opened from a business, a market, a stall or a trade counter. The storage object and the allowed directions are worked out; see machine ui-d2-trade-panel-mode. | [Trade panel: who may move goods in which direction](ui-d2-trade-panel-mode.md) |
-| Panel open |  | normal | Form Handel\Handel_Transport. Every frame the cart list is rebuilt (carts that left are removed), buttons are greyed out to match the selection, and clicks move goods; see machine ui-d2-trade-inventory-transfer. | [Trade panel: moving goods by click](ui-d2-trade-inventory-transfer.md) |
+| Panel open |  | normal | Form Handel\Handel_Transport. Every frame rebuilds the cart list (removing carts that left), greys out buttons to match the selection, and clicks move goods; see machine ui-d2-trade-inventory-transfer. | [Trade panel: moving goods by click](ui-d2-trade-inventory-transfer.md) |
 | In d2_RunTradeRouteEditor |  | normal | The panel is hidden while the player plans a standing trade route for one cart. | [Trade route editor (cart route map)](ui-d2-trade-route-editor.md) |
 | Yes/no box: discard goods |  | normal | The player is asked (text at 0x14a5704, box flags 0x101) to confirm throwing away the picked up amounts. |  |
 | In d2_RunCityScrollMapDialog |  | normal | The panel is hidden and the town map is shown with text 0xce so the player can pick the destination building for the marked carts. |  |
@@ -75,9 +75,9 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Set up for the caller | call |  | Panel open | The panel opens and the tutorial is told so (input 0x23). In market mode the stall list form panel_infopanel_marktstand is loaded first (0x005baa89). |  | `d2_LoadForm` `d2_DispatchTutorialInput` `d2_CreateButtonRow` | `0x005bacee` |
 | 1 | Panel open | frame |  | Panel open | Each frame the panel checks whether the building is still open for trade, redraws carts and cargo, and shows what the pending cart loads would cost. Loop flags are 0x657c7. |  | `gm_IsGebaeudeOpen` `d2_UpdateActiveItemSlots` `d2_CalcTradeCartCost` `main_RunFrameLoop` | `0x005bb193` |
-| 2 | Panel open | click-stall | `stallMode` | Panel open | The player picks another market stall. The stall building is looked up and a close is requested, so the caller can reopen the panel for that stall. | `stallPicked = 1` | `gm_QueryEntities` | `0x005bb279` |
+| 2 | Panel open | click-stall | `stallMode` | Panel open | The player picks another market stall. Its building is looked up and a close is requested, so the caller can reopen the panel for it. | `stallPicked = 1` | `gm_QueryEntities` | `0x005bb279` |
 | 3 | Panel open | click-escort | `cartBusy` | Panel open | The cart is occupied, so the escort cannot be changed and the banner txt_TradeInventoryBannerText says why. |  | `d2_ShowStatusBanner` | `0x005bb92f` |
-| 4 | Panel open | click-escort |  | Panel open | The escort of the cart steps to the next level and wraps after the strongest. The new level is sent to the server; gm_CalcEscortCost supplies the price shown beside the cart. | `escort = (escort + 1) % 3` | `cm_BeginPacketFieldDelta` `cm_AppendCommandSyncField` `cm_SendSetAttribute` | `0x005bb8fb` |
+| 4 | Panel open | click-escort |  | Panel open | The cart's escort steps to the next level and wraps after the strongest. The new level is sent to the server; gm_CalcEscortCost supplies the price beside the cart. | `escort = (escort + 1) % 3` | `cm_BeginPacketFieldDelta` `cm_AppendCommandSyncField` `cm_SendSetAttribute` | `0x005bb8fb` |
 | 5 | Panel open | click-route | `!cartBusy` | In d2_RunTradeRouteEditor | The player opens the route planner for a free cart. |  | `d2_SetFormVisibility` `d2_RunTradeRouteEditor` | `0x005bb987` |
 | 6 | In d2_RunTradeRouteEditor | returned |  | Panel open | The route planner has closed and the panel is shown again. |  | `d2_SetFormVisibility` | `0x005bb98f` |
 | 7 | Panel open | rmb | `pending` | Panel open | A right click with goods picked up puts everything back: all counters on carts, storage and inventory are zeroed and the selection is dropped. |  | `d2_ClearSelectedControl` `d2_SetElementValue` `ResetDisplayCounters` | `0x005bc052` |
@@ -131,7 +131,7 @@ stateDiagram-v2
 | `cartBusy` | input | bool | 0 |  | Mask 1 of cart byte +0x20: the cart is on the road or otherwise occupied. |
 | `yes` | input | bool | 1 |  | The yes/no box returned nonzero. |
 | `canPay` | input | bool | 1 |  | gm_CheckEntityStock finds enough money for the repair. |
-| `multi` | input | bool | 0 |  | Sign bit of gm_ClientModeFlags is set. Repair, new cart and sell cart are ignored then; the meaning of the bit is not established (network client is likely). |
+| `multi` | input | bool | 0 |  | Sign bit of gm_ClientModeFlags is set (meaning not established, network client is likely). Repair, new cart and sell cart are then ignored. |
 | `escort` | internal | int | 0 | 0 = no escort, 1 = light escort, 2 = strong escort | Escort level of the clicked cart (cart byte +0x28). |
 | `sent` | output | int | 0 | 0..16 | Carts sent off in this visit. |
 | `stallPicked` | output | bool | 0 |  | The player chose another market stall; sv_SelectedBuilding is switched to it when the panel closes. |
@@ -145,7 +145,7 @@ stateDiagram-v2
 ## Sub-machines
 
 - [Trade panel: moving goods by click](ui-d2-trade-inventory-transfer.md): What one click in the trade panel does with the amounts the player has picked up. Goods can sit in three places (storage, cart cargo, character inventory); the place holding picked amounts is the source and the clicked place is the target.
-- [Trade panel: who may move goods in which direction](ui-d2-trade-panel-mode.md): Decides at panel start, and again every frame, what kind of counterpart the storage side is: the own business, a foreign building, the market, or the import and export counters. The result is three permission flags that the transfer code tests.
+- [Trade panel: who may move goods in which direction](ui-d2-trade-panel-mode.md): Decides at panel start, and again every frame, what the storage side is: the own business, a foreign building, the market, or the import and export counters. The result is three permission flags for the transfer code.
 
 ## Notes
 

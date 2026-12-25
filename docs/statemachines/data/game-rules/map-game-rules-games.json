@@ -5,7 +5,7 @@
   "parent": "game-rules-overview",
   "subsystem": "game-rules",
   "kind": "dispatcher",
-  "summary": "Tavern games: the 3 machines of this part of the game and what activates them. The player sits down at a tavern game, and the matching machine takes over.",
+  "summary": "Tavern games: the 3 machines of this part and what activates them. The player sits down at a tavern game, and the matching machine takes over.",
   "sources": [
     {
       "function": "gm_StepCardGameRound",
@@ -114,6 +114,6 @@
     }
   ],
   "notes": [
-    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+    "A map of the parts below, showing what activates each. Parts that run independently of each other can be active at the same time in the game; the map follows one at a time."
   ]
 }

@@ -4,7 +4,7 @@ Generated from [`data/game-rules/historical-entry-cursor.json`](../../data/game-
 
 [Atlas](../../README.md) / [game-rules](README.md) / [All systems of the game](../app/game-systems.md) / [Game rules overview](game-rules-overview.md) / [People and dynasties](map-game-rules-people.md)
 
-Two cursors walk the lists of historical office holders and historical rulers. Each time amt_InitRulerEntity creates such a person the matching cursor moves on: the pending id becomes the current one and the following list entry becomes pending.
+Two cursors walk the lists of historical office holders and rulers. Each time amt_InitRulerEntity creates such a person its cursor moves on: the pending id becomes the current one and the following list entry becomes pending.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/historical-entry-cursor)
 
@@ -59,7 +59,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `advance` | gm_AdvanceHistoricalEntry() | A historical person was just created by amt_InitRulerEntity:74,89. |
-| `reset` | gm_LoadHistoricalTable() or gm_ResetHistoricalCursors() | The historical lists are loaded successfully at start-up, or a new game is started from the main menu or the status button: both pending ids are set to the first key of their list. |
+| `reset` | gm_LoadHistoricalTable() or gm_ResetHistoricalCursors() | The historical lists load successfully at start-up, or a new game starts from the main menu or the status button: both pending ids are set to the first key of their list. |
 | `load-save` | ls_LoadHighOfficeTargets(stream) | A savegame is loaded: the current and pending ids of both cursors are read from it. A read error sets all of them to -1. |
 | `load-failed` | historical table load fails | ai_LoadHistoricalDfn returns nonzero at start-up. |
 | `free` | gm_FreeHistoricalTable() | The lists are freed and every id is set to -1. |
@@ -87,4 +87,4 @@ stateDiagram-v2
 
 - gm_AdvanceRulerHistoricalEntry is the same code on hst_HistoricalRulerEntries, gm_CurrentHistoricalRulerId and gm_NextHistoricalRulerId (gm_AdvanceRulerHistoricalEntry:5-14).
 - In Gold the two functions are named gm_AdvanceHistoricalEntry (0x004adec0) and gm_AdvanceRulerHistoricalEntry (0x004ade60). The globals pair them: Primary uses count 0x00600f40, list 0x00600f48 and ids 0x006f0710/0x006f0714, laid out like the GoldTL office cursor (0x0067fba8, 0x0067fbb0, 0x007728c0/0x007728c4), while Secondary uses 0x00600f44, 0x00600f4c and 0x006f0718/0x006f071c like the GoldTL ruler cursor (0x0067fbac, 0x0067fbb4, 0x007728c8/0x007728cc). Primary is the office cursor, Secondary the ruler cursor.
-- The first pending id is written by gm_LoadHistoricalTable (gm_LoadHistoricalTable:12-13, first key of each list after a successful load), again by gm_ResetHistoricalCursors on a new game (main_Menue:178, GOLD.main_Menue:179), and from the savegame by ls_LoadHighOfficeTargets. amt_SpawnHistoricalOfficeHolders requests the pending person (amt_SpawnHistoricalOfficeHolders:16-25).
+- The first pending id is written by gm_LoadHistoricalTable (gm_LoadHistoricalTable:12-13, first key of each list after a successful load), again by gm_ResetHistoricalCursors on a new game (main_Menue:177, GOLD.main_Menue:178), and from the savegame by ls_LoadHighOfficeTargets. amt_SpawnHistoricalOfficeHolders requests the pending person (amt_SpawnHistoricalOfficeHolders:16-25).

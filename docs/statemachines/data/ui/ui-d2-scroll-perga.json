@@ -5,7 +5,7 @@
   "parent": "ui-dialog-loop",
   "subsystem": "ui",
   "kind": "lifecycle",
-  "summary": "Modal loop around the scrolling parchment (Perga). It creates the parchment, updates it every frame and destroys it after a right click ends the frame loop.",
+  "summary": "Modal loop that creates the scrolling parchment (Perga), updates it every frame and destroys it after a right click ends the frame loop.",
   "sources": [
     {
       "function": "d2_RunScrollPerga",
@@ -35,7 +35,7 @@
     {
       "id": "enter",
       "label": "d2_RunScrollPerga()",
-      "doc": "The game shows a scrolling parchment text. Which text it carries is set up in d2_CreateScrollPerga and is not visible here."
+      "doc": "The game shows a scrolling parchment text, set up in d2_CreateScrollPerga and not visible here."
     },
     {
       "id": "right-click",

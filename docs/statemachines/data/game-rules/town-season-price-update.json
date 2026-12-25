@@ -5,7 +5,7 @@
   "parent": "round-update",
   "subsystem": "game-rules",
   "kind": "sequence",
-  "summary": "gm_UpdateTownSeasonPrices refreshes the goods table of one town. It reads the size of the town for the current date from a curve of yearly points, then moves basis stock, supply and price of all 85 goods, and on the host refreshes what is on offer.",
+  "summary": "gm_UpdateTownSeasonPrices refreshes one town's goods table. It reads the town's size for the current date from a curve of yearly points, then moves basis stock, supply and price of all 85 goods, and on the host refreshes what is on offer.",
   "sources": [
     {
       "function": "gm_UpdateTownSeasonPrices",

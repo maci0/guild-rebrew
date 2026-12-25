@@ -96,7 +96,7 @@
     {
       "id": "sounding",
       "label": "Voice active",
-      "doc": "The source has a voice that is being steered by distance and direction."
+      "doc": "The source's voice is steered by distance and direction."
     },
     {
       "id": "parked",

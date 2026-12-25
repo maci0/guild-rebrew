@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2469 476" width="2469" height="476" role="img" aria-labelledby="t d" data-machine="ui-d2-info-panel-open" data-key="f77bd7ec56b6" data-body="0 74 2469 402">
-<title id="t">Info panel slot (right side panel)</title><desc id="d">The right edge of the HUD has one info panel slot. d2_InfoPanelFormId holds the form shown there or -1. Three open functions modelled here fill the slot only while it is empty, and d2_DestroySelectionPanel empties it. d2_ShowBuildingInfoPanel and d2_ShowGebaeudeItemInfoPanel also load panel\infopanel_gebaeude into the same slot when it is empty; they are not modelled here.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2469 476" width="2469" height="476" role="img" aria-labelledby="t d" data-machine="ui-d2-info-panel-open" data-key="9e7a60c68406" data-body="0 74 2469 402">
+<title id="t">Info panel slot (right side panel)</title><desc id="d">The right edge of the HUD has one info panel slot. d2_InfoPanelFormId holds the form shown there or -1. The three open functions modelled here fill the slot only while it is empty; d2_DestroySelectionPanel empties it. d2_ShowBuildingInfoPanel and d2_ShowGebaeudeItemInfoPanel, not modelled here, also load panel\infopanel_gebaeude into the empty slot.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

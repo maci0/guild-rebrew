@@ -111,11 +111,11 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Lobby announce timer](server-lobby-announce-timer.md): Decides when the lobby loop broadcasts the session record. A broadcast goes out when more than 3000 ms passed since the last one, and once more in the pass that completes the lobby.
-- [srv_AcceptConnections](server-accept-connection.md): Accepts at most one pending TCP connection per call and prepares a connection slot. The first slot with a zero flag word is used. When all 8 are taken the ninth (overflow) slot is used if it is free.
+- [Lobby announce timer](server-lobby-announce-timer.md): The lobby loop broadcasts the session record when more than 3000 ms passed since the last broadcast, and once more in the pass that completes the lobby.
+- [srv_AcceptConnections](server-accept-connection.md): Accepts at most one pending TCP connection per call and prepares a connection slot, the first with a zero flag word. When all 8 are taken the ninth (overflow) slot is used if free.
 
 ## Notes
 
 - The comparison at ServerMainThread:87 is equality. With more connected slots than srv_MaxPlayers the loop cannot end.
 - The leave check and the sleep still run in the pass that sets phase_complete.
-- The leave check walks all 8 slots in one pass and closes every slot with flag 0x1000 that lacks 0x400, so several players can be dropped in the same pass; closed_slots counts one. Only slot 0 gets 0x400 (srv_AcceptConnections, srv_AcceptConnections:63), so the host test comes first and nobody else is closed when the host leaves.
+- The leave check walks all 8 slots in one pass and closes every slot with flag 0x1000 but not 0x400, so one pass can drop several players; closed_slots counts one. Only slot 0 gets 0x400 (srv_AcceptConnections, srv_AcceptConnections:63), so the host test comes first and nobody else is closed when the host leaves.

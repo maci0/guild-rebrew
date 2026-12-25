@@ -179,7 +179,7 @@
         "d2_AddRoutePointMarker",
         "d2_SelectRadioGroup"
       ],
-      "doc": "All planned stops of the route are thrown away and the route starts again from its first point. The close count 2 ends this dialog and then the enclosing trade route editor loop (d2_RunTradeRouteEditor), so the player lands back outside the route editor. Frees d2_ActiveRouteListHead, clears the eight radio slots, sets d2_RouteRadioSlotCount to 0 and allocates a new first point from p+0x1c and p+2."
+      "doc": "All planned stops are discarded and the route starts again from its first point. The close count 2 ends this dialog and then the enclosing trade route editor loop (d2_RunTradeRouteEditor), so the player lands outside the route editor. Frees d2_ActiveRouteListHead, clears the eight radio slots, sets d2_RouteRadioSlotCount to 0 and allocates a new first point from p+0x1c and p+2."
     },
     {
       "from": "open",
@@ -195,7 +195,7 @@
         "cm_AppendCommandSyncField",
         "cm_SendSetAttribute"
       ],
-      "doc": "The route mode flips between its two values. The change is sent to the server at once. What the two modes mean is not named in the code."
+      "doc": "The route mode flips between its two values and the change is sent to the server at once. The code does not name the two modes."
     },
     {
       "from": "open",

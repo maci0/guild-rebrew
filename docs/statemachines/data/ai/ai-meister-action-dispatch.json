@@ -301,7 +301,7 @@
         "he_fn_Handlung",
         "he_AssignActionSlot"
       ],
-      "doc": "For each running action of the kind whose goods plan lacks the keep bit (bit 8 for kinds 3 and 4, bit 0x10 for kind 8) the workers assigned to it are released.",
+      "doc": "For each running action of the kind whose goods plan lacks the keep bit (bit 8 for kinds 3 and 4, bit 0x10 for kind 8) the assigned workers are released.",
       "src": "ai_CancelBlockedActions:8"
     }
   ],

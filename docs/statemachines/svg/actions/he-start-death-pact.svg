@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 770 406" width="770" height="406" role="img" aria-labelledby="t d" data-machine="he-start-death-pact" data-key="5a996f9034d2" data-body="0 74 770 332">
-<title id="t">Death pact: create decision (kind 0x8a)</title><desc id="d">Create handler of the death pact action. It collects up to five buildings of the acting house into the record and frees the record when none is found. Create step of the parent machine action-death-pact.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 770 406" width="770" height="406" role="img" aria-labelledby="t d" data-machine="he-start-death-pact" data-key="e16432657c50" data-body="0 74 770 332">
+<title id="t">Death pact: create decision (kind 0x8a)</title><desc id="d">Create handler of the death pact action. It collects up to five buildings of the acting house into the record and frees the record when none is found. Create step of action-death-pact.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

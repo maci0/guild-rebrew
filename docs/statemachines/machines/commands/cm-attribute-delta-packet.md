@@ -44,7 +44,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | begin |  | Collecting field descriptors | Game code starts describing changes to one record. | `bytes = 0`<br>`count = 0` | `gm_ResolveEntityById` | `cm_BeginPacketFieldDelta:7` |
 | 1 | Collecting field descriptors | append | `(width == 1 \|\| width == 2 \|\| width == 4) && bytes + width * n + 4 < 0x77` | Collecting field descriptors | One more field is added to the list. | `bytes += width * n + 4`<br>`count++`<br>`err = 0` |  | `cm_AppendPacketFieldDelta:21` |
-| 2 | Collecting field descriptors | append |  | Collecting field descriptors | The field does not fit into the packet or has an unsupported size. It is left out and the caller is told. Bad width (cm_AppendPacketFieldDelta:14) or payload would reach 0x77 bytes. | `err = 1` |  | `cm_AppendPacketFieldDelta:18` |
+| 2 | Collecting field descriptors | append |  | Collecting field descriptors | The field does not fit into the packet (payload would reach 0x77 bytes) or has an unsupported width (cm_AppendPacketFieldDelta:14). It is left out and the caller is told. | `err = 1` |  | `cm_AppendPacketFieldDelta:18` |
 | 3 | Collecting field descriptors | send-set |  | Sent | The list is sent as 'set these fields to these values'. |  | `cm_EnqueueClientPacket` | `cm_SendSetAttribute:5` |
 | 4 | Collecting field descriptors | send-change |  | Sent | The list is sent as 'add these amounts to these fields'. |  | `cm_EnqueueClientPacket` | `cm_RequestChangeAttribute:5` |
 

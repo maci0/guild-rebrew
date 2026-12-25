@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-stammbaum-dialog-clickable.json`](../../data/ui/u
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md) / [Stammbaum dialog](ui-d2-stammbaum-dialog.md)
 
-Decides during each Stammbaum rebuild which portrait frames accept clicks. The value is written to control field +0x5c of the frame element and depends only on the mode byte and, for the bottom row in the choose mode, on the record's word +0xa.
+Decides during each Stammbaum rebuild which portrait frames accept clicks. The value, control field +0x5c of the frame element, depends only on the mode byte and, for the bottom row in the choose mode, on the record's word +0xa.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-stammbaum-dialog-clickable)
 
@@ -63,5 +63,5 @@ stateDiagram-v2
 
 ## Notes
 
-- Read from the GOLDTL decompile. With mode 0x11 every frame is clickable. With mode 0xa only bottom row records with word +0xa above 10 are clickable.
+- From the GOLDTL decompile: mode 0x11 makes every frame clickable, mode 0xa only bottom row records with word +0xa above 10.
 - The GOLDTL listing has three +0x5c writes, one in each name text loop at the end of the rebuild: 0x005d13c4 for the six middle row entries, 0x005d1484 for the two top row entries, 0x005d157d for the five bottom row entries. Each write goes to the frame handle stored beside every non-empty entry. The person is middle entry 2 (id stored at 0x005d07a7, frame handle at 0x005d0acf) and the partner middle entry 3 (0x005d07dd, 0x005d0b8b), so their frames follow middle_row as well.

@@ -184,7 +184,7 @@
       "from": "c-load",
       "to": "load-failed",
       "guard": "!maps_ok",
-      "doc": "A city map file could not be opened or its header could not be read, so the player gets no city choice (d2_RunChooseCityDialog:43-50).",
+      "doc": "A city map file could not be opened or its header not read, so the player gets no city choice (d2_RunChooseCityDialog:43-50).",
       "src": "0x0053ed60"
     },
     {

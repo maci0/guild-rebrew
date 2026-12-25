@@ -347,7 +347,7 @@
     {
       "id": "ui-d2-dialog-controls-mark",
       "label": "Hide and restore the controls of open",
-      "doc": "d2_MarkDialogFormControls(1) hides every control that belongs to a used form with +0x1a0 set and is not hidden yet, and remembers those control ids in d2_MarkedDialogControlIds. d2_MarkDialogFormControls(0) shows exactly the remembered controls again.",
+      "doc": "d2_MarkDialogFormControls(1) hides every control not hidden yet that belongs to a used form with +0x1a0 set, and remembers the ids in d2_MarkedDialogControlIds. d2_MarkDialogFormControls(0) shows exactly those controls again.",
       "machine": "ui-d2-dialog-controls-mark"
     },
     {
@@ -395,7 +395,7 @@
     {
       "id": "ui-d2-window-scroll-input",
       "label": "Scroll arrows and mouse wheel",
-      "doc": "Turns the two scroll arrow buttons of a list window and the mouse wheel into scroll steps of one line.",
+      "doc": "Turns a list window's two scroll arrow buttons and the mouse wheel into scroll steps of one line.",
       "machine": "ui-d2-window-scroll-input"
     },
     {
@@ -750,6 +750,6 @@
     }
   ],
   "notes": [
-    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+    "A map of the parts below, showing what activates each. Parts that run independently of each other can be active at the same time in the game; the map follows one at a time."
   ]
 }

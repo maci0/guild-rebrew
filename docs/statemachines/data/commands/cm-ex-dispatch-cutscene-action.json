@@ -5,7 +5,7 @@
   "parent": "cm-command-dispatch",
   "subsystem": "commands",
   "kind": "dispatcher",
-  "summary": "Command 0x55 replays one actor action of the running cutscene on every client. The packet names the cutscene, the action kind and the actor. It is ignored unless it belongs to the cutscene that is active locally.",
+  "summary": "Command 0x55 replays one actor action of the running cutscene on every client. The packet names the cutscene, action kind and actor. It is ignored unless its cutscene is active locally.",
   "sources": [
     {
       "function": "cm_ExDispatchCutsceneAction",

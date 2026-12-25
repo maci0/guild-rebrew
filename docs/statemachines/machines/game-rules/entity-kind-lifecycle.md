@@ -4,7 +4,7 @@ Generated from [`data/game-rules/entity-kind-lifecycle.json`](../../data/game-ru
 
 [Atlas](../../README.md) / [game-rules](README.md) / [All systems of the game](../app/game-systems.md) / [Game rules overview](game-rules-overview.md) / [People and dynasties](map-game-rules-people.md)
 
-The kind byte at character +2 says what a person is: human player, computer dynasty, ordinary citizen, newborn. This machine collects the kind changes made by the yearly update, by inheritance, by succession after the death of a player character and by the loss of a player dynasty.
+The kind byte at character +2 says what a person is: human player, computer dynasty, ordinary citizen, newborn. This machine collects the kind changes made by the yearly update, inheritance, succession after a player character's death and the loss of a player dynasty.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/entity-kind-lifecycle)
 
@@ -62,7 +62,7 @@ stateDiagram-v2
 | 4 Immigrant | `4` | normal | Kind 4, the immigrant: a non player character that acts for itself through the AI. An heir of kind 3, 8 or 9 becomes kind 4 here when he inherits buildings from someone who was not a computer dynasty. |  |
 | 5 Computer dynasty | `5` | normal | A rival dynasty run by the AI; it gets an AI turn on every sweep. |  |
 | 6 or 7 Human player | `6, 7` | normal | The character of a human player: 6 on this machine, 7 for a remote player. |  |
-| 9 Replaced record | `9` | normal | The old slot of an heir after succession. It holds the data of the deceased, is marked 9 and killed at once. |  |
+| 9 Replaced record | `9` | normal | The old slot of an heir after succession. It holds the deceased's data, is marked 9 and killed at once. |  |
 | Game over |  | final | No human player is alive; the game loop exits. |  |
 
 ## Transitions
@@ -81,11 +81,11 @@ stateDiagram-v2
 | 9 | 8 Child of a family | round | `alive` | 8 Child of a family | Each round the person ages by a year. When the age word +0xa equals the float +0x20 minus 1 and the person has a character instance (+0x184), the model becomes stallbursche_MANN or magd_FRAU. The same ageing runs for every kind below 10 and for kind 0x14 whose alive byte is set; their kind does not change. |  | `gm_AgeAndUpdateEntity` `cm_SendSwapEntityModel` | `0x004ff18a` |
 | 10 | 8 Child of a family | inherit | `got_buildings && from_dynasty` | 5 Computer dynasty | The heir of a computer dynasty character continues the dynasty and receives treasury and buildings. | `kind = 5` | `cm_RequestMoveCredits` `cm_RequestChangeAttribute` | `0x00509c4d` |
 | 11 | 8 Child of a family | inherit | `got_buildings` | 4 Immigrant | An heir who receives buildings becomes an AI character with property. | `kind = 4` | `cm_RequestMoveCredits` `cm_RequestChangeAttribute` | `0x00509c4d` |
-| 12 | 8 Child of a family | inherit |  | 8 Child of a family | No building other than city property went to the heir: the treasury and the wealth figure of the deceased (+0x1a8) are still passed on, but the kind stays. |  | `gm_SumTreasury` `cm_RequestMoveCredits` `gm_CalcPersonWealth` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` | `0x00509c9b` |
+| 12 | 8 Child of a family | inherit |  | 8 Child of a family | No building other than city property went to the heir: the deceased's treasury and wealth figure (+0x1a8) are still passed on, but the kind stays. |  | `gm_SumTreasury` `cm_RequestMoveCredits` `gm_CalcPersonWealth` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` | `0x00509c9b` |
 | 13 | 3 or 9 Adult citizen or replaced record | inherit | `got_buildings && from_dynasty` | 5 Computer dynasty | Same rule for kinds 3 and 9: the heir of a computer dynasty continues it. | `kind = 5` | `cm_RequestMoveCredits` `cm_RequestChangeAttribute` | `0x00509c4d` |
 | 14 | 3 or 9 Adult citizen or replaced record | inherit | `got_buildings` | 4 Immigrant | Same rule for kinds 3 and 9: inherited buildings make the heir kind 4. | `kind = 4` | `cm_RequestMoveCredits` `cm_RequestChangeAttribute` | `0x00509c4d` |
-| 15 | 8 Child of a family | succeed |  | 9 Replaced record | Succession: the data of the heir moves into the slot of the dead player (which keeps id, kind and slot index, so the player goes on as the heir). The old heir slot gets the data of the deceased, kind 9, and is killed. | `kind = 9` | `gm_LookupEntityRecordById` `gm_ResetMissionEntry` `gm_AssignBuildingOwner` `gm_CalcPersonWealth` `he_FreeActionsByKind` `he_ClearEntityActions` `amt_ClearEntityOffices` `gm_KillSpieler` | `0x00509891` |
-| 16 | 6 or 7 Human player | succeed |  | 6 or 7 Human player | Seen from the player slot: it now holds the heir, with 4 action points, cleared per round flags, the wealth figure of the deceased and the kind 9 objects (heirlooms) of the deceased. |  | `gm_CalcPersonWealth` `gm_AddObjekt` | `0x005099b0` |
+| 15 | 8 Child of a family | succeed |  | 9 Replaced record | Succession: the heir's data moves into the dead player's slot (which keeps id, kind and slot index, so the player goes on as the heir). The old heir slot gets the deceased's data, kind 9, and is killed. | `kind = 9` | `gm_LookupEntityRecordById` `gm_ResetMissionEntry` `gm_AssignBuildingOwner` `gm_CalcPersonWealth` `he_FreeActionsByKind` `he_ClearEntityActions` `amt_ClearEntityOffices` `gm_KillSpieler` | `0x00509891` |
+| 16 | 6 or 7 Human player | succeed |  | 6 or 7 Human player | Seen from the player slot: it now holds the heir, with 4 action points, cleared per round flags and the deceased's wealth figure and kind 9 objects (heirlooms). |  | `gm_CalcPersonWealth` `gm_AddObjekt` | `0x005099b0` |
 | 17 | 6 or 7 Human player | dynasty-lost | `kind == 6 && !alive && players_left` | 5 Computer dynasty | A local human player (kind 6) died without an heir while another kind 6 record still lives: the slot becomes a computer dynasty with a new random name and family serial, and its running actions and cutscenes are freed. A dead kind 7 slot is not changed here. | `kind = 5` | `he_FreeAction` `cut_FreeCutscene` | `gm_ResetDynastySlot:59` |
 | 18 | 6 or 7 Human player | dynasty-lost | `!players_left` | Game over | No living human player is left, so the game ends. | `game_over = 1` |  | `gm_ResetDynastySlot:37` |
 | 19 | 6 or 7 Human player | dynasty-lost |  | 6 or 7 Human player | The slot is alive or is of kind 7; nothing changes. |  |  | `gm_ResetDynastySlot:40` |
@@ -129,7 +129,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Pregnancy and birth](pregnancy-cycle.md): Each time a married woman is aged, gm_UpdateEntityPregnancy adds a fertility step to the float at character +0x7c (cm_RequestChangeFloat adds its value). Once the sum is above 1.0 a child is born on the next update and the value drops to between -0.5 and 0.
+- [Pregnancy and birth](pregnancy-cycle.md): Each time a married woman is aged, gm_UpdateEntityPregnancy adds a fertility step to the float at character +0x7c (cm_RequestChangeFloat adds its value). Once the sum exceeds 1.0 the next update brings a child and the value drops to between -0.5 and 0.
 
 ## Notes
 

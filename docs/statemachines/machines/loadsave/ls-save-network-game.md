@@ -49,9 +49,9 @@ stateDiagram-v2
 | Sync before save |  | normal | Bit 0x20000 is set in main_LoopFlags and the eight answer entries are cleared. cm_SaveGameAndWait brings all clients to the same point while text 7355 is shown. |  |
 | Header probe |  | normal | The players are counted, the title and slot are stored, a preview is loaded and a file with only the header is written to Gamedata\network\<name>.SAV. It is read back and a CRC32 over its first 0x78 bytes is computed. |  |
 | Collect answers |  | normal | System message 0x10 carries the saving player's entity id and the header checksum to everyone. The client steps the command queue until as many answers as players have arrived. |  |
-| Sync after answers |  | normal | All clients come to the same point of the game, so that everyone saves the same state. cm_SaveGameAndWait runs a second time. |  |
-| Write server part |  | normal | The short save that the server needs to continue the game later is written. ls_SaveGame writes <name>.SRV with flags 6. |  |
-| Write client part |  | normal | The full save that each player loads from his own disk later is written. ls_SaveGame writes <name>.SAV with flags 5. |  |
+| Sync after answers |  | normal | All clients come to the same point of the game, so that all save the same state. cm_SaveGameAndWait runs again. |  |
+| Write server part |  | normal | ls_SaveGame writes <name>.SRV with flags 6, the short save the server needs to continue the game later. |  |
+| Write client part |  | normal | ls_SaveGame writes <name>.SAV with flags 5, the full save that each player later loads from his own disk. |  |
 | Saved |  | final | The status banner is cleared. |  |
 | Nothing saved |  | final | The mode bit is clear, so only the loop flag and the answer table were touched. |  |
 

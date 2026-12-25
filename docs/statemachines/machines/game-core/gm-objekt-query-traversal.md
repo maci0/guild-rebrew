@@ -4,7 +4,7 @@ Generated from [`data/game-core/gm-objekt-query-traversal.json`](../../data/game
 
 [Atlas](../../README.md) / [game-core](README.md) / [All systems of the game](../app/game-systems.md) / [World records overview](game-core-overview.md) / [Objekt (object) record lifecycle](gm-objekt-lifecycle.md) / [gm_QueryEntities object query iterator](gm-objekt-query-iterator.md)
 
-In list mode with tag 6 the iterator walks a tree depth first. It keeps a stack of child list heads in gm_ObjectQueryTraversalStack with the depth in gm_ObjectQueryTraversalDepth. The stack is pushed when a record with children is reached and popped when a sibling list ends.
+In list mode with tag 6 the iterator walks a tree depth first, keeping a stack of child list heads in gm_ObjectQueryTraversalStack with the depth in gm_ObjectQueryTraversalDepth. It pushes when it reaches a record with children and pops when a sibling list ends.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/gm-objekt-query-traversal)
 

@@ -82,7 +82,7 @@ stateDiagram-v2
 ## Sub-machines
 
 - [Character name table lifecycle](gm-head-icon-table.md): Client only. gm_HeadIconEntries is a heap table of 48-byte name entries with gm_HeadIconCount entries. init_LoadCharacterNames builds it in two passes over the character names file, gm_FreeHeadIconTable releases it.
-- [gm_Open load sequence](gm-open-load-sequence.md): The fixed steps of gm_Open. Each step either advances or returns a distinct negative code. The step counter is the program position, there is no stored state variable.
+- [gm_Open load sequence](gm-open-load-sequence.md): The fixed steps of gm_Open. Each either advances or returns a distinct negative code. The step counter is the program position; no state variable is stored.
 
 ## Notes
 

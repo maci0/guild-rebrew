@@ -5,7 +5,7 @@
   "parent": "gm-head-icon-table",
   "subsystem": "game-core",
   "kind": "fsm",
-  "summary": "Each head set (a character model name such as handwerker_MANN) caches the indexes of up to four portrait icons in head[0..3]. The static tables start every slot at 255. The first lookup searches the head icon table for <base>_HEAD<i>_<kind>_ICON.bmp and stores the hits; a portrait then picks one of the found icons by the character's seed. A set whose first icon is missing stays at 255 and is searched again on every lookup.",
+  "summary": "Each head set (a character model name such as handwerker_MANN) caches the indexes of up to four portrait icons in head[0..3]. The static tables start every slot at 255. The first lookup searches the head icon table for <base>_HEAD<i>_<kind>_ICON.bmp and stores the hits; a portrait then picks one by the character's seed. A set whose first icon is missing stays at 255 and is searched again on every lookup.",
   "stateVar": "HEAD_SET.head[0] (255 = not resolved)",
   "sources": [
     {
@@ -147,7 +147,7 @@
         "icon = 0x639 + seed % n"
       ],
       "src": "ch_AssignHeadIcon:88",
-      "doc": "The person gets one of the cached faces, chosen by his seed. The model shows table index head[seed % n]; the action uses the slot number as a stand-in for that index."
+      "doc": "The person's seed chooses one of the cached faces. The model shows table index head[seed % n]; the action uses the slot number as a stand-in for that index."
     },
     {
       "from": "resolved",
@@ -158,7 +158,7 @@
     }
   ],
   "notes": [
-    "The searching state resolves in the same call; in the code the outcome is just the value left in head[0] after the loop over four heads (ch_AssignHeadIcon:66-80, gm_ResolveHeadSetIcons:21-42). Heads 1 to 3 are resolved in the same call; only head 0 decides whether the next call returns early.",
+    "The searching state resolves in the same call; in the code the outcome is just the value left in head[0] after the loop over four heads (ch_AssignHeadIcon:66-80, gm_ResolveHeadSetIcons:21-42). Heads 1 to 3 are resolved too; only head 0 decides whether the next call returns early.",
     "ch_AssignHeadIcon sets head[0] = 0 before the loop (ch_AssignHeadIcon:64) and then overwrites it with 255 or the found index, so 0 is never left as a marker.",
     "After a lookup that ends unresolved, ch_AssignHeadIcon still counts leading slots that are not 255 (ch_AssignHeadIcon:82-86); with head[0] = 255 that count is 0 and the figure gets icon 0x639 (ch_AssignHeadIcon:92).",
     "ch_AssignHeadIcon has a second path, used when the figure has a model and gm_HeadIconEntries exists: it searches the model's mesh names for kopf or head and uses <mesh>_ICON.bmp directly (ch_AssignHeadIcon:12-46); that path does not touch the head set cache. If no mesh icon matches, the figure gets 0x639 (ch_AssignHeadIcon:92) and the head set is not consulted. A model in the first universe (d3_Universes) returns without setting an icon.",

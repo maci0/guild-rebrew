@@ -52,7 +52,7 @@ stateDiagram-v2
 | Not evaluated |  | initial | The callback has not been evaluated for this entity in the current AI turn. |  |
 | Rejected (returns 0) |  | normal | The method is not a candidate this turn. |  |
 | Preconditions |  | choice | A blood feud needs skill 0xe, at least 5 action points (+0x194), mask 8 at +0x1cc clear (ai_RunBlutrache sets it after a feud) and a top-level or own call. |  |
-| Building with object 0x27c? |  | choice | The feud is declared from an own category 0x1f building that holds object 0x27c; the one with the most extensions is used. Its extension count is the largest office level difference allowed between the actor and an ally. |  |
+| Building with object 0x27c? |  | choice | The feud is declared from the own category 0x1f building with object 0x27c that has the most extensions. Its extension count is the largest office level difference allowed between the actor and an ally. |  |
 | Rival found? |  | choice | The target is the current feud target when it passes filter 0xf00500, otherwise the first entity in the candidate ring whose score lies between 0 and a random 25..56 and that passes the filter. |  |
 | Target cost + 2 within action points? |  | choice | Each participant costs points by office level. The target's cost plus 2 must fit the actor's points. |  |
 | Eligible allies? |  | choice | Entities whose favor value gm_CalcEntityFavor(candidate, actor) lies between 25 and 75 and whose office level is close enough to the actor's are collected as possible allies, at most four. |  |
@@ -98,7 +98,7 @@ stateDiagram-v2
 | `extensions` | input | int | 2 | 0.. | Largest gm_CountBuildingExtensions over own category 0x1f buildings that hold object 0x27c. 0 when none. Passed to ai_CollectEligibleEntities as the largest allowed office level difference between actor and ally. |
 | `rival_found` | input | bool | 1 |  | ai_SelectRankedCandidates(mask 0xf00500, gm_RandomMod(0x20)+25) finds a target. |
 | `target_cost` | input | int | 3 |  | amt_GetRoleLevel(target office byte +0x166) / 3 + 2. |
-| `eligible` | input | int | 2 | 0..4 | ai_CollectEligibleEntities(4, filter, favor 25..75, extensions) result count: up to 4 entities whose favor value gm_CalcEntityFavor(candidate, actor) lies in 25..75 and whose office level differs from the actor's by at most extensions. The current feud target is taken first when it passes the filter. |
+| `eligible` | input | int | 2 | 0..4 | Result count of ai_CollectEligibleEntities(4, filter, favor 25..75, extensions): up to 4 entities with gm_CalcEntityFavor(candidate, actor) in 25..75 and an office level at most extensions away from the actor's. The current feud target comes first when it passes the filter. |
 | `joined` | input | int | 1 | 0..4 | Number of eligible entities whose cost plus the running total is >= the action points at +0x194. |
 | `participants` | output | int | 0 |  | Number of ally ids written to the two request records. |
 | `ret` | output | int | 0 |  | Return value of ai_StartBlutrache. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |

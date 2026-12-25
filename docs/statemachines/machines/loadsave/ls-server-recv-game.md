@@ -4,7 +4,7 @@ Generated from [`data/loadsave/ls-server-recv-game.json`](../../data/loadsave/ls
 
 [Atlas](../../README.md) / [loadsave](README.md) / [All systems of the game](../app/game-systems.md) / [Saving and loading overview](loadsave-overview.md)
 
-The server parses the savegame the host uploaded into srv_DownloadState. It reads the same blocks as the client up to the Aemter and then turns saved ids into pointers. It reads no scene and no client only blocks.
+The server parses the savegame the host uploaded into srv_DownloadState. It reads the same blocks as the client up to the Aemter, then turns saved ids into pointers. It reads no scene or client only blocks.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ls-server-recv-game)
 
@@ -72,7 +72,7 @@ stateDiagram-v2
 | Buildings |  | normal | The Gebaeude (buildings) are read. |  |
 | Dynasties |  | normal | The dynasty records are read. |  |
 | Players |  | normal | The character records are read. |  |
-| Players become computer controlled |  | normal | Every used entity slot of kind 6 is changed to kind 5. Kind 6 marks a human player in ls_SaveNetworkGame's player count, so loaded human players start without a client until one allocates them. The names of the kinds are not in the code. |  |
+| Players become computer controlled |  | normal | Every used entity slot of kind 6 becomes kind 5. Kind 6 marks a human player in ls_SaveNetworkGame's player count, so loaded human players start without a client until one allocates them. The code does not name the kinds. |  |
 | Towns |  | normal | Town data and markets are read. |  |
 | Aemter |  | normal | The Aemter (public offices) are read. Only files from version 0x10045 on have them at this position. |  |
 | Ids to pointers |  | normal | The loaded people, buildings and objects are linked to each other again, because the file names them only by id. ls_ID2Ptr resolves the city entity, the duelist items, two entity references per character and links every object to its owner. |  |

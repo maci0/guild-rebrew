@@ -64,7 +64,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Loop condition |  | initial, choice | Checked before every round: keep playing or leave the session. |  |
 | Round begin |  | normal | Without mode bits 0x42: gm_LocalPlayerSlot = 0, turn index 0, main_RundenBeginn registers the per-round AP (action point) events and the action point changes for every local entity. With them: the turn index is the number of kind 6 slots before the local slot. |  |
-| Find local player slot |  | choice | The game looks for the character slot of the local player. gm_LocalPlayerSlot advances to the next slot of kind 6 below 0x300. |  |
+| Find local player slot |  | choice | The game looks for the local player's character slot. gm_LocalPlayerSlot advances to the next slot of kind 6 below 0x300. |  |
 | Time sync message |  | normal | Without mode bits 0x46: sim_SetSyncParams(time, 6, 0, 0), cm_RequestSysMessage(3) and wait for the command. |  |
 | Begin player turn |  | normal | The new day is set up for the player. A fresh local round calls gm_BeginPlayerTurn. A loaded or network-loaded game instead resets the world scene and HUD and, in a network game, sends system message 1 and waits for sync 0x67fff. |  |
 | Command queue sync |  | normal | Skipped for mode bit 0x02. Restarts personal simulation, the Markt (market) supervisor and action 0xa6 when bit 0x08 is set or the network sync flag 8 is set, clears the active player actions and drains the queue. |  |

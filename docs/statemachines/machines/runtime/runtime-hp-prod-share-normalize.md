@@ -4,7 +4,7 @@ Generated from [`data/runtime/runtime-hp-prod-share-normalize.json`](../../data/
 
 [Atlas](../../README.md) / [runtime](README.md) / [All systems of the game](../app/game-systems.md) / [Runtime services overview](runtime-overview.md)
 
-hp_UpdateProdSetting keeps the production plan of a building valid. A plan holds up to seven goods, each with a share in percent. The function adds goods the building can make that are missing from the plan and then shifts the shares one percent at a time until they add up to 100. The file sits under Units/m_alloc by address, it is production planning code.
+hp_UpdateProdSetting keeps a building's production plan valid. A plan holds up to seven goods, each with a share in percent. The function adds missing goods the building can make, then shifts the shares one percent at a time until they add up to 100. The file sits under Units/m_alloc by address but is production planning code.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/runtime-hp-prod-share-normalize)
 
@@ -38,7 +38,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Plan at rest |  | initial | The plan is stored in the building's entry of hp_ProdEntryList and guides what the workshop makes. |  |
-| Add missing goods |  | choice | Every good of the building type that the plan lacks takes a free entry, as long as there is one. |  |
+| Add missing goods |  | choice | Every good of the building type missing from the plan takes a free entry while there is one. |  |
 | Check the sum |  | choice | The shares of all used entries are added up. A valid plan has exactly 100 percent. |  |
 | Shift shares |  | normal | The plan is off by some percent. Entry after entry gives up or gains one percent so the correction is spread evenly. |  |
 
@@ -82,7 +82,7 @@ stateDiagram-v2
 ## Notes
 
 - In the code the whole adjustment runs inside one call. The model uses one pass event per round over the plan.
-- A share never leaves the range 0 to 100 (hp_UpdateProdSetting:61). The model ignores that an entry at the limit is skipped in its round.
+- A share never leaves the range 0 to 100 (hp_UpdateProdSetting:61). The model ignores that an entry at the limit is skipped.
 - The loop does not look at the is_locked byte of a plan entry.
 - Goods that the building type cannot make any more are not removed from the plan.
 - ls_FreeProdNodes in the same file frees the list of plans recursively and has no state of its own.

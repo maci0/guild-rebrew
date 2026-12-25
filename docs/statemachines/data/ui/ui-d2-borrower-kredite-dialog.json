@@ -129,7 +129,7 @@
     "d2_DestroyForm",
     "d3_EndCameraAndUiMode"
    ],
-   "doc": "The player right clicks during the first frame. The rows are still built in that frame, then the close request ends the loop at the next frame.",
+   "doc": "The player right clicks during the first frame. The rows are still built, then the close request ends the loop at the next frame.",
    "src": "0x005a4b65"
   }
  ],

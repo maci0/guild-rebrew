@@ -5,7 +5,7 @@
   "parent": "ui-dialog-loop",
   "subsystem": "ui",
   "kind": "sequence",
-  "summary": "Three identical functions that serve as the screen of a building interior with no controls of its own. gm_RunGebaeudeVisit calls them for the rooms 0xd6 Laboratory, 0xbb Torture Chamber and 0x4d Passage System of the Thieves' Guild. They clear the status text slots once and then run frames with loop flags 0x67fff until the frame loop ends.",
+  "summary": "Three identical functions serve as the screen of a building interior without controls of its own. gm_RunGebaeudeVisit calls them for the rooms 0xd6 Laboratory, 0xbb Torture Chamber and 0x4d Passage System of the Thieves' Guild. They clear the status text slots once, then run frames with loop flags 0x67fff until the frame loop ends.",
   "sources": [
     {
       "function": "d2_RunIdleBuildingInterior0x4d",

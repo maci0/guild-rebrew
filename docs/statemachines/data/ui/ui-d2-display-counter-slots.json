@@ -101,7 +101,7 @@
     {
       "id": "held",
       "label": "key set",
-      "doc": "The cursor shows this good's icon with the amount. CountDisplayCounters counts the slot, which the dialogs use to tell whether the player holds something."
+      "doc": "The cursor shows this good's icon with the amount. CountDisplayCounters counts the slot, telling the dialogs whether the player holds something."
     }
   ],
   "transitions": [

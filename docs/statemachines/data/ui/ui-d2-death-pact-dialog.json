@@ -129,7 +129,7 @@
  ],
  "notes": [
   "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
-  "The scan bound g_entity_base + 0x188 is 0x85a228 (native compare at 0x0058fcb5). g_entity_base (0x85a0a0) is the end of the entity slot table that starts at 0x7f4ca0, so the scan reads byte +0x188 of every slot, 768 in all.",
+  "The scan bound g_entity_base + 0x188 is 0x85a228 (native compare at 0x0058fcb5). g_entity_base (0x85a0a0) ends the entity slot table that starts at 0x7f4ca0, so the scan reads byte +0x188 of all 768 slots.",
   "GoldTL and GoldDETL only. Loop flags 0x677c7."
  ]
 }

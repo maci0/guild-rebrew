@@ -47,7 +47,7 @@ stateDiagram-v2
 | 2 | Allocate | automatic | `!list_ok` | No effect | No memory for the flakes, so the half-built snowfall is discarded. The record is freed again. Returns 0. |  | `m_alloc` `m_FreeTracked` | `d3_CreateSnowEffect:54` |
 | 3 | Allocate | automatic |  | Effect alive | The snowfall exists: flakes are scattered at random around the camera and the flake picture is loaded. All four count fields get the request, field +0x10 is 5, the camera angles and position are stored, and a count below 1 still allocates one flake. | `active = count`<br>`cap = count` | `m_alloc` `rand` `d3_LoadOrReuseTexture` `d3_LoadTextureSurface` | `d3_CreateSnowEffect:15` |
 | 4 | Effect alive | set-options |  | Effect alive | The weather code changes how much snow falls and how the wind pushes it. |  |  | `d3_SetSnowEffectOptions:1` |
-| 5 | Effect alive | update |  | Effect alive | Flakes fall and drift. They are kept in a box around the camera, so snow that leaves on one side comes back on the other. Loop from 0x0041683b to 0x00416a0b over the active count: x and y wrap by steps of 2.0 into -1..1 (0x0041685c, 0x004168db), z likewise (0x00416956), then the screen position and the streak end point are written to flake +0x18..+0x24. |  | `d3_BuildEulerRotationMatrix` | `0x00416585` |
+| 5 | Effect alive | update |  | Effect alive | Flakes fall and drift in a box around the camera, so snow leaving on one side comes back on the other. Loop from 0x0041683b to 0x00416a0b over the active count: x and y wrap by steps of 2.0 into -1..1 (0x0041685c, 0x004168db), z likewise (0x00416956), then the screen position and the streak end point are written to flake +0x18..+0x24. |  | `d3_BuildEulerRotationMatrix` | `0x00416585` |
 
 ## Events
 

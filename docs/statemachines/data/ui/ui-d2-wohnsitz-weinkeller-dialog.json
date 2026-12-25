@@ -82,7 +82,7 @@
         "gm_CountChildren",
         "gm_ApplyEntityHealthDelta"
       ],
-      "doc": "The player character loses 2000 health and dies: the result is not above zero, so the death action 0x72 (HE_KILL_PLAYER) is created. The dialog itself stays open.",
+      "doc": "The player character loses 2000 health, which leaves nothing above zero, so the death action 0x72 (HE_KILL_PLAYER) is created. The dialog stays open.",
       "src": "d2_ShowWeinkellerDialog:25"
     },
     {

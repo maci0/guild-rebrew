@@ -62,7 +62,7 @@ stateDiagram-v2
 | 4 | Form open | opt1 |  | Form open | The player selects the second cart type. | `choice = 1` |  | `d2_ShowNewCartDialog:39` |
 | 5 | Form open | opt2 |  | Form open | The player selects the third cart type. | `choice = 2` |  | `d2_ShowNewCartDialog:39` |
 | 6 | Form open | btn-buy | `fundsOk` | Yes/no box 0xd9 | The player can pay for the chosen cart and is asked to confirm. |  | `eval_ObjektPreis2Credits` `gm_CheckEntityStock` `main_GetLanguage` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `d2_ShowNewCartDialog:52` |
-| 7 | Form open | btn-buy |  | Form open | Not enough money: nothing visible happens in this function. |  | `eval_ObjektPreis2Credits` `gm_CheckEntityStock` | `d2_ShowNewCartDialog:53` |
+| 7 | Form open | btn-buy |  | Form open | Not enough money: this function shows nothing. |  | `eval_ObjektPreis2Credits` `gm_CheckEntityStock` | `d2_ShowNewCartDialog:53` |
 | 8 | Yes/no box 0xd9 | answer | `yes` | Form destroyed | The player confirms: the price is moved from the player to the town, added to the player table entry field +0x50, the cart of the chosen type is requested for the business and the dialog closes. | `bought = 0x134 + choice` | `cm_RequestTransferCurrencyNoKill` `gm_GetEntityTableEntry` `cm_SendSellObjekt` `d2_DestroyForm` `d2_ClearRadioGroup` | `d2_ShowNewCartDialog:67` |
 | 9 | Yes/no box 0xd9 | answer | `!yes` | Form open | The player answers no and returns to the cart selection. |  |  | `d2_ShowNewCartDialog:66` |
 | 10 | Form open | rmb |  | Form destroyed | The player right clicks to leave without buying. |  | `d2_DestroyForm` `d2_ClearRadioGroup` | `d2_ShowNewCartDialog:95` |

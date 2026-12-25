@@ -190,7 +190,7 @@
         "ch_StartMovement",
         "he_FreeAction"
       ],
-      "doc": "The patrol breaks off: the men are released, sent home, and the patrol is removed in the same step. action_state is set to 5 and the case 5 body runs in the same call (members released and sent home), then he_FreeAction instead of cm_SendSetHE(-1).",
+      "doc": "The patrol breaks off. action_state is set to 5 and the case 5 body runs in the same call (members released and sent home), then he_FreeAction instead of cm_SendSetHE(-1).",
       "src": "0x0055471b"
     },
     {
@@ -216,7 +216,7 @@
         "gm_AddTime",
         "cm_SendSetHE"
       ],
-      "doc": "The men are committed to the patrol and walk out to the patrol point. Each of the 6 members with a scene object gets the action slot and walks to the point (tag \"Patrol\"). Due = now + 5 minutes, cm_SendSetHE(1).",
+      "doc": "The men are committed and walk out to the patrol point. Each of the 6 members with a scene object gets the action slot and walks to the point (tag \"Patrol\"). Due = now + 5 minutes, cm_SendSetHE(1).",
       "src": "0x0055431c"
     },
     {
@@ -370,13 +370,13 @@
         "gm_AddTime",
         "cm_SendSetHE"
       ],
-      "doc": "The men are released for other work and walk back to where they came from; the patrol then ends. Each member's action slot is cleared and it walks to the target stored at +0xcc / +0xd0. Due = now + 2 minutes, cm_SendSetHE(-1).",
+      "doc": "The men are released and walk back; the patrol then ends. Each member's action slot is cleared and it walks to the target stored at +0xcc / +0xd0. Due = now + 2 minutes, cm_SendSetHE(-1).",
       "src": "0x0055472e"
     }
   ],
   "notes": [
     "Addresses: GOLD 0x0054c110, GOLDDE 0x0054bec0, GOLDTL 0x00554170 and GOLDDETL 0x0053a520. All transitions were read from GOLDTL native code (jump table 0x0055474c).",
-    "The rival search (he_StartHandlungSearch(1, 0, 0x48) at 0x005543a1) looks for ambush actions. he_RegisterActionHandlers:130 (kind 0x48, he_RunUeberfall) and he_RegisterEventHandlers:130 (kind 101, this handler) both go through he_RegisterHandler (GOLDTL 0x00545580), which fills the single he_EventCreateHandlers/he_EventDispatchHandlers pair indexed by kind, so the kinds share one number space. 0x005543c9-0x00554409 then requires the same point name at +0xac and a different house at +8, so the patrol fights a raiding band (HE_UEBERFALL) of another house that lies in wait at its point.",
+    "The rival search (he_StartHandlungSearch(1, 0, 0x48) at 0x005543a1) looks for ambush actions. he_RegisterActionHandlers:130 (kind 0x48, he_RunUeberfall) and he_RegisterEventHandlers:130 (kind 101, this handler) both go through he_RegisterHandler (GOLDTL 0x00545580), which fills the single he_EventCreateHandlers/he_EventDispatchHandlers pair indexed by kind, so the kinds share one number space. 0x005543c9-0x00554409 then requires the same point name at +0xac and a different house at +8, so the patrol fights a raiding band (HE_UEBERFALL) of another house at its point.",
     "Every state body first copies gm_GameTime to +0x52, so each gm_AddTime delay is relative to the current time.",
     "The record is allocated by he_AllocMultiActorAction, which belongs to another part of the slice."
   ],

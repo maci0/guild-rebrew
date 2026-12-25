@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-tutorial-cue-form.json`](../../data/ui/ui-d2-tuto
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [New game, mission and network screens](map-ui-session.md) / [Tutorial lesson sequencer](ui-d2-tutorial-lesson.md)
 
-Owns the cue box that explains one screen area at a time. Each cue names a side of the screen. The form is reused while consecutive cues use the same side and rebuilt when the side changes. Past the last cue the form is destroyed.
+Owns the cue box that explains one screen area at a time. Each cue names a side of the screen. The form is reused while consecutive cues use the same side, rebuilt when it changes, and destroyed past the last cue.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-tutorial-cue-form)
 

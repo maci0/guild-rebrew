@@ -177,7 +177,7 @@
         "d2_ShowModalMessageBox",
         "sv_ClearObjectSelection"
       ],
-      "doc": "The player picks a good without any worker selected. A message box says nobody is selected and the dialog stays open.",
+      "doc": "The player picks a good without any worker selected. A message box says so and the dialog stays open.",
       "src": "d2_RunRohstoffsuchenDialog:188"
     },
     {

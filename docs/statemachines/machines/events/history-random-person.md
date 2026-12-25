@@ -54,18 +54,18 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No search | start | `mode == 1 && saved_ok` | Name written | The same person as in an earlier placeholder is named again. | returns `1` | `gm_LookupEntityRecordById` | `hst_HandleRndGildenmeister:63` |
-| 1 | No search | start | `mode == 1` | Nobody fits | The remembered person has died or lost the office since. | returns `0` |  | `hst_HandleRndGildenmeister:60` |
-| 2 | No search | start |  | Walking the people list | A random starting point in the list is drawn. | `left = 768`<br>`npc_found = 0` | `gm_RandomMod` | `hst_HandleRndGildenmeister:67` |
-| 3 | Walking the people list | next-person | `fits && who == 0` | Person found | Anybody may be picked and this person fits. |  |  | `hst_HandleRndGildenmeister:70` |
-| 4 | Walking the people list | next-person | `fits && who == 1 && !is_player` | Person found | Only computer characters are wanted and this one fits. |  |  | `hst_HandleRndGildenmeister:84` |
-| 5 | Walking the people list | next-person | `fits && who == 2 && is_player` | Person found | A player with the wanted office was found; players are preferred here. |  |  | `hst_HandleRndGildenmeister:104` |
-| 6 | Walking the people list | next-person | `fits && who == 2 && left > 1` | Walking the people list | A suitable computer character is kept in reserve in case no player fits. | `npc_found = 1`<br>`left = left - 1` |  | `hst_HandleRndGildenmeister:101` |
-| 7 | Walking the people list | next-person | `left > 1` | Walking the people list | This person does not fit and the search goes on. | `left = left - 1` |  | `hst_HandleRndGildenmeister:75` |
-| 8 | Walking the people list | next-person | `npc_found \|\| (fits && who == 2)` | Person found | The whole list was searched without a fitting player, so the reserve computer character is used. | `left = 0` |  | `hst_HandleRndGildenmeister:114` |
-| 9 | Walking the people list | next-person |  | Nobody fits | Nobody in town fits the placeholder. | `left = 0`<br>returns `0` |  | `hst_HandleRndGildenmeister:117` |
-| 10 | Person found | automatic | `mode == 0` | Name written | The person is remembered in the slot so that later text and commands can refer to him. | `saved = 1`<br>returns `1` | `io_FormatTextBuffer` | `hst_HandleRndGildenmeister:121` |
-| 11 | Person found | automatic |  | Name written | The person is named once and not remembered. | returns `1` | `io_FormatTextBuffer` | `hst_HandleRndGildenmeister:124` |
+| 0 | No search | start | `mode == 1 && saved_ok` | Name written | The same person as in an earlier placeholder is named again. | returns `1` | `gm_LookupEntityRecordById` | `hst_HandleRndGildenmeister:62` |
+| 1 | No search | start | `mode == 1` | Nobody fits | The remembered person has died or lost the office since. | returns `0` |  | `hst_HandleRndGildenmeister:59` |
+| 2 | No search | start |  | Walking the people list | A random starting point in the list is drawn. | `left = 768`<br>`npc_found = 0` | `gm_RandomMod` | `hst_HandleRndGildenmeister:66` |
+| 3 | Walking the people list | next-person | `fits && who == 0` | Person found | Anybody may be picked and this person fits. |  |  | `hst_HandleRndGildenmeister:69` |
+| 4 | Walking the people list | next-person | `fits && who == 1 && !is_player` | Person found | Only computer characters are wanted and this one fits. |  |  | `hst_HandleRndGildenmeister:83` |
+| 5 | Walking the people list | next-person | `fits && who == 2 && is_player` | Person found | A player with the wanted office was found; players are preferred here. |  |  | `hst_HandleRndGildenmeister:103` |
+| 6 | Walking the people list | next-person | `fits && who == 2 && left > 1` | Walking the people list | A suitable computer character is kept in reserve in case no player fits. | `npc_found = 1`<br>`left = left - 1` |  | `hst_HandleRndGildenmeister:100` |
+| 7 | Walking the people list | next-person | `left > 1` | Walking the people list | This person does not fit and the search goes on. | `left = left - 1` |  | `hst_HandleRndGildenmeister:74` |
+| 8 | Walking the people list | next-person | `npc_found \|\| (fits && who == 2)` | Person found | The whole list was searched without a fitting player, so the reserve computer character is used. | `left = 0` |  | `hst_HandleRndGildenmeister:113` |
+| 9 | Walking the people list | next-person |  | Nobody fits | Nobody in town fits the placeholder. | `left = 0`<br>returns `0` |  | `hst_HandleRndGildenmeister:116` |
+| 10 | Person found | automatic | `mode == 0` | Name written | The person is remembered in the slot so that later text and commands can refer to him. | `saved = 1`<br>returns `1` | `io_FormatTextBuffer` | `hst_HandleRndGildenmeister:120` |
+| 11 | Person found | automatic |  | Name written | The person is named once and not remembered. | returns `1` | `io_FormatTextBuffer` | `hst_HandleRndGildenmeister:123` |
 
 ## Events
 
@@ -103,4 +103,4 @@ stateDiagram-v2
 - Tests: guild master office field +0x169 in 0x1e to 0x21; office holders field +0x166 above 0 and not 0xf, 0x15 or 0x1a, plus sex 1 (Amtstraegerin) or 0 (Amtstraeger); church professions class 0xd to 0x12.
 - hst_HandleRndGildenmeister does not test whether the person is already in a group; the other four handlers do.
 - hst_HandleRndAmtsperson returns 0 for mode 2; the other four handlers search for mode 2 as for a pick without remembering.
-- For _USE, hst_HandleRndKirchenberuf only checks that the remembered person is still active, not that he still has a church profession (hst_HandleRndKirchenberuf:61); the others test the office byte (+0x169 or +0x166).
+- For _USE, hst_HandleRndKirchenberuf only checks that the remembered person is still active, not that he still has a church profession (hst_HandleRndKirchenberuf:60); the others test the office byte (+0x169 or +0x166).

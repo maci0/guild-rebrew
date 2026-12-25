@@ -186,7 +186,7 @@
     {
       "id": "tick",
       "label": "Travel tick result",
-      "doc": "Bookkeeping right after one travel tick: has the transporter arrived, was it lost on the road, or is it still under way. After the stepper returned and +0xd4 was incremented.",
+      "doc": "Bookkeeping right after one travel tick (stepper returned, +0xd4 incremented): has the transporter arrived, was it lost, or is it still under way.",
       "kind": "choice",
       "machine": "he-run-transport-wear-check"
     },
@@ -267,7 +267,7 @@
         "gm_FindRecordById",
         "he_FreeAction"
       ],
-      "doc": "The cart or carrier no longer exists, so the transport order is dropped silently. Transporter record missing: free without the -1 cleanup.",
+      "doc": "The cart or carrier record is missing, so the transport order is freed silently, without the -1 cleanup.",
       "src": "0x0055eade"
     },
     {
@@ -285,7 +285,7 @@
         "d2_CloseWindow",
         "he_FreeAction"
       ],
-      "doc": "The origin, the destination or one of the two special transit buildings is gone, so the transport is ended and cleaned up. A referenced Gebaeude is missing: action_state is set to -1 and the -1 case runs in the same call.",
+      "doc": "The origin, the destination or one of the two special transit Gebaeude (buildings) is gone, so action_state is set to -1 and the -1 cleanup runs in the same call.",
       "src": "0x0055eac4"
     },
     {
@@ -312,7 +312,7 @@
         "cm_GetCommandStatus",
         "cm_SendSetHE"
       ],
-      "doc": "The command that booked the transporter out of a building was rejected, so the transport is abandoned. The move command at +0xec failed: cm_SendSetHE(-1).",
+      "doc": "The command at +0xec that booked the transporter out of a building failed, so the transport is abandoned: cm_SendSetHE(-1).",
       "src": "0x0055eb92"
     },
     {
@@ -330,7 +330,7 @@
         "he_StepTransportEntry",
         "gm_AddTime"
       ],
-      "doc": "One travel tick: the stepper for this kind of transport moves the journey forward and the tick counter goes up. +0xec = -1, call the stepper for type +0xc8, +0xd4++, +0x60 = now, due = now + 5 minutes.",
+      "doc": "One travel tick: the stepper for transport type +0xc8 moves the journey forward and the tick counter goes up. +0xec = -1, +0xd4++, +0x60 = now, due = now + 5 minutes.",
       "src": "0x0055eb98"
     },
     {
@@ -344,7 +344,7 @@
         "cm_SendKillTransporter",
         "cm_SendSetHE"
       ],
-      "doc": "Bad luck on the road: the transporter is destroyed and its owner gets a message about the loss. Transporter lost on tick 5: message 0x1c46 to the owner, cm_SendKillTransporter, cm_SendSetHE(-1). This is sent after any state 3 request of the stepper.",
+      "doc": "Bad luck on tick 5: the transporter is destroyed and its owner gets message 0x1c46 about the loss; cm_SendKillTransporter, cm_SendSetHE(-1). This is sent after any state 3 request of the stepper.",
       "src": "0x0055ec5a"
     },
     {
@@ -357,7 +357,7 @@
     {
       "from": "tick",
       "to": "s1",
-      "doc": "The transporter is still on the road and the next tick is scheduled. Still under way. The wear roll on +0xf1 runs here once ticks >= 5.",
+      "doc": "The transporter is still on the road and the next tick is scheduled. The wear roll on +0xf1 runs here once ticks >= 5.",
       "src": "0x0055ed06"
     },
     {
@@ -431,7 +431,7 @@
         "he_BuyTransportCargoAtStop",
         "cm_SendSetHE"
       ],
-      "doc": "The stop is open: the transporter buys its next cargo and this transport ends; the route continues with a new transport. Buys the next cargo, then cm_SendSetHE(-1).",
+      "doc": "The stop is open: the transporter buys its next cargo, then this transport ends with cm_SendSetHE(-1); the route continues with a new one.",
       "src": "0x0055f076"
     },
     {
@@ -442,7 +442,7 @@
       "calls": [
         "gm_AddTime"
       ],
-      "doc": "The stop is closed, so the transporter waits and tries again later. Stop closed: due = now + 15 minutes, try again.",
+      "doc": "The stop is closed, so the transporter tries again later: due = now + 15 minutes.",
       "src": "0x0055f097"
     },
     {

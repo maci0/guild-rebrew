@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 843 444" width="843" height="444" role="img" aria-labelledby="t d" data-machine="ui-d2-window-scroll-input" data-key="dce6d18685f3" data-body="0 74 843 370">
-<title id="t">Scroll arrows and mouse wheel</title><desc id="d">Turns the two scroll arrow buttons of a list window and the mouse wheel into scroll steps of one line.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 843 444" width="843" height="444" role="img" aria-labelledby="t d" data-machine="ui-d2-window-scroll-input" data-key="bf8f2704cbec" data-body="0 74 843 370">
+<title id="t">Scroll arrows and mouse wheel</title><desc id="d">Turns a list window's two scroll arrow buttons and the mouse wheel into scroll steps of one line.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

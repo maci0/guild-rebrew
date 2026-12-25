@@ -5,7 +5,7 @@
   "parent": "map-engine3d-camera",
   "subsystem": "engine3d",
   "kind": "fsm",
-  "summary": "The 3D view is prepared either for the town map or for a building. d3_ResetWorldSceneState sets up the town: player camera pose, all free characters visible, season textures, exterior lighting, floor fog clamp on. d3_UpdateBuildingView sets up a building or one of its rooms: lighting defaults, season, fog clamp off, furniture slot visibility, and only the characters that belong to the building are shown.",
+  "summary": "The 3D view is prepared either for the town map or for a building. d3_ResetWorldSceneState sets up the town: player camera pose, all free characters visible, season textures, exterior lighting, floor fog clamp on. d3_UpdateBuildingView sets up a building or one of its rooms: lighting defaults, season, fog clamp off, furniture slot visibility, and only the building's characters shown.",
   "sources": [
     {
       "function": "d3_ResetWorldSceneState",
@@ -33,7 +33,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "The queried entity of the building exists and is not the building's main record (type is not 0xfd): the view is a room object with its own scene context."
+      "doc": "The queried building entity exists and is not the building's main record (type is not 0xfd): the view is a room object with its own scene context."
     },
     {
       "name": "context_matches",
@@ -111,7 +111,7 @@
         "d3_UpdateDaylightPhase",
         "d3_PrecacheAllSceneTextures"
       ],
-      "doc": "The town view is restored. The camera goes back to the pose saved for the player (or a default height of one third), the season is applied to plants and terrain, and fog density follows the options.",
+      "doc": "The town view is restored. The camera returns to the player's saved pose (or a default height of one third), the season is applied to plants and terrain, and fog density follows the options.",
       "src": "d3_ResetWorldSceneState:58"
     },
     {
@@ -141,7 +141,7 @@
         "ch_SetVisible",
         "ch_PlaceOnGround"
       ],
-      "doc": "A room of the building is shown: interior light, no terrain fog, furniture according to what is installed, and only the people who are in this building.",
+      "doc": "A room of the building is shown: interior light, no terrain fog, furniture as installed, and only the people in this building.",
       "src": "d3_UpdateBuildingView:59"
     },
     {
@@ -197,7 +197,7 @@
   ],
   "notes": [
     "d3_UpdateBuildingView also sets ch_RenderSceneId and evt_ActiveContextId to the building (d3_UpdateBuildingView:40-46), limits lighting updates to 0x800 vertices (d3_UpdateBuildingView:61), shows the Pflanzen (plant) map entries for building type 0x1e (d3_UpdateBuildingView:67) and updates the owner decoration of residences (d3_UpdateBuildingView:73).",
-    "The scene node named ordner_DETAILS (German for details folder; string s_6a1fdc at 0x006a1fdc) is found with d3_FindSceneObject and its whole subtree is shown or hidden by the d3_GfxDetails option (d3_UpdateBuildingView:31).",
+    "d3_FindSceneObject finds the scene node ordner_DETAILS (German for details folder; string s_6a1fdc at 0x006a1fdc), whose whole subtree the d3_GfxDetails option shows or hides (d3_UpdateBuildingView:31).",
     "d3_ResetWorldSceneState notifies the scene hook with code 4 (d3_ResetWorldSceneState:54) and precaches textures in mode 0 after a context switch, otherwise mode 1 (d3_ResetWorldSceneState:62).",
     "GOLD (0x00513770, 0x00513080) and GOLDDETL (0x005019d0, 0x00501230) are RELOC twins. GOLD does not call d3_SetExteriorLightingDefaults in the world reset (d3_ResetWorldSceneState:48)."
   ]

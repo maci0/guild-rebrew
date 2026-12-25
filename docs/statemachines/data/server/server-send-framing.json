@@ -151,7 +151,7 @@
         "ret = 0"
       ],
       "src": "srv_SendPlayerData:6",
-      "doc": "There is nothing to tell this player at the moment."
+      "doc": "There is nothing to tell this player now."
     },
     {
       "from": "sending",

@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 602 506" width="602" height="506" role="img" aria-labelledby="t d" data-machine="ai-run-resource-master-plant-latch" data-key="8333e9424846" data-body="0 74 602 432">
-<title id="t">Field planting latch</title><desc id="d">Bit 0x20 of meister-&gt;f_1b4 limits planting in a category 0xb building to one round per odd game hour. Passes in even hours clear the bit. The check is only reached when the pass has free workers and tasks.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 602 506" width="602" height="506" role="img" aria-labelledby="t d" data-machine="ai-run-resource-master-plant-latch" data-key="6c6d11f81d9d" data-body="0 74 602 432">
+<title id="t">Field planting latch</title><desc id="d">Bit 0x20 of meister-&gt;f_1b4 limits planting in a category 0xb building to one round per odd game hour. Passes in even hours clear it. The check is only reached with free workers and tasks.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

@@ -39,13 +39,13 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | No search started |  | initial | No caller is currently walking the list of running actions. Globals hold whatever the previous search left. |  |
 | Cursor on a returned record |  | normal | The caller is looking at one running action that fits its filter, for example another action of the same kind on the same building. he_HandlungSearchCursor (GOLDTL 0x7dc420) points at the record just returned. |  |
-| Cursor null |  | normal | The walk is over: there are no more running actions that fit the filter. he_HandlungSearchCursor = 0. Further he_fn_Handlung calls return 0. |  |
+| Cursor null |  | normal | The walk is over: no more running actions fit the filter. he_HandlungSearchCursor = 0. Further he_fn_Handlung calls return 0. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | start | `!any_used_slot` | Cursor null | A caller starts a search while no action is running at all, so it gets nothing. All 0x400 slots are empty: the cursor is set to 0 and he_fn_Handlung returns 0 at once, before it clears init_flag. | `init_flag = 1`<br>`result = 0` | `he_fn_Handlung` | `he_StartHandlungSearch:36` |
+| 0 | any state | start | `!any_used_slot` | Cursor null | A caller starts a search while no action is running, so it gets nothing. All 0x400 slots are empty: the cursor is set to 0 and he_fn_Handlung returns 0 before it clears init_flag. | `init_flag = 1`<br>`result = 0` | `he_fn_Handlung` | `he_StartHandlungSearch:36` |
 | 1 | any state | start | `first_used_is_last` | Cursor null | The only used slot at or after the start is the last used slot, and the search returns nothing without testing it, even when that record fits the filter. he_fn_Handlung compares the cursor with the address of slot he_LastEventSlot before it reads init_flag and returns 0 when they are equal; the cursor and init_flag stay as set. | `init_flag = 1`<br>`result = 0` | `he_fn_Handlung` | `0x005462f1` |
 | 2 | any state | start | `match_ahead && filter_given` | Cursor on a returned record | A caller starts a search and gets the first running action that fits. Filters are reset to wildcards and then set from the argument pairs: selector 0 kind byte, 1 serial (+4), 2 house (+8), 3 target (+0x10). init_flag = 1 makes the first he_fn_Handlung call test the cursor slot before stepping. | `init_flag = 0`<br>`result = 1` | `he_fn_Handlung` | `0x0054638d` |
 | 3 | any state | start |  | Cursor null | A caller starts a search but no running action fits the filter, so it gets nothing. | `init_flag = 0`<br>`result = 0` | `he_fn_Handlung` | `0x00546385` |
@@ -85,5 +85,5 @@ stateDiagram-v2
 - Native match rule per slot (0x00546334 to 0x0054636f): an empty slot never matches. A kind, serial or house filter that is set must equal the record field and marks the slot as matched. If the target filter is set, the slot matches exactly when +0x10 equals it. If the target filter is the wildcard, the slot matches only when at least one other filter marked it, so a search with no filter at all returns nothing.
 - he_fn_Handlung returns 0 immediately when the cursor is null, equals the address of slot he_LastEventSlot, or lies above it (0x005462e7 to 0x005462f7), and in that case does not clear the cursor. A cursor that returned the record in the last used slot therefore ends the search on the next call without the state change to a null cursor; the model folds this into exhausted.
 - When he_LastEventSlot is outside 0..0x3ff the function reports "he_fn_Handlung(): invalid Handlungen_LAST" and uses a null base, which makes every call return 0.
-- There is one global cursor and one filter set. A search started inside the loop of another search (for example from a callee) restarts the iterator for both.
+- There is one global cursor and one filter set. A search started inside another search's loop (for example from a callee) restarts the iterator for both.
 - Callers in this slice use it for duplicate checks in create handlers: selector pairs (0, kind) and (3, target building).

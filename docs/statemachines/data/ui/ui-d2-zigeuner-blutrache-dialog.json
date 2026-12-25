@@ -5,7 +5,7 @@
   "parent": "ui-dialog-loop",
   "subsystem": "ui",
   "kind": "sequence",
-  "summary": "Lets the player name a victim (card 0) and up to four people to set against the victim (cards 1 to 4). The action point cost grows with the role level of each chosen person. The form redraws when a card changes and every 140 game ticks.",
+  "summary": "Lets the player name a victim (card 0) and up to four people to set against them (cards 1 to 4). The action point cost grows with each chosen person's role level. The form redraws when a card changes and every 140 game ticks.",
   "sources": [
     {
       "function": "d2_RunZigeunerBlutracheDialog",

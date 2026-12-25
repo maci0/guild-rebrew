@@ -171,7 +171,7 @@
         "gm_UseSpecialObject"
       ],
       "returns": "0x1e",
-      "doc": "The character uses an education object (Bildung) and it works as intended. The method's stored effect is scaled by the object's strength.",
+      "doc": "The character uses an education object (Bildung) and it works as intended. The object's strength scales the method's stored effect.",
       "src": "ai_RunEducationObject:19"
     },
     {
@@ -207,7 +207,7 @@
         "gm_UseSpecialObject"
       ],
       "returns": "0x1e",
-      "doc": "Object 0x175 was used but its 0.66 roll failed, so field +0xc is 0: the stored effect stays as it is and no result text is shown.",
+      "doc": "Object 0x175 was used but its 0.66 roll failed, so field +0xc is 0: the stored effect stays and no result text is shown.",
       "src": "ai_RunEducationObject:28"
     },
     {
@@ -259,7 +259,7 @@
         "gm_UseSpecialObject"
       ],
       "returns": "0x22",
-      "doc": "The character uses a security object (Sicherheit) and it works as intended. The method's stored effect is scaled by the object's strength.",
+      "doc": "The character uses a security object (Sicherheit) and it works as intended. The object's strength scales the method's stored effect.",
       "src": "ai_RunSecurityObject:19"
     },
     {
@@ -295,7 +295,7 @@
         "gm_UseSpecialObject"
       ],
       "returns": "0x22",
-      "doc": "Object 0x175 was used but its 0.66 roll failed, so field +0xc is 0: the stored effect stays as it is and no result text is shown.",
+      "doc": "Object 0x175 was used but its 0.66 roll failed, so field +0xc is 0: the stored effect stays and no result text is shown.",
       "src": "ai_RunSecurityObject:28"
     },
     {
@@ -347,7 +347,7 @@
         "gm_UseSpecialObject"
       ],
       "returns": "0x20",
-      "doc": "The character uses a dynasty object, applied to a target and it works as intended. The method's stored effect is scaled by the object's strength.",
+      "doc": "The character uses a dynasty object on a target and it works as intended. The object's strength scales the method's stored effect.",
       "src": "ai_RunUseDynastyObject:17"
     },
     {
@@ -383,7 +383,7 @@
         "gm_UseSpecialObject"
       ],
       "returns": "0x20",
-      "doc": "Object 0x175 was used but its 0.66 roll failed, so field +0xc is 0: the stored effect stays as it is and no result text is shown.",
+      "doc": "Object 0x175 was used but its 0.66 roll failed, so field +0xc is 0: the stored effect stays and no result text is shown.",
       "src": "ai_RunUseDynastyObject:26"
     },
     {
@@ -435,7 +435,7 @@
         "gm_UseSpecialObject"
       ],
       "returns": "0x1c",
-      "doc": "The character uses a reputation object (Ansehen), applied to a target and it works as intended. The method's stored effect is scaled by the object's strength.",
+      "doc": "The character uses a reputation object (Ansehen) on a target and it works as intended. The object's strength scales the method's stored effect.",
       "src": "ai_RunUseObjectAnsehen:19"
     },
     {
@@ -471,7 +471,7 @@
         "gm_UseSpecialObject"
       ],
       "returns": "0x1c",
-      "doc": "Object 0x175 was used but its 0.66 roll failed, so field +0xc is 0: the stored effect stays as it is and no result text is shown.",
+      "doc": "Object 0x175 was used but its 0.66 roll failed, so field +0xc is 0: the stored effect stays and no result text is shown.",
       "src": "ai_RunUseObjectAnsehen:28"
     },
     {
@@ -523,7 +523,7 @@
         "gm_UseSpecialObject"
       ],
       "returns": "0x21",
-      "doc": "The character uses a dirty trick object (Gemeinheit), applied to a victim and it works as intended. The method's stored effect is scaled by the object's strength.",
+      "doc": "The character uses a dirty trick object (Gemeinheit) on a victim and it works as intended. The object's strength scales the method's stored effect.",
       "src": "ai_RunUseObjectGemeinheit:17"
     },
     {
@@ -559,7 +559,7 @@
         "gm_UseSpecialObject"
       ],
       "returns": "0x21",
-      "doc": "Object 0x175 was used but its 0.66 roll failed, so field +0xc is 0: the stored effect stays as it is and no result text is shown.",
+      "doc": "Object 0x175 was used but its 0.66 roll failed, so field +0xc is 0: the stored effect stays and no result text is shown.",
       "src": "ai_RunUseObjectGemeinheit:38"
     },
     {
@@ -611,7 +611,7 @@
         "gm_UseSpecialObject"
       ],
       "returns": "0x1b",
-      "doc": "The character uses a military object, applied to a target and it works as intended. The method's stored effect is scaled by the object's strength.",
+      "doc": "The character uses a military object on a target and it works as intended. The object's strength scales the method's stored effect.",
       "src": "ai_RunUseObjectMilitary:19"
     },
     {
@@ -647,7 +647,7 @@
         "gm_UseSpecialObject"
       ],
       "returns": "0x1b",
-      "doc": "Object 0x175 was used but its 0.66 roll failed, so field +0xc is 0: the stored effect stays as it is and no result text is shown.",
+      "doc": "Object 0x175 was used but its 0.66 roll failed, so field +0xc is 0: the stored effect stays and no result text is shown.",
       "src": "ai_RunUseObjectMilitary:28"
     },
     {

@@ -119,7 +119,7 @@
       "from": "check",
       "to": "idle",
       "guard": "kind == 6 || kind == 7 || kind >= 10",
-      "doc": "Dynasty characters (kind 6 and 7) are not promoted here and kinds 10 and above are skipped; kinds 6 and 7 only get field +0x174 set.",
+      "doc": "Dynasty characters (kind 6 and 7) are not promoted here and only get field +0x174 set; kinds 10 and above are skipped.",
       "src": "gm_UpdateEntityAgingAndTraining:58",
       "calls": [
         "cm_RequestChangeAttribute"

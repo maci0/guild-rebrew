@@ -1,22 +1,19 @@
-/* Draft header: included by Gold and GoldTL; D2_CONTROL_TL is GoldTL only.
- * Intended to replace GoldTL control table local views, including D2_TEXT_ENTRY
- * in d2_ShowTxt.c and the Slot/array-cast views documented in t2f4-struct.md.
- * D2_GUI_ITEM and the char-pointer declaration remain pending reconciliation.
- * Payload and mixed-width views are provisional; strings have no proven bound.
+/* Draft header: included by Gold and GoldTL; D2_CONTROL_TL is GoldTL only. Intended to replace
+ * GoldTL control table local views, including D2_TEXT_ENTRY in d2_ShowTxt.c and the Slot/array-cast
+ * views documented in t2f4-struct.md. D2_GUI_ITEM and the char-pointer declaration remain pending
+ * reconciliation. Payload and mixed-width views are provisional; strings have no proven bound.
  *
  * Resolved (lane 21 review):
  * - Gold keeps GuiEnt and g_00f8f080; the TL view is in the non-Gold branch.
- * - D2_GUI_ITEM, its caller member names, and char *g_1015ea0 remain unchanged;
- *   the new type is an alternate view of the same records, not another object.
- * - D2_TEXT_ENTRY remains local: w/f16/f1c/f1e/f20/f22/f24/f40/bild_offset
- *   correspond to width/height/mode/clip_left/clip_right/clip_top/clip_bottom/
- *   value_050/value_088. Preserve its typed parent and char *data casts when
- *   migrating; no typedef or pointer-type substitution is implied here.
- * - The payload byte/int overlap and low-byte flags views remain intact; no
- *   universal string capacity or cross-target pointer correspondence is claimed.
- * Further caller/type-binding reconciliation and target builds are required
- * before any existing declaration or local view can be migrated.
- */
+ * - D2_GUI_ITEM, its caller member names, and char *g_1015ea0 remain unchanged; the new type is an
+ *   alternate view of the same records, not another object.
+ * - D2_TEXT_ENTRY remains local: w/f16/f1c/f1e/f20/f22/f24/f40/bild_offset correspond to
+ *   width/height/mode/clip_left/clip_right/clip_top/clip_bottom/
+ *   value_050/value_088. Preserve its typed parent and char *data casts when migrating; no typedef
+ *   or pointer-type substitution is implied here.
+ * - The payload byte/int overlap and low-byte flags views remain intact; no universal string
+ *   capacity or cross-target pointer correspondence is claimed. Migrating any existing declaration
+ *   or local view first requires further caller/type-binding reconciliation and target builds. */
 #ifndef D2_GUI_H
 #define D2_GUI_H
 

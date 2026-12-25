@@ -203,7 +203,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "doc": "A cancelled raid on an instance that does not drive it is simply dropped; the driving instance handles the actors.",
+      "doc": "An instance that does not drive the cancelled raid simply drops it; the driving instance handles the actors.",
       "src": "he_RunRazzia:12"
     },
     {

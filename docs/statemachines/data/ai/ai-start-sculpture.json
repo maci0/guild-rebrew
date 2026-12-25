@@ -5,7 +5,7 @@
   "parent": "ai-decision-cycle",
   "subsystem": "ai",
   "kind": "sequence",
-  "summary": "Pick callback of computer player method 0x43: build or enlarge a monument (building type 0x54, registered as Sculpture). With an existing building it orders the next level (below level 3), otherwise it prepares a site for a new one. When 50% of the actor's stock value falls short by less than a quarter of the price, the callback passes the difference to the loan callback, which always refuses parent id 0x43, so that path never selects anything.",
+  "summary": "Pick callback of computer player method 0x43: build or enlarge a monument (building type 0x54, registered as Sculpture). With an existing building it orders the next level (below level 3), otherwise it prepares a site. When 50% of the actor's stock value falls short by less than a quarter of the price, the callback passes the difference to the loan callback, which always refuses parent id 0x43, so that path never selects anything.",
   "sources": [
     {
       "function": "ai_StartSculpture",
@@ -140,7 +140,7 @@
     {
       "id": "c-loan",
       "label": "Ask for a loan",
-      "doc": "ai_StartKreditNehmen is called directly with parent id 0x43 and a shortfall request (out1 = {type 0x12, +8 shortfall}). Its answer becomes the answer of this callback, but it accepts only parent ids 0x33, 0x13, 0x10 and 0x11 (ai_StartKreditNehmen:23), so it always returns 0 here.",
+      "doc": "ai_StartKreditNehmen is called directly with parent id 0x43 and a shortfall request (out1 = {type 0x12, +8 shortfall}). Its answer becomes this callback's answer, but it accepts only parent ids 0x33, 0x13, 0x10 and 0x11 (ai_StartKreditNehmen:23), so it is always 0.",
       "kind": "choice",
       "machine": "ai-start-kredit-nehmen"
     },

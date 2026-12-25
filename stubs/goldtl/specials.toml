@@ -8,8 +8,8 @@ impl = ""
 [specials.fcn_004e3020]
 impl = ""
 
-# All selected callers now name the real shared fcn_004c2d50 provider.
-# Keep the historical unresolved log intact; emit no obsolete placeholder.
+# All selected callers name the shared fcn_004c2d50 provider: keep the
+# historical unresolved log intact, emit no placeholder.
 [specials.fcn_004c2480]
 impl = ""
 

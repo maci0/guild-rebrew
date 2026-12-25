@@ -4,7 +4,7 @@ Generated from [`data/app/app-io-keyboard-repeat.json`](../../data/app/app-io-ke
 
 [Atlas](../../README.md) / [app](README.md) / [All systems of the game](game-systems.md) / [Client program overview](app-overview.md) / [Per-frame input polling order](app-io-input-frame-poll.md)
 
-io_PollKeyboardInput drains the buffered DirectInput keyboard events, keeps a key-down table, and reports at most one key per frame in io_LastKeyScancode. A key that stays down is reported again by the game's own repeat timer: first after 15 timer ticks, then every 6 ticks, measured with tb_TimerTicks.
+io_PollKeyboardInput drains the buffered DirectInput keyboard events, keeps a key-down table, and reports at most one key per frame in io_LastKeyScancode. The game's own repeat timer reports a held key again: first after 15 timer ticks, then every 6 ticks, measured with tb_TimerTicks.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/app-io-keyboard-repeat)
 
@@ -84,6 +84,6 @@ stateDiagram-v2
 ## Notes
 
 - RELOC in GoldTL (0x4124b0); Gold (0x4112e0) and GoldDETL (0x411000). Gold reads DirectInput 7 event records of 0x10 bytes, the others 0x14 bytes.
-- Key-up events clear the key-down table entry and set the matching entry of a key-up table (0x14cf960 in GoldTL). Nothing in this function clears the key-up table.
-- While io_InputSuspended is set a key that is already repeating keeps repeating, because the repeat part of the function does not test the flag. The machine shows the suspended case only for the idle state.
+- Key-up events clear the key-down table entry and set the matching entry of a key-up table (0x14cf960 in GoldTL), which nothing in this function clears.
+- While io_InputSuspended is set an already repeating key keeps repeating, because the repeat part of the function does not test the flag. The machine shows the suspended case only for the idle state.
 - The length of one tb_TimerTicks tick is not defined in this file.

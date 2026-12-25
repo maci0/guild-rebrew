@@ -150,7 +150,7 @@
         "shape = 0"
       ],
       "returns": "0",
-      "doc": "The character has not planned to use an office power: the first order is not of kind 0x10. Nothing happens and the routine returns 0.",
+      "doc": "The character has not planned to use an office power: the first order is not of kind 0x10, so the routine returns 0.",
       "src": "ai_ExecuteAmtAction:7"
     },
     {

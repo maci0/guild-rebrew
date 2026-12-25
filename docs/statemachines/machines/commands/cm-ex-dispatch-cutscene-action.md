@@ -4,7 +4,7 @@ Generated from [`data/commands/cm-ex-dispatch-cutscene-action.json`](../../data/
 
 [Atlas](../../README.md) / [commands](README.md) / [All systems of the game](../app/game-systems.md) / [Command system overview](commands-overview.md) / [Command id dispatch (client and server tables)](cm-command-dispatch.md)
 
-Command 0x55 replays one actor action of the running cutscene on every client. The packet names the cutscene, the action kind and the actor. It is ignored unless it belongs to the cutscene that is active locally.
+Command 0x55 replays one actor action of the running cutscene on every client. The packet names the cutscene, action kind and actor. It is ignored unless its cutscene is active locally.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/cm-ex-dispatch-cutscene-action)
 

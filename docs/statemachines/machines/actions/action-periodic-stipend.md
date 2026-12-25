@@ -41,7 +41,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Repeating | tick | `repeats_left == 1` | Freed | The house pays the last instalment and the fine is settled. f_ac credits are taken once more and the counter f_b0 is used up. | `repeats_left--`<br>`payments++` | `cm_RequestMoveCredits` `he_FreeAction` | `he_RunPeriodicStipend:12` |
+| 0 | 0 Repeating | tick | `repeats_left == 1` | Freed | The house pays the last instalment, settling the fine. f_ac credits are taken once more and the counter f_b0 is used up. | `repeats_left--`<br>`payments++` | `cm_RequestMoveCredits` `he_FreeAction` | `he_RunPeriodicStipend:12` |
 | 1 | 0 Repeating | tick | `repeats_left != 1` | 0 Repeating | The house pays f_ac credits and the next instalment follows: due time = now + 24 hours. | `repeats_left--`<br>`payments++` | `cm_RequestMoveCredits` `gm_AddTime` | `he_RunPeriodicStipend:16` |
 | 2 | -1 / -2 Cancelled | tick |  | Freed | The ended action is cleaned up and its record is released. |  | `he_FreeAction` | `he_RunPeriodicStipend:12` |
 | 3 | 0 Repeating | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunPeriodicStipend:19` |
@@ -72,4 +72,4 @@ stateDiagram-v2
 - The loop ends when the decremented counter equals 0, so a start value of 0 or less never ends by itself.
 - Nothing in this function writes -1 or -2; the cancel event stands for an outside writer.
 - GOLD 0x00549230 and GOLDDETL 0x00537640 have the same size (159 bytes).
-- cm_RequestMoveCredits takes the receiver first. The call passes -1 as receiver and the house as payer, so the name he_RunPeriodicStipend is wrong: the house pays.
+- cm_RequestMoveCredits takes the receiver first. The call passes -1 as receiver and the house as payer, so the name he_RunPeriodicStipend is wrong.

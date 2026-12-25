@@ -65,7 +65,7 @@
     {
       "id": "request",
       "label": "Queue outgoing packet",
-      "doc": "Some game code wants a change to the world (buy, build, hire) and hands it in as a command instead of changing the world itself. Returns the status slot index used later with cm_GetCommandStatus and cm_GetCommandResult.",
+      "doc": "Game code wants a change to the world (buy, build, hire) and hands it in as a command instead of making it itself. Returns the status slot index used later with cm_GetCommandStatus and cm_GetCommandResult.",
       "machine": "cm-enqueue-client-packet"
     },
     {

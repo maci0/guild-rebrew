@@ -82,7 +82,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "The attacker's gear class at +0x58 is 1 or 2, gear that uses up the attacker's active item on each blow."
+      "doc": "The attacker's gear class at +0x58 is 1 or 2, which uses up its active item on each blow."
     },
     {
       "name": "hit",
@@ -360,6 +360,6 @@
   "notes": [
     "The damage value comes from the attack task: combat-unit-task writes the rolled damage into task +0x24 and the hit flag into +0x20 before it sends cut command 2.",
     "Weapon type names are inferred from the sample banks used (cut_SwordSampleBank for 0x156 and 0x158, cut_DaggerSampleBank for 0x154, 0x16e and 0x172, cut_PistolSampleBank for 0x15e). Type 0x160 plays \"Treffer\" only on a hit; unarmed (type 0) always plays it.",
-    "The damage itself is applied by the timer scheduled with d3_ScheduleActionTimer, outside this function."
+    "The timer scheduled with d3_ScheduleActionTimer, outside this function, applies the damage itself."
   ]
 }

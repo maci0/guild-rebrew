@@ -4,7 +4,7 @@ Generated from [`data/commands/cm-chain-check-dispatch.json`](../../data/command
 
 [Atlas](../../README.md) / [commands](README.md) / [All systems of the game](../app/game-systems.md) / [Command system overview](commands-overview.md) / [Client command pipeline](cm-client-command-pipeline.md) / [Command group hold and all-or-nothing check](cm-command-group-check.md)
 
-Routes each member of a command group to its precondition check by command id. Ten ids have a real check, all others map to a no-op. cm_CheckCommandGroup calls the table once per member before any member runs.
+Routes each member of a command group to its precondition check by command id. Ten ids have a real check, all others a no-op. cm_CheckCommandGroup calls the table once per member before any member runs.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/cm-chain-check-dispatch)
 

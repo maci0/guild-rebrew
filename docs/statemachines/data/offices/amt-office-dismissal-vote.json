@@ -85,7 +85,7 @@
     {
       "id": "tally",
       "label": "Tally",
-      "doc": "Voters are the slots of the snapshot whose holder exists, holds a city office (+0x166 nonzero) and has byte +0x1b1 zero. A voter that does not qualify has score 3 and counts nowhere.",
+      "doc": "Voters are the snapshot slots whose holder exists, holds a city office (+0x166 nonzero) and has byte +0x1b1 zero. A non-qualifying voter has score 3 and counts nowhere.",
       "kind": "choice"
     },
     {

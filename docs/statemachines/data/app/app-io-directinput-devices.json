@@ -268,7 +268,7 @@
         "SetWindowPos"
       ],
       "doc": "The player switched to another program: the devices and sound drivers are released, the game timer is paused and the window is moved to the bottom.",
-      "src": "main_WindowProc:73"
+      "src": "main_WindowProc:72"
     },
     {
       "from": "acquired",
@@ -278,7 +278,7 @@
       "calls": [
         "SetWindowPos"
       ],
-      "src": "main_WindowProc:71"
+      "src": "main_WindowProc:70"
     },
     {
       "from": "released",
@@ -291,21 +291,21 @@
         "io_AcquireMouse"
       ],
       "doc": "The player came back. If the 3D device was lost the client waits for it and rebuilds its buffers, then the timer resumes, the sound drivers and both input devices are acquired again.",
-      "src": "main_WindowProc:61"
+      "src": "main_WindowProc:60"
     },
     {
       "from": "acquired",
       "to": "acquired",
       "event": "focus-gained",
       "doc": "Activation while the devices are already held changes nothing.",
-      "src": "main_WindowProc:26"
+      "src": "main_WindowProc:25"
     },
     {
       "from": "released",
       "to": "released",
       "event": "focus-lost",
       "doc": "A repeated deactivation changes nothing.",
-      "src": "main_WindowProc:67"
+      "src": "main_WindowProc:66"
     }
   ],
   "notes": [

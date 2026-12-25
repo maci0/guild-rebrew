@@ -54,7 +54,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not evaluated |  | initial | The callback has not been evaluated for this entity in the current AI turn. |  |
 | Rejected (returns 0) |  | normal | The method is not a candidate this turn. |  |
-| Not kind 3, parent 0 or 0x42? |  | choice | The cannon tower serves only itself and is not available to entity kind 3 (the meaning of kind 3 is not established; such entities have no residence and use flag bits at +0x1e8 instead). |  |
+| Not kind 3, parent 0 or 0x42? |  | choice | The cannon tower serves only itself and is not available to entity kind 3 (meaning not established; such entities have no residence and use flag bits at +0x1e8 instead). |  |
 | Category 0x1e building? |  | choice | The cannon belongs to the actor's Domizil building (category 0x1e: country seat, castle or palace), found by gm_StartFilteredEntitySearch. This is not the home at +0x170. |  |
 | Object 0x256 present? |  | choice | Object 0x256 is the cannon tower. Without it the actor first has to buy it. |  |
 | Delegate: buy object 0x256 |  | choice | m1 = {type 2, 0x256, 1, f 0.22}, m2 = {type 4, building id, 1}, request code 1. |  |
@@ -102,7 +102,7 @@ stateDiagram-v2
 | `sub_ret` | input | int | 11 |  | Return value of ai_SelectBestMethod(0x42, entity, 1, ...). |
 | `slot_exists` | input | bool | 0 |  | gm_LookupSlot170ByKey(building id) != 0. |
 | `flag_31` | input | bool | 0 |  | Mask 0x80000000 of entity+0x1cc. Nothing sets it (the request goes to +0x1e8), so it is always 0. |
-| `target_found` | input | bool | 1 |  | ai_FindEntityInFavorRange(kind 6: building of another owner, filter 0xe07c43b4/1, favor window 0..gm_RandomMod(0x20)+0x20) finds a target that resolves. Because the window is narrower than 0..100 the favor test is active, and in native code it compares the favor with an uninitialised stack float for both bounds (GOLDTL 0x004a5f6d, 0x004a5f7b; see ai-building-filter), so only a building whose owner's favor equals that stale value passes. |
+| `target_found` | input | bool | 1 |  | ai_FindEntityInFavorRange(kind 6: building of another owner, filter 0xe07c43b4/1, favor window 0..gm_RandomMod(0x20)+0x20) finds a target that resolves. A window narrower than 0..100 activates the favor test, and native code compares the favor with an uninitialised stack float for both bounds (GOLDTL 0x004a5f6d, 0x004a5f7b; see ai-building-filter), so only a building whose owner's favor equals that stale value passes. |
 | `shot_ok` | input | bool | 1 |  | gm_ComputeCannonShot(entity, tower, target) != 0. |
 | `slot_requested` | output | bool | 0 |  | The call sent the slot request (cm_RequestChangeBits and cm_SendSlotAddNCta). |
 | `ret` | output | int | 0 |  | Return value of ai_StartCannonTower. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |

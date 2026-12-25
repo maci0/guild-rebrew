@@ -59,7 +59,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not evaluated |  | initial | The callback has not been evaluated for this entity in the current AI turn. |  |
 | Rejected (returns 0) |  | normal | The method is not a candidate this turn. |  |
-| Already cursed? |  | choice | An entity may curse only once per round. Mask 0x10 of +0x1cc marks that it has already cursed in this round. |  |
+| Already cursed? |  | choice | An entity may curse only once per round. Mask 0x10 of +0x1cc marks that it has already done so. |  |
 | action is 0 or 0x45? |  | choice | The curse method serves only itself: the caller must be the decision loop or method 0x45. |  |
 | Top-level, has stat 0xe, not kind 3? |  | choice | The actor needs stat 0xe (the skill that also gates Blutrache, Theater and Ehrerbietung) and must not be entity kind 3 (meaning of kind 3 not established). |  |
 | Building with object 0x28a? |  | choice | Scans all 0x100 building instances for the best capacity. |  |
@@ -131,4 +131,4 @@ stateDiagram-v2
 
 - The run callback has no failure path: it always returns 0x45.
 - ai_RunVerfluchen: GOLD 0x004ab9f0, GOLDDE 0x004ab9f0, GOLDTL 0x004abb10 and GOLDDETL 0x00499e50.
-- The bit (0x10 of +0x1cc) is requested through cm_RequestChangeBits, so the local flag changes when the server applies the request. It is cleared at every round change: gm_RunRoundUpdate (RELOC, gm_RunRoundUpdate:22) masks +0x1cc with 0x3d31ffc7, which drops bit 0x10 (see game-rules/round-entity-flag-reset). ai_StartVerfluchen tests it at ai_StartVerfluchen:19, so a character curses at most once per round.
+- The bit (0x10 of +0x1cc) is requested through cm_RequestChangeBits, so the local flag changes when the server applies the request. Every round change clears it: gm_RunRoundUpdate (RELOC, gm_RunRoundUpdate:22) masks +0x1cc with 0x3d31ffc7 (see game-rules/round-entity-flag-reset). ai_StartVerfluchen tests it at ai_StartVerfluchen:19, so a character curses at most once per round.

@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-building-interior-idle-loop.json`](../../data/ui/
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md)
 
-Three identical functions that serve as the screen of a building interior with no controls of its own. gm_RunGebaeudeVisit calls them for the rooms 0xd6 Laboratory, 0xbb Torture Chamber and 0x4d Passage System of the Thieves' Guild. They clear the status text slots once and then run frames with loop flags 0x67fff until the frame loop ends.
+Three identical functions serve as the screen of a building interior without controls of its own. gm_RunGebaeudeVisit calls them for the rooms 0xd6 Laboratory, 0xbb Torture Chamber and 0x4d Passage System of the Thieves' Guild. They clear the status text slots once, then run frames with loop flags 0x67fff until the frame loop ends.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-building-interior-idle-loop)
 

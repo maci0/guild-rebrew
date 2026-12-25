@@ -42,9 +42,9 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | At rest |  | initial | The control sits at its old position. |  |
-| Position and clip set |  | choice | The control has its new x and y. A window (kind 0x40) clips to its own rectangle, every other kind to the whole screen; when the control has a parent rectangle the clip is then cut to it and to the screen edges. |  |
-| Animation follows |  | final | Kind 4: the animation slot of the control gets the same screen position, so the moving picture stays on its control. |  |
-| Window and children moved |  | final | Kind 0x40: the window record moves and every child control is moved by the same offset through a recursive call. |  |
+| Position and clip set |  | choice | The control has its new x and y. A window (kind 0x40) clips to its own rectangle, every other kind to the whole screen; a parent rectangle, if any, then cuts the clip to itself and to the screen edges. |  |
+| Animation follows |  | final | Kind 4: the control's animation slot gets the same screen position, so the moving picture stays on it. |  |
+| Window and children moved |  | final | Kind 0x40: the window record moves and a recursive call moves every child control by the same offset. |  |
 | Input field follows |  | final | Kind 0x41: the input field record gets the new x and the control's y. |  |
 | Only the control moved |  | final | Other kinds have no attached record that needs a position. |  |
 

@@ -59,7 +59,7 @@ stateDiagram-v2
 | 7 | Listing a folder | entry | `entry_kind == 1` | Listing a folder | A sub folder is mounted below this node by a recursive call. | `subdirs++` | `vfs_MountPath` | `vfs_MountPath:69` |
 | 8 | Listing a folder | entry | `entry_kind == 2` | Listing a folder | A file with an archive extension is not listed as a file. It is mounted as an archive below this node. | `archives++` | `vfs_MountPath` | `vfs_MountPath:81` |
 | 9 | Listing a folder | entry |  | Listing a folder | A plain file on disk is added with its last write time packed as a DOS date, which later decides between this copy and a copy inside an archive. | `files++` | `FileTimeToLocalFileTime` `FileTimeToSystemTime` `vfs_AddFile` | `vfs_MountPath:91` |
-| 10 | Listing a folder | end-of-dir | `is_root` | Idle | The outermost call is done: all pending entry lists in the tree are turned into sorted file tables, so lookups start to work. | `finished = 1` | `FindClose` `vfs_FinishFiles` | `vfs_MountPath:107` |
+| 10 | Listing a folder | end-of-dir | `is_root` | Idle | The outermost call is done: all pending entry lists in the tree become sorted file tables, so lookups start to work. | `finished = 1` | `FindClose` `vfs_FinishFiles` | `vfs_MountPath:107` |
 | 11 | Listing a folder | end-of-dir |  | Idle | A nested folder is done. Its entries stay pending until the outermost call finishes the tree. |  | `FindClose` | `vfs_MountPath:103` |
 
 ## Events
@@ -74,7 +74,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `is_root` | input | bool | 1 |  | parent == 0: this is the outermost call made by vfs_init. |
+| `is_root` | input | bool | 1 |  | parent == 0: the outermost call, made by vfs_init. |
 | `ends_with_slash` | input | bool | 1 |  | The path ends in '/' or '\', which marks it as a folder. |
 | `ext_kind` | input | int | 0 | 0 = none, 1 = archive (.BIN5 .BIN4 .BIN3 .BIN2 .BIN1 .BIN0 .BIN), 2 = other | Extension of the path. |
 | `dir_exists` | input | bool | 1 |  | FindFirstFileA finds at least one entry in the folder. |
@@ -99,6 +99,6 @@ stateDiagram-v2
 
 ## Notes
 
-- Archive extensions are stored 6 bytes apart in vfs_ArchiveExtensions in the order .BIN5, .BIN4, .BIN3, .BIN2, .BIN1, .BIN0, .BIN. The index in this list is the archive number stored with each packed entry (0 for .BIN5, 6 for .BIN).
+- Archive extensions are stored 6 bytes apart in vfs_ArchiveExtensions in the order .BIN5, .BIN4, .BIN3, .BIN2, .BIN1, .BIN0, .BIN. The index in this list is each packed entry's archive number (0 for .BIN5, 6 for .BIN).
 - vfs_ScanArchive passes the zip position as the `stamp` argument and the member's DOS date (info[4]) as the `offset` argument of the add call. The loose file branch passes the packed last write time in the same `offset` argument (vfs_MountPath:98, vfs_ScanArchive:34). The field named offset therefore holds a DOS date and time.
 - The model handles one folder level. Recursive calls are shown as calls on the entry transitions.

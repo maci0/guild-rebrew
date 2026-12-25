@@ -90,7 +90,7 @@
     {
       "id": "listing",
       "label": "List shown",
-      "doc": "The player sees the buildings that are currently for sale in the town hall and can click one to visit it."
+      "doc": "In the town hall the player sees the buildings currently for sale and can click one to visit it."
     },
     {
       "id": "closed",
@@ -148,7 +148,7 @@
         "gm_CheckEntityStock",
         "d2_EnterBuildingObjekt"
       ],
-      "doc": "The player clicks a building that belongs to someone else and has enough money for it. The game takes the player into that building.",
+      "doc": "The player clicks a building that belongs to someone else and has enough money for it. The game enters that building.",
       "src": "d2_OpenRathausGebInfo:72"
     },
     {
@@ -179,7 +179,7 @@
       "calls": [
         "d3_EndCameraAndUiMode"
       ],
-      "doc": "The player right-clicks to leave the list. The camera and UI mode are restored and the list closes at the end of this frame.",
+      "doc": "The player right-clicks to leave. The camera and UI mode are restored and the list closes at the end of this frame.",
       "src": "d2_OpenRathausGebInfo:66"
     },
     {
@@ -189,7 +189,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "doc": "The frame loop sees the close request. The dialog is removed from the screen and control returns to the caller.",
+      "doc": "The frame loop sees the close request. The dialog is removed and control returns to the caller.",
       "src": "d2_OpenRathausGebInfo:83"
     }
   ],

@@ -65,12 +65,12 @@ stateDiagram-v2
 | Filter removed |  | choice | A second crash while the report is written is left to Windows. SetUnhandledExceptionFilter(0), so a fault inside the dump code is not handled again. |  |
 | Open .dbg file |  | choice | The extension of the module path is replaced by "dbg". |  |
 | Read blob size |  | choice | The symbol file is open. Its first four bytes give the size of the symbol data that follows. |  |
-| Allocate symbol buffer |  | choice | Memory for the symbol data is requested directly from Windows, because the game heap may be damaged after a crash. |  |
+| Allocate symbol buffer |  | choice | Symbol data memory is requested directly from Windows, because the game heap may be damaged after a crash. |  |
 | Read symbol blob |  | choice | The symbol data is read into memory. A short file means the .dbg file is damaged. |  |
-| Decrypt blob, open crash log |  | choice | Every dword after the 16 byte header is XORed with a key that starts as the first dword and is rotated left by 15 bits per step. |  |
+| Decrypt blob, open crash log |  | choice | Every dword after the 16 byte header is XORed with a key that starts as the first dword and rotates left 15 bits per step. |  |
 | Write separator, date, time and exception name |  | normal | The exception code is mapped to a name: SINGLE_STEP, BREAKPOINT, ACCESS_VIOLATION (with READ or WRITE and the address), IN_PAGE_ERROR, ILLEGAL_INSTRUCTION, ARRAY_BOUNDS_EXCEEDED, FLT_DENORMAL_OPERAND, INVALID_DISPOSITION, NONCONTINUABLE_EXCEPTION, FLT_DIVIDE_BY_ZERO, FLT_INEXACT_RESULT, FLT_INVALID_OPERATION, FLT_OVERFLOW, FLT_STACK_CHECK, FLT_UNDERFLOW, INT_DIVIDE_BY_ZERO, INT_OVERFLOW, PRIV_INSTRUCTION, STACK_OVERFLOW. Unknown codes print nothing. |  |
 | Walk the stack |  | normal | Starts with EIP, then reads one dword after another from ESP. A value is a frame candidate when it points into committed executable memory and, except for EIP itself, is preceded by a call instruction. Up to 0x800 lines are emitted. | [Crash dump frame line filter](runtime-err-crash-frame-filter.md) |
-| Notify crash callback |  | choice | The stack listing is complete. The game's crash callback gets a chance to add its own lines to the crash log. |  |
+| Notify crash callback |  | choice | The stack listing is complete. The game's crash callback may add its own lines to the crash log. |  |
 | Free symbol buffer |  | normal | The symbol data is no longer needed and its memory goes back to Windows. |  |
 | Close .dbg file |  | normal | The symbol file handle is released. |  |
 | Late crash callback |  | choice | If no crash log entry could be written, the crash callback is still told that the game crashed. |  |
@@ -84,7 +84,7 @@ stateDiagram-v2
 | 1 | Filter removed | automatic | `module_path_ok` | Open .dbg file | The path of the running executable is known, so the matching symbol file can be located next to it. |  | `GetModuleFileNameA` | `CrashDumpClientUnhandledExceptionFilter:32` |
 | 2 | Filter removed | automatic |  | Late crash callback | The executable path is unknown. No dump is possible and the filter goes straight to the final notification. |  |  | `CrashDumpClientUnhandledExceptionFilter:32` |
 | 3 | Open .dbg file | automatic | `dbg_file_ok` | Read blob size | The symbol file next to the executable exists and opens for reading. |  | `CreateFileA` | `CrashDumpClientUnhandledExceptionFilter:62` |
-| 4 | Open .dbg file | automatic |  | Late crash callback | There is no readable symbol file next to the executable, so no crash log entry is written. Whether retail installs ship the .dbg file is not shown by the code. |  |  | `CrashDumpClientUnhandledExceptionFilter:62` |
+| 4 | Open .dbg file | automatic |  | Late crash callback | No readable symbol file lies next to the executable, so no crash log entry is written. The code does not show whether retail installs ship the .dbg file. |  |  | `CrashDumpClientUnhandledExceptionFilter:62` |
 | 5 | Read blob size | automatic | `dbg_size_ok` | Allocate symbol buffer | The size field was read, so the filter knows how much symbol data to load. |  | `ReadFile` | `CrashDumpClientUnhandledExceptionFilter:65` |
 | 6 | Read blob size | automatic |  | Close .dbg file | The symbol file is too short to hold a size. The dump is abandoned. |  |  | `CrashDumpClientUnhandledExceptionFilter:65` |
 | 7 | Allocate symbol buffer | automatic | `dbg_alloc_ok` | Read symbol blob | Windows granted the memory for the symbol data. |  | `VirtualAlloc` | `CrashDumpClientUnhandledExceptionFilter:68` |

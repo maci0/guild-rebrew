@@ -38,7 +38,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Viewport not cleared this frame | `0` | initial | The buffer still holds the last frame's picture. |  |
-| Viewport cleared | `1` | normal | The viewport rectangle was cleared (zero bytes in GDI and memory buffer modes, the requested colour in surface modes); more clear calls in this frame are ignored so that already drawn content survives. |  |
+| Viewport cleared | `1` | normal | The viewport rectangle was cleared (zero bytes in GDI and memory buffer modes, the requested colour in surface modes); more clear calls this frame are ignored so drawn content survives. |  |
 | Presenting the frame |  | normal | The finished frame is being copied or flipped to the screen. | [Present by display mode (GOLD)](dd-gold-present-dispatch.md) |
 
 ## Transitions

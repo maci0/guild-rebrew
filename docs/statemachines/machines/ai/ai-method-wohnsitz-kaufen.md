@@ -67,7 +67,7 @@ stateDiagram-v2
 | 3 | Loan requested | start |  | Preconditions | A new evaluation starts after a loan request. | `ret = 0`<br>`run_ret = 0` |  | `0x00497990` |
 | 4 | Bought | start |  | Preconditions | A new evaluation starts after a purchase. | `ret = 0`<br>`run_ret = 0` |  | `0x00497990` |
 | 5 | Preconditions | automatic | `kind3 \|\| (phase == 0 && msg_kind != 0) \|\| (phase == 1 && msg_kind != 4 && msg_kind != 5) \|\| action_0xd \|\| !owns_residence` | Rejected (0) | Entities of kind 3, a message of the wrong kind for the phase, a running action 0xd or no residence end the evaluation with 0. |  | `he_StartHandlungSearch` | `0x004979d1` |
-| 6 | Preconditions | automatic | `msg_kind != 0 && (msg_kind != 5 \|\| !type_allowed)` | Rejected (0) | A served request must be kind 5 and name a house type the actor may buy; otherwise 0. A kind 4 message passes the phase test but fails here. |  |  | `0x00497d1e` |
+| 6 | Preconditions | automatic | `msg_kind != 0 && (msg_kind != 5 \|\| !type_allowed)` | Rejected (0) | A served request must be kind 5 and name a house type the actor may buy; otherwise 0. Kind 4 passes the phase test but fails here. |  |  | `0x00497d1e` |
 | 7 | Preconditions | automatic |  | Search offers | The budget and the allowed house types are fixed and the building search starts. |  | `gm_GetSeasonTreasury` `gm_CheckPrivilege` `gm_StartFilteredEntitySearch` | `0x00497b9e` |
 | 8 | Search offers | automatic | `offer_found` | Compare price | A building that fits (own decision: category 2, mask 2 set in byte +0x5a and an allowed type 4 to 7; request: category equal to the requested type) has a sale offer. |  | `he_StartHandlungSearch` `he_fn_Handlung` | `0x00497c40` |
 | 9 | Search offers | automatic | `!offer_found` | Rejected (0) | No building with a sale offer fits, so the method returns 0. |  | `gm_FindNextFilteredEntity` | `0x00497d06` |
@@ -110,8 +110,8 @@ stateDiagram-v2
 
 ## Notes
 
-- ai_StartWohnsitzKaufen was SIZE_MISMATCH when this was read. Its transitions were read from the GOLDTL disassembly at 0x00497990 (1232 bytes); the branches agree with the C body.
-- Native evidence for the loan test: fcompp at 0x00497cc3 with mask 0x4100 jumps to the 0 return unless (B - v) / v * -0.5 + 0.25 is greater than (B - A) / B. The factors are read from 0x00664178, 0x00664158 and 0x006628bc, at the places where the C file uses flt_0_66, flt_neg_0_5 and flt_0_25. Read from the GOLDTL image they are 0.66, -0.5 and 0.25. The divisions were checked at 0x00497c8e to 0x00497cb3: (B - A) / B against (B - v) / v, as in the C file.
+- ai_StartWohnsitzKaufen was SIZE_MISMATCH when its transitions were read from the GOLDTL disassembly at 0x00497990 (1232 bytes); the branches agree with the C body.
+- Native evidence for the loan test: fcompp at 0x00497cc3 with mask 0x4100 jumps to the 0 return unless (B - v) / v * -0.5 + 0.25 is greater than (B - A) / B. The factors at 0x00664178, 0x00664158 and 0x006628bc, where the C file uses flt_0_66, flt_neg_0_5 and flt_0_25, are 0.66, -0.5 and 0.25 in the GOLDTL image. The divisions were checked at 0x00497c8e to 0x00497cb3: (B - A) / B against (B - v) / v, as in the C file.
 - The privilege answers are cleared for slots 0 up to the level byte (prototype +0x247) of the building at entity +0x170 minus one, so a household only buys a house of a higher level than its current home.
 - For a served request the search compares the building's prototype category with the requested type value (0x00497da9), while the own decision checks category 2 and the building kind 4 to 7. Native has the same comparison as the C file.
 - ai_RunWohnsitzKaufen passes the actor's id (a1 + 4), the offer price (+0xb0) and the offer record to gm_BuyBuilding.

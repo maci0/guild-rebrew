@@ -48,12 +48,12 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | No file access |  | initial | The world is in memory and no save file is open. |  |
 | ls_LoadNetworkGame: client continues a |  | normal | How a client resumes a saved network game. The host uploads the server part of the save (.SRV) so that the server has the world. Every client then loads its own local copy (.SAV) instead of downloading, waits for the go command and syncs. | [ls_LoadNetworkGame: client continues a saved network game](ls-load-network-game.md) |
-| ls_LoadNetworkSaveHeader: host picks a |  | normal | Runs the load network game dialog and, for the chosen save, reads its header to set up the session the host is about to publish: player count, names, save name and session settings. | [ls_LoadNetworkSaveHeader: host picks a saved network game](ls-load-network-save-header.md) |
+| ls_LoadNetworkSaveHeader: host picks a |  | normal | Runs the load network game dialog and reads the chosen save's header to set up the session the host is about to publish: player count, names, save name and session settings. | [ls_LoadNetworkSaveHeader: host picks a saved network game](ls-load-network-save-header.md) |
 | ls_LoadSavegame read sequence |  | normal | Loads a savegame file into the running client. The world is cleared first, then the blocks are read in the order ls_SaveGame wrote them. The save format version decides which blocks exist. A file with header flag 2 ends after the scene. | [ls_LoadSavegame read sequence](ls-load-savegame.md) |
 | ls_SaveGame write sequence |  | normal | Writes a savegame file block by block in a fixed order. Any failing block closes the file and returns 0. | [ls_SaveGame write sequence](ls-save-game.md) |
 | ls_SaveNetworkGame: saving a network game |  | normal | Saving in a network game. | [ls_SaveNetworkGame: saving a network game](ls-save-network-game.md) |
 | ls_StartNetworkGame: client start of a |  | normal | What a client does between leaving the lobby and playing a new network game. | [ls_StartNetworkGame: client start of a new network game](ls-start-network-game.md) |
-| srv_RecvGame: server loads the uploaded |  | normal | The server parses the savegame the host uploaded into srv_DownloadState. It reads the same blocks as the client up to the Aemter and then turns saved ids into pointers. It reads no scene and no client only blocks. | [srv_RecvGame: server loads the uploaded savegame](ls-server-recv-game.md) |
+| srv_RecvGame: server loads the uploaded |  | normal | The server parses the savegame the host uploaded into srv_DownloadState. It reads the same blocks as the client up to the Aemter, then turns saved ids into pointers. It reads no scene or client only blocks. | [srv_RecvGame: server loads the uploaded savegame](ls-server-recv-game.md) |
 
 ## Transitions
 
@@ -102,13 +102,13 @@ stateDiagram-v2
 ## Sub-machines
 
 - [ls_LoadNetworkGame: client continues a saved network game](ls-load-network-game.md): How a client resumes a saved network game. The host uploads the server part of the save (.SRV) so that the server has the world. Every client then loads its own local copy (.SAV) instead of downloading, waits for the go command and syncs.
-- [ls_LoadNetworkSaveHeader: host picks a saved network game](ls-load-network-save-header.md): Runs the load network game dialog and, for the chosen save, reads its header to set up the session the host is about to publish: player count, names, save name and session settings.
+- [ls_LoadNetworkSaveHeader: host picks a saved network game](ls-load-network-save-header.md): Runs the load network game dialog and reads the chosen save's header to set up the session the host is about to publish: player count, names, save name and session settings.
 - [ls_LoadSavegame read sequence](ls-load-savegame.md): Loads a savegame file into the running client. The world is cleared first, then the blocks are read in the order ls_SaveGame wrote them. The save format version decides which blocks exist. A file with header flag 2 ends after the scene. Any failing block closes the file and returns 0.
 - [ls_SaveGame write sequence](ls-save-game.md): Writes a savegame file block by block in a fixed order. Any failing block closes the file and returns 0. With mask 2 in the flags the sequence stops after the scene snapshot, which gives the short file: the .SRV file of a network save and the city start files (.CTY, .NET) written by main_LoadCitySelectionScene.
 - [ls_SaveNetworkGame: saving a network game](ls-save-network-game.md): Saving in a network game. The saving client syncs all clients, writes a header only file to compute a checksum of the save header, announces it with a system message, waits until every player answered, syncs again and then writes two files: the server part (.SRV, flags 6) and the client part (.SAV, flags 5).
 - [ls_StartNetworkGame: client start of a new network game](ls-start-network-game.md): What a client does between leaving the lobby and playing a new network game. It waits for its role from the server, the host uploads the start savegame, every client downloads and loads it, creates its player character, receives mission and start money, waits for the go command and syncs twice with the other clients.
-- [srv_RecvGame: server loads the uploaded savegame](ls-server-recv-game.md): The server parses the savegame the host uploaded into srv_DownloadState. It reads the same blocks as the client up to the Aemter and then turns saved ids into pointers. It reads no scene and no client only blocks.
+- [srv_RecvGame: server loads the uploaded savegame](ls-server-recv-game.md): The server parses the savegame the host uploaded into srv_DownloadState. It reads the same blocks as the client up to the Aemter, then turns saved ids into pointers. It reads no scene or client only blocks.
 
 ## Notes
 
-- This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time.
+- A map of the parts below, showing what activates each. Parts that run independently of each other can be active at the same time in the game; the map follows one at a time.

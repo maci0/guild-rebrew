@@ -61,11 +61,11 @@ stateDiagram-v2
 | Not evaluated |  | initial | The callback has not been evaluated for this entity in the current AI turn. |  |
 | Rejected (returns 0) |  | normal | The method is not a candidate this turn. |  |
 | busy == 0? |  | choice | Entry test: the method only starts from the right caller. A request code or parent method id that this callback does not serve is refused. |  |
-| Residence and object 0x14? |  | choice | Sabotage is planned from the residence with object 0x14. Actors without a residence get one first; entity kind 3 (the meaning of kind 3 is not established; such entities have no residence and use flag bits at +0x1e8 instead) needs mask 2 at +0x1e8 instead. |  |
+| Residence and object 0x14? |  | choice | Sabotage is planned from the residence with object 0x14. Actors without a residence get one first; entity kind 3 (meaning not established; such entities have no residence and use flag bits at +0x1e8 instead) needs mask 2 at +0x1e8. |  |
 | Delegate to sub-method |  | choice | The actor lacks a prerequisite, so the callback asks the method table for another method that provides it. |  |
 | Law 0x18 deterrent roll? |  | choice | When law 0x18 is in force (its field 6 is the penalty level) the actor shies away one time in four, unless it has a feud target. |  |
 | Incoming request empty? |  | choice | The target is chosen here, so a preset request is refused. |  |
-| Target building? |  | choice | The victim's building is a building of the feud target or, failing that, a building of another owner the actor likes little (favor at most 19..50). The actor must have no action 0x88 running against that owner (0x88 lies beyond the he_ActionNames table, so it has no name). |  |
+| Target building? |  | choice | The target building belongs to the feud target or, failing that, to another owner the actor likes little (favor at most 19..50). The actor must have no action 0x88 running against that owner (0x88 lies beyond the he_ActionNames table, so it has no name). |  |
 | Cost within 44% of treasury? |  | choice | The price is 5% of the building value plus 2% of the actor's wealth, halved with privilege 0x1b. The actor spends at most 44% of its treasury. |  |
 | Skill roll |  | choice | The actor's skill is measured against the owner's. A failed roll makes the actor prepare first. |  |
 | Selected (returns 0x17 or sub-method id) |  | normal | The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback. |  |

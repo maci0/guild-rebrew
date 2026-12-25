@@ -5,7 +5,7 @@
   "parent": "ui-dialog-loop",
   "subsystem": "ui",
   "kind": "sequence",
-  "summary": "Lets the local player accuse another person of a known crime. Five entry checks can reject the call. In the open form the first list entry spends 2 action points and rolls a skill duel; the second entry cancels.",
+  "summary": "Lets the local player accuse another person of a known crime. Five entry checks can reject the call. In the form the first list entry spends 2 action points and rolls a skill duel; the second cancels.",
   "sources": [
     {
       "function": "d2_RunStraftatAccuseDialog",

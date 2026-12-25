@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 476 474" width="476" height="474" role="img" aria-labelledby="t d" data-machine="ui-d2-worker-overlay-slot" data-key="ddce4e8efd36" data-body="0 74 476 400">
-<title id="t">Personalbuch worker location link</title><desc id="d">Lifetime of the location link next to one of up to three entries in the Personalbuch (staff book). The label names where the worker or cart is. When that place is not the building the book was opened for, a clickable overlay is created; a click enters that building.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 476 474" width="476" height="474" role="img" aria-labelledby="t d" data-machine="ui-d2-worker-overlay-slot" data-key="0f7d376c3503" data-body="0 74 476 400">
+<title id="t">Personalbuch worker location link</title><desc id="d">Lifetime of the location link next to one of up to three entries in the Personalbuch (staff book). The label names where the worker or cart is. If that is not the building the book was opened for, a clickable overlay that enters it is created.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

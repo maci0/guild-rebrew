@@ -80,7 +80,7 @@
     "evt_RequestScriptExit"
    ],
    "src": "d2_RunWorldHudLoop:65",
-   "doc": "The hour is outside opening hours, so the smoke script of every building that has one is ended and its id cleared to -1."
+   "doc": "The hour is outside opening hours, so every building smoke script is ended and its id cleared to -1."
   },
   {
    "from": "s1",

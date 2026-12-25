@@ -5,7 +5,7 @@
   "parent": "cut-prozess-trial",
   "subsystem": "cutscenes",
   "kind": "dispatcher",
-  "summary": "Answers the questions of the trial for a computer character. The phase of the trial selects the rule of thumb that is used.",
+  "summary": "Answers the questions of the trial for a computer character. The phase of the trial selects the rule of thumb.",
   "stateVar": "ev[0]",
   "sources": [
     {

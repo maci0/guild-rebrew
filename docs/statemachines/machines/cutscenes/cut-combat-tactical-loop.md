@@ -94,11 +94,11 @@ stateDiagram-v2
 - [Deciding a battle](cut-combat-winner.md): Finds the side that has lost a battle. A side loses when none of its fighters can stand, and the attacked side also loses when the aggressor holds every conquest point. The loser then gives up on all machines.
 - [Hidden fighter](cut-combat-cloak-visibility.md): A fighter who wears item 0x172 is hidden. His own side sees him half transparent. Enemies see him only when one of their people comes near, and then the more clearly the nearer that person is.
 - [Lingering damage of a fighter](cut-combat-poison-countdown.md): A fighter hit by weapon 0x16e keeps losing health for a few intervals. The hosting machine counts them down every 350 ticks. That the weapon is poison is inferred from this effect.
-- [Mouse pointer on the battle map](cut-combat-hover-cursor.md): The mouse pointer shows what a click would do with the selected fighters. It is worked out anew every frame.
+- [Mouse pointer on the battle map](cut-combat-hover-cursor.md): The mouse pointer shows what a click would do with the selected fighters. It is recomputed every frame.
 - [One attack of a fighter](cut-combat-attack.md): Shows one blow, shot or throw on every machine after the host has rolled the result. The weapon decides about the animation and whether the fighter needs a new order afterwards.
 - [Order by mouse click](cut-combat-order-click.md): Gives an order to one selected fighter after a left click on the battle map. What was clicked decides about the order.
-- [Selecting fighters with the mouse](cut-combat-selection-box.md): Lets the player pull a frame around his fighters, gives an order with a left click and drops the selection with a right click. Selected fighters are tinted.
-- [Task mix of a computer-led party](cut-combat-team-mode-assignment.md): Hands out battle tasks to the men of a computer-led party. It draws as many tasks as there are men, using the weights of the party, and gives each task to the man who suits it best. Afterwards every man gets the matching order.
+- [Selecting fighters with the mouse](cut-combat-selection-box.md): Lets the player pull a frame around his fighters, order with a left click and drop the selection with a right click. Selected fighters are tinted.
+- [Task mix of a computer-led party](cut-combat-team-mode-assignment.md): Hands out battle tasks to the men of a computer-led party. It draws one task per man using the party's weights and gives each task to the man who suits it best. Then every man gets the matching order.
 
 ## Notes
 

@@ -60,8 +60,8 @@ stateDiagram-v2
 | 5 | Empty | close |  | Empty | The routine to stop was not registered, so nothing changes. | `ret = 0` |  | `tb_CloseFunction:13` |
 | 6 | Registered | pause |  | Registered, paused | The owner suspends its routine without giving up the table entry. | `ret = 1` |  | `tb_SetCallbackPaused:9` |
 | 7 | Registered, paused | resume |  | Registered | The owner lets its routine run again. | `ret = 1` |  | `tb_SetCallbackPaused:9` |
-| 8 | Registered, paused | pause |  | Registered, paused | Pausing a routine that is already paused stores the flag again and reports success. | `ret = 1` |  | `tb_SetCallbackPaused:9` |
-| 9 | Registered | resume |  | Registered | Resuming a routine that is not paused stores the flag again and reports success. | `ret = 1` |  | `tb_SetCallbackPaused:9` |
+| 8 | Registered, paused | pause |  | Registered, paused | Pausing an already paused routine stores the flag again and reports success. | `ret = 1` |  | `tb_SetCallbackPaused:9` |
+| 9 | Registered | resume |  | Registered | Resuming a routine not paused stores the flag again and reports success. | `ret = 1` |  | `tb_SetCallbackPaused:9` |
 | 10 | Empty | pause |  | Empty | The routine is not registered, so nothing is paused and the call returns 0. | `ret = 0` |  | `tb_SetCallbackPaused:13` |
 | 11 | Empty | resume |  | Empty | The routine is not registered, so nothing is resumed and the call returns 0. | `ret = 0` |  | `tb_SetCallbackPaused:13` |
 | 12 | Registered | tick | `(game_ticks % period) == 0` | Registered | The game tick is a multiple of the routine's period, so the routine runs now. | `called = 1` |  | `tb_TimerCallback:22` |

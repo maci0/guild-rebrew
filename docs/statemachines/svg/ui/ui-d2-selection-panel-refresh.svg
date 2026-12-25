@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1525 1294" width="1525" height="1294" role="img" aria-labelledby="t d" data-machine="ui-d2-selection-panel-refresh" data-key="e75f2b2190f2" data-body="0 74 1525 1220">
-<title id="t">Selection info panel content refresh</title><desc id="d">Routes the per frame content refresh of the open info panel by what is selected: a building, a person or a Transporter (cart). Each branch rewrites the panel text and owns the four slot icon elements.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1525 1294" width="1525" height="1294" role="img" aria-labelledby="t d" data-machine="ui-d2-selection-panel-refresh" data-key="deaba60fd0a5" data-body="0 74 1525 1220">
+<title id="t">Selection info panel content refresh</title><desc id="d">Routes the per frame content refresh of the open info panel by selection: a building, a person or a Transporter (cart). Each branch rewrites the panel text and owns the four slot icon elements.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

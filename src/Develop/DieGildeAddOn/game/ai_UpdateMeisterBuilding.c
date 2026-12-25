@@ -2,9 +2,8 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/client_types.h"
 /*
- * Production start for one building: probes the two crafting slots, resolves
- * the production goods record, then walks the building table in a random
- * order looking for a producer that can start.
+ * Production start for one building: probes the two crafting slots, resolves the goods record, then
+ * walks the building table in random order for a producer that can start.
  */
 #include "Develop/DieGildeAddOn/game/goods_plan.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"

@@ -101,7 +101,7 @@
   {
     "functions": ["io_LoadIniSettings"],
     "verdict": "stateless",
-    "reason": "Straight-line list of game.INI reads into option globals; no branch and no value that is later advanced."
+    "reason": "Straight-line list of game.INI reads into option globals; no branch and no value advanced later."
   },
   {
     "functions": ["io_OpenRegistryKey"],

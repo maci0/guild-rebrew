@@ -4,7 +4,7 @@ Generated from [`data/actions/he-step-action-timer.json`](../../data/actions/he-
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
 
-Run handler of kind 0x51 (81), HE_EVT_RAUBRITTER (robber knight event) in he_ActionNames. he_StartRaubritter makes the first call due 24 hours after creation. While action_state is 0 each call decrements the byte counter at +0xac. The record is freed when the counter is used up or when action_state is -2. The handler never moves the due time, so once the 24 hours are over he_RunDueActions calls it on every pass and the counter runs out within +0xac + 1 passes. The record therefore lasts about 24 hours whatever the counter holds, and the handler does nothing else.
+Run handler of kind 0x51 (81), HE_EVT_RAUBRITTER (robber knight event) in he_ActionNames. he_StartRaubritter makes the first call due 24 hours after creation. While action_state is 0 each call decrements the byte counter at +0xac. The record is freed when the counter is used up or action_state is -2. The handler does nothing else and never moves the due time, so after the 24 hours he_RunDueActions calls it on every pass and the counter runs out within +0xac + 1 passes. The record therefore lasts about 24 hours whatever the counter holds.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/he-step-action-timer)
 
@@ -42,7 +42,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 Counting down | step | `ticks <= 0` | Freed | The time set for this action is over, so it ends. The counter at +0xac is used up. |  | `he_FreeAction` | `he_StepActionTimer:6` |
-| 1 | 0 Counting down | step |  | 0 Counting down | The counter goes down by one. No new due time is set, so the next dispatch pass of he_RunDueActions calls the handler again at once; the counter measures dispatch passes, not game time. | `ticks--`<br>`ret = ticks` |  | `he_StepActionTimer:10` |
+| 1 | 0 Counting down | step |  | 0 Counting down | The counter goes down by one. No new due time is set, so the next dispatch pass of he_RunDueActions calls the handler again; the counter measures dispatch passes, not game time. | `ticks--`<br>`ret = ticks` |  | `he_StepActionTimer:10` |
 | 2 | 0 Counting down | abort |  | -2 Abort requested | The action is aborted from outside, for example because its owner is gone. |  |  | `he_StepActionTimer:6` |
 | 3 | -2 Abort requested | step |  | Freed | The aborted action is removed. |  | `he_FreeAction` | `he_StepActionTimer:7` |
 
@@ -70,4 +70,4 @@ stateDiagram-v2
 
 - Any other action_state value (including -1) makes the function return that value and do nothing. No code in this file writes such a value.
 - Registered in he_RegisterEventHandlers:67 as the run handler of kind 81 with he_StartRaubritter as start handler.
-- he_RunDueActions (RELOC) dispatches every used record whose due time has passed, on each of its calls; he_StepActionTimer writes no due time, so a due record is stepped on every pass.
+- he_RunDueActions (RELOC) dispatches every used record whose due time has passed, on each call; he_StepActionTimer writes no due time, so a due record is stepped on every pass.

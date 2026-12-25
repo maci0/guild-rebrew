@@ -5,7 +5,7 @@
   "parent": "d3snd-ambient-water-sources",
   "subsystem": "engine3d",
   "kind": "dispatcher",
-  "summary": "d3snd_AcquireAmbientVoice hands one of the two ambient voice slots (A and B) to a water sample. The caller passes a hint that says which slot was used by the previous source of the same update, so two sources never share a slot. A slot is taken when it is idle (a new voice is prepared for the sample) or when it already plays the wanted sample.",
+  "summary": "d3snd_AcquireAmbientVoice hands one of the two ambient voice slots (A and B) to a water sample. The caller's hint says which slot the previous source of the same update used, so two sources never share one. A slot is taken when it is idle (a new voice is prepared for the sample) or already plays the wanted sample.",
   "stateVar": "*cacheSlot",
   "sources": [
     {
@@ -214,7 +214,7 @@
         "sb_PrepareVoice",
         "d3snd_SetVoiceFlag0x10"
       ],
-      "doc": "A was idle but the sample could not be prepared. The old voice was already unflagged and the slot's voice pointer now holds the failed result.",
+      "doc": "A was idle but the sample could not be prepared. The old voice was already unflagged; the slot's voice pointer holds the failed result.",
       "src": "d3snd_AcquireAmbientVoice:23"
     },
     {
@@ -263,7 +263,7 @@
         "sb_PrepareVoice",
         "d3snd_SetVoiceFlag0x10"
       ],
-      "doc": "A was idle but the sample could not be prepared. B is not tried. The old voice was already unflagged and the slot's voice pointer now holds the failed result.",
+      "doc": "A was idle but the sample could not be prepared. B is not tried. The old voice was already unflagged; the slot's voice pointer holds the failed result.",
       "src": "d3snd_AcquireAmbientVoice:45"
     },
     {
@@ -310,7 +310,7 @@
         "sb_PrepareVoice",
         "d3snd_SetVoiceFlag0x10"
       ],
-      "doc": "B was idle but the sample could not be prepared. The old voice was already unflagged and the slot's voice pointer now holds the failed result.",
+      "doc": "B was idle but the sample could not be prepared. The old voice was already unflagged; the slot's voice pointer holds the failed result.",
       "src": "d3snd_AcquireAmbientVoice:89"
     },
     {

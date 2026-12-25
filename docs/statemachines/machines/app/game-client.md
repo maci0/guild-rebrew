@@ -105,4 +105,4 @@ stateDiagram-v2
 
 ## Notes
 
-- This machine joins the main steps of WinMain, main_RunGameLoop and the round loop and leaves out the error paths between them. The linked machines contain every branch.
+- This machine joins the main steps of WinMain, main_RunGameLoop and the round loop without the error paths between them. The linked machines contain every branch.

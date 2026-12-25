@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 718 414" width="718" height="414" role="img" aria-labelledby="t d" data-machine="alchemy-lab-lifecycle" data-key="6ce678662a39" data-body="0 74 718 340">
-<title id="t">Alchemist laboratory lifecycle</title><desc id="d">An alchemist laboratory (building category 0x1e) owns a 0x3c byte record at building+0x65: the id of its alchemist, a skill factor, four essence bytes and six recipe slots. The record is filled when an alchemist is hired and wiped when the alchemist is fired. All alchemy functions first test ahm_CheckFlag, which is true only for a character with flag bit 4 whose home building is such a laboratory with a record.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 718 414" width="718" height="414" role="img" aria-labelledby="t d" data-machine="alchemy-lab-lifecycle" data-key="5130ac980abe" data-body="0 74 718 340">
+<title id="t">Alchemist laboratory lifecycle</title><desc id="d">An alchemist laboratory (building category 0x1e) owns a 0x3c byte record at building+0x65: its alchemist's id, a skill factor, four essence bytes and six recipe slots. It is filled when an alchemist is hired and wiped when he is fired. All alchemy functions first test ahm_CheckFlag, which is true only for a character with flag bit 4 whose home building is such a laboratory with a record.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 805 440" width="805" height="440" role="img" aria-labelledby="t d" data-machine="d3sm-mesh-draw-gate" data-key="3d5042854534" data-body="0 74 805 366">
-<title id="t">Software height viewport: mesh and triangle gates</title><desc id="d">d3sm_DrawMeshTriangles draws one mesh into a small software depth image (the d3sm viewport, used for shadow and height maps). A mesh is skipped when the viewport's pass flags hit the object's exclusion bits. Each triangle is then drawn normally, drawn widened when it is nearly vertical, or skipped when it faces away or has a corner outside the image.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 805 440" width="805" height="440" role="img" aria-labelledby="t d" data-machine="d3sm-mesh-draw-gate" data-key="e3d3af9b5c4d" data-body="0 74 805 366">
+<title id="t">Software height viewport: mesh and triangle gates</title><desc id="d">d3sm_DrawMeshTriangles draws one mesh into a small software depth image (the d3sm viewport, used for shadow and height maps). A mesh is skipped when the viewport's pass flags hit the object's exclusion bits. Each triangle is drawn normally, widened when nearly vertical, or skipped when it faces away or has a corner outside the image.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

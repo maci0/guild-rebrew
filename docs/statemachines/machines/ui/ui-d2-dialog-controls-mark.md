@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-dialog-controls-mark.json`](../../data/ui/ui-d2-d
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md)
 
-d2_MarkDialogFormControls(1) hides every control that belongs to a used form with +0x1a0 set and is not hidden yet, and remembers those control ids in d2_MarkedDialogControlIds. d2_MarkDialogFormControls(0) shows exactly the remembered controls again. The progress overlay, the town view fade and the pause screen use it to clear open dialogs off the screen and bring them back.
+d2_MarkDialogFormControls(1) hides every control not hidden yet that belongs to a used form with +0x1a0 set, and remembers the ids in d2_MarkedDialogControlIds. d2_MarkDialogFormControls(0) shows exactly those controls again. The progress overlay, the town view fade and the pause screen use it to clear open dialogs off the screen and bring them back.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-dialog-controls-mark)
 
@@ -36,14 +36,14 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Nothing remembered | `0` | initial | The id list is empty; a restore call changes nothing. |  |
 | Controls hidden |  | normal | The remembered controls have their hide flag set (+0x48 in GoldTL and GoldDETL, +0x38 in GOLD), so the render loop skips them. |  |
-| Controls shown again |  | normal | The hide flags of the remembered controls were cleared. The count is kept, so a second restore clears the same flags again. |  |
+| Controls shown again |  | normal | The remembered controls' hide flags were cleared. The count is kept, so a second restore clears them again. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | mark | `visible_controls > 0` | Controls hidden | The list is restarted and every matching control is hidden and remembered. Controls that were already hidden are not remembered, so a restore leaves them hidden. | `marked = visible_controls` |  | `d2_MarkDialogFormControls:34` |
-| 1 | any state | mark | `visible_controls == 0` | Nothing remembered | No form control is visible; the list is emptied. A second mark before a restore also ends here when the first mark hid everything, which drops the ids the first mark remembered. | `marked = 0` |  | `d2_MarkDialogFormControls:34` |
+| 0 | any state | mark | `visible_controls > 0` | Controls hidden | The list is restarted and every matching control is hidden and remembered. Controls already hidden are not remembered, so a restore leaves them hidden. | `marked = visible_controls` |  | `d2_MarkDialogFormControls:34` |
+| 1 | any state | mark | `visible_controls == 0` | Nothing remembered | No form control is visible; the list is emptied. A second mark before a restore also ends here when the first hid everything, which drops the ids it remembered. | `marked = 0` |  | `d2_MarkDialogFormControls:34` |
 | 2 | Controls hidden | restore |  | Controls shown again | Every remembered control's hide flag is cleared. |  |  | `d2_MarkDialogFormControls:50` |
 | 3 | Controls shown again | restore |  | Controls shown again | The same ids are shown again; ids that now belong to other controls are shown too. |  |  | `d2_MarkDialogFormControls:50` |
 | 4 | Nothing remembered | restore |  | Nothing remembered | Nothing is remembered. |  |  | `d2_MarkDialogFormControls:50` |

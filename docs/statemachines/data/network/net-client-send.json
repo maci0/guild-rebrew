@@ -5,7 +5,7 @@
   "parent": "net-client-connection",
   "subsystem": "network",
   "kind": "fsm",
-  "summary": "Sends the command that nt_SendBuffer points to. A partial send keeps the buffer and the offset, a complete send counts the command and clears nt_SendBuffer so that the command layer can hand over the next one.",
+  "summary": "Sends the command nt_SendBuffer points to. A partial send keeps the buffer and the offset, a complete send counts the command and clears nt_SendBuffer so that the command layer can hand over the next.",
   "stateVar": "nt_SendBuffer, nt_SendOffset",
   "sources": [
     {

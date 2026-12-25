@@ -124,7 +124,7 @@
       "id": "c-pre",
       "label": "Preconditions",
       "kind": "choice",
-      "doc": "A play needs skill 0xe, at least 2 action points (+0x194), a top-level or own call, and is not for entity kind 3 (the meaning of kind 3 is not established; such entities have no residence and use flag bits at +0x1e8 instead)."
+      "doc": "A play needs skill 0xe, at least 2 action points (+0x194) and a top-level or own call, and is not for entity kind 3 (meaning not established; such entities have no residence and use flag bits at +0x1e8 instead)."
     },
     {
       "id": "c-building",

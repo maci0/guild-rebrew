@@ -452,7 +452,7 @@
         "gm_RandomFloat01",
         "he_NotifyHauchDesVerfalls"
       ],
-      "doc": "The agent is home and the house learns that the curse worked; the report also names the agent's role. he_NotifyHauchDesVerfalls(house slot, agent, victim, 1); action_state = -1.",
+      "doc": "The agent is home and the house learns that the curse worked and the agent's role. he_NotifyHauchDesVerfalls(house slot, agent, victim, 1); action_state = -1.",
       "src": "0x00578d8b"
     },
     {

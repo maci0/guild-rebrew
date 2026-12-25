@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-tutorial-main-dialog.json`](../../data/ui/ui-d2-t
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [New game, mission and network screens](map-ui-session.md)
 
-The tutorial explains each step in a popup with spoken text and a continue button. d2_OpenTutorialMainDialog creates the popup once, d2_PollTutorialVoiceDone is polled every frame and reports when the player pressed continue or Enter, stopping the voice.
+The tutorial explains each step in a popup with spoken text and a continue button. d2_OpenTutorialMainDialog creates the popup once; d2_PollTutorialVoiceDone, polled every frame, reports when the player pressed continue or Enter, stopping the voice.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-tutorial-main-dialog)
 
@@ -57,9 +57,9 @@ stateDiagram-v2
 | 4 | Popup shown, waiting | open |  | Popup shown, waiting | A popup is already shown. A second one is refused. | `ret = -4` |  | `d2_OpenTutorialMainDialog:11` |
 | 5 | No tutorial popup | poll |  | No tutorial popup | There is no popup to wait for. | `ret = -4` |  | `d2_PollTutorialVoiceDone:11` |
 | 6 | Popup shown, waiting | poll |  | Popup shown, waiting | Nothing was pressed, or another HUD than the tutorial HUD is active. The script keeps waiting. | `ret = 0` |  | `d2_PollTutorialVoiceDone:36` |
-| 7 | Popup shown, waiting | continue-button | `tutorial_hud` | Player continued | The player clicked continue. A voice line that is still playing is cut off. | `ret = 1` | `sb_CheckVoicePlaying` `sb_StopVoice` | `d2_PollTutorialVoiceDone:23` |
+| 7 | Popup shown, waiting | continue-button | `tutorial_hud` | Player continued | The player clicked continue, which cuts off a voice line still playing. | `ret = 1` | `sb_CheckVoicePlaying` `sb_StopVoice` | `d2_PollTutorialVoiceDone:23` |
 | 8 | Popup shown, waiting | continue-button |  | Popup shown, waiting | The click came while another HUD is active and is ignored. | `ret = 0` |  | `d2_PollTutorialVoiceDone:36` |
-| 9 | Popup shown, waiting | enter-key | `tutorial_hud` | Player continued | The player pressed Enter instead of clicking. A voice line that is still playing is cut off. | `ret = 1` | `sb_CheckVoicePlaying` `sb_StopVoice` | `d2_PollTutorialVoiceDone:33` |
+| 9 | Popup shown, waiting | enter-key | `tutorial_hud` | Player continued | The player pressed Enter instead of clicking, which cuts off a voice line still playing. | `ret = 1` | `sb_CheckVoicePlaying` `sb_StopVoice` | `d2_PollTutorialVoiceDone:33` |
 | 10 | Popup shown, waiting | enter-key |  | Popup shown, waiting | Enter was pressed while another HUD is active and is ignored. | `ret = 0` |  | `d2_PollTutorialVoiceDone:36` |
 
 ## Events

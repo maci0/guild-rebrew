@@ -57,7 +57,7 @@
     {
       "id": "interval",
       "label": "350 ticks passed",
-      "doc": "A frame of the hosting machine on which gm_GameTicks is an exact multiple of 350 (0x15e). A frame that skips that tick value skips the interval."
+      "doc": "A frame of the hosting machine on which gm_GameTicks is an exact multiple of 350 (0x15e). Skipping that tick value skips the interval."
     }
   ],
   "initial": "normal",

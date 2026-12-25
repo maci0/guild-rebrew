@@ -49,7 +49,7 @@ stateDiagram-v2
 | Entry checks |  | initial | The player visits a church to change confession and the game checks who owns the church. |  |
 | Returned without a form |  | final | No conversion is possible here, so no dialog is shown. |  |
 | Message 0x1970: same confession already |  | normal | The player is told that they already share the confession of this church. |  |
-| Own church: offer to flip confession |  | normal | Text 0x1976, entries 0x1977. Price is (int)(wealth * 0.01) * 15, so the 1 percent is truncated before it is multiplied. |  |
+| Own church: offer to flip confession |  | normal | Text 0x1976, entries 0x1977. Price is (int)(wealth * 0.01) * 15, so the 1 percent is truncated before multiplying. |  |
 | Foreign church: offer to convert |  | normal | Text 0x1971, entries 0x1972. Price is (int)(wealth * 0.01). |  |
 | Confirmation message box |  | normal | Text 0x1979 in the own church, 0x1973 in a foreign church. |  |
 | Form destroyed |  | final | The dialog for the Taufe (baptism, change of confession) is gone and the player is back in the game. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran. |  |

@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 868 742" width="868" height="742" role="img" aria-labelledby="t d" data-machine="gm-objekt-query-iterator" data-key="11d001e1dcce" data-body="0 74 868 668">
-<title id="t">gm_QueryEntities object query iterator</title><desc id="d">One global iterator over object records. gm_QueryEntities resets the filter globals, parses the tagged arguments, stores the start cursor and returns the first match. gm_NextEntityQueryMatch returns each further match. A new start overwrites a running query, so nested queries are not possible.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 868 742" width="868" height="742" role="img" aria-labelledby="t d" data-machine="gm-objekt-query-iterator" data-key="57ed70b7068b" data-body="0 74 868 668">
+<title id="t">gm_QueryEntities object query iterator</title><desc id="d">One global iterator over object records. gm_QueryEntities resets the filter globals, parses the tagged arguments, stores the start cursor and returns the first match, gm_NextEntityQueryMatch each further one. A new start overwrites a running query, so queries cannot nest.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

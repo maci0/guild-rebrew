@@ -113,7 +113,7 @@
     {
       "id": "settle",
       "label": "gm_SettleCardGameRound()",
-      "doc": "The round sequencer pays out the pot at step 10 and marks every card as in the deck again, without touching the deck counter."
+      "doc": "The round sequencer pays out the pot at step 10 and returns every card to the deck, without touching the deck counter."
     }
   ],
   "initial": "deck",
@@ -148,7 +148,7 @@
         "deck_left--",
         "face_up = 0"
       ],
-      "doc": "The card is drawn for a seat. With more than 10 cards left the pick is random, otherwise the first free card is taken.",
+      "doc": "The card is drawn for a seat: at random with more than 10 cards left, otherwise the first free card.",
       "src": "gm_DrawCard:20"
     },
     {
@@ -218,7 +218,7 @@
         "face_up = 0"
       ],
       "src": "gm_SettleCardGameRound:15",
-      "doc": "After the pot is paid the card is marked as in the deck again. The deck counter keeps its value until the next gm_ResetCardGameRound."
+      "doc": "After the pot is paid the card returns to the deck. The deck counter keeps its value until the next gm_ResetCardGameRound."
     },
     {
       "from": "discarded",
@@ -228,7 +228,7 @@
         "face_up = 0"
       ],
       "src": "gm_SettleCardGameRound:15",
-      "doc": "After the pot is paid the discarded card is marked as in the deck again. The deck counter keeps its value."
+      "doc": "After the pot is paid the discarded card returns to the deck. The deck counter keeps its value."
     }
   ],
   "notes": [

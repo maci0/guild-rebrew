@@ -5,7 +5,7 @@
   "parent": "ui-dialog-loop",
   "subsystem": "ui",
   "kind": "sequence",
-  "summary": "Modal read only person sheet (form ToolTip\\ToolTip_Personen). It is skipped for entity_state 10 or above. All text, the status tile and five skill bars are built once, then the loop only waits for a right click.",
+  "summary": "Modal read only person sheet (form ToolTip\\ToolTip_Personen), skipped for entity_state 10 or above. All text, the status tile and five skill bars are built once, then the loop only waits for a right click.",
   "sources": [
     {
       "function": "d2_RunPersonDialog",
@@ -23,7 +23,7 @@
       "init": 0,
       "min": 0,
       "max": 20,
-      "doc": "State code of the inspected person. 10 or above means no sheet is shown. The age line is skipped for 0x14, but that value never gets past the >= 10 test, so the age is always shown. The meaning of the individual codes is not established in this file."
+      "doc": "State code of the inspected person. 10 or above means no sheet is shown. The age line is skipped for 0x14, but that value never passes the >= 10 test, so the age is always shown. The individual codes' meanings are not established in this file."
     },
     {
       "name": "spouse_alive",
@@ -37,7 +37,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "A running action of type 0x41 names this person and its partner record exists, so the sheet names that partner (text 0x31). Type 0x41 is presumably courtship or engagement; not verified."
+      "doc": "A running action of type 0x41 (presumably courtship or engagement; not verified) names this person and its partner record exists, so the sheet names that partner (text 0x31)."
     },
     {
       "name": "close_requested",

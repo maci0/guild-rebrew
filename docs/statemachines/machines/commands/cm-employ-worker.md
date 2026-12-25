@@ -114,6 +114,6 @@ stateDiagram-v2
 ## Notes
 
 - Server twin cm_ExEmployWorker: cm_ExEmployWorker:1-107. It writes gm_NextEntityId and rand() into the packet first and has no scene work.
-- Client only: when the worker has no character instance yet, one is spawned at the residence or at the employer building (cm_ClientExEmployWorker:64-88).
+- Client only: a worker without a character instance is spawned at the residence or at the employer building (cm_ClientExEmployWorker:64-88).
 - The packet field names in cm_employ_worker_cmd.h are partly misleading: 'player_id' is the employer building id and 'residence_id' the worker's home building.
 - Without a residence id the worker's current building is used as its home (cm_ClientExEmployWorker:30).

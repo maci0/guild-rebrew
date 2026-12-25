@@ -60,7 +60,7 @@ stateDiagram-v2
 | 7 | Scroll dialog open | accept |  | Scroll dialog open | The player accepts. A kind 0x35 message is sent with the local player as both actor fields (+8 and +0xc), the target's id (+0x68), the current game time and a random byte 0 to 0x1c at +0x6d, whose use is not in this file; the scroll closes. The gm_StartFilteredEntitySearch(1, 5, 0xa) call before it has its result discarded. | `res = 1`<br>`close_requested = 1` | `gm_StartFilteredEntitySearch` `gm_RandomMod` `cm_SendCopyEntityData` | `d2_RunAction0x35Dialog:64` |
 | 8 | Scroll dialog open | decline |  | Scroll dialog open | The player declines. Nothing is sent and the scroll closes. | `close_requested = 1` |  | `d2_RunAction0x35Dialog:91` |
 | 9 | Scroll dialog open | right-click |  | Scroll dialog open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_RunAction0x35Dialog:60` |
-| 10 | Scroll dialog open | automatic | `close_requested` | Returned | The frame loop sees the close request. The dialog is removed from the screen and control returns to the caller. |  | `d2_DestroyForm` | `d2_RunAction0x35Dialog:95` |
+| 10 | Scroll dialog open | automatic | `close_requested` | Returned | The frame loop sees the close request. The dialog is removed and control returns to the caller. |  | `d2_DestroyForm` | `d2_RunAction0x35Dialog:95` |
 
 ## Events
 

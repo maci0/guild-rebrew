@@ -4,7 +4,7 @@ Generated from [`data/actions/he-start-hauch-des-verfalls.json`](../../data/acti
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md) / [Hauch des Verfalls (breath of decay) action](action-hauch-des-verfalls.md)
 
-Create handler of the Hauch des Verfalls (breath of decay) action. A duplicate cast by the same house on the same target is cancelled and freed; a missing f_b4 entity frees the record; otherwise the house pays action points and the crime is recorded. Create step of the parent machine action-hauch-des-verfalls.
+Create handler of the Hauch des Verfalls (breath of decay) action. A duplicate cast by the same house on the same target is cancelled and freed; a missing f_b4 entity frees the record; otherwise the house pays action points and the crime is recorded. Create step of action-hauch-des-verfalls.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/he-start-hauch-des-verfalls)
 
@@ -40,9 +40,9 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Record filled, action_state 0 |  | initial | The game has just accepted the request and reserved an action slot; nothing specific to this action has happened yet. he_CreateEventFromRequest has copied the request into a free slot, set action_state 0 and pending_command_id -1. |  |
 | 0 Untouched (hold flag) | `0` | final | The record is on hold (a copy that must not decide for itself), so the handler leaves it alone and nothing happens in the game. |  |
-| Cancel sent and freed | `-1` | final | The house already has this spell on the same target, so the second cast is thrown away on the spot and the house is told. cm_SendSetHE(-1) is sent and he_FreeAction runs in the same call. Text 0x40a2 goes to the acting house when the f_b0 entity exists. |  |
+| Cancel sent and freed | `-1` | final | The house already has this spell on the same target, so the second cast is dropped: cm_SendSetHE(-1) and he_FreeAction run in the same call. Text 0x40a2 goes to the acting house when the f_b0 entity exists. |  |
 | Freed: f_b4 entity missing |  | final | The entity referenced by f_b4 is gone, so the cast is discarded silently. What f_b4 identifies is unknown. |  |
-| 0 Armed | `0` | final | The Hauch des Verfalls (breath of decay) is active on the target: the caster has paid action points and the cast is logged as a crime. action_state = 0 written directly, f_bc = 0, due time now + 1 minute, the acting house loses f_b8 action points, crime type 0x1b is recorded. |  |
+| 0 Armed | `0` | final | The Hauch des Verfalls (breath of decay) is active on the target. action_state = 0 written directly, f_bc = 0, due time now + 1 minute, the acting house loses f_b8 action points, crime type 0x1b is recorded. |  |
 
 ## Transitions
 

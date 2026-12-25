@@ -204,7 +204,7 @@
         "gm_SubObjectNoKill",
         "gm_AddObjekt"
       ],
-      "doc": "The paid-until time moves forward. When the command carries a price, the character named in the command (not necessarily the holder) pays it in the town's currency and the graveyard owner receives the share gv_GraveOwnerShare[plot type] of it.",
+      "doc": "The paid-until time moves forward. When the command carries a price, the character it names (not necessarily the holder) pays it in the town's currency and the graveyard owner receives the share gv_GraveOwnerShare[plot type].",
       "src": "gv_ExtendProductionTime:42"
     },
     {
@@ -228,7 +228,7 @@
         "condition = min(255, max(0, condition + delta))"
       ],
       "doc": "The condition changes by the signed amount and is kept within 0 and 255. Negative amounts are the decay from the upkeep pass.",
-      "src": "gv_UpdateGraveCondition:45"
+      "src": "gv_UpdateGraveCondition:44"
     },
     {
       "from": "free",
@@ -239,7 +239,7 @@
         "condition = min(255, max(0, condition + delta))"
       ],
       "doc": "An unrented plot also decays or is cared for.",
-      "src": "gv_UpdateGraveCondition:45"
+      "src": "gv_UpdateGraveCondition:44"
     },
     {
       "from": "free",

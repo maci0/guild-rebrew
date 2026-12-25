@@ -50,7 +50,7 @@ stateDiagram-v2
 | 2 | No request | preload | `load_ok` | Stream in cache | First use: the .baf file is read into the animation cache. | `cached = 1` | `d3_LoadAnimStream` | `PreloadAnim:16` |
 | 3 | No request | preload |  | No request | The low poly preload skips a name whose file cannot be loaded and goes on with the next name. |  |  | `d3_PreloadLowPolyAnims:31` |
 | 4 | Stream in cache | step |  | Attached to the model | The animation is put on the model with queue = 1, which also leaves it in memory for later. PreloadAnim uses layer 0x10 and loop = 1; the matching variant uses loop = 1, mode from motion record +0xc0 and layer 0x10 only for mode 1 (else 0); the low poly variant uses layer 8 and loop = 0 (option bytes at 0x00404beb-0x00404c06). |  | `d3_AttachAnimationToContext` | `PreloadAnim:25` |
-| 5 | Attached to the model | step |  | No request | Preloading only wanted the side effects of attaching, so the animation is taken off the model at once. The player never sees it play. |  | `d3_RemoveObjectAnimation` | `PreloadAnim:26` |
+| 5 | Attached to the model | step |  | No request | Preloading only wanted the side effects of attaching, so the animation is removed at once. The player never sees it play. |  | `d3_RemoveObjectAnimation` | `PreloadAnim:26` |
 | 6 | Attached to the model | keep |  | Left playing | The matching variant keeps the animation. With random_start the slot's current frame is set to rand() modulo (frame count - 1) and the next frame to that plus one. |  |  | `d3_AttachMatchingAnimation:44` |
 
 ## Events

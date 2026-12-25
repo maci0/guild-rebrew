@@ -5,7 +5,7 @@
   "parent": "game-server",
   "subsystem": "server",
   "kind": "dispatcher",
-  "summary": "The game server as it runs in its own thread: the start and stop of the thread, its phases and the state of each client connection.",
+  "summary": "The game server in its own thread: the thread's start and stop, its phases and the state of each client connection.",
   "sources": [
     {
       "function": "srv_AcceptConnections",
@@ -59,7 +59,7 @@
     {
       "id": "server-connection-slot",
       "label": "Server connection slot flag word",
-      "doc": "Life of one client connection slot on the server, expressed by the flag dword at the start of the slot. The server thread and the lobby and system message handlers set and clear the bits. Each phase of ServerMainThread waits on one of them.",
+      "doc": "Life of one client connection slot on the server, expressed by the flag dword at its start. The server thread and the lobby and system message handlers set and clear the bits. Each phase of ServerMainThread waits on one of them.",
       "machine": "server-connection-slot"
     },
     {
@@ -114,6 +114,6 @@
     }
   ],
   "notes": [
-    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+    "A map of the parts below, showing what activates each. Parts that run independently of each other can be active at the same time in the game; the map follows one at a time."
   ]
 }

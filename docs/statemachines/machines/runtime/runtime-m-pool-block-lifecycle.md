@@ -66,7 +66,7 @@ stateDiagram-v2
 | 0 | No block | alloc | `size == 0 \|\| max_items <= 0` | No block | A pool request with item size 0 or no items per block is refused and the caller gets no item. The size is compared unsigned, so a negative size is accepted. | `ret = 0` |  | `m_PoolAlloc:8` |
 | 1 | No block | alloc |  | Check fill | First block, tag "m:pool_get_free(tp_m_pool)". Size is slot size * max_items + 0x10 header bytes. | `blocks = 1`<br>`used = 1`<br>`ret = 1` | `m_alloc` | `m_PoolAlloc:17` |
 | 2 | Free slot available | alloc | `size == 0 \|\| max_items <= 0` | Free slot available | A pool request with item size 0 or no items per block is refused and the caller gets no item. The size is compared unsigned, so a negative size is accepted. | `ret = 0` |  | `m_PoolAlloc:8` |
-| 3 | Free slot available | alloc |  | Check fill | The slot header receives the owning block pointer, the item is zero filled and the block's count is raised. | `used++`<br>`ret = 1` |  | `m_PoolAlloc:63` |
+| 3 | Free slot available | alloc |  | Check fill | The slot header receives the owning block pointer, the item is zero filled and the block's count is raised. | `used++`<br>`ret = 1` |  | `m_PoolAlloc:58` |
 | 4 | All blocks full | alloc | `size == 0 \|\| max_items <= 0` | All blocks full | A pool request with item size 0 or no items per block is refused and the caller gets no item. The size is compared unsigned, so a negative size is accepted. | `ret = 0` |  | `m_PoolAlloc:8` |
 | 5 | All blocks full | alloc |  | Check fill | New block, tag "m:pool_alloc(tp_m_pool)", linked in front of the list. | `blocks++`<br>`used++`<br>`ret = 1` | `m_alloc` | `m_PoolAlloc:29` |
 | 6 | Check fill | automatic | `used >= blocks * max_items` | All blocks full | The item took the last unused slot. |  |  | `m_PoolAlloc:25` |
@@ -125,5 +125,5 @@ stateDiagram-v2
 
 - Block header: +0 used count, +4 max items, +8 slot size, +0xc next block. A slot is free when its first dword is 0.
 - m_PoolAlloc only reuses blocks whose slot size equals the requested one (m_PoolAlloc:25).
-- The model counts slots over all blocks. In the code a new block is added when no block of the right size has room, which is the same condition when all blocks share one size.
+- The model counts slots over all blocks. The code adds a block when no block of the right size has room, the same condition when all blocks share one size.
 - Users in this slice: vfs_StreamPool (0x140 byte streams, 0x10 per block) and vfs_ItemPool (pending directory entries, 0x80 per block).

@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-selection-panel-refresh.json`](../../data/ui/ui-d
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Town view and HUD](map-ui-hud.md) / [Selection info panel](ui-d2-selection-info-panel.md)
 
-Routes the per frame content refresh of the open info panel by what is selected: a building, a person or a Transporter (cart). Each branch rewrites the panel text and owns the four slot icon elements.
+Routes the per frame content refresh of the open info panel by selection: a building, a person or a Transporter (cart). Each branch rewrites the panel text and owns the four slot icon elements.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-selection-panel-refresh)
 

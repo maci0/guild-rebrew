@@ -92,7 +92,7 @@
       "from": "start",
       "to": "nothing",
       "guard": "!is_delim",
-      "doc": "The variable name is not followed by a delimiter, so there is nothing to do here.",
+      "doc": "No delimiter follows the variable name, so there is nothing to do here.",
       "src": "evt_ParseVariableAssignment:9"
     },
     {

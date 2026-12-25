@@ -313,7 +313,7 @@
   ],
   "notes": [
     "The first two dispatches (tries 0 and 1) never roll.",
-    "The request of kind 0x6e is handled by he_StartInitBetrieb and he_RunInitBetrieb (another part of this slice). What that action does with the building is not covered here.",
+    "he_StartInitBetrieb and he_RunInitBetrieb (another part of this slice) handle the request of kind 0x6e. What that action does with the building is not covered here.",
     "The create handler lives in he_StartGebVerkaufen under the name he_StartGebVerkaufen."
   ]
 }

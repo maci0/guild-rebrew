@@ -193,7 +193,7 @@ stateDiagram-v2
 ## Sub-machines
 
 - [Assassin spy hunt check](he-run-spy-killer-check.md): Helper of the assassin action state 7 (he_RunAssassinAction:218). Each call counts one attempt in f_c4 of the assassin action, up to 0x14. Within 1850 units of the spy the two skill sums are compared and a win cancels the Spionage action; farther away the assassin is redirected to the spy's current target building.
-- [Assassin: create decision (kind 0x99)](he-start-assassin-action.md): Create handler of the assassin action. A house may run one assassin at a time; otherwise the action requests an ASSASSIN character and is armed. Create step of the parent machine action-assassin.
+- [Assassin: create decision (kind 0x99)](he-start-assassin-action.md): Create handler of the assassin action. A house may run one assassin at a time; otherwise the action requests an ASSASSIN character and is armed. Create step of action-assassin.
 
 ## Notes
 

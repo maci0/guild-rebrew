@@ -5,7 +5,7 @@
   "parent": "engine3d-overview",
   "subsystem": "engine3d",
   "kind": "dispatcher",
-  "summary": "Effects and battle objects: the 10 machines of this part of the game and what activates them. Game code starts an effect, and the matching machine takes over.",
+  "summary": "Effects and battle objects: the 10 machines of this part and what activates them. Game code starts an effect, and the matching machine takes over.",
   "sources": [
     {
       "function": "d3_UpdateCannonProjectiles",
@@ -144,7 +144,7 @@
     {
       "id": "d3-particle-effect-lifecycle",
       "label": "Particle effect object lifecycle",
-      "doc": "A particle effect (smoke, blood, sparks, debris) is a mesh object with an update callback at +0x310. d3_UpdateAndRenderEffect calls the callback every frame, draws the live particles batched by texture, and frees the whole effect as soon as the callback reports that it is finished.",
+      "doc": "A particle effect (smoke, blood, sparks, debris) is a mesh object with an update callback at +0x310. d3_UpdateAndRenderEffect calls it every frame, draws the live particles batched by texture, and frees the whole effect once the callback reports it finished.",
       "machine": "d3-particle-effect-lifecycle"
     },
     {
@@ -162,7 +162,7 @@
     {
       "id": "d3-mine-explosion",
       "label": "Pot grenade slot fuse and explosion",
-      "doc": "d3_UpdateMineExplosions watches the pot grenades (item 0x176, Topfgranate in A_Obj.dat) placed in a battle; the function name says mine, but the weapon it looks up is the pot grenade. Each slot holds a grenade object whose fuse is an object animation.",
+      "doc": "d3_UpdateMineExplosions watches the pot grenades (item 0x176, Topfgranate in A_Obj.dat) placed in a battle; the function name says mine, but it looks up the pot grenade. Each slot holds a grenade object whose fuse is an object animation.",
       "machine": "d3-mine-explosion"
     },
     {
@@ -319,6 +319,6 @@
     }
   ],
   "notes": [
-    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+    "A map of the parts below, showing what activates each. Parts that run independently of each other can be active at the same time in the game; the map follows one at a time."
   ]
 }

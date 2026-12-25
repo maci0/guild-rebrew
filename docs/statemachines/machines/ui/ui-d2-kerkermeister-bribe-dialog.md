@@ -43,7 +43,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The screen is not open. The player has not triggered it yet. |  |
 | Prechecks |  | choice | The game checks that a jailer office exists, that someone holds it and that the player has no bribe already running. |  |
-| Dialog loop |  | normal | The player sees the bribe form and chooses how much money to offer the jailer. Form locations\kerker\kerker_bestechen, frame mask 0x677c7. Control ctl1 holds the amount, initial 0x96, capped by the treasury. |  |
+| Dialog loop |  | normal | The player chooses how much money to offer the jailer. Form locations\kerker\kerker_bestechen, frame mask 0x677c7. Control ctl1 holds the amount, initial 0x96, capped by the treasury. |  |
 | Closed |  | final | The bribe dialog is gone and the camera returns to normal play. d2_DestroyForm and d3_EndCameraAndUiMode. |  |
 | Rejected |  | final | The bribe could not be offered. At most a message box explained why. No form was loaded. |  |
 

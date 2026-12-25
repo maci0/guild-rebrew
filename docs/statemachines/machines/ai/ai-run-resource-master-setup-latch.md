@@ -43,7 +43,7 @@ stateDiagram-v2
 | 1 | Bit 0x10 clear | pass | `setup_item == 2` | Bit 0x10 set | The entry exists. The message with the building id, the production list id and the third store id is sent. | `message_sent = 1`<br>`wish_allowed = 1` | `cm_SendCopyEntityData` | `0x0047f938` |
 | 2 | Bit 0x10 clear | pass |  | Bit 0x10 set | No matching entry. The bit is set anyway, so the setup is not tried again, and the owner's wish is skipped in this pass. | `message_sent = 0`<br>`wish_allowed = 0` |  | `0x0047f890` |
 | 3 | Bit 0x10 set | round-change |  | Bit 0x10 clear | The new round clears the bit; the Meister may order the search again. | `message_sent = 0` |  | `gm_RunRoundUpdate:21` |
-| 4 | Bit 0x10 set | pass |  | Bit 0x10 set | The master has already sent out the search for a new deposit in this round, or had no reason to, so he does not do it again. | `message_sent = 0`<br>`wish_allowed = 1` |  | `0x0047f829` |
+| 4 | Bit 0x10 set | pass |  | Bit 0x10 set | The master has already sent out this round's search for a new deposit, or had no reason to, so he does not do it again. | `message_sent = 0`<br>`wish_allowed = 1` |  | `0x0047f829` |
 
 ## Events
 

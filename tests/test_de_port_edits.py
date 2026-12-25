@@ -3,9 +3,8 @@
 The script ports function-level edits from an earlier edited ref onto the
 current tree only when the current definition still equals the base ref;
 a definition changed upstream must be reported for manual merge and left
-byte-identical. A silently wrong port rewrites a live C body; a silently
-skipped port loses the edit. Dry-run is pinned too: without --apply
-nothing is written.
+byte-identical. A wrong port rewrites a live C body; a silently skipped one
+loses the edit. Without --apply nothing is written.
 """
 
 from __future__ import annotations
@@ -103,10 +102,8 @@ def test_port_edits_refuses_definition_changed_upstream(tmp_path: Path) -> None:
 def test_port_edits_names_rename_ports_onto_renamed_definition(tmp_path: Path) -> None:
     # --names maps the old definition name to its current name: the port
     # must find the renamed definition, keep its new name, and take the
-    # edited body. Without the rename lookup the definition is reported
-    # not found and the edit is silently lost. Bug let through: dropping
-    # RENAMED.get(name, name) in the port loop left every renamed
-    # definition unported with rc 0.
+    # edited body. Without RENAMED.get(name, name) in the port loop, every
+    # renamed definition stays unported (reported not found) with rc 0.
     import json as _json
 
     repo, src = _repo(tmp_path)
@@ -125,9 +122,8 @@ def test_port_edits_names_rename_ports_onto_renamed_definition(tmp_path: Path) -
 
 def test_port_edits_missing_args_exits_with_usage() -> None:
     # The len(sys.argv) < 4 guard: no args at all must exit 2 naming the
-    # usage line, not IndexError on sys.argv[1]. The dangling---names
-    # test below passes 5 argv elements, so deleting this guard left
-    # that test green while a bare invocation crashed with a traceback.
+    # usage line, not IndexError on sys.argv[1]. The dangling---names test
+    # below passes 5 argv elements and does not reach this guard.
     result = subprocess.run(
         [sys.executable, str(SCRIPT)],
         cwd=ROOT,
@@ -155,9 +151,8 @@ def test_port_edits_dangling_names_exits_cleanly() -> None:
     )
     assert result.returncode == 2, result.stdout + result.stderr
     assert "Traceback" not in result.stdout + result.stderr
-    # Pin the full usage line, not bare "usage:": any argparse/other
-    # script accidentally exiting 2 also prints "usage:" and passed here
-    # while de_port_edits' own argument guard could be deleted.
+    # Pin the full usage line, not bare "usage:", which any argparse script
+    # exiting 2 prints without de_port_edits' own argument guard.
     assert (
         "usage: uv run --frozen python scripts/de_port_edits.py "
         "<base-ref> <edited-ref> <files.txt> [--names names.json] [--apply]"

@@ -5,7 +5,7 @@
   "parent": "map-engine3d-frame",
   "subsystem": "engine3d",
   "kind": "sequence",
-  "summary": "GOLD draws the sorted faces of a frame in batches. Faces with the same texture are collected in one vertex buffer. A new texture or a full buffer sends the batch to Direct3D.",
+  "summary": "GOLD draws a frame's sorted faces in batches. Faces sharing a texture are collected in one vertex buffer; a new texture or a full buffer sends the batch to Direct3D.",
   "stateVar": "local texture pointer [ebp-0x18] and vertex count [ebp-0x10]",
   "sources": [
     {
@@ -38,7 +38,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "The next face uses the same texture record as the one before. An untextured first face counts as the same."
+      "doc": "The next face uses the previous face's texture record. An untextured first face counts as the same."
     },
     {
       "name": "has_texture",
@@ -247,7 +247,7 @@
     {
       "from": "switch",
       "to": "emit",
-      "doc": "The face has no texture. The texture position offsets become 0. The bound picture and the transparency stay as they were.",
+      "doc": "The face has no texture. The texture position offsets become 0; the bound picture and transparency stay.",
       "src": "0x0043aa06"
     },
     {

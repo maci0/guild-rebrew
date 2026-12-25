@@ -5,7 +5,7 @@
   "parent": "ui-dialog-loop",
   "subsystem": "ui",
   "kind": "sequence",
-  "summary": "Modal dialog Handel_Lager_Neuer_Slot that offers up to two purchase buttons for a new slot. The offered buttons depend on the room type and on the slot counts against the building prototype limits. It returns 0 for no purchase, 1 for the first button and 2 for the second.",
+  "summary": "Modal dialog Handel_Lager_Neuer_Slot that offers up to two purchase buttons for a new slot, depending on the room type and on the slot counts against the building prototype limits. Returns 0 for no purchase, 1 for the first button and 2 for the second.",
   "sources": [
     {
       "function": "d2_RunRoomSlotDialog",
@@ -90,7 +90,7 @@
     {
       "id": "press-close",
       "label": "Other button with action 1",
-      "doc": "The player presses the dialog's own close control. d2_DialogButtonAction equals 1 on an element that is neither purchase button."
+      "doc": "The player presses the dialog's own close control: d2_DialogButtonAction equals 1 on neither purchase button."
     },
     {
       "id": "right-click",
@@ -125,7 +125,7 @@
       "id": "closed",
       "label": "Closed",
       "kind": "final",
-      "doc": "The dialog is gone and the caller learns which slot kind the player bought, if any. d2_DestroyForm, then the result is returned."
+      "doc": "The dialog is gone (d2_DestroyForm) and the caller gets the slot kind the player bought, if any, as the result."
     }
   ],
   "transitions": [

@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3-daylight-lamp-stage.json`](../../data/engine3d
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Terrain, sky and light](map-engine3d-terrain.md) / [Daylight phase and scene lighting](d3-daylight-phase.md)
 
-d3_DaylightLampStage counts two one-time actions per weather cycle. The first phase change gives every light-like scene node a random positive rate, and the first phase change at phase 3 or later gives them a random negative rate. The random spread keeps the lamps of a town from all changing in the same frame.
+d3_DaylightLampStage counts two one-time actions per weather cycle. The first phase change gives every light-like scene node a random positive rate, the first at phase 3 or later a random negative one. The random spread keeps the lamps of a town from all changing in the same frame.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-daylight-lamp-stage)
 
@@ -44,7 +44,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Nothing done yet | phase-change | `lit_context` | First rate set | First phase change of the cycle: lamps and fires get a positive random rate. Whether positive means fading out (morning) or in is not established from this code. |  | `d3_VisitSceneObjects` `d3_ToggleSceneObjFlag` | `d3_UpdateDaylightPhase:77` |
-| 1 | First rate set | phase-change | `lit_context && phase >= 3` | Second rate set | The day has passed its midpoint: the same nodes get a negative random rate, the opposite direction of the morning change. |  | `d3_VisitSceneObjects` `d3_ToggleSceneObjFlag` | `d3_UpdateDaylightPhase:81` |
+| 1 | First rate set | phase-change | `lit_context && phase >= 3` | Second rate set | The day has passed its midpoint: the same nodes get a negative random rate, opposite to the morning change. |  | `d3_VisitSceneObjects` `d3_ToggleSceneObjFlag` | `d3_UpdateDaylightPhase:81` |
 | 2 | First rate set | phase-change |  | First rate set | An early phase of the day, or an unlit context: the second change is not due yet. |  |  | `d3_UpdateDaylightPhase:79` |
 | 3 | Nothing done yet | phase-change |  | Nothing done yet | Interiors without daylight do not touch the lamps. |  |  | `d3_UpdateDaylightPhase:74` |
 | 4 | Second rate set | phase-change |  | Second rate set | Both changes of this cycle are done. |  |  | `d3_UpdateDaylightPhase:83` |

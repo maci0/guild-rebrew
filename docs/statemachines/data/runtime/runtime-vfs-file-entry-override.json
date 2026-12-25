@@ -5,7 +5,7 @@
   "parent": "runtime-vfs-dir-node-lifecycle",
   "subsystem": "runtime",
   "kind": "fsm",
-  "summary": "When the same file name is offered more than once, vfs_AddFile decides which copy the game will read: the loose file on disk or a member of one of the archives. The newer date wins, an archive listed earlier in the extension table wins over a later one, a loose file wins a tie, and a file the game has written carries the highest date, so only an archive that ranks before its kept archive number can take it back.",
+  "summary": "When the same file name is offered more than once, vfs_AddFile decides which copy the game will read: the loose file on disk or an archive member. The newer date wins, an archive listed earlier in the extension table wins over a later one, a loose file wins a tie, and a file the game has written carries the highest date, so only an archive ranking before its kept archive number can take it back.",
   "stateVar": "entry.source",
   "sources": [
     {
@@ -338,7 +338,7 @@
       "actions": [
         "replaced = 0"
       ],
-      "doc": "No scan result is newer than the highest date value and the archive number of the offer is not lower than the stored one, so the written file stays.",
+      "doc": "No scan result is newer than the highest date value and the offer's archive number is not lower than the stored one, so the written file stays.",
       "src": "0x0042ea19"
     },
     {

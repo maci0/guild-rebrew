@@ -91,6 +91,6 @@ stateDiagram-v2
 
 ## Notes
 
-- These handlers have no replica check and no cm_SendSetHE: every peer steps its own copy from local time. The -2 state is consumed in the same call that writes it (the write and the free are in one handler pass); the model shows it as a state so the cancel path is visible.
+- These handlers have no replica check and no cm_SendSetHE: every peer steps its own copy from local time. The same handler pass writes -2 and frees the record; the model shows -2 as a state so the cancel path is visible.
 - State 1 is checked before the lab busy test (he_RunAhmUnlockRecipe:17,28), so a finished research completes even while the lab is in use. Refine (0x96) orders the two tests the other way.
 - State -1 also frees the record (he_RunAhmUnlockRecipe:14).

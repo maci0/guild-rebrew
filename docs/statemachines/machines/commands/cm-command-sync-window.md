@@ -4,7 +4,7 @@ Generated from [`data/commands/cm-command-sync-window.json`](../../data/commands
 
 [Atlas](../../README.md) / [commands](README.md) / [All systems of the game](../app/game-systems.md) / [Command system overview](commands-overview.md) / [Client command pipeline](cm-client-command-pipeline.md)
 
-Lets a caller queue several commands and wait for all of them. cm_BeginCommandSync and cm_EndCommandSync record the tick range, cm_AreQueuedCommandsDone scans the status slots of that range.
+Lets a caller queue several commands and wait for all of them. cm_BeginCommandSync and cm_EndCommandSync record the tick range whose status slots cm_AreQueuedCommandsDone scans.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/cm-command-sync-window)
 
@@ -92,7 +92,7 @@ stateDiagram-v2
 
 ## Notes
 
-- The scan returns 0 at the first pending slot it meets, so a failed slot before a pending one is not reported until everything has finished.
+- The scan returns 0 at the first pending slot, so a failed slot before a pending one is not reported until everything has finished.
 - Replies can also arrive while the window is still open. The simulator only counts them after the seal.
 - Status 2 is also what several character command handlers write on success (see cm-command-status-slot), so a batch containing such a command ends as -1 although it worked. The callers read here (gm_CreateSetupFamily:30, GOLD.cut_SetupBattleArena:229) only wait for a nonzero result and do not test for -1.
-- cm_BeginCommandSync can be called again at any time and simply moves the start; an empty window (start equal to end) or a start above the end makes the scan return 1 at once, since the ticks are compared unsigned.
+- Calling cm_BeginCommandSync again at any time simply moves the start; an empty window (start equal to end) or a start above the end makes the scan return 1 at once, since the ticks are compared unsigned.

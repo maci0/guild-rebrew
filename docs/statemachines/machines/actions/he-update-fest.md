@@ -47,13 +47,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Created | start | `hold` | 0 Party scheduled | The Fest (dinner party) is on hold when it is created, so no date is set and no guest is invited. Only action_state = 0 is written. |  |  | `he_StartFest:9` |
+| 0 | Created | start | `hold` | 0 Party scheduled | The Fest (dinner party) is created on hold, so no date is set and no guest invited. Only action_state = 0 is written. |  |  | `he_StartFest:9` |
 | 1 | Created | start |  | 0 Party scheduled | The party is set for the next day at 20:00 and the guests are invited. Due time is now plus 24 hours, +0x56 = 0x14, +0x58 = 0. Invitations go out when send_invites, then cm_SendSetHE(0). |  | `gm_AddTime` `cm_SendCopyEntityData` `cm_SendSetHE` | `he_StartFest:35` |
 | 2 | 0 Party scheduled | step | `hold` | 0 Party scheduled | The record is on hold (flag 4 at +0x78), so the handler leaves it untouched this call. |  |  | `he_UpdateFest:23` |
 | 3 | 0 Party scheduled | step | `room_missing` | -1 / -2 End requested | The host's home has no room object for the party (object 0x17), so it does not take place. Due now, cm_SendSetHE(-1). |  | `cm_SendSetHE` | `he_UpdateFest:30` |
-| 4 | 0 Party scheduled | step |  | -1 / -2 End requested | Builds the party from the room object 0x17 (or from the record's own guest ids) and resolves it. If the result is 0 and the host is a player (type 6 or 7) a summary message 0x1787 with one line per guest is posted. Then cm_SendSetHE(-1). | `resolved = 1` | `gm_ResolveDinnerParty` `he_PostEntityMessage` `cm_SendSetHE` | `he_UpdateFest:117` |
+| 4 | 0 Party scheduled | step |  | -1 / -2 End requested | Builds the party from the room object 0x17 (or from the record's own guest ids) and resolves it. If the result is 0 and the host is a player (type 6 or 7) a summary message 0x1787 with one line per guest is posted. Then cm_SendSetHE(-1). | `resolved = 1` | `gm_ResolveDinnerParty` `he_PostEntityMessage` `cm_SendSetHE` | `he_UpdateFest:115` |
 | 5 | -1 / -2 End requested | step |  | Freed | The party is over (or was cancelled) and its record is removed. |  | `he_FreeAction` | `he_UpdateFest:19` |
-| 6 | any state | cancel |  | -1 / -2 End requested | Another part of the game cancels the action (the record owner died, the building is gone or the player aborted). The handler sees -1 or -2 on its next call. |  |  | `he_UpdateFest:18` |
+| 6 | any state | cancel |  | -1 / -2 End requested | Another part of the game cancels the action (the record owner died, the building is gone or the player aborted). The next call sees -1 or -2. |  |  | `he_UpdateFest:18` |
 
 ## Events
 
@@ -81,7 +81,7 @@ stateDiagram-v2
 
 ## Notes
 
-- he_UpdateFest also has a case 1 (he_UpdateFest:119) that only sends cm_SendSetHE(-1). No code in the two source files sets action_state to 1, so the state is left out.
-- In the branch where the room object is missing (g == 0, he_UpdateFest:94) the C reads g->ids[i]; this matches the recompiled bytes and is kept as is.
+- he_UpdateFest also has a case 1 (he_UpdateFest:117) that only sends cm_SendSetHE(-1). No code in the two source files sets action_state to 1, so the state is left out.
+- In the branch where the room object is missing (g == 0, he_UpdateFest:92) the C reads g->ids[i]; this matches the recompiled bytes and is kept as is.
 - Addresses: GOLD 0x00543a10, GOLDDE 0x005437c0, GOLDTL 0x0054b940 and GOLDDETL 0x00531de0.
 - Registered in he_RegisterEventHandlers:30 as kind 55.

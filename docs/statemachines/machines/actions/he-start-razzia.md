@@ -4,7 +4,7 @@ Generated from [`data/actions/he-start-razzia.json`](../../data/actions/he-start
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md) / [Razzia (raid on a building) action](action-razzia.md)
 
-Create handler of the Razzia (raid) action. A record with flags & 2 requests state 0 one second ahead; a missing target building also sends a cancel first. Kind 0x44 is HE_RAZZIA (raid by the guards) in he_ActionNames. Create step of the parent machine action-razzia.
+Create handler of the Razzia (raid) action, kind 0x44, HE_RAZZIA (raid by the guards) in he_ActionNames. A record with flags & 2 requests state 0 one second ahead; a missing target building also sends a cancel first. Create step of action-razzia.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/he-start-razzia)
 
@@ -37,7 +37,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Record filled, action_state 0 |  | initial | The game has just accepted the request and reserved an action slot; nothing specific to this action has happened yet. he_CreateEventFromRequest has copied the request into a free slot, set action_state 0 and pending_command_id -1. |  |
 | 0 Seeded, no decision | `0` | final | This copy of the record does not decide (flags & 2 clear), so the handler does nothing at all. flags & 2 clear: nothing is written. |  |
-| -1 sent, no return |  | choice | The building to be raided is gone and a cancel was sent, but the code keeps going instead of stopping. |  |
+| -1 sent, no return |  | choice | The building to be raided is gone and a cancel was sent, but the code keeps going. |  |
 | 0 Requested | `0` | final | The Razzia (raid) is requested to start almost immediately. pending_command_id holds the id of the state 0 command. |  |
 
 ## Transitions

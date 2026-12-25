@@ -61,7 +61,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Created |  | initial | Record allocated. he_InitSchutzgeld sets pending_command_id to -1 and, unless flag 4 is set, starts the action. |  |
 | 1 Send collector | `1` | normal | The demand has been started. On the next call the collector is bound to the target building and sent there. |  |
-| 2 Walk to building and demand | `2` | normal | The collector walks to the building. Once he has arrived the demand is made and the owner's answer is requested. |  |
+| 2 Walk to building and demand | `2` | normal | The collector walks to the building. On arrival the demand is made and the owner's answer requested. |  |
 | 3 Wait for answer | `3` | normal | Runs again when +0x52 is due: 2 to 17 minutes for a computer owner, 3 hours or the dialog answer for a human owner. | [Schutzgeld answer field (f_b8)](action-schutzgeld-answer.md) |
 | 4 Protection period or leave | `4` | normal | Due after 0x30 hours when paid, after 5 minutes otherwise. |  |
 | -1 / -2 Cleanup | `-1` | normal | The demand is over or was aborted. The next call lifts the building's protection bit if this record set it and frees the record. |  |
@@ -138,7 +138,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Schutzgeld answer field (f_b8)](action-schutzgeld-answer.md): The answer to a protection money demand, kept in f_b8 of the Schutzgeld action record. State 2 of the action writes it for computer owners, the owner's dialog action writes it for human owners, and state 3 and 4 read it. Kind 0x62 is HE_SCHUTZGELD (protection money) in he_ActionNames.
+- [Schutzgeld answer field (f_b8)](action-schutzgeld-answer.md): The answer to a protection money demand, kept in f_b8 of the Schutzgeld action record (kind 0x62, HE_SCHUTZGELD, protection money, in he_ActionNames). State 2 of the action writes it for computer owners, the owner's dialog action for human owners, and state 3 and 4 read it.
 
 ## Notes
 

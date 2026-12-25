@@ -185,7 +185,7 @@
     }
   ],
   "notes": [
-    "dd_UnlockDrawingBuffer clears the pixel pointer for modes 0 to 4 (dd_UnlockDrawingBuffer:14, reached by fall-through from the surface unlock), so 'unlocked' is the stored value 0 in every valid mode.",
+    "dd_UnlockDrawingBuffer clears the pixel pointer for modes 0 to 4 (dd_UnlockDrawingBuffer:14, reached by fall-through from the surface unlock), so 0 means 'unlocked' in every valid mode.",
     "A second lock call while locked is not guarded by these functions.",
     "All four functions are RELOC in GOLD; no GoldTL or GOLDDETL address is recorded for them."
   ]

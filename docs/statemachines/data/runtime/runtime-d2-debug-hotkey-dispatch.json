@@ -140,7 +140,7 @@
     {
       "id": "sit-toggle",
       "label": "Sit toggle",
-      "doc": "The A key flips the public office byte of the local player and makes the selected person change between sitting and standing.",
+      "doc": "The A key flips the local player's public office byte and makes the selected person switch between sitting and standing.",
       "kind": "choice",
       "machine": "runtime-debug-sit-toggle"
     },
@@ -451,13 +451,13 @@
     }
   ],
   "notes": [
-    "d2_DispatchDebugHotkey was SIZE_MISMATCH when this was read. The jump table (targets at 0x0053656c, index bytes at 0x005365a8) and every guard were read from the native code. The C source agrees with them.",
+    "d2_DispatchDebugHotkey was SIZE_MISMATCH when read. The jump table (targets at 0x0053656c, index bytes at 0x005365a8) and every guard were read from the native code and agree with the C source.",
     "The key letters assume a QWERTY layout. On a German keyboard the same scancodes carry the same letters for all keys used here.",
     "Byte +0x166 is the public office held (0 for none; +0x167 is the highest office so far, +0x168 the office applied for, +0x169 the guild office 0x1E..0x21). A toggles it on the local player, and D picks the first other office holder.",
     "No other machine models this function; debug-key-mode (game-rules) covers the caller gm_DispatchDebugMode.",
-    "gm_DispatchDebugMode (0x005365d0) belongs to another slice. It was only read far enough to see the call condition gm_CachedDebugMode == 2.",
+    "gm_DispatchDebugMode (0x005365d0) belongs to another slice and was only read for the call condition gm_CachedDebugMode == 2.",
     "The time offset in the two cutscene requests is gm_AddTime(time, 0, 0x1e, 0). gm_AddTime (GOLDTL 0x00500bb0, EXACT) takes hours, minutes and seconds of the game clock, so the cutscenes are stamped 30 game minutes ahead.",
-    "The key to handler mapping was read from the byte table at 0x005365a8 and the jump table at 0x0053656c, and every handler was compared with the C text. They agree.",
+    "The key to handler mapping was read from the byte table at 0x005365a8 and the jump table at 0x0053656c. Every handler agrees with the C text.",
     "The function does not clear io_LastKeyScancode (0x014cf950), but io_PollKeyboardInput sets it to 0 at the start of every input drain (0x004124b3, io_PollKeyboardInput:12), so a key stays set only until the next drain.",
     "Scancode letters are the DirectInput set 1 keys on a US layout. The key names are added here, the code only has the numbers.",
     "Record field +0x02 is the person kind (8 child of a family, 0x0A the town, see entity-kind-lifecycle) and +0x166 the public office. The purpose of +0x08, +0x09, +0x24, +0x50 and +0x5c is not named in the source. The meaning of action kinds 0x47 and 0x72 comes from the actions slice.",

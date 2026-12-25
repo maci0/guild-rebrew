@@ -55,7 +55,7 @@ stateDiagram-v2
 | Rejected (returns 0) |  | normal | The method is not a candidate this turn. |  |
 | Top-level call? |  | choice | Entry test: the method only starts from the right caller. A request code or parent method id that this callback does not serve is refused. |  |
 | Parent 0 or 0x3d? |  | choice | The method serves only itself (0x3d) and the top-level loop. |  |
-| Not kind 3? |  | choice | The method is not available to entity kind 3 (the meaning of kind 3 is not established; such entities have no residence and use flag bits at +0x1e8 instead). |  |
+| Not kind 3? |  | choice | The method is not available to entity kind 3 (meaning not established; such entities have no residence and use flag bits at +0x1e8 instead). |  |
 | Has stat 0xd? |  | choice | The actor needs stat 0xd, the skill of the graveyard trade. |  |
 | Graveyard found? |  | choice | The actor's graveyard building is found through the favor filter. |  |
 | Planner k has a plan? |  | choice | The four graveyard plans are tried in turn from a random start until one is feasible. |  |

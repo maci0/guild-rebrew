@@ -59,10 +59,10 @@ stateDiagram-v2
 | Common fields written |  | initial | extra = record + 0x1c, 0x1f bytes zeroed. |  |
 | 0x12c | `0x12c` | normal | Object 0x12c: three empty selections (-1) and a year stamp of last year. What the object is cannot be told from this file. |  |
 | 0x12d | `0x12d` | normal | Object 0x12d: four empty selections (-1). What the object is cannot be told from this file. |  |
-| 0xb8 | `0xb8` | normal | Object 0xb8 starts with the value 6 in its first data byte. The meaning of the 6 is unknown here. |  |
+| 0xb8 | `0xb8` | normal | Object 0xb8 starts with 6 in its first data byte, meaning unknown here. |  |
 | 0x134..0x136 Karren (cart) | `0x134` | normal | Small, medium and large cart. | [Karren (cart) object setup](gm-alloc-karren-spawn.md) |
-| 0x15e, 0x160 | `0x15e` | normal | Objects 0x15e and 0x160 start with 15 in their second data field. Both are market products in gm_ProducerInitDataTable, the meaning of the 15 is unknown here. |  |
-| 0x174, 0x176 | `0x174` | normal | Objects 0x174 and 0x176 start with 6 in their second data field. Both are market products in gm_ProducerInitDataTable, the meaning of the 6 is unknown here. |  |
+| 0x15e, 0x160 | `0x15e` | normal | Objects 0x15e and 0x160, both market products in gm_ProducerInitDataTable, start with 15 in their second data field. Its meaning is unknown here. |  |
+| 0x174, 0x176 | `0x174` | normal | Objects 0x174 and 0x176, both market products in gm_ProducerInitDataTable, start with 6 in their second data field. Its meaning is unknown here. |  |
 | 0x24b, 0x256, 0x266 | `0x24b` | normal | Objects 0x24b, 0x256 and 0x266 have their first two data fields cleared explicitly. |  |
 | default |  | normal | All other objects keep zeroed type data. |  |
 | Kind fix-up |  | choice | A last rule that depends on the prototype kind, not the type id. |  |
@@ -74,8 +74,8 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Common fields written | dispatch | `type == 0x12c` | 0x12c | The object is of type 0x12c and gets its empty selections and year stamp. | `f1c = -1`<br>`f20 = -1`<br>`f24 = -1`<br>`f28 = year - 1` |  | `gm_AllocObjekt:141` |
 | 1 | Common fields written | dispatch | `type == 0x12d` | 0x12d | The object is of type 0x12d and gets its empty selections. | `f1c = -1`<br>`f20 = -1`<br>`f24 = -1`<br>`f28 = -1` |  | `gm_AllocObjekt:147` |
-| 2 | Common fields written | dispatch | `type == 0xb8` | 0xb8 | The object is of type 0xb8 and starts with the value 6 in its first data byte (+0x1c). The meaning is unknown. | `f1c = 6` |  | `gm_AllocObjekt:153` |
-| 3 | Common fields written | dispatch | `type >= 0x134 && type <= 0x136` | 0x134..0x136 Karren (cart) | The object is a cart (Karren). It is tied to its building and gets a load object and, on clients, a visible model. | `f1c = building_id`<br>`f24 = 0` | `gm_ResolveParentEntity` `gm_ResolveEntityById` `gm_AllocObjekt` | `gm_AllocObjekt:156` |
+| 2 | Common fields written | dispatch | `type == 0xb8` | 0xb8 | The object is of type 0xb8 and starts with 6 in its first data byte (+0x1c), meaning unknown. | `f1c = 6` |  | `gm_AllocObjekt:153` |
+| 3 | Common fields written | dispatch | `type >= 0x134 && type <= 0x136` | 0x134..0x136 Karren (cart) | The object is a cart (Karren), tied to its building, with a load object and, on clients, a visible model. | `f1c = building_id`<br>`f24 = 0` | `gm_ResolveParentEntity` `gm_ResolveEntityById` `gm_AllocObjekt` | `gm_AllocObjekt:156` |
 | 4 | Common fields written | dispatch | `type == 0x15e \|\| type == 0x160` | 0x15e, 0x160 | The object is of type 0x15e or 0x160. | `f20 = 0xf` |  | `gm_AllocObjekt:300` |
 | 5 | Common fields written | dispatch | `type == 0x174 \|\| type == 0x176` | 0x174, 0x176 | The object is of type 0x174 or 0x176. | `f20 = 6` |  | `gm_AllocObjekt:304` |
 | 6 | Common fields written | dispatch | `type == 0x24b \|\| type == 0x256 \|\| type == 0x266` | 0x24b, 0x256, 0x266 | The object is of type 0x24b, 0x256 or 0x266. | `f1c = 0`<br>`f20 = 0` |  | `gm_AllocObjekt:308` |

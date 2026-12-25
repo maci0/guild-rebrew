@@ -24,8 +24,8 @@ Compare exact operands and literal payloads. Relocation masking, structural scor
 and matching symbol names can hide the wrong target. Resolve each module/VA
 identity; a shared spelling does not make two definitions interchangeable.
 
-Different file sizes count as differences. A same-offset score can fall when
-artificial filler or copied data is removed; that is not a reason to restore them.
+Different file sizes count as differences. Removing artificial filler or copied
+data can lower a same-offset score; that is not a reason to restore them.
 A residue count is not a count of independent semantic errors.
 
 ## Stack arithmetic

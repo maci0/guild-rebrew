@@ -4,7 +4,7 @@ Generated from [`data/actions/action-pacht.json`](../../data/actions/action-pach
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
 
-Action kind 103 (0x67). One day after creation it announces a building for Pacht (lease) to all player houses (text 0x11be with the minimum in f_b0), then at 13:30 of the next day collects up to eight candidate houses that can afford it and stages one packet (kind 0xa, code 0x22) that starts the bidding, and ends. Kind 0x67 is HE_PACHT (lease) in he_ActionNames.
+Action kind 103 (0x67), HE_PACHT (lease) in he_ActionNames. One day after creation it announces a building for Pacht (lease) to all player houses (text 0x11be with the minimum in f_b0), then at 13:30 of the next day collects up to eight candidate houses that can afford it, stages one packet (kind 0xa, code 0x22) that starts the bidding, and ends.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/action-pacht)
 
@@ -51,8 +51,8 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Created | start | `!suspended` | 0 Announce | Due time = now + 0x18 hours, hour 9, minute 0, cm_SendSetHE(0). |  | `gm_AddTime` `cm_SendSetHE` | `he_StartPacht:8` |
-| 1 | 0 Announce | tick | `suspended` | 0 Announce | The action is on hold (hold flag set), so nothing happens this tick. What sets the flag was not traced. |  |  | `0x00554bbb` |
-| 2 | 1 Collect bidders | tick | `suspended` | 1 Collect bidders | The action is on hold (hold flag set), so nothing happens this tick. What sets the flag was not traced. |  |  | `0x00554bbb` |
+| 1 | 0 Announce | tick | `suspended` | 0 Announce | The hold flag is set, so nothing happens this tick. What sets it was not traced. |  |  | `0x00554bbb` |
+| 2 | 1 Collect bidders | tick | `suspended` | 1 Collect bidders | The hold flag is set, so nothing happens this tick. What sets it was not traced. |  |  | `0x00554bbb` |
 | 3 | 0 Announce | tick | `!building_found` | -1 Ended | The building to be leased no longer exists, so there is no auction. cm_SendSetHE(-1). |  | `gm_StartFilteredEntitySearch` `cm_SendSetHE` | `0x00554e28` |
 | 4 | 0 Announce | tick | `building_found` | 1 Collect bidders | All player houses learn that the building is up for lease and can bid the next day. cm_SendSetHE(1); the returned command id goes to +0x84. | `announced = 1` | `gm_StartFilteredEntitySearch` `io_FormatTextBuffer` `he_PostEntityMessage` `cm_SendSetHE` | `0x00554ea0` |
 | 5 | 1 Collect bidders | tick |  | -1 Ended | Packet only when at least one bidder was found (0x00554d0e). Due time = now + 0x18 hours, cm_SendSetHE(-1). | `auction_staged = bidders > 0` | `gm_AccumulateTyped2` `gm_AddTime` `cm_EnqueueStagedPacket` `cm_SendSetHE` | `0x00554df5` |
@@ -87,7 +87,7 @@ stateDiagram-v2
 
 ## Notes
 
-- cm_SendSetHE(n, action) queues client packet 0x1d with the new state, the three timestamps and the payload at +0xac. This machine shows the state as changed at once; in the game it changes when that queued command is applied (the applying code is outside these files).
+- cm_SendSetHE(n, action) queues client packet 0x1d with the new state, the three timestamps and the payload at +0xac. This machine changes the state at once; in the game it changes when that queued command is applied (by code outside these files).
 - he_RunPacht has 826 bytes in all three editions; states, guards and state writes were read from GOLDTL 0x00554b90. The C body agrees with the native control flow.
 - The function does not test pending_command_id, although it stores the command id of cm_SendSetHE there.
 - The function writes -1 itself; the cancel event stands for an outside writer of -1. -2 is not handled.

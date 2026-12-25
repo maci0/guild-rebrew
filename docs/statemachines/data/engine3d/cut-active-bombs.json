@@ -75,7 +75,7 @@
       "calls": [
         "d3_CreateSceneModelObject"
       ],
-      "doc": "A bomb model is created at the given place in the first free slot and the current tick is stored as fuse start.",
+      "doc": "The first free slot gets a bomb model at the given place, with the current tick stored as fuse start.",
       "src": "d3_SpawnBombObject:11"
     },
     {

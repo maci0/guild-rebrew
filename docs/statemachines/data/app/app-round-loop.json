@@ -136,7 +136,7 @@
     {
       "id": "find-player",
       "label": "Find local player slot",
-      "doc": "The game looks for the character slot of the local player. gm_LocalPlayerSlot advances to the next slot of kind 6 below 0x300.",
+      "doc": "The game looks for the local player's character slot. gm_LocalPlayerSlot advances to the next slot of kind 6 below 0x300.",
       "kind": "choice"
     },
     {

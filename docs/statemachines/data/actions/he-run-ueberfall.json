@@ -175,7 +175,7 @@
       "calls": [
         "cm_SendSetHE"
       ],
-      "doc": "None of the assigned raiders exists any more, so the ambush is called off. No raider resolves: cm_SendSetHE(-1), +0xe4 = 0.",
+      "doc": "None of the assigned raiders resolves any more, so the ambush is called off: cm_SendSetHE(-1), +0xe4 = 0.",
       "src": "0x0056b835"
     },
     {
@@ -188,7 +188,7 @@
         "ch_StartMovement",
         "gm_AddTime"
       ],
-      "doc": "The raiders are committed to the ambush and walk out to the ambush point. With authority every raider gets the action slot and walks to the point (tag \"Ueberfall\"); +0xe4 = average of the raiders' level byte. Due = now + 30 minutes. action_state is incremented directly.",
+      "doc": "The raiders are committed and walk out to the ambush point. With authority every raider gets the action slot and walks to the point (tag \"Ueberfall\"); +0xe4 = average of the raiders' level byte. Due = now + 30 minutes. action_state is incremented directly.",
       "src": "0x0056b81d"
     },
     {
@@ -221,7 +221,7 @@
         "he_FreeAction"
       ],
       "src": "0x0056bb65",
-      "doc": "The band would strike but its home building is gone, so the ambush is dropped on the spot. The record is freed directly: the raiders are neither sent home nor released from their action slots."
+      "doc": "The band would strike but its home building is gone, so the ambush is dropped. The record is freed directly: the raiders are neither sent home nor released from their action slots."
     },
     {
       "from": "s1",
@@ -267,7 +267,7 @@
         "cm_GetCommandResult",
         "gm_AddTime"
       ],
-      "doc": "The fight scene was created and is now running. +0xe0 = cutscene id from the result, due = now + 1 minute.",
+      "doc": "The fight scene is running. +0xe0 = cutscene id from the result, due = now + 1 minute.",
       "src": "0x0056be31"
     },
     {

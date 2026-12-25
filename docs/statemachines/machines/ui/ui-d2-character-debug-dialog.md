@@ -47,7 +47,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not open | open |  | Buttons shown | The game calls the function, which starts this dialog. | `last_action = 0` | `d2_LoadForm` `d2_GetWindowListItem` `d2_CenterDialogWindows` | `d2_RunCharacterDebugDialog:35` |
-| 1 | Buttons shown | click-kill |  | Closed | The kill button takes 2000 health from the character, which is meant to kill it, and closes the box. | `last_action = 1` | `gm_ApplyEntityHealthDelta` | `d2_RunCharacterDebugDialog:46` |
+| 1 | Buttons shown | click-kill |  | Closed | The kill button takes 2000 health from the character, meant to kill it, and closes the box. | `last_action = 1` | `gm_ApplyEntityHealthDelta` | `d2_RunCharacterDebugDialog:46` |
 | 2 | Buttons shown | click-show |  | Buttons shown | Hides and shows the form. No other call remains in the body. |  | `d2_SetFormVisibility` | `d2_RunCharacterDebugDialog:50` |
 | 3 | Buttons shown | click-marriage | `!married && target_picked` | Buttons shown | Picker filter 0x5409 when the character's gender byte is nonzero, 0x540a when it is 0 (which value is male was not traced). Writes each partner's id into the other's field 0x5c. | `last_action = 2` | `d2_OpenTargetPicker` `cm_SendLogAction` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `cm_SendTraceEnd` | `d2_RunCharacterDebugDialog:58` |
 | 4 | Buttons shown | click-marriage |  | Buttons shown | The character is already married or no partner was picked, so nothing is sent. |  | `d2_SetFormVisibility` | `d2_RunCharacterDebugDialog:55` |

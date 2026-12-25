@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 895 520" width="895" height="520" role="img" aria-labelledby="t d" data-machine="ls-net-sync-flags" data-key="c7250ceb4e22" data-body="0 74 895 446">
-<title id="t">Client network sync flags (nt_NetSyncFlags)</title><desc id="d">A bit set on the client that the server controls with commands. During a network start it tells the client its role and when to go. During play one bit says whether this client is the first in the server's list at the last round end.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 895 520" width="895" height="520" role="img" aria-labelledby="t d" data-machine="ls-net-sync-flags" data-key="4b3938a92222" data-body="0 74 895 446">
+<title id="t">Client network sync flags (nt_NetSyncFlags)</title><desc id="d">A client bit set the server controls with commands. During a network start it tells the client its role and when to go. During play one bit says whether this client was first in the server's list at the last round end.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

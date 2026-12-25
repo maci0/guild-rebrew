@@ -50,7 +50,7 @@ stateDiagram-v2
 | Not this entity's turn |  | initial | The callback has not been evaluated for this entity in the current AI turn. |  |
 | Is this entity ours to run? |  | choice | Only computer-run kinds take turns. In multiplayer each machine runs only the entities whose id falls on its shard. |  |
 | Flags 0x3000 clear? |  | choice | Entities with either bit set at +0x1cc take no decisions (the bits' names are not established; the scheduler also uses them to select entities for the wound healing step on +0x24). |  |
-| Hire missing Meisters |  | choice | All 0x100 building records are scanned for workshops of the entity that no entity of kind 1 or 2 is linked to through its +0x16c pointer; the hiring log text calls the missing person the Meister. |  |
+| Hire missing Meisters |  | choice | All 0x100 building records are scanned for workshops of the entity without a kind 1 or 2 entity linked through its +0x16c pointer; the hiring log text calls the missing person the Meister. |  |
 | Alive? |  | choice | A dead entity (health 0) manages its workshops no further and takes no action. |  |
 | Update feud target |  | choice | The entity reviews whom it is feuding with. The result is published in g_6f0468 (ai_FeudTargetEntity) for the pick callbacks of this turn. | [Computer character feud (Fehde) life cycle](ai-entity-feud.md) |
 | Select a method |  | choice | Unless the entity is busy, every registered method is scored and its pick callback asked. The best one and its request records are stored on the entity. |  |
@@ -66,7 +66,7 @@ stateDiagram-v2
 | 3 | Flags 0x3000 clear? | automatic | `flags_3000` | Not this entity's turn | The entity is excluded from decisions. |  |  | `ai_UpdateEntityTurn:19` |
 | 4 | Flags 0x3000 clear? | automatic |  | Hire missing Meisters | Neither of the two bits that exclude a character from decisions is set, so it first looks whether one of its workshops lacks a Meister (workshop manager). |  |  | `ai_UpdateEntityTurn:21` |
 | 5 | Hire missing Meisters | automatic |  | Alive? | For each unmanned workshop a Meister is requested with the two prototype values at +0x230 and +0x223. The log line '%s stellt Meister fuer '%s' ein' (hires a Meister for) is formatted but not shown. | `hired = unmanned` | `gm_GetBuildingTypeCategory` `cm_RequestAssignWorker` | `ai_UpdateEntityTurn:54` |
-| 6 | Alive? | automatic | `health <= 0` | Not this entity's turn | The character is dead, so it feuds with nobody and plans no deed. Missing masters were still requested before this test. |  |  | `ai_UpdateEntityTurn:70` |
+| 6 | Alive? | automatic | `health <= 0` | Not this entity's turn | The character is dead, so it feuds with nobody and plans no deed. Missing masters were still requested before. |  |  | `ai_UpdateEntityTurn:70` |
 | 7 | Alive? | automatic |  | Update feud target | The entity lives and reviews its feud. |  | `ai_UpdateEntityFeud` | `ai_UpdateEntityTurn:72` |
 | 8 | Update feud target | automatic |  | Select a method | With the feud target known the action candidates are rebuilt. |  | `ai_BuildActionCandidates` | `ai_UpdateEntityTurn:73` |
 | 9 | Select a method | automatic | `busy != 0` | Not this entity's turn | The entity is busy with something, so no method is scored at all. The feud global is cleared. |  |  | `ai_UpdateEntityTurn:75` |

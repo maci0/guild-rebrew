@@ -68,7 +68,7 @@
       "role": "input",
       "type": "int",
       "init": 0,
-      "doc": "Return value of the start routine: the id of the method to execute now. It can differ from the rated method when a prerequisite has to be done first. 0 means no plan.",
+      "doc": "Return value of the start routine: the id of the method to execute now, not the rated method when a prerequisite has to be done first. 0 means no plan.",
       "min": 0,
       "max": 72
     },

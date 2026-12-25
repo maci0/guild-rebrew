@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1795 1288" width="1795" height="1288" role="img" aria-labelledby="t d" data-machine="map-engine3d-objects" data-key="d0a0a10673c0" data-body="0 74 1795 1214">
-<title id="t">Scene objects</title><desc id="d">Scene objects: the 16 machines of this part of the game and what activates them. Game code creates, changes or removes a 3D object, and the matching machine takes over.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1795 1288" width="1795" height="1288" role="img" aria-labelledby="t d" data-machine="map-engine3d-objects" data-key="af011d5e2150" data-body="0 74 1795 1214">
+<title id="t">Scene objects</title><desc id="d">Scene objects: the 16 machines of this part and what activates them. Game code creates, changes or removes a 3D object, and the matching machine takes over.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

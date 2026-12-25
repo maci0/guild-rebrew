@@ -32,7 +32,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "The entity is blackmailing someone: flag 0x100 at +0x1c8 is set and an active action 0x45 (HE_ERPRESSUNG) names it as the blackmailer. The record of the victim (rec.ptr) is available."
+      "doc": "The entity is blackmailing someone: flag 0x100 at +0x1c8 is set and an active action 0x45 (HE_ERPRESSUNG) names it as the blackmailer. The victim's record (rec.ptr) is available."
     },
     {
       "name": "n1",

@@ -4,7 +4,7 @@ Generated from [`data/actions/he-update-tutorial-event.json`](../../data/actions
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
 
-Action kind 135. Opens the tutorial main dialog, runs the tutorial step machine of the UI until it reports the end, then cleans up and leaves the game loop. The handler only works while the world HUD is active.
+Action kind 135. Opens the tutorial main dialog, runs the UI's tutorial step machine until it reports the end, then cleans up and leaves the game loop. The handler only works while the world HUD is active.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/he-update-tutorial-event)
 
@@ -54,7 +54,7 @@ stateDiagram-v2
 | 0 | Created | start | `bind_failed` | Freed | Tutorial mode is not active, so the tutorial UI cannot take the record and it is discarded. |  | `d2_BindTutorialAction` `he_FreeAction` | `he_StartTutorialEvent:4` |
 | 1 | Created | start |  | 0 Open tutorial dialog | Tutorial mode is active: the tutorial UI stores this record and the tutorial can start. |  | `d2_BindTutorialAction` | `he_StartTutorialEvent:7` |
 | 2 | 0 Open tutorial dialog | step | `!in_hud` | 0 Open tutorial dialog | The player is not in the world view, so the tutorial dialog is not opened yet. |  |  | `he_UpdateTutorialEvent:3` |
-| 3 | 0 Open tutorial dialog | step | `open_ret` | 2 Clean up and exit | The tutorial main dialog could not be opened (no bound action, popup already open, or popup creation failed), so no lessons are run and the tutorial is closed. action_state = (ret != 0) + 1, here 2. |  | `d2_OpenTutorialMainDialog` | `he_UpdateTutorialEvent:18` |
+| 3 | 0 Open tutorial dialog | step | `open_ret` | 2 Clean up and exit | The tutorial main dialog could not be opened (no bound action, popup already open, or popup creation failed), so the tutorial is closed without lessons. action_state = (ret != 0) + 1, here 2. |  | `d2_OpenTutorialMainDialog` | `he_UpdateTutorialEvent:18` |
 | 4 | 0 Open tutorial dialog | step |  | 1 Run tutorial steps | The tutorial main dialog is open and centred, and the guided tutorial steps begin. |  | `d2_OpenTutorialMainDialog` | `he_UpdateTutorialEvent:18` |
 | 5 | 1 Run tutorial steps | step | `!in_hud` | 1 Run tutorial steps | The player is not in the world view, so no tutorial step runs. |  |  | `he_UpdateTutorialEvent:3` |
 | 6 | 1 Run tutorial steps | step | `!tutorial_done` | 1 Run tutorial steps | The tutorial lesson is still in progress. |  | `d2_StepTutorialStateMachine` | `he_UpdateTutorialEvent:13` |

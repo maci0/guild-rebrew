@@ -679,7 +679,6 @@ char d3_UpdateNodeShadowMap(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other,
 end:
 	return 0;
 }
-/* Layout scaffolding: shifts the next source object to its reference
- * VA. 0x90 filler, not reconstruction. Layout filler only. */
+/* Layout filler only (0x90), not reconstruction: shifts the next source object to its reference VA. */
 #pragma data_seg(".text")
 #endif

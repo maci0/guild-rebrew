@@ -40,7 +40,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Main menu |  | initial | The menu backdrop (resource 0x797) is shown. |  |
-| Player count dialog |  | normal | The player chooses the number of players, 2 to 8, in Menu\CHOOSE_PLAYERCOUNT; the value is stored in gm_PlayerCount on accept. |  |
+| Player count dialog |  | normal | The player chooses 2 to 8 players in Menu\CHOOSE_PLAYERCOUNT; accepting stores the number in gm_PlayerCount. |  |
 | City choice (local session) |  | normal | The city map list is open for a local session. | [New game: choose city](ui-d2-choose-city-dialog.md) |
 | City choice (single player) |  | normal | The city map list is open for a single player game. gm_ClientModeFlags is 0 and the player count is 1. | [New game: choose city](ui-d2-choose-city-dialog.md) |
 | Game setup continues |  | final | A city is chosen. The caller goes on with the next setup step. |  |

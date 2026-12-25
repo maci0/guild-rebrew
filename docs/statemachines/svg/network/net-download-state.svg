@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 774 844" width="774" height="844" role="img" aria-labelledby="t d" data-machine="net-download-state" data-key="703b0bc54731" data-body="0 74 774 770">
-<title id="t">Server download state (DOWNLOAD_STATE)</title><desc id="d">The server's buffer for the savegame that travels from the host through the server to the other clients. srv_LoadBuf fills it from the host's upload, srv_RecvGame parses it, the send loop of ServerMainThread reads it for each client and then frees it.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 774 844" width="774" height="844" role="img" aria-labelledby="t d" data-machine="net-download-state" data-key="4ca30669d45f" data-body="0 74 774 770">
+<title id="t">Server download state (DOWNLOAD_STATE)</title><desc id="d">The server's buffer for the savegame travelling from the host to the other clients. srv_LoadBuf fills it from the host's upload, srv_RecvGame parses it, the send loop of ServerMainThread reads it for each client and then frees it.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

@@ -140,7 +140,7 @@
         "widgets = 0"
       ],
       "src": "0x005b8116",
-      "doc": "The mercenary left and a new hiring is already under way. The widgets of a row whose entity changed are destroyed in the diff pass at 0x005b7f29."
+      "doc": "The mercenary left and a new hiring is already under way. The diff pass at 0x005b7f29 destroys the widgets of a row whose entity changed."
     },
     {
       "from": "staffed",
@@ -160,6 +160,6 @@
   ],
   "notes": [
     "Read from the GOLDTL decompile of 0x005b7880 plus the call and branch addresses of 0x005b7e7f to 0x005b8252. The state byte writes are at row offset +0x20: 1 after the gauge is created, 2 on the pending path, 0 on the empty path.",
-    "The refill keeps an entity in the row it already had and puts a new entity into the first free row."
+    "The refill keeps an entity in its row and puts a new entity into the first free row."
   ]
 }

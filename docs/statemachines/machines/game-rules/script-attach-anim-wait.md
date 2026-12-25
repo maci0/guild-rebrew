@@ -4,7 +4,7 @@ Generated from [`data/game-rules/script-attach-anim-wait.json`](../../data/game-
 
 [Atlas](../../README.md) / [game-rules](README.md) / [All systems of the game](../app/game-systems.md) / [Game rules overview](game-rules-overview.md) / [Missions, scripts and debug keys](map-game-rules-missions.md)
 
-The scene script commands AttachAnim and AttachAnimLooped start an animation on a character. In blocking script mode the script then sleeps and the same function is called again as a poll until none of the character's three animation slots is busy.
+The scene script commands AttachAnim and AttachAnimLooped start an animation on a character. In blocking script mode the script then sleeps and the same function is polled until none of the character's three animation slots is busy.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/script-attach-anim-wait)
 

@@ -506,12 +506,10 @@ char d3_CreateGraphicsDevice(int hwnd, INDEXFN indexCallback, unsigned char wind
 			}
 		}
 #else
-		/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
-		 * destination boundary, then dwords, then the tail. Inputs: edi
-		 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and edi;
-		 * the compiler saves the ebx, esi and edi it sees used. Asm because the
-		 * original likely used an inline asm copy macro, and no MSVC 6 memcpy
-		 * spelling emits this sequence (docs/handwritten-asm.md). */
+		/* Block copy: copies ebx bytes from esi to edi, bytewise up to a 4-byte destination
+		 * boundary, then dwords, then the tail. Clobbers ebx, ecx, esi and edi; the compiler saves
+		 * the ebx, esi and edi it sees used. Asm because the original likely used an inline asm
+		 * copy macro, and no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
 		/* clang-format off */
 		__asm {
 			mov edi, offset d3d_DeviceCaps ; edi = destination
@@ -548,12 +546,10 @@ char d3_CreateGraphicsDevice(int hwnd, INDEXFN indexCallback, unsigned char wind
 			}
 		}
 #else
-		/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
-		 * destination boundary, then dwords, then the tail. Inputs: edi
-		 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and edi;
-		 * the compiler saves the ebx, esi and edi it sees used. Asm because the
-		 * original likely used an inline asm copy macro, and no MSVC 6 memcpy
-		 * spelling emits this sequence (docs/handwritten-asm.md). */
+		/* Block copy: copies ebx bytes from esi to edi, bytewise up to a 4-byte destination
+		 * boundary, then dwords, then the tail. Clobbers ebx, ecx, esi and edi; the compiler saves
+		 * the ebx, esi and edi it sees used. Asm because the original likely used an inline asm
+		 * copy macro, and no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
 		/* clang-format off */
 		__asm {
 			mov edi, offset d3_ScreenWidth ; edi = destination
@@ -1135,12 +1131,10 @@ void gfx_UnpackPixelRgb(int pixel, unsigned char* out1, unsigned char* out2, uns
 		red = 0;
 		green = 0;
 		blue = 0;
-		/* Splits the RGB565 pixel in bits into 5-bit red, 6-bit green and
-		 * 5-bit blue. Input: bits. Outputs: red, green, blue (unscaled).
-		 * pusha/popa (assembled as 16-bit pushaw/popaw) save and restore
-		 * ax, bx and the other word registers around the eax/ebx scratch
-		 * use. Asm because the original was written this way: the 16-bit
-		 * register math and pushaw/popaw have no C spelling. */
+		/* Splits the RGB565 pixel in bits into 5-bit red, 6-bit green and 5-bit blue. Outputs: red,
+		 * green, blue (unscaled). pusha/popa (assembled as 16-bit pushaw/popaw) save and restore
+		 * ax, bx and the other word registers around the eax/ebx scratch use. Asm because the
+		 * original was: the 16-bit register math and pushaw/popaw have no C spelling. */
 		/* clang-format off */
 		__asm {
 			pusha                  ; save the word registers (pushaw)
@@ -1175,9 +1169,8 @@ void gfx_UnpackPixelRgb(int pixel, unsigned char* out1, unsigned char* out2, uns
 		red = 0;
 		green = 0;
 		blue = 0;
-		/* Splits the X1R5G5B5 pixel in bits into three 5-bit channels.
-		 * Input: bits. Outputs: red, green, blue (unscaled). Registers
-		 * and the reason for asm as in the RGB565 block above. */
+		/* Splits the X1R5G5B5 pixel in bits into three 5-bit channels. Outputs: red, green, blue
+		 * (unscaled). Registers and the reason for asm as in the RGB565 block above. */
 		/* clang-format off */
 		__asm {
 			pusha                  ; save the word registers (pushaw)

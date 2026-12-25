@@ -60,7 +60,7 @@ stateDiagram-v2
 | Group handling |  | normal | The command belongs to an all-or-nothing group, which is held until complete and then judged. | [Command group hold and all-or-nothing check](cm-command-group-check.md) |
 | Moved to free list |  | choice | The command is taken out of the queue to be executed. |  |
 | Type 0x6a or above |  | normal | A packet with an unknown command id, from a broken or tampered client. It is ignored. Logs 'Command-Type out of Range!'. Nothing is sent. |  |
-| Dispatch by id |  | normal | The server applies the command to its own copy of the world. This is the authoritative decision whether the player's action is allowed. cm_CommandDispatchTable[type](pkt, 0). | [Command id dispatch (client and server tables)](cm-command-dispatch.md) |
+| Dispatch by id |  | normal | The server applies the command to its own copy of the world, which decides authoritatively whether the player's action is allowed. cm_CommandDispatchTable[type](pkt, 0). | [Command id dispatch (client and server tables)](cm-command-dispatch.md) |
 | Handler returned |  | choice | The handler has said yes or no. |  |
 | Sync packet stored, not relayed |  | normal | The player reported 'I am in sync'. The server remembers it per player and tells nobody. Command 0x20 sub type 0xe is copied to the sender's slot at +0x264154 (0x99 bytes). |  |
 | Relayed to all clients |  | normal | The action is allowed. Every player, the sender included, receives the command and applies it. The sender gets the packet with its handle. Field +4 is then set to -1 and every other active slot gets that copy. |  |
@@ -123,7 +123,7 @@ stateDiagram-v2
 
 - A failed srv_PutConnSCommand makes the function return -1 at once (cm_ProcessCommandQueue:91,100,117).
 - SERVERDE indexes the per slot queue tables by slot number instead of walking a pointer (cm_ProcessCommandQueue:18-26). The logic is the same.
-- The server passes a null result pointer, so handlers never write a status record there. The client that issued the command runs the same command again when it comes back and fills its own status slot.
+- The server passes a null result pointer, so handlers never write a status record there. The client that issued the command runs it again when it comes back and fills its own status slot.
 - Unlike the client walker, the server does not test fragment chains here.
 - The dispatch table cm_CommandDispatchTable has 106 entries (types 0 to 0x69). The handlers belong to the command slice.
 - held is a local that starts at 0 for every slot and every call, so a group whose end marker has not arrived is examined again on the next call.

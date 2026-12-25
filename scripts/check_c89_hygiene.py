@@ -73,9 +73,8 @@ def load_type_bound_paths(root: Path) -> set[Path]:
     """Return resolved paths referenced by ``rebrew-types.toml`` or included by them.
 
     A missing store means no type-bound files. An unreadable or malformed
-    store raises instead of returning an empty set: an empty set would
-    treat every type-bound file as actionable, so ``--apply`` would rewrite
-    it and trigger stale-type-evidence warnings.
+    store raises: with an empty set ``--apply`` would rewrite every
+    type-bound file and trigger stale-type-evidence warnings.
     """
     types_toml = root / "rebrew-types.toml"
     bound: set[Path] = set()
@@ -247,14 +246,13 @@ def _collect_files(paths: list[str], root: Path) -> tuple[list[Path], list[str]]
     Default scope is ``src/`` plus ``stubs/`` (project-owned C): vendored
     ``references/`` stays out unless explicitly wanted, so upstream zlib
     trailing whitespace cannot fail the gate. Missing default dirs are
-    skipped; an explicitly wanted path must exist.
+    skipped.
 
     Returns ``(files, missing)``: ``missing`` names explicitly wanted
-    paths that do not exist or contribute no scannable file. A wanted
-    path that contributes nothing must fail closed; scanning zero files
-    and passing is a silent skip (the hook selects ``rebrew-types.toml``
-    to trigger a whole-tree rescan, so with ``pass_filenames: false``
-    it is never passed here -- an explicit one must not read as clean).
+    paths that do not exist or contribute no scannable file. Those must fail
+    closed, including an explicit ``rebrew-types.toml``: the hook selects it
+    only to trigger a whole-tree rescan and, with ``pass_filenames: false``,
+    never passes it here.
     """
     if not paths:
         targets = [(root / d) for d in DEFAULT_SCAN_DIRS if (root / d).is_dir()]
@@ -280,11 +278,9 @@ def _collect_files(paths: list[str], root: Path) -> tuple[list[Path], list[str]]
                     files.append(p)
     missing = [str(t) for t in targets if paths and not t.exists()]
     if paths:
-        # An existing wanted file with a non-scannable suffix is a zero
-        # scan: fail closed naming it instead of passing clean. The one
-        # intentional exclusion -- a generated library header -- stays
-        # excluded on purpose (see _is_library_header); it is scannable
-        # by suffix, just not by policy, so it does not fail here.
+        # A wanted file with a non-scannable suffix fails closed and is named.
+        # A generated library header, excluded on purpose (see
+        # _is_library_header), is scannable by suffix and does not fail here.
         missing.extend(str(t) for t in targets if t.is_file() and t.suffix not in SCAN_SUFFIXES)
     return files, missing
 
@@ -325,9 +321,8 @@ def main(argv: list[str] | None = None) -> int:
     files, missing = _collect_files(args.paths, root)
     if missing:
         for rel in missing:
-            # Nonexistent and non-scannable both fail closed; name the
-            # non-scannable case so a .toml trigger reads as a caller
-            # mistake, not a missing file.
+            # Both fail closed; name the non-scannable case so a .toml
+            # trigger reads as a caller mistake, not a missing file.
             reason = (
                 "wanted path missing -- not scanned"
                 if not Path(rel).exists()

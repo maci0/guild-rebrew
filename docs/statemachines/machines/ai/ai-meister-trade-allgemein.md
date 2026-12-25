@@ -73,7 +73,7 @@ stateDiagram-v2
 | Route other store goods |  | normal | Store goods found in neither goods table are loaded onto the cart as sale lines while fewer than 3 exist. An emptied lane is cleared with cm_RequestClearLagerslot. |  |
 | Load staged sell quantities |  | normal | Goods plan sell quantities (+0x44), then resource request sell quantities (+0x18). A resource good without a city holder is sold directly. The limit of 3 sale lines is checked only before each goods plan or request (0x48c164, 0x48c370), not inside a plan's lane loop, so one plan can add more lines. | [Goods plan sell quantity (+0x44)](ai-meister-trade-sell-quantity.md) |
 | List purchases |  | normal | Resource requests with requested (+0x14) != 0 and a supplier become purchase lines, at most 3. requested is zeroed. |  |
-| Anything to send? |  | choice | The cart has been filled and its purchases listed. A trip is only worth sending when there is at least one line. | [Trade message gate and per tick counter](ai-meister-trade-dispatch-counter.md) |
+| Anything to send? |  | choice | The cart has been filled and its purchases listed. A trip is sent only with at least one line. | [Trade message gate and per tick counter](ai-meister-trade-dispatch-counter.md) |
 | Send kind 0x0b trade message |  | normal | The cart leaves on a trade trip (Handelsroute) with up to three goods to sell and three to buy. Entry: `msg_type = 0x0b`, `dispatched++`. |  |
 
 ## Transitions

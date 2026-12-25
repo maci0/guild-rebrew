@@ -4,7 +4,7 @@ Generated from [`data/engine3d/dd-gold-display-mode-setup.json`](../../data/engi
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Display device and options](map-engine3d-device.md)
 
-GOLD sets up the screen once at 3D engine start: it picks a plain GDI window, a DirectDraw window or exclusive fullscreen, creates the surfaces for that choice and works out the pixel layout. Any hard failure releases what was created and the start of the engine fails.
+GOLD sets up the screen once at 3D engine start: it picks a plain GDI window, a DirectDraw window or exclusive fullscreen, creates its surfaces and works out the pixel layout. Any hard failure releases what was created and the engine start fails.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/dd-gold-display-mode-setup)
 
@@ -55,8 +55,8 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| No screen |  | initial | No display mode is active. This is the state before the first setup and after a failed one. |  |
-| Check the machine |  | choice | The size and mode are stored and the surface fields cleared. The processor is checked and the letter lookup table of the glyph renderer is built. |  |
+| No screen |  | initial | No display mode is active: the state before the first setup and after a failed one. |  |
+| Check the machine |  | choice | The size and mode are stored, the surface fields cleared, the processor checked and the glyph renderer's letter lookup table built. |  |
 | GDI window | `0` | choice | Mode 0: the picture is a DIB section in memory that Windows copies to the window. |  |
 | DirectDraw window | `1, 2` | choice | Modes 1 and 2: the game shares the desktop and draws to a hidden surface of the window size. |  |
 | Exclusive fullscreen | `3, 4` | choice | Modes 3 and 4: the game owns the screen and changes the monitor resolution. |  |

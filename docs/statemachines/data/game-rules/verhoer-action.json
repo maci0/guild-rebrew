@@ -5,7 +5,7 @@
   "parent": "privilege-dispatch",
   "subsystem": "game-rules",
   "kind": "sequence",
-  "summary": "gm_HandleVerhoer lets an office holder order a Verhoer (interrogation) of another office holder. It costs 8 action points (entity value +0x194), sends an office command that removes the target from his office seat, and marks the privilege as used for this round (mask 0x40000 of +0x1cc).",
+  "summary": "gm_HandleVerhoer lets an office holder order a Verhoer (interrogation) of another. It costs 8 action points (entity value +0x194), sends an office command that removes the target from his office seat, and marks the privilege as used this round (mask 0x40000 of +0x1cc).",
   "stateVar": "entity + 0x1cc & 0x40000",
   "sources": [
     {
@@ -270,7 +270,7 @@
         "he_PostEntityMessage"
       ],
       "returns": "0x10",
-      "doc": "The AI person orders the interrogation: the office command removes the target from his seat, 8 points are paid and the round flag is set. A target of kind 6 or 7 is told by message 0x1e10.",
+      "doc": "The AI person orders the interrogation: the office command unseats the target, 8 points are paid and the round flag is set. A target of kind 6 or 7 is told by message 0x1e10.",
       "src": "gm_HandleVerhoer:38"
     },
     {
@@ -366,7 +366,7 @@
         "d2_DestroyForm"
       ],
       "returns": "0x91",
-      "doc": "The player confirms and can afford it: the office command removes the target from his seat, 8 points are paid, the round flag is set and the game waits for the flag change before the dialog closes. A target of kind 6 or 7 gets message 0x1e10.",
+      "doc": "The player confirms and can afford it: the office command unseats the target, 8 points are paid, the round flag is set and the game waits for the flag change before the dialog closes. A target of kind 6 or 7 gets message 0x1e10.",
       "src": "gm_HandleVerhoer:74"
     },
     {
@@ -405,7 +405,7 @@
     }
   ],
   "notes": [
-    "The caller is the wrapper gm_DispatchVerhoerAction (privilege table index 50), which is documented with privilege-dispatch.",
+    "The caller is the wrapper gm_DispatchVerhoerAction (privilege table index 50), documented with privilege-dispatch.",
     "The player branch looks the office up from the picked person without testing that the person holds an office.",
     "The source names the cost call gm_ModifyHealth, but the command changes the action points at +0x194, the field the AI branch tests against 8 first.",
     "gm_HandleVerhoerPrivilege tests flag 0x40000 at +0x1c8, while this function sets 0x40000 at +0x1cc. Both offsets are as written in the source.",

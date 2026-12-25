@@ -185,7 +185,7 @@
       "id": "c-home",
       "label": "Has residence or is kind 3?",
       "kind": "choice",
-      "doc": "Bribing is done from the residence with object 0x14. Actors without a residence get one first; entity kind 3 (the meaning of kind 3 is not established; such entities have no residence and use flag bits at +0x1e8 instead) needs mask 2 instead."
+      "doc": "Bribing is done from the residence with object 0x14. Actors without a residence get one first; entity kind 3 (meaning not established; such entities have no residence and use flag bits at +0x1e8) needs mask 2 instead."
     },
     {
       "id": "c-sub",

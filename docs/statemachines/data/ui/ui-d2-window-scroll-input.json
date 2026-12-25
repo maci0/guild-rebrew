@@ -5,7 +5,7 @@
   "parent": "map-ui-widgets",
   "subsystem": "ui",
   "kind": "dispatcher",
-  "summary": "Turns the two scroll arrow buttons of a list window and the mouse wheel into scroll steps of one line.",
+  "summary": "Turns a list window's two scroll arrow buttons and the mouse wheel into scroll steps of one line.",
   "sources": [
     {
       "function": "d2_UpdateMouseHoverAndScroll",

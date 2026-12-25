@@ -150,13 +150,13 @@
     {
       "id": "ui-d2-create-player-wizard",
       "label": "Create player wizard",
-      "doc": "Runs the player data wizard and the profession dialog for an existing player record, then copies name, coat of arms, gender, faith and profession back into the record.",
+      "doc": "Runs the player data wizard and the profession dialog for an existing player record, then copies name, coat of arms, gender, faith and profession back.",
       "machine": "ui-d2-create-player-wizard"
     },
     {
       "id": "ui-d2-hud-city-arms-button",
       "label": "HUD city coat of arms button",
-      "doc": "The town HUD shows the coat of arms of the active town as a button that opens the city statistics dialog. d2_RefreshTownView creates it while no building is open and destroys it inside buildings or when the HUD is rebuilt; d2_DestroyHudOverlay removes it with the rest of the HUD.",
+      "doc": "The town HUD shows the active town's coat of arms as a button that opens the city statistics dialog. d2_RefreshTownView creates it while no building is open and destroys it inside buildings or when the HUD is rebuilt; d2_DestroyHudOverlay removes it with the rest.",
       "machine": "ui-d2-hud-city-arms-button"
     },
     {
@@ -198,7 +198,7 @@
     {
       "id": "ui-d2-tutorial-main-dialog",
       "label": "Tutorial main dialog: open and wait for",
-      "doc": "The tutorial explains each step in a popup with spoken text and a continue button. d2_OpenTutorialMainDialog creates the popup once, d2_PollTutorialVoiceDone is polled every frame and reports when the player pressed continue or Enter, stopping the voice.",
+      "doc": "The tutorial explains each step in a popup with spoken text and a continue button. d2_OpenTutorialMainDialog creates the popup once; d2_PollTutorialVoiceDone, polled every frame, reports when the player pressed continue or Enter, stopping the voice.",
       "machine": "ui-d2-tutorial-main-dialog"
     },
     {
@@ -349,6 +349,6 @@
     }
   ],
   "notes": [
-    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+    "A map of the parts below, showing what activates each. Parts that run independently of each other can be active at the same time in the game; the map follows one at a time."
   ]
 }

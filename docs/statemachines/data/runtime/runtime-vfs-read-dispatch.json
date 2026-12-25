@@ -5,7 +5,7 @@
   "parent": "runtime-vfs-stream-lifecycle",
   "subsystem": "runtime",
   "kind": "dispatcher",
-  "summary": "vfs_ReadData checks the stream and the request and then reads through the back end named by the stream mode byte: zlib inflate, memory copy, zip member, gzip file or C file. The return value is the number of bytes or items read, or -1 for a bad call.",
+  "summary": "vfs_ReadData checks the stream and the request, then reads through the back end named by the stream mode byte: zlib inflate, memory copy, zip member, gzip file or C file. It returns the number of bytes or items read, or -1 for a bad call.",
   "sources": [
     {
       "function": "vfs_ReadData",
@@ -227,7 +227,7 @@
         "unzReadCurrentFile"
       ],
       "doc": "Archive member. On its first read of 2 bytes or more the data is checked for the gzip magic and a text \"vfs: gz-compressed file ... in zip found!\" is formatted when it matches. The first-read bit is cleared.",
-      "src": "vfs_ReadData:101"
+      "src": "vfs_ReadData:99"
     },
     {
       "from": "select",
@@ -241,7 +241,7 @@
         "gzread"
       ],
       "doc": "A file on disk is read and unpacked by the gzip layer.",
-      "src": "vfs_ReadData:118"
+      "src": "vfs_ReadData:116"
     },
     {
       "from": "select",
@@ -254,7 +254,7 @@
         "fread"
       ],
       "doc": "Plain C file. The result is the item count returned by fread.",
-      "src": "vfs_ReadData:121"
+      "src": "vfs_ReadData:119"
     }
   ],
   "notes": [

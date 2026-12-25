@@ -52,7 +52,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not open | open |  | Lover card shown | The player clicks a lover in the lover list. |  | `d2_LoadForm` `d2_CreateButtonRow` `d2_BuildPersonStatusDesc` `d2_DrawPersonCard` | `d2_RunGeliebteDetailDialog:25` |
-| 1 | Lover card shown | affair-gone | `!affair_exists` | Closed | The lover died or the affair ended elsewhere, so there is nothing to show. |  |  | `d2_RunGeliebteDetailDialog:106` |
+| 1 | Lover card shown | affair-gone | `!affair_exists` | Closed | The lover died or the affair ended elsewhere, so nothing is shown. |  |  | `d2_RunGeliebteDetailDialog:106` |
 | 2 | Lover card shown | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  |  | `d2_RunGeliebteDetailDialog:106` |
 | 3 | Lover card shown | click-end |  | End affair confirmed? | The player wants to end the affair. |  | `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `d2_RunGeliebteDetailDialog:55` |
 | 4 | End affair confirmed? | automatic | `confirmed` | Closed | The affair Handlung is updated with command mode 1 and the dialog waits for the command before closing. |  | `cm_SendSetHE` `cm_GetCommandStatus` | `d2_RunGeliebteDetailDialog:63` |

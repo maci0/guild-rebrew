@@ -5,7 +5,7 @@
   "parent": "plant-slot-lifecycle",
   "subsystem": "plants",
   "kind": "sequence",
-  "summary": "init_SetPflanzenMap loads the 3D object for one plant slot. The file name is built from the plant name and the model stage, with the _FALL suffix when the mode argument is nonzero, and the object is placed on the floor cell of the slot.",
+  "summary": "init_SetPflanzenMap loads the 3D object for one plant slot and places it on the slot's floor cell. The file name is built from the plant name and the model stage, with the _FALL suffix when the mode argument is nonzero.",
   "sources": [
     {
       "function": "init_SetPflanzenMap",
@@ -88,7 +88,7 @@
       "id": "name",
       "label": "Build file name",
       "kind": "choice",
-      "doc": "The plant's model file is chosen from its name, its growth stage and whether the normal or the _FALL look is wanted."
+      "doc": "The plant's name, growth stage and the wanted look (normal or _FALL) choose its model file."
     },
     {
       "id": "load",
@@ -171,7 +171,7 @@
         "d3_SetNodePosition"
       ],
       "src": "0x004bd12f",
-      "doc": "The model loaded and is placed on its garden cell at the height of the floor there. It becomes clickable (pick mask 1)."
+      "doc": "The model loaded, is placed on its garden cell at floor height and becomes clickable (pick mask 1)."
     }
   ],
   "notes": [

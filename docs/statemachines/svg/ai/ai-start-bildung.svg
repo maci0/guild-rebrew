@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1054 1076" width="1054" height="1076" role="img" aria-labelledby="t d" data-machine="ai-start-bildung" data-key="5cd338169130" data-body="0 74 1054 1002">
-<title id="t">AI method 4 Bildung (pick)</title><desc id="d">Pick callback of computer player method 4: education (Bildung), training one of the five talents stored at actor+0x80..0x84. It picks a random talent the actor can afford from its action points, makes sure the home holds the training item, and otherwise orders the item. An actor without a home first asks for one.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1054 1076" width="1054" height="1076" role="img" aria-labelledby="t d" data-machine="ai-start-bildung" data-key="0abeb5cb3c44" data-body="0 74 1054 1002">
+<title id="t">AI method 4 Bildung (pick)</title><desc id="d">Pick callback of computer player method 4: education (Bildung), training one of the five talents at actor+0x80..0x84. It picks a random talent affordable from the actor's action points and orders the training item if the home lacks it. An actor without a home first asks for one.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

@@ -226,7 +226,7 @@
   ],
   "notes": [
     "The record is 0x57 bytes at connection offset 0x26420c. The ready field inside it is at +0x264210 and the slot index at +0x264218.",
-    "The ready field of the incoming record is cleared before it is stored (lb_ExPlayerHasJoined:50 in SERVERDE, :199 in SERVER), so a new player always starts as not ready.",
+    "The incoming record's ready field is cleared before storing (lb_ExPlayerHasJoined:50 in SERVERDE, :199 in SERVER), so a new player always starts as not ready.",
     "The replacement search (lb_ExPlayerHasJoined:51-88 in SERVERDE, :198-232 in SERVER) fills arr[k] for connection position k, not for slot index k: arr[k] is 1 when connection k is another lobby member whose slot index is 0 to 7. The newcomer gets the first k with arr[k] == 0. Its own position is never marked, so a value is always found, but it need not be an unused slot index. SERVER is EXACT, so this is the shipped behaviour.",
     "The 'reassigned' step is modelled with the return event only to give the simulator a visible stop. In the code it falls through."
   ]

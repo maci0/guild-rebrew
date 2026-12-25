@@ -84,7 +84,7 @@
         "he_RegisterApEvent",
         "he_FreeAction"
       ],
-      "doc": "The character suffers the last of the daily losses and the sentence ends. One more loss of f_ac action points is booked and the counter f_b0 is used up.",
+      "doc": "The character suffers the last daily loss and the sentence ends. One more loss of f_ac action points is booked and the counter f_b0 is used up.",
       "src": "he_RunPeriodicApDrain:6"
     },
     {
@@ -125,6 +125,6 @@
     "The loop ends when the decremented counter equals 0, so a start value of 0 or less never ends by itself.",
     "Nothing in this function writes -1 or -2; the cancel event stands for an outside writer.",
     "GOLD 0x005492d0 and GOLDDETL 0x005376e0 have the same size (137 bytes).",
-    "The third argument of he_RegisterApEvent is the change of action points, the fourth the money. This handler passes (-f_ac, 0), so the pillory costs no money. The sum is applied at the start of the round (main_RundenBeginn:119)."
+    "The third argument of he_RegisterApEvent is the change of action points, the fourth the money. This handler passes (-f_ac, 0), so the pillory costs no money. The sum is applied at round start (main_RundenBeginn:119)."
   ]
 }

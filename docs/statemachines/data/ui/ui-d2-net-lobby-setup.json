@@ -198,12 +198,12 @@
     {
       "id": "error-box",
       "label": "Message box 0x87 network error",
-      "doc": "The player sees a plain message box with text 0x87, 'A network error occured!' (key _NET_ERROR in the game's text data), because the lobby cannot be entered. Form misc\\Messagebox_NONE_PERGA with text 0x87, frame mask 0x24087. Shown when the scene state or the local scene entry is missing."
+      "doc": "The lobby cannot be entered because the scene state or the local scene entry is missing. The player sees a plain message box with text 0x87, 'A network error occured!' (key _NET_ERROR in the game's text data), form misc\\Messagebox_NONE_PERGA, frame mask 0x24087."
     },
     {
       "id": "lobby",
       "label": "Lobby loop",
-      "doc": "The player is in the multiplayer lobby: the player list, the chat and the ready, edit and leave buttons are on screen. Form at 0x6a9ba0, frame mask 0x24087. d2_DialogButtonAction (0x100f1dc) is reset to -1 every frame.",
+      "doc": "The multiplayer lobby shows the player list, the chat and the ready, edit and leave buttons. Form at 0x6a9ba0, frame mask 0x24087. d2_DialogButtonAction (0x100f1dc) is reset to -1 every frame.",
       "machine": "ui-d2-net-lobby-setup-chat-input"
     },
     {
@@ -253,7 +253,7 @@
         "d2_CenterDialogWindows",
         "io_AppendText"
       ],
-      "doc": "There is no network scene state, so the lobby cannot be shown and a message box appears instead."
+      "doc": "There is no network scene state, so a message box appears instead of the lobby."
     },
     {
       "from": "scene-check",
@@ -455,7 +455,7 @@
         "d2_ChooseProfession",
         "lb_SendPlayerRecord"
       ],
-      "doc": "The player edits their character and then picks a profession; both changes are sent to the host. The second update carries the profession byte from 0x7e23e3."
+      "doc": "The player edits their character, then picks a profession; both changes are sent to the host, the second with the profession byte from 0x7e23e3."
     },
     {
       "from": "lobby",
@@ -505,7 +505,7 @@
       "to": "lobby",
       "event": "click-player",
       "src": "0x00592eb0",
-      "doc": "The player clicks another player in the list to choose who receives private chat lines. Toggles the chat target. See ui-d2-net-lobby-setup-chat-target."
+      "doc": "The player clicks another player in the list to toggle the target of private chat lines. See ui-d2-net-lobby-setup-chat-target."
     },
     {
       "from": "lobby",
@@ -565,6 +565,6 @@
     "The edit button toggles ready off first when ready is set (0x00592cf5), then tests the field again before opening the editor.",
     "The exit condition of main_RunFrameLoop is modeled as d2_DialogCloseRequested being set.",
     "The error box after a missing local scene entry (0x005929d5) is reached after the host accepted the sync stamp and after d2_SetBackdropResource(0x7d6); that path returns 0 without a leave request and without d2_ClearBackdropResource. The -1 exits after the sync stamp (0x00592992, 0x00592980) do not send a leave request either.",
-    "GOLDDETL 0x005783a0 was read: equal to GOLDTL after masking addresses (only trailing padding differs). GOLD 0x0058a1e0 was read: the same calls in the same order with GOLD names (d2_CenterDialogWindows, d2_DestroyForm, d2_SetBackdropResource), the same branches and constants; the remaining differences are the GOLD control record layout (32 byte stride shift, +0x78 instead of +0x88, button state +0x28 instead of +0x38) and register choice. The machine holds for all three editions."
+    "GOLDDETL 0x005783a0 equals GOLDTL after masking addresses (only trailing padding differs). GOLD 0x0058a1e0 has the same calls in the same order with GOLD names (d2_CenterDialogWindows, d2_DestroyForm, d2_SetBackdropResource), the same branches and constants; it differs in the GOLD control record layout (32 byte stride shift, +0x78 instead of +0x88, button state +0x28 instead of +0x38) and register choice. The machine holds for all three editions."
   ]
 }

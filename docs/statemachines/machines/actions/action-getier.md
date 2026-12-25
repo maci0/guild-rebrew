@@ -38,7 +38,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| 0 Send workers | `0` | initial | The workers have been picked to catch vermin and are about to go. he_StartGetier assigned the +0xac workers listed at +0x8c to the action and set +0x52 to +0x44 plus 1 minute. |  |
+| 0 Send workers | `0` | initial | The workers picked to catch vermin are about to go. he_StartGetier assigned the +0xac workers listed at +0x8c to the action and set +0x52 to +0x44 plus 1 minute. |  |
 | 1 Waiting | `1` | normal | The workers are out catching; the action waits for the random delay to pass. |  |
 | -1 / -2 Ending | `-1` | normal | Written by state 1 (-1) or from outside. |  |
 | Freed |  | final | The hunt is over and the workers are free. he_FreeAction released the record. |  |
@@ -84,5 +84,5 @@ stateDiagram-v2
 
 ## Notes
 
-- The jump target object is looked up with gm_QueryEntities(list, 1, 0, 0xdd), falling back to gm_FindBuildingPrimarySlot. When it is found the message box gets -1 as the second jump id; when it is null the native code at 0x560c80 still reads its +2 field (comment at he_RunGetier:106).
+- gm_QueryEntities(list, 1, 0, 0xdd) looks up the jump target object, falling back to gm_FindBuildingPrimarySlot. If found, the message box gets -1 as the second jump id; if null, the native code at 0x560c80 still reads its +2 field (comment at he_RunGetier:106).
 - he_RunGetier: GOLD 0x005587a0, GOLDDE 0x00558550, GOLDTL 0x005609c0 and GOLDDETL 0x00546b90.

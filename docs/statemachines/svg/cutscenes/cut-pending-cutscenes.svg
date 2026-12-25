@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 507 562" width="507" height="562" role="img" aria-labelledby="t d" data-machine="cut-pending-cutscenes" data-key="1d52063e7ec1" data-body="0 74 507 488">
-<title id="t">Cutscenes played at the round change</title><desc id="d">At the end of a round the game plays all cutscenes marked with flag 1 for the local player, one after another in the order in which they were created. Events the player does not take part in are dropped.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 507 562" width="507" height="562" role="img" aria-labelledby="t d" data-machine="cut-pending-cutscenes" data-key="e0e188b7447f" data-body="0 74 507 488">
+<title id="t">Cutscenes played at the round change</title><desc id="d">At the end of a round the game plays all cutscenes marked with flag 1 for the local player, one after another in order of creation. Events without the player are dropped.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

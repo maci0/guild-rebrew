@@ -63,7 +63,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `in_scene` | input | bool | 1 |  | The speaker is in the scene that is shown now. |
+| `in_scene` | input | bool | 1 |  | The speaker is in the current scene. |
 | `same_person` | input | bool | 0 |  | This label already belongs to the person who speaks. |
 | `on_screen` | input | bool | 1 |  | The speaker, or what they ride or sit in, is visible in the shown scene. |
 | `expired` | input | bool | 0 |  | The line has been up for more than 0x12c game ticks. |
@@ -79,6 +79,6 @@ stateDiagram-v2
 
 ## Notes
 
-- When all labels are in use the last one whose time stamp lies before the current tick is reused, not the oldest.
+- When all labels are in use the last one stamped before the current tick is reused, not the oldest.
 - All of d2_RenderHoverTooltips (GOLDTL 0x00532650) was read and agrees with the C.
 - If every label was set in the current tick, the new line is dropped (d2_SetHoverTooltip:33).

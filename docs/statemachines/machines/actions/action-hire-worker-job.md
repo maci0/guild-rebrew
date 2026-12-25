@@ -56,7 +56,7 @@ stateDiagram-v2
 | 1 Wait and request | `1` | normal | Waits for the hiring delay, then checks that the building owner can pay the wage and requests one worker. |  |
 | 2 Wait for worker | `2` | normal | Waits until the requested worker exists, then sends it into the building. |  |
 | 3 Pay and report | `3` | normal | The worker has been sent to the building; the house pays the wage and gets the hire message. |  |
-| -1 / -2 Cancelled | `-1` | normal | The order for workers was called off. The value -1 or -2 is set from outside this function; the next call frees the record. |  |
+| -1 / -2 Cancelled | `-1` | normal | The order for workers was called off. -1 or -2 is set from outside this function; the next call frees the record. |  |
 | Freed |  | final | The worker order is filled, failed or was cancelled. he_FreeAction released the record. |  |
 
 ## Transitions
@@ -79,10 +79,10 @@ stateDiagram-v2
 | 13 | 3 Pay and report | tick | `building_found && !worker_found && to_hire > 0` | 1 Wait and request | Worker record not found: nothing is paid and no counter changes; retry from state 1. |  | `gm_RandomMod` `gm_AddTime` | `he_RunHireWorkerJob:180` |
 | 14 | 3 Pay and report | tick | `building_found && !worker_found && to_hire <= 0` | Freed | The worker record is missing and no hire is wanted any more, so the action ends. |  | `he_FreeAction` | `he_RunHireWorkerJob:174` |
 | 15 | -1 / -2 Cancelled | tick |  | Freed | The hire was cancelled from outside; the record is freed. |  | `he_FreeAction` | `he_RunHireWorkerJob:188` |
-| 16 | 0 Start | cancel |  | -1 / -2 Cancelled | The hire is called off before it starts. Code outside this function writes -1 or -2; the scheduler writes -2 when the acting house is gone. |  |  | `he_RunHireWorkerJob:182` |
-| 17 | 1 Wait and request | cancel |  | -1 / -2 Cancelled | The hire is called off while the building waits to request the next worker. Code outside this function writes -1 or -2; the scheduler writes -2 when the acting house is gone. |  |  | `he_RunHireWorkerJob:182` |
-| 18 | 2 Wait for worker | cancel |  | -1 / -2 Cancelled | The hire is called off while the requested worker is being created. Code outside this function writes -1 or -2; the scheduler writes -2 when the acting house is gone. |  |  | `he_RunHireWorkerJob:182` |
-| 19 | 3 Pay and report | cancel |  | -1 / -2 Cancelled | The hire is called off after the worker was sent to the building but before the wage was paid. Code outside this function writes -1 or -2; the scheduler writes -2 when the acting house is gone. |  |  | `he_RunHireWorkerJob:182` |
+| 16 | 0 Start | cancel |  | -1 / -2 Cancelled | The hire is called off before it starts. Outside code writes -1 or -2; the scheduler writes -2 when the acting house is gone. |  |  | `he_RunHireWorkerJob:182` |
+| 17 | 1 Wait and request | cancel |  | -1 / -2 Cancelled | The hire is called off while the building waits to request the next worker. Outside code writes -1 or -2; the scheduler writes -2 when the acting house is gone. |  |  | `he_RunHireWorkerJob:182` |
+| 18 | 2 Wait for worker | cancel |  | -1 / -2 Cancelled | The hire is called off while the requested worker is being created. Outside code writes -1 or -2; the scheduler writes -2 when the acting house is gone. |  |  | `he_RunHireWorkerJob:182` |
+| 19 | 3 Pay and report | cancel |  | -1 / -2 Cancelled | The hire is called off after the worker was sent to the building but before the wage was paid. Outside code writes -1 or -2; the scheduler writes -2 when the acting house is gone. |  |  | `he_RunHireWorkerJob:182` |
 
 ## Events
 

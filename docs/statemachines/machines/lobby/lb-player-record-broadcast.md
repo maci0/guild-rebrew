@@ -42,14 +42,14 @@ stateDiagram-v2
 | Validate |  | choice | The server checks who is asking. |  |
 | Refused | `2` | normal | Only the sender is told. No entry changes. |  |
 | Slot change dropped |  | normal | The player picked a colour slot somebody else has. The server does not refuse the whole change. It puts the sender's current slot back into the record, so the rest (for example the name) still changes. |  |
-| Stored and broadcast | `1` | normal | The sender's record is replaced, except that its ready mark stays as it was, and all lobby members receive the new entry. |  |
+| Stored and broadcast | `1` | normal | The sender's record is replaced, except for its ready mark, and all lobby members receive the new entry. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Idle | request |  | Validate | A player has changed his own lobby entry, for example the colour. |  |  | `lb_ExPlayerRecordBroadcast:7` |
-| 1 | Validate | automatic | `in_game_or_leaving` | Refused | The sender is in no state to make lobby requests: it has not joined yet or the game already runs. The server logs 'invalid client state' and answers with a refusal (packet type 2). | `reply = 2` |  | `lb_ExPlayerRecordBroadcast:9` |
+| 1 | Validate | automatic | `in_game_or_leaving` | Refused | The sender may not make lobby requests: it has not joined yet or the game already runs. The server logs 'invalid client state' and answers with a refusal (packet type 2). | `reply = 2` |  | `lb_ExPlayerRecordBroadcast:9` |
 | 2 | Validate | automatic | `!own_id` | Refused | A player tried to change somebody else's entry. | `reply = 2` |  | `lb_ExPlayerRecordBroadcast:17` |
 | 3 | Validate | automatic | `slot_taken` | Slot change dropped | The wanted slot is in use by another lobby player (search at lb_ExPlayerRecordBroadcast:33-48). | `slot_kept = 1` |  | `lb_ExPlayerRecordBroadcast:45` |
 | 4 | Validate | automatic |  | Stored and broadcast | The wanted slot is free or unchanged. | `slot_kept = 0`<br>`reply = 1` | `srv_PutConnSCommand` | `lb_ExPlayerRecordBroadcast:51` |
@@ -82,6 +82,6 @@ stateDiagram-v2
 
 ## Notes
 
-- The ready value of the stored record is copied back from the old record before the memcpy (lb_ExPlayerRecordBroadcast:50-51), so a record change cannot set or clear ready.
+- The ready value is copied back from the old stored record before the memcpy (lb_ExPlayerRecordBroadcast:50-51), so a record change cannot set or clear ready.
 - The 'keep-slot' step is modelled with the return event only to give the simulator a visible stop. In the code it falls through.
 - In the clients the handler of the incite hatred privilege carried the same name until 2026-12-25, see lb-client-hatred-reply-check.

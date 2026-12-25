@@ -202,7 +202,7 @@
         "sprintf"
       ],
       "doc": "Formats \"Out of Memory Error: Malloc - Failed %s for %u bytes\". The balance and the group's call counter were already raised.",
-      "src": "m_alloc:83"
+      "src": "m_alloc:80"
     },
     {
       "from": "free",
@@ -224,7 +224,7 @@
         "malloc"
       ],
       "doc": "Finds or creates the group node named by the tag prefix up to and including the first ':', zero fills the block, takes the first slot with a null pointer and updates global and group totals and peaks.",
-      "src": "m_alloc:158"
+      "src": "m_alloc:149"
     },
     {
       "from": "free",
@@ -239,7 +239,7 @@
         "malloc"
       ],
       "doc": "No free slot. The pointer is returned without being recorded.",
-      "src": "m_alloc:184"
+      "src": "m_alloc:175"
     },
     {
       "from": "tracked",
@@ -254,7 +254,7 @@
       "calls": [
         "free"
       ],
-      "doc": "The game no longer needs this memory and gives it back. Clears the slot pointer, frees the memory and lowers the global and the group counts and byte totals.",
+      "doc": "The game gives back memory it no longer needs. Clears the slot pointer, frees the memory and lowers the global and the group counts and byte totals.",
       "src": "m_FreeTracked:65"
     },
     {
@@ -311,7 +311,7 @@
   "notes": [
     "m_is_tracked(0) returns 1 (m_is_tracked:20). Script commands such as SetEmitterFlags use it as their handle check.",
     "A tag prefix of 16 or more characters formats the warning \"m_alloc_debug: GroupInformation too long: %s\" and is still copied into a 16 byte stack buffer (m_alloc:35).",
-    "SERVER: the untracked case raises the fatal error \"No more free memory slots...\" and m_FreeTracked logs \"Memory freed more than once or tried to free invalid pointer\" and raises \"Memory-Underflow Error\" when the byte total goes negative (m_alloc:186, m_FreeTracked:23, m_FreeTracked:42). SERVERDE keeps the log line but not the fatal errors.",
+    "SERVER: the untracked case raises the fatal error \"No more free memory slots...\" and m_FreeTracked logs \"Memory freed more than once or tried to free invalid pointer\" and raises \"Memory-Underflow Error\" when the byte total goes negative (m_alloc:177, m_FreeTracked:23, m_FreeTracked:42). SERVERDE keeps the log line but not the fatal errors.",
     "Group nodes are never removed before shutdown, so the groups variable only grows."
   ]
 }

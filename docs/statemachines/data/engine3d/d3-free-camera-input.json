@@ -88,7 +88,7 @@
       "to": "idle",
       "event": "frame",
       "guard": "!has_node",
-      "doc": "Nothing is selected in the editor, which is always the case in normal play, so the routine returns 0 at once. CursorOsBypass is not touched, so a drag interrupted by losing the selection leaves the cursor captured.",
+      "doc": "Nothing is selected in the editor, always the case in normal play, so the routine returns 0 at once. CursorOsBypass is untouched, so a drag interrupted by losing the selection leaves the cursor captured.",
       "src": "0x00449147"
     },
     {
@@ -105,7 +105,7 @@
         "d3_SetNodePosition",
         "d3_SetObjectRotation"
       ],
-      "doc": "The left button is held on a node that may be turned. The cursor is captured and the node rotates with the mouse. The frame of the press itself only records the anchor. With both buttons held the right drag is applied in the same frame as well.",
+      "doc": "The left button is held on a node that may be turned. The captured cursor rotates the node; the frame of the press only records the anchor. With both buttons held the right drag also applies in the same frame.",
       "src": "0x0044923f"
     },
     {

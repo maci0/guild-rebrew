@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 698 498" width="698" height="498" role="img" aria-labelledby="t d" data-machine="d3-camera-animation" data-key="b66dc97f1511" data-body="0 74 698 424">
-<title id="t">Scripted camera animation</title><desc id="d">A cutscene or script can take the camera away from the player by attaching an animation to it. d3_CameraAnimating is set while it plays, which blocks mouse control, and d3_UpdateCameraAnimAndSunRays frees the animation and returns control when it has finished.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 698 498" width="698" height="498" role="img" aria-labelledby="t d" data-machine="d3-camera-animation" data-key="d0f10cd073cd" data-body="0 74 698 424">
+<title id="t">Scripted camera animation</title><desc id="d">A cutscene or script can take the camera from the player by attaching an animation to it. d3_CameraAnimating is set while it plays, which blocks mouse control, and d3_UpdateCameraAnimAndSunRays frees the finished animation and returns control.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

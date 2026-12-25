@@ -150,7 +150,7 @@
       "calls": [
         "d3_UpdateFloorLighting"
       ],
-      "doc": "The objects keep their light; only the light on the ground is worked out again. This is mode 0 outside the editor, which rebuilds the floor light mask.",
+      "doc": "The objects keep their light; only the ground light is recomputed. This is mode 0 outside the editor, which rebuilds the floor light mask.",
       "src": "GOLD.UpdateSceneLighting:8"
     },
     {
@@ -163,7 +163,7 @@
       "calls": [
         "d3_UpdateFloorLighting"
       ],
-      "doc": "The objects wait for their new light until they are drawn; only the light on the ground is worked out again. This is mode 0 outside the editor, which rebuilds the floor light mask.",
+      "doc": "The objects wait for their new light until they are drawn; only the ground light is recomputed. This is mode 0 outside the editor, which rebuilds the floor light mask.",
       "src": "GOLD.UpdateSceneLighting:8"
     },
     {

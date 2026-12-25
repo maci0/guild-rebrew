@@ -81,12 +81,12 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [AI vote among applicants for a vacant seat](amt-office-applicant-vote.md): Fills one vacant seat that has applicants. A single applicant is appointed directly. With several applicants the holders of the group who rank next to the seat vote through ai_SelectOfficeCandidate. A unique leader wins, a tie is broken by a random pick among the tied leaders.
+- [AI vote among applicants for a vacant seat](amt-office-applicant-vote.md): Fills one vacant seat that has applicants. A single applicant is appointed directly. With several, the holders of the group who rank next to the seat vote through ai_SelectOfficeCandidate. A unique leader wins; a random pick breaks a tie among the leaders.
 - [AI vote on a dismissal motion](amt-office-dismissal-vote.md): Vote on one slot with status 2. Every office holder of the group votes through ai_CompareOfficeCandidates. If more votes fall on index 0 than on index 1 the holder is removed and the seat opens, otherwise the holder is confirmed. Voters then change their relation to the holder.
 
 ## Notes
 
 - All transitions were read from GoldTL 0x004e99e0 to 0x004e9eda. The C body agrees with the native control flow.
-- The slot list is the snapshot taken by the caller. A seat vacated in pass 1 still has status 2 in the snapshot and is not filled in pass 2 of the same call.
+- The slot list is the caller's snapshot. A seat vacated in pass 1 still has status 2 in it and is not filled in pass 2 of the same call.
 - Each pass ends early once its counter reaches 0. In pass 2 the counter is only lowered for status 3 slots with a nonzero applicant count (0x004e9c9e to 0x004e9caf), so the early exit only triggers when every vacant seat had applicants.
 - Every command is followed by a loop on cm_GetCommandStatus and cm_StepCommandQueue unless amt_SendOfficeCommand returned -1.

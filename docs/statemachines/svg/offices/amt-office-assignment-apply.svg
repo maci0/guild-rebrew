@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 1188" width="1040" height="1188" role="img" aria-labelledby="t d" data-machine="amt-office-assignment-apply" data-key="131f697bea33" data-body="0 74 1040 1114">
-<title id="t">Apply office assignment</title><desc id="d">Executes one office command. It first strips the office from the previous holder of the slot, then updates the new holder according to the class of the office (city office, council office, title), and finally writes holder, setter and status into the slot.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 1188" width="1040" height="1188" role="img" aria-labelledby="t d" data-machine="amt-office-assignment-apply" data-key="5a15a98b24db" data-body="0 74 1040 1114">
+<title id="t">Apply office assignment</title><desc id="d">Executes one office command. It strips the office from the slot's previous holder, then updates the new holder according to the class of the office (city office, council office, title), and finally writes holder, setter and status into the slot.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

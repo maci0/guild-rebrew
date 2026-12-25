@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1167 1016" width="1167" height="1016" role="img" aria-labelledby="t d" data-machine="graveyard-plot-round-update" data-key="d79031e19a0d" data-body="0 74 1167 942">
-<title id="t">Grave plot upkeep decision</title><desc id="d">The per plot part of gv_UpdateGraveyardPlots. A plot without a living holder is released unless bodies lie in it. A held plot decays, may cost the graveyard owner standing when it is in poor condition, and when its rent runs out today the holder renews it, is asked to renew it, or loses it.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1167 1016" width="1167" height="1016" role="img" aria-labelledby="t d" data-machine="graveyard-plot-round-update" data-key="22e00b9ab347" data-body="0 74 1167 942">
+<title id="t">Grave plot upkeep decision</title><desc id="d">The per plot part of gv_UpdateGraveyardPlots. A plot without a living holder is released unless bodies lie in it. A held plot decays, may cost the graveyard owner standing when in poor condition, and when its rent runs out today the holder renews it, is asked to, or loses it.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

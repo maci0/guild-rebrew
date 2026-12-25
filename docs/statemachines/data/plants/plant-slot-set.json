@@ -130,7 +130,7 @@
     {
       "id": "done",
       "label": "Slot returned",
-      "doc": "The garden cell now has its new content and the caller gets the plant entry. map_x, map_y and footprint_width are written. footprint_width is PlantInfo[0x42], or 0 when no info record exists."
+      "doc": "The garden cell has its new content and the caller gets the plant entry. map_x, map_y and footprint_width (PlantInfo[0x42], or 0 when no info record exists) are written."
     },
     {
       "id": "failed",
@@ -281,7 +281,7 @@
         "init_SetPflanzenMap"
       ],
       "src": "plt_SetPlantMapSlot:62",
-      "doc": "Worker claim: the old 3D plant is removed and the _FALL model variant is loaded. The growth stage is left as it is."
+      "doc": "Worker claim: the old 3D plant is removed and the _FALL model variant is loaded. The growth stage is unchanged."
     }
   ],
   "notes": [

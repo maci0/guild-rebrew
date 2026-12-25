@@ -201,7 +201,7 @@
         "role = type"
       ],
       "doc": "The blank person has an id and the requested role.",
-      "src": "gm_AllocSpieler:91"
+      "src": "gm_AllocSpieler:88"
     },
     {
       "from": "branch",
@@ -214,14 +214,14 @@
         "ahm_InitRandomEntity"
       ],
       "doc": "A prepared character is available and is copied into the slot.",
-      "src": "gm_AllocSpieler:146"
+      "src": "gm_AllocSpieler:143"
     },
     {
       "from": "branch",
       "to": "dynasty",
       "guard": "type == 0x15 || type == 0x16",
       "doc": "A dynasty head is requested.",
-      "src": "gm_AllocSpieler:208"
+      "src": "gm_AllocSpieler:205"
     },
     {
       "from": "branch",
@@ -231,13 +231,13 @@
         "role = 3"
       ],
       "doc": "No prepared character is left, so the citizen is generated like anyone else, with role 3.",
-      "src": "gm_AllocSpieler:148"
+      "src": "gm_AllocSpieler:145"
     },
     {
       "from": "branch",
       "to": "common-setup",
       "doc": "An ordinary person is generated.",
-      "src": "gm_AllocSpieler:217"
+      "src": "gm_AllocSpieler:214"
     },
     {
       "from": "preset-citizen",
@@ -249,7 +249,7 @@
         "ret = 1"
       ],
       "doc": "The preset citizen gets a running family number. If older than the adult age (12) its health reserve is reduced per year as in the tail, then the slot index returns without the rest of the common tail.",
-      "src": "gm_AllocSpieler:204"
+      "src": "gm_AllocSpieler:201"
     },
     {
       "from": "dynasty",
@@ -262,7 +262,7 @@
         "InitNewDynastyEntity"
       ],
       "doc": "The dynasty setup fills the rest of the record.",
-      "src": "gm_AllocSpieler:209"
+      "src": "gm_AllocSpieler:206"
     },
     {
       "from": "common-setup",
@@ -275,7 +275,7 @@
         "gm_IsInRange"
       ],
       "doc": "Mother or father is unknown, so the person is rolled from the tables.",
-      "src": "gm_AllocSpieler:257"
+      "src": "gm_AllocSpieler:254"
     },
     {
       "from": "common-setup",
@@ -285,7 +285,7 @@
         "gm_LookupEntityRecordById"
       ],
       "doc": "Both parents exist, so this is a birth.",
-      "src": "gm_AllocSpieler:426"
+      "src": "gm_AllocSpieler:421"
     },
     {
       "from": "no-parents",
@@ -297,7 +297,7 @@
         "gm_RandomFloat01"
       ],
       "doc": "Traits are rolled. If only the father is known the child is still entered in his list of children.",
-      "src": "gm_AllocSpieler:359"
+      "src": "gm_AllocSpieler:354"
     },
     {
       "from": "family-id",
@@ -307,7 +307,7 @@
         "ret = 0xffff"
       ],
       "doc": "A seventeenth dynasty is refused with the log 'gm_CurrentHumanFamilyCount overflow'. The function returns 0xffff, but the slot it claimed keeps its index, id and rolled traits, and gm_ActiveCharacterCount stays raised: a half-built person remains in the table.",
-      "src": "gm_AllocSpieler:367"
+      "src": "gm_AllocSpieler:362"
     },
     {
       "from": "family-id",
@@ -318,7 +318,7 @@
         "human_families++"
       ],
       "doc": "The person founds a dynasty and gets the next of the 16 dynasty records. Bit 0x8000 marks a dynasty family.",
-      "src": "gm_AllocSpieler:376"
+      "src": "gm_AllocSpieler:371"
     },
     {
       "from": "family-id",
@@ -328,7 +328,7 @@
         "fam = 0x7fff"
       ],
       "doc": "Roles from 0xa up belong to no family.",
-      "src": "gm_AllocSpieler:380"
+      "src": "gm_AllocSpieler:375"
     },
     {
       "from": "family-id",
@@ -338,7 +338,7 @@
         "next_family++"
       ],
       "doc": "A common person gets the next running family number.",
-      "src": "gm_AllocSpieler:384"
+      "src": "gm_AllocSpieler:379"
     },
     {
       "from": "two-parents",
@@ -350,7 +350,7 @@
         "gm_LookupEntityRecordById"
       ],
       "doc": "The child is entered in each parent's five child entries at the first one that is empty (-1) or names a dead person (role 0xf). If none is, that parent does not list the child.",
-      "src": "gm_AllocSpieler:510"
+      "src": "gm_AllocSpieler:504"
     },
     {
       "from": "tail",
@@ -364,14 +364,14 @@
         "gm_RandomMod"
       ],
       "doc": "The finished person is logged with id and name and handed to the caller.",
-      "src": "gm_AllocSpieler:607"
+      "src": "gm_AllocSpieler:601"
     }
   ],
   "notes": [
-    "The model's parents_found input stands for 'mother != 0 && father != 0' at gm_AllocSpieler:257.",
+    "The model's parents_found input stands for 'mother != 0 && father != 0' at gm_AllocSpieler:254.",
     "gm_AllocSpieler exists only in the servers. The client twin is gm_AllocClientSpieler (GOLDTL 0x0050a7e0, 3872 bytes). Verified from its bytes: the two slot searches (0x0050a7f5, 0x0050a820), the population counter at 0x00773d70, the role 0x10 path through gm_PickUnusedPresetCharacter (0x0050a99f), the role 0x15/0x16 path ending in amt_InitRulerEntity (0x0050b6e9), both parent lookups (0x0050ac9d, 0x0050acb0), the family counters 0x00773d68 and 0x00773d6c with the limit 0x10 (0x0050b4a6), ahm_ResetEntityState (0x0050b674) and the final log string.",
     "The client range 0x0050acb0 to 0x0050b650 was compared with the server body (SERVER 0x10018850, EXACT) by the order of calls, pushed constants and float constants read from both binaries. The ability, talent and health arithmetic is the same; the client only repeats the final * 0.5 in one branch (0x0050aebd) where the server jumps to a shared multiply (0x10018f5e). Client-only steps, not modelled: the head icon calls (gm_FindHeadIconIndex at 0x0050aa69, ch_AssignHeadIcon at 0x0050b65b), gm_GetEntityTableEntry in the dynasty branch (0x0050b4c2, where the server logs instead), and the name roll: the client copies a random surname (gm_RandomMod(0x95), table 0x014a62d8) to +0x40 and a first name to +0x30, from gm_RandomMod(0xbf) at 0x014a5dbc for gender 0 or gm_RandomMod(0x70) at 0x014a60d0 otherwise, 15 bytes each (0x0050b562 to 0x0050b5ef). The server rolls gm_RandomMod(0x10) twice at that point and discards both (0x10019541, 0x10019572).",
     "Client-only step not in the server: on the no-parent path, roles 5 and 7 (not 6) get field +0x54 set to the first value of 0x59a..0x5a1 that no slot uses at +0x54; when all eight are taken +0x54 stays 0 (GOLDTL 0x0050b4df..0x0050b507, loop end 0x0050b5c5).",
-    "SERVERDE increments the population counter one statement earlier (gm_AllocSpieler:89) and clamps with a negated compare. The behavior is the same."
+    "SERVERDE increments the population counter one statement earlier (gm_AllocSpieler:86) and clamps with a negated compare. The behavior is the same."
   ]
 }

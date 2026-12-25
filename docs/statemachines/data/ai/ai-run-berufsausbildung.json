@@ -5,7 +5,7 @@
   "parent": "ai-decision-cycle",
   "subsystem": "ai",
   "kind": "dispatcher",
-  "summary": "Executes method 0x3a: the character sends a family member into vocational training. Message kind 0x5e carries the trainee, the payer, the chosen trade and the fee.",
+  "summary": "Executes method 0x3a: the character sends a family member into vocational training. Message kind 0x5e carries trainee, payer, trade and fee.",
   "sources": [
     {
       "function": "ai_RunBerufsausbildung",

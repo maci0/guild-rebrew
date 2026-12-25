@@ -137,7 +137,7 @@
       "calls": [
         "sim_FindAndMatchParents"
       ],
-      "doc": "Both parents were found but no character slot is free. When no parents are found the routine does not fail: sim_FindAndMatchParents returns 0, and slot 0 takes the other exits as if it were the new child.",
+      "doc": "Both parents were found but no character slot is free. Finding no parents is not a failure here: sim_FindAndMatchParents returns 0, and slot 0 takes the other exits as if it were the new child.",
       "src": "SERVER.sim_CreateCitizen:16"
     },
     {

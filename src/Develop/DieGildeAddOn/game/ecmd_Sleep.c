@@ -9,9 +9,8 @@ extern char* evt_WaitingScriptTask;
 extern char* evt_CurrentScript;
 extern volatile int gm_GameTicks;
 
-/* Sleep. While this command is the one in progress, wait until the
- * clock reaches the stored base plus the tick count divided by 14.
- * A count of -1 waits forever. The first entry records the clock. */
+/* Sleep. While this command is in progress, wait until the clock reaches the stored base plus the
+ * tick count divided by 14. A count of -1 waits forever. The first entry records the clock. */
 
 /* ADDRESS: GOLD 0x0040b710 */
 /* ADDRESS: GOLDTL 0x0040c630 */

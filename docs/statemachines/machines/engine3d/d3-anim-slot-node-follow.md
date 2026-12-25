@@ -37,7 +37,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Unarmed |  | initial | The animation carries no node along a track. One of the three indexes is -1 or the node is null. |  |
-| Armed |  | normal | A stretch of the animation is marked during which a node will be carried along. Playback has not reached it yet. Window set, mask 0x40 clear. |  |
+| Armed |  | normal | A stretch of the animation is marked for carrying a node along. Playback has not reached it yet. Window set, mask 0x40 clear. |  |
 | Following | `0x40` | normal | The node at slot+0x30 is being moved with a point of the animated model, starting from where it stood on entry. Mask 0x40 of slot+0x74 set. |  |
 
 ## Transitions
@@ -48,9 +48,9 @@ stateDiagram-v2
 | 1 | Unarmed | arm |  | Armed | Code marks a frame range, a track and a node that the animation will carry, for example an item held in a hand. What uses this in the game is unknown. Values are examples. Native evidence is only the four tests against -1 and null. | `start = 2`<br>`end = 4`<br>`track = 0`<br>`node = 1` |  | `0x00432a24` |
 | 2 | Armed | update | `frame >= start && frame < end` | Following | Playback entered the marked range. The node's current position (node+0x4c..0x54) is stored in slot+0x20..0x28 and the node is moved by the track point's offset from the start frame. | `moved = 1` | `d3_LerpVec3` `d3_TransformDirection` `d3_SetNodePosition` | `0x00432a86` |
 | 3 | Following | update | `frame >= start && frame < end` | Following | Playback went back before the marked range, so the node is left alone for now. | `moved = 1` | `d3_LerpVec3` `d3_TransformDirection` `d3_SetNodePosition` | `0x00432aa1` |
-| 4 | Following | update | `frame >= end` | Unarmed | The window is over. The node is let go where it stands and the window is cleared so it cannot fire again. | `start = -1`<br>`end = -1`<br>`track = -1`<br>`node = 0`<br>`moved = 0` |  | `0x00432a61` |
-| 5 | Armed | update |  | Armed | Playback is outside the marked range, so the node is left alone. Before the start frame nothing happens. At or past the end frame with mask 0x40 clear nothing happens either, so the window stays armed. | `moved = 0` |  | `0x00432a52` |
-| 6 | Following | update |  | Following | Playback went back before the marked range, so the object is left alone for now. Cursor moved back before the start frame. | `moved = 0` |  | `0x00432a52` |
+| 4 | Following | update | `frame >= end` | Unarmed | The window is over. The node stays where it stands and the window is cleared so it cannot fire again. | `start = -1`<br>`end = -1`<br>`track = -1`<br>`node = 0`<br>`moved = 0` |  | `0x00432a61` |
+| 5 | Armed | update |  | Armed | Playback is outside the marked range, so the node is left alone. Nothing happens before the start frame, nor at or past the end frame with mask 0x40 clear, so the window stays armed. | `moved = 0` |  | `0x00432a52` |
+| 6 | Following | update |  | Following | Playback went back before the start frame of the marked range, so the object is left alone for now. | `moved = 0` |  | `0x00432a52` |
 
 ## Events
 

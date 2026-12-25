@@ -53,7 +53,7 @@ stateDiagram-v2
 | 0 Send henchmen | `0` | normal | Assigns each henchman to this action and starts movement to the staging building. |  |
 | 1 Wait for arrival | `1` | normal | Polls every 10 minutes until all henchmen are at the staging building. |  |
 | 2 Attempt | `2` | normal | One call resolves the kidnapping. |  |
-| -1 / -2 Cancelled | `-1` | normal | Abort path. The next call cancels the henchmen's character actions. Only while the staging building still exists does it walk them to its entrance and release their action slots; if the building is gone the henchmen stay linked to the freed record. Then the record is freed. |  |
+| -1 / -2 Cancelled | `-1` | normal | Abort path. The next call cancels the henchmen's character actions and, only while the staging building still exists, walks them to its entrance and releases their action slots; if it is gone the henchmen stay linked to the record. Then the record is freed. |  |
 | Freed |  | final | The kidnapping is over. A kidnapped victim is now handled by the hostage action 0x3d. he_FreeAction released the record. |  |
 
 ## Transitions
@@ -109,7 +109,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Entfuehren: create decision (kind 0x3c)](he-start-entfuehren.md): Create handler of the Entfuehren (kidnapping) action. The record is marked cancelled when the victim or the holding building is already used by another kidnapping, when the hideout already holds a captive (building field +0x65 not -1), or when the victim is already held or jailed (hours-blocked byte +0x1b1 nonzero). Kind 0x3c is HE_ENTFUEHREN (kidnap) in he_ActionNames. Create step of the parent machine action-entfuehren.
+- [Entfuehren: create decision (kind 0x3c)](he-start-entfuehren.md): Create handler of the Entfuehren (kidnapping) action, kind 0x3c, HE_ENTFUEHREN (kidnap) in he_ActionNames. The record is marked cancelled when the victim or the holding building is already used by another kidnapping, when the hideout already holds a captive (building field +0x65 not -1), or when the victim is already held or jailed (hours-blocked byte +0x1b1 nonzero). Create step of action-entfuehren.
 
 ## Notes
 

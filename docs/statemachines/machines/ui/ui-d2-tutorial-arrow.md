@@ -49,7 +49,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | tick | `path_invalid` | 1 No arrow | The lesson's path callback returns a negative index on any call, so the call is handled as a hide: the arrow element is destroyed. |  | `d2_DestroyElement` | `d2_UpdateTutorialArrow:27` |
-| 1 | any state | show | `path_invalid` | 1 No arrow | A show call whose path callback returns a negative index is turned into a hide: no arrow is created and an existing one is destroyed. |  | `d2_DestroyElement` | `d2_UpdateTutorialArrow:27` |
+| 1 | any state | show | `path_invalid` | 1 No arrow | A show call whose path callback returns a negative index becomes a hide: no arrow is created and an existing one is destroyed. |  | `d2_DestroyElement` | `d2_UpdateTutorialArrow:27` |
 | 2 | any state | hide |  | 1 No arrow | The arrow element is destroyed. |  | `d2_DestroyElement` | `d2_UpdateTutorialArrow:126` |
 | 3 | any state | show |  | 2 Resting at start | The arrow element (image 0x1d) is created if needed and placed at the path's start point. It is only visible in the frame loop depth it was shown in. |  | `d2_CreateElement` `d2_PositionControl` | `d2_UpdateTutorialArrow:55` |
 | 4 | any state | tick | `path_changed` | 2 Resting at start | The lesson switched to another path: the arrow restarts its cycle on the new path. |  |  | `d2_UpdateTutorialArrow:33` |

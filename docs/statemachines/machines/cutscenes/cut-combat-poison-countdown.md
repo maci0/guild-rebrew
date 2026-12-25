@@ -54,7 +54,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `poisoned` | Hit by weapon 0x16e | An enemy wounds the fighter with this weapon. |
-| `interval` | 350 ticks passed | A frame of the hosting machine on which gm_GameTicks is an exact multiple of 350 (0x15e). A frame that skips that tick value skips the interval. |
+| `interval` | 350 ticks passed | A frame of the hosting machine on which gm_GameTicks is an exact multiple of 350 (0x15e). Skipping that tick value skips the interval. |
 
 ## Variables
 

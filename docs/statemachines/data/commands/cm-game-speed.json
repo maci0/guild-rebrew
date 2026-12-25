@@ -58,7 +58,7 @@
     {
       "id": "set",
       "label": "cm_SetGameSpeedSetting(target)",
-      "doc": "A specific speed is requested. The only caller in the source is ls_StartNetworkGame, which requests index 2 when a network game starts."
+      "doc": "A specific speed is requested. The only caller in the source, ls_StartNetworkGame, requests index 2 when a network game starts."
     }
   ],
   "initial": "s2",

@@ -5,7 +5,7 @@
   "parent": "ui-dialog-loop",
   "subsystem": "ui",
   "kind": "sequence",
-  "summary": "Fills the 16 rows of the load and save screens. First every .SAV file is read and placed in its slot with title, preview picture, date and dynasty data. Then every slot still free gets a placeholder row with an 'empty' label.",
+  "summary": "Fills the 16 rows of the load and save screens. First every .SAV file is placed in its slot with title, preview picture, date and dynasty data. Then every free slot gets a placeholder row with an 'empty' label.",
   "sources": [
     {
       "function": "d2_PopulateSaveSlotList",

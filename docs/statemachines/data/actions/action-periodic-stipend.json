@@ -84,7 +84,7 @@
         "cm_RequestMoveCredits",
         "he_FreeAction"
       ],
-      "doc": "The house pays the last instalment and the fine is settled. f_ac credits are taken once more and the counter f_b0 is used up.",
+      "doc": "The house pays the last instalment, settling the fine. f_ac credits are taken once more and the counter f_b0 is used up.",
       "src": "he_RunPeriodicStipend:12"
     },
     {
@@ -125,6 +125,6 @@
     "The loop ends when the decremented counter equals 0, so a start value of 0 or less never ends by itself.",
     "Nothing in this function writes -1 or -2; the cancel event stands for an outside writer.",
     "GOLD 0x00549230 and GOLDDETL 0x00537640 have the same size (159 bytes).",
-    "cm_RequestMoveCredits takes the receiver first. The call passes -1 as receiver and the house as payer, so the name he_RunPeriodicStipend is wrong: the house pays."
+    "cm_RequestMoveCredits takes the receiver first. The call passes -1 as receiver and the house as payer, so the name he_RunPeriodicStipend is wrong."
   ]
 }

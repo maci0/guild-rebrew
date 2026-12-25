@@ -49,7 +49,7 @@ stateDiagram-v2
 | Watch or compute |  | choice | The game finds out whether a local human player is involved. |  |
 | Fading to black |  | normal | The town view disappears. |  |
 | Preparing the stage |  | normal | View settings are saved, the clock of the turn timer starts, and for widescreen events the panels are hidden. |  |
-| Opening the text window |  | choice | The text window for the scene is loaded. Trials have a form of their own. The random numbers start from the seed of the event, so all machines see the same story. |  |
+| Opening the text window |  | choice | The scene's text window is loaded. Trials have their own form. The random numbers start from the event's seed, so all machines see the same story. |  |
 | Scene running |  | normal | The handler of the event type runs the trial, the duel, the execution and so on. |  |
 | Returning to the town |  | choice | Actors are removed, time runs again, the old camera and panels return and the screen fades in. |  |
 | Releasing the participants |  | choice | The participants are free for other events again. |  |
@@ -106,6 +106,6 @@ stateDiagram-v2
 
 ## Notes
 
-- The shipped code at 0x004e5b86 (cut_ExecuteCutscene:129) tests (flags == 0) & 2, which is never true, so the early return for events without a human player cannot happen. Such an event without flag 2 is therefore shown.
+- The shipped code at 0x004e5b86 (cut_ExecuteCutscene:128) tests (flags == 0) & 2, which is never true, so the early return for events without a human player cannot happen. Such an event without flag 2 is therefore shown.
 - The handler table is filled in cut_InitCutsceneRegistry:9-49.
 - cut_SkipMode and the turn counter are reset at 0x004e5a84 to 0x004e5abc, before the decision.

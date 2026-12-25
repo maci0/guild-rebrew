@@ -16,11 +16,9 @@ from pathlib import Path
 import pytest
 
 # scripts/type_records.py resolves clang via PATH (falling back to
-# /usr/bin/clang) for its AST parse, so a clang-less host cannot drive the
-# real CLI at all. Tests that never reach the parser (config validation)
-# still run; the _clang_check helper skips its syntax check where clang is
-# absent. The file-wide skip this replaces also skipped those runnable
-# tests on every clang-less host.
+# /usr/bin/clang) for its AST parse, so its real CLI needs clang. Skip per
+# test, not per file: tests that never reach the parser (config validation)
+# run anywhere, and _clang_check skips its syntax check without clang.
 CLANG_BIN = shutil.which("clang") or "/usr/bin/clang"
 requires_clang = pytest.mark.skipif(
     not Path(CLANG_BIN).is_file(),
@@ -102,12 +100,10 @@ def _make_mini_project(tmp_path: Path) -> tuple[Path, Path]:
 
 
 def _clang_check(root: Path, c_file: Path) -> None:
-    # Callers are @requires_clang, so clang exists on entry. Never
-    # pytest.skip here: the rewrite text asserts above already ran, and
-    # skipping would report the whole test skipped, discarding them --
-    # a syntactically invalid rewrite on a clang-less host (or one where
-    # clang vanished mid-run) would pass as "skipped" instead of failing.
-    # Fail loudly instead; the requires_clang gate is the only skip.
+    # Callers are @requires_clang, the only skip, so clang exists on entry.
+    # Never pytest.skip here: it would discard the text asserts that already
+    # ran, and an invalid rewrite would count as "skipped" if clang vanished
+    # mid-run. Fail loudly instead.
     assert Path(CLANG_BIN).is_file(), "clang required by @requires_clang but missing"
     res = subprocess.run(
         [
@@ -659,9 +655,8 @@ def test_poly_callee_not_propagated_and_header_proto_respected(tmp_path: Path) -
     assert "int __cdecl poly_fn(char* p)" in rewritten
     # Driver must stay byte-identical: typing `e` would need a cast at each
     # char* callee call (hdr_fn, poly_fn(e)) for its two derefs, netting zero
-    # casts removed, so the gate keeps the original. Pinning only the two
-    # signatures above passed even if the driver were rewritten (casts added
-    # at the calls) or if typing regressed the other way.
+    # casts removed, so the gate keeps the original. The two signatures above
+    # do not show a rewritten driver.
     assert rewritten == original
     assert "net casts removed=0" in res.stdout
     _clang_check(root, src)

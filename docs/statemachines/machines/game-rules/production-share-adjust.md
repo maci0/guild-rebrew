@@ -4,7 +4,7 @@ Generated from [`data/game-rules/production-share-adjust.json`](../../data/game-
 
 [Atlas](../../README.md) / [game-rules](README.md) / [All systems of the game](../app/game-systems.md) / [Game rules overview](game-rules-overview.md) / [Buildings, goods and the market](map-game-rules-economy.md)
 
-gm_AdjustProductionShare sets the percentage of a workshop's capacity given to one product, as chosen on a slider of the production settings dialog. The difference is taken from or given to the other unlocked products one point at a time, round robin from a cursor that is kept between calls.
+gm_AdjustProductionShare sets the percentage of a workshop's capacity given to one product, chosen on a slider of the production settings dialog. The difference is taken from or given to the other unlocked products one point at a time, round robin from a cursor kept between calls.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/production-share-adjust)
 
@@ -84,7 +84,7 @@ stateDiagram-v2
 
 ## Notes
 
-- The loop at gm_AdjustProductionShare:42-52 has no exit other than delta reaching 0. If no slot can take a point it does not terminate; the checks at gm_AdjustProductionShare:29 make that unlikely but do not exclude it.
+- The loop at gm_AdjustProductionShare:42-52 exits only when delta reaches 0. If no slot can take a point it does not terminate; the checks at gm_AdjustProductionShare:29 make that unlikely but do not exclude it.
 - Callers are d2_RunProdSettingsDialog:92,169.
 - The product being set is not tested for its own lock flag. A locked product can be changed; its old share was already subtracted from avail, so its request is limited to 100 minus its own old share and the other locked products (gm_AdjustProductionShare:23-33).
 - Addresses: GOLD 0x005a8860, GOLDDE 0x005a8710, GOLDTL 0x005b1ce0 and GOLDDETL 0x005966e0.

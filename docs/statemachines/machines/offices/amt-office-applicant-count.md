@@ -4,7 +4,7 @@ Generated from [`data/offices/amt-office-applicant-count.json`](../../data/offic
 
 [Atlas](../../README.md) / [offices](README.md) / [All systems of the game](../app/game-systems.md) / [Offices and court overview](offices-overview.md) / [Office application (Amtsbewerbung)](amt-office-application.md)
 
-Counter of applicants on one vacant office seat. It is raised by each accepted application up to 4, lowered when an applicant is released or appointed to the twin seat, and zeroed when the seat is vacated.
+Counter of applicants on one vacant office seat. Each accepted application raises it up to 4, an applicant's release or appointment to the twin seat lowers it, and vacating the seat zeroes it.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/amt-office-applicant-count)
 

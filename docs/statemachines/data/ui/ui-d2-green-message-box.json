@@ -179,10 +179,10 @@
     "d2_DestroyForm"
    ],
    "src": "d2_ShowGreenMessageBox:77",
-   "doc": "The box was opened with the auto close flag and its 500 game ticks are over, so it disappears by itself."
+   "doc": "The box was opened with the auto close flag and closes itself because its 500 game ticks are over."
   }
  ],
  "notes": [
-  "Unlike the modal box there is no hovered window test on the button actions."
+  "Unlike in the modal box, button actions have no hovered window test."
  ]
 }

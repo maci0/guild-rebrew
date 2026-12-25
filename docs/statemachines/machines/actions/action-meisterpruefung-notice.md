@@ -43,7 +43,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | 0 Open popup | `0` | initial | The notice is about to be shown: a character of the house can now train for the next job level. |  |
-| 1 Wait for answer | `1` | normal | The popup is on screen and the action waits for the player to press a button. There is no deadline. |  |
+| 1 Wait for answer | `1` | normal | The popup is on screen, waiting without a deadline for the player to press a button. |  |
 | -1 / -2 Cancelled | `-1` | normal | The training notice is out of date because the same house has received its diploma. he_InitMeisterpruefungPassed writes -1 into the pending notice; the next call removes it. |  |
 | Freed |  | final | The training notice was answered, closed or withdrawn. he_FreeAction released the record. |  |
 
@@ -95,6 +95,6 @@ stateDiagram-v2
 
 - In GOLD the accept value is 0 instead of 2 (compile time constant in the source).
 - State 1 reads the slot pointer at +0x74 without a null check. On accept it also uses the character record and the object 0x13 query result without null checks (he_RunMeisterpruefungNotice:52-55).
-- When the character at +0xac is not found in state 0 the popup is still opened and action_state still becomes 1, but no sound plays and no text is added (he_RunMeisterpruefungNotice:21-45).
+- When the character at +0xac is not found in state 0 the popup still opens and action_state still becomes 1, but without sound or text (he_RunMeisterpruefungNotice:21-45).
 - Hand-off: creating the passed diploma (action 0x26, machine action-meisterpruefung-passed) cancels a pending notice.
 - GOLD 0x0055ce90 and GOLDDETL 0x0054b250 have the same size (492 bytes).

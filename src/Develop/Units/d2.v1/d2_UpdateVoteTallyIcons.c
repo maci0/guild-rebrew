@@ -14,12 +14,11 @@ void io_FormatTextBuffer(void*, int, ...);
 void d2_SetElementFont(int, int);
 void d2_AddElementToWindow(int, int, int, int);
 
-/* The positional GOLD twin 0x4d8cb0 is NOT the same build: its first 0xcf bytes
- * match, then the a3 branches drop the reference's `movsx eax,dx` truncation
- * (`lea edx,[eax+eax*4+0x28] / add edx,edx / push edx`) where GOLDTL has
- * `... / movsx eax,dx / push eax`, and the a3==1 arm schedules its
- * `g_772514` load before the counter load.  The `(short)` cast is source-level,
- * so one body cannot carry both markers; the file stays GOLDTL-only. */
+/* The positional GOLD twin 0x4d8cb0 is NOT the same build: its first 0xcf bytes match, then the a3
+ * branches drop the reference's `movsx eax,dx` truncation (`lea edx,[eax+eax*4+0x28] / add edx,edx
+ * / push edx`) where GOLDTL has `... / movsx eax,dx / push eax`, and the a3==1 arm loads `g_772514`
+ * before the counter. The `(short)` cast is source-level, so one body cannot carry both markers;
+ * the file stays GOLDTL-only. */
 
 /* ADDRESS: GOLDTL 0x004da510 */
 /* ADDRESS: GOLDDETL 0x004c6fe0 */

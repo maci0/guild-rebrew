@@ -46,7 +46,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 Normal | override |  | Apply track or duck | A scene takes over the music. The ambient sound setting is saved and ambient sound is switched off. | `saved = ambient`<br>`ambient = 0` |  | `msx_OverrideMusicTrack:6` |
-| 1 | 1 Override active | override |  | Apply track or duck | A second override request during an override only changes the piece or ducks again. The saved ambient setting is kept. |  |  | `msx_OverrideMusicTrack:8` |
+| 1 | 1 Override active | override |  | Apply track or duck | A second override request only changes the piece or ducks again. The saved ambient setting is kept. |  |  | `msx_OverrideMusicTrack:8` |
 | 2 | Apply track or duck | automatic | `music_on && has_track` | 1 Override active | The current track is stopped with a fade and the new track becomes tp_msx_CurrentTrack and tp_msx_MusicTrack. | `override_track = 1` | `msx_StopTrack` `msx_StartTrack` | `msx_OverrideMusicTrack:13` |
 | 3 | Apply track or duck | automatic | `music_on` | 1 Override active | No piece was named: the running music is turned down to 40 percent over 2 seconds. | `duck = 40` | `msx_FadeMasterVolumeIfTrackActive` | `msx_OverrideMusicTrack:16` |
 | 4 | Apply track or duck | automatic |  | 1 Override active | Music is switched off in the options, so only the ambient sound was silenced. |  |  | `msx_OverrideMusicTrack:8` |

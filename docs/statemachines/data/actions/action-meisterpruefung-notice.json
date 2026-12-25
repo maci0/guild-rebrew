@@ -110,7 +110,7 @@
       "id": "s1",
       "label": "1 Wait for answer",
       "value": "1",
-      "doc": "The popup is on screen and the action waits for the player to press a button. There is no deadline."
+      "doc": "The popup is on screen, waiting without a deadline for the player to press a button."
     },
     {
       "id": "cancelled",
@@ -257,7 +257,7 @@
   "notes": [
     "In GOLD the accept value is 0 instead of 2 (compile time constant in the source).",
     "State 1 reads the slot pointer at +0x74 without a null check. On accept it also uses the character record and the object 0x13 query result without null checks (he_RunMeisterpruefungNotice:52-55).",
-    "When the character at +0xac is not found in state 0 the popup is still opened and action_state still becomes 1, but no sound plays and no text is added (he_RunMeisterpruefungNotice:21-45).",
+    "When the character at +0xac is not found in state 0 the popup still opens and action_state still becomes 1, but without sound or text (he_RunMeisterpruefungNotice:21-45).",
     "Hand-off: creating the passed diploma (action 0x26, machine action-meisterpruefung-passed) cancels a pending notice.",
     "GOLD 0x0055ce90 and GOLDDETL 0x0054b250 have the same size (492 bytes)."
   ]

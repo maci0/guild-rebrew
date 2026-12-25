@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 562" width="570" height="562" role="img" aria-labelledby="t d" data-machine="runtime-vfs-lifecycle" data-key="726c5bb49613" data-body="0 74 570 488">
-<title id="t">Virtual file system lifecycle</title><desc id="d">vfs_init scans the game data folder and the archives inside it into a directory tree, so that game code can open files by a path relative to that root. vfs_exit frees the tree, reports and closes streams that are still open and releases the entry pool.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 562" width="570" height="562" role="img" aria-labelledby="t d" data-machine="runtime-vfs-lifecycle" data-key="47b6301814b4" data-body="0 74 570 488">
+<title id="t">Virtual file system lifecycle</title><desc id="d">vfs_init scans the game data folder and its archives into a directory tree, so that game code can open files by a path relative to that root. vfs_exit frees the tree, reports and closes streams still open and releases the entry pool.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

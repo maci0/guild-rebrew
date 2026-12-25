@@ -4,7 +4,7 @@ Generated from [`data/loadsave/ls-net-sync-flags.json`](../../data/loadsave/ls-n
 
 [Atlas](../../README.md) / [loadsave](README.md) / [All systems of the game](../app/game-systems.md) / [Saving and loading overview](loadsave-overview.md) / [ls_StartNetworkGame: client start of a new network game](ls-start-network-game.md)
 
-A bit set on the client that the server controls with commands. During a network start it tells the client its role and when to go. During play one bit says whether this client is the first in the server's list at the last round end.
+A client bit set the server controls with commands. During a network start it tells the client its role and when to go. During play one bit says whether this client was first in the server's list at the last round end.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ls-net-sync-flags)
 

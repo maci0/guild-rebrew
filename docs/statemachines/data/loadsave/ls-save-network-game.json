@@ -92,17 +92,17 @@
     {
       "id": "sync-after",
       "label": "Sync after answers",
-      "doc": "All clients come to the same point of the game, so that everyone saves the same state. cm_SaveGameAndWait runs a second time."
+      "doc": "All clients come to the same point of the game, so that all save the same state. cm_SaveGameAndWait runs again."
     },
     {
       "id": "write-srv",
       "label": "Write server part",
-      "doc": "The short save that the server needs to continue the game later is written. ls_SaveGame writes <name>.SRV with flags 6."
+      "doc": "ls_SaveGame writes <name>.SRV with flags 6, the short save the server needs to continue the game later."
     },
     {
       "id": "write-sav",
       "label": "Write client part",
-      "doc": "The full save that each player loads from his own disk later is written. ls_SaveGame writes <name>.SAV with flags 5."
+      "doc": "ls_SaveGame writes <name>.SAV with flags 5, the full save that each player later loads from his own disk."
     },
     {
       "id": "done",

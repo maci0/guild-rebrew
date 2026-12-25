@@ -81,7 +81,7 @@
     {
       "id": "frame-top",
       "label": "Frame call from the top handler",
-      "doc": "The frame loop is entered by the handler that is on top of the stack, the screen or dialog the player currently uses."
+      "doc": "The handler on top of the stack, the screen or dialog the player currently uses, enters the frame loop."
     },
     {
       "id": "frame-new",
@@ -137,7 +137,7 @@
       "actions": [
         "result = 1"
       ],
-      "doc": "The loop that is already on top asks for another frame and may go on.",
+      "doc": "The loop already on top asks for another frame and may go on.",
       "src": "main_RunFrameLoop:70"
     },
     {
@@ -223,7 +223,7 @@
       "actions": [
         "close_req = 0"
       ],
-      "doc": "The named loop is already on top, so the count is set to 0 and the pending close is cancelled. A handler that is not on the stack leaves the count unchanged.",
+      "doc": "The named loop is already on top, so the count is set to 0, cancelling the pending close. A handler not on the stack leaves the count unchanged.",
       "src": "main_ExitToFrameHandler:7"
     },
     {
@@ -238,7 +238,7 @@
       "calls": [
         "main_ExitToFrameHandler"
       ],
-      "doc": "The player leaves the running game, so every open window and dialog above the game loop closes. main_RunGameLoop sits at level 1, so everything above it unwinds.",
+      "doc": "The player leaves the running game. main_RunGameLoop sits at level 1, so every open window and dialog above it closes.",
       "src": "main_ExitToGameLoop:3"
     },
     {

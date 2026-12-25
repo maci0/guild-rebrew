@@ -53,7 +53,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Record allocated | create | `!building_ok` | Freed | The building to upgrade no longer exists, so the order is dropped right away. |  | `he_FreeAction` | `he_StartSellGebaeudeObjekt:14` |
 | 1 | Record allocated | create |  | 0 Upgrade pending | The building is marked as busy with a room upgrade. The building id is stored in f_10 and bit 0x80 set unless it is already set. | `busy_bit = 1` | `gm_AddTime` `cm_RequestChangeBits` | `he_StartSellGebaeudeObjekt:22` |
-| 2 | any state | cancel |  | -1/-2 Cancel requested | Someone outside the handler asks the action to stop: the game cancels it (-1) or the entity's actions are cleared (-2). |  |  | `he_RunSellGebaeudeObjekt:65` |
+| 2 | any state | cancel |  | -1/-2 Cancel requested | Code outside the handler requests a stop: the game cancels it (-1) or the entity's actions are cleared (-2). |  |  | `he_RunSellGebaeudeObjekt:65` |
 | 3 | -1/-2 Cancel requested | step |  | Freed | Upgrade cancelled: the building's busy mark is removed so it can be used again. No object is added. | `busy_bit = 0` | `cm_RequestChangeBits` `he_FreeAction` | `he_RunSellGebaeudeObjekt:67` |
 | 4 | 0 Upgrade pending | step | `building_ok` | 1 Report | The building receives one object of type +0xb0. cm_SendSellObjekt runs with destination = building, source = -1 (nobody), count 1, the active town and price 0. Bit 0x80 is cleared. | `delivery_sent = 1`<br>`busy_bit = 0` | `cm_SendSellObjekt` `cm_RequestChangeBits` | `he_RunSellGebaeudeObjekt:25` |
 | 5 | 0 Upgrade pending | step |  | 1 Report | Building gone: only the state advances. |  |  | `he_RunSellGebaeudeObjekt:25` |

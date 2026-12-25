@@ -76,11 +76,11 @@ stateDiagram-v2
 | 8 | Keyboard device created | step | `ok` | Keyboard configured | The keyboard is set up for the game: data format, cooperative level and event buffer were accepted. |  |  | `io_InitDirectInputMouse:83` |
 | 9 | Keyboard device created | step |  | Setup failed | Data format, cooperative level or buffer size failed. The last two fail without a message. | `result = 0` | `io_FormatInputError` | `io_InitDirectInputMouse:94` |
 | 10 | Keyboard configured | step |  | Devices acquired | Mouse and keyboard now belong to the game and the player's input is read. | `result = 1` | `io_AcquireMouse` `io_BuildKeyTranslateTable` | `io_InitDirectInputMouse:105` |
-| 11 | Devices acquired | focus-lost | `activated` | Devices released | The player switched to another program: the devices and sound drivers are released, the game timer is paused and the window is moved to the bottom. |  | `io_AcquireKeyboard` `io_AcquireMouse` `msx_ReleaseAllDrivers` `SetWindowPos` | `main_WindowProc:73` |
-| 12 | Devices acquired | focus-lost |  | Devices acquired | Before main_OpenEngine has set main_WindowActivated, a deactivation only marks the window minimized and moves it to the bottom; the devices stay acquired. |  | `SetWindowPos` | `main_WindowProc:71` |
-| 13 | Devices released | focus-gained |  | Devices acquired | The player came back. If the 3D device was lost the client waits for it and rebuilds its buffers, then the timer resumes, the sound drivers and both input devices are acquired again. |  | `d3_TestCooperativeLevel` `msx_ReacquireAllWaveDrivers` `io_AcquireKeyboard` `io_AcquireMouse` | `main_WindowProc:61` |
-| 14 | Devices acquired | focus-gained |  | Devices acquired | Activation while the devices are already held changes nothing. |  |  | `main_WindowProc:26` |
-| 15 | Devices released | focus-lost |  | Devices released | A repeated deactivation changes nothing. |  |  | `main_WindowProc:67` |
+| 11 | Devices acquired | focus-lost | `activated` | Devices released | The player switched to another program: the devices and sound drivers are released, the game timer is paused and the window is moved to the bottom. |  | `io_AcquireKeyboard` `io_AcquireMouse` `msx_ReleaseAllDrivers` `SetWindowPos` | `main_WindowProc:72` |
+| 12 | Devices acquired | focus-lost |  | Devices acquired | Before main_OpenEngine has set main_WindowActivated, a deactivation only marks the window minimized and moves it to the bottom; the devices stay acquired. |  | `SetWindowPos` | `main_WindowProc:70` |
+| 13 | Devices released | focus-gained |  | Devices acquired | The player came back. If the 3D device was lost the client waits for it and rebuilds its buffers, then the timer resumes, the sound drivers and both input devices are acquired again. |  | `d3_TestCooperativeLevel` `msx_ReacquireAllWaveDrivers` `io_AcquireKeyboard` `io_AcquireMouse` | `main_WindowProc:60` |
+| 14 | Devices acquired | focus-gained |  | Devices acquired | Activation while the devices are already held changes nothing. |  |  | `main_WindowProc:25` |
+| 15 | Devices released | focus-lost |  | Devices released | A repeated deactivation changes nothing. |  |  | `main_WindowProc:66` |
 
 ## Events
 

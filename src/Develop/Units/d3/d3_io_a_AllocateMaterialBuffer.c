@@ -24,6 +24,5 @@ void d3_io_a_AllocateMaterialBuffer(int unused, char* s)
 		*(void**) (s + 0x10) = m_alloc(n * 0xe0, str_d3_io_a_AGIMaterialBuffer);
 	}
 }
-/* Layout scaffolding: shifts the next source object to its reference
- * VA. 0x90 filler, not reconstruction. Layout filler only. */
+/* Layout filler only (0x90), not reconstruction: shifts the next source object to its reference VA. */
 #pragma data_seg(".text")

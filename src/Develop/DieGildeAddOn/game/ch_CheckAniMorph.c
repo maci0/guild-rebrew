@@ -21,11 +21,10 @@ int d3_GetContextIndex(char*);
 #define MORPH_MODEL_FIELD2 0x40c
 #endif
 
-/* Completes a pending animation morph on the character. A finished morph is
- * reported and released, a pending morph stream is created against the
- * current animation, and a plain pending animation stream is attached after
- * its name is resolved. The entity's animation slot is cleared in each
- * completed path. */
+/* Completes a pending animation morph on the character. A finished morph is reported and released,
+ * a pending morph stream is created against the current animation, and a plain pending animation
+ * stream is attached after its name is resolved. Each completed path clears the entity's animation
+ * slot. */
 /* ADDRESS: GOLD 0x00403dc0 */
 /* ADDRESS: GOLDTL 0x004045c0 */
 /* ADDRESS: GOLDDETL 0x00403af0 */

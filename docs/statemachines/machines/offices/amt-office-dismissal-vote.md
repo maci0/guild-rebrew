@@ -42,7 +42,7 @@ stateDiagram-v2
 | Idle |  | initial | No motion is being voted on. |  |
 | Look up holder and setter |  | choice | The challenged holder and the challenger are looked up. |  |
 | Skipped |  | final | A missing record leaves the slot unchanged. |  |
-| Tally |  | choice | Voters are the slots of the snapshot whose holder exists, holds a city office (+0x166 nonzero) and has byte +0x1b1 zero. A voter that does not qualify has score 3 and counts nowhere. |  |
+| Tally |  | choice | Voters are the snapshot slots whose holder exists, holds a city office (+0x166 nonzero) and has byte +0x1b1 zero. A non-qualifying voter has score 3 and counts nowhere. |  |
 | Holder dismissed |  | final | The holder lost the vote. His office is vacant and open for applications. |  |
 | Holder confirmed |  | final | The motion failed. The holder keeps the office and the motion is cleared. |  |
 

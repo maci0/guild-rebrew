@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3-object-view-matrix-cache.json`](../../data/eng
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Scene objects](map-engine3d-objects.md) / [Scene object spawn and node kind](d3-object-spawn.md)
 
-Two flag masks of +0x216 remember that an object's world matrix (0x20) and its camera relative matrix (0x40) are up to date. d3_UpdateObjectCameraTransform rebuilds only what is missing unless forced or asked for a different camera.
+Two flag masks of +0x216 mark an object's world matrix (0x20) and camera relative matrix (0x40) as up to date. d3_UpdateObjectCameraTransform rebuilds only what is missing unless forced or asked for a different camera.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-object-view-matrix-cache)
 

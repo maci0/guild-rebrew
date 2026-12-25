@@ -150,7 +150,7 @@
     {
       "id": "nothing",
       "label": "Nothing started",
-      "doc": "No location music was started. Whatever played before keeps playing, but when this state is reached after the settle step its group has already lost its active flag and its points."
+      "doc": "No location music was started. Whatever played before keeps playing, but when this state follows the settle step its group has already lost its active flag and its points."
     }
   ],
   "transitions": [
@@ -223,7 +223,7 @@
       "calls": [
         "msx_StartTrack"
       ],
-      "doc": "The piece that was playing on the last visit goes on. active = 1. Logs with the format at s_68a14c (\"Resuming location-track ...\").",
+      "doc": "The piece from the last visit goes on. active = 1. Logs with the format at s_68a14c (\"Resuming location-track ...\").",
       "src": "msx_StartLocationTrack:72"
     },
     {

@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 521 696" width="521" height="696" role="img" aria-labelledby="t d" data-machine="he-run-suchen" data-key="21d3e5358113" data-body="0 74 521 622">
-<title id="t">Vorkommen suchen (search for deposits) job</title><desc id="d">Runs action kind 8. Workers of a building search for a good. he_StartSuchen sets the due time four hours plus up to 59 minutes after the start. When it is due the found amount is credited through cm_SendSellObjekt, the owner is told and the workers are released. Kind 0x08 is HE_VORKOMMEN_SUCHEN (search for deposits) in he_ActionNames.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 521 696" width="521" height="696" role="img" aria-labelledby="t d" data-machine="he-run-suchen" data-key="c70513507f5a" data-body="0 74 521 622">
+<title id="t">Vorkommen suchen (search for deposits) job</title><desc id="d">Runs action kind 8 (0x08, HE_VORKOMMEN_SUCHEN, search for deposits, in he_ActionNames). Workers of a building search for a good. he_StartSuchen sets the due time four hours plus up to 59 minutes after the start. When due, the found amount is credited through cm_SendSellObjekt, the owner is told and the workers are released.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

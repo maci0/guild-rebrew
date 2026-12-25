@@ -37,7 +37,7 @@
       "init": 0,
       "min": 0,
       "max": 20,
-      "doc": "Kind byte of the recipient (entity+2). Kinds 6 and 7 additionally receive a written message; what those kinds are (probably player dynasties) is not verified."
+      "doc": "Kind byte of the recipient (entity+2). Kinds 6 and 7 (probably player dynasties, not verified) additionally receive a written message."
     },
     {
       "name": "close_requested",
@@ -65,7 +65,7 @@
     {
       "id": "enter",
       "label": "d2_RunPaymentTargetDialog(entity)",
-      "doc": "The player starts a payment to another person. The crime record written on success suggests this is a bribe; that reading is not verified."
+      "doc": "The player starts a payment to another person. The crime record written on success suggests a bribe; that reading is not verified."
     },
     {
       "id": "right-click",
@@ -104,7 +104,7 @@
     {
       "id": "open",
       "label": "Dialog loop",
-      "doc": "The parchment (text 0x174d naming the recipient) is on screen with an amount control. The suggested amount is a small share of both parties' combined wealth, limited by what the player can spend. Side windows show the recipient's status. Frame mask 0x677c7."
+      "doc": "The parchment (text 0x174d naming the recipient) shows an amount control. The suggested amount is a small share of both parties' combined wealth, limited by what the player can spend. Side windows show the recipient's status. Frame mask 0x677c7."
     },
     {
       "id": "closed",

@@ -107,8 +107,8 @@ stateDiagram-v2
 
 - [Join request handling](lb-player-has-joined.md): Server handler of lobby request 2. A connection that is in lobby mode but not yet joined sends its player record. The server refuses it when the lobby is full, moves it to a free colour slot when the wanted one is taken, stores the record and announces the new player.
 - [Leave request handling](lb-leave-lobby.md): Server handler of lobby request 3 (lb_BroadcastStateChange). It marks the sender's slot for closing, tells every lobby member who left and whether it was the host, and leaves the actual disconnect to the lobby loop.
-- [Lobby chat routing](lb-route-command.md): Server handler of lobby request 6 (cm_RouteCommand). A message with a target id is delivered to that player and echoed to the sender. A message without target goes to every lobby member. Clients append it to the chat log.
-- [Lobby entry query](lb-entity-sync.md): Server handler of lobby request 5. The sender names a player id and gets that player's stored lobby record back. Only the sender receives the answer.
+- [Lobby chat routing](lb-route-command.md): Server handler of lobby request 6 (cm_RouteCommand). A message with a target id goes to that player and back to the sender, one without target to every lobby member. Clients append it to the chat log.
+- [Lobby entry query](lb-entity-sync.md): Server handler of lobby request 5. The sender names a player id and alone receives that player's stored lobby record.
 - [Player record change handling](lb-player-record-broadcast.md): Server handler of lobby request 4. A joined player sends a new version of its own lobby record. If the new colour slot belongs to another player, the sender keeps its old slot. The ready mark is kept, and every lobby member receives the result.
 - [Ready request handling](lb-player-ready-status.md): Server handler of lobby request 1. It accepts a ready value of 0 or 1 from a joined player for its own id, stores it in the player's lobby record and the slot's flag 0x800, and tells every lobby member.
 

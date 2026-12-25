@@ -5,7 +5,7 @@
   "parent": "map-ui-session",
   "subsystem": "ui",
   "kind": "fsm",
-  "summary": "Picks the dialog shown when a mission ends its turn. main_RunFrameLoop calls d2_HandleMissionTurnEnd once per frame while gm_ActiveMissionEntityId is set in the world HUD. Single player goes to d2_FinishHistoryMissionDialog. In a network game the player who holds the mission gets the mission dialog, every other player gets a briefing; for the history mission (index 5) the other players wait in the special_mission form until the holder has decided, then move on to the follow up dialog.",
+  "summary": "Picks the dialog shown when a mission ends its turn. main_RunFrameLoop calls d2_HandleMissionTurnEnd once per frame while gm_ActiveMissionEntityId is set in the world HUD. Single player goes to d2_FinishHistoryMissionDialog. In a network game the mission holder gets the mission dialog, every other player a briefing; for the history mission (index 5) the other players wait in the special_mission form until the holder has decided, then get the follow up dialog.",
   "sources": [
     {
       "function": "d2_HandleMissionTurnEnd",
@@ -201,7 +201,7 @@
         "r = 3"
       ],
       "src": "d2_WaitHistoryMissionDialog:23",
-      "doc": "The holder finished and the game is being left, so the follow up is the exit to the game loop."
+      "doc": "The holder finished and the game is being left, so the exit to the game loop follows."
     },
     {
       "from": "waiting",
@@ -212,7 +212,7 @@
         "r = (mission != 5) + 1"
       ],
       "src": "d2_WaitHistoryMissionDialog:26",
-      "doc": "The holder finished. If the history mission is still selected the follow up is the mission spec dialog, otherwise the holder picked another mission and the special mission dialog follows. The close request is set at d2_WaitHistoryMissionDialog:28."
+      "doc": "The holder finished. If the history mission is still selected the mission spec dialog follows, otherwise the holder picked another mission and the special mission dialog follows. The close request is set at d2_WaitHistoryMissionDialog:28."
     },
     {
       "from": "waiting",

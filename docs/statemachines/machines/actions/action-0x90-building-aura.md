@@ -90,7 +90,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Action 0x90: create decision](he-start-action0x90.md): Create handler of action kind 0x90, the cemetery's "fog of horror". Only one such action may exist per target building; otherwise the action spawns a kind 0x91 action, the acting house pays action points and the action is armed. Create step of the parent machine action-0x90-building-aura.
+- [Action 0x90: create decision](he-start-action0x90.md): Create handler of action kind 0x90, the cemetery's "fog of horror". Only one such action may exist per target building; otherwise the action spawns a kind 0x91 action, the acting house pays action points and the action is armed. Create step of action-0x90-building-aura.
 
 ## Notes
 

@@ -131,7 +131,7 @@
     {
       "id": "open",
       "label": "Dialog loop",
-      "doc": "The player sees the price for poisoning the chosen victim and can accept or decline. Form Locations\\Domizil\\kabinett, frame mask 0x677c7. Text 0x402e shows the price and the target."
+      "doc": "The player can accept or decline poisoning the chosen victim. Form Locations\\Domizil\\kabinett, frame mask 0x677c7. Text 0x402e shows the price and the target."
     },
     {
       "id": "sending",
@@ -281,7 +281,7 @@
         "cm_GetCommandStatus",
         "d3snd_PlaySoundEffect"
       ],
-      "doc": "The order is confirmed. A comment sound plays and the dialog is marked to close. Plays KOMMENTARE at 0x58aa77 and sets d2_DialogCloseRequested at 0x58aa87."
+      "doc": "The order is confirmed. Plays the comment sound KOMMENTARE at 0x58aa77 and sets d2_DialogCloseRequested at 0x58aa87."
     },
     {
       "from": "open",

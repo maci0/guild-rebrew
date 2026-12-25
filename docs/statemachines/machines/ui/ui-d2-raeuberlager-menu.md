@@ -43,8 +43,8 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The screen is not on display. Nothing runs until the game calls the function. |  |
-| Scene setup |  | choice | Before the menu starts, the room is dressed for the building level: the great sword (ub_GROSSSCHWERT) is a decoration of level 2 and above. |  |
-| Menu loop |  | normal | The room is on screen. The player can click its objects and contact points, each of which opens its own dialog. Frame mask 0x67fff. |  |
+| Scene setup |  | choice | Before the menu starts, the room is dressed for the building level: level 2 and above has the great sword (ub_GROSSSCHWERT). |  |
+| Menu loop |  | normal | The player can click the room's objects and contact points, each of which opens its own dialog. Frame mask 0x67fff. |  |
 | Closed |  | final | The screen is gone and control returns to the caller. |  |
 
 ## Transitions

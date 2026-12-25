@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 360" width="420" height="360" role="img" aria-labelledby="t d" data-machine="server-overflow-slot" data-key="99607e9f4212" data-body="0 74 420 286">
-<title id="t">Server overflow connection slot</title><desc id="d">The ninth slot takes a connection when all 8 player slots are used. Its first complete packet is answered with a type 2 command and the connection is closed.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 360" width="420" height="360" role="img" aria-labelledby="t d" data-machine="server-overflow-slot" data-key="ebc1ba2e713c" data-body="0 74 420 286">
+<title id="t">Server overflow connection slot</title><desc id="d">The ninth slot takes a connection when all 8 player slots are used. Its first complete packet gets a type 2 command and the connection is closed.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

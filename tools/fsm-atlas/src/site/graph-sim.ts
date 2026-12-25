@@ -309,7 +309,7 @@ export class ForceSimulation {
         const pull = (n.level === 0 ? 0.06 : cfg.clusterPull) * alpha;
         n.vx += (n.anchorX - n.x) * pull;
         n.vy += (n.anchorY - n.y) * pull;
-        // Very light global centering so isolated clusters never drift away.
+        // Light global centering so isolated clusters never drift away.
         n.vx += -n.x * 0.0025 * alpha;
         n.vy += -n.y * 0.0025 * alpha;
       }

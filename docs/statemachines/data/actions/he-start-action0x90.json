@@ -5,7 +5,7 @@
   "parent": "action-0x90-building-aura",
   "subsystem": "actions",
   "kind": "lifecycle",
-  "summary": "Create handler of action kind 0x90, the cemetery's \"fog of horror\". Only one such action may exist per target building; otherwise the action spawns a kind 0x91 action, the acting house pays action points and the action is armed. Create step of the parent machine action-0x90-building-aura.",
+  "summary": "Create handler of action kind 0x90, the cemetery's \"fog of horror\". Only one such action may exist per target building; otherwise the action spawns a kind 0x91 action, the acting house pays action points and the action is armed. Create step of action-0x90-building-aura.",
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
@@ -57,7 +57,7 @@
       "id": "untouched",
       "label": "0 Untouched (hold flag)",
       "kind": "final",
-      "doc": "The record is on hold, so the handler only resets action_state and leaves the rest alone. action_state was still rewritten to 0 at he_StartAction0x90:6.",
+      "doc": "The record is on hold, so the handler only rewrites action_state to 0 (he_StartAction0x90:6).",
       "value": "0"
     },
     {
@@ -115,7 +115,7 @@
         "gm_AddTime",
         "cm_SendSetHE"
       ],
-      "doc": "The cast goes ahead: the companion action that he_UpdateNecromancerFog runs is spawned and the caster pays action points. The exact spell name is not confirmed. The request sent with cm_SendCopyEntityData has kind 0x91 (the action run by he_UpdateNecromancerFog), code 0xa, this action's serial and f_b0.",
+      "doc": "The cast goes ahead: the caster pays action points and cm_SendCopyEntityData requests the companion action, kind 0x91 (run by he_UpdateNecromancerFog), with code 0xa, this action's serial and f_b0. The exact spell name is not confirmed.",
       "src": "he_StartAction0x90:17"
     }
   ],

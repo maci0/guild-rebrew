@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1112 494" width="1112" height="494" role="img" aria-labelledby="t d" data-machine="ui-d2-city-scroll-map-dialog" data-key="5d3d2e103e5c" data-body="0 74 1112 420">
-<title id="t">City scroll map dialog</title><desc id="d">Scrollable Landkarte (city map) used as a target picker. The flags argument selects which kind of map element reacts to a left click and whether the click returns a value, opens a nested dialog or calls the callback.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1112 494" width="1112" height="494" role="img" aria-labelledby="t d" data-machine="ui-d2-city-scroll-map-dialog" data-key="3293d022531a" data-body="0 74 1112 420">
+<title id="t">City scroll map dialog</title><desc id="d">Scrollable Landkarte (city map) used as a target picker. The flags argument selects which map elements react to a left click and whether the click returns a value, opens a nested dialog or calls the callback.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

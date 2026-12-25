@@ -54,7 +54,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | View shown |  | initial | The current view is on screen and the player does nothing. |  |
 | Combat command popup form |  | normal | The small command form (Cutscenes combat_cmd) that appears next to a combat unit on screen. At most one exists; its id is kept in d2_CombatCommandFormId. Showing it for a unit replaces the previous one, and clearing the combat status overlays destroys it. | [Combat command popup form](ui-d2-combat-command-form.md) |
-| Combat end cutscene |  | normal | Screen shown when a fight is over. It names the winner, lists both parties, and then settles the spoils: loot, the fate of a conquered building (take over, plunder, damage or spare), or the arena payout. | [Combat end cutscene (result pages and spoils)](ui-d2-combat-end-cutscene.md) |
+| Combat end cutscene |  | normal | Screen shown after a fight. It names the winner, lists both parties, and settles the spoils: loot, the fate of a conquered building (take over, plunder, damage or spare), or the arena payout. | [Combat end cutscene (result pages and spoils)](ui-d2-combat-end-cutscene.md) |
 | Combat slot status banner |  | normal | Formats the status banner for one fighter from the state field +4 of its combat entity slot. State 2 also tints the opponent red when it maps onto the super map. | [Combat slot status banner](ui-d2-combat-slot-status.md) |
 | Combat turn frame update |  | normal | Runs once per frame while the player controls a combat turn. It shows the turn timer, updates unit HUD, hover, selection box, effects, bombs and pot grenades, and ends the turn screen when the clock runs out or the fight is called off. | [Combat turn frame update](ui-d2-combat-turn-frame.md) |
 | Combat unit card selection toggle |  | normal | One bit per combat unit card: whether the unit is part of the selected group. A click on the card icon copies the icon control's toggle value into the unit; every frame the bit drives the icon state and the selected unit count. | [Combat unit card selection toggle](ui-d2-combat-unit-select-toggle.md) |
@@ -117,7 +117,7 @@ stateDiagram-v2
 ## Sub-machines
 
 - [Combat command popup form](ui-d2-combat-command-form.md): The small command form (Cutscenes combat_cmd) that appears next to a combat unit on screen. At most one exists; its id is kept in d2_CombatCommandFormId. Showing it for a unit replaces the previous one, and clearing the combat status overlays destroys it.
-- [Combat end cutscene (result pages and spoils)](ui-d2-combat-end-cutscene.md): Screen shown when a fight is over. It names the winner, lists both parties, and then settles the spoils: loot, the fate of a conquered building (take over, plunder, damage or spare), or the arena payout. A human winner chooses in a message box, a computer family rolls a die.
+- [Combat end cutscene (result pages and spoils)](ui-d2-combat-end-cutscene.md): Screen shown after a fight. It names the winner, lists both parties, and settles the spoils: loot, the fate of a conquered building (take over, plunder, damage or spare), or the arena payout. A human winner chooses in a message box, a computer family rolls a die.
 - [Combat slot status banner](ui-d2-combat-slot-status.md): Formats the status banner for one fighter from the state field +4 of its combat entity slot. State 2 also tints the opponent red when it maps onto the super map.
 - [Combat turn frame update](ui-d2-combat-turn-frame.md): Runs once per frame while the player controls a combat turn. It shows the turn timer, updates unit HUD, hover, selection box, effects, bombs and pot grenades, and ends the turn screen when the clock runs out or the fight is called off.
 - [Combat unit card selection toggle](ui-d2-combat-unit-select-toggle.md): One bit per combat unit card: whether the unit is part of the selected group. A click on the card icon copies the icon control's toggle value into the unit; every frame the bit drives the icon state and the selected unit count.
@@ -128,4 +128,4 @@ stateDiagram-v2
 
 ## Notes
 
-- This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time.
+- A map of the parts below, showing what activates each. Parts that run independently of each other can be active at the same time in the game; the map follows one at a time.

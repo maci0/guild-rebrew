@@ -90,7 +90,7 @@ stateDiagram-v2
 | 6 | Build candidate lists | automatic | `n1 != 0 && (!has_witness \|\| n2 == 0 \|\| rnd2 == 0)` | Draw from mode 1 list | An id usable by the actor alone exists. With both lists filled a coin flip chose this one. | `mode = 1` | `gm_RandomMod` | `ai_SelectPrivilegeAction:46` |
 | 7 | Build candidate lists | automatic |  | Draw from mode 2 list | Only ids of the blackmailed person are usable, or the coin flip chose them. | `mode = 2` |  | `ai_SelectPrivilegeAction:55` |
 | 8 | Draw from mode 1 list | automatic | `!recheck_ok` | Returned | The drawn id no longer passes the privilege check, so nothing is chosen. | returns `0` | `gm_RandomMod` `gm_CheckPrivilege` | `ai_SelectPrivilegeAction:62` |
-| 9 | Draw from mode 1 list | automatic |  | switch (id) | The character will use a power of its own office, if the routine for that power finds a use for it. request = {0x10, id, 3}. | `sel = 3` |  | `ai_SelectPrivilegeAction:73` |
+| 9 | Draw from mode 1 list | automatic |  | switch (id) | The character will use a power of its own office, if that power's routine finds a use for it. request = {0x10, id, 3}. | `sel = 3` |  | `ai_SelectPrivilegeAction:73` |
 | 10 | Draw from mode 2 list | automatic | `!recheck_ok` | Returned | The drawn id no longer passes the privilege check, so nothing is chosen. | returns `0` | `gm_RandomMod` `gm_CheckPrivilege` | `ai_SelectPrivilegeAction:70` |
 | 11 | Draw from mode 2 list | automatic |  | switch (id) | The character will use an office power of the person it is blackmailing, if the routine for that power finds a use for it. request = {0x10, id, 4}. | `sel = 4` |  | `ai_SelectPrivilegeAction:73` |
 | 12 | Check preset id | automatic | `preset_mode1_ok` | switch (id) | The named id is usable by the actor alone. | `mode = 1`<br>`sel = 3` | `gm_CheckPrivilege` | `ai_SelectPrivilegeAction:81` |
@@ -127,7 +127,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `req_type` | input | int | 0 | 0 = choose, 16 = preset | First byte of the request record: 0 = choose a privilege, 0x10 = privilege id already set. |
-| `has_witness` | input | bool | 0 |  | The entity is blackmailing someone: flag 0x100 at +0x1c8 is set and an active action 0x45 (HE_ERPRESSUNG) names it as the blackmailer. The record of the victim (rec.ptr) is available. |
+| `has_witness` | input | bool | 0 |  | The entity is blackmailing someone: flag 0x100 at +0x1c8 is set and an active action 0x45 (HE_ERPRESSUNG) names it as the blackmailer. The victim's record (rec.ptr) is available. |
 | `n1` | input | int | 1 | 0..19 | Number of ids in the table whose gm_CheckPrivilege result has bit 2 in mode 1. |
 | `n2` | input | int | 0 | 0..19 | Same count in mode 2 (only evaluated with the second entity record). |
 | `rnd2` | input | int | 0 | 0..1 | gm_RandomMod(2), read when both lists are non-empty. |

@@ -76,7 +76,7 @@
   {
     "functions": ["d2_DrawPersonTile"],
     "verdict": "stateless",
-    "reason": "Generic person tile widget used by tooltips and person dialogs: adds frame, portrait, corner icons, favor gauge and the own-spouse mark, and returns the control ids in the caller's selection record."
+    "reason": "Person tile widget for tooltips and person dialogs: adds frame, portrait, corner icons, favor gauge and the own-spouse mark, and returns the control ids in the caller's selection record."
   },
   {
     "functions": ["d2_DrawPricedItemSlot"],
@@ -550,7 +550,7 @@
     "functions": ["d2_InitNetLobbyScrollbar"],
     "verdict": "part-of",
     "machine": "ui-d2-net-lobby-setup",
-    "reason": "When the lobby form exists, attaches a scroll bar to window 6 of the lobby form that scrolls the chat window 5."
+    "reason": "When the lobby form exists, attaches a scroll bar to its window 6 that scrolls the chat window 5."
   },
   {
     "functions": ["d2_InitProdSettingControls"],
@@ -585,7 +585,7 @@
     "functions": ["d2_InsertControlAfterWindow"],
     "verdict": "part-of",
     "machine": "ui-element-lifecycle",
-    "reason": "Takes a control out of the z order stack and reinserts it directly above the topmost control of its parent window (or the window itself), reporting an error when the parent is not in the stack."
+    "reason": "Moves a control in the z order stack directly above the topmost control of its parent window (or the window itself), reporting an error when the parent is not in the stack."
   },
   {
     "functions": ["d2_InsertShapeIntoBank"],
@@ -814,7 +814,7 @@
     "functions": ["d2_RebuildQuadVertexBuffer"],
     "verdict": "part-of",
     "machine": "app-window-activation",
-    "reason": "Recreates the quad vertex buffer through d2_CreateQuadVertexBuffer on the reset-device to foreground transition (main_WindowProc:54)."
+    "reason": "Recreates the quad vertex buffer through d2_CreateQuadVertexBuffer on the reset-device to foreground transition (main_WindowProc:53)."
   },
   {
     "functions": [
@@ -837,7 +837,7 @@
     "functions": ["d2_ReleaseQuadVertexBufferThunk"],
     "verdict": "part-of",
     "machine": "app-window-activation",
-    "reason": "Forwards to d2_ReleaseQuadVertexBuffer on the reset-device to foreground transition (main_WindowProc:52)."
+    "reason": "Forwards to d2_ReleaseQuadVertexBuffer on the reset-device to foreground transition (main_WindowProc:51)."
   },
   {
     "functions": ["d2_ReleaseRenderToSurface"],
@@ -905,7 +905,7 @@
     "functions": ["d2_ReorderControlInWindow"],
     "verdict": "part-of",
     "machine": "ui-element-lifecycle",
-    "reason": "GOLD counterpart of d2_InsertControlAfterWindow: takes a control out of the z order stack and reinserts it above the topmost control of its owner window or the window itself."
+    "reason": "GOLD counterpart of d2_InsertControlAfterWindow: moves a control in the z order stack to just above the topmost control of its owner window or the window itself."
   },
   {
     "functions": ["d2_ReorderControlStack"],
@@ -922,7 +922,7 @@
     "functions": ["d2_ResetDrawState"],
     "verdict": "part-of",
     "machine": "ui-d2-quad-queue",
-    "reason": "Called once per frame from main_RunFrameLoop:369, it sets d2_DrawDepthIndex back to 0 and unbinds the quad vertex buffer through d2_ResetQuadDeviceState."
+    "reason": "Called once per frame from main_RunFrameLoop:369; resets d2_DrawDepthIndex to 0 and unbinds the quad vertex buffer through d2_ResetQuadDeviceState."
   },
   {
     "functions": ["d2_ResetFormBackground"],
@@ -940,7 +940,7 @@
     "functions": ["d2_ResetRenderToSurface"],
     "verdict": "part-of",
     "machine": "app-window-activation",
-    "reason": "Calls the reset method (vtable +0x20) of d2_RenderToSurface on the reset-device to foreground transition (main_WindowProc:55)."
+    "reason": "Calls the reset method (vtable +0x20) of d2_RenderToSurface on the reset-device to foreground transition (main_WindowProc:54)."
   },
   {
     "functions": ["d2_ResetRouteRadioGroup"],

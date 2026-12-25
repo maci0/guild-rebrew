@@ -97,7 +97,7 @@
   {
     "functions": ["cut_FormatProzessPunishment"],
     "verdict": "lookup",
-    "reason": "Maps the kind of sentence to a text id: mode 1 is text 0x1538 with a fine of 3 percent of the wealth, mode 3 is text 0x153e with the same fine, other modes are text 0x1535 + 3 * mode. No state is kept."
+    "reason": "Maps the kind of sentence to a text id: 0x1538 for mode 1 and 0x153e for mode 3, both with a fine of 3 percent of the wealth; 0x1535 + 3 * mode for other modes. No state is kept."
   },
   {
     "functions": ["cut_HandleAuctionEvent"],

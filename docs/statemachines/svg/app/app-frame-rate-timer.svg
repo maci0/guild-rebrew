@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 461 318" width="461" height="318" role="img" aria-labelledby="t d" data-machine="app-frame-rate-timer" data-key="ce73c8365825" data-body="0 74 461 244">
-<title id="t">Frame rate sampling timer</title><desc id="d">A timer callback, main_SampleFrameCounter, copies the number of frames counted by main_RunFrameLoop into main_FrameRate and resets the counter. The callback is registered when the engine opens and removed at shutdown.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 461 318" width="461" height="318" role="img" aria-labelledby="t d" data-machine="app-frame-rate-timer" data-key="2995ca30688c" data-body="0 74 461 244">
+<title id="t">Frame rate sampling timer</title><desc id="d">A timer callback, main_SampleFrameCounter, copies the frames counted by main_RunFrameLoop into main_FrameRate and resets the counter. It is registered when the engine opens and removed at shutdown.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

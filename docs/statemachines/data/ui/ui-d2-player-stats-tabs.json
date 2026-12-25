@@ -111,7 +111,7 @@
       "id": "check",
       "label": "Tutorial gate",
       "kind": "choice",
-      "doc": "The tutorial may forbid opening the statistics panel at this point. The game asks it before building the panel."
+      "doc": "Before building the panel the game asks the tutorial, which may forbid opening it at this point."
     },
     {
       "id": "restore",
@@ -265,7 +265,7 @@
         "d2_SetGroupVisibility",
         "d2_ShowBuildingStatsDetail"
       ],
-      "doc": "The player clicks a building row. The panel is hidden and the detail statistics of that building open on top.",
+      "doc": "The player clicks a building row. The panel is hidden and that building's detail statistics open on top.",
       "src": "d2_OpenPlayerStats:77"
     },
     {
@@ -378,9 +378,9 @@
     }
   ],
   "notes": [
-    "The row and scroll buttons are tested in every tab as long as their form exists. They are modeled only in the tab where the form is visible.",
+    "The row and scroll buttons are tested in every tab while their form exists, but modeled only in the tab where it is visible.",
     "When the masters list form is -1 but the saved tab is 2, tab 2 is still preselected and no sub form is visible (d2_SetFormVisibility is called with -1). The masters button is disabled at d2_OpenPlayerStats:45.",
-    "While the money form exists it is refilled every frame with d2_PopulateInventoryGrid:84-93, whatever tab is shown. On close the three sub forms are destroyed as well (d2_OpenPlayerStats:138-146).",
+    "While the money form exists d2_PopulateInventoryGrid:84-93 refills it every frame, whatever tab is shown. Closing also destroys the three sub forms (d2_OpenPlayerStats:138-146).",
     "The file header comment describes a scripted scene driver. The code is the statistics panel described here."
   ]
 }

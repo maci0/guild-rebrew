@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1485 1068" width="1485" height="1068" role="img" aria-labelledby="t d" data-machine="town-season-price-update" data-key="9a225340c574" data-body="0 74 1485 994">
-<title id="t">Yearly town price update</title><desc id="d">gm_UpdateTownSeasonPrices refreshes the goods table of one town. It reads the size of the town for the current date from a curve of yearly points, then moves basis stock, supply and price of all 85 goods, and on the host refreshes what is on offer.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1485 1068" width="1485" height="1068" role="img" aria-labelledby="t d" data-machine="town-season-price-update" data-key="9e0d1ba16317" data-body="0 74 1485 994">
+<title id="t">Yearly town price update</title><desc id="d">gm_UpdateTownSeasonPrices refreshes one town's goods table. It reads the town's size for the current date from a curve of yearly points, then moves basis stock, supply and price of all 85 goods, and on the host refreshes what is on offer.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

@@ -53,7 +53,7 @@ stateDiagram-v2
 | 3 | Graphics page open | btn-advanced |  | In d2_RunAdvancedGfxOptionsDialog (page hidden) | The player opens the advanced graphics settings; this page is hidden meanwhile. |  | `d2_SetFormVisibility` `d2_RunAdvancedGfxOptionsDialog` | `0x005e3016` |
 | 4 | In d2_RunAdvancedGfxOptionsDialog (page hidden) | returned |  | Graphics page open | The page is shown again. The terrain detail control is hidden afterwards, and the resolution control too when the resolution is locked. |  | `d2_SetFormVisibility` `d2_SetSlotVisibility` | `0x005e301e` |
 | 5 | Graphics page open | btn-accept |  | Accepted: store settings | The player accepts the graphics settings. | `apply = 1` |  | `0x005e3000` |
-| 6 | Accepted: store settings | automatic | `resChanged` | Page closed | The settings are saved and applied, and because the resolution changed the game is told to rebuild its display with the new resolution. | `saved = 1`<br>`restart = 1` | `d2_GetControlValue` `io_SaveIniSettings` `d3_ApplyGraphicsOptions` `io_LoadIniSettings` `d2_DestroyForm` | `0x005e3119` |
+| 6 | Accepted: store settings | automatic | `resChanged` | Page closed | The settings are saved and applied. Because the resolution changed, the game is told to rebuild its display with it. | `saved = 1`<br>`restart = 1` | `d2_GetControlValue` `io_SaveIniSettings` `d3_ApplyGraphicsOptions` `io_LoadIniSettings` `d2_DestroyForm` | `0x005e3119` |
 | 7 | Accepted: store settings | automatic |  | Page closed | The settings are saved to the ini file and applied to the renderer. | `saved = 1` | `d2_GetControlValue` `io_SaveIniSettings` `d3_ApplyGraphicsOptions` `d2_DestroyForm` | `0x005e30dc` |
 
 ## Events
@@ -84,5 +84,5 @@ stateDiagram-v2
 
 ## Notes
 
-- Transitions were read from the GOLDTL native code; the C body in the repository agrees with the native control flow where it was compared.
+- Transitions were read from the GOLDTL native code; where compared, the repository's C body agrees with its control flow.
 - The fog option is stored as 100 minus the slider value.

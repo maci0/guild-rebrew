@@ -37,7 +37,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Waiting to respawn | update |  | Glowing | A burned out particle is given a new random position, velocity, colour and a brightness of 0 to 63 (rand() & 0x3f) so the effect never thins out. It is not moved in this call; a brightness of 0 makes it die again on the next one. |  |  | `d3_UpdateParticleEmitter:52` |
+| 0 | Waiting to respawn | update |  | Glowing | A burned out particle gets a new random position, velocity, colour and a brightness of 0 to 63 (rand() & 0x3f) so the effect never thins out. It is not moved in this call; at brightness 0 it dies again on the next. |  |  | `d3_UpdateParticleEmitter:52` |
 | 1 | Glowing | update | `bright` | Glowing | The particle still glows: it moves on and loses some brightness. |  |  | `d3_UpdateParticleEmitter:23` |
 | 2 | Glowing | update |  | Waiting to respawn | The brightness reached 0. The particle disappears for one frame before it is reseeded. |  |  | `d3_UpdateParticleEmitter:27` |
 
@@ -61,4 +61,4 @@ stateDiagram-v2
 
 ## Notes
 
-- Only a GOLDTL address is listed. Nothing installs this callback in GOLDTL: 0x00417570 has no call reference and its address is stored nowhere in the image, and its helper d3_ResetParticleEmitter (0x00417530) has no reference either. The callback is unreached, so the description as sparks remains an inference from the rise and decay arithmetic.
+- Only a GOLDTL address is listed. Nothing installs this callback in GOLDTL: 0x00417570 has no call reference and its address is stored nowhere in the image, and its helper d3_ResetParticleEmitter (0x00417530) has no reference either. So the description as sparks remains an inference from the rise and decay arithmetic.

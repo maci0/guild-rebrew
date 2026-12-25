@@ -292,7 +292,7 @@
     }
   ],
   "notes": [
-    "Transitions were read from the GOLDTL native code; the C body in the repository agrees with the native control flow where it was compared.",
+    "Transitions were read from the GOLDTL native code; where compared, the repository's C body agrees with its control flow.",
     "The amount is (gm_RandomMod(0xb0) + 0x19) * the float at 0x664138 * the income value filled by amt_ProcessPrivilegeIncome.",
     "When the action blocker refuses, the accept button does nothing and the form stays open.",
     "GOLD (0x005ca9b0, 589 bytes) was compared with GOLDTL instruction by instruction after masking addresses: both have 183 instructions and the same calls. The only difference is the accept test: GOLDTL compares the button action with 2 (cmp eax, 2 at 0x005d6da1), GOLD tests it for 0 (test eax, eax at 0x005cab01), which is the missing byte. Cancel is action 1 in both."

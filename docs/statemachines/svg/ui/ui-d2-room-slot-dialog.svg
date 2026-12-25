@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 948 728" width="948" height="728" role="img" aria-labelledby="t d" data-machine="ui-d2-room-slot-dialog" data-key="e4f2162660dd" data-body="0 74 948 654">
-<title id="t">New storage slot dialog</title><desc id="d">Modal dialog Handel_Lager_Neuer_Slot that offers up to two purchase buttons for a new slot. The offered buttons depend on the room type and on the slot counts against the building prototype limits. It returns 0 for no purchase, 1 for the first button and 2 for the second.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 948 728" width="948" height="728" role="img" aria-labelledby="t d" data-machine="ui-d2-room-slot-dialog" data-key="d3d6943c898a" data-body="0 74 948 654">
+<title id="t">New storage slot dialog</title><desc id="d">Modal dialog Handel_Lager_Neuer_Slot that offers up to two purchase buttons for a new slot, depending on the room type and on the slot counts against the building prototype limits. Returns 0 for no purchase, 1 for the first button and 2 for the second.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

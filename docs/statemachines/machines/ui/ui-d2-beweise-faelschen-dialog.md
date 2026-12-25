@@ -42,7 +42,7 @@ stateDiagram-v2
 | Not running |  | initial | The dialog is not on screen. The game waits for the caller to open it. |  |
 | Target picker |  | choice | The player first chooses the person to be framed, using the office overview target picker. | [Office overview target picker](ui-d2-target-picker.md) |
 | Level dialog open |  | normal | Form Locations\Domizil\kabinett_spy. |  |
-| Wait for the command |  | normal | The order to forge evidence was sent and the dialog waits for the game's answer. main_RunFrameLoop(0, 0x20007) keeps the screen running until the status is nonzero. |  |
+| Wait for the command |  | normal | The order to forge evidence was sent. main_RunFrameLoop(0, 0x20007) keeps the screen running until the game answers with a nonzero status. |  |
 | Closed |  | final | The dialog is gone and control is back with the caller. |  |
 
 ## Transitions

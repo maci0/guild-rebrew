@@ -4,7 +4,7 @@ Generated from [`data/commands/cm-server-id-assignment.json`](../../data/command
 
 [Atlas](../../README.md) / [commands](README.md) / [All systems of the game](../app/game-systems.md) / [Command system overview](commands-overview.md) / [Command id dispatch (client and server tables)](cm-command-dispatch.md)
 
-Commands that create a record must produce the same id on every machine. The server handler writes the next id (and often a random seed) into the packet before relaying it. Each client then adopts that id when it is connected, or uses its own counter when it runs without a server.
+Commands that create a record must produce the same id on every machine. The server handler writes the next id (and often a random seed) into the packet before relaying it. A connected client adopts that id; one running without a server uses its own counter.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/cm-server-id-assignment)
 

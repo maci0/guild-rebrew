@@ -58,10 +58,10 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not evaluated |  | initial | The callback has not been evaluated for this entity in the current AI turn. |  |
 | Rejected (returns 0) |  | normal | The method is not a candidate this turn. |  |
-| Not kind 3? |  | choice | Loans are not available to entity kind 3 (the meaning of kind 3 is not established; such entities have no residence and use flag bits at +0x1e8 instead). |  |
+| Not kind 3? |  | choice | Loans are not available to entity kind 3 (meaning not established; such entities have no residence and use flag bits at +0x1e8 instead). |  |
 | Parent id allowed? |  | choice | A loan is taken for itself (0x33) or to fund a residence purchase (0x10), a residence (0x11) or a workshop (0x13) to be built. |  |
 | Roll against active loans? |  | choice | Each active action 0x23 lowers the chance by one tenth. |  |
-| Top-level or shortfall? |  | choice | At top level the actor borrows for a workshop that is short of working capital. As a helper it borrows to cover the shortfall named by the caller. |  |
+| Top-level or shortfall? |  | choice | At top level the actor borrows for a workshop short of working capital, as a helper to cover the shortfall named by the caller. |  |
 | Building below budget threshold? |  | choice | Thresholds are three floats scaled by ((10 - clamp(hour - 8, 0, 10)) * 0.1) squared. The table walk starts at a random index and steps by ai_SmallCellSearchSteps[gm_RandomMod(0x10)]. |  |
 | Lender and offers? |  | choice | A money lender (building category 5) of another owner is needed, and it must make at least one offer. |  |
 | Lender and offers? |  | choice | A money lender (building category 5) of another owner is needed, and one of its offers must exceed the shortfall. |  |

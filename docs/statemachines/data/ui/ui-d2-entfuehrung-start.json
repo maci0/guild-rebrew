@@ -87,7 +87,7 @@
       "from": "check",
       "to": "idle",
       "guard": "blocked",
-      "doc": "The owner of the building is blocked at the moment, so no kidnapping can be started. d2_CheckOwnerBlocked shows a message that says so.",
+      "doc": "The building's owner is blocked now, so no kidnapping can be started. d2_CheckOwnerBlocked shows a message saying so.",
       "src": "d2_StartEntfuehrungDialog:8"
     },
     {

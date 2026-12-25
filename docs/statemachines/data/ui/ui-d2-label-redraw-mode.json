@@ -5,7 +5,7 @@
   "parent": "ui-d2-render-element-kinds",
   "subsystem": "ui",
   "kind": "fsm",
-  "summary": "A text label has a mode value: 0 or less hides it, 2 marks a label that was just created or changed, 1 a label that was already drawn once. The renderer turns 2 into 1 when it draws the label.",
+  "summary": "Mode value of a text label: 0 or less hides it, 2 marks it as just created or changed, 1 as already drawn once. The renderer turns 2 into 1 when it draws the label.",
   "stateVar": "control->mode",
   "sources": [
     {

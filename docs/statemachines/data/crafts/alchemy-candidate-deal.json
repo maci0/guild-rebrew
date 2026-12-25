@@ -101,7 +101,7 @@
     {
       "id": "load",
       "label": "ls_LoadAlchemyDrawSlots -> ahm_ResetAlchemyState(0)",
-      "doc": "A saved game is loaded: the three draw slots, the name cursors, the list position and the seed are read from the save, then the list is shuffled again with the saved seed."
+      "doc": "A saved game is loaded: the three draw slots, name cursors, list position and seed are read from the save, then the list is shuffled again with that seed."
     }
   ],
   "initial": "none",
@@ -218,7 +218,7 @@
         "srand",
         "ahm_ShufflePlayerPrototypes"
       ],
-      "doc": "Loading reseeds with the saved seed and shuffles, which rebuilds the same candidate order as before the save. Cursors and list position come from the save.",
+      "doc": "Loading shuffles with the saved seed, which rebuilds the candidate order from before the save. Cursors and list position come from the save.",
       "src": "ahm_ResetAlchemyState:6"
     },
     {

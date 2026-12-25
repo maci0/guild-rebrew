@@ -82,7 +82,7 @@ stateDiagram-v2
 | 6 | 1 Wait for answer | step | `f_cut && !cut_found` | Answer check (state -1) | The event the player was invited to no longer exists, so the invitation ends. The cutscene record is gone: action_state = -1, then the answer check still runs. |  | `cut_FindCutsceneById` | `0x0055f93b` |
 | 7 | 1 Wait for answer | step | `f_cut && !cut_due` | Answer check (state 1) | A cutscene invitation whose cutscene has not started yet. Only the buttons are checked. |  | `cut_FindCutsceneById` `gm_CompareGameTime` | `0x0055f956` |
 | 8 | 1 Wait for answer | step | `f_cut && cut_flag80` | Freed | Cutscene start time passed and its flag byte +0x26 has bit 0x80: sets cutscene field +4 to 1 (skipped for a quickjump box with a building id when cutscene bit 0x10 is set), closes and frees. |  | `cut_FindCutsceneById` `gm_CompareGameTime` `d2_CloseActionPopup` `he_FreeAction` | `0x0055fc9d` |
-| 9 | 1 Wait for answer | step | `f_cut` | Answer check (state -1) | The player did not answer before the event began, so it takes place without him. The local player is removed from the cutscene (directly when gm_ClientModeFlags & 8, by request when & 4) and action_state = -1. |  | `cut_FindCutsceneById` `gm_CompareGameTime` `cut_RemoveParticipant` `cm_RequestRemoveCutsceneParticipant` | `0x0055f9ba` |
+| 9 | 1 Wait for answer | step | `f_cut` | Answer check (state -1) | The event began before the player answered, so it takes place without him. The local player is removed from the cutscene (directly when gm_ClientModeFlags & 8, by request when & 4) and action_state = -1. |  | `cut_FindCutsceneById` `gm_CompareGameTime` `cut_RemoveParticipant` `cm_RequestRemoveCutsceneParticipant` | `0x0055f9ba` |
 | 10 | 1 Wait for answer | step | `timeout` | Freed | Game time is past +0x52. The queued voice is not stopped on this path. A help box (bit 0x40) clears tb_TimerPaused unless gm_ClientModeFlags & 4. | `result = 3` | `gm_CompareGameTime` `d2_CloseActionPopup` `he_FreeAction` | `0x0055fc85` |
 | 11 | 1 Wait for answer | step |  | Answer check (state 1) | An ordinary message that has not expired. Only the buttons are checked. |  |  | `0x0055fa09` |
 | 12 | Answer check (state 1) | automatic | `!prompt_active && !modal` | 1 Wait for answer | Neither this popup nor a modal UI action on it has the input focus, so the box stays open. |  |  | `0x0055fa2f` |
@@ -99,7 +99,7 @@ stateDiagram-v2
 | 23 | Answer check (state -1) | automatic |  | -1 / -2 End requested | Any other button value: only d2_UiActionModalActive is cleared. |  |  | `0x0055fb82` |
 | 24 | -1 / -2 End requested | step | `!local` | -1 / -2 End requested | Not the local player's message or the world view is not active: the cleanup waits. |  |  | `0x0055f5db` |
 | 25 | -1 / -2 End requested | step |  | Freed | Stops the queued voice (bit 0x10 and +0xec nonzero), clears tb_TimerPaused for a help box, closes the popup and frees. |  | `sb_StopVoice` `d2_CloseActionPopup` `he_FreeAction` | `0x0055fc9e` |
-| 26 | any state | cancel |  | -1 / -2 End requested | Another part of the game cancels the action (the record owner no longer exists, the building is gone or the player aborted). The handler sees -1 or -2 on its next call. |  |  | `0x0055f5ff` |
+| 26 | any state | cancel |  | -1 / -2 End requested | Another part of the game cancels the action (the record owner no longer exists, the building is gone or the player aborted). The next call sees -1 or -2. |  |  | `0x0055f5ff` |
 
 ## Events
 

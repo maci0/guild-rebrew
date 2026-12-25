@@ -102,7 +102,7 @@
     {
       "id": "open",
       "label": "Dialog loop",
-      "doc": "The player sees the bribe form and chooses how much money to offer the jailer. Form locations\\kerker\\kerker_bestechen, frame mask 0x677c7. Control ctl1 holds the amount, initial 0x96, capped by the treasury."
+      "doc": "The player chooses how much money to offer the jailer. Form locations\\kerker\\kerker_bestechen, frame mask 0x677c7. Control ctl1 holds the amount, initial 0x96, capped by the treasury."
     },
     {
       "id": "closed",

@@ -126,7 +126,7 @@ stateDiagram-v2
 - [Combat intro flight and battle music](cut-gfx-combat-intro.md): Plays the camera flight that opens a fight. It first replaces the music with one of five battle tracks picked by a roll, refreshes weather and daylight, then runs the intro script with the overlay hidden.
 - [Combat start dialog and escape offer](cut-combat-start-dialog.md): The form cutscenes\combat_start shown before a fight. A human aggressor confirms or calls off the attack. In a cart raid the victim may then leave 10, 50 or 90 percent of the goods behind to escape instead of fighting; a dice roll decides whether the escape works. A computer victim decides by dice.
 - [Give up, attack or flee (turn-based party AI)](cut-combat-team-ai.md): Older looking party AI. It compares the number of living fighters. An outnumbered party may give up as a whole. Otherwise each fighter attacks the nearest enemy or, when badly wounded, usually runs for an exit. No code refers to it, so it is probably unused.
-- [Waiting for battle effects](cut-combat-busy-loops.md): Two small waiting loops for a battle. One runs until all movements, bombs and pot grenades have finished. The other runs for a fixed time and can be ended with a right click.
+- [Waiting for battle effects](cut-combat-busy-loops.md): Two small waiting loops for a battle. One runs until all movements, bombs and pot grenades have finished, the other for a fixed time unless ended with a right click.
 
 ## Notes
 

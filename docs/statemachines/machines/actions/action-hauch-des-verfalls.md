@@ -98,7 +98,7 @@ stateDiagram-v2
 | 19 | 4 Walking home | tick | `has_home && moving` | 4 Walking home | Still walking: +0x52 = now + 4 minutes. |  | `gm_AddTime` | `0x00578ce1` |
 | 20 | 4 Walking home | tick | `has_home && !moving && !victim_found` | -1 / -2 Ending | The victim no longer exists when the agent gets home, so the action ends without a report. |  | `gm_StartFilteredEntitySearch` | `0x00578dbc` |
 | 21 | 4 Walking home | tick | `has_home && !moving && victim_found && success && escape_roll` | -1 / -2 Ending | The agent is home and the house learns that the curse worked, without the extra detail about the agent's role. he_NotifyHauchDesVerfalls(house slot, agent, victim, 0); action_state = -1. | `report = 1` | `gm_StartFilteredEntitySearch` `gm_GetEntitySkill` `gm_RandomFloat01` `he_NotifyHauchDesVerfalls` | `0x00578da5` |
-| 22 | 4 Walking home | tick | `has_home && !moving && victim_found && success && !escape_roll` | -1 / -2 Ending | The agent is home and the house learns that the curse worked; the report also names the agent's role. he_NotifyHauchDesVerfalls(house slot, agent, victim, 1); action_state = -1. | `report = 2` | `gm_StartFilteredEntitySearch` `gm_GetEntitySkill` `gm_RandomFloat01` `he_NotifyHauchDesVerfalls` | `0x00578d8b` |
+| 22 | 4 Walking home | tick | `has_home && !moving && victim_found && success && !escape_roll` | -1 / -2 Ending | The agent is home and the house learns that the curse worked and the agent's role. he_NotifyHauchDesVerfalls(house slot, agent, victim, 1); action_state = -1. | `report = 2` | `gm_StartFilteredEntitySearch` `gm_GetEntitySkill` `gm_RandomFloat01` `he_NotifyHauchDesVerfalls` | `0x00578d8b` |
 | 23 | 4 Walking home | tick | `has_home && !moving && victim_found && !success` | -1 / -2 Ending | The agent is home and the house learns that the curse failed. he_ShowFriedhofMessage(house slot, agent, victim); action_state = -1. | `report = 3` | `gm_StartFilteredEntitySearch` `he_ShowFriedhofMessage` | `0x00578dbc` |
 | 24 | 0 Bind agent | cancel |  | -1 / -2 Ending | The curse is called off before the agent takes it on. Other code writes -1 or -2. |  |  | `0x00578a2f` |
 | 25 | 1 Depart | cancel |  | -1 / -2 Ending | The curse is called off before the agent leaves. Other code writes -1 or -2. |  |  | `0x00578a2f` |
@@ -139,7 +139,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Hauch des Verfalls: create decision (kind 0x89)](he-start-hauch-des-verfalls.md): Create handler of the Hauch des Verfalls (breath of decay) action. A duplicate cast by the same house on the same target is cancelled and freed; a missing f_b4 entity frees the record; otherwise the house pays action points and the crime is recorded. Create step of the parent machine action-hauch-des-verfalls.
+- [Hauch des Verfalls: create decision (kind 0x89)](he-start-hauch-des-verfalls.md): Create handler of the Hauch des Verfalls (breath of decay) action. A duplicate cast by the same house on the same target is cancelled and freed; a missing f_b4 entity frees the record; otherwise the house pays action points and the crime is recorded. Create step of action-hauch-des-verfalls.
 
 ## Notes
 

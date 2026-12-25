@@ -10,13 +10,13 @@ code, source means byte-verified C, observed means seen in a recorded game.
 
 ### A lease bought for -1
 
-If nobody bids in a later round of a lease auction, the stored bid of the current leader becomes -1 while he stays the winner. The lease goes to him at a price of -1, that -1 is written into the building and the payment is sent with amount -1. The round loop writes -1 into the bid of everyone who did not bid this round, and the result reads the winner's bid from that same array.
+If nobody bids in a later round of a lease auction, the round loop writes -1 into the bid of everyone who did not bid, including the current leader, while he stays the winner. The result reads the winner's bid from that same array, so he gets the lease at a price of -1, which is written into the building, and the payment is sent with amount -1.
 
 Machine: [Auction of a lease (Auktion)](machines/cutscenes/cut-auction.md) · Evidence: `GOLDTL 0x004e3a19`, `GOLDTL 0x004e3b24`, `replayed recorded game (maintainer, 2026-12-17)` · Basis: seen in a recorded game
 
 ### A shared monopoly
 
-In a game with several human players, the building monopoly mission goal counts the buildings of all human players together. gm_HasBuildingGroupMonopoly ignores the player it is asked about, and the ownership count accepts any building whose owner is a human player (kind 6 or 7), so humans who split the six building classes between them all meet the goal.
+In a game with several human players, the building monopoly mission goal counts all their buildings together. gm_HasBuildingGroupMonopoly ignores the player it is asked about, and the ownership count accepts any building owned by a human player (kind 6 or 7), so humans who split the six building classes between them all meet the goal.
 
 Machine: [Mission condition check](machines/game-rules/mission-condition-check.md) · Evidence: `gm_HasBuildingGroupMonopoly:1`, `gm_SummarizeBuildingOwnership:21` · Basis: byte-verified C source
 
@@ -30,7 +30,7 @@ Machine: [AI method 0x40 Domizil (pick)](machines/ai/ai-start-domizil.md), [AI m
 
 ### A cart inside a person hangs the game
 
-Creating a cart walks up its parent chain to find the building it stands in. If the chain reaches a person instead of a building, the loop resolves the same id again forever and the game hangs; the server build logs "Karren in Spieler erzeugt?!?" (cart created inside a player) on every pass.
+Creating a cart walks up its parent chain to find the building it stands in. If the chain reaches a person instead, the loop resolves the same id forever and the game hangs; the server build logs "Karren in Spieler erzeugt?!?" (cart created inside a player) on every pass.
 
 Machine: [Karren (cart) object setup](machines/game-core/gm-alloc-karren-spawn.md) · Evidence: `gm_AllocObjekt:169`, `gm_AllocObjekt:182`, `GOLDTL 0x00503259` · Basis: byte-verified C source
 
@@ -38,7 +38,7 @@ Machine: [Karren (cart) object setup](machines/game-core/gm-alloc-karren-spawn.m
 
 Creating a 17th dynasty fails only after a person slot has been claimed. By the time gm_AllocSpieler sees that the dynasty counter is already 16 and returns 0xffff, it has written the slot's index, id and traits and raised the character count, so a half-built person stays in the people table.
 
-Machine: [gm_AllocSpieler creation sequence](machines/game-core/gm-alloc-spieler-sequence.md) · Evidence: `gm_AllocSpieler:91`, `gm_AllocSpieler:371` · Basis: byte-verified C source
+Machine: [gm_AllocSpieler creation sequence](machines/game-core/gm-alloc-spieler-sequence.md) · Evidence: `gm_AllocSpieler:88`, `gm_AllocSpieler:366` · Basis: byte-verified C source
 
 ### A ransom cap that rolls again
 
@@ -48,7 +48,7 @@ Machine: [Loesegeld dialog](machines/ui/ui-d2-loesegeld-dialog.md) · Evidence: 
 
 ### Two weapons for one click
 
-One click in the equipment dialog can hand a worker two weapons. After a weapon from the building's store is handed out, the same click also scans the trade cart slots and hands out a selected cart weapon, and the cart path skips the "already armed" test that the store path makes.
+One click in the equipment dialog can hand a worker two weapons. After handing out a weapon from the building's store, the same click also scans the trade cart slots and hands out a selected cart weapon, without the store path's "already armed" test.
 
 Machine: [Worker equipment dialog](machines/ui/ui-d2-equipment-dialog.md) · Evidence: `d2_RunEquipmentDialog:79`, `d2_RunEquipmentDialog:112` · Basis: byte-verified C source
 
@@ -56,11 +56,11 @@ Machine: [Worker equipment dialog](machines/ui/ui-d2-equipment-dialog.md) · Evi
 
 When a Stammtisch (regulars' table) meets, favour between the owner and each member rises by 3, but favour between two members rises by 6 in each direction. The member loop visits every ordered pair and sends both directions each time, so each direction gets two +3 updates.
 
-Machine: [Alliance command dispatch](machines/game-rules/alliance-command-dispatch.md) · Evidence: `gm_HandleAllianceCommand:174`, `cm_ExCopyEntityData:178` · Basis: byte-verified C source
+Machine: [Alliance command dispatch](machines/game-rules/alliance-command-dispatch.md) · Evidence: `gm_HandleAllianceCommand:174`, `cm_ExCopyEntityData:175` · Basis: byte-verified C source
 
 ### Control number -1
 
-When all 1023 interface control slots are in use, creating another control does not fail cleanly. The free-slot search returns -1, and the table limit test compares that with 0x400 as a signed number, so -1 passes and the new control is written just before the start of the control table.
+When all 1023 interface control slots are in use, creating another control does not fail cleanly. The free-slot search returns -1, which passes the signed comparison of the table limit test with 0x400, so the new control is written just before the start of the control table.
 
 Machine: [GUI control slot lifecycle by kind](machines/ui/ui-element-lifecycle.md) · Evidence: `GOLDTL 0x0046989a`, `GOLDTL 0x004699fa` · Basis: read in the shipped program's code
 
@@ -132,7 +132,7 @@ Machine: [Join request handling](machines/lobby/lb-player-has-joined.md) · Evid
 
 ### An empty regulars' table cannot be joined
 
-The Stammtisch dialog draws its seat list and the "Join the regulars' table" line only when a seat changed since the last frame. At a table that is empty when the dialog opens nothing ever changes, so the join line never appears and the player cannot start the table from this dialog.
+The Stammtisch dialog draws its seat list and the "Join the regulars' table" line only when a seat changed since the last frame. If the table is empty when the dialog opens nothing ever changes, so the join line never appears and the player cannot start the table there.
 
 Machine: [Player Stammtisch dialog](machines/ui/ui-d2-player-stammtisch-dialog.md) · Evidence: `GOLDTL 0x005a210d`, `GOLDTL 0x005a2213`, `GOLDTL 0x005a23d4` · Basis: read in the shipped program's code
 
@@ -156,7 +156,7 @@ Machine: [Building upgrade request](machines/ui/ui-d2-building-upgrade-dialog.md
 
 ### A ninth cannon registers in front of the cannon table
 
-In GoldTL, registering a new cannon with all eight records occupied returns success and writes its ID one record before the table. The free index stays at -1 and the bounds check accepts -1.
+In GoldTL, registering a new cannon with all eight records occupied returns success and writes its ID one record before the table, because the bounds check accepts the free index of -1.
 
 Machine: [Cannon tower volley slots](machines/engine3d/d3-cannon-projectile-slots.md) · Evidence: `GOLDTL 0x004f0995`, `GOLDTL 0x004f09a5` · Basis: read in the shipped program's code
 
@@ -300,7 +300,7 @@ Machine: [Gebaeude options panel](machines/ui/ui-d2-gebaeude-optionen-dialog.md)
 
 ### The lender checks the same loan count against both limits
 
-The dialog counts loans across all lenders and loans at the current bank. Both the nine-loan and three-loan refusal checks use the current bank’s count, so nine loans elsewhere do not trigger the overall limit.
+The dialog counts loans across all lenders and loans at the current bank. Both the nine-loan and three-loan refusal checks use the latter, so nine loans elsewhere do not trigger the overall limit.
 
 Machine: [Geldleihe (money lender) loan dialog](machines/ui/ui-d2-loan-dialog.md) · Evidence: `GOLDTL 0x005a45c8`, `GOLDTL 0x005a45e9`, `GOLDTL 0x005a4609`, `GOLDTL 0x005a4622` · Basis: read in the shipped program's code
 
@@ -758,7 +758,7 @@ Machine: [Scene editor free camera input](machines/engine3d/d3-free-camera-input
 
 ### A turn scheduler wrap that cannot happen
 
-After stepping the people's turns, the scheduler tests whether its cursor reached 768 to advance its hour and reset its carry. The cursor is already taken modulo 768 inside the loop, so the test is never true and that block never runs.
+After stepping the people's turns, the scheduler tests whether its cursor reached 768 to advance its hour and reset its carry. The loop already takes the cursor modulo 768, so that block never runs.
 
 Machine: [AI entity turn scheduler](machines/ai/ai-entity-turn-scheduler.md) · Evidence: `ai_StepEntityTurns:57`, `ai_StepEntityTurns:60` · Basis: byte-verified C source
 
@@ -784,7 +784,7 @@ Machine: [Pruegel (hired beating) action](machines/actions/action-pruegel.md) ·
 
 The graveyard method table registers a séance starter. That function only returns zero, so selecting this method never starts the action.
 
-Machine: [Execute the stored method and book its effects](machines/ai/ai-run-selected-method.md) · Evidence: `GOLDTL 0x004901b0`, `ai_StartUseSeance:1`, `ai_RegisterGraveyardMethods:161` · Basis: byte-verified C source
+Machine: [Execute the stored method and book its effects](machines/ai/ai-run-selected-method.md) · Evidence: `GOLDTL 0x004901b0`, `ai_StartUseSeance:1`, `ai_RegisterGraveyardMethods:155` · Basis: byte-verified C source
 
 ### The round host’s fanfare flag is only cleared
 
@@ -802,7 +802,7 @@ Machine: [Script engine command call](machines/events/script-command-call.md) ·
 
 The history loader and reset routine set both comment offsets to -1. With those two bounds the due-event gate rejects every cursor position, even if a saved cursor is restored.
 
-Machine: [Town chronicle reader](machines/events/history-text-reader.md) · Evidence: `GOLDTL 0x004b1b60`, `GOLDTL 0x004b1e60`, `GOLDTL 0x004b1f80`, `hst_LoadHistoryText:64`, `hst_TriggerDueEvent:10` · Basis: byte-verified C source
+Machine: [Town chronicle reader](machines/events/history-text-reader.md) · Evidence: `GOLDTL 0x004b1b60`, `GOLDTL 0x004b1e60`, `GOLDTL 0x004b1f80`, `hst_LoadHistoryText:63`, `hst_TriggerDueEvent:10` · Basis: byte-verified C source
 
 ## Oddities (73)
 
@@ -826,7 +826,7 @@ Machine: [Server connection idle deadline](machines/server/server-connection-tim
 
 ### The knockout shot comes one shot late
 
-In a duel, the test for a knockout (health below 20 percent) runs before the current shot's damage is applied. A duellist who was brought below 20 percent stays up for that shot and collapses at the next shot fired at him, even if it misses, and the shot that knocks him out takes no health.
+In a duel, the knockout test (health below 20 percent) runs before the current shot's damage is applied. A duellist brought below 20 percent stays up for that shot and collapses at the next one fired at him, even if it misses, and the shot that knocks him out takes no health.
 
 Machine: [Action of one duellist](machines/cutscenes/cut-duel-move.md) · Evidence: `cut_ResolveDuelShot:49`, `gm_CheckDuelKnockout:5` · Basis: byte-verified C source
 
@@ -862,7 +862,7 @@ Machine: [Script expression evaluator](machines/events/script-expression-eval.md
 
 ### Script keywords are prefix-matched
 
-The GoldTL script lexer accepts a token that starts with a keyword, even if more characters follow. Its comparison succeeds as soon as it reaches the end of the keyword.
+The GoldTL script lexer accepts a token that starts with a keyword, even if more characters follow, because its comparison succeeds at the end of the keyword.
 
 Machine: [Script expression evaluator](machines/events/script-expression-eval.md) · Evidence: `GOLDTL 0x00426680`, `evt_ReadToken:58`, `evt_MatchTokenPrefix:6` · Basis: byte-verified C source
 
@@ -1054,7 +1054,7 @@ Machine: [Ambient animal slot](machines/game-rules/ambient-animal-slot.md) · Ev
 
 ### The cannon dialog updates a local settings cache
 
-Updating the cannon dialog writes a group of settings directly to a shared cache for later use by the cannon UI. The cache write itself is local and is not a command.
+Updating the cannon dialog writes a group of settings directly to a shared cache for later use by the cannon UI. This write is local, not a command.
 
 Machine: [Kanone (cannon) aiming screen](machines/ui/ui-d2-kanone-ui.md) · Evidence: `GOLDTL 0x00588200`, `GOLDTL 0x009a921c`, `d2_UpdateKanoneDialog:87` · Basis: byte-verified C source
 

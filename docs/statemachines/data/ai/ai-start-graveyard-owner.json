@@ -158,7 +158,7 @@
       "id": "c-kind",
       "label": "Not kind 3?",
       "kind": "choice",
-      "doc": "The method is not available to entity kind 3 (the meaning of kind 3 is not established; such entities have no residence and use flag bits at +0x1e8 instead)."
+      "doc": "The method is not available to entity kind 3 (meaning not established; such entities have no residence and use flag bits at +0x1e8 instead)."
     },
     {
       "id": "c-stat",

@@ -292,6 +292,6 @@
   "notes": [
     "The comparison at ServerMainThread:87 is equality. With more connected slots than srv_MaxPlayers the loop cannot end.",
     "The leave check and the sleep still run in the pass that sets phase_complete.",
-    "The leave check walks all 8 slots in one pass and closes every slot with flag 0x1000 that lacks 0x400, so several players can be dropped in the same pass; closed_slots counts one. Only slot 0 gets 0x400 (srv_AcceptConnections, srv_AcceptConnections:63), so the host test comes first and nobody else is closed when the host leaves."
+    "The leave check walks all 8 slots in one pass and closes every slot with flag 0x1000 but not 0x400, so one pass can drop several players; closed_slots counts one. Only slot 0 gets 0x400 (srv_AcceptConnections, srv_AcceptConnections:63), so the host test comes first and nobody else is closed when the host leaves."
   ]
 }

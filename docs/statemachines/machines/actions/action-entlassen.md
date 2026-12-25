@@ -4,7 +4,7 @@ Generated from [`data/actions/action-entlassen.json`](../../data/actions/action-
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
 
-Runs action kind 0x31, Entlassen (dismissal of an employee). The create handler schedules the record one second ahead. The single dispatch detaches the worker at +0xac from the workplace, lowers the relation to the employer to -30, cancels the worker's current event and sends the worker to a public building, then frees the record. Kind 0x31 is HE_ENTLASSEN (dismiss) in he_ActionNames.
+Runs action kind 0x31, Entlassen (dismissal of an employee), HE_ENTLASSEN in he_ActionNames. The create handler schedules the record one second ahead. The single dispatch detaches the worker at +0xac from the workplace, lowers the relation to the employer to -30, cancels the worker's current event, sends the worker to a public building and frees the record.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/action-entlassen)
 

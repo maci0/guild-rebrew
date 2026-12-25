@@ -70,7 +70,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The pass is not active. The two latches in f_1c8 and f_1b4 keep their values between calls. |  |
 | Find stores |  | choice | The three store records of the building are looked up. |  |
-| Plan built, intermediates marked |  | normal | The plan table is built. Goods that are ingredients of another local good carry flag 4 and upkeep has run. |  |
+| Plan built, intermediates marked |  | normal | The plan table is built, ingredients of another local good carry flag 4 and upkeep has run. |  |
 | One time setup checked |  | normal | The Meister has run or skipped the setup that sends a kind 9 message once per Meister. | [Resource Meister setup latch](ai-run-resource-master-setup-latch.md) |
 | Human owner |  | choice | A building whose owner slot has kind 6 lets the owner's production wish go first. |  |
 | Check the owner's wish |  | choice | The wished good must be in the table, fit store levels and capacity and be wanted by the town market. |  |
@@ -163,7 +163,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Field planting latch](ai-run-resource-master-plant-latch.md): Bit 0x20 of meister->f_1b4 limits planting in a category 0xb building to one round per odd game hour. Passes in even hours clear the bit. The check is only reached when the pass has free workers and tasks.
+- [Field planting latch](ai-run-resource-master-plant-latch.md): Bit 0x20 of meister->f_1b4 limits planting in a category 0xb building to one round per odd game hour. Passes in even hours clear it. The check is only reached with free workers and tasks.
 - [Goods plan flag 0x10: fetch job](ai-run-resource-master-flag-fetch.md): Flag 0x10 in ai_ProductionGoodsPlans[i].flags marks a good that a worker must go and get before it can be used. The resource pass sets it for crops (object kind 0x17) and dispatches action 8. The graveyard pass sets it for special goods (class flag 0x400) and dispatches action 0x8c. The table build clears it on every pass.
 - [Resource Meister setup latch](ai-run-resource-master-setup-latch.md): Bit 0x10 of meister->f_1c8 records that a raw material Meister outside category 0xb has run his setup step. The step looks for a raw material entry (object kind 0x17) with quantity (+0xe) equal to 1 under the production list and, if one exists, sends a single kind 9 message. The round change clears the bit, so the search is ordered once per round.
 
@@ -176,5 +176,5 @@ stateDiagram-v2
 - Action kind 9 is HE_NEUE_VORKOMMEN_SUCHEN (search for new deposits), see the actions slice. The setup message has type byte 9 and byte +0x36 set to 1.
 - The planting loop chooses the crop with up to 4 * ai_ProductionGoodsCount random draws and stops at the first row of object kind 0x17 (0x0048008f). The zone index is the last of 8 zone names that contains PFLANZBAR. If none matches, the variable keeps the production list record pointer stored in the same stack slot at 0x0047f6e2; no grid cell byte can equal it, so nothing is planted but the latch is still set.
 - ai_PlanGoodIngredients can set flag 8 on further rows, so several kind 4 actions can be dispatched in one pass. The simulation tracks one chosen row.
-- When the Meister's building is the one shown in the debug view (ai_MeisterDebugState.owner), the worker count and up to 4 dispatched plan rows are copied to debug buffers (0x0047ff05, 0x004802b9). Left out of the states.
+- When the debug view shows the Meister's building (ai_MeisterDebugState.owner), the worker count and up to 4 dispatched plan rows are copied to debug buffers (0x0047ff05, 0x004802b9). Left out of the states.
 - The action kinds are 3 HE_ABBAU (mining), 4 HE_PRODUKTION, 8 HE_VORKOMMEN_SUCHEN (search a deposit) and 0x28 HE_ERNTEN (harvest a plant), see ai-meister-action-dispatch.

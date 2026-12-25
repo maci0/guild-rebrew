@@ -165,7 +165,7 @@
         "cm_RequestChTalkAction"
       ],
       "src": "cut_StartCombatAttack:94",
-      "doc": "The bomb is thrown only if the host allowed it. On the hosting machine the fighter is at once sent to a nearby balanced tile and his order is cleared; if his position is off the walk map the function returns before that."
+      "doc": "The bomb is thrown only if the host allowed it. The hosting machine at once sends the fighter to a nearby balanced tile and clears his order; if his position is off the walk map the function returns before that."
     },
     {
       "from": "route",

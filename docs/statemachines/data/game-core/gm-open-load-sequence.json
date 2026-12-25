@@ -5,7 +5,7 @@
   "parent": "gm-world-tables-lifecycle",
   "subsystem": "game-core",
   "kind": "sequence",
-  "summary": "The fixed steps of gm_Open. Each step either advances or returns a distinct negative code. The step counter is the program position, there is no stored state variable.",
+  "summary": "The fixed steps of gm_Open. Each either advances or returns a distinct negative code. The step counter is the program position; no state variable is stored.",
   "sources": [
     {
       "function": "gm_Open",

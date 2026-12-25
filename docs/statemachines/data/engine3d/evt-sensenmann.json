@@ -100,7 +100,7 @@
       "id": "striking",
       "label": "Turning to the next target",
       "value": "2",
-      "doc": "The reaper arrived, the next target is set and he was set turning toward it. The event waits 15 game minutes, then aims him at the new target."
+      "doc": "The reaper arrived, the next target is set and he turns toward it. The event waits 15 game minutes, then aims him at the new target."
     },
     {
       "id": "ending",

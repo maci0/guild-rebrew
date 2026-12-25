@@ -43,7 +43,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| Never shown |  | initial | No loading form has been loaded yet; the handle is still its start value 0, so a progress report would pass the -1 test and address form 0. |  |
+| Never shown |  | initial | No loading form has been loaded yet; the handle is still 0, so a progress report would pass the -1 test and address form 0. |  |
 | Loading screen shown |  | normal | The backdrop and the loading form with its bar are on screen, the overlay is suppressed and the loading timer callback runs. |  |
 | Load failed | `-1` | normal | d2_LoadForm returned -1; progress reports are ignored. The backdrop, the suppressed overlay and the loading timer are still set up. |  |
 | Form destroyed, handle kept |  | normal | The fade to black destroyed the form and dropped the backdrop, but d2_LoadingScreenFormId still holds the old handle, so later progress reports still pass the -1 test. |  |
@@ -79,7 +79,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `form_id` | internal | int | 0 |  | d2_LoadingScreenFormId: form handle of the loading screen. It lies in the zero filled part of .data, so it starts at 0, and only d2_ShowLoadingScreen stores to it (GOLDTL 0x0053f577 is the only store). The model uses 1 for a loaded form, -1 for a failed load and 2 for a destroyed form whose stale handle is still stored. |
+| `form_id` | internal | int | 0 |  | d2_LoadingScreenFormId: form handle of the loading screen. It lies in the zero filled part of .data, so it starts at 0, and only d2_ShowLoadingScreen stores to it (GOLDTL 0x0053f577). The model uses 1 for a loaded form, -1 for a failed load and 2 for a destroyed form whose stale handle is still stored. |
 | `load_ok` | input | bool | 1 |  | 1 when d2_LoadForm returns a form handle, 0 when it returns -1. |
 | `network` | input | bool | 0 |  | Mask 4 of gm_ClientModeFlags: 1 for a network session (form Misc Loading_net), 0 for a single player session (Loading_game). |
 | `pct` | input | int | 0 | 0..100 | Progress percentage passed to d2_SetProgressPercent. |

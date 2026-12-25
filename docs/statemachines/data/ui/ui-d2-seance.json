@@ -99,7 +99,7 @@
       "id": "setup",
       "label": "Setup",
       "kind": "choice",
-      "doc": "The incantation is prepared: eight random formula lines are picked and the crypt scene script starts with the heads of the player and the summoned person. d2_RollSeanceAudioPairs(8, snd, ids, 0x40d7), form Locations\\Friedhof\\Seance2, script start with the head sets of the player and the subject."
+      "doc": "Eight random formula lines are picked and the crypt scene script starts with the heads of the player and the summoned person. d2_RollSeanceAudioPairs(8, snd, ids, 0x40d7), form Locations\\Friedhof\\Seance2, script start with the head sets of the player and the subject."
     },
     {
       "id": "voice-wait",
@@ -120,7 +120,7 @@
       "id": "closed",
       "label": "Closed",
       "kind": "final",
-      "doc": "The incantation is over and the result dialog takes over. The crypt script keeps running until the result dialog stops it. d2_DestroyForm, returns the script handle."
+      "doc": "The incantation is over. d2_DestroyForm, returns the script handle. The crypt script keeps running until the result dialog, which comes next, stops it."
     }
   ],
   "transitions": [

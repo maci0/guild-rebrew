@@ -187,7 +187,7 @@
     "functions": ["evt_ParseFunctionArgs", "evt_ParseIfHead", "evt_ReadToken"],
     "verdict": "part-of",
     "machine": "script-keyword-dispatch",
-    "reason": "Holds the lexer that advances the script text cursor and the brace depth, evt_ParseIfHead which pushes an if block level with its condition and skip flag, and evt_ParseFunctionArgs which records a function's parameter types and names."
+    "reason": "Holds the lexer that advances the script text cursor and the brace depth, evt_ParseIfHead (pushes an if block level with its condition and skip flag) and evt_ParseFunctionArgs (records a function's parameter types and names)."
   },
   {
     "functions": ["evt_RegisterCoreCommands"],
@@ -979,7 +979,7 @@
     "functions": ["gm_GetChainNodeAtIndex"],
     "verdict": "part-of",
     "machine": "he-run-transport",
-    "reason": "Walks count links along the +0x3c chain of a cargo route node. The C is declared without a return value, but native GOLDTL 0x004be320 (EXACT) leaves the reached node, or 0 when the chain ends, in eax, and callers use it as the result."
+    "reason": "Walks count links along the +0x3c chain of a cargo route node. The C declares no return value, but native GOLDTL 0x004be320 (EXACT) leaves the reached node, or 0 when the chain ends, in eax, which callers use as the result."
   },
   {
     "functions": ["gm_GetCityEconomyDelta"],
@@ -1052,7 +1052,7 @@
   {
     "functions": ["gm_GetJusticeRating"],
     "verdict": "stateless",
-    "reason": "The file holds gm_GetJusticeRating, which sums seven weighted inverted law value ratios of laws 9 to 0xf and adds the last term once more."
+    "reason": "Holds gm_GetJusticeRating, which sums seven weighted inverted law value ratios of laws 9 to 0xf and adds the last term again."
   },
   {
     "functions": ["gm_GetNormalizedWeatherStrength"],

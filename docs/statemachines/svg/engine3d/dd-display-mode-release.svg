@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 839 498" width="839" height="498" role="img" aria-labelledby="t d" data-machine="dd-display-mode-release" data-key="dbcff219ace6" data-body="0 74 839 424">
-<title id="t">Display mode teardown (Gold)</title><desc id="d">Gold only: the display layer keeps a mode number at 0x14635ac. dd_ReleaseDisplayResources first steps an active mode down to its released base mode (4 to 3, 2 to 1) and then frees what that base mode owns: COM objects for the DirectDraw based modes 3 and 1, a GDI object for mode 0.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 839 498" width="839" height="498" role="img" aria-labelledby="t d" data-machine="dd-display-mode-release" data-key="d33e792c4bc7" data-body="0 74 839 424">
+<title id="t">Display mode teardown (Gold)</title><desc id="d">Gold only: the display layer keeps a mode number at 0x14635ac. dd_ReleaseDisplayResources first steps an active mode down to its released base mode (4 to 3, 2 to 1), then frees what that owns: COM objects for the DirectDraw based modes 3 and 1, a GDI object for mode 0.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

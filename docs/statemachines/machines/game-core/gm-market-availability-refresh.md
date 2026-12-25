@@ -90,4 +90,4 @@ stateDiagram-v2
 
 - Addresses: GOLD 0x004ff190, GOLDDE 0x004ff190, GOLDTL 0x00501d20, GOLDDETL 0x004ed360, SERVER 0x10015f70 and SERVERDE 0x10014830.
 - In the stocking pass the 0xff container of a found stall is used without a null test (gm_ObjectsAvailble:79).
-- The per slot flag at +4 is also read by gm_AllocRaum when it fills a new market stall (gm_AllocRaum:109).
+- The per slot flag at +4 is also read by gm_AllocRaum when it fills a new market stall (gm_AllocRaum:107).

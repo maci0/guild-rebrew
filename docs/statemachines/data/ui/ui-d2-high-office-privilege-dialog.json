@@ -124,7 +124,7 @@
       "calls": [
         "d2_CheckActionBlocker"
       ],
-      "doc": "d2_CheckActionBlocker(player, 8) shows text 0x74 in a message box when the player has fewer than 8 points at +0x194 (result -2). For result 0 with 8 or more points nothing is shown and the function returns.",
+      "doc": "With fewer than 8 player points at +0x194, d2_CheckActionBlocker(player, 8) shows text 0x74 in a message box (result -2). For result 0 with 8 or more points the function returns and shows nothing.",
       "src": "d2_RunHighOfficePrivilegeDialog:13"
     },
     {

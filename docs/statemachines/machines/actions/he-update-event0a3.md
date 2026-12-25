@@ -67,7 +67,7 @@ stateDiagram-v2
 | 7 | 3 Tick 4 pending | step |  | 4 Done | Next call after 3 to 5 hours. If owner field +0x194 (action points) is at least 1 the owner loses some: gm_RandomMod(2) is called twice, one roll + 1 is compared with the points and the other roll + 1 is taken when it is smaller, else all points; so 1 point is lost at 1 point, 1 or 2 otherwise. A player owner gets message 0x1008. When the owner had action points the due time is then reset to now; with none it stays 3 to 5 hours ahead, so the record is freed that much later. | `ticks++` | `gm_LookupEntityRecordById` `gm_AddTime` `gm_RandomMod` `gm_ModifyHealth` `io_FormatTextBuffer` `he_PostEntityMessage` | `he_UpdateEvent0a3:13` |
 | 8 | 4 Done | step |  | Freed | The effect has run its course and is removed. |  | `he_FreeAction` | `he_UpdateEvent0a3:10` |
 | 9 | -1 / -2 End requested | step |  | Freed | The cancelled effect is removed. |  | `he_FreeAction` | `he_UpdateEvent0a3:10` |
-| 10 | any state | cancel |  | -1 / -2 End requested | Another part of the game cancels the action (the record owner no longer exists, the building is gone or the player aborted). The handler sees -1 or -2 on its next call. |  |  | `he_UpdateEvent0a3:8` |
+| 10 | any state | cancel |  | -1 / -2 End requested | Another part of the game cancels the action (the record owner no longer exists, the building is gone or the player aborted). The next call sees -1 or -2. |  |  | `he_UpdateEvent0a3:8` |
 
 ## Events
 

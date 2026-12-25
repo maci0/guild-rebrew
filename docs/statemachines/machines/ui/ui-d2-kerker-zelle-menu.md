@@ -40,7 +40,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The player is not in this room view. The menu function has not been called. |  |
 | Prisoner setup |  | choice | The game makes the prisoner visible in the cell before the menu starts. Looks up the prisoner and spawns its character at dummy_EINGANG_ZELLE when needed. |  |
-| Menu loop |  | normal | The player stands in the Kerker (dungeon) cell and can click the hotspots for kidnapping, ransom and breakout. main_RunFrameLoop(d2_RunKerkerZelleMenu, 0x67fff). Status texts are registered again every frame. | [Loesegeld dialog](ui-d2-loesegeld-dialog.md) |
+| Menu loop |  | normal | In the Kerker (dungeon) cell the player can click the hotspots for kidnapping, ransom and breakout. main_RunFrameLoop(d2_RunKerkerZelleMenu, 0x67fff). Status texts are registered again every frame. | [Loesegeld dialog](ui-d2-loesegeld-dialog.md) |
 | Closed |  | final | The player has left the cell. A prisoner figure spawned only for this view is removed again. |  |
 
 ## Transitions
@@ -48,7 +48,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Prisoner setup | The player enters a dungeon cell. The menu forgets earlier choices. | `spawned = 0`<br>`opened = 0`<br>`destroyed = 0` |  | `d2_RunKerkerZelleMenu:11` |
-| 1 | Prisoner setup | automatic | `has_prisoner && needs_spawn` | Menu loop | The prisoner has no 3D figure yet and is neither in state 6 nor 7 (meaning of these states unknown), so a figure is spawned at the cell entrance. The universe test that follows also runs for the new figure: when its universe (+0x30) differs from the cell's, a move into the cell is requested as well. | `spawned = 1` | `gm_LookupEntityRecordById` `ch_SpawnEntityCharacter` `cm_RequestChrMoveToUniverse` `d2_ClearStatusTextSlots` | `d2_RunKerkerZelleMenu:21` |
+| 1 | Prisoner setup | automatic | `has_prisoner && needs_spawn` | Menu loop | The prisoner has no 3D figure yet and is neither in state 6 nor 7 (meaning unknown), so a figure is spawned at the cell entrance. The universe test that follows also covers the new figure: when its universe (+0x30) differs from the cell's, a move into the cell is requested as well. | `spawned = 1` | `gm_LookupEntityRecordById` `ch_SpawnEntityCharacter` `cm_RequestChrMoveToUniverse` `d2_ClearStatusTextSlots` | `d2_RunKerkerZelleMenu:21` |
 | 2 | Prisoner setup | automatic |  | Menu loop | No figure has to be spawned (or there is no prisoner). An existing prisoner figure whose universe (+0x30) differs from the cell's is asked to move into the cell, then the menu starts. |  | `cm_RequestChrMoveToUniverse` `d2_ClearStatusTextSlots` | `d2_RunKerkerZelleMenu:35` |
 | 3 | Menu loop | click-kidnap | `ui_flag_200` | Menu loop | The player clicks the kidnap hotspot (text 6583) and the Entfuehrung (kidnapping) dialog opens. | `opened = 1` | `d2_StartEntfuehrungDialog` | `d2_RunKerkerZelleMenu:47` |
 | 4 | Menu loop | click-ransom | `ui_flag_200` | Menu loop | The player clicks the ransom hotspot (text 6595) and the Loesegeld (ransom) dialog opens. | `opened = 2` | `d2_RunLoesegeldDialog` | `d2_RunKerkerZelleMenu:51` |
@@ -85,7 +85,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Loesegeld dialog](ui-d2-loesegeld-dialog.md): Modal ransom dialog for a kidnapped prisoner held in the building. Prechecks need an unblocked owner, a prisoner record, no pending ransom action (type 0x3e) and an existing kidnap action (type 0x3d). Three buttons demand ransom, release the prisoner or leave things as they are. Each shows a message box and closes.
+- [Loesegeld dialog](ui-d2-loesegeld-dialog.md): Modal ransom dialog for a kidnapped prisoner held in the building. Prechecks need an unblocked owner, a prisoner record, no pending ransom action (type 0x3e) and an existing kidnap action (type 0x3d). Three buttons demand ransom, release the prisoner or change nothing. Each shows a message box and closes.
 
 ## Notes
 

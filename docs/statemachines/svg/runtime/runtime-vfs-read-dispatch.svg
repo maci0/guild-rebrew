@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 765 644" width="765" height="644" role="img" aria-labelledby="t d" data-machine="runtime-vfs-read-dispatch" data-key="18e92ae3908c" data-body="0 74 765 570">
-<title id="t">Stream read dispatch</title><desc id="d">vfs_ReadData checks the stream and the request and then reads through the back end named by the stream mode byte: zlib inflate, memory copy, zip member, gzip file or C file. The return value is the number of bytes or items read, or -1 for a bad call.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 765 644" width="765" height="644" role="img" aria-labelledby="t d" data-machine="runtime-vfs-read-dispatch" data-key="5be3e0ed8922" data-body="0 74 765 570">
+<title id="t">Stream read dispatch</title><desc id="d">vfs_ReadData checks the stream and the request, then reads through the back end named by the stream mode byte: zlib inflate, memory copy, zip member, gzip file or C file. It returns the number of bytes or items read, or -1 for a bad call.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

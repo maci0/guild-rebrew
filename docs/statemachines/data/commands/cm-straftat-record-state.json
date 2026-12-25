@@ -169,7 +169,7 @@
         "gm_AddNeighborhoodLawEffect",
         "gs_AddBeweis"
       ],
-      "doc": "Somebody commits a crime and it is recorded with culprit and victim, so it can be brought to court. The 0x2d byte record is copied from the packet. cm_SendAddStraftat writes 1 into the state field before sending (cm_SendAddStraftat:8).",
+      "doc": "A crime is recorded with culprit and victim, so it can be brought to court. The 0x2d byte record is copied from the packet. cm_SendAddStraftat writes 1 into the state field before sending (cm_SendAddStraftat:8).",
       "src": "cm_ExAddStraftat:27"
     },
     {
@@ -252,7 +252,7 @@
         "ret = 1"
       ],
       "src": "gs_RemoveStraftat:18",
-      "doc": "The lifetime of a claimed crime is used up, but a crime that is being tried cannot be removed in the normal way."
+      "doc": "The lifetime of a claimed crime is used up, but a crime being tried cannot be removed in the normal way."
     },
     {
       "from": "claimed",

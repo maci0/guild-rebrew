@@ -56,7 +56,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Send buffer idle | pump | `queued > 0` | Load next command | A queued command is ready and the buffer is free. |  |  | `ProcessSendData:24` |
-| 1 | Send buffer idle | pump |  | Send buffer idle | There is nothing to tell this player at the moment. | `ret = 0` |  | `srv_SendPlayerData:6` |
+| 1 | Send buffer idle | pump |  | Send buffer idle | There is nothing to tell this player now. | `ret = 0` |  | `srv_SendPlayerData:6` |
 | 2 | Sending | pump |  | send() | The rest of a partly sent command is tried again. |  |  | `ProcessSendData:19` |
 | 3 | Load next command | automatic |  | send() | The next command is copied into the send buffer. | `queued--`<br>`tx = 0` | `list_unlink_relink` `srv_SendPlayerData` | `ProcessSendData:32` |
 | 4 | send() | automatic | `n == 0 && deadline_passed` | Connection closed | Log "Connection timed out.". | `ret = -1` | `cm_ClosePlayerConnection` | `srv_SendPlayerData:19` |

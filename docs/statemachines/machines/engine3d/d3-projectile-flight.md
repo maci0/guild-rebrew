@@ -37,7 +37,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Idle | `0` | initial | No ball in this entry. It counts as at rest for the end of the volley. |  |
 | Flying | `1` | normal | The ball is in the air. The player sees a kugel (ball) model that is created on the first successful step and moved every update. |  |
-| Hit terrain | `2` | normal | The ball struck the terrain. Its kinetic energy at that moment (0.5 * mass +0x54 * speed squared) is stored at +0x58 for the damage calculation. |  |
+| Hit terrain | `2` | normal | The ball struck the terrain. Its kinetic energy then (0.5 * mass +0x54 * speed squared) is stored at +0x58 for the damage calculation. |  |
 | Left the map | `3` | normal | The ball flew outside the terrain grid, so there is nothing to damage. |  |
 
 ## Transitions

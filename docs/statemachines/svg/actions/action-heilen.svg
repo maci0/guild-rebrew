@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 999 732" width="999" height="732" role="img" aria-labelledby="t d" data-machine="action-heilen" data-key="bf60a6e29614" data-body="0 74 999 658">
-<title id="t">Heilen (healing) action</title><desc id="d">Runs action kind 0x6c, Heilen (heal a character in a building). State 0 heals the patient in steps proportional to elapsed time until the budget at +0xb0 is used up or health would reach 100 percent. State 1 releases the patient, posts the result message and frees the record. Kind 0x6c is HE_HEILEN (heal) in he_ActionNames.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 999 732" width="999" height="732" role="img" aria-labelledby="t d" data-machine="action-heilen" data-key="f847716e2b7c" data-body="0 74 999 658">
+<title id="t">Heilen (healing) action</title><desc id="d">Runs action kind 0x6c, Heilen (heal a character in a building; HE_HEILEN, heal, in he_ActionNames). State 0 heals the patient in steps proportional to elapsed time until the budget at +0xb0 is used up or health would reach 100 percent. State 1 releases the patient, posts the result message and frees the record.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

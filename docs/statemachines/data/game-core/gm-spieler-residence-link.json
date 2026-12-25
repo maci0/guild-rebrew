@@ -159,8 +159,8 @@
       "from": "homeless",
       "to": "housed",
       "event": "spawn-at",
-      "doc": "A person created in a category 1 building lives there from the start. The resident counter is not raised on this path.",
-      "src": "gm_AllocSpieler:228"
+      "doc": "A person created in a category 1 building lives there from the start, without raising the resident counter.",
+      "src": "gm_AllocSpieler:225"
     },
     {
       "from": "homeless",
@@ -238,7 +238,7 @@
   "notes": [
     "When gm_AssignBuildingOwner (GoldTL 0x005059b0) moves a residence to another slot, it clears the old owner's home pointer if it names that building (0x00505a54-0x00505a5d) and does not search the old owner's remaining residences. A dynasty that owns a second residence, for example after the head changes identity and a house changes hands, stays without a home pointer until it is assigned another residence.",
     "gm_ChangePlayerIdentityImpl copies the old head's +0x170 into the heir's record (gm_ChangePlayerIdentityImpl:64).",
-    "ahm_ExAllocAlchemist sets +0x170 and +0x16c of a new alchemist to its building (ahm_ExAllocAlchemist:115), gm_AllocSpieler clears both when a slot is taken (gm_AllocSpieler:93), and loading a game clears the field (InitNewDynastyEntity:41, ls_LoadEntities:165, ls_ID2Ptr:48).",
+    "ahm_ExAllocAlchemist sets +0x170 and +0x16c of a new alchemist to its building (ahm_ExAllocAlchemist:115), gm_AllocSpieler clears both when a slot is taken (gm_AllocSpieler:90), and loading a game clears the field (InitNewDynastyEntity:41, ls_LoadEntities:165, ls_ID2Ptr:48).",
     "gm_FreeGebaeude clears the pointer through g_entity_records (SERVER.gm_FreeGebaeude:36). In the server binary that loop reads [0x10035a0c + 4 + n * 0x21c] (SERVER 0x100172ae to 0x100172cb), which is slot +0x170 because g_slot_table starts at 0x100358a0, so it is the home pointer modelled here."
   ]
 }

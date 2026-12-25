@@ -190,7 +190,7 @@
       ],
       "returns": "0",
       "src": "ai_StartWohnsitzUpgraden:10",
-      "doc": "The residence lacks nothing the search looks for, so there is nothing to buy."
+      "doc": "The residence lacks nothing the search looks for, so nothing is bought."
     },
     {
       "from": "c-upgrade",

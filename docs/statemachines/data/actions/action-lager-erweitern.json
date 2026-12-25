@@ -50,7 +50,7 @@
       "type": "int",
       "init": 3,
       "min": 0,
-      "doc": "f_b0 (+0xb0): remaining capacity units. The start value is set by the code that creates the action; 3 is a simulator default."
+      "doc": "f_b0 (+0xb0): remaining capacity units. The code that creates the action sets the start value; 3 is a simulator default."
     },
     {
       "name": "message_id",

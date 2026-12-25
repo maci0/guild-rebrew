@@ -174,7 +174,7 @@
         "aktiv = 0",
         "alpha_pm = elapsed * 2"
       ],
-      "doc": "The fade in is complete (elapsed * 0.002 reached 1). The fade factor of this last fading frame is not clamped, so it can be slightly above 1.",
+      "doc": "The fade in is complete (elapsed * 0.002 reached 1). This last frame's fade factor is not clamped, so it can slightly exceed 1.",
       "src": "0x00418a35"
     },
     {

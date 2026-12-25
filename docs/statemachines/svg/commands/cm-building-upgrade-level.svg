@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 438 410" width="438" height="410" role="img" aria-labelledby="t d" data-machine="cm-building-upgrade-level" data-key="5de5f916fee1" data-body="0 74 438 336">
-<title id="t">Building upgrade step (command 0x3a)</title><desc id="d">Command 0x3a raises a building by one level. The building's type id is incremented, which selects the next level's type entry, and half of the missing condition is restored. A building at its highest level is refused.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 438 410" width="438" height="410" role="img" aria-labelledby="t d" data-machine="cm-building-upgrade-level" data-key="2654e7f00ccb" data-body="0 74 438 336">
+<title id="t">Building upgrade step (command 0x3a)</title><desc id="d">Command 0x3a raises a building by one level. Incrementing the building's type id selects the next level's type entry, and half of the missing condition is restored. A building at its highest level is refused.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

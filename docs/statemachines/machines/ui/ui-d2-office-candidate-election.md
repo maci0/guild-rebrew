@@ -77,7 +77,7 @@ stateDiagram-v2
 | `candidates` | input | int | 2 | 0..4 | Entity records found for the four ids, 0 to 4. |
 | `picked` | input | int | 0 | 0..3 | Index of the clicked candidate button. |
 | `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested as seen by this loop. |
-| `chosen` | output | int | -2 | 0 = candidate 0, 1 = candidate 1, 2 = candidate 2, 3 = candidate 3, 4 = AI choice kept, -2 = not run, -1 = error return -1 | Candidate the vote goes to: an index 0 to 3 picked by the player, 4 when the precomputed choice is kept, -1 when the prompt could not run. |
+| `chosen` | output | int | -2 | 0 = candidate 0, 1 = candidate 1, 2 = candidate 2, 3 = candidate 3, 4 = AI choice kept, -2 = not run, -1 = error return -1 | Candidate voted for: an index 0 to 3 picked by the player, 4 when the precomputed choice is kept, -1 when the prompt could not run. |
 
 ## Sources
 

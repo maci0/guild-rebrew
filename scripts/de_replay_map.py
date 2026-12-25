@@ -2,12 +2,12 @@
 
 usage: uv run --frozen python scripts/de_replay_map.py <old-ref> rows.json names.json
 
-For every GOLDDETL/SERVERDE row of <old-ref>, its English twin there (same file and name; GOLDTL for
-GOLDDETL, SERVER for SERVERDE) gives an English address. The current English row at that address
-names the definition now (file, name, object symbol), which survives upstream moves, merges and
-renames. Rows without such a twin fall back to the same object symbol, then the same path; LIBRARY
-rows keep their vendored file. rows.json feeds scripts/de_replay_rows.py. names.json maps every
-English definition name of <old-ref> to its current name (by address, all English modules) for
+The English twin of a GOLDDETL/SERVERDE row in <old-ref> (same file and name; GOLDTL for GOLDDETL,
+SERVER for SERVERDE) gives an English address. The current English row at that address names the
+definition now (file, name, object symbol), across upstream moves, merges and renames. Rows
+without a twin fall back to the same object symbol, then the same path; LIBRARY rows keep their
+vendored file. rows.json feeds scripts/de_replay_rows.py. names.json maps every English definition
+name of <old-ref> to its current name (by address, all English modules) for
 scripts/de_port_edits.py --names.
 """
 

@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 360" width="450" height="360" role="img" aria-labelledby="t d" data-machine="gm-spieler-reserved-flag" data-key="6fcd7ac7232b" data-body="0 74 450 286">
-<title id="t">Citizen reserved for hiring flag</title><desc id="d">Bit 0x2000 of the slot flags at +0x1c8 marks a free citizen that has been picked as a candidate worker, so a second search does not offer the same person. The employ command clears it.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 360" width="450" height="360" role="img" aria-labelledby="t d" data-machine="gm-spieler-reserved-flag" data-key="497669041fc0" data-body="0 74 450 286">
+<title id="t">Citizen reserved for hiring flag</title><desc id="d">Bit 0x2000 of the slot flags at +0x1c8 marks a free citizen already picked as candidate worker, so a second search does not offer the same person. The employ command clears it.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

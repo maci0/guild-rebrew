@@ -42,7 +42,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | 0 Open popup | `0` | initial | The player has an offer he has not seen yet. he_StartMeisterpruefungNotice sets state 0 and the deadline two hours ahead. |  |
-| 1 Wait for answer | `1` | normal | The popup is on screen and the action waits for the player to press a button. The question lapses two hours after it was created. |  |
+| 1 Wait for answer | `1` | normal | The popup is on screen and the action waits for the player's answer. The question lapses two hours after creation. |  |
 | -1 / -2 Cancelled | `-1` | normal | The action has ended or was called off. It has no further effect on the game and the next tick releases its record. |  |
 | Freed |  | final | The question was answered or lapsed. he_FreeAction released the record. |  |
 
@@ -90,5 +90,5 @@ stateDiagram-v2
 ## Notes
 
 - In GOLD the accept value is 0 instead of 2 (compile time constant in the source). GOLD 0x005522e0 is 355 bytes, GOLDTL and GOLDDETL 358.
-- The accept branch writes through the pointer returned by he_StartHandlungSearch without a null check. he_RunAction0x7f creates this prompt and stores its own serial in f_b0, so the search returns that kind 0x7f record.
+- The accept branch writes through the he_StartHandlungSearch result without a null check. he_RunAction0x7f creates this prompt and stores its own serial in f_b0, so the search returns that kind 0x7f record.
 - Nothing in this function writes -1 or -2; the cancel event stands for an outside writer.

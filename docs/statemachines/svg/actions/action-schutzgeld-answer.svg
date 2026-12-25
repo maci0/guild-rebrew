@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 683 710" width="683" height="710" role="img" aria-labelledby="t d" data-machine="action-schutzgeld-answer" data-key="4ea135e3be9b" data-body="0 74 683 636">
-<title id="t">Schutzgeld answer field (f_b8)</title><desc id="d">The answer to a protection money demand, kept in f_b8 of the Schutzgeld action record. State 2 of the action writes it for computer owners, the owner's dialog action writes it for human owners, and state 3 and 4 read it. Kind 0x62 is HE_SCHUTZGELD (protection money) in he_ActionNames.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 683 710" width="683" height="710" role="img" aria-labelledby="t d" data-machine="action-schutzgeld-answer" data-key="55398babef7d" data-body="0 74 683 636">
+<title id="t">Schutzgeld answer field (f_b8)</title><desc id="d">The answer to a protection money demand, kept in f_b8 of the Schutzgeld action record (kind 0x62, HE_SCHUTZGELD, protection money, in he_ActionNames). State 2 of the action writes it for computer owners, the owner's dialog action for human owners, and state 3 and 4 read it.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

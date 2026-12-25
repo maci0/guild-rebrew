@@ -43,9 +43,9 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The dialog is not on screen; the game runs normally. |  |
-| Dialog loop |  | normal | The player sees the town buildings with their prices and can pick one or scroll. Form BAUEN\STADT_BAUEN (string at 0x6aa2a8), frame mask 0x657c7. One button with id category + 0x427 and a price label per category. |  |
+| Dialog loop |  | normal | The player can pick a town building or scroll. Form BAUEN\STADT_BAUEN (string at 0x6aa2a8), frame mask 0x657c7. One button with id category + 0x427 and a price label per category. |  |
 | Funds check |  | choice | The game checks whether the paying treasury can afford the chosen building. The previously selected control is deselected (+0x38 and +0x3c cleared) and the clicked one becomes the selection. |  |
-| Placement step |  | choice | The player places the building on the town map while the list is hidden. The form is hidden while lc_GebaeudeAusrichten runs its own modal placement. | [Building placement (lc_GebaeudeAusrichten)](ui-lc-building-placement.md) |
+| Placement step |  | choice | The form is hidden while the player places the building on the town map in lc_GebaeudeAusrichten, which runs its own modal placement. | [Building placement (lc_GebaeudeAusrichten)](ui-lc-building-placement.md) |
 | Closed |  | final | The build list is gone and the HUD shows the player's own money again. d2_DestroyForm unless the handle is -1, d2_HudTreasuryCitySlot = 0. |  |
 
 ## Transitions
@@ -100,6 +100,6 @@ stateDiagram-v2
 
 ## Notes
 
-- GOLDTL 0x00599b00 is the only edition with an address. The listing was read in full and agrees with the C body.
+- Only GOLDTL has an address, 0x00599b00. The whole listing agrees with the C body.
 - The category list is the fixed array 8, 9, 10, 1 ended by 0. A new button row starts when the prototype kind byte changes.
 - The scroll output is the sum of requested steps. The dialog calls d2_ScrollWindow(0, -0x46 or 0x46, window) (0x00599f25). d2_ScrollWindow (0x0046ed00, RELOC) clamps: an upward step is applied only while the vertical offset (+0x258 plus pending +0x260) is above 0 and replaces the pending distance with max(step, -offset); a downward step is applied only while offset + height is below the content limit (+0x254) and adds min(step, limit - height - offset). Other presses do nothing.

@@ -46,7 +46,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not started | start |  | Preconditions | The action button was pressed. |  |  | `d2_StartEntfuehrungDialog:8` |
-| 1 | Preconditions | automatic | `blocked` | Not started | The owner of the building is blocked at the moment, so no kidnapping can be started. d2_CheckOwnerBlocked shows a message that says so. |  |  | `d2_StartEntfuehrungDialog:8` |
+| 1 | Preconditions | automatic | `blocked` | Not started | The building's owner is blocked now, so no kidnapping can be started. d2_CheckOwnerBlocked shows a message saying so. |  |  | `d2_StartEntfuehrungDialog:8` |
 | 2 | Preconditions | automatic | `kidnap_running` | Refusal message | This building is already carrying out a kidnapping. |  | `he_StartHandlungSearch` `d2_ShowModalMessageBox` | `d2_StartEntfuehrungDialog:12` |
 | 3 | Preconditions | automatic | `holds_prisoner` | Refusal message | This building still holds a captive. Holding actions of this building met earlier in the search whose victim is gone or no longer captive have already been cancelled with cm_SendSetHE; the cancellation is not undone. |  | `he_StartHandlungSearch` `gm_LookupEntityRecordById` `cm_SendSetHE` `d2_ShowModalMessageBox` | `d2_StartEntfuehrungDialog:20` |
 | 4 | Refusal message | automatic |  | Not started | After the message the action ends. |  |  | `d2_StartEntfuehrungDialog:14` |

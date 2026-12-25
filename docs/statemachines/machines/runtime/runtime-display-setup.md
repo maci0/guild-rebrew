@@ -57,7 +57,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | No display yet | create |  | Window sized and centred | The player's saved settings are read and the window takes the configured resolution. | `ret = 0`<br>`mouse_mode = 0`<br>`screensaver_disabled = 0`<br>`runtime_torn_down = 0` | `io_LoadIniSettings` `SystemParametersInfoA` `AdjustWindowRectEx` `SetWindowPos` `main_PumpWindowMessages` | `main_CreateGameWindowAndDevice:38` |
-| 1 | Window sized and centred | automatic | `!device_ok` | Setup failed | No Direct3D 8.1 device can be created, for example on a machine without a suitable graphics card. The failure text is reported and the base services are shut down at once. | `runtime_torn_down = 1` | `d3_EnumerateDisplayAdapters` `d3_CreateGraphicsDevice` `ReportMessage` `d3_ClearDisplayAdapterList` `m_ShutdownAllocator` `ShutdownClientLogAndErrorHandler` | `main_CreateGameWindowAndDevice:88` |
+| 1 | Window sized and centred | automatic | `!device_ok` | Setup failed | No Direct3D 8.1 device can be created, for example without a suitable graphics card. The failure text is reported and the base services are shut down at once. | `runtime_torn_down = 1` | `d3_EnumerateDisplayAdapters` `d3_CreateGraphicsDevice` `ReportMessage` `d3_ClearDisplayAdapterList` `m_ShutdownAllocator` `ShutdownClientLogAndErrorHandler` | `main_CreateGameWindowAndDevice:88` |
 | 2 | Window sized and centred | automatic |  | Direct3D device created | A device exists for the wanted mode and the adapter list is no longer needed. |  | `d3_EnumerateDisplayAdapters` `d3_CreateGraphicsDevice` `d3_ClearDisplayAdapterList` | `main_CreateGameWindowAndDevice:94` |
 | 3 | Direct3D device created | automatic | `!d3_ok` | Setup failed | The 3D engine cannot start on the device. The function returns 0 without tearing anything down. |  | `d3_Init` | `main_CreateGameWindowAndDevice:96` |
 | 4 | Direct3D device created | automatic |  | 3D engine started | The engine is up. ShowCursor(0) is repeated until the Windows cursor is hidden, because the game draws its own. |  | `d3_Init` `d3_CreateSceneCameras` `ShowCursor` | `main_CreateGameWindowAndDevice:98` |
@@ -96,7 +96,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [GOLD resolution fallback](runtime-gold-resolution-fallback.md): GOLD edition only. main_CreateGameWindowAndDevice asks DirectDraw which of the three supported 16 bit resolutions exist (800x600, 1024x768, 1152x864) and keeps the configured one when the display has it. Otherwise it falls back to another supported resolution in a fixed order.
+- [GOLD resolution fallback](runtime-gold-resolution-fallback.md): GOLD edition only. main_CreateGameWindowAndDevice asks DirectDraw which of the three supported 16 bit resolutions exist (800x600, 1024x768, 1152x864) and keeps the configured one if the display has it. Otherwise it falls back to another in a fixed order.
 
 ## Notes
 

@@ -138,7 +138,7 @@
       "id": "cancelled",
       "label": "-1 / -2 Cancelled",
       "value": "-1",
-      "doc": "Abort path. The next call cancels the henchmen's character actions. Only while the staging building still exists does it walk them to its entrance and release their action slots; if the building is gone the henchmen stay linked to the freed record. Then the record is freed."
+      "doc": "Abort path. The next call cancels the henchmen's character actions and, only while the staging building still exists, walks them to its entrance and releases their action slots; if it is gone the henchmen stay linked to the record. Then the record is freed."
     },
     {
       "id": "freed",

@@ -5,7 +5,7 @@
   "parent": "d3-weather-sky-blend",
   "subsystem": "engine3d",
   "kind": "fsm",
-  "summary": "The sky has a base cloud layer (d3_SkyLayers) and a weather layer on top (d3_WeatherSkyLayer). The weather layer's alpha byte decides which one receives the next texture. At alpha 0 the hidden weather layer gets a new texture and fades in to 0xff over 1500. At alpha 0xff the hidden base layer gets a new texture and the weather layer fades out to 0. While a fade is under way no texture is swapped.",
+  "summary": "The sky has a base cloud layer (d3_SkyLayers) and a weather layer on top (d3_WeatherSkyLayer), whose alpha byte decides which one receives the next texture. At alpha 0 the hidden weather layer gets it and fades in to 0xff over 1500. At alpha 0xff the hidden base layer gets it and the weather layer fades out to 0. While a fade is under way no texture is swapped.",
   "stateVar": "d3_WeatherSkyLayer[0x2a]",
   "sources": [
     {
@@ -105,7 +105,7 @@
         "d3_SetSkyLayerTexture",
         "d3_SetSkyLayerTransition"
       ],
-      "doc": "A cloud picture matching the weather strength is put on the hidden weather layer and faded in. The new texture goes to the weather layer. Three ints of the table entry (+0x40, +0x44, +0x48) are copied to layer fields 0, 6 and 5.",
+      "doc": "A cloud picture matching the weather strength is put on the hidden weather layer, which fades in. Three ints of the table entry (+0x40, +0x44, +0x48) are copied to layer fields 0, 6 and 5.",
       "src": "d3_UpdateWeatherAndSkyBlend:61"
     },
     {
@@ -130,7 +130,7 @@
         "d3_SetSkyLayerTexture",
         "d3_SetSkyLayerTransition"
       ],
-      "doc": "A cloud picture matching the weather strength is put on the hidden base layer and the weather layer is faded away. The new texture goes to the base layer d3_SkyLayers.",
+      "doc": "A cloud picture matching the weather strength is put on the hidden base layer d3_SkyLayers and the weather layer is faded away.",
       "src": "d3_UpdateWeatherAndSkyBlend:89"
     },
     {

@@ -93,4 +93,4 @@ stateDiagram-v2
 
 ## Notes
 
-- The six effect functions (all RELOC) were read; the state docs describe their bodies and the English texts from AddOn/Text_Zigeuner.res. The effect numbers follow the curse menu order 0x41c4-0x41c9 (descriptions 0x41d0-0x41d5). The names he_ApplyZigeunerBetrothal and he_SwapZigeunerMoods do not match what the functions do: the first makes a worker quit, the second swaps two talents.
+- The six effect functions (all RELOC) were read; the state docs describe their bodies and the English texts from AddOn/Text_Zigeuner.res. The effect numbers follow the curse menu order 0x41c4-0x41c9 (descriptions 0x41d0-0x41d5). Two names do not match their functions: he_ApplyZigeunerBetrothal makes a worker quit, he_SwapZigeunerMoods swaps two talents.

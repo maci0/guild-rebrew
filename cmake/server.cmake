@@ -113,8 +113,8 @@ if(REBREW_BUILD_SERVER)
   # The server's x87 comparisons exclude the Processor Pack code generator.
   # Per-file optimization flags resolve from metadata (rebrew_apply_cflags).
 
-  # Unified sources carry client-only branches guarded by target macros; the
-  # server reference does not have the client's savegame compensation code.
+  # Target macros guard client-only branches in shared sources; the server
+  # reference lacks the client's savegame compensation code.
   target_compile_definitions(server_dll PRIVATE REBREW_SERVER=1)
 
   if (MSVC)

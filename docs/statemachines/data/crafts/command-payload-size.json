@@ -5,7 +5,7 @@
   "parent": "crafts-overview",
   "subsystem": "crafts",
   "kind": "dispatcher",
-  "summary": "ahm_GetCommandPayloadSize returns the length in bytes of a command packet from its first byte, the command id. The command queue and the network code call it for every packet they enqueue or send. Most ids have a fixed length; four have a length that depends on the packet contents.",
+  "summary": "ahm_GetCommandPayloadSize returns the length in bytes of a command packet from its first byte, the command id. The command queue and network code call it for every packet they enqueue or send. Most ids have a fixed length; for four it depends on the packet contents.",
   "stateVar": "*cmd_payload",
   "sources": [
     {
@@ -87,7 +87,7 @@
         "99": "cmdt_ALLOC_ALCHEMIST",
         "100": "cmdt_SIM_SPECIAL_ACTION"
       },
-      "doc": "Command id in the first byte of the packet; it says what kind of command this is."
+      "doc": "Command id in the first byte of the packet: the kind of command."
     },
     {
       "name": "sub",
@@ -198,7 +198,7 @@
       "actions": [
         "bytes = 0x1c"
       ],
-      "doc": "Command 0x03 is an unnamed command whose purpose is not known from command_ids.h. Its packet is always 0x1c (28) bytes long.",
+      "doc": "Command 0x03 is unnamed; command_ids.h does not give its purpose. Its packet is always 0x1c (28) bytes long.",
       "src": "ahm_GetCommandPayloadSize:13"
     },
     {
@@ -208,7 +208,7 @@
       "actions": [
         "bytes = 0x11"
       ],
-      "doc": "Command 0x04 is an unnamed command whose purpose is not known from command_ids.h. Its packet is always 0x11 (17) bytes long.",
+      "doc": "Command 0x04 is unnamed; command_ids.h does not give its purpose. Its packet is always 0x11 (17) bytes long.",
       "src": "ahm_GetCommandPayloadSize:39"
     },
     {
@@ -218,7 +218,7 @@
       "actions": [
         "bytes = 0x14"
       ],
-      "doc": "Command 0x08 is an unnamed command whose purpose is not known from command_ids.h. Its packet is always 0x14 (20) bytes long.",
+      "doc": "Command 0x08 is unnamed; command_ids.h does not give its purpose. Its packet is always 0x14 (20) bytes long.",
       "src": "ahm_GetCommandPayloadSize:41"
     },
     {
@@ -392,7 +392,7 @@
       "actions": [
         "bytes = 0x5f"
       ],
-      "doc": "Command 0x1d is an unnamed command whose purpose is not known from command_ids.h. Its packet is always 0x5f (95) bytes long.",
+      "doc": "Command 0x1d is unnamed; command_ids.h does not give its purpose. Its packet is always 0x5f (95) bytes long.",
       "src": "ahm_GetCommandPayloadSize:118"
     },
     {
@@ -402,7 +402,7 @@
       "actions": [
         "bytes = 0x1e"
       ],
-      "doc": "Command 0x1e is an unnamed command whose purpose is not known from command_ids.h. Its packet is always 0x1e (30) bytes long.",
+      "doc": "Command 0x1e is unnamed; command_ids.h does not give its purpose. Its packet is always 0x1e (30) bytes long.",
       "src": "ahm_GetCommandPayloadSize:81"
     },
     {
@@ -452,7 +452,7 @@
       "actions": [
         "bytes = 0x18"
       ],
-      "doc": "Command 0x23 is an unnamed command whose purpose is not known from command_ids.h. Its packet is always 0x18 (24) bytes long.",
+      "doc": "Command 0x23 is unnamed; command_ids.h does not give its purpose. Its packet is always 0x18 (24) bytes long.",
       "src": "ahm_GetCommandPayloadSize:128"
     },
     {
@@ -462,7 +462,7 @@
       "actions": [
         "bytes = 0x18"
       ],
-      "doc": "Command 0x24 is an unnamed command whose purpose is not known from command_ids.h. Its packet is always 0x18 (24) bytes long.",
+      "doc": "Command 0x24 is unnamed; command_ids.h does not give its purpose. Its packet is always 0x18 (24) bytes long.",
       "src": "ahm_GetCommandPayloadSize:130"
     },
     {
@@ -472,7 +472,7 @@
       "actions": [
         "bytes = 0x1c"
       ],
-      "doc": "Command 0x25 is an unnamed command whose purpose is not known from command_ids.h. Its packet is always 0x1c (28) bytes long.",
+      "doc": "Command 0x25 is unnamed; command_ids.h does not give its purpose. Its packet is always 0x1c (28) bytes long.",
       "src": "ahm_GetCommandPayloadSize:19"
     },
     {
@@ -482,7 +482,7 @@
       "actions": [
         "bytes = 0x18"
       ],
-      "doc": "Command 0x26 is an unnamed command whose purpose is not known from command_ids.h. Its packet is always 0x18 (24) bytes long.",
+      "doc": "Command 0x26 is unnamed; command_ids.h does not give its purpose. Its packet is always 0x18 (24) bytes long.",
       "src": "ahm_GetCommandPayloadSize:132"
     },
     {
@@ -502,7 +502,7 @@
       "actions": [
         "bytes = 0x14"
       ],
-      "doc": "Command 0x28 is an unnamed command whose purpose is not known from command_ids.h. Its packet is always 0x14 (20) bytes long.",
+      "doc": "Command 0x28 is unnamed; command_ids.h does not give its purpose. Its packet is always 0x14 (20) bytes long.",
       "src": "ahm_GetCommandPayloadSize:45"
     },
     {
@@ -512,7 +512,7 @@
       "actions": [
         "bytes = 0x18"
       ],
-      "doc": "Command 0x29 is an unnamed command whose purpose is not known from command_ids.h. Its packet is always 0x18 (24) bytes long.",
+      "doc": "Command 0x29 is unnamed; command_ids.h does not give its purpose. Its packet is always 0x18 (24) bytes long.",
       "src": "ahm_GetCommandPayloadSize:136"
     },
     {
@@ -522,7 +522,7 @@
       "actions": [
         "bytes = 0x18"
       ],
-      "doc": "Command 0x2a is an unnamed command whose purpose is not known from command_ids.h. Its packet is always 0x18 (24) bytes long.",
+      "doc": "Command 0x2a is unnamed; command_ids.h does not give its purpose. Its packet is always 0x18 (24) bytes long.",
       "src": "ahm_GetCommandPayloadSize:138"
     },
     {
@@ -542,7 +542,7 @@
       "actions": [
         "bytes = 0x21"
       ],
-      "doc": "Command 0x2c is an unnamed command whose purpose is not known from command_ids.h. Its packet is always 0x21 (33) bytes long.",
+      "doc": "Command 0x2c is unnamed; command_ids.h does not give its purpose. Its packet is always 0x21 (33) bytes long.",
       "src": "ahm_GetCommandPayloadSize:73"
     },
     {
@@ -562,7 +562,7 @@
       "actions": [
         "bytes = 0x20"
       ],
-      "doc": "Command 0x2e is an unnamed command whose purpose is not known from command_ids.h. Its packet is always 0x20 (32) bytes long.",
+      "doc": "Command 0x2e is unnamed; command_ids.h does not give its purpose. Its packet is always 0x20 (32) bytes long.",
       "src": "ahm_GetCommandPayloadSize:156"
     },
     {
@@ -572,7 +572,7 @@
       "actions": [
         "bytes = 0x3c"
       ],
-      "doc": "Command 0x2f is an unnamed command whose purpose is not known from command_ids.h. Its packet is always 0x3c (60) bytes long.",
+      "doc": "Command 0x2f is unnamed; command_ids.h does not give its purpose. Its packet is always 0x3c (60) bytes long.",
       "src": "ahm_GetCommandPayloadSize:160"
     },
     {
@@ -582,7 +582,7 @@
       "actions": [
         "bytes = 0x3c"
       ],
-      "doc": "Command 0x30 is an unnamed command whose purpose is not known from command_ids.h. Its packet is always 0x3c (60) bytes long.",
+      "doc": "Command 0x30 is unnamed; command_ids.h does not give its purpose. Its packet is always 0x3c (60) bytes long.",
       "src": "ahm_GetCommandPayloadSize:162"
     },
     {
@@ -592,7 +592,7 @@
       "actions": [
         "bytes = 0x14"
       ],
-      "doc": "Command 0x31 is an unnamed command whose purpose is not known from command_ids.h. Its packet is always 0x14 (20) bytes long.",
+      "doc": "Command 0x31 is unnamed; command_ids.h does not give its purpose. Its packet is always 0x14 (20) bytes long.",
       "src": "ahm_GetCommandPayloadSize:47"
     },
     {
@@ -602,7 +602,7 @@
       "actions": [
         "bytes = 0x30"
       ],
-      "doc": "Command 0x32 is an unnamed command whose purpose is not known from command_ids.h. Its packet is always 0x30 (48) bytes long.",
+      "doc": "Command 0x32 is unnamed; command_ids.h does not give its purpose. Its packet is always 0x30 (48) bytes long.",
       "src": "ahm_GetCommandPayloadSize:168"
     },
     {
@@ -612,7 +612,7 @@
       "actions": [
         "bytes = 0x18"
       ],
-      "doc": "Command 0x33 is an unnamed command whose purpose is not known from command_ids.h. Its packet is always 0x18 (24) bytes long.",
+      "doc": "Command 0x33 is unnamed; command_ids.h does not give its purpose. Its packet is always 0x18 (24) bytes long.",
       "src": "ahm_GetCommandPayloadSize:140"
     },
     {
@@ -622,7 +622,7 @@
       "actions": [
         "bytes = 0x1c"
       ],
-      "doc": "Command 0x34 is an unnamed command whose purpose is not known from command_ids.h. Its packet is always 0x1c (28) bytes long.",
+      "doc": "Command 0x34 is unnamed; command_ids.h does not give its purpose. Its packet is always 0x1c (28) bytes long.",
       "src": "ahm_GetCommandPayloadSize:23"
     },
     {
@@ -632,7 +632,7 @@
       "actions": [
         "bytes = 0x5d"
       ],
-      "doc": "Command 0x35 is an unnamed command whose purpose is not known from command_ids.h. Its packet is always 0x5d (93) bytes long.",
+      "doc": "Command 0x35 is unnamed; command_ids.h does not give its purpose. Its packet is always 0x5d (93) bytes long.",
       "src": "ahm_GetCommandPayloadSize:171"
     },
     {
@@ -642,7 +642,7 @@
       "actions": [
         "bytes = 0x1c"
       ],
-      "doc": "Command 0x36 is an unnamed command whose purpose is not known from command_ids.h. Its packet is always 0x1c (28) bytes long.",
+      "doc": "Command 0x36 is unnamed; command_ids.h does not give its purpose. Its packet is always 0x1c (28) bytes long.",
       "src": "ahm_GetCommandPayloadSize:25"
     },
     {
@@ -652,7 +652,7 @@
       "actions": [
         "bytes = 0x45"
       ],
-      "doc": "Command 0x37 is an unnamed command whose purpose is not known from command_ids.h. Its packet is always 0x45 (69) bytes long.",
+      "doc": "Command 0x37 is unnamed; command_ids.h does not give its purpose. Its packet is always 0x45 (69) bytes long.",
       "src": "ahm_GetCommandPayloadSize:173"
     },
     {
@@ -702,7 +702,7 @@
       "actions": [
         "bytes = 0x20"
       ],
-      "doc": "Command 0x3c is an unnamed command whose purpose is not known from command_ids.h. Its packet is always 0x20 (32) bytes long.",
+      "doc": "Command 0x3c is unnamed; command_ids.h does not give its purpose. Its packet is always 0x20 (32) bytes long.",
       "src": "ahm_GetCommandPayloadSize:158"
     },
     {
@@ -722,7 +722,7 @@
       "actions": [
         "bytes = 0x34"
       ],
-      "doc": "Command 0x3e is an unnamed command whose purpose is not known from command_ids.h. Its packet is always 0x34 (52) bytes long.",
+      "doc": "Command 0x3e is unnamed; command_ids.h does not give its purpose. Its packet is always 0x34 (52) bytes long.",
       "src": "ahm_GetCommandPayloadSize:179"
     },
     {
@@ -732,7 +732,7 @@
       "actions": [
         "bytes = 0x2f"
       ],
-      "doc": "Command 0x40 is an unnamed command whose purpose is not known from command_ids.h. Its packet is always 0x2f (47) bytes long.",
+      "doc": "Command 0x40 is unnamed; command_ids.h does not give its purpose. Its packet is always 0x2f (47) bytes long.",
       "src": "ahm_GetCommandPayloadSize:187"
     },
     {
@@ -742,7 +742,7 @@
       "actions": [
         "bytes = 0x4a"
       ],
-      "doc": "Command 0x41 is an unnamed command whose purpose is not known from command_ids.h. Its packet is always 0x4a (74) bytes long.",
+      "doc": "Command 0x41 is unnamed; command_ids.h does not give its purpose. Its packet is always 0x4a (74) bytes long.",
       "src": "ahm_GetCommandPayloadSize:191"
     },
     {
@@ -752,7 +752,7 @@
       "actions": [
         "bytes = 0x14"
       ],
-      "doc": "Command 0x42 is an unnamed command whose purpose is not known from command_ids.h. Its packet is always 0x14 (20) bytes long.",
+      "doc": "Command 0x42 is unnamed; command_ids.h does not give its purpose. Its packet is always 0x14 (20) bytes long.",
       "src": "ahm_GetCommandPayloadSize:51"
     },
     {
@@ -762,7 +762,7 @@
       "actions": [
         "bytes = 0x14"
       ],
-      "doc": "Command 0x43 is an unnamed command whose purpose is not known from command_ids.h. Its packet is always 0x14 (20) bytes long.",
+      "doc": "Command 0x43 is unnamed; command_ids.h does not give its purpose. Its packet is always 0x14 (20) bytes long.",
       "src": "ahm_GetCommandPayloadSize:53"
     },
     {
@@ -802,7 +802,7 @@
       "actions": [
         "bytes = 0x1c"
       ],
-      "doc": "Command 0x47 is an unnamed command whose purpose is not known from command_ids.h. Its packet is always 0x1c (28) bytes long.",
+      "doc": "Command 0x47 is unnamed; command_ids.h does not give its purpose. Its packet is always 0x1c (28) bytes long.",
       "src": "ahm_GetCommandPayloadSize:29"
     },
     {
@@ -842,7 +842,7 @@
       "actions": [
         "bytes = 0x90"
       ],
-      "doc": "Command 0x4b is an unnamed command whose purpose is not known from command_ids.h. Its packet is always 0x90 (144) bytes long.",
+      "doc": "Command 0x4b is unnamed; command_ids.h does not give its purpose. Its packet is always 0x90 (144) bytes long.",
       "src": "ahm_GetCommandPayloadSize:201"
     },
     {
@@ -862,7 +862,7 @@
       "actions": [
         "bytes = 0x14"
       ],
-      "doc": "Command 0x4d is an unnamed command whose purpose is not known from command_ids.h. Its packet is always 0x14 (20) bytes long.",
+      "doc": "Command 0x4d is unnamed; command_ids.h does not give its purpose. Its packet is always 0x14 (20) bytes long.",
       "src": "ahm_GetCommandPayloadSize:57"
     },
     {
@@ -872,7 +872,7 @@
       "actions": [
         "bytes = 0x40"
       ],
-      "doc": "Command 0x4e is an unnamed command whose purpose is not known from command_ids.h. Its packet is always 0x40 (64) bytes long.",
+      "doc": "Command 0x4e is unnamed; command_ids.h does not give its purpose. Its packet is always 0x40 (64) bytes long.",
       "src": "ahm_GetCommandPayloadSize:207"
     },
     {
@@ -882,7 +882,7 @@
       "actions": [
         "bytes = 0x34"
       ],
-      "doc": "Command 0x4f is an unnamed command whose purpose is not known from command_ids.h. Its packet is always 0x34 (52) bytes long.",
+      "doc": "Command 0x4f is unnamed; command_ids.h does not give its purpose. Its packet is always 0x34 (52) bytes long.",
       "src": "ahm_GetCommandPayloadSize:181"
     },
     {
@@ -892,7 +892,7 @@
       "actions": [
         "bytes = 0x44"
       ],
-      "doc": "Command 0x50 is an unnamed command whose purpose is not known from command_ids.h. Its packet is always 0x44 (68) bytes long.",
+      "doc": "Command 0x50 is unnamed; command_ids.h does not give its purpose. Its packet is always 0x44 (68) bytes long.",
       "src": "ahm_GetCommandPayloadSize:209"
     },
     {
@@ -902,7 +902,7 @@
       "actions": [
         "bytes = 0x44"
       ],
-      "doc": "Command 0x51 is an unnamed command whose purpose is not known from command_ids.h. Its packet is always 0x44 (68) bytes long.",
+      "doc": "Command 0x51 is unnamed; command_ids.h does not give its purpose. Its packet is always 0x44 (68) bytes long.",
       "src": "ahm_GetCommandPayloadSize:211"
     },
     {
@@ -912,7 +912,7 @@
       "actions": [
         "bytes = 0x1c"
       ],
-      "doc": "Command 0x52 is an unnamed command whose purpose is not known from command_ids.h. Its packet is always 0x1c (28) bytes long.",
+      "doc": "Command 0x52 is unnamed; command_ids.h does not give its purpose. Its packet is always 0x1c (28) bytes long.",
       "src": "ahm_GetCommandPayloadSize:31"
     },
     {
@@ -942,7 +942,7 @@
       "actions": [
         "bytes = 0x61"
       ],
-      "doc": "Command 0x55 is an unnamed command whose purpose is not known from command_ids.h. Its packet is always 0x61 (97) bytes long.",
+      "doc": "Command 0x55 is unnamed; command_ids.h does not give its purpose. Its packet is always 0x61 (97) bytes long.",
       "src": "ahm_GetCommandPayloadSize:213"
     },
     {
@@ -962,7 +962,7 @@
       "actions": [
         "bytes = 0x14"
       ],
-      "doc": "Command 0x57 is an unnamed command whose purpose is not known from command_ids.h. Its packet is always 0x14 (20) bytes long.",
+      "doc": "Command 0x57 is unnamed; command_ids.h does not give its purpose. Its packet is always 0x14 (20) bytes long.",
       "src": "ahm_GetCommandPayloadSize:59"
     },
     {
@@ -972,7 +972,7 @@
       "actions": [
         "bytes = 0x14"
       ],
-      "doc": "Command 0x58 is an unnamed command whose purpose is not known from command_ids.h. Its packet is always 0x14 (20) bytes long.",
+      "doc": "Command 0x58 is unnamed; command_ids.h does not give its purpose. Its packet is always 0x14 (20) bytes long.",
       "src": "ahm_GetCommandPayloadSize:61"
     },
     {
@@ -1032,7 +1032,7 @@
       "actions": [
         "bytes = 0x80"
       ],
-      "doc": "Command 0x5f is an unnamed command whose purpose is not known from command_ids.h. Its packet is always 0x80 (128) bytes long.",
+      "doc": "Command 0x5f is unnamed; command_ids.h does not give its purpose. Its packet is always 0x80 (128) bytes long.",
       "src": "ahm_GetCommandPayloadSize:229"
     },
     {
@@ -1092,7 +1092,7 @@
       "actions": [
         "bytes = 0x18"
       ],
-      "doc": "Command 0x66 is an unnamed command whose purpose is not known from command_ids.h. Its packet is always 0x18 (24) bytes long.",
+      "doc": "Command 0x66 is unnamed; command_ids.h does not give its purpose. Its packet is always 0x18 (24) bytes long.",
       "src": "ahm_GetCommandPayloadSize:148"
     },
     {
@@ -1102,7 +1102,7 @@
       "actions": [
         "bytes = 0x90"
       ],
-      "doc": "Command 0x67 is an unnamed command whose purpose is not known from command_ids.h. Its packet is always 0x90 (144) bytes long.",
+      "doc": "Command 0x67 is unnamed; command_ids.h does not give its purpose. Its packet is always 0x90 (144) bytes long.",
       "src": "ahm_GetCommandPayloadSize:203"
     },
     {
@@ -1112,7 +1112,7 @@
       "actions": [
         "bytes = 0x18"
       ],
-      "doc": "Command 0x68 is an unnamed command whose purpose is not known from command_ids.h. Its packet is always 0x18 (24) bytes long.",
+      "doc": "Command 0x68 is unnamed; command_ids.h does not give its purpose. Its packet is always 0x18 (24) bytes long.",
       "src": "ahm_GetCommandPayloadSize:150"
     },
     {
@@ -1122,7 +1122,7 @@
       "actions": [
         "bytes = 0x14"
       ],
-      "doc": "Command 0x69 is an unnamed command whose purpose is not known from command_ids.h. Its packet is always 0x14 (20) bytes long.",
+      "doc": "Command 0x69 is unnamed; command_ids.h does not give its purpose. Its packet is always 0x14 (20) bytes long.",
       "src": "ahm_GetCommandPayloadSize:63"
     },
     {

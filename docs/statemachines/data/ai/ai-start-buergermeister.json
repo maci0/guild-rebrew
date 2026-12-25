@@ -336,7 +336,7 @@
         "gm_GetTypeProductValue"
       ],
       "returns": "0",
-      "doc": "The town cannot grow, because there is no site for a new building. The mayor drops the plan for this turn.",
+      "doc": "The town has no site for a new building, so the mayor drops the plan for this turn.",
       "src": "0x0049d53c"
     },
     {

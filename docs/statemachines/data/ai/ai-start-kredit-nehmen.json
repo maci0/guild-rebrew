@@ -130,7 +130,7 @@
       "id": "c-kind",
       "label": "Not kind 3?",
       "kind": "choice",
-      "doc": "Loans are not available to entity kind 3 (the meaning of kind 3 is not established; such entities have no residence and use flag bits at +0x1e8 instead)."
+      "doc": "Loans are not available to entity kind 3 (meaning not established; such entities have no residence and use flag bits at +0x1e8 instead)."
     },
     {
       "id": "c-code",
@@ -148,7 +148,7 @@
       "id": "c-path",
       "label": "Top-level or shortfall?",
       "kind": "choice",
-      "doc": "At top level the actor borrows for a workshop that is short of working capital. As a helper it borrows to cover the shortfall named by the caller."
+      "doc": "At top level the actor borrows for a workshop short of working capital, as a helper to cover the shortfall named by the caller."
     },
     {
       "id": "c-needy",

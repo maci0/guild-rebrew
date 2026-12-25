@@ -89,7 +89,7 @@
       "id": "refused",
       "label": "Refused",
       "value": "2",
-      "doc": "The request is answered with a refusal to the sender only. The player's box does not change for anybody else."
+      "doc": "Only the sender receives a refusal. The player's box does not change for anybody else."
     },
     {
       "id": "stored",
@@ -113,7 +113,7 @@
       "actions": [
         "reply = 2"
       ],
-      "doc": "The sender is in no state to make lobby requests: it has not joined yet or the game already runs. The server logs 'invalid client state' and answers with a refusal (packet type 2).",
+      "doc": "The sender may not make lobby requests: it has not joined yet or the game already runs. The server logs 'invalid client state' and answers with a refusal (packet type 2).",
       "src": "lb_ExPlayerReadyStatus:9"
     },
     {
@@ -146,7 +146,7 @@
       "calls": [
         "srv_PutConnSCommand"
       ],
-      "doc": "A valid request. The mark is stored and sent to every connection that is active and in the lobby.",
+      "doc": "A valid request. The mark is stored and sent to every active connection in the lobby.",
       "src": "lb_ExPlayerReadyStatus:24"
     },
     {

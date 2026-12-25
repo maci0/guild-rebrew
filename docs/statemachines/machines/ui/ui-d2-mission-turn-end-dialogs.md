@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-mission-turn-end-dialogs.json`](../../data/ui/ui-
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [New game, mission and network screens](map-ui-session.md)
 
-Picks the dialog shown when a mission ends its turn. main_RunFrameLoop calls d2_HandleMissionTurnEnd once per frame while gm_ActiveMissionEntityId is set in the world HUD. Single player goes to d2_FinishHistoryMissionDialog. In a network game the player who holds the mission gets the mission dialog, every other player gets a briefing; for the history mission (index 5) the other players wait in the special_mission form until the holder has decided, then move on to the follow up dialog.
+Picks the dialog shown when a mission ends its turn. main_RunFrameLoop calls d2_HandleMissionTurnEnd once per frame while gm_ActiveMissionEntityId is set in the world HUD. Single player goes to d2_FinishHistoryMissionDialog. In a network game the mission holder gets the mission dialog, every other player a briefing; for the history mission (index 5) the other players wait in the special_mission form until the holder has decided, then get the follow up dialog.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-mission-turn-end-dialogs)
 
@@ -61,8 +61,8 @@ stateDiagram-v2
 | 3 | Route | automatic | `holder` | Done | The holder of an ordinary mission gets the mission dialog. |  | `d2_RunMissionDialog` | `d2_DispatchMissionDialog:6` |
 | 4 | Route | automatic | `mission == 5` | Waiting for holder | Other players of the history mission see the briefing in the special_mission form and wait (d2_WaitHistoryMissionDialog:9-19). | `r = 0` | `d2_WaitHistoryMissionDialog` `gm_LookupMissionSpec` `d2_LoadForm` `d2_RunMissionBriefingDialog` `io_AppendText` | `d2_DispatchMissionBriefing:4` |
 | 5 | Route | automatic |  | Done | Other players of an ordinary mission only see the mission briefing. |  | `d2_ShowMissionDialog` | `d2_DispatchMissionBriefing:6` |
-| 6 | Waiting for holder | frame | `!missionActive && exitGame` | Closing | The holder finished and the game is being left, so the follow up is the exit to the game loop. | `r = 3` |  | `d2_WaitHistoryMissionDialog:23` |
-| 7 | Waiting for holder | frame | `!missionActive` | Closing | The holder finished. If the history mission is still selected the follow up is the mission spec dialog, otherwise the holder picked another mission and the special mission dialog follows. The close request is set at d2_WaitHistoryMissionDialog:28. | `r = (mission != 5) + 1` |  | `d2_WaitHistoryMissionDialog:26` |
+| 6 | Waiting for holder | frame | `!missionActive && exitGame` | Closing | The holder finished and the game is being left, so the exit to the game loop follows. | `r = 3` |  | `d2_WaitHistoryMissionDialog:23` |
+| 7 | Waiting for holder | frame | `!missionActive` | Closing | The holder finished. If the history mission is still selected the mission spec dialog follows, otherwise the holder picked another mission and the special mission dialog follows. The close request is set at d2_WaitHistoryMissionDialog:28. | `r = (mission != 5) + 1` |  | `d2_WaitHistoryMissionDialog:26` |
 | 8 | Waiting for holder | frame |  | Waiting for holder | The holder is still deciding; the frame loop keeps running the form. |  |  | `d2_WaitHistoryMissionDialog:30` |
 | 9 | Waiting for holder | close |  | Done | The form was closed before the mission ended, so r is 0 and no follow up dialog opens. |  | `d2_DestroyForm` | `d2_WaitHistoryMissionDialog:34` |
 | 10 | Closing | close | `r == 1` | Done | Shows the spec of the mission in gm_MissionJobs. |  | `d2_DestroyForm` `d2_ShowMissionSpecDialog` | `d2_WaitHistoryMissionDialog:36` |

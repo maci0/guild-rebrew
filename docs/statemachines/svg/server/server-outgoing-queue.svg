@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 774 350" width="774" height="350" role="img" aria-labelledby="t d" data-machine="server-outgoing-queue" data-key="e7b55eaf479d" data-body="0 74 774 276">
-<title id="t">Server outgoing command queue of a slot</title><desc id="d">Each slot owns 0x2000 outgoing command nodes of 0x99 bytes. srv_PutConnSCommand takes a node from the free list and appends it to the queue. ProcessSendData copies the head into the send buffer when the buffer is idle and returns the node to the free list.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 774 350" width="774" height="350" role="img" aria-labelledby="t d" data-machine="server-outgoing-queue" data-key="6d40f9a965fc" data-body="0 74 774 276">
+<title id="t">Server outgoing command queue of a slot</title><desc id="d">Each slot owns 0x2000 outgoing command nodes of 0x99 bytes. srv_PutConnSCommand moves a node from the free list to the queue. When the send buffer is idle ProcessSendData copies the head into it and returns the node to the free list.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

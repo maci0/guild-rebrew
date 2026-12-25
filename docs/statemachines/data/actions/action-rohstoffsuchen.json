@@ -357,7 +357,7 @@
         "he_AssignActionSlot",
         "he_FreeAction"
       ],
-      "doc": "The search was stopped from outside, but what the workers found so far is still delivered. The state stays -2, so he_CountActionActors is not asked. Payout, report and release are the same as in state -1.",
+      "doc": "The search was stopped from outside, but the find so far is still delivered. The state stays -2, so he_CountActionActors is not asked. Payout, report and release are as in state -1.",
       "src": "0x00579a2c"
     },
     {

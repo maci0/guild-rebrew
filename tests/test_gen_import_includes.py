@@ -1,13 +1,12 @@
 """project_root() and main()'s ordering in scripts/gen_import_includes.py.
 
 The script writes layout/server.dll/import-includes.rsp under the root it
-finds by walking up from its own file; a wrong root writes the INCLUDE
-response into the wrong tree (or fails after partially resolving imports).
+finds by walking up from its own file; a wrong root writes into the wrong
+tree (or fails after partially resolving imports).
 main() orders KERNEL32[:20] + USER32 + reversed WS2_32 ordinals + WINMM by
-hint/name RVA and decorates names from crt_imports.c; load_config and
-parse_imports are stubbed at the module boundary with the real key shapes
-so the ordering, ordinal spelling, and unsupported-ordinal exit are pinned
-without the live server.dll.
+hint/name RVA and decorates names from crt_imports.c. Stubs of load_config
+and parse_imports with the real keys pin the ordering, ordinal spelling and
+unsupported-ordinal exit without the live server.dll.
 """
 
 from __future__ import annotations
@@ -76,8 +75,8 @@ def _setup_main(
     cfg = type("Cfg", (), {"target_binary": root / "server.dll"})()
 
     def fake_load_config(root_arg: Path, **kw: object) -> object:
-        # Exact kwargs, not **_kw: a target="Europa1400Gold_TL.exe" typo
-        # read the wrong binary's imports and passed unseen.
+        # Exact kwargs, not **_kw, which hides a wrong target such as
+        # "Europa1400Gold_TL.exe".
         assert root_arg == root
         assert kw == {"target": "server.dll"}
         return cfg
@@ -95,11 +94,10 @@ def test_main_orders_imports_and_decorates(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
     # KERNEL32: 21 entries; only the first 20 by hint/name RVA are forced.
-    # Supplied in DESCENDING RVA order on purpose: the old ascending
-    # fixture passed with `sorted()` deleted (input order already was
-    # RVA order). Descending input forces K20 into [:20] and drops K0
-    # without the sort. Same trick for WS2_32 below (higher RVA first):
-    # without the sort its reversal emits the wrong pair order.
+    # Supplied in DESCENDING RVA order on purpose: without `sorted()`, K20
+    # enters [:20] and K0 drops out, while ascending input would still pass.
+    # Likewise WS2_32 below (higher RVA first): without the sort its reversal
+    # emits the wrong pair order.
     imports = [_imp("KERNEL32.DLL", f"K{i}", None, 0x1000 + i * 4) for i in range(20, -1, -1)] + [
         _imp("USER32.DLL", "UserThing", None, 0x1500),
         _imp("WS2_32.DLL", None, 1, 0x2004),  # accept
@@ -140,9 +138,9 @@ def test_main_unsupported_ordinal_exits(tmp_path: Path, monkeypatch: pytest.Monk
 
 
 def test_main_ordinal_on_non_ws2_exits(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    # Ordinal import on a non-WS2 DLL: unsupported even if the ordinal
-    # number happens to be in the WS2 table (23=socket). A guard that
-    # checked only the ordinal map would emit a bogus /INCLUDE.
+    # An ordinal import on a non-WS2 DLL is unsupported even if the number is
+    # in the WS2 table (23=socket): checking only the ordinal map would emit a
+    # bogus /INCLUDE.
     root = _setup_main(tmp_path, monkeypatch, [_imp("KERNEL32.DLL", None, 23, 0x2000)])
     with pytest.raises(SystemExit, match="unsupported ordinal"):
         gen.main()
@@ -153,21 +151,15 @@ def test_main_empty_imports_exit(tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     root = _setup_main(tmp_path, monkeypatch, [])
     with pytest.raises(SystemExit, match="cannot read imports"):
         gen.main()
-    # Sibling exit tests pin no .rsp on ordinal errors; this one omitted
-    # it. Bug let through: moving the `if not imports` guard below the
-    # write (or dropping it) writes an empty .rsp and still matches
-    # "cannot read imports" only if some later KeyError... it would
-    # KeyError on KERNEL32 instead -- or, with guard removed entirely,
-    # write empty rsp silently. Pin the missing file like its siblings.
+    # Like the sibling exit tests, pin that no .rsp is written: an
+    # `if not imports` guard moved below the write, or dropped, could leave an
+    # empty one.
     assert not (root / "layout/server.dll/import-includes.rsp").exists()
 
 
 def test_main_missing_required_dll_exits(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    # Only KERNEL32 present: USER32/WS2_32/WINMM lookups must fail
-    # closed naming the missing DLL, not crash with a bare
-    # KeyError('USER32.DLL') traceback. Bug let through:
-    # load_order["USER32.DLL"] raised KeyError with no test covering a
-    # partial import table, unlike every sibling exit above.
+    # Only KERNEL32 present: USER32/WS2_32/WINMM lookups must fail closed
+    # naming the missing DLL, not crash with a bare KeyError('USER32.DLL').
     root = _setup_main(tmp_path, monkeypatch, [_imp("KERNEL32.DLL", "K0", None, 0x1000)])
     with pytest.raises(SystemExit, match=r"cannot read USER32\.DLL imports"):
         gen.main()

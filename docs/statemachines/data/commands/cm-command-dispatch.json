@@ -99,7 +99,7 @@
       "to": "r00",
       "event": "exec",
       "guard": "cmd >= 0x00 && cmd <= 0x1f",
-      "doc": "The packet's id falls in the group of control, allocation, economy and attribute commands. The matching handler is picked on the linked page.",
+      "doc": "The packet's id belongs to the control, allocation, economy and attribute commands. The linked page picks the matching handler.",
       "src": "cm_ExecCommand:117"
     },
     {
@@ -107,7 +107,7 @@
       "to": "r20",
       "event": "exec",
       "guard": "cmd >= 0x20 && cmd <= 0x3f",
-      "doc": "The packet's id falls in the group of system, crime, cutscene, movement and building commands. The matching handler is picked on the linked page.",
+      "doc": "The packet's id belongs to the system, crime, cutscene, movement and building commands. The linked page picks the matching handler.",
       "src": "cm_ExecCommand:117"
     },
     {
@@ -115,7 +115,7 @@
       "to": "r40",
       "event": "exec",
       "guard": "cmd >= 0x40 && cmd <= 0x5f",
-      "doc": "The packet's id falls in the group of market, office, election, cutscene and character commands. The matching handler is picked on the linked page.",
+      "doc": "The packet's id belongs to the market, office, election, cutscene and character commands. The linked page picks the matching handler.",
       "src": "cm_ExecCommand:117"
     },
     {
@@ -123,7 +123,7 @@
       "to": "r60",
       "event": "exec",
       "guard": "cmd >= 0x60 && cmd <= 0x69",
-      "doc": "The packet's id falls in the group of graveyard, alchemist, slot and route commands. The matching handler is picked on the linked page.",
+      "doc": "The packet's id belongs to the graveyard, alchemist, slot and route commands. The linked page picks the matching handler.",
       "src": "cm_ExecCommand:117"
     },
     {

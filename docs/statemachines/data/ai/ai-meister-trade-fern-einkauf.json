@@ -241,7 +241,7 @@
       ],
       "returns": "1",
       "src": "0x0048cd93",
-      "doc": "Every cart of the warehouse is on its way, in repair or left at home, so the master is done. The routine returns 1."
+      "doc": "Every cart of the warehouse is on its way, in repair or left at home, so the routine returns 1."
     },
     {
       "from": "cart-loop",

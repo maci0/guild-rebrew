@@ -41,7 +41,7 @@ stateDiagram-v2
 | Not evaluated |  | initial | The callback has not been evaluated for this entity in the current AI turn. |  |
 | Rejected (returns 0) |  | normal | The method is not a candidate this turn. |  |
 | busy == 0? |  | choice | Entry test: the method only starts from the right caller. A request code or parent method id that this callback does not serve is refused. |  |
-| Sub-method result |  | choice | The callback asks ai_SelectBestMethod for the best scoring other method (skipping the saved method and methods already on the active stack) and looks at what that method costs. When 0x1a is itself already active, the nested search returns 0 at once. |  |
+| Sub-method result |  | choice | The callback asks ai_SelectBestMethod for the best scoring other method (skipping the saved method and methods already on the active stack) and looks at its costs. When 0x1a is itself active, the nested search returns 0 at once. |  |
 | Selected (returns 0x1a or sub-method id) |  | normal | The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback. |  |
 
 ## Transitions

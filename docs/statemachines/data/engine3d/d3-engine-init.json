@@ -5,7 +5,7 @@
   "parent": "map-engine3d-device",
   "subsystem": "engine3d",
   "kind": "lifecycle",
-  "summary": "d3_Init brings the 3D engine up once the device exists and sets d3_Initialized; d3_Shutdown clears it. Rendering and scene update entry points test the flag before doing any work.",
+  "summary": "d3_Init brings up the 3D engine once the device exists and sets d3_Initialized; d3_Shutdown clears it. Rendering and scene update entry points test it before any work.",
   "stateVar": "d3_Initialized",
   "sources": [
     {
@@ -87,7 +87,7 @@
         "d3_InitRenderVertexBuffer"
       ],
       "doc": "The 0x58 byte config is copied and the window rectangle clamped to the screen, the object, model and animation lists are reset to their sentinels, light buffers for 0x200 lights (at most 8 active) and textures are created, default render states applied and fog switched on. After the flag is set the viewport and field of view are computed and all 64 scene context slots are zeroed.",
-      "src": "d3_Init:318"
+      "src": "d3_Init:316"
     },
     {
       "from": "up",
@@ -97,7 +97,7 @@
         "ret = 1"
       ],
       "doc": "The function has no guard against a second call; it would reset every list and context again.",
-      "src": "d3_Init:234"
+      "src": "d3_Init:232"
     },
     {
       "from": "up",

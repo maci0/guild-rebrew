@@ -463,7 +463,7 @@
     "functions": ["ai_CalcMeisterWache"],
     "verdict": "machine",
     "machine": "ai-wache-duty",
-    "reason": "Caller. Only the call sequence around 0x00480370 was read natively. The rest of the function is not covered by this machine."
+    "reason": "Caller. Only the call sequence around 0x00480370 was read natively; this machine does not cover the rest."
   },
   {
     "functions": ["ai_ComputeBaseActionScore"],
@@ -479,7 +479,7 @@
     "functions": ["ai_CalcMeisterLager"],
     "verdict": "part-of",
     "machine": "ai-meister-trade",
-    "reason": "ai_CalcMeisterLager:75-90 chooses between ai_MeisterTradeFernEinkauf and ai_RebalanceCityStock. Only that choice is used here; the rest of the function belongs to its owner's machine."
+    "reason": "ai_CalcMeisterLager:75-90 chooses between ai_MeisterTradeFernEinkauf and ai_RebalanceCityStock. Only that choice is used here; the rest belongs to its owner's machine."
   },
   {
     "functions": ["ai_GetMaxActiveTradeActions"],
@@ -497,12 +497,12 @@
     "functions": ["ai_CalcMeisterDiebe"],
     "verdict": "part-of",
     "machine": "ai-collect-goods-resources",
-    "reason": "Caller. Only the call site 0x0048144b was read natively. The rest of the function is not covered by this machine."
+    "reason": "Caller. Only the call site 0x0048144b was read natively; this machine does not cover the rest."
   },
   {
     "functions": ["ai_CalcMeisterRaeuber"],
     "verdict": "part-of",
     "machine": "ai-collect-goods-resources",
-    "reason": "Caller. Only the call site 0x00482407 was read natively. The rest of the function is not covered by this machine."
+    "reason": "Caller. Only the call site 0x00482407 was read natively; this machine does not cover the rest."
   }
 ]

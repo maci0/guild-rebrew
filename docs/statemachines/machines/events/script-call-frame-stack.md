@@ -40,7 +40,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| No frame | `0` | initial | No script function is active. This is the state before main is entered and after main has returned. |  |
+| No frame | `0` | initial | No script function is active: the state before main is entered and after main has returned. |  |
 | In a function |  | normal | At least one frame is in use. The frame pointer at +0xc28 names the function whose statements run. |  |
 | Out of memory |  | final | A parameter variable could not be allocated. The script is asked to end. |  |
 

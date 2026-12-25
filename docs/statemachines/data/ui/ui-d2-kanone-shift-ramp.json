@@ -5,7 +5,7 @@
   "parent": "ui-d2-kanone-ui",
   "subsystem": "ui",
   "kind": "fsm",
-  "summary": "Ramp value at +0x20 of the Kanone (cannon) state. It rises while the O key (scan code 0x18, global d2_KanoneShiftSpeedKey) is down and falls twice as fast when it is up. The ramp pulls the aim camera back, and the fire button of the cannon dialog is only enabled while the value is at most 0.01.",
+  "summary": "Ramp value at +0x20 of the Kanone (cannon) state. It rises while the O key (scan code 0x18, global d2_KanoneShiftSpeedKey) is down and falls twice as fast when it is up. The ramp pulls the aim camera back, and the cannon dialog's fire button is only enabled at values of at most 0.01.",
   "stateVar": "state->f_20",
   "sources": [
     {
@@ -135,7 +135,7 @@
       "actions": [
         "level -= 16"
       ],
-      "doc": "The player has let go of the key, so the value falls back towards 0, where the cannon may fire again. It falls by dt * 1.6.",
+      "doc": "The player released the key, so the value falls by dt * 1.6 towards 0, where the cannon may fire again.",
       "src": "0x005875f1"
     },
     {

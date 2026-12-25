@@ -127,7 +127,7 @@
       "id": "multi",
       "label": "Multi step",
       "value": "2",
-      "doc": "A whole stretch of script runs in one frame, so nothing is seen of the steps in between. evt_RunGfxScript calls the statement loop again and again while the mode stays 2 and the script is running. The wait field is tested only once before the loop, so a command that sets it during multi step (Sleep, for example) does not stop the following statements of the same step (evt_RunGfxScript:30-33)."
+      "doc": "A whole stretch of script runs in one frame, so the steps in between are not seen. evt_RunGfxScript repeats the statement loop while the mode stays 2 and the script is running. The wait field is tested only once before the loop, so a command that sets it during multi step (Sleep, for example) does not stop the following statements of the same step (evt_RunGfxScript:30-33)."
     }
   ],
   "transitions": [

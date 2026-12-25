@@ -51,7 +51,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The function has not been called yet, so nothing of this dialog is on screen. |  |
 | Grave slot check |  | choice | The game checks whether the player has rented a grave here, which a seance needs. |  |
-| Seance menu |  | normal | The player sees the rented graves and chooses whose spirit to call and which ritual to hold. Rent a grave form created by d2_CreateRentAGraveDialog, driven by d2_RunSeanceMenu. The form is destroyed when the menu returns. | [Seance menu loop](ui-d2-seance-menu.md) |
+| Seance menu |  | normal | The player chooses among the rented graves whose spirit to call and which ritual to hold. Rent a grave form created by d2_CreateRentAGraveDialog, driven by d2_RunSeanceMenu and destroyed when the menu returns. | [Seance menu loop](ui-d2-seance-menu.md) |
 | Charge and dispatch |  | choice | The ritual is paid for and the matching result screen is selected. |  |
 | 1 Evidence seance | `1` | normal | The spirit is asked for evidence against an enemy. | [Seance result dialog: evidence](ui-d2-seance-dialog.md) |
 | 2 Item seance | `2` | normal | The spirit is asked for a rare object. | [Seance result dialog: item](ui-d2-seance-items-dialog.md) |
@@ -68,7 +68,7 @@ stateDiagram-v2
 | 2 | Grave slot check | automatic | `!form_ok` | Ended | The grave list could not be built, so the seance ends without a menu. Tail jump at 0x58ef14. |  | `d2_CreateRentAGraveDialog` `d3_EndCameraAndUiMode` | `0x0058ef0a` |
 | 3 | Grave slot check | automatic |  | Seance menu | The grave list is shown and the seance menu starts. |  | `gm_GetEntitySlotIndex` `io_FormatTextBuffer` `d2_CreateRentAGraveDialog` `d2_RunSeanceMenu` | `0x0058ef24` |
 | 4 | Seance menu | menu-cancelled |  | Ended | The player backed out; nothing is charged. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `0x0058ef3a` |
-| 5 | Seance menu | menu-accepted |  | Charge and dispatch | The player committed to a ritual. The player is marked as having held a seance (status bit 0x800000, exact meaning of the bit not established) and pays the ritual's price in action points. gm_ModifyHealth at 0x58ef93 is skipped when cost is 0 (test at 0x58ef73). | `bit_requested = 1`<br>`ap_paid = cost` | `d2_DestroyForm` `cm_RequestChangeBits` `gm_ModifyHealth` | `0x0058ef67` |
+| 5 | Seance menu | menu-accepted |  | Charge and dispatch | The player committed to a ritual, is marked as having held a seance (status bit 0x800000, exact meaning not established) and pays the ritual's price in action points. gm_ModifyHealth at 0x58ef93 is skipped when cost is 0 (test at 0x58ef73). | `bit_requested = 1`<br>`ap_paid = cost` | `d2_DestroyForm` `cm_RequestChangeBits` `gm_ModifyHealth` | `0x0058ef67` |
 | 6 | Charge and dispatch | automatic | `kind == 1` | 1 Evidence seance | Ritual 1 was chosen: the evidence seance runs. Call at 0x58efe4. |  | `d2_RunSeanceDialog` | `0x0058efa0` |
 | 7 | Charge and dispatch | automatic | `kind == 2` | 2 Item seance | Ritual 2 was chosen: the object seance runs. Call at 0x58efc9. |  | `d2_RunSeanceItemsDialog` | `0x0058efa3` |
 | 8 | Charge and dispatch | automatic | `kind == 3` | 3 Treasure seance | Ritual 3 was chosen: the treasure seance runs. Call at 0x58efae. |  | `d2_RunSeanceTreasureDialog` | `0x0058efa6` |
@@ -107,10 +107,10 @@ stateDiagram-v2
 ## Sub-machines
 
 - [Seance formula playback](ui-d2-seance.md): Shows the seance incantation before a result dialog. Eight formula lines are rolled, the crypt script is started, and the lines appear one by one. With sound ready each line follows its voice clip. Without sound a tick timer paces the lines and then closes the form.
-- [Seance menu loop](ui-d2-seance-menu.md): Modal loop over the rent a grave form during a seance. A button press on one of the 8 grave entries stores its index and opens d2_OpenSeanceDialog. A nonzero result closes the loop with return value 1. A right click closes it with 0.
+- [Seance menu loop](ui-d2-seance-menu.md): Modal loop over the rent a grave form during a seance. Pressing one of the 8 grave entries stores its index and opens d2_OpenSeanceDialog. A nonzero result closes the loop with return value 1, a right click with 0.
 - [Seance result dialog: evidence](ui-d2-seance-dialog.md): Result of seance kind 1. After the formula playback it either links up to 4 pieces of evidence against the most wanted crime target, pays a random money gift when no target exists, or reports that the spirit did not come. A right click closes the Friedhof form.
 - [Seance result dialog: item](ui-d2-seance-items-dialog.md): Result of seance kind 2. After the formula playback it grants one of 15 objects (ids 0x2b8 to 0x2c6) the player does not own yet, or a money gift when the player carries 6 objects and none of them is a seance object usable now, or when all 15 seance objects count as blocked, or reports that the spirit did not come.
-- [Seance result dialog: treasure](ui-d2-seance-treasure-dialog.md): Result of seance kind 3. After the formula playback the player either receives a quarter of the own wealth, clamped to 0x27100..0xc3500, together with a type 0x8e event message, or the spirit does not come.
+- [Seance result dialog: treasure](ui-d2-seance-treasure-dialog.md): Result of seance kind 3. After the formula playback the player receives a quarter of the own wealth, clamped to 0x27100..0xc3500, with a type 0x8e event message, or the spirit does not come.
 
 ## Notes
 

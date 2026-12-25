@@ -155,7 +155,7 @@ stateDiagram-v2
 | 14 | Aemter | step | `!ok` | Save failed | The Aemter (public offices) cannot be written, so the game is not saved. amt_fio_SaveAemter reported a write error and the file is closed. | `ret = 0` | `amt_fio_SaveAemter` `CloseVfsStream` `ls_RebindSavedSceneRefs` | `ls_SaveGame:56` |
 | 15 | Aemter | step |  | Scene snapshot | The block is written and the next one follows. |  | `amt_fio_SaveAemter` | `ls_SaveGame:56` |
 | 16 | Scene snapshot | step | `!ok` | Save failed | The 3D scene of the town cannot be written, so the game is not saved. gm_SaveSceneSnapshot reported a write error and the file is closed. | `ret = 0` | `gm_SaveSceneSnapshot` `CloseVfsStream` `ls_RebindSavedSceneRefs` | `ls_SaveGame:62` |
-| 17 | Scene snapshot | step | `flags & 2` | Saved | A short save (mask 2) ends here: the .SRV file of a network save or a city start file. It holds only what is needed to build the world. | `ret = 1` | `gm_SaveSceneSnapshot` `CloseVfsStream` `ls_RebindSavedSceneRefs` | `ls_SaveGame:189` |
+| 17 | Scene snapshot | step | `flags & 2` | Saved | A short save (mask 2) ends here: the .SRV file of a network save or a city start file. It holds only what building the world needs. | `ret = 1` | `gm_SaveSceneSnapshot` `CloseVfsStream` `ls_RebindSavedSceneRefs` | `ls_SaveGame:189` |
 | 18 | Scene snapshot | step |  | Crime records | The block is written and the next one follows. |  | `gm_SaveSceneSnapshot` | `ls_SaveGame:62` |
 | 19 | Crime records | step | `!ok` | Save failed | The known crimes cannot be written, so the game is not saved. ls_SaveCrimeRecords reported a write error and the file is closed. | `ret = 0` | `ls_SaveCrimeRecords` `CloseVfsStream` `ls_RebindSavedSceneRefs` | `ls_SaveGame:68` |
 | 20 | Crime records | step |  | Relation matrices | The block is written and the next one follows. |  | `ls_SaveCrimeRecords` | `ls_SaveGame:68` |
@@ -217,5 +217,5 @@ stateDiagram-v2
 
 - The counters written after the header are, in order: gm_NextEntityId, he_NextEventSerial, gm_GameTime (14 bytes), gm_ActiveTownIndex, the id of gm_CityEntity, gm_DynastySequenceCounter, gm_CurrentHumanFamilyCount, gm_ActiveCharacterCount, g_773d7c, ai_NextTurnEntityIndex (24 bytes), cut_NextCutsceneId, cm_LastCrimeId (ls_SaveGame:14). Their vfs_fwrite results are not checked.
 - Only the call order in ls_SaveGame is modelled. The writers are opaque steps. ls_SaveEntities, ls_WriteSaveHeader, ls_SaveFiguresAndAnimQueue and ls_SaveRenderSlots were not used as evidence.
-- The block meanings are taken from the writer names and from the log texts of srv_RecvGame for the matching loaders.
+- Block meanings come from the writer names and srv_RecvGame's log texts for the matching loaders.
 - GOLD 0x005190e0 and GOLDDETL 0x00507350 build the same body, status RELOC.

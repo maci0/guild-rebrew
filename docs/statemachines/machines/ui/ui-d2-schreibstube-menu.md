@@ -63,7 +63,7 @@ stateDiagram-v2
 | `click-produktion` | Click contact_PRODUKTION_SCHREIBEN | The player clicks the writing production hot spot. |
 | `click-transport` | Click contact_TRANSPORT | The player clicks the transport hot spot. |
 | `click-meisterbrief` | Click ob_MEISTERBRIEF | The player clicks the Meisterbrief (master craftsman certificate). |
-| `loop-end` | main_RunFrameLoop returns 0 | The shared frame loop returns 0, which ends the menu. What ends it is decided inside main_RunFrameLoop and is not visible in this function. |
+| `loop-end` | main_RunFrameLoop returns 0 | The shared frame loop returns 0, which ends the menu. The cause is decided inside main_RunFrameLoop and is not visible here. |
 
 ## Variables
 

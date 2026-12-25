@@ -38,7 +38,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The dialog is not on screen. The game waits for the caller to open it. |  |
-| Polling loop |  | normal | The player sees the current applicants for one office as up to four cards, with buttons to apply, list the office holders or read about the office. |  |
+| Polling loop |  | normal | The player sees the office's current applicants as up to four cards, with buttons to apply, list the office holders or read about the office. |  |
 | Returned |  | final | The dialog is gone and control is back with the caller. |  |
 
 ## Transitions

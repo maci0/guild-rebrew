@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 539 682" width="539" height="682" role="img" aria-labelledby="t d" data-machine="ai-start-use-amt" data-key="9b8e79f21754" data-body="0 74 539 608">
-<title id="t">AI method 0x27 UseAmt (pick)</title><desc id="d">Pick callback of computer player method 0x27: use the powers of an office (Amt). It lets ai_SelectPrivilegeAction choose one of the office privilege actions the actor may use and its target.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 539 682" width="539" height="682" role="img" aria-labelledby="t d" data-machine="ai-start-use-amt" data-key="333012f8103c" data-body="0 74 539 608">
+<title id="t">AI method 0x27 UseAmt (pick)</title><desc id="d">Pick callback of computer player method 0x27: use the powers of an office (Amt). ai_SelectPrivilegeAction chooses one of the office privilege actions the actor may use and its target.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

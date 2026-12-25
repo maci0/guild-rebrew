@@ -153,7 +153,7 @@
       "id": "setup",
       "label": "Setup",
       "kind": "choice",
-      "doc": "The dialog is being built and decides which page to show first. Loads the form and builds the page selected by d2_ProdSettingsFocusMode."
+      "doc": "The dialog loads the form and builds the first page, selected by d2_ProdSettingsFocusMode."
     },
     {
       "id": "general",
@@ -267,7 +267,7 @@
         "gm_AdjustProductionShare",
         "d2_SetElementValue"
       ],
-      "doc": "The player changes how much of the production goes to one ware. The other unlocked shares are rebalanced. While held (d2_RunProdSettingsDialog:91) and again on the button action (d2_RunProdSettingsDialog:168): the share is adjusted and all seven gauges are reloaded from the record."
+      "doc": "The player changes one ware's share of the production; the other unlocked shares are rebalanced. While held (d2_RunProdSettingsDialog:91) and again on the button action (d2_RunProdSettingsDialog:168): the share is adjusted and all seven gauges are reloaded from the record."
     },
     {
       "from": "shares",
@@ -326,7 +326,7 @@
         "cm_RequestChangeAttribute",
         "d2_InitProdSettingControls"
       ],
-      "doc": "The player switches a production option on. The change is sent to the game at once. The flag word is sent twice, for actor+0x1b4 and for building+0x99, then page 0 is rebuilt."
+      "doc": "The player switches a production option on. The flag word is sent to the game at once, twice, for actor+0x1b4 and for building+0x99, then page 0 is rebuilt."
     },
     {
       "from": "general",
@@ -400,7 +400,7 @@
     }
   ],
   "notes": [
-    "d2_ProdSettingsFocusMode is read and written only in this function. It is a global, so the page shown last is the page shown at the next open unless no settings record exists.",
+    "Only this function reads and writes d2_ProdSettingsFocusMode. It is a global, so the next open shows the last page unless no settings record exists.",
     "A right click takes priority over the held left button test in the same frame (if / else if at d2_RunProdSettingsDialog:81-84). The lock icon test and the button action test still run in that frame.",
     "The lock icon loop at d2_RunProdSettingsDialog:125 runs in both modes and reads share_lock_icon_ids, which is only filled by d2_PopulateProdSettingBars. The model offers click-lock on page 1 only.",
     "The flags output starts at 0 in the simulator. In the game it starts from the word at actor+0x1b4 and is reloaded from there before each flag change.",

@@ -124,7 +124,7 @@
       "from": "new",
       "to": "playing",
       "event": "tick",
-      "doc": "The character keeps the animation it already has, because the action names no clip or the model has an animation block of its own. An existing clip in +0x70 gets started = 1 and its loop bit.",
+      "doc": "The character keeps its current animation, because the action names no clip or the model has its own animation block. An existing clip in +0x70 gets started = 1 and its loop bit.",
       "src": "ch_RunAnimationEvent:23"
     },
     {

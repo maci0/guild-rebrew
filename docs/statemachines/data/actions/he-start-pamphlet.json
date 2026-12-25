@@ -5,7 +5,7 @@
   "parent": "action-0x35-pamphlet",
   "subsystem": "actions",
   "kind": "lifecycle",
-  "summary": "Create handler of the pamphlet (smear) action. It rejects a missing target, a fifth concurrent pamphlet and a protected target; otherwise it charges the actor, records the crime and arms the record. Kind 0x35 is HE_PAMPHLET (pamphlet) in he_ActionNames. Create step of the parent machine action-0x35-pamphlet.",
+  "summary": "Create handler of the pamphlet (smear) action, kind 0x35, HE_PAMPHLET (pamphlet) in he_ActionNames. It rejects a missing target, a fifth concurrent pamphlet and a protected target; otherwise it charges the actor, records the crime and arms the record. Create step of action-0x35-pamphlet.",
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {

@@ -5,7 +5,7 @@
   },
   {
     "term": "Event",
-    "meaning": "Something that happens from outside, such as a click, a tick, a command or a finished animation. It can move the machine to another state."
+    "meaning": "Something from outside, such as a click, a tick, a command or a finished animation, that can move the machine to another state."
   },
   {
     "term": "Guard",

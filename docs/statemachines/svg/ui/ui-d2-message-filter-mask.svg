@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1247 332" width="1247" height="332" role="img" aria-labelledby="t d" data-machine="ui-d2-message-filter-mask" data-key="10e02090a663" data-body="0 74 1247 258">
-<title id="t">Message filter mask bits</title><desc id="d">Nine independent bits in main_MessageFilterMask, one per message type id 0x605 to 0x60d. The mask is read from the ini file ([Game] message_filter_mask) at start, the message filter dialog writes single bits, and message code tests them to decide whether a message of that type is shown.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1247 332" width="1247" height="332" role="img" aria-labelledby="t d" data-machine="ui-d2-message-filter-mask" data-key="682626e05fc8" data-body="0 74 1247 258">
+<title id="t">Message filter mask bits</title><desc id="d">Nine independent bits in main_MessageFilterMask, one per message type id 0x605 to 0x60d. The mask is read from the ini file ([Game] message_filter_mask) at start, the message filter dialog writes single bits, and message code tests them before showing a message of that type.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

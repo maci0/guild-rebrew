@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3-light-flicker.json`](../../data/engine3d/d3-li
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Terrain, sky and light](map-engine3d-terrain.md)
 
-Torches and fires flicker: every light of this kind fades between two random brightness values. When the period of the light is over, the reached value becomes the start and a new random target is drawn.
+Torches and fires flicker: every light of this kind fades between two random brightness values. When its period is over, the reached value becomes the start and a new random target is drawn.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-light-flicker)
 

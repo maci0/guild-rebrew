@@ -87,7 +87,7 @@
       "id": "classify",
       "label": "Requested kind?",
       "kind": "choice",
-      "doc": "The fresh node is sorted into a node kind. Callers ask for a generic kind 5 and the first letter of the object name refines it."
+      "doc": "The fresh node gets its kind. Callers ask for a generic kind 5, which the first letter of the object name refines."
     },
     {
       "id": "plain",

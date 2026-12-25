@@ -4,7 +4,7 @@ Generated from [`data/actions/he-start-death-pact.json`](../../data/actions/he-s
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md) / [Pakt mit dem Tod (death pact) collector walk, action 0x8a](action-death-pact.md)
 
-Create handler of the death pact action. It collects up to five buildings of the acting house into the record and frees the record when none is found. Create step of the parent machine action-death-pact.
+Create handler of the death pact action. It collects up to five buildings of the acting house into the record and frees the record when none is found. Create step of action-death-pact.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/he-start-death-pact)
 
@@ -45,7 +45,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Record filled, action_state 0 | create | `hold` | 0 Untouched (hold flag) | The record is flagged as on hold, so this side skips the whole setup. |  |  | `0x00578e1a` |
-| 1 | Record filled, action_state 0 | create | `n_buildings == 0` | Freed: no building | No matching building of the acting house was found, so there is nothing for the pact to work on. | `freed = 1` | `ai_CollectMatchingBuildings` `he_FreeAction` | `0x00578e55` |
+| 1 | Record filled, action_state 0 | create | `n_buildings == 0` | Freed: no building | No matching building of the acting house was found, so the pact has nothing to work on. | `freed = 1` | `ai_CollectMatchingBuildings` `he_FreeAction` | `0x00578e55` |
 | 2 | Record filled, action_state 0 | create |  | 0 Requested: pact running | The buildings the pact applies to are written into the record and the action is started. | `requested_state = 0` | `ai_CollectMatchingBuildings` `gm_AddTime` `cm_SendSetHE` | `0x00578e62` |
 
 ## Events

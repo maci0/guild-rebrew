@@ -128,7 +128,7 @@
       "calls": [
         "m_alloc"
       ],
-      "src": "srv_LoadBuf:113",
+      "src": "srv_LoadBuf:112",
       "doc": "The host announced an empty savegame, so the upload is complete at once."
     },
     {
@@ -154,8 +154,8 @@
         "received = cmd == 9 ? 0x80 : 0",
         "flag8 = 0"
       ],
-      "doc": "The host sent something before it announced the size, and the server wrongly takes the upload as finished. total_size is still 0, so the test received >= total_size holds for any packet. A command 9 first copies 0x80 bytes to buffer + received with the buffer pointer still 0 (srv_LoadBuf:110).",
-      "src": "srv_LoadBuf:113"
+      "doc": "The host sent something before it announced the size, and the server wrongly takes the upload as finished. total_size is still 0, so the test received >= total_size holds for any packet. A command 9 first copies 0x80 bytes to buffer + received with the buffer pointer still 0 (srv_LoadBuf:109).",
+      "src": "srv_LoadBuf:112"
     },
     {
       "from": "receiving",
@@ -166,7 +166,7 @@
         "received += 0x80",
         "flag8 = 0"
       ],
-      "src": "srv_LoadBuf:113",
+      "src": "srv_LoadBuf:112",
       "doc": "The last chunk arrived and the savegame is complete."
     },
     {
@@ -177,7 +177,7 @@
       "actions": [
         "received += 0x80"
       ],
-      "src": "srv_LoadBuf:110",
+      "src": "srv_LoadBuf:109",
       "doc": "One more chunk of the savegame arrived."
     },
     {
@@ -200,7 +200,7 @@
       "to": "receiving",
       "event": "packet",
       "doc": "Other types are ignored while received is below total_size.",
-      "src": "srv_LoadBuf:113"
+      "src": "srv_LoadBuf:112"
     },
     {
       "from": "await-size",
@@ -232,7 +232,7 @@
     }
   ],
   "notes": [
-    "The chunk is copied without a bound check against total_size (srv_LoadBuf:110). The client rounds the size up to a multiple of 0x80 (ls_SendGame:18), so its last chunk ends exactly at total_size.",
+    "The chunk is copied without a bound check against total_size (srv_LoadBuf:109). The client rounds the size up to a multiple of 0x80 (ls_SendGame:18), so its last chunk ends exactly at total_size.",
     "The comparison received >= total_size is unsigned in the code.",
     "The client side of this exchange is ls-send-game in the loadsave slice.",
     "SERVERDE sleeps 15 ms on every 16th pass of the receive loop."

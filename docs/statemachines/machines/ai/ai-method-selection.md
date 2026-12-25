@@ -71,7 +71,7 @@ stateDiagram-v2
 | `rated` | input | bool | 1 |  | The rate routine returned nonzero (the method has an effect on a drive the character cares about). |
 | `s1` | input | int | 10 | -1000..1000 | First score of the method (direct effects), scaled to an integer. |
 | `s2` | input | int | 5 | -1000..1000 | Second score of the method (other effects), scaled to an integer. |
-| `plan` | input | int | 0 | 0..72 | Return value of the start routine: the id of the method to execute now. It can differ from the rated method when a prerequisite has to be done first. 0 means no plan. |
+| `plan` | input | int | 0 | 0..72 | Return value of the start routine: the id of the method to execute now, not the rated method when a prerequisite has to be done first. 0 means no plan. |
 | `best1` | internal | int | -1000000 |  | Best first score so far (starts at -1e30). |
 | `best2` | internal | int | -1000000 |  | Best second score so far (starts at -1e30). |
 | `goal1` | internal | int | 0 |  | Goal method of the best first score. |

@@ -138,7 +138,7 @@
     {
       "id": "open",
       "label": "Dialog loop",
-      "doc": "The player looks at the family tree and can click a portrait. Form Special\\Stammbaum. The frame mask is the fourth argument. Title text is the third argument or text 0x9f when that is 0."
+      "doc": "The player can click a portrait in the family tree. Form Special\\Stammbaum. The frame mask is the fourth argument. Title text is the third argument or text 0x9f when that is 0."
     },
     {
       "id": "click",
@@ -243,7 +243,7 @@
         "close_requested = 1"
       ],
       "src": "0x005d1601",
-      "doc": "The player closes the tree with the right mouse button. In a mode with bit 8 a right click does not close the dialog."
+      "doc": "The player closes the tree with the right mouse button, which does not work in a mode with bit 8."
     },
     {
       "from": "open",
@@ -277,7 +277,7 @@
         "d2_SetFormVisibility",
         "d2_ShowSpielerInfoDialog"
       ],
-      "doc": "Opened from the HUD: the clicked relative's info sheet is shown. The form is hidden for the info dialog and shown again after it."
+      "doc": "Opened from the HUD: the clicked relative's info sheet is shown. Meanwhile the form is hidden, then shown again."
     },
     {
       "from": "click",
@@ -339,12 +339,12 @@
     }
   ],
   "notes": [
-    "This machine was read from the GOLDTL listing and decompile of 0x005d0660 to 0x005d1785; the C body was used for names only.",
+    "Read from the GOLDTL listing and decompile of 0x005d0660 to 0x005d1785; the C body was used for names only.",
     "The person shown never changes inside this function. A click on a relative opens d2_ShowSpielerInfoDialog for that relative; it does not move the tree.",
     "In mode 0xa (bit 8) the dialog ends only through d2_DialogCloseRequested. main_RunFrameLoop (RELOC, main_RunFrameLoop:91) treats it as a count of nested dialog loops to end: each loop call with a nonzero value decrements it and returns 0. d2_ShowSpielerInfoDialog (0x005d1790, RELOC) sets 1 on a right click, which ends only the sheet, and 2 after the player confirms text 0x1f51 and cm_SendChangePlayerIdentity is sent (d2_ShowSpielerInfoDialog:334-341), which ends the sheet and then the tree.",
     "Callers: main_RunFrameLoop passes mode 0x11 and frame mask 0x657c7 for the HUD button, cut_PlayDeathCutscene passes mode 0xa.",
     "The tree layout code 0x005d0730 to 0x005d15f1 was read from the decompile only. Its coordinates are not modeled. Which relatives the lists hold (parents, siblings, children) is inferred from the row layout and is not named in the code.",
     "The partner at +0x5c is drawn only when neither record has bit 0x40000 in the flags at +0x1c8. Bottom row records need byte +2 at most 9 (compare at 0x005d08a1).",
-    "GOLD 0x005c42a0 is 4542 bytes against 4389 here. Its listing has the same calls, conditional branches and strings in the same order as GOLDTL; it lacks one unconditional jump and uses the GOLD names of the helpers. The extra bytes are data moves and address arithmetic (522 mov or lea instructions against 485), not calls or branches."
+    "GOLD 0x005c42a0 is 4542 bytes against 4389 here. It has the calls, conditional branches and strings of GOLDTL in the same order, lacks one unconditional jump and uses the GOLD helper names. The extra bytes are data moves and address arithmetic (522 mov or lea instructions against 485), not calls or branches."
   ]
 }

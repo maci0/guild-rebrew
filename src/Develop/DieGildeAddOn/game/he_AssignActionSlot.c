@@ -57,9 +57,8 @@ typedef struct {
 	int field88; /* +0x88 */
 } ACTION_CONTEXT_REC;
 
-/* Shows one entity of the scene slot and queues the matching action; the
- * object type selects one of two scene-hook paths, then the shown object is
- * replaced by a4. */
+/* Shows one entity of the scene slot and queues the matching action; the object type selects one of
+ * two scene-hook paths, then a4 replaces the shown object. */
 /* ADDRESS: GOLD 0x005242a0 */
 /* ADDRESS: GOLDDE 0x00524260 */
 /* ADDRESS: GOLDDETL 0x00512370 */

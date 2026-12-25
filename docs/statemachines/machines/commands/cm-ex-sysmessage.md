@@ -103,7 +103,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Idle |  | initial | No system message is being handled. |  |
-| 0 weather day and RNG seed | `0` | normal | At the start of a round every client gets the same weather and the same random numbers. Calls srv_SeedRandom with +0x15 and gm_UpdateWeatherAndSky with day +0x11. |  |
+| 0 weather day and RNG seed | `0` | normal | At the start of a round every client gets the same weather and random numbers. Calls srv_SeedRandom with +0x15 and gm_UpdateWeatherAndSky with day +0x11. |  |
 | 1 no client action | `1` | normal | The server sets flag 0x20 of the sender's connection slot. |  |
 | 2 net sync flags | `2` | normal | The server announces that the day is over and tells each client whether it is the one that runs the night's calculations. Sets the round end flag at 0xfb5744 (ai_SysMessageRoundFlag) to 1. Payload nonzero: nt_NetSyncFlags = (flags & ~0x10) \| 8. Payload zero: (flags & ~8) \| 0x10. |  |
 | 3 set game time | `3` | normal | Pauses the gm_AdvanceGameClock callback if it was running, stores the 14 byte time stamp at 0x7f4c00, copies it to 0x7e1f70, then resumes the callback. |  |
@@ -164,7 +164,7 @@ stateDiagram-v2
 | 29 | 14 sync marker, no client action | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
 | 30 | Idle | exec-client | `sub == 15` | 15 store id and text | An id and a text are stored for later display. Where they are shown is unknown. | `status = 1` |  | `0x004c9810` |
 | 31 | 15 store id and text | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
-| 32 | Idle | exec-client | `sub == 16` | 16 append id pair | A player's save header report (entity id and checksum) goes into the first free entry of the eight entry table that ls_SaveNetworkGame waits on. When all eight entries are used, nothing is stored. | `status = 1` |  | `0x004c9830` |
+| 32 | Idle | exec-client | `sub == 16` | 16 append id pair | A player's save header report (entity id and checksum) goes into the first free entry of the eight entry table that ls_SaveNetworkGame waits on. When all are used, nothing is stored. | `status = 1` |  | `0x004c9830` |
 | 33 | 16 append id pair | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
 | 34 | Idle | exec-client | `sub == 17` | 17 count foreign event | Counts an event that concerns another player's cutscene. The exact use is unknown. | `status = 1` |  | `0x004c9864` |
 | 35 | 17 count foreign event | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |

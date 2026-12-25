@@ -193,7 +193,7 @@
       "id": "s2",
       "label": "2 Walk to building and demand",
       "value": "2",
-      "doc": "The collector walks to the building. Once he has arrived the demand is made and the owner's answer is requested."
+      "doc": "The collector walks to the building. On arrival the demand is made and the owner's answer requested."
     },
     {
       "id": "s3",

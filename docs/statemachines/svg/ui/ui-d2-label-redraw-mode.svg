@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 392" width="420" height="392" role="img" aria-labelledby="t d" data-machine="ui-d2-label-redraw-mode" data-key="2955a46d4eaa" data-body="0 74 420 318">
-<title id="t">Label first draw mode</title><desc id="d">A text label has a mode value: 0 or less hides it, 2 marks a label that was just created or changed, 1 a label that was already drawn once. The renderer turns 2 into 1 when it draws the label.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 392" width="420" height="392" role="img" aria-labelledby="t d" data-machine="ui-d2-label-redraw-mode" data-key="bf47340c134d" data-body="0 74 420 318">
+<title id="t">Label first draw mode</title><desc id="d">Mode value of a text label: 0 or less hides it, 2 marks it as just created or changed, 1 as already drawn once. The renderer turns 2 into 1 when it draws the label.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

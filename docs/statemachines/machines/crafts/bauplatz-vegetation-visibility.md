@@ -31,7 +31,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Vegetation shown | `1` | initial | The site is empty, so its bushes and trees are drawn (as many as the detail setting allows). |  |
-| Vegetation hidden | `0` | normal | A building occupies the site. All vegetation objects of the site are switched off so they do not poke through the building. |  |
+| Vegetation hidden | `0` | normal | A building occupies the site. All its vegetation objects are switched off so they do not poke through the building. |  |
 
 ## Transitions
 

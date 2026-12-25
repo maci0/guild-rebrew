@@ -137,12 +137,12 @@
       "id": "room-check",
       "label": "Room lookups",
       "kind": "choice",
-      "doc": "The dialog makes sure the building still has the rooms it works with. Repeated at the top of every frame."
+      "doc": "Every frame starts by checking that the building still has the rooms the dialog works with."
     },
     {
       "id": "none-selected",
       "label": "Open, no worker selected",
-      "doc": "The dialog is on screen and no worker is picked. Clicking a ware picks the workers on it. Frame mask 0x677c7. Each frame refreshes stock and capacity per row, the row count label, the stock rows and the worker grids."
+      "doc": "The dialog is on screen with no worker picked. Clicking a ware picks its workers. Frame mask 0x677c7. Each frame refreshes stock and capacity per row, the row count label, the stock rows and the worker grids."
     },
     {
       "id": "selected",
@@ -219,7 +219,7 @@
       "to": "aborted",
       "guard": "!rooms_ok",
       "src": "0x0059bb5f",
-      "doc": "The building lost one of the rooms the dialog needs, for example because it was destroyed. The function gives up at once. Exits at 0x0059bb5f, 0x0059bb7f or 0x0059bb9e."
+      "doc": "The building lost a room the dialog needs, for example because it was destroyed. The function gives up at once. Exits at 0x0059bb5f, 0x0059bb7f or 0x0059bb9e."
     },
     {
       "from": "room-check",
@@ -240,7 +240,7 @@
       "event": "press-ware",
       "guard": "rows > 0 && workers_on_ware",
       "src": "0x0059bc70",
-      "doc": "With nobody picked, clicking a ware picks every worker who already works on it, a shortcut to move a whole team. Sets byte +0x188 of each matching entity record to 1."
+      "doc": "With nobody picked, clicking a ware picks every worker already on it, a shortcut to move a whole team. Sets byte +0x188 of each matching entity record to 1."
     },
     {
       "from": "none-selected",
@@ -264,7 +264,7 @@
         "he_fn_Handlung",
         "he_AssignActionSlot"
       ],
-      "doc": "A job for this ware already runs, so the picked workers join it. A worker voice acknowledges the order. Every selected worker is assigned to the found action and deselected. Field +0x70 of the action is set to 1 if it was 0."
+      "doc": "A job for this ware already runs, so every selected worker is assigned to that action and deselected. A worker voice acknowledges the order. Field +0x70 of the action is set to 1 if it was 0."
     },
     {
       "from": "selected",
@@ -378,7 +378,7 @@
     }
   ],
   "notes": [
-    "All transitions were read from the GOLDTL listing 0x0059ba40 to 0x0059bff5. The control flow of the C body agrees with it.",
+    "All transitions were read from the GOLDTL listing 0x0059ba40 to 0x0059bff5, whose control flow agrees with the C body.",
     "The whole listing was read. No part is unverified.",
     "The selection test reads the worker table field +0x10, the selection writes go to byte +0x188 of the entity record (0x7f4e28 + slot * 0x21c). The model treats both as one selection state.",
     "The row limit is the address compare against 0x7796e0 at 0x0059bedd, which is 16 rows of 0x58 bytes from 0x779160.",

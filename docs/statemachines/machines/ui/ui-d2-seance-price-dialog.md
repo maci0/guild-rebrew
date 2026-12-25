@@ -62,7 +62,7 @@ stateDiagram-v2
 | 8 | Dialog open | pick-8 |  | Dialog open | The player has fewer than 8 action points. d2_CheckActionBlocker shows message 0x74, nothing is recorded and the dialog stays open. |  | `d2_CheckActionBlocker` | `d2_OpenSeanceDialog:62` |
 | 9 | Dialog open | cancel |  | Dialog open | The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenSeanceDialog:46` |
 | 10 | Dialog open | right-click |  | Dialog open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenSeanceDialog:42` |
-| 11 | Dialog open | automatic | `close_requested` | Closed | The frame loop sees the close request. The dialog is removed from the screen and control returns to the caller. |  | `d2_DestroyForm` | `d2_OpenSeanceDialog:70` |
+| 11 | Dialog open | automatic | `close_requested` | Closed | The frame loop sees the close request. The dialog is removed and control returns to the caller. |  | `d2_DestroyForm` | `d2_OpenSeanceDialog:70` |
 
 ## Events
 

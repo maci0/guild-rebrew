@@ -123,7 +123,7 @@
       "actions": [
         "sent = 0"
       ],
-      "doc": "A trigger hour has come. The latch is set before anything else, so the attempt happens once whatever its result.",
+      "doc": "A trigger hour has come. The latch is set first, so the attempt happens once whatever its result.",
       "src": "0x004831f0"
     },
     {

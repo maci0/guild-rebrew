@@ -5,7 +5,7 @@
   "parent": "loadsave-overview",
   "subsystem": "loadsave",
   "kind": "sequence",
-  "summary": "The server parses the savegame the host uploaded into srv_DownloadState. It reads the same blocks as the client up to the Aemter and then turns saved ids into pointers. It reads no scene and no client only blocks.",
+  "summary": "The server parses the savegame the host uploaded into srv_DownloadState. It reads the same blocks as the client up to the Aemter, then turns saved ids into pointers. It reads no scene or client only blocks.",
   "stateVar": "position in srv_RecvGame",
   "sources": [
     {
@@ -128,7 +128,7 @@
     {
       "id": "demote",
       "label": "Players become computer controlled",
-      "doc": "Every used entity slot of kind 6 is changed to kind 5. Kind 6 marks a human player in ls_SaveNetworkGame's player count, so loaded human players start without a client until one allocates them. The names of the kinds are not in the code."
+      "doc": "Every used entity slot of kind 6 becomes kind 5. Kind 6 marks a human player in ls_SaveNetworkGame's player count, so loaded human players start without a client until one allocates them. The code does not name the kinds."
     },
     {
       "id": "towns",

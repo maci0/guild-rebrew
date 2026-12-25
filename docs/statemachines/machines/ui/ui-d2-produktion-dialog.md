@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-produktion-dialog.json`](../../data/ui/ui-d2-prod
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md)
 
-Modal workshop production dialog (form Handel\Handel_PRODUKTION) that assigns workers to type 4 production actions, one per ware row. Its state is the worker selection: with no worker selected a row button selects the idle workers already producing that ware, with workers selected a row button runs the order checks and assigns them. A right click first clears the selection and closes only when nothing is selected and the tutorial allows it. The scroll page is restored from building+0x59 on the first frame and saved there on close.
+Modal workshop production dialog (form Handel\Handel_PRODUKTION) that assigns workers to type 4 production actions, one per ware row. Its state is the worker selection: with no worker selected a row button selects the idle workers already producing that ware, otherwise it runs the order checks and assigns the selected workers. A right click first clears the selection and closes only when nothing is selected and the tutorial allows it. The first frame restores the scroll page from building+0x59; closing saves it there.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-produktion-dialog)
 
@@ -60,8 +60,8 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The screen is not on display. Nothing runs until the game calls the function. |  |
 | Owner check |  | choice | A building whose owner is blocked from acting cannot be managed, so the dialog may refuse to open. |  |
-| Room lookups |  | choice | The dialog makes sure the building still has the rooms it works with. Repeated at the top of every frame. |  |
-| Open, no worker selected |  | normal | The dialog is on screen and no worker is picked. Clicking a ware picks the workers on it. Frame mask 0x677c7. Each frame recomputes per row the producible amount from the four ingredient stocks and the current stock, then redraws rows and worker grids. |  |
+| Room lookups |  | choice | Every frame starts by checking that the building still has the rooms the dialog works with. |  |
+| Open, no worker selected |  | normal | The dialog is on screen with no worker picked. Clicking a ware picks its workers. Frame mask 0x677c7. Each frame recomputes per row the producible amount from the four ingredient stocks and the current stock, then redraws rows and worker grids. |  |
 | Open, workers selected |  | normal | One or more workers are picked. The next ware the player clicks becomes their job. |  |
 | Order checks |  | normal | The production order of the player is being checked. Runs inside the press-ware handler of one frame. | [Produktion dialog order checks](ui-d2-produktion-dialog-order.md) |
 | Closed |  | final | The screen is gone and control returns to the caller. d2_DestroyForm, d2_RestoreHudAfterDialog, d2_DispatchTutorialInput(0x1f, 0, 1, 0). Returns 0. |  |
@@ -81,14 +81,14 @@ stateDiagram-v2
 | 6 | Open, no worker selected | press-ware | `rows > 0 && workers_on_ware` | Open, workers selected | With nobody picked, clicking a ware picks every worker who already produces it, a shortcut to move a whole team. Sets byte +0x188 of each matching entity record to 1. Workers with slot flag 0x800 are skipped (0x0059475a). |  |  | `0x00594779` |
 | 7 | Open, no worker selected | press-ware |  | Open, no worker selected | The player clicked a ware nobody produces. Nothing is picked. |  |  | `0x00594721` |
 | 8 | Open, workers selected | press-ware | `rows > 0` | Order checks | The player orders the picked workers to produce this ware. The order is checked before it is accepted. |  | `gm_eval_SlotVoll` | `0x005947c0` |
-| 9 | Order checks | order-assigned |  | Open, no worker selected | The order went through. The workers start on the ware and the selection is cleared. Every selected worker is assigned and deselected. | `orders++` | `he_AssignActionSlot` | `0x005949e8` |
+| 9 | Order checks | order-assigned |  | Open, no worker selected | The order went through. Every selected worker is assigned to start on the ware and deselected. | `orders++` | `he_AssignActionSlot` | `0x005949e8` |
 | 10 | Order checks | order-refused |  | Open, workers selected | The order was refused (store full or ingredients missing). The workers stay picked so the player can choose another ware. |  | `d2_ShowModalMessageBox` | `0x005947de` |
 | 11 | Open, workers selected | right-click |  | Open, no worker selected | The first right click only drops the worker selection. The dialog stays open. Clears byte +0x188 of every listed worker (loop 0x00594a75 to 0x00594a95). |  |  | `0x00594a79` |
 | 12 | Open, no worker selected | right-click | `tutorial_can_close` | Open, no worker selected | With nobody picked, the right click closes the dialog and ends the camera and UI mode. | `close_requested = 1` | `d2_CanCloseWindowDuringTutorial` `d3_EndCameraAndUiMode` | `0x00594aa3` |
 | 13 | Open, no worker selected | right-click |  | Open, no worker selected | The tutorial wants the player to finish a step first, so the right click does not close the dialog. |  | `d2_CanCloseWindowDuringTutorial` | `0x00594aa1` |
 | 14 | Open, no worker selected | new-ware | `rows < 16` | Open, no worker selected | A ware the workshop can make shows up for the first time and gets its own row. | `rows++` |  | `0x00594b06` |
 | 15 | Open, workers selected | new-ware | `rows < 16` | Open, workers selected | A ware the workshop can make shows up for the first time and gets its own row. | `rows++` |  | `0x00594b06` |
-| 16 | Open, no worker selected | frame | `close_requested` | Closed | The player closed the dialog. The list position is remembered in the building for next time. building+0x59 = (window scroll + window offset) / row step. | `page_saved = 1` | `d2_SetForm` `d2_DestroyForm` `d2_RestoreHudAfterDialog` `d2_DispatchTutorialInput` | `0x00594dad` |
+| 16 | Open, no worker selected | frame | `close_requested` | Closed | The player closed the dialog. The building remembers the list position for next time: building+0x59 = (window scroll + window offset) / row step. | `page_saved = 1` | `d2_SetForm` `d2_DestroyForm` `d2_RestoreHudAfterDialog` `d2_DispatchTutorialInput` | `0x00594dad` |
 | 17 | Open, no worker selected | frame | `first_frame` | Room lookups | On the first frame the ware list jumps back to where the player left it last time. Window offset = row step * saved page, once, before the first main_RunFrameLoop call. | `scroll_page = saved_page`<br>`first_frame = 0` |  | `0x00594d37` |
 | 18 | Open, no worker selected | frame |  | Room lookups | The dialog stays open and the next frame starts with the room check. |  |  | `0x00594d79` |
 | 19 | Open, workers selected | frame | `!rooms_ok` | Room lookups | The dialog stays open, but the building is about to fail its room check. | `first_frame = 0` |  | `0x00594d79` |
@@ -135,9 +135,9 @@ stateDiagram-v2
 
 ## Notes
 
-- Transitions were read from the GOLDTL listing 0x005944d0 to 0x00594dd6. Every compare, branch and call of the listing was checked against the C body and agrees with it.
-- The per row stock arithmetic at 0x00594b3b to 0x00594c82 (minimum over four ingredients, times the batch size at ware prototype +0x36) was checked only at the level of its calls and branches. It does not change dialog state.
+- Transitions were read from the GOLDTL listing 0x005944d0 to 0x00594dd6, whose every compare, branch and call agrees with the C body.
+- Only the calls and branches of the per row stock arithmetic at 0x00594b3b to 0x00594c82 (minimum over four ingredients, times the batch size at ware prototype +0x36) were checked. It does not change dialog state.
 - The selection test reads the worker table field +0x10, the selection writes go to byte +0x188 of the entity record (0x7f4e28 + slot * 0x21c). The model treats both as one selection state.
 - A missing room exits with return 0 and skips d2_DestroyForm, d2_RestoreHudAfterDialog and the closing d2_DispatchTutorialInput.
-- The source comment calls this the town trade dialog. The form name and the type 4 action requests show it is the workshop production dialog.
+- The source comment says town trade dialog, but the form name and the type 4 action requests show the workshop production dialog.
 - GOLDDETL 0x00579f90 (2311 bytes) has the same instruction sequence as GOLDTL 0x005944d0. Only absolute addresses differ (the three message texts, window fields, globals), so the machine holds for both editions.

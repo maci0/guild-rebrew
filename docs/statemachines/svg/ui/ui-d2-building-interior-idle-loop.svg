@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 332" width="420" height="332" role="img" aria-labelledby="t d" data-machine="ui-d2-building-interior-idle-loop" data-key="685297b2798d" data-body="0 74 420 258">
-<title id="t">Building interior idle loops</title><desc id="d">Three identical functions that serve as the screen of a building interior with no controls of its own. gm_RunGebaeudeVisit calls them for the rooms 0xd6 Laboratory, 0xbb Torture Chamber and 0x4d Passage System of the Thieves' Guild. They clear the status text slots once and then run frames with loop flags 0x67fff until the frame loop ends.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 332" width="420" height="332" role="img" aria-labelledby="t d" data-machine="ui-d2-building-interior-idle-loop" data-key="580d4c846ed4" data-body="0 74 420 258">
+<title id="t">Building interior idle loops</title><desc id="d">Three identical functions serve as the screen of a building interior without controls of its own. gm_RunGebaeudeVisit calls them for the rooms 0xd6 Laboratory, 0xbb Torture Chamber and 0x4d Passage System of the Thieves' Guild. They clear the status text slots once, then run frames with loop flags 0x67fff until the frame loop ends.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

@@ -116,5 +116,5 @@ stateDiagram-v2
 
 ## Notes
 
-- The callee names follow the current C names. The SPIONAGE handle routes to d2_RunMeisterpruefungDialog and the MEISTERPRUEFUNG handle to d2_OpenSpionageTargetPicker (d2_RunCharacterActionsHud:44-46); either the handle variables or the callee names are swapped in the reconstruction.
+- The callee names are the current C names. The SPIONAGE handle routes to d2_RunMeisterpruefungDialog and the MEISTERPRUEFUNG handle to d2_OpenSpionageTargetPicker (d2_RunCharacterActionsHud:44-46); the reconstruction swapped either the handle variables or the callee names.
 - The SELBSTMORD handle is not reset when the tutorial is active (d2_RunCharacterActionsHud:26-30), so it keeps its last value, and it is uninitialised if the tutorial is active from the first frame. A click on a SELBSTMORD object registered in an earlier frame therefore still opens its dialog; the guard models only the current tutorial state.

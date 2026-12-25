@@ -127,7 +127,7 @@
     {
       "id": "open",
       "label": "Driver open",
-      "doc": "The sound output device is open and sounds can be played on it. sample_handle_limit copied from msx_SampleHandleLimit, active_handle_count 0, both handle tables zeroed.",
+      "doc": "The sound output device is open and can play sounds. sample_handle_limit copied from msx_SampleHandleLimit, active_handle_count 0, both handle tables zeroed.",
       "machine": "msx-stream-handle"
     },
     {

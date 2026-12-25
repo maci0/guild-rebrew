@@ -69,13 +69,12 @@ def test_qualified_flirt_module_hash() -> None:
 
 
 def test_flirt_lookalike_soabi_would_fail_not_skip(monkeypatch: pytest.MonkeyPatch) -> None:
-    # Bug let through: a musl/free-threaded CPython 3.15 on linux/x86_64
-    # (SOABI cpython-315-x86_64-linux-musl or -315t-) has no qualified
-    # wheel yet matches a PEP 508 marker. The test above reaches
-    # pytest.fail only on the running interpreter, so on the qualified
-    # host CI always runs, weakening that fail to a skip kept every
-    # test green while the lookalike host silently accepted the wheel.
-    # Drive the real test body under a fake SOABI/platform: must fail.
+    # A musl/free-threaded CPython 3.15 on linux/x86_64 (SOABI
+    # cpython-315-x86_64-linux-musl or -315t-) has no qualified wheel yet
+    # matches a PEP 508 marker. The test above sees only the running
+    # interpreter, and CI always runs on the qualified host, so weakening its
+    # pytest.fail to a skip would go unseen. Drive the real test body under a
+    # fake SOABI/platform: must fail.
     monkeypatch.setattr(sysconfig, "get_config_var", lambda _name: "cpython-315-x86_64-linux-musl")
     monkeypatch.setattr(sys, "platform", "linux")
     monkeypatch.setattr(platform, "machine", lambda: "x86_64")

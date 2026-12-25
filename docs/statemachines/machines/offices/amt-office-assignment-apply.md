@@ -4,7 +4,7 @@ Generated from [`data/offices/amt-office-assignment-apply.json`](../../data/offi
 
 [Atlas](../../README.md) / [offices](README.md) / [All systems of the game](../app/game-systems.md) / [Offices and court overview](offices-overview.md) / [Office command round trip](amt-office-command.md)
 
-Executes one office command. It first strips the office from the previous holder of the slot, then updates the new holder according to the class of the office (city office, council office, title), and finally writes holder, setter and status into the slot.
+Executes one office command. It strips the office from the slot's previous holder, then updates the new holder according to the class of the office (city office, council office, title), and finally writes holder, setter and status into the slot.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/amt-office-assignment-apply)
 
@@ -119,6 +119,6 @@ stateDiagram-v2
 ## Notes
 
 - The server body (SERVER 0x1000b4d0, SERVER.amt_ApplyOfficeAssignment:1) performs the same updates and never calls he_NotifyOfficeAction.
-- The old holder is found through the slot before the new holder is written. If the old holder's id equals the first id of the request, nothing is stripped.
+- The old holder is found through the slot before the new holder is written. If his id equals the first id of the request, nothing is stripped.
 - The emptied old city slot gets status 4, not 3, so it does not accept applications until the next daily synchronisation.
 - Ruler flags 0x1000 and 0x2000 are set by amt_InitRulerEntity, not here.

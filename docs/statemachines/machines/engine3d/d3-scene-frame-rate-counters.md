@@ -31,7 +31,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Counting |  | initial | Scene updates are being counted. The published rates still show the previous window. |  |
-| Window closed |  | normal | A new updates-per-second figure is available for display or pacing. At least one of the two windows closed on this pass and its rate was rewritten. |  |
+| Window closed |  | normal | A new updates-per-second figure is available for display or pacing: at least one of the two windows closed on this pass, rewriting its rate. |  |
 
 ## Transitions
 
@@ -66,4 +66,4 @@ stateDiagram-v2
 
 ## Notes
 
-- The stored last tick of a window is set to the current tick when it closes. In the simulator the elapsed inputs stand for that difference and must be reset by hand.
+- A closing window's stored last tick is set to the current tick. In the simulator the elapsed inputs stand for that difference and must be reset by hand.

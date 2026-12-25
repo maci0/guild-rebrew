@@ -137,7 +137,7 @@
         "d2_RenderAllElements",
         "d3_PresentFrame"
       ],
-      "doc": "The gauge moves. Every tenth call the elements are rendered and the frame presented so the bar is seen to advance.",
+      "doc": "The gauge moves. Every tenth call the elements are rendered and the frame presented so its progress is visible.",
       "src": "d2_UpdateProgressOverlay:70"
     }
   ],

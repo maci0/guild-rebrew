@@ -1,8 +1,7 @@
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/client_types.h"
-/* Panel table entry. The 0x58 entry stride comes from the entry addressing in
- * this body (index * 0x58). The named fields are the offsets this body reads
- * or writes; bytes that no access reaches stay padding. */
+/* Panel table entry. The 0x58 stride comes from the entry addressing in this body (index * 0x58).
+ * The named fields are the offsets this body reads or writes; bytes no access reaches stay padding. */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/Units/m_alloc/m_alloc.h"

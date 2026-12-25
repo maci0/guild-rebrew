@@ -141,7 +141,7 @@ stateDiagram-v2
 ## Sub-machines
 
 - [Courtship step counter](action-courtship-steps.md): Counter pair at +0xb8 (completed) and +0xb9 (required) of the courtship record. Each daily check may add steps; the courtship leaves state 0 once completed >= required. Kind 0x41 is HE_WERBUNG (courtship) in he_ActionNames.
-- [Courtship: create decision (kind 0x41)](he-start-courtship.md): Create handler of the courtship (Werbung) action. It checks the pair, clears existing spouse links, rejects a suitor who is already being courted and seeds the step counters. Kind 0x41 is HE_WERBUNG (courtship) in he_ActionNames. Create step of the parent machine action-courtship.
+- [Courtship: create decision (kind 0x41)](he-start-courtship.md): Create handler of the courtship (Werbung) action, kind 0x41, HE_WERBUNG (courtship) in he_ActionNames. It checks the pair, clears existing spouse links, rejects a suitor who is already being courted and seeds the step counters. Create step of action-courtship.
 
 ## Notes
 

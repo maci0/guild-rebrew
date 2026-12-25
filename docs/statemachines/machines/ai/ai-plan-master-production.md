@@ -134,7 +134,7 @@ stateDiagram-v2
 | `f_1bc` | internal | int | 0 |  | meister->f_1bc: goods id of the product the Meister last settled on, 0 for none. |
 | `flag8` | internal | bool | 0 |  | Flag 8 on the chosen plan row: produce now. |
 | `flag10` | internal | bool | 0 |  | Flag 0x10 on the plan row of a short special good: fetch it. |
-| `log` | output | int | 0 | 0 = no message, 1 = Produktion von %s starten, da Humanplayer es so will., 2 = Produktion von %s starten obwohl Rohstoffe fehlen, da der spieler es so will, 3 = Produktion von %s starten, 4 = Produktion von %s starten obwohl Rohstoffe fehlen | Debug text formatted with sprintf for the chosen good. The buffer is not shown anywhere in this function. |
+| `log` | output | int | 0 | 0 = no message, 1 = Produktion von %s starten, da Humanplayer es so will., 2 = Produktion von %s starten obwohl Rohstoffe fehlen, da der spieler es so will, 3 = Produktion von %s starten, 4 = Produktion von %s starten obwohl Rohstoffe fehlen | Debug text formatted with sprintf for the chosen good but not shown anywhere in this function. |
 | `ctx_want` | output | int | 0 |  | Action context [5]: marked plan rows, clamped to the free workers. |
 | `action_4` | output | bool | 0 |  | ai_DispatchMeisterAction was called with kind 4 (produce the good). |
 | `action_8c` | output | bool | 0 |  | ai_DispatchMeisterAction was called with kind 0x8c (fetch a special good). |
@@ -149,7 +149,7 @@ stateDiagram-v2
 ## Sub-machines
 
 - [Meister grave care trigger (Grabpflege)](ai-meister-grabpflege-latch.md): Three times a day (hours 7, 12 and 18) every Meister (workshop manager) that ai_PlanMasterProduction reaches tries once to start grave care (Grabpflege, action 0x8d) in his building; only a building with object 0x1f8 and a grave slot below the threshold gets one. Mask 0x800 at entity+0x1b4 latches the hour so the attempt runs only once per trigger hour.
-- [Product reset latch at hours 8 and 13](ai-plan-master-hour-latch.md): Bit 0x100 of the Meister's flag word f_1b4 makes the graveyard Meister drop his remembered product (f_1bc) exactly once when the clock reaches hour 8 and once at hour 13. In all other hours the bit is cleared and the remembered product is kept as long as it can be produced.
+- [Product reset latch at hours 8 and 13](ai-plan-master-hour-latch.md): Bit 0x100 of the Meister's flag word f_1b4 makes the graveyard Meister drop his remembered product (f_1bc) exactly once in hour 8 and once in hour 13. In all other hours the bit is cleared and the product is kept as long as it can be produced.
 
 ## Notes
 
@@ -160,5 +160,5 @@ stateDiagram-v2
 - ai_PlanGoodIngredients can set flag 8 on further rows (locally made ingredients), so more than one kind 4 action can be dispatched in a pass. The simulation tracks one chosen row and one special row.
 - The scans shuffle the indices 0 to 0x1f with 32 swaps against gm_RandomMod(0x20) (0x00483858 to 0x0048388b) but stop after ai_ProductionGoodsCount entries (0x0048398e, 0x00483a8b). Each current row is therefore examined only with probability count / 32, and indices at or above the count select rows that ai_CollectBuildingGoodsPlan did not rebuild for this building (it resets only the count, ai_CollectBuildingGoodsPlan:15), so a stale row can be chosen and get flag 8 and f_1bc. A stale row at or above the count is outside the prune, count and dispatch loops (they run to ai_ProductionGoodsCount), so its flag 8 starts no action. The C body (ai_PlanMasterProduction:121-223) does the same.
 - The owner wish search covers all 0x20 table rows (up to 0x100dbc0), not only ai_ProductionGoodsCount rows (0x0048362a).
-- When the Meister's building is the one shown in the debug view (ai_MeisterDebugState.owner), up to 4 plan rows and their requests are copied to debug buffers (0x00483c22, 0x00483e3c). This has no effect on planning and is left out of the states.
+- When the debug view shows the Meister's building (ai_MeisterDebugState.owner), up to 4 plan rows and their requests are copied to debug buffers (0x00483c22, 0x00483e3c). This does not affect planning and is left out of the states.
 - With f_1bc equal to 0 the native code still searches the table for goods id 0 and finds nothing. The guard f_1bc != 0 stands for that.

@@ -4,7 +4,7 @@ Generated from [`data/ai/ai-building-filter.json`](../../data/ai/ai-building-fil
 
 [Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md) / [AI decision: choose and run one method](ai-decision-cycle.md)
 
-ai_MatchesBuildingFilter decides whether a building suits an AI search. The filter holds a 64 bit set of building categories, an ownership rule (0 to 7) and an optional list of four excluded owners. ai_CollectMatchingBuildings and ai_FindEntityInFavorRange build such a filter and probe the 256 building slots from a random start with a random step.
+ai_MatchesBuildingFilter decides whether a building suits an AI search. The filter holds a 64 bit set of building categories, an ownership rule (0 to 7) and an optional list of four excluded owners. ai_CollectMatchingBuildings and ai_FindEntityInFavorRange build such a filter and probe the 256 building slots with random start and step.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-building-filter)
 
@@ -66,7 +66,7 @@ stateDiagram-v2
 | 10 | any state | test | `mode == 4 && owner_rule_ok` | Building matches | Ownership rule 4 wants: the building belongs to the requester. This building qualifies. | `ret = 1`<br>returns `1` |  | `0x005cfc2f` |
 | 11 | any state | test | `mode == 5 && owner_rule_ok` | Building matches | Ownership rule 5 wants: the building does not belong to the requester. This building qualifies. | `ret = 1`<br>returns `1` |  | `0x005cfc44` |
 | 12 | any state | test | `mode == 6 && owner_rule_ok` | Building matches | Ownership rule 6 wants: the building belongs to somebody else (owned, and not by the requester). This building qualifies. | `ret = 1`<br>returns `1` |  | `0x005cfc59` |
-| 13 | any state | test | `mode == 7 && owner_rule_ok` | Building matches | Ownership rule 7 wants: the building belongs to a private rival (not the requester, not the town, not ownerless). This building qualifies. | `ret = 1`<br>returns `1` |  | `0x005cfc63` |
+| 13 | any state | test | `mode == 7 && owner_rule_ok` | Building matches | The building meets ownership rule 7: it belongs to a private rival (not the requester, not the town, not ownerless). | `ret = 1`<br>returns `1` |  | `0x005cfc63` |
 | 14 | any state | test |  | Building rejected | The ownership rule is not met, or the mode number is above 7 (then nothing is accepted). | `ret = 0`<br>returns `0` |  | `0x005cfcc1` |
 
 ## Events

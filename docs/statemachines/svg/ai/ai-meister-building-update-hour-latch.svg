@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 589 350" width="589" height="350" role="img" aria-labelledby="t d" data-machine="ai-meister-building-update-hour-latch" data-key="4cec2e6da626" data-body="0 74 589 276">
-<title id="t">Meister product reset latch (bit 0x100)</title><desc id="d">Bit 0x100 of the Meister flags at +0x1b4 makes a workshop Meister drop his remembered product (+0x1bc) exactly once when the clock reaches hour 8 and once at hour 13. In all other hours the bit is cleared. ai_StartMeisterProduction and ai_RunWorkshopMaster contain the same code.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 589 350" width="589" height="350" role="img" aria-labelledby="t d" data-machine="ai-meister-building-update-hour-latch" data-key="bef57d059c60" data-body="0 74 589 276">
+<title id="t">Meister product reset latch (bit 0x100)</title><desc id="d">Bit 0x100 of the Meister flags at +0x1b4 makes a workshop Meister drop his remembered product (+0x1bc) exactly once in hour 8 and once in hour 13. In all other hours the bit is cleared. ai_StartMeisterProduction and ai_RunWorkshopMaster contain the same code.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

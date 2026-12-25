@@ -5,7 +5,7 @@
   "parent": "network-overview",
   "subsystem": "network",
   "kind": "lifecycle",
-  "summary": "The server's buffer for the savegame that travels from the host through the server to the other clients. srv_LoadBuf fills it from the host's upload, srv_RecvGame parses it, the send loop of ServerMainThread reads it for each client and then frees it.",
+  "summary": "The server's buffer for the savegame travelling from the host to the other clients. srv_LoadBuf fills it from the host's upload, srv_RecvGame parses it, the send loop of ServerMainThread reads it for each client and then frees it.",
   "stateVar": "srv_DownloadState (total_size, received, slots[8], buffer)",
   "sources": [
     {
@@ -136,7 +136,7 @@
         "m_alloc"
       ],
       "doc": "The server reserves memory for the announced size and marks every client's relay offset as not started (0xffffffff).",
-      "src": "srv_LoadBuf:93"
+      "src": "srv_LoadBuf:92"
     },
     {
       "from": "filling",
@@ -147,7 +147,7 @@
         "received += 0x80"
       ],
       "doc": "The last piece of the host's savegame arrived, so the server has the whole world.",
-      "src": "srv_LoadBuf:113"
+      "src": "srv_LoadBuf:112"
     },
     {
       "from": "filling",
@@ -157,7 +157,7 @@
         "received += 0x80"
       ],
       "doc": "One more piece of the host's savegame arrived and is appended.",
-      "src": "srv_LoadBuf:110"
+      "src": "srv_LoadBuf:109"
     },
     {
       "from": "filling",
@@ -171,7 +171,7 @@
         "m_alloc"
       ],
       "doc": "A second size announcement restarts the upload with a new buffer. The old buffer is not freed.",
-      "src": "srv_LoadBuf:93"
+      "src": "srv_LoadBuf:92"
     },
     {
       "from": "complete",
@@ -252,7 +252,7 @@
     }
   ],
   "notes": [
-    "received is not reset by the free at ServerMainThread:350. Only total_size and buffer are written there. The model clears it for readability. The next command 8 sets it to 0.",
+    "The free at ServerMainThread:350 writes only total_size and buffer and does not reset received. The model clears it for readability. The next command 8 sets it to 0.",
     "The failure paths of srv_RecvGame free g_recv_game_buffer (0x101de560), which is a different global from srv_DownloadState.buffer (0x101deac0 + 0x28) (srv_RecvGame:19).",
     "src/Develop/download_state.h defines the struct. Its users are server.c and loadsave.c. spiel.c includes the header and does not use the fields.",
     "Per packet detail of the upload is in server-save-upload and of the relay in server-save-relay (server slice)."

@@ -57,7 +57,7 @@
   {
     "functions": ["d2_RunLiegeplanDialog"],
     "verdict": "stateless",
-    "reason": "Two line wrapper: calls d2_RunGraveyardPickerDialog(0, p, g_14b5730, 0, 0) and d3_EndCameraAndUiMode. It has no loop, branch or state of its own."
+    "reason": "Only calls d2_RunGraveyardPickerDialog(0, p, g_14b5730, 0, 0) and d3_EndCameraAndUiMode, two lines without loop, branch or state of its own."
   },
   {
     "functions": ["d2_RunLoadNetworkGameDialog"],

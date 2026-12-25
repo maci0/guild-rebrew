@@ -146,7 +146,7 @@
         "sbs_DestroySB",
         "m_alloc"
       ],
-      "src": "sbs_CreateSB:52",
+      "src": "sbs_CreateSB:50",
       "doc": "A new root set record is allocated and named. The creation itself counts as an unsaved edit."
     },
     {
@@ -157,7 +157,7 @@
       "actions": [
         "ret = -1"
       ],
-      "src": "sbs_CreateSB:56",
+      "src": "sbs_CreateSB:54",
       "doc": "Without memory for the root record (or without a name) no bank exists."
     },
     {
@@ -188,7 +188,7 @@
         "sbs_DestroySB",
         "m_alloc"
       ],
-      "src": "sbs_CreateSB:56",
+      "src": "sbs_CreateSB:54",
       "doc": "The old bank is destroyed first; when the new root record cannot be allocated (or no name is given) the call fails and no bank is left."
     },
     {
@@ -204,7 +204,7 @@
         "sbs_DestroySB",
         "m_alloc"
       ],
-      "src": "sbs_CreateSB:56",
+      "src": "sbs_CreateSB:54",
       "doc": "The old bank and its unsaved edits are destroyed first; when the new root record cannot be allocated (or no name is given) the call fails and no bank is left."
     },
     {

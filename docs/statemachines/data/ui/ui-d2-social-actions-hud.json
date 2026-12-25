@@ -122,7 +122,7 @@
       "calls": [
         "d2_RunTalenteDialog"
       ],
-      "doc": "The Talente (talents) dialog opens on its page 3 for this person, which this menu uses for the Kampf (fight) talents. The click itself starts no fight."
+      "doc": "The Talente (talents) dialog opens on page 3 for this person, used here for the Kampf (fight) talents. The click itself starts no fight."
     },
     {
       "from": "menu",

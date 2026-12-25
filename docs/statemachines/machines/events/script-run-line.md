@@ -55,7 +55,7 @@ stateDiagram-v2
 | 0 | Count arguments | automatic | `argc > 7` | Too many arguments | Lines with eight or more tokens are dropped without a message. |  |  | `evt_RunScriptLine:67` |
 | 1 | Count arguments | automatic |  | Check script and main | Zero tokens start main without arguments; one to seven pass the converted values on. |  | `evt_RunScript` `evt_CallScriptFunction` | `evt_RunScriptLine:42` |
 | 2 | Check script and main | automatic | `!parse_ok \|\| !has_main` | Not started | A broken script or one without main cannot start. | returns `0` | `evt_ParseScript` `evt_FindDefinition` `evt_LogScriptError` | `0x00428375` |
-| 3 | Check script and main | automatic | `argc > 0 && argc != main_argc` | Wrong parameter count | The caller passed the wrong number of arguments. The log gets Wrong parameter count and the script is ended, which runs its exit function if it has one. | returns `0` | `evt_LogScriptError` `evt_RequestScriptExit` | `0x00428395` |
+| 3 | Check script and main | automatic | `argc > 0 && argc != main_argc` | Wrong parameter count | The caller passed the wrong number of arguments. The log gets Wrong parameter count and the script is ended, running any exit function it has. | returns `0` | `evt_LogScriptError` `evt_RequestScriptExit` | `0x00428395` |
 | 4 | Check script and main | automatic |  | Started | Arguments are copied to the argument buffers by parameter type (1 integer, 2 byte, 6 string), main is entered, the running bit is set and Run script is logged. | `started = 1`<br>returns `1` | `evt_EnterFunction` | `0x00428457` |
 
 ## Variables

@@ -134,7 +134,7 @@
     {
       "id": "c-hire",
       "label": "Hire missing Meisters",
-      "doc": "All 0x100 building records are scanned for workshops of the entity that no entity of kind 1 or 2 is linked to through its +0x16c pointer; the hiring log text calls the missing person the Meister.",
+      "doc": "All 0x100 building records are scanned for workshops of the entity without a kind 1 or 2 entity linked through its +0x16c pointer; the hiring log text calls the missing person the Meister.",
       "kind": "choice"
     },
     {
@@ -221,7 +221,7 @@
       "from": "c-alive",
       "to": "idle",
       "guard": "health <= 0",
-      "doc": "The character is dead, so it feuds with nobody and plans no deed. Missing masters were still requested before this test.",
+      "doc": "The character is dead, so it feuds with nobody and plans no deed. Missing masters were still requested before.",
       "src": "ai_UpdateEntityTurn:70"
     },
     {

@@ -5,7 +5,7 @@
   "parent": "server-lobby-loop",
   "subsystem": "server",
   "kind": "sequence",
-  "summary": "Accepts at most one pending TCP connection per call and prepares a connection slot. The first slot with a zero flag word is used. When all 8 are taken the ninth (overflow) slot is used if it is free.",
+  "summary": "Accepts at most one pending TCP connection per call and prepares a connection slot, the first with a zero flag word. When all 8 are taken the ninth (overflow) slot is used if free.",
   "stateVar": "slot flag word (0 = free), srv_OverflowConnectionFlags",
   "sources": [
     {

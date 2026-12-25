@@ -5,7 +5,7 @@
   "parent": "action-courtship",
   "subsystem": "actions",
   "kind": "lifecycle",
-  "summary": "Create handler of the courtship (Werbung) action. It checks the pair, clears existing spouse links, rejects a suitor who is already being courted and seeds the step counters. Kind 0x41 is HE_WERBUNG (courtship) in he_ActionNames. Create step of the parent machine action-courtship.",
+  "summary": "Create handler of the courtship (Werbung) action, kind 0x41, HE_WERBUNG (courtship) in he_ActionNames. It checks the pair, clears existing spouse links, rejects a suitor who is already being courted and seeds the step counters. Create step of action-courtship.",
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
@@ -64,7 +64,7 @@
       "id": "seeded-0",
       "label": "0 Seeded, no decision",
       "kind": "final",
-      "doc": "This copy of the record is not the one that decides (flags & 2 clear), so the handler sets no timing and the record waits for the deciding side. flags & 2 clear: action_state 0 only.",
+      "doc": "This copy of the record is not the one that decides (flags & 2 clear), so the handler sets only action_state 0, no timing, and the record waits for the deciding side.",
       "value": "0"
     },
     {
@@ -78,7 +78,7 @@
       "id": "armed",
       "label": "0 Requested: courtship running",
       "kind": "final",
-      "doc": "The courtship is running: the number of courting steps and the random event scores are fixed, and the first step is due in one day. Due time now + 24 hours, f_56 = 8, f_58 = 0, byte +0xb8 = 0, byte +0xb9 = gm_CalcWerbungSteps(f_ac, f_b0), bytes +0xba and +0xbb = 0, pending_command_id = -1.",
+      "doc": "The courtship is running: step count and random event scores are fixed, and the first step is due in one day. Due time now + 24 hours, f_56 = 8, f_58 = 0, byte +0xb8 = 0, byte +0xb9 = gm_CalcWerbungSteps(f_ac, f_b0), bytes +0xba and +0xbb = 0, pending_command_id = -1.",
       "value": "0"
     }
   ],

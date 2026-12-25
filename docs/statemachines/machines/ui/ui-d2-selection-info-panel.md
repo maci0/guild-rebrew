@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-selection-info-panel.json`](../../data/ui/ui-d2-s
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Town view and HUD](map-ui-hud.md)
 
-Which info panel form the in-world HUD shows for the current selection. Every frame eight selection values are compared with their snapshots. On a difference, or when the dirty flag is set, the panel is destroyed and the first matching opener builds the new one.
+Which info panel form the in-world HUD shows for the current selection. Every frame eight selection values are compared with their snapshots. A difference or a set dirty flag destroys the panel, and the first matching opener builds the new one.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-selection-info-panel)
 
@@ -143,14 +143,14 @@ stateDiagram-v2
 ## Sub-machines
 
 - [Selection info panel buttons](ui-d2-selection-panel-buttons.md): Click routing for the three action buttons of the selection info panel: the top button (options or tech tree), the inventory button and the target picker button. Each handler is a nested modal call. The function also sets the enabled state of the inventory button every frame.
-- [Selection info panel content refresh](ui-d2-selection-panel-refresh.md): Routes the per frame content refresh of the open info panel by what is selected: a building, a person or a Transporter (cart). Each branch rewrites the panel text and owns the four slot icon elements.
+- [Selection info panel content refresh](ui-d2-selection-panel-refresh.md): Routes the per frame content refresh of the open info panel by selection: a building, a person or a Transporter (cart). Each branch rewrites the panel text and owns the four slot icon elements.
 
 ## Notes
 
-- The compare chain (0x0052fb1d to 0x0052fba1), the opener choice (0x0052fbb2 to 0x0052fc53) and the snapshot stores (0x0052fc6a to 0x0052fdd1) were read from the GOLDTL bytes and agree with the C.
-- Every opener returns without action when d2_InfoPanelFormId is not -1, so only the first successful opener of a rebuild creates the form. The form values of the first phase follow d2_OpenBuildingInfoPanel:6-28.
+- The compare chain (0x0052fb1d to 0x0052fba1), the opener choice (0x0052fbb2 to 0x0052fc53) and the snapshot stores (0x0052fc6a to 0x0052fdd1) in the GOLDTL bytes agree with the C.
+- Every opener returns at once when d2_InfoPanelFormId is not -1, so only the first successful opener of a rebuild creates the form. The first phase's form values follow d2_OpenBuildingInfoPanel:6-28.
 - Openers can decline for reasons not modelled here: d2_OpenTransporterInfoPanel needs gm_ResolveParentEntity to succeed, d2_ShowGebaeudeItemInfoPanel skips item types 0x92 to 0x97 and 0x2db. The panel then stays closed, or the second phase opens another one.
 - When the rebuild is caused by the dirty flag alone and a person is still selected, the person branch at 0x0052fc2e opens nothing because person and count equal their snapshots. d2_DestroyAllHudPanels (0x00527420) sets the dirty flag 0x6a2524 but does not reset the snapshots; the GOLDTL image references the person snapshot 0x77478c and the count snapshot 0x774794 only inside this function.
 - All snapshot stores write the current values. The path at 0x0052fca4 writes 0 to the interior and visited snapshots, which equals their current values on that path. d2_LastFocusedEntityObject (0x774648) is stored but never compared in this function.
-- The five openers are called only from this function. A selected building reaches d2_ShowBuildingInfoPanel only through the second phase, which needs d3_FocusedEntityObject, an interior building or a visited building; otherwise the first phase opens the standard panel.
+- Only this function calls the five openers. A selected building reaches d2_ShowBuildingInfoPanel only through the second phase, which needs d3_FocusedEntityObject, an interior building or a visited building; otherwise the first phase opens the standard panel.
 - The model applies the second phase test at 0x0052fd0d with the first phase result; natively it reads d2_InfoPanelFormId == -1.

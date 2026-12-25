@@ -192,7 +192,7 @@
         "m_FreeTracked",
         "CloseVfsStream"
       ],
-      "doc": "There is not enough memory or the file cannot be read. After a failed read the buffer is freed as well.",
+      "doc": "Memory is insufficient or the file cannot be read. After a failed read the buffer is freed too.",
       "src": "ls_SendGame:21"
     },
     {
@@ -295,8 +295,8 @@
     }
   ],
   "notes": [
-    "The sleep follows the count before the increment, so it comes on the 1st, 17th, 33rd chunk and so on. When the final chunk is one of them it also sleeps; the model leaves that sleep out for brevity (ls_SendGame:37).",
-    "The bytes between the file size and the rounded size are whatever m_alloc returned. They are sent as part of the last chunk.",
+    "The sleep follows the count before the increment, so it comes on the 1st, 17th, 33rd chunk and so on. If the final chunk is one of them it also sleeps, which the model omits for brevity (ls_SendGame:37).",
+    "The bytes between the file size and the rounded size are whatever m_alloc returned, sent as part of the last chunk.",
     "The server stores the chunks in server-save-upload (server slice). GOLD 0x00520a60 and GOLDDETL 0x0050ecc0 build the same body, status RELOC."
   ]
 }

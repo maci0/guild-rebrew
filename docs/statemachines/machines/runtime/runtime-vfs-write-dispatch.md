@@ -53,8 +53,8 @@ stateDiagram-v2
 | 5 | Idle | write |  | Select back end | The request is in order; next the kind of file decides how it is written. |  |  | `vfs_fwrite:41` |
 | 6 | Select back end | automatic | `(mode & 0x28) == 0x28` | Idle | Compressed memory stream: the data is deflated into the buffer and added to the running CRC that the close call stores in the gzip trailer. | `backend = 1`<br>`ret = total` | `deflate` `crc32` | `vfs_fwrite:45` |
 | 7 | Select back end | automatic | `mode & 0x20` | Idle | Raw memory stream: bytes are copied into the buffer, at most as many as fit. | `backend = 2`<br>`ret = min(total, room)` |  | `vfs_fwrite:51` |
-| 8 | Select back end | automatic | `mode & 8` | Idle | The data is compressed by the gzip layer and written to a file on disk. | `backend = 4`<br>`ret = total` | `gzwrite` | `vfs_fwrite:101` |
-| 9 | Select back end | automatic |  | Idle | Plain C file. The result is the item count returned by fwrite. | `backend = 5`<br>`ret = total` | `fwrite` | `vfs_fwrite:104` |
+| 8 | Select back end | automatic | `mode & 8` | Idle | The data is compressed by the gzip layer and written to a file on disk. | `backend = 4`<br>`ret = total` | `gzwrite` | `vfs_fwrite:99` |
+| 9 | Select back end | automatic |  | Idle | Plain C file. The result is the item count returned by fwrite. | `backend = 5`<br>`ret = total` | `fwrite` | `vfs_fwrite:102` |
 
 ## Events
 

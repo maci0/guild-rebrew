@@ -1,25 +1,24 @@
 /*
  * Resolved:
- * - Kept the existing ENTITY_RECORD members and types in their original order,
- *   including entity_state, unk_165, unk_17c, entity_flags and object_list.
- * - Added ENTITY_RECORD_VIEW as a separate proposed layout; no rename macros
- *   or existing member changes are introduced into current include contexts.
- * - Kept the original extern char g_7f4ca0[] declaration and its order; no
- *   additional target alias, extern type, allocation, or target guard is added.
- * - The existing header is used in GoldTL and Gold; the added view is unguarded
- *   for those client targets. SERVER compatibility remains unproven and must
- *   not be inferred from the identical extent.
+ * - Kept the existing ENTITY_RECORD members and types in their original order, including
+ *   entity_state, unk_165, unk_17c, entity_flags and object_list.
+ * - Added ENTITY_RECORD_VIEW as a separate proposed layout; no rename macros or existing member
+ *   changes enter current include contexts.
+ * - Kept the original extern char g_7f4ca0[] declaration and its order; no target alias, extern
+ *   type, allocation, or target guard is added.
+ * - The existing header is used in GoldTL and Gold; the added view is unguarded for those client
+ *   targets. SERVER compatibility remains unproven and must not be inferred from the identical
+ *   extent.
  *
- * The proposed view can replace local views after individual caller review,
- * including Ent21c in GOLDTL.gm_IsEntityOrphaned.c, gm_ApplyEntityHealthDelta_Ent in
- * GOLDTL.gm_ApplyEntityHealthDelta.c, and struct house in GOLDTL.he_ApplyZigeunerBetrothal.c.
- * Both types are declarations, not new storage. This scratch text does not
- * establish that arbitrary casts between the views are safe or byte-identical.
- * Preserve access widths for low-byte reads of +0x54, +0x1b4, +0x1c8 and
- * +0x1cc. Cross-boundary name operations need an appropriate whole-record byte
- * view and their current bounds/termination, not out-of-bounds array indexing.
- * GoldTL and Gold support a 0x21c stride; original names and signedness remain
- * inferred. The server +0x178 byte view is still an open target-context issue.
+ * The proposed view can replace local views after individual caller review, including Ent21c in
+ * GOLDTL.gm_IsEntityOrphaned.c, gm_ApplyEntityHealthDelta_Ent in
+ * GOLDTL.gm_ApplyEntityHealthDelta.c, and struct house in GOLDTL.he_ApplyZigeunerBetrothal.c. Both
+ * types are declarations, not new storage. This scratch text does not establish that arbitrary
+ * casts between the views are safe or byte-identical. Preserve access widths for low-byte reads of
+ * +0x54, +0x1b4, +0x1c8 and +0x1cc. Cross-boundary name operations need an appropriate whole-record
+ * byte view and their current bounds/termination, not out-of-bounds array indexing. GoldTL and Gold
+ * support a 0x21c stride; original names and signedness remain inferred. The server +0x178 byte
+ * view is still an open target-context issue.
  */
 #ifndef CLIENT_ENTITY_RECORD_H
 #define CLIENT_ENTITY_RECORD_H

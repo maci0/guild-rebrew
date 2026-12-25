@@ -66,6 +66,6 @@ stateDiagram-v2
 
 ## Notes
 
-- This function never removes the icon when the unit loses its weapon record. With weapon == 0 the icon and the count label keep their last content.
+- This function never removes the icon when the unit loses its weapon record: with weapon == 0 icon and count label keep their last content.
 - The count label (field label of the card) is only written when it exists (not -1).
 - d2_InitCombatUnitCards sets name to -1 and may create the first icon while building the card. That path was not modelled here.

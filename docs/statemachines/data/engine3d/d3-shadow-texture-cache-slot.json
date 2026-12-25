@@ -5,7 +5,7 @@
   "parent": "d3-shadow-map-slot",
   "subsystem": "engine3d",
   "kind": "fsm",
-  "summary": "Shadow textures are kept in a fixed pool (d3s_ShadowCacheEntries). A shadow that needs a render texture of a given size asks d3_AcquireCachedShadowTexture. The pool gives out an empty slot first, then an old slot of the same size, then any old slot, and takes the slot away from its previous owner. A slot used in the current frame is never taken.",
+  "summary": "Shadow textures are kept in a fixed pool (d3s_ShadowCacheEntries). A shadow that needs a render texture of a given size asks d3_AcquireCachedShadowTexture. It gives out an empty slot first, then an old slot of the same size, then any old slot, taking it from its previous owner. A slot used in the current frame is never taken.",
   "stateVar": "slot->key",
   "sources": [
     {
@@ -109,7 +109,7 @@
       "calls": [
         "d3_BindShadowMapTexture"
       ],
-      "doc": "The oldest slot of the right size has not been used for long enough. It changes owner and keeps its texture, so nothing is allocated.",
+      "doc": "The oldest slot of the right size was unused for long enough. It changes owner and keeps its texture, so nothing is allocated.",
       "src": "d3_AcquireCachedShadowTexture:20"
     },
     {

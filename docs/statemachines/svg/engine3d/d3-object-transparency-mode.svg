@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 474" width="420" height="474" role="img" aria-labelledby="t d" data-machine="d3-object-transparency-mode" data-key="c86113f52603" data-body="0 74 420 400">
-<title id="t">Object transparency mode</title><desc id="d">Whether a scene object draws with its original textures or with per-object color keyed copies. d3_ChangeObjectTransparency switches a mesh to the transparent mode the first time it is given an alpha below 0xff or a color key, cloning each texture, and back to opaque when it is given full alpha without a color key, releasing the copies. Used for character fades, cloaked combat units, building placement previews, entity markers and the sun rays.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 474" width="420" height="474" role="img" aria-labelledby="t d" data-machine="d3-object-transparency-mode" data-key="51e5b7aa9477" data-body="0 74 420 400">
+<title id="t">Object transparency mode</title><desc id="d">Whether a scene object draws with its original textures or with per-object color keyed copies. d3_ChangeObjectTransparency makes a mesh transparent, cloning each texture, when it first gets an alpha below 0xff or a color key, and opaque again, releasing the copies, when it gets full alpha without a color key. Used for character fades, cloaked combat units, building placement previews, entity markers and the sun rays.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

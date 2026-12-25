@@ -4,7 +4,7 @@ Generated from [`data/offices/gs-straftat-text-format.json`](../../data/offices/
 
 [Atlas](../../README.md) / [offices](README.md) / [All systems of the game](../app/game-systems.md) / [Offices and court overview](offices-overview.md) / [Crime record state (Straftat)](gs-straftat-record-state.md)
 
-Builds the sentence that names a crime in the trial. The crime kind selects one of three range handlers and inside it one text id. Text ids come in pairs: the id as listed is used for a repeated offence and the next id for a single one.
+Builds the sentence that names a crime in the trial. The crime kind selects one of three range handlers and one text id inside it. Text ids come in pairs: the listed id is for a repeated offence and the next for a single one.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/gs-straftat-text-format)
 
@@ -102,5 +102,5 @@ stateDiagram-v2
 - gs_FormatStraftatTextHigh returns 0 on every path, also after writing a text. The low and middle handlers return 1 for a known kind.
 - The victim is looked up from the record id at +0x12. If the record is gone the index 0xfffe is passed to the text formatter.
 - For kind 0x18 the building name comes from the id at +0x21 through the format '%1G', with the default word 'Gebaeude' (written with a-umlaut in the binary). Languages 0 and 1 pass culprit, victim, building. Language 2 passes culprit, building, victim.
-- The names of the crime kinds are not in these files. The text ids 0x140a to 0x148c identify them in the string table.
-- The three range handlers are pure mappings from kind to text id and argument order. They are listed as part of this dispatcher in the ledger.
+- These files do not name the crime kinds. The text ids 0x140a to 0x148c identify them in the string table.
+- The three range handlers only map kind to text id and argument order. The ledger lists them as part of this dispatcher.

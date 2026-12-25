@@ -42,7 +42,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The cached record still holds a used slot (id not 0xffff) and its byte +8 is nonzero. Only the slot is checked, so a slot reused by another person passes."
+      "doc": "The cached record still holds a used slot (id not 0xffff) with nonzero byte +8. Only the slot is checked, so a slot reused by another person passes."
     },
     {
       "name": "best_wealth",
@@ -95,7 +95,7 @@
         "gm_CalcPersonWealth"
       ],
       "returns": "1",
-      "doc": "A scan over all persons picks the one with the highest wealth; the caller gets that person and the wealth.",
+      "doc": "A scan over all persons picks the wealthiest; the caller gets that person and the wealth.",
       "src": "0x004fd431"
     },
     {
@@ -151,7 +151,7 @@
     }
   ],
   "notes": [
-    "The cache globals are written only by this function in the C sources; nothing resets them when a new game or save is loaded, so a fresh game can reuse the previous game's cached pointer until the year check or the validity check fails.",
+    "In the C sources only this function writes the cache globals; nothing resets them when a new game or save is loaded, so a fresh game can reuse the previous game's cached pointer until the year or validity check fails.",
     "GOLD and GOLDDETL use the same code with their own addresses (RICHEST_* defines in the file)."
   ]
 }

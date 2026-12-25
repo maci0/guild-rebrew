@@ -194,7 +194,7 @@
         "pending = off < 0 ? 0 : pending",
         "off = max(off, 0)"
       ],
-      "doc": "The content moves one step toward the start of the list and stops exactly at the target or at the first line.",
+      "doc": "The content moves one step toward the start of the list, stopping exactly at the target or the first line.",
       "src": "0x0046c334"
     },
     {
@@ -209,7 +209,7 @@
         "pending = off > limit ? 0 : pending",
         "off = min(off, limit)"
       ],
-      "doc": "The content moves one step toward the end of the list and stops exactly at the target or at the last line.",
+      "doc": "The content moves one step toward the end of the list, stopping exactly at the target or the last line.",
       "src": "0x0046c376"
     },
     {
@@ -260,7 +260,7 @@
       "calls": [
         "d2_PositionControl"
       ],
-      "doc": "The content moved, so every scrolling control of the window is shifted along. Frame and scroll buttons stay in place. Each moved control of kind 0x11 also gets +0x88 = 2 (redraw).",
+      "doc": "The content moved, so every scrolling control of the window shifts along. Frame and scroll buttons stay. Each moved control of kind 0x11 also gets +0x88 = 2 (redraw).",
       "src": "0x0046c43c"
     },
     {

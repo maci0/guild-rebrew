@@ -4,7 +4,7 @@ Generated from [`data/ai/ai-target-search.json`](../../data/ai/ai-target-search.
 
 [Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md) / [AI decision: choose and run one method](ai-decision-cycle.md)
 
-ai_CollectEligibleEntities gathers up to 'count' persons that an action of the given kind may target. The current feud target is taken first if it passes the filter; the favor window and the office level test are not applied to it. The rest are found by probing the 768 entity slots from a random start with a random step, at most 768 probes per person. A person must pass gm_MatchesTargetFilter, lie inside the favor window if one is given, and have an office level (amt_GetRoleLevel of byte +0x166) within 'range' of the searcher's.
+ai_CollectEligibleEntities gathers up to 'count' persons that an action of the given kind may target. The current feud target is taken first if it passes the filter, without the favor window and office level tests. The rest are found by probing the 768 entity slots from a random start with a random step, at most 768 probes per person. A person must pass gm_MatchesTargetFilter, lie inside the favor window if one is given, and have an office level (amt_GetRoleLevel of byte +0x166) within 'range' of the searcher's.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-target-search)
 

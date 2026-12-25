@@ -58,13 +58,13 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The screen is not open. The player has not triggered it yet. |  |
-| Page 1 start |  | choice | The game puts up introduction text 1 and tries to play its narration. Text 0x1b9b. Plays AUFTRAEGE_ALLGEMEIN part 0 when the sound system is ready. |  |
+| Page 1 start |  | choice | The game shows introduction text 1 (0x1b9b) and plays its narration, AUFTRAEGE_ALLGEMEIN part 0, when the sound system is ready. |  |
 | Page 1 shown |  | normal | The player reads and hears part 1 of the general mission introduction. Loops on main_RunFrameLoop(0, loopFlags \| 0x80) until the voice ends, 0xfa ticks pass, or the skip button is pressed. |  |
-| Page 2 start |  | choice | The game puts up introduction text 2 and tries to play its narration. Text 0x1b9c. Plays AUFTRAEGE_ALLGEMEIN part 1 when the sound system is ready. |  |
+| Page 2 start |  | choice | The game shows introduction text 2 (0x1b9c) and plays its narration, AUFTRAEGE_ALLGEMEIN part 1, when the sound system is ready. |  |
 | Page 2 shown |  | normal | The player reads and hears part 2 of the general mission introduction. Loops on main_RunFrameLoop(0, loopFlags \| 0x80) until the voice ends, 0xfa ticks pass, or the skip button is pressed. |  |
-| Page 3 start |  | choice | The game puts up introduction text 3 and tries to play its narration. Text 0x1b9d. Plays AUFTRAEGE_ALLGEMEIN part 2 when the sound system is ready. |  |
+| Page 3 start |  | choice | The game shows introduction text 3 (0x1b9d) and plays its narration, AUFTRAEGE_ALLGEMEIN part 2, when the sound system is ready. |  |
 | Page 3 shown |  | normal | The player reads and hears part 3 of the general mission introduction. Loops on main_RunFrameLoop(0, loopFlags \| 0x80) until the voice ends, 0xfa ticks pass, or the skip button is pressed. |  |
-| Page 4 start |  | choice | The game puts up the mission specific text and tries to play its narration. Text 0x1b9e plus the mission text at mission+8. Plays AUFTRAEGE_ERFOLG_HS_<mission+0x10>. |  |
+| Page 4 start |  | choice | The game shows the mission specific text (0x1b9e plus the mission text at mission+8) and tries to play its narration, AUFTRAEGE_ERFOLG_HS_<mission+0x10>. |  |
 | Page 4 shown |  | normal | The player reads and hears the goal of this specific mission. |  |
 | Closed |  | final | The briefing is over and the mission begins. d2_DestroyForm. |  |
 

@@ -46,7 +46,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | No greeting requested |  | initial | Nobody has entered the shop. |  |
-| Check owner and visitor |  | choice | The owner must be present in the scene, be in a usable state and, if a visitor is given, be assigned to that visitor. |  |
+| Check owner and visitor |  | choice | The owner must be in the scene, usable and, if a visitor is given, assigned to that visitor. |  |
 | Find the script file |  | choice | The path of the Einkauf script is built and looked up. |  |
 | Load the script |  | choice | The script file is loaded into a slot. |  |
 | No greeting |  | final | No script is started and evt_ShopIntroScriptId is not changed. |  |

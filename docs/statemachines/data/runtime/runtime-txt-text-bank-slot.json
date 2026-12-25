@@ -163,7 +163,7 @@
         "txt_FindTextBank",
         "m_FreeTracked"
       ],
-      "doc": "Releasing a bank that is already released passes the null buffer to m_FreeTracked again and changes nothing.",
+      "doc": "Releasing an already released bank passes the null buffer to m_FreeTracked again and changes nothing.",
       "src": "txt_ReleaseTextBank:8"
     },
     {

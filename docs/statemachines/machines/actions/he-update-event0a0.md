@@ -53,7 +53,7 @@ stateDiagram-v2
 | 3 | 1 Award bonus | step |  | -1 / -2 End requested | The show is over and the owner gets the money it brought in. he_AwardEvent0a0Bonus pays, then cm_SendSetHE(-1). |  | `he_AwardEvent0a0Bonus` `cm_SendSetHE` | `he_UpdateEvent0a0:59` |
 | 4 | -1 / -2 End requested | step | `!cmd_done` | -1 / -2 End requested | The end request has not been confirmed yet. |  |  | `he_UpdateEvent0a0:14` |
 | 5 | -1 / -2 End requested | step |  | Freed | The performance is over and its record is removed. |  | `he_FreeAction` | `he_UpdateEvent0a0:17` |
-| 6 | any state | cancel |  | -1 / -2 End requested | Another part of the game cancels the action (the record owner no longer exists, the building is gone or the player aborted). The handler sees -1 or -2 on its next call. |  |  | `he_UpdateEvent0a0:16` |
+| 6 | any state | cancel |  | -1 / -2 End requested | Another part of the game cancels the action (the record owner no longer exists, the building is gone or the player aborted). The next call sees -1 or -2. |  |  | `he_UpdateEvent0a0:16` |
 
 ## Events
 

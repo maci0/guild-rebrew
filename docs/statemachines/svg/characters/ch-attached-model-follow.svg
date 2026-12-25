@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 854 520" width="854" height="520" role="img" aria-labelledby="t d" data-machine="ch-attached-model-follow" data-key="050676d4d282" data-body="0 74 854 446">
-<title id="t">Attached model follow (cart)</title><desc id="d">A character can pull an attached model, referenced by the record at +0x124. The record caches the character's last position. ch_UpdateAttachedModelPosition moves the model behind the character at a distance of 70 units whenever the character left the cached position, and eases its height to the ground.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 854 520" width="854" height="520" role="img" aria-labelledby="t d" data-machine="ch-attached-model-follow" data-key="d8d3219e725f" data-body="0 74 854 446">
+<title id="t">Attached model follow (cart)</title><desc id="d">A character can pull an attached model, referenced by the record at +0x124, which caches the character's last position. Whenever the character left that position, ch_UpdateAttachedModelPosition moves the model behind it at a distance of 70 units and eases its height to the ground.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

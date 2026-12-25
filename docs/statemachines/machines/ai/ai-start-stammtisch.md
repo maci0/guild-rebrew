@@ -4,7 +4,7 @@ Generated from [`data/ai/ai-start-stammtisch.json`](../../data/ai/ai-start-stamm
 
 [Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md) / [AI decision: choose and run one method](ai-decision-cycle.md)
 
-Pick callback of computer player method 0x35: the regulars' table (Stammtisch) in a tavern (building type 0x37 with object 0x12d). The entity is either seated at one of up to four sampled tables or not. Seated, it may leave ('leav') or stay ('noop') depending on the mean favor towards the other members. Not seated, it may join ('join') a table with a free seat.
+Pick callback of computer player method 0x35: the regulars' table (Stammtisch) in a tavern (building type 0x37 with object 0x12d). An entity seated at one of up to four sampled tables may leave ('leav') or stay ('noop') depending on its mean favor towards the other members. An entity not seated may join ('join') a table with a free seat.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-start-stammtisch)
 
@@ -116,7 +116,7 @@ stateDiagram-v2
 
 ## Notes
 
-- The code leaves a table when the mean favor is high (ai_StartStammtisch:83-88) and does nothing when it is 0.666 or lower. This is the comparison as written in the matched code.
+- The code leaves a table when the mean favor is high (ai_StartStammtisch:83-88) and does nothing when it is 0.666 or lower, as written in the matched code.
 - With others == 0 and no leave roll, ai_StartStammtisch:82 divides by zero in float; the result is not greater than 0.666, so the function returns 0.
 - Seat membership is only visible for the up to four tables sampled in this call. The seat arrays are written by code outside this slice part; the two server events model that effect.
 - Percent inputs approximate the float comparisons 0.33, 0.666, 0.166667 and 0.75.

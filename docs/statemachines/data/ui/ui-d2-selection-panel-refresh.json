@@ -5,7 +5,7 @@
   "parent": "ui-d2-selection-info-panel",
   "subsystem": "ui",
   "kind": "dispatcher",
-  "summary": "Routes the per frame content refresh of the open info panel by what is selected: a building, a person or a Transporter (cart). Each branch rewrites the panel text and owns the four slot icon elements.",
+  "summary": "Routes the per frame content refresh of the open info panel by selection: a building, a person or a Transporter (cart). Each branch rewrites the panel text and owns the four slot icon elements.",
   "sources": [
     {
       "function": "d2_UpdateSelectionPanel",

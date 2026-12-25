@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 965 862" width="965" height="862" role="img" aria-labelledby="t d" data-machine="action-betriebs-pruefung" data-key="5b0620198311" data-body="0 74 965 788">
-<title id="t">Betriebspruefung (business inspection) action (kind 0x64)</title><desc id="d">Runs a Betriebspruefung (business inspection), kind 0x64. The inspector entity (+0xac) walks to the building (+0xb0), the building is checked for bad mood and for a matching object with condition below 0x50, a fine goes from the building owner to the action owner when the check fails, and the inspector walks back. Kind 0x64 is HE_BETRIEBS_PRUEFUNG (business inspection) in he_ActionNames.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 965 862" width="965" height="862" role="img" aria-labelledby="t d" data-machine="action-betriebs-pruefung" data-key="6a011fc3d90f" data-body="0 74 965 788">
+<title id="t">Betriebspruefung (business inspection) action (kind 0x64)</title><desc id="d">Runs a Betriebspruefung (business inspection), kind 0x64, HE_BETRIEBS_PRUEFUNG in he_ActionNames. The inspector entity (+0xac) walks to the building (+0xb0), which is checked for bad mood and for a matching object with condition below 0x50. When the check fails, a fine goes from the building owner to the action owner. The inspector walks back.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

@@ -45,7 +45,7 @@ stateDiagram-v2
 | Rejected, returns -1 |  | normal | The request was not taken. The caller gets -1 and must treat the action as not done. |  |
 | Stored in ring slot |  | choice | The request has its place in the outgoing ring and its handle reads 'pending'. packet_size from ahm_GetCommandPayloadSize, sender slot 0, status_slot_index and command_tick set, status slot set to 0 with its sequence id, packet appended to the tail of the outgoing list. |  |
 | Queued |  | normal | The request waits for the next network step. Nothing in the world has changed yet. |  |
-| Queued with fragment chain |  | normal | The request has a long attachment (a text or a record), which follows it in 128 byte pieces. next_fragment_tick of the packet holds the tick of the first type 7 fragment. | [Raw payload staging buffer](cm-raw-payload-staging.md) |
+| Queued with fragment chain |  | normal | The request has a long attachment (a text or a record), which follows in 128 byte pieces. next_fragment_tick holds the tick of the first type 7 fragment. | [Raw payload staging buffer](cm-raw-payload-staging.md) |
 
 ## Transitions
 
@@ -93,5 +93,5 @@ stateDiagram-v2
 
 ## Notes
 
-- The same file holds cm_RequestAssignWorker (builds command 0x3d) and cm_SendCutCommand55 (builds command 0x55). Both only fill a packet and call cm_EnqueueClientPacket.
+- The same file holds cm_RequestAssignWorker (command 0x3d) and cm_SendCutCommand55 (command 0x55). Both only fill a packet and call cm_EnqueueClientPacket.
 - cm_FlushPendingDataPackets takes one ring slot per fragment without the busy tests of cm_EnqueueClientPacket, so a fragment can overwrite a ring slot whose packet is still queued or in the send buffer (cm_FlushPendingDataPackets:21-25).

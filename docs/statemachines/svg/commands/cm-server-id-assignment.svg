@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 661 502" width="661" height="502" role="img" aria-labelledby="t d" data-machine="cm-server-id-assignment" data-key="db6f63bca518" data-body="0 74 661 428">
-<title id="t">Server assigned ids for created records</title><desc id="d">Commands that create a record must produce the same id on every machine. The server handler writes the next id (and often a random seed) into the packet before relaying it. Each client then adopts that id when it is connected, or uses its own counter when it runs without a server.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 661 502" width="661" height="502" role="img" aria-labelledby="t d" data-machine="cm-server-id-assignment" data-key="0aab65b3db0e" data-body="0 74 661 428">
+<title id="t">Server assigned ids for created records</title><desc id="d">Commands that create a record must produce the same id on every machine. The server handler writes the next id (and often a random seed) into the packet before relaying it. A connected client adopts that id; one running without a server uses its own counter.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

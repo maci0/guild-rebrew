@@ -4,7 +4,7 @@ Generated from [`data/runtime/runtime-ls-net-save-load.json`](../../data/runtime
 
 [Atlas](../../README.md) / [runtime](README.md) / [All systems of the game](../app/game-systems.md) / [Runtime services overview](runtime-overview.md)
 
-ls_WaitAndLoadNetSave is the client side of joining a multiplayer game. It waits until the save game sent by the host has arrived completely in cm_LoadBuf, opens that buffer as a memory stream and reads the game state block by block in a fixed order. Any block that fails ends the load. The file sits under Units/vfs by address, it is save game code.
+ls_WaitAndLoadNetSave is the client side of joining a multiplayer game. It waits until the host's save game has arrived completely in cm_LoadBuf, opens that buffer as a memory stream and reads the game state block by block in a fixed order. Any failing block ends the load. The file sits under Units/vfs by address but is save game code.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/runtime-ls-net-save-load)
 
@@ -94,7 +94,7 @@ stateDiagram-v2
 | 3 | Open the buffer as a stream | automatic | `fail_at == 1` | Load failed | The buffer cannot be opened as a stream, for example when its gzip header is damaged. |  | `vfs_OpenStream` `m_FreeTracked` | `ls_WaitAndLoadNetSave:14` |
 | 4 | Open the buffer as a stream | automatic |  | Check the save header | The stream is open and the header is read. |  | `vfs_OpenStream` `ls_LoadSavegameHeader` | `ls_WaitAndLoadNetSave:19` |
 | 5 | Check the save header | automatic | `fail_at == 2 \|\| version > 0x1005a` | Load failed | Header flag mask 2 is missing or the save was written by a newer game version than 0x1005a. The save is refused. |  | `CloseVfsStream` `m_FreeTracked` | `ls_WaitAndLoadNetSave:21` |
-| 6 | Check the save header | automatic |  | Read global counters | The save sent by the host carries header flag mask 2 and is not from a newer version, so its content is read. What mask 2 stands for is not established here; ls_SaveNetworkGame sets it in the .SRV copy (flags 6) and not in the .SAV copy (flags 5). |  |  | `ls_WaitAndLoadNetSave:26` |
+| 6 | Check the save header | automatic |  | Read global counters | The host's save carries header flag mask 2 and is not from a newer version, so its content is read. What mask 2 stands for is not established here; ls_SaveNetworkGame sets it in the .SRV copy (flags 6) and not in the .SAV copy (flags 5). |  |  | `ls_WaitAndLoadNetSave:26` |
 | 7 | Read global counters | automatic | `fail_at == 3` | Load failed | The save data ends inside the global counters. |  | `CloseVfsStream` `m_FreeTracked` | `ls_WaitAndLoadNetSave:34` |
 | 8 | Read global counters | automatic |  | Load existing entities | The counters are in place. The sync time is set to the loaded game time; saves from version 0x10030 also carry the next cutscene id and from 0x1003d the last crime id (older saves start it at 1000000). |  |  | `ls_WaitAndLoadNetSave:51` |
 | 9 | Load existing entities | automatic | `fail_at == 4` | Load failed | The existing entity block cannot be read. |  | `CloseVfsStream` `m_FreeTracked` | `ls_WaitAndLoadNetSave:52` |
@@ -104,7 +104,7 @@ stateDiagram-v2
 | 13 | Load dynamic entities | automatic | `fail_at == 6` | Load failed | The dynamic entity block cannot be read. |  | `CloseVfsStream` `m_FreeTracked` | `ls_WaitAndLoadNetSave:64` |
 | 14 | Load dynamic entities | automatic |  | Load entity records | Dynamic entities are loaded. |  |  | `ls_WaitAndLoadNetSave:69` |
 | 15 | Load entity records | automatic | `fail_at == 7` | Load failed | The entity records cannot be read. |  | `CloseVfsStream` `m_FreeTracked` | `ls_WaitAndLoadNetSave:70` |
-| 16 | Load entity records | automatic |  | Load town data | Entity records are loaded and the local human player records (kind 6) were turned into computer dynasty records (kind 5). |  |  | `ls_WaitAndLoadNetSave:81` |
+| 16 | Load entity records | automatic |  | Load town data | Entity records are loaded and the local human player records (kind 6) became computer dynasty records (kind 5). |  |  | `ls_WaitAndLoadNetSave:81` |
 | 17 | Load town data | automatic | `fail_at == 8` | Load failed | The town block cannot be read. |  | `CloseVfsStream` `m_FreeTracked` | `ls_WaitAndLoadNetSave:82` |
 | 18 | Load town data | automatic |  | Load offices | The town is known. Next come the Aemter (public offices). |  |  | `ls_WaitAndLoadNetSave:87` |
 | 19 | Load offices | automatic | `version >= 0x10045 && fail_at == 9` | Load failed | The office block cannot be read. |  | `amt_fio_LoadAemter` `CloseVfsStream` `m_FreeTracked` | `ls_WaitAndLoadNetSave:88` |

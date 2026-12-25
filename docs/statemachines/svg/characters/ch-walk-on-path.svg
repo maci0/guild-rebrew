@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1538 1006" width="1538" height="1006" role="img" aria-labelledby="t d" data-machine="ch-walk-on-path" data-key="d4e43357d475" data-body="0 74 1538 932">
-<title id="t">Walk on path action (kind 45)</title><desc id="d">Handler of action kind 0x2d. The first call builds a grid path to the target cell, later calls start the walk animation, advance along the waypoints, turn the character and finish with a morph back to standing. The phase is spread over the call counter (+0xc), the started flag (+0x104), the block time stamp (+0x154) and the flag word (+0x160).</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1538 1006" width="1538" height="1006" role="img" aria-labelledby="t d" data-machine="ch-walk-on-path" data-key="27a645d1b30a" data-body="0 74 1538 932">
+<title id="t">Walk on path action (kind 45)</title><desc id="d">Handler of action kind 0x2d. The first call builds a grid path to the target cell, later calls start the walk animation, advance along the waypoints, turn the character and finish with a morph back to standing. The phase is spread over call counter (+0xc), started flag (+0x104), block time stamp (+0x154) and flag word (+0x160).</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

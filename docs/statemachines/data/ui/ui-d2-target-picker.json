@@ -5,7 +5,7 @@
   "parent": "ui-dialog-loop",
   "subsystem": "ui",
   "kind": "sequence",
-  "summary": "Modal overview of nine office buildings (form special\\amt1) used to pick a person as the target of an action. A picture button opens the office list of that building, the text button opens the tabbed list of all persons. The picker closes once a sub dialog returned a target, unless a callback or query flag 4 keeps it open.",
+  "summary": "Modal overview of nine office buildings (form special\\amt1) for picking a person as the target of an action. A picture button opens that building's office list, the text button the tabbed list of all persons. The picker closes once a sub dialog returned a target, unless a callback or query flag 4 keeps it open.",
   "sources": [
     {
       "function": "d2_OpenTargetPicker",
@@ -152,7 +152,7 @@
         "d2_SetFormVisibility",
         "d2_RunOfficeListDialog"
       ],
-      "doc": "The player clicks one of the office buildings. The overview is hidden and the list of office holders in that building opens.",
+      "doc": "The player clicks an office building. The overview is hidden and the list of its office holders opens.",
       "src": "0x005cd7d3"
     },
     {
@@ -208,7 +208,7 @@
       "actions": [
         "result = 0"
       ],
-      "doc": "Nothing was picked, or the caller's callback or query flag 4 keeps the picker open for another choice. The overview stays on screen.",
+      "doc": "Nothing was picked, or the caller's callback or query flag 4 keeps the picker open for another choice. The overview stays.",
       "src": "0x005cd6d5"
     },
     {
@@ -235,7 +235,7 @@
   "notes": [
     "Read from GOLDTL native code. The loop from 0x005cd6d5 to 0x005cd7ff was read instruction by instruction and matches the C body.",
     "The button order table maps button index 0..8 to office groups 0, 8, 6, 4, 5, 1, 2, 3, 7 (stores at 0x005cd450).",
-    "Button 1 stays unclickable when query+0x18 is nonzero: the setup loop (0x005cd5fe to 0x005cd69e, checked instruction by instruction) skips the writes of +0x5c = 1 and +0x1d0 = 3 for index 1 in that case (0x005cd5fe to 0x005cd60c) and matches the C body. Every button gets font 0x55 at +0x84 and its office group label through d2_ShowCenteredText.",
+    "Button 1 stays unclickable when query+0x18 is nonzero: for index 1 the setup loop (0x005cd5fe to 0x005cd69e, checked instruction by instruction) then skips the writes of +0x5c = 1 and +0x1d0 = 3 (0x005cd5fe to 0x005cd60c), matching the C body. Every button gets font 0x55 at +0x84 and its office group label through d2_ShowCenteredText.",
     "Wrappers d2_OpenDuelTargetPicker, d2_OpenPaymentTargetPicker, d2_OpenSpionageTargetPicker and d2_OpenStraftatAccusePicker only fill the 0x50 byte query and pass a callback."
   ]
 }

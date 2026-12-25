@@ -4,7 +4,7 @@ Generated from [`data/network/net-client-send.json`](../../data/network/net-clie
 
 [Atlas](../../README.md) / [network](README.md) / [All systems of the game](../app/game-systems.md) / [Network overview](network-overview.md) / [Client TCP connection to the server](net-client-connection.md)
 
-Sends the command that nt_SendBuffer points to. A partial send keeps the buffer and the offset, a complete send counts the command and clears nt_SendBuffer so that the command layer can hand over the next one.
+Sends the command nt_SendBuffer points to. A partial send keeps the buffer and the offset, a complete send counts the command and clears nt_SendBuffer so that the command layer can hand over the next.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/net-client-send)
 

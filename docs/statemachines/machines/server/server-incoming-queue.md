@@ -69,5 +69,5 @@ stateDiagram-v2
 
 ## Notes
 
-- srv_LoadBuf writes the slot index into byte 3 of the command before it queues it (srv_LoadBuf:134, srv_LoadBuf:141). The handlers and the reply routing use that byte as the sender.
+- srv_LoadBuf writes the slot index into byte 3 of the command before it queues it (srv_LoadBuf:132, srv_LoadBuf:139). The handlers and the reply routing use that byte as the sender.
 - Nodes that belong to an open command group stay queued (see cm-server-process-command-queue).

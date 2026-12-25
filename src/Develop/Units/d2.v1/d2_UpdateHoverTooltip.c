@@ -8,9 +8,7 @@ typedef D3_OBJECT_VIEW_TL SCENE_OBJECT_VIEW;
 
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
 
-/* Select the hovered object from the cursor selection.
- * Format its action code as text
- * and send it to the tooltip channel. */
+/* Selects the hovered object from the cursor selection and sends its action code as text to the tooltip channel. */
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"

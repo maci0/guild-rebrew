@@ -82,7 +82,7 @@
     {
       "id": "open-name",
       "label": "Open, name field and OK",
-      "doc": "The player would see the file list plus a name field and an OK button. No caller uses this mode: all four callers (main_Menue:203,219, GOLD.main_Menue:204,220) pass mode 1 to pick a city INI file."
+      "doc": "The player would see the file list plus a name field and an OK button. No caller uses this mode: all four callers (main_Menue:202,218, GOLD.main_Menue:203,219) pass mode 1 to pick a city INI file."
     },
     {
       "id": "closed",
@@ -101,7 +101,7 @@
         "d2_LoadForm",
         "vfs_ListFilesByExtension"
       ],
-      "doc": "The caller asked for pick mode. The list of files with the requested extension is shown without a name field.",
+      "doc": "The caller asked for pick mode. The files with the requested extension are listed without a name field.",
       "src": "d2_OpenFileSelector:29"
     },
     {
@@ -185,7 +185,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "doc": "The frame loop sees the close request. The dialog is removed from the screen and control returns to the caller.",
+      "doc": "The frame loop sees the close request. The dialog is removed and control returns to the caller.",
       "src": "d2_OpenFileSelector:48"
     },
     {
@@ -195,7 +195,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "doc": "The frame loop sees the close request. The dialog is removed from the screen and control returns to the caller.",
+      "doc": "The frame loop sees the close request. The dialog is removed and control returns to the caller.",
       "src": "d2_OpenFileSelector:48"
     }
   ],

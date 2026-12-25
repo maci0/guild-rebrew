@@ -73,7 +73,7 @@
       "init": 1,
       "min": -50,
       "max": 50,
-      "doc": "Current game year minus the year of the entry. 1 means last year, which is the entry that is due now."
+      "doc": "Current game year minus the entry's year. 1 means last year, the entry due now."
     },
     {
       "name": "pass_ok",
@@ -140,7 +140,7 @@
     {
       "id": "read",
       "label": "hst_ReadNextChronicleEntry / hst_ReadDueText",
-      "doc": "A scroll window asks for the next entry that is due."
+      "doc": "A scroll window asks for the next due entry."
     }
   ],
   "initial": "inactive",
@@ -299,7 +299,7 @@
         "hst_ParseTextPasses",
         "hst_ParseCommandline_2nd_Pass"
       ],
-      "doc": "An event of last year is due. Its text is built with real names of town people and, if the caller asks for it, its command line is executed.",
+      "doc": "An event of last year is due. Its text is built with real names of town people and, if the caller asks, its command line is executed.",
       "src": "0x004b376a"
     },
     {

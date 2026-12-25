@@ -5,7 +5,7 @@
   "parent": "map-engine3d-device",
   "subsystem": "engine3d",
   "kind": "dispatcher",
-  "summary": "At start the TL builds list every graphics adapter and its display modes through Direct3D 8. Each mode runs through a filter: duplicates, modes below the wanted size, modes the hardware device cannot use, and in windowed play modes that differ from the desktop format are dropped. For the rest a depth buffer format is chosen. An adapter that ends with no modes, or cannot render in a window when windowed play is wanted, is removed.",
+  "summary": "At start the TL builds list every graphics adapter and its display modes through Direct3D 8. A filter drops duplicates, modes below the wanted size, modes the hardware device cannot use, and in windowed play modes that differ from the desktop format. The rest get a depth buffer format. An adapter left without modes, or unable to render in a window when windowed play is wanted, is removed.",
   "stateVar": "mode list membership, mode[2] depth format",
   "sources": [
     {

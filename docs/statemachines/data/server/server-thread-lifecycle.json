@@ -193,7 +193,7 @@
     }
   ],
   "notes": [
-    "The flag is cleared only at ServerMainThread:424, inside the game loop. The lobby loop and the receive loop leave their loop when the flag is set (ServerMainThread:73, ServerMainThread:206) and continue with the next phase, so the flag is cleared only once the thread reaches the game loop.",
+    "The flag is cleared only at ServerMainThread:424, inside the game loop. When it is set the lobby and receive loops end (ServerMainThread:73, ServerMainThread:206) and the next phase follows, so it is cleared only once the thread reaches the game loop.",
     "The send loop (ServerMainThread:259) and the player allocation loop (ServerMainThread:368) do not test the flag.",
     "exit-blocked follows from the code paths above. It was not observed at run time.",
     "SERVERDE: Init uses _beginthread and treats -1 as failure. Exit does not call TerminateThread or CloseHandle (Exit:10)."
