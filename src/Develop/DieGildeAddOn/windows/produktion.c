@@ -10313,9 +10313,6 @@ void d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* a1)
 #if !defined(REBREW_GOLD)
 #define main_RunFrameLoop ((int (*)(int, int)) main_RunFrameLoop)
 #endif
-#if !defined(REBREW_GOLD)
-#define io_FormatTextBuffer ((void (*)(void*, int, ...)) io_FormatTextBuffer)
-#endif
 /* ADDRESS: GOLD 0x00595ae0 */
 /* ADDRESS: GOLDDE 0x00595a00 */
 void d2_RunHandelSuchenDialog(int gebaeude, int a1)
@@ -10474,9 +10471,6 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 	return d3_EndCameraAndUiMode();
 }
 #if !defined(REBREW_GOLD)
-#undef io_FormatTextBuffer
-#endif
-#if !defined(REBREW_GOLD)
 #undef main_RunFrameLoop
 #endif
 #if !defined(REBREW_GOLD)
@@ -10581,9 +10575,6 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 #endif
 #if !defined(REBREW_GOLD)
 #define main_RunFrameLoop ((int (*)(int, int)) main_RunFrameLoop)
-#endif
-#if !defined(REBREW_GOLD)
-#define io_FormatTextBuffer ((void (*)(void*, int, ...)) io_FormatTextBuffer)
 #endif
 /* ADDRESS: GOLDTL 0x0059ecc0 */
 /* ADDRESS: GOLDDETL 0x00583b40 */
@@ -10741,9 +10732,6 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 	D2_DESTROY_FORM(total);
 	return d3_EndCameraAndUiMode();
 }
-#if !defined(REBREW_GOLD)
-#undef io_FormatTextBuffer
-#endif
 #if !defined(REBREW_GOLD)
 #undef main_RunFrameLoop
 #endif
@@ -12039,9 +12027,6 @@ int d2_ShowWirtshausRoundResult(char* a0, int window)
 #define gm_AmountToUnits ((int (*)(int, unsigned char)) gm_AmountToUnits)
 #endif
 #if defined(REBREW_GOLD)
-#define io_FormatTextBuffer ((int (*)()) io_FormatTextBuffer)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_ShowWirtshausRules ((int (*)()) d2_ShowWirtshausRules)
 #endif
 #if !defined(REBREW_GOLD)
@@ -12055,9 +12040,6 @@ int d2_ShowWirtshausRoundResult(char* a0, int window)
 #endif
 #if !defined(REBREW_GOLD)
 #define gm_AmountToUnits ((int (*)(int, unsigned char)) gm_AmountToUnits)
-#endif
-#if !defined(REBREW_GOLD)
-#define io_FormatTextBuffer ((int (*)()) io_FormatTextBuffer)
 #endif
 #if !defined(REBREW_GOLD)
 #define d2_ShowWirtshausRules ((int (*)()) d2_ShowWirtshausRules)
@@ -12503,9 +12485,6 @@ destroy_tavern_dialog:
 #undef d2_ShowWirtshausRules
 #endif
 #if !defined(REBREW_GOLD)
-#undef io_FormatTextBuffer
-#endif
-#if !defined(REBREW_GOLD)
 #undef gm_AmountToUnits
 #endif
 #if !defined(REBREW_GOLD)
@@ -12521,9 +12500,6 @@ destroy_tavern_dialog:
 #undef d2_ShowWirtshausRules
 #endif
 #if defined(REBREW_GOLD)
-#undef io_FormatTextBuffer
-#endif
-#if defined(REBREW_GOLD)
 #undef gm_AmountToUnits
 #endif
 #if defined(REBREW_GOLD)
@@ -12552,9 +12528,6 @@ destroy_tavern_dialog:
 #define gm_AmountToUnits ((int (*)(int, unsigned char)) gm_AmountToUnits)
 #endif
 #if defined(REBREW_GOLD)
-#define io_FormatTextBuffer ((int (*)()) io_FormatTextBuffer)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_ShowWirtshausRules ((int (*)()) d2_ShowWirtshausRules)
 #endif
 #if !defined(REBREW_GOLD)
@@ -12568,9 +12541,6 @@ destroy_tavern_dialog:
 #endif
 #if !defined(REBREW_GOLD)
 #define gm_AmountToUnits ((int (*)(int, unsigned char)) gm_AmountToUnits)
-#endif
-#if !defined(REBREW_GOLD)
-#define io_FormatTextBuffer ((int (*)()) io_FormatTextBuffer)
 #endif
 #if !defined(REBREW_GOLD)
 #define d2_ShowWirtshausRules ((int (*)()) d2_ShowWirtshausRules)
@@ -12993,9 +12963,6 @@ destroy_tavern_dialog:
 #undef d2_ShowWirtshausRules
 #endif
 #if !defined(REBREW_GOLD)
-#undef io_FormatTextBuffer
-#endif
-#if !defined(REBREW_GOLD)
 #undef gm_AmountToUnits
 #endif
 #if !defined(REBREW_GOLD)
@@ -13009,9 +12976,6 @@ destroy_tavern_dialog:
 #endif
 #if defined(REBREW_GOLD)
 #undef d2_ShowWirtshausRules
-#endif
-#if defined(REBREW_GOLD)
-#undef io_FormatTextBuffer
 #endif
 #if defined(REBREW_GOLD)
 #undef gm_AmountToUnits
@@ -13325,9 +13289,6 @@ void d2_RunStammtischDialog(int gebaeude, int* objekt)
 #define cm_SendTraceEnd ((void (*)(char*)) cm_SendTraceEnd)
 #endif
 #if defined(REBREW_GOLD)
-#define io_FormatTextBuffer ((int (*)(char*, int, int)) io_FormatTextBuffer)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_ShowModalMessageBox ((int (*)(char*, int)) d2_ShowModalMessageBox)
 #endif
 #if !defined(REBREW_GOLD)
@@ -13344,9 +13305,6 @@ void d2_RunStammtischDialog(int gebaeude, int* objekt)
 #endif
 #if !defined(REBREW_GOLD)
 #define cm_SendTraceEnd ((void (*)(char*)) cm_SendTraceEnd)
-#endif
-#if !defined(REBREW_GOLD)
-#define io_FormatTextBuffer ((int (*)(char*, int, int)) io_FormatTextBuffer)
 #endif
 #if !defined(REBREW_GOLD)
 #define d2_ShowModalMessageBox ((int (*)(char*, int)) d2_ShowModalMessageBox)
@@ -13515,9 +13473,6 @@ void d2_RunPlayerStammtischDialog(int building, int table)
 #undef d2_ShowModalMessageBox
 #endif
 #if !defined(REBREW_GOLD)
-#undef io_FormatTextBuffer
-#endif
-#if !defined(REBREW_GOLD)
 #undef cm_SendTraceEnd
 #endif
 #if !defined(REBREW_GOLD)
@@ -13536,9 +13491,6 @@ void d2_RunPlayerStammtischDialog(int building, int table)
 #undef d2_ShowModalMessageBox
 #endif
 #if defined(REBREW_GOLD)
-#undef io_FormatTextBuffer
-#endif
-#if defined(REBREW_GOLD)
 #undef cm_SendTraceEnd
 #endif
 #if defined(REBREW_GOLD)
@@ -13573,9 +13525,6 @@ void d2_RunPlayerStammtischDialog(int building, int table)
 #define cm_SendTraceEnd ((void (*)(char*)) cm_SendTraceEnd)
 #endif
 #if defined(REBREW_GOLD)
-#define io_FormatTextBuffer ((int (*)(char*, int, int)) io_FormatTextBuffer)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_ShowModalMessageBox ((int (*)(char*, int)) d2_ShowModalMessageBox)
 #endif
 #if !defined(REBREW_GOLD)
@@ -13592,9 +13541,6 @@ void d2_RunPlayerStammtischDialog(int building, int table)
 #endif
 #if !defined(REBREW_GOLD)
 #define cm_SendTraceEnd ((void (*)(char*)) cm_SendTraceEnd)
-#endif
-#if !defined(REBREW_GOLD)
-#define io_FormatTextBuffer ((int (*)(char*, int, int)) io_FormatTextBuffer)
 #endif
 #if !defined(REBREW_GOLD)
 #define d2_ShowModalMessageBox ((int (*)(char*, int)) d2_ShowModalMessageBox)
@@ -13761,9 +13707,6 @@ void d2_RunPlayerStammtischDialog(int building, int table)
 #undef d2_ShowModalMessageBox
 #endif
 #if !defined(REBREW_GOLD)
-#undef io_FormatTextBuffer
-#endif
-#if !defined(REBREW_GOLD)
 #undef cm_SendTraceEnd
 #endif
 #if !defined(REBREW_GOLD)
@@ -13780,9 +13723,6 @@ void d2_RunPlayerStammtischDialog(int building, int table)
 #endif
 #if defined(REBREW_GOLD)
 #undef d2_ShowModalMessageBox
-#endif
-#if defined(REBREW_GOLD)
-#undef io_FormatTextBuffer
 #endif
 #if defined(REBREW_GOLD)
 #undef cm_SendTraceEnd

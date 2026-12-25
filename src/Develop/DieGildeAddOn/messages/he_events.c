@@ -2507,9 +2507,6 @@ void he_StartSkillDuelEvent(char* entry)
 #if !defined(REBREW_GOLD)
 #define he_PostEntityMessage ((void (*)(int, int, void*, int, int, void*)) he_PostEntityMessage)
 #endif
-#if !defined(REBREW_GOLD)
-#define io_FormatTextBuffer ((void (*)(int, int, ...)) io_FormatTextBuffer)
-#endif
 /* ADDRESS: GOLD 0x00543530 */
 /* ADDRESS: GOLDDE 0x005432f0 */
 void he_RunSkillDuelEvent(char* action_record)
@@ -2618,9 +2615,6 @@ void he_RunSkillDuelEvent(char* action_record)
 	}
 }
 #if !defined(REBREW_GOLD)
-#undef io_FormatTextBuffer
-#endif
-#if !defined(REBREW_GOLD)
 #undef he_PostEntityMessage
 #endif
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
@@ -2651,9 +2645,6 @@ void he_RunSkillDuelEvent(char* action_record)
 #endif
 #if !defined(REBREW_GOLD)
 #define he_PostEntityMessage ((void (*)(int, int, void*, int, int, void*)) he_PostEntityMessage)
-#endif
-#if !defined(REBREW_GOLD)
-#define io_FormatTextBuffer ((void (*)(int, int, ...)) io_FormatTextBuffer)
 #endif
 /* ADDRESS: GOLDTL 0x0054b450 */
 /* ADDRESS: GOLDDETL 0x00531910 */
@@ -2772,9 +2763,6 @@ void he_RunSkillDuelEvent(char* action_record)
 		he_FreeAction(duel_action);
 	}
 }
-#if !defined(REBREW_GOLD)
-#undef io_FormatTextBuffer
-#endif
 #if !defined(REBREW_GOLD)
 #undef he_PostEntityMessage
 #endif
