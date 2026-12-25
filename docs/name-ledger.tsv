@@ -11364,3 +11364,5 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-25	GOLDDE.0x00633b1c	g_633b1c	d3_SceneLightingVec	inferred	medium	GOLDTL.0x006b86c4	Same operand of d3_SaveScene and d3_ClearSceneState.
 2026-12-25	GOLD.0x00633df8	g_633df8	d3_InteriorSupermap	inferred	high	GOLDTL.0x006b89e4	Same operand of d3_InitUniverse and d3_SelectSceneContext.
 2026-12-25	GOLDDE.0x00633df8	g_633df8	d3_InteriorSupermap	inferred	high	GOLDTL.0x006b89e4	Same operand of d3_InitUniverse and d3_SelectSceneContext.
+2026-12-25	GOLD.0x006ed9f8		d2_UnreferencedGfxBuffer	inferred	low		10,836 bytes of .bss without a reference; owner GFX.c, type and extent as one variable are inferred
+2026-12-25	GOLDDE.0x006ed9f8		d2_UnreferencedGfxBuffer	inferred	low		10,836 bytes of .bss without a reference; owner GFX.c, type and extent as one variable are inferred

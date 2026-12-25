@@ -1193,8 +1193,6 @@ VAR _g_100e76c, 0x100e76c
 VAR _g_100e770, 0x100e770
 VAR _g_100e774, 0x100e774
 VAR _d2_AnimationSlots, 0x100e7a0
-VAR _d2_RleSpriteRowSkip, 0x100eb60
-VAR _d2_RleSpriteRows, 0x100eb68
 VAR _shp_HalfPixelMask16, 0x100eb6c
 VAR _shp_ActivePalette, 0x100eb80
 VAR _shp_SuppressDraw, 0x100ef80

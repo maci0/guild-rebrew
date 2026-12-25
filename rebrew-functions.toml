@@ -128818,13 +128818,14 @@ kind = "FUNCTION"
 ["GOLD.0x0047ce50"]
 size = 105
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-02T19:22:21+00:00"
-file = "src/Develop/Units/d2.v1/d2_BlitClippedRegion.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:20+00:00"
+file = "src/Develop/Units/d2.v1/shp_blit.c"
 symbol = "_d2_BlitClippedRegion"
 name = "d2_BlitClippedRegion"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_BlitClippedRegion.c"
 
 ["GOLD.0x0047ce50".verification]
 source_hash = "fa66917ca06dc3675f3bbeaa2fb5a17d91a359f7433dd6c0a8a45804b12c4176"
@@ -128863,13 +128864,14 @@ updated_by = "test"
 ["GOLD.0x0047cec0"]
 size = 41
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T13:26:28+00:00"
-file = "src/Develop/Units/d2.v1/d2_SetBlitParams.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:20+00:00"
+file = "src/Develop/Units/d2.v1/shp_blit.c"
 name = "d2_SetBlitParams"
 symbol = "_d2_SetBlitParams"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_SetBlitParams.c"
 
 ["GOLD.0x0047cec0".verification]
 source_hash = "c480a47d31910f6e7b21a48f3a4cc25dc7aa8e81611621a6e4a3b027aafcdba0"
@@ -128967,14 +128969,14 @@ updated_by = "test"
 ["GOLD.0x0047cef0"]
 size = 772
 status = "RELOC"
-updated_by = "blocker"
-updated_at = "2026-12-24T19:21:44+00:00"
-file = "src/Develop/Units/d2.v1/d2_BlitRleSprite.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:20+00:00"
+file = "src/Develop/Units/d2.v1/shp_blit.c"
 name = "d2_BlitRleSprite"
 symbol = "_d2_BlitRleSprite"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d2.v1/d2_BlitRleShape16.c"
+moved_from = "src/Develop/Units/d2.v1/d2_BlitRleSprite.c"
 
 ["GOLD.0x0047cef0".verification]
 source_hash = "c3ce3157e70f3989800a40f143c4695f8a7acff09cbec1ad10c6b9d79b23b1db"
@@ -129074,13 +129076,14 @@ updated_by = "test"
 size = 994
 status = "RELOC"
 blocker = "Original assembly, one body per edition in this file. Inference: very likely original inline assembly. The native body sits inside a compiler frame (push ebp; mov ebp, esp; push ebx; push esi; push edi) and then saves edi, esi, eax, ebx, edx, ecx and ebp by hand, reads its arguments from the frame before reusing ebp as a data register, and uses bt and 16-bit adds of 32-bit values; the matching pops precede the compiler epilogue. Evidence and addresses: docs/handwritten-asm.md. The 6-byte jumps to the next instruction are spelled jz $+6, which the inline assembler keeps at full size."
-updated_by = "blocker"
-updated_at = "2026-12-24T19:19:56+00:00"
-file = "src/Develop/Units/d2.v1/d2_BlitRleShape16Clipped.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:50+00:00"
+file = "src/Develop/Units/d2.v1/shp_blit.c"
 name = "d2_BlitRleShape16Clipped"
 symbol = "_d2_BlitRleShape16Clipped"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_BlitRleShape16Clipped.c"
 
 ["GOLD.0x0047d200".verification]
 source_hash = "7e44c2edd712c60325f18e07afd9d600830627d97eb541ad34045da451b5de4d"
@@ -129180,13 +129183,14 @@ updated_by = "test"
 size = 258
 status = "RELOC"
 blocker = "Original assembly, one body per edition in this file. Inference: very likely original inline assembly. The native body sits inside a compiler frame (push ebp; mov ebp, esp; push ebx; push esi; push edi) and then saves edi, esi, eax, ebx, edx, ecx and ebp by hand, reads its arguments from the frame before reusing ebp as a data register, and uses bt and 16-bit adds of 32-bit values; the matching pops precede the compiler epilogue. Evidence and addresses: docs/handwritten-asm.md."
-updated_by = "blocker"
-updated_at = "2026-12-24T19:20:15+00:00"
-file = "src/Develop/Units/d2.v1/d2_BlitRleShape8.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:50+00:00"
+file = "src/Develop/Units/d2.v1/shp_blit.c"
 name = "d2_BlitRleShape8"
 symbol = "_d2_BlitRleShape8"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_BlitRleShape8.c"
 
 ["GOLD.0x0047d5f0".verification]
 source_hash = "e8acd854f721d1195449de9327384793cec3d019323cb46d5035ffa36945059b"
@@ -129286,13 +129290,14 @@ updated_by = "test"
 size = 585
 status = "RELOC"
 blocker = "Original assembly, one body per edition in this file. Inference: very likely original inline assembly. The native body sits inside a compiler frame (push ebp; mov ebp, esp; push ebx; push esi; push edi) and then saves edi, esi, eax, ebx, edx, ecx and ebp by hand, reads its arguments from the frame before reusing ebp as a data register, and uses bt and 16-bit adds of 32-bit values; the matching pops precede the compiler epilogue. Evidence and addresses: docs/handwritten-asm.md. The 6-byte jumps to the next instruction are spelled jz $+6, which the inline assembler keeps at full size."
-updated_by = "blocker"
-updated_at = "2026-12-24T19:20:36+00:00"
-file = "src/Develop/Units/d2.v1/d2_BlitRleShapePal16.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:50+00:00"
+file = "src/Develop/Units/d2.v1/shp_blit.c"
 name = "d2_BlitRleShapePal16"
 symbol = "_d2_BlitRleShapePal16"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_BlitRleShapePal16.c"
 
 ["GOLD.0x0047d700".verification]
 source_hash = "ea750a99cc85a1d5cfcb4e18f9a526aa0dcee5636a8eeb38f7894f7b6a3f80f1"
@@ -129392,13 +129397,14 @@ updated_by = "test"
 size = 121
 status = "RELOC"
 blocker = "hand-written inline __asm body (docs/handwritten-asm.md): hand register saves inside the compiler frame, ebp as a register, bt and 16-bit math"
-updated_by = "blocker"
-updated_at = "2026-12-18T00:30:42+00:00"
-file = "src/Develop/Units/d2.v1/d2_DarkenRect16.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:20+00:00"
+file = "src/Develop/Units/d2.v1/shp_blit.c"
 name = "d2_DarkenRect16"
 symbol = "_d2_DarkenRect16"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_DarkenRect16.c"
 
 ["GOLD.0x0047d950".verification]
 source_hash = "4c0439a4d5ca888eab26948eae5ce987b2300a43fec50eb8947e3e5b235b422a"
@@ -424158,13 +424164,14 @@ updated_by = "test"
 ["GOLDDE.0x0047ce60"]
 size = 105
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_BlitClippedRegion.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:28+00:00"
+file = "src/Develop/Units/d2.v1/shp_blit.c"
 name = "d2_BlitClippedRegion"
 kind = "FUNCTION"
 symbol = "_d2_BlitClippedRegion"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_BlitClippedRegion.c"
 
 ["GOLDDE.0x0047ce60".verification]
 source_hash = "fa66917ca06dc3675f3bbeaa2fb5a17d91a359f7433dd6c0a8a45804b12c4176"
@@ -424191,13 +424198,14 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x0047ced0"]
 size = 41
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T13:26:37+00:00"
-file = "src/Develop/Units/d2.v1/d2_SetBlitParams.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:28+00:00"
+file = "src/Develop/Units/d2.v1/shp_blit.c"
 name = "d2_SetBlitParams"
 kind = "FUNCTION"
 symbol = "_d2_SetBlitParams"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_SetBlitParams.c"
 
 ["GOLDDE.0x0047ced0".verification]
 source_hash = "c480a47d31910f6e7b21a48f3a4cc25dc7aa8e81611621a6e4a3b027aafcdba0"
@@ -424230,14 +424238,14 @@ updated_by = "test"
 ["GOLDDE.0x0047cf00"]
 size = 772
 status = "RELOC"
-updated_by = "blocker"
-updated_at = "2026-12-24T19:21:49+00:00"
-file = "src/Develop/Units/d2.v1/d2_BlitRleSprite.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:28+00:00"
+file = "src/Develop/Units/d2.v1/shp_blit.c"
 name = "d2_BlitRleSprite"
 kind = "FUNCTION"
 symbol = "_d2_BlitRleSprite"
 similarity = 100.0
-moved_from = "src/Develop/Units/d2.v1/d2_BlitRleShape16.c"
+moved_from = "src/Develop/Units/d2.v1/d2_BlitRleSprite.c"
 
 ["GOLDDE.0x0047cf00".verification]
 source_hash = "c3ce3157e70f3989800a40f143c4695f8a7acff09cbec1ad10c6b9d79b23b1db"
@@ -424264,14 +424272,15 @@ measured_at = "2026-12-24T21:44:56+00:00"
 ["GOLDDE.0x0047d210"]
 size = 994
 status = "RELOC"
-updated_by = "blocker"
-updated_at = "2026-12-24T19:20:05+00:00"
-file = "src/Develop/Units/d2.v1/d2_BlitRleShape16Clipped.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:59+00:00"
+file = "src/Develop/Units/d2.v1/shp_blit.c"
 name = "d2_BlitRleShape16Clipped"
 kind = "FUNCTION"
 symbol = "_d2_BlitRleShape16Clipped"
 similarity = 100.0
 blocker = "Original assembly, one body per edition in this file. The German GildeGold.exe body at 0x0047d210 equals Gold 0x0047d200 once relocated operands are masked (docs/de/map-en-de-gold.csv). The reviewed GOLD evidence for this definition applies."
+moved_from = "src/Develop/Units/d2.v1/d2_BlitRleShape16Clipped.c"
 
 ["GOLDDE.0x0047d210".verification]
 source_hash = "7e44c2edd712c60325f18e07afd9d600830627d97eb541ad34045da451b5de4d"
@@ -424298,14 +424307,15 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x0047d600"]
 size = 258
 status = "RELOC"
-updated_by = "blocker"
-updated_at = "2026-12-24T19:20:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_BlitRleShape8.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:59+00:00"
+file = "src/Develop/Units/d2.v1/shp_blit.c"
 name = "d2_BlitRleShape8"
 kind = "FUNCTION"
 symbol = "_d2_BlitRleShape8"
 similarity = 100.0
 blocker = "Original assembly, one body per edition in this file. The German GildeGold.exe body at 0x0047d600 equals Gold 0x0047d5f0 once relocated operands are masked (docs/de/map-en-de-gold.csv). The reviewed GOLD evidence for this definition applies."
+moved_from = "src/Develop/Units/d2.v1/d2_BlitRleShape8.c"
 
 ["GOLDDE.0x0047d600".verification]
 source_hash = "e8acd854f721d1195449de9327384793cec3d019323cb46d5035ffa36945059b"
@@ -424332,14 +424342,15 @@ measured_at = "2026-12-24T20:29:32+00:00"
 ["GOLDDE.0x0047d710"]
 size = 585
 status = "RELOC"
-updated_by = "blocker"
-updated_at = "2026-12-24T19:20:46+00:00"
-file = "src/Develop/Units/d2.v1/d2_BlitRleShapePal16.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:59+00:00"
+file = "src/Develop/Units/d2.v1/shp_blit.c"
 name = "d2_BlitRleShapePal16"
 kind = "FUNCTION"
 symbol = "_d2_BlitRleShapePal16"
 similarity = 100.0
 blocker = "Original assembly, one body per edition in this file. The German GildeGold.exe body at 0x0047d710 equals Gold 0x0047d700 once relocated operands are masked (docs/de/map-en-de-gold.csv). The reviewed GOLD evidence for this definition applies."
+moved_from = "src/Develop/Units/d2.v1/d2_BlitRleShapePal16.c"
 
 ["GOLDDE.0x0047d710".verification]
 source_hash = "ea750a99cc85a1d5cfcb4e18f9a526aa0dcee5636a8eeb38f7894f7b6a3f80f1"
@@ -424366,13 +424377,14 @@ measured_at = "2026-12-24T20:29:32+00:00"
 ["GOLDDE.0x0047d960"]
 size = 121
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_DarkenRect16.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:28+00:00"
+file = "src/Develop/Units/d2.v1/shp_blit.c"
 name = "d2_DarkenRect16"
 kind = "FUNCTION"
 symbol = "_d2_DarkenRect16"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_DarkenRect16.c"
 
 ["GOLDDE.0x0047d960".verification]
 source_hash = "4c0439a4d5ca888eab26948eae5ce987b2300a43fec50eb8947e3e5b235b422a"
@@ -810988,13 +811000,14 @@ measured_at = "2026-12-24T20:27:51+00:00"
 ["GOLDTL.0x0047a320"]
 size = 586
 status = "RELOC"
-updated_by = "blocker"
-updated_at = "2026-12-24T19:19:46+00:00"
-file = "src/Develop/Units/d2.v1/d2_BlitRleSprite.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:08+00:00"
+file = "src/Develop/Units/d2.v1/shp_blit.c"
 symbol = "_d2_BlitRleSprite"
 name = "d2_BlitRleSprite"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_BlitRleSprite.c"
 
 ["GOLDTL.0x0047a320".verification]
 source_hash = "c3ce3157e70f3989800a40f143c4695f8a7acff09cbec1ad10c6b9d79b23b1db"
@@ -1377300,14 +1377313,6 @@ evidence = "Gold native 0x4af729 and 0x4af8f9 are the reviewed fixed-EBX fill co
 source_hash = "7f274e64029c8b609960e02004a195192ef559b57c86f216e9cc26ddfcd56821"
 evidence = "The German GildeGold.exe body at 0x004af6c0 equals Gold 0x004af6c0 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x4af729. The reviewed GOLD evidence for this definition applies."
 
-[source.definitions."src/Develop/Units/d2.v1/d2_DarkenRect16.c".d2_DarkenRect16.GOLD]
-source_hash = "091923985db56fb34a4847b358b3d6706f8ee90c96a8089b8ada715a05bf8791"
-evidence = "Inference: very likely original inline assembly. The native body sits inside a compiler frame (push ebp; mov ebp, esp; push ebx; push esi; push edi) and then saves edi, esi, eax, ebx, edx, ecx and ebp by hand, reads its arguments from the frame before reusing ebp as a data register, and uses bt and 16-bit adds of 32-bit values; the matching pops precede the compiler epilogue. Evidence and addresses: docs/handwritten-asm.md."
-
-[source.definitions."src/Develop/Units/d2.v1/d2_DarkenRect16.c".d2_DarkenRect16.GOLDDE]
-source_hash = "091923985db56fb34a4847b358b3d6706f8ee90c96a8089b8ada715a05bf8791"
-evidence = "The German GildeGold.exe body at 0x0047d960 equals Gold 0x0047d950 once relocated operands are masked (docs/de/map-en-de-gold.csv). The reviewed GOLD evidence for this definition applies."
-
 [source.definitions."src/Develop/Units/d3/d3_d3d.c".d3_BuildTextureMipMaps.GOLD]
 source_hash = "7eb1dfcb6488cbd804ed237b5b929aa1192d7d8061943b2f5c9aef06aed6086e"
 evidence = "Gold native 0x437228 to 0x437240 and 0x4372a1 to 0x4372b9 use the reviewed fixed EBX count, LEA(3*EDI)&3 alignment and REP stores. Both inline sequences remain unchanged. Rehashed 2026-12-21 after a formatting-only change. Rechecked 2026-12-22 after rebrew-sr sweep round 7 statement edits in this file: no __asm instruction changed."
@@ -1378378,17 +1378383,6 @@ evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+ed
 [source.definitions."src/Develop/Units/d3/d3sm_Rebuild.c".d3sm_Rebuild.GOLDDE]
 source_hash = "84d2becd3de2bc9cbbdae0b6181c83a9aff9426d17cfeaf7a38108fa6b566d76"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x45e729, 0x45ea92, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-[source.definitions."src/Develop/Units/d2.v1/d2_BlitRleSprite.c".d2_BlitRleSprite.GOLD]
-source_hash = "0609ef707ae1f4b024e95704ff414282735f6fad9deb9e717fa32ef1a9d9666d"
-evidence = "Inference: very likely original inline assembly. The native body sits inside a compiler frame (push ebp; mov ebp, esp; push ebx; push esi; push edi) and then saves edi, esi, eax, ebx, edx, ecx and ebp by hand, reads its arguments from the frame before reusing ebp as a data register, and uses bt and 16-bit adds of 32-bit values; the matching pops precede the compiler epilogue. Evidence and addresses: docs/handwritten-asm.md."
-
-[source.definitions."src/Develop/Units/d2.v1/d2_BlitRleSprite.c".d2_BlitRleSprite.GOLDDE]
-source_hash = "0609ef707ae1f4b024e95704ff414282735f6fad9deb9e717fa32ef1a9d9666d"
-evidence = "The German GildeGold.exe body at 0x0047cf00 equals Gold 0x0047cef0 once relocated operands are masked (docs/de/map-en-de-gold.csv). The reviewed GOLD evidence for this definition applies."
-
-[source.definitions."src/Develop/Units/d2.v1/d2_BlitRleSprite.c".d2_BlitRleSprite.GOLDTL]
-source_hash = "0609ef707ae1f4b024e95704ff414282735f6fad9deb9e717fa32ef1a9d9666d"
-evidence = "Inference: very likely original inline assembly. The native body sits inside a compiler frame (push ebp; mov ebp, esp; push ebx; push esi; push edi) and then saves edi, esi, eax, ebx, edx, ecx and ebp by hand, reads its arguments from the frame before reusing ebp as a data register, and uses bt and 16-bit adds of 32-bit values; the matching pops precede the compiler epilogue. Evidence and addresses: docs/handwritten-asm.md."
 [source.definitions."src/Develop/Units/d3/d3_ApplyObjectAnimation.c".d3_ApplyObjectAnimation.GOLDDETL]
 source_hash = "9c3dd0406a20a4d054cf5c29a314179f8f309528e173bd8017dd1c5f6ed9ded6"
 evidence = "Shared definition with GOLDTL. Its GOLDDETL row measures EXACT/RELOC (rebrew test 2026-11-27), so the German native bytes carry the same instruction core the GOLDTL evidence describes. GOLDTL evidence: native 0x412f6f..0x412f9c is the reviewed fixed-EBX fill core (LEA/AND/SUB then rep stosb, rep stosd, rep stosb) that MSVC6 memset never emits; same reviewed inline fill exception as fill0_42e180/fill0_5dc5e0 (r3-02, .scratch/sol/r3/02/412f10-asm.txt) The later formatting change leaves the reviewed instruction block intact."
@@ -1378468,6 +1378462,26 @@ evidence = "Inference: very likely original inline assembly at the reviewed nati
 [source.definitions."src/Develop/DieGildeAddOn/ai/ai_sozial.c".ai_RegisterSocialMethods.GOLDDE]
 source_hash = "8c036177ef985c7dc2c18d8bd0547d0040ec373109ba8e4eb7a2ad313dc0217d"
 evidence = "The German GildeGold.exe body at 0x004abed0 equals Gold 0x004abed0 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x4abef4, 0x4abf8c, 0x4ac02c, 0x4ac0b3. The reviewed GOLD evidence for this definition applies."
+
+[source.definitions."src/Develop/Units/d2.v1/shp_blit.c".d2_BlitRleSprite.GOLDTL]
+source_hash = "0609ef707ae1f4b024e95704ff414282735f6fad9deb9e717fa32ef1a9d9666d"
+evidence = "Inference: very likely original inline assembly. The native body sits inside a compiler frame (push ebp; mov ebp, esp; push ebx; push esi; push edi) and then saves edi, esi, eax, ebx, edx, ecx and ebp by hand, reads its arguments from the frame before reusing ebp as a data register, and uses bt and 16-bit adds of 32-bit values; the matching pops precede the compiler epilogue. Evidence and addresses: docs/handwritten-asm.md."
+
+[source.definitions."src/Develop/Units/d2.v1/shp_blit.c".d2_BlitRleSprite.GOLD]
+source_hash = "0609ef707ae1f4b024e95704ff414282735f6fad9deb9e717fa32ef1a9d9666d"
+evidence = "Inference: very likely original inline assembly. The native body sits inside a compiler frame (push ebp; mov ebp, esp; push ebx; push esi; push edi) and then saves edi, esi, eax, ebx, edx, ecx and ebp by hand, reads its arguments from the frame before reusing ebp as a data register, and uses bt and 16-bit adds of 32-bit values; the matching pops precede the compiler epilogue. Evidence and addresses: docs/handwritten-asm.md."
+
+[source.definitions."src/Develop/Units/d2.v1/shp_blit.c".d2_BlitRleSprite.GOLDDE]
+source_hash = "0609ef707ae1f4b024e95704ff414282735f6fad9deb9e717fa32ef1a9d9666d"
+evidence = "The German GildeGold.exe body at 0x0047cf00 equals Gold 0x0047cef0 once relocated operands are masked (docs/de/map-en-de-gold.csv). The reviewed GOLD evidence for this definition applies."
+
+[source.definitions."src/Develop/Units/d2.v1/shp_blit.c".d2_DarkenRect16.GOLD]
+source_hash = "091923985db56fb34a4847b358b3d6706f8ee90c96a8089b8ada715a05bf8791"
+evidence = "Inference: very likely original inline assembly. The native body sits inside a compiler frame (push ebp; mov ebp, esp; push ebx; push esi; push edi) and then saves edi, esi, eax, ebx, edx, ecx and ebp by hand, reads its arguments from the frame before reusing ebp as a data register, and uses bt and 16-bit adds of 32-bit values; the matching pops precede the compiler epilogue. Evidence and addresses: docs/handwritten-asm.md."
+
+[source.definitions."src/Develop/Units/d2.v1/shp_blit.c".d2_DarkenRect16.GOLDDE]
+source_hash = "091923985db56fb34a4847b358b3d6706f8ee90c96a8089b8ada715a05bf8791"
+evidence = "The German GildeGold.exe body at 0x0047d960 equals Gold 0x0047d950 once relocated operands are masked (docs/de/map-en-de-gold.csv). The reviewed GOLD evidence for this definition applies."
 
 [source.files."src/crt_region/data_restore.c".SERVER]
 purpose = "Historical raw .data gap blob for the retired postlink experiment; excluded from the current server build."

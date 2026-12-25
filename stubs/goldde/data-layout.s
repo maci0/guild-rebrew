@@ -1214,11 +1214,6 @@ VAR _g_f8a0e8, 0xf8a0e8
 VAR _g_f8a0ec, 0xf8a0ec
 VAR _g_f8a0f0, 0xf8a0f0
 VAR _g_f8a0f4, 0xf8a0f4
-VAR _d2_RleClipCurX, 0xf8a108
-VAR _d2_RleClipY, 0xf8a10c
-VAR _d2_RleClipStartX, 0xf8a110
-VAR _d2_RleSpriteRowSkip, 0xf8a114
-VAR _d2_RleSpriteRows, 0xf8a118
 VAR _g_f8a11c, 0xf8a11c
 VAR _shp_HalfPixelMask16, 0xf8a11c
 VAR _shp_ActivePalette, 0xf8a120

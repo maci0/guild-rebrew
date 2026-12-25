@@ -987,11 +987,6 @@ shp_grab.c.obj : error LNK2001: unresolved external symbol _shp_HalfPixelMask16
 d2_SetClipRect.c.obj : error LNK2001: unresolved external symbol _d2_ClipLeft
 d2_BlitRleShape16Clipped.c.obj : error LNK2001: unresolved external symbol _shp_FillColor32
 d2_BlitRleShape16Clipped.c.obj : error LNK2001: unresolved external symbol _shp_HalfPixelMask32
-d2_BlitRleShape16Clipped.c.obj : error LNK2001: unresolved external symbol _d2_RleSpriteRows
-d2_BlitRleShape16Clipped.c.obj : error LNK2001: unresolved external symbol _d2_RleSpriteRowSkip
-d2_BlitRleShape16Clipped.c.obj : error LNK2001: unresolved external symbol _d2_RleClipStartX
-d2_BlitRleShape16Clipped.c.obj : error LNK2001: unresolved external symbol _d2_RleClipY
-d2_BlitRleShape16Clipped.c.obj : error LNK2001: unresolved external symbol _d2_RleClipCurX
 d2_BlitRleShapePal16.c.obj : error LNK2001: unresolved external symbol _shp_PaletteLookup16
 d2_BlitShape.c.obj : error LNK2001: unresolved external symbol _shp_ShapeBlendMode
 d2_BlitShape.c.obj : error LNK2001: unresolved external symbol _shp_SuppressDraw

@@ -4405,8 +4405,6 @@ d2_SetActiveTextColor.c.obj : error LNK2001: unresolved external symbol _d2_Acti
 d2_DrawBankSpriteColored.c.obj : error LNK2001: unresolved external symbol _d2_ActiveTextColorRgb
 d2_UpdateAnimations.c.obj : error LNK2001: unresolved external symbol _d2_AnimLastTick
 d2_BlitRleSprite.c.obj : error LNK2001: unresolved external symbol _shp_HalfPixelMask32
-d2_BlitRleSprite.c.obj : error LNK2001: unresolved external symbol _d2_RleSpriteRows
-d2_BlitRleSprite.c.obj : error LNK2001: unresolved external symbol _d2_RleSpriteRowSkip
 d2_BuildShapeBank.c.obj : error LNK2001: unresolved external symbol _d2_TextureSurfaceCount
 d2_ReleaseSurfaceGroup.c.obj : error LNK2001: unresolved external symbol _d2_TextureSurfaceCount
 d2_CreateTiledSurface.c.obj : error LNK2001: unresolved external symbol _d2_TextureSurfaceCount

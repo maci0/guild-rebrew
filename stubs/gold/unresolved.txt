@@ -8552,16 +8552,6 @@ d2_BlitRleShape16Clipped.c.obj : error LNK2001: unresolved external symbol _d2_L
 d2_BlitRleShape8.c.obj : error LNK2001: unresolved external symbol _d2_LastDrawnShapeWidth
 d2_BlitRleShapePal16.c.obj : error LNK2001: unresolved external symbol _d2_LastDrawnShapeWidth
 d2_BlitRawShape16.c.obj : error LNK2001: unresolved external symbol _d2_LastDrawnShapeWidth
-d2_BlitRleShape16Clipped.c.obj : error LNK2001: unresolved external symbol _d2_RleSpriteRows
-d2_BlitRleShape8.c.obj : error LNK2001: unresolved external symbol _d2_RleSpriteRows
-d2_BlitRleShapePal16.c.obj : error LNK2001: unresolved external symbol _d2_RleSpriteRows
-d2_BlitRleSprite.c.obj : error LNK2001: unresolved external symbol _d2_RleSpriteRows
-d2_BlitRleShape16Clipped.c.obj : error LNK2001: unresolved external symbol _d2_RleSpriteRowSkip
-d2_BlitRleShapePal16.c.obj : error LNK2001: unresolved external symbol _d2_RleSpriteRowSkip
-d2_BlitRleSprite.c.obj : error LNK2001: unresolved external symbol _d2_RleSpriteRowSkip
-d2_BlitRleShape16Clipped.c.obj : error LNK2001: unresolved external symbol _d2_RleClipStartX
-d2_BlitRleShape16Clipped.c.obj : error LNK2001: unresolved external symbol _d2_RleClipY
-d2_BlitRleShape16Clipped.c.obj : error LNK2001: unresolved external symbol _d2_RleClipCurX
 d2_BlitRleShapePal16.c.obj : error LNK2001: unresolved external symbol _shp_PaletteLookup16
 d2_BlitShape.c.obj : error LNK2001: unresolved external symbol _shp_ShapeBlendMode
 d2_Show.c.obj : error LNK2001: unresolved external symbol _shp_ShapeBlendMode
