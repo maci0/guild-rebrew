@@ -232,31 +232,25 @@ void he_RunAssassinAction(char* e)
 			case 1:
 				if (gm_ApplyAssassinDamage((char*) h, (char*) q, ((HE_ACTION_RECORD*) e)->f_c0) != 0) {
 					io_FormatTextBuffer(text, (char*) 0x4004, q->entity_index.u16);
-					((void (*)(int, int, char*, int, int, char*))
-						 he_PostEntityMessage)(h->entity_id.s32, -1, text, 1, 0x5fa, "_NACHRICHTEN_DOMIZIL_06");
+					he_PostEntityMessage(h->entity_id.s32, -1, text, 1, 0x5fa, "_NACHRICHTEN_DOMIZIL_06");
 					io_FormatTextBuffer(text, (char*) 0x4006, ((HE_ACTION_RECORD*) e)->f_c0 + 0x4007);
-					((void (*)(int, int, char*, int, int, char*))
-						 he_PostEntityMessage)(q->entity_id.s32, -1, text, 1, 0x5fb, "_NACHRICHTEN_DOMIZIL_09");
+					he_PostEntityMessage(q->entity_id.s32, -1, text, 1, 0x5fb, "_NACHRICHTEN_DOMIZIL_09");
 				}
 				else {
 					io_FormatTextBuffer(text, (char*) 0x4005, q->entity_index.u16);
-					((void (*)(int, int, char*, int, int, char*))
-						 he_PostEntityMessage)(h->entity_id.s32, -1, text, 1, 0x5fa, "_NACHRICHTEN_DOMIZIL_07");
+					he_PostEntityMessage(h->entity_id.s32, -1, text, 1, 0x5fa, "_NACHRICHTEN_DOMIZIL_07");
 					io_FormatTextBuffer(text, (char*) 0x400a);
-					((void (*)(int, int, char*, int, int, char*))
-						 he_PostEntityMessage)(q->entity_id.s32, -1, text, 1, 0x5fb, "_NACHRICHTEN_DOMIZIL_09");
+					he_PostEntityMessage(q->entity_id.s32, -1, text, 1, 0x5fb, "_NACHRICHTEN_DOMIZIL_09");
 				}
 				break;
 			case 2:
 				if (gm_RecordAssassinEvidence((char*) h, (char*) q, ((HE_ACTION_RECORD*) e)->f_c0) != 0) {
 					io_FormatTextBuffer(text, (char*) 0x4019, (char*) 0x400c, q->entity_index.u16, q->entity_index.u16);
-					((void (*)(int, int, char*, int, int, char*))
-						 he_PostEntityMessage)(h->entity_id.s32, -1, text, 1, 0x5fa, 0);
+					he_PostEntityMessage(h->entity_id.s32, -1, text, 1, 0x5fa, 0);
 				}
 				else {
 					io_FormatTextBuffer(text, (char*) 0x401a, (char*) 0x400c, q->entity_index.u16, q->entity_index.u16);
-					((void (*)(int, int, char*, int, int, char*))
-						 he_PostEntityMessage)(h->entity_id.s32, -1, text, 1, 0x5fa, 0);
+					he_PostEntityMessage(h->entity_id.s32, -1, text, 1, 0x5fa, 0);
 				}
 				break;
 			case 3:
@@ -394,7 +388,7 @@ state_minus:
 			cm_RequestKillSpieler(((HE_ACTION_RECORD*) e)->f_b8, 1);
 		}
 		if (((HE_ACTION_RECORD*) e)->action_state == -1) {
-			((void (*)(int, int, char*, int, int, char*)) he_PostEntityMessage)(
+			he_PostEntityMessage(
 				((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) e)->house].entity_id,
 				-1,
 				txt_TextEntries[16377],
@@ -469,14 +463,11 @@ void he_RunAction0x9b(void* action)
 	p2 = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) action)->f_b0);
 	if (p1 != 0) {
 		io_FormatTextBuffer(buf, 0x4035);
-		((
-			void (*)(int, int, void*, int, int, void*)
-		) he_PostEntityMessage)(((HE_ACTION_RECORD*) action)->f_ac.s32, -1, buf, 1, 0x5fb, "_NACHRICHTEN_DOMIZIL_11");
+		he_PostEntityMessage(((HE_ACTION_RECORD*) action)->f_ac.s32, -1, buf, 1, 0x5fb, "_NACHRICHTEN_DOMIZIL_11");
 	}
 	if (p2 != 0) {
 		io_FormatTextBuffer(buf, 0x4036, p1->entity_index.u16);
-		((void (*)(int, int, void*, int, int, void*))
-			 he_PostEntityMessage)(((HE_ACTION_RECORD*) action)->f_b0, -1, buf, 1, 0x5fa, 0);
+		he_PostEntityMessage(((HE_ACTION_RECORD*) action)->f_b0, -1, buf, 1, 0x5fa, 0);
 	}
 done:
 	he_FreeAction(action);
@@ -782,11 +773,9 @@ unsigned int he_RunSpyKillerCheck(ENTITY_SLOT* assassin, char* action, char* spy
 					if (s1 + t1 > s0 + t0) {
 						*(unsigned int*) (spyAction + 0x84) = cm_SendSetHE(-1, (unsigned char*) spyAction);
 						io_FormatTextBuffer(message, (char*) 0x4028, v8->entity_index.u16);
-						((void (*)())
-							 he_PostEntityMessage)(v1->entity_id.u32, -1, message, 1, 0x5fb, (char*) ADDR_6A7EA8);
+						he_PostEntityMessage(v1->entity_id.u32, -1, message, 1, 0x5fb, (char*) ADDR_6A7EA8);
 						io_FormatTextBuffer(message, (char*) 0x4029, v1->entity_index.u16);
-						((void (*)())
-							 he_PostEntityMessage)(v8->entity_id.u32, -1, message, 1, 0x5fb, (char*) ADDR_6A7EA8);
+						he_PostEntityMessage(v8->entity_id.u32, -1, message, 1, 0x5fb, (char*) ADDR_6A7EA8);
 						return 1;
 					}
 				}
