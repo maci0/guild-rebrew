@@ -6930,6 +6930,7 @@ extern Pair_99f800 cm_CrimeEvidenceLinks[0x800];
 void he_NotifyStraftatExpired(void*, void*);
 
 /* ADDRESS: GOLDTL 0x00506ab0 */
+/* ADDRESS: GOLD 0x00503c60 */
 /* ADDRESS: GOLDDETL 0x004f1e30 */
 /* ADDRESS: GOLDDE 0x00503c60 */
 void gm_KillSpieler(int slotIndex, int removeMode)

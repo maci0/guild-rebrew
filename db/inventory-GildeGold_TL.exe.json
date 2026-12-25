@@ -27352,6 +27352,20 @@
     ]
   },
   {
+    "va": 6075757,
+    "size": 6,
+    "name": "fcn.005cb56d",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "6 bytes between two recorded library rows; whole sections of a linked archive, see the library row at 0x5cb56d",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-25T00:24:13.634202+00:00"
+      }
+    ]
+  },
+  {
     "va": 6075763,
     "size": 42,
     "name": "fcn.005cb573"
@@ -27801,6 +27815,20 @@
     ]
   },
   {
+    "va": 6079362,
+    "size": 6,
+    "name": "fcn.005cc382",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "6 bytes between two recorded library rows; whole sections of a linked archive, see the library row at 0x5cc382",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-25T00:24:20.787397+00:00"
+      }
+    ]
+  },
+  {
     "va": 6079368,
     "size": 909,
     "name": "fcn.005cc388",
@@ -27895,6 +27923,20 @@
         "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
         "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
         "changed_at": "2026-12-06T23:10:36.808154+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6080587,
+    "size": 6,
+    "name": "fcn.005cc84b",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "6 bytes between two recorded library rows; whole sections of a linked archive, see the library row at 0x5cc84b",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-25T00:24:29.371990+00:00"
       }
     ]
   },
@@ -28011,6 +28053,20 @@
     ]
   },
   {
+    "va": 6081321,
+    "size": 6,
+    "name": "fcn.005ccb29",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "6 bytes between two recorded library rows; whole sections of a linked archive, see the library row at 0x5ccb29",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-25T00:24:38.434591+00:00"
+      }
+    ]
+  },
+  {
     "va": 6081327,
     "size": 226,
     "name": "fcn.005ccb2f",
@@ -28042,6 +28098,20 @@
     "va": 6081599,
     "size": 17,
     "name": "fcn.005ccc3f"
+  },
+  {
+    "va": 6081616,
+    "size": 6,
+    "name": "fcn.005ccc50",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "6 bytes between two recorded library rows; whole sections of a linked archive, see the library row at 0x5ccc50",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-25T00:24:47.022178+00:00"
+      }
+    ]
   },
   {
     "va": 6081622,
@@ -28254,6 +28324,20 @@
     ]
   },
   {
+    "va": 6082902,
+    "size": 6,
+    "name": "fcn.005cd156",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "6 bytes between two recorded library rows; whole sections of a linked archive, see the library row at 0x5cd156",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-25T00:24:55.805928+00:00"
+      }
+    ]
+  },
+  {
     "va": 6082908,
     "size": 217,
     "name": "fcn.005cd15c",
@@ -28352,14 +28436,56 @@
     ]
   },
   {
+    "va": 6083505,
+    "size": 6,
+    "name": "fcn.005cd3b1",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "6 bytes between two recorded library rows; whole sections of a linked archive, see the library row at 0x5cd3b1",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-25T00:25:04.075990+00:00"
+      }
+    ]
+  },
+  {
     "va": 6083511,
     "size": 180,
     "name": "fcn.005cd3b7"
   },
   {
+    "va": 6083691,
+    "size": 6,
+    "name": "fcn.005cd46b",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "6 bytes between two recorded library rows; whole sections of a linked archive, see the library row at 0x5cd46b",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-25T00:25:12.043954+00:00"
+      }
+    ]
+  },
+  {
     "va": 6083697,
     "size": 126,
     "name": "fcn.005cd471"
+  },
+  {
+    "va": 6083823,
+    "size": 6,
+    "name": "fcn.005cd4ef",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "6 bytes between two recorded library rows; whole sections of a linked archive, see the library row at 0x5cd4ef",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-25T00:25:21.150483+00:00"
+      }
+    ]
   },
   {
     "va": 6083829,
@@ -28386,6 +28512,20 @@
         "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
         "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
         "changed_at": "2026-12-06T23:17:11.146085+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6084020,
+    "size": 6,
+    "name": "fcn.005cd5b4",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "6 bytes between two recorded library rows; whole sections of a linked archive, see the library row at 0x5cd5b4",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-25T00:25:31.560655+00:00"
       }
     ]
   },
@@ -28439,6 +28579,20 @@
         "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
         "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
         "changed_at": "2026-12-06T23:17:44.747151+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6084598,
+    "size": 6,
+    "name": "fcn.005cd7f6",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "6 bytes between two recorded library rows; whole sections of a linked archive, see the library row at 0x5cd7f6",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-25T00:25:43.683653+00:00"
       }
     ]
   },
@@ -28541,6 +28695,20 @@
     ]
   },
   {
+    "va": 6085031,
+    "size": 6,
+    "name": "fcn.005cd9a7",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "6 bytes between two recorded library rows; whole sections of a linked archive, see the library row at 0x5cd9a7",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-25T00:25:52.148181+00:00"
+      }
+    ]
+  },
+  {
     "va": 6085037,
     "size": 162,
     "name": "fcn.005cd9ad",
@@ -28565,6 +28733,20 @@
         "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
         "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
         "changed_at": "2026-12-06T23:20:01.672107+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6085212,
+    "size": 6,
+    "name": "fcn.005cda5c",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "6 bytes between two recorded library rows; whole sections of a linked archive, see the library row at 0x5cda5c",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-25T00:26:01.868275+00:00"
       }
     ]
   },
@@ -29578,6 +29760,20 @@
     "name": "fcn.005d4403"
   },
   {
+    "va": 6112493,
+    "size": 10,
+    "name": "fcn.005d44ed",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 10,
+        "reason": "10 bytes between two recorded library rows; whole sections of a linked archive, see the library row at 0x5d44ed",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-25T00:26:11.229366+00:00"
+      }
+    ]
+  },
+  {
     "va": 6112503,
     "size": 37,
     "name": "fcn.005d44f7"
@@ -29736,6 +29932,20 @@
     "name": "fcn.005d5967"
   },
   {
+    "va": 6118198,
+    "size": 1778,
+    "name": "fcn.005d5b36",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 1778,
+        "reason": "1778 bytes between two recorded library rows; whole sections of a linked archive, see the library row at 0x5d5b36",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-25T00:26:19.709888+00:00"
+      }
+    ]
+  },
+  {
     "va": 6119976,
     "size": 204,
     "name": "fcn.005d6228"
@@ -29781,6 +29991,20 @@
     "name": "fcn.005d6f62"
   },
   {
+    "va": 6123597,
+    "size": 457,
+    "name": "fcn.005d704d",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 457,
+        "reason": "457 bytes between two recorded library rows; whole sections of a linked archive, see the library row at 0x5d704d",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-25T00:26:28.269715+00:00"
+      }
+    ]
+  },
+  {
     "va": 6124054,
     "size": 768,
     "name": "fcn.005d7216"
@@ -29799,6 +30023,20 @@
     "va": 6127242,
     "size": 1672,
     "name": "fcn.005d7e8a"
+  },
+  {
+    "va": 6128914,
+    "size": 418,
+    "name": "fcn.005d8512",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 418,
+        "reason": "418 bytes between two recorded library rows; whole sections of a linked archive, see the library row at 0x5d8512",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-25T00:26:36.759347+00:00"
+      }
+    ]
   },
   {
     "va": 6129332,
@@ -30189,7 +30427,7 @@
   },
   {
     "va": 6136845,
-    "size": 24,
+    "size": 73,
     "name": "fcn.005da40d",
     "extent_history": [
       {
@@ -30198,6 +30436,27 @@
         "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
         "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
         "changed_at": "2026-12-06T23:27:24.793468+00:00"
+      },
+      {
+        "old_size": 24,
+        "new_size": 73,
+        "reason": "The entry at 0x5da425 is the rest of the library function at 0x5da40d: the archive body continues there",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-25T00:30:46.328841+00:00",
+        "merged": {
+          "va": 6136869,
+          "size": 49,
+          "name": "fcn.005da425",
+          "extent_history": [
+            {
+              "old_size": null,
+              "new_size": 49,
+              "reason": "49 bytes between two recorded library rows; whole sections of a linked archive, see the library row at 0x5da425",
+              "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+              "changed_at": "2026-12-25T00:26:44.761990+00:00"
+            }
+          ]
+        }
       }
     ]
   },
@@ -30726,7 +30985,7 @@
   },
   {
     "va": 6154000,
-    "size": 44,
+    "size": 56,
     "name": "fcn.005de710",
     "extent_history": [
       {
@@ -30735,6 +30994,27 @@
         "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
         "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
         "changed_at": "2026-12-06T23:33:22.432027+00:00"
+      },
+      {
+        "old_size": 44,
+        "new_size": 56,
+        "reason": "The entry at 0x5de73c is the rest of the library function at 0x5de710: the archive body continues there",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-25T00:30:52.001451+00:00",
+        "merged": {
+          "va": 6154044,
+          "size": 12,
+          "name": "fcn.005de73c",
+          "extent_history": [
+            {
+              "old_size": null,
+              "new_size": 12,
+              "reason": "12 bytes between two recorded library rows; whole sections of a linked archive, see the library row at 0x5de73c",
+              "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+              "changed_at": "2026-12-25T00:26:47.485887+00:00"
+            }
+          ]
+        }
       }
     ]
   },
@@ -30882,14 +31162,56 @@
     "name": "fcn.005e1357"
   },
   {
+    "va": 6165440,
+    "size": 6,
+    "name": "fcn.005e13c0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "6 bytes between two recorded library rows; whole sections of a linked archive, see the library row at 0x5e13c0",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-25T00:26:49.190827+00:00"
+      }
+    ]
+  },
+  {
     "va": 6165446,
     "size": 22,
     "name": "fcn.005e13c6"
   },
   {
+    "va": 6165468,
+    "size": 5,
+    "name": "fcn.005e13dc",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 5,
+        "reason": "5 bytes between two recorded library rows; whole sections of a linked archive, see the library row at 0x5e13dc",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-25T00:26:56.430437+00:00"
+      }
+    ]
+  },
+  {
     "va": 6165473,
     "size": 1043,
     "name": "fcn.005e13e1"
+  },
+  {
+    "va": 6166516,
+    "size": 5,
+    "name": "fcn.005e17f4",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 5,
+        "reason": "5 bytes between two recorded library rows; whole sections of a linked archive, see the library row at 0x5e17f4",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-25T00:27:04.786096+00:00"
+      }
+    ]
   },
   {
     "va": 6166521,
@@ -31669,6 +31991,20 @@
     "name": "fcn.005e6637"
   },
   {
+    "va": 6186575,
+    "size": 5,
+    "name": "fcn.005e664f",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 5,
+        "reason": "5 bytes between two recorded library rows; whole sections of a linked archive, see the library row at 0x5e664f",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-25T00:27:12.740729+00:00"
+      }
+    ]
+  },
+  {
     "va": 6186580,
     "size": 24,
     "name": "fcn.005e6654",
@@ -31973,6 +32309,20 @@
     "name": "fcn.005e82cd"
   },
   {
+    "va": 6194061,
+    "size": 5,
+    "name": "fcn.005e838d",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 5,
+        "reason": "5 bytes between two recorded library rows; whole sections of a linked archive, see the library row at 0x5e838d",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-25T00:27:21.211996+00:00"
+      }
+    ]
+  },
+  {
     "va": 6194066,
     "size": 371,
     "name": "fcn.005e8392"
@@ -32166,6 +32516,20 @@
         "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
         "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
         "changed_at": "2026-12-06T23:42:15.507908+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6201241,
+    "size": 78,
+    "name": "fcn.005e9f99",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 78,
+        "reason": "78 bytes between two recorded library rows; whole sections of a linked archive, see the library row at 0x5e9f99",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-25T00:27:29.664710+00:00"
       }
     ]
   },
@@ -32578,6 +32942,20 @@
     "va": 6210963,
     "size": 83,
     "name": "fcn.005ec593"
+  },
+  {
+    "va": 6211046,
+    "size": 5,
+    "name": "fcn.005ec5e6",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 5,
+        "reason": "5 bytes between two recorded library rows; whole sections of a linked archive, see the library row at 0x5ec5e6",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-25T00:27:38.258179+00:00"
+      }
+    ]
   },
   {
     "va": 6211051,
@@ -34626,7 +35004,7 @@
   },
   {
     "va": 6261006,
-    "size": 19,
+    "size": 26,
     "name": "fcn.005f890e",
     "extent_history": [
       {
@@ -34635,6 +35013,27 @@
         "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
         "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
         "changed_at": "2026-12-07T00:06:40.416105+00:00"
+      },
+      {
+        "old_size": 19,
+        "new_size": 26,
+        "reason": "The entry at 0x5f8921 is the rest of the library function at 0x5f890e: the archive body continues there",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-25T00:30:57.041733+00:00",
+        "merged": {
+          "va": 6261025,
+          "size": 7,
+          "name": "fcn.005f8921",
+          "extent_history": [
+            {
+              "old_size": null,
+              "new_size": 7,
+              "reason": "7 bytes between two recorded library rows; whole sections of a linked archive, see the library row at 0x5f8921",
+              "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+              "changed_at": "2026-12-25T00:27:47.313345+00:00"
+            }
+          ]
+        }
       }
     ]
   },
@@ -34762,7 +35161,7 @@
   },
   {
     "va": 6267200,
-    "size": 16,
+    "size": 88,
     "name": "fcn.005fa140",
     "extent_history": [
       {
@@ -34771,6 +35170,27 @@
         "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
         "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
         "changed_at": "2026-12-07T00:07:20.287126+00:00"
+      },
+      {
+        "old_size": 16,
+        "new_size": 88,
+        "reason": "The entry at 0x5fa150 is the rest of the library function at 0x5fa140: the archive body continues there",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-25T00:31:02.063164+00:00",
+        "merged": {
+          "va": 6267216,
+          "size": 72,
+          "name": "fcn.005fa150",
+          "extent_history": [
+            {
+              "old_size": null,
+              "new_size": 72,
+              "reason": "72 bytes between two recorded library rows; whole sections of a linked archive, see the library row at 0x5fa150",
+              "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+              "changed_at": "2026-12-25T00:27:50.016038+00:00"
+            }
+          ]
+        }
       }
     ]
   },
@@ -34810,9 +35230,37 @@
     "name": "fcn.005fae03"
   },
   {
+    "va": 6270478,
+    "size": 5,
+    "name": "fcn.005fae0e",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 5,
+        "reason": "5 bytes between two recorded library rows; whole sections of a linked archive, see the library row at 0x5fae0e",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-25T00:27:51.810865+00:00"
+      }
+    ]
+  },
+  {
     "va": 6270483,
     "size": 20,
     "name": "fcn.005fae13"
+  },
+  {
+    "va": 6270503,
+    "size": 4,
+    "name": "fcn.005fae27",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 4,
+        "reason": "4 bytes between two recorded library rows; whole sections of a linked archive, see the library row at 0x5fae27",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-25T00:27:58.706119+00:00"
+      }
+    ]
   },
   {
     "va": 6270507,
@@ -35661,6 +36109,20 @@
     "name": "fcn.0060425f"
   },
   {
+    "va": 6309152,
+    "size": 493,
+    "name": "fcn.00604520",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 493,
+        "reason": "493 bytes between two recorded library rows; whole sections of a linked archive, see the library row at 0x604520",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-25T00:28:06.579963+00:00"
+      }
+    ]
+  },
+  {
     "va": 6313376,
     "size": 39,
     "name": "fcn.006055a0",
@@ -35671,6 +36133,20 @@
         "reason": "Stock LIBCMT body located by rebrew library presence ends here; the bytes after it already lie inside the next inventory extent",
         "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
         "changed_at": "2026-12-07T00:42:53.605112+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6313415,
+    "size": 23,
+    "name": "fcn.006055c7",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 23,
+        "reason": "23 bytes between two recorded library rows; whole sections of a linked archive, see the library row at 0x6055c7",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-25T00:28:14.749723+00:00"
       }
     ]
   },
@@ -36218,7 +36694,7 @@
   },
   {
     "va": 6321679,
-    "size": 8,
+    "size": 111,
     "name": "fcn.0060760f",
     "extent_history": [
       {
@@ -36227,6 +36703,27 @@
         "reason": "German LIBCMT range inventory extent held several functions; `rebrew library presence` over the extracted LIBCMT stock objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan_cmt.py); remaining non-fill bytes keep their own extents",
         "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
         "changed_at": "2026-12-07T00:35:01.042260+00:00"
+      },
+      {
+        "old_size": 8,
+        "new_size": 111,
+        "reason": "The entry at 0x607617 is the rest of the library function at 0x60760f: the archive body continues there",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-25T00:31:07.072974+00:00",
+        "merged": {
+          "va": 6321687,
+          "size": 103,
+          "name": "fcn.00607617",
+          "extent_history": [
+            {
+              "old_size": null,
+              "new_size": 103,
+              "reason": "103 bytes between two recorded library rows; whole sections of a linked archive, see the library row at 0x607617",
+              "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+              "changed_at": "2026-12-25T00:28:23.246661+00:00"
+            }
+          ]
+        }
       }
     ]
   },
@@ -36516,6 +37013,20 @@
     "name": "fcn.006086d2"
   },
   {
+    "va": 6326022,
+    "size": 14,
+    "name": "fcn.00608706",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 14,
+        "reason": "14 bytes between two recorded library rows; whole sections of a linked archive, see the library row at 0x608706",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-25T00:28:25.887759+00:00"
+      }
+    ]
+  },
+  {
     "va": 6326036,
     "size": 79,
     "name": "fcn.00608714"
@@ -36627,8 +37138,31 @@
   },
   {
     "va": 6326926,
-    "size": 24,
-    "name": "fcn.00608a8e"
+    "size": 19,
+    "name": "fcn.00608a8e",
+    "extent_history": [
+      {
+        "old_size": 24,
+        "new_size": 19,
+        "reason": "__NLG_Notify is 19 bytes in exsup.obj; __NLG_Dispatch follows",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-25T00:33:15.131493+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6326945,
+    "size": 5,
+    "name": "fcn.00608aa1",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 5,
+        "reason": "__NLG_Dispatch, the last 5 bytes of exsup.obj",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-25T00:33:19.761227+00:00"
+      }
+    ]
   },
   {
     "va": 6326952,
@@ -36874,6 +37408,20 @@
         "reason": "Stock LIBCMT body located by rebrew library presence ends here; the bytes after it already lie inside the next inventory extent",
         "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
         "changed_at": "2026-12-07T00:43:30.919933+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6331611,
+    "size": 129,
+    "name": "fcn.00609cdb",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 129,
+        "reason": "129 bytes between two recorded library rows; whole sections of a linked archive, see the library row at 0x609cdb",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-25T00:28:42.396084+00:00"
       }
     ]
   },
@@ -37403,7 +37951,7 @@
   },
   {
     "va": 6341960,
-    "size": 31,
+    "size": 72,
     "name": "fcn.0060c548",
     "extent_history": [
       {
@@ -37412,6 +37960,34 @@
         "reason": "German LIBCMT range inventory extent held several functions; `rebrew library presence` over the extracted LIBCMT stock objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan_cmt.py); remaining non-fill bytes keep their own extents",
         "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
         "changed_at": "2026-12-07T00:36:56.194499+00:00"
+      },
+      {
+        "old_size": 31,
+        "new_size": 61,
+        "reason": "The entry at 0x60c567 is the rest of the library function at 0x60c548: the archive body continues there",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-25T00:31:11.993543+00:00",
+        "merged": {
+          "va": 6341991,
+          "size": 30,
+          "name": "fcn.0060c567",
+          "extent_history": [
+            {
+              "old_size": null,
+              "new_size": 30,
+              "reason": "30 bytes between two recorded library rows; whole sections of a linked archive, see the library row at 0x60c567",
+              "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+              "changed_at": "2026-12-25T00:28:50.269754+00:00"
+            }
+          ]
+        }
+      },
+      {
+        "old_size": 61,
+        "new_size": 72,
+        "reason": "___sbh_heap_init is 72 bytes in sbheap.obj and in both Gold clients",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-25T00:33:10.744896+00:00"
       }
     ]
   },
@@ -37493,6 +38069,20 @@
     "va": 6346419,
     "size": 169,
     "name": "fcn.0060d6b3"
+  },
+  {
+    "va": 6346588,
+    "size": 8,
+    "name": "fcn.0060d75c",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 8,
+        "reason": "8 bytes between two recorded library rows; whole sections of a linked archive, see the library row at 0x60d75c",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-25T00:28:52.985887+00:00"
+      }
+    ]
   },
   {
     "va": 6346596,
@@ -37626,7 +38216,7 @@
   },
   {
     "va": 6349296,
-    "size": 9,
+    "size": 137,
     "name": "fcn.0060e1f0",
     "extent_history": [
       {
@@ -37635,6 +38225,27 @@
         "reason": "German LIBCMT range inventory extent held several functions; `rebrew library presence` over the extracted LIBCMT stock objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan_cmt.py); remaining non-fill bytes keep their own extents",
         "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
         "changed_at": "2026-12-07T00:38:50.509198+00:00"
+      },
+      {
+        "old_size": 9,
+        "new_size": 137,
+        "reason": "The entry at 0x60e1f9 is the rest of the library function at 0x60e1f0: the archive body continues there",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-25T00:31:16.855235+00:00",
+        "merged": {
+          "va": 6349305,
+          "size": 128,
+          "name": "fcn.0060e1f9",
+          "extent_history": [
+            {
+              "old_size": null,
+              "new_size": 128,
+              "reason": "128 bytes between two recorded library rows; whole sections of a linked archive, see the library row at 0x60e1f9",
+              "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+              "changed_at": "2026-12-25T00:28:59.962860+00:00"
+            }
+          ]
+        }
       }
     ]
   },
@@ -38616,5 +39227,19 @@
     "va": 6373810,
     "size": 55,
     "name": "fcn.006141b2"
+  },
+  {
+    "va": 6373865,
+    "size": 32,
+    "name": "fcn.006141e9",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 32,
+        "reason": "32 bytes between two recorded library rows; whole sections of a linked archive, see the library row at 0x6141e9",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-25T00:29:03.159130+00:00"
+      }
+    ]
   }
 ]

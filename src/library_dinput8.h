@@ -4,3 +4,4 @@
 
 // DINPUT8 0x00605590 n/a DirectInput8Create
 // DINPUT8 0x0064d190 n/a DirectInput8Create
+// GOLDDETL 0x00604520 493 dinput8_sections_00604520

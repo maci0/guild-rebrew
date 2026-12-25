@@ -104613,6 +104613,20 @@
     ]
   },
   {
+    "va": 6205710,
+    "size": 3,
+    "name": "fcn.005eb10e",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 3,
+        "reason": "3 bytes between two recorded library rows; whole sections of a linked archive, see the library row at 0x5eb10e",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-25T00:20:20.296296+00:00"
+      }
+    ]
+  },
+  {
     "va": 6205713,
     "size": 93,
     "name": "fcn.005eb111",
@@ -104637,6 +104651,20 @@
         "reason": "GOLDTL 0x5eb111 bytes equal d3dxmath.obj section 82 c_D3DXVec3BaryCentric size 93 with no relocations; g_D3DXFastTableC slot 0x6ad720+0xcc holds this VA and the following bytes are four 8bc1c3 constructors",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-12-19T06:13:52.571283+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6205806,
+    "size": 12,
+    "name": "fcn.005eb16e",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 12,
+        "reason": "12 bytes between two recorded library rows; whole sections of a linked archive, see the library row at 0x5eb16e",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-25T00:20:28.935110+00:00"
       }
     ]
   },
@@ -105579,6 +105607,20 @@
         "reason": "GOLDTL 0x5ec5f2 inventory size 162 overruns the next init at 0x5ec66e; the first 124 bytes masked-match d3dxmath.obj section 248 c_D3DXMatrixRotationZ, and g_D3DXFastTableC slot 0x6ad720+0x80 holds 0x5ec5f2",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-12-19T06:05:20.509810+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6211182,
+    "size": 38,
+    "name": "fcn.005ec66e",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 38,
+        "reason": "38 bytes between two recorded library rows; whole sections of a linked archive, see the library row at 0x5ec66e",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-25T00:20:08.797067+00:00"
       }
     ]
   },

@@ -6,6 +6,7 @@
 // GOLD 0x005de62f 56 __cfltcvt_init
 // GOLD 0x005de668 39 __ftol
 // GOLD 0x005de68f 50 _fprintf
+// GOLD 0x005de6c1 185 libc_sections_005de6c1
 // GOLD 0x005de77a 10 _srand
 // GOLD 0x005de784 30 _rand
 // GOLD 0x005de7a2 82 _sprintf
@@ -35,7 +36,7 @@
 // GOLD 0x005def63 140 _fseek
 // GOLD 0x005defef 25 _ctime
 // GOLD 0x005df008 220 _time
-// GOLD 0x005df0f0 5 libc_sections_005df0f0
+// GOLD 0x005df0f0 16 libc_sections_005df0f0
 // GOLD 0x005df100 6 _strchr
 // GOLD 0x005df106 182 ___from_strstr_to_strchr
 // GOLD 0x005df1c0 n/a __alldiv
@@ -232,9 +233,11 @@
 // GOLD 0x005e73a2 436 _parse_cmdline
 // GOLD 0x005e7556 306 ___crtGetEnvironmentStringsA
 // GOLD 0x005e7688 32 __global_unwind2
+// GOLD 0x005e76a8 34 __unwind_handler
 // GOLD 0x005e76ca 148 __local_unwind2
 // GOLD 0x005e775e 19 __NLG_Notify
 // GOLD 0x005e7771 5 __NLG_Dispatch
+// GOLD 0x005e7778 8 libc_sections_005e7778
 // GOLD 0x005e7780 n/a __except_handler3
 // GOLD 0x005e7858 57 __FF_MSGBANNER
 // GOLD 0x005e7891 339 __NMSG_WRITE
@@ -281,6 +284,7 @@
 // GOLD 0x005e931b 428 __isindst
 // GOLD 0x005e94c7 320 _cvtdate
 // GOLD 0x005e9607 249 _gmtime
+// GOLD 0x005e9700 3 libc_sections_005e9700
 // GOLD 0x005e9703 17 __ismbblead
 // GOLD 0x005e9714 49 _x_ismbbtype
 // GOLD 0x005e9745 409 __setmbcp
@@ -351,7 +355,7 @@
 // GOLDDE 0x005dee13 140 _fseek
 // GOLDDE 0x005dee9f 25 _ctime
 // GOLDDE 0x005deeb8 220 _time
-// GOLDDE 0x005defa0 5 libc_sections_005defa0
+// GOLDDE 0x005defa0 16 libc_sections_005defa0
 // GOLDDE 0x005defb0 6 _strchr
 // GOLDDE 0x005defb6 182 ___from_strstr_to_strchr
 // GOLDDE 0x005df070 n/a __alldiv
@@ -551,6 +555,7 @@
 // GOLDDE 0x005e757a 148 __local_unwind2
 // GOLDDE 0x005e760e 19 __NLG_Notify
 // GOLDDE 0x005e7621 5 __NLG_Dispatch
+// GOLDDE 0x005e7628 8 libc_sections_005e7628
 // GOLDDE 0x005e7630 n/a __except_handler3
 // GOLDDE 0x005e7708 57 __FF_MSGBANNER
 // GOLDDE 0x005e7741 339 __NMSG_WRITE
@@ -597,6 +602,7 @@
 // GOLDDE 0x005e91cb 428 __isindst
 // GOLDDE 0x005e9377 320 _cvtdate
 // GOLDDE 0x005e94b7 249 _gmtime
+// GOLDDE 0x005e95b0 3 libc_sections_005e95b0
 // GOLDDE 0x005e95b3 17 __ismbblead
 // GOLDDE 0x005e95c4 49 _x_ismbbtype
 // GOLDDE 0x005e95f5 409 __setmbcp

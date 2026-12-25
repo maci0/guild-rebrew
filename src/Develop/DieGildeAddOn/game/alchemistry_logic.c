@@ -39,7 +39,7 @@ unsigned short gm_RandomMod(unsigned short n);
 #endif
 void gm_AddObjekt(int p1, int p2, int p3);
 int gm_LookupEntityRecordById(int);
-void gm_KillSpieler(unsigned int index, int param);
+void gm_KillSpieler(int index, int param);
 void* gm_NextEntityQueryMatch(void);
 
 /* 32 records at a 244-byte stride.  ahm_InitRandomEntity addresses them by raw
