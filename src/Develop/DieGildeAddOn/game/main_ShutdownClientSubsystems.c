@@ -7,7 +7,6 @@
 void m_ShutdownAllocator(void);
 
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
-extern void d3_ApplyGraphicsOptions(void);
 
 /* ADDRESS: GOLDDETL 0x0051ff90 */
 /* ADDRESS: GOLD 0x00531c80 */
@@ -43,5 +42,4 @@ void io_InitDirectInputMouse(HWND, int, int);
 void d3_SetTextureRootPath(int);
 void d3_SetAnimDir(int);
 
-extern void io_LoadIniSettings();
 #endif

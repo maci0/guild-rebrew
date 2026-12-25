@@ -1,8 +1,6 @@
+#include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/cutscene_record.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-#if defined(REBREW_GOLD)
-#endif
-#include "Develop/DieGildeAddOn/command/command.h"
 extern int gm_AllEntitiesControllable;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/client_types.h"
@@ -25,7 +23,6 @@ void he_FreeAction(char* e);
 int cut_GetBuildingCombatType(char* e);
 void* memset(void*, int, unsigned int);
 extern pos14_7f4c00 gm_GameTime;
-extern int gm_CurrentYear;
 /* ADDRESS: GOLDTL 0x0056bfd0 */
 /* ADDRESS: GOLDDETL 0x00551fd0 */
 /* ADDRESS: GOLD 0x00563c60 */

@@ -2,8 +2,6 @@
 #include "Develop/DieGildeAddOn/loadsave/dynamic_entity_save.h"
 int d2_BuildPersonStatusDesc(void* sel);
 int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
-int d2_BuildPersonStatusDesc(void* sel);
-int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
 
 /* ADDRESS: GOLD 0x005bfee0 */
 /* ADDRESS: GOLDTL 0x005cc100 */

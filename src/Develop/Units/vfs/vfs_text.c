@@ -22,12 +22,10 @@ extern char txt_TextRecords[][0x50];
 /* clang-format off */
 #include "Develop/Units/vfs/txt_text_entries.h"
 extern int txt_FindTextBank(const char* name);
-extern int txt_FindTextBank(const char* name);
 /* clang-format on */
 typedef struct VFS_DIR VFS_DIR;
 extern VFS_DIR* vfs_RootDir;
 
-int txt_FindTextBank(const char* name);
 void* vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
 void vfs_fseek(void* f, int off, int whence);
 int vfs_ReadData(char* buf, int size, int count, char* f);

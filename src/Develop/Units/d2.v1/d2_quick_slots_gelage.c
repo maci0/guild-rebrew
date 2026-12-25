@@ -50,8 +50,6 @@ extern pos14_7f4c00 gm_GameTime;
 /* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
-extern char s_6ac738[];
-extern char s_6ac730[];
 
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);

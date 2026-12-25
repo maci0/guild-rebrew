@@ -46,8 +46,6 @@ extern char str_empty[];
 
 void d2_SetFormTextures(int, char*, char*);
 void d3_ApplyObjectAnimation(Model*, char*, int);
-void d2_SetFormTextures(int, char*, char*);
-void d3_ApplyObjectAnimation(Model*, char*, int);
 void d2_HandleBookPageButton(Book*);
 void* sb_PlayVoice(char*, const char*, int, int, int, int, int);
 

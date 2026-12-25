@@ -20,7 +20,6 @@ extern char* d2_SelectedBuilding;
 extern int d2_ScratchEntityUiFlags;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "game_player.h"
-extern char s_6a3004[];
 int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
 char* gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2);
 unsigned short* gm_NextEntityQueryMatch(void);
@@ -334,7 +333,6 @@ extern char* d2_SelectedBuilding;
 extern int d2_ScratchEntityUiFlags;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "game_player.h"
-extern char s_6a3004[];
 int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
 char* gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2);
 unsigned short* gm_NextEntityQueryMatch(void);

@@ -51,11 +51,6 @@ typedef struct Slot21c {
 
 extern pos14_7f4c00 gm_GameTime;
 extern Slot21c gm_EntitySlotTable[];
-extern int d3snd_CartSampleBank;
-extern char* d2_VisitedBuilding;
-extern char* d2_InteriorBuilding;
-extern unsigned char gm_ActiveTownIndex;
-extern unsigned short* gm_CityEntity;
 
 char* gm_StartFilteredEntitySearch(int, ...);
 OBJECT_INSTANCE* gm_FindRecordById(int);

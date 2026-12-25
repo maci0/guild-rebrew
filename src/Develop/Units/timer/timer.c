@@ -75,13 +75,8 @@ int hst_CommandlineErrorFlag;
 /* ADDRESS: GOLDTL 0x0042dcd0 */
 /* ADDRESS: GOLDDETL 0x00427aa0 */
 /* ADDRESS: GOLDDE 0x0042e7b0 */
-void __stdcall tb_TimerCallback(
-	unsigned int id,
-	unsigned int msg,
-	unsigned long user,
-	unsigned long dw1,
-	unsigned long dw2
-)
+void CALLBACK
+tb_TimerCallback(unsigned int id, unsigned int msg, unsigned long user, unsigned long dw1, unsigned long dw2)
 {
 	int i;
 	int tick;

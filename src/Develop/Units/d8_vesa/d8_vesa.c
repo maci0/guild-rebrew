@@ -345,7 +345,7 @@ int d3_EnumerateDisplayAdapters(unsigned int minWidth, unsigned int minHeight, u
 					i2--;
 				}
 			}
-			qsort((void*) MODES, MODECOUNT, 0x10, (int(__cdecl*)(const void*, const void*)) d3_CompareDisplayModes);
+			qsort((void*) MODES, MODECOUNT, 0x10, (int (*)(const void*, const void*)) d3_CompareDisplayModes);
 			i++;
 		} while (i < ADAPTERCOUNT);
 	}

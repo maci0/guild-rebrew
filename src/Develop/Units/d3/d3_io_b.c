@@ -240,8 +240,6 @@ int vfs_ReadData(char* buf, int size, int count, char* stream);
 #if !defined(REBREW_GOLD)
 int vfs_ReadDwordTL(void* stream, void* dst);
 #endif
-extern float flt_neg_1e10;
-extern float flt_255_0;
 void ReportMessage(const char*);
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)

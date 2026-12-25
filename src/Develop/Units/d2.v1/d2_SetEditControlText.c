@@ -23,7 +23,6 @@ extern char* d2_Controls;
 #endif
 
 int d2_MeasureTextWidth(const char* text, int font);
-int d2_MeasureTextWidth(const char* text, int font);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00473b20 */

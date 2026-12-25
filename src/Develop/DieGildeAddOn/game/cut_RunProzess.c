@@ -85,7 +85,6 @@ typedef struct TrialLaw {
 #define max(a, b) ((a) > (b) ? (a) : (b))
 #define min(a, b) ((a) < (b) ? (a) : (b))
 
-extern char gm_EntityIdField[];
 static char str_N[] = "$N";
 extern char str_dollar_C[];
 

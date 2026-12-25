@@ -11,7 +11,6 @@ extern unsigned short gm_LocalPlayerSlot;
 
 #include <stdio.h>
 extern char gm_EntityIdField[];
-extern char gm_EntitySlotTable[];
 extern char cut_ParticipantSlots[];
 extern char str_empty[];
 

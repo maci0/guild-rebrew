@@ -33,8 +33,6 @@ typedef struct {
 	unsigned int biClrImportant;
 } BmpInfoHeader;
 
-extern const unsigned int vfs_Crc32Table[];
-extern char vfs_ConfigLineBuffer[];
 VFS_FILE* vfs_LookupPath(char*, VFS_DIR*, VFS_DIR**);
 char* vfs_fgets(char* buf, int size, void* f);
 int vfs_ReadData(char* buf, int size, int count, char* stream);

@@ -852,7 +852,6 @@ struct Figure;
 #endif
 
 unsigned short* gm_QueryEntities(int, int, int, ...);
-extern int ls_NetworkSaveRequest;
 extern char* txt_TextEntries[];
 ushort gm_AllocSpieler(uint, int, int, ushort, int, uint, uint, uint);
 char* gm_AllocGebaeude(uchar, unsigned short);
@@ -865,7 +864,6 @@ ushort* sim_StartEntityQueryByType(uchar*);
 int* gm_GetEquippedCombatGear(int);
 int sim_PriorityUpdate(char*, char*);
 int ahm_ResetEntityState(char*);
-extern int gm_eval_SlotVoll(char*, int, int);
 int gm_ChangePlayerIdentityImpl(int, int);
 int gm_GetStorageSlotCapacity(char*, int);
 int gm_RemoveObjectWrapper(int, uint);
@@ -927,10 +925,6 @@ int cm_ExAllocGraveyardWorker();
 int cm_ExAllocAlchemist();
 int cm_ExSimSpecialAction();
 
-#if defined(REBREW_SERVERDE)
-extern int nt_Socket;
-#endif
-
 #if !defined(REBREW_LEGACY_SERVER_LAYOUT)
 void cm_RequestSysMessage(char kind, char* data);
 extern void main_RunGameLoop(int skipBuildingInit);
@@ -938,17 +932,12 @@ int gm_CompareGameTime(pos14_7f4c00* first_time, pos14_7f4c00* second_time);
 #endif
 
 #if !defined(REBREW_SERVER)
-extern unsigned int cm_NextLocalTickDeadline;
-extern int cm_LastRequCount;
 void main_ExitToFrameHandler(int);
 int gm_FindAndReserveEntity(int a, int b, int c);
 void* gm_FindAvailableResidence(int a, int b);
-extern ENTITY_SLOT* gm_LookupEntityRecordIn32SlotTable(int id);
-extern int cm_PolledCommandCount;
 int cm_PollCommandQueue(void);
 void gm_KillSpieler(int entity_id, int flag);
 #endif
-extern void* gm_SearchTable67(int);
 
 #if !defined(REBREW_SERVER)
 int gm_CheckEntityType(char*);
@@ -958,10 +947,6 @@ int d2_IsPrivilegeMessageEnabled(int);
 void* evt_FindScriptById(int);
 int evt_RequestScriptExit(char*);
 CUTSCENE_RECORD* cut_FindCutsceneById(int id);
-extern int g_633444;
-extern int g_6f0748;
-extern unsigned char* g_7e3f30;
-extern signed char g_76fa60[];
 void d3_SelectSceneContext(int a, int b);
 char* ch_CreateAction(char*, int, ...);
 int ch_FindCharacterByName(void* name);
@@ -974,11 +959,7 @@ int d3_GetContextIndex(int);
 char* ch_UseGate(char*, char*, char*, int, int, int);
 char* d3_FindSceneObjectByPtrOrName(char*, int, int, char*);
 /* tp_ch_PathGrid is a byte array of 0x3dc-byte (GOLD 0x3e0) scene-context slots; slot k is at byte offset k*stride*4, not a char* array. */
-extern char tp_ch_PathGrid[];
 int ch_QueuePlayAnimation(int, char*, int);
-extern void* vfs_RootDir;
-extern char d3_CurrentSeason;
-extern float d3_UnitAxisVectors[3];
 #endif
 void gm_SetBuildingWorkerLimits(uchar*);
 
@@ -999,11 +980,9 @@ char d3_TraverseSceneObjects(char*, char*, unsigned int, void (*)(char*));
 void d3_VisitSceneObjects(int a, int b, int c, int d, void* out);
 void gm_UpdateBuildingSmokeEffect(char*);
 char* gm_FindBuildingPrimarySlot(ushort*);
-extern char str_empty[];
 char* d3_CreateSceneModelObject(int, float*, float*, char*);
 void gm_UpdateCityEconomyStats(void*);
 void gm_UpdateResidenceOwnerDecor(unsigned char*);
-extern char lb_QuickChatBuffer[];
 void ch_AssignHeadIcon(unsigned short*);
 int* gm_FindOrCreateEntitySlot(char*, char*);
 void he_NotifyPlotSlotPurchase(ENTITY_SLOT*, ENTITY_SLOT*, int, int);
@@ -1022,7 +1001,6 @@ unsigned int gv_ExtendProductionTime(uint32_t*);
 uint ahm_ExAllocAlchemist(void*);
 int ahm_ApplyColorComponent(char*, char*);
 int ahm_AllocateEntitySlot(int obj, int tgt, int src);
-extern char g_774988[];
 extern int cm_NextCrimeId;
 int cm_ChkMoveCredits();
 int cm_ChkSellObjekt();
@@ -1132,14 +1110,10 @@ void ahm_ClampFloatValue(void*, void*);
 #if !defined(REBREW_SERVER)
 char* he_CreateEventFromRequest(CM_EVENT_REQUEST*);
 HE_ACTION* he_StartHandlungSearch(int, ...);
-extern pos14_7f4c00 gm_SyncGameTime;
-extern unsigned char gm_PlayerCount;
-extern signed char gm_SelectedMissionIndex;
 int tb_IsCallbackPaused(void* fn);
 int tb_SetCallbackPaused(void* fn, int flag);
 void d3sm_Rebuild(int a, int b);
 void d2_ShowStatusBanner(char* a);
-extern char ls_NetSavePeerChecksums[];
 void gm_IncrementMissionActionCount(char*, int);
 void gm_AddNeighborhoodLawEffect(int, char, unsigned int*, unsigned int*);
 void cm_CrimeGridCellToWorld(unsigned int, unsigned int, Area*);
@@ -1147,17 +1121,13 @@ HE_ACTION* he_fn_Handlung(void);
 void he_NotifyCrimeRecorded(char*, char*);
 /* Execution handler: resolves a building by ID, deallocates its contents with gm_FreeGebaeude and
  * removes it from the game world. */
-extern char* d2_SelectedBuilding;
 void lc_GetBauplatzPrefix(int id, char* dst);
 int lc_GetGebaeudeBauplatz(char* name, void* p);
 int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg);
-extern char g_75dca0[];
-extern char g_7e1ae0[];
 #endif
 
 #if defined(REBREW_GOLD)
 /* game_data.h declares this for the other clients only. */
-extern char gm_InWorldHud;
 void d3_UpdateObjectLighting(char*);
 #endif
 
@@ -1181,28 +1151,10 @@ int cm_ExKillSpieler(int cmd);
 int cm_GetBuildingStatCount(uchar* cmd);
 #endif
 
-#if !defined(REBREW_SERVERDE)
-extern unsigned char ahm_AvatarTable[0x1e84];
-#endif
-
-#if defined(REBREW_SERVERDE)
-extern unsigned char ahm_AvatarTable[0x1e80];
-#endif
-extern unsigned char ahm_CombatActionRecords[920];
-extern float cut_CombatDamageScale;
-extern int cut_CombatActive;
-extern dispatch_fn cm_CommandChainHandlerTable[106];
 extern int (*cm_CommandDispatchTable[106])(unsigned char* pkt, int param);
-extern int cm_SimulationTickIntervalMs;
 
 #if !defined(REBREW_LEGACY_SERVER_LAYOUT)
-extern unsigned int cm_CommandSyncEnd;
-extern unsigned int cm_LoadBufSize;
-extern int cm_StagedRawPacketLen;
-extern int* cm_SecondaryPacketSource;
 extern char* cm_LoadBuf;
-extern unsigned int cm_CommandSyncStart;
-extern unsigned int cm_LoadBufOffset;
 #endif
 
 #if !defined(REBREW_SERVER)
@@ -5180,8 +5132,6 @@ int gv_CanHireGraveyardWorker(unsigned char* building, int* count)
 #include <math.h>
 #include <stdlib.h>
 
-extern float gv_GraveOwnerShare[];
-
 int gm_CalcPersonWealth(unsigned short raw_idx);
 int gm_AmountToUnits(int a, unsigned char k);
 int gm_ConvertUnitsToAmount(int a, unsigned char k);
@@ -5219,8 +5169,6 @@ int gv_CalcGravePrice(int handle, unsigned char value, int mode, int flag, int* 
 #if defined(REBREW_SERVERDE)
 #undef gm_ConvertUnitsToAmount
 #endif
-
-extern float gv_GraveOwnerShare[];
 
 #ifndef REBREW_SERVERDE
 #include "Develop/DieGildeAddOn/game/spiel.h"
@@ -5331,10 +5279,6 @@ int gv_FindEntityGraveSlot(int entity, unsigned char** out_building, void** out_
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 
-void* gv_FindSlotEntryFiltered(void* argument, void* record, void* prev, void* filter, int mask);
-#endif
-#ifdef REBREW_GOLD
-extern unsigned char* lpGebaeudeINST;
 #endif
 
 int gv_FindEntityGraveyardSlot(int entity, unsigned char** out1, void** out2)
@@ -5371,7 +5315,6 @@ unsigned short* gm_QueryEntities(int container, int arg_count, int first_arg, ..
 #else
 extern char* gm_CityEntity;
 
-int gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2, int filter_word_3);
 unsigned char* gv_FindSlotEntryFiltered(int a, char* e, unsigned char* prev, void* filter, int mask);
 int gm_IsSlotEntryValid(void);
 #endif
@@ -5412,8 +5355,6 @@ unsigned char* gv_FindLowestCostSlot(BUILDING_RECORD* building, unsigned char li
 #define MINV(a, b) (((a) < (b)) ? (a) : (b))
 
 double log10(double x);
-int gm_AmountToUnits(int a, unsigned char k);
-int gm_ConvertUnitsToAmount(int a, unsigned char k);
 
 int gm_CalcScaledWealthValue(unsigned short* e)
 {

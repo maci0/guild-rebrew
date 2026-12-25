@@ -210,19 +210,6 @@ HRESULT __stdcall DirectInput8Create(HINSTANCE hinst, DWORD version, const void*
 #if defined(REBREW_GOLD)
 extern int io_GoldMouseAcquireFlags;
 extern short g_14673e4;
-extern char g_5f33f8[];
-extern char g_5f33d8[];
-extern char g_5f33b8[];
-extern char g_5f3398[];
-extern char g_5f3380[];
-extern char g_5f335c[];
-extern char g_5f3330[];
-extern char g_5f32fc[];
-extern char g_5f32d0[];
-extern char g_5f32b0[];
-extern char g_5f3294[];
-extern char g_5f3274[];
-extern char g_5f3254[];
 #endif
 extern int io_LeftClickDownTick;
 extern int io_ClickOriginX;
@@ -265,7 +252,6 @@ extern int g_146735c;
 extern short g_1467380;
 extern short g_1467382;
 extern int g_14673a8;
-extern int g_14673a8_as_int;
 extern short g_14673e0;
 extern short g_14673e2;
 extern short g_14673e6;
@@ -325,10 +311,6 @@ extern int g_6b5c84;
 extern int io_PolledLeftButtonPressed;
 extern int io_PolledRightButtonPressed;
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-extern short g_14cf900;
-extern short g_14ce8c0;
-#endif
 int io_MouseSensitivityLevel = 512;
 int io_MouseRightBound = 790;
 int io_MouseBottomBound = 599;

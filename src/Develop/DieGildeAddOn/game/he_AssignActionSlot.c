@@ -17,7 +17,6 @@ extern pos14_7f4c00 gm_GameTime;
 extern char d3_Universes[];
 extern float gm_BuildingOpenHours[];
 extern float gm_BuildingCloseHours[];
-extern char gm_EntitySlotTable[];
 
 extern void he_FreeAction(char*);
 extern int cm_SendSetHE(char, char*);

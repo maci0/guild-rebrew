@@ -32,7 +32,6 @@ void d2_RenderAllElements(void);
 int d2_UnlockSurface(void* obj);
 void dd_PresentDrawingBuffer(void);
 void msx_ReacquireAllWaveDrivers(int window, int message);
-void msx_ReacquireWaveDriver(int* audio, int window, unsigned int message);
 int io_AcquireKeyboard(int acquire);
 int io_AcquireMouse(int enable);
 int msx_ReleaseAllDrivers(void);

@@ -2,17 +2,13 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/Units/vfs/txt_text_ids.h"
 #include "Develop/client_types.h"
 
 #include <string.h>
-extern char str_empty;
-#include "Develop/DieGildeAddOn/game/game_data.h"
-#if defined(REBREW_GOLD)
-extern unsigned short gm_GameTimeHour;
-#endif
-#include "Develop/Units/vfs/txt_text_ids.h"
 extern pos14_7f4c00 gm_GameTime;
 
 /* Out-parameter block of the einbrecher search helper at 0x55be70. */

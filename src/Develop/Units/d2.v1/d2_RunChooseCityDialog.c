@@ -315,7 +315,6 @@ typedef struct {
 int vfs_ListFilesByExtension(char*, char*, CITY_MAP_FILE_SLOT*);
 int vfs_Tfopen(char*, char*, int);
 int d2_InitHudPanels(int, char*);
-int ls_LoadSavegameHeader(void*, char*);
 void CloseVfsStream(int);
 char* d3_SpawnCityMapMarker(char*);
 int txt_FindEntryIndex(char*);

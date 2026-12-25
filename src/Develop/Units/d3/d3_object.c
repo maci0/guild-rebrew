@@ -5,8 +5,6 @@
 #include "d3_camera.h"
 #include "d3_float_to_int.h"
 extern char d3_ClipVertices[];
-extern unsigned int d3_ClipInputCount;
-extern unsigned int d3_ClipOutputCount;
 
 typedef struct D3_RELEASE_COL {
 	unsigned char a;

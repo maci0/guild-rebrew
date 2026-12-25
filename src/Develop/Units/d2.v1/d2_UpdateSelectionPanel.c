@@ -37,8 +37,6 @@ extern int d2_InfoPanelTradeRouteBtnId;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern unsigned char* d2_SelectedBuilding;
 extern int* d2_SelectedItem;
-#ifndef REBREW_GOLD
-#endif
 
 int gm_GetEntityMood(char* a);
 void d2_SetForm(int h, int mode);
@@ -60,10 +58,6 @@ char* gm_NextEntityQueryMatch(void);
 int gm_GetMsgField(int a, int b);
 int sprintf(char* buf, const char* fmt, ...);
 #include "Develop/DieGildeAddOn/game/client_data.h"
-extern int d2_DialogButtonAction;
-extern int main_LoopFlags;
-extern int d2_SelectedPerson;
-extern int d2_CurrentWindowId;
 extern char str_dollar_C[];
 extern int d2_CurrentElementId;
 extern int d2_InfoPanelFormId;

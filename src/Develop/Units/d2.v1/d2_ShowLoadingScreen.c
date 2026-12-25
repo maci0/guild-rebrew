@@ -73,8 +73,6 @@ extern int d2_GoldDirtyMinY;
 #define d2_DirtyMinX d2_GoldDirtyMinX
 #define d2_DirtyMaxY d2_GoldDirtyMaxY
 #define d2_DirtyMinY d2_GoldDirtyMinY
-extern char g_625288[];
-extern char g_625274[];
 extern int d2_GoldLoadingScreenFormId;
 typedef struct {
 	int image;

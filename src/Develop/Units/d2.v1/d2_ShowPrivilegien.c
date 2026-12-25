@@ -34,7 +34,6 @@ typedef struct Slot {
 } Slot;
 /* SIZE 0x2f4 */
 
-extern char str_dollar_A[];
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_player.h"
 /* clang-format on */
@@ -65,7 +64,6 @@ int main_RunFrameLoop(void*, int);
 extern GOLD_GUI_WINDOW d2_Windows[];
 extern char* txt_TextEntries[];
 /* clang-format on */
-extern char str_dollar_A[3];
 #if defined(REBREW_GOLD)
 /* clang-format off */
 #include "Develop/Units/d2.v1/gold_window.h"
