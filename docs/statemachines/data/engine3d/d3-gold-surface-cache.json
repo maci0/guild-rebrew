@@ -6,7 +6,7 @@
   "subsystem": "engine3d",
   "kind": "lifecycle",
   "summary": "GOLD only. A pool of 20-byte slots keeps the Direct3D surfaces of released * render textures (floor tiles) so a new texture of the same width and format can take them instead of creating new ones. Released surfaces are stored in the first free slot, or in place of the oldest slot when the pool is full; a request takes a matching slot or creates a new surface. The pool is created by d3_InitTextures and emptied by d3_ReleaseAllRenderTextures.",
-  "stateVar": "g_fb907c (slots in use) against g_fb9080 (capacity)",
+  "stateVar": "d3_SurfaceCacheUsed (slots in use) against d3_SurfaceCacheCapacity (capacity)",
   "sources": [
     {
       "function": "d3_InitSurfaceCache",
@@ -62,7 +62,7 @@
       "type": "int",
       "init": 0,
       "min": 0,
-      "doc": "Slots holding a cached surface (g_fb907c)."
+      "doc": "Slots holding a cached surface (d3_SurfaceCacheUsed)."
     },
     {
       "name": "capacity",
@@ -70,7 +70,7 @@
       "type": "int",
       "init": 4,
       "min": 0,
-      "doc": "Number of slots, the mode argument passed by d3_InitTextures (g_fb9080)."
+      "doc": "Number of slots, the mode argument passed by d3_InitTextures (d3_SurfaceCacheCapacity)."
     },
     {
       "name": "older_slot",
