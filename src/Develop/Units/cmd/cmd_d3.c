@@ -2522,51 +2522,6 @@ int SetParticlePos(char** a, int* x, int* y, int* z)
 }
 
 #if defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
-#define CreateObject ((void (*)()) CreateObject)
-#endif
-#if defined(REBREW_GOLD)
-#define ecmd_KillParticle ((void (*)(void)) ecmd_KillParticle)
-#endif
-#if defined(REBREW_GOLD)
-#define ecmd_SetBlocked ((void (*)(void)) ecmd_SetBlocked)
-#endif
-#if defined(REBREW_GOLD)
-#define ecmd_SetTransient ((void (*)(void)) ecmd_SetTransient)
-#endif
-#if defined(REBREW_GOLD)
-#define ecmd_KillEmitter ((void (*)(void)) ecmd_KillEmitter)
-#endif
-#if defined(REBREW_GOLD)
-#define evt_SetEmitterDirection ((void (*)(void)) evt_SetEmitterDirection)
-#endif
-#if defined(REBREW_GOLD)
-#define SetEmitterSize ((void (*)(void)) SetEmitterSize)
-#endif
-#if defined(REBREW_GOLD)
-#define d3_UpdateParticleTimeAndAlpha ((void (*)(void)) d3_UpdateParticleTimeAndAlpha)
-#endif
-#if defined(REBREW_GOLD)
-#define evt_SetEmitterColor ((void (*)(void)) evt_SetEmitterColor)
-#endif
-#if defined(REBREW_GOLD)
-#define evt_SetEmitterFlags ((void (*)(void)) evt_SetEmitterFlags)
-#endif
-#if defined(REBREW_GOLD)
-#define evt_SetEmitterInitFill ((void (*)(void)) evt_SetEmitterInitFill)
-#endif
-#if defined(REBREW_GOLD)
-#define evt_SetEmitterRebirthFill ((void (*)(void)) evt_SetEmitterRebirthFill)
-#endif
-#if defined(REBREW_GOLD)
-#define evt_SetEmitterTriggerOnce ((void (*)(void)) evt_SetEmitterTriggerOnce)
-#endif
-#if defined(REBREW_GOLD)
-#define d3_TriggerEmitter ((void (*)(void)) d3_TriggerEmitter)
-#endif
-/* 62 straight-line evt_ImportCommand calls: name string, handler address, then the
- * argument list. DATA TODO: the name strings
- * (0x5f2cc0..0x5f30f8) and handlers (0x40d680..0x40f8f0) are raw addresses. */
 /* ADDRESS: GOLD 0x0040f960 */
 /* ADDRESS: GOLDDE 0x0040f960 */
 void evt_RegisterSceneCommands(void)
@@ -2634,61 +2589,10 @@ void evt_RegisterSceneCommands(void)
 	evt_ImportCommand("SetParticlePos", (void*) SetParticlePos, 1, 4, 1, 1, 1, 1);
 	evt_ImportCommand("SelectAllTextureSets", (void*) SelectAllTextureSets, 1, 2, 6, 1);
 }
-#if defined(REBREW_GOLD)
-#undef d3_TriggerEmitter
-#endif
-#if defined(REBREW_GOLD)
-#undef evt_SetEmitterTriggerOnce
-#endif
-#if defined(REBREW_GOLD)
-#undef evt_SetEmitterRebirthFill
-#endif
-#if defined(REBREW_GOLD)
-#undef evt_SetEmitterInitFill
-#endif
-#if defined(REBREW_GOLD)
-#undef evt_SetEmitterFlags
-#endif
-#if defined(REBREW_GOLD)
-#undef evt_SetEmitterColor
-#endif
-#if defined(REBREW_GOLD)
-#undef d3_UpdateParticleTimeAndAlpha
-#endif
-#if defined(REBREW_GOLD)
-#undef SetEmitterSize
-#endif
-#if defined(REBREW_GOLD)
-#undef evt_SetEmitterDirection
-#endif
-#if defined(REBREW_GOLD)
-#undef ecmd_KillEmitter
-#endif
-#if defined(REBREW_GOLD)
-#undef ecmd_SetTransient
-#endif
-#if defined(REBREW_GOLD)
-#undef ecmd_SetBlocked
-#endif
-#if defined(REBREW_GOLD)
-#undef ecmd_KillParticle
-#endif
-#if defined(REBREW_GOLD)
-#undef CreateObject
-#endif
 
 #endif
 
 #if !defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
-#define CreateObject ((void (*)()) CreateObject)
-#endif
-#if defined(REBREW_GOLD)
-#define ecmd_KillParticle ((void (*)(void)) ecmd_KillParticle)
-#endif
-#if !defined(REBREW_GOLD)
-#define CreateObject ((void (*)(void)) CreateObject)
-#endif
 /* Register every script command handled by this module. */
 /* ADDRESS: GOLDTL 0x00410870 */
 /* ADDRESS: GOLDDETL 0x0040f670 */
@@ -2757,14 +2661,5 @@ void evt_RegisterSceneCommands(void)
 	evt_ImportCommand("SetParticlePos", (void*) SetParticlePos, 1, 4, 1, 1, 1, 1);
 	evt_ImportCommand("SelectAllTextureSets", (void*) SelectAllTextureSets, 1, 2, 6, 1);
 }
-#if !defined(REBREW_GOLD)
-#undef CreateObject
-#endif
-#if defined(REBREW_GOLD)
-#undef ecmd_KillParticle
-#endif
-#if defined(REBREW_GOLD)
-#undef CreateObject
-#endif
 
 #endif
