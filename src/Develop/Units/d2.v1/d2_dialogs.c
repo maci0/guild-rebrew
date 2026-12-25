@@ -2132,7 +2132,7 @@ unsigned int d2_CollectHostilePersonList(char* a0, int maxCount, char* a2, unsig
 		count = maxCount;
 	}
 	for (i = 0; i < count; i++) {
-		d2_BuildPersonStatusDesc((DLG_11_Sel*) a2 + i * 0x38);
+		d2_BuildPersonStatusDesc((DLG_11_Sel*) (a2 + i * 0x38));
 		*(int*) (a2 + i * 0x38 + 0x30) =
 			gm_MatchesTargetFilter(*(unsigned short*) a0, *(unsigned short*) *(int*) (a2 + i * 0x38), a3, 0);
 	}
@@ -3547,7 +3547,7 @@ int d2_OpenTargetPicker(char* query, int titleTextId, int unused, void* callback
 #define CANDIDATE_SLOTS gm_EntitySlotTable
 #endif
 
-void d2_ShowAmtInfo(int);
+void d2_ShowAmtInfo(int, int);
 
 typedef struct {
 	int candidateEntity;
@@ -3796,7 +3796,7 @@ void d2_RunAmtCandidatesDialog(int office)
 						hasSelection = 0;
 					}
 					d2_SetFormVisibility(formId, 0);
-					d2_ShowAmtInfo(candidates[i].text);
+					d2_ShowAmtInfo(candidates[i].text, (int) candidateEntity);
 					d2_SetFormVisibility(formId, 1);
 				}
 			setagain1:
@@ -3819,7 +3819,7 @@ void d2_RunAmtCandidatesDialog(int office)
 
 /* ADDRESS: GOLDDETL 0x005af820 */
 /* ADDRESS: GOLDDE 0x005c1a80 */
-void d2_ShowAmtInfo(int k)
+void d2_ShowAmtInfo(int k, int unused)
 {
 	int h;
 
@@ -4932,7 +4932,7 @@ void d2_RunProdSettingsDialog(int building, unsigned short* actor)
 			production_flag_control_ids,
 			(unsigned char*) building,
 			*actor,
-			*(Ce800Config*) &actor_config,
+			*(Ce800Config*) actor_config,
 			&scale_gauge_id,
 			(int) production_settings
 		);
@@ -9240,7 +9240,7 @@ int d2_ShowBecircenDialog(unsigned short* target)
 	u8 v;
 
 	result = 0;
-	v = *(u8*) (g_slot_table + 540 * *(u16*) gm_LocalPlayerSlot + 9);
+	v = *(u8*) (g_slot_table + 540 * *(u16*) &gm_LocalPlayerSlot + 9);
 	if (v == *(u8*) ((char*) target + 9)) {
 		if (v == 0) {
 			io_FormatTextBuffer(buf, 0x1db1, 0x1db2);
@@ -9262,15 +9262,15 @@ int d2_ShowBecircenDialog(unsigned short* target)
 		if (d2_DialogButtonAction != -1) {
 			if (d2_DialogButtonAction == BECIRCEN_ACCEPT) {
 				player = d2_GetControlValue(wnd);
-				if (d2_CheckActionBlocker((void*) (g_slot_table + 540 * *(u16*) gm_LocalPlayerSlot), player) != 0) {
+				if (d2_CheckActionBlocker((void*) (g_slot_table + 540 * *(u16*) &gm_LocalPlayerSlot), player) != 0) {
 					t = gm_CalcBecircenFavor(
-						(void*) (g_slot_table + 540 * *(u16*) gm_LocalPlayerSlot),
+						(void*) (g_slot_table + 540 * *(u16*) &gm_LocalPlayerSlot),
 						(int) target,
 						player
 					);
-					cm_RequestModifyHealth(*(int*) (g_slot_table + 540 * *(u16*) gm_LocalPlayerSlot + 4), -player);
+					cm_RequestModifyHealth(*(int*) (g_slot_table + 540 * *(u16*) &gm_LocalPlayerSlot + 4), -player);
 					cm_RequestCopyEntityData(
-						*(int*) (g_slot_table + 540 * *(u16*) gm_LocalPlayerSlot + 4),
+						*(int*) (g_slot_table + 540 * *(u16*) &gm_LocalPlayerSlot + 4),
 						*(int*) ((char*) target + 4),
 						t,
 						1

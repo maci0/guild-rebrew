@@ -1450,23 +1450,9 @@ GOLD 0x00561cc0 he_actions.c consolidation: _he_RunEinbruch NEAR_MATCHING (obj=3
 GOLDDE 0x00561a20 he_actions.c consolidation: _he_RunEinbruch NEAR_MATCHING (obj=3772 tgt=3772 sim=98.865897)
 GOLDDETL 0x00550030 he_actions.c consolidation: _he_RunEinbruch NEAR_MATCHING (obj=3772 tgt=3772 sim=98.928903)
 
-# 2026-12-26: d2_dialogs.c consolidation (91 split files merged into Units/d2.v1/d2_dialogs.c); 324/342 EXACT/RELOC.
-GOLDTL 0x005cb860 d2_dialogs.c consolidation: _d2_CollectHostilePersonList SIZE_MISMATCH (obj=515 tgt=501 sim=79.428571)
-GOLDTL 0x005cd810 d2_dialogs.c consolidation: _d2_RunAmtCandidatesDialog SIZE_MISMATCH (obj=1393 tgt=1394 sim=90.780141)
-GOLDTL 0x005ceef0 d2_dialogs.c consolidation: _d2_RunProdSettingsDialog NEAR_MATCHING (obj=1640 tgt=1640 sim=90.616113)
+# 2026-12-26: d2_dialogs.c consolidation (91 split files merged into Units/d2.v1/d2_dialogs.c); 338/342 EXACT/RELOC (0 SIZE_MISMATCH, 100% on GOLD/GOLDDE).
 GOLDTL 0x005d1790 d2_dialogs.c consolidation: _d2_ShowSpielerInfoDialog NEAR_MATCHING (obj=3295 tgt=3295 sim=99.89754)
 GOLDTL 0x005d97f0 d2_dialogs.c consolidation: _d2_RunProfessionSelectDialog NEAR_MATCHING (obj=1200 tgt=1200 sim=99.712643)
-GOLD 0x005bf640 d2_dialogs.c consolidation: _d2_CollectHostilePersonList SIZE_MISMATCH (obj=515 tgt=501 sim=79.428571)
-GOLD 0x005c1650 d2_dialogs.c consolidation: _d2_RunAmtCandidatesDialog SIZE_MISMATCH (obj=1393 tgt=1394 sim=90.780141)
-GOLD 0x005cac00 d2_dialogs.c consolidation: _d2_ShowBecircenDialog SIZE_MISMATCH (obj=570 tgt=538 sim=80.232558)
-GOLD 0x005c2ce0 d2_dialogs.c consolidation: _d2_RunProdSettingsDialog SIZE_MISMATCH (obj=1640 tgt=1644 sim=90.89184)
-GOLDDE 0x005bf4f0 d2_dialogs.c consolidation: _d2_CollectHostilePersonList SIZE_MISMATCH (obj=515 tgt=501 sim=79.428571)
-GOLDDE 0x005c1500 d2_dialogs.c consolidation: _d2_RunAmtCandidatesDialog SIZE_MISMATCH (obj=1393 tgt=1394 sim=90.780141)
-GOLDDE 0x005c2b90 d2_dialogs.c consolidation: _d2_RunProdSettingsDialog SIZE_MISMATCH (obj=1640 tgt=1644 sim=90.805687)
-GOLDDE 0x005caab0 d2_dialogs.c consolidation: _d2_ShowBecircenDialog SIZE_MISMATCH (obj=570 tgt=538 sim=80.232558)
-GOLDDETL 0x005ad2f0 d2_dialogs.c consolidation: _d2_CollectHostilePersonList SIZE_MISMATCH (obj=515 tgt=501 sim=79.428571)
-GOLDDETL 0x005af2a0 d2_dialogs.c consolidation: _d2_RunAmtCandidatesDialog SIZE_MISMATCH (obj=1393 tgt=1394 sim=90.780141)
-GOLDDETL 0x005b0910 d2_dialogs.c consolidation: _d2_RunProdSettingsDialog NEAR_MATCHING (obj=1640 tgt=1640 sim=91.483253)
 GOLDDETL 0x005b2ff0 d2_dialogs.c consolidation: _d2_ShowSpielerInfoDialog NEAR_MATCHING (obj=3295 tgt=3295 sim=99.89754)
 GOLDDETL 0x005bb050 d2_dialogs.c consolidation: _d2_RunProfessionSelectDialog NEAR_MATCHING (obj=1200 tgt=1200 sim=99.712643)
 
