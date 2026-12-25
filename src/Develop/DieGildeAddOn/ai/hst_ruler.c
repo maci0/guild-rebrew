@@ -324,10 +324,10 @@ unsigned short gm_PickRandomGedichtVariant(int id)
 	if (p != 0) {
 		/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
 		if (p->f_8 == 0) {
-			variantId = ((unsigned short (*)(int)) gm_RandomMod)(10);
+			variantId = (unsigned short) gm_RandomMod(10);
 		}
 		else {
-			variantId = ((unsigned short (*)(int)) gm_RandomMod)(10);
+			variantId = (unsigned short) gm_RandomMod(10);
 		}
 	}
 	return variantId;
@@ -401,7 +401,7 @@ void gm_ApplyBardPoemEffect(unsigned char* entity, int a2, int a3)
 		return;
 	}
 	if (p->f_0 == 0 && p->f_4 <= 4) {
-		c = ((unsigned short (*)(unsigned short)) gm_RandomMod)(8) + 8;
+		c = (unsigned short) gm_RandomMod(8) + 8;
 		c = (c < 252.0f - entity[p->f_4 + 0x80] ? c : 252.0f - entity[p->f_4 + 0x80]);
 		cm_BeginPacketFieldDelta((char*) entity, ((ENTITY_SLOT*) entity)->entity_id.s32);
 		cm_AppendPacketFieldValue(1, 1, p->f_4 + 0x80, &c);
@@ -416,7 +416,7 @@ void gm_ApplyBardPoemEffect(unsigned char* entity, int a2, int a3)
 				cm_RequestCopyEntityData(
 					((ENTITY_SLOT*) entity)->entity_id.s32,
 					rec->entity_id.s32,
-					((unsigned short (*)(unsigned short)) gm_RandomMod)(4) + 3,
+					(unsigned short) gm_RandomMod(4) + 3,
 					0
 				);
 			}
@@ -948,8 +948,7 @@ void amt_NominateSpecialOfficeCandidates(void)
 		cm_RequestChangeBits(hits[i].p->entity_id, 0x1cc, 4, nomination_flag_mask, 0);
 		if ((char) hits[i].p->entity_state == 6 || (char) hits[i].p->entity_state == 7) {
 			io_FormatTextBuffer(text, 0x42b1, (hits[i].p->gender != 0 ? 0x27b : 0x253) + office_id);
-			((int (*)(int, int, char*, unsigned char, int, char*))
-				 he_PostEntityMessage)(hits[i].p->entity_id, -1, text, 0, 0x5fd, "_NACHRICHTEN_NEU_14");
+			he_PostEntityMessage(hits[i].p->entity_id, -1, text, 0, 0x5fd, "_NACHRICHTEN_NEU_14");
 		}
 	}
 }
@@ -1329,7 +1328,7 @@ void amt_InitRulerEntity(int mode, int unused, unsigned short owner, RULER_ENTIT
 	g->bc = 0;
 	for (i = 0; i < 0x300; i++) {
 		for (j = 0; j < 0x300; j++) {
-			gm_EntityRelationMatrix[i][j] = ((unsigned short (*)(int)) gm_RandomMod)(0x40) - 0x20;
+			gm_EntityRelationMatrix[i][j] = (unsigned short) gm_RandomMod(0x40) - 0x20;
 			gm_RelationDeltaMatrix[i][j] = 0;
 		}
 	}
@@ -1347,7 +1346,7 @@ void amt_InitRulerEntity(int mode, int unused, unsigned short owner, RULER_ENTIT
 	g->f10 = 330.0f;
 	g->f18 = 1000.0f;
 	for (i = 0; i < 5; i++) {
-		g->b80[i] = (((unsigned short (*)(int)) gm_RandomMod)(0x2a) + 210.0f);
+		g->b80[i] = ((unsigned short) gm_RandomMod(0x2a) + 210.0f);
 	}
 	g->bd = 9;
 	gm_AddObjekt(g->handle, *(unsigned short*) (gm_TownRegionTable + gm_ActiveTownIndex * 0x2f4), 16000000);

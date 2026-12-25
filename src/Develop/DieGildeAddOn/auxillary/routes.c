@@ -161,7 +161,6 @@ typedef struct LS_SAVED_ROUTE_POINT {
 } LS_SAVED_ROUTE_POINT;
 
 /* Opt in only after verifying the current translation unit's declaration. */
-extern char* g_entity_type_table;
 extern int d2_CityScrollMapDragEnabled;
 void cm_AppendCommandSyncField(int, int, int, char*);
 void cm_SendSetObjektRoute(int, void*);
@@ -513,7 +512,7 @@ unsigned int d2_ShowRoutingChooseGoodDialog(void* buildingArg, int a1, unsigned 
 
 	ret = a2;
 	src = (unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(unsigned char) building->type.c];
-	a2 = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, ROUTE_FORM);
+	a2 = (int) d2_LoadForm(0, 0, ROUTE_FORM);
 	d2_CenterDialogWindows(a2);
 	d2_SetForm(a2, 4);
 	d2_GetWindowListItem(a2, 4, io_AppendText((char*) (0x7d)));

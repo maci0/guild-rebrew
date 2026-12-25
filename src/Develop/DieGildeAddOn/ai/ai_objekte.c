@@ -180,13 +180,12 @@ typedef struct {
 } FxRow_4a6550;
 
 extern unsigned int gm_EntityCandidateCount;
-extern int g_664440[];
 int amt_GetRoleTemplate(int idx, Rec18* out);
 int amt_CollectOfficeSlotsByGroup(int group, int max, Rec18* out);
 int amt_CollectOfficeCandidates(int k, int max, char** out);
 char* gm_LookupEntityRecordById(int entity_id_feld);
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
-int gm_RandomMod(int n);
+unsigned short gm_RandomMod(int n);
 extern GM_RECIPE_ENTRY gm_RecipeTable[37];
 float gm_GetSeasonPrice(int id, unsigned char a);
 float eval_ObjektPreis2Credits(int id, int k);
@@ -229,9 +228,6 @@ int __ftol(void);
 int gm_CanFireCannonShot(char* obj, int a1, int a2, int a3, int* out1, int* out2);
 int gm_SumQueryEntryValues(int, unsigned char);
 extern const float gm_CannonShotParameters[5][3];
-extern float flt_50_0;
-extern float flt_neg_3_0;
-extern float flt_neg_5_0;
 int d3_SpawnPhysicsParticle(char* o, float* pos, float* dir, float speed, float b, float a);
 int gm_SendCannonVolleys(
 	char* building,
@@ -1064,8 +1060,7 @@ char* gm_PickRandomOrNearestBuilding(char* u, int key)
 		memset(list, 0, sizeof(list));
 		n = d3_CollectUnusedSceneObjects(text, list);
 		if (n != 0) {
-			if (*(char**) (u + 0x170) != 0 && *(char**) (*(char**) (u + 0x170) + 0x61) != 0 &&
-				((unsigned short (*)(int)) gm_RandomMod)(3) != 0) {
+			if (*(char**) (u + 0x170) != 0 && *(char**) (*(char**) (u + 0x170) + 0x61) != 0 && gm_RandomMod(3) != 0) {
 				ref = *(char**) (*(char**) (u + 0x170) + 0x61);
 				d3_TransformPoint(ref, ref + 0x4c, p1);
 				found = 0;
@@ -1110,7 +1105,7 @@ char* gm_PickRandomOrNearestBuilding(char* u, int key)
 				return found;
 			}
 			cnt = n;
-			i = ((unsigned short (*)(int)) gm_RandomMod)(n);
+			i = gm_RandomMod(n);
 			do {
 				if (list[i] != 0) {
 					d3_SelectSceneContext(saved, 1);
@@ -1531,12 +1526,6 @@ int gm_FindEntityCandidate(
 }
 
 #if defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
-#define gm_RandomMod ((unsigned short (*)(int)) gm_RandomMod)
-#endif
-#if !defined(REBREW_GOLD)
-#define gm_RandomMod ((unsigned short (*)(int)) gm_RandomMod)
-#endif
 /* ADDRESS: GOLD 0x004a5b50 */
 /* ADDRESS: GOLDDE 0x004a5b50 */
 unsigned int gm_FindEntityCandidatesInRange(
@@ -1607,22 +1596,9 @@ unsigned int gm_FindEntityCandidatesInRange(
 	}
 	return 1;
 }
-#if !defined(REBREW_GOLD)
-#undef gm_RandomMod
-#endif
-#if defined(REBREW_GOLD)
-#undef gm_RandomMod
-#endif
-
 #endif
 
 #if !defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
-#define gm_RandomMod ((unsigned short (*)(int)) gm_RandomMod)
-#endif
-#if !defined(REBREW_GOLD)
-#define gm_RandomMod ((unsigned short (*)(int)) gm_RandomMod)
-#endif
 /* ADDRESS: GOLDTL 0x004a55c0 */
 /* ADDRESS: GOLDDETL 0x00493fc0 */
 unsigned int gm_FindEntityCandidatesInRange(
@@ -1692,13 +1668,6 @@ unsigned int gm_FindEntityCandidatesInRange(
 	}
 	return 1;
 }
-#if !defined(REBREW_GOLD)
-#undef gm_RandomMod
-#endif
-#if defined(REBREW_GOLD)
-#undef gm_RandomMod
-#endif
-
 #endif
 /* ADDRESS: GOLDTL 0x004a57a0 */
 /* ADDRESS: GOLDDETL 0x004941a0 */
@@ -1722,7 +1691,7 @@ unsigned int gm_FindFilteredEntity(
 	unsigned int len;
 	int flag;
 
-	step = ai_SlotSearchStepTable[((unsigned short (*)(int)) gm_RandomMod)(0x10)];
+	step = ai_SlotSearchStepTable[gm_RandomMod(0x10)];
 	memset(&q, 0, sizeof(q));
 	flag = 0;
 	{
@@ -1746,7 +1715,7 @@ unsigned int gm_FindFilteredEntity(
 		}
 		found = 0;
 		count = 0x300;
-		i = ((unsigned short (*)(int)) gm_RandomMod)(0x300);
+		i = gm_RandomMod(0x300);
 		while (!found && count != 0) {
 			if (gm_MatchesTargetFilter(*entity, i, (unsigned char*) &q, 0) != 0) {
 				if (flag == 0 || (val = gm_CalcEntityFavor(i, *entity, 1), !(val < minFavor) && !(val > maxFavor))) {
@@ -1790,7 +1759,7 @@ unsigned int gm_FindSimilarEntities(
 	unsigned char t;
 	unsigned char job;
 
-	step = ai_SlotSearchStepTable[((unsigned short (*)(int)) gm_RandomMod)(0x10)];
+	step = ai_SlotSearchStepTable[gm_RandomMod(0x10)];
 	ranged = 0;
 	memset(&q, 0, sizeof(q));
 	memset(q.name, 0xff, sizeof(q.name));
@@ -1802,7 +1771,7 @@ unsigned int gm_FindSimilarEntities(
 	a2 = gm_GetEntityOfficeRank(*e, 0);
 	tries = 0x300;
 	cnt = 0;
-	i = ((unsigned short (*)(int)) gm_RandomMod)(0x300);
+	i = gm_RandomMod(0x300);
 	while (cnt < max && tries != 0) {
 		t = ((ENTITY_RECORD*) gm_EntitySlotTable)[i].entity_state;
 		if (t != 8 && t != 7 && t != 5 && t != 9 && t != 0x14) {
@@ -1818,7 +1787,7 @@ unsigned int gm_FindSimilarEntities(
 		i = (step + i) % 0x300;
 	}
 	tries = 0x300;
-	i = ((unsigned short (*)(int)) gm_RandomMod)(0x300);
+	i = gm_RandomMod(0x300);
 	while (cnt < max && tries != 0) {
 		t = ((ENTITY_RECORD*) gm_EntitySlotTable)[i].entity_state;
 		if (t != 8 && t != 7 && t != 5 && t != 9 && t != 0x14) {
@@ -1860,8 +1829,7 @@ unsigned int ai_CollectEligibleEntities(
 	int diff;
 	float favor;
 
-	step = *(int*) ((((unsigned short (*)(unsigned short)) gm_RandomMod)(0x10) & 0xffff) * 4 +
-					(int) &ai_SlotSearchStepTable);
+	step = *(int*) ((gm_RandomMod(0x10) & 0xffff) * 4 + (int) &ai_SlotSearchStepTable);
 	memset(query, 0, 0x50);
 	memset((char*) query + 0x1c, 0xff, 0x20);
 	*(int*) ((char*) query + 0x14) = 2;
@@ -1890,7 +1858,7 @@ unsigned int ai_CollectEligibleEntities(
 			}
 			tries = 0x300;
 			hit = 0;
-			cand = ((unsigned short (*)(unsigned short)) gm_RandomMod)(0x300);
+			cand = gm_RandomMod(0x300);
 			for (; hit == 0; tries--, cand = (cand + step) % 0x300) {
 				if (tries == 0) {
 					break;
@@ -1941,7 +1909,7 @@ int ai_FindEntityInFavorRange(
 	int idx;
 	float f;
 
-	step = ai_SmallCellSearchSteps[((unsigned short (*)(int)) gm_RandomMod)(0x10)];
+	step = ai_SmallCellSearchSteps[gm_RandomMod(0x10)];
 	flag = 0;
 	buf[2] = filterLo;
 	buf[5] = 0;
@@ -1953,7 +1921,7 @@ int ai_FindEntityInFavorRange(
 		flag = 1;
 	}
 	i = 0x100;
-	idx = ((unsigned short (*)(int)) gm_RandomMod)(0x100);
+	idx = gm_RandomMod(0x100);
 	while (found == 0 && i != 0) {
 		ent = (BUILDING_RECORD*) &g_entity_ptr[idx * 169];
 		if (ent->type.c != 0 && ai_MatchesBuildingFilter(entity, buf, (int) ent) != 0) {
@@ -2000,7 +1968,7 @@ int ai_CollectMatchingBuildings(
 	int idx;
 	float favor;
 
-	step = ai_SmallCellSearchSteps[((unsigned short (*)(int)) gm_RandomMod)(0x10)];
+	step = ai_SmallCellSearchSteps[gm_RandomMod(0x10)];
 	flag = 0;
 	buf[5] = 0;
 	buf[2] = categories.low;
@@ -2010,7 +1978,7 @@ int ai_CollectMatchingBuildings(
 		flag = 1;
 	}
 	i = 0x100;
-	idx = ((unsigned short (*)(int)) gm_RandomMod)(0x100);
+	idx = gm_RandomMod(0x100);
 	limit = maxCount & 0xff;
 	count = 0;
 	if (limit > 0) {

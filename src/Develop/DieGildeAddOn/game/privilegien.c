@@ -2101,13 +2101,13 @@ void d2_ShowPrivilegMessage(char* x, int mode, int y)
 	int h;
 
 	if (mode == 0) {
-		h = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "privillegien\\prv_small");
+		h = (int) d2_LoadForm(0, 0, "privillegien\\prv_small");
 	}
 	else if (mode == 1) {
-		h = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "privillegien\\prv_big");
+		h = (int) d2_LoadForm(0, 0, "privillegien\\prv_big");
 	}
 	else {
-		h = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "privillegien\\prv_very_big");
+		h = (int) d2_LoadForm(0, 0, "privillegien\\prv_very_big");
 	}
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 1);

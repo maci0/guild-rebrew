@@ -358,19 +358,19 @@ int gm_ResolveWirtshausOffer(unsigned char* e, Deal* o, int kind)
 	o->x2c = 0;
 	o->x4c = 0;
 	o->x50 = 0;
-	if (((float (*)(void)) gm_RandomFloat01)() > d->f_58) {
+	if ((float) gm_RandomFloat01() > d->f_58) {
 		o->seller = e;
 		o->seller_id = 0xffff;
 		o->buyer = gm_WirtshausGuestScratch;
 		o->buyer_id = k;
-		d->f_58 = ((float (*)(void)) gm_RandomFloat01)() * 0.11f + d->f_58 + 0.2f;
+		d->f_58 = (float) gm_RandomFloat01() * 0.11f + d->f_58 + 0.2f;
 	}
 	else {
 		o->buyer = e;
 		o->buyer_id = 0xffff;
 		o->seller = gm_WirtshausGuestScratch;
 		o->seller_id = k;
-		d->f_58 = d->f_58 - 0.2f - ((float (*)(void)) gm_RandomFloat01)() * 0.11f;
+		d->f_58 = d->f_58 - 0.2f - (float) gm_RandomFloat01() * 0.11f;
 	}
 	o->active = 1;
 	return 1;
@@ -489,21 +489,21 @@ void ai_RollWirtshausDice(char* gameContext, char* playerEntity, int initialRoll
 		else {
 			tier = (gm_RandomMod(8) == 0) ? 1 : 0;
 		}
-		r1 = ((float (*)(void)) gm_RandomFloat01)();
+		r1 = gm_RandomFloat01();
 		for (i = 0; i < 6; i++) {
 			if (r1 <= ai_DiceFaceProbabilities[skillTier][i]) {
 				n0 = i + 1;
 				break;
 			}
 		}
-		r1 = ((float (*)(void)) gm_RandomFloat01)();
+		r1 = gm_RandomFloat01();
 		for (i = 0; i < 6; i++) {
 			if (r1 <= ai_DiceFaceProbabilities[skillTier][i]) {
 				n1 = i + 1;
 				break;
 			}
 		}
-		r1 = ((float (*)(void)) gm_RandomFloat01)();
+		r1 = gm_RandomFloat01();
 		for (i = 0; i < 6; i++) {
 			if (r1 <= ai_DiceFaceProbabilities[skillTier][i]) {
 				n2 = i + 1;
@@ -551,7 +551,7 @@ void ai_RollWirtshausDice(char* gameContext, char* playerEntity, int initialRoll
 		float r2;
 		int die;
 		skill = gm_GetEntitySkill(entity, 0);
-		r2 = ((float (*)(void)) gm_RandomFloat01)();
+		r2 = gm_RandomFloat01();
 		i = 0;
 		sum = 0;
 		val = *diceCount;
@@ -716,7 +716,7 @@ int ai_EvalBlackjackAction(BLACKJACK_STATE* blackjack_state, char* player)
 			return 3;
 		}
 		draw_threshold = ((1.0f - (float) count * 0.2f) * 0.25f + 1.0f) * ((float) points_to_seventeen * 0.16666667f);
-		if (draw_threshold > ((float (*)(void)) gm_RandomFloat01)()) {
+		if (draw_threshold > (float) gm_RandomFloat01()) {
 			return 2;
 		}
 		return 3;
@@ -815,7 +815,7 @@ int gm_RollSkill3Contest(char* a, char* b)
 
 	da = gm_GetEntitySkill(a, 3);
 	p = (da - gm_GetEntitySkill(b, 3) * 0.5 + 0.1f);
-	if (((float (*)(void)) gm_RandomFloat01)() > p) {
+	if ((float) gm_RandomFloat01() > p) {
 		return 0;
 	}
 	return 1;
@@ -1734,7 +1734,7 @@ int gm_EvalSkill3PrivilegeCheck(int actor, int entity, int* level_out, int unuse
 	int level;
 
 	v = gm_CalcSkillDuelScore((char*) actor, (char*) entity, 3);
-	w = ((float (*)(void)) gm_RandomFloat01)() + v;
+	w = gm_RandomFloat01() + v;
 	{
 		float f = 0.0f;
 		int buf[0x88];

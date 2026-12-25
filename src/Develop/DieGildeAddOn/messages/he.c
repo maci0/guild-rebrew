@@ -1142,7 +1142,7 @@ void d2_CreateEventBar(void)
 {
 	int i;
 
-	d2_ActionPopupFormId = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, EVENT_BAR_FORM);
+	d2_ActionPopupFormId = d2_LoadForm(0, 0, (int) EVENT_BAR_FORM);
 	d2_SetForm(d2_ActionPopupFormId, 0);
 	d2_PositionControl(d2_ViewportWidth - 0x7d, d2_ScreenHeight - 0x21, EVENT_BAR_WINDOW_HANDLE);
 	for (i = 0; i < 16; i++) {
@@ -3318,7 +3318,7 @@ void he_TriggerLeaseOffer(void)
 	if (gm_GameTime.a < 8) {
 		return;
 	}
-	if (((unsigned short (*)(int)) gm_RandomMod)(4) != 0) {
+	if (gm_RandomMod(4) != 0) {
 		return;
 	}
 	if (he_StartHandlungSearch(1, 0, 0x67) != 0) {
@@ -3340,7 +3340,7 @@ void he_TriggerLeaseOffer(void)
 	if (n == 0) {
 		return;
 	}
-	idx = ((unsigned short (*)(int)) gm_RandomMod)(n);
+	idx = gm_RandomMod(n);
 	gm_GetLawEntry(7, &info);
 	pick = cand[idx];
 	amount = (int) ((*(int*) (pick + 0x65) + *(int*) (pick + 0x69)) * (((5 - info.value) * 0.1f + 0.7f) * 0.5f));
@@ -3410,14 +3410,10 @@ void gm_RolloverBuilding0x16Stats(void)
 				}
 			}
 			cm_BeginPacketFieldDelta((char*) e, e->entity_id.s32);
-			((void (*)(int, int, int, void*))
-				 cm_AppendPacketFieldDelta)(4, 1, ((char*) e) - cm_PacketDeltaBase + 0x6d, ((char*) e) + 0x65);
-			((void (*)(int, int, int, void*))
-				 cm_AppendPacketFieldDelta)(4, 1, ((char*) e) - cm_PacketDeltaBase + 0x65, &zero4);
-			((void (*)(int, int, int, void*))
-				 cm_AppendPacketFieldDelta)(2, 1, ((char*) e) - cm_PacketDeltaBase + 0x6b, &zero2);
-			((void (*)(int, int, int, void*))
-				 cm_AppendPacketFieldDelta)(2, 1, ((char*) e) - cm_PacketDeltaBase + 0x69, &zero2);
+			cm_AppendPacketFieldDelta(4, 1, ((char*) e) - cm_PacketDeltaBase + 0x6d, ((char*) e) + 0x65);
+			cm_AppendPacketFieldDelta(4, 1, ((char*) e) - cm_PacketDeltaBase + 0x65, (char*) &zero4);
+			cm_AppendPacketFieldDelta(2, 1, ((char*) e) - cm_PacketDeltaBase + 0x6b, (char*) &zero2);
+			cm_AppendPacketFieldDelta(2, 1, ((char*) e) - cm_PacketDeltaBase + 0x69, (char*) &zero2);
 			cm_RequestChangeAttribute();
 		}
 		e = gm_FindNextFilteredEntity();
@@ -3530,7 +3526,7 @@ void he_AbortActionIfFlag2(char* e)
 {
 	*(pos14_7f4c00*) (e + 0x52) = (*&gm_GameTime);
 	if (e[0x78] & 2) {
-		((void (*)(int, char*)) cm_SendSetHE)(-1, e);
+		cm_SendSetHE(-1, (unsigned char*) e);
 	}
 }
 

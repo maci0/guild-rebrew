@@ -21,7 +21,7 @@
 
 extern pos14_7f4c00 gm_GameTime;
 extern char str_empty[];
-void io_FormatTextBuffer(void*, int, int, int, int, int, int);
+void io_FormatTextBuffer(void*, int, ...);
 void he_PostEntityMessage(int, int, void*, int, int, void*);
 int gm_RandomMod(int);
 extern const char he_GraveSlotTextIds[];
@@ -68,8 +68,7 @@ void he_NotifyConfession(void* entity, void* recipient, int church)
 
 	t = *((char*) recipient + 2);
 	if (t == 6 || t == 7) {
-		((void (*)(void*, int, int, int))
-			 io_FormatTextBuffer)(io_MessageFormatBuf, 0x20ba, *(unsigned short*) entity, church);
+		io_FormatTextBuffer(io_MessageFormatBuf, 0x20ba, *(unsigned short*) entity, church);
 		he_PostEntityMessage(((ENTITY_SLOT*) recipient)->entity_id.s32, -1, io_MessageFormatBuf, 0, 0x5ec, str_empty);
 	}
 }
@@ -82,8 +81,7 @@ void he_NotifyPlotSlotPurchase(ENTITY_SLOT* buyer, ENTITY_SLOT* recipient, int b
 
 	t = recipient->entity_state.c;
 	if (t == 6 || t == 7) {
-		((void (*)(void*, int, int, int, int))
-			 io_FormatTextBuffer)(io_MessageFormatBuf, 0x20bc, buyer->entity_index.u16, building, slotInfo);
+		io_FormatTextBuffer(io_MessageFormatBuf, 0x20bc, buyer->entity_index.u16, building, slotInfo);
 		he_PostEntityMessage(recipient->entity_id.s32, -1, io_MessageFormatBuf, 0, 0x5ff, str_empty);
 	}
 }
@@ -96,7 +94,7 @@ void he_NotifyOfficeAction(ENTITY_SLOT* setter, ENTITY_SLOT* recipient)
 
 	t = recipient->entity_state.c;
 	if (t == 6 || t == 7) {
-		((void (*)(void*, int, int)) io_FormatTextBuffer)(io_MessageFormatBuf, 0x20bb, setter->entity_index.u16);
+		io_FormatTextBuffer(io_MessageFormatBuf, 0x20bb, setter->entity_index.u16);
 		he_PostEntityMessage(recipient->entity_id.s32, -1, io_MessageFormatBuf, 0, 0x5fd, str_empty);
 	}
 }
@@ -110,7 +108,7 @@ void he_NotifyObjektMessage(ENTITY_SLOT* noticeEntity)
 
 	entityKind = noticeEntity->entity_state.c;
 	if (entityKind == 6 || entityKind == 7) {
-		((void (*)(void*, int)) io_FormatTextBuffer)(io_MessageFormatBuf, 0x20bd);
+		io_FormatTextBuffer(io_MessageFormatBuf, 0x20bd);
 		he_PostEntityMessage(noticeEntity->entity_id.s32, -1, io_MessageFormatBuf, 0, 0x5ec, str_empty);
 	}
 }
@@ -123,7 +121,7 @@ void he_NotifyAction0x35Success(ENTITY_SLOT* recipient)
 
 	t = recipient->entity_state.c;
 	if (t == 6 || t == 7) {
-		((void (*)(void*, int)) io_FormatTextBuffer)(io_MessageFormatBuf, 0x20be);
+		io_FormatTextBuffer(io_MessageFormatBuf, 0x20be);
 		he_PostEntityMessage(recipient->entity_id.s32, -1, io_MessageFormatBuf, 0, 0x5fb, str_empty);
 	}
 }
@@ -136,12 +134,12 @@ void he_NotifyAction0x35Blocked(void* firstEntity, ENTITY_SLOT* secondEntity)
 
 	t = *((char*) firstEntity + 2);
 	if (t == 6 || t != 7) {
-		((void (*)(void*, int, ...)) io_FormatTextBuffer)(io_MessageFormatBuf, 0x20bf);
+		io_FormatTextBuffer(io_MessageFormatBuf, 0x20bf);
 		he_PostEntityMessage(*(int*) ((char*) firstEntity + 4), -1, io_MessageFormatBuf, 0, 0x5fb, str_empty);
 	}
 	t = secondEntity->entity_state.c;
 	if (t == 6 || t != 7) {
-		((void (*)(void*, int, ...)) io_FormatTextBuffer)(io_MessageFormatBuf, 0x20c0, *(unsigned short*) firstEntity);
+		io_FormatTextBuffer(io_MessageFormatBuf, 0x20c0, *(unsigned short*) firstEntity);
 		he_PostEntityMessage(secondEntity->entity_id.s32, -1, io_MessageFormatBuf, 0, 0x5fb, str_empty);
 	}
 }
@@ -153,11 +151,10 @@ void he_NotifyThemaPredigt(char* preacher, char* target, int topicBuilding)
 	int i;
 
 	if (target[2] == 6 || target[2] == 7) {
-		((void (*)(char*, int, ...))
-			 io_FormatTextBuffer)(io_MessageFormatBuf, 0x20c1, *(unsigned short*) preacher, topicBuilding);
+		io_FormatTextBuffer(io_MessageFormatBuf, 0x20c1, *(unsigned short*) preacher, topicBuilding);
 		he_PostEntityMessage(*(int*) (target + 4), -1, io_MessageFormatBuf, 0, 0x5fb, str_empty);
 	}
-	((void (*)(char*, int, ...)) io_FormatTextBuffer)(
+	io_FormatTextBuffer(
 		io_MessageFormatBuf,
 		0x20c2,
 		topicBuilding,
@@ -210,14 +207,12 @@ void he_NotifyFeudDeclared(ENTITY_SLOT* initiator, void* recipient)
 
 	t = *((char*) recipient + 2);
 	if (t == 6 || t == 7) {
-		((
-			void (*)(void*, int, ...)
-		) io_FormatTextBuffer)(buf, ((unsigned short (*)(int)) gm_RandomMod)(3) + 0x1340, initiator->entity_index.u16);
-		((void (*)(void*, int, ...)) io_FormatTextBuffer)(
+		io_FormatTextBuffer(buf, (unsigned short) gm_RandomMod(3) + 0x1340, initiator->entity_index.u16);
+		io_FormatTextBuffer(
 			io_MessageFormatBuf,
 			0x1339,
 			initiator->entity_index.u16,
-			((unsigned short (*)(int)) gm_RandomMod)(3) + (*((char*) recipient + 9) != 0 ? 0x133d : 0x133a),
+			(unsigned short) gm_RandomMod(3) + (*((char*) recipient + 9) != 0 ? 0x133d : 0x133a),
 			*(unsigned short*) recipient,
 			buf
 		);
@@ -234,13 +229,12 @@ void he_NotifyFeudEscalated(ENTITY_SLOT* entity, ENTITY_SLOT* recipient)
 
 	t = recipient->entity_state.c;
 	if (t == 6 || t == 7) {
-		((void (*)(void*, int, ...))
-			 io_FormatTextBuffer)(buf, ((unsigned short (*)(int)) gm_RandomMod)(3) + 0x134a, entity->entity_index.u16);
-		((void (*)(void*, int, ...)) io_FormatTextBuffer)(
+		io_FormatTextBuffer(buf, (unsigned short) gm_RandomMod(3) + 0x134a, entity->entity_index.u16);
+		io_FormatTextBuffer(
 			io_MessageFormatBuf,
 			0x1343,
 			entity->entity_index.u16,
-			((unsigned short (*)(int)) gm_RandomMod)(3) + (recipient->gender.c != 0 ? 0x1347 : 0x1344),
+			(unsigned short) gm_RandomMod(3) + (recipient->gender.c != 0 ? 0x1347 : 0x1344),
 			recipient->entity_index.u16,
 			buf
 		);
@@ -253,8 +247,7 @@ void he_NotifyFeudEscalated(ENTITY_SLOT* entity, ENTITY_SLOT* recipient)
 void he_NotifyLawChange(ENTITY_SLOT* noticeEntity, int lawName)
 {
 	if (noticeEntity->entity_index.u16 != *(unsigned short*) ((char*) &gm_LocalPlayerSlot)) {
-		((void (*)(void*, int, int, int))
-			 io_FormatTextBuffer)(io_MessageFormatBuf, 0x20c5, noticeEntity->entity_index.u16, lawName);
+		io_FormatTextBuffer(io_MessageFormatBuf, 0x20c5, noticeEntity->entity_index.u16, lawName);
 		he_PostEntityMessage(
 			*(int*) (gm_EntityIdField + 540 * *(unsigned short*) ((char*) &gm_LocalPlayerSlot)),
 			-1,
@@ -276,7 +269,7 @@ void he_NotifyCrimeRecorded(ENTITY_SLOT* offender, ENTITY_SLOT* recipient)
 
 	t = recipient->entity_state.c;
 	if (t == 6 || t == 7) {
-		((void (*)(void*, int, int)) io_FormatTextBuffer)(io_MessageFormatBuf, 0x20c6, offender->entity_index.u16);
+		io_FormatTextBuffer(io_MessageFormatBuf, 0x20c6, offender->entity_index.u16);
 		he_PostEntityMessage(recipient->entity_id.s32, -1, io_MessageFormatBuf, 0, 0x5fa, str_NACHRICHTEN_HS_46);
 	}
 }
@@ -291,7 +284,7 @@ void he_BroadcastPlagueOutbreak(void)
 
 	id = ((unsigned short (*)(int)) gm_RandomMod)(3);
 	sprintf(buf, "_KATASTROPHE_PEST_HS_0%i", id);
-	((void (*)(void*, int)) io_FormatTextBuffer)(io_MessageFormatBuf, id + 0x20c7);
+	io_FormatTextBuffer(io_MessageFormatBuf, id + 0x20c7);
 	for (p = (int) gm_EntitySlotTable + 2; p < (int) gm_EntitySlotTable + 0x65402; p += 0x21c) {
 		if (*(char*) p == 6 || *(char*) p == 7) {
 			he_PostEntityMessage(*(int*) (p + 2), -1, io_MessageFormatBuf, 0, 0x600, buf);
@@ -311,7 +304,7 @@ void he_NotifyPlagueInfection(ENTITY_SLOT* recipient)
 	t = recipient->entity_state.c;
 	if (t == 6 || t == 7) {
 		sprintf(buf, "_KATASTROPHE_PEST_HS_0%i", id + 3);
-		((void (*)(void*, int)) io_FormatTextBuffer)(io_MessageFormatBuf, id + 0x20ca);
+		io_FormatTextBuffer(io_MessageFormatBuf, id + 0x20ca);
 		he_PostEntityMessage(recipient->entity_id.s32, -1, io_MessageFormatBuf, 0, 0x600, buf);
 	}
 }
@@ -326,7 +319,7 @@ void he_BroadcastReaperEvent(void)
 
 	id = ((unsigned short (*)(int)) gm_RandomMod)(2);
 	sprintf(buf, "_KATASTROPHE_PEST_HS_%i", id + 0x12);
-	((void (*)(void*, int)) io_FormatTextBuffer)(io_MessageFormatBuf, id + 0x20cd);
+	io_FormatTextBuffer(io_MessageFormatBuf, id + 0x20cd);
 	for (p = (int) gm_EntityIdField; p < (int) gm_EntityIdField + 0x65400; p += 0x21c) {
 		if (*(char*) (p - 2) == 6) {
 			he_PostEntityMessage(*(int*) p, -1, io_MessageFormatBuf, 0, 0x600, buf);
@@ -339,19 +332,17 @@ void he_BroadcastReaperEvent(void)
 void amt_NotifyOfficeSwap(ENTITY_SLOT* first, ENTITY_SLOT* second, ENTITY_SLOT* third)
 {
 	if (second->entity_state.c == 6) {
-		((void (*)(void*, int, ...))
-			 io_FormatTextBuffer)(io_MessageFormatBuf, 0x1dcc, first->entity_index.u16, third->entity_index.u16);
+		io_FormatTextBuffer(io_MessageFormatBuf, 0x1dcc, first->entity_index.u16, third->entity_index.u16);
 		he_PostEntityMessage(second->entity_id.s32, -1, io_MessageFormatBuf, 0, 0x5fd, str_empty);
 		return;
 	}
 	if (third->entity_state.c == 6) {
-		((void (*)(void*, int, ...))
-			 io_FormatTextBuffer)(io_MessageFormatBuf, 0x1dcc, first->entity_index.u16, second->entity_index.u16);
+		io_FormatTextBuffer(io_MessageFormatBuf, 0x1dcc, first->entity_index.u16, second->entity_index.u16);
 		he_PostEntityMessage(third->entity_id.s32, -1, io_MessageFormatBuf, 0, 0x5fd, str_empty);
 		return;
 	}
 	if (first->entity_state.c != 6) {
-		((void (*)(void*, int, ...)) io_FormatTextBuffer)(
+		io_FormatTextBuffer(
 			io_MessageFormatBuf,
 			0x1dcd,
 			first->entity_index.u16,
@@ -373,7 +364,7 @@ void amt_NotifyOfficeSwap(ENTITY_SLOT* first, ENTITY_SLOT* second, ENTITY_SLOT* 
 /* ADDRESS: GOLDDE 0x005a9430 */
 void he_NotifyStraftatExpired(void* recipientRecord, void* messageSubject)
 {
-	((void (*)(void*, int, int)) io_FormatTextBuffer)(io_MessageFormatBuf, 0x1747, *(unsigned short*) messageSubject);
+	io_FormatTextBuffer(io_MessageFormatBuf, 0x1747, *(unsigned short*) messageSubject);
 	he_PostEntityMessage(*(int*) ((char*) recipientRecord + 4), -1, io_MessageFormatBuf, 0, 0x5fa, str_empty);
 }
 
@@ -393,7 +384,7 @@ void he_ShowZigeunerGroupMessage(ENTITY_SLOT* senderEntity, int n, char** arr)
 	if (n < 1 || n >= 4) {
 		return;
 	}
-	((void (*)(void*, int, ...)) io_FormatTextBuffer)(io_MessageFormatBuf, 0x41bf, senderEntity->entity_index.u16);
+	io_FormatTextBuffer(io_MessageFormatBuf, 0x41bf, senderEntity->entity_index.u16);
 	for (i = 0; i < n; i++) {
 		e = arr[i];
 		if (e[2] == 6 || e[2] == 7) {
@@ -413,7 +404,7 @@ void he_ShowZigeunerGroupMessage(ENTITY_SLOT* senderEntity, int n, char** arr)
 			if (i >= limit) {
 				break;
 			}
-			((void (*)(void*, int, ...)) io_FormatTextBuffer)(buf, 0x41bb, *(unsigned short*) arr[i]);
+			io_FormatTextBuffer(buf, 0x41bb, *(unsigned short*) arr[i]);
 			strcat(io_MessageFormatBuf, buf);
 		}
 		found = 0;
@@ -421,7 +412,7 @@ void he_ShowZigeunerGroupMessage(ENTITY_SLOT* senderEntity, int n, char** arr)
 			if (found) {
 				break;
 			}
-			((void (*)(void*, int, ...)) io_FormatTextBuffer)(buf, 0x41bc, *(unsigned short*) arr[i]);
+			io_FormatTextBuffer(buf, 0x41bc, *(unsigned short*) arr[i]);
 			strcat(io_MessageFormatBuf, buf);
 			found = 1;
 		}
@@ -432,7 +423,7 @@ void he_ShowZigeunerGroupMessage(ENTITY_SLOT* senderEntity, int n, char** arr)
 			if (i >= 1) {
 				break;
 			}
-			((void (*)(void*, int, ...)) io_FormatTextBuffer)(buf, 0x41bb, *(unsigned short*) arr[i]);
+			io_FormatTextBuffer(buf, 0x41bb, *(unsigned short*) arr[i]);
 			strcat(io_MessageFormatBuf, buf);
 		}
 		strcat(io_MessageFormatBuf, txt_TextEntries[16829]);
@@ -448,7 +439,7 @@ void he_NotifyContractDefault(void* recipient, int entryName)
 
 	t = *((char*) recipient + 2);
 	if (t == 6 || t == 7) {
-		((void (*)(void*, int, int)) io_FormatTextBuffer)(io_MessageFormatBuf, 0x4154, entryName);
+		io_FormatTextBuffer(io_MessageFormatBuf, 0x4154, entryName);
 		he_PostEntityMessage(((ENTITY_SLOT*) recipient)->entity_id.s32, -1, io_MessageFormatBuf, 0, 0x5fc, str_empty);
 	}
 }
@@ -513,8 +504,7 @@ void he_NotifyContractBatch(void* recipient, int sourceName, int count, int tota
 
 	t = *((char*) recipient + 2);
 	if (t == 6 || t == 7) {
-		((void (*)(void*, int, int, int, int, int))
-			 io_FormatTextBuffer)(io_MessageFormatBuf, 0x4151, sourceName, count, count != 1 ? 0x4153 : 0x4152, total);
+		io_FormatTextBuffer(io_MessageFormatBuf, 0x4151, sourceName, count, count != 1 ? 0x4153 : 0x4152, total);
 		he_PostEntityMessage(((ENTITY_SLOT*) recipient)->entity_id.s32, -1, io_MessageFormatBuf, 0, 0x5fc, str_empty);
 	}
 }
@@ -568,7 +558,7 @@ void he_NotifyStorageTransfer(void* entity, void* otherEntity, int count, int ta
 		switch (main_GetLanguage()) {
 		case 0:
 		case 2:
-			((void (*)(void*, int, int, int, int)) io_FormatTextBuffer)(
+			io_FormatTextBuffer(
 				io_MessageFormatBuf,
 				0x4150,
 				((ENTITY_SLOT*) otherEntity)->entity_index.u16,
@@ -577,7 +567,7 @@ void he_NotifyStorageTransfer(void* entity, void* otherEntity, int count, int ta
 			);
 			break;
 		case 1:
-			((void (*)(void*, int, int, int, int)) io_FormatTextBuffer)(
+			io_FormatTextBuffer(
 				io_MessageFormatBuf,
 				0x4150,
 				((ENTITY_SLOT*) otherEntity)->entity_index.u16,
@@ -597,20 +587,20 @@ void he_NotifyHeimsuchung(void* subject, void* recipient, void* target)
 	switch (main_GetLanguage()) {
 	case 0:
 	case 2:
-		((void (*)(void*, int, int, int, void*, int)) io_FormatTextBuffer)(
+		io_FormatTextBuffer(
 			io_MessageFormatBuf,
 			0x409b,
-			((unsigned short (*)(int)) gm_RandomMod)(3) + 0x409c,
+			(unsigned short) gm_RandomMod(3) + 0x409c,
 			((ENTITY_SLOT*) subject)->entity_index.u16,
 			target,
 			((ENTITY_SLOT*) subject)->entity_index.u16
 		);
 		break;
 	case 1:
-		((void (*)(void*, int, int, int, void*, int)) io_FormatTextBuffer)(
+		io_FormatTextBuffer(
 			io_MessageFormatBuf,
 			0x409b,
-			((unsigned short (*)(int)) gm_RandomMod)(3) + 0x409c,
+			(unsigned short) gm_RandomMod(3) + 0x409c,
 			((ENTITY_SLOT*) subject)->entity_index.u16,
 			(void*) ((ENTITY_SLOT*) subject)->entity_index.u16,
 			(int) target
@@ -633,7 +623,7 @@ char str_NACHRICHTEN_FRIEDHOF_12[] = "_NACHRICHTEN_FRIEDHOF_12";
 /* ADDRESS: GOLDDE 0x005a9990 */
 void he_NotifyFriedhof12(ENTITY_SLOT* recipient)
 {
-	((void (*)(void*, int, int)) io_FormatTextBuffer)(io_MessageFormatBuf, 0x40a8, (gm_RandomMod(3) & 0xffff) + 0x40a9);
+	io_FormatTextBuffer(io_MessageFormatBuf, 0x40a8, (gm_RandomMod(3) & 0xffff) + 0x40a9);
 	he_PostEntityMessage(recipient->entity_id.s32, -1, io_MessageFormatBuf, 1, 0x5fb, str_NACHRICHTEN_FRIEDHOF_12);
 }
 
@@ -643,7 +633,7 @@ char str_NACHRICHTEN_FRIEDHOF_13[] = "_NACHRICHTEN_FRIEDHOF_13";
 /* ADDRESS: GOLDDE 0x005a99e0 */
 void he_NotifyFriedhof13(ENTITY_SLOT* recipient)
 {
-	((void (*)(void*, int, int)) io_FormatTextBuffer)(io_MessageFormatBuf, 0x40ac, (gm_RandomMod(3) & 0xffff) + 0x40a9);
+	io_FormatTextBuffer(io_MessageFormatBuf, 0x40ac, (gm_RandomMod(3) & 0xffff) + 0x40a9);
 	he_PostEntityMessage(recipient->entity_id.s32, -1, io_MessageFormatBuf, 1, 0x5fb, str_NACHRICHTEN_FRIEDHOF_13);
 }
 
@@ -651,17 +641,9 @@ void he_NotifyFriedhof13(ENTITY_SLOT* recipient)
 /* ADDRESS: GOLDDE 0x005a9a30 */
 void he_NotifyHauchDesVerfalls(ENTITY_SLOT* recipient, ENTITY_SLOT* entity, unsigned short* id, int includeDetails)
 {
-	((void (*)(char*, int, ...)) io_FormatTextBuffer)(
-		io_MessageFormatBuf,
-		0x40ad,
-		0x40a3,
-		entity->entity_index.u16,
-		entity->home_building.s32,
-		*id
-	);
+	io_FormatTextBuffer(io_MessageFormatBuf, 0x40ad, 0x40a3, entity->entity_index.u16, entity->home_building.s32, *id);
 	if (includeDetails != 0) {
-		((void (*)(char*, int, ...))
-			 io_FormatTextBuffer)(g_774e80, 0x40ae, (entity->gender.u8 != 0 ? 0x230 : 0x20d) + entity->role_id.u8);
+		io_FormatTextBuffer(g_774e80, 0x40ae, (entity->gender.u8 != 0 ? 0x230 : 0x20d) + entity->role_id.u8);
 		strcat(io_MessageFormatBuf, g_774e80);
 	}
 	he_PostEntityMessage(recipient->entity_id.s32, -1, io_MessageFormatBuf, 0, 0x5fa, str_NACHRICHTEN_FRIEDHOF_00);
@@ -671,7 +653,7 @@ void he_NotifyHauchDesVerfalls(ENTITY_SLOT* recipient, ENTITY_SLOT* entity, unsi
 /* ADDRESS: GOLDDE 0x005a9af0 */
 void he_ShowFriedhofMessage(ENTITY_SLOT* recipient, ENTITY_SLOT* a2, ENTITY_SLOT* a3)
 {
-	((void (*)(void*, int, int, int, int, int)) io_FormatTextBuffer)(
+	io_FormatTextBuffer(
 		io_MessageFormatBuf,
 		0x40af,
 		0x40a3,
@@ -690,7 +672,7 @@ void he_NotifyAlchemistEssence(ENTITY_SLOT* slot, ENTITY_SLOT* actor, OBJECT_INS
 
 	t = slot->entity_state.c;
 	if (t == 6 || t == 7) {
-		((void (*)(void*, int, void*, void*, int)) io_FormatTextBuffer)(
+		io_FormatTextBuffer(
 			io_MessageFormatBuf,
 			0x4074,
 			(char*) actor + 0x30,
@@ -721,7 +703,7 @@ void he_NotifyDomizil03(ENTITY_SLOT* recipient, ENTITY_SLOT* subject, OBJECT_INS
 
 	t = recipient->entity_state.c;
 	if (t == 6 || t == 7) {
-		((void (*)(void*, int, void*, void*, int)) io_FormatTextBuffer)(
+		io_FormatTextBuffer(
 			io_MessageFormatBuf,
 			0x4075,
 			(char*) subject + 0x30,
@@ -752,7 +734,7 @@ void he_NotifyDomizil01(void* recipient, void* subject, void* targetObj, int rec
 
 	t = *((char*) recipient + 2);
 	if (t == 6 || t == 7) {
-		((void (*)(void*, int, void*, void*, int)) io_FormatTextBuffer)(
+		io_FormatTextBuffer(
 			io_MessageFormatBuf,
 			0x4077,
 			(char*) subject + 0x30,
@@ -781,8 +763,7 @@ void he_NotifyDomizilAccident(ENTITY_SLOT* entity, int actor, BUILDING_RECORD* b
 
 	kind = entity->entity_state.c;
 	if (kind == 6 || kind == 7) {
-		((void (*)(void*, int, void*, void*, void*))
-			 io_FormatTextBuffer)(io_MessageFormatBuf, 0x407a, (char*) actor + 0x30, (char*) actor + 0x40, building);
+		io_FormatTextBuffer(io_MessageFormatBuf, 0x407a, (char*) actor + 0x30, (char*) actor + 0x40, building);
 		he_MessageBoxQuickjump(
 			entity->entity_id.s32,
 			-1,
@@ -805,8 +786,7 @@ void he_NotifyDomizilEvent(ENTITY_SLOT* recipient, int subject, BUILDING_RECORD*
 
 	t = recipient->entity_state.c;
 	if (t == 6 || t == 7) {
-		((void (*)(void*, int, void*, void*))
-			 io_FormatTextBuffer)(io_MessageFormatBuf, 0x407b, (char*) subject + 0x30, (char*) subject + 0x40);
+		io_FormatTextBuffer(io_MessageFormatBuf, 0x407b, (char*) subject + 0x30, (char*) subject + 0x40);
 		he_MessageBoxQuickjump(
 			recipient->entity_id.s32,
 			-1,
@@ -829,7 +809,7 @@ void he_NotifyAlchemistDiscovery(void* entity, void* actor, void* building, void
 
 	kind = *((char*) entity + 2);
 	if (kind == 6 || kind == 7) {
-		((void (*)(void*, int, void*, void*, void*, int)) io_FormatTextBuffer)(
+		io_FormatTextBuffer(
 			io_MessageFormatBuf,
 			0x407c,
 			(char*) actor + 0x30,
@@ -859,13 +839,7 @@ void he_NotifyDomizilSkillGain(ENTITY_SLOT* entity, void* actor, BUILDING_RECORD
 
 	t = entity->entity_state.c;
 	if (t == 6 || t == 7) {
-		((void (*)(void*, int, void*, void*, int)) io_FormatTextBuffer)(
-			io_MessageFormatBuf,
-			0x407f,
-			(char*) actor + 0x30,
-			(char*) actor + 0x40,
-			2 * index + 0x9a8
-		);
+		io_FormatTextBuffer(io_MessageFormatBuf, 0x407f, (char*) actor + 0x30, (char*) actor + 0x40, 2 * index + 0x9a8);
 		he_MessageBoxQuickjump(
 			entity->entity_id.s32,
 			-1,
@@ -886,7 +860,7 @@ char str_NACHRICHTEN_DOMIZIL_12[] = "_NACHRICHTEN_DOMIZIL_12";
 /* ADDRESS: GOLDDE 0x005a9e40 */
 void he_NotifyDomizilStatus(void* recipient, void* subject, int variant)
 {
-	((void (*)(void*, int, void*, int)) io_FormatTextBuffer)(io_MessageFormatBuf, 0x4070, subject, variant + 0x4071);
+	io_FormatTextBuffer(io_MessageFormatBuf, 0x4070, subject, variant + 0x4071);
 	he_MessageBoxQuickjump(
 		((ENTITY_SLOT*) recipient)->entity_id.s32,
 		-1,

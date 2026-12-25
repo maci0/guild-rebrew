@@ -568,10 +568,6 @@ extern int dword_100f1dc;
 extern int dword_14ce8e0;
 extern unsigned short word_774970;
 extern unsigned char byte_7f4e28[];
-extern int dword_7f4c00;
-extern int dword_7f4c04;
-extern int dword_7f4c08;
-extern unsigned short word_7f4c0c;
 extern unsigned int dword_7e46ac;
 extern int dword_774654;
 extern int dword_772514;
@@ -1056,7 +1052,7 @@ void d2_RunGraveyardPickerDialog(
 		result->first.item = 0;
 		result->second.item = 0;
 	}
-	dlg = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "Locations\\Friedhof\\Graves");
+	dlg = (int) d2_LoadForm(0, 0, "Locations\\Friedhof\\Graves");
 	st.handle = dlg;
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
@@ -1291,7 +1287,7 @@ int d2_CreateRentAGraveDialog(int* dialogState, int locationText)
 	if (dialogState[7] == 0) {
 		return 0;
 	}
-	dialogState[0] = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "Locations\\Friedhof\\RentAGrave2");
+	dialogState[0] = (int) d2_LoadForm(0, 0, "Locations\\Friedhof\\RentAGrave2");
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dialogState[0]);
 	d2_SetForm(dialogState[0], 0);
@@ -1359,7 +1355,7 @@ int d2_ShowGraveyardConfirm(int building, int itemId, unsigned char slotIndex)
 	int r;
 
 	r = 0;
-	dlg = ((int (*)(int, int, int)) d2_LoadForm)(0, 0, (int) "Locations\\Friedhof\\Friedhof");
+	dlg = (int) d2_LoadForm(0, 0, "Locations\\Friedhof\\Friedhof");
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 0);
@@ -1441,7 +1437,7 @@ int d2_RunFriedhofDialog(char* entity, int a2, unsigned char a3, int choice)
 
 	r = 0;
 	cost = *(unsigned short*) (entity + 0x27) != gm_LocalPlayerSlot ? 16000 : 0;
-	dlg = ((int (*)(int, int, int)) d2_LoadForm)(0, 0, (int) "Locations\\Friedhof\\Friedhof");
+	dlg = (int) d2_LoadForm(0, 0, "Locations\\Friedhof\\Friedhof");
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 0);
@@ -1515,7 +1511,7 @@ int d2_RunRentGraveDialog(char* p, int a1, int a2)
 
 	sel = 0;
 	res = 0;
-	d = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "Locations\\Friedhof\\RentAGrave");
+	d = (int) d2_LoadForm(0, 0, "Locations\\Friedhof\\RentAGrave");
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(d);
 	d2_SetForm(d, 0);
@@ -1534,7 +1530,7 @@ int d2_RunRentGraveDialog(char* p, int a1, int a2)
 		else if (d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == back) {
 				d2_SetFormVisibility(d, 0);
-				if (((int (*)(char*, int, int, int)) d2_RunFriedhofDialog)(p, a1, a2, sel) == 1) {
+				if (d2_RunFriedhofDialog(p, a1, a2, sel) == 1) {
 					res = 1;
 					d2_DialogCloseRequested = 1;
 				}
@@ -1623,7 +1619,7 @@ int d2_ConfirmRentAGrave(char* who, int k)
 			&got
 		);
 	}
-	h = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "Locations\\Friedhof\\Friedhof");
+	h = (int) d2_LoadForm(0, 0, "Locations\\Friedhof\\Friedhof");
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 0);
@@ -1702,7 +1698,7 @@ void d2_OpenRentAGraveDialog(unsigned char* a0Arg)
 	a0 = (char*) a0Arg;
 
 	sel = 0;
-	dlg = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "Locations\\Friedhof\\RentAGrave");
+	dlg = (int) d2_LoadForm(0, 0, "Locations\\Friedhof\\RentAGrave");
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 0);
@@ -1761,7 +1757,7 @@ int d2_ConfirmGrabpflege(char* who, char* request)
 		return 0;
 	}
 	d2_InitPlayerBar(who, 0);
-	h = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "Locations\\Friedhof\\Friedhof");
+	h = (int) d2_LoadForm(0, 0, "Locations\\Friedhof\\Friedhof");
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 0);
@@ -1843,7 +1839,7 @@ int d2_ShowFriedhofGehilfenDialog(int a1, Req_d2_ShowFriedhofGehilfenDialog* req
 		}
 		return 0;
 	}
-	dlg = ((int (*)(int, int, int)) d2_LoadForm)(0, 0, (int) "Locations\\Friedhof\\Friedhof");
+	dlg = (int) d2_LoadForm(0, 0, "Locations\\Friedhof\\Friedhof");
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 0);
@@ -1956,7 +1952,7 @@ void d2_RunRohstoffsuchenDialog(unsigned char* gebaeude)
 		} while (j < 0xc);
 		h = he_fn_Handlung();
 	}
-	menu = (int) ((void* (*)(int, int, char*) ) d2_LoadForm)(0, 0, "HANDEL\\HANDEL_SUCHEN");
+	menu = (int) d2_LoadForm(0, 0, "HANDEL\\HANDEL_SUCHEN");
 	d2_CenterDialogWindows(menu);
 	d2_SetForm(menu, 0);
 	d2_DrawPanelFrame(d2_CurrentWindowId, 0x70f, 0x741);
@@ -1973,8 +1969,7 @@ void d2_RunRohstoffsuchenDialog(unsigned char* gebaeude)
 	d2_SetForm(menu, 2);
 	i = ((D2_GUI_WINDOW*) &d2_Windows[d2_CurrentWindowId])->width / 2 - 0xa8;
 	for (count = 0; count < n; count++) {
-		h = ((int (*)(D2_COORD, D2_COORD, int, int))
-				 d2_AddElementToWindow)((i + 0x28), (count * 0x50 + 0x19), ids[count] + 0xdf, d2_CurrentWindowId);
+		h = d2_AddElementToWindow((i + 0x28), (count * 0x50 + 0x19), ids[count] + 0xdf, d2_CurrentWindowId);
 		((D2_GUI_CONTROL*) d2_Controls)[h].value_05c = 1;
 		((D2_GUI_CONTROL*) d2_Controls)[h].flags_1d0 = 3;
 		((D2_GUI_CONTROL*) d2_Controls)[h].value_1dc = 100;
@@ -2180,7 +2175,7 @@ void d2_OpenFriedhofFogDialog(int building)
 		d3_EndCameraAndUiMode();
 		return;
 	}
-	dialogId = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, (char*) ADDR_6A9768);
+	dialogId = (int) d2_LoadForm(0, 0, (char*) ADDR_6A9768);
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dialogId);
 	d2_SetForm(dialogId, 0);
@@ -2271,7 +2266,7 @@ int d2_OpenSeanceDialog(int a1, char* s, struct result* out)
 		d2_ShowGreenMessageBox((int) txt_TextEntries[16588], (int) txt_TextEntries[16589], 0);
 		return 0;
 	}
-	h = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "Locations\\Friedhof\\Seance");
+	h = (int) d2_LoadForm(0, 0, "Locations\\Friedhof\\Seance");
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 0);
@@ -2339,7 +2334,7 @@ char* d2_RunSeance(char* a1, char* scriptSubjectArg)
 	int* subjectFields;
 
 	d2_RollSeanceAudioPairs(8, snd, ids, 0x40d7);
-	w = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "Locations\\Friedhof\\Seance2");
+	w = (int) d2_LoadForm(0, 0, "Locations\\Friedhof\\Seance2");
 	d2_SetOverlayAnimation(0, 0);
 	d2_PositionFormWindows(w, 1);
 	d2_SetForm(w, 0);
@@ -2454,7 +2449,7 @@ void d2_RunSeanceDialog(char* e, char* res)
 	if (gm_RandomFloat01() + f - 0.1f < 1.0f) {
 		b = 2;
 	}
-	h = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "Locations\\Friedhof\\Friedhof");
+	h = (int) d2_LoadForm(0, 0, "Locations\\Friedhof\\Friedhof");
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 0);
@@ -2539,7 +2534,7 @@ void d2_RunSeanceTreasureDialog(char* e, char* res)
 		cm_SendCopyEntityData(ev);
 		gm_IncreaseEntityStat(&((struct house_d2_RunSeanceTreasureDialog*) gm_EntitySlotTable)[gm_LocalPlayerSlot], 3);
 	}
-	h = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "Locations\\Friedhof\\Friedhof");
+	h = (int) d2_LoadForm(0, 0, "Locations\\Friedhof\\Friedhof");
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 0);
@@ -2620,7 +2615,7 @@ void d2_RunSeanceItemsDialog(char* e, char* res)
 	if (gm_RandomFloat01() + f - 0.2f < 1.0f) {
 		mode = 2;
 	}
-	h = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "Locations\\Friedhof\\Friedhof");
+	h = (int) d2_LoadForm(0, 0, "Locations\\Friedhof\\Friedhof");
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 0);
@@ -2912,7 +2907,7 @@ void d2_ShowHauntingDialog(char* subject)
 		return;
 	}
 	d2_InitPlayerBar(subject, 0);
-	h = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "Locations\\Friedhof\\Friedhof");
+	h = (int) d2_LoadForm(0, 0, "Locations\\Friedhof\\Friedhof");
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 0);
@@ -3047,8 +3042,8 @@ void d2_RunAlternLassenDialog(const unsigned char* entity)
 		d3_EndCameraAndUiMode();
 		return;
 	}
-	((void (*)(int, char)) d2_InitPlayerBar)((int) entity, 0);
-	dlg = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "Locations\\Friedhof\\Friedhof");
+	d2_InitPlayerBar((char*) entity, 0);
+	dlg = (int) d2_LoadForm(0, 0, "Locations\\Friedhof\\Friedhof");
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 0);
@@ -3242,7 +3237,7 @@ void d2_RunDeathPactDialog(char* gebaeude)
 	int sel;
 
 	d2_InitPlayerBar(gebaeude, 0);
-	dlg = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "Locations\\Friedhof\\Friedhof");
+	dlg = (int) d2_LoadForm(0, 0, "Locations\\Friedhof\\Friedhof");
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 0);
@@ -3429,7 +3424,7 @@ void d2_RunFriedhofUpgradeWorkerDialog(char* who)
 		d3_EndCameraAndUiMode();
 		return;
 	}
-	h = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "Locations\\Friedhof\\UpgradeWorker");
+	h = (int) d2_LoadForm(0, 0, "Locations\\Friedhof\\UpgradeWorker");
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 0);

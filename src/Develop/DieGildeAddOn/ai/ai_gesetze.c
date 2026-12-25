@@ -66,7 +66,7 @@ int ai_EvaluateLaw0x00(char* obj, int unused, int* out)
 
 	kind = gm_MapEntityStatRange((unsigned char) obj[0x164]);
 	skill = gm_GetEntitySkill(obj, 4);
-	n = ((int (*)(int)) gm_GetCitySkillAverage)(4) & 0xff;
+	n = gm_GetCitySkillAverage(4) & 0xff;
 	sum = (skill - ((float) n + 1.0f) * 0.003968254f) * 0.023809524f;
 	rechtschaffenheit_score = (*(float*) (obj + 0xf4) - 2.0) * *(float*) (obj + 0xfc);
 	gemeinheit_score = (*(float*) (obj + 0x100) - 2.0) * *(float*) (obj + 0x108);
@@ -250,8 +250,7 @@ int ai_EvaluateLaw0x04(char* entity, int unused, int* out)
 
 	(void) unused;
 	gm_MapEntityStatRange((unsigned char) entity[0x164]);
-	score = (gm_GetEntitySkill(entity, 3) -
-			 ((float) (((int (*)(int)) gm_GetCitySkillAverage)(3) & 0xff) + 1.0f) * 0.00396825420f) *
+	score = (gm_GetEntitySkill(entity, 3) - ((float) (gm_GetCitySkillAverage(3) & 0xff) + 1.0f) * 0.00396825420f) *
 			0.0238095243f;
 	rechtschaffenheit_score = ((*(float*) (entity + 0xf4) - 2.0) * *(float*) (entity + 0xfc));
 	gemeinheit_score = ((*(float*) (entity + 0x100) - 2.0) * *(float*) (entity + 0x108));
@@ -523,13 +522,13 @@ int ai_EvaluateLaw0x0c(Ent* entity, int unused, int* out)
 	difference = st.maximum - st.minimum;
 	if (range == 8) {
 		if (st.value > (int) (difference * 0.33f + st.minimum)) {
-			*out = st.minimum + ((unsigned short (*)(int)) gm_RandomMod)(3);
+			*out = st.minimum + (unsigned short) gm_RandomMod(3);
 			return 1;
 		}
 	}
 	else {
 		if (st.value < (int) (difference * 0.66f + st.minimum)) {
-			*out = st.maximum - ((unsigned short (*)(int)) gm_RandomMod)(3);
+			*out = st.maximum - (unsigned short) gm_RandomMod(3);
 			return 1;
 		}
 	}
@@ -576,13 +575,13 @@ int ai_EvaluateLaw0x0e(Ent* entity, int unused, int* out)
 	d = st.maximum - st.minimum;
 	if (r == 9) {
 		if (st.value < (int) (d * 0.55f + st.minimum)) {
-			*out = st.maximum - ((unsigned short (*)(int)) gm_RandomMod)(6);
+			*out = st.maximum - (unsigned short) gm_RandomMod(6);
 			return 1;
 		}
 	}
 	else {
 		if (st.value > (int) (d * 0.45f + st.minimum)) {
-			*out = st.minimum + ((unsigned short (*)(int)) gm_RandomMod)(6);
+			*out = st.minimum + (unsigned short) gm_RandomMod(6);
 			return 1;
 		}
 	}

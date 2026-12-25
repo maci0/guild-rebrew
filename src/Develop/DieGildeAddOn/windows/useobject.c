@@ -777,7 +777,7 @@ int gm_UseSmokeOrUnkendunkEffect(char* entity, int* target)
 				if (kind == 6 || kind == 7) {
 					io_FormatTextBuffer(text, 0xff2, pkt);
 					ent = ((BUILDING_RECORD*) pkt)->slot_index.u16;
-					((void (*)(int, int, char*, int, int, int)) he_PostEntityMessage)(
+					he_PostEntityMessage(
 						*(int*) (&((unsigned int*) gm_EntityIdField)[ent * 0x87]),
 						-1,
 						text,
@@ -828,7 +828,7 @@ int gm_UseSmokeOrUnkendunkEffect(char* entity, int* target)
 				if (kind == 6 || kind == 7) {
 					io_FormatTextBuffer(text, 0xff2, pkt);
 					ent = ((BUILDING_RECORD*) pkt)->slot_index.u16;
-					((void (*)(int, int, char*, int, int, int)) he_PostEntityMessage)(
+					he_PostEntityMessage(
 						*(int*) (&((unsigned int*) gm_EntityIdField)[ent * 0x87]),
 						-1,
 						text,
@@ -882,8 +882,7 @@ int gm_UseSkillModifier82Stats3And2(unsigned char* obj, int* request)
 			cm_SendCopyEntityData(&m);
 			if (e[2] == 6 || e[2] == 7) {
 				io_FormatTextBuffer(text2, 0xff8);
-				((void (*)(int, int, char*, int, int, int))
-					 he_PostEntityMessage)(((ENTITY_SLOT*) e)->entity_id.s32, -1, text2, 0, 0x5fb, 0);
+				he_PostEntityMessage(((ENTITY_SLOT*) e)->entity_id.s32, -1, text2, 0, 0x5fb, 0);
 			}
 			result = 1;
 		}
@@ -908,8 +907,7 @@ int gm_UseSkillModifier82Stats3And2(unsigned char* obj, int* request)
 			cm_SendCopyEntityData(&m);
 			if (e[2] == 6 || e[2] == 7) {
 				io_FormatTextBuffer(text2, 0xff8);
-				((void (*)(int, int, char*, int, int, int))
-					 he_PostEntityMessage)(((ENTITY_SLOT*) e)->entity_id.s32, -1, text2, 0, 0x5fb, 0);
+				he_PostEntityMessage(((ENTITY_SLOT*) e)->entity_id.s32, -1, text2, 0, 0x5fb, 0);
 			}
 			result = 1;
 		}
@@ -970,7 +968,7 @@ int gm_UseSkillModifier82Stats0And4(char* e, char* request)
 			send_hit(r->id);
 			if (r->kind == 6 || r->kind == 7) {
 				io_FormatTextBuffer(msg, 0xff6);
-				((void (*)(int, int, char*, int, int, int)) he_PostEntityMessage)(r->id, -1, msg, 0, 0x5fb, 0);
+				he_PostEntityMessage(r->id, -1, msg, 0, 0x5fb, 0);
 			}
 			return 1;
 		}
@@ -980,7 +978,7 @@ int gm_UseSkillModifier82Stats0And4(char* e, char* request)
 		if (r != 0) {
 			if (r->kind == 6 || r->kind == 7) {
 				io_FormatTextBuffer(msg, 0xff6);
-				((void (*)(int, int, char*, int, int, int)) he_PostEntityMessage)(r->id, -1, msg, 0, 0x5fb, 0);
+				he_PostEntityMessage(r->id, -1, msg, 0, 0x5fb, 0);
 			}
 			return 1;
 		}
@@ -1104,7 +1102,7 @@ int gm_IncreaseEntitySkill(unsigned char* e, int idx)
 		t2 = t1;
 		t2 *= 0.6f;
 		t2 += 0.2f;
-		add = ((((float (*)(void)) gm_RandomFloat01)() * t2 + (1.0f - t2)) * g_665368 * t1 + 1.0f);
+		add = (((float) gm_RandomFloat01() * t2 + (1.0f - t2)) * g_665368 * t1 + 1.0f);
 		cur = e[idx + 0x80];
 		if (add + cur > 252.0f) {
 			add = (252.0f - cur);
@@ -1232,8 +1230,7 @@ int gm_ObjGrantAffinity25(unsigned char* obj, int* arg)
 		cm_RequestCopyEntityData(*(int*) (obj + 4), ((ENTITY_SLOT*) e)->entity_id.s32, k * 25, 1);
 		if (e[2] == 6 || e[2] == 7) {
 			io_FormatTextBuffer(text2, 0xfe9, *(unsigned short*) obj);
-			((void (*)(int, int, char*, int, int, int))
-				 he_PostEntityMessage)(((ENTITY_SLOT*) e)->entity_id.s32, -1, text2, 0, 0x5ec, 0);
+			he_PostEntityMessage(((ENTITY_SLOT*) e)->entity_id.s32, -1, text2, 0, 0x5ec, 0);
 		}
 	}
 	return result;
@@ -1299,14 +1296,12 @@ unsigned int gm_ObjLowerMutualAffinity(int actorRec, int eventArgs)
 	kind = *((char*) firstTarget + 2);
 	if (kind == 6 || kind == 7) {
 		io_FormatTextBuffer(name, 0xfea, *secondTarget);
-		((void (*)(int, int, char*, int, int, int))
-			 he_PostEntityMessage)(((ENTITY_SLOT*) firstTarget)->entity_id.u32, -1, name, 1, 0x5fb, 0);
+		he_PostEntityMessage(((ENTITY_SLOT*) firstTarget)->entity_id.u32, -1, name, 1, 0x5fb, 0);
 	}
 	kind = *((char*) secondTarget + 2);
 	if (kind == 6 || kind == 7) {
 		io_FormatTextBuffer(name, 0xfeb, *firstTarget, *firstTarget);
-		((void (*)(int, int, char*, int, int, int))
-			 he_PostEntityMessage)(((ENTITY_SLOT*) secondTarget)->entity_id.u32, -1, name, 1, 0x5fb, 0);
+		he_PostEntityMessage(((ENTITY_SLOT*) secondTarget)->entity_id.u32, -1, name, 1, 0x5fb, 0);
 	}
 	return 1;
 }
@@ -1442,15 +1437,13 @@ unsigned int gm_LowerTargetStandingWithPeers(ENTITY_RECORD_VIEW* actor, unsigned
 				peers[1]->entity_index,
 				peers[2]->entity_index
 			);
-			((void (*)(int, int, char*, int, int, char*))
-				 he_PostEntityMessage)(target->entity_id, 0xffffffff, messageText, 1, 0x5fb, 0);
+			he_PostEntityMessage(target->entity_id, 0xffffffff, messageText, 1, 0x5fb, 0);
 		}
 		io_FormatTextBuffer(messageText, 0xfed, target->entity_index);
 		for (idxOrDelta = 0; idxOrDelta < 3; idxOrDelta++) {
 			entityType = peers[idxOrDelta]->entity_type;
 			if (entityType == 6 || entityType == 7) {
-				((void (*)(int, int, char*, int, int, char*))
-					 he_PostEntityMessage)(peers[idxOrDelta]->entity_id, 0xffffffff, messageText, 0, 0x5fb, 0);
+				he_PostEntityMessage(peers[idxOrDelta]->entity_id, 0xffffffff, messageText, 0, 0x5fb, 0);
 			}
 		}
 		if (actor->entity_type == 6) {
@@ -1566,7 +1559,7 @@ int gm_ObjBefriendThreeRivals(Ent_gm_ObjBefriendThreeRivals* ent, int* arg)
 	io_FormatTextBuffer(text, 0xfef, ent->id);
 	for (i = 0; i < 3; i++) {
 		if (picks[i]->kind == 6 || picks[i]->kind == 7) {
-			((void (*)(int, int, char*, int, int, int)) he_PostEntityMessage)(picks[i]->handle, -1, text, 0, 0x5ec, 0);
+			he_PostEntityMessage(picks[i]->handle, -1, text, 0, 0x5ec, 0);
 		}
 	}
 	if (ent->kind == 6) {
@@ -1620,13 +1613,11 @@ int gm_ObjCreateMutualRivalry(char* e, char* request)
 		cm_RequestCopyEntityData(((ENTITY_SLOT*) b)->entity_id.s32, ((ENTITY_SLOT*) a)->entity_id.s32, -0x19, result);
 		if (a[2] == 6 || a[2] == 7) {
 			io_FormatTextBuffer(msg, 0xfee, ((ENTITY_SLOT*) b)->entity_index.u16);
-			((void (*)(int, int, char*, int, int, int))
-				 he_PostEntityMessage)(((ENTITY_SLOT*) a)->entity_id.s32, -1, msg, 0, 0x5fb, 0);
+			he_PostEntityMessage(((ENTITY_SLOT*) a)->entity_id.s32, -1, msg, 0, 0x5fb, 0);
 		}
 		if (b[2] == 6 || b[2] == 7) {
 			io_FormatTextBuffer(msg, 0xfee, ((ENTITY_SLOT*) a)->entity_index.u16);
-			((void (*)(int, int, char*, int, int, int))
-				 he_PostEntityMessage)(((ENTITY_SLOT*) b)->entity_id.s32, -1, msg, 0, 0x5fb, 0);
+			he_PostEntityMessage(((ENTITY_SLOT*) b)->entity_id.s32, -1, msg, 0, 0x5fb, 0);
 		}
 	}
 done:
@@ -1646,7 +1637,7 @@ int gm_ObjTriggerAction0x35(char* e)
 				((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) p)->house])
 			);
 			*(Stamp*) (p + 0x52) = (*(Stamp*) &gm_GameTime);
-			((void (*)(int, char*)) cm_SendSetHE)(-1, p);
+			cm_SendSetHE(-1, (unsigned char*) p);
 		}
 	}
 	return 1;
@@ -1722,8 +1713,7 @@ found:
 	cm_RequestModifyEntityLevel(((ENTITY_SLOT*) r)->entity_id.s32, *p, -0x15);
 	if (r[2] == 6 || r[2] == 7) {
 		io_FormatTextBuffer(msg, 0x100a, *p + 0x16b7);
-		((void (*)(int, int, char*, int, int, int))
-			 he_PostEntityMessage)(((ENTITY_SLOT*) r)->entity_id.s32, -1, msg, 0, 0x5fb, 0);
+		he_PostEntityMessage(((ENTITY_SLOT*) r)->entity_id.s32, -1, msg, 0, 0x5fb, 0);
 	}
 	if (e[2] == 6) {
 		io_FormatTextBuffer(text, 0x1099, ((ENTITY_SLOT*) r)->entity_index.u16, *p + 0x16b7);
@@ -1780,7 +1770,7 @@ int gm_ObjSabotageBuildingHealth(unsigned char* obj, int* arg)
 	cm_RequestCopyEntityData(
 		((ENTITY_SLOT*) e)->entity_index.u16,
 		((House_gm_ObjSabotageBuildingHealth*) gm_EntitySlotTable)[q->w27].f4,
-		-20 - ((unsigned short (*)(int)) gm_RandomMod)(0x20),
+		-20 - (unsigned short) gm_RandomMod(0x20),
 		1
 	);
 	for (i = 0; i < 768; i++) {
@@ -1788,15 +1778,14 @@ int gm_ObjSabotageBuildingHealth(unsigned char* obj, int* arg)
 			((House_gm_ObjSabotageBuildingHealth*) gm_EntitySlotTable)[i].f16c == q) {
 			gm_ApplyEntityHealthDelta(
 				i,
-				-((((float (*)(void)) gm_RandomFloat01)() * 0.2f + 0.1f) *
+				-(((float) gm_RandomFloat01() * 0.2f + 0.1f) *
 				  ((House_gm_ObjSabotageBuildingHealth*) gm_EntitySlotTable)[i].f1c)
 			);
 		}
 	}
 	if (e[2] == 6 || e[2] == 7) {
 		io_FormatTextBuffer(text, 0x100b, q->w27, q->w27, q);
-		((void (*)(int, int, char*, int, int, int))
-			 he_PostEntityMessage)(((ENTITY_SLOT*) e)->entity_id.s32, -1, text, 0, 0x5fb, 0);
+		he_PostEntityMessage(((ENTITY_SLOT*) e)->entity_id.s32, -1, text, 0, 0x5fb, 0);
 	}
 	if (obj[2] == 6) {
 		io_FormatTextBuffer(text2, 0x109b, ((ENTITY_SLOT*) e)->entity_index.u16, q->w27, q);
@@ -1864,7 +1853,7 @@ int gm_ObjForceSellBuildingStock(char* actor, char* action)
 
 	if (base[2] == 6 || base[2] == 7) {
 		io_FormatTextBuffer(text, 0x100c, recordAddr);
-		((void (*)(int, int, char*, int, int, int)) he_PostEntityMessage)(*(int*) (base + 4), -1, text, 0, 0x5fb, 0);
+		he_PostEntityMessage(*(int*) (base + 4), -1, text, 0, 0x5fb, 0);
 	}
 	if (actor[2] == 6) {
 		io_FormatTextBuffer(detail, 0x109d, ((BUILDING_RECORD*) recordAddr)->slot_index.u16, recordAddr);
@@ -1908,7 +1897,7 @@ int gm_ObjDisruptTargetRivals(ENTITY_RECORD* obj, int* arg)
 		}
 	}
 	start = ((unsigned short (*)(int)) gm_RandomMod)(0x300);
-	step = ai_SlotSearchStepTable[((unsigned short (*)(int)) gm_RandomMod)(0x10)];
+	step = ai_SlotSearchStepTable[(unsigned short) gm_RandomMod(0x10)];
 	n = 3;
 	do {
 		if (((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[start].entity_index != 0xffff &&
@@ -1921,14 +1910,9 @@ int gm_ObjDisruptTargetRivals(ENTITY_RECORD* obj, int* arg)
 		start = (start + step) % 0x300;
 	} while (n != 0);
 	for (i = 0; i < 3; i++) {
-		cm_RequestCopyEntityData(
-			e->entity_id,
-			picks[i]->entity_id,
-			((unsigned short (*)(int)) gm_RandomMod)(0x20) + 0x14,
-			1
-		);
+		cm_RequestCopyEntityData(e->entity_id, picks[i]->entity_id, (unsigned short) gm_RandomMod(0x20) + 0x14, 1);
 	}
-	gm_ApplyEntityHealthDelta(e->entity_index, -0x32 - ((unsigned short (*)(int)) gm_RandomMod)(0x40));
+	gm_ApplyEntityHealthDelta(e->entity_index, -0x32 - (unsigned short) gm_RandomMod(0x40));
 	if (e->entity_state == 6 || e->entity_state == 7) {
 		io_FormatTextBuffer(
 			text,
@@ -1938,19 +1922,19 @@ int gm_ObjDisruptTargetRivals(ENTITY_RECORD* obj, int* arg)
 			picks[1]->entity_index,
 			picks[2]->entity_index
 		);
-		((void (*)(int, int, char*, int, int, int)) he_PostEntityMessage)(e->entity_id, -1, text, 1, 0x5fb, 0);
+		he_PostEntityMessage(e->entity_id, -1, text, 1, 0x5fb, 0);
 	}
 	if (picks[0]->entity_state == 6 || picks[0]->entity_state == 7) {
 		io_FormatTextBuffer(text, 0x100e, e->entity_index, picks[1]->entity_index, picks[2]->entity_index);
-		((void (*)(int, int, char*, int, int, int)) he_PostEntityMessage)(picks[0]->entity_id, -1, text, 1, 0x5fb, 0);
+		he_PostEntityMessage(picks[0]->entity_id, -1, text, 1, 0x5fb, 0);
 	}
 	if (picks[1]->entity_state == 6 || picks[1]->entity_state == 7) {
 		io_FormatTextBuffer(text, 0x100f, e->entity_index, picks[0]->entity_index, picks[2]->entity_index);
-		((void (*)(int, int, char*, int, int, int)) he_PostEntityMessage)(picks[1]->entity_id, -1, text, 1, 0x5fb, 0);
+		he_PostEntityMessage(picks[1]->entity_id, -1, text, 1, 0x5fb, 0);
 	}
 	if (picks[2]->entity_state == 6 || picks[2]->entity_state == 7) {
 		io_FormatTextBuffer(text, 0x100f, e->entity_index, picks[0]->entity_index, picks[1]->entity_index);
-		((void (*)(int, int, char*, int, int, int)) he_PostEntityMessage)(picks[2]->entity_id, -1, text, 1, 0x5fb, 0);
+		he_PostEntityMessage(picks[2]->entity_id, -1, text, 1, 0x5fb, 0);
 	}
 	arg[4] = 1;
 	if (obj->entity_state == 6) {
@@ -2048,7 +2032,7 @@ int gm_ObjApplyAction0x5b(char* e, char* action)
 	if (r == 0) {
 		return 0;
 	}
-	if (gm_HasActiveSpecialObject(r, 0x2c4) == 0 || ((float (*)(void)) gm_RandomFloat01)() > 0.75f) {
+	if (gm_HasActiveSpecialObject(r, 0x2c4) == 0 || (float) gm_RandomFloat01() > 0.75f) {
 		cm_SendBlockCharacter(((ENTITY_SLOT*) r)->entity_id.s32, 1, 0);
 	}
 	*(int*) (action + 0x10) = 1;
@@ -2098,8 +2082,7 @@ int gm_ObjBefriendOppositeGender(char* ent, int* arg)
 	cm_RequestCopyEntityData(*(int*) (ent + 4), ((ENTITY_SLOT*) obj)->entity_id.s32, 0x19, ok);
 	if (obj[2] == 6 || obj[2] == 7) {
 		io_FormatTextBuffer(text, 0xffa, *(unsigned short*) ent);
-		((void (*)(int, int, char*, int, int, int))
-			 he_PostEntityMessage)(((ENTITY_SLOT*) obj)->entity_id.s32, -1, text, 0, 0x5ec, 0);
+		he_PostEntityMessage(((ENTITY_SLOT*) obj)->entity_id.s32, -1, text, 0, 0x5ec, 0);
 	}
 	if (ent[2] == 6) {
 		rec = gm_LookupSpecialObjectRecord(**(unsigned short**) arg, &tmp);
@@ -2152,8 +2135,7 @@ int gm_UseSkillModifier82Stats3And5(char* e, char* request)
 			send_hit_gm_UseSkillModifier82Stats3And5(((ENTITY_SLOT*) r)->entity_id.s32);
 			if (r[2] == 6 || r[2] == 7) {
 				io_FormatTextBuffer(msg, 0xffb);
-				((void (*)(int, int, char*, int, int, int))
-					 he_PostEntityMessage)(((ENTITY_SLOT*) r)->entity_id.s32, -1, msg, 0, 0x5fb, 0);
+				he_PostEntityMessage(((ENTITY_SLOT*) r)->entity_id.s32, -1, msg, 0, 0x5fb, 0);
 			}
 			p = gm_LookupSpecialObjectRecord(**(unsigned short**) request, &out);
 			*(int*) (request + 0x10) = 1;
@@ -2168,8 +2150,7 @@ int gm_UseSkillModifier82Stats3And5(char* e, char* request)
 			send_hit_gm_UseSkillModifier82Stats3And5(((ENTITY_SLOT*) r)->entity_id.s32);
 			if (r[2] == 6 || r[2] == 7) {
 				io_FormatTextBuffer(msg, 0xffb);
-				((void (*)(int, int, char*, int, int, int))
-					 he_PostEntityMessage)(((ENTITY_SLOT*) r)->entity_id.s32, -1, msg, 0, 0x5fb, 0);
+				he_PostEntityMessage(((ENTITY_SLOT*) r)->entity_id.s32, -1, msg, 0, 0x5fb, 0);
 			}
 			return 1;
 		}
@@ -2227,8 +2208,7 @@ int gm_ObjTriggerRandomCrime(char* ent, int* arg)
 	}
 	if (n == 0) {
 		io_FormatTextBuffer(text, 0xffe);
-		((void (*)(int, int, char*, int, int, int))
-			 he_PostEntityMessage)(((ENTITY_SLOT*) obj)->entity_id.s32, -1, text, 0, 0x5fa, 0);
+		he_PostEntityMessage(((ENTITY_SLOT*) obj)->entity_id.s32, -1, text, 0, 0x5fa, 0);
 		return 0;
 	}
 	r = rand() % n;
@@ -2251,8 +2231,7 @@ int gm_ObjTriggerRandomCrime(char* ent, int* arg)
 	}
 	if (obj[2] == 6 || obj[2] == 7) {
 		io_FormatTextBuffer(text, 0xffe);
-		((void (*)(int, int, char*, int, int, int))
-			 he_PostEntityMessage)(((ENTITY_SLOT*) obj)->entity_id.s32, -1, text, 0, 0x5fb, 0);
+		he_PostEntityMessage(((ENTITY_SLOT*) obj)->entity_id.s32, -1, text, 0, 0x5fb, 0);
 	}
 	if (ent[2] == 6) {
 		rec = gm_LookupSpecialObjectRecord(**(unsigned short**) arg, &tmp);
@@ -2314,8 +2293,7 @@ int gm_ObjTriggerMultiCrimes(char* ent, int* arg)
 	}
 	if (n == 0) {
 		io_FormatTextBuffer(text, 0xfff);
-		((void (*)(int, int, char*, int, int, int))
-			 he_PostEntityMessage)(((ENTITY_SLOT*) obj)->entity_id.s32, -1, text, 0, 0x5fa, 0);
+		he_PostEntityMessage(((ENTITY_SLOT*) obj)->entity_id.s32, -1, text, 0, 0x5fa, 0);
 		return 0;
 	}
 	r = rand() % n;
@@ -2354,8 +2332,7 @@ int gm_ObjTriggerMultiCrimes(char* ent, int* arg)
 	}
 	if (obj[2] == 6 || obj[2] == 7) {
 		io_FormatTextBuffer(text, 0xfff);
-		((void (*)(int, int, char*, int, int, int))
-			 he_PostEntityMessage)(((ENTITY_SLOT*) obj)->entity_id.s32, -1, text, 0, 0x5fb, 0);
+		he_PostEntityMessage(((ENTITY_SLOT*) obj)->entity_id.s32, -1, text, 0, 0x5fb, 0);
 	}
 	if (ent[2] == 6) {
 		rec = gm_LookupSpecialObjectRecord(**(unsigned short**) arg, &tmp);
