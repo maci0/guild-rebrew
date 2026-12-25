@@ -2364,7 +2364,7 @@ int gm_IsDiceStageValid();
 int gm_ExecuteDiceStage();
 int ai_EvalBlackjackAction();
 int gm_UpdateDiceGameState();
-int gm_AmountToUnits();
+int gm_AmountToUnits(int amount, unsigned char type);
 void d2_ShowWirtshausDiceStep(
 	unsigned char* a0,
 	unsigned char* a1,
@@ -4205,7 +4205,7 @@ void d2_RefreshWorkshopInventoryGrids(int dialog, int form, int make_icon, unsig
 	p = (int*) ADDR_778D50;
 	do {
 		if (*p == -1) {
-			*p = ((int (*)(D2_COORD, D2_COORD, int, int)) d2_AddElementToWindow)(0, 0, 0x743, d2_CurrentWindowId);
+			*p = d2_AddElementToWindow(0, 0, 0x743, d2_CurrentWindowId);
 		}
 		p += 5;
 	} while ((int) p < ADDR_778DA0);
@@ -4215,7 +4215,7 @@ void d2_RefreshWorkshopInventoryGrids(int dialog, int form, int make_icon, unsig
 	p = (int*) ADDR_779130;
 	do {
 		if (*p == -1) {
-			*p = ((int (*)(D2_COORD, D2_COORD, int, int)) d2_AddElementToWindow)(0, 0, 0x743, d2_CurrentWindowId);
+			*p = d2_AddElementToWindow(0, 0, 0x743, d2_CurrentWindowId);
 		}
 		p += 5;
 	} while ((int) p < ADDR_779158);
@@ -4586,7 +4586,7 @@ void d2_LayoutProduktionSlotGrid(int dialog, int form, int make_icon, unsigned i
 	p = (int*) ((int) &d2_WareInputLanes + 0x10);
 	do {
 		if (*p == -1) {
-			*p = ((int (*)(D2_COORD, D2_COORD, int, int)) d2_AddElementToWindow)(0, 0, 0x743, *&d2_CurrentWindowId);
+			*p = d2_AddElementToWindow(0, 0, 0x743, *&d2_CurrentWindowId);
 		}
 		p += 5;
 	} while ((int) p < ((int) &d2_WareInputLanes + 0x60));
@@ -7892,7 +7892,7 @@ void d2_RunTechTreeDialog(char* a0, int a1)
 							n = eval_ObjektPreis2Credits(sel, 100);
 							amount = (n * f);
 							if (*(unsigned short*) (a0 + 0x27) != *(unsigned short*) gm_CityEntity) {
-								if (((int (*)(char*, int, char)) gm_CheckEntityStock)(
+								if (gm_CheckEntityStock(
 										(char*) &((ENTITY_RECORD*)
 													  gm_EntitySlotTable)[(unsigned int) gm_LocalPlayerSlot],
 										amount,
@@ -10319,8 +10319,7 @@ void d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* a1)
 		dlg = 0x19;
 #endif
 		do {
-			h = ((int (*)(D2_COORD, D2_COORD, int, int))
-					 d2_AddElementToWindow)(y + 0x28, SEARCH_ROW_Y, ids[i] + 0xdf, d2_CurrentWindowId);
+			h = d2_AddElementToWindow(y + 0x28, SEARCH_ROW_Y, ids[i] + 0xdf, d2_CurrentWindowId);
 			((D2_GUI_CONTROL*) d2_Controls)[h].value_05c = 1;
 			((D2_GUI_CONTROL*) d2_Controls)[h].flags_1d0 = 3;
 			((D2_GUI_CONTROL*) d2_Controls)[h].value_1dc = 100;
@@ -11916,8 +11915,7 @@ void d2_RenderDialogIconsAndText(int a)
 	x = 0x1c;
 	y = 0x1d;
 	while (i < 3) {
-		((void (*)(int, int, int, int))
-			 d2_AddElementToWindow)(x, y, ((unsigned short (*)(int)) gm_RandomMod)(6) + 0x75b, d2_CurrentWindowId);
+		d2_AddElementToWindow(x, y, ((unsigned short (*)(int)) gm_RandomMod)(6) + 0x75b, d2_CurrentWindowId);
 		i++;
 		if (i % 8 == 0) {
 			x = 0;
@@ -11944,7 +11942,7 @@ void d2_RenderDiceRollIcons(int a, unsigned char* p)
 		x = 0x1c;
 		y = 0x1d;
 		while (i < p[4]) {
-			((void (*)(int, int, int, int)) d2_AddElementToWindow)(x, y, p[0xc + i] + 0x75a, d2_CurrentWindowId);
+			d2_AddElementToWindow(x, y, p[0xc + i] + 0x75a, d2_CurrentWindowId);
 			i++;
 			if (i % 8 == 0) {
 				x = 0;
@@ -11954,19 +11952,14 @@ void d2_RenderDiceRollIcons(int a, unsigned char* p)
 			}
 			y = i > 7 ? 0x46 : 0x1d;
 		}
-		((void (*)(int, int, int, int)) d2_AddElementToWindow)(
-			x,
-			y,
-			((unsigned short (*)(unsigned short)) gm_RandomMod)(6) + 0x75b,
-			d2_CurrentWindowId
-		);
+		d2_AddElementToWindow(x, y, ((unsigned short (*)(unsigned short)) gm_RandomMod)(6) + 0x75b, d2_CurrentWindowId);
 	}
 	else {
 		i = 0;
 		x = 0x1c;
 		y = 0x1d;
 		while (i < p[4]) {
-			((void (*)(int, int, int, int)) d2_AddElementToWindow)(x, y, 0x761, d2_CurrentWindowId);
+			d2_AddElementToWindow(x, y, 0x761, d2_CurrentWindowId);
 			i++;
 			if (i % 8 == 0) {
 				x = 0;
@@ -11976,12 +11969,7 @@ void d2_RenderDiceRollIcons(int a, unsigned char* p)
 			}
 			y = i > 7 ? 0x46 : 0x1d;
 		}
-		((void (*)(int, int, int, int)) d2_AddElementToWindow)(
-			x,
-			y,
-			((unsigned short (*)(unsigned short)) gm_RandomMod)(6) + 0x75b,
-			d2_CurrentWindowId
-		);
+		d2_AddElementToWindow(x, y, ((unsigned short (*)(unsigned short)) gm_RandomMod)(6) + 0x75b, d2_CurrentWindowId);
 	}
 }
 
@@ -12000,7 +11988,7 @@ void d2_RenderPlayerDiceIcons(int text, unsigned char* player)
 	if (*(char*) (*(int*) player + 2) == 6) {
 		y = 0x1d;
 		while (i < player[4]) {
-			((void (*)(int, int, int, int)) d2_AddElementToWindow)(x, y, player[0xc + i] + 0x75a, d2_CurrentWindowId);
+			d2_AddElementToWindow(x, y, player[0xc + i] + 0x75a, d2_CurrentWindowId);
 			i++;
 			if (i % 8 == 0) {
 				x = 0;
@@ -12014,7 +12002,7 @@ void d2_RenderPlayerDiceIcons(int text, unsigned char* player)
 	else {
 		y = 0x1d;
 		while (i < player[4]) {
-			((void (*)(int, int, int, int)) d2_AddElementToWindow)(x, y, 0x761, d2_CurrentWindowId);
+			d2_AddElementToWindow(x, y, 0x761, d2_CurrentWindowId);
 			i++;
 			if (i % 8 == 0) {
 				x = 0;
@@ -14454,7 +14442,7 @@ void d2_ShowDunkleEcke(char* building, char* a1)
 			if (j != -1) {
 				for (i = 0; i < 3; i++) {
 					if (*(int*) (a1 + 0x1c + i * 4) == seen[j]) {
-						if (((int (*)(char*, unsigned int, char)) gm_CheckEntityStock)(
+						if (gm_CheckEntityStock(
 								(char*) &g_slot_table[gm_LocalPlayerSlot * 0x21c],
 								vals[j],
 								gm_ActiveTownIndex
@@ -14659,9 +14647,9 @@ int d2_AddTradeGoodPriceTile(int x, int y, int layer, int itemId, int priceMode)
 	int w;
 	float f;
 
-	((int (*)(int, int, int, int)) d2_AddElementToWindow)(x, y, 0x525, layer);
-	r = ((int (*)(int, int, int, int)) d2_AddElementToWindow)(x + 2, y + 2, itemId + 0xdf, layer);
-	((int (*)(int, int, int, int)) d2_AddElementToWindow)(x + 3, y + 0x35, 0x746, layer);
+	d2_AddElementToWindow(x, y, 0x525, layer);
+	r = d2_AddElementToWindow(x + 2, y + 2, itemId + 0xdf, layer);
+	d2_AddElementToWindow(x + 3, y + 0x35, 0x746, layer);
 	*(int*) ((char*) d2_Controls + r * 748 + 0x4c) = 1;
 	f = ((float (*)(int, int)) gm_GetSeasonPrice)(itemId, priceMode);
 	d2_FormatCurrencyString(f, priceMode, text);
@@ -15178,13 +15166,11 @@ void d2_RunWeinkellerDialog(void)
 	io_AppendText((char*) (0x1a4c));
 	d2_SetForm(dlg, 2);
 	sl = d2_GetWindowListItem(dlg, 2, io_AppendText((char*) (0x1a4d), gm_ActiveTownIndex));
-	max = ((int (*)(int, char)) gm_AmountToUnits)(stock, gm_ActiveTownIndex) +
-					  ((int (*)(int, char)) gm_AmountToUnits)(have, gm_ActiveTownIndex) >
-				  ((int (*)(int, char)) gm_AmountToUnits)(stock, gm_ActiveTownIndex)
-			  ? ((int (*)(int, char)) gm_AmountToUnits)(stock, gm_ActiveTownIndex) +
-					((int (*)(int, char)) gm_AmountToUnits)(have, gm_ActiveTownIndex)
-			  : ((int (*)(int, char)) gm_AmountToUnits)(stock, gm_ActiveTownIndex);
-	d2_SetElementValue(sl, 0, max, ((int (*)(int, char)) gm_AmountToUnits)(stock, gm_ActiveTownIndex));
+	max = gm_AmountToUnits(stock, gm_ActiveTownIndex) + gm_AmountToUnits(have, gm_ActiveTownIndex) >
+				  gm_AmountToUnits(stock, gm_ActiveTownIndex)
+			  ? gm_AmountToUnits(stock, gm_ActiveTownIndex) + gm_AmountToUnits(have, gm_ActiveTownIndex)
+			  : gm_AmountToUnits(stock, gm_ActiveTownIndex);
+	d2_SetElementValue(sl, 0, max, gm_AmountToUnits(stock, gm_ActiveTownIndex));
 	d2_SetOverlayAnimation(0, 0);
 	if (main_RunFrameLoop((void*) d2_RunWeinkellerDialog, 0x677c7) != 0) {
 		do {
@@ -15528,8 +15514,7 @@ void d2_AcceptLoanOffer(char* building, char* offer)
 	if (building == 0) {
 		return;
 	}
-	if (((int (*)(void*, int, char))
-			 gm_CheckEntityStock)(g, ((HE_ACTION_RECORD*) offer)->f_b4.s32, (*(char*) &gm_ActiveTownIndex)) == 0) {
+	if (gm_CheckEntityStock(g, ((HE_ACTION_RECORD*) offer)->f_b4.s32, (*(char*) &gm_ActiveTownIndex)) == 0) {
 		return;
 	}
 	if (((int (*)(char*, int)) d2_ShowModalMessageBox)(msg, 1) == 0) {
@@ -15651,9 +15636,8 @@ void d2_ShowLoanDialog(char* p)
 			w = *(short*) (d2_FileObjTable + 0x269d8);
 			for (i = 0; i < count; i++) {
 				d2_SetForm(dialog, 2);
-				rows[i].text = ((
-					int (*)(D2_COORD, D2_COORD, int, int)
-				) d2_AddElementToWindow)((CURRENT_WINDOW_WIDTH - w) >> 1, i * (h + 8), 0x75a, d2_CurrentWindowId);
+				rows[i].text =
+					d2_AddElementToWindow((CURRENT_WINDOW_WIDTH - w) >> 1, i * (h + 8), 0x75a, d2_CurrentWindowId);
 				rows[i].image = ((
 					int (*)(D2_COORD, D2_COORD, D2_COORD, D2_COORD, int, int)
 				) d2_CreateChildWindow)((CURRENT_WINDOW_WIDTH - w) >> 1, i * (h + 8), w, h, 0x10, d2_CurrentWindowId);
@@ -15829,12 +15813,7 @@ void d2_RunKreditFreigabeDialog(char* o)
 	it2 = d2_GetWindowListItem((int) dlg, 2, txt + 1);
 	FREIGABE_CONTROL(it1, 5, 0x28, *(int*) (o + 0x65));
 	sval = gm_AccumulateTyped2(*(u16*) (o + 0x27) * 0x21c + FREIGABE_ENTITIES);
-	FREIGABE_CONTROL(
-		it2,
-		0,
-		((int (*)(int, unsigned char)) gm_AmountToUnits)(sval, gm_ActiveTownIndex),
-		((int (*)(int, unsigned char)) gm_AmountToUnits)(have, gm_ActiveTownIndex)
-	);
+	FREIGABE_CONTROL(it2, 0, gm_AmountToUnits(sval, gm_ActiveTownIndex), gm_AmountToUnits(have, gm_ActiveTownIndex));
 	d2_SetOverlayAnimation(0, 0);
 	while (main_RunFrameLoop((void*) d2_RunKreditFreigabeDialog, 0x677c7) != 0) {
 		if (io_RightButtonReleased != 0 || d2_DialogButtonAction == 1) {
@@ -18250,7 +18229,7 @@ void d2_OpenRathausGebInfo(void)
 			for (i = 0; i < n; i++) {
 				if (d2_CurrentElementId == rows[i].btn &&
 					*(unsigned short*) (rows[i].obj + 0x27) != gm_LocalPlayerSlot &&
-					((int (*)(Player_d2_OpenRathausGebInfo*, int, char)) gm_CheckEntityStock)(
+					gm_CheckEntityStock(
 						((Player_d2_OpenRathausGebInfo*) &((ENTITY_RECORD_VIEW*)
 															   gm_EntitySlotTable)[gm_LocalPlayerSlot]),
 						*(int*) (rows[i].rel + 0xb0),
@@ -18398,8 +18377,7 @@ void d2_RunBuergerrechtDialog(char* p)
 		}
 		if (d2_DialogButtonAction != -1) {
 			if (d2_DialogButtonAction == DIALOG_BUTTON_OK &&
-				((int (*)(ENTITY_RECORD*, int, unsigned char)) gm_CheckEntityStock)(ent, 0x3e80, gm_ActiveTownIndex) !=
-					0) {
+				gm_CheckEntityStock(ent, 0x3e80, gm_ActiveTownIndex) != 0) {
 				char msg[0xf8];
 				char text[0x200];
 
@@ -18879,9 +18857,9 @@ void d2_RunGildenkasseDialog(unsigned char* p)
 		d2_ClampAmountToRange(0x640, acc, 0x20, &col);
 		d2_SetElementValue(
 			d2_GetWindowListItem(d, 1, b),
-			((int (*)(int, unsigned char)) gm_AmountToUnits)(0x640, gm_ActiveTownIndex),
-			((int (*)(int, unsigned char)) gm_AmountToUnits)(col, gm_ActiveTownIndex),
-			((int (*)(int, unsigned char)) gm_AmountToUnits)(0x640, gm_ActiveTownIndex)
+			gm_AmountToUnits(0x640, gm_ActiveTownIndex),
+			gm_AmountToUnits(col, gm_ActiveTownIndex),
+			gm_AmountToUnits(0x640, gm_ActiveTownIndex)
 		);
 		h1 = d2_GetWindowListItem(d, 1, b + 1);
 		h2 = d2_GetWindowListItem(d, 1, b + 2);
@@ -18895,7 +18873,7 @@ void d2_RunGildenkasseDialog(unsigned char* p)
 			if (d2_CurrentElementId == h1) {
 				v = d2_GetControlValue(d2_GetWindowListItem(d, 1, b));
 				v = gm_ConvertUnitsToAmount(v, gm_ActiveTownIndex);
-				if (((int (*)(ENTITY_RECORD*, int, unsigned char)) gm_CheckEntityStock)(
+				if (gm_CheckEntityStock(
 						((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot]),
 						v,
 						gm_ActiveTownIndex
@@ -18939,7 +18917,7 @@ int d2_RunZunftLevel2Dialog(int unused, char* target)
 		) * 0.01f,
 		160.0f
 	);
-	if (((int (*)(ZUNFT_ENTITY_VIEW*, int, unsigned char)) gm_CheckEntityStock)(
+	if (gm_CheckEntityStock(
 			((ZUNFT_ENTITY_VIEW*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot]),
 			cost,
 			gm_ActiveTownIndex
@@ -18970,7 +18948,7 @@ int d2_RunZunftLevel2Dialog(int unused, char* target)
 		}
 		if (d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == w1 &&
-				((int (*)(ZUNFT_ENTITY_VIEW*, int, unsigned char)) gm_CheckEntityStock)(
+				gm_CheckEntityStock(
 					((ZUNFT_ENTITY_VIEW*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot]),
 					cost,
 					gm_ActiveTownIndex
@@ -19516,9 +19494,9 @@ void d2_RunKircheSpendenDialog(char* gebaeude)
 		c = d2_GetWindowListItem(dlg, 1, c);
 		SPEND_VALUE(
 			c,
-			((int (*)(int, unsigned char)) gm_AmountToUnits)(cnt, gm_ActiveTownIndex),
-			((int (*)(int, unsigned char)) gm_AmountToUnits)(b, gm_ActiveTownIndex),
-			((int (*)(int, unsigned char)) gm_AmountToUnits)(cnt, gm_ActiveTownIndex)
+			gm_AmountToUnits(cnt, gm_ActiveTownIndex),
+			gm_AmountToUnits(b, gm_ActiveTownIndex),
+			gm_AmountToUnits(cnt, gm_ActiveTownIndex)
 		);
 		d2_SetForm(dlg, 2);
 		n = io_AppendText((char*) (0x1989));
@@ -19534,8 +19512,7 @@ void d2_RunKircheSpendenDialog(char* gebaeude)
 			if (d2_CurrentElementId == a) {
 				d = d2_GetControlValue(c);
 				d = gm_ConvertUnitsToAmount(d, gm_ActiveTownIndex);
-				if (((int (*)(void*, int, unsigned char))
-						 gm_CheckEntityStock)(SPEND_ENTITY(gm_LocalPlayerSlot), d, gm_ActiveTownIndex) != 0) {
+				if (gm_CheckEntityStock(SPEND_ENTITY(gm_LocalPlayerSlot), d, gm_ActiveTownIndex) != 0) {
 					cm_RequestMoveCredits(h->entity_id.s32, SPEND_ID(gm_LocalPlayerSlot), gm_ActiveTownIndex, d);
 					donation.work.product = d * 255;
 					frac = (float) donation.work.product / donation.total.amount;
@@ -19649,8 +19626,7 @@ void d2_RunAblassDialog(int churchBuilding, int message)
 		}
 		else if (
 			d2_DialogButtonAction != -1 && d2_CurrentElementId == item &&
-			((int (*)(char*, int, char))
-				 gm_CheckEntityStock)((char*) ABLASS_ENTITY(gm_LocalPlayerSlot), cost, gm_ActiveTownIndex) != 0
+			gm_CheckEntityStock((char*) ABLASS_ENTITY(gm_LocalPlayerSlot), cost, gm_ActiveTownIndex) != 0
 		) {
 			rec = (ENTITY_SLOT*) ABLASS_ENTITY(gm_LocalPlayerSlot);
 			cm_BeginPacketFieldDelta((char*) rec, rec->entity_id.s32);
@@ -19748,7 +19724,7 @@ void d2_RunTaufeDialog(char* e, int unused)
 			}
 			if (d2_DialogButtonAction != -1) {
 				if (d2_CurrentElementId == firstButton) {
-					if (((int (*)(void*, int, char)) gm_CheckEntityStock)(
+					if (gm_CheckEntityStock(
 							&((struct house*) TAUFE_TABLE)[gm_LocalPlayerSlot],
 							d,
 							gm_ActiveTownIndex
@@ -19817,7 +19793,7 @@ void d2_RunTaufeDialog(char* e, int unused)
 			}
 			if (d2_DialogButtonAction != -1) {
 				if (d2_CurrentElementId == firstButton) {
-					if (((int (*)(void*, int, char)) gm_CheckEntityStock)(
+					if (gm_CheckEntityStock(
 							&((struct house*) TAUFE_TABLE)[gm_LocalPlayerSlot],
 							t,
 							gm_ActiveTownIndex
@@ -20653,7 +20629,7 @@ void d2_RunKerkermeisterBribeDialog(char* building)
 	ctl1 = d2_GetWindowListItem(dlg, 1, id);
 	ctl2 = d2_GetWindowListItem(dlg, 1, id + 1);
 	id = gm_SumSlotTreasury(gm_LocalPlayerSlot);
-	d2_SetElementValue(ctl1, 0x96, ((int (*)(int, unsigned char)) gm_AmountToUnits)(id, gm_ActiveTownIndex), 0xfa);
+	d2_SetElementValue(ctl1, 0x96, gm_AmountToUnits(id, gm_ActiveTownIndex), 0xfa);
 	d2_SetOverlayAnimation(0, 0);
 	do {
 		if (io_RightButtonReleased != 0) {
