@@ -268,9 +268,6 @@ VAR _d3_MorphLightRadius, 0x633b18
 VAR _d3_SceneLightingVec, 0x633b1c
 VAR _g_633b20, 0x633b20
 VAR _g_633b24, 0x633b24
-VAR _d3_TransformedBoundsCorners, 0x633b30
-VAR _d3_QuadtreeNodePool, 0x633db0
-VAR _d3_QuadtreeLinkPool, 0x633db4
 VAR _d3s_ShadowCacheCapacity, 0x633db8
 VAR _d3s_ShadowCacheSlotSize, 0x633dbc
 VAR _d3s_ShadowsDrawn, 0x633dc0

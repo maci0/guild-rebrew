@@ -1475,7 +1475,6 @@ d3_BuildOctreeHistogram.c.obj : error LNK2001: unresolved external symbol _d3_Oc
 d3_BuildOctreeHistogram.c.obj : error LNK2001: unresolved external symbol _d3_OctreeMortonG
 d3_BuildOctreeHistogram.c.obj : error LNK2001: unresolved external symbol _d3_OctreeMortonB
 d3_BuildOctreeHistogram.c.obj : error LNK2001: unresolved external symbol _d3_OctreeHeap
-d3_BuildSceneQuadtree.c.obj : error LNK2001: unresolved external symbol _d3_QuadtreeNodePool
 d3_CalcFloorFogDistance.c.obj : error LNK2001: unresolved external symbol _d3_FrustumCornerRays
 d3_CalcObjectWorldBounds.c.obj : error LNK2001: unresolved external symbol _g_fc2dec
 d3_ClassifyMeshClipFlags.c.obj : error LNK2001: unresolved external symbol _d3_FrustumPlanes
@@ -1493,7 +1492,6 @@ d3_RenderScene.c.obj : error LNK2001: unresolved external symbol _d3_SceneRender
 d3_UnlinkFromRenderList.c.obj : error LNK2001: unresolved external symbol _d3_SceneRenderListHead
 d3_VisitSceneObjects.c.obj : error LNK2001: unresolved external symbol _d3_SceneRootSentinel
 d3_TraverseSceneObjects.c.obj : error LNK2001: unresolved external symbol _d3_ObjectListHead
-d3_CollectActiveMeshObjects.c.obj : error LNK2001: unresolved external symbol _d3_QuadtreeLinkPool
 d3_CollectConquerNode.c.obj : error LNK2001: unresolved external symbol _d3_CollectedNodes
 d3_FindNearestEnemyWare.c.obj : error LNK2001: unresolved external symbol _d3_CollectedNodeCount
 d3_shadow_textures.c.obj : error LNK2001: unresolved external symbol _d3_FlaggedObjects
@@ -1683,7 +1681,6 @@ d3_Shutdown.c.obj : error LNK2001: unresolved external symbol _g_fc2700
 d3_Shutdown.c.obj : error LNK2001: unresolved external symbol _g_fd7c20
 d3_Shutdown.c.obj : error LNK2001: unresolved external symbol _g_633dc4
 d3_SignedPlanarAngle.c.obj : error LNK2001: unresolved external symbol _g_5eb788
-d3_TransformBoundsCorners.c.obj : error LNK2001: unresolved external symbol _d3_TransformedBoundsCorners
 d3_UpdateBuildingSlotVisibility.c.obj : error LNK2001: unresolved external symbol _d3_ViewedBuildingRecord
 d3_UpdateBuildingSlotVisibility.c.obj : error LNK2001: unresolved external symbol _g_7f3b24
 d3_UpdateBuildingView.c.obj : error LNK2001: unresolved external symbol _g_85a224
