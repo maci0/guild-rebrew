@@ -229,7 +229,7 @@
         "he_MessageBoxQuickjump"
       ],
       "doc": "Fine = gm_CalculateGebaeudeValue(building, 100) * f * 0.07. Text 0x1a75 to the action owner and 0x1a77 to the building owner, each only for entity type 6 or 7.",
-      "src": "he_RunBetriebsPruefung:88"
+      "src": "he_RunBetriebsPruefung:86"
     },
     {
       "from": "s1",
@@ -245,7 +245,7 @@
         "he_MessageBoxQuickjump"
       ],
       "doc": "Text 0x1a76 to the action owner, 0x1a78 to the building owner.",
-      "src": "he_RunBetriebsPruefung:65"
+      "src": "he_RunBetriebsPruefung:64"
     },
     {
       "from": "s2",
@@ -258,7 +258,7 @@
         "he_FreeAction"
       ],
       "doc": "The inspector is done and walks back. Clears the slot assignment and walks him to the place stored in +0xb4 and +0xb8, then frees the record.",
-      "src": "he_RunBetriebsPruefung:102"
+      "src": "he_RunBetriebsPruefung:100"
     }
   ],
   "notes": [

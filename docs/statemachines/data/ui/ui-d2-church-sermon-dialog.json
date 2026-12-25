@@ -238,7 +238,7 @@
         "cm_RequestChangeAttribute"
       ],
       "doc": "Picker filter type 0x400 with prompt 0x19a2. Writes the target id to +0x1e and two random values below 8 to +0x1c and +0x1d.",
-      "src": "d2_RunChurchSermonDialog:201"
+      "src": "d2_RunChurchSermonDialog:200"
     },
     {
       "from": "s2",
@@ -249,7 +249,7 @@
         "cm_RequestChangeAttribute"
       ],
       "doc": "The player withdraws the target, so the sermon stays prepared but is aimed at nobody. Writes -1 to +0x1e, +0x1c and +0x1d.",
-      "src": "d2_RunChurchSermonDialog:236"
+      "src": "d2_RunChurchSermonDialog:232"
     },
     {
       "from": "s0",
@@ -326,7 +326,7 @@
       "to": "closed",
       "event": "click-cancel",
       "doc": "The player presses the cancel button.",
-      "src": "d2_RunChurchSermonDialog:254"
+      "src": "d2_RunChurchSermonDialog:247"
     },
     {
       "from": "*",
