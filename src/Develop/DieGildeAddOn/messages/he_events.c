@@ -2067,7 +2067,7 @@ void he_AllocPredigt(char* u)
 	((HE_ACTION_RECORD*) u)->f_58 = 0;
 	gm_ResolveEntityById((void**) (&found), 0, 0, ((HE_ACTION_RECORD*) u)->f_10);
 	if (found == 0) {
-		((void (*)(int, char*)) cm_SendSetHE)(-1, u);
+		cm_SendSetHE(-1, u);
 		return;
 	}
 	if (((OBJECT_INSTANCE * (*)(int, int, int, int) ) gm_QueryEntities)(found->object_list_head.s32, 1, 0, 0x1b5) ==
@@ -2078,7 +2078,7 @@ void he_AllocPredigt(char* u)
 		cm_RequestAllocThemaPredigt(found->entity_id.s32, t);
 	}
 	((HE_ACTION_RECORD*) u)->pending_command_id = -1;
-	((void (*)(int, char*)) cm_SendSetHE)(0, u);
+	cm_SendSetHE(0, u);
 }
 
 /* ADDRESS: GOLDTL 0x0054a6a0 */
@@ -2935,7 +2935,7 @@ void he_StartFest(char* e)
 			}
 		}
 	}
-	((void (*)(int, char*)) cm_SendSetHE)(0, e);
+	cm_SendSetHE(0, e);
 }
 
 /* ADDRESS: GOLDDETL 0x00531de0 */
@@ -4785,7 +4785,7 @@ void he_AcceptDuell(char* o, ENTITY_SLOT* a, ENTITY_SLOT* b)
 		io_FormatTextBuffer(buf, 0x1d82, a->entity_index.u16, o + 0x52, a->entity_index.u16);
 		he_PostEntityMessage(b->entity_id.s32, -1, buf, 0, 0x5fb, "_DUELL_INTRO_EVENT_DUELLANTEN_HS_00");
 	}
-	((void (*)(int, char*)) cm_SendSetHE)(2, o);
+	cm_SendSetHE(2, o);
 }
 
 /* ADDRESS: GOLD 0x00547520 */
@@ -4829,7 +4829,7 @@ void he_DeclineDuell(char* a0, ENTITY_SLOT* firstEntity, ENTITY_SLOT* secondEnti
 	);
 	cm_RequestCopyEntityData(firstEntity->entity_id.s32, secondEntity->entity_id.s32, -0x14, 1);
 	*(pos14_7f4c00*) (a0 + 0x52) = gm_GameTime;
-	((void (*)(int, char*)) cm_SendSetHE)(-1, a0);
+	cm_SendSetHE(-1, a0);
 }
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
@@ -4922,7 +4922,7 @@ void he_RunDuellIntro(char* o)
 		}
 		if (duel_action != 0) {
 			*(pos14_7f4c00*) (duel_action + 0x52) = gm_GameTime;
-			((void (*)(int, void*)) cm_SendSetHE)(-1, duel_action);
+			cm_SendSetHE(-1, duel_action);
 		}
 	}
 	he_FreeAction(o);
@@ -5876,7 +5876,7 @@ void he_RunAction0x5a(char* action)
 				if ((((HE_ACTION_RECORD*) action)->flags.u8 & 2) != 0) {
 					*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
 					gm_AddTime((unsigned int*) (action + 0x52), 0, 2, 0);
-					((HE_ACTION_RECORD*) action)->pending_command_id = ((int (*)(int, void*)) cm_SendSetHE)(-1, action);
+					((HE_ACTION_RECORD*) action)->pending_command_id = cm_SendSetHE(-1, action);
 				}
 			}
 		}
@@ -6724,7 +6724,7 @@ void he_RunPlagueEvent(char* ev)
 			}
 		}
 		gm_AddTime(ev + 0x52, 0, 1, 0);
-		*(unsigned int*) (ev + 0x84) = ((unsigned int (*)(int, void*)) cm_SendSetHE)(1, ev);
+		*(unsigned int*) (ev + 0x84) = cm_SendSetHE(1, ev);
 		break;
 	case 1:
 		slot_no = *(unsigned int*) (ev + 0xb0);
@@ -6751,7 +6751,7 @@ void he_RunPlagueEvent(char* ev)
 		*(unsigned int*) (ev + 0xb0) = slot_no;
 		if (!rec) {
 			gm_AddTime(ev + 0x52, 0, 1, 0);
-			*(unsigned int*) (ev + 0x84) = ((unsigned int (*)(int, void*)) cm_SendSetHE)(-1, ev);
+			*(unsigned int*) (ev + 0x84) = cm_SendSetHE(-1, ev);
 			return;
 		}
 		io_FormatTextBuffer(buf, "EvtPest: next target = %G", rec);
@@ -6766,13 +6766,13 @@ void he_RunPlagueEvent(char* ev)
 		}
 		gm_AddTime(ev + 0x52, 0, count > 0 ? 5 : 0x14, 0);
 		((HE_ACTION_RECORD*) ev)->f_cc.u32 = rec->entity_id.u32;
-		*(unsigned int*) (ev + 0x84) = ((unsigned int (*)(int, void*)) cm_SendSetHE)(2, ev);
+		*(unsigned int*) (ev + 0x84) = cm_SendSetHE(2, ev);
 		break;
 	case 2:
 		gm_ResolveEntityById((char**) &rec, 0, 0, ((HE_ACTION_RECORD*) ev)->f_cc.u32);
 		gm_AddTime(ev + 0x52, 0, 5, 0);
 		if (!rec) {
-			*(unsigned int*) (ev + 0x84) = ((unsigned int (*)(int, void*)) cm_SendSetHE)(-1, ev);
+			*(unsigned int*) (ev + 0x84) = cm_SendSetHE(-1, ev);
 			return;
 		}
 		for (i = 0; i < 4; i++) {
@@ -6780,7 +6780,7 @@ void he_RunPlagueEvent(char* ev)
 			if (p && !gm_IsEntityAtBuilding(p, (char*) rec)) {
 				*(unsigned int*) (ev + 0x70) = 2;
 				gm_AddTime(ev + 0x52, 0, 5, 0);
-				*(unsigned int*) (ev + 0x84) = ((unsigned int (*)(int, void*)) cm_SendSetHE)(2, ev);
+				*(unsigned int*) (ev + 0x84) = cm_SendSetHE(2, ev);
 				return;
 			}
 		}
@@ -6860,7 +6860,7 @@ void he_RunPlagueEvent(char* ev)
 		if (state <= 0) {
 			gm_ResolveEntityById((char**) &rec, 0, 0, ((HE_ACTION_RECORD*) ev)->f_d0.u32);
 			if (!rec) {
-				*(unsigned int*) (ev + 0x84) = ((unsigned int (*)(int, void*)) cm_SendSetHE)(-1, ev);
+				*(unsigned int*) (ev + 0x84) = cm_SendSetHE(-1, ev);
 				return;
 			}
 			count = 0;
@@ -6873,16 +6873,16 @@ void he_RunPlagueEvent(char* ev)
 				}
 			}
 			gm_AddTime(ev + 0x52, 0, count > 0 ? 1 : 10, 0);
-			*(unsigned int*) (ev + 0x84) = ((unsigned int (*)(int, void*)) cm_SendSetHE)(3, ev);
+			*(unsigned int*) (ev + 0x84) = cm_SendSetHE(3, ev);
 			return;
 		}
-		*(unsigned int*) (ev + 0x84) = ((unsigned int (*)(int, void*)) cm_SendSetHE)(1, ev);
+		*(unsigned int*) (ev + 0x84) = cm_SendSetHE(1, ev);
 		break;
 	case 3: /* wait at target */
 		gm_AddTime(ev + 0x52, 0, 5, 0);
 		gm_ResolveEntityById((char**) &rec, 0, 0, ((HE_ACTION_RECORD*) ev)->f_d0.u32);
 		if (!rec) {
-			*(unsigned int*) (ev + 0x84) = ((unsigned int (*)(int, void*)) cm_SendSetHE)(-1, ev);
+			*(unsigned int*) (ev + 0x84) = cm_SendSetHE(-1, ev);
 			return;
 		}
 		for (i = 0; i < 4; i++) {
@@ -6890,11 +6890,11 @@ void he_RunPlagueEvent(char* ev)
 			if (p && !gm_IsEntityAtBuilding(p, (char*) rec)) {
 				*(unsigned int*) (ev + 0x70) = 3;
 				gm_AddTime(ev + 0x52, 0, 5, 0);
-				*(unsigned int*) (ev + 0x84) = ((unsigned int (*)(int, void*)) cm_SendSetHE)(3, ev);
+				*(unsigned int*) (ev + 0x84) = cm_SendSetHE(3, ev);
 				return;
 			}
 		}
-		*(unsigned int*) (ev + 0x84) = ((unsigned int (*)(int, void*)) cm_SendSetHE)(-1, ev);
+		*(unsigned int*) (ev + 0x84) = cm_SendSetHE(-1, ev);
 		return;
 	}
 }

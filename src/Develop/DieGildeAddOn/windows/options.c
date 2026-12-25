@@ -4142,7 +4142,7 @@ void d2_ShowOptionsMenu(void)
 	int b3;
 	int p;
 
-	h = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "menu\\options");
+	h = d2_LoadForm(0, 0, "menu\\options");
 	d2_CenterDialogWindows(h);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(0, 1);

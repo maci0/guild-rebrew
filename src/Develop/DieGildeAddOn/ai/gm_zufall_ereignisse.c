@@ -1827,7 +1827,7 @@ int gm_SabotageHandlungShipment(int* msg)
 	}
 	*(pos14_7f4c00*) (task + 0x52) = gm_GameTime;
 	cm_SendRemoveLinkedObject(-1, -1, *(int*) (item + 2));
-	((void (*)(int, void*)) cm_SendSetHE)(-1, task);
+	cm_SendSetHE(-1, task);
 	gm_ResolveEntityById((void**) (&b), 0, 0, *(int*) (task + 0xb0));
 	gm_ResolveEntityById((void**) (&a), 0, 0, *(int*) (task + 0xb4));
 	if (b != 0 && a != 0) {

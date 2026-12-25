@@ -10011,7 +10011,7 @@ void d2_RunTransportDialog(char* b)
 			if (h != -1) {
 				d2_DestroyForm(h);
 			}
-			h = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "Handel\\Handel_Transport");
+			h = d2_LoadForm(0, 0, "Handel\\Handel_Transport");
 			d2_CenterDialogWindows(h);
 			d2_SetForm(h, 0);
 			d2_DrawPanelFrame(d2_CurrentWindowId, 0x70b, 0x73f);
@@ -15750,7 +15750,7 @@ void d2_RunBorrowerKrediteDialog(char* owner, int id)
 		rows[i].element = -1;
 		rows[i].kredit = 0;
 	}
-	form = (int) ((void* (*)(int, int, char*) ) d2_LoadForm)(0, 0, "locations\\geldleihe\\geldleihe_kreditaufnehmen");
+	form = (int) d2_LoadForm(0, 0, "locations\\geldleihe\\geldleihe_kreditaufnehmen");
 	d2_CenterDialogWindows(form);
 	d2_SetForm(form, 0);
 	d2_Windows[d2_CurrentWindowId].margin[0] = 0xe;
@@ -16730,7 +16730,7 @@ void d2_RunWechselGebuehrenDialog(char* o)
 	int w1;
 	int w2;
 
-	dlg = ((void* (*)(int, int, char*) ) d2_LoadForm)(0, 0, WECHSEL_FORM);
+	dlg = d2_LoadForm(0, 0, WECHSEL_FORM);
 	d2_CenterDialogWindows((int) dlg);
 	d2_SetForm((int) dlg, 2);
 	io_AppendText((char*) (0x1908));
@@ -19733,7 +19733,7 @@ void d2_RunTaufeDialog(char* e, int unused)
 	}
 	if (TAUFE_OWNER == gm_LocalPlayerSlot) {
 		d = t * 15;
-		dlg = ((void* (*)(int, int, char*) ) d2_LoadForm)(0, 0, TAUFE_FORM);
+		dlg = d2_LoadForm(0, 0, TAUFE_FORM);
 		d2_SetOverlayAnimation(0, 0);
 		d2_CenterDialogWindows((int) dlg);
 		d2_SetForm((int) dlg, 0);
@@ -19802,7 +19802,7 @@ void d2_RunTaufeDialog(char* e, int unused)
 			d2_ShowModalMessageBox(buf, 0);
 			return;
 		}
-		dlg = ((void* (*)(int, int, char*) ) d2_LoadForm)(0, 0, TAUFE_FORM);
+		dlg = d2_LoadForm(0, 0, TAUFE_FORM);
 		d2_SetOverlayAnimation(0, 0);
 		d2_CenterDialogWindows((int) dlg);
 		d2_SetForm((int) dlg, 0);
@@ -20656,7 +20656,7 @@ void d2_RunKerkermeisterBribeDialog(char* building)
 		d3_EndCameraAndUiMode();
 		return;
 	}
-	dlg = ((void* (*)(int, int, char*) ) d2_LoadForm)(0, 0, "locations\\kerker\\kerker_bestechen");
+	dlg = d2_LoadForm(0, 0, "locations\\kerker\\kerker_bestechen");
 	d2_CenterDialogWindows((int) dlg);
 	d2_SetForm(dlg, 1);
 	id = io_AppendText(0x19b1, gm_ActiveTownIndex, gm_ActiveTownIndex, *(unsigned short*) obj);
@@ -21454,7 +21454,7 @@ void d2_RunDiebesgildeTraining(char* e)
 	int i;
 
 	if (d2_CheckOwnerBlocked(e) == 0) {
-		dlg = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "locations\\diebesgilde\\diebesgilde_trainieren");
+		dlg = d2_LoadForm(0, 0, "locations\\diebesgilde\\diebesgilde_trainieren");
 		d2_ResetTrainingRows(e);
 		d2_SetOverlayAnimation(0, 0);
 		do {
@@ -21743,7 +21743,7 @@ void d2_RunLoesegeldDialog(char* rec)
 	}
 	cnt = prob;
 	cnt = ((double) cnt * (double) weight);
-	ctx = (char*) ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, RANSOM_FORM);
+	ctx = (char*) d2_LoadForm(0, 0, RANSOM_FORM);
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows((int) ctx);
 	d2_SetForm((int) ctx, 1);
