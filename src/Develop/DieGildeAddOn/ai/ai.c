@@ -1,7 +1,6 @@
 /* clang-format off */
 
 #if !defined(REBREW_SERVER)
-#define timeGetTime timeGetTime_in_header
 #endif
 #include <string.h>
 
@@ -52,7 +51,6 @@
 #endif
 
 #if !defined(REBREW_SERVER)
-#undef timeGetTime
 #endif
 /* clang-format on */
 
@@ -245,7 +243,6 @@ void* gm_NextEntityQueryMatch(void);
 int* gm_LookupWeaponSpec(int);
 
 #if !defined(REBREW_SERVER)
-__declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 unsigned int vfs_ReadData(char* buf, unsigned int size, unsigned int count, void* f);
 void ahm_ShufflePlayerPrototypes(void);
 int ahm_FindObjektByObName(char* name);

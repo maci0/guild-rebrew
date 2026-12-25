@@ -3,7 +3,6 @@
 #if !defined(REBREW_SERVER)
 #define flt_inv_255 flt_inv_255_in_header
 #endif
-#define timeGetTime timeGetTime_in_header
 #include "Develop/Units/Error/error.h"
 #include "Develop/DieGildeAddOn/command/command_internal.h"
 
@@ -133,7 +132,6 @@
 #if !defined(REBREW_SERVER)
 #undef flt_inv_255
 #endif
-#undef timeGetTime
 /* clang-format on */
 
 /* gm_QueryEntitySum keeps its (int, unsigned char) form here by design;
@@ -1097,7 +1095,6 @@ int cut_RemoveCutsceneCommand();
 int lb_DispatchLobbyCommand();
 int plt_ExecutePlantSlotCommand();
 #endif
-__declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 void gm_AssignBuildingOwner(char*, uint, uint);
 int gm_GetBuildingSlotLimits(int, int*);
 void gm_AllocBuildingDefaults(uchar*);

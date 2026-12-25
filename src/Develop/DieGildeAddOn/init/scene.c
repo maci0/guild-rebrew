@@ -1,7 +1,6 @@
 /* clang-format off */
 #define GetModuleFileNameA GetModuleFileNameA_in_header
 #define WritePrivateProfileStringA WritePrivateProfileStringA_in_header
-#define timeGetTime timeGetTime_in_header
 #include <stdlib.h>
 #include <windows.h>
 #include "Develop/DieGildeAddOn/game/building_record.h"
@@ -52,7 +51,6 @@
 #include "Develop/Units/d3/d3_d3d.h"
 #undef GetModuleFileNameA
 #undef WritePrivateProfileStringA
-#undef timeGetTime
 
 #if defined(REBREW_GOLD)
 #undef d3_FindSceneObject
@@ -721,7 +719,6 @@ __declspec(dllimport) int __stdcall WritePrivateProfileStringA(
 	const char* value,
 	const char* file
 );
-__declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 void gm_RestockTownMarket(int town_index);
 int ls_WaitAndLoadNetSave(void);
 void main_PumpWindowMessages(void);
