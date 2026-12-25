@@ -64106,12 +64106,13 @@ updated_by = "test"
 size = 45
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d3/d3_GetNextSceneNode.c"
+updated_at = "2026-12-24T23:41:34+00:00"
+file = "src/Develop/Units/d3/d3_each.c"
 name = "d3_GetNextSceneNode"
 symbol = "_d3_GetNextSceneNode"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_GetNextSceneNode.c"
 
 ["GOLD.0x00438c30".verification]
 source_hash = "8f22c71f491091cedaf6b343a128561796533c9831b8b9abe8aa17f056e7c4ed"
@@ -64210,12 +64211,13 @@ kind = "FUNCTION"
 size = 216
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d3/d3_MatchObjectTypeMask.c"
+updated_at = "2026-12-24T23:41:34+00:00"
+file = "src/Develop/Units/d3/d3_each.c"
 name = "d3_MatchObjectTypeMask"
 symbol = "_d3_MatchObjectTypeMask"
 kind = "FUNCTION"
 similarity = 81.481481
+moved_from = "src/Develop/Units/d3/d3_MatchObjectTypeMask.c"
 
 ["GOLD.0x00438c60".verification]
 source_hash = "3c4cf5064299df2e698040510e4dcec4aebebedd3703b4cdee47a20513b47257"
@@ -64320,13 +64322,13 @@ kind = "FUNCTION"
 size = 288
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:15:05+00:00"
-file = "src/Develop/Units/d3/d3_VisitSceneObjects.c"
+updated_at = "2026-12-24T23:41:34+00:00"
+file = "src/Develop/Units/d3/d3_each.c"
 name = "d3_VisitSceneObjects"
 symbol = "_d3_VisitSceneObjects"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_VisitSceneObjectsUntilStopped.c"
+moved_from = "src/Develop/Units/d3/d3_VisitSceneObjects.c"
 
 ["GOLD.0x00438d40".verification]
 source_hash = "64002f23f620a016a25bbbb0c36a6a69ce3aa0d0cf23b8264691915beff16403"
@@ -64425,13 +64427,13 @@ updated_by = "test"
 size = 244
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:37:03+00:00"
-file = "src/Develop/Units/d3/d3_TraverseSceneObjects.c"
+updated_at = "2026-12-24T23:41:34+00:00"
+file = "src/Develop/Units/d3/d3_each.c"
 name = "d3_TraverseSceneObjects"
 symbol = "_d3_TraverseSceneObjects"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_VisitSceneNodes.c"
+moved_from = "src/Develop/Units/d3/d3_TraverseSceneObjects.c"
 
 ["GOLD.0x00438e60".verification]
 source_hash = "6d66cde01e3e61deda2c506c7084f3dd18d4d79baa028d09fd9f913f425b03da"
@@ -399361,13 +399363,14 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x00438c30"]
 size = 45
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_GetNextSceneNode.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:41:38+00:00"
+file = "src/Develop/Units/d3/d3_each.c"
 name = "d3_GetNextSceneNode"
 kind = "FUNCTION"
 symbol = "_d3_GetNextSceneNode"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_GetNextSceneNode.c"
 
 ["GOLDDE.0x00438c30".verification]
 source_hash = "8f22c71f491091cedaf6b343a128561796533c9831b8b9abe8aa17f056e7c4ed"
@@ -399394,13 +399397,14 @@ measured_at = "2026-12-24T21:44:55+00:00"
 ["GOLDDE.0x00438c60"]
 size = 216
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_MatchObjectTypeMask.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:41:38+00:00"
+file = "src/Develop/Units/d3/d3_each.c"
 name = "d3_MatchObjectTypeMask"
 kind = "FUNCTION"
 symbol = "_d3_MatchObjectTypeMask"
 similarity = 81.481481
+moved_from = "src/Develop/Units/d3/d3_MatchObjectTypeMask.c"
 
 ["GOLDDE.0x00438c60".verification]
 source_hash = "3c4cf5064299df2e698040510e4dcec4aebebedd3703b4cdee47a20513b47257"
@@ -399428,13 +399432,13 @@ measured_at = "2026-12-24T20:29:31+00:00"
 size = 288
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:15:11+00:00"
-file = "src/Develop/Units/d3/d3_VisitSceneObjects.c"
+updated_at = "2026-12-24T23:41:38+00:00"
+file = "src/Develop/Units/d3/d3_each.c"
 name = "d3_VisitSceneObjects"
 kind = "FUNCTION"
 symbol = "_d3_VisitSceneObjects"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_VisitSceneObjectsUntilStopped.c"
+moved_from = "src/Develop/Units/d3/d3_VisitSceneObjects.c"
 
 ["GOLDDE.0x00438d40".verification]
 source_hash = "64002f23f620a016a25bbbb0c36a6a69ce3aa0d0cf23b8264691915beff16403"
@@ -399462,13 +399466,13 @@ measured_at = "2026-12-24T22:16:22+00:00"
 size = 244
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:37:09+00:00"
-file = "src/Develop/Units/d3/d3_TraverseSceneObjects.c"
+updated_at = "2026-12-24T23:41:38+00:00"
+file = "src/Develop/Units/d3/d3_each.c"
 name = "d3_TraverseSceneObjects"
 kind = "FUNCTION"
 symbol = "_d3_TraverseSceneObjects"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_VisitSceneNodes.c"
+moved_from = "src/Develop/Units/d3/d3_TraverseSceneObjects.c"
 
 ["GOLDDE.0x00438e60".verification]
 source_hash = "6d66cde01e3e61deda2c506c7084f3dd18d4d79baa028d09fd9f913f425b03da"
@@ -560967,13 +560971,13 @@ measured_at = "2026-12-24T22:16:39+00:00"
 size = 45
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-12-24T20:51:15+00:00"
-file = "src/Develop/Units/d3/d3_GetNextSceneNode.c"
+updated_at = "2026-12-24T23:41:42+00:00"
+file = "src/Develop/Units/d3/d3_each.c"
 name = "d3_GetNextSceneNode"
 kind = "FUNCTION"
 symbol = "_d3_GetNextSceneNode"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_NextVisibleSceneNode.c"
+moved_from = "src/Develop/Units/d3/d3_GetNextSceneNode.c"
 
 ["GOLDDETL.0x00430ae0".verification]
 source_hash = "8f22c71f491091cedaf6b343a128561796533c9831b8b9abe8aa17f056e7c4ed"
@@ -561000,13 +561004,14 @@ measured_at = "2026-12-24T21:45:08+00:00"
 ["GOLDDETL.0x00430b10"]
 size = 216
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/Units/d3/d3_MatchObjectTypeMask.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:41:42+00:00"
+file = "src/Develop/Units/d3/d3_each.c"
 name = "d3_MatchObjectTypeMask"
 kind = "FUNCTION"
 symbol = "_d3_MatchObjectTypeMask"
 similarity = 80.981595
+moved_from = "src/Develop/Units/d3/d3_MatchObjectTypeMask.c"
 
 ["GOLDDETL.0x00430b10".verification]
 source_hash = "3c4cf5064299df2e698040510e4dcec4aebebedd3703b4cdee47a20513b47257"
@@ -561033,13 +561038,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x00430bf0"]
 size = 288
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/Units/d3/d3_VisitSceneObjects.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:41:42+00:00"
+file = "src/Develop/Units/d3/d3_each.c"
 name = "d3_VisitSceneObjects"
 kind = "FUNCTION"
 symbol = "_d3_VisitSceneObjects"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_VisitSceneObjects.c"
 
 ["GOLDDETL.0x00430bf0".verification]
 source_hash = "64002f23f620a016a25bbbb0c36a6a69ce3aa0d0cf23b8264691915beff16403"
@@ -561066,13 +561072,14 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x00430d10"]
 size = 244
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/Units/d3/d3_TraverseSceneObjects.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:41:42+00:00"
+file = "src/Develop/Units/d3/d3_each.c"
 name = "d3_TraverseSceneObjects"
 kind = "FUNCTION"
 symbol = "_d3_TraverseSceneObjects"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_TraverseSceneObjects.c"
 
 ["GOLDDETL.0x00430d10".verification]
 source_hash = "6d66cde01e3e61deda2c506c7084f3dd18d4d79baa028d09fd9f913f425b03da"
@@ -760746,13 +760753,13 @@ measured_at = "2026-12-24T22:15:05+00:00"
 size = 45
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-12-24T20:51:07+00:00"
-file = "src/Develop/Units/d3/d3_GetNextSceneNode.c"
+updated_at = "2026-12-24T23:41:30+00:00"
+file = "src/Develop/Units/d3/d3_each.c"
 symbol = "_d3_GetNextSceneNode"
 kind = "FUNCTION"
 name = "d3_GetNextSceneNode"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_NextVisibleSceneNode.c"
+moved_from = "src/Develop/Units/d3/d3_GetNextSceneNode.c"
 
 ["GOLDTL.0x00437890".verification]
 source_hash = "8f22c71f491091cedaf6b343a128561796533c9831b8b9abe8aa17f056e7c4ed"
@@ -760780,12 +760787,13 @@ measured_at = "2026-12-24T21:43:33+00:00"
 size = 216
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_MatchObjectTypeMask.c"
+updated_at = "2026-12-24T23:41:30+00:00"
+file = "src/Develop/Units/d3/d3_each.c"
 symbol = "_d3_MatchObjectTypeMask"
 kind = "FUNCTION"
 name = "d3_MatchObjectTypeMask"
 similarity = 79.518072
+moved_from = "src/Develop/Units/d3/d3_MatchObjectTypeMask.c"
 
 ["GOLDTL.0x004378c0".verification]
 source_hash = "3c4cf5064299df2e698040510e4dcec4aebebedd3703b4cdee47a20513b47257"
@@ -760837,12 +760845,13 @@ updated_by = "verify"
 size = 288
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_VisitSceneObjects.c"
+updated_at = "2026-12-24T23:41:30+00:00"
+file = "src/Develop/Units/d3/d3_each.c"
 symbol = "_d3_VisitSceneObjects"
 kind = "FUNCTION"
 name = "d3_VisitSceneObjects"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_VisitSceneObjects.c"
 
 ["GOLDTL.0x004379a0".verification]
 source_hash = "64002f23f620a016a25bbbb0c36a6a69ce3aa0d0cf23b8264691915beff16403"
@@ -760870,12 +760879,13 @@ measured_at = "2026-12-24T22:15:05+00:00"
 size = 244
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_TraverseSceneObjects.c"
+updated_at = "2026-12-24T23:41:30+00:00"
+file = "src/Develop/Units/d3/d3_each.c"
 symbol = "_d3_TraverseSceneObjects"
 kind = "FUNCTION"
 name = "d3_TraverseSceneObjects"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_TraverseSceneObjects.c"
 
 ["GOLDTL.0x00437ac0".verification]
 source_hash = "6d66cde01e3e61deda2c506c7084f3dd18d4d79baa028d09fd9f913f425b03da"
