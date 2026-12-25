@@ -1,8 +1,4 @@
-#ifdef REBREW_GOLD
 void d2_DestroyElement(int slot);
-#else
-void d2_DestroyElement(int slot);
-#endif
 
 /* ADDRESS: GOLD 0x0046c9d0 */
 /* ADDRESS: GOLDTL 0x00469880 */
@@ -10,9 +6,5 @@ void d2_DestroyElement(int slot);
 /* ADDRESS: GOLDDE 0x0046c9e0 */
 void d2_RemoveElement(int slot)
 {
-#ifdef REBREW_GOLD
 	d2_DestroyElement(slot);
-#else
-	d2_DestroyElement(slot);
-#endif
 }

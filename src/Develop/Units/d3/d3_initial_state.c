@@ -48,17 +48,6 @@ int d3_ViewportTop_2 = 0;
 int d3_ViewportRight_2 = 694;
 int d3_ViewportBottom_2 = 600;
 
-#ifdef REBREW_GOLD
-
-#else
-
-#endif
-#ifdef REBREW_GOLD
-
-#else
-
-#endif
-
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 
 char d3_DebugMouseAxisXEnabled = 1;

@@ -4,11 +4,7 @@
 #include <stdio.h>
 /* clang-format on */
 
-#ifdef REBREW_GOLD
 #define VA_42D630 ((int) txt_FindTextBank)
-#else
-#define VA_42D630 ((int) txt_FindTextBank)
-#endif
 
 typedef struct {
 	char name[0x60];

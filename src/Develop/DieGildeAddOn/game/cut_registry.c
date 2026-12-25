@@ -6,11 +6,7 @@
 extern void cut_RegisterEventCallbacks( int idx, EVENT_RUN runEvent, void* a3, void* a4, EVENT_CHECK checkEvent, unsigned char a6 );
 /* clang-format on */
 
-#ifdef REBREW_GOLD
 #define VA_4E7160 ((int) cut_RegisterEventCallbacks)
-#else
-#define VA_4E7160 ((int) cut_RegisterEventCallbacks)
-#endif
 
 struct CUTSCENE_EVENT_SLOT {
 	int id;

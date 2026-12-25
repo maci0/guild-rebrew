@@ -23,11 +23,7 @@ typedef struct {
 extern unsigned int d2_ShowExpelWorkerDialog(char* entity, int* action);
 /* clang-format on */
 
-#ifdef REBREW_GOLD
 #define VA_5D81F0 ((int) d2_ShowExpelWorkerDialog)
-#else
-#define VA_5D81F0 ((int) d2_ShowExpelWorkerDialog)
-#endif
 
 extern const __int64 gm_TargetPersonTypeMask;
 extern int io_RightButtonReleased;

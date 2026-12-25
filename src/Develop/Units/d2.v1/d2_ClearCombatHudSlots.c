@@ -29,17 +29,9 @@ void d2_ClearCombatHudSlots(void)
 
 	for (i = 0; i < 6; ++i) {
 		if (d2_CombatUnitCards[i].win != -1) {
-#ifdef REBREW_GOLD
 			d2_CloseWindow(d2_CombatUnitCards[i].win);
-#else
-			d2_CloseWindow(d2_CombatUnitCards[i].win);
-#endif
 			d2_CombatUnitCards[i].win = -1;
-#ifdef REBREW_GOLD
 			d2_DestroyElement(d2_CombatUnitCards[i].frame);
-#else
-			d2_DestroyElement(d2_CombatUnitCards[i].frame);
-#endif
 		}
 	}
 }

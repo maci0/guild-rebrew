@@ -49,11 +49,7 @@ typedef struct Game {
 extern GUI_ENTRY d2_CombatUnitCards[6];
 extern char str_empty[];
 #include "Develop/client_types.h"
-#ifdef REBREW_GOLD
 extern Win_1015f40 d2_Windows[0x60];
-#else
-extern Win_1015f40 d2_Windows[0x60];
-#endif
 
 int gm_GetEntityControlMask(int entityIndex, char* entityRecord);
 int d2_CreateElement(int x, int y, int resourceId);
