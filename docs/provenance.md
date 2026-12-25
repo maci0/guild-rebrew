@@ -42742,3 +42742,4 @@ Decision owner: user. Since 1.59.0: pull requests #63 and #64 are on `main`. Mat
   - `alchemistry_logic.c` declares `gm_KillSpieler` with `int`, as its definition does. All 204 rows of the file stay EXACT or RELOC.
   - 34 rows (33 GOLD, 1 GOLDTL) lose `source = "naked"`. The flag came from generated assembly that C replaced in November and December. None of the 32 GOLD files has a naked body; `d3_SetIdentityMatrix4x4` keeps its documented inline fill, like its German twin.
   - Verification: `rebrew status` counts 0 unattributed bytes in the three clients.
+- 2026-12-25. Type `entity_defect_word` rebound for the clients. Decision owner: user (lint without warnings). Reason: `spiel.c` gained an address line. Evidence: the definition's text, sizes and offsets are unchanged and compiler-checked.
