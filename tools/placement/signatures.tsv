@@ -6,13 +6,12 @@ CheckGameDisc	int	void	same	7
 CloseVfsStream	int	void*	same	14	
 CompareVector3WithinTolerance	int	float*, float*, float	same	14	ch_BuildWalkPath
 CountMatchingStraftatEntries	int	int, unsigned short	adapt	5	
-CreateEmitter	void	union word4, int*, int*, int*, int*, unsigned char*, unsigned char*	same	1	
 CreateObject	char*	int*, int*, int*, char**	same	1	
 D3DXMatrixMultiply	float*	float*, float*, float*	-	12	d3_RenderProjectedShadow d3_VisitRenderSceneNode
 D3DXMatrixTranslation	float*	float*, float, float, float	-	6	d3_RenderProjectedShadow d3_VisitRenderSceneNode
 D3DXMatrixTranspose	float*	float*, float*	-	17	
-D3DXVec3TransformCoord	void*	void*, void*, Mat4*	-	2	d3_SetupD3DLight
-FindPath	unsigned short	struct path_421350*, char*, int, int, int, int, int	same	3	ch_BuildWalkPath
+D3DXVec3TransformCoord	void*	void*, void*, void*	-	2	d3_SetupD3DLight
+FindPath	unsigned short	void*, char*, int, int, int, int, int	same	3	ch_BuildWalkPath
 GetSampleBankHandle	int	int*	same	1	
 GetTime	int	void	same	1	
 KillLocalScripts	int	void	same	1	
@@ -24,17 +23,17 @@ ProcessActiveContexts	void	void	same	1
 ReadVfsFourDwords	void	void*, void*	same	1	
 RegisterStatusText	char*	char*, char*, int	same	60	
 ReportMessage	void	char*	same	45	
-ReversePathLinks	void	PathGrid*, unsigned short	adapt	2	
+ReversePathLinks	void	void*, unsigned short	adapt	2	
 RunScriptString	char*	int*, int*	same	1	
 RunSimKrankheiten	void	char*	same	1	
-SelectTextureSet	char	SelectTexEnt*, SelectTexObj*, unsigned char, char	same	17	
+SelectTextureSet	char	void*, void*, unsigned char, char	same	17	
 SendBroadcastPacket	void	int, char*	same	1	
-SetBlocked	int	S40fe00**, char*	same	1	
-SetCursorPos	BOOL	int, int	-	3	io_SetMouseCursorPos
-SetEmitterInitFill	int	EMITTER_INIT_FILL**, char*	same	1	
-SetEmitterRebirthFill	int	EMITTER_REBIRTH_FILL**, char*	same	1	
+SetBlocked	int	void*, char*	same	1	
+SetCursorPos	int	int, int	-	3	io_SetMouseCursorPos
+SetEmitterInitFill	int	void*, char*	same	1	
+SetEmitterRebirthFill	int	void*, char*	same	1	
 SetEmitterSize	int	char**, int*, int*, int*	same	1	
-SetTransient	int	S40fe50**, char*	same	1	
+SetTransient	int	void*, char*	same	1	
 StopSample	int	int*	same	1	
 StopScript	int	int*	same	1	
 UpdateSceneLighting	void	unsigned char	same	5	
@@ -43,23 +42,23 @@ ahm_ClampFloatValue	int	float*, float*	same	1
 ahm_DispatchCommand	int	char*, char*	same	1	
 ahm_FireEntityAndCleanup	int	int, int*, int	same	1	
 ahm_ReloadAlchemyPrototypes	int	int	same	2	
-ahm_RequestSetMatchingSlotValue	int	ENTITY_SLOT*, int, float	same	2	
+ahm_RequestSetMatchingSlotValue	int	void*, int, float	same	2	
 ahm_ResetEntityState	void	void*	same	2	
-ahm_SearchAndSet	int	SRC*, TGT*	same	1	
+ahm_SearchAndSet	int	void*, void*	same	1	
 ahm_SendSetFloatValue	void	char*, float	own	2	
-ai_CalcAngriff	int	ENTITY_SLOT*, int	same	3	
+ai_CalcAngriff	int	void*, int	same	3	
 ai_CheckAction01dPredicate	int	char*, char*, int, char*, int	own	1	
 ai_CheckAction029Predicate	int	char*, char*, int, char*, int	own	1	
 ai_CheckAction02bPredicate	int	char*, char*, int, char*, int	own	1	
 ai_CheckAction02dPredicate	int	char*, char*, int, char*, int	own	1	
 ai_CheckUseTrankPredicate	int	char*, char*, int, char*, int	own	1	
-ai_EvalBlackjackAction	int	BLACKJACK_STATE*, char*	same	2	
-ai_FilterRankCandidateLimit	int	char*, Cmd*, Spec*	adapt	2	
-ai_FlagIdleWorkersForRecovery	int	Ent*	same	3	
-ai_FlagWorkerTrainingNeeded	int	Ent*	same	1	
+ai_EvalBlackjackAction	int	void*, char*	same	2	
+ai_FilterRankCandidateLimit	int	char*, void*, void*	adapt	2	
+ai_FlagIdleWorkersForRecovery	int	void*	same	3	
+ai_FlagWorkerTrainingNeeded	int	void*	same	1	
 ai_InitContextAndGoodsLists	int	void	same	2	
 ai_InitGoodsAndContext	int	void	same	1	
-ai_MeisterTrade	int	ENTITY_SLOT*, OBJECT_INSTANCE*	same	8	
+ai_MeisterTrade	int	void*, void*	same	8	
 ai_MeisterTradeFernEinkauf	int	void*, void*	same	1	
 ai_PlanGoodIngredients	int	char*, int*	same	6	
 ai_PrivilegeAction33AlwaysAllowed	int	void	same	6	
@@ -67,24 +66,24 @@ ai_RebalanceCityStock	int	void*, void*	same	1
 ai_SelectOfficeCandidate	int	char, unsigned short*, int*, int*	own	3	
 ai_SelectRandomTorture	int	int*	own	1	
 ai_SelectRankedCandidates	int	unsigned short*, unsigned int, unsigned int*, float, float, unsigned short*	same	24	
-ai_StartBaumeister	int	OBJECT_INSTANCE*, char*, int, Blk24*, Blk24*	same	1	
-ai_StartBeatUp	int	int, char*, int, AI_BEATUP_MSG*, AI_BEATUP_MSG*	same	1	
-ai_StartBetriebBauen	int	int, short*, int, Cmd*, Cmd*	same	1	
+ai_StartBaumeister	int	void*, char*, int, void*, void*	same	1	
+ai_StartBeatUp	int	int, char*, int, void*, void*	same	1	
+ai_StartBetriebBauen	int	int, short*, int, void*, void*	same	1	
 ai_StartBlutrache	int	int, char*, int, char*, char*	same	1	
-ai_StartBuergermeisterKerker	int	int, unsigned short*, int, Msg_49dd90*, Msg_49dd90*	same	1	
-ai_StartGraveyardOwner	int	int, char*, int, Blk24*, Blk24*	same	2	
+ai_StartBuergermeisterKerker	int	int, unsigned short*, int, void*, void*	same	1	
+ai_StartGraveyardOwner	int	int, char*, int, void*, void*	same	2	
 ai_StartHandleGrave	int	int, char*, int, int*, int*, int*	same	1	
-ai_StartStammtisch	int	int, unsigned short*, int, Act*, Act*	same	0	
-ai_StartWohnsitzBauen	int	int, short*, int, Cmd*, Cmd*	same	1	
+ai_StartStammtisch	int	int, unsigned short*, int, void*, void*	same	0	
+ai_StartWohnsitzBauen	int	int, short*, int, void*, void*	same	1	
 amt_AdjustOfficeHoldersFavor	void	char*, int, int	same	3	
 amt_ApplyForOffice	int	char*, int	same	2	
 amt_AssignOfficeHolder	int	unsigned char, void*, int	adapt	1	
 amt_ClearEntityOffices	int	char*	same	1	
 amt_FindOfficeSlotByKey	int	unsigned char, void*	same	5	
 amt_GetRoleLevel	int	int	same	3	
-amt_HandleOfficeAction	unsigned int	ENTITY_SLOT*, unsigned int*	same	4	
+amt_HandleOfficeAction	unsigned int	void*, unsigned int*	same	4	
 amt_InitOfficeHolders	void	int	own	1	
-amt_InitRulerEntity	void	int, int, unsigned short, RULER_ENTITY*	same	1	
+amt_InitRulerEntity	void	int, int, unsigned short, void*	same	1	
 amt_ProcessPrivilegeIncome	int	unsigned short, int, void*	same	2	
 amt_PurchaseOfficeApplication	int	unsigned char*, int	same	1	
 amt_SendAction0x45	int	char*, char*, int	adapt	2	
@@ -94,15 +93,15 @@ amt_UpdateAllOffices	void	void	same	1
 ch_AllocMap	int	float	own	1	
 ch_AttachAni	char*	char*, char*, unsigned char	same	1	
 ch_CancelActionQueue	int	char*	same	1	
-ch_CopyMapBounds	void	Vec3i*, Vec3i*	same	1	
+ch_CopyMapBounds	void	void*, void*	same	1	
 ch_CountCharactersNear	int	int, int, char*, int	own	1	
-ch_CreateAction	CH_ACTION*	char*, int, ...	same	21	
+ch_CreateAction	void*	char*, int, ...	same	21	
 ch_CreateAtPosition	char*	char*, float*	same	3	cut_CreateCharacterIfActive
-ch_CreateQueuedAction	CH_ACTION*	char*, void*, unsigned char, int, ...	same	17	
+ch_CreateQueuedAction	void*	char*, void*, unsigned char, int, ...	same	17	
 ch_DeclareAction	int	int, int, unsigned char, char*, int	same	1	
 ch_DestroyCharacter	int	char*	same	12	cut_DestroyActiveCharacter
-ch_DownsamplePath	int	char*, PairRun*, PathPt*, char*	same	3	
-ch_ExecPlayAnimation	void	CH_ACTION*	same	3	
+ch_DownsamplePath	int	char*, void*, void*, char*	same	3	
+ch_ExecPlayAnimation	void	void*	same	3	
 ch_ExecTurnTowards	void	char*	same	1	
 ch_FindCharacterByKey	void*	int	same	1	
 ch_FindCharacterByName	void*	int	same	3	
@@ -113,10 +112,10 @@ ch_MarkGridDiamond	int	int, int, unsigned char, int, int	adapt	2
 ch_PlaceOnGround	int	void*, int	same	1	
 ch_PreloadCharacterMotions	void	char*, int, ...	-	13	
 ch_QueuePlayAnimation	int	char*, char*, int	same	11	
-ch_RestoreGridRegion	void	Grid*	same	1	
+ch_RestoreGridRegion	void	void*	same	1	
 ch_RunAnimationScript	void	char*	same	1	
 ch_RunDeathFallAction	int	char*	same	1	
-ch_RunStandUpAnimation	void	CH_ACTION*	same	2	
+ch_RunStandUpAnimation	void	void*	same	2	
 ch_SetAnimationPaused	void	unsigned char*, int	same	5	
 ch_SetLowPolyMode	void	unsigned char	same	1	
 ch_SetPosition	void	char*, float*, int	same	4	
@@ -126,7 +125,7 @@ ch_StartMovement	int	int, int, int, char*, int, char*	same	44
 ch_Update	int	void	same	1	
 ch_UpdateAttachedModelPosition	void	char*, unsigned char	same	1	
 ch_UpdateCharacterObjectPositions	void	void	same	1	
-ch_UpdateFade	void	Fade*	same	1	
+ch_UpdateFade	void	void*	same	1	
 ch_UpdateHeldObjectAttachment	void	char*	same	1	
 ch_UpdatePendingPositions	void	void	same	1	
 ch_UpdateWait	void	char*	same	1	
@@ -143,7 +142,7 @@ cm_ChainRecordLookup	int	int, char*	same	1
 cm_ChkChangeAttribute	int	int, char*	same	1	
 cm_ChkChangeBits	int	int, char*	same	1	
 cm_ChkClientElectionOrTrade	int	char*	same	1	
-cm_ChkClientSellObjekt	int	CM_SELL_OBJEKT_CMD*	same	1	
+cm_ChkClientSellObjekt	int	void*	same	1	
 cm_ChkCommandType	int	char*, char*	same	1	
 cm_ChkCutsceneReady	int	char*	same	1	
 cm_ChkElectionOrTrade	int	int	same	1	
@@ -157,10 +156,10 @@ cm_ChkSellObjekt	int	char*	same	1
 cm_ChkSetGebBesitzer	int	char*	same	1	
 cm_ClientExAllocAlchemist	int	int*, unsigned char*	same	1	
 cm_ClientExChangeFloat	int	char*, char*	same	1	
-cm_ClientExElectionOrTrade	int	CM_ELECTION_TRADE_CMD*, char*	same	1	
-cm_ClientExEmployWorker	int	CM_EMPLOY_WORKER_CMD*, char*	same	1	
+cm_ClientExElectionOrTrade	int	void*, char*	same	1	
+cm_ClientExEmployWorker	int	void*, char*	same	1	
 cm_ClientExExecuteOffice	int	char*, char*	same	1	
-cm_ClientExJoinLeaveElection	int	CM_JOIN_LEAVE_ELECTION_CMD*, char*	same	1	
+cm_ClientExJoinLeaveElection	int	void*, char*	same	1	
 cm_ClientExMoveCredits	int	unsigned char*, char*	same	1	
 cm_ClosePlayerConnection	int	unsigned int*	same	1	
 cm_CreateGebaeude	int	int, char*	same	1	
@@ -184,23 +183,23 @@ cm_ExAllocSpieler	int	int, char*	same	1
 cm_ExAllocThemaPredigt	int	int, char*	same	1	
 cm_ExAllocWarEvent	int	int, char*	same	1	
 cm_ExAssignOffice	int	void*	same	1	
-cm_ExAssignResidence	int	CM_ASSIGN_RESIDENCE_CMD*, char*	same	1	
-cm_ExBlockCharacter	int	CM_BLOCK_CHARACTER_CMD*, char*	same	1	
+cm_ExAssignResidence	int	void*, char*	same	1	
+cm_ExBlockCharacter	int	void*, char*	same	1	
 cm_ExBroadcastChatMessage	int	char*, char*	same	1	
-cm_ExCancelCharacterActions	int	CM_CANCEL_CHARACTER_ACTIONS_CMD*, char*	same	1	
+cm_ExCancelCharacterActions	int	void*, char*	same	1	
 cm_ExChangeAttribute	int	int, char*	same	1	
 cm_ExChangeBits	int	int, char*	same	1	
-cm_ExChangeDesire	int	uchar*, uchar*	same	1	
+cm_ExChangeDesire	int	void*, void*	same	1	
 cm_ExChangeFloat	int	int, char*	same	1	
-cm_ExChangePlayerHe	int	CM_CHANGE_PLAYER_HE_CMD*, char*	same	1	
+cm_ExChangePlayerHe	int	void*, char*	same	1	
 cm_ExChangePlayerIdentity	int	int, char*	same	1	
 cm_ExChrGotoBuilding	int	char*, char*	same	1	
 cm_ExChrGotoSceneObject	int	char*, char*	same	1	
 cm_ExChrWalkToDummy	int	char*, char*	same	1	
-cm_ExClearEvidenceLink	int	CM_CLEAR_EVIDENCE_LINK_CMD*, char*	same	1	
-cm_ExClearLagerslot	int	short*, uchar*	same	1	
+cm_ExClearEvidenceLink	int	void*, char*	same	1	
+cm_ExClearLagerslot	int	short*, void*	same	1	
 cm_ExClearObjektResources	int	char*, char*	same	1	
-cm_ExClearStorageSlot	int	CM_CLEAR_STORAGE_SLOT_CMD*, char*	same	1	
+cm_ExClearStorageSlot	int	void*, char*	same	1	
 cm_ExCondWrite	int	void*, char*	same	1	
 cm_ExCondWrite2	int	void*, char*	same	1	
 cm_ExCopyEntityData	int	char*, char*	same	1	
@@ -226,10 +225,10 @@ cm_ExGebUpgrade	int	char*, char*	same	1
 cm_ExJoinLeaveElection	int	int, char*	same	1	
 cm_ExKillSpieler	int	int	same	1	
 cm_ExKillTransporter	int	int, char*	same	1	
-cm_ExLinkEvidence	int	CM_LINK_EVIDENCE_CMD*, char*	same	1	
+cm_ExLinkEvidence	int	void*, char*	same	1	
 cm_ExMarktSlotDelta	int	char*, char*	same	1	
 cm_ExModifyEntityFieldBits	int	char*, char*	same	1	
-cm_ExModifyEntityLevel	int	CM_MODIFY_ENTITY_LEVEL_CMD*, char*	same	1	
+cm_ExModifyEntityLevel	int	void*, char*	same	1	
 cm_ExModifyHealth	int	int	same	1	
 cm_ExModifyStamina	int	int	same	1	
 cm_ExModifyStat	int	int*	same	1	
@@ -237,8 +236,8 @@ cm_ExMoveCredits	int	int, char*	same	1
 cm_ExMoveObjekt	int	int, char*	same	1	
 cm_ExPlayCharacterAnimation	int	void*, char*	same	1	
 cm_ExProdObjekt	int	int, char*	same	1	
-cm_ExReduceLifespan	int	CM_REDUCE_LIFESPAN_CMD*, char*	same	1	
-cm_ExRemoveCutsceneParticipant	int	CM_CUTSCENE_PARTICIPANT_CMD*, char*	same	1	
+cm_ExReduceLifespan	int	void*, char*	same	1	
+cm_ExRemoveCutsceneParticipant	int	void*, char*	same	1	
 cm_ExRemoveLinkedObject	int	int, char*	same	1	
 cm_ExRemoveStraftat	int	char*, char*	same	1	
 cm_ExReplaceCharacterModel	int	char*, char*	same	1	
@@ -246,7 +245,7 @@ cm_ExSendCutCommand51	int	char*, char*	same	1
 cm_ExSendCutInfo	int	char*, char*	same	1	
 cm_ExSetAttribute	int	int, char*	same	1	
 cm_ExSetCutsceneState	int	char*, char*	same	1	
-cm_ExSetEntityLevel	int	CM_SET_ENTITY_LEVEL_CMD*, char*	same	1	
+cm_ExSetEntityLevel	int	void*, char*	same	1	
 cm_ExSetEntityRoute	int	char*, unsigned char*, unsigned char*	same	1	
 cm_ExSetGebBesitzer	int	int, char*	same	1	
 cm_ExSetGebUpgrade	int	int, char*	same	1	
@@ -260,15 +259,15 @@ cm_ExSpawnBuildingCharacter	int	char*, char*	same	1
 cm_ExStopEntityScript	int	char*, char*	same	1	
 cm_ExSwapEntityModel	int	char*, char*	same	1	
 cm_ExSysMessage	int	int, char*	same	1	
-cm_ExTransferCurrency	int	CM_TRANSFER_CURRENCY_CMD*, char*	same	1	
+cm_ExTransferCurrency	int	void*, char*	same	1	
 cm_ExTransferCurrencyNoKill	int	int, char*	same	1	
 cm_ExUpdateBuildingSmoke	int	char*, char*	same	1	
 cm_ExUpdateCharacterSubRecord	int	char*, char*	same	1	
 cm_ExUpdateCityEconomy	int	char*, char*	same	1	
 cm_ExUpdateCutsceneEntitySlot	int	char*, char*	same	1	
 cm_ExUpdateRelationMatrix	int	int*, unsigned char*	same	1	
-cm_ExUpdateResidenceDecor	int	CM_UPDATE_RESIDENCE_DECOR_CMD*, char*	same	1	
-cm_ExUpdateStraftatState	int	CM_EX_UPDATE_STRAFTAT_STATE_CMD*, char*	same	1	
+cm_ExUpdateResidenceDecor	int	void*, char*	same	1	
+cm_ExUpdateStraftatState	int	void*, char*	same	1	
 cm_ExUpdateWarEvent	int	char*, char*	same	1	
 cm_ExUpgradeBuilding	int	char*, char*	same	1	
 cm_ExUseGate	int	char*, char*	same	1	
@@ -281,17 +280,16 @@ cm_OrCommandFlags	int	unsigned char*, char*	same	1
 cm_PollCommandQueue	int	void	same	11	
 cm_ProcessCommandQueue	int	void*	same	1	
 cm_RejectCommand	int	void	same	1	
-cm_RequestAhmCommand	int	AHM_COMMAND_MSG*	adapt	1	
-cm_RequestAllocRaum	int	unsigned char, int, ALLOC_RAUM_BLK*, unsigned short	same	2	
+cm_RequestAhmCommand	int	void*	adapt	1	
+cm_RequestAllocRaum	int	unsigned char, int, void*, unsigned short	same	2	
 cm_RequestAllocSpieler	int	unsigned char, int, int, short, int, char, char, char	adapt	16	
-cm_RequestAllocThemaPredigt	void	int, struct target7	own	2	d2_RunChurchSermonDialog
 cm_RequestChangeAttribute	void	void	same	93	d2_RunChurchSermonDialog d2_RunDomizilKabinettDialog d2_ShowPersonalbuch
 cm_RequestChangeBits	int	int, int, int, int, int	adapt	98	
 cm_RequestChangeFloat	void	int, int, float	own	11	
 cm_RequestChrWalkToDummy	void	int, int, int, char*	same	1	
 cm_RequestClearLagerslot	void	int, int	same	5	
 cm_RequestCopyEntityData	int	int, int, int, int	adapt	76	cut_RunProzess
-cm_RequestCutsceneReady	int	CUTSCENE_READY_PACKET*	adapt	1	
+cm_RequestCutsceneReady	int	void*	adapt	1	
 cm_RequestFreeEntity	void	int	adapt	2	
 cm_RequestJoinLeaveElection	int	int*	adapt	4	
 cm_RequestLinkEvidence	void	int, int	same	4	
@@ -302,19 +300,19 @@ cm_RequestPlayAnimation	void	int, char*, int	adapt	4
 cm_RequestRemoveCutsceneParticipant	int	int, int	own	1	
 cm_RequestSetCutsceneMaster	int	int*, char*	adapt	1	
 cm_RequestSetEntityLevel	void	int, int	adapt	4	
-cm_RequestSetLaw	int	CM_SET_LAW_BODY*	adapt	1	
+cm_RequestSetLaw	int	void*	adapt	1	
 cm_RequestSlot170Command	int	int*	adapt	3	
 cm_RequestSpawnBuildingCharacter	int	int, int, int	adapt	1	
 cm_RequestSysMessage	int	int, void*	adapt	25	cm_RequestIncreaseGameSpeed cm_RequestSysMessage cm_SendDecreaseGameSpeed cm_SendQuitGameCommand cm_SetGameSpeedSetting
 cm_RequestTransferCurrencyNoKill	void	int, int, char, int	same	102	
-cm_RequestUpdateGameTime	int	pos14_7f4c00*	same	2	
+cm_RequestUpdateGameTime	int	void*	same	2	
 cm_RequestUpdateStraftatState	int	int, int, int, int	own	1	
 cm_SendAdjustResourceSlots	int	void*	adapt	1	
-cm_SendAllocAlchemist	int	AHM_ALLOC_ALCHEMIST_MSG*	adapt	1	
+cm_SendAllocAlchemist	int	void*	adapt	1	
 cm_SendAllocCharacter	int	int, int, int, int, int, int, char*	adapt	7	
 cm_SendAllocClientSpieler	int	int, int, short, char, int, char, char, char*, char*	same	2	
-cm_SendAllocGraveyardWorker	int	GV_WORKER_ALLOC_MSG*	adapt	1	
-cm_SendAssignOffice	int	CM_ASSIGN_OFFICE_BODY*	adapt	1	
+cm_SendAllocGraveyardWorker	int	void*	adapt	1	
+cm_SendAssignOffice	int	void*	adapt	1	
 cm_SendBlockCharacter	void	int, int, int	same	2	
 cm_SendCancelCharacterActions	void	int	same	17	
 cm_SendCopyEntityData	int	void*	adapt	226	
@@ -323,14 +321,14 @@ cm_SendLoadChunk	int	char*	adapt	1
 cm_SendLogAction	void	int	same	49	
 cm_SendProdObjekt	int	int, int, int	adapt	1	
 cm_SendQuitGameCommand	int	void	adapt	1	
-cm_SendRandomEventState	void	SCHEDULER_STATE_CMD*	same	2	
+cm_SendRandomEventState	void	void*	same	2	
 cm_SendRemoveLinkedObject	int	int, int, int	own	2	
 cm_SendSellObjekt	int	int, int, int, int, unsigned char, int	same	68	gm_RestockTownMarket
 cm_SendSetAttribute	int	void	own	6	
 cm_SendSetGebBesitzer	void	int, int, int	same	9	gm_InitStartingEntitiesAndRelations
 cm_SendSetHE	int	int, char*	adapt	98	
 cm_SendSlotAddNCta	int	char*	adapt	2	
-cm_SendSwapOfficeOccupants	int	CM_SWAP_OFFICE_BODY*	adapt	1	
+cm_SendSwapOfficeOccupants	int	void*	adapt	1	
 cm_SendTraceEnd	int	char*	own	49	
 cm_SetCharacterPosition	int	char*, char*	same	1	
 cm_StageRawPacketPayload	int	unsigned short, void*	same	2	
@@ -350,7 +348,7 @@ cut_HandleAuctionEvent	void	char*, int*	same	1
 cut_HandleOfficeSessionStep	void	char*, int*	same	1	
 cut_PlayDuelIntroMove	void	char*, char*, char*	own	1	
 cut_PlayEventScript	int	int	same	5	
-cut_RegisterEventCallbacks	void	int, EVENT_RUN, void*, void*, EVENT_CHECK, unsigned char	same	2	
+cut_RegisterEventCallbacks	void	int, void*, void*, void*, void*, unsigned char	same	2	
 cut_RemoveCutsceneCommand	int	int*, unsigned char*	same	1	
 cut_ResolveDuelShot	void	char*	same	2	
 cut_RunCombatStartDialog	unsigned int	int	same	1	
@@ -358,7 +356,7 @@ cut_RunProzess	int	int	same	0
 cut_RunTacticalCombat	void	void*, void*	own	1	
 cut_SelectDuellResponse	void	char*	same	1	
 cut_ShowSessionDialog	int	char, char*, int*, int*	own	1	
-cut_SpawnBombThrow	Slot4cf450*	float*, int, int	same	1	
+cut_SpawnBombThrow	void*	float*, int, int	same	1	
 cut_StartSceneCutscene	void	char*	same	2	
 cut_UnloadSampleBank	void	int	own	4	
 cut_UpdateCutscenes	int	void	same	1	
@@ -370,17 +368,17 @@ d2_AddToRadioGroup	void	int, int	same	10
 d2_AddWindowImage	int	int, int, int, int, int	adapt	2	d2_ShowObjectTooltip d2_UpdateSelectionPanel
 d2_AddWindowValueGauge	int	int, int, int, int, int, int, int, int	same	46	
 d2_AllocAnimationSlot	int	short, short, unsigned char*, unsigned char	same	3	
-d2_AllocShapeBuffer	D2_SHAPE_ENTRY*	int, int	own	2	
+d2_AllocShapeBuffer	void*	int, int	own	2	
 d2_AllowTutCh2Cat0fOr02Msg19	int	int*	same	1	
 d2_AllowTutCh2Cat0fOr02Or12Msg19	int	int*	same	1	
 d2_AllowTutCh2RathausMsg19	int	int*	same	1	
-d2_BlitBufferToSurface	int	int, int, int, int, GFX_HANDLE*, int, int, GFX_SURFACE*	same	3	
+d2_BlitBufferToSurface	int	int, int, int, int, void*, int, int, void*	same	3	
 d2_BlitRleShape16Clipped	void	int, int, int, void*	same	1	
 d2_BlitRleShape8	void	int, int, int, void*	same	1	
 d2_BlitRleShapePal16	void	int, int, int, void*	same	0	
-d2_BlitShape	int	int, int, Surf*, Spr*	same	7	
-d2_BlitSurfaceToTexture	int	int, int, int, int, GFX_BLIT_SOURCE*, int, int, GFX_BLIT_TARGET*	same	1	
-d2_BuildPersonStatusDesc	int	Sel*	same	29	
+d2_BlitShape	int	int, int, void*, void*	same	7	
+d2_BlitSurfaceToTexture	int	int, int, int, int, void*, int, int, void*	same	1	
+d2_BuildPersonStatusDesc	int	void*	same	29	
 d2_CalcTradeCartCost	void	int, float, int	adapt	1	
 d2_CenterDialogWindows	void	int	same	271	
 d2_CenterForm	void	int, int	same	37	
@@ -402,14 +400,14 @@ d2_ClearHoverTooltipSlot	void	int	same	1
 d2_ClearRadioGroup	void	int	same	12	
 d2_ClearScreen	void	void	same	5	
 d2_ClearStatusTextSlots	void	void	same	4	
-d2_ClearSurface	int	GFX_SURFACE*	same	18	
-d2_ClearSurfaceClippedRect	int	int, int, int, int, GFX_SURFACE*	same	2	
+d2_ClearSurface	int	void*	same	18	
+d2_ClearSurfaceClippedRect	int	int, int, int, int, void*	same	2	
 d2_ClearWindowChildren	int	int, int	same	30	
 d2_CloseWindow	int	int	same	25	
 d2_CreateActionPopupSlot	int	char*, short, short, int, int	same	20	
 d2_CreateButtonRow	void	int, int, int*, int, ...	same	36	d2_ShowSpielerInfoDialog
 d2_CreateChildWindow	int	int, int, int, int, int, int	adapt	18	d2_LoadForm d2_OpenEntityQuickSlots d2_PopulateKreditCards d2_PopulateSaveSlotList d2_RenderProduktionStockRows d2_RunBorrowerKrediteDialog d2_RunGeldInfoDialog d2_ShowServerBrowser d2_UpdateDependencyDiagram d2_UpdateProduktionPanels
-d2_CreateElement	int	D2_COORD, D2_COORD, int	same	13	d2_AddElementToWindow d2_AddWindowImage d2_LoadBuildingGroundplan d2_RefreshTownView d2_UpdateTutorialArrow
+d2_CreateElement	int	int, int, int	same	13	d2_AddElementToWindow d2_AddWindowImage d2_LoadBuildingGroundplan d2_RefreshTownView d2_UpdateTutorialArrow
 d2_CreateQuadVertexBuffer	int	void	same	2	
 d2_CreateRadioGroup	int	int, ...	same	38	
 d2_CreateRightAlignedText	void	int, int, int, int, int	same	6	
@@ -425,21 +423,20 @@ d2_DrawCameraPanArrows	void	void	same	1
 d2_DrawCameraScrollArrows	void	void	same	1	
 d2_DrawCursorAndCounters	void	int, int, int, int, int	own	1	
 d2_DrawDefaultFontText	void	int, int, int, char*, unsigned char	same	3	
-d2_DrawDimmedSpriteFrame	int	int, int, int, D2_SPRITE_FRAME_SET*, int	same	6	
+d2_DrawDimmedSpriteFrame	int	int, int, int, void*, int	same	6	
 d2_DrawElapsedTimer	void	void	same	1	
-d2_DrawHighlightSprite	int	int, int, int, D2_HIGHLIGHT_SPRITE_SET*, int	same	6	
+d2_DrawHighlightSprite	int	int, int, int, void*, int	same	6	
 d2_DrawLine	void	int, int, int, int, unsigned char, unsigned char, unsigned char	same	8	
 d2_DrawMouseTooltip	void	void	same	1	
-d2_DrawPersonCard	void	int, int, int, int, Item*, int	own	27	
-d2_DrawResource	DrawResourceResult	DrawPosition, int, int	same	0	
+d2_DrawPersonCard	void	int, int, int, int, void*, int	own	27	
 d2_DrawShapeFrameDispatch	int	int, int, void*, void*, unsigned int	same	1	d2_RenderAllElements
 d2_DrawShapeFrameHighlighted	int	int, int, int, char*, unsigned char	same	2	
-d2_DrawShapeToArgbSurface	int	int, int, char*, Surface*	same	2	
+d2_DrawShapeToArgbSurface	int	int, int, char*, void*	same	2	
 d2_DrawSprite	int	void*, int, int, void*	same	2	
 d2_DrawSpriteFromSet	int	int, int, int, void*, int	adapt	27	d2_DrawAnimSlotFrame d2_DrawDefaultFontText d2_DrawField d2_DrawResource d2_DrawSpriteGridSlot d2_DrawTextButton d2_RenderAllElements d2_RenderFormToTextures d2_UpdateBuildingGroundplan
 d2_DrawSpriteGridSlot	void	int, int, int, int, int	own	1	
 d2_DrawStatusBannerText	void	void	same	1	
-d2_DrawTintedSprite	int	int, int, D2_SPRITE*, float, unsigned char, unsigned char, unsigned char	same	6	
+d2_DrawTintedSprite	int	int, int, void*, float, unsigned char, unsigned char, unsigned char	same	6	
 d2_DrawWordWrappedText	int	int, int, int, int, int, int, int	same	22	
 d2_FinishHistoryMissionDialog	int	void	own	1	
 d2_FlushQueuedQuads	int	int, void*, char*	same	7	
@@ -448,18 +445,18 @@ d2_FocusTutorialBuilding0x12	void	int	same	2
 d2_GetControlValue	int	int	same	82	
 d2_GetElementResourceSize	int	int, int*, int*	same	3	
 d2_GetResourceBankEntry	int	int, unsigned short	adapt	14	
-d2_GetSurfaceDesc	int	GFX_SURFACE*, GFX_LEVEL_DESC*	same	1	
+d2_GetSurfaceDesc	int	void*, void*	same	1	
 d2_GetWindowListItem	int	int, int, int	same	163	
 d2_GrabBit8	unsigned int*	int, int, unsigned int, unsigned int, int, char, int	same	2	shp_CreateShapeFromSurface
 d2_GrantTutorialGold	void	int	same	1	
 d2_GrantTutorialLumber	void	int	same	1	
-d2_HandleBookPageButton	void	Book*	own	2	
+d2_HandleBookPageButton	void	void*	own	2	
 d2_HandleMissionTurnEnd	int	void	same	1	
 d2_HitTestGui	int	int, int	same	1	d2_ProcessMouseInput
 d2_HitTestRenderableForm	int	int, int	own	1	
 d2_InitCombatHud	void	int	own	1	
 d2_InitHudPanels	void	int	same	2	
-d2_InitLandkarteDialog	int	MsgBox*	same	2	
+d2_InitLandkarteDialog	int	void*	same	2	
 d2_InitNetLobbyScrollbar	void	void	same	1	
 d2_InitPlayerBar	void	int, char	same	30	
 d2_InitQuadVertexBuffer	int	void	same	1	
@@ -467,8 +464,8 @@ d2_InitWindowBounds	void	int	same	83
 d2_IsTutorialStepAllowed	int	int*	same	3	
 d2_LayoutCenteredButtonRow	void	int, int, int*, int, ...	same	1	
 d2_LayoutProduktionSlotGrid	void	int, int, int, unsigned int	same	1	
-d2_LoadForm	int	FORM_COORD, FORM_COORD, char*	same	323	d2_OpenBuildingInfoPanel d2_OpenPersonInfoPanel d2_OpenTransporterInfoPanel d2_ShowBuildingInfoPanel d2_ShowGebaeudeItemInfoPanel d2_ShowInventoryPanel
-d2_LockSurface	int	GFX_SURFACE*	same	28	
+d2_LoadForm	int	int, int, char*	same	323	d2_OpenBuildingInfoPanel d2_OpenPersonInfoPanel d2_OpenTransporterInfoPanel d2_ShowBuildingInfoPanel d2_ShowGebaeudeItemInfoPanel d2_ShowInventoryPanel
+d2_LockSurface	int	void*	same	28	
 d2_MarkDialogFormControls	void	int	same	2	
 d2_MeasureTextWidth	int	char*, int	same	21	
 d2_NoOp	void	int, int, int, char*	same	18	main_Menue
@@ -483,14 +480,14 @@ d2_OpenTargetPicker	int	char*, int, int, void*	same	50
 d2_PackColorForPixelFormat	unsigned int	unsigned char, unsigned char, unsigned char	own	11	
 d2_PauseGameLoop	void	void	same	1	
 d2_Plot	void	int, int, unsigned char, unsigned char, unsigned char	adapt	1	
-d2_PopulateInventoryGrid	int	int, D2_ENTITY_ROW*, int, int, char	same	4	
+d2_PopulateInventoryGrid	int	int, void*, int, int, char	same	4	
 d2_PopulateKreditCards	int	int, int, int, int, int	adapt	1	
-d2_PositionControl	void	D2_COORD, D2_COORD, int	same	31	d2_CreateCannonControls d2_CreateEventBar d2_LoadForm d2_OpenObjektUpgradeTooltip d2_RefreshTownView d2_ShowLoadingScreen d2_ShowObjectTooltip d2_ToggleActionPopupBar d2_UpdateTutorialArrow main_OpenEngine
+d2_PositionControl	void	int, int, int	same	31	d2_CreateCannonControls d2_CreateEventBar d2_LoadForm d2_OpenObjektUpgradeTooltip d2_RefreshTownView d2_ShowLoadingScreen d2_ShowObjectTooltip d2_ToggleActionPopupBar d2_UpdateTutorialArrow main_OpenEngine
 d2_PositionWindow	void	int, unsigned char	same	5	
 d2_ProcessMouseInput	void	void	same	1	
 d2_RefreshWorkshopInventoryGrids	void	int, int, int, unsigned int	same	10	
 d2_ReleaseOverlaySprite	void	void*	same	17	
-d2_ReleaseSurface	int	GFX_SURFACE*	same	18	
+d2_ReleaseSurface	int	void*	same	18	
 d2_RenderAllElements	void	void	same	4	
 d2_RenderAndPresentFrame	void	void	same	4	
 d2_RenderHoverTooltips	void	void	same	1	
@@ -509,7 +506,7 @@ d2_RunChoosePlayerDialog	int	int, int	same	2
 d2_RunCityScrollMapDialog	int	int, void*, char*, void*, int	same	26	
 d2_RunDefaultBuildingInterior	void	void*	own	4	
 d2_RunFriedhofDialog	int	char*, int, unsigned char, int	same	1	
-d2_RunGegenspionageDialog	int	ENTITY_RECORD*, Cmd*	same	1	
+d2_RunGegenspionageDialog	int	void*, void*	same	1	
 d2_RunGeliebteHud	void	int, void*	own	1	
 d2_RunIdleBuildingInterior0x4d	void	int, void*	own	1	
 d2_RunIdleBuildingInterior0xbb	void	int, void*	own	1	
@@ -554,7 +551,7 @@ d2_SelectFont	char*	int	same	25
 d2_SelectRadioGroup	void	int, int	same	13	
 d2_SellObjectsDialog	void	int, char**	same	1	
 d2_SendTutorialTownMsgA0	void	int	same	1	
-d2_SetActiveTextColor	void	COLOR_COMPONENT, COLOR_COMPONENT, COLOR_COMPONENT	same	1	
+d2_SetActiveTextColor	void	int, int, int	same	1	
 d2_SetBackdropResource	void	int	same	11	
 d2_SetClipRect	void	int, int, int, int	same	18	
 d2_SetControlText	void	int, char*	same	15	
@@ -567,8 +564,8 @@ d2_SetFormVisibility	void	int, int	same	70
 d2_SetLabelText	void	int, char*	same	22	
 d2_SetMouseTooltip	void	char*	same	10	
 d2_SetOverlayAnimation	void	int, int	same	191	
-d2_SetPixel16	int	int, int, short, GFX_SURFACE*	same	1	
-d2_SetQuadVertexColor	void	RENDER_QUAD*, unsigned char, unsigned char, unsigned char	same	5	
+d2_SetPixel16	int	int, int, short, void*	same	1	
+d2_SetQuadVertexColor	void	void*, unsigned char, unsigned char, unsigned char	same	5	
 d2_SetTextColor	void	unsigned char, unsigned char, unsigned char	same	2	
 d2_SetValueGaugeStepLabels	void	int, int, ...	same	12	
 d2_Show	int	int, char*	same	4	
@@ -577,7 +574,7 @@ d2_ShowBriberyDialog	void	unsigned int, char*	same	1
 d2_ShowCenteredText	void	int, int, int, int, int	same	21	
 d2_ShowChooseProfessionDialog	int	int	same	6	
 d2_ShowCreditsScreen	void	void	same	1	
-d2_ShowFriedhofGehilfenDialog	int	int, Req*	same	1	
+d2_ShowFriedhofGehilfenDialog	int	int, void*	same	1	
 d2_ShowGreenMessageBox	int	char*, char*, unsigned int	same	7	
 d2_ShowInventoryDialog	void	void	same	1	
 d2_ShowMessageBox	int	char*, unsigned int	same	4	
@@ -587,18 +584,18 @@ d2_ShowModalMessageBox	int	char*, int	same	121
 d2_ShowPokerHandsDialog	void	void	same	1	
 d2_ShowPrivilegMessage	void	char*, int, int	same	29	
 d2_ShowPrivilegien	void	void	same	1	
-d2_ShowSchneidereiPlauschDialog	void	ENTITY_RECORD*	same	1	
+d2_ShowSchneidereiPlauschDialog	void	void*	same	1	
 d2_ShowStatusBanner	void	char*	same	33	
 d2_ShowTabbedSelectionDialog	int	void*, char*, int, int	same	2	
 d2_ShowThievesGuildSpyDialog	int	void*, char*	same	1	
 d2_ShowTutorialStep	int	void	same	1	
-d2_ShowTxt	int	D2_TEXT_COORD, D2_TEXT_COORD, char*, int	same	11	d2_ShowScenePlayerList
+d2_ShowTxt	int	int, int, char*, int	same	11	d2_ShowScenePlayerList
 d2_ShowWealthOverviewDialog	int	unsigned short*	same	1	
 d2_ShowWirtshausDialog	void	char*	own	1	
 d2_ShowWirtshausRoundResult	int	char*, int	same	2	
 d2_ShowWirtshausRules	void	void	same	2	
 d2_ShowWrappedText	void	int, int, int, int, int	same	6	
-d2_StartScreenFade	Sprite*	int, int, int, int, int, int, int	same	21	
+d2_StartScreenFade	void*	int, int, int, int, int, int, int	same	21	
 d2_StartTutorial	int	void	same	1	
 d2_StartZunftLevel2Action	void	int	own	1	
 d2_StepTutorialStateMachine	int	void	same	2	
@@ -607,7 +604,7 @@ d2_SyncProduktionSlotGrid	int	int, char*	same	4
 d2_SyncWareProduktionSlotGrid	int	char*, char*	same	10	
 d2_TurnBookPagesBack	void	void*	same	4	d2_HandleBookPageButton
 d2_TurnBookPagesForward	void	void*	same	4	d2_HandleBookPageButton
-d2_UnlockSurface	int	GFX_SURFACE*	same	26	
+d2_UnlockSurface	int	void*	same	26	
 d2_UpdateActionPopupFocus	void	void	same	1	
 d2_UpdateActiveItemSlots	unsigned int	void	same	3	
 d2_UpdateHoverTooltip	void	void	same	1	
@@ -619,7 +616,7 @@ d2_UpdateRadioGroup	void	int	same	25
 d2_UpdateSceneTooltip	void	void	same	1	
 d2_UpdateScreenFade	void	int, int	own	1	
 d2_UpdateSelectedControl	int	void	same	1	
-d2_UpdateTextureBytes	int	GFX_SURFACE*	same	2	
+d2_UpdateTextureBytes	int	void*	same	2	
 d2_UpdateTrainingRows	unsigned int	unsigned int, unsigned int	same	3	
 d2_UpdateTutCh1FocusStep	int	int*	same	1	
 d2_UpdateTutCh2Cat0dStep	int	int*	same	1	
@@ -628,18 +625,18 @@ d2_UpdateTutCh4Cat12Msg10Step	int	int*	same	1
 d2_UpdateWindowDrag	int	char*	same	7	
 d2_WaitHistoryMissionDialog	void	int	same	2	d2_DispatchMissionBriefing
 d2_WindowScrollChangedNoop	void	int	own	1	
-d2_WritePixel16	int	int, int, short, GFX_SURFACE*	same	1	
-d2_WriteSurfacePixel	int	int, int, unsigned char, unsigned char, unsigned char, GFX_SURFACE*	same	5	
+d2_WritePixel16	int	int, int, short, void*	same	1	
+d2_WriteSurfacePixel	int	int, int, unsigned char, unsigned char, unsigned char, void*	same	5	
 d3_AccumulateObjectLights	char	char*, void*	same	2	
-d3_AddRefTexture	void	D3_TEXTURE*, char	same	2	
+d3_AddRefTexture	void	void*, char	same	2	
 d3_AnimateCameraToStoredTransform	void	void	same	2	
 d3_AppendVfsAssetPath	char*	char*, char*	adapt	5	
-d3_ApplyLightFlicker	void	D3_FLICKER_LIGHT*	same	1	
+d3_ApplyLightFlicker	void	void*	same	1	
 d3_ApplyMaterialVertexColors	void	char*, char*, int, unsigned int	own	2	d3_ChangeObjectTransparency
 d3_ApplyObjectAnimation	int	char*, char*, int	same	14	
 d3_ApplySeasonTextureSet	char	char*	same	6	
 d3_ApplyVegetationTextureSet	void	char*	same	3	
-d3_AttachModelPart	void	Ent*, Obj*, int	same	2	
+d3_AttachModelPart	void	void*, void*, int	same	2	
 d3_BeginScenePass	void	unsigned char, int, char	same	2	
 d3_BlendSceneLightingPreset	char	unsigned int, float, float, int	same	9	d2_RunParentProfessionSelection
 d3_BuildBasisMatrixFromDir	void	int, int, float*	same	1	
@@ -649,10 +646,10 @@ d3_BuildViewMatrix	void	int, char*, int, float*	same	11
 d3_CalcFloorFogDistance	float	float*, float*, float*	same	1	
 d3_CalcObjectFrustumMask	unsigned char	char*, char*, char*	adapt	1	
 d3_CalculateMeshNormals	void	char*	same	2	
-d3_CalculateObjectMemorySize	unsigned char	D3_OBJECT_VIEW_TL*, unsigned int, int*	same	1	
+d3_CalculateObjectMemorySize	unsigned char	void*, unsigned int, int*	same	1	
 d3_CalculateTriangleNormal	void	float*, float*, float*, float*	same	5	
 d3_CleanupBuildingScene	void	char*	own	2	
-d3_CleanupObjectAuxSlots	void	D3_OBJECT*	same	3	
+d3_CleanupObjectAuxSlots	void	void*	same	3	
 d3_ClearAuxSlotState	void	char*	same	8	
 d3_ClearMatchingAuxSlot	char	char*, int	same	2	
 d3_ClearSceneObjectCache	void	void	same	3	
@@ -660,39 +657,36 @@ d3_ClearSceneState	void	void	same	4
 d3_ClearSlotAnimation	int	char*, int	same	1	
 d3_ClearSoftwareViewport	void	void*, unsigned int, unsigned int, unsigned int	same	3	d3_RenderDefaultFrame d3_RenderScene
 d3_ClearViewport	void	void*	own	2	
-d3_CloneTextureIfOpaque	int	int, V43a3f0, int	own	1	
 d3_CollectFlaggedObjectCallback	int	char*	same	1	
 d3_CollectMatchingSubObjects	int	char*, char*	same	2	
 d3_CollectObjectPointLighting	char	char*, char*	same	1	
 d3_CollectObjectScreenCorners	unsigned char	int, int*	same	1	
-d3_CollectPolyScreenCorners	char	char*, D3_TEXTURE_CORNER_BOUNDS*	same	1	
+d3_CollectPolyScreenCorners	char	char*, void*	same	1	
 d3_CollectUnusedSceneObjects	int	char*, int*	adapt	9	
 d3_ComputeNodeBoundsBox	int	int, int, float*	same	3	
 d3_CountBuildStageMeshes	int	char*	same	1	
 d3_CreateExplosionEmitter	int*	char*, float*, int, float, float, float, float, int	same	4	
 d3_CreateFlightAnimation	int	int*, int, int, void**	same	1	
-d3_CreateObjectParticleEffect	void	int, char*, int, struct EFFECT_RGBA, float*, int, int, float, float, float, float, float	adapt	2	
-d3_CreateParticleEmitter	void	int, float*, int, int, int, float, EMITTER_CONFIG*	own	1	
+d3_CreateParticleEmitter	void	int, float*, int, int, int, float, void*	own	1	
 d3_CreateParticleSystem	char*	unsigned int, char*, int, float, int, int	same	3	d3_CreateParticleEmitter
 d3_CreateRenderVertexBuffers	void	int	own	1	
-d3_CreateSceneModelObject	MODEL_SCENE_OBJ*	MODEL_SCENE_OBJ*, float*, float*, char*	same	34	
-d3_CreateSceneResource	SCENE_RESOURCE*	char*, unsigned char	same	3	
+d3_CreateSceneModelObject	void*	void*, float*, float*, char*	same	34	
+d3_CreateSceneResource	void*	char*, unsigned char	same	3	
 d3_CreateSmokeEmitter	int	int, float*, int, float, float, float, float, float, float, float*, int, int, int	own	4	
-d3_CreateTexture	D3_TEXTURE*	char*, int, int, int, D3_TEXTURE_STYLE, unsigned char, unsigned char, char	same	1	
 d3_DeinitUniverse	char	int	same	3	
-d3_DestroyObject	char	D3_OBJECT*	same	9	
-d3_DestroyRain	void	D3_RAIN*	same	4	
-d3_DisposeObject	void	D3_OBJECT_VIEW_GOLD*	same	8	
+d3_DestroyObject	char	void*	same	9	
+d3_DestroyRain	void	void*	same	4	
+d3_DisposeObject	void	void*	same	8	
 d3_DrawBuildingUpgradeLabel	void	char*	same	1	
 d3_DrawRotatedTextureQuad	char	void*, int, int, int, float, float, float	same	4	
 d3_DrawSelectionBox	void	void	same	1	
 d3_EndScenePass	void	void	same	1	
-d3_EnsureTextureSurface	D3_TEXTURE*	D3_TEXTURE*	same	2	
+d3_EnsureTextureSurface	void*	void*	same	2	
 d3_ExpandObjectBounds	char	void*, float*	same	1	
 d3_FindAnimByName	char*	char*	same	2	
-d3_FindTextureVariant	D3_TEXTURE*	int, unsigned char	same	2	
+d3_FindTextureVariant	void*	int, unsigned char	same	2	
 d3_FlushLoadAndPreloadQueue	void	void	same	1	
-d3_FocusCameraOnEntity	void	Ent*	same	2	
+d3_FocusCameraOnEntity	void	void*	same	2	
 d3_FreeMeshObject	void	char*	same	4	
 d3_FreeObjectAnimation	void	char*	same	19	
 d3_FreeObjectLightNodes	char	char*, int	same	7	
@@ -701,34 +695,34 @@ d3_GetFloorHeight	unsigned char	int*, float*, unsigned char, unsigned int*, unsi
 d3_GetObjectScreenRect	unsigned char	char*, int*	same	8	
 d3_GetObjectVerticalBounds	int	char*, float*, float*	same	1	
 d3_GetShadowPlaneHeight	float	char*, char*, char*	own	1	
-d3_GridPointToWorld	char	D3_TERRAIN_HEIGHT_GRID*, int, int, float*	same	19	
+d3_GridPointToWorld	char	void*, int, int, float*	same	19	
 d3_HandleDebugCameraHotkeys	char	void	same	1	
 d3_IncrementScenePass	void	char	same	1	
 d3_InflateObject	void	char*	same	6	
 d3_InflateObjectTree	void	void*	same	2	
-d3_InheritSceneNodeData	void	D3_OBJECT*	same	1	
+d3_InheritSceneNodeData	void	void*	same	1	
 d3_InitGateNodeFlags	void	char*	same	1	
 d3_InitRenderVertexBuffers	void	void	own	2	
-d3_InitSceneLevel	char	Level*	same	1	
+d3_InitSceneLevel	char	void*	same	1	
 d3_InitShadowSystem	void	unsigned int, unsigned int, int, int, char, unsigned int, int	same	1	
 d3_InitTextures	void	int, int, int, int	same	0	
 d3_InitUniverse	void	char	own	6	
 d3_InitializeGridCell	void	char*, int, unsigned char	own	1	
-d3_InitializeSceneLevel	char	D3_UNIVERSE_VIEW_GOLD*	same	1	
+d3_InitializeSceneLevel	char	void*	same	1	
 d3_InvalidateNodeRenderCacheCallback	char	char*, char	same	2	
 d3_InvalidateSceneRenderCache	void	unsigned char	same	9	
 d3_LoadAGF	char*	char*, char*, char*, int, int	same	1	
 d3_LoadAnimStream	char*	char*, char*, int	same	1	
-d3_LoadFloorTexture	int	D3_FLOOR_TL*, char*, int	same	4	
+d3_LoadFloorTexture	int	void*, char*, int	same	4	
 d3_LoadModel	int	int, int	same	5	
-d3_LoadOrReuseTexture	SCENE_RESOURCE*	char*, unsigned int, unsigned char, unsigned char	own	12	
-d3_LoadScene	char	char*, void*, SCENE_PROGRESS	same	3	
+d3_LoadOrReuseTexture	void*	char*, unsigned int, unsigned char, unsigned char	own	12	
+d3_LoadScene	char	char*, void*, void*	same	3	
 d3_LoadTextureSurface	void	int	own	11	
 d3_LoadTextureWithDefaultTint	int	char*, unsigned char	same	5	
 d3_MarkSceneObjectForQuadtree	void	char*	same	1	
 d3_MeshVisitNoopCallback	char	void	same	1	
 d3_PrecacheAllSceneTextures	void	char	same	1	
-d3_PrepareObjectMaterialClipPlane	Object*	Object*, ClipContext*	same	1	
+d3_PrepareObjectMaterialClipPlane	void*	void*, void*	same	1	
 d3_PresentFrame	void	void	same	2	
 d3_ProjectObjectToSupermap	char	void*, void*	same	1	
 d3_ProjectPointsToScreen	void	float*, int	same	1	
@@ -738,20 +732,20 @@ d3_RecalculateObjectBounds	void	void*	same	2
 d3_ReleaseAnim	void	char*, char	same	1	
 d3_ReleaseRenderVertexBuffers	int	void	own	1	
 d3_ReleaseUnusedSceneObjects	void	void	same	2	
-d3_ReloadAllTextures	void	int, SCENE_PROGRESS	same	0	
+d3_ReloadAllTextures	void	int, void*	same	0	
 d3_RemoveCameraAnim	void	void	same	1	
 d3_RemoveObjectAnim	int	char*	same	14	
 d3_RemoveObjectAnimation	void	char*, char*	same	3	
-d3_RemoveObjectFromCellTree	char	char*, Cell*	same	1	
+d3_RemoveObjectFromCellTree	char	char*, void*	same	1	
 d3_RenderDefaultFrame	void	void	same	1	
-d3_RenderFloorTerrain	void	Terrain*	same	1	
-d3_RenderPlanarReflections	void	Ent*	same	1	
-d3_RenderProjectedShadow	int	char*, char*, char*, char*, float*, float*, char*, D3_SHADOW_MAP_ITEM*, char*	own	1	
-d3_RenderRainLines	void	D3_RAIN*	same	2	
+d3_RenderFloorTerrain	void	void*	same	1	
+d3_RenderPlanarReflections	void	void*	same	1	
+d3_RenderProjectedShadow	int	char*, char*, char*, char*, float*, float*, char*, void*, char*	own	1	
+d3_RenderRainLines	void	void*	same	2	
 d3_RenderRootSceneObjects	unsigned char	int	same	1	
 d3_RenderSceneList	void	void	same	1	
-d3_RenderShadowPatches	void	Ent*	same	1	
-d3_RenderSnowLines	void	D3_SNOW*	same	1	
+d3_RenderShadowPatches	void	void*	same	1	
+d3_RenderSnowLines	void	void*	same	1	
 d3_RenderWaterFloorCells	void	char*, char	same	1	
 d3_ReplaceObjectModel	char	char*, int	same	1	
 d3_ResetDeviceObjects	char	void	same	1	
@@ -776,29 +770,27 @@ d3_SetObjectColorRgb	void	char*, char, char, char	same	1	he_CreateAnimatedEntity
 d3_SetObjectEulerRotation	void	int, int, int, int	same	9	cut_UpdateCombatEffects d3_CreateSceneCameras
 d3_SetObjectRotation	void	char*, int*	same	66	
 d3_SetObjectVisible	char	char*, char	same	22	
-d3_SetRainEffectOptions	void	D3_RAIN*, int, ...	same	2	
+d3_SetRainEffectOptions	void	void*, int, ...	same	2	
 d3_SetRenderMaterialState	void	unsigned char, unsigned char, int, unsigned char, unsigned char	same	10	
 d3_SetSkyLayerScrollSpeed	void	int, int, float	-	3	
 d3_SetSkyLayerTransition	void	void*, void*, unsigned char, float	-	2	
-d3_SetSnowEffectOptions	void	D3_SNOW*, int, ...	same	2	
+d3_SetSnowEffectOptions	void	void*, int, ...	same	2	
 d3_SetSubtreeColor	void	char*, unsigned char, unsigned char, unsigned char	same	1	
 d3_SetSubtreeVisible	char	int, unsigned char	same	17	
-d3_SetTextureColorKey	unsigned char	D3_TEXTURE*, unsigned char	same	2	
-d3_SetTextureQuality	void	int, unsigned int, unsigned char, unsigned char, SCENE_PROGRESS	same	1	
+d3_SetTextureColorKey	unsigned char	void*, unsigned char	same	2	
+d3_SetTextureQuality	void	int, unsigned int, unsigned char, unsigned char, void*	same	1	
 d3_SetViewport	void	float, float, float, float, int, int, int, int, int	own	10	cut_ExecuteCutscene d2_RunKanoneUI d3_SetFog d3_SetFogRange
 d3_SetZEnable	void	unsigned char	same	3	
 d3_SiftDownOctreeHeap	void	unsigned int	own	2	
 d3_SpawnBlutEffect	void	char*, int, float, float, float, float	own	5	
-d3_SpawnBombObject	rec8*	int	same	2	
+d3_SpawnBombObject	void*	int	same	2	
 d3_SpawnRockDebrisEffect	int	int, float*, int, float, float, float, float, float, float, float, float, int	own	4	
-d3_StartChildAnimByName	char	D3_ANIM_OBJ*, char*	same	1	
+d3_StartChildAnimByName	char	void*, char*	same	1	
 d3_StepObjectBasisTransform	char	void*, float*, float*, void*, float*, float*	same	2	
 d3_SubmitShadowPatch	char	void*, void*	same	1	
-d3_TestBoxAgainstFrustum	Res	int, char*, char*	own	5	d3_UpdateFloorChunkLods
-d3_TestObjectFrustum	Res	char*, char*, int	same	2	
 d3_TestTriangleBoxOverlap	int	float**, float*, float*	same	1	
-d3_TransformDirection	void	D3_XFORM_NODE*, float*, float*	same	20	
-d3_TransformPoint	void	D3_OBJECT_VIEW_GOLD*, float*, float*	same	112	
+d3_TransformDirection	void	void*, float*, float*	same	20	
+d3_TransformPoint	void	void*, float*, float*	same	112	
 d3_TraverseSceneNoop	int	void	adapt	1	
 d3_TraverseSceneObjects	char	char*, char*, unsigned int, void*	same	34	
 d3_TriggerEmitter	int	char**	same	1	
@@ -806,19 +798,19 @@ d3_UniverseCleanupNoop	void	int	own	1
 d3_UniverseFloorInitNoop	void	int	own	1	
 d3_UnlockSurface	int	void*	same	3	
 d3_UpdateAndRenderSky	void	void*	-	1	
-d3_UpdateBloodParticles	void	PARTICLE_CTX*, int	same	1	
+d3_UpdateBloodParticles	void	void*, int	same	1	
 d3_UpdateBuildingSlotVisibility	void	char*	same	1	
 d3_UpdateCameraAnimAndSunRays	void	void	same	1	
 d3_UpdateCameraController	int	void	same	1	
 d3_UpdateCannonProjectiles	void	void	same	1	
 d3_UpdateCharacterBoxSelection	void	void	same	1	
-d3_UpdateDirectedEmitter	unsigned char	PARTICLE_EMITTER*, unsigned int	same	1	
+d3_UpdateDirectedEmitter	unsigned char	void*, unsigned int	same	1	
 d3_UpdateDriftEmitter	char	void*, unsigned int	same	1	
 d3_UpdateFloorChunkLods	unsigned char	char*	same	2	
-d3_UpdateFloorLighting	void	D3_FLOOR_GOLD*	same	4	
-d3_UpdateFloorVisibility	int	D3_FLOOR_TL*	same	1	
+d3_UpdateFloorLighting	void	void*	same	4	
+d3_UpdateFloorVisibility	int	void*	same	1	
 d3_UpdateLightningAndThunder	void	void	same	1	
-d3_UpdateNodeShadowMap	char	D3_SHADOW_MAP_NODE*, D3_SHADOW_MAP_NODE*, char*	same	2	d3_ProjectNodeShadows
+d3_UpdateNodeShadowMap	char	void*, void*, char*	same	2	d3_ProjectNodeShadows
 d3_UpdateObjectCameraTransform	void	char*, char*, int	same	20	
 d3_UpdateObjectLighting	char	char*	same	23	
 d3_UpdateObjectLodMesh	void	void*	same	4	
@@ -828,14 +820,14 @@ d3_UpdateSceneDetailLevel	void	char*, unsigned char	same	7
 d3_UpdateSelectionBoxCharacters	void	void	same	1	
 d3_ValidateTextureDimensions	int	int, char	same	3	
 d3_VisitSceneObjects	void	int, int, int, void*, void*	own	71	
-d3d_LoadTextureResources	void	char*, D3D_PIXEL_FORMAT*, TEXTURE_COM**, TEXTURE_COM**, unsigned int, unsigned int, unsigned int, unsigned int	own	1	
+d3d_LoadTextureResources	void	char*, void*, void*, void*, unsigned int, unsigned int, unsigned int, unsigned int	own	1	
 d3d_SetBlendAndAlphaState	void	char, char, unsigned char	adapt	4	
 d3sm_3D2SuperMap	char	float*, float*, int*, int*, float*	same	40	
 d3sm_AccumulateObjectBounds	char	char*, float*	same	1	
-d3sm_DrawMeshTriangles	char	D3SM_MESH_OBJ*, D3SM_VIEWPORT_CTX*	same	1	
+d3sm_DrawMeshTriangles	char	void*, void*	same	1	
 d3sm_GetObjectSuperMap	int	char*	same	19	
 d3sm_RaycastScreenPoint	char	float*, int, int, int*, int*	same	5	
-d3snd_AttachSoundSource	SOUND_SOURCE*	char*, char*, int, float	same	4	d3snd_AttachNamedObjectSound
+d3snd_AttachSoundSource	void*	char*, char*, int, float	same	4	d3snd_AttachNamedObjectSound
 d3snd_InitSoundSources	int	int	same	1	
 d3snd_InitSources	int	int	same	2	
 d3snd_PlayObjectSound	int	char*, void*, int, float	same	5	
@@ -865,53 +857,53 @@ ecmd_Sleep	int	int*	same	3
 eval_ObjektPreis2Credits	float	int, unsigned char	same	24	
 evt_AllocScriptEngineBuffers	int	void	same	2	
 evt_CallScriptFunction	int	char*, int, ...	same	23	he_RunHausbrand
-evt_ExecuteCommand	int	Cmd*	same	2	
+evt_ExecuteCommand	int	void*	same	2	
 evt_GetLoadAndRunGfxScriptFunc	int	void	same	2	
 evt_InitScriptEngine	int	void	same	1	
 evt_LogScriptError	void	char*, unsigned int, char*	same	76	
 evt_PrintStub	int	void	same	1	
-evt_RegisterVariable	struct var_425d90*	char*, void*, int	same	2	
+evt_RegisterVariable	void*	char*, void*, int	same	2	
 evt_RequestScriptExit	int	char*	same	45	
 evt_SeekSemicolon	int	void	same	2	
 evt_SetEmitterColor	int	char**, char*, char*, char*, char*	same	1	
 evt_SetEmitterDirection	int	char**, int*, int*, int*	same	1	
 evt_SetEmitterFlags	int	char**, int*, unsigned char*, unsigned char*, unsigned char*, unsigned char*, unsigned char*	same	1	
-evt_SetEmitterInitFill	int	EMITTER_INIT_FILL**, char*	same	1	
-evt_SetEmitterRebirthFill	int	S410600**, char*	same	1	
+evt_SetEmitterInitFill	int	void*, char*	same	1	
+evt_SetEmitterRebirthFill	int	void*, char*	same	1	
 evt_SetEmitterTriggerOnce	int	char**, unsigned char*	same	1	
 fclose	int	void*	-	2	
 fseek	int	void*, int, int	-	2	
 fwrite	int	void*, int, int, void*	-	2	
 gm_AddNeighborhoodLawEffect	void	int, unsigned char, int*, int*	same	1	
 gm_AddObjekt	int	int, int, int	same	48	
-gm_AddTime	void	GAME_TIMESTAMP*, int, int, int	same	237	he_StartUpgraden
+gm_AddTime	void	void*, int, int, int	same	237	he_StartUpgraden
 gm_AdjustProductionShare	void	char*, int, unsigned char	same	1	
 gm_AdvanceDiceStage	int	char*, int, int	same	1	
 gm_AdvanceGameTime	void	void*, int, int, int, int	same	1	
 gm_AdvanceRoundCounters	void	int	same	1	
 gm_AllocGebaeude	char*	unsigned char, unsigned short	same	2	
-gm_AllocMissionJob	rec24*	int, int	same	3	
+gm_AllocMissionJob	void*	int, int	same	3	
 gm_AllocSpieler	unsigned short	int, int, int, int, int, int, int, int	same	2	
 gm_AmountToUnits	int	int, unsigned char	same	35	
 gm_ApplyHourlyEntityUpdates	void	void	same	1	
 gm_ApplyRandomEntityDefect	int	int*	own	1	
 gm_AssignBuildingOwner	void	char*, int, int	adapt	5	
-gm_AssignBuildingResidents	int	BUILDING_RECORD*, int	same	1	
-gm_BuildDealSummary	int	int, DEAL_SUMMARY*	same	3	
-gm_BuyBuilding	void	int, int, int, Order*, int	same	3	
+gm_AssignBuildingResidents	int	void*, int	same	1	
+gm_BuildDealSummary	int	int, void*	same	3	
+gm_BuyBuilding	void	int, int, int, void*, int	same	3	
 gm_CalcAvgEntityFavor	float	int, int, int*	same	4	
-gm_CalcBuildingRoundBalance	int	BUILDING_RECORD*, int, char*	same	6	
-gm_CalcEntityInventoryStats	int	char*, WORKSHOP_STOCK*	same	16	
+gm_CalcBuildingRoundBalance	int	void*, int, char*	same	6	
+gm_CalcEntityInventoryStats	int	char*, void*	same	16	
 gm_CalcLaw00And01Factor	double	int*	own	1	
 gm_CalcPersonWealth	int	unsigned short	same	45	
 gm_ChangeBuildingRoom	void	int, int	adapt	2	
 gm_ChangePlayerIdentityImpl	int	int, int, int	same	1	
-gm_CheckCityStatThresholds	int	char*, Spec*	own	1	
-gm_CheckCombatGearWear	char	ENTITY_SLOT*	same	2	
+gm_CheckCityStatThresholds	int	char*, void*	own	1	
+gm_CheckCombatGearWear	char	void*	same	2	
 gm_CheckDuelKnockout	int	char*, int	own	1	
 gm_CheckEntityAgeLimit	int	unsigned short	same	3	
 gm_CheckEntityStock	int	void*, int, char	own	38	
-gm_CheckStatRankThreshold	int	char*, Spec*	own	1	
+gm_CheckStatRankThreshold	int	char*, void*	own	1	
 gm_ClearMissionJobs	int	void	same	2	
 gm_ClearMissionTable	int	void	same	2	
 gm_CollectEntityCrimesByGroup	int	int*, int*, int*, unsigned short	adapt	4	
@@ -920,7 +912,7 @@ gm_ConvertUnitsToAmount	int	int, unsigned char	same	42
 gm_DebitCityTreasury	int	int	adapt	1	
 gm_EntityMessageNoop	void	void*	own	1	
 gm_EquipDuelist	void	char*, unsigned char	same	1	
-gm_EvalEntityInventoryValue	int	BUILDING_RECORD*, int*	same	3	
+gm_EvalEntityInventoryValue	int	void*, int*	same	3	
 gm_EvalSkill3PrivilegeCheck	int	int, int, int	own	1	
 gm_ExecZunftAufruhr	int	char*, int*	same	2	
 gm_ExecuteDiceStage	int	int*, char*, int	same	2	
@@ -928,17 +920,17 @@ gm_FindEntityCandidatesInRange	unsigned int	unsigned short*, unsigned int, unsig
 gm_FindFilteredEntity	int	char*, int, int, char*, int, int, unsigned int*	own	1	
 gm_FindHeadIconIndex	int	char*	same	8	
 gm_FindNextFilteredEntity	void*	void	same	77	
-gm_FindOrCreateEntitySlot	ent2c*	rec35c*, char*	same	17	
+gm_FindOrCreateEntitySlot	void*	void*, char*	same	17	
 gm_FormatEntityTitleAndName	int	int, unsigned char, unsigned char, char*	adapt	7	
 gm_FormatLawName	int	void*, int	same	4	
-gm_GenerateLoanOffers	unsigned int	BUILDING_RECORD*, unsigned short*, unsigned int, int*	same	2	
+gm_GenerateLoanOffers	unsigned int	void*, unsigned short*, unsigned int, int*	same	2	
 gm_GenerateShuffledIndices	void	unsigned char, int*	same	12	
-gm_GetBardEventEntry	BARD_EVENT*	unsigned short	adapt	5	
+gm_GetBardEventEntry	void*	unsigned short	adapt	5	
 gm_GetBuildingTechEffect	int	unsigned char*, int, int	same	30	
 gm_GetChainNodeAtIndex	int*	int, int	adapt	4	
 gm_GetCitySkillAverage	unsigned char	int	same	4	
 gm_GetCityStatsSummary	float	char*	same	10	
-gm_GetDisasterState	void	Rec24_99f5a0*	same	1	
+gm_GetDisasterState	void	void*	same	1	
 gm_GetEntityAge	float	unsigned short	adapt	7	
 gm_GetEntityTableEntry	short*	char*	same	29	
 gm_GetEquippedCombatGear	int*	int	same	25	
@@ -953,9 +945,9 @@ gm_HandleBekehren	void	char*, int*	own	1
 gm_HandleUnusedUpdate	void	void*	own	1	
 gm_HandleWunder	void	void*, void*	own	1	
 gm_HasGuildHall	int	int	same	1	
-gm_HasMissionOfficeWithinLimit	int	char*, Cmd*, Spec*	adapt	1	
-gm_HasThreeFullyEquippedBuildings	int	char*, Spec*	own	1	
-gm_IncreaseEntityStat	void	ENTITY_SLOT*, int	same	5	he_TriggerAhmLabEvent
+gm_HasMissionOfficeWithinLimit	int	char*, void*, void*	adapt	1	
+gm_HasThreeFullyEquippedBuildings	int	char*, void*	own	1	
+gm_IncreaseEntityStat	void	void*, int	same	5	he_TriggerAhmLabEvent
 gm_IncrementMissionActionCount	int	int, int	same	5	
 gm_InitCityAndTradeState	int	int	same	2	
 gm_InitCityOfficialsAndCitizens	void	int	own	1	
@@ -970,7 +962,7 @@ gm_LookupEntityRecordById	int	int	same	391
 gm_MatchesTargetFilter	int	unsigned short, unsigned short, unsigned char*, int	own	17	
 gm_ModifyHealth	void	int, int	same	43	
 gm_NextEntityQueryMatch	void*	void	same	79	
-gm_NotifyDomizilCallback	int	Set*	same	2	
+gm_NotifyDomizilCallback	int	void*	same	2	
 gm_PackGameTime	void	int*, char*	same	10	
 gm_PickRandomGedicht	int	short	own	1	
 gm_PlayerActionCleanupNoop	void	unsigned short*	own	1	
@@ -984,15 +976,15 @@ gm_RemoveLinkedNodeById	int	int*, int	own	3
 gm_RemoveObjectByType	int	int, int	same	2	
 gm_ReplaceCardSlot	int	void*, int	adapt	3	
 gm_ReplacePlayerCardSlot	void	int	same	1	
-gm_ResolveDinnerParty	int	Party*, int	same	2	
+gm_ResolveDinnerParty	int	void*, int	same	2	
 gm_ResolveEntityById	int	void**, void**, void**, int	same	36	
-gm_ResolveWirtshausOffer	int	unsigned char*, Deal*, int	same	2	
+gm_ResolveWirtshausOffer	int	unsigned char*, void*, int	same	2	
 gm_RestockTownMarket	void	int	same	2	
 gm_RunGebaeudeVisit	int	char*, int	same	1	
 gm_RunRoundPostActionsNoop	void	void	same	1	
 gm_SameEntityId	int	int*, int*	same	3	
 gm_SearchTable67	void*	int	same	62	
-gm_SelectEntityHeadSet	HEAD_SET*	unsigned int	same	10	
+gm_SelectEntityHeadSet	void*	unsigned int	same	10	
 gm_SetEntityAge	void	void*, unsigned short	adapt	1	
 gm_StartFilteredEntitySearch	unsigned short*	int, ...	same	214	
 gm_StepCardGameRound	short	void	same	1	
@@ -1010,9 +1002,9 @@ gs_ClearTargetStraftaten	int	int, int	same	4
 gs_CollectEvidenceIndicesForTarget	int	int, int*, unsigned short	same	5	
 gv_AssignGraveyardField	int	char*	same	2	
 gv_EnqueueSlotCommand	int	void*	adapt	1	
-gv_RequestAddCandidateToOfficePool	int	int, BUILDING_RECORD*, int, int	same	1	
-gv_RequestRentGrave	int	int, BUILDING_RECORD*, int, short, int	same	2	
-gv_SendExtendProductionTime	int	ENTITY_SLOT*, int, int, int, short, int	same	2	
+gv_RequestAddCandidateToOfficePool	int	int, void*, int, int	same	1	
+gv_RequestRentGrave	int	int, void*, int, short, int	same	2	
+gv_SendExtendProductionTime	int	void*, int, int, int, short, int	same	2	
 gv_SendMoveSlotEntry	int	void*, int, char*, int, int, int	adapt	2	
 gv_SendSetGraveOwner	int	int*, char*, int, int	same	4	
 gv_SpawnEntities	int	void*, int	same	2	
@@ -1025,17 +1017,17 @@ he_AllocKredit	void	char*	same	1
 he_AllocLevelTraining	void	char*	same	1	
 he_AllocMultiActorAction	void	char*	same	1	
 he_AllocPruegelAction	void	char*	same	1	
-he_AllocTalentBoost	void	HE_ACTION*	same	1	
+he_AllocTalentBoost	void	void*	same	1	
 he_AllocTransport	void	char*	same	1	
 he_AllocUnkendunk	void	char*	same	1	
 he_BroadcastLeaderboard	void	char*	same	1	
-he_BuyTransportCargoAtStop	void	OBJECT_INSTANCE*, char	same	1	
+he_BuyTransportCargoAtStop	void	void*, char	same	1	
 he_DispatchEntityInteractReturn	void	int	own	2	
 he_DispatchFlaggedEvents	void	void	same	1	
 he_EventCreateHandler34Noop	void	void	same	1	
 he_EventDispatchHandler34Noop	void	void	same	1	
 he_FinishCourtAction	void	void*	same	1	
-he_FreeAction	void	HE_ACTION*	same	208	he_FreeActionEvent154Thunk he_FreeActionEvent41Thunk he_FreeActionHandler123InitThunk he_FreeActionHandler123StepThunk he_FreeActionHandlerThunk he_FreeActionThunk he_RunAction0x52 he_RunAction0x9f he_StartUpgraden he_StepActionTimer
+he_FreeAction	void	void*	same	208	he_FreeActionEvent154Thunk he_FreeActionEvent41Thunk he_FreeActionHandler123InitThunk he_FreeActionHandler123StepThunk he_FreeActionHandlerThunk he_FreeActionThunk he_RunAction0x52 he_RunAction0x9f he_StartUpgraden he_StepActionTimer
 he_FreeActionHandler123StepThunk	void	void	same	1	
 he_FreeActionHandlerThunk	void	void	same	3	
 he_HandleAction0x2e	void	char*	same	1	
@@ -1069,13 +1061,13 @@ he_InitStreife	void	char*	same	1
 he_InitTimedActionState	void	char*	same	1	
 he_InitializeAction41Time	void	char*	same	1	
 he_MessageBoxQuickjump	void	int, int, char*, int, int, int, int, int, char*	adapt	70	
-he_NotifyFeudDeclared	void	ENTITY_SLOT*, void*	same	1	
-he_NotifyFeudEscalated	void	ENTITY_SLOT*, ENTITY_SLOT*	same	1	
+he_NotifyFeudDeclared	void	void*, void*	same	1	
+he_NotifyFeudEscalated	void	void*, void*	same	1	
 he_NotifyPlagueInfection	void	char*, char*	own	1	
 he_OpenProfessionHelpEvents	void	char*	same	1	
 he_PostEntityMessage	void	int, int, char*, int, int, int	own	202	
 he_RegisterActionMeta	int	int, char*, int, int, int	same	4	
-he_RegisterApEvent	HE_AP_EVENT*	int, char*, int, int	same	6	
+he_RegisterApEvent	void*	int, char*, int, int	same	6	
 he_ResetActionEndTime	void	char*	same	3	
 he_ResolveAccidentOutcome	void	char*, char*, char*, char*, int, float	same	2	he_ApplyBuildingAura
 he_RunAction0x27	void	char*	same	1	
@@ -1087,14 +1079,14 @@ he_RunAhmUnlockRecipe	void	char*	same	1
 he_RunAngriff	void	char*	same	1	
 he_RunBefoerdern	void	char*	same	1	
 he_RunBuildingExpansion	void	char*	same	1	
-he_RunBuildingOfferAction	void	Order_5635b0*	same	1	
+he_RunBuildingOfferAction	void	void*	same	1	
 he_RunCaptiveReleaseOffer	void	int	same	1	
 he_RunChildBirth	void	char*	same	1	
 he_RunCountdownAction	void	char*	same	1	
-he_RunDailyCouncilEvent	void	Ent*	same	1	
+he_RunDailyCouncilEvent	void	void*	same	1	
 he_RunDailyRoutine	void	char*	same	1	
 he_RunDeathPactCollection	void	char*	same	1	
-he_RunDuellCutscene	void	Order_54fd60*	same	1	
+he_RunDuellCutscene	void	void*	same	1	
 he_RunEinbruch	void	char*	same	1	
 he_RunEntfuehren	void	char*	same	1	
 he_RunEntfuehrungHostage	void	char*	same	1	
@@ -1124,7 +1116,7 @@ he_RunPoliticians	void	char*	same	1
 he_RunPruegel	void	int	same	1	
 he_RunQueuedActions	void	void	same	1	
 he_RunRaubzug	void	char*	same	1	
-he_RunSabotage	void	HE_ACTION_RECORD*	same	1	
+he_RunSabotage	void	void*	same	1	
 he_RunSellGebaeudeObjekt	void	char*	same	1	
 he_RunSetGebUpgrade	void	char*	same	1	
 he_RunSpionage	void	char*	same	1	
@@ -1164,9 +1156,9 @@ he_StartFreeAction	void	void*	same	1
 he_StartFriedhofStealAction	void	char*	same	3	
 he_StartGebAbreissen	void	void*	same	1	
 he_StartGebaeudeKaufangebot	void	char*	same	1	
-he_StartGebaeudeReparieren	void	struct unit*	same	1	
+he_StartGebaeudeReparieren	void	void*	same	1	
 he_StartGetier	void	char*	same	1	
-he_StartHandlungSearch	HE_ACTION*	int, ...	same	201	ai_CalcMeisterDiebe
+he_StartHandlungSearch	void*	int, ...	same	201	ai_CalcMeisterDiebe
 he_StartHausbrand	void	char*	same	1	
 he_StartHeilen	void	char*	same	1	
 he_StartInitBetrieb	void	char*	same	1	
@@ -1189,17 +1181,17 @@ he_StartUpgradeDummy	void	char*	same	1
 he_StartUpgraden	int	char*	same	1	
 he_StartWeatherStorm	void	char*	same	1	
 he_StartWorkerStealAction	void	char*	same	1	
-he_StepActionTimer	unsigned char	HE_TIMER_ACTION*	same	1	
+he_StepActionTimer	unsigned char	void*	same	1	
 he_TickEventDeals	void	void	same	2	
 he_UnloadTransportCargoAtStop	int	void*, char	own	1	
 he_UpdateErnten	void	char*	same	1	
 he_UpdateEvent0a4	void	char*	same	1	
-he_UpdateFest	void	Order*	same	1	
+he_UpdateFest	void	void*	same	1	
 he_UpdateGebAbreissen	void	char*	same	1	
 he_UpdateNecromancerFog	void	char*	same	1	
 he_UpdateRobberyAction	void	char*	same	1	
 he_UpdateTutorialEvent	void	char*	same	1	
-he_fn_Handlung	HE_ACTION*	void	same	142	
+he_fn_Handlung	void*	void	same	142	
 hmt_CreateBinaryFile	unsigned int	void	same	2	
 hp_AddProdSetting	char*	char*	same	2	
 hp_RemoveProdEntry	int	int	same	1	
@@ -1219,7 +1211,7 @@ io_ClearInputState	void	void	same	5
 io_FormatEntityNameMarkup	int	int, unsigned char, unsigned char, char*	same	4	
 io_FormatInputError	void	int, int, char*, ...	same	1	
 io_FormatTextBuffer	void	char*, int, ...	same	513	d2_ShowSpielerInfoDialog gm_HandleBaumeisterPrivilege gm_HandleBuergermeisterPrivilege ob_TransportFromLager
-io_InitDirectInputMouse	int	HWND, HINSTANCE, int	same	2	
+io_InitDirectInputMouse	int	void*, void*, int	same	2	
 io_LoadIniSettings	void	void	same	1	
 io_PollMouseInput	void	void	same	1	
 io_PopQueuedInputState	void	void	same	2	
@@ -1242,7 +1234,7 @@ ls_SaveGame	int	char*, char*, int	same	3
 ls_StartNetworkGame	int	char*	same	1	
 m_FreeTracked	void	void*	same	46	
 m_ShutdownAllocator	void	void	same	3	
-m_pool_clear	int	struct M_POOL_BLOCK**	same	1	
+m_pool_clear	int	void*	same	1	
 main_ExitToFrameHandler	void	int	same	11	
 main_FrameLoopNoop	void	void	same	1	
 main_HandleHotkeyAction	void	void	same	1	
@@ -1270,40 +1262,40 @@ msx_RestoreMusicIfAllowed	void	void	same	4
 msx_SetSampleLoopCount	int	int, int	same	2	
 msx_SetSamplePan	int	int, int	same	2	
 msx_SetSampleVolume	int	int, int	same	3	
-msx_SetTrackVolume	void	Chan_14cc460*, int	same	1	
+msx_SetTrackVolume	void	void*, int	same	1	
 msx_StartMusicIfAllowed	void	char*	own	11	
 msx_StartSample	int	int	same	2	
-msx_StartTrackInternal	int	Chan_14cc460*, int	same	1	
+msx_StartTrackInternal	int	void*, int	same	1	
 msx_StopOutdoorTrackOnSeason	void	void	same	1	
 nt_ConnectTcp	int	char*, int	same	3	
 nt_InitBroadcastSocket	void	unsigned short	same	1	
-nt_ListenForServerAnnouncements	int	unsigned short, unsigned long, Host*, int	same	1	
+nt_ListenForServerAnnouncements	int	unsigned short, unsigned long, void*, int	same	1	
 plt_ExecutePlantSlotCommand	int	int, char*	same	1	
 rand	int	void	-	13	
 rd_object	char*	void*, char*, unsigned int, unsigned char	same	2	
 sb_Init	int	int, int, int, int, int	same	3	
-sb_LoadEntry	int	char*, SB_BANK_SAMPLE_SLOT*	same	4	
+sb_LoadEntry	int	char*, void*	same	4	
 sb_LoadLocalizedSampleBank	int	char*, int	same	3	sb_LoadLocalizedSampleBankIfAllowed
 sb_LoadLocalizedSampleBankIfAllowed	int	char*, int	own	5	
-sb_LoadSampleBank	SB_SAMPLE_BANK*	char*, int	same	9	sb_LoadSampleBankIfAllowed
-sb_PlayVoice	Voice*	char*, char*, int, int, int, int, int	same	30	
+sb_LoadSampleBank	void*	char*, int	same	9	sb_LoadSampleBankIfAllowed
+sb_PlayVoice	void*	char*, char*, int, int, int, int, int	same	30	
 sb_ReleaseSampleBank	int	char*	same	13	cut_UnloadSampleBank
 sb_SetVoicePan	int	int*, int	same	2	
 sb_SetVoiceVolume	int	int*, int	same	6	
 sb_StartVoice	int	int*, int, int	same	11	
 sb_StopVoice	void	int*, int	same	24	d3snd_StopObjectVoice
 sb_UpdateVoices	void	void	same	1	
-shp_CreateShapeFromSurface	Img0047b210*	int, int, int, int, Surf0047b210*, int, char	same	1	
-shp_CreateSpriteFromSurface	Img*	int, int, int, int, Surf*, int, char	same	1	
-shp_EncodeSpriteBlock	Img0047b210*	int, int, int, int, int, int, short	own	1	
+shp_CreateShapeFromSurface	void*	int, int, int, int, void*, int, char	same	1	
+shp_CreateSpriteFromSurface	void*	int, int, int, int, void*, int, char	same	1	
+shp_EncodeSpriteBlock	void*	int, int, int, int, int, int, short	own	1	
 shp_GrabBit16	unsigned int*	int, int, int, int, int, char, int	same	2	shp_CreateShapeFromSurface
 shp_GrabBit24	unsigned int*	int, int, unsigned int, unsigned int, int, char, int	same	2	shp_CreateShapeFromSurface
 shp_GrabBit24NoRS	unsigned int*	int, int, int, int, char*, char, int	same	2	shp_CreateShapeFromSurface
 shp_ShowShapeFromBankMode2	int	int, int, int, void*, unsigned char	own	6	
 shp_ShowShapeFromBankWithMode	int	void*, void*, int, char*, int	same	2	
-sim_AdvanceGameClock	void	SIM_CLOCK*, int, int, int	same	1	
+sim_AdvanceGameClock	void	void*, int, int, int	same	1	
 sim_PriorityUpdate	void	char*, char*	same	2	
-sim_SetSyncParams	void	GAME_TIMESTAMP*, unsigned char, unsigned char, unsigned char	adapt	10	
+sim_SetSyncParams	void	void*, unsigned char, unsigned char, unsigned char	adapt	10	
 sinus	float	float*	same	1	
 sprintf	int	char*, char*, ...	-	111	
 srv_FormatStatEntity	void	unsigned short*	same	1	
@@ -1313,13 +1305,13 @@ sv_HandleObjects	void	void	same	1
 sv_UpdateObjectSelection	void	void	same	1	
 sv_UpdateSceneHover	void	void	same	1	
 sv_WaitForNetworkSync	void	int	same	5	
-tb_CloseFunction	int	TIMER_CALLBACK	same	3	
-tb_OpenFunction	int	TIMER_CALLBACK, unsigned int	same	2	
-tb_SetCallbackPaused	int	TIMER_CALLBACK, int	same	9	
+tb_CloseFunction	int	void*	same	3	
+tb_OpenFunction	int	void*, unsigned int	same	2	
+tb_SetCallbackPaused	int	void*, int	same	9	
 tb_StartTimer	int	unsigned int, int	same	1	
 txt_CompileTextResources	int	char*, char*	same	1	
 txt_OpenText	int	char*, char*	same	2	
-vfs_BuildDirPath	char*	VFS_DIR*, VFS_DIR*, char*	same	3	
+vfs_BuildDirPath	char*	void*, void*, char*	same	3	
 vfs_ReadBmpInfo	unsigned char	char*, int*, int*, int	adapt	2	
 vfs_ReadCString	void	void*, char*	same	11	
 vfs_ReadDword	int	void*, void*	same	16	
