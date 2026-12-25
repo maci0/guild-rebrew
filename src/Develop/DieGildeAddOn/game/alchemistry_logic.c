@@ -307,9 +307,9 @@ void ahm_DealPlayerPrototypes(void)
 void ahm_ResetAlchemyState(int reseed)
 {
 	if (reseed) {
-		*(unsigned short*) &ahm_AlchemyRngSeed = (timeGetTime() % 0x7fff + 1);
+		ahm_AlchemyRngSeed = (timeGetTime() % 0x7fff + 1);
 	}
-	srand((unsigned short) ahm_AlchemyRngSeed);
+	srand(ahm_AlchemyRngSeed);
 	ahm_ShufflePlayerPrototypes();
 	if (reseed) {
 		ahm_DrawSlotYCursor = gm_RandomMod(0x19);
