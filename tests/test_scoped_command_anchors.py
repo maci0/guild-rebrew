@@ -12,7 +12,7 @@ from __future__ import annotations
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-COMMAND = ROOT / "src/Develop/DieGildeAddOn/command"
+ADDON = ROOT / "src/Develop/DieGildeAddOn"
 
 # function -> (GOLD VA, GOLDTL VA, GOLDDETL VA) from rebrew-functions.toml rows.
 EXPECTED = {
@@ -37,7 +37,7 @@ EXPECTED = {
 
 
 def test_scoped_commands_stack_gold_goldtl_golddetl_anchors() -> None:
-    sources = [path.read_text(encoding="latin-1").splitlines() for path in COMMAND.glob("*.c")]
+    sources = [path.read_text(encoding="latin-1").splitlines() for path in ADDON.rglob("*.c")]
     for name, (gold, goldtl, golddetl) in EXPECTED.items():
         stack = [
             f"/* ADDRESS: GOLD {gold} */",

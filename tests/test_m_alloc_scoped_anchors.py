@@ -69,8 +69,10 @@ EXPECTED = {
     },
     "Units/d3/d3sm_CreateMap.c": {
         "d3sm_CreateMap": [
+            ("GOLD", "0x0045eea0"),
             ("GOLDTL", "0x0045b700"),
             ("GOLDDETL", "0x004507c0"),
+            ("GOLDDE", "0x0045eeb0"),
         ]
     },
     "DieGildeAddOn/game/d3snd_StopTrackedVoices.c": {
