@@ -907,9 +907,7 @@ int gm_HandleMsg0eGrantBonus(int* request)
 	if (gm_HasActiveSpecialObject(entity, 0x290) != 0) {
 		return 0x400;
 	}
-	amount =
-		((((unsigned short (*)(unsigned short)) gm_RandomMod)(2) + 1.0) *
-		 gm_CalcPersonWealth(entity->entity_index.u16) * 0.01);
+	amount = ((gm_RandomMod(2) + 1.0) * gm_CalcPersonWealth(entity->entity_index.u16) * 0.01);
 	if (amount > gm_CalcPersonWealth(entity->entity_index.u16)) {
 		return 0;
 	}
@@ -1094,15 +1092,8 @@ int gm_HandleMsg14FineEntity(int* request)
 	if (gm_HasActiveSpecialObject(entity, 0x290) != 0) {
 		return 0x400;
 	}
-	fineAmount =
-		((((unsigned short (*)(unsigned short)) gm_RandomMod)(3) + 1.0) *
-		 gm_CalcPersonWealth(entity->entity_index.u16) * 0.01);
-	io_FormatTextBuffer(
-		buf,
-		*(unsigned short*) (request + 1) + 0x12e7,
-		((unsigned short (*)(unsigned short)) gm_RandomMod)(0xf) + 2,
-		fineAmount
-	);
+	fineAmount = ((gm_RandomMod(3) + 1.0) * gm_CalcPersonWealth(entity->entity_index.u16) * 0.01);
+	io_FormatTextBuffer(buf, *(unsigned short*) (request + 1) + 0x12e7, gm_RandomMod(0xf) + 2, fineAmount);
 	cm_RequestTransferCurrencyNoKill(-1, request[0], gm_ActiveTownIndex, fineAmount);
 	he_PostEntityMessage(entity->entity_id.s32, entity->entity_id.s32, buf, strlen(buf) > 0x100, 0x603, 0);
 	return 0;
@@ -1498,7 +1489,7 @@ int gm_HandleDrainWorkerHealthMsg(int* input)
 		return 0x400;
 	}
 	m = 0;
-	chosen = ents[((unsigned short (*)(unsigned short)) gm_RandomMod)(n)];
+	chosen = ents[gm_RandomMod(n)];
 	for (i = 0; i < 768; i++) {
 		if (m >= 6) {
 			break;
@@ -1509,12 +1500,12 @@ int gm_HandleDrainWorkerHealthMsg(int* input)
 		}
 	}
 	if (m != 0) {
-		sel = ents[((unsigned short (*)(unsigned short)) gm_RandomMod)(m)];
+		sel = ents[gm_RandomMod(m)];
 	}
 	if (chosen == 0 || sel == 0) {
 		return 0x400;
 	}
-	if (((unsigned short (*)(unsigned short)) gm_RandomMod)(2) != 0) {
+	if (gm_RandomMod(2) != 0) {
 		io_FormatTextBuffer(
 			buf,
 			*(unsigned short*) (input + 1) + 0x12e7,
@@ -1525,10 +1516,7 @@ int gm_HandleDrainWorkerHealthMsg(int* input)
 		he_PostEntityMessage(e->entity_id.s32, e->entity_id.s32, buf, strlen(buf) > 0x100, 0x603, 0);
 		a = (*(float*) (sel + 0x1c) * 0.3);
 		b = (*(float*) (sel + 0x1c) * 0.1);
-		gm_ApplyEntityHealthDelta(
-			*(unsigned short*) sel,
-			-(((unsigned short (*)(unsigned short)) gm_RandomMod)(a) + b)
-		);
+		gm_ApplyEntityHealthDelta(*(unsigned short*) sel, -(gm_RandomMod(a) + b));
 	}
 	return 0;
 }
@@ -1573,7 +1561,7 @@ int gm_HandleMsg1eDamageWorker(int* request)
 		return 0x400;
 	}
 	m = 0;
-	chosen = ents[((unsigned short (*)(unsigned short)) gm_RandomMod)(n)];
+	chosen = ents[gm_RandomMod(n)];
 	for (i = 0; i < 768; i++) {
 		if (m >= 6) {
 			break;
@@ -1585,17 +1573,17 @@ int gm_HandleMsg1eDamageWorker(int* request)
 		}
 	}
 	if (m > 2) {
-		selectedIndex = ((unsigned short (*)(unsigned short)) gm_RandomMod)(m);
+		selectedIndex = gm_RandomMod(m);
 		sel = ents[selectedIndex];
-		otherIndex = ((unsigned short (*)(unsigned short)) gm_RandomMod)(m);
+		otherIndex = gm_RandomMod(m);
 		while (otherIndex == selectedIndex) {
-			otherIndex = ((unsigned short (*)(unsigned short)) gm_RandomMod)(m);
+			otherIndex = gm_RandomMod(m);
 		}
 	}
 	if (chosen == 0 || sel == 0) {
 		return 0x400;
 	}
-	if (((unsigned short (*)(unsigned short)) gm_RandomMod)(2) != 0) {
+	if (gm_RandomMod(2) != 0) {
 		io_FormatTextBuffer(
 			buf,
 			*(unsigned short*) (request + 1) + 0x12e7,
@@ -1648,7 +1636,7 @@ int gm_HandleMsg1fDrainHealth(int* request)
 		return 0x400;
 	}
 	found = -1;
-	chosen = ents[((unsigned short (*)(unsigned short)) gm_RandomMod)(n)];
+	chosen = ents[gm_RandomMod(n)];
 	for (i = 0; i < 768; i++) {
 		rec = ((ENTITY_SLOT*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i]);
 		if (rec->entity_state.u8 != 0xffff && rec->home_building.p == chosen && rec->role_id.c != 0) {
@@ -1658,12 +1646,12 @@ int gm_HandleMsg1fDrainHealth(int* request)
 	if (found == -1 || chosen == 0) {
 		return 0x400;
 	}
-	if (((unsigned short (*)(unsigned short)) gm_RandomMod)(2) != 0) {
+	if (gm_RandomMod(2) != 0) {
 		io_FormatTextBuffer(buf, *(unsigned short*) (request + 1) + 0x12e7, chosen);
 		he_PostEntityMessage(e->entity_id.s32, e->entity_id.s32, buf, strlen(buf) > 0x100, 0x603, 0);
 		a = (e->scale.f32 * 0.25);
 		b = (e->scale.f32 * 0.05);
-		gm_ApplyEntityHealthDelta(e->entity_index.u16, -(((unsigned short (*)(unsigned short)) gm_RandomMod)(a) + b));
+		gm_ApplyEntityHealthDelta(e->entity_index.u16, -(gm_RandomMod(a) + b));
 	}
 	return 0;
 }
@@ -1678,7 +1666,7 @@ int gm_HandleMsg20SpendActionPts(int* request)
 	ENTITY_SLOT* e;
 	int n;
 
-	n = ((unsigned short (*)(unsigned short)) gm_RandomMod)(3) + 2;
+	n = gm_RandomMod(3) + 2;
 	e = gm_LookupEntityRecordById(request[0]);
 	if (e == 0) {
 		return 1;
@@ -2075,8 +2063,8 @@ int gm_HandleEntityMsg26(int* request)
 	if (n == 0) {
 		return 0x400;
 	}
-	cnt = ((unsigned short (*)(unsigned short)) gm_RandomMod)(3) + 2;
-	r = ((unsigned short (*)(unsigned short)) gm_RandomMod)(n);
+	cnt = gm_RandomMod(3) + 2;
+	r = gm_RandomMod(n);
 	s = ss[r];
 	y = ys[r];
 	gm_ResolveEntityById((void**) (&x2), 0, 0, *(int*) (s + 0xb0));
@@ -2128,8 +2116,8 @@ int gm_HandleMsg27PostTradeNews(int* request)
 	if (count == 0) {
 		return 0x400;
 	}
-	days = ((unsigned short (*)(unsigned short)) gm_RandomMod)(3) + 2;
-	index = ((unsigned short (*)(unsigned short)) gm_RandomMod)(count);
+	days = gm_RandomMod(3) + 2;
+	index = gm_RandomMod(count);
 	action = ss[index];
 	y = ys[index];
 	gm_ResolveEntityById((void**) (&x2), 0, 0, *(int*) (action + 0xb0));
@@ -2194,7 +2182,7 @@ int gm_HandleLostLongDistanceTransport(int* a1)
 	}
 	d = (*&gm_GameTime);
 	d.a++;
-	index = ((unsigned short (*)(unsigned short)) gm_RandomMod)(count);
+	index = gm_RandomMod(count);
 	s = ss[index];
 	y = ys[index];
 	gm_ResolveEntityById((void**) (&x2), 0, 0, *(int*) (s + 0xb0));
@@ -2272,8 +2260,8 @@ int gm_PostRepairBuildingMessage(int* a1)
 	if (n == 0) {
 		return 0x400;
 	}
-	cnt = ((unsigned short (*)(unsigned short)) gm_RandomMod)(3) + 2;
-	choice = ((unsigned short (*)(unsigned short)) gm_RandomMod)(n);
+	cnt = gm_RandomMod(3) + 2;
+	choice = gm_RandomMod(n);
 	s = ss[choice];
 	y = ys[choice];
 	gm_ResolveEntityById((void**) (&x2), 0, 0, *(int*) (s + 0xb0));
@@ -2430,7 +2418,7 @@ int gm_HandleMsg2cPostWorkerNews(int* input)
 		return 0x400;
 	}
 	m = 0;
-	chosen = ents[((unsigned short (*)(unsigned short)) gm_RandomMod)(n)];
+	chosen = ents[gm_RandomMod(n)];
 	for (i = 0; i < 768; i++) {
 		if (m >= 6) {
 			break;
@@ -2441,7 +2429,7 @@ int gm_HandleMsg2cPostWorkerNews(int* input)
 		}
 	}
 	if (m > 1) {
-		sel = ents[((unsigned short (*)(unsigned short)) gm_RandomMod)(m)];
+		sel = ents[gm_RandomMod(m)];
 	}
 	if (chosen == 0 || sel == 0) {
 		return 0x400;
@@ -2503,8 +2491,8 @@ int gm_HandleMsg2eSendAction4a(int* request)
 		goto fail;
 	}
 	cnt = 0;
-	lim = ((unsigned short (*)(unsigned short)) gm_RandomMod)(0x14) + 0x19;
-	chosen = ents[((unsigned short (*)(unsigned short)) gm_RandomMod)(n)];
+	lim = gm_RandomMod(0x14) + 0x19;
+	chosen = ents[gm_RandomMod(n)];
 	kind = &((Kind*) lpGebaeudePROT)[chosen[0]];
 	for (i = 0; i < 768; i++) {
 		rec = gm_EntitySlotTable + i * 540;
@@ -2569,7 +2557,7 @@ int gm_BoostRandomBuildingLevel(int* request)
 	if (n == 0) {
 		return 0x400;
 	}
-	chosen = ents[((unsigned short (*)(unsigned short)) gm_RandomMod)(n)];
+	chosen = ents[gm_RandomMod(n)];
 	for (i = 0; i < 768; i++) {
 		if ((*(char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].entity_type) == 1 &&
 			(*(char**) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].ptr_16c) == chosen) {
@@ -2587,9 +2575,7 @@ int gm_BoostRandomBuildingLevel(int* request)
 	cm_RequestModifyEntityLevel(
 		rec->entity_id.s32,
 		1,
-		(char) (amount < ((unsigned short (*)(unsigned short)) gm_RandomMod)(10) + 5
-					? amount
-					: ((unsigned short (*)(unsigned short)) gm_RandomMod)(10) + 5)
+		(char) (amount < gm_RandomMod(10) + 5 ? amount : gm_RandomMod(10) + 5)
 	);
 	io_FormatTextBuffer(buf, *(unsigned short*) (request + 1) + 0x12e7, 0x16b8, rec->entity_index.u16, chosen);
 	he_PostEntityMessage(e->entity_id.s32, e->entity_id.s32, buf, strlen(buf) > 0x100, 0x603, 0);
@@ -2904,7 +2890,7 @@ int gm_DeductRandomBuildingGood(unsigned short* entity, int* outId, float factor
 		goto fail;
 	}
 	m = 0;
-	c = arr[((unsigned short (*)(unsigned short)) gm_RandomMod)(n)];
+	c = arr[gm_RandomMod(n)];
 	*outId = *(int*) (c + 1);
 	q = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (c + 0x5d), 2, 6, 0, 0x2a);
 	if (q == 0) {
@@ -2943,7 +2929,7 @@ int gm_HandleMsg32DeductGood(int* request)
 	ENTITY_SLOT* entity;
 	char* building;
 
-	ratio = ((((unsigned short (*)(unsigned short)) gm_RandomMod)(0xd) + 13.0) * 0.01);
+	ratio = ((gm_RandomMod(0xd) + 13.0) * 0.01);
 	entity = gm_LookupEntityRecordById(request[0]);
 	if (entity == 0) {
 		return 1;
@@ -3165,7 +3151,7 @@ int gm_HandleMsg3aBoostSkill(int* request)
 	int skill;
 	int room;
 
-	skill = ((unsigned short (*)(unsigned short)) gm_RandomMod)(5);
+	skill = gm_RandomMod(5);
 	entity = gm_LookupEntityRecordById(request[0]);
 	if (entity == 0) {
 		return 1;
@@ -3177,7 +3163,7 @@ int gm_HandleMsg3aBoostSkill(int* request)
 	cm_RequestModifyEntityLevel(
 		((ENTITY_SLOT*) entity)->entity_id.s32,
 		skill,
-		(char) MIN(room, ((unsigned short (*)(unsigned short)) gm_RandomMod)(0x11) + 8)
+		(char) MIN(room, gm_RandomMod(0x11) + 8)
 	);
 	io_FormatTextBuffer(buf, *(unsigned short*) (request + 1) + 0x12e7, skill + 0x16b7);
 	he_PostEntityMessage(

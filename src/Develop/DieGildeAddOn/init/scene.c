@@ -2574,7 +2574,7 @@ int amt_InitOfficeHolders(void)
 		office_holder_slots[i] = 0;
 	}
 	for (i = 0; i < 0x78; i += 4) {
-		*(int*) ((char*) age_rank_credit_defaults + i) += ((unsigned short (*)(unsigned short)) gm_RandomMod)(3);
+		*(int*) ((char*) age_rank_credit_defaults + i) += gm_RandomMod(3);
 	}
 	found = 0;
 	p = gm_EntitySlotTable;
@@ -2606,7 +2606,7 @@ int amt_InitOfficeHolders(void)
 	i = found;
 	while (i < 0x1e) {
 		cm_BeginCommandSync();
-		if (spawned < 3 && i > 0xc && ((unsigned short (*)(unsigned short)) gm_RandomMod)(4) == 0) {
+		if (spawned < 3 && i > 0xc && gm_RandomMod(4) == 0) {
 			k = ((int (*)(char, int, int, short, int, char, char, char))
 					 cm_RequestAllocSpieler)(0x10, -1, -1, 0x10, -1, 0, 0, 0);
 			spawned++;
@@ -2655,10 +2655,9 @@ int amt_InitOfficeHolders(void)
 		amt_FindOfficeSlotByKey(shuffledIds[i], &office_slot_record);
 		amt_GetRoleTemplate(office_slot_record.type, &role_template);
 		age = age_rank_credit_defaults[i];
-		last_level_seed = (int) ((float) ((unsigned short (*)(unsigned short)) gm_RandomMod)(0x2a) +
-								 (float) ((role_template.role_level & 0xff) / 3 + 1) * 21.0f);
-		active_flag = ((unsigned short (*)(unsigned short)) gm_RandomMod)(2) +
-					  rank_seeds[(unsigned char) role_template.role_level];
+		last_level_seed =
+			(int) ((float) gm_RandomMod(0x2a) + (float) ((role_template.role_level & 0xff) / 3 + 1) * 21.0f);
+		active_flag = gm_RandomMod(2) + rank_seeds[(unsigned char) role_template.role_level];
 		base = rank_credits[role_template.role_level & 0xff];
 
 		starting_credits =
@@ -2669,13 +2668,13 @@ int amt_InitOfficeHolders(void)
 		cm_AppendPacketFieldDelta(1, 1, 0xd, &active_flag);
 		if (((ENTITY_SLOT*) p)->entity_state.u8 == 3) {
 			cm_AppendPacketFieldDelta(1, 1, 0x84, &last_level_seed);
-			if (((unsigned short (*)(unsigned short)) gm_RandomMod)(2) != 0) {
+			if (gm_RandomMod(2) != 0) {
 				float credit_scale;
 				int percent;
 				int credit_value;
 
 				credit_scale = gm_RandomFloat01() + 1.0f;
-				percent = ((unsigned short (*)(unsigned short)) gm_RandomMod)(8) + 1;
+				percent = gm_RandomMod(8) + 1;
 				credit_scale = percent * credit_scale;
 				credit_value = credit_scale * (starting_credits * 0.01f);
 				cm_AppendPacketFieldDelta(4, 1, 0x1ac, &credit_value);
@@ -2756,7 +2755,7 @@ int amt_InitOfficeHolders(void)
 			if (child_age > 5) {
 				int child_active;
 
-				if (((unsigned short (*)(unsigned short)) gm_RandomMod)(2) != 0) {
+				if (gm_RandomMod(2) != 0) {
 					k = *(unsigned char*) (m + 0x164);
 				}
 				else {
@@ -2775,7 +2774,7 @@ int amt_InitOfficeHolders(void)
 					}
 				}
 				p = cm_GetCommandResult(k);
-				k = ((unsigned short (*)(unsigned short)) gm_RandomMod)(0x400);
+				k = gm_RandomMod(0x400);
 				cm_RequestMoveCredits(
 					((ENTITY_SLOT*) p)->entity_id.s32,
 					-1,
@@ -2786,18 +2785,8 @@ int amt_InitOfficeHolders(void)
 				cm_AppendPacketFieldDelta(1, 1, 0xd, &child_active);
 				cm_RequestChangeAttribute();
 			}
-			cm_RequestCopyEntityData(
-				*(int*) (m + 4),
-				*(int*) (n + 4),
-				(((unsigned short (*)(unsigned short)) gm_RandomMod)(0x20) & 0xffff) + 0x60,
-				0
-			);
-			k = cm_RequestCopyEntityData(
-				*(int*) (n + 4),
-				*(int*) (m + 4),
-				(((unsigned short (*)(unsigned short)) gm_RandomMod)(0x20) & 0xffff) + 0x60,
-				0
-			);
+			cm_RequestCopyEntityData(*(int*) (m + 4), *(int*) (n + 4), (gm_RandomMod(0x20) & 0xffff) + 0x60, 0);
+			k = cm_RequestCopyEntityData(*(int*) (n + 4), *(int*) (m + 4), (gm_RandomMod(0x20) & 0xffff) + 0x60, 0);
 			if (k != -1) {
 				while (1) {
 					if (cm_GetCommandStatus(k) != 0) {
@@ -2814,17 +2803,14 @@ int amt_InitOfficeHolders(void)
 		int wealth_percent_or_packet_value;
 
 		active_flag = 2;
-		wealth_percent_or_packet_value = (((unsigned short (*)(unsigned short)) gm_RandomMod)(9) & 0xffff) + 1;
+		wealth_percent_or_packet_value = (gm_RandomMod(9) & 0xffff) + 1;
 		k = ((int (*)(char, int, int, short, int, char, char, char)) cm_RequestAllocSpieler)(
 			3,
 			-1,
 			-1,
-			((unsigned short (*)(unsigned short)) gm_RandomMod)(4) + 0xf,
+			gm_RandomMod(4) + 0xf,
 			-1,
-			gm_GetRangeStatId(
-				(((unsigned short (*)(unsigned short)) gm_RandomMod)(0xc) & 0xffff) + 1,
-				(((unsigned short (*)(unsigned short)) gm_RandomMod)(2) & 0xffff) + 1
-			),
+			gm_GetRangeStatId((gm_RandomMod(0xc) & 0xffff) + 1, (gm_RandomMod(2) & 0xffff) + 1),
 			0,
 			0
 		);
@@ -2837,7 +2823,7 @@ int amt_InitOfficeHolders(void)
 			}
 		}
 		p = cm_GetCommandResult(k);
-		k = ((unsigned short (*)(unsigned short)) gm_RandomMod)(0x400);
+		k = gm_RandomMod(0x400);
 		cm_RequestMoveCredits(((ENTITY_SLOT*) p)->entity_id.s32, -1, gm_ActiveTownIndex, ((k & 0xffff) + 0x200) << 5);
 		cm_BeginPacketFieldDelta(p, ((ENTITY_SLOT*) p)->entity_id.s32);
 		cm_AppendPacketFieldDelta(1, 1, 0xd, &active_flag);
@@ -2847,12 +2833,9 @@ int amt_InitOfficeHolders(void)
 			3,
 			-1,
 			-1,
-			((unsigned short (*)(unsigned short)) gm_RandomMod)(4) + 0xe,
+			gm_RandomMod(4) + 0xe,
 			-1,
-			gm_GetRangeStatId(
-				(((unsigned short (*)(unsigned short)) gm_RandomMod)(0xc) & 0xffff) + 1,
-				(((unsigned short (*)(unsigned short)) gm_RandomMod)(2) & 0xffff) + 1
-			),
+			gm_GetRangeStatId((gm_RandomMod(0xc) & 0xffff) + 1, (gm_RandomMod(2) & 0xffff) + 1),
 			0,
 			1
 		);
@@ -2865,7 +2848,7 @@ int amt_InitOfficeHolders(void)
 			}
 		}
 		p = cm_GetCommandResult(k);
-		k = ((unsigned short (*)(unsigned short)) gm_RandomMod)(0x400);
+		k = gm_RandomMod(0x400);
 		cm_RequestMoveCredits(((ENTITY_SLOT*) p)->entity_id.s32, -1, gm_ActiveTownIndex, ((k & 0xffff) + 0x200) << 5);
 		cm_BeginPacketFieldDelta(p, ((ENTITY_SLOT*) p)->entity_id.s32);
 		cm_AppendPacketFieldDelta(1, 1, 0xd, &active_flag);
