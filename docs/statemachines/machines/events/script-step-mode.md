@@ -71,12 +71,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `evt_SetScriptFlowState1` | C source | RELOC |  | [`evt_SetScriptFlowState1.c`](../../../../src/Develop/DieGildeAddOn/game/evt_SetScriptFlowState1.c) |
-| `evt_SetScriptFlowState2` | C source | RELOC |  | [`evt_SetScriptFlowState2.c`](../../../../src/Develop/DieGildeAddOn/game/evt_SetScriptFlowState2.c) |
-| `evt_ClearScriptFlowState` | C source | RELOC |  | [`evt_ClearScriptFlowState.c`](../../../../src/Develop/DieGildeAddOn/game/evt_ClearScriptFlowState.c) |
-| `evt_RunGfxScript` | C source | RELOC | GOLDTL `0x00429670` | [`evt_RunGfxScript.c`](../../../../src/Develop/DieGildeAddOn/game/evt_RunGfxScript.c) |
-| `evt_RunScript` | C source | RELOC | GOLDTL `0x00428230` | [`evt_RunScript.c`](../../../../src/Develop/DieGildeAddOn/game/evt_RunScript.c) |
-| `evt_RequestScriptExit` | C source | RELOC | GOLDTL `0x00428720` | [`evt_RequestScriptExit.c`](../../../../src/Develop/DieGildeAddOn/game/evt_RequestScriptExit.c) |
+| `evt_SetScriptFlowState1` | C source | RELOC |  | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `evt_SetScriptFlowState2` | C source | RELOC |  | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `evt_ClearScriptFlowState` | C source | RELOC |  | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `evt_RunGfxScript` | C source | RELOC | GOLDTL `0x00429670` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `evt_RunScript` | C source | RELOC | GOLDTL `0x00428230` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `evt_RequestScriptExit` | C source | RELOC | GOLDTL `0x00428720` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
 | `PlayAnimation` | C source | RELOC |  | [`PlayAnimation.c`](../../../../src/Develop/DieGildeAddOn/game/PlayAnimation.c) |
 
 ## Notes

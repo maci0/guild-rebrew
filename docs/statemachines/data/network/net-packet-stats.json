@@ -6,7 +6,7 @@
   "subsystem": "network",
   "kind": "fsm",
   "summary": "Per command type counters of received and sent packets and bytes. They are cleared when a connection attempt starts and again at every round start, and updated for each complete command. main_RundenBeginn formats them with nt_FormatPacketStats just before clearing them, so each set covers one round.",
-  "stateVar": "nt_PacketStats[0x6a][4], nt_ReceivedBytes, nt_SentBytes, nt_ReceivedPacketCount, nt_SentPacketCount",
+  "stateVar": "nt_PacketCounts[0x6a][4], nt_ReceivedBytes, nt_SentBytes, nt_ReceivedPacketCount, nt_SentPacketCount",
   "sources": [
     {
       "function": "nt_ResetPacketStats",

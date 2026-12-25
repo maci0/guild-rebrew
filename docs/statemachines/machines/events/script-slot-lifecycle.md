@@ -49,7 +49,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| Free slot | `-1` | initial | The slot holds no script. Its id field at +0x100 is -1 after engine start; evt_AllocScriptEngineBuffers writes that value into all 128 slots. |  |
+| Free slot | `-1` | initial | The slot holds no script. Its id field at +0x100 is -1 after engine start; evt_InitScriptEngine writes that value into all 128 slots. |  |
 | Loaded, not running | `0` | normal | The script text is in the slot but no statement runs. A script also returns here when its text ends without an exit request. | [Script start line](script-run-line.md) |
 | Running | `1` | normal | The interpreter executes statements of the script each time the slot is stepped. | [Script statement interpreter](script-statement-dispatch.md) |
 | Parked on a command | `1` | normal | A command is in progress, for example a walk, an animation or a Sleep. Each step calls that command again with its saved arguments and no new statement runs. |  |
@@ -104,14 +104,14 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `evt_AllocScriptEngineBuffers` | native disassembly | RELOC | GOLDTL `0x00429920` | [`evt_AllocScriptEngineBuffers.c`](../../../../src/Develop/DieGildeAddOn/game/evt_AllocScriptEngineBuffers.c) |
-| `evt_RunScript` | C source | RELOC | GOLDTL `0x00428230` | [`evt_RunScript.c`](../../../../src/Develop/DieGildeAddOn/game/evt_RunScript.c) |
-| `evt_RequestScriptExit` | C source | RELOC | GOLDTL `0x00428720` | [`evt_RequestScriptExit.c`](../../../../src/Develop/DieGildeAddOn/game/evt_RequestScriptExit.c) |
-| `evt_RunGfxScript` | C source | RELOC | GOLDTL `0x00429670` | [`evt_RunGfxScript.c`](../../../../src/Develop/DieGildeAddOn/game/evt_RunGfxScript.c) |
-| `evt_ExecuteStatements` | C source | RELOC | GOLDTL `0x004291c0` | [`evt_ExecuteStatements.c`](../../../../src/Develop/DieGildeAddOn/game/evt_ExecuteStatements.c) |
-| `evt_InvokeExternalCommand` | C source | RELOC | GOLDTL `0x00429490` | [`evt_InvokeExternalCommand.c`](../../../../src/Develop/DieGildeAddOn/game/evt_InvokeExternalCommand.c) |
-| `evt_CloseAllScripts` | C source | RELOC | GOLDTL `0x004298e0` | [`evt_CloseAllScripts.c`](../../../../src/Develop/DieGildeAddOn/game/evt_CloseAllScripts.c) |
-| `ProcessActiveContexts` | C source | RELOC | GOLDTL `0x004297c0` | [`ProcessActiveContexts.c`](../../../../src/Develop/DieGildeAddOn/game/ProcessActiveContexts.c) |
+| `evt_InitScriptEngine` | native disassembly | RELOC | GOLDTL `0x00429920` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `evt_RunScript` | C source | RELOC | GOLDTL `0x00428230` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `evt_RequestScriptExit` | C source | RELOC | GOLDTL `0x00428720` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `evt_RunGfxScript` | C source | RELOC | GOLDTL `0x00429670` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `evt_ExecuteStatements` | C source | RELOC | GOLDTL `0x004291c0` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `evt_InvokeExternalCommand` | C source | RELOC | GOLDTL `0x00429490` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `evt_CloseAllScripts` | C source | RELOC | GOLDTL `0x004298e0` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `ProcessActiveContexts` | C source | RELOC | GOLDTL `0x004297c0` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
 | `StopScript` | C source | RELOC | GOLD `0x0040b6f0` | [`StopScript.c`](../../../../src/Develop/DieGildeAddOn/game/StopScript.c) |
 
 ## Sub-machines
@@ -122,7 +122,7 @@ stateDiagram-v2
 
 ## Notes
 
-- Native check of evt_AllocScriptEngineBuffers (GOLDTL 0x00429920): it allocates 0x64c00 bytes of slots and writes -1 at offset 0x100 of each 0xc98 byte slot (0x00429991 to 0x004299ac). The rest of the function has no branches; it copies the keyword and delimiter spellings into fixed tables.
+- Native check of evt_InitScriptEngine (GOLDTL 0x00429920): it allocates 0x64c00 bytes of slots and writes -1 at offset 0x100 of each 0xc98 byte slot (0x00429991 to 0x004299ac). The rest of the function has no branches; it copies the keyword and delimiter spellings into fixed tables.
 - evt_RunGfxScript only steps a script when its context id at +0x104 is -1 or equals evt_ActiveContextId, or +0xc8c is set, or the exit flag is set, or the text pointer is 0. Even then it returns without a step when the linked scene record at +0xc94 exists and neither its +0x30 nor its +0x2c equals the script context id (evt_RunGfxScript:15-22); this also holds for a script in the exiting state.
 - StopScript is the script command that raises exit_request for a script handle. It exists as a separate function in GOLD (0x0040b6f0).
 - Load and free are single steps, read from the C bodies (all RELOC in GOLDTL): evt_LoadGfxScript (0x00426fd0) prefixes x:\engine\gfx\scripts\ and calls evt_LoadScript (0x00426d50). evt_LoadScript finds a slot by an empty name, not by id -1; when all 128 are used it formats a message but does not report it. evt_ParseScript (0x00427f00) builds the variable and function tables and returns 0 on a failed top level variable declaration, a closing brace without an opening one, or an unequal brace count, freeing both tables; evt_RunScript then frees the slot. evt_FreeScript (0x00429d30) frees variable data, up to 8 child scripts at +0xc3c, the tables, the text, the buffers at +0xc30 and +0xc34, clears all 0xc98 bytes and sets the id at +0x100 back to -1.

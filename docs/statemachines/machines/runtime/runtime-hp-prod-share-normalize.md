@@ -76,8 +76,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `hp_UpdateProdSetting` | C source | RELOC | GOLDTL `0x005b1980` | [`hp_UpdateProdSetting.c`](../../../../src/Develop/DieGildeAddOn/game/hp_UpdateProdSetting.c) |
-| `hp_LookupProdEntry` | C source | RELOC | GOLDTL `0x005b1aa0` | [`hp_UpdateProdSetting.c`](../../../../src/Develop/DieGildeAddOn/game/hp_UpdateProdSetting.c) |
+| `hp_UpdateProdSetting` | C source | RELOC | GOLDTL `0x005b1980` | [`hp.c`](../../../../src/Develop/DieGildeAddOn/windows/hp.c) |
+| `hp_LookupProdEntry` | C source | RELOC | GOLDTL `0x005b1aa0` | [`hp.c`](../../../../src/Develop/DieGildeAddOn/windows/hp.c) |
 
 ## Notes
 

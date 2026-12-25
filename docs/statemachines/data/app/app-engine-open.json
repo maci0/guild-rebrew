@@ -313,7 +313,7 @@
         "result = 1"
       ],
       "calls": [
-        "evt_AllocScriptEngineBuffers",
+        "evt_InitScriptEngine",
         "evt_RegisterCoreCommands",
         "evt_RegisterSceneCommands",
         "ch_RegisterScriptCommands",

@@ -153,7 +153,7 @@ stateDiagram-v2
 | `sbs_Compile` | native disassembly | RELOC | GOLDTL `0x004248a0` | [`sbs_Compile.c`](../../../../src/Develop/Units/Msx/sbs_Compile.c) |
 | `txt_loadTextFile` | C source | RELOC | GOLDTL `0x0042d880` | [`txt_loadTextFile.c`](../../../../src/Develop/Units/vfs/txt_loadTextFile.c) |
 | `d3sndw_Init` | C source | RELOC | GOLDTL `0x00419480` | [`d3sndw_Init.c`](../../../../src/Develop/Units/d3/d3sndw_Init.c) |
-| `hp_UpdateProdSetting` | C source | RELOC | GOLDTL `0x005b1980` | [`hp_UpdateProdSetting.c`](../../../../src/Develop/DieGildeAddOn/game/hp_UpdateProdSetting.c) |
+| `hp_UpdateProdSetting` | C source | RELOC | GOLDTL `0x005b1980` | [`hp.c`](../../../../src/Develop/DieGildeAddOn/windows/hp.c) |
 
 ## Sub-machines
 

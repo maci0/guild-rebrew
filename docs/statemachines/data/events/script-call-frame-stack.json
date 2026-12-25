@@ -139,7 +139,7 @@
         "evt_AllocateLocalVariable"
       ],
       "doc": "main or exit is entered. Its parameters take the values the starter placed in the command line argument buffers (integers) and the string argument buffer (strings).",
-      "src": "evt_EnterFunction:47"
+      "src": "evt_EnterFunction:55"
     },
     {
       "from": "active",
@@ -154,7 +154,7 @@
         "evt_AllocateLocalVariable"
       ],
       "doc": "A nested call. One expression per parameter is evaluated from the script text, a new frame is opened and the values are stored into the callee's parameter variables by type: 1 integer, 2 byte, 7 float, 6 string.",
-      "src": "evt_EnterFunction:28"
+      "src": "evt_EnterFunction:36"
     },
     {
       "from": "active",
@@ -165,7 +165,7 @@
         "evt_LogScriptError"
       ],
       "doc": "All 16 frames are taken. The call is logged as Callstack overflow and not made.",
-      "src": "evt_EnterFunction:21"
+      "src": "evt_EnterFunction:25"
     },
     {
       "from": "empty",
@@ -176,7 +176,7 @@
         "evt_RequestScriptExit"
       ],
       "doc": "No room for a parameter variable. The error is logged and the script ends.",
-      "src": "evt_EnterFunction:61"
+      "src": "evt_EnterFunction:69"
     },
     {
       "from": "active",
@@ -187,7 +187,7 @@
         "evt_RequestScriptExit"
       ],
       "doc": "No room for a parameter variable. The error is logged and the script ends.",
-      "src": "evt_EnterFunction:61"
+      "src": "evt_EnterFunction:69"
     },
     {
       "from": "active",
@@ -239,7 +239,7 @@
     "evt_EnterFunction ends by setting the script position (+0x118) and the frame position to the function's start offset (+0x20 of the descriptor) and clearing the frame flags.",
     "evt_ReturnFromFunction evaluates the return expression first, then pops the frame and stores the value in evt_ReturnValue.",
     "GOLD compiles the same routine as evt_EnterFunction (0x004293b0); it differs only in calling evt_EvaluateExpression, the GOLD name of the expression evaluator.",
-    "On an allocation failure the new frame is already claimed (function pointer, +0xc28 and splice set at evt_EnterFunction:51-53) and the parameters allocated before stay in place; only the exit request ends the script.",
+    "On an allocation failure the new frame is already claimed (function pointer, +0xc28 and splice set at evt_EnterFunction:59-61) and the parameters allocated before stay in place; only the exit request ends the script.",
     "evt_PopCallFrame finds the top frame by scanning from slot 15 down for a non null function pointer."
   ]
 }

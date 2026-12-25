@@ -6,7 +6,7 @@
   "subsystem": "offices",
   "kind": "lifecycle",
   "summary": "Lifecycle of the 42 entry office table (Aemter). It is reset to empty slots, filled once at game start or from a savegame, and written back on save. Each slot is 0x18 bytes: id, holder id, office role, applicant count, status, setter id.",
-  "stateVar": "amt_OfficeSlots[42] (client), g_office_slots (server)",
+  "stateVar": "amt_OfficeSlots[42] (client), amt_OfficeSlots (server)",
   "sources": [
     {
       "function": "amt_fio_LoadAemter",

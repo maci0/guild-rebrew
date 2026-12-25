@@ -93,7 +93,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartTheater` | C source | RELOC | GOLDTL `0x004abbe0` | [`ai_StartTheater.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartTheater.c) |
+| `ai_StartTheater` | C source | RELOC | GOLDTL `0x004abbe0` | [`ai_sozial.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_sozial.c) |
 
 ## Notes
 

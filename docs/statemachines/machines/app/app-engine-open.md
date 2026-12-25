@@ -74,7 +74,7 @@ stateDiagram-v2
 | 9 | Timers, scenes, AI, alchemy, history | next |  | Fade to black | The last game data is prepared and the loading picture starts to fade to black. The table of historical persons is first rebuilt from historical.ini by hmt_CreateBinaryFile, but only when ahm_ReloadProtoFlag is set; the flag is then cleared. |  | `main_InitFrameProfile` `d3_ResetSceneContextIndices` `ch_InitActionQueue` `d3_InitRenderVertexBuffers` `ai_InitContextAndGoodsLists` `ahm_ReloadAlchemyPrototypes` `hmt_CreateBinaryFile` `gm_LoadHistoricalTable` `cut_InitCombatActionWeights` `d2_DestroyForm` `d2_StartScreenFade` | `main_OpenEngine:70` |
 | 10 | Fade to black | frame | `!fade_done` | Fade to black | The loading picture is still fading to black; another frame is drawn. |  | `main_RunFrameLoop` | `main_OpenEngine:85` |
 | 11 | Fade to black | frame | `fade_done` | Script engine | The screen is black; the fade sprite is released. |  | `d2_ReleaseOverlaySprite` | `main_OpenEngine:87` |
-| 12 | Script engine | next |  | Return 1 | Script commands are registered and settings applied; the function reports success. | `result = 1` | `evt_AllocScriptEngineBuffers` `evt_RegisterCoreCommands` `evt_RegisterSceneCommands` `ch_RegisterScriptCommands` `evt_RegisterSoundCommands` `gm_ApplyGameSettings` `main_PumpWindowMessages` | `main_OpenEngine:130` |
+| 12 | Script engine | next |  | Return 1 | Script commands are registered and settings applied; the function reports success. | `result = 1` | `evt_InitScriptEngine` `evt_RegisterCoreCommands` `evt_RegisterSceneCommands` `ch_RegisterScriptCommands` `evt_RegisterSoundCommands` `gm_ApplyGameSettings` `main_PumpWindowMessages` | `main_OpenEngine:130` |
 
 ## Events
 

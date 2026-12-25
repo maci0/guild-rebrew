@@ -91,7 +91,7 @@ stateDiagram-v2
 | 0 | Thread and runtime | step |  | Open game files | The server thread raises its priority and starts logging and memory management. |  | `SetThreadPriority` `InitializeLogAndErrorHandler` `m_init` | `srv_Init:7` |
 | 1 | Open game files | step | `gm_open_ok` | Reset world | The game data directory was found. |  | `gm_Open` | `srv_Init:13` |
 | 2 | Open game files | step |  | Game files missing | The game data directory is missing, so the server has no world rules and opens no socket. |  |  | `srv_Init:14` |
-| 3 | Reset world | step |  | Reset 8 slots | Old players are removed and the table of public offices (g_office_slots) is rebuilt. Despite its name, srv_InitBuildingTypeTable fills the office table. |  | `gm_KillAllSpieler` `srv_InitBuildingTypeTable` | `srv_Init:18` |
+| 3 | Reset world | step |  | Reset 8 slots | Old players are removed and the table of public offices (amt_OfficeSlots) is rebuilt. Despite its name, srv_InitBuildingTypeTable fills the office table. |  | `gm_KillAllSpieler` `srv_InitBuildingTypeTable` | `srv_Init:18` |
 | 4 | Reset 8 slots | step |  | WSAStartup(0x101) | All player seats are marked free. |  |  | `srv_CreateListenSocket:9` |
 | 5 | WSAStartup(0x101) | step | `socket_ok` | SO_REUSEADDR | The network library is up and a TCP socket exists. |  | `WSAStartup` `socket` | `srv_CreateListenSocket:18` |
 | 6 | WSAStartup(0x101) | step |  | Socket setup failed | Windows gave no socket, so the server cannot accept players. | `listen_socket = -1` | `WSACleanup` | `srv_CreateListenSocket:21` |

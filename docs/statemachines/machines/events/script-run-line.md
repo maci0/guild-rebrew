@@ -72,12 +72,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `evt_RunScriptLine` | C source | RELOC | GOLDTL `0x004284d0` | [`evt_RunScriptLine.c`](../../../../src/Develop/DieGildeAddOn/game/evt_RunScriptLine.c) |
-| `evt_RunScript` | C source | RELOC | GOLDTL `0x00428230` | [`evt_RunScript.c`](../../../../src/Develop/DieGildeAddOn/game/evt_RunScript.c) |
-| `evt_CallScriptFunction` | native disassembly | RELOC | GOLDTL `0x00428340` | [`evt_CallScriptFunction.c`](../../../../src/Develop/DieGildeAddOn/game/evt_CallScriptFunction.c) |
+| `evt_RunScriptLine` | C source | RELOC | GOLDTL `0x004284d0` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `evt_RunScript` | C source | RELOC | GOLDTL `0x00428230` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `evt_CallScriptFunction` | native disassembly | RELOC | GOLDTL `0x00428340` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
 | `evt_StartGfxScript` | C source | RELOC | GOLDTL `0x004e44b0` | [`evt_StartGfxScript.c`](../../../../src/Develop/DieGildeAddOn/game/evt_StartGfxScript.c) |
 | `ecmd_RunScriptInt` | C source | RELOC | GOLDTL `0x0040c4c0` | [`ecmd_RunScriptInt.c`](../../../../src/Develop/DieGildeAddOn/game/ecmd_RunScriptInt.c) |
-| `evt_RunScriptLine` | C source | RELOC | GOLD `0x00429c40` | [`evt_RunScriptLine.c`](../../../../src/Develop/DieGildeAddOn/game/evt_RunScriptLine.c) |
+| `evt_RunScriptLine` | C source | RELOC | GOLD `0x00429c40` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
 | `ecmd_RunScriptInt` | C source | RELOC | GOLD `0x0040b680` | [`ecmd_RunScriptInt.c`](../../../../src/Develop/DieGildeAddOn/game/ecmd_RunScriptInt.c) |
 
 ## Notes

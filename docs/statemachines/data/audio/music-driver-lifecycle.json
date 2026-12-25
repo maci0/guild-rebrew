@@ -128,7 +128,7 @@
     {
       "id": "stopped",
       "label": "Thread ended",
-      "doc": "The thread deleted msx_TrackLock and returned.",
+      "doc": "The thread deleted msx_CritSec and returned.",
       "kind": "final"
     }
   ],

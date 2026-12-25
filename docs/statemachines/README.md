@@ -8,7 +8,7 @@ code under `src/Develop/`.
 
 ![Atlas](svg/atlas.svg)
 
-1430 machines, 7846 states, 16687 transitions. 5752 of 5752 functions ruled on (100.0%).
+1430 machines, 7846 states, 16687 transitions. 5745 of 5745 functions ruled on (100.0%).
 
 Each machine page has a rendered SVG, a Mermaid chart, and tables of states,
 transitions, events, variables and sources. The simulator runs the same
@@ -105,7 +105,6 @@ flowchart LR
 | [game-rules](machines/game-rules/README.md) | 87 | 552 | 1419 | [Game rules overview](machines/game-rules/game-rules-overview.md) |
 | [loadsave](machines/loadsave/README.md) | 12 | 140 | 248 | [Saving and loading overview](machines/loadsave/loadsave-overview.md) |
 | [lobby](machines/lobby/README.md) | 12 | 74 | 123 | [Multiplayer lobby overview](machines/lobby/lobby-overview.md) |
-| native | 0 | 0 | 0 |  |
 | [network](machines/network/README.md) | 9 | 41 | 95 | [Network overview](machines/network/network-overview.md) |
 | [offices](machines/offices/README.md) | 32 | 187 | 365 | [Offices and court overview](machines/offices/offices-overview.md) |
 | [plants](machines/plants/README.md) | 5 | 24 | 45 | [Plants overview](machines/plants/plants-overview.md) |

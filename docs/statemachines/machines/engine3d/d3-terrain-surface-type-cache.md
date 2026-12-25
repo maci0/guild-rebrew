@@ -41,8 +41,8 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | query | `blocked` | same state | Cells flagged 0x80 have no surface type. | returns `0` |  | `d3sm_GetCellMaterial:8` |
 | 1 | No table | query |  | Table for one floor | Each layer gets type 1, or the index of the first surface name found in its upper-cased texture name; the floor is remembered. |  | `_strupr` `strstr` | `d3sm_GetCellMaterial:11` |
-| 2 | Table for one floor | query | `same_floor` | Table for one floor | The cached table answers directly. | returns `layer type` |  | `d3sm_GetCellMaterial:26` |
-| 3 | Table for one floor | query |  | Table for one floor | A different floor was queried, so the table is rebuilt from its texture names and that floor is remembered. |  | `_strupr` `strstr` | `d3sm_GetCellMaterial:24` |
+| 2 | Table for one floor | query | `same_floor` | Table for one floor | The cached table answers directly. | returns `layer type` |  | `d3sm_GetCellMaterial:25` |
+| 3 | Table for one floor | query |  | Table for one floor | A different floor was queried, so the table is rebuilt from its texture names and that floor is remembered. |  | `_strupr` `strstr` | `d3sm_GetCellMaterial:23` |
 
 ## Events
 

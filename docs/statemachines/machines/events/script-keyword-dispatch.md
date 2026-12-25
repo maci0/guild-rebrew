@@ -89,15 +89,15 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `evt_ExecuteStatements` | C source | RELOC | GOLDTL `0x004291c0` | [`evt_ExecuteStatements.c`](../../../../src/Develop/DieGildeAddOn/game/evt_ExecuteStatements.c) |
-| `evt_AllocScriptEngineBuffers` | native disassembly | RELOC | GOLDTL `0x00429920` | [`evt_AllocScriptEngineBuffers.c`](../../../../src/Develop/DieGildeAddOn/game/evt_AllocScriptEngineBuffers.c) |
-| `evt_ParseWhile` | C source | RELOC | GOLDTL `0x00427070` | [`evt_ParseWhile.c`](../../../../src/Develop/DieGildeAddOn/game/evt_ParseWhile.c) |
-| `evt_TrySkipIfFalseBlock` | C source | RELOC | GOLDTL `0x004275a0` | [`evt_TrySkipIfFalseBlock.c`](../../../../src/Develop/DieGildeAddOn/game/evt_TrySkipIfFalseBlock.c) |
-| `evt_ReturnFromFunction` | C source | RELOC | GOLDTL `0x00427530` | [`evt_ReturnFromFunction.c`](../../../../src/Develop/DieGildeAddOn/game/evt_ReturnFromFunction.c) |
+| `evt_ExecuteStatements` | C source | RELOC | GOLDTL `0x004291c0` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `evt_InitScriptEngine` | native disassembly | RELOC | GOLDTL `0x00429920` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `evt_ParseWhile` | C source | RELOC | GOLDTL `0x00427070` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `evt_TrySkipIfFalseBlock` | C source | RELOC | GOLDTL `0x004275a0` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `evt_ReturnFromFunction` | C source | RELOC | GOLDTL `0x00427530` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
 
 ## Notes
 
-- The keyword order comes from the table slots written by evt_AllocScriptEngineBuffers: do at the table base, then while, if, return, else, #include, #singlestep, #normalstep, #multistep at 0x10 byte steps (GOLDTL 0x014cb3a0 onward). The native body is a straight copy sequence without branches after the slot loop, and the last part (0x00429b82 to 0x00429cd3) was read in full.
+- The keyword order comes from the table slots written by evt_InitScriptEngine: do at the table base, then while, if, return, else, #include, #singlestep, #normalstep, #multistep at 0x10 byte steps (GOLDTL 0x014cb3a0 onward). The native body is a straight copy sequence without branches after the slot loop, and the last part (0x00429b82 to 0x00429cd3) was read in full.
 - Else condition slot: evt_TrySkipIfFalseBlock reads x + count * 16 + 0x44 (GOLDTL 0x004275b6, mov esi [edx + eax + 0x44] with edx = count << 4); evt_ParseIfHead writes its entry at loop[count] = x + 0x30 + count * 16 before raising count, and the closing brace or semicolon lowers count again. Which construct last wrote slot count + 1 decides the else; a fresh frame has it 0 only if the frame memory was cleared, which was not traced.
 - The keyword spellings were read from the binary (0x006796e8 to 0x00679735).
 - evt_ParseIfHead (evt_ParseIfHead:1, GOLDTL 0x00427280, RELOC) logs Syntax error: '(' missing! and returns without a level when no '(' follows. Otherwise it evaluates the condition with evt_EvaluateExpression, writes a level entry with active 2, the keyword position and the condition, and marks it skip 0 when an opening brace (delimiter 8) follows and skip 1 when not. A ninth level logs Too many looplevel... and is dropped. A false condition skips the brace block with evt_SkipBlock, returns at once when another delimiter follows, and otherwise seeks the next semicolon, logging Syntax error: ';' missing! if there is none. It always returns 0.

@@ -66,4 +66,4 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `cut_ExitPendingEvtScripts` | C source | RELOC | GOLDTL `0x004e4640` | [`cut_ExitPendingEvtScripts.c`](../../../../src/Develop/DieGildeAddOn/game/cut_ExitPendingEvtScripts.c) |
-| `evt_RequestScriptExit` | C source | RELOC | GOLDTL `0x00428720` | [`evt_RequestScriptExit.c`](../../../../src/Develop/DieGildeAddOn/game/evt_RequestScriptExit.c) |
+| `evt_RequestScriptExit` | C source | RELOC | GOLDTL `0x00428720` | [`script.c`](../../../../src/Develop/Units/script/script.c) |

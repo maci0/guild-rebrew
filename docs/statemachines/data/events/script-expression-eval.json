@@ -21,7 +21,7 @@
       "basis": "source"
     },
     {
-      "function": "evt_AllocScriptEngineBuffers",
+      "function": "evt_InitScriptEngine",
       "module": "GOLDTL",
       "va": "0x00429920",
       "basis": "native"
@@ -173,7 +173,7 @@
       ],
       "returns": "0",
       "doc": "A word that is neither variable, command nor literal. The log gets Unknown symbol with the word.",
-      "src": "evt_EvaluateExpression:128"
+      "src": "evt_EvaluateExpression:129"
     },
     {
       "from": "read",
@@ -195,7 +195,7 @@
       "guard": "tok == 1 && (delim == 13 || delim == 28)",
       "returns": "value",
       "doc": "The closing parenthesis of a command call or sub expression, or the closing bracket of an index.",
-      "src": "evt_EvaluateExpression:149"
+      "src": "evt_EvaluateExpression:150"
     },
     {
       "from": "read",
@@ -207,7 +207,7 @@
       ],
       "returns": "value < rhs",
       "doc": "The operator < compares the value so far with the rest of the expression and yields 1 or 0.",
-      "src": "evt_EvaluateExpression:151"
+      "src": "evt_EvaluateExpression:152"
     },
     {
       "from": "read",
@@ -219,7 +219,7 @@
       ],
       "returns": "value > rhs",
       "doc": "The operator > compares the value so far with the rest of the expression and yields 1 or 0.",
-      "src": "evt_EvaluateExpression:153"
+      "src": "evt_EvaluateExpression:154"
     },
     {
       "from": "read",
@@ -231,7 +231,7 @@
       ],
       "returns": "value == rhs",
       "doc": "The operator == compares the value so far with the rest of the expression and yields 1 or 0.",
-      "src": "evt_EvaluateExpression:155"
+      "src": "evt_EvaluateExpression:156"
     },
     {
       "from": "read",
@@ -243,7 +243,7 @@
       ],
       "returns": "value != rhs",
       "doc": "The operator != compares the value so far with the rest of the expression and yields 1 or 0.",
-      "src": "evt_EvaluateExpression:157"
+      "src": "evt_EvaluateExpression:158"
     },
     {
       "from": "read",
@@ -255,7 +255,7 @@
       ],
       "returns": "value <= rhs",
       "doc": "The operator <= compares the value so far with the rest of the expression and yields 1 or 0.",
-      "src": "evt_EvaluateExpression:159"
+      "src": "evt_EvaluateExpression:160"
     },
     {
       "from": "read",
@@ -267,7 +267,7 @@
       ],
       "returns": "value >= rhs",
       "doc": "The operator >= compares the value so far with the rest of the expression and yields 1 or 0.",
-      "src": "evt_EvaluateExpression:161"
+      "src": "evt_EvaluateExpression:162"
     },
     {
       "from": "read",
@@ -279,7 +279,7 @@
       ],
       "returns": "rhs & value",
       "doc": "The operator && combines the value so far with the rest of the expression bit by bit, so it only acts as a logic operator on 0 and 1 values.",
-      "src": "evt_EvaluateExpression:163"
+      "src": "evt_EvaluateExpression:164"
     },
     {
       "from": "read",
@@ -291,7 +291,7 @@
       ],
       "returns": "rhs | value",
       "doc": "The operator || combines the value so far with the rest of the expression bit by bit, so it only acts as a logic operator on 0 and 1 values.",
-      "src": "evt_EvaluateExpression:165"
+      "src": "evt_EvaluateExpression:166"
     },
     {
       "from": "read",
@@ -309,7 +309,7 @@
       "guard": "tok == 12",
       "returns": "value",
       "doc": "The script text ended in the middle of an expression.",
-      "src": "evt_EvaluateExpression:192"
+      "src": "evt_EvaluateExpression:193"
     },
     {
       "from": "read",
@@ -320,7 +320,7 @@
         "op = delim"
       ],
       "doc": "An arithmetic operator or another delimiter is remembered as the pending operator. It also clears the child script prefix.",
-      "src": "evt_EvaluateExpression:191"
+      "src": "evt_EvaluateExpression:192"
     },
     {
       "from": "read",
@@ -331,7 +331,7 @@
         "op = 2"
       ],
       "doc": "A child script name sets the scope for the next variable and skips the dot. It also drops the pending operator: the running value is overwritten with the previous operand and the next operand replaces it, so a + child.x yields only child.x.",
-      "src": "evt_EvaluateExpression:138"
+      "src": "evt_EvaluateExpression:139"
     },
     {
       "from": "read",
@@ -343,7 +343,7 @@
         "op = 0"
       ],
       "doc": "Plain value: the operand becomes the running value. This is the state at the start and after an assignment sign. The operand is an integer literal, a variable element (int or signed byte), a string (its address), the result of a command call or a part in parentheses, which a recursive call evaluates.",
-      "src": "evt_EvaluateExpression:169"
+      "src": "evt_EvaluateExpression:170"
     },
     {
       "from": "read",
@@ -355,7 +355,7 @@
         "op = 0"
       ],
       "doc": "Addition. The operand is an integer literal, a variable element (int or signed byte), a string (its address), the result of a command call or a part in parentheses, which a recursive call evaluates.",
-      "src": "evt_EvaluateExpression:172"
+      "src": "evt_EvaluateExpression:173"
     },
     {
       "from": "read",
@@ -367,7 +367,7 @@
         "op = 0"
       ],
       "doc": "Subtraction. The operand is an integer literal, a variable element (int or signed byte), a string (its address), the result of a command call or a part in parentheses, which a recursive call evaluates.",
-      "src": "evt_EvaluateExpression:175"
+      "src": "evt_EvaluateExpression:176"
     },
     {
       "from": "read",
@@ -379,7 +379,7 @@
         "op = 0"
       ],
       "doc": "Multiplication. The operand is an integer literal, a variable element (int or signed byte), a string (its address), the result of a command call or a part in parentheses, which a recursive call evaluates.",
-      "src": "evt_EvaluateExpression:181"
+      "src": "evt_EvaluateExpression:182"
     },
     {
       "from": "read",
@@ -391,7 +391,7 @@
         "op = 0"
       ],
       "doc": "Bitwise or with a single bar. The operand is an integer literal, a variable element (int or signed byte), a string (its address), the result of a command call or a part in parentheses, which a recursive call evaluates.",
-      "src": "evt_EvaluateExpression:184"
+      "src": "evt_EvaluateExpression:185"
     },
     {
       "from": "read",
@@ -403,7 +403,7 @@
         "op = 0"
       ],
       "doc": "Bitwise and with a single ampersand. The operand is an integer literal, a variable element (int or signed byte), a string (its address), the result of a command call or a part in parentheses, which a recursive call evaluates.",
-      "src": "evt_EvaluateExpression:187"
+      "src": "evt_EvaluateExpression:188"
     },
     {
       "from": "read",
@@ -415,7 +415,7 @@
         "op = 0"
       ],
       "doc": "Integer division of the running value by the operand.",
-      "src": "evt_EvaluateExpression:179"
+      "src": "evt_EvaluateExpression:180"
     },
     {
       "from": "read",
@@ -425,7 +425,7 @@
         "op = 0"
       ],
       "doc": "An operand with no usable pending operator leaves the value unchanged.",
-      "src": "evt_EvaluateExpression:168"
+      "src": "evt_EvaluateExpression:169"
     }
   ],
   "notes": [
@@ -436,7 +436,7 @@
     "Before each token the evaluator searches ahead (evt_FindLogicalOp) for && or || up to the next parenthesis, brace or semicolon and first evaluates the part before it by recursion. In a < b && c < d both comparisons are therefore made before they are combined.",
     "String operands are copied to the shared buffer evt_StringResult; the integer value is the buffer or element address.",
     "An opening parenthesis (delimiter 12) is treated as an operand: the recursive result is combined by the pending operator at once (case 0xc of the first switch).",
-    "Delimiter ids are the positions in the 5 byte delimiter table filled by evt_AllocScriptEngineBuffers (order taken from the slot constants in the C file).",
+    "Delimiter ids are the positions in the 5 byte delimiter table filled by evt_InitScriptEngine (order taken from the slot constants in the C file).",
     "GOLD compiles the same routine as evt_EvaluateExpression (0x00429f30). Its native code is instruction for instruction equal to GOLDTL evt_EvaluateExpression (0x00428800, RELOC) once addresses are masked: the same 22 calls in the same order (the self calls, and the formatter 0x005de7a2 in place of 0x0064d41a); only the 8 trailing padding bytes differ."
   ]
 }

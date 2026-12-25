@@ -85,7 +85,7 @@ stateDiagram-v2
 | `lb_GetNextChatRecord` | C source | RELOC | GOLDTL `0x004ce040` | [`lobbycommands.c`](../../../../src/Develop/DieGildeAddOn/command/lobbycommands.c) |
 | `lb_ResetChatLog` | C source | RELOC | GOLDTL `0x004ce080` | [`lobbycommands.c`](../../../../src/Develop/DieGildeAddOn/command/lobbycommands.c) |
 | `lb_AppendChatLog` | C source | RELOC | GOLDTL `0x004cdf40` | [`lobbycommands.c`](../../../../src/Develop/DieGildeAddOn/command/lobbycommands.c) |
-| `d2_RefreshNetLobbyChatLog` | C source | RELOC | GOLDTL `0x005941e0` | [`d2_profession_lobby_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_profession_lobby_dialogs.c) |
+| `d2_RefreshNetLobbyChatLog` | C source | RELOC | GOLDTL `0x005941e0` | [`lobby.c`](../../../../src/Develop/DieGildeAddOn/windows/lobby.c) |
 
 ## Notes
 

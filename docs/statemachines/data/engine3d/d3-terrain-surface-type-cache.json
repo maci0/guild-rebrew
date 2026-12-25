@@ -87,7 +87,7 @@
       "guard": "same_floor",
       "returns": "layer type",
       "doc": "The cached table answers directly.",
-      "src": "d3sm_GetCellMaterial:26"
+      "src": "d3sm_GetCellMaterial:25"
     },
     {
       "from": "cached",
@@ -98,7 +98,7 @@
         "strstr"
       ],
       "doc": "A different floor was queried, so the table is rebuilt from its texture names and that floor is remembered.",
-      "src": "d3sm_GetCellMaterial:24"
+      "src": "d3sm_GetCellMaterial:23"
     }
   ],
   "notes": [

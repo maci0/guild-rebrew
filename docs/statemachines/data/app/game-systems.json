@@ -65,7 +65,7 @@
       "status": "RELOC"
     },
     {
-      "function": "evt_AllocScriptEngineBuffers",
+      "function": "evt_InitScriptEngine",
       "module": "GOLDTL",
       "va": "0x00429920",
       "basis": "native"

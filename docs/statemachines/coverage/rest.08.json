@@ -735,12 +735,6 @@
     "reason": "Good picker called from d2_EditRoutePointDialog: builds icons from the goods held by the building (category 0x1c and 9 use their own object lists, others gm_CollectTradeItemsByKind) plus an empty entry, and returns the clicked good id or the passed default; Native call order and the 0x1c and 9 category tests match the C."
   },
   {
-    "functions": ["d2_ShowPlayerSelectionForm", "d2_ShowScenePlayerList", "d2_ShowSceneSelectionInfo"],
-    "verdict": "part-of",
-    "machine": "ui-d2-net-lobby-setup",
-    "reason": "GOLD-only form helpers for the session player selection form (buttons, scene info text, and up to eight player rows with icon, sex text and names, marking the local and the chosen player); no caller in the source tree, so the lobby link rests on the content."
-  },
-  {
     "functions": ["d2_ShowSchneidereiPlauschDialog"],
     "verdict": "part-of",
     "machine": "ui-d2-schneider-menu",

@@ -208,7 +208,7 @@
   ],
   "notes": [
     "vfs_init has no guard against a second call. It would replace the root pointer without freeing the old tree.",
-    "The SERVER builds use the names vfs_ServerItemPool and vfs_ServerStreamPool for the same pools and log \"vfs_init(): enter\" style lines through LogMessageInternal. The client build compiles the log macro to nothing.",
+    "The SERVER builds use the names vfs_ItemPool and vfs_StreamPool for the same pools and log \"vfs_init(): enter\" style lines through LogMessageInternal. The client build compiles the log macro to nothing.",
     "The source comment says the SERVER link discards the body of vfs_exit."
   ]
 }

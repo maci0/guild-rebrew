@@ -79,8 +79,8 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `gm_UpdateWeatherAndSky` | C source | RELOC | GOLDTL `0x0052a3a0` | [`gm_UpdateWeatherAndSky.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateWeatherAndSky.c) |
-| `gm_InitWeatherWave` | C source | RELOC | GOLDTL `0x005e8870` | [`gm_InitWeatherWave.c`](../../../../src/Develop/DieGildeAddOn/game/gm_InitWeatherWave.c) |
-| `gm_UpdateWeatherWave` | C source | RELOC | GOLDTL `0x005e8b10` | [`gm_UpdateWeatherWave.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateWeatherWave.c) |
+| `gm_InitWeatherWave` | C source | RELOC | GOLDTL `0x005e8870` | [`weather.c`](../../../../src/Develop/DieGildeAddOn/world/weather.c) |
+| `gm_UpdateWeatherWave` | C source | RELOC | GOLDTL `0x005e8b10` | [`weather.c`](../../../../src/Develop/DieGildeAddOn/world/weather.c) |
 
 ## Notes
 
