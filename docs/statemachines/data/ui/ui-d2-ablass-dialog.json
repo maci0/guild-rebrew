@@ -162,7 +162,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The player cannot pay: gm_CheckEntityStock shows message 0x75 in a message box and the dialog stays open.",
-      "src": "d2_RunAblassDialog:59"
+      "src": "d2_RunAblassDialog:58"
     },
     {
       "from": "open-offer",
@@ -193,7 +193,7 @@
         "d2_ShowKircheTop5"
       ],
       "doc": "The indulgence was bought. The dialog is replaced by the church's top five donor screen.",
-      "src": "d2_RunAblassDialog:98"
+      "src": "d2_RunAblassDialog:97"
     },
     {
       "from": "open-offer",
@@ -204,7 +204,7 @@
         "d3_EndCameraAndUiMode"
       ],
       "doc": "The player left without buying. The dialog disappears and the camera returns to the church interior.",
-      "src": "d2_RunAblassDialog:102"
+      "src": "d2_RunAblassDialog:101"
     },
     {
       "from": "open-none",
@@ -215,7 +215,7 @@
         "d3_EndCameraAndUiMode"
       ],
       "doc": "The player dismissed the text. The dialog disappears and the camera returns to the church interior.",
-      "src": "d2_RunAblassDialog:102"
+      "src": "d2_RunAblassDialog:101"
     }
   ],
   "notes": [

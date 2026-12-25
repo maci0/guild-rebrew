@@ -875,7 +875,7 @@
       "GOLDTL 0x0050e670",
       "gm_GetKircheRank:13",
       "gm_GetKircheTop5:12",
-      "d2_RunAblassDialog:91"
+      "d2_RunAblassDialog:90"
     ],
     "basis": "source"
   },
@@ -892,7 +892,7 @@
     "category": "odd",
     "machine": "ui-d2-ablass-dialog",
     "text": "The dialog calculates the price using the church owner at opening. It keeps that price and crime count while open, then reads the current owner again to decide who receives the proceeds.",
-    "evidence": ["GOLDTL 0x005ab3e0", "d2_RunAblassDialog:23", "d2_RunAblassDialog:65"],
+    "evidence": ["GOLDTL 0x005ab3e0", "d2_RunAblassDialog:23", "d2_RunAblassDialog:64"],
     "basis": "source"
   },
   {
@@ -1000,7 +1000,7 @@
     "category": "odd",
     "machine": "ui-d2-weinkeller-dialog",
     "text": "The control starts at the hidden-money balance in display units. Confirming always sends a transfer request for the difference, including a zero-credit request when the displayed amount converts back to the original balance.",
-    "evidence": ["GOLDTL 0x005a3e10", "d2_RunWeinkellerDialog:26", "d2_RunWeinkellerDialog:33"],
+    "evidence": ["GOLDTL 0x005a3e10", "d2_RunWeinkellerDialog:24", "d2_RunWeinkellerDialog:31"],
     "basis": "source"
   },
   {
@@ -1640,7 +1640,7 @@
       "GOLDTL 0x005a0ad0",
       "GOLDTL 0x005a0cd0",
       "d2_ShowWirtshausDiceStep:28",
-      "d2_RenderDiceRollIcons:23-28"
+      "d2_RenderDiceRollIcons:?"
     ],
     "basis": "source"
   },

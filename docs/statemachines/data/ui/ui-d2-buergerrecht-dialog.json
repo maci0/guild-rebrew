@@ -178,14 +178,14 @@
     "d2_ShowModalMessageBox"
    ],
    "doc": "The player holds less than 0x3e80 of the town currency. gm_CheckEntityStock shows text 0x75 (not enough money) and the dialog closes without a purchase.",
-   "src": "d2_RunBuergerrechtDialog:164"
+   "src": "d2_RunBuergerrechtDialog:163"
   },
   {
    "from": "open",
    "to": "closed",
    "event": "click-other",
    "doc": "The player declines with another button.",
-   "src": "d2_RunBuergerrechtDialog:164"
+   "src": "d2_RunBuergerrechtDialog:163"
   },
   {
    "from": "open",
@@ -201,7 +201,7 @@
  ],
  "notes": [
   "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
-  "The message time is game time plus 5 minutes while the tutorial is active, otherwise plus 1 to 3 hours (gm_AddTime(time, hours, minutes, seconds), d2_RunBuergerrechtDialog:88-93).",
+  "The message time is game time plus 5 minutes while the tutorial is active, otherwise plus 1 to 3 hours (gm_AddTime(time, hours, minutes, seconds), d2_RunBuergerrechtDialog:87-92).",
   "The loop is a do/while, so the button test runs once before the first main_RunFrameLoop call."
  ]
 }

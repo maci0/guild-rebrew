@@ -1,1 +1,26 @@
-[]
+[
+  {
+    "page": "curiosities.json",
+    "was": "23-28",
+    "ref": "d2_RenderDiceRollIcons:?",
+    "text": "((void (*)(int, int, int, int)) d2_AddElementToWindow)("
+  },
+  {
+    "page": "data/ui/ui-d2-gildenkasse-dialog.json",
+    "was": "78",
+    "ref": "d2_RunGildenkasseDialog:?",
+    "text": "if (((int (*)(ENTITY_RECORD*, int, unsigned char)) gm_CheckEntityStock)("
+  },
+  {
+    "page": "data/ui/ui-d2-rathaus-geb-info.json",
+    "was": "75",
+    "ref": "d2_OpenRathausGebInfo:?",
+    "text": "((int (*)(Player_d2_OpenRathausGebInfo*, int, char)) gm_CheckEntityStock)("
+  },
+  {
+    "page": "data/ui/ui-d2-zunft-level2-dialog.json",
+    "was": "17",
+    "ref": "d2_RunZunftLevel2Dialog:?",
+    "text": "if (((int (*)(ZUNFT_ENTITY_VIEW*, int, unsigned char)) gm_CheckEntityStock)("
+  }
+]

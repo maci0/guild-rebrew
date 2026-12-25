@@ -155,7 +155,7 @@
     "gm_CheckEntityStock"
    ],
    "doc": "The player holds less money than the chosen amount. gm_CheckEntityStock shows text 0x75 in a message box, nothing is paid and the dialog stays open.",
-   "src": "d2_RunGildenkasseDialog:78"
+   "src": "d2_RunGildenkasseDialog:?"
   },
   {
    "from": "deposit",

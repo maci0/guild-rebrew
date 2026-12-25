@@ -160,7 +160,7 @@
         "gm_CheckEntityStock"
       ],
       "doc": "The player clicks a foreign building but has less money than its price (action +0xb0). gm_CheckEntityStock shows message 0x75 and the list stays.",
-      "src": "d2_OpenRathausGebInfo:75"
+      "src": "d2_OpenRathausGebInfo:?"
     },
     {
       "from": "listing",
