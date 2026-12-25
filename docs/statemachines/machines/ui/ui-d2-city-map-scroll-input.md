@@ -67,7 +67,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_UpdateCityScrollMap` | C source | RELOC | GOLDTL `0x005b11f0` | [`d2_UpdateCityScrollMap.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateCityScrollMap.c) |
+| `d2_UpdateCityScrollMap` | C source | RELOC | GOLDTL `0x005b11f0` | [`citymap.c`](../../../../src/Develop/DieGildeAddOn/windows/citymap.c) |
 
 ## Notes
 

@@ -82,7 +82,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_UseSpecialObject` | C source | RELOC | GOLDTL `0x005dbf10` | [`gm_UseSpecialObject.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UseSpecialObject.c) |
+| `gm_UseSpecialObject` | C source | RELOC | GOLDTL `0x005dbf10` | [`useobject.c`](../../../../src/Develop/DieGildeAddOn/windows/useobject.c) |
 
 ## Notes
 

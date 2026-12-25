@@ -132,10 +132,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunCourtship` | native disassembly | RELOC | GOLDTL `0x0054ca10` | [`he_RunCourtship.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunCourtship.c) |
-| `he_StartCourtship` | C source | RELOC | GOLDTL `0x0054c800` | [`he_StartCourtship.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartCourtship.c) |
+| `he_RunCourtship` | native disassembly | RELOC | GOLDTL `0x0054ca10` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_StartCourtship` | C source | RELOC | GOLDTL `0x0054c800` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 | `gm_CanCourtEntity` | C source | RELOC | GOLDTL `0x005d2950` | [`gm_CanCourtEntity.c`](../../../../src/Develop/DieGildeAddOn/game/gm_CanCourtEntity.c) |
-| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he_CancelInvalidBuildingAction.c`](../../../../src/Develop/DieGildeAddOn/game/he_CancelInvalidBuildingAction.c) |
+| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 | `cm_ExSetHE` | C source | RELOC | GOLDTL `0x004c9340` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Sub-machines

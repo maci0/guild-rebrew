@@ -82,7 +82,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_ShowLoanDialog` | native disassembly | RELOC | GOLDTL `0x005a4490` | [`d2_ShowLoanDialog.c`](../../../../src/Develop/Units/d2.v1/d2_ShowLoanDialog.c) |
+| `d2_ShowLoanDialog` | native disassembly | RELOC | GOLDTL `0x005a4490` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Notes
 

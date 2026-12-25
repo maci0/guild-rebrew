@@ -67,7 +67,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `d3_UpdateLightningAndThunder` | C source | RELOC | GOLDTL `0x00537080` | [`d3_UpdateLightningAndThunder.c`](../../../../src/Develop/Units/d3/d3_UpdateLightningAndThunder.c) |
-| `d3_UpdateCameraAnimAndSunRays` | C source | RELOC | GOLDTL `0x00413380` | [`d3_UpdateCameraAnimAndSunRays.c`](../../../../src/Develop/Units/d3/d3_UpdateCameraAnimAndSunRays.c) |
+| `d3_UpdateCameraAnimAndSunRays` | C source | RELOC | GOLDTL `0x00413380` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
 
 ## Notes
 

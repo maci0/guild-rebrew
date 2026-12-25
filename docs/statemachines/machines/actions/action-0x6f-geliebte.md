@@ -140,12 +140,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunAction0x6f` | C source | RELOC | GOLDTL `0x00556b40` | [`he_RunAction0x6f.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunAction0x6f.c) |
-| `he_StartAllocGeliebte` | C source | RELOC | GOLDTL `0x00556a20` | [`he_StartAllocGeliebte.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartAllocGeliebte.c) |
-| `d2_RunGeliebteDetailDialog` | C source | RELOC | GOLDTL `0x0059fa80` | [`d2_RunGeliebteDetailDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunGeliebteDetailDialog.c) |
+| `he_RunAction0x6f` | C source | RELOC | GOLDTL `0x00556b40` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_StartAllocGeliebte` | C source | RELOC | GOLDTL `0x00556a20` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `d2_RunGeliebteDetailDialog` | C source | RELOC | GOLDTL `0x0059fa80` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 | `he_ClearEntityActions` | C source | RELOC | GOLDTL `0x0055bc40` | [`he_ClearEntityActions.c`](../../../../src/Develop/DieGildeAddOn/game/he_ClearEntityActions.c) |
-| `he_AbortActionIfFlag2` | C source | RELOC | GOLDTL `0x005492e0` | [`he_AbortActionIfFlag2.c`](../../../../src/Develop/DieGildeAddOn/game/he_AbortActionIfFlag2.c) |
-| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he_CancelInvalidBuildingAction.c`](../../../../src/Develop/DieGildeAddOn/game/he_CancelInvalidBuildingAction.c) |
+| `he_AbortActionIfFlag2` | C source | RELOC | GOLDTL `0x005492e0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
+| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 
 ## Sub-machines
 

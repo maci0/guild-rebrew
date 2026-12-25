@@ -155,12 +155,12 @@ stateDiagram-v2
 | `d3_PrepareObjectMaterialClipPlane` | C source | RELOC | GOLD `0x004554a0` | [`d3_PrepareObjectMaterialClipPlane.c`](../../../../src/Develop/Units/d3/d3_PrepareObjectMaterialClipPlane.c) |
 | `d3_SetFog` | C source | RELOC | GOLDTL `0x00438920` | [`d3_fog.c`](../../../../src/Develop/Units/d3/d3_fog.c) |
 | `d3_RenderScene` | native disassembly | RELOC | GOLDTL `0x0043ad20` | [`d3_RenderScene.c`](../../../../src/Develop/Units/d3/d3_RenderScene.c) |
-| `UpdateSceneLighting` | C source | RELOC | GOLD `0x00453890` | [`UpdateSceneLighting.c`](../../../../src/Develop/Units/d3/UpdateSceneLighting.c) |
-| `d3_HasAnySceneObjectSlot` | C source | RELOC | GOLDTL `0x004463b0` | [`d3_scene_slot_scan.c`](../../../../src/Develop/Units/d3/d3_scene_slot_scan.c) |
+| `UpdateSceneLighting` | C source | RELOC | GOLD `0x00453890` | [`d3_light.c`](../../../../src/Develop/Units/d3/d3_light.c) |
+| `d3_HasAnySceneObjectSlot` | C source | RELOC | GOLDTL `0x004463b0` | [`d3_interface.c`](../../../../src/Develop/Units/d3/d3_interface.c) |
 | `d3_UpdateScene` | C source | RELOC | GOLDTL `0x0043b170` | [`d3_UpdateScene.c`](../../../../src/Develop/Units/d3/d3_UpdateScene.c) |
 | `d3_UpdateSelectionBoxCharacters` | C source | RELOC | GOLDTL `0x005348a0` | [`d3_UpdateSelectionBoxCharacters.c`](../../../../src/Develop/Units/d3/d3_UpdateSelectionBoxCharacters.c) |
-| `d3_InitShadowSystem` | native disassembly | RELOC | GOLD `0x0045ad70` | [`d3_shadow_textures.c`](../../../../src/Develop/Units/d3/d3_shadow_textures.c) |
-| `d3sm_DrawMeshTriangles` | native disassembly | RELOC | GOLDTL `0x0045a9d0` | [`d3sm_DrawMeshTriangles.c`](../../../../src/Develop/Units/d3/d3sm_DrawMeshTriangles.c) |
+| `d3_InitShadowSystem` | native disassembly | RELOC | GOLD `0x0045ad70` | [`d3_shadow.c`](../../../../src/Develop/Units/d3/d3_shadow.c) |
+| `d3sm_DrawMeshTriangles` | native disassembly | RELOC | GOLDTL `0x0045a9d0` | [`d3_supermap.c`](../../../../src/Develop/Units/d3/d3_supermap.c) |
 | `d3_RenderSortedTrianglesHW` | native disassembly | RELOC | GOLD `0x0043a7d0` | [`d3_RenderSortedTrianglesHW.c`](../../../../src/Develop/Units/d3/d3_RenderSortedTrianglesHW.c) |
 
 ## Sub-machines

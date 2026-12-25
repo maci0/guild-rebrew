@@ -63,10 +63,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_DrawMouseCursor` | C source | RELOC | GOLDTL `0x00473a10` | [`d2_DrawMouseCursor.c`](../../../../src/Develop/Units/d2.v1/d2_DrawMouseCursor.c) |
-| `d2_InitOverlayState` | C source | RELOC | GOLDTL `0x00473df0` | [`d2_InitOverlayState.c`](../../../../src/Develop/Units/d2.v1/d2_InitOverlayState.c) |
-| `d2_DrawCursorAndCounters` | C source | RELOC |  | [`d2_DrawCursorAndCounters.c`](../../../../src/Develop/Units/d2.v1/d2_DrawCursorAndCounters.c) |
-| `d2_DrawSpriteGridSlot` | C source | RELOC | GOLD `0x00476ca0` | [`d2_DrawSpriteGridSlot.c`](../../../../src/Develop/Units/d2.v1/d2_DrawSpriteGridSlot.c) |
+| `d2_DrawMouseCursor` | C source | RELOC | GOLDTL `0x00473a10` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
+| `d2_InitOverlayState` | C source | RELOC | GOLDTL `0x00473df0` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
+| `d2_DrawCursorAndCounters` | C source | RELOC |  | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
+| `d2_DrawSpriteGridSlot` | C source | RELOC | GOLD `0x00476ca0` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
 
 ## Notes
 

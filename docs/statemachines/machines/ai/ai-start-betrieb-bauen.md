@@ -151,7 +151,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartBetriebBauen` | native disassembly | RELOC | GOLDTL `0x00498670` | [`ai_StartBetriebBauen.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartBetriebBauen.c) |
+| `ai_StartBetriebBauen` | native disassembly | RELOC | GOLDTL `0x00498670` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 

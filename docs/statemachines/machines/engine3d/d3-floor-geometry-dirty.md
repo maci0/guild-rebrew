@@ -65,15 +65,15 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_InvalidateFloorChunks` | C source | EXACT | GOLDTL `0x0043bf20` | [`d3_InvalidateFloorChunks.c`](../../../../src/Develop/Units/d3/d3_InvalidateFloorChunks.c) |
-| `d3_RenderFloor` | native disassembly | RELOC | GOLD `0x004439e0` | [`d3_RenderFloor.c`](../../../../src/Develop/Units/d3/d3_RenderFloor.c) |
-| `d3_BuildFloorGeometry` | C source | RELOC | GOLDTL `0x0043c2c0` | [`d3_IsFloorBlockUniform.c`](../../../../src/Develop/Units/d3/d3_IsFloorBlockUniform.c) |
-| `d3_MarkFloorUniformBlocks` | C source | RELOC | GOLDTL `0x0043c1d0` | [`d3_MarkFloorUniformBlocks.c`](../../../../src/Develop/Units/d3/d3_MarkFloorUniformBlocks.c) |
-| `d3_InitializeFloorGrid` | C source | RELOC | GOLD `0x00441f50` | [`d3_InitializeFloorGrid.c`](../../../../src/Develop/Units/d3/d3_InitializeFloorGrid.c) |
-| `d3_InitFloorGeometryBuffers` | C source | RELOC | GOLD `0x00441ea0` | [`d3_InitFloorGeometryBuffers.c`](../../../../src/Develop/Units/d3/d3_InitFloorGeometryBuffers.c) |
+| `d3_InvalidateFloorChunks` | C source | EXACT | GOLDTL `0x0043bf20` | [`d3_floor.c`](../../../../src/Develop/Units/d3/d3_floor.c) |
+| `d3_RenderFloor` | native disassembly | RELOC | GOLD `0x004439e0` | [`d3_floor.c`](../../../../src/Develop/Units/d3/d3_floor.c) |
+| `d3_BuildFloorGeometry` | C source | RELOC | GOLDTL `0x0043c2c0` | [`d3_floor.c`](../../../../src/Develop/Units/d3/d3_floor.c) |
+| `d3_MarkFloorUniformBlocks` | C source | RELOC | GOLDTL `0x0043c1d0` | [`d3_floor.c`](../../../../src/Develop/Units/d3/d3_floor.c) |
+| `d3_InitializeFloorGrid` | C source | RELOC | GOLD `0x00441f50` | [`d3_floor.c`](../../../../src/Develop/Units/d3/d3_floor.c) |
+| `d3_InitFloorGeometryBuffers` | C source | RELOC | GOLD `0x00441ea0` | [`d3_floor.c`](../../../../src/Develop/Units/d3/d3_floor.c) |
 | `d3_InvalidateSceneRenderCache` | C source | RELOC | GOLDTL `0x00438af0` | [`d3_InvalidateSceneRenderCache.c`](../../../../src/Develop/Units/d3/d3_InvalidateSceneRenderCache.c) |
-| `PrepareFloorWater` | C source | RELOC | GOLD `0x00440360` | [`PrepareFloorWater.c`](../../../../src/Develop/Units/d3/PrepareFloorWater.c) |
-| `d3_ReloadFloorTextureSlot` | C source | RELOC | GOLDDETL `0x00438540` | [`d3_ReloadFloorTextureSlot.c`](../../../../src/Develop/Units/d3/d3_ReloadFloorTextureSlot.c) |
+| `PrepareFloorWater` | C source | RELOC | GOLD `0x00440360` | [`d3_floor.c`](../../../../src/Develop/Units/d3/d3_floor.c) |
+| `d3_ReloadFloorTextureSlot` | C source | RELOC | GOLDDETL `0x00438540` | [`d3_floor.c`](../../../../src/Develop/Units/d3/d3_floor.c) |
 
 ## Notes
 

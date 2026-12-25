@@ -83,7 +83,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunSeanceDialog` | C source | RELOC | GOLDTL `0x0058e510` | [`d2_RunSeanceDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunSeanceDialog.c) |
+| `d2_RunSeanceDialog` | C source | RELOC | GOLDTL `0x0058e510` | [`friedhof.c`](../../../../src/Develop/DieGildeAddOn/windows/friedhof.c) |
 
 ## Notes
 

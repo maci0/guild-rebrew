@@ -93,7 +93,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_ShowBlutracheDialog` | C source | RELOC | GOLDTL `0x005e5ea0` | [`d2_ShowBlutracheDialog.c`](../../../../src/Develop/Units/d2.v1/d2_ShowBlutracheDialog.c) |
+| `d2_ShowBlutracheDialog` | C source | RELOC | GOLDTL `0x005e5ea0` | [`zigeuner.c`](../../../../src/Develop/DieGildeAddOn/windows/zigeuner.c) |
 
 ## Notes
 

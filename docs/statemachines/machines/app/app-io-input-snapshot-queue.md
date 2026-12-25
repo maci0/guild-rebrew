@@ -86,9 +86,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `io_UpdateMouseClickState` | C source | RELOC | GOLDTL `0x00411b80` | [`io_UpdateMouseClickState.c`](../../../../src/Develop/DieGildeAddOn/game/io_UpdateMouseClickState.c) |
-| `io_PopQueuedInputState` | C source | RELOC | GOLDTL `0x00412630` | [`io_input_state.c`](../../../../src/Develop/DieGildeAddOn/game/io_input_state.c) |
-| `io_PopQueuedInputState` | C source | RELOC | GOLD `0x00411440` | [`io_input_state.c`](../../../../src/Develop/DieGildeAddOn/game/io_input_state.c) |
+| `io_UpdateMouseClickState` | C source | RELOC | GOLDTL `0x00411b80` | [`control.c`](../../../../src/Develop/Units/control/control.c) |
+| `io_PopQueuedInputState` | C source | RELOC | GOLDTL `0x00412630` | [`control.c`](../../../../src/Develop/Units/control/control.c) |
+| `io_PopQueuedInputState` | C source | RELOC | GOLD `0x00411440` | [`control.c`](../../../../src/Develop/Units/control/control.c) |
 
 ## Notes
 

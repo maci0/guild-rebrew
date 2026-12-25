@@ -138,8 +138,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ls_StartNetworkGame` | C source | RELOC | GOLD `0x00510e80` | [`ls_StartNetworkGame.c`](../../../../src/Develop/DieGildeAddOn/loadsave/ls_StartNetworkGame.c) |
-| `ls_StartNetworkGame` | C source | RELOC | GOLDTL `0x005145a0` | [`ls_StartNetworkGame.c`](../../../../src/Develop/DieGildeAddOn/loadsave/ls_StartNetworkGame.c) |
+| `ls_StartNetworkGame` | C source | RELOC | GOLD `0x00510e80` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
+| `ls_StartNetworkGame` | C source | RELOC | GOLDTL `0x005145a0` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
 | `sv_WaitForNetworkSync` | C source | RELOC | GOLDTL `0x00535770` | [`sv_WaitForNetworkSync.c`](../../../../src/Develop/DieGildeAddOn/game/sv_WaitForNetworkSync.c) |
 
 ## Sub-machines

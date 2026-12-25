@@ -95,9 +95,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_QueueClippedTexturedQuad` | C source | RELOC | GOLDTL `0x0047c1f0` | [`d2_BuildQuadVertices.c`](../../../../src/Develop/Units/d2.v1/d2_BuildQuadVertices.c) |
-| `d2_FlushQueuedQuads` | native disassembly | RELOC | GOLDTL `0x0047c560` | [`d2_FlushQueuedQuads.c`](../../../../src/Develop/Units/d2.v1/d2_FlushQueuedQuads.c) |
-| `d2_ResetDrawState` | C source | RELOC | GOLDTL `0x0047cdf0` | [`d2_ResetDrawState.c`](../../../../src/Develop/Units/d2.v1/d2_ResetDrawState.c) |
+| `d2_QueueClippedTexturedQuad` | C source | RELOC | GOLDTL `0x0047c1f0` | [`shp_surface.c`](../../../../src/Develop/Units/d2.v1/shp_surface.c) |
+| `d2_FlushQueuedQuads` | native disassembly | RELOC | GOLDTL `0x0047c560` | [`shp_surface.c`](../../../../src/Develop/Units/d2.v1/shp_surface.c) |
+| `d2_ResetDrawState` | C source | RELOC | GOLDTL `0x0047cdf0` | [`shp_surface.c`](../../../../src/Develop/Units/d2.v1/shp_surface.c) |
 
 ## Notes
 

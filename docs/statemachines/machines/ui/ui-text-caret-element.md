@@ -73,7 +73,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_UpdateSelectedControl` | C source | RELOC | GOLDTL `0x004748b0` | [`d2_UpdateSelectedControl.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateSelectedControl.c) |
+| `d2_UpdateSelectedControl` | C source | RELOC | GOLDTL `0x004748b0` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
 
 ## Notes
 

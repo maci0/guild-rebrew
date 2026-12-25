@@ -76,8 +76,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_UpdateNecromancerFog` | C source | RELOC | GOLDTL `0x0057ae50` | [`he_UpdateNecromancerFog.c`](../../../../src/Develop/DieGildeAddOn/game/he_UpdateNecromancerFog.c) |
-| `he_StartNecromancerFog` | C source | EXACT | GOLDTL `0x0057ae40` | [`he_StartNecromancerFog.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartNecromancerFog.c) |
+| `he_UpdateNecromancerFog` | C source | RELOC | GOLDTL `0x0057ae50` | [`he_friedhof.c`](../../../../src/Develop/DieGildeAddOn/messages/he_friedhof.c) |
+| `he_StartNecromancerFog` | C source | EXACT | GOLDTL `0x0057ae40` | [`he_friedhof.c`](../../../../src/Develop/DieGildeAddOn/messages/he_friedhof.c) |
 
 ## Notes
 

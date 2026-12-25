@@ -84,8 +84,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunPoliticians` | C source | RELOC | GOLDTL `0x00559e90` | [`he_RunPoliticians.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunPoliticians.c) |
-| `he_InitPoliticians` | C source | RELOC | GOLDTL `0x005595e0` | [`he_InitPoliticians.c`](../../../../src/Develop/DieGildeAddOn/game/he_InitPoliticians.c) |
+| `he_RunPoliticians` | C source | RELOC | GOLDTL `0x00559e90` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_InitPoliticians` | C source | RELOC | GOLDTL `0x005595e0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes
 

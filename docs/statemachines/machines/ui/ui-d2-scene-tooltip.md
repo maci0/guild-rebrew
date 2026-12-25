@@ -99,7 +99,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_UpdateSceneTooltip` | native disassembly | RELOC | GOLDTL `0x00590670` | [`d2_UpdateSceneTooltip.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateSceneTooltip.c) |
+| `d2_UpdateSceneTooltip` | native disassembly | RELOC | GOLDTL `0x00590670` | [`tooltip.c`](../../../../src/Develop/DieGildeAddOn/windows/tooltip.c) |
 
 ## Notes
 

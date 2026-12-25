@@ -75,8 +75,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3sndw_Init` | C source | RELOC | GOLDTL `0x00419480` | [`d3sndw_Init.c`](../../../../src/Develop/Units/d3/d3sndw_Init.c) |
-| `d3sndw_Shutdown` | C source | RELOC | GOLDTL `0x004195f0` | [`d3sndw_Shutdown.c`](../../../../src/Develop/Units/d3/d3sndw_Shutdown.c) |
+| `d3sndw_Init` | C source | RELOC | GOLDTL `0x00419480` | [`d3snd.c`](../../../../src/Develop/Units/d3_tools/d3snd.c) |
+| `d3sndw_Shutdown` | C source | RELOC | GOLDTL `0x004195f0` | [`d3snd.c`](../../../../src/Develop/Units/d3_tools/d3snd.c) |
 
 ## Notes
 

@@ -59,8 +59,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `lc_UpdateBuildingVegetation` | C source | RELOC | GOLDTL `0x005983d0` | [`lc_UpdateBuildingVegetation.c`](../../../../src/Develop/DieGildeAddOn/game/lc_UpdateBuildingVegetation.c) |
-| `lc_SetVegetationVisible` | C source | RELOC | GOLDTL `0x00598330` | [`lc_SetVegetationVisible.c`](../../../../src/Develop/DieGildeAddOn/game/lc_SetVegetationVisible.c) |
+| `lc_UpdateBuildingVegetation` | C source | RELOC | GOLDTL `0x005983d0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `lc_SetVegetationVisible` | C source | RELOC | GOLDTL `0x00598330` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Notes
 

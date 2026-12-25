@@ -119,7 +119,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartBuergermeister` | C source | RELOC | GOLDTL `0x0049d300` | [`ai_StartBuergermeister.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartBuergermeister.c) |
+| `ai_StartBuergermeister` | C source | RELOC | GOLDTL `0x0049d300` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 

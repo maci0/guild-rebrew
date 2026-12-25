@@ -82,8 +82,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_TryRecordCrime` | C source | RELOC | GOLDTL `0x004f4f60` | [`gm_TryRecordCrime.c`](../../../../src/Develop/DieGildeAddOn/game/gm_TryRecordCrime.c) |
-| `gm_TryRecordCrime` | C source | RELOC | GOLD `0x004f2e30` | [`gm_TryRecordCrime.c`](../../../../src/Develop/DieGildeAddOn/game/gm_TryRecordCrime.c) |
+| `gm_TryRecordCrime` | C source | RELOC | GOLDTL `0x004f4f60` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
+| `gm_TryRecordCrime` | C source | RELOC | GOLD `0x004f2e30` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
 
 ## Notes
 

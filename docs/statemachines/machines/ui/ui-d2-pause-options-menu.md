@@ -107,7 +107,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunPauseOptionsMenu` | C source | RELOC | GOLDTL `0x005e43f0` | [`d2_RunPauseOptionsMenu.c`](../../../../src/Develop/Units/d2.v1/d2_RunPauseOptionsMenu.c) |
+| `d2_RunPauseOptionsMenu` | C source | RELOC | GOLDTL `0x005e43f0` | [`options.c`](../../../../src/Develop/DieGildeAddOn/windows/options.c) |
 
 ## Notes
 

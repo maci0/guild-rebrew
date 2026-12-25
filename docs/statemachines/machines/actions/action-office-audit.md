@@ -103,8 +103,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunOfficeAudit` | C source | RELOC | GOLDTL `0x0055a0b0` | [`he_RunOfficeAudit.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunOfficeAudit.c) |
-| `he_InitOfficeAudit` | C source | RELOC | GOLDTL `0x0055a040` | [`he_InitOfficeAudit.c`](../../../../src/Develop/DieGildeAddOn/game/he_InitOfficeAudit.c) |
+| `he_RunOfficeAudit` | C source | RELOC | GOLDTL `0x0055a0b0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_InitOfficeAudit` | C source | RELOC | GOLDTL `0x0055a040` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes
 

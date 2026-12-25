@@ -49,12 +49,12 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | New record | start | `trainee_found && !already_training && building_found` | 0 Training | The training starts with a time limit. +0x44, +0x52 and +0x60 = now. The character takes the action slot (with the object at +0xb4 when it is found in the building). Due = now + 30 minutes; deadline +0xb8 = due + 3 hours. |  | `gm_QueryEntities` `he_AssignActionSlot` `gm_AddTime` | `he_StartUpgraden:9` |
 | 1 | New record | start |  | Freed | The character is missing, already in training, or the building is gone, so no training starts. |  | `he_FreeAction` | `he_StartUpgraden:33` |
-| 2 | 0 Training | cancel |  | -1 / -2 End | The action is cancelled from outside before it finished its work. |  |  | `he_RunUpgraden:69` |
-| 3 | -1 / -2 End | step |  | Freed | A cancelled action is dropped without doing anything more. |  | `he_FreeAction` | `he_RunUpgraden:75` |
+| 2 | 0 Training | cancel |  | -1 / -2 End | The action is cancelled from outside before it finished its work. |  |  | `he_RunUpgraden:73` |
+| 3 | -1 / -2 End | step |  | Freed | A cancelled action is dropped without doing anything more. |  | `he_FreeAction` | `he_RunUpgraden:79` |
 | 4 | 0 Training | step | `trainee_found && below_cap && before_deadline && !building_found` | Freed | The building disappeared during training, so the training is dropped. |  | `he_FreeAction` | `he_RunUpgraden:19` |
 | 5 | 0 Training | step | `trainee_found && below_cap && before_deadline` | 0 Training | One training period: the skill rises with the time worked and the building's equipment, and less the higher it already is. Gain = (work minutes since +0x60 / 30 * 8) * (1 + tech effect 0xc / 100), divided by (1 + skill / 252) and capped so the skill does not pass 252. +0x52 and +0x60 = now, due = now + 30 minutes. | `gains++` | `gm_GetBuildingTechEffect` `gm_CalcElapsedWorkMinutes` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` `gm_AddTime` | `he_RunUpgraden:32` |
-| 6 | 0 Training | step | `!building_found \|\| !trainee_found` | Freed | The character or the building is gone at the end, so the training is dropped without a report. |  | `he_FreeAction` | `he_RunUpgraden:42` |
-| 7 | 0 Training | step |  | Freed | The training is complete because the skill is at its maximum or the time limit ran out; the house is told and the character is free again. Training finished (cap reached or deadline passed): message to the house unless the owner mutes it or no jump target object is found, the character's action slot is cleared. | `reported = !owner_muted` | `gm_FindBuildingOwner` `gm_QueryEntities` `gm_SetupEntityQuery` `he_MessageBoxQuickjump` `he_AssignActionSlot` `he_FreeAction` | `he_RunUpgraden:66` |
+| 6 | 0 Training | step | `!building_found \|\| !trainee_found` | Freed | The character or the building is gone at the end, so the training is dropped without a report. |  | `he_FreeAction` | `he_RunUpgraden:44` |
+| 7 | 0 Training | step |  | Freed | The training is complete because the skill is at its maximum or the time limit ran out; the house is told and the character is free again. Training finished (cap reached or deadline passed): message to the house unless the owner mutes it or no jump target object is found, the character's action slot is cleared. | `reported = !owner_muted` | `gm_FindBuildingOwner` `gm_QueryEntities` `gm_SetupEntityQuery` `he_MessageBoxQuickjump` `he_AssignActionSlot` `he_FreeAction` | `he_RunUpgraden:70` |
 
 ## Events
 
@@ -81,8 +81,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunUpgraden` | C source | RELOC | GOLDTL `0x0057a3d0` | [`he_RunUpgraden.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunUpgraden.c) |
-| `he_StartUpgraden` | C source | RELOC | GOLDTL `0x0057a260` | [`he_StartUpgraden.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartUpgraden.c) |
+| `he_RunUpgraden` | C source | RELOC | GOLDTL `0x0057a3d0` | [`he_friedhof.c`](../../../../src/Develop/DieGildeAddOn/messages/he_friedhof.c) |
+| `he_StartUpgraden` | C source | RELOC | GOLDTL `0x0057a260` | [`he_friedhof.c`](../../../../src/Develop/DieGildeAddOn/messages/he_friedhof.c) |
 
 ## Notes
 

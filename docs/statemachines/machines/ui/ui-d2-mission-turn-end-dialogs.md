@@ -94,10 +94,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_HandleMissionTurnEnd` | C source | RELOC | GOLDTL `0x004b6470` | [`d2_mission_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_mission_dialogs.c) |
-| `d2_DispatchMissionDialog` | C source | RELOC | GOLDTL `0x004b60c0` | [`d2_mission_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_mission_dialogs.c) |
-| `d2_DispatchMissionBriefing` | C source | RELOC | GOLDTL `0x004b62c0` | [`d2_mission_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_mission_dialogs.c) |
-| `d2_WaitHistoryMissionDialog` | C source | RELOC | GOLDTL `0x004b60e0` | [`d2_WaitHistoryMissionDialog.c`](../../../../src/Develop/Units/d2.v1/d2_WaitHistoryMissionDialog.c) |
+| `d2_HandleMissionTurnEnd` | C source | RELOC | GOLDTL `0x004b6470` | [`gm_mission.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_mission.c) |
+| `d2_DispatchMissionDialog` | C source | RELOC | GOLDTL `0x004b60c0` | [`gm_mission.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_mission.c) |
+| `d2_DispatchMissionBriefing` | C source | RELOC | GOLDTL `0x004b62c0` | [`gm_mission.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_mission.c) |
+| `d2_WaitHistoryMissionDialog` | C source | RELOC | GOLDTL `0x004b60e0` | [`gm_mission.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_mission.c) |
 
 ## Notes
 

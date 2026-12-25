@@ -91,7 +91,7 @@ stateDiagram-v2
 | `vfs_EvictOldestCacheEntry` | C source | RELOC | GOLDTL `0x00465850` | [`vfs_ShutdownResources.c`](../../../../src/Develop/Units/vfs/vfs_ShutdownResources.c) |
 | `vfs_ShutdownResources` | C source | RELOC | GOLDTL `0x00465c60` | [`vfs_ShutdownResources.c`](../../../../src/Develop/Units/vfs/vfs_ShutdownResources.c) |
 | `d2_GetResourceData` | C source | RELOC | GOLDTL `0x00466190` | [`d2_GetResourceData.c`](../../../../src/Develop/Units/d2.v1/d2_GetResourceData.c) |
-| `d2_FreeAnimTrackList` | C source | RELOC | GOLDTL `0x0047b5d0` | [`d2_FreeAnimTrackList.c`](../../../../src/Develop/Units/d2.v1/d2_FreeAnimTrackList.c) |
+| `d2_FreeAnimTrackList` | C source | RELOC | GOLDTL `0x0047b5d0` | [`shp_surface.c`](../../../../src/Develop/Units/d2.v1/shp_surface.c) |
 
 ## Notes
 

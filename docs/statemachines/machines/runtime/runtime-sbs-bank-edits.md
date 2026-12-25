@@ -96,15 +96,15 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `sbs_CreateSB` | C source | RELOC | GOLDTL `0x00423d50` | [`sbs_CreateSB.c`](../../../../src/Develop/Units/Msx/sbs_CreateSB.c) |
-| `sbs_DestroySB` | C source | RELOC | GOLDTL `0x00425810` | [`sbs_DestroySB.c`](../../../../src/Develop/Units/Msx/sbs_DestroySB.c) |
-| `sbs_WriteSampleBank` | C source | RELOC | GOLDTL `0x00425310` | [`sbs_WriteSampleBank.c`](../../../../src/Develop/Units/Msx/sbs_WriteSampleBank.c) |
-| `sbs_RenameCurrentSet` | C source | RELOC | GOLDTL `0x00423de0` | [`sbs_set_rename.c`](../../../../src/Develop/Units/Msx/sbs_set_rename.c) |
-| `sbs_GetSBCount` | C source | RELOC | GOLDTL `0x00425850` | [`sbs_GetSBCount.c`](../../../../src/Develop/Units/Msx/sbs_GetSBCount.c) |
-| `sbs_AddSample` | C source | RELOC | GOLDTL `0x00424420` | [`sbs_AddSample.c`](../../../../src/Develop/Units/Msx/sbs_AddSample.c) |
-| `sbs_CreateSet` | C source | RELOC | GOLDTL `0x00423e10` | [`sbs_CreateSet.c`](../../../../src/Develop/Units/Msx/sbs_CreateSet.c) |
-| `sbs_LoadSampleBanks` | native disassembly | RELOC | GOLDTL `0x00424de0` | [`sbs_LoadSampleBanks.c`](../../../../src/Develop/Units/Msx/sbs_LoadSampleBanks.c) |
-| `sbs_RenameNamedSet` | C source | RELOC | GOLDTL `0x00423f20` | [`sbs_set_rename.c`](../../../../src/Develop/Units/Msx/sbs_set_rename.c) |
+| `sbs_CreateSB` | C source | RELOC | GOLDTL `0x00423d50` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `sbs_DestroySB` | C source | RELOC | GOLDTL `0x00425810` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `sbs_WriteSampleBank` | C source | RELOC | GOLDTL `0x00425310` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `sbs_RenameCurrentSet` | C source | RELOC | GOLDTL `0x00423de0` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `sbs_GetSBCount` | C source | RELOC | GOLDTL `0x00425850` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `sbs_AddSample` | C source | RELOC | GOLDTL `0x00424420` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `sbs_CreateSet` | C source | RELOC | GOLDTL `0x00423e10` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `sbs_LoadSampleBanks` | native disassembly | RELOC | GOLDTL `0x00424de0` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `sbs_RenameNamedSet` | C source | RELOC | GOLDTL `0x00423f20` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
 
 ## Notes
 

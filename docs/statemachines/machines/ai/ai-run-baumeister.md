@@ -70,7 +70,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_RunBaumeister` | C source | RELOC | GOLDTL `0x0049e4d0` | [`ai_RunBaumeister.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RunBaumeister.c) |
+| `ai_RunBaumeister` | C source | RELOC | GOLDTL `0x0049e4d0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 

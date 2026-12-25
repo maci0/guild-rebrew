@@ -68,7 +68,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunDomizilKabinettDialog` | C source | RELOC | GOLDTL `0x0058acb0` | [`d2_RunDomizilKabinettDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunDomizilKabinettDialog.c) |
+| `d2_RunDomizilKabinettDialog` | C source | RELOC | GOLDTL `0x0058acb0` | [`domizil.c`](../../../../src/Develop/DieGildeAddOn/windows/domizil.c) |
 
 ## Notes
 

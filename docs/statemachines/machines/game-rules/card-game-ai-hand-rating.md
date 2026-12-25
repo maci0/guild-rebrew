@@ -73,7 +73,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_EvaluateCardGameBoard` | native disassembly | RELOC | GOLDTL `0x004a7be0` | [`gm_EvaluateCardGameBoard.c`](../../../../src/Develop/DieGildeAddOn/game/gm_EvaluateCardGameBoard.c) |
+| `gm_EvaluateCardGameBoard` | native disassembly | RELOC | GOLDTL `0x004a7be0` | [`ai_kartenspiel.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_kartenspiel.c) |
 
 ## Notes
 

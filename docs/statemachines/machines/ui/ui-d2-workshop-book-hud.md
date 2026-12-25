@@ -70,4 +70,4 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunWorkshopBookHud` | C source | RELOC | GOLDTL `0x0059b0b0` | [`d2_RunWorkshopBookHud.c`](../../../../src/Develop/Units/d2.v1/d2_RunWorkshopBookHud.c) |
+| `d2_RunWorkshopBookHud` | C source | RELOC | GOLDTL `0x0059b0b0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |

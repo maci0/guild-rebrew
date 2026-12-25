@@ -73,8 +73,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_RunDomizil` | C source | RELOC | GOLDTL `0x0048d910` | [`ai_RunDomizil.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RunDomizil.c) |
-| `ai_RunSculpture` | C source | RELOC | GOLDTL `0x0048eaa0` | [`ai_RunSculpture.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RunSculpture.c) |
+| `ai_RunDomizil` | C source | RELOC | GOLDTL `0x0048d910` | [`ai_domizil.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_domizil.c) |
+| `ai_RunSculpture` | C source | RELOC | GOLDTL `0x0048eaa0` | [`ai_domizil.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_domizil.c) |
 
 ## Notes
 

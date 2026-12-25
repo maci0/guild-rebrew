@@ -629,7 +629,7 @@
     "reason": "Effect handler: picks a target and posts message 0x82 that lowers stats 3 and 2 by 1/6 each, messaging a dynasty target."
   },
   {
-    "functions": ["gm_UseSkillModifier82Stats3And5"],
+    "functions": ["gm_UseSkillModifier82Stats3And5", "send_hit_gm_UseSkillModifier82Stats3And5"],
     "verdict": "part-of",
     "machine": "special-object-use",
     "reason": "Effect handler: picks a target and posts message 0x82 that lowers stat 3 by 0.35 (stat 5 named), messaging a dynasty target and showing the object text to the player."

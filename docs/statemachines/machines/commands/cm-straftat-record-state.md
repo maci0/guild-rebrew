@@ -86,14 +86,14 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `cm_ExAddStraftat` | C source | RELOC | GOLDTL `0x004c9a10` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `cm_UpdateStraftatState` | C source | RELOC | GOLDTL `0x004f5d00` | [`cm_UpdateStraftatState.c`](../../../../src/Develop/DieGildeAddOn/game/cm_UpdateStraftatState.c) |
+| `cm_UpdateStraftatState` | C source | RELOC | GOLDTL `0x004f5d00` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
 | `cm_ExUpdateStraftatState` | C source | RELOC | GOLDTL `0x004cbda0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 | `cm_RequestUpdateStraftatState` | C source | RELOC | GOLDTL `0x004c6040` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 | `cm_ExRemoveStraftat` | C source | RELOC | GOLDTL `0x004c9c30` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `gs_RemoveStraftat` | C source | RELOC | GOLDTL `0x004f5940` | [`gs_RemoveStraftat.c`](../../../../src/Develop/DieGildeAddOn/game/gs_RemoveStraftat.c) |
-| `cm_InitCrimeRecords` | C source | RELOC | GOLDTL `0x004f6740` | [`cm_InitCrimeRecords.c`](../../../../src/Develop/DieGildeAddOn/game/cm_InitCrimeRecords.c) |
-| `cm_FindFreeCrimeSlot` | C source | RELOC | GOLDTL `0x004f57e0` | [`cm_FindFreeCrimeSlot.c`](../../../../src/Develop/DieGildeAddOn/game/cm_FindFreeCrimeSlot.c) |
-| `cm_PruneCompletedStraftaten` | C source | RELOC | GOLDTL `0x004f5830` | [`cm_PruneCompletedStraftaten.c`](../../../../src/Develop/DieGildeAddOn/game/cm_PruneCompletedStraftaten.c) |
+| `gs_RemoveStraftat` | C source | RELOC | GOLDTL `0x004f5940` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
+| `cm_InitCrimeRecords` | C source | RELOC | GOLDTL `0x004f6740` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
+| `cm_FindFreeCrimeSlot` | C source | RELOC | GOLDTL `0x004f57e0` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
+| `cm_PruneCompletedStraftaten` | C source | RELOC | GOLDTL `0x004f5830` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
 | `cm_SendAddStraftat` | C source | RELOC | GOLDTL `0x004c5820` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes

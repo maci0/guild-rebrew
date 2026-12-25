@@ -176,7 +176,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `he_RunPruegel` | C source | RELOC | GOLDTL `0x00562ba0` | [`he_RunPruegel.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunPruegel.c) |
 | `he_AllocPruegelAction` | C source | RELOC | GOLDTL `0x00562a60` | [`he_AllocPruegelAction.c`](../../../../src/Develop/DieGildeAddOn/game/he_AllocPruegelAction.c) |
-| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he_CancelInvalidBuildingAction.c`](../../../../src/Develop/DieGildeAddOn/game/he_CancelInvalidBuildingAction.c) |
+| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 
 ## Notes
 

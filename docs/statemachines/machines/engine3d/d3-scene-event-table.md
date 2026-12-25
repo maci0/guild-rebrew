@@ -74,7 +74,7 @@ stateDiagram-v2
 | `d3e_ReadSceneEvents` | C source | RELOC | GOLDTL `0x0043b850` | [`d3_event.c`](../../../../src/Develop/Units/d3/d3_event.c) |
 | `d3_ReadObjectEvents` | C source | RELOC | GOLDTL `0x0043b7b0` | [`d3_event.c`](../../../../src/Develop/Units/d3/d3_event.c) |
 | `d3_WriteEventTable` | C source | RELOC | GOLDDETL `0x004344f0` | [`d3_event.c`](../../../../src/Develop/Units/d3/d3_event.c) |
-| `d3_ClearSceneState` | C source | RELOC | GOLDTL `0x00442e30` | [`d3_ClearSceneState.c`](../../../../src/Develop/Units/d3/d3_ClearSceneState.c) |
+| `d3_ClearSceneState` | C source | RELOC | GOLDTL `0x00442e30` | [`d3_interface.c`](../../../../src/Develop/Units/d3/d3_interface.c) |
 
 ## Notes
 

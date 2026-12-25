@@ -90,8 +90,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_ComputeCannonShot` | C source | RELOC | GOLDTL `0x004a6210` | [`gm_ComputeCannonShot.c`](../../../../src/Develop/DieGildeAddOn/game/gm_ComputeCannonShot.c) |
-| `ai_FireCannonVolley` | native disassembly | RELOC | GOLDTL `0x004a6550` | [`ai_FireCannonVolley.c`](../../../../src/Develop/DieGildeAddOn/game/ai_FireCannonVolley.c) |
+| `gm_ComputeCannonShot` | C source | RELOC | GOLDTL `0x004a6210` | [`ai_objekte.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_objekte.c) |
+| `ai_FireCannonVolley` | native disassembly | RELOC | GOLDTL `0x004a6550` | [`ai_objekte.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_objekte.c) |
 
 ## Notes
 

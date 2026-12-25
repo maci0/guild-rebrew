@@ -193,6 +193,6 @@
     }
   ],
   "notes": [
-    "Preview values: offset = (v + 50) * (master + 50) * 1e-4 - 0.5, scale and gamma = v * master * 1e-4 (d2_RunAdvancedGfxOptionsDialog:?). Slider ranges: offset -50 to 50, scale 0 to 200, gamma 50 to 600 per channel; masters 0 to 100 (offset) and 0 to 150 (scale, gamma), all in hundredths (d2_RunAdvancedGfxOptionsDialog:36-48)."
+    "Preview values: offset = (v + 50) * (master + 50) * 1e-4 - 0.5, scale and gamma = v * master * 1e-4 (d2_RunAdvancedGfxOptionsDialog:64-70). Slider ranges: offset -50 to 50, scale 0 to 200, gamma 50 to 600 per channel; masters 0 to 100 (offset) and 0 to 150 (scale, gamma), all in hundredths (d2_RunAdvancedGfxOptionsDialog:36-48)."
   ]
 }

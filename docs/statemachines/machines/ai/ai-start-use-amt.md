@@ -74,4 +74,4 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartUseAmt` | C source | RELOC | GOLDTL `0x0049c760` | [`ai_StartUseAmt.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartUseAmt.c) |
+| `ai_StartUseAmt` | C source | RELOC | GOLDTL `0x0049c760` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |

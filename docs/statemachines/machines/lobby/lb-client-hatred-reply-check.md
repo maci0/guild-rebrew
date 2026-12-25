@@ -82,7 +82,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_HandleIncitingHatredPrivilege` | C source | RELOC | GOLD `0x004f6f10` | [`gm_HandleIncitingHatredPrivilege.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleIncitingHatredPrivilege.c) |
+| `gm_HandleIncitingHatredPrivilege` | C source | RELOC | GOLD `0x004f6f10` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
 
 ## Notes
 

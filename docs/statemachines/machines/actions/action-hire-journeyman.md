@@ -69,8 +69,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunHireJourneymanAction` | C source | RELOC | GOLDTL `0x00550150` | [`he_RunHireJourneymanAction.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunHireJourneymanAction.c) |
-| `he_AllocRndGeselle` | C source | RELOC | GOLDTL `0x005500a0` | [`he_AllocRndGeselle.c`](../../../../src/Develop/DieGildeAddOn/game/he_AllocRndGeselle.c) |
+| `he_RunHireJourneymanAction` | C source | RELOC | GOLDTL `0x00550150` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_AllocRndGeselle` | C source | RELOC | GOLDTL `0x005500a0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes
 

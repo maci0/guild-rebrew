@@ -71,7 +71,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_IncrementMissionActionCount` | C source | RELOC | GOLDTL `0x004b4650` | [`gm_IncrementMissionActionCount.c`](../../../../src/Develop/DieGildeAddOn/game/gm_IncrementMissionActionCount.c) |
+| `gm_IncrementMissionActionCount` | C source | RELOC | GOLDTL `0x004b4650` | [`gm_mission.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_mission.c) |
 
 ## Notes
 

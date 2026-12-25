@@ -51,8 +51,8 @@ stateDiagram-v2
 | 3 | Dialog open | ok |  | Dialog open | The player presses OK. The slider values will be kept when the dialog closes. | `accepted = 1`<br>`close_requested = 1` |  | `d2_RunAdvancedGfxOptionsDialog:54` |
 | 4 | Dialog open | cancel |  | Dialog open | The player presses cancel. The slider changes are discarded and the dialog closes at the end of this frame. | `close_requested = 1` |  | `d2_RunAdvancedGfxOptionsDialog:58` |
 | 5 | Dialog open | drag |  | Dialog open | While the left button is held, every frame recomputes the ramp from all twelve sliders, so the screen colors follow a dragged slider at once. | `preview = 1` | `d2_GetControlValue` `d3_SetGammaParams` | `d2_RunAdvancedGfxOptionsDialog:62` |
-| 6 | Dialog open | automatic | `close_requested && accepted` | Closed | The dialog closes after OK. The twelve values are stored, written to the ini file and applied to the display. | `saved = 1` | `io_SaveIniSettings` `d3_ApplyGraphicsOptions` `d2_DestroyForm` | `d2_RunAdvancedGfxOptionsDialog:72` |
-| 7 | Dialog open | automatic | `close_requested` | Closed | The dialog closes without OK. The stored graphics options are applied again, which undoes the preview. |  | `d3_ApplyGraphicsOptions` `d2_DestroyForm` | `d2_RunAdvancedGfxOptionsDialog:83` |
+| 6 | Dialog open | automatic | `close_requested && accepted` | Closed | The dialog closes after OK. The twelve values are stored, written to the ini file and applied to the display. | `saved = 1` | `io_SaveIniSettings` `d3_ApplyGraphicsOptions` `d2_DestroyForm` | `d2_RunAdvancedGfxOptionsDialog:75` |
+| 7 | Dialog open | automatic | `close_requested` | Closed | The dialog closes without OK. The stored graphics options are applied again, which undoes the preview. |  | `d3_ApplyGraphicsOptions` `d2_DestroyForm` | `d2_RunAdvancedGfxOptionsDialog:86` |
 
 ## Events
 
@@ -78,8 +78,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunAdvancedGfxOptionsDialog` | C source | RELOC | GOLDTL `0x005e2660` | [`d2_RunAdvancedGfxOptionsDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunAdvancedGfxOptionsDialog.c) |
+| `d2_RunAdvancedGfxOptionsDialog` | C source | RELOC | GOLDTL `0x005e2660` | [`options.c`](../../../../src/Develop/DieGildeAddOn/windows/options.c) |
 
 ## Notes
 
-- Preview values: offset = (v + 50) * (master + 50) * 1e-4 - 0.5, scale and gamma = v * master * 1e-4 (d2_RunAdvancedGfxOptionsDialog:64-67). Slider ranges: offset -50 to 50, scale 0 to 200, gamma 50 to 600 per channel; masters 0 to 100 (offset) and 0 to 150 (scale, gamma), all in hundredths (d2_RunAdvancedGfxOptionsDialog:36-48).
+- Preview values: offset = (v + 50) * (master + 50) * 1e-4 - 0.5, scale and gamma = v * master * 1e-4 (d2_RunAdvancedGfxOptionsDialog:64-70). Slider ranges: offset -50 to 50, scale 0 to 200, gamma 50 to 600 per channel; masters 0 to 100 (offset) and 0 to 150 (scale, gamma), all in hundredths (d2_RunAdvancedGfxOptionsDialog:36-48).

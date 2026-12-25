@@ -96,7 +96,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunLoesegeldDialog` | C source | RELOC | GOLDTL `0x005aeab0` | [`d2_RunLoesegeldDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunLoesegeldDialog.c) |
+| `d2_RunLoesegeldDialog` | C source | RELOC | GOLDTL `0x005aeab0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Notes
 

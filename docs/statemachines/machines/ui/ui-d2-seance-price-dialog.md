@@ -90,4 +90,4 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_OpenSeanceDialog` | C source | RELOC | GOLDTL `0x0058dfb0` | [`d2_OpenSeanceDialog.c`](../../../../src/Develop/Units/d2.v1/d2_OpenSeanceDialog.c) |
+| `d2_OpenSeanceDialog` | C source | RELOC | GOLDTL `0x0058dfb0` | [`friedhof.c`](../../../../src/Develop/DieGildeAddOn/windows/friedhof.c) |

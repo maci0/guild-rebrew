@@ -89,7 +89,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ls_SaveNetworkGame` | C source | RELOC | GOLDTL `0x005e41b0` | [`ls_SaveNetworkGame.c`](../../../../src/Develop/DieGildeAddOn/loadsave/ls_SaveNetworkGame.c) |
+| `ls_SaveNetworkGame` | C source | RELOC | GOLDTL `0x005e41b0` | [`options.c`](../../../../src/Develop/DieGildeAddOn/windows/options.c) |
 | `ls_SaveGame` | C source | RELOC | GOLDTL `0x0051e080` | [`loadsave.c`](../../../../src/Develop/DieGildeAddOn/loadsave/loadsave.c) |
 
 ## Notes

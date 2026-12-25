@@ -76,10 +76,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateSunRays` | native disassembly | RELOC | GOLDTL `0x00418860` | [`d3_UpdateSunRays.c`](../../../../src/Develop/Units/d3/d3_UpdateSunRays.c) |
-| `CreateSonnenstrahlen` | C source | RELOC | GOLDTL `0x00418710` | [`sonnenstrahlen.c`](../../../../src/Develop/DieGildeAddOn/game/sonnenstrahlen.c) |
-| `StartSonnenstrahlen` | C source | RELOC | GOLDTL `0x004186f0` | [`sonnenstrahlen.c`](../../../../src/Develop/DieGildeAddOn/game/sonnenstrahlen.c) |
-| `StopSonnenstrahlen` | C source | RELOC | GOLDTL `0x004186d0` | [`sonnenstrahlen.c`](../../../../src/Develop/DieGildeAddOn/game/sonnenstrahlen.c) |
+| `d3_UpdateSunRays` | native disassembly | RELOC | GOLDTL `0x00418860` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
+| `CreateSonnenstrahlen` | C source | RELOC | GOLDTL `0x00418710` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
+| `StartSonnenstrahlen` | C source | RELOC | GOLDTL `0x004186f0` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
+| `StopSonnenstrahlen` | C source | RELOC | GOLDTL `0x004186d0` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
 | `d3_UpdateLightningAndThunder` | C source | RELOC | GOLDTL `0x00537080` | [`d3_UpdateLightningAndThunder.c`](../../../../src/Develop/Units/d3/d3_UpdateLightningAndThunder.c) |
 
 ## Notes

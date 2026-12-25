@@ -73,7 +73,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunRentAGraveMenu` | C source | RELOC | GOLDTL `0x0058cc90` | [`d2_RunRentAGraveMenu.c`](../../../../src/Develop/Units/d2.v1/d2_RunRentAGraveMenu.c) |
+| `d2_RunRentAGraveMenu` | C source | RELOC | GOLDTL `0x0058cc90` | [`friedhof.c`](../../../../src/Develop/DieGildeAddOn/windows/friedhof.c) |
 
 ## Sub-machines
 

@@ -95,7 +95,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `d3_SelectSceneContext` | C source | RELOC | GOLDTL `0x004432d0` | [`d3_interface.c`](../../../../src/Develop/Units/d3/d3_interface.c) |
-| `d3_InitSceneLevel` | C source | RELOC | GOLDTL `0x00443030` | [`d3_InitSceneLevel.c`](../../../../src/Develop/Units/d3/d3_InitSceneLevel.c) |
+| `d3_InitSceneLevel` | C source | RELOC | GOLDTL `0x00443030` | [`d3_interface.c`](../../../../src/Develop/Units/d3/d3_interface.c) |
 
 ## Sub-machines
 

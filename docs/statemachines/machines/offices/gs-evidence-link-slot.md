@@ -42,8 +42,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Free | add | `duplicate` | Free | The witness already has this evidence. The scan returns -2 and nothing is stored. | `ret = 0`<br>returns `0` |  | `gs_AllocEvidenceSlot:19` |
-| 1 | Free | add | `table_full` | Free | All 2048 pairs are in use, so the witness gets no evidence. | `ret = 0`<br>returns `0` |  | `gs_AllocEvidenceSlot:25` |
+| 0 | Free | add | `duplicate` | Free | The witness already has this evidence. The scan returns -2 and nothing is stored. | `ret = 0`<br>returns `0` |  | `gs_AllocEvidenceSlot:21` |
+| 1 | Free | add | `table_full` | Free | All 2048 pairs are in use, so the witness gets no evidence. | `ret = 0`<br>returns `0` |  | `gs_AllocEvidenceSlot:27` |
 | 2 | Free | add |  | Evidence held | The first free pair is filled with the witness and the crime id. | `ret = 1`<br>returns `1` |  | `gs_AddBeweis:8` |
 | 3 | Evidence held | crime-removed |  | Free | The evidence is destroyed with its crime. The local player is told when it was his, the culprit record still exists and the removal was not forced. |  | `he_NotifyStraftatExpired` | `gs_RemoveStraftat:33` |
 | 4 | Evidence held | evidence-spent |  | Free | The first pair with this owner and crime id is released. The crime record itself stays. |  |  | `cm_ExClearEvidenceLink:7` |
@@ -72,15 +72,15 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gs_AddBeweis` | C source | RELOC | GOLDTL `0x004f5770` | [`gs_AddBeweis.c`](../../../../src/Develop/DieGildeAddOn/game/gs_AddBeweis.c) |
-| `gs_AllocEvidenceSlot` | C source | RELOC | GOLDTL `0x004f58b0` | [`gs_AllocEvidenceSlot.c`](../../../../src/Develop/DieGildeAddOn/game/gs_AllocEvidenceSlot.c) |
-| `gs_RemoveStraftat` | C source | RELOC | GOLDTL `0x004f5940` | [`gs_RemoveStraftat.c`](../../../../src/Develop/DieGildeAddOn/game/gs_RemoveStraftat.c) |
+| `gs_AddBeweis` | C source | RELOC | GOLDTL `0x004f5770` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
+| `gs_AllocEvidenceSlot` | C source | RELOC | GOLDTL `0x004f58b0` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
+| `gs_RemoveStraftat` | C source | RELOC | GOLDTL `0x004f5940` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
 | `cm_ExLinkEvidence` | C source | RELOC | GOLDTL `0x004c9c70` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 | `cm_ExClearEvidenceLink` | C source | RELOC | GOLDTL `0x004c9cb0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 | `gm_KillSpieler` | C source | RELOC | GOLDTL `0x00506ab0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `cm_InitCrimeRecords` | C source | RELOC | GOLDTL `0x004f6740` | [`cm_InitCrimeRecords.c`](../../../../src/Develop/DieGildeAddOn/game/cm_InitCrimeRecords.c) |
-| `gs_CollectEvidenceForTarget` | C source | RELOC | GOLDTL `0x004f6470` | [`gs_CollectEvidenceForTarget.c`](../../../../src/Develop/DieGildeAddOn/game/gs_CollectEvidenceForTarget.c) |
-| `gs_CollectEvidenceIndicesForTarget` | C source | RELOC | GOLDTL `0x004f63d0` | [`gs_CollectEvidenceIndicesForTarget.c`](../../../../src/Develop/DieGildeAddOn/game/gs_CollectEvidenceIndicesForTarget.c) |
+| `cm_InitCrimeRecords` | C source | RELOC | GOLDTL `0x004f6740` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
+| `gs_CollectEvidenceForTarget` | C source | RELOC | GOLDTL `0x004f6470` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
+| `gs_CollectEvidenceIndicesForTarget` | C source | RELOC | GOLDTL `0x004f63d0` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
 
 ## Notes
 

@@ -47,7 +47,7 @@
     "machine": "d3-texture-bank-reload"
   },
   {
-    "functions": ["copy0", "d3_RenderFloor"],
+    "functions": ["copy0", "copy0_d3_RenderFloor", "d3_RenderFloor"],
     "verdict": "part-of",
     "machine": "d3-render-scene-frame",
     "reason": "GOLD floor draw stage of the scene pass. Only the entry guards were read, see the machine notes."
@@ -349,7 +349,7 @@
     "machine": "d3-floor-chunk-lod-smoothing"
   },
   {
-    "functions": ["d3_UpdateFloorLighting"],
+    "functions": ["d3_UpdateFloorLighting", "fill0_d3_UpdateFloorLighting"],
     "verdict": "stateless",
     "reason": "Rebuilds the whole floor light byte map and the vertex colours from the lights in one pass, only when floor render flag 2 is clear and the floor has a light mask. Native GOLDTL 0x0043ef20 checked: no global writes."
   },

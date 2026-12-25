@@ -62,7 +62,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_RunBeatUp` | C source | RELOC | GOLDTL `0x00499950` | [`ai_RunBeatUp.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RunBeatUp.c) |
+| `ai_RunBeatUp` | C source | RELOC | GOLDTL `0x00499950` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 

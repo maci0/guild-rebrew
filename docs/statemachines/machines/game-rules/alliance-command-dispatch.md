@@ -91,7 +91,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_HandleAllianceCommand` | C source | RELOC | GOLDTL `0x00549c50` | [`gm_HandleAllianceCommand.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleAllianceCommand.c) |
+| `gm_HandleAllianceCommand` | C source | RELOC | GOLDTL `0x00549c50` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes
 

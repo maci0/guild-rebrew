@@ -70,10 +70,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `msx_StartLocationTrack` | C source | RELOC | GOLDTL `0x004c2100` | [`msx_StartLocationTrack.c`](../../../../src/Develop/DieGildeAddOn/game/msx_StartLocationTrack.c) |
-| `msx_SelectOutdoorTrack` | C source | RELOC | GOLDTL `0x004c2430` | [`msx_SelectOutdoorTrack.c`](../../../../src/Develop/DieGildeAddOn/game/msx_SelectOutdoorTrack.c) |
-| `msx_StopOutdoorTrackOnSeason` | C source | RELOC | GOLDTL `0x004c2860` | [`msx_StopOutdoorTrackOnSeason.c`](../../../../src/Develop/DieGildeAddOn/game/msx_StopOutdoorTrackOnSeason.c) |
-| `msx_FindActiveGroup` | C source | RELOC | GOLDTL `0x004c27f0` | [`msx_FindActiveGroup.c`](../../../../src/Develop/DieGildeAddOn/game/msx_FindActiveGroup.c) |
+| `msx_StartLocationTrack` | C source | RELOC | GOLDTL `0x004c2100` | [`sound_control.c`](../../../../src/Develop/DieGildeAddOn/game/sound_control.c) |
+| `msx_SelectOutdoorTrack` | C source | RELOC | GOLDTL `0x004c2430` | [`sound_control.c`](../../../../src/Develop/DieGildeAddOn/game/sound_control.c) |
+| `msx_StopOutdoorTrackOnSeason` | C source | RELOC | GOLDTL `0x004c2860` | [`sound_control.c`](../../../../src/Develop/DieGildeAddOn/game/sound_control.c) |
+| `msx_FindActiveGroup` | C source | RELOC | GOLDTL `0x004c27f0` | [`sound_control.c`](../../../../src/Develop/DieGildeAddOn/game/sound_control.c) |
 
 ## Notes
 

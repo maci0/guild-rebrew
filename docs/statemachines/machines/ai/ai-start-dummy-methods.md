@@ -72,6 +72,6 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartDummyBeruf` | C source | EXACT | GOLDTL `0x00495a20` | [`ai_StartDummyBeruf.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartDummyBeruf.c) |
-| `ai_StartDummyVergnuegen` | C source | EXACT | GOLDTL `0x00495a50` | [`ai_StartDummyVergnuegen.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartDummyVergnuegen.c) |
-| `ai_StartDummyFortpflanzung` | C source | EXACT | GOLDTL `0x004959c0` | [`ai_StartDummyFortpflanzung.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartDummyFortpflanzung.c) |
+| `ai_StartDummyBeruf` | C source | EXACT | GOLDTL `0x00495a20` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `ai_StartDummyVergnuegen` | C source | EXACT | GOLDTL `0x00495a50` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `ai_StartDummyFortpflanzung` | C source | EXACT | GOLDTL `0x004959c0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |

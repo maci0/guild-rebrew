@@ -146,7 +146,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `d3_UpdateCameraAtScreenEdges` | native disassembly | RELOC | GOLDTL `0x0052ae80` | [`d3_UpdateCameraAtScreenEdges.c`](../../../../src/Develop/Units/d3/d3_UpdateCameraAtScreenEdges.c) |
-| `gm_ChangeBuildingRoom` | C source | RELOC |  | [`gm_ChangeBuildingRoom.c`](../../../../src/Develop/DieGildeAddOn/game/gm_ChangeBuildingRoom.c) |
+| `gm_ChangeBuildingRoom` | C source | RELOC |  | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Notes
 

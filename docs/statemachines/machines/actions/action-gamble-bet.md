@@ -67,8 +67,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunGambleBet` | C source | RELOC | GOLDTL `0x00550be0` | [`he_RunGambleBet.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunGambleBet.c) |
-| `he_InitAction0x56` | C source | RELOC | GOLDTL `0x00550ba0` | [`he_InitAction0x56.c`](../../../../src/Develop/DieGildeAddOn/game/he_InitAction0x56.c) |
+| `he_RunGambleBet` | C source | RELOC | GOLDTL `0x00550be0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_InitAction0x56` | C source | RELOC | GOLDTL `0x00550ba0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes
 

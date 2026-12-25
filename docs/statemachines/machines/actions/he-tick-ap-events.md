@@ -57,7 +57,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_TickApEvents` | C source | RELOC | GOLDTL `0x00546f80` | [`he_TickApEvents.c`](../../../../src/Develop/DieGildeAddOn/game/he_TickApEvents.c) |
+| `he_TickApEvents` | C source | RELOC | GOLDTL `0x00546f80` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 
 ## Notes
 

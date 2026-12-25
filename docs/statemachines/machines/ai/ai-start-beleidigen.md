@@ -73,4 +73,4 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartBeleidigen` | C source | RELOC | GOLDTL `0x0049cf80` | [`ai_StartBeleidigen.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartBeleidigen.c) |
+| `ai_StartBeleidigen` | C source | RELOC | GOLDTL `0x0049cf80` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |

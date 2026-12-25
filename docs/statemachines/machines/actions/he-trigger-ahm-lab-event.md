@@ -81,7 +81,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_TriggerAhmLabEvent` | C source | RELOC | GOLDTL `0x00576750` | [`he_TriggerAhmLabEvent.c`](../../../../src/Develop/DieGildeAddOn/game/he_TriggerAhmLabEvent.c) |
+| `he_TriggerAhmLabEvent` | C source | RELOC | GOLDTL `0x00576750` | [`he_ahm.c`](../../../../src/Develop/DieGildeAddOn/messages/he_ahm.c) |
 
 ## Notes
 

@@ -125,9 +125,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunHeimsuchung` | C source | RELOC | GOLDTL `0x005784d0` | [`he_RunHeimsuchung.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunHeimsuchung.c) |
-| `he_StartAction0x88` | C source | RELOC | GOLDTL `0x00578380` | [`he_StartAction0x88.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartAction0x88.c) |
-| `he_NotifyHeimsuchung` | C source | RELOC | GOLDTL `0x005b2ee0` | [`he_NotifyHeimsuchung.c`](../../../../src/Develop/DieGildeAddOn/game/he_NotifyHeimsuchung.c) |
+| `he_RunHeimsuchung` | C source | RELOC | GOLDTL `0x005784d0` | [`he_friedhof.c`](../../../../src/Develop/DieGildeAddOn/messages/he_friedhof.c) |
+| `he_StartAction0x88` | C source | RELOC | GOLDTL `0x00578380` | [`he_friedhof.c`](../../../../src/Develop/DieGildeAddOn/messages/he_friedhof.c) |
+| `he_NotifyHeimsuchung` | C source | RELOC | GOLDTL `0x005b2ee0` | [`notify.c`](../../../../src/Develop/DieGildeAddOn/windows/notify.c) |
 
 ## Sub-machines
 

@@ -80,10 +80,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_ApplyLightFlicker` | native disassembly | RELOC | GOLD `0x00451f00` | [`d3_ApplyLightFlicker.c`](../../../../src/Develop/Units/d3/d3_ApplyLightFlicker.c) |
-| `d3_UpdateSceneOverlayObjects` | C source | RELOC | GOLD `0x00452e00` | [`d3_UpdateSceneOverlayObjects.c`](../../../../src/Develop/Units/d3/d3_UpdateSceneOverlayObjects.c) |
-| `d3_UpdateLightFlicker` | C source | RELOC | GOLDTL `0x004508a0` | [`d3_light_flicker.c`](../../../../src/Develop/Units/d3/d3_light_flicker.c) |
-| `d3_UpdateSceneLightFlickers` | C source | RELOC | GOLDTL `0x004509c0` | [`d3_light_flicker.c`](../../../../src/Develop/Units/d3/d3_light_flicker.c) |
+| `d3_ApplyLightFlicker` | native disassembly | RELOC | GOLD `0x00451f00` | [`d3_light.c`](../../../../src/Develop/Units/d3/d3_light.c) |
+| `d3_UpdateSceneOverlayObjects` | C source | RELOC | GOLD `0x00452e00` | [`d3_light.c`](../../../../src/Develop/Units/d3/d3_light.c) |
+| `d3_UpdateLightFlicker` | C source | RELOC | GOLDTL `0x004508a0` | [`d3_light.c`](../../../../src/Develop/Units/d3/d3_light.c) |
+| `d3_UpdateSceneLightFlickers` | C source | RELOC | GOLDTL `0x004509c0` | [`d3_light.c`](../../../../src/Develop/Units/d3/d3_light.c) |
 
 ## Notes
 

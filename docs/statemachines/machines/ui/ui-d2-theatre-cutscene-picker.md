@@ -86,7 +86,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunTheatreCutscenePicker` | C source | RELOC | GOLDTL `0x005b3b60` | [`d2_RunTheatreCutscenePicker.c`](../../../../src/Develop/Units/d2.v1/d2_RunTheatreCutscenePicker.c) |
+| `d2_RunTheatreCutscenePicker` | C source | RELOC | GOLDTL `0x005b3b60` | [`debug.c`](../../../../src/Develop/DieGildeAddOn/windows/debug.c) |
 
 ## Notes
 

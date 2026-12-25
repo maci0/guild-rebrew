@@ -62,7 +62,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_ResolveWirtshausOffer` | C source | RELOC | GOLDTL `0x004927c0` | [`gm_ResolveWirtshausOffer.c`](../../../../src/Develop/DieGildeAddOn/game/gm_ResolveWirtshausOffer.c) |
+| `gm_ResolveWirtshausOffer` | C source | RELOC | GOLDTL `0x004927c0` | [`ai_entscheidungen.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c) |
 
 ## Notes
 

@@ -77,7 +77,7 @@ stateDiagram-v2
 | `evt_RunGfxScript` | C source | RELOC | GOLDTL `0x00429670` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
 | `evt_RunScript` | C source | RELOC | GOLDTL `0x00428230` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
 | `evt_RequestScriptExit` | C source | RELOC | GOLDTL `0x00428720` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
-| `PlayAnimation` | C source | RELOC |  | [`PlayAnimation.c`](../../../../src/Develop/DieGildeAddOn/game/PlayAnimation.c) |
+| `PlayAnimation` | C source | RELOC |  | [`cmd_ch.c`](../../../../src/Develop/Units/cmd/cmd_ch.c) |
 
 ## Notes
 

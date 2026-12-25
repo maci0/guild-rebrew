@@ -113,13 +113,13 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `ai_MeisterTrade` | native disassembly | RELOC | GOLDTL `0x00489a70` | [`ai_MeisterTrade.c`](../../../../src/Develop/DieGildeAddOn/game/ai_MeisterTrade.c) |
-| `ai_PlayCardGameTurn` | C source | RELOC | GOLDTL `0x004a7900` | [`ai_PlayCardGameTurn.c`](../../../../src/Develop/DieGildeAddOn/game/ai_PlayCardGameTurn.c) |
-| `ai_UpdateEntityTurn` | C source | RELOC | GOLDTL `0x0047d810` | [`ai_UpdateEntityTurn.c`](../../../../src/Develop/DieGildeAddOn/game/ai_UpdateEntityTurn.c) |
-| `ai_RollWirtshausDice` | C source | RELOC | GOLDTL `0x004929e0` | [`ai_RollWirtshausDice.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RollWirtshausDice.c) |
-| `ai_UpdateEntityDrives` | C source | RELOC | GOLDTL `0x0047cf60` | [`ai_UpdateEntityDrives.c`](../../../../src/Develop/DieGildeAddOn/game/ai_UpdateEntityDrives.c) |
-| `ai_StepEntityTurns` | C source | RELOC | GOLDTL `0x0047da10` | [`ai_StepEntityTurns.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StepEntityTurns.c) |
-| `ai_EvalBlackjackAction` | C source | RELOC | GOLDTL `0x00492e50` | [`ai_EvalBlackjackAction.c`](../../../../src/Develop/DieGildeAddOn/game/ai_EvalBlackjackAction.c) |
-| `ai_EvaluateLaw0x09` | C source | RELOC | GOLDTL `0x00490c90` | [`ai_EvaluateLaw0x09.c`](../../../../src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x09.c) |
+| `ai_PlayCardGameTurn` | C source | RELOC | GOLDTL `0x004a7900` | [`ai_kartenspiel.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_kartenspiel.c) |
+| `ai_UpdateEntityTurn` | C source | RELOC | GOLDTL `0x0047d810` | [`ai.c`](../../../../src/Develop/DieGildeAddOn/ai/ai.c) |
+| `ai_RollWirtshausDice` | C source | RELOC | GOLDTL `0x004929e0` | [`ai_entscheidungen.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c) |
+| `ai_UpdateEntityDrives` | C source | RELOC | GOLDTL `0x0047cf60` | [`ai.c`](../../../../src/Develop/DieGildeAddOn/ai/ai.c) |
+| `ai_StepEntityTurns` | C source | RELOC | GOLDTL `0x0047da10` | [`ai.c`](../../../../src/Develop/DieGildeAddOn/ai/ai.c) |
+| `ai_EvalBlackjackAction` | C source | RELOC | GOLDTL `0x00492e50` | [`ai_entscheidungen.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c) |
+| `ai_EvaluateLaw0x09` | C source | RELOC | GOLDTL `0x00490c90` | [`ai_gesetze.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_gesetze.c) |
 | `ai_EvaluateMeister` | C source | RELOC | GOLDTL `0x0047de50` | [`ai_EvaluateMeister.c`](../../../../src/Develop/DieGildeAddOn/game/ai_EvaluateMeister.c) |
 | `ai_CalcMeisterWache` | native disassembly | RELOC | GOLDTL `0x00480330` | [`ai_CalcMeisterWache.c`](../../../../src/Develop/DieGildeAddOn/game/ai_CalcMeisterWache.c) |
 

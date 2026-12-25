@@ -65,11 +65,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `msx_InitAIL` | C source | RELOC | GOLDTL `0x0042a080` | [`msx_InitAIL.c`](../../../../src/Develop/Units/Msx/msx_InitAIL.c) |
-| `msx_ShutdownAIL` | C source | RELOC | GOLDTL `0x0042a0b0` | [`msx_ShutdownAIL.c`](../../../../src/Develop/Units/Msx/msx_ShutdownAIL.c) |
-| `msx_CloseAllWaveDrivers` | C source | RELOC | GOLDTL `0x0042a350` | [`msx_CloseAllWaveDrivers.c`](../../../../src/Develop/Units/Msx/msx_CloseAllWaveDrivers.c) |
-| `msx_CloseAllStreams` | C source | RELOC | GOLDTL `0x0042ad00` | [`msx_CloseAllStreams.c`](../../../../src/Develop/Units/Msx/msx_CloseAllStreams.c) |
-| `msx_StartStream` | C source | RELOC | GOLDTL `0x0042ad60` | [`msx_StartStream.c`](../../../../src/Develop/Units/Msx/msx_StartStream.c) |
+| `msx_InitAIL` | C source | RELOC | GOLDTL `0x0042a080` | [`sfx.c`](../../../../src/Develop/Units/sfx/sfx.c) |
+| `msx_ShutdownAIL` | C source | RELOC | GOLDTL `0x0042a0b0` | [`sfx.c`](../../../../src/Develop/Units/sfx/sfx.c) |
+| `msx_CloseAllWaveDrivers` | C source | RELOC | GOLDTL `0x0042a350` | [`sfx.c`](../../../../src/Develop/Units/sfx/sfx.c) |
+| `msx_CloseAllStreams` | C source | RELOC | GOLDTL `0x0042ad00` | [`sfx.c`](../../../../src/Develop/Units/sfx/sfx.c) |
+| `msx_StartStream` | C source | RELOC | GOLDTL `0x0042ad60` | [`sfx.c`](../../../../src/Develop/Units/sfx/sfx.c) |
 
 ## Sub-machines
 

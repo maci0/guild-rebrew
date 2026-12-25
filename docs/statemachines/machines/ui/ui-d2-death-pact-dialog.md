@@ -68,7 +68,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunDeathPactDialog` | C source | RELOC | GOLDTL `0x0058fbd0` | [`d2_RunDeathPactDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunDeathPactDialog.c) |
+| `d2_RunDeathPactDialog` | C source | RELOC | GOLDTL `0x0058fbd0` | [`friedhof.c`](../../../../src/Develop/DieGildeAddOn/windows/friedhof.c) |
 
 ## Notes
 

@@ -107,12 +107,12 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `gm_TryAutoUpgradeBuildingSlots` | C source | RELOC | GOLDTL `0x00487970` | [`gm_TryAutoUpgradeBuildingSlots.c`](../../../../src/Develop/DieGildeAddOn/game/gm_TryAutoUpgradeBuildingSlots.c) |
 | `gm_UpdateMarketStockSlots` | native disassembly | RELOC | GOLDTL `0x005017a0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `gm_RunGebaeudeVisit` | C source | RELOC | GOLDTL `0x005a76b0` | [`gm_RunGebaeudeVisit.c`](../../../../src/Develop/DieGildeAddOn/game/gm_RunGebaeudeVisit.c) |
+| `gm_RunGebaeudeVisit` | C source | RELOC | GOLDTL `0x005a76b0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 | `gm_GenerateLoanOffers` | C source | RELOC | GOLDTL `0x0050d6d0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `eval_ObjektPreis2Credits` | C source | RELOC | GOLDTL `0x0050b980` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `gm_QueryEntities` | C source | RELOC | GOLDTL `0x00502cd0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `gm_AdjustProductionShare` | C source | RELOC | GOLDTL `0x005b1ce0` | [`hp.c`](../../../../src/Develop/DieGildeAddOn/windows/hp.c) |
-| `gm_ResolveWirtshausOffer` | C source | RELOC | GOLDTL `0x004927c0` | [`gm_ResolveWirtshausOffer.c`](../../../../src/Develop/DieGildeAddOn/game/gm_ResolveWirtshausOffer.c) |
+| `gm_ResolveWirtshausOffer` | C source | RELOC | GOLDTL `0x004927c0` | [`ai_entscheidungen.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c) |
 | `gm_UpdateBuildingSmokeEffect` | C source | RELOC | GOLDTL `0x0052db70` | [`gm_UpdateBuildingSmokeEffect.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateBuildingSmokeEffect.c) |
 
 ## Sub-machines

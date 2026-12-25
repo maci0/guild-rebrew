@@ -70,7 +70,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_PopulateHireCandidateRows` | native disassembly | RELOC | GOLDTL `0x0058b440` | [`d2_RunGraveyardPickerDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunGraveyardPickerDialog.c) |
+| `d2_PopulateHireCandidateRows` | native disassembly | RELOC | GOLDTL `0x0058b440` | [`friedhof.c`](../../../../src/Develop/DieGildeAddOn/windows/friedhof.c) |
 
 ## Notes
 

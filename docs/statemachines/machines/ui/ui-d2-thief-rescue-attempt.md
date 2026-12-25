@@ -60,7 +60,7 @@ stateDiagram-v2
 | 3 | Action point check | automatic | `!points_ok` | Not attempted | The player lacks the action points for the attempt, so it is dropped without a roll. | `outcome = 3` | `d3_EndCameraAndUiMode` | `d2_AttemptThiefRescue:19` |
 | 4 | Action point check | automatic |  | Skill roll | The player can pay the action points. cm_RequestModifyHealth(player, -cost) is sent before the breakout roll, so the cost is paid on failure too. |  | `gm_GetEntitySkill` `cm_RequestModifyHealth` `gm_RandomFloat01` | `d2_AttemptThiefRescue:26` |
 | 5 | Skill roll | automatic | `roll_wins` | Captive freed | The breakout works: the player's character is free and walks home. Field +0x65 of the building (the prisoner) is set to -1, the character is unblocked and the type 0x3d action (kidnapping) ends. The player gets message 0x3feb, the owner of the building 0x3fed. | `outcome = 1` | `cm_RequestChangeAttribute` `cm_SendBlockCharacter` `ch_StartMovement` `he_StartHandlungSearch` `cm_SendSetHE` `he_PostEntityMessage` `d3_EndCameraAndUiMode` | `d2_AttemptThiefRescue:27` |
-| 6 | Skill roll | automatic |  | Attempt failed | The breakout fails and the player's character stays in the cell. The player gets message 0x3fec, the owner of the building 0x3fee. | `outcome = 2` | `he_PostEntityMessage` `d3_EndCameraAndUiMode` | `d2_AttemptThiefRescue:56` |
+| 6 | Skill roll | automatic |  | Attempt failed | The breakout fails and the player's character stays in the cell. The player gets message 0x3fec, the owner of the building 0x3fee. | `outcome = 2` | `he_PostEntityMessage` `d3_EndCameraAndUiMode` | `d2_AttemptThiefRescue:58` |
 
 ## Events
 
@@ -82,7 +82,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_AttemptThiefRescue` | C source | RELOC | GOLDTL `0x005aee90` | [`d2_AttemptThiefRescue.c`](../../../../src/Develop/Units/d2.v1/d2_AttemptThiefRescue.c) |
+| `d2_AttemptThiefRescue` | C source | RELOC | GOLDTL `0x005aee90` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Notes
 

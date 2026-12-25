@@ -81,7 +81,7 @@
     "reason": "Collects the active mesh objects of the scene into a root cell, splits it into the quad tree that the frustum walk visits and resets each object's cell stamp at +0xb0 to -1."
   },
   {
-    "functions": ["d3_BuildTerrainTileMeshes", "fill_bytes"],
+    "functions": ["d3_BuildTerrainTileMeshes", "fill0_d3_BuildTerrainTileMeshes", "fill_bytes"],
     "verdict": "stateless",
     "reason": "Builds the per-region material index and vertex lists of a terrain tile, choosing the material mask with the least overdraw; pure geometry output."
   },
@@ -187,7 +187,7 @@
     "reason": "GOLD script commands SetEmitterInitFill (bit 5 of +0xcc), SetEmitterTriggerOnce (trigger-once bit of +0xcc) and TriggerEmitter (bit 1 of +0xcd); each first checks the handle with m_is_tracked."
   },
   {
-    "functions": ["copy_43fa10", "d3_InitFloorGrid", "d3_LoadFloorPatch"],
+    "functions": ["copy_43fa10", "d3_InitFloorGrid", "d3_LoadFloorPatch", "fill0_d3_InitFloorGrid"],
     "verdict": "part-of",
     "machine": "d3-floor-detail-level",
     "reason": "d3_InitFloorGrid sets render flag bit 0 and fills the UV grid; d3_LoadFloorPatch loads the height, water and texture maps and clears render flag bits 1 to 4 (and 0xe1), confirmed in native GOLDTL 0x0043ffe0."

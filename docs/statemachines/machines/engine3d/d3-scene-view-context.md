@@ -43,7 +43,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | reset-world | `town_context` | Town map | The town view is restored. The camera returns to the player's saved pose (or a default height of one third), the season is applied to plants and terrain, and fog density follows the options. | `fog_clamp = 1`<br>`interior_light = 0` | `d3_SetCameraHeightFraction` `ch_EnsureCharacterMeshes` `ch_SetVisible` `d3_UpdateEntityTextureVariant` `d3_TraverseSceneObjects` `d3_SetExteriorLightingDefaults` `d3_UpdateTerrainSeasonTextures` `d3_UpdateSceneDetailLevel` `d3_UpdateDaylightPhase` `d3_PrecacheAllSceneTextures` | `d3_ResetWorldSceneState:58` |
+| 0 | any state | reset-world | `town_context` | Town map | The town view is restored. The camera returns to the player's saved pose (or a default height of one third), the season is applied to plants and terrain, and fog density follows the options. | `fog_clamp = 1`<br>`interior_light = 0` | `d3_SetCameraHeightFraction` `ch_EnsureCharacterMeshes` `ch_SetVisible` `d3_UpdateEntityTextureVariant` `d3_TraverseSceneObjects` `d3_SetExteriorLightingDefaults` `d3_UpdateTerrainSeasonTextures` `d3_UpdateSceneDetailLevel` `d3_UpdateDaylightPhase` `d3_PrecacheAllSceneTextures` | `d3_ResetWorldSceneState:71` |
 | 1 | any state | reset-world |  | same state | Another scene context is current, so the town setup must not run. |  |  | `d3_ResetWorldSceneState:9` |
 | 2 | any state | view-building | `context_matches && is_room` | Room view | A room of the building is shown: interior light, no terrain fog, furniture as installed, and only the people in this building. | `fog_clamp = 0`<br>`interior_light = 1` | `d3_SetInteriorLightingDefaults` `d3_FindSceneObject` `d3_SetSubtreeVisible` `d3_TraverseSceneObjects` `ch_CollectContextCharacters` `d3_UpdateBuildingSlotVisibility` `gm_UpdateResidenceOwnerDecor` `ch_SetVisible` `ch_PlaceOnGround` | `d3_UpdateBuildingView:59` |
 | 3 | any state | view-building | `context_matches` | Building view | The building's own scene is shown with exterior light. Up to 4 (category 1) or 8 employees are made visible; other characters of the scene are hidden. | `fog_clamp = 0`<br>`interior_light = 0` | `d3_SetExteriorLightingDefaults` `d3_FindSceneObject` `d3_SetSubtreeVisible` `d3_TraverseSceneObjects` `ch_CollectContextCharacters` `d3_UpdateBuildingSlotVisibility` `gm_UpdateResidenceOwnerDecor` `ch_SetVisible` `ch_PlaceOnGround` | `d3_UpdateBuildingView:59` |
@@ -71,8 +71,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_ResetWorldSceneState` | C source | RELOC | GOLDTL `0x00516f60` | [`d3_ResetWorldSceneState.c`](../../../../src/Develop/Units/d3/d3_ResetWorldSceneState.c) |
-| `d3_UpdateBuildingView` | C source | RELOC | GOLDTL `0x005167c0` | [`d3_UpdateBuildingView.c`](../../../../src/Develop/Units/d3/d3_UpdateBuildingView.c) |
+| `d3_ResetWorldSceneState` | C source | RELOC | GOLDTL `0x00516f60` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
+| `d3_UpdateBuildingView` | C source | RELOC | GOLDTL `0x005167c0` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
 
 ## Sub-machines
 
@@ -85,5 +85,5 @@ stateDiagram-v2
 
 - d3_UpdateBuildingView also sets ch_RenderSceneId and evt_ActiveContextId to the building (d3_UpdateBuildingView:40-46), limits lighting updates to 0x800 vertices (d3_UpdateBuildingView:61), shows the Pflanzen (plant) map entries for building type 0x1e (d3_UpdateBuildingView:67) and updates the owner decoration of residences (d3_UpdateBuildingView:73).
 - d3_FindSceneObject finds the scene node ordner_DETAILS (German for details folder; string s_6a1fdc at 0x006a1fdc), whose whole subtree the d3_GfxDetails option shows or hides (d3_UpdateBuildingView:31).
-- d3_ResetWorldSceneState notifies the scene hook with code 4 (d3_ResetWorldSceneState:54) and precaches textures in mode 0 after a context switch, otherwise mode 1 (d3_ResetWorldSceneState:62).
-- GOLD (0x00513770, 0x00513080) and GOLDDETL (0x005019d0, 0x00501230) are RELOC twins. GOLD does not call d3_SetExteriorLightingDefaults in the world reset (d3_ResetWorldSceneState:48).
+- d3_ResetWorldSceneState notifies the scene hook with code 4 (d3_ResetWorldSceneState:62) and precaches textures in mode 0 after a context switch, otherwise mode 1 (d3_ResetWorldSceneState:75).
+- GOLD (0x00513770, 0x00513080) and GOLDDETL (0x005019d0, 0x00501230) are RELOC twins. GOLD does not call d3_SetExteriorLightingDefaults in the world reset (d3_ResetWorldSceneState:55).

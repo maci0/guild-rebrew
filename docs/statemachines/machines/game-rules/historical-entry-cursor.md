@@ -76,12 +76,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_AdvanceHistoricalEntry` | C source | RELOC | GOLDTL `0x004adfe0` | [`gm_AdvanceHistoricalEntry.c`](../../../../src/Develop/DieGildeAddOn/game/gm_AdvanceHistoricalEntry.c) |
-| `gm_AdvanceRulerHistoricalEntry` | C source | RELOC | GOLDTL `0x004adf80` | [`gm_AdvanceRulerHistoricalEntry.c`](../../../../src/Develop/DieGildeAddOn/game/gm_AdvanceRulerHistoricalEntry.c) |
-| `gm_LoadHistoricalTable` | C source | RELOC | GOLDTL `0x004acbb0` | [`gm_historical_table.c`](../../../../src/Develop/DieGildeAddOn/game/gm_historical_table.c) |
-| `gm_ResetHistoricalCursors` | C source | RELOC | GOLDTL `0x004acee0` | [`gm_historical_table.c`](../../../../src/Develop/DieGildeAddOn/game/gm_historical_table.c) |
-| `ls_LoadHighOfficeTargets` | C source | RELOC | GOLDTL `0x004adba0` | [`ls_LoadHighOfficeTargets.c`](../../../../src/Develop/DieGildeAddOn/game/ls_LoadHighOfficeTargets.c) |
-| `gm_FreeHistoricalTable` | C source | RELOC | GOLDTL `0x004acf00` | [`gm_FreeHistoricalTable.c`](../../../../src/Develop/DieGildeAddOn/game/gm_FreeHistoricalTable.c) |
+| `gm_AdvanceHistoricalEntry` | C source | RELOC | GOLDTL `0x004adfe0` | [`hst_ruler.c`](../../../../src/Develop/DieGildeAddOn/ai/hst_ruler.c) |
+| `gm_AdvanceRulerHistoricalEntry` | C source | RELOC | GOLDTL `0x004adf80` | [`hst_ruler.c`](../../../../src/Develop/DieGildeAddOn/ai/hst_ruler.c) |
+| `gm_LoadHistoricalTable` | C source | RELOC | GOLDTL `0x004acbb0` | [`hst_ruler.c`](../../../../src/Develop/DieGildeAddOn/ai/hst_ruler.c) |
+| `gm_ResetHistoricalCursors` | C source | RELOC | GOLDTL `0x004acee0` | [`hst_ruler.c`](../../../../src/Develop/DieGildeAddOn/ai/hst_ruler.c) |
+| `ls_LoadHighOfficeTargets` | C source | RELOC | GOLDTL `0x004adba0` | [`hst_ruler.c`](../../../../src/Develop/DieGildeAddOn/ai/hst_ruler.c) |
+| `gm_FreeHistoricalTable` | C source | RELOC | GOLDTL `0x004acf00` | [`hst_ruler.c`](../../../../src/Develop/DieGildeAddOn/ai/hst_ruler.c) |
 
 ## Notes
 

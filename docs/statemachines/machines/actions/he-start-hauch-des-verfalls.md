@@ -57,7 +57,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | create handler call | he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest:69). |
+| `create` | create handler call | he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest:70). |
 
 ## Variables
 
@@ -73,7 +73,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_StartHauchDesVerfalls` | C source | RELOC | GOLDTL `0x00578860` | [`he_StartHauchDesVerfalls.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartHauchDesVerfalls.c) |
+| `he_StartHauchDesVerfalls` | C source | RELOC | GOLDTL `0x00578860` | [`he_friedhof.c`](../../../../src/Develop/DieGildeAddOn/messages/he_friedhof.c) |
 
 ## Notes
 

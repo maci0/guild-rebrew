@@ -84,8 +84,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunMeisterpruefung` | C source | RELOC | GOLDTL `0x0057b1f0` | [`he_RunMeisterpruefung.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunMeisterpruefung.c) |
-| `he_StartMeisterpruefung` | C source | RELOC | GOLDTL `0x0057b000` | [`he_StartMeisterpruefung.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartMeisterpruefung.c) |
+| `he_RunMeisterpruefung` | C source | RELOC | GOLDTL `0x0057b1f0` | [`he_friedhof.c`](../../../../src/Develop/DieGildeAddOn/messages/he_friedhof.c) |
+| `he_StartMeisterpruefung` | C source | RELOC | GOLDTL `0x0057b000` | [`he_friedhof.c`](../../../../src/Develop/DieGildeAddOn/messages/he_friedhof.c) |
 
 ## Notes
 

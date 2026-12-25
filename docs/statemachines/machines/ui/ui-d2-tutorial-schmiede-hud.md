@@ -93,7 +93,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunTutorialSchmiedeHud` | C source | RELOC | GOLDTL `0x0059e430` | [`d2_RunTutorialSchmiedeHud.c`](../../../../src/Develop/Units/d2.v1/d2_RunTutorialSchmiedeHud.c) |
+| `d2_RunTutorialSchmiedeHud` | C source | RELOC | GOLDTL `0x0059e430` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Notes
 

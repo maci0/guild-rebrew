@@ -64,7 +64,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_TriggerFriedhofChatScript` | C source | RELOC | GOLDDETL `0x005761b0` | [`d3_TriggerFriedhofChatScript.c`](../../../../src/Develop/Units/d3/d3_TriggerFriedhofChatScript.c) |
+| `d3_TriggerFriedhofChatScript` | C source | RELOC | GOLDDETL `0x005761b0` | [`friedhof.c`](../../../../src/Develop/DieGildeAddOn/windows/friedhof.c) |
 
 ## Notes
 

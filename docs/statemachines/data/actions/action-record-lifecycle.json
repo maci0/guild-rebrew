@@ -454,13 +454,13 @@
       "to": "cancelled",
       "guard": "action_state < 0",
       "doc": "The record is cancelled but this kind's handler did not free it in this call. A few handlers ignore negative states; their records stay until something else frees them.",
-      "src": "he_RunDueActions:?"
+      "src": "he_RunDueActions:12"
     },
     {
       "from": "handler",
       "to": "scheduled",
       "doc": "The handler did one step and left the action alive, normally with a new due time or a pending SetHE command.",
-      "src": "he_RunDueActions:?"
+      "src": "he_RunDueActions:12"
     },
     {
       "from": "scheduled",

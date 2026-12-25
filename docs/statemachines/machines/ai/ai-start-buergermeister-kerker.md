@@ -123,7 +123,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartBuergermeisterKerker` | C source | RELOC | GOLDTL `0x0049dd90` | [`ai_StartBuergermeisterKerker.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartBuergermeisterKerker.c) |
+| `ai_StartBuergermeisterKerker` | C source | RELOC | GOLDTL `0x0049dd90` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 

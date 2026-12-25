@@ -80,9 +80,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_UpdateAmbientAnimals` | C source | RELOC | GOLDTL `0x004bbd70` | [`gm_UpdateAmbientAnimals.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateAmbientAnimals.c) |
-| `gm_AllocAmbientAnimalSlot` | C source | RELOC | GOLDTL `0x004bc010` | [`gm_AllocAmbientAnimalSlot.c`](../../../../src/Develop/DieGildeAddOn/game/gm_AllocAmbientAnimalSlot.c) |
-| `gm_DestroyAmbientAnimal` | C source | RELOC | GOLDTL `0x004bc060` | [`gm_DestroyAmbientAnimal.c`](../../../../src/Develop/DieGildeAddOn/game/gm_DestroyAmbientAnimal.c) |
+| `gm_UpdateAmbientAnimals` | C source | RELOC | GOLDTL `0x004bbd70` | [`animals.c`](../../../../src/Develop/DieGildeAddOn/auxillary/animals.c) |
+| `gm_AllocAmbientAnimalSlot` | C source | RELOC | GOLDTL `0x004bc010` | [`animals.c`](../../../../src/Develop/DieGildeAddOn/auxillary/animals.c) |
+| `gm_DestroyAmbientAnimal` | C source | RELOC | GOLDTL `0x004bc060` | [`animals.c`](../../../../src/Develop/DieGildeAddOn/auxillary/animals.c) |
 
 ## Notes
 

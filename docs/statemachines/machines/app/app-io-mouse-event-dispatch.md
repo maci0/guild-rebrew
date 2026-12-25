@@ -103,8 +103,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `io_PollMouseInput` | C source | RELOC | GOLDTL `0x00411fe0` | [`io_PollMouseInput.c`](../../../../src/Develop/DieGildeAddOn/game/io_PollMouseInput.c) |
-| `io_SwapMouseButtons` | C source | RELOC | GOLDTL `0x00411f90` | [`io_SwapMouseButtons.c`](../../../../src/Develop/DieGildeAddOn/game/io_SwapMouseButtons.c) |
+| `io_PollMouseInput` | C source | RELOC | GOLDTL `0x00411fe0` | [`control.c`](../../../../src/Develop/Units/control/control.c) |
+| `io_SwapMouseButtons` | C source | RELOC | GOLDTL `0x00411f90` | [`control.c`](../../../../src/Develop/Units/control/control.c) |
 
 ## Notes
 

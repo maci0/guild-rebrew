@@ -81,21 +81,21 @@ stateDiagram-v2
 | 4 | busy == 0? | automatic |  | Residence and object 0x14? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartSabotieren:19` |
 | 5 | Residence and object 0x14? | automatic | `!has_home && !kind3` | Delegate to sub-method | Empty request, request code 1. |  |  | `ai_StartSabotieren:26` |
 | 6 | Residence and object 0x14? | automatic | `kind3 && !flag_2` | Rejected (returns 0) | A kind 3 entity without mask 2 at +0x1e8 cannot sabotage. | returns `0` |  | `ai_StartSabotieren:35` |
-| 7 | Residence and object 0x14? | automatic | `!kind3 && !has_0x14` | Delegate to sub-method | Buy request {type 2, object 0x14, 1, f 0.22} for {type 4, residence id, 1}, request code 1. |  | `gm_QueryEntities` | `ai_StartSabotieren:46` |
-| 8 | Residence and object 0x14? | automatic |  | Law 0x18 deterrent roll? | The actor is equipped. The law is consulted. |  | `gm_GetLawEntry` | `ai_StartSabotieren:53` |
-| 9 | Delegate to sub-method | automatic | `sub_ret != 0` | Selected (returns 0x17 or sub-method id) | The character first gets what it lacks: a residence, object 0x14 or, after a failed skill roll, a preparation for the sabotage. The records are copied at ai_StartSabotieren:28,48,96. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartSabotieren:27` |
+| 7 | Residence and object 0x14? | automatic | `!kind3 && !has_0x14` | Delegate to sub-method | Buy request {type 2, object 0x14, 1, f 0.22} for {type 4, residence id, 1}, request code 1. |  | `gm_QueryEntities` | `ai_StartSabotieren:49` |
+| 8 | Residence and object 0x14? | automatic |  | Law 0x18 deterrent roll? | The actor is equipped. The law is consulted. |  | `gm_GetLawEntry` | `ai_StartSabotieren:56` |
+| 9 | Delegate to sub-method | automatic | `sub_ret != 0` | Selected (returns 0x17 or sub-method id) | The character first gets what it lacks: a residence, object 0x14 or, after a failed skill roll, a preparation for the sabotage. The records are copied at ai_StartSabotieren:28,51,99. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartSabotieren:27` |
 | 10 | Delegate to sub-method | automatic |  | Rejected (returns 0) | No method can provide the prerequisite right now, so the plan is dropped for this turn. | returns `0` |  | `ai_StartSabotieren:31` |
-| 11 | Law 0x18 deterrent roll? | automatic | `law6 != 0 && rnd4 == 0 && !feud` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_RandomMod` | `ai_StartSabotieren:54` |
-| 12 | Law 0x18 deterrent roll? | automatic |  | Incoming request empty? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartSabotieren:54` |
-| 13 | Incoming request empty? | automatic | `out1_kind != 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartSabotieren:57` |
-| 14 | Incoming request empty? | automatic |  | Target building? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartSabotieren:57` |
-| 15 | Target building? | automatic | `!target_ok` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `ai_FindEntityInFavorRange` `gm_ResolveEntityById` `he_HasNoActiveAction0x88` | `ai_StartSabotieren:65` |
-| 16 | Target building? | automatic |  | Cost within 44% of treasury? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartSabotieren:65` |
-| 17 | Cost within 44% of treasury? | automatic | `treasury * 44 / 100 < cost` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_CalculateGebaeudeValue` `gm_CalcPersonWealth` `gm_CheckPrivilege` | `ai_StartSabotieren:85` |
-| 18 | Cost within 44% of treasury? | automatic |  | Skill roll | This test is passed and the evaluation moves on to the next question. |  | `gm_CalcSkillDuelScore` `gm_RandomFloat01` | `ai_StartSabotieren:86` |
-| 19 | Skill roll | automatic | `!roll_ok` | Delegate to sub-method | Request {type 0xe, a 2, b 1, f 0}, request code 0. |  |  | `ai_StartSabotieren:94` |
-| 20 | Skill roll | automatic | `!unblocked` | Rejected (returns 0) | Another event or action already affects the target, so sabotage is pointless now. | returns `0` | `he_HasNoActiveEvent04b` `he_HasNoActiveAction0x2e` `he_HasNoActiveAction0x62` `he_HasNoActiveAction0x88` | `ai_StartSabotieren:101` |
-| 21 | Skill roll | automatic |  | Selected (returns 0x17 or sub-method id) | The character will have the rival's building sabotaged. out1 = {type 4, building id, 1, d cost, f law6 * 2 + 1}. | `ret = 0x17`<br>returns `0x17` |  | `ai_StartSabotieren:115` |
+| 11 | Law 0x18 deterrent roll? | automatic | `law6 != 0 && rnd4 == 0 && !feud` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_RandomMod` | `ai_StartSabotieren:57` |
+| 12 | Law 0x18 deterrent roll? | automatic |  | Incoming request empty? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartSabotieren:57` |
+| 13 | Incoming request empty? | automatic | `out1_kind != 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartSabotieren:60` |
+| 14 | Incoming request empty? | automatic |  | Target building? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartSabotieren:60` |
+| 15 | Target building? | automatic | `!target_ok` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `ai_FindEntityInFavorRange` `gm_ResolveEntityById` `he_HasNoActiveAction0x88` | `ai_StartSabotieren:68` |
+| 16 | Target building? | automatic |  | Cost within 44% of treasury? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartSabotieren:68` |
+| 17 | Cost within 44% of treasury? | automatic | `treasury * 44 / 100 < cost` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_CalculateGebaeudeValue` `gm_CalcPersonWealth` `gm_CheckPrivilege` | `ai_StartSabotieren:88` |
+| 18 | Cost within 44% of treasury? | automatic |  | Skill roll | This test is passed and the evaluation moves on to the next question. |  | `gm_CalcSkillDuelScore` `gm_RandomFloat01` | `ai_StartSabotieren:89` |
+| 19 | Skill roll | automatic | `!roll_ok` | Delegate to sub-method | Request {type 0xe, a 2, b 1, f 0}, request code 0. |  |  | `ai_StartSabotieren:97` |
+| 20 | Skill roll | automatic | `!unblocked` | Rejected (returns 0) | Another event or action already affects the target, so sabotage is pointless now. | returns `0` | `he_HasNoActiveEvent04b` `he_HasNoActiveAction0x2e` `he_HasNoActiveAction0x62` `he_HasNoActiveAction0x88` | `ai_StartSabotieren:104` |
+| 21 | Skill roll | automatic |  | Selected (returns 0x17 or sub-method id) | The character will have the rival's building sabotaged. out1 = {type 4, building id, 1, d cost, f law6 * 2 + 1}. | `ret = 0x17`<br>returns `0x17` |  | `ai_StartSabotieren:118` |
 
 ## Events
 
@@ -128,7 +128,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartSabotieren` | C source | RELOC | GOLDTL `0x00499090` | [`ai_StartSabotieren.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartSabotieren.c) |
+| `ai_StartSabotieren` | C source | RELOC | GOLDTL `0x00499090` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 

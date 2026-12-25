@@ -75,8 +75,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunSuchen` | C source | RELOC | GOLDTL `0x005727f0` | [`he_RunSuchen.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunSuchen.c) |
-| `he_StartSuchen` | C source | RELOC | GOLDTL `0x00572780` | [`he_StartSuchen.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartSuchen.c) |
+| `he_RunSuchen` | C source | RELOC | GOLDTL `0x005727f0` | [`he_core.c`](../../../../src/Develop/DieGildeAddOn/messages/he_core.c) |
+| `he_StartSuchen` | C source | RELOC | GOLDTL `0x00572780` | [`he_core.c`](../../../../src/Develop/DieGildeAddOn/messages/he_core.c) |
 
 ## Notes
 

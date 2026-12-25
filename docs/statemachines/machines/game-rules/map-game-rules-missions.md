@@ -71,9 +71,9 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `gm_DispatchDebugMode` | C source | RELOC | GOLDTL `0x005365d0` | [`gm_DispatchDebugMode.c`](../../../../src/Develop/DieGildeAddOn/game/gm_DispatchDebugMode.c) |
-| `gm_CheckMissionCondition` | C source | RELOC | GOLDTL `0x004b5070` | [`gm_CheckMissionCondition.c`](../../../../src/Develop/DieGildeAddOn/game/gm_CheckMissionCondition.c) |
-| `gm_IncrementMissionActionCount` | C source | RELOC | GOLDTL `0x004b4650` | [`gm_IncrementMissionActionCount.c`](../../../../src/Develop/DieGildeAddOn/game/gm_IncrementMissionActionCount.c) |
-| `AttachAnim` | C source | RELOC | GOLDTL `0x0040ed40` | [`AttachAnim.c`](../../../../src/Develop/DieGildeAddOn/game/AttachAnim.c) |
+| `gm_CheckMissionCondition` | C source | RELOC | GOLDTL `0x004b5070` | [`gm_mission.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_mission.c) |
+| `gm_IncrementMissionActionCount` | C source | RELOC | GOLDTL `0x004b4650` | [`gm_mission.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_mission.c) |
+| `AttachAnim` | C source | RELOC | GOLDTL `0x0040ed40` | [`cmd_d3.c`](../../../../src/Develop/Units/cmd/cmd_d3.c) |
 
 ## Sub-machines
 

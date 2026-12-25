@@ -83,7 +83,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_EvalBlackjackAction` | C source | RELOC | GOLDTL `0x00492e50` | [`ai_EvalBlackjackAction.c`](../../../../src/Develop/DieGildeAddOn/game/ai_EvalBlackjackAction.c) |
+| `ai_EvalBlackjackAction` | C source | RELOC | GOLDTL `0x00492e50` | [`ai_entscheidungen.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c) |
 
 ## Notes
 

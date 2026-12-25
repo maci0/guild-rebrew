@@ -113,7 +113,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartBildungBeruf` | native disassembly | RELOC | GOLDTL `0x00495fe0` | [`ai_StartBildungBeruf.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartBildungBeruf.c) |
+| `ai_StartBildungBeruf` | native disassembly | RELOC | GOLDTL `0x00495fe0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 

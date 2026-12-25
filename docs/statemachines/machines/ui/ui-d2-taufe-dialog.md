@@ -66,7 +66,7 @@ stateDiagram-v2
 | 5 | Own church: offer to flip confession | pick-yes | `canPay` | Confirmation message box | The price is paid to nobody (transfer target -1). Also writes the new confession to the entities in ref_table[3..7] and posts text 0x1978 to every other record of type 6 or 7. | `confession = 1 - confession`<br>`textId = 0x1979` | `cm_RequestTransferCurrencyNoKill` `cm_RequestChangeAttribute` `he_PostEntityMessage` `d2_ShowModalMessageBox` | `d2_RunTaufeDialog:49` |
 | 6 | Foreign church: offer to convert | pick-yes | `canPay` | Confirmation message box | The price goes to the owner. An owner of type 6 or 7 gets message 0x1974. | `confession = ownerConfession`<br>`textId = 0x1973` | `cm_RequestTransferCurrencyNoKill` `cm_RequestChangeAttribute` `he_PostEntityMessage` `d2_ShowModalMessageBox` | `d2_RunTaufeDialog:118` |
 | 7 | Own church: offer to flip confession | pick-no |  | Form destroyed | The player declines. The dialog closes without doing anything. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunTaufeDialog:79` |
-| 8 | Foreign church: offer to convert | pick-no |  | Form destroyed | The player declines. The dialog closes without doing anything. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunTaufeDialog:136` |
+| 8 | Foreign church: offer to convert | pick-no |  | Form destroyed | The player declines. The dialog closes without doing anything. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunTaufeDialog:137` |
 | 9 | Own church: offer to flip confession | rmb |  | Form destroyed | The player right clicks to back out. The dialog closes and nothing is sent or changed. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunTaufeDialog:40` |
 | 10 | Foreign church: offer to convert | rmb |  | Form destroyed | The player right clicks to back out. The dialog closes and nothing is sent or changed. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunTaufeDialog:109` |
 | 11 | Confirmation message box | ok |  | Form destroyed | The player closes the confirmation and leaves the church dialog. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunTaufeDialog:75` |
@@ -98,7 +98,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunTaufeDialog` | C source | RELOC | GOLDTL `0x005ab810` | [`d2_RunTaufeDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunTaufeDialog.c) |
+| `d2_RunTaufeDialog` | C source | RELOC | GOLDTL `0x005ab810` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Notes
 

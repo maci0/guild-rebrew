@@ -68,7 +68,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Created | start | `suspended` | Created | The record is created on hold, so no sermon cycle is set up. What sets the hold flag was not traced. |  |  | `he_AllocPredigt:7` |
 | 1 | Created | start | `!building_found` | -1 / -2 Ended | The church building does not exist, so the sermon cycle ends before it begins. |  | `gm_ResolveEntityById` `cm_SendSetHE` | `he_AllocPredigt:16` |
-| 2 | Created | start |  | 0 Morning check | Due the next day at 7. Creates the sermon object when the church has none. cm_SendSetHE(0). |  | `gm_AddTime` `gm_QueryEntities` `cm_RequestAllocThemaPredigt` `cm_SendSetHE` | `he_AllocPredigt:26` |
+| 2 | Created | start |  | 0 Morning check | Due the next day at 7. Creates the sermon object when the church has none. cm_SendSetHE(0). |  | `gm_AddTime` `gm_QueryEntities` `cm_RequestAllocThemaPredigt` `cm_SendSetHE` | `he_AllocPredigt:27` |
 | 3 | 0 Morning check | tick | `suspended \|\| cmd_pending` | 0 Morning check | Gate at 0x0054a6cc (flag) and 0x0054a6e2 (command status). |  |  | `0x0054a6cc` |
 | 4 | 1 Sermon starts | tick | `suspended \|\| cmd_pending` | 1 Sermon starts | Gate at 0x0054a6cc (flag) and 0x0054a6e2 (command status). |  |  | `0x0054a6cc` |
 | 5 | 2 Sermon ends | tick | `suspended \|\| cmd_pending` | 2 Sermon ends | Gate at 0x0054a6cc (flag) and 0x0054a6e2 (command status). |  |  | `0x0054a6cc` |
@@ -118,8 +118,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunPredigt` | C source | RELOC | GOLDTL `0x0054a6a0` | [`he_RunPredigt.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunPredigt.c) |
-| `he_AllocPredigt` | C source | RELOC | GOLDTL `0x0054a5a0` | [`he_AllocPredigt.c`](../../../../src/Develop/DieGildeAddOn/game/he_AllocPredigt.c) |
+| `he_RunPredigt` | C source | RELOC | GOLDTL `0x0054a6a0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_AllocPredigt` | C source | RELOC | GOLDTL `0x0054a5a0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes
 

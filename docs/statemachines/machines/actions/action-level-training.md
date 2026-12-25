@@ -53,8 +53,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Created | start | `duplicate` | -1 / -2 Ended | Another level training of this house exists: cm_SendSetHE(-1). |  | `he_StartHandlungSearch` `cm_SendSetHE` | `he_AllocLevelTraining:9` |
-| 1 | Created | start | `!duplicate` | 0 Training sessions | The character starts a new job level training; the session counter begins at zero. | `sessions = 0` | `cm_SendSetHE` | `he_AllocLevelTraining:14` |
+| 0 | Created | start | `duplicate` | -1 / -2 Ended | Another level training of this house exists: cm_SendSetHE(-1). |  | `he_StartHandlungSearch` `cm_SendSetHE` | `he_AllocLevelTraining:10` |
+| 1 | Created | start | `!duplicate` | 0 Training sessions | The character starts a new job level training; the session counter begins at zero. | `sessions = 0` | `cm_SendSetHE` | `he_AllocLevelTraining:15` |
 | 2 | 0 Training sessions | tick | `suspended \|\| cmd_pending` | 0 Training sessions | Gate: suspended or command not finished. |  |  | `he_RunLevelTraining:15` |
 | 3 | 1 Apply level | tick | `suspended \|\| cmd_pending` | 1 Apply level | Gate: suspended or command not finished. |  |  | `he_RunLevelTraining:15` |
 | 4 | 0 Training sessions | tick | `!payer_found` | -1 / -2 Ended | The person who pays no longer exists, so the training is called off: due time = now, cm_SendSetHE(-1). |  | `gm_LookupEntityRecordById` `cm_SendSetHE` | `he_RunLevelTraining:51` |
@@ -90,8 +90,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunLevelTraining` | C source | RELOC | GOLDTL `0x005516e0` | [`he_RunLevelTraining.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunLevelTraining.c) |
-| `he_AllocLevelTraining` | C source | RELOC | GOLDTL `0x00551650` | [`he_AllocLevelTraining.c`](../../../../src/Develop/DieGildeAddOn/game/he_AllocLevelTraining.c) |
+| `he_RunLevelTraining` | C source | RELOC | GOLDTL `0x005516e0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_AllocLevelTraining` | C source | RELOC | GOLDTL `0x00551650` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes
 

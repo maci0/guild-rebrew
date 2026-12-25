@@ -86,7 +86,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunProduktion` | native disassembly | RELOC | GOLDTL `0x00571870` | [`he_RunProduktion.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunProduktion.c) |
+| `he_RunProduktion` | native disassembly | RELOC | GOLDTL `0x00571870` | [`he_core.c`](../../../../src/Develop/DieGildeAddOn/messages/he_core.c) |
 
 ## Notes
 

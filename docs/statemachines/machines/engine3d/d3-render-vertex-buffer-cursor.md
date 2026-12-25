@@ -65,9 +65,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_InitRenderVertexBuffer` | C source | RELOC | GOLDDETL `0x00447b30` | [`d3_InitRenderVertexBuffer.c`](../../../../src/Develop/Units/d3/d3_InitRenderVertexBuffer.c) |
-| `d3_AllocRenderVertexBuffer` | C source | RELOC | GOLDTL `0x00452360` | [`d3_AllocRenderVertexBuffer.c`](../../../../src/Develop/Units/d3/d3_AllocRenderVertexBuffer.c) |
-| `d3_UpdateAndRenderEffect` | native disassembly | RELOC | GOLDTL `0x00452740` | [`d3_UpdateAndRenderEffect.c`](../../../../src/Develop/Units/d3/d3_UpdateAndRenderEffect.c) |
+| `d3_InitRenderVertexBuffer` | C source | RELOC | GOLDDETL `0x00447b30` | [`d3_particle.c`](../../../../src/Develop/Units/d3/d3_particle.c) |
+| `d3_AllocRenderVertexBuffer` | C source | RELOC | GOLDTL `0x00452360` | [`d3_particle.c`](../../../../src/Develop/Units/d3/d3_particle.c) |
+| `d3_UpdateAndRenderEffect` | native disassembly | RELOC | GOLDTL `0x00452740` | [`d3_particle.c`](../../../../src/Develop/Units/d3/d3_particle.c) |
 
 ## Notes
 

@@ -77,9 +77,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunCountdownAction` | C source | RELOC | GOLDTL `0x0055a860` | [`he_RunCountdownAction.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunCountdownAction.c) |
-| `he_StartCountdownAction` | C source | RELOC | GOLDTL `0x0055a820` | [`he_StartCountdownAction.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartCountdownAction.c) |
-| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he_CancelInvalidBuildingAction.c`](../../../../src/Develop/DieGildeAddOn/game/he_CancelInvalidBuildingAction.c) |
+| `he_RunCountdownAction` | C source | RELOC | GOLDTL `0x0055a860` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_StartCountdownAction` | C source | RELOC | GOLDTL `0x0055a820` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 | `cm_ExSetHE` | C source | RELOC | GOLDTL `0x004c9340` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes

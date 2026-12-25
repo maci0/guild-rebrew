@@ -105,8 +105,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartWohnsitzKaufen` | native disassembly | RELOC | GOLDTL `0x00497990` | [`ai_wohnsitz_kaufen.c`](../../../../src/Develop/DieGildeAddOn/game/ai_wohnsitz_kaufen.c) |
-| `ai_RunWohnsitzKaufen` | C source | RELOC | GOLDTL `0x00497e60` | [`ai_wohnsitz_kaufen.c`](../../../../src/Develop/DieGildeAddOn/game/ai_wohnsitz_kaufen.c) |
+| `ai_StartWohnsitzKaufen` | native disassembly | RELOC | GOLDTL `0x00497990` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `ai_RunWohnsitzKaufen` | C source | RELOC | GOLDTL `0x00497e60` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 

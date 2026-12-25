@@ -69,10 +69,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunQueuedActions` | C source | RELOC | GOLDTL `0x00546d90` | [`he_RunQueuedActions.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunQueuedActions.c) |
-| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he_CancelInvalidBuildingAction.c`](../../../../src/Develop/DieGildeAddOn/game/he_CancelInvalidBuildingAction.c) |
+| `he_RunQueuedActions` | C source | RELOC | GOLDTL `0x00546d90` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
+| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 
 ## Notes
 
-- he_ActiveActions is filled by he_CreateEventFromRequest (he_CreateEventFromRequest:48) and cleared by he_FreeAction (he_FreeAction:26); both belong to other machines of this slice.
+- he_ActiveActions is filled by he_CreateEventFromRequest (he_CreateEventFromRequest:49) and cleared by he_FreeAction (he_FreeAction:26); both belong to other machines of this slice.
 - Addresses: GOLD 0x0053f050, GOLDDE 0x0053edf0, GOLDTL 0x00546d90 and GOLDDETL 0x0052d410, 71 bytes each.

@@ -59,7 +59,7 @@ stateDiagram-v2
 | 6 | Room menu running | menu-returns | `visited_cleared` | Between rooms | The player chose to leave: room scripts are stopped, the scene is cleaned up and the dialog loop is asked to close. | `inside = 0` | `evt_RequestScriptExit` `d3_CleanupBuildingScene` `d3_DeinitUniverse` | `gm_RunGebaeudeVisit:279` |
 | 7 | Room menu running | menu-returns |  | Between rooms | The player went to another room: gm_ChangeBuildingRoom stored the new room type in building +0x29, closed the menu and played the RaumWechseln sound; then room scripts are stopped and the scene is cleaned up. |  | `gm_ChangeBuildingRoom` `evt_RequestScriptExit` `d3_CleanupBuildingScene` | `gm_RunGebaeudeVisit:276` |
 | 8 | Between rooms | frame | `loop_alive` | Find the current room | The visit continues with the next room. |  |  | `gm_RunGebaeudeVisit:283` |
-| 9 | Between rooms | frame |  | In the city | The visit ends: the city scene and the saved camera are restored and the leaving sound plays. | `inside = 0`<br>`door_sound = 3` | `sv_ResetSelectionState` `sv_ClearObjectSelection` `d3snd_FreeObjectSoundBanks` `d3_SelectSceneContext` `d3_ResetWorldSceneState` `sb_PlayVoice` | `gm_RunGebaeudeVisit:302` |
+| 9 | Between rooms | frame |  | In the city | The visit ends: the city scene and the saved camera are restored and the leaving sound plays. | `inside = 0`<br>`door_sound = 3` | `sv_ResetSelectionState` `sv_ClearObjectSelection` `d3snd_FreeObjectSoundBanks` `d3_SelectSceneContext` `d3_ResetWorldSceneState` `sb_PlayVoice` | `gm_RunGebaeudeVisit:303` |
 
 ## Events
 
@@ -86,8 +86,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_RunGebaeudeVisit` | C source | RELOC | GOLDTL `0x005a76b0` | [`gm_RunGebaeudeVisit.c`](../../../../src/Develop/DieGildeAddOn/game/gm_RunGebaeudeVisit.c) |
-| `gm_ChangeBuildingRoom` | C source | RELOC | GOLDTL `0x005a7320` | [`gm_ChangeBuildingRoom.c`](../../../../src/Develop/DieGildeAddOn/game/gm_ChangeBuildingRoom.c) |
+| `gm_RunGebaeudeVisit` | C source | RELOC | GOLDTL `0x005a76b0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `gm_ChangeBuildingRoom` | C source | RELOC | GOLDTL `0x005a7320` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Sub-machines
 

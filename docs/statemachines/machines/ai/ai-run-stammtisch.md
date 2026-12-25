@@ -70,7 +70,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_RunStammtisch` | C source | RELOC | GOLDTL `0x0049f5c0` | [`ai_RunStammtisch.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RunStammtisch.c) |
+| `ai_RunStammtisch` | C source | RELOC | GOLDTL `0x0049f5c0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 

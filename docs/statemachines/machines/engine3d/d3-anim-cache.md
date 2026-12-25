@@ -89,7 +89,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `d3_ReleaseAnim` | C source | RELOC | GOLDTL `0x00434760` | [`d3_ReleaseAnim.c`](../../../../src/Develop/Units/d3/d3_ReleaseAnim.c) |
 | `d3_ReleaseUnusedAnimations` | C source | RELOC | GOLDTL `0x004348f0` | [`d3_ReleaseUnusedAnimations.c`](../../../../src/Develop/Units/d3/d3_ReleaseUnusedAnimations.c) |
-| `d3_LoadAndRegisterBinaryAnim` | C source | RELOC | GOLDTL `0x00418b40` | [`d3_LoadAndRegisterBinaryAnim.c`](../../../../src/Develop/Units/d3/d3_LoadAndRegisterBinaryAnim.c) |
+| `d3_LoadAndRegisterBinaryAnim` | C source | RELOC | GOLDTL `0x00418b40` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
 | `d3_AttachAnimationToContext` | C source | RELOC | GOLDTL `0x00434970` | [`d3_anim_frames.c`](../../../../src/Develop/Units/d3/d3_anim_frames.c) |
 
 ## Notes

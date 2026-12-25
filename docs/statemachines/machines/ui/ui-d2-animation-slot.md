@@ -80,7 +80,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_UpdateAnimations` | C source | RELOC | GOLDTL `0x0047a090` | [`d2_UpdateAnimations.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateAnimations.c) |
+| `d2_UpdateAnimations` | C source | RELOC | GOLDTL `0x0047a090` | [`shp.c`](../../../../src/Develop/Units/d2.v1/shp.c) |
 
 ## Notes
 

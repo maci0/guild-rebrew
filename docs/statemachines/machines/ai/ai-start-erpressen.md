@@ -73,7 +73,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartErpressen` | C source | RELOC | GOLDTL `0x0049d0d0` | [`ai_StartErpressen.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartErpressen.c) |
+| `ai_StartErpressen` | C source | RELOC | GOLDTL `0x0049d0d0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 

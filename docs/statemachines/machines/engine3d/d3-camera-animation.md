@@ -45,9 +45,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Player control | start-anim |  | Animation playing | A timed move to a target pose begins. Mask 8 of the animation byte +0x2d is set on the new record (d3_StartCameraAnimation:44); its meaning was not traced. | `animating = 1` | `d3_CreateObjectAnimation` | `d3_StartCameraAnimation:42` |
-| 1 | Animation playing | start-anim |  | Animation playing | A new move replaces the one that was playing. | `animating = 1` | `d3_CreateObjectAnimation` | `d3_StartCameraAnimation:42` |
-| 2 | Player control | start-flight | `waypoints_found` | Animation playing | A script starts a camera flight through a variable number of named waypoints (one key each), used for cutscenes and establishing shots. | `animating = 1`<br>`ret = 1` | `d3_FindSceneObject` `d3_CreateObjectAnimation` | `d3_StartCameraFlight:175` |
+| 0 | Player control | start-anim |  | Animation playing | A timed move to a target pose begins. Mask 8 of the animation byte +0x2d is set on the new record (d3_StartCameraAnimation:45); its meaning was not traced. | `animating = 1` | `d3_CreateObjectAnimation` | `d3_StartCameraAnimation:43` |
+| 1 | Animation playing | start-anim |  | Animation playing | A new move replaces the one that was playing. | `animating = 1` | `d3_CreateObjectAnimation` | `d3_StartCameraAnimation:43` |
+| 2 | Player control | start-flight | `waypoints_found` | Animation playing | A script starts a camera flight through a variable number of named waypoints (one key each), used for cutscenes and establishing shots. | `animating = 1`<br>`ret = 1` | `d3_FindSceneObject` `d3_CreateObjectAnimation` | `d3_StartCameraFlight:176` |
 | 3 | Player control | start-flight |  | Player control | A waypoint name does not exist in this scene, so the flight is refused and the script is told. | `ret = 0`<br>returns `0` |  | `d3_StartCameraFlight:133` |
 | 4 | Animation playing | start-flight |  | Animation playing | A flight is refused while another camera animation is still playing. | `ret = 0`<br>returns `0` |  | `d3_StartCameraFlight:34` |
 | 5 | Animation playing | frame | `finished` | Player control | The animation reached its last key. It is freed and the player gets the camera back. | `animating = 0` | `d3_FreeObjectAnimation` | `d3_UpdateCameraAnimAndSunRays:5` |
@@ -79,11 +79,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_StartCameraAnimation` | C source | RELOC | GOLDTL `0x00412900` | [`d3_StartCameraAnimation.c`](../../../../src/Develop/Units/d3/d3_StartCameraAnimation.c) |
-| `d3_StartCameraFlight` | C source | RELOC | GOLDTL `0x00414d20` | [`d3_StartCameraFlight.c`](../../../../src/Develop/Units/d3/d3_StartCameraFlight.c) |
-| `d3_UpdateCameraAnimAndSunRays` | C source | RELOC | GOLDTL `0x00413380` | [`d3_UpdateCameraAnimAndSunRays.c`](../../../../src/Develop/Units/d3/d3_UpdateCameraAnimAndSunRays.c) |
-| `d3_StopCameraFlight` | C source | RELOC | GOLD `0x0040eea0` | [`d3_StopCameraFlight.c`](../../../../src/Develop/Units/d3/d3_StopCameraFlight.c) |
-| `d3_RemoveCameraAnim` | C source | RELOC | GOLDTL `0x0040fdb0` | [`d3_RemoveCameraAnim.c`](../../../../src/Develop/Units/d3/d3_RemoveCameraAnim.c) |
+| `d3_StartCameraAnimation` | C source | RELOC | GOLDTL `0x00412900` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
+| `d3_StartCameraFlight` | C source | RELOC | GOLDTL `0x00414d20` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
+| `d3_UpdateCameraAnimAndSunRays` | C source | RELOC | GOLDTL `0x00413380` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
+| `d3_StopCameraFlight` | C source | RELOC | GOLD `0x0040eea0` | [`cmd_d3.c`](../../../../src/Develop/Units/cmd/cmd_d3.c) |
+| `d3_RemoveCameraAnim` | C source | RELOC | GOLDTL `0x0040fdb0` | [`cmd_d3.c`](../../../../src/Develop/Units/cmd/cmd_d3.c) |
 | `d3_UpdateCameraAtScreenEdges` | native disassembly | RELOC | GOLDTL `0x0052ae80` | [`d3_UpdateCameraAtScreenEdges.c`](../../../../src/Develop/Units/d3/d3_UpdateCameraAtScreenEdges.c) |
 
 ## Notes

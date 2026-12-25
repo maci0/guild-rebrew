@@ -62,7 +62,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_RunSabotieren` | C source | RELOC | GOLDTL `0x004994c0` | [`ai_RunSabotieren.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RunSabotieren.c) |
+| `ai_RunSabotieren` | C source | RELOC | GOLDTL `0x004994c0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 

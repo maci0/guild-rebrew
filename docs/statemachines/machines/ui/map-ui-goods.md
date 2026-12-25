@@ -56,8 +56,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_AddDisplayCounter` | C source | RELOC | GOLDTL `0x00473690` | [`d2_AddDisplayCounter.c`](../../../../src/Develop/Units/d2.v1/d2_AddDisplayCounter.c) |
-| `d2_PopulateInventoryGrid` | C source | RELOC | GOLDTL `0x005a5440` | [`d2_PopulateInventoryGrid.c`](../../../../src/Develop/Units/d2.v1/d2_PopulateInventoryGrid.c) |
+| `d2_AddDisplayCounter` | C source | RELOC | GOLDTL `0x00473690` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
+| `d2_PopulateInventoryGrid` | C source | RELOC | GOLDTL `0x005a5440` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Sub-machines
 

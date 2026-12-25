@@ -71,8 +71,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_PopulateInventoryGrid` | C source | RELOC | GOLDTL `0x005a5440` | [`d2_PopulateInventoryGrid.c`](../../../../src/Develop/Units/d2.v1/d2_PopulateInventoryGrid.c) |
-| `d2_LayoutEntityList` | C source | RELOC | GOLDTL `0x005a51c0` | [`d2_LayoutEntityList.c`](../../../../src/Develop/Units/d2.v1/d2_LayoutEntityList.c) |
+| `d2_PopulateInventoryGrid` | C source | RELOC | GOLDTL `0x005a5440` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_LayoutEntityList` | C source | RELOC | GOLDTL `0x005a51c0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Notes
 

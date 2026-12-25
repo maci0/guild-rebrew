@@ -86,11 +86,11 @@ stateDiagram-v2
 | 13 | Which object to buy? | automatic |  | Delegate: buy the object | High office: start at object 0x159. | `buy_from = 4` |  | `ai_StartUseObjectAnsehen:66` |
 | 14 | Delegate: buy the object | automatic | `sub_ret != 0` | Selected (returns 0x1c or sub-method id) | A purchase method takes the request and is returned in place of 0x1c. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartUseObjectAnsehen:79` |
 | 15 | Delegate: buy the object | automatic |  | Rejected (returns 0) | No method can buy the object now. | returns `0` | `ai_SelectBestMethod` | `ai_StartUseObjectAnsehen:84` |
-| 16 | Target by slot | automatic | `(idx == 9 \|\| idx == 10) && !person_found` | Rejected (returns 0) | Nobody of the wanted gender is liked enough. | returns `0` | `ai_SelectRankedCandidates` `gm_RandomMod` | `ai_StartUseObjectAnsehen:103` |
-| 17 | Target by slot | automatic | `idx == 9 \|\| idx == 10` | Selected (returns 0x1c or sub-method id) | The object is used on the chosen person. Slot 9 filters by the actor's gender byte, slot 10 by the opposite test (ai_StartUseObjectAnsehen:101,112). | `ret = 0x1c`<br>returns `0x1c` | `ai_SelectRankedCandidates` `gm_RandomMod` | `ai_StartUseObjectAnsehen:105` |
-| 18 | Target by slot | automatic | `idx == 8 && sub_ret != 0` | Selected (returns 0x1c or sub-method id) | Object 0x170 is offered to the method table with request code 3 and a method takes it. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartUseObjectAnsehen:121` |
-| 19 | Target by slot | automatic | `idx == 8` | Rejected (returns 0) | No method takes the use request for object 0x170. | returns `0` | `ai_SelectBestMethod` | `ai_StartUseObjectAnsehen:126` |
-| 20 | Target by slot | automatic |  | Selected (returns 0x1c or sub-method id) | The object is used on the actor itself. | `ret = 0x1c`<br>returns `0x1c` |  | `ai_StartUseObjectAnsehen:128` |
+| 16 | Target by slot | automatic | `(idx == 9 \|\| idx == 10) && !person_found` | Rejected (returns 0) | Nobody of the wanted gender is liked enough. | returns `0` | `ai_SelectRankedCandidates` `gm_RandomMod` | `ai_StartUseObjectAnsehen:110` |
+| 17 | Target by slot | automatic | `idx == 9 \|\| idx == 10` | Selected (returns 0x1c or sub-method id) | The object is used on the chosen person. Slot 9 filters by the actor's gender byte, slot 10 by the opposite test (ai_StartUseObjectAnsehen:101,119). | `ret = 0x1c`<br>returns `0x1c` | `ai_SelectRankedCandidates` `gm_RandomMod` | `ai_StartUseObjectAnsehen:112` |
+| 18 | Target by slot | automatic | `idx == 8 && sub_ret != 0` | Selected (returns 0x1c or sub-method id) | Object 0x170 is offered to the method table with request code 3 and a method takes it. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartUseObjectAnsehen:135` |
+| 19 | Target by slot | automatic | `idx == 8` | Rejected (returns 0) | No method takes the use request for object 0x170. | returns `0` | `ai_SelectBestMethod` | `ai_StartUseObjectAnsehen:140` |
+| 20 | Target by slot | automatic |  | Selected (returns 0x1c or sub-method id) | The object is used on the actor itself. | `ret = 0x1c`<br>returns `0x1c` |  | `ai_StartUseObjectAnsehen:142` |
 
 ## Events
 
@@ -119,7 +119,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartUseObjectAnsehen` | C source | RELOC | GOLDTL `0x0049a0c0` | [`ai_StartUseObjectAnsehen.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartUseObjectAnsehen.c) |
+| `ai_StartUseObjectAnsehen` | C source | RELOC | GOLDTL `0x0049a0c0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 

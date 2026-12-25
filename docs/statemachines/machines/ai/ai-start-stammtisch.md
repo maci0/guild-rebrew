@@ -112,7 +112,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartStammtisch` | C source | RELOC | GOLDTL `0x0049f290` | [`ai_StartStammtisch.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartStammtisch.c) |
+| `ai_StartStammtisch` | C source | RELOC | GOLDTL `0x0049f290` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 

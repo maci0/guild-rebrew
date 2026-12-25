@@ -64,7 +64,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_StepActionTimer` | C source | RELOC | GOLDTL `0x005504c0` | [`he_StepActionTimer.c`](../../../../src/Develop/DieGildeAddOn/game/he_StepActionTimer.c) |
+| `he_StepActionTimer` | C source | RELOC | GOLDTL `0x005504c0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes
 

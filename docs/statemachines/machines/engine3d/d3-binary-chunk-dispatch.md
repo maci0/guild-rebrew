@@ -68,9 +68,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_DispatchBinaryChunks` | C source | RELOC | GOLDTL `0x0044d7e0` | [`d3_DispatchBinaryChunks.c`](../../../../src/Develop/Units/d3/d3_DispatchBinaryChunks.c) |
-| `d3_AdvanceMatSlot` | C source | EXACT | GOLDTL `0x0044d8d0` | [`d3_AdvanceMatSlot.c`](../../../../src/Develop/Units/d3/d3_AdvanceMatSlot.c) |
-| `d3_FinalizeBinMeshSection` | C source | EXACT | GOLDTL `0x0044df20` | [`d3_FinalizeBinMeshSection.c`](../../../../src/Develop/Units/d3/d3_FinalizeBinMeshSection.c) |
+| `d3_DispatchBinaryChunks` | C source | RELOC | GOLDTL `0x0044d7e0` | [`d3_io_b.c`](../../../../src/Develop/Units/d3/d3_io_b.c) |
+| `d3_AdvanceMatSlot` | C source | EXACT | GOLDTL `0x0044d8d0` | [`d3_io_b.c`](../../../../src/Develop/Units/d3/d3_io_b.c) |
+| `d3_FinalizeBinMeshSection` | C source | EXACT | GOLDTL `0x0044df20` | [`d3_io_b.c`](../../../../src/Develop/Units/d3/d3_io_b.c) |
 
 ## Notes
 

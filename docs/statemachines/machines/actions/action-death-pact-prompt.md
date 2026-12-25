@@ -99,12 +99,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_HandleDeathPactPrompt` | C source | RELOC | GOLDTL `0x00579460` | [`he_HandleDeathPactPrompt.c`](../../../../src/Develop/DieGildeAddOn/game/he_HandleDeathPactPrompt.c) |
-| `he_StartDeathPactPrompt` | C source | RELOC | GOLDTL `0x00579320` | [`he_AcceptDeathPactPayment.c`](../../../../src/Develop/DieGildeAddOn/game/he_AcceptDeathPactPayment.c) |
-| `he_AcceptDeathPactPayment` | C source | RELOC | GOLDTL `0x00579390` | [`he_AcceptDeathPactPayment.c`](../../../../src/Develop/DieGildeAddOn/game/he_AcceptDeathPactPayment.c) |
-| `he_DeclineDeathPactPayment` | C source | RELOC | GOLDTL `0x00579410` | [`he_DeclineDeathPactPayment.c`](../../../../src/Develop/DieGildeAddOn/game/he_DeclineDeathPactPayment.c) |
-| `he_RunQueuedActions` | C source | RELOC | GOLDTL `0x00546d90` | [`he_RunQueuedActions.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunQueuedActions.c) |
-| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he_CancelInvalidBuildingAction.c`](../../../../src/Develop/DieGildeAddOn/game/he_CancelInvalidBuildingAction.c) |
+| `he_HandleDeathPactPrompt` | C source | RELOC | GOLDTL `0x00579460` | [`he_friedhof.c`](../../../../src/Develop/DieGildeAddOn/messages/he_friedhof.c) |
+| `he_StartDeathPactPrompt` | C source | RELOC | GOLDTL `0x00579320` | [`he_friedhof.c`](../../../../src/Develop/DieGildeAddOn/messages/he_friedhof.c) |
+| `he_AcceptDeathPactPayment` | C source | RELOC | GOLDTL `0x00579390` | [`he_friedhof.c`](../../../../src/Develop/DieGildeAddOn/messages/he_friedhof.c) |
+| `he_DeclineDeathPactPayment` | C source | RELOC | GOLDTL `0x00579410` | [`he_friedhof.c`](../../../../src/Develop/DieGildeAddOn/messages/he_friedhof.c) |
+| `he_RunQueuedActions` | C source | RELOC | GOLDTL `0x00546d90` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
+| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 
 ## Notes
 

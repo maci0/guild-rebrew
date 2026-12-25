@@ -56,14 +56,14 @@ stateDiagram-v2
 | 0 | any state | tick | `!building_found` | Freed | Building +0xb8 no longer resolves: detach every entity whose assigned action is this record and free. |  | `he_AssignActionSlot` `he_FreeAction` | `he_RunAbbau:17` |
 | 1 | 0 Created | tick |  | 1 Mining | First dispatch after creation: mining starts. |  |  | `he_RunAbbau:39` |
 | 2 | 1 Mining | tick | `workers == 0` | 2 No workers | The last worker was taken off the job. Mining pauses. |  |  | `he_RunAbbau:42` |
-| 3 | 1 Mining | tick | `due && work_left <= 1 && !deposit_found` | Freed | The batch is due but the deposit holds none of the ware. | `exhausted_msg = 1` | `io_FormatTextBuffer` `he_MessageBoxQuickjump` `he_AssignActionSlot` `he_FreeAction` | `he_RunAbbau:83` |
-| 4 | 1 Mining | tick | `due && work_left <= 1` | 1 Mining | Counter at or below zero: move min(prototype value_036, deposit quantity) units from +0xbc to +0xc0 and add value_022 to the counter. | `batches++`<br>`work_left = 3` | `cm_SendSellObjekt` `gm_AddTime` | `he_RunAbbau:114` |
-| 5 | 1 Mining | tick | `due` | 1 Mining | The miners work on the current batch; more workers, better equipment and happier workers make it go faster. f_b0 -= worked minutes * (f_18 + 2 * f_14) * (1 + tech effect / 100 + favor bonus). due_time advances 5 seconds per loop pass. | `work_left--` | `gm_CalcElapsedWorkMinutes` `gm_AddTime` | `he_RunAbbau:78` |
-| 6 | 1 Mining | tick |  | 1 Mining | The miners keep working. The next 5 second step is not due yet, so nothing is booked. |  |  | `he_RunAbbau:70` |
-| 7 | 2 No workers | tick | `workers > 0` | 1 Mining | A worker was assigned again. Mining resumes. |  |  | `he_RunAbbau:130` |
-| 8 | 2 No workers | tick |  | Freed | Nobody has taken up the work again, so the mining job is given up: the record is detached from all entities and freed. The node == 0 branch at he_RunAbbau:136 that would write -1 cannot run because he_RunAbbau:17 already returned. |  | `he_AssignActionSlot` `he_FreeAction` | `he_RunAbbau:139` |
+| 3 | 1 Mining | tick | `due && work_left <= 1 && !deposit_found` | Freed | The batch is due but the deposit holds none of the ware. | `exhausted_msg = 1` | `io_FormatTextBuffer` `he_MessageBoxQuickjump` `he_AssignActionSlot` `he_FreeAction` | `he_RunAbbau:84` |
+| 4 | 1 Mining | tick | `due && work_left <= 1` | 1 Mining | Counter at or below zero: move min(prototype value_036, deposit quantity) units from +0xbc to +0xc0 and add value_022 to the counter. | `batches++`<br>`work_left = 3` | `cm_SendSellObjekt` `gm_AddTime` | `he_RunAbbau:115` |
+| 5 | 1 Mining | tick | `due` | 1 Mining | The miners work on the current batch; more workers, better equipment and happier workers make it go faster. f_b0 -= worked minutes * (f_18 + 2 * f_14) * (1 + tech effect / 100 + favor bonus). due_time advances 5 seconds per loop pass. | `work_left--` | `gm_CalcElapsedWorkMinutes` `gm_AddTime` | `he_RunAbbau:79` |
+| 6 | 1 Mining | tick |  | 1 Mining | The miners keep working. The next 5 second step is not due yet, so nothing is booked. |  |  | `he_RunAbbau:71` |
+| 7 | 2 No workers | tick | `workers > 0` | 1 Mining | A worker was assigned again. Mining resumes. |  |  | `he_RunAbbau:131` |
+| 8 | 2 No workers | tick |  | Freed | Nobody has taken up the work again, so the mining job is given up: the record is detached from all entities and freed. The node == 0 branch at he_RunAbbau:137 that would write -1 cannot run because he_RunAbbau:17 already returned. |  | `he_AssignActionSlot` `he_FreeAction` | `he_RunAbbau:140` |
 | 9 | any state | cancel |  | -2 Owner invalid | The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x03 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction:41` |
-| 10 | -2 Owner invalid | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_AssignActionSlot` `he_FreeAction` | `he_RunAbbau:153` |
+| 10 | -2 Owner invalid | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_AssignActionSlot` `he_FreeAction` | `he_RunAbbau:154` |
 
 ## Events
 
@@ -88,13 +88,13 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunAbbau` | C source | RELOC | GOLDTL `0x00571240` | [`he_RunAbbau.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunAbbau.c) |
-| `he_StartAbbau` | C source | RELOC | GOLDTL `0x00571140` | [`he_StartAbbau.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartAbbau.c) |
-| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he_CancelInvalidBuildingAction.c`](../../../../src/Develop/DieGildeAddOn/game/he_CancelInvalidBuildingAction.c) |
+| `he_RunAbbau` | C source | RELOC | GOLDTL `0x00571240` | [`he_core.c`](../../../../src/Develop/DieGildeAddOn/messages/he_core.c) |
+| `he_StartAbbau` | C source | RELOC | GOLDTL `0x00571140` | [`he_core.c`](../../../../src/Develop/DieGildeAddOn/messages/he_core.c) |
+| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 
 ## Notes
 
 - The file header comment in he_RunAbbau describes a ball flight machine, not this body. The model follows the code.
-- State -1 is handled like -2 (he_RunAbbau:152) but has no reachable writer for this kind: he_RunAbbau:136 cannot run, and he_AssignActionSlot writes -1 directly only for kind 40 and sends it with cm_SendSetHE only for kinds 20, 21, 72, 73, 117, 140 and 161. It is left out of the state list.
+- State -1 is handled like -2 (he_RunAbbau:153) but has no reachable writer for this kind: he_RunAbbau:137 cannot run, and he_AssignActionSlot writes -1 directly only for kind 40 and sends it with cm_SendSetHE only for kinds 20, 21, 72, 73, 117, 140 and 161. It is left out of the state list.
 - Kind 3 is not in the kind list of he_CancelInvalidBuildingAction, so the cancel event fires only when the owner slot no longer matches or has type 0xf, not on health <= 0.
 - GOLD (0x00568e80) and GOLDDETL (0x005571f0) build from the same file.

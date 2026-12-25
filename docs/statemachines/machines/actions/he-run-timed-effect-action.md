@@ -89,7 +89,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunTimedEffectAction` | C source | RELOC | GOLDTL `0x00557fe0` | [`he_RunTimedEffectAction.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunTimedEffectAction.c) |
+| `he_RunTimedEffectAction` | C source | RELOC | GOLDTL `0x00557fe0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes
 

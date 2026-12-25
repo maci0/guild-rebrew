@@ -94,7 +94,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_UpdateDiceGameState` | C source | EXACT | GOLDTL `0x00493000` | [`gm_UpdateDiceGameState.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateDiceGameState.c) |
+| `gm_UpdateDiceGameState` | C source | EXACT | GOLDTL `0x00493000` | [`ai_entscheidungen.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c) |
 
 ## Sub-machines
 

@@ -81,7 +81,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_HandleTextInput` | C source | RELOC | GOLDTL `0x00474300` | [`d2_HandleTextInput.c`](../../../../src/Develop/Units/d2.v1/d2_HandleTextInput.c) |
+| `d2_HandleTextInput` | C source | RELOC | GOLDTL `0x00474300` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
 
 ## Notes
 

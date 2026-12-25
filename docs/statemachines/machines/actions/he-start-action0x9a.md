@@ -48,7 +48,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | create handler call | he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest:69). |
+| `create` | create handler call | he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest:70). |
 
 ## Variables
 
@@ -62,7 +62,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_StartAction0x9a` | C source | RELOC | GOLDTL `0x005776a0` | [`he_StartAction0x9a.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartAction0x9a.c) |
+| `he_StartAction0x9a` | C source | RELOC | GOLDTL `0x005776a0` | [`he_assassin.c`](../../../../src/Develop/DieGildeAddOn/messages/he_assassin.c) |
 
 ## Notes
 

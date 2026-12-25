@@ -105,7 +105,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunRohstoffsuchenDialog` | native disassembly | RELOC | GOLDTL `0x0058d5f0` | [`d2_RunRohstoffsuchenDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunRohstoffsuchenDialog.c) |
+| `d2_RunRohstoffsuchenDialog` | native disassembly | RELOC | GOLDTL `0x0058d5f0` | [`friedhof.c`](../../../../src/Develop/DieGildeAddOn/windows/friedhof.c) |
 
 ## Notes
 

@@ -62,7 +62,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_ShowWeinkellerDialog` | C source | RELOC | GOLDTL `0x005a06a0` | [`d2_ShowWeinkellerDialog.c`](../../../../src/Develop/Units/d2.v1/d2_ShowWeinkellerDialog.c) |
+| `d2_ShowWeinkellerDialog` | C source | RELOC | GOLDTL `0x005a06a0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Notes
 

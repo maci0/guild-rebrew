@@ -63,7 +63,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_RunCannonTower` | C source | RELOC | GOLDTL `0x0048e780` | [`ai_RunCannonTower.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RunCannonTower.c) |
+| `ai_RunCannonTower` | C source | RELOC | GOLDTL `0x0048e780` | [`ai_domizil.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_domizil.c) |
 
 ## Notes
 

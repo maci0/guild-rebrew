@@ -68,9 +68,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `nt_InitBroadcastSocket` | C source | RELOC | GOLDTL `0x00402220` | [`nt_InitBroadcastSocket.c`](../../../../src/Develop/Units/net/nt_InitBroadcastSocket.c) |
-| `nt_SendBroadcast` | C source | RELOC | GOLDTL `0x00402340` | [`nt_SendBroadcast.c`](../../../../src/Develop/Units/net/nt_SendBroadcast.c) |
-| `nt_CloseBroadcastSocket` | C source | RELOC | GOLDTL `0x00402320` | [`nt_CloseBroadcastSocket.c`](../../../../src/Develop/Units/net/nt_CloseBroadcastSocket.c) |
+| `nt_InitBroadcastSocket` | C source | RELOC | GOLDTL `0x00402220` | [`broadcast.c`](../../../../src/Develop/Units/net/broadcast.c) |
+| `nt_SendBroadcast` | C source | RELOC | GOLDTL `0x00402340` | [`broadcast.c`](../../../../src/Develop/Units/net/broadcast.c) |
+| `nt_CloseBroadcastSocket` | C source | RELOC | GOLDTL `0x00402320` | [`broadcast.c`](../../../../src/Develop/Units/net/broadcast.c) |
 | `SendBroadcastPacket` | C source | EXACT | SERVER `0x10001130` | [`broadcast.c`](../../../../src/Develop/Units/net/broadcast.c) |
 
 ## Notes

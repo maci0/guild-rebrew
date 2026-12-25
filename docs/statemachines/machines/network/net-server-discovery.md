@@ -100,7 +100,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `nt_ListenForServerAnnouncements` | C source | RELOC | GOLDTL `0x00402370` | [`nt_ListenForServerAnnouncements.c`](../../../../src/Develop/Units/net/nt_ListenForServerAnnouncements.c) |
+| `nt_ListenForServerAnnouncements` | C source | RELOC | GOLDTL `0x00402370` | [`broadcast.c`](../../../../src/Develop/Units/net/broadcast.c) |
 | `ServerMainThread` | C source | EXACT | SERVER `0x100093a0` | [`server.c`](../../../../src/Develop/DieGildeAddOnServer/server.c) |
 | `SendBroadcastPacket` | C source | EXACT | SERVER `0x10001130` | [`broadcast.c`](../../../../src/Develop/Units/net/broadcast.c) |
 

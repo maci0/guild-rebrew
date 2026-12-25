@@ -123,8 +123,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartZunftAufruhr` | C source | RELOC | GOLDTL `0x0049fad0` | [`ai_StartZunftAufruhr.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartZunftAufruhr.c) |
-| `ai_RunZunftAufruhr` | C source | RELOC | GOLDTL `0x0049fc30` | [`ai_RunZunftAufruhr.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RunZunftAufruhr.c) |
+| `ai_StartZunftAufruhr` | C source | RELOC | GOLDTL `0x0049fad0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `ai_RunZunftAufruhr` | C source | RELOC | GOLDTL `0x0049fc30` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 

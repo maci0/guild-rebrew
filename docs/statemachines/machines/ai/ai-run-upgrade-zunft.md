@@ -70,7 +70,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_RunUpgradeZunft` | C source | RELOC | GOLDTL `0x004a08a0` | [`ai_RunUpgradeZunft.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RunUpgradeZunft.c) |
+| `ai_RunUpgradeZunft` | C source | RELOC | GOLDTL `0x004a08a0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 

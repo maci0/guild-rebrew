@@ -80,10 +80,10 @@ stateDiagram-v2
 | 10 | Delegate: buy object 0x256 | automatic |  | Rejected (returns 0) | No method will buy the cannon object this turn, so the callback returns 0. | returns `0` | `ai_SelectBestMethod` | `ai_StartCannonTower:36` |
 | 11 | Tower slot registered? | automatic | `!slot_exists && !flag_31` | Rejected (returns 0) | The Domizil has no slot entry, so the callback asks the server to set mask 0x80000000 at +0x1e8 and to add the slot, and returns 0 this turn. | `slot_requested = 1`<br>returns `0` | `cm_RequestChangeBits` `cm_SendSlotAddNCta` | `ai_StartCannonTower:39` |
 | 12 | Tower slot registered? | automatic |  | Target found? | The tower is registered and ready. |  |  | `ai_StartCannonTower:44` |
-| 13 | Target found? | automatic | `!target_found` | Rejected (returns 0) | No building of another owner passed the filter and the favor test, or its id does not resolve, so the plan is dropped. | returns `0` | `ai_FindEntityInFavorRange` `gm_RandomMod` `gm_ResolveEntityById` | `ai_StartCannonTower:47` |
-| 14 | Target found? | automatic |  | Shot possible? | A target building is chosen. |  | `ai_FindEntityInFavorRange` `gm_RandomMod` `gm_ResolveEntityById` | `ai_StartCannonTower:47` |
-| 15 | Shot possible? | automatic | `!shot_ok` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_ComputeCannonShot` | `ai_StartCannonTower:54` |
-| 16 | Shot possible? | automatic |  | Selected (returns 0x42 or sub-method id) | The character will fire its cannon at the chosen building of another owner. first = {type 4, tower id}, second = {type 4, target building id}. | `ret = 0x42` | `gm_ComputeCannonShot` | `ai_StartCannonTower:57` |
+| 13 | Target found? | automatic | `!target_found` | Rejected (returns 0) | No building of another owner passed the filter and the favor test, or its id does not resolve, so the plan is dropped. | returns `0` | `ai_FindEntityInFavorRange` `gm_RandomMod` `gm_ResolveEntityById` | `ai_StartCannonTower:48` |
+| 14 | Target found? | automatic |  | Shot possible? | A target building is chosen. |  | `ai_FindEntityInFavorRange` `gm_RandomMod` `gm_ResolveEntityById` | `ai_StartCannonTower:48` |
+| 15 | Shot possible? | automatic | `!shot_ok` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_ComputeCannonShot` | `ai_StartCannonTower:55` |
+| 16 | Shot possible? | automatic |  | Selected (returns 0x42 or sub-method id) | The character will fire its cannon at the chosen building of another owner. first = {type 4, tower id}, second = {type 4, target building id}. | `ret = 0x42` | `gm_ComputeCannonShot` | `ai_StartCannonTower:58` |
 
 ## Events
 
@@ -111,7 +111,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartCannonTower` | C source | RELOC | GOLDTL `0x0048e5b0` | [`ai_StartCannonTower.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartCannonTower.c) |
+| `ai_StartCannonTower` | C source | RELOC | GOLDTL `0x0048e5b0` | [`ai_domizil.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_domizil.c) |
 
 ## Notes
 

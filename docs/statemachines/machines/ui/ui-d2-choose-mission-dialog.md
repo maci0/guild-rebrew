@@ -82,7 +82,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunChooseMissionDialog` | C source | RELOC | GOLDTL `0x004b41b0` | [`d2_RunChooseMissionDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunChooseMissionDialog.c) |
+| `d2_RunChooseMissionDialog` | C source | RELOC | GOLDTL `0x004b41b0` | [`gm_mission.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_mission.c) |
 
 ## Notes
 

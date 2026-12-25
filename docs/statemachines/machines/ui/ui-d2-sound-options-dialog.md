@@ -68,7 +68,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_ShowSoundOptions` | C source | RELOC | GOLDTL `0x005e3150` | [`d2_ShowSoundOptions.c`](../../../../src/Develop/Units/d2.v1/d2_ShowSoundOptions.c) |
+| `d2_ShowSoundOptions` | C source | RELOC | GOLDTL `0x005e3150` | [`options.c`](../../../../src/Develop/DieGildeAddOn/windows/options.c) |
 
 ## Notes
 

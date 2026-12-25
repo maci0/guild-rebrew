@@ -71,8 +71,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateNodeShadowMap` | C source | RELOC | GOLDTL `0x00457290` | [`d3_UpdateNodeShadowMap.c`](../../../../src/Develop/Units/d3/d3_UpdateNodeShadowMap.c) |
-| `d3_UpdateObjectShadowMaps` | C source | RELOC | GOLD `0x0045ca10` | [`d3_UpdateObjectShadowMaps.c`](../../../../src/Develop/Units/d3/d3_UpdateObjectShadowMaps.c) |
+| `d3_UpdateNodeShadowMap` | C source | RELOC | GOLDTL `0x00457290` | [`d3_shadow.c`](../../../../src/Develop/Units/d3/d3_shadow.c) |
+| `d3_UpdateObjectShadowMaps` | C source | RELOC | GOLD `0x0045ca10` | [`d3_shadow.c`](../../../../src/Develop/Units/d3/d3_shadow.c) |
 
 ## Sub-machines
 

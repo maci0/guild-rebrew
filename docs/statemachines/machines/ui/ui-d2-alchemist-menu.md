@@ -95,8 +95,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunAlchemistMenu` | C source | RELOC | GOLDTL `0x0058aad0` | [`d2_RunAlchemistMenu.c`](../../../../src/Develop/Units/d2.v1/d2_RunAlchemistMenu.c) |
-| `d2_RunAlchemistCreatureHud` | C source | RELOC | GOLDTL `0x0059f340` | [`d2_RunAlchemistCreatureHud.c`](../../../../src/Develop/Units/d2.v1/d2_RunAlchemistCreatureHud.c) |
+| `d2_RunAlchemistMenu` | C source | RELOC | GOLDTL `0x0058aad0` | [`domizil.c`](../../../../src/Develop/DieGildeAddOn/windows/domizil.c) |
+| `d2_RunAlchemistCreatureHud` | C source | RELOC | GOLDTL `0x0059f340` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Notes
 

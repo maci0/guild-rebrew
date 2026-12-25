@@ -79,7 +79,7 @@ stateDiagram-v2
 | `d3_InitUniverse` | C source | RELOC | GOLDTL `0x0043aa30` | [`d3_InitUniverse.c`](../../../../src/Develop/Units/d3/d3_InitUniverse.c) |
 | `d3_DeinitUniverse` | C source | RELOC | GOLD `0x0043db30` | [`d3_DeinitUniverse.c`](../../../../src/Develop/Units/d3/d3_DeinitUniverse.c) |
 | `d3_InitUniverse` | C source | RELOC | GOLD `0x0043deb0` | [`d3_InitUniverse.c`](../../../../src/Develop/Units/d3/d3_InitUniverse.c) |
-| `d3_ClearSceneState` | C source | RELOC | GOLDTL `0x00442e30` | [`d3_ClearSceneState.c`](../../../../src/Develop/Units/d3/d3_ClearSceneState.c) |
+| `d3_ClearSceneState` | C source | RELOC | GOLDTL `0x00442e30` | [`d3_interface.c`](../../../../src/Develop/Units/d3/d3_interface.c) |
 | `d3_DisposeSceneContext` | C source | RELOC | GOLDTL `0x004437a0` | [`d3_interface.c`](../../../../src/Develop/Units/d3/d3_interface.c) |
 
 ## Notes

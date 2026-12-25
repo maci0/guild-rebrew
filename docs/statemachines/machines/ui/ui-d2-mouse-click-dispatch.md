@@ -81,7 +81,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_ProcessMouseInput` | C source | RELOC | GOLDTL `0x00474e80` | [`d2_ProcessMouseInput.c`](../../../../src/Develop/Units/d2.v1/d2_ProcessMouseInput.c) |
+| `d2_ProcessMouseInput` | C source | RELOC | GOLDTL `0x00474e80` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
 
 ## Notes
 

@@ -88,8 +88,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunAhmRefineRecipe` | C source | RELOC | GOLDTL `0x00575e10` | [`he_RunAhmRefineRecipe.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunAhmRefineRecipe.c) |
-| `he_StartAhmRefineRecipe` | C source | RELOC | GOLDTL `0x00575cf0` | [`he_StartAhmRefineRecipe.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartAhmRefineRecipe.c) |
+| `he_RunAhmRefineRecipe` | C source | RELOC | GOLDTL `0x00575e10` | [`he_ahm.c`](../../../../src/Develop/DieGildeAddOn/messages/he_ahm.c) |
+| `he_StartAhmRefineRecipe` | C source | RELOC | GOLDTL `0x00575cf0` | [`he_ahm.c`](../../../../src/Develop/DieGildeAddOn/messages/he_ahm.c) |
 
 ## Notes
 

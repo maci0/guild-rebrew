@@ -69,10 +69,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_AcquireModel` | C source | RELOC | GOLDTL `0x0044c310` | [`d3_AcquireModel.c`](../../../../src/Develop/Units/d3/d3_AcquireModel.c) |
-| `d3_LoadCachedModel` | C source | RELOC | GOLDTL `0x0044c0e0` | [`d3_LoadCachedModel.c`](../../../../src/Develop/Units/d3/d3_LoadCachedModel.c) |
-| `d3_ReleaseAGFMesh` | C source | RELOC | GOLDTL `0x0044a120` | [`d3_ReleaseAGFMesh.c`](../../../../src/Develop/Units/d3/d3_ReleaseAGFMesh.c) |
-| `d3_AttachModelPart` | C source | RELOC | GOLDTL `0x00449ba0` | [`d3_AttachModelPart.c`](../../../../src/Develop/Units/d3/d3_AttachModelPart.c) |
+| `d3_AcquireModel` | C source | RELOC | GOLDTL `0x0044c310` | [`d3_io.c`](../../../../src/Develop/Units/d3/d3_io.c) |
+| `d3_LoadCachedModel` | C source | RELOC | GOLDTL `0x0044c0e0` | [`d3_io.c`](../../../../src/Develop/Units/d3/d3_io.c) |
+| `d3_ReleaseAGFMesh` | C source | RELOC | GOLDTL `0x0044a120` | [`d3_io.c`](../../../../src/Develop/Units/d3/d3_io.c) |
+| `d3_AttachModelPart` | C source | RELOC | GOLDTL `0x00449ba0` | [`d3_io.c`](../../../../src/Develop/Units/d3/d3_io.c) |
 
 ## Notes
 

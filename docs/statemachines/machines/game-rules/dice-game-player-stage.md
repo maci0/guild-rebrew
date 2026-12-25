@@ -89,10 +89,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_ExecuteDiceStage` | C source | RELOC | GOLDTL `0x00492d60` | [`gm_ExecuteDiceStage.c`](../../../../src/Develop/DieGildeAddOn/game/gm_ExecuteDiceStage.c) |
-| `gm_AdvanceDiceStage` | C source | RELOC | GOLDTL `0x00492990` | [`gm_AdvanceDiceStage.c`](../../../../src/Develop/DieGildeAddOn/game/gm_AdvanceDiceStage.c) |
-| `gm_IsDiceStageValid` | C source | RELOC | GOLDTL `0x00492950` | [`gm_IsDiceStageValid.c`](../../../../src/Develop/DieGildeAddOn/game/gm_IsDiceStageValid.c) |
-| `gm_ValidDiceStages` | native disassembly | UNKNOWN | GOLDTL `0x006641a0` | [`gm_IsDiceStageValid.c`](../../../../src/Develop/DieGildeAddOn/game/gm_IsDiceStageValid.c) |
+| `gm_ExecuteDiceStage` | C source | RELOC | GOLDTL `0x00492d60` | [`ai_entscheidungen.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c) |
+| `gm_AdvanceDiceStage` | C source | RELOC | GOLDTL `0x00492990` | [`ai_entscheidungen.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c) |
+| `gm_IsDiceStageValid` | C source | RELOC | GOLDTL `0x00492950` | [`ai_entscheidungen.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c) |
+| `gm_ValidDiceStages` | native disassembly | UNKNOWN | GOLDTL `0x006641a0` | [`ai_entscheidungen.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c) |
 
 ## Notes
 

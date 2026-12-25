@@ -82,11 +82,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `msx_OpenStream` | C source | RELOC | GOLDTL `0x0042abd0` | [`msx_OpenStream.c`](../../../../src/Develop/Units/Msx/msx_OpenStream.c) |
-| `msx_CloseStream` | C source | RELOC | GOLDTL `0x0042ac40` | [`msx_CloseStream.c`](../../../../src/Develop/Units/Msx/msx_CloseStream.c) |
-| `msx_StartStream` | C source | RELOC | GOLDTL `0x0042ad60` | [`msx_StartStream.c`](../../../../src/Develop/Units/Msx/msx_StartStream.c) |
-| `msx_CloseWaveStreams` | C source | RELOC | GOLDTL `0x0042aca0` | [`msx_CloseWaveStreams.c`](../../../../src/Develop/Units/Msx/msx_CloseWaveStreams.c) |
-| `msx_CloseAllStreams` | C source | RELOC | GOLDTL `0x0042ad00` | [`msx_CloseAllStreams.c`](../../../../src/Develop/Units/Msx/msx_CloseAllStreams.c) |
+| `msx_OpenStream` | C source | RELOC | GOLDTL `0x0042abd0` | [`sfx.c`](../../../../src/Develop/Units/sfx/sfx.c) |
+| `msx_CloseStream` | C source | RELOC | GOLDTL `0x0042ac40` | [`sfx.c`](../../../../src/Develop/Units/sfx/sfx.c) |
+| `msx_StartStream` | C source | RELOC | GOLDTL `0x0042ad60` | [`sfx.c`](../../../../src/Develop/Units/sfx/sfx.c) |
+| `msx_CloseWaveStreams` | C source | RELOC | GOLDTL `0x0042aca0` | [`sfx.c`](../../../../src/Develop/Units/sfx/sfx.c) |
+| `msx_CloseAllStreams` | C source | RELOC | GOLDTL `0x0042ad00` | [`sfx.c`](../../../../src/Develop/Units/sfx/sfx.c) |
 
 ## Notes
 

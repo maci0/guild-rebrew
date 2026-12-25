@@ -76,7 +76,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunGildeInfoHud` | C source | RELOC | GOLDTL `0x0059cd20` | [`d2_RunGildeInfoHud.c`](../../../../src/Develop/Units/d2.v1/d2_RunGildeInfoHud.c) |
+| `d2_RunGildeInfoHud` | C source | RELOC | GOLDTL `0x0059cd20` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Notes
 

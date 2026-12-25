@@ -62,7 +62,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_SetFloorRenderMode` | C source | RELOC | GOLD `0x00446dc0` | [`d3_SetFloorRenderMode.c`](../../../../src/Develop/Units/d3/d3_SetFloorRenderMode.c) |
+| `d3_SetFloorRenderMode` | C source | RELOC | GOLD `0x00446dc0` | [`d3_floor.c`](../../../../src/Develop/Units/d3/d3_floor.c) |
 
 ## Notes
 

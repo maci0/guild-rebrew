@@ -71,7 +71,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_ShowTitleAward` | C source | RELOC | GOLDTL `0x0055b020` | [`d2_ShowTitleAward.c`](../../../../src/Develop/Units/d2.v1/d2_ShowTitleAward.c) |
+| `d2_ShowTitleAward` | C source | RELOC | GOLDTL `0x0055b020` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes
 

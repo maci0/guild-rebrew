@@ -62,8 +62,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_AcquireCachedShadowTexture` | C source | RELOC | GOLDTL `0x00456630` | [`d3_shadow_textures.c`](../../../../src/Develop/Units/d3/d3_shadow_textures.c) |
-| `d3_BindShadowMapTexture` | C source | RELOC | GOLDTL `0x00456590` | [`d3_shadow_textures.c`](../../../../src/Develop/Units/d3/d3_shadow_textures.c) |
+| `d3_AcquireCachedShadowTexture` | C source | RELOC | GOLDTL `0x00456630` | [`d3_shadow.c`](../../../../src/Develop/Units/d3/d3_shadow.c) |
+| `d3_BindShadowMapTexture` | C source | RELOC | GOLDTL `0x00456590` | [`d3_shadow.c`](../../../../src/Develop/Units/d3/d3_shadow.c) |
 
 ## Notes
 

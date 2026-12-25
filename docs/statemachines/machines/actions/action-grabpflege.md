@@ -81,9 +81,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunGrabpflege` | C source | RELOC | GOLDTL `0x00579de0` | [`he_RunGrabpflege.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunGrabpflege.c) |
-| `he_StartGrabpflege` | C source | RELOC | GOLDTL `0x00579cf0` | [`he_StartGrabpflege.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartGrabpflege.c) |
-| `he_HasActiveGrabpflege` | C source | RELOC | GOLDTL `0x0057b9d0` | [`he_HasActiveGrabpflege.c`](../../../../src/Develop/DieGildeAddOn/game/he_HasActiveGrabpflege.c) |
+| `he_RunGrabpflege` | C source | RELOC | GOLDTL `0x00579de0` | [`he_friedhof.c`](../../../../src/Develop/DieGildeAddOn/messages/he_friedhof.c) |
+| `he_StartGrabpflege` | C source | RELOC | GOLDTL `0x00579cf0` | [`he_friedhof.c`](../../../../src/Develop/DieGildeAddOn/messages/he_friedhof.c) |
+| `he_HasActiveGrabpflege` | C source | RELOC | GOLDTL `0x0057b9d0` | [`he_friedhof.c`](../../../../src/Develop/DieGildeAddOn/messages/he_friedhof.c) |
 
 ## Notes
 

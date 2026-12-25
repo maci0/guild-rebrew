@@ -86,7 +86,7 @@ Machine: [Action 0x0c (HE_OBJEKT_BAUEN) object creation](machines/actions/action
 
 When a computer player searches for a target within a favour range, for example a building of someone it likes at most 32 to 63 for a cannon tower shot, the search compares each favour with an uninitialised local variable for both bounds. A candidate passes only if its favour equals that stale value.
 
-Machine: [AI method 0x42 Cannon Tower (pick)](machines/ai/ai-start-cannon-tower.md) · Evidence: `ai_FindEntityInFavorRange:38`, `GOLDTL 0x004a5f6d`, `ai_StartCannonTower:46` · Basis: byte-verified C source
+Machine: [AI method 0x42 Cannon Tower (pick)](machines/ai/ai-start-cannon-tower.md) · Evidence: `ai_FindEntityInFavorRange:38`, `GOLDTL 0x004a5f6d`, `ai_StartCannonTower:47` · Basis: byte-verified C source
 
 ### A blood feud curse for five coins
 
@@ -380,7 +380,7 @@ Machine: [AI method 0xa Amtsbewerbung (pick)](machines/ai/ai-start-amtsbewerbung
 
 The panel records its opening tick and activity. Each update rebuilds the statistics page if the activity differs or more than 50 ticks have elapsed from opening. The rebuild keeps the original baseline, so the elapsed-time condition stays true.
 
-Machine: [Alchemist contract (workshop) dialog](machines/ui/ui-d2-alchemistry-workshop-dialog.md) · Evidence: `GOLDTL 0x00585910`, `d2_RunAlchemistryWorkshopDialog:37`, `d2_RunAlchemistryWorkshopDialog:170` · Basis: byte-verified C source
+Machine: [Alchemist contract (workshop) dialog](machines/ui/ui-d2-alchemistry-workshop-dialog.md) · Evidence: `GOLDTL 0x00585910`, `d2_RunAlchemistryWorkshopDialog:37`, `d2_RunAlchemistryWorkshopDialog:173` · Basis: byte-verified C source
 
 ### A missing town-to-town cart trips a breakpoint
 
@@ -680,7 +680,7 @@ Machine: [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) · 
 
 A party sends invitations to its selected guests, including player houses. If the player invitation reaches its first popup and the popup slot is created, GoldTL reads the unresolved host building at address 0x27 while preparing the message. The game faults when that address is unmapped.
 
-Machine: [Invitation (Fest guest invitation) event](machines/actions/action-invitation.md) · Evidence: `GOLDTL 0x0054b8cb`, `GOLDTL 0x0054b8f7`, `GOLDTL 0x0054b911`, `GOLDTL 0x0054bcab`, `GOLDTL 0x0054c1ad`, `he_CreateEventFromRequest:68` · Basis: read in the shipped program's code
+Machine: [Invitation (Fest guest invitation) event](machines/actions/action-invitation.md) · Evidence: `GOLDTL 0x0054b8cb`, `GOLDTL 0x0054b8f7`, `GOLDTL 0x0054b911`, `GOLDTL 0x0054bcab`, `GOLDTL 0x0054c1ad`, `he_CreateEventFromRequest:69` · Basis: read in the shipped program's code
 
 ### A missing raider can leave a patrol building with a stale fine
 
@@ -954,7 +954,7 @@ Machine: [Foreign town goods availability](machines/game-rules/market-foreign-sl
 
 Successful theft debits the victim. The return phase rolls a fresh take for each remaining thief and pays the action's owner from that total, independently of the amounts debited earlier.
 
-Machine: [Taschendieb (pickpocket) round](machines/actions/he-run-taschendieb.md) · Evidence: `GOLDTL 0x00552a60`, `he_RunTaschendieb:118`, `he_RunTaschendieb:193`, `he_RunTaschendieb:225` · Basis: byte-verified C source
+Machine: [Taschendieb (pickpocket) round](machines/actions/he-run-taschendieb.md) · Evidence: `GOLDTL 0x00552a60`, `he_RunTaschendieb:122`, `he_RunTaschendieb:199`, `he_RunTaschendieb:231` · Basis: byte-verified C source
 
 ### A visitor camera needs both an alternate position and rotation
 
@@ -966,7 +966,7 @@ Machine: [Gebaeude (building) visit](machines/game-rules/gebaeude-visit.md) · E
 
 The rank shown after an indulgence purchase counts every other eligible person whose total is at least as large. The church's top-five list inserts with a strict greater-than comparison, so it still shows tied people in separate positions.
 
-Machine: [Ablass (indulgence) dialog](machines/ui/ui-d2-ablass-dialog.md) · Evidence: `GOLDTL 0x0050e600`, `GOLDTL 0x0050e670`, `gm_GetKircheRank:13`, `gm_GetKircheTop5:12`, `d2_RunAblassDialog:88` · Basis: byte-verified C source
+Machine: [Ablass (indulgence) dialog](machines/ui/ui-d2-ablass-dialog.md) · Evidence: `GOLDTL 0x0050e600`, `GOLDTL 0x0050e670`, `gm_GetKircheRank:13`, `gm_GetKircheTop5:12`, `d2_RunAblassDialog:91` · Basis: byte-verified C source
 
 ### Only an outstanding master advertisement blocks another
 
@@ -978,7 +978,7 @@ Machine: [Meisterbrief request dialog](machines/ui/ui-d2-confirm-meisterbrief-di
 
 The dialog calculates the price using the church owner at opening. It keeps that price and crime count while open, then reads the current owner again to decide who receives the proceeds.
 
-Machine: [Ablass (indulgence) dialog](machines/ui/ui-d2-ablass-dialog.md) · Evidence: `GOLDTL 0x005ab3e0`, `d2_RunAblassDialog:23`, `d2_RunAblassDialog:64` · Basis: byte-verified C source
+Machine: [Ablass (indulgence) dialog](machines/ui/ui-d2-ablass-dialog.md) · Evidence: `GOLDTL 0x005ab3e0`, `d2_RunAblassDialog:23`, `d2_RunAblassDialog:65` · Basis: byte-verified C source
 
 ### Workshop product locks reset on loading a save
 
@@ -1032,7 +1032,7 @@ Machine: [Building upgrade (Gebaeude = building), kind 0x1e](machines/actions/he
 
 The control starts at the hidden-money balance in display units. Confirming always sends a transfer request for the difference, including a zero-credit request when the displayed amount converts back to the original balance.
 
-Machine: [Weinkeller (wine cellar) money dialog](machines/ui/ui-d2-weinkeller-dialog.md) · Evidence: `GOLDTL 0x005a3e10`, `d2_RunWeinkellerDialog:24`, `d2_RunWeinkellerDialog:31` · Basis: byte-verified C source
+Machine: [Weinkeller (wine cellar) money dialog](machines/ui/ui-d2-weinkeller-dialog.md) · Evidence: `GOLDTL 0x005a3e10`, `d2_RunWeinkellerDialog:26`, `d2_RunWeinkellerDialog:33` · Basis: byte-verified C source
 
 ### A figure's fade can finish before it starts drawing
 
@@ -1050,7 +1050,7 @@ Machine: [Ambient animal slot](machines/game-rules/ambient-animal-slot.md) · Ev
 
 The frame handler calls the animal updater when its ambient update flag is set. Besides the timed spawn checks, it visits one slot per call and can roll to retire an older animal, so the number of frame updates can affect when the game consumes those draws.
 
-Machine: [Ambient animal slot](machines/game-rules/ambient-animal-slot.md) · Evidence: `GOLDTL 0x004bbd70`, `GOLDTL 0x005331cf`, `GOLDTL 0x005331dd`, `gm_UpdateAmbientAnimals:66`, `gm_UpdateAmbientAnimals:86` · Basis: read in the shipped program's code
+Machine: [Ambient animal slot](machines/game-rules/ambient-animal-slot.md) · Evidence: `GOLDTL 0x004bbd70`, `GOLDTL 0x005331cf`, `GOLDTL 0x005331dd`, `gm_UpdateAmbientAnimals:66-70`, `gm_UpdateAmbientAnimals:86` · Basis: read in the shipped program's code
 
 ### The cannon dialog updates a local settings cache
 
@@ -1134,7 +1134,7 @@ Machine: [Run: change profession](machines/ai/ai-run-change-profession.md) · Ev
 
 When an upgrade is missing a ware, the planner asks for that ware as a subgoal if the market price is at least the money already in the hall. If the price is lower, it takes the separate funding path instead.
 
-Machine: [AI method 0x39 Upgrade Zunft (pick)](machines/ai/ai-start-upgrade-zunft.md) · Evidence: `GOLDTL 0x004a04b0`, `ai_StartUpgradeZunft:40`, `ai_StartUpgradeZunft:88`, `ai_StartUpgradeZunft:107` · Basis: byte-verified C source
+Machine: [AI method 0x39 Upgrade Zunft (pick)](machines/ai/ai-start-upgrade-zunft.md) · Evidence: `GOLDTL 0x004a04b0`, `ai_StartUpgradeZunft:46`, `ai_StartUpgradeZunft:95`, `ai_StartUpgradeZunft:114` · Basis: byte-verified C source
 
 ### Building types can reuse another type's scene slot
 
@@ -1230,7 +1230,7 @@ Machine: [Kerker cell menu loop](machines/ui/ui-d2-kerker-zelle-menu.md) · Evid
 
 The dice animation draws random face icons each time it refreshes. The refresh intervals grow during the roll, and each refresh consumes draws from the game generator.
 
-Machine: [Tavern dice game display step](machines/ui/ui-d2-wirtshaus-dice-step.md) · Evidence: `GOLDTL 0x005a0a40`, `GOLDTL 0x005a0ad0`, `GOLDTL 0x005a0cd0`, `d2_ShowWirtshausDiceStep:28`, `d2_RenderDiceRollIcons:23` · Basis: byte-verified C source
+Machine: [Tavern dice game display step](machines/ui/ui-d2-wirtshaus-dice-step.md) · Evidence: `GOLDTL 0x005a0a40`, `GOLDTL 0x005a0ad0`, `GOLDTL 0x005a0cd0`, `d2_ShowWirtshausDiceStep:28`, `d2_RenderDiceRollIcons:23-28` · Basis: byte-verified C source
 
 ### Dispatching a cart can finish its previous transport order
 

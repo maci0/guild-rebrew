@@ -63,8 +63,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunCourtship` | native disassembly | RELOC | GOLDTL `0x0054ca10` | [`he_RunCourtship.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunCourtship.c) |
-| `he_StartCourtship` | C source | RELOC | GOLDTL `0x0054c800` | [`he_StartCourtship.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartCourtship.c) |
+| `he_RunCourtship` | native disassembly | RELOC | GOLDTL `0x0054ca10` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_StartCourtship` | C source | RELOC | GOLDTL `0x0054c800` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes
 

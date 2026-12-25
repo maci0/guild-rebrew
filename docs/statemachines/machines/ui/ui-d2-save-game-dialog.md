@@ -89,7 +89,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunSaveGameDialog` | C source | RELOC | GOLDTL `0x005e0c50` | [`d2_RunSaveGameDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunSaveGameDialog.c) |
+| `d2_RunSaveGameDialog` | C source | RELOC | GOLDTL `0x005e0c50` | [`options.c`](../../../../src/Develop/DieGildeAddOn/windows/options.c) |
 
 ## Notes
 

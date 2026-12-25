@@ -65,9 +65,9 @@ stateDiagram-v2
 | 5 | -1 Cancelled (not handled) | tick |  | -1 Cancelled (not handled) | The switch has no case for -1. |  |  | `he_RunBetriebsPruefung:23` |
 | 6 | 0 Send inspector | tick |  | 1 Inspect on arrival | Assigns the record to the inspector's entity slot, cancels his actions, starts the walk to the building. Due time = now + 10 minutes. |  | `he_AssignActionSlot` `cm_SendCancelCharacterActions` `ch_StartMovement` `gm_AddTime` | `he_RunBetriebsPruefung:39` |
 | 7 | 1 Inspect on arrival | tick | `walking` | 1 Inspect on arrival | Due time = now + 4 minutes, state stays 1. |  |  | `he_RunBetriebsPruefung:46` |
-| 8 | 1 Inspect on arrival | tick | `violation` | 2 Send inspector back | Fine = gm_CalculateGebaeudeValue(building, 100) * f * 0.07. Text 0x1a75 to the action owner and 0x1a77 to the building owner, each only for entity type 6 or 7. | `fined = 1` | `gm_GetEntityMood` `gm_QueryEntities` `gm_CalculateGebaeudeValue` `cm_RequestTransferCurrencyNoKill` `he_PostEntityMessage` `he_MessageBoxQuickjump` | `he_RunBetriebsPruefung:86` |
-| 9 | 1 Inspect on arrival | tick |  | 2 Send inspector back | Text 0x1a76 to the action owner, 0x1a78 to the building owner. | `passed = 1` | `gm_GetEntityMood` `gm_QueryEntities` `he_PostEntityMessage` `he_MessageBoxQuickjump` | `he_RunBetriebsPruefung:64` |
-| 10 | 2 Send inspector back | tick |  | Record freed | The inspector is done and walks back. Clears the slot assignment and walks him to the place stored in +0xb4 and +0xb8, then frees the record. |  | `he_AssignActionSlot` `cm_SendCancelCharacterActions` `ch_StartMovement` `he_FreeAction` | `he_RunBetriebsPruefung:100` |
+| 8 | 1 Inspect on arrival | tick | `violation` | 2 Send inspector back | Fine = gm_CalculateGebaeudeValue(building, 100) * f * 0.07. Text 0x1a75 to the action owner and 0x1a77 to the building owner, each only for entity type 6 or 7. | `fined = 1` | `gm_GetEntityMood` `gm_QueryEntities` `gm_CalculateGebaeudeValue` `cm_RequestTransferCurrencyNoKill` `he_PostEntityMessage` `he_MessageBoxQuickjump` | `he_RunBetriebsPruefung:88` |
+| 9 | 1 Inspect on arrival | tick |  | 2 Send inspector back | Text 0x1a76 to the action owner, 0x1a78 to the building owner. | `passed = 1` | `gm_GetEntityMood` `gm_QueryEntities` `he_PostEntityMessage` `he_MessageBoxQuickjump` | `he_RunBetriebsPruefung:65` |
+| 10 | 2 Send inspector back | tick |  | Record freed | The inspector is done and walks back. Clears the slot assignment and walks him to the place stored in +0xb4 and +0xb8, then frees the record. |  | `he_AssignActionSlot` `cm_SendCancelCharacterActions` `ch_StartMovement` `he_FreeAction` | `he_RunBetriebsPruefung:102` |
 
 ## Events
 
@@ -92,9 +92,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunBetriebsPruefung` | C source | RELOC | GOLDTL `0x00553cd0` | [`he_RunBetriebsPruefung.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunBetriebsPruefung.c) |
-| `he_AllocBetriebsPruefung` | C source | RELOC | GOLDTL `0x00553c60` | [`he_AllocBetriebsPruefung.c`](../../../../src/Develop/DieGildeAddOn/game/he_AllocBetriebsPruefung.c) |
-| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he_CancelInvalidBuildingAction.c`](../../../../src/Develop/DieGildeAddOn/game/he_CancelInvalidBuildingAction.c) |
+| `he_RunBetriebsPruefung` | C source | RELOC | GOLDTL `0x00553cd0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_AllocBetriebsPruefung` | C source | RELOC | GOLDTL `0x00553c60` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 | `cm_ExSetHE` | C source | RELOC | GOLDTL `0x004c9340` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes

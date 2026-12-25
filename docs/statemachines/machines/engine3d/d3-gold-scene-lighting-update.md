@@ -69,8 +69,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `UpdateSceneLighting` | C source | RELOC | GOLD `0x00453890` | [`UpdateSceneLighting.c`](../../../../src/Develop/Units/d3/UpdateSceneLighting.c) |
-| `d3_UpdateFloorLighting` | C source | RELOC | GOLD `0x00441860` | [`d3_RebuildFloorLightMask.c`](../../../../src/Develop/Units/d3/d3_RebuildFloorLightMask.c) |
+| `UpdateSceneLighting` | C source | RELOC | GOLD `0x00453890` | [`d3_light.c`](../../../../src/Develop/Units/d3/d3_light.c) |
+| `d3_UpdateFloorLighting` | C source | RELOC | GOLD `0x00441860` | [`d3_floor.c`](../../../../src/Develop/Units/d3/d3_floor.c) |
 | `d3_ResetSceneState` | C source | RELOC | GOLD `0x0043e1b0` | [`d3_ResetSceneState.c`](../../../../src/Develop/Units/d3/d3_ResetSceneState.c) |
 
 ## Notes

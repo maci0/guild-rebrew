@@ -72,8 +72,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_ReadRegistryConfig` | C source | RELOC | GOLDTL `0x0044c940` | [`d3_ReadRegistryConfig.c`](../../../../src/Develop/Units/d3/d3_ReadRegistryConfig.c) |
-| `d3_ApplyGraphicsOptions` | C source | RELOC | GOLDTL `0x005e22a0` | [`d3_ApplyGraphicsOptions.c`](../../../../src/Develop/Units/d3/d3_ApplyGraphicsOptions.c) |
+| `d3_ReadRegistryConfig` | C source | RELOC | GOLDTL `0x0044c940` | [`d3_io.c`](../../../../src/Develop/Units/d3/d3_io.c) |
+| `d3_ApplyGraphicsOptions` | C source | RELOC | GOLDTL `0x005e22a0` | [`options.c`](../../../../src/Develop/DieGildeAddOn/windows/options.c) |
 
 ## Notes
 

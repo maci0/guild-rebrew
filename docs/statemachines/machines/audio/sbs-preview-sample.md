@@ -85,10 +85,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `sbs_PlaySample` | C source | RELOC | GOLDTL `0x00425550` | [`sbs_PlaySample.c`](../../../../src/Develop/Units/Msx/sbs_PlaySample.c) |
-| `sbs_IsSamplePlaying` | C source | RELOC | GOLDTL `0x00425520` | [`sbs_IsSamplePlaying.c`](../../../../src/Develop/Units/Msx/sbs_IsSamplePlaying.c) |
-| `msx_StopActiveSample` | C source | RELOC | GOLDTL `0x004257f0` | [`msx_StopActiveSample.c`](../../../../src/Develop/Units/Msx/msx_StopActiveSample.c) |
-| `sb_ShutdownAudio` | C source | RELOC | GOLDTL `0x00425880` | [`sb_ShutdownAudio.c`](../../../../src/Develop/Units/Msx/sb_ShutdownAudio.c) |
+| `sbs_PlaySample` | C source | RELOC | GOLDTL `0x00425550` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `sbs_IsSamplePlaying` | C source | RELOC | GOLDTL `0x00425520` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `msx_StopActiveSample` | C source | RELOC | GOLDTL `0x004257f0` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `sb_ShutdownAudio` | C source | RELOC | GOLDTL `0x00425880` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
 
 ## Notes
 

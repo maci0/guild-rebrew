@@ -78,8 +78,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cm_RequestSellObjekt` | C source | RELOC | GOLDTL `0x00550de0` | [`cm_RequestSellObjekt.c`](../../../../src/Develop/DieGildeAddOn/command/cm_RequestSellObjekt.c) |
-| `he_AllocSellObjekt` | C source | RELOC | GOLDTL `0x00550da0` | [`he_AllocSellObjekt.c`](../../../../src/Develop/DieGildeAddOn/game/he_AllocSellObjekt.c) |
+| `cm_RequestSellObjekt` | C source | RELOC | GOLDTL `0x00550de0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_AllocSellObjekt` | C source | RELOC | GOLDTL `0x00550da0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 | `he_ScheduleSellObjektForPersons` | C source | RELOC | GOLDTL `0x004b1740` | [`he_ScheduleSellObjektForPersons.c`](../../../../src/Develop/DieGildeAddOn/game/he_ScheduleSellObjektForPersons.c) |
 
 ## Notes

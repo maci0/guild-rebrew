@@ -124,7 +124,7 @@ stateDiagram-v2
 | `gm_TransferDynastyEstate` | native disassembly | RELOC | GOLDTL `0x00509620` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `gm_ResetDynastySlot` | C source | RELOC | GOLDTL `0x005413d0` | [`gm_ResetDynastySlot.c`](../../../../src/Develop/DieGildeAddOn/game/gm_ResetDynastySlot.c) |
 | `gm_UpdateEntityPregnancy` | C source | RELOC | GOLDTL `0x004ff490` | [`gm_UpdateEntityPregnancy.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateEntityPregnancy.c) |
-| `gm_IsNpcEntityState` | C source | EXACT | GOLDTL `0x0047d220` | [`gm_IsNpcEntityState.c`](../../../../src/Develop/DieGildeAddOn/game/gm_IsNpcEntityState.c) |
+| `gm_IsNpcEntityState` | C source | EXACT | GOLDTL `0x0047d220` | [`ai.c`](../../../../src/Develop/DieGildeAddOn/ai/ai.c) |
 | `gm_AllocClientSpieler` | native disassembly | RELOC | GOLD `0x00507690` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 
 ## Sub-machines

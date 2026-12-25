@@ -67,7 +67,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_RunKreditNehmen` | C source | RELOC | GOLDTL `0x0049edb0` | [`ai_RunKreditNehmen.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RunKreditNehmen.c) |
+| `ai_RunKreditNehmen` | C source | RELOC | GOLDTL `0x0049edb0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 

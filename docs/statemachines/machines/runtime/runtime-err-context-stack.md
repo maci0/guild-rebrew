@@ -93,11 +93,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `tr_AllocTraceBuffer` | C source | RELOC | GOLDTL `0x0042dfb0` | [`tr_AllocTraceBuffer.c`](../../../../src/Develop/Units/Error/tr_AllocTraceBuffer.c) |
-| `tr_FreeStartupBuffer` | C source | RELOC | GOLDTL `0x0042e0e0` | [`tr_AllocTraceBuffer.c`](../../../../src/Develop/Units/Error/tr_AllocTraceBuffer.c) |
-| `PushErrorContext` | C source | RELOC | GOLDTL `0x0042e120` | [`ErrorContext.c`](../../../../src/Develop/Units/Error/ErrorContext.c) |
-| `PopErrorContext` | C source | RELOC | GOLDTL `0x0042e180` | [`ErrorContext.c`](../../../../src/Develop/Units/Error/ErrorContext.c) |
-| `DumpErrorContext` | C source | RELOC | GOLDTL `0x0042e220` | [`ErrorContext.c`](../../../../src/Develop/Units/Error/ErrorContext.c) |
+| `tr_AllocTraceBuffer` | C source | RELOC | GOLDTL `0x0042dfb0` | [`trace.c`](../../../../src/Develop/Units/trace/trace.c) |
+| `tr_FreeStartupBuffer` | C source | RELOC | GOLDTL `0x0042e0e0` | [`trace.c`](../../../../src/Develop/Units/trace/trace.c) |
+| `PushErrorContext` | C source | RELOC | GOLDTL `0x0042e120` | [`trace.c`](../../../../src/Develop/Units/trace/trace.c) |
+| `PopErrorContext` | C source | RELOC | GOLDTL `0x0042e180` | [`trace.c`](../../../../src/Develop/Units/trace/trace.c) |
+| `DumpErrorContext` | C source | RELOC | GOLDTL `0x0042e220` | [`trace.c`](../../../../src/Develop/Units/trace/trace.c) |
 
 ## Notes
 

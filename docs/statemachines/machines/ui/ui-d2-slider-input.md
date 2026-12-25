@@ -75,7 +75,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_HandleSliderInput` | C source | RELOC | GOLDTL `0x00474040` | [`d2_HandleSliderInput.c`](../../../../src/Develop/Units/d2.v1/d2_HandleSliderInput.c) |
+| `d2_HandleSliderInput` | C source | RELOC | GOLDTL `0x00474040` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
 
 ## Notes
 

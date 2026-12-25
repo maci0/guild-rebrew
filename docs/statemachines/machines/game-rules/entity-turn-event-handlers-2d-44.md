@@ -281,29 +281,29 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_DispatchEntityMessage` | C source | RELOC | GOLDTL `0x004bbbd0` | [`gm_entity_turn_events.c`](../../../../src/Develop/DieGildeAddOn/game/gm_entity_turn_events.c) |
-| `gm_HandleStenchFavorLoss` | C source | RELOC | GOLDTL `0x004b8550` | [`gm_HandleStenchFavorLoss.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleStenchFavorLoss.c) |
-| `gm_HandleMsg2eSendAction4a` | C source | RELOC | GOLDTL `0x004ba480` | [`gm_HandleMsg2eSendAction4a.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleMsg2eSendAction4a.c) |
-| `gm_BoostRandomBuildingLevel` | C source | RELOC | GOLDTL `0x004ba690` | [`gm_BoostRandomBuildingLevel.c`](../../../../src/Develop/DieGildeAddOn/game/gm_BoostRandomBuildingLevel.c) |
-| `gm_HandleMsg30DamageWorker` | C source | RELOC | GOLDTL `0x004ba830` | [`gm_HandleMsg30DamageWorker.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleMsg30DamageWorker.c) |
-| `gm_HandleMsg32DeductGood` | C source | RELOC | GOLDTL `0x004bad30` | [`gm_HandleMsg32DeductGood.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleMsg32DeductGood.c) |
-| `gm_HandleMsg33DeductBuildingGood` | C source | RELOC | GOLDTL `0x004bae40` | [`gm_HandleMsg33DeductBuildingGood.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleMsg33DeductBuildingGood.c) |
-| `gm_NotifyEntityEventTarget` | C source | RELOC | GOLDTL `0x004baf60` | [`gm_NotifyEntityEventTarget.c`](../../../../src/Develop/DieGildeAddOn/game/gm_NotifyEntityEventTarget.c) |
-| `gm_HandleMsg39DebitWealth` | C source | RELOC | GOLDTL `0x004bb210` | [`gm_HandleMsg39DebitWealth.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleMsg39DebitWealth.c) |
-| `gm_HandleMsg3aBoostSkill` | C source | RELOC | GOLDTL `0x004bb320` | [`gm_HandleMsg3aBoostSkill.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleMsg3aBoostSkill.c) |
-| `gm_HandleMsg3bReduceSkill` | C source | RELOC | GOLDTL `0x004bb420` | [`gm_HandleMsg3bReduceSkill.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleMsg3bReduceSkill.c) |
-| `gm_HandleMsgGrantPercentWealth` | C source | RELOC | GOLDTL `0x004bb540` | [`gm_HandleMsgGrantPercentWealth.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleMsgGrantPercentWealth.c) |
-| `gm_HandlePostSpouseSeasonMsg` | C source | RELOC | GOLDTL `0x004bb640` | [`gm_HandlePostSpouseSeasonMsg.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandlePostSpouseSeasonMsg.c) |
-| `gm_HandleMsg3eGrantBonus` | C source | RELOC | GOLDTL `0x004bb720` | [`gm_HandleMsg3eGrantBonus.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleMsg3eGrantBonus.c) |
-| `gm_HandleMsg3fCheckState` | C source | RELOC | GOLDTL `0x004bb820` | [`gm_HandleMsg3fCheckState.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleMsg3fCheckState.c) |
-| `gm_HandleMsg40ConsumeSlotBit` | C source | RELOC | GOLDTL `0x004bb8e0` | [`gm_HandleMsg40ConsumeSlotBit.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleMsg40ConsumeSlotBit.c) |
-| `gm_HandleMsg41ClearSickness` | C source | RELOC | GOLDTL `0x004bb980` | [`gm_HandleMsg41ClearSickness.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleMsg41ClearSickness.c) |
-| `gm_HandleMsg42PostNews` | C source | RELOC | GOLDTL `0x004bba20` | [`gm_HandleMsg42PostNews.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleMsg42PostNews.c) |
-| `gm_HandleMsg43PostNews` | C source | RELOC | GOLDTL `0x004bbab0` | [`gm_HandleMsg43PostNews.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleMsg43PostNews.c) |
-| `gm_HandleMsg44PostNews` | C source | RELOC | GOLDTL `0x004bbb40` | [`gm_HandleMsg44PostNews.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleMsg44PostNews.c) |
-| `gm_HandleStaffRiot` | C source | EXACT | GOLDTL `0x004ba470` | [`gm_HandleStaffRiot.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleStaffRiot.c) |
-| `gm_HandleMsgReturnUnsupported` | C source | EXACT | GOLDTL `0x004bb080` | [`gm_HandleMsgReturnUnsupported.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleMsgReturnUnsupported.c) |
-| `gm_EntityTurnEventHandlers` | native disassembly | UNKNOWN | GOLDTL `0x006811b8` | [`gm_entity_turn_events.c`](../../../../src/Develop/DieGildeAddOn/game/gm_entity_turn_events.c) |
+| `gm_DispatchEntityMessage` | C source | RELOC | GOLDTL `0x004bbbd0` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleStenchFavorLoss` | C source | RELOC | GOLDTL `0x004b8550` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleMsg2eSendAction4a` | C source | RELOC | GOLDTL `0x004ba480` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_BoostRandomBuildingLevel` | C source | RELOC | GOLDTL `0x004ba690` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleMsg30DamageWorker` | C source | RELOC | GOLDTL `0x004ba830` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleMsg32DeductGood` | C source | RELOC | GOLDTL `0x004bad30` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleMsg33DeductBuildingGood` | C source | RELOC | GOLDTL `0x004bae40` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_NotifyEntityEventTarget` | C source | RELOC | GOLDTL `0x004baf60` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleMsg39DebitWealth` | C source | RELOC | GOLDTL `0x004bb210` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleMsg3aBoostSkill` | C source | RELOC | GOLDTL `0x004bb320` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleMsg3bReduceSkill` | C source | RELOC | GOLDTL `0x004bb420` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleMsgGrantPercentWealth` | C source | RELOC | GOLDTL `0x004bb540` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandlePostSpouseSeasonMsg` | C source | RELOC | GOLDTL `0x004bb640` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleMsg3eGrantBonus` | C source | RELOC | GOLDTL `0x004bb720` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleMsg3fCheckState` | C source | RELOC | GOLDTL `0x004bb820` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleMsg40ConsumeSlotBit` | C source | RELOC | GOLDTL `0x004bb8e0` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleMsg41ClearSickness` | C source | RELOC | GOLDTL `0x004bb980` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleMsg42PostNews` | C source | RELOC | GOLDTL `0x004bba20` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleMsg43PostNews` | C source | RELOC | GOLDTL `0x004bbab0` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleMsg44PostNews` | C source | RELOC | GOLDTL `0x004bbb40` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleStaffRiot` | C source | EXACT | GOLDTL `0x004ba470` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleMsgReturnUnsupported` | C source | EXACT | GOLDTL `0x004bb080` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_EntityTurnEventHandlers` | native disassembly | UNKNOWN | GOLDTL `0x006811b8` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
 
 ## Notes
 

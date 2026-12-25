@@ -145,9 +145,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunHandelsrouteTrade` | native disassembly | RELOC | GOLDTL `0x00572ff0` | [`he_RunHandelsrouteTrade.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunHandelsrouteTrade.c) |
-| `he_StartHandelsrouteTrade` | C source | RELOC | GOLDTL `0x00572e40` | [`he_StartHandelsrouteTrade.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartHandelsrouteTrade.c) |
-| `he_CountActiveTradeActions` | C source | RELOC | GOLDTL `0x0047d1e0` | [`he_CountActiveTradeActions.c`](../../../../src/Develop/DieGildeAddOn/game/he_CountActiveTradeActions.c) |
+| `he_RunHandelsrouteTrade` | native disassembly | RELOC | GOLDTL `0x00572ff0` | [`he_core.c`](../../../../src/Develop/DieGildeAddOn/messages/he_core.c) |
+| `he_StartHandelsrouteTrade` | C source | RELOC | GOLDTL `0x00572e40` | [`he_core.c`](../../../../src/Develop/DieGildeAddOn/messages/he_core.c) |
+| `he_CountActiveTradeActions` | C source | RELOC | GOLDTL `0x0047d1e0` | [`ai.c`](../../../../src/Develop/DieGildeAddOn/ai/ai.c) |
 
 ## Notes
 

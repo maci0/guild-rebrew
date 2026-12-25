@@ -69,7 +69,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunBeichtstuhlMenu` | C source | RELOC | GOLDTL `0x005ac250` | [`d2_RunBeichtstuhlMenu.c`](../../../../src/Develop/Units/d2.v1/d2_RunBeichtstuhlMenu.c) |
+| `d2_RunBeichtstuhlMenu` | C source | RELOC | GOLDTL `0x005ac250` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Sub-machines
 

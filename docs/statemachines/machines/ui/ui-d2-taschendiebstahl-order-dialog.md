@@ -48,9 +48,9 @@ stateDiagram-v2
 | 1 | Dialog open | confirm | `existing_action` | Dialog open | The building already has an attack running against this target, and the selected characters join it instead of starting a second one. This path has no selection check: with nobody selected the dialog still closes and returns 1. | `result = 1`<br>`close_requested = 2` | `he_AssignActionSlot` | `d2_OpenTaschendiebstahlDialog:77` |
 | 2 | Dialog open | confirm | `selected_count == 0` | Dialog open | The player confirms without any character selected. A message box says nobody is selected and the dialog stays open. | `msgbox = 1` | `d2_ShowModalMessageBox` | `d2_OpenTaschendiebstahlDialog:67` |
 | 3 | Dialog open | confirm |  | Dialog open | The player confirms with characters selected and no existing action. A new attack order is sent and a worker voice acknowledges. | `result = 1`<br>`sent = 1`<br>`close_requested = 2` | `cm_SendCopyEntityData` `d3snd_PlayWorkerOrderVoice` | `d2_OpenTaschendiebstahlDialog:71` |
-| 4 | Dialog open | cancel |  | Dialog open | The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenTaschendiebstahlDialog:89` |
+| 4 | Dialog open | cancel |  | Dialog open | The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenTaschendiebstahlDialog:93` |
 | 5 | Dialog open | right-click |  | Dialog open | The player right-clicks to dismiss the dialog without ordering anything. | `close_requested = 1` |  | `d2_OpenTaschendiebstahlDialog:23` |
-| 6 | Dialog open | automatic | `close_requested != 0` | Closed | The dialog is removed after a confirm or a cancel. The caller learns from the result whether an order was placed. |  | `d2_DestroyForm` | `d2_OpenTaschendiebstahlDialog:93` |
+| 6 | Dialog open | automatic | `close_requested != 0` | Closed | The dialog is removed after a confirm or a cancel. The caller learns from the result whether an order was placed. |  | `d2_DestroyForm` | `d2_OpenTaschendiebstahlDialog:97` |
 
 ## Events
 
@@ -76,8 +76,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_OpenTaschendiebstahlDialog` | C source | RELOC | GOLDTL `0x005add40` | [`d2_OpenTaschendiebstahlDialog.c`](../../../../src/Develop/Units/d2.v1/d2_OpenTaschendiebstahlDialog.c) |
-| `d2_OpenAngriffDialog` | C source | RELOC | GOLDTL `0x005adfa0` | [`d2_OpenAngriffDialog.c`](../../../../src/Develop/Units/d2.v1/d2_OpenAngriffDialog.c) |
+| `d2_OpenTaschendiebstahlDialog` | C source | RELOC | GOLDTL `0x005add40` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_OpenAngriffDialog` | C source | RELOC | GOLDTL `0x005adfa0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Notes
 

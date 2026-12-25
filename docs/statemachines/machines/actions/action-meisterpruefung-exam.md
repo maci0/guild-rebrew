@@ -89,8 +89,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunMeisterpruefungExam` | C source | RELOC | GOLDTL `0x00550980` | [`he_RunMeisterpruefungExam.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunMeisterpruefungExam.c) |
-| `he_InitMeisterpruefDialog` | C source | RELOC | GOLDTL `0x00550940` | [`he_InitMeisterpruefDialog.c`](../../../../src/Develop/DieGildeAddOn/game/he_InitMeisterpruefDialog.c) |
+| `he_RunMeisterpruefungExam` | C source | RELOC | GOLDTL `0x00550980` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_InitMeisterpruefDialog` | C source | RELOC | GOLDTL `0x00550940` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes
 

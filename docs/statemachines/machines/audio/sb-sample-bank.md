@@ -86,13 +86,13 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `sb_LoadSampleBank` | C source | RELOC | GOLDTL `0x00422dc0` | [`sb_LoadSampleBank.c`](../../../../src/Develop/Units/Msx/sb_LoadSampleBank.c) |
-| `sb_LoadSampleBank` | C source | RELOC | GOLD `0x00426950` | [`sb_LoadSampleBank.c`](../../../../src/Develop/Units/Msx/sb_LoadSampleBank.c) |
-| `sb_ReleaseSampleBank` | C source | RELOC | GOLDTL `0x004230e0` | [`sb_FindVoiceBySample.c`](../../../../src/Develop/Units/Msx/sb_FindVoiceBySample.c) |
-| `snd_ReleaseAllSampleBanks` | C source | RELOC | GOLDTL `0x004232f0` | [`sb_FindVoiceBySample.c`](../../../../src/Develop/Units/Msx/sb_FindVoiceBySample.c) |
-| `sb_FindOldestUnusedSample` | C source | RELOC | GOLDTL `0x004227c0` | [`sb_FindVoiceBySample.c`](../../../../src/Develop/Units/Msx/sb_FindVoiceBySample.c) |
-| `sb_EnsureSampleMemory` | C source | RELOC | GOLDTL `0x00422910` | [`sb_EnsureSampleMemory.c`](../../../../src/Develop/Units/Msx/sb_EnsureSampleMemory.c) |
-| `sb_LoadEntry` | C source | RELOC | GOLDTL `0x00422ad0` | [`sb_LoadEntry.c`](../../../../src/Develop/Units/Msx/sb_LoadEntry.c) |
+| `sb_LoadSampleBank` | C source | RELOC | GOLDTL `0x00422dc0` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `sb_LoadSampleBank` | C source | RELOC | GOLD `0x00426950` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `sb_ReleaseSampleBank` | C source | RELOC | GOLDTL `0x004230e0` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `snd_ReleaseAllSampleBanks` | C source | RELOC | GOLDTL `0x004232f0` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `sb_FindOldestUnusedSample` | C source | RELOC | GOLDTL `0x004227c0` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `sb_EnsureSampleMemory` | C source | RELOC | GOLDTL `0x00422910` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `sb_LoadEntry` | C source | RELOC | GOLDTL `0x00422ad0` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
 
 ## Notes
 

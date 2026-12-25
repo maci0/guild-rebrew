@@ -68,7 +68,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateBuildingInteriorState` | C source | RELOC | GOLDTL `0x0059a0e0` | [`d3_UpdateBuildingInteriorState.c`](../../../../src/Develop/Units/d3/d3_UpdateBuildingInteriorState.c) |
+| `d3_UpdateBuildingInteriorState` | C source | RELOC | GOLDTL `0x0059a0e0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Notes
 

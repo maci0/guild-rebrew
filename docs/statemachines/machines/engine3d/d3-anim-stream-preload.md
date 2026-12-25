@@ -74,8 +74,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `PreloadAnim` | C source | RELOC | GOLDTL `0x0040eed0` | [`PreloadAnim.c`](../../../../src/Develop/Units/d3/PreloadAnim.c) |
-| `d3_AttachMatchingAnimation` | C source | RELOC | GOLDTL `0x0040f1c0` | [`d3_AttachMatchingAnimation.c`](../../../../src/Develop/Units/d3/d3_AttachMatchingAnimation.c) |
+| `PreloadAnim` | C source | RELOC | GOLDTL `0x0040eed0` | [`cmd_d3.c`](../../../../src/Develop/Units/cmd/cmd_d3.c) |
+| `d3_AttachMatchingAnimation` | C source | RELOC | GOLDTL `0x0040f1c0` | [`cmd_d3.c`](../../../../src/Develop/Units/cmd/cmd_d3.c) |
 | `d3_PreloadLowPolyAnims` | C source | RELOC | GOLDTL `0x00404b60` | [`d3_PreloadLowPolyAnims.c`](../../../../src/Develop/Units/d3/d3_PreloadLowPolyAnims.c) |
 
 ## Notes

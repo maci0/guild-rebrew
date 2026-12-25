@@ -67,7 +67,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunDomizilSkillConfirmDialog` | C source | RELOC | GOLDTL `0x005865f0` | [`d2_RunDomizilSkillConfirmDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunDomizilSkillConfirmDialog.c) |
+| `d2_RunDomizilSkillConfirmDialog` | C source | RELOC | GOLDTL `0x005865f0` | [`alchemy.c`](../../../../src/Develop/DieGildeAddOn/windows/alchemy.c) |
 
 ## Notes
 
