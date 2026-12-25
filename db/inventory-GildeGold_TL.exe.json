@@ -35161,7 +35161,7 @@
   },
   {
     "va": 6267200,
-    "size": 88,
+    "size": 192,
     "name": "fcn.005fa140",
     "extent_history": [
       {
@@ -35191,6 +35191,13 @@
             }
           ]
         }
+      },
+      {
+        "old_size": 88,
+        "new_size": 192,
+        "reason": "math.obj section 2 of d3dx8.lib starts here with _a_atan, 192 bytes up to _a_atan2 at 0x5fa200; the entry had stopped at a row of the English client",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-25T00:53:01.908122+00:00"
       }
     ]
   },
@@ -36110,7 +36117,7 @@
   },
   {
     "va": 6309152,
-    "size": 493,
+    "size": 4208,
     "name": "fcn.00604520",
     "extent_history": [
       {
@@ -36119,6 +36126,13 @@
         "reason": "493 bytes between two recorded library rows; whole sections of a linked archive, see the library row at 0x604520",
         "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
         "changed_at": "2026-12-25T00:28:06.579963+00:00"
+      },
+      {
+        "old_size": 493,
+        "new_size": 4208,
+        "reason": "Object format tables of dinput8.lib: dilib2.obj section 4 (keyboard, 4096 bytes) and dilib1.obj section 4 (mouse, 112 bytes) up to the DirectInput8Create thunk at 0x605590; the entry had stopped at a row of the English client",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-25T00:53:18.058691+00:00"
       }
     ]
   },
@@ -39230,7 +39244,7 @@
   },
   {
     "va": 6373865,
-    "size": 32,
+    "size": 1228,
     "name": "fcn.006141e9",
     "extent_history": [
       {
@@ -39239,6 +39253,13 @@
         "reason": "32 bytes between two recorded library rows; whole sections of a linked archive, see the library row at 0x6141e9",
         "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
         "changed_at": "2026-12-25T00:29:03.159130+00:00"
+      },
+      {
+        "old_size": 32,
+        "new_size": 1228,
+        "reason": "Exception funclets (.text$x) of d3dx8.lib up to the end of .text at 0x6146b5; the entry had stopped at a row of the English client",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-25T00:53:26.212735+00:00"
       }
     ]
   }
