@@ -423,7 +423,7 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 					else if (*(short*) ent == 0x136) {
 						sprintf(buf, "%s*ob_KARREN_GROSS_KAMPF.ogr", d3_GroupsPath);
 					}
-					e = ((int (*)(char*, int, int)) d3_LoadObjectFile)(buf, 0, 0);
+					e = d3_LoadObjectFile(buf, 0, 0);
 					d3_SetNodePosition(e, cart_spawn_position);
 					*(int*) (e + SCENE_ENTITY_OFFSET) = ent;
 					k = 0;
@@ -792,7 +792,7 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 					else if (*(short*) ent == 0x136) {
 						sprintf(buf, "%s*ob_KARREN_GROSS_KAMPF.ogr", d3_GroupsPath);
 					}
-					e = ((int (*)(char*, int, int)) d3_LoadObjectFile)(buf, 0, 0);
+					e = d3_LoadObjectFile(buf, 0, 0);
 					d3_SetNodePosition(e, cart_spawn_position);
 					*(int*) (e + SCENE_ENTITY_OFFSET) = ent;
 					k = 0;

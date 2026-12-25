@@ -114,7 +114,7 @@ void gm_ShutdownGameRuntime(void)
 		}
 	}
 	if (gm_HourlyWeatherSlots.snow_effect != 0) {
-		((int (*)(char)) d3_DestroySnowEffect)(gm_HourlyWeatherSlots.snow_effect);
+		d3_DestroySnowEffect(gm_HourlyWeatherSlots.snow_effect);
 		gm_HourlyWeatherSlots.snow_effect = 0;
 	}
 	if (gm_HourlyWeatherSlots.rain_effect != 0) {

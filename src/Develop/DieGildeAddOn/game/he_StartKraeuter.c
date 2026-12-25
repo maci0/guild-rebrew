@@ -21,7 +21,7 @@ void he_StartKraeuter(char* o)
 		e = gm_LookupEntityRecordById(((int*) (o + 0x8c))[i]);
 		if (e != 0) {
 			any |= 1;
-			((void (*)(int, int, int, char*)) he_AssignActionSlot)(0, 0, *e, o);
+			he_AssignActionSlot(0, 0, *e, o);
 		}
 	}
 	if (any == 0) {

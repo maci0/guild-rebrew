@@ -70,7 +70,7 @@ void he_RunHeilen(char* u)
 	case -1:
 		h = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->f_ac.s32);
 		if (h != 0) {
-			((void (*)(char*, int, int, char*)) he_AssignActionSlot)(0, 0, h->entity_index.u16, 0);
+			he_AssignActionSlot(0, 0, h->entity_index.u16, 0);
 		}
 		break;
 	default:

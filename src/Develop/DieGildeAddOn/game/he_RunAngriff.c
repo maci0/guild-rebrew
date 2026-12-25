@@ -314,7 +314,7 @@ void he_RunAngriff(char* ent)
 							(char*) ANGRIFF_VA_6A6AAC
 						);
 					}
-					((int (*)(int a, int b, int c, int d)) he_AssignActionSlot)(0, 0, *(unsigned short*) u, 0);
+					he_AssignActionSlot(0, 0, *(unsigned short*) u, 0);
 				}
 			}
 			p++;

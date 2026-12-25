@@ -262,8 +262,7 @@ void he_RunRaubzug(char* actionRecord)
 			if (*(int*) (actionRecord + 0x8c + treffer_zahl * 4) != -1) {
 				raueber = gm_LookupEntityRecordById(*(int*) (actionRecord + 0x8c + treffer_zahl * 4));
 				if (raueber != 0) {
-					((float (*)(unsigned short, int))
-						 gm_ApplyEntityHealthDelta)(*(unsigned short*) raueber, 0xffffff9c - gm_RandomMod(100));
+					gm_ApplyEntityHealthDelta(*(unsigned short*) raueber, 0xffffff9c - gm_RandomMod(100));
 				}
 			}
 		}
@@ -491,7 +490,7 @@ void he_RunRaubzug(char* actionRecord)
 					else {
 						ch_StartMovement(*(int*) (actionRecord + 0x8c + i * 4), -1, -1, 0, 0, "Raubzug");
 					};
-					((void (*)(int, int, int, int)) he_AssignActionSlot)(0, 0, *(unsigned short*) raueber, 0);
+					he_AssignActionSlot(0, 0, *(unsigned short*) raueber, 0);
 				}
 			}
 		}

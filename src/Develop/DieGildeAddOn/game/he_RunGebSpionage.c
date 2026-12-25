@@ -263,7 +263,7 @@ void he_RunGebSpionage(char* action)
 						"GebSpionage"
 					);
 				}
-				((void (*)(char*, char*, unsigned int, char*)) he_AssignActionSlot)(0, 0, *(unsigned short*) e, 0);
+				he_AssignActionSlot(0, 0, *(unsigned short*) e, 0);
 			}
 		}
 		he_FreeAction(action);

@@ -1984,7 +1984,7 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 						}
 					}
 					if (e < txt_EntryCount) {
-						zufall = (int) txt_TextEntries[(((int (*)(unsigned short)) gm_RandomMod)(j) & 0xffff) + e];
+						zufall = (int) txt_TextEntries[(gm_RandomMod(j) & 0xffff) + e];
 						if (zufall != 0) {
 							memmove(
 								haupt_buf + strlen((char*) zufall) + (i - r - 5),

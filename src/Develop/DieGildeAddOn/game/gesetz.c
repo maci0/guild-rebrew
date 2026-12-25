@@ -336,7 +336,7 @@ int gm_SetLawValue(unsigned short* entity, int lawId, int value)
 	GM_LAW_ENTRY info;
 	int id;
 
-	if (!((int (*)(unsigned char, GM_LAW_ENTRY*)) gm_GetLawEntry)(lawId, &info)) {
+	if (!gm_GetLawEntry(lawId, &info)) {
 		return -1;
 	}
 	if (entity == 0) {
@@ -2299,7 +2299,7 @@ void gm_AdvanceTitle(unsigned int entityIndex)
 	if (slot->entity_state.u8 == 0) {
 		return;
 	}
-	v = ((int (*)(int)) gm_CalcPersonWealth)(entityIndex);
+	v = gm_CalcPersonWealth(entityIndex);
 	count = slot->is_active.u8;
 	limit = count + 1;
 	if (limit > 0xa) {
@@ -2335,8 +2335,7 @@ void gm_AdvanceTitle(unsigned int entityIndex)
 		*((unsigned char*) &entityIndex + 3) = count + 1;
 		if (slot->entity_state.c != 6 && slot->entity_state.c != 7) {
 			cm_BeginPacketFieldDelta((char*) slot, slot->entity_id.s32);
-			((void (*)(unsigned char, unsigned char, short, void*))
-				 cm_AppendPacketFieldDelta)(1, 1, 0xd, ((unsigned char*) &entityIndex + 3));
+			cm_AppendPacketFieldDelta(1, 1, 0xd, ((unsigned char*) &entityIndex + 3));
 			cm_RequestChangeAttribute();
 		}
 		else {

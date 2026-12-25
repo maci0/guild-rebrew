@@ -303,7 +303,7 @@ void ob_HandleBepflanzung(char* building)
 				d3_DestroyObject(preview_object);
 			}
 			sprintf(preview_object_path, "%svegetation/*pfl_%s_04.ogr", d3_GroupsPath, &query_item_or_plant_info[1]);
-			preview_object = ((int (*)(char* a, int b, int c)) d3_LoadObjectFile)(preview_object_path, 0, 0);
+			preview_object = d3_LoadObjectFile(preview_object_path, 0, 0);
 			if (!preview_object) {
 				sprintf(
 					load_error_message,

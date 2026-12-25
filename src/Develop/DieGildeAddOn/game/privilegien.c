@@ -1260,7 +1260,7 @@ int gm_HandleBaumeisterPrivilege(unsigned char* entity, int* request)
 		return 2;
 	}
 	if (*request == 1 && entity[2] == 6) {
-		((void (*)(void*, int, short)) io_FormatTextBuffer)((char*) request + 0x14, (int) "%s", 0x1dc4);
+		io_FormatTextBuffer((char*) request + 0x14, (int) "%s", 0x1dc4);
 	}
 	return 2;
 }
@@ -1284,7 +1284,7 @@ int gm_HandleBuergermeisterPrivilege(unsigned char* entity, int* command)
 		return 2;
 	}
 	if (*command == 1 && entity[2] == 6) {
-		((void (*)(void*, int, short)) io_FormatTextBuffer)((char*) command + 0x14, (int) "%s", 0x1dc6);
+		io_FormatTextBuffer((char*) command + 0x14, (int) "%s", 0x1dc6);
 	}
 	return 2;
 }

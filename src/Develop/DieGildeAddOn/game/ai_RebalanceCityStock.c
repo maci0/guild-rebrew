@@ -188,7 +188,7 @@ int ai_RebalanceCityStock(void* oArg, void* reqArg)
 							g_773d75,
 							(double) (int) gm_GetSeasonPrice((unsigned short) *sp, g_773d75)
 						);
-						((int (*)(int, int, int, int, char, int)) cm_SendSellObjekt)(
+						cm_SendSellObjekt(
 							-1,
 							q->entity_id.s32,
 							(int) *sp,
@@ -226,8 +226,7 @@ int ai_RebalanceCityStock(void* oArg, void* reqArg)
 					amt = g_100d10c;
 				}
 				sum = g_100d0c0;
-				((int (*)(int, int, int, int, char, int))
-					 cm_SendSellObjekt)(q->entity_id.s32, req->entity_id.s32, sum, amt, g_773d75, 0);
+				cm_SendSellObjekt(q->entity_id.s32, req->entity_id.s32, sum, amt, g_773d75, 0);
 				amt = g_100d0c0;
 				m.ids[n] = amt;
 				m.slots[n] = *(int*) (g_100d0d4 + 1);
@@ -266,8 +265,7 @@ int ai_RebalanceCityStock(void* oArg, void* reqArg)
 								want = lim;
 							}
 							sum = *(int*) e;
-							((int (*)(int, int, int, int, char, int))
-								 cm_SendSellObjekt)(q->entity_id.s32, req->entity_id.s32, sum, want, g_773d75, 0);
+							cm_SendSellObjekt(q->entity_id.s32, req->entity_id.s32, sum, want, g_773d75, 0);
 							m.ids[n] = *(unsigned short*) e;
 							m.slots[n] = *(int*) (*(int*) (e + 0x14) + 1);
 							n++;

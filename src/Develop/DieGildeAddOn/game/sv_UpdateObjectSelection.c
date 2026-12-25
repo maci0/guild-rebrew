@@ -289,8 +289,7 @@ La5d:
 					*(int*) (f + 1) == *(int*) (((SELECTION_ENTITY_SLOT*) gm_EntitySlotTable)[idx].owner + 0x2c) &&
 					!(d2_InteriorBuilding == 0 &&
 					  (sv_SelectedBuilding == 0 || *(unsigned short*) sv_SelectedBuilding == 0x120))) {
-					((void (*)(int, int))
-						 d2_AddDisplayCounter)(((SELECTION_ENTITY_SLOT*) gm_EntitySlotTable)[idx].f18c, one);
+					d2_AddDisplayCounter(((SELECTION_ENTITY_SLOT*) gm_EntitySlotTable)[idx].f18c, one);
 				}
 			}
 		}

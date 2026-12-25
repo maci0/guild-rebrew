@@ -71,7 +71,7 @@ void he_RunCharacterDeath(char* eventState)
 		if (*(int*) (obj + 0x28) != -1) {
 			evt_RequestScriptExit(evt_FindScriptById(*(int*) (obj + 0x28)));
 		}
-		((void (*)(int, int, int, int)) he_AssignActionSlot)(0, 0, *(unsigned short*) s, 0);
+		he_AssignActionSlot(0, 0, *(unsigned short*) s, 0);
 		if ((((HE_ACTION_RECORD*) eventState)->flags.u8 & 2) != 0) {
 			if (*(char**) (s + 0x16c) != 0) {
 				c = *(char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*) (*(char**) (s + 0x16c) + 0x27)]

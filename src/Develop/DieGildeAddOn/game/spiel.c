@@ -1209,7 +1209,7 @@ int gm_Open(char* map_id)
 	/* Called through a pointer: with the callee defined earlier in this TU a direct
 	 * call lets the compiler use its register summary and gm_Open sheds ebx
 	 * (859 vs 861 bytes); the reference does not. */
-	((void (*)(void)) gm_InitObjektHersteller)();
+	gm_InitObjektHersteller();
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 0x53a, "gm_Open(): gm_KillAllSpieler", 1);
 	gm_KillAllSpieler();
 	LogMessageInternal(
@@ -6741,7 +6741,7 @@ void d2_NoOp(unsigned short*);
 void gm_CleanupPlayerActions(unsigned short* e)
 {
 	if (e != 0 && *e != 0xffff) {
-		((void (*)(int, int, int, int)) he_AssignActionSlot)(0, 0, *e, 0);
+		he_AssignActionSlot(0, 0, *e, 0);
 		he_ClearEntityActions(e);
 		he_CancelEntityActions0x23(e);
 		gm_PlayerActionCleanupNoop(e);

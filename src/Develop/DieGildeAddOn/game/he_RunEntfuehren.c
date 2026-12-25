@@ -102,8 +102,7 @@ void he_RunEntfuehren(char* action)
 		do {
 			if (*(int*) p != -1) {
 				hs = gm_LookupEntityRecordById(*(int*) p);
-				((void (*)(unsigned char*, char*, unsigned int, unsigned char*))
-					 he_AssignActionSlot)(0, 0, hs->entity_index.u16, (unsigned char*) action);
+				he_AssignActionSlot(0, 0, hs->entity_index.u16, (unsigned char*) action);
 				cm_SendCancelCharacterActions(*(int*) p);
 				ch_StartMovement(
 					*(int*) p,
