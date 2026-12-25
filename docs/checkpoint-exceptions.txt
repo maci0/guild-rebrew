@@ -1444,11 +1444,11 @@ GOLDDE 0x00474e80 d2.c consolidation: _d2_RenderFormToTextures NEAR_MATCHING (ob
 GOLDDETL 0x0045a0d0 d2.c consolidation: _d2_DrawField NEAR_MATCHING (obj=1876 tgt=1876 sim=99.655172)
 GOLDDETL 0x0045d2e0 d2.c consolidation: _d2_CreateElementCore NEAR_MATCHING (obj=609 tgt=609 sim=94.850948)
 
-# 2026-12-26: he_actions.c consolidation (127 split files merged into DieGildeAddOn/game/he_actions.c); 495/499 EXACT/RELOC.
-GOLDTL 0x00569ff0 he_actions.c consolidation: _he_RunEinbruch SIZE_MISMATCH (obj=3760 tgt=3772 sim=98.519452)
-GOLD 0x00561cc0 he_actions.c consolidation: _he_RunEinbruch SIZE_MISMATCH (obj=3760 tgt=3772 sim=98.499734)
-GOLDDE 0x00561a20 he_actions.c consolidation: _he_RunEinbruch SIZE_MISMATCH (obj=3760 tgt=3772 sim=98.591736)
-GOLDDETL 0x00550030 he_actions.c consolidation: _he_RunEinbruch SIZE_MISMATCH (obj=3760 tgt=3772 sim=98.654842)
+# 2026-12-26: he_actions.c consolidation (127 split files merged into DieGildeAddOn/game/he_actions.c); 495/499 EXACT/RELOC (0 SIZE_MISMATCH).
+GOLDTL 0x00569ff0 he_actions.c consolidation: _he_RunEinbruch NEAR_MATCHING (obj=3772 tgt=3772 sim=98.793583)
+GOLD 0x00561cc0 he_actions.c consolidation: _he_RunEinbruch NEAR_MATCHING (obj=3772 tgt=3772 sim=98.773860)
+GOLDDE 0x00561a20 he_actions.c consolidation: _he_RunEinbruch NEAR_MATCHING (obj=3772 tgt=3772 sim=98.865897)
+GOLDDETL 0x00550030 he_actions.c consolidation: _he_RunEinbruch NEAR_MATCHING (obj=3772 tgt=3772 sim=98.928903)
 
 # 2026-12-26: d2_dialogs.c consolidation (91 split files merged into Units/d2.v1/d2_dialogs.c); 324/342 EXACT/RELOC.
 GOLDTL 0x005cb860 d2_dialogs.c consolidation: _d2_CollectHostilePersonList SIZE_MISMATCH (obj=515 tgt=501 sim=79.428571)

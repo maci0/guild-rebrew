@@ -8916,9 +8916,9 @@ void he_RunEinbruch(char* aktions_rec)
 					besitzer->entity_id.s32,
 					gebaeude->entity_id.s32
 				);
+				aktion->action_state = 3;
 				aktion->f_b8 = patrouille->serial;
 				aktion->f_bc = patrouille->f_b0;
-				aktion->action_state = 3;
 				*(pos14_7f4c00*) (aktions_rec + 0x52) = gm_GameTime;
 				break;
 			}
