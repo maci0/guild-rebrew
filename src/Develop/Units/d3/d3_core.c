@@ -3854,9 +3854,9 @@ typedef struct MORPH_POINT {
 char* d3_SelectBaseMorphSlot(char* a);
 #endif
 
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x004357b0 */
 /* ADDRESS: GOLDDETL 0x0042ecd0 */
-/* ADDRESS: GOLDDE 0x004591a0 */
 void d3_CalcMorphFrameWeights(MORPH_LAYER* layer, float* next_weight, float* weight)
 {
 	MORPH_ANIM* an;
@@ -3910,6 +3910,7 @@ void d3_CalcMorphFrameWeights(MORPH_LAYER* layer, float* next_weight, float* wei
 	*next_weight = a;
 	*weight = c;
 }
+#endif
 
 #if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00435910 */

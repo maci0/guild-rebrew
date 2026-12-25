@@ -84077,13 +84077,13 @@ updated_by = "test"
 size = 342
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-25T21:33:24+00:00"
-file = "src/Develop/Units/d3/d3_core.c"
+updated_at = "2026-12-25T23:52:09+00:00"
+file = "src/Develop/Units/d3/d3_rotate.c"
 name = "d3_CalcMorphFrameWeights"
 symbol = "_d3_CalcMorphFrameWeights"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_BlendMeshVertices.c"
+moved_from = "src/Develop/Units/d3/d3_core.c"
 
 ["GOLD.0x00459190".verification]
 source_hash = "e2238b852965c1da1ab304f52d5e42acab92ff28f571a3e692f02441a7543b70"
@@ -405729,13 +405729,13 @@ updated_by = "test"
 size = 342
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-25T21:33:31+00:00"
-file = "src/Develop/Units/d3/d3_core.c"
+updated_at = "2026-12-25T23:52:14+00:00"
+file = "src/Develop/Units/d3/d3_rotate.c"
 name = "d3_CalcMorphFrameWeights"
 kind = "FUNCTION"
 symbol = "_d3_CalcMorphFrameWeights"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_BlendMeshVertices.c"
+moved_from = "src/Develop/Units/d3/d3_core.c"
 
 ["GOLDDE.0x004591a0".verification]
 source_hash = "e2238b852965c1da1ab304f52d5e42acab92ff28f571a3e692f02441a7543b70"

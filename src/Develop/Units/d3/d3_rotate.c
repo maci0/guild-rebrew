@@ -4,6 +4,7 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/d3/d3_object_view_gold.h"
 #include "Develop/Units/d3/d3_object_view_tl.h"
+#include <math.h>
 /* clang-format on */
 
 #if defined(REBREW_GOLD)
@@ -188,10 +189,6 @@ typedef struct {
 void d3_ComposeNodeMatrix(int, int, float*, float*);
 #endif
 float* __stdcall D3DXMatrixMultiply(float*, float*, float*);
-
-#if defined(REBREW_GOLD)
-void d3_CalcMorphFrameWeights(char*, float*, float*);
-#endif
 
 #if !defined(REBREW_GOLD)
 void d3_TransformDirection(D3_DIR_XFORM_NODE* node, float* in, float* out);
@@ -657,6 +654,100 @@ void d3_GenerateEnvironmentTexCoords(char* object, char* mesh)
 	}
 }
 
+#if defined(REBREW_GOLD)
+/* SIZE 0xc0 */
+typedef struct MORPH_FRAME {
+	char unbekannt_00[4];
+	int length;      /* 0x04 */
+	float offset[3]; /* 0x08 */
+	float scale[3];  /* 0x14 */
+	char unbekannt_20[0x18];
+	float radius; /* 0x38 */
+	char unbekannt_3c[0x78];
+	unsigned char* positions; /* 0xb4 */
+	unsigned char* normals;   /* 0xb8 */
+	char unbekannt_bc[4];
+} MORPH_FRAME;
+
+typedef struct MORPH_ANIM {
+	char unbekannt_000[0x148];
+	int count; /* 0x148 */
+	char unbekannt_14c[0x10];
+	MORPH_FRAME* frames; /* 0x15c */
+} MORPH_ANIM;
+
+/* SIZE 0x7c */
+typedef struct MORPH_LAYER {
+	int frame;      /* 0x00 */
+	int next_frame; /* 0x04 */
+	int time;       /* 0x08 */
+	char unbekannt_0c[0x34];
+	float weight; /* 0x40 */
+	char unbekannt_44[0x20];
+	float time_rest;  /* 0x64 */
+	MORPH_ANIM* anim; /* 0x68 */
+	char unbekannt_6c;
+	unsigned char flags; /* 0x6d */
+	char unbekannt_6e[0xe];
+} MORPH_LAYER;
+
+/* ADDRESS: GOLD 0x00459190 */
+/* ADDRESS: GOLDDE 0x004591a0 */
+void d3_CalcMorphFrameWeights(MORPH_LAYER* layer, float* next_weight, float* weight)
+{
+	MORPH_ANIM* an;
+	float step;
+	float f;
+	float a;
+	float c;
+
+	an = layer->anim;
+	if (layer->flags & 2) {
+		step = 1.0f / an->frames[layer->next_frame].length;
+		f = layer->time * step;
+		if (layer->flags & 4) {
+			if (an->count <= 2) {
+				if (layer->next_frame <= 0) {
+					f = 1.0f - ((float) cos(f * 3.1415927f) + 1.0f) * 0.5f;
+				}
+				else if (layer->frame >= an->count - 1) {
+					f = 1.0f - ((float) cos((f + 1.0f) * 1.5707964f) + 1.0f);
+				}
+			}
+			else {
+				if (layer->next_frame <= 0) {
+					f = 1.0f - (float) cos(f * 1.5707964f);
+				}
+				else if (layer->frame >= an->count - 1) {
+					f = 1.0f - ((float) cos((f + 1.0f) * 1.5707964f) + 1.0f);
+				}
+			}
+		}
+		c = f - step * layer->time_rest;
+		a = 1.0f - c;
+	}
+	else {
+		step = 1.0f / an->frames[layer->frame].length;
+		f = layer->time * step;
+		if (layer->flags & 4) {
+			if (an->count <= 2 && layer->frame + 1 >= an->count - 1) {
+				f = 1.0f - ((float) cos(f * 3.1415927f) + 1.0f) * 0.5f;
+			}
+			else if (layer->next_frame >= an->count - 1) {
+				f = 1.0f - ((float) cos((f + 1.0f) * 1.5707964f) + 1.0f);
+			}
+			else if (layer->frame <= 0) {
+				f = 1.0f - (float) cos(f * 1.5707964f);
+			}
+		}
+		a = f + step * layer->time_rest;
+		c = 1.0f - a;
+	}
+	*next_weight = a;
+	*weight = c;
+}
+#endif
+
 /* Inferred name: blend position deltas, transform, then generate environment UVs. */
 /* ADDRESS: GOLD 0x004592f0 */
 /* ADDRESS: GOLDDE 0x00459300 */
@@ -750,7 +841,7 @@ void d3_BlendObjectMorphVertices(char* object, char* mesh, float* matrix)
 					f = MORPH_SLOT[layer].amount;
 					bias1[2] = f * bias1[2];
 				}
-				d3_CalcMorphFrameWeights((char*) &MORPH_SLOT[layer], &nextWeight, &currentWeight);
+				d3_CalcMorphFrameWeights((MORPH_LAYER*) &MORPH_SLOT[layer], &nextWeight, &currentWeight);
 				if (first) {
 					vertex = *(char**) mesh;
 					for (i = 0; i < *(int*) (mesh + 8); i++, vertex += 0x50) {
