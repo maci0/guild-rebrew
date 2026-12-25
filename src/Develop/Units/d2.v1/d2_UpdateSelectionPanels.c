@@ -45,12 +45,7 @@ extern void* d2_PrevSelectedBuilding;
 extern unsigned short* d2_LastSelectedItem;
 extern int d2_PrevSelectedPerson;
 extern int d2_PrevSelectedCount;
-#if defined(REBREW_GOLDDETL)
-#define g_774790 g_71d8ac
-#elif defined(REBREW_GOLD)
-#define g_774790 g_6f23d4
-#endif
-extern int g_774790;
+extern int d2_PrevSelectionGuardFlag;
 
 #if defined(REBREW_GOLD)
 /* The Gold linker folded equal functions. */
@@ -176,7 +171,7 @@ refresh:
 		sv_SelectedBuilding == *(char**) ((int) &d2_PrevSelectedBuilding) &&
 		d2_SelectedItem == *(int**) ((int) &d2_LastSelectedItem) &&
 		d2_SelectedPerson == *(int*) ((int) &d2_PrevSelectedPerson) &&
-		(*(int*) &sv_SelectionGuardFlag & 0xff) == g_774790 &&
+		(*(int*) &sv_SelectionGuardFlag & 0xff) == d2_PrevSelectionGuardFlag &&
 		sv_SelectedPersonCount == *(int*) ((int) &d2_PrevSelectedCount) && d2_SelectionPanelDirty == 0) {
 		return;
 	}
@@ -204,7 +199,7 @@ refresh:
 			d2_UpdateSelectionPanel();
 		}
 	}
-	g_774790 = *(int*) &sv_SelectionGuardFlag & 0xff;
+	d2_PrevSelectionGuardFlag = *(int*) &sv_SelectionGuardFlag & 0xff;
 	d2_PrevSelectedCount = sv_SelectedPersonCount;
 	if (d3_FocusedEntityObject == 0 && d2_InteriorBuilding == 0 && d2_VisitedBuilding == 0) {
 		d2_PrevInteriorBuilding = 0;

@@ -168114,9 +168114,11 @@ updated_by = "data"
 updated_at = "2026-12-25T15:38:42+00:00"
 
 ["GOLD.0x006f23d4"]
-name = "g_6f23d4"
+name = "d2_PrevSelectionGuardFlag"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-25T15:43:06+00:00"
 
 ["GOLD.0x006f2428"]
 name = "main_NetworkModeGateFlag"
@@ -173957,9 +173959,11 @@ updated_by = "rename"
 updated_at = "2026-12-25T15:38:35+00:00"
 
 ["GOLDTL.0x00774790"]
-name = "g_774790"
+name = "d2_PrevSelectionGuardFlag"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-25T15:43:04+00:00"
 
 ["GOLDTL.0x007747ec"]
 name = "g_7747ec"
@@ -175033,9 +175037,11 @@ backing = "d2_ActiveCannonUiState"
 type = "char[]"
 
 ["GOLDTL.0x009a9648"]
-name = "g_9a9648"
+name = "cut_SavedContextIndex"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-25T15:43:04+00:00"
 
 ["GOLDTL.0x009afe00"]
 name = "gm_ShuffledIndices"
@@ -175046,9 +175052,11 @@ updated_by = "data"
 updated_at = "2026-12-23T22:52:21+00:00"
 
 ["GOLDTL.0x009b0e00"]
-name = "g_9b0e00"
+name = "cut_SavedEventContextId"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-25T15:43:04+00:00"
 
 ["GOLDTL.0x009b43e0"]
 name = "cut_CombatActionWeights"
@@ -179617,9 +179625,11 @@ updated_by = "data"
 updated_at = "2026-12-25T15:38:44+00:00"
 
 ["GOLDDE.0x006f23d4"]
-name = "g_6f23d4"
+name = "d2_PrevSelectionGuardFlag"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-25T15:43:08+00:00"
 
 ["GOLDDE.0x006f2428"]
 name = "main_NetworkModeGateFlag"
@@ -185524,9 +185534,11 @@ updated_by = "data"
 updated_at = "2026-12-25T15:38:46+00:00"
 
 ["GOLDDETL.0x0071d8ac"]
-name = "g_71d8ac"
+name = "d2_PrevSelectionGuardFlag"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-25T15:43:10+00:00"
 
 ["GOLDDETL.0x0071d90c"]
 name = "g_7747ec"
@@ -186565,9 +186577,11 @@ backing = "d2_ActiveCannonUiState"
 type = "char[]"
 
 ["GOLDDETL.0x009516d0"]
-name = "g_9516d0"
+name = "cut_SavedContextIndex"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-25T15:43:10+00:00"
 
 ["GOLDDETL.0x00957e64"]
 name = "cut_DuelFighterB"
@@ -186587,9 +186601,11 @@ name = "he_EventCallbacks"
 type = "char[]"
 
 ["GOLDDETL.0x00958c80"]
-name = "g_958c80"
+name = "cut_SavedEventContextId"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-25T15:43:10+00:00"
 
 ["GOLDDETL.0x00958d34"]
 name = "cut_TrialVerdicts"

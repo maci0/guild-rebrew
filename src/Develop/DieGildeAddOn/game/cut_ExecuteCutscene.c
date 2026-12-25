@@ -19,10 +19,8 @@ extern int cm_PacketDeltaBase;
 extern int cut_SkipMode;
 /* The unnamed globals carry their GOLDTL address; the other editions map them to their own. */
 #if defined(REBREW_GOLD)
-#define g_9a9648 cut_SavedContextIndex
 #define g_9b0020 g_92bee0
 #define g_9b0940 g_92c600
-#define g_9b0e00 g_92cac0
 /* Same functions under their GOLD names. */
 #define cut_DestroyAllActiveCharacters cut_DestroyAllCharacters
 #define cut_PauseWorldAndCharacters gm_PauseGameSimulation
@@ -32,20 +30,18 @@ void cut_DestroyAllCharacters(void);
 void gm_PauseGameSimulation(void);
 void gm_ResumeGameSimulation(void);
 #elif defined(REBREW_GOLDDETL)
-#define g_9a9648 g_9516d0
 #define g_9b0020 g_9580a0
 #define g_9b0940 g_9587c0
-#define g_9b0e00 g_958c80
 #endif
 #if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
 #define CUT_SCENE_CONTROL_COUNT 0x300
 #else
 #define CUT_SCENE_CONTROL_COUNT 0x400
 #endif
-extern int g_9a9648;
+extern int cut_SavedContextIndex;
 unsigned short g_9b0020[CUT_SCENE_CONTROL_COUNT];
 char g_9b0940[0x480];
-extern int g_9b0e00;
+extern int cut_SavedEventContextId;
 
 void cut_UpdateClock(void);
 
@@ -128,8 +124,8 @@ void cut_ExecuteCutscene(int* event)
 	dirty.maxX = d2_DirtyMaxX;
 	dirty.maxY = d2_DirtyMaxY;
 	dirty.minY = d2_DirtyMinY;
-	g_9a9648 = d3_CurrentContextIndex;
-	g_9b0e00 = evt_ActiveContextId;
+	cut_SavedContextIndex = d3_CurrentContextIndex;
+	cut_SavedEventContextId = evt_ActiveContextId;
 	cut_DuelTurnCounter = 0;
 	d3_ResetActionTimers();
 	a = 0x480;
@@ -338,7 +334,7 @@ fill_tail:
 				}
 			}
 		}
-		d3_SelectSceneContext(g_9a9648, 0);
+		d3_SelectSceneContext(cut_SavedContextIndex, 0);
 		if (d3_ActiveSky != 0) {
 			d3_ResetSkyDomeNormals(d3_ActiveSky, 1);
 		}
@@ -392,7 +388,7 @@ fill_tail:
 		}
 	}
 	cut_ActiveCutscene = 0;
-	evt_ActiveContextId = g_9b0e00;
+	evt_ActiveContextId = cut_SavedEventContextId;
 #undef e
 #undef CUT_SCENE_CONTROL_COUNT
 #undef CUT_SCENE_DISPLAY_FLAGS
