@@ -73,8 +73,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Record allocated | create | `duplicate` | -1 Abort, thieves go home | Another gang is already breaking into this building, so the second burglary is rejected. action_state = -1, due_time = now + 1 second. | `result = 4` | `he_StartHandlungSearch` `he_fn_Handlung` `gm_AddTime` | `he_RunEinbruch.c:99` |
-| 1 | Record allocated | create | `!duplicate` | 0 Send thieves | The burglary is on and the thieves leave in a moment. due_time = now + 1 second. |  | `he_StartHandlungSearch` `he_fn_Handlung` `gm_AddTime` | `he_RunEinbruch.c:104` |
+| 0 | Record allocated | create | `duplicate` | -1 Abort, thieves go home | Another gang is already breaking into this building, so the second burglary is rejected. action_state = -1, due_time = now + 1 second. | `result = 4` | `he_StartHandlungSearch` `he_fn_Handlung` `gm_AddTime` | `he_RunEinbruch.c:97` |
+| 1 | Record allocated | create | `!duplicate` | 0 Send thieves | The burglary is on and the thieves leave in a moment. due_time = now + 1 second. |  | `he_StartHandlungSearch` `he_fn_Handlung` `gm_AddTime` | `he_RunEinbruch.c:102` |
 | 2 | 0 Send thieves | tick | `!target_found` | -1 Abort, thieves go home | The target building no longer exists before the thieves set out, so the burglary is called off. | `result = 4` |  | `0x0056a046` |
 | 3 | 0 Send thieves | tick | `target_found` | 1 Thieves walking to target | The thieves drop what they are doing and walk to the target building. For each actor id != -1 that resolves: he_AssignActionSlot(target, 0, thief, record), cancel its character actions, ch_StartMovement to the target with tag "Einbruch" (burglary). due_time = now + 4 minutes. | `thieves_assigned = 1` | `gm_StartFilteredEntitySearch` `gm_LookupEntityRecordById` `he_AssignActionSlot` `cm_SendCancelCharacterActions` `ch_StartMovement` `gm_AddTime` | `0x0056a0e7` |
 | 4 | 1 Thieves walking to target | tick | `!target_found` | -1 Abort, thieves go home | The target building disappeared while the thieves were on their way, so the burglary is called off. | `result = 4` |  | `0x0056a112` |
@@ -126,16 +126,16 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `he_StartEinbruch` | C source | RELOC | GOLDTL `0x00569f70` | [`he_RunEinbruch.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunEinbruch.c) |
-| `he_RunEinbruch` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00569ff0` | [`he_RunEinbruch.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunEinbruch.c) |
+| `he_RunEinbruch` | native disassembly | RELOC | GOLDTL `0x00569ff0` | [`he_RunEinbruch.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunEinbruch.c) |
 
 ## Notes
 
-- he_RunEinbruch is SIZE_MISMATCH in all editions. Verified against the 3772 native bytes at GOLDTL 0x00569ff0: the jump table at 0x0056ae8c (-2 and -1 to 0x0056adc4, 0 to 0x0056a02d, 1 to 0x0056a0f9, 2 to 0x0056a1f0, 3 to 0x0056a31b, 4 to 0x0056a3de, 5 to 0x0056a654), every write to +0x70, the full call sequence and the branch conditions of states 0 to 4 and the entry, success roll and exit of state 5 agree with the C body.
+- Verified against the 3772 native bytes at GOLDTL 0x00569ff0: the jump table at 0x0056ae8c (-2 and -1 to 0x0056adc4, 0 to 0x0056a02d, 1 to 0x0056a0f9, 2 to 0x0056a1f0, 3 to 0x0056a31b, 4 to 0x0056a3de, 5 to 0x0056a654), every write to +0x70, the full call sequence and the branch conditions of states 0 to 4 and the entry, success roll and exit of state 5 agree with the C body.
 - State 5 (0x0056a8cb to 0x0056acc7) was checked instruction by instruction. Money: (gm_RandomMod(0x32) * [0x662a2c] (float 0.001) + [0x6629c8] (double 1.0)) * inventory value, truncated, then * (gm_GetBuildingTechEffect(home building, 1, 1) * [0x662a70] (float 0.0025) + 1.0), truncated and floored at 0 (0x0056a92e to 0x0056a983). Per object: max(1, (int)(amount * [0x6629f8] (double 0.1) * gm_GetMsgField(target, object))) (0x0056aac6 to 0x0056aae4); the season price times that quantity is summed and added to home building +0x4d and to +0x14 of its entity table entry. Messages: 0x19e6 (0x19c1, victim, target) plus the loot list to the employer with _NACHRICHTEN_HS_74, 0x19e8 (target, sum) to the victim with _NACHRICHTEN_HS_27. The C body computes the same values; it looks the home building up once more than native code.
 - cm_RequestTransferCurrencyNoKill names the receiver first: cm_ExTransferCurrency (RELOC) subtracts the amount from the second id and adds it to the first. In state 5 the loot goes from the victim to the burglars' employer. In state 4 the native code passes the patrol's owner first (0x0056a54e), so the employer pays the fine, as texts 0x19ea ('You must pay a fine of %T to X') and 0x19eb ('That brings you %T') say and as in Raubzug (he_RunRaubzug.c:247).
 - State 5 also writes action_state = -1 at 0x0056a6d6 when the address of the victim's slot record is NULL. That address is a table base plus an offset and cannot be NULL, so the transition is omitted.
 - The handler never calls cm_SendSetHE: action_state is written locally. Whether other peers run this record was not determined from these two functions.
 - he_HasNoActiveAction0x62 (RELOC in all three clients) returns 0 when a kind 0x62 Schutzgeld (protection money) record targets this building (+0xb0 = building id) with answer +0xb8 == 1, that is the owner has agreed to pay the collector; otherwise 1 (he_HasNoActiveAction0x62.c:10-15). So a burglary fails while a paid Schutzgeld demand on the target is still running. It does not test building bit 0x100, which marks the paid protection for 0x30 hours.
-- GoldDETL and Gold differ only in the addresses of the amount format string and the empty loot text (he_RunEinbruch.c:62-71).
+- GoldDETL and Gold differ only in the addresses of the amount format string and the empty loot text (he_RunEinbruch.c:62-68).
 - Create handler registered for action kind 0x3f; the per-step handler is he_RunEinbruch, which owns the states after this decision.
-- he_StartEinbruch is not in the GOLD function table; he_RunEinbruch is (GOLD 0x00561cc0, 3776 bytes, SIZE_MISMATCH).
+- he_StartEinbruch is not in the GOLD function table; he_RunEinbruch is (GOLD 0x00561cc0, 3776 bytes).

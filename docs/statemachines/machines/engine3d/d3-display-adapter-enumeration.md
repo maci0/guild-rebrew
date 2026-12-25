@@ -89,14 +89,14 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_EnumerateDisplayAdapters` | native disassembly | RELOC | GOLDTL `0x0041a380` | [`d3_EnumerateDisplayAdapters.c`](../../../../src/Develop/Units/d3/d3_EnumerateDisplayAdapters.c) |
-| `d3_EnumerateDisplayAdapters` | native disassembly | RELOC | GOLDDETL `0x004180c0` | [`d3_EnumerateDisplayAdapters.c`](../../../../src/Develop/Units/d3/d3_EnumerateDisplayAdapters.c) |
+| `d3_EnumerateDisplayAdapters` | native disassembly | RELOC | GOLDTL `0x0041a380` | [`d8_vesa.c`](../../../../src/Develop/Units/d8_vesa/d8_vesa.c) |
+| `d3_EnumerateDisplayAdapters` | native disassembly | RELOC | GOLDDETL `0x004180c0` | [`d8_vesa.c`](../../../../src/Develop/Units/d8_vesa/d8_vesa.c) |
 
 ## Notes
 
-- Read from GoldTL 0x0041a380 (C status SIZE_MISMATCH). The 0x47 and 0x4d branches agree with the C text.
+- Read from GoldTL 0x0041a380. The 0x47 and 0x4d branches agree with the C text.
 - Format names follow the Direct3D 8 enum: 0x47 D3DFMT_D24X8, 0x4d D3DFMT_D24S8, 0x50 D3DFMT_D16.
 - After all modes of an adapter are filtered the list is sorted with d3_CompareDisplayModes.
 - Adapter removal (0x0041a895): windowed play wanted and caps bit 0x80000 at +0x438 clear (D3DCAPS2_CANRENDERWINDOWED), or no modes left.
 - The function creates the Direct3D 8 object on first use and returns the adapter count, 0 when creation fails.
-- GOLDDETL 0x004180c0 (1360 bytes) was read: it has the same instruction sequence as GOLDTL 0x0041a380 apart from global and string addresses and one trailing alignment byte, so it shares the 0x50 branch modelled above (re-read at 0x0041a712 to 0x0041a75a; the C text, d3_EnumerateDisplayAdapters.c:113-125, has the same inverted logic, so there is no finding). Gold uses DirectDraw, see dd-select-device-dialog.
+- GOLDDETL 0x004180c0 (1360 bytes) was read: it has the same instruction sequence as GOLDTL 0x0041a380 apart from global and string addresses and one trailing alignment byte, so it shares the 0x50 branch modelled above (re-read at 0x0041a712 to 0x0041a75a; the C text, d8_vesa.c:273-285, has the same inverted logic, so there is no finding). Gold uses DirectDraw, see dd-select-device-dialog.

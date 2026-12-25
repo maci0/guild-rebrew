@@ -397,7 +397,7 @@
         "bits |= role == 0x23 ? 0x4000 : (role == 0x24 ? 0x8000 : 0x10000)"
       ],
       "doc": "The character is marked as nominee for the title of this year.",
-      "src": "amt_NominateSpecialOfficeCandidates.c:99"
+      "src": "amt_NominateSpecialOfficeCandidates.c:98"
     },
     {
       "from": "*",

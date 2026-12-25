@@ -38,7 +38,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not started |  | initial | The building panel is in control. |  |
 | Preconditions |  | choice | Owner, running kidnapping and held prisoner are checked. |  |
-| Refusal message |  | choice | A message box with the text at g_14aba0c tells the player the action is not possible now. |  |
+| Refusal message |  | choice | A message box with the text at txt_TextEntries[0x19bb] tells the player the action is not possible now. |  |
 | Person picker |  | normal | The player chooses a victim among persons matching gm_TargetPersonTypeMask and gm_TargetPersonFilter; the pick opens d2_RunEntfuehrungDialog. | [Office overview target picker](ui-d2-target-picker.md) |
 
 ## Transitions

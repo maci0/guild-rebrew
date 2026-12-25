@@ -105,7 +105,7 @@ stateDiagram-v2
 
 ## Notes
 
-- GOLD, GOLDDETL and GOLDTL are SIZE_MISMATCH. Control flow was read from the GOLDTL listing of 0x00541620: entry and fade loop (0x00541620 to 0x00541720), scroll loop and everything after it (0x00541e48 to 0x00541fee).
+- Control flow was read from the GOLDTL listing of 0x00541620: entry and fade loop (0x00541620 to 0x00541720), scroll loop and everything after it (0x00541e48 to 0x00541fee).
 - Unverified remainder: the report building block 0x005417a4 to 0x00541db4 (line items, loan and tax sums) was compared with the C body by call order only, not instruction by instruction. It contains no loop exit and no input handling, but the sums passed to gm_CheckAndCollectEntityDebt come from it.
 - The fade loop tests the sprite once before the first frame (0x00541677). The model needs one frame event for a fade that is already done.
 - If the first main_RunFrameLoop call of the scroll loop returns 0 the scroll is destroyed without an input check.

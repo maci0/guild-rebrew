@@ -93,7 +93,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `msx_StartLocationTrack` | C source | RELOC | GOLDTL `0x004c2100` | [`msx_StartLocationTrack.c`](../../../../src/Develop/Units/Msx/msx_StartLocationTrack.c) |
+| `msx_StartLocationTrack` | C source | RELOC | GOLDTL `0x004c2100` | [`msx_StartLocationTrack.c`](../../../../src/Develop/DieGildeAddOn/game/msx_StartLocationTrack.c) |
 
 ## Notes
 

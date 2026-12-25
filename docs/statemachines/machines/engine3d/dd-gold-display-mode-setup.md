@@ -116,7 +116,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `dd_InitDisplayMode` | C source | RELOC | GOLD `0x0041d2e0` | [`dd_InitDisplayMode.c`](../../../../src/Develop/Units/dd_vesa/dd_InitDisplayMode.c) |
+| `dd_InitDisplayMode` | C source | RELOC | GOLD `0x0041d2e0` | [`Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/Dd_vesa.c) |
 
 ## Notes
 

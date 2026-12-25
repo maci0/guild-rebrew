@@ -53,16 +53,16 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Editing | frame | `clicked == 0` | Editing | Remove is disabled while the route has at most one stop. A slot whose widget id is -1 and whose ware is set gets its widgets with the stored quantity, at least 1. | `remove_enabled = !(has_head && points <= 1)` | `rt_CountRoutePoints` `d2_SetElementEnabled` `d2_CreateRouteWareSlot` `d2_SetElementValue` `d2_GetControlValue` | `d2_RunTradeRouteEditor.c:225` |
-| 1 | Editing | frame | `clicked == 1` | Close requested | Close button or right click. | `write_back = 1` |  | `d2_RunTradeRouteEditor.c:222` |
-| 2 | Editing | frame | `clicked == 3` | Choosing upper slot ware | An upper slot icon was clicked. |  | `d2_SetGroupVisibility` | `d2_RunTradeRouteEditor.c:296` |
-| 3 | Choosing upper slot ware | automatic | `ware_changed` | Editing | The new ware is stored and the slot's three widgets are destroyed, so the next frame recreates them for the new ware. |  | `d2_DestroyElementTriple` `d2_SetGroupVisibility` | `d2_RunTradeRouteEditor.c:305` |
-| 4 | Choosing upper slot ware | automatic | `!ware_changed` | Editing | The same ware was picked; the slot is left as it was. |  | `d2_SetGroupVisibility` | `d2_RunTradeRouteEditor.c:304` |
-| 5 | Editing | frame | `clicked == 4` | Choosing lower slot ware | A lower slot icon was clicked. |  | `d2_SetGroupVisibility` | `d2_RunTradeRouteEditor.c:295` |
-| 6 | Choosing lower slot ware | automatic |  | Editing | The chosen ware is stored in the lower slot. The slot widgets are not destroyed, so a slot that already had widgets keeps them for the old ware until the dialog is reopened. |  | `d2_SetGroupVisibility` | `d2_RunTradeRouteEditor.c:310` |
-| 7 | Editing | frame | `clicked == 2` | Stop removed | The stop's radio slot is cleared, the list head moves on when the stop was the head, the node is freed, all radio slots are cleared and the markers are rebuilt for the remaining stops; the first one is selected. | `write_back = 0` | `d2_FindRadioSlotByValue` `d2_ClearRoutePointSlot` `d2_ResetRouteRadioGroup` `d2_BuildRadioGroupFromSlots` `m_UnlinkAndFreeNode` `d2_AddRoutePointMarker` `d2_SelectRadioGroup` | `d2_RunTradeRouteEditor.c:315` |
-| 8 | Close requested | closed | `write_back` | Closed | Every slot with widgets copies its slider value into the stop's quantity, then the form is destroyed. |  | `d2_GetControlValue` `d2_DestroyForm` `d2_SetGroupVisibility` | `d2_RunTradeRouteEditor.c:344` |
-| 9 | Stop removed | closed |  | Closed | The freed stop is not written to because route_point is 0 after the marker rebuild loop. |  | `d2_DestroyForm` `d2_SetGroupVisibility` | `d2_RunTradeRouteEditor.c:356` |
+| 0 | Editing | frame | `clicked == 0` | Editing | Remove is disabled while the route has at most one stop. A slot whose widget id is -1 and whose ware is set gets its widgets with the stored quantity, at least 1. | `remove_enabled = !(has_head && points <= 1)` | `rt_CountRoutePoints` `d2_SetElementEnabled` `d2_CreateRouteWareSlot` `d2_SetElementValue` `d2_GetControlValue` | `d2_RunTradeRouteEditor.c:304` |
+| 1 | Editing | frame | `clicked == 1` | Close requested | Close button or right click. | `write_back = 1` |  | `d2_RunTradeRouteEditor.c:301` |
+| 2 | Editing | frame | `clicked == 3` | Choosing upper slot ware | An upper slot icon was clicked. |  | `d2_SetGroupVisibility` | `d2_RunTradeRouteEditor.c:378` |
+| 3 | Choosing upper slot ware | automatic | `ware_changed` | Editing | The new ware is stored and the slot's three widgets are destroyed, so the next frame recreates them for the new ware. |  | `d2_DestroyElementTriple` `d2_SetGroupVisibility` | `d2_RunTradeRouteEditor.c:387` |
+| 4 | Choosing upper slot ware | automatic | `!ware_changed` | Editing | The same ware was picked; the slot is left as it was. |  | `d2_SetGroupVisibility` | `d2_RunTradeRouteEditor.c:386` |
+| 5 | Editing | frame | `clicked == 4` | Choosing lower slot ware | A lower slot icon was clicked. |  | `d2_SetGroupVisibility` | `d2_RunTradeRouteEditor.c:377` |
+| 6 | Choosing lower slot ware | automatic |  | Editing | The chosen ware is stored in the lower slot. The slot widgets are not destroyed, so a slot that already had widgets keeps them for the old ware until the dialog is reopened. |  | `d2_SetGroupVisibility` | `d2_RunTradeRouteEditor.c:392` |
+| 7 | Editing | frame | `clicked == 2` | Stop removed | The stop's radio slot is cleared, the list head moves on when the stop was the head, the node is freed, all radio slots are cleared and the markers are rebuilt for the remaining stops; the first one is selected. | `write_back = 0` | `d2_FindRadioSlotByValue` `d2_ClearRoutePointSlot` `d2_ResetRouteRadioGroup` `d2_BuildRadioGroupFromSlots` `m_UnlinkAndFreeNode` `d2_AddRoutePointMarker` `d2_SelectRadioGroup` | `d2_RunTradeRouteEditor.c:397` |
+| 8 | Close requested | closed | `write_back` | Closed | Every slot with widgets copies its slider value into the stop's quantity, then the form is destroyed. |  | `d2_GetControlValue` `d2_DestroyForm` `d2_SetGroupVisibility` | `d2_RunTradeRouteEditor.c:426` |
+| 9 | Stop removed | closed |  | Closed | The freed stop is not written to because route_point is 0 after the marker rebuild loop. |  | `d2_DestroyForm` `d2_SetGroupVisibility` | `d2_RunTradeRouteEditor.c:438` |
 
 ## Events
 
@@ -86,11 +86,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_EditRoutePointDialog` | native disassembly | NEAR_MATCHING | GOLDTL `0x004bf1b0` | [`d2_RunTradeRouteEditor.c`](../../../../src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c) |
+| `d2_EditRoutePointDialog` | native disassembly | RELOC | GOLDTL `0x004bf1b0` | [`d2_RunTradeRouteEditor.c`](../../../../src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c) |
 | `d2_ResetElementTriple` | C source | EXACT | GOLDTL `0x004bf1a0` | [`d2_RunTradeRouteEditor.c`](../../../../src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c) |
 
 ## Notes
 
-- The dialog returns at once without a form when the stop's target table or owner record is not found (d2_RunTradeRouteEditor.c:160).
+- The dialog returns at once without a form when the stop's target table or owner record is not found (d2_RunTradeRouteEditor.c:239).
 - The number of slot icons (1, 2 or 3) follows the owner record type minus 0x134.
-- Native check of GOLDTL 0x4bf1b0 (NEAR_MATCHING): the call sequence matches the C, including d2_DestroyElementTriple only on the upper slot path (0x4bf737) and no destroy after d2_RunChooseRoutingGoodDialog (0x4bf74c).
+- Native check of GOLDTL 0x4bf1b0: the call sequence matches the C, including d2_DestroyElementTriple only on the upper slot path (0x4bf737) and no destroy after d2_RunChooseRoutingGoodDialog (0x4bf74c).

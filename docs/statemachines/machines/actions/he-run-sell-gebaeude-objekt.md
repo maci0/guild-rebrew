@@ -87,5 +87,5 @@ stateDiagram-v2
 
 ## Notes
 
-- GOLD 0x0055bd20 has status SIZE_MISMATCH (688 bytes against 592 in GoldTL). The GOLD body was not examined; the machine describes GoldTL and GoldDETL (RELOC).
+- GOLD 0x0055bd20 has 688 bytes against 592 in GoldTL. The GOLD body was not examined; the machine describes GoldTL and GoldDETL (RELOC).
 - In state 1 the gm_CheckEntityType branch runs whenever the building exists, also when no object of the type is left.

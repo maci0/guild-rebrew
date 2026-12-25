@@ -101,7 +101,7 @@ stateDiagram-v2
 
 ## Notes
 
-- The C body is SIZE_MISMATCH in GOLDTL and GOLDDETL (585 bytes). Branch order and the writes to 0x7e2700 (flag), 0x774654 (close counter) and 0x7746cc (selected room) were read from the GOLDTL listing.
+- The C body has 585 bytes in GOLDTL and GOLDDETL. Branch order and the writes to 0x7e2700 (flag), 0x774654 (close counter) and 0x7746cc (selected room) were read from the GOLDTL listing.
 - GOLDDETL (0x0050fbe0) has no test of main_LoopFlags & 0x10000: its listing goes from the pending flag test at 0x0050fbef straight to the local player slot load at 0x0050fbf5, where GOLDTL tests the flag at 0x00526935. In GOLDDETL an entry request is therefore also accepted during a cutscene frame mask.
 - Other code also clears the flag: gm_RunGebaeudeVisit, gm_IsGebaeudeOpen, sv_HandleObjects, cut_UpdateCutscenes, d3_UpdateBuildingInteriorState, d2_RunKanoneUI and d2_RunRoundSummaryDialog. Those paths belong to other slices.
 - d2_HandleEntityChooser is one caller: it picks a building on the city map and requests the entry (machine ui-d2-entity-chooser).

@@ -75,10 +75,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_DisplaySetupDlgProc` | native disassembly | RELOC | GOLDTL `0x0041adc0` | [`d3_DisplaySetupDlgProc.c`](../../../../src/Develop/Units/d3/d3_DisplaySetupDlgProc.c) |
+| `d3_DisplaySetupDlgProc` | native disassembly | RELOC | GOLDTL `0x0041adc0` | [`d8_vesa.c`](../../../../src/Develop/Units/d8_vesa/d8_vesa.c) |
 
 ## Notes
 
-- Read from GOLDTL 0x0041adc0 (NEAR_MATCHING in GOLDTL and GOLDDETL). The message dispatch is the subtract chain at 0x0041adca-0x0041adfb.
+- Read from GOLDTL 0x0041adc0. The message dispatch is the subtract chain at 0x0041adca-0x0041adfb.
 - d3_DisplaySetupLastAdapter (0x006777a8) is -1 in the GOLDTL .data image. Its only accesses are the read at 0x0041ae25 and the store at 0x0041ae42, so it is not reset when the dialog opens again and keeps the adapter of the previous showing.
 - Combo box messages used: 0x147 get selection, 0x14b reset, 0x143 add string, 0x151 set item data, 0x150 get item data, 0x14e set selection.

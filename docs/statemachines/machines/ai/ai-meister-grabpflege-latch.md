@@ -77,5 +77,5 @@ stateDiagram-v2
 
 ## Notes
 
-- GOLD, GOLDTL and GOLDDETL status is NEAR_MATCHING. The transitions were read from the GOLDTL decompile at 0x004831f0, which agrees with ai_StartGrabpflege.c:36..92.
-- Despite its name this routine is not a method pick callback. Its only caller is ai_PlanMasterProduction.c:303.
+- The transitions were read from the GOLDTL decompile at 0x004831f0, which agrees with ai_StartGrabpflege.c:36..92.
+- Despite its name this routine is not a method pick callback. Its only caller is ai_PlanMasterProduction.c:280.

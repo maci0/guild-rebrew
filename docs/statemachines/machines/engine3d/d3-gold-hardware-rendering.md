@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3-gold-hardware-rendering.json`](../../data/engi
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Display device and options](map-engine3d-device.md)
 
-Gold only. The byte at 0x00633450 says whether the scene is drawn through the Direct3D device (1) or by the software path (0). d3_SetHardwareRendering turns it on only when a render device exists (g_63345c) and the caller asks for it. When the value changes after engine init, the scene render cache is dropped, all textures are reloaded and the scene is relit.
+Gold only. The byte at 0x00633450 says whether the scene is drawn through the Direct3D device (1) or by the software path (0). d3_SetHardwareRendering turns it on only when a render device exists (d3_HardwareAvailable) and the caller asks for it. When the value changes after engine init, the scene render cache is dropped, all textures are reloaded and the scene is relit.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-gold-hardware-rendering)
 
@@ -54,7 +54,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `enabled` | input | bool | 0 |  | Argument of d3_SetHardwareRendering: the caller wants hardware rendering. |
-| `device` | input | bool | 0 |  | g_63345c: a Direct3D render device exists. d3_Shutdown releases the device only when this byte is set. |
+| `device` | input | bool | 0 |  | d3_HardwareAvailable: a Direct3D render device exists. d3_Shutdown releases the device only when this byte is set. |
 | `initialized` | input | bool | 0 |  | d3_Initialized: the 3D engine has finished its init, so scene objects, textures and lighting exist. |
 | `hw` | output | bool | 0 |  | The byte at 0x00633450. Read as the hardware rendering switch by the light flicker, object lighting, floor tile texture and sky dome code. |
 
@@ -67,4 +67,4 @@ stateDiagram-v2
 ## Notes
 
 - The rebuild at d3_SetHardwareRendering.c:40 to 42 runs only when d3_Initialized is set; before init a change only stores the byte.
-- 0x00633450 lies past the raw data of GOLD's .data section (raw bytes end at 0x00631000), so it is zero at load and the machine starts in software. The only writers are d3_SetHardwareRendering (0x0043bb93 stores 1, 0x0043bbd0 stores 0). Its caller at 0x0043c0ae is the GOLD engine init (GOLD 0x0043bc20, C in GOLD.d3_Init.c; the inventory names that address d2_RunCharacterDebugDialog), which passes the device byte g_63345c after d3d_SelectRenderDevice and d3d_CreateRenderDevice and before it sets d3_Initialized (0x0043c0c7). So GOLD draws through Direct3D whenever a render device was created, and the init call triggers no rebuild.
+- 0x00633450 lies past the raw data of GOLD's .data section (raw bytes end at 0x00631000), so it is zero at load and the machine starts in software. The only writers are d3_SetHardwareRendering (0x0043bb93 stores 1, 0x0043bbd0 stores 0). Its caller at 0x0043c0ae is the GOLD engine init (GOLD 0x0043bc20, C in d3_Init.c; the inventory names that address d2_RunCharacterDebugDialog), which passes the device byte d3_HardwareAvailable after d3d_SelectRenderDevice and d3d_CreateRenderDevice and before it sets d3_Initialized (0x0043c0c7). So GOLD draws through Direct3D whenever a render device was created, and the init call triggers no rebuild.

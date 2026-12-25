@@ -68,7 +68,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | exec | `kind == 4` | 4 Decay all pairs | The periodic fading of all relations. The four numbers say above which value sympathy shrinks, below which value antipathy shrinks, and by how much. Thresholds as in the server body, command.c:5673-5387. Both ids at +0x10 and +0x14 are first rewritten by cm_ResolveSpecialEntityId. | `hi = mode >= 4 ? 0x28 : mode == 3 ? 0x37 : mode == 2 ? 0x46 : mode == 1 ? 0x55 : 0x64`<br>`lo = mode >= 4 ? -115 : mode == 3 ? -105 : mode == 2 ? -95 : mode == 1 ? -85 : -75`<br>`step_down = mode >= 4 ? -20 : mode == 3 ? -16 : mode == 2 ? -12 : mode == 1 ? -8 : -5`<br>`step_up = mode >= 4 ? 3 : mode == 3 ? 5 : mode == 2 ? 7 : mode == 1 ? 9 : 11`<br>`ret = 0` | `cm_ResolveSpecialEntityId` | `0x004c8e0a` |
+| 0 | Idle | exec | `kind == 4` | 4 Decay all pairs | The periodic fading of all relations. The four numbers say above which value sympathy shrinks, below which value antipathy shrinks, and by how much. Thresholds as in the server body, command.c:11667-5387. Both ids at +0x10 and +0x14 are first rewritten by cm_ResolveSpecialEntityId. | `hi = mode >= 4 ? 0x28 : mode == 3 ? 0x37 : mode == 2 ? 0x46 : mode == 1 ? 0x55 : 0x64`<br>`lo = mode >= 4 ? -115 : mode == 3 ? -105 : mode == 2 ? -95 : mode == 1 ? -85 : -75`<br>`step_down = mode >= 4 ? -20 : mode == 3 ? -16 : mode == 2 ? -12 : mode == 1 ? -8 : -5`<br>`step_up = mode >= 4 ? 3 : mode == 3 ? 5 : mode == 2 ? 7 : mode == 1 ? 9 : 11`<br>`ret = 0` | `cm_ResolveSpecialEntityId` | `0x004c8e0a` |
 | 1 | Idle | exec |  | Find target slot | A command about specific characters arrives. Both ids at +0x10 and +0x14 were first rewritten by cm_ResolveSpecialEntityId. |  | `cm_ResolveSpecialEntityId` | `0x004c8f72` |
 | 2 | Find target slot | automatic | `!target_ok` | Unknown or dead slot, returns 1 | The target character is gone. | `ret = 1` |  | `0x004c8f89` |
 | 3 | Find target slot | automatic | `kind == 3` | 3 Scale target column of the second matrix | The command concerns everybody's view of the target. | `ret = 0` |  | `0x004c8fb5` |
@@ -112,12 +112,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cm_ExUpdateRelationMatrix` | C source | RELOC | GOLDTL `0x004c8de0` | [`cm_ExUpdateRelationMatrix.c`](../../../../src/Develop/DieGildeAddOn/command/cm_ExUpdateRelationMatrix.c) |
+| `cm_ExUpdateRelationMatrix` | C source | RELOC | GOLDTL `0x004c8de0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 | `cm_ExCopyEntityData` | C source | EXACT | SERVER `0x1000ec00` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 
-- The client function is NEAR_MATCHING in GOLDTL and SIZE_MISMATCH in GOLDDETL. The kind tests, the two slot lookups, the reject path and the common exit were read from the GOLDTL binary at the cited addresses.
+- The kind tests, the two slot lookups, the reject path and the common exit were read from the GOLDTL binary at the cited addresses.
 - The decay constants were decoded from the GOLDTL client bytes (0x004c8e16 to 0x004c8ee3) and agree with the server twin cm_ExCopyEntityData (EXACT in SERVER) and the client C body: mode 0 100, -75, -5, +11; mode 1 85, -85, -8, +9; mode 2 70, -95, -12, +7; mode 3 55, -105, -16, +5; mode 4 or more 40, -115, -20, +3 (the mode is compared unsigned, so a negative mode also takes this set) (upper threshold, lower threshold, change above, change below). The result is clamped to -127..127 (0x004c8f2c to 0x004c8f67).
 - The server function name cm_ExCopyEntityData is inherited. Its body is this relation update.
 - Matrix names in the client C are gm_EntityRelationMatrix and gm_RelationDeltaMatrix. Rows are source slots, columns are target slots.

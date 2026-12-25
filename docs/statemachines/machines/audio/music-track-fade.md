@@ -67,14 +67,14 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | stream-ended |  | Stream closed | The piece stopped playing on its own. Any fade is dropped (fade_mode 0, volume left as it was), the stream is closed, and a queued next piece with an open handle is unpaused. |  | `msx_GetStreamStatus` `msx_CloseStream` `msx_PauseStream` | `0x004202b6` |
-| 1 | 0 No fade | begin-in |  | 1 Fade in | What msx_StartTrackFade(track, 1) does on a piece without a fade. The game never takes this edge: its only caller with mode 1 is msx_StartTrackInternal for a track in fade_mode 2 (msx.c:144). | `start_vol = cur` |  | `msx.c:246` |
-| 2 | 0 No fade | begin-out |  | 2 Fade out | A soft stop begins. The loudness at this moment is remembered so the fade length matches it. | `start_vol = cur` |  | `msx.c:246` |
-| 3 | 1 Fade in | begin-out |  | 2 Fade out | A soft stop arrives in the middle of a fade in. The fade turns around from the loudness reached so far. | `start_vol = cur` |  | `msx.c:246` |
-| 4 | 2 Fade out | begin-in |  | 1 Fade in | The piece is wanted again while it fades out. The fade turns around and the piece becomes louder again. | `start_vol = cur` |  | `msx.c:246` |
-| 5 | 2 Fade out | begin-out |  | 2 Fade out | A second soft stop restarts the fade out from the current loudness. | `start_vol = cur` |  | `msx.c:246` |
-| 6 | Stream closed | resume-start |  | 1 Fade in | A piece that was interrupted earlier is started again in the middle. It begins silent and fades in so the jump is not heard. | `cur = 0`<br>`start_vol = 0` |  | `msx.c:120` |
-| 7 | Stream closed | fresh-start |  | 0 No fade | A piece is started from its beginning. No fade is needed, it plays at target loudness at once. | `cur = target` |  | `msx.c:105` |
-| 8 | 0 No fade | set-volume |  | 0 No fade | Applied at once only while fade_mode is 0 and the track is active. | `cur = target` | `msx_SetStreamVolume` | `msx.c:19` |
+| 1 | 0 No fade | begin-in |  | 1 Fade in | What msx_StartTrackFade(track, 1) does on a piece without a fade. The game never takes this edge: its only caller with mode 1 is msx_StartTrackInternal for a track in fade_mode 2 (msx.c:269). | `start_vol = cur` |  | `msx.c:579` |
+| 2 | 0 No fade | begin-out |  | 2 Fade out | A soft stop begins. The loudness at this moment is remembered so the fade length matches it. | `start_vol = cur` |  | `msx.c:579` |
+| 3 | 1 Fade in | begin-out |  | 2 Fade out | A soft stop arrives in the middle of a fade in. The fade turns around from the loudness reached so far. | `start_vol = cur` |  | `msx.c:579` |
+| 4 | 2 Fade out | begin-in |  | 1 Fade in | The piece is wanted again while it fades out. The fade turns around and the piece becomes louder again. | `start_vol = cur` |  | `msx.c:579` |
+| 5 | 2 Fade out | begin-out |  | 2 Fade out | A second soft stop restarts the fade out from the current loudness. | `start_vol = cur` |  | `msx.c:579` |
+| 6 | Stream closed | resume-start |  | 1 Fade in | A piece that was interrupted earlier is started again in the middle. It begins silent and fades in so the jump is not heard. | `cur = 0`<br>`start_vol = 0` |  | `msx.c:245` |
+| 7 | Stream closed | fresh-start |  | 0 No fade | A piece is started from its beginning. No fade is needed, it plays at target loudness at once. | `cur = target` |  | `msx.c:230` |
+| 8 | 0 No fade | set-volume |  | 0 No fade | Applied at once only while fade_mode is 0 and the track is active. | `cur = target` | `msx_SetStreamVolume` | `msx.c:114` |
 | 9 | 1 Fade in | tick |  | Fade in: pick duration | The 50 ms music update looks at a piece that is fading in. | `dur = start_vol != 0 ? start_vol * D / target : D` |  | `0x00420314` |
 | 10 | Fade in: pick duration | automatic | `dur != 0 && dur > elapsed` | Fade in: new volume | The fade in is still running: the loudness grows in proportion to the time played since the fade began. | `cur = elapsed * target / dur` |  | `0x00420340` |
 | 11 | Fade in: pick duration | automatic |  | 0 No fade | The fade time is over (or is zero). The piece jumps to its target loudness and the fade ends. | `cur = target` | `msx_SetStreamVolume` | `0x00420357` |
@@ -113,15 +113,15 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `msx_UpdateTracks` | native disassembly | RELOC | GOLDTL `0x00420210` | [`msx_UpdateTracks.c`](../../../../src/Develop/Units/Msx/msx_UpdateTracks.c) |
+| `msx_UpdateTracks` | native disassembly | RELOC | GOLDTL `0x00420210` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
 | `msx_StartTrackFade` | C source | RELOC | GOLDTL `0x00420700` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
 | `msx_StartTrackInternal` | C source | RELOC | GOLDTL `0x0041fe10` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
 | `msx_SetTrackVolume` | C source | RELOC | GOLDTL `0x0041fc10` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
-| `msx_SetFadeDuration` | C source | EXACT | GOLDTL `0x00420200` | [`msx_SetFadeDuration.c`](../../../../src/Develop/Units/Msx/msx_SetFadeDuration.c) |
+| `msx_SetFadeDuration` | C source | RELOC | GOLDTL `0x00420200` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
 
 ## Notes
 
-- Read from GOLDTL 0x00420210 (msx_UpdateTracks is SIZE_MISMATCH). The native code uses unsigned division.
+- Read from GOLDTL 0x00420210 (msx_UpdateTracks). The native code uses unsigned division.
 - A fade in that starts from a nonzero volume shortens the duration to start_vol * D / target, but the ramp still computes elapsed * target / dur, so the volume restarts from 0.
 - A fade out from volume 0 has dur 0 and closes the stream on the first update.
 - When a fade out ends (0x004203fa, 0x0042044b) the queued next track is unpaused without checking its handle; the stream-end path (0x004202d3) and the no-handle path (0x0042024c) check it.

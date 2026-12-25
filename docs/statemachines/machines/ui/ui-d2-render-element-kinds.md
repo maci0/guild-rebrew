@@ -110,8 +110,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RenderAllElements` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0046a110` | [`d2_RenderAllElements.c`](../../../../src/Develop/Units/d2.v1/d2_RenderAllElements.c) |
-| `d2_RenderFormToTextures` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00471490` | [`d2_RenderFormToTextures.c`](../../../../src/Develop/Units/d2.v1/d2_RenderFormToTextures.c) |
+| `d2_RenderAllElements` | native disassembly | RELOC | GOLDTL `0x0046a110` | [`d2_RenderAllElements.c`](../../../../src/Develop/Units/d2.v1/d2_RenderAllElements.c) |
+| `d2_RenderFormToTextures` | native disassembly | RELOC | GOLDTL `0x00471490` | [`d2_RenderFormToTextures.c`](../../../../src/Develop/Units/d2.v1/d2_RenderFormToTextures.c) |
 
 ## Sub-machines
 
@@ -120,6 +120,6 @@ stateDiagram-v2
 
 ## Notes
 
-- Read from GOLDTL native code (status SIZE_MISMATCH). The switch at 0x0046a37x subtracts 1 from the kind, compares with 0x46 and uses the byte table at 0x0046abe4 and the jump table at 0x0046abbc. All ten case targets were decoded from those tables and match the C switch.
-- The whole GOLDTL listing 0x0046a110 to 0x0046abb9 was read. Before the loop the frame clears the whole render target when the argument is nonzero, otherwise only the bars above and below the game area (0x0046a168 to 0x0046a1ec). GOLDTL keeps no dirty rectangle list; only the GOLD branch of the C body calls d2_AddDirtyRect. Apart from the finding, the cases agree with the C body.
+- Read from GOLDTL native code. The switch at 0x0046a37x subtracts 1 from the kind, compares with 0x46 and uses the byte table at 0x0046abe4 and the jump table at 0x0046abbc. All ten case targets were decoded from those tables and match the C switch.
+- The whole GOLDTL listing 0x0046a110 to 0x0046abb9 was read. Before the loop the frame clears the whole render target when the argument is nonzero, otherwise only the bars above and below the game area (0x0046a168 to 0x0046a1ec). GOLDTL keeps no dirty rectangle list; only the GOLD branch of the C body calls d2_AddDirtyRect. The cases agree with the C body.
 - d2_RenderFormToTextures (0x00471490) draws one form into book page textures with the same kind switch (tables 0x004719e0 and 0x004719c4): kinds 1, 4, 5/8, 0x41, 0x43 and 0x45 are handled, text buttons and bitmaps are not. Kind 0x40 is not in that switch, but each window of the form is drawn with d2_DrawWindow (0x00471575) before its controls, once per 256 pixel texture strip.

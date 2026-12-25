@@ -105,4 +105,4 @@ stateDiagram-v2
 
 ## Notes
 
-- GOLD uses g_slot_table, form name g_62beb8 and d2_InitWindowBounds through macros. The control flow in the C body is shared by all three editions (all RELOC).
+- GOLD reads the entities from g_slot_table and the T&L clients from gm_EntitySlotTable, both through macros. The control flow in the C body is shared by all three editions (all RELOC).

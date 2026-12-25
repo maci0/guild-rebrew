@@ -144,7 +144,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "d3_sky.c:652",
+      "src": "d3_sky.c:654",
       "doc": "No sky dome was passed, as in interiors: nothing is drawn."
     },
     {
@@ -159,7 +159,7 @@
       "calls": [
         "d3_RebuildSkyDomeMesh"
       ],
-      "src": "d3_sky.c:601",
+      "src": "d3_sky.c:603",
       "doc": "The dome was invalidated: rebuild its mesh for the current camera, then advance the cloud and weather layers."
     },
     {
@@ -185,7 +185,7 @@
         "d3_RebuildSkyDomeMesh"
       ],
       "doc": "No layers: only the rebuild (when the dome was invalidated) and the tick bookkeeping run.",
-      "src": "d3_sky.c:606"
+      "src": "d3_sky.c:608"
     },
     {
       "from": "layers",

@@ -78,29 +78,29 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Market square shown | tick | `clicked == 0` | Market square shown | Nothing was clicked. Only the hover names are refreshed. |  |  | `d2_HandleMarketSquareObjects.c:37` |
-| 1 | Market square shown | tick |  | Which object was clicked? | The player clicked a scene object. |  |  | `d2_HandleMarketSquareObjects.c:40` |
-| 2 | Which object was clicked? | automatic | `clicked == 1` | Marktstand 0x92 Wood & Iron | The player clicked the stall for joiner and smith goods. |  | `d2_OpenMarktstandPanel` | `d2_HandleMarketSquareObjects.c:41` |
-| 3 | Marktstand 0x92 Wood & Iron | closed |  | Market square shown | The player leaves the joiner and smith stall and is back on the market square. |  |  | `d2_HandleMarketSquareObjects.c:76` |
-| 4 | Which object was clicked? | automatic | `clicked == 2` | Marktstand 0x93 Heavy Stone + Full Tankard | The player clicked the stall for stonemason and innkeeper goods. |  | `d2_OpenMarktstandPanel` | `d2_HandleMarketSquareObjects.c:44` |
-| 5 | Marktstand 0x93 Heavy Stone + Full Tankard | closed |  | Market square shown | The player leaves the stonemason and innkeeper stall and is back on the market square. |  |  | `d2_HandleMarketSquareObjects.c:76` |
-| 6 | Which object was clicked? | automatic | `clicked == 3` | Marktstand 0x94 Aromatic Herbs + Phials | The player clicked the stall for perfume and herbs. |  | `d2_OpenMarktstandPanel` | `d2_HandleMarketSquareObjects.c:47` |
-| 7 | Marktstand 0x94 Aromatic Herbs + Phials | closed |  | Market square shown | The player leaves the perfume and herb stall and is back on the market square. |  |  | `d2_HandleMarketSquareObjects.c:76` |
-| 8 | Which object was clicked? | automatic | `clicked == 4` | Marktstand 0x95 Rob's Raw Materials | The player clicked the stall for raw materials. |  | `d2_OpenMarktstandPanel` | `d2_HandleMarketSquareObjects.c:50` |
-| 9 | Marktstand 0x95 Rob's Raw Materials | closed |  | Market square shown | The player leaves the raw materials stall and is back on the market square. |  |  | `d2_HandleMarketSquareObjects.c:76` |
-| 10 | Which object was clicked? | automatic | `clicked == 5` | Marktstand 0x96 Ian's Imports | The player clicked the stall for imported goods. |  | `d2_OpenMarktstandPanel` | `d2_HandleMarketSquareObjects.c:53` |
-| 11 | Marktstand 0x96 Ian's Imports | closed |  | Market square shown | The player leaves the stall for imported goods and is back on the market square. |  |  | `d2_HandleMarketSquareObjects.c:76` |
-| 12 | Which object was clicked? | automatic | `clicked == 6` | Marktstand 0x97 Brian's Bookshelf | The player clicked the stall for church goods. |  | `d2_OpenMarktstandPanel` | `d2_HandleMarketSquareObjects.c:56` |
-| 13 | Marktstand 0x97 Brian's Bookshelf | closed |  | Market square shown | The player leaves the stall for church goods and is back on the market square. |  |  | `d2_HandleMarketSquareObjects.c:76` |
-| 14 | Which object was clicked? | automatic | `clicked == 7` | Marktstand 0x2db Mystical Paraphernalia + Wizardry | The player clicked the stall for occult goods. |  | `d2_OpenMarktstandPanel` | `d2_HandleMarketSquareObjects.c:59` |
-| 15 | Marktstand 0x2db Mystical Paraphernalia + Wizardry | closed |  | Market square shown | The player leaves the stall for occult goods and is back on the market square. |  |  | `d2_HandleMarketSquareObjects.c:76` |
-| 16 | Which object was clicked? | automatic | `clicked == 8` | Schwarzes Brett (notice board) | The notice board or its contact spot was clicked. |  | `d2_RunSchwarzesBrettDialog` | `d2_HandleMarketSquareObjects.c:65` |
-| 17 | Schwarzes Brett (notice board) | closed |  | Market square shown | The notice board was closed. |  |  | `d2_HandleMarketSquareObjects.c:76` |
-| 18 | Which object was clicked? | automatic | `clicked == 9` | Bard poem | The player clicked the Tribuene (stage), so the bard recites a poem. |  | `d2_ShowBardPoemDialog` | `d2_HandleMarketSquareObjects.c:68` |
-| 19 | Bard poem | closed |  | Market square shown | The bard's poem is closed and the player is back on the market square. |  |  | `d2_HandleMarketSquareObjects.c:76` |
-| 20 | Which object was clicked? | automatic | `clicked == 10 && contact_entity` | Nuernberg contact stall | A Nuernberg contact spot with a stored entity was clicked. |  | `d2_OpenMarktstandPanel` | `d2_HandleMarketSquareObjects.c:73` |
-| 21 | Nuernberg contact stall | closed |  | Market square shown | The player closes the raw materials panel of the Nuernberg contact and is back on the market square. |  |  | `d2_HandleMarketSquareObjects.c:76` |
-| 22 | Which object was clicked? | automatic |  | Market square shown | Any other object, or a contact spot without an entity, is ignored here. |  |  | `d2_HandleMarketSquareObjects.c:76` |
+| 0 | Market square shown | tick | `clicked == 0` | Market square shown | Nothing was clicked. Only the hover names are refreshed. |  |  | `d2_HandleMarketSquareObjects.c:86` |
+| 1 | Market square shown | tick |  | Which object was clicked? | The player clicked a scene object. |  |  | `d2_HandleMarketSquareObjects.c:86` |
+| 2 | Which object was clicked? | automatic | `clicked == 1` | Marktstand 0x92 Wood & Iron | The player clicked the stall for joiner and smith goods. |  | `d2_OpenMarktstandPanel` | `d2_HandleMarketSquareObjects.c:86` |
+| 3 | Marktstand 0x92 Wood & Iron | closed |  | Market square shown | The player leaves the joiner and smith stall and is back on the market square. |  |  | `d2_HandleMarketSquareObjects.c:86` |
+| 4 | Which object was clicked? | automatic | `clicked == 2` | Marktstand 0x93 Heavy Stone + Full Tankard | The player clicked the stall for stonemason and innkeeper goods. |  | `d2_OpenMarktstandPanel` | `d2_HandleMarketSquareObjects.c:86` |
+| 5 | Marktstand 0x93 Heavy Stone + Full Tankard | closed |  | Market square shown | The player leaves the stonemason and innkeeper stall and is back on the market square. |  |  | `d2_HandleMarketSquareObjects.c:86` |
+| 6 | Which object was clicked? | automatic | `clicked == 3` | Marktstand 0x94 Aromatic Herbs + Phials | The player clicked the stall for perfume and herbs. |  | `d2_OpenMarktstandPanel` | `d2_HandleMarketSquareObjects.c:86` |
+| 7 | Marktstand 0x94 Aromatic Herbs + Phials | closed |  | Market square shown | The player leaves the perfume and herb stall and is back on the market square. |  |  | `d2_HandleMarketSquareObjects.c:86` |
+| 8 | Which object was clicked? | automatic | `clicked == 4` | Marktstand 0x95 Rob's Raw Materials | The player clicked the stall for raw materials. |  | `d2_OpenMarktstandPanel` | `d2_HandleMarketSquareObjects.c:86` |
+| 9 | Marktstand 0x95 Rob's Raw Materials | closed |  | Market square shown | The player leaves the raw materials stall and is back on the market square. |  |  | `d2_HandleMarketSquareObjects.c:86` |
+| 10 | Which object was clicked? | automatic | `clicked == 5` | Marktstand 0x96 Ian's Imports | The player clicked the stall for imported goods. |  | `d2_OpenMarktstandPanel` | `d2_HandleMarketSquareObjects.c:86` |
+| 11 | Marktstand 0x96 Ian's Imports | closed |  | Market square shown | The player leaves the stall for imported goods and is back on the market square. |  |  | `d2_HandleMarketSquareObjects.c:86` |
+| 12 | Which object was clicked? | automatic | `clicked == 6` | Marktstand 0x97 Brian's Bookshelf | The player clicked the stall for church goods. |  | `d2_OpenMarktstandPanel` | `d2_HandleMarketSquareObjects.c:86` |
+| 13 | Marktstand 0x97 Brian's Bookshelf | closed |  | Market square shown | The player leaves the stall for church goods and is back on the market square. |  |  | `d2_HandleMarketSquareObjects.c:86` |
+| 14 | Which object was clicked? | automatic | `clicked == 7` | Marktstand 0x2db Mystical Paraphernalia + Wizardry | The player clicked the stall for occult goods. |  | `d2_OpenMarktstandPanel` | `d2_HandleMarketSquareObjects.c:86` |
+| 15 | Marktstand 0x2db Mystical Paraphernalia + Wizardry | closed |  | Market square shown | The player leaves the stall for occult goods and is back on the market square. |  |  | `d2_HandleMarketSquareObjects.c:86` |
+| 16 | Which object was clicked? | automatic | `clicked == 8` | Schwarzes Brett (notice board) | The notice board or its contact spot was clicked. |  | `d2_RunSchwarzesBrettDialog` | `d2_HandleMarketSquareObjects.c:86` |
+| 17 | Schwarzes Brett (notice board) | closed |  | Market square shown | The notice board was closed. |  |  | `d2_HandleMarketSquareObjects.c:86` |
+| 18 | Which object was clicked? | automatic | `clicked == 9` | Bard poem | The player clicked the Tribuene (stage), so the bard recites a poem. |  | `d2_ShowBardPoemDialog` | `d2_HandleMarketSquareObjects.c:86` |
+| 19 | Bard poem | closed |  | Market square shown | The bard's poem is closed and the player is back on the market square. |  |  | `d2_HandleMarketSquareObjects.c:86` |
+| 20 | Which object was clicked? | automatic | `clicked == 10 && contact_entity` | Nuernberg contact stall | A Nuernberg contact spot with a stored entity was clicked. |  | `d2_OpenMarktstandPanel` | `d2_HandleMarketSquareObjects.c:86` |
+| 21 | Nuernberg contact stall | closed |  | Market square shown | The player closes the raw materials panel of the Nuernberg contact and is back on the market square. |  |  | `d2_HandleMarketSquareObjects.c:86` |
+| 22 | Which object was clicked? | automatic |  | Market square shown | Any other object, or a contact spot without an entity, is ignored here. |  |  | `d2_HandleMarketSquareObjects.c:86` |
 
 ## Events
 
@@ -126,4 +126,4 @@ stateDiagram-v2
 
 - RELOC in GOLDTL and GOLDDETL (0x00588840, 734 bytes). No GOLD row exists for this function.
 - The opened panels run inside the call. The states for them stand for the time the callee is on screen.
-- The numbers 0x92 to 0x97 and 0x2db are object type ids; the stall names in the labels are their English names in the game's text data (object name text id * 2 + 0x9a8). d2_OpenMarktstandPanel (RELOC in all editions) looks the stall object up with gm_QueryEntities(market object list, 1, 0, type) and runs d2_RunTradeInventoryPanel(building, 9) on it while sv_SelectedBuilding stays set. Which goods a stall carries is set in the code, not the data files: each of the 85 town goods rows of gm_ProducerInitDataTable (spiel_data.c:92-178) names its stall in the target field, and gm_UpdateMarketStockSlots.c:110-122 puts the good into that stall object (SIZE_MISMATCH in GOLDTL, so this rests on its C body). The goods listed per state are a selection of those rows, named from the object prototype and text data. The amounts on offer are run time stock.
+- The numbers 0x92 to 0x97 and 0x2db are object type ids; the stall names in the labels are their English names in the game's text data (object name text id * 2 + 0x9a8). d2_OpenMarktstandPanel (RELOC in all editions) looks the stall object up with gm_QueryEntities(market object list, 1, 0, type) and runs d2_RunTradeInventoryPanel(building, 9) on it while sv_SelectedBuilding stays set. Which goods a stall carries is set in the code, not the data files: each of the 85 town goods rows of gm_MarketDefaults (spiel_data.c:97-183) names its stall in the target field, and spiel.c:1813-1825 puts the good into that stall object (so this rests on its C body). The goods listed per state are a selection of those rows, named from the object prototype and text data. The amounts on offer are run time stock.

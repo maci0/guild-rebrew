@@ -186,7 +186,7 @@ stateDiagram-v2
 | `d2_BindQuadVertexBuffer` | C source | RELOC | GOLDTL `0x0047c4e0` | [`d2_BindQuadVertexBuffer.c`](../../../../src/Develop/Units/d2.v1/d2_BindQuadVertexBuffer.c) |
 | `d2_Show` | C source | RELOC | GOLDTL `0x004659c0` | [`d2_Show.c`](../../../../src/Develop/Units/d2.v1/d2_Show.c) |
 | `d2_QueueClippedTexturedQuad` | C source | RELOC | GOLDTL `0x0047c1f0` | [`d2_BuildQuadVertices.c`](../../../../src/Develop/Units/d2.v1/d2_BuildQuadVertices.c) |
-| `d2_GetBMPData` | C source | RELOC | GOLDTL `0x004754b0` | [`d2_GetBMPData.c`](../../../../src/Develop/Units/d2.v1/d2_GetBMPData.c) |
+| `d2_GetBMPData` | C source | RELOC | GOLDTL `0x004754b0` | [`GFX.c`](../../../../src/Develop/Units/d2.v1/GFX.c) |
 | `d2_StartScreenFade` | C source | RELOC | GOLDTL `0x004730c0` | [`d2_StartScreenFade.c`](../../../../src/Develop/Units/d2.v1/d2_StartScreenFade.c) |
 | `d2_StepFadeOverlay` | C source | RELOC | GOLD `0x00476100` | [`d2_StepFadeOverlay.c`](../../../../src/Develop/Units/d2.v1/d2_StepFadeOverlay.c) |
 | `d2_AddSlotDirtyRect` | C source | UNKNOWN | GOLD `0x00468ea0` | [`d2_AddSlotDirtyRect.c`](../../../../src/Develop/Units/d2.v1/d2_AddSlotDirtyRect.c) |
@@ -197,10 +197,10 @@ stateDiagram-v2
 | `shp_ShowShapeFromBankMode2` | C source | RELOC | GOLDTL `0x00479d70` | [`shp_ShowShapeFromBankMode2.c`](../../../../src/Develop/Units/d2.v1/shp_ShowShapeFromBankMode2.c) |
 | `shp_InitRenderState` | C source | RELOC | GOLDTL `0x00477520` | [`shp_InitRenderState.c`](../../../../src/Develop/Units/d2.v1/shp_InitRenderState.c) |
 | `shp_CreateSpriteFromSurface` | C source | RELOC | GOLDTL `0x004788b0` | [`shp_CreateSpriteFromSurface.c`](../../../../src/Develop/Units/d2.v1/shp_CreateSpriteFromSurface.c) |
-| `d2_CreateSurface` | native disassembly | RELOC | GOLD `0x00478cb0` | [`gfx_CreateSurface.c`](../../../../src/Develop/Units/d2.v1/gfx_CreateSurface.c) |
-| `d2_WriteSurfacePixel` | C source | RELOC | GOLDTL `0x00476b10` | [`d2_WriteSurfacePixel.c`](../../../../src/Develop/Units/d2.v1/d2_WriteSurfacePixel.c) |
-| `d2_RenderAllElements` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0046a110` | [`d2_RenderAllElements.c`](../../../../src/Develop/Units/d2.v1/d2_RenderAllElements.c) |
-| `d2_LockSurface` | C source | EXACT | GOLDTL `0x00475fd0` | [`d2_LockSurface.c`](../../../../src/Develop/Units/d2.v1/d2_LockSurface.c) |
+| `d2_CreateSurface` | native disassembly | RELOC | GOLD `0x00478cb0` | [`GFX.c`](../../../../src/Develop/Units/d2.v1/GFX.c) |
+| `d2_WriteSurfacePixel` | C source | RELOC | GOLDTL `0x00476b10` | [`GFX.c`](../../../../src/Develop/Units/d2.v1/GFX.c) |
+| `d2_RenderAllElements` | native disassembly | RELOC | GOLDTL `0x0046a110` | [`d2_RenderAllElements.c`](../../../../src/Develop/Units/d2.v1/d2_RenderAllElements.c) |
+| `d2_LockSurface` | C source | EXACT | GOLDTL `0x00475fd0` | [`GFX.c`](../../../../src/Develop/Units/d2.v1/GFX.c) |
 | `VideoWindowProc` | C source | RELOC | GOLDTL `0x0041e530` | [`VideoWindowProc.c`](../../../../src/Develop/Units/d2.v1/VideoWindowProc.c) |
 
 ## Sub-machines

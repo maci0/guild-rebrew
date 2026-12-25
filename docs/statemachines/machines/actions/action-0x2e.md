@@ -78,7 +78,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `replica` | input | bool | 0 |  | flags & 4 (+0x78): this peer holds a copy of the record and does not drive it. |
-| `flag2` | input | bool | 1 |  | flags & 2 (+0x78): this peer created the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45.c:51); cm_ExCreateEvent.c:40-43 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (cm_IsQueuedCommandComplete.c:142-147). Without a network socket (cm_ExCreateEvent.c:31) the bit stays as requested. The handlers post messages and send state changes only when it is set. |
+| `flag2` | input | bool | 1 |  | flags & 2 (+0x78): this peer created the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45.c:51); command.c:9830-9833 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (command.c:3071-3076). Without a network socket (command.c:9821) the bit stays as requested. The handlers post messages and send state changes only when it is set. |
 | `cmd_done` | input | bool | 1 |  | pending_command_id is -1 or cm_GetCommandStatus(pending_command_id) != 0. |
 | `a_found` | input | bool | 1 |  | gm_LookupEntityRecordById(+0xac) found the threatened character. |
 | `b_found` | input | bool | 1 |  | gm_LookupEntityRecordById(+0xb0) found the character who threatens. |

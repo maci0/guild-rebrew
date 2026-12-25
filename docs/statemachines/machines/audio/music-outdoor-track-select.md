@@ -133,7 +133,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `msx_SelectOutdoorTrack` | C source | RELOC | GOLDTL `0x004c2430` | [`msx_SelectOutdoorTrack.c`](../../../../src/Develop/Units/Msx/msx_SelectOutdoorTrack.c) |
+| `msx_SelectOutdoorTrack` | C source | RELOC | GOLDTL `0x004c2430` | [`msx_SelectOutdoorTrack.c`](../../../../src/Develop/DieGildeAddOn/game/msx_SelectOutdoorTrack.c) |
 
 ## Notes
 

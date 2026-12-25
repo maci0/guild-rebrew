@@ -56,14 +56,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Find market building | step | `!market_found` | Returned early | Servers log 'gm_ObjectsAvailble(): Kein Markt'. |  |  | `spiel.c:1257` |
-| 1 | Find market building | step |  | Check town index | The town's market building was found. |  | `gm_StartFilteredEntitySearch` | `spiel.c:1256` |
-| 2 | Check town index | step | `!is_active_town` | Returned early | The request is for another town, so nothing happens. |  |  | `spiel.c:1265` |
-| 3 | Check town index | step |  | Clear slot flags | The request is for the active town. |  |  | `spiel.c:1268` |
-| 4 | Clear slot flags | step |  | Mark produced items | Every product starts as unavailable. |  |  | `spiel.c:1272` |
-| 5 | Mark produced items | step |  | Create missing stall goods | Products that some workshop in town can make, and their ingredients, are now marked available. |  | `gm_StartFilteredEntitySearch` `gm_ff_Objekt` `gm_FindNextFilteredEntity` | `spiel.c:1300` |
-| 6 | Create missing stall goods | step |  | Refresh stall counters | Each market stall now holds one unit of every available product it sells. |  | `gm_ff_Objekt` `gm_AllocObjekt` | `spiel.c:1326` |
-| 7 | Refresh stall counters | step |  | Finished | Each stall knows how many different goods it offers. | `done = 1` | `gm_ff_Objekt` `gm_NextEntityQueryMatch` | `spiel.c:1344` |
+| 0 | Find market building | step | `!market_found` | Returned early | Servers log 'gm_ObjectsAvailble(): Kein Markt'. |  |  | `spiel.c:1707` |
+| 1 | Find market building | step |  | Check town index | The town's market building was found. |  | `gm_StartFilteredEntitySearch` | `spiel.c:1706` |
+| 2 | Check town index | step | `!is_active_town` | Returned early | The request is for another town, so nothing happens. |  |  | `spiel.c:1715` |
+| 3 | Check town index | step |  | Clear slot flags | The request is for the active town. |  |  | `spiel.c:1780` |
+| 4 | Clear slot flags | step |  | Mark produced items | Every product starts as unavailable. |  |  | `spiel.c:1782` |
+| 5 | Mark produced items | step |  | Create missing stall goods | Products that some workshop in town can make, and their ingredients, are now marked available. |  | `gm_StartFilteredEntitySearch` `gm_ff_Objekt` `gm_FindNextFilteredEntity` | `spiel.c:2007` |
+| 6 | Create missing stall goods | step |  | Refresh stall counters | Each market stall now holds one unit of every available product it sells. |  | `gm_ff_Objekt` `gm_AllocObjekt` | `spiel.c:2033` |
+| 7 | Refresh stall counters | step |  | Finished | Each stall knows how many different goods it offers. | `done = 1` | `gm_ff_Objekt` `gm_NextEntityQueryMatch` | `spiel.c:2051` |
 
 ## Events
 
@@ -89,5 +89,5 @@ stateDiagram-v2
 ## Notes
 
 - Only GOLD and the servers have a row for this function in functions.tsv.
-- In the stocking pass the 0xff container of a found stall is used without a null test (spiel.c:1311).
-- The per slot flag at +4 is also read by gm_AllocRaum when it fills a new market stall (spiel.c:3949).
+- In the stocking pass the 0xff container of a found stall is used without a null test (spiel.c:2018).
+- The per slot flag at +4 is also read by gm_AllocRaum when it fills a new market stall (spiel.c:6439).

@@ -44,7 +44,7 @@ stateDiagram-v2
 | Not running |  | initial | The function has not been called yet, so nothing of this dialog is on screen. |  |
 | Slot list loop |  | normal | The player sees the list of save slots and can pick one to save into. Frame mask is the saved main_LoopFlags. Header text 0x1c58, scrollbar on window 1, rows filled by d2_PopulateSaveSlotList. |  |
 | Editing slot name |  | normal | The player types the name of the save directly in the chosen row. The slot row is hidden and d2_EditSlotTextInput runs at the row position. |  |
-| Overwrite question |  | normal | The chosen slot already holds a save, so the game asks whether to replace it. Message box with text g_14ac64c and flags 0x101. |  |
+| Overwrite question |  | normal | The chosen slot already holds a save, so the game asks whether to replace it. Message box with text txt_TextEntries[0x1ccb] and flags 0x101. |  |
 | Closed |  | final | The save screen is gone. The function always returns 0, whether or not a save was written. d2_DestroyForm, returns 0. |  |
 
 ## Transitions

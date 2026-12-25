@@ -49,8 +49,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Free | add | `free_slot` | 1 Active | The crime is stored with a new id, the neighbourhood's crime level rises, and every character whose running action of type 0x18 targets the offender (target_id) receives evidence, until gs_AddBeweis fails. When the command has an output buffer, each witness of type 6 or 7 also gets a message naming the offender. |  | `cm_FindFreeCrimeSlot` `gm_IncrementMissionActionCount` `gm_AddNeighborhoodLawEffect` `he_StartHandlungSearch` `gs_AddBeweis` `he_NotifyCrimeRecorded` | `command.c:6293` |
-| 1 | 0 Free | add |  | 0 Free | All 512 records are in use, so the crime is not recorded. |  |  | `command.c:6288` |
+| 0 | 0 Free | add | `free_slot` | 1 Active | The crime is stored with a new id, the neighbourhood's crime level rises, and every character whose running action of type 0x18 targets the offender (target_id) receives evidence, until gs_AddBeweis fails. When the command has an output buffer, each witness of type 6 or 7 also gets a message naming the offender. |  | `cm_FindFreeCrimeSlot` `gm_IncrementMissionActionCount` `gm_AddNeighborhoodLawEffect` `he_StartHandlungSearch` `gs_AddBeweis` `he_NotifyCrimeRecorded` | `command.c:12655` |
+| 1 | 0 Free | add |  | 0 Free | All 512 records are in use, so the crime is not recorded. |  |  | `command.c:12645` |
 | 2 | 1 Active | hold |  | Held by a court action | A trial starts: the crimes of the accused for which the accuser holds evidence are reserved for this trial. |  |  | `cm_UpdateStraftatState.c:34` |
 | 3 | Held by a court action | unhold |  | 1 Active | The trial released the crime without a verdict on it, so it is on file again. |  |  | `cm_UpdateStraftatState.c:46` |
 | 4 | 1 Active | remove | `count > 1 && !force` | 1 Active | Ageing: the crime loses one step of life and stays on file because some life is left. | `count--`<br>`ret = 2`<br>returns `2` |  | `gs_RemoveStraftat.c:38` |
@@ -88,11 +88,11 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `gs_RemoveStraftat` | C source | RELOC | GOLDTL `0x004f5940` | [`gs_RemoveStraftat.c`](../../../../src/Develop/DieGildeAddOn/game/gs_RemoveStraftat.c) |
-| `cm_UpdateStraftatState` | C source | RELOC | GOLDTL `0x004f5d00` | [`cm_UpdateStraftatState.c`](../../../../src/Develop/DieGildeAddOn/command/cm_UpdateStraftatState.c) |
-| `cm_PruneCompletedStraftaten` | C source | RELOC | GOLDTL `0x004f5830` | [`cm_PruneCompletedStraftaten.c`](../../../../src/Develop/DieGildeAddOn/command/cm_PruneCompletedStraftaten.c) |
-| `cm_InitCrimeRecords` | C source | RELOC | GOLDTL `0x004f6740` | [`cm_InitCrimeRecords.c`](../../../../src/Develop/DieGildeAddOn/command/cm_InitCrimeRecords.c) |
+| `cm_UpdateStraftatState` | C source | RELOC | GOLDTL `0x004f5d00` | [`cm_UpdateStraftatState.c`](../../../../src/Develop/DieGildeAddOn/game/cm_UpdateStraftatState.c) |
+| `cm_PruneCompletedStraftaten` | C source | RELOC | GOLDTL `0x004f5830` | [`cm_PruneCompletedStraftaten.c`](../../../../src/Develop/DieGildeAddOn/game/cm_PruneCompletedStraftaten.c) |
+| `cm_InitCrimeRecords` | C source | RELOC | GOLDTL `0x004f6740` | [`cm_InitCrimeRecords.c`](../../../../src/Develop/DieGildeAddOn/game/cm_InitCrimeRecords.c) |
 | `cm_ExAddStraftat` | C source | RELOC | GOLDTL `0x004c9a10` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `cm_ExRemoveStraftat` | C source | RELOC | GOLDTL `0x004c9c30` | [`cm_ExRemoveStraftat.c`](../../../../src/Develop/DieGildeAddOn/command/cm_ExRemoveStraftat.c) |
+| `cm_ExRemoveStraftat` | C source | RELOC | GOLDTL `0x004c9c30` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 | `gs_ClearTargetStraftaten` | C source | RELOC | GOLDTL `0x004f5e20` | [`gs_ClearTargetStraftaten.c`](../../../../src/Develop/DieGildeAddOn/game/gs_ClearTargetStraftaten.c) |
 | `gs_ClearStraftatenByIds` | C source | RELOC | GOLDTL `0x004f5f30` | [`gs_ClearStraftatenByIds.c`](../../../../src/Develop/DieGildeAddOn/game/gs_ClearStraftatenByIds.c) |
 | `gs_RemoveEntityStraftaten` | C source | RELOC | GOLDTL `0x004f5c70` | [`gs_RemoveEntityStraftaten.c`](../../../../src/Develop/DieGildeAddOn/game/gs_RemoveEntityStraftaten.c) |
@@ -106,7 +106,7 @@ stateDiagram-v2
 ## Notes
 
 - gs_RemoveStraftat lowers a positive count first. A nonzero count without force returns 2. Then a state other than 1 returns 1 unless the removal is forced and the state is not 0.
-- The state value of a new record is copied from the add request with the other 0x2d bytes. Every new record starts as active (1): the only sender, gm_TryRecordCrime (GoldTL 0x004f4f60, RELOC; gm_TryRecordCrime in Gold), writes 1 to request field +0x25 before cm_SendAddStraftat (gm_TryRecordCrime.c:101, GoldTL 0x004f50ce), and cm_SendAddStraftat has no other caller in GoldTL (0x004f50da). The sweep and the pardon functions treat 1 as active.
+- The state value of a new record is copied from the add request with the other 0x2d bytes. Every new record starts as active (1): the only sender, gm_TryRecordCrime (GoldTL 0x004f4f60, RELOC; gm_TryRecordCrime in Gold), writes 1 to request field +0x25 before cm_SendAddStraftat (gm_TryRecordCrime.c:102, GoldTL 0x004f50ce), and cm_SendAddStraftat has no other caller in GoldTL (0x004f50da). The sweep and the pardon functions treat 1 as active.
 - Forced removals: gs_ClearTargetStraftaten (pardons: gm_HandleAbbitte, ai_RunAblassKaufen, d2_RunAblassDialog, d2_OpenBeichteDialog) erases up to a given number of active crimes of one culprit. gs_ClearStraftatenByIds erases the crimes tried in cut_RunProzess. gs_RemoveEntityStraftaten erases every crime found by gm_FindStraftatId for one key. The first two tell up to 8 other players who held evidence that it expired.
 - cm_ExRemoveStraftat maps the result: 0 sets the output byte to 1 and returns 0, the codes 1, 2 and 3 are returned unchanged.
 - cm_PruneCompletedStraftaten waits for the last command after every 32 removals.

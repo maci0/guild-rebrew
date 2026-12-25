@@ -116,7 +116,7 @@ stateDiagram-v2
 
 ## Notes
 
-- The C body has status SIZE_MISMATCH in all three editions. Read from GoldTL 0x0053d490.
+- Read from GoldTL 0x0053d490.
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
 - On exit the five values are written back to the Network section of the game ini (keys Name, Familienname, Wappen, Geschlecht, Glauben).
 - A redraw flag is set on every step change; the redraw shows list items 0 to step and hides the rest.

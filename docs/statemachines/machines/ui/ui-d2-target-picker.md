@@ -92,7 +92,7 @@ stateDiagram-v2
 
 ## Notes
 
-- Read from GOLDTL native code because the C body has status SIZE_MISMATCH. The loop from 0x005cd6d5 to 0x005cd7ff was read instruction by instruction and matches the C body.
+- Read from GOLDTL native code. The loop from 0x005cd6d5 to 0x005cd7ff was read instruction by instruction and matches the C body.
 - The button order table maps button index 0..8 to office groups 0, 8, 6, 4, 5, 1, 2, 3, 7 (stores at 0x005cd450).
 - Button 1 stays unclickable when query+0x18 is nonzero: the setup loop (0x005cd5fe to 0x005cd69e, checked instruction by instruction) skips the writes of +0x5c = 1 and +0x1d0 = 3 for index 1 in that case (0x005cd5fe to 0x005cd60c) and matches the C body. Every button gets font 0x55 at +0x84 and its office group label through d2_ShowCenteredText.
 - Wrappers d2_OpenDuelTargetPicker, d2_OpenPaymentTargetPicker, d2_OpenSpionageTargetPicker and d2_OpenStraftatAccusePicker only fill the 0x50 byte query and pass a callback.

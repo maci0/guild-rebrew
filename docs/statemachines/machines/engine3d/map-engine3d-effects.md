@@ -117,10 +117,10 @@ stateDiagram-v2
 | `d3_CreateParticleEmitter` | C source | RELOC | GOLDTL `0x00454460` | [`d3_CreateParticleEmitter.c`](../../../../src/Develop/Units/d3/d3_CreateParticleEmitter.c) |
 | `d3_InitRenderVertexBuffer` | C source | RELOC | GOLDDETL `0x00447b30` | [`d3_InitRenderVertexBuffer.c`](../../../../src/Develop/Units/d3/d3_InitRenderVertexBuffer.c) |
 | `d3_UpdateMineExplosions` | native disassembly | RELOC | GOLDTL `0x004cf6b0` | [`d3_UpdateMineExplosions.c`](../../../../src/Develop/Units/d3/d3_UpdateMineExplosions.c) |
-| `d3_UpdateRockDebrisParticles` | C source | RELOC | GOLDTL `0x00418210` | [`d3_UpdateRockDebrisParticles.c`](../../../../src/Develop/Units/d3/d3_UpdateRockDebrisParticles.c) |
-| `EvtSensenmann` | C source | RELOC | GOLDTL `0x00558e80` | [`EvtSensenmann.c`](../../../../src/Develop/Units/d3/EvtSensenmann.c) |
-| `d3_UpdateSmokeParticles` | C source | RELOC | GOLDTL `0x00417f00` | [`d3_UpdateSmokeParticles.c`](../../../../src/Develop/Units/d3/d3_UpdateSmokeParticles.c) |
-| `d3_CreateSnowEffect` | C source | RELOC | GOLDTL `0x00416060` | [`d3_CreateSnowEffect.c`](../../../../src/Develop/Units/d3/d3_CreateSnowEffect.c) |
+| `d3_UpdateRockDebrisParticles` | C source | RELOC | GOLDTL `0x00418210` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
+| `EvtSensenmann` | C source | RELOC | GOLDTL `0x00558e80` | [`EvtSensenmann.c`](../../../../src/Develop/DieGildeAddOn/game/EvtSensenmann.c) |
+| `d3_UpdateSmokeParticles` | C source | RELOC | GOLDTL `0x00417f00` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
+| `d3_CreateSnowEffect` | C source | RELOC | GOLDTL `0x00416060` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
 | `cut_UpdateActiveBombs` | C source | RELOC | GOLDTL `0x004cf180` | [`cut_UpdateActiveBombs.c`](../../../../src/Develop/DieGildeAddOn/game/cut_UpdateActiveBombs.c) |
 
 ## Sub-machines

@@ -89,7 +89,7 @@ stateDiagram-v2
 | `cabinet_busy` | input | bool | 0 |  | Dword room+0x1c is nonzero: the Domizil cabinet of this room is occupied, so every click leads to the cabinet dialog. |
 | `progress` | input | int | 0 | 0..4 | he_GetActionProgress result (0 to 4). Nonzero blocks the production dialog. |
 | `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set. |
-| `opened` | output | int | 0 | 0 = none, 1 = d2_OpenTransportPanel, 2 = d2_ShowLagerOptions, 3 = d2_RunDomizilKabinettDialog, 4 = d2_RunProduktionDialog, 5 = message box g_14b59d0[progress], 6 = d2_ShowAlchemyFormulaBook, 7 = d2_RunAlchemistryWorkshopDialog, 8 = d2_RunAlchemyDialog | Which dialog the last hotspot click opened. |
+| `opened` | output | int | 0 | 0 = none, 1 = d2_OpenTransportPanel, 2 = d2_ShowLagerOptions, 3 = d2_RunDomizilKabinettDialog, 4 = d2_RunProduktionDialog, 5 = message box txt_TextEntries[0x41ac + progress], 6 = d2_ShowAlchemyFormulaBook, 7 = d2_RunAlchemistryWorkshopDialog, 8 = d2_RunAlchemyDialog | Which dialog the last hotspot click opened. |
 
 ## Sources
 

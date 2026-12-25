@@ -332,5 +332,10 @@
     "file": "src/Develop/Units/d3/d3_SpawnBombObject.c",
     "verdict": "part-of",
     "machine": "cut-active-bombs"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_initial_state.c",
+    "verdict": "stateless",
+    "reason": "Data only, no functions. Start values of d3 variables whose original source file is not known."
   }
 ]

@@ -67,9 +67,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_StartDeathPact` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00578e10` | [`he_StartDeathPact.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartDeathPact.c) |
+| `he_StartDeathPact` | native disassembly | RELOC | GOLDTL `0x00578e10` | [`he_StartDeathPact.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartDeathPact.c) |
 
 ## Notes
 
 - Create handler registered for action kind 0x8a; the per-step handler is he_RunDeathPact, which owns the states after this decision.
-- The C body is SIZE_MISMATCH in GOLDTL and GOLDDETL, so the transitions were read from GOLDTL 0x00578e10 (181 bytes, fully read). The C body shows the same control flow.
+- The transitions were read from GOLDTL 0x00578e10 (181 bytes, fully read). The C body shows the same control flow.

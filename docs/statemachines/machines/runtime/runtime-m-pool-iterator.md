@@ -87,4 +87,4 @@ stateDiagram-v2
 ## Notes
 
 - it[1] is set from a local that was loaded once on entry and counted up per scanned slot, so it is the index after the returned slot (m_alloc.c:1394).
-- vfs_exit uses this pair to close every stream that is still in the pool at vfs_ServerStreamPool (vfs.c:3218).
+- vfs_exit uses this pair to close every stream that is still in the pool at vfs_ServerStreamPool (vfs.c:3134).

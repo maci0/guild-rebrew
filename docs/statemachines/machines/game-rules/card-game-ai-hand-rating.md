@@ -73,10 +73,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_EvaluateCardGameBoard` | native disassembly | SIZE_MISMATCH | GOLDTL `0x004a7be0` | [`gm_EvaluateCardGameBoard.c`](../../../../src/Develop/DieGildeAddOn/game/gm_EvaluateCardGameBoard.c) |
+| `gm_EvaluateCardGameBoard` | native disassembly | RELOC | GOLDTL `0x004a7be0` | [`gm_EvaluateCardGameBoard.c`](../../../../src/Develop/DieGildeAddOn/game/gm_EvaluateCardGameBoard.c) |
 
 ## Notes
 
-- Read from GoldTL 0x004a7be0 (C status SIZE_MISMATCH in all three editions). The card table is at 0x01007ce0, 16 bytes per slot, holder index at +8.
+- Read from GoldTL 0x004a7be0. The card table is at 0x01007ce0, 16 bytes per slot, holder index at +8.
 - Groups are ranks and columns are suits (confirmed by the maintainer): 24 cards, 6 ranks by 4 suits, three players with five cards each. Hands rank high card, pair, two pairs, three of a kind, straight, full house, flush, four of a kind, straight flush. The words pair and strong in the docs follow from how ai_EvaluateCardGameFold treats each rating.
 - card-game-round calls this function in states 1, 3, 4 and 8. That file belongs to another author and does not link here.

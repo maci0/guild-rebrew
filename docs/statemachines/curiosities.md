@@ -512,7 +512,7 @@ Machine: [Quick chat line overlay](machines/ui/ui-d2-quick-chat-overlay.md) · E
 
 The lobby chat reader computes the initial slot by subtracting its line count from the write index. When this goes negative it starts after the write index, and the iterator stops at the write index, so a full ring omits its oldest line.
 
-Machine: [Network lobby chat log ring](machines/ui/ui-d2-lobby-chat-log.md) · Evidence: `GOLDTL 0x004ce000`, `GOLDTL 0x004ce040`, `d2_GetCurrentTextLogRecord.c:11`, `d2_NextTextLogRecord.c:19` · Basis: byte-verified C source
+Machine: [Network lobby chat log ring](machines/ui/ui-d2-lobby-chat-log.md) · Evidence: `GOLDTL 0x004ce000`, `GOLDTL 0x004ce040`, `lobbycommands.c:641`, `lobbycommands.c:665` · Basis: byte-verified C source
 
 ### A whisper to other players can repeat the preceding line
 

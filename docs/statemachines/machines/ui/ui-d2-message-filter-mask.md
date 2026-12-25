@@ -44,7 +44,7 @@ stateDiagram-v2
 | 0 | Mask at rest | set |  | Write one bit | The dialog reports one check box state for a message type. |  |  | `d2_ToggleMessageFilterFlag.c:7` |
 | 1 | Write one bit | automatic | `id >= 0x605 && id <= 0x60d` | Mask at rest | The id is one of the nine known types: its bit is set when the box is ticked and cleared otherwise. | `mask = on ? (mask \| (1 << (id - 0x605))) : (mask & ~(1 << (id - 0x605)))` |  | `d2_ToggleMessageFilterFlag.c:8` |
 | 2 | Write one bit | automatic |  | Mask at rest | The id is none of the nine message types that can be filtered, so no setting changes. |  |  | `d2_ToggleMessageFilterFlag.c:80` |
-| 3 | Mask at rest | test |  | Mask at rest | The bit of the id is reported. Ids outside the range report 0. | `ret = (id >= 0x605 && id <= 0x60d) ? ((mask >> (id - 0x605)) & 1) : 0` |  | `d2_IsPrivilegeMessageEnabled.c:7` |
+| 3 | Mask at rest | test |  | Mask at rest | The bit of the id is reported. Ids outside the range report 0. | `ret = (id >= 0x605 && id <= 0x60d) ? ((mask >> (id - 0x605)) & 1) : 0` |  | `d2_IsPrivilegeMessageEnabled.c:9` |
 | 4 | Mask at rest | load |  | Mask at rest | The saved filter settings replace the whole mask, 0 (no type set) when the ini has no entry. | `mask = ini_value` |  | `main_LoadMessageFilterMask.c:14` |
 | 5 | Mask at rest | set-mask |  | Mask at rest | A raw group of bits is set or cleared without the id mapping. | `mask = on ? (mask \| bits) : (mask & ~bits)` |  | `io_SetMessageFilterMask.c:5` |
 | 6 | Mask at rest | test-mask |  | Mask at rest | The masked bits are returned (the model keeps only whether any is set). | `ret = (mask & bits) != 0` |  | `io_TestMessageFilterMask.c:5` |
@@ -76,7 +76,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `d2_ToggleMessageFilterFlag` | C source | RELOC | GOLDTL `0x0057df50` | [`d2_ToggleMessageFilterFlag.c`](../../../../src/Develop/Units/d2.v1/d2_ToggleMessageFilterFlag.c) |
 | `d2_IsPrivilegeMessageEnabled` | C source | RELOC | GOLDTL `0x0057de80` | [`d2_IsPrivilegeMessageEnabled.c`](../../../../src/Develop/Units/d2.v1/d2_IsPrivilegeMessageEnabled.c) |
-| `d2_IsPrivilegeMessageEnabled` | C source | RELOC | GOLD `0x00575900` | [`d2_TestTutorialFlag.c`](../../../../src/Develop/Units/d2.v1/d2_TestTutorialFlag.c) |
+| `d2_IsPrivilegeMessageEnabled` | C source | RELOC | GOLD `0x00575900` | [`d2_IsPrivilegeMessageEnabled.c`](../../../../src/Develop/Units/d2.v1/d2_IsPrivilegeMessageEnabled.c) |
 | `main_LoadMessageFilterMask` | C source | RELOC | GOLDTL `0x0057ddc0` | [`main_LoadMessageFilterMask.c`](../../../../src/Develop/DieGildeAddOn/game/main_LoadMessageFilterMask.c) |
 | `io_SetMessageFilterMask` | C source | RELOC | GOLDTL `0x0057de50` | [`io_SetMessageFilterMask.c`](../../../../src/Develop/DieGildeAddOn/game/io_SetMessageFilterMask.c) |
 | `io_TestMessageFilterMask` | C source | RELOC | GOLDTL `0x0057de40` | [`io_TestMessageFilterMask.c`](../../../../src/Develop/DieGildeAddOn/game/io_TestMessageFilterMask.c) |

@@ -64,12 +64,6 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `he_StartAction0x9a` | C source | RELOC | GOLDTL `0x005776a0` | [`he_StartAction0x9a.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartAction0x9a.c) |
 
-## Findings
-
-Native code differs from the recovered C source here.
-
-- he_fn_Handlung.c (SIZE_MISMATCH): the C body never sets matched when only the kind filter is given, so a kind-only search would find nothing; native GOLDTL 0x00546342 sets bl = 1 on a kind match, so he_HasNoActiveAction0x9a does find kind 0x9a records, including the new one. A matched fix was tried on 2026-12-18: setting matched costs 2 bytes because the C keeps the kind filter in cl and e->kind in al, the reverse of native; about 40 orderings, qualifier and climb searches and a GA found no correct 252-byte shape. A second try (2026-12-18, flag and qualifier sweeps, climb, four GA runs) found no shape either: the function keeps only 1 byte of NEAR_MATCHING margin, so savings elsewhere misalign the rest, and every 252-byte GA candidate changed behaviour. A third try (2026-12-18) found the native compare pattern nowhere else in the binary, so no matched sibling exists to copy; a 192-variant declaration matrix, a 48-variant cursor matrix, the full 1153-compile flag sweep (no flag set beats the canonical one; every MSVC 6.0 service pack gives 254 bytes) and three behaviour-checked GA runs (best 253, 246, 254 bytes) did not produce a correct 252-byte shape.
-
 ## Notes
 
 - Create handler registered for action kind 0x9a; the per-step handler is he_FreeActionEvent154Thunk, which owns the states after this decision.

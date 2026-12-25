@@ -41,9 +41,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not loaded | acquire | `!cached && load_ok` | Loaded and referenced | The model is loaded, appended to the model list and counted once. The extra part (variant -1) and, when (d3_ModelDetailMode & 0x7f) == 1, LOD variants 1 and 2 are loaded and counted the same way. | `refs = refs + 1` | `d3_LoadCachedModel` `d3_LoadAGF` | `d3_AcquireModel.c:29` |
-| 1 | Not loaded | acquire | `!cached && !load_ok` | Not loaded | The AGF file is missing or fails to load and 0 is returned. The extra part (variant -1) and, in LOD mode 1, LOD variants 1 and 2 are still loaded and counted (d3_AcquireModel.c:31-45). |  | `d3_LoadCachedModel` | `d3_AcquireModel.c:27` |
-| 2 | Loaded and referenced | acquire | `cached` | Loaded and referenced | A cache hit returns the model without raising the count. |  |  | `d3_AcquireModel.c:20` |
+| 0 | Not loaded | acquire | `!cached && load_ok` | Loaded and referenced | The model is loaded, appended to the model list and counted once. The extra part (variant -1) and, when (d3_LODMode & 0x7f) == 1, LOD variants 1 and 2 are loaded and counted the same way. | `refs = refs + 1` | `d3_LoadCachedModel` `d3_LoadAGF` | `d3_AcquireModel.c:37` |
+| 1 | Not loaded | acquire | `!cached && !load_ok` | Not loaded | The AGF file is missing or fails to load and 0 is returned. The extra part (variant -1) and, in LOD mode 1, LOD variants 1 and 2 are still loaded and counted (d3_AcquireModel.c:39-53). |  | `d3_LoadCachedModel` | `d3_AcquireModel.c:35` |
+| 2 | Loaded and referenced | acquire | `cached` | Loaded and referenced | A cache hit returns the model without raising the count. |  |  | `d3_AcquireModel.c:28` |
 | 3 | Loaded and referenced | attach |  | Loaded and referenced | An object attaches the cached model: it copies the model texture set (raising each texture reference) and the model count rises by one, so this object holds its own reference. | `refs++` | `d3_FindCachedModel` `d3_AddRefTexture` | `d3_AttachModelPart.c:372` |
 | 4 | Not loaded | attach |  | Not loaded | The model is not in the cache, so nothing is attached and no count changes. |  |  | `d3_AttachModelPart.c:335` |
 | 5 | Loaded and referenced | release | `refs > 1` | Loaded and referenced | Other references remain, so the model stays. | `refs = refs - 1` |  | `d3_ReleaseAGFMesh.c:28` |

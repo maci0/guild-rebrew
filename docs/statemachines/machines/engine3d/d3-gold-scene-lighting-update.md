@@ -47,7 +47,7 @@ stateDiagram-v2
 | 2 | Deferred relight pending | update | `mode > 1` | Deferred relight pending | Immediate relight of all model nodes; the pending flag is not touched. | `updates += 1` | `d3_TraverseSceneObjects` `d3_UpdateObjectLighting` `d3_UpdateFloorLighting` | `UpdateSceneLighting.c:54` |
 | 3 | No deferred relight pending | update |  | No deferred relight pending | The objects keep their light; only the light on the ground is worked out again. This is mode 0 outside the editor, which rebuilds the floor light mask. | `updates += 1` | `d3_UpdateFloorLighting` | `UpdateSceneLighting.c:50` |
 | 4 | Deferred relight pending | update |  | Deferred relight pending | The objects wait for their new light until they are drawn; only the light on the ground is worked out again. This is mode 0 outside the editor, which rebuilds the floor light mask. | `updates += 1` | `d3_UpdateFloorLighting` | `UpdateSceneLighting.c:50` |
-| 5 | any state | scene-update-end |  | No deferred relight pending | The scene update has run; the per-frame state is reset, which ends the deferred relight. |  |  | `d3_ResetSceneState.c:35` |
+| 5 | any state | scene-update-end |  | No deferred relight pending | The scene update has run; the per-frame state is reset, which ends the deferred relight. |  |  | `d3_ResetSceneState.c:26` |
 
 ## Events
 
@@ -70,12 +70,12 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `UpdateSceneLighting` | C source | RELOC | GOLD `0x00453890` | [`UpdateSceneLighting.c`](../../../../src/Develop/Units/d3/UpdateSceneLighting.c) |
-| `d3_UpdateFloorLighting` | C source | SIZE_MISMATCH | GOLD `0x00441860` | [`d3_RebuildFloorLightMask.c`](../../../../src/Develop/Units/d3/d3_RebuildFloorLightMask.c) |
+| `d3_UpdateFloorLighting` | C source | RELOC | GOLD `0x00441860` | [`d3_RebuildFloorLightMask.c`](../../../../src/Develop/Units/d3/d3_RebuildFloorLightMask.c) |
 | `d3_ResetSceneState` | C source | RELOC | GOLD `0x0043e1b0` | [`d3_ResetSceneState.c`](../../../../src/Develop/Units/d3/d3_ResetSceneState.c) |
 
 ## Notes
 
 - d3_LightingUpdatePending (GOLD 0x00633b14, named g_633b14 in d3_ResetSceneState.c) is cleared only by GOLD d3_ResetSceneState (store at 0x0043e1c6), whose single caller is the end of d3_UpdateScene (0x0043e662). It is read by d3_SelectObjectLod (0x0043a130) and by d3_RenderSceneObject (0x0043a291), which calls d3_UpdateObjectLighting for each drawn object while it is set.
 - The whole call runs with d3_SceneRenderLock raised by one (see d3-scene-render-lock).
-- d3_UpdateFloorLighting (GOLD 0x00441860, SIZE_MISMATCH): its early return when the floor render flags +0x1c70 have mask 2 set or the floor has no light mask (+0x1c null) is checked in native code (0x0044186a-0x0044187c). The rest was read in C only: it invalidates the floor chunks, clears the mask and rebuilds it from the first light found by d3_CollectFloorLightCallback. Its arithmetic is not natively verified.
+- d3_UpdateFloorLighting (GOLD 0x00441860): its early return when the floor render flags +0x1c70 have mask 2 set or the floor has no light mask (+0x1c null) is checked in native code (0x0044186a-0x0044187c). The rest was read in C only: it invalidates the floor chunks, clears the mask and rebuilds it from the first light found by d3_CollectFloorLightCallback. Its arithmetic is not natively verified.
 - The Direct3D 8 editions have a separate UpdateSceneLighting (DieGildeAddOn/game/UpdateSceneLighting.c) not covered by this machine.

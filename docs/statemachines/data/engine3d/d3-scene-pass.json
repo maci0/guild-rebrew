@@ -132,7 +132,7 @@
         "d3_SetScaledMaterial"
       ],
       "doc": "The device's BeginScene runs, texture stage 0 is cleared and the material is reset to the scene ambient color. Fog enable (render state 0x1c) follows the argument and the fog color (0x22) is set when fog is on. With depth testing on, depth writes (0xe) are enabled unless only ambient is rendered, and state 0x2f is set to 0x10 in the ambient-only case, 0 otherwise; with depth testing off neither state is written.",
-      "src": "d3_BeginScenePass.c:17"
+      "src": "d3_BeginScenePass.c:16"
     },
     {
       "from": "inside",

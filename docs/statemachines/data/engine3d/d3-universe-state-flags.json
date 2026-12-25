@@ -161,8 +161,8 @@
         "d3_InflateObject",
         "d3sm_Rebuild"
       ],
-      "doc": "GOLDTL and GOLDDETL: with a floor d3_RebuildFloorMeshes runs and bit 2 adds d3_UniverseFloorInitNoop. GOLD: bit 2 with a floor calls d3_InitFloorGeometryBuffers, bit 1 visits all nodes with d3_InflateObject (d3_InitUniverse.c:30-38). If the result is 0, a supermap exists and there is no floor, the supermap is rebuilt (d3sm_Rebuild in GOLDTL and GOLDDETL, d3sm_Rebuild in GOLD, d3_InitUniverse.c:40-41).",
-      "src": "d3_InitUniverse.c:77"
+      "doc": "GOLDTL and GOLDDETL: with a floor d3_RebuildFloorMeshes runs and bit 2 adds d3_UniverseFloorInitNoop. GOLD: bit 2 with a floor calls d3_InitFloorGeometryBuffers, bit 1 visits all nodes with d3_InflateObject (d3_InitUniverse.c:35-40). If the result is 0, a supermap exists and there is no floor, the supermap is rebuilt (d3sm_Rebuild in GOLDTL and GOLDDETL, d3sm_Rebuild in GOLD, d3_InitUniverse.c:50-51).",
+      "src": "d3_InitUniverse.c:49"
     },
     {
       "from": "*",
@@ -172,14 +172,14 @@
         "f = 0"
       ],
       "doc": "Also d3_interface.c:761.",
-      "src": "d3_ClearSceneState.c:168"
+      "src": "d3_ClearSceneState.c:163"
     },
     {
       "from": "route",
       "to": "s0",
       "guard": "f == 0",
       "doc": "Nothing is released any more; the scene can be drawn.",
-      "src": "d3_InitUniverse.c:77"
+      "src": "d3_InitUniverse.c:49"
     },
     {
       "from": "route",

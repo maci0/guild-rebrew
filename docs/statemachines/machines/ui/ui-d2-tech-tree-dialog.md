@@ -20,7 +20,7 @@ Reviewed: a second reader compared every transition with the code.
 stateDiagram-v2
     state "Entry checks" as s0
     state "Returned without a form" as s1
-    state "Message g_14a5398∶ diagram could not be opened" as s2
+    state "Message txt_TextEntries[0x1e]∶ diagram could not be opened" as s2
     state "Diagram techtree\TechTree open" as s3
     state "In d2_ShowTechTreeEffects" as s4
     state "Node clicked" as s5
@@ -64,7 +64,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Entry checks |  | initial | The player opens the upgrade tree of a building. |  |
 | Returned without a form |  | final | The upgrade tree cannot be shown for this building. |  |
-| Message g_14a5398: diagram could not be opened |  | normal | The player is told that the upgrade tree could not be opened. |  |
+| Message txt_TextEntries[0x1e]: diagram could not be opened |  | normal | The player is told that the upgrade tree could not be opened. |  |
 | Diagram techtree\TechTree open |  | normal | Loop flags 0x657c7. d2_UpdateDependencyDiagram runs at the end of every frame. |  |
 | In d2_ShowTechTreeEffects |  | normal | The player reads the list of what the upgrades do. |  |
 | Node clicked |  | choice | The player clicked an upgrade in the tree and the game decides what that click means. |  |
@@ -81,8 +81,8 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Entry checks | call | `visited && !tutFlag` | Returned without a form | The tutorial does not allow upgrades yet. |  | `d2_TutorialAllowsFlag` | `0x0059aa2d` |
 | 1 | Entry checks | call | `!haveRoot` | Returned without a form | The building has no upgrade root object. |  | `d2_DispatchTutorialInput` `gm_QueryEntities` | `0x0059aa98` |
-| 2 | Entry checks | call | `!diagramOk` | Message g_14a5398: diagram could not be opened | The diagram form could not be created. |  | `d2_OpenDependencyDiagram` `d2_ShowModalMessageBox` | `0x0059aace` |
-| 3 | Message g_14a5398: diagram could not be opened | answer |  | Returned without a form | The player closes the error message. |  |  | `0x0059aace` |
+| 2 | Entry checks | call | `!diagramOk` | Message txt_TextEntries[0x1e]: diagram could not be opened | The diagram form could not be created. |  | `d2_OpenDependencyDiagram` `d2_ShowModalMessageBox` | `0x0059aace` |
+| 3 | Message txt_TextEntries[0x1e]: diagram could not be opened | answer |  | Returned without a form | The player closes the error message. |  |  | `0x0059aace` |
 | 4 | Entry checks | call |  | Diagram techtree\TechTree open | The upgrade tree is drawn with the upgrades the building already has. |  | `d2_DispatchTutorialInput` `d2_OpenDependencyDiagram` `gm_CollectGebaeudeUpgrades` | `0x0059ab14` |
 | 5 | Diagram techtree\TechTree open | rmb |  | Diagram closed | The player right clicks to close the upgrade tree. |  | `d2_CloseDependencyDiagram` | `0x0059ab2f` |
 | 6 | Diagram techtree\TechTree open | btn-effects |  | In d2_ShowTechTreeEffects | The player asks for the description of the upgrade effects. |  | `d2_ShowTechTreeEffects` | `0x0059ab52` |
@@ -143,7 +143,7 @@ stateDiagram-v2
 
 ## Notes
 
-- Transitions were read from the GOLDTL native code (function status SIZE_MISMATCH); the C body in the repository agrees with the native control flow where it was compared.
+- Transitions were read from the GOLDTL native code; the C body in the repository agrees with the native control flow where it was compared.
 - A node click refused by the tutorial (event 0x2b returns 0) skips the diagram update of that frame.
 - The log markers around a purchase use the string "upgrade".
 - For the visited building, tutorial input 0x11 with phase 0 is sent at 0x0059aa4a before the root query. The exits for a missing root object (0x0059aaa6) and a failed diagram (0x0059aade) return without the phase 1 input and without clearing d2_HudTreasuryCitySlot.

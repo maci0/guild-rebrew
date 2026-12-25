@@ -42,11 +42,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Started | crash |  | Crash filter running | The crash filter installed at client start takes over instead of the plain Windows crash handling. |  | `CrashDumpClientUnhandledExceptionFilter` | `Error.c:1338` |
-| 1 | Not started | initialize |  | Started | From now on errors are logged and a crash leaves a report. Stores both callbacks, the owner window and the flags, installs CrashDumpClientUnhandledExceptionFilter, derives the log directory from the module path and sends the banner line to every log level. | `log_flags = flags_arg`<br>`dump_all_frames = (flags_arg >> 4) & 1`<br>`logs_checked = (flags_arg & 1) != 0`<br>`console = (flags_arg & 8) != 0` | `SetUnhandledExceptionFilter` `GetWindowTextA` `GetModuleFileNameA` `AllocConsole` `DispatchLogOutput` | `Error.c:1333` |
-| 2 | Started | initialize |  | Started | The function has no started check. A second call overwrites the stored values. | `log_flags = flags_arg`<br>`dump_all_frames = (flags_arg >> 4) & 1`<br>`logs_checked = (flags_arg & 1) != 0`<br>`console = (flags_arg & 8) != 0` |  | `Error.c:1333` |
-| 3 | Started | shutdown |  | Not started | The program ends and errors are no longer logged. Writes "Error-Handler closed." to all 12 log levels, frees the console if flag 8 was set, then clears the panic callback, the owner window and the flags. | `log_flags = 0`<br>`console = 0` | `DispatchLogOutput` `FreeConsole` | `Error.c:1406` |
-| 4 | Not started | shutdown |  | Not started | No started check. The closing line is dispatched with whatever flags are stored. | `log_flags = 0`<br>`console = 0` |  | `Error.c:1406` |
+| 0 | Started | crash |  | Crash filter running | The crash filter installed at client start takes over instead of the plain Windows crash handling. |  | `CrashDumpClientUnhandledExceptionFilter` | `Error.c:1142` |
+| 1 | Not started | initialize |  | Started | From now on errors are logged and a crash leaves a report. Stores both callbacks, the owner window and the flags, installs CrashDumpClientUnhandledExceptionFilter, derives the log directory from the module path and sends the banner line to every log level. | `log_flags = flags_arg`<br>`dump_all_frames = (flags_arg >> 4) & 1`<br>`logs_checked = (flags_arg & 1) != 0`<br>`console = (flags_arg & 8) != 0` | `SetUnhandledExceptionFilter` `GetWindowTextA` `GetModuleFileNameA` `AllocConsole` `DispatchLogOutput` | `Error.c:1137` |
+| 2 | Started | initialize |  | Started | The function has no started check. A second call overwrites the stored values. | `log_flags = flags_arg`<br>`dump_all_frames = (flags_arg >> 4) & 1`<br>`logs_checked = (flags_arg & 1) != 0`<br>`console = (flags_arg & 8) != 0` |  | `Error.c:1137` |
+| 3 | Started | shutdown |  | Not started | The program ends and errors are no longer logged. Writes "Error-Handler closed." to all 12 log levels, frees the console if flag 8 was set, then clears the panic callback, the owner window and the flags. | `log_flags = 0`<br>`console = 0` | `DispatchLogOutput` `FreeConsole` | `Error.c:1210` |
+| 4 | Not started | shutdown |  | Not started | No started check. The closing line is dispatched with whatever flags are stored. | `log_flags = 0`<br>`console = 0` |  | `Error.c:1210` |
 
 ## Events
 
@@ -82,6 +82,6 @@ stateDiagram-v2
 ## Notes
 
 - Log file table (client, 32 bytes per name, indexed by level bit): 1 _error.log, 2 _ai.log, 4 _sim.log, 8 _dbg.log, 0x10 _script.log, 0x20 _cutscene.log, 0x40 _meister.log, 0x80 _d3.log, 0x100 _stats.log, 0x200 _msx.log, 0x400 ___tracker.log, 0x800 _meister2.log (Error.c:84, Error.c:99).
-- SERVER and SERVERDE: three levels 1, 2, 8 with files __server.log, gilde_server.log, __dbg.log, and the functions are named InitializeLogAndErrorHandler and ShutdownLogAndErrorHandler (Error.c:1269, Error.c:1383).
+- SERVER and SERVERDE: three levels 1, 2, 8 with files __server.log, gilde_server.log, __dbg.log, and the functions are named InitializeLogAndErrorHandler and ShutdownLogAndErrorHandler (Error.c:1073, Error.c:1187).
 - With the client value 0x10 no report produces output: bits 1, 2, 4 and 8 are clear. Only the crash dump frame option is on.
 - The crash callback pointer is not cleared by the shutdown function.

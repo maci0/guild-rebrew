@@ -50,15 +50,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Queued, not yet checked | check | `type == 7 \|\| next_tick == 0` | Complete, no chain | Type 7 nodes report complete but cm_ExecCommand never runs them (cm_IsQueuedCommandComplete.c:127). | `ret = 1` |  | `cm_IsQueuedCommandComplete.c:16` |
-| 1 | Queued, not yet checked | check | `present < needed` | Chain incomplete | First fragment missing, or a later link missing (cm_IsQueuedCommandComplete.c:40). | `ret = 0` |  | `cm_IsQueuedCommandComplete.c:27` |
-| 2 | Queued, not yet checked | check |  | Complete, chain present | All pieces are already there on the first look. | `ret = 1` |  | `cm_IsQueuedCommandComplete.c:44` |
-| 3 | Queued, not yet checked | fragment |  | Queued, not yet checked | Another piece of the attachment arrives from the network. | `present++` |  | `cm_EnqueueCommand.c:29` |
-| 4 | Chain incomplete | fragment |  | Chain incomplete | Another piece arrives while the command is waiting. | `present++` |  | `cm_EnqueueCommand.c:29` |
-| 5 | Chain incomplete | check | `present >= needed` | Complete, chain present | The last missing piece has arrived, so the command may run on this pass. | `ret = 1` |  | `cm_IsQueuedCommandComplete.c:44` |
-| 6 | Chain incomplete | check |  | Chain incomplete | Still not all pieces. The command stays in the queue for the next step. | `ret = 0` |  | `cm_IsQueuedCommandComplete.c:27` |
-| 7 | Complete, no chain | reassemble |  | Ready for dispatch | The command has no attachment, so it can run at once. Returns 0 when next_fragment_tick is 0. |  |  | `cm_ReassembleQueuedCommand.c:29` |
-| 8 | Complete, chain present | reassemble |  | Ready for dispatch | Length from the first 2 bytes of the first fragment, 126 bytes from it, then 128 bytes per fragment until the length is covered. |  |  | `cm_ReassembleQueuedCommand.c:47` |
+| 0 | Queued, not yet checked | check | `type == 7 \|\| next_tick == 0` | Complete, no chain | Type 7 nodes report complete but cm_ExecCommand never runs them (command.c:3056). | `ret = 1` |  | `command.c:2375` |
+| 1 | Queued, not yet checked | check | `present < needed` | Chain incomplete | First fragment missing, or a later link missing (command.c:2399). | `ret = 0` |  | `command.c:2386` |
+| 2 | Queued, not yet checked | check |  | Complete, chain present | All pieces are already there on the first look. | `ret = 1` |  | `command.c:2403` |
+| 3 | Queued, not yet checked | fragment |  | Queued, not yet checked | Another piece of the attachment arrives from the network. | `present++` |  | `command.c:2940` |
+| 4 | Chain incomplete | fragment |  | Chain incomplete | Another piece arrives while the command is waiting. | `present++` |  | `command.c:2940` |
+| 5 | Chain incomplete | check | `present >= needed` | Complete, chain present | The last missing piece has arrived, so the command may run on this pass. | `ret = 1` |  | `command.c:2403` |
+| 6 | Chain incomplete | check |  | Chain incomplete | Still not all pieces. The command stays in the queue for the next step. | `ret = 0` |  | `command.c:2386` |
+| 7 | Complete, no chain | reassemble |  | Ready for dispatch | The command has no attachment, so it can run at once. Returns 0 when next_fragment_tick is 0. |  |  | `command.c:2425` |
+| 8 | Complete, chain present | reassemble |  | Ready for dispatch | Length from the first 2 bytes of the first fragment, 126 bytes from it, then 128 bytes per fragment until the length is covered. |  |  | `command.c:2443` |
 
 ## Events
 
@@ -82,8 +82,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cm_IsQueuedCommandComplete` | C source | RELOC | GOLDTL `0x004c41c0` | [`cm_IsQueuedCommandComplete.c`](../../../../src/Develop/DieGildeAddOn/command/cm_IsQueuedCommandComplete.c) |
-| `cm_ReassembleQueuedCommand` | C source | RELOC | GOLDTL `0x004c4250` | [`cm_ReassembleQueuedCommand.c`](../../../../src/Develop/DieGildeAddOn/command/cm_ReassembleQueuedCommand.c) |
+| `cm_IsQueuedCommandComplete` | C source | RELOC | GOLDTL `0x004c41c0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_ReassembleQueuedCommand` | C source | RELOC | GOLDTL `0x004c4250` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 

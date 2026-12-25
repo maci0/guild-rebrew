@@ -126,14 +126,14 @@
       "from": "*",
       "to": "route",
       "event": "option",
-      "src": "d3_tools.c:369",
+      "src": "d3_tools.c:368",
       "doc": "The next change to the rain is read from the option list."
     },
     {
       "from": "route",
       "to": "idle",
       "guard": "op < 0 || op > 2",
-      "src": "d3_tools.c:370",
+      "src": "d3_tools.c:369",
       "doc": "Unknown opcodes are ignored."
     },
     {
@@ -153,7 +153,7 @@
       "from": "grow",
       "to": "aborted",
       "guard": "value >= cap && !alloc_ok",
-      "src": "d3_tools.c:385",
+      "src": "d3_tools.c:384",
       "doc": "More drops are wanted than fit and no memory is available, so the whole call gives up."
     },
     {
@@ -168,7 +168,7 @@
         "m_FreeTracked",
         "rand"
       ],
-      "src": "d3_tools.c:383",
+      "src": "d3_tools.c:382",
       "doc": "More drops are wanted than fit, so the list is enlarged with 100 spare places and filled with new random drops."
     },
     {
@@ -184,7 +184,7 @@
       "actions": [
         "count = value"
       ],
-      "src": "d3_tools.c:408",
+      "src": "d3_tools.c:407",
       "doc": "The rain switches to the new number of drops immediately."
     },
     {
@@ -195,12 +195,12 @@
         "count_to = value"
       ],
       "doc": "The rain gets heavier or lighter gradually from the current number of drops to the requested one. Start tick +0x30 = +0x2c, end tick +0x34 = +0x2c + the second operand.",
-      "src": "d3_tools.c:411"
+      "src": "d3_tools.c:410"
     }
   ],
   "notes": [
     "GOLD.d3_SetRainEffectOptions.c is the same body with an int* first parameter.",
     "Field names in the Rain struct of the C file are inferred. Offsets are given where the names could mislead.",
-    "Opcode 2 has one caller, d3_UpdateWeatherAndSkyBlend.c:93, which passes the two wind components (-c[hour] * lim * 0.5 and -d[hour] * lim * 0.5) and 1000. So the fields the C file names size_start and size_end (+0x24, +0x28) receive wind values, not a drop size; how the rain update reads them was not checked. Opcodes 0 and 1 are also sent by gm_UpdateWeatherAndSky.c:165 (count transition to 0)."
+    "Opcode 2 has one caller, d3_UpdateWeatherAndSkyBlend.c:83, which passes the two wind components (-c[hour] * lim * 0.5 and -d[hour] * lim * 0.5) and 1000. So the fields the C file names size_start and size_end (+0x24, +0x28) receive wind values, not a drop size; how the rain update reads them was not checked. Opcodes 0 and 1 are also sent by gm_UpdateWeatherAndSky.c:183 (count transition to 0)."
   ]
 }

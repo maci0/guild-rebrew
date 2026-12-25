@@ -4,7 +4,7 @@ Generated. Do not edit.
 
 [Atlas](../../README.md) · [Coverage](../../coverage.md)
 
-12 machines, 74 states, 123 transitions. 6 of 6 source files ruled on.
+12 machines, 74 states, 123 transitions. 1 of 1 source files ruled on.
 
 ## Hierarchy
 
@@ -19,15 +19,15 @@ Generated. Do not edit.
     - [Player record change handling](lb-player-record-broadcast.md) (sequence, level 3, 5 states)
     - [Ready request handling](lb-player-ready-status.md) (sequence, level 3, 4 states)
     - [Lobby entry query](lb-entity-sync.md) (sequence, level 4, 4 states)
-  - [Client function at the lb_ExPlayerRecordBroadcast address](lb-client-hatred-reply-check.md) (dispatcher, level 4, 5 states)
+  - [Incite hatred privilege check](lb-client-hatred-reply-check.md) (dispatcher, level 4, 5 states)
 
 ## All machines
 
 | Machine | Kind | Level | States | Transitions | Evidence | Summary |
 | --- | --- | ---: | ---: | ---: | --- | --- |
-| [Client function at the lb_ExPlayerRecordBroadcast address](lb-client-hatred-reply-check.md) | dispatcher | 4 | 5 | 9 | source | The client builds contain a function that the source lists under the name lb_ExPlayerRecordBroadcast but that has nothing to do with the lobby. It looks at a mode from 1 to 4 and at two characters, may open the 'inciting hatred' dialog, and returns a result code. Its game role is not established. |
 | [Client lobby update dispatch (command 0x5f)](lb-client-lobby-update-dispatch.md) | dispatcher | 2 | 10 | 18 | source | Client handler of command 0x5f. Every answer or broadcast of the server's lobby handlers arrives here. The request number at +0x10 selects how the local player list or chat log is updated, and the lobby screen is marked for redraw. |
 | [Connection slot: from connect to game start](lb-connection-lobby-state.md) | lifecycle | 2 | 8 | 17 | source | Each of the server's 8 connection slots carries a flag word that records how far a player has come: connected, introduced, in the lobby, joined, ready, in the game, or leaving. The lobby loop starts the game when the configured number of players is connected and all of them are ready. |
+| [Incite hatred privilege check](lb-client-hatred-reply-check.md) | dispatcher | 4 | 5 | 9 | source | Client handler of privilege 37 (generate hatred between 2 people). It looks at a mode from 1 to 4 and at two characters, may open the 'inciting hatred' dialog, and returns a result code. |
 | [Join request handling](lb-player-has-joined.md) | sequence | 3 | 7 | 11 | source | Server handler of lobby request 2. A connection that is in lobby mode but not yet joined sends its player record. The server refuses it when the lobby is full, moves it to a free colour slot when the wanted one is taken, stores the record and announces the new player. |
 | [Leave request handling](lb-leave-lobby.md) | sequence | 3 | 6 | 6 | source | Server handler of lobby request 3 (lb_BroadcastStateChange). It marks the sender's slot for closing, tells every lobby member who left and whether it was the host, and leaves the actual disconnect to the lobby loop. |
 | [Lobby chat routing](lb-route-command.md) | sequence | 3 | 5 | 8 | source | Server handler of lobby request 6 (cm_RouteCommand). A message with a target id is delivered to that player and echoed to the sender. A message without target goes to every lobby member. Clients append it to the chat log. |

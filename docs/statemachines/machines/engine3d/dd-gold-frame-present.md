@@ -74,8 +74,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_ClearSoftwareViewport` | native disassembly | RELOC | GOLD `0x0041e100` | [`dd_Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/dd_Dd_vesa.c) |
-| `dd_PresentDrawingBuffer` | native disassembly | SIZE_MISMATCH | GOLD `0x0041e390` | [`dd_Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/dd_Dd_vesa.c) |
+| `d3_ClearSoftwareViewport` | native disassembly | RELOC | GOLD `0x0041e100` | [`Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/Dd_vesa.c) |
+| `dd_PresentDrawingBuffer` | native disassembly | RELOC | GOLD `0x0041e390` | [`Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/Dd_vesa.c) |
 
 ## Sub-machines
 
@@ -83,6 +83,6 @@ stateDiagram-v2
 
 ## Notes
 
-- Both functions were read from Europa1400Gold.exe (d3_ClearSoftwareViewport 0x0041e100 is a STUB in C, dd_PresentDrawingBuffer 0x0041e390 is SIZE_MISMATCH). No C text was used.
+- Both functions were read from Europa1400Gold.exe (d3_ClearSoftwareViewport 0x0041e100, dd_PresentDrawingBuffer 0x0041e390). No C text was used.
 - There are no per pixel format fill loops: the GDI and memory buffer branches write zero bytes with rep stos, either over the whole buffer (size at 0x0146358c) when no rectangle is given or row by row (row bytes = width times 0x01463568, stride 0x01464fac; the GDI branch walks backwards when 0x014635a0 is set). Only the surface branch uses the colour arguments, through d2_PackColorForPixelFormat and dd_FillSurfaceRect (0x0041e355, 0x0041e366). The jump table at 0x0041e37c maps modes 0 to 4 to the GDI, surface, buffer, surface and buffer branches.
 - The flag at 0x00631223 is the matching depth buffer flag. d3_ClearViewport (GOLD 0x00435fb0, RELOC) asks Direct3D to clear the depth buffer (flag 2) only while 0x00631223 is 0 and the render target (flag 1) only while 0x00631222 is 0, then sets both. They are reset together by dd_PresentDrawingBuffer (0x0041e3c5), dd_ReleaseDisplayResources, the display setup (0x0041d36c) and d3_SetViewport (0x0043bb1b).

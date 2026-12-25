@@ -95,7 +95,7 @@
         "d3_CreateParticleSystem"
       ],
       "doc": "An effect object is created with its texture, particle capacity and update callback. The rock debris effect is the creation path described here.",
-      "src": "d3_tools.c:2251"
+      "src": "d3_tools.c:2252"
     },
     {
       "from": "running",

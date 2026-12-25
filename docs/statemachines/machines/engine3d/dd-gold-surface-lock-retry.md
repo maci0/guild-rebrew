@@ -45,11 +45,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Lock requested | lock-result | `hr == 0` | Locked | The picture memory is open and the game can draw into it. |  |  | `dd_Dd_vesa.c:1345` |
-| 1 | Lock requested | lock-result | `hr == 1` | Restoring a lost surface | Result 0x887601c2 means the surface was lost, which can be repaired. |  |  | `dd_Dd_vesa.c:1348` |
-| 2 | Lock requested | lock-result |  | Failed | Any other error ends the attempt. |  |  | `dd_Dd_vesa.c:1349` |
-| 3 | Restoring a lost surface | restore-result | `restore_ok` | Lock requested | The surface has memory again, so the lock is repeated. |  |  | `dd_Dd_vesa.c:1348` |
-| 4 | Restoring a lost surface | restore-result |  | Failed | The surface cannot be restored yet, typically while the game is still in the background. |  |  | `dd_Dd_vesa.c:1349` |
+| 0 | Lock requested | lock-result | `hr == 0` | Locked | The picture memory is open and the game can draw into it. |  |  | `Dd_vesa.c:2861` |
+| 1 | Lock requested | lock-result | `hr == 1` | Restoring a lost surface | Result 0x887601c2 means the surface was lost, which can be repaired. |  |  | `Dd_vesa.c:2864` |
+| 2 | Lock requested | lock-result |  | Failed | Any other error ends the attempt. |  |  | `Dd_vesa.c:2865` |
+| 3 | Restoring a lost surface | restore-result | `restore_ok` | Lock requested | The surface has memory again, so the lock is repeated. |  |  | `Dd_vesa.c:2864` |
+| 4 | Restoring a lost surface | restore-result |  | Failed | The surface cannot be restored yet, typically while the game is still in the background. |  |  | `Dd_vesa.c:2865` |
 
 ## Events
 
@@ -69,7 +69,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_LockSurface` | C source | RELOC | GOLD `0x0041de30` | [`dd_Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/dd_Dd_vesa.c) |
+| `d3_LockSurface` | C source | RELOC | GOLD `0x0041de30` | [`Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/Dd_vesa.c) |
 
 ## Notes
 

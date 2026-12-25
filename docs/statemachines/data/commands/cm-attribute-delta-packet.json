@@ -177,7 +177,7 @@
       "calls": [
         "cm_EnqueueClientPacket"
       ],
-      "src": "command.c:3594",
+      "src": "command.c:3593",
       "doc": "The list is sent as 'set these fields to these values'."
     },
     {
@@ -187,7 +187,7 @@
       "calls": [
         "cm_EnqueueClientPacket"
       ],
-      "src": "command.c:3580",
+      "src": "command.c:3579",
       "doc": "The list is sent as 'add these amounts to these fields'."
     }
   ],

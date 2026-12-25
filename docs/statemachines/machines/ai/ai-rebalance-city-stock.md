@@ -115,12 +115,6 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `ai_RebalanceCityStock` | native disassembly | RELOC | GOLDTL `0x0048cdb0` | [`ai_RebalanceCityStock.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RebalanceCityStock.c) |
 
-## Findings
-
-Native code differs from the recovered C source here.
-
-- ai_RebalanceCityStock.c:90 declares the function void and returns nothing (lines 115, 118, 379); native GOLDTL returns 1 after the cart loop (0x0048d5ee) and 0 when the entry test fails (0x0048d5fc). The callers in ai_CalcMeisterLager.c (lines 145 and 153) ignore the value, so game behaviour is the same.
-
 ## Notes
 
 - The control skeleton was read from GOLDTL 0x48cdb0 to 0x48d602: branches, call targets, global references and constant stores. The credit amounts (9 / 8, 1.03), the argument order of cm_RequestMoveCredits are taken from the reconstructed C.

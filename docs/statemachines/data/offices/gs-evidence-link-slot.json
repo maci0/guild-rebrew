@@ -195,14 +195,14 @@
       "to": "free",
       "event": "evidence-spent",
       "doc": "The first pair with this owner and crime id is released. The crime record itself stays.",
-      "src": "command.c:10801"
+      "src": "command.c:10799"
     },
     {
       "from": "linked",
       "to": "free",
       "event": "culprit-killed",
       "doc": "The evidence disappears together with the crimes of the dead culprit.",
-      "src": "spiel.c:6989"
+      "src": "spiel.c:6983"
     },
     {
       "from": "*",

@@ -45,14 +45,14 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | No supermap | context-switch | `!has_floor` | Supermap allocated | d3sm_CreateMap(0, -d3_ShadowSupermapDepth, 1), then every object matching mask 0xc0 gets d3_ClearAuxSlotState. |  | `d3sm_CreateMap` `d3_TraverseSceneObjects` | `GOLDTL.d3_SelectSceneContext.c:322` |
-| 1 | No supermap | context-switch |  | No supermap | The new scene has terrain and there was no interior shadow map, so nothing is needed. |  |  | `GOLDTL.d3_SelectSceneContext.c:326` |
-| 2 | Supermap allocated | context-switch | `!has_floor` | Supermap allocated | Another indoor scene became visible; the existing shadow map is rebuilt for its objects. |  | `d3sm_Rebuild` | `GOLDTL.d3_SelectSceneContext.c:319` |
-| 3 | Supermap allocated | context-switch |  | No supermap | The new scene has terrain, which carries its own shadow data, so the interior shadow map is freed. |  | `gv_Free3Fields` | `GOLDTL.d3_SelectSceneContext.c:327` |
-| 4 | Supermap allocated | init-universe | `flags_clear && !has_floor` | Supermap allocated | A background scene was made live again and it is an indoor scene, so its shadow map is recomputed. |  | `d3sm_Rebuild` | `d3_InitUniverse.c:32` |
-| 5 | No supermap | scene-load | `!has_floor` | Supermap allocated | The loaded scene has no floor. d3sm_CreateMap(0, -d3_ShadowSupermapDepth, 1); no d3_ClearAuxSlotState pass here. |  | `d3sm_CreateMap` | `d3_LoadScene.c:216` |
-| 6 | No supermap | scene-load |  | No supermap | The loaded scene has a floor and no map exists. |  |  | `d3_LoadScene.c:219` |
-| 7 | Supermap allocated | scene-load | `!has_floor` | Supermap allocated | The loaded scene has no floor; the existing map is rebuilt. |  | `d3sm_Rebuild` | `d3_LoadScene.c:213` |
-| 8 | Supermap allocated | scene-load |  | No supermap | The loaded scene has a floor, so the map is freed. |  | `gv_Free3Fields` | `d3_LoadScene.c:220` |
+| 1 | No supermap | context-switch |  | No supermap | The new scene has terrain and there was no interior shadow map, so nothing is needed. |  |  | `d3_interface.c:691` |
+| 2 | Supermap allocated | context-switch | `!has_floor` | Supermap allocated | Another indoor scene became visible; the existing shadow map is rebuilt for its objects. |  | `d3sm_Rebuild` | `d3_interface.c:684` |
+| 3 | Supermap allocated | context-switch |  | No supermap | The new scene has terrain, which carries its own shadow data, so the interior shadow map is freed. |  | `gv_Free3Fields` | `d3_interface.c:692` |
+| 4 | Supermap allocated | init-universe | `flags_clear && !has_floor` | Supermap allocated | A background scene was made live again and it is an indoor scene, so its shadow map is recomputed. |  | `d3sm_Rebuild` | `d3_InitUniverse.c:50` |
+| 5 | No supermap | scene-load | `!has_floor` | Supermap allocated | The loaded scene has no floor. d3sm_CreateMap(0, -d3_ShadowSupermapDepth, 1); no d3_ClearAuxSlotState pass here. |  | `d3sm_CreateMap` | `d3_LoadScene.c:455` |
+| 6 | No supermap | scene-load |  | No supermap | The loaded scene has a floor and no map exists. |  |  | `d3_LoadScene.c:458` |
+| 7 | Supermap allocated | scene-load | `!has_floor` | Supermap allocated | The loaded scene has no floor; the existing map is rebuilt. |  | `d3sm_Rebuild` | `d3_LoadScene.c:452` |
+| 8 | Supermap allocated | scene-load |  | No supermap | The loaded scene has a floor, so the map is freed. |  | `gv_Free3Fields` | `d3_LoadScene.c:459` |
 | 9 | Supermap allocated | release-cache |  | No supermap | Engine shutdown releases the shadow cache and frees the map. |  | `gv_Free3Fields` | `d3s_ReleaseCache.c:37` |
 
 ## Events
@@ -75,11 +75,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_SelectSceneContext` | C source | RELOC | GOLDTL `0x004432d0` | [`GOLDTL.d3_SelectSceneContext.c`](../../../../src/Develop/Units/d3/GOLDTL.d3_SelectSceneContext.c) |
+| `d3_SelectSceneContext` | C source | RELOC | GOLDTL `0x004432d0` | [`d3_interface.c`](../../../../src/Develop/Units/d3/d3_interface.c) |
 | `d3_InitUniverse` | C source | RELOC | GOLDTL `0x0043aa30` | [`d3_InitUniverse.c`](../../../../src/Develop/Units/d3/d3_InitUniverse.c) |
 | `d3_LoadScene` | C source | RELOC | GOLDTL `0x00448360` | [`d3_LoadScene.c`](../../../../src/Develop/Units/d3/d3_LoadScene.c) |
 | `d3s_ReleaseCache` | C source | RELOC | GOLDTL `0x00456cf0` | [`d3s_ReleaseCache.c`](../../../../src/Develop/Units/d3/d3s_ReleaseCache.c) |
 
 ## Notes
 
-- GOLD keeps the same test in d3_InitUniverse with g_633df8 and d3sm_Rebuild (d3_RefreshSceneForFlags.c:39).
+- GOLD keeps the same test in d3_InitUniverse with g_633df8 and d3sm_Rebuild (d3_InitUniverse.c:50).

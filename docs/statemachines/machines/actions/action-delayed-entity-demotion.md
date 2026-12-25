@@ -4,7 +4,7 @@ Generated from [`data/actions/action-delayed-entity-demotion.json`](../../data/a
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
 
-A character has taken the Meisterpruefung (master craftsman exam) and moves up one professional rank when the delay is over. Kind 0x24, HE_MEISTER_PRUEFUNG in he_ActionNames. The handler counts down the field at +0xb8 once per dispatch. When it drops below zero, cm_RequestSetEntityLevel(id, occupation_code - 1) gives the character at +0xac the next rank; lower codes are higher ranks. A human player first gets request 0x26 (HE_MEISTER_BESTANDEN, exam passed), which shows the certificate. The file is named he_RunDelayedEntityDemotion.c, the function he_RunMeisterpruefungFinish.
+A character has taken the Meisterpruefung (master craftsman exam) and moves up one professional rank when the delay is over. Kind 0x24, HE_MEISTER_PRUEFUNG in he_ActionNames. The handler counts down the field at +0xb8 once per dispatch. When it drops below zero, cm_RequestSetEntityLevel(id, occupation_code - 1) gives the character at +0xac the next rank; lower codes are higher ranks. A human player first gets request 0x26 (HE_MEISTER_BESTANDEN, exam passed), which shows the certificate. The file is named he_RunMeisterpruefungFinish.c, the function he_RunMeisterpruefungFinish.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/action-delayed-entity-demotion)
 
@@ -47,10 +47,10 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Record allocated | create |  | 0 Counting down | The character's promotion is scheduled for the time given in the request. Copies the 14-byte time at +0x44 to the due time at +0x52. |  |  | `he_ResetActionEndTime.c:15` |
 | 1 | 0 Counting down | cancel |  | -2 Cancelled | The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x24 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction.c:75` |
-| 2 | -2 Cancelled | tick |  | Record freed | Cleanup of a cancelled action: the record is released without further effect. |  | `he_FreeAction` | `he_RunDelayedEntityDemotion.c:38` |
-| 3 | 0 Counting down | tick | `counter - 1 >= 0 \|\| !entity_found` | 0 Counting down | Not expired yet, or the character no longer exists. In the second case the record is never freed by this handler. | `counter--` |  | `he_RunDelayedEntityDemotion.c:43` |
-| 4 | 0 Counting down | tick | `is_player` | Record freed | The delay is over for a human player's character: the certificate popup (request 0x26) is ordered and the character gets the next higher rank. | `counter--`<br>`notified = 1`<br>`promoted = 1` | `cm_SendCopyEntityData` `cm_RequestSetEntityLevel` `he_FreeAction` | `he_RunDelayedEntityDemotion.c:52` |
-| 5 | 0 Counting down | tick |  | Record freed | The delay is over for a computer controlled character: it gets the next higher rank without a notice. | `counter--`<br>`promoted = 1` | `cm_RequestSetEntityLevel` `he_FreeAction` | `he_RunDelayedEntityDemotion.c:54` |
+| 2 | -2 Cancelled | tick |  | Record freed | Cleanup of a cancelled action: the record is released without further effect. |  | `he_FreeAction` | `he_RunMeisterpruefungFinish.c:38` |
+| 3 | 0 Counting down | tick | `counter - 1 >= 0 \|\| !entity_found` | 0 Counting down | Not expired yet, or the character no longer exists. In the second case the record is never freed by this handler. | `counter--` |  | `he_RunMeisterpruefungFinish.c:43` |
+| 4 | 0 Counting down | tick | `is_player` | Record freed | The delay is over for a human player's character: the certificate popup (request 0x26) is ordered and the character gets the next higher rank. | `counter--`<br>`notified = 1`<br>`promoted = 1` | `cm_SendCopyEntityData` `cm_RequestSetEntityLevel` `he_FreeAction` | `he_RunMeisterpruefungFinish.c:52` |
+| 5 | 0 Counting down | tick |  | Record freed | The delay is over for a computer controlled character: it gets the next higher rank without a notice. | `counter--`<br>`promoted = 1` | `cm_RequestSetEntityLevel` `he_FreeAction` | `he_RunMeisterpruefungFinish.c:54` |
 
 ## Events
 
@@ -74,7 +74,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunMeisterpruefungFinish` | C source | RELOC | GOLDTL `0x00564fc0` | [`he_RunDelayedEntityDemotion.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunDelayedEntityDemotion.c) |
+| `he_RunMeisterpruefungFinish` | C source | RELOC | GOLDTL `0x00564fc0` | [`he_RunMeisterpruefungFinish.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunMeisterpruefungFinish.c) |
 | `he_ResetActionEndTime` | C source | EXACT | GOLDTL `0x00564f90` | [`he_ResetActionEndTime.c`](../../../../src/Develop/DieGildeAddOn/game/he_ResetActionEndTime.c) |
 
 ## Notes

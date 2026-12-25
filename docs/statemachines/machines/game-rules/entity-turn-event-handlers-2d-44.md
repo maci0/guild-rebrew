@@ -170,8 +170,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | handle |  | Route by op | A random event that passed the dispatcher checks is handed to its handler. |  |  | `gm_entity_turn_events.c:47` |
-| 1 | Returned | handle |  | Route by op | The next random event is handed to its handler. |  |  | `gm_entity_turn_events.c:47` |
+| 0 | Idle | handle |  | Route by op | A random event that passed the dispatcher checks is handed to its handler. |  |  | `gm_entity_turn_events.c:48` |
+| 1 | Returned | handle |  | Route by op | The next random event is handed to its handler. |  |  | `gm_entity_turn_events.c:48` |
 | 2 | Route by op | automatic | `op == 0x1c` | 0x1c Toilet water | Event number 0x1c selects gm_HandleStenchFavorLoss from the handler table. |  |  | `0x006811b8` |
 | 3 | 0x1c Toilet water | automatic | `!entity_found` | Returned | The person named in the event no longer exists, so nothing happens and code 1 is reported. | `ret = 1`<br>returns `1` |  | `gm_HandleStenchFavorLoss.c:38` |
 | 4 | 0x1c Toilet water | automatic | `shielded` | Returned | The person holds an active special object 0x290, an item that protects against this misfortune, so the event is declined. | `ret = 0x400`<br>returns `0x400` |  | `gm_HandleStenchFavorLoss.c:41` |
@@ -256,7 +256,7 @@ stateDiagram-v2
 | 83 | Route by op | automatic | `op == 0x2d` | 0x2d Staff riot | Event number 0x2d selects the empty staff riot handler. |  |  | `0x006811b8` |
 | 84 | 0x2d Staff riot | automatic |  | Returned | Nothing happens; the event counts as applied. | `ret = 0`<br>returns `0` |  | `gm_HandleStaffRiot.c:4` |
 | 85 | Route by op | automatic | `op == 0x35` | 0x35 Employees add storage slots | Event number 0x35 selects the handler that always declines. |  |  | `0x006811b8` |
-| 86 | 0x35 Employees add storage slots | automatic |  | Returned | The event is declined without any effect. | `ret = 0x400`<br>returns `0x400` |  | `gm_HandleMsgReturnUnsupported.c:4` |
+| 86 | 0x35 Employees add storage slots | automatic |  | Returned | The event is declined without any effect. | `ret = 0x400`<br>returns `0x400` |  | `gm_HandleMsgReturnUnsupported.c:7` |
 | 87 | Route by op | automatic |  | Opcode handled elsewhere | Any other event number belongs to a handler documented elsewhere. |  |  | `0x006811b8` |
 | 88 | Opcode handled elsewhere | automatic |  | Returned | That handler runs and its result is passed through unchanged. | `ret = other_ret` |  | `0x006811b8` |
 
@@ -312,4 +312,4 @@ stateDiagram-v2
 - In handler 0x2e a worker with favor below the limit or a full building aborts with 0x400 before the count test; the machine folds these into cond.
 - In handler 0x39 the percentage base dbl_1_0_alt is the double 1.0 at GoldTL 0x006629c8 (fadd at 0x004bb281), so the amount is (rand(3) + 1) percent of gm_CalcPersonWealth.
 - gm_HandleMsg30DamageWorker, gm_HandleMsg33DeductBuildingGood, gm_HandleMsg39DebitWealth, gm_HandleMsg3eGrantBonus and gm_HandleMsg43PostNews, gm_HandleMsg44PostNews carry no GOLD address comment in their source file.
-- Building categories come from gm_GetBuildingTypeCategory (spiel.c:3420), which maps the class byte (+0) of the building type prototype. With the names from the building prototype data and the game's text data: category 1 = production businesses (classes 8 Tinctury line, 0xe Boilery line, 0x12 Foundry line, 0x14 Bricklayer line, 0x15 Joiner line, 0x16 Tavern line, 0x1d Graveyard line, 0x1f Vagabonds' Camp line, 0x20 Sewing-Room line); category 2 = raw material sites (0xb Woodland Area, 0xc Quarry, 0xd Mine). Search filter 5 compares the class byte directly: class 7 is Church, Abbey, Cathedral and class 0x16 is Tavern, Public House, Inn. Object 0x290, the protective object, is named Crystal Ball (Kristallkugel, prototype kind 0); the Crystal Ball sold at the occult market stall is the separate object 0x29b (Kristallkugel_Objekt).
+- Building categories come from gm_GetBuildingTypeCategory (spiel.c:5374), which maps the class byte (+0) of the building type prototype. With the names from the building prototype data and the game's text data: category 1 = production businesses (classes 8 Tinctury line, 0xe Boilery line, 0x12 Foundry line, 0x14 Bricklayer line, 0x15 Joiner line, 0x16 Tavern line, 0x1d Graveyard line, 0x1f Vagabonds' Camp line, 0x20 Sewing-Room line); category 2 = raw material sites (0xb Woodland Area, 0xc Quarry, 0xd Mine). Search filter 5 compares the class byte directly: class 7 is Church, Abbey, Cathedral and class 0x16 is Tavern, Public House, Inn. Object 0x290, the protective object, is named Crystal Ball (Kristallkugel, prototype kind 0); the Crystal Ball sold at the occult market stall is the separate object 0x29b (Kristallkugel_Objekt).

@@ -47,7 +47,7 @@ stateDiagram-v2
 | 2 | Interval running | sample-done-tick | `blocked` | Repeat off | The voice was stopped while it waited for its repeat. The repeat is cancelled. |  |  | `sb_UpdateVoices.c:94` |
 | 3 | Interval running | sample-done-tick | `start_tick + interval < now` | Sample playing | The waiting time is over and the sound is played again. sb_StartVoice(voice, 0, repeat_interval) clears repeat_start_tick and sets the sample loop count to 1. | `loop_count = loop_count != 0 ? loop_count - 1 : 0`<br>`start_tick = 0`<br>`restarts++` | `sb_StartVoice` | `sb_UpdateVoices.c:87` |
 | 4 | Interval running | sample-done-tick |  | Interval running | The waiting time between two plays is not over yet. |  |  | `sb_UpdateVoices.c:82` |
-| 5 | Repeat off | started |  | Sample playing | A new start of the voice arms the repeat logic again. | `start_tick = 0` |  | `sb_StartVoice.c:92` |
+| 5 | Repeat off | started |  | Sample playing | A new start of the voice arms the repeat logic again. | `start_tick = 0` |  | `sb_StartVoice.c:100` |
 
 ## Events
 

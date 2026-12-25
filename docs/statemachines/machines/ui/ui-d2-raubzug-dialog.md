@@ -76,7 +76,7 @@ stateDiagram-v2
 | `selected_count` | input | int | 1 | 0..8 | Entity slots with the selected flag, counted over all 768 slots. The packet has room for 8 ids and the loop has no cap (see notes). |
 | `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set. |
 | `sent` | output | bool | 0 |  | Packet 0x75 was sent and the player lost 1 action point. |
-| `msgbox` | output | int | 0 | 0 = none, 1 = text 0x1a92, target under protection money, 2 = g_14abd04, nobody selected | Which message box the player was shown instead of, or after, the order. |
+| `msgbox` | output | int | 0 | 0 = none, 1 = text 0x1a92, target under protection money, 2 = txt_TextEntries[0x1a79], nobody selected | Which message box the player was shown instead of, or after, the order. |
 
 ## Sources
 

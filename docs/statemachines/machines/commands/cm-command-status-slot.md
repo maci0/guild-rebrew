@@ -46,16 +46,16 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 1 Done (or never used) | enqueue |  | 0 Pending | A new request takes this handle. |  |  | `cm_EnqueueClientPacket.c:57` |
-| 1 | 2 Failed or executing | enqueue |  | 0 Pending | The handle number comes round again after 0x8000 requests and is taken by a new request. Slots are reused after 0x8000 ticks. |  |  | `cm_EnqueueClientPacket.c:57` |
-| 2 | 0 Pending | exec-begin |  | 2 Failed or executing | The command has come back from the server and is about to run. Failure is assumed until the handler says otherwise. | `kind = 0`<br>`has_result = 0` |  | `cm_IsQueuedCommandComplete.c:148` |
-| 3 | 2 Failed or executing | handler-ok |  | 1 Done (or never used) | The handler applied the change and reports success, with a pointer to what it created if anything. Each handler writes result[0] = 1 itself. The cited line is the simplest case, cm_ChkCommandType. | `kind = result_kind`<br>`has_result = result_kind != 0 && result_kind != 8` |  | `command.c:3434` |
-| 4 | 2 Failed or executing | handler-fail |  | 2 Failed or executing | The handler refused the command. The handle keeps the failure mark. Some handlers set a kind byte on failure, for example cm_ExProdObjekt writes 8 or 6 into byte 1. |  |  | `cm_IsQueuedCommandComplete.c:182` |
-| 5 | 2 Failed or executing | handler-ok-2 |  | 2 Failed or executing | The handler succeeded but writes status 2, kind and result itself, so the slot looks the same as a refusal and cm_AreQueuedCommandsDone reports -1. Handlers doing this: commands 0x2e, 0x30, 0x31, 0x32, 0x33, 0x34 (kind 7), 0x36, 0x37 and 0x3e (kind 1). | `kind = result_kind`<br>`has_result = result_kind != 0` |  | `cm_SetCharacterPosition.c:24` |
-| 6 | 0 Pending | connection-closed |  | 2 Failed or executing | The connection broke while the request was under way. It will never be answered, so it counts as failed. | `kind = 0`<br>`has_result = 0` |  | `cm_IsQueuedCommandComplete.c:86` |
-| 7 | 1 Done (or never used) | connection-closed |  | 2 Failed or executing | The connection broke. All handles are forced to 'failed' so that no caller waits forever. The drain loop writes 2 into every slot, used or not. |  |  | `cm_IsQueuedCommandComplete.c:95` |
-| 8 | 0 Pending | reset |  | 1 Done (or never used) | A new session starts and old handles are cleared. |  |  | `cm_InitCommandQueue.c:37` |
-| 9 | 2 Failed or executing | reset |  | 1 Done (or never used) | A new session starts and old failures are forgotten. |  |  | `cm_InitCommandQueue.c:37` |
+| 0 | 1 Done (or never used) | enqueue |  | 0 Pending | A new request takes this handle. |  |  | `command.c:2510` |
+| 1 | 2 Failed or executing | enqueue |  | 0 Pending | The handle number comes round again after 0x8000 requests and is taken by a new request. Slots are reused after 0x8000 ticks. |  |  | `command.c:2510` |
+| 2 | 0 Pending | exec-begin |  | 2 Failed or executing | The command has come back from the server and is about to run. Failure is assumed until the handler says otherwise. | `kind = 0`<br>`has_result = 0` |  | `command.c:3077` |
+| 3 | 2 Failed or executing | handler-ok |  | 1 Done (or never used) | The handler applied the change and reports success, with a pointer to what it created if anything. Each handler writes result[0] = 1 itself. The cited line is the simplest case, cm_ChkCommandType. | `kind = result_kind`<br>`has_result = result_kind != 0 && result_kind != 8` |  | `command.c:9092` |
+| 4 | 2 Failed or executing | handler-fail |  | 2 Failed or executing | The handler refused the command. The handle keeps the failure mark. Some handlers set a kind byte on failure, for example cm_ExProdObjekt writes 8 or 6 into byte 1. |  |  | `command.c:3111` |
+| 5 | 2 Failed or executing | handler-ok-2 |  | 2 Failed or executing | The handler succeeded but writes status 2, kind and result itself, so the slot looks the same as a refusal and cm_AreQueuedCommandsDone reports -1. Handlers doing this: commands 0x2e, 0x30, 0x31, 0x32, 0x33, 0x34 (kind 7), 0x36, 0x37 and 0x3e (kind 1). | `kind = result_kind`<br>`has_result = result_kind != 0` |  | `command.c:11589` |
+| 6 | 0 Pending | connection-closed |  | 2 Failed or executing | The connection broke while the request was under way. It will never be answered, so it counts as failed. | `kind = 0`<br>`has_result = 0` |  | `command.c:3015` |
+| 7 | 1 Done (or never used) | connection-closed |  | 2 Failed or executing | The connection broke. All handles are forced to 'failed' so that no caller waits forever. The drain loop writes 2 into every slot, used or not. |  |  | `command.c:3024` |
+| 8 | 0 Pending | reset |  | 1 Done (or never used) | A new session starts and old handles are cleared. |  |  | `command.c:2161` |
+| 9 | 2 Failed or executing | reset |  | 1 Done (or never used) | A new session starts and old failures are forgotten. |  |  | `command.c:2161` |
 
 ## Events
 
@@ -81,17 +81,17 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cm_EnqueueClientPacket` | C source | RELOC | GOLDTL `0x004c4330` | [`cm_EnqueueClientPacket.c`](../../../../src/Develop/DieGildeAddOn/command/cm_EnqueueClientPacket.c) |
-| `cm_ExecCommand` | C source | RELOC | GOLDTL `0x004c4b00` | [`cm_IsQueuedCommandComplete.c`](../../../../src/Develop/DieGildeAddOn/command/cm_IsQueuedCommandComplete.c) |
-| `cm_InitCommandQueue` | C source | RELOC | GOLDTL `0x004c3e30` | [`cm_InitCommandQueue.c`](../../../../src/Develop/DieGildeAddOn/command/cm_InitCommandQueue.c) |
-| `cm_GetCommandStatus` | C source | RELOC | GOLDTL `0x004c4450` | [`cm_GetCommandStatus.c`](../../../../src/Develop/DieGildeAddOn/command/cm_GetCommandStatus.c) |
-| `cm_GetCommandResult` | C source | RELOC | GOLDTL `0x004c4480` | [`cm_GetCommandResult.c`](../../../../src/Develop/DieGildeAddOn/command/cm_GetCommandResult.c) |
-| `cm_AreQueuedCommandsDone` | C source | RELOC | GOLDTL `0x004c44c0` | [`cm_AreQueuedCommandsDone.c`](../../../../src/Develop/DieGildeAddOn/command/cm_AreQueuedCommandsDone.c) |
-| `cm_FlushPendingDataPackets` | C source | RELOC | GOLDTL `0x004c4090` | [`cm_FlushPendingDataPackets.c`](../../../../src/Develop/DieGildeAddOn/command/cm_FlushPendingDataPackets.c) |
+| `cm_EnqueueClientPacket` | C source | RELOC | GOLDTL `0x004c4330` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_ExecCommand` | C source | RELOC | GOLDTL `0x004c4b00` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_InitCommandQueue` | C source | RELOC | GOLDTL `0x004c3e30` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_GetCommandStatus` | C source | RELOC | GOLDTL `0x004c4450` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_GetCommandResult` | C source | RELOC | GOLDTL `0x004c4480` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_AreQueuedCommandsDone` | C source | RELOC | GOLDTL `0x004c44c0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_FlushPendingDataPackets` | C source | RELOC | GOLDTL `0x004c4090` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 
 - cm_GetCommandStatus returns the status byte, or -1 for a handle outside 0 to 0x7fff. cm_GetCommandResult returns the pointer at +6, or 0.
 - Result kinds were collected from the handlers in command.c and the client handler files.
 - Status 2 is ambiguous for a reader: it is written before the handler runs and stays when the handler fails.
-- cm_EnqueueClientPacket returns -1 and takes no slot when the connection is closed, or when the packet buffer of the next handle is still in the send buffer or still queued (cm_EnqueueClientPacket.c:33-46). cm_FlushPendingDataPackets gives every 128 byte fragment of a long payload its own handle with status 0.
+- cm_EnqueueClientPacket returns -1 and takes no slot when the connection is closed, or when the packet buffer of the next handle is still in the send buffer or still queued (command.c:2486-2499). cm_FlushPendingDataPackets gives every 128 byte fragment of a long payload its own handle with status 0.

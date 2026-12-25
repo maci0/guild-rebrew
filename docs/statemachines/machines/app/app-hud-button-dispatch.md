@@ -59,7 +59,7 @@ stateDiagram-v2
 | Message filter |  | normal | d2_RunMessageFilterDialog |  |
 | Stadtstatistik (town statistics) |  | normal | d2_RunStadtStatistikDialog |  |
 | Stammbaum (family tree) |  | normal | d2_RunStammbaumDialog(player id, ..., 0, 0x657c7) |  |
-| Status banner 0x89 'You are about to die...' |  | normal | A short status line tells the player that the character is dying, and no dialog opens. g_14a5544 is txt_TextEntries[0x89], 'You are about to die...' in the game's text data (key _ABOUT_TO_DIE). |  |
+| Status banner 0x89 'You are about to die...' |  | normal | A short status line tells the player that the character is dying, and no dialog opens. The text is txt_TextEntries[0x89], 'You are about to die...' in the game's text data (key _ABOUT_TO_DIE). |  |
 
 ## Transitions
 

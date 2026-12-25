@@ -37,24 +37,24 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Nothing to send | `0` | initial | No command is on its way to the server. |  |
 | Sending |  | normal | A command is being written to the socket and may need several calls. |  |
-| Connection gone |  | final | The player has lost the connection to the server and no command goes out any more. nt_CloseClientConnection ran. Later calls return 1 because nt_ClientSocket is -1 (nt_FlushSend.c:16). |  |
+| Connection gone |  | final | The player has lost the connection to the server and no command goes out any more. nt_CloseClientConnection ran. Later calls return 1 because nt_ClientSocket is -1 (net.c:919). |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Nothing to send | call |  | Nothing to send | Nothing is queued for the server. | `ret = 0` |  | `nt_FlushSend.c:19` |
-| 1 | Nothing to send | arm |  | Sending | The next request of the player's client is handed to the network unit. | `tx = 0` |  | `cm_client_request_packets.c:62` |
+| 0 | Nothing to send | call |  | Nothing to send | Nothing is queued for the server. | `ret = 0` |  | `net.c:922` |
+| 1 | Nothing to send | arm |  | Sending | The next request of the player's client is handed to the network unit. | `tx = 0` |  | `command.c:2294` |
 | 2 | Sending | call | `n == -1 && would_block` | Sending | The socket is full right now. The same bytes are tried again later. | `ret = 0` |  | `nt_FlushSend.c:30` |
-| 3 | Sending | call | `n == -1` | Connection gone | A network error is logged and the connection is shut. | `ret = 1` | `nt_LogWinsockError` `nt_CloseClientConnection` | `nt_FlushSend.c:33` |
+| 3 | Sending | call | `n == -1` | Connection gone | A network error is logged and the connection is shut. | `ret = 1` | `nt_LogWinsockError` `nt_CloseClientConnection` | `net.c:932` |
 | 4 | Sending | call | `tx + n == len` | Nothing to send | The whole command went out and is counted in the statistics. | `tx = 0`<br>`sent++`<br>`ret = 0` | `nt_RecordPacketStats` | `nt_FlushSend.c:39` |
-| 5 | Sending | call |  | Sending | Only part of the command went out. | `tx += n`<br>`ret = 0` |  | `nt_FlushSend.c:37` |
+| 5 | Sending | call |  | Sending | Only part of the command went out. | `tx += n`<br>`ret = 0` |  | `net.c:936` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `arm` | Command provided | cm_FlushCommandQueue points nt_SendBuffer at the head of its client packet queue (cm_client_request_packets.c:62). |
+| `arm` | Command provided | cm_FlushCommandQueue points nt_SendBuffer at the head of its client packet queue (command.c:2294). |
 | `call` | nt_FlushSend() | Called from cm_FlushCommandQueue. |
 
 ## Variables
@@ -72,11 +72,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `nt_FlushSend` | C source | RELOC | GOLDTL `0x00421290` | [`nt_FlushSend.c`](../../../../src/Develop/Units/net/nt_FlushSend.c) |
-| `cm_FlushCommandQueue` | C source | RELOC | GOLDTL `0x004c3ff0` | [`cm_client_request_packets.c`](../../../../src/Develop/DieGildeAddOn/command/cm_client_request_packets.c) |
+| `nt_FlushSend` | C source | RELOC | GOLDTL `0x00421290` | [`net.c`](../../../../src/Develop/Units/net/net.c) |
+| `cm_FlushCommandQueue` | C source | RELOC | GOLDTL `0x004c3ff0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 
-- cm_FlushCommandQueue (cm_client_request_packets.c:37) first finishes a partly sent command, then hands over queued commands one by one until the queue is empty or a send stays incomplete.
+- cm_FlushCommandQueue (command.c:2269) first finishes a partly sent command, then hands over queued commands one by one until the queue is empty or a send stays incomplete.
 - nt_SentBytes grows by every send result (nt_FlushSend.c:38).
-- The server build's nt_Send (net.c:689) has the same flow and is discarded at link time.
+- The server build's nt_Send (net.c:557) has the same flow and is discarded at link time.

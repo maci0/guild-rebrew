@@ -62,8 +62,8 @@ stateDiagram-v2
 | 7 | All slots used | acquire | `match` | Count changed | A matching cached surface is reused, which frees one slot. | `used--` | `d3d_SetTexturePaletteAndColorKey` | `0x0045f931` |
 | 8 | Free slots left | acquire |  | Free slots left | No cached surface fits, so a new square texture is created. |  | `d3_AllocTextureSurface` | `0x0045f924` |
 | 9 | All slots used | acquire |  | All slots used | No cached surface fits, so a new square texture is created. |  | `d3_AllocTextureSurface` | `0x0045f924` |
-| 10 | Count changed | automatic | `used == capacity` | All slots used | The last empty slot was filled. |  |  | `d3_InitSurfaceCache.c:129` |
-| 11 | Count changed | automatic |  | Free slots left | Empty slots remain. |  |  | `d3_InitSurfaceCache.c:129` |
+| 10 | Count changed | automatic | `used == capacity` | All slots used | The last empty slot was filled. |  |  | `ts_texture.c:297` |
+| 11 | Count changed | automatic |  | Free slots left | Empty slots remain. |  |  | `ts_texture.c:297` |
 | 12 | Free slots left | shutdown |  | No cache | Every filled slot releases its two interfaces, the slot array is freed and capacity and count are reset. | `used = 0` |  | `d3_InitSurfaceCache.c:51` |
 | 13 | All slots used | shutdown |  | No cache | Every filled slot releases its two interfaces, the slot array is freed and capacity and count are reset. | `used = 0` |  | `d3_InitSurfaceCache.c:51` |
 
@@ -89,13 +89,13 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_InitSurfaceCache` | C source | RELOC | GOLD `0x0045f600` | [`d3_InitSurfaceCache.c`](../../../../src/Develop/Units/d3/d3_InitSurfaceCache.c) |
-| `d3_ShutdownSurfaceCache` | C source | RELOC | GOLD `0x0045f640` | [`d3_InitSurfaceCache.c`](../../../../src/Develop/Units/d3/d3_InitSurfaceCache.c) |
-| `d3_StoreSurfaceCacheSlot` | C source | RELOC | GOLD `0x0045f6c0` | [`d3_InitSurfaceCache.c`](../../../../src/Develop/Units/d3/d3_InitSurfaceCache.c) |
-| `d3_EvictOrCacheSurface` | native disassembly | RELOC | GOLD `0x0045f780` | [`d3_InitSurfaceCache.c`](../../../../src/Develop/Units/d3/d3_InitSurfaceCache.c) |
-| `d3_AcquireCachedSurface` | native disassembly | RELOC | GOLD `0x0045f8c0` | [`d3_InitSurfaceCache.c`](../../../../src/Develop/Units/d3/d3_InitSurfaceCache.c) |
-| `d3_ReleaseSceneResourceData` | C source | RELOC | GOLD `0x0045fb40` | [`d3_ReleaseSceneResourceData.c`](../../../../src/Develop/Units/d3/d3_ReleaseSceneResourceData.c) |
-| `d3_EnsureTextureSurface` | C source | RELOC |  | [`d3_EnsureTextureSurface.c`](../../../../src/Develop/Units/d3/d3_EnsureTextureSurface.c) |
+| `d3_InitSurfaceCache` | C source | RELOC | GOLD `0x0045f600` | [`ts_texture.c`](../../../../src/Develop/Units/d3/ts_texture.c) |
+| `d3_ShutdownSurfaceCache` | C source | RELOC | GOLD `0x0045f640` | [`ts_texture.c`](../../../../src/Develop/Units/d3/ts_texture.c) |
+| `d3_StoreSurfaceCacheSlot` | C source | RELOC | GOLD `0x0045f6c0` | [`ts_texture.c`](../../../../src/Develop/Units/d3/ts_texture.c) |
+| `d3_EvictOrCacheSurface` | native disassembly | RELOC | GOLD `0x0045f780` | [`ts_texture.c`](../../../../src/Develop/Units/d3/ts_texture.c) |
+| `d3_AcquireCachedSurface` | native disassembly | RELOC | GOLD `0x0045f8c0` | [`ts_texture.c`](../../../../src/Develop/Units/d3/ts_texture.c) |
+| `d3_ReleaseSceneResourceData` | C source | UNKNOWN | GOLD `0x0045fb40` | [`ts_texture.c`](../../../../src/Develop/Units/d3/ts_texture.c) |
+| `d3_EnsureTextureSurface` | C source | RELOC |  | [`ts_texture.c`](../../../../src/Develop/Units/d3/ts_texture.c) |
 
 ## Notes
 

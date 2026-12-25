@@ -4,7 +4,7 @@ Generated from [`data/characters/rd-connect-building-to-supermap.json`](../../da
 
 [Atlas](../../README.md) / [characters](README.md) / [All systems of the game](../app/game-systems.md) / [Characters overview](characters-overview.md)
 
-rd_ConnectBuildingToSupermap draws a path from a new building to the city's walkable network. It builds a temporary path map, finds the building plot (Bauplatz), searches a path from each front corner of the plot, joins the two with a straight line, checks the door and finally paints the path cells into the city texture map. Every failure frees the temporary map and returns 0. Read from the native body (SIZE_MISMATCH).
+rd_ConnectBuildingToSupermap draws a path from a new building to the city's walkable network. It builds a temporary path map, finds the building plot (Bauplatz), searches a path from each front corner of the plot, joins the two with a straight line, checks the door and finally paints the path cells into the city texture map. Every failure frees the temporary map and returns 0. Read from the native body.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/rd-connect-building-to-supermap)
 
@@ -109,6 +109,6 @@ stateDiagram-v2
 
 - Native evidence: GOLDTL 0x004bd4e0, 1792 bytes, decompiler output and call list. The C body agrees on every branch.
 - The door object is the child named dummy_TUER; the building object itself is used when it is missing.
-- ai_FindPathFromNearestWalkable (0x004bdbe0) is SIZE_MISMATCH and was treated as a black box.
+- ai_FindPathFromNearestWalkable (0x004bdbe0) was treated as a black box.
 - Both the merged output path and the last scratch path (the door path) are painted.
 - GOLD has no row for this function. GOLDDETL 0x004ab060 was disassembled and compared with GOLDTL 0x004bd4e0: both are 519 instructions with the same opcodes and operands apart from addresses; the only call targets that differ are unnamed runtime library routines (0x0064d228, 0x0064d470, 0x0066080a against 0x00605618, 0x00605860, 0x00613f56).

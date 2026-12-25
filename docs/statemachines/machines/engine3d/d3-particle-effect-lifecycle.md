@@ -41,7 +41,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No effect | create |  | Running | An effect object is created with its texture, particle capacity and update callback. The rock debris effect is the creation path described here. |  | `d3_CreateParticleSystem` | `d3_SpawnRockDebrisEffect.c:39` |
+| 0 | No effect | create |  | Running | An effect object is created with its texture, particle capacity and update callback. The rock debris effect is the creation path described here. |  | `d3_CreateParticleSystem` | `d3_tools.c:2252` |
 | 1 | Running | frame | `!has_callback \|\| !cb_alive` | Freed | The update callback returned 0 (all particles burned out) or the effect never had one. The effect removes itself; no owner has to clean it up. |  | `d3_FreeMeshObject` | `0x00452ba5` |
 | 2 | Running | frame | `live > 0` | Running | Live particles are grouped by texture variant and drawn with the blend mode of the effect, so the player sees the puff, spray or sparks for this frame. | `draws++` | `d3_FindTextureVariant` `d3_ComposeObserverMatrix` `d3_SetRenderMaterialState` | `0x004527b5` |
 | 3 | Running | frame |  | Running | The effect is still running but no particle is visible right now, for example between two bursts. Nothing is drawn. |  |  | `0x00452761` |
@@ -67,7 +67,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `d3_UpdateAndRenderEffect` | native disassembly | RELOC | GOLDTL `0x00452740` | [`d3_UpdateAndRenderEffect.c`](../../../../src/Develop/Units/d3/d3_UpdateAndRenderEffect.c) |
-| `d3_SpawnRockDebrisEffect` | C source | RELOC | GOLDTL `0x004185a0` | [`d3_SpawnRockDebrisEffect.c`](../../../../src/Develop/Units/d3/d3_SpawnRockDebrisEffect.c) |
+| `d3_SpawnRockDebrisEffect` | C source | RELOC | GOLDTL `0x004185a0` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
 
 ## Sub-machines
 
@@ -80,7 +80,7 @@ stateDiagram-v2
 
 ## Notes
 
-- C status SIZE_MISMATCH in GOLDTL and GOLDDETL (0x00447ff0), STUB in GOLD (0x00455a80, 2239 bytes). Read from GOLDTL bytes: the callback load at 0x0045274b and call at 0x00452761, the alive and alpha tests at 0x004527b5 and 0x004527bb, the material state call at 0x004528a4 and the free call at 0x00452ba5.
+- GOLDTL and GOLDDETL (0x00447ff0) share a body; GOLD (0x00455a80) has 2239 bytes. Read from GOLDTL bytes: the callback load at 0x0045274b and call at 0x00452761, the alive and alpha tests at 0x004527b5 and 0x004527bb, the material state call at 0x004528a4 and the free call at 0x00452ba5.
 - GOLDTL 0x004528b0 to 0x00452b10 only writes vertex records, clears the per texture batch counts and calls a COM method at vtable +0x2c twice (0x00452917, 0x00452a29); it writes nothing in the effect object, so it does not affect this machine. GOLD 0x00455a80 has the same lifecycle: it calls the +0x310 callback with the global at 0x006333cc (0x00455aa9) and calls d3_FreeMeshObject (0x0045632c) when there is no callback or it returns 0. Instead of drawing, GOLD queues the live particles into a sort list at 0x00fc2dc8.
 - Callbacks documented as child machines: d3-emitter-particle-slot, d3-blood-spray-particles, d3-bounce-particle-system, d3-lens-flare-particles, d3-explosion-particles, d3-spark-particle-respawn. d3_UpdateRockDebrisParticles is not covered by this machine (see d3-rock-debris-particles).
 - d3_SpawnRockDebrisEffect creates the system named Erdbrocken_an0 (earth clods) and sets effectState[8] = 1, the burst request that its callback consumes.

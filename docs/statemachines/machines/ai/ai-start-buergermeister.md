@@ -123,5 +123,5 @@ stateDiagram-v2
 
 ## Notes
 
-- Status is SIZE_MISMATCH in GOLDTL and GOLDDETL. The transitions were read from the GOLDTL disassembly and decompile at 0x0049d300.
+- The transitions were read from the GOLDTL disassembly and decompile at 0x0049d300.
 - Constants read from the GOLDTL data section match the C file: fsub qword [0x662a48] = 2.0 and fmul qword [0x664360] = 0.4000000059604645 (float 0.4 stored as a double) at 0x0049d427 and 0x0049d42d, fmul dword [0x6628d8] = 0.4 at 0x0049d49e, fmul dword [0x664198] = 1.2 at 0x0049d4fc.

@@ -427,5 +427,10 @@
     "verdict": "part-of",
     "machine": "ui-d2-player-bar-form",
     "reason": "Secondary source of ui-d2-player-bar-form."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_initial_state.c",
+    "verdict": "stateless",
+    "reason": "Data only, no functions. Start values of d2 variables whose original source file is not known."
   }
 ]

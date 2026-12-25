@@ -253,13 +253,13 @@
       "to": "full",
       "guard": "used == capacity",
       "doc": "The last empty slot was filled.",
-      "src": "ts_texture.c:296"
+      "src": "ts_texture.c:297"
     },
     {
       "from": "after-change",
       "to": "open",
       "doc": "Empty slots remain.",
-      "src": "ts_texture.c:296"
+      "src": "ts_texture.c:297"
     },
     {
       "from": "open",

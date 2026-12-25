@@ -400,13 +400,13 @@
         "ch_AttachAni"
       ],
       "doc": "Pending stream and morph are dropped before the walk clip is attached.",
-      "src": "ch_StartWalkAnimation.c:51"
+      "src": "ch_StartWalkAnimation.c:49"
     },
     {
       "from": "*",
       "to": "idle",
       "event": "walk-start",
-      "src": "ch_StartWalkAnimation.c:69",
+      "src": "ch_StartWalkAnimation.c:67",
       "doc": "The walk clip could not be attached. The slots were already cleared, the walk event loses its path buffer and is removed from the queue, and with ch_SceneDebugSwitch set the character gets flag 0x8."
     }
   ],

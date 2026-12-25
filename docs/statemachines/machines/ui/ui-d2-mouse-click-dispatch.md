@@ -85,6 +85,6 @@ stateDiagram-v2
 
 ## Notes
 
-- Read from GOLDTL native code (status SIZE_MISMATCH) to the end at 0x00475214. It matches the C body. Transitions without a known instruction address cite the matching C line.
+- Read from GOLDTL native code to the end at 0x00475214. It matches the C body. Transitions without a known instruction address cite the matching C line.
 - After the click handling the function also scans 32 hot rectangles for hover and press (lines 245-257) and moves the scrollbar thumb of a window with flag 0x20 while the left button is held (lines 258-271). Both were read natively: rectangle loop up to 0x100f504 with the click test of 0x14ce8d8 (0x00475133..0x00475170), held button 0x14ce8d0 and window flag 0x20 at 0x00475188..0x004751a2, thumb position and line stores at 0x004751d0..0x004751f9, d2_WindowScrollChangedNoop at 0x00475207 when the position changed. They match the C body.
 - The control offsets given are the GOLDTL ones (+0x58, +0x5c, +0x38, +0x3c). GOLD uses +0x48, +0x4c, +0x28.

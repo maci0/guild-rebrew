@@ -54,16 +54,16 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not sending | call | `!open_ok` | Upload failed | The savegame file does not exist. | `ret = 0` | `vfs_Tfopen` | `ls_SendGame.c:36` |
-| 1 | Not sending | call |  | Read file | The file size is measured and rounded up so that it divides into whole chunks. An exact multiple of 128 still gets one extra chunk. | `transfer = (size / 128 + 1) * 128`<br>`queued = 0`<br>`chunks = 0` | `vfs_fseek` `vfs_TellStream` | `ls_SendGame.c:41` |
-| 2 | Read file | automatic | `!alloc_ok \|\| !read_ok` | Upload failed | There is not enough memory or the file cannot be read. After a failed read the buffer is freed as well. | `ret = 0` | `m_alloc` `vfs_ReadData` `m_FreeTracked` `CloseVfsStream` | `ls_SendGame.c:44` |
-| 3 | Read file | automatic |  | Queue chunks | The server is told how many bytes will come (command 8 on the server side). |  | `cm_RequestSendGameHeader` | `ls_SendGame.c:53` |
-| 4 | Queue chunks | pass | `chunk_ok && queued + 128 < transfer && chunks % 16 == 0` | Queue chunks | A chunk is queued. On the first chunk and every sixteenth after it (1st, 17th, 33rd) the host pauses 15 ms. | `queued += 128`<br>`chunks++`<br>`sleeps++` | `cm_SendLoadChunk` `main_PumpWindowMessages` `cm_StepCommandQueue` | `ls_SendGame.c:60` |
-| 5 | Queue chunks | pass | `chunk_ok && queued + 128 < transfer` | Queue chunks | A chunk is queued for the server. | `queued += 128`<br>`chunks++` | `cm_SendLoadChunk` `main_PumpWindowMessages` `cm_StepCommandQueue` | `ls_SendGame.c:57` |
-| 6 | Queue chunks | pass | `chunk_ok` | Wait for queue | The whole savegame is queued and only has to leave the host's computer. | `queued += 128`<br>`chunks++` | `cm_SendLoadChunk` `main_PumpWindowMessages` `cm_StepCommandQueue` | `ls_SendGame.c:57` |
-| 7 | Queue chunks | pass |  | Queue chunks | The client's packet queue is full. The same chunk is tried again after the queue was pumped. |  | `main_PumpWindowMessages` `cm_StepCommandQueue` | `ls_SendGame.c:64` |
-| 8 | Wait for queue | pass | `!queue_empty` | Wait for queue | Packets are still waiting to be sent. |  | `main_PumpWindowMessages` `cm_StepCommandQueue` | `ls_SendGame.c:67` |
-| 9 | Wait for queue | pass |  | Upload queued | The whole savegame has left the host's computer. | `ret = 1` | `m_FreeTracked` `CloseVfsStream` | `ls_SendGame.c:71` |
+| 0 | Not sending | call | `!open_ok` | Upload failed | The savegame file does not exist. | `ret = 0` | `vfs_Tfopen` | `loadsave.c:6291` |
+| 1 | Not sending | call |  | Read file | The file size is measured and rounded up so that it divides into whole chunks. An exact multiple of 128 still gets one extra chunk. | `transfer = (size / 128 + 1) * 128`<br>`queued = 0`<br>`chunks = 0` | `vfs_fseek` `vfs_TellStream` | `loadsave.c:6296` |
+| 2 | Read file | automatic | `!alloc_ok \|\| !read_ok` | Upload failed | There is not enough memory or the file cannot be read. After a failed read the buffer is freed as well. | `ret = 0` | `m_alloc` `vfs_ReadData` `m_FreeTracked` `CloseVfsStream` | `loadsave.c:6299` |
+| 3 | Read file | automatic |  | Queue chunks | The server is told how many bytes will come (command 8 on the server side). |  | `cm_RequestSendGameHeader` | `loadsave.c:6308` |
+| 4 | Queue chunks | pass | `chunk_ok && queued + 128 < transfer && chunks % 16 == 0` | Queue chunks | A chunk is queued. On the first chunk and every sixteenth after it (1st, 17th, 33rd) the host pauses 15 ms. | `queued += 128`<br>`chunks++`<br>`sleeps++` | `cm_SendLoadChunk` `main_PumpWindowMessages` `cm_StepCommandQueue` | `loadsave.c:6315` |
+| 5 | Queue chunks | pass | `chunk_ok && queued + 128 < transfer` | Queue chunks | A chunk is queued for the server. | `queued += 128`<br>`chunks++` | `cm_SendLoadChunk` `main_PumpWindowMessages` `cm_StepCommandQueue` | `loadsave.c:6312` |
+| 6 | Queue chunks | pass | `chunk_ok` | Wait for queue | The whole savegame is queued and only has to leave the host's computer. | `queued += 128`<br>`chunks++` | `cm_SendLoadChunk` `main_PumpWindowMessages` `cm_StepCommandQueue` | `loadsave.c:6312` |
+| 7 | Queue chunks | pass |  | Queue chunks | The client's packet queue is full. The same chunk is tried again after the queue was pumped. |  | `main_PumpWindowMessages` `cm_StepCommandQueue` | `loadsave.c:6319` |
+| 8 | Wait for queue | pass | `!queue_empty` | Wait for queue | Packets are still waiting to be sent. |  | `main_PumpWindowMessages` `cm_StepCommandQueue` | `loadsave.c:6322` |
+| 9 | Wait for queue | pass |  | Upload queued | The whole savegame has left the host's computer. | `ret = 1` | `m_FreeTracked` `CloseVfsStream` | `loadsave.c:6326` |
 
 ## Events
 
@@ -92,10 +92,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ls_SendGame` | C source | RELOC | GOLDTL `0x005259f0` | [`ls_SendGame.c`](../../../../src/Develop/DieGildeAddOn/loadsave/loadsave_c/ls_SendGame.c) |
+| `ls_SendGame` | C source | RELOC | GOLDTL `0x005259f0` | [`loadsave.c`](../../../../src/Develop/DieGildeAddOn/loadsave/loadsave.c) |
 
 ## Notes
 
-- The sleep follows the count before the increment, so it comes on the 1st, 17th, 33rd chunk and so on. When the final chunk is one of them it also sleeps; the model leaves that sleep out for brevity (ls_SendGame.c:60).
+- The sleep follows the count before the increment, so it comes on the 1st, 17th, 33rd chunk and so on. When the final chunk is one of them it also sleeps; the model leaves that sleep out for brevity (loadsave.c:6315).
 - The bytes between the file size and the rounded size are whatever m_alloc returned. They are sent as part of the last chunk.
 - The server stores the chunks in server-save-upload (server slice). GOLD 0x00520a60 and GOLDDETL 0x0050ecc0 build the same body, status RELOC.

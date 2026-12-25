@@ -48,14 +48,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Size not sent | pass | `put_ok` | Sending chunks | The client is told how large the world file is that it will receive. Command 8: byte 3 = 0xff, dword 4 = 0xffffffff, dword 0xc = 0, dword 0x10 = total_size. | `progress = 0` | `srv_PutConnSCommand` | `server.c:499` |
-| 1 | Size not sent | pass |  | cleanup_and_exit | The size message could not be queued to the client. |  |  | `server.c:506` |
-| 2 | Sending chunks | pass | `put_ok && progress + 0x80 >= total` | Relay complete | The last chunk is queued and the client has the whole savegame. | `progress += 0x80`<br>`chunks++`<br>`flag4 = 0` | `srv_PutConnSCommand` | `server.c:534` |
-| 3 | Sending chunks | pass | `put_ok` | Sending chunks | Command 9 with 0x80 bytes from buffer + offset at packet offset 0x10. | `progress += 0x80`<br>`chunks++` | `srv_PutConnSCommand` | `server.c:522` |
-| 4 | Sending chunks | pass | `progress >= total` | Relay complete | The put failed but the offset already covers total_size. Only possible when total_size is 0. | `flag4 = 0` |  | `server.c:534` |
-| 5 | Sending chunks | pass |  | Sending chunks | Log "Error is not critical!". The same chunk is sent again on the next pass. |  |  | `server.c:525` |
-| 6 | Size not sent | io-fail |  | cleanup_and_exit | A connection failed during the relay. |  |  | `server.c:546` |
-| 7 | Sending chunks | io-fail |  | cleanup_and_exit | A connection failed during the relay. |  |  | `server.c:546` |
+| 0 | Size not sent | pass | `put_ok` | Sending chunks | The client is told how large the world file is that it will receive. Command 8: byte 3 = 0xff, dword 4 = 0xffffffff, dword 0xc = 0, dword 0x10 = total_size. | `progress = 0` | `srv_PutConnSCommand` | `server.c:482` |
+| 1 | Size not sent | pass |  | cleanup_and_exit | The size message could not be queued to the client. |  |  | `server.c:489` |
+| 2 | Sending chunks | pass | `put_ok && progress + 0x80 >= total` | Relay complete | The last chunk is queued and the client has the whole savegame. | `progress += 0x80`<br>`chunks++`<br>`flag4 = 0` | `srv_PutConnSCommand` | `server.c:517` |
+| 3 | Sending chunks | pass | `put_ok` | Sending chunks | Command 9 with 0x80 bytes from buffer + offset at packet offset 0x10. | `progress += 0x80`<br>`chunks++` | `srv_PutConnSCommand` | `server.c:505` |
+| 4 | Sending chunks | pass | `progress >= total` | Relay complete | The put failed but the offset already covers total_size. Only possible when total_size is 0. | `flag4 = 0` |  | `server.c:517` |
+| 5 | Sending chunks | pass |  | Sending chunks | Log "Error is not critical!". The same chunk is sent again on the next pass. |  |  | `server.c:508` |
+| 6 | Size not sent | io-fail |  | cleanup_and_exit | A connection failed during the relay. |  |  | `server.c:529` |
+| 7 | Sending chunks | io-fail |  | cleanup_and_exit | A connection failed during the relay. |  |  | `server.c:529` |
 
 ## Events
 
@@ -88,5 +88,5 @@ stateDiagram-v2
 
 - The loop does not test srv_ShutdownRequested.
 - One chunk per slot is queued per pass, and each pass sleeps 30 ms (see server-transfer-sleep-throttle for SERVERDE).
-- When g_host_flags & 4 is set the whole loop is skipped and flag 4 is cleared on every slot (server.c:570).
+- When g_host_flags & 4 is set the whole loop is skipped and flag 4 is cleared on every slot (server.c:553).
 - The comparison with total_size is unsigned in the code.

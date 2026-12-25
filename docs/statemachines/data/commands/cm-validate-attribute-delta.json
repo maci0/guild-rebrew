@@ -164,7 +164,7 @@
       "actions": [
         "i = 0"
       ],
-      "src": "command.c:5988",
+      "src": "command.c:5987",
       "calls": [
         "cm_ResolveSpecialEntityId",
         "gm_ResolveEntityById"
@@ -178,13 +178,13 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "command.c:5990",
+      "src": "command.c:5989",
       "doc": "The person, building or object to change does not exist, so the group is refused."
     },
     {
       "from": "resolve",
       "to": "walk",
-      "src": "command.c:6001",
+      "src": "command.c:6000",
       "doc": "The target exists. Inspect the listed fields."
     },
     {
@@ -194,7 +194,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "command.c:6041",
+      "src": "command.c:6040",
       "doc": "No listed field is forbidden."
     },
     {
@@ -204,7 +204,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "command.c:6009",
+      "src": "command.c:6008",
       "doc": "The change would rewrite a person's id, which would corrupt every reference to that person."
     },
     {
@@ -214,7 +214,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "command.c:6016",
+      "src": "command.c:6015",
       "calls": [
         "gm_LookupEntityRecordById"
       ],
@@ -227,7 +227,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "command.c:6019",
+      "src": "command.c:6018",
       "calls": [
         "gm_LookupEntityRecordById"
       ],
@@ -236,7 +236,7 @@
     {
       "from": "walk",
       "to": "field-ok",
-      "src": "command.c:6023",
+      "src": "command.c:6022",
       "doc": "This field may be changed freely; nothing special hangs on it."
     },
     {
@@ -246,47 +246,47 @@
       "actions": [
         "i++"
       ],
-      "src": "command.c:6002",
+      "src": "command.c:6001",
       "doc": "The field passed. The check moves on to the next field of the list."
     },
     {
       "from": "rej-id",
       "to": "idle",
       "event": "return",
-      "src": "command.c:5990",
+      "src": "command.c:5989",
       "doc": "The verdict goes back to the group check."
     },
     {
       "from": "rej-change-id",
       "to": "idle",
       "event": "return",
-      "src": "command.c:6009",
+      "src": "command.c:6008",
       "doc": "The verdict goes back to the group check."
     },
     {
       "from": "rej-partner-missing",
       "to": "idle",
       "event": "return",
-      "src": "command.c:6016",
+      "src": "command.c:6015",
       "doc": "The verdict goes back to the group check."
     },
     {
       "from": "rej-partner-taken",
       "to": "idle",
       "event": "return",
-      "src": "command.c:6019",
+      "src": "command.c:6018",
       "doc": "The verdict goes back to the group check."
     },
     {
       "from": "ok",
       "to": "idle",
       "event": "return",
-      "src": "command.c:6041",
+      "src": "command.c:6040",
       "doc": "The verdict goes back to the group check."
     }
   ],
   "notes": [
-    "Server twin cm_ChkChangeAttribute: command.c:8583-8715, same tests with log lines at 0x243d, 0x2479, 0x249b and 0x24a5.",
+    "Server twin cm_ChkChangeAttribute: command.c:8582-8714, same tests with log lines at 0x243d, 0x2479, 0x249b and 0x24a5.",
     "The check only runs for members of a 5..6 group. A lone command 0x16 goes straight to the handler."
   ]
 }

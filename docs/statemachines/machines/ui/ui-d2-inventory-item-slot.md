@@ -78,6 +78,6 @@ stateDiagram-v2
 
 ## Notes
 
-- GOLDTL 0x005c5e70 and GOLDDETL 0x005a80f0 are SIZE_MISMATCH. The call sequence, the slot table bounds (0x776c64 to 0x776c94), the kind 9 exclusion and the six slot limit were read from the native body and agree with the C.
+- GOLDTL 0x005c5e70, GOLDDETL 0x005a80f0. The call sequence, the slot table bounds (0x776c64 to 0x776c94), the kind 9 exclusion and the six slot limit were read from the native body and agree with the C.
 - Item prototype kind 9 is excluded from the buttons; its meaning is not named.
 - The tooltip strings are "%s~ %li %s" on refresh and "%s~ %li St" on creation.

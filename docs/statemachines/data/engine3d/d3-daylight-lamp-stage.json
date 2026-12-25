@@ -91,7 +91,7 @@
         "d3_ToggleSceneObjFlag"
       ],
       "doc": "First phase change of the cycle: lamps and fires get a positive random rate. Whether positive means fading out (morning) or in is not established from this code.",
-      "src": "d3_UpdateDaylightPhase.c:125"
+      "src": "d3_UpdateDaylightPhase.c:138"
     },
     {
       "from": "stage1",
@@ -103,35 +103,35 @@
         "d3_ToggleSceneObjFlag"
       ],
       "doc": "The day has passed its midpoint: the same nodes get a negative random rate, the opposite direction of the morning change.",
-      "src": "d3_UpdateDaylightPhase.c:118"
+      "src": "d3_UpdateDaylightPhase.c:131"
     },
     {
       "from": "stage1",
       "to": "stage1",
       "event": "phase-change",
       "doc": "An early phase of the day, or an unlit context: the second change is not due yet.",
-      "src": "d3_UpdateDaylightPhase.c:127"
+      "src": "d3_UpdateDaylightPhase.c:140"
     },
     {
       "from": "stage0",
       "to": "stage0",
       "event": "phase-change",
       "doc": "Interiors without daylight do not touch the lamps.",
-      "src": "d3_UpdateDaylightPhase.c:122"
+      "src": "d3_UpdateDaylightPhase.c:135"
     },
     {
       "from": "stage2",
       "to": "stage2",
       "event": "phase-change",
       "doc": "Both changes of this cycle are done.",
-      "src": "d3_UpdateDaylightPhase.c:120"
+      "src": "d3_UpdateDaylightPhase.c:133"
     },
     {
       "from": "*",
       "to": "stage0",
       "event": "reset",
       "doc": "The weather setup starts a new cycle, so both lamp changes can happen again.",
-      "src": "src/Develop/DieGildeAddOn/game/gm_UpdateWeatherAndSky.c:224"
+      "src": "src/Develop/DieGildeAddOn/game/gm_UpdateWeatherAndSky.c:242"
     }
   ],
   "notes": [

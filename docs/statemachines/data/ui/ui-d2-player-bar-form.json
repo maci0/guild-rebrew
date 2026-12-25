@@ -96,21 +96,21 @@
         "d2_AddWindowImage"
       ],
       "doc": "A pick dialog opens. The filter mode argument is stored, the info panel is hidden and selected entities with a stat category are deselected.",
-      "src": "d2_InitPlayerBar.c:180"
+      "src": "d2_InitPlayerBar.c:52"
     },
     {
       "from": "absent",
       "to": "absent",
       "event": "init",
       "doc": "The form could not be loaded. The C body still writes control fields through the invalid id before this test.",
-      "src": "d2_InitPlayerBar.c:197"
+      "src": "d2_InitPlayerBar.c:69"
     },
     {
       "from": "shown",
       "to": "shown",
       "event": "init",
       "doc": "The bar already exists, so the call does nothing.",
-      "src": "d2_InitPlayerBar.c:177"
+      "src": "d2_InitPlayerBar.c:49"
     },
     {
       "from": "shown",

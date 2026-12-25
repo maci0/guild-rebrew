@@ -49,11 +49,11 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Record allocated | create | `keep_roll != 0` | Record freed | The coin toss spares this person: the record is freed before it is ever due. The due time is copied from +0x44 to +0x52 first. |  | `he_FreeAction` | `he_AllocSellObjekt.c:20` |
 | 1 | Record allocated | create |  | 0 Waiting | The person will be plundered. The requested time at +0x44 becomes the due time at +0x52. |  |  | `he_AllocSellObjekt.c:19` |
-| 2 | any state | cancel |  | -2 Cancelled | The framework cancels the plunder. The run handler tests for -2 before anything else. |  |  | `cm_RequestSellObjekt.c:49` |
-| 3 | -2 Cancelled | tick |  | Record freed | A cancelled plunder is freed without taking any wares. |  | `he_FreeAction` | `cm_RequestSellObjekt.c:119` |
-| 4 | 0 Waiting | tick | `buildings == 0 \|\| !has_storage` | Record freed | The person owns no building of the plundered kinds, or the picked building has no storage. Nothing is taken and no message is shown. |  | `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` `gm_GetBuildingTypeCategory` `gm_RandomMod` `gm_QueryEntities` `he_FreeAction` | `cm_RequestSellObjekt.c:53` |
-| 5 | 0 Waiting | tick | `player_kind && value_lost != 0` | Record freed | Mercenaries take a quarter of every ware in the storage, at least one unit each, through sell commands with no buyer and no price. A player character's owner gets message 0x10b7 naming the building and the value lost. | `messages++` | `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` `gm_GetBuildingTypeCategory` `gm_RandomMod` `gm_QueryEntities` `gm_NextEntityQueryMatch` `gm_GetMsgField` `cm_SendSellObjekt` `gm_GetSeasonPrice` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `he_FreeAction` | `cm_RequestSellObjekt.c:89` |
-| 6 | 0 Waiting | tick |  | Record freed | Wares are taken in the same way, but the person is not a kind 6 character or the storage was empty, so no message is shown. |  | `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` `gm_GetBuildingTypeCategory` `gm_RandomMod` `gm_QueryEntities` `gm_NextEntityQueryMatch` `gm_GetMsgField` `cm_SendSellObjekt` `gm_GetSeasonPrice` `he_FreeAction` | `cm_RequestSellObjekt.c:89` |
+| 2 | any state | cancel |  | -2 Cancelled | The framework cancels the plunder. The run handler tests for -2 before anything else. |  |  | `cm_RequestSellObjekt.c:51` |
+| 3 | -2 Cancelled | tick |  | Record freed | A cancelled plunder is freed without taking any wares. |  | `he_FreeAction` | `cm_RequestSellObjekt.c:120` |
+| 4 | 0 Waiting | tick | `buildings == 0 \|\| !has_storage` | Record freed | The person owns no building of the plundered kinds, or the picked building has no storage. Nothing is taken and no message is shown. |  | `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` `gm_GetBuildingTypeCategory` `gm_RandomMod` `gm_QueryEntities` `he_FreeAction` | `cm_RequestSellObjekt.c:55` |
+| 5 | 0 Waiting | tick | `player_kind && value_lost != 0` | Record freed | Mercenaries take a quarter of every ware in the storage, at least one unit each, through sell commands with no buyer and no price. A player character's owner gets message 0x10b7 naming the building and the value lost. | `messages++` | `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` `gm_GetBuildingTypeCategory` `gm_RandomMod` `gm_QueryEntities` `gm_NextEntityQueryMatch` `gm_GetMsgField` `cm_SendSellObjekt` `gm_GetSeasonPrice` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `he_FreeAction` | `cm_RequestSellObjekt.c:91` |
+| 6 | 0 Waiting | tick |  | Record freed | Wares are taken in the same way, but the person is not a kind 6 character or the storage was empty, so no message is shown. |  | `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` `gm_GetBuildingTypeCategory` `gm_RandomMod` `gm_QueryEntities` `gm_NextEntityQueryMatch` `gm_GetMsgField` `cm_SendSellObjekt` `gm_GetSeasonPrice` `he_FreeAction` | `cm_RequestSellObjekt.c:91` |
 
 ## Events
 
@@ -78,15 +78,15 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cm_RequestSellObjekt` | C source | RELOC | GOLDTL `0x00550de0` | [`cm_RequestSellObjekt.c`](../../../../src/Develop/DieGildeAddOn/command/command_c/cm_RequestSellObjekt.c) |
+| `cm_RequestSellObjekt` | C source | RELOC | GOLDTL `0x00550de0` | [`cm_RequestSellObjekt.c`](../../../../src/Develop/DieGildeAddOn/command/cm_RequestSellObjekt.c) |
 | `he_AllocSellObjekt` | C source | RELOC | GOLDTL `0x00550da0` | [`he_AllocSellObjekt.c`](../../../../src/Develop/DieGildeAddOn/game/he_AllocSellObjekt.c) |
 | `he_ScheduleSellObjektForPersons` | C source | RELOC | GOLDTL `0x004b1740` | [`he_ScheduleSellObjektForPersons.c`](../../../../src/Develop/DieGildeAddOn/game/he_ScheduleSellObjektForPersons.c) |
 
 ## Notes
 
 - The C name cm_RequestSellObjekt is misleading: the function is the run handler registered for kind 87 (0x57) in he_RegisterEventHandlers.c:221, and it removes wares through cm_SendSellObjekt with target -1 and price 0 (see cm-sell-objekt).
-- Any action_state other than 0 and -2 makes the run handler return at once and keep the record (cm_RequestSellObjekt.c:50). No code path that sets such a state for kind 0x57 was found, so it is not modeled.
+- Any action_state other than 0 and -2 makes the run handler return at once and keep the record (cm_RequestSellObjekt.c:52). No code path that sets such a state for kind 0x57 was found, so it is not modeled.
 - value_lost is the season price sum used only for the message text; no money is moved.
-- The building filter mixes gm_GetBuildingTypeCategory(type) == 1, the workshop group (classes 0x08, 0x0E, 0x12 smiths, 0x14 masons, 0x15 carpenters, 0x16 taverns, 0x1D, 0x1F, 0x20; spiel.c:3411), with the prototype's own class byte == 9, the long-distance trader's warehouse (building types 0x1A..0x1C).
+- The building filter mixes gm_GetBuildingTypeCategory(type) == 1, the workshop group (classes 0x08, 0x0E, 0x12 smiths, 0x14 masons, 0x15 carpenters, 0x16 taverns, 0x1D, 0x1F, 0x20; spiel.c:5365), with the prototype's own class byte == 9, the long-distance trader's warehouse (building types 0x1A..0x1C).
 - The run handler does not test the replica flag or pending_command_id. Whether every peer or only the driving peer runs it is decided by he_RunDueActions and was not checked here.
 - GOLD 0x00548e00 and GOLDDETL 0x005371d0 are the same 560-byte run handler; the create handler is 61 bytes in GOLD and GOLDTL.

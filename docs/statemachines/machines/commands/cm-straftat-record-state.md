@@ -48,7 +48,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Free slot | add |  | 1 Open | Somebody commits a crime and it is recorded with culprit and victim, so it can be brought to court. The 0x2d byte record is copied from the packet. cm_SendAddStraftat writes 1 into the state field before sending (cm_SendAddStraftat.c:25). | `count = law_count` | `cm_FindFreeCrimeSlot` `gm_AddNeighborhoodLawEffect` `gs_AddBeweis` | `command.c:6294` |
+| 0 | 0 Free slot | add |  | 1 Open | Somebody commits a crime and it is recorded with culprit and victim, so it can be brought to court. The 0x2d byte record is copied from the packet. cm_SendAddStraftat writes 1 into the state field before sending (command.c:3843). | `count = law_count` | `cm_FindFreeCrimeSlot` `gm_AddNeighborhoodLawEffect` `gs_AddBeweis` | `command.c:12656` |
 | 1 | 1 Open | claim | `linked` | Claimed by a trial | A trial starts and takes this crime as one of its charges, because the accuser holds evidence for it. | `ret = 1` |  | `cm_UpdateStraftatState.c:34` |
 | 2 | 1 Open | claim |  | 1 Open | A trial starts but the accuser has no evidence for this crime. It stays open. | `ret = 0` |  | `cm_UpdateStraftatState.c:33` |
 | 3 | Claimed by a trial | release |  | 1 Open | The trial is over or was cancelled. Its charges become ordinary open crimes again. Every record whose state equals the given action id returns to 1. | `ret = 1` |  | `cm_UpdateStraftatState.c:46` |
@@ -86,23 +86,23 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `cm_ExAddStraftat` | C source | RELOC | GOLDTL `0x004c9a10` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `cm_UpdateStraftatState` | C source | RELOC | GOLDTL `0x004f5d00` | [`cm_UpdateStraftatState.c`](../../../../src/Develop/DieGildeAddOn/command/cm_UpdateStraftatState.c) |
-| `cm_ExUpdateStraftatState` | C source | RELOC | GOLDTL `0x004cbda0` | [`cm_ExUpdateStraftatState.c`](../../../../src/Develop/DieGildeAddOn/command/cm_ExUpdateStraftatState.c) |
-| `cm_RequestUpdateStraftatState` | C source | RELOC | GOLDTL `0x004c6040` | [`cm_RequestUpdateStraftatState.c`](../../../../src/Develop/DieGildeAddOn/command/cm_RequestUpdateStraftatState.c) |
-| `cm_ExRemoveStraftat` | C source | RELOC | GOLDTL `0x004c9c30` | [`cm_ExRemoveStraftat.c`](../../../../src/Develop/DieGildeAddOn/command/cm_ExRemoveStraftat.c) |
+| `cm_UpdateStraftatState` | C source | RELOC | GOLDTL `0x004f5d00` | [`cm_UpdateStraftatState.c`](../../../../src/Develop/DieGildeAddOn/game/cm_UpdateStraftatState.c) |
+| `cm_ExUpdateStraftatState` | C source | RELOC | GOLDTL `0x004cbda0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_RequestUpdateStraftatState` | C source | RELOC | GOLDTL `0x004c6040` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_ExRemoveStraftat` | C source | RELOC | GOLDTL `0x004c9c30` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 | `gs_RemoveStraftat` | C source | RELOC | GOLDTL `0x004f5940` | [`gs_RemoveStraftat.c`](../../../../src/Develop/DieGildeAddOn/game/gs_RemoveStraftat.c) |
-| `cm_InitCrimeRecords` | C source | RELOC | GOLDTL `0x004f6740` | [`cm_InitCrimeRecords.c`](../../../../src/Develop/DieGildeAddOn/command/cm_InitCrimeRecords.c) |
-| `cm_FindFreeCrimeSlot` | C source | RELOC | GOLDTL `0x004f57e0` | [`cm_FindFreeCrimeSlot.c`](../../../../src/Develop/DieGildeAddOn/command/cm_FindFreeCrimeSlot.c) |
-| `cm_PruneCompletedStraftaten` | C source | RELOC | GOLDTL `0x004f5830` | [`cm_PruneCompletedStraftaten.c`](../../../../src/Develop/DieGildeAddOn/command/cm_PruneCompletedStraftaten.c) |
-| `cm_SendAddStraftat` | C source | RELOC | GOLDTL `0x004c5820` | [`cm_SendAddStraftat.c`](../../../../src/Develop/DieGildeAddOn/command/cm_SendAddStraftat.c) |
+| `cm_InitCrimeRecords` | C source | RELOC | GOLDTL `0x004f6740` | [`cm_InitCrimeRecords.c`](../../../../src/Develop/DieGildeAddOn/game/cm_InitCrimeRecords.c) |
+| `cm_FindFreeCrimeSlot` | C source | RELOC | GOLDTL `0x004f57e0` | [`cm_FindFreeCrimeSlot.c`](../../../../src/Develop/DieGildeAddOn/game/cm_FindFreeCrimeSlot.c) |
+| `cm_PruneCompletedStraftaten` | C source | RELOC | GOLDTL `0x004f5830` | [`cm_PruneCompletedStraftaten.c`](../../../../src/Develop/DieGildeAddOn/game/cm_PruneCompletedStraftaten.c) |
+| `cm_SendAddStraftat` | C source | RELOC | GOLDTL `0x004c5820` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 
-- cm_ExRemoveStraftat passes results 1, 2 and 3 of gs_RemoveStraftat through unchanged and writes status 1 only for result 0 (cm_ExRemoveStraftat.c:9-20).
-- cm_ExUpdateStraftatState reports status 1 when at least one record changed, else 2 (cm_ExUpdateStraftatState.c:12-14).
+- cm_ExRemoveStraftat passes results 1, 2 and 3 of gs_RemoveStraftat through unchanged and writes status 1 only for result 0 (command.c:10756-10767).
+- cm_ExUpdateStraftatState reports status 1 when at least one record changed, else 2 (command.c:12609-12611).
 - gs_RemoveStraftat decrements count first when it is positive, so the simulator's 'count > 1' guard stands for 'count is still nonzero after the decrement'. The initial count comes from the law table: gm_TryRecordCrime (GOLDTL 0x004f4f60, RELOC; GOLD twin gm_TryRecordCrime) copies initial_count of the law entry (gm_GetLawEntry, static table gm_LawEntries at GOLDTL 0x68ff68, 0x1d entries of 0x24 bytes, only .value is written at run time) into the record before cm_SendAddStraftat. The values are 12 for laws 0x10 to 0x1c, 10 for laws 4 and 0xe, 6 for laws 2 and 3 and 0 for the others; the simulator starts at 12. gm_RunRoundUpdate.c:200 calls cm_PruneCompletedStraftaten once per round on the synchronising machine, so an open crime expires after that many rounds, and one with count 0 at the first prune.
 - cm_PruneCompletedStraftaten requests removal of every open record without force and of every claimed record whose action no longer exists with force. After 0x20 requests it steps the command queue until the last one has a status.
-- On an offline client cm_ExAddStraftat numbers the record with its own counter. Online it takes the id the server wrote into the packet (command.c:6281-6285).
-- When all 512 records are in use cm_FindFreeCrimeSlot returns -1 and cm_ExAddStraftat records nothing and returns -1 (command.c:6287-6288, command.c:6358); the crime id counter has already advanced.
+- On an offline client cm_ExAddStraftat numbers the record with its own counter. Online it takes the id the server wrote into the packet (command.c:12638-12642).
+- When all 512 records are in use cm_FindFreeCrimeSlot returns -1 and cm_ExAddStraftat records nothing and returns -1 (command.c:12644-12645, command.c:12715); the crime id counter has already advanced.
 - Removing a record also clears its evidence links in cm_CrimeEvidenceLinks (gs_RemoveStraftat.c:45-59).
 - Callers of the claim: he_StartCourtTrial passes its action id. cut_NotifyProzess and he_ClearEntityActions send the release. Those files belong to other slices.

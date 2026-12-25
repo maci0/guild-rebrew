@@ -84,5 +84,5 @@ stateDiagram-v2
 
 ## Notes
 
-- Transitions were read from the GOLDTL native code (function status SIZE_MISMATCH); the C body in the repository agrees with the native control flow where it was compared.
+- Transitions were read from the GOLDTL native code; the C body in the repository agrees with the native control flow where it was compared.
 - The fog option is stored as 100 minus the slider value.

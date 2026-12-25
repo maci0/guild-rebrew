@@ -38,9 +38,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | tick | `elapsed + dt + scaled >= interval && roll` | Gust played | A gust blows. In dry or light weather it is always the light gust, with more rain a medium one may be picked, and above 650 (scaled) also the strong one. | `elapsed = 0`<br>`gust = scaled > 0x28a ? rnd % 3 : (scaled > 0xfa ? rnd % 2 : 0)` | `rand` `sb_PlayVoice` | `d3snd_UpdateRainSoundTier.c:387` |
-| 1 | any state | tick | `elapsed + dt + scaled >= interval` | Waiting | The timer ran out but the roll failed, so it stays quiet and the wait starts again. | `elapsed = 0` | `rand` | `d3snd_UpdateRainSoundTier.c:386` |
-| 2 | any state | tick |  | Waiting | It is not yet time for a gust; the wait goes on. | `elapsed = elapsed + dt` |  | `d3snd_UpdateRainSoundTier.c:383` |
+| 0 | any state | tick | `elapsed + dt + scaled >= interval && roll` | Gust played | A gust blows. In dry or light weather it is always the light gust, with more rain a medium one may be picked, and above 650 (scaled) also the strong one. | `elapsed = 0`<br>`gust = scaled > 0x28a ? rnd % 3 : (scaled > 0xfa ? rnd % 2 : 0)` | `rand` `sb_PlayVoice` | `d3snd_UpdateRainSoundTier.c:400` |
+| 1 | any state | tick | `elapsed + dt + scaled >= interval` | Waiting | The timer ran out but the roll failed, so it stays quiet and the wait starts again. | `elapsed = 0` | `rand` | `d3snd_UpdateRainSoundTier.c:399` |
+| 2 | any state | tick |  | Waiting | It is not yet time for a gust; the wait goes on. | `elapsed = elapsed + dt` |  | `d3snd_UpdateRainSoundTier.c:396` |
 
 ## Events
 
@@ -64,7 +64,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3snd_UpdateRainSoundTier` | C source | RELOC | GOLDTL `0x004c0cd0` | [`d3snd_UpdateRainSoundTier.c`](../../../../src/Develop/Units/d3/d3snd_UpdateRainSoundTier.c) |
+| `d3snd_UpdateRainSoundTier` | C source | RELOC | GOLDTL `0x004c0cd0` | [`d3snd_UpdateRainSoundTier.c`](../../../../src/Develop/DieGildeAddOn/game/d3snd_UpdateRainSoundTier.c) |
 
 ## Notes
 

@@ -57,7 +57,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Record allocated | create |  | 0 Trying to conceive | A couple starts trying for a child, with no chance built up yet. action_state = 0, +0xac = 0. | `gestation = 0` |  | `he_InitAction0x5d.c:7` |
 | 1 | any state | cancel |  | -2 Owner invalid | The owner entity of the action no longer exists or was replaced. The framework marks the record so the handler removes it on this dispatch. Kind 0x5d is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction.c:75` |
-| 2 | any state | abort |  | -1 Cancelled (not handled) | Another part of the game cancels this action. The handler sees the cancel value on its next dispatch. |  |  | `command.c:5922` |
+| 2 | any state | abort |  | -1 Cancelled (not handled) | Another part of the game cancels this action. The handler sees the cancel value on its next dispatch. |  |  | `command.c:12166` |
 | 3 | any state | tick | `!couple_ok` | Record freed | Checks at 0x00551413, 0x0055141e and 0x00551429 jump to he_FreeAction at 0x0055163b. |  | `gm_LookupEntityRecordById` `he_FreeAction` | `0x00551413` |
 | 4 | -2 Owner invalid | tick |  | Record freed | The cancelled action is removed and its record slot released. |  | `he_FreeAction` | `0x00551435` |
 | 5 | -1 Cancelled (not handled) | tick |  | -1 Cancelled (not handled) | The cancelled cycle brings no more children, but its record stays while both spouses live. The handler returns without freeing. |  |  | `0x00551446` |
@@ -100,7 +100,7 @@ stateDiagram-v2
 
 ## Notes
 
-- he_RunChildBirth is SIZE_MISMATCH in GoldTL and GoldDETL. The machine was read from GoldTL 0x005513d0 and agrees with he_RunChildBirth.c in every branch and state write.
+- The machine was read from GoldTL 0x005513d0 and agrees with he_RunChildBirth.c in every branch and state write.
 - Native constants, read from the GOLDTL image, agree with the C source: [0x00662930] double 3.0 (birth when +0xac is not below it, 0x00551452), [0x006629c8] double 1.0 (counter step, 0x0055155f), [0x00662a98] float 5.0 and [0x006629d0] float 0.2 (child factor, 0x005515b7), [0x006628a0] float 1.0 (0x005515e0) and [0x006629f8] double 0.1 (rise of the conception value, 0x0055161e). Conception happens when (1 - f) + gm_RandomFloat01() is below the threshold (fcomp at 0x005515ec).
 - The due time field at +0x52 is the day, so a pregnancy step in state 1 lasts one day.
 - GoldDETL 0x00537780 (639 bytes) was disassembled and has the same instructions as GoldTL apart from absolute addresses, including the 0x1e minute argument at the staged packet. No GOLD row exists for this function in functions.tsv.

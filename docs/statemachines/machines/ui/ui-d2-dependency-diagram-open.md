@@ -43,9 +43,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not shown | enter |  | Lay out the nodes | The diagram form opens in the screen center. The game tick is remembered and the title names the building or the good. |  | `d2_LoadForm` `d2_CenterDialogWindows` `io_AppendText` `d2_BuildDependencyDiagram` | `d2_OpenDependencyDiagram.c:61` |
-| 1 | Lay out the nodes | automatic | `build_failed` | No diagram | The node layout cannot be built, for example because nothing depends on the item. The form is removed at once. | `ret = -1` | `d2_DestroyForm` | `d2_OpenDependencyDiagram.c:74` |
-| 2 | Lay out the nodes | automatic |  | Diagram shown | The node states are refreshed and a line is drawn from each node to the nodes that list it as first or second parent. |  | `d2_UpdateDependencyDiagram` `d2_DrawDependencyLine` | `d2_OpenDependencyDiagram.c:103` |
+| 0 | Not shown | enter |  | Lay out the nodes | The diagram form opens in the screen center. The game tick is remembered and the title names the building or the good. |  | `d2_LoadForm` `d2_CenterDialogWindows` `io_AppendText` `d2_BuildDependencyDiagram` | `spiel.c:16319` |
+| 1 | Lay out the nodes | automatic | `build_failed` | No diagram | The node layout cannot be built, for example because nothing depends on the item. The form is removed at once. | `ret = -1` | `d2_DestroyForm` | `spiel.c:16334` |
+| 2 | Lay out the nodes | automatic |  | Diagram shown | The node states are refreshed and a line is drawn from each node to the nodes that list it as first or second parent. |  | `d2_UpdateDependencyDiagram` `d2_DrawDependencyLine` | `spiel.c:16363` |
 
 ## Events
 
@@ -65,7 +65,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_OpenDependencyDiagram` | C source | RELOC | GOLDTL `0x0050f780` | [`d2_OpenDependencyDiagram.c`](../../../../src/Develop/Units/d2.v1/d2_OpenDependencyDiagram.c) |
+| `d2_OpenDependencyDiagram` | C source | RELOC | GOLDTL `0x0050f780` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 
 ## Notes
 

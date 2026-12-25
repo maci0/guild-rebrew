@@ -107,7 +107,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "flags & 2 (+0x78): this peer created the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45.c:51); command.c:9831-9834 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (command.c:3071-3076). Without a network socket (command.c:9822) the bit stays as requested. he_AbortActionIfFlag2 sends the end of the affair only when it is set."
+      "doc": "flags & 2 (+0x78): this peer created the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45.c:51); command.c:9830-9833 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (command.c:3071-3076). Without a network socket (command.c:9821) the bit stays as requested. he_AbortActionIfFlag2 sends the end of the affair only when it is set."
     }
   ],
   "events": [
@@ -460,7 +460,7 @@
       "calls": [
         "cm_SendSetHE"
       ],
-      "src": "d2_RunGeliebteDetailDialog.c:112",
+      "src": "d2_RunGeliebteDetailDialog.c:111",
       "doc": "The player confirmed in the lover dialog that the affair is over."
     },
     {
@@ -472,7 +472,7 @@
         "gm_ModifyHealth",
         "cm_RequestCopyEntityData"
       ],
-      "src": "d2_RunGeliebteDetailDialog.c:137",
+      "src": "d2_RunGeliebteDetailDialog.c:136",
       "doc": "The player sent the lover to work on another person's opinion. It costs the player 2 action points and can be done once per day."
     },
     {
@@ -482,7 +482,7 @@
       "calls": [
         "cm_SendSetHE"
       ],
-      "src": "d2_RunGeliebteDetailDialog.c:112",
+      "src": "d2_RunGeliebteDetailDialog.c:111",
       "doc": "The dismiss button does not depend on the state, so the player can also end the affair on the day the lover was used. State 1 replaces state 3."
     },
     {
@@ -492,7 +492,7 @@
       "calls": [
         "cm_SendSetHE"
       ],
-      "src": "d2_RunGeliebteDetailDialog.c:112",
+      "src": "d2_RunGeliebteDetailDialog.c:111",
       "doc": "The player ends the affair before its start command has completed. State 1 replaces state 2, so the next dispatch handles the dismissal without waiting for that command."
     },
     {
@@ -504,7 +504,7 @@
         "gm_ModifyHealth",
         "cm_RequestCopyEntityData"
       ],
-      "src": "d2_RunGeliebteDetailDialog.c:137",
+      "src": "d2_RunGeliebteDetailDialog.c:136",
       "doc": "The lover can be used at once because f_bc starts at -1. State 3 replaces state 2, so the next dispatch sets state 0 without waiting for the start command."
     },
     {
@@ -539,7 +539,7 @@
   ],
   "notes": [
     "State 3 falls through the generic branch at he_RunAction0x6f.c:89 only; while the record is in state 3 the same dispatch that resets it to 0 does not charge upkeep. Because line 89 sets due_time to now, the upkeep branch then runs on the next tick, so using the lover brings the next daily charge forward.",
-    "The dialog code after cm_SendSetHE(3) (d2_RunGeliebteDetailDialog.c:138 onward) was read only as far as the favor transfer call; its exact effect on the target is not modelled.",
-    "he_ClearEntityActions (RELOC in all three clients) walks kind 0x6f records and ends those whose owner (+0xac) or lover (+0xb0) is the character being cleared, through he_AbortActionIfFlag2. It is called by gm_CleanupPlayerActions (from gm_KillSpieler, spiel.c:6964) and twice by spiel.c:10154-76."
+    "The dialog code after cm_SendSetHE(3) (d2_RunGeliebteDetailDialog.c:137 onward) was read only as far as the favor transfer call; its exact effect on the target is not modelled.",
+    "he_ClearEntityActions (RELOC in all three clients) walks kind 0x6f records and ends those whose owner (+0xac) or lover (+0xb0) is the character being cleared, through he_AbortActionIfFlag2. It is called by gm_CleanupPlayerActions (from gm_KillSpieler, spiel.c:6958) and twice by spiel.c:10148-76."
   ]
 }

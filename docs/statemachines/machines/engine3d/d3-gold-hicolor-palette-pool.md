@@ -51,17 +51,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No palettes | init |  | No palettes | The bank is allocated with 0x308 bytes per entry and the count is cleared. | `count = 0` |  | `d3_InitTextureStorage.c:31` |
-| 1 | Palettes in use | init |  | No palettes | Storage is set up again and the count is cleared. | `count = 0` |  | `d3_InitTextureStorage.c:31` |
-| 2 | Pool full | init |  | No palettes | Storage is set up again and the count is cleared. | `count = 0` |  | `d3_InitTextureStorage.c:31` |
+| 0 | No palettes | init |  | No palettes | The bank is allocated with 0x308 bytes per entry and the count is cleared. | `count = 0` |  | `ts_texture.c:466` |
+| 1 | Palettes in use | init |  | No palettes | Storage is set up again and the count is cleared. | `count = 0` |  | `ts_texture.c:466` |
+| 2 | Pool full | init |  | No palettes | Storage is set up again and the count is cleared. | `count = 0` |  | `ts_texture.c:466` |
 | 3 | No palettes | allocate |  | Entry opened | The first texture opens entry 0 with a new shade table; with fewer than 256 colors black is added first. | `count++` | `m_alloc` `d3_AddPaletteColor` | `0x0045ff60` |
 | 4 | Palettes in use | allocate | `fits_existing` | Palettes in use | The texture's missing colors are appended to the first entry with room; colors already present are reused. |  | `d3_AddPaletteColor` | `0x0045ff60` |
 | 5 | Palettes in use | allocate |  | Entry opened | No entry has room, so a new entry is opened for the texture. | `count++` | `m_alloc` `d3_AddPaletteColor` | `0x0045ff60` |
-| 6 | Pool full | allocate | `too_many` | Pool full | The pool is full and the early check fails, so the texture gets no palette. | returns `0` |  | `d3_LerpRangeInt.c:79` |
+| 6 | Pool full | allocate | `too_many` | Pool full | The pool is full and the early check fails, so the texture gets no palette. | returns `0` |  | `ts_texture.c:778` |
 | 7 | Pool full | allocate | `fits_existing` | Pool full | The colors fit an existing entry and are added there. |  | `d3_AddPaletteColor` | `0x0045ff60` |
 | 8 | Pool full | allocate |  | Pool full | The early check passed but no open entry has room: a new entry is opened at index capacity, one past the bank, and the count grows beyond the capacity. | `count++` | `m_alloc` `d3_AddPaletteColor` | `0x0045ff60` |
-| 9 | Entry opened | automatic | `count == capacity` | Pool full | The last entry of the bank was opened. |  |  | `d3_LerpRangeInt.c:105` |
-| 10 | Entry opened | automatic |  | Palettes in use | Entries remain for later textures. |  |  | `d3_LerpRangeInt.c:105` |
+| 9 | Entry opened | automatic | `count == capacity` | Pool full | The last entry of the bank was opened. |  |  | `ts_texture.c:803` |
+| 10 | Entry opened | automatic |  | Palettes in use | Entries remain for later textures. |  |  | `ts_texture.c:803` |
 | 11 | Palettes in use | release-all |  | No palettes | Each entry's shade table is freed, then the bank, and the count is reset. | `count = 0` |  | `d3_ReleaseAllRenderTextures.c:30` |
 | 12 | Pool full | release-all |  | No palettes | Each entry's shade table is freed, then the bank, and the count is reset. | `count = 0` |  | `d3_ReleaseAllRenderTextures.c:30` |
 
@@ -86,14 +86,14 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_AllocateTexturePalette` | native disassembly | RELOC | GOLD `0x0045ff60` | [`d3_LerpRangeInt.c`](../../../../src/Develop/Units/d3/d3_LerpRangeInt.c) |
-| `d3_AddPaletteColor` | native disassembly | RELOC | GOLD `0x0045fe00` | [`d3_LerpRangeInt.c`](../../../../src/Develop/Units/d3/d3_LerpRangeInt.c) |
-| `d3_InitTextureStorage` | C source | RELOC | GOLD `0x0045fa70` | [`d3_InitTextureStorage.c`](../../../../src/Develop/Units/d3/d3_InitTextureStorage.c) |
-| `d3_ReleaseAllRenderTextures` | C source | RELOC | GOLD `0x0045fcf0` | [`d3_ReleaseAllRenderTextures.c`](../../../../src/Develop/Units/d3/d3_ReleaseAllRenderTextures.c) |
+| `d3_AllocateTexturePalette` | native disassembly | RELOC | GOLD `0x0045ff60` | [`ts_texture.c`](../../../../src/Develop/Units/d3/ts_texture.c) |
+| `d3_AddPaletteColor` | native disassembly | RELOC | GOLD `0x0045fe00` | [`ts_texture.c`](../../../../src/Develop/Units/d3/ts_texture.c) |
+| `d3_InitTextureStorage` | C source | UNKNOWN | GOLD `0x0045fa70` | [`ts_texture.c`](../../../../src/Develop/Units/d3/ts_texture.c) |
+| `d3_ReleaseAllRenderTextures` | C source | RELOC | GOLD `0x0045fcf0` | [`ts_texture.c`](../../../../src/Develop/Units/d3/ts_texture.c) |
 
 ## Notes
 
-- The full check (d3_LerpRangeInt.c:79) reads the free count of entry[count], the first entry not yet opened, not of an open entry. When it passes on a full pool and no open entry fits, the code opens entry[capacity], one past the bank. The native code (0x0045ff60) does the same.
+- The full check (ts_texture.c:778) reads the free count of entry[count], the first entry not yet opened, not of an open entry. When it passes on a full pool and no open entry fits, the code opens entry[capacity], one past the bank. The native code (0x0045ff60) does the same.
 - The search counts matches over every pair of texture color and entry color, so duplicate colors in the entry raise the match count.
 - d3_AddPaletteColor stores the packed color and 63 shade levels (lerp from black) for each new color and decrements the free count at entry+0x304.
 - d3_AllocateTexturePalette and d3_AddPaletteColor were read from native code (0x0045ff60, 0x0045fe00); both follow the C bodies.

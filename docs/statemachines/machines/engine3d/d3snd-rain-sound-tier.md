@@ -50,13 +50,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | update |  | Classify drop count | The rain sound is re-evaluated for the current weather and camera height. |  |  | `d3snd_UpdateRainSoundTier.c:54` |
-| 1 | Classify drop count | automatic | `!enabled \|\| season_changed` | No rain sound | No outdoor map, ambience off, or the season just changed: every rain voice is stopped and the new season is remembered. The wind gust check is skipped too. | `light = 0`<br>`medium = 0`<br>`heavy = 0`<br>`drip_ms = 0` | `gm_GetSeason` `sb_StopVoice` | `d3snd_UpdateRainSoundTier.c:408` |
-| 2 | Classify drop count | automatic | `count == 0` | No rain sound | It stopped raining, so all rain voices are stopped. | `light = 0`<br>`medium = 0`<br>`heavy = 0`<br>`drip_ms = 0` | `sb_StopVoice` | `d3snd_UpdateRainSoundTier.c:353` |
-| 3 | Classify drop count | automatic | `count >= 999` | Heavy rain | Downpour. Near volume = (2600 - height) * 88.9 / 2600, far volume = height * 88.9 / 2600, so the far loop takes over as the camera rises. A drip voice started here repeats every 1000 ms. An already running one keeps its interval. | `light = 0`<br>`medium = 0`<br>`heavy = 1`<br>`drip_ms = drip_ms ? drip_ms : 0x3e8` | `sb_PlayVoice` `sb_SetVoiceVolume` `sb_StopVoice` | `d3snd_UpdateRainSoundTier.c:65` |
-| 4 | Classify drop count | automatic | `count >= 499` | Medium to heavy | Strong rain: the medium rain sounds give way to the heavy ones as more drops fall. Heavy share = count - 499, medium share = 500 minus that, both divided by 1300000 with the height factor. A new drip voice repeats every 2600 ms, a running one is set to 2000 ms. | `light = 0`<br>`medium = 1`<br>`heavy = 1`<br>`drip_ms = drip_ms ? 0x7d0 : 0xa28` | `sb_PlayVoice` `sb_SetVoiceVolume` `sb_StopVoice` | `d3snd_UpdateRainSoundTier.c:116` |
-| 5 | Classify drop count | automatic | `count >= 0x95` | Light to medium | Moderate rain: the light rain sounds give way to the medium ones as more drops fall. Medium share = count - 149, light share = 350 minus that, divided by 910000 with the height factor. Drips repeat every 3000 ms. | `light = 1`<br>`medium = 1`<br>`heavy = 0`<br>`drip_ms = 0xbb8` | `sb_PlayVoice` `sb_SetVoiceVolume` `sb_StopVoice` | `d3snd_UpdateRainSoundTier.c:202` |
-| 6 | Classify drop count | automatic |  | Light rain | Drizzle. Volume grows with the drop count (divided by 387400 with the height factor). Drips repeat every 4000 ms. | `light = 1`<br>`medium = 0`<br>`heavy = 0`<br>`drip_ms = 0xfa0` | `sb_PlayVoice` `sb_SetVoiceVolume` `sb_StopVoice` | `d3snd_UpdateRainSoundTier.c:295` |
+| 0 | any state | update |  | Classify drop count | The rain sound is re-evaluated for the current weather and camera height. |  |  | `d3snd_UpdateRainSoundTier.c:67` |
+| 1 | Classify drop count | automatic | `!enabled \|\| season_changed` | No rain sound | No outdoor map, ambience off, or the season just changed: every rain voice is stopped and the new season is remembered. The wind gust check is skipped too. | `light = 0`<br>`medium = 0`<br>`heavy = 0`<br>`drip_ms = 0` | `gm_GetSeason` `sb_StopVoice` | `d3snd_UpdateRainSoundTier.c:421` |
+| 2 | Classify drop count | automatic | `count == 0` | No rain sound | It stopped raining, so all rain voices are stopped. | `light = 0`<br>`medium = 0`<br>`heavy = 0`<br>`drip_ms = 0` | `sb_StopVoice` | `d3snd_UpdateRainSoundTier.c:366` |
+| 3 | Classify drop count | automatic | `count >= 999` | Heavy rain | Downpour. Near volume = (2600 - height) * 88.9 / 2600, far volume = height * 88.9 / 2600, so the far loop takes over as the camera rises. A drip voice started here repeats every 1000 ms. An already running one keeps its interval. | `light = 0`<br>`medium = 0`<br>`heavy = 1`<br>`drip_ms = drip_ms ? drip_ms : 0x3e8` | `sb_PlayVoice` `sb_SetVoiceVolume` `sb_StopVoice` | `d3snd_UpdateRainSoundTier.c:78` |
+| 4 | Classify drop count | automatic | `count >= 499` | Medium to heavy | Strong rain: the medium rain sounds give way to the heavy ones as more drops fall. Heavy share = count - 499, medium share = 500 minus that, both divided by 1300000 with the height factor. A new drip voice repeats every 2600 ms, a running one is set to 2000 ms. | `light = 0`<br>`medium = 1`<br>`heavy = 1`<br>`drip_ms = drip_ms ? 0x7d0 : 0xa28` | `sb_PlayVoice` `sb_SetVoiceVolume` `sb_StopVoice` | `d3snd_UpdateRainSoundTier.c:129` |
+| 5 | Classify drop count | automatic | `count >= 0x95` | Light to medium | Moderate rain: the light rain sounds give way to the medium ones as more drops fall. Medium share = count - 149, light share = 350 minus that, divided by 910000 with the height factor. Drips repeat every 3000 ms. | `light = 1`<br>`medium = 1`<br>`heavy = 0`<br>`drip_ms = 0xbb8` | `sb_PlayVoice` `sb_SetVoiceVolume` `sb_StopVoice` | `d3snd_UpdateRainSoundTier.c:215` |
+| 6 | Classify drop count | automatic |  | Light rain | Drizzle. Volume grows with the drop count (divided by 387400 with the height factor). Drips repeat every 4000 ms. | `light = 1`<br>`medium = 0`<br>`heavy = 0`<br>`drip_ms = 0xfa0` | `sb_PlayVoice` `sb_SetVoiceVolume` `sb_StopVoice` | `d3snd_UpdateRainSoundTier.c:308` |
 
 ## Events
 
@@ -80,7 +80,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3snd_UpdateRainSoundTier` | C source | RELOC | GOLDTL `0x004c0cd0` | [`d3snd_UpdateRainSoundTier.c`](../../../../src/Develop/Units/d3/d3snd_UpdateRainSoundTier.c) |
+| `d3snd_UpdateRainSoundTier` | C source | RELOC | GOLDTL `0x004c0cd0` | [`d3snd_UpdateRainSoundTier.c`](../../../../src/Develop/DieGildeAddOn/game/d3snd_UpdateRainSoundTier.c) |
 
 ## Sub-machines
 

@@ -142,7 +142,7 @@
       "to": "shown",
       "event": "client-recv",
       "doc": "The refusal arrives as packet type 2. The reject handler leaves the request failed.",
-      "src": "command.c:9118"
+      "src": "command.c:9117"
     },
     {
       "from": "accepted",

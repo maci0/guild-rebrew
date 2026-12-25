@@ -132,9 +132,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_CreateGraphicsDevice` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0041a970` | [`d3_CreateGraphicsDevice.c`](../../../../src/Develop/Units/d3/d3_CreateGraphicsDevice.c) |
-| `d3_LoadSavedDisplayConfig` | C source | RELOC | GOLDTL `0x0041b290` | [`d3_LoadSavedDisplayConfig.c`](../../../../src/Develop/Units/d3/d3_LoadSavedDisplayConfig.c) |
-| `d3_ShowDisplaySetupDialog` | C source | RELOC | GOLDTL `0x0041ad80` | [`d3_ShowDisplaySetupDialog.c`](../../../../src/Develop/Units/d3/d3_ShowDisplaySetupDialog.c) |
+| `d3_CreateGraphicsDevice` | native disassembly | RELOC | GOLDTL `0x0041a970` | [`d8_vesa.c`](../../../../src/Develop/Units/d8_vesa/d8_vesa.c) |
+| `d3_LoadSavedDisplayConfig` | C source | RELOC | GOLDTL `0x0041b290` | [`d8_vesa.c`](../../../../src/Develop/Units/d8_vesa/d8_vesa.c) |
+| `d3_ShowDisplaySetupDialog` | C source | RELOC | GOLDTL `0x0041ad80` | [`d8_vesa.c`](../../../../src/Develop/Units/d8_vesa/d8_vesa.c) |
 
 ## Sub-machines
 
@@ -142,7 +142,7 @@ stateDiagram-v2
 
 ## Notes
 
-- Read from GOLDTL 0x0041a970 (SIZE_MISMATCH in GOLDTL and GOLDDETL). CreateDevice is vtable slot 0x3c, device type 1 (HAL). The flag names (0x10 pure device, 0x40 hardware and 0x20 software vertex processing) are the Direct3D 8 D3DCREATE values.
+- Read from GOLDTL 0x0041a970. CreateDevice is vtable slot 0x3c, device type 1 (HAL). The flag names (0x10 pure device, 0x40 hardware and 0x20 software vertex processing) are the Direct3D 8 D3DCREATE values.
 - The return value is 'device pointer != 0', so the early exits return 1 if a device already existed. The windowed callback failure returns 0 directly.
 - The mode distance is |format difference| + 4 * (|height difference| + |width difference|); an exact match stops the search.
 - The retry calls pass the same arguments; nothing in this function changes the present parameters between the first call and its repeat.

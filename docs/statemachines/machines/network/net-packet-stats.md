@@ -40,12 +40,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Cleared | record-recv | `length > type && type < 0x6a` | Counting | A command from the server is added to its type's receive columns. | `recv_packets++`<br>`recv_bytes += length` |  | `nt_packet_stats.c:24` |
-| 1 | Cleared | record-send | `length > type && type < 0x6a` | Counting | A command to the server is added to its type's send columns. | `sent_packets++`<br>`sent_bytes += length` |  | `nt_packet_stats.c:24` |
-| 2 | Counting | record-recv | `length > type && type < 0x6a` | Counting | A command from the server is added to its type's receive columns. | `recv_packets++`<br>`recv_bytes += length` |  | `nt_packet_stats.c:24` |
-| 3 | Counting | record-send | `length > type && type < 0x6a` | Counting | A command to the server is added to its type's send columns. | `sent_packets++`<br>`sent_bytes += length` |  | `nt_packet_stats.c:24` |
-| 4 | Counting | reset |  | Cleared | A new connection attempt or the start of a new round wipes the table and the four totals. | `recv_packets = 0`<br>`recv_bytes = 0`<br>`sent_packets = 0`<br>`sent_bytes = 0` |  | `nt_packet_stats.c:11` |
-| 5 | Cleared | reset |  | Cleared | The statistics are already empty, so nothing changes. |  |  | `nt_packet_stats.c:11` |
+| 0 | Cleared | record-recv | `length > type && type < 0x6a` | Counting | A command from the server is added to its type's receive columns. | `recv_packets++`<br>`recv_bytes += length` |  | `net.c:617` |
+| 1 | Cleared | record-send | `length > type && type < 0x6a` | Counting | A command to the server is added to its type's send columns. | `sent_packets++`<br>`sent_bytes += length` |  | `net.c:617` |
+| 2 | Counting | record-recv | `length > type && type < 0x6a` | Counting | A command from the server is added to its type's receive columns. | `recv_packets++`<br>`recv_bytes += length` |  | `net.c:617` |
+| 3 | Counting | record-send | `length > type && type < 0x6a` | Counting | A command to the server is added to its type's send columns. | `sent_packets++`<br>`sent_bytes += length` |  | `net.c:617` |
+| 4 | Counting | reset |  | Cleared | A new connection attempt or the start of a new round wipes the table and the four totals. | `recv_packets = 0`<br>`recv_bytes = 0`<br>`sent_packets = 0`<br>`sent_bytes = 0` |  | `net.c:604` |
+| 5 | Cleared | reset |  | Cleared | The statistics are already empty, so nothing changes. |  |  | `net.c:604` |
 
 ## Events
 
@@ -70,9 +70,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `nt_ResetPacketStats` | C source | RELOC | GOLDTL `0x00420b70` | [`nt_packet_stats.c`](../../../../src/Develop/Units/net/nt_packet_stats.c) |
-| `nt_RecordPacketStats` | C source | RELOC | GOLDTL `0x00420ba0` | [`nt_packet_stats.c`](../../../../src/Develop/Units/net/nt_packet_stats.c) |
-| `nt_FormatPacketStats` | C source | RELOC | GOLDTL `0x00420bf0` | [`nt_FormatPacketStats.c`](../../../../src/Develop/Units/net/nt_FormatPacketStats.c) |
+| `nt_ResetPacketStats` | C source | RELOC | GOLDTL `0x00420b70` | [`net.c`](../../../../src/Develop/Units/net/net.c) |
+| `nt_RecordPacketStats` | C source | RELOC | GOLDTL `0x00420ba0` | [`net.c`](../../../../src/Develop/Units/net/net.c) |
+| `nt_FormatPacketStats` | C source | RELOC | GOLDTL `0x00420bf0` | [`net.c`](../../../../src/Develop/Units/net/net.c) |
 
 ## Notes
 

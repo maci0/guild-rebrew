@@ -251,7 +251,7 @@ stateDiagram-v2
 | `hst_CmdAmtstraegerInventarPlus` | C source | RELOC | GOLDTL `0x004b0a90` | [`hst_CmdAmtstraegerInventarPlus.c`](../../../../src/Develop/DieGildeAddOn/game/hst_CmdAmtstraegerInventarPlus.c) |
 | `hst_HandleGesetz` | C source | RELOC | GOLDTL `0x004b0b30` | [`hst_HandleGesetz.c`](../../../../src/Develop/DieGildeAddOn/game/hst_HandleGesetz.c) |
 | `hst_HandleGesetzRel` | C source | RELOC | GOLDTL `0x004b0c90` | [`hst_HandleGesetzRel.c`](../../../../src/Develop/DieGildeAddOn/game/hst_HandleGesetzRel.c) |
-| `cm_ParseChurchDebugArgument` | C source | RELOC | GOLDTL `0x004b0e80` | [`cm_ParseChurchDebugArgument.c`](../../../../src/Develop/DieGildeAddOn/command/cm_ParseChurchDebugArgument.c) |
+| `cm_ParseChurchDebugArgument` | C source | RELOC | GOLDTL `0x004b0e80` | [`cm_ParseChurchDebugArgument.c`](../../../../src/Develop/DieGildeAddOn/game/cm_ParseChurchDebugArgument.c) |
 | `hst_HandleAufruhr` | C source | RELOC | GOLDTL `0x004b1110` | [`hst_HandleAufruhr.c`](../../../../src/Develop/DieGildeAddOn/game/hst_HandleAufruhr.c) |
 | `hst_HandleGildensitzeBrach` | C source | RELOC | GOLDTL `0x004b11a0` | [`hst_HandleGildensitzeBrach.c`](../../../../src/Develop/DieGildeAddOn/game/hst_HandleGildensitzeBrach.c) |
 | `hst_AdjustMarketCategoryPrices` | C source | RELOC | GOLDTL `0x004b1320` | [`hst_AdjustMarketCategoryPrices.c`](../../../../src/Develop/DieGildeAddOn/game/hst_AdjustMarketCategoryPrices.c) |

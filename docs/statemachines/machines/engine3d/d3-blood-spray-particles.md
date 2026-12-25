@@ -38,9 +38,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Spraying | update | `!request && all_dead` | Finished | The last drop fell out of view and nobody asked for more: the spray is over. | `ret = 0`<br>returns `0` |  | `d3_UpdateBloodSprayParticles.c:80` |
+| 0 | Spraying | update | `!request && all_dead` | Finished | The last drop fell out of view and nobody asked for more: the spray is over. | `ret = 0`<br>returns `0` |  | `d3_tools.c:1782` |
 | 1 | Spraying | update | `request && many_free` | Spraying | Enough slots are free, so every free slot among the first burst-size slots is launched as a new drop with a random direction, and the request is cleared. | `request = 0`<br>`bursts++`<br>`ret = 1`<br>returns `1` |  | `d3_UpdateBloodSprayParticles.c:84` |
-| 2 | Spraying | update |  | Spraying | Drops are still flying, or a burst is requested but too few slots are free yet. The request stays pending. | `ret = 1`<br>returns `1` |  | `d3_UpdateBloodSprayParticles.c:114` |
+| 2 | Spraying | update |  | Spraying | Drops are still flying, or a burst is requested but too few slots are free yet. The request stays pending. | `ret = 1`<br>returns `1` |  | `d3_tools.c:1814` |
 
 ## Events
 
@@ -52,7 +52,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `request` | internal | bool | 1 |  | Mask 1 of f_20: a burst of drops is wanted. d3_SpawnBlutEffect sets it when it creates the effect (d3_SpawnBlutEffect.c:85) and the burst clears it. |
+| `request` | internal | bool | 1 |  | Mask 1 of f_20: a burst of drops is wanted. d3_SpawnBlutEffect sets it when it creates the effect (d3_tools.c:1848) and the burst clears it. |
 | `all_dead` | input | bool | 0 |  | No slot has its alive bit after this update. |
 | `many_free` | input | bool | 1 |  | More free slots than the burst size f_20 >> 1 (0x40 from every caller found). |
 | `bursts` | output | int | 0 |  | Bursts seeded. |
@@ -62,7 +62,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateBloodSprayParticles` | C source | RELOC | GOLDTL `0x00417870` | [`d3_UpdateBloodSprayParticles.c`](../../../../src/Develop/Units/d3/d3_UpdateBloodSprayParticles.c) |
+| `d3_UpdateBloodSprayParticles` | C source | RELOC | GOLDTL `0x00417870` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
 
 ## Notes
 

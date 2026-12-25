@@ -163,7 +163,7 @@
       "calls": [
         "srv_SeedRandom"
       ],
-      "src": "command.c:12646",
+      "src": "command.c:12644",
       "doc": "A player or the AI hires a worker. All machines use the same random seed so the same person appears."
     },
     {
@@ -173,7 +173,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "command.c:12649",
+      "src": "command.c:12647",
       "doc": "The workplace does not exist."
     },
     {
@@ -183,20 +183,20 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "command.c:12655",
+      "src": "command.c:12653",
       "doc": "A home was named and does not exist."
     },
     {
       "from": "resolve",
       "to": "citizen",
-      "src": "command.c:12664",
+      "src": "command.c:12662",
       "doc": "The workplace exists, and so does the home if one was named. Next the worker is chosen."
     },
     {
       "from": "citizen",
       "to": "tool",
       "guard": "reusable",
-      "src": "command.c:12683",
+      "src": "command.c:12681",
       "doc": "An existing unemployed townsman takes the job."
     },
     {
@@ -206,7 +206,7 @@
       "actions": [
         "ret = 2"
       ],
-      "src": "command.c:12681",
+      "src": "command.c:12679",
       "doc": "A new townsman was needed and could not be created."
     },
     {
@@ -215,7 +215,7 @@
       "calls": [
         "sim_CreateCitizen"
       ],
-      "src": "command.c:12665",
+      "src": "command.c:12663",
       "doc": "A new townsman is created for the job."
     },
     {
@@ -226,7 +226,7 @@
         "gm_AllocObjekt",
         "ch_UpdateHeldObjectAttachment"
       ],
-      "src": "command.c:12724",
+      "src": "command.c:12722",
       "doc": "The role is one of the six that carry a tool."
     },
     {
@@ -237,13 +237,13 @@
         "gm_SubObjekt",
         "ch_UpdateHeldObjectAttachment"
       ],
-      "src": "command.c:12731",
+      "src": "command.c:12729",
       "doc": "The job needs no tool, so the tool from the earlier job is taken from the worker."
     },
     {
       "from": "tool",
       "to": "keep",
-      "src": "command.c:12735",
+      "src": "command.c:12733",
       "doc": "The worker already has the right tool, or needs none and has none."
     },
     {
@@ -253,7 +253,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "command.c:12735",
+      "src": "command.c:12733",
       "doc": "The worker is bound to the workplace.",
       "calls": [
         "sim_PriorityUpdate",
@@ -267,7 +267,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "command.c:12735",
+      "src": "command.c:12733",
       "doc": "The worker is bound to the workplace.",
       "calls": [
         "sim_PriorityUpdate",
@@ -281,7 +281,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "command.c:12735",
+      "src": "command.c:12733",
       "doc": "The worker is bound to the workplace.",
       "calls": [
         "sim_PriorityUpdate",
@@ -292,28 +292,28 @@
       "from": "attached",
       "to": "idle",
       "event": "return",
-      "src": "command.c:12751",
+      "src": "command.c:12749",
       "doc": "The handler returns and the queue walker goes on to the next queued command."
     },
     {
       "from": "failed-create",
       "to": "idle",
       "event": "return",
-      "src": "command.c:12681",
+      "src": "command.c:12679",
       "doc": "The handler returns and the queue walker goes on to the next queued command."
     },
     {
       "from": "rejected",
       "to": "idle",
       "event": "return",
-      "src": "command.c:12649",
+      "src": "command.c:12647",
       "doc": "The handler returns and the queue walker goes on to the next queued command."
     }
   ],
   "notes": [
-    "Server twin cm_ExEmployWorker: command.c:13630-6748. It writes gm_NextObjectId and rand() into the packet first and has no scene work.",
-    "Client only: when the worker has no character instance yet, one is spawned at the residence or at the employer building (command.c:12693-12717).",
+    "Server twin cm_ExEmployWorker: command.c:13628-6748. It writes gm_NextObjectId and rand() into the packet first and has no scene work.",
+    "Client only: when the worker has no character instance yet, one is spawned at the residence or at the employer building (command.c:12691-12715).",
     "The packet field names in cm_employ_worker_cmd.h are partly misleading: 'player_id' is the employer building id and 'residence_id' the worker's home building.",
-    "Without a residence id the worker's current building is used as its home (command.c:12659)."
+    "Without a residence id the worker's current building is used as its home (command.c:12657)."
   ]
 }

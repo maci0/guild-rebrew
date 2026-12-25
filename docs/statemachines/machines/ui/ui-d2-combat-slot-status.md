@@ -50,12 +50,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Read slot state | call | `!haveSlot` | No banner | No combat slot could be found or created for this fighter, so there is nothing to report. |  |  | `d2_ShowCombatSlotStatus.c:29` |
-| 1 | Read slot state | call | `state == 1` | 1 Moving | The fighter is in slot state 1 and the matching one line status is shown. | `textId = 0x1174` | `d2_ShowStatusBanner` | `d2_ShowCombatSlotStatus.c:33` |
-| 2 | Read slot state | call | `state == 2` | 2 Attacking | The fighter is engaged with an opponent; the banner names both and the opponent is highlighted in red. | `textId = 0x1177` | `gm_LookupEntityRecordIn32SlotTable` `d3sm_3D2SuperMap` `d3_SetObjectColorRgb` `d2_ShowStatusBanner` | `d2_ShowCombatSlotStatus.c:37` |
-| 3 | Read slot state | call | `state == 3` | 3 Escaping | The fighter is in slot state 3 and the matching status line is shown. | `textId = 0x1175` | `d2_ShowStatusBanner` | `d2_ShowCombatSlotStatus.c:56` |
-| 4 | Read slot state | call | `state == 4` | 4 Conquering | The fighter is in slot state 4 and the matching status line is shown. | `textId = 0x117c` | `d2_ShowStatusBanner` | `d2_ShowCombatSlotStatus.c:60` |
-| 5 | Read slot state | call |  | No banner | The slot is in a state that has no banner text (0 or above 4). |  |  | `d2_ShowCombatSlotStatus.c:32` |
+| 0 | Read slot state | call | `!haveSlot` | No banner | No combat slot could be found or created for this fighter, so there is nothing to report. |  |  | `d2_ShowCombatSlotStatus.c:28` |
+| 1 | Read slot state | call | `state == 1` | 1 Moving | The fighter is in slot state 1 and the matching one line status is shown. | `textId = 0x1174` | `d2_ShowStatusBanner` | `d2_ShowCombatSlotStatus.c:32` |
+| 2 | Read slot state | call | `state == 2` | 2 Attacking | The fighter is engaged with an opponent; the banner names both and the opponent is highlighted in red. | `textId = 0x1177` | `gm_LookupEntityRecordIn32SlotTable` `d3sm_3D2SuperMap` `d3_SetObjectColorRgb` `d2_ShowStatusBanner` | `d2_ShowCombatSlotStatus.c:36` |
+| 3 | Read slot state | call | `state == 3` | 3 Escaping | The fighter is in slot state 3 and the matching status line is shown. | `textId = 0x1175` | `d2_ShowStatusBanner` | `d2_ShowCombatSlotStatus.c:55` |
+| 4 | Read slot state | call | `state == 4` | 4 Conquering | The fighter is in slot state 4 and the matching status line is shown. | `textId = 0x117c` | `d2_ShowStatusBanner` | `d2_ShowCombatSlotStatus.c:59` |
+| 5 | Read slot state | call |  | No banner | The slot is in a state that has no banner text (0 or above 4). |  |  | `d2_ShowCombatSlotStatus.c:31` |
 
 ## Events
 

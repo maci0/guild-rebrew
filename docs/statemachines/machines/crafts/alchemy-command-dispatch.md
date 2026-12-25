@@ -75,23 +75,23 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | command |  | Find alchemist | An alchemy command arrives from the command queue (sent by cm_RequestAhmCommand). | `status = 2`<br>`ret = 0` |  | `ahm_DispatchCommand.c:21` |
-| 1 | Find alchemist | automatic | `!entity` | -1 Character not found | No character has the id given in the command. | `ret = -1` |  | `ahm_DispatchCommand.c:27` |
-| 2 | Find alchemist | automatic | `!is_alchemist` | -2 Not an alchemist | The command is refused because there is no alchemy laboratory to act on. ahm_CheckFlag is false: the character is no alchemist or the laboratory has no record. | `ret = -2` |  | `ahm_DispatchCommand.c:30` |
-| 3 | Find alchemist | automatic |  | switch (tag) | The alchemist is valid. The command is routed by its tag. |  |  | `ahm_DispatchCommand.c:33` |
-| 4 | switch (tag) | automatic | `tag == 1` | ahm_SET_MATCHING_SLOT_VALUE | The tag reads ahm_SET_MATCHING_SLOT_VALUE (0x61535263). |  | `ahm_SetMatchingSlotValue` | `ahm_DispatchCommand.c:34` |
-| 5 | ahm_SET_MATCHING_SLOT_VALUE | automatic |  | 0 Handled | The handler returned. A nonzero result is reported to the sender as success (reply byte 1). | `status = handler_ok ? 1 : 2`<br>`ret = 0` |  | `ahm_DispatchCommand.c:57` |
-| 6 | switch (tag) | automatic | `tag == 2` | ahm_APPLY_COLOR_COMPONENT | The tag reads ahm_APPLY_COLOR_COMPONENT (0x61437353). |  | `ahm_ApplyColorComponent` | `ahm_DispatchCommand.c:37` |
-| 7 | ahm_APPLY_COLOR_COMPONENT | automatic |  | 0 Handled | The handler returned. A nonzero result is reported to the sender as success (reply byte 1). | `status = handler_ok ? 1 : 2`<br>`ret = 0` |  | `ahm_DispatchCommand.c:57` |
-| 8 | switch (tag) | automatic | `tag == 3` | ahm_FIRE | The tag reads ahm_FIRE (0x46697245). |  | `ahm_HandleFireCommand` | `ahm_DispatchCommand.c:40` |
-| 9 | ahm_FIRE | automatic |  | 0 Handled | The handler returned. A nonzero result is reported to the sender as success (reply byte 1). | `status = handler_ok ? 1 : 2`<br>`ret = 0` |  | `ahm_DispatchCommand.c:57` |
-| 10 | switch (tag) | automatic | `tag == 4` | ahm_ACCUMULATE_CLAMPED_VALUE | The tag reads ahm_ACCUMULATE_CLAMPED_VALUE (0x61536d53). |  | `ahm_AccumulateClampedValue` | `ahm_DispatchCommand.c:43` |
-| 11 | ahm_ACCUMULATE_CLAMPED_VALUE | automatic |  | 0 Handled | The handler returned. A nonzero result is reported to the sender as success (reply byte 1). | `status = handler_ok ? 1 : 2`<br>`ret = 0` |  | `ahm_DispatchCommand.c:57` |
-| 12 | switch (tag) | automatic | `tag == 5` | ahm_SLOT_CLEAR_MATCH | The tag reads ahm_SLOT_CLEAR_MATCH (0x61736452). |  | `ahm_SlotClearMatch` | `ahm_DispatchCommand.c:46` |
-| 13 | ahm_SLOT_CLEAR_MATCH | automatic |  | 0 Handled | The handler returned. A nonzero result is reported to the sender as success (reply byte 1). | `status = handler_ok ? 1 : 2`<br>`ret = 0` |  | `ahm_DispatchCommand.c:57` |
-| 14 | switch (tag) | automatic | `tag == 6` | ahm_ALLOCATE_ENTITY_SLOT | The tag reads ahm_ALLOCATE_ENTITY_SLOT (0x61616452). |  | `ahm_AllocateEntitySlot` | `ahm_DispatchCommand.c:49` |
-| 15 | ahm_ALLOCATE_ENTITY_SLOT | automatic |  | 0 Handled | The handler returned. A nonzero result is reported to the sender as success (reply byte 1). | `status = handler_ok ? 1 : 2`<br>`ret = 0` |  | `ahm_DispatchCommand.c:57` |
-| 16 | switch (tag) | automatic |  | -3 Unknown tag | The four character tag is none of the six alchemy commands, so nothing is done. | `ret = -3` |  | `ahm_DispatchCommand.c:53` |
+| 0 | any state | command |  | Find alchemist | An alchemy command arrives from the command queue (sent by cm_RequestAhmCommand). | `status = 2`<br>`ret = 0` |  | `command.c:15220` |
+| 1 | Find alchemist | automatic | `!entity` | -1 Character not found | No character has the id given in the command. | `ret = -1` |  | `command.c:15226` |
+| 2 | Find alchemist | automatic | `!is_alchemist` | -2 Not an alchemist | The command is refused because there is no alchemy laboratory to act on. ahm_CheckFlag is false: the character is no alchemist or the laboratory has no record. | `ret = -2` |  | `command.c:15229` |
+| 3 | Find alchemist | automatic |  | switch (tag) | The alchemist is valid. The command is routed by its tag. |  |  | `command.c:15232` |
+| 4 | switch (tag) | automatic | `tag == 1` | ahm_SET_MATCHING_SLOT_VALUE | The tag reads ahm_SET_MATCHING_SLOT_VALUE (0x61535263). |  | `ahm_SetMatchingSlotValue` | `command.c:15233` |
+| 5 | ahm_SET_MATCHING_SLOT_VALUE | automatic |  | 0 Handled | The handler returned. A nonzero result is reported to the sender as success (reply byte 1). | `status = handler_ok ? 1 : 2`<br>`ret = 0` |  | `command.c:15256` |
+| 6 | switch (tag) | automatic | `tag == 2` | ahm_APPLY_COLOR_COMPONENT | The tag reads ahm_APPLY_COLOR_COMPONENT (0x61437353). |  | `ahm_ApplyColorComponent` | `command.c:15236` |
+| 7 | ahm_APPLY_COLOR_COMPONENT | automatic |  | 0 Handled | The handler returned. A nonzero result is reported to the sender as success (reply byte 1). | `status = handler_ok ? 1 : 2`<br>`ret = 0` |  | `command.c:15256` |
+| 8 | switch (tag) | automatic | `tag == 3` | ahm_FIRE | The tag reads ahm_FIRE (0x46697245). |  | `ahm_HandleFireCommand` | `command.c:15239` |
+| 9 | ahm_FIRE | automatic |  | 0 Handled | The handler returned. A nonzero result is reported to the sender as success (reply byte 1). | `status = handler_ok ? 1 : 2`<br>`ret = 0` |  | `command.c:15256` |
+| 10 | switch (tag) | automatic | `tag == 4` | ahm_ACCUMULATE_CLAMPED_VALUE | The tag reads ahm_ACCUMULATE_CLAMPED_VALUE (0x61536d53). |  | `ahm_AccumulateClampedValue` | `command.c:15242` |
+| 11 | ahm_ACCUMULATE_CLAMPED_VALUE | automatic |  | 0 Handled | The handler returned. A nonzero result is reported to the sender as success (reply byte 1). | `status = handler_ok ? 1 : 2`<br>`ret = 0` |  | `command.c:15256` |
+| 12 | switch (tag) | automatic | `tag == 5` | ahm_SLOT_CLEAR_MATCH | The tag reads ahm_SLOT_CLEAR_MATCH (0x61736452). |  | `ahm_SlotClearMatch` | `command.c:15245` |
+| 13 | ahm_SLOT_CLEAR_MATCH | automatic |  | 0 Handled | The handler returned. A nonzero result is reported to the sender as success (reply byte 1). | `status = handler_ok ? 1 : 2`<br>`ret = 0` |  | `command.c:15256` |
+| 14 | switch (tag) | automatic | `tag == 6` | ahm_ALLOCATE_ENTITY_SLOT | The tag reads ahm_ALLOCATE_ENTITY_SLOT (0x61616452). |  | `ahm_AllocateEntitySlot` | `command.c:15248` |
+| 15 | ahm_ALLOCATE_ENTITY_SLOT | automatic |  | 0 Handled | The handler returned. A nonzero result is reported to the sender as success (reply byte 1). | `status = handler_ok ? 1 : 2`<br>`ret = 0` |  | `command.c:15256` |
+| 16 | switch (tag) | automatic |  | -3 Unknown tag | The four character tag is none of the six alchemy commands, so nothing is done. | `ret = -3` |  | `command.c:15252` |
 
 ## Events
 
@@ -114,11 +114,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ahm_DispatchCommand` | C source | RELOC | GOLDTL `0x004cdb90` | [`ahm_DispatchCommand.c`](../../../../src/Develop/DieGildeAddOn/game/ahm_DispatchCommand.c) |
-| `ahm_SetMatchingSlotValue` | C source | EXACT | GOLDTL `0x004eeb10` | [`ahm_SetMatchingSlotValue.c`](../../../../src/Develop/DieGildeAddOn/game/ahm_SetMatchingSlotValue.c) |
+| `ahm_DispatchCommand` | C source | RELOC | GOLDTL `0x004cdb90` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `ahm_SetMatchingSlotValue` | C source | EXACT | GOLDTL `0x004eeb10` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
 | `ahm_ApplyColorComponent` | C source | RELOC | GOLDTL `0x004ee790` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
-| `ahm_HandleFireCommand` | C source | RELOC | GOLDTL `0x004eec60` | [`ahm_HandleFireCommand.c`](../../../../src/Develop/DieGildeAddOn/game/ahm_HandleFireCommand.c) |
-| `ahm_AccumulateClampedValue` | C source | RELOC | GOLDTL `0x004eebb0` | [`ahm_AccumulateClampedValue.c`](../../../../src/Develop/DieGildeAddOn/game/ahm_AccumulateClampedValue.c) |
+| `ahm_HandleFireCommand` | C source | RELOC | GOLDTL `0x004eec60` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
+| `ahm_AccumulateClampedValue` | C source | RELOC | GOLDTL `0x004eebb0` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
 | `ahm_SlotClearMatch` | C source | RELOC | GOLDTL `0x004ee9c0` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
 | `ahm_AllocateEntitySlot` | C source | RELOC | GOLDTL `0x004ee8c0` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
 | `AHM_COMMAND_TAG` | C source | UNKNOWN |  | [`alchemy_command_tags.h`](../../../../src/Develop/DieGildeAddOn/game/alchemy_command_tags.h) |

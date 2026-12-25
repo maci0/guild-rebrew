@@ -45,7 +45,7 @@ stateDiagram-v2
 | Create room object |  | normal | The room itself is created as an object inside the building. |  |
 | Create following components |  | normal | Finds the room's own id in the prototype component list. Each later word with bit 0x8000 becomes an object inside the room. The walk stops at a 0 word or at the next kind 2 or 6 component. |  |
 | Set storage limits |  | normal | Object 0x2a in the room: +6 = building id, amount 2, limit bytes +0x1c and +0x1d from prototype bytes +0x23d and +0x23e with a minimum of 2, or +0x1c = prototype +0x23f when the first two are 0. Kind 6 object 0x116: +6 = room id, amount 2, same sources with a minimum of 6. |  |
-| Fill market stall |  | normal | Object 0x116 gets limits 0xc and 0 and amount 3. A missing 0x116 reports 'ob_LAGERFLAECHE_ALLGEMEIN is missing in ob_MARKTSTAND!'. A 0xff container is created and, for every market slot of the active town whose stall id (+0x3c) is this room type and whose available flag (+4) is set, the product of the matching gm_ProducerInitDataTable row is created in it. At most 0x10 products, beyond that the servers log 'Too many objects in Marktstand'. |  |
+| Fill market stall |  | normal | Object 0x116 gets limits 0xc and 0 and amount 3. A missing 0x116 reports 'ob_LAGERFLAECHE_ALLGEMEIN is missing in ob_MARKTSTAND!'. A 0xff container is created and, for every market slot of the active town whose stall id (+0x3c) is this room type and whose available flag (+4) is set, the product of the matching gm_MarketDefaults row is created in it. At most 0x10 products, beyond that the servers log 'Too many objects in Marktstand'. |  |
 | Room returned |  | final | The room exists with its furnishings and storage limits. |  |
 | Null returned |  | final | No room was created because tables are missing or the object table is nearly full. |  |
 
@@ -53,13 +53,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Check tables and space | step | `!has_tables \|\| !has_space` | Null returned | Not enough room in the object table, or no tables: the room is not created. | `ret = 0` |  | `spiel.c:3854` |
-| 1 | Check tables and space | step |  | Create room object | The tables are loaded and enough object records are free, so the room can be built. |  |  | `spiel.c:3854` |
-| 2 | Create room object | step |  | Create following components | The room object now hangs in the building. |  | `gm_AllocObjekt` | `spiel.c:3861` |
-| 3 | Create following components | step |  | Set storage limits | Everything the prototype lists after this room, up to the next room, has been placed inside it. |  | `gm_AllocObjekt` | `spiel.c:3882` |
-| 4 | Set storage limits | step | `is_stall` | Fill market stall | The room is a market stall (Marktstand), which needs goods to sell. |  | `gm_ff_Objekt` | `spiel.c:3928` |
-| 5 | Set storage limits | step | `!is_stall` | Room returned | An ordinary room is complete once its production store and general storage have their slot limits. | `ret = 1` | `gm_ff_Objekt` | `spiel.c:3928` |
-| 6 | Fill market stall | step |  | Room returned | The stall offers every product of its kind that is currently available in the town. | `ret = 1` | `gm_ff_Objekt` `gm_AllocObjekt` `ReportMessage` | `spiel.c:3948` |
+| 0 | Check tables and space | step | `!has_tables \|\| !has_space` | Null returned | Not enough room in the object table, or no tables: the room is not created. | `ret = 0` |  | `spiel.c:6344` |
+| 1 | Check tables and space | step |  | Create room object | The tables are loaded and enough object records are free, so the room can be built. |  |  | `spiel.c:6344` |
+| 2 | Create room object | step |  | Create following components | The room object now hangs in the building. |  | `gm_AllocObjekt` | `spiel.c:6351` |
+| 3 | Create following components | step |  | Set storage limits | Everything the prototype lists after this room, up to the next room, has been placed inside it. |  | `gm_AllocObjekt` | `spiel.c:6372` |
+| 4 | Set storage limits | step | `is_stall` | Fill market stall | The room is a market stall (Marktstand), which needs goods to sell. |  | `gm_ff_Objekt` | `spiel.c:6418` |
+| 5 | Set storage limits | step | `!is_stall` | Room returned | An ordinary room is complete once its production store and general storage have their slot limits. | `ret = 1` | `gm_ff_Objekt` | `spiel.c:6418` |
+| 6 | Fill market stall | step |  | Room returned | The stall offers every product of its kind that is currently available in the town. | `ret = 1` | `gm_ff_Objekt` `gm_AllocObjekt` `ReportMessage` | `spiel.c:6438` |
 
 ## Events
 
@@ -84,4 +84,4 @@ stateDiagram-v2
 
 ## Notes
 
-- The result of the first gm_AllocObjekt is used without a null test (spiel.c:3894).
+- The result of the first gm_AllocObjekt is used without a null test (spiel.c:6384).

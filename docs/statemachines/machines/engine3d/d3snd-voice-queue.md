@@ -87,7 +87,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3snd_UpdateVoiceQueue` | C source | RELOC | GOLDTL `0x004c0b40` | [`d3snd_UpdateVoiceQueue.c`](../../../../src/Develop/Units/d3/d3snd_UpdateVoiceQueue.c) |
+| `d3snd_UpdateVoiceQueue` | C source | RELOC | GOLDTL `0x004c0b40` | [`d3snd_UpdateVoiceQueue.c`](../../../../src/Develop/DieGildeAddOn/game/d3snd_UpdateVoiceQueue.c) |
 
 ## Notes
 

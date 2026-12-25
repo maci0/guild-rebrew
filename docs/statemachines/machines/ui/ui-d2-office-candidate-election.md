@@ -50,14 +50,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Prechecks | A council session asks the local player to vote for an office candidate. | `chosen = -2`<br>`close_requested = 0` |  | `d2_RunOfficeCandidateElection.c:54` |
-| 1 | Prechecks | automatic | `!slot_found` | Returned -1 | The office slot for the given key does not exist, so there is nothing to vote on. | `chosen = -1` |  | `d2_RunOfficeCandidateElection.c:55` |
-| 2 | Prechecks | automatic | `!template_found` | Returned -1 | The role of the office has no template entry, so the vote cannot be described. | `chosen = -1` |  | `d2_RunOfficeCandidateElection.c:58` |
-| 3 | Prechecks | automatic | `candidates == 0` | Returned -1 | None of the four candidate ids belongs to a living entity. | `chosen = -1` |  | `d2_RunOfficeCandidateElection.c:74` |
-| 4 | Prechecks | automatic |  | Countdown prompt | Headline text 0x12dc when fewer than two holders qualify (amt_CollectOfficeCandidates looks at no more than two office slots of the kind named in the role template and counts the holders for whom this office is the next step), 0x12dd otherwise. d2_DialogButtonAction is reset to -1. | `chosen = 4` | `amt_CollectOfficeCandidates` `ai_SelectOfficeCandidate` `d2_LoadForm` `d2_CenterForm` `d2_SetForm` `io_AppendText` `d2_GetWindowListItem` `d2_AddWindowValueGauge` `d2_UpdateProgressBar` | `d2_RunOfficeCandidateElection.c:78` |
-| 5 | Countdown prompt | timeout |  | Countdown prompt | The countdown ran out before the player clicked. The vote the AI computed for the player is used. | `close_requested = 1` |  | `d2_RunOfficeCandidateElection.c:112` |
-| 6 | Countdown prompt | pick | `picked < candidates` | Countdown prompt | The result becomes the entity id of the clicked candidate (record +4). | `chosen = picked`<br>`close_requested = 1` |  | `d2_RunOfficeCandidateElection.c:117` |
-| 7 | Countdown prompt | frame | `close_requested` | Closed | The prompt window is removed and the session continues. |  | `d2_DestroyForm` | `d2_RunOfficeCandidateElection.c:126` |
+| 0 | Not running | enter |  | Prechecks | A council session asks the local player to vote for an office candidate. | `chosen = -2`<br>`close_requested = 0` |  | `cut_ShowSessionDialog.c:44` |
+| 1 | Prechecks | automatic | `!slot_found` | Returned -1 | The office slot for the given key does not exist, so there is nothing to vote on. | `chosen = -1` |  | `cut_ShowSessionDialog.c:45` |
+| 2 | Prechecks | automatic | `!template_found` | Returned -1 | The role of the office has no template entry, so the vote cannot be described. | `chosen = -1` |  | `cut_ShowSessionDialog.c:48` |
+| 3 | Prechecks | automatic | `candidates == 0` | Returned -1 | None of the four candidate ids belongs to a living entity. | `chosen = -1` |  | `cut_ShowSessionDialog.c:63` |
+| 4 | Prechecks | automatic |  | Countdown prompt | Headline text 0x12dc when fewer than two holders qualify (amt_CollectOfficeCandidates looks at no more than two office slots of the kind named in the role template and counts the holders for whom this office is the next step), 0x12dd otherwise. d2_DialogButtonAction is reset to -1. | `chosen = 4` | `amt_CollectOfficeCandidates` `ai_SelectOfficeCandidate` `d2_LoadForm` `d2_CenterForm` `d2_SetForm` `io_AppendText` `d2_GetWindowListItem` `d2_AddWindowValueGauge` `d2_UpdateProgressBar` | `cut_ShowSessionDialog.c:66` |
+| 5 | Countdown prompt | timeout |  | Countdown prompt | The countdown ran out before the player clicked. The vote the AI computed for the player is used. | `close_requested = 1` |  | `cut_ShowSessionDialog.c:87` |
+| 6 | Countdown prompt | pick | `picked < candidates` | Countdown prompt | The result becomes the entity id of the clicked candidate (record +4). | `chosen = picked`<br>`close_requested = 1` |  | `cut_ShowSessionDialog.c:92` |
+| 7 | Countdown prompt | frame | `close_requested` | Closed | The prompt window is removed and the session continues. |  | `d2_DestroyForm` | `cut_ShowSessionDialog.c:100` |
 
 ## Events
 
@@ -83,7 +83,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_ShowSessionDialog` | C source | RELOC | GOLD `0x004dab50` | [`d2_RunOfficeCandidateElection.c`](../../../../src/Develop/Units/d2.v1/d2_RunOfficeCandidateElection.c) |
+| `cut_ShowSessionDialog` | C source | RELOC | GOLD `0x004dab50` | [`cut_ShowSessionDialog.c`](../../../../src/Develop/DieGildeAddOn/game/cut_ShowSessionDialog.c) |
 
 ## Notes
 

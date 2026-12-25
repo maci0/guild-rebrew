@@ -169,7 +169,7 @@
         "f28 = year - 1"
       ],
       "doc": "The object is of type 0x12c and gets its empty selections and year stamp.",
-      "src": "spiel.c:3625"
+      "src": "spiel.c:3621"
     },
     {
       "from": "entry",
@@ -183,7 +183,7 @@
         "f28 = -1"
       ],
       "doc": "The object is of type 0x12d and gets its empty selections.",
-      "src": "spiel.c:3631"
+      "src": "spiel.c:3627"
     },
     {
       "from": "entry",
@@ -194,7 +194,7 @@
         "f1c = 6"
       ],
       "doc": "The object is of type 0xb8 and starts with the value 6 in its first data byte (+0x1c). The meaning is unknown.",
-      "src": "spiel.c:3637"
+      "src": "spiel.c:3633"
     },
     {
       "from": "entry",
@@ -211,7 +211,7 @@
         "gm_AllocObjekt"
       ],
       "doc": "The object is a cart (Karren). It is tied to its building and gets a load object and, on clients, a visible model.",
-      "src": "spiel.c:3640"
+      "src": "spiel.c:3636"
     },
     {
       "from": "entry",
@@ -222,7 +222,7 @@
         "f20 = 0xf"
       ],
       "doc": "The object is of type 0x15e or 0x160.",
-      "src": "spiel.c:3784"
+      "src": "spiel.c:3780"
     },
     {
       "from": "entry",
@@ -233,7 +233,7 @@
         "f20 = 6"
       ],
       "doc": "The object is of type 0x174 or 0x176.",
-      "src": "spiel.c:3788"
+      "src": "spiel.c:3784"
     },
     {
       "from": "entry",
@@ -245,62 +245,62 @@
         "f20 = 0"
       ],
       "doc": "The object is of type 0x24b, 0x256 or 0x266.",
-      "src": "spiel.c:3792"
+      "src": "spiel.c:3788"
     },
     {
       "from": "entry",
       "to": "c-default",
       "event": "dispatch",
       "doc": "No special setup for this type.",
-      "src": "spiel.c:3798"
+      "src": "spiel.c:3794"
     },
     {
       "from": "c-12c",
       "to": "kind-check",
       "doc": "The case is finished and control leaves the switch.",
-      "src": "spiel.c:3630"
+      "src": "spiel.c:3626"
     },
     {
       "from": "c-12d",
       "to": "kind-check",
       "doc": "The case is finished and control leaves the switch.",
-      "src": "spiel.c:3636"
+      "src": "spiel.c:3632"
     },
     {
       "from": "c-b8",
       "to": "kind-check",
       "doc": "The case is finished and control leaves the switch.",
-      "src": "spiel.c:3639"
+      "src": "spiel.c:3635"
     },
     {
       "from": "c-cart",
       "to": "kind-check",
       "doc": "The case is finished and control leaves the switch.",
-      "src": "spiel.c:3783"
+      "src": "spiel.c:3779"
     },
     {
       "from": "c-15e",
       "to": "kind-check",
       "doc": "The case is finished and control leaves the switch.",
-      "src": "spiel.c:3787"
+      "src": "spiel.c:3783"
     },
     {
       "from": "c-174",
       "to": "kind-check",
       "doc": "The case is finished and control leaves the switch.",
-      "src": "spiel.c:3791"
+      "src": "spiel.c:3787"
     },
     {
       "from": "c-24b",
       "to": "kind-check",
       "doc": "The case is finished and control leaves the switch.",
-      "src": "spiel.c:3797"
+      "src": "spiel.c:3793"
     },
     {
       "from": "c-default",
       "to": "kind-check",
       "doc": "The case is finished and control leaves the switch.",
-      "src": "spiel.c:3799"
+      "src": "spiel.c:3795"
     },
     {
       "from": "kind-check",
@@ -310,13 +310,13 @@
         "f1c = 0"
       ],
       "doc": "Objects of kind 0x17, 0x20 and 0x25 always start with a zero first data field, overriding the switch. Kinds 0x17 and 0x25 are the ones the storage code counts as products.",
-      "src": "spiel.c:3802"
+      "src": "spiel.c:3798"
     },
     {
       "from": "kind-check",
       "to": "done",
       "doc": "Other kinds keep what the switch set.",
-      "src": "spiel.c:3805"
+      "src": "spiel.c:3801"
     }
   ],
   "notes": [

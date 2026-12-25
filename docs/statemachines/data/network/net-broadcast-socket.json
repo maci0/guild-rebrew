@@ -97,7 +97,7 @@
         "bind"
       ],
       "doc": "The hosting client prepares to announce game data on the local network.",
-      "src": "nt_InitBroadcastSocket.c:41"
+      "src": "nt_InitBroadcastSocket.c:43"
     },
     {
       "from": "closed",
@@ -108,14 +108,14 @@
         "FormatMessageA"
       ],
       "doc": "No socket could be created. The system error text is fetched and dropped.",
-      "src": "nt_InitBroadcastSocket.c:42"
+      "src": "nt_InitBroadcastSocket.c:44"
     },
     {
       "from": "open",
       "to": "open",
       "event": "init",
       "doc": "The socket already exists, so a second call changes nothing.",
-      "src": "nt_InitBroadcastSocket.c:37"
+      "src": "nt_InitBroadcastSocket.c:39"
     },
     {
       "from": "open",

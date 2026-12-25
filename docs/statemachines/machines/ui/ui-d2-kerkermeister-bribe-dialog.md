@@ -51,15 +51,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Prechecks | The player chose to bribe the jailer. | `sent = 0`<br>`msgbox = 0`<br>`close_requested = 0` |  | `d2_RunKerkermeisterBribeDialog.c:70` |
-| 1 | Prechecks | automatic | `!office_found` | Rejected | The town has no jailer office (type 0x11), so there is nobody to bribe and nothing is shown. |  |  | `d2_RunKerkermeisterBribeDialog.c:71` |
-| 2 | Prechecks | automatic | `!holder_found` | Rejected | The jailer office is vacant. A message box tells the player and the attempt ends. | `msgbox = 1` | `d2_ShowModalMessageBox` `d3_EndCameraAndUiMode` | `d2_RunKerkermeisterBribeDialog.c:75` |
-| 3 | Prechecks | automatic | `already_running` | Rejected | The player already has a bribe action (type 0x39) under way. A message box with text 0x19b6 names the jailer and the attempt ends. | `msgbox = 2` | `d2_ShowModalMessageBox` `d3_EndCameraAndUiMode` | `d2_RunKerkermeisterBribeDialog.c:81` |
-| 4 | Prechecks | automatic |  | Dialog loop | All checks passed. The bribe form opens with an amount slider that runs from 0x96 units up to the player's money in units and starts at 0xfa (d2_SetElementValue stores minimum, maximum, then current value). |  | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `io_AppendText` `d2_SetElementValue` | `d2_RunKerkermeisterBribeDialog.c:85` |
-| 5 | Dialog loop | right-click |  | Dialog loop | The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame. | `close_requested = 1` |  | `d2_RunKerkermeisterBribeDialog.c:96` |
-| 6 | Dialog loop | confirm |  | Dialog loop | The player confirms the bribe. The chosen amount is moved to the jailer and a bribe action (type 0x39) is sent to the server. | `sent = 1`<br>`close_requested = 1` | `cm_SendLogAction` `cm_RequestMoveCredits` `cm_SendCopyEntityData` `cm_SendTraceEnd` | `d2_RunKerkermeisterBribeDialog.c:99` |
-| 7 | Dialog loop | frame | `close_requested` | Closed | The frame loop sees the close request and ends. The form is removed and the player is back in the game view. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunKerkermeisterBribeDialog.c:118` |
-| 8 | Dialog loop | frame |  | Dialog loop | A frame passes with no close request. The dialog stays on screen. |  |  | `d2_RunKerkermeisterBribeDialog.c:118` |
+| 0 | Not running | enter |  | Prechecks | The player chose to bribe the jailer. | `sent = 0`<br>`msgbox = 0`<br>`close_requested = 0` |  | `d2_RunKerkermeisterBribeDialog.c:68` |
+| 1 | Prechecks | automatic | `!office_found` | Rejected | The town has no jailer office (type 0x11), so there is nobody to bribe and nothing is shown. |  |  | `d2_RunKerkermeisterBribeDialog.c:69` |
+| 2 | Prechecks | automatic | `!holder_found` | Rejected | The jailer office is vacant. A message box tells the player and the attempt ends. | `msgbox = 1` | `d2_ShowModalMessageBox` `d3_EndCameraAndUiMode` | `d2_RunKerkermeisterBribeDialog.c:73` |
+| 3 | Prechecks | automatic | `already_running` | Rejected | The player already has a bribe action (type 0x39) under way. A message box with text 0x19b6 names the jailer and the attempt ends. | `msgbox = 2` | `d2_ShowModalMessageBox` `d3_EndCameraAndUiMode` | `d2_RunKerkermeisterBribeDialog.c:79` |
+| 4 | Prechecks | automatic |  | Dialog loop | All checks passed. The bribe form opens with an amount slider that runs from 0x96 units up to the player's money in units and starts at 0xfa (d2_SetElementValue stores minimum, maximum, then current value). |  | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `io_AppendText` `d2_SetElementValue` | `d2_RunKerkermeisterBribeDialog.c:83` |
+| 5 | Dialog loop | right-click |  | Dialog loop | The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame. | `close_requested = 1` |  | `d2_RunKerkermeisterBribeDialog.c:94` |
+| 6 | Dialog loop | confirm |  | Dialog loop | The player confirms the bribe. The chosen amount is moved to the jailer and a bribe action (type 0x39) is sent to the server. | `sent = 1`<br>`close_requested = 1` | `cm_SendLogAction` `cm_RequestMoveCredits` `cm_SendCopyEntityData` `cm_SendTraceEnd` | `d2_RunKerkermeisterBribeDialog.c:97` |
+| 7 | Dialog loop | frame | `close_requested` | Closed | The frame loop sees the close request and ends. The form is removed and the player is back in the game view. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunKerkermeisterBribeDialog.c:116` |
+| 8 | Dialog loop | frame |  | Dialog loop | A frame passes with no close request. The dialog stays on screen. |  |  | `d2_RunKerkermeisterBribeDialog.c:116` |
 
 ## Events
 
@@ -79,7 +79,7 @@ stateDiagram-v2
 | `already_running` | input | bool | 0 |  | he_StartHandlungSearch(2, 0, 0x39, 2, local slot) found an action of type 0x39 by this player. |
 | `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. |
 | `sent` | output | bool | 0 |  | The bribe packet and credit move were sent. |
-| `msgbox` | output | int | 0 | 0 = none, 1 = g_14ab9f4 text, 2 = text 0x19b6 | Message box shown by a failed precheck. |
+| `msgbox` | output | int | 0 | 0 = none, 1 = txt_TextEntries[0x19b5] text, 2 = text 0x19b6 | Message box shown by a failed precheck. |
 
 ## Sources
 

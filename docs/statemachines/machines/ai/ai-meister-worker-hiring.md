@@ -82,6 +82,6 @@ stateDiagram-v2
 
 ## Notes
 
-- GOLD 0x00487b30 is NEAR_MATCHING; GOLDTL 0x00487000 and GOLDDETL 0x00475fb0 are RELOC, so the C is the evidence for the TL clients.
+- GOLD 0x00487b30, GOLDTL 0x00487000 and GOLDDETL 0x00475fb0; the C is the evidence.
 - The random test 'roll < (0x12 - staff) * 2' returns early, so with few workers the master skips more often, not less. The transition doc states the test as coded; the direction looks inverted but is in the matched code.
 - An empty workshop (staff == 0) skips the budget and random tests and hires at once.

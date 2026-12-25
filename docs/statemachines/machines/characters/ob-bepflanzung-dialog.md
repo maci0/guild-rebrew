@@ -4,7 +4,7 @@ Generated from [`data/characters/ob-bepflanzung-dialog.json`](../../data/charact
 
 [Atlas](../../README.md) / [characters](README.md) / [All systems of the game](../app/game-systems.md) / [Characters overview](characters-overview.md)
 
-ob_HandleBepflanzung is the modal loop for planting on a building's plot (Bepflanzung = planting). It opens the plant bar, shows a preview object under the cursor, colors it red where planting is not allowed, sends a plant command on a left click and runs until the frame loop reports the dialog as closed. Verified against the native body because the C body is NEAR_MATCHING.
+ob_HandleBepflanzung is the modal loop for planting on a building's plot (Bepflanzung = planting). It opens the plant bar, shows a preview object under the cursor, colors it red where planting is not allowed, sends a plant command on a left click and runs until the frame loop reports the dialog as closed. Verified against the native body.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ob-bepflanzung-dialog)
 

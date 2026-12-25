@@ -92,8 +92,8 @@ stateDiagram-v2
 | --- | --- | --- |
 | `open` | d2_RunChooseCityDialog(unused, network) | The game calls this function. |
 | `click-city` | Left click on a city marker (object name starts with the stadt prefix) | The player clicks this control of the dialog. |
-| `click-ok` | First row button (text g_14b5e50) | The player presses the OK entry. |
-| `click-opponents` | Second row button (text g_14b5e54) | The player clicks this control of the dialog. |
+| `click-ok` | First row button (text txt_TextEntries[0x42cc]) | The player presses the OK entry. |
+| `click-opponents` | Second row button (text txt_TextEntries[0x42cd]) | The player clicks this control of the dialog. |
 | `key-enter` | Enter (scancode 0x1c) | The player presses Enter. |
 | `key-esc` | Esc (scancode 1) | The player presses Esc. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the usual way to dismiss a dialog. |
@@ -125,7 +125,7 @@ stateDiagram-v2
 
 ## Notes
 
-- The C body has status NEAR_MATCHING (GOLD: SIZE_MISMATCH). The transitions were read from GoldTL 0x0053ed60 and agree with the C body unless a note says otherwise.
+- The transitions were read from GoldTL 0x0053ed60 and agree with the C body unless a note says otherwise.
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
 - The load part before 0x0053f1a0 was checked against the C body only by its call order; its src refs use the function address.
 - After the opponents dialog returns, the code tests the button action and current element again (0x0053f34a), so a click that ended that dialog can count as the first row button. The model returns to browsing.

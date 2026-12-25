@@ -44,13 +44,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Next entry pending | advance | `found && !is_last` | Next entry pending | The pending person becomes the current one and the next list entry becomes pending. |  |  | `gm_AdvanceHistoricalEntry.c:20` |
-| 1 | Next entry pending | advance | `found && is_last` | List exhausted | The last person of the list becomes the current one. Nothing is pending any more. |  |  | `gm_AdvanceHistoricalEntry.c:23` |
-| 2 | Next entry pending | advance |  | Next entry pending | The pending id is not in the list, so nothing changes. |  |  | `gm_AdvanceHistoricalEntry.c:16` |
-| 3 | List exhausted | advance |  | List exhausted | With pending id -1 no entry matches and the cursor stays where it is. |  |  | `gm_AdvanceHistoricalEntry.c:16` |
+| 0 | Next entry pending | advance | `found && !is_last` | Next entry pending | The pending person becomes the current one and the next list entry becomes pending. |  |  | `gm_AdvanceHistoricalEntry.c:22` |
+| 1 | Next entry pending | advance | `found && is_last` | List exhausted | The last person of the list becomes the current one. Nothing is pending any more. |  |  | `gm_AdvanceHistoricalEntry.c:25` |
+| 2 | Next entry pending | advance |  | Next entry pending | The pending id is not in the list, so nothing changes. |  |  | `gm_AdvanceHistoricalEntry.c:18` |
+| 3 | List exhausted | advance |  | List exhausted | With pending id -1 no entry matches and the cursor stays where it is. |  |  | `gm_AdvanceHistoricalEntry.c:18` |
 | 4 | any state | reset |  | Next entry pending | The first historical person of each list becomes pending; nobody is current yet after the table load. |  |  | `gm_historical_table.c:27` |
-| 5 | any state | load-save | `saved_pending` | Next entry pending | The savegame continues the list where it stopped. |  |  | `ls_LoadHighOfficeTargets.c:15` |
-| 6 | any state | load-save |  | List exhausted | The savegame holds -1 as pending id or could not be read, so no further historical person appears. |  |  | `ls_LoadHighOfficeTargets.c:11` |
+| 5 | any state | load-save | `saved_pending` | Next entry pending | The savegame continues the list where it stopped. |  |  | `ls_LoadHighOfficeTargets.c:16` |
+| 6 | any state | load-save |  | List exhausted | The savegame holds -1 as pending id or could not be read, so no further historical person appears. |  |  | `ls_LoadHighOfficeTargets.c:12` |
 | 7 | any state | load-failed |  | List exhausted | The historical list file could not be loaded at start-up. gm_LoadHistoricalTable has already set every id to -1 and leaves them there. |  |  | `gm_historical_table.c:25` |
 | 8 | any state | free |  | List exhausted | The lists are gone, so the cursor is cleared. |  |  | `gm_FreeHistoricalTable.c:30` |
 
@@ -80,7 +80,7 @@ stateDiagram-v2
 | `gm_AdvanceRulerHistoricalEntry` | C source | RELOC | GOLDTL `0x004adf80` | [`gm_AdvanceRulerHistoricalEntry.c`](../../../../src/Develop/DieGildeAddOn/game/gm_AdvanceRulerHistoricalEntry.c) |
 | `gm_LoadHistoricalTable` | C source | RELOC | GOLDTL `0x004acbb0` | [`gm_historical_table.c`](../../../../src/Develop/DieGildeAddOn/game/gm_historical_table.c) |
 | `gm_ResetHistoricalCursors` | C source | RELOC | GOLDTL `0x004acee0` | [`gm_historical_table.c`](../../../../src/Develop/DieGildeAddOn/game/gm_historical_table.c) |
-| `ls_LoadHighOfficeTargets` | C source | RELOC | GOLDTL `0x004adba0` | [`ls_LoadHighOfficeTargets.c`](../../../../src/Develop/DieGildeAddOn/loadsave/ls_LoadHighOfficeTargets.c) |
+| `ls_LoadHighOfficeTargets` | C source | RELOC | GOLDTL `0x004adba0` | [`ls_LoadHighOfficeTargets.c`](../../../../src/Develop/DieGildeAddOn/game/ls_LoadHighOfficeTargets.c) |
 | `gm_FreeHistoricalTable` | C source | RELOC | GOLDTL `0x004acf00` | [`gm_FreeHistoricalTable.c`](../../../../src/Develop/DieGildeAddOn/game/gm_FreeHistoricalTable.c) |
 
 ## Notes

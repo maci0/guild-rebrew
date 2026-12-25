@@ -65,22 +65,22 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not created | step | `ok` | DirectInput object created | The DirectInput interface is available. |  |  | `io_InitDirectInputMouse.c:73` |
-| 1 | Not created | step |  | Setup failed | DirectInput could not be created. The message tells apart a beta version, an invalid parameter, a too old version and out of memory. | `result = 0` | `io_FormatInputError` | `io_InitDirectInputMouse.c:75` |
-| 2 | DirectInput object created | step | `ok` | Mouse device created | The mouse device was created and its data format set. |  |  | `io_InitDirectInputMouse.c:93` |
-| 3 | DirectInput object created | step |  | Setup failed | No mouse device or data format. | `result = 0` | `io_FormatInputError` | `io_InitDirectInputMouse.c:94` |
-| 4 | Mouse device created | step | `ok` | Mouse configured | The mouse is configured. A failing cooperative level is only reported; setup continues. |  |  | `io_InitDirectInputMouse.c:120` |
-| 5 | Mouse device created | step |  | Setup failed | Event notification or buffer size could not be set. | `result = 0` | `io_FormatInputError` | `io_InitDirectInputMouse.c:121` |
-| 6 | Mouse configured | step | `ok` | Keyboard device created | The keyboard device was created. |  | `io_AcquireKeyboard` | `io_InitDirectInputMouse.c:139` |
-| 7 | Mouse configured | step |  | Setup failed | The keyboard could not be opened, so the setup fails. io_AcquireKeyboard(1) and the 200, 200 start cursor were already done before the attempt. | `result = 0` | `io_AcquireKeyboard` `io_FormatInputError` | `io_InitDirectInputMouse.c:140` |
-| 8 | Keyboard device created | step | `ok` | Keyboard configured | The keyboard is set up for the game: data format, cooperative level and event buffer were accepted. |  |  | `io_InitDirectInputMouse.c:144` |
-| 9 | Keyboard device created | step |  | Setup failed | Data format, cooperative level or buffer size failed. The last two fail without a message. | `result = 0` | `io_FormatInputError` | `io_InitDirectInputMouse.c:155` |
-| 10 | Keyboard configured | step |  | Devices acquired | Mouse and keyboard now belong to the game and the player's input is read. | `result = 1` | `io_AcquireMouse` `io_BuildKeyTranslateTable` | `io_InitDirectInputMouse.c:166` |
-| 11 | Devices acquired | focus-lost | `activated` | Devices released | The player switched to another program: the devices and sound drivers are released, the game timer is paused and the window is moved to the bottom. |  | `io_AcquireKeyboard` `io_AcquireMouse` `msx_ReleaseAllDrivers` `SetWindowPos` | `main_WindowProc.c:235` |
-| 12 | Devices acquired | focus-lost |  | Devices acquired | Before main_OpenEngine has set main_WindowActivated, a deactivation only marks the window minimized and moves it to the bottom; the devices stay acquired. |  | `SetWindowPos` | `main_WindowProc.c:233` |
-| 13 | Devices released | focus-gained |  | Devices acquired | The player came back. If the 3D device was lost the client waits for it and rebuilds its buffers, then the timer resumes, the sound drivers and both input devices are acquired again. |  | `d3_TestCooperativeLevel` `msx_ReacquireAllWaveDrivers` `io_AcquireKeyboard` `io_AcquireMouse` | `main_WindowProc.c:223` |
-| 14 | Devices acquired | focus-gained |  | Devices acquired | Activation while the devices are already held changes nothing. |  |  | `main_WindowProc.c:188` |
-| 15 | Devices released | focus-lost |  | Devices released | A repeated deactivation changes nothing. |  |  | `main_WindowProc.c:229` |
+| 0 | Not created | step | `ok` | DirectInput object created | The DirectInput interface is available. |  |  | `io_InitDirectInputMouse.c:60` |
+| 1 | Not created | step |  | Setup failed | DirectInput could not be created. The message tells apart a beta version, an invalid parameter, a too old version and out of memory. | `result = 0` | `io_FormatInputError` | `io_InitDirectInputMouse.c:62` |
+| 2 | DirectInput object created | step | `ok` | Mouse device created | The mouse device was created and its data format set. |  |  | `io_InitDirectInputMouse.c:80` |
+| 3 | DirectInput object created | step |  | Setup failed | No mouse device or data format. | `result = 0` | `io_FormatInputError` | `io_InitDirectInputMouse.c:81` |
+| 4 | Mouse device created | step | `ok` | Mouse configured | The mouse is configured. A failing cooperative level is only reported; setup continues. |  |  | `io_InitDirectInputMouse.c:107` |
+| 5 | Mouse device created | step |  | Setup failed | Event notification or buffer size could not be set. | `result = 0` | `io_FormatInputError` | `io_InitDirectInputMouse.c:108` |
+| 6 | Mouse configured | step | `ok` | Keyboard device created | The keyboard device was created. |  | `io_AcquireKeyboard` | `io_InitDirectInputMouse.c:126` |
+| 7 | Mouse configured | step |  | Setup failed | The keyboard could not be opened, so the setup fails. io_AcquireKeyboard(1) and the 200, 200 start cursor were already done before the attempt. | `result = 0` | `io_AcquireKeyboard` `io_FormatInputError` | `io_InitDirectInputMouse.c:127` |
+| 8 | Keyboard device created | step | `ok` | Keyboard configured | The keyboard is set up for the game: data format, cooperative level and event buffer were accepted. |  |  | `io_InitDirectInputMouse.c:131` |
+| 9 | Keyboard device created | step |  | Setup failed | Data format, cooperative level or buffer size failed. The last two fail without a message. | `result = 0` | `io_FormatInputError` | `io_InitDirectInputMouse.c:142` |
+| 10 | Keyboard configured | step |  | Devices acquired | Mouse and keyboard now belong to the game and the player's input is read. | `result = 1` | `io_AcquireMouse` `io_BuildKeyTranslateTable` | `io_InitDirectInputMouse.c:153` |
+| 11 | Devices acquired | focus-lost | `activated` | Devices released | The player switched to another program: the devices and sound drivers are released, the game timer is paused and the window is moved to the bottom. |  | `io_AcquireKeyboard` `io_AcquireMouse` `msx_ReleaseAllDrivers` `SetWindowPos` | `main_WindowProc.c:240` |
+| 12 | Devices acquired | focus-lost |  | Devices acquired | Before main_OpenEngine has set main_WindowActivated, a deactivation only marks the window minimized and moves it to the bottom; the devices stay acquired. |  | `SetWindowPos` | `main_WindowProc.c:238` |
+| 13 | Devices released | focus-gained |  | Devices acquired | The player came back. If the 3D device was lost the client waits for it and rebuilds its buffers, then the timer resumes, the sound drivers and both input devices are acquired again. |  | `d3_TestCooperativeLevel` `msx_ReacquireAllWaveDrivers` `io_AcquireKeyboard` `io_AcquireMouse` | `main_WindowProc.c:228` |
+| 14 | Devices acquired | focus-gained |  | Devices acquired | Activation while the devices are already held changes nothing. |  |  | `main_WindowProc.c:193` |
+| 15 | Devices released | focus-lost |  | Devices released | A repeated deactivation changes nothing. |  |  | `main_WindowProc.c:234` |
 
 ## Events
 

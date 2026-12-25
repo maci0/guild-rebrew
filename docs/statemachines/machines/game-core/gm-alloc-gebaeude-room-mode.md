@@ -44,13 +44,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No room seen | component | `comp_end \|\| i >= 0x40` | Walk ended | A zero entry or the 64th entry ends the prototype's component list. |  |  | `spiel.c:3227` |
-| 1 | No room seen | component | `comp_skip` | No room seen | A 0xffff entry is an unused slot in the prototype and is skipped. | `i++` |  | `spiel.c:3230` |
-| 2 | No room seen | component | `is_room` | Room seen | The first room of the building. If it is flagged for automatic creation it is built now, and all later furnishings fall under rooms. | `i++`<br>`rooms += auto_create` | `gm_AllocRaum` | `spiel.c:3238` |
-| 3 | No room seen | component |  | No room seen | A plain furnishing or good in a building without rooms so far. If flagged, it is created directly in the building. | `i++`<br>`objects += auto_create` | `gm_AllocObjekt` | `spiel.c:3248` |
-| 4 | Room seen | component | `comp_end \|\| i >= 0x40` | Walk ended | A zero entry or the 64th entry ends the prototype's component list. |  |  | `spiel.c:3227` |
-| 5 | Room seen | component | `comp_skip` | Room seen | A 0xffff entry is an unused slot in the prototype and is skipped. | `i++` |  | `spiel.c:3230` |
-| 6 | Room seen | component |  | Room seen | A further room is built when flagged. Plain components are passed over here: gm_AllocRaum creates the flagged ones that follow a flagged room, and those after an unflagged room are not created at all. | `i++`<br>`rooms += is_room && auto_create` | `gm_AllocRaum` | `spiel.c:3242` |
+| 0 | No room seen | component | `comp_end \|\| i >= 0x40` | Walk ended | A zero entry or the 64th entry ends the prototype's component list. |  |  | `spiel.c:5119` |
+| 1 | No room seen | component | `comp_skip` | No room seen | A 0xffff entry is an unused slot in the prototype and is skipped. | `i++` |  | `spiel.c:5122` |
+| 2 | No room seen | component | `is_room` | Room seen | The first room of the building. If it is flagged for automatic creation it is built now, and all later furnishings fall under rooms. | `i++`<br>`rooms += auto_create` | `gm_AllocRaum` | `spiel.c:5130` |
+| 3 | No room seen | component |  | No room seen | A plain furnishing or good in a building without rooms so far. If flagged, it is created directly in the building. | `i++`<br>`objects += auto_create` | `gm_AllocObjekt` | `spiel.c:5140` |
+| 4 | Room seen | component | `comp_end \|\| i >= 0x40` | Walk ended | A zero entry or the 64th entry ends the prototype's component list. |  |  | `spiel.c:5119` |
+| 5 | Room seen | component | `comp_skip` | Room seen | A 0xffff entry is an unused slot in the prototype and is skipped. | `i++` |  | `spiel.c:5122` |
+| 6 | Room seen | component |  | Room seen | A further room is built when flagged. Plain components are passed over here: gm_AllocRaum creates the flagged ones that follow a flagged room, and those after an unflagged room are not created at all. | `i++`<br>`rooms += is_room && auto_create` | `gm_AllocRaum` | `spiel.c:5134` |
 
 ## Events
 
@@ -74,9 +74,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_AllocGebaeude` | C source | SIZE_MISMATCH | SERVER `0x100174d0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `gm_AllocGebaeude` | native disassembly | SIZE_MISMATCH | GOLDTL `0x005043d0` | [`gm_AllocGebaeude.c`](../../../../src/Develop/DieGildeAddOn/game/spiel_c/gm_AllocGebaeude.c) |
+| `gm_AllocGebaeude` | C source | RELOC | SERVER `0x100174d0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_AllocGebaeude` | native disassembly | RELOC | GOLDTL `0x005043d0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 
 ## Notes
 
-- Client lines: spiel_c/gm_AllocGebaeude.c:209..229 (room_mode). Native GOLDTL: the loop is at 0x005046db..0x00504735.
+- Client lines: spiel_c/spiel.c:4861..4894 (room_mode). Native GOLDTL: the loop is at 0x005046db..0x00504735.

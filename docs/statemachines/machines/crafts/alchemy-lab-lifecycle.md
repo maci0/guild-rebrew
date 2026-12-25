@@ -42,14 +42,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No alchemist | hire | `!lab_ok \|\| !slot_free` | No alchemist | The hire fails: the building is not a laboratory or no character entry is free. Nothing changes and the caller gets 0xffff. | `ret = 0xffff` |  | `alchemistry_logic.c:349` |
-| 1 | No alchemist | hire |  | Alchemist at work | A new alchemist character is created and moves into the laboratory. The record is cleared, takes the four essence values from the command and gets the alchemist's first recipe in slot 0. See alchemy-alloc-alchemist. | `alchemist = 1`<br>`recipes = 1`<br>`ret = 1` | `gm_ResolveEntityById` `gm_RandomMod` `gm_RandomQuadratic` `gm_ff_Objekt` `init_SpawnBuildingCharacter` `ch_AssignHeadIcon` `m_alloc` `gm_RemoveObjectByType` `gm_AddObjekt` `gm_ObjectsAvailble` | `alchemistry_logic.c:599` |
-| 2 | Alchemist at work | hire | `lab_ok && slot_free` | Alchemist at work | Hiring into a staffed laboratory overwrites the record with the new alchemist and removes every recipe product from the building before adding the new first recipe. The code does not dismiss the old character here. | `recipes = 1`<br>`ret = 1` |  | `alchemistry_logic.c:591` |
-| 3 | Alchemist at work | hire |  | Alchemist at work | The hire fails and the current alchemist stays. | `ret = 0xffff` |  | `alchemistry_logic.c:349` |
-| 4 | Alchemist at work | command |  | Alchemist at work | A recipe or essence command is routed to its handler. The reply byte tells the sender whether it took effect. An unknown command tag returns -3 and leaves the reply byte at 2. | `ret = 0` |  | `ahm_DispatchCommand.c:33` |
-| 5 | No alchemist | command |  | No alchemist | Commands for a character that is not an alchemist in a staffed laboratory are refused with -2 (or -1 when the character does not exist). | `ret = -2` |  | `ahm_DispatchCommand.c:30` |
+| 0 | No alchemist | hire | `!lab_ok \|\| !slot_free` | No alchemist | The hire fails: the building is not a laboratory or no character entry is free. Nothing changes and the caller gets 0xffff. | `ret = 0xffff` |  | `alchemistry_logic.c:1187` |
+| 1 | No alchemist | hire |  | Alchemist at work | A new alchemist character is created and moves into the laboratory. The record is cleared, takes the four essence values from the command and gets the alchemist's first recipe in slot 0. See alchemy-alloc-alchemist. | `alchemist = 1`<br>`recipes = 1`<br>`ret = 1` | `gm_ResolveEntityById` `gm_RandomMod` `gm_RandomQuadratic` `gm_ff_Objekt` `init_SpawnBuildingCharacter` `ch_AssignHeadIcon` `m_alloc` `gm_RemoveObjectByType` `gm_AddObjekt` `gm_ObjectsAvailble` | `alchemistry_logic.c:1437` |
+| 2 | Alchemist at work | hire | `lab_ok && slot_free` | Alchemist at work | Hiring into a staffed laboratory overwrites the record with the new alchemist and removes every recipe product from the building before adding the new first recipe. The code does not dismiss the old character here. | `recipes = 1`<br>`ret = 1` |  | `alchemistry_logic.c:1429` |
+| 3 | Alchemist at work | hire |  | Alchemist at work | The hire fails and the current alchemist stays. | `ret = 0xffff` |  | `alchemistry_logic.c:1187` |
+| 4 | Alchemist at work | command |  | Alchemist at work | A recipe or essence command is routed to its handler. The reply byte tells the sender whether it took effect. An unknown command tag returns -3 and leaves the reply byte at 2. | `ret = 0` |  | `command.c:15232` |
+| 5 | No alchemist | command |  | No alchemist | Commands for a character that is not an alchemist in a staffed laboratory are refused with -2 (or -1 when the character does not exist). | `ret = -2` |  | `command.c:15229` |
 | 6 | Alchemist at work | fire |  | No alchemist | The alchemist is dismissed. Every known recipe is removed from the laboratory's product list, the whole record is zeroed and the character is removed from the game. | `alchemist = 0`<br>`recipes = 0`<br>`ret = 1` | `gm_RemoveObjectByType` `gm_KillSpieler` | `ahm_HandleFireCommand.c:19` |
-| 7 | No alchemist | load |  | Alchemist at work | Loading a saved game reads the 0x3c byte record field by field and attaches it to the building. A read error leaves the building without a record. | `alchemist = 1` | `ls_ReadVfsDataChecked` `m_alloc` | `alchemistry_logic.c:1000` |
+| 7 | No alchemist | load |  | Alchemist at work | Loading a saved game reads the 0x3c byte record field by field and attaches it to the building. A read error leaves the building without a record. | `alchemist = 1` | `ls_ReadVfsDataChecked` `m_alloc` | `alchemistry_logic.c:2093` |
 
 ## Events
 
@@ -75,11 +75,11 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `ahm_ExAllocAlchemist` | C source | RELOC | SERVER `0x1000bdf0` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
-| `ahm_HandleFireCommand` | C source | RELOC | GOLDTL `0x004eec60` | [`ahm_HandleFireCommand.c`](../../../../src/Develop/DieGildeAddOn/game/ahm_HandleFireCommand.c) |
+| `ahm_HandleFireCommand` | C source | RELOC | GOLDTL `0x004eec60` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
 | `ahm_CheckFlag` | C source | RELOC | GOLDTL `0x004ec850` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
-| `ahm_DispatchCommand` | C source | RELOC | GOLDTL `0x004cdb90` | [`ahm_DispatchCommand.c`](../../../../src/Develop/DieGildeAddOn/game/ahm_DispatchCommand.c) |
+| `ahm_DispatchCommand` | C source | RELOC | GOLDTL `0x004cdb90` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 | `ahm_AllocAhmInfo` | C source | RELOC | GOLDTL `0x004eee40` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
-| `ahm_DispatchAlchemistCommand` | C source | RELOC | GOLDTL `0x004ee220` | [`ahm_DispatchAlchemistCommand.c`](../../../../src/Develop/DieGildeAddOn/game/ahm_DispatchAlchemistCommand.c) |
+| `ahm_DispatchAlchemistCommand` | C source | RELOC | GOLDTL `0x004ee220` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
 
 ## Sub-machines
 
@@ -90,6 +90,6 @@ stateDiagram-v2
 
 ## Notes
 
-- ahm_ExAllocAlchemist is EXACT in the SERVER build (0x1000bdf0) and NEAR_MATCHING in GOLDTL (0x004ee290) and GOLDDETL (0x004da6d0). The model follows the shared C body verified by the SERVER match. The client only blocks under #if !defined(REBREW_SERVER) were checked against client disassembly and match the C body: GOLDTL copies the name from the table at 0x14b5908 indexed by command field +0x18 to +0x30 and the second string from 0x14b596c indexed by +0x1c to +0x40 (0x004ee454..0x004ee480), then queries the building's object list for object 0x24b (A_Obj.dat Alchimistenkammer, "Alchemist's Chamber"), passes its id or -1 to init_SpawnBuildingCharacter and calls ch_AssignHeadIcon (0x004ee551..0x004ee58a). GOLDDETL 0x004da6d0 has the same blocks with tables 0x145a868 and 0x145a8cc (0x004da897, 0x004da8b1, 0x004da995..0x004da9ca).
+- ahm_ExAllocAlchemist: SERVER 0x1000bdf0, GOLDTL 0x004ee290, GOLDDETL 0x004da6d0. The model follows the shared C body verified by the SERVER match. The client only blocks under #if !defined(REBREW_SERVER) were checked against client disassembly and match the C body: GOLDTL copies the name from the table at 0x14b5908 indexed by command field +0x18 to +0x30 and the second string from 0x14b596c indexed by +0x1c to +0x40 (0x004ee454..0x004ee480), then queries the building's object list for object 0x24b (A_Obj.dat Alchimistenkammer, "Alchemist's Chamber"), passes its id or -1 to init_SpawnBuildingCharacter and calls ch_AssignHeadIcon (0x004ee551..0x004ee58a). GOLDDETL 0x004da6d0 has the same blocks with tables 0x145a868 and 0x145a8cc (0x004da897, 0x004da8b1, 0x004da995..0x004da9ca).
 - The simulator sets recipes to 1 after a load because the saved slot contents are not modelled.
 - ahm_HandleFireCommand returns 0 and changes nothing when the alchemist character named in the record no longer exists.

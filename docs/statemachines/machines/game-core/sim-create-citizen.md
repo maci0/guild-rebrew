@@ -58,18 +58,18 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Read flags | step | `(flags & 1) != 0` | Born to two citizens | The citizen is to be a child of residents. |  |  | `sim.c:858` |
-| 1 | Read flags | step |  | Generated without parents | The citizen is to be generated from scratch. |  |  | `sim.c:869` |
-| 2 | Born to two citizens | step | `parents_found && !alloc_ok` | Null returned | Both parents were found but no character slot is free. When no parents are found the routine does not fail: sim_FindAndMatchParents returns 0, and slot 0 takes the other exits as if it were the new child. |  | `sim_FindAndMatchParents` | `sim.c:860` |
-| 3 | Born to two citizens | step | `(flags & 2) != 0` | Force occupation and role | The child exists and the caller wants a specific job for it. |  | `sim_FindAndMatchParents` | `sim.c:863` |
-| 4 | Born to two citizens | step | `(flags & 4) != 0 && is_client` | Place figure in building | The child exists and is to appear in a building. |  | `sim_FindAndMatchParents` | `sim.c:930` |
-| 5 | Born to two citizens | step |  | Record returned | The child is born and needs no special job or place. | `ret = 1` | `sim_FindAndMatchParents` | `sim.c:884` |
-| 6 | Force occupation and role | step | `(flags & 4) != 0 && is_client` | Place figure in building | Job set, the figure is to appear in a building. |  |  | `sim.c:930` |
-| 7 | Force occupation and role | step |  | Record returned | The child has the requested job and is returned. | `ret = 1` |  | `sim.c:884` |
-| 8 | Generated without parents | step | `!alloc_ok` | Null returned | The town is full: no free character slot is left for a new person. |  | `gm_AllocSpieler` | `sim.c:881` |
-| 9 | Generated without parents | step | `(flags & 4) != 0 && is_client` | Place figure in building | The person exists and is to appear in a building. |  | `gm_AllocSpieler` | `sim.c:930` |
-| 10 | Generated without parents | step |  | Record returned | The new person lives in the town and needs no special place. | `ret = 1` | `gm_AllocSpieler` | `sim.c:884` |
-| 11 | Place figure in building | step |  | Record returned | The figure stands in the building, if a building was given and it has a main object. | `ret = 1` | `sim_StartEntityQueryByType` `init_SpawnBuildingCharacter` | `sim.c:935` |
+| 0 | Read flags | step | `(flags & 1) != 0` | Born to two citizens | The citizen is to be a child of residents. |  |  | `sim.c:860` |
+| 1 | Read flags | step |  | Generated without parents | The citizen is to be generated from scratch. |  |  | `sim.c:871` |
+| 2 | Born to two citizens | step | `parents_found && !alloc_ok` | Null returned | Both parents were found but no character slot is free. When no parents are found the routine does not fail: sim_FindAndMatchParents returns 0, and slot 0 takes the other exits as if it were the new child. |  | `sim_FindAndMatchParents` | `sim.c:862` |
+| 3 | Born to two citizens | step | `(flags & 2) != 0` | Force occupation and role | The child exists and the caller wants a specific job for it. |  | `sim_FindAndMatchParents` | `sim.c:865` |
+| 4 | Born to two citizens | step | `(flags & 4) != 0 && is_client` | Place figure in building | The child exists and is to appear in a building. |  | `sim_FindAndMatchParents` | `sim.c:932` |
+| 5 | Born to two citizens | step |  | Record returned | The child is born and needs no special job or place. | `ret = 1` | `sim_FindAndMatchParents` | `sim.c:886` |
+| 6 | Force occupation and role | step | `(flags & 4) != 0 && is_client` | Place figure in building | Job set, the figure is to appear in a building. |  |  | `sim.c:932` |
+| 7 | Force occupation and role | step |  | Record returned | The child has the requested job and is returned. | `ret = 1` |  | `sim.c:886` |
+| 8 | Generated without parents | step | `!alloc_ok` | Null returned | The town is full: no free character slot is left for a new person. |  | `gm_AllocSpieler` | `sim.c:883` |
+| 9 | Generated without parents | step | `(flags & 4) != 0 && is_client` | Place figure in building | The person exists and is to appear in a building. |  | `gm_AllocSpieler` | `sim.c:932` |
+| 10 | Generated without parents | step |  | Record returned | The new person lives in the town and needs no special place. | `ret = 1` | `gm_AllocSpieler` | `sim.c:886` |
+| 11 | Place figure in building | step |  | Record returned | The figure stands in the building, if a building was given and it has a main object. | `ret = 1` | `sim_StartEntityQueryByType` `init_SpawnBuildingCharacter` | `sim.c:937` |
 
 ## Events
 
@@ -101,7 +101,7 @@ stateDiagram-v2
 
 ## Notes
 
-- The server version ignores its workplace argument and bit 2 (sim.c:856).
+- The server version ignores its workplace argument and bit 2 (sim.c:858).
 - sim_FindAndMatchParents returns 0 when it finds no mother or no father (sim.c:333, sim.c:362, sim.c:433, sim.c:464), and the callers test only for 0xffff. The record of slot 0 is then returned as the new citizen, and with bit 1 set its worker role and occupation are overwritten.
 - Clients allocate through gm_AllocClientSpieler, GOLD through gm_AllocClientSpieler (sim.c). The flag handling is the same in all three bodies.
 - GoldTL reachability: the only direct caller of sim_CreateCitizenClient passes flags 6 at 0x004cbe8f. The parent branch requires bit 0 (0x00500585), so GoldTL employment bypasses it.

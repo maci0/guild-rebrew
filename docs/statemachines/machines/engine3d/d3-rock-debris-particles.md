@@ -43,13 +43,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Inactive | burst |  | Flying | A rock debris burst is requested: the chip is thrown out with random colour, direction and speed. Which game event asks for it is not covered by this machine. Random colour around the emitter colour, random offset and velocity. A launch speed outside 0.4..1.0 of emitter+0x10 in the xz plane is rescaled. | `alpha = rnd + 0xc0` | `rand` | `d3_UpdateRockDebrisParticles.c:72` |
-| 1 | Flying | update | `alpha - fade <= 0` | Inactive | The chip has faded out completely while still moving and is removed. | `alpha = alpha - fade` |  | `d3_UpdateRockDebrisParticles.c:154` |
-| 2 | Flying | update | `below_floor && slow` | Resting | The chip hit the ground with too little bounce left and stays where it landed. | `alpha = alpha - fade` |  | `d3_UpdateRockDebrisParticles.c:137` |
+| 0 | Inactive | burst |  | Flying | A rock debris burst is requested: the chip is thrown out with random colour, direction and speed. Which game event asks for it is not covered by this machine. Random colour around the emitter colour, random offset and velocity. A launch speed outside 0.4..1.0 of emitter+0x10 in the xz plane is rescaled. | `alpha = rnd + 0xc0` | `rand` | `d3_tools.c:2134` |
+| 1 | Flying | update | `alpha - fade <= 0` | Inactive | The chip has faded out completely while still moving and is removed. | `alpha = alpha - fade` |  | `d3_tools.c:2212` |
+| 2 | Flying | update | `below_floor && slow` | Resting | The chip hit the ground with too little bounce left and stays where it landed. | `alpha = alpha - fade` |  | `d3_tools.c:2195` |
 | 3 | Flying | update | `below_floor` | Flying | The chip hits the ground and bounces back up, losing most of its speed. y is clamped to the floor, vx *= 0.71, vy *= -0.34, vz *= 0.69. | `alpha = alpha - fade` |  | `d3_UpdateRockDebrisParticles.c:131` |
-| 4 | Flying | update |  | Flying | The chip flies on and gravity pulls it down. vy -= dt * emitter+0x04 while vy is not exactly 0. | `alpha = alpha - fade` |  | `d3_UpdateRockDebrisParticles.c:144` |
-| 5 | Resting | update | `alpha - fade <= 0` | Inactive | The lying chip has faded out completely and is removed. | `alpha = alpha - fade` |  | `d3_UpdateRockDebrisParticles.c:154` |
-| 6 | Resting | update |  | Resting | The chip lies still and keeps getting fainter. | `alpha = alpha - fade` |  | `d3_UpdateRockDebrisParticles.c:149` |
+| 4 | Flying | update |  | Flying | The chip flies on and gravity pulls it down. vy -= dt * emitter+0x04 while vy is not exactly 0. | `alpha = alpha - fade` |  | `d3_tools.c:2202` |
+| 5 | Resting | update | `alpha - fade <= 0` | Inactive | The lying chip has faded out completely and is removed. | `alpha = alpha - fade` |  | `d3_tools.c:2212` |
+| 6 | Resting | update |  | Resting | The chip lies still and keeps getting fainter. | `alpha = alpha - fade` |  | `d3_tools.c:2207` |
 
 ## Events
 
@@ -72,7 +72,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateRockDebrisParticles` | C source | RELOC | GOLDTL `0x00418210` | [`d3_UpdateRockDebrisParticles.c`](../../../../src/Develop/Units/d3/d3_UpdateRockDebrisParticles.c) |
+| `d3_UpdateRockDebrisParticles` | C source | RELOC | GOLDTL `0x00418210` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
 
 ## Notes
 

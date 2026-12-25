@@ -226,7 +226,7 @@ stateDiagram-v2
 | `d2_RunFriedhofKapelleMenu` | C source | RELOC | GOLDTL `0x0058fdc0` | [`d2_RunFriedhofKapelleMenu.c`](../../../../src/Develop/Units/d2.v1/d2_RunFriedhofKapelleMenu.c) |
 | `d2_RunGraveyardDialog` | C source | RELOC | GOLDTL `0x0058fa40` | [`d2_RunGraveyardDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunGraveyardDialog.c) |
 | `d2_RunHolzfaellerInteriorHud` | C source | RELOC | GOLDTL `0x0059c9a0` | [`d2_RunHolzfaellerInteriorHud.c`](../../../../src/Develop/Units/d2.v1/d2_RunHolzfaellerInteriorHud.c) |
-| `d2_UpdateWorkerOverlaySlots` | C source | RELOC | GOLDTL `0x005b6130` | [`d2_UpdateWorkerOverlaySlots.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateWorkerOverlaySlots.c) |
+| `d2_UpdateWorkerOverlaySlots` | C source | RELOC | GOLDTL `0x005b6130` | [`d2_gauge_controls.c`](../../../../src/Develop/Units/d2.v1/d2_gauge_controls.c) |
 | `d2_UpdateProduktionPanels` | native disassembly | RELOC | GOLDTL `0x00594de0` | [`d2_UpdateProduktionPanels.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateProduktionPanels.c) |
 | `d2_UpdateProduktionSlotTile` | C source | RELOC | GOLDTL `0x00596d70` | [`d2_UpdateProduktionSlotTile.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateProduktionSlotTile.c) |
 | `d2_UpdateProduktionSlotGrid` | C source | RELOC | GOLDTL `0x00597bb0` | [`d2_UpdateProduktionSlotGrid.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateProduktionSlotGrid.c) |

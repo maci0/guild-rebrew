@@ -212,8 +212,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | handle |  | Route by opcode | A random turn event arrives for one entity. |  |  | `gm_entity_turn_events.c:47` |
-| 1 | Returned | handle |  | Route by opcode | The next random turn event arrives. |  |  | `gm_entity_turn_events.c:47` |
+| 0 | Idle | handle |  | Route by opcode | A random turn event arrives for one entity. |  |  | `gm_entity_turn_events.c:48` |
+| 1 | Returned | handle |  | Route by opcode | The next random turn event arrives. |  |  | `gm_entity_turn_events.c:48` |
 | 2 | Route by opcode | automatic | `op == 0x00` | 0x00 Tax refund | Event 0x00 is handled by gm_HandleMsg00DebitWealth. A windfall: the entity gains 1 to 3 percent of its wealth. |  |  | `0x006811b8` |
 | 3 | 0x00 Tax refund | automatic | `!entity_found` | Returned | The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone. | `ret = 1`<br>returns `1` |  | `gm_HandleMsg00DebitWealth.c:29` |
 | 4 | 0x00 Tax refund | automatic |  | Returned | The event happens. The entity receives (rand(3) + 1) percent of its own wealth from nowhere (source -1). The entity is told by a message. | `ret = 0`<br>returns `0` | `cm_RequestTransferCurrencyNoKill` `he_PostEntityMessage` | `gm_HandleMsg00DebitWealth.c:35` |
@@ -328,7 +328,7 @@ stateDiagram-v2
 | 113 | 0x13 Education of poor children | automatic | `shielded` | Returned | The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. | `ret = 0x400`<br>returns `0x400` |  | `gm_ApplyWealthPercentDebit.c:30` |
 | 114 | 0x13 Education of poor children | automatic |  | Returned | The event happens. The entity loses (rand(2) + 1) percent of its own wealth to nobody (destination -1) and is told by a message. | `ret = 0`<br>returns `0` | `cm_RequestTransferCurrencyNoKill` `he_PostEntityMessage` | `gm_ApplyWealthPercentDebit.c:36` |
 | 115 | Route by opcode | automatic |  | Handler outside this machine | Any other event number is handled elsewhere in the same table. |  |  | `0x006811b8` |
-| 116 | Handler outside this machine | automatic |  | Returned | The other handler's answer is passed through unchanged. | `ret = other_ret` |  | `gm_entity_turn_events.c:47` |
+| 116 | Handler outside this machine | automatic |  | Returned | The other handler's answer is passed through unchanged. | `ret = other_ret` |  | `gm_entity_turn_events.c:48` |
 
 ## Events
 
@@ -387,4 +387,4 @@ stateDiagram-v2
 - All handlers format their text with id request.f4 + 0x12e7, where f4 is the event number. The message kind is 0x603 unless a transition names another. The event names in the state labels were read from the game's text data (keys _ZF_PERS_*, 0x12e7 + event number).
 - cm_RequestTransferCurrencyNoKill takes (destination, source, town, amount). The docs state the direction from that argument order. Several function names in the repository (DebitWealth, GrantBonus) read the other way round. Only handlers that take money or favor from the entity test the protective object 0x290, which supports this reading.
 - Where a handler has several decline tests they are folded into cond; the transition cites the first one.
-- Building categories come from gm_GetBuildingTypeCategory (spiel.c:3420), which maps the class byte (+0) of the building type prototype. With the names from the building prototype data and the game's text data: category 1 = production businesses (classes 8 Tinctury line, 0xe Boilery line, 0x12 Foundry line, 0x14 Bricklayer line, 0x15 Joiner line, 0x16 Tavern line, 0x1d Graveyard line, 0x1f Vagabonds' Camp line, 0x20 Sewing-Room line); category 2 = raw material sites (0xb Woodland Area, 0xc Quarry, 0xd Mine). Search filter 5 compares the class byte directly: class 7 is Church, Abbey, Cathedral and class 0x16 is Tavern, Public House, Inn. Object 0x290, the protective object, is named Crystal Ball (Kristallkugel, prototype kind 0); the Crystal Ball sold at the occult market stall is the separate object 0x29b (Kristallkugel_Objekt).
+- Building categories come from gm_GetBuildingTypeCategory (spiel.c:5374), which maps the class byte (+0) of the building type prototype. With the names from the building prototype data and the game's text data: category 1 = production businesses (classes 8 Tinctury line, 0xe Boilery line, 0x12 Foundry line, 0x14 Bricklayer line, 0x15 Joiner line, 0x16 Tavern line, 0x1d Graveyard line, 0x1f Vagabonds' Camp line, 0x20 Sewing-Room line); category 2 = raw material sites (0xb Woodland Area, 0xc Quarry, 0xd Mine). Search filter 5 compares the class byte directly: class 7 is Church, Abbey, Cathedral and class 0x16 is Tavern, Public House, Inn. Object 0x290, the protective object, is named Crystal Ball (Kristallkugel, prototype kind 0); the Crystal Ball sold at the occult market stall is the separate object 0x29b (Kristallkugel_Objekt).

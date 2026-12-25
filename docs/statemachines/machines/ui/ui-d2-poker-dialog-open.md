@@ -10,7 +10,7 @@ Opens the form of the poker (card game) dialog once. The form id is kept in a gl
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| lifecycle | 4 (Micro) | 2 | 3 | `g_6ad568` |
+| lifecycle | 4 (Micro) | 2 | 3 | `d2_CardGameFormId` |
 
 Reviewed: a second reader compared every transition with the code.
 
@@ -63,4 +63,4 @@ stateDiagram-v2
 ## Notes
 
 - The C file is a byte transcription of the native code (naked function with _emit). Line numbers point at the transcribed instructions.
-- d2_DestroyCardGameForm (GOLDTL 0x005e6dd0) destroys the form and writes -1 back (0x005e6dde); it is the only other writer of 0x6ad568 (rebrew binary xrefs). GOLD and GOLDDETL bodies are STUB and were not compared.
+- d2_DestroyCardGameForm (GOLDTL 0x005e6dd0) destroys the form and writes -1 back (0x005e6dde); it is the only other writer of 0x6ad568 (rebrew binary xrefs). The GOLD and GOLDDETL bodies were not compared.

@@ -45,7 +45,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_StartFilteredEntitySearch(1, 1, parent id) finds a building, that is the cart's direct parent is a building record. When it is not, the client reads field +0x61 of a null record (spiel.c:3697, 0x00503333)."
+      "doc": "gm_StartFilteredEntitySearch(1, 1, parent id) finds a building, that is the cart's direct parent is a building record. When it is not, the client reads field +0x61 of a null record (spiel.c:3693, 0x00503333)."
     },
     {
       "name": "char_ancestor",
@@ -142,7 +142,7 @@
         "gm_ResolveParentEntity"
       ],
       "doc": "The cart is credited to the dynasty that owns the building or object it was created in.",
-      "src": "spiel.c:3643"
+      "src": "spiel.c:3639"
     },
     {
       "from": "find-building",
@@ -153,7 +153,7 @@
         "gm_ResolveEntityById"
       ],
       "doc": "A cart created under a character: the walk id is not changed for a character slot and the loop repeats forever.",
-      "src": "spiel.c:3661"
+      "src": "spiel.c:3657"
     },
     {
       "from": "find-building",
@@ -163,7 +163,7 @@
         "gm_ResolveEntityById"
       ],
       "doc": "The game finds the building the cart stands in, so the cart knows its home. If an id resolves to nothing the walk stops and the cart's +0x1c is -1.",
-      "src": "spiel.c:3654"
+      "src": "spiel.c:3650"
     },
     {
       "from": "load-object",
@@ -177,7 +177,7 @@
         "gm_AllocObjekt"
       ],
       "doc": "The cart gets its load space. Small, medium and large carts get capacity 1, 2 or 3. The client then builds the visible cart.",
-      "src": "spiel.c:3680"
+      "src": "spiel.c:3676"
     },
     {
       "from": "load-object",
@@ -191,7 +191,7 @@
         "gm_AllocObjekt"
       ],
       "doc": "The cart gets its load space. Servers have no scene, so they are done.",
-      "src": "spiel.c:3680"
+      "src": "spiel.c:3676"
     },
     {
       "from": "scene-context",
@@ -251,7 +251,7 @@
     }
   ],
   "notes": [
-    "The client steps were read from the GOLDTL bytes (0x005032db..0x00503583). Call order and string arguments match the C body at spiel.c:3687..2436. The exact flag bits set on the cart model (spiel.c:3742..3748, different for GOLD) were not rechecked against the bytes.",
-    "GOLD uses d3_FindSceneObject and d3_CreateSceneModelObject and binds through a raw function address (spiel.c:3463..3471)."
+    "The client steps were read from the GOLDTL bytes (0x005032db..0x00503583). Call order and string arguments match the C body at spiel.c:3683..2436. The exact flag bits set on the cart model (spiel.c:3738..3744, different for GOLD) were not rechecked against the bytes.",
+    "GOLD uses d3_FindSceneObject and d3_CreateSceneModelObject and binds through a raw function address (spiel.c:3459..3467)."
   ]
 }

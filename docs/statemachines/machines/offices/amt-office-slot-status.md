@@ -63,21 +63,21 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | cmd-status-1 |  | 1 Held | Slot holder = character or -1, setter = second id of the request, status = request byte 5. The applicant count is kept. | `holder = cmd_entity`<br>`setter = 0` |  | `aemter.c:1109` |
-| 1 | 1 Held | cmd-status-2 | `setter == 0` | 2 Dismissal motion pending | User commands (mode byte not 0xff) pass amt_ValidateOfficeRequest only when the slot has status 1 and no setter. amt_AssignEntityOfficeDefault is the only sender of status 2. | `setter = 1` |  | `aemter.c:685` |
-| 2 | any state | cmd-status-3 |  | 3 Vacant, open | Status 3 also zeroes the applicant count. | `holder = 0`<br>`setter = 0`<br>`pcount = 0` |  | `aemter.c:1112` |
-| 3 | any state | cmd-status-4 |  | 4 Vacant, closed | The holder is removed and the office is closed for the rest of the day. Senders include dismissals by guild privilege and the office audit, council holders who no longer qualify, a lost duel or trial punishment, and the election round when a motion's holder is gone but its setter lives (aemter.c:3057). | `holder = 0`<br>`setter = 0` |  | `aemter.c:1111` |
+| 0 | any state | cmd-status-1 |  | 1 Held | Slot holder = character or -1, setter = second id of the request, status = request byte 5. The applicant count is kept. | `holder = cmd_entity`<br>`setter = 0` |  | `aemter.c:1525` |
+| 1 | 1 Held | cmd-status-2 | `setter == 0` | 2 Dismissal motion pending | User commands (mode byte not 0xff) pass amt_ValidateOfficeRequest only when the slot has status 1 and no setter. amt_AssignEntityOfficeDefault is the only sender of status 2. | `setter = 1` |  | `aemter.c:1101` |
+| 2 | any state | cmd-status-3 |  | 3 Vacant, open | Status 3 also zeroes the applicant count. | `holder = 0`<br>`setter = 0`<br>`pcount = 0` |  | `aemter.c:1528` |
+| 3 | any state | cmd-status-4 |  | 4 Vacant, closed | The holder is removed and the office is closed for the rest of the day. Senders include dismissals by guild privilege and the office audit, council holders who no longer qualify, a lost duel or trial punishment, and the election round when a motion's holder is gone but its setter lives (aemter.c:3475). | `holder = 0`<br>`setter = 0` |  | `aemter.c:1527` |
 | 4 | 3 Vacant, open | application-accepted | `holder == 0 && pcount < 4` | 3 Vacant, open | Requires holder -1, status 3 and fewer than 4 applicants. | `pcount++` |  | `0x004e8125` |
-| 5 | 3 Vacant, open | twin-seat-filled | `pcount == 1` | 4 Vacant, closed | The count drops to 0 and the slot closes. | `pcount = 0` |  | `aemter.c:1056` |
-| 6 | 3 Vacant, open | twin-seat-filled | `pcount > 1` | 3 Vacant, open | One of several applicants got the twin seat. The remaining applicants keep competing for this seat. | `pcount--` |  | `aemter.c:1054` |
-| 7 | any state | holder-released | `holder && hour <= 11` | 3 Vacant, open | Status becomes 3 up to hour 11. | `holder = 0`<br>`setter = 0`<br>`pcount = 0` |  | `aemter.c:1418` |
-| 8 | any state | holder-released | `holder && hour > 11` | 4 Vacant, closed | After hour 11 the slot closes for the day. | `holder = 0`<br>`setter = 0`<br>`pcount = 0` |  | `aemter.c:1418` |
-| 9 | any state | holder-took-other-office | `holder` | 4 Vacant, closed | When a character who already holds a city office is appointed to another one, the old slot is emptied with status 4. | `holder = 0`<br>`setter = 0`<br>`pcount = 0` |  | `aemter.c:1017` |
-| 10 | any state | setter-released | `setter` | 1 Held | A slot whose setter is released goes back to status 1 and loses the setter. | `setter = 0` |  | `aemter.c:1423` |
-| 11 | 1 Held | applicant-released | `pcount > 0` | 1 Held | An applicant counted on a held seat is withdrawn. Normally a held seat has no applicants, the count is only lowered when above 0. | `pcount--` |  | `aemter.c:1431` |
-| 12 | 2 Dismissal motion pending | applicant-released | `pcount > 0` | 2 Dismissal motion pending | An applicant counted on a seat under a dismissal motion is withdrawn. | `pcount--` |  | `aemter.c:1431` |
-| 13 | 3 Vacant, open | applicant-released | `pcount > 0` | 3 Vacant, open | Every slot whose role equals the applied role of the released character loses one applicant. The status is not changed here. | `pcount--` |  | `aemter.c:1431` |
-| 14 | 4 Vacant, closed | applicant-released | `pcount > 0` | 4 Vacant, closed | An applicant counted on a closed seat is withdrawn. | `pcount--` |  | `aemter.c:1431` |
+| 5 | 3 Vacant, open | twin-seat-filled | `pcount == 1` | 4 Vacant, closed | The count drops to 0 and the slot closes. | `pcount = 0` |  | `aemter.c:1472` |
+| 6 | 3 Vacant, open | twin-seat-filled | `pcount > 1` | 3 Vacant, open | One of several applicants got the twin seat. The remaining applicants keep competing for this seat. | `pcount--` |  | `aemter.c:1470` |
+| 7 | any state | holder-released | `holder && hour <= 11` | 3 Vacant, open | Status becomes 3 up to hour 11. | `holder = 0`<br>`setter = 0`<br>`pcount = 0` |  | `aemter.c:1834` |
+| 8 | any state | holder-released | `holder && hour > 11` | 4 Vacant, closed | After hour 11 the slot closes for the day. | `holder = 0`<br>`setter = 0`<br>`pcount = 0` |  | `aemter.c:1834` |
+| 9 | any state | holder-took-other-office | `holder` | 4 Vacant, closed | When a character who already holds a city office is appointed to another one, the old slot is emptied with status 4. | `holder = 0`<br>`setter = 0`<br>`pcount = 0` |  | `aemter.c:1433` |
+| 10 | any state | setter-released | `setter` | 1 Held | A slot whose setter is released goes back to status 1 and loses the setter. | `setter = 0` |  | `aemter.c:1839` |
+| 11 | 1 Held | applicant-released | `pcount > 0` | 1 Held | An applicant counted on a held seat is withdrawn. Normally a held seat has no applicants, the count is only lowered when above 0. | `pcount--` |  | `aemter.c:1847` |
+| 12 | 2 Dismissal motion pending | applicant-released | `pcount > 0` | 2 Dismissal motion pending | An applicant counted on a seat under a dismissal motion is withdrawn. | `pcount--` |  | `aemter.c:1847` |
+| 13 | 3 Vacant, open | applicant-released | `pcount > 0` | 3 Vacant, open | Every slot whose role equals the applied role of the released character loses one applicant. The status is not changed here. | `pcount--` |  | `aemter.c:1847` |
+| 14 | 4 Vacant, closed | applicant-released | `pcount > 0` | 4 Vacant, closed | An applicant counted on a closed seat is withdrawn. | `pcount--` |  | `aemter.c:1847` |
 | 15 | 2 Dismissal motion pending | daily-sync | `holder && holder_alive` | 1 Held | Holder alive and status not 1: status 1 command with the holder. | `setter = 0` |  | `0x004ea37b` |
 | 16 | 4 Vacant, closed | daily-sync | `!(holder && holder_alive)` | 3 Vacant, open | No living holder and status not 3: amt_VacateOfficeSlot (status 3 command). | `holder = 0`<br>`setter = 0`<br>`pcount = 0` |  | `0x004ea399` |
 | 17 | 1 Held | daily-sync | `!(holder && holder_alive)` | 3 Vacant, open | The holder died or vanished without a release: the daily clean-up opens the office for applications. | `holder = 0`<br>`setter = 0`<br>`pcount = 0` |  | `0x004ea399` |
@@ -131,7 +131,7 @@ stateDiagram-v2
 
 - amt_ApplyOfficeAssignment copies request byte 5 into the status without a range check. The game code in this slice only sends 1, 2, 3 and 4.
 - amt_ReleaseEntityOffices with flag 0 keeps the holder: only setter references and the application of the character are dropped. cm_ExBlockCharacter passes the flag.
-- amt_ClearEntityOffices exists as a server and Gold body (aemter.c:1357) and a GoldTL body (aemter.c:1402) that walks the same table through fixed addresses. Both write the same values.
+- amt_ClearEntityOffices exists as a server and Gold body (aemter.c:1773) and a GoldTL body (aemter.c:1818) that walks the same table through fixed addresses. Both write the same values.
 - The daily synchronisation also clears the applied office byte (+0x168) of every character and the held office byte (+0x166) of a dead or missing holder record.
 - Slots 30 to 41 (council, title and ruler slots) are never touched by the daily synchronisation. Their status only changes through commands.
-- amt_SyncAllOfficeSlots was NEAR_MATCHING when this was read and amt_ValidateOfficeApplication is SIZE_MISMATCH in C. Their transitions were read from the GoldTL code at 0x004ea350 and 0x004e7ff0.
+- The transitions of amt_SyncAllOfficeSlots and amt_ValidateOfficeApplication were read from the GoldTL code at 0x004ea350 and 0x004e7ff0.

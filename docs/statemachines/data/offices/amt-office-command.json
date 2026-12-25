@@ -269,7 +269,7 @@
         "amt_ApplyOfficeAssignment"
       ],
       "doc": "The office or a person named in the command does not exist, so nobody gets or loses an office. amt_ApplyOfficeAssignment returned 0.",
-      "src": "command.c:13088"
+      "src": "command.c:13086"
     },
     {
       "from": "applying",
@@ -282,13 +282,13 @@
         "amt_ApplyOfficeAssignment"
       ],
       "doc": "The change was carried out and the sender is told that it succeeded.",
-      "src": "command.c:13088"
+      "src": "command.c:13086"
     }
   ],
   "notes": [
     "Wrappers: amt_VacateOfficeSlot(id) sends status 3 with mode 0xff. amt_AssignOfficeHolder(id, character, mode) sends status 1. amt_AssignEntityOfficeDefault(holder, challenger) looks up the holder's slot and sends status 2 with mode 1, which is the dismissal motion.",
     "Senders that need the result loop on cm_GetCommandStatus(handle) and call cm_StepCommandQueue until the status is nonzero. This pattern appears in amt_ResolveOfficeApplications, amt_ProcessOfficeElections, amt_SyncAllOfficeSlots, amt_UpdateAllOffices and amt_InitOfficeHolders.",
-    "cm_ValidateGeneric (command/command.c:6403) is the client validation entry that calls amt_ValidateOfficeRequest. The server uses amt_ValidateCommand with the same tests (aemter.c:1043).",
+    "cm_ValidateGeneric (command/command.c:6402) is the client validation entry that calls amt_ValidateOfficeRequest. The server uses amt_ValidateCommand with the same tests (aemter.c:1043).",
     "In the validation the mode test comes first, so a system command is accepted even for an unknown slot id. The apply step then fails on the slot lookup."
   ]
 }

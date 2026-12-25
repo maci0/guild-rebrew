@@ -44,7 +44,7 @@ stateDiagram-v2
 | Loaded |  | normal | Form misc\Messagebox_NONE_PERGA with text 0x3ff6 is shown and one frame is run. |  |
 | Init found |  | normal | The DLL exports the Init function the client needs to start the server. |  |
 | Server running |  | normal | Sleep(0x9c4), nt_InitBroadcastSocket(0x3039). |  |
-| Failed |  | final | The host's game server could not be started. The player sees message g_14ac5cc (flags 0x100) and the session ends. main_LoopFlags = 0x66087. |  |
+| Failed |  | final | The host's game server could not be started. The player sees message txt_TextEntries[0x1cab] (flags 0x100) and the session ends. main_LoopFlags = 0x66087. |  |
 | Freed after lobby cancel |  | final | The host cancelled the lobby, so the server DLL was unloaded again. |  |
 
 ## Transitions
@@ -86,5 +86,5 @@ stateDiagram-v2
 
 ## Notes
 
-- Read from the GoldTL bytes of main_RunGameLoop (SIZE_MISMATCH).
+- Read from the GoldTL bytes of main_RunGameLoop.
 - No FreeLibrary call for a running server exists in main_RunGameLoop after the lobby. Where the handle is released at session end is outside this function.

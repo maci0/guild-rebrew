@@ -42,7 +42,7 @@ stateDiagram-v2
 | 0 | Armed (+0x85 differs from the started byte) | execute | `has_callback && cur_anim && !pending_anim && frame_reached` | Latched (+0x85 equals the started byte) | The animation reached the frame the action asked for, so the game calls the action's completion callback once. | `fired = 1` |  | `character.c:275` |
 | 1 | Armed (+0x85 differs from the started byte) | execute |  | Armed (+0x85 differs from the started byte) | The animation has not reached the callback frame yet, or there is nothing to call, so nothing fires. | `fired = 0` |  | `character.c:271` |
 | 2 | Latched (+0x85 equals the started byte) | execute |  | Latched (+0x85 equals the started byte) | The callback already ran for this animation, so the frame check is skipped. | `fired = 0` |  | `character.c:273` |
-| 3 | Latched (+0x85 equals the started byte) | attach |  | Armed (+0x85 differs from the started byte) | A new animation was attached, so the callback may fire again for it. | `fired = 0` |  | `ch_AttachAni.c:73` |
+| 3 | Latched (+0x85 equals the started byte) | attach |  | Armed (+0x85 differs from the started byte) | A new animation was attached, so the callback may fire again for it. | `fired = 0` |  | `ch_AttachAni.c:72` |
 | 4 | Armed (+0x85 differs from the started byte) | attach |  | Armed (+0x85 differs from the started byte) | A new animation replaced one whose callback never fired. The latch stays open. | `fired = 0` |  | `ch_CheckAniMorph.c:151` |
 
 ## Events
@@ -72,4 +72,4 @@ stateDiagram-v2
 
 ## Notes
 
-- ch_CheckAniMorph is RELOC for GOLD and GOLDDETL and SIZE_MISMATCH for GOLDTL with the same 1085 byte size as GOLDDETL. The GOLDDETL body is used as evidence.
+- ch_CheckAniMorph has the same 1085 bytes in GOLDTL and GOLDDETL. The GOLDDETL body is used as evidence.

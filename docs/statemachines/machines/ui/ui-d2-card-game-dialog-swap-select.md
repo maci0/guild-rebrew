@@ -82,5 +82,5 @@ stateDiagram-v2
 
 ## Notes
 
-- Read from GoldTL 0x005e6e00 (C status SIZE_MISMATCH).
+- Read from GoldTL 0x005e6e00.
 - The toggle value lives in field +0x38 of each control record (stride 0x2f4, table pointer at 0x1015ea0).

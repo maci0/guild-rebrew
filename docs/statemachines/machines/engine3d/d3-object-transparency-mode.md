@@ -64,7 +64,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `d3_ChangeObjectTransparency` | C source | RELOC | GOLDTL `0x0043a3f0` | [`d3_ChangeObjectTransparency.c`](../../../../src/Develop/Units/d3/d3_ChangeObjectTransparency.c) |
 | `d3_ChangeObjectTransparency` | C source | RELOC | GOLD `0x0043d430` | [`d3_ChangeObjectTransparency.c`](../../../../src/Develop/Units/d3/d3_ChangeObjectTransparency.c) |
-| `d3_DetachAndReleaseTexture` | C source | RELOC | GOLDTL `0x0045d320` | [`d3_DetachAndReleaseTexture.c`](../../../../src/Develop/Units/d3/d3_DetachAndReleaseTexture.c) |
+| `d3_DetachAndReleaseTexture` | C source | RELOC | GOLDTL `0x0045d320` | [`ts_texture.c`](../../../../src/Develop/Units/d3/ts_texture.c) |
 
 ## Notes
 

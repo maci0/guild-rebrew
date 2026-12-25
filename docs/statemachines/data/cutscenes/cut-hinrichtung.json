@@ -124,7 +124,7 @@
       "to": "done",
       "event": "start",
       "guard": "exists == 0",
-      "src": "cut_PlayHinrichtung.c:60",
+      "src": "cut_PlayHinrichtung.c:58",
       "doc": "The condemned person died before the day came."
     },
     {
@@ -136,7 +136,7 @@
         "evt_StartGfxScript",
         "d3_CreateSceneRain"
       ],
-      "src": "cut_PlayHinrichtung.c:68",
+      "src": "cut_PlayHinrichtung.c:66",
       "doc": "The crowd gathers. In one of three cases it rains."
     },
     {
@@ -152,7 +152,7 @@
         "gm_ApplyEntityHealthDelta",
         "evt_StartGfxScript"
       ],
-      "src": "cut_PlayHinrichtung.c:115",
+      "src": "cut_PlayHinrichtung.c:113",
       "doc": "The host takes all health from the condemned person and the method is shown."
     },
     {
@@ -165,7 +165,7 @@
       "calls": [
         "evt_StartGfxScript"
       ],
-      "src": "cut_PlayHinrichtung.c:117",
+      "src": "cut_PlayHinrichtung.c:115",
       "doc": "Other machines only show the scene."
     },
     {
@@ -175,7 +175,7 @@
       "calls": [
         "cut_FadeToBlack"
       ],
-      "src": "cut_PlayHinrichtung.c:133",
+      "src": "cut_PlayHinrichtung.c:131",
       "doc": "The player has seen enough."
     },
     {
@@ -186,7 +186,7 @@
         "cut_CleanupCutscene",
         "msx_RestoreMusicIfAllowed"
       ],
-      "src": "cut_PlayHinrichtung.c:140",
+      "src": "cut_PlayHinrichtung.c:138",
       "doc": "Music and weather return to normal."
     }
   ],

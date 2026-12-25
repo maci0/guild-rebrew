@@ -85,7 +85,7 @@
       "guard": "kind_0x17",
       "returns": "computed_price * 2.2",
       "doc": "Objects of kind 0x17 are priced from capacity and building cost alone, ignore the percentage and are never cached.",
-      "src": "spiel.c:12321"
+      "src": "spiel.c:12314"
     },
     {
       "from": "uncached",
@@ -100,7 +100,7 @@
       ],
       "returns": "computed_price * percent * 0.01 * 2.2",
       "doc": "The first query computes the price, recursing into the ingredients (which caches them too), and stores it.",
-      "src": "spiel.c:12342"
+      "src": "spiel.c:12335"
     },
     {
       "from": "cached",
@@ -118,7 +118,7 @@
       "guard": "subtype_3",
       "returns": "(price_cache << 5) * percent * 0.01 * 1.5",
       "doc": "Objects of subtype 3 cost half as much again once their price is cached.",
-      "src": "spiel.c:12301"
+      "src": "spiel.c:12294"
     }
   ],
   "notes": [
@@ -126,8 +126,8 @@
     "Ingredient prices are added at the caller's percentage before caching, so the cached base of a product depends on the percentage of the first query that reached it.",
     "No C code clears price_cache; it returns to the file value only when gm_InitGameData reloads the prototypes from A_Obj.dat.",
     "The producing building comes from the per-item table built by gm_InitItemBuildingMap (GOLD 0x919f80, GOLDTL g_99e0a0). Both builds multiply by 896 * 0.0013888888888888887, which is 896 / 720.",
-    "When the computed price times 0.06875 truncates to 0 (a price below about 14.5) the cache stays 0 and every query recomputes the price; the model's move to cached does not cover that case (spiel.c:12342).",
-    "Ingredient amounts are divided by the raw divisor +0x36, not by the corrected divisor used for the capacity, so an object with ingredients and divisor 0 divides by zero (spiel.c:12331).",
+    "When the computed price times 0.06875 truncates to 0 (a price below about 14.5) the cache stays 0 and every query recomputes the price; the model's move to cached does not cover that case (spiel.c:12335).",
+    "Ingredient amounts are divided by the raw divisor +0x36, not by the corrected divisor used for the capacity, so an object with ingredients and divisor 0 divides by zero (spiel.c:12324).",
     "An ingredient id 0xffff only formats an error message into a local buffer that is never shown."
   ]
 }

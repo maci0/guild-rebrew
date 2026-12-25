@@ -53,17 +53,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | update | `has_floor` | Pick step | The current mode is remembered and a new one is chosen. | `old = mode` |  | `d3_UpdateSceneDetailLevel.c:99` |
-| 1 | Pick step | automatic | `main_ctx && (small_floor \|\| wide_map)` | Apply if changed | Small floors and wide city maps always get the full mesh, whatever the option says. | `mode = 1`<br>`step = 1` |  | `d3_UpdateSceneDetailLevel.c:102` |
-| 2 | Pick step | automatic | `main_ctx && setting == 0` | Apply if changed | Option value 0 selects the coarsest mesh. | `mode = 4`<br>`step = 4` |  | `d3_UpdateSceneDetailLevel.c:114` |
-| 3 | Pick step | automatic | `main_ctx && setting == 1` | Apply if changed | Option value 1 selects the half mesh. | `mode = 2`<br>`step = 2` |  | `d3_UpdateSceneDetailLevel.c:120` |
-| 4 | Pick step | automatic | `main_ctx && setting == 2` | Apply if changed | Option value 2 selects the full mesh. | `mode = 1`<br>`step = 1` |  | `d3_UpdateSceneDetailLevel.c:126` |
-| 5 | Pick step | automatic | `main_ctx` | Apply if changed | Any other option value leaves the mode and d3_FloorDetailStep as they were. The local step stays 0, so a forced call rebuilds the floor with d3_SetFloorDetailLevel(floor, 0, 1), the full mesh level, whatever the stored mode says. |  |  | `d3_UpdateSceneDetailLevel.c:101` |
-| 6 | Pick step | automatic | `setting == 2` | Apply if changed | A secondary view uses the full mesh only at option value 2. d3_FloorDetailStep is not written on this path. | `mode = 1`<br>`step = 1` |  | `d3_UpdateSceneDetailLevel.c:134` |
-| 7 | Pick step | automatic |  | Apply if changed | A secondary view otherwise uses the half mesh and never the quarter mesh. | `mode = 2`<br>`step = 2` |  | `d3_UpdateSceneDetailLevel.c:139` |
-| 8 | Apply if changed | automatic | `mode == 1` | Step 1, full mesh | The floor is in full mesh mode. d3_SetFloorDetailLevel(floor, step >> 1, 1) runs only if the mode changed or force is set. |  | `d3_SetFloorDetailLevel` | `d3_UpdateSceneDetailLevel.c:145` |
-| 9 | Apply if changed | automatic | `mode == 2` | Step 2, half mesh | The floor is in half mesh mode. The rebuild call runs only if the mode changed or force is set. |  | `d3_SetFloorDetailLevel` | `d3_UpdateSceneDetailLevel.c:145` |
-| 10 | Apply if changed | automatic |  | Step 4, quarter mesh | The floor is in quarter mesh mode. The rebuild call runs only if the mode changed or force is set. |  | `d3_SetFloorDetailLevel` | `d3_UpdateSceneDetailLevel.c:145` |
+| 0 | any state | update | `has_floor` | Pick step | The current mode is remembered and a new one is chosen. | `old = mode` |  | `d3_UpdateSceneDetailLevel.c:98` |
+| 1 | Pick step | automatic | `main_ctx && (small_floor \|\| wide_map)` | Apply if changed | Small floors and wide city maps always get the full mesh, whatever the option says. | `mode = 1`<br>`step = 1` |  | `d3_UpdateSceneDetailLevel.c:101` |
+| 2 | Pick step | automatic | `main_ctx && setting == 0` | Apply if changed | Option value 0 selects the coarsest mesh. | `mode = 4`<br>`step = 4` |  | `d3_UpdateSceneDetailLevel.c:113` |
+| 3 | Pick step | automatic | `main_ctx && setting == 1` | Apply if changed | Option value 1 selects the half mesh. | `mode = 2`<br>`step = 2` |  | `d3_UpdateSceneDetailLevel.c:119` |
+| 4 | Pick step | automatic | `main_ctx && setting == 2` | Apply if changed | Option value 2 selects the full mesh. | `mode = 1`<br>`step = 1` |  | `d3_UpdateSceneDetailLevel.c:125` |
+| 5 | Pick step | automatic | `main_ctx` | Apply if changed | Any other option value leaves the mode and d3_FloorDetailStep as they were. The local step stays 0, so a forced call rebuilds the floor with d3_SetFloorDetailLevel(floor, 0, 1), the full mesh level, whatever the stored mode says. |  |  | `d3_UpdateSceneDetailLevel.c:100` |
+| 6 | Pick step | automatic | `setting == 2` | Apply if changed | A secondary view uses the full mesh only at option value 2. d3_FloorDetailStep is not written on this path. | `mode = 1`<br>`step = 1` |  | `d3_UpdateSceneDetailLevel.c:133` |
+| 7 | Pick step | automatic |  | Apply if changed | A secondary view otherwise uses the half mesh and never the quarter mesh. | `mode = 2`<br>`step = 2` |  | `d3_UpdateSceneDetailLevel.c:138` |
+| 8 | Apply if changed | automatic | `mode == 1` | Step 1, full mesh | The floor is in full mesh mode. d3_SetFloorDetailLevel(floor, step >> 1, 1) runs only if the mode changed or force is set. |  | `d3_SetFloorDetailLevel` | `d3_UpdateSceneDetailLevel.c:144` |
+| 9 | Apply if changed | automatic | `mode == 2` | Step 2, half mesh | The floor is in half mesh mode. The rebuild call runs only if the mode changed or force is set. |  | `d3_SetFloorDetailLevel` | `d3_UpdateSceneDetailLevel.c:144` |
+| 10 | Apply if changed | automatic |  | Step 4, quarter mesh | The floor is in quarter mesh mode. The rebuild call runs only if the mode changed or force is set. |  | `d3_SetFloorDetailLevel` | `d3_UpdateSceneDetailLevel.c:144` |
 
 ## Events
 

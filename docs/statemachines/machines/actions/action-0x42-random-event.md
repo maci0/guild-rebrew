@@ -62,7 +62,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `he_RunAction0x42EntityMsg` | C source | RELOC | GOLDTL `0x0054d810` | [`he_RunAction0x42EntityMsg.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunAction0x42EntityMsg.c) |
-| `he_StartRandomEvent` | C source | RELOC | GOLDTL `0x0054d7b0` | [`he_StartAction0x42EntityMsg.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartAction0x42EntityMsg.c) |
+| `he_StartRandomEvent` | C source | RELOC | GOLDTL `0x0054d7b0` | [`he_StartRandomEvent.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartRandomEvent.c) |
 
 ## Notes
 

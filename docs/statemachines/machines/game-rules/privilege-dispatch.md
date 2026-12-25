@@ -100,10 +100,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | check |  | Validate index and entity | The privilege menu, an AI routine or an office screen asks about one privilege of one person. |  |  | `gm_CheckPrivilege.c:9` |
-| 1 | Validate index and entity | automatic | `index >= 0x3a` | Idle | The index is outside the 58 known privileges. Code 0x40 tells the caller the request itself was invalid. | `ret = 0x40` |  | `gm_CheckPrivilege.c:11` |
-| 2 | Validate index and entity | automatic | `entity_null` | Idle | No person was passed. The request is rejected as invalid with code 0x40. | `ret = 0x40` |  | `gm_CheckPrivilege.c:14` |
-| 3 | Validate index and entity | automatic | `entity_kind >= 0xa` | Idle | Entity kinds of 10 and above are not persons who can hold privileges, so the answer is 1, not available. | `ret = 1` |  | `gm_CheckPrivilege.c:17` |
+| 0 | Idle | check |  | Validate index and entity | The privilege menu, an AI routine or an office screen asks about one privilege of one person. |  |  | `gm_CheckPrivilege.c:130` |
+| 1 | Validate index and entity | automatic | `index >= 0x3a` | Idle | The index is outside the 58 known privileges. Code 0x40 tells the caller the request itself was invalid. | `ret = 0x40` |  | `gm_CheckPrivilege.c:132` |
+| 2 | Validate index and entity | automatic | `entity_null` | Idle | No person was passed. The request is rejected as invalid with code 0x40. | `ret = 0x40` |  | `gm_CheckPrivilege.c:135` |
+| 3 | Validate index and entity | automatic | `entity_kind >= 0xa` | Idle | Entity kinds of 10 and above are not persons who can hold privileges, so the answer is 1, not available. | `ret = 1` |  | `gm_CheckPrivilege.c:138` |
 | 4 | Validate index and entity | automatic | `index == 0` | Handler runs | Privilege 0 (table slot 0x00) is decided by gm_HandleCourtshipCommand. It tests whether this person may use the privilege and may start its action. |  | `gm_HandleCourtshipCommand` | `0x00690478` |
 | 5 | Validate index and entity | automatic | `index == 1` | Handler runs | Privilege 1 (table slot 0x01) is decided by gm_HandleRankBelow3Privilege. It tests whether this person may use the privilege and may start its action. |  | `gm_HandleRankBelow3Privilege` | `0x0069047c` |
 | 6 | Validate index and entity | automatic | `index == 2` | Handler runs | Privilege 2 (table slot 0x02) is decided by he_HandleMedicusRequest. It tests whether this person may use the privilege and may start its action. |  | `he_HandleMedicusRequest` | `0x00690480` |
@@ -141,7 +141,7 @@ stateDiagram-v2
 | 38 | Validate index and entity | automatic | `index == 34` | Handler runs | Privilege 34 (table slot 0x22) is decided by gm_HandleBaumeisterPrivilege. It tests whether this person may use the privilege and may start its action. |  | `gm_HandleBaumeisterPrivilege` | `0x00690500` |
 | 39 | Validate index and entity | automatic | `index == 35` | Handler runs | Privilege 35 (table slot 0x23) is decided by gm_HandleBuergermeisterPrivilege. It tests whether this person may use the privilege and may start its action. |  | `gm_HandleBuergermeisterPrivilege` | `0x00690504` |
 | 40 | Validate index and entity | automatic | `index == 36` | Handler runs | Privilege 36 (table slot 0x24) is decided by gm_HandleSeniorGegenspionagePrivilege. It tests whether this person may use the privilege and may start its action. |  | `gm_HandleSeniorGegenspionagePrivilege` | `0x00690508` |
-| 41 | Validate index and entity | automatic | `index == 37` | Handler runs | Privilege 37 (table slot 0x25) is decided by the client body filed as lb_ExPlayerRecordBroadcast (lobbycommands.c:379). It requires Amt 0x18 (of the holder, or of the target in modes 2 and 4), returns 9 when flag 0x200 of +0x1c8 is set, and in mode 3 or 4 opens d2_ShowIncitingHatredDialog. |  | `lb_ExPlayerRecordBroadcast` | `0x0069050c` |
+| 41 | Validate index and entity | automatic | `index == 37` | Handler runs | Privilege 37 (table slot 0x25) is decided by gm_HandleIncitingHatredPrivilege. It requires Amt 0x18 (of the holder, or of the target in modes 2 and 4), returns 9 when flag 0x200 of +0x1c8 is set, and in mode 3 or 4 opens d2_ShowIncitingHatredDialog. |  | `gm_HandleIncitingHatredPrivilege` | `0x0069050c` |
 | 42 | Validate index and entity | automatic | `index == 38` | Handler runs | Privilege 38 (table slot 0x26) is decided by gm_HandleSpionageDurationPrivilege. It tests whether this person may use the privilege and may start its action. |  | `gm_HandleSpionageDurationPrivilege` | `0x00690510` |
 | 43 | Validate index and entity | automatic | `index == 39` | Handler runs | Privilege 39 (table slot 0x27) is decided by gm_HandleDrainTargetApPrivilege. It tests whether this person may use the privilege and may start its action. |  | `gm_HandleDrainTargetApPrivilege` | `0x00690514` |
 | 44 | Validate index and entity | automatic | `index == 40` | Handler runs | Privilege 40 (table slot 0x28) is decided by gm_ObjExpelWorker. It tests whether this person may use the privilege and may start its action. |  | `gm_ObjExpelWorker` | `0x00690518` |
@@ -162,7 +162,7 @@ stateDiagram-v2
 | 59 | Validate index and entity | automatic | `index == 55` | Handler runs | Privilege 55 (table slot 0x37) is decided by gm_HandleVerhoerMode2Privilege. It tests whether this person may use the privilege and may start its action. |  | `gm_HandleVerhoerMode2Privilege` | `0x00690554` |
 | 60 | Validate index and entity | automatic | `index == 56` | Handler runs | Privilege 56 (table slot 0x38) is decided by gm_HandlePrivilegeSlot56. It tests whether this person may use the privilege and may start its action. |  | `gm_HandlePrivilegeSlot56` | `0x00690558` |
 | 61 | Validate index and entity | automatic | `index == 57` | Handler runs | Privilege 57 (table slot 0x39) is decided by he_HandleExpelWorkersRequest. It tests whether this person may use the privilege and may start its action. |  | `he_HandleExpelWorkersRequest` | `0x0069055c` |
-| 62 | Handler runs | handler-returns |  | Idle | The handler's answer goes back to the caller unchanged: available, not available, blocked, or available through a blackmailed person. | `ret = handler_ret` |  | `gm_CheckPrivilege.c:20` |
+| 62 | Handler runs | handler-returns |  | Idle | The handler's answer goes back to the caller unchanged: available, not available, blocked, or available through a blackmailed person. | `ret = handler_ret` |  | `gm_CheckPrivilege.c:141` |
 
 ## Events
 
@@ -198,6 +198,6 @@ stateDiagram-v2
 ## Notes
 
 - The handler table was read from the GoldTL image at 0x00690478 (58 dword entries). The C file only declares it as char[].
-- Slot 37 holds the client body filed under the name lb_ExPlayerRecordBroadcast (lobbycommands.c:379, GoldTL 0x004f9300 RELOC). Only the server build at the same position (lobbycommands.c:304, SERVER 0x10014af0) broadcasts a player record; the client body is a privilege handler for Amt 0x18 that opens d2_ShowIncitingHatredDialog and labels the privilege with text 0x1dce.
+- Slot 37 holds gm_HandleIncitingHatredPrivilege (GoldTL 0x004f9300 RELOC), a privilege handler for Amt 0x18 that opens d2_ShowIncitingHatredDialog and labels the privilege with text 0x1dce.
 - The request argument starts with the mode: 1 query own privilege, 3 execute own privilege, 2 query through a blackmailed person, 4 execute through a blackmailed person.
 - The handler state links to privilege-request. Two more children of this machine by another author, privilege-action-handler and privilege-info-handler, describe the remaining handler families.

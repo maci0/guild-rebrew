@@ -47,9 +47,9 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Nothing pending | request-save |  | Save title pending | A command asked for a named save; it will be written at the end of a frame. |  |  | `main_RunFrameLoop.c:734` |
 | 1 | Countdown running | request-save |  | Save title pending | A named save is requested while a countdown already runs. |  |  | `main_RunFrameLoop.c:734` |
-| 2 | Nothing pending | request-wait |  | Countdown running | Another player asked for a save-and-wait; it runs at the next frame end that allows saving. | `countdown++` |  | `command.c:6175` |
-| 3 | Countdown running | request-wait |  | Countdown running | A further request while the countdown runs adds one more save-and-wait frame. | `countdown++` |  | `command.c:6175` |
-| 4 | Save title pending | request-wait |  | Save title pending | A save-and-wait request arrives while a named save is still waiting. | `countdown++` |  | `command.c:6175` |
+| 2 | Nothing pending | request-wait |  | Countdown running | Another player asked for a save-and-wait; it runs at the next frame end that allows saving. | `countdown++` |  | `command.c:12374` |
+| 3 | Countdown running | request-wait |  | Countdown running | A further request while the countdown runs adds one more save-and-wait frame. | `countdown++` |  | `command.c:12374` |
+| 4 | Save title pending | request-wait |  | Save title pending | A save-and-wait request arrives while a named save is still waiting. | `countdown++` |  | `command.c:12374` |
 | 5 | Save title pending | frame | `!hold && countdown > 1` | Countdown running | Saving is allowed: the named save is written and the countdown continues. | `name_kind = slot == 1 ? 1 : (slot == 0 ? 0 : 2)`<br>`countdown--`<br>`waits++` | `ls_SaveNetworkGame` `cm_SaveGameAndWait` | `main_RunFrameLoop.c:735` |
 | 6 | Save title pending | frame | `!hold` | Nothing pending | The title is copied and g_774988[0] is zeroed before the save. | `name_kind = slot == 1 ? 1 : (slot == 0 ? 0 : 2)`<br>`waits += countdown > 0 ? 1 : 0`<br>`countdown = 0` | `ls_SaveNetworkGame` `cm_SaveGameAndWait` | `main_RunFrameLoop.c:735` |
 | 7 | Countdown running | frame | `!hold && countdown > 1` | Countdown running | One more save-and-wait frame; more remain. | `countdown--`<br>`waits++` | `cm_SaveGameAndWait` | `main_RunFrameLoop.c:752` |
@@ -59,8 +59,8 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `request-save` | Title stored in g_774988 | System message 15 (command.c:6103) stored the save slot in cm_SaveRequestSlot and a save title in g_774988; the frame loop saves at the end of a frame. |
-| `request-wait` | main_FrameCountdownTicks + 1 | System message 17 (command.c:6175) names a player other than the local one, or -1, and adds one to the frame countdown; the save-and-wait routine runs once more at a frame end. |
+| `request-save` | Title stored in g_774988 | System message 15 (command.c:12277) stored the save slot in cm_SaveRequestSlot and a save title in g_774988; the frame loop saves at the end of a frame. |
+| `request-wait` | main_FrameCountdownTicks + 1 | System message 17 (command.c:12374) names a player other than the local one, or -1, and adds one to the frame countdown; the save-and-wait routine runs once more at a frame end. |
 | `frame` | End of a frame | A frame ends and the frame loop checks whether a save is waiting. |
 
 ## Variables
@@ -82,4 +82,4 @@ stateDiagram-v2
 ## Notes
 
 - g_774988 and cm_SaveRequestSlot are written by system message 15 and main_FrameCountdownTicks is incremented by system message 17, both in the command dispatcher in command.c.
-- cm_SaveGameAndWait(flags, g_14ac5e8) is called on every counted frame, not only when the countdown ends.
+- cm_SaveGameAndWait(flags, txt_TextEntries[0x1cb2]) is called on every counted frame, not only when the countdown ends.

@@ -62,7 +62,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | No buffer | call |  | No buffer | Nobody asked for a command, so nothing is read. | `ret = 0` |  | `0x004210bf` |
-| 1 | No buffer | arm |  | Reading header | The command layer wants the next server command. | `rx = 0` |  | `cm_PollCommandQueue.c:29` |
+| 1 | No buffer | arm |  | Reading header | The command layer wants the next server command. | `rx = 0` |  | `command.c:2890` |
 | 2 | Reading header | call | `n1 == 0` | Connection gone | The server closed the connection. | `ret = 1` | `nt_CloseClientConnection` | `0x004210f1` |
 | 3 | Reading header | call | `n1 == -1 && would_block` | Reading header | No data is waiting. The game loop tries again later. | `ret = 0` |  | `0x00421173` |
 | 4 | Reading header | call | `n1 == -1` | Connection gone | A network error is logged and the connection is shut. | `ret = 1` | `nt_LogWinsockError` `nt_CloseClientConnection` | `0x0042117a` |
@@ -84,7 +84,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `arm` | Buffer provided | cm_PollCommandQueue sets nt_RecvBuffer to its command slot (cm_PollCommandQueue.c:29). |
+| `arm` | Buffer provided | cm_PollCommandQueue sets nt_RecvBuffer to its command slot (command.c:2890). |
 | `call` | nt_Recv() | Called from cm_PollCommandQueue. |
 
 ## Variables
@@ -108,13 +108,13 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `nt_Recv` | native disassembly | RELOC | GOLDTL `0x004210a0` | [`nt_Recv.c`](../../../../src/Develop/Units/net/nt_Recv.c) |
-| `cm_PollCommandQueue` | C source | RELOC | GOLDTL `0x004c4940` | [`cm_PollCommandQueue.c`](../../../../src/Develop/DieGildeAddOn/command/cm_PollCommandQueue.c) |
+| `nt_Recv` | native disassembly | RELOC | GOLDTL `0x004210a0` | [`net.c`](../../../../src/Develop/Units/net/net.c) |
+| `cm_PollCommandQueue` | C source | RELOC | GOLDTL `0x004c4940` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 
-- Read from the disassembly of Europa1400Gold_TL.exe at 0x004210a0 (488 bytes). The C body in nt_Recv.c is NEAR_MATCHING and shows the same control flow.
+- Read from the disassembly of Europa1400Gold_TL.exe at 0x004210a0 (488 bytes). The C body in nt_Recv.c shows the same control flow.
 - The three sequence messages are built with sprintf into a stack buffer and not passed to a logger in the client (0x004211f5, 0x0042121e, 0x0042123c).
 - Unlike the server, the client has no idle deadline. recv returning 0 closes the connection at once.
 - nt_ReceivedBytes grows by every recv result (0x00421112, 0x004211ac).
-- GOLDDETL nt_Recv (0x0041df70, NEAR_MATCHING) and GOLD nt_Recv (0x00424c80, SIZE_MISMATCH) are instruction for instruction equal to GOLDTL nt_Recv (0x004210a0) once addresses are masked, with nt_LogWinsockError as the logger in GOLD; only the trailing padding differs.
+- GOLDDETL nt_Recv (0x0041df70) and GOLD nt_Recv (0x00424c80) are instruction for instruction equal to GOLDTL nt_Recv (0x004210a0) once addresses are masked, with nt_LogWinsockError as the logger in GOLD; only the trailing padding differs.

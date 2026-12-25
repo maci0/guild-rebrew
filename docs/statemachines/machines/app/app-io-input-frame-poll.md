@@ -58,7 +58,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Between polls | frame-start |  | Take queued mouse snapshot | A new frame begins and fixes the mouse state it will work with. |  | `main_PumpWindowMessages` `io_PopQueuedInputState` | `main_RunFrameLoop.c:243` |
-| 1 | Take queued mouse snapshot | step |  | Drain keyboard buffer | The keys pressed since the last frame are read next. io_PopQueuedInputState always ends by polling the keyboard, whether or not a mouse snapshot was found. |  | `io_PollKeyboardInput` | `client_state.c:87` |
+| 1 | Take queued mouse snapshot | step |  | Drain keyboard buffer | The keys pressed since the last frame are read next. io_PopQueuedInputState always ends by polling the keyboard, whether or not a mouse snapshot was found. |  | `io_PollKeyboardInput` | `io_input_state.c:87` |
 | 2 | Drain keyboard buffer | step |  | Frame runs | Input for this frame is complete. |  |  | `main_RunFrameLoop.c:244` |
 | 3 | Frame runs | step |  | Drain mouse buffer | After drawing, the mouse device is read so the next frame has fresh data. |  | `io_PollMouseInput` | `main_RunFrameLoop.c:592` |
 | 4 | Drain mouse buffer | step | `!mouse_device` | Between polls | Without a DirectInput mouse the poll only clears the movement deltas and returns: no clamping, no Windows cursor and no click update. | `frames++` |  | `io_PollMouseInput.c:236` |
@@ -68,7 +68,7 @@ stateDiagram-v2
 | 8 | Clamp and follow the Windows cursor | step | `acquire_flags4` | Update click detectors | Absolute mode: the game cursor takes the clamped Windows cursor position. |  | `GetCursorPos` `ScreenToClient` `io_UpdateMouseClickState` | `io_PollMouseInput.c:357` |
 | 9 | Clamp and follow the Windows cursor | step |  | Update click detectors | The Windows cursor is not followed: the cursor keeps the clamped DirectInput position. |  | `io_UpdateMouseClickState` | `io_PollMouseInput.c:360` |
 | 10 | Update click detectors | step |  | Between polls | The poll is finished. In main_RunFrameLoop the menu mouse position d2_MouseX/Y is then copied from the polled state when the Windows cursor is used. | `frames++` |  | `main_RunFrameLoop.c:593` |
-| 11 | Between polls | reset |  | Between polls | A caller wants input to start clean: mouse and keyboard are polled once and the published cursor is overwritten with the polled one, skipping the queue. |  | `io_PollMouseInput` `io_PollKeyboardInput` | `client_state.c:50` |
+| 11 | Between polls | reset |  | Between polls | A caller wants input to start clean: mouse and keyboard are polled once and the published cursor is overwritten with the polled one, skipping the queue. |  | `io_PollMouseInput` `io_PollKeyboardInput` | `io_input_state.c:50` |
 | 12 | Between polls | immediate-poll |  | Between polls | Alternative poll that reads the instantaneous mouse state (GetDeviceState) instead of buffered events, writes cursor position and the left button held flag straight into the published state, sets CursorOsBypass and moves the Windows cursor there. No caller of it exists in the reconstructed sources. |  | `io_FormatInputError` `ClientToScreen` `SetCursorPos` | `io_PollDirectInputMouse.c:49` |
 
 ## Events
@@ -94,12 +94,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `io_PopQueuedInputState` | C source | RELOC | GOLDTL `0x00412630` | [`client_state.c`](../../../../src/Develop/DieGildeAddOn/game/client_state.c) |
+| `io_PopQueuedInputState` | C source | RELOC | GOLDTL `0x00412630` | [`io_input_state.c`](../../../../src/Develop/DieGildeAddOn/game/io_input_state.c) |
 | `io_PollKeyboardInput` | C source | RELOC | GOLDTL `0x004124b0` | [`io_PollKeyboardInput.c`](../../../../src/Develop/DieGildeAddOn/game/io_PollKeyboardInput.c) |
 | `io_PollMouseInput` | C source | RELOC | GOLDTL `0x00411fe0` | [`io_PollMouseInput.c`](../../../../src/Develop/DieGildeAddOn/game/io_PollMouseInput.c) |
 | `io_UpdateMouseClickState` | C source | RELOC | GOLDTL `0x00411b80` | [`io_UpdateMouseClickState.c`](../../../../src/Develop/DieGildeAddOn/game/io_UpdateMouseClickState.c) |
-| `io_ResetInputToCursor` | C source | RELOC | GOLDTL `0x00412610` | [`client_state.c`](../../../../src/Develop/DieGildeAddOn/game/client_state.c) |
-| `io_SetMouseCursorPos` | C source | RELOC | GOLDTL `0x004125c0` | [`client_state.c`](../../../../src/Develop/DieGildeAddOn/game/client_state.c) |
+| `io_ResetInputToCursor` | C source | RELOC | GOLDTL `0x00412610` | [`io_input_state.c`](../../../../src/Develop/DieGildeAddOn/game/io_input_state.c) |
+| `io_SetMouseCursorPos` | C source | RELOC | GOLDTL `0x004125c0` | [`io_input_state.c`](../../../../src/Develop/DieGildeAddOn/game/io_input_state.c) |
 | `io_PollDirectInputMouse` | C source | RELOC | GOLDTL `0x004123a0` | [`io_PollDirectInputMouse.c`](../../../../src/Develop/DieGildeAddOn/game/io_PollDirectInputMouse.c) |
 | `main_RunFrameLoop` | C source | RELOC | GOLDTL `0x005373e0` | [`main_RunFrameLoop.c`](../../../../src/Develop/DieGildeAddOn/game/main_RunFrameLoop.c) |
 
@@ -114,7 +114,7 @@ stateDiagram-v2
 
 ## Notes
 
-- io_UpdateMouseClickState is SIZE_MISMATCH; its part was read from the GoldTL bytes at 0x411b80. The other functions are RELOC in GoldTL.
+- The part in io_UpdateMouseClickState was read from the GoldTL bytes at 0x411b80. The other functions are RELOC in GoldTL.
 - Gold names the pop function io_PollInputSnapshots (0x411440, io_PollInputSnapshots.c). It does the same work on Gold addresses.
 - io_SetMouseCursorPos writes one position into the polled state, the device state and the published state and, unless CursorOsBypass is set, moves the Windows cursor too.
 - io_PollDirectInputMouse exists only in GoldTL (0x4123a0). It reports DirectInput errors as text ("Access to Input Device Lost", "Device not aquired" and others) and sets CursorOsBypass to 1.
