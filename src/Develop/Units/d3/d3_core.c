@@ -8862,6 +8862,129 @@ D3C_29_Res d3_TestObjectFrustum(char* a, char* b, int c)
 
 #endif
 
+#ifdef REBREW_GOLD
+extern char d3_ClipVertices[];
+typedef struct D3_CLIP_VERTEX {
+	float x;
+	float y;
+	float z;
+	float w;
+	char pad10[0x1c];
+	float f2c;
+	char pad30[0x10];
+	unsigned char b40;
+	unsigned char b41;
+	unsigned char b42;
+	unsigned char b43;
+	char pad44[0xb];
+	unsigned char b4f;
+} D3_CLIP_VERTEX;
+
+/* Clips the vertex list in the first list buffer against the planes of a0
+ * (Sutherland-Hodgman), alternating the two list buffers at 0xfc4c60. */
+/* ADDRESS: GOLD 0x00439c90 */
+/* ADDRESS: GOLDDE 0x00439c90 */
+int d3_ClipVertexList(unsigned int* a0)
+{
+	float t;
+	unsigned int k;
+	float* pl;
+	D3_CLIP_VERTEX* tmp;
+	D3_CLIP_VERTEX** cur;
+	D3_CLIP_VERTEX** out;
+	D3_CLIP_VERTEX* v;
+	D3_CLIP_VERTEX* n;
+	unsigned int pi;
+	float dn;
+	float delta[4];
+	float alpha_delta;
+	int inside;
+	int next_inside;
+	int channel;
+	int* r1;
+	int* r2;
+	int* r3;
+	int* r4;
+	int* r5;
+	float dc;
+
+	*(int*) &d3_ClipOutputCount = 0;
+	if (((unsigned int) a0 + 8 | *a0 | (unsigned int) a0) == 0) {
+		return 0;
+	}
+	tmp = (D3_CLIP_VERTEX*) d3_ClipVertices;
+	pi = 0;
+	if (pi < *a0) {
+		pl = (float*) &a0[3];
+		do {
+			*(int*) &d3_ClipOutputCount = 0;
+			cur = (D3_CLIP_VERTEX**) ((pi & 1) * 0x200 + ((int) d3_ClipVertexLists));
+			v = cur[0];
+			dc = v->z * pl[1] + v->y * pl[0] + v->x * pl[-1];
+			cur[*(int*) &d3_ClipInputCount] = v;
+			out = (D3_CLIP_VERTEX**) (((pi - 1) & 1) * 0x200 + ((int) d3_ClipVertexLists));
+			inside = dc >= pl[2];
+			k = 0;
+			if (k < d3_ClipInputCount) {
+				do {
+					v = cur[0];
+					n = cur[1];
+					dn = (n->y) * pl[0] + (n->x * (pl[-1]) + (n->z) * pl[1]);
+					next_inside = dn >= pl[2] ? 1 : 0;
+					if (inside) {
+						*out++ = v;
+						*(int*) &d3_ClipOutputCount = *(int*) &d3_ClipOutputCount + 1;
+					}
+					if (inside != next_inside) {
+						t = (pl[2] - dc) / (dn - dc);
+						delta[0] = (n->x) - (v->x);
+						delta[1] = (n->y) - v->y;
+						delta[2] = (n->z) - (v->z);
+						delta[3] = (n->w) - (v->w);
+						tmp->x = delta[0] * t + v->x;
+						tmp->y = delta[1] * t + v->y;
+						tmp->z = delta[2] * t + v->z;
+						tmp->w = delta[3] * t + v->w;
+						tmp->f2c = (n->f2c - v->f2c) * t + v->f2c;
+						delta[0] = (float) ((int) n->b40 - (int) v->b40);
+						delta[1] = (float) ((int) n->b41 - (int) v->b41);
+						delta[2] = (float) ((int) n->b42 - (int) v->b42);
+						delta[3] = (float) ((int) n->b43 - (int) v->b43);
+						alpha_delta = (float) ((int) n->b4f - (int) v->b4f);
+						r1 = &channel;
+						d3_FloatToInt(r1, delta[0] * t + v->b40);
+						tmp->b40 = (unsigned char) channel;
+						r2 = &channel;
+						d3_FloatToInt(r2, delta[1] * t + v->b41);
+						tmp->b41 = (unsigned char) channel;
+						r3 = &channel;
+						d3_FloatToInt(r3, delta[2] * t + v->b42);
+						tmp->b42 = (unsigned char) channel;
+						r4 = &channel;
+						d3_FloatToInt(r4, delta[3] * t + v->b43);
+						tmp->b43 = (unsigned char) channel;
+						r5 = &channel;
+						d3_FloatToInt(r5, alpha_delta * t + v->b4f);
+						tmp->b4f = (unsigned char) channel;
+						*out++ = tmp;
+						*(int*) &d3_ClipOutputCount = *(int*) &d3_ClipOutputCount + 1;
+						tmp++;
+					}
+					dc = dn;
+					inside = next_inside;
+					k++;
+					cur++;
+				} while (k < d3_ClipInputCount);
+			}
+			*(int*) &d3_ClipInputCount = *(int*) &d3_ClipOutputCount;
+			pi++;
+			pl += 4;
+		} while (pi < *a0);
+	}
+	return ((pi & 1) * 0x200 + ((int) d3_ClipVertexLists));
+}
+#endif
+
 /* --- d3_SelectObjectLod.c --- */
 
 extern float d3_InvViewportZFar;
@@ -11173,131 +11296,8 @@ void d3_ReleaseObjectResources(char*);
 
 #ifdef REBREW_GOLD
 void d3_DisposeObject(D3_OBJECT_VIEW_GOLD* obj);
-int d3_ClipVertexList(unsigned int*);
 #else
 void d3_DisposeObject(D3_OBJECT_VIEW_TL* obj);
-#endif
-
-#ifdef REBREW_GOLD
-typedef struct D3_CLIP_VERTEX {
-	float x;
-	float y;
-	float z;
-	float w;
-	char pad10[0x1c];
-	float f2c;
-	char pad30[0x10];
-	unsigned char b40;
-	unsigned char b41;
-	unsigned char b42;
-	unsigned char b43;
-	char pad44[0xb];
-	unsigned char b4f;
-} D3_CLIP_VERTEX;
-
-/* Clips the vertex list in the first list buffer against the planes of a0
- * (Sutherland-Hodgman), alternating the two list buffers at 0xfc4c60. */
-/* ADDRESS: GOLD 0x00439c90 */
-/* ADDRESS: GOLDDE 0x00439c90 */
-int d3_ClipVertexList(unsigned int* a0)
-{
-	float t;
-	unsigned int k;
-	float* pl;
-	D3_CLIP_VERTEX* tmp;
-	D3_CLIP_VERTEX** cur;
-	D3_CLIP_VERTEX** out;
-	D3_CLIP_VERTEX* v;
-	D3_CLIP_VERTEX* n;
-	unsigned int pi;
-	float dn;
-	float delta[4];
-	float alpha_delta;
-	int inside;
-	int next_inside;
-	int channel;
-	int* r1;
-	int* r2;
-	int* r3;
-	int* r4;
-	int* r5;
-	float dc;
-
-	*(int*) &d3_ClipOutputCount = 0;
-	if (((unsigned int) a0 + 8 | *a0 | (unsigned int) a0) == 0) {
-		return 0;
-	}
-	tmp = (D3_CLIP_VERTEX*) d3_ClipVertices;
-	pi = 0;
-	if (pi < *a0) {
-		pl = (float*) &a0[3];
-		do {
-			*(int*) &d3_ClipOutputCount = 0;
-			cur = (D3_CLIP_VERTEX**) ((pi & 1) * 0x200 + ((int) d3_ClipVertexLists));
-			v = cur[0];
-			dc = v->z * pl[1] + v->y * pl[0] + v->x * pl[-1];
-			cur[*(int*) &d3_ClipInputCount] = v;
-			out = (D3_CLIP_VERTEX**) (((pi - 1) & 1) * 0x200 + ((int) d3_ClipVertexLists));
-			inside = dc >= pl[2];
-			k = 0;
-			if (k < d3_ClipInputCount) {
-				do {
-					v = cur[0];
-					n = cur[1];
-					dn = (n->y) * pl[0] + (n->x * (pl[-1]) + (n->z) * pl[1]);
-					next_inside = dn >= pl[2] ? 1 : 0;
-					if (inside) {
-						*out++ = v;
-						*(int*) &d3_ClipOutputCount = *(int*) &d3_ClipOutputCount + 1;
-					}
-					if (inside != next_inside) {
-						t = (pl[2] - dc) / (dn - dc);
-						delta[0] = (n->x) - (v->x);
-						delta[1] = (n->y) - v->y;
-						delta[2] = (n->z) - (v->z);
-						delta[3] = (n->w) - (v->w);
-						tmp->x = delta[0] * t + v->x;
-						tmp->y = delta[1] * t + v->y;
-						tmp->z = delta[2] * t + v->z;
-						tmp->w = delta[3] * t + v->w;
-						tmp->f2c = (n->f2c - v->f2c) * t + v->f2c;
-						delta[0] = (float) ((int) n->b40 - (int) v->b40);
-						delta[1] = (float) ((int) n->b41 - (int) v->b41);
-						delta[2] = (float) ((int) n->b42 - (int) v->b42);
-						delta[3] = (float) ((int) n->b43 - (int) v->b43);
-						alpha_delta = (float) ((int) n->b4f - (int) v->b4f);
-						r1 = &channel;
-						d3_FloatToInt(r1, delta[0] * t + v->b40);
-						tmp->b40 = (unsigned char) channel;
-						r2 = &channel;
-						d3_FloatToInt(r2, delta[1] * t + v->b41);
-						tmp->b41 = (unsigned char) channel;
-						r3 = &channel;
-						d3_FloatToInt(r3, delta[2] * t + v->b42);
-						tmp->b42 = (unsigned char) channel;
-						r4 = &channel;
-						d3_FloatToInt(r4, delta[3] * t + v->b43);
-						tmp->b43 = (unsigned char) channel;
-						r5 = &channel;
-						d3_FloatToInt(r5, alpha_delta * t + v->b4f);
-						tmp->b4f = (unsigned char) channel;
-						*out++ = tmp;
-						*(int*) &d3_ClipOutputCount = *(int*) &d3_ClipOutputCount + 1;
-						tmp++;
-					}
-					dc = dn;
-					inside = next_inside;
-					k++;
-					cur++;
-				} while (k < d3_ClipInputCount);
-			}
-			*(int*) &d3_ClipInputCount = *(int*) &d3_ClipOutputCount;
-			pi++;
-			pl += 4;
-		} while (pi < *a0);
-	}
-	return ((pi & 1) * 0x200 + ((int) d3_ClipVertexLists));
-}
 #endif
 
 /* Inferred name and placement; this removes a list node, not its hierarchy. */
@@ -16139,6 +16139,445 @@ void d3_InterpolateByteSpan(unsigned char* buf, int x0, int x1, unsigned char c0
 	}
 }
 
+#if defined(REBREW_GOLD)
+__inline static void copy0(void* dst, void* src, int count);
+__inline static void fill_bytes(void* dst, int value, int count);
+__inline static void fill0(void* dst, int count);
+
+#pragma optimize("y", off)
+#undef MAX
+#define MAX(a, b) ((a) > (b) ? (a) : (b))
+/* Attested name; Gold's tiles own raw geometry rather than TL's COM buffers. */
+/* ADDRESS: GOLD 0x00440360 */
+/* ADDRESS: GOLDDE 0x00440360 */
+void PrepareFloorWater(D3_FLOOR_GOLD* floor)
+{
+	char name[64];
+	char text[256];
+	D3_FLOOR_MATERIAL* materials;
+	D3_FLOOR_CHUNK* chunk;
+	D3_FLOOR_WATER_ROW* strip;
+	D3_FLOOR_VERTEX* vertices;
+	D3_FLOOR_FACE* face;
+	SCENE_RESOURCE* texture;
+	WATER_TEXTURE_STYLE style;
+	unsigned char* water_mask;
+	unsigned char* regions;
+	unsigned char found;
+	unsigned char open;
+	unsigned char inside;
+	unsigned char value;
+	unsigned char start_value;
+	unsigned char end_value;
+	int old_count;
+	int first;
+	int row;
+	int col;
+	int x;
+	int y;
+	int i;
+	int index;
+	int start;
+	int cell_col;
+	int cell_row;
+	unsigned char corners;
+	int last_x;
+	int last_y;
+	int vertex_count;
+	int face_count;
+	int size;
+	int offset;
+
+	old_count = floor->waterRegionCount;
+	floor->waterRegionCount = 0;
+	if (floor->waterTextureSlot.u8 == 0xff) {
+		for (i = 0; i < 8; i++) {
+			strcpy(name, floor->textureNames + i * 0x40);
+			strupr(name);
+			if (strstr(name, "WASSER")) {
+				floor->waterTextureSlot.u8 = i;
+				break;
+			}
+		}
+	}
+	for (y = 0; y < 8; y++) {
+		for (x = 0; x < 8; x++) {
+			floor->chunks[y][x].has_water = 0;
+		}
+	}
+	if (floor->waterTextureSlot.u8 < 0xff) {
+		found = 0;
+		water_mask = m_alloc(floor->heightGridSide.s32 * floor->heightGridSide.s32, "d3_fl:Water(water_mask)");
+		for (y = 0; y < floor->heightGridSide.s32 - 4; y++) {
+			for (x = 0; x < floor->heightGridSide.s32 - 4; x++) {
+				index = y * floor->heightGridSide.u32 + x;
+				if (floor->textureMap[index] == floor->waterTextureSlot.u8) {
+					found = 1;
+					cell_row = y / floor->floorCellSpan.s32;
+					cell_col = x / floor->floorCellSpan.s32;
+					floor->chunks[cell_row][cell_col].has_water = 1;
+					if (y % floor->floorCellSpan.s32 == 0 && y > 0) {
+						floor->chunks[cell_row - 1][cell_col].has_water = 1;
+					}
+					if (x % floor->floorCellSpan.s32 == 0 && x > 0) {
+						floor->chunks[cell_row][cell_col - 1].has_water = 1;
+					}
+					if (x % floor->floorCellSpan.s32 == 0 && x > 0 && y % floor->floorCellSpan.s32 == 0 && y > 0) {
+						floor->chunks[cell_row - 1][cell_col - 1].has_water = 1;
+					}
+					water_mask[index] = 0xff;
+					water_mask[((x - 1) & floor->gridWrapMask) + y * floor->heightGridSide.u32] = 0xff;
+					water_mask[((x + 1) & floor->gridWrapMask) + y * floor->heightGridSide.u32] = 0xff;
+					water_mask
+						[((y - 1) & floor->gridWrapMask) * floor->heightGridSide.u32 +
+						 ((x - 1) & floor->gridWrapMask)] = 0xff;
+					(water_mask + ((y - 1) & floor->gridWrapMask) * floor->heightGridSide.u32)[x] = 0xff;
+					water_mask
+						[((y - 1) & floor->gridWrapMask) * floor->heightGridSide.u32 +
+						 ((x + 1) & floor->gridWrapMask)] = 0xff;
+					water_mask
+						[((y + 1) & floor->gridWrapMask) * floor->heightGridSide.u32 +
+						 ((x - 1) & floor->gridWrapMask)] = 0xff;
+					(water_mask + ((y + 1) & floor->gridWrapMask) * floor->heightGridSide.u32)[x] = 0xff;
+					water_mask
+						[((y + 1) & floor->gridWrapMask) * floor->heightGridSide.u32 +
+						 ((x + 1) & floor->gridWrapMask)] = 0xff;
+				}
+			}
+		}
+		if (found) {
+			if (floor->waterHeightMap.up) {
+				for (index = 0; index < floor->heightGridSide.s32 * floor->heightGridSide.s32; index++) {
+					floor->waterHeightMap.up[index] &= water_mask[index];
+					if (water_mask[index] == 0xff && floor->waterHeightMap.up[index] == 0) {
+						floor->waterHeightMap.up[index] = 0xff;
+					}
+				}
+			}
+			else {
+				floor->waterHeightMap.vp =
+					m_alloc(floor->heightGridSide.s32 * floor->heightGridSide.s32, "d3_fl:Water(height)");
+				copy0(floor->waterHeightMap.vp, water_mask, floor->heightGridSide.s32 * floor->heightGridSide.s32);
+			}
+			for (row = 0; row < floor->heightGridSide.s32; row++) {
+				open = 0;
+				for (col = 0; col < floor->heightGridSide.s32; col++) {
+					index = row * floor->heightGridSide.u32 + col;
+					if (floor->waterHeightMap.up[index] == 0xff && !open) {
+						open = 1;
+						start = col;
+						if (col > 0 && floor->waterHeightMap.up[index - 1] > 0) {
+							start_value = MAX(1, floor->waterHeightMap.up[index - 1]);
+						}
+						else {
+							start_value = MAX(1, floor->heightMap.up[index] - 2);
+						}
+					}
+					else if (floor->waterHeightMap.up[index] != 0xff && open) {
+						open = 0;
+						if (floor->waterHeightMap.up[index] > 0) {
+							end_value = MAX(1, floor->waterHeightMap.up[index]);
+						}
+						else {
+							end_value = MAX(1, floor->heightMap.up[index - 1] - 2);
+						}
+						d3_InterpolateByteSpan(
+							floor->waterHeightMap.up + row * floor->heightGridSide.u32,
+							start,
+							col - 1,
+							start_value,
+							end_value
+						);
+					}
+				}
+				if (open) {
+					end_value = MAX(1, floor->heightMap.up[(row + 1) * floor->heightGridSide.u32 - 1] - 2);
+					d3_InterpolateByteSpan(
+						floor->waterHeightMap.up + row * floor->heightGridSide.u32,
+						start,
+						floor->heightGridSide.u32 - 1,
+						start_value,
+						end_value
+					);
+				}
+			}
+			for (row = 0; row < floor->heightGridSide.s32; row++) {
+				for (col = 0; col < floor->heightGridSide.s32; col++) {
+					corners = floor->textureMap[row * floor->heightGridSide.u32 + col] == floor->waterTextureSlot.u8;
+					corners = (corners << 1) |
+							  (floor->textureMap[((row + 1) & floor->gridWrapMask) * floor->heightGridSide.u32 + col] ==
+							   floor->waterTextureSlot.u8);
+					corners = (corners << 1) |
+							  (floor->textureMap[row * floor->heightGridSide.u32 + ((col + 1) & floor->gridWrapMask)] ==
+							   floor->waterTextureSlot.u8);
+					corners = (corners << 1) | (floor->textureMap
+													[((row + 1) & floor->gridWrapMask) * floor->heightGridSide.u32 +
+													 ((col + 1) & floor->gridWrapMask)] == floor->waterTextureSlot.u8);
+					switch (corners) {
+					case 2:
+					case 4:
+					case 6:
+					case 11:
+					case 13:
+						floor->fullResolutionSubdivision.up[row * floor->heightGridSide.u32 + col] &= 0x7f;
+						break;
+					case 1:
+					case 7:
+					case 8:
+					case 9:
+					case 14:
+						floor->fullResolutionSubdivision.up[row * floor->heightGridSide.u32 + col] |= 0x80;
+						break;
+					}
+				}
+			}
+			regions = m_alloc(floor->heightGridSide.s32 * floor->heightGridSide.s32, "d3_fl:Water(CalcRegions)");
+			fill_bytes(regions, 0xff, floor->heightGridSide.s32 * floor->heightGridSide.s32);
+			for (y = 0; y < floor->heightGridSide.s32 - 1; y++) {
+				for (x = 0; x < floor->heightGridSide.s32 - 1; x++) {
+					if (regions[y * floor->heightGridSide.u32 + x] == 0xff &&
+						floor->waterHeightMap.up[y * floor->heightGridSide.u32 + x] > 0 &&
+						floor->waterHeightMap.up[(y + 1) * floor->heightGridSide.u32 + x] > 0 &&
+						floor->waterHeightMap.up[y * floor->heightGridSide.u32 + x + 1] > 0 &&
+						floor->waterHeightMap.up[(y + 1) * floor->heightGridSide.u32 + x + 1] > 0) {
+						regions[y * floor->heightGridSide.u32 + x] = 0xfe;
+					}
+				}
+			}
+			for (y = 0; y < floor->heightGridSide.s32 - 1; y++) {
+				for (col = 0; col < floor->heightGridSide.s32 - 1; col++) {
+					if (regions[y * floor->heightGridSide.u32 + col] == 0xfe) {
+						d3_FillWaterRegion(regions, floor->heightGridSide.s32, col, y, 0xfe, floor->waterRegionCount++);
+					}
+				}
+			}
+			if (floor->waterRegionCount != old_count) {
+				materials = m_alloc(floor->waterRegionCount * sizeof(D3_FLOOR_MATERIAL), "d3_fl:Water(Regions)");
+				if (old_count > floor->waterRegionCount) {
+					copy0(materials, floor->waterRegions.vp, floor->waterRegionCount * sizeof(D3_FLOOR_MATERIAL));
+				}
+				else {
+					first = 0;
+					if (old_count > 0) {
+						copy0(materials, floor->waterRegions.vp, old_count * sizeof(D3_FLOOR_MATERIAL));
+						first = old_count;
+					}
+					texture = (SCENE_RESOURCE*) d3_FindTextureByName("EF_WASS_06A_2T_W_AN0");
+					if (!texture) {
+						style.value = 0;
+						style.alpha = 0xac;
+						texture = d3_LoadOrReuseTexture("EF_WASS_06A_2T_W_AN0", style.value, 0, 0);
+						if (texture) {
+							d3_LoadTextureSurface(texture, 0);
+						}
+					}
+					for (row = first; row < floor->waterRegionCount; row++) {
+						materials[row].active_texture = (int) texture;
+						materials[row].base_texture = (char*) texture;
+						if (texture) {
+							*(int*) &materials[row].brightness_base = *(int*) &texture->alpha;
+							if (first < floor->waterRegionCount - 1) {
+								d3_AddRefTexture(texture, 1);
+							}
+						}
+						else {
+							*(int*) &materials[row].brightness_base = 0;
+						}
+						materials[row].brightness_scale = 63.0f;
+						materials[row].wave_phase_rate[0] = 0.023f;
+						materials[row].wave_phase_rate[1] = 0.02f;
+						materials[row].wave_phase_rate[2] = 0.027f;
+						materials[row].wave_phase_rate[3] = 0.03f;
+						materials[row].wave_amplitude[0] = 1.0f;
+						materials[row].wave_amplitude[1] = 1.0f;
+						materials[row].wave_amplitude[2] = 1.0f;
+						materials[row].wave_amplitude[3] = 31.0f;
+						materials[row].u_scroll_rate = 0.0f;
+						materials[row].v_scroll_rate = 0.0f;
+						materials[row].last_update_time = gm_GameTicks;
+						materials[row].v_scroll = 0.0f;
+						materials[row].u_scroll = 0.0f;
+						materials[row].wave_phase[0] = 0.0f;
+						materials[row].wave_phase[1] = 0.0f;
+						materials[row].wave_phase[2] = 0.0f;
+						materials[row].wave_phase[3] = 0.0f;
+					}
+				}
+				if (floor->waterRegions.vp) {
+					m_FreeTracked(floor->waterRegions.vp);
+					floor->waterRegions.vp = 0;
+				}
+				floor->waterRegions.vp = materials;
+			}
+			for (row = 0; row < 8; row++) {
+				for (col = 0; col < 8; col++) {
+					if (floor->chunks[row][col].has_water) {
+						chunk = &floor->chunks[row][col];
+						if (!chunk->water_rows) {
+							chunk->water_rows = m_alloc(
+								floor->floorCellSpan.s32 * floor->floorCellSpan.s32 / 2 * sizeof(D3_FLOOR_WATER_ROW),
+								str_d3_fl_Water_strips
+							);
+						}
+						strip = chunk->water_rows;
+						vertex_count = 0;
+						face_count = 0;
+						last_y = row == 7 ? floor->heightGridSide.u32 - 4 : (row + 1) * floor->floorCellSpan.u32;
+						for (y = row * floor->floorCellSpan.u32; y <= last_y; y++) {
+							inside = 0;
+							last_x = col == 7 ? floor->heightGridSide.u32 - 4 : (col + 1) * floor->floorCellSpan.u32;
+							for (x = col * floor->floorCellSpan.u32; x <= last_x; x++) {
+								index =
+									(y & floor->gridWrapMask) * floor->heightGridSide.u32 + (x & floor->gridWrapMask);
+								if (!inside) {
+									if (floor->waterHeightMap.up[index] > 0 &&
+										((y < (row + 1) * floor->floorCellSpan.s32 &&
+										  x < (col + 1) * floor->floorCellSpan.s32 && regions[index] < 0xff) ||
+										 (y > row * floor->floorCellSpan.s32 &&
+										  regions[index - floor->heightGridSide.u32] < 0xff) ||
+										 (x > col * floor->floorCellSpan.s32 && regions[index - 1] < 0xff))) {
+										inside = 1;
+										strip->row = y;
+										strip->first = x;
+										strip->f00 = vertex_count;
+										strip->material = 0xff;
+									}
+								}
+								else if (floor->waterHeightMap.up[index] == 0) {
+									inside = 0;
+									strip->last = x - 1;
+									if (strip->first < strip->last) {
+										vertex_count += strip->last - strip->first + 1;
+										strip++;
+									}
+								}
+								if (y < (row + 1) * floor->floorCellSpan.s32 &&
+									x < (col + 1) * floor->floorCellSpan.s32 && regions[index] < 0xff) {
+									face_count += 2;
+								}
+							}
+							if (inside) {
+								strip->last = (col + 1) * floor->floorCellSpan.u32;
+								if (strip->first < strip->last) {
+									vertex_count += strip->last - strip->first + 1;
+									strip++;
+								}
+							}
+						}
+						strip->row = -1;
+						if (chunk->water_vertices && chunk->water_vertex_count != vertex_count) {
+							m_FreeTracked(chunk->water_vertices);
+							chunk->water_vertices = 0;
+						}
+						chunk->water_vertex_count = vertex_count;
+						if (!chunk->water_vertices) {
+							chunk->water_vertices =
+								m_alloc(vertex_count * sizeof(D3_FLOOR_VERTEX), "d3_fl:Water(points)");
+						}
+						else {
+							fill0(chunk->water_vertices, vertex_count * sizeof(D3_FLOOR_VERTEX));
+						}
+						vertices = chunk->water_vertices;
+						for (i = 0; i < chunk->water_vertex_count; i++) {
+							vertices[i].f48 = 0;
+							vertices[i].flags = 0;
+							vertices[i].diffuse.color = vertices[i].specular = 0x7fffffff;
+						}
+						if (chunk->water_faces && chunk->water_face_count != face_count) {
+							m_FreeTracked(chunk->water_faces);
+							chunk->water_faces = 0;
+						}
+						chunk->water_face_count = face_count;
+						if (!chunk->water_faces) {
+							chunk->water_faces = m_alloc(face_count * sizeof(D3_FLOOR_FACE), "d3_fl:Water(polys)");
+						}
+						else {
+							fill0(chunk->water_faces, face_count * sizeof(D3_FLOOR_FACE));
+						}
+						face = chunk->water_faces;
+						for (y = row * floor->floorCellSpan.u32; y < (row + 1) * floor->floorCellSpan.s32; y++) {
+							for (x = col * floor->floorCellSpan.u32; x < (col + 1) * floor->floorCellSpan.s32; x++) {
+								index =
+									(y & floor->gridWrapMask) * floor->heightGridSide.u32 + (x & floor->gridWrapMask);
+								if (regions[index] < 0xff) {
+									WATER_FACE(face, x, y, x + 1, y + 1, x, y + 1, &d3_FloorWaterLowerUv);
+									face++;
+									WATER_FACE(face, x, y, x + 1, y, x + 1, y + 1, &d3_FloorWaterUpperUv);
+									face++;
+								}
+							}
+						}
+						size = floor->floorCellSpan.s32 * floor->floorCellSpan.s32 / 2;
+						strip = chunk->water_rows;
+						i = 0;
+						while (strip->row != -1) {
+							if (strip->material == 0xff) {
+								sprintf(
+									text,
+									"PrepareFloorWater: removed region @ %i:[%i - %i] idx %i (hsize = %i)",
+									strip->row,
+									strip->first,
+									strip->last,
+									strip->f00,
+									floor->heightGridSide.s32
+								);
+								memmove(strip, strip + 1, (size - (i + 1)) * sizeof(D3_FLOOR_WATER_ROW));
+								size--;
+							}
+							else {
+								strip++;
+								i++;
+							}
+						}
+					}
+				}
+			}
+			m_FreeTracked(regions);
+		}
+		else {
+			floor->waterTextureSlot.u8 = 0xff;
+		}
+		m_FreeTracked(water_mask);
+	}
+	for (row = 0; row < 8; row++) {
+		for (col = 0; col < 8; col++) {
+			if (!floor->chunks[row][col].has_water) {
+				if (floor->chunks[row][col].water_rows) {
+					m_FreeTracked(floor->chunks[row][col].water_rows);
+					floor->chunks[row][col].water_rows = 0;
+				}
+				if (floor->chunks[row][col].water_vertices) {
+					m_FreeTracked(floor->chunks[row][col].water_vertices);
+					floor->chunks[row][col].water_vertices = 0;
+				}
+				if (floor->chunks[row][col].water_faces) {
+					m_FreeTracked(floor->chunks[row][col].water_faces);
+					floor->chunks[row][col].water_faces = 0;
+				}
+			}
+		}
+	}
+	if (floor->waterTextureSlot.u8 == 0xff) {
+		if (floor->waterRegions.vp) {
+			for (i = 0; i < floor->waterRegionCount; i++) {
+				d3_ReleaseTexture((SCENE_RESOURCE*) ((D3_FLOOR_MATERIAL*) floor->waterRegions.vp)[i].base_texture);
+			}
+			m_FreeTracked(floor->waterRegions.vp);
+			floor->waterRegions.vp = 0;
+		}
+		floor->waterRegionCount = 0;
+		if (floor->waterHeightMap.vp) {
+			m_FreeTracked(floor->waterHeightMap.vp);
+			floor->waterHeightMap.vp = 0;
+		}
+	}
+	floor->renderFlags.u8 |= 1;
+}
+#undef MAX
+#pragma optimize("", on)
+
+#endif
+
 /* ADDRESS: GOLD 0x00441270 */
 /* ADDRESS: GOLDTL 0x0043c140 */
 /* ADDRESS: GOLDDETL 0x00434e00 */
@@ -17363,441 +17802,6 @@ void PrepareFloorWater(D3_FLOOR_TL* floor)
 }
 #undef d3_Direct3DDevice8
 #undef MIN
-#undef MAX
-#pragma optimize("", on)
-
-#endif
-
-#if defined(REBREW_GOLD)
-#pragma optimize("y", off)
-#undef MAX
-#define MAX(a, b) ((a) > (b) ? (a) : (b))
-/* Attested name; Gold's tiles own raw geometry rather than TL's COM buffers. */
-/* ADDRESS: GOLD 0x00440360 */
-/* ADDRESS: GOLDDE 0x00440360 */
-void PrepareFloorWater(D3_FLOOR_GOLD* floor)
-{
-	char name[64];
-	char text[256];
-	D3_FLOOR_MATERIAL* materials;
-	D3_FLOOR_CHUNK* chunk;
-	D3_FLOOR_WATER_ROW* strip;
-	D3_FLOOR_VERTEX* vertices;
-	D3_FLOOR_FACE* face;
-	SCENE_RESOURCE* texture;
-	WATER_TEXTURE_STYLE style;
-	unsigned char* water_mask;
-	unsigned char* regions;
-	unsigned char found;
-	unsigned char open;
-	unsigned char inside;
-	unsigned char value;
-	unsigned char start_value;
-	unsigned char end_value;
-	int old_count;
-	int first;
-	int row;
-	int col;
-	int x;
-	int y;
-	int i;
-	int index;
-	int start;
-	int cell_col;
-	int cell_row;
-	unsigned char corners;
-	int last_x;
-	int last_y;
-	int vertex_count;
-	int face_count;
-	int size;
-	int offset;
-
-	old_count = floor->waterRegionCount;
-	floor->waterRegionCount = 0;
-	if (floor->waterTextureSlot.u8 == 0xff) {
-		for (i = 0; i < 8; i++) {
-			strcpy(name, floor->textureNames + i * 0x40);
-			strupr(name);
-			if (strstr(name, "WASSER")) {
-				floor->waterTextureSlot.u8 = i;
-				break;
-			}
-		}
-	}
-	for (y = 0; y < 8; y++) {
-		for (x = 0; x < 8; x++) {
-			floor->chunks[y][x].has_water = 0;
-		}
-	}
-	if (floor->waterTextureSlot.u8 < 0xff) {
-		found = 0;
-		water_mask = m_alloc(floor->heightGridSide.s32 * floor->heightGridSide.s32, "d3_fl:Water(water_mask)");
-		for (y = 0; y < floor->heightGridSide.s32 - 4; y++) {
-			for (x = 0; x < floor->heightGridSide.s32 - 4; x++) {
-				index = y * floor->heightGridSide.u32 + x;
-				if (floor->textureMap[index] == floor->waterTextureSlot.u8) {
-					found = 1;
-					cell_row = y / floor->floorCellSpan.s32;
-					cell_col = x / floor->floorCellSpan.s32;
-					floor->chunks[cell_row][cell_col].has_water = 1;
-					if (y % floor->floorCellSpan.s32 == 0 && y > 0) {
-						floor->chunks[cell_row - 1][cell_col].has_water = 1;
-					}
-					if (x % floor->floorCellSpan.s32 == 0 && x > 0) {
-						floor->chunks[cell_row][cell_col - 1].has_water = 1;
-					}
-					if (x % floor->floorCellSpan.s32 == 0 && x > 0 && y % floor->floorCellSpan.s32 == 0 && y > 0) {
-						floor->chunks[cell_row - 1][cell_col - 1].has_water = 1;
-					}
-					water_mask[index] = 0xff;
-					water_mask[((x - 1) & floor->gridWrapMask) + y * floor->heightGridSide.u32] = 0xff;
-					water_mask[((x + 1) & floor->gridWrapMask) + y * floor->heightGridSide.u32] = 0xff;
-					water_mask
-						[((y - 1) & floor->gridWrapMask) * floor->heightGridSide.u32 +
-						 ((x - 1) & floor->gridWrapMask)] = 0xff;
-					(water_mask + ((y - 1) & floor->gridWrapMask) * floor->heightGridSide.u32)[x] = 0xff;
-					water_mask
-						[((y - 1) & floor->gridWrapMask) * floor->heightGridSide.u32 +
-						 ((x + 1) & floor->gridWrapMask)] = 0xff;
-					water_mask
-						[((y + 1) & floor->gridWrapMask) * floor->heightGridSide.u32 +
-						 ((x - 1) & floor->gridWrapMask)] = 0xff;
-					(water_mask + ((y + 1) & floor->gridWrapMask) * floor->heightGridSide.u32)[x] = 0xff;
-					water_mask
-						[((y + 1) & floor->gridWrapMask) * floor->heightGridSide.u32 +
-						 ((x + 1) & floor->gridWrapMask)] = 0xff;
-				}
-			}
-		}
-		if (found) {
-			if (floor->waterHeightMap.up) {
-				for (index = 0; index < floor->heightGridSide.s32 * floor->heightGridSide.s32; index++) {
-					floor->waterHeightMap.up[index] &= water_mask[index];
-					if (water_mask[index] == 0xff && floor->waterHeightMap.up[index] == 0) {
-						floor->waterHeightMap.up[index] = 0xff;
-					}
-				}
-			}
-			else {
-				floor->waterHeightMap.vp =
-					m_alloc(floor->heightGridSide.s32 * floor->heightGridSide.s32, "d3_fl:Water(height)");
-				copy0(floor->waterHeightMap.vp, water_mask, floor->heightGridSide.s32 * floor->heightGridSide.s32);
-			}
-			for (row = 0; row < floor->heightGridSide.s32; row++) {
-				open = 0;
-				for (col = 0; col < floor->heightGridSide.s32; col++) {
-					index = row * floor->heightGridSide.u32 + col;
-					if (floor->waterHeightMap.up[index] == 0xff && !open) {
-						open = 1;
-						start = col;
-						if (col > 0 && floor->waterHeightMap.up[index - 1] > 0) {
-							start_value = MAX(1, floor->waterHeightMap.up[index - 1]);
-						}
-						else {
-							start_value = MAX(1, floor->heightMap.up[index] - 2);
-						}
-					}
-					else if (floor->waterHeightMap.up[index] != 0xff && open) {
-						open = 0;
-						if (floor->waterHeightMap.up[index] > 0) {
-							end_value = MAX(1, floor->waterHeightMap.up[index]);
-						}
-						else {
-							end_value = MAX(1, floor->heightMap.up[index - 1] - 2);
-						}
-						d3_InterpolateByteSpan(
-							floor->waterHeightMap.up + row * floor->heightGridSide.u32,
-							start,
-							col - 1,
-							start_value,
-							end_value
-						);
-					}
-				}
-				if (open) {
-					end_value = MAX(1, floor->heightMap.up[(row + 1) * floor->heightGridSide.u32 - 1] - 2);
-					d3_InterpolateByteSpan(
-						floor->waterHeightMap.up + row * floor->heightGridSide.u32,
-						start,
-						floor->heightGridSide.u32 - 1,
-						start_value,
-						end_value
-					);
-				}
-			}
-			for (row = 0; row < floor->heightGridSide.s32; row++) {
-				for (col = 0; col < floor->heightGridSide.s32; col++) {
-					corners = floor->textureMap[row * floor->heightGridSide.u32 + col] == floor->waterTextureSlot.u8;
-					corners = (corners << 1) |
-							  (floor->textureMap[((row + 1) & floor->gridWrapMask) * floor->heightGridSide.u32 + col] ==
-							   floor->waterTextureSlot.u8);
-					corners = (corners << 1) |
-							  (floor->textureMap[row * floor->heightGridSide.u32 + ((col + 1) & floor->gridWrapMask)] ==
-							   floor->waterTextureSlot.u8);
-					corners = (corners << 1) | (floor->textureMap
-													[((row + 1) & floor->gridWrapMask) * floor->heightGridSide.u32 +
-													 ((col + 1) & floor->gridWrapMask)] == floor->waterTextureSlot.u8);
-					switch (corners) {
-					case 2:
-					case 4:
-					case 6:
-					case 11:
-					case 13:
-						floor->fullResolutionSubdivision.up[row * floor->heightGridSide.u32 + col] &= 0x7f;
-						break;
-					case 1:
-					case 7:
-					case 8:
-					case 9:
-					case 14:
-						floor->fullResolutionSubdivision.up[row * floor->heightGridSide.u32 + col] |= 0x80;
-						break;
-					}
-				}
-			}
-			regions = m_alloc(floor->heightGridSide.s32 * floor->heightGridSide.s32, "d3_fl:Water(CalcRegions)");
-			fill_bytes(regions, 0xff, floor->heightGridSide.s32 * floor->heightGridSide.s32);
-			for (y = 0; y < floor->heightGridSide.s32 - 1; y++) {
-				for (x = 0; x < floor->heightGridSide.s32 - 1; x++) {
-					if (regions[y * floor->heightGridSide.u32 + x] == 0xff &&
-						floor->waterHeightMap.up[y * floor->heightGridSide.u32 + x] > 0 &&
-						floor->waterHeightMap.up[(y + 1) * floor->heightGridSide.u32 + x] > 0 &&
-						floor->waterHeightMap.up[y * floor->heightGridSide.u32 + x + 1] > 0 &&
-						floor->waterHeightMap.up[(y + 1) * floor->heightGridSide.u32 + x + 1] > 0) {
-						regions[y * floor->heightGridSide.u32 + x] = 0xfe;
-					}
-				}
-			}
-			for (y = 0; y < floor->heightGridSide.s32 - 1; y++) {
-				for (col = 0; col < floor->heightGridSide.s32 - 1; col++) {
-					if (regions[y * floor->heightGridSide.u32 + col] == 0xfe) {
-						d3_FillWaterRegion(regions, floor->heightGridSide.s32, col, y, 0xfe, floor->waterRegionCount++);
-					}
-				}
-			}
-			if (floor->waterRegionCount != old_count) {
-				materials = m_alloc(floor->waterRegionCount * sizeof(D3_FLOOR_MATERIAL), "d3_fl:Water(Regions)");
-				if (old_count > floor->waterRegionCount) {
-					copy0(materials, floor->waterRegions.vp, floor->waterRegionCount * sizeof(D3_FLOOR_MATERIAL));
-				}
-				else {
-					first = 0;
-					if (old_count > 0) {
-						copy0(materials, floor->waterRegions.vp, old_count * sizeof(D3_FLOOR_MATERIAL));
-						first = old_count;
-					}
-					texture = (SCENE_RESOURCE*) d3_FindTextureByName("EF_WASS_06A_2T_W_AN0");
-					if (!texture) {
-						style.value = 0;
-						style.alpha = 0xac;
-						texture = d3_LoadOrReuseTexture("EF_WASS_06A_2T_W_AN0", style.value, 0, 0);
-						if (texture) {
-							d3_LoadTextureSurface(texture, 0);
-						}
-					}
-					for (row = first; row < floor->waterRegionCount; row++) {
-						materials[row].active_texture = (int) texture;
-						materials[row].base_texture = (char*) texture;
-						if (texture) {
-							*(int*) &materials[row].brightness_base = *(int*) &texture->alpha;
-							if (first < floor->waterRegionCount - 1) {
-								d3_AddRefTexture(texture, 1);
-							}
-						}
-						else {
-							*(int*) &materials[row].brightness_base = 0;
-						}
-						materials[row].brightness_scale = 63.0f;
-						materials[row].wave_phase_rate[0] = 0.023f;
-						materials[row].wave_phase_rate[1] = 0.02f;
-						materials[row].wave_phase_rate[2] = 0.027f;
-						materials[row].wave_phase_rate[3] = 0.03f;
-						materials[row].wave_amplitude[0] = 1.0f;
-						materials[row].wave_amplitude[1] = 1.0f;
-						materials[row].wave_amplitude[2] = 1.0f;
-						materials[row].wave_amplitude[3] = 31.0f;
-						materials[row].u_scroll_rate = 0.0f;
-						materials[row].v_scroll_rate = 0.0f;
-						materials[row].last_update_time = gm_GameTicks;
-						materials[row].v_scroll = 0.0f;
-						materials[row].u_scroll = 0.0f;
-						materials[row].wave_phase[0] = 0.0f;
-						materials[row].wave_phase[1] = 0.0f;
-						materials[row].wave_phase[2] = 0.0f;
-						materials[row].wave_phase[3] = 0.0f;
-					}
-				}
-				if (floor->waterRegions.vp) {
-					m_FreeTracked(floor->waterRegions.vp);
-					floor->waterRegions.vp = 0;
-				}
-				floor->waterRegions.vp = materials;
-			}
-			for (row = 0; row < 8; row++) {
-				for (col = 0; col < 8; col++) {
-					if (floor->chunks[row][col].has_water) {
-						chunk = &floor->chunks[row][col];
-						if (!chunk->water_rows) {
-							chunk->water_rows = m_alloc(
-								floor->floorCellSpan.s32 * floor->floorCellSpan.s32 / 2 * sizeof(D3_FLOOR_WATER_ROW),
-								str_d3_fl_Water_strips
-							);
-						}
-						strip = chunk->water_rows;
-						vertex_count = 0;
-						face_count = 0;
-						last_y = row == 7 ? floor->heightGridSide.u32 - 4 : (row + 1) * floor->floorCellSpan.u32;
-						for (y = row * floor->floorCellSpan.u32; y <= last_y; y++) {
-							inside = 0;
-							last_x = col == 7 ? floor->heightGridSide.u32 - 4 : (col + 1) * floor->floorCellSpan.u32;
-							for (x = col * floor->floorCellSpan.u32; x <= last_x; x++) {
-								index =
-									(y & floor->gridWrapMask) * floor->heightGridSide.u32 + (x & floor->gridWrapMask);
-								if (!inside) {
-									if (floor->waterHeightMap.up[index] > 0 &&
-										((y < (row + 1) * floor->floorCellSpan.s32 &&
-										  x < (col + 1) * floor->floorCellSpan.s32 && regions[index] < 0xff) ||
-										 (y > row * floor->floorCellSpan.s32 &&
-										  regions[index - floor->heightGridSide.u32] < 0xff) ||
-										 (x > col * floor->floorCellSpan.s32 && regions[index - 1] < 0xff))) {
-										inside = 1;
-										strip->row = y;
-										strip->first = x;
-										strip->f00 = vertex_count;
-										strip->material = 0xff;
-									}
-								}
-								else if (floor->waterHeightMap.up[index] == 0) {
-									inside = 0;
-									strip->last = x - 1;
-									if (strip->first < strip->last) {
-										vertex_count += strip->last - strip->first + 1;
-										strip++;
-									}
-								}
-								if (y < (row + 1) * floor->floorCellSpan.s32 &&
-									x < (col + 1) * floor->floorCellSpan.s32 && regions[index] < 0xff) {
-									face_count += 2;
-								}
-							}
-							if (inside) {
-								strip->last = (col + 1) * floor->floorCellSpan.u32;
-								if (strip->first < strip->last) {
-									vertex_count += strip->last - strip->first + 1;
-									strip++;
-								}
-							}
-						}
-						strip->row = -1;
-						if (chunk->water_vertices && chunk->water_vertex_count != vertex_count) {
-							m_FreeTracked(chunk->water_vertices);
-							chunk->water_vertices = 0;
-						}
-						chunk->water_vertex_count = vertex_count;
-						if (!chunk->water_vertices) {
-							chunk->water_vertices =
-								m_alloc(vertex_count * sizeof(D3_FLOOR_VERTEX), "d3_fl:Water(points)");
-						}
-						else {
-							fill0(chunk->water_vertices, vertex_count * sizeof(D3_FLOOR_VERTEX));
-						}
-						vertices = chunk->water_vertices;
-						for (i = 0; i < chunk->water_vertex_count; i++) {
-							vertices[i].f48 = 0;
-							vertices[i].flags = 0;
-							vertices[i].diffuse.color = vertices[i].specular = 0x7fffffff;
-						}
-						if (chunk->water_faces && chunk->water_face_count != face_count) {
-							m_FreeTracked(chunk->water_faces);
-							chunk->water_faces = 0;
-						}
-						chunk->water_face_count = face_count;
-						if (!chunk->water_faces) {
-							chunk->water_faces = m_alloc(face_count * sizeof(D3_FLOOR_FACE), "d3_fl:Water(polys)");
-						}
-						else {
-							fill0(chunk->water_faces, face_count * sizeof(D3_FLOOR_FACE));
-						}
-						face = chunk->water_faces;
-						for (y = row * floor->floorCellSpan.u32; y < (row + 1) * floor->floorCellSpan.s32; y++) {
-							for (x = col * floor->floorCellSpan.u32; x < (col + 1) * floor->floorCellSpan.s32; x++) {
-								index =
-									(y & floor->gridWrapMask) * floor->heightGridSide.u32 + (x & floor->gridWrapMask);
-								if (regions[index] < 0xff) {
-									WATER_FACE(face, x, y, x + 1, y + 1, x, y + 1, &d3_FloorWaterLowerUv);
-									face++;
-									WATER_FACE(face, x, y, x + 1, y, x + 1, y + 1, &d3_FloorWaterUpperUv);
-									face++;
-								}
-							}
-						}
-						size = floor->floorCellSpan.s32 * floor->floorCellSpan.s32 / 2;
-						strip = chunk->water_rows;
-						i = 0;
-						while (strip->row != -1) {
-							if (strip->material == 0xff) {
-								sprintf(
-									text,
-									"PrepareFloorWater: removed region @ %i:[%i - %i] idx %i (hsize = %i)",
-									strip->row,
-									strip->first,
-									strip->last,
-									strip->f00,
-									floor->heightGridSide.s32
-								);
-								memmove(strip, strip + 1, (size - (i + 1)) * sizeof(D3_FLOOR_WATER_ROW));
-								size--;
-							}
-							else {
-								strip++;
-								i++;
-							}
-						}
-					}
-				}
-			}
-			m_FreeTracked(regions);
-		}
-		else {
-			floor->waterTextureSlot.u8 = 0xff;
-		}
-		m_FreeTracked(water_mask);
-	}
-	for (row = 0; row < 8; row++) {
-		for (col = 0; col < 8; col++) {
-			if (!floor->chunks[row][col].has_water) {
-				if (floor->chunks[row][col].water_rows) {
-					m_FreeTracked(floor->chunks[row][col].water_rows);
-					floor->chunks[row][col].water_rows = 0;
-				}
-				if (floor->chunks[row][col].water_vertices) {
-					m_FreeTracked(floor->chunks[row][col].water_vertices);
-					floor->chunks[row][col].water_vertices = 0;
-				}
-				if (floor->chunks[row][col].water_faces) {
-					m_FreeTracked(floor->chunks[row][col].water_faces);
-					floor->chunks[row][col].water_faces = 0;
-				}
-			}
-		}
-	}
-	if (floor->waterTextureSlot.u8 == 0xff) {
-		if (floor->waterRegions.vp) {
-			for (i = 0; i < floor->waterRegionCount; i++) {
-				d3_ReleaseTexture((SCENE_RESOURCE*) ((D3_FLOOR_MATERIAL*) floor->waterRegions.vp)[i].base_texture);
-			}
-			m_FreeTracked(floor->waterRegions.vp);
-			floor->waterRegions.vp = 0;
-		}
-		floor->waterRegionCount = 0;
-		if (floor->waterHeightMap.vp) {
-			m_FreeTracked(floor->waterHeightMap.vp);
-			floor->waterHeightMap.vp = 0;
-		}
-	}
-	floor->renderFlags.u8 |= 1;
-}
 #undef MAX
 #pragma optimize("", on)
 
