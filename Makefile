@@ -1,13 +1,11 @@
-# Contributor entry points. Everything wraps the documented `uv run --frozen`
-# commands in docs/build.md; there is no second behavior here.
+# Contributor entry points wrapping documented `uv run --frozen` commands (docs/build.md).
 UV ?= uv
 FILE ?= tests
 EDITION ?= all
 export LC_ALL := C
 export TZ := UTC
 export PYTHONHASHSEED := 0
-# Pin the compile runner clock like gate.sh/CMake: an inherited
-# Default direct Rebrew commands to the same runner as new CMake builds.
+# Default runner matching new CMake builds.
 export REBREW_RUNNER ?= wibo
 _SDE_NONDIGITS := $(shell printf '%s' '$(SOURCE_DATE_EPOCH)' | tr -d '0-9')
 ifneq ($(_SDE_NONDIGITS),)
@@ -19,7 +17,7 @@ unexport SOURCE_DATE_EPOCH
 help: ## List targets
 	@grep -E '^[a-zA-Z0-9_.-]+:.*## ' $(MAKEFILE_LIST) | sed 's/:.*## / -- /'
 
-setup: ## Create the pinned dev environment (--extra dev + cmake-lint cache) and install git hooks; also requires crane+unshare+cmake(3.21+)/llvm-ar/llvm-rc/llvm-mc/7z/cabextract (native builds; for the Python loop only, `make setup-python` skips these)
+setup: ## Full setup: dev env, pinned images, cmake-lint cache, hooks (requires native tools; use setup-python for Python only)
 	@command -v $(UV) >/dev/null 2>&1 || { echo "uv not found: install uv (https://docs.astral.sh/uv/), then re-run 'make setup'" >&2; exit 1; }
 	@command -v pre-commit >/dev/null 2>&1 || { echo "pre-commit not found: sudo apt-get install pre-commit clang clang-format clang-tidy shellcheck, then re-run 'make setup'" >&2; exit 1; }
 	@for tool in git clang-format clang-tidy shellcheck; do command -v $$tool >/dev/null 2>&1 || { echo "$$tool not found: sudo apt-get install git clang clang-format clang-tidy shellcheck, then re-run 'make setup'" >&2; exit 1; }; done
@@ -51,7 +49,7 @@ onboarding-check: ## Import twice in a fresh cache with the Docker daemon unavai
 	env -u DOCKER_CONTEXT DOCKER_HOST="unix://$$cache/no-docker.sock" XDG_CACHE_HOME="$$cache/images" UV_CACHE_DIR="$$cache/uv" \
 	  $(UV) run --no-sync --frozen python scripts/onboarding.py check "$(EDITION)"
 
-setup-python: ## Python-only loop (make test/lint): dev sync + cmake-lint cache + hooks, no crane/unshare/cmake/toolchain probes (native builds still need them; clang-format/clang-tidy are staged-hook tools, named at commit time)
+setup-python: ## Python-only setup: dev sync + cmake-lint cache + hooks (skips native/clang probes)
 	@command -v $(UV) >/dev/null 2>&1 || { echo "uv not found: install uv (https://docs.astral.sh/uv/), then re-run 'make setup-python'" >&2; exit 1; }
 	@command -v pre-commit >/dev/null 2>&1 || { echo "pre-commit not found: sudo apt-get install pre-commit shellcheck, then re-run 'make setup-python'" >&2; exit 1; }
 	@for tool in git shellcheck; do command -v $$tool >/dev/null 2>&1 || { echo "$$tool not found: sudo apt-get install git shellcheck, then re-run 'make setup-python'" >&2; exit 1; }; done
@@ -71,7 +69,7 @@ coverage: ## Run the script tests under slipcover (line coverage of scripts/; sc
 	@$(UV) run --no-sync --frozen --extra dev python -c "import importlib.util as u; raise SystemExit(0 if u.find_spec('slipcover') else 1)" 2>/dev/null || { echo "dev environment missing (slipcover not installed): run 'make setup-python' first" >&2; exit 1; }
 	$(UV) run --no-sync --frozen --extra dev python -m slipcover --source scripts --skip-covered -m pytest -q $(FILE)
 
-lint: ## Run the whole-tree checks: ruff, black --check, ty, c89 hygiene, gate-configs parse (incl. clang-tidy probe), bash -n/shellcheck, cmake-lint (clang-format/no-library-code stay staged-only; shellcheck + gate-configs also run in scripts/gate.sh)
+lint: ## Whole-tree lint: ruff, black, ty, c89 hygiene, gate-configs, bash -n/shellcheck, cmake-lint
 	@$(UV) run --no-sync --frozen --extra dev python -c "import importlib.util as u; raise SystemExit(0 if u.find_spec('ruff') else 1)" 2>/dev/null || { echo "dev environment missing (dev tools not installed): run 'make setup-python' first (or 'make setup' for native builds)" >&2; exit 1; }
 	@missing=0; for tool in shellcheck pre-commit; do command -v $$tool >/dev/null 2>&1 || { echo "$$tool not found -- sudo apt-get install $$tool, then re-run 'make lint'" >&2; missing=1; }; done; test $$missing -eq 0
 	$(UV) run --no-sync --frozen --extra dev ruff check scripts tests
@@ -96,7 +94,7 @@ fmt-c-check: ## Check C/C++ formatting on files changed vs HEAD (same clang-form
 	printf 'fmt-c-check:'; tr '\0' ' ' < "$$tmp" | sed 's/^/ /'; echo; \
 	xargs -0 -r clang-format --style=file --dry-run --Werror < "$$tmp"
 
-check: lint fmt-c-check test ## Local verification: make lint + fmt-c-check (changed C files, same clang-format as the commit hook) + make test (no native gate; scripts/gate.sh needs original/ + toolchain images). Staged-only hooks clang-tidy/no-library-code are NOT in make check (host clang-tidy cannot parse most MSVC-targeted TUs; no-library-code needs original/ + toolchain images) and rely on the commit hooks; clang-format moved here because fmt-c-check already scopes it to changed files
+check: lint fmt-c-check test ## Local check: lint + fmt-c-check + test (staged-only clang-tidy/no-library-code and native gate.sh are NOT in make check)
 
 hooks: ## Install pre-commit + pre-push hooks
 	@command -v pre-commit >/dev/null 2>&1 || { echo "pre-commit not found: sudo apt-get install pre-commit clang clang-format clang-tidy shellcheck"; exit 1; }

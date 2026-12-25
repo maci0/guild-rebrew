@@ -1,21 +1,17 @@
 #!/bin/bash
-# gate.sh - server acceptance checks. Each check is named by its == heading below.
-# Prerequisites and scope: docs/build.md#run-the-server-gate. This script
-# records server verdicts in managed metadata; run it only while sources
-# are stable (see docs/build.md).
-# Usage: uv run --frozen bash scripts/gate.sh
-# Exit status: 0 when all enabled checks pass, 1 otherwise.
+# gate.sh - server acceptance checks (prereqs/scope: docs/build.md#run-the-server-gate).
+# Writes server verdicts to metadata; run only on stable sources.
+# Usage: uv run --frozen bash scripts/gate.sh  (exit 0 if all enabled checks pass, 1 otherwise)
 
 set -uo pipefail
 export LC_ALL=C TZ=UTC PYTHONHASHSEED=0
-# Same default as CMakeLists.txt; native link steps override per-target with
-# the reference PE timestamp so direct `rebrew verify` compiles stay reproducible.
+# Same default as CMakeLists.txt; native links override with reference PE timestamp.
 export SOURCE_DATE_EPOCH="${SOURCE_DATE_EPOCH:-0}"
 case "$SOURCE_DATE_EPOCH" in
     ''|*[!0-9]*) echo "SOURCE_DATE_EPOCH must be a non-negative integer, got '$SOURCE_DATE_EPOCH'" >&2; exit 1 ;;
 esac
 cd "$(dirname "$0")/.." || exit 1
-# Verification follows the runner configured for this build.
+# Follow the runner configured for this build.
 build_runner=
 if [ -f build/CMakeCache.txt ]; then
     build_runner=$(sed -n 's/^REBREW_PE_RUNNER:STRING=//p' build/CMakeCache.txt)
@@ -25,9 +21,7 @@ if [ "$REBREW_RUNNER" = "wibo" ]; then
     unset SOURCE_DATE_EPOCH
 fi
 mkdir -p .scratch
-# Pinned interpreter for JSON adapters below: bare `python3` may be an
-# unrelated system Python; gate runs under the pinned `.venv` (CPython 3.15.2).
-# Tests pin `python3` on PATH to the test interpreter; venv python wins when present.
+# Prefer pinned .venv Python (CPython 3.15.2) over host python3.
 if [ -x .venv/bin/python ]; then
     PYTHON3="$PWD/.venv/bin/python"
 elif [ -x .venv/bin/python3 ]; then
@@ -38,12 +32,7 @@ fi
 export PYTHON3
 PYTHON3="${PYTHON3:-python3}"
 
-# Pinned entry point: bare `rebrew` on PATH may be a different version whose
-# CLI rejects options the pinned build accepts (e.g. lint --warnings-as-errors)
-# and whose metadata schema differs. Prefer `uv run --frozen rebrew`, then
-# .venv/bin/rebrew; refuse the PATH fallback like CMake does, so a missing
-# environment fails closed instead of silently gating with a foreign tool.
-# REBREW_BIN overrides for tests.
+# Pinned rebrew only (REBREW_BIN > uv run > .venv/bin/rebrew); fail closed instead of using PATH.
 if [ -n "${REBREW_BIN:-}" ]; then
     rebrew() { "$REBREW_BIN" "$@"; }
 elif command -v uv >/dev/null 2>&1 && [ -f pyproject.toml ]; then
@@ -57,44 +46,30 @@ else
     }
 fi
 
-# `summary.passed` includes EXACT and RELOC rows, including library rows;
-# `library_passed` is that library subset. PROVEN is not a byte match.
+# summary.passed = EXACT + RELOC (incl. library_passed); PROVEN is not a byte match.
 BASELINE="${BASELINE:-316}"
 rc=0
 gate_started=${SECONDS:-0}
 s_skipped=0
 step_started=${SECONDS:-0}
 step_done() { echo "[timing] $1: $((SECONDS - step_started))s mode=Release-parallel" | tee -a .scratch/gate-timings.log; step_started=${SECONDS:-0}; step_skipped=0; }
-# step_skip resets the clock, so a following step_done would log a phantom
-# 0s completion beside the skipped line and the step's history would claim
-# a run that never happened. step_done_if_ran suppresses it: use it for
-# steps whose whole body can skip (d3dx8 lib-match, toolchain alignment).
+# Suppress phantom 0s completion line when an entire skippable step was skipped.
 step_done_if_ran() { if [ "${step_skipped:-0}" -eq 0 ]; then step_done "$1"; else step_skipped=0; step_started=${SECONDS:-0}; fi; }
-# Sub-timing inside one step (python lint): kept log line without resetting
-# the parent step start, so a grown sub-check is named in history while
-# the parent step total still covers the whole block. $2 = sub-start SECONDS.
+# Log sub-step duration ($2 = sub-start SECONDS) without resetting parent step clock.
 step_sub() { echo "[timing] $1: $((SECONDS - $2))s mode=Release-parallel" >> .scratch/gate-timings.log 2>/dev/null || true; }
 step_skip() { s_skipped=$((s_skipped + 1)); step_skipped=$((step_skipped + 1)); echo "SKIPPED: $1 -- $2"; echo "[timing] skipped $1: $((SECONDS - step_started))s mode=Release-parallel -- $2" >> .scratch/gate-timings.log 2>/dev/null || true; step_started=${SECONDS:-0}; }
-# Log early failures without duplicating the normal total.
+# Log early aborts without double-counting completed runs (gate_done guards normal FAIL exits).
 # shellcheck disable=SC2317,SC2329 # invoked via the EXIT trap string below, which shellcheck does not see as a call.
 gate_exit() {
     local trap_rc=$1
-    # Paths that already printed `[timing] total:` set gate_done; the trap
-    # must not append a second `aborted` total for an ordinary FAIL exit,
-    # or readers summing timing lines double-count the failing run.
     if [ "$trap_rc" -ne 0 ] && [ -z "${gate_done:-}" ]; then
         echo "[timing] gate aborted rc=$trap_rc elapsed=$((SECONDS - gate_started))s mode=Release-parallel" >> .scratch/gate-timings.log 2>/dev/null || true
     fi
 }
 trap 'gate_exit "$?"' EXIT
-# Run boundary in the kept timings log: without it, step lines from
-# successive runs read as one run and a slow step's history cannot be
-# split per run (the existing log held partial runs back to back).
+# Run boundary marker in gate-timings.log.
 echo "[timing] gate run start mode=Release-parallel" >> .scratch/gate-timings.log 2>/dev/null || true
-# cmake re-runs configure inside `cmake --build`, where the shell function
-# above is invisible: toolchain-rebrew-msvc.cmake needs a real executable on
-# PATH or REBREW_EXECUTABLE (absolute). Export the resolved one so a bare
-# `bash scripts/gate.sh` reaches the same rebrew as the wrapper above.
+# Export absolute REBREW_EXECUTABLE so CMake re-configure inside `cmake --build` uses the pinned binary.
 if [ -z "${REBREW_EXECUTABLE:-}" ]; then
     if [ -n "${REBREW_BIN:-}" ]; then
         case "$REBREW_BIN" in
@@ -110,10 +85,7 @@ if [ -z "${REBREW_EXECUTABLE:-}" ]; then
     fi
 fi
 
-# Reference-input preflight. A fresh clone has no original/, and every
-# later rebrew stage then logs "target binary not found" and burns minutes
-# before the cmp/wine steps name the real problem. Fail fast naming the
-# remedy (docs/build.md#reference-inputs) instead.
+# Fail fast if original/Server/server.dll is missing (fresh clone).
 echo "== reference inputs"
 if [ ! -f original/Server/server.dll ]; then
     echo "REGRESSION: reference binary missing: original/Server/server.dll"
@@ -127,22 +99,14 @@ if [ ! -f original/Server/server.dll ]; then
 fi
 step_done "reference inputs"
 
-# Build-tree integrity.  build/ is gitignored, so no other check here can see it:
-# a hand-edited build.make leaves git status clean, lint clean, verify unchanged,
-# and `cmake --build` still "succeeding" -- while every measurement taken from the
-# tree describes a build no fresh clone reproduces.  Round 1051 hit this sweeping
-# toolchain pins: 58% residue and a 290,816-byte deliverable vs 286,720 / 8628.
-# The check lives in rebrew (round 1055 moved it there from a project script) so
-# every rebrew project gets it; `rebrew build check` exits 1 on drift.
+# Detect hand-edited gitignored build.make drift (`rebrew build check` exits 1 on drift).
 echo "== build-tree integrity"
 if [ -f build/CMakeFiles/server_dll.dir/flags.make ]; then
     if ! bc=$(rebrew build check 2>&1); then
         echo "$bc"
         echo "REGRESSION: build.make has been hand-edited -- the tree no longer"
         echo "  describes a reproducible build.  Restore with:"
-        # -DCMAKE_TOOLCHAIN_FILE, not --toolchain: docs/build.md and
-        # CMakeLists.txt require CMake 3.21+. Same flags as the server
-        # recipe there, so the restore builds the gated tree, not defaults.
+        # Use -DCMAKE_TOOLCHAIN_FILE (CMake 3.21+ server recipe in docs/build.md).
         echo "    rm -rf build && cmake -G \"Unix Makefiles\" -S . -B build \\"
         echo "      -DCMAKE_TOOLCHAIN_FILE=\$PWD/cmake/toolchain-msvc-6.0-sp5-docker.cmake \\"
         echo "      -DCMAKE_BUILD_TYPE=Release \\"
@@ -168,18 +132,9 @@ if ! rebrew lint --warnings-as-errors --json --target server.dll > .scratch/gate
 fi
 step_done "rebrew lint"
 
-# Python analysis (ruff/black/ty on scripts+tests; ruff I rules cover import order). These ran only in
-# pre-commit until now, so a broken config or a red run merged unseen
-# whenever hooks were not installed; the gate now blocks on them like
-# every other check. Skipped only when uv is absent; print says so.
-# The blocking set must also cover the pre-commit hooks that select by
-# path but run no tool here: gate-configs (below), c89-hygiene (below),
-# cmake-lint (below) and shellcheck (below) are in; clang-format,
-# clang-tidy and no-library-code stay hook-only because host clang
-# cannot parse most MSVC TUs and the library screen needs original/ +
-# toolchain images (see Makefile `check` comment). Any new hook must
-# join this set or record why it cannot -- hook-only analysis merged
-# unseen on the hook-less gate path before.
+# Whole-tree static checks matching pre-commit (ruff incl. I rules, black, ty, shellcheck,
+# c89-hygiene, gate-configs, cmake-lint). clang-format, clang-tidy and no-library-code stay hook-only
+# (see Makefile `check`). Any new hook must join this set or record why it cannot.
 echo "== python lint (ruff/black/ty)"
 if command -v uv >/dev/null 2>&1; then
     sub_started=${SECONDS:-0}
@@ -201,9 +156,7 @@ if command -v uv >/dev/null 2>&1; then
         rc=1
     fi
     step_sub "python lint/ty" "$sub_started"; sub_started=${SECONDS:-0}
-    # bash -n takes one file; loop so both are checked. shellcheck is
-    # required: absent tool fails the gate (rc=1) like make lint; bash -n
-    # alone is not shellcheck, so coverage must not vanish silently.
+    # Shell syntax + required shellcheck (absent shellcheck fails the gate).
     for sh in scripts/gate.sh .githooks/pre-push; do
         if ! bash -n "$sh"; then
             echo "REGRESSION: shell syntax check failed: $sh"
@@ -221,9 +174,7 @@ if command -v uv >/dev/null 2>&1; then
         step_skip "shellcheck" "shellcheck not found -- bash -n above still ran; install shellcheck for full shell lint"
         rc=1
     fi
-    # step_skip above reset the sub clock; a step_sub now would log ~0s
-    # for a shellcheck that never ran. Log the sub-time only when it ran
-    # (bash -n always runs, so the sub-block itself is never fully skipped).
+    # Skip sub-timing if shellcheck was skipped above.
     if [ "${step_skipped:-0}" -eq 0 ]; then step_sub "python lint/bash-n+shellcheck" "$sub_started"; fi
     step_skipped=0; sub_started=${SECONDS:-0}
     if ! uv run --no-sync --frozen python scripts/check_c89_hygiene.py --check; then
@@ -231,30 +182,16 @@ if command -v uv >/dev/null 2>&1; then
         rc=1
     fi
     step_sub "python lint/c89-hygiene" "$sub_started"; sub_started=${SECONDS:-0}
-    # Gate-read configs that no tool hook selects (the gate-configs pre-commit
-    # hook's set: linter configs, TOML stores, Makefile, gate scripts) parse
-    # under the tool that reads them. A broken .clang-format/.clang-tidy/
-    # pyproject/Makefile or TOML store must fail the gate too, not only the
-    # commit hook: only the pre-commit hook ran this until now, so a gate
-    # run without hooks installed passed a broken config unseen.
+    # Validate all gate-read configs (matches pre-commit gate-configs hook).
     if ! uv run --no-sync --frozen python scripts/check_gate_configs.py; then
         echo "REGRESSION: gate configs parse check failed (gate configs check failed)"
         rc=1
     fi
     step_sub "python lint/gate-configs" "$sub_started"; sub_started=${SECONDS:-0}
-    # cmake-lint (same .cmake-format.json + pinned cmakelang as the
-    # pre-commit hook) blocks the gate too; previously only `make lint`
-    # ran it, so a hook-less gate run passed a broken CMake file unseen.
-    # The file set matches the hook's: every CMakeLists.txt/.cmake except
-    # the two files generated by `rebrew build cmake-toolchain`
-    # (cmake/rules-rebrew-msvc.cmake, cmake/toolchain-rebrew-msvc.cmake),
-    # whose long lines are generator output owned upstream. Built from
-    # find (not a hand-maintained list) so a new .cmake file is linted
-    # without a gate.sh edit; cmake-lint does not expand quoted globs.
+    # cmake-lint over tracked listfiles, excluding upstream-generated toolchain files.
     if command -v uvx >/dev/null 2>&1; then
         cmake_files="CMakeLists.txt $(find cmake stubs -name '*.cmake' ! -name 'rules-rebrew-msvc.cmake' ! -name 'toolchain-rebrew-msvc.cmake' | sort)"
-        # shellcheck disable=SC2086 # word-splitting is the point:
-        # cmake_files is a space-separated path list built above.
+        # shellcheck disable=SC2086 # intentional word-splitting of space-separated path list
         if ! uvx --offline --python 3.14.10 --from cmakelang==0.6.13 cmake-lint --config-files=.cmake-format.json $cmake_files > .scratch/gate-cmake-lint.log 2>&1; then
             echo "REGRESSION: cmake-lint failed (see .scratch/gate-cmake-lint.log)"
             cat .scratch/gate-cmake-lint.log
@@ -276,30 +213,19 @@ step_done_if_ran "python lint"
 
 echo "== build raw server.dll"
 step_started=${SECONDS:-0}
-# Delete the output so this run must link it; check the build exit status too.
+# Force fresh link and check build exit code + MSVC error count.
 rm -f build/server.dll
 build_rc=0
 jobs_count=$(nproc) || jobs_count=1
 cmake --build build --config Release --parallel "$jobs_count" > .scratch/gate-build.log 2>&1 || build_rc=$?
-# Count from the failure class, not MSVC printed wording: MSVC wording is the
-# exit code's job; this line only names how many errors the log holds.
-# Anchored at line start (after an optional `file(line) : ` prefix) so a
-# warning or echo naming "error C1000"/"error LNK..." mid-line cannot inflate
-# the count, while a renamed message after the code still counts.
-# `grep -c` exits 1 on no match, so `|| true` keeps the count without masking
-# a real cmake failure (build_rc above still governs).
+# Anchor at line start so warnings mentioning error codes mid-line do not inflate count.
 errs=$(grep -cE "^[^:]*\([0-9]+\) ?: (fatal )?error (C[0-9]+|LNK[0-9]+)|^(fatal )?error (C[0-9]+|LNK[0-9]+)" .scratch/gate-build.log || true)
 echo "compile/link errors: $errs   cmake exit: $build_rc  (full log: .scratch/gate-build.log)"
 if [ "$build_rc" -ne 0 ]; then
-    # Wording-independent failure: the exit code is the verdict. A grep miss
-    # (renamed error line) must not turn a failed build into a pass, and a
-    # grep hit must not be the only path to rc=1.
     echo "REGRESSION: cmake --build failed (exit $build_rc) with $errs compiler/linker error line(s)"
     grep -iE "error" .scratch/gate-build.log | head -3 || true
     rc=1
 elif [ "$errs" != "0" ]; then
-    # Build succeeded by exit code but log holds error lines (e.g. retried
-    # TU): surface them instead of silently passing.
     echo "REGRESSION: build log holds $errs compiler/linker error line(s) despite exit 0"
     grep -iE "error" .scratch/gate-build.log | head -3 || true
     rc=1
@@ -307,7 +233,7 @@ fi
 step_done "build raw server.dll"
 
 echo "== toolchain images"
-# Check the pinned server image before interpreting compile failures.
+# Verify pinned server image exists before running verify.
 if ! rebrew toolchain status msvc-6.0-sp5 --unshare --json |
     "$PYTHON3" -c 'import json, sys; sys.exit(not json.load(sys.stdin).get("image_pulled"))'; then
     echo "REGRESSION: toolchain image missing: rebrew/msvc:6.0-sp5-win32"
@@ -326,12 +252,7 @@ echo "toolchain images present"
 step_done "toolchain images"
 echo "== rebrew function, data and whole-binary verification"
 step_started=${SECONDS:-0}
-# One upstream report supplies function/data verdicts and all structural checks.
-# Whole-file equality also checks the physical order of import slots and names.
-# Parallelism: host cores for the gate's own build/verify; rebrew-project.toml
-# jobs=8 governs direct `rebrew test/verify` compiles. Matching the two would
-# oversubscribe an 8-core host set for the project default; the gate owns its
-# lanes and names them here so the split is visible, not accidental.
+# Single upstream report checks functions, data, and PE structure (host cores for gate).
 jobs_count=$(nproc) || jobs_count=1
 if ! rebrew verify --no-cache --functions --jobs "$jobs_count" --text --raw-link --data --whole-binary \
         --built build/server.dll --json --target server.dll > .scratch/gate-verify.json; then
@@ -402,13 +323,7 @@ else
     step_done "wine load + exports"
 fi
 
-# DirectX lib-match: the English and German clients statically link
-# d3dx8.lib (DX8.1 SDK). Its bodies sit in .text like game code; this check
-# vetoes them so the linker-supplied bytes are not reversed by mistake (the
-# 0x63e931 case: D3DX8 _jpeg_calc_output_dimensions was reversed as
-# m_AllocTracked before this). Library-attributed rows are separate from
-# game recovery. This screen is skipped when the ignored SDK archive is
-# absent; supply it as documented in docs/directx-inputs.md to run it.
+# Screen T&L clients against d3dx8.lib when present (docs/directx-inputs.md); skipped if absent.
 echo "== lib-match d3dx8 (GOLDTL, GOLDDETL)"
 step_started=${SECONDS:-0}
 if [ -f references/dxsdk8/lib/d3dx8.lib ]; then
@@ -438,15 +353,7 @@ else
     step_skip "d3dx8 lib-match" "references/dxsdk8/lib/d3dx8.lib absent (ignored SDK inputs; see docs/directx-inputs.md)"
 fi
 
-# Code-generator lock: the gated binaries do not share a code generator.
-# The English clients are Processor-Pack builds (Rich c2 build 9044); the
-# English server is a plain one (Rich c2 build 8966).  The cl.exe front-end version
-# alone does not distinguish them (the Processor Pack profile records
-# cl.exe 12.00.8804 with c2.dll 13.00.9044; see docs/de/decisions.md O19), so
-# this check reads the x87 compare idiom from GAME code (library bands
-# excluded) and refuses the mismatch.  Configure the wrong family and every
-# FP-comparing function silently stops matching.  Measured evidence:
-# docs/general-knowledge.md.
+# Verify each target's configured compiler profile matches game-code x87 compare idioms (docs/general-knowledge.md).
 step_done_if_ran "d3dx8 lib-match"
 
 echo "== toolchain alignment (code generator)"
@@ -489,14 +396,7 @@ print("%s|%s|%s" % (d.get("codegen") or "-", d.get("aligned"), (d.get("explanati
     fi
 done
 
-# Single-toolchain convergence: no source file may be pinned to a compiler of a
-# DIFFERENT code-generator family than the target it is built into.  The server
-# is a plain-VC6 binary, so an msvc-6.0-sp5-pp pin there would be a
-# wrong-compiler coincidence, not the original build (round 1379f removed
-# three such pins).  Pins of the same family (e.g. sp5 on an sp6 target) are
-# fine: their output is byte-identical here.
-# Partial run (server present, clients absent): completion line stands, the
-# per-target skipped lines name what did not run. Fully skipped: no phantom.
+# Reject per-file pins from another codegen family (e.g. *-pp on plain-VC6 server); same-family pins allowed.
 if [ "${step_ran:-0}" -gt 0 ]; then step_done "toolchain alignment"; else step_skipped=0; step_started=${SECONDS:-0}; fi
 
 echo "== per-file toolchain pins"

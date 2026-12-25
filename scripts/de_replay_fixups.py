@@ -1,24 +1,12 @@
-"""German edits outside function bodies that scripts/de_port_edits.py reports for a manual merge.
+"""Idempotently reapply top-level German replay edits flagged by `scripts/de_port_edits.py`.
 
 usage: uv run --frozen python scripts/de_replay_fixups.py [--names names.json --data-from REF]
 
-Re-applies, idempotently, after a replay onto a new upstream tree. This script
-runs at import and writes as it goes; there is no dry-run mode:
-- `#include "d2_capacity.h"` in every C file that uses d2_ELEMENT_CAPACITY without including it
-  (relative inside src/Develop/Units/d2.v1, by path elsewhere);
-- in d2_SetElementValue.c, the client branch's GUI id limit as
-  d2_ELEMENT_CAPACITY (the current code writes the `0x400` literal to
-  replace; the `REBREW_GOLD` branch's `0x300` is left alone);
-- in Error.c, `#if !defined(REBREW_SERVERDE)` around the LogMessageInternal
-  definition. This step matches only the legacy
-  `void __cdecl LogMessageInternal(...)` signature and is a no-op on the
-  current tree, whose definition has no `__cdecl`. German-server logging
-  is handled by the forced include in `serverde_build.h`
-  (`srv_LogCompiledOut`); LINK discards the shared implementation for
-  that target. Update the signature string below before relying on this
-  step on an old tree.
-With --names and --data-from, also adds renames of data globals (same address, new name in
-rebrew-data.toml since REF) to the name map used by de_port_edits.py --names.
+Writes in place on import (no dry-run):
+- Adds `#include "d2_capacity.h"` (relative in `d2.v1/`, full path elsewhere) where `d2_ELEMENT_CAPACITY` is used.
+- Replaces client `d2_GUI_ID_LIMIT 0x400` in `d2_SetElementValue.c` (preserving `REBREW_GOLD` `0x300`).
+- Guards legacy `void __cdecl LogMessageInternal(...)` in `Error.c` with `#if !defined(REBREW_SERVERDE)` (no-op on current `/Gd` tree where `serverde_build.h` compiles out logging).
+- With `--names` and `--data-from`, appends data-global renames from `rebrew-data.toml` since `REF`.
 """
 
 import json

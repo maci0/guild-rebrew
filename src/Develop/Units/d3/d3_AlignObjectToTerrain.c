@@ -1,15 +1,6 @@
-/*
- * Room building alignment probe.
- *
- * Collects the ground height range of the room map, samples four world
- * points around the mid height, and derives axis aligned bounds from them.
- * A global tuning object can replace the four sample points; without it the
- * bounds are taken from the samples and the distance scan is skipped.
- * When arg2 is 0 the low bound feeds the result, otherwise the high bound.
- * A positive outcome moves the building by that bound minus the map low
- * height, marks it aligned (flag 0x04) and returns 0; every rejection
- * returns 1.
- */
+/* Room building alignment probe: collects map height range, derives axis-aligned bounds
+ * from 4 mid-height samples (or global tuning object, skipping distance scan), selects low
+ * (arg2==0) or high bound; moves building by bound-map_lo, sets flag 0x04, returns 0 (else 1). */
 
 /* clang-format off */
 #include "Develop/Units/d3/client_lighting.h"

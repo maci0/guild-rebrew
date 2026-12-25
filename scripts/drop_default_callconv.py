@@ -1,26 +1,14 @@
-"""Drop redundant default calling-convention tokens (__cdecl) and normalize Win32 __stdcall macros.
+"""Drop redundant default __cdecl tokens (under /O2 /Gd) and normalize Win32 __stdcall macros.
 
 Usage:
     uv run --frozen python scripts/drop_default_callconv.py [--apply | --check] [--json] [PATHS...]
 
-The project default cflags in ``rebrew-project.toml`` (``[compiler] cflags``)
-are ``/O2 /Gd`` (``__cdecl`` is the default calling convention); per-function
-overrides without ``/Gd`` exist rarely.
-This tool:
+1. Strips `__cdecl` in C/H files via a C89 lexer (preserving comments and literals).
+2. Upgrades `__stdcall` on Win32 entry points/callbacks (WNDPROC/DLGPROC, WinMain/DllMain,
+   thread procs, Win32 API callbacks) to `WINAPI`/`CALLBACK` when `<windows.h>` is already
+   included before the declaration; keeps `__stdcall` on game helpers, COM casts, and imports.
 
-1. Removes every ``__cdecl`` token in C sources and headers (including function
-   pointer types, typedefs, casts, and macro definitions) using a C89 lexer that
-   never touches comments or string/character literals, preserving clean
-   whitespace.
-2. Upgrades ``__stdcall`` on Win32 entry points and callbacks (WNDPROC/DLGPROC,
-   WinMain/DllMain, thread starts passed to CreateThread/_beginthreadex, and
-   callbacks passed to Win32 APIs) to ``WINAPI`` or ``CALLBACK`` when the
-   translation unit already includes ``<windows.h>`` (directly or through a
-   project header) before that declaration or definition. Game stdcall helpers,
-   COM vtable casts, import declarations, and files without ``<windows.h>``
-   keep ``__stdcall``.
-
-Rules and Win32 tables live in ``scripts/drop_default_callconv.toml``.
+Rules live in `scripts/drop_default_callconv.toml`.
 """
 
 from __future__ import annotations

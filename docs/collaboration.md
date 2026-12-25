@@ -42,26 +42,10 @@ uv run --frozen --extra binsync rebrew binsync pull binsync --target server.dll 
 uv run --frozen --extra binsync rebrew binsync push binsync --target server.dll --user REBREW_USER --dry-run --json
 ```
 
-For a client, use its state directory and target in place of `binsync` and `server.dll`. Replace `REBREW_USER` with Rebrew's own writer username. It must differ from
-the live bridge's username: pull excludes Rebrew's user branch, and push writes
-that branch. Keep the same writer identity for the exchange; do not infer it
-from the state author in `binsync/metadata.toml`. Resolve binary,
-state-health and field conflicts first. `diff` exits 1 for differences. `--no-git`
-uses already-fetched peer state. A preview with `--no-git` cannot review unseen
-remote changes. After reviewing a preview, omit `--dry-run` only
-for the intended apply/export. Re-test changed C contracts and inspect the Git diff.
-
-Push commits to the local state repository by default; `--git-push` publishes it.
-Starting a watch loop or live synchronization requires an explicit request.
+For clients, substitute their state dir and target. Use a dedicated `REBREW_USER` distinct from the live bridge's username (`pull` excludes Rebrew's branch, `push` writes it; never infer it from `binsync/metadata.toml`). Resolve binary, state-health, and field conflicts first (`diff` exits 1 on diffs; `--no-git` uses locally fetched state and cannot inspect unseen remotes). Drop `--dry-run` only after reviewing the preview, then re-test C contracts and inspect `git diff`. `push` commits locally by default (`--git-push` publishes). Watch loops require explicit request.
 
 ## Decompiler connections
 
-A state export alone does not update Ghidra. Its BinSync plugin must consume the
-state. Live analysis may provide callers, xrefs and pseudocode, but native
-instructions remain necessary; past pseudocode omitted real x87 work.
+State exports do not update Ghidra until its BinSync plugin pulls. Pseudocode is advisory (past pseudocode omitted x87 work); verify native instructions. Match binary hashes and tool versions, start read-only, preserve attested names, preview types before import, and never bulk-import partial layouts or conflicting private names.
 
-Match binary hashes and compatible tool versions. Begin read-only, preserve
-attested names, and preview types before import. Partial layouts and conflicting
-private names must not become bulk canonical types.
-
-Older write-ups are in the [archive](goal-history.md#full-notebooks) under this filename.
+Older write-ups: [archive](goal-history.md#full-notebooks).

@@ -85,13 +85,6 @@ Recheck the current managed binding before using a recorded name or address.
 
 ## Source file names
 
-A source file that defines one named function is named after it, in its directory:
-`src/Develop/DieGildeAddOn/game/ch_SetVisible.c`. Client builds pick their sources from the metadata
-(`rebrew build cmake-sources`), not from file names, so a file name carries no target. A name
-still shaped `fcn_XXXXXXXX.c`, with or without a `GOLD.`/`GOLDTL.` prefix, marks a file whose
-function is unnamed, a file defining several names, or one of a Gold/GoldTL twin pair still to
-merge. Rename a file with `git mv`, then `rebrew source rehome --from OLD --to NEW`, which repoints
-the function and data rows that name it; type entries that name it need `rebrew types bind` with the
-new path.
+Single-function files take their function's name (`src/Develop/DieGildeAddOn/game/ch_SetVisible.c`). Client builds select sources via metadata (`rebrew build cmake-sources`), so filenames carry no target. `fcn_XXXXXXXX.c` (with/without `GOLD.`/`GOLDTL.` prefix) marks unnamed functions, multi-function files, or unmerged Gold/GoldTL twins. Rename via `git mv`, then `rebrew source rehome --from OLD --to NEW` (repoints function/data rows), and `rebrew types bind` for any type entry naming the file.
 
-Older write-ups are in the [archive](goal-history.md#full-notebooks) under this filename.
+Older write-ups: [archive](goal-history.md#full-notebooks).

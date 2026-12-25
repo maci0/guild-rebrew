@@ -1,20 +1,12 @@
-"""Detect and safely remove unused ``extern`` declarations from C89 source files.
+"""Detect/remove unused `extern` declarations in C89 sources (default `--dry-run`).
 
 Usage:
     uv run --frozen python scripts/drop_unused_externs.py [--dry-run | --apply | --check]
         [--jobs N] [--json] [--verify] [PATHS...]
 
-By default, runs in ``--dry-run`` mode and writes nothing.
-
-Preserves:
-- Any ``extern`` preceded by an ``/* ADDRESS: ... */`` anchor comment.
-- Any ``extern`` whose identifier can be synthesized by a ``##`` token-pasting
-  macro in the same file (for example ``prefix_##x`` or ``x##_suffix``).
-- ``extern "C"`` linkage blocks and comma-separated multi-declarator statements
-  where at least one declarator is used.
-- Balanced ``#if`` / ``#ifdef`` / ``#ifndef`` / ``#elif`` / ``#else`` / ``#endif``
-  preprocessor blocks (pruning only simple ``#if ... #endif`` blocks that
-  become completely empty because of removed ``extern``s).
+Preserves `/* ADDRESS: ... */`-anchored externs, `##`-pasted macro targets, `extern "C"` blocks,
+partially used multi-declarator statements, and non-empty `#if`/`#else`/`#endif` blocks (pruning
+only simple `#if ... #endif` blocks emptied by removals).
 """
 
 from __future__ import annotations

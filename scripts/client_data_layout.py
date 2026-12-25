@@ -1,22 +1,18 @@
-"""Give the client variables without a source definition zero-filled storage in native order.
+"""Place addressed unresolved client vars into zero-filled `stubs/<edition>/data-layout.s`.
 
-``rebrew build symbol-stubs`` defines each unresolved variable as an object of its own, so two
-names of one native table lie apart and an array has room for its first element only. This script
-moves every such name that has an address into ``stubs/<edition>/data-layout.s``: one block of
-zeros with each name at its native distance from the start. Names without an address stay in
-``symbol_stubs.c``. No byte of the reference is written, only addresses.
+Moves addressed variables out of `symbol_stubs.c` into one `.bss` block at native relative
+offsets (no reference bytes written); unaddressed variables stay in `symbol_stubs.c`.
 
 Usage:
     uv run --frozen python scripts/client_data_layout.py build EDITION
     uv run --frozen python scripts/client_data_layout.py check EDITION --map build/x/Client.map
     uv run --frozen python scripts/client_data_layout.py addresses EDITION --objects DIR [--apply]
 
-``build`` follows each run of ``rebrew build symbol-stubs``. ``check`` compares the link map with
-the native distances and lists where a source definition and a placed name share native bytes.
-With ``--reference`` it also lists the placed names whose native start value is not zero.
-``addresses`` reads the operands of matched functions. It names the address of a variable
-without a data row, and records a second name of a named address in ``stubs/aliases.toml``. A
-``function`` line is a variable name used for code: the source must name the function instead.
+- `build`: run after `rebrew build symbol-stubs`.
+- `check`: verifies link-map offsets, reports source/placed overlaps, and (with `--reference`)
+  flags non-zero initial native bytes.
+- `addresses`: extracts missing data-row VAs and `stubs/aliases.toml` entries from matched
+  function operands (`function` lines flag variables used as code).
 """
 
 from __future__ import annotations

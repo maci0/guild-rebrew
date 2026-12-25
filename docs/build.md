@@ -5,144 +5,61 @@ Both editions build `server.dll`. Set up the shared environment, then follow you
 
 ## Prerequisites
 
-On Linux x86_64, install Git, CMake 3.21+, Make, a C compiler and
-util-linux. On Debian/Ubuntu:
+Linux x86_64 packages (Debian/Ubuntu):
 
 ```sh
 sudo apt-get install git cmake make build-essential util-linux pkg-config libjson-c-dev
+sudo apt-get install llvm p7zip-full cabextract curl                       # clients + SDK extraction
+sudo apt-get install clang clang-format clang-tidy pre-commit shellcheck   # pre-commit hooks
 ```
 
-Install [uv](https://docs.astral.sh/uv/) and [Crane](https://github.com/google/go-containerregistry/tree/main/cmd/crane), then check:
+Install [uv](https://docs.astral.sh/uv/) and [Crane](https://github.com/google/go-containerregistry/tree/main/cmd/crane) (imports immutable toolchain filesystems into the `unshare` cache), and verify:
 
 ```sh
 crane version
 unshare --user --map-root-user true
 ```
 
-Crane imports immutable toolchain filesystems into the `unshare` cache. The
-runner also needs rootless overlayfs, `openat2`, `pidfd_open` and `close_range`.
-The namespace check covers only part of these requirements. See the
-[toolchain guide](https://github.com/maci0/rebrew/blob/main/docs/TOOLCHAIN.md#experimental-unshare-backend).
+`unshare` also requires rootless overlayfs, `openat2`, `pidfd_open`, and `close_range` ([toolchain guide](https://github.com/maci0/rebrew/blob/main/docs/TOOLCHAIN.md#experimental-unshare-backend)). The optional Wine loader check requires `wine` and `i686-w64-mingw32-gcc` when the configured runner is Wine. Missing pre-commit hook executables fail commits.
 
-For client builds and SDK extraction on Debian/Ubuntu:
-
-```sh
-sudo apt-get install llvm p7zip-full cabextract curl
-```
-
-The optional Wine loader check also requires `wine` and `i686-w64-mingw32-gcc`
-when the configured runner is Wine.
-
-The pre-commit hooks (`.pre-commit-config.yaml`) also need `clang-format`,
-`clang-tidy` and `pre-commit` (missing executables fail the hook). On Debian/Ubuntu:
-
-```sh
-sudo apt-get install clang clang-format clang-tidy pre-commit shellcheck
-```
-
-CMake runs the pinned tools through `unshare`, as configured in
-`rebrew-project.toml`. The configured PE runner handles compilation and archives; the
-client links use Wine, whose clock gives the original's time stamp. On the first configure, `REBREW_PE_RUNNER` takes `REBREW_RUNNER` from the
-environment and defaults to `wibo`. To change an existing build, reconfigure
-with `-DREBREW_PE_RUNNER=<runner>`. `RC.EXE` of the Processor Pack image compiles the client resources.
-The clients use `llvm-mc` to assemble their [data layout](../stubs/README.md#placeholder-stubs).
-
-Server export generation and linking use the toolchain image’s Wine with
-the reference timestamps. The pinned Wibo uses the current clock. The raw
-server byte comparison includes timestamps. The gate runs its Wine DLL
-loader check only when Wine is the configured runner.
+CMake runs pinned tools through `unshare` (`rebrew-project.toml`). The configured PE runner handles compilation/archives (`REBREW_PE_RUNNER` initializes from `REBREW_RUNNER`, defaulting to `wibo`; change an existing build via `-DREBREW_PE_RUNNER=<runner>`). Client links and server export generation/linking use the image's Wine so timestamps match the originals (pinned `wibo` uses current clock, which breaks raw server timestamp comparison). `RC.EXE` in the Processor Pack image compiles client resources; `llvm-mc` assembles client [data layout](../stubs/README.md#placeholder-stubs).
 
 ## Project environment
 
-Clone the repository and create its pinned environment. Python-only work
-(`make test`/`make lint`) needs only the project-local sync -- run
-`make setup-python` and skip the native probes below; the full
-`make setup` additionally requires Crane, `unshare`, CMake 3.21+, and native tools.
-[Authenticate to GHCR](#prepare-compiler-images) before native setup:
+Run from checkout root (`.python-version` selects Python 3.15.2 via `uv`; `pyproject.toml`/`uv.lock` pin deps; no system Python 3.15 needed). [Authenticate to GHCR](#prepare-compiler-images) before native setup:
 
 ```sh
 git clone https://github.com/maci0/guild-rebrew.git
 cd guild-rebrew
-make setup-python   # Python loop only: dev sync + hooks, no native probes
-make setup          # native builds too
+make setup-python   # Python loop only: dev sync + cmake-lint cache warm + git hooks
+make setup          # full native setup
 ```
 
-`make setup` runs `uv sync --frozen --extra dev` (without `--extra dev`,
-`pytest`/`ruff` are missing and `make test`/`make lint` fail), checks
-`rebrew --version`, imports the pinned images, warms the `cmake-lint` cache
-once online (the
-hook runs `uvx --offline`, which fails cold), and installs both git hooks.
-It fails before syncing if `uv`, `pre-commit`, `git`, `clang-format`,
-`clang-tidy`, `shellcheck`, `cmake` (3.21+; an older `cmake` is named
-with its parsed version, not only a missing one), Crane, the
-`unshare` backend, `llvm-mc`, `7z`, `cabextract`, `wine` or
-`i686-w64-mingw32-gcc` is missing, naming the install for each.
-`wine` and `gcc-mingw-w64-i686` serve the server-gate loader
-(`apt-get install wine gcc-mingw-w64-i686`, see
-[Run the server gate](#run-the-server-gate)).
-
-Run from the checkout root. `.python-version` selects Python 3.15.2.
-`pyproject.toml` and `uv.lock` pin dependencies. `uv` downloads that
-interpreter if missing; no system Python 3.15 is required.
+`make setup` verifies `uv`, `pre-commit`, `git`, `clang-format`, `clang-tidy`, `shellcheck`, `cmake` 3.21+ (reports older parsed versions), `crane`, `unshare`, `llvm-mc`, `7z`, `cabextract`, `wine`, and `i686-w64-mingw32-gcc` (`apt-get install wine gcc-mingw-w64-i686`; see [server gate](#run-the-server-gate)), then runs `uv sync --frozen --extra dev`, checks `rebrew --version`, imports pinned images, warms `cmake-lint` cache online (hook runs `uvx --offline`), and installs both git hooks. `make setup-python` skips native and clang tool probes.
 
 ## Run the Python tests
 
-The script tests under `tests/` need the `dev` extra (`pytest`,
-`ruff` and friends are not base dependencies). On a fresh clone that
-has never synced the dev extra, `uv run --frozen pytest` fails with
-`Failed to spawn: pytest`; after `make setup` (or the equivalent sync
-below) the plain form works, because the dev tools are then in
-`.venv`:
+Script tests under `tests/` require `--extra dev` (synced by `make setup`/`make setup-python`; before syncing, plain `uv run --frozen pytest` fails with `Failed to spawn: pytest`):
 
 ```sh
-uv sync --frozen --extra dev                 # once (or `make setup`), creates .venv with dev tools
-uv run --frozen --extra dev pytest -q tests  # whole suite
-uv run --frozen --extra dev pytest -q tests/test_gate.py  # one file
-uv run --frozen --extra dev pytest -q 'tests/test_gate.py::test_verification_rejects_drift[None]'  # one parametrized case
+uv sync --frozen --extra dev                                                                     # once
+uv run --frozen --extra dev pytest -q tests                                                      # full suite
+uv run --frozen --extra dev pytest -q tests/test_gate.py                                         # single file
+uv run --frozen --extra dev pytest -q 'tests/test_gate.py::test_verification_rejects_drift[None]' # single case
 ```
 
-`make test` / `make test-file FILE=...` wrap the same commands and
-name `make setup-python` (or `make setup` for native builds) if the
-dev environment is missing. A narrowed `FILE=` (one file or one
-test) runs serially (`-n 0`): starting xdist workers costs several
-seconds and buys nothing for a single file. The whole suite keeps
-`-n auto --dist loadfile` from `pyproject.toml`.
-The whole suite runs in parallel (that same addopt); `-n 0` runs any
-invocation serially. `make coverage` runs the suite under
-[slipcover](https://github.com/plasma-umass/slipcover) and prints line
-coverage of `scripts/`. Scripts the tests launch as subprocesses are not
-traced, so they show as uncovered.
-`make help` lists every entry point; `make check` runs `make lint` +
-`make fmt-c-check` + `make test` (the native gate below is separate, and
-the staged-only `clang-tidy`/`no-library-code` hooks stay out of it:
-`make fmt-c-check` -- part of `make check` -- covers changed C files,
-the commit hooks the rest).
-Python-only loops can use `make setup-python` to skip the
-crane/unshare/cmake/toolchain probes in `make setup` (it also skips the
-`clang-format`/`clang-tidy` probes: `make test`/`make lint` never invoke
-them; the commit hooks name them when a C file is staged).
-Native `rebrew test 0x<VA>` also needs the reference
-binary under `original/` and the compiler images below; without them it
-fails naming the missing file.
+`make test` / `make test-file FILE=...` wrap these: a narrowed `FILE=` runs serially (`-n 0`), while the full suite uses `-n auto --dist loadfile` from `pyproject.toml`. `make coverage` measures `scripts/` line coverage via [slipcover](https://github.com/plasma-umass/slipcover) (subprocess invocations are not traced). `make help` lists targets; `make check` runs `make lint` + `make fmt-c-check` + `make test` (excluding staged-only `clang-tidy`/`no-library-code` commit hooks and the native server gate). Native `rebrew test 0x<VA>` requires `original/` and compiler images.
 
 ## Check CMake listfiles
 
-The `cmake-lint` pre-commit hook checks changed `CMakeLists.txt` and `.cmake`
-files. To check every tracked listfile from the checkout root, run:
+The `cmake-lint` pre-commit hook checks changed listfiles; run whole-tree:
 
 ```sh
 git ls-files -z -- 'CMakeLists.txt' ':(glob)**/CMakeLists.txt' '*.cmake' |
   xargs -0 uvx --offline --python 3.14.10 --from cmakelang==0.6.13 cmake-lint --config-files=.cmake-format.json --
 ```
 
-The pinned `cmakelang` release needs Python 3.14.10 because its lexer fails
-under Python 3.15; the patch version is pinned so a later 3.14.x cannot
-drift the lint result. The `--offline` form needs a warm tool cache; `make setup`
-warms it once. On a cold cache the error is `cmakelang was not found in the
-cache`; run `uvx --frozen --python 3.14.10 --from cmakelang==0.6.13 cmake-lint --version`
-once (online), then retry. Use the same environment to preview formatting or
-generate a standalone HTML view of a listfile (all pinned `--frozen` so the
-tool environment cannot drift between runs; add `--offline` once warm):
+`cmakelang==0.6.13` requires pinned Python 3.14.10 (lexer fails on 3.15). On a cold cache (`cmakelang was not found in the cache`), warm once online with `uvx --frozen --python 3.14.10 --from cmakelang==0.6.13 cmake-lint --version`. Format/annotate previews (add `--offline` once warm):
 
 ```sh
 mkdir -p output
@@ -185,37 +102,20 @@ download, extraction and hash steps.
 
 ## Prepare compiler images
 
-Native setup fetches the [private GHCR images](https://github.com/users/maci0/packages/container/package/guild-vc6-toolchains)
-by digest from [toolchain-images.lock](../toolchain-images.lock). Authenticate
-once with `crane auth login ghcr.io --username YOUR_GITHUB_LOGIN --password-stdin`,
-passing a token with package read access on stdin. If GitHub CLI already has
-that access:
+Native setup fetches [private GHCR images](https://github.com/users/maci0/packages/container/package/guild-vc6-toolchains) by digest from [toolchain-images.lock](../toolchain-images.lock). Authenticate once via `crane auth login ghcr.io --username YOUR_GITHUB_LOGIN --password-stdin` (package read token on stdin), or via `gh`:
 
 ```sh
 gh auth token | crane auth login ghcr.io --username "$(gh api user --jq .login)" --password-stdin
 make setup
 ```
 
-Use `make setup EDITION=goldtl` to fetch only that edition's toolchain.
-The choices are `goldtl`, `gold`, `server`, `golddetl`, `goldde`, `serverde`, and
-`all` (the default). To refresh only the cache, run `make setup-toolchains`
-with the same selection.
+Filter by edition with `EDITION=<goldtl|gold|server|golddetl|goldde|serverde|all>` (default `all`) for `make setup` or cache-only `make setup-toolchains`.
 
-After adding the reference files, run `make doctor EDITION=goldtl` to check
-host tools, GHCR or the cache, and reference hashes. If those checks pass,
-it byte-compares a known function without writing verdicts.
-`make smoke EDITION=goldtl` runs the comparison directly.
+After adding reference files, run `make doctor EDITION=goldtl` (checks host tools, GHCR/cache, reference hashes, then byte-compares a known function without writing verdicts) or `make smoke EDITION=goldtl` (comparison directly).
 
-The manual Native onboarding workflow uses a private self-hosted Linux x86_64
-runner labeled `guild-onboarding`. Provision the host tools, authenticate
-Crane to GHCR, and set `GUILD_REFERENCE_DIR` to an absolute path holding
-the reference files. The workflow checks a fresh import and cache reuse
-with the Docker daemon unavailable. Run the same check locally with
-`make onboarding-check EDITION=goldtl`.
+The manual Native onboarding workflow runs on a self-hosted Linux x86_64 runner (`guild-onboarding`) with host tools, Crane GHCR auth, and `GUILD_REFERENCE_DIR` set to the reference directory, verifying fresh import and cache reuse without Docker; run locally via `make onboarding-check EDITION=goldtl`.
 
-To build the images locally with Docker, clone the recipes next to this repo and check
-out the release required by pinned Rebrew. Set `REBREW_TOOLCHAINS_DIR` if
-the checkout lives elsewhere.
+To build images locally with Docker (override path via `REBREW_TOOLCHAINS_DIR`):
 
 ```sh
 git clone --branch v1.21.0 https://github.com/maci0/recompile-toolchains.git ../recompile-toolchains
@@ -224,16 +124,7 @@ uv run --frozen rebrew toolchain build msvc-6.0-sp5-pp
 uv run --frozen rebrew toolchain build msvc-6.0-sp5-crt
 ```
 
-Each build below uses its edition's VC6 compiler image (English server
-`/MT`/LIBCMT; Gold `/ML`/LIBC; see `rebrew-project.toml`) and links with the
-`msvc-6.0-sp5-crt` image, which has [Microsoft's `qsort`](directx-inputs.md#library-order).
-[Build facts](general-knowledge.md#configured-build)
-
-The `-docker.cmake` filename is historical: the driver runs the configured
-backend (`execution_backend = "unshare"`). Commands below use
-`-DCMAKE_TOOLCHAIN_FILE=...` ([`--toolchain`](https://cmake.org/cmake/help/latest/manual/cmake.1.html#cmdoption-cmake-toolchain)
-equivalent; CMake 3.21+ is required either way, see `cmake_minimum_required`
-in `CMakeLists.txt`).
+Each target compiles with its VC6 image (English server `/MT` LIBCMT; Gold `/ML` LIBC; see `rebrew-project.toml`) and links with `msvc-6.0-sp5-crt` ([Microsoft's `qsort`](directx-inputs.md#library-order); [build facts](general-knowledge.md#configured-build)). `-docker.cmake` filenames are historical (driver uses `execution_backend = "unshare"`); `-DCMAKE_TOOLCHAIN_FILE=...` matches `--toolchain` (CMake 3.21+).
 
 ## Build trees
 
@@ -316,41 +207,19 @@ differences. Name the target explicitly because the project defaults to GoldTL.
 
 ## Run the server gate
 
-Install the gate's host loader tools on Debian/Ubuntu. The wine-load check
-(`rebrew build wine-load`, loading `build/server.dll` and resolving `Init`/`Exit`)
-fails if Wine or its 32-bit cross-compiler helper (`i686-w64-mingw32-gcc`) is absent:
+Requires `wine` and `i686-w64-mingw32-gcc` (`sudo apt-get install wine gcc-mingw-w64-i686`) for `rebrew build wine-load` (loading `build/server.dll` and resolving `Init`/`Exit`).
 
-```sh
-sudo apt-get install wine gcc-mingw-w64-i686
-```
-
-The broader [server gate](../scripts/gate.sh) rebuilds `build/server.dll` in that
-tree and also checks build-tree integrity, functions, lint (Rebrew and
-Python/shell/C89 hygiene), toolchain alignment and pins, and Wine load/exports.
-It requires raw file equality with `cmp`; the expected .text VirtualSize
-0x22846 and 100 imports come from `verify --whole-binary` and
-`rebrew binary pe`. It screens GoldTL and GoldDETL against the D3DX8 archive when present
-(`references/dxsdk8/lib/d3dx8.lib`; skipped, not failed, when absent).
-The gate records server verdicts in managed metadata; run it only while
-sources are stable:
+[scripts/gate.sh](../scripts/gate.sh) rebuilds `build/server.dll` and checks: build-tree integrity, functions, lint (Rebrew, Python, shell, C89 hygiene), toolchain alignment/pins, Wine load/exports, raw `cmp` equality, PE geometry (`.text` VirtualSize `0x22846`, 100 imports via `verify --whole-binary` and `rebrew binary pe`), and `d3dx8.lib` screening for GoldTL/GoldDETL when `references/dxsdk8/lib/d3dx8.lib` exists (skipped if absent). It writes server verdicts to metadata; run only on stable sources:
 
 ```sh
 uv run --frozen bash scripts/gate.sh
 ```
 
-A matching server file does not mean every gate check passed. Report the results
-separately; see [measurement rules](measure-traps.md).
+A matching DLL does not prove every gate check passed; report results separately ([measure-traps.md](measure-traps.md)).
 
 ## Build the German server
 
-Before configuring, put the German v2.06 DLL at `original/de/server.dll`
-and the Visual Studio .NET 2003 Platform SDK import libraries in
-`references/vs2003-psdk/lib/`. Check the library hashes against the
-[Platform SDK input list](platform-sdk-inputs.md#local-files).
-
-Prepare the shared linker and VC6 SP5 Processor Pack images as described
-above. This edition builds in `build-serverde/`, the
-raw-link path `rebrew-project.toml` names for `server_de.dll`.
+Supply `original/de/server.dll` and VS .NET 2003 Platform SDK libraries under `references/vs2003-psdk/lib/` ([hashes](platform-sdk-inputs.md#local-files)), plus the linker and VC6 SP5 Processor Pack images. Builds into `build-serverde/` (`server_de.dll` `raw_link`):
 
 ```sh
 uv run --frozen cmake -G "Unix Makefiles" -S . -B build-serverde \
@@ -362,9 +231,7 @@ uv run --frozen cmake -G "Unix Makefiles" -S . -B build-serverde \
 uv run --frozen cmake --build build-serverde --config Release --target server_de_dll --parallel "$(nproc)"
 ```
 
-CMake writes `server.dll` and `server.map` in `build-serverde/`. Use
-`server_de.dll` as the Rebrew target name. Compare the raw DLL and run the
-data and whole-binary checks against the same file.
+Writes `build-serverde/server.dll` and `server.map` (Rebrew target: `server_de.dll`). Compare:
 
 ```sh
 cmp original/de/server.dll build-serverde/server.dll
@@ -374,24 +241,13 @@ uv run --frozen rebrew verify --target server_de.dll \
   --data --whole-binary --raw-link --dry-run --json
 ```
 
-For an exact build, `cmp` exits 0 and the 266,240-byte DLL has SHA-256
-`b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06`.
-See [how discarded functions determined the relocation section size](de/decisions.md#german-server-file-identity).
+Exact output: `cmp` exits 0, 266,240 bytes, SHA-256 `b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06` ([reloc virtual size analysis](de/decisions.md#german-server-file-identity)).
 
 ## Remove unused locals
 
-MSVC reports unreferenced locals as C4101, but no check enforces it. Rebrew's
-matcher can add unused locals to change a stack frame, so a removal must keep
-the function bytes. `scripts/drop_unused_locals.py` reads C4101 warnings from
-build logs, removes one declarator per warning on its declaration line, and keeps
-the removal only when `rebrew test <file> --source-targets --no-promote` reports
-the same status, similarity and match count for every row. It reverts the rest
-and lists them as frame-affecting. It skips headers, `static` locals,
-initializers that may have side effects and declarations spanning lines.
-Each trial restores `rebrew-functions.toml`. Tests run one at a time.
+MSVC C4101 is unchecked, and unused locals can affect stack frames. `scripts/drop_unused_locals.py` reads C4101 warnings from build logs, removes one declarator per warning on its line, and keeps changes only if `rebrew test <file> --source-targets --no-promote` preserves status, similarity, and match count for every row (reverting frame-affecting ones). Skips headers, `static` locals, side-effecting initializers, and multiline declarations; restores `rebrew-functions.toml` after each serial trial.
 
-Capture the logs from clean builds of every tree in the [build trees](#build-trees)
-table, then preview and apply:
+Capture clean build logs for every [build tree](#build-trees), then preview/apply (`--skip-list FILE` excludes paths; `--json` outputs JSON):
 
 ```sh
 uv run --frozen cmake --build build/consolidation-baseline-pp --config Release --clean-first --parallel "$(nproc)" > .scratch/clients.log 2>&1
@@ -399,6 +255,4 @@ uv run --frozen python scripts/drop_unused_locals.py .scratch/clients.log
 uv run --frozen python scripts/drop_unused_locals.py --apply .scratch/clients.log
 ```
 
-`--skip-list FILE` leaves the listed repository paths alone; `--json` prints the
-report. Rebuild every tree and run the [server gate](#run-the-server-gate) after
-applying, since functions without metadata rows are not byte-checked.
+Rebuild every tree and run the [server gate](#run-the-server-gate) afterward (functions without metadata rows are not byte-checked).

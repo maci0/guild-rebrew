@@ -1,15 +1,6 @@
-/*
- * Blend the visible morph layers of an object into its vertex buffer.
- *
- * Each of the three layers contributes its current and its next frame. A frame
- * stores byte positions with a scale and an offset, and byte normals. The
- * layer returned by d3_SelectBaseMorphSlot takes entry 0; its normals are the
- * ones that reach the vertices. Every mesh point is repeated once per texture
- * coordinate pair that uses it.
- *
- * d3_CalcMorphFrameWeights stands above its caller, as in the binary: the
- * compiler sees that the call leaves the layer unchanged and keeps its fields.
- */
+/* Blend visible morph layers (3 layers x cur/next byte pos/normal frames) into vertex buffer;
+ * d3_SelectBaseMorphSlot provides slot 0 and output normals; vertices duplicate per UV pair.
+ * Keep d3_CalcMorphFrameWeights above caller so MSVC6 knows layer fields survive the call. */
 
 #include "Develop/Units/d3/d3_mesh.h"
 

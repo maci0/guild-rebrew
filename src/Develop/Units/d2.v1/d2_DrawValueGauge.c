@@ -18,24 +18,10 @@ extern int d2_CurrentFont;
 #endif
 
 /* clang-format on */
-/*
- * Value gauge / progress bar renderer for one HUD element.
- *
- * Reads the element's bar geometry from the 0x2f4-byte element record, derives
- * the fill ratio from the recorded value fields, clamps both bar ends away from
- * the degenerate range and then draws the bar, its frame, its tick marks and
- * its label.
- *
- * T&L regions, in order:
- *   0x467920  element fetch, sprite handle lookups, fill ratio, clamps
- *   0x467a5c  flag 0x02: bar frame and fill loops
- *   0x467bc2  flag 0x400: split; else draws the label colour gradient, the
- *             clipped label bitmaps, the bar rect and the tick marks
- *   0x4681cc  gauge body rect, icon hit test, icon fills and end marks
- *   0x468554  label text and the 0x468700 icon text block
- *   0x46882f  trailing element text
- *   0x4688d7  flag 0x01: gauge ends and their fill loops
- */
+/* HUD element value gauge renderer (0x2f4B element record).
+ * T&L regions: 0x467920 setup/clamp; 0x467a5c flag 0x02 frame/fill; 0x467bc2 flag 0x400 or
+ * gradient/bitmaps/bar/ticks; 0x4681cc body/icons/end marks; 0x468554/0x468700/0x46882f text;
+ * 0x4688d7 flag 0x01 gauge ends. */
 
 #if defined(REBREW_GOLD)
 char* d2_GetResourceBankEntry(int bank, int idx);

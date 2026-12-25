@@ -1,24 +1,14 @@
-"""Remove unused local variables reported by MSVC C4101, verified by bytes.
+"""Remove MSVC C4101 unused locals, verified byte-for-byte.
 
 Usage:
     uv run --frozen python scripts/drop_unused_locals.py LOG [LOG...]
         [--dry-run | --apply] [--skip-list FILE] [--json] [--timeout SECONDS]
 
-LOG files are captured build output containing lines such as
-``he_RunChildBirth.c(22) : warning C4101: '_dummy_15' : unreferenced local
-variable``. By default the tool runs in ``--dry-run`` mode: it lists the
-candidates and writes nothing.
-
-With ``--apply`` it trials each file's candidates and keeps a removal only
-when ``rebrew test <file> --source-targets --no-promote --json`` reports the
-same status, similarity and match count for every row before and after. Rebrew's matcher
-can inject unused locals to change the stack frame, so some unused locals are
-load-bearing; those are reverted and reported as ``frame-affecting``. Each
-trial restores ``rebrew-functions.toml`` to its pre-trial bytes.
-
-Only the declaration line changes. The tool skips (and reports) candidates in
-headers, ``static`` locals, initializers that may have side effects, and
-declarations it cannot parse on one line. One ``rebrew test`` runs at a time.
+Default `--dry-run` lists candidates without writing. `--apply` trials each candidate serially
+via `rebrew test <file> --source-targets --no-promote --json` (restoring `rebrew-functions.toml`
+per trial), keeping removals only when every row preserves status, similarity, and match count
+and reverting frame-affecting locals. Edits only single-line declarations; skips headers,
+`static` locals, side-effecting initializers, and multiline declarations.
 """
 
 from __future__ import annotations

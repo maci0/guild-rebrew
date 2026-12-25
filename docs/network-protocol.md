@@ -106,32 +106,19 @@ Offset   00     01–02    03     04–07     08–0b    0c–0f      10…
        +------+--------+------+---------+--------+----------+--------+
 ```
 
-The stream reader assembles the three-byte opcode and length prefix, reads the total length at
-`01`, then assembles the rest of that frame. TCP segment boundaries are
-independent of frame boundaries. Nonblocking I/O can span several update
-cycles. The common command header is 16 bytes. The command size routine
-includes it in every returned length. The `0x99`-byte in-memory packet
-contains a `0x80`-byte body area, a byte at `90` and linked-list pointers at
-`91` and `95`. The pointers are queue bookkeeping. The default transmitted
-size is `0x91`.
+The stream reader reads the 3B opcode+length prefix (`00`-`02`), then the rest of the frame (TCP segments are independent of frame boundaries; nonblocking I/O can span ticks). Every length returned by the size routine includes the 16B common header. In-memory packets (`0x99`B) hold a `0x80`B body, byte `90`, and queue list pointers at `91`/`95`; default wire length is `0x91`.
 
 | Offset | Meaning |
 | --- | --- |
-| `00` | One-byte opcode. See the [index](#tcp-opcode-index). |
-| `01` | Total frame length, including the header. |
-| `03` | Sender connection slot, stamped by the server in its normal command queue path. Server-generated startup messages can use `0xff`. |
-| `04` | Request/status index. The client selects `count & 0x7fff` when queuing a request. `-1` (`ff ff ff ff`) means no local status slot. |
-| `08` | Client command counter. Receivers use it for ordering diagnostics and fragment lookup. |
-| `0c` | Next fragment's command counter. Zero ends the chain. |
-| `10` | Body start. The opcode and session phase determine its meaning. |
+| `00` | Opcode ([index](#tcp-opcode-index)). |
+| `01` | Total frame length including header. |
+| `03` | Sender slot (server-stamped; startup messages may use `0xff`). |
+| `04` | Request/status index (`count & 0x7fff` when client-queued; `-1` = none). |
+| `08` | Client command counter (ordering diagnostics, fragment lookup). |
+| `0c` | Next fragment counter (`0` ends chain). |
+| `10` | Body start (meaning depends on opcode and phase). |
 
-For normal gameplay requests, the server stamps the sender slot, processes
-the command, queues the accepted packet for the requester, then can relay it
-to other active players with status index `-1`. Rejected requests can return
-as opcode `02`. Server-generated and lobby traffic have their own paths.
-
-Native receive entry points are GoldTL `0x004210a0` and English server
-`0x1000a340`.
+Normal gameplay requests: server stamps sender slot, processes command, queues reply for requester, and may relay to other active players with status `-1`; rejections may return opcode `02`. Native receive VAs: GoldTL `0x004210a0`, English server `0x1000a340`.
 
 Sources: [queue record](../src/Develop/DieGildeAddOn/command/client_queued_packet.h),
 [client enqueue](../src/Develop/DieGildeAddOn/command/command.c),

@@ -24,29 +24,12 @@ all editions that bind the file. Receipts are written to
 
 ## Guarantees
 
-- `POST /v1/jobs` takes `action`, `target` (from `rebrew-project.toml`) and
-  `va` (`0x` + 1–8 hex digits); unknown fields are rejected. Worker actions:
-  `lift`, `unblock` (GOLDTL, GOLD, GOLDDETL). Unattended search covers bound
-  functions up to 1,600 bytes under `src/Develop/Units/` and excludes
-  reserved functions. Host actions: `lift`,
-  `candidate` (`source_path` must be the file bound to MODULE.VA, ≤ 64 KiB).
-  Host `POST /v1/verify` takes only `report_id`; the report's target and VA
-  are revalidated and its base commit must be an ancestor of `PIPELINE_BASE_REV`.
-- Gate: nonempty patch naming only the bound file (no renames or modes);
-  `rebrew test FILE --source-targets --no-promote --json` on base and patch;
-  every row must complete with a byte status, row sets must match, no row may
-  fall, the requested row must rise and end EXACT or RELOC, and lint must pass
-  with warnings as errors. Any missing check is `BLOCKED`, never `ACCEPTED`.
-  Body equivalence of other functions in the file is covered only by their
-  rows not falling.
-- Fixed argv lists without a shell; `PIPELINE_*` secrets are stripped from
-  child environments; stdin is closed. One job at a time with a deadline.
-- Worker container: no published ports, read-only root, tmpfs `/work`, all
-  capabilities dropped, `no-new-privileges`, pid/memory/CPU limits; snapshot and
-  reference binaries mounted read-only.
-- No metadata writes (`--no-promote`), no commits, no pushes.
-- Verdicts: worker `LIFTED`/`NOT_LIFTED`, `UNVERIFIED_PATCH`/`NO_CHANGE`;
-  verify `NO_PATCH` (smoke no-op), `ACCEPTED`, `REJECTED`, `BLOCKED`; `ERROR`.
+- `POST /v1/jobs` accepts `action`, `target` (`rebrew-project.toml`), and `va` (`0x` + 1-8 hex digits); unknown fields rejected. Worker actions: `lift`, `unblock` (GOLDTL, GOLD, GOLDDETL; bound functions <= 1,600B under `src/Develop/Units/`, excluding reserved). Host actions: `lift`, `candidate` (`source_path` must be bound to `MODULE.VA`, <= 64 KiB). Host `POST /v1/verify` accepts only `report_id` (revalidates target/VA; base commit must be ancestor of `PIPELINE_BASE_REV`).
+- **Gate:** non-empty patch modifying only the bound file (no renames/mode changes); `rebrew test FILE --source-targets --no-promote --json` on base and patch; all rows return byte status, row sets match, zero regressions, target row improves and ends `EXACT`/`RELOC`, and `rebrew lint --warnings-as-errors` passes. Missing checks yield `BLOCKED`, never `ACCEPTED` (other functions in file covered only by non-regression).
+- Fixed argv without shell; `PIPELINE_*` secrets stripped from children; stdin closed; one job at a time with deadline.
+- Worker container: no published ports, read-only root, tmpfs `/work`, all caps dropped, `no-new-privileges`, pid/memory/CPU limits; read-only snapshot and reference mounts.
+- No metadata writes (`--no-promote`), commits, or pushes.
+- Verdicts: worker `LIFTED`/`NOT_LIFTED`, `UNVERIFIED_PATCH`/`NO_CHANGE`; verify `NO_PATCH`, `ACCEPTED`, `REJECTED`, `BLOCKED`; `ERROR`.
 
 ## Run
 

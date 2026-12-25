@@ -60,17 +60,6 @@ split-link, copied-CRT and replacement-import emitters are not build alternative
 
 ## Open gaps
 
-Record missing capabilities in the upstream checkout's `docs/IDEAS-GUILD.md`,
-with the problem, proposed capability and replay evidence. Tooling bugs require
-an upstream fix, regression test and passing suite before reconstruction resumes;
-a local workaround or backlog entry does not close them. See
-[upstream rules](../AGENTS.md#upstream-rebrew) for the checkout path.
+Log missing capabilities in upstream `docs/IDEAS-GUILD.md` (problem, capability, replay evidence); fix tooling bugs upstream with regression tests and passing suite before resuming reconstruction ([AGENTS.md](../AGENTS.md#upstream-rebrew)). Preview `data layout fill` and review target paths/ownership before applying. All five `src/crt_region/` files are historical experiments excluded from builds by CMake and documented in metadata support purposes.
 
-Before using `data layout fill`, check installed help and preview the selected
-target's writes. Review proposed source paths and storage ownership before applying.
-
-All five files under `src/crt_region/` are historical experiments excluded
-from current builds; their managed support purposes say so, and CMake filters
-the directory out of every target.
-
-Older write-ups are in the [archive](goal-history.md#full-notebooks) under this filename.
+Older write-ups: [archive](goal-history.md#full-notebooks).

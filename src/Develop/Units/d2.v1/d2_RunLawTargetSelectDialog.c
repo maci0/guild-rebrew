@@ -3,27 +3,13 @@ extern unsigned char g_entity_base[];
 
 int main_RunFrameLoop(void* handler, int flags);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-/* Screen arm body for the "Gesetze\Auswahl2" dialog (laws selection).
- *
- * Registry model: main_RunFrameLoop(handler, screen_id) stores the handler in
- * g_7e46ac, validates the screen id against an 8-byte-entry table at
- * 0x7e35c0 and the current slot record at 0x7f4ca0, and returns nonzero to
- * pump the screen again. This body registers itself as
- * main_RunFrameLoop(d2_RunLawTargetSelectDialog, 0x677c7) and loops on that result until it is 0.
- *
- * Called with four arguments by the small wrapper d2_DispatchLawTargetDialog after its
- * gm_GetBuildingCategorySlot dispatch check; the sibling arm for the other dispatch result
- * is the unrowed function at 0x5cff10, which the wrapper tail-jumps to.
- * arg1 is the dialog record pointer (null returns 0 early); its ushort at
- * +0x25 is compared with 0xffff. arg2 and arg3 are read inside.
- *
- * Body shape: frame 0x244, two returns, 413 instructions, 29 calls. It builds
- * the dialog with d2_LoadForm(0, 0, "Gesetze\Auswahl2"), then 0x473a90 /
- * 0x471b60 / 0x4727a0 widget tree calls, 0x519190 and 0x51af00 text, 0x5cf720,
- * 0x46f740 / 0x4693b0 / 0x469470 / 0x50f980 drawing helpers, 0x46e830,
- * 0x46f2c0, 0x46fac0, 0x472900, 0x4677e0, 0x472380, 0x472640, 0x469c40,
- * one indirect callback (call ecx from a frame slot), holder release through
- * d2_ClearRadioGroup and final teardown d2_DestroyForm. No jump tables, no asm. */
+/* "Gesetze\Auswahl2" law-selection dialog screen arm.
+ * Registers main_RunFrameLoop(d2_RunLawTargetSelectDialog, 0x677c7) and loops
+ * until 0. Called (4 args) by d2_DispatchLawTargetDialog after
+ * gm_GetBuildingCategorySlot (sibling arm: unrowed 0x5cff10); arg1=dialog ptr
+ * (null returns 0; +0x25 ushort vs 0xffff), arg2/arg3 read inside.
+ * Native: frame 0x244, 2 returns, 413 insns, 29 calls (d2_LoadForm, widget/text/draw
+ * helpers, 1 indirect call ecx, d2_ClearRadioGroup, d2_DestroyForm; no switch/asm). */
 
 /* One lot/party record, stride 0x21c. */
 typedef struct D2_LAW_HOUSE_SLOT {

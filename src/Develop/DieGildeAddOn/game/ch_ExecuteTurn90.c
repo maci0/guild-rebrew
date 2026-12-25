@@ -1,14 +1,6 @@
-/* Action handler registered for "bewegung/dreh_90_rechts" (index 7). It turns
- * the owner onto the requested heading and starts the matching 90 degree turn
- * animation. The 12 byte option block and the 2 x 0x58 frame pair are the same
- * aggregates StartObjectTransformAnimation hands to d3_CreateObjectAnimation.
- *
- * Reconstructed from the native body at 0x004079f0 (915 bytes).
- * The heading tests preserve x87 unordered handling: a NaN skips both
- * animation attachments. Native updates to option byte +1 use a
- * read-modify-write. Both native paths contain complete frame/option
- * copies, including a separate default-frame copy. Keep these
- * operations explicit while comparing their generated code. */
+/* Action "bewegung/dreh_90_rechts" (idx 7; 0x004079f0, 915B): turns owner onto heading
+ * and starts 90-deg turn anim (12B opts + 2x0x58B frames for d3_CreateObjectAnimation).
+ * Keep x87 unordered NaN skip, option byte +1 RMW, and explicit frame/option copies. */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"

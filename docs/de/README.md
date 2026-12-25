@@ -1,48 +1,30 @@
 # German v2.06 target (GildeGold_TL.exe, module GOLDDETL)
 
-Reference: GOG DE `GildeGold_TL.exe` (D3D8 client, SHA-256 `cd40c06e...`), byte-identical in all sections to the
-Steam DE `Europa1400Gold.exe` after SteamStub removal (`.text` SHA-256 `52877ae2...`). Place it at
-`original/de/GildeGold_TL.exe`.
+Reference: GOG DE `GildeGold_TL.exe` (D3D8, SHA-256 `cd40c06e...`), section-identical to Steam DE `Europa1400Gold.exe` after SteamStub removal (`.text` SHA-256 `52877ae2...`); place at `original/de/GildeGold_TL.exe`.
 
-The German build shares `src/` with the English TL. German twins get a stacked `/* ADDRESS: GOLDDETL 0x... */`
-anchor above the shared definition; German-only differences belong in the same source (`#if`) or in their own
-translation units, never in copies.
+Shares `src/` with English TL via stacked `/* ADDRESS: GOLDDETL 0x... */` anchors; German-only differences use `#if` or German-only TUs, never copies.
 
 | File | Content |
 |---|---|
-| `map-en-de.csv` | EN TL -> DE function pairs by exact body hash (no `method` column; binder treats it as `hash`) |
-| `map-en-de-aligned.csv` | pairs from link-order alignment between hash anchors (`method`: `gap`, `dup`) |
-| `map-en-de-native.csv` | pairs from normalized native bodies (with hash and earlier DE measurement) |
-| `map-en-de-sig.csv` | pairs from function signatures (ranked last; see `pair_rank`) |
-| `map-en-de-callee.csv`, `map-en-de-gapmnem.csv`, `map-en-de-global.csv`, `map-en-de-review.csv` | additional pair sources for `de_bind_twins.py` (see rank order below); generation rules in `decisions.md` D13 (the generator scripts named there are not in the tree) |
-| `map-en-de-measured.csv` | measured RELOC pairs for `de_bind_twins.py` |
-| `map-exclude.csv` | EN->DE pairs `de_bind_twins.py` leaves unbound, with reasons; the binder skips that exact pair (either side may pair elsewhere) |
-| `map-server-en-de.csv`, `map-server-en-de-native.csv` | server pairs (hash/gap/dup and normalized native bodies) |
-| `map-server-en-de-callee.csv`, `map-server-en-de-review.csv` | additional server pair sources for `de_bind_twins.py` (callee ranks with native; review ranks first) |
-| `map-en-de-gold.csv` | English Gold -> `GildeGold.exe` function pairs (`method`: `body` equal native bodies with operands masked, `order` link order, `review` call-site evidence) |
-| `decisions.md` | decisions, assumptions and open questions for the German targets |
-| `../../db/inventory-GildeGold_TL.exe.json` | German function inventory |
-| `../../db/inventory-GildeGold.exe.json` | German DirectDraw client function inventory |
+| `map-en-de.csv` | EN TL -> DE exact body-hash pairs (no `method` col; treated as `hash`) |
+| `map-en-de-aligned.csv` | Link-order alignment pairs between hash anchors (`gap`, `dup`) |
+| `map-en-de-native.csv` | Normalized native body pairs (with hash and prior DE measurement) |
+| `map-en-de-sig.csv` | Signature pairs (lowest rank) |
+| `map-en-de-{callee,gapmnem,global,review}.csv` | Extra `de_bind_twins.py` pair sources (rules in `decisions.md` D13; generators removed) |
+| `map-en-de-measured.csv` | Measured `RELOC` pairs |
+| `map-exclude.csv` | Exact EN->DE pairs `de_bind_twins.py` skips (with reasons; either side may pair elsewhere) |
+| `map-server-en-de{,-native,-callee,-review}.csv` | Server pair sources (`review` first; `callee` ranks with `native`) |
+| `map-en-de-gold.csv` | English Gold -> `GildeGold.exe` pairs (`body` masked bodies, `order` link order, `review` call sites) |
+| `decisions.md` | Decisions, assumptions, open questions |
+| `../../db/inventory-GildeGold{_TL,}.exe.json` | German D3D8 and DirectDraw function inventories |
 
-Maps and inventory come from Lennard's work on the German build (Ghidra export, used with permission).
-`scripts/de_bind_twins.py` binds unbound twins by trying, in rank order
-(`pair_rank` in `scripts/de_bind_twins.py`): reviewed pairs (-1) first;
-empty/`hash`-method rows (0); native, measured and callee pairs (1);
-link-order alignment, gap-mnemonic and global-mnemonic rows (2, by
-`method`); signature pairs (3). Ties keep map order, then English VA, then
-German VA. It skips pairs in `map-exclude.csv` and German addresses already
-bound to another definition. `rebrew test --all --target GildeGold_TL.exe`
-measures them.
+Maps/inventories derive from Lennard's Ghidra export (used with permission). `scripts/de_bind_twins.py` ranks unbound pairs (`pair_rank`): `review` (-1) > empty/`hash` (0) > `native`/`measured`/`callee` (1) > alignment/`gapmnem`/`global` (2, by `method`) > `sig` (3); ties break by map order, EN VA, DE VA. Skips `map-exclude.csv` and already-bound DE VAs. Measure with `rebrew test --all --target GildeGold_TL.exe`.
 
-Historical baseline 2026-11-27 (upstream a66112fe), recorded at the time --
-not current coverage (see `docs/TODO.md` for the current snapshot): 4,141 twins bound, 3,126 byte-identical (132 EXACT, 2,994 RELOC),
-38.3 % of German `.text`. Of the English-matched twins 3,125 of 3,509 match; 364 NEAR_MATCHING and 20 STUB are
-German-specific work. The 505 SIZE_MISMATCH are unfinished in English too.
+Historical baseline (2026-11-27, upstream `a66112fe`; see `docs/TODO.md` for current): 4,141 twins bound, 3,126 matched (132 `EXACT`, 2,994 `RELOC`, 38.3% `.text`); 3,125/3,509 English-matched twins matched; 364 `NEAR_MATCHING`, 20 `STUB`, 505 `SIZE_MISMATCH`.
 
 ## GildeGold.exe (module GOLDDE)
 
-The German DirectDraw client, SHA-256 `d6f20fda136cd7ced612b96094e527a137f129543753f0fec0e357f6aecb3074`, belongs at
-`original/de/GildeGold.exe`. It mirrors `Europa1400Gold.exe` (D21). Bind and measure with:
+German DirectDraw client (SHA-256 `d6f20fda136cd7ced612b96094e527a137f129543753f0fec0e357f6aecb3074`) at `original/de/GildeGold.exe`; mirrors `Europa1400Gold.exe` (D21):
 
 ```sh
 uv run --frozen python scripts/de_bind_twins.py --help   # mode `gold`
@@ -59,31 +41,16 @@ uv run --frozen rebrew source import-related --from Europa1400Gold_TL.exe \
 uv run --frozen rebrew binary preview-extents --target GildeGold_TL.exe --json
 ```
 
-Use the server targets and their map for the DLLs. Pair scores and caller
-references are review evidence. Use the ordinary digest-guarded
-`binary repair-extents` for accepted inventory changes.
+Use server targets/maps for DLLs. Pair scores and caller refs are review evidence; apply accepted inventory changes via digest-guarded `binary repair-extents`.
 
 ## Moving the German work onto a new upstream main
 
-Upstream (maci0/guild-rebrew) moves, merges and renames source files often, so a literal
-`git rebase` conflicts in nearly every commit. The German work is replayed instead;
-the previous state stays available as a ref (below: OLD, with BASE its merge base):
+Replay German work instead of `git rebase` (frequent upstream moves/renames conflict); keep prior ref as `OLD` with merge base `BASE`:
 
-1. Branch from upstream main and `uv sync --frozen` (upstream pins rebrew).
-2. Move the ignored SQLite replica aside (`rebrew-metadata.sqlite3*`, `.rebrew/metadata-journal.toml`,
-   `.rebrew/metadata-replication.toml`); otherwise rebrew keeps reading the old branch's metadata.
-   The first write re-initializes it from the TOML of the new branch.
-3. Copy the files OLD added (`git diff --name-status BASE OLD`, status A) and apply OLD's hunks of
-   `CMakeLists.txt`, `cmake/server.cmake`, `rebrew-project.toml` and `docs/provenance.md` (`git apply --3way`).
-4. German rows: list OLD's GOLDDETL/SERVERDE rows with the file of the current English row that has
-   the same object symbol, then `scripts/de_replay_rows.py rows.json --apply` (anchors + rows through
-   the locked writers; LIBRARY rows without anchors) and `scripts/de_dedupe_anchors.py --apply`.
-5. Content edits: `scripts/de_port_edits.py BASE OLD files.txt --apply` ports every changed function
-   whose upstream text still equals BASE's; it lists functions changed upstream and non-declaration
-   top-level lines (includes, `#if` guards) for a manual merge.
-6. Assembly evidence recorded for German modules (`source.definitions`): `document_assembly` again at
-   the new locations; re-record English evidence made stale by German edits with upstream's current text.
-7. Measure all five targets. Compare German verdicts with OLD and English/Gold verdicts
-   in changed files with upstream's stored values. Regenerate
-   `stubs/goldtl/symbol_stubs.c` from a GoldTL link log, relink both clients, and run
-   `scripts/gate.sh` and `rebrew lint --warnings-as-errors --all-targets`.
+1. Branch from upstream `main` and run `uv sync --frozen`.
+2. Move ignored SQLite/journal files aside (`rebrew-metadata.sqlite3*`, `.rebrew/metadata-journal.toml`, `.rebrew/metadata-replication.toml`) so Rebrew reloads from the new branch's TOML.
+3. Copy `OLD`-added files (`git diff --name-status BASE OLD`, status `A`) and `git apply --3way` `OLD`'s hunks for `CMakeLists.txt`, `cmake/server.cmake`, `rebrew-project.toml`, and `docs/provenance.md`.
+4. Replay `GOLDDETL`/`SERVERDE` rows against current English symbol paths via `scripts/de_replay_rows.py rows.json --apply` (locked writers; `LIBRARY` rows unanchored) and `scripts/de_dedupe_anchors.py --apply`.
+5. Port function edits with `scripts/de_port_edits.py BASE OLD files.txt --apply` (ports unchanged-upstream bodies; lists upstream-edited functions and top-level lines for manual merge).
+6. Re-record `source.definitions` assembly evidence at new locations (`document_assembly`) and refresh English evidence staled by German edits.
+7. Verify all five targets (compare DE verdicts vs `OLD` and EN/Gold verdicts in edited files vs upstream), regenerate `stubs/goldtl/symbol_stubs.c`, relink clients, and run `scripts/gate.sh` + `rebrew lint --warnings-as-errors --all-targets`.

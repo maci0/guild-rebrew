@@ -61,38 +61,22 @@ Keep these files unchanged.
 
 ## Library order
 
-Both T&L originals were linked with
+Both T&L originals link:
 
 `kernel32 user32 gdi32 winspool comdlg32 advapi32 shell32 ole32 oleaut32 uuid odbc32 odbccp32 winmm ws2_32 mss32 d3d8 d3dx8 dxguid ddraw strmiids dinput8`
 
-and then the default libraries LIBCMT and OLDNAMES that the objects name. The first
-twelve are VC6's project default. The evidence, checked on 2026-12-25 with a link of
-our objects against this list:
+followed by default `LIBCMT` and `OLDNAMES` (first 12 are VC6 defaults). Verified 2026-12-25:
 
-| Part of the image | What it shows | Our link |
+| Image part | Evidence | Our link |
 | --- | --- | --- |
-| Import directory | DLL order KERNEL32 to DINPUT8; descriptors follow the first reference to each library | GOLDTL: 11 DLLs with 275 names, order and hints equal |
-| Rich header | libraries in load order; the one 0x5f/2179 object is a `uuid.lib` member (a link without that library has none) and precedes the Miles members, so `uuid.lib` stood before `mss32.lib` | same records in the same order, except the number of C objects |
-| `.text` | import thunks in library order, `d3dx8.lib` before the DDRAW thunk, then `dinput8.lib` | all 1,379 `d3dx8.lib` parts with one possible place are in the original's order |
-| `.rdata` | GUIDs of `dxguid.lib`, `strmiids.lib`, then `dinput8.lib` | equal distances from `dxguid.lib` to LIBCMT |
-| LIBCMT | members in the order the C objects first refer to them | all 179 members with one possible place in the original's order |
+| Import directory | DLL order KERNEL32..DINPUT8 follows first ref | GOLDTL: 11 DLLs, 275 names, order/hints equal |
+| Rich header | Single `0x5f/2179` (`uuid.lib`) precedes Miles -> `uuid` before `mss32` | Same records/order (except C object count) |
+| `.text` | Import thunks in lib order (`d3dx8` -> DDRAW -> `dinput8`) | All 1,379 constrained `d3dx8.lib` parts in native order |
+| `.rdata` | GUID order `dxguid` -> `strmiids` -> `dinput8` | Equal distances `dxguid`..LIBCMT |
+| LIBCMT | First-ref member order | All 179 constrained members in native order |
 
-Some places rest on less. `winspool`, `comdlg32`, `shell32`, `oleaut32`,
-`odbc32` and `odbccp32` supply nothing; only the default list names them. The place of
-`ddraw.lib` between `dxguid.lib` and `strmiids.lib` is taken from Gold, whose Rich header
-shows it; T&L allows any place after `d3dx8.lib` and before `dinput8.lib`.
+Unproven slots: `winspool`, `comdlg32`, `shell32`, `oleaut32`, `odbc32`, `odbccp32` supply nothing (VC6 default list); `ddraw.lib` between `dxguid.lib` and `strmiids.lib` comes from Gold's Rich header (T&L permits any slot between `d3dx8` and `dinput8`).
 
-`GildeGold_TL.exe` has the same Rich records as GOLDTL. GOLDTL's objects linked with
-`/OPT:REF` give the German import directory in every name, order and hint, so both
-clients were linked from one set of sources and libraries. LINK discarded the unused
-parts of the German client, DDRAW among them.
+`GildeGold_TL.exe` shares GOLDTL's Rich records; linking GOLDTL objects with `/OPT:REF` matches German imports exactly (names, order, hints), showing shared sources/libs with unused parts (incl. DDRAW) discarded. Clients link with `msvc-6.0-sp5-crt` because LINK sorts per-DLL import names with its CRT's `qsort`.
 
-LINK orders the names inside a DLL with the `qsort` of its C runtime. The clients
-therefore link with the image that has Microsoft's (`msvc-6.0-sp5-crt`).
-
-Functions that the original's sources call by an old runtime name (`itoa`, `strupr`,
-`strcmpi`, `strnicmp`, `stricmp`) reach LIBCMT through OLDNAMES and stand behind the
-members of the first pass. The ten alias records and the late place of `xtoa.obj`,
-`stricmp.obj`, `strnicmp.obj` and `strupr.obj` show that no T&L source calls `_itoa`,
-`_strupr`, `_strcmpi`, `_strnicmp` or `_stricmp`. The servers differ in one name: their
-six alias records leave no room for `strupr`, so their `vfs.c` calls `_strupr`.
+Old runtime names (`itoa`, `strupr`, `strcmpi`, `strnicmp`, `stricmp`) route through `OLDNAMES` behind first-pass LIBCMT members (10 alias records; late `xtoa`/`stricmp`/`strnicmp`/`strupr` prove T&L never calls `_itoa`..`_stricmp`; servers have 6 alias records, so `vfs.c` calls `_strupr`).

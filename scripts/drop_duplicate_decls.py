@@ -1,24 +1,13 @@
-"""Detect and safely remove duplicate extern/prototype declarations in C89 .c files.
+"""Detect/remove duplicate extern/prototype declarations in C89 `.c` files (default `--dry-run`).
 
 Usage:
     uv run --frozen python scripts/drop_duplicate_decls.py [--dry-run | --apply | --check]
         [-j N | --jobs N] [--json] [--intra-only | --header-only] [--verify] [PATHS...]
 
-By default, runs in ``--dry-run`` mode and writes nothing.
-
-Detects two safe kinds of duplicates:
-1. ``intra-file``: identical normalized ``extern`` or function prototype
-   declarations appearing more than once in the same ``.c`` file under the
-   same preprocessor branch (the first occurrence is kept to preserve MSVC 6.0
-   declaration order).
-2. ``header-covered``: a local ``extern`` or function prototype declaration in
-   a ``.c`` file that appears after an ``#include "..."`` of a project header
-   already containing the exact same normalized declaration unconditionally.
-
-Preserves:
-- Any declaration preceded by an ``/* ADDRESS: ... */`` anchor comment.
-- Declarations in distinct ``#if`` / ``#else`` branches.
-- Declarations whose normalized type/signature differs.
+Removes: (1) `intra-file` identical normalized declarations in the same preprocessor branch
+(keeps first for MSVC6 order); (2) `header-covered` local declarations following an `#include "..."`
+that unconditionally declares the identical signature. Preserves `/* ADDRESS: ... */`-anchored
+declarations, distinct `#if`/`#else` branches, and differing signatures.
 """
 
 from __future__ import annotations

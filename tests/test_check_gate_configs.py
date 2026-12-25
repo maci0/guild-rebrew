@@ -88,11 +88,7 @@ def test_own_script_validates_everything(tmp_path: Path) -> None:
 
 
 def test_tomldefect_classes_fail_closed(tmp_path: Path) -> None:
-    # The managed-store parse uses rtoml when present (tomllib took ~21 s
-    # on the 36 MB store). Both parsers must reject the same defect
-    # classes this gate exists to catch, and accept clean shapes: a
-    # parser swap that silently accepted an unclosed array or a duplicate
-    # key would pass a broken store green.
+    # Ensure rtoml and tomllib agree on rejecting malformed TOML and accepting valid shapes.
     _fixture(tmp_path)
     store = tmp_path / "rebrew-types.toml"
     for broken in (
@@ -174,10 +170,7 @@ def test_bogus_tidy_check_fails_closed(tmp_path: Path) -> None:
     )
     result = _run(tmp_path)
     assert result.returncode == 1, result.stdout
-    # Attribution: the rejection must name the unknown check. The fixture
-    # has no compilation database, so clang-tidy ALSO fails this run with
-    # "Could not auto-detect compilation database"; a bare returncode==1
-    # passed on that alone, never reaching the check-name path.
+    # Require rejection to name the unknown check (not merely missing compile_commands.json).
     assert "bogus-check-name" in result.stdout, result.stdout
     assert "did not enable" in result.stdout, result.stdout
 
@@ -221,11 +214,7 @@ def test_broken_inventory_and_layout_fail_closed(tmp_path: Path) -> None:
 
 
 def test_inventory_shape_and_postlink_files_fail_closed(tmp_path: Path) -> None:
-    # Only malformed JSON was rejected above: a valid-JSON dict inventory
-    # (dropping the isinstance-list check) or a pristine row with a
-    # short/non-hex hash passed unseen. Each shape below is the real
-    # file's format: inventory is a list of {va, size, name}; pristine is
-    # "<sha256>  <path>" (two spaces). Postlink data is always refused.
+    # Enforce file shapes: inventory list, `<sha256>  <path>` pristine rows; reject postlink data.
     (tmp_path / "db").mkdir()
     (tmp_path / "layout/server.dll").mkdir(parents=True)
     (tmp_path / "references/vendor/zlib").mkdir(parents=True)
@@ -257,9 +246,7 @@ def test_inventory_shape_and_postlink_files_fail_closed(tmp_path: Path) -> None:
         assert bad_pr.returncode == 1, (bad_line, bad_pr.stdout)
         assert "pristine.sha256" in bad_pr.stdout, bad_pr.stdout
         assert "not '<sha256>  <path>'" in bad_pr.stdout, bad_pr.stdout
-    # A shape-valid row passes the shape check but a vendor-hash wanted
-    # path now also runs the vendor-tree check (CMake configure parity):
-    # with no manifests in this fixture it fails closed naming that.
+    # Vendor-hash path also triggers vendor-tree check (fails closed with no manifests).
     good_sha = run("references/vendor/zlib/pristine.sha256", "a" * 64 + "  path\n")
     assert good_sha.returncode == 1, good_sha.stdout
     assert "vendor manifests missing" in good_sha.stdout, good_sha.stdout
@@ -267,10 +254,7 @@ def test_inventory_shape_and_postlink_files_fail_closed(tmp_path: Path) -> None:
 
 
 def test_stub_generator_inputs_fail_closed(tmp_path: Path) -> None:
-    # SCAFFOLD.txt is the regen --footer and unresolved.txt its --log;
-    # source-closure.json is a dict record. A truncated footer, a
-    # malformed closure, or a non-object closure must fail here, not
-    # at the next regeneration. An empty unresolved.txt is valid.
+    # SCAFFOLD.txt must be nonempty, source-closure.json a dict; empty unresolved.txt is valid.
     (tmp_path / "stubs" / "gold").mkdir(parents=True)
     scaffold = tmp_path / "stubs" / "SCAFFOLD.txt"
     closure = tmp_path / "stubs" / "gold" / "source-closure.json"
@@ -416,11 +400,7 @@ def test_repo_configs_pass() -> None:
 
 
 def test_vendored_tree_selects_vendor_check(tmp_path: Path) -> None:
-    # CMake configure runs `rebrew library vendor` over references/zlib,
-    # references/minizip and the pristine references/zlib-1.1.3 tree; a
-    # commit touching only those trees ran no hook before, so output /
-    # pristine drift committed clean. A fake pinned rebrew pins both
-    # admission (rc 0 passes) and attribution (rc 1 names the drift).
+    # Verify vendor hook runs pinned `rebrew library vendor` (rc 0 passes, rc 1 names drift).
     _fixture(tmp_path)
     for tree, name in (
         ("references/zlib", "inflate.c"),

@@ -1,16 +1,6 @@
-/*
- * D3SM point/triangle draw preparation for one mesh instance.
- *
- * Transforms the instance vertices by the active 4x4 matrix into a local point
- * buffer (stride 0x50: transformed xyz at +0x00, projected u/v at
- * +0x10/+0x14, depth byte at +0x42), then walks the triangle index list:
- * rejects triangles that fail the near-plane and viewport tests, clamps the
- * interpolated u/v against the viewport and emits the triangle through
- * d3_RasterizeHeightTriangle. The point buffer is released on exit.
- *
- * Native body: 0x0045a9d0, 2040 bytes, 624 instructions, no frame pointer,
- * frame sub esp,0x58, cdecl, two pointer arguments, char result.
- */
+/* D3SM mesh draw prep (0x0045a9d0, 2040B, 624 insns, frameless sub esp,0x58):
+ * Transforms vertices into 0x50B buffer (+0 xyz, +0x10/+0x14 uv, +0x42 depth),
+ * culls near-plane/viewport, clamps uv, rasterizes via d3_RasterizeHeightTriangle. */
 
 /* clang-format off */
 #include <math.h>

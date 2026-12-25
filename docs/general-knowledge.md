@@ -73,31 +73,18 @@ resource section with the same icon 101 in language 0x407; the T&L clients also 
 
 ### CodeView record
 
-The debug directory of `Europa1400Gold_TL.exe` has one entry. It points to the last
-72 bytes of the file, which no section maps. The record identifies a PDB and holds no
-symbols, names or types.
+`Europa1400Gold_TL.exe` has one debug directory entry pointing to the final 72 unmapped file bytes (identifies a PDB; contains no symbols/names/types):
 
 | Field | Value |
 | --- | --- |
 | Format | `NB10`, offset 0 |
-| Signature | `0x3ffd22bc`: PDB created 2004-01-08 09:28:28 UTC |
+| Signature | `0x3ffd22bc` (PDB created 2004-01-08 09:28:28 UTC) |
 | Age | 2 |
 | Path | `D:\develop\DieGildeAddOnVc\Release\Europa1400Exp_TL.pdb` |
 
-- The link used `/DEBUG`, which explains the unused and duplicate functions in this
-  client. [Link layout](msvc6-link-layout.md#unused-and-identical-functions)
-- LINK writes age 1 when it creates a PDB and age 2 at the next link to it. The image
-  was linked at 2004-01-09 16:09:22 UTC, so that was one relink after the PDB was
-  created.
-- Two links reproduce the record byte for byte: the first with the clock at the
-  signature creates the PDB, the second at the image's link time updates it. LINK
-  resolves the path, so its Wine prefix needs a drive `D:`. The PDB format takes no
-  more than 1,024 objects (LNK1140), so our client cannot use `/DEBUG` before it has the
-  original's translation units.
-- LINK names a PDB after its output by default, so the program may have been built as
-  `Europa1400Exp_TL.exe` and renamed for release.
-- We have no copy of the PDB. A file with this signature and age belongs to this image
-  and would supply original symbol names.
+- Linked with `/DEBUG` (explains unused/duplicate functions; [msvc6-link-layout.md](msvc6-link-layout.md#unused-and-identical-functions)).
+- Age 2 means one relink at 2004-01-09 16:09:22 UTC after PDB creation (age 1). Two links at those timestamps reproduce the record byte-for-byte; Wine needs drive `D:` for path resolution. PDB format caps at 1,024 objects (`LNK1140`), blocking `/DEBUG` until TUs match original count.
+- Default PDB naming implies build output `Europa1400Exp_TL.exe` renamed for release. No copy of this PDB is available.
 
 ### Rich entries
 
@@ -149,153 +136,49 @@ Established by matching, not recorded by the binaries:
 
 ### Why the English server differs
 
-Five of the six images come from one toolchain: VC6 SP5 with the Processor
-Pack, linked against the Visual Studio .NET 2003 Platform SDK import
-libraries. The English `server.dll` comes from another. Checked 2026-12-21
-with `rebrew binary pe --json`, `rebrew toolchain detect` and the strings of
-the reference files.
+Five images used VC6 SP5 + Processor Pack + VS .NET 2003 Platform SDK import libraries; English `server.dll` used plain VC6 SP5 + `VC98\Lib` (checked 2026-12-21 via `rebrew binary pe --json`, `rebrew toolchain detect`, and binary strings):
 
-| Image | Linked (UTC) | Game C compiler (Rich) | x87 compares, Processor Pack / plain | Windows import libraries (Rich) | Source paths in strings |
+| Image | Linked (UTC) | Game C compiler (Rich) | x87 compares (PP / plain) | Windows import libs (Rich) | Source paths in strings |
 | --- | --- | --- | --- | --- | --- |
-| `server.dll` (English) | 2003-12-15 09:53 | 0x0a Utc12_C 8966 x37, plain | 0 / 10 | 0x13 Linker512 8034 x9 (VC6 `VC98\Lib`) | 14 `__FILE__` paths: logging compiled in |
-| `server.dll` (German) | 2003-10-01 07:36 | 0x30 Utc12_2_C 9044 x37, Processor Pack | 9 / 0 | 0x5d Implib710 2179 x7, 2067 x2 | none: logging compiled out ([D14](de/decisions.md)) |
-| `GildeGold.exe` (German) | 2003-10-01 07:47 | 0x30 9044 x157 | 834 / 0 | 0x5d 2179 x13, 2067 x2; also 0x13 9049 x3 | 10 Units paths (`net`, `Msx`, `dd_vesa`, five `d3`, `d3_tools`, `d2.v1`) |
+| `server.dll` (English) | 2003-12-15 09:53 | 0x0a Utc12_C 8966 x37, plain | 0 / 10 | 0x13 Linker512 8034 x9 (`VC98\Lib`) | 14 `__FILE__` paths (logging enabled) |
+| `server.dll` (German) | 2003-10-01 07:36 | 0x30 Utc12_2_C 9044 x37, PP | 9 / 0 | 0x5d Implib710 2179 x7, 2067 x2 | none (logging compiled out; [D14](de/decisions.md)) |
+| `GildeGold.exe` (German) | 2003-10-01 07:47 | 0x30 9044 x157 | 834 / 0 | 0x5d 2179 x13, 2067 x2; 0x13 9049 x3 | 10 Units paths (`net`, `Msx`, `dd_vesa`, five `d3`, `d3_tools`, `d2.v1`) |
 | `GildeGold_TL.exe` (German) | 2003-10-01 07:52 | 0x30 9044 x154 | 797 / 0 | 0x5d 2179 x13, 2067 x2 | 2 Units paths (`net`, `Msx`) |
-| `Europa1400Gold.exe` (English) | 2004-01-08 11:04 | 0x30 9044 x157 | 834 / 0 | 0x5d 2179 x13, 2067 x2 | 10 Units paths, as `GildeGold.exe` |
-| `Europa1400Gold_TL.exe` (English) | 2004-01-09 16:09 | 0x30 9044 x154 | 849 / 0 | 0x5d 2179 x13, 2067 x2 | 2 Units paths, as `GildeGold_TL.exe`, plus its PDB path |
+| `Europa1400Gold.exe` (English) | 2004-01-08 11:04 | 0x30 9044 x157 | 834 / 0 | 0x5d 2179 x13, 2067 x2 | 10 Units paths (as `GildeGold.exe`) |
+| `Europa1400Gold_TL.exe` (English) | 2004-01-09 16:09 | 0x30 9044 x154 | 849 / 0 | 0x5d 2179 x13, 2067 x2 | 2 Units paths (as `GildeGold_TL.exe`) + PDB path |
 
-All six share LINK 6.00.8447 and LIBCMT or LIBC objects of build 8047. The
-German server and both German clients were linked within 16 minutes of each
-other on 2003-10-01, one release build. The English clients follow three
-weeks after the English server. Compare counts come from
-`rebrew toolchain detect`, which accepts `msvc-6.0-sp5` for the English
-server only and `msvc-6.0-sp5-pp` for the other five. `GildeGold.exe`'s
-three 0x13 build 9049 import objects are not in `Europa1400Gold.exe`; their
-library is not identified. The default `GamePath` in `server.c`
-(`SERVER_GAME_PATH`) is `\project\DieGilde\game\` in the English server and
-`\project\DieGildeAddon\game\` in the German one.
+All six share LINK 6.00.8447 and LIBCMT/LIBC build 8047. All German images linked within 16 minutes on 2003-10-01; English clients followed three weeks after English server. `rebrew toolchain detect` accepts `msvc-6.0-sp5` for English server only and `msvc-6.0-sp5-pp` for the other five. `GildeGold.exe`'s three 0x13/9049 import objects are absent from `Europa1400Gold.exe` (library unidentified). `SERVER_GAME_PATH` in `server.c` defaults to `\project\DieGilde\game\` (English) vs `\project\DieGildeAddon\game\` (German).
 
-The English server's `__FILE__` strings name `D:\Develop\DieGildeAddOnServer\server.c`,
-`D:\Develop\DieGildeAddOn\{game,command,auxillary,loadsave}\...` and
-`D:\Develop\Units\{vfs,net,m_alloc,Error}\...`. The clients name
-`D:\develop\units\net\net.c`, `D:\develop\Units\d3\...` and, in the T&L
-client's debug directory, `D:\develop\DieGildeAddOnVc\Release\Europa1400Exp_TL.pdb`.
-All builds share one source layout, a server project beside a client
-project. Letter case varies within a single client (`units` and `Units`), so
-it reflects how projects referenced files and does not identify a machine.
+Embedded paths (`D:\Develop\DieGildeAddOnServer\server.c`, `D:\Develop\DieGildeAddOn\{game,command,auxillary,loadsave}\...`, `D:\Develop\Units\{vfs,net,m_alloc,Error}\...`, client `D:\develop\units\net\net.c`, `D:\develop\Units\d3\...`, PDB path) show one shared source tree (case varies within a single client and reflects project references, not machines).
 
-**What follows from the evidence.** The two code generators are installs, not
-options. The Processor Pack replaces `c2.dll` for every compile on that VC6
-installation, and no `CL.EXE` switch selects the plain generator. The import
-libraries come from the LIB path, and a default VC6 install searches its own
-`VC98\Lib`. Build 8966 is the plain SP5 generator (`msvc-6.0-sp5`
-reproduces it), and both setups share the linker build and runtime objects.
-So the English server was built on a VC6 SP5 installation without the
-Processor Pack and without the .NET 2003 libraries on its LIB path. That
-differs from the setup that built the German server and clients on
-2003-10-01 and the English clients three weeks after the server.
-
-**Why that could be (inference, not established).** Nothing in the files
-names a machine or a person. The likeliest reading is a build outside the
-release setup: a developer's own workstation (for example, whoever maintained
-the server and network code) or a separate working copy. Two further
-differences point the same way. Diagnostic logging stayed compiled in,
-where the German release compiled it out, and the default game path is the
-base game's `DieGilde`, not the add-on's `DieGildeAddon`. The server has no
-SIMD or Direct3D code, so it needs nothing the Processor Pack adds. A plain
-build behaves the same at run time, so the difference would not have been
-noticed. It is also possible that the release machine changed and the server
-was the only image relinked there. The binaries cannot separate these cases.
-
-**Ruled out.**
-
-- A compiler option: none selects between the two code generators.
-- VC6 SP6: its output equals SP5's for all 251 English server functions, but
-  its runtime formatting function is 93 bytes longer than the reference's
-  (`rebrew-project.toml`).
-- One project for all six: the German server, which has the same sources
-  apart from edition branches, carries the Processor Pack entries.
-
-**Related open item.** Two German server functions,
-`amt_ValidateAndAssignOffice` and `gm_FreeObjectListRecursive`, match only
-under plain SP5. The rest of their files match only under the Processor Pack
-([O10](de/decisions.md)). A mixed toolchain in the German release would fit a
-team that had both kinds of installation, but this is not established.
+- **Established:** Processor Pack replaces `c2.dll` install-wide (no `CL.EXE` switch toggles it); import libs follow `LIB` path (default `VC98\Lib`). Thus English `server.dll` built on a plain VC6 SP5 install without Processor Pack or .NET 2003 SDK on `LIB`.
+- **Inferred (unproven):** Likely built outside the main release setup (e.g., server maintainer's workstation or separate checkout, matching retained logging and base-game `DieGilde` path; server uses no SIMD/D3D so runtime behavior matched), or after a release-machine change affecting only the server relink.
+- **Ruled out:** compiler switch (none exists); VC6 SP6 (matches all 251 English server functions but lengthens CRT formatting by 93 bytes, `rebrew-project.toml`); identical project setup for all six (German server has Processor Pack Rich entries).
+- **Open item:** German `amt_ValidateAndAssignOffice` and `gm_FreeObjectListRecursive` matched plain SP5 while sibling functions matched Processor Pack ([O10](de/decisions.md); mixed toolchain unproven).
 
 ### Why the Processor Pack
 
-**What it is.** The Visual C++ 6.0 Processor Pack is an add-on for VC6 SP5.
-Its installer checks the service pack level, and VC6 SP6 removes it
-([KB 872907, archived](https://ftp.zx.net.nz/pub/archive/ftp.microsoft.com/MISC/KB/en-us/872/907.HTM),
-[compatibility notes](https://kiwix.lema.org/stackoverflow.com_en_all_2023-11/questions/186207/visual-studio-6-processor-pack-compatibility)).
-It adds compiler intrinsics and headers for MMX, SSE, SSE2 and 3DNow!
-(`mmintrin.h`, `xmmintrin.h`, `mm3dnow.h`), and assembler support for those
-instruction sets. It also replaces the code generator. The profile
-`msvc-6.0-sp5-pp` runs `cl.exe` 12.00.8804 and `c1.dll` 12.00.8867 with
-`c2.dll` 13.00.9044 ([O19](de/decisions.md)). A version 13.00 `c2.dll`
-belongs to the Visual C++ .NET generation, so every function compiles
-differently, including code without any SIMD instruction. The x87 compares
-are the visible case: `fnstsw ax; test ah,0x44/0x05` against plain VC6's
-`test ah,0x40/0x01`. That is why the Processor Pack idiom appears all over the
-five images that used it, and why a profile change moves whole targets.
+**What it is:** VC6 SP5 add-on (removed by SP6; [KB 872907](https://ftp.zx.net.nz/pub/archive/ftp.microsoft.com/MISC/KB/en-us/872/907.HTM), [compatibility](https://kiwix.lema.org/stackoverflow.com_en_all_2023-11/questions/186207/visual-studio-6-processor-pack-compatibility)) adding MMX/SSE/SSE2/3DNow! intrinsics/headers (`mmintrin.h`, `xmmintrin.h`, `mm3dnow.h`), assembler support, and `c2.dll` 13.00.9044 (VC .NET generation; `msvc-6.0-sp5-pp` pairs `cl.exe` 12.00.8804 + `c1.dll` 12.00.8867 + `c2.dll` 13.00.9044, [O19](de/decisions.md)). The newer backend changes non-SIMD codegen too (notably x87 `fnstsw ax; test ah,0x44/0x05` vs plain `test ah,0x40/0x01`).
 
-**SIMD instructions in the six images** (`.text`, counted by mnemonic with
-`objdump -d`, 2026-12-21; a linear sweep can decode data as instructions, so
-single hits are not evidence):
+**SIMD instructions** (`.text` `objdump -d` mnemonic counts, 2026-12-21; linear sweep can decode data, so single hits are non-evidence):
 
-| Image | MMX | SSE | 3DNow! | Where |
+| Image | MMX | SSE | 3DNow! | Source |
 | --- | ---: | ---: | ---: | --- |
-| `Europa1400Gold.exe`, `GildeGold.exe` | at least 22, one `emms` | 2 `movups` decodes, not attributed | 0 | the MMX floor blitter below |
-| `Europa1400Gold_TL.exe` | about 3,600 | about 2,300 | about 2,300 | mostly the linked D3DX8 library (VC 7.0 objects, Rich 0x1c/0x1d 9178); game code not attributed |
-| `GildeGold_TL.exe` | about 3,400 | about 1,500 | about 2,200 | as GoldTL |
-| both `server.dll` | 0 | 1 `movups` decode | 0 | not attributed |
+| `Europa1400Gold.exe`, `GildeGold.exe` | >=22, 1 `emms` | 2 `movups` (unattributed) | 0 | MMX floor blitter below |
+| `Europa1400Gold_TL.exe` | ~3,600 | ~2,300 | ~2,300 | mostly `d3dx8.lib` (Rich 0x1c/0x1d 9178); game code unattributed |
+| `GildeGold_TL.exe` | ~3,400 | ~1,500 | ~2,200 | as GoldTL |
+| both `server.dll` | 0 | 1 `movups` (unattributed) | 0 | unattributed |
 
-The DirectDraw clients choose a floor blitter at run time.
-`d3_InitFloorTileCache` (Gold 0x0043f180) stores
-`d3_BlitWeightedFloorRows16` (0x0043ed70) in the blitter pointer at
-0x005fb970 when the byte at 0x00631220 is set, and the plain blitter at
-0x0043eab0 otherwise. `d3_BlitWeightedFloorRows16` contains an MMX loop
-(`pcmpeqb`, `psrlw`, `punpcklbw`, `pmaddwd`, `movd`, `movq` on all eight MMX
-registers). `d3_BlitFloorTileCells` (0x0043eef0) ends with `emms` when the
-same byte is set; the reconstruction writes it as `_mm_empty()`. The byte at
-0x00631220 is presumably the MMX capability flag; its writer is not yet
-identified.
+DirectDraw clients select floor blitters at runtime: `d3_InitFloorTileCache` (Gold `0x0043f180`) stores `d3_BlitWeightedFloorRows16` (`0x0043ed70`, MMX loop `pcmpeqb`/`psrlw`/`punpcklbw`/`pmaddwd`/`movd`/`movq` across all 8 MMX regs) into `0x005fb970` when flag byte `0x00631220` (presumed MMX capability, writer unidentified) is set, else plain blitter `0x0043eab0`. `d3_BlitFloorTileCells` (`0x0043eef0`) emits `emms` (`_mm_empty()` in reconstruction) when set.
 
-**Why the developers had it (inference, not established).** The binaries
-show no instruction that only the Processor Pack can produce. VC6's inline
-assembler accepts MMX instructions without it
-([Q154853](https://jeffpar.github.io/kbarchive/kb/154/Q154853)), and the MMX
-loop, which names every MMX register directly, reads like a hand-written
-`__asm` block. If the original used `_mm_empty()` or other intrinsics
-instead, it needed the Processor Pack headers. Whether intrinsics or
-`__asm` produced these instructions is not established. Other plausible
-reasons: the engine programmers used SIMD intrinsics elsewhere or in code
-that did not ship, the Processor Pack was part of the team's standard VC6 SP5
-setup for Direct3D work, or they wanted its newer code generator. Nothing in
-the files decides between these. The English server's build machine did not
-have it ([why the English server differs](#why-the-english-server-differs)).
+**Why developers had it (inferred):** No binary instruction strictly requires Processor Pack (plain VC6 inline asm accepts MMX, [Q154853](https://jeffpar.github.io/kbarchive/kb/154/Q154853), and the MMX loop looks hand-written; `_mm_empty()`/intrinsics would need its headers). Plausible causes (unproven): intrinsics in unshipped code, standard team D3D setup, or preferring the newer code generator.
 
-**Consequences for this project.** A profile must use the code generator of
-the image it reproduces: `msvc-6.0-sp5-pp` for the five Processor Pack images
-and plain `msvc-6.0-sp5` for the English server. SP6 cannot host the
-Processor Pack, so no SP6 profile can reproduce the five. A function that
-matches under the wrong generator is not evidence for its profile: some
-bodies compile identically under both
-([configured build](#configured-build)).
+**Consequences:** Match each image's generator (`msvc-6.0-sp5-pp` for five targets, `msvc-6.0-sp5` for English server); SP6 cannot host Processor Pack. Single-function matches do not establish a profile ([configured build](#configured-build)).
 
 ## Cross-target recovery
 
-Match reference bytes, native calls, fields and literals before sharing a body.
-Equal names, or a score of 100, do not establish equal layouts or providers.
-Gold uses DirectInput 7 and GoldTL uses DirectInput 8. The observed interface
-prefixes in `src/Develop/DieGildeAddOn/game/client_input.h` share an ABI. The factories and versions differ.
+Verify reference bytes, native calls, fields, and literals before sharing a body (equal names or score 100 do not prove identical layouts/providers). Gold uses DirectInput 7, GoldTL uses DirectInput 8 (`src/Develop/DieGildeAddOn/game/client_input.h` shares observed ABI prefixes; factories/versions differ). Client data can be absent from servers despite adjacent shared code; library bands can mix generators; neither adjacency nor constant VA shifts prove counterparts.
 
-Client data can be absent from the server despite adjacent shared code. Library
-bands can contain different code generators. Neither adjacency nor a constant
-VA shift establishes a counterpart.
+Use `uv run --frozen rebrew source import-related --help` for reviewed imports; always compile and verify full operands on the destination target.
 
-`uv run --frozen rebrew source import-related --help` documents reviewed
-shared-source imports. Sharing still requires destination compilation and
-complete operand checks.
-
-Older write-ups are in the [archive](goal-history.md#full-notebooks) under this filename.
+Older write-ups: [archive](goal-history.md#full-notebooks).

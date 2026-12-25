@@ -1,15 +1,7 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-/*
- * Kugel (ball) packet state machine, one step per frame.
- *
- * The state word lives at self+0x70. States below zero only unlink the
- * instance; state 0 arms state 1, state 1 sends the ball request when the
- * network slot is free and builds the local packet, state 2 waits for the
- * answer, moves the ball once, and then restarts the timer with a random
- * delay. The local packet buffer holds the map slot index at +0x27, the
- * source index at +0, the object handle at +1 and an id at +0x29.
- */
+/* Kugel packet state machine (self+0x70): <0 unlinks, 0 arms 1, 1 sends request + builds
+ * local packet (+0 src idx, +1 handle, +0x27 slot, +0x29 id), 2 awaits reply, moves, restarts timer. */
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #pragma pack(push, 1)
 typedef struct S55cc80Packet {

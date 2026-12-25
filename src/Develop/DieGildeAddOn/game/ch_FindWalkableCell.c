@@ -1,21 +1,9 @@
 #include <math.h>
 #include <stdlib.h>
 
-/*
- * Nearest walkable cell search over the square map grid.
- *
- * map+0x20 is the grid size (row and column count), map+0x24 points at the
- * cell records. A record is 0x1c bytes and its first dword holds the cell
- * type; type 0 and 0x0d are not walkable.
- *
- * flags & 0x10 takes the world position of (x, y) from "to" instead of
- * converting it. flags & 1 asks for the nearest cell by world distance; without
- * either flag the first walkable cell found in the diamond around (x, y) wins.
- * The diamond is rescanned for every radius, rows from max(1, y - radius) to
- * min(size - 1, y + radius), so row 0 is never used as a start row.
- *
- * Returns 1 when a cell was stored through outX/outY.
- */
+/* Nearest walkable cell search on square grid (map+0x20=size, +0x24=0x1cB cells; types 0/0x0d blocked).
+ * flags&0x10 uses target_position directly; flags&1 picks nearest world distance (else first diamond hit,
+ * rows max(1,y-r)..min(size-1,y+r)). Returns 1 if stored via out_grid_x/out_grid_y. */
 
 char d3_GridPointToWorld(char*, int, int, float*);
 

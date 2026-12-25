@@ -1,16 +1,5 @@
-/*
- * Reconstruction of the native body at 0x00547770.
- *
- * Building-mix driven economic command selection. The function counts 256
- * building records by type and ownership, derives zahl command slot from the
- * world counter modulo five, applies randomised thresholds to pick one of the
- * counted groups, then creates or polls the request and serialises the
- * resulting command.
- *
- * The five case blocks share zahl shape: zahl mask of scarce-group bits, an optional
- * zero-count mask, zahl random pick against the threshold, then one command per
- * set bit.
- */
+/* Building-mix economic command selector (0x00547770): counts 256 buildings by type/owner,
+ * picks slot via world_counter % 5, tests randomized scarce-group masks, issues/polls commands. */
 
 /* clang-format off */
 #include <string.h>

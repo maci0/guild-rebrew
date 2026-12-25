@@ -1,18 +1,9 @@
-/* "Locations\zigeuner\blutrache" blood-revenge dialog.
- *
- * Opens the dialog through d2_LoadForm, installs the two range timers
- * (d2_AddWindowValueGauge), fills the two choice ids with d2_CreateButtonRow, then runs the
- * modal frame loop: each pass refreshes the local 0xe-byte UI time stamp from
- * the selected house entity at +0x52 (or from g_7f4c00 when no entity is
- * selected), drives the entity's progress ratio through the 0x500d20
- * stamps and d2_SetElementValue (GOLDTL 0x00472380), updates the markup text through io_AppendText,
- * and on focus id 0 pays out through d2_CheckActionBlocker/gm_ModifyHealth before filling
- * the 0xf8-byte panel record for cm_SendCopyEntityData.
- *
- * The stored row extent (1961 bytes) is wrong: this body ends at 0x5e635f
- * (add esp,0x128; jmp 0x532ef0, 1215 bytes). Bytes 0x5e6360-0x5e664f are a
- * separate dialog callback (frame 0x458, own ret) that the inventory has not
- * split out, so the row cannot be byte-exact until the extent is repaired. */
+/* "Locations\zigeuner\blutrache" dialog: d2_LoadForm, range timers (d2_AddWindowValueGauge),
+ * choice buttons (d2_CreateButtonRow), modal loop refreshing timestamp (+0x52 or g_7f4c00),
+ * progress (0x500d20, d2_SetElementValue 0x472380), markup (io_AppendText); focus 0 pays out
+ * via d2_CheckActionBlocker/gm_ModifyHealth and sends 0xf8B record via cm_SendCopyEntityData.
+ * NOTE: stored extent 1961B merges a separate callback at 0x5e6360-0x5e664f (frame 0x458);
+ * this body ends at 0x5e635f (1215B) and needs extent repair to match. */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"

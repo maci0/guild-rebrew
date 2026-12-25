@@ -1,17 +1,11 @@
-"""Write layout/server.dll/import-includes.rsp: the /INCLUDEs that make LINK load the reference's import order.
+"""Write `layout/server.dll/import-includes.rsp` (`/INCLUDE`s reproducing reference import order).
 
-usage: uv run --frozen python scripts/gen_import_includes.py
+Usage: uv run --frozen python scripts/gen_import_includes.py
 
-Takes no arguments.
-
-LINK numbers IAT slots by sorting the loaded import contributions with the runtime's qsort, keyed only by DLL
-name, so the slot order is a fixed function of the load order. The reference's hint/name table records that
-load order. Its KERNEL32 imports came in three library passes: the ones the game objects reference, then
-(after USER32, WS2_32 and WINMM) the ones LIBCMT's members reference, then RtlUnwind and the rest once
-exsup.obj loaded. Only the start of the first group and the other DLLs are forced here, in hint/name
-order; the objects and LIBCMT's own references load the rest. WS2_32 imports by ordinal and has no
-hint/name entries; its includes run in reverse IAT order, under which all 16 WinSock slots were repaired
-against the Microsoft runtime.
+LINK sorts loaded imports by DLL name via CRT `qsort`, making IAT slot order a function of load
+order (recorded in the reference hint/name table). Forces the initial KERNEL32 pass and other
+named DLLs in hint/name order (objects/LIBCMT load the rest) plus ordinal-only WS2_32 in reverse
+IAT order (matching all 16 WinSock slots under Microsoft's runtime).
 """
 
 import re
@@ -22,10 +16,7 @@ from rebrew.config import load_config
 from rebrew.formats.import_table import parse_imports
 
 SOURCE = "src/crt_region/crt_imports.c"
-# KERNEL32 imports forced in the reference's load order: Error.c's twenty, the first of the game's library
-# pass. The game objects' own references load the rest of that pass in object order (vfs.c's discarded file
-# search imports, then server.c's eight). An /INCLUDE keeps its import past
-# /OPT:REF, so an import the reference drops cannot be forced here.
+# Error.c's 20 initial KERNEL32 imports (objects load the rest; /INCLUDE retains past /OPT:REF).
 GAME_KERNEL32_IMPORTS = 20
 
 

@@ -3,16 +3,8 @@
 #include <math.h>
 #include <string.h>
 
-/*
- * Town view refresh: element teardown/rebuild plus the label texts.
- *
- * The slot record at 0x007f4ca0 holds a kind byte at +0xa2; the body only
- * runs for kind 6. refreshFlags bit 0 tears the element cache down and rebuilds it,
- * otherwise the cached labels are refreshed with their current texts.
- *
- * Element records live in the 0x2f4-byte (Gold: 0x2ec) instance array behind
- * 0x01015ea0; the created ids are kept in the g_6a25xx globals.
- */
+/* Town view refresh (runs only when 0x007f4ca0 slot +0xa2 == 6): refreshFlags bit 0 rebuilds
+ * 0x2f4B (Gold 0x2ecB) element cache at 0x01015ea0 (ids in g_6a25xx), else refreshes label text. */
 
 extern unsigned char g_slot_table[];
 

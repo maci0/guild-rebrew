@@ -1,174 +1,83 @@
 # Authoring state machine definitions
 
-Each game state machine is one JSON file, `data/<slice>/<id>.json`. The
-Markdown pages, Mermaid charts, SVGs, coverage map and simulator site are all
-generated from these files. Scope is the game's own code under `src/Develop/`.
-
-Validate with `bun run tools/fsm-atlas/src/cli.ts validate <slice>`.
-[Worked example](data/game-rules/card-game-round.json)
+One JSON file per machine under `data/<slice>/<id>.json` (scope: game code under `src/Develop/`). Markdown pages, Mermaid charts, SVGs, coverage map, and simulator site are all generated from JSON. Validate: `bun run tools/fsm-atlas/src/cli.ts validate <slice>`. [Worked example](data/game-rules/card-game-round.json)
 
 ## What counts as a machine
 
-| `kind` | Evidence in the code |
+| `kind` | Evidence |
 | --- | --- |
-| `fsm` | A field, global or static is compared and reassigned across calls |
-| `sequence` | A step counter or a modal loop walks fixed phases |
-| `dispatcher` | A switch or table routes a command, message or opcode to handlers |
-| `lifecycle` | Create, use and release of an object, connection or resource |
-| `protocol` | An exchange between client and server or between two parties |
-| `flags` | Independent bits or toggles that gate behavior |
+| `fsm` | Field/global/static compared and reassigned across calls |
+| `sequence` | Step counter or modal loop walking fixed phases |
+| `dispatcher` | Switch or table routing command/message/opcode to handlers |
+| `lifecycle` | Create, use, and release of object/connection/resource |
+| `protocol` | Client-server or two-party exchange |
+| `flags` | Independent bits/toggles gating behavior |
 
-Model only what the code or the native bytes show. Every state and transition
-needs a `src` [reference](#references), or `0xVA` for native evidence.
-A pure value mapping (a switch that only returns a constant per case) is a
-`lookup`, not a machine.
+Model only what code/native bytes show. Every state/transition needs a `src` [reference](#references) (or `0xVA` for native). Pure value switches returning constants are `lookup`, not machines.
 
-Every variable and event needs a `doc` as well: what the input, internal value
-or output stands for in the game, its unit, and what its notable values mean
-(use `values` for enumerations and flag words).
-
-Every state and every transition also needs a `doc`: one or two plain sentences
-on what it means in the game (who does what, what the player sees, why the
-branch exists). The guard, actions, constants and addresses say how; `doc`
-says what. Do not restate the expression in words.
+- Every variable/event needs `doc` (game meaning, unit, notable values; use `values` for enums/flags).
+- Every state/transition needs `doc` (1-2 plain sentences on game meaning: who acts, what player sees, why branch exists; do not restate guards/actions).
 
 ## Fields
 
 | Field | Rule |
 | --- | --- |
-| `id` | kebab-case, globally unique, equals the file name |
-| `level` | 0 process, 1 slice overview, 2 feature, 3 component of a feature, 4 micro (one flag, counter or toggle) |
-| `parent` | id of the enclosing machine; top machines of a slice use `<slice>-overview` |
-| `subsystem` | the slice directory name |
-| `summary` | what the machine controls and when it advances |
-| `stateVar` | C expression holding the state, if one exists |
-| `sources[]` | `function`, `module`, `va`, `basis` (`source` or `native`); the build takes the file from the function's row |
-| `variables[]` | `name`, `role` (`input`, `internal`, `output`), `type` (`int`, `bool`), `init`, optional `min`, `max`, `values` (value to label), `doc` |
-| `events[]` | `id`, `label`, `doc`; the stimuli a user can fire in the simulator |
-| `initial` | id of the start state |
-| `states[]` | `id`, `label`, optional `value` (native constant), `doc`, `kind` (`normal`, `final`, `choice`), `machine` (id of a child machine that details this state), `entry` (actions) |
-| `transitions[]` | `from` (`*` = any non-final state), `to` (`*` only together with `from` `*`: the event is handled and the state stays), optional `event`, `guard`, `actions`, `calls`, `returns`, `doc`, `src` |
-| `notes[]` | edition differences, open questions, unverified parts |
-| `findings[]` | places where native code behaves differently from the recovered C body, with reference and address; remove one once the C is fixed (see "Behaviour fixes" in `AGENTS.md`) |
-
-`basis` is `source` when the function's C body is the evidence, `native` when
-the transition was read from disassembly because the C body is absent or
-incomplete (status `SIZE_MISMATCH`, `STUB`, `NEAR_MATCHING` or empty). Native
-sources need `module` and `va`.
+| `id` | Globally unique kebab-case, matches filename |
+| `level` | 0 process, 1 slice overview, 2 feature, 3 component, 4 micro (single flag/counter/toggle) |
+| `parent` | Enclosing machine id (top slice machines use `<slice>-overview`) |
+| `subsystem` | Slice directory name |
+| `summary` | What machine controls and when it advances |
+| `stateVar` | C expression holding state, if any |
+| `sources[]` | `function`, `module`, `va`, `basis` (`source` when C body is evidence; `native` when read from disassembly due to `SIZE_MISMATCH`/`STUB`/`NEAR_MATCHING`/absent C--requires `module`+`va`). Build resolves file from function row. |
+| `variables[]` | `name`, `role` (`input`/`internal`/`output`), `type` (`int`/`bool`), `init`, optional `min`/`max`/`values`, `doc` |
+| `events[]` | `id`, `label`, `doc` (simulator stimuli) |
+| `initial` | Start state id |
+| `states[]` | `id`, `label`, optional `value` (native constant), `doc`, `kind` (`normal`/`final`/`choice`), `machine` (child id), `entry` (actions) |
+| `transitions[]` | `from` (`*` = any non-final), `to` (`*` only with `from: "*"`, keeps state), optional `event`, `guard`, `actions`, `calls`, `returns`, `doc`, `src` |
+| `notes[]` | Edition differences, open questions, unverified parts |
+| `findings[]` | C vs native behavioral divergences with ref + VA; remove once C is fixed (`AGENTS.md` Behaviour fixes) |
 
 ## References
 
-A reference names a definition and counts lines from its first line, which is
-line 1:
+Names a definition and 1-based line offsets from its first line (`gm_Open:12`, `gm_Open:12-20,31`, `GOLD.gm_Open:12`, `gm_Prices:3`; no spaces). Unqualified names resolve in target order: GOLDTL, GOLDDETL, GOLD, GOLDDE, SERVER, SERVERDE. File paths are excluded so moves/merges leave atlas data unchanged.
 
-| Form | Meaning |
-| --- | --- |
-| `gm_Open:12` | line 12 of the function `gm_Open` |
-| `gm_Open:12-20,31` | a range and a line; no spaces |
-| `GOLD.gm_Open:12` | the body of one program, when `gm_Open` alone means another one |
-| `gm_Prices:3` | a table, macro or type |
+Run `bun run refs` (in `tools/fsm-atlas`) to sync references with working-tree C:
+- Converts editor-style `file.c:12` in new text to definition references.
+- Tracks moved lines across edited bodies and prints lines whose statements changed (review them); ambiguous lines become `gm_Open:?` in `refs-open.json` with prior text for manual fixing.
+- Updates renamed functions/variables once the old name disappears from all targets.
+- Updates `refs.json` (addresses + line hashes; commit with definitions, never hand-edit).
 
-A plain name means the body of the first program that has one: GOLDTL, GOLDDETL,
-GOLD, GOLDDE, SERVER, SERVERDE. The file is never part of a reference, so moving
-functions between files, merging files into a unit or moving a table to a header
-changes no atlas data.
-
-`bun run refs` (in `tools/fsm-atlas`) brings the references up to the sources in
-the working tree:
-
-- It turns `file.c:12`, as an editor shows it, into a reference to the
-  definition there. Write that form in new text and run the command.
-- Where a cited body changed, each line follows its statement. The command
-  prints lines whose statement was edited; read those.
-- A line without one clear place becomes `gm_Open:?` and is listed in
-  `refs-open.json` with its old text. Write the right line in its place.
-- A function or variable that has a new name at its old address gets that name
-  in all definitions, once the old name is gone from every program.
-- `refs.json` keeps the address of every name the definitions use, and of a
-  cited body a hash of each line and the cited lines. Commit it with the
-  definitions; do not edit it.
-
-`bun run src/cli.ts where gm_Open:12` prints the file, line and text of a
-reference, and `where file.c:12` the reference of a line.
-`bun run check` fails on a reference that names no definition or a line past its
-end, and warns while cited bodies differ from `refs.json`.
+`bun run src/cli.ts where gm_Open:12` (or `where file.c:12`) translates between forms. `bun run check` fails on broken/out-of-range refs and warns when cited bodies drift from `refs.json`.
 
 ## Simulation semantics
 
-The simulator holds one current state and the variable values. Firing an event
-takes the first transition in file order that leaves the current state with
-that event and whose guard is nonzero. It runs the transition's `actions`, then
-the target's `entry` actions, then follows transitions without an `event`
-while one is enabled (at most 64). A `choice` state has only eventless exits.
+Firing an event takes the first enabled transition (file order, matching state/event, nonzero guard), executes transition `actions` then target `entry` actions, then follows enabled eventless transitions (max 64; `choice` states have only eventless exits).
 
-Guards and actions use C integer expressions over declared variables:
-literals (decimal, hex), `! ~ - * / % + - << >> < <= > >= == != & ^ | && || ?:`,
-parentheses, and `min(a,b)`, `max(a,b)`, `abs(a)`. An action is
-`name = expr`, a compound assignment, `name++` or `name--`. Arithmetic is
-32-bit signed. Model an external condition (a random roll, a query result, a
-player choice) as an `input` variable or as separate events. `calls` lists the
-game functions a transition invokes; they are displayed, not executed.
-
-Keep a machine under about 40 states. Split a larger one into a parent whose
-states link to children through `machine`.
+Guards/actions use 32-bit signed C integer expressions over declared variables (`! ~ - * / % + - << >> < <= > >= == != & ^ | && || ?:`, parens, `min`/`max`/`abs`; actions: assignments, `++`/`--`). Model external conditions (RNG, queries, player choices) as `input` vars or events. `calls` are displayed only. Split machines over ~40 states via child `machine` links.
 
 ## Coverage ledger
 
-`coverage/<slice>.json` (or `<slice>.partN.json`) rules on every function of the
-C files under `src/Develop/`. A row is
-`{"functions": [...], "verdict", "machine", "reason"}`; each function is in
-exactly one row. A row can also name data tables.
+`coverage/<slice>.json` (`<slice>.partN.json`) rules on every `src/Develop/` function (and optionally data tables) exactly once via `{"functions": [...], "verdict", "machine", "reason"}`:
+- `machine` (requires `machine`): primary source
+- `part-of` (requires `machine`): guards/actions/helpers
+- `lookup` (requires `reason`): pure value mapping
+- `stateless` (requires `reason`): no persistent state or dispatch
 
-| `verdict` | Meaning | Required |
-| --- | --- | --- |
-| `machine` | the functions are a primary source of that machine | `machine` |
-| `part-of` | the functions contribute guards, actions or helpers to it | `machine` |
-| `lookup` | the control flow is a pure mapping | `reason` |
-| `stateless` | no state persists between calls and nothing is dispatched | `reason` |
-
-`bun run tools/fsm-atlas/src/cli.ts scan` lists the likely state machine
-functions: those with a `switch`, a write to a state-like identifier, or a
-step-like name. The publish workflow fails while one of them has no row; other
-functions without a row only lower the percentage.
-
-`native.json` rules on functions of the shipped programs that have no source
-file, keyed by `module` and `va`. It also accepts `twin` (the same function in
-another edition, with its address) and `library`. When one inventory entry holds
-several functions, each extra one has its own row with `within` set to the
-address of the entry. Once that entry gets a C body, `bun run check` warns that
-the `within` row is obsolete; remove it.
-
-`reviewed.json` lists the machines a second reader has compared with the code,
-transition by transition, after correcting what was wrong. Remove an id when
-its machine changes in substance.
+`bun run tools/fsm-atlas/src/cli.ts scan` lists likely state-machine functions (`switch`, state-like writes, step-like names); publish fails if any lack a ruling. `native.json` rules on sourceless shipped functions (`module`, `va`, plus `twin`/`library`, and `within` for multi-function entries--remove obsolete `within` once C lands). `reviewed.json` lists peer-verified machines; remove an id on substantive edits.
 
 ## Functions in the graph
 
-The Knowledge graph also shows the C functions under `src/Develop/` as small
-dots, one for each body that a program has of its own. The build reads them
-from the sources; nothing is entered by hand. A `models` edge joins a machine
-to each function its `sources` name. A `code call` edge means a function names
-another in its body, directly, as a handler or through a table. The graph
-joins the code of all six targets, and the inspector lists the targets that
-compile a function. Double-click a function to open its source. **Machines
-only** (`nodes=machines` in the address) hides this layer.
+The Knowledge graph automatically includes `src/Develop/` C bodies (one per distinct body across all 6 targets), `models` edges from machines to `sources`, and `code call` edges (direct/handler/table). Double-click opens source; `nodes=machines` hides function nodes.
 
 ## Curiosities
 
-`curiosities.json` lists funny, strange, dead or broken things in the game code,
-and logic bugs a player can use. It generates `curiosities.md` and the
-Curiosities page of the site. Each entry has:
+`curiosities.json` generates `curiosities.md` and the site page. Verify cited code (`native` or C at `EXACT`/`RELOC`) before adding; describe exploit steps only as far as code proves. `bun run check` validates fields, categories, bases, and machine ids:
 
 | Field | Rule |
 | --- | --- |
-| `title` | short and plain, unique |
-| `category` | `exploit` (a player can use it for an advantage), `bug` (logic error with a visible effect), `dead` (code or content the shipped game never reaches) or `odd` (strange or funny design) |
-| `machine` | id of the machine to open in the simulator; optional `machines` lists more |
-| `text` | one to three sentences: what happens in the game, then why in the code |
-| `evidence` | list of [references](#references) a reader can check, or `MODULE 0xVA` |
-| `basis` | `native` (read in the shipped program), `source` (C with status EXACT or RELOC), `observed` (seen in a running or replayed game) |
-
-Open the cited code before adding an entry: native code, or a C body whose
-status is EXACT or RELOC. For an exploit, describe the player's steps only as
-far as the code shows them. `bun run check` fails on a missing field, an
-unknown category or basis, or a machine id that does not exist.
+| `title` | Unique, short, plain |
+| `category` | `exploit` / `bug` / `dead` / `odd` |
+| `machine` | Simulator machine id (optional `machines[]`) |
+| `text` | 1-3 sentences: game effect, then code cause |
+| `evidence` | [References](#references) or `MODULE 0xVA` |
+| `basis` | `native` / `source` (`EXACT`/`RELOC`) / `observed` |

@@ -2,20 +2,8 @@
 #include "Develop/Units/d3/d3_projectile_entry.h"
 /* clang-format on */
 extern char d3_ZeroRotationVec4[];
-/*
- * Per frame update of the eight "kugel" sprite slots.
- *
- * Every live slot falls with the frame step, is clamped against the ground
- * height and then advances its three effect states. A state entry reports
- * through its sphere test when it still runs; the matching object handle is
- * created on demand and positioned from the entry. Finished entries count
- * up and clear the slot flags once all three are done.
- *
- * Map entry layout: the id sits at +0x00, flags at +0x04, the position at
- * +0x08, the selector at +0x14, three effect entries of 0x68 bytes from
- * +0x18, an object handle at +0x150, a callback at +0x168 and the data
- * pointer at +0x16c.
- */
+/* Per-frame update of 8 "kugel" projectile slots (gravity, ground clamp, 3 effect states).
+ * Slot layout: +0 id, +4 flags, +8 pos, +0x14 selector, +0x18 effects[3] (0x68B), +0x150 obj, +0x168 cb, +0x16c data. */
 /* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"

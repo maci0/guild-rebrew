@@ -1,21 +1,12 @@
-"""Bind German v2.06 twins (GOLDDETL, GOLDDE, SERVERDE) to the shared English definitions.
+"""Bind German v2.06 twins (GOLDDETL, GOLDDE, SERVERDE) to shared English definitions.
 
-The `gold` mode pairs identical code, so it also binds STUB and unmeasured definitions and
-copies LIBRARY rows (without anchors). Pairs with different code take SIZE from the German
-inventory.
+Usage: uv run --frozen python scripts/de_bind_twins.py [client|gold|server] [--apply]
 
-usage: uv run --frozen python scripts/de_bind_twins.py [client|gold|server] [--apply]
-
-For every EN->DE pair in the mode's maps (docs/de/) whose English row (GOLDTL, GOLD or SERVER)
-has a C definition (status EXACT, RELOC, NEAR_MATCHING or SIZE_MISMATCH) and whose German
-identity is still unbound, add `/* ADDRESS: <German module> 0x... */` above that definition in
-the shared source. The German rows (same file, name and symbol) and their SIZE (plus any
-per-function compiler options, both taken from the English twin) are written through
-Rebrew's locked metadata writers. No STATUS is written:
-`rebrew test --all --target <mode target>` measures the German bytes.
-Sources change only by the added comments; English objects are unaffected.
-The anchor goes above every definition of the name; run scripts/de_dedupe_anchors.py --apply
-afterwards to keep it only on the copy the German target compiles (#if alternatives).
+For unbound DE pairs in `docs/de/` maps whose EN twin has a C definition (EXACT/RELOC/
+NEAR_MATCHING/SIZE_MISMATCH; `gold` mode also binds STUB/unmeasured and copies unanchored
+LIBRARY rows, using DE inventory SIZE when code differs), adds stacked `/* ADDRESS: <DE> 0x... */`
+anchors and writes rows via locked writers without STATUS (measure via `rebrew test --all`).
+Run `scripts/de_dedupe_anchors.py --apply` afterward to prune anchors on non-compiled `#if` copies.
 """
 
 import csv

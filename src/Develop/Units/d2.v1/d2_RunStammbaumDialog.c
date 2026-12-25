@@ -1,21 +1,7 @@
-/*
- * Family tree window builder.
- *
- * Opens the tree view window and prepares the root entity: the window handle,
- * the tree mode, the title string and the graphics state are set up before the
- * walk over the family records starts. The body then draws the collected
- * records and pumps the modal window until the caller's callback returns 0.
- *
- * Native body 0x5d0660..0x5d1785 (0x1125 bytes). The frame is one allocation of
- * 0x438 bytes, 0x430 in the Gold clients (0x5c4150). The four callee-saved
- * registers are saved after the two early exits, and the record tables are
- * 16-byte entries cleared to -1.
- *
- * Native order: the record tables hold (entity_id_tmp, -1, text, x, y, 0) entries. The
- * child walk fills gen_mitte by slot_i 0/1 then 4/5, gen_eltern holds the two parents and
- * gen_kinder the records whose +2 byte is below 0xa. The last three passes print
- * the labels and the visibility bit comes from the baum_anzeige_flags ehe_flag bits.
- */
+/* Family tree window builder (0x5d0660..0x5d1785, 0x1125B; frame 0x438, Gold 0x430 at 0x5c4150).
+ * Opens tree view, walks family records into 16B entries (entity_id_tmp, -1, text, x, y, 0):
+ * gen_mitte (slots 0/1, 4/5), gen_eltern (parents), gen_kinder (+2 < 0xa); draws labels
+ * gated by baum_anzeige_flags ehe_flag bits and pumps modal loop until callback returns 0. */
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"

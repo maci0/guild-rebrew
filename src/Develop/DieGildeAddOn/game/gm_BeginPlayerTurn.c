@@ -1,24 +1,8 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-/*
- * Round/day refresh for the town view.
- *
- * Rebuilt from the native listing 0x540020..0x541149 (size 4393).  Native
- * frame: `sub esp,0x3b8`, then the four saved registers are pushed below it
- * and locals run from esp+0x10 through esp+0x3b7.
- *
- * Local frame recovered from the esp offsets in the listing:
- *   0x10 int             loop counter, address-taken by gm_FindRichestEntity
- *   0x14 int             age of the newest entity (float bit pattern)
- *   0x18 int             candidate age / scratch
- *   0x1c int             scratch
- *   0x20 Pos (0x14)      the clock record handed to gm_QuerySeason; its +0x12
- *                        short is the entity index produced by gm_FindRichestEntity
- *   0x34 Ev (0x7c)       HUD element record, always zeroed 0xf8 with 0x100
- *   0xb0 Ev (0x7c)       second element record, zeroed by the same rep stosd
- *   0x12c Ev (0x7c)      timer record, stamp/now at +0x00/+0x04
- *   0x1a8 char[0x220]    render list filled by gm_BuildDealSummary (0x210 in use,
- *                        0x10 of tail keeps the native 0x3b8 frame)
- */
+/* Round/day town-view refresh (0x540020..0x541149, 4393B; sub esp,0x3b8 + 4 saved regs):
+ * 0x10 int counter (addr-taken by gm_FindRichestEntity); 0x14 newest age (float bits);
+ * 0x18/0x1c scratch; 0x20 Pos(0x14, +0x12 entity idx); 0x34/0xb0 Ev(0x7c x2, zeroed 0xf8);
+ * 0x12c timer Ev(0x7c, +0/+4 stamp/now); 0x1a8 char[0x220] render list (0x210 used + 0x10 pad). */
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"

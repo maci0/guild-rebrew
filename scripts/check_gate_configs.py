@@ -1,16 +1,8 @@
-"""Validate gate-read config files that no linter hook selects by path.
+"""Validate gate-read config files not selected by other linter hooks.
 
-The tool hooks run only on the files they lint (``.c``, ``.py``, CMake
-lists), so a commit touching only ``.clang-format``, ``.clang-tidy``,
-``.cmake-format.json``, ``pyproject.toml``, a managed TOML store, the
-Makefile, or a gate shell script ran no check at all. This hook is
-selected by those paths (see ``.pre-commit-config.yaml``) and validates
-that each still parses for the tool that reads it; a missing tool or an
-unreadable file fails closed instead of passing silently. With file
-arguments (how the hook runs) only those files are validated -- parsing
-the ~35 MB managed store on an unrelated config commit wastes seconds;
-with none, every gate-read config is validated, including script/stub/
-layout/vendor TOML and the db/ JSON inventories (parse only).
+Fails closed on missing tools or unreadable files. Passing repo-relative paths
+checks only those files (avoiding parsing the ~35 MB function store on unrelated
+edits); omitting paths validates all gate-read configs.
 
 Usage:
     uv run --frozen python scripts/check_gate_configs.py [--root DIR] [PATHS...]
@@ -28,13 +20,7 @@ from pathlib import Path
 
 SHELL_SCRIPTS = ("scripts/gate.sh", ".githooks/pre-push")
 TOML_GLOBS = ("rebrew-*.toml", "rebrew-*.d/*.toml")
-# Gate-read TOML/JSON the managed-store globs miss: script configs
-# (sibling .py loaders read scripts/*.toml; tests read them as fixtures),
-# stub-generator inputs (stubs/README.md regen command), the layout
-# source of truth (rebrew verify --whole-binary), vendor manifests
-# (rebrew library vendor / CMake configure), and the db/ inventories
-# rebrew-project.toml names per target (rebrew lint/verify read them).
-# Selecting one must validate it; an unvalidated wanted path passed.
+# Additional gate/CMake-read TOML configs outside managed stores.
 EXTRA_TOML_GLOBS = (
     "scripts/*.toml",
     "stubs/*/*.toml",
@@ -43,46 +29,17 @@ EXTRA_TOML_GLOBS = (
     "references/vendor/*/vendor.toml",
 )
 INVENTORY_GLOB = "db/inventory-*.json"
-# Build/link inputs no tool hook selects by type, shown read by CMake or
-# the gate: layout blobs (verify --whole-binary; CMake LINK_DEPENDS/@rsp),
-# module .def files (cmake/server.cmake /DEF + target_sources), client
-# resources (clients.cmake RC compile), vendor
-# patches + pristine hashes (rebrew library vendor), the checkpoint
-# exceptions the gate reads, and .python-version (CMake buildinfo hashes
-# it; uv reads it). A malformed one linked/committed clean before.
+# Build/link/stub/vendor inputs read by CMake or gate tools.
 LAYOUT_GLOB = "layout/*/*"
 DEF_GLOB = "src/*.def"
-# Stub-generator inputs/outputs (stubs/README.md regen command):
-# SCAFFOLD.txt is the --footer appended to both generated symbol_stubs.c
-# files and unresolved.txt the --log they are generated from; an empty
-# log is valid (nothing unresolved left). source-closure.json records
-# the scaffold hashes a closure selection rests on. None selected a
-# hook before, so a truncated footer or malformed closure committed
-# clean and the next regeneration was the first reader.
 STUB_TEXT_GLOBS = ("stubs/*.txt", "stubs/*/*.txt")
 STUB_JSON_GLOB = "stubs/*/*.json"
-# Tracked JSON evidence no inventory/stub glob reaches: src/ labels and
-# the docs/ ownership audit docs/data-ownership.md links. Parse-only:
-# a truncated one committed clean before (no hook selected either).
 EVIDENCE_JSON_GLOBS = ("src/*.json", "docs/data-ownership-evidence.json")
 RESOURCE_GLOBS = ("stubs/res/*.rc", "stubs/res/*.ico")
 VENDOR_GLOBS = ("references/vendor/*/*.patch", "references/vendor/*/pristine.sha256")
-# Vendored trees CMake compiles (CMakeLists.txt: references/zlib,
-# references/minizip via references/zlib-1.1.3/contrib/minizip) and the
-# pristine upstream they must equal. CMake's configure runs
-# `rebrew library vendor` over both; a commit touching only these trees
-# selected no hook that runs it, so drift committed clean until the next
-# configure. The vendor check below runs that same command whenever a
-# wanted path is under these trees (or a vendor manifest/patch/hash).
 VENDOR_TREES = ("references/zlib", "references/minizip", "references/zlib-1.1.3")
 VENDOR_MANIFEST_GLOB = "references/vendor/*/vendor.toml"
 EXTRA_FILES = (".python-version", "docs/checkpoint-exceptions.txt", ".gitignore", ".gitattributes")
-# .gitignore decides which reconstruction inputs the pre-push hook can
-# refuse on (git ls-files --others --exclude-standard) and which build/
-# original inputs silently leave a fresh clone; .gitattributes pins the
-# provenance ledger's union merge. Neither selected a hook nor was
-# validated in gate mode before, so a bad pattern (or a dropped union
-# rule) committed clean and only misbehaved at push/merge time.
 
 
 def _run(
@@ -117,10 +74,7 @@ def _check_clang_tidy(root: Path) -> list[str]:
         for name in [line.strip().lstrip("-").strip().rstrip(",")]
         if name and "*" not in name
     ]
-    # Folded `Checks: >` block: entries are bare names, not `-name`, so
-    # the `-` filter above yields only the `-*` glob (filtered out) and
-    # `named` was always empty on this shape: a bogus check silently
-    # passed because clang-tidy ignores unknown names in --list-checks.
+    # Handle folded `Checks: >` block (bare check names without leading `-`).
     if not named:
         in_checks = False
         for line in config.splitlines():
@@ -143,9 +97,7 @@ def _check_clang_tidy(root: Path) -> list[str]:
                 name = stripped.lstrip("-").rstrip(",").strip()
                 if name and "*" not in name:
                     named.append(name)
-    # A probe TU is needed; --list-checks still parses the config file.
-    # The shallowest .c keeps the probe cheap (deep TUs pull long include
-    # chains clang-tidy must still parse to reach --list-checks output).
+    # Shallowest .c keeps probe parsing cheap.
     probes = sorted((root / "src").rglob("*.c"), key=lambda p: (len(p.parts), str(p)))
     probe = probes[0] if probes else None
     if probe is None:
@@ -168,15 +120,7 @@ def _check_clang_tidy(root: Path) -> list[str]:
 
 
 def _check_toml(path: Path) -> list[str]:
-    # Parse-only gate: the managed stores (rebrew-functions.toml alone is
-    # ~35 MB / ~1.1M lines) take ~21 s under pure-Python tomllib versus
-    # ~6 s under rtoml (rebrew's own declared dependency, already in the
-    # pinned venv). rtoml agrees with tomllib on the defect classes this
-    # check exists to catch -- unclosed arrays, duplicate keys/tables,
-    # unterminated strings, bad bare values (pinned by test). When rtoml
-    # is absent (a bare-interpreter run outside the venv) fall back to
-    # tomllib rather than failing: absent fast parser is not a broken
-    # config, and the venv is the documented entry point.
+    # Prefer rtoml (~6s vs ~21s tomllib on ~35 MB stores); fall back to tomllib outside venv.
     try:
         text = path.read_text(encoding="utf-8", errors="replace")
     except OSError as exc:
@@ -387,14 +331,7 @@ def _extra_covered(rel: str) -> bool:
 
 
 def _check_vendor_trees(root: Path, wanted: set[str] | None) -> list[str]:
-    """Run the configure-time vendor check when a vendored input is wanted.
-
-    Triggers on any wanted path under a vendored tree or vendor glob, so
-    an output-only or pristine-only drift fails here instead of at the
-    next CMake configure. In all-files mode (wanted is None) it always
-    runs, like every other whole-tree check. Fails closed when no vendor
-    manifest exists to check against.
-    """
+    """Run `rebrew library vendor` when any vendored input is wanted (or all-files mode)."""
 
     def _touched(rel: str) -> bool:
         if any(rel == tree or rel.startswith(tree + "/") for tree in VENDOR_TREES):
@@ -405,14 +342,12 @@ def _check_vendor_trees(root: Path, wanted: set[str] | None) -> list[str]:
         return []
     manifests = sorted(root.glob(VENDOR_MANIFEST_GLOB))
     if not manifests:
-        # No manifests and no vendored tree: nothing to validate (a tree
-        # deliberately removed whole, not drift). A wanted vendor path or
-        # a surviving tree with no manifest fails closed.
+        # Skip only when both manifests and vendor trees are absent in all-files mode.
         if wanted is None and not any((root / tree).is_dir() for tree in VENDOR_TREES):
             return []
         return ["vendor manifests missing -- vendored trees not validated"]
     rel_manifests = [p.relative_to(root).as_posix() for p in manifests]
-    # Pinned entry point like gate.sh/CMake: the venv binary, never PATH.
+    # Pinned venv binary only (never PATH).
     rebrew_bin = root / ".venv/bin/rebrew"
     if not rebrew_bin.is_file():
         return ["pinned rebrew not found (.venv/bin/rebrew) -- vendor trees not validated"]
@@ -444,15 +379,7 @@ def _toml_covered(rel: str) -> bool:
 
 
 def validate(root: Path, paths: list[str] | None = None) -> list[str]:
-    """Return one message per broken gate-read config; empty means all parse.
-
-    ``paths=None`` validates every gate-read config; otherwise only the
-    given repo-relative paths (the hook passes the staged matches). The
-    validator's own path always validates everything: one edit to this
-    file can narrow or skip any check, so it must never validate only
-    itself. A wanted path that does not exist fails closed instead of
-    being globbed away.
-    """
+    """Return errors for broken gate-read configs (`paths=None` or OWN_SCRIPT checks all)."""
     wanted: set[str] | None = set(paths) if paths else None
     if wanted is not None and OWN_SCRIPT in wanted:
         wanted = None

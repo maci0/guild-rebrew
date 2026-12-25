@@ -212,10 +212,7 @@ def test_pe_geometry_adapter_rejects_unreadable_report(tmp_path: Path, payload: 
     ],
 )
 def test_verification_rejects_unreadable_report(tmp_path: Path, payload: str, needle: str) -> None:
-    # rc==1 + no-Traceback alone passed if the two failure branches
-    # swapped (unreadable vs incomplete) or the message was dropped:
-    # malformed JSON must name "unreadable", valid-JSON-wrong-shape must
-    # name "incomplete" with the offending payload repr.
+    # Verify distinct error attribution: "unreadable" for malformed JSON, "incomplete" + repr for wrong shape.
     path = tmp_path / "report.json"
     path.write_text(payload)
     result = _adapter_run(0, path, "2")
@@ -257,11 +254,7 @@ def test_toolchain_pins_are_scoped_to_the_generated_server(
         timeout=60,
     )
     assert result.returncode == (0 if wrong_server_pin is None else 1), result.stdout
-    # Attribution: a bare rc!=1 also passed if the block died on the
-    # missing-pin-input path or a syntax error instead of rejecting the
-    # wrong-family pin. Bug let through: flipping the family test to
-    # accept *-pp pins (or dropping the pin loop) still exits 1 here
-    # when the loop's `rc=1` is reached for the wrong reason.
+    # Verify failure specifically attributes the wrong-family pin (not a missing file or syntax error).
     if wrong_server_pin is None:
         assert "pin:" in result.stdout, result.stdout
     else:
@@ -287,10 +280,7 @@ def test_pin_check_rejects_missing_generated_input(tmp_path: Path, missing: str)
     )
     assert result.returncode == 1, result.stdout + result.stderr
     assert "no per-file toolchain pins" not in result.stdout
-    # Attribution: rc==1 alone passed if the block exited on any other
-    # error (e.g. grep failing on the missing file under pipefail).
-    # Bug let through: removing the missing-input guard but keeping a
-    # failing grep still exits 1 without naming the missing file.
+    # Verify missing-input guard names the missing file (not merely grep failing under pipefail).
     assert missing in result.stdout, result.stdout
 
 
@@ -428,10 +418,7 @@ esac""",
         # gate.sh runs pinned cmake-lint via uvx; fake it so the fixture
         # tree needs no cmakelang cache. Fails only on the cmakelint stage.
         "uvx": 'test "$5" = "cmakelang==0.6.13" || exit 99\ntest "$FAIL_STAGE" != cmakelint',
-        # Gate resolves pinned rebrew via `uv run --no-sync --frozen rebrew` and dev tools
-        # via `uv run --no-sync --frozen --extra dev <tool>`; forward both to fakes. The
-        # `uv run --no-sync --frozen python <script> args` form (c89 hygiene,
-        # gate configs) exits 0.
+        # Forward `uv run ... rebrew` and `--extra dev <tool>` to fakes; python scripts exit 0.
         "uv": 'if test "$1 $2 $3 $4" = "run --no-sync --frozen rebrew"; then shift 4; exec rebrew "$@"; fi\n'
         'if test "$1 $2 $3 $4" = "run --no-sync --frozen python"; then exit 0; fi\n'
         'test "$1 $2 $3 $4 $5" = "run --no-sync --frozen --extra dev" || exit 99\n'
@@ -453,12 +440,7 @@ esac""",
         (tmp_path / "build/CMakeCache.txt").write_text("REBREW_PE_RUNNER:STRING=wibo\n")
     monkeypatch.setenv("FAIL_STAGE", "wine" if wine_disabled else failure or "")
     monkeypatch.setenv("BASELINE", "316")
-    # Pin the entry point to the fakes: gate.sh prefers `uv run ... rebrew`
-    # when uv is on PATH and pyproject.toml exists, else .venv/bin/rebrew,
-    # else a fail-closed stub (never PATH). Which branch runs must not depend on the host layout (a
-    # missing .venv or a REBREW_BIN leaked from the caller silently swaps
-    # the fake dispatch for a real rebrew); REBREW_BIN is gate.sh's own
-    # documented test override.
+    # Pin REBREW_BIN so dispatch uses fakes regardless of host .venv or caller env.
     monkeypatch.setenv("REBREW_BIN", str(commands / "rebrew"))
     monkeypatch.setenv("REBREW_EXECUTABLE", str(commands / "rebrew"))
     result = subprocess.run(
@@ -491,16 +473,7 @@ esac""",
     # measurement.
     assert "mode=Release-parallel" in timings_log, timings_log
     assert "mode=Release-parallel" in result.stdout, result.stdout
-    # Attribution: rc==1 alone passed if gate.sh dropped the cmake-lint
-    # block's rc=1 -- the fake uvx fails, gate prints REGRESSION, but
-    # without rc=1 it still exits 0. Bug let through: removing rc=1 after
-    # the cmake-lint failure (or || true on the uvx line) leaves every
-    # sibling case green while a broken CMake file merges through gate.
-    # Attribution per failure stage: rc==1 in every parametrized case
-    # also passed if an earlier, unrelated stage failed first (e.g.
-    # the wine fake exits 1, but a dropped build step would fail the
-    # case on "cmake --build failed" while wine never ran). Each stage
-    # must name its own REGRESSION and not a sibling's.
+    # Verify each failing stage sets rc=1 and prints its own REGRESSION (not a sibling stage's).
     _stage_markers = {
         "build": "REGRESSION: cmake --build" + " failed",
         "lint": "REGRESSION: lint errors or warnings",
@@ -597,9 +570,7 @@ def test_gate_runs_gate_configs_check() -> None:
     # run that skipped d3dx8/toolchain reads beside a full run with no
     # mark that its total covered less.
     assert 'echo "[timing] skipped $1:' in text
-    # A fully skipped step must not also log a phantom completion line:
-    # step_skip resets the clock, so step_done after it claimed a 0s run
-    # beside the skipped line and the step history read as always-run.
+    # Fully skipped steps must not emit a phantom 0s completion line.
     assert 'step_done "d3dx8 lib-match"' not in text
     assert 'step_done_if_ran "d3dx8 lib-match"' in text
     assert 'step_done "python lint"' not in text
@@ -609,9 +580,7 @@ def test_gate_runs_gate_configs_check() -> None:
     # logged ~0s for a check that never ran.
     assert 'step_sub "python lint/bash-n+shellcheck" "$sub_started"; sub_started' not in text
     assert 'step_sub "python lint/cmake-lint" "$sub_started"\nelse' not in text
-    # Python-lint sub-checks need kept sub-timings: one opaque step total
-    # cannot name which of ruff/black/ty/shell/c89/gate-configs/
-    # cmake-lint grew. Sub-lines must not reset the parent step start.
+    # Python-lint sub-timings must log without resetting the parent step clock.
     assert "step_sub() {" in text
     for sub in (
         "ruff",

@@ -24,54 +24,31 @@ placement evidence; automatic address clustering alone does not.
 
 ## Placement evidence
 
-Strongest first. A weaker kind never overrides a stronger one.
+Strongest first (weaker evidence never overrides stronger):
 
-1. A native path string cited in the function, in any of the six targets
-   (`rebrew source units --json`).
-2. The file of the same function in `server.dll`, whose units are settled.
-3. Native address order. The linker keeps each object's code contiguous, so a
-   function between two functions proven for one unit belongs to that unit, and
-   a stretch between two attested units of one folder belongs to that folder.
-   Check every client that has the function. A run boundary without a witness on
-   both sides proves nothing: record "folder by run, unit open".
-4. Callers, private data and string literals shared with a proven unit.
-   Allocation tags count here: `d3t:` occurs in `d3_tools.c`, `gfx:` in `GFX.C`,
-   `d3_sky:` in `d3_sky.c`, `d3_ts:` in `ts_texture.c`. A tag names the module,
-   not its folder.
-5. The name prefix. Most names are inferred. When kinds 1 to 4 contradict the
-   prefix, the file follows them and the name becomes a rename proposal.
+1. Native path string cited in the function in any of the six targets (`rebrew source units --json`).
+2. Same function's settled file in `server.dll`.
+3. Native address order: LINK keeps each object contiguous, so a function between two functions proven for one unit belongs to that unit, and a stretch between two attested units of one folder belongs to that folder (check every compiling client; open boundaries record "folder by run, unit open").
+4. Shared callers, private data, string literals, or allocation tags (`d3t:` -> `d3_tools.c`, `gfx:` -> `GFX.C`, `d3_sky:` -> `d3_sky.c`, `d3_ts:` -> `ts_texture.c`; tags name modules, not folders).
+5. Name prefix (mostly inferred; when 1-4 contradict it, follow 1-4 and propose a rename).
 
-A unit with a proven run is one file with the attested name, functions in native
-order. The clients' units so far:
+Proven client unit runs (one file per unit, attested name with `.c` lowercase since CMake treats `.C` as C++, functions in native order):
 
 | File | GOLD | GOLDTL | Limits |
 | --- | --- | --- | --- |
-| `Units/d3_tools/d3_tools.c` | 0x413b30 to 0x417142 | 0x415310 to 0x418637 | from the one-byte `d3_InflateObjectTree` to the sun rays and vertex buffers |
-| `Units/dd_vesa/Dd_vesa.c` | 0x418ce0 to 0x41ebb2 | none | from the 3D sound sources to the scaling of surfaces |
-| `Units/d8_vesa/d8_vesa.c` | none | 0x41a2a0 to 0x41bcc9 | from the 3D sound sources to the octree quantization |
-| `Units/Msx/msx.c` | 0x423770 to 0x424502 | 0x41fa10 to 0x420892 | from the video list to `net.c` |
-| `Units/net/net.c` | 0x424510 to 0x424f27 | 0x4208a0 to 0x421347 | from the citing function to the path search |
-| `Units/d3/ts_texture.c` | 0x45f600 to 0x4616bf | 0x45bda0 to 0x45d3ec | from the texture surfaces to the zlib objects |
-| `Units/d3/d3_interface.c`, `Units/d3/d3_sky.c`, `Units/d2.v1/GFX.c` | | | [moves.tsv](placement/moves.tsv) |
+| `Units/d3_tools/d3_tools.c` | `0x413b30`-`0x417142` | `0x415310`-`0x418637` | 1B `d3_InflateObjectTree` to sun rays/vertex buffers |
+| `Units/dd_vesa/Dd_vesa.c` | `0x418ce0`-`0x41ebb2` | none | 3D sound sources to surface scaling |
+| `Units/d8_vesa/d8_vesa.c` | none | `0x41a2a0`-`0x41bcc9` | 3D sound sources to octree quantization |
+| `Units/Msx/msx.c` | `0x423770`-`0x424502` | `0x41fa10`-`0x420892` | video list to `net.c` |
+| `Units/net/net.c` | `0x424510`-`0x424f27` | `0x4208a0`-`0x421347` | citing function to path search |
+| `Units/d3/ts_texture.c` | `0x45f600`-`0x4616bf` | `0x45bda0`-`0x45d3ec` | texture surfaces to zlib objects |
+| `Units/d3/{d3_interface,d3_sky}.c`, `Units/d2.v1/GFX.c` | | | [moves.tsv](placement/moves.tsv) |
 
-Attested `.C` names are written `.c`, because CMake compiles `.C` as C++.
-
-A file with one function carries the function's name. When the Gold and the T&L
-editions need different bodies, one file holds both under `REBREW_GOLD`
-([list](#functions-with-two-bodies)).
-Each move has a row in [moves.tsv](placement/moves.tsv).
+Single-function files take the function's name; Gold vs T&L body splits stay in one file under `REBREW_GOLD` ([list](#functions-with-two-bodies)). Log moves in [moves.tsv](placement/moves.tsv).
 
 ### Bodies in the same file
 
-MSVC 6 can compile a call differently when the body of the called function
-stands earlier in the same file, for example by keeping a value in a register
-across the call. A caller that matches only with the body above it shares the
-file with that function, and native order puts everything between the two into
-the same unit.
-
-For `spiel.c`, 70 of the 73 bodies with a later caller were moved behind their
-callers one at a time (three do not compile there). These callers then change
-their code in all four clients:
+MSVC6 may change caller codegen (e.g., keeping registers live across calls) when a callee body appears earlier in the same TU, tying the caller, callee, and intervening native functions into one unit. Moving 70/73 earlier-defined `spiel.c` bodies behind their callers one by one (3 failed to compile there) changed codegen in all four clients for these pairs:
 
 | Caller | Needs the body of | GOLDTL | GOLD |
 | --- | --- | --- | --- |
@@ -269,22 +246,8 @@ moved by prefix.
 
 ## Move, merge or split
 
-Use `rebrew source organize review` to inspect all-target providers, native order,
-compiler context and storage instances. Preserve baselines, includes, declaration
-order and flags. Update managed identities through Rebrew writers. Recheck
-complete objects and operand bindings, then compare preserved and rebuilt raw
-images with `rebrew source organize check`.
+Use `rebrew source organize review` (all-target providers, native order, compiler context, storage) before edits; preserve baselines, includes, declaration order, and flags. Update metadata via Rebrew writers, verify complete objects and operand bindings, and compare preserved vs rebuilt raw images with `rebrew source organize check`.
 
-Do not split a native sequence merely because recovered definitions live
-in different files. A shared file may contain target-specific definitions;
-the same symbol spelling can also name independent functions.
+Do not split a native sequence solely because definitions live in different files; shared files may hold target-specific definitions, and identical symbol names can represent distinct functions. See [data-ownership.md](data-ownership.md) for storage/declarations; keep types in owning headers (`Units/d3/d3_object.h` for D3) and bind stable IDs via `rebrew types bind`. Use `rebrew source units --json` for path witnesses; record merge receipts in [provenance.md](provenance.md).
 
-[Data ownership](data-ownership.md) covers storage and declarations. Keep types
-in the owning subsystem header or private source and bind stable IDs through
-`rebrew types bind`. Use `Units/d3/d3_object.h` for current D3 layouts.
-
-Use `rebrew source units --json` for native path witnesses. Current definition
-bindings belong in managed function metadata; merge receipts belong in
-[provenance](provenance.md).
-
-Older write-ups are in the [archive](goal-history.md#full-notebooks) under this filename.
+Older write-ups: [archive](goal-history.md#full-notebooks).

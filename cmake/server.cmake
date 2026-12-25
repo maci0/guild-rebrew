@@ -13,15 +13,11 @@ function(rebrew_server_exports target image subdir)
   set(exp "${export_dir}/server.exp")
   rebrew_clock_arg(wine "${export_epoch}" export_clock)
   set(archive_command "${CMAKE_AR}" build driver lib -- "/REBREW_TOOLCHAIN:${_rebrew_cmake_profile}")
-  # DEPENDS_EXPLICIT_ONLY: the listed tools/inputs are the full dep set;
-  # implicit deps (command outputs, CMAKE_COMMAND) must not retrigger
-  # this stamp on every configure.
+  # Explicit deps only so implicit command/CMake deps do not retrigger stamps on configure.
   add_custom_command(OUTPUT "${exp}" DEPENDS_EXPLICIT_ONLY
     BYPRODUCTS "${export_dir}/server.lib"
     COMMAND "${CMAKE_COMMAND}" -E make_directory "${export_dir}"
-    # Full hermetic env: `cmake -E env` inherits the build shell's
-    # LC_ALL/TZ/PYTHONHASHSEED, and the configure-time ENV pins do not
-    # persist into the build shell that runs this custom command.
+    # Pin hermetic env (configure-time ENV does not persist to build shell).
     COMMAND "${CMAKE_COMMAND}" -E env "${export_clock}" ${REBREW_CMAKE_ENV} REBREW_RUNNER=wine
       ${archive_command} /nologo /MACHINE:IX86
       "/DEF:${PROJECT_SOURCE_DIR}/src/server.def" "/OUT:${export_dir}/server.lib"
@@ -51,21 +47,14 @@ endfunction()
 # ---------------------------------------------------------------------------
 
 if(REBREW_BUILD_SERVER)
-  # Source metadata selects server TUs.
-  # Unified tree: game logic shared by the targets lives once in
-  # src/ (target identities live in the metadata stores). The source list is
-  # metadata-selected (rebrew build cmake-sources), not globbed: a GOLD/GOLDTL-only
-  # TU linked into server.dll is a composition break (foreign bytes at best,
-  # duplicate symbols at worst).
+  # Metadata-selected TUs only (never globbed; excludes client-only TUs).
   rebrew_load_target_inputs("server.dll" SERVER)
 
   list(FILTER SERVER_SOURCES INCLUDE REGEX "\\.c$")
-  # Exclude leading-underscore probes from the metadata-selected source list.
+  # Exclude leading-underscore probes, crt/, zlib/, and historical crt_region/.
   list(FILTER SERVER_SOURCES EXCLUDE REGEX "/_[^/]*\\.c$")
   list(FILTER SERVER_SOURCES EXCLUDE REGEX "/crt/")
   list(FILTER SERVER_SOURCES EXCLUDE REGEX "/zlib/")
-  # Pure CRT bodies and data live in LIBCMT, so nothing under crt_region is
-  # compiled.
   list(FILTER SERVER_SOURCES EXCLUDE REGEX "/crt_region/")
 
   if(NOT MSVC_FOR_DECOMP)
@@ -81,11 +70,7 @@ if(REBREW_BUILD_SERVER)
     endforeach()
   endif()
 
-  # Order objects by original function VA and omit zlib files absent from
-  # the original. The --first-va table supplies the
-  # vendored files' first-function VAs (pristine vendor C remains unchanged); the
-  # --exclude list drops files absent from the original server.dll.
-  # spiel_data.c includes the constant file.
+  # Order by first function VA; drop zlib files absent from reference (spiel_data.c includes float constants).
   list(FILTER SERVER_SOURCES EXCLUDE REGEX "/game_float_constants\\.c$")
   list(APPEND SERVER_SOURCES ${REBREW_ZLIB_SOURCES})
   list(REMOVE_DUPLICATES SERVER_SOURCES)

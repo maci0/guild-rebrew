@@ -1,37 +1,19 @@
 # Client comparison builds
 
-These scaffolds link recovered C with explicit placeholders. They are not playable
-or byte-identical clients. Placeholder types and sizes prove neither native ABI
-nor storage ownership. [Current work](../docs/TODO.md) owns build status.
+Scaffolds link recovered C with explicit placeholders (not playable or byte-identical; placeholder types/sizes prove neither native ABI nor storage ownership). Build status: [docs/TODO.md](../docs/TODO.md).
 
 ## Inputs
 
-Install the [host prerequisites](../docs/build.md#prerequisites), create the
-[project environment](../docs/build.md#project-environment) and supply both
-[client references](../docs/build.md#reference-inputs). Prepare the
-[Processor Pack image](../docs/build.md#prepare-compiler-images).
-
-Supply the pinned [Miles 6.1c archive](../references/mss-6.1c/README.md).
-Both T&L clients also need the libraries listed in the
-[DirectX](../docs/directx-inputs.md) and [Platform SDK](../docs/platform-sdk-inputs.md) guides.
+Requires [host prerequisites](../docs/build.md#prerequisites), [project environment](../docs/build.md#project-environment), [client references](../docs/build.md#reference-inputs), [Processor Pack image](../docs/build.md#prepare-compiler-images), and [Miles 6.1c](../references/mss-6.1c/README.md). T&L clients also require [DirectX](../docs/directx-inputs.md) and [Platform SDK](../docs/platform-sdk-inputs.md) archives.
 
 ## Placeholder stubs
 
-Each client links two generated files that define exactly the names its link
-leaves unresolved without them:
+Each client links two generated files defining unresolved symbols:
 
-- `data-layout.s` holds the variables with a known native address. It is one
-  zero-filled block with each name at its native distance from the block start,
-  so tables, strides and views of one object share bytes. It contains addresses
-  and no bytes of the original. The block is `.bss` and adds nothing to the file size.
-- `symbol_stubs.c` holds the functions, the variables without an address, and the
-  variables that `specials.toml` gives a value.
+- `data-layout.s`: variables with known native VAs placed in one zero-filled `.bss` block at exact native relative offsets (no file size added, no original bytes; views/strides share bytes).
+- `symbol_stubs.c`: placeholder functions, addressless variables, and `specials.toml` initialized variables.
 
-`aliases.toml` lists second C names of one native object with the name of its
-data row. These supply comparison definitions, including
-zero-filled globals and empty functions. Their declarations do not establish
-native types or allocation sizes. Regenerate the file when a real provider
-becomes available. `res/` holds the resources, which are equal in all four originals.
+`aliases.toml` maps secondary C names to their data-row name. Placeholder declarations prove neither native types nor allocation sizes; regenerate when real providers exist. `res/` holds resources (identical across all four originals).
 
 ## Build
 
@@ -45,25 +27,11 @@ uv run --frozen cmake -G "Unix Makefiles" -S . -B build/consolidation-baseline-p
 uv run --frozen cmake --build build/consolidation-baseline-pp --config Release --parallel "$(nproc)"
 ```
 
-This writes both EXEs, their maps and objects to `build/consolidation-baseline-pp/`,
-the tree both client `raw_link` paths in `rebrew-project.toml` name
-([build trees](../docs/build.md#build-trees)). Each build replaces the previous
-client images there. The toolchain file selects the Processor Pack profile both
-client targets use.
+Writes EXEs, maps, and objects to `build/consolidation-baseline-pp/` (configured `raw_link` tree; [build trees](../docs/build.md#build-trees)), overwriting prior images. Uses Processor Pack (`Gold`: `/ML` LIBC; `GoldTL`: `/MT` LIBCMT; [toolchain setup](../docs/build.md#prepare-compiler-images)).
 
-Gold uses `/ML` with LIBC; GoldTL uses `/MT` with LIBCMT. The configured backend runs
-CL, LINK, LIB and the resource compiler in the pinned images.
-[Toolchain setup](../docs/build.md#prepare-compiler-images)
-
-The originals were linked with `/OPT:REF`, except GoldTL, whose `/DEBUG` implies
-`/OPT:NOREF`. GoldDETL is linked so; the Gold pair still keeps unused contributions. Gold, GoldTL and
-GoldDETL compile one `WinMain` body from
-`src/Develop/DieGildeAddOn/game/WinMain.c`, with edition address macros. Retention does not
-establish original providers or successful gameplay.
+Originals used `/OPT:REF` except GoldTL (`/DEBUG` implies `/OPT:NOREF`). GoldDETL links with `/OPT:REF`; the Gold pair still retains unused contributions. Gold, GoldTL, and GoldDETL share `WinMain` (`src/Develop/DieGildeAddOn/game/WinMain.c`) via edition address macros. Retention proves neither original providers nor gameplay.
 
 ## Compare
-
-Compare the images that build wrote; `rebrew status` reads the same files.
 
 ```sh
 uv run --frozen rebrew verify --target Europa1400Gold.exe \
@@ -74,18 +42,11 @@ uv run --frozen rebrew verify --target Europa1400Gold_TL.exe \
   --data --whole-binary --raw-link --dry-run --json
 ```
 
-These check existing images without a function compile pass or verdict writes.
-Exit 1 reports differences. Add explicit function verification only when needed;
-[verification](../docs/verify-performance.md) explains the check scopes.
+Checks existing images without compiling functions or writing verdicts (exit 1 on diffs; [verification scopes](../docs/verify-performance.md)).
 
 ## Regenerate placeholders
 
-Regenerate a client's `symbol_stubs.c` when its link gains an unresolved name
-or a real provider replaces a placeholder. `unresolved.txt` is the
-LNK2001/LNK2019 log of that client linked without `symbol_stubs.c`; the
-committed placeholder file is the generator's output for the committed log.
-Removing the file from the build recompiles every object of that target,
-because the per-file flags change. For Gold, from the checkout root:
+Regenerate `symbol_stubs.c` when unresolved names change or real providers land (`unresolved.txt` holds LNK2001/LNK2019 errors without `symbol_stubs.c`). Removing the file recompiles the target's objects due to per-file flag changes. Example (Gold, from checkout root):
 
 ```sh
 mv stubs/gold/symbol_stubs.c stubs/gold/symbol_stubs.c.off
@@ -98,15 +59,15 @@ uv run --frozen rebrew build symbol-stubs --source-dir src --module GOLD \
   --specials stubs/gold/specials.toml --output stubs/gold/symbol_stubs.c --json
 ```
 
-For GoldTL use `stubs/goldtl/`, target `europa1400gold_tl`, `--module GOLDTL`
-and `--reference original/Europa1400Gold_TL.exe`. For the [German client](../docs/build.md#link-the-german-client),
-use `stubs/golddetl/`, `build/golddetl`, target `gildegold_tl`, `--module GOLDDETL`
-and `--reference original/de/GildeGold_TL.exe`. For the [German Gold client](../docs/build.md#link-the-german-gold-client),
-use `stubs/goldde/`, `build/goldde`, target `gildegold`, `--module GOLDDE` and
-`--reference original/de/GildeGold.exe`. Keep the first log line per
-decorated symbol for the German scaffolds (`awk '!seen[$NF]++'`).
-Run clang-format on the generated C file, then move the variables into the data
-layout and relink:
+Other clients:
+
+| Client | Stub dir | Build dir | CMake target | `--module` | `--reference` |
+| --- | --- | --- | --- | --- | --- |
+| GoldTL | `stubs/goldtl/` | `build/consolidation-baseline-pp` | `europa1400gold_tl` | `GOLDTL` | `original/Europa1400Gold_TL.exe` |
+| [German T&L](../docs/build.md#link-the-german-client) | `stubs/golddetl/` | `build/golddetl` | `gildegold_tl` | `GOLDDETL` | `original/de/GildeGold_TL.exe` |
+| [German Gold](../docs/build.md#link-the-german-gold-client) | `stubs/goldde/` | `build/goldde` | `gildegold` | `GOLDDE` | `original/de/GildeGold.exe` |
+
+For German scaffolds, deduplicate by symbol (`awk '!seen[$NF]++'`). Run `clang-format` on generated C, then populate `data-layout.s` and relink:
 
 ```sh
 uv run --frozen python scripts/client_data_layout.py addresses gold \
@@ -118,35 +79,12 @@ uv run --frozen python scripts/client_data_layout.py check gold \
   --map build/consolidation-baseline-pp/Europa1400Gold.map --reference original/Europa1400Gold.exe
 ```
 
-`addresses` reads the operands of EXACT and RELOC functions and prints the address
-of each variable without a data row, and each second name. A `function` line is a
-variable name that the source uses for code: name the function there. Review the output, then
-repeat with `--apply` to write the data rows and `aliases.toml`. It must run while
-`symbol_stubs.c` still holds the variables, so before `build`.
+- `addresses` extracts missing data-row VAs and aliases from `EXACT`/`RELOC` operands (`function` lines indicate a variable used for code; name the function). Review, then rerun with `--apply` before `build` (while variables remain in `symbol_stubs.c`).
+- `check` fails on offset mismatches and reports `overlap` (source-defined object sharing native bytes with placed names; express the view in source) and `needs a value` (non-zero initial native bytes; give it a source definition).
+- Generator rejects conditional-macro-aliased names (review ABI, add `specials.toml` entry) and conflicting fastcall decorations for one C name (split into a second TU added after `symbol_stubs.c` in `rebrew_add_client_scaffolds` in `cmake/clients.cmake`). `impl = ""` emits nothing.
+- `specials.toml` sets comparison capacities/values (not recovered allocations); `omitted-sources.cmake` records collision choices (not native identity). Never link server BSS-owner files into client scaffolds.
 
-`check` fails when a name lies at another distance than in the original. It also prints:
-
-- `overlap`: an object that a source file defines and that shares native bytes with
-  placed names. The two have separate storage, so writes through one name are not
-  seen through the other. Express the view in the source to remove the entry.
-- `needs a value`: a placed name that is not zero when the original starts. Give it
-  a source definition.
-
-The generator refuses a name that a conditional macro may alias and asks for a
-`specials.toml` entry; review the ABI and add one. It also refuses one C name
-with conflicting fastcall decorations: generate those signatures into a second
-TU from a split log and add that file after `symbol_stubs.c` in the client's
-`rebrew_add_client_scaffolds` call in `cmake/clients.cmake`. An entry with
-`impl = ""` emits nothing, so a name still in the log stays unresolved until
-the entry gets a definition.
-
-`specials.toml` records explicit comparison capacities/initial values, not recovered
-allocations. `omitted-sources.cmake` records collision choices, not native identity.
-Do not link server BSS-owner files into client scaffolds.
-
-Read providers from a successful link map with Rebrew. List the scaffold
-objects explicitly. The count covers only the selected scaffold objects.
-Keep the output under ignored `build/`.
+Inspect link providers explicitly (keep output under ignored `build/`):
 
 ```sh
 uv run --frozen rebrew build link-providers build/consolidation-baseline-pp/Europa1400Gold.map \

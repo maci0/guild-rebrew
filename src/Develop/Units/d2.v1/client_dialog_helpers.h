@@ -1,43 +1,17 @@
-/* Declarations shared by the reconstructed TL client dialog and graph
- * helpers. Each entry names the source of its evidence. Sibling functions
- * are reconstructed and RELOC on Europa1400Gold_TL.exe; entries marked
- * "inferred" come from call sites inside one large row and still need
- * body-level confirmation.
+/* Shared declarations for reconstructed TL client dialog/graph helpers.
+ * Siblings are RELOC on Europa1400Gold_TL.exe; "inferred" entries come from
+ * call sites and still need body confirmation.
  *
- * Conflicting declarations found while collecting this list:
- *  - Historical formatter conflict: an old GOLD stub had no parameters.
- *    io_FormatTextBuffer is now shared by GOLDTL and GOLD in
- *    game/GOLDTL.io_FormatTextBuffer.c, with buffer, id and format arguments.
- *    The removed stub is not a current declaration context.
- *  - d2_GetControlValue appears with one argument in several files and with
- *    two in d2_RunKreditFreigabeDialog.c. The two-argument form is kept and marked
- *    inferred.
- *  - cm_RequestTransferCurrencyNoKill is declared returning int in some files and void in
- *    others; int is kept.
- *  - gm_GetSeasonTreasury is defined as (char* entity, char season) in
- *    game/spiel.c and declared (char*, char) in PrepareBuergerrecht.c and
- *    he_BuyTransportCargoAtStop.c, but call sites treat the entity as a short*
- *    record and the season as an unsigned char (ai_StartRepairBuilding.c,
- *    ai_StartAblassKaufen.c).
- *    The short pointer form with unsigned char is kept.
- *  - ai_StartKreditNehmen (GoldTL 0x0049e900) is defined (int, short*, char*, char*, char*) in
- *    GOLDTL.ai_StartKreditNehmen.c:10 (0x0049e900) and declared with other shapes at
- *    GOLDTL.ai_StartDomizil.c:11, GOLDTL.ai_StartWohnsitzKaufen.c:15,
- *    GOLDTL.ai_StartSculpture.c:7, and with no arguments in
- *    GOLDTL.am_RegisterGameMethods.c:124. The definition is kept.
- *  - ai_PrepareBuildSite is defined (char*, char*, char*, char*, char*, int) in
- *    GOLDTL.ai_PrepareBuildSite.c:18 and declared with Cmd pointers, Blk24
- *    pointers, or int pointers at GOLDTL.ai_StartBaumeister.c:26,
- *    GOLDTL.ai_StartDomizil.c:10 and GOLDTL.ai_StartSculpture.c:6. The Cmd
- *    pointer form matches the row 0x00498670 call sites and is kept;
- *    the middle argument may be an int mode.
- *  - ai_StartWohnsitzBauen is defined (int, short*, int, Cmd*, Cmd*) in
- *    GOLDTL.ai_StartWohnsitzBauen.c:22 and declared (void) in
- *    GOLDTL.am_RegisterGameMethods.c:42. The definition is kept.
- *  - g_868050 and g_90e094 appear as both char* and unsigned char*
- *    across files. unsigned char* is the majority form and is kept.
- *
- * client_types.h defines Sample_99ec20; users declare g_99ec20[16].
+ * Resolved declaration conflicts:
+ * - io_FormatTextBuffer: shared GOLDTL/GOLD (buffer, id, format) in game/GOLDTL.io_FormatTextBuffer.c.
+ * - d2_GetControlValue: 2-arg form (d2_RunKreditFreigabeDialog.c) kept, inferred.
+ * - cm_RequestTransferCurrencyNoKill: int return kept (vs void elsewhere).
+ * - gm_GetSeasonTreasury: (short*, unsigned char) call-site form kept (defined char*, char in spiel.c).
+ * - ai_StartKreditNehmen (0x0049e900): definition (int, short*, char*, char*, char*) kept.
+ * - ai_PrepareBuildSite: Cmd* form kept (matches 0x00498670 call sites; defined char*x5, int).
+ * - ai_StartWohnsitzBauen: definition (int, short*, int, Cmd*, Cmd*) kept.
+ * - g_868050, g_90e094: unsigned char* majority form kept.
+ * client_types.h defines Sample_99ec20; callers declare g_99ec20[16].
  */
 #ifndef CLIENT_DIALOG_HELPERS_H_INCLUDED
 #define CLIENT_DIALOG_HELPERS_H_INCLUDED

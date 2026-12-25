@@ -1,22 +1,8 @@
-"""Typed job gateway between Dify and Rebrew.
+"""Typed HTTP job gateway between Dify and Rebrew (fixed argv, no shell, serial bounded jobs, no metadata writes).
 
-Dify calls this service through HTTP Request nodes or an OpenAPI custom tool.
-Requests are typed and validated; every subprocess uses a fixed argv (no
-shell, no caller-chosen commands). Jobs are time-bounded, run one at a time,
-never write project metadata, and persist their reports and patches.
-
-Modes (PIPELINE_MODE):
-  worker  Container-safe. Copies a read-only source snapshot per job and runs
-          rebrew-sr (lift, unblock search with wibo + CL.EXE from the pinned
-          MSVC image). No Docker socket, git or rebrew.
-  host    Bridge/loopback only. Detached git worktree per job; rebrew gates for
-          `candidate` sources and `POST /v1/verify` of worker patches, which it
-          reads from the shared report directory.
-
-Gate (host): the source must be the file bound to MODULE.VA; the patch must be
-nonempty and touch only that file; `rebrew test FILE --source-targets` runs on
-the base and on the patch; every row must complete, none may fall, and the
-requested row must be EXACT or RELOC; lint must pass with warnings as errors.
+Modes (`PIPELINE_MODE`):
+- `worker`: container-safe; copies read-only snapshot, runs `rebrew-sr` (`lift`/`unblock` via wibo + CL.EXE); no Docker/git/rebrew.
+- `host`: bridge/loopback; detached git worktree per job; gates `candidate` and `POST /v1/verify` (bound file only, non-empty patch, `rebrew test --source-targets` on base & patch with zero regressions, target `EXACT`/`RELOC`, and `lint --warnings-as-errors`).
 """
 
 from __future__ import annotations

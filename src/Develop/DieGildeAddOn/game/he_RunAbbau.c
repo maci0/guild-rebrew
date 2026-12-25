@@ -1,16 +1,6 @@
-/*
- * Kugel flight state machine, one step per frame.
- *
- * The handle at self+0xb8 resolves to a map slot; self+0x27 of that object
- * gives the slot index and 0x7f4ca0 + index * 0x21c is the map entry, unless
- * it is the current-entry pointer at 0x773da8.
- *
- * State word at self+0x70: negative unlinks the instance, 0 arms state 1,
- * 1 lets the ball start and sets the flight counters, 2 waits until both
- * counters have drained and then restarts. The two counters at self+0x14 and
- * self+0x18 weight the travel time; the ball position at self+0xb0 is summed
- * until it turns positive, and a negative socket test repeats the loop.
- */
+/* Kugel flight state machine (per-frame step): self+0xb8 resolves slot index (+0x27)
+ * into 0x7f4ca0 + idx*0x21c (unless current-entry 0x773da8). State self+0x70: <0 unlinks,
+ * 0 arms 1, 1 launches and sets travel counters (+0x14/+0x18), 2 waits for drain then restarts. */
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"

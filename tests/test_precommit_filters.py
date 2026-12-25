@@ -1,16 +1,7 @@
-"""Every gate-read path must select a pre-commit hook; docs select none.
+"""Verify every gate-read path selects a pre-commit hook and docs select none.
 
-The tool hooks filter by type (``.c``/``.py``) or by their own file
-patterns, so config files they read -- ``.clang-format``,
-``.clang-tidy``, ``pyproject.toml``, managed TOML stores, gate shell
-scripts -- selected nothing and a broken one committed clean. This
-test replays pre-commit's selection (``files:`` regex plus all-of
-``types:`` for the types this config uses) over candidate paths.
-
-The config is read with a small block parser, not a YAML library: this
-repository has no PyYAML stubs, and the file's hand-maintained
-shape (one ``-   id:`` block per hook) is stable. ``pre-commit
-validate-config`` pins that the file itself is well-formed.
+Replays pre-commit `files:`/`types:`/`types_or:` selection with a lightweight
+block parser (no PyYAML stubs; `pre-commit validate-config` validates syntax).
 """
 
 from __future__ import annotations
@@ -53,10 +44,7 @@ def _hooks() -> list[tuple[str, str | None, list[str], list[str]]]:
         types_or: list[str] = []
         if types_or_match:
             types_or = [x.strip() for x in types_or_match.group(1).split(",") if x.strip()]
-        # A selector the regexes miss (reformatted indent, block-style
-        # `types:` list) silently drops the filter: _selected then treats
-        # the hook as matching every path. Fail here instead, where the
-        # hook id names the block, rather than passing inflated selections.
+        # Fail if a selector regex misses a block (prevents silent match-all).
         assert files_match or types_match or types_or_match, hook_id
         hooks.append((hook_id, files_match.group(1) if files_match else None, types, types_or))
     return hooks
@@ -143,9 +131,7 @@ def test_header_and_allowlist_select_library_screen() -> None:
 
 
 def test_shell_scripts_select_shellcheck_hook() -> None:
-    # make lint and the server gate run shellcheck on both scripts; the
-    # pre-commit hook must select the same pair so green-local cannot
-    # diverge from the gate on a shell edit.
+    # Match `make lint` and gate.sh shellcheck scope.
     assert "shellcheck-bash" in _selected("scripts/gate.sh")
     assert "shellcheck-sh" in _selected(".githooks/pre-push")
     assert "shellcheck-sh" not in _selected("scripts/gate.sh")
@@ -154,40 +140,29 @@ def test_shell_scripts_select_shellcheck_hook() -> None:
 
 
 def test_cpp_tu_selects_clang_format() -> None:
-    # types: [c] never selects a C++ TU; types_or [c, c++] must.
     assert "clang-format" in _selected("stubs/goldtl/x.cpp")
     assert "clang-format" in _selected("src/x.c")
 
 
 def test_cpp_tu_selects_clang_tidy() -> None:
-    # Same blind spot as clang-format: types: [c] leaves a C++ TU
-    # outside every enabled clang-tidy check.
     assert "clang-tidy" in _selected("stubs/goldtl/x.cpp")
     assert "clang-tidy" in _selected("src/x.c")
 
 
 def test_every_cpp_extension_selects_clang_hooks() -> None:
-    # types_or [c, c++] claims every C++ TU; a future .cxx/.hpp TU under
-    # src/ or stubs/ must select both hooks, not slip through -- .cpp
-    # alone left .cxx invisible to the mirror below.
     for path in ("src/x.cxx", "src/x.cc", "src/x.hpp", "stubs/x.hh"):
         assert "clang-format" in _selected(path), path
         assert "clang-tidy" in _selected(path), path
 
 
 def test_tracked_evidence_json_selects_gate_configs() -> None:
-    # src/*.json (ghidra labels) and the docs ownership audit selected
-    # no hook: a truncated one committed clean, first reader later.
     assert "gate-configs" in _selected("src/ghidra_data_labels.json")
     assert "gate-configs" in _selected("src/x.json")
     assert "gate-configs" in _selected("docs/data-ownership-evidence.json")
 
 
 def test_mss32_hash_pin_agrees_with_readme() -> None:
-    # cmake/verify-mss32.cmake is the configure/link-time hash gate;
-    # references/mss-6.1c/README.md is what a human pastes into
-    # sha256sum. Two hand copies of one pin drift silently: an edit to
-    # either alone passed every hook (cmake-lint only checks style).
+    # Keep cmake/verify-mss32.cmake and references/mss-6.1c/README.md hash pins aligned.
     verify = (ROOT / "cmake/verify-mss32.cmake").read_text(encoding="utf-8")
     pin = (
         re.search(r'STREQ "([0-9a-f]{64})"', verify)
@@ -203,12 +178,8 @@ def test_types_store_selects_c89_hygiene() -> None:
     assert "c89-hygiene" in _selected("rebrew-types.toml")
     assert "c89-hygiene" in _selected("src/x.h")
     assert "c89-hygiene" in _selected("src/x.c")
-    # .cpp is in the checker's scan suffixes.
     assert "c89-hygiene" in _selected("stubs/goldtl/x.cpp")
     assert "c89-hygiene" in _selected("scripts/check_c89_hygiene.py")
-    # The checker scans src/ + stubs/ whole-tree (gate/make lint); a
-    # stubs-only // comment selected nothing at commit time and only
-    # the whole-tree gate caught it later.
     assert "c89-hygiene" in _selected("stubs/gold/symbol_stubs.c")
     assert "c89-hygiene" in _selected("stubs/golddetl/symbol_stubs.c")
 
@@ -258,17 +229,12 @@ def test_every_non_docs_candidate_selects_a_hook() -> None:
 
 
 def test_docs_select_no_hook() -> None:
-    # Negative space: docs are in no hook's `files:` and carry no tags the
-    # type hooks select, so a docs-only commit runs nothing. If a hook
-    # lost its filter (or the parser above dropped it), this fails where
-    # the positive selections still passed.
+    # Guard against dropped hook filters (negative-space check).
     assert _selected("docs/build.md") == set()
     assert _selected("README.md") == set()
 
 
 def test_build_inputs_select_gate_configs_hook() -> None:
-    # Shown read by CMake/gate but matched no hook before: a malformed
-    # layout blob/.def/stub rsp committed clean and linked broken.
     for path in (
         "stubs/SCAFFOLD.txt",
         "stubs/gold/unresolved.txt",
@@ -285,9 +251,7 @@ def test_build_inputs_select_gate_configs_hook() -> None:
         "stubs/res/client.ico",
         "references/vendor/zlib/0001-zcalloc-malloc.patch",
         "references/vendor/zlib/pristine.sha256",
-        # Vendored trees CMake compiles/configure-checks: output
-        # (references/zlib, references/minizip) and pristine upstream
-        # (references/zlib-1.1.3) selected no vendor check before.
+        # Vendored outputs and pristine upstream trees.
         "references/zlib/inflate.c",
         "references/minizip/unzip.h",
         "references/zlib-1.1.3/zlib.h",
@@ -302,10 +266,6 @@ def test_gate_names_shellcheck_skip_when_absent() -> None:
 
 
 def test_gate_runs_gate_configs_parse() -> None:
-    # make lint and the gate-configs hook already run this parse; the gate
-    # is the blocking acceptance check, so it must run it too -- a broken
-    # .clang-format/.clang-tidy/Makefile/TOML store otherwise merges on a
-    # hook-less path while the gate stays green.
     gate = (ROOT / "scripts/gate.sh").read_text(encoding="utf-8")
     assert "scripts/check_gate_configs.py" in gate
     assert "gate configs parse check failed" in gate

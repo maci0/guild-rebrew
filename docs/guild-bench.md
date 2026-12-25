@@ -10,21 +10,10 @@ the project's attribution rule. Status: **round 1 finished** on
 
 ## Round 1 method
 
-- **Sample.** One pool: every `SIZE_MISMATCH` and `NEAR_MATCHING` row from
-  `rebrew todo --json` for both clients with a source file, one row per file (832 rows on
-  2026-11-25). The pool is sorted, shuffled with seed `20261125`, and dealt round-robin, 15 rows
-  per lane and two lanes per model, so each model gets 30 functions of the same random mix.
-  Overall the first 300 rows hold 222 `SIZE_MISMATCH` and 78 `NEAR_MATCHING`. Opus joined
-  later and got rows 300 to 329 of the same shuffle (26 and 4).
-- **Work.** Each lane follows the project's matching rules: read the native code and the row's
-  history, edit only its own file, measure each trial with `rebrew test --source-targets
-  --no-promote`, keep a change only when aligned instruction pairs rise without lowering any
-  target, and queue the kept file.
-- **Gate.** Queued files are recorded in batches. A batch is committed only when both clients
-  link, the server raw link stays byte-identical and lint reports 0 findings on all targets.
-  A keep that lowers a stored status is held back and counts against the model.
-- **Fixed conditions.** Bake-off lanes are never given more rows and never switch model; a lane
-  that hits a usage limit parks, and its model is scored on the rows it finished.
+- **Sample:** 832 unmatched client files (`SIZE_MISMATCH`/`NEAR_MATCHING` from `rebrew todo --json`, 2026-11-25, one row/file), shuffled (`seed=20261125`) and dealt round-robin: 15 rows/lane, 2 lanes/model (30 rows/model; first 300 = 222 `SIZE_MISMATCH`, 78 `NEAR_MATCHING`; Opus joined later with rows 300-329: 26/4).
+- **Work:** Read native code/history, edit only assigned file, measure with `rebrew test --source-targets --no-promote`, keep only when aligned pairs rise with no target regressions.
+- **Gate:** Batches commit only when both clients link, server raw link stays identical, and lint reports 0 findings; status-lowering keeps are held back and count against the model.
+- **Fixed conditions:** No extra rows or model switches; rate-limited lanes park and score on finished rows.
 
 | Lanes | Model | Route | API price, USD per 1M tokens (input / output / cached input) |
 | --- | --- | --- | --- |
@@ -45,27 +34,16 @@ what the subscriptions billed.
 
 ## Scoring
 
-- **Success:** functions that reach `RELOC` or `EXACT` in a committed batch, over the 30 rows.
-  Rises to `NEAR_MATCHING` and held-back keeps are reported beside it.
-- **Cost:** uncached input, output and cached input tokens of the lane's whole session, priced as
-  above. Sources: Codex rollouts, Claude Code transcripts, OpenCode's session totals, and
-  Antigravity's conversation databases (`gen_metadata`, protobuf field 1.4, decoded without a
-  published schema; 7 of 9 turns the agent host recorded for lanes 80 and 81 equal runs of
-  generations exactly). The agent host's own per-turn log is not used: it drops interrupted turns.
-  Claude cache writes are priced as uncached input.
-- **Value:** API-equivalent dollars per `RELOC`/`EXACT`. Lower is better.
+- **Success:** Committed `RELOC`/`EXACT` out of 30 rows (`NEAR_MATCHING` rises and held-back keeps reported alongside).
+- **Cost:** Session uncached input + output + cached input tokens at catalog rates (Claude cache writes = uncached input). Sources: Codex rollouts, Claude Code transcripts, OpenCode totals, Antigravity DBs (`gen_metadata` protobuf field 1.4; 7/9 host turns matched exactly; host per-turn log drops interrupted turns).
+- **Value:** API-equivalent USD per `RELOC`/`EXACT` (lower is better).
 
 ## Known limits
 
-- 30 functions per model separates large differences only; a gap of one or two matches is noise.
-- Samples differ in mix: `NEAR_MATCHING` rows per model range from 3 (Haiku, Terra) and 4 (Opus) to
-  14 (neon), the rest `SIZE_MISMATCH`.
-- Argon's cost includes work from about 09:10 to 09:17 UTC on 2026-11-25, when a lead-side metadata
-  fault made some comparisons fail. Its share of the cost was not measured.
-- `RELOC` from `rebrew test` may leave operands unresolved; those are compared masked.
-- Every row was tried before by earlier matching rounds, so all models work leftovers. Absolute
-  rates are lower than on fresh rows; the comparison between models is what the round measures.
-- Usage limits can park a model before it finishes; its rate then covers fewer rows.
+- 30 rows separates large gaps only (1-2 matches is noise); `NEAR_MATCHING` counts vary (3 for Haiku/Terra, 4 Opus, 14 neon).
+- Argon's cost includes ~09:10-09:17 UTC (2026-11-25) metadata faults (share unmeasured).
+- `RELOC` leaves unresolved operands masked; all rows were previously tried leftovers (rates are lower than fresh rows).
+- Quota limits can park models early.
 
 ## Ladder (provisional)
 
@@ -203,23 +181,14 @@ config drew at least 4 candidates per function.
 | txt-t13 | text | temperature 1.3 | 1.6 | 1.5 | 0.81 | 17 s |
 | txt-xhigh | text | effort `xhigh` | 1.4 | 1.0 | 0.26 | 123 s |
 
-No call was rate limited and none fell back to dropping request fields. Findings:
-
-- **Noise.** The four identical agent baselines span 8.8 to 11.0 wins per 100 calls at k=4. A
-  smaller gap between two configs is not a result.
-- **Most wins per call:** the agent at 64 turns (13.2), the only config clearly above that spread;
-  32 turns (11.5) sits at its edge. Each costs about twice the 16-turn baseline's call time.
-- **Most wins per token:** the text client. At effort `low`, or `minimal` at the provider's
-  default temperature, it wins as often per call as the agent baselines with 25 to 40 times
-  fewer tokens per win and 12 to 41 s per call against 150 to 160 s.
-- **Effort.** `low` scores highest on both clients but within noise of `minimal`; `medium`
-  adds call time and no wins. `high` and `xhigh` lose: the text client spends the
-  whole output budget reasoning and returns nothing in 380 and 613 calls, and the agent leaves
-  the function untouched more often (149 to 171 calls against 46 to 59 at `minimal`).
-- **Temperature.** Provider default, 0.6 and 1.0 are within noise; 1.3 collapses both clients.
-- **Evidence.** The current compile's listing beside the target beats the target listing alone
-  on the text client (8.9 to 9.2 against 5.6 to 6.6) and at agent effort `high`.
-- **Answer format.** Edit blocks and whole functions are within noise at `minimal` effort.
+No call was rate-limited or dropped fields. Findings:
+- **Noise:** 4 identical agent baselines span 8.8-11.0 wins/100 calls (`k=4`); smaller gaps are noise.
+- **Best wins/call:** `ag-turns64` (13.2; `ag-turns32` at 11.5 is edge of noise), at ~2x 16-turn wall time.
+- **Best wins/token:** text client (`txt-low` or `txt-tdef`) matches agent baseline win rate with 25-40x fewer tokens and 12-41s vs 150-160s/call.
+- **Effort:** `low` >= `minimal` (within noise); `medium` adds latency without wins; `high`/`xhigh` lose (text exhausts reasoning budget returning nothing in 380/613 calls; agent leaves code untouched in 149-171 vs 46-59 calls).
+- **Temperature:** default/0.6/1.0 within noise; 1.3 collapses both clients.
+- **Evidence:** target + current compile diff beats target-only on text (8.9-9.2 vs 5.6-6.6) and agent `high`.
+- **Format:** edit blocks vs whole-function within noise at `minimal`.
 
 ### Settings chosen for production runs
 

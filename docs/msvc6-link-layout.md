@@ -50,116 +50,65 @@ The model leaves out fields that point into libraries or the import table (3,730
 
 ### Objects
 
-The Rich header counts the C objects of the compiler (product 48, build 9044;
-`uv run --frozen rebrew binary pe`). One of them is `cleanup.obj` of `mss32.lib`:
+Rich header counts compiler C objects (`48/9044`, `rebrew binary pe`), including `mss32.lib`'s `cleanup.obj`:
 
-| Client | C objects in the Rich header | Our own units, zlib included |
+| Client | Rich C objects | Our units (incl. zlib) |
 |---|---:|---:|
-| GOLD | 157 | 156 |
-| GOLDDE | 157 | 156 |
-| GOLDTL | 154 | 153 |
-| GOLDDETL | 154 | 153 |
+| GOLD, GOLDDE | 157 | 156 |
+| GOLDTL, GOLDDETL | 154 | 153 |
 
-A client is byte-identical only with this number of C files, so each function has to
-stand in the file of its original unit.
-
-The header counts objects as loaded, before `/OPT:REF`. It counts 20 Miles functions
-that only removed functions call, so the sources of all clients hold the functions we
-know only from GOLDTL.
+Byte-identical clients require exact C file counts (each function in its original TU). Rich counts loaded objects pre-`/OPT:REF` (including 20 Miles functions called only from discarded functions, proving all clients compiled GOLDTL-only functions).
 
 ### Order of functions
 
-Functions stand in the order of their definitions. A static function defined before its
-first caller stands directly behind that caller instead. Several such functions follow in
-the order of their definitions, each with the static functions it brings in directly
-behind it. A static function that is declared first and defined later stays at its
-definition. So does one whose address an earlier initialiser holds. A static function
-nothing calls is not in the object.
-
-A static helper behind function F was therefore defined anywhere above F, not
-necessarily next to it.
+Functions follow definition order, except `static` functions defined before their first caller are emitted directly after that caller (preserving definition order among several, recursively bringing in their own `static` callees). Forward-declared or initializer-referenced `static` functions stay at definition; uncalled `static` functions are omitted.
 
 ### Order inside `.data` and `.rdata`
 
 | Part | Order |
 |---|---|
-| Initialised variables (`.data` of an object) | object order; inside an object the order of definition, local statics included |
-| String literals (one COMDAT each) | object order, directly behind the variables of the object; see below |
-| `const` variables (`.rdata` of an object) | object order; inside an object the order of definition. A `const` zero stays here |
-| Floating point constants (`__real`, one COMDAT each) | behind the `const` variables of the object, by the same rule as string literals |
+| Initialized vars (`.data`) | Object order, then definition order (including local statics) |
+| String literals (COMDATs) | Object order, right behind object's vars (see below) |
+| `const` vars (`.rdata`, incl. `const` zero) | Object order, then definition order |
+| Float constants (`__real` COMDATs) | Behind object's `const` vars (same rule as string literals) |
 
-The literals of an object form groups. The literals of all initialisers of the file are
-the first group. Each function adds one group, in the order of the functions. A group
-stands in the reverse order in which its literals appear in the generated code; the
-arguments of a call are evaluated from right to left. A literal that occurs several
-times stands at its first mention, and an equal literal in a later object is dropped. A
-literal in removed code, such as `if (0)`, does not exist.
-
-`/OPT:REF` keeps the order: a literal that a removed function mentions first, and a
-remaining function later, stays at the place of the removed function. A literal out of
-order in GOLD, GOLDDE or GOLDDETL points to a removed function. In GOLDTL no floating
-point constant is out of order.
-
-A variable between the literals of two functions proves that an object starts there.
-The four clients prove 80 object starts this way on GOLDTL's functions, 69 of them in
-all four.
+Literal groups per object: file initializers first, then one group per function in function order; within each group, reverse codegen order (call args evaluate right-to-left). First mention wins; duplicate literals in later objects drop; dead-code literals (`if (0)`) are absent. `/OPT:REF` preserves first-mention order (an out-of-order literal in GOLD/GOLDDE/GOLDDETL signals a removed function; GOLDTL has none). A variable between two functions' literals proves an object boundary (80 proven across clients on GOLDTL functions, 69 in all four).
 
 ### Order inside `.bss`
 
-| Part of an object | Order |
+| Object part | Order |
 |---|---|
-| `static` variables without a value | ascending by the hash of the name ([COMMON](#order-of-common-variables-in-a-file)); a local static counts under its linker name `?name@?1??function@@9@9` |
-| Variables set to 0 (also `0.0`, a null pointer, `{0}`), static or not | order of definition |
-| The literal `""` | behind both |
+| Uninitialized `static` vars | Ascending name hash ([COMMON](#order-of-common-variables-in-a-file)); local statics hash `?name@?1??function@@9@9` |
+| Zero-initialized vars (`0`, `0.0`, `NULL`, `{0}`) | Definition order |
+| `""` literal | Behind both |
 
-`.bss` starts on the next multiple of 16 behind the last initialised byte, in object
-order. The file holds whole pages of `.data`, so the first `.bss` variables lie inside
-the raw data and a raw zero there is not an initial value. The C library's `.bss`
-follows ours.
-
-A static variable that only removed code mentions keeps its room, without a symbol.
-Removed code is `if (0)`, `while (0)`, code behind `return`, a value or address nobody
-reads, or a static function nobody calls. `sizeof x`, `0 && x` or no mention at all
-gives no room. An unused global, an unused static with a value and an unused `const`
-stay.
+`.bss` starts at the next 16B boundary after initialized data in object order (raw data is page-padded, so early `.bss` zeroes sit inside raw `.data`; CRT `.bss` follows ours). A `static` referenced only by dead code (`if (0)`, `while (0)`, post-`return`, unread value/address, uncalled `static`) reserves unlabelled space; `sizeof x`, `0 && x`, or unreferenced drops it. Unused globals, initialized statics, and `const`s remain.
 
 ### COMMON
 
-Variables without a value and without `static` follow all `.bss`, in the exact reverse
-of the symbol tables of all objects: the last object comes first. A variable several
-files define stands with the first of them, with the largest size. An `extern`
-declaration in an earlier object has no effect on its place.
+Uninitialized non-`static` globals follow `.bss` in exact reverse object symbol-table order (last object first; multiply defined vars stand at first definition with largest size; `extern` has no effect):
 
-| Client | First `.bss` variable | End of the raw data | First COMMON variable |
+| Client | First `.bss` | End raw `.data` | First COMMON |
 |---|---|---|---|
 | GOLD, GOLDDE | `0x630f50` | `0x631000` | `0x6f3300` |
 | GOLDTL | `0x6b5b20` | `0x6b6000` | `0x7763a0` |
 | GOLDDETL | `0x65ee40` | `0x65f000` | `0x71f4c0` |
 
-The first `.bss` variable is `vfs_ConfigLineBuffer` of the first unit in all four. At the
-first COMMON variable the unit order turns round: below, the variables ascend through the
-units and end with the C library (`_errno` at `0x6f2fa4` in GOLD); above, they begin with
-the poker dialog, the last unit in `.text`.
-
-A variable's place therefore shows how it was written: below the first COMMON
-variable it is `static` or set to 0, above it is a plain `int x;`.
+First `.bss` is `vfs_ConfigLineBuffer` (first unit); at first COMMON, unit order reverses (below: ascending through units to CRT `_errno` `0x6f2fa4` in GOLD; above: starts at poker dialog, last `.text` unit). Thus below first COMMON = `static` or `= 0`; above = plain `int x;`.
 
 ### Alignment
 
-| Where | Alignment |
-|---|---|
-| Scalars in an object | their size |
-| Arrays, structures and literals in an object | size rounded up to a power of two, at most 4; 8 from 64 bytes on, or with a `double` inside |
-| COMMON | size rounded up to a power of two, at most 32 |
+- Object scalars: `sizeof`
+- Object arrays/structs/literals: power-of-2 ceiling <= 4 (8 for >= 64B or containing `double`)
+- COMMON: power-of-2 ceiling <= 32
 
 ### `/ORDER`
 
-The named COMDATs come first, in the order of the file; everything else follows by the
-rules above. The servers are linked this way.
+Named COMDATs come first in file order; remaining sections follow rules above (used by servers).
 
 ### Order of COMMON variables in a file
 
-CL writes them by a hash of the name, not by declaration or use:
+CL sorts by name hash (`bucket = ((h >> 16) ^ h) & 0x3ff`):
 
 ```c
 unsigned int h = 0;
@@ -167,21 +116,15 @@ while (*name) h = (h >> 4) + h * 4 + (unsigned char)*name++;
 bucket = ((h >> 16) ^ h) & 0x3ff;
 ```
 
-The symbol table runs from the highest bucket to the lowest; names of one bucket keep
-the order of their first mention, for which an `extern` declaration in the file counts.
-In the image the name mentioned last has the lowest address of its bucket, and the
-buckets of one file ascend with the address. Six generated files with 2,135 names follow the rule without exception.
-The names the developers used in messages follow it in the originals:
+Symbol tables run high-to-low bucket; ties keep first-mention order (including `extern`). In the image, last-mentioned in a bucket gets the lowest VA and buckets ascend with VA (verified on 2,135 names across 6 test files and attested symbols):
 
-| Unit | Address order |
+| Unit | Address order (buckets) |
 |---|---|
 | `spiel.c` | `lpGebaeudePROT` 474, `lpObjekteINST` 483, `lpGebaeudeINST` 939, `lpObjektePROT` 995 |
 | `command.c` | `cm_LastSyncCount` 63, `cm_LastRequCount` 611, `cm_LoadBuf` 713 |
 | `d3_d3d.c` | `d3d_UsedZBufferFormat` 67, `d3d_UsedCard` 149, `d3d_UsedTexFormat` 891, `d3d_PrecacheBuffer` 991 |
 
-The rule tests every inferred name of a COMMON variable: its bucket has to lie between
-the buckets of its neighbours. Where the buckets start again from a low value, another
-file begins.
+Inferred COMMON names must hash between neighbor buckets; bucket wrap-around marks a new TU.
 
 ## Find the actual contribution
 

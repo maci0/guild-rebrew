@@ -29,10 +29,7 @@ include(CMakePushCheckState)
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS TRUE)
 
-# Shipped mode is Release: CMAKE_C_FLAGS_RELEASE carries no optimization of
-# its own; per-function /O2 resolves from metadata. Default an unconfigured
-# tree to Release so plain `cmake --build build` cannot silently produce the
-# Makefile generator's empty-config build with no visible sign.
+# Default unconfigured single-config trees to Release (per-function /O2 comes from metadata).
 if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
   set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
   set_property(CACHE CMAKE_BUILD_TYPE PROPERTY STRINGS Release)
@@ -56,9 +53,7 @@ list(SORT _REBREW_ROOT_LIBRARY_INPUTS)
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
   ${_REBREW_LIBRARY_INPUTS} ${_REBREW_ROOT_LIBRARY_INPUTS})
 
-# Record the build environment (buildinfo): toolchain versions and the
-# pinned inputs, so a rebuild can be attempted faithfully. Deterministic:
-# sorted paths, no timestamps, no hostnames.
+# Record deterministic buildinfo (sorted paths, no timestamps/hostnames).
 file(RELATIVE_PATH _rebrew_rel_compiler "${PROJECT_SOURCE_DIR}" "${CMAKE_C_COMPILER}")
 set(_rebrew_buildinfo "")
 string(APPEND _rebrew_buildinfo "cmake=${CMAKE_VERSION}\n")
@@ -67,10 +62,7 @@ string(APPEND _rebrew_buildinfo "build_type=${CMAKE_BUILD_TYPE}\n")
 string(APPEND _rebrew_buildinfo "compiler=${_rebrew_rel_compiler}\n")
 string(APPEND _rebrew_buildinfo "compiler_version=${CMAKE_C_COMPILER_VERSION}\n")
 string(APPEND _rebrew_buildinfo "generator=${CMAKE_GENERATOR}\n")
-# Host formatter version: recorded before the >=18 target gate near the
-# end of this file, so a rebuild on another host can see why formatting
-# differed. Empty when clang-format is absent or unparseable, mirroring
-# the rebrew= line below.
+# Record host clang-format version (empty if absent/unparseable).
 set(_rebrew_clang_format_version "")
 find_program(_rebrew_clang_format NAMES clang-format)
 if(_rebrew_clang_format)
@@ -90,13 +82,8 @@ foreach(_src IN LISTS rebrew_sources)
   string(APPEND _rebrew_buildinfo "source=${_src_rel}\n")
 endforeach()
 file(WRITE "${CMAKE_BINARY_DIR}/rebrew-buildinfo.txt" "${_rebrew_buildinfo}")
-# Pinned rebrew release the configure helpers run: uv.lock hashes imply it
-# but do not name it; CMAKE_C_COMPILER is only the driver wrapper path.
-# Captured here, with the rest of buildinfo, so even a configure that later
-# stops on a missing reference binary records the tool that ran.
+# Record pinned rebrew version (always emit line; empty on missing venv/probe failure).
 set(_rebrew_venv_bin "${PROJECT_SOURCE_DIR}/.venv/bin/rebrew")
-# Always record the line (empty on probe failure/missing venv): an absent
-# line is indistinguishable from an unconfigured tree when diffing buildinfos.
 set(_rebrew_tool_version "")
 if(EXISTS "${_rebrew_venv_bin}")
   execute_process(
@@ -182,11 +169,7 @@ option(REBREW_BUILD_GOLDDE "Build GildeGold.exe comparison link" OFF)
 option(REBREW_BUILD_GOLDDETL "Build GildeGold_TL.exe comparison link" OFF)
 option(REBREW_DEBUG_INFO "Emit /Z7 + /debug and PDB files. OFF = byte-identity build: original DLL has no debug directory" OFF)
 
-# Fresh-clone preflight: every enabled target reads its reference PE at
-# configure (source selection, native timestamps). Without original/ that
-# surfaced as "Child return code: 2" over a JSON blob. Name the missing
-# file and the remedy instead; paths match docs/build.md#reference-inputs.
-# Disabled targets need no reference, so only check enabled ones.
+# Verify reference PEs exist for enabled targets (paths: docs/build.md#reference-inputs).
 set(_rebrew_missing_refs "")
 if(REBREW_BUILD_SERVER AND NOT EXISTS "${PROJECT_SOURCE_DIR}/original/Server/server.dll")
   list(APPEND _rebrew_missing_refs "original/Server/server.dll (server.dll)")
@@ -414,14 +397,7 @@ if (MSVC_FOR_DECOMP)
   set(CMAKE_C_FLAGS "/D \"_WIN32_WINNT=0x0400\"")
   set(CMAKE_C_FLAGS_DEBUG "/Gm /Zi /Od /D \"_DEBUG\"")
   set(CMAKE_C_FLAGS_RELEASE "")
-  # Only Release byte-matches the reference: Debug (/Od, /incremental:yes),
-  # RelWithDebInfo (/Zi + /debug PDB) and MinSizeRel (/O1) change codegen or
-  # emit debug data the reference lacks. Refuse every other config at
-  # configure instead of producing a plausible wrong image. Per-function /O2
-  # resolves from metadata, so Release itself needs no config flags.
-  # Multi-config generators leave CMAKE_BUILD_TYPE empty and list their
-  # configs in CMAKE_CONFIGURATION_TYPES; a literal "$<CONFIG>" comparison
-  # never matches at configure time, so test that list instead.
+  # Reject non-Release configs at configure (only Release byte-matches reference).
   set(_rebrew_bad_config "")
   if(CMAKE_BUILD_TYPE AND NOT CMAKE_BUILD_TYPE STREQUAL "Release")
     set(_rebrew_bad_config "${CMAKE_BUILD_TYPE}")
@@ -580,29 +556,20 @@ if(EXISTS "${CLANGFORMAT_BIN}")
     if(CLANGFORMAT_VERSION VERSION_GREATER_EQUAL "${CLANGFORMAT_VERSION_REQUIRED}")
       string(REPLACE ";" "\n" rebrew_sources_lines "${rebrew_sources}")
       file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/rebrew_sources.txt" "${rebrew_sources_lines}\n")
-      # EXCLUDE_FROM_ALL: in-place formatting of every source is on request
-      # (`--target clang-format`), never part of a plain build.
+      # EXCLUDE_FROM_ALL: on-request formatting only (`--target clang-format`).
       add_custom_target(clang-format EXCLUDE_FROM_ALL
         COMMAND ${CLANGFORMAT_BIN} -i "--files=${CMAKE_CURRENT_BINARY_DIR}/rebrew_sources.txt"
         COMMENT "Format every reconstructed source in place")
     else()
-      # Fail loudly: a silent skip makes --target clang-format vanish with no
-      # configure-time signal that the host tool is too old. WARNING, not
-      # FATAL_ERROR: the default build never invokes this target, so an old
-      # host clang-format must not break plain builds.
+      # Warn (do not fail plain builds) if host clang-format < 18 disables the target.
       message(WARNING "clang-format ${CLANGFORMAT_VERSION} < ${CLANGFORMAT_VERSION_REQUIRED}: "
         "clang-format target disabled; upgrade clang-format or formatting differs from the tree")
     endif()
   endif()
 endif()
 
-# The deliverable is the raw toolchain output; verification reports remaining differences.
+# Raw toolchain output is the deliverable; `final` verifies it on request with hermetic env.
 if(MSVC_FOR_DECOMP AND TARGET server_dll)
-  # EXCLUDE_FROM_ALL: verification runs on request (`--target final`); a plain
-  # build only compiles and links.
-  # Hermetic env: verify recompiles functions, so it must stamp objects
-  # like a direct `rebrew test` (see Makefile/gate.sh) instead of inheriting
-  # the build shell's LC_ALL/TZ/PYTHONHASHSEED/SOURCE_DATE_EPOCH/runner.
   add_custom_target(final EXCLUDE_FROM_ALL
     COMMAND "${CMAKE_COMMAND}" -E env ${REBREW_CMAKE_UNTIMED_ENV}
       "${REBREW_BIN}" verify --whole-binary --built "$<TARGET_FILE:server_dll>" --json --target server.dll
