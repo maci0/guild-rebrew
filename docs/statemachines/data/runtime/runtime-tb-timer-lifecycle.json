@@ -123,7 +123,7 @@
         "timeBeginPeriod",
         "timeSetEvent"
       ],
-      "src": "tb_StartTimer:18",
+      "src": "tb_StartTimer:16",
       "doc": "Windows refused to create the timer event. The game would run without a clock."
     },
     {
@@ -141,7 +141,7 @@
         "srand"
       ],
       "doc": "The game clock starts and the random numbers get a new start value. Stores delay and the one-shot flag, arms the event with resolution min_period + 5 and type 0 (one-shot) or 1 (periodic), then calls srand(timeGetTime()).",
-      "src": "tb_StartTimer:12"
+      "src": "tb_StartTimer:11"
     },
     {
       "from": "running",

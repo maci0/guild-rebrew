@@ -166,7 +166,7 @@
       "calls": [
         "shp_EncodeSpriteBlock"
       ],
-      "src": "shp_CreateSpriteFromSurface:15",
+      "src": "shp_CreateSpriteFromSurface:14",
       "doc": "Alpha, 16 bit: shp_EncodeSpriteBlock, kind 1."
     },
     {
@@ -180,7 +180,7 @@
       "calls": [
         "d2_GrabBit8"
       ],
-      "src": "shp_CreateSpriteFromSurface:27",
+      "src": "shp_CreateSpriteFromSurface:26",
       "doc": "Alpha, 8 bit: d2_GrabBit8, kind 0."
     },
     {
@@ -194,7 +194,7 @@
       "calls": [
         "shp_GrabBit24NoRS"
       ],
-      "src": "shp_CreateSpriteFromSurface:39",
+      "src": "shp_CreateSpriteFromSurface:37",
       "doc": "No alpha, 24 bit: shp_GrabBit24NoRS, kind 2."
     },
     {
@@ -208,7 +208,7 @@
       "calls": [
         "shp_GrabBit16"
       ],
-      "src": "shp_CreateSpriteFromSurface:45",
+      "src": "shp_CreateSpriteFromSurface:42",
       "doc": "No alpha, 16 bit: shp_GrabBit16, kind 1."
     },
     {
@@ -219,7 +219,7 @@
         "ret = 0"
       ],
       "doc": "Unsupported depth (15 and 32 always, 8 without alpha): returns null.",
-      "src": "shp_CreateSpriteFromSurface:51"
+      "src": "shp_CreateSpriteFromSurface:47"
     },
     {
       "from": "stamp",
@@ -230,7 +230,7 @@
         "ret = 1"
       ],
       "doc": "Shape +0x0c = kind, shape +0x0d = mode.",
-      "src": "shp_CreateSpriteFromSurface:55"
+      "src": "shp_CreateSpriteFromSurface:51"
     },
     {
       "from": "stamp",
@@ -240,7 +240,7 @@
         "ret = 0"
       ],
       "doc": "The grabber failed: null is returned and nothing is stamped.",
-      "src": "shp_CreateSpriteFromSurface:59"
+      "src": "shp_CreateSpriteFromSurface:55"
     }
   ],
   "notes": [

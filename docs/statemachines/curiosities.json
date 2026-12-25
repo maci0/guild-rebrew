@@ -607,9 +607,9 @@
       "GOLDTL 0x00531d20",
       "GOLDTL 0x0042e410",
       "d2_UpdateHoverTooltip:30",
-      "d2_UpdateHoverTooltip:58",
-      "d2_UpdateHoverTooltip:82",
-      "d2_UpdateHoverTooltip:272",
+      "d2_UpdateHoverTooltip:57",
+      "d2_UpdateHoverTooltip:81",
+      "d2_UpdateHoverTooltip:271",
       "gm_RandomMod:1"
     ],
     "basis": "source"
