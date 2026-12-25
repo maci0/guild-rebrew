@@ -19,7 +19,6 @@ extern int cm_PacketDeltaBase;
 extern int cut_SkipMode;
 /* The unnamed globals carry their GOLDTL address; the other editions map them to their own. */
 #if defined(REBREW_GOLD)
-#define g_9b0020 g_92bee0
 #define g_9b0940 g_92c600
 /* Same functions under their GOLD names. */
 #define cut_DestroyAllActiveCharacters cut_DestroyAllCharacters
@@ -30,7 +29,6 @@ void cut_DestroyAllCharacters(void);
 void gm_PauseGameSimulation(void);
 void gm_ResumeGameSimulation(void);
 #elif defined(REBREW_GOLDDETL)
-#define g_9b0020 g_9580a0
 #define g_9b0940 g_9587c0
 #endif
 #if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
@@ -39,7 +37,7 @@ void gm_ResumeGameSimulation(void);
 #define CUT_SCENE_CONTROL_COUNT 0x400
 #endif
 extern int cut_SavedContextIndex;
-unsigned short g_9b0020[CUT_SCENE_CONTROL_COUNT];
+unsigned short cut_HiddenControlIndices[CUT_SCENE_CONTROL_COUNT];
 char g_9b0940[0x480];
 extern int cut_SavedEventContextId;
 
@@ -241,7 +239,7 @@ fill_tail:
 		d2_HoverTextBuffer[0] = 0;
 		for (i = 0; i < CUT_SCENE_CONTROL_COUNT; i++) {
 			if (((D2_GUI_CONTROL*) d2_Controls)[i].kind != 0 && ((D2_GUI_CONTROL*) d2_Controls)[i].value_048 == 0) {
-				g_9b0020[count] = i;
+				cut_HiddenControlIndices[count] = i;
 				((D2_GUI_CONTROL*) d2_Controls)[i].value_048 = 1;
 				count++;
 			}
@@ -309,7 +307,7 @@ fill_tail:
 		cut_TurnDurationTicks = 0xa;
 		tb_CloseFunction((char*) cut_UpdateClock);
 		for (i = 0; i < count; i++) {
-			((D2_GUI_CONTROL*) d2_Controls)[g_9b0020[i]].value_048 = 0;
+			((D2_GUI_CONTROL*) d2_Controls)[cut_HiddenControlIndices[i]].value_048 = 0;
 		}
 		if (e[0x26] & 0x20) {
 			if (!(e[0x26] & 0x40) || (e[0x26] & 1)) {

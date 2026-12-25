@@ -187,7 +187,7 @@ extern char* err_TraceStackTop;
 extern char* d3snd_TrackedVoiceListHead;
 extern void* cut_ActiveBattleContext;
 extern char* gm_HeadIconEntries;
-extern int g_5fbcfc;
+extern int d3_LastLightingPresetSlot;
 extern unsigned char g_5fe71c;
 extern double dbl_0_1;
 extern double dbl_2_0;

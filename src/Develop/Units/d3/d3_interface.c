@@ -165,16 +165,6 @@
 #define OBJECT_NEXT 0x1f4
 #endif
 #define LERP(a, b) (((b) - (a)) * t + (a))
-
-#if defined(REBREW_GOLD)
-/* Slot of the last blend. */
-#define g_67a95c g_5fbcfc
-#endif
-
-#if defined(REBREW_GOLDDETL)
-/* Slot of the last blend. */
-#define g_67a95c g_62553c
-#endif
 #define SKY_COLOR (((Sky*) d3_ActiveSky)->color)
 #define SLOT_COLOR ((Col*) d3_SceneLightingColors)
 
@@ -1001,19 +991,8 @@ void d3_TransformWorldToParent(D3_NODE* node, D3_VEC3* in, void* dir, D3_VEC3* o
 int d3_SceneFogMode = 4;
 int d3_SceneFogFlags = 15;
 
-#if defined(REBREW_GOLDDETL)
 /* Slot of the last blend. */
-int g_62553c = -1;
-#endif
-
-#if defined(REBREW_GOLD)
-int g_5fbcfc = -1;
-#endif
-
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-/* Slot of the last blend. */
-int g_67a95c = -1;
-#endif
+int d3_LastLightingPresetSlot = -1;
 int d3_ActiveFogPaletteIndex = -1;
 float d3_FogDistanceScale = 1.0f;
 
@@ -4238,7 +4217,7 @@ char d3_BlendSceneLightingPreset(unsigned int slot, float t, float scale, int up
 			((LIGHTING_SLOT*) d3_CurrentLightingPreset)[n].pal[i].f8 * t;
 	}
 	UpdateSceneLighting(updateLighting);
-	g_67a95c = slot;
+	d3_LastLightingPresetSlot = slot;
 	if (d3_ActiveSky != 0) {
 		BLEND_SKY_CHANNEL(c2);
 		BLEND_SKY_CHANNEL(c1);

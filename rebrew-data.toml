@@ -167098,13 +167098,13 @@ file = "src/Develop/Units/d3/d3_floor.c"
 moved_from = "src/Develop/Units/d3/d3_InitFloorTileCache.c"
 
 ["GOLD.0x005fbcfc"]
-name = "g_5fbcfc"
+name = "d3_LastLightingPresetSlot"
 type = "int"
 size = 4
 section = ".data"
 file = "src/Develop/Units/d3/d3_interface.c"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "data"
+updated_at = "2026-12-25T16:01:37+00:00"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
 
 ["GOLD.0x005fcc74"]
@@ -175675,9 +175675,11 @@ type = "int"
 size = 4
 
 ["GOLDTL.0x01042a00"]
-name = "g_1042a00"
+name = "d3_CurrentSceneStat"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-25T16:01:42+00:00"
 
 ["GOLDTL.0x01042a40"]
 name = "d3_ModelListEndSentinel"
@@ -175747,9 +175749,11 @@ type = "int"
 size = 4
 
 ["GOLDTL.0x01052bb0"]
-name = "g_1052bb0"
+name = "d3_CurrentSceneAuxStat"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-25T16:01:44+00:00"
 
 ["GOLDTL.0x014a5310"]
 name = "g_14a5310"
@@ -178633,13 +178637,13 @@ file = "src/Develop/Units/d3/d3_floor.c"
 moved_from = "src/Develop/Units/d3/d3_InitFloorTileCache.c"
 
 ["GOLDDE.0x005fbcfc"]
-name = "g_5fbcfc"
+name = "d3_LastLightingPresetSlot"
 type = "int"
 size = 4
 section = ".data"
 file = "src/Develop/Units/d3/d3_interface.c"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "data"
+updated_at = "2026-12-25T16:01:40+00:00"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
 
 ["GOLDDE.0x005fcc74"]
@@ -187324,9 +187328,11 @@ type = "int"
 size = 4
 
 ["GOLDDETL.0x00fe7900"]
-name = "g_fe7900"
+name = "d3_CurrentSceneStat"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-25T16:01:46+00:00"
 
 ["GOLDDETL.0x00fe7940"]
 name = "d3_ModelListEndSentinel"
@@ -187405,9 +187411,11 @@ type = "int"
 size = 4
 
 ["GOLDDETL.0x00ff7ab0"]
-name = "g_ff7ab0"
+name = "d3_CurrentSceneAuxStat"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-25T16:01:48+00:00"
 
 ["GOLDDETL.0x00ff7b60"]
 name = "tb_TimerCallbacks"

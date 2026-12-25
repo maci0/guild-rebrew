@@ -9,11 +9,7 @@ void d3_SetFogRange(float, float);
 typedef void (*MaterialStateFn)(unsigned char, unsigned char, int, unsigned char, unsigned char);
 typedef void (*BeginPassFn)(unsigned char, int, char);
 extern int d3_FogColor;
-#if defined(REBREW_GOLDDETL)
-#define g_1042a00 g_fe7900
-#define g_1052bb0 g_ff7ab0
-#endif
-extern int g_1042a00, g_1052bb0;
+extern int d3_CurrentSceneStat, d3_CurrentSceneAuxStat;
 #if defined(REBREW_GOLD)
 
 void d3_ClearViewport(void*);
@@ -317,9 +313,9 @@ void d3_RenderScene(unsigned int pass, int update_animated_materials)
 		d3_LastRenderedVertexCount = d3_RenderedVertexCount;
 		d3_LastFrameFaceCount = d3_FrameFaceCount;
 		d3_LastFramePolyCount = d3_FrameVertexCount;
-		d3_LastSceneStat = g_1042a00;
+		d3_LastSceneStat = d3_CurrentSceneStat;
 		d3_AuxiliaryFrameStat = 0;
-		d3_LastSceneAuxStat = g_1052bb0;
+		d3_LastSceneAuxStat = d3_CurrentSceneAuxStat;
 		d3_SceneRenderLock--;
 	}
 }
