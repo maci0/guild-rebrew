@@ -12997,9 +12997,6 @@ destroy_tavern_dialog:
 #define d2_SetForm ((int (*)(void*, int)) d2_SetForm)
 #endif
 #if defined(REBREW_GOLD)
-#define gm_LookupEntityRecordById ((int (*)(int)) gm_LookupEntityRecordById)
-#endif
-#if defined(REBREW_GOLD)
 #define io_AppendText ((int (*)(int, ...)) io_AppendText)
 #endif
 #if defined(REBREW_GOLD)
@@ -13007,9 +13004,6 @@ destroy_tavern_dialog:
 #endif
 #if !defined(REBREW_GOLD)
 #define d2_SetForm ((void (*)(void*, int)) d2_SetForm)
-#endif
-#if !defined(REBREW_GOLD)
-#define gm_LookupEntityRecordById ((int (*)(int)) gm_LookupEntityRecordById)
 #endif
 #if !defined(REBREW_GOLD)
 #define d2_ClearWindowChildren ((void (*)(int, int)) d2_ClearWindowChildren)
@@ -13112,9 +13106,6 @@ void d2_RunStammtischDialog(int gebaeude, int* objekt)
 #undef d2_ClearWindowChildren
 #endif
 #if !defined(REBREW_GOLD)
-#undef gm_LookupEntityRecordById
-#endif
-#if !defined(REBREW_GOLD)
 #undef d2_SetForm
 #endif
 #if defined(REBREW_GOLD)
@@ -13122,9 +13113,6 @@ void d2_RunStammtischDialog(int gebaeude, int* objekt)
 #endif
 #if defined(REBREW_GOLD)
 #undef io_AppendText
-#endif
-#if defined(REBREW_GOLD)
-#undef gm_LookupEntityRecordById
 #endif
 #if defined(REBREW_GOLD)
 #undef d2_SetForm
@@ -13137,9 +13125,6 @@ void d2_RunStammtischDialog(int gebaeude, int* objekt)
 #define d2_SetForm ((int (*)(void*, int)) d2_SetForm)
 #endif
 #if defined(REBREW_GOLD)
-#define gm_LookupEntityRecordById ((int (*)(int)) gm_LookupEntityRecordById)
-#endif
-#if defined(REBREW_GOLD)
 #define io_AppendText ((int (*)(int, ...)) io_AppendText)
 #endif
 #if defined(REBREW_GOLD)
@@ -13147,9 +13132,6 @@ void d2_RunStammtischDialog(int gebaeude, int* objekt)
 #endif
 #if !defined(REBREW_GOLD)
 #define d2_SetForm ((void (*)(void*, int)) d2_SetForm)
-#endif
-#if !defined(REBREW_GOLD)
-#define gm_LookupEntityRecordById ((int (*)(int)) gm_LookupEntityRecordById)
 #endif
 #if !defined(REBREW_GOLD)
 #define d2_ClearWindowChildren ((void (*)(int, int)) d2_ClearWindowChildren)
@@ -13252,9 +13234,6 @@ void d2_RunStammtischDialog(int gebaeude, int* objekt)
 #undef d2_ClearWindowChildren
 #endif
 #if !defined(REBREW_GOLD)
-#undef gm_LookupEntityRecordById
-#endif
-#if !defined(REBREW_GOLD)
 #undef d2_SetForm
 #endif
 #if defined(REBREW_GOLD)
@@ -13262,9 +13241,6 @@ void d2_RunStammtischDialog(int gebaeude, int* objekt)
 #endif
 #if defined(REBREW_GOLD)
 #undef io_AppendText
-#endif
-#if defined(REBREW_GOLD)
-#undef gm_LookupEntityRecordById
 #endif
 #if defined(REBREW_GOLD)
 #undef d2_SetForm

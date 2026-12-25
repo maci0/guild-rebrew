@@ -2496,9 +2496,6 @@ void he_StartSkillDuelEvent(char* entry)
 #if defined(REBREW_GOLD)
 #define gm_LookupEntityRecordById ((unsigned short* (*)(int) ) gm_LookupEntityRecordById)
 #endif
-#if defined(REBREW_GOLD)
-#define he_PostEntityMessage ((int (*)(int, int, char*, unsigned char, int, char*)) he_PostEntityMessage)
-#endif
 #if !defined(REBREW_GOLD)
 #define gm_LookupEntityRecordById ((unsigned short* (*)(int) ) gm_LookupEntityRecordById)
 #endif
@@ -2623,9 +2620,6 @@ void he_RunSkillDuelEvent(char* action_record)
 #undef gm_LookupEntityRecordById
 #endif
 #if defined(REBREW_GOLD)
-#undef he_PostEntityMessage
-#endif
-#if defined(REBREW_GOLD)
 #undef gm_LookupEntityRecordById
 #endif
 
@@ -2634,9 +2628,6 @@ void he_RunSkillDuelEvent(char* action_record)
 #if !defined(REBREW_GOLD)
 #if defined(REBREW_GOLD)
 #define gm_LookupEntityRecordById ((unsigned short* (*)(int) ) gm_LookupEntityRecordById)
-#endif
-#if defined(REBREW_GOLD)
-#define he_PostEntityMessage ((int (*)(int, int, char*, unsigned char, int, char*)) he_PostEntityMessage)
 #endif
 #if !defined(REBREW_GOLD)
 #define gm_LookupEntityRecordById ((unsigned short* (*)(int) ) gm_LookupEntityRecordById)
@@ -2770,9 +2761,6 @@ void he_RunSkillDuelEvent(char* action_record)
 #endif
 #if !defined(REBREW_GOLD)
 #undef gm_LookupEntityRecordById
-#endif
-#if defined(REBREW_GOLD)
-#undef he_PostEntityMessage
 #endif
 #if defined(REBREW_GOLD)
 #undef gm_LookupEntityRecordById

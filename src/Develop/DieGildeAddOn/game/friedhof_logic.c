@@ -856,7 +856,7 @@ char* gm_AllocGebaeude(uchar, unsigned short);
 void* gm_AddObjekt(int, unsigned int, int);
 double eval_ObjektPreis2Credits(uint, int);
 int gm_EntityAccumulate(void*);
-void gm_SubObjectNoKill(unsigned int, unsigned int, unsigned int);
+int gm_SubObjectNoKill(int, int, int);
 int gm_RemoveLinkedNodeById(int*, int);
 ushort* sim_StartEntityQueryByType(uchar*);
 int* gm_GetEquippedCombatGear(int);
@@ -2746,9 +2746,6 @@ int gv_RequestRentGrave(int entity, BUILDING_RECORD* graveyard, int slotType, sh
 }
 
 #if !defined(REBREW_SERVER)
-#define gm_SubObjectNoKill ((int (*)(int, int, int)) gm_SubObjectNoKill)
-#endif
-#if !defined(REBREW_SERVER)
 #define gm_AddObjekt ((int (*)(int, int, int)) gm_AddObjekt)
 #endif
 /* ADDRESS: GOLDTL 0x004f25a0 */
@@ -2828,9 +2825,6 @@ int gv_RentGravePlot(char* req)
 }
 #if !defined(REBREW_SERVER)
 #undef gm_AddObjekt
-#endif
-#if !defined(REBREW_SERVER)
-#undef gm_SubObjectNoKill
 #endif
 
 /* ADDRESS: GOLDTL 0x004f2810 */
@@ -2949,13 +2943,7 @@ int AssignProductionSlot(void* req)
 #define g_entity_slot_table ((unsigned int*) (gm_TownTable + 0x54))
 #endif
 #if !defined(REBREW_SERVER)
-#define gm_SubObjectNoKill ((int (*)(int, int, int)) gm_SubObjectNoKill)
-#endif
-#if !defined(REBREW_SERVER)
 #define gm_AddObjekt ((int (*)(int, int, int)) gm_AddObjekt)
-#endif
-#if defined(REBREW_SERVER)
-#define gm_SubObjectNoKill ((int (*)(int, int, int)) gm_SubObjectNoKill)
 #endif
 #if defined(REBREW_SERVER)
 #define gm_AddObjekt ((int (*)(int, int, int)) gm_AddObjekt)
@@ -3024,14 +3012,8 @@ int gv_HireProductionWorker(void* req)
 #if defined(REBREW_SERVER)
 #undef gm_AddObjekt
 #endif
-#if defined(REBREW_SERVER)
-#undef gm_SubObjectNoKill
-#endif
 #if !defined(REBREW_SERVER)
 #undef gm_AddObjekt
-#endif
-#if !defined(REBREW_SERVER)
-#undef gm_SubObjectNoKill
 #endif
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
 #undef g_entity_slot_table
@@ -3041,13 +3023,7 @@ int gv_HireProductionWorker(void* req)
 #define g_entity_slot_table ((unsigned int*) (gm_TownTable + 0x54))
 #endif
 #if !defined(REBREW_SERVER)
-#define gm_SubObjectNoKill ((int (*)(int, int, int)) gm_SubObjectNoKill)
-#endif
-#if !defined(REBREW_SERVER)
 #define gm_AddObjekt ((int (*)(int, int, int)) gm_AddObjekt)
-#endif
-#if defined(REBREW_SERVER)
-#define gm_SubObjectNoKill ((int (*)(int, int, int)) gm_SubObjectNoKill)
 #endif
 #if defined(REBREW_SERVER)
 #define gm_AddObjekt ((int (*)(int, int, int)) gm_AddObjekt)
@@ -3135,14 +3111,8 @@ unsigned int gv_ExtendProductionTime(uint32_t* building)
 #if defined(REBREW_SERVER)
 #undef gm_AddObjekt
 #endif
-#if defined(REBREW_SERVER)
-#undef gm_SubObjectNoKill
-#endif
 #if !defined(REBREW_SERVER)
 #undef gm_AddObjekt
-#endif
-#if !defined(REBREW_SERVER)
-#undef gm_SubObjectNoKill
 #endif
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
 #undef g_entity_slot_table
@@ -3606,13 +3576,7 @@ void gv_SendMoveSlotEntry(
 #define g_entity_slot_table ((unsigned int*) (gm_TownTable + 0x54))
 #endif
 #if !defined(REBREW_SERVER)
-#define gm_SubObjectNoKill ((int (*)(int, int, int)) gm_SubObjectNoKill)
-#endif
-#if !defined(REBREW_SERVER)
 #define gm_AddObjekt ((int (*)(int, int, int)) gm_AddObjekt)
-#endif
-#if defined(REBREW_SERVER)
-#define gm_SubObjectNoKill ((int (*)(int, int, int)) gm_SubObjectNoKill)
 #endif
 #if defined(REBREW_SERVER)
 #define gm_AddObjekt ((int (*)(int, int, int)) gm_AddObjekt)
@@ -3974,14 +3938,8 @@ fail7:
 #if defined(REBREW_SERVER)
 #undef gm_AddObjekt
 #endif
-#if defined(REBREW_SERVER)
-#undef gm_SubObjectNoKill
-#endif
 #if !defined(REBREW_SERVER)
 #undef gm_AddObjekt
-#endif
-#if !defined(REBREW_SERVER)
-#undef gm_SubObjectNoKill
 #endif
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
 #undef g_entity_slot_table

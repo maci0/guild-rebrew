@@ -127,7 +127,7 @@ int d2_GetWindowListItem(int, int, int);
 int main_RunFrameLoop(void*, int);
 void cm_RequestChangeBits(int, int, int, int, int);
 void io_FormatTextBuffer(char*, int, ...);
-void he_PostEntityMessage(int, int, char*, int, int, char*);
+int he_PostEntityMessage(int, int, char*, int, int, char*);
 extern char str_empty[];
 void d2_ShowModalMessageBox(int, int);
 int d2_CheckActionBlocker(ENTITY_RECORD*, int);
@@ -823,9 +823,6 @@ void d2_ShowBlutracheDialog(char* participant)
 #define d2_CheckActionBlocker ((int (*)(void*, int)) d2_CheckActionBlocker)
 #endif
 #if defined(REBREW_GOLD)
-#define he_PostEntityMessage ((int (*)(int, int, char*, unsigned char, int, char*)) he_PostEntityMessage)
-#endif
-#if defined(REBREW_GOLD)
 #define main_RunFrameLoop ((int (*)(void*, unsigned int)) main_RunFrameLoop)
 #endif
 #if !defined(REBREW_GOLD)
@@ -833,9 +830,6 @@ void d2_ShowBlutracheDialog(char* participant)
 #endif
 #if !defined(REBREW_GOLD)
 #define d2_CheckActionBlocker ((int (*)(void*, int)) d2_CheckActionBlocker)
-#endif
-#if !defined(REBREW_GOLD)
-#define he_PostEntityMessage ((int (*)(int, int, char*, int, int, char*)) he_PostEntityMessage)
 #endif
 /* ADDRESS: GOLD 0x005d96f0 */
 /* ADDRESS: GOLDDE 0x005d95a0 */
@@ -929,9 +923,6 @@ void d2_RunEhrerbietungDialog(char* entity)
 	d3_EndCameraAndUiMode();
 }
 #if !defined(REBREW_GOLD)
-#undef he_PostEntityMessage
-#endif
-#if !defined(REBREW_GOLD)
 #undef d2_CheckActionBlocker
 #endif
 #if !defined(REBREW_GOLD)
@@ -939,9 +930,6 @@ void d2_RunEhrerbietungDialog(char* entity)
 #endif
 #if defined(REBREW_GOLD)
 #undef main_RunFrameLoop
-#endif
-#if defined(REBREW_GOLD)
-#undef he_PostEntityMessage
 #endif
 #if defined(REBREW_GOLD)
 #undef d2_CheckActionBlocker
@@ -960,9 +948,6 @@ void d2_RunEhrerbietungDialog(char* entity)
 #define d2_CheckActionBlocker ((int (*)(void*, int)) d2_CheckActionBlocker)
 #endif
 #if defined(REBREW_GOLD)
-#define he_PostEntityMessage ((int (*)(int, int, char*, unsigned char, int, char*)) he_PostEntityMessage)
-#endif
-#if defined(REBREW_GOLD)
 #define main_RunFrameLoop ((int (*)(void*, unsigned int)) main_RunFrameLoop)
 #endif
 #if !defined(REBREW_GOLD)
@@ -970,9 +955,6 @@ void d2_RunEhrerbietungDialog(char* entity)
 #endif
 #if !defined(REBREW_GOLD)
 #define d2_CheckActionBlocker ((int (*)(void*, int)) d2_CheckActionBlocker)
-#endif
-#if !defined(REBREW_GOLD)
-#define he_PostEntityMessage ((int (*)(int, int, char*, int, int, char*)) he_PostEntityMessage)
 #endif
 /* ADDRESS: GOLDTL 0x005e6360 */
 /* ADDRESS: GOLDDETL 0x005c7620 */
@@ -1074,9 +1056,6 @@ void d2_RunEhrerbietungDialog(char* entity)
 	d3_EndCameraAndUiMode();
 }
 #if !defined(REBREW_GOLD)
-#undef he_PostEntityMessage
-#endif
-#if !defined(REBREW_GOLD)
 #undef d2_CheckActionBlocker
 #endif
 #if !defined(REBREW_GOLD)
@@ -1084,9 +1063,6 @@ void d2_RunEhrerbietungDialog(char* entity)
 #endif
 #if defined(REBREW_GOLD)
 #undef main_RunFrameLoop
-#endif
-#if defined(REBREW_GOLD)
-#undef he_PostEntityMessage
 #endif
 #if defined(REBREW_GOLD)
 #undef d2_CheckActionBlocker
