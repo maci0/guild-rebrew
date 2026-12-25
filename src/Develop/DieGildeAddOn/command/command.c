@@ -10961,7 +10961,7 @@ int cm_ExRemoveSpieler(char* x, char* out)
 
 #endif
 
-#if defined(REBREW_SERVER) || defined(REBREW_GOLD)
+#if defined(REBREW_SERVER)
 /* Execution handler: removes/kills a player entity (Spieler) and cleans up its resources. */
 int cm_ExKillSpieler(int cmd)
 {

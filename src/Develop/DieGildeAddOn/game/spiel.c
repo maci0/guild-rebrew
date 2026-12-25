@@ -10633,7 +10633,7 @@ int gm_CanDeleteEntity(unsigned char* p)
 }
 #endif /* !REBREW_SERVER */
 
-#if defined(REBREW_SERVER) || defined(REBREW_GOLD)
+#if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x10016c40 */
 int gm_ChangePlayerIdentityImpl(int from_id, int to_id, int unused)
 {
