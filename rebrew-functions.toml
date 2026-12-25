@@ -231798,13 +231798,14 @@ kind = "FUNCTION"
 ["GOLD.0x004fc920"]
 size = 282
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T04:42:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_UpdateActiveEntities.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:39:52+00:00"
+file = "src/Develop/DieGildeAddOn/game/sim.c"
 name = "gm_UpdateActiveEntities"
 symbol = "_gm_UpdateActiveEntities"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_UpdateActiveEntities.c"
 
 ["GOLD.0x004fc920".verification]
 source_hash = "cceb1fa71f080b6ddf7a316ee32a111c7d831b2dfc407ec8c5ad25bdd8793ead"
@@ -231910,12 +231911,13 @@ updated_by = "test"
 size = 639
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:42:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_ApplyEntityHealthDelta.c"
+updated_at = "2026-12-25T23:39:58+00:00"
+file = "src/Develop/DieGildeAddOn/game/sim.c"
 name = "gm_ApplyEntityHealthDelta"
 symbol = "_gm_ApplyEntityHealthDelta"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_ApplyEntityHealthDelta.c"
 
 ["GOLD.0x004fca40".verification]
 source_hash = "5730d3c0df560359f609082f3f3f180ec1b17daf05c9c82ea753c95c0370465f"
@@ -232008,13 +232010,14 @@ kind = "FUNCTION"
 ["GOLD.0x004fccc0"]
 size = 971
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T06:03:53+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_UpdateEntityPregnancy.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:40:03+00:00"
+file = "src/Develop/DieGildeAddOn/game/sim.c"
 name = "gm_UpdateEntityPregnancy"
 symbol = "_gm_UpdateEntityPregnancy"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_UpdateEntityPregnancy.c"
 
 ["GOLD.0x004fccc0".verification]
 source_hash = "e9cb82b5cec3c482d7145db31296076b7ed6e77ee22965dc68ca75ae42cefd0c"
@@ -232108,12 +232111,13 @@ kind = "FUNCTION"
 size = 134
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:24+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_IsEntityOrphaned.c"
+updated_at = "2026-12-25T23:40:09+00:00"
+file = "src/Develop/DieGildeAddOn/game/sim.c"
 symbol = "_gm_IsEntityOrphaned"
 kind = "FUNCTION"
 name = "gm_IsEntityOrphaned"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_IsEntityOrphaned.c"
 
 ["GOLD.0x004fd090".verification]
 source_hash = "a0f7f5da0ca3eaa4ff0506b0288d92f30313c4f0ec904bf29a8ed89c9337d605"
@@ -232152,13 +232156,14 @@ updated_by = "verify"
 ["GOLD.0x004fd120"]
 size = 1179
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-17T13:52:37+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_MaintainNpcPopulation.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:40:15+00:00"
+file = "src/Develop/DieGildeAddOn/game/sim.c"
 name = "gm_MaintainNpcPopulation"
 symbol = "_gm_MaintainNpcPopulation"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_MaintainNpcPopulation.c"
 
 ["GOLD.0x004fd120".verification]
 source_hash = "421b31c8221a46cea459fe659e5c799b9005ddf966494f0d878b5400c729a791"
@@ -471461,13 +471466,14 @@ measured_at = "2026-12-24T22:16:25+00:00"
 ["GOLDDE.0x004fc920"]
 size = 282
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T07:45:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_UpdateActiveEntities.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:39:52+00:00"
+file = "src/Develop/DieGildeAddOn/game/sim.c"
 name = "gm_UpdateActiveEntities"
 kind = "FUNCTION"
 symbol = "_gm_UpdateActiveEntities"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_UpdateActiveEntities.c"
 
 ["GOLDDE.0x004fc920".verification]
 source_hash = "cceb1fa71f080b6ddf7a316ee32a111c7d831b2dfc407ec8c5ad25bdd8793ead"
@@ -471500,13 +471506,14 @@ updated_by = "test"
 ["GOLDDE.0x004fca40"]
 size = 639
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_ApplyEntityHealthDelta.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:39:58+00:00"
+file = "src/Develop/DieGildeAddOn/game/sim.c"
 name = "gm_ApplyEntityHealthDelta"
 kind = "FUNCTION"
 symbol = "_gm_ApplyEntityHealthDelta"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_ApplyEntityHealthDelta.c"
 
 ["GOLDDE.0x004fca40".verification]
 source_hash = "5730d3c0df560359f609082f3f3f180ec1b17daf05c9c82ea753c95c0370465f"
@@ -471533,13 +471540,14 @@ measured_at = "2026-12-24T22:16:25+00:00"
 ["GOLDDE.0x004fccc0"]
 size = 971
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_UpdateEntityPregnancy.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:40:03+00:00"
+file = "src/Develop/DieGildeAddOn/game/sim.c"
 name = "gm_UpdateEntityPregnancy"
 kind = "FUNCTION"
 symbol = "_gm_UpdateEntityPregnancy"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_UpdateEntityPregnancy.c"
 
 ["GOLDDE.0x004fccc0".verification]
 source_hash = "e9cb82b5cec3c482d7145db31296076b7ed6e77ee22965dc68ca75ae42cefd0c"
@@ -471566,13 +471574,14 @@ measured_at = "2026-12-24T22:16:25+00:00"
 ["GOLDDE.0x004fd090"]
 size = 134
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_IsEntityOrphaned.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:40:09+00:00"
+file = "src/Develop/DieGildeAddOn/game/sim.c"
 name = "gm_IsEntityOrphaned"
 kind = "FUNCTION"
 symbol = "_gm_IsEntityOrphaned"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_IsEntityOrphaned.c"
 
 ["GOLDDE.0x004fd090".verification]
 source_hash = "a0f7f5da0ca3eaa4ff0506b0288d92f30313c4f0ec904bf29a8ed89c9337d605"
@@ -471599,13 +471608,14 @@ measured_at = "2026-12-24T22:16:25+00:00"
 ["GOLDDE.0x004fd120"]
 size = 1179
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_MaintainNpcPopulation.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:40:15+00:00"
+file = "src/Develop/DieGildeAddOn/game/sim.c"
 name = "gm_MaintainNpcPopulation"
 kind = "FUNCTION"
 symbol = "_gm_MaintainNpcPopulation"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_MaintainNpcPopulation.c"
 
 ["GOLDDE.0x004fd120".verification]
 source_hash = "421b31c8221a46cea459fe659e5c799b9005ddf966494f0d878b5400c729a791"
@@ -636799,13 +636809,14 @@ measured_at = "2026-12-24T22:16:41+00:00"
 ["GOLDDETL.0x004eab00"]
 size = 282
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T07:44:18+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_UpdateActiveEntities.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:39:52+00:00"
+file = "src/Develop/DieGildeAddOn/game/sim.c"
 name = "gm_UpdateActiveEntities"
 kind = "FUNCTION"
 symbol = "_gm_UpdateActiveEntities"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_UpdateActiveEntities.c"
 
 ["GOLDDETL.0x004eab00".verification]
 source_hash = "cceb1fa71f080b6ddf7a316ee32a111c7d831b2dfc407ec8c5ad25bdd8793ead"
@@ -636845,12 +636856,13 @@ updated_by = "test"
 size = 639
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:42:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_ApplyEntityHealthDelta.c"
+updated_at = "2026-12-25T23:39:58+00:00"
+file = "src/Develop/DieGildeAddOn/game/sim.c"
 name = "gm_ApplyEntityHealthDelta"
 kind = "FUNCTION"
 symbol = "_gm_ApplyEntityHealthDelta"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_ApplyEntityHealthDelta.c"
 
 ["GOLDDETL.0x004eac20".verification]
 source_hash = "5730d3c0df560359f609082f3f3f180ec1b17daf05c9c82ea753c95c0370465f"
@@ -636877,13 +636889,14 @@ measured_at = "2026-12-24T22:16:41+00:00"
 ["GOLDDETL.0x004eaea0"]
 size = 971
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-29T14:26:24+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_UpdateEntityPregnancy.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:40:03+00:00"
+file = "src/Develop/DieGildeAddOn/game/sim.c"
 name = "gm_UpdateEntityPregnancy"
 kind = "FUNCTION"
 symbol = "_gm_UpdateEntityPregnancy"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_UpdateEntityPregnancy.c"
 
 ["GOLDDETL.0x004eaea0".verification]
 source_hash = "e9cb82b5cec3c482d7145db31296076b7ed6e77ee22965dc68ca75ae42cefd0c"
@@ -636928,13 +636941,14 @@ updated_by = "test"
 ["GOLDDETL.0x004eb270"]
 size = 134
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_IsEntityOrphaned.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:40:09+00:00"
+file = "src/Develop/DieGildeAddOn/game/sim.c"
 name = "gm_IsEntityOrphaned"
 kind = "FUNCTION"
 symbol = "_gm_IsEntityOrphaned"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_IsEntityOrphaned.c"
 
 ["GOLDDETL.0x004eb270".verification]
 source_hash = "a0f7f5da0ca3eaa4ff0506b0288d92f30313c4f0ec904bf29a8ed89c9337d605"
@@ -636961,13 +636975,14 @@ measured_at = "2026-12-24T22:16:41+00:00"
 ["GOLDDETL.0x004eb300"]
 size = 1179
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-17T14:34:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_MaintainNpcPopulation.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:40:15+00:00"
+file = "src/Develop/DieGildeAddOn/game/sim.c"
 name = "gm_MaintainNpcPopulation"
 kind = "FUNCTION"
 symbol = "_gm_MaintainNpcPopulation"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_MaintainNpcPopulation.c"
 
 ["GOLDDETL.0x004eb300".verification]
 source_hash = "421b31c8221a46cea459fe659e5c799b9005ddf966494f0d878b5400c729a791"
@@ -882420,13 +882435,14 @@ measured_at = "2026-12-24T22:15:08+00:00"
 ["GOLDTL.0x004ff0f0"]
 size = 282
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T05:07:12+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_UpdateActiveEntities.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:39:52+00:00"
+file = "src/Develop/DieGildeAddOn/game/sim.c"
 symbol = "_gm_UpdateActiveEntities"
 name = "gm_UpdateActiveEntities"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_UpdateActiveEntities.c"
 
 ["GOLDTL.0x004ff0f0".verification]
 source_hash = "cceb1fa71f080b6ddf7a316ee32a111c7d831b2dfc407ec8c5ad25bdd8793ead"
@@ -882484,12 +882500,13 @@ updated_by = "test"
 size = 639
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:42:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_ApplyEntityHealthDelta.c"
+updated_at = "2026-12-25T23:39:58+00:00"
+file = "src/Develop/DieGildeAddOn/game/sim.c"
 symbol = "_gm_ApplyEntityHealthDelta"
 kind = "FUNCTION"
 name = "gm_ApplyEntityHealthDelta"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_ApplyEntityHealthDelta.c"
 
 ["GOLDTL.0x004ff210".verification]
 source_hash = "5730d3c0df560359f609082f3f3f180ec1b17daf05c9c82ea753c95c0370465f"
@@ -882516,13 +882533,14 @@ measured_at = "2026-12-24T22:15:08+00:00"
 ["GOLDTL.0x004ff490"]
 size = 971
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-29T14:39:15+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_UpdateEntityPregnancy.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:40:03+00:00"
+file = "src/Develop/DieGildeAddOn/game/sim.c"
 symbol = "_gm_UpdateEntityPregnancy"
 name = "gm_UpdateEntityPregnancy"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_UpdateEntityPregnancy.c"
 
 ["GOLDTL.0x004ff490".verification]
 source_hash = "e9cb82b5cec3c482d7145db31296076b7ed6e77ee22965dc68ca75ae42cefd0c"
@@ -882580,12 +882598,13 @@ updated_by = "test"
 size = 134
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_IsEntityOrphaned.c"
+updated_at = "2026-12-25T23:40:09+00:00"
+file = "src/Develop/DieGildeAddOn/game/sim.c"
 symbol = "_gm_IsEntityOrphaned"
 kind = "FUNCTION"
 name = "gm_IsEntityOrphaned"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_IsEntityOrphaned.c"
 
 ["GOLDTL.0x004ff860".verification]
 source_hash = "a0f7f5da0ca3eaa4ff0506b0288d92f30313c4f0ec904bf29a8ed89c9337d605"
@@ -882612,13 +882631,14 @@ measured_at = "2026-12-24T22:15:08+00:00"
 ["GOLDTL.0x004ff8f0"]
 size = 1179
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-17T14:02:09+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_MaintainNpcPopulation.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:40:15+00:00"
+file = "src/Develop/DieGildeAddOn/game/sim.c"
 symbol = "_gm_MaintainNpcPopulation"
 name = "gm_MaintainNpcPopulation"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_MaintainNpcPopulation.c"
 
 ["GOLDTL.0x004ff8f0".verification]
 source_hash = "421b31c8221a46cea459fe659e5c799b9005ddf966494f0d878b5400c729a791"

@@ -3,6 +3,7 @@
 #include "rebrew_globals.h"
 #include "rebrew_types.h"
 #if !defined(REBREW_SERVER)
+#include "Develop/DieGildeAddOn/command/cm_cutscene_packet_07.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/aemter.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
@@ -3563,7 +3564,7 @@ extern char str_empty[];
 
 int gm_CanDeleteEntity(char*);
 int gm_DecayServantHealth(char*);
-void cm_AppendCommandSyncField(int, int, char*, void*);
+int cm_AppendCommandSyncField(unsigned char, unsigned char, short, char*);
 void cm_RequestChangeAttribute(void);
 void cm_RequestChangeBits(int, int, int, int, int);
 void gm_UpdateEntityPregnancy(char*);
@@ -3602,7 +3603,7 @@ double gm_AgeAndUpdateEntity(char* entity)
 		if (check_or_tech_effect == 1) {
 			c = 0;
 			cm_BeginPacketFieldDelta(entity, *(int*) (entity + 4));
-			cm_AppendCommandSyncField(1, 1, (char*) ((int) entity + (8 - (int) cm_PacketDeltaBase)), &c);
+			cm_AppendCommandSyncField(1, 1, (short) ((int) entity + (8 - (int) cm_PacketDeltaBase)), &c);
 			cm_SendSetAttribute();
 			memset(msg, 0, sizeof(msg));
 			msg[4] = 0x72;
@@ -3726,7 +3727,7 @@ double gm_AgeAndUpdateEntity(char* entity)
 		if (updated_health <= 0.0f) {
 			c = 0;
 			cm_BeginPacketFieldDelta(entity, *(int*) (entity + 4));
-			cm_AppendCommandSyncField(1, 1, (char*) ((int) entity + (8 - (int) cm_PacketDeltaBase)), &c);
+			cm_AppendCommandSyncField(1, 1, (short) ((int) entity + (8 - (int) cm_PacketDeltaBase)), &c);
 			cm_SendSetAttribute();
 			gm_QueuedCommandCount += 1;
 			memset(msg, 0, sizeof(msg));
@@ -3799,7 +3800,7 @@ double gm_AgeAndUpdateEntity(char* entity)
 			return updated_health;
 		}
 		cm_BeginPacketFieldDelta(entity, *(int*) (entity + 4));
-		cm_AppendCommandSyncField(1, 1, (char*) ((int) entity + (8 - (int) cm_PacketDeltaBase)), &c);
+		cm_AppendCommandSyncField(1, 1, (short) ((int) entity + (8 - (int) cm_PacketDeltaBase)), &c);
 		cm_SendSetAttribute();
 		gm_QueuedCommandCount += 1;
 		memset(msg, 0, sizeof(msg));
@@ -3946,7 +3947,97 @@ int gm_EstimateEntityDeathAge(char* p)
  * function calls it, so /OPT:REF discards it; its absolute fixups still count
  * toward LINK's .reloc reservation. */
 #if defined(REBREW_SERVERDE)
-#include "gm_ApplyEntityHealthDelta.c"
+#include "Develop/DieGildeAddOn/command/client_packet_builder.h"
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
+#include "Develop/client_types.h"
+void* memset(void*, int, unsigned int);
+#pragma intrinsic(memset)
+
+/* SIZE 0x21c */
+typedef struct {
+	unsigned short id;
+	unsigned char kind;
+	char pad3;
+	int h;
+	unsigned char alive;
+	char pad9;
+	unsigned short age;
+	char padc[4];
+	float lo;
+	char pad14[8];
+	float hi;
+	float span;
+	int bonus;
+	char pad28[0x21c - 0x28];
+} HEALTH_DELTA_ENTITY_VIEW;
+
+int cm_AppendCommandSyncField(unsigned char type, unsigned char count, short id, char* data);
+void cm_SendCopyEntityData(char* msg);
+void cm_AppendPacketFieldValue(int, int, int, int*);
+void cm_RequestChangeAttribute(void);
+void cm_RequestChangeFloat(int entity_id, int offset, float delta);
+
+float gm_ApplyEntityHealthDelta(unsigned short id, int delta)
+{
+	char dead;
+	float res;
+	char msg[0xf8];
+	HEALTH_DELTA_ENTITY_VIEW* e;
+
+	e = &((HEALTH_DELTA_ENTITY_VIEW*) g_slot_table)[id];
+	if (e->id == 0xffff || e->kind == 10 || e->alive == 0) {
+		return -1.0f;
+	}
+	if (e->kind != 0x14) {
+		res = (e->age <= e->span ? (e->hi - e->lo) / e->span * e->age + e->lo : e->hi) + ((float) e->bonus + delta);
+		res = (res > 0.0 ? res : 0.0);
+		if (res <= 0.0) {
+			dead = 0;
+			cm_BeginPacketFieldDelta((char*) e, e->h);
+			cm_AppendCommandSyncField(1, 1, ((char*) e - cm_PacketDeltaBase + 8), &dead);
+			cm_SendSetAttribute();
+			memset(msg, 0, sizeof(msg));
+			msg[4] = 0x72;
+			((HE_MESSAGE_HEADER*) msg)->f_8.s32 = e->h;
+			((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
+			msg[0x36] = 2;
+			*(pos14_7f4c00*) (msg + 0x28) = (*(pos14_7f4c00*) &gm_CurrentYear);
+			*(int*) (msg + 0x58) = e->h;
+			cm_SendCopyEntityData(msg);
+			return 0.0f;
+		}
+		cm_BeginPacketFieldDelta((char*) e, e->h);
+		cm_AppendPacketFieldValue(4, 1, 0x24, &delta);
+		cm_RequestChangeAttribute();
+		return res;
+	}
+	{
+		float d;
+
+		d = delta;
+		res = e->hi;
+		res += d;
+		if (res <= 0.0) {
+			dead = 0;
+			cm_BeginPacketFieldDelta((char*) e, e->h);
+			cm_AppendCommandSyncField(1, 1, ((char*) e - cm_PacketDeltaBase + 8), &dead);
+			cm_SendSetAttribute();
+			memset(msg, 0, sizeof(msg));
+			msg[4] = 0x72;
+			((HE_MESSAGE_HEADER*) msg)->f_8.s32 = e->h;
+			((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
+			msg[0x36] = 2;
+			*(pos14_7f4c00*) (msg + 0x28) = (*(pos14_7f4c00*) &gm_CurrentYear);
+			*(int*) (msg + 0x58) = e->h;
+			cm_SendCopyEntityData(msg);
+			return 0.0f;
+		}
+		cm_RequestChangeFloat(e->h, 0x1c, d);
+		return res;
+	}
+}
 #endif
 
 #if !defined(REBREW_SERVER)
@@ -4096,6 +4187,574 @@ int sim_IsUnrelated(unsigned char* entity)
 		}
 	}
 	return 1;
+}
+#endif
+
+#if !defined(REBREW_SERVER)
+/* --- gm_UpdateActiveEntities.c --- */
+#pragma pack(2)
+typedef struct {
+	unsigned char kind;
+	char pad1[1];
+	int id;
+	unsigned char active;
+	unsigned char b7;
+	unsigned short value;
+	char pad10[0x1e - 0xa];
+	float pos;
+	char pad22[0x182 - 0x22];
+	int flag;
+	char pad186[0x21c - 0x186];
+} ENTITY_UPDATE_SLOT;
+#pragma pack()
+
+void gm_MaintainNpcPopulation(void);
+
+/* ADDRESS: GOLDTL 0x004ff0f0 */
+/* ADDRESS: GOLDDETL 0x004eab00 */
+/* ADDRESS: GOLDDE 0x004fc920 */
+/* ADDRESS: GOLD 0x004fc920 */
+void gm_UpdateActiveEntities(void)
+{
+	unsigned char* kind;
+	int i;
+	int v;
+
+	gm_QueuedCommandCount = 0;
+	for (i = 0; i < 768; i++) {
+		if (gm_QueuedCommandCount > 0x40) {
+			cm_StepCommandQueue();
+			gm_QueuedCommandCount = 0;
+		}
+		kind = &((ENTITY_UPDATE_SLOT*) gm_SlotTableKindView)[i].kind;
+		if (*kind == 0x12) {
+			v = 8;
+			cm_BeginPacketFieldDelta((char*) kind - 2, ((ENTITY_UPDATE_SLOT*) gm_SlotTableKindView)[i].id);
+			cm_AppendPacketFieldDelta(1, 1, 2, (char*) &v);
+			cm_RequestChangeAttribute();
+			++gm_QueuedCommandCount;
+		}
+	}
+	for (i = 0; i < 768; i++) {
+		if (gm_QueuedCommandCount > 0x40) {
+			cm_StepCommandQueue();
+			gm_QueuedCommandCount = 0;
+		}
+		if ((((ENTITY_UPDATE_SLOT*) gm_SlotTableKindView)[i].kind < 10 ||
+			 ((ENTITY_UPDATE_SLOT*) gm_SlotTableKindView)[i].kind == 0x14) &&
+			((ENTITY_UPDATE_SLOT*) gm_SlotTableKindView)[i].active != 0) {
+			gm_AgeAndUpdateEntity((char*) &((ENTITY_UPDATE_SLOT*) gm_SlotTableKindView)[i] - 2);
+			v = ((ENTITY_UPDATE_SLOT*) gm_SlotTableKindView)[i].value;
+			if ((float) v == ((ENTITY_UPDATE_SLOT*) gm_SlotTableKindView)[i].pos - 1.0f &&
+				((ENTITY_UPDATE_SLOT*) gm_SlotTableKindView)[i].flag != 0) {
+				if (((ENTITY_UPDATE_SLOT*) gm_SlotTableKindView)[i].b7 == 0) {
+					cm_SendSwapEntityModel(((ENTITY_UPDATE_SLOT*) gm_SlotTableKindView)[i].id, "stallbursche_MANN");
+				}
+				else {
+					cm_SendSwapEntityModel(((ENTITY_UPDATE_SLOT*) gm_SlotTableKindView)[i].id, "magd_FRAU");
+				}
+				++gm_QueuedCommandCount;
+			}
+		}
+	}
+	gm_MaintainNpcPopulation();
+	gm_QueuedCommandCount = 0;
+}
+
+/* --- gm_ApplyEntityHealthDelta.c --- */
+/* SIZE 0x21c */
+typedef struct {
+	unsigned short id;
+	unsigned char kind;
+	char pad3;
+	int h;
+	unsigned char alive;
+	char pad9;
+	unsigned short age;
+	char padc[4];
+	float lo;
+	char pad14[8];
+	float hi;
+	float span;
+	int bonus;
+	char pad28[0x21c - 0x28];
+} HEALTH_DELTA_ENTITY_VIEW;
+
+void cm_AppendPacketFieldValue(int, int, int, int*);
+
+/* ADDRESS: GOLDTL 0x004ff210 */
+/* ADDRESS: GOLDDETL 0x004eac20 */
+/* ADDRESS: GOLDDE 0x004fca40 */
+/* ADDRESS: GOLD 0x004fca40 */
+float gm_ApplyEntityHealthDelta(unsigned short id, int delta)
+{
+	char dead;
+	float res;
+	char msg[0xf8];
+	HEALTH_DELTA_ENTITY_VIEW* e;
+
+	e = &((HEALTH_DELTA_ENTITY_VIEW*) gm_EntitySlotTable)[id];
+	if (e->id == 0xffff || e->kind == 10 || e->alive == 0) {
+		return -1.0f;
+	}
+	if (e->kind != 0x14) {
+		res = (e->age <= e->span ? (e->hi - e->lo) / e->span * e->age + e->lo : e->hi) + ((float) e->bonus + delta);
+		res = (res > 0.0 ? res : 0.0);
+		if (res <= 0.0) {
+			dead = 0;
+			cm_BeginPacketFieldDelta((char*) e, e->h);
+			cm_AppendCommandSyncField(1, 1, (short) ((char*) e - cm_PacketDeltaBase + 8), &dead);
+			cm_SendSetAttribute();
+			memset(msg, 0, sizeof(msg));
+			msg[4] = 0x72;
+			((HE_MESSAGE_HEADER*) msg)->f_8.s32 = e->h;
+			((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
+			msg[0x36] = 2;
+			*(pos14_7f4c00*) (msg + 0x28) = gm_GameTime;
+			*(int*) (msg + 0x58) = e->h;
+			cm_SendCopyEntityData(msg);
+			return 0.0f;
+		}
+		cm_BeginPacketFieldDelta((char*) e, e->h);
+		cm_AppendPacketFieldValue(4, 1, 0x24, &delta);
+		cm_RequestChangeAttribute();
+		return res;
+	}
+	{
+		float d;
+
+		d = delta;
+		res = e->hi;
+		res += d;
+		if (res <= 0.0) {
+			dead = 0;
+			cm_BeginPacketFieldDelta((char*) e, e->h);
+			cm_AppendCommandSyncField(1, 1, (short) ((char*) e - cm_PacketDeltaBase + 8), &dead);
+			cm_SendSetAttribute();
+			memset(msg, 0, sizeof(msg));
+			msg[4] = 0x72;
+			((HE_MESSAGE_HEADER*) msg)->f_8.s32 = e->h;
+			((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
+			msg[0x36] = 2;
+			*(pos14_7f4c00*) (msg + 0x28) = gm_GameTime;
+			*(int*) (msg + 0x58) = e->h;
+			cm_SendCopyEntityData(msg);
+			return 0.0f;
+		}
+		cm_RequestChangeFloat(e->h, 0x1c, d);
+		return res;
+	}
+}
+
+/* --- gm_UpdateEntityPregnancy.c --- */
+int cm_RequestAllocSpieler(char, int, int, short, int, char, char, char);
+int cm_GetCommandResult(int);
+
+/* ADDRESS: GOLDTL 0x004ff490 */
+/* ADDRESS: GOLDDETL 0x004eaea0 */
+/* ADDRESS: GOLDDE 0x004fccc0 */
+/* ADDRESS: GOLD 0x004fccc0 */
+void gm_UpdateEntityPregnancy(char* entity)
+{
+	ENTITY_SLOT* ent;
+	char* other;
+	char* p;
+	ENTITY_SLOT* e;
+	int id;
+	int handle;
+	int count;
+	int i;
+	int extra;
+	GAME_TIMESTAMP t;
+
+	char pkt[0x114];
+	float f;
+
+	if ((unsigned char) entity[2] >= 10) {
+		return;
+	}
+	if (entity[8] == 0) {
+		return;
+	}
+	if (entity[9] != 1) {
+		return;
+	}
+	if ((unsigned char) entity[0x1b1] > 0) {
+		return;
+	}
+	if ((*(unsigned int*) (entity + 0x1c8)) & 0x40000) {
+		return;
+	}
+
+	ent = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(unsigned int*) (entity + 0x5c));
+	if (*(float*) (entity + 0x7c) > 1.0f) {
+		cm_RequestChangeFloat(
+			*(unsigned int*) (entity + 4),
+			0x7c,
+			gm_RandomFloat01() * -0.5f - *(float*) (entity + 0x7c)
+		);
+		gm_QueuedCommandCount++;
+		if (ent == 0) {
+			return;
+		}
+
+		t = *(GAME_TIMESTAMP*) &gm_GameTime;
+		extra = 2;
+		gm_AddTime((Time14*) &t, 8, 0, 0);
+
+		other = 0;
+		t.hour = gm_RandomMod(4) + 8;
+		t.minute = 0;
+		handle = *(int*) (entity + 0x170);
+		if (handle != 0) {
+			id = *(int*) (handle + 1);
+		}
+		else {
+			id = -1;
+		}
+		if (ent->entity_state.c == 6 || ent->entity_state.c == 7) {
+			count = 0;
+			p = ((char*) ent) + 0x68;
+			for (i = 0; i < 4; i++) {
+				if (*(int*) p != -1) {
+					count++;
+				}
+				p += 4;
+			}
+			if (count == 0) {
+				extra = (unsigned char) ent->gender.c;
+			}
+			if (ent->current_building.s32 != 0) {
+				id = *(int*) (ent->current_building.s32 + 1);
+			}
+			else if (handle != 0) {
+				id = *(int*) (handle + 1);
+			}
+			else {
+				id = -1;
+			}
+			other = (char*) ent;
+		}
+		else if (entity[2] == 6 || entity[2] == 7) {
+			count = 0;
+			p = entity + 0x68;
+			for (i = 0; i < 4; i++) {
+				if (*(int*) p != -1) {
+					count++;
+				}
+				p += 4;
+			}
+			if (count == 0) {
+				extra = (unsigned char) entity[9];
+			}
+			if (handle != 0) {
+				id = *(int*) (handle + 1);
+			}
+			else if (ent->current_building.s32 != 0) {
+				id = *(int*) (ent->current_building.s32 + 1);
+			}
+			else {
+				id = -1;
+			}
+			other = entity;
+		}
+
+		id = cm_RequestAllocSpieler(8, ent->entity_id.s32, *(int*) (entity + 4), 0, id, 0, 0, extra);
+		while (cm_GetCommandStatus(id) == 0) {
+			cm_StepCommandQueue();
+		}
+		if (cm_GetCommandStatus(id) == 2) {
+			return;
+		}
+		handle = cm_GetCommandResult(id);
+		if (other != 0) {
+			int mode;
+
+			mode = 0x12;
+			memset(pkt, 0, 0x114);
+			id = ((ENTITY_SLOT*) other)->entity_id.s32;
+			((CM_CUTSCENE_PACKET_07*) pkt)->f_18 = t.unit_0;
+			((CM_CUTSCENE_PACKET_07*) pkt)->game_time_hour = *(int*) ((char*) &t + 4);
+			((CM_CUTSCENE_PACKET_07*) pkt)->f_c = id;
+			((CM_CUTSCENE_PACKET_07*) pkt)->f_34 = id;
+			id = *(int*) (handle + 4);
+			((CM_CUTSCENE_PACKET_07*) pkt)->game_time_slice_dword = *(int*) ((char*) &t + 8);
+			pkt[8] = 7;
+			pkt[0x26] = 0xa0;
+			((CM_CUTSCENE_PACKET_07*) pkt)->f_14 = -1;
+			pkt[0x30] = 2;
+			((CM_CUTSCENE_PACKET_07*) pkt)->f_38 = id;
+			((CM_CUTSCENE_PACKET_07*) pkt)->game_time_tail_word.u16 = *(unsigned short*) ((char*) &t + 12);
+			cm_BeginPacketFieldDelta((void*) handle, id);
+			cm_AppendPacketFieldDelta(1, 1, 2, &mode);
+			cm_RequestChangeAttribute();
+			cm_EnqueueStagedPacket(pkt);
+			gm_QueuedCommandCount++;
+			return;
+		}
+	}
+
+	if (ent != 0 && ent->health.c != 0 && *(unsigned short*) (entity + 0xa) <= 0x26) {
+		count = 0;
+		for (i = 3, p = entity + 0x68; i < 8; i++, p += 4) {
+			if (*(int*) p != -1) {
+				e = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) p);
+				if (e->entity_state.c == 6 || e->entity_state.c == 7 || e->entity_state.c == 5) {
+					return;
+				}
+				if (e->entity_state.c != 0xf) {
+					count++;
+				}
+			}
+		}
+		if (count == 4) {
+			return;
+		}
+		if (ent->entity_state.c == 6 || ent->entity_state.c == 7) {
+			extra = 0;
+			for (i = 3, p = ((char*) ent) + 0x68; i < 8; i++, p += 4) {
+				if (*(int*) p != -1) {
+					e = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) p);
+					if (e->entity_state.c == 6 || e->entity_state.c == 7 || e->entity_state.c == 5) {
+						return;
+					}
+					if (e->entity_state.c != 0xf) {
+						extra++;
+					}
+				}
+			}
+			if (extra == 5) {
+				return;
+			}
+		}
+		f = (gm_RandomFloat01() + 1.0f) * gm_PregnancyAgeWeights[count];
+		cm_RequestChangeFloat(*(unsigned int*) (entity + 4), 0x7c, f);
+		gm_QueuedCommandCount++;
+		return;
+	}
+}
+
+/* --- gm_IsEntityOrphaned.c --- */
+typedef struct {
+	unsigned short id;
+	unsigned char x2;
+	char pad3;
+	int x4;
+	char pad8[0x54];
+	int x5c;
+	int x60;
+	int x64;
+	int x68[5];
+	char pad7c[0x1a0];
+} Ent21c;
+/* SIZE 0x21c */
+
+/* ADDRESS: GOLDTL 0x004ff860 */
+/* ADDRESS: GOLDDETL 0x004eb270 */
+/* ADDRESS: GOLDDE 0x004fd090 */
+/* ADDRESS: GOLD 0x004fd090 */
+int gm_IsEntityOrphaned(unsigned char* p)
+{
+	int id;
+	int i;
+	int j;
+	int found;
+	int cnt;
+
+	if (p[2] == 6 || p[2] == 7) {
+		return 0;
+	}
+	id = *(int*) (p + 4);
+	for (i = 0; i < 768; i++) {
+		found = 0;
+		cnt = 0;
+		if (((Ent21c*) gm_EntitySlotTable)[i].x4 != id &&
+			(((Ent21c*) gm_EntitySlotTable)[i].x2 == 6 || ((Ent21c*) gm_EntitySlotTable)[i].x2 == 7)) {
+			if (((Ent21c*) gm_EntitySlotTable)[i].x5c == id || ((Ent21c*) gm_EntitySlotTable)[i].x60 == id ||
+				((Ent21c*) gm_EntitySlotTable)[i].x64 == id) {
+				return 0;
+			}
+			for (j = 0; j < 5; j++) {
+				if (((Ent21c*) gm_EntitySlotTable)[i].x68[j] == id) {
+					found |= 1;
+					cnt++;
+				}
+				else if (((Ent21c*) gm_EntitySlotTable)[i].x68[j] != -1) {
+					cnt++;
+				}
+			}
+			if (found && cnt < 5) {
+				return 0;
+			}
+		}
+	}
+	return 1;
+}
+
+/* --- gm_MaintainNpcPopulation.c --- */
+extern unsigned char g_7f4ca0[];
+extern unsigned char g_85a0a0[];
+extern unsigned char g_85a0a2[];
+extern unsigned char g_773d75;
+
+int gm_GetRangeStatId(int, int);
+int gm_IsNpcEntityState(char*);
+
+/* ADDRESS: GOLDTL 0x004ff8f0 */
+/* ADDRESS: GOLDDETL 0x004eb300 */
+/* ADDRESS: GOLDDE 0x004fd120 */
+/* ADDRESS: GOLD 0x004fd120 */
+void gm_MaintainNpcPopulation(void)
+{
+	unsigned char* s;
+	int p;
+	int q;
+	unsigned char* e;
+	unsigned char fifteen;
+	int active;
+	int count;
+	int top;
+	int passes;
+	int handle;
+	int val;
+	int pair[2];
+	int i;
+
+	count = 0;
+	top = 0;
+	active = 0;
+	s = g_7f4ca0;
+	do {
+		if (*(unsigned short*) s != 0xffff && s[8]) {
+			active++;
+		}
+		s += 0x21c;
+	} while ((int) s < (int) g_85a0a0);
+	s = g_7f4ca0 + 2;
+	do {
+		e = s - 2;
+		if (*(unsigned short*) e == 0xffff || !e[8] || e[2] != 3) {
+			goto cont2;
+		}
+		if (*(unsigned short*) (e + 10) < ((gm_RandomMod(4) & 0xffff) + 0x2c) && (float) active < 0x300 * 0.85f) {
+			goto cont2;
+		}
+		if (!e[0x166] && !e[0x168] && !e[0x169] && gm_IsEntityOrphaned(e)) {
+			val = (-(*(float*) (e + 0x1c) + 1.0f));
+			gm_ApplyEntityHealthDelta(*(unsigned short*) e, val);
+			active--;
+		}
+	cont2:
+		s += 0x21c;
+	} while ((int) s < (int) g_85a0a2);
+	fifteen = 0x0f;
+	s = g_7f4ca0 + 2;
+	do {
+		e = s - 2;
+		if (*(unsigned short*) e == 0xffff || e[8] <= 1) {
+			goto cont3;
+		}
+		if ((float) active > 0x300 * 0.85f) {
+			if (e[2] == 8) {
+				p = (int) gm_LookupEntityRecordById(*(int*) (e + 0x60));
+				q = (int) gm_LookupEntityRecordById(*(int*) (e + 0x64));
+				if ((!p || *(unsigned char*) ((char*) p + 2) == fifteen) &&
+					(!q || *(unsigned char*) ((char*) q + 2) == fifteen)) {
+					if (gm_IsEntityOrphaned(e)) {
+						val = (-(*(float*) (e + 0x1c) + 1.0f));
+						gm_ApplyEntityHealthDelta(*(unsigned short*) e, val);
+						active--;
+					}
+					goto cont3;
+				}
+			}
+		}
+		if (e[2] == 8 && !((int (*)(short)) gm_CheckEntityAgeLimit)(*(short*) e)) {
+			p = (int) gm_LookupEntityRecordById(*(int*) (e + 0x60));
+			q = (int) gm_LookupEntityRecordById(*(int*) (e + 0x64));
+			if ((p && *(unsigned char*) ((char*) p + 2) != fifteen) ||
+				(q && *(unsigned char*) ((char*) q + 2) != fifteen)) {
+				goto cont3;
+			}
+			pair[1] = 3;
+			pair[0] = 2;
+			cm_BeginPacketFieldDelta((char*) e, *(int*) (e + 4));
+			p = (int) (s - 2);
+			cm_AppendCommandSyncField(1, 1, (short) (p - (int) cm_PacketDeltaBase + 2), (char*) &pair[1]);
+			if (e[0xd] < 2) {
+				cm_AppendCommandSyncField(1, 1, (short) (p - (int) cm_PacketDeltaBase + 0xd), (char*) &pair[0]);
+			}
+			cm_SendSetAttribute();
+			cm_RequestTransferCurrencyNoKill(
+				*(int*) (e + 4),
+				-1,
+				g_773d75,
+				((gm_RandomMod(0x800) & 0xffff) + 0x800) * pair[0] * 0x20
+			);
+			count++;
+			goto cont3;
+		}
+		if (gm_IsNpcEntityState((char*) e)) {
+			count++;
+			if (*(int*) (e + 0x1f0)) {
+				top++;
+			}
+		}
+	cont3:
+		s += 0x21c;
+	} while ((int) s < (int) g_85a0a2);
+	if (top < 6 && !(unsigned short) gm_RandomMod(4)) {
+		handle = cm_RequestAllocSpieler(0x10, -1, -1, gm_RandomMod(4) + 0x10, -1, 0, 0, 0);
+		while (handle != -1 && !cm_GetCommandStatus(handle)) {
+			cm_StepCommandQueue();
+		}
+		if (cm_GetCommandStatus(handle) == 1) {
+			count++;
+			handle = cm_GetCommandResult(handle);
+			val = ((gm_RandomMod(0x2000) & 0xffff) + 10000) * 0x40;
+			cm_RequestTransferCurrencyNoKill(*(int*) (handle + 4), -1, g_773d75, val);
+		}
+	}
+	if (!((float) active > 0x300 * 0.85f)) {
+		if (count < 30) {
+			val = (0x28 - count) / 2;
+		}
+		else if (count < 0x28) {
+			val = (gm_RandomMod(2) & 0xffff) + 1;
+		}
+		else {
+			val = 0;
+		}
+		for (i = 0; i < val; i++) {
+			handle = cm_RequestAllocSpieler(
+				3,
+				-1,
+				-1,
+				0x14,
+				-1,
+				gm_GetRangeStatId((gm_RandomMod(0xc) & 0xffff) + 1, (gm_RandomMod(2) & 0xffff) + 1),
+				0,
+				2
+			);
+			while (handle != -1 && !cm_GetCommandStatus(handle)) {
+				cm_StepCommandQueue();
+			}
+			if (cm_GetCommandStatus(handle) == 1) {
+				pair[1] = (gm_RandomMod(0xc) & 0xffff) + 10;
+				handle = cm_GetCommandResult(handle);
+				passes = gm_RandomMod(0x400);
+				cm_RequestTransferCurrencyNoKill(
+					*(int*) (handle + 4),
+					-1,
+					g_773d75,
+					((passes & 0xffff) + 0x400) * 0x40
+				);
+				cm_BeginPacketFieldDelta((char*) handle, *(int*) (handle + 4));
+				cm_AppendCommandSyncField(1, 1, (short) (handle - (int) cm_PacketDeltaBase + 0x167), (char*) &pair[1]);
+				cm_SendSetAttribute();
+			}
+		}
+	}
 }
 #endif
 
