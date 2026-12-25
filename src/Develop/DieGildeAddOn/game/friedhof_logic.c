@@ -2259,9 +2259,6 @@ int gv_AllocGraveyardField(unsigned char* field)
 }
 
 #if defined(REBREW_SERVER)
-#if !defined(REBREW_SERVER)
-#define d3sm_Destroy ((void (*)(int*)) d3sm_Destroy)
-#endif
 /* Upgrades a graveyard field to the next maturity level: allocates a new field slot via
  * gv_AllocGraveyardField, copies the worker data across, then frees the old allocation. Returns the
  * new field data pointer.
@@ -2441,9 +2438,6 @@ int gv_UpgradeField(unsigned char* field)
 fail:
 	return 0;
 }
-#if !defined(REBREW_SERVER)
-#undef d3sm_Destroy
-#endif
 
 #endif
 
@@ -4969,12 +4963,8 @@ float gv_CalcSeanceBonus(char* p)
 #endif
 
 #if defined(REBREW_SERVER)
-#if defined(REBREW_SERVER)
 #define lpGebaeudePROT g_entity_type_table
-#endif
-#if defined(REBREW_SERVER)
 #define gm_EntitySlotTable ((char*) g_slot_table)
-#endif
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
@@ -5025,12 +5015,8 @@ int gv_CanHireGraveyardWorker(unsigned char* building, int* count)
 	}
 	return workerCount < cap;
 }
-#if defined(REBREW_SERVER)
 #undef gm_EntitySlotTable
-#endif
-#if defined(REBREW_SERVER)
 #undef lpGebaeudePROT
-#endif
 
 #endif
 

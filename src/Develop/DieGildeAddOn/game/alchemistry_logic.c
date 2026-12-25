@@ -1118,9 +1118,7 @@ int ahm_CalcRecipeScore(ALCHEMY_DRAW_SLOT* draw_slot)
 	return (int) (recipe_bonus_score + essence_square_sum * 500.0f) << 5;
 }
 
-#if !defined(REBREW_SERVER)
 #define ahm_GetWorkshopOwner ((char* (*)(char*) ) ahm_GetWorkshopOwner)
-#endif
 /* ADDRESS: GOLDTL 0x004ee160 */
 /* ADDRESS: GOLD 0x004ec3d0 */
 /* ADDRESS: GOLDDETL 0x004da5a0 */
@@ -1161,9 +1159,7 @@ int ahm_CalcWorkshopOutputScore(char* building)
 	essence_square_sum *= 500.0f;
 	return (int) (recipe_bonus_sum + essence_square_sum) << 5;
 }
-#if !defined(REBREW_SERVER)
 #undef ahm_GetWorkshopOwner
-#endif
 
 /* ADDRESS: GOLDTL 0x004ee220 */
 /* ADDRESS: GOLD 0x004ec490 */
@@ -1809,9 +1805,7 @@ int ahm_SendFireCommand(char* obj)
 	return cm_RequestAhmCommand(&m);
 }
 
-#if !defined(REBREW_SERVER)
 #define gm_LookupEntityRecordById ((int (*)(int)) gm_LookupEntityRecordById)
-#endif
 /* ADDRESS: GOLDTL 0x004eec60 */
 /* ADDRESS: GOLD 0x004ece60 */
 /* ADDRESS: GOLDDETL 0x004db030 */
@@ -1847,9 +1841,7 @@ int ahm_HandleFireCommand(int cmd, int* ids, char* parent)
 	}
 	return 0;
 }
-#if !defined(REBREW_SERVER)
 #undef gm_LookupEntityRecordById
-#endif
 
 #endif
 /* cm_ExSimSpecialAction calls the next three.  Its client copy is unused, so the

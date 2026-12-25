@@ -15,28 +15,13 @@ typedef struct D2_OFFICE_CARD_ITEM {
 	int pad2c[3];      /* +0x2c */
 } D2_OFFICE_CARD_ITEM; /* SIZE 0x38 */
 #include "Develop/DieGildeAddOn/game/game_data.h"
-#if defined(REBREW_GOLD)
 int d2_AddWindowValueGauge();
 int d2_AddElementToWindow(short, short, int, int);
-#else
-int d2_AddWindowValueGauge();
-int d2_AddElementToWindow();
-#endif
 #include "d2_gui.h"
-#if defined(REBREW_GOLD)
-#else
-int d2_SetElementEnabled();
-#endif
 float gm_CalcEntityFavor(unsigned int, unsigned int, unsigned int);
 int io_FormatTextBuffer();
-#if defined(REBREW_GOLD)
 int d2_ShowCenteredText();
-#else
-int d2_ShowCenteredText();
-#endif
 int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
-#if defined(REBREW_GOLD)
-#endif
 /* ADDRESS: GOLD 0x005bdcb0 */
 int d2_DrawOfficeCandidateGrid(
 	int unused_window_id,
