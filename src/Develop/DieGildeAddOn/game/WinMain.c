@@ -140,7 +140,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, char* command, int sh
 
 	main_IniTextureDivider = GetPrivateProfileIntA("Gfx", "TextureDivider", 0, io_GameIniPath);
 	msx_MusicEnabled = GetPrivateProfileIntA("Sound", "msx", 0, io_GameIniPath);
-	g_6a3444 = GetPrivateProfileIntA("Sound", "ambient", 0, io_GameIniPath);
+	main_AmbientSoundEnabled = GetPrivateProfileIntA("Sound", "ambient", 0, io_GameIniPath);
 	d3snd_SoundEnabled = GetPrivateProfileIntA("Sound", "sfx", 0, io_GameIniPath);
 	main_FrameSkipRenderFlag = GetPrivateProfileIntA("Sound", "weather", 1, io_GameIniPath);
 

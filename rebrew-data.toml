@@ -167394,22 +167394,22 @@ updated_by = "data"
 updated_at = "2026-12-24T21:54:03+00:00"
 
 ["GOLD.0x00624584"]
-name = "g_624584"
+name = "main_RenderElementsEnabled"
 type = "int"
 size = 4
 section = ".data"
 file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
-updated_by = "data"
-updated_at = "2026-12-24T21:54:03+00:00"
+updated_by = "rename"
+updated_at = "2026-12-25T10:53:08+00:00"
 
 ["GOLD.0x0062458c"]
-name = "g_6a3444"
+name = "main_AmbientSoundEnabled"
 type = "int"
 size = 4
 section = ".data"
 file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
-updated_by = "data"
-updated_at = "2026-12-24T21:54:03+00:00"
+updated_by = "rename"
+updated_at = "2026-12-25T10:52:59+00:00"
 
 ["GOLD.0x00624940"]
 name = "d2_HistoryMessageBoxForm"
@@ -173643,13 +173643,13 @@ type = "int"
 size = 4
 
 ["GOLDTL.0x006a3444"]
-name = "g_6a3444"
+name = "main_AmbientSoundEnabled"
 type = "int"
 size = 4
 section = ".data"
 file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
-updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-25T10:52:59+00:00"
 
 ["GOLDTL.0x006acf68"]
 name = "main_ScreenSizes"
@@ -178859,22 +178859,22 @@ updated_by = "data"
 updated_at = "2026-12-24T21:54:16+00:00"
 
 ["GOLDDE.0x0062457c"]
-name = "g_624584"
+name = "main_RenderElementsEnabled"
 type = "int"
 size = 4
 section = ".data"
 file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
-updated_by = "data"
-updated_at = "2026-12-24T21:54:16+00:00"
+updated_by = "rename"
+updated_at = "2026-12-25T10:53:08+00:00"
 
 ["GOLDDE.0x00624584"]
-name = "g_6a3444"
+name = "main_AmbientSoundEnabled"
 type = "int"
 size = 4
 section = ".data"
 file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
-updated_by = "data"
-updated_at = "2026-12-24T21:54:16+00:00"
+updated_by = "rename"
+updated_at = "2026-12-25T10:52:59+00:00"
 
 ["GOLDDE.0x00624938"]
 name = "d2_HistoryMessageBoxForm"
@@ -185083,13 +185083,13 @@ updated_by = "data"
 updated_at = "2026-12-24T21:54:11+00:00"
 
 ["GOLDDETL.0x0064d814"]
-name = "g_6a3444"
+name = "main_AmbientSoundEnabled"
 type = "int"
 size = 4
 section = ".data"
 file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
-updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
+updated_by = "rename"
+updated_at = "2026-12-25T10:52:59+00:00"
 
 ["GOLDDETL.0x00656a70"]
 name = "main_ScreenSizes"

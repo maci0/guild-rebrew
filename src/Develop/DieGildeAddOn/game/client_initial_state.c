@@ -56,7 +56,7 @@ int main_MultiplayerSyncGateFlag = 1;
 int ai_TickEnabled = 1;
 int gm_PopulationTickEnabled = 1;
 int he_ActionsTickEnabled = 1;
-int g_6a3444 = 1;
+int main_AmbientSoundEnabled = 1;
 char main_GfxPath[260] = "\\project\\gfx\\";
 char main_MoviePath[260] = "\\project\\movie\\";
 int gm_ActiveMissionEntityId = -1;
@@ -67,7 +67,7 @@ char main_CitiesDataPath[128] = "gamedata/cities";
 
 unsigned char g_5fe71c = 1;
 int g_5fe720 = 655;
-int g_624584 = 1;
+int main_RenderElementsEnabled = 1;
 #endif
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)

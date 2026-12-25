@@ -191,7 +191,7 @@ extern void ls_SaveNetworkGame(char*, char*);
 extern void cm_SaveGameAndWait(int, char*);
 #if defined(REBREW_GOLD)
 extern int d2_ScreenSurface;
-extern int g_624584;
+extern int main_RenderElementsEnabled;
 extern short g_f8a674;
 extern short g_f8a676;
 extern int main_PumpWindowMessages(void);
@@ -491,7 +491,7 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 		if (d2_HudThemeResourceId != -1 && (flags & 0x100) && main_RenderHudLayerFlag != 0) {
 			d2_RefreshTownView(2, flags);
 		}
-		if (g_624584 != 0) {
+		if (main_RenderElementsEnabled != 0) {
 			d2_RenderAllElements();
 		}
 		d2_UnlockSurface((void*) d2_ScreenSurface);
