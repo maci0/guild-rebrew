@@ -1,81 +1,82 @@
-/* Preserve the native compiler declaration order. */
 /* clang-format off */
+
+#if !defined(REBREW_SERVER)
+#define timeGetTime timeGetTime_in_header
+#endif
 #include <string.h>
-#include "rebrew_types.h"
-#include "rebrew_globals.h"
-#include "../../Units/Error/error.h"
-#include "../../Units/m_alloc/m_alloc.h"
-#include "alchemistry_logic.h"
-#include "entity.h"
+
+#if !defined(REBREW_SERVER)
+#include "Develop/DieGildeAddOn/game/building_prototype.h"
+#endif
+#include "Develop/rebrew_types.h"
+#include "Develop/rebrew_globals.h"
+#include "Develop/Units/Error/error.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
+#include "Develop/DieGildeAddOn/game/alchemistry_logic.h"
+#include "Develop/DieGildeAddOn/game/entity.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+
+#if !defined(REBREW_SERVER)
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#endif
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/net/nt_connection.h"
-
-/* The servers link these constants by name; the clients hold them as literals. */
-#if !defined(REBREW_SERVER)
-#define g_const_neg_1_0 (-1.0f)
-#define gm_CharacterStatScale 252.0f
-#endif
-extern char* txt_TextEntries[];
 #include "Develop/DieGildeAddOn/game/alchemy_player_prototype.h"
+
 #if !defined(REBREW_SERVER)
 #include <stdio.h>
 #include <stdlib.h>
 #include <windows.h>
 #include "Develop/DieGildeAddOn/game/alchemy_command_tags.h"
-#include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#endif
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
+
+#if !defined(REBREW_SERVER)
 #include "Develop/Units/vfs/vfs.h"
+#endif
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+
+#if !defined(REBREW_SERVER)
+#undef timeGetTime
 #endif
 /* clang-format on */
 
-extern unsigned int vfs_fwrite(void* buf, int size, int count, char* stream);
-#if defined(REBREW_SERVER)
-int gm_RandomMod(int range);
-#else
-unsigned short gm_RandomMod(unsigned short n);
+#if !defined(REBREW_SERVER)
+/* The servers link these constants by name; the clients hold them as literals. */
+#define g_const_neg_1_0 (-1.0f)
+#define gm_CharacterStatScale 252.0f
 #endif
-void gm_AddObjekt(int p1, int p2, int p3);
-int gm_LookupEntityRecordById(int);
-void gm_KillSpieler(int index, int param);
-void* gm_NextEntityQueryMatch(void);
 
-/* 32 records at a 244-byte stride.  ahm_InitRandomEntity addresses them by raw
- * address (0x1002a1d0, 0x1002a200 and the in-use byte at 0x1002a2c2, each
- * plus idx * 244); the bytes are the reference's. */
-
-float g_alchemy_one = 1.0f;
-
-float g_alchemy_half = 0.5f;
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)
 #define AHM_BUILDING_PROTOTYPES g_entity_type_table
-#else
+#endif
+
+#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
 #define AHM_BUILDING_PROTOTYPES ((char*) lpGebaeudePROT)
 #endif
-extern unsigned char ahm_AvatarTable[];
-/* Offset of the first avatar record: the German server's table has no leading zero dword. */
+
 #if defined(REBREW_SERVERDE)
+/* Offset of the first avatar record: the German server's table has no leading zero dword. */
 #define AVATAR_BASE 0
-#else
+#endif
+
+#if !defined(REBREW_SERVERDE)
+/* Offset of the first avatar record: the German server's table has no leading zero dword. */
 #define AVATAR_BASE 4
 #endif
 
-int* gm_LookupWeaponSpec(int);
+#if !defined(REBREW_SERVER)
+#define MINV(a, b) ((a) < (b) ? (a) : (b))
+#define MAXV(a, b) ((a) > (b) ? (a) : (b))
+#endif
 
 #if !defined(REBREW_SERVER)
-extern ALCHEMY_PLAYER_PROTOTYPE* ahm_PlayerPrototypes;
-extern ALCHEMY_RECIPE_PROTOTYPE* ahm_RecipePrototypes;
-__declspec(dllimport) unsigned long __stdcall timeGetTime(void);
-unsigned int vfs_ReadData(char* buf, unsigned int size, unsigned int count, void* f);
-extern char s_6b5c60[];
-void ahm_ShufflePlayerPrototypes(void);
-int ahm_FindObjektByObName(char* name);
-int gm_FindObjektPrototypeByName(char* name);
-char* ahm_GetWorkshopOwner(char* building);
-HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int);
-HE_ACTION_RECORD* he_fn_Handlung(void);
+typedef struct {
+	char type;
+	char pad[0x24c];
+} Tile;
 
 /* SIZE 0x24 */
 typedef struct {
@@ -87,8 +88,6 @@ typedef struct {
 	int screen_x;
 	int score_bonus_attr1_bits;
 } AHM_ALLOC_ALCHEMIST_MSG;
-
-int cm_SendAllocAlchemist(AHM_ALLOC_ALCHEMIST_MSG* message);
 
 /* SIZE 0x18 */
 typedef struct {
@@ -103,10 +102,7 @@ typedef struct {
 	int unk_14;
 } AHM_COMMAND_MSG;
 
-int cm_RequestAhmCommand(AHM_COMMAND_MSG* message);
 #endif
-int ahm_CountActiveSlots(char* entity);
-
 /* SIZE 0x8 */
 typedef struct {
 	int key;
@@ -127,47 +123,118 @@ typedef struct {
 	PAIR entries[6];
 } TGT;
 
+#if !defined(REBREW_SERVER)
+/* SIZE 0x24d */
+void* gm_LookupEntityRecordById(int);
+#endif
+extern char* txt_TextEntries[];
+extern unsigned int vfs_fwrite(void* buf, int size, int count, char* stream);
+
+#if defined(REBREW_SERVER)
+int gm_RandomMod(int range);
+#endif
+
+#if !defined(REBREW_SERVER)
+unsigned short gm_RandomMod(unsigned short n);
+#endif
+void gm_AddObjekt(int p1, int p2, int p3);
+
+#if defined(REBREW_SERVER)
+int gm_LookupEntityRecordById(int);
+#endif
+void gm_KillSpieler(int index, int param);
+void* gm_NextEntityQueryMatch(void);
+extern unsigned char ahm_AvatarTable[];
+int* gm_LookupWeaponSpec(int);
+
+#if !defined(REBREW_SERVER)
+extern ALCHEMY_PLAYER_PROTOTYPE* ahm_PlayerPrototypes;
+extern ALCHEMY_RECIPE_PROTOTYPE* ahm_RecipePrototypes;
+__declspec(dllimport) unsigned long __stdcall timeGetTime(void);
+unsigned int vfs_ReadData(char* buf, unsigned int size, unsigned int count, void* f);
+extern char s_6b5c60[];
+void ahm_ShufflePlayerPrototypes(void);
+int ahm_FindObjektByObName(char* name);
+int gm_FindObjektPrototypeByName(char* name);
+HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int);
+HE_ACTION_RECORD* he_fn_Handlung(void);
+int cm_SendAllocAlchemist(AHM_ALLOC_ALCHEMIST_MSG* message);
+int cm_RequestAhmCommand(AHM_COMMAND_MSG* message);
+#endif
+
+#if defined(REBREW_SERVER)
+int ahm_CountActiveSlots(char* entity);
+#endif
 unsigned short* gm_QueryEntities(int, int, ...);
+extern void gm_RemoveObjectByType(int*, int);
+void init_SpawnBuildingCharacter(int, int, int, int, int);
+void ch_AssignHeadIcon(unsigned short*);
 
-/* Clamps a floating-point alchemy value into [0.0, 1.0]. Prevents stat overflow/underflow during
- * recipe processing. g_const_0_0 (0x100256cc) and g_const_1_0f (0x100256a0) hold 0.0f and 1.0f.
- *
- * The in-range test is one short-circuit `&&`, not a nested if, and the two clamp arms select a
- * value into a local that a single trailing store writes. That shape alone gives the target's
- * bytes; no volatile, flag local or merge blocker is needed.
- *
- * Why the nested-if spellings could not get there: of the target's three blocks, the in-range one
- * stores then sets eax, while both clamp blocks set eax before the store. A nested if makes all
- * three tails identical, so the cross-jump pass merges the clamp arms into a 74-byte body.
- * Splitting the value selection from the store makes the clamp tails differ from the in-range tail,
- * which blocks the merge and also fixes the eax scheduling.
- *
- * Dead ends from earlier passes, all on nested-if variants: routing the constants through a float
- * local, per-arm float temps, a `static const int` return blocker (83 bytes and the right block
- * order, but the return then loads from memory instead of an immediate), volatile on the constant,
- * the destination or the local, goto chains for block layout, and a /G3../G6 /Ox /Gy /Gf /Op /Za
- * flag sweep. None beat 64/83. */
+#if !defined(REBREW_SERVER)
+int ahm_AllocateEntitySlot(char* obj, char* tgt, char* src);
+int ahm_fio_SaveAhmInfo(void* file, BUILDING_RECORD* obj);
+#endif
+/* 32 records at a 244-byte stride.  ahm_InitRandomEntity addresses them by raw
+ * address (0x1002a1d0, 0x1002a200 and the in-use byte at 0x1002a2c2, each
+ * plus idx * 244); the bytes are the reference's. */
+float g_alchemy_one = 1.0f;
+float g_alchemy_half = 0.5f;
 
-/* Resets an alchemy entity to its initial state by zeroing
- * out its operational fields via memset. */
+#if !defined(REBREW_SERVER)
+int ahm_DrawStepCandidates[8] = {1, 3, 7, 11, 13, 17, 19, 21};
+int ahm_DrawSlotYCursor = 0;
+int ahm_DrawSlotYStep = 0;
+int ahm_DrawSlotXCursor = 0;
+int ahm_DrawSlotXStep = 0;
+int ahm_PlayerPrototypeDrawIdx = 0;
+int ahm_AlchemyRngSeed = 0;
+ALCHEMY_DRAW_SLOT ahm_DrawSlots[3] = {0};
+int ahm_PlayerPrototypeCount = 0;
+ALCHEMY_PLAYER_PROTOTYPE* ahm_PlayerPrototypes = 0;
+int ahm_RecipePrototypeCount = 0;
+ALCHEMY_RECIPE_PROTOTYPE* ahm_RecipePrototypes = 0;
+#endif
 
-/* ADDRESS: GOLDDETL 0x0046cdb0 */
-/* ADDRESS: SERVERDE 0x1000b030 */
-/* ADDRESS: GOLDDE 0x0047e940 */
-void ahm_ResetEntityState(void* a)
+#if !defined(REBREW_SERVER)
+/* ADDRESS: GOLDDETL 0x004d8c20 */
+/* ADDRESS: GOLDDE 0x004eaa50 */
+void* ahm_GetWorkshopOwner(BUILDING_RECORD* building)
 {
-	if (*(unsigned char*) ((char*) a + 2) == 1 || *(unsigned char*) ((char*) a + 2) == 2) {
-		if (*(unsigned char*) ((char*) a + 0x164) != 0) {
-			memset((char*) a + 0x1b4, 0, 0x10);
-			*(int*) ((char*) a + 0x1c0) = -1;
-			*(int*) ((char*) a + 0x1b4) |= 1;
+	int* idPtr;
+
+	if (((char) (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[building->type.u8].category)) == 0x1e) {
+		idPtr = building->f_65.ip;
+		if (idPtr != 0) {
+			return gm_LookupEntityRecordById(*idPtr);
 		}
 	}
+	return 0;
 }
 
+/* ADDRESS: GOLDDETL 0x004d8c60 */
+/* ADDRESS: GOLDDE 0x004eaa90 */
+int ahm_CountActiveSlots(ENTITY_SLOT* entity)
+{
+	char* q;
+	int i;
+	int count;
+
+	if (ahm_CheckFlag(entity) == 0) {
+		return 0;
+	}
+	count = 0;
+	q = *(char**) (entity->home_building.p + 0x65);
+	for (i = 0; i < 6; i++) {
+		if (*(int*) (q + 0xc + i * 8) != 0) {
+			count++;
+		}
+	}
+	return count;
+}
+
+#endif
 /* Checks an alchemy entity's linked record. Returns non-zero when the entity type table marks it as
  * an alchemy building (0x1e) and the record carries an allocated data pointer. */
-
 /* ADDRESS: GOLDDETL 0x004d8ca0 */
 /* ADDRESS: SERVERDE 0x1000b080 */
 /* ADDRESS: GOLDDE 0x004eaad0 */
@@ -193,13 +260,13 @@ int ahm_CheckFlag(void* a)
 	}
 	return 0;
 }
+
 /* Preserve subsequent client diagnostic line numbers. */
 #line 140
 
 /* Recipe helpers.  No server function calls them, so /OPT:REF discards them in
  * the servers; their absolute fixups still count toward LINK's .reloc
  * reservation. */
-
 /* ADDRESS: GOLDTL 0x004ec8a0 */
 /* ADDRESS: GOLD 0x004eab20 */
 /* ADDRESS: GOLDDETL 0x004d8cf0 */
@@ -252,6 +319,9 @@ int* ahm_FindRecipeSlotImpl(char* entity, int key)
 	return 0;
 }
 
+#if !defined(REBREW_SERVER)
+#define ahm_CountActiveSlots ((int (*)(char*)) ahm_CountActiveSlots)
+#endif
 /* ADDRESS: GOLDTL 0x004ec9a0 */
 /* ADDRESS: GOLD 0x004eac20 */
 /* ADDRESS: GOLDDETL 0x004d8df0 */
@@ -266,6 +336,9 @@ int ahm_HasRecipeSlotCapacity(char* entity)
 	used = ahm_CountActiveSlots(entity);
 	return (int) (ahm_GetEssenceValue(entity, 2) * 6.0f) > used;
 }
+#if !defined(REBREW_SERVER)
+#undef ahm_CountActiveSlots
+#endif
 
 #if !defined(REBREW_SERVER)
 /* ADDRESS: GOLDTL 0x004ec9e0 */
@@ -380,8 +453,8 @@ ALCHEMY_RECIPE_PROTOTYPE* ahm_PickRandomUnknownRecipe(char* player)
 	}
 	return 0;
 }
-#endif
 
+#endif
 /* ADDRESS: GOLDTL 0x004eccd0 */
 /* ADDRESS: GOLD 0x004eaf50 */
 /* ADDRESS: GOLDDETL 0x004d9120 */
@@ -483,9 +556,6 @@ float ahm_CalcRecipeProductivityBonus(char* entity, int key)
 }
 
 #if !defined(REBREW_SERVER)
-#define MINV(a, b) ((a) < (b) ? (a) : (b))
-#define MAXV(a, b) ((a) > (b) ? (a) : (b))
-
 /* Finds the first linked object of kind 4, 149, 150 or 151 and reports its
  * progress fraction (clamped to [0, 1]) and, for some kinds, its owner. */
 /* ADDRESS: GOLDTL 0x004ecf00 */
@@ -979,14 +1049,18 @@ int ls_LoadAlchemyDrawSlots(void* file)
 	return 1;
 }
 
-#if !defined(REBREW_GOLD)
+#endif
+
+#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x004ee050 */
 int ahm_GetDrawSlotCount(void)
 {
 	return 3;
 }
+
 #endif
 
+#if !defined(REBREW_SERVER)
 /* ADDRESS: GOLDTL 0x004ee060 */
 /* ADDRESS: GOLD 0x004ec2d0 */
 /* ADDRESS: GOLDDETL 0x004da4a0 */
@@ -1044,6 +1118,9 @@ int ahm_CalcRecipeScore(ALCHEMY_DRAW_SLOT* draw_slot)
 	return (int) (recipe_bonus_score + essence_square_sum * 500.0f) << 5;
 }
 
+#if !defined(REBREW_SERVER)
+#define ahm_GetWorkshopOwner ((char* (*)(char*) ) ahm_GetWorkshopOwner)
+#endif
 /* ADDRESS: GOLDTL 0x004ee160 */
 /* ADDRESS: GOLD 0x004ec3d0 */
 /* ADDRESS: GOLDDETL 0x004da5a0 */
@@ -1084,6 +1161,9 @@ int ahm_CalcWorkshopOutputScore(char* building)
 	essence_square_sum *= 500.0f;
 	return (int) (recipe_bonus_sum + essence_square_sum) << 5;
 }
+#if !defined(REBREW_SERVER)
+#undef ahm_GetWorkshopOwner
+#endif
 
 /* ADDRESS: GOLDTL 0x004ee220 */
 /* ADDRESS: GOLD 0x004ec490 */
@@ -1105,30 +1185,9 @@ int ahm_DispatchAlchemistCommand(char* building, ALCHEMY_DRAW_SLOT* order)
 	m.score_bonus_attr1_bits = recipe->score_bonus_attr1_bits;
 	return cm_SendAllocAlchemist(&m);
 }
+
 #endif
-
-/* Preserve the native compiler declaration order. */
-/* clang-format off */
-#include "../../Units/Error/error.h"
-#include "../../Units/m_alloc/m_alloc.h"
-
-#include <string.h>
-#include "rebrew_types.h"
-#include "rebrew_globals.h"
-#include "entity.h"
-#include "Develop/DieGildeAddOn/game/entity_slot.h"
-/* clang-format on */
-
-/* Keep the native declaration context for MSVC. Clang uses entity.h. */
-#ifndef __clang__
-int gm_ResolveEntityById(void** dynamic, int zero1, int zero2, int id);
-#endif
-
-extern void gm_RemoveObjectByType(int*, int);
-void init_SpawnBuildingCharacter(int, int, int, int, int);
-void ch_AssignHeadIcon(unsigned short*);
 /* Defined in alchemistry_logic2.c; same literal, same VA. */
-
 /* Allocates a new alchemy entity: resolves the parent building record,
  * finds a free slot in the static entity table (0x100358a0, stride 0x21c),
  * initializes the slot from the command payload, fills the alchemy grid
@@ -1485,8 +1544,8 @@ int ahm_RequestApplyColorComponent(ENTITY_SLOT* obj, int arg, float factor)
 	m.value.f32 = MINV(MAXV(factor, 0.0f), 1.0f);
 	return cm_RequestAhmCommand(&m);
 }
-#endif
 
+#endif
 /* ADDRESS: GOLDDETL 0x004dabd0 */
 /* ADDRESS: SERVERDE 0x1000b4a0 */
 /* ADDRESS: GOLDDE 0x004eca00 */
@@ -1542,11 +1601,11 @@ int ahm_UnlockSlotRecipe(char* p, int id)
 	m.value.s32 = recipe->score_bonus_attr1_bits;
 	return cm_RequestAhmCommand(&m);
 }
+
 #endif
 
+#if defined(REBREW_SERVER)
 /* Finds a free slot in the alchemy entity table and initializes it with the given parameters. */
-
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* ADDRESS: SERVERDE 0x1000b540 */
 int ahm_AllocateEntitySlot(int obj, int tgt, int src)
 {
@@ -1568,9 +1627,11 @@ int ahm_AllocateEntitySlot(int obj, int tgt, int src)
 	}
 	return 0;
 }
-#endif
-#if !defined(REBREW_SERVER)
 
+#endif
+
+#if !defined(REBREW_SERVER)
+/* Finds a free slot in the alchemy entity table and initializes it with the given parameters. */
 /* ADDRESS: GOLDTL 0x004ee8c0 */
 /* ADDRESS: GOLD 0x004ecb30 */
 /* ADDRESS: GOLDDETL 0x004dad00 */
@@ -1598,7 +1659,9 @@ int ahm_AllocateEntitySlot(char* obj, char* tgt, char* src)
 	return 0;
 }
 
-#if !defined(REBREW_GOLD)
+#endif
+
+#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x004ee950 */
 int ahm_RequestSlotClearMatch(char* entity, int recipeId)
 {
@@ -1616,9 +1679,8 @@ int ahm_RequestSlotClearMatch(char* entity, int recipeId)
 	m.arg = recipeId;
 	return cm_RequestAhmCommand(&m);
 }
-#endif
-#endif
 
+#endif
 /* ADDRESS: GOLDDETL 0x004dad90 */
 /* ADDRESS: SERVERDE 0x1000b5d0 */
 /* ADDRESS: GOLDDE 0x004ecbc0 */
@@ -1747,6 +1809,9 @@ int ahm_SendFireCommand(char* obj)
 	return cm_RequestAhmCommand(&m);
 }
 
+#if !defined(REBREW_SERVER)
+#define gm_LookupEntityRecordById ((int (*)(int)) gm_LookupEntityRecordById)
+#endif
 /* ADDRESS: GOLDTL 0x004eec60 */
 /* ADDRESS: GOLD 0x004ece60 */
 /* ADDRESS: GOLDDETL 0x004db030 */
@@ -1782,14 +1847,15 @@ int ahm_HandleFireCommand(int cmd, int* ids, char* parent)
 	}
 	return 0;
 }
+#if !defined(REBREW_SERVER)
+#undef gm_LookupEntityRecordById
 #endif
 
+#endif
 /* cm_ExSimSpecialAction calls the next three.  Its client copy is unused, so the
  * client links drop them; the clients run the three bodies above. */
-
 /* Searches for a value and sets it in the target. Used for
  * alchemy recipe ingredient matching and assignment. */
-
 /* ADDRESS: SERVERDE 0x1000b640 */
 int ahm_SearchAndSet(SRC* src, TGT* tgt)
 {
@@ -1847,10 +1913,12 @@ int ahm_ClampFloatValue(float* arg1, float* arg2)
 	return 1;
 }
 
+#if !defined(REBREW_SERVER)
+#define gm_LookupEntityRecordById ((int (*)(int)) gm_LookupEntityRecordById)
+#endif
 /* Fires (activates) an alchemy entity and cleans up the
  * processing state. Finalizes the recipe output and resets
  * the alchemist for the next batch. */
-
 /* ADDRESS: SERVERDE 0x1000b6e0 */
 int ahm_FireEntityAndCleanup(int cmd, int* entity_id_ptr, int parent_record)
 {
@@ -1887,14 +1955,13 @@ int ahm_FireEntityAndCleanup(int cmd, int* entity_id_ptr, int parent_record)
 	}
 	return 0;
 }
+#if !defined(REBREW_SERVER)
+#undef gm_LookupEntityRecordById
+#endif
 
-#include "../loadsave/loadsave.h"
-
+#if defined(REBREW_SERVER)
 /* Keep diagnostic line values fixed when formatting this reconstruction. */
-
 /* Allocates and initializes a building's alchemy info structure: recipe slots and ingredient storage. */
-
-#if defined(REBREW_SERVER) /* the client body has no log calls */
 /* Client-only (TL 0x4eed10, discarded): writes the alchemist record of a building that ahm_AllocAhmInfo
  * sets up, or an empty record with id -1. */
 int ahm_fio_SaveAhmInfo(void* file, char* obj)
@@ -1994,7 +2061,12 @@ int ahm_fio_SaveAhmInfo(void* file, char* obj)
 	}
 	return 1;
 }
-#else
+
+#endif
+
+#if !defined(REBREW_SERVER)
+/* Keep diagnostic line values fixed when formatting this reconstruction. */
+/* Allocates and initializes a building's alchemy info structure: recipe slots and ingredient storage. */
 /* ADDRESS: GOLDTL 0x004eed10 */
 /* ADDRESS: GOLD 0x004ecf10 */
 /* ADDRESS: GOLDDETL 0x004db0e0 */
@@ -2039,8 +2111,8 @@ int ahm_fio_SaveAhmInfo(void* file, BUILDING_RECORD* obj)
 	}
 	return 1;
 }
-#endif
 
+#endif
 /* ADDRESS: GOLDDETL 0x004db210 */
 /* ADDRESS: SERVERDE 0x1000b790 */
 /* ADDRESS: GOLDDE 0x004ed040 */
@@ -2119,7 +2191,6 @@ found:
 /* Client-only avatar-table helpers (discarded; see above).  The 32 0xf4-byte
  * avatar records (FourCC key, name, state at +0xf2) start four bytes into
  * ahm_AvatarTable. */
-
 int ahm_CountUnusedAvatars(void)
 {
 	int n;
@@ -2265,7 +2336,6 @@ int ahm_fio_LoadAvatars(void* file)
 }
 
 /* Client-only alchemist trait and worker-pick helpers (discarded; see above). */
-
 float ahm_CalcTraitBonus(int level, int percent, int count)
 {
 	float step;

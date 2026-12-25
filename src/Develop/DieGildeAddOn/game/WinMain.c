@@ -96,8 +96,7 @@ extern char main_GfxPath[];
 extern char main_CmdLineScenario[64];
 extern char d2_MenuPlayerSetup[];
 
-/* The display modes that main_ResolutionIndex selects. */
-ScreenSize main_ScreenSizes[3] = {{800, 600}, {1024, 768}, {1152, 864}};
+extern ScreenSize main_ScreenSizes[3];
 extern int g_7747ec;       /* 0x007747ec */
 extern char g_7e25e0[260]; /* 0x007e25e0 */
 

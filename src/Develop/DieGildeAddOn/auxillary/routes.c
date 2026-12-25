@@ -42,10 +42,6 @@
 #if !defined(REBREW_GOLDDETL)
 #define ADDR_102CBC8 ((int) d2_RadioGroupItems)
 #endif
-
-#if defined(REBREW_GOLD)
-#define BUILDING_PROTOTYPE_ENTITY_CHAR
-#endif
 #define POINT_FORM_WINDOW d2_GetFormWindow
 #define POINT_VISIBILITY d2_SetGroupVisibility
 #define POINT_CLEAR_SLOT d2_ClearRoutePointSlot
@@ -76,6 +72,14 @@
 #define ROUTE_STYLE(entry) ROUTE_FIELD(entry, 0x1d0, 0x1c0)
 #endif
 #define LS_ROUTE_ALLOC_TAG "rt_load"
+
+#if defined(REBREW_GOLD)
+#define ROUTE_VALUE(entry) (((D2_CONTROL_GOLD*) d2_Controls)[entry].overlay_sprite_resource_id)
+#endif
+
+#if !defined(REBREW_GOLD)
+#define ROUTE_VALUE(entry) ROUTE_FIELD(entry, 0x1e4, 0x1d4)
+#endif
 
 /* Inferred text-resource roles; the indices agree in all four clients. */
 enum {
@@ -156,6 +160,8 @@ typedef struct LS_SAVED_ROUTE_POINT {
 	int reserved_tail[2];
 } LS_SAVED_ROUTE_POINT;
 
+/* Opt in only after verifying the current translation unit's declaration. */
+extern char* g_entity_type_table;
 extern int d2_CityScrollMapDragEnabled;
 void cm_AppendCommandSyncField(int, int, int, char*);
 void cm_SendSetObjektRoute(int, void*);
@@ -190,15 +196,12 @@ char d3sm_3D2SuperMap(char*, float*, int*, int*, float*);
 
 #if defined(REBREW_GOLD)
 void* gm_NextEntityQueryMatch(void);
-int sprintf(char* buffer, const char* format, ...);
 #endif
 
 #if !defined(REBREW_GOLD)
 OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
-int sprintf(char*, const char*, ...);
 unsigned int d2_ShowRoutingChooseGoodDialog(void* buildingArg, int a1, unsigned int a2);
 #endif
-void* memset(void*, int, unsigned int);
 void d2_SetControlText(int, int);
 extern void d2_RunRoutingSettingsDialog(char* p, int* town);
 int gm_CollectBuildingStock(char*, Slots*, int);
@@ -221,30 +224,27 @@ int d2_RouteRadioGroupId = -1;
 /* ADDRESS: GOLDDE 0x006f074c */
 int* d2_RouteMapBackup = 0;
 #endif
-
 /* ADDRESS: GOLD 0x006f0750 */
 /* ADDRESS: GOLDTL 0x00772900 */
 /* ADDRESS: GOLDDETL 0x0071bc20 */
 /* ADDRESS: GOLDDE 0x006f0750 */
 int d2_RouteRadioSlotCount = 0;
-
 /* ADDRESS: GOLD 0x006f0754 */
 /* ADDRESS: GOLDTL 0x00772904 */
 /* ADDRESS: GOLDDETL 0x0071bc24 */
 /* ADDRESS: GOLDDE 0x006f0754 */
 char* d2_SelectedRoutePointObj = 0;
-
 /* ADDRESS: GOLD 0x006f0758 */
 /* ADDRESS: GOLDTL 0x00772908 */
 /* ADDRESS: GOLDDETL 0x0071bc28 */
 /* ADDRESS: GOLDDE 0x006f0758 */
 ROUTING_NODE* d2_ActiveRouteListHead = 0;
-
 /* ADDRESS: GOLD 0x00f812a0 */
 /* ADDRESS: GOLDTL 0x010058a0 */
 /* ADDRESS: GOLDDETL 0x00fad460 */
 /* ADDRESS: GOLDDE 0x00f812a0 */
 D2_RADIO_SLOT d2_RadioSlots[8];
+int g_aux_entity_count;
 
 /* ADDRESS: GOLD 0x004bd950 */
 /* ADDRESS: GOLDTL 0x004be1f0 */
@@ -612,12 +612,6 @@ unsigned int d2_ShowRoutingChooseGoodDialog(void* buildingArg, int a1, unsigned 
 	return ret;
 }
 
-#if defined(REBREW_GOLD)
-#define ROUTE_VALUE(entry) (((D2_CONTROL_GOLD*) d2_Controls)[entry].overlay_sprite_resource_id)
-#endif
-#if !defined(REBREW_GOLD)
-#define ROUTE_VALUE(entry) ROUTE_FIELD(entry, 0x1e4, 0x1d4)
-#endif
 /* Builds the "choose good routing" dialog (one button per routed target of every list node, plus
  * OK), then pumps the frame delay until the dialog closes and returns the picked target. */
 /* ADDRESS: GOLDTL 0x004bea00 */
@@ -690,7 +684,6 @@ int d2_RunChooseRoutingGoodDialog(char* ctx, D2_ROUTE_NODE* list)
 	io_ClearInputState();
 	return result;
 }
-#undef ROUTE_VALUE
 
 /* ADDRESS: GOLDTL 0x004bec20 */
 /* ADDRESS: GOLD 0x004be3b0 */

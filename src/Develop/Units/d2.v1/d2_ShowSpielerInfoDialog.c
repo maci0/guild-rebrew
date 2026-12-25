@@ -50,7 +50,8 @@ int d2_ShowTxt(short, short, char*, int);
 #define d2_RunStudiumOfferDialog d2_RunStudiumDialog
 #endif
 #include "Develop/Units/d2.v1/d2_gui.h"
-static char str_minus[] = "-";
+
+extern char str_minus[];
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"
 #define PLAYER_INFO_FLAG(id) (((D2_CONTROL_GOLD*) d2_Controls)[(id)].value_05c)

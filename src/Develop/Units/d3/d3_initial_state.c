@@ -6,36 +6,7 @@
 #include "Develop/Units/d3/d3_triangle_neighbors.h"
 
 const float d3_TwoPi = 6.2831855f;
-const D3_TRIANGLE_NEIGHBORS d3_TriangleVertexNeighbors[3] = {{1, 2}, {2, 0}, {0, 1}};
-/* Three rows of four: the forward and the right axis, then the up axis, whose three values
- * have their own names. d3_UpdateCannonAimMatrices reads each row as a vector. */
-const float d3_UnitAxisVectors[8] = {0.0f, 0.0f, 1.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f};
-const float d3_BasisUpX = 0.0f;
-const float d3_BasisUpY = 1.0f;
-const float d3_BasisUpZ = 0.0f;
-const float d3_ShadowSizeThresholds[2] = {60.0f, 200.0f};
-const char d3_TerrainSurfaceNames[15][9] = {
-	"_ill*",
-	"_unk*",
-	"SAND",
-	"ERDE",
-	"WIESE",
-	"MOOR",
-	"PFLASTER",
-	"KIESEL",
-	"FELS",
-	"EIS",
-	"WASSER",
-	"WEG",
-	"WEG",
-	"_ill*",
-	""
-};
-float d3snd_AmbientRanges[6] = {0.0f, 30.0f, 25.0f, 20.0f, 15.0f, 10.0f};
-int d3snd_AmbientVolumes[7] = {0, 70, 70, 70, 70, 60};
-char d3snd_AmbientSampleNames[6][25] =
-	{"", "FliesstSchnell_l", "FliesstMittel_l", "FliesstLangsam_l", "Platsch_s", "Platsch_s"};
-int d3snd_SourceCount = 10;
+
 unsigned int d3_AnimCacheBudget = 0x400000;
 /* Flag bits, fill mode and, in Gold, the largest mip filter (D3D_RENDER_OPTIONS). */
 #ifdef REBREW_GOLD
@@ -43,13 +14,7 @@ int d3_DefaultRenderStateFlags[3] = {350, 3, 2};
 #else
 int d3_DefaultRenderStateFlags[2] = {7, 3};
 #endif
-int d3_ActiveFogPaletteIndex = -1;
-float d3_FogDistanceScale = 1.0f;
-unsigned int d3_ModelDetailMode = 2;
-char d3_AnimationBaseDir[256] = "animations/";
-float d3snd_VoiceVolumeScale = 1.0f;
-char d3_FloorDetailStep = 2;
-float d3snd_AmbientVolumeScale = 0.7f;
+
 unsigned int d3_LastSceneScriptTick = 0xffffffff;
 float d3_CameraMinHeight = 450.0f;
 float d3_CameraMinPitch = -0.4712389f;
@@ -82,58 +47,20 @@ int d3_ViewportLeft_2 = 0;
 int d3_ViewportTop_2 = 0;
 int d3_ViewportRight_2 = 694;
 int d3_ViewportBottom_2 = 600;
-unsigned int d3_FriedhofChatLastTick = 0xffffffff;
-#ifdef REBREW_GOLD
-int d3_MaxLightingUpdateVerts = 512;
-#else
-int d3_MaxLightingUpdateVerts;
-#endif
-#ifdef REBREW_GOLD
-int d3_MaxGeometryUpdateVerts = 128;
-#else
-int d3_MaxGeometryUpdateVerts;
-#endif
-
-#ifndef REBREW_GOLD
-const char d3_FormatNameTable[12][12] = {
-	"R8G8B8",
-	"A8R8G8B8",
-	"X8R8G8B8",
-	"R5G6B5",
-	"X1R5G5B5",
-	"A1R5G5B5",
-	"A4R4G4B4",
-	"R3G3B2",
-	"",
-	"A8R3G3B2",
-	"X4R4G4B4",
-	"A2B10G10R10"
-};
-const int d3_FormatBitsPerPixel[12] = {24, 32, 32, 16, 16, 16, 16, 8, 0, 16, 16, 32};
-int d3_DisplaySetupLastAdapter = -1;
-float d3_GammaContrast[3] = {1.0f, 1.0f, 1.0f};
-float d3_GammaExponent[3] = {1.0f, 1.0f, 1.0f};
-/* Belongs to d8_vesa.c. */
-void* d3_Direct3DDevice8 = 0;
-float d3_DefaultMaterialDiffuseR = 1.0f;
-float d3_DefaultMaterialDiffuseG = 1.0f;
-float d3_DefaultMaterialDiffuseB = 1.0f;
-float d3_LightAtten2Base = 1.0f;
-float d3_LightAtten2Scale = 1.0f;
-float d3_DirLightPowerScale = 3.921569e-06f;
-float d3_PointLightPowerScale = 0.039215688f;
-char d3_DynamicLightSortEnabled = 1;
-int d3_RenderVertexBufferCapacity = 4096;
-#endif
 
 #ifdef REBREW_GOLD
-const char d3_FloorMipmapPrefixes[3][11] = {"", "_high_1", "_high_2"};
-float d3_SceneFogDistance = 200.0f;
+
+#else
+
+#endif
+#ifdef REBREW_GOLD
+
+#else
+
 #endif
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-float d3_CameraIntroOffsets[4][4] =
-	{{-200.0f, 200.0f, -200.0f}, {-200.0f, 200.0f, 200.0f}, {200.0f, 200.0f, 200.0f}, {200.0f, 200.0f, -200.0f}};
+
 char d3_DebugMouseAxisXEnabled = 1;
 char d3_DebugMouseAxisYEnabled = 1;
 #endif

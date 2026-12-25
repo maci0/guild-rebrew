@@ -22,18 +22,115 @@ extern unsigned char g_slot_table[];
 /* Worker role byte in each entity slot. */
 #define SIM_WORKER_ROLE_IDS ((unsigned char*) g_slot_table + 0x165)
 unsigned short* gm_QueryEntities(int, int, ...);
-extern int plt_PairTable[][2];
 
-#if defined(REBREW_SERVER)
-int gm_GetBuildingSlotLimits(int, int*);
-#else
-/* Copies pair index of the table to out; returns 0 past its end. The clients
- * have it in this file (gm_FindAvailableResidence is compiled with its body
- * known), the servers in plant_pairs.c, their own object. */
+/* 0x58 pairs read by gm_GetBuildingSlotLimits; a struct
+ * array, 8-aligned like the reference (four zero bytes at SERVER 0x1002da2c). */
+/* SIZE 0x8 */
+typedef struct {
+	int first;
+	int second;
+} PLANT_PAIR;
+
+PLANT_PAIR plt_PairTable[0x58] = {
+	{0, 0},
+	{0x320008, 0},
+	{0x4b000c, 0},
+	{0x7d0014, 0},
+	{0x80000, 0},
+	{0xc0000, 0},
+	{0xf0000, 0},
+	{0x140000, 0},
+	{0xa0000, 0x30000},
+	{0xf0000, 0x90000},
+	{0x190000, 0x100000},
+	{0x140000, 0x140006},
+	{0x1e0000, 0x3c0009},
+	{0x2d0000, 0x6e000c},
+	{0x1e0000, 0xa0000},
+	{0x2d0000, 0x1e0000},
+	{0x460000, 0x3c0000},
+	{0xa0000, 0xa0000},
+	{0x140000, 0x1e0000},
+	{0x190000, 0x3c0000},
+	{0x1e0000, 0xf0003},
+	{0x2d0000, 0x320006},
+	{0x500000, 0x780009},
+	{0x1e0000, 0x140003},
+	{0x320000, 0x320005},
+	{0x4b0000, 0x640006},
+	{0x1e0000, 0xf0000},
+	{0x320000, 0x230000},
+	{0x4b0000, 0x460000},
+	{0, 0},
+	{0x1e0000, 0x1e000a},
+	{0x1e0000, 0x1e000a},
+	{0x1e0000, 0x1e000a},
+	{0x1e0000, 0x140003},
+	{0x320000, 0x320005},
+	{0x4b0000, 0x640006},
+	{0x140000, 0x50000},
+	{0x280000, 0xa0000},
+	{0x640000, 0x140000},
+	{0x1e0000, 0x1e000c},
+	{0xa0000, 0},
+	{0x1e0000, 0x140003},
+	{0x320000, 0x320005},
+	{0x4b0000, 0x640006},
+	{0x1e0000, 0x140008},
+	{0x320000, 0x28000a},
+	{0x4b0000, 0x50000c},
+	{0x1e0000, 0x140003},
+	{0x320000, 0x320005},
+	{0x4b0000, 0x640006},
+	{0x1e0000, 0x140003},
+	{0x320000, 0x320005},
+	{0x4b0000, 0x640006},
+	{0x1e0000, 0x190004},
+	{0x320000, 0x280005},
+	{0x500000, 0x460006},
+	{0x140000, 0x50000},
+	{0x280000, 0xa0000},
+	{0x500000, 0x140000},
+	{0x140000, 0x50000},
+	{0x280000, 0xa0000},
+	{0x500000, 0x140000},
+	{0x140000, 0x50000},
+	{0x280000, 0xa0000},
+	{0x500000, 0x140000},
+	{0x140000, 0x50000},
+	{0x280000, 0xa0000},
+	{0x500000, 0x140000},
+	{0, 0},
+	{0, 0},
+	{0, 0},
+	{0, 0},
+	{0, 0},
+	{0, 0},
+	{0, 0},
+	{0, 0},
+	{0, 0},
+	{0, 0},
+	{0, 0},
+	{0, 0},
+	{0, 0},
+	{0, 0},
+	{0, 0},
+	{0, 0},
+	{0, 0},
+	{0, 0},
+	{0, 0},
+	{0, 0},
+};
+int plt_PlantPairsEnabled = 1;
+
+/* Copies pair index of the table to out; returns 0 past its end. The clients compile
+ * gm_FindAvailableResidence with its body known. */
 /* ADDRESS: GOLD 0x004f8890 */
 /* ADDRESS: GOLDDE 0x004f8890 */
 /* ADDRESS: GOLDDETL 0x004e6a60 */
 /* ADDRESS: GOLDTL 0x004fac80 */
+/* ADDRESS: SERVER 0x100151b0 */
+/* ADDRESS: SERVERDE 0x10013c30 */
 int gm_GetBuildingSlotLimits(int index, int* out)
 {
 	if (index >= 0x58) {
@@ -43,7 +140,6 @@ int gm_GetBuildingSlotLimits(int index, int* out)
 	*(int*) ((char*) out + 4) = *(int*) ((int) plt_PairTable + 4 + index * 8);
 	return 1;
 }
-#endif
 
 #if !defined(REBREW_SERVER)
 #if defined(REBREW_GOLD)

@@ -1,5 +1,3 @@
-/* The Direct3D device: DirectX 7 in 1.06, DirectX 8 in the Transform and Lighting version. The two
- * versions share no function, but their variables follow the same plan. */
 /* clang-format off */
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -19,9 +17,10 @@
 #include "Develop/Units/vfs/vfs.h"
 #include <stdlib.h>
 #include <windows.h>
+#include "Develop/Units/d3/d3_triangle_neighbors.h"
 /* clang-format on */
 
-#ifdef REBREW_GOLD
+#if defined(REBREW_GOLD)
 #define OPTION_STATE(state, value, line, expression)                                                                   \
 	do {                                                                                                               \
 		d3d_LastResult = ((D3D_OPTION_STATE) (*(void***) d3d_Device)[22])(d3d_Device, (state), (value));               \
@@ -41,7 +40,9 @@
 			d3d_LogResultError("D:\\develop\\Units\\d3\\d3_d3d.c", (line), (char*) (expression));                      \
 	} while (0)
 #define TEX_VTBL(t) (*(int**) (t))
+#endif
 
+#if defined(REBREW_GOLD)
 /* Same 16-byte GUID view as d3_ParseGuid.c. */
 typedef struct {
 	unsigned long d1;
@@ -88,20 +89,9 @@ typedef int(__stdcall* D3D_STATE_METHOD)(void*, int, int);
 
 typedef int(__stdcall* D3D_BLEND_METHOD)(void*, unsigned int, unsigned int);
 
-extern unsigned char dd_BlueBits;
-extern unsigned char dd_GreenBits;
-extern unsigned char dd_RedBits;
-extern int __stdcall dd_EnumDevicesCallback(
-	void* guid,
-	char* description,
-	char* name,
-	unsigned char* capsA,
-	unsigned char* capsB,
-	int depth
-);
-char d3_ParseGuid(const char*, Guid*);
-int io_ReadRegistryString(HKEY, const char*, char*);
-#else
+#endif
+
+#if !defined(REBREW_GOLD)
 struct D3D_DEV_CTX;
 
 struct D3D_DEV_CTX_VTBL {
@@ -126,8 +116,6 @@ struct D3D_VIEWPORT8 {
 
 typedef int(__stdcall* Fn3)(void* self, int a, int b);
 
-struct D3DTexture8Com;
-
 /* SIZE 0xc */
 struct D3DTexture8ComVtbl {
 	long(__stdcall* QueryInterface)(struct D3DTexture8Com*, void*, void**);
@@ -150,6 +138,25 @@ typedef int(__stdcall* Fn1)(void* self);
 
 typedef int(__stdcall* Fn4)(void* self, int a, int b, int c);
 
+#endif
+
+#if defined(REBREW_GOLD)
+extern unsigned char dd_BlueBits;
+extern unsigned char dd_GreenBits;
+extern unsigned char dd_RedBits;
+extern int __stdcall dd_EnumDevicesCallback(
+	void* guid,
+	char* description,
+	char* name,
+	unsigned char* capsA,
+	unsigned char* capsB,
+	int depth
+);
+char d3_ParseGuid(const char*, Guid*);
+int io_ReadRegistryString(HKEY, const char*, char*);
+#endif
+
+#if !defined(REBREW_GOLD)
 float* __stdcall D3DXMatrixPerspectiveFovLH(float*, float, float, float, float);
 void __stdcall D3DXFilterTexture(void*, int, int, int);
 extern unsigned long d3_LastReleaseRefCount;
@@ -183,13 +190,14 @@ long __stdcall D3DXCreateTexture(
 );
 void io_WriteRegistryDword(int, const char*, int);
 int io_ReadRegistryString(int h, const char* name, char* out);
-int strcmpi(const char* a, const char* b);
+D3_DISPLAY_CONFIG d3_RenderQualityFlags;
 #endif
 
 /* The smallest edge of a mip level; the Transform and Lighting version no longer uses it. */
 /* ADDRESS: GOLD 0x005f942c */
 unsigned int d3d_MinMipSize = 4;
-#ifdef REBREW_GOLD
+
+#if defined(REBREW_GOLD)
 /* Viewport last sent to the device. */
 float d3d_ViewportWidth = -1.0f;
 float d3d_ViewportHeight = -1.0f;
@@ -199,12 +207,9 @@ float d3d_ViewportNearClip = -1.0f;
 float d3d_ViewportFarClip = -1.0f;
 /* Set while a scene writes depth; blending then turns depth writes off. */
 unsigned char d3d_BlendDisablesZWrite = 1;
-void* d3d_VertexBuffer = 0;
-void* d3d_D3D = 0;
-void* d3d_Device = 0;
-void* d3d_Viewport = 0;
-void* d3d_ZBuffer = 0;
-#else
+#endif
+
+#if !defined(REBREW_GOLD)
 /* Viewport and projection last sent to the device. */
 float d3_CachedViewportWidth = -1.0f;
 float d3_CachedViewportHeight = -1.0f;
@@ -216,13 +221,23 @@ float d3_CachedProjFov = -1.0f;
 float d3_CachedProjAspect = -1.0f;
 char d3_LightingEnabled = 1;
 #endif
+const D3_TRIANGLE_NEIGHBORS d3_TriangleVertexNeighbors[3] = {{1, 2}, {2, 0}, {0, 1}};
+
+#if defined(REBREW_GOLD)
+void* d3d_VertexBuffer = 0;
+void* d3d_D3D = 0;
+void* d3d_Device = 0;
+void* d3d_Viewport = 0;
+void* d3d_ZBuffer = 0;
+#endif
 /* No function of any client names these 8 bytes; type, number and names are unknown. */
 int d3d_Unused1 = 0;
 int d3d_Unused2 = 0;
 unsigned char d3_TextureMipSkip = 0;
 unsigned char d3_WBufferEnabled = 0;
+
+#if defined(REBREW_GOLD)
 /* Render state last sent to the device. */
-#ifdef REBREW_GOLD
 unsigned char d3d_balpha = 0;
 unsigned char d3d_AdditiveBlend = 0;
 unsigned char d3d_ColorKeyMode = 0;
@@ -230,13 +245,10 @@ unsigned char d3d_ColorKeyEnabled = 0;
 unsigned char d3d_AlternateBlend = 0;
 unsigned char d3d_OptionsCached = 0;
 unsigned char d3d_HasMultitexture = 0;
-int d3d_ZBufferMemoryCaps;
-D3D_TEX_FORMATS d3d_UsedZBufferFormat;
-D3D_RENDER_OPTIONS d3d_AppliedOptions;
-DD_DEVICE d3d_UsedCard;
-D3D_TEX_FORMATS d3d_UsedTexFormat;
-D3D_TL_VERTEX d3d_PrecacheBuffer[3];
-#else
+#endif
+
+#if !defined(REBREW_GOLD)
+/* Render state last sent to the device. */
 char d3_RenderAmbientOnly = 0;
 unsigned char d3_AdditiveBlendActive = 0;
 unsigned char d3_AlphaTestActive = 0;
@@ -245,7 +257,18 @@ unsigned char d3_CullDisabled = 0;
 unsigned char d3_SphereEnvMapActive = 0;
 char d3_ReflectionPassActive = 0;
 unsigned char d3_AnisotropicFilterEnabled = 0;
-D3_DISPLAY_CONFIG d3_RenderQualityFlags;
+#endif
+
+#if defined(REBREW_GOLD)
+int d3d_ZBufferMemoryCaps;
+D3D_TEX_FORMATS d3d_UsedZBufferFormat;
+D3D_RENDER_OPTIONS d3d_AppliedOptions;
+DD_DEVICE d3d_UsedCard;
+D3D_TEX_FORMATS d3d_UsedTexFormat;
+D3D_TL_VERTEX d3d_PrecacheBuffer[3];
+#endif
+
+#if !defined(REBREW_GOLD)
 float d3_CachedMaterialAlpha;
 int d3_CachedMaterialColor;
 char d3_D3DViewport[sizeof(struct D3D_VIEWPORT8)];
@@ -253,7 +276,7 @@ float d3_ProjectionMatrix[16];
 char d3_CachedMaterialFlags;
 #endif
 
-#ifdef REBREW_GOLD
+#if defined(REBREW_GOLD)
 /* Inferred inline helpers of d3d_SelectTexturePixelFormat. */
 __inline static int d3d_BitsDistance(unsigned int bits, unsigned int wanted)
 {
@@ -3245,8 +3268,9 @@ void d3d_SetBlendAndAlphaState(unsigned char blend, unsigned char additive, unsi
 	}
 }
 
-#else
+#endif
 
+#if !defined(REBREW_GOLD)
 #pragma optimize("y", off)
 /* ADDRESS: GOLDTL 0x00436aa0 */
 /* ADDRESS: GOLDDETL 0x0042ffc0 */
@@ -3761,4 +3785,5 @@ char d3_LoadDisplayConfigFromRegistry(D3_DISPLAY_CONFIG* cfg, const char* key, D
 	}
 	return 0;
 }
+
 #endif

@@ -1,25 +1,26 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Error/error_message.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/d3/display_adapter_info.h"
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <windows.h>
+/* clang-format on */
 
-extern DISPLAY_ADAPTER_INFO* d3_DisplayAdapterTable;
-/* Names and bits per pixel of D3DFORMAT 0x14 to 0x1f. */
-extern const char d3_FormatNameTable[12][12];
-extern const int d3_FormatBitsPerPixel[12];
-extern HWND d3_DisplaySetupModeCombo;
-extern int d3d_DeviceType;
-extern int d3d_PresentWindow;
-extern int d3d_DeviceCaps[53];
-extern unsigned long d3_LastReleaseRefCount;
+#define D3D d3_Direct3D8
+#define ADAPTERS ((char*) d3_DisplayAdapterTable)
+#define ADAPTERCOUNT d3_DisplayAdapterCount
+#define VTBL(off) (*(int*) (*(int*) D3D + (off)))
+#define MODES ((int*) (*(int*) (ADAPTERS + i * 0x508 + 0x504)))
+#define MODECOUNT (*(unsigned int*) (ADAPTERS + i * 0x508 + 0x500))
+#define MODEAT(k) ((unsigned int*) ((char*) MODES + (k) * 0x10))
+#define PRESENT ((PRESENT_PARAMETERS_VIEW*) d3d_PresentParams)
+#define ADAPTER_CAPS(n) ((DEVICE_CAPS_VIEW*) (d3_DisplayAdapterTable[n].pad428 + 4))
 
 /* SIZE 0x10 */
 typedef struct {
@@ -109,11 +110,17 @@ struct D3DComObject {
 };
 
 typedef int(__stdcall* ADAPTERCOUNTFN)(void*);
+
 typedef int(__stdcall* ADAPTERIDENTFN)(void*, unsigned int, unsigned int, void*);
+
 typedef int(__stdcall* MODECOUNTFN)(void*, unsigned int);
+
 typedef int(__stdcall* ENUMMODEFN)(void*, unsigned int, unsigned int, void*);
+
 typedef int(__stdcall* DISPLAYMODEFN)(void*, unsigned int, void*);
+
 typedef int(__stdcall* CHECKTYPEFN)(void*, unsigned int, unsigned int, unsigned int, unsigned int, int);
+
 typedef int(__stdcall* CHECKFORMATFN)(
 	void*,
 	unsigned int,
@@ -123,14 +130,19 @@ typedef int(__stdcall* CHECKFORMATFN)(
 	unsigned int,
 	unsigned int
 );
+
 typedef int(__stdcall* CHECKDSMATCHFN)(void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
+
 typedef int(__stdcall* GETCAPSFN)(void*, unsigned int, unsigned int, void*);
 
 typedef void(__stdcall* D3_FONT_LOST_FN)(void*);
+
 typedef int(__stdcall* D3_COM_RELEASE_FN)(void*);
+
 typedef void(__stdcall* D3_PRESENT_FN)(void*, int, int, int, int);
 
 typedef int (*INDEXFN)(int count, int modes);
+
 typedef int(__stdcall*
 				CREATE_DEVICE_FN)(void* self, int adapter, int type, int window, int flags, void* present, int* out);
 
@@ -157,6 +169,12 @@ typedef struct {
 	int unbekannt_0a4[12];
 } DEVICE_CAPS_VIEW;
 
+extern DISPLAY_ADAPTER_INFO* d3_DisplayAdapterTable;
+extern HWND d3_DisplaySetupModeCombo;
+extern int d3d_DeviceType;
+extern int d3d_PresentWindow;
+extern int d3d_DeviceCaps[53];
+extern unsigned long d3_LastReleaseRefCount;
 void* __stdcall Direct3DCreate8(unsigned int version);
 long __stdcall D3DXCreateFont(Device* dev, HFONT font, Font** out);
 int io_ReadRegistryString(int, const char*, char*);
@@ -167,16 +185,51 @@ const char* d3_GetFormatName(int index);
 char* d3_FormatGuid(Guid* guid, char* out);
 char d3_ParseGuid(const char* str, Guid* out_guid);
 
-#define D3D d3_Direct3D8
-#define ADAPTERS ((char*) d3_DisplayAdapterTable)
-#define ADAPTERCOUNT d3_DisplayAdapterCount
-#define VTBL(off) (*(int*) (*(int*) D3D + (off)))
-#define MODES ((int*) (*(int*) (ADAPTERS + i * 0x508 + 0x504)))
-#define MODECOUNT (*(unsigned int*) (ADAPTERS + i * 0x508 + 0x500))
-#define MODEAT(k) ((unsigned int*) ((char*) MODES + (k) * 0x10))
-
-#define PRESENT ((PRESENT_PARAMETERS_VIEW*) d3d_PresentParams)
-#define ADAPTER_CAPS(n) ((DEVICE_CAPS_VIEW*) (d3_DisplayAdapterTable[n].pad428 + 4))
+int d3_DisplaySetupLastAdapter = -1;
+int dd_LineVertexCount = -1;
+float d3_GammaContrast[3] = {1.0f, 1.0f, 1.0f};
+float d3_GammaExponent[3] = {1.0f, 1.0f, 1.0f};
+const char d3_FormatNameTable[12][12] = {
+	"R8G8B8",
+	"A8R8G8B8",
+	"X8R8G8B8",
+	"R5G6B5",
+	"X1R5G5B5",
+	"A1R5G5B5",
+	"A4R4G4B4",
+	"R3G3B2",
+	"",
+	"A8R3G3B2",
+	"X4R4G4B4",
+	"A2B10G10R10"
+};
+const int d3_FormatBitsPerPixel[12] = {24, 32, 32, 16, 16, 16, 16, 8, 0, 16, 16, 32};
+DISPLAY_ADAPTER_INFO* d3_DisplayAdapterTable = 0;
+HWND d3_DisplaySetupModeCombo = 0;
+char d3_DisplaySetupAdapterCombo[4] = {0};
+void* d3_Direct3D8 = 0;
+/* Belongs to d8_vesa.c. */
+void* d3_Direct3DDevice8 = 0;
+void* d3_OverlayFont = 0;
+unsigned int d3_DisplayAdapterCount = 0;
+unsigned char d3_WindowedModeFlag = 0;
+void* dd_LineVertexData = 0;
+void* d3_LineVertexBuffer = 0;
+float d3_GammaBrightness[3] = {0};
+unsigned long d3_LastReleaseRefCount;
+int d3d_DeviceType;
+int d3d_PresentWindow;
+int d3d_DeviceCaps[53];
+int d3d_CapsRasterCaps;
+unsigned int d3_MaxTextureWidth;
+unsigned int d3_CapsMaxTextureDim;
+int d3d_CapsMaxAnisotropy;
+unsigned int d3d_CapsFVFCaps;
+unsigned int d3d_CapsMaxActiveLights;
+char d3d_PresentParams[52];
+int d3_ScreenWidth;
+int d3_ScreenHeight;
+int d3_RenderPixelFormat;
 
 /* ADDRESS: GOLDTL 0x0041a2a0 */
 /* ADDRESS: GOLDDETL 0x00417fe0 */
@@ -862,7 +915,7 @@ void d3_ReleaseGraphicsInterfaces(void)
 	}
 }
 
-#ifndef REBREW_GOLDDETL
+#if !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x0041b510 */
 void d3_DrawOverlayText(int viewportX, int viewportY, int text, int red, int green, int blue)
 {
@@ -894,8 +947,8 @@ void d3_DrawOverlayText(int viewportX, int viewportY, int text, int red, int gre
 	vtbl = (void**) ((D3D_DEVICE_VIEW*) obj)->vtbl;
 	((void(__stdcall*)(void*)) vtbl[0x8c / 4])(obj);
 }
-#endif
 
+#endif
 /* ADDRESS: GOLDTL 0x0041b5b0 */
 /* ADDRESS: GOLDDETL 0x00419250 */
 void dd_BeginLines(void)

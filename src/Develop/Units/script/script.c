@@ -1,4 +1,6 @@
 /* clang-format off */
+#define evt_ParseVariableAssignment evt_ParseVariableAssignment_in_header
+#define evt_PopCallFrame evt_PopCallFrame_in_header
 #include <stdarg.h>
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
 #include "Develop/game_structs.h"
@@ -20,6 +22,8 @@
 #include "Develop/rebrew_types.h"
 #include "Develop/rebrew_globals.h"
 #include "Develop/DieGildeAddOn/game/entity.h"
+#undef evt_ParseVariableAssignment
+#undef evt_PopCallFrame
 /* clang-format on */
 
 /* The text of the running script: read position, start and length. */
@@ -28,7 +32,6 @@
 #define BASE (((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_basis.p)
 #define LEN (((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_laenge)
 #define FRAME (*(EVT_CALL_FRAME**) (evt_CurrentScript + 0xc28))
-
 #define EVT_SCRIPT_COUNT 0x80
 #define EVT_COMMAND_COUNT 0x100
 
@@ -137,12 +140,25 @@ typedef struct script_427b40 {
 	void* owner;
 } EVT_SCRIPT;
 
+char* evt_AllocateLocalVariable(char* obj, int mode, int size, char* name);
+int evt_ClassifyScriptType(const char* s);
+int vfs_ReadData(char* buf, int size, int count, char* stream);
+int evt_RequestScriptExit(char* c);
+int evt_EvaluateExpression(char* pEnd);
+unsigned int evt_ParseVarDecl(char* script, unsigned int kind);
+void evt_RunGfxScript(char* c);
+int ecmd_Sleep();
+void d3_SelectSceneContext(int, int);
+int evt_ExecuteCommand(EVT_COMMAND* c);
+EVT_COMMAND* evt_FindCommand(const char* name);
+int evt_PopCallFrame(EVT_SCRIPT* s);
+
 /* The variables of this unit, in native order. */
 char evt_ScriptPath[256] = "x:\\engine\\gfx\\scripts\\";
 int evt_ActiveContextId = -1;
 int evt_NextScriptId = 1;
 int evt_LastGfxScriptId = -1;
-
+char str_minus[] = "-";
 char* evt_ScriptSlots = 0;
 char* evt_CurrentScript = 0;
 void* evt_CommandEntryTable = 0;
@@ -158,7 +174,6 @@ char* evt_WaitingScriptTask = 0;
 int evt_ReturnValue = 0;
 int evt_BraceDepth = 0;
 int evt_GfxScriptStackDepth = 0;
-
 /* COMMON: LINK places these by the hash of their names. */
 char* evt_GfxScriptStack[32];
 int evt_NormalizeDebugOffsets[2048];
@@ -166,27 +181,11 @@ char evt_Keywords[9][16];
 int evt_LoadedScriptLen;
 char evt_StringResult[256];
 char evt_StringArguments[8][0x60];
-char evt_Delimiters[30][5]; /* the lexer counts from 1 */
+char evt_Delimiters[30][5];
+/* the lexer counts from 1 */
 struct EVT_VARIABLE_TABLE evt_GlobalVariables;
 int evt_NativeMathResultBits;
 void* evt_ScriptErrorLog;
-
-char* evt_AllocateLocalVariable(char* obj, int mode, int size, char* name);
-int evt_ClassifyScriptType(const char* s);
-int vfs_ReadData(char* buf, int size, int count, char* stream);
-char* strchr(const char* s, int c);
-char* strncpy(char* dst, const char* src, unsigned int n);
-int evt_RequestScriptExit(char* c);
-int evt_EvaluateExpression(char* pEnd);
-unsigned int evt_ParseVarDecl(char* script, unsigned int kind);
-int sprintf(char* a0, const char* a1, ...);
-char* strcpy(char* a0, const char* a1);
-void evt_RunGfxScript(char* c);
-int ecmd_Sleep();
-void free(void* p);
-void d3_SelectSceneContext(int, int);
-int evt_ExecuteCommand(EVT_COMMAND* c);
-EVT_COMMAND* evt_FindCommand(const char* name);
 
 /* Reports a script error: logs the message with its source line. */
 /* ADDRESS: GOLDTL 0x00425bf0 */

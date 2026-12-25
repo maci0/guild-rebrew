@@ -1,30 +1,17 @@
-/* The flight of cannon balls. */
 /* clang-format off */
 #include <math.h>
 #include <stdlib.h>
 #include "Develop/client_types.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/d3/d3_projectile_entry.h"
+
+#if defined(REBREW_GOLD)
+#include <windows.h>
+#endif
 /* clang-format on */
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
-
-/* Lengths of the game are inches, those of the flight model metres. */
-static const float flt_inches_per_meter = 39.37008f;
-static const float flt_0_0254 = 0.0254f; /* metres per inch */
-static const float flt_9_81 = 9.81f;     /* gravity */
-static const float flt_inv_74 = 0.0135135138f;
-static const float flt_inv_148 = 0.006756757f;
-const float flt_7874_0 = 7874.0f;  /* density of iron, for the cannon files */
-static const float flt_1_2 = 1.2f; /* density of air */
-static const float flt_0_1_2 = 0.1f;
-const float flt_60_0 = 60.0f; /* strongest wind, for weather.c too */
-
-float d3_ProjectileTimeScale = 1.5f;
-float d3_TerrainTraceClearance = 98.4252f;
-/* The wind: direction x, y, z and strength. weather.c changes it during the day. */
-float d3_DefaultParticleColor[4] = {0.0f, 0.0f, 1.0f, 25.0f};
 
 typedef struct {
 	float x;
@@ -32,8 +19,8 @@ typedef struct {
 	float z;
 	float w;
 } VECTOR4;
-/* SIZE 0x10 */
 
+/* SIZE 0x10 */
 /* The same record as D3_PROJECTILE_ENTRY, as the function that fills it reads it. */
 typedef struct {
 	VECTOR4 cur;
@@ -50,17 +37,49 @@ typedef struct {
 	int time;
 	int age;
 } Particle;
-/* SIZE 0x68 */
 
+/* SIZE 0x68 */
 extern int gm_GameTicks;
 extern int tp_ch_PathGrid;
-extern const float d3_BasisUpX;
-extern const float d3_BasisUpY;
-extern const float d3_BasisUpZ;
 extern float d3_UnitAxisVectors[3];
-
 float gm_RandomFloat01(void);
 int d3_TraceTerrainSegment(void* map, VECTOR3* from, VECTOR3* to, int gx, int gy, int* ox, int* oy);
+
+/* strongest wind, for weather.c too */
+float d3_ProjectileTimeScale = 1.5f;
+float d3_TerrainTraceClearance = 98.4252f;
+/* The wind: direction x, y, z and strength. weather.c changes it during the day. */
+float d3_DefaultParticleColor[4] = {0.0f, 0.0f, 1.0f, 25.0f};
+/* Lengths of the game are inches, those of the flight model metres. */
+static const float flt_inches_per_meter = 39.37008f;
+static const float flt_0_0254 = 0.0254f;
+/* metres per inch */
+static const float flt_9_81 = 9.81f;
+/* gravity */
+static const float flt_inv_74 = 0.0135135138f;
+static const float flt_inv_148 = 0.006756757f;
+const float flt_7874_0 = 7874.0f;
+/* density of air */
+static const float flt_0_1_2 = 0.1f;
+const float flt_60_0 = 60.0f;
+
+#if defined(REBREW_GOLD)
+const GUID IID_IDirect3DTexture2 = {0x93281502, 0x8cf8, 0x11d0, {0x89, 0xab, 0x00, 0xa0, 0xc9, 0x05, 0x41, 0x29}};
+const GUID IID_IDirect3D3 = {0xbb223240, 0xe72b, 0x11d0, {0xa9, 0xb4, 0x00, 0xaa, 0x00, 0xc0, 0x99, 0x3e}};
+/* DirectX 6 */
+const GUID IID_IDirectDraw4 = {0x9c59509a, 0x39bd, 0x11d1, {0x8c, 0x4a, 0x00, 0xc0, 0x4f, 0xd9, 0x30, 0xc5}};
+/* DirectShow */
+const GUID IID_IGraphBuilder = {0x56a868a9, 0x0ad4, 0x11ce, {0xb0, 0x3a, 0x00, 0x20, 0xaf, 0x0b, 0xa7, 0x70}};
+const GUID IID_IBasicVideo = {0x56a868b5, 0x0ad4, 0x11ce, {0xb0, 0x3a, 0x00, 0x20, 0xaf, 0x0b, 0xa7, 0x70}};
+const GUID IID_IVideoWindow = {0x56a868b4, 0x0ad4, 0x11ce, {0xb0, 0x3a, 0x00, 0x20, 0xaf, 0x0b, 0xa7, 0x70}};
+const GUID IID_IBasicAudio = {0x56a868b3, 0x0ad4, 0x11ce, {0xb0, 0x3a, 0x00, 0x20, 0xaf, 0x0b, 0xa7, 0x70}};
+const GUID IID_IMediaEventEx = {0x56a868c0, 0x0ad4, 0x11ce, {0xb0, 0x3a, 0x00, 0x20, 0xaf, 0x0b, 0xa7, 0x70}};
+const GUID IID_IMediaControl = {0x56a868b1, 0x0ad4, 0x11ce, {0xb0, 0x3a, 0x00, 0x20, 0xaf, 0x0b, 0xa7, 0x70}};
+const GUID CLSID_FilterGraph = {0xe436ebb3, 0x524f, 0x11ce, {0x9f, 0x53, 0x00, 0x20, 0xaf, 0x0b, 0xa7, 0x70}};
+#endif
+
+/* density of iron, for the cannon files */
+static const float flt_1_2 = 1.2f;
 
 /* ADDRESS: GOLDTL 0x005e8de0 */
 /* ADDRESS: GOLDDETL 0x005ca090 */

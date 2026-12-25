@@ -128,7 +128,8 @@ extern int gm_GameTime;
 extern int d2_HudTopBarXOffsets[];
 static const float flt_0_1591549 = 0.15915494f;
 #include "Develop/client_types.h"
-static const double dbl_4_0 = 4.0;
+
+extern const double dbl_4_0;
 #ifndef REBREW_GOLD
 extern Win_1015f40 d2_Windows[0x60];
 #endif
