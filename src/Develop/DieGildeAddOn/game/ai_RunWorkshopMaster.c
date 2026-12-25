@@ -52,7 +52,6 @@ extern char* lpObjektePROT; /* entity type table, entry stride 0x41 */
 #if defined(REBREW_GOLD)
 extern unsigned short gm_GameTimeHour;
 #endif
-extern int ai_TrackedGoodPlanCounts[];
 
 void* gm_QueryEntities(int, int, int, int, int);
 void ai_CollectBuildingGoodsPlan(AI_MASTER_ENTITY*, void*, void*);
@@ -76,7 +75,6 @@ void ai_MeisterCollectTrans(AI_MASTER_ENTITY*);
 void ai_MeisterTrade(AI_MASTER_ENTITY*, void*);
 void ai_DispatchMeisterAction(AI_MEISTER_PLAN*);
 int sprintf(char*, const char*, ...);
-extern char ai_TrackedGoodPlanEntries[];
 
 #define type_entry(id) (((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[(id)]))
 #define PROTO(id) (((OBJECT_PROTOTYPE*) lpObjektePROT)[(id)])

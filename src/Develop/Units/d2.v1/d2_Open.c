@@ -115,7 +115,6 @@ char* d3_LoadTextureWithDefaultTint(char* name, int force_full_resolution);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #endif
 
-extern int d2_DirtyMinY;
 /* ADDRESS: GOLD 0x00473c00 */
 /* ADDRESS: GOLDTL 0x004700a0 */
 /* ADDRESS: GOLDDETL 0x004635e0 */

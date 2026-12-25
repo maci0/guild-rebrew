@@ -1,4 +1,3 @@
-extern char* evt_CurrentScript;
 
 /* 0x006332b8 */
 

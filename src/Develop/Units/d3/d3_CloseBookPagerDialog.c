@@ -6,7 +6,6 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/d2.v1/d2_book_record.h"
 /* clang-format on */
-extern unsigned char d3_WBufferEnabled;
 int d3_FindSceneObjectByName(int, int);
 char d3_SetObjectVisible(char*, char);
 char* d3_CreateSceneModelObject(char*, float*, float*, char*);

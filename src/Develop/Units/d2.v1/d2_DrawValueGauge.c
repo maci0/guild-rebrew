@@ -500,7 +500,6 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 	e->f_64 = 0;
 }
 #else
-extern float flt_0_0;         /* 0x006628a8 */
 extern int d2_CurrentFont;    /* 0x0067d378 */
 extern int d2_DefaultFontId;  /* 0x0067d398 */
 extern int d2_SharedTempX;    /* 0x0102d020 */
@@ -975,7 +974,5 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 	}
 
 	e->value_074 = 0;
-#if defined(REBREW_GOLDDETL)
-#endif
 }
 #endif

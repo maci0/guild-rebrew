@@ -13,7 +13,6 @@ typedef struct StatsProto {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/client_types.h"
 extern CRIME_GRID_CELL gm_CrimeGrid[9][8];
-extern float flt_0_7;
 extern unsigned char* g_entity_ptr;
 extern unsigned short plt_PairTable[]; /* per-kind limits, 4 words each */
 #if defined(REBREW_GOLD)
@@ -25,7 +24,6 @@ extern unsigned short plt_PairTable[]; /* per-kind limits, 4 words each */
 extern int g_7f4e0c[];   /* record array base + 0x16c, stride 0x21c */
 extern float g_99ef90[]; /* cell table, 6 floats per entry */
 extern float g_99ef94[];
-extern float flt_0_7;
 #endif
 extern char gm_LastCityPopTime[];
 #define ADDR_99F590 ((int) gm_LastCityPopTime)

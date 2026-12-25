@@ -7,8 +7,6 @@
 #include <stdio.h>
 #include <string.h>
 
-extern double dbl_6640e8;
-extern double dbl_6629c8;
 extern char d3_FloorFogClampEnabled;
 extern int d3_FogDensitySetting;
 extern float d3_FogDistanceScale;

@@ -4,10 +4,6 @@
 
 #include <string.h>
 extern pos14_7f4c00 gm_GameTime;
-extern int gm_GameTimeHour;
-extern int gm_GameTimeSliceDword;
-extern short gm_GameTimeTailWord;
-extern char gm_EntityIdField[];
 extern char gm_EntitySlotTable[];
 
 char* he_StartHandlungSearch(int, int, int, int, int);

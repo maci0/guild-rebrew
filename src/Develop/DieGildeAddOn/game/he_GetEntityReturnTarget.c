@@ -82,11 +82,8 @@ out:
 #include "Develop/client_types.h"
 
 #include <math.h>
-extern unsigned char g_entity_base[];
 extern char gm_EntitySlotTable[];
 extern int gm_GameTimeHour;
-extern int gm_GameTimeSliceDword;
-extern short gm_GameTimeTailWord;
 extern float gm_BuildingOpenHours[];
 extern float gm_BuildingCloseHours[];
 static const float flt_7000_0 = 7000.0f;
@@ -265,9 +262,8 @@ void he_RunDailyRoutine(char* action)
 			int out2;
 
 			if ((DAILY_ENT[idx].f_165 != 0 || DAILY_ENT[idx].occupation != 0) && DAILY_ENT[idx].building != 0 &&
-				DAILY_ENT[idx].instance != 0 && (def = DAILY_DEF(DAILY_ENT[idx].building), *def != 4) &&
-				*def != 0x10 && *def != 0x13 &&
-				he_GetEntityHomeTarget((char*) &DAILY_ENT[idx], &out1, &out2, 0) != 0 &&
+				DAILY_ENT[idx].instance != 0 && (def = DAILY_DEF(DAILY_ENT[idx].building), *def != 4) && *def != 0x10 &&
+				*def != 0x13 && he_GetEntityHomeTarget((char*) &DAILY_ENT[idx], &out1, &out2, 0) != 0 &&
 				(out1 != DAILY_ENT[idx].instance[11] || out2 != DAILY_ENT[idx].instance[12])) {
 				if ((DAILY_ENT[idx].flags & 0x800) == 0) {
 					if (DAILY_ENT[DAILY_ENT[idx].building->slot_index.u16].kind == 6 ||
@@ -303,9 +299,8 @@ void he_RunDailyRoutine(char* action)
 				break;
 			}
 			if ((DAILY_ENT[idx].f_165 != 0 || DAILY_ENT[idx].occupation != 0) && DAILY_ENT[idx].building != 0 &&
-				DAILY_ENT[idx].instance != 0 && (def = DAILY_DEF(DAILY_ENT[idx].building), *def != 4) &&
-				*def != 0x10 && *def != 0x13 &&
-				he_GetEntityHomeTarget((char*) &DAILY_ENT[idx], &out1, &out2, 0) != 0 &&
+				DAILY_ENT[idx].instance != 0 && (def = DAILY_DEF(DAILY_ENT[idx].building), *def != 4) && *def != 0x10 &&
+				*def != 0x13 && he_GetEntityHomeTarget((char*) &DAILY_ENT[idx], &out1, &out2, 0) != 0 &&
 				(out1 != DAILY_ENT[idx].instance[11] || out2 != DAILY_ENT[idx].instance[12]) &&
 				(DAILY_ENT[idx].flags & 0x800) == 0) {
 				cm_RequestCancelEntityEvent(DAILY_ENT[idx].id);

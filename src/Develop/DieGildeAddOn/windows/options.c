@@ -595,9 +595,6 @@ int d2_CreateRadioGroup(int n, ...);
 void d2_UpdateRadioGroup(int);
 
 #if defined(REBREW_GOLD)
-extern char str_misc_Messagebox_VERY_BIG[];
-extern char str_misc_Messagebox_BIG[];
-extern char str_misc_Messagebox_Autosize[];
 extern int g_6333fc;
 extern char* g_6ed980;
 extern int g_6ed938;

@@ -7,9 +7,6 @@
 #include <math.h>
 
 extern pos14_7f4c00 gm_GameTime;
-extern int gm_GameTimeHour;
-extern int gm_GameTimeSliceDword;
-extern short gm_GameTimeTailWord;
 extern char gm_EntityIdField[];
 
 int* d3snd_QueueSound(int, int, char*, int, int);

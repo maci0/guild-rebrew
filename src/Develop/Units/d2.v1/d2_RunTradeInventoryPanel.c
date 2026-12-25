@@ -159,7 +159,6 @@ typedef struct {
 
 extern char str_empty[];
 extern unsigned char cm_LastCartEscortCount;
-extern char d2_WareOutputLanes[];
 extern Slot_778da0 d2_StockUiSlots[16];
 extern Slot_778da0 d2_TradeCartUiSlots[8];
 extern char* d2_InventoryPanelEntity;

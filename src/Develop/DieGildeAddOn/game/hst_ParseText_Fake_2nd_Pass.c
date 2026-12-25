@@ -12,8 +12,6 @@ typedef struct Slot {
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern char str_hst_ParseText_Fake_2nd_Pass_failed_Syntax_Er
-	[]; /* hst_ParseText_Fake_2nd_Pass() failed: Syntax Error in Label %i < %s > */
 
 int sprintf(char*, const char*, ...);
 Slot* hst_ParseCommandline_1st_Pass(int id);

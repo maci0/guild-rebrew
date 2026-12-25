@@ -896,7 +896,6 @@ void d3_DisposeObject(MODEL_SCENE_OBJ* object);
 #if !defined(REBREW_GOLD)
 Tex* d3_LoadOrReuseTexture(Cell* name, int style, int flags, int control);
 #endif
-extern char d3_ClipVertices[];
 void d3_ChangeObjectTransparency(int, char*, D3_RELEASE_COL);
 
 #if !defined(REBREW_GOLD)

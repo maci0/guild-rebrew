@@ -56,7 +56,6 @@ extern int cut_BombSampleBank;
 #ifdef REBREW_GOLD
 extern unsigned short* cut_CombatDefenderEntity;
 #endif
-extern double dbl_1_1;
 extern char cut_CameraUpdateEnabled[];
 typedef struct BuildingRow4d1ff0 {
 	unsigned char kind;

@@ -691,7 +691,6 @@ extern int g_14ce72c;
 #if !defined(REBREW_GOLD)
 extern unsigned long d3_LastReleaseRefCount;
 #endif
-extern char d3_ClipVertices[];
 void d3_ChangeObjectTransparency(int, char*, D3_RELEASE_COL);
 
 #if defined(REBREW_GOLD)

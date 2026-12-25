@@ -68,7 +68,6 @@ extern float d3_CameraMinPitch;
 extern float d3_CameraMaxHeight;
 extern float d3_CameraMaxPitch;
 extern float d3_UnitAxisVectors[3];
-extern float flt_20_0;
 static const double dbl_2_div_33 = 2.0 / 33.0;
 static const float flt_0_0035 = 0.0035f;
 static const float flt_0_0015 = 0.0015f;

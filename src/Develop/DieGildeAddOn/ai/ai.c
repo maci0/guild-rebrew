@@ -231,8 +231,6 @@ void ai_BuildActionCandidates(AI_TURN_ENTITY_ai_UpdateEntityTurn* subjectArg);
 int gm_GetElapsedMinutes(GAME_TIMESTAMP* a, GAME_TIMESTAMP* b);
 void ai_RepairMeisterObjects(char* e);
 #endif
-extern char* txt_TextEntries[];
-extern unsigned int vfs_fwrite(void* buf, int size, int count, char* stream);
 
 #if defined(REBREW_SERVER)
 int gm_RandomMod(int range);
@@ -244,15 +242,11 @@ int gm_LookupEntityRecordById(int);
 #endif
 void gm_KillSpieler(int index, int param);
 void* gm_NextEntityQueryMatch(void);
-extern unsigned char ahm_AvatarTable[];
 int* gm_LookupWeaponSpec(int);
 
 #if !defined(REBREW_SERVER)
-extern ALCHEMY_PLAYER_PROTOTYPE* ahm_PlayerPrototypes;
-extern ALCHEMY_RECIPE_PROTOTYPE* ahm_RecipePrototypes;
 __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 unsigned int vfs_ReadData(char* buf, unsigned int size, unsigned int count, void* f);
-extern char s_6b5c60[];
 void ahm_ShufflePlayerPrototypes(void);
 int ahm_FindObjektByObName(char* name);
 char* ahm_GetWorkshopOwner(char* building);
@@ -261,7 +255,6 @@ int cm_RequestAhmCommand(AHM_COMMAND_MSG* message);
 #endif
 int ahm_CountActiveSlots(char* entity);
 unsigned short* gm_QueryEntities(int, int, ...);
-extern void gm_RemoveObjectByType(int*, int);
 void init_SpawnBuildingCharacter(int, int, int, int, int);
 void ch_AssignHeadIcon(unsigned short*);
 int ahm_CountUnusedAvatars(void);

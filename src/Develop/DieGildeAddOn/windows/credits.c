@@ -39,7 +39,6 @@ extern Win_1015f40 d2_Windows[0x60];
 #if defined(REBREW_GOLD)
 extern char gm_InWorldHud;
 #endif
-extern int sv_ClickedObjekt;
 int RegisterStatusText(char*, int, int);
 extern char str_empty[];
 void d2_ShowStatusBanner(char*);

@@ -776,7 +776,6 @@ long _ftol(double);
 extern float d3_ProjectionMatrix[16];
 float* __stdcall D3DXVec3Project(float*, float*, D3_PICK_VIEWPORT*, float*, float*, float*);
 #endif
-extern float flt_1;
 extern float d3_FrustumCornerRays[];
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)

@@ -18,10 +18,6 @@ int sprintf(char* buf, const char* fmt, ...);
 int atoi(const char* s);
 void hst_ResetHistoryGroup(int n);
 
-#if defined(REBREW_GOLD)
-extern unsigned char hst_HistoryTextActive; /* 0x006f0724 */
-
-#endif
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>

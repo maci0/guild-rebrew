@@ -7,7 +7,6 @@
 #include "Develop/Units/d2.v1/gold_window.h"
 extern char d2_FormRecordsV1[96][3796];
 extern char d2_FormRecordsV2[96][4124];
-extern char* d3_FlaggedObjects[];
 extern GOLD_GUI_WINDOW d2_Windows[];
 extern char d2_Forms[];
 extern char* txt_TextEntries[];

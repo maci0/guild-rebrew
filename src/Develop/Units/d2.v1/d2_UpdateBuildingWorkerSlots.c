@@ -1,10 +1,9 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/d2_gui_control.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 #include <stdio.h>
-extern char* g_entity_type_table;
-#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_empty[];
 extern int d2_PlayerBarFormId;
 extern char d2_PlayerBarEntityFilterMode;

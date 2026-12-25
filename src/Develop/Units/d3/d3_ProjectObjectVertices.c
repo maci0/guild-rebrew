@@ -7,7 +7,6 @@ extern float d3_FogStart;
 extern float d3_FogStartSquared;
 extern float d3_ProjectionScaleY;
 extern float d3_ProjectionDist;
-extern char d3_SceneRootSentinel[];
 extern float d3_ViewportCenterY;
 char d3_MatchObjectTypeMask(int, unsigned int);
 

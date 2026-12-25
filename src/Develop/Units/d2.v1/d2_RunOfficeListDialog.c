@@ -40,8 +40,6 @@ void d2_SetFormVisibility(int, int);
 int main_RunFrameLoop(int, int);
 void d2_DestroyForm(int);
 
-extern char gm_SlotTableKindView[];
-
 /* ADDRESS: GOLDTL 0x005cadc0 */
 /* ADDRESS: GOLD 0x005beba0 */
 /* ADDRESS: GOLDDE 0x005bea50 */
