@@ -350,6 +350,7 @@ int d2_RunNetLobbySetup(void)
 					while (cm_GetCommandStatus(d) == 0) {
 						cm_StepCommandQueue();
 					}
+#if !defined(REBREW_GOLD)
 					if (d2_ChooseProfession(0x24087)) {
 						d2_NetLobbyPlayerProfile.profession = d2_MenuPlayerSetup[3];
 						d = lb_SendPlayerRecord(&d2_NetLobbyPlayerProfile);
@@ -357,6 +358,7 @@ int d2_RunNetLobbySetup(void)
 							cm_StepCommandQueue();
 						}
 					}
+#endif
 				}
 			}
 			else {
@@ -895,6 +897,7 @@ int d2_RunPlayerEditorDialog(int msg, int param)
 	}
 }
 
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00593ff0 */
 int d2_ChooseProfession(int a1)
 {
@@ -960,6 +963,7 @@ int d2_ChooseProfession(int a1)
 	d2_DestroyForm(dlg);
 	return r;
 }
+#endif
 
 /* ADDRESS: GOLD 0x0058bb50 */
 /* ADDRESS: GOLDDE 0x0058ba70 */
