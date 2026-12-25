@@ -729,7 +729,7 @@ extern int d2_MouseCursorResourceId;
 
 #if defined(REBREW_GOLD)
 extern char* g_6ed918;
-extern int g_f8f084;
+extern int d2_FontHeight;
 extern unsigned char g_6ed98c;
 int d2_LockSurface(char*);
 #endif
@@ -1184,7 +1184,7 @@ void d2_DrawSpriteGridSlot(char* obj, int x, int y)
 		entry = (int*) cur;
 		if (*entry != -1) {
 			px = x + *(short*) (g_6ed918 + d2_MouseCursorResourceId * 84 + 80) + index % 3 * 26;
-			py = (g_f8f084 + 26) * (index / 3) + y;
+			py = (d2_FontHeight + 26) * (index / 3) + y;
 			resource = (char*) d2_GetResourceData(*entry);
 			if (d2_DrawOrMeasureSpriteFrame(px, py, obj, resource, g_6ed98c, -2, 0)) {
 				font = entry[1];
@@ -1208,7 +1208,7 @@ void d2_DrawSpriteGridSlot(char* obj, int x, int y)
 				else {
 					sprintf(label, "%i", font);
 				}
-				d2_DrawWordWrappedText(px - 8, py + 24, 40, g_f8f084, obj, label, 8);
+				d2_DrawWordWrappedText(px - 8, py + 24, 40, d2_FontHeight, obj, label, 8);
 			}
 			index++;
 		}

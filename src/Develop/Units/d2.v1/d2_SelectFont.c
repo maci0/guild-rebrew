@@ -5,12 +5,10 @@
 /* Offset of the line height in a font bank, and the variable that keeps it. */
 #ifdef REBREW_GOLD
 #define FONT_BANK_HEIGHT 0x2e
-#define FONT_HEIGHT g_f8f084
-extern int g_f8f084;
 #else
 #define FONT_BANK_HEIGHT 8
-#define FONT_HEIGHT d2_FontHeight
 #endif
+extern int d2_FontHeight;
 
 typedef struct RESOURCE_ENTRY {
 	char pad0[0x3c];
@@ -34,7 +32,7 @@ char* d2_SelectFont(int index)
 	}
 	d2_CurrentFontBank = d2_GetResourceData(index);
 	d2_CurrentFont = index;
-	FONT_HEIGHT = *(unsigned short*) (d2_CurrentFontBank + FONT_BANK_HEIGHT);
+	d2_FontHeight = *(unsigned short*) (d2_CurrentFontBank + FONT_BANK_HEIGHT);
 	if (index == d2_DefaultFontId) {
 		d2_DefaultFontSpaceWidth = 8;
 	}
