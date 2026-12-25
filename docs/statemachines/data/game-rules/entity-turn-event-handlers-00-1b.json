@@ -1212,7 +1212,7 @@
       ],
       "returns": "0",
       "doc": "The event happens. Favor with every AI person of the same occupation group rises by rand(8) + 1, and the entity pays (rand(4) + 1) percent of its wealth, 1 to 4 percent; the 1 is the double dbl_1_0_alt at GoldTL 0x006629c8. The entity is told by a message.",
-      "src": "gm_HandleMsg19GrantBonusAndFavor:35"
+      "src": "gm_HandleMsg19GrantBonusAndFavor:32"
     },
     {
       "from": "route",
@@ -1352,7 +1352,7 @@
       ],
       "returns": "0",
       "doc": "The event happens. The entity receives (rand(4) + 2) percent of its own wealth from nowhere (source -1). The message also names a number from 3 to 8, the degree of kinship of the relative (\"%i time removed\").",
-      "src": "gm_ApplyEntityPercentDebit:24"
+      "src": "gm_ApplyEntityPercentDebit:19"
     },
     {
       "from": "route",

@@ -167,13 +167,13 @@
         "gm_RandomMod"
       ],
       "returns": "0",
-      "src": "ai_StartSpionage:17",
+      "src": "ai_StartSpionage:18",
       "doc": "No suitable target exists among the entities the actor knows, so the plan is dropped."
     },
     {
       "from": "c-target",
       "to": "c-price",
-      "src": "ai_StartSpionage:17",
+      "src": "ai_StartSpionage:18",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -184,13 +184,13 @@
         "gm_CalcPersonWealth"
       ],
       "returns": "0",
-      "src": "ai_StartSpionage:32",
+      "src": "ai_StartSpionage:27",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-price",
       "to": "c-active",
-      "src": "ai_StartSpionage:32",
+      "src": "ai_StartSpionage:27",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -201,7 +201,7 @@
         "he_StartHandlungSearch"
       ],
       "returns": "0",
-      "src": "ai_StartSpionage:35",
+      "src": "ai_StartSpionage:30",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -211,7 +211,7 @@
         "ret = 0x25"
       ],
       "doc": "The character will have the rival spied on. out1 = {type 7, target id, 1, +0x10 price}, out2 is zeroed.",
-      "src": "ai_StartSpionage:38"
+      "src": "ai_StartSpionage:33"
     }
   ],
   "notes": [
