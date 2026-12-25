@@ -912,7 +912,7 @@ void he_RunDeathPact(char* event)
 						req.b = ((HE_ACTION_RECORD*) event)->f_ac.s32;
 						req.c = *(int*) ((found & 0xffff) * 0x21c + (unsigned long) &gm_EntityIdField);
 						req.d = ref;
-						if ((unsigned short) ((int (*)(int)) gm_RandomMod)(2) != 0) {
+						if ((unsigned short) gm_RandomMod(2) != 0) {
 							he_AcceptDeathPactPayment(
 								(char*) &req,
 								(char*) ((found & 0xffff) * 0x21c + (unsigned long) &gm_EntitySlotTable)

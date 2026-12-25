@@ -1060,14 +1060,14 @@ int ai_ShouldConfessTrialTorture(int* trial)
 /* ADDRESS: GOLDDE 0x004941b0 */
 int IsRandomSecondChoice(int* unused_event)
 {
-	return (short) ((int (*)(int)) gm_RandomMod)(2) != 0;
+	return (short) gm_RandomMod(2) != 0;
 }
 
 /* ADDRESS: GOLDDETL 0x00482640 */
 /* ADDRESS: GOLDDE 0x004941d0 */
 int ai_SelectRandomTorture(void)
 {
-	return ((int (*)(int)) gm_RandomMod)(7) & 0xffff;
+	return gm_RandomMod(7) & 0xffff;
 }
 
 /* ADDRESS: GOLDTL 0x00493800 */

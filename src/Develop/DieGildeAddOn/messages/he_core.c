@@ -1196,7 +1196,7 @@ void he_StartResourceSuchen(char* p)
 {
 	*(ACTION_CLOCK14*) (p + 0x52) = *(ACTION_CLOCK14*) (p + 0x44);
 	*(ACTION_CLOCK14*) (p + 0x60) = *(ACTION_CLOCK14*) (p + 0x44);
-	gm_AddTime(p + 0x52, 7, (((int (*)(int)) gm_RandomMod)(0x1e) & 0xffff) + 0x1e, 0);
+	gm_AddTime(p + 0x52, 7, (gm_RandomMod(0x1e) & 0xffff) + 0x1e, 0);
 }
 
 /* Advances a message action through its states, resolves the sender entity

@@ -439,7 +439,7 @@ int gm_HandleMsg01DebitWealth(int* noticeRequest)
 	if (ent->f_166.u8 == 0xe) {
 		return 0x400;
 	}
-	v = ((int (*)(int)) gm_RandomMod)(3) & 0xffff;
+	v = gm_RandomMod(3) & 0xffff;
 	d = (double) v + 2.0;
 	w = gm_CalcPersonWealth(ent->entity_index.s16);
 	v = (((double) w * d) * 0.01);
@@ -511,7 +511,7 @@ int gm_HandleMsg02PayOfficeHolder(int* request)
 	}
 	return 0x400;
 found:
-	v = ((int (*)(int)) gm_RandomMod)(4) & 0xffff;
+	v = gm_RandomMod(4) & 0xffff;
 	d = (double) v + 2.0;
 	w = gm_CalcPersonWealth(hit->entity_index.s16);
 	v = (((double) w * d) * 0.01);
@@ -600,16 +600,11 @@ int gm_ApplyEntityPercentDebit(void* request)
 	if (entity == 0) {
 		return 1;
 	}
-	n = ((int (*)(int)) gm_RandomMod)(4) & 0xffff;
+	n = gm_RandomMod(4) & 0xffff;
 	pct = (double) n + 2.0;
 	n = gm_CalcPersonWealth(entity->entity_index.s16);
 	amount = (((double) n * pct) * 0.01);
-	io_FormatTextBuffer(
-		buf,
-		*(unsigned short*) ((char*) request + 4) + 0x12e7,
-		(((int (*)(int)) gm_RandomMod)(6) & 0xffff) + 3,
-		amount
-	);
+	io_FormatTextBuffer(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, (gm_RandomMod(6) & 0xffff) + 3, amount);
 	cm_RequestTransferCurrencyNoKill(*(int*) request, -1, gm_ActiveTownIndex, amount);
 	len = strlen(buf);
 	he_PostEntityMessage(entity->entity_id.s32, entity->entity_id.s32, buf, 0x100 < len, 0x603, 0);
@@ -630,7 +625,7 @@ __inline static int RandomMoneyTransfer(void* request, double increment, double 
 	if (entity == 0) {
 		return 1;
 	}
-	n = ((int (*)(int)) gm_RandomMod)(3) & 0xffff;
+	n = gm_RandomMod(3) & 0xffff;
 	d = (double) n + increment;
 	n = gm_CalcPersonWealth(entity->entity_index.s16);
 	amount = (((double) n * d) * scale);
@@ -684,8 +679,8 @@ int gm_ApplyType16PercentDebit(void* request)
 		return 0x400;
 	}
 	{
-		gm_StartFilteredEntitySearch(1, 1, arr[((int (*)(int)) gm_RandomMod)(i) & 0xffff]);
-		n = ((int (*)(int)) gm_RandomMod)(5) & 0xffff;
+		gm_StartFilteredEntitySearch(1, 1, arr[gm_RandomMod(i) & 0xffff]);
+		n = gm_RandomMod(5) & 0xffff;
 		d = (double) n + 2.0;
 		n = gm_CalcPersonWealth(p->entity_index.s16);
 		r = (((double) n * d) * 0.01);
@@ -723,7 +718,7 @@ int gm_HandleDebitPercentMsg(void* noticeRequest)
 	if (p == 0) {
 		return 1;
 	}
-	n = ((int (*)(int)) gm_RandomMod)(3) & 0xffff;
+	n = gm_RandomMod(3) & 0xffff;
 	d = (double) n + 2.0;
 	n = gm_CalcPersonWealth(p->entity_index.s16);
 	r = (((double) n * d) * 0.01);
@@ -1121,7 +1116,7 @@ int gm_HandleMsg15BoostFavor(int* request)
 		return 0x400;
 	}
 	slot = (ENTITY_SLOT*) ((int) &gm_EntitySlotTable + (frame[0] & 0xffff) * 0x21c);
-	code = (((int (*)(int)) gm_RandomMod)(4) & 0xffff) * 2 + 4;
+	code = (gm_RandomMod(4) & 0xffff) * 2 + 4;
 	cm_RequestCopyEntityData(ent[1], slot->entity_id.s32, code, 1);
 	id = slot->entity_index.u16;
 	io_FormatTextBuffer(text, *(unsigned short*) ((char*) request + 4) + 0x12e7, id, id);
@@ -1298,14 +1293,9 @@ int gm_HandleMsg19GrantBonusAndFavor(int* request)
 		if (key != gm_MapEntityStatRange(*(unsigned char*) (i + 0x162))) {
 			continue;
 		}
-		cm_RequestCopyEntityData(
-			rec->entity_id.s32,
-			*(int*) (i + 2),
-			(((int (*)(int)) gm_RandomMod)(8) & 0xffff) + 1,
-			1
-		);
+		cm_RequestCopyEntityData(rec->entity_id.s32, *(int*) (i + 2), (gm_RandomMod(8) & 0xffff) + 1, 1);
 	}
-	t = ((int (*)(int)) gm_RandomMod)(4) & 0xffff;
+	t = gm_RandomMod(4) & 0xffff;
 	d = (double) t + 1.0;
 	v = gm_CalcPersonWealth(rec->entity_index.u16);
 	r = (0.01 * ((double) v * d));
@@ -2621,7 +2611,7 @@ int gm_HandleMsg30DamageWorker(unsigned short* request)
 				e = gm_FindNextFilteredEntity();
 			} while (e != 0);
 			if (count != 0) {
-				pick = list[((int (*)(int)) gm_RandomMod)(count) & 0xffff];
+				pick = list[gm_RandomMod(count) & 0xffff];
 				i = 0;
 				for (p = (char*) ((int) &gm_EntitySlotTable + 0x16c); (int) p < ((int) &gm_EntitySlotTable + 0x6556c);
 					 p += 0x21c, i++) {
@@ -2633,12 +2623,12 @@ int gm_HandleMsg30DamageWorker(unsigned short* request)
 				if (pick != 0 && slot != 0) {
 					n = slot->slot_name.u8[1];
 					if (n > 0) {
-						t = (((int (*)(int)) gm_RandomMod)(10) & 0xffff) + 5;
+						t = (gm_RandomMod(10) & 0xffff) + 5;
 						if (n < t) {
 							v = n;
 						}
 						else {
-							v = (((int (*)(int)) gm_RandomMod)(10) & 0xffff) + 5;
+							v = (gm_RandomMod(10) & 0xffff) + 5;
 						}
 						cm_RequestModifyEntityLevel(slot->entity_id.s32, 1, -(int) (signed char) v);
 						io_FormatTextBuffer(
@@ -2965,7 +2955,7 @@ int gm_HandleMsg33DeductBuildingGood(GM_MSG33_REQUEST* request)
 	unsigned int len;
 	double d;
 
-	n = ((int (*)(int)) gm_RandomMod)(0xf) & 0xffff;
+	n = gm_RandomMod(0xf) & 0xffff;
 	d = (double) n + 5.0;
 	f0 = (d * 0.01);
 	q = gm_LookupEntityRecordById(request->id);
@@ -3011,7 +3001,7 @@ int gm_NotifyEntityEventTarget(void* request)
 	int scaled_val;
 	unsigned int len;
 
-	roll = ((int (*)(int)) gm_RandomMod)(0x14) & 0xffff;
+	roll = gm_RandomMod(0x14) & 0xffff;
 	scale = (((double) roll + 5.0) * 0.01);
 	entity = gm_LookupEntityRecordById(*(int*) request);
 	if (entity == 0) {
@@ -3128,10 +3118,10 @@ int gm_HandleMsg39DebitWealth(int* request)
 	if (ent == 0) {
 		return 1;
 	}
-	if ((unsigned short) ((int (*)(int)) gm_RandomMod)(0x100) > (unsigned short) *((unsigned char*) ent + 0x82)) {
+	if ((unsigned short) gm_RandomMod(0x100) > (unsigned short) *((unsigned char*) ent + 0x82)) {
 		return 0x400;
 	}
-	v = ((int (*)(int)) gm_RandomMod)(3) & 0xffff;
+	v = gm_RandomMod(3) & 0xffff;
 	d = (double) v + 1.0;
 	v = (((double) gm_CalcPersonWealth(ent->entity_index.s16) * d) * 0.01);
 	io_FormatTextBuffer(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, v);
@@ -3233,7 +3223,7 @@ int gm_HandleMsgGrantPercentWealth(void* record)
 	if (p->affliction_flags.s32 == 0) {
 		return 0x400;
 	}
-	n = ((int (*)(int)) gm_RandomMod)(4) & 0xffff;
+	n = gm_RandomMod(4) & 0xffff;
 	d = (double) n + 1.0;
 	n = gm_CalcPersonWealth(p->entity_index.s16);
 	r = (((double) n * d) * 0.01);
@@ -3281,7 +3271,7 @@ unsigned int gm_HandleMsg3eGrantBonus(void* request)
 	int h;
 	unsigned int len;
 
-	h = gm_ConvertUnitsToAmount((((int (*)(int)) gm_RandomMod)(5) & 0xffff) + 1, gm_ActiveTownIndex);
+	h = gm_ConvertUnitsToAmount((gm_RandomMod(5) & 0xffff) + 1, gm_ActiveTownIndex);
 	entity = gm_LookupEntityRecordById(*(int*) request);
 	if (entity == 0) {
 		return 1;

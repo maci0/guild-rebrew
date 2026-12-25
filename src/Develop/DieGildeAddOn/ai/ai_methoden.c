@@ -4277,7 +4277,7 @@ int ai_StartEducationObject(int kind, char* e, int busy, Msg* out1, Msg* out2)
 		if (!(cnt.total == 6 && cnt.free == 0) && cnt.blocked != 4) {
 			if (cnt.total >= 6 || cnt.free != 0) {
 				if (cnt.free != 0) {
-					idx = ((int (*)(int)) gm_RandomMod)(4) & 0xffff;
+					idx = gm_RandomMod(4) & 0xffff;
 					while (slots[idx].availability_value < 1) {
 						idx = (idx + 1) % 4;
 					}
@@ -4294,7 +4294,7 @@ int ai_StartEducationObject(int kind, char* e, int busy, Msg* out1, Msg* out2)
 				}
 			}
 			else {
-				idx = ((int (*)(int)) gm_RandomMod)(4) & 0xffff;
+				idx = gm_RandomMod(4) & 0xffff;
 				while (slots[idx].availability_value != 0) {
 					idx = (idx + 1) % 4;
 				}
@@ -5198,19 +5198,14 @@ int ai_StartSpionage(int code, short* target, int zero, char* out1, char* out2)
 	float first;
 
 	mask = 0xf00500;
-	rnd = ((int (*)(int)) gm_RandomMod)(3) & 0xffff;
+	rnd = gm_RandomMod(3) & 0xffff;
 	thr = gm_GetSeasonTreasury(target, gm_ActiveTownIndex);
 	if (zero != 0) {
 		return 0;
 	}
-	if (((int (*)(short*, int, int*, int, float, int*)) ai_SelectRankedCandidates)(
-			target,
-			1,
-			&mask,
-			0,
-			((double) (((int (*)(int)) gm_RandomMod)(0x19) & 0xffff) + 10.0),
-			&idx
-		) == 0) {
+	if (((
+			int (*)(short*, int, int*, int, float, int*)
+		) ai_SelectRankedCandidates)(target, 1, &mask, 0, ((double) (gm_RandomMod(0x19) & 0xffff) + 10.0), &idx) == 0) {
 		return 0;
 	}
 	p = (ENTITY_SLOT*) &((ENTITY_RECORD*) gm_EntitySlotTable)[(unsigned short) idx];
@@ -6124,7 +6119,7 @@ int ai_StartBuergermeister(
 	}
 	else if (best != 0) {
 		val = *(char*) (best + 0x5c);
-		if (val - (((int (*)(int)) gm_RandomMod)(0x20) & 0xffff) < 0x42) {
+		if (val - (gm_RandomMod(0x20) & 0xffff) < 0x42) {
 			int ptrs[6];
 			int vals[6];
 

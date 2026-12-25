@@ -3645,13 +3645,13 @@ void gm_InitStartingEntitiesAndRelations(void)
 							cm_RequestCopyEntityData(
 								*(int*) (entity_zeiger + 2),
 								*(int*) (favor_zeiger + 2),
-								(((int (*)(int)) gm_RandomMod)(0x40) & 0xffff) - 0x20,
+								(gm_RandomMod(0x40) & 0xffff) - 0x20,
 								0
 							);
 							res = cm_RequestCopyEntityData(
 								*(int*) (favor_zeiger + 2),
 								*(int*) (entity_zeiger + 2),
-								(((int (*)(int)) gm_RandomMod)(0x40) & 0xffff) - 0x20,
+								(gm_RandomMod(0x40) & 0xffff) - 0x20,
 								0
 							);
 							gesamt += 2;
