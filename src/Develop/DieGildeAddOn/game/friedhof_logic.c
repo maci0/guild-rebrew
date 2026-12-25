@@ -853,7 +853,7 @@ unsigned short* gm_QueryEntities(int, int, int, ...);
 extern char* txt_TextEntries[];
 ushort gm_AllocSpieler(uint, int, int, ushort, int, uint, uint, uint);
 char* gm_AllocGebaeude(uchar, unsigned short);
-void* gm_AddObjekt(int, unsigned int, int);
+int gm_AddObjekt(int, int, int);
 double eval_ObjektPreis2Credits(uint, int);
 int gm_EntityAccumulate(void*);
 int gm_SubObjectNoKill(int, int, int);
@@ -2745,9 +2745,6 @@ int gv_RequestRentGrave(int entity, BUILDING_RECORD* graveyard, int slotType, sh
 	return gv_EnqueueSlotCommand(&msg);
 }
 
-#if !defined(REBREW_SERVER)
-#define gm_AddObjekt ((int (*)(int, int, int)) gm_AddObjekt)
-#endif
 /* ADDRESS: GOLDTL 0x004f25a0 */
 /* ADDRESS: GOLD 0x004f0490 */
 /* ADDRESS: GOLDDETL 0x004de660 */
@@ -2823,9 +2820,6 @@ int gv_RentGravePlot(char* req)
 	}
 	return 0;
 }
-#if !defined(REBREW_SERVER)
-#undef gm_AddObjekt
-#endif
 
 /* ADDRESS: GOLDTL 0x004f2810 */
 /* ADDRESS: GOLD 0x004f0700 */
@@ -2942,12 +2936,6 @@ int AssignProductionSlot(void* req)
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
 #define g_entity_slot_table ((unsigned int*) (gm_TownTable + 0x54))
 #endif
-#if !defined(REBREW_SERVER)
-#define gm_AddObjekt ((int (*)(int, int, int)) gm_AddObjekt)
-#endif
-#if defined(REBREW_SERVER)
-#define gm_AddObjekt ((int (*)(int, int, int)) gm_AddObjekt)
-#endif
 /* ADDRESS: SERVERDE 0x1000ff90 */
 int gv_HireProductionWorker(void* req)
 {
@@ -3009,24 +2997,12 @@ int gv_HireProductionWorker(void* req)
 	}
 	return 0;
 }
-#if defined(REBREW_SERVER)
-#undef gm_AddObjekt
-#endif
-#if !defined(REBREW_SERVER)
-#undef gm_AddObjekt
-#endif
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
 #undef g_entity_slot_table
 #endif
 
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
 #define g_entity_slot_table ((unsigned int*) (gm_TownTable + 0x54))
-#endif
-#if !defined(REBREW_SERVER)
-#define gm_AddObjekt ((int (*)(int, int, int)) gm_AddObjekt)
-#endif
-#if defined(REBREW_SERVER)
-#define gm_AddObjekt ((int (*)(int, int, int)) gm_AddObjekt)
 #endif
 /* ADDRESS: SERVERDE 0x10010190 */
 /* ADDRESS: GOLDTL 0x004f2880 */
@@ -3108,12 +3084,6 @@ unsigned int gv_ExtendProductionTime(uint32_t* building)
 	}
 	return -1;
 }
-#if defined(REBREW_SERVER)
-#undef gm_AddObjekt
-#endif
-#if !defined(REBREW_SERVER)
-#undef gm_AddObjekt
-#endif
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
 #undef g_entity_slot_table
 #endif
@@ -3575,12 +3545,6 @@ void gv_SendMoveSlotEntry(
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
 #define g_entity_slot_table ((unsigned int*) (gm_TownTable + 0x54))
 #endif
-#if !defined(REBREW_SERVER)
-#define gm_AddObjekt ((int (*)(int, int, int)) gm_AddObjekt)
-#endif
-#if defined(REBREW_SERVER)
-#define gm_AddObjekt ((int (*)(int, int, int)) gm_AddObjekt)
-#endif
 /* Moves a graveyard worker's slot entry into the field it currently works in:
  * resolve the command's entity and the worker entity, reject the empty or
  * inactive slot, find the free destination entry, migrate the source entry
@@ -3935,12 +3899,6 @@ fail7:
 	return -7;
 #endif
 }
-#if defined(REBREW_SERVER)
-#undef gm_AddObjekt
-#endif
-#if !defined(REBREW_SERVER)
-#undef gm_AddObjekt
-#endif
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
 #undef g_entity_slot_table
 #endif
