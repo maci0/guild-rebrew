@@ -168008,14 +168008,18 @@ type = "unsigned char *"
 size = 4
 
 ["GOLD.0x006f1c44"]
-name = "g_773df4"
+name = "d3_LastCameraPanVelY"
 type = "float"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-25T15:38:42+00:00"
 
 ["GOLD.0x006f1c74"]
-name = "g_773e24"
+name = "d3_LastCameraPos"
 type = "float[3]"
 size = 12
+updated_by = "data"
+updated_at = "2026-12-25T15:38:42+00:00"
 
 ["GOLD.0x006f22c4"]
 name = "d2_GroundplanMaskSurface"
@@ -168103,9 +168107,11 @@ type = "char"
 size = 1
 
 ["GOLD.0x006f238c"]
-name = "g_774748"
+name = "d3_LastCameraPanVelX"
 type = "float"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-25T15:38:42+00:00"
 
 ["GOLD.0x006f23d4"]
 name = "g_6f23d4"
@@ -173903,9 +173909,11 @@ type = "int"
 size = 4
 
 ["GOLDTL.0x00773df4"]
-name = "g_773df4"
+name = "d3_LastCameraPanVelY"
 type = "float"
 size = 4
+updated_by = "rename"
+updated_at = "2026-12-25T15:38:40+00:00"
 
 ["GOLDTL.0x00773e04"]
 name = "g_773e04"
@@ -173913,9 +173921,11 @@ type = "int"
 size = 4
 
 ["GOLDTL.0x00773e24"]
-name = "g_773e24"
+name = "d3_LastCameraPos"
 type = "float[3]"
 size = 12
+updated_by = "rename"
+updated_at = "2026-12-25T15:38:31+00:00"
 
 ["GOLDTL.0x00774664"]
 name = "gm_DebugCheatSlotIndex"
@@ -173938,9 +173948,11 @@ type = "float"
 size = 4
 
 ["GOLDTL.0x00774748"]
-name = "g_774748"
+name = "d3_LastCameraPanVelX"
 type = "float"
 size = 4
+updated_by = "rename"
+updated_at = "2026-12-25T15:38:35+00:00"
 
 ["GOLDTL.0x00774790"]
 name = "g_774790"
@@ -179493,14 +179505,18 @@ type = "unsigned char *"
 size = 4
 
 ["GOLDDE.0x006f1c44"]
-name = "g_773df4"
+name = "d3_LastCameraPanVelY"
 type = "float"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-25T15:38:44+00:00"
 
 ["GOLDDE.0x006f1c74"]
-name = "g_773e24"
+name = "d3_LastCameraPos"
 type = "float[3]"
 size = 12
+updated_by = "data"
+updated_at = "2026-12-25T15:38:44+00:00"
 
 ["GOLDDE.0x006f22c4"]
 name = "d2_GroundplanMaskSurface"
@@ -179588,9 +179604,11 @@ type = "char"
 size = 1
 
 ["GOLDDE.0x006f238c"]
-name = "g_774748"
+name = "d3_LastCameraPanVelX"
 type = "float"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-25T15:38:44+00:00"
 
 ["GOLDDE.0x006f23d4"]
 name = "g_6f23d4"
@@ -185442,14 +185460,18 @@ type = "int"
 size = 4
 
 ["GOLDDETL.0x0071d114"]
-name = "g_773df4"
+name = "d3_LastCameraPanVelY"
 type = "float"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-25T15:38:46+00:00"
 
 ["GOLDDETL.0x0071d144"]
-name = "g_773e24"
+name = "d3_LastCameraPos"
 type = "float[3]"
 size = 12
+updated_by = "data"
+updated_at = "2026-12-25T15:38:46+00:00"
 
 ["GOLDDETL.0x0071d7a4"]
 name = "d3_CameraHorizontalIndex"
@@ -185487,9 +185509,11 @@ type = "unsigned short *"
 size = 4
 
 ["GOLDDETL.0x0071d864"]
-name = "g_774748"
+name = "d3_LastCameraPanVelX"
 type = "float"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-25T15:38:46+00:00"
 
 ["GOLDDETL.0x0071d8ac"]
 name = "g_71d8ac"

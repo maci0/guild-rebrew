@@ -27,9 +27,9 @@ void d3_SetNodePosition(char* p, int* v);
 extern int d3_CameraPanLastTick;
 extern float d3_CameraPanVelY;
 extern float d3_CameraPanVelX;
-extern float g_773e24[3];
-extern float g_774748;
-extern float g_773df4;
+extern float d3_LastCameraPos[3];
+extern float d3_LastCameraPanVelX;
+extern float d3_LastCameraPanVelY;
 /* ADDRESS: GOLDTL 0x0052b720 */
 /* ADDRESS: GOLDDETL 0x00514440 */
 /* ADDRESS: GOLD 0x005263e0 */
@@ -249,7 +249,7 @@ done:
 	v[0] = *(float*) ((char*) d3_ActiveCamera + 0x4c) + q[0];
 	v[1] = *(float*) ((char*) d3_ActiveCamera + 0x50);
 	v[2] = *(float*) ((char*) d3_ActiveCamera + 0x54) + q[2];
-	if (CompareVector3WithinTolerance(g_773e24, v, 0.1f) == 0) {
+	if (CompareVector3WithinTolerance(d3_LastCameraPos, v, 0.1f) == 0) {
 		char* obj;
 		float t;
 		float u;
@@ -281,11 +281,11 @@ done:
 		d3_SetNodePosition((char*) d3_ActiveCamera, (int*) v);
 		ret = 1;
 	}
-	g_773e24[0] = q[0];
-	g_773e24[1] = q[1];
-	g_773e24[2] = q[2];
+	d3_LastCameraPos[0] = q[0];
+	d3_LastCameraPos[1] = q[1];
+	d3_LastCameraPos[2] = q[2];
 end:
-	g_774748 = d3_CameraPanVelX;
-	g_773df4 = d3_CameraPanVelY;
+	d3_LastCameraPanVelX = d3_CameraPanVelX;
+	d3_LastCameraPanVelY = d3_CameraPanVelY;
 	return ret;
 }
