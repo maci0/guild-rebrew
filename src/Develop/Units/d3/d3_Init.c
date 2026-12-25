@@ -118,10 +118,10 @@ extern unsigned char g_1043277;
 extern int g_1042ef8;
 extern int g_1042c3c;
 extern char* d3_ModelListTail;
-extern char g_1042a40[];
+extern char d3_ModelListEndSentinel[];
 extern int g_1052ba0;
 extern int g_1042324;
-extern char g_10421c0[];
+extern char d3_AnimListEndSentinel[];
 extern char d3_Universes[];
 
 void d3_SetFogEnabled(char on);
@@ -432,11 +432,11 @@ char d3_Init(D3_INIT_CONFIG* cfg, int window, int instance)
 	d3_ModelListHead = d3_ModelListSentinel;
 	g_1042ef8 = 0;
 	g_1042c3c = 0;
-	d3_ModelListTail = g_1042a40;
+	d3_ModelListTail = d3_ModelListEndSentinel;
 	g_1052ba0 = 0;
 	g_1042324 = 0;
 	d3_AnimListHead = d3_AnimListSentinel;
-	d3_AnimListTail = g_10421c0;
+	d3_AnimListTail = d3_AnimListEndSentinel;
 	d3_ObjectBasePathDir = 0;
 	if (n > 8) {
 		n = 8;

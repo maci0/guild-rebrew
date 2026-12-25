@@ -170454,9 +170454,11 @@ name = "ch_SceneBusyTable"
 type = "char[]"
 
 ["GOLD.0x00fe73a4"]
-name = "g_fe73a4"
+name = "d3_ViewportBottomFixed16"
 type = "int"
 size = 4
+updated_by = "rename"
+updated_at = "2026-12-25T15:40:48+00:00"
 
 ["GOLD.0x00fe7420"]
 name = "g_fe7420"
@@ -175621,8 +175623,10 @@ type = "int"
 size = 4
 
 ["GOLDTL.0x010421c0"]
-name = "g_10421c0"
+name = "d3_AnimListEndSentinel"
 type = "char[]"
+updated_by = "rename"
+updated_at = "2026-12-25T15:41:08+00:00"
 
 ["GOLDTL.0x01042324"]
 name = "g_1042324"
@@ -175662,8 +175666,10 @@ type = "int"
 size = 4
 
 ["GOLDTL.0x01042a40"]
-name = "g_1042a40"
+name = "d3_ModelListEndSentinel"
 type = "char[]"
+updated_by = "rename"
+updated_at = "2026-12-25T15:40:59+00:00"
 
 ["GOLDTL.0x01042c3c"]
 name = "g_1042c3c"
@@ -181943,9 +181949,11 @@ name = "ch_SceneBusyTable"
 type = "char[]"
 
 ["GOLDDE.0x00fe73a4"]
-name = "g_fe73a4"
+name = "d3_ViewportBottomFixed16"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-25T15:40:51+00:00"
 
 ["GOLDDE.0x00fe7420"]
 name = "g_fe7420"
@@ -187250,8 +187258,10 @@ type = "int"
 size = 4
 
 ["GOLDDETL.0x00fe74c0"]
-name = "g_10421c0"
+name = "d3_AnimListEndSentinel"
 type = "char[]"
+updated_by = "data"
+updated_at = "2026-12-25T15:41:11+00:00"
 
 ["GOLDDETL.0x00fe7624"]
 name = "g_1042324"
@@ -187291,8 +187301,10 @@ type = "int"
 size = 4
 
 ["GOLDDETL.0x00fe7940"]
-name = "g_1042a40"
+name = "d3_ModelListEndSentinel"
 type = "char[]"
+updated_by = "data"
+updated_at = "2026-12-25T15:41:11+00:00"
 
 ["GOLDDETL.0x00fe7b3c"]
 name = "g_1042c3c"

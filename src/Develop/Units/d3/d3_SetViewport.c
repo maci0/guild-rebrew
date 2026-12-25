@@ -10,7 +10,7 @@ extern int d3_ViewportScreenHeight;
 extern char d3_HardwareAvailable;
 extern float d3_ViewportHalfWidth;
 extern float d3_ViewportCenterX;
-extern int g_fe73a4;
+extern int d3_ViewportBottomFixed16;
 extern float d3_ViewportHalfHeight;
 extern float d3_ViewportCenterY;
 extern float d3_InvViewportZFar;
@@ -48,7 +48,7 @@ void d3_SetViewport(float w, float h, float x, float y, float znear, float zfar,
 	d3_ViewportWidthF = w;
 	d3_ViewportHeightF = h;
 	d3_ViewportCenterX = (d3_ViewportHalfWidth = w * 0.5f) + x;
-	g_fe73a4 = (int) ((h + y) * 65536.0f);
+	d3_ViewportBottomFixed16 = (int) ((h + y) * 65536.0f);
 	d3_ViewportZNear = znear;
 	d3_ViewportZFar = zfar;
 	d3_ViewportCenterY = (d3_ViewportHalfHeight = h * 0.5f) + y;
