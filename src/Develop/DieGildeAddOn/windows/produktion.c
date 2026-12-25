@@ -21738,8 +21738,8 @@ void d2_RunLoesegeldDialog(char* rec)
 	}
 	v = gm_CalcPersonWealth(ent->entity_index.u16);
 	prob = (int) (float) v;
-	if ((((double (*)(void)) gm_RandomFloat01)() * 0.5 + RANSOM_OFFSET) * RANSOM_LIMIT < prob) {
-		prob = (((double (*)(void)) gm_RandomFloat01)() * 0.5 + RANSOM_OFFSET) * RANSOM_LIMIT;
+	if ((gm_RandomFloat01() * 0.5 + RANSOM_OFFSET) * RANSOM_LIMIT < prob) {
+		prob = (gm_RandomFloat01() * 0.5 + RANSOM_OFFSET) * RANSOM_LIMIT;
 	}
 	cnt = prob;
 	cnt = ((double) cnt * (double) weight);

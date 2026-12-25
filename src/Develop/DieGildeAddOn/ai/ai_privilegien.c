@@ -1342,7 +1342,7 @@ int ai_SelectPamphletTarget(char* actor, char* unused, char* out)
 	if (cnt > 3) {
 		return 0;
 	}
-	if (((double (*)(void)) gm_RandomFloat01)() < cnt * 0.25f) {
+	if (gm_RandomFloat01() < cnt * 0.25f) {
 		return 0;
 	}
 	out[0] = 7;
@@ -1816,7 +1816,7 @@ int ai_FindDunkleEckeStraftat(unsigned short* subject, AM_METHOD_RESULT* firstMe
 							if (((unsigned short (*)(unsigned short)) gm_RandomMod)(0xc) > (unsigned short) rec.x8) {
 								return 0;
 							}
-							if ((float) ((double (*)(void)) gm_RandomFloat01)() < *&flt_0_5) {
+							if ((float) gm_RandomFloat01() < *&flt_0_5) {
 								memset(firstMessage, 0, 0x18);
 								memset(secondMessage, 0, 0x18);
 							}

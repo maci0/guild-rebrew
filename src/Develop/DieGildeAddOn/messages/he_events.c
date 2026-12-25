@@ -4982,7 +4982,7 @@ void he_StartDuellCutscene(char* action)
 		goto big;
 	}
 	score = gm_CalcSkillDuelScore((char*) target, (char*) challenger, 3);
-	score = score + ((double (*)(void)) gm_RandomFloat01)();
+	score = score + gm_RandomFloat01();
 	if (score >= 1.0f) {
 		cm_RequestChangeBits(challenger->entity_id.s32, 0x1c8, 4, 0x400, 0);
 		cm_RequestChangeBits(target->entity_id.s32, 0x1c8, 4, 0x400, 0);
@@ -9036,7 +9036,7 @@ void he_RunCityPopulationEvent(char* p)
 			((HE_ACTION_RECORD*) p)->pending_command_id = cm_SendSetHE(7, p);
 			return;
 		}
-		f = ((double (*)(void)) gm_RandomFloat01)();
+		f = gm_RandomFloat01();
 		if (f > *(float*) (p + 0xb0)) {
 			((HE_ACTION_RECORD*) p)->f_b8 = -1;
 			((HE_ACTION_RECORD*) p)->f_b8 = ((
@@ -9119,7 +9119,7 @@ void he_RunCityPopulationEvent(char* p)
 			((HE_ACTION_RECORD*) p)->pending_command_id = cm_SendSetHE(7, p);
 			return;
 		}
-		f = ((double (*)(void)) gm_RandomFloat01)();
+		f = gm_RandomFloat01();
 		if (f > *(float*) (p + 0xb0)) {
 			v = gm_RandomMod(0x300);
 			n = 0x300;
@@ -10120,7 +10120,7 @@ void he_RunUnkendunk(char* obj)
 		slot = &((ENTITY_SLOT*) gm_EntitySlotTable)[i];
 		id = &slot->entity_id.s32;
 		if (slot->health.u8 > 0 && slot->character_instance.s32 != 0 && slot->home_building.vp == q &&
-			slot->current_building.s32 != 0 && ((double (*)(void)) gm_RandomFloat01)() > 0.5 &&
+			slot->current_building.s32 != 0 && gm_RandomFloat01() > 0.5 &&
 			*(int*) (slot->character_instance.p + 0x2c) == ((HE_ACTION_RECORD*) obj)->f_ac.s32) {
 			e = (char*) sim_StartEntityQueryByType(slot->current_building.up);
 			cm_RequestChangePlayerHe(*id, 0, 0);
@@ -10865,7 +10865,7 @@ int he_TryDispatchNpcAction(char* s, int n, int m)
 			goto fail;
 		}
 	}
-	if (!(((double (*)(void)) gm_RandomFloat01)() > n * 0.1f)) {
+	if (!(gm_RandomFloat01() > n * 0.1f)) {
 		goto fail;
 	}
 	gm_ResolveEntityById((void**) (&n), 0, 0, tgt);
@@ -10987,7 +10987,7 @@ void gm_SimulatePoliticians(struct job* job)
 	}
 	job->flags &= 0xef;
 	cm_SendCancelCharacterActions(entity->entity_id.u32);
-	if (POLITICIAN_CHANCE < (float) ((double (*)(void)) gm_RandomFloat01)()) {
+	if (POLITICIAN_CHANCE < (float) gm_RandomFloat01()) {
 		int pick;
 
 		candidate = gm_StartFilteredEntitySearch(1, 5, 0x16);

@@ -3610,7 +3610,7 @@ void d3_TriggerFriedhofChatScript(void)
 		return;
 	}
 	d3_FriedhofChatLastTick = gm_GameTicks;
-	if (gm_AllEntitiesControllable == 0 && (float) ((double (*)(void)) gm_RandomFloat01)() < 0.9f) {
+	if (gm_AllEntitiesControllable == 0 && (float) gm_RandomFloat01() < 0.9f) {
 		return;
 	}
 	for (i = 0; i < 32; i++) {

@@ -337,7 +337,7 @@ int gm_ResetCardGameRound(State* game_state)
 	*((unsigned char*) game_state + 0xb5) = 0;
 	*(int*) ((char*) game_state + 0xa0) = 0;
 	game_state->f0 = 0;
-	*(int*) ((char*) game_state + 0xb0) = (unsigned short) ((int (*)(int)) gm_RandomMod)(3);
+	*(int*) ((char*) game_state + 0xb0) = (unsigned short) gm_RandomMod(3);
 	*(int*) ((char*) game_state + 0xbc) = 0;
 	for (i = 0; i < 24; i++) {
 		((Slot10*) gm_CardGameSlots)[i].c = 3;
@@ -350,7 +350,7 @@ int gm_ResetCardGameRound(State* game_state)
 		game_state->recs[i].f14 = 0;
 		game_state->recs[i].f24 = 0;
 		game_state->recs[i].f1c = -1;
-		game_state->recs[i].f18 = (unsigned short) ((int (*)(int)) gm_RandomMod)(5) == 1;
+		game_state->recs[i].f18 = (unsigned short) gm_RandomMod(5) == 1;
 		game_state->recs[i].f24 = 0;
 		game_state->recs[i].f20 = -1;
 	}
@@ -888,7 +888,7 @@ void ai_PlayCardGameTurn(void)
 		seat = gm_CardGameState + 4 + k * 0x34;
 		switch (*(int*) (seat + 0x2c)) {
 		case 0:
-			move = ((int (*)(int)) gm_RandomMod)(3) & 0xffff;
+			move = gm_RandomMod(3) & 0xffff;
 			break;
 		case 1:
 			if (pairs == 1) {
@@ -1101,7 +1101,7 @@ void ai_EvaluateCardGameFold(void)
 							*(int*) (p + 0x28) = *(int*) gm_CardGameState;
 						}
 					}
-					else if (rank_n > 1 || (unsigned short) ((int (*)(int)) gm_RandomMod)(4) == 1) {
+					else if (rank_n > 1 || (unsigned short) gm_RandomMod(4) == 1) {
 						*(int*) (p + 0x28) = *(int*) gm_CardGameState;
 					}
 					break;
@@ -1125,7 +1125,7 @@ void ai_EvaluateCardGameFold(void)
 					if (*(int*) (p + 0x20) == 0 &&
 						(n = gm_FindCardRankGroup((int*) (p + 8), 0, 7, &suit_rank2),
 						 *(unsigned char*) (gm_CardGameState + 0xb5) < 5) &&
-						n == 3 && (unsigned short) ((int (*)(int)) gm_RandomMod)(4) == 1) {
+						n == 3 && (unsigned short) gm_RandomMod(4) == 1) {
 						*(int*) (p + 0x28) = *(int*) gm_CardGameState;
 					}
 					break;
@@ -1135,7 +1135,7 @@ void ai_EvaluateCardGameFold(void)
 					if (*(int*) (p + 0x20) == 0 &&
 						(n = gm_FindCardRankGroup((int*) (p + 8), 0, 7, &suit_rank2),
 						 *(unsigned char*) (gm_CardGameState + 0xb5) < 5) &&
-						n == 3 && (unsigned short) ((int (*)(int)) gm_RandomMod)(5) == 1) {
+						n == 3 && (unsigned short) gm_RandomMod(5) == 1) {
 						*(int*) (p + 0x28) = *(int*) gm_CardGameState;
 					}
 					break;

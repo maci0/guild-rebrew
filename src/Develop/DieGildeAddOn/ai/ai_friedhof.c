@@ -585,8 +585,8 @@ int ai_StartHandleGrave(int unused0, char* actorEntity, int busy, int* out1, int
 			return 0x3e;
 		}
 	}
-	else if (n != 0 && 0x23 <= (((int (*)(int)) gm_RandomMod)(8) & 0xffff) + *(unsigned short*) (actorEntity + 0xa)) {
-		graveSlot = (int*) cand[((int (*)(int)) gm_RandomMod)(n) & 0xffff];
+	else if (n != 0 && 0x23 <= (gm_RandomMod(8) & 0xffff) + *(unsigned short*) (actorEntity + 0xa)) {
+		graveSlot = (int*) cand[gm_RandomMod(n) & 0xffff];
 		targetSlot = gv_FindSlotEntryFiltered(0, (char*) graveSlot, 0, (int) gv_eval_SlotFrei, 0xff);
 		if (targetSlot != 0) {
 			int price, dummy;
