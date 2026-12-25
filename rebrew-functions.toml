@@ -1377314,19 +1377314,19 @@ source_hash = "3b1dd4fec0e529654326d41d6ba49610a970a9d5dff8bdbdd21460b89653bfc1"
 evidence = "The German GildeGold.exe body at 0x0054d260 equals Gold 0x0054d4b0 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x54d29d. The reviewed GOLD evidence for this definition applies."
 
 [source.definitions."src/Develop/DieGildeAddOn/windows/friedhof.c".d2_OpenFriedhofFogDialog.GOLDTL]
-source_hash = "30c82162dba048bc3ecaa68c57dd14e434cef23b259dc9f8c292f051130d7344"
+source_hash = "955210f50ae088d9d141fc2eec5c6cf135836f05c9974836b205314545ec7f2c"
 evidence = "The native GOLDTL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x58dc5f, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/DieGildeAddOn/windows/friedhof.c".d2_OpenFriedhofFogDialog.GOLD]
-source_hash = "30c82162dba048bc3ecaa68c57dd14e434cef23b259dc9f8c292f051130d7344"
+source_hash = "955210f50ae088d9d141fc2eec5c6cf135836f05c9974836b205314545ec7f2c"
 evidence = "The native GOLD body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x5856bf, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/DieGildeAddOn/windows/friedhof.c".d2_OpenFriedhofFogDialog.GOLDDE]
-source_hash = "30c82162dba048bc3ecaa68c57dd14e434cef23b259dc9f8c292f051130d7344"
+source_hash = "955210f50ae088d9d141fc2eec5c6cf135836f05c9974836b205314545ec7f2c"
 evidence = "The native GOLDDE body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x5853ff, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/DieGildeAddOn/windows/friedhof.c".d2_OpenFriedhofFogDialog.GOLDDETL]
-source_hash = "30c82162dba048bc3ecaa68c57dd14e434cef23b259dc9f8c292f051130d7344"
+source_hash = "955210f50ae088d9d141fc2eec5c6cf135836f05c9974836b205314545ec7f2c"
 evidence = "The native GOLDDETL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x57391f, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/DieGildeAddOn/windows/produktion.c".d2_RunWirtshausContactMenu.GOLDTL]
