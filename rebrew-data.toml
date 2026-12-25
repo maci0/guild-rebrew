@@ -1873,7 +1873,7 @@ built_va = "0x5dee80"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x0060eac0"]
-file = "src/Develop/DieGildeAddOnServer/server.c"
+file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
 name = "srv_EntityKindNames"
 kind = "GLOBAL"
 type = "char[10][24]"
@@ -1882,7 +1882,7 @@ storage_kind = "object"
 link_symbol = "_srv_EntityKindNames"
 note = "Inferred existing declaration label for a class-name view. Native code guards ten ordinary 24-byte rows and uses base+240 as fallback. Its neighboring string differs between clients. Complete backing allocation extent and original source expression remain unproven. Declaration only; no additional allocation, backing owner or linked-client data verdict."
 updated_by = "data"
-updated_at = "2026-12-24T22:06:26+00:00"
+updated_at = "2026-12-24T23:34:05+00:00"
 size = 240
 
 ["GOLD.0x0060eac0".verification]
@@ -1894,7 +1894,7 @@ built_va = "0x1cef078"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x0060ebb0"]
-file = "src/Develop/DieGildeAddOnServer/server.c"
+file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
 name = "str_stat_identity_columns"
 kind = "STRING"
 type = "const char[37]"
@@ -1903,9 +1903,8 @@ section = ".data"
 storage_kind = "literal"
 link_symbol = "??_C@_0CF@BELO@?$CFi?7?$CFi?7?$CFi?7?$CFs?7?$CFs?7?$CFi?7?$CFs?7?$CFi?7?$CFs?7?$CFs?7?$CFs@"
 note = "Inferred content label for the complete NUL-inclusive 37-byte statistic compiler format. All bytes and the native operand checked. In Gold this is also the class-table+240 neighbor, which is a view rather than another allocation. No separate fallback object or linked data verdict."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:39:23+00:00"
 
 ["GOLD.0x0060ebb0".verification]
 status = "DISPLACED"
@@ -1926,7 +1925,7 @@ storage_kind = "object"
 link_symbol = "_amt_OfficeAffinityMatrix"
 note = "Inferred legacy declaration label and shared link spelling. Complete initializer span equals the existing server aemter.c table and native query operands agree. Declaration-only client view: no additional allocation, client owner/backing and linked verdict remain unverified. Rank reads use the low byte at template+8. Reviewed name ledger GOLDTL.0x0068d9a0: issue 7 (it-was-working-yesterday), tag S: 7x7 f32 office bonus matrix by tiers; data/body: rebrew-data.toml alias link_symbol _amt_OfficeAffinityMatrix matching aemter.c:312 and server.c:2419 amt_GetOfficeAffinity."
 updated_by = "data"
-updated_at = "2026-12-24T23:36:51+00:00"
+updated_at = "2026-12-24T23:39:23+00:00"
 
 ["GOLD.0x0060ec70".verification]
 status = "DISPLACED"
@@ -4127,11 +4126,13 @@ measured_at = "2026-12-17T23:57:07+00:00"
 file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
 name = "lb_PlayerRecords"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[696]"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T20:57:55+00:00"
+updated_at = "2026-12-24T23:33:54+00:00"
 moved_from = "src/Develop/Units/d3/d3_FindFreeSceneEntry.c"
+storage_kind = "object"
+size = 696
 
 ["GOLD.0x009364e0".verification]
 status = "DISPLACED"
@@ -4146,7 +4147,9 @@ section = ".data"
 name = "d3_SceneEntriesEnd"
 note = "Inferred one-past bound 696 bytes after d3_SceneEntries. Gold d3_FindFreeSceneEntry and d3_LookupSceneEntry compare their 87-byte-stride scan pointers with this value at 0x4cd360 and 0x4cd39a."
 updated_by = "data"
-updated_at = "2026-12-08T03:38:52+00:00"
+updated_at = "2026-12-24T23:33:54+00:00"
+storage_kind = "alias"
+backing = "lb_PlayerRecords"
 
 ["GOLD.0x00a68c20"]
 file = "src/Develop/DieGildeAddOn/command/command.c"
@@ -6397,18 +6400,17 @@ built_va = "0x6a6e60"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x0068d870"]
-file = "src/Develop/DieGildeAddOnServer/server.c"
+file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
 name = "str_begin_statistic_dump_round"
 kind = "STRING"
 type = "const char[54]"
 size = 54
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-10-17T12:27:42+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:39:27+00:00"
 storage_kind = "literal"
 link_symbol = "??_C@_0DG@HHIF@?$CL?$CL?$CL?$CL?$CL?$CL?$CL?$CL?$CL?$CL?5Begin?5statistic?5dump?5@"
 note = "Inferred content label for the complete NUL-inclusive statistic delimiter compiler literal. All bytes and the compiled native operand checked; inventory only, no additional storage. Other existing declarations/users are not owners."
-status = "DISPLACED"
 
 ["GOLDTL.0x0068d870".verification]
 status = "DISPLACED"
@@ -6419,7 +6421,7 @@ built_va = "0x6a7408"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x0068d8a8"]
-file = "src/Develop/DieGildeAddOnServer/server.c"
+file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
 name = "str_stat_identity_columns"
 kind = "STRING"
 type = "const char[37]"
@@ -6428,8 +6430,8 @@ section = ".data"
 storage_kind = "literal"
 link_symbol = "??_C@_0CF@BELO@?$CFi?7?$CFi?7?$CFi?7?$CFs?7?$CFs?7?$CFi?7?$CFs?7?$CFi?7?$CFs?7?$CFs?7?$CFs@"
 note = "Inferred content label for the complete NUL-inclusive 37-byte statistic compiler format. All bytes and the native operand checked. In Gold this is also the class-table+240 neighbor, which is a view rather than another allocation. No separate fallback object or linked data verdict."
-updated_by = "rehome"
-updated_at = "2026-11-27T04:29:52+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:39:27+00:00"
 
 ["GOLDTL.0x0068d8a8".verification]
 status = "DISPLACED"
@@ -6440,18 +6442,17 @@ built_va = "0x6a74f4"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x0068d924"]
-file = "src/Develop/DieGildeAddOnServer/server.c"
+file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
 name = "str_i_tab_i_tab_i_tab_i_tab_i_tab"
 kind = "STRING"
 type = "const char[16]"
 size = 16
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-10-17T12:27:42+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:39:27+00:00"
 storage_kind = "literal"
 link_symbol = "??_C@_0BA@FBGN@?$CFi?7?$CFi?7?$CFi?7?$CFi?7?$CFi?7?$AA@"
 note = "Inferred content label for the complete NUL-inclusive five-integer statistic format; compiler literal emitted by srv_FormatStatSkills, not a standalone C global. Both client native operands and all 16 bytes independently compared."
-status = "DISPLACED"
 
 ["GOLDTL.0x0068d924".verification]
 status = "DISPLACED"
@@ -6462,14 +6463,14 @@ built_va = "0x6a7494"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x0068d934"]
-file = "src/Develop/DieGildeAddOnServer/server.c"
+file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
 name = "str_s_tab_s_tab_s_tab_s_tab"
 kind = "STRING"
 type = "const char[13]"
 size = 13
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-11-27T04:29:52+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:39:27+00:00"
 storage_kind = "literal"
 link_symbol = "??_C@_0N@GACI@?$CFs?7?$CFs?7?$CFs?7?$CFs?7?$AA@"
 note = "Inferred content label for the complete NUL-inclusive four-string statistic format; compiler literal, not another allocation. Both native operands and all 13 bytes checked."
@@ -6483,18 +6484,17 @@ built_va = "0x6a751c"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x0068d968"]
-file = "src/Develop/DieGildeAddOnServer/server.c"
+file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
 name = "str_end_statistic_dump_round"
 kind = "STRING"
 type = "const char[52]"
 size = 52
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-10-17T12:27:42+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:39:27+00:00"
 storage_kind = "literal"
 link_symbol = "??_C@_0DE@GCKE@?$CL?$CL?$CL?$CL?$CL?$CL?$CL?$CL?$CL?$CL?5End?5statistic?5dump?5in@"
 note = "Inferred content label for the complete NUL-inclusive statistic delimiter compiler literal. All bytes and the compiled native operand checked; inventory only, no additional storage. Other existing declarations/users are not owners."
-status = "DISPLACED"
 
 ["GOLDTL.0x0068d968".verification]
 status = "DISPLACED"
@@ -6515,7 +6515,7 @@ storage_kind = "object"
 link_symbol = "_amt_OfficeAffinityMatrix"
 note = "Inferred legacy declaration label and shared link spelling. Complete initializer span equals the existing server aemter.c table and native query operands agree. Declaration-only client view: no additional allocation, client owner/backing and linked verdict remain unverified. Rank reads use the low byte at template+8."
 updated_by = "data"
-updated_at = "2026-12-24T23:36:56+00:00"
+updated_at = "2026-12-24T23:39:27+00:00"
 
 ["GOLDTL.0x0068d9a0".verification]
 status = "DISPLACED"
@@ -8448,11 +8448,13 @@ measured_at = "2026-11-03T20:26:48+00:00"
 file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
 name = "lb_PlayerRecords"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[696]"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T20:58:03+00:00"
+updated_at = "2026-12-24T23:33:59+00:00"
 moved_from = "src/Develop/Units/d3/d3_FindFreeSceneEntry.c"
+storage_kind = "object"
+size = 696
 
 ["GOLDTL.0x009baae0".verification]
 status = "DISPLACED"
@@ -8468,10 +8470,11 @@ name = "lb_LocalClientId"
 kind = "GLOBAL"
 type = "int"
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:41:58+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:33:59+00:00"
 size = 4
 moved_from = "src/Develop/DieGildeAddOn/command/lb_RequestLeaveLobby.c"
+storage_kind = "object"
 
 ["GOLDTL.0x009badd0".verification]
 status = "DISPLACED"
@@ -31983,9 +31986,10 @@ name = "lb_LocalClientId"
 type = "int"
 section = ".data"
 size = 4
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:33:54+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
 
 ["GOLD.0x009367d0".verification]
 status = "DISPLACED"
@@ -32127,9 +32131,10 @@ name = "str_i_tab_i_tab_i_tab_i_tab_i_tab"
 size = 16
 type = "const char[16]"
 section = ".data"
-status = "DRIFT"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:34:08+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0BA@FBGN@?$CFi?7?$CFi?7?$CFi?7?$CFi?7?$CFi?7?$AA@"
 
 ["GOLD.0x0060ec2c".verification]
 status = "DRIFT"
@@ -35466,10 +35471,13 @@ updated_at = "2026-12-08T01:17:43+00:00"
 ["GOLDDETL.0x009626a0"]
 kind = "GLOBAL"
 name = "lb_PlayerRecords"
-type = "char[]"
+type = "char[696]"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T20:58:00+00:00"
+updated_at = "2026-12-24T23:33:56+00:00"
+storage_kind = "object"
+size = 696
+file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
 
 ["GOLDDETL.0x00962990"]
 kind = "GLOBAL"
@@ -35478,7 +35486,9 @@ type = "int"
 section = ".data"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_at = "2026-12-24T23:33:56+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
 
 ["GOLDDETL.0x00958ca0"]
 kind = "GLOBAL"
@@ -35824,6 +35834,10 @@ name = "str_i_tab_i_tab_i_tab_i_tab_i_tab"
 size = 16
 type = "const char[16]"
 section = ".data"
+storage_kind = "literal"
+link_symbol = "??_C@_0BA@FBGN@?$CFi?7?$CFi?7?$CFi?7?$CFi?7?$CFi?7?$AA@"
+updated_by = "data"
+updated_at = "2026-12-24T23:34:22+00:00"
 
 ["GOLDDETL.0x00638438"]
 kind = "GLOBAL"
@@ -39596,7 +39610,9 @@ name = "lb_NetSessionStartYear"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:23+00:00"
+updated_at = "2026-12-24T23:33:59+00:00"
+storage_kind = "alias"
+backing = "lb_SavedPlayerConfig"
 
 ["GOLDTL.0x00aed204"]
 type = "unsigned int"
@@ -40639,12 +40655,14 @@ updated_by = "data"
 updated_at = "2026-12-03T15:56:24+00:00"
 
 ["GOLDTL.0x009bada0"]
-type = "char[16]"
-name = "lb_SavedPlayerFirstName"
-size = 16
+type = "struct LB_SAVED_PLAYER"
+name = "lb_SavedPlayerConfig"
+size = 48
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:24+00:00"
+updated_at = "2026-12-24T23:33:59+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
 
 ["GOLDTL.0x0100b0a8"]
 type = "int"
@@ -42787,7 +42805,9 @@ name = "lb_NetSessionFlags"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:27+00:00"
+updated_at = "2026-12-24T23:33:59+00:00"
+storage_kind = "alias"
+backing = "lb_SavedPlayerConfig"
 
 ["GOLDTL.0x00aece00"]
 type = "unsigned char[1024]"
@@ -43866,7 +43886,9 @@ name = "lb_SavedPlayerLastName"
 size = 16
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:28+00:00"
+updated_at = "2026-12-24T23:33:59+00:00"
+storage_kind = "alias"
+backing = "lb_SavedPlayerConfig"
 
 ["GOLDTL.0x01005760"]
 type = "int"
@@ -46012,7 +46034,9 @@ name = "lb_NetSessionDifficulty"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:32+00:00"
+updated_at = "2026-12-24T23:33:59+00:00"
+storage_kind = "alias"
+backing = "lb_SavedPlayerConfig"
 
 ["GOLDTL.0x00aed200"]
 type = "void *"
@@ -49413,9 +49437,10 @@ type = "int"
 name = "lb_NetSessionStartYear"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:33:54+00:00"
+storage_kind = "alias"
+backing = "lb_SavedPlayerConfig"
 
 ["GOLD.0x009367cc".verification]
 status = "DISPLACED"
@@ -50435,13 +50460,14 @@ built_va = "0x6b45a4"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x009367a0"]
-type = "char[16]"
-name = "lb_SavedPlayerFirstName"
-size = 16
+type = "struct LB_SAVED_PLAYER"
+name = "lb_SavedPlayerConfig"
+size = 48
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:33:54+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
 
 ["GOLD.0x009367a0".verification]
 status = "DISPLACED"
@@ -53310,9 +53336,10 @@ type = "int"
 name = "lb_NetSessionFlags"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:33:54+00:00"
+storage_kind = "alias"
+backing = "lb_SavedPlayerConfig"
 
 ["GOLD.0x009367c0".verification]
 status = "DISPLACED"
@@ -54490,9 +54517,10 @@ type = "char[16]"
 name = "lb_SavedPlayerLastName"
 size = 16
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:33:54+00:00"
+storage_kind = "alias"
+backing = "lb_SavedPlayerConfig"
 
 ["GOLD.0x009367b0".verification]
 status = "DISPLACED"
@@ -57266,9 +57294,10 @@ type = "int"
 name = "lb_NetSessionDifficulty"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:33:54+00:00"
+storage_kind = "alias"
+backing = "lb_SavedPlayerConfig"
 
 ["GOLD.0x009367c4".verification]
 status = "DISPLACED"
@@ -60134,7 +60163,9 @@ name = "lb_NetSessionStartYear"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:44+00:00"
+updated_at = "2026-12-24T23:33:56+00:00"
+storage_kind = "alias"
+backing = "lb_SavedPlayerConfig"
 
 ["GOLDDETL.0x00a94dc4"]
 type = "unsigned int"
@@ -61141,12 +61172,14 @@ updated_by = "data"
 updated_at = "2026-12-03T15:56:45+00:00"
 
 ["GOLDDETL.0x00962960"]
-type = "char[16]"
-name = "lb_SavedPlayerFirstName"
-size = 16
+type = "struct LB_SAVED_PLAYER"
+name = "lb_SavedPlayerConfig"
+size = 48
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:45+00:00"
+updated_at = "2026-12-24T23:33:56+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
 
 ["GOLDDETL.0x00fb2be8"]
 type = "int"
@@ -63047,7 +63080,9 @@ name = "lb_NetSessionFlags"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:48+00:00"
+updated_at = "2026-12-24T23:33:56+00:00"
+storage_kind = "alias"
+backing = "lb_SavedPlayerConfig"
 
 ["GOLDDETL.0x00a949c0"]
 type = "unsigned char[1024]"
@@ -64096,7 +64131,9 @@ name = "lb_SavedPlayerLastName"
 size = 16
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:49+00:00"
+updated_at = "2026-12-24T23:33:56+00:00"
+storage_kind = "alias"
+backing = "lb_SavedPlayerConfig"
 
 ["GOLDDETL.0x00fad320"]
 type = "int"
@@ -65990,7 +66027,9 @@ name = "lb_NetSessionDifficulty"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:52+00:00"
+updated_at = "2026-12-24T23:33:56+00:00"
+storage_kind = "alias"
+backing = "lb_SavedPlayerConfig"
 
 ["GOLDDETL.0x00a94dc0"]
 type = "void *"
@@ -71868,9 +71907,10 @@ type = "char[6]"
 name = "str_stat_id_name_fmt"
 size = 6
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:34:11+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_05CPAH@?$CFi?7?$CFs?$AA@"
 
 ["GOLD.0x0060ec68".verification]
 status = "DISPLACED"
@@ -81163,10 +81203,10 @@ type = "int"
 name = "lb_ChatLogCount"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:33:54+00:00"
 storage_kind = "object"
-status = "DISPLACED"
+file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
 
 ["GOLD.0x006f0cd8".verification]
 status = "DISPLACED"
@@ -81182,7 +81222,9 @@ name = "lb_ChatLogReadCursor"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T20:57:55+00:00"
+updated_at = "2026-12-24T23:33:54+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
 
 ["GOLD.0x006f0cdc".verification]
 status = "DISPLACED"
@@ -85151,10 +85193,10 @@ type = "TEXT_LOG_RECORD[15]"
 name = "lb_ChatLogRecords"
 size = 1620
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:33:54+00:00"
 storage_kind = "object"
-status = "DISPLACED"
+file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
 
 ["GOLD.0x00935da0".verification]
 status = "DISPLACED"
@@ -85169,10 +85211,10 @@ type = "int"
 name = "lb_ChatLogWriteIndex"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:33:54+00:00"
 storage_kind = "object"
-status = "DISPLACED"
+file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
 
 ["GOLD.0x009363f4".verification]
 status = "DISPLACED"
@@ -85183,12 +85225,14 @@ built_va = "0x748cbc"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x00936400"]
-type = "int"
+type = "struct LB_SESSION_STATE"
 name = "lb_SessionState"
-size = 4
+size = 12
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T20:57:55+00:00"
+updated_at = "2026-12-24T23:33:54+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
 
 ["GOLD.0x00936400".verification]
 status = "DISPLACED"
@@ -85204,7 +85248,9 @@ name = "lb_LobbyChanged"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T20:57:55+00:00"
+updated_at = "2026-12-24T23:33:54+00:00"
+storage_kind = "alias"
+backing = "lb_SessionState"
 
 ["GOLD.0x00936404".verification]
 status = "DISPLACED"
@@ -85219,9 +85265,10 @@ type = "LB_LOBBY_PLAYER_ID_TABLE"
 name = "lb_LobbyPlayerIdTable"
 size = 36
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:33:54+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
 
 ["GOLD.0x00936420".verification]
 status = "DISPLACED"
@@ -85254,9 +85301,10 @@ type = "int"
 name = "lb_NetSessionMapOrSpeed"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:33:54+00:00"
+storage_kind = "alias"
+backing = "lb_SavedPlayerConfig"
 
 ["GOLD.0x009367c8".verification]
 status = "DISPLACED"
@@ -85271,9 +85319,10 @@ type = "int"
 name = "lb_LobbySessionParam"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:33:54+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
 
 ["GOLD.0x009367d4".verification]
 status = "DISPLACED"
@@ -91311,7 +91360,9 @@ name = "str_stat_id_name_fmt"
 size = 6
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:34:30+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_05CPAH@?$CFi?7?$CFs?$AA@"
 
 ["GOLDTL.0x0068de84"]
 type = "char[52]"
@@ -96934,8 +96985,9 @@ name = "lb_ChatLogCount"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-14T12:24:29+00:00"
+updated_at = "2026-12-24T23:33:59+00:00"
 storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
 
 ["GOLDTL.0x00772e8c"]
 type = "int"
@@ -96943,7 +96995,9 @@ name = "lb_ChatLogReadCursor"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T20:58:03+00:00"
+updated_at = "2026-12-24T23:33:59+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
 
 ["GOLDTL.0x00772e94"]
 type = "int"
@@ -99042,8 +99096,9 @@ name = "lb_ChatLogRecords"
 size = 1620
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-14T12:25:01+00:00"
+updated_at = "2026-12-24T23:33:59+00:00"
 storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
 
 ["GOLDTL.0x009ba9f4"]
 type = "int"
@@ -99051,16 +99106,19 @@ name = "lb_ChatLogWriteIndex"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-14T12:25:40+00:00"
+updated_at = "2026-12-24T23:33:59+00:00"
 storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
 
 ["GOLDTL.0x009baa00"]
-type = "int"
+type = "struct LB_SESSION_STATE"
 name = "lb_SessionState"
-size = 4
+size = 12
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T20:58:03+00:00"
+updated_at = "2026-12-24T23:33:59+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
 
 ["GOLDTL.0x009baa04"]
 type = "int"
@@ -99068,7 +99126,9 @@ name = "lb_LobbyChanged"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T20:58:03+00:00"
+updated_at = "2026-12-24T23:33:59+00:00"
+storage_kind = "alias"
+backing = "lb_SessionState"
 
 ["GOLDTL.0x009baa20"]
 type = "LB_LOBBY_PLAYER_ID_TABLE"
@@ -99076,7 +99136,9 @@ name = "lb_LobbyPlayerIdTable"
 size = 36
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:33:59+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
 
 ["GOLDTL.0x009baa70"]
 type = "struct netslot"
@@ -99094,7 +99156,9 @@ name = "lb_NetSessionMapOrSpeed"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:33:59+00:00"
+storage_kind = "alias"
+backing = "lb_SavedPlayerConfig"
 
 ["GOLDTL.0x009badd4"]
 type = "int"
@@ -99102,7 +99166,9 @@ name = "lb_LobbySessionParam"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:33:59+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
 
 ["GOLDTL.0x009bade0"]
 type = "struct CMD_FREE_NODE[8192]"
@@ -104309,7 +104375,9 @@ name = "str_stat_id_name_fmt"
 size = 6
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:34:24+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_05CPAH@?$CFi?7?$CFs?$AA@"
 
 ["GOLDDETL.0x00638404"]
 type = "char[52]"
@@ -109651,8 +109719,9 @@ name = "lb_ChatLogCount"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-14T12:26:54+00:00"
+updated_at = "2026-12-24T23:33:56+00:00"
 storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
 
 ["GOLDDETL.0x0071c1ac"]
 type = "int"
@@ -109660,7 +109729,9 @@ name = "lb_ChatLogReadCursor"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T20:58:00+00:00"
+updated_at = "2026-12-24T23:33:56+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
 
 ["GOLDDETL.0x0071c1b4"]
 type = "int"
@@ -111740,8 +111811,9 @@ name = "lb_ChatLogRecords"
 size = 1620
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-14T12:27:25+00:00"
+updated_at = "2026-12-24T23:33:56+00:00"
 storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
 
 ["GOLDDETL.0x009625b4"]
 type = "int"
@@ -111749,16 +111821,19 @@ name = "lb_ChatLogWriteIndex"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-14T12:28:21+00:00"
+updated_at = "2026-12-24T23:33:56+00:00"
 storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
 
 ["GOLDDETL.0x009625c0"]
-type = "int"
+type = "struct LB_SESSION_STATE"
 name = "lb_SessionState"
-size = 4
+size = 12
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T20:58:00+00:00"
+updated_at = "2026-12-24T23:33:56+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
 
 ["GOLDDETL.0x009625c4"]
 type = "int"
@@ -111766,7 +111841,9 @@ name = "lb_LobbyChanged"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T20:58:00+00:00"
+updated_at = "2026-12-24T23:33:56+00:00"
+storage_kind = "alias"
+backing = "lb_SessionState"
 
 ["GOLDDETL.0x009625e0"]
 type = "LB_LOBBY_PLAYER_ID_TABLE"
@@ -111774,7 +111851,9 @@ name = "lb_LobbyPlayerIdTable"
 size = 36
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:33:56+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
 
 ["GOLDDETL.0x00962630"]
 type = "struct netslot"
@@ -111792,7 +111871,9 @@ name = "lb_NetSessionMapOrSpeed"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:33:56+00:00"
+storage_kind = "alias"
+backing = "lb_SavedPlayerConfig"
 
 ["GOLDDETL.0x00962994"]
 type = "int"
@@ -111800,7 +111881,9 @@ name = "lb_LobbySessionParam"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:33:56+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
 
 ["GOLDDETL.0x009629a0"]
 type = "struct CMD_FREE_NODE[8192]"
@@ -149868,8 +149951,8 @@ kind = "GLOBAL"
 storage_kind = "object"
 link_symbol = "_srv_EntityKindNames"
 updated_by = "data"
-updated_at = "2026-12-24T22:06:28+00:00"
-file = "src/Develop/DieGildeAddOnServer/server.c"
+updated_at = "2026-12-24T23:34:13+00:00"
+file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
 
 ["GOLDDE.0x0060ebd0"]
 name = "str_stat_identity_columns"
@@ -149889,7 +149972,9 @@ size = 16
 section = ".data"
 kind = "STRING"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:34:15+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0BA@FBGN@?$CFi?7?$CFi?7?$CFi?7?$CFi?7?$CFi?7?$AA@"
 
 ["GOLDDE.0x0060ec88"]
 name = "str_stat_id_name_fmt"
@@ -149897,7 +149982,9 @@ type = "char[6]"
 size = 6
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:34:17+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_05CPAH@?$CFi?7?$CFs?$AA@"
 
 ["GOLDDE.0x0060ec90"]
 name = "amt_OfficeAffinityMatrix"
@@ -157397,7 +157484,8 @@ size = 4
 section = ".data"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:33:52+00:00"
+file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
 
 ["GOLDDE.0x006f0cdc"]
 name = "lb_ChatLogReadCursor"
@@ -157405,7 +157493,9 @@ type = "int"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T20:57:57+00:00"
+updated_at = "2026-12-24T23:33:52+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
 
 ["GOLDDE.0x006f0ce0"]
 name = "cut_HoveredCombatObject"
@@ -161057,7 +161147,8 @@ size = 1620
 section = ".data"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:33:52+00:00"
+file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
 
 ["GOLDDE.0x009363f4"]
 name = "lb_ChatLogWriteIndex"
@@ -161066,15 +161157,18 @@ size = 4
 section = ".data"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:33:52+00:00"
+file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
 
 ["GOLDDE.0x00936400"]
 name = "lb_SessionState"
-type = "int"
-size = 4
+type = "struct LB_SESSION_STATE"
+size = 12
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T20:57:57+00:00"
+updated_at = "2026-12-24T23:33:52+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
 
 ["GOLDDE.0x00936404"]
 name = "lb_LobbyChanged"
@@ -161082,7 +161176,9 @@ type = "int"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T20:57:57+00:00"
+updated_at = "2026-12-24T23:33:52+00:00"
+storage_kind = "alias"
+backing = "lb_SessionState"
 
 ["GOLDDE.0x00936420"]
 name = "lb_LobbyPlayerIdTable"
@@ -161090,7 +161186,9 @@ type = "LB_LOBBY_PLAYER_ID_TABLE"
 size = 36
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:33:52+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
 
 ["GOLDDE.0x00936470"]
 name = "nt_PublishedSessionSlot"
@@ -161104,25 +161202,32 @@ backing = "d2_BrowserSelectedHost"
 
 ["GOLDDE.0x009364e0"]
 name = "lb_PlayerRecords"
-type = "char[]"
+type = "char[696]"
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-24T20:57:57+00:00"
+updated_at = "2026-12-24T23:33:52+00:00"
+storage_kind = "object"
+size = 696
+file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
 
 ["GOLDDE.0x00936798"]
 name = "d3_SceneEntriesEnd"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:33:52+00:00"
+storage_kind = "alias"
+backing = "lb_PlayerRecords"
 
 ["GOLDDE.0x009367a0"]
-name = "lb_SavedPlayerFirstName"
-type = "char[16]"
-size = 16
+name = "lb_SavedPlayerConfig"
+type = "struct LB_SAVED_PLAYER"
+size = 48
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:33:52+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
 
 ["GOLDDE.0x009367b0"]
 name = "lb_SavedPlayerLastName"
@@ -161130,7 +161235,9 @@ type = "char[16]"
 size = 16
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:33:52+00:00"
+storage_kind = "alias"
+backing = "lb_SavedPlayerConfig"
 
 ["GOLDDE.0x009367c0"]
 name = "lb_NetSessionFlags"
@@ -161138,7 +161245,9 @@ type = "int"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:33:52+00:00"
+storage_kind = "alias"
+backing = "lb_SavedPlayerConfig"
 
 ["GOLDDE.0x009367c4"]
 name = "lb_NetSessionDifficulty"
@@ -161146,7 +161255,9 @@ type = "int"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:33:52+00:00"
+storage_kind = "alias"
+backing = "lb_SavedPlayerConfig"
 
 ["GOLDDE.0x009367c8"]
 name = "lb_NetSessionMapOrSpeed"
@@ -161154,7 +161265,9 @@ type = "int"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:33:52+00:00"
+storage_kind = "alias"
+backing = "lb_SavedPlayerConfig"
 
 ["GOLDDE.0x009367cc"]
 name = "lb_NetSessionStartYear"
@@ -161162,7 +161275,9 @@ type = "int"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:33:52+00:00"
+storage_kind = "alias"
+backing = "lb_SavedPlayerConfig"
 
 ["GOLDDE.0x009367d0"]
 name = "lb_LocalClientId"
@@ -161171,7 +161286,9 @@ size = 4
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:33:52+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
 
 ["GOLDDE.0x009367d4"]
 name = "lb_LobbySessionParam"
@@ -161179,7 +161296,9 @@ type = "int"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:33:52+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
 
 ["GOLDDE.0x009367e0"]
 name = "cm_CommandQueuePool"
@@ -168408,6 +168527,10 @@ type = "char[]"
 name = "g_9baa08"
 type = "int"
 size = 4
+storage_kind = "alias"
+backing = "lb_SessionState"
+updated_by = "data"
+updated_at = "2026-12-24T23:33:54+00:00"
 
 ["GOLD.0x00936424"]
 name = "g_9baa24"
@@ -168419,16 +168542,20 @@ size = 32
 ["GOLD.0x00936496"]
 name = "g_9baa96"
 storage_kind = "alias"
-backing = "nt_PublishedSessionSlot"
+backing = "d2_BrowserSelectedHost"
 type = "unsigned char"
 size = 1
+updated_by = "data"
+updated_at = "2026-12-24T23:33:54+00:00"
 
 ["GOLD.0x009364dc"]
 name = "g_9364dc"
 storage_kind = "alias"
-backing = "nt_PublishedSessionSlot"
+backing = "d2_BrowserSelectedHost"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-24T23:33:54+00:00"
 
 ["GOLD.0x00a68d1c"]
 name = "cm_LastRequCount"
@@ -172511,9 +172638,10 @@ name = "srv_EntityKindNames"
 type = "char[10][24]"
 size = 240
 section = ".data"
-file = "src/Develop/DieGildeAddOnServer/server.c"
+file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
 updated_by = "data"
-updated_at = "2026-12-24T22:06:30+00:00"
+updated_at = "2026-12-24T23:34:27+00:00"
+storage_kind = "object"
 
 ["GOLDTL.0x0068ff68"]
 name = "gm_LawEntries"
@@ -174037,6 +174165,10 @@ type = "char[]"
 name = "g_9baa08"
 type = "int"
 size = 4
+storage_kind = "alias"
+backing = "lb_SessionState"
+updated_by = "data"
+updated_at = "2026-12-24T23:33:59+00:00"
 
 ["GOLDTL.0x009baa24"]
 name = "g_9baa24"
@@ -174048,16 +174180,20 @@ size = 32
 ["GOLDTL.0x009baa96"]
 name = "g_9baa96"
 storage_kind = "alias"
-backing = "nt_PublishedSessionSlot"
+backing = "d2_BrowserSelectedHost"
 type = "unsigned char"
 size = 1
+updated_by = "data"
+updated_at = "2026-12-24T23:33:59+00:00"
 
 ["GOLDTL.0x009baadc"]
 name = "g_9baadc"
 storage_kind = "alias"
-backing = "nt_PublishedSessionSlot"
+backing = "d2_BrowserSelectedHost"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-24T23:33:59+00:00"
 
 ["GOLDTL.0x00aed438"]
 name = "cm_MessageBoxText"
@@ -179803,6 +179939,10 @@ type = "char[]"
 name = "g_9baa08"
 type = "int"
 size = 4
+storage_kind = "alias"
+backing = "lb_SessionState"
+updated_by = "data"
+updated_at = "2026-12-24T23:33:52+00:00"
 
 ["GOLDDE.0x00936424"]
 name = "g_9baa24"
@@ -179814,16 +179954,20 @@ size = 32
 ["GOLDDE.0x00936496"]
 name = "g_9baa96"
 storage_kind = "alias"
-backing = "nt_PublishedSessionSlot"
+backing = "d2_BrowserSelectedHost"
 type = "unsigned char"
 size = 1
+updated_by = "data"
+updated_at = "2026-12-24T23:33:52+00:00"
 
 ["GOLDDE.0x009364dc"]
 name = "g_9364dc"
 storage_kind = "alias"
-backing = "nt_PublishedSessionSlot"
+backing = "d2_BrowserSelectedHost"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-24T23:33:52+00:00"
 
 ["GOLDDE.0x00a68d1c"]
 name = "cm_LastRequCount"
@@ -183875,9 +184019,10 @@ name = "srv_EntityKindNames"
 type = "char[10][24]"
 size = 240
 section = ".data"
-file = "src/Develop/DieGildeAddOnServer/server.c"
+file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
 updated_by = "data"
-updated_at = "2026-12-24T22:06:32+00:00"
+updated_at = "2026-12-24T23:34:19+00:00"
+storage_kind = "object"
 
 ["GOLDDETL.0x0063a4e8"]
 name = "gm_LawEntries"
@@ -185498,6 +185643,10 @@ type = "char[]"
 name = "g_9baa08"
 type = "int"
 size = 4
+storage_kind = "alias"
+backing = "lb_SessionState"
+updated_by = "data"
+updated_at = "2026-12-24T23:33:56+00:00"
 
 ["GOLDDETL.0x009625e4"]
 name = "g_9baa24"
@@ -185509,16 +185658,20 @@ size = 32
 ["GOLDDETL.0x00962656"]
 name = "g_9baa96"
 storage_kind = "alias"
-backing = "nt_PublishedSessionSlot"
+backing = "d2_BrowserSelectedHost"
 type = "unsigned char"
 size = 1
+updated_by = "data"
+updated_at = "2026-12-24T23:33:56+00:00"
 
 ["GOLDDETL.0x0096269c"]
 name = "g_9baadc"
 storage_kind = "alias"
-backing = "nt_PublishedSessionSlot"
+backing = "d2_BrowserSelectedHost"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-24T23:33:56+00:00"
 
 ["GOLDDETL.0x00a94edc"]
 name = "cm_LastRequCount"
@@ -189228,12 +189381,14 @@ updated_by = "data"
 updated_at = "2026-12-23T22:52:21+00:00"
 
 ["GOLDTL.0x009baa60"]
-type = "char[128]"
+type = "struct LB_SELECTED_SESSION"
 name = "d2_BrowserSelectedHost"
 size = 128
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:21+00:00"
+updated_at = "2026-12-24T23:33:59+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
 
 ["GOLDTL.0x0100efa0"]
 type = "unsigned short[256]"
@@ -189757,12 +189912,14 @@ updated_by = "data"
 updated_at = "2026-12-23T22:52:53+00:00"
 
 ["GOLD.0x00936460"]
-type = "char[128]"
+type = "struct LB_SELECTED_SESSION"
 name = "d2_BrowserSelectedHost"
 size = 128
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:53+00:00"
+updated_at = "2026-12-24T23:33:54+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
 
 ["GOLD.0x00f898a0"]
 type = "char[]"
@@ -190192,12 +190349,14 @@ updated_by = "data"
 updated_at = "2026-12-24T22:06:24+00:00"
 
 ["GOLDDETL.0x00962620"]
-type = "char[128]"
+type = "struct LB_SELECTED_SESSION"
 name = "d2_BrowserSelectedHost"
 size = 128
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:25+00:00"
+updated_at = "2026-12-24T23:33:56+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
 
 ["GOLDDETL.0x00fb5a60"]
 type = "char[]"
@@ -190738,12 +190897,14 @@ updated_by = "data"
 updated_at = "2026-12-23T22:53:57+00:00"
 
 ["GOLDDE.0x00936460"]
-type = "char[128]"
+type = "struct LB_SELECTED_SESSION"
 name = "d2_BrowserSelectedHost"
 size = 128
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:57+00:00"
+updated_at = "2026-12-24T23:33:52+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
 
 ["GOLDDE.0x00f898a0"]
 type = "char[]"
@@ -191894,7 +192055,6 @@ section = ".rdata"
 file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
 updated_by = "data"
 updated_at = "2026-12-24T21:54:16+00:00"
-
 ["GOLD.0x00633f04"]
 storage_kind = "object"
 name = "d3_TextureUnused"
@@ -192039,7 +192199,6 @@ file = "src/Develop/Units/d3/d3_d3d.c"
 updated_by = "data"
 updated_at = "2026-12-24T23:37:20+00:00"
 type = "unsigned int"
-
 ["GOLD.0x01460700"]
 kind = "GLOBAL"
 name = "evt_Delimiters"

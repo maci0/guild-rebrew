@@ -1,5 +1,6 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/command/lobbycommands.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_window_scrollbar.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
@@ -37,19 +38,6 @@ typedef struct {
 #pragma pack(pop)
 typedef char LB_PLAYER_RECORD_size_check[(sizeof(LB_PLAYER_RECORD) == 0x57) ? 1 : -1];
 
-/* The session this client published or joined. */
-struct netslot {
-	short a;
-	short b;
-	short record_size;
-	char player_name[0x20];
-	unsigned char player_count;
-	char pad;
-	short server_port;
-	char rest[0x40];
-	int slot_state;
-};
-
 #define CONTROL(id) (((D2_GUI_CONTROL*) d2_Controls)[(id)])
 #ifdef REBREW_GOLD
 #define WINDOW(id) (d2_Windows[(id)])
@@ -72,7 +60,6 @@ struct netslot {
 #define D2_RADIO_CONTROL(g)                                                                                            \
 	(((D2_RADIO_GROUP*) (d2_RadioGroups + 4))[(g)].ids[((D2_RADIO_GROUP*) (d2_RadioGroups + 4))[(g)].sel])
 
-extern struct netslot nt_PublishedSessionSlot;
 extern char d2_MenuPlayerSetup[];
 extern char* tp_d2_HoveredControl;
 #ifdef REBREW_GOLD
@@ -80,12 +67,6 @@ extern char io_LastKeyScancode;
 extern int tp_d2_SelectedControl;
 extern signed char gm_SelectedMissionIndex;
 #endif
-extern int lb_NetSessionFlags;
-extern int lb_NetSessionDifficulty;
-extern int lb_NetSessionMapOrSpeed;
-extern int lb_NetSessionStartYear;
-extern char lb_SavedPlayerFirstName[16];
-extern char lb_SavedPlayerLastName[16];
 
 int cm_StepCommandQueue(void);
 int d2_AddElementToWindow(D2_GUI_COORD x, D2_GUI_COORD y, int image, int window);
@@ -232,13 +213,13 @@ int d2_RunNetLobbySetup(void)
 	d2_NetLobbyPlayerProfile.unknown_36[2] = 0x78;
 	d2_NetLobbyPlayerProfile.unknown_36[3] = 0x46;
 	d2_NetLobbyPlayerProfile.unknown_36[4] = 0x5a;
-	if (nt_PublishedSessionSlot.slot_state == 0x7f) {
-		d2_NetLobbyPlayerProfile.profession = lb_NetSessionFlags;
-		d2_NetLobbyPlayerProfile.gender = lb_NetSessionDifficulty;
-		d2_NetLobbyPlayerProfile.faith = lb_NetSessionMapOrSpeed;
-		d2_NetLobbyPlayerProfile.coat_of_arms = lb_NetSessionStartYear - 0x59a;
-		strcpy(d2_NetLobbyPlayerProfile.first_name, lb_SavedPlayerFirstName);
-		strcpy(d2_NetLobbyPlayerProfile.last_name, lb_SavedPlayerLastName);
+	if (d2_BrowserSelectedHost.slot_state == 0x7f) {
+		d2_NetLobbyPlayerProfile.profession = lb_SavedPlayerConfig.flags;
+		d2_NetLobbyPlayerProfile.gender = lb_SavedPlayerConfig.difficulty;
+		d2_NetLobbyPlayerProfile.faith = lb_SavedPlayerConfig.map_or_speed;
+		d2_NetLobbyPlayerProfile.coat_of_arms = lb_SavedPlayerConfig.start_year - 0x59a;
+		strcpy(d2_NetLobbyPlayerProfile.first_name, lb_SavedPlayerConfig.first_name);
+		strcpy(d2_NetLobbyPlayerProfile.last_name, lb_SavedPlayerConfig.last_name);
 	}
 
 	d = lb_SendPlayerJoined(&d2_NetLobbyPlayerProfile);
@@ -464,7 +445,7 @@ void d2_InitNetLobbyButtons(void)
 	);
 	d2_SetForm(d2_NetLobbyForm, 8);
 	d2_CreateButtonRow(d2_CurrentWindowId, 0, &d2_NetLobbyLeaveBtnId, 1, txt_TextEntries[17036]);
-	if (nt_PublishedSessionSlot.slot_state == 0x7f) {
+	if (d2_BrowserSelectedHost.slot_state == 0x7f) {
 		CONTROL(d2_NetLobbyReadyEditButtonIds[1]).disabled = 1;
 	}
 }
@@ -513,17 +494,17 @@ void d2_DrawCityCoatOfArms(void)
 
 	d2_SetForm(d2_NetLobbyForm, 2);
 	io_AppendText("$C");
-	if (nt_PublishedSessionSlot.slot_state == 0x3f) { /* NOLINT(bugprone-branch-clone): keep native branch layout. */
-		strcpy(s1, nt_PublishedSessionSlot.player_name);
-		strcpy(s2, nt_PublishedSessionSlot.player_name);
+	if (d2_BrowserSelectedHost.slot_state == 0x3f) { /* NOLINT(bugprone-branch-clone): keep native branch layout. */
+		strcpy(s1, d2_BrowserSelectedHost.info.player_name);
+		strcpy(s2, d2_BrowserSelectedHost.info.player_name);
 		strupr(s1);
-		flag = nt_PublishedSessionSlot.player_count;
+		flag = d2_BrowserSelectedHost.info.player_count;
 	}
 	else {
-		strcpy(s1, nt_PublishedSessionSlot.player_name);
-		strcpy(s2, nt_PublishedSessionSlot.player_name);
+		strcpy(s1, d2_BrowserSelectedHost.info.player_name);
+		strcpy(s2, d2_BrowserSelectedHost.info.player_name);
 		strupr(s1);
-		flag = nt_PublishedSessionSlot.player_count;
+		flag = d2_BrowserSelectedHost.info.player_count;
 	}
 	sprintf(s3, "_STADTWAPPEN_%s", s1);
 	slot = d2_FindResourceByName(s3);
@@ -700,7 +681,7 @@ int d2_RunPlayerEditorDialog(int msg, int param)
 	d2_PlayerFaith = GetPrivateProfileIntA("Network", "Glauben", 0, io_GameIniPath);
 	h = d2_LoadForm(0, 0, "Menu\\CHOOSEPLAYER");
 	d2_CenterDialogWindows(h);
-	txt_GetCitySelectInfo(nt_PublishedSessionSlot.player_name, text);
+	txt_GetCitySelectInfo(d2_BrowserSelectedHost.info.player_name, text);
 	d2_SetForm(h, 1);
 	io_AppendText((char*) 0x1acf, text);
 	first = d2_GetWindowListItem(h, 1, io_AppendText((char*) 0x1ad0, 0x1ad2));

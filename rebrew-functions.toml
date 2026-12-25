@@ -214912,12 +214912,13 @@ size = 159
 status = "RELOC"
 note = "Name and client-only shared unit inferred from the adjacent statistic family. Complete 159-byte native body and every operand/literal independently checked in both clients. Invalid-class fallback is the class-table view at +240, whose neighboring strings differ between targets; the complete backing extent and original source expression are unproven. All five runtime pointer tables remain declaration-only views with unknown storage owners/extents. No SERVER address or replacement allocation established."
 updated_by = "rehome"
-updated_at = "2026-11-27T04:29:49+00:00"
-file = "src/Develop/DieGildeAddOnServer/server.c"
+updated_at = "2026-12-24T23:27:21+00:00"
+file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
 symbol = "_srv_FormatStatIdentity"
 kind = "FUNCTION"
 name = "srv_FormatStatIdentity"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
 ["GOLD.0x004e58e0".verification]
 source_hash = "73f6aacc2aa6ad54d3fa5a756944e033ee8121cc07650039f2fbf083ab6e1ab0"
@@ -214944,13 +214945,14 @@ measured_at = "2026-12-24T22:14:51+00:00"
 ["GOLD.0x004e5980"]
 size = 179
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-10-25T09:42:46+00:00"
-file = "src/Develop/DieGildeAddOnServer/server.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:27:21+00:00"
+file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
 name = "srv_FormatStatAttributes"
 symbol = "_srv_FormatStatAttributes"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
 ["GOLD.0x004e5980".verification]
 source_hash = "73f6aacc2aa6ad54d3fa5a756944e033ee8121cc07650039f2fbf083ab6e1ab0"
@@ -215050,13 +215052,14 @@ kind = "FUNCTION"
 ["GOLD.0x004e5a40"]
 size = 68
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-10-25T09:44:20+00:00"
-file = "src/Develop/DieGildeAddOnServer/server.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:27:21+00:00"
+file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
 name = "srv_FormatStatSkills"
 symbol = "_srv_FormatStatSkills"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
 ["GOLD.0x004e5a40".verification]
 source_hash = "73f6aacc2aa6ad54d3fa5a756944e033ee8121cc07650039f2fbf083ab6e1ab0"
@@ -215158,12 +215161,13 @@ size = 87
 status = "RELOC"
 note = "Inferred office-statistic name and client-only unit placement. Complete 87-byte bodies checked in both clients. The label table has no verified server provider; do not create storage or claim this unit as a server link input without ownership evidence."
 updated_by = "rehome"
-updated_at = "2026-11-27T04:29:49+00:00"
-file = "src/Develop/DieGildeAddOnServer/server.c"
+updated_at = "2026-12-24T23:27:21+00:00"
+file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
 symbol = "_srv_FormatStatAemter"
 kind = "FUNCTION"
 name = "srv_FormatStatAemter"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
 ["GOLD.0x004e5a90".verification]
 source_hash = "73f6aacc2aa6ad54d3fa5a756944e033ee8121cc07650039f2fbf083ab6e1ab0"
@@ -215190,13 +215194,14 @@ measured_at = "2026-12-24T22:14:51+00:00"
 ["GOLD.0x004e5af0"]
 size = 90
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-10-25T09:47:06+00:00"
-file = "src/Develop/DieGildeAddOnServer/server.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:27:21+00:00"
+file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
 name = "srv_FormatStatTreasury"
 symbol = "_srv_FormatStatTreasury"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
 ["GOLD.0x004e5af0".verification]
 source_hash = "73f6aacc2aa6ad54d3fa5a756944e033ee8121cc07650039f2fbf083ab6e1ab0"
@@ -215297,12 +215302,13 @@ kind = "FUNCTION"
 size = 147
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T04:31:26+00:00"
-file = "src/Develop/DieGildeAddOnServer/server.c"
+updated_at = "2026-12-24T23:27:21+00:00"
+file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
 symbol = "_srv_FormatStatFamily"
 kind = "FUNCTION"
 name = "srv_FormatStatFamily"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
 ["GOLD.0x004e5b50".verification]
 source_hash = "73f6aacc2aa6ad54d3fa5a756944e033ee8121cc07650039f2fbf083ab6e1ab0"
@@ -215330,12 +215336,13 @@ measured_at = "2026-12-24T22:14:51+00:00"
 size = 211
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T04:31:39+00:00"
-file = "src/Develop/DieGildeAddOnServer/server.c"
+updated_at = "2026-12-24T23:27:21+00:00"
+file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
 symbol = "_srv_FormatStatEntity"
 kind = "FUNCTION"
 name = "srv_FormatStatEntity"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
 ["GOLD.0x004e5bf0".verification]
 source_hash = "73f6aacc2aa6ad54d3fa5a756944e033ee8121cc07650039f2fbf083ab6e1ab0"
@@ -463819,13 +463826,14 @@ measured_at = "2026-12-24T22:16:24+00:00"
 ["GOLDDE.0x004e58e0"]
 size = 159
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOnServer/server.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:27:31+00:00"
+file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
 name = "srv_FormatStatIdentity"
 kind = "FUNCTION"
 symbol = "_srv_FormatStatIdentity"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
 ["GOLDDE.0x004e58e0".verification]
 source_hash = "73f6aacc2aa6ad54d3fa5a756944e033ee8121cc07650039f2fbf083ab6e1ab0"
@@ -463852,13 +463860,14 @@ measured_at = "2026-12-24T22:16:24+00:00"
 ["GOLDDE.0x004e5980"]
 size = 179
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOnServer/server.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:27:31+00:00"
+file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
 name = "srv_FormatStatAttributes"
 kind = "FUNCTION"
 symbol = "_srv_FormatStatAttributes"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
 ["GOLDDE.0x004e5980".verification]
 source_hash = "73f6aacc2aa6ad54d3fa5a756944e033ee8121cc07650039f2fbf083ab6e1ab0"
@@ -463885,13 +463894,14 @@ measured_at = "2026-12-24T22:16:24+00:00"
 ["GOLDDE.0x004e5a40"]
 size = 68
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOnServer/server.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:27:31+00:00"
+file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
 name = "srv_FormatStatSkills"
 kind = "FUNCTION"
 symbol = "_srv_FormatStatSkills"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
 ["GOLDDE.0x004e5a40".verification]
 source_hash = "73f6aacc2aa6ad54d3fa5a756944e033ee8121cc07650039f2fbf083ab6e1ab0"
@@ -463918,13 +463928,14 @@ measured_at = "2026-12-24T22:16:24+00:00"
 ["GOLDDE.0x004e5a90"]
 size = 87
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOnServer/server.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:27:31+00:00"
+file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
 name = "srv_FormatStatAemter"
 kind = "FUNCTION"
 symbol = "_srv_FormatStatAemter"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
 ["GOLDDE.0x004e5a90".verification]
 source_hash = "73f6aacc2aa6ad54d3fa5a756944e033ee8121cc07650039f2fbf083ab6e1ab0"
@@ -463951,13 +463962,14 @@ measured_at = "2026-12-24T22:16:24+00:00"
 ["GOLDDE.0x004e5af0"]
 size = 90
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOnServer/server.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:27:31+00:00"
+file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
 name = "srv_FormatStatTreasury"
 kind = "FUNCTION"
 symbol = "_srv_FormatStatTreasury"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
 ["GOLDDE.0x004e5af0".verification]
 source_hash = "73f6aacc2aa6ad54d3fa5a756944e033ee8121cc07650039f2fbf083ab6e1ab0"
@@ -463984,13 +463996,14 @@ measured_at = "2026-12-24T22:16:24+00:00"
 ["GOLDDE.0x004e5b50"]
 size = 147
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOnServer/server.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:27:31+00:00"
+file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
 name = "srv_FormatStatFamily"
 kind = "FUNCTION"
 symbol = "_srv_FormatStatFamily"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
 ["GOLDDE.0x004e5b50".verification]
 source_hash = "73f6aacc2aa6ad54d3fa5a756944e033ee8121cc07650039f2fbf083ab6e1ab0"
@@ -464017,13 +464030,14 @@ measured_at = "2026-12-24T22:16:24+00:00"
 ["GOLDDE.0x004e5bf0"]
 size = 211
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOnServer/server.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:27:31+00:00"
+file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
 name = "srv_FormatStatEntity"
 kind = "FUNCTION"
 symbol = "_srv_FormatStatEntity"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
 ["GOLDDE.0x004e5bf0".verification]
 source_hash = "73f6aacc2aa6ad54d3fa5a756944e033ee8121cc07650039f2fbf083ab6e1ab0"
@@ -625860,13 +625874,14 @@ measured_at = "2026-12-24T22:16:41+00:00"
 ["GOLDDETL.0x004d3ab0"]
 size = 159
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOnServer/server.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:27:40+00:00"
+file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
 name = "srv_FormatStatIdentity"
 kind = "FUNCTION"
 symbol = "_srv_FormatStatIdentity"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
 ["GOLDDETL.0x004d3ab0".verification]
 source_hash = "73f6aacc2aa6ad54d3fa5a756944e033ee8121cc07650039f2fbf083ab6e1ab0"
@@ -625893,13 +625908,14 @@ measured_at = "2026-12-24T22:16:41+00:00"
 ["GOLDDETL.0x004d3b50"]
 size = 179
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOnServer/server.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:27:40+00:00"
+file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
 name = "srv_FormatStatAttributes"
 kind = "FUNCTION"
 symbol = "_srv_FormatStatAttributes"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
 ["GOLDDETL.0x004d3b50".verification]
 source_hash = "73f6aacc2aa6ad54d3fa5a756944e033ee8121cc07650039f2fbf083ab6e1ab0"
@@ -625926,13 +625942,14 @@ measured_at = "2026-12-24T22:16:41+00:00"
 ["GOLDDETL.0x004d3c10"]
 size = 68
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOnServer/server.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:27:40+00:00"
+file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
 name = "srv_FormatStatSkills"
 kind = "FUNCTION"
 symbol = "_srv_FormatStatSkills"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
 ["GOLDDETL.0x004d3c10".verification]
 source_hash = "73f6aacc2aa6ad54d3fa5a756944e033ee8121cc07650039f2fbf083ab6e1ab0"
@@ -625959,13 +625976,14 @@ measured_at = "2026-12-24T22:16:41+00:00"
 ["GOLDDETL.0x004d3c60"]
 size = 87
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOnServer/server.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:27:40+00:00"
+file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
 name = "srv_FormatStatAemter"
 kind = "FUNCTION"
 symbol = "_srv_FormatStatAemter"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
 ["GOLDDETL.0x004d3c60".verification]
 source_hash = "73f6aacc2aa6ad54d3fa5a756944e033ee8121cc07650039f2fbf083ab6e1ab0"
@@ -625992,13 +626010,14 @@ measured_at = "2026-12-24T22:16:41+00:00"
 ["GOLDDETL.0x004d3cc0"]
 size = 90
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOnServer/server.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:27:40+00:00"
+file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
 name = "srv_FormatStatTreasury"
 kind = "FUNCTION"
 symbol = "_srv_FormatStatTreasury"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
 ["GOLDDETL.0x004d3cc0".verification]
 source_hash = "73f6aacc2aa6ad54d3fa5a756944e033ee8121cc07650039f2fbf083ab6e1ab0"
@@ -626025,13 +626044,14 @@ measured_at = "2026-12-24T22:16:41+00:00"
 ["GOLDDETL.0x004d3d20"]
 size = 147
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOnServer/server.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:27:40+00:00"
+file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
 name = "srv_FormatStatFamily"
 kind = "FUNCTION"
 symbol = "_srv_FormatStatFamily"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
 ["GOLDDETL.0x004d3d20".verification]
 source_hash = "73f6aacc2aa6ad54d3fa5a756944e033ee8121cc07650039f2fbf083ab6e1ab0"
@@ -626058,13 +626078,14 @@ measured_at = "2026-12-24T22:16:41+00:00"
 ["GOLDDETL.0x004d3dc0"]
 size = 211
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOnServer/server.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:27:40+00:00"
+file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
 name = "srv_FormatStatEntity"
 kind = "FUNCTION"
 symbol = "_srv_FormatStatEntity"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
 ["GOLDDETL.0x004d3dc0".verification]
 source_hash = "73f6aacc2aa6ad54d3fa5a756944e033ee8121cc07650039f2fbf083ab6e1ab0"
@@ -863617,13 +863638,14 @@ measured_at = "2026-12-24T22:15:08+00:00"
 size = 46
 status = "RELOC"
 blocker = "inline __asm int 3 debug break (docs/handwritten-asm.md, int 3 checks): MSVC 6 C has no spelling for a bare 0xcc; the rest of the body is C"
-updated_by = "blocker"
-updated_at = "2026-12-18T05:10:05+00:00"
-file = "src/Develop/DieGildeAddOn/game/ch_AssertValidCharacterSlot.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:27:12+00:00"
+file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
 symbol = "_ch_AssertValidCharacterSlot"
 name = "ch_AssertValidCharacterSlot"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ch_AssertValidCharacterSlot.c"
 
 ["GOLDTL.0x004e7310".verification]
 source_hash = "fac493dcb98602bc58683cedf4368ee1c777137879c2b1c80a4387e6b74b4b52"
@@ -863663,13 +863685,14 @@ updated_by = "test"
 size = 77
 status = "RELOC"
 blocker = "RELOC. The inline __asm is an int 3 debug break (docs/handwritten-asm.md, int 3 section), which has no C form in MSVC 6 without a library call."
-updated_by = "blocker"
-updated_at = "2026-12-18T04:17:02+00:00"
-file = "src/Develop/DieGildeAddOn/game/ch_ValidateQueueSlotPointers.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:27:12+00:00"
+file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
 symbol = "_ch_ValidateQueueSlotPointers"
 name = "ch_ValidateQueueSlotPointers"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ch_ValidateQueueSlotPointers.c"
 
 ["GOLDTL.0x004e7340".verification]
 source_hash = "327c58c4099081ee7cb2f45df45b852e8c70c683c6744488df0ca750a220654e"
@@ -863703,12 +863726,13 @@ updated_by = "test"
 size = 34
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/ch_ValidateAllCharacterAllocations.c"
+updated_at = "2026-12-24T23:27:12+00:00"
+file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
 symbol = "_ch_ValidateAllCharacterAllocations"
 kind = "FUNCTION"
 name = "ch_ValidateAllCharacterAllocations"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ch_ValidateAllCharacterAllocations.c"
 
 ["GOLDTL.0x004e7390".verification]
 source_hash = "2df433de88c7c779b4e4503c3dd05c1e969667c4f752ed34f588020a1db4d2c6"
@@ -863736,13 +863760,14 @@ measured_at = "2026-12-24T22:15:08+00:00"
 size = 34
 status = "RELOC"
 note = "Formatter name and shared server.c placement inferred from the client statistics family. Complete native 34-byte body has one sprintf call and no log calls; 14 following NOPs are layout. No Gold counterpart established by complete masked-body and full-literal scans."
-updated_by = "test"
-updated_at = "2026-10-25T09:23:06+00:00"
-file = "src/Develop/DieGildeAddOnServer/server.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:27:12+00:00"
+file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
 name = "srv_FormatStatDumpBegin"
 symbol = "_srv_FormatStatDumpBegin"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
 ["GOLDTL.0x004e73c0".verification]
 source_hash = "73f6aacc2aa6ad54d3fa5a756944e033ee8121cc07650039f2fbf083ab6e1ab0"
@@ -863844,12 +863869,13 @@ size = 159
 status = "RELOC"
 note = "Name and client-only shared unit inferred from the adjacent statistic family. Complete 159-byte native body and every operand/literal independently checked in both clients. Invalid-class fallback is the class-table view at +240, whose neighboring strings differ between targets; the complete backing extent and original source expression are unproven. All five runtime pointer tables remain declaration-only views with unknown storage owners/extents. No SERVER address or replacement allocation established."
 updated_by = "rehome"
-updated_at = "2026-11-27T04:29:49+00:00"
-file = "src/Develop/DieGildeAddOnServer/server.c"
+updated_at = "2026-12-24T23:27:12+00:00"
+file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
 symbol = "_srv_FormatStatIdentity"
 kind = "FUNCTION"
 name = "srv_FormatStatIdentity"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
 ["GOLDTL.0x004e73f0".verification]
 source_hash = "73f6aacc2aa6ad54d3fa5a756944e033ee8121cc07650039f2fbf083ab6e1ab0"
@@ -863877,13 +863903,14 @@ measured_at = "2026-12-24T22:15:08+00:00"
 size = 179
 status = "RELOC"
 note = "Formatter name and shared server.c placement inferred from the adjacent client statistics family; complete native body and compiler literals independently compared in both clients. Canonical identity replaces the numeric client duplicate."
-updated_by = "test"
-updated_at = "2026-10-25T09:23:39+00:00"
-file = "src/Develop/DieGildeAddOnServer/server.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:27:12+00:00"
+file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
 name = "srv_FormatStatAttributes"
 symbol = "_srv_FormatStatAttributes"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
 ["GOLDTL.0x004e7490".verification]
 source_hash = "73f6aacc2aa6ad54d3fa5a756944e033ee8121cc07650039f2fbf083ab6e1ab0"
@@ -863984,13 +864011,14 @@ kind = "FUNCTION"
 size = 68
 status = "RELOC"
 note = "Formatter name and shared server.c placement inferred from the adjacent client statistics family; complete native body and compiler literals independently compared in both clients. Canonical identity replaces the numeric client duplicate."
-updated_by = "test"
-updated_at = "2026-10-25T09:24:19+00:00"
-file = "src/Develop/DieGildeAddOnServer/server.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:27:12+00:00"
+file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
 name = "srv_FormatStatSkills"
 symbol = "_srv_FormatStatSkills"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
 ["GOLDTL.0x004e7550".verification]
 source_hash = "73f6aacc2aa6ad54d3fa5a756944e033ee8121cc07650039f2fbf083ab6e1ab0"
@@ -864092,12 +864120,13 @@ size = 87
 status = "RELOC"
 note = "Inferred office-statistic name and client-only unit placement. Complete 87-byte bodies checked in both clients. The label table has no verified server provider; do not create storage or claim this unit as a server link input without ownership evidence."
 updated_by = "rehome"
-updated_at = "2026-11-27T04:29:49+00:00"
-file = "src/Develop/DieGildeAddOnServer/server.c"
+updated_at = "2026-12-24T23:27:12+00:00"
+file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
 symbol = "_srv_FormatStatAemter"
 kind = "FUNCTION"
 name = "srv_FormatStatAemter"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
 ["GOLDTL.0x004e75a0".verification]
 source_hash = "73f6aacc2aa6ad54d3fa5a756944e033ee8121cc07650039f2fbf083ab6e1ab0"
@@ -864124,13 +864153,14 @@ measured_at = "2026-12-24T22:15:08+00:00"
 ["GOLDTL.0x004e7600"]
 size = 90
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-10-25T09:25:04+00:00"
-file = "src/Develop/DieGildeAddOnServer/server.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:27:12+00:00"
+file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
 name = "srv_FormatStatTreasury"
 symbol = "_srv_FormatStatTreasury"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
 ["GOLDTL.0x004e7600".verification]
 source_hash = "73f6aacc2aa6ad54d3fa5a756944e033ee8121cc07650039f2fbf083ab6e1ab0"
@@ -864237,12 +864267,13 @@ kind = "FUNCTION"
 size = 147
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T04:31:20+00:00"
-file = "src/Develop/DieGildeAddOnServer/server.c"
+updated_at = "2026-12-24T23:27:12+00:00"
+file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
 symbol = "_srv_FormatStatFamily"
 kind = "FUNCTION"
 name = "srv_FormatStatFamily"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
 ["GOLDTL.0x004e7660".verification]
 source_hash = "73f6aacc2aa6ad54d3fa5a756944e033ee8121cc07650039f2fbf083ab6e1ab0"
@@ -864270,12 +864301,13 @@ measured_at = "2026-12-24T22:15:08+00:00"
 size = 211
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T04:31:32+00:00"
-file = "src/Develop/DieGildeAddOnServer/server.c"
+updated_at = "2026-12-24T23:27:12+00:00"
+file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
 symbol = "_srv_FormatStatEntity"
 kind = "FUNCTION"
 name = "srv_FormatStatEntity"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
 ["GOLDTL.0x004e7700".verification]
 source_hash = "73f6aacc2aa6ad54d3fa5a756944e033ee8121cc07650039f2fbf083ab6e1ab0"
@@ -864303,13 +864335,14 @@ measured_at = "2026-12-24T22:15:08+00:00"
 size = 34
 status = "RELOC"
 note = "Formatter name and shared server.c placement inferred from the client statistics family. Complete native 34-byte body has one sprintf call and no log calls; 14 following NOPs are layout. No Gold counterpart established by complete masked-body and full-literal scans."
-updated_by = "test"
-updated_at = "2026-10-25T09:25:36+00:00"
-file = "src/Develop/DieGildeAddOnServer/server.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:27:12+00:00"
+file = "src/Develop/DieGildeAddOn/cutscenes/debug_dump.c"
 name = "srv_FormatStatDumpEnd"
 symbol = "_srv_FormatStatDumpEnd"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
 ["GOLDTL.0x004e77e0".verification]
 source_hash = "73f6aacc2aa6ad54d3fa5a756944e033ee8121cc07650039f2fbf083ab6e1ab0"

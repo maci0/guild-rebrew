@@ -1,29 +1,11 @@
+#include "Develop/DieGildeAddOn/command/lobbycommands.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #include "Develop/Units/d3/d3_object.h"
 
 #include <string.h>
 
-/* SIZE 0x6a */
-struct NT_SESSION_INFO {
-	short a;
-	short b;
-	short record_size;
-	char player_name[0x20];
-	char player_count;
-	char pad;
-	short server_port;
-	char rest[0x40];
-};
-
 extern struct NT_SESSION_INFO nt_LocalSessionInfo;
-/* SIZE 0x70 */
-struct NT_PUBLISHED_SESSION_SLOT {
-	struct NT_SESSION_INFO info;
-	int slot_state;
-};
-
-extern struct NT_PUBLISHED_SESSION_SLOT nt_PublishedSessionSlot;
 extern unsigned char gm_PlayerCount;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char main_CitiesDataPath[];
@@ -57,8 +39,8 @@ int d2_StartLocalSessionSetup(void)
 			nt_LocalSessionInfo.b = 1;
 			nt_LocalSessionInfo.server_port = nt_ServerPort;
 			strcpy(nt_LocalSessionInfo.player_name, d2_SelectedPlayerName);
-			nt_PublishedSessionSlot.info = nt_LocalSessionInfo;
-			nt_PublishedSessionSlot.slot_state = 0x3f;
+			d2_BrowserSelectedHost.info = nt_LocalSessionInfo;
+			d2_BrowserSelectedHost.slot_state = 0x3f;
 			d3_SetViewport(
 				d3_ViewportRight_2 - d3_ViewportLeft_2,
 				d3_ViewportBottom_2 - d3_ViewportTop_2,
