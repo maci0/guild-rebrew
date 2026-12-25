@@ -2352,7 +2352,7 @@ extern char* d2_CurrentWindow;
 #if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
 void d2_CreateButtonRow(int screen, int a, int* out, int count, int b, int c);
 #endif
-void d2_BuildPersonStatusDesc(void* desc);
+int d2_BuildPersonStatusDesc(void* desc);
 void d2_DrawPersonCard(int x, int y, int screen, int id, void* desc, int flag);
 int gm_LookupEntityRecordById(unsigned int id);
 int d2_CheckActionBlocker(void* p, int flag);
@@ -12081,9 +12081,6 @@ int d2_ShowWirtshausRoundResult(char* a0, int window)
 #define d2_SetOverlayAnimation ((int (*)()) d2_SetOverlayAnimation)
 #endif
 #if defined(REBREW_GOLD)
-#define cm_RequestTransferCurrencyNoKill ((int (*)()) cm_RequestTransferCurrencyNoKill)
-#endif
-#if defined(REBREW_GOLD)
 #define gm_GetEntityTableEntry ((int (*)()) gm_GetEntityTableEntry)
 #endif
 #if defined(REBREW_GOLD)
@@ -12100,9 +12097,6 @@ int d2_ShowWirtshausRoundResult(char* a0, int window)
 #endif
 #if !defined(REBREW_GOLD)
 #define d2_SetOverlayAnimation ((int (*)()) d2_SetOverlayAnimation)
-#endif
-#if !defined(REBREW_GOLD)
-#define cm_RequestTransferCurrencyNoKill ((int (*)()) cm_RequestTransferCurrencyNoKill)
 #endif
 #if !defined(REBREW_GOLD)
 #define gm_GetEntityTableEntry ((int (*)()) gm_GetEntityTableEntry)
@@ -12566,9 +12560,6 @@ destroy_tavern_dialog:
 #undef gm_GetEntityTableEntry
 #endif
 #if !defined(REBREW_GOLD)
-#undef cm_RequestTransferCurrencyNoKill
-#endif
-#if !defined(REBREW_GOLD)
 #undef d2_SetOverlayAnimation
 #endif
 #if !defined(REBREW_GOLD)
@@ -12587,9 +12578,6 @@ destroy_tavern_dialog:
 #undef gm_GetEntityTableEntry
 #endif
 #if defined(REBREW_GOLD)
-#undef cm_RequestTransferCurrencyNoKill
-#endif
-#if defined(REBREW_GOLD)
 #undef d2_SetOverlayAnimation
 #endif
 #if defined(REBREW_GOLD)
@@ -12604,9 +12592,6 @@ destroy_tavern_dialog:
 #endif
 #if defined(REBREW_GOLD)
 #define d2_SetOverlayAnimation ((int (*)()) d2_SetOverlayAnimation)
-#endif
-#if defined(REBREW_GOLD)
-#define cm_RequestTransferCurrencyNoKill ((int (*)()) cm_RequestTransferCurrencyNoKill)
 #endif
 #if defined(REBREW_GOLD)
 #define gm_GetEntityTableEntry ((int (*)()) gm_GetEntityTableEntry)
@@ -12625,9 +12610,6 @@ destroy_tavern_dialog:
 #endif
 #if !defined(REBREW_GOLD)
 #define d2_SetOverlayAnimation ((int (*)()) d2_SetOverlayAnimation)
-#endif
-#if !defined(REBREW_GOLD)
-#define cm_RequestTransferCurrencyNoKill ((int (*)()) cm_RequestTransferCurrencyNoKill)
 #endif
 #if !defined(REBREW_GOLD)
 #define gm_GetEntityTableEntry ((int (*)()) gm_GetEntityTableEntry)
@@ -13068,9 +13050,6 @@ destroy_tavern_dialog:
 #undef gm_GetEntityTableEntry
 #endif
 #if !defined(REBREW_GOLD)
-#undef cm_RequestTransferCurrencyNoKill
-#endif
-#if !defined(REBREW_GOLD)
 #undef d2_SetOverlayAnimation
 #endif
 #if !defined(REBREW_GOLD)
@@ -13087,9 +13066,6 @@ destroy_tavern_dialog:
 #endif
 #if defined(REBREW_GOLD)
 #undef gm_GetEntityTableEntry
-#endif
-#if defined(REBREW_GOLD)
-#undef cm_RequestTransferCurrencyNoKill
 #endif
 #if defined(REBREW_GOLD)
 #undef d2_SetOverlayAnimation
@@ -13109,9 +13085,6 @@ destroy_tavern_dialog:
 #endif
 #if defined(REBREW_GOLD)
 #define io_AppendText ((int (*)(int, ...)) io_AppendText)
-#endif
-#if defined(REBREW_GOLD)
-#define d2_BuildPersonStatusDesc ((int (*)(void*)) d2_BuildPersonStatusDesc)
 #endif
 #if defined(REBREW_GOLD)
 #define main_RunFrameLoop ((int (*)(void*, unsigned int)) main_RunFrameLoop)
@@ -13232,9 +13205,6 @@ void d2_RunStammtischDialog(int gebaeude, int* objekt)
 #undef main_RunFrameLoop
 #endif
 #if defined(REBREW_GOLD)
-#undef d2_BuildPersonStatusDesc
-#endif
-#if defined(REBREW_GOLD)
 #undef io_AppendText
 #endif
 #if defined(REBREW_GOLD)
@@ -13255,9 +13225,6 @@ void d2_RunStammtischDialog(int gebaeude, int* objekt)
 #endif
 #if defined(REBREW_GOLD)
 #define io_AppendText ((int (*)(int, ...)) io_AppendText)
-#endif
-#if defined(REBREW_GOLD)
-#define d2_BuildPersonStatusDesc ((int (*)(void*)) d2_BuildPersonStatusDesc)
 #endif
 #if defined(REBREW_GOLD)
 #define main_RunFrameLoop ((int (*)(void*, unsigned int)) main_RunFrameLoop)
@@ -13378,9 +13345,6 @@ void d2_RunStammtischDialog(int gebaeude, int* objekt)
 #undef main_RunFrameLoop
 #endif
 #if defined(REBREW_GOLD)
-#undef d2_BuildPersonStatusDesc
-#endif
-#if defined(REBREW_GOLD)
 #undef io_AppendText
 #endif
 #if defined(REBREW_GOLD)
@@ -13403,9 +13367,6 @@ void d2_RunStammtischDialog(int gebaeude, int* objekt)
 #define gm_QueryEntities ((OBJECT_INSTANCE * (*)(int, ...)) gm_QueryEntities)
 #endif
 #if defined(REBREW_GOLD)
-#define d2_BuildPersonStatusDesc ((int (*)(void*)) d2_BuildPersonStatusDesc)
-#endif
-#if defined(REBREW_GOLD)
 #define cm_SendLogAction ((void (*)(char*)) cm_SendLogAction)
 #endif
 #if defined(REBREW_GOLD)
@@ -13425,9 +13386,6 @@ void d2_RunStammtischDialog(int gebaeude, int* objekt)
 #endif
 #if !defined(REBREW_GOLD)
 #define gm_QueryEntities ((OBJECT_INSTANCE * (*)(int, ...)) gm_QueryEntities)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_BuildPersonStatusDesc ((int (*)(void*)) d2_BuildPersonStatusDesc)
 #endif
 #if !defined(REBREW_GOLD)
 #define cm_SendLogAction ((void (*)(char*)) cm_SendLogAction)
@@ -13614,9 +13572,6 @@ void d2_RunPlayerStammtischDialog(int building, int table)
 #undef cm_SendLogAction
 #endif
 #if !defined(REBREW_GOLD)
-#undef d2_BuildPersonStatusDesc
-#endif
-#if !defined(REBREW_GOLD)
 #undef gm_QueryEntities
 #endif
 #if !defined(REBREW_GOLD)
@@ -13638,9 +13593,6 @@ void d2_RunPlayerStammtischDialog(int building, int table)
 #undef cm_SendLogAction
 #endif
 #if defined(REBREW_GOLD)
-#undef d2_BuildPersonStatusDesc
-#endif
-#if defined(REBREW_GOLD)
 #undef gm_QueryEntities
 #endif
 #if defined(REBREW_GOLD)
@@ -13663,9 +13615,6 @@ void d2_RunPlayerStammtischDialog(int building, int table)
 #define gm_QueryEntities ((OBJECT_INSTANCE * (*)(int, ...)) gm_QueryEntities)
 #endif
 #if defined(REBREW_GOLD)
-#define d2_BuildPersonStatusDesc ((int (*)(void*)) d2_BuildPersonStatusDesc)
-#endif
-#if defined(REBREW_GOLD)
 #define cm_SendLogAction ((void (*)(char*)) cm_SendLogAction)
 #endif
 #if defined(REBREW_GOLD)
@@ -13685,9 +13634,6 @@ void d2_RunPlayerStammtischDialog(int building, int table)
 #endif
 #if !defined(REBREW_GOLD)
 #define gm_QueryEntities ((OBJECT_INSTANCE * (*)(int, ...)) gm_QueryEntities)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_BuildPersonStatusDesc ((int (*)(void*)) d2_BuildPersonStatusDesc)
 #endif
 #if !defined(REBREW_GOLD)
 #define cm_SendLogAction ((void (*)(char*)) cm_SendLogAction)
@@ -13872,9 +13818,6 @@ void d2_RunPlayerStammtischDialog(int building, int table)
 #undef cm_SendLogAction
 #endif
 #if !defined(REBREW_GOLD)
-#undef d2_BuildPersonStatusDesc
-#endif
-#if !defined(REBREW_GOLD)
 #undef gm_QueryEntities
 #endif
 #if !defined(REBREW_GOLD)
@@ -13894,9 +13837,6 @@ void d2_RunPlayerStammtischDialog(int building, int table)
 #endif
 #if defined(REBREW_GOLD)
 #undef cm_SendLogAction
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_BuildPersonStatusDesc
 #endif
 #if defined(REBREW_GOLD)
 #undef gm_QueryEntities
@@ -14972,16 +14912,10 @@ void d2_RunWeinschrankMenu(void)
 
 #if defined(REBREW_GOLD)
 #if defined(REBREW_GOLD)
-#define cm_RequestTransferCurrencyNoKill ((void (*)(int, int, char, int)) cm_RequestTransferCurrencyNoKill)
-#endif
-#if defined(REBREW_GOLD)
 #define cm_SendCopyEntityData ((int (*)(char*)) cm_SendCopyEntityData)
 #endif
 #if defined(REBREW_GOLD)
 #define d2_ShowModalMessageBox ((int (*)(int, int)) d2_ShowModalMessageBox)
-#endif
-#if !defined(REBREW_GOLD)
-#define cm_RequestTransferCurrencyNoKill ((void (*)(int, int, char, int)) cm_RequestTransferCurrencyNoKill)
 #endif
 #if !defined(REBREW_GOLD)
 #define cm_SendCopyEntityData ((int (*)(char*)) cm_SendCopyEntityData)
@@ -15075,33 +15009,21 @@ void d2_ChooseNewLoan(char* p)
 #if !defined(REBREW_GOLD)
 #undef cm_SendCopyEntityData
 #endif
-#if !defined(REBREW_GOLD)
-#undef cm_RequestTransferCurrencyNoKill
-#endif
 #if defined(REBREW_GOLD)
 #undef d2_ShowModalMessageBox
 #endif
 #if defined(REBREW_GOLD)
 #undef cm_SendCopyEntityData
 #endif
-#if defined(REBREW_GOLD)
-#undef cm_RequestTransferCurrencyNoKill
-#endif
 
 #endif
 
 #if !defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
-#define cm_RequestTransferCurrencyNoKill ((void (*)(int, int, char, int)) cm_RequestTransferCurrencyNoKill)
-#endif
 #if defined(REBREW_GOLD)
 #define cm_SendCopyEntityData ((int (*)(char*)) cm_SendCopyEntityData)
 #endif
 #if defined(REBREW_GOLD)
 #define d2_ShowModalMessageBox ((int (*)(int, int)) d2_ShowModalMessageBox)
-#endif
-#if !defined(REBREW_GOLD)
-#define cm_RequestTransferCurrencyNoKill ((void (*)(int, int, char, int)) cm_RequestTransferCurrencyNoKill)
 #endif
 #if !defined(REBREW_GOLD)
 #define cm_SendCopyEntityData ((int (*)(char*)) cm_SendCopyEntityData)
@@ -15195,17 +15117,11 @@ void d2_ChooseNewLoan(char* p)
 #if !defined(REBREW_GOLD)
 #undef cm_SendCopyEntityData
 #endif
-#if !defined(REBREW_GOLD)
-#undef cm_RequestTransferCurrencyNoKill
-#endif
 #if defined(REBREW_GOLD)
 #undef d2_ShowModalMessageBox
 #endif
 #if defined(REBREW_GOLD)
 #undef cm_SendCopyEntityData
-#endif
-#if defined(REBREW_GOLD)
-#undef cm_RequestTransferCurrencyNoKill
 #endif
 
 #endif
@@ -19527,16 +19443,10 @@ void d2_RunTaufeDialog(char* e, int unused)
 
 #if defined(REBREW_GOLD)
 #if defined(REBREW_GOLD)
-#define d2_BuildPersonStatusDesc ((void (*)(Item*)) d2_BuildPersonStatusDesc)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_DrawPersonTile ((int (*)(int, int, int, Item*)) d2_DrawPersonTile)
 #endif
 #if !defined(REBREW_GOLD)
 #define d2_ClearWindowChildren ((void (*)(int, int)) d2_ClearWindowChildren)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_BuildPersonStatusDesc ((void (*)(Item*)) d2_BuildPersonStatusDesc)
 #endif
 /* ADDRESS: GOLD 0x005a2a40 */
 /* ADDRESS: GOLDDE 0x005a28f0 */
@@ -19609,32 +19519,20 @@ void d2_ShowKircheTop5(void)
 	d2_DestroyForm(dlg);
 }
 #if !defined(REBREW_GOLD)
-#undef d2_BuildPersonStatusDesc
-#endif
-#if !defined(REBREW_GOLD)
 #undef d2_ClearWindowChildren
 #endif
 #if defined(REBREW_GOLD)
 #undef d2_DrawPersonTile
 #endif
-#if defined(REBREW_GOLD)
-#undef d2_BuildPersonStatusDesc
-#endif
 
 #endif
 
 #if !defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
-#define d2_BuildPersonStatusDesc ((void (*)(Item*)) d2_BuildPersonStatusDesc)
-#endif
 #if defined(REBREW_GOLD)
 #define d2_DrawPersonTile ((int (*)(int, int, int, Item*)) d2_DrawPersonTile)
 #endif
 #if !defined(REBREW_GOLD)
 #define d2_ClearWindowChildren ((void (*)(int, int)) d2_ClearWindowChildren)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_BuildPersonStatusDesc ((void (*)(Item*)) d2_BuildPersonStatusDesc)
 #endif
 /* ADDRESS: GOLDDETL 0x00590870 */
 void d2_ShowKircheTop5(void)
@@ -19706,16 +19604,10 @@ void d2_ShowKircheTop5(void)
 	d2_DestroyForm(dlg);
 }
 #if !defined(REBREW_GOLD)
-#undef d2_BuildPersonStatusDesc
-#endif
-#if !defined(REBREW_GOLD)
 #undef d2_ClearWindowChildren
 #endif
 #if defined(REBREW_GOLD)
 #undef d2_DrawPersonTile
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_BuildPersonStatusDesc
 #endif
 
 #endif

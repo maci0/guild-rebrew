@@ -1450,17 +1450,11 @@ void he_StartElectionCampaign(char* p)
 #if defined(REBREW_GOLD)
 #define he_MessageBoxQuickjump ((void (*)(int, int, char*, int, int, int, int, int, char*)) he_MessageBoxQuickjump)
 #endif
-#if defined(REBREW_GOLD)
-#define cm_RequestTransferCurrencyNoKill ((void (*)(int, int, unsigned char, int)) cm_RequestTransferCurrencyNoKill)
-#endif
 #if !defined(REBREW_GOLD)
 #define gm_LookupEntityRecordById ((char* (*)(int) ) gm_LookupEntityRecordById)
 #endif
 #if !defined(REBREW_GOLD)
 #define he_MessageBoxQuickjump ((void (*)(int, int, char*, int, int, int, int, int, char*)) he_MessageBoxQuickjump)
-#endif
-#if !defined(REBREW_GOLD)
-#define cm_RequestTransferCurrencyNoKill ((void (*)(int, int, unsigned char, int)) cm_RequestTransferCurrencyNoKill)
 #endif
 /* ADDRESS: GOLD 0x00541d80 */
 /* ADDRESS: GOLDDE 0x00541b40 */
@@ -1664,16 +1658,10 @@ void gm_HandleAllianceCommand(int cmd, int obj, int arr, int id)
 	return;
 }
 #if !defined(REBREW_GOLD)
-#undef cm_RequestTransferCurrencyNoKill
-#endif
-#if !defined(REBREW_GOLD)
 #undef he_MessageBoxQuickjump
 #endif
 #if !defined(REBREW_GOLD)
 #undef gm_LookupEntityRecordById
-#endif
-#if defined(REBREW_GOLD)
-#undef cm_RequestTransferCurrencyNoKill
 #endif
 #if defined(REBREW_GOLD)
 #undef he_MessageBoxQuickjump
@@ -1691,17 +1679,11 @@ void gm_HandleAllianceCommand(int cmd, int obj, int arr, int id)
 #if defined(REBREW_GOLD)
 #define he_MessageBoxQuickjump ((void (*)(int, int, char*, int, int, int, int, int, char*)) he_MessageBoxQuickjump)
 #endif
-#if defined(REBREW_GOLD)
-#define cm_RequestTransferCurrencyNoKill ((void (*)(int, int, unsigned char, int)) cm_RequestTransferCurrencyNoKill)
-#endif
 #if !defined(REBREW_GOLD)
 #define gm_LookupEntityRecordById ((char* (*)(int) ) gm_LookupEntityRecordById)
 #endif
 #if !defined(REBREW_GOLD)
 #define he_MessageBoxQuickjump ((void (*)(int, int, char*, int, int, int, int, int, char*)) he_MessageBoxQuickjump)
-#endif
-#if !defined(REBREW_GOLD)
-#define cm_RequestTransferCurrencyNoKill ((void (*)(int, int, unsigned char, int)) cm_RequestTransferCurrencyNoKill)
 #endif
 /* ADDRESS: GOLDTL 0x00549c50 */
 /* ADDRESS: GOLDDETL 0x00530130 */
@@ -1905,16 +1887,10 @@ void gm_HandleAllianceCommand(int cmd, int obj, int arr, int id, int extra)
 	return;
 }
 #if !defined(REBREW_GOLD)
-#undef cm_RequestTransferCurrencyNoKill
-#endif
-#if !defined(REBREW_GOLD)
 #undef he_MessageBoxQuickjump
 #endif
 #if !defined(REBREW_GOLD)
 #undef gm_LookupEntityRecordById
-#endif
-#if defined(REBREW_GOLD)
-#undef cm_RequestTransferCurrencyNoKill
 #endif
 #if defined(REBREW_GOLD)
 #undef he_MessageBoxQuickjump
