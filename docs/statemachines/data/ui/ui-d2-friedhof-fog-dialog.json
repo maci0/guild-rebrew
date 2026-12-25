@@ -37,7 +37,7 @@
       "init": 0,
       "min": 0,
       "max": 2,
-      "doc": "Radius of the fog, 0 to 2, chosen on the first gauge; sent as +0x5c of the 0x90 request (d2_OpenFriedhofFogDialog:121)."
+      "doc": "Radius of the fog, 0 to 2, chosen on the first gauge; sent as +0x5c of the 0x90 request (d2_OpenFriedhofFogDialog:120)."
     },
     {
       "name": "gauge2",
@@ -46,7 +46,7 @@
       "init": 0,
       "min": 0,
       "max": 2,
-      "doc": "Intensity of the fog, 0 to 2, chosen on the second gauge; sent as +0x60 of the 0x90 request (d2_OpenFriedhofFogDialog:122)."
+      "doc": "Intensity of the fog, 0 to 2, chosen on the second gauge; sent as +0x60 of the 0x90 request (d2_OpenFriedhofFogDialog:121)."
     },
     {
       "name": "blocker_ok",
@@ -196,7 +196,7 @@
         "cm_SendCopyEntityData"
       ],
       "doc": "The player presses the order button and can afford the cost. The order with both gauge values is sent and the dialog closes.",
-      "src": "d2_OpenFriedhofFogDialog:109"
+      "src": "d2_OpenFriedhofFogDialog:108"
     },
     {
       "from": "open",
@@ -206,7 +206,7 @@
         "close_requested = 1"
       ],
       "doc": "The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame.",
-      "src": "d2_OpenFriedhofFogDialog:129"
+      "src": "d2_OpenFriedhofFogDialog:128"
     },
     {
       "from": "open",
@@ -216,7 +216,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
-      "src": "d2_OpenFriedhofFogDialog:105"
+      "src": "d2_OpenFriedhofFogDialog:104"
     },
     {
       "from": "open",
@@ -227,7 +227,7 @@
         "d3_EndCameraAndUiMode"
       ],
       "doc": "The frame loop sees the close request. The dialog is removed and control returns to the caller.",
-      "src": "d2_OpenFriedhofFogDialog:133"
+      "src": "d2_OpenFriedhofFogDialog:132"
     }
   ],
   "notes": [

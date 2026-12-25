@@ -178,7 +178,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The dialog closes after OK. The twelve values are stored, written to the ini file and applied to the display.",
-      "src": "d2_RunAdvancedGfxOptionsDialog:75"
+      "src": "d2_RunAdvancedGfxOptionsDialog:72"
     },
     {
       "from": "open",
@@ -189,7 +189,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The dialog closes without OK. The stored graphics options are applied again, which undoes the preview.",
-      "src": "d2_RunAdvancedGfxOptionsDialog:86"
+      "src": "d2_RunAdvancedGfxOptionsDialog:83"
     }
   ],
   "notes": [
