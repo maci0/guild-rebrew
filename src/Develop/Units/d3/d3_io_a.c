@@ -1,8 +1,6 @@
 /* clang-format off */
 
-#if !defined(REBREW_GOLD)
 #define d3_ParseTextBlock d3_ParseTextBlock_in_header
-#endif
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -10,16 +8,11 @@
 #include "Develop/Units/vfs/vfs.h"
 #include <string.h>
 
-#if !defined(REBREW_GOLD)
 #include "Develop/Units/d3/client_scene_loader.h"
-#endif
 
-#if !defined(REBREW_GOLD)
 #undef d3_ParseTextBlock
-#endif
 /* clang-format on */
 
-#if !defined(REBREW_GOLD)
 /* SIZE 0xc */
 typedef struct Ent {
 	char* name;
@@ -36,7 +29,6 @@ typedef struct {
 	int sub;
 } Entry;
 
-#endif
 typedef struct {
 	char pad00[0x80];
 	char name[0x40];
@@ -81,7 +73,6 @@ typedef struct D3_MATERIAL_REFERENCE_RECORD {
 	char pad2c[0xc];
 } D3_MATERIAL_REFERENCE_RECORD;
 
-#if !defined(REBREW_GOLD)
 /* Each zero store follows its own add; writing both adds first lets msvc6 */
 /* drop the esi temporary the reference keeps. */
 typedef struct D3_MESH_BUILD_CTX {
@@ -95,7 +86,6 @@ typedef struct D3_MESH_BUILD_CTX {
 	int accumulatedSectionValueB;
 } D3_MESH_BUILD_CTX;
 
-#endif
 typedef int (*D3_EVENT_HANDLER_FN)(char*, int, char*);
 
 /* SIZE 0x18 */
@@ -106,7 +96,6 @@ typedef struct Vert {
 	float rest[3];
 } Vert;
 
-#if !defined(REBREW_GOLD)
 /* One keyword of the text scene format: its handler, or its nested table and
  * the number of entries. Every table starts with *INIT* and *DONE*. */
 typedef struct {
@@ -114,8 +103,6 @@ typedef struct {
 	void* handler;
 	int count;
 } D3_TEXT_TOKEN;
-
-#endif
 
 char* d3_ResolveTexturePath(int tex);
 
@@ -125,13 +112,11 @@ int vfs_ReadDwordTL(void* stream, void* dst);
 void d3_SetNodePosition(char*, float*);
 extern char str_d3_io_a_AGIPointBuffer[];
 
-#if !defined(REBREW_GOLD)
 void* d3_ParseMatDone(void* stream, void* context);
 void d3_InitMeshFaces(void);
 void d3_ParseMeshFaceNormal(void);
 void d3_ParseObjectName(void);
 void d3_ParseHasShadow(void);
-#endif
 void* d3_ParseMatDone(void* parserContext, void* materialRecord);
 void d3_ParseMatBaseMap(int unused, int* o);
 void d3_ParseMatBumpMap(int unused, int* o);
@@ -141,10 +126,8 @@ void d3_ParseMatAlphaValue(int unused, char* p);
 void d3_ParseMatColorKeying(int unused, char* ctx);
 void d3_ParseMatNoMipMap(int unused, char* ctx);
 
-#if !defined(REBREW_GOLD)
 void d3_ParseMatScrollX(int unused, char* ctx);
 void d3_ParseMatScrollY(int unused, char* ctx);
-#endif
 void d3_ParseMatUTile(int unused, char* ctx);
 void d3_ParseMatVTile(int unused, int ctx);
 void d3_ParseMatUOffset(int unused, int ctx);
@@ -155,16 +138,17 @@ void d3_ParseMeshFaceIndex(void* stream, D3_MESH_FACE_CTX* ctx);
 void d3_ParseMeshCoords(int unused, char* obj);
 void d3_ParseMeshMaterialRef(int unused, char* ctx);
 
-#if !defined(REBREW_GOLD)
 void d3_FinalizeMeshSection(int unused, D3_MESH_BUILD_CTX* ctx);
-#endif
 void d3_ParseMeshTimeIndex(int unused, char* out);
 void d3_InitAGIPointBuffer(int unused, char* s);
 void d3_InitAGIPolyBuffer(int unused, char* s);
 void d3_ParseMeshVertices(void* r, char* o);
 void d3_ParseSpaceType(int unused, char* out);
 
-#if !defined(REBREW_GOLD)
+#if defined(REBREW_GOLD)
+void d3_ParseMeshRecordByte(int unused, int obj);
+#define d3_ParseMatScrollX d3_ParseMeshRecordByte
+#endif
 D3_TEXT_TOKEN d3_TextMaterialTokens[16] = {
 	{"*INIT*", 0, 0},
 	{"*DONE*", (void*) d3_ParseMatDone, 0},
@@ -220,7 +204,6 @@ D3_TEXT_TOKEN d3_TextSceneTokens[5] = {
 	{"MATERIALS", (void*) d3_TextMaterialListTokens, 4},
 	{"OBJECT", (void*) d3_TextObjectTokens, 5},
 };
-#endif
 const char str_space[] = " ";
 const char str_dquote[] = "\"";
 
@@ -278,7 +261,6 @@ int d3_ValidateTextureDimensions(int tex, char verbose)
 	return 1;
 }
 
-#if !defined(REBREW_GOLD)
 int d3_LookupParserToken(char* name, Ent* tbl, int n)
 {
 	int i;
@@ -317,7 +299,7 @@ void d3_ParseTextBlock(void* stream, Entry* tbl, int count, int user)
 		strcpy(line, p);
 		strcpy(tmp, p);
 		tok = strtok(tmp, str_space);
-		k = d3_LookupParserToken(tok, tbl, count);
+		k = d3_LookupParserToken(tok, (Ent*) tbl, count);
 		if (k != -1) {
 			if (tbl[k].fn != 0 && tbl[k].sub == 0) {
 				((Handler) tbl[k].fn)(stream, user);
@@ -347,7 +329,6 @@ void d3_ParseTextBlock(void* stream, Entry* tbl, int count, int user)
 	}
 }
 
-#endif
 /* ADDRESS: GOLDTL 0x0044cf20 */
 /* ADDRESS: GOLDDETL 0x00442d10 */
 /* ADDRESS: GOLDDE 0x0044f000 */
@@ -504,6 +485,7 @@ void d3_ParseMatScrollX(int unused, char* ctx)
 	v = atoi(strtok(0, str_space));
 	*(char*) (*(int*) (ctx + 0x10) + *(int*) (ctx + 8) * 0xe0 + 0xc8) = v;
 }
+#endif
 
 /* ADDRESS: GOLDDETL 0x00442fc0 */
 void d3_ParseMatScrollY(int unused, char* ctx)
@@ -514,7 +496,6 @@ void d3_ParseMatScrollY(int unused, char* ctx)
 	*(char*) (*(int*) (ctx + 0x10) + *(int*) (ctx + 8) * 0xe0 + 0xc8) = v;
 }
 
-#endif
 /* ADDRESS: GOLDDETL 0x00443000 */
 /* ADDRESS: GOLD 0x0044e9e0 */
 /* ADDRESS: GOLDDE 0x0044e9d0 */
@@ -597,13 +578,11 @@ void d3_io_a_AllocateMaterialBuffer(int unused, char* s)
 	}
 }
 
-#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0044d3e0 */
 void d3_InitMeshFaces(void)
 {
 }
 
-#endif
 /* ADDRESS: GOLD 0x0044eb70 */
 /* ADDRESS: GOLDTL 0x0044d3f0 */
 /* ADDRESS: GOLDDETL 0x00443190 */
@@ -636,13 +615,11 @@ void d3_ParseMeshCoords(int unused, char* obj)
 	}
 }
 
-#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0044d4f0 */
 void d3_ParseMeshFaceNormal(void)
 {
 }
 
-#endif
 /* ADDRESS: GOLD 0x0044ec70 */
 /* ADDRESS: GOLDTL 0x0044d500 */
 /* ADDRESS: GOLDDETL 0x00443290 */
@@ -657,7 +634,6 @@ void d3_ParseMeshMaterialRef(int unused, char* ctx)
 	*(int*) (ctx + 0x18) += 1;
 }
 
-#if !defined(REBREW_GOLD)
 /* SIZE 0x30 */
 /* ADDRESS: GOLDDETL 0x004432e0 */
 void d3_FinalizeMeshSection(int unused, D3_MESH_BUILD_CTX* ctx)
@@ -668,7 +644,6 @@ void d3_FinalizeMeshSection(int unused, D3_MESH_BUILD_CTX* ctx)
 	ctx->pendingSectionValueB = 0;
 }
 
-#endif
 /* ADDRESS: GOLDDETL 0x00443310 */
 /* ADDRESS: GOLDDE 0x0044ece0 */
 void d3_ParseMeshTimeIndex(int unused, char* out)
@@ -732,7 +707,6 @@ void d3_ParseMeshVertices(void* r, char* o)
 	vfs_ReadConfigLine(r);
 }
 
-#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0044d6e0 */
 void d3_ParseObjectName(void)
 {
@@ -743,7 +717,6 @@ void d3_ParseHasShadow(void)
 {
 }
 
-#endif
 /* ADDRESS: GOLD 0x0044ee20 */
 /* ADDRESS: GOLDTL 0x0044d700 */
 /* ADDRESS: GOLDDETL 0x00443470 */
