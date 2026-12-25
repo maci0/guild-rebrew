@@ -4329,7 +4329,6 @@ char d3_CollectFloorLightCallback(char* node, LightIter* it)
 	return 1;
 }
 
-#if defined(REBREW_GOLD)
 /* Sets size bytes at dst to 0. */
 __inline static void fill0_d3_UpdateFloorLighting(void* dst, int count)
 {
@@ -4392,6 +4391,8 @@ __inline static void round_to_int(float value, int* out)
 	/* clang-format on */
 #endif
 }
+
+#if defined(REBREW_GOLD)
 
 /* Rebuilds the light mask from the slopes of the height map, then the triangle direction of every cell at three
  * levels of detail. */
@@ -5192,69 +5193,6 @@ float* d3_BuildFloorChunkBounds(char* floor, char* chunk, int gridX, int gridY)
 #endif
 
 #if !defined(REBREW_GOLD)
-/* Sets size bytes at dst to 0. */
-__inline static void fill0_d3_UpdateFloorLighting(void* dst, int count)
-{
-#ifdef NOASM
-	{
-		char* fill_dst_ = dst;
-		int fill_len_ = count;
-
-		while (fill_len_-- > 0) {
-			*fill_dst_++ = 0;
-		}
-	}
-#else
-	/* Block fill: bytewise up to a 4-byte boundary, then dwords, then the tail.
-	 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi it sees
-	 * used. Asm because the original likely used an inline asm fill macro, and no
-	 * MSVC 6 memset spelling emits this sequence (docs/handwritten-asm.md). */
-	/* clang-format off */
-	__asm {
-		mov edi, dst         ; edi = destination
-		mov ebx, count       ; ebx = byte count
-		xor eax, eax         ; fill value 0
-		lea ecx, [edi+edi*2] ; ecx = 3 * destination
-		and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
-		sub ebx, ecx         ; bytes left after the head
-		jle short L1         ; too short for the aligned path: do it all bytewise
-		rep stosb            ; fill one byte at a time
-		mov ecx, ebx         ; ecx = bytes after the head
-		and ebx, 3           ; ebx = tail bytes
-		shr ecx, 2           ; ecx = whole dwords
-		rep stosd            ; fill four bytes at a time
-	L1:
-		add ecx, ebx         ; ecx = remaining bytes
-		rep stosb            ; fill one byte at a time
-	}
-	/* clang-format on */
-#endif
-}
-
-/* Stores a float as an integer, rounded by the current FPU mode (to nearest). The same three instructions as
- * d3_FloatToInt, with the arguments in the other order: native takes the address of the result before it computes a
- * value that needs a call. Clobbers edx. */
-__inline static void round_to_int(float value, int* out)
-{
-#ifdef NOASM
-	double base = floor(value);
-	double fraction = value - base;
-
-	*out = (int) base;
-	if (fraction > 0.5 || (fraction == 0.5 && (*out & 1))) {
-		++*out;
-	}
-#else
-	/* clang-format off */
-	__asm {
-		fld value               ; st0 = value
-		mov edx, out            ; edx = destination
-		fistp dword ptr [edx]   ; store rounded, pop
-	}
-	/* clang-format on */
-#endif
-}
-
 #pragma optimize("y", off)
 /* Rebuilds the light mask from the slopes of the height map, then the positions, colours and texture coordinates of
  * all floor meshes. */
