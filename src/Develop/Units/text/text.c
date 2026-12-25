@@ -60,6 +60,128 @@ char* io_SelectDelimitedString(char* base, int count, char mode)
 	return p;
 }
 
+/* --- txt_text_index.c --- */
+#if !defined(REBREW_GOLD)
+
+extern char txt_TextSourceDir[];
+
+int txt_FindLabelIndex(const char* name);
+
+/* ADDRESS: GOLDTL 0x0042b370 */
+int txt_FindLabelIndex(const char* name)
+{
+	int i;
+
+	for (i = 0; txt_LabelNames[i] != 0 && i < 0x47ff; i++) {
+		if (strcmpi(txt_LabelNames[i], name) == 0) {
+			return txt_LabelEntryIndices[i];
+		}
+	}
+	return -1;
+}
+
+/* ADDRESS: GOLDTL 0x0042b3c0 */
+void txt_GenerateTextIndexHeader(void)
+{
+	char* p;
+	char* q;
+	int len;
+	int value;
+	FILE* out;
+	FILE* in;
+	int i;
+	char c;
+	char name[128];
+	char line[128];
+	char path[256];
+	char tmp[128];
+
+	i = 0;
+	do {
+		c = txt_TextSourceDir[i];
+		path[i] = c;
+		i++;
+	} while (c != 0);
+	strcat(path, "f3_textindex.h");
+	out = fopen(path, "wt");
+	i = 0;
+	do {
+		c = txt_TextSourceDir[i];
+		path[i] = c;
+		i++;
+	} while (c != 0);
+	strcat(path, "a_obj.h");
+	in = fopen(path, "rt");
+	if (in == 0) {
+		return;
+	}
+	while (!feof(in)) {
+		memset(line, 0, sizeof(line));
+		memset(name, 0, sizeof(name));
+		fgets(line, 127, in);
+		line[strlen(line) - 1] = 0;
+		p = strstr(line, "ob_");
+		if (p != 0) {
+			q = strchr(line, ',');
+			if (q == 0) {
+				q = line + strlen(line);
+			}
+			len = q - p;
+			memcpy(name, p + 2, len - 2);
+			name[len] = 0;
+			if (strcmp(name, "_NULL") == 0) {
+				strcpy(name, "_OB_NULL");
+			}
+			value = txt_FindLabelIndex(name);
+			if (value == -1) {
+				printf("Textlabel nicht gefunden: %s\n", name);
+			}
+			sprintf(tmp, "#define %s %i\n", name, value);
+			fputs(tmp, out);
+		}
+	}
+	fclose(in);
+	i = 0;
+	do {
+		c = txt_TextSourceDir[i];
+		path[i] = c;
+		i++;
+	} while (c != 0);
+	strcat(path, "a_geb.h");
+	in = fopen(path, "rt");
+	if (in == 0) {
+		return;
+	}
+	while (!feof(in)) {
+		memset(line, 0, sizeof(line));
+		memset(name, 0, sizeof(name));
+		fgets(line, 127, in);
+		line[strlen(line) - 1] = 0;
+		p = strstr(line, "gb_");
+		if (p != 0) {
+			q = strchr(line, ',');
+			if (q == 0) {
+				q = line + strlen(line);
+			}
+			len = q - p;
+			memcpy(name, p + 2, len - 2);
+			name[len] = 0;
+			if (strcmp(name, "_NULL") == 0) {
+				strcpy(name, "_GB_NULL");
+			}
+			value = txt_FindLabelIndex(name);
+			if (value == -1) {
+				printf("Textlabel nicht gefunden: %s\n", name);
+			}
+			sprintf(tmp, "#define %s %i\n", name, value);
+			fputs(tmp, out);
+		}
+	}
+	fclose(in);
+	fclose(out);
+}
+#endif
+
 /* --- txt_SkipLeadingSpaces.c --- */
 
 /* ADDRESS: GOLDTL 0x0042b790 */
@@ -903,127 +1025,6 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 	return 1;
 }
 
-/* --- txt_text_index.c --- */
-#endif
-#if !defined(REBREW_GOLD)
-
-extern char txt_TextSourceDir[];
-
-int txt_FindLabelIndex(const char* name);
-
-/* ADDRESS: GOLDTL 0x0042b370 */
-int txt_FindLabelIndex(const char* name)
-{
-	int i;
-
-	for (i = 0; txt_LabelNames[i] != 0 && i < 0x47ff; i++) {
-		if (strcmpi(txt_LabelNames[i], name) == 0) {
-			return txt_LabelEntryIndices[i];
-		}
-	}
-	return -1;
-}
-
-/* ADDRESS: GOLDTL 0x0042b3c0 */
-void txt_GenerateTextIndexHeader(void)
-{
-	char* p;
-	char* q;
-	int len;
-	int value;
-	FILE* out;
-	FILE* in;
-	int i;
-	char c;
-	char name[128];
-	char line[128];
-	char path[256];
-	char tmp[128];
-
-	i = 0;
-	do {
-		c = txt_TextSourceDir[i];
-		path[i] = c;
-		i++;
-	} while (c != 0);
-	strcat(path, "f3_textindex.h");
-	out = fopen(path, "wt");
-	i = 0;
-	do {
-		c = txt_TextSourceDir[i];
-		path[i] = c;
-		i++;
-	} while (c != 0);
-	strcat(path, "a_obj.h");
-	in = fopen(path, "rt");
-	if (in == 0) {
-		return;
-	}
-	while (!feof(in)) {
-		memset(line, 0, sizeof(line));
-		memset(name, 0, sizeof(name));
-		fgets(line, 127, in);
-		line[strlen(line) - 1] = 0;
-		p = strstr(line, "ob_");
-		if (p != 0) {
-			q = strchr(line, ',');
-			if (q == 0) {
-				q = line + strlen(line);
-			}
-			len = q - p;
-			memcpy(name, p + 2, len - 2);
-			name[len] = 0;
-			if (strcmp(name, "_NULL") == 0) {
-				strcpy(name, "_OB_NULL");
-			}
-			value = txt_FindLabelIndex(name);
-			if (value == -1) {
-				printf("Textlabel nicht gefunden: %s\n", name);
-			}
-			sprintf(tmp, "#define %s %i\n", name, value);
-			fputs(tmp, out);
-		}
-	}
-	fclose(in);
-	i = 0;
-	do {
-		c = txt_TextSourceDir[i];
-		path[i] = c;
-		i++;
-	} while (c != 0);
-	strcat(path, "a_geb.h");
-	in = fopen(path, "rt");
-	if (in == 0) {
-		return;
-	}
-	while (!feof(in)) {
-		memset(line, 0, sizeof(line));
-		memset(name, 0, sizeof(name));
-		fgets(line, 127, in);
-		line[strlen(line) - 1] = 0;
-		p = strstr(line, "gb_");
-		if (p != 0) {
-			q = strchr(line, ',');
-			if (q == 0) {
-				q = line + strlen(line);
-			}
-			len = q - p;
-			memcpy(name, p + 2, len - 2);
-			name[len] = 0;
-			if (strcmp(name, "_NULL") == 0) {
-				strcpy(name, "_GB_NULL");
-			}
-			value = txt_FindLabelIndex(name);
-			if (value == -1) {
-				printf("Textlabel nicht gefunden: %s\n", name);
-			}
-			sprintf(tmp, "#define %s %i\n", name, value);
-			fputs(tmp, out);
-		}
-	}
-	fclose(in);
-	fclose(out);
-}
 #endif
 
 /* --- txt_LoadTextFileDefinition.c --- */
@@ -1739,6 +1740,24 @@ int txt_FindTextBank(const char* name)
 	return -1;
 }
 
+/* --- txt_ReleaseTextBank.c --- */
+extern int txt_TextBankBuffers[];
+
+/* ADDRESS: GOLDDETL 0x00427610 */
+/* ADDRESS: GOLDDE 0x0042e320 */
+void txt_ReleaseTextBank(int bankName)
+{
+	int i;
+	int x;
+	i = txt_FindTextBank((const char*) bankName);
+	if (i == -1) {
+		return;
+	}
+	x = txt_TextBankBuffers[i * 29];
+	m_FreeTracked((void*) x);
+	txt_TextBankBuffers[i * 29] = 0;
+}
+
 /* Reloads a text bank from its language resource file. */
 /* ADDRESS: GOLD 0x0042e360 */
 /* ADDRESS: GOLDTL 0x0042d6b0 */
@@ -1785,24 +1804,6 @@ int txt_ReloadTextFile(const char* name)
 	CloseVfsStream(f);
 	m_FreeTracked(ofs);
 	return 1;
-}
-
-/* --- txt_ReleaseTextBank.c --- */
-extern int txt_TextBankBuffers[];
-
-/* ADDRESS: GOLDDETL 0x00427610 */
-/* ADDRESS: GOLDDE 0x0042e320 */
-void txt_ReleaseTextBank(int bankName)
-{
-	int i;
-	int x;
-	i = txt_FindTextBank((const char*) bankName);
-	if (i == -1) {
-		return;
-	}
-	x = txt_TextBankBuffers[i * 29];
-	m_FreeTracked((void*) x);
-	txt_TextBankBuffers[i * 29] = 0;
 }
 
 /* --- txt_loadTextFile.c --- */

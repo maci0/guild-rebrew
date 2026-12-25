@@ -155,196 +155,6 @@ int vfs_EvictOldestCacheEntry(void)
 	return 1;
 }
 
-/* Shuts the resource system down: drops the animation tracks, every entry of
- * the file table, the open archive handles and the tracked allocations. */
-/* ADDRESS: GOLD 0x00468a80 */
-/* ADDRESS: GOLDTL 0x00465c60 */
-/* ADDRESS: GOLDDETL 0x00459890 */
-/* ADDRESS: GOLDDE 0x00468a90 */
-void vfs_ShutdownResources(void)
-{
-#if defined(REBREW_GOLD)
-	int* track;
-	int i;
-	int offset;
-	int bytes;
-	D2_0_VfsEntry* entry;
-
-	d2_ClearOverlaySprites();
-	i = 0;
-	track = g_f8f3a0;
-	do {
-		if (*track == 1) {
-			d2_CloseWindow(i);
-		}
-		track += 0xf1;
-		++i;
-	} while ((int) track < (int) g_fa5d20);
-
-	i = 0;
-	do {
-		d2_DestroyElement(i);
-		++i;
-	} while (i < 0x2ff);
-
-	for (offset = 0; offset < 0x800; ++offset) {
-		entry = &((D2_0_VfsEntry*) d2_FileObjTable)[offset];
-		if (entry->data != 0 && entry->size != 0) {
-			m_FreeTracked(entry->data);
-			bytes = entry->size;
-			entry->data = 0;
-			d2_ResourceCacheBytes -= bytes;
-		}
-	}
-
-	if (d2_GoldUiDrawingSurface != 0) {
-		d2_ReleaseSurface(d2_GoldUiDrawingSurface);
-		d2_GoldUiDrawingSurface = 0;
-	}
-	if (d2_ScreenSurface != 0) {
-		d2_ReleaseSurface((void*) d2_ScreenSurface);
-		d2_ScreenSurface = 0;
-	}
-	if (g_6ed928 != 0) {
-		d2_ReleaseSurface(g_6ed928);
-		g_6ed928 = 0;
-	}
-	if (g_6ed930 != 0) {
-		d2_ReleaseSurface(g_6ed930);
-		g_6ed930 = 0;
-	}
-	d2_FreeSpriteRemapLut();
-	if (d2_BlackTexture != 0) {
-		d3_ReleaseSceneResource((SCENE_RESOURCE*) d2_BlackTexture);
-		d2_BlackTexture = 0;
-	}
-	if (d2_ResourceFile != 0) {
-		fclose(d2_ResourceFile);
-	}
-	d2_CurrentFontBank = 0;
-	d2_ResourceFile = 0;
-	if (d2_ZOrderStack != 0) {
-		m_FreeTracked((void*) d2_ZOrderStack);
-		d2_ZOrderStack = 0;
-	}
-	if (d2_Controls != 0) {
-		m_FreeTracked(d2_Controls);
-		d2_Controls = 0;
-	}
-	if (d2_FileObjTable != 0) {
-		m_FreeTracked(d2_FileObjTable);
-		d2_FileObjTable = 0;
-	}
-	if (g_6ed994 != 0) {
-		m_FreeTracked(g_6ed994);
-		g_6ed994 = 0;
-	}
-	if (g_6ed998 != 0) {
-		m_FreeTracked(g_6ed998);
-		g_6ed998 = 0;
-	}
-	if (d2_RedrawInfo2 != 0) {
-		m_FreeTracked((void*) d2_RedrawInfo2);
-		d2_RedrawInfo2 = 0;
-	}
-	if (d2_DirtyRects != 0) {
-		m_FreeTracked((void*) d2_DirtyRects);
-		d2_DirtyRects = 0;
-	}
-#else
-	int* track;
-
-	int i;
-	D2_0_VfsEntry* entry;
-	void* object;
-
-	d2_FreeAllSprites();
-	i = 0;
-	track = (int*) &d2_WindowActiveView;
-	do {
-		if (*track == 1) {
-			d2_CloseWindow(i);
-		}
-		track = (int*) ((char*) track + 0x3cc);
-		i++;
-	} while ((int) track < (int) &g_102ce50);
-	i = 0;
-	do {
-		d2_DestroyElement(i);
-		i++;
-	} while (i < d2_ELEMENT_CAPACITY - 1);
-	for (i = 0; i < 0x800; i++) {
-		entry = (D2_0_VfsEntry*) (d2_FileObjTable + i * 0x54);
-		if (entry->data != 0 && entry->size != 0) {
-			if (entry->kind < 0x10) {
-				d2_FreeAnimTrackList(entry->data);
-			}
-			else {
-				m_FreeTracked(entry->data);
-				entry->data = 0;
-			}
-			d2_ResourceCacheBytes -= entry->size;
-			entry->data = 0;
-		}
-	}
-	if (d2_ScreenSurface != 0) {
-		object = *(void**) (d2_ScreenSurface + 0x24);
-		d3_LastReleaseRefCount = (*(int(__stdcall**)(void*))(*(int*) object + 8))(object);
-		*(int*) (d2_ScreenSurface + 0x24) = 0;
-		d2_ReleaseSurface((void*) d2_ScreenSurface);
-		d2_ScreenSurface = 0;
-	}
-	if (d2_WhiteSurface != 0) {
-		d2_ReleaseSurface(d2_WhiteSurface);
-		d2_WhiteSurface = 0;
-	}
-	vfs_ResourceShutdownNoop();
-	if (d2_BlackTexture != 0) {
-		d3_SafeReleaseSceneResource((int) d2_BlackTexture);
-		d2_BlackTexture = 0;
-	}
-	if (d2_ResourceFile != 0) {
-		fclose(d2_ResourceFile);
-	}
-	d2_CurrentFontBank = 0;
-	d2_ResourceFile = 0;
-	if (d2_ZOrderStack != 0) {
-		m_FreeTracked((void*) d2_ZOrderStack);
-		d2_ZOrderStack = 0;
-	}
-	if (d2_Controls != 0) {
-		m_FreeTracked((void*) d2_Controls);
-		d2_Controls = 0;
-	}
-	if (d2_FileObjTable != 0) {
-		m_FreeTracked(d2_FileObjTable);
-		d2_FileObjTable = 0;
-	}
-	if (d2_DirtyRectBuffers != 0) {
-		m_FreeTracked((void*) d2_DirtyRectBuffers);
-		d2_DirtyRectBuffers = 0;
-	}
-	if (d2_RedrawInfo1 != 0) {
-		m_FreeTracked((void*) d2_RedrawInfo1);
-		d2_RedrawInfo1 = 0;
-	}
-	if (d2_RedrawInfo2 != 0) {
-		m_FreeTracked((void*) d2_RedrawInfo2);
-		d2_RedrawInfo2 = 0;
-	}
-	if (d2_DirtyRects != 0) {
-		m_FreeTracked((void*) d2_DirtyRects);
-		d2_DirtyRects = 0;
-	}
-	if (d2_ExcludedShapeNames != 0) {
-		m_FreeTracked((void*) d2_ExcludedShapeNames);
-		d2_ExcludedShapeNames = 0;
-	}
-	d2_DestroyQuadVertexBuffer();
-	d2_ReleaseRenderToSurface();
-#endif
-}
-
 /* --- d2_FindFreeElementSlot.c --- */
 
 #if !defined(REBREW_GOLD)
@@ -565,745 +375,6 @@ int d2_FindResourceByName(const char* name)
 }
 #endif
 
-/* Lays out a window's text: expands the '%' and '$' markup, wraps the words into the run buffer and draws each
- * line. The block fills are inline assembly because no MSVC 6 memset spelling emits their sequence
- * (docs/handwritten-asm.md). */
-#if !defined(REBREW_GOLD)
-#pragma optimize("y", off)
-#endif
-/* ADDRESS: GOLDTL 0x0046c5a0 */
-/* ADDRESS: GOLDDETL 0x0045fc20 */
-/* ADDRESS: GOLDDE 0x0046fba0 */
-void d2_RenderMarkupText(int surface, int window)
-{
-	D2_2_D2_MARKUP_WINDOW* win;
-	int pos;
-	int image;
-	int slot;
-	int line_left;
-	int line_right;
-	int line;
-	int align;
-	int line_step;
-	int text_length;
-	int escaped;
-	int content_top;
-	int content_bottom;
-	int max_width;
-	int buttons_seen;
-	int clip_left;
-	int clip_top;
-	int clip_right;
-	int clip_bottom;
-	int width;
-	int word_length;
-	D2_MARKUP_COLOR color;
-	char tail[0x100];
-	char whole[0x100];
-	char message[0x100];
-	char label[0x80];
-	char word[0x100];
-
-	image = 0;
-	line_step = 0;
-	buttons_seen = 0;
-	line = 0;
-	align = 0;
-	escaped = 0;
-	win = &MARKUP_WINDOWS[window];
-	if (win->font) {
-		d2_SelectFont(win->font);
-	}
-	else {
-		d2_SelectFont(d2_FindResourceByName("_FONT"));
-	}
-	d2_MarkupTextColor = 0;
-	if (!win->text) {
-		return;
-	}
-	line_left = win->margin_left + win->x;
-	line_right = win->width - win->margin_right + win->x;
-	content_top = win->margin_top + win->y;
-#if defined(REBREW_GOLD)
-	content_bottom = win->height - win->margin_bottom + content_top;
-	if (win->flags & MARKUP_WINDOW_FRAMED) {
-		line_left += 3;
-		line_right -= 3;
-		content_top += 3;
-		content_bottom -= 3;
-	}
-	max_width = win->width;
-	if (win->flags & MARKUP_WINDOW_TITLE) {
-		content_top = win->y + 0xc;
-	}
-#else
-	max_width = win->width;
-	content_bottom = win->height - win->margin_bottom + content_top;
-	if (win->flags & MARKUP_WINDOW_TITLE) {
-		content_top = win->y + 0xc;
-	}
-	if (win->flags & MARKUP_WINDOW_SCROLLBAR) {
-		line_right = win->width + win->x - 0xc;
-	}
-#endif
-	clip_left = d2_ClipLeft;
-	clip_top = d2_ClipTop;
-	clip_right = d2_ClipRight;
-	clip_bottom = d2_ClipBottom;
-	d2_SharedTempY = content_top - win->scroll;
-	d2_SharedTempX = line_left;
-	d2_FontHeight = MARKUP_FONT_HEIGHT(d2_CurrentFontBank);
-	d2_MarkupRunCount = 0;
-	text_length = strlen(win->text);
-	pos = 0;
-	while (pos < text_length && win->text[pos]) {
-		MARKUP_TOKENS[d2_MarkupRunCount].style = 0;
-		while (win->text[pos] == '%' || win->text[pos] == '$') {
-			int digit;
-			int step;
-
-			pos++;
-			if (isdigit(win->text[pos])) {
-				digit = win->text[pos] - '0';
-				pos++;
-			}
-			else {
-				digit = -1;
-			}
-			switch (win->text[pos]) {
-			case 'A':
-				DRAW_RUNS(1);
-				digit = win->text[pos - 1] - '0';
-				if (digit > 0 && digit < 9) {
-					step = d2_FontHeight * digit;
-				}
-				else {
-					step = d2_FontHeight;
-				}
-				if (line_step) {
-					step = line_step;
-					line_step = 0;
-				}
-				d2_SharedTempX = line_left;
-				d2_SharedTempY += step;
-				d2_MarkupTextColor = 0;
-				pos++;
-				line++;
-				break;
-			case 'N':
-				if (win->text[pos - 1] == '$') {
-					DRAW_RUNS(1);
-					d2_SharedTempX = line_left;
-					step = d2_FontHeight * 3 / 2;
-					if (line_step) {
-						step = line_step;
-						line_step = 0;
-					}
-					d2_MarkupTextColor = 0;
-					d2_SharedTempY += step;
-					pos++;
-					line++;
-				}
-				break;
-			case 'Y':
-				if (win->text[pos - 1] == '$') {
-					DRAW_RUNS(1);
-					d2_SharedTempX = line_left;
-					step = d2_FontHeight / 2;
-					if (line_step) {
-						step = line_step;
-						line_step = 0;
-					}
-					d2_SharedTempY += step;
-					pos++;
-					line++;
-				}
-				break;
-			case 'i':
-				if (win->text[pos + 1] != 'a' && win->text[pos + 1] != 'n') {
-					slot = win->images[image];
-					if (slot != -1) {
-						int x;
-						int y;
-
-						x = d2_SharedTempX;
-						y = win->scroll + d2_SharedTempY;
-						if (slot == MARKUP_SPECIAL_ICON || slot == d2_MiscResourceId || slot == d2_MiscResourceId + 1) {
-							y += 2;
-						}
-						if (MARKUP_IMAGES[slot].breite + d2_SharedTempX > line_right) {
-							x = line_left;
-							y += d2_FontHeight;
-						}
-						if (MARKUP_IMAGES[slot].breite <= win->width) {
-							if (d2_SharedTempX > line_left) {
-								x += 6;
-							}
-							slot = d2_AddElementToWindow((short) (x - win->x), (short) (y - win->y), slot, window);
-							if (slot != -1) {
-								if (win->text[pos + 1] == 'c') {
-									MARKUP_CONTROLS[slot].value_05c = 0;
-									MARKUP_CONTROLS[slot].value_058 = 1;
-								}
-								else if (win->text[pos + 1] == 'i') {
-									MARKUP_CONTROLS[slot].value_05c = 0;
-									MARKUP_CONTROLS[slot].value_058 = 0;
-								}
-								else if (win->text[pos + 1] == 'b') {
-									MARKUP_CONTROLS[slot].value_05c = 1;
-									MARKUP_CONTROLS[slot].value_058 = 0;
-								}
-								else if (
-									win->text[pos + 1] == 't' || win->text[pos + 1] == 'a' || win->text[pos + 1] == 'n'
-								) {
-									if (win->text[pos + 2] == '[') {
-										char* start;
-										char* end;
-
-										{
-											char* fill;
-											int fill_size;
-
-											fill_size = 0x80;
-											fill = label;
-#ifdef NOASM
-											memset(fill, 0, fill_size);
-#else
-										__asm {
-											mov edi, fill        ; edi = destination
-											mov ebx, fill_size   ; ebx = byte count
-											xor eax, eax         ; fill value 0
-											lea ecx, [edi+edi*2] ; ecx = 3 * destination
-											and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
-											sub ebx, ecx         ; bytes left after the head
-											jle short Lz1        ; too short for the aligned path: do it all bytewise
-											rep stosb            ; fill one byte at a time
-											mov ecx, ebx         ; ecx = bytes after the head
-											and ebx, 3           ; ebx = tail bytes
-											shr ecx, 2           ; ecx = whole dwords
-											rep stosd            ; fill four bytes at a time
-										Lz1:
-											add ecx, ebx         ; ecx = remaining bytes
-											rep stosb            ; fill one byte at a time
-										}
-#endif
-										}
-										MARKUP_CONTROLS[slot].value_05c = 1;
-										MARKUP_CONTROLS[slot].font = win->font;
-										MARKUP_CONTROLS[slot].flags_1d0 = 3;
-										start = &win->text[pos + 3];
-										end = strchr(start, ']');
-										if (!end) {
-											sprintf(message, "Missing ']'");
-											break;
-										}
-										strncpy(label, start, end - start);
-										d2_SetControlText(slot, label);
-										if (!end[1]) {
-											win->text[pos + 2] = 0;
-										}
-										else {
-											memmove(&win->text[pos + 2], end + 1, strlen(end + 1) + 2);
-										}
-									}
-								}
-							}
-							win->images[image] = -1;
-							d2_SharedTempX += MARKUP_CONTROLS[slot].width;
-						}
-						else {
-							pos++;
-							break;
-						}
-					}
-				}
-				else {
-					buttons_seen = 1;
-					slot = win->images[image];
-					if (slot == -1) {
-						char caption[0x200];
-
-						slot = d2_FindResourceByName("_BUTTON_RED");
-						slot =
-							d2_AddWindowTextButton(d2_SharedTempX - win->x, d2_SharedTempY - win->y, slot, "", window);
-						if (win->text[pos + 2] == '[') {
-							char* start;
-							char* end;
-
-							{
-								char* fill;
-								int fill_size;
-
-								fill_size = 0x200;
-								fill = caption;
-#ifdef NOASM
-								memset(fill, 0, fill_size);
-#else
-								__asm {
-									mov edi, fill        ; edi = destination
-									mov ebx, fill_size   ; ebx = byte count
-									xor eax, eax         ; fill value 0
-									lea ecx, [edi+edi*2] ; ecx = 3 * destination
-									and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
-									sub ebx, ecx         ; bytes left after the head
-									jle short Lz2        ; too short for the aligned path: do it all bytewise
-									rep stosb            ; fill one byte at a time
-									mov ecx, ebx         ; ecx = bytes after the head
-									and ebx, 3           ; ebx = tail bytes
-									shr ecx, 2           ; ecx = whole dwords
-									rep stosd            ; fill four bytes at a time
-								Lz2:
-									add ecx, ebx         ; ecx = remaining bytes
-									rep stosb            ; fill one byte at a time
-								}
-#endif
-							}
-							start = &win->text[pos + 3];
-							end = strchr(start, ']');
-							if (!end) {
-								sprintf(message, "Missing ']'");
-								break;
-							}
-							strncpy(caption, start, end - start);
-							d2_SetControlText(slot, caption);
-							if (!end[1]) {
-								win->text[pos + 2] = 0;
-							}
-							else {
-								memmove(&win->text[pos + 2], end + 1, strlen(end + 1) + 2);
-							}
-						}
-						if (win->text[pos + 1] == 'n') {
-							MARKUP_CONTROLS[slot].flags_1d0 |= 0x10;
-						}
-						win->images[image] = -1;
-						d2_SharedTempX += MARKUP_CONTROLS[slot].width;
-						win->images[image] = slot;
-						line_step = MARKUP_CONTROLS[slot].height + 7;
-					}
-					else {
-						line_step = MARKUP_CONTROLS[slot].height + 7;
-					}
-				}
-				pos += 2;
-				image++;
-				break;
-			case 'C':
-				memmove(win->text, &win->text[pos + 1], strlen(&win->text[pos + 1]) + 1);
-				d2_SharedTempY = content_top - win->scroll;
-				d2_SharedTempX = line_left;
-				pos = 0;
-				win->state = 0;
-				break;
-			case 'm':
-				if (win->text[pos + 1] != 't') {
-					pos++;
-					if (win->images[image] == -1) {
-						int x;
-
-						x = d2_SharedTempX;
-						if (x > line_left) {
-							x += 6;
-						}
-						slot = d2_AddWindowInputIcon(
-							x - win->x,
-							d2_SharedTempY - win->y,
-							0x10,
-							d2_FontHeight,
-							0x82,
-							window
-						);
-						win->images[image] = MARKUP_CONTROLS[slot].value_088;
-						d2_SharedTempX += MARKUP_FIELDS[win->images[image]].width + 6;
-					}
-					image++;
-				}
-				else {
-					pos += 2;
-					if (win->images[image] != -1) {
-						int field;
-
-						slot = d2_AddWindowInputIcon(
-							d2_SharedTempX - win->x,
-							d2_SharedTempY - win->y,
-							8,
-							d2_FontHeight,
-							0x10,
-							window
-						);
-						MARKUP_CONTROLS[slot].value_078 = 1;
-						field = MARKUP_CONTROLS[slot].value_088;
-						MARKUP_FIELDS[field].id = win->images[image];
-						MARKUP_FIELDS[field].label = win->images[image + 1];
-						MARKUP_FIELDS[field].digit = digit;
-						MARKUP_FIELDS[field].cursor = &win->text[pos];
-						MARKUP_SET_FIELD_TEXT(field, win->images[image + 1]);
-						win->images[image] = -1;
-						win->images[image + 1] = field;
-						text_length = strlen(win->text);
-					}
-					MARKUP_FIELDS[win->images[image + 1]].cursor = &win->text[pos];
-					d2_PositionControl(d2_SharedTempX, d2_SharedTempY, MARKUP_FIELDS[win->images[image + 1]].control);
-					image += 2;
-				}
-				break;
-			case 'l':
-				pos++;
-				if (win->images[image] != -1) {
-					slot = MARKUP_ADD_TEXT(
-						(short) (d2_SharedTempX - win->x),
-						(short) (d2_SharedTempY - win->y),
-						(char*) win->images[image],
-						window
-					);
-					MARKUP_CONTROLS[slot].value_078 = 1;
-					MARKUP_CONTROLS[slot].payload.fields.value_08c = (int) &win->text[pos];
-					d2_SetEditControlText(slot, (char*) win->images[image]);
-					win->images[image] = -1;
-					text_length = strlen(win->text);
-				}
-				image++;
-				break;
-			case 'M':
-				memmove(&win->text[pos - 1], &win->text[pos + 1], strlen(win->text) - pos + 1);
-				strcpy(MARKUP_TOKENS[d2_MarkupRunCount].text, "$M");
-				MARKUP_TOKENS[d2_MarkupRunCount].width = 0;
-				d2_MarkupRunCount++;
-				break;
-			case 't':
-				if (win->images[image] != -1) {
-					if ((win->text[pos - 1] == '%' && digit == -1) || (win->text[pos - 2] == '%' && digit != -1)) {
-						D2_MARKUP_FIELD* field;
-						int x;
-
-						x = d2_SharedTempX;
-						if (x > line_left) {
-							x += 6;
-						}
-						slot = d2_AddWindowInputIcon(x - win->x, d2_SharedTempY - win->y, 0, d2_FontHeight, 1, window);
-						field = &MARKUP_FIELDS[MARKUP_CONTROLS[slot].value_088];
-						slot = win->images[image];
-						if (slot > 0x4800) {
-							strcpy(field->text, (char*) slot);
-						}
-						else {
-							strcpy(field->text, txt_TextEntries[slot]);
-						}
-						field->width = d2_MeasureTextWidth(field->text, field->font);
-						MARKUP_CONTROLS[field->control].width = field->width;
-						win->images[image] = -1;
-					}
-				}
-				pos++;
-				image++;
-				break;
-			case 'T':
-				if (digit == -1) {
-					digit = 1;
-				}
-				step = d2_MeasureTextWidth("M", win->font) * digit;
-				step = step * 2 + line_left + step;
-				if (step > d2_SharedTempX) {
-					d2_SharedTempX = step;
-					if (step > line_right) {
-						DRAW_RUNS(1);
-						d2_SharedTempX = line_left;
-						d2_SharedTempY += d2_FontHeight;
-					}
-					strcpy(MARKUP_TOKENS[d2_MarkupRunCount].text, "$T");
-					MARKUP_TOKENS[d2_MarkupRunCount].width = step;
-					d2_MarkupRunCount++;
-				}
-				pos++;
-				break;
-			case '>':
-				if (digit == -1) {
-					digit = 0;
-				}
-				DRAW_RUNS(1);
-				step = d2_MeasureTextWidth("M", win->font) * digit * 2;
-				line_left = win->x + win->margin_left + step;
-				d2_SharedTempX = line_left;
-				pos++;
-				break;
-			case '<':
-				if (digit == -1) {
-					digit = 0;
-				}
-				DRAW_RUNS(1);
-				step = d2_MeasureTextWidth("M", win->font) * digit * 2;
-				line_right = win->x - win->margin_right - step + win->width;
-				pos++;
-				break;
-			case '[': /* NOLINT(bugprone-branch-clone) */
-				strcpy(MARKUP_TOKENS[d2_MarkupRunCount].text, "$[");
-#if defined(REBREW_GOLD)
-				MARKUP_TOKENS[d2_MarkupRunCount].width = 0;
-#else
-				MARKUP_TOKENS[d2_MarkupRunCount].width =
-					MARKUP_IMAGES[d2_HeadlineGoldBigResourceId + (d2_CurrentFont - d2_DefaultFontId) * 2].breite;
-#endif
-				d2_MarkupRunCount++;
-				pos++;
-				break;
-			case ']':
-				strcpy(MARKUP_TOKENS[d2_MarkupRunCount].text, "$]");
-#if defined(REBREW_GOLD)
-				MARKUP_TOKENS[d2_MarkupRunCount].width = 0;
-#else
-				MARKUP_TOKENS[d2_MarkupRunCount].width =
-					MARKUP_IMAGES[d2_HeadlineGoldBigResourceId + (d2_CurrentFont - d2_DefaultFontId) * 2].breite;
-#endif
-				d2_MarkupRunCount++;
-				pos++;
-				break;
-			case 'Z':
-				align = 0x100;
-				pos++;
-				break;
-			case 'R':
-				DRAW_RUNS(1);
-				align = 0x40;
-				pos++;
-				break;
-			case 'B':
-				align = 0x80;
-				pos++;
-				break;
-			case 'L':
-				align = 0;
-				d2_SharedTempX = line_left;
-				pos++;
-				break;
-			case 'F':
-				if (win->text[pos + 1] != 'F') {
-					d2_SelectFont(MARKUP_DEFAULT_FONT + digit);
-				}
-				else {
-					unsigned char palette[9][3] = {
-						{0xdc, 0, 0},
-						{0, 0xdc, 0},
-						MARKUP_BLUE,
-						{0xff, 0xff, 0},
-						{0xff, 0, 0xa8},
-						{0xff, 0xff, 0xff},
-						{0xa8, 0xa8, 0xa8},
-						{0, 0xff, 0xc4},
-						{0x96, 3, 3}
-					};
-
-					if (digit == 9) {
-						d2_MarkupTextColor &= ~MARKUP_COLOR_ENABLED;
-					}
-					else {
-						d2_MarkupTextColor |= MARKUP_COLOR_ENABLED;
-						color.red = palette[digit][0];
-						color.green = palette[digit][1];
-						color.blue = palette[digit][2];
-					}
-					pos++;
-				}
-				pos++;
-				break;
-#if defined(REBREW_GOLD)
-			case '$': /* NOLINT(bugprone-branch-clone) */
-				escaped = 1;
-				break;
-#endif
-			case '%':
-				escaped = 1;
-				break;
-			default:
-				sprintf(message, "Unknown textparameter: %%%c", win->text[pos - 1]);
-				break;
-			}
-		}
-		if (win->text[pos]) {
-			char* start;
-			char* end;
-			char* mark;
-
-			while (win->text[pos] == ' ') {
-				pos++;
-			}
-			start = &win->text[pos];
-			end = strchr(start, ' ');
-			if (!end) {
-				end = &win->text[text_length];
-			}
-			if (!escaped) {
-				mark = strchr(start, '%');
-				if (mark && mark <= end && mark[1] != '%') {
-					end = mark;
-				}
-			}
-			escaped = 0;
-			mark = strchr(start, '$');
-			if (mark && mark < end) {
-				end = mark;
-			}
-			word_length = end - start;
-			if (word_length) {
-				int child;
-
-				memset(word, 0, sizeof(word));
-				if (start && word_length >= 0) {
-					memcpy(word, start, word_length);
-					word[word_length + 1] = 0;
-				}
-				width = d2_MeasureTextWidth(word, win->font);
-				if (width + d2_SharedTempX > line_right) {
-					if (win->flags & MARKUP_WINDOW_FIT_WIDTH) {
-						if (width + d2_SharedTempX < d2_ViewportWidth) {
-							MARKUP_RESIZE((short) (win->width + width), (short) win->height, window);
-						}
-						else {
-							MARKUP_RESIZE((short) (d2_ViewportWidth - win->x), (short) win->height, window);
-							DRAW_RUNS(0);
-							d2_SharedTempX = line_left;
-							d2_SharedTempY += d2_FontHeight;
-							win->lines[win->line_start + line] = pos;
-							line++;
-						}
-					}
-					else {
-						int hyphen;
-						int cut;
-						int length;
-
-						hyphen = 0;
-						length = strlen(word);
-						strcpy(tail, word);
-						strcpy(whole, word);
-						for (cut = length; cut >= 0; cut--) {
-							if (word[cut] == '~' || word[cut] == '-') {
-								strcpy(tail, &word[cut]);
-								hyphen = 0;
-								if (word[cut] == '-') {
-									hyphen = 1;
-								}
-								word[cut] = '-';
-								word[cut + 1] = 0;
-								if (d2_MeasureTextWidth(word, win->font) + d2_SharedTempX <= line_right) {
-									break;
-								}
-							}
-						}
-						if (cut > 0) {
-							cut += hyphen;
-							word_length = strlen(word);
-							memcpy(MARKUP_TOKENS[d2_MarkupRunCount].text, word, word_length + 1);
-							MARKUP_TOKENS[d2_MarkupRunCount].width = d2_MeasureTextWidth(word, win->font);
-							d2_MarkupRunCount++;
-							pos += hyphen + word_length - 1;
-						}
-						else {
-							strcpy(word, whole);
-						}
-						DRAW_RUNS(0);
-						d2_SharedTempX = line_left;
-						d2_SharedTempY += d2_FontHeight;
-						win->lines[win->line_start + line] = pos;
-						line++;
-						if (cut > 0) {
-							strcpy(word, &whole[cut]);
-							word_length = strlen(word);
-							width = d2_MeasureTextWidth(word, win->font);
-						}
-					}
-				}
-				win->line_end = win->line_start + line;
-				if (win->flags & MARKUP_WINDOW_TITLE) {
-					child = 1;
-				}
-				else {
-					child = 0;
-				}
-#if !defined(REBREW_GOLD)
-				if (win->flags & MARKUP_WINDOW_SCROLLBAR) {
-					child += 2;
-				}
-#endif
-				for (; child < win->count; child++) {
-					D2_GUI_CONTROL* control;
-
-					control = &MARKUP_CONTROLS[win->children[child]];
-					while (!control->value_078 && width + d2_SharedTempX > control->x &&
-						   d2_SharedTempX < control->x + control->width &&
-						   d2_SharedTempY + d2_FontHeight > control->y &&
-						   d2_SharedTempY < control->y + control->height) {
-						d2_SharedTempX = control->x + control->width + 6;
-						if (width + d2_SharedTempX > line_right) {
-							DRAW_RUNS(0);
-							d2_SharedTempX = line_left;
-							d2_SharedTempY += d2_FontHeight;
-							win->lines[win->line_start + line] = pos;
-							line++;
-						}
-					}
-				}
-				if (d2_DefaultFontSpaceWidth - win->x + width + d2_SharedTempX > max_width) {
-					max_width = d2_DefaultFontSpaceWidth - win->x + width + d2_SharedTempX;
-				}
-				if (word_length) {
-					d2_SharedTempX += d2_DefaultFontSpaceWidth + width;
-				}
-				memcpy(MARKUP_TOKENS[d2_MarkupRunCount].text, word, word_length + 1);
-				MARKUP_TOKENS[d2_MarkupRunCount].width = width;
-				MARKUP_TOKENS[d2_MarkupRunCount].style = d2_MarkupTextColor;
-				MARKUP_TOKENS[d2_MarkupRunCount].color = color;
-				d2_MarkupRunCount++;
-				pos += word_length;
-				if (d2_MarkupRunCount > MARKUP_MAX_RUNS) {
-					d2_MarkupRunCount = 0;
-				}
-			}
-		}
-	}
-	DRAW_RUNS(1);
-	if (win->flags & MARKUP_WINDOW_FIT_HEIGHT) {
-		if (d2_FontHeight + d2_SharedTempY - 8 > d2_ScreenHeight) {
-			D2_2_D2_MARKUP_WINDOW* parent;
-
-			parent = MARKUP_CONTROLS[win->control].parent;
-			if (parent) {
-				d2_PositionControl(
-					parent->x,
-					parent->y - d2_FontHeight - d2_SharedTempY + d2_ScreenHeight + 8,
-					parent->control
-				);
-			}
-			else {
-				d2_PositionControl(win->x, d2_ScreenHeight - d2_FontHeight - d2_SharedTempY + win->y - 8, win->control);
-			}
-		}
-		MARKUP_RESIZE((short) win->width, (short) (d2_FontHeight - win->y + d2_SharedTempY), window);
-	}
-	d2_SharedTempY += d2_FontHeight;
-	if (win->flags & MARKUP_WINDOW_FIT_WIDTH) {
-		MARKUP_RESIZE((short) max_width, (short) win->height, window);
-	}
-	if (d2_SharedTempY - win->y > win->limit) {
-		win->limit = d2_SharedTempY - win->y;
-	}
-	d2_SetClipRect(clip_left, clip_top, clip_right, clip_bottom);
-	if (win->flags & MARKUP_WINDOW_SCROLLBAR) {
-		int y;
-
-		y = (content_bottom - content_top - 0x10) / win->limit + content_top;
-		if (!d2_SuppressTextOutput) {
-			d2_DrawSpriteFromSet(line_right + 1, y, surface, d2_GetResourceData(d2_WinIconsResourceId), 5);
-		}
-	}
-	if (win->button_count != win->count && buttons_seen) {
-		MARKUP_EQUALIZE_BUTTONS(window);
-		win->button_count = win->count;
-	}
-}
-#if !defined(REBREW_GOLD)
-#pragma optimize("y", on)
-#endif
-
 /* --- d2_Show.c --- */
 
 typedef struct {
@@ -1443,6 +514,196 @@ char* d2_LoadObj(int resourceIndex, const char* path)
 	return resourceData;
 }
 #endif
+
+/* Shuts the resource system down: drops the animation tracks, every entry of
+ * the file table, the open archive handles and the tracked allocations. */
+/* ADDRESS: GOLD 0x00468a80 */
+/* ADDRESS: GOLDTL 0x00465c60 */
+/* ADDRESS: GOLDDETL 0x00459890 */
+/* ADDRESS: GOLDDE 0x00468a90 */
+void vfs_ShutdownResources(void)
+{
+#if defined(REBREW_GOLD)
+	int* track;
+	int i;
+	int offset;
+	int bytes;
+	D2_0_VfsEntry* entry;
+
+	d2_ClearOverlaySprites();
+	i = 0;
+	track = g_f8f3a0;
+	do {
+		if (*track == 1) {
+			d2_CloseWindow(i);
+		}
+		track += 0xf1;
+		++i;
+	} while ((int) track < (int) g_fa5d20);
+
+	i = 0;
+	do {
+		d2_DestroyElement(i);
+		++i;
+	} while (i < 0x2ff);
+
+	for (offset = 0; offset < 0x800; ++offset) {
+		entry = &((D2_0_VfsEntry*) d2_FileObjTable)[offset];
+		if (entry->data != 0 && entry->size != 0) {
+			m_FreeTracked(entry->data);
+			bytes = entry->size;
+			entry->data = 0;
+			d2_ResourceCacheBytes -= bytes;
+		}
+	}
+
+	if (d2_GoldUiDrawingSurface != 0) {
+		d2_ReleaseSurface(d2_GoldUiDrawingSurface);
+		d2_GoldUiDrawingSurface = 0;
+	}
+	if (d2_ScreenSurface != 0) {
+		d2_ReleaseSurface((void*) d2_ScreenSurface);
+		d2_ScreenSurface = 0;
+	}
+	if (g_6ed928 != 0) {
+		d2_ReleaseSurface(g_6ed928);
+		g_6ed928 = 0;
+	}
+	if (g_6ed930 != 0) {
+		d2_ReleaseSurface(g_6ed930);
+		g_6ed930 = 0;
+	}
+	d2_FreeSpriteRemapLut();
+	if (d2_BlackTexture != 0) {
+		d3_ReleaseSceneResource((SCENE_RESOURCE*) d2_BlackTexture);
+		d2_BlackTexture = 0;
+	}
+	if (d2_ResourceFile != 0) {
+		fclose(d2_ResourceFile);
+	}
+	d2_CurrentFontBank = 0;
+	d2_ResourceFile = 0;
+	if (d2_ZOrderStack != 0) {
+		m_FreeTracked((void*) d2_ZOrderStack);
+		d2_ZOrderStack = 0;
+	}
+	if (d2_Controls != 0) {
+		m_FreeTracked(d2_Controls);
+		d2_Controls = 0;
+	}
+	if (d2_FileObjTable != 0) {
+		m_FreeTracked(d2_FileObjTable);
+		d2_FileObjTable = 0;
+	}
+	if (g_6ed994 != 0) {
+		m_FreeTracked(g_6ed994);
+		g_6ed994 = 0;
+	}
+	if (g_6ed998 != 0) {
+		m_FreeTracked(g_6ed998);
+		g_6ed998 = 0;
+	}
+	if (d2_RedrawInfo2 != 0) {
+		m_FreeTracked((void*) d2_RedrawInfo2);
+		d2_RedrawInfo2 = 0;
+	}
+	if (d2_DirtyRects != 0) {
+		m_FreeTracked((void*) d2_DirtyRects);
+		d2_DirtyRects = 0;
+	}
+#else
+	int* track;
+
+	int i;
+	D2_0_VfsEntry* entry;
+	void* object;
+
+	d2_FreeAllSprites();
+	i = 0;
+	track = (int*) &d2_WindowActiveView;
+	do {
+		if (*track == 1) {
+			d2_CloseWindow(i);
+		}
+		track = (int*) ((char*) track + 0x3cc);
+		i++;
+	} while ((int) track < (int) &g_102ce50);
+	i = 0;
+	do {
+		d2_DestroyElement(i);
+		i++;
+	} while (i < d2_ELEMENT_CAPACITY - 1);
+	for (i = 0; i < 0x800; i++) {
+		entry = (D2_0_VfsEntry*) (d2_FileObjTable + i * 0x54);
+		if (entry->data != 0 && entry->size != 0) {
+			if (entry->kind < 0x10) {
+				d2_FreeAnimTrackList(entry->data);
+			}
+			else {
+				m_FreeTracked(entry->data);
+				entry->data = 0;
+			}
+			d2_ResourceCacheBytes -= entry->size;
+			entry->data = 0;
+		}
+	}
+	if (d2_ScreenSurface != 0) {
+		object = *(void**) (d2_ScreenSurface + 0x24);
+		d3_LastReleaseRefCount = (*(int(__stdcall**)(void*))(*(int*) object + 8))(object);
+		*(int*) (d2_ScreenSurface + 0x24) = 0;
+		d2_ReleaseSurface((void*) d2_ScreenSurface);
+		d2_ScreenSurface = 0;
+	}
+	if (d2_WhiteSurface != 0) {
+		d2_ReleaseSurface(d2_WhiteSurface);
+		d2_WhiteSurface = 0;
+	}
+	vfs_ResourceShutdownNoop();
+	if (d2_BlackTexture != 0) {
+		d3_SafeReleaseSceneResource((int) d2_BlackTexture);
+		d2_BlackTexture = 0;
+	}
+	if (d2_ResourceFile != 0) {
+		fclose(d2_ResourceFile);
+	}
+	d2_CurrentFontBank = 0;
+	d2_ResourceFile = 0;
+	if (d2_ZOrderStack != 0) {
+		m_FreeTracked((void*) d2_ZOrderStack);
+		d2_ZOrderStack = 0;
+	}
+	if (d2_Controls != 0) {
+		m_FreeTracked((void*) d2_Controls);
+		d2_Controls = 0;
+	}
+	if (d2_FileObjTable != 0) {
+		m_FreeTracked(d2_FileObjTable);
+		d2_FileObjTable = 0;
+	}
+	if (d2_DirtyRectBuffers != 0) {
+		m_FreeTracked((void*) d2_DirtyRectBuffers);
+		d2_DirtyRectBuffers = 0;
+	}
+	if (d2_RedrawInfo1 != 0) {
+		m_FreeTracked((void*) d2_RedrawInfo1);
+		d2_RedrawInfo1 = 0;
+	}
+	if (d2_RedrawInfo2 != 0) {
+		m_FreeTracked((void*) d2_RedrawInfo2);
+		d2_RedrawInfo2 = 0;
+	}
+	if (d2_DirtyRects != 0) {
+		m_FreeTracked((void*) d2_DirtyRects);
+		d2_DirtyRects = 0;
+	}
+	if (d2_ExcludedShapeNames != 0) {
+		m_FreeTracked((void*) d2_ExcludedShapeNames);
+		d2_ExcludedShapeNames = 0;
+	}
+	d2_DestroyQuadVertexBuffer();
+	d2_ReleaseRenderToSurface();
+#endif
+}
 
 /* --- d2_ClearOwnerDirtyRects.c --- */
 #pragma intrinsic(memset)
@@ -9244,7 +8505,754 @@ void d2_NormalizeWindowButtonWidths(int win)
 		}
 	}
 }
+#endif
 
+/* Lays out a window's text: expands the '%' and '$' markup, wraps the words into the run buffer and draws each
+ * line. The block fills are inline assembly because no MSVC 6 memset spelling emits their sequence
+ * (docs/handwritten-asm.md). */
+#undef MARKUP_FONT_HEIGHT
+#if defined(REBREW_GOLD)
+#define MARKUP_FONT_HEIGHT(bank) (*(unsigned short*) ((bank) + 0x2e))
+#else
+#define MARKUP_FONT_HEIGHT(bank) (*(unsigned short*) ((bank) + 8))
+#endif
+#if !defined(REBREW_GOLD)
+#pragma optimize("y", off)
+#endif
+/* ADDRESS: GOLDTL 0x0046c5a0 */
+/* ADDRESS: GOLDDETL 0x0045fc20 */
+/* ADDRESS: GOLDDE 0x0046fba0 */
+void d2_RenderMarkupText(int surface, int window)
+{
+	D2_2_D2_MARKUP_WINDOW* win;
+	int pos;
+	int image;
+	int slot;
+	int line_left;
+	int line_right;
+	int line;
+	int align;
+	int line_step;
+	int text_length;
+	int escaped;
+	int content_top;
+	int content_bottom;
+	int max_width;
+	int buttons_seen;
+	int clip_left;
+	int clip_top;
+	int clip_right;
+	int clip_bottom;
+	int width;
+	int word_length;
+	D2_MARKUP_COLOR color;
+	char tail[0x100];
+	char whole[0x100];
+	char message[0x100];
+	char label[0x80];
+	char word[0x100];
+
+	image = 0;
+	line_step = 0;
+	buttons_seen = 0;
+	line = 0;
+	align = 0;
+	escaped = 0;
+	win = &MARKUP_WINDOWS[window];
+	if (win->font) {
+		d2_SelectFont(win->font);
+	}
+	else {
+		d2_SelectFont(d2_FindResourceByName("_FONT"));
+	}
+	d2_MarkupTextColor = 0;
+	if (!win->text) {
+		return;
+	}
+	line_left = win->margin_left + win->x;
+	line_right = win->width - win->margin_right + win->x;
+	content_top = win->margin_top + win->y;
+#if defined(REBREW_GOLD)
+	content_bottom = win->height - win->margin_bottom + content_top;
+	if (win->flags & MARKUP_WINDOW_FRAMED) {
+		line_left += 3;
+		line_right -= 3;
+		content_top += 3;
+		content_bottom -= 3;
+	}
+	max_width = win->width;
+	if (win->flags & MARKUP_WINDOW_TITLE) {
+		content_top = win->y + 0xc;
+	}
+#else
+	max_width = win->width;
+	content_bottom = win->height - win->margin_bottom + content_top;
+	if (win->flags & MARKUP_WINDOW_TITLE) {
+		content_top = win->y + 0xc;
+	}
+	if (win->flags & MARKUP_WINDOW_SCROLLBAR) {
+		line_right = win->width + win->x - 0xc;
+	}
+#endif
+	clip_left = d2_ClipLeft;
+	clip_top = d2_ClipTop;
+	clip_right = d2_ClipRight;
+	clip_bottom = d2_ClipBottom;
+	d2_SharedTempY = content_top - win->scroll;
+	d2_SharedTempX = line_left;
+	d2_FontHeight = MARKUP_FONT_HEIGHT(d2_CurrentFontBank);
+	d2_MarkupRunCount = 0;
+	text_length = strlen(win->text);
+	pos = 0;
+	while (pos < text_length && win->text[pos]) {
+		MARKUP_TOKENS[d2_MarkupRunCount].style = 0;
+		while (win->text[pos] == '%' || win->text[pos] == '$') {
+			int digit;
+			int step;
+
+			pos++;
+			if (isdigit(win->text[pos])) {
+				digit = win->text[pos] - '0';
+				pos++;
+			}
+			else {
+				digit = -1;
+			}
+			switch (win->text[pos]) {
+			case 'A':
+				DRAW_RUNS(1);
+				digit = win->text[pos - 1] - '0';
+				if (digit > 0 && digit < 9) {
+					step = d2_FontHeight * digit;
+				}
+				else {
+					step = d2_FontHeight;
+				}
+				if (line_step) {
+					step = line_step;
+					line_step = 0;
+				}
+				d2_SharedTempX = line_left;
+				d2_SharedTempY += step;
+				d2_MarkupTextColor = 0;
+				pos++;
+				line++;
+				break;
+			case 'N':
+				if (win->text[pos - 1] == '$') {
+					DRAW_RUNS(1);
+					d2_SharedTempX = line_left;
+					step = d2_FontHeight * 3 / 2;
+					if (line_step) {
+						step = line_step;
+						line_step = 0;
+					}
+					d2_MarkupTextColor = 0;
+					d2_SharedTempY += step;
+					pos++;
+					line++;
+				}
+				break;
+			case 'Y':
+				if (win->text[pos - 1] == '$') {
+					DRAW_RUNS(1);
+					d2_SharedTempX = line_left;
+					step = d2_FontHeight / 2;
+					if (line_step) {
+						step = line_step;
+						line_step = 0;
+					}
+					d2_SharedTempY += step;
+					pos++;
+					line++;
+				}
+				break;
+			case 'i':
+				if (win->text[pos + 1] != 'a' && win->text[pos + 1] != 'n') {
+					slot = win->images[image];
+					if (slot != -1) {
+						int x;
+						int y;
+
+						x = d2_SharedTempX;
+						y = win->scroll + d2_SharedTempY;
+						if (slot == MARKUP_SPECIAL_ICON || slot == d2_MiscResourceId || slot == d2_MiscResourceId + 1) {
+							y += 2;
+						}
+						if (MARKUP_IMAGES[slot].breite + d2_SharedTempX > line_right) {
+							x = line_left;
+							y += d2_FontHeight;
+						}
+						if (MARKUP_IMAGES[slot].breite <= win->width) {
+							if (d2_SharedTempX > line_left) {
+								x += 6;
+							}
+							slot = d2_AddElementToWindow((short) (x - win->x), (short) (y - win->y), slot, window);
+							if (slot != -1) {
+								if (win->text[pos + 1] == 'c') {
+									MARKUP_CONTROLS[slot].value_05c = 0;
+									MARKUP_CONTROLS[slot].value_058 = 1;
+								}
+								else if (win->text[pos + 1] == 'i') {
+									MARKUP_CONTROLS[slot].value_05c = 0;
+									MARKUP_CONTROLS[slot].value_058 = 0;
+								}
+								else if (win->text[pos + 1] == 'b') {
+									MARKUP_CONTROLS[slot].value_05c = 1;
+									MARKUP_CONTROLS[slot].value_058 = 0;
+								}
+								else if (
+									win->text[pos + 1] == 't' || win->text[pos + 1] == 'a' || win->text[pos + 1] == 'n'
+								) {
+									if (win->text[pos + 2] == '[') {
+										char* start;
+										char* end;
+
+										{
+											char* fill;
+											int fill_size;
+
+											fill_size = 0x80;
+											fill = label;
+#ifdef NOASM
+											memset(fill, 0, fill_size);
+#else
+										__asm {
+											mov edi, fill        ; edi = destination
+											mov ebx, fill_size   ; ebx = byte count
+											xor eax, eax         ; fill value 0
+											lea ecx, [edi+edi*2] ; ecx = 3 * destination
+											and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+											sub ebx, ecx         ; bytes left after the head
+											jle short Lz1        ; too short for the aligned path: do it all bytewise
+											rep stosb            ; fill one byte at a time
+											mov ecx, ebx         ; ecx = bytes after the head
+											and ebx, 3           ; ebx = tail bytes
+											shr ecx, 2           ; ecx = whole dwords
+											rep stosd            ; fill four bytes at a time
+										Lz1:
+											add ecx, ebx         ; ecx = remaining bytes
+											rep stosb            ; fill one byte at a time
+										}
+#endif
+										}
+										MARKUP_CONTROLS[slot].value_05c = 1;
+										MARKUP_CONTROLS[slot].font = win->font;
+										MARKUP_CONTROLS[slot].flags_1d0 = 3;
+										start = &win->text[pos + 3];
+										end = strchr(start, ']');
+										if (!end) {
+											sprintf(message, "Missing ']'");
+											break;
+										}
+										strncpy(label, start, end - start);
+										d2_SetControlText(slot, label);
+										if (!end[1]) {
+											win->text[pos + 2] = 0;
+										}
+										else {
+											memmove(&win->text[pos + 2], end + 1, strlen(end + 1) + 2);
+										}
+									}
+								}
+							}
+							win->images[image] = -1;
+							d2_SharedTempX += MARKUP_CONTROLS[slot].width;
+						}
+						else {
+							pos++;
+							break;
+						}
+					}
+				}
+				else {
+					buttons_seen = 1;
+					slot = win->images[image];
+					if (slot == -1) {
+						char caption[0x200];
+
+						slot = d2_FindResourceByName("_BUTTON_RED");
+						slot =
+							d2_AddWindowTextButton(d2_SharedTempX - win->x, d2_SharedTempY - win->y, slot, "", window);
+						if (win->text[pos + 2] == '[') {
+							char* start;
+							char* end;
+
+							{
+								char* fill;
+								int fill_size;
+
+								fill_size = 0x200;
+								fill = caption;
+#ifdef NOASM
+								memset(fill, 0, fill_size);
+#else
+								__asm {
+									mov edi, fill        ; edi = destination
+									mov ebx, fill_size   ; ebx = byte count
+									xor eax, eax         ; fill value 0
+									lea ecx, [edi+edi*2] ; ecx = 3 * destination
+									and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+									sub ebx, ecx         ; bytes left after the head
+									jle short Lz2        ; too short for the aligned path: do it all bytewise
+									rep stosb            ; fill one byte at a time
+									mov ecx, ebx         ; ecx = bytes after the head
+									and ebx, 3           ; ebx = tail bytes
+									shr ecx, 2           ; ecx = whole dwords
+									rep stosd            ; fill four bytes at a time
+								Lz2:
+									add ecx, ebx         ; ecx = remaining bytes
+									rep stosb            ; fill one byte at a time
+								}
+#endif
+							}
+							start = &win->text[pos + 3];
+							end = strchr(start, ']');
+							if (!end) {
+								sprintf(message, "Missing ']'");
+								break;
+							}
+							strncpy(caption, start, end - start);
+							d2_SetControlText(slot, caption);
+							if (!end[1]) {
+								win->text[pos + 2] = 0;
+							}
+							else {
+								memmove(&win->text[pos + 2], end + 1, strlen(end + 1) + 2);
+							}
+						}
+						if (win->text[pos + 1] == 'n') {
+							MARKUP_CONTROLS[slot].flags_1d0 |= 0x10;
+						}
+						win->images[image] = -1;
+						d2_SharedTempX += MARKUP_CONTROLS[slot].width;
+						win->images[image] = slot;
+						line_step = MARKUP_CONTROLS[slot].height + 7;
+					}
+					else {
+						line_step = MARKUP_CONTROLS[slot].height + 7;
+					}
+				}
+				pos += 2;
+				image++;
+				break;
+			case 'C':
+				memmove(win->text, &win->text[pos + 1], strlen(&win->text[pos + 1]) + 1);
+				d2_SharedTempY = content_top - win->scroll;
+				d2_SharedTempX = line_left;
+				pos = 0;
+				win->state = 0;
+				break;
+			case 'm':
+				if (win->text[pos + 1] != 't') {
+					pos++;
+					if (win->images[image] == -1) {
+						int x;
+
+						x = d2_SharedTempX;
+						if (x > line_left) {
+							x += 6;
+						}
+						slot = d2_AddWindowInputIcon(
+							x - win->x,
+							d2_SharedTempY - win->y,
+							0x10,
+							d2_FontHeight,
+							0x82,
+							window
+						);
+						win->images[image] = MARKUP_CONTROLS[slot].value_088;
+						d2_SharedTempX += MARKUP_FIELDS[win->images[image]].width + 6;
+					}
+					image++;
+				}
+				else {
+					pos += 2;
+					if (win->images[image] != -1) {
+						int field;
+
+						slot = d2_AddWindowInputIcon(
+							d2_SharedTempX - win->x,
+							d2_SharedTempY - win->y,
+							8,
+							d2_FontHeight,
+							0x10,
+							window
+						);
+						MARKUP_CONTROLS[slot].value_078 = 1;
+						field = MARKUP_CONTROLS[slot].value_088;
+						MARKUP_FIELDS[field].id = win->images[image];
+						MARKUP_FIELDS[field].label = win->images[image + 1];
+						MARKUP_FIELDS[field].digit = digit;
+						MARKUP_FIELDS[field].cursor = &win->text[pos];
+						MARKUP_SET_FIELD_TEXT(field, win->images[image + 1]);
+						win->images[image] = -1;
+						win->images[image + 1] = field;
+						text_length = strlen(win->text);
+					}
+					MARKUP_FIELDS[win->images[image + 1]].cursor = &win->text[pos];
+					d2_PositionControl(d2_SharedTempX, d2_SharedTempY, MARKUP_FIELDS[win->images[image + 1]].control);
+					image += 2;
+				}
+				break;
+			case 'l':
+				pos++;
+				if (win->images[image] != -1) {
+					slot = MARKUP_ADD_TEXT(
+						(short) (d2_SharedTempX - win->x),
+						(short) (d2_SharedTempY - win->y),
+						(char*) win->images[image],
+						window
+					);
+					MARKUP_CONTROLS[slot].value_078 = 1;
+					MARKUP_CONTROLS[slot].payload.fields.value_08c = (int) &win->text[pos];
+					d2_SetEditControlText(slot, (char*) win->images[image]);
+					win->images[image] = -1;
+					text_length = strlen(win->text);
+				}
+				image++;
+				break;
+			case 'M':
+				memmove(&win->text[pos - 1], &win->text[pos + 1], strlen(win->text) - pos + 1);
+				strcpy(MARKUP_TOKENS[d2_MarkupRunCount].text, "$M");
+				MARKUP_TOKENS[d2_MarkupRunCount].width = 0;
+				d2_MarkupRunCount++;
+				break;
+			case 't':
+				if (win->images[image] != -1) {
+					if ((win->text[pos - 1] == '%' && digit == -1) || (win->text[pos - 2] == '%' && digit != -1)) {
+						D2_MARKUP_FIELD* field;
+						int x;
+
+						x = d2_SharedTempX;
+						if (x > line_left) {
+							x += 6;
+						}
+						slot = d2_AddWindowInputIcon(x - win->x, d2_SharedTempY - win->y, 0, d2_FontHeight, 1, window);
+						field = &MARKUP_FIELDS[MARKUP_CONTROLS[slot].value_088];
+						slot = win->images[image];
+						if (slot > 0x4800) {
+							strcpy(field->text, (char*) slot);
+						}
+						else {
+							strcpy(field->text, txt_TextEntries[slot]);
+						}
+						field->width = d2_MeasureTextWidth(field->text, field->font);
+						MARKUP_CONTROLS[field->control].width = field->width;
+						win->images[image] = -1;
+					}
+				}
+				pos++;
+				image++;
+				break;
+			case 'T':
+				if (digit == -1) {
+					digit = 1;
+				}
+				step = d2_MeasureTextWidth("M", win->font) * digit;
+				step = step * 2 + line_left + step;
+				if (step > d2_SharedTempX) {
+					d2_SharedTempX = step;
+					if (step > line_right) {
+						DRAW_RUNS(1);
+						d2_SharedTempX = line_left;
+						d2_SharedTempY += d2_FontHeight;
+					}
+					strcpy(MARKUP_TOKENS[d2_MarkupRunCount].text, "$T");
+					MARKUP_TOKENS[d2_MarkupRunCount].width = step;
+					d2_MarkupRunCount++;
+				}
+				pos++;
+				break;
+			case '>':
+				if (digit == -1) {
+					digit = 0;
+				}
+				DRAW_RUNS(1);
+				step = d2_MeasureTextWidth("M", win->font) * digit * 2;
+				line_left = win->x + win->margin_left + step;
+				d2_SharedTempX = line_left;
+				pos++;
+				break;
+			case '<':
+				if (digit == -1) {
+					digit = 0;
+				}
+				DRAW_RUNS(1);
+				step = d2_MeasureTextWidth("M", win->font) * digit * 2;
+				line_right = win->x - win->margin_right - step + win->width;
+				pos++;
+				break;
+			case '[': /* NOLINT(bugprone-branch-clone) */
+				strcpy(MARKUP_TOKENS[d2_MarkupRunCount].text, "$[");
+#if defined(REBREW_GOLD)
+				MARKUP_TOKENS[d2_MarkupRunCount].width = 0;
+#else
+				MARKUP_TOKENS[d2_MarkupRunCount].width =
+					MARKUP_IMAGES[d2_HeadlineGoldBigResourceId + (d2_CurrentFont - d2_DefaultFontId) * 2].breite;
+#endif
+				d2_MarkupRunCount++;
+				pos++;
+				break;
+			case ']':
+				strcpy(MARKUP_TOKENS[d2_MarkupRunCount].text, "$]");
+#if defined(REBREW_GOLD)
+				MARKUP_TOKENS[d2_MarkupRunCount].width = 0;
+#else
+				MARKUP_TOKENS[d2_MarkupRunCount].width =
+					MARKUP_IMAGES[d2_HeadlineGoldBigResourceId + (d2_CurrentFont - d2_DefaultFontId) * 2].breite;
+#endif
+				d2_MarkupRunCount++;
+				pos++;
+				break;
+			case 'Z':
+				align = 0x100;
+				pos++;
+				break;
+			case 'R':
+				DRAW_RUNS(1);
+				align = 0x40;
+				pos++;
+				break;
+			case 'B':
+				align = 0x80;
+				pos++;
+				break;
+			case 'L':
+				align = 0;
+				d2_SharedTempX = line_left;
+				pos++;
+				break;
+			case 'F':
+				if (win->text[pos + 1] != 'F') {
+					d2_SelectFont(MARKUP_DEFAULT_FONT + digit);
+				}
+				else {
+					unsigned char palette[9][3] = {
+						{0xdc, 0, 0},
+						{0, 0xdc, 0},
+						MARKUP_BLUE,
+						{0xff, 0xff, 0},
+						{0xff, 0, 0xa8},
+						{0xff, 0xff, 0xff},
+						{0xa8, 0xa8, 0xa8},
+						{0, 0xff, 0xc4},
+						{0x96, 3, 3}
+					};
+
+					if (digit == 9) {
+						d2_MarkupTextColor &= ~MARKUP_COLOR_ENABLED;
+					}
+					else {
+						d2_MarkupTextColor |= MARKUP_COLOR_ENABLED;
+						color.red = palette[digit][0];
+						color.green = palette[digit][1];
+						color.blue = palette[digit][2];
+					}
+					pos++;
+				}
+				pos++;
+				break;
+#if defined(REBREW_GOLD)
+			case '$': /* NOLINT(bugprone-branch-clone) */
+				escaped = 1;
+				break;
+#endif
+			case '%':
+				escaped = 1;
+				break;
+			default:
+				sprintf(message, "Unknown textparameter: %%%c", win->text[pos - 1]);
+				break;
+			}
+		}
+		if (win->text[pos]) {
+			char* start;
+			char* end;
+			char* mark;
+
+			while (win->text[pos] == ' ') {
+				pos++;
+			}
+			start = &win->text[pos];
+			end = strchr(start, ' ');
+			if (!end) {
+				end = &win->text[text_length];
+			}
+			if (!escaped) {
+				mark = strchr(start, '%');
+				if (mark && mark <= end && mark[1] != '%') {
+					end = mark;
+				}
+			}
+			escaped = 0;
+			mark = strchr(start, '$');
+			if (mark && mark < end) {
+				end = mark;
+			}
+			word_length = end - start;
+			if (word_length) {
+				int child;
+
+				memset(word, 0, sizeof(word));
+				if (start && word_length >= 0) {
+					memcpy(word, start, word_length);
+					word[word_length + 1] = 0;
+				}
+				width = d2_MeasureTextWidth(word, win->font);
+				if (width + d2_SharedTempX > line_right) {
+					if (win->flags & MARKUP_WINDOW_FIT_WIDTH) {
+						if (width + d2_SharedTempX < d2_ViewportWidth) {
+							MARKUP_RESIZE((short) (win->width + width), (short) win->height, window);
+						}
+						else {
+							MARKUP_RESIZE((short) (d2_ViewportWidth - win->x), (short) win->height, window);
+							DRAW_RUNS(0);
+							d2_SharedTempX = line_left;
+							d2_SharedTempY += d2_FontHeight;
+							win->lines[win->line_start + line] = pos;
+							line++;
+						}
+					}
+					else {
+						int hyphen;
+						int cut;
+						int length;
+
+						hyphen = 0;
+						length = strlen(word);
+						strcpy(tail, word);
+						strcpy(whole, word);
+						for (cut = length; cut >= 0; cut--) {
+							if (word[cut] == '~' || word[cut] == '-') {
+								strcpy(tail, &word[cut]);
+								hyphen = 0;
+								if (word[cut] == '-') {
+									hyphen = 1;
+								}
+								word[cut] = '-';
+								word[cut + 1] = 0;
+								if (d2_MeasureTextWidth(word, win->font) + d2_SharedTempX <= line_right) {
+									break;
+								}
+							}
+						}
+						if (cut > 0) {
+							cut += hyphen;
+							word_length = strlen(word);
+							memcpy(MARKUP_TOKENS[d2_MarkupRunCount].text, word, word_length + 1);
+							MARKUP_TOKENS[d2_MarkupRunCount].width = d2_MeasureTextWidth(word, win->font);
+							d2_MarkupRunCount++;
+							pos += hyphen + word_length - 1;
+						}
+						else {
+							strcpy(word, whole);
+						}
+						DRAW_RUNS(0);
+						d2_SharedTempX = line_left;
+						d2_SharedTempY += d2_FontHeight;
+						win->lines[win->line_start + line] = pos;
+						line++;
+						if (cut > 0) {
+							strcpy(word, &whole[cut]);
+							word_length = strlen(word);
+							width = d2_MeasureTextWidth(word, win->font);
+						}
+					}
+				}
+				win->line_end = win->line_start + line;
+				if (win->flags & MARKUP_WINDOW_TITLE) {
+					child = 1;
+				}
+				else {
+					child = 0;
+				}
+#if !defined(REBREW_GOLD)
+				if (win->flags & MARKUP_WINDOW_SCROLLBAR) {
+					child += 2;
+				}
+#endif
+				for (; child < win->count; child++) {
+					D2_GUI_CONTROL* control;
+
+					control = &MARKUP_CONTROLS[win->children[child]];
+					while (!control->value_078 && width + d2_SharedTempX > control->x &&
+						   d2_SharedTempX < control->x + control->width &&
+						   d2_SharedTempY + d2_FontHeight > control->y &&
+						   d2_SharedTempY < control->y + control->height) {
+						d2_SharedTempX = control->x + control->width + 6;
+						if (width + d2_SharedTempX > line_right) {
+							DRAW_RUNS(0);
+							d2_SharedTempX = line_left;
+							d2_SharedTempY += d2_FontHeight;
+							win->lines[win->line_start + line] = pos;
+							line++;
+						}
+					}
+				}
+				if (d2_DefaultFontSpaceWidth - win->x + width + d2_SharedTempX > max_width) {
+					max_width = d2_DefaultFontSpaceWidth - win->x + width + d2_SharedTempX;
+				}
+				if (word_length) {
+					d2_SharedTempX += d2_DefaultFontSpaceWidth + width;
+				}
+				memcpy(MARKUP_TOKENS[d2_MarkupRunCount].text, word, word_length + 1);
+				MARKUP_TOKENS[d2_MarkupRunCount].width = width;
+				MARKUP_TOKENS[d2_MarkupRunCount].style = d2_MarkupTextColor;
+				MARKUP_TOKENS[d2_MarkupRunCount].color = color;
+				d2_MarkupRunCount++;
+				pos += word_length;
+				if (d2_MarkupRunCount > MARKUP_MAX_RUNS) {
+					d2_MarkupRunCount = 0;
+				}
+			}
+		}
+	}
+	DRAW_RUNS(1);
+	if (win->flags & MARKUP_WINDOW_FIT_HEIGHT) {
+		if (d2_FontHeight + d2_SharedTempY - 8 > d2_ScreenHeight) {
+			D2_2_D2_MARKUP_WINDOW* parent;
+
+			parent = MARKUP_CONTROLS[win->control].parent;
+			if (parent) {
+				d2_PositionControl(
+					parent->x,
+					parent->y - d2_FontHeight - d2_SharedTempY + d2_ScreenHeight + 8,
+					parent->control
+				);
+			}
+			else {
+				d2_PositionControl(win->x, d2_ScreenHeight - d2_FontHeight - d2_SharedTempY + win->y - 8, win->control);
+			}
+		}
+		MARKUP_RESIZE((short) win->width, (short) (d2_FontHeight - win->y + d2_SharedTempY), window);
+	}
+	d2_SharedTempY += d2_FontHeight;
+	if (win->flags & MARKUP_WINDOW_FIT_WIDTH) {
+		MARKUP_RESIZE((short) max_width, (short) win->height, window);
+	}
+	if (d2_SharedTempY - win->y > win->limit) {
+		win->limit = d2_SharedTempY - win->y;
+	}
+	d2_SetClipRect(clip_left, clip_top, clip_right, clip_bottom);
+	if (win->flags & MARKUP_WINDOW_SCROLLBAR) {
+		int y;
+
+		y = (content_bottom - content_top - 0x10) / win->limit + content_top;
+		if (!d2_SuppressTextOutput) {
+			d2_DrawSpriteFromSet(line_right + 1, y, surface, d2_GetResourceData(d2_WinIconsResourceId), 5);
+		}
+	}
+	if (win->button_count != win->count && buttons_seen) {
+		MARKUP_EQUALIZE_BUTTONS(window);
+		win->button_count = win->count;
+	}
+}
+#if !defined(REBREW_GOLD)
+#pragma optimize("y", on)
+#endif
+
+#if !defined(REBREW_GOLD)
 /* --- d2_DrawWindowBackground.c --- */
 #if !defined(REBREW_GOLD)
 
@@ -14205,41 +14213,6 @@ void d2_CenterForm(int k, int flags)
 	d2_CenterWindow(d2_Forms[k].wins[0], flags);
 }
 
-#if !defined(REBREW_GOLD)
-/* ADDRESS: GOLDTL 0x00471ee0 */
-void d2_SetControlValue(int i, int v)
-{
-	*(&((D2_GUI_CONTROL*) d2_Controls)[(*(int*) (((char*) d2_Forms) + d2_CurrentFormIndex * D2_FORM_SIZE + 0x194) + i)]
-		   .value_038) = v;
-}
-
-/* ADDRESS: GOLDTL 0x00471f20 */
-char* d2_GetFormControl(int j, int k)
-{
-	D2_WIN* m;
-
-	m = (D2_WIN*) (((char*) d2_Windows) +
-				   ((int*) (((char*) d2_Forms) + d2_CurrentFormIndex * D2_FORM_SIZE + 4))[k] * D2_WINDOW_SIZE);
-	if (j > m->count) {
-		return 0;
-	}
-	return (char*) &((D2_GUI_CONTROL*) d2_Controls)[(m->children)[j]];
-}
-
-/* ADDRESS: GOLDTL 0x00471ff0 */
-int d2_GetFormControlValue(int j, int k)
-{
-	D2_WIN* m;
-
-	m = (D2_WIN*) (((char*) d2_Windows) +
-				   ((int*) (((char*) d2_Forms) + d2_CurrentFormIndex * D2_FORM_SIZE + 4))[k] * D2_WINDOW_SIZE);
-	if (j > m->count) {
-		return 0;
-	}
-	return d2_GetControlValue((m->children)[j]);
-}
-#endif
-
 /* --- d2_PositionFormWindows.c --- */
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -14358,6 +14331,29 @@ void d2_DestroyForm(int dialogIndex)
 }
 #endif
 
+#if !defined(REBREW_GOLD)
+/* ADDRESS: GOLDTL 0x00471ee0 */
+void d2_SetControlValue(int i, int v)
+{
+	*(&((D2_GUI_CONTROL*) d2_Controls)[(*(int*) (((char*) d2_Forms) + d2_CurrentFormIndex * D2_FORM_SIZE + 0x194) + i)]
+		   .value_038) = v;
+}
+
+/* ADDRESS: GOLDTL 0x00471f20 */
+char* d2_GetFormControl(int j, int k)
+{
+	D2_WIN* m;
+
+	m = (D2_WIN*) (((char*) d2_Windows) +
+				   ((int*) (((char*) d2_Forms) + d2_CurrentFormIndex * D2_FORM_SIZE + 4))[k] * D2_WINDOW_SIZE);
+	if (j > m->count) {
+		return 0;
+	}
+	return (char*) &((D2_GUI_CONTROL*) d2_Controls)[(m->children)[j]];
+}
+
+#endif
+
 /* --- d2_GetControlValue.c --- */
 
 typedef struct D2_117_Slot {
@@ -14442,41 +14438,24 @@ int d2_GetControlValue(int slot)
 }
 #endif
 
+#if !defined(REBREW_GOLD)
+/* ADDRESS: GOLDTL 0x00471ff0 */
+int d2_GetFormControlValue(int j, int k)
+{
+	D2_WIN* m;
+
+	m = (D2_WIN*) (((char*) d2_Windows) +
+				   ((int*) (((char*) d2_Forms) + d2_CurrentFormIndex * D2_FORM_SIZE + 4))[k] * D2_WINDOW_SIZE);
+	if (j > m->count) {
+		return 0;
+	}
+	return d2_GetControlValue((m->children)[j]);
+}
+#endif
+
 /* --- d2_SetElementScale.c --- */
 
-#if defined(REBREW_GOLD)
-/* ADDRESS: GOLD 0x00475e70 */
-/* ADDRESS: GOLDDE 0x00475e80 */
-void d2_SetElementScale(int id, int scale)
-{
-	int w;
-	int idx;
-	int d;
-	int cw;
-	int ch;
-
-	if (id == -1) {
-		return;
-	}
-	idx = id;
-	if (!d2_QueryElementResourceSize(idx, &w, &id)) {
-		d2_QueryElementResourceSize(idx, &w, &id);
-		return;
-	}
-	ch = id;
-	cw = w;
-	*(int*) ((char*) &d2_Controls[idx] + 0x70) = scale;
-	if (scale > 1) {
-		d2_Controls[idx].w = (cw * scale);
-		d2_Controls[idx].f16 = (ch * scale);
-	}
-	if (scale < -1) {
-		d = abs(scale);
-		d2_Controls[idx].w = (cw / d);
-		d2_Controls[idx].f16 = (ch / d);
-	}
-}
-#else
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00472050 */
 /* ADDRESS: GOLDDETL 0x00465450 */
 int d2_GetElementResourceSize(int slot, int* w, int* h)
@@ -14505,37 +14484,6 @@ int d2_GetElementResourceSize(int slot, int* w, int* h)
 		}
 	}
 	return 0;
-}
-
-/* ADDRESS: GOLDTL 0x00472680 */
-/* ADDRESS: GOLDDETL 0x00465870 */
-void d2_SetElementScale(int id, int scale)
-{
-	int h;
-	int w;
-	int n;
-	int w0;
-	int h0;
-
-	if (id == -1) {
-		return;
-	}
-	if (d2_GetElementResourceSize(id, &h, &w) == 0) {
-		d2_GetElementResourceSize(id, &h, &w);
-		return;
-	}
-	w0 = w;
-	h0 = h;
-	(*&((D2_CONTROL_TL*) d2_Controls)[id].value_080) = scale;
-	if (scale > 1) {
-		(*&((D2_CONTROL_TL*) d2_Controls)[id].width) = h0 * scale;
-		(*&((D2_CONTROL_TL*) d2_Controls)[id].height) = w0 * scale;
-	}
-	if (scale < -1) {
-		n = abs(scale);
-		(*&((D2_CONTROL_TL*) d2_Controls)[id].width) = h0 / n;
-		(*&((D2_CONTROL_TL*) d2_Controls)[id].height) = w0 / n;
-	}
 }
 #endif
 
@@ -14935,6 +14883,72 @@ void d2_SetElementEnabled(int elementId, int enabled)
 		((D2_GUI_CONTROL*) d2_Controls)[elementId].value_060 = disabled;
 	}
 }
+
+/* --- d2_SetElementScale.c --- */
+#if defined(REBREW_GOLD)
+/* ADDRESS: GOLD 0x00475e70 */
+/* ADDRESS: GOLDDE 0x00475e80 */
+void d2_SetElementScale(int id, int scale)
+{
+	int w;
+	int idx;
+	int d;
+	int cw;
+	int ch;
+
+	if (id == -1) {
+		return;
+	}
+	idx = id;
+	if (!d2_QueryElementResourceSize(idx, &w, &id)) {
+		d2_QueryElementResourceSize(idx, &w, &id);
+		return;
+	}
+	ch = id;
+	cw = w;
+	*(int*) ((char*) &d2_Controls[idx] + 0x70) = scale;
+	if (scale > 1) {
+		d2_Controls[idx].w = (cw * scale);
+		d2_Controls[idx].f16 = (ch * scale);
+	}
+	if (scale < -1) {
+		d = abs(scale);
+		d2_Controls[idx].w = (cw / d);
+		d2_Controls[idx].f16 = (ch / d);
+	}
+}
+#else
+/* ADDRESS: GOLDTL 0x00472680 */
+/* ADDRESS: GOLDDETL 0x00465870 */
+void d2_SetElementScale(int id, int scale)
+{
+	int h;
+	int w;
+	int n;
+	int w0;
+	int h0;
+
+	if (id == -1) {
+		return;
+	}
+	if (d2_GetElementResourceSize(id, &h, &w) == 0) {
+		d2_GetElementResourceSize(id, &h, &w);
+		return;
+	}
+	w0 = w;
+	h0 = h;
+	(*&((D2_CONTROL_TL*) d2_Controls)[id].value_080) = scale;
+	if (scale > 1) {
+		(*&((D2_CONTROL_TL*) d2_Controls)[id].width) = h0 * scale;
+		(*&((D2_CONTROL_TL*) d2_Controls)[id].height) = w0 * scale;
+	}
+	if (scale < -1) {
+		n = abs(scale);
+		(*&((D2_CONTROL_TL*) d2_Controls)[id].width) = h0 / n;
+		(*&((D2_CONTROL_TL*) d2_Controls)[id].height) = w0 / n;
+	}
+}
+#endif
 
 /* --- d2_SetFieldMultiplier.c --- */
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
