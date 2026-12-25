@@ -90,7 +90,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunSceneChecker` | C source | RELOC | GOLDTL `0x005b4f70` | [`d2_RunSceneChecker.c`](../../../../src/Develop/Units/d2.v1/d2_RunSceneChecker.c) |
+| `d2_RunSceneChecker` | C source | RELOC | GOLDTL `0x005b4f70` | [`debug.c`](../../../../src/Develop/DieGildeAddOn/windows/debug.c) |
 
 ## Notes
 

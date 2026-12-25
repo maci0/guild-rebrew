@@ -79,9 +79,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_InitSchutzgeld` | C source | RELOC | GOLDTL `0x00553420` | [`he_InitSchutzgeld.c`](../../../../src/Develop/DieGildeAddOn/game/he_InitSchutzgeld.c) |
-| `he_RunSchutzgeld` | native disassembly | RELOC | GOLDTL `0x00553490` | [`he_RunSchutzgeld.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunSchutzgeld.c) |
-| `he_RunSchutzgeldDialog` | C source | RELOC | GOLDTL `0x00553110` | [`he_RunSchutzgeldDialog.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunSchutzgeldDialog.c) |
+| `he_InitSchutzgeld` | C source | RELOC | GOLDTL `0x00553420` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_RunSchutzgeld` | native disassembly | RELOC | GOLDTL `0x00553490` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_RunSchutzgeldDialog` | C source | RELOC | GOLDTL `0x00553110` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes
 

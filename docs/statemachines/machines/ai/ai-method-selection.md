@@ -86,7 +86,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `ai_SelectEntityMethod` | C source | RELOC | GOLDTL `0x00495180` | [`ai_method.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_method.c) |
-| `ai_ComputeBaseActionScore` | C source | RELOC | GOLDTL `0x004a4410` | [`ai_ComputeBaseActionScore.c`](../../../../src/Develop/DieGildeAddOn/game/ai_ComputeBaseActionScore.c) |
+| `ai_ComputeBaseActionScore` | C source | RELOC | GOLDTL `0x004a4410` | [`ai_objekte.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_objekte.c) |
 
 ## Notes
 

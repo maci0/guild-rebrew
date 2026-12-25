@@ -70,8 +70,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunNeueVorkommenSuchen` | C source | RELOC | GOLDTL `0x00572da0` | [`he_RunNeueVorkommenSuchen.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunNeueVorkommenSuchen.c) |
-| `he_StartVorkommenGefundenMsg` | C source | EXACT | GOLDTL `0x00572d90` | [`he_StartVorkommenGefundenMsg.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartVorkommenGefundenMsg.c) |
+| `he_RunNeueVorkommenSuchen` | C source | RELOC | GOLDTL `0x00572da0` | [`he_core.c`](../../../../src/Develop/DieGildeAddOn/messages/he_core.c) |
+| `he_StartVorkommenGefundenMsg` | C source | EXACT | GOLDTL `0x00572d90` | [`he_core.c`](../../../../src/Develop/DieGildeAddOn/messages/he_core.c) |
 
 ## Notes
 

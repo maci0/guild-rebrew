@@ -73,7 +73,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunChooseHistoryLevelDialog` | C source | RELOC | GOLDTL `0x004b43f0` | [`d2_RunChooseHistoryLevelDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunChooseHistoryLevelDialog.c) |
+| `d2_RunChooseHistoryLevelDialog` | C source | RELOC | GOLDTL `0x004b43f0` | [`gm_mission.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_mission.c) |
 
 ## Notes
 

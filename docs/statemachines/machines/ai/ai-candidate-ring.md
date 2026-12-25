@@ -65,7 +65,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_BuildActionCandidates` | native disassembly | RELOC | GOLDTL `0x004a3530` | [`ai_BuildActionCandidates.c`](../../../../src/Develop/DieGildeAddOn/game/ai_BuildActionCandidates.c) |
+| `ai_BuildActionCandidates` | native disassembly | RELOC | GOLDTL `0x004a3530` | [`ai_objekte.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_objekte.c) |
 
 ## Notes
 

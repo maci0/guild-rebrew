@@ -80,7 +80,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunKircheMenu` | C source | RELOC | GOLDTL `0x005acc80` | [`d2_RunKircheMenu.c`](../../../../src/Develop/Units/d2.v1/d2_RunKircheMenu.c) |
+| `d2_RunKircheMenu` | C source | RELOC | GOLDTL `0x005acc80` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Sub-machines
 

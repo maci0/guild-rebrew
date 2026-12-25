@@ -77,11 +77,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_DrawCard` | C source | RELOC | GOLDTL `0x004a7880` | [`gm_DrawCard.c`](../../../../src/Develop/DieGildeAddOn/game/gm_DrawCard.c) |
-| `gm_ReplaceCardSlot` | C source | RELOC | GOLDTL `0x004a7af0` | [`gm_ReplaceCardSlot.c`](../../../../src/Develop/DieGildeAddOn/game/gm_ReplaceCardSlot.c) |
-| `gm_ResetCardGameRound` | C source | RELOC | GOLDTL `0x004a6ea0` | [`gm_ResetCardGameRound.c`](../../../../src/Develop/DieGildeAddOn/game/gm_ResetCardGameRound.c) |
-| `gm_SettleCardGameRound` | C source | RELOC | GOLDTL `0x004a87b0` | [`gm_card_game_settlement.c`](../../../../src/Develop/DieGildeAddOn/game/gm_card_game_settlement.c) |
-| `gm_DealInitialCards` | C source | RELOC | GOLDTL `0x004a8640` | [`gm_DealInitialCards.c`](../../../../src/Develop/DieGildeAddOn/game/gm_DealInitialCards.c) |
+| `gm_DrawCard` | C source | RELOC | GOLDTL `0x004a7880` | [`ai_kartenspiel.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_kartenspiel.c) |
+| `gm_ReplaceCardSlot` | C source | RELOC | GOLDTL `0x004a7af0` | [`ai_kartenspiel.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_kartenspiel.c) |
+| `gm_ResetCardGameRound` | C source | RELOC | GOLDTL `0x004a6ea0` | [`ai_kartenspiel.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_kartenspiel.c) |
+| `gm_SettleCardGameRound` | C source | RELOC | GOLDTL `0x004a87b0` | [`ai_kartenspiel.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_kartenspiel.c) |
+| `gm_DealInitialCards` | C source | RELOC | GOLDTL `0x004a8640` | [`ai_kartenspiel.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_kartenspiel.c) |
 
 ## Notes
 

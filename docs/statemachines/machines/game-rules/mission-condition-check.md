@@ -175,7 +175,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_CheckMissionCondition` | C source | RELOC | GOLDTL `0x004b5070` | [`gm_CheckMissionCondition.c`](../../../../src/Develop/DieGildeAddOn/game/gm_CheckMissionCondition.c) |
+| `gm_CheckMissionCondition` | C source | RELOC | GOLDTL `0x004b5070` | [`gm_mission.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_mission.c) |
 
 ## Notes
 

@@ -75,7 +75,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_RollWirtshausDice` | C source | RELOC | GOLDTL `0x004929e0` | [`ai_RollWirtshausDice.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RollWirtshausDice.c) |
+| `ai_RollWirtshausDice` | C source | RELOC | GOLDTL `0x004929e0` | [`ai_entscheidungen.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c) |
 
 ## Notes
 

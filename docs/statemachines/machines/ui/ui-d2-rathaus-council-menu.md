@@ -46,12 +46,12 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Menu loop | The player enters the council room of the Rathaus (town hall). | `opened = 0` | `d2_ClearStatusTextSlots` | `d2_RunRathausCouncilMenu:9` |
-| 1 | Menu loop | click-steuern | `tut_1000` | Menu loop | Opens the law book at the tax laws (page id 0x112). | `opened = 0x112` | `d2_RunGesetzbuchDialog` | `d2_RunRathausCouncilMenu:37` |
-| 2 | Menu loop | click-strafrecht | `tut_1000` | Menu loop | Opens the law book at the criminal laws (page id 0x111). | `opened = 0x111` | `d2_RunGesetzbuchDialog` | `d2_RunRathausCouncilMenu:40` |
-| 3 | Menu loop | click-verfassung | `tut_1000` | Menu loop | Opens the law book at the constitution (page id 0x113). | `opened = 0x113` | `d2_RunGesetzbuchDialog` | `d2_RunRathausCouncilMenu:43` |
-| 4 | Menu loop | click-buergerrecht | `slot_flag_4000 && slot_d_is_1 && tut_2000` | Menu loop | Opens the dialog to buy citizenship, offered only to a player whose slot has flag 0x4000 and byte +0xd equal to 1. The game meaning of those two fields is not established here. | `opened = 1` | `d2_RunBuergerrechtDialog` | `d2_RunRathausCouncilMenu:46` |
-| 5 | Menu loop | click-bewerben | `tut_8000` | Menu loop | Opens the dialog to apply for a town office. | `opened = 2` | `d2_ShowOfficeApplicationDialog` | `d2_RunRathausCouncilMenu:49` |
-| 6 | Menu loop | loop-end |  | Closed | The player leaves the council room. |  |  | `d2_RunRathausCouncilMenu:52` |
+| 1 | Menu loop | click-steuern | `tut_1000` | Menu loop | Opens the law book at the tax laws (page id 0x112). | `opened = 0x112` | `d2_RunGesetzbuchDialog` | `d2_RunRathausCouncilMenu:38` |
+| 2 | Menu loop | click-strafrecht | `tut_1000` | Menu loop | Opens the law book at the criminal laws (page id 0x111). | `opened = 0x111` | `d2_RunGesetzbuchDialog` | `d2_RunRathausCouncilMenu:41` |
+| 3 | Menu loop | click-verfassung | `tut_1000` | Menu loop | Opens the law book at the constitution (page id 0x113). | `opened = 0x113` | `d2_RunGesetzbuchDialog` | `d2_RunRathausCouncilMenu:44` |
+| 4 | Menu loop | click-buergerrecht | `slot_flag_4000 && slot_d_is_1 && tut_2000` | Menu loop | Opens the dialog to buy citizenship, offered only to a player whose slot has flag 0x4000 and byte +0xd equal to 1. The game meaning of those two fields is not established here. | `opened = 1` | `d2_RunBuergerrechtDialog` | `d2_RunRathausCouncilMenu:47` |
+| 5 | Menu loop | click-bewerben | `tut_8000` | Menu loop | Opens the dialog to apply for a town office. | `opened = 2` | `d2_ShowOfficeApplicationDialog` | `d2_RunRathausCouncilMenu:50` |
+| 6 | Menu loop | loop-end |  | Closed | The player leaves the council room. |  |  | `d2_RunRathausCouncilMenu:53` |
 
 ## Events
 
@@ -80,7 +80,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunRathausCouncilMenu` | C source | RELOC | GOLDTL `0x005a9c50` | [`d2_RunRathausCouncilMenu.c`](../../../../src/Develop/Units/d2.v1/d2_RunRathausCouncilMenu.c) |
+| `d2_RunRathausCouncilMenu` | C source | RELOC | GOLDTL `0x005a9c50` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Notes
 

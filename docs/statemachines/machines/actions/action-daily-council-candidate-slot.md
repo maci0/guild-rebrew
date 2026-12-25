@@ -62,4 +62,4 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunDailyCouncilEvent` | C source | RELOC | GOLDTL `0x0055aca0` | [`he_RunDailyCouncilEvent.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunDailyCouncilEvent.c) |
+| `he_RunDailyCouncilEvent` | C source | RELOC | GOLDTL `0x0055aca0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |

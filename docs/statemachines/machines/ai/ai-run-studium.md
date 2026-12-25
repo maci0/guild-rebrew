@@ -63,7 +63,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_RunStudium` | C source | RELOC | GOLDTL `0x004a1080` | [`ai_RunStudium.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RunStudium.c) |
+| `ai_RunStudium` | C source | RELOC | GOLDTL `0x004a1080` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 

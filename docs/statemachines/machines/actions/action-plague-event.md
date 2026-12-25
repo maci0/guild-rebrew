@@ -126,9 +126,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunPlagueEvent` | C source | RELOC | GOLDTL `0x005522d0` | [`he_RunPlagueEvent.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunPlagueEvent.c) |
-| `he_RunPlagueSpread` | C source | RELOC | GOLDTL `0x00551f90` | [`he_RunPlagueSpread.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunPlagueSpread.c) |
-| `he_AllocPlagueEvent` | C source | RELOC | GOLDTL `0x00552220` | [`he_AllocPlagueEvent.c`](../../../../src/Develop/DieGildeAddOn/game/he_AllocPlagueEvent.c) |
+| `he_RunPlagueEvent` | C source | RELOC | GOLDTL `0x005522d0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_RunPlagueSpread` | C source | RELOC | GOLDTL `0x00551f90` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_AllocPlagueEvent` | C source | RELOC | GOLDTL `0x00552220` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes
 

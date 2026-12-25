@@ -68,7 +68,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunMessageFilterDialog` | C source | RELOC | GOLDTL `0x005e4cd0` | [`d2_RunMessageFilterDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunMessageFilterDialog.c) |
+| `d2_RunMessageFilterDialog` | C source | RELOC | GOLDTL `0x005e4cd0` | [`credits.c`](../../../../src/Develop/DieGildeAddOn/windows/credits.c) |
 
 ## Notes
 

@@ -119,9 +119,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_SetupSecretRoomMode1` | C source | RELOC | GOLDTL `0x0048dcd0` | [`ai_SetupSecretRoomMode1.c`](../../../../src/Develop/DieGildeAddOn/game/ai_SetupSecretRoomMode1.c) |
-| `ai_SetupSecretRoomMode2` | C source | RELOC | GOLDTL `0x0048ddd0` | [`ai_SetupSecretRoomMode2.c`](../../../../src/Develop/DieGildeAddOn/game/ai_SetupSecretRoomMode2.c) |
-| `ai_SetupSecretRoomMode3` | C source | RELOC | GOLDTL `0x0048df90` | [`ai_SetupSecretRoomMode3.c`](../../../../src/Develop/DieGildeAddOn/game/ai_SetupSecretRoomMode3.c) |
+| `ai_SetupSecretRoomMode1` | C source | RELOC | GOLDTL `0x0048dcd0` | [`ai_domizil.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_domizil.c) |
+| `ai_SetupSecretRoomMode2` | C source | RELOC | GOLDTL `0x0048ddd0` | [`ai_domizil.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_domizil.c) |
+| `ai_SetupSecretRoomMode3` | C source | RELOC | GOLDTL `0x0048df90` | [`ai_domizil.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_domizil.c) |
 
 ## Notes
 

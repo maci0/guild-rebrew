@@ -80,9 +80,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StepEntityTurns` | C source | RELOC | GOLDTL `0x0047da10` | [`ai_StepEntityTurns.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StepEntityTurns.c) |
-| `ai_UpdateEntityTurn` | C source | RELOC | GOLDTL `0x0047d810` | [`ai_UpdateEntityTurn.c`](../../../../src/Develop/DieGildeAddOn/game/ai_UpdateEntityTurn.c) |
-| `ai_InitContextAndGoodsLists` | C source | RELOC | GOLDTL `0x0047ce90` | [`ai_InitContextAndGoodsLists.c`](../../../../src/Develop/DieGildeAddOn/game/ai_InitContextAndGoodsLists.c) |
+| `ai_StepEntityTurns` | C source | RELOC | GOLDTL `0x0047da10` | [`ai.c`](../../../../src/Develop/DieGildeAddOn/ai/ai.c) |
+| `ai_UpdateEntityTurn` | C source | RELOC | GOLDTL `0x0047d810` | [`ai.c`](../../../../src/Develop/DieGildeAddOn/ai/ai.c) |
+| `ai_InitContextAndGoodsLists` | C source | RELOC | GOLDTL `0x0047ce90` | [`ai.c`](../../../../src/Develop/DieGildeAddOn/ai/ai.c) |
 
 ## Sub-machines
 

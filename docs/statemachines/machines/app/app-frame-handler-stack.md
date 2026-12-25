@@ -104,7 +104,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `main_RunFrameLoop` | C source | RELOC | GOLDTL `0x005373e0` | [`main_RunFrameLoop.c`](../../../../src/Develop/DieGildeAddOn/game/main_RunFrameLoop.c) |
 | `main_ExitToFrameHandler` | C source | RELOC | GOLDTL `0x005356b0` | [`main_ExitToFrameHandler.c`](../../../../src/Develop/DieGildeAddOn/game/main_ExitToFrameHandler.c) |
-| `main_ExitToGameLoop` | C source | RELOC | GOLDTL `0x004b5b20` | [`main_ExitToGameLoop.c`](../../../../src/Develop/DieGildeAddOn/game/main_ExitToGameLoop.c) |
+| `main_ExitToGameLoop` | C source | RELOC | GOLDTL `0x004b5b20` | [`gm_mission.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_mission.c) |
 
 ## Notes
 

@@ -112,8 +112,8 @@ stateDiagram-v2
 | `evt_InvokeExternalCommand` | C source | RELOC | GOLDTL `0x00429490` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
 | `evt_CloseAllScripts` | C source | RELOC | GOLDTL `0x004298e0` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
 | `ProcessActiveContexts` | C source | RELOC | GOLDTL `0x004297c0` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
-| `StopScript` | C source | RELOC | GOLD `0x0040b6f0` | [`StopScript.c`](../../../../src/Develop/DieGildeAddOn/game/StopScript.c) |
-| `ecmd_Sleep` | C source | RELOC | GOLDTL `0x0040c630` | [`ecmd_Sleep.c`](../../../../src/Develop/DieGildeAddOn/game/ecmd_Sleep.c) |
+| `StopScript` | C source | RELOC | GOLD `0x0040b6f0` | [`cmd_base.c`](../../../../src/Develop/Units/cmd/cmd_base.c) |
+| `ecmd_Sleep` | C source | RELOC | GOLDTL `0x0040c630` | [`cmd_base.c`](../../../../src/Develop/Units/cmd/cmd_base.c) |
 
 ## Sub-machines
 

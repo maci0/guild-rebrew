@@ -65,8 +65,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `shp_InitRenderState` | C source | RELOC | GOLDTL `0x00477520` | [`shp_InitRenderState.c`](../../../../src/Develop/Units/d2.v1/shp_InitRenderState.c) |
-| `shp_ShowScaledShapeFromBank` | C source | RELOC | GOLDTL `0x00479c30` | [`shp_ShowScaledShapeFromBank.c`](../../../../src/Develop/Units/d2.v1/shp_ShowScaledShapeFromBank.c) |
+| `shp_InitRenderState` | C source | RELOC | GOLDTL `0x00477520` | [`shp.c`](../../../../src/Develop/Units/d2.v1/shp.c) |
+| `shp_ShowScaledShapeFromBank` | C source | RELOC | GOLDTL `0x00479c30` | [`shp.c`](../../../../src/Develop/Units/d2.v1/shp.c) |
 
 ## Notes
 

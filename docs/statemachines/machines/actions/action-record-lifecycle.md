@@ -70,12 +70,12 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Slot free (kind 0) | create-request | `command_rejects` | Slot free (kind 0) | The create command itself refuses the request and nothing is created: on a networked client a flag 1 request whose owner is missing or has entity_state 7, or is not entity_state 6 while the command came from the network; or a message box request (type 0x11) for which d2_IsPrivilegeMessageEnabled returns nonzero. |  | `gm_LookupEntityRecordById` `d2_IsPrivilegeMessageEnabled` | `cm_ExCreateEvent:15` |
 | 1 | Slot free (kind 0) | create-request | `!kind_registered` | Slot free (kind 0) | The request names an action kind nobody registered, so nothing is created and the command fails. |  |  | `he_CreateEventFromRequest:10` |
-| 2 | Slot free (kind 0) | create-request | `owner_given && !owner_found` | Slot free (kind 0) | The character who should own the action no longer exists, so the request is dropped. |  | `gm_LookupEntityRecordById` | `he_CreateEventFromRequest:13` |
-| 3 | Slot free (kind 0) | create-request | `!slot_free` | Slot free (kind 0) | All 1024 action records are in use. The request is dropped. |  |  | `he_CreateEventFromRequest:24` |
-| 4 | Slot free (kind 0) | create-request | `wants_active_list && !active_list_room` | Slot free (kind 0) | The action needs a place in the every-frame list but all 256 entries are taken. The request is dropped; the slot keeps kind 0 although owner and house were already written. |  |  | `he_CreateEventFromRequest:45` |
-| 5 | Slot free (kind 0) | create-request |  | Create handler runs | A record is claimed: it gets the next serial number, the request parameters, actor ids and payload, action_state 0 and no pending command. Then its kind's create handler is called. | `action_state = 0`<br>`in_active_list = wants_active_list` |  | `he_CreateEventFromRequest:53` |
-| 6 | Create handler runs | automatic | `handler_frees` | Slot free (kind 0) | The create handler refused the action (target missing, same action already running, limit reached) and freed the record straight away. | `in_active_list = 0` | `he_FreeAction` | `he_CreateEventFromRequest:69` |
-| 7 | Create handler runs | automatic |  | Live, waiting for its next step | The create handler accepted the action and set its first due time. The live action counter goes up by one. |  |  | `he_CreateEventFromRequest:70` |
+| 2 | Slot free (kind 0) | create-request | `owner_given && !owner_found` | Slot free (kind 0) | The character who should own the action no longer exists, so the request is dropped. |  | `gm_LookupEntityRecordById` | `he_CreateEventFromRequest:14` |
+| 3 | Slot free (kind 0) | create-request | `!slot_free` | Slot free (kind 0) | All 1024 action records are in use. The request is dropped. |  |  | `he_CreateEventFromRequest:25` |
+| 4 | Slot free (kind 0) | create-request | `wants_active_list && !active_list_room` | Slot free (kind 0) | The action needs a place in the every-frame list but all 256 entries are taken. The request is dropped; the slot keeps kind 0 although owner and house were already written. |  |  | `he_CreateEventFromRequest:46` |
+| 5 | Slot free (kind 0) | create-request |  | Create handler runs | A record is claimed: it gets the next serial number, the request parameters, actor ids and payload, action_state 0 and no pending command. Then its kind's create handler is called. | `action_state = 0`<br>`in_active_list = wants_active_list` |  | `he_CreateEventFromRequest:54` |
+| 6 | Create handler runs | automatic | `handler_frees` | Slot free (kind 0) | The create handler refused the action (target missing, same action already running, limit reached) and freed the record straight away. | `in_active_list = 0` | `he_FreeAction` | `he_CreateEventFromRequest:70` |
+| 7 | Create handler runs | automatic |  | Live, waiting for its next step | The create handler accepted the action and set its first due time. The live action counter goes up by one. |  |  | `he_CreateEventFromRequest:71` |
 | 8 | Live, waiting for its next step | game-tick | `!in_active_list && !flagged && due` | Owner check | The game clock moved forward and this record's due time has passed, so the timed pass picks it up. Records in the popup list or with the round flag are skipped here. |  | `he_CreateEventGfxInfo` `gm_CompareGameTime` | `he_RunDueActions:7` |
 | 9 | Live, waiting for its next step | frame | `in_active_list` | Owner check | The record sits in the active (popup) list, so it is stepped on every frame without looking at its due time. Dialog style actions that wait for the player's answer run this way. |  |  | `he_RunQueuedActions:6` |
 | 10 | Live, waiting for its next step | round-update | `flagged` | Owner check | The record carries the round flag, so it is stepped once per round update instead of by due time. |  |  | `he_DispatchFlaggedEvents:8` |
@@ -133,15 +133,15 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_CreateEventFromRequest` | C source | RELOC | GOLDTL `0x00545fe0` | [`he_CreateEventFromRequest.c`](../../../../src/Develop/DieGildeAddOn/game/he_CreateEventFromRequest.c) |
+| `he_CreateEventFromRequest` | C source | RELOC | GOLDTL `0x00545fe0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 | `cm_ExCreateEvent` | C source | RELOC | GOLDTL `0x004c9160` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `he_RegisterHandler` | C source | RELOC | GOLDTL `0x00545580` | [`he_RegisterHandler.c`](../../../../src/Develop/DieGildeAddOn/game/he_RegisterHandler.c) |
-| `he_RunDueActions` | C source | RELOC | GOLDTL `0x00546d10` | [`he_RunDueActions.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunDueActions.c) |
-| `he_RunQueuedActions` | C source | RELOC | GOLDTL `0x00546d90` | [`he_RunQueuedActions.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunQueuedActions.c) |
-| `he_DispatchFlaggedEvents` | C source | RELOC | GOLDTL `0x00546de0` | [`he_DispatchFlaggedEvents.c`](../../../../src/Develop/DieGildeAddOn/game/he_DispatchFlaggedEvents.c) |
-| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he_CancelInvalidBuildingAction.c`](../../../../src/Develop/DieGildeAddOn/game/he_CancelInvalidBuildingAction.c) |
-| `he_FreeAction` | C source | RELOC | GOLDTL `0x00546190` | [`he_FreeAction.c`](../../../../src/Develop/DieGildeAddOn/game/he_FreeAction.c) |
-| `he_FreeActionsByKind` | C source | RELOC | GOLDTL `0x00546ce0` | [`he_FreeActionsByKind.c`](../../../../src/Develop/DieGildeAddOn/game/he_FreeActionsByKind.c) |
+| `he_RegisterHandler` | C source | RELOC | GOLDTL `0x00545580` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
+| `he_RunDueActions` | C source | RELOC | GOLDTL `0x00546d10` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
+| `he_RunQueuedActions` | C source | RELOC | GOLDTL `0x00546d90` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
+| `he_DispatchFlaggedEvents` | C source | RELOC | GOLDTL `0x00546de0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
+| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
+| `he_FreeAction` | C source | RELOC | GOLDTL `0x00546190` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
+| `he_FreeActionsByKind` | C source | RELOC | GOLDTL `0x00546ce0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 | `cm_SendSetHE` | C source | RELOC | GOLDTL `0x004c5620` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 | `cm_ExSetHE` | C source | RELOC | GOLDTL `0x004c9340` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 | `cm_ExAdvanceGameTick` | C source | RELOC |  | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
@@ -312,6 +312,6 @@ stateDiagram-v2
 - cm_SendSetHE(mode, record) only queues packet 0x1d; the state changes when cm_ExSetHE runs. Some handlers also write action_state directly.
 - he_RunDueActions also calls he_CreateEventGfxInfo for every live timed record before the due test; see action-event-gfx-marker.
 - The state 'scheduled' links to action-queued-dispatch, the pass for records in the active list. The timed pass and the round pass have the same shape and are covered by the transitions here.
-- he_FreeAction returns early without zeroing the record when flag 8 is set but the record is not found in he_ActiveActions (he_FreeAction:19). This is not modelled because no path reaches it: the only writers of he_ActiveActions (GOLDTL 0x007d1980, by xref) are he_CreateEventFromRequest:39-48, which links a flag 8 record before it copies the flags and drops the request when the list is full, ls_LoadActionsAndEvents:93-94 (0x00524dff), which links every loaded flag 8 record, and he_FreeAction itself, which unlinks before zeroing the record and its flags. Nothing sets flag 8 on a live record.
+- he_FreeAction returns early without zeroing the record when flag 8 is set but the record is not found in he_ActiveActions (he_FreeAction:19). This is not modelled because no path reaches it: the only writers of he_ActiveActions (GOLDTL 0x007d1980, by xref) are he_CreateEventFromRequest:40-49, which links a flag 8 record before it copies the flags and drops the request when the list is full, ls_LoadActionsAndEvents:93-94 (0x00524dff), which links every loaded flag 8 record, and he_FreeAction itself, which unlinks before zeroing the record and its flags. Nothing sets flag 8 on a live record.
 - The two transitions taken from he_AssignActionSlot were read from GOLDTL native code at 0x00529160; see action-slot-assignment.
 - he_FreeActionsByKind is named after its use; it frees nothing itself, only calling he_CancelInvalidBuildingAction on each record that he_StartHandlungSearch(1, 2, id) returns.

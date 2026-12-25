@@ -137,7 +137,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `cut_RunProzess` | native disassembly | RELOC | GOLDTL `0x004dcf50` | [`cut_RunProzess.c`](../../../../src/Develop/DieGildeAddOn/game/cut_RunProzess.c) |
-| `gm_CalcProzessBasePenalty` | C source | RELOC | GOLDTL `0x00493be0` | [`gm_CalcProzessBasePenalty.c`](../../../../src/Develop/DieGildeAddOn/game/gm_CalcProzessBasePenalty.c) |
+| `gm_CalcProzessBasePenalty` | C source | RELOC | GOLDTL `0x00493be0` | [`ai_entscheidungen.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c) |
 
 ## Sub-machines
 

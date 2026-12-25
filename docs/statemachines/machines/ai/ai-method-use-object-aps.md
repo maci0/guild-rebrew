@@ -85,18 +85,18 @@ stateDiagram-v2
 | 3 | Executed | start |  | busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartUseObjectAps:1` |
 | 4 | Run failed (returns 0) | start |  | busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartUseObjectAps:1` |
 | 5 | Selected (returns 0x1d or sub-method id) | run |  | Item and definition present? | The decision loop executes the stored method for the entity. |  |  | `ai_RunUseObjectAps:1` |
-| 6 | busy == 0? | automatic | `busy != 0` | Rejected (returns 0) | The callback was asked on behalf of another method (non-zero request code), which it does not serve. | returns `0` |  | `ai_StartUseObjectAps:14` |
-| 7 | busy == 0? | automatic |  | Inventory usable? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartUseObjectAps:14` |
-| 8 | Inventory usable? | automatic | `(cnt_total == 6 && cnt_free == 0) \|\| cnt_blocked == 2` | Rejected (returns 0) | The inventory is full without one of the two objects, or both are blocked, so the method is refused. | returns `0` | `gm_CheckEntityObjectSlots` | `ai_StartUseObjectAps:19` |
-| 9 | Inventory usable? | automatic |  | Owns an APS object? | This test is passed and the evaluation moves on to the next question. |  | `gm_CheckEntityObjectSlots` | `ai_StartUseObjectAps:20` |
-| 10 | Owns an APS object? | automatic | `cnt_total < 6 && cnt_free == 0` | Delegate: buy a missing object | The actor owns none and has a free slot, so it plans to buy one. |  | `gm_RandomMod` | `ai_StartUseObjectAps:21` |
-| 11 | Owns an APS object? | automatic | `cnt_free != 0` | Which owned object? | The actor owns a usable object and picks one at random. |  | `gm_RandomMod` | `ai_StartUseObjectAps:40` |
-| 12 | Owns an APS object? | automatic |  | Rejected (returns 0) | Neither a usable object nor a free slot. | returns `0` |  | `ai_StartUseObjectAps:65` |
-| 13 | Delegate: buy a missing object | automatic | `sub_ret != 0` | Selected (returns 0x1d or sub-method id) | Another method can provide the prerequisite. That method and its request records are returned in place of this one. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartUseObjectAps:32` |
-| 14 | Delegate: buy a missing object | automatic |  | Rejected (returns 0) | No method can obtain the missing object right now, so the plan is dropped for this turn. | returns `0` | `ai_SelectBestMethod` | `ai_StartUseObjectAps:37` |
-| 15 | Which owned object? | automatic | `slot_idx != 0` | Selected (returns 0x1d or sub-method id) | Object 0x15b is used directly. | `ret = 0x1d`<br>returns `0x1d` |  | `ai_StartUseObjectAps:61` |
-| 16 | Which owned object? | automatic | `sub_ret != 0` | Selected (returns 0x1d or sub-method id) | Object 0x173 goes through a sub-method with request code 4. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartUseObjectAps:52` |
-| 17 | Which owned object? | automatic |  | Rejected (returns 0) | No method takes the use request for object 0x173. | returns `0` | `ai_SelectBestMethod` | `ai_StartUseObjectAps:57` |
+| 6 | busy == 0? | automatic | `busy != 0` | Rejected (returns 0) | The callback was asked on behalf of another method (non-zero request code), which it does not serve. | returns `0` |  | `ai_StartUseObjectAps:20` |
+| 7 | busy == 0? | automatic |  | Inventory usable? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartUseObjectAps:20` |
+| 8 | Inventory usable? | automatic | `(cnt_total == 6 && cnt_free == 0) \|\| cnt_blocked == 2` | Rejected (returns 0) | The inventory is full without one of the two objects, or both are blocked, so the method is refused. | returns `0` | `gm_CheckEntityObjectSlots` | `ai_StartUseObjectAps:25` |
+| 9 | Inventory usable? | automatic |  | Owns an APS object? | This test is passed and the evaluation moves on to the next question. |  | `gm_CheckEntityObjectSlots` | `ai_StartUseObjectAps:26` |
+| 10 | Owns an APS object? | automatic | `cnt_total < 6 && cnt_free == 0` | Delegate: buy a missing object | The actor owns none and has a free slot, so it plans to buy one. |  | `gm_RandomMod` | `ai_StartUseObjectAps:27` |
+| 11 | Owns an APS object? | automatic | `cnt_free != 0` | Which owned object? | The actor owns a usable object and picks one at random. |  | `gm_RandomMod` | `ai_StartUseObjectAps:46` |
+| 12 | Owns an APS object? | automatic |  | Rejected (returns 0) | Neither a usable object nor a free slot. | returns `0` |  | `ai_StartUseObjectAps:71` |
+| 13 | Delegate: buy a missing object | automatic | `sub_ret != 0` | Selected (returns 0x1d or sub-method id) | Another method can provide the prerequisite. That method and its request records are returned in place of this one. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartUseObjectAps:38` |
+| 14 | Delegate: buy a missing object | automatic |  | Rejected (returns 0) | No method can obtain the missing object right now, so the plan is dropped for this turn. | returns `0` | `ai_SelectBestMethod` | `ai_StartUseObjectAps:43` |
+| 15 | Which owned object? | automatic | `slot_idx != 0` | Selected (returns 0x1d or sub-method id) | Object 0x15b is used directly. | `ret = 0x1d`<br>returns `0x1d` |  | `ai_StartUseObjectAps:67` |
+| 16 | Which owned object? | automatic | `sub_ret != 0` | Selected (returns 0x1d or sub-method id) | Object 0x173 goes through a sub-method with request code 4. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartUseObjectAps:58` |
+| 17 | Which owned object? | automatic |  | Rejected (returns 0) | No method takes the use request for object 0x173. | returns `0` | `ai_SelectBestMethod` | `ai_StartUseObjectAps:63` |
 | 18 | Item and definition present? | automatic | `!item_found` | Run failed (returns 0) | The object is no longer in the actor's inventory, so nothing is used. | returns `0` | `gm_QueryEntities` | `ai_RunUseObjectAps:12` |
 | 19 | Item and definition present? | automatic | `!def_found` | Run failed (returns 0) | The object has no special object definition, so nothing is used. | returns `0` | `gm_QueryEntities` `gm_LookupSpecialObject` | `ai_RunUseObjectAps:15` |
 | 20 | Item and definition present? | automatic |  | gm_UseSpecialObject | Object and definition are present, so the actor uses the object. |  | `gm_QueryEntities` `gm_LookupSpecialObject` | `ai_RunUseObjectAps:16` |
@@ -135,8 +135,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartUseObjectAps` | C source | RELOC | GOLDTL `0x0049a590` | [`ai_StartUseObjectAps.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartUseObjectAps.c) |
-| `ai_RunUseObjectAps` | C source | RELOC | GOLDTL `0x0049a7b0` | [`ai_StartEducationObject.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartEducationObject.c) |
+| `ai_StartUseObjectAps` | C source | RELOC | GOLDTL `0x0049a590` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `ai_RunUseObjectAps` | C source | RELOC | GOLDTL `0x0049a7b0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 

@@ -72,7 +72,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_PlayCardGameTurn` | C source | RELOC | GOLDTL `0x004a7900` | [`ai_PlayCardGameTurn.c`](../../../../src/Develop/DieGildeAddOn/game/ai_PlayCardGameTurn.c) |
+| `ai_PlayCardGameTurn` | C source | RELOC | GOLDTL `0x004a7900` | [`ai_kartenspiel.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_kartenspiel.c) |
 
 ## Notes
 

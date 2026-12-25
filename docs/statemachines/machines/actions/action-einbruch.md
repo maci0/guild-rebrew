@@ -127,7 +127,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `he_StartEinbruch` | C source | RELOC | GOLDTL `0x00569f70` | [`he_RunEinbruch.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunEinbruch.c) |
 | `he_RunEinbruch` | native disassembly | RELOC | GOLDTL `0x00569ff0` | [`he_RunEinbruch.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunEinbruch.c) |
-| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he_CancelInvalidBuildingAction.c`](../../../../src/Develop/DieGildeAddOn/game/he_CancelInvalidBuildingAction.c) |
+| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 
 ## Notes
 

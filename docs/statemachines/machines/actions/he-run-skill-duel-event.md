@@ -106,7 +106,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunSkillDuelEvent` | C source | RELOC | GOLDTL `0x0054b450` | [`he_RunSkillDuelEvent.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunSkillDuelEvent.c) |
+| `he_RunSkillDuelEvent` | C source | RELOC | GOLDTL `0x0054b450` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes
 

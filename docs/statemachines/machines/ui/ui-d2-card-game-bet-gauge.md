@@ -59,7 +59,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_UpdateCardGameBetGauge` | C source | RELOC | GOLDTL `0x005e6d10` | [`d2_UpdateCardGameBetGauge.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateCardGameBetGauge.c) |
+| `d2_UpdateCardGameBetGauge` | C source | RELOC | GOLDTL `0x005e6d10` | [`cardgame.c`](../../../../src/Develop/DieGildeAddOn/windows/cardgame.c) |
 
 ## Notes
 

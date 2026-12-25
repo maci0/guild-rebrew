@@ -96,9 +96,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunDailyCouncilEvent` | C source | RELOC | GOLDTL `0x0055aca0` | [`he_RunDailyCouncilEvent.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunDailyCouncilEvent.c) |
-| `he_AllocDailyCouncilEvent` | C source | RELOC | GOLDTL `0x0055ac00` | [`he_AllocDailyCouncilEvent.c`](../../../../src/Develop/DieGildeAddOn/game/he_AllocDailyCouncilEvent.c) |
-| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he_CancelInvalidBuildingAction.c`](../../../../src/Develop/DieGildeAddOn/game/he_CancelInvalidBuildingAction.c) |
+| `he_RunDailyCouncilEvent` | C source | RELOC | GOLDTL `0x0055aca0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_AllocDailyCouncilEvent` | C source | RELOC | GOLDTL `0x0055ac00` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 | `cm_ExSetHE` | C source | RELOC | GOLDTL `0x004c9340` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Sub-machines

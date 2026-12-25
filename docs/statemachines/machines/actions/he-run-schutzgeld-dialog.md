@@ -86,8 +86,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunSchutzgeldDialog` | C source | RELOC | GOLDTL `0x00553110` | [`he_RunSchutzgeldDialog.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunSchutzgeldDialog.c) |
-| `he_StartSchutzgeldDialog` | C source | RELOC | GOLDTL `0x005530d0` | [`he_StartSchutzgeldDialog.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartSchutzgeldDialog.c) |
+| `he_RunSchutzgeldDialog` | C source | RELOC | GOLDTL `0x00553110` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_StartSchutzgeldDialog` | C source | RELOC | GOLDTL `0x005530d0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes
 

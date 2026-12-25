@@ -167,13 +167,13 @@
         "gm_RandomMod"
       ],
       "returns": "0",
-      "src": "ai_StartSpionage:?",
+      "src": "ai_StartSpionage:17",
       "doc": "No suitable target exists among the entities the actor knows, so the plan is dropped."
     },
     {
       "from": "c-target",
       "to": "c-price",
-      "src": "ai_StartSpionage:?",
+      "src": "ai_StartSpionage:17",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {

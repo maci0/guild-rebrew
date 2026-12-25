@@ -72,7 +72,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateCannonProjectiles` | C source | RELOC | GOLDTL `0x004efde0` | [`d3_UpdateCannonProjectiles.c`](../../../../src/Develop/Units/d3/d3_UpdateCannonProjectiles.c) |
+| `d3_UpdateCannonProjectiles` | C source | RELOC | GOLDTL `0x004efde0` | [`cannon.c`](../../../../src/Develop/DieGildeAddOn/game/cannon.c) |
 | `d3_StepBallisticProjectile` | native disassembly | RELOC | GOLDTL `0x005e9870` | [`physics.c`](../../../../src/Develop/DieGildeAddOn/world/physics.c) |
 | `d3_StepProjectileHeun` | native disassembly | RELOC | GOLDTL `0x005e9da0` | [`physics.c`](../../../../src/Develop/DieGildeAddOn/world/physics.c) |
 | `d3_StepProjectile` | native disassembly | RELOC | GOLDTL `0x005e94b0` | [`physics.c`](../../../../src/Develop/DieGildeAddOn/world/physics.c) |

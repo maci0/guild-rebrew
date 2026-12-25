@@ -76,9 +76,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunAction0x93` | native disassembly | RELOC | GOLDTL `0x0057b390` | [`he_RunAction0x93.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunAction0x93.c) |
-| `he_StartAction0x93` | C source | RELOC | GOLDTL `0x0057b330` | [`he_StartAction0x93.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartAction0x93.c) |
-| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he_CancelInvalidBuildingAction.c`](../../../../src/Develop/DieGildeAddOn/game/he_CancelInvalidBuildingAction.c) |
+| `he_RunAction0x93` | native disassembly | RELOC | GOLDTL `0x0057b390` | [`he_friedhof.c`](../../../../src/Develop/DieGildeAddOn/messages/he_friedhof.c) |
+| `he_StartAction0x93` | C source | RELOC | GOLDTL `0x0057b330` | [`he_friedhof.c`](../../../../src/Develop/DieGildeAddOn/messages/he_friedhof.c) |
+| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 
 ## Notes
 

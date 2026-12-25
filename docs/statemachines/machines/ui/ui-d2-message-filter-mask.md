@@ -74,12 +74,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_ToggleMessageFilterFlag` | C source | RELOC | GOLDTL `0x0057df50` | [`d2_ToggleMessageFilterFlag.c`](../../../../src/Develop/Units/d2.v1/d2_ToggleMessageFilterFlag.c) |
-| `d2_IsPrivilegeMessageEnabled` | C source | RELOC | GOLDTL `0x0057de80` | [`d2_IsPrivilegeMessageEnabled.c`](../../../../src/Develop/Units/d2.v1/d2_IsPrivilegeMessageEnabled.c) |
-| `d2_IsPrivilegeMessageEnabled` | C source | RELOC | GOLD `0x00575900` | [`d2_IsPrivilegeMessageEnabled.c`](../../../../src/Develop/Units/d2.v1/d2_IsPrivilegeMessageEnabled.c) |
-| `main_LoadMessageFilterMask` | C source | RELOC | GOLDTL `0x0057ddc0` | [`main_LoadMessageFilterMask.c`](../../../../src/Develop/DieGildeAddOn/game/main_LoadMessageFilterMask.c) |
-| `io_SetMessageFilterMask` | C source | RELOC | GOLDTL `0x0057de50` | [`io_SetMessageFilterMask.c`](../../../../src/Develop/DieGildeAddOn/game/io_SetMessageFilterMask.c) |
-| `io_TestMessageFilterMask` | C source | RELOC | GOLDTL `0x0057de40` | [`io_TestMessageFilterMask.c`](../../../../src/Develop/DieGildeAddOn/game/io_TestMessageFilterMask.c) |
+| `d2_ToggleMessageFilterFlag` | C source | RELOC | GOLDTL `0x0057df50` | [`message_filter.c`](../../../../src/Develop/DieGildeAddOn/messages/message_filter.c) |
+| `d2_IsPrivilegeMessageEnabled` | C source | RELOC | GOLDTL `0x0057de80` | [`message_filter.c`](../../../../src/Develop/DieGildeAddOn/messages/message_filter.c) |
+| `d2_IsPrivilegeMessageEnabled` | C source | RELOC | GOLD `0x00575900` | [`message_filter.c`](../../../../src/Develop/DieGildeAddOn/messages/message_filter.c) |
+| `main_LoadMessageFilterMask` | C source | RELOC | GOLDTL `0x0057ddc0` | [`message_filter.c`](../../../../src/Develop/DieGildeAddOn/messages/message_filter.c) |
+| `io_SetMessageFilterMask` | C source | RELOC | GOLDTL `0x0057de50` | [`message_filter.c`](../../../../src/Develop/DieGildeAddOn/messages/message_filter.c) |
+| `io_TestMessageFilterMask` | C source | RELOC | GOLDTL `0x0057de40` | [`message_filter.c`](../../../../src/Develop/DieGildeAddOn/messages/message_filter.c) |
 
 ## Notes
 

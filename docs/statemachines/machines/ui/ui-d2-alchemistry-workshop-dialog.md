@@ -71,18 +71,18 @@ stateDiagram-v2
 | 2 | Alchemist present? | automatic |  | Workshop panel open | An alchemist is hired. His skill bars and the training and dismiss buttons are drawn. |  | `d2_AddWindowValueGauge` `d2_AddWindowTextButton` `d2_DrawSegmentedBar` `d2_GetWindowListItem` | `d2_RunAlchemistryWorkshopDialog:60` |
 | 3 | Open without alchemist | right-click |  | Open without alchemist | The player right-clicks to dismiss the empty contract dialog. | `close_requested = 1` |  | `d2_RunAlchemistryWorkshopDialog:53` |
 | 4 | Open without alchemist | automatic | `close_requested` | Closed | The empty contract dialog is removed from the screen. |  | `d2_DestroyForm` | `d2_RunAlchemistryWorkshopDialog:56` |
-| 5 | Workshop panel open | refresh |  | Reload the alchemist | The alchemist started or finished a task, or some game time passed. The panel is rebuilt so the bars show current values. |  | `ahm_GetWorkshopOwner` | `d2_RunAlchemistryWorkshopDialog:170` |
-| 6 | Reload the alchemist | automatic | `!has_owner` | Closed | The alchemist is gone after the refresh. The dialog closes on its own after one more frame. |  | `main_RunFrameLoop` `d2_DestroyForm` | `d2_RunAlchemistryWorkshopDialog:172` |
-| 7 | Reload the alchemist | automatic |  | Workshop panel open | The alchemist is still there. His bars and buttons are drawn again with fresh values. |  | `d2_AddWindowValueGauge` `d2_AddWindowTextButton` `d2_DrawSegmentedBar` | `d2_RunAlchemistryWorkshopDialog:178` |
-| 8 | Workshop panel open | skill-button |  | Skill confirm dialog | The player clicks one of the four skills. The panel is hidden and a dialog asks to confirm improving that skill. |  | `d2_SetFormVisibility` `d2_RunDomizilSkillConfirmDialog` | `d2_RunAlchemistryWorkshopDialog:249` |
-| 9 | Skill confirm dialog | sub-closed |  | Workshop panel open | The skill confirm dialog closed. The contract panel is shown again. |  | `d2_SetFormVisibility` | `d2_RunAlchemistryWorkshopDialog:253` |
-| 10 | Workshop panel open | train-button |  | Skill training dialog | The player presses the training button. The panel is hidden and the skill training dialog opens. |  | `d2_SetFormVisibility` `d2_RunDomizilSkillDialog` | `d2_RunAlchemistryWorkshopDialog:257` |
-| 11 | Skill training dialog | sub-closed |  | Workshop panel open | The training dialog closed. The contract panel is shown again. |  | `d2_SetFormVisibility` | `d2_RunAlchemistryWorkshopDialog:260` |
-| 12 | Workshop panel open | fire-button |  | Dismiss confirmation | The player presses the dismiss button. The panel is hidden and a dialog asks whether to fire the alchemist. |  | `d2_SetFormVisibility` `d2_ConfirmFireAlchemist` | `d2_RunAlchemistryWorkshopDialog:262` |
-| 13 | Dismiss confirmation | sub-closed | `fire_confirmed` | Workshop panel open | The player confirmed firing the alchemist. The contract panel has nothing left to show and closes. | `close_requested = 1` | `d2_SetFormVisibility` | `d2_RunAlchemistryWorkshopDialog:264` |
-| 14 | Dismiss confirmation | sub-closed |  | Workshop panel open | The player kept the alchemist. The contract panel is shown again. |  | `d2_SetFormVisibility` | `d2_RunAlchemistryWorkshopDialog:267` |
-| 15 | Workshop panel open | right-click |  | Workshop panel open | The player right-clicks to dismiss the contract panel. | `close_requested = 1` |  | `d2_RunAlchemistryWorkshopDialog:245` |
-| 16 | Workshop panel open | automatic | `close_requested` | Closed | The contract panel is removed and the camera returns to the room. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunAlchemistryWorkshopDialog:270` |
+| 5 | Workshop panel open | refresh |  | Reload the alchemist | The alchemist started or finished a task, or some game time passed. The panel is rebuilt so the bars show current values. |  | `ahm_GetWorkshopOwner` | `d2_RunAlchemistryWorkshopDialog:173` |
+| 6 | Reload the alchemist | automatic | `!has_owner` | Closed | The alchemist is gone after the refresh. The dialog closes on its own after one more frame. |  | `main_RunFrameLoop` `d2_DestroyForm` | `d2_RunAlchemistryWorkshopDialog:175` |
+| 7 | Reload the alchemist | automatic |  | Workshop panel open | The alchemist is still there. His bars and buttons are drawn again with fresh values. |  | `d2_AddWindowValueGauge` `d2_AddWindowTextButton` `d2_DrawSegmentedBar` | `d2_RunAlchemistryWorkshopDialog:181` |
+| 8 | Workshop panel open | skill-button |  | Skill confirm dialog | The player clicks one of the four skills. The panel is hidden and a dialog asks to confirm improving that skill. |  | `d2_SetFormVisibility` `d2_RunDomizilSkillConfirmDialog` | `d2_RunAlchemistryWorkshopDialog:252` |
+| 9 | Skill confirm dialog | sub-closed |  | Workshop panel open | The skill confirm dialog closed. The contract panel is shown again. |  | `d2_SetFormVisibility` | `d2_RunAlchemistryWorkshopDialog:256` |
+| 10 | Workshop panel open | train-button |  | Skill training dialog | The player presses the training button. The panel is hidden and the skill training dialog opens. |  | `d2_SetFormVisibility` `d2_RunDomizilSkillDialog` | `d2_RunAlchemistryWorkshopDialog:260` |
+| 11 | Skill training dialog | sub-closed |  | Workshop panel open | The training dialog closed. The contract panel is shown again. |  | `d2_SetFormVisibility` | `d2_RunAlchemistryWorkshopDialog:263` |
+| 12 | Workshop panel open | fire-button |  | Dismiss confirmation | The player presses the dismiss button. The panel is hidden and a dialog asks whether to fire the alchemist. |  | `d2_SetFormVisibility` `d2_ConfirmFireAlchemist` | `d2_RunAlchemistryWorkshopDialog:265` |
+| 13 | Dismiss confirmation | sub-closed | `fire_confirmed` | Workshop panel open | The player confirmed firing the alchemist. The contract panel has nothing left to show and closes. | `close_requested = 1` | `d2_SetFormVisibility` | `d2_RunAlchemistryWorkshopDialog:267` |
+| 14 | Dismiss confirmation | sub-closed |  | Workshop panel open | The player kept the alchemist. The contract panel is shown again. |  | `d2_SetFormVisibility` | `d2_RunAlchemistryWorkshopDialog:270` |
+| 15 | Workshop panel open | right-click |  | Workshop panel open | The player right-clicks to dismiss the contract panel. | `close_requested = 1` |  | `d2_RunAlchemistryWorkshopDialog:248` |
+| 16 | Workshop panel open | automatic | `close_requested` | Closed | The contract panel is removed and the camera returns to the room. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunAlchemistryWorkshopDialog:273` |
 
 ## Events
 
@@ -101,7 +101,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `has_owner` | input | bool | 1 |  | ahm_GetWorkshopOwner(building) returned a record. |
-| `action_kind` | input | int | 0 | 0 = idle, 1 = text 0x404b, 2 = text 0x404c with an object name, 3 = text 0x404d with a skill name, 4 = gauge without a text of its own | What the hired alchemist is doing right now (he_GetActionProgress returns 0 to 4): idle or one of four tasks. Kinds 1 to 3 have their own text; for kind 4 the gauge is added but the progress text buffer is not filled before it is shown (d2_RunAlchemistryWorkshopDialog:137-158). |
+| `action_kind` | input | int | 0 | 0 = idle, 1 = text 0x404b, 2 = text 0x404c with an object name, 3 = text 0x404d with a skill name, 4 = gauge without a text of its own | What the hired alchemist is doing right now (he_GetActionProgress returns 0 to 4): idle or one of four tasks. Kinds 1 to 3 have their own text; for kind 4 the gauge is added but the progress text buffer is not filled before it is shown (d2_RunAlchemistryWorkshopDialog:138-159). |
 | `fire_confirmed` | input | bool | 0 |  | d2_ConfirmFireAlchemist returned nonzero. |
 | `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set. |
 | `progress_shown` | output | int | 0 |  | Progress gauge and text of the last frame, same values as action_kind. |
@@ -110,9 +110,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunAlchemistryWorkshopDialog` | C source | RELOC | GOLDTL `0x00585910` | [`d2_RunAlchemistryWorkshopDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunAlchemistryWorkshopDialog.c) |
+| `d2_RunAlchemistryWorkshopDialog` | C source | RELOC | GOLDTL `0x00585910` | [`alchemy.c`](../../../../src/Develop/DieGildeAddOn/windows/alchemy.c) |
 
 ## Notes
 
-- The progress gauge and its text are redrawn every frame while action_kind is nonzero (d2_RunAlchemistryWorkshopDialog:134-169).
+- The progress gauge and its text are redrawn every frame while action_kind is nonzero (d2_RunAlchemistryWorkshopDialog:135-172).
 - The entry action kind and tick are not updated after a rebuild in the C body, so after 0x32 ticks the panel is rebuilt on every frame.

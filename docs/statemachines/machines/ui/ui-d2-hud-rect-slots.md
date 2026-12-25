@@ -74,8 +74,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_AllocHudRectSlot` | C source | RELOC | GOLDTL `0x00475290` | [`d2_hud_rect_slots.c`](../../../../src/Develop/Units/d2.v1/d2_hud_rect_slots.c) |
-| `d2_FreeHudRectSlot` | C source | RELOC | GOLDTL `0x004752e0` | [`d2_hud_rect_slots.c`](../../../../src/Develop/Units/d2.v1/d2_hud_rect_slots.c) |
+| `d2_AllocHudRectSlot` | C source | RELOC | GOLDTL `0x00475290` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
+| `d2_FreeHudRectSlot` | C source | RELOC | GOLDTL `0x004752e0` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
 
 ## Notes
 

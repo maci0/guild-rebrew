@@ -102,8 +102,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `rd_ConnectBuildingToSupermap` | native disassembly | RELOC | GOLDTL `0x004bd4e0` | [`rd_ConnectBuildingToSupermap.c`](../../../../src/Develop/DieGildeAddOn/game/rd_ConnectBuildingToSupermap.c) |
-| `rd_ConnectBuildingToSupermap` | native disassembly | RELOC | GOLDDETL `0x004ab060` | [`rd_ConnectBuildingToSupermap.c`](../../../../src/Develop/DieGildeAddOn/game/rd_ConnectBuildingToSupermap.c) |
+| `rd_ConnectBuildingToSupermap` | native disassembly | RELOC | GOLDTL `0x004bd4e0` | [`plant.c`](../../../../src/Develop/DieGildeAddOn/auxillary/plant.c) |
+| `rd_ConnectBuildingToSupermap` | native disassembly | RELOC | GOLDDETL `0x004ab060` | [`plant.c`](../../../../src/Develop/DieGildeAddOn/auxillary/plant.c) |
 
 ## Notes
 

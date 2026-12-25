@@ -96,7 +96,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunFriedhofKapelleMenu` | C source | RELOC | GOLDTL `0x0058fdc0` | [`d2_RunFriedhofKapelleMenu.c`](../../../../src/Develop/Units/d2.v1/d2_RunFriedhofKapelleMenu.c) |
+| `d2_RunFriedhofKapelleMenu` | C source | RELOC | GOLDTL `0x0058fdc0` | [`friedhof.c`](../../../../src/Develop/DieGildeAddOn/windows/friedhof.c) |
 
 ## Notes
 

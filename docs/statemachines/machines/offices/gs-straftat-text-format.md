@@ -92,10 +92,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gs_FormatStraftatText` | C source | RELOC | GOLDTL `0x004f56b0` | [`gs_FormatStraftatText.c`](../../../../src/Develop/DieGildeAddOn/game/gs_FormatStraftatText.c) |
-| `gs_FormatStraftatTextLow` | C source | RELOC | GOLDTL `0x004f51d0` | [`gs_FormatStraftatTextLow.c`](../../../../src/Develop/DieGildeAddOn/game/gs_FormatStraftatTextLow.c) |
-| `gs_FormatStraftatTextMid` | C source | RELOC | GOLDTL `0x004f5300` | [`gs_FormatStraftatTextMid.c`](../../../../src/Develop/DieGildeAddOn/game/gs_FormatStraftatTextMid.c) |
-| `gs_FormatStraftatTextHigh` | C source | RELOC | GOLDTL `0x004f53a0` | [`gs_FormatStraftatTextHigh.c`](../../../../src/Develop/DieGildeAddOn/game/gs_FormatStraftatTextHigh.c) |
+| `gs_FormatStraftatText` | C source | RELOC | GOLDTL `0x004f56b0` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
+| `gs_FormatStraftatTextLow` | C source | RELOC | GOLDTL `0x004f51d0` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
+| `gs_FormatStraftatTextMid` | C source | RELOC | GOLDTL `0x004f5300` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
+| `gs_FormatStraftatTextHigh` | C source | RELOC | GOLDTL `0x004f53a0` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
 
 ## Notes
 

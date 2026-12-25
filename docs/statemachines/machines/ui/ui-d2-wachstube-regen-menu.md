@@ -64,7 +64,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunWachstubeRegenMenu` | C source | RELOC | GOLDTL `0x005ae600` | [`d2_RunWachstubeRegenMenu.c`](../../../../src/Develop/Units/d2.v1/d2_RunWachstubeRegenMenu.c) |
+| `d2_RunWachstubeRegenMenu` | C source | RELOC | GOLDTL `0x005ae600` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Notes
 

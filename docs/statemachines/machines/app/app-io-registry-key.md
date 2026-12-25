@@ -66,8 +66,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `io_OpenRegistryKey` | C source | RELOC | GOLDTL `0x004112b0` | [`io_OpenRegistryKey.c`](../../../../src/Develop/DieGildeAddOn/game/io_OpenRegistryKey.c) |
-| `io_CloseRegistryKey` | C source | RELOC | GOLDTL `0x00411340` | [`io_CloseRegistryKey.c`](../../../../src/Develop/DieGildeAddOn/game/io_CloseRegistryKey.c) |
+| `io_OpenRegistryKey` | C source | RELOC | GOLDTL `0x004112b0` | [`config.c`](../../../../src/Develop/Units/config/config.c) |
+| `io_CloseRegistryKey` | C source | RELOC | GOLDTL `0x00411340` | [`config.c`](../../../../src/Develop/Units/config/config.c) |
 
 ## Notes
 

@@ -66,9 +66,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `anm_QueueAnimalModel` | C source | RELOC | GOLDTL `0x004bcab0` | [`anm_animal_queue.c`](../../../../src/Develop/DieGildeAddOn/game/anm_animal_queue.c) |
-| `anm_SpawnQueuedAnimals` | C source | RELOC | GOLDTL `0x004bcae0` | [`anm_animal_queue.c`](../../../../src/Develop/DieGildeAddOn/game/anm_animal_queue.c) |
-| `anm_QueueDefaultAnimalModels` | C source | RELOC | GOLDTL `0x004bcb20` | [`anm_animal_queue.c`](../../../../src/Develop/DieGildeAddOn/game/anm_animal_queue.c) |
+| `anm_QueueAnimalModel` | C source | RELOC | GOLDTL `0x004bcab0` | [`animals.c`](../../../../src/Develop/DieGildeAddOn/auxillary/animals.c) |
+| `anm_SpawnQueuedAnimals` | C source | RELOC | GOLDTL `0x004bcae0` | [`animals.c`](../../../../src/Develop/DieGildeAddOn/auxillary/animals.c) |
+| `anm_QueueDefaultAnimalModels` | C source | RELOC | GOLDTL `0x004bcb20` | [`animals.c`](../../../../src/Develop/DieGildeAddOn/auxillary/animals.c) |
 
 ## Notes
 

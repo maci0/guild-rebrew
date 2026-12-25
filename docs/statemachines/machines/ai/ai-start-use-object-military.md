@@ -102,7 +102,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartUseObjectMilitary` | C source | RELOC | GOLDTL `0x00499dc0` | [`ai_StartUseObjectMilitary.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartUseObjectMilitary.c) |
+| `ai_StartUseObjectMilitary` | C source | RELOC | GOLDTL `0x00499dc0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 

@@ -71,7 +71,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_UpdateAmbientAudio` | C source | RELOC | GOLDTL `0x004c16c0` | [`gm_UpdateAmbientAudio.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateAmbientAudio.c) |
+| `gm_UpdateAmbientAudio` | C source | RELOC | GOLDTL `0x004c16c0` | [`sound_control.c`](../../../../src/Develop/DieGildeAddOn/game/sound_control.c) |
 
 ## Notes
 

@@ -78,8 +78,8 @@ stateDiagram-v2
 | 4 | Sermon object state? | automatic | `has_target` | 2 Target chosen | A sermon against a person is already planned. |  | `gm_LookupEntityRecordById` | `d2_RunChurchSermonDialog:66` |
 | 5 | Sermon object state? | automatic |  | 1 Prepared, no target | A sermon is prepared but has no target. |  |  | `d2_RunChurchSermonDialog:70` |
 | 6 | 0 Not prepared | click-prepare | `not_blocked` | 1 Prepared, no target | Costs 1 action point and writes 1 to object byte +0x22. Waits for the command with main_RunFrameLoop(0, 0x677c7). |  | `d2_CheckActionBlocker` `gm_ModifyHealth` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` | `d2_RunChurchSermonDialog:178` |
-| 7 | 1 Prepared, no target | click-choose | `!busy && target_picked` | 2 Target chosen | Picker filter type 0x400 with prompt 0x19a2. Writes the target id to +0x1e and two random values below 8 to +0x1c and +0x1d. |  | `d2_OpenTargetPicker` `gm_RandomMod` `cm_RequestChangeAttribute` | `d2_RunChurchSermonDialog:200` |
-| 8 | 2 Target chosen | click-withdraw | `!busy` | 1 Prepared, no target | The player withdraws the target, so the sermon stays prepared but is aimed at nobody. Writes -1 to +0x1e, +0x1c and +0x1d. |  | `cm_RequestChangeAttribute` | `d2_RunChurchSermonDialog:232` |
+| 7 | 1 Prepared, no target | click-choose | `!busy && target_picked` | 2 Target chosen | Picker filter type 0x400 with prompt 0x19a2. Writes the target id to +0x1e and two random values below 8 to +0x1c and +0x1d. |  | `d2_OpenTargetPicker` `gm_RandomMod` `cm_RequestChangeAttribute` | `d2_RunChurchSermonDialog:201` |
+| 8 | 2 Target chosen | click-withdraw | `!busy` | 1 Prepared, no target | The player withdraws the target, so the sermon stays prepared but is aimed at nobody. Writes -1 to +0x1e, +0x1c and +0x1d. |  | `cm_RequestChangeAttribute` | `d2_RunChurchSermonDialog:236` |
 | 9 | 0 Not prepared | tick | `!object_ok` | 3 Object lost | The sermon or the church was lost while the dialog was open. |  |  | `d2_RunChurchSermonDialog:85` |
 | 10 | 1 Prepared, no target | tick | `!object_ok` | 3 Object lost | The sermon or the church was lost while the dialog was open. |  |  | `d2_RunChurchSermonDialog:85` |
 | 11 | 2 Target chosen | tick | `!object_ok` | 3 Object lost | The sermon or the church was lost while the dialog was open. |  |  | `d2_RunChurchSermonDialog:85` |
@@ -89,7 +89,7 @@ stateDiagram-v2
 | 15 | 1 Prepared, no target | tick | `has_target` | 2 Target chosen | The object now shows a target. |  |  | `d2_RunChurchSermonDialog:96` |
 | 16 | 0 Not prepared | tick | `prepared` | 1 Prepared, no target | d2_RunChurchSermonDialog:99 applies when the target id is set but does not resolve. With an unset target the refresh leaves the state unchanged. |  |  | `d2_RunChurchSermonDialog:99` |
 | 17 | 3 Object lost | automatic |  | Closed | The dialog closes itself because there is nothing left to plan. |  |  | `d2_RunChurchSermonDialog:173` |
-| 18 | any state | click-cancel |  | Closed | The player presses the cancel button. |  |  | `d2_RunChurchSermonDialog:247` |
+| 18 | any state | click-cancel |  | Closed | The player presses the cancel button. |  |  | `d2_RunChurchSermonDialog:254` |
 | 19 | any state | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  |  | `d2_RunChurchSermonDialog:173` |
 
 ## Events
@@ -120,7 +120,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunChurchSermonDialog` | C source | RELOC | GOLDTL `0x005ac2d0` | [`d2_RunChurchSermonDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunChurchSermonDialog.c) |
+| `d2_RunChurchSermonDialog` | C source | RELOC | GOLDTL `0x005ac2d0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Notes
 

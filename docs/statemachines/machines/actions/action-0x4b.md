@@ -57,7 +57,7 @@ stateDiagram-v2
 | 0 | Not created | create | `replica` | 0 Waiting | This peer only mirrors the action. It announces nothing and waits for the driving peer. |  |  | `he_StartAction0x4b:8` |
 | 1 | Not created | create | `flag2 && !(a_found && b_found)` | -1 Cancelled | One of the two characters does not exist, so the action is called off before anything is announced. |  | `gm_AddTime` `gm_LookupEntityRecordById` `cm_SendSetHE` | `he_StartAction0x4b:16` |
 | 2 | Not created | create | `flag2` | 0 Waiting | The affected character, if it belongs to a player (entity_state 6 or 7), is told who acts against it and until when: due_time = now + 24 hours, message 0x1d64 (icon 0x5fb), cm_SendSetHE(0). | `announced = b_player` | `gm_AddTime` `gm_LookupEntityRecordById` `io_FormatTextBuffer` `he_PostEntityMessage` `cm_SendSetHE` | `he_StartAction0x4b:21` |
-| 3 | Not created | create |  | 0 Waiting | The action is scheduled 24 hours ahead without an announcement from this peer. |  | `gm_AddTime` `cm_SendSetHE` | `he_StartAction0x4b:26` |
+| 3 | Not created | create |  | 0 Waiting | The action is scheduled 24 hours ahead without an announcement from this peer. |  | `gm_AddTime` `cm_SendSetHE` | `he_StartAction0x4b:27` |
 | 4 | any state | cancel |  | -2 Owner invalid | The owning character no longer exists or has died, so the framework calls the action off before the handler runs. |  |  | `he_CancelInvalidBuildingAction:41` |
 | 5 | 0 Waiting | tick | `!cmd_done` | 0 Waiting | Waits for the pending command. |  |  | `he_HandleAction0x4b:3` |
 | 6 | 0 Waiting | tick | `flag2` | -1 Cancelled | The 24 hours are over. The action ends and is removed 2 minutes later (cm_SendSetHE(-1)). What else happens at that time is not in this handler. |  | `gm_AddTime` `cm_SendSetHE` | `he_HandleAction0x4b:10` |
@@ -91,9 +91,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_StartAction0x4b` | C source | RELOC | GOLDTL `0x005502d0` | [`he_StartAction0x4b.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartAction0x4b.c) |
-| `he_HandleAction0x4b` | C source | RELOC | GOLDTL `0x005503f0` | [`he_HandleAction0x4b.c`](../../../../src/Develop/DieGildeAddOn/game/he_HandleAction0x4b.c) |
-| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he_CancelInvalidBuildingAction.c`](../../../../src/Develop/DieGildeAddOn/game/he_CancelInvalidBuildingAction.c) |
+| `he_StartAction0x4b` | C source | RELOC | GOLDTL `0x005502d0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_HandleAction0x4b` | C source | RELOC | GOLDTL `0x005503f0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 
 ## Notes
 

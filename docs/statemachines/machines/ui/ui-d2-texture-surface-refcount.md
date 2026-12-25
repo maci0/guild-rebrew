@@ -66,8 +66,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_AppendShapeNode` | C source | EXACT | GOLDTL `0x0047ac20` | [`d2_AppendShapeNode.c`](../../../../src/Develop/Units/d2.v1/d2_AppendShapeNode.c) |
-| `d2_ReleaseSurfaceGroup` | C source | RELOC | GOLDTL `0x0047ac60` | [`d2_ReleaseSurfaceGroup.c`](../../../../src/Develop/Units/d2.v1/d2_ReleaseSurfaceGroup.c) |
+| `d2_AppendShapeNode` | C source | EXACT | GOLDTL `0x0047ac20` | [`shp_surface.c`](../../../../src/Develop/Units/d2.v1/shp_surface.c) |
+| `d2_ReleaseSurfaceGroup` | C source | RELOC | GOLDTL `0x0047ac60` | [`shp_surface.c`](../../../../src/Develop/Units/d2.v1/shp_surface.c) |
 
 ## Notes
 

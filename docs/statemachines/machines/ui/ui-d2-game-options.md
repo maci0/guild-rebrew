@@ -73,7 +73,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_ShowGameOptions` | C source | RELOC | GOLDTL `0x005e3520` | [`d2_ShowGameOptions.c`](../../../../src/Develop/Units/d2.v1/d2_ShowGameOptions.c) |
+| `d2_ShowGameOptions` | C source | RELOC | GOLDTL `0x005e3520` | [`options.c`](../../../../src/Develop/DieGildeAddOn/windows/options.c) |
 
 ## Notes
 

@@ -82,7 +82,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunActiveHistoryMissionDialog` | C source | RELOC | GOLDTL `0x004b5b40` | [`d2_RunActiveHistoryMissionDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunActiveHistoryMissionDialog.c) |
+| `d2_RunActiveHistoryMissionDialog` | C source | RELOC | GOLDTL `0x004b5b40` | [`gm_mission.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_mission.c) |
 
 ## Notes
 

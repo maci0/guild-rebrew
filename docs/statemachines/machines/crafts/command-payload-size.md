@@ -263,8 +263,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ahm_GetCommandPayloadSize` | C source | RELOC | GOLDTL `0x004c3a50` | [`ahm_GetCommandPayloadSize.c`](../../../../src/Develop/DieGildeAddOn/command/ahm_GetCommandPayloadSize.c) |
-| `ahm_GetCommandPayloadSize` | C source | RELOC | SERVER `0x1000c710` | [`ahm_GetCommandPayloadSize.c`](../../../../src/Develop/DieGildeAddOn/command/ahm_GetCommandPayloadSize.c) |
+| `ahm_GetCommandPayloadSize` | C source | RELOC | GOLDTL `0x004c3a50` | [`comlen.c`](../../../../src/Develop/DieGildeAddOn/command/comlen.c) |
+| `ahm_GetCommandPayloadSize` | C source | RELOC | SERVER `0x1000c710` | [`comlen.c`](../../../../src/Develop/DieGildeAddOn/command/comlen.c) |
 | `CM_COMMAND_ID` | C source | UNKNOWN |  | [`command_ids.h`](../../../../src/Develop/DieGildeAddOn/command/command_ids.h) |
 
 ## Notes

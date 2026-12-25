@@ -81,7 +81,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunSchmiedeInteriorHud` | C source | RELOC | GOLDTL `0x0059c800` | [`d2_RunSchmiedeInteriorHud.c`](../../../../src/Develop/Units/d2.v1/d2_RunSchmiedeInteriorHud.c) |
+| `d2_RunSchmiedeInteriorHud` | C source | RELOC | GOLDTL `0x0059c800` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Notes
 

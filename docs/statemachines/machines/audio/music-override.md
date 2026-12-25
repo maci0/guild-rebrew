@@ -77,9 +77,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `msx_OverrideMusicTrack` | C source | RELOC | GOLDTL `0x004c2c50` | [`msx_OverrideMusicTrack.c`](../../../../src/Develop/DieGildeAddOn/game/msx_OverrideMusicTrack.c) |
-| `msx_RestoreMusicVolume` | C source | RELOC | GOLDTL `0x004c2d50` | [`msx_RestoreMusicVolume.c`](../../../../src/Develop/DieGildeAddOn/game/msx_RestoreMusicVolume.c) |
-| `msx_PlayOrFadeTrack` | C source | RELOC | GOLDTL `0x004c2ce0` | [`msx_PlayOrFadeTrack.c`](../../../../src/Develop/DieGildeAddOn/game/msx_PlayOrFadeTrack.c) |
+| `msx_OverrideMusicTrack` | C source | RELOC | GOLDTL `0x004c2c50` | [`sound_control.c`](../../../../src/Develop/DieGildeAddOn/game/sound_control.c) |
+| `msx_RestoreMusicVolume` | C source | RELOC | GOLDTL `0x004c2d50` | [`sound_control.c`](../../../../src/Develop/DieGildeAddOn/game/sound_control.c) |
+| `msx_PlayOrFadeTrack` | C source | RELOC | GOLDTL `0x004c2ce0` | [`sound_control.c`](../../../../src/Develop/DieGildeAddOn/game/sound_control.c) |
 
 ## Notes
 

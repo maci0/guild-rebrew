@@ -97,26 +97,26 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_HandleAbbittePrivilege` | C source | RELOC | GOLDTL `0x004f98e0` | [`gm_HandleAbbittePrivilege.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleAbbittePrivilege.c) |
-| `gm_HandleAbsetzenPrivilege` | C source | RELOC | GOLDTL `0x004f8020` | [`gm_HandleAbsetzenPrivilege.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleAbsetzenPrivilege.c) |
-| `gm_HandleBaumeisterPrivilege` | C source | RELOC | GOLDTL `0x004f9050` | [`gm_HandleBaumeisterPrivilege.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleBaumeisterPrivilege.c) |
-| `gm_HandleBecircenPrivilege` | C source | RELOC | GOLDTL `0x004f8aa0` | [`gm_HandleBecircenPrivilege.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleBecircenPrivilege.c) |
-| `gm_HandleBuergermeisterPrivilege` | C source | RELOC | GOLDTL `0x004f9120` | [`gm_HandleBuergermeisterPrivilege.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleBuergermeisterPrivilege.c) |
-| `gm_HandleChooseProfessionCommand` | C source | RELOC | GOLDTL `0x004f73e0` | [`gm_HandleChooseProfessionCommand.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleChooseProfessionCommand.c) |
-| `gm_HandleDrainTargetApPrivilege` | C source | RELOC | GOLDTL `0x004f94e0` | [`gm_HandleDrainTargetApPrivilege.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleDrainTargetApPrivilege.c) |
-| `gm_HandleDuelChallengeCommand` | C source | RELOC | GOLDTL `0x004f7740` | [`gm_HandleDuelChallengeCommand.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleDuelChallengeCommand.c) |
-| `gm_HandleFriedenStiftenPrivilege` | C source | RELOC | GOLDTL `0x004f97f0` | [`gm_HandleFriedenStiftenPrivilege.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleFriedenStiftenPrivilege.c) |
-| `gm_HandleGegenspionagePrivilege` | C source | RELOC | GOLDTL `0x004f8bb0` | [`gm_HandleGegenspionagePrivilege.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleGegenspionagePrivilege.c) |
-| `gm_HandleHighRolePrivilege` | C source | RELOC | GOLDTL `0x004fa2e0` | [`gm_HandleHighRolePrivilege.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleHighRolePrivilege.c) |
-| `gm_HandleImperialRankPrivilege` | C source | RELOC | GOLDTL `0x004f88d0` | [`gm_HandleImperialRankPrivilege.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleImperialRankPrivilege.c) |
-| `gm_HandleIntimidationPrivilege` | C source | RELOC | GOLDTL `0x004f76d0` | [`gm_HandleIntimidationPrivilege.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleIntimidationPrivilege.c) |
-| `gm_HandleKerkermeisterPrivilege` | C source | RELOC | GOLDTL `0x004f8cc0` | [`gm_HandleKerkermeisterPrivilege.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleKerkermeisterPrivilege.c) |
-| `gm_HandleKerkermeisterSecondaryPrivilege` | C source | RELOC | GOLDTL `0x004f8d90` | [`gm_HandleKerkermeisterSecondaryPrivilege.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleKerkermeisterSecondaryPrivilege.c) |
-| `gm_HandleLoanCapRank6Privilege` | C source | RELOC | GOLDTL `0x004f7cd0` | [`gm_HandleLoanCapRank6Privilege.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleLoanCapRank6Privilege.c) |
-| `gm_DispatchBekehrenAction` | C source | RELOC | GOLDTL `0x004f96f0` | [`gm_DispatchBekehrenAction.c`](../../../../src/Develop/DieGildeAddOn/game/gm_DispatchBekehrenAction.c) |
-| `gm_DispatchCourtTrialAction` | C source | RELOC | GOLDTL `0x004f99d0` | [`gm_DispatchCourtTrialAction.c`](../../../../src/Develop/DieGildeAddOn/game/gm_DispatchCourtTrialAction.c) |
-| `gm_DispatchVerhoerAction` | C source | RELOC | GOLDTL `0x004f9f70` | [`gm_DispatchVerhoerAction.c`](../../../../src/Develop/DieGildeAddOn/game/gm_DispatchVerhoerAction.c) |
-| `gm_HandleCourtshipCommand` | native disassembly | RELOC | GOLDTL `0x004f7210` | [`gm_HandleCourtshipCommand.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleCourtshipCommand.c) |
+| `gm_HandleAbbittePrivilege` | C source | RELOC | GOLDTL `0x004f98e0` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `gm_HandleAbsetzenPrivilege` | C source | RELOC | GOLDTL `0x004f8020` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `gm_HandleBaumeisterPrivilege` | C source | RELOC | GOLDTL `0x004f9050` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `gm_HandleBecircenPrivilege` | C source | RELOC | GOLDTL `0x004f8aa0` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `gm_HandleBuergermeisterPrivilege` | C source | RELOC | GOLDTL `0x004f9120` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `gm_HandleChooseProfessionCommand` | C source | RELOC | GOLDTL `0x004f73e0` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `gm_HandleDrainTargetApPrivilege` | C source | RELOC | GOLDTL `0x004f94e0` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `gm_HandleDuelChallengeCommand` | C source | RELOC | GOLDTL `0x004f7740` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `gm_HandleFriedenStiftenPrivilege` | C source | RELOC | GOLDTL `0x004f97f0` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `gm_HandleGegenspionagePrivilege` | C source | RELOC | GOLDTL `0x004f8bb0` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `gm_HandleHighRolePrivilege` | C source | RELOC | GOLDTL `0x004fa2e0` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `gm_HandleImperialRankPrivilege` | C source | RELOC | GOLDTL `0x004f88d0` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `gm_HandleIntimidationPrivilege` | C source | RELOC | GOLDTL `0x004f76d0` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `gm_HandleKerkermeisterPrivilege` | C source | RELOC | GOLDTL `0x004f8cc0` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `gm_HandleKerkermeisterSecondaryPrivilege` | C source | RELOC | GOLDTL `0x004f8d90` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `gm_HandleLoanCapRank6Privilege` | C source | RELOC | GOLDTL `0x004f7cd0` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `gm_DispatchBekehrenAction` | C source | RELOC | GOLDTL `0x004f96f0` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `gm_DispatchCourtTrialAction` | C source | RELOC | GOLDTL `0x004f99d0` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `gm_DispatchVerhoerAction` | C source | RELOC | GOLDTL `0x004f9f70` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `gm_HandleCourtshipCommand` | native disassembly | RELOC | GOLDTL `0x004f7210` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
 
 ## Sub-machines
 

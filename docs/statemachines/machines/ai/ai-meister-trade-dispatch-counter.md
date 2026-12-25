@@ -71,8 +71,8 @@ stateDiagram-v2
 | `ai_MeisterTradeAllgemein` | native disassembly | RELOC | GOLDTL `0x0048b220` | [`ai_MeisterTradeAllgemein.c`](../../../../src/Develop/DieGildeAddOn/game/ai_MeisterTradeAllgemein.c) |
 | `ai_MeisterTradeFernEinkauf` | native disassembly | RELOC | GOLDTL `0x0048c5b0` | [`ai_MeisterTradeFernEinkauf.c`](../../../../src/Develop/DieGildeAddOn/game/ai_MeisterTradeFernEinkauf.c) |
 | `ai_RebalanceCityStock` | native disassembly | RELOC | GOLDTL `0x0048cdb0` | [`ai_RebalanceCityStock.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RebalanceCityStock.c) |
-| `he_CountActiveTradeActions` | C source | RELOC | GOLDTL `0x0047d1e0` | [`he_CountActiveTradeActions.c`](../../../../src/Develop/DieGildeAddOn/game/he_CountActiveTradeActions.c) |
-| `ai_GetMaxActiveTradeActions` | C source | RELOC | GOLDTL `0x0047d1b0` | [`ai_GetMaxActiveTradeActions.c`](../../../../src/Develop/DieGildeAddOn/game/ai_GetMaxActiveTradeActions.c) |
+| `he_CountActiveTradeActions` | C source | RELOC | GOLDTL `0x0047d1e0` | [`ai.c`](../../../../src/Develop/DieGildeAddOn/ai/ai.c) |
+| `ai_GetMaxActiveTradeActions` | C source | RELOC | GOLDTL `0x0047d1b0` | [`ai.c`](../../../../src/Develop/DieGildeAddOn/ai/ai.c) |
 | `cm_ExAdvanceGameTick` | C source | RELOC | GOLDTL `0x004c9440` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes

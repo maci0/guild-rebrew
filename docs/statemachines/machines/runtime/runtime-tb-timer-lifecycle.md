@@ -41,8 +41,8 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | No timer event | start | `delay < min_period` | No timer event | The resolution was already raised to min_period + 5. | `ret = 0` | `timeGetDevCaps` `timeBeginPeriod` | `tb_StartTimer:5` |
-| 1 | No timer event | start | `!set_event_ok` | No timer event | Windows refused to create the timer event. The game would run without a clock. | `ret = 0` | `timeGetDevCaps` `timeBeginPeriod` `timeSetEvent` | `tb_StartTimer:16` |
-| 2 | No timer event | start |  | Timer event armed | The game clock starts and the random numbers get a new start value. Stores delay and the one-shot flag, arms the event with resolution min_period + 5 and type 0 (one-shot) or 1 (periodic), then calls srand(timeGetTime()). | `ret = 1` | `timeGetDevCaps` `timeBeginPeriod` `timeSetEvent` `timeGetTime` `srand` | `tb_StartTimer:11` |
+| 1 | No timer event | start | `!set_event_ok` | No timer event | Windows refused to create the timer event. The game would run without a clock. | `ret = 0` | `timeGetDevCaps` `timeBeginPeriod` `timeSetEvent` | `tb_StartTimer:18` |
+| 2 | No timer event | start |  | Timer event armed | The game clock starts and the random numbers get a new start value. Stores delay and the one-shot flag, arms the event with resolution min_period + 5 and type 0 (one-shot) or 1 (periodic), then calls srand(timeGetTime()). | `ret = 1` | `timeGetDevCaps` `timeBeginPeriod` `timeSetEvent` `timeGetTime` `srand` | `tb_StartTimer:12` |
 | 3 | Timer event armed | shutdown | `kill_ok` | No timer event | The id is overwritten with the 0 result of timeKillEvent. |  | `timeKillEvent` `timeEndPeriod` | `tb_ShutdownTimer:8` |
 | 4 | Timer event armed | shutdown |  | Timer event armed | timeKillEvent failed. The id is kept and timeEndPeriod still runs. |  | `timeKillEvent` `timeEndPeriod` | `tb_ShutdownTimer:11` |
 | 5 | No timer event | shutdown |  | No timer event | Shutdown without a running clock only restores the Windows timer resolution. |  | `timeEndPeriod` | `tb_ShutdownTimer:11` |
@@ -69,8 +69,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `tb_StartTimer` | C source | RELOC | GOLDTL `0x0042dde0` | [`tb_StartTimer.c`](../../../../src/Develop/Unassigned/tb_StartTimer.c) |
-| `tb_ShutdownTimer` | C source | RELOC | GOLDTL `0x0042de60` | [`tb_ShutdownTimer.c`](../../../../src/Develop/Unassigned/tb_ShutdownTimer.c) |
+| `tb_StartTimer` | C source | RELOC | GOLDTL `0x0042dde0` | [`timer.c`](../../../../src/Develop/Units/timer/timer.c) |
+| `tb_ShutdownTimer` | C source | RELOC | GOLDTL `0x0042de60` | [`timer.c`](../../../../src/Develop/Units/timer/timer.c) |
 
 ## Sub-machines
 

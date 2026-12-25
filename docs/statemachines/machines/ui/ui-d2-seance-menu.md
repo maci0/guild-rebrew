@@ -78,7 +78,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunSeanceMenu` | C source | RELOC | GOLDTL `0x0058edc0` | [`d2_RunSeanceMenu.c`](../../../../src/Develop/Units/d2.v1/d2_RunSeanceMenu.c) |
+| `d2_RunSeanceMenu` | C source | RELOC | GOLDTL `0x0058edc0` | [`friedhof.c`](../../../../src/Develop/DieGildeAddOn/windows/friedhof.c) |
 
 ## Notes
 

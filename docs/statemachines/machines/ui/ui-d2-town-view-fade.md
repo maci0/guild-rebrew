@@ -73,8 +73,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_EnterMenuScreen` | C source | RELOC | GOLD `0x005d70f0` | [`d2_EnterMenuScreen.c`](../../../../src/Develop/Units/d2.v1/d2_EnterMenuScreen.c) |
-| `d2_RestoreHudAfterPause` | C source | RELOC | GOLD `0x005d71d0` | [`d2_RestoreHudAfterPause.c`](../../../../src/Develop/Units/d2.v1/d2_RestoreHudAfterPause.c) |
+| `d2_EnterMenuScreen` | C source | RELOC | GOLD `0x005d70f0` | [`options.c`](../../../../src/Develop/DieGildeAddOn/windows/options.c) |
+| `d2_RestoreHudAfterPause` | C source | RELOC | GOLD `0x005d71d0` | [`options.c`](../../../../src/Develop/DieGildeAddOn/windows/options.c) |
 
 ## Notes
 

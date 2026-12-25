@@ -89,12 +89,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_InitCardGame` | C source | RELOC | GOLDTL `0x004a6bb0` | [`gm_InitCardGame.c`](../../../../src/Develop/DieGildeAddOn/game/gm_InitCardGame.c) |
-| `gm_ResetCardGameRound` | C source | RELOC | GOLDTL `0x004a6ea0` | [`gm_ResetCardGameRound.c`](../../../../src/Develop/DieGildeAddOn/game/gm_ResetCardGameRound.c) |
-| `gm_CollectCardGameAnte` | C source | RELOC | GOLDTL `0x004a8770` | [`gm_card_game_settlement.c`](../../../../src/Develop/DieGildeAddOn/game/gm_card_game_settlement.c) |
-| `gm_SettleCardGameRound` | C source | RELOC | GOLDTL `0x004a87b0` | [`gm_card_game_settlement.c`](../../../../src/Develop/DieGildeAddOn/game/gm_card_game_settlement.c) |
-| `gm_StepCardGameRound` | C source | RELOC | GOLDTL `0x004a6f50` | [`gm_StepCardGameRound.c`](../../../../src/Develop/DieGildeAddOn/game/gm_StepCardGameRound.c) |
-| `gm_ResolveCardGameWinner` | native disassembly | RELOC | GOLDTL `0x004a82b0` | [`gm_ResolveCardGameWinner.c`](../../../../src/Develop/DieGildeAddOn/game/gm_ResolveCardGameWinner.c) |
+| `gm_InitCardGame` | C source | RELOC | GOLDTL `0x004a6bb0` | [`ai_kartenspiel.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_kartenspiel.c) |
+| `gm_ResetCardGameRound` | C source | RELOC | GOLDTL `0x004a6ea0` | [`ai_kartenspiel.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_kartenspiel.c) |
+| `gm_CollectCardGameAnte` | C source | RELOC | GOLDTL `0x004a8770` | [`ai_kartenspiel.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_kartenspiel.c) |
+| `gm_SettleCardGameRound` | C source | RELOC | GOLDTL `0x004a87b0` | [`ai_kartenspiel.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_kartenspiel.c) |
+| `gm_StepCardGameRound` | C source | RELOC | GOLDTL `0x004a6f50` | [`ai_kartenspiel.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_kartenspiel.c) |
+| `gm_ResolveCardGameWinner` | native disassembly | RELOC | GOLDTL `0x004a82b0` | [`ai_kartenspiel.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_kartenspiel.c) |
 
 ## Sub-machines
 

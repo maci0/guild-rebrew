@@ -84,7 +84,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunBeweiseFaelschenDialog` | C source | RELOC | GOLDTL `0x00589d00` | [`d2_RunBeweiseFaelschenDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunBeweiseFaelschenDialog.c) |
+| `d2_RunBeweiseFaelschenDialog` | C source | RELOC | GOLDTL `0x00589d00` | [`domizil.c`](../../../../src/Develop/DieGildeAddOn/windows/domizil.c) |
 
 ## Notes
 

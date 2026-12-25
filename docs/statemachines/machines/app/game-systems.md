@@ -176,22 +176,22 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `WinMain` | native disassembly | RELOC | GOLDTL `0x00544c50` | [`WinMain.c`](../../../../src/Develop/DieGildeAddOn/game/WinMain.c) |
-| `d2_UpdateActionPopupFocus` | C source | RELOC | GOLDTL `0x00545aa0` | [`d2_UpdateActionPopupFocus.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateActionPopupFocus.c) |
+| `d2_UpdateActionPopupFocus` | C source | RELOC | GOLDTL `0x00545aa0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 | `cm_StepCommandQueue` | C source | RELOC | GOLDTL `0x00535960` | [`cm_StepCommandQueue.c`](../../../../src/Develop/DieGildeAddOn/command/cm_StepCommandQueue.c) |
-| `gm_UpdateAmbientAnimals` | C source | RELOC | GOLDTL `0x004bbd70` | [`gm_UpdateAmbientAnimals.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateAmbientAnimals.c) |
+| `gm_UpdateAmbientAnimals` | C source | RELOC | GOLDTL `0x004bbd70` | [`animals.c`](../../../../src/Develop/DieGildeAddOn/auxillary/animals.c) |
 | `gm_AddTime` | C source | EXACT | GOLDTL `0x00500bb0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `he_CreateEventFromRequest` | C source | RELOC | GOLDTL `0x00545fe0` | [`he_CreateEventFromRequest.c`](../../../../src/Develop/DieGildeAddOn/game/he_CreateEventFromRequest.c) |
+| `he_CreateEventFromRequest` | C source | RELOC | GOLDTL `0x00545fe0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 | `ai_MeisterTrade` | native disassembly | RELOC | GOLDTL `0x00489a70` | [`ai_MeisterTrade.c`](../../../../src/Develop/DieGildeAddOn/game/ai_MeisterTrade.c) |
 | `ob_HandleBepflanzung` | C source | RELOC | GOLDTL `0x005c5310` | [`ob_HandleBepflanzung.c`](../../../../src/Develop/DieGildeAddOn/game/ob_HandleBepflanzung.c) |
-| `gs_RemoveStraftat` | C source | RELOC | GOLDTL `0x004f5940` | [`gs_RemoveStraftat.c`](../../../../src/Develop/DieGildeAddOn/game/gs_RemoveStraftat.c) |
+| `gs_RemoveStraftat` | C source | RELOC | GOLDTL `0x004f5940` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
 | `evt_InitScriptEngine` | native disassembly | RELOC | GOLDTL `0x00429920` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
 | `cut_RunAuction` | native disassembly | RELOC | GOLDTL `0x004e33a0` | [`cut_RunAuction.c`](../../../../src/Develop/DieGildeAddOn/game/cut_RunAuction.c) |
 | `ahm_ExAllocAlchemist` | C source | RELOC | SERVER `0x1000bdf0` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
-| `plt_SetPlantMapSlot` | C source | RELOC | GOLDTL `0x004bcda0` | [`plt_SetPlantMapSlot.c`](../../../../src/Develop/DieGildeAddOn/auxillary/plt_SetPlantMapSlot.c) |
-| `msx_StopOutdoorTrackOnSeason` | C source | RELOC | GOLDTL `0x004c2860` | [`msx_StopOutdoorTrackOnSeason.c`](../../../../src/Develop/DieGildeAddOn/game/msx_StopOutdoorTrackOnSeason.c) |
+| `plt_SetPlantMapSlot` | C source | RELOC | GOLDTL `0x004bcda0` | [`plant.c`](../../../../src/Develop/DieGildeAddOn/auxillary/plant.c) |
+| `msx_StopOutdoorTrackOnSeason` | C source | RELOC | GOLDTL `0x004c2860` | [`sound_control.c`](../../../../src/Develop/DieGildeAddOn/game/sound_control.c) |
 | `d3_BeginScenePass` | C source | RELOC | GOLDTL `0x00437160` | [`d3_d3d.c`](../../../../src/Develop/Units/d3/d3_d3d.c) |
-| `ls_LoadNetworkGame` | C source | RELOC | GOLDTL `0x00514a20` | [`ls_LoadNetworkGame.c`](../../../../src/Develop/DieGildeAddOn/loadsave/ls_LoadNetworkGame.c) |
-| `gm_HandleIncitingHatredPrivilege` | C source | RELOC | GOLD `0x004f6f10` | [`gm_HandleIncitingHatredPrivilege.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleIncitingHatredPrivilege.c) |
+| `ls_LoadNetworkGame` | C source | RELOC | GOLDTL `0x00514a20` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
+| `gm_HandleIncitingHatredPrivilege` | C source | RELOC | GOLD `0x004f6f10` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
 | `nt_ConnectTcp` | C source | RELOC | GOLDTL `0x00420db0` | [`net.c`](../../../../src/Develop/Units/net/net.c) |
 | `dd_BeginLines` | C source | RELOC | GOLDTL `0x0041b5b0` | [`d8_vesa.c`](../../../../src/Develop/Units/d8_vesa/d8_vesa.c) |
 

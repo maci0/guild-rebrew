@@ -94,7 +94,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartRepairBuilding` | C source | RELOC | GOLDTL `0x004976e0` | [`ai_StartRepairBuilding.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartRepairBuilding.c) |
+| `ai_StartRepairBuilding` | C source | RELOC | GOLDTL `0x004976e0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 

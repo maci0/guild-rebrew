@@ -87,9 +87,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_StartDuellChallenge` | C source | RELOC | GOLDTL `0x0054ee10` | [`he_StartDuellChallenge.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartDuellChallenge.c) |
-| `he_RunDuellChallenge` | C source | RELOC | GOLDTL `0x0054f0c0` | [`he_RunDuellChallenge.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunDuellChallenge.c) |
-| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he_CancelInvalidBuildingAction.c`](../../../../src/Develop/DieGildeAddOn/game/he_CancelInvalidBuildingAction.c) |
+| `he_StartDuellChallenge` | C source | RELOC | GOLDTL `0x0054ee10` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_RunDuellChallenge` | C source | RELOC | GOLDTL `0x0054f0c0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 
 ## Notes
 

@@ -80,9 +80,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `amt_SpawnHistoricalOfficeHolders` | C source | RELOC | GOLDTL `0x004ad1c0` | [`amt_SpawnHistoricalOfficeHolders.c`](../../../../src/Develop/DieGildeAddOn/game/amt_SpawnHistoricalOfficeHolders.c) |
-| `amt_InitRulerEntity` | C source | RELOC | GOLDTL `0x004adcd0` | [`amt_InitRulerEntity.c`](../../../../src/Develop/DieGildeAddOn/game/amt_InitRulerEntity.c) |
-| `amt_RetireExpiredRulers` | C source | RELOC | GOLDTL `0x004acf60` | [`amt_RetireExpiredRulers.c`](../../../../src/Develop/DieGildeAddOn/game/amt_RetireExpiredRulers.c) |
+| `amt_SpawnHistoricalOfficeHolders` | C source | RELOC | GOLDTL `0x004ad1c0` | [`hst_ruler.c`](../../../../src/Develop/DieGildeAddOn/ai/hst_ruler.c) |
+| `amt_InitRulerEntity` | C source | RELOC | GOLDTL `0x004adcd0` | [`hst_ruler.c`](../../../../src/Develop/DieGildeAddOn/ai/hst_ruler.c) |
+| `amt_RetireExpiredRulers` | C source | RELOC | GOLDTL `0x004acf60` | [`hst_ruler.c`](../../../../src/Develop/DieGildeAddOn/ai/hst_ruler.c) |
 | `amt_SetType26OfficeHolder` | C source | RELOC | GOLDTL `0x004e8700` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_SetOfficeType0x27Handle` | C source | RELOC | GOLDTL `0x004e8730` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `gm_KillSpieler` | C source | RELOC | GOLDTL `0x00506ab0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |

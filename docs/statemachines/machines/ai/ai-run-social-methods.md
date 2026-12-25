@@ -86,12 +86,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_RunDrohen` | C source | RELOC | GOLDTL `0x0049ca60` | [`ai_RunDrohen.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RunDrohen.c) |
-| `ai_RunPamphlete` | C source | RELOC | GOLDTL `0x0049ccb0` | [`ai_RunPamphlete.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RunPamphlete.c) |
-| `ai_RunAnschwaerzen` | C source | RELOC | GOLDTL `0x0049ce90` | [`ai_RunAnschwaerzen.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RunAnschwaerzen.c) |
-| `ai_RunBeleidigen` | C source | RELOC | GOLDTL `0x0049d010` | [`ai_RunBeleidigen.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RunBeleidigen.c) |
-| `ai_RunErpressen` | C source | RELOC | GOLDTL `0x0049d160` | [`ai_RunErpressen.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RunErpressen.c) |
-| `ai_RunUseAmt` | C source | RELOC | GOLDTL `0x0049c7e0` | [`ai_RunUseAmt.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RunUseAmt.c) |
+| `ai_RunDrohen` | C source | RELOC | GOLDTL `0x0049ca60` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `ai_RunPamphlete` | C source | RELOC | GOLDTL `0x0049ccb0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `ai_RunAnschwaerzen` | C source | RELOC | GOLDTL `0x0049ce90` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `ai_RunBeleidigen` | C source | RELOC | GOLDTL `0x0049d010` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `ai_RunErpressen` | C source | RELOC | GOLDTL `0x0049d160` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `ai_RunUseAmt` | C source | RELOC | GOLDTL `0x0049c7e0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Sub-machines
 

@@ -82,7 +82,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_RunUseTrank` | C source | RELOC | GOLDTL `0x0049be10` | [`ai_RunUseTrank.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RunUseTrank.c) |
+| `ai_RunUseTrank` | C source | RELOC | GOLDTL `0x0049be10` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 

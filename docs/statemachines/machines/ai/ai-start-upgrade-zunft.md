@@ -74,26 +74,26 @@ stateDiagram-v2
 | 0 | Not evaluated | start |  | Top-level call with empty request? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartUpgradeZunft:1` |
 | 1 | Rejected (returns 0) | start |  | Top-level call with empty request? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartUpgradeZunft:1` |
 | 2 | Selected (returns 0x39 or sub-method id) | start |  | Top-level call with empty request? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartUpgradeZunft:1` |
-| 3 | Top-level call with empty request? | automatic | `item_id != 0 \|\| order1_kind != 0 \|\| container_id != 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartUpgradeZunft:19` |
-| 4 | Top-level call with empty request? | automatic |  | Guild house found? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartUpgradeZunft:19` |
-| 5 | Guild house found? | automatic | `!hall_found` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_StartFilteredEntitySearch` | `ai_StartUpgradeZunft:39` |
-| 6 | Guild house found? | automatic |  | Repair needed? | This test is passed and the evaluation moves on to the next question. |  | `gm_QueryEntities` `gm_SumQueryEntryValues` | `ai_StartUpgradeZunft:42` |
-| 7 | Repair needed? | automatic | `needs_repair && repair_ret != 0` | Selected (returns 0x39 or sub-method id) | The repair method accepts the job, paid from the guild fund. | `action = 1`<br>`ret = repair_ret` | `ai_SelectBestMethod` | `ai_StartUpgradeZunft:60` |
-| 8 | Repair needed? | automatic | `needs_repair && repair_cost > funds` | Donate for repair or furnishing? | The guild fund cannot pay the repair, so the master considers donating the amount. | `need = repair_cost` | `gm_CalcBuildingRepairCost` | `ai_StartUpgradeZunft:67` |
-| 9 | Repair needed? | automatic |  | Missing furnishing? | No repair is needed, or it could not be arranged. The master looks at the furnishings. |  | `ai_FindMissingBuildingUpgrade` | `ai_StartUpgradeZunft:87` |
-| 10 | Missing furnishing? | automatic | `!upgrade_found` | Enlarge the guild house? | Nothing is missing, so the master considers enlarging the guild house. |  |  | `ai_StartUpgradeZunft:119` |
-| 11 | Missing furnishing? | automatic | `item_price < funds` | Donate for repair or furnishing? | The code donates when the item price is below the fund value (comparison t >= price at ai_StartUpgradeZunft:108 fails). This is the branch as matched; the intent looks inverted. | `need = item_price` | `gm_GetSeasonPrice` | `ai_StartUpgradeZunft:117` |
-| 12 | Missing furnishing? | automatic | `sub_ret != 0` | Selected (returns 0x39 or sub-method id) | A purchase method takes the request for the missing furnishing. | `action = 2`<br>`ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartUpgradeZunft:109` |
-| 13 | Missing furnishing? | automatic |  | Rejected (returns 0) | No method can buy the furnishing now. | returns `0` |  | `ai_StartUpgradeZunft:111` |
-| 14 | Enlarge the guild house? | automatic | `flags_45` | Rejected (returns 0) | A bit of mask 0x45 is set in the building's state flags at +0x5a (meaning of these bits not established). | returns `0` |  | `ai_StartUpgradeZunft:122` |
-| 15 | Enlarge the guild house? | automatic | `at_max_level` | Rejected (returns 0) | The guild house is already at its largest size. | returns `0` |  | `ai_StartUpgradeZunft:125` |
-| 16 | Enlarge the guild house? | automatic | `extend_price < funds` | Selected (returns 0x39 or sub-method id) | The guild fund covers the extension, so it is ordered. | `action = 3`<br>`ret = 0x39`<br>returns `0x39` | `gm_GetTypeProductValue` | `ai_StartUpgradeZunft:130` |
-| 17 | Enlarge the guild house? | automatic | `treasury < 80000` | Rejected (returns 0) | The master keeps a personal reserve of 80000 and will not donate below it. | returns `0` | `gm_GetSeasonTreasury` | `ai_StartUpgradeZunft:141` |
-| 18 | Enlarge the guild house? | automatic | `(treasury - 80000) / 2 < extend_price + 0x20` | Rejected (returns 0) | Half of what exceeds the reserve does not cover the extension. | returns `0` |  | `ai_StartUpgradeZunft:144` |
-| 19 | Enlarge the guild house? | automatic |  | Selected (returns 0x39 or sub-method id) | The master donates the extension price to the guild fund. | `donation = extend_price + 0x20`<br>`action = 4`<br>`ret = 0x39`<br>returns `0x39` |  | `ai_StartUpgradeZunft:146` |
-| 20 | Donate for repair or furnishing? | automatic | `treasury < 80000` | Rejected (returns 0) | The master's treasury is below his reserve. | returns `0` | `gm_GetSeasonTreasury` | `ai_StartUpgradeZunft:73` |
-| 21 | Donate for repair or furnishing? | automatic | `(treasury - 80000) / 4 < need + 0x20` | Rejected (returns 0) | A quarter of the surplus does not cover the amount. | returns `0` |  | `ai_StartUpgradeZunft:77` |
-| 22 | Donate for repair or furnishing? | automatic |  | Selected (returns 0x39 or sub-method id) | The master donates the missing amount to the guild fund (order {type 1, fund object}, {type 0x12, amount}). | `donation = need + 0x20`<br>`action = 4`<br>`ret = 0x39`<br>returns `0x39` |  | `ai_StartUpgradeZunft:79` |
+| 3 | Top-level call with empty request? | automatic | `item_id != 0 \|\| order1_kind != 0 \|\| container_id != 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartUpgradeZunft:25` |
+| 4 | Top-level call with empty request? | automatic |  | Guild house found? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartUpgradeZunft:25` |
+| 5 | Guild house found? | automatic | `!hall_found` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_StartFilteredEntitySearch` | `ai_StartUpgradeZunft:45` |
+| 6 | Guild house found? | automatic |  | Repair needed? | This test is passed and the evaluation moves on to the next question. |  | `gm_QueryEntities` `gm_SumQueryEntryValues` | `ai_StartUpgradeZunft:49` |
+| 7 | Repair needed? | automatic | `needs_repair && repair_ret != 0` | Selected (returns 0x39 or sub-method id) | The repair method accepts the job, paid from the guild fund. | `action = 1`<br>`ret = repair_ret` | `ai_SelectBestMethod` | `ai_StartUpgradeZunft:67` |
+| 8 | Repair needed? | automatic | `needs_repair && repair_cost > funds` | Donate for repair or furnishing? | The guild fund cannot pay the repair, so the master considers donating the amount. | `need = repair_cost` | `gm_CalcBuildingRepairCost` | `ai_StartUpgradeZunft:74` |
+| 9 | Repair needed? | automatic |  | Missing furnishing? | No repair is needed, or it could not be arranged. The master looks at the furnishings. |  | `ai_FindMissingBuildingUpgrade` | `ai_StartUpgradeZunft:94` |
+| 10 | Missing furnishing? | automatic | `!upgrade_found` | Enlarge the guild house? | Nothing is missing, so the master considers enlarging the guild house. |  |  | `ai_StartUpgradeZunft:126` |
+| 11 | Missing furnishing? | automatic | `item_price < funds` | Donate for repair or furnishing? | The code donates when the item price is below the fund value (comparison t >= price at ai_StartUpgradeZunft:115 fails). This is the branch as matched; the intent looks inverted. | `need = item_price` | `gm_GetSeasonPrice` | `ai_StartUpgradeZunft:124` |
+| 12 | Missing furnishing? | automatic | `sub_ret != 0` | Selected (returns 0x39 or sub-method id) | A purchase method takes the request for the missing furnishing. | `action = 2`<br>`ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartUpgradeZunft:116` |
+| 13 | Missing furnishing? | automatic |  | Rejected (returns 0) | No method can buy the furnishing now. | returns `0` |  | `ai_StartUpgradeZunft:118` |
+| 14 | Enlarge the guild house? | automatic | `flags_45` | Rejected (returns 0) | A bit of mask 0x45 is set in the building's state flags at +0x5a (meaning of these bits not established). | returns `0` |  | `ai_StartUpgradeZunft:129` |
+| 15 | Enlarge the guild house? | automatic | `at_max_level` | Rejected (returns 0) | The guild house is already at its largest size. | returns `0` |  | `ai_StartUpgradeZunft:132` |
+| 16 | Enlarge the guild house? | automatic | `extend_price < funds` | Selected (returns 0x39 or sub-method id) | The guild fund covers the extension, so it is ordered. | `action = 3`<br>`ret = 0x39`<br>returns `0x39` | `gm_GetTypeProductValue` | `ai_StartUpgradeZunft:137` |
+| 17 | Enlarge the guild house? | automatic | `treasury < 80000` | Rejected (returns 0) | The master keeps a personal reserve of 80000 and will not donate below it. | returns `0` | `gm_GetSeasonTreasury` | `ai_StartUpgradeZunft:148` |
+| 18 | Enlarge the guild house? | automatic | `(treasury - 80000) / 2 < extend_price + 0x20` | Rejected (returns 0) | Half of what exceeds the reserve does not cover the extension. | returns `0` |  | `ai_StartUpgradeZunft:151` |
+| 19 | Enlarge the guild house? | automatic |  | Selected (returns 0x39 or sub-method id) | The master donates the extension price to the guild fund. | `donation = extend_price + 0x20`<br>`action = 4`<br>`ret = 0x39`<br>returns `0x39` |  | `ai_StartUpgradeZunft:153` |
+| 20 | Donate for repair or furnishing? | automatic | `treasury < 80000` | Rejected (returns 0) | The master's treasury is below his reserve. | returns `0` | `gm_GetSeasonTreasury` | `ai_StartUpgradeZunft:80` |
+| 21 | Donate for repair or furnishing? | automatic | `(treasury - 80000) / 4 < need + 0x20` | Rejected (returns 0) | A quarter of the surplus does not cover the amount. | returns `0` |  | `ai_StartUpgradeZunft:84` |
+| 22 | Donate for repair or furnishing? | automatic |  | Selected (returns 0x39 or sub-method id) | The master donates the missing amount to the guild fund (order {type 1, fund object}, {type 0x12, amount}). | `donation = need + 0x20`<br>`action = 4`<br>`ret = 0x39`<br>returns `0x39` |  | `ai_StartUpgradeZunft:86` |
 
 ## Events
 
@@ -130,10 +130,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartUpgradeZunft` | C source | RELOC | GOLDTL `0x004a04b0` | [`ai_StartUpgradeZunft.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartUpgradeZunft.c) |
+| `ai_StartUpgradeZunft` | C source | RELOC | GOLDTL `0x004a04b0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 
 - The C body is the evidence used here.
-- The range test at ai_StartUpgradeZunft:24 (guild_type < 0x1e && guild_type > 0x21) can never be true, so any other office code falls into the 0x1a category branch.
+- The range test at ai_StartUpgradeZunft:30 (guild_type < 0x1e && guild_type > 0x21) can never be true, so any other office code falls into the 0x1a category branch.
 - On the donation path reached from the repair branch the d field of order1 is 1; from the furnishing branch it is also 1 (flag).

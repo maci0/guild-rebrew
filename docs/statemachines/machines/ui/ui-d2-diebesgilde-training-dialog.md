@@ -82,7 +82,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunDiebesgildeTraining` | C source | RELOC | GOLDTL `0x005ae4f0` | [`d2_RunDiebesgildeTraining.c`](../../../../src/Develop/Units/d2.v1/d2_RunDiebesgildeTraining.c) |
+| `d2_RunDiebesgildeTraining` | C source | RELOC | GOLDTL `0x005ae4f0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 | `d2_RunDiebesgildeTrainierenDialog` | C source | RELOC | GOLDTL `0x005c7170` | [`d2_RunDiebesgildeTrainierenDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunDiebesgildeTrainierenDialog.c) |
 
 ## Notes

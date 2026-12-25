@@ -51,14 +51,14 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 Open popup | tick | `!popup_ok` | Freed | No popup could be opened, so the message is dropped and the action ends without asking the player. |  | `d2_CreateActionPopupSlot` `he_FreeAction` | `he_RunMeisterpruefungNoticePrompt:12` |
-| 1 | 0 Open popup | tick | `popup_ok` | 1 Wait for answer | The player is shown the offer. |  | `d2_CreateActionPopupSlot` `d2_CenterDialogWindows` `d2_SetForm` `io_AppendText` | `he_RunMeisterpruefungNoticePrompt:19` |
-| 2 | 1 Wait for answer | tick | `deadline_passed` | Freed | The player did not answer within two hours. The popup closes and the offer counts as not accepted. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunMeisterpruefungNoticePrompt:22` |
-| 3 | 1 Wait for answer | tick | `!slot_alive` | 0 Open popup | The popup window disappeared without an answer, so the action goes back and opens it again. |  |  | `he_RunMeisterpruefungNoticePrompt:28` |
-| 4 | 1 Wait for answer | tick | `!prompt_active \|\| button == -1` | 1 Wait for answer | The player has not answered this popup yet, or another popup has the input. The action keeps waiting. |  |  | `he_RunMeisterpruefungNoticePrompt:31` |
-| 5 | 1 Wait for answer | tick | `button == 2` | Freed | The player accepts. The kind 0x7f record that asked is marked as accepted (f_b0 = 1) and pays out when it comes due. | `accepted = 1` | `he_StartHandlungSearch` `d2_CloseActionPopup` `he_FreeAction` | `he_RunMeisterpruefungNoticePrompt:34` |
-| 6 | 1 Wait for answer | tick | `button == 1` | Freed | The player declines and the popup closes. The kind 0x7f record stays unmarked. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunMeisterpruefungNoticePrompt:41` |
-| 7 | 1 Wait for answer | tick |  | 1 Wait for answer | A button value this action does not know is ignored and the popup stays open. |  |  | `he_RunMeisterpruefungNoticePrompt:45` |
-| 8 | -1 / -2 Cancelled | tick |  | Freed | The ended action is cleaned up: an open popup is closed and the record is released. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunMeisterpruefungNoticePrompt:52` |
+| 1 | 0 Open popup | tick | `popup_ok` | 1 Wait for answer | The player is shown the offer. |  | `d2_CreateActionPopupSlot` `d2_CenterDialogWindows` `d2_SetForm` `io_AppendText` | `he_RunMeisterpruefungNoticePrompt:23` |
+| 2 | 1 Wait for answer | tick | `deadline_passed` | Freed | The player did not answer within two hours. The popup closes and the offer counts as not accepted. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunMeisterpruefungNoticePrompt:26` |
+| 3 | 1 Wait for answer | tick | `!slot_alive` | 0 Open popup | The popup window disappeared without an answer, so the action goes back and opens it again. |  |  | `he_RunMeisterpruefungNoticePrompt:32` |
+| 4 | 1 Wait for answer | tick | `!prompt_active \|\| button == -1` | 1 Wait for answer | The player has not answered this popup yet, or another popup has the input. The action keeps waiting. |  |  | `he_RunMeisterpruefungNoticePrompt:35` |
+| 5 | 1 Wait for answer | tick | `button == 2` | Freed | The player accepts. The kind 0x7f record that asked is marked as accepted (f_b0 = 1) and pays out when it comes due. | `accepted = 1` | `he_StartHandlungSearch` `d2_CloseActionPopup` `he_FreeAction` | `he_RunMeisterpruefungNoticePrompt:38` |
+| 6 | 1 Wait for answer | tick | `button == 1` | Freed | The player declines and the popup closes. The kind 0x7f record stays unmarked. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunMeisterpruefungNoticePrompt:47` |
+| 7 | 1 Wait for answer | tick |  | 1 Wait for answer | A button value this action does not know is ignored and the popup stays open. |  |  | `he_RunMeisterpruefungNoticePrompt:51` |
+| 8 | -1 / -2 Cancelled | tick |  | Freed | The ended action is cleaned up: an open popup is closed and the record is released. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunMeisterpruefungNoticePrompt:58` |
 | 9 | 0 Open popup | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunMeisterpruefungNoticePrompt:5` |
 | 10 | 1 Wait for answer | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunMeisterpruefungNoticePrompt:5` |
 
@@ -84,8 +84,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunMeisterpruefungNoticePrompt` | C source | RELOC | GOLDTL `0x0055a3d0` | [`he_RunMeisterpruefungNoticePrompt.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunMeisterpruefungNoticePrompt.c) |
-| `he_StartMeisterpruefungNotice` | C source | RELOC | GOLDTL `0x0055a380` | [`he_StartMeisterpruefungNotice.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartMeisterpruefungNotice.c) |
+| `he_RunMeisterpruefungNoticePrompt` | C source | RELOC | GOLDTL `0x0055a3d0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_StartMeisterpruefungNotice` | C source | RELOC | GOLDTL `0x0055a380` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes
 

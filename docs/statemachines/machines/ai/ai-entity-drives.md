@@ -69,8 +69,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_UpdateEntityDrives` | C source | RELOC | GOLDTL `0x0047cf60` | [`ai_UpdateEntityDrives.c`](../../../../src/Develop/DieGildeAddOn/game/ai_UpdateEntityDrives.c) |
-| `ai_UpdateAllEntityDrives` | C source | RELOC | GOLDTL `0x0047cf30` | [`ai_UpdateAllEntityDrives.c`](../../../../src/Develop/DieGildeAddOn/game/ai_UpdateAllEntityDrives.c) |
+| `ai_UpdateEntityDrives` | C source | RELOC | GOLDTL `0x0047cf60` | [`ai.c`](../../../../src/Develop/DieGildeAddOn/ai/ai.c) |
+| `ai_UpdateAllEntityDrives` | C source | RELOC | GOLDTL `0x0047cf30` | [`ai.c`](../../../../src/Develop/DieGildeAddOn/ai/ai.c) |
 
 ## Notes
 

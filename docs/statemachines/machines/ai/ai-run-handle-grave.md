@@ -67,8 +67,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_RunHandleGrave` | C source | RELOC | GOLDTL `0x00490130` | [`ai_RunHandleGrave.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RunHandleGrave.c) |
+| `ai_RunHandleGrave` | C source | RELOC | GOLDTL `0x00490130` | [`ai_friedhof.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_friedhof.c) |
 
 ## Notes
 
-- The constant 10 is the lease term in years. gv_RequestRentGrave puts it in command field +0x11; gv_RentGravePlot (gv_RentGravePlot:41) stores the year counter (first dword of gm_GameTime, year minus 1400, see gm_PackGameTime:3) plus that term in plot field +0xa. gv_UpdateGraveyardPlots:111 acts on a plot when that year comes: the owner renews for another 10 or the plot is released. The player dialog d2_ConfirmRentAGrave:54 passes the same 10.
+- The constant 10 is the lease term in years. gv_RequestRentGrave puts it in command field +0x11; gv_RentGravePlot (gv_RentGravePlot:41) stores the year counter (first dword of gm_GameTime, year minus 1400, see gm_PackGameTime:3) plus that term in plot field +0xa. gv_UpdateGraveyardPlots:116 acts on a plot when that year comes: the owner renews for another 10 or the plot is released. The player dialog d2_ConfirmRentAGrave:54 passes the same 10.

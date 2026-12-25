@@ -69,8 +69,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `sb_StopAllVoices` | C source | RELOC | GOLDTL `0x00423010` | [`sb_StopAllVoices.c`](../../../../src/Develop/Units/Msx/sb_StopAllVoices.c) |
-| `sb_UpdateVoices` | C source | RELOC | GOLDTL `0x00422150` | [`sb_UpdateVoices.c`](../../../../src/Develop/Units/Msx/sb_UpdateVoices.c) |
+| `sb_StopAllVoices` | C source | RELOC | GOLDTL `0x00423010` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `sb_UpdateVoices` | C source | RELOC | GOLDTL `0x00422150` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
 
 ## Notes
 

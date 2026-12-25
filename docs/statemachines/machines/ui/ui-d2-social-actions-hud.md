@@ -70,7 +70,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunSocialActionsHud` | C source | RELOC | GOLDTL `0x0059f9b0` | [`d2_RunSocialActionsHud.c`](../../../../src/Develop/Units/d2.v1/d2_RunSocialActionsHud.c) |
+| `d2_RunSocialActionsHud` | C source | RELOC | GOLDTL `0x0059f9b0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Notes
 

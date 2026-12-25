@@ -137,7 +137,7 @@ stateDiagram-v2
 | `ch_ExecuteAction` | C source | EXACT | GOLDTL `0x004054b0` | [`character.c`](../../../../src/Develop/DieGildeAddOn/game/character.c) |
 | `ch_Update` | C source | RELOC | GOLDTL `0x00405e20` | [`ch_Update.c`](../../../../src/Develop/DieGildeAddOn/game/ch_Update.c) |
 | `ch_Create` | C source | RELOC | GOLDTL `0x00403200` | [`ch_Create.c`](../../../../src/Develop/DieGildeAddOn/game/ch_Create.c) |
-| `rd_ConnectBuildingToSupermap` | native disassembly | RELOC | GOLDTL `0x004bd4e0` | [`rd_ConnectBuildingToSupermap.c`](../../../../src/Develop/DieGildeAddOn/game/rd_ConnectBuildingToSupermap.c) |
+| `rd_ConnectBuildingToSupermap` | native disassembly | RELOC | GOLDTL `0x004bd4e0` | [`plant.c`](../../../../src/Develop/DieGildeAddOn/auxillary/plant.c) |
 | `cut_UpdateCombatEffects` | native disassembly | RELOC | GOLD `0x004cf000` | [`cut_UpdateCombatEffects.c`](../../../../src/Develop/DieGildeAddOn/game/cut_UpdateCombatEffects.c) |
 | `ch_CreateCharacterAtSceneObject` | C source | RELOC | GOLDTL `0x0053b090` | [`ch_CreateCharacterAtSceneObject.c`](../../../../src/Develop/DieGildeAddOn/game/ch_CreateCharacterAtSceneObject.c) |
 | `gm_SelectEntityHeadSet` | native disassembly | RELOC | GOLDTL `0x004fda30` | [`gm_SelectEntityHeadSet.c`](../../../../src/Develop/DieGildeAddOn/game/gm_SelectEntityHeadSet.c) |

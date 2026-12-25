@@ -115,5 +115,5 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartZunftLevel3` | C source | RELOC | GOLDTL `0x004a02d0` | [`ai_StartZunftLevel3.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartZunftLevel3.c) |
-| `ai_RunZunftLevel3` | C source | RELOC | GOLDTL `0x004a0380` | [`ai_RunZunftLevel3.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RunZunftLevel3.c) |
+| `ai_StartZunftLevel3` | C source | RELOC | GOLDTL `0x004a02d0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `ai_RunZunftLevel3` | C source | RELOC | GOLDTL `0x004a0380` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |

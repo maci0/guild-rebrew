@@ -68,9 +68,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_UpdateProduktionSlotGrid` | C source | RELOC | GOLDTL `0x00597bb0` | [`d2_UpdateProduktionSlotGrid.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateProduktionSlotGrid.c) |
-| `d2_SyncWareProduktionSlotGrid` | C source | RELOC | GOLDTL `0x00595e20` | [`d2_SyncWareProduktionSlotGrid.c`](../../../../src/Develop/Units/d2.v1/d2_SyncWareProduktionSlotGrid.c) |
-| `d2_ResetBuildingUiSlots` | C source | RELOC | GOLDTL `0x00594340` | [`d2_ResetBuildingUiSlots.c`](../../../../src/Develop/Units/d2.v1/d2_ResetBuildingUiSlots.c) |
+| `d2_UpdateProduktionSlotGrid` | C source | RELOC | GOLDTL `0x00597bb0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_SyncWareProduktionSlotGrid` | C source | RELOC | GOLDTL `0x00595e20` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_ResetBuildingUiSlots` | C source | RELOC | GOLDTL `0x00594340` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Notes
 

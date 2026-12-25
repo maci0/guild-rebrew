@@ -123,7 +123,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartHandleGrave` | C source | RELOC | GOLDTL `0x0048fe70` | [`ai_StartHandleGrave.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartHandleGrave.c) |
+| `ai_StartHandleGrave` | C source | RELOC | GOLDTL `0x0048fe70` | [`ai_friedhof.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_friedhof.c) |
 
 ## Notes
 

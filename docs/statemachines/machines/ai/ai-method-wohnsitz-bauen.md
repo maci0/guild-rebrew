@@ -191,8 +191,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartWohnsitzBauen` | native disassembly | RELOC | GOLDTL `0x00497ec0` | [`ai_StartWohnsitzBauen.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartWohnsitzBauen.c) |
-| `ai_RunWohnsitzBauen` | C source | RELOC | GOLDTL `0x00498470` | [`ai_RunWohnsitzBauen.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RunWohnsitzBauen.c) |
+| `ai_StartWohnsitzBauen` | native disassembly | RELOC | GOLDTL `0x00497ec0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `ai_RunWohnsitzBauen` | C source | RELOC | GOLDTL `0x00498470` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 

@@ -90,7 +90,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `evt_StartShopIntroScript` | C source | RELOC | GOLDTL `0x00515c60` | [`evt_StartShopIntroScript.c`](../../../../src/Develop/DieGildeAddOn/game/evt_StartShopIntroScript.c) |
+| `evt_StartShopIntroScript` | C source | RELOC | GOLDTL `0x00515c60` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
 
 ## Notes
 

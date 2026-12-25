@@ -64,8 +64,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunPeriodicApDrain` | C source | RELOC | GOLDTL `0x00551330` | [`he_RunPeriodicApDrain.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunPeriodicApDrain.c) |
-| `he_StartPeriodicApDrain` | C source | RELOC | GOLDTL `0x005512f0` | [`he_StartPeriodicApDrain.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartPeriodicApDrain.c) |
+| `he_RunPeriodicApDrain` | C source | RELOC | GOLDTL `0x00551330` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_StartPeriodicApDrain` | C source | RELOC | GOLDTL `0x005512f0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes
 

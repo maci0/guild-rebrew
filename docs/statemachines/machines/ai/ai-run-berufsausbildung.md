@@ -62,7 +62,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_RunBerufsausbildung` | C source | RELOC | GOLDTL `0x004a0da0` | [`ai_RunBerufsausbildung.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RunBerufsausbildung.c) |
+| `ai_RunBerufsausbildung` | C source | RELOC | GOLDTL `0x004a0da0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 

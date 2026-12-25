@@ -118,7 +118,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartUseDynastyObject` | C source | RELOC | GOLDTL `0x0049adb0` | [`ai_StartUseDynastyObject.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartUseDynastyObject.c) |
+| `ai_StartUseDynastyObject` | C source | RELOC | GOLDTL `0x0049adb0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 

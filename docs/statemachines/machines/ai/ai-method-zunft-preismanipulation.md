@@ -127,8 +127,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartZunftPreismanipulation` | native disassembly | RELOC | GOLDTL `0x0049f6d0` | [`ai_StartZunftPreismanipulation.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartZunftPreismanipulation.c) |
-| `ai_RunZunftPreismanipulation` | C source | RELOC | GOLDTL `0x0049fa80` | [`ai_StartZunftAufruhr.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartZunftAufruhr.c) |
+| `ai_StartZunftPreismanipulation` | native disassembly | RELOC | GOLDTL `0x0049f6d0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `ai_RunZunftPreismanipulation` | C source | RELOC | GOLDTL `0x0049fa80` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 

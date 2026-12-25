@@ -116,7 +116,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartBuyObjekt` | native disassembly | RELOC | GOLDTL `0x00497030` | [`ai_StartBuyObjekt.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartBuyObjekt.c) |
+| `ai_StartBuyObjekt` | native disassembly | RELOC | GOLDTL `0x00497030` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 

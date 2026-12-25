@@ -68,7 +68,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_ShowMissionBriefingDialog` | C source | RELOC | GOLD `0x004b3d50` | [`d2_ShowMissionBriefingDialog.c`](../../../../src/Develop/Units/d2.v1/d2_ShowMissionBriefingDialog.c) |
+| `d2_ShowMissionBriefingDialog` | C source | RELOC | GOLD `0x004b3d50` | [`gm_mission.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_mission.c) |
 
 ## Notes
 

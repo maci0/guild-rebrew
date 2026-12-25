@@ -78,8 +78,8 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `cm_OrCommandFlags` | C source | RELOC | GOLDTL `0x004c7600` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `ls_StartNetworkGame` | C source | RELOC | GOLD `0x00510e80` | [`ls_StartNetworkGame.c`](../../../../src/Develop/DieGildeAddOn/loadsave/ls_StartNetworkGame.c) |
-| `ls_LoadNetworkGame` | C source | RELOC | GOLDTL `0x00514a20` | [`ls_LoadNetworkGame.c`](../../../../src/Develop/DieGildeAddOn/loadsave/ls_LoadNetworkGame.c) |
+| `ls_StartNetworkGame` | C source | RELOC | GOLD `0x00510e80` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
+| `ls_LoadNetworkGame` | C source | RELOC | GOLDTL `0x00514a20` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
 | `cm_ExSysMessage` | native disassembly | RELOC | GOLDTL `0x004c9550` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes

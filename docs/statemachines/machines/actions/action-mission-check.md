@@ -99,8 +99,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunMissionCheck` | C source | RELOC | GOLDTL `0x005754e0` | [`he_RunMissionCheck.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunMissionCheck.c) |
-| `he_StartMissionCheck` | C source | RELOC | GOLDTL `0x00575470` | [`he_StartMissionCheck.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartMissionCheck.c) |
+| `he_RunMissionCheck` | C source | RELOC | GOLDTL `0x005754e0` | [`he_core.c`](../../../../src/Develop/DieGildeAddOn/messages/he_core.c) |
+| `he_StartMissionCheck` | C source | RELOC | GOLDTL `0x00575470` | [`he_core.c`](../../../../src/Develop/DieGildeAddOn/messages/he_core.c) |
 
 ## Notes
 

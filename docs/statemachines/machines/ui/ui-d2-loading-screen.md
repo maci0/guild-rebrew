@@ -91,7 +91,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `d2_ShowLoadingScreen` | C source | RELOC | GOLDTL `0x0053f4c0` | [`d2_ShowLoadingScreen.c`](../../../../src/Develop/Units/d2.v1/d2_ShowLoadingScreen.c) |
 | `d2_SetProgressPercent` | C source | RELOC | GOLDTL `0x0053f630` | [`d2_SetProgressPercent.c`](../../../../src/Develop/Units/d2.v1/d2_SetProgressPercent.c) |
-| `d2_ShowNetworkLoadStatus` | C source | RELOC | GOLDTL `0x00514570` | [`d2_ShowNetworkLoadStatus.c`](../../../../src/Develop/Units/d2.v1/d2_ShowNetworkLoadStatus.c) |
+| `d2_ShowNetworkLoadStatus` | C source | RELOC | GOLDTL `0x00514570` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
 | `main_FadeOutToBlack` | C source | RELOC | GOLDTL `0x0053f720` | [`main_FadeOutToBlack.c`](../../../../src/Develop/DieGildeAddOn/game/main_FadeOutToBlack.c) |
 
 ## Notes

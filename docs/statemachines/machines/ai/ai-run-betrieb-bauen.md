@@ -74,7 +74,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_RunBetriebBauen` | C source | RELOC | GOLDTL `0x00498c90` | [`ai_RunBetriebBauen.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RunBetriebBauen.c) |
+| `ai_RunBetriebBauen` | C source | RELOC | GOLDTL `0x00498c90` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 

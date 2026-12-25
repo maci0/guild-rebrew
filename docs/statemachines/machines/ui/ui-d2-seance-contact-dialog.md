@@ -63,7 +63,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunFriedhofSeanceMenu` | C source | RELOC | GOLD `0x00587960` | [`d2_RunFriedhofSeanceMenu.c`](../../../../src/Develop/Units/d2.v1/d2_RunFriedhofSeanceMenu.c) |
+| `d2_RunFriedhofSeanceMenu` | C source | RELOC | GOLD `0x00587960` | [`friedhof.c`](../../../../src/Develop/DieGildeAddOn/windows/friedhof.c) |
 
 ## Notes
 

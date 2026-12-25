@@ -54,10 +54,10 @@ stateDiagram-v2
 | 1 | Record allocated | create |  | 0 Waiting for due time | Due time = start time (+0x44). |  |  | `he_AllocBuildingDamageEvent:3` |
 | 2 | any state | cancel |  | -2 Owner invalid | The owner entity of the action no longer exists or was replaced. The framework marks the record so the handler removes it on this dispatch. Kind 0x58 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction:41` |
 | 3 | any state | abort |  | -1 Cancelled (not handled) | Another part of the game cancels this action. The handler sees the cancel value on its next dispatch. |  |  | `cm_ExSetHE:19` |
-| 4 | -2 Owner invalid | tick |  | Record freed | The cancelled action is removed and its record slot released. |  | `he_FreeAction` | `he_RunBuildingDamageEvent:40` |
+| 4 | -2 Owner invalid | tick |  | Record freed | The cancelled action is removed and its record slot released. |  | `he_FreeAction` | `he_RunBuildingDamageEvent:42` |
 | 5 | -1 Cancelled (not handled) | tick |  | -1 Cancelled (not handled) | The called-off event does no damage, but its record is never removed. The handler returns without freeing. |  |  | `he_RunBuildingDamageEvent:11` |
-| 6 | 0 Waiting for due time | tick | `candidates > 0` | Record freed | Text 0x10b8 with a quick jump to the building when the owner slot's entity state is 6. | `damaged = 1` | `gm_StartFilteredEntitySearch` `gm_GetBuildingTypeCategory` `gm_RandomMod` `gm_AdjustGebaeudeCondition` `he_MessageBoxQuickjump` `he_FreeAction` | `he_RunBuildingDamageEvent:22` |
-| 7 | 0 Waiting for due time | tick |  | Record freed | No category 6 building: nothing happens. |  | `he_FreeAction` | `he_RunBuildingDamageEvent:40` |
+| 6 | 0 Waiting for due time | tick | `candidates > 0` | Record freed | Text 0x10b8 with a quick jump to the building when the owner slot's entity state is 6. | `damaged = 1` | `gm_StartFilteredEntitySearch` `gm_GetBuildingTypeCategory` `gm_RandomMod` `gm_AdjustGebaeudeCondition` `he_MessageBoxQuickjump` `he_FreeAction` | `he_RunBuildingDamageEvent:24` |
+| 7 | 0 Waiting for due time | tick |  | Record freed | No category 6 building: nothing happens. |  | `he_FreeAction` | `he_RunBuildingDamageEvent:42` |
 
 ## Events
 
@@ -80,9 +80,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunBuildingDamageEvent` | C source | RELOC | GOLDTL `0x00551050` | [`he_RunBuildingDamageEvent.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunBuildingDamageEvent.c) |
-| `he_AllocBuildingDamageEvent` | C source | RELOC | GOLDTL `0x00551010` | [`he_AllocBuildingDamageEvent.c`](../../../../src/Develop/DieGildeAddOn/game/he_AllocBuildingDamageEvent.c) |
-| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he_CancelInvalidBuildingAction.c`](../../../../src/Develop/DieGildeAddOn/game/he_CancelInvalidBuildingAction.c) |
+| `he_RunBuildingDamageEvent` | C source | RELOC | GOLDTL `0x00551050` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_AllocBuildingDamageEvent` | C source | RELOC | GOLDTL `0x00551010` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 | `cm_ExSetHE` | C source | RELOC | GOLDTL `0x004c9340` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes

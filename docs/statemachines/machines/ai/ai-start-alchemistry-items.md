@@ -121,7 +121,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartAlchemistryItems` | C source | RELOC | GOLDTL `0x0048eba0` | [`ai_StartAlchemistryItems.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartAlchemistryItems.c) |
+| `ai_StartAlchemistryItems` | C source | RELOC | GOLDTL `0x0048eba0` | [`ai_domizil.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_domizil.c) |
 
 ## Notes
 

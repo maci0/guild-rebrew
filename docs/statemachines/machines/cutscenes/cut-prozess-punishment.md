@@ -96,8 +96,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_ExecuteProzessPunishment` | C source | RELOC | GOLDTL `0x004f6850` | [`cut_ExecuteProzessPunishment.c`](../../../../src/Develop/DieGildeAddOn/game/cut_ExecuteProzessPunishment.c) |
-| `cut_FormatProzessPunishment` | C source | RELOC | GOLDTL `0x004f6ce0` | [`cut_FormatProzessPunishment.c`](../../../../src/Develop/DieGildeAddOn/game/cut_FormatProzessPunishment.c) |
+| `cut_ExecuteProzessPunishment` | C source | RELOC | GOLDTL `0x004f6850` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
+| `cut_FormatProzessPunishment` | C source | RELOC | GOLDTL `0x004f6ce0` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
 
 ## Notes
 

@@ -69,7 +69,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `gm_GenerateLoanOffers` | C source | RELOC | GOLDTL `0x0050d6d0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `d2_ChooseNewLoan` | C source | RELOC | GOLDTL `0x005a4090` | [`d2_ChooseNewLoan.c`](../../../../src/Develop/Units/d2.v1/d2_ChooseNewLoan.c) |
+| `d2_ChooseNewLoan` | C source | RELOC | GOLDTL `0x005a4090` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Notes
 

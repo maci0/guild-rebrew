@@ -58,8 +58,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Record allocated | create | `duplicate` | -1 Cancelled | A second record for the same house cancels itself: due time = now, cm_SendSetHE(-1). |  | `he_StartHandlungSearch` `cm_SendSetHE` | `he_AllocApTraitAction:9` |
-| 1 | Record allocated | create |  | 0 Daily skill gain | First record of this kind for the house: the five day run starts with a cleared counter. | `rounds = 0` |  | `he_AllocApTraitAction:13` |
+| 0 | Record allocated | create | `duplicate` | -1 Cancelled | A second record for the same house cancels itself: due time = now, cm_SendSetHE(-1). |  | `he_StartHandlungSearch` `cm_SendSetHE` | `he_AllocApTraitAction:11` |
+| 1 | Record allocated | create |  | 0 Daily skill gain | First record of this kind for the house: the five day run starts with a cleared counter. | `rounds = 0` |  | `he_AllocApTraitAction:15` |
 | 2 | any state | cancel |  | -2 Owner invalid | The owner entity of the action no longer exists, was replaced or is dead. The framework marks the record so the handler removes it on this dispatch. |  |  | `he_CancelInvalidBuildingAction:41` |
 | 3 | -1 Cancelled | tick |  | Record freed | The cancelled action is removed and its record slot released. |  | `he_FreeAction` | `he_RunApTraitAction:9` |
 | 4 | -2 Owner invalid | tick |  | Record freed | The cancelled action is removed and its record slot released. |  | `he_FreeAction` | `he_RunApTraitAction:9` |
@@ -96,9 +96,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunApTraitAction` | C source | RELOC | GOLDTL `0x00551a20` | [`he_RunApTraitAction.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunApTraitAction.c) |
-| `he_AllocApTraitAction` | C source | RELOC | GOLDTL `0x005519a0` | [`he_AllocApTraitAction.c`](../../../../src/Develop/DieGildeAddOn/game/he_AllocApTraitAction.c) |
-| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he_CancelInvalidBuildingAction.c`](../../../../src/Develop/DieGildeAddOn/game/he_CancelInvalidBuildingAction.c) |
+| `he_RunApTraitAction` | C source | RELOC | GOLDTL `0x00551a20` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_AllocApTraitAction` | C source | RELOC | GOLDTL `0x005519a0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 
 ## Sub-machines
 

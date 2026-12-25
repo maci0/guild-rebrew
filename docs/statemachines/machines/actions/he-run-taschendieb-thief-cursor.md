@@ -66,4 +66,4 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunTaschendieb` | C source | RELOC | GOLDTL `0x00552a60` | [`he_RunTaschendieb.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunTaschendieb.c) |
+| `he_RunTaschendieb` | C source | RELOC | GOLDTL `0x00552a60` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |

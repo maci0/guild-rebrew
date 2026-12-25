@@ -64,7 +64,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_RunBuergerrecht` | C source | RELOC | GOLDTL `0x00499ad0` | [`ai_RunBuergerrecht.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RunBuergerrecht.c) |
+| `ai_RunBuergerrecht` | C source | RELOC | GOLDTL `0x00499ad0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 

@@ -84,7 +84,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_HandleTalentLevelDialog` | C source | RELOC | GOLDTL `0x00555a80` | [`d2_HandleTalentLevelDialog.c`](../../../../src/Develop/Units/d2.v1/d2_HandleTalentLevelDialog.c) |
+| `d2_HandleTalentLevelDialog` | C source | RELOC | GOLDTL `0x00555a80` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes
 

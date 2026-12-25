@@ -102,8 +102,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunRohstoffsuchen` | native disassembly | RELOC | GOLDTL `0x005797a0` | [`he_RunRohstoffsuchen.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunRohstoffsuchen.c) |
-| `he_StartRohstoffsuchen` | C source | RELOC | GOLDTL `0x00579690` | [`he_StartRohstoffsuchen.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartRohstoffsuchen.c) |
+| `he_RunRohstoffsuchen` | native disassembly | RELOC | GOLDTL `0x005797a0` | [`he_friedhof.c`](../../../../src/Develop/DieGildeAddOn/messages/he_friedhof.c) |
+| `he_StartRohstoffsuchen` | C source | RELOC | GOLDTL `0x00579690` | [`he_friedhof.c`](../../../../src/Develop/DieGildeAddOn/messages/he_friedhof.c) |
 
 ## Notes
 

@@ -65,7 +65,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_RunAmtsbewerbung` | C source | RELOC | GOLDTL `0x00497000` | [`ai_RunAmtsbewerbung.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RunAmtsbewerbung.c) |
+| `ai_RunAmtsbewerbung` | C source | RELOC | GOLDTL `0x00497000` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 

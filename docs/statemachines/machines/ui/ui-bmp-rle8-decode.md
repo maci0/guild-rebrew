@@ -93,7 +93,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `d2_GetBMPData` | C source | RELOC | GOLDTL `0x004754b0` | [`GFX.c`](../../../../src/Develop/Units/d2.v1/GFX.c) |
-| `vfs_LoadBmpBuffer` | native disassembly | RELOC | GOLDTL `0x00401650` | [`vfs_low.c`](../../../../src/Develop/Units/vfs/vfs_low.c) |
+| `vfs_LoadBmpBuffer` | native disassembly | RELOC | GOLDTL `0x00401650` | [`bmp.c`](../../../../src/Develop/Units/bmp/bmp.c) |
 
 ## Notes
 

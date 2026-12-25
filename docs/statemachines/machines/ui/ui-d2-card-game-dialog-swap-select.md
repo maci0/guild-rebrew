@@ -78,7 +78,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunCardGameDialog` | native disassembly | RELOC | GOLDTL `0x005e6e00` | [`d2_RunCardGameDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunCardGameDialog.c) |
+| `d2_RunCardGameDialog` | native disassembly | RELOC | GOLDTL `0x005e6e00` | [`cardgame.c`](../../../../src/Develop/DieGildeAddOn/windows/cardgame.c) |
 
 ## Notes
 

@@ -147,10 +147,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gs_RemoveStraftat` | C source | RELOC | GOLDTL `0x004f5940` | [`gs_RemoveStraftat.c`](../../../../src/Develop/DieGildeAddOn/game/gs_RemoveStraftat.c) |
+| `gs_RemoveStraftat` | C source | RELOC | GOLDTL `0x004f5940` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
 | `amt_ProcessOfficeElections` | C source | RELOC | GOLDTL `0x004e9ee0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `gm_CheckZunftPreismanipulation` | C source | EXACT | GOLDTL `0x004eb220` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_SpawnHistoricalOfficeHolders` | C source | RELOC | GOLDTL `0x004ad1c0` | [`amt_SpawnHistoricalOfficeHolders.c`](../../../../src/Develop/DieGildeAddOn/game/amt_SpawnHistoricalOfficeHolders.c) |
+| `amt_SpawnHistoricalOfficeHolders` | C source | RELOC | GOLDTL `0x004ad1c0` | [`hst_ruler.c`](../../../../src/Develop/DieGildeAddOn/ai/hst_ruler.c) |
 | `amt_ApplyForOffice` | C source | RELOC | GOLDTL `0x004e7d40` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_ApplyOfficeAssignment` | C source | RELOC | GOLDTL `0x004e8360` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_SendOfficeCommand` | C source | RELOC | GOLDTL `0x004e8240` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
@@ -160,7 +160,7 @@ stateDiagram-v2
 | `amt_FindOfficeWantingApplicants` | C source | RELOC | GOLDTL `0x004e9530` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_UpdateAllOffices` | C source | RELOC | GOLDTL `0x004eafe0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `gs_StartCourtTrial` | C source | RELOC | GOLDTL `0x005d9ca0` | [`gs_StartCourtTrial.c`](../../../../src/Develop/DieGildeAddOn/game/gs_StartCourtTrial.c) |
-| `amt_NominateSpecialOfficeCandidates` | C source | RELOC | GOLDTL `0x004ad2e0` | [`amt_NominateSpecialOfficeCandidates.c`](../../../../src/Develop/DieGildeAddOn/game/amt_NominateSpecialOfficeCandidates.c) |
+| `amt_NominateSpecialOfficeCandidates` | C source | RELOC | GOLDTL `0x004ad2e0` | [`hst_ruler.c`](../../../../src/Develop/DieGildeAddOn/ai/hst_ruler.c) |
 
 ## Sub-machines
 

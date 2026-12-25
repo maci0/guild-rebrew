@@ -87,7 +87,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunHighOfficePrivilegeDialog` | C source | RELOC | GOLDTL `0x005aac20` | [`d2_RunHighOfficePrivilegeDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunHighOfficePrivilegeDialog.c) |
+| `d2_RunHighOfficePrivilegeDialog` | C source | RELOC | GOLDTL `0x005aac20` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Notes
 

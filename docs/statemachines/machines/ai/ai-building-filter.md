@@ -95,8 +95,8 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `ai_MatchesBuildingFilter` | native disassembly | RELOC | GOLDTL `0x005cfb00` | [`ai_MatchesBuildingFilter.c`](../../../../src/Develop/DieGildeAddOn/game/ai_MatchesBuildingFilter.c) |
-| `ai_CollectMatchingBuildings` | C source | RELOC | GOLDTL `0x004a5fe0` | [`ai_CollectMatchingBuildings.c`](../../../../src/Develop/DieGildeAddOn/game/ai_CollectMatchingBuildings.c) |
-| `ai_FindEntityInFavorRange` | C source | RELOC | GOLDTL `0x004a5e60` | [`ai_FindEntityInFavorRange.c`](../../../../src/Develop/DieGildeAddOn/game/ai_FindEntityInFavorRange.c) |
+| `ai_CollectMatchingBuildings` | C source | RELOC | GOLDTL `0x004a5fe0` | [`ai_objekte.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_objekte.c) |
+| `ai_FindEntityInFavorRange` | C source | RELOC | GOLDTL `0x004a5e60` | [`ai_objekte.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_objekte.c) |
 
 ## Notes
 

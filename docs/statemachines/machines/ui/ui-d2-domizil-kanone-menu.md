@@ -79,7 +79,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunDomizilKanoneMenu` | C source | RELOC | GOLDTL `0x0058ae60` | [`d2_RunDomizilKanoneMenu.c`](../../../../src/Develop/Units/d2.v1/d2_RunDomizilKanoneMenu.c) |
+| `d2_RunDomizilKanoneMenu` | C source | RELOC | GOLDTL `0x0058ae60` | [`domizil.c`](../../../../src/Develop/DieGildeAddOn/windows/domizil.c) |
 
 ## Notes
 

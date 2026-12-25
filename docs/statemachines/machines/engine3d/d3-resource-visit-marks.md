@@ -67,9 +67,9 @@ stateDiagram-v2
 | `d3_GetTextureMemorySize` | C source | RELOC | GOLDTL `0x00459d00` | [`d3_GetTextureMemorySize.c`](../../../../src/Develop/Units/d3/d3_GetTextureMemorySize.c) |
 | `d3_GetMeshMemorySize` | C source | EXACT | GOLDTL `0x00459c70` | [`d3_GetMeshMemorySize.c`](../../../../src/Develop/Units/d3/d3_GetMeshMemorySize.c) |
 | `d3_GetAnimMemorySize` | C source | RELOC | GOLDTL `0x00459cd0` | [`d3_GetAnimMemorySize.c`](../../../../src/Develop/Units/d3/d3_GetAnimMemorySize.c) |
-| `d3_PrecacheObjectTextures` | C source | EXACT | GOLDTL `0x00443270` | [`d3_PrecacheObjectTextures.c`](../../../../src/Develop/Units/d3/d3_PrecacheObjectTextures.c) |
-| `d3_PrecacheAllSceneTextures` | C source | RELOC | GOLDTL `0x00443230` | [`d3_PrecacheAllSceneTextures.c`](../../../../src/Develop/Units/d3/d3_PrecacheAllSceneTextures.c) |
-| `d3_PrecacheAllSceneTextures` | C source | RELOC | GOLD `0x00447860` | [`d3_PrecacheAllSceneTextures.c`](../../../../src/Develop/Units/d3/d3_PrecacheAllSceneTextures.c) |
+| `d3_PrecacheObjectTextures` | C source | EXACT | GOLDTL `0x00443270` | [`d3_interface.c`](../../../../src/Develop/Units/d3/d3_interface.c) |
+| `d3_PrecacheAllSceneTextures` | C source | RELOC | GOLDTL `0x00443230` | [`d3_interface.c`](../../../../src/Develop/Units/d3/d3_interface.c) |
+| `d3_PrecacheAllSceneTextures` | C source | RELOC | GOLD `0x00447860` | [`d3_interface.c`](../../../../src/Develop/Units/d3/d3_interface.c) |
 
 ## Notes
 

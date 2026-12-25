@@ -97,12 +97,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ecmd_SetTransient` | C source | RELOC | GOLD `0x0040ef40` | [`ecmd_SetTransient.c`](../../../../src/Develop/DieGildeAddOn/game/ecmd_SetTransient.c) |
-| `ecmd_SetBlocked` | C source | RELOC | GOLD `0x0040eef0` | [`ecmd_SetBlocked.c`](../../../../src/Develop/DieGildeAddOn/game/ecmd_SetBlocked.c) |
+| `ecmd_SetTransient` | C source | RELOC | GOLD `0x0040ef40` | [`cmd_d3.c`](../../../../src/Develop/Units/cmd/cmd_d3.c) |
+| `ecmd_SetBlocked` | C source | RELOC | GOLD `0x0040eef0` | [`cmd_d3.c`](../../../../src/Develop/Units/cmd/cmd_d3.c) |
 | `d3_InitSceneObject` | C source | RELOC | GOLD `0x0043ce60` | [`d3_InitSceneObject.c`](../../../../src/Develop/Units/d3/d3_InitSceneObject.c) |
-| `d3_ClassifyBuildingSceneObject` | C source | RELOC | GOLD `0x00511730` | [`d3_ClassifyBuildingSceneObject.c`](../../../../src/Develop/Units/d3/d3_ClassifyBuildingSceneObject.c) |
-| `d3_ExpandObjectBounds` | C source | EXACT | GOLD `0x0045e170` | [`d3_GetTerrainSurfaceType.c`](../../../../src/Develop/Units/d3/d3_GetTerrainSurfaceType.c) |
-| `d3_ProjectObjectToSupermap` | native disassembly | RELOC | GOLD `0x0045e200` | [`d3_GetTerrainSurfaceType.c`](../../../../src/Develop/Units/d3/d3_GetTerrainSurfaceType.c) |
+| `d3_ClassifyBuildingSceneObject` | C source | RELOC | GOLD `0x00511730` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
+| `d3_ExpandObjectBounds` | C source | EXACT | GOLD `0x0045e170` | [`d3_supermap.c`](../../../../src/Develop/Units/d3/d3_supermap.c) |
+| `d3_ProjectObjectToSupermap` | native disassembly | RELOC | GOLD `0x0045e200` | [`d3_supermap.c`](../../../../src/Develop/Units/d3/d3_supermap.c) |
 
 ## Notes
 

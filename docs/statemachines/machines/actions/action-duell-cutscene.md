@@ -78,7 +78,7 @@ stateDiagram-v2
 | 7 | 0 Waiting for state packet | set-he | `synced_state == -1` | -1 Ended | A peer that does not drive the action learns that the duel request ended without a duel. |  |  | `cm_ExSetHE:19` |
 | 8 | 0 Waiting for state packet | tick |  | 0 Waiting for state packet | Jump table entry for state 0 returns. |  |  | `0x00550088` |
 | 9 | 1 Waiting for player answer | accept |  | 2 Duel agreed, waiting for due time | The challenged player accepts, and both duelists are bound to the duel. Bit 0x400 is set on both, texts 0x1d83 and 0x1d82 go to player duelists, cm_SendSetHE(2). | `marked = 1` | `cm_RequestChangeBits` `io_FormatTextBuffer` `he_PostEntityMessage` `cm_SendSetHE` | `he_AcceptDuell:15` |
-| 10 | 1 Waiting for player answer | decline |  | -1 Ended | Text 0x1d81 to a player challenger, bit 0x400 cleared (only inside the player challenger branch), favor penalty for the target, cm_RequestCopyEntityData(challenger, target, -0x14, 1), due_time = now, cm_SendSetHE(-1). | `favor_penalty = 1`<br>`marked = 0` | `io_FormatTextBuffer` `he_PostEntityMessage` `cm_RequestChangeBits` `srv_GetEntityOfficeSlot` `gm_RandomMod` `gm_GetEntitySkill` `amt_AdjustOfficeHoldersFavor` `cm_RequestCopyEntityData` `cm_SendSetHE` | `he_DeclineDuell:37` |
+| 10 | 1 Waiting for player answer | decline |  | -1 Ended | Text 0x1d81 to a player challenger, bit 0x400 cleared (only inside the player challenger branch), favor penalty for the target, cm_RequestCopyEntityData(challenger, target, -0x14, 1), due_time = now, cm_SendSetHE(-1). | `favor_penalty = 1`<br>`marked = 0` | `io_FormatTextBuffer` `he_PostEntityMessage` `cm_RequestChangeBits` `srv_GetEntityOfficeSlot` `gm_RandomMod` `gm_GetEntitySkill` `amt_AdjustOfficeHoldersFavor` `cm_RequestCopyEntityData` `cm_SendSetHE` | `he_DeclineDuell:38` |
 | 11 | 1 Waiting for player answer | prompt-aborted |  | -1 Ended | The question to the challenged player was withdrawn, so there is no duel. The prompt action sets due_time = now and sends cm_SendSetHE(-1). |  | `cm_SendSetHE` | `he_RunDuellIntro:82` |
 | 12 | 1 Waiting for player answer | tick | `!cmd_done \|\| !authority` | 1 Waiting for player answer | Still waiting: the state packet is not confirmed yet, or this peer does not drive the action. The player's prompt stays open. |  |  | `0x0054ff0d` |
 | 13 | 1 Waiting for player answer | tick | `cmd_done && authority` | -1 Ended | No answer within 24 hours: bit 0x400 cleared on each duelist found, due_time = now + 2 minutes, cm_SendSetHE(-1). | `marked = 0` | `gm_LookupEntityRecordById` `cm_RequestChangeBits` `gm_AddTime` `cm_SendSetHE` | `0x0054ffa7` |
@@ -123,12 +123,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_StartDuellCutscene` | C source | RELOC | GOLDTL `0x0054f910` | [`he_StartDuellCutscene.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartDuellCutscene.c) |
-| `he_RunDuellCutscene` | native disassembly | RELOC | GOLDTL `0x0054fd60` | [`he_RunDuellCutscene.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunDuellCutscene.c) |
-| `he_AcceptDuell` | C source | RELOC | GOLDTL `0x0054f3b0` | [`he_AcceptDuell.c`](../../../../src/Develop/DieGildeAddOn/game/he_AcceptDuell.c) |
-| `he_DeclineDuell` | C source | RELOC | GOLDTL `0x0054f4a0` | [`he_DeclineDuell.c`](../../../../src/Develop/DieGildeAddOn/game/he_DeclineDuell.c) |
+| `he_StartDuellCutscene` | C source | RELOC | GOLDTL `0x0054f910` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_RunDuellCutscene` | native disassembly | RELOC | GOLDTL `0x0054fd60` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_AcceptDuell` | C source | RELOC | GOLDTL `0x0054f3b0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_DeclineDuell` | C source | RELOC | GOLDTL `0x0054f4a0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 | `cm_ExSetHE` | C source | RELOC | GOLDTL `0x004c9340` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he_CancelInvalidBuildingAction.c`](../../../../src/Develop/DieGildeAddOn/game/he_CancelInvalidBuildingAction.c) |
+| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 
 ## Sub-machines
 

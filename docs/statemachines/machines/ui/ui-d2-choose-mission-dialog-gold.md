@@ -75,7 +75,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunChooseMissionDialogGold` | C source | RELOC | GOLD `0x004b4040` | [`d2_RunChooseMissionDialogGold.c`](../../../../src/Develop/Units/d2.v1/d2_RunChooseMissionDialogGold.c) |
+| `d2_RunChooseMissionDialogGold` | C source | RELOC | GOLD `0x004b4040` | [`gm_mission.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_mission.c) |
 
 ## Notes
 

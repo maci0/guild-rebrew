@@ -108,7 +108,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartDomizil` | native disassembly | RELOC | GOLDTL `0x0048d6c0` | [`ai_StartDomizil.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartDomizil.c) |
+| `ai_StartDomizil` | native disassembly | RELOC | GOLDTL `0x0048d6c0` | [`ai_domizil.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_domizil.c) |
 
 ## Notes
 

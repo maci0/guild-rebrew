@@ -85,11 +85,11 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `ahm_ExAllocAlchemist` | C source | RELOC | SERVER `0x1000bdf0` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
-| `lc_UpdateBuildingVegetation` | C source | RELOC | GOLDTL `0x005983d0` | [`lc_UpdateBuildingVegetation.c`](../../../../src/Develop/DieGildeAddOn/game/lc_UpdateBuildingVegetation.c) |
-| `ahm_GetCommandPayloadSize` | C source | RELOC | GOLDTL `0x004c3a50` | [`ahm_GetCommandPayloadSize.c`](../../../../src/Develop/DieGildeAddOn/command/ahm_GetCommandPayloadSize.c) |
-| `d2_PauseGameLoop` | C source | RELOC | GOLDTL `0x005e4c50` | [`lc_location.c`](../../../../src/Develop/Units/d2.v1/lc_location.c) |
-| `gv_UpdateGraveyardPlots` | native disassembly | RELOC | GOLDTL `0x004f3ef0` | [`gv_UpdateGraveyardPlots.c`](../../../../src/Develop/DieGildeAddOn/game/gv_UpdateGraveyardPlots.c) |
-| `d2_RunKerkerplanHotspot` | C source | RELOC | GOLDTL `0x005acf90` | [`lc_location.c`](../../../../src/Develop/Units/d2.v1/lc_location.c) |
+| `lc_UpdateBuildingVegetation` | C source | RELOC | GOLDTL `0x005983d0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `ahm_GetCommandPayloadSize` | C source | RELOC | GOLDTL `0x004c3a50` | [`comlen.c`](../../../../src/Develop/DieGildeAddOn/command/comlen.c) |
+| `d2_PauseGameLoop` | C source | RELOC | GOLDTL `0x005e4c50` | [`credits.c`](../../../../src/Develop/DieGildeAddOn/windows/credits.c) |
+| `gv_UpdateGraveyardPlots` | native disassembly | RELOC | GOLDTL `0x004f3ef0` | [`friedhof_logic.c`](../../../../src/Develop/DieGildeAddOn/game/friedhof_logic.c) |
+| `d2_RunKerkerplanHotspot` | C source | RELOC | GOLDTL `0x005acf90` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Sub-machines
 

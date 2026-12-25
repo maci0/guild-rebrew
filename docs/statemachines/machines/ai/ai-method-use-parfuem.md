@@ -102,8 +102,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartUseParfuem` | C source | EXACT | GOLDTL `0x0049bba0` | [`ai_StartUseParfuem.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartUseParfuem.c) |
-| `ai_RunUseParfuem` | C source | RELOC | GOLDTL `0x0049bbc0` | [`ai_RunUseParfuem.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RunUseParfuem.c) |
+| `ai_StartUseParfuem` | C source | EXACT | GOLDTL `0x0049bba0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `ai_RunUseParfuem` | C source | RELOC | GOLDTL `0x0049bbc0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 

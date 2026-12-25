@@ -108,7 +108,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_UpdateEntityFeud` | native disassembly | RELOC | GOLDTL `0x0047d2a0` | [`ai_UpdateEntityFeud.c`](../../../../src/Develop/DieGildeAddOn/game/ai_UpdateEntityFeud.c) |
+| `ai_UpdateEntityFeud` | native disassembly | RELOC | GOLDTL `0x0047d2a0` | [`ai.c`](../../../../src/Develop/DieGildeAddOn/ai/ai.c) |
 | `ai_RunSelectedMethod` | C source | RELOC | GOLDTL `0x00495690` | [`ai_method.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_method.c) |
 
 ## Notes

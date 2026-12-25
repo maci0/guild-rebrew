@@ -66,8 +66,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_SetOverlayAnimation` | C source | RELOC | GOLDTL `0x00473a90` | [`d2_SetOverlayAnimation.c`](../../../../src/Develop/Units/d2.v1/d2_SetOverlayAnimation.c) |
-| `d2_SetMouseCursor` | C source | RELOC | GOLDTL `0x00473680` | [`d2_SetMouseCursor.c`](../../../../src/Develop/Units/d2.v1/d2_SetMouseCursor.c) |
+| `d2_SetOverlayAnimation` | C source | RELOC | GOLDTL `0x00473a90` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
+| `d2_SetMouseCursor` | C source | RELOC | GOLDTL `0x00473680` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
 
 ## Notes
 

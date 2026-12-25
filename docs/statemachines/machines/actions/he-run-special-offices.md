@@ -67,7 +67,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunSpecialOffices` | C source | RELOC | GOLDTL `0x0057baa0` | [`he_RunSpecialOffices.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunSpecialOffices.c) |
+| `he_RunSpecialOffices` | C source | RELOC | GOLDTL `0x0057baa0` | [`he_special_office.c`](../../../../src/Develop/DieGildeAddOn/messages/he_special_office.c) |
 
 ## Notes
 

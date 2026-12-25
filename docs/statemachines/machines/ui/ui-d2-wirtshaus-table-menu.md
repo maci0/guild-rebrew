@@ -85,7 +85,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunWirtshausTableMenu` | C source | RELOC | GOLDTL `0x005a3820` | [`d2_RunWirtshausTableMenu.c`](../../../../src/Develop/Units/d2.v1/d2_RunWirtshausTableMenu.c) |
+| `d2_RunWirtshausTableMenu` | C source | RELOC | GOLDTL `0x005a3820` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Notes
 

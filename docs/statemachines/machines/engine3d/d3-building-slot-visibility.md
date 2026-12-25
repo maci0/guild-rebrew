@@ -75,7 +75,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateBuildingSlotVisibility` | C source | RELOC | GOLDTL `0x005156a0` | [`d3_UpdateBuildingSlotVisibility.c`](../../../../src/Develop/Units/d3/d3_UpdateBuildingSlotVisibility.c) |
+| `d3_UpdateBuildingSlotVisibility` | C source | RELOC | GOLDTL `0x005156a0` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
 
 ## Notes
 

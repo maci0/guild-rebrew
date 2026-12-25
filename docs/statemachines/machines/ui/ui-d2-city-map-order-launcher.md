@@ -66,9 +66,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_OpenRazziaDialog` | C source | RELOC | GOLDTL `0x005af770` | [`d2_OpenRazziaDialog.c`](../../../../src/Develop/Units/d2.v1/d2_OpenRazziaDialog.c) |
-| `d2_OpenUeberfallDialog` | C source | RELOC | GOLDTL `0x0059d020` | [`d2_OpenUeberfallDialog.c`](../../../../src/Develop/Units/d2.v1/d2_OpenUeberfallDialog.c) |
-| `d2_OpenFriedhofGehilfenDialog` | C source | RELOC | GOLDTL `0x0058fba0` | [`d2_OpenFriedhofGehilfenDialog.c`](../../../../src/Develop/Units/d2.v1/d2_OpenFriedhofGehilfenDialog.c) |
+| `d2_OpenRazziaDialog` | C source | RELOC | GOLDTL `0x005af770` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_OpenUeberfallDialog` | C source | RELOC | GOLDTL `0x0059d020` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_OpenFriedhofGehilfenDialog` | C source | RELOC | GOLDTL `0x0058fba0` | [`friedhof.c`](../../../../src/Develop/DieGildeAddOn/windows/friedhof.c) |
 
 ## Notes
 

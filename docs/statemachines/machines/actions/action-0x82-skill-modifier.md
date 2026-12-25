@@ -75,9 +75,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_StartAction0x82SkillModifier` | C source | RELOC | GOLDTL `0x0055ab40` | [`he_StartAction0x82SkillModifier.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartAction0x82SkillModifier.c) |
-| `he_HandleAction0x82SkillModifier` | C source | RELOC | GOLDTL `0x0055aba0` | [`he_HandleAction0x82SkillModifier.c`](../../../../src/Develop/DieGildeAddOn/game/he_HandleAction0x82SkillModifier.c) |
-| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he_CancelInvalidBuildingAction.c`](../../../../src/Develop/DieGildeAddOn/game/he_CancelInvalidBuildingAction.c) |
+| `he_StartAction0x82SkillModifier` | C source | RELOC | GOLDTL `0x0055ab40` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_HandleAction0x82SkillModifier` | C source | RELOC | GOLDTL `0x0055aba0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 
 ## Notes
 

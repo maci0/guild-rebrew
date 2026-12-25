@@ -80,7 +80,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_OpenFileSelector` | C source | RELOC | GOLDTL `0x005dfb40` | [`d2_OpenFileSelector.c`](../../../../src/Develop/Units/d2.v1/d2_OpenFileSelector.c) |
+| `d2_OpenFileSelector` | C source | RELOC | GOLDTL `0x005dfb40` | [`options.c`](../../../../src/Develop/DieGildeAddOn/windows/options.c) |
 
 ## Notes
 

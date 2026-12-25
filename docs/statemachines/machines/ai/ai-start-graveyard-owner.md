@@ -111,7 +111,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartGraveyardOwner` | C source | RELOC | GOLDTL `0x0048fc30` | [`ai_StartGraveyardOwner.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartGraveyardOwner.c) |
+| `ai_StartGraveyardOwner` | C source | RELOC | GOLDTL `0x0048fc30` | [`ai_friedhof.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_friedhof.c) |
 
 ## Notes
 

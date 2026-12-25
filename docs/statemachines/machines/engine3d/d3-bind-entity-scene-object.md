@@ -73,7 +73,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_BindEntitySceneObject` | C source | RELOC | GOLDTL `0x00510820` | [`d3_BindEntitySceneObject.c`](../../../../src/Develop/Units/d3/d3_BindEntitySceneObject.c) |
+| `d3_BindEntitySceneObject` | C source | RELOC | GOLDTL `0x00510820` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
 
 ## Notes
 

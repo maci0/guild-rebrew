@@ -111,7 +111,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunUmlandPatrol` | native disassembly | RELOC | GOLDTL `0x00554170` | [`he_RunUmlandPatrol.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunUmlandPatrol.c) |
+| `he_RunUmlandPatrol` | native disassembly | RELOC | GOLDTL `0x00554170` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes
 

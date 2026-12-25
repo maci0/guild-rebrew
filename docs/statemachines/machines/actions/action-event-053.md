@@ -40,7 +40,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Pending | tick |  | Freed | The town festival takes place: every dynasty that qualifies receives 2 to 5 percent of its wealth and the players are told. Then the record is freed. | `paid_slots = 1` | `io_FormatTextBuffer` `gm_RandomMod` `ai_FindEntityInFavorRange` `gm_ResolveEntityById` `he_PostEntityMessage` `gm_CalcPersonWealth` `cm_RequestTransferCurrencyNoKill` `he_FreeAction` | `he_RunEvent053:53` |
+| 0 | 0 Pending | tick |  | Freed | The town festival takes place: every dynasty that qualifies receives 2 to 5 percent of its wealth and the players are told. Then the record is freed. | `paid_slots = 1` | `io_FormatTextBuffer` `gm_RandomMod` `ai_FindEntityInFavorRange` `gm_ResolveEntityById` `he_PostEntityMessage` `gm_CalcPersonWealth` `cm_RequestTransferCurrencyNoKill` `he_FreeAction` | `he_RunEvent053:54` |
 | 1 | -2 Cancelled | tick |  | Freed | The cancelled event is released without paying anyone. |  | `he_FreeAction` | `he_RunEvent053:18` |
 | 2 | 0 Pending | cancel |  | -2 Cancelled | The town festival (kind 0x53 is HE_EVT_STADTFEST in he_ActionNames) is called off before any money moves. Other code writes -2. |  |  | `he_RunEvent053:17` |
 
@@ -61,8 +61,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunEvent053` | C source | RELOC | GOLDTL `0x005505b0` | [`he_RunEvent053.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunEvent053.c) |
-| `he_InitEvent053` | C source | RELOC | GOLDTL `0x00550560` | [`he_InitEvent053.c`](../../../../src/Develop/DieGildeAddOn/game/he_InitEvent053.c) |
+| `he_RunEvent053` | C source | RELOC | GOLDTL `0x005505b0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_InitEvent053` | C source | RELOC | GOLDTL `0x00550560` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes
 

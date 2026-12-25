@@ -76,7 +76,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunLoadNetworkGameDialog` | C source | RELOC | GOLDTL `0x005e0930` | [`d2_RunLoadNetworkGameDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunLoadNetworkGameDialog.c) |
+| `d2_RunLoadNetworkGameDialog` | C source | RELOC | GOLDTL `0x005e0930` | [`options.c`](../../../../src/Develop/DieGildeAddOn/windows/options.c) |
 
 ## Notes
 

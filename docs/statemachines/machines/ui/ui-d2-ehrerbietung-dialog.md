@@ -89,7 +89,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunEhrerbietungDialog` | C source | RELOC | GOLDTL `0x005e6360` | [`d2_RunEhrerbietungDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunEhrerbietungDialog.c) |
+| `d2_RunEhrerbietungDialog` | C source | RELOC | GOLDTL `0x005e6360` | [`zigeuner.c`](../../../../src/Develop/DieGildeAddOn/windows/zigeuner.c) |
 
 ## Notes
 

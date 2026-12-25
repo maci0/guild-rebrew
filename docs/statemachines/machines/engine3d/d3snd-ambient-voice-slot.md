@@ -66,7 +66,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | new-update |  | No request yet | The caller starts over with both slots available. | `hint = -1`<br>`sel = 0` |  | `d3snd_UpdateAmbientSources:201` |
+| 0 | any state | new-update |  | No request yet | The caller starts over with both slots available. | `hint = -1`<br>`sel = 0` |  | `d3snd_UpdateAmbientSources:208` |
 | 1 | any state | acquire |  | Hint | A water source asks for a voice. |  |  | `d3snd_AcquireAmbientVoice:8` |
 | 2 | Hint | automatic | `hint == 1` | Try slot A only | B is in use by the other source. |  |  | `d3snd_AcquireAmbientVoice:9` |
 | 3 | Hint | automatic | `hint == -1` | Try slot A | First source of the update: A is preferred. |  |  | `d3snd_AcquireAmbientVoice:31` |
@@ -108,7 +108,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3snd_AcquireAmbientVoice` | C source | RELOC | GOLDTL `0x00419640` | [`d3snd_UpdateAmbientSources.c`](../../../../src/Develop/Units/d3/d3snd_UpdateAmbientSources.c) |
+| `d3snd_AcquireAmbientVoice` | C source | RELOC | GOLDTL `0x00419640` | [`d3snd.c`](../../../../src/Develop/Units/d3_tools/d3snd.c) |
 
 ## Notes
 

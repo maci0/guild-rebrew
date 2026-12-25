@@ -119,8 +119,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunCardGameDialog` | native disassembly | RELOC | GOLDTL `0x005e6e00` | [`d2_RunCardGameDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunCardGameDialog.c) |
-| `gm_StepCardGameRound` | C source | RELOC | GOLDTL `0x004a6f50` | [`gm_StepCardGameRound.c`](../../../../src/Develop/DieGildeAddOn/game/gm_StepCardGameRound.c) |
+| `d2_RunCardGameDialog` | native disassembly | RELOC | GOLDTL `0x005e6e00` | [`cardgame.c`](../../../../src/Develop/DieGildeAddOn/windows/cardgame.c) |
+| `gm_StepCardGameRound` | C source | RELOC | GOLDTL `0x004a6f50` | [`ai_kartenspiel.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_kartenspiel.c) |
 
 ## Sub-machines
 

@@ -76,7 +76,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartApsSparen` | C source | RELOC | GOLDTL `0x00499cc0` | [`ai_StartApsSparen.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartApsSparen.c) |
+| `ai_StartApsSparen` | C source | RELOC | GOLDTL `0x00499cc0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 

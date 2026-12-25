@@ -58,8 +58,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_InitShadowSystem` | native disassembly | RELOC | GOLD `0x0045ad70` | [`d3_shadow_textures.c`](../../../../src/Develop/Units/d3/d3_shadow_textures.c) |
-| `d3_ShutdownShadowSystem` | C source | RELOC | GOLD `0x0045aed0` | [`d3_shadow_textures.c`](../../../../src/Develop/Units/d3/d3_shadow_textures.c) |
+| `d3_InitShadowSystem` | native disassembly | RELOC | GOLD `0x0045ad70` | [`d3_shadow.c`](../../../../src/Develop/Units/d3/d3_shadow.c) |
+| `d3_ShutdownShadowSystem` | C source | RELOC | GOLD `0x0045aed0` | [`d3_shadow.c`](../../../../src/Develop/Units/d3/d3_shadow.c) |
 
 ## Notes
 

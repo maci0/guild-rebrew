@@ -59,7 +59,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_SetFloorTextureMode` | C source | RELOC | GOLD `0x0043f930` | [`d3_SetFloorTextureMode.c`](../../../../src/Develop/Units/d3/d3_SetFloorTextureMode.c) |
+| `d3_SetFloorTextureMode` | C source | RELOC | GOLD `0x0043f930` | [`d3_floor.c`](../../../../src/Develop/Units/d3/d3_floor.c) |
 
 ## Notes
 

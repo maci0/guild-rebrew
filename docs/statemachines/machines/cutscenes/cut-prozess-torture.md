@@ -92,8 +92,8 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `cut_RunProzess` | native disassembly | RELOC | GOLDTL `0x004dcf50` | [`cut_RunProzess.c`](../../../../src/Develop/DieGildeAddOn/game/cut_RunProzess.c) |
-| `cut_EvaluateTortureStep` | C source | RELOC | GOLDTL `0x00493920` | [`cut_EvaluateTortureStep.c`](../../../../src/Develop/DieGildeAddOn/game/cut_EvaluateTortureStep.c) |
-| `gm_CalcTrialTortureRounds` | C source | RELOC | GOLDTL `0x004938c0` | [`gm_CalcTrialTortureRounds.c`](../../../../src/Develop/DieGildeAddOn/game/gm_CalcTrialTortureRounds.c) |
+| `cut_EvaluateTortureStep` | C source | RELOC | GOLDTL `0x00493920` | [`ai_entscheidungen.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c) |
+| `gm_CalcTrialTortureRounds` | C source | RELOC | GOLDTL `0x004938c0` | [`ai_entscheidungen.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c) |
 
 ## Notes
 

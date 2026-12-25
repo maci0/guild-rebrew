@@ -102,7 +102,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartUseObjectSicherheit` | C source | RELOC | GOLDTL `0x0049b7c0` | [`ai_StartUseObjectSicherheit.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartUseObjectSicherheit.c) |
+| `ai_StartUseObjectSicherheit` | C source | RELOC | GOLDTL `0x0049b7c0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 

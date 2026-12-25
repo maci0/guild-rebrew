@@ -87,9 +87,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_DispatchZigeunerEvent` | C source | RELOC | GOLDTL `0x0057bed0` | [`he_DispatchZigeunerEvent.c`](../../../../src/Develop/DieGildeAddOn/game/he_DispatchZigeunerEvent.c) |
-| `he_RunAction0x9d` | C source | RELOC |  | [`he_RunAction0x9d.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunAction0x9d.c) |
-| `he_ChargeOrCurseZigeuner` | C source | RELOC |  | [`he_ChargeOrCurseZigeuner.c`](../../../../src/Develop/DieGildeAddOn/game/he_ChargeOrCurseZigeuner.c) |
+| `he_DispatchZigeunerEvent` | C source | RELOC | GOLDTL `0x0057bed0` | [`he_zigeuner.c`](../../../../src/Develop/DieGildeAddOn/messages/he_zigeuner.c) |
+| `he_RunAction0x9d` | C source | RELOC |  | [`he_zigeuner.c`](../../../../src/Develop/DieGildeAddOn/messages/he_zigeuner.c) |
+| `he_ChargeOrCurseZigeuner` | C source | RELOC |  | [`he_zigeuner.c`](../../../../src/Develop/DieGildeAddOn/messages/he_zigeuner.c) |
 
 ## Notes
 

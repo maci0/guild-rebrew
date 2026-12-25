@@ -101,7 +101,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartAblassKaufen` | C source | RELOC | GOLDTL `0x0049c310` | [`ai_StartAblassKaufen.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartAblassKaufen.c) |
+| `ai_StartAblassKaufen` | C source | RELOC | GOLDTL `0x0049c310` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 

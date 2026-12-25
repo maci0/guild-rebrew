@@ -78,7 +78,7 @@ stateDiagram-v2
 | `d3_SelectSceneContext` | C source | RELOC | GOLDTL `0x004432d0` | [`d3_interface.c`](../../../../src/Develop/Units/d3/d3_interface.c) |
 | `d3_InitUniverse` | C source | RELOC | GOLDTL `0x0043aa30` | [`d3_InitUniverse.c`](../../../../src/Develop/Units/d3/d3_InitUniverse.c) |
 | `d3_LoadScene` | C source | RELOC | GOLDTL `0x00448360` | [`d3_LoadScene.c`](../../../../src/Develop/Units/d3/d3_LoadScene.c) |
-| `d3s_ReleaseCache` | C source | RELOC | GOLDTL `0x00456cf0` | [`d3s_ReleaseCache.c`](../../../../src/Develop/Units/d3/d3s_ReleaseCache.c) |
+| `d3s_ReleaseCache` | C source | RELOC | GOLDTL `0x00456cf0` | [`d3_shadow.c`](../../../../src/Develop/Units/d3/d3_shadow.c) |
 
 ## Notes
 

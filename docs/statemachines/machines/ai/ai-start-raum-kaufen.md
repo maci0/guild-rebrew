@@ -124,7 +124,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartRaumKaufen` | C source | RELOC | GOLDTL `0x004974e0` | [`ai_StartRaumKaufen.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartRaumKaufen.c) |
+| `ai_StartRaumKaufen` | C source | RELOC | GOLDTL `0x004974e0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 

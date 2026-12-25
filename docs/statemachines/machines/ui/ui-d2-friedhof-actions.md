@@ -150,7 +150,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunFriedhofActions` | C source | RELOC | GOLDTL `0x0058f0a0` | [`d2_RunFriedhofActions.c`](../../../../src/Develop/Units/d2.v1/d2_RunFriedhofActions.c) |
+| `d2_RunFriedhofActions` | C source | RELOC | GOLDTL `0x0058f0a0` | [`friedhof.c`](../../../../src/Develop/DieGildeAddOn/windows/friedhof.c) |
 
 ## Sub-machines
 

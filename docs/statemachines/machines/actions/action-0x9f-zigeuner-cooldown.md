@@ -48,8 +48,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunAction0x9f` | C source | RELOC | GOLDTL `0x0057c8d0` | [`he_RunAction0x9f.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunAction0x9f.c) |
-| `he_ScheduleZigeunerActionExpiry` | C source | RELOC | GOLDTL `0x0057c860` | [`he_ScheduleZigeunerActionExpiry.c`](../../../../src/Develop/DieGildeAddOn/game/he_ScheduleZigeunerActionExpiry.c) |
+| `he_RunAction0x9f` | C source | RELOC | GOLDTL `0x0057c8d0` | [`he_zigeuner.c`](../../../../src/Develop/DieGildeAddOn/messages/he_zigeuner.c) |
+| `he_ScheduleZigeunerActionExpiry` | C source | RELOC | GOLDTL `0x0057c860` | [`he_zigeuner.c`](../../../../src/Develop/DieGildeAddOn/messages/he_zigeuner.c) |
 
 ## Notes
 

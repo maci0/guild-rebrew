@@ -70,10 +70,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunAmtsbewerbungDialog` | C source | RELOC | GOLDTL `0x005a96a0` | [`d2_RunAmtsbewerbungDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunAmtsbewerbungDialog.c) |
+| `d2_RunAmtsbewerbungDialog` | C source | RELOC | GOLDTL `0x005a96a0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 | `cut_RunOfficeSessions` | native disassembly | RELOC | GOLDTL `0x004da690` | [`cut_RunOfficeSessions.c`](../../../../src/Develop/DieGildeAddOn/game/cut_RunOfficeSessions.c) |
-| `d2_RunHighOfficePrivilegeDialog` | C source | RELOC | GOLDTL `0x005aac20` | [`d2_RunHighOfficePrivilegeDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunHighOfficePrivilegeDialog.c) |
-| `d2_ShowTitleAward` | C source | RELOC | GOLDTL `0x0055b020` | [`d2_ShowTitleAward.c`](../../../../src/Develop/Units/d2.v1/d2_ShowTitleAward.c) |
+| `d2_RunHighOfficePrivilegeDialog` | C source | RELOC | GOLDTL `0x005aac20` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_ShowTitleAward` | C source | RELOC | GOLDTL `0x0055b020` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Sub-machines
 

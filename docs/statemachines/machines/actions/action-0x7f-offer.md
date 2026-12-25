@@ -62,7 +62,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `accepted` | input | bool | 0 |  | f_b0 (+0xb0): set to 1 by he_RunMeisterpruefungNoticePrompt:36 on the record found by house and serial. |
+| `accepted` | input | bool | 0 |  | f_b0 (+0xb0): set to 1 by he_RunMeisterpruefungNoticePrompt:42 on the record found by house and serial. |
 | `paid` | output | bool | 0 |  | 1 after the reward was credited to the entity at +0xac with cm_RequestTransferCurrencyNoKill(+0xac, -1, town, amount) and named in message 0x10ba. |
 | `declined_msg` | output | bool | 0 |  | 1 after message 0x10bb. |
 
@@ -70,12 +70,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunAction0x7f` | C source | RELOC | GOLDTL `0x0055a5b0` | [`he_RunAction0x7f.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunAction0x7f.c) |
-| `he_AllocAction0x7f` | C source | RELOC | GOLDTL `0x0055a540` | [`he_AllocAction0x7f.c`](../../../../src/Develop/DieGildeAddOn/game/he_AllocAction0x7f.c) |
-| `he_RunMeisterpruefungNoticePrompt` | C source | RELOC | GOLDTL `0x0055a3d0` | [`he_RunMeisterpruefungNoticePrompt.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunMeisterpruefungNoticePrompt.c) |
-| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he_CancelInvalidBuildingAction.c`](../../../../src/Develop/DieGildeAddOn/game/he_CancelInvalidBuildingAction.c) |
+| `he_RunAction0x7f` | C source | RELOC | GOLDTL `0x0055a5b0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_AllocAction0x7f` | C source | RELOC | GOLDTL `0x0055a540` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_RunMeisterpruefungNoticePrompt` | C source | RELOC | GOLDTL `0x0055a3d0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 
 ## Notes
 
-- Only he_RunMeisterpruefungNoticePrompt:35-36 of he_RunMeisterpruefungNoticePrompt (the write of +0xb0) were read for this machine.
+- Only he_RunMeisterpruefungNoticePrompt:41-42 of he_RunMeisterpruefungNoticePrompt (the write of +0xb0) were read for this machine.
 - Kind 0x7e is the question box for a waiting 0x7f record; its "yes" sets +0xb0 of that record. The 0x7e handlers carry Meisterpruefung (master craftsman exam) names, but kinds 0x24 to 0x26 run that exam. No original name of the offer was found; the texts here are 0x10ba and 0x10bb.

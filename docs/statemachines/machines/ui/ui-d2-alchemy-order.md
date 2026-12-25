@@ -92,7 +92,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_DispatchAlchemyOrder` | C source | RELOC | GOLDTL `0x00584f00` | [`d2_DispatchAlchemyOrder.c`](../../../../src/Develop/Units/d2.v1/d2_DispatchAlchemyOrder.c) |
+| `d2_DispatchAlchemyOrder` | C source | RELOC | GOLDTL `0x00584f00` | [`alchemy.c`](../../../../src/Develop/DieGildeAddOn/windows/alchemy.c) |
 
 ## Notes
 

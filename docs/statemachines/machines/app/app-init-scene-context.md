@@ -69,8 +69,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `init_LoadGebaeudeScene` | C source | RELOC | GOLDTL `0x005110d0` | [`init_LoadGebaeudeScene.c`](../../../../src/Develop/DieGildeAddOn/game/init_LoadGebaeudeScene.c) |
-| `init_LoadObjektScene` | C source | RELOC | GOLDTL `0x00510c90` | [`init_LoadObjektScene.c`](../../../../src/Develop/DieGildeAddOn/game/init_LoadObjektScene.c) |
+| `init_LoadGebaeudeScene` | C source | RELOC | GOLDTL `0x005110d0` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
+| `init_LoadObjektScene` | C source | RELOC | GOLDTL `0x00510c90` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
 
 ## Notes
 

@@ -84,7 +84,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `he_RunDailyRoutine` | native disassembly | RELOC | GOLDTL `0x00567590` | [`he_GetEntityReturnTarget.c`](../../../../src/Develop/DieGildeAddOn/game/he_GetEntityReturnTarget.c) |
 | `gm_BeginPlayerTurn` | native disassembly | RELOC | GOLDTL `0x00540020` | [`gm_BeginPlayerTurn.c`](../../../../src/Develop/DieGildeAddOn/game/gm_BeginPlayerTurn.c) |
-| `gm_SimulatePoliticians` | native disassembly | RELOC | GOLDTL `0x00559aa0` | [`gm_SimulatePoliticians.c`](../../../../src/Develop/DieGildeAddOn/game/gm_SimulatePoliticians.c) |
+| `gm_SimulatePoliticians` | native disassembly | RELOC | GOLDTL `0x00559aa0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes
 

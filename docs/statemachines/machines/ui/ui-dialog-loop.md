@@ -98,7 +98,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `main_RunFrameLoop` | C source | RELOC | GOLDTL `0x005373e0` | [`main_RunFrameLoop.c`](../../../../src/Develop/DieGildeAddOn/game/main_RunFrameLoop.c) |
-| `d2_ProcessMouseInput` | C source | RELOC | GOLDTL `0x00474e80` | [`d2_ProcessMouseInput.c`](../../../../src/Develop/Units/d2.v1/d2_ProcessMouseInput.c) |
+| `d2_ProcessMouseInput` | C source | RELOC | GOLDTL `0x00474e80` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
 | `d2_ChoosePlayerCount` | C source | RELOC | GOLDTL `0x00539380` | [`d2_ChoosePlayerCount.c`](../../../../src/Develop/Units/d2.v1/d2_ChoosePlayerCount.c) |
 
 ## Sub-machines

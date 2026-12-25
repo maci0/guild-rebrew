@@ -75,7 +75,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunFriedhofInteriorHud` | C source | RELOC | GOLDTL `0x00590330` | [`d2_RunFriedhofInteriorHud.c`](../../../../src/Develop/Units/d2.v1/d2_RunFriedhofInteriorHud.c) |
+| `d2_RunFriedhofInteriorHud` | C source | RELOC | GOLDTL `0x00590330` | [`friedhof.c`](../../../../src/Develop/DieGildeAddOn/windows/friedhof.c) |
 
 ## Sub-machines
 

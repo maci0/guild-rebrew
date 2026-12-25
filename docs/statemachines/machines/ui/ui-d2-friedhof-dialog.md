@@ -75,7 +75,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunFriedhofDialog` | C source | RELOC | GOLDTL `0x0058c890` | [`d2_RunFriedhofDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunFriedhofDialog.c) |
+| `d2_RunFriedhofDialog` | C source | RELOC | GOLDTL `0x0058c890` | [`friedhof.c`](../../../../src/Develop/DieGildeAddOn/windows/friedhof.c) |
 
 ## Notes
 

@@ -82,8 +82,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_UpdateTutorialEvent` | C source | RELOC | GOLDTL `0x0055af40` | [`he_UpdateTutorialEvent.c`](../../../../src/Develop/DieGildeAddOn/game/he_UpdateTutorialEvent.c) |
-| `he_StartTutorialEvent` | C source | RELOC | GOLDTL `0x0055af10` | [`he_StartTutorialEvent.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartTutorialEvent.c) |
+| `he_UpdateTutorialEvent` | C source | RELOC | GOLDTL `0x0055af40` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_StartTutorialEvent` | C source | RELOC | GOLDTL `0x0055af10` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes
 

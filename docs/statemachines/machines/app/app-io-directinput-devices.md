@@ -103,9 +103,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `io_InitDirectInputMouse` | C source | RELOC | GOLDTL `0x00411820` | [`io_InitDirectInputMouse.c`](../../../../src/Develop/DieGildeAddOn/game/io_InitDirectInputMouse.c) |
-| `io_AcquireKeyboard` | C source | RELOC | GOLDTL `0x004117c0` | [`io_AcquireKeyboard.c`](../../../../src/Develop/DieGildeAddOn/game/io_AcquireKeyboard.c) |
-| `io_AcquireMouse` | C source | RELOC | GOLDTL `0x004117f0` | [`io_AcquireMouse.c`](../../../../src/Develop/DieGildeAddOn/game/io_AcquireMouse.c) |
+| `io_InitDirectInputMouse` | C source | RELOC | GOLDTL `0x00411820` | [`control.c`](../../../../src/Develop/Units/control/control.c) |
+| `io_AcquireKeyboard` | C source | RELOC | GOLDTL `0x004117c0` | [`control.c`](../../../../src/Develop/Units/control/control.c) |
+| `io_AcquireMouse` | C source | RELOC | GOLDTL `0x004117f0` | [`control.c`](../../../../src/Develop/Units/control/control.c) |
 | `main_WindowProc` | C source | RELOC | GOLDTL `0x00538250` | [`main_WindowProc.c`](../../../../src/Develop/DieGildeAddOn/game/main_WindowProc.c) |
 
 ## Notes

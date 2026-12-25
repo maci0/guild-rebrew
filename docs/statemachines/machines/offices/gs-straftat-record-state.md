@@ -87,16 +87,16 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gs_RemoveStraftat` | C source | RELOC | GOLDTL `0x004f5940` | [`gs_RemoveStraftat.c`](../../../../src/Develop/DieGildeAddOn/game/gs_RemoveStraftat.c) |
-| `cm_UpdateStraftatState` | C source | RELOC | GOLDTL `0x004f5d00` | [`cm_UpdateStraftatState.c`](../../../../src/Develop/DieGildeAddOn/game/cm_UpdateStraftatState.c) |
-| `cm_PruneCompletedStraftaten` | C source | RELOC | GOLDTL `0x004f5830` | [`cm_PruneCompletedStraftaten.c`](../../../../src/Develop/DieGildeAddOn/game/cm_PruneCompletedStraftaten.c) |
-| `cm_InitCrimeRecords` | C source | RELOC | GOLDTL `0x004f6740` | [`cm_InitCrimeRecords.c`](../../../../src/Develop/DieGildeAddOn/game/cm_InitCrimeRecords.c) |
+| `gs_RemoveStraftat` | C source | RELOC | GOLDTL `0x004f5940` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
+| `cm_UpdateStraftatState` | C source | RELOC | GOLDTL `0x004f5d00` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
+| `cm_PruneCompletedStraftaten` | C source | RELOC | GOLDTL `0x004f5830` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
+| `cm_InitCrimeRecords` | C source | RELOC | GOLDTL `0x004f6740` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
 | `cm_ExAddStraftat` | C source | RELOC | GOLDTL `0x004c9a10` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 | `cm_ExRemoveStraftat` | C source | RELOC | GOLDTL `0x004c9c30` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `gs_ClearTargetStraftaten` | C source | RELOC | GOLDTL `0x004f5e20` | [`gs_ClearTargetStraftaten.c`](../../../../src/Develop/DieGildeAddOn/game/gs_ClearTargetStraftaten.c) |
-| `gs_ClearStraftatenByIds` | C source | RELOC | GOLDTL `0x004f5f30` | [`gs_ClearStraftatenByIds.c`](../../../../src/Develop/DieGildeAddOn/game/gs_ClearStraftatenByIds.c) |
-| `gs_RemoveEntityStraftaten` | C source | RELOC | GOLDTL `0x004f5c70` | [`gs_RemoveEntityStraftaten.c`](../../../../src/Develop/DieGildeAddOn/game/gs_RemoveEntityStraftaten.c) |
-| `gs_CollectStraftatenByState` | C source | RELOC | GOLDTL `0x004f5740` | [`gs_CollectStraftatenByState.c`](../../../../src/Develop/DieGildeAddOn/game/gs_CollectStraftatenByState.c) |
+| `gs_ClearTargetStraftaten` | C source | RELOC | GOLDTL `0x004f5e20` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
+| `gs_ClearStraftatenByIds` | C source | RELOC | GOLDTL `0x004f5f30` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
+| `gs_RemoveEntityStraftaten` | C source | RELOC | GOLDTL `0x004f5c70` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
+| `gs_CollectStraftatenByState` | C source | RELOC | GOLDTL `0x004f5740` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
 
 ## Sub-machines
 

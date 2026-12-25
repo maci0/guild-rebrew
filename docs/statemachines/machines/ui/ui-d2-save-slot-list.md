@@ -85,7 +85,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_PopulateSaveSlotList` | C source | RELOC | GOLDTL `0x005e0140` | [`d2_PopulateSaveSlotList.c`](../../../../src/Develop/Units/d2.v1/d2_PopulateSaveSlotList.c) |
+| `d2_PopulateSaveSlotList` | C source | RELOC | GOLDTL `0x005e0140` | [`options.c`](../../../../src/Develop/DieGildeAddOn/windows/options.c) |
 
 ## Notes
 

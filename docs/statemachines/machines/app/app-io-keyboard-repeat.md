@@ -79,7 +79,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `io_PollKeyboardInput` | C source | RELOC | GOLDTL `0x004124b0` | [`io_PollKeyboardInput.c`](../../../../src/Develop/DieGildeAddOn/game/io_PollKeyboardInput.c) |
+| `io_PollKeyboardInput` | C source | RELOC | GOLDTL `0x004124b0` | [`control.c`](../../../../src/Develop/Units/control/control.c) |
 
 ## Notes
 

@@ -157,18 +157,18 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `sb_AllocVoice` | C source | RELOC | GOLDTL `0x004229b0` | [`sb_AllocVoice.c`](../../../../src/Develop/Units/Msx/sb_AllocVoice.c) |
-| `sb_StartVoice` | C source | RELOC | GOLDTL `0x00423670` | [`sb_StartVoice.c`](../../../../src/Develop/Units/Msx/sb_StartVoice.c) |
-| `sb_StopVoice` | C source | RELOC | GOLDTL `0x004237f0` | [`sb_StopVoice.c`](../../../../src/Develop/Units/Msx/sb_StopVoice.c) |
-| `sb_UpdateVoices` | C source | RELOC | GOLDTL `0x00422150` | [`sb_UpdateVoices.c`](../../../../src/Develop/Units/Msx/sb_UpdateVoices.c) |
-| `sb_ResetVoice` | C source | RELOC | GOLDTL `0x004224f0` | [`sb_ResetVoice.c`](../../../../src/Develop/Units/Msx/sb_ResetVoice.c) |
-| `sb_ResumeOrStartVoice` | C source | RELOC | GOLDTL `0x00423550` | [`sb_ResumeOrStartVoice.c`](../../../../src/Develop/Units/Msx/sb_ResumeOrStartVoice.c) |
-| `sb_CheckVoicePlaying` | C source | RELOC | GOLDTL `0x00423460` | [`sb_CheckVoicePlaying.c`](../../../../src/Develop/Units/Msx/sb_CheckVoicePlaying.c) |
-| `sb_SetVoiceVolume` | C source | RELOC | GOLDTL `0x00423890` | [`sb_SetVoiceVolume.c`](../../../../src/Develop/Units/Msx/sb_SetVoiceVolume.c) |
-| `sb_SetVoicePan` | C source | RELOC | GOLDTL `0x00423850` | [`sb_SetVoicePan.c`](../../../../src/Develop/Units/Msx/sb_SetVoicePan.c) |
-| `sb_SetVoiceLoopCount` | C source | RELOC | GOLDTL `0x004238f0` | [`sb_SetVoiceLoopCount.c`](../../../../src/Develop/Units/Msx/sb_SetVoiceLoopCount.c) |
-| `sb_SetVoiceCallback` | C source | RELOC | GOLDTL `0x00423590` | [`sb_SetVoiceCallback.c`](../../../../src/Develop/Units/Msx/sb_SetVoiceCallback.c) |
-| `sb_StopAllVoices` | C source | RELOC | GOLDTL `0x00423010` | [`sb_StopAllVoices.c`](../../../../src/Develop/Units/Msx/sb_StopAllVoices.c) |
+| `sb_AllocVoice` | C source | RELOC | GOLDTL `0x004229b0` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `sb_StartVoice` | C source | RELOC | GOLDTL `0x00423670` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `sb_StopVoice` | C source | RELOC | GOLDTL `0x004237f0` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `sb_UpdateVoices` | C source | RELOC | GOLDTL `0x00422150` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `sb_ResetVoice` | C source | RELOC | GOLDTL `0x004224f0` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `sb_ResumeOrStartVoice` | C source | RELOC | GOLDTL `0x00423550` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `sb_CheckVoicePlaying` | C source | RELOC | GOLDTL `0x00423460` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `sb_SetVoiceVolume` | C source | RELOC | GOLDTL `0x00423890` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `sb_SetVoicePan` | C source | RELOC | GOLDTL `0x00423850` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `sb_SetVoiceLoopCount` | C source | RELOC | GOLDTL `0x004238f0` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `sb_SetVoiceCallback` | C source | RELOC | GOLDTL `0x00423590` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `sb_StopAllVoices` | C source | RELOC | GOLDTL `0x00423010` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
 
 ## Sub-machines
 

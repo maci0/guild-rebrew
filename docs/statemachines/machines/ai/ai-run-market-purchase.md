@@ -68,8 +68,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_RunObjektKaufen` | C source | RELOC | GOLDTL `0x0049c2b0` | [`ai_RunObjektKaufen.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RunObjektKaufen.c) |
-| `ai_RunRaumKaufen` | C source | RELOC | GOLDTL `0x00497670` | [`ai_RunRaumKaufen.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RunRaumKaufen.c) |
+| `ai_RunObjektKaufen` | C source | RELOC | GOLDTL `0x0049c2b0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `ai_RunRaumKaufen` | C source | RELOC | GOLDTL `0x00497670` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 

@@ -126,12 +126,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_RunEducationObject` | C source | RELOC | GOLDTL `0x0049aa80` | [`ai_RunEducationObject.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RunEducationObject.c) |
-| `ai_RunSecurityObject` | C source | RELOC | GOLDTL `0x0049ba30` | [`ai_RunSecurityObject.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RunSecurityObject.c) |
-| `ai_RunUseDynastyObject` | C source | RELOC | GOLDTL `0x0049b120` | [`ai_RunUseDynastyObject.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RunUseDynastyObject.c) |
-| `ai_RunUseObjectAnsehen` | C source | RELOC | GOLDTL `0x0049a4b0` | [`ai_RunUseObjectAnsehen.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RunUseObjectAnsehen.c) |
-| `ai_RunUseObjectGemeinheit` | C source | RELOC | GOLDTL `0x0049b680` | [`ai_RunUseObjectGemeinheit.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RunUseObjectGemeinheit.c) |
-| `ai_RunUseObjectMilitary` | C source | RELOC | GOLDTL `0x00499fe0` | [`ai_RunUseObjectMilitary.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RunUseObjectMilitary.c) |
+| `ai_RunEducationObject` | C source | RELOC | GOLDTL `0x0049aa80` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `ai_RunSecurityObject` | C source | RELOC | GOLDTL `0x0049ba30` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `ai_RunUseDynastyObject` | C source | RELOC | GOLDTL `0x0049b120` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `ai_RunUseObjectAnsehen` | C source | RELOC | GOLDTL `0x0049a4b0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `ai_RunUseObjectGemeinheit` | C source | RELOC | GOLDTL `0x0049b680` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `ai_RunUseObjectMilitary` | C source | RELOC | GOLDTL `0x00499fe0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 

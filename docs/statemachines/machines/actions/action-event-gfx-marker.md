@@ -73,15 +73,15 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_CreateEventGfxInfo` | C source | RELOC | GOLDTL `0x00546850` | [`he_CreateEventGfxInfo.c`](../../../../src/Develop/DieGildeAddOn/game/he_CreateEventGfxInfo.c) |
-| `he_CreateGfxInfo` | C source | RELOC | GOLDTL `0x00546720` | [`he_CreateGfxInfo.c`](../../../../src/Develop/DieGildeAddOn/game/he_CreateGfxInfo.c) |
-| `d3_PruneEventGfxSlots` | C source | RELOC | GOLDTL `0x00546b40` | [`d3_PruneEventGfxSlots.c`](../../../../src/Develop/Units/d3/d3_PruneEventGfxSlots.c) |
-| `d3_FreeEventGfxSlot` | C source | RELOC | GOLDTL `0x005467e0` | [`d3_FreeEventGfxSlot.c`](../../../../src/Develop/Units/d3/d3_FreeEventGfxSlot.c) |
-| `he_RunDueActions` | C source | RELOC | GOLDTL `0x00546d10` | [`he_RunDueActions.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunDueActions.c) |
-| `he_RunBardeEvent` | C source | RELOC | GOLDTL `0x00555d30` | [`he_RunBardeEvent.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunBardeEvent.c) |
+| `he_CreateEventGfxInfo` | C source | RELOC | GOLDTL `0x00546850` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
+| `he_CreateGfxInfo` | C source | RELOC | GOLDTL `0x00546720` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
+| `d3_PruneEventGfxSlots` | C source | RELOC | GOLDTL `0x00546b40` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
+| `d3_FreeEventGfxSlot` | C source | RELOC | GOLDTL `0x005467e0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
+| `he_RunDueActions` | C source | RELOC | GOLDTL `0x00546d10` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
+| `he_RunBardeEvent` | C source | RELOC | GOLDTL `0x00555d30` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes
 
 - he_RunBardeEvent is one example of a handler that releases the marker; others do the same with d3_FreeEventGfxSlot.
-- The 'stale' state follows from the code: d3_FreeEventGfxSlot (also called from d3_PruneEventGfxSlots 0x00546b40 and d3_ReleaseSceneSlotById) resets the marker entry but never the record, and he_CreateEventGfxInfo:9 returns while event_gfx_slot is nonzero. Only he_RunBardeEvent:85-88/143-145 and he_RunProduktion:317-319 read the field, and only to free it and zero it, so no handler depends on the stale pointer. A record of any other kind left stale gets no new icon until it is freed.
+- The 'stale' state follows from the code: d3_FreeEventGfxSlot (also called from d3_PruneEventGfxSlots 0x00546b40 and d3_ReleaseSceneSlotById) resets the marker entry but never the record, and he_CreateEventGfxInfo:9 returns while event_gfx_slot is nonzero. Only he_RunBardeEvent:85-88/143-145 and he_RunProduktion:319-321 read the field, and only to free it and zero it, so no handler depends on the stale pointer. A record of any other kind left stale gets no new icon until it is freed.
 - Marker entry layout (16 bytes): +0 record serial, +4 record pointer, +8 parent object, +0xc icon object.

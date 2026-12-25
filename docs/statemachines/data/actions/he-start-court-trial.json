@@ -157,7 +157,7 @@
         "cm_RequestUpdateStraftatState",
         "cm_SendSetHE"
       ],
-      "src": "he_StartCourtTrial:?",
+      "src": "he_StartCourtTrial:42",
       "doc": "The court is free: the trial keeps its default date of tomorrow at hour 10."
     }
   ],

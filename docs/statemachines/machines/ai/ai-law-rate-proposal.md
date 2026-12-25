@@ -85,8 +85,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_EvaluateLaw0x09` | C source | RELOC | GOLDTL `0x00490c90` | [`ai_EvaluateLaw0x09.c`](../../../../src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x09.c) |
-| `ai_EvaluateLaw0x0a` | C source | RELOC | GOLDTL `0x00490e20` | [`ai_EvaluateLaw0x0a.c`](../../../../src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x0a.c) |
+| `ai_EvaluateLaw0x09` | C source | RELOC | GOLDTL `0x00490c90` | [`ai_gesetze.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_gesetze.c) |
+| `ai_EvaluateLaw0x0a` | C source | RELOC | GOLDTL `0x00490e20` | [`ai_gesetze.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_gesetze.c) |
 
 ## Notes
 
