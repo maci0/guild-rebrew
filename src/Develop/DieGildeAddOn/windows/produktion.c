@@ -21159,7 +21159,7 @@ int d2_OpenTaschendiebstahlDialog(int unused, char* e)
 					for (i = 0; i < 32; i++) {
 						if (((Player_d2_OpenTaschendiebstahlDialog**) ch_ContextCharacters)[i] != 0 &&
 							((Player_d2_OpenTaschendiebstahlDialog**) ch_ContextCharacters)[i]->x188 != 0) {
-							((void (*)(int, int, int, char*)) he_AssignActionSlot)(
+							he_AssignActionSlot(
 								0,
 								0,
 								((Player_d2_OpenTaschendiebstahlDialog**) ch_ContextCharacters)[i]->x0,
