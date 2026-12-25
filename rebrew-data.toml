@@ -168776,14 +168776,18 @@ updated_by = "data"
 updated_at = "2026-12-23T22:52:53+00:00"
 
 ["GOLD.0x0076f920"]
-name = "g_76f920"
+name = "ls_LoadedHeaderVersion"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-25T15:35:29+00:00"
 
 ["GOLD.0x0076f924"]
-name = "g_76f924"
+name = "ls_LoadedHeaderFlags"
 type = "unsigned char"
 size = 1
+updated_by = "data"
+updated_at = "2026-12-25T15:35:29+00:00"
 
 ["GOLD.0x0076f990"]
 name = "g_7f3a30"
@@ -168796,8 +168800,10 @@ type = "int"
 size = 4
 
 ["GOLD.0x0076f9bc"]
-name = "g_76f9bc"
+name = "ls_LoadedHeaderTitle"
 type = "char[]"
+updated_by = "data"
+updated_at = "2026-12-25T15:35:29+00:00"
 
 ["GOLD.0x0076fa24"]
 name = "g_7f3ac4"
@@ -174478,14 +174484,18 @@ updated_by = "data"
 updated_at = "2026-12-23T22:52:21+00:00"
 
 ["GOLDTL.0x007f39c0"]
-name = "g_76f920"
+name = "ls_LoadedHeaderVersion"
 type = "int"
 size = 4
+updated_by = "rename"
+updated_at = "2026-12-25T15:34:59+00:00"
 
 ["GOLDTL.0x007f39c4"]
-name = "g_76f924"
+name = "ls_LoadedHeaderFlags"
 type = "unsigned char"
 size = 1
+updated_by = "rename"
+updated_at = "2026-12-25T15:35:05+00:00"
 
 ["GOLDTL.0x007f3a30"]
 name = "g_7f3a30"
@@ -174498,8 +174508,10 @@ type = "int"
 size = 4
 
 ["GOLDTL.0x007f3a5c"]
-name = "g_76f9bc"
+name = "ls_LoadedHeaderTitle"
 type = "char[]"
+updated_by = "rename"
+updated_at = "2026-12-25T15:35:11+00:00"
 
 ["GOLDTL.0x007f3ac4"]
 name = "g_7f3ac4"
@@ -180237,14 +180249,18 @@ updated_by = "data"
 updated_at = "2026-12-23T22:53:57+00:00"
 
 ["GOLDDE.0x0076f920"]
-name = "g_76f920"
+name = "ls_LoadedHeaderVersion"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-25T15:35:14+00:00"
 
 ["GOLDDE.0x0076f924"]
-name = "g_76f924"
+name = "ls_LoadedHeaderFlags"
 type = "unsigned char"
 size = 1
+updated_by = "data"
+updated_at = "2026-12-25T15:35:14+00:00"
 
 ["GOLDDE.0x0076f990"]
 name = "g_7f3a30"
@@ -180257,8 +180273,10 @@ type = "int"
 size = 4
 
 ["GOLDDE.0x0076f9bc"]
-name = "g_76f9bc"
+name = "ls_LoadedHeaderTitle"
 type = "char[]"
+updated_by = "data"
+updated_at = "2026-12-25T15:35:14+00:00"
 
 ["GOLDDE.0x0076fa24"]
 name = "g_7f3ac4"
@@ -185954,14 +185972,18 @@ updated_by = "data"
 updated_at = "2026-12-23T22:53:21+00:00"
 
 ["GOLDDETL.0x0079bae0"]
-name = "g_76f920"
+name = "ls_LoadedHeaderVersion"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-25T15:35:16+00:00"
 
 ["GOLDDETL.0x0079bae4"]
-name = "g_76f924"
+name = "ls_LoadedHeaderFlags"
 type = "unsigned char"
 size = 1
+updated_by = "data"
+updated_at = "2026-12-25T15:35:16+00:00"
 
 ["GOLDDETL.0x0079bb50"]
 name = "g_7f3a30"
@@ -185974,8 +185996,10 @@ type = "int"
 size = 4
 
 ["GOLDDETL.0x0079bb7c"]
-name = "g_76f9bc"
+name = "ls_LoadedHeaderTitle"
 type = "char[]"
+updated_by = "data"
+updated_at = "2026-12-25T15:35:16+00:00"
 
 ["GOLDDETL.0x0079bbe4"]
 name = "g_7f3ac4"

@@ -2560,9 +2560,9 @@ extern char* cm_LoadBuf;
 extern pos14_7f4c00 gm_SyncGameTime;
 int d3_LoadSceneAndTerrain(void* stream);
 void d3_RebuildWorldScene(void);
-extern int g_76f920;
-extern unsigned char g_76f924;
-extern char g_76f9bc[];
+extern int ls_LoadedHeaderVersion;
+extern unsigned char ls_LoadedHeaderFlags;
+extern char ls_LoadedHeaderTitle[];
 void d3_ClearAllSceneContexts(void);
 unsigned int ls_LoadStatsAndCrimeGrid(unsigned int stream);
 void d3_RefreshBuildingPennants(void);
@@ -2587,11 +2587,11 @@ int ls_LoadSavegame(char* savegamePath)
 	gm_RichterKatholisch = 0;
 	gm_RichterEvangelisch = 0;
 	d3_ClearAllSceneContexts();
-	if (ls_LoadSavegameHeader(stream, (char*) &g_76f920) == 0) {
+	if (ls_LoadSavegameHeader(stream, (char*) &ls_LoadedHeaderVersion) == 0) {
 		CloseVfsStream(stream);
 		return 0;
 	}
-	if (g_76f920 > 0x1005a || g_76f920 < 0x10026) {
+	if (ls_LoadedHeaderVersion > 0x1005a || ls_LoadedHeaderVersion < 0x10026) {
 		CloseVfsStream(stream);
 		return 0;
 	}
@@ -2611,7 +2611,7 @@ int ls_LoadSavegame(char* savegamePath)
 	}
 	ls_ReadVfsDataChecked(&ai_NextTurnEntityIndex, 0x18, 1, stream);
 	gm_SyncGameTime = gm_GameTime;
-	if ((g_76f924 & 2) == 0) {
+	if ((ls_LoadedHeaderFlags & 2) == 0) {
 		gm_DifficultyLevel = ls_LoadedDifficultyLevel;
 	}
 	if (ls_FileVersion >= 0x10030) {
@@ -2651,7 +2651,7 @@ int ls_LoadSavegame(char* savegamePath)
 		CloseVfsStream(stream);
 		return 0;
 	}
-	if ((g_76f924 & 2) != 0) {
+	if ((ls_LoadedHeaderFlags & 2) != 0) {
 		CloseVfsStream(stream);
 		gm_RichterKatholisch = 0;
 		gm_RichterEvangelisch = 0;
@@ -2758,7 +2758,7 @@ int ls_LoadSavegame(char* savegamePath)
 	d3_RebuildWorldScene();
 	d3_ResetWorldSceneState();
 	d3_UpdateSceneDetailLevel((char*) d3_CurrentFloor, 1);
-	strcpy(ls_CurrentSaveTitle, g_76f9bc);
+	strcpy(ls_CurrentSaveTitle, ls_LoadedHeaderTitle);
 	return 1;
 }
 #endif
