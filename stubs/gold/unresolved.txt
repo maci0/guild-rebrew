@@ -9626,13 +9626,6 @@ d3_RebuildFloorTextureLayer.c.obj : error LNK2001: unresolved external symbol _g
 d3_RenderFloor.c.obj : error LNK2001: unresolved external symbol _g_fc294c
 d3_UpdateAndRenderEffect.c.obj : error LNK2001: unresolved external symbol _g_fc294c
 d3_ProjectObjectVertices.c.obj : error LNK2001: unresolved external symbol _g_fc294c
-d3_RemoveObjectFromCellTree.c.obj : error LNK2001: unresolved external symbol _d3_QuadtreeNodePool
-d3_BuildSceneQuadtree.c.obj : error LNK2001: unresolved external symbol _d3_QuadtreeNodePool
-d3_FreeQuadtreeNode.c.obj : error LNK2001: unresolved external symbol _d3_QuadtreeNodePool
-d3_quadtree.c.obj : error LNK2001: unresolved external symbol _d3_QuadtreeNodePool
-d3_RemoveObjectFromCellTree.c.obj : error LNK2001: unresolved external symbol _d3_QuadtreeLinkPool
-d3_CollectActiveMeshObjects.c.obj : error LNK2001: unresolved external symbol _d3_QuadtreeLinkPool
-d3_FreeQuadtreeNode.c.obj : error LNK2001: unresolved external symbol _d3_QuadtreeLinkPool
 d3_RenderDefaultFrame.c.obj : error LNK2001: unresolved external symbol _g_fc2930
 d3_RenderDefaultFrame.c.obj : error LNK2001: unresolved external symbol _d3_GoldInitialized
 d3_Shutdown.c.obj : error LNK2001: unresolved external symbol _d3_GoldInitialized
@@ -9726,7 +9719,6 @@ d3_Shutdown.c.obj : error LNK2001: unresolved external symbol _g_633dc4
 d3_UpdateNodeShadowMap.c.obj : error LNK2001: unresolved external symbol _g_633dc4
 d3_shadow_textures.c.obj : error LNK2001: unresolved external symbol _g_633dc4
 d3_SignedPlanarAngle.c.obj : error LNK2001: unresolved external symbol _g_5eb788
-d3_TransformBoundsCorners.c.obj : error LNK2001: unresolved external symbol _d3_TransformedBoundsCorners
 d3_UpdateBuildingSlotVisibility.c.obj : error LNK2001: unresolved external symbol _d3_ViewedBuildingRecord
 d3_UpdateBuildingView.c.obj : error LNK2001: unresolved external symbol _d3_ViewedBuildingRecord
 d3_UpdateBuildingSlotVisibility.c.obj : error LNK2001: unresolved external symbol _g_7f3b24

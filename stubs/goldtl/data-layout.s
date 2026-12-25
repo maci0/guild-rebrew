@@ -206,9 +206,6 @@ VAR _d3_ActiveLights, 0x6b870c
 VAR _d3_RenderVertexFvf, 0x6b8710
 VAR _d3_RenderVertexStride, 0x6b8714
 VAR _d3_RenderVertexBufferCursor, 0x6b8718
-VAR _d3_TransformedBoundsCorners, 0x6b8720
-VAR _d3_QuadtreeNodePool, 0x6b89a0
-VAR _d3_QuadtreeLinkPool, 0x6b89a4
 VAR _d3s_ShadowCacheCapacity, 0x6b89a8
 VAR _d3s_ShadowCacheSlotSize, 0x6b89ac
 VAR _d3_ShadowSupermapDepth, 0x6b89b0

@@ -80081,10 +80081,11 @@ measured_at = "2026-12-17T23:57:08+00:00"
 type = "Corner[8]"
 name = "d3_TransformedBoundsCorners"
 size = 640
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:49:06+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLD.0x00633b30".verification]
 status = "DISPLACED"
@@ -80098,10 +80099,11 @@ measured_at = "2026-12-17T23:57:08+00:00"
 type = "char[4]"
 name = "d3_QuadtreeNodePool"
 size = 4
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:49:06+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLD.0x00633db0".verification]
 status = "DISPLACED"
@@ -80115,11 +80117,11 @@ measured_at = "2026-12-17T23:57:08+00:00"
 type = "char[4]"
 name = "d3_QuadtreeLinkPool"
 size = 4
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:49:06+00:00"
 storage_kind = "object"
-status = "DISPLACED"
+file = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLD.0x00633db4".verification]
 status = "DISPLACED"
@@ -96385,26 +96387,31 @@ updated_at = "2026-12-04T15:20:32+00:00"
 type = "Corner[8]"
 name = "d3_TransformedBoundsCorners"
 size = 640
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:49:10+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLDTL.0x006b89a0"]
 type = "char[4]"
 name = "d3_QuadtreeNodePool"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:49:10+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLDTL.0x006b89a4"]
 type = "char[4]"
 name = "d3_QuadtreeLinkPool"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-14T16:45:09+00:00"
+updated_at = "2026-12-24T23:49:10+00:00"
 storage_kind = "object"
+file = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLDTL.0x006b89b0"]
 type = "int"
@@ -109158,26 +109165,31 @@ updated_at = "2026-12-04T15:20:32+00:00"
 type = "Corner[8]"
 name = "d3_TransformedBoundsCorners"
 size = 640
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:49:12+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLDDETL.0x00661cc0"]
 type = "char[4]"
 name = "d3_QuadtreeNodePool"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:49:12+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLDDETL.0x00661cc4"]
 type = "char[4]"
 name = "d3_QuadtreeLinkPool"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-14T16:46:00+00:00"
+updated_at = "2026-12-24T23:49:12+00:00"
 storage_kind = "object"
+file = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLDDETL.0x00661cd0"]
 type = "int"
@@ -156692,26 +156704,31 @@ updated_at = "2026-12-22T13:02:14+00:00"
 name = "d3_TransformedBoundsCorners"
 type = "Corner[8]"
 size = 640
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:49:08+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLDDE.0x00633db0"]
 name = "d3_QuadtreeNodePool"
 type = "char[4]"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:49:08+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLDDE.0x00633db4"]
 name = "d3_QuadtreeLinkPool"
 type = "char[4]"
 size = 4
-section = ".data"
+section = ".bss"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:49:08+00:00"
+file = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLDDE.0x00633db8"]
 name = "d3s_ShadowCacheCapacity"
