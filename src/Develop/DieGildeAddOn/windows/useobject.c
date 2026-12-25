@@ -934,6 +934,16 @@ __inline static void send_hit(int id)
 	cm_SendCopyEntityData(&s);
 }
 
+#if !defined(REBREW_GOLDDETL)
+/* ADDRESS: GOLDTL 0x005dcba0 */
+/* ADDRESS: GOLD 0x0053ba90 */
+/* ADDRESS: GOLDDE 0x0053b830 */
+int gm_AlwaysAllowSpecialObjectUse(void)
+{
+	return 1;
+}
+#endif
+
 /* ADDRESS: GOLDTL 0x005dcbb0 */
 /* ADDRESS: GOLDDETL 0x005be150 */
 /* ADDRESS: GOLDDE 0x005d0530 */
