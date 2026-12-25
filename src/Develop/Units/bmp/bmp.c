@@ -545,10 +545,6 @@ char SaveBMP24(char* path, int width, int height, unsigned char* pixels)
 	return 0;
 }
 
-void bmp_padding_after_save(void)
-{
-}
-
 #endif
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)

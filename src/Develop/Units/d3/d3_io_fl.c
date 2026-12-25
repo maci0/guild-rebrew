@@ -1139,7 +1139,11 @@ void d3_AddFLChunk(char* name, char flag)
 			vfs_WriteVec3(stream, obj->poi[i].unbekannt);
 		}
 	}
+#ifdef REBREW_GOLD
+	vfs_WriteInt(stream, *(int*) &obj->radius);
+#else
 	vfs_WriteInt32(stream, *(int*) &obj->radius);
+#endif
 	for (i = 0; i < obj->anzahl_pol; i++) {
 		FL_VEC tmp;
 

@@ -112,11 +112,13 @@ void vfs_WriteCString(int stream, char* text)
 	vfs_fwrite(text, strlen(text) + 1, 1, (char*) stream);
 }
 
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00401260 */
 void vfs_WriteInt32(int a, int b)
 {
 	vfs_fwrite(&b, 4, 1, (char*) a);
 }
+#endif
 
 /* ADDRESS: GOLDDETL 0x00401240 */
 /* ADDRESS: GOLD 0x00401240 */
@@ -147,9 +149,9 @@ void ReadVfsFourDwords(void* stream, void* dst)
 /* ADDRESS: GOLDDE 0x004012d0 */
 void vfs_WriteVec3(int a1, int* values)
 {
-	vfs_WriteInt32(a1, values[0]);
-	vfs_WriteInt32(a1, values[1]);
-	vfs_WriteInt32(a1, values[2]);
+	stream_write(a1, values[0]);
+	stream_write(a1, values[1]);
+	stream_write(a1, values[2]);
 }
 
 /* ADDRESS: GOLDDETL 0x004012e0 */
