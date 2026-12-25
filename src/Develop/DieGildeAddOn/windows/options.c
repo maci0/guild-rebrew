@@ -709,7 +709,7 @@ void main_ExitToFrameHandler(int);
 int cm_SendQuitGameCommand(void);
 
 #if !defined(REBREW_GOLD)
-void d2_PopulateSaveSlotList(int a, int b, SaveSlotItem* items, SaveFileRec* records, char* path, int mode);
+void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path, int mode);
 void d2_RunPauseOptionsMenu(void);
 #endif
 
@@ -757,8 +757,9 @@ unsigned char io_OptPanelHelp;
 
 /* ADDRESS: GOLDDETL 0x005c0fd0 */
 /* ADDRESS: GOLDDE 0x005d33b0 */
-int vfs_ListFilesByExtension(char* dir, char* ext, FileSlot* output_slot)
+int vfs_ListFilesByExtension(char* dir, char* ext, void* output_slot_ptr)
 {
+	FileSlot* output_slot = (FileSlot*) output_slot_ptr;
 	int match_count;
 	int entry_index;
 	char extension_buffer[0x20];
@@ -794,9 +795,6 @@ int vfs_ListFilesByExtension(char* dir, char* ext, FileSlot* output_slot)
 #if defined(REBREW_GOLD)
 #if defined(REBREW_GOLD)
 #define d2_Controls (*(char**) &d2_Controls)
-#endif
-#if defined(REBREW_GOLD)
-#define vfs_ListFilesByExtension ((int (*)(char*, char*, FileSlot_d2_OpenFileSelector*)) vfs_ListFilesByExtension)
 #endif
 #if defined(REBREW_GOLD)
 #define d2_ShowTxt ((int (*)(D2_TEXT_COORD, D2_TEXT_COORD, char*, int)) d2_ShowTxt)
@@ -896,9 +894,6 @@ int d2_OpenFileSelector(int wait, int mode, int title, char* a4, char* a5, char*
 #undef d2_ShowTxt
 #endif
 #if defined(REBREW_GOLD)
-#undef vfs_ListFilesByExtension
-#endif
-#if defined(REBREW_GOLD)
 #undef d2_Controls
 #endif
 
@@ -907,9 +902,6 @@ int d2_OpenFileSelector(int wait, int mode, int title, char* a4, char* a5, char*
 #if !defined(REBREW_GOLD)
 #if defined(REBREW_GOLD)
 #define d2_Controls (*(char**) &d2_Controls)
-#endif
-#if defined(REBREW_GOLD)
-#define vfs_ListFilesByExtension ((int (*)(char*, char*, FileSlot_d2_OpenFileSelector*)) vfs_ListFilesByExtension)
 #endif
 #if defined(REBREW_GOLD)
 #define d2_ShowTxt ((int (*)(D2_TEXT_COORD, D2_TEXT_COORD, char*, int)) d2_ShowTxt)
@@ -1006,9 +998,6 @@ int d2_OpenFileSelector(int wait, int mode, int title, int a4, int a5, char* out
 #endif
 #if defined(REBREW_GOLD)
 #undef d2_ShowTxt
-#endif
-#if defined(REBREW_GOLD)
-#undef vfs_ListFilesByExtension
 #endif
 #if defined(REBREW_GOLD)
 #undef d2_Controls
@@ -1168,13 +1157,7 @@ done:
 
 #if defined(REBREW_GOLD)
 #if defined(REBREW_GOLD)
-#define vfs_ListFilesByExtension ((int (*)(char*, char*, void*)) vfs_ListFilesByExtension)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_ShowTxt ((int (*)(int, int, char*, int)) d2_ShowTxt)
-#endif
-#if !defined(REBREW_GOLD)
-#define vfs_ListFilesByExtension ((int (*)(char*, char*, void*)) vfs_ListFilesByExtension)
 #endif
 #if !defined(REBREW_GOLD)
 #define d2_SetElementFont ((int (*)(int, int)) d2_SetElementFont)
@@ -1290,22 +1273,13 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 #if !defined(REBREW_GOLD)
 #undef d2_SetElementFont
 #endif
-#if !defined(REBREW_GOLD)
-#undef vfs_ListFilesByExtension
-#endif
 #if defined(REBREW_GOLD)
 #undef d2_ShowTxt
 #endif
-#if defined(REBREW_GOLD)
-#undef vfs_ListFilesByExtension
-#endif
 
 #endif
 
 #if !defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
-#define vfs_ListFilesByExtension ((int (*)(char*, char*, void*)) vfs_ListFilesByExtension)
-#endif
 #if defined(REBREW_GOLD)
 #define d2_ShowTxt ((int (*)(int, int, char*, int)) d2_ShowTxt)
 #endif
@@ -1313,15 +1287,14 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 #define vfs_RootDir (*(int*) &vfs_RootDir)
 #endif
 #if !defined(REBREW_GOLD)
-#define vfs_ListFilesByExtension ((int (*)(char*, char*, void*)) vfs_ListFilesByExtension)
-#endif
-#if !defined(REBREW_GOLD)
 #define d2_SetElementFont ((int (*)(int, int)) d2_SetElementFont)
 #endif
 /* ADDRESS: GOLDTL 0x005e0140 */
 /* ADDRESS: GOLDDETL 0x005c16a0 */
-void d2_PopulateSaveSlotList(int a, int b, SaveSlotItem* items, SaveFileRec* records, char* path, int mode)
+void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path, int mode)
 {
+	SaveSlotItem* items = (SaveSlotItem*) slots;
+	SaveFileRec* records = (SaveFileRec*) files;
 	int i, count, index, element, x;
 	void* file;
 	char header[0xfc], empty[0x210], text[64];
@@ -1454,25 +1427,16 @@ void d2_PopulateSaveSlotList(int a, int b, SaveSlotItem* items, SaveFileRec* rec
 #undef d2_SetElementFont
 #endif
 #if !defined(REBREW_GOLD)
-#undef vfs_ListFilesByExtension
-#endif
-#if !defined(REBREW_GOLD)
 #undef vfs_RootDir
 #endif
 #if defined(REBREW_GOLD)
 #undef d2_ShowTxt
-#endif
-#if defined(REBREW_GOLD)
-#undef vfs_ListFilesByExtension
 #endif
 
 #endif
 #if defined(REBREW_GOLD)
 /* Gold native hover test: window stride 0x3c4/id +0x26c, control stride 0x2ec/parent +0x30. */
 #define d2_Controls ((char*) d2_Controls)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_PopulateSaveSlotList ((void (*)(int, int, void*, void*, char*, int)) d2_PopulateSaveSlotList)
 #endif
 #define d2_CreateWindowScrollbar ((void (*)(int, int, int, int, int, int*, int*, int*)) d2_CreateWindowScrollbar)
 /* ADDRESS: GOLDDETL 0x005c1c60 */
@@ -1580,16 +1544,10 @@ int d2_ShowLoadGameMenu(void)
 #if defined(REBREW_GOLD)
 #undef d2_CreateWindowScrollbar
 #endif
-#if !defined(REBREW_GOLD)
-#undef d2_PopulateSaveSlotList
-#endif
 #if defined(REBREW_GOLD)
 #undef d2_Controls
 #endif
 
-#if !defined(REBREW_GOLD)
-#define d2_PopulateSaveSlotList ((void (*)(int, int, void*, void*, char*, int)) d2_PopulateSaveSlotList)
-#endif
 /* ADDRESS: GOLDDETL 0x005c1e90 */
 /* ADDRESS: GOLDDE 0x005d42b0 */
 int d2_RunLoadNetworkGameDialog(void)
@@ -1650,9 +1608,6 @@ int d2_RunLoadNetworkGameDialog(void)
 	d2_DestroyForm(h);
 	return result;
 }
-#if !defined(REBREW_GOLD)
-#undef d2_PopulateSaveSlotList
-#endif
 
 /* ADDRESS: GOLDDETL 0x005c20a0 */
 /* ADDRESS: GOLDDE 0x005d44c0 */
@@ -1692,17 +1647,15 @@ int d2_EditSlotTextInput(int input_x, int input_y, char* text)
 	return result;
 }
 
-#if !defined(REBREW_GOLD)
-#define d2_PopulateSaveSlotList ((void (*)(int, int, void*, void*, char*, int)) d2_PopulateSaveSlotList)
-#endif
 #if defined(REBREW_GOLD)
 #define g_766320 (*(Blob*) g_766320)
 #endif
 /* ADDRESS: GOLDDETL 0x005c21b0 */
 /* ADDRESS: GOLD 0x005d4720 */
 /* ADDRESS: GOLDDE 0x005d45d0 */
-int d2_RunSaveGameDialog(Blob* src)
+int d2_RunSaveGameDialog(void* src_ptr)
 {
+	Blob* src = (Blob*) src_ptr;
 	int i;
 	int form_id;
 	int slot_list_window;
@@ -1789,13 +1742,7 @@ int d2_RunSaveGameDialog(Blob* src)
 #if defined(REBREW_GOLD)
 #undef g_766320
 #endif
-#if !defined(REBREW_GOLD)
-#undef d2_PopulateSaveSlotList
-#endif
 
-#if !defined(REBREW_GOLD)
-#define d2_PopulateSaveSlotList ((void (*)(int, int, void*, void*, char*, int)) d2_PopulateSaveSlotList)
-#endif
 /* ADDRESS: GOLDDETL 0x005c24f0 */
 /* ADDRESS: GOLDDE 0x005d4920 */
 int d2_ShowNetworkLoadGame(const char* preview)
@@ -1886,9 +1833,6 @@ int d2_ShowNetworkLoadGame(const char* preview)
 	d2_DestroyForm(form_id);
 	return 0;
 }
-#if !defined(REBREW_GOLD)
-#undef d2_PopulateSaveSlotList
-#endif
 
 /* one per opponent */
 /* ADDRESS: GOLDTL 0x005e12d0 */
@@ -3549,14 +3493,8 @@ void ls_SaveNetworkGame(char* saveName, char* saveTitle)
 #if defined(REBREW_GOLD)
 #define g_766320 (*(unsigned char (*)[1]) g_766320)
 #endif
-#if defined(REBREW_GOLD)
-#define d2_RunSaveGameDialog ((int (*)(void*)) d2_RunSaveGameDialog)
-#endif
 #if !defined(REBREW_GOLD)
 #define msx_SetAmbientVolume ((void (*)(void*)) msx_SetAmbientVolume)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_RunSaveGameDialog ((int (*)(void*)) d2_RunSaveGameDialog)
 #endif
 /* ADDRESS: GOLD 0x005d78c0 */
 /* ADDRESS: GOLDDE 0x005d7770 */
@@ -3697,13 +3635,7 @@ void d2_RunPauseOptionsMenu(void)
 	}
 }
 #if !defined(REBREW_GOLD)
-#undef d2_RunSaveGameDialog
-#endif
-#if !defined(REBREW_GOLD)
 #undef msx_SetAmbientVolume
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_RunSaveGameDialog
 #endif
 #if defined(REBREW_GOLD)
 #undef g_766320
@@ -3712,14 +3644,8 @@ void d2_RunPauseOptionsMenu(void)
 #endif
 
 #if !defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
-#define d2_RunSaveGameDialog ((int (*)(void*)) d2_RunSaveGameDialog)
-#endif
 #if !defined(REBREW_GOLD)
 #define msx_SetAmbientVolume ((void (*)(void*)) msx_SetAmbientVolume)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_RunSaveGameDialog ((int (*)(void*)) d2_RunSaveGameDialog)
 #endif
 /* ADDRESS: GOLDTL 0x005e43f0 */
 /* ADDRESS: GOLDDETL 0x005c5800 */
@@ -3860,13 +3786,7 @@ void d2_RunPauseOptionsMenu(void)
 	}
 }
 #if !defined(REBREW_GOLD)
-#undef d2_RunSaveGameDialog
-#endif
-#if !defined(REBREW_GOLD)
 #undef msx_SetAmbientVolume
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_RunSaveGameDialog
 #endif
 
 #endif
