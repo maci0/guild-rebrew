@@ -2,8 +2,8 @@
 
 Usage:
     uv run --frozen python scripts/drop_fnptr_casts.py [--dry-run | --apply | --check]
-        [--verify] [--callee NAME ...] [--skip-list FILE] [--max-files N]
-        [--timeout SECONDS] [--json] [PATHS...]
+        [--verify] [--check-clang-tidy] [--callee NAME ...] [--skip-list FILE]
+        [--max-files N] [--timeout SECONDS] [--json] [PATHS...]
 
 Rewrites call-site casts of the form:
     ((<ret> ([__cdecl|__stdcall|__fastcall|WINAPI|CALLBACK|APIENTRY] *) (<params>)) <ident>)(...)
@@ -13,9 +13,11 @@ to:
 Only simple identifier callees are matched (never struct fields, pointer dereferences,
 subscripts, address-of expressions, comments, string/char literals, or preprocessor
 directives). With ``--apply --verify``, each candidate file is tested via
-``rebrew test <file> --source-targets --no-promote --json``; on regression, binary-search
-isolation keeps only sites that preserve or improve every row's status, graded similarity,
-and instruction diff, restoring exact original bytes for any site or file that fails.
+``rebrew test <file> --source-targets --no-promote --json`` (and optionally
+``scripts/clang-tidy-hook.sh`` when ``--check-clang-tidy`` is enabled); on regression,
+binary-search isolation keeps only sites that preserve or improve every row's status,
+graded similarity, and instruction diff, restoring exact original bytes for any site
+or file that fails.
 """
 
 from __future__ import annotations
@@ -23,11 +25,13 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import subprocess
 import sys
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from typing import Any
 
 CALLCONV_TOKENS: frozenset[str] = frozenset(
@@ -91,6 +95,7 @@ STATUS_RANK: dict[str, int] = {
 }
 DEFAULT_TIMEOUT = 900.0
 METADATA_FILE = "rebrew-functions.toml"
+CLANG_TIDY_HOOK = "scripts/clang-tidy-hook.sh"
 CONTEXT_MAX_LEN = 100
 
 
@@ -824,6 +829,90 @@ def _run_rebrew_test(root: Path, rel: str, timeout: float) -> dict[str, RowMetri
     return parse_test_json(proc.stdout)
 
 
+def _is_git_tracked_at_head(root: Path, rel: str, timeout: float) -> bool:
+    """Return True if *rel* exists in git ``HEAD`` under *root*."""
+    cmd = ["git", "cat-file", "-e", f"HEAD:{rel}"]
+    try:
+        proc = subprocess.run(  # noqa: S603
+            cmd,
+            cwd=root,
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=timeout,
+        )
+    except subprocess.TimeoutExpired, OSError:
+        return False
+    return proc.returncode == 0
+
+
+def _run_clang_tidy(root: Path, rel: str, timeout: float) -> bool:
+    """Run ``scripts/clang-tidy-hook.sh`` on *rel* and return True if it exits 0.
+
+    When *rel* is tracked at git ``HEAD``, stages *rel* into a temporary ``GIT_INDEX_FILE``
+    seeded from ``HEAD`` and runs ``--staged <rel>`` so unchanged pre-existing compiler
+    errors on ``HEAD`` are discounted while any new diagnostic on edited lines fails,
+    without touching the repository's real git index. Otherwise invokes the hook directly
+    on *rel*.
+    """
+    hook = root / CLANG_TIDY_HOOK
+    if not hook.is_file():
+        return False
+
+    try:
+        if _is_git_tracked_at_head(root, rel, timeout):
+            with TemporaryDirectory(prefix="drop-fnptr-git-idx-") as tmp_dir:
+                env = {**os.environ, "GIT_INDEX_FILE": str(Path(tmp_dir) / "index")}
+                read_cmd = ["git", "read-tree", "HEAD"]
+                read_proc = subprocess.run(  # noqa: S603
+                    read_cmd,
+                    cwd=root,
+                    env=env,
+                    capture_output=True,
+                    text=True,
+                    check=False,
+                    timeout=timeout,
+                )
+                if read_proc.returncode != 0:
+                    return False
+                add_cmd = ["git", "add", "--", rel]
+                add_proc = subprocess.run(  # noqa: S603
+                    add_cmd,
+                    cwd=root,
+                    env=env,
+                    capture_output=True,
+                    text=True,
+                    check=False,
+                    timeout=timeout,
+                )
+                if add_proc.returncode != 0:
+                    return False
+                hook_cmd = ["bash", str(hook), "--staged", rel]
+                proc = subprocess.run(  # noqa: S603
+                    hook_cmd,
+                    cwd=root,
+                    env=env,
+                    capture_output=True,
+                    text=True,
+                    check=False,
+                    timeout=timeout,
+                )
+                return proc.returncode == 0
+
+        hook_cmd = ["bash", str(hook), rel]
+        proc = subprocess.run(  # noqa: S603
+            hook_cmd,
+            cwd=root,
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=timeout,
+        )
+    except subprocess.TimeoutExpired, OSError:
+        return False
+    return proc.returncode == 0
+
+
 def _snapshot_metadata(root: Path) -> tuple[Path, bytes | None]:
     meta = root / METADATA_FILE
     if meta.is_file():
@@ -846,8 +935,9 @@ def _trial_subset(
     subset: list[Candidate],
     baseline: dict[str, RowMetrics],
     timeout: float,
+    check_clang_tidy: bool = False,
 ) -> bool:
-    """Write *subset* applied to *orig_text*, run rebrew test, and check invariants."""
+    """Write *subset* applied to *orig_text*, run rebrew test (and optional clang-tidy)."""
     meta, before = _snapshot_metadata(root)
     new_text = apply_candidates(orig_text, subset)
     (root / rel).write_bytes(new_text.encode("utf-8", errors="surrogateescape"))
@@ -855,7 +945,9 @@ def _trial_subset(
         rows = _run_rebrew_test(root, rel, timeout)
     finally:
         _restore_metadata(meta, before)
-    return is_acceptable_transition(baseline, rows)
+    if not is_acceptable_transition(baseline, rows):
+        return False
+    return not check_clang_tidy or _run_clang_tidy(root, rel, timeout)
 
 
 def _partition_safe(
@@ -867,12 +959,19 @@ def _partition_safe(
     baseline: dict[str, RowMetrics],
     timeout: float,
     known_combined_bad: bool = False,
+    check_clang_tidy: bool = False,
 ) -> tuple[list[Candidate], list[Candidate]]:
     """Binary-search *pending* to keep the maximal jointly verified subset."""
     if not pending:
         return kept, []
     if not known_combined_bad and _trial_subset(
-        root, rel, orig_text, [*kept, *pending], baseline, timeout
+        root,
+        rel,
+        orig_text,
+        [*kept, *pending],
+        baseline,
+        timeout,
+        check_clang_tidy=check_clang_tidy,
     ):
         return [*kept, *pending], []
     if len(pending) == 1:
@@ -882,7 +981,15 @@ def _partition_safe(
     left = pending[:mid]
     right = pending[mid:]
 
-    if _trial_subset(root, rel, orig_text, [*kept, *left], baseline, timeout):
+    if _trial_subset(
+        root,
+        rel,
+        orig_text,
+        [*kept, *left],
+        baseline,
+        timeout,
+        check_clang_tidy=check_clang_tidy,
+    ):
         kept_after_left = [*kept, *left]
         # At this point kept + left + right is known bad (either from the caller or the
         # initial trial above), so avoid re-running the identical combined trial.
@@ -895,14 +1002,31 @@ def _partition_safe(
             baseline,
             timeout,
             known_combined_bad=True,
+            check_clang_tidy=check_clang_tidy,
         )
         return kept_final, bad_right
 
     kept_after_left, bad_left = _partition_safe(
-        root, rel, orig_text, kept, left, baseline, timeout, known_combined_bad=True
+        root,
+        rel,
+        orig_text,
+        kept,
+        left,
+        baseline,
+        timeout,
+        known_combined_bad=True,
+        check_clang_tidy=check_clang_tidy,
     )
     kept_final, bad_right = _partition_safe(
-        root, rel, orig_text, kept_after_left, right, baseline, timeout, known_combined_bad=False
+        root,
+        rel,
+        orig_text,
+        kept_after_left,
+        right,
+        baseline,
+        timeout,
+        known_combined_bad=False,
+        check_clang_tidy=check_clang_tidy,
     )
     return kept_final, [*bad_left, *bad_right]
 
@@ -914,8 +1038,9 @@ def verify_and_apply_file(
     orig_text: str,
     candidates: list[Candidate],
     timeout: float,
+    check_clang_tidy: bool = False,
 ) -> tuple[list[Candidate], list[Candidate], bool, str | None]:
-    """Verify candidates in *rel* via rebrew test and write only safe edits.
+    """Verify candidates in *rel* via rebrew test (and optional clang-tidy) and keep safe edits.
 
     Restores exact *orig_bytes* if baseline fails, if no candidates survive, or on error.
     """
@@ -931,9 +1056,21 @@ def verify_and_apply_file(
         path.write_bytes(orig_bytes)
         return [], list(candidates), False, reason
 
+    if check_clang_tidy and not _run_clang_tidy(root, rel, timeout):
+        path.write_bytes(orig_bytes)
+        return [], list(candidates), False, "baseline fails clang-tidy"
+
     try:
         kept, reverted = _partition_safe(
-            root, rel, orig_text, [], candidates, baseline, timeout, known_combined_bad=False
+            root,
+            rel,
+            orig_text,
+            [],
+            candidates,
+            baseline,
+            timeout,
+            known_combined_bad=False,
+            check_clang_tidy=check_clang_tidy,
         )
     except BaseException:
         path.write_bytes(orig_bytes)
@@ -998,6 +1135,7 @@ def _process_file(
     apply_mode: bool,
     verify_mode: bool,
     timeout: float,
+    check_clang_tidy: bool = False,
 ) -> FileResult:
     rel = _rel_path(path, root)
     orig_bytes = path.read_bytes()
@@ -1039,7 +1177,13 @@ def _process_file(
 
     if verify_mode:
         kept, reverted, ok, err = verify_and_apply_file(
-            root, rel, orig_bytes, orig_text, active, timeout
+            root,
+            rel,
+            orig_bytes,
+            orig_text,
+            active,
+            timeout,
+            check_clang_tidy=check_clang_tidy,
         )
         return FileResult(
             path=rel,
@@ -1098,6 +1242,14 @@ def build_parser() -> argparse.ArgumentParser:
         ),
     )
     parser.add_argument(
+        "--check-clang-tidy",
+        action="store_true",
+        help=(
+            "With --verify, also run scripts/clang-tidy-hook.sh after rebrew test passes "
+            "and isolate/revert sites that introduce new clang-tidy diagnostics."
+        ),
+    )
+    parser.add_argument(
         "--callee",
         action="append",
         dest="callees",
@@ -1142,6 +1294,8 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.verify and not args.apply:
         parser.error("--verify requires --apply")
+    if args.check_clang_tidy and not args.verify:
+        parser.error("--check-clang-tidy requires --verify")
     if args.max_files is not None and args.max_files < 0:
         parser.error("--max-files must be non-negative")
     if args.timeout <= 0:
@@ -1151,6 +1305,7 @@ def main(argv: list[str] | None = None) -> int:
     files = _collect_c_files(args.paths, root)
     apply_mode = bool(args.apply)
     verify_mode = bool(args.verify)
+    check_clang_tidy = bool(args.check_clang_tidy)
     callee_filter = frozenset(args.callees) if args.callees else None
     skip_rules = load_skip_list(args.skip_list) if args.skip_list else SkipRules()
 
@@ -1168,6 +1323,7 @@ def main(argv: list[str] | None = None) -> int:
             apply_mode=apply_mode,
             verify_mode=verify_mode,
             timeout=args.timeout,
+            check_clang_tidy=check_clang_tidy,
         )
         results.append(res)
         if res.applied or res.reverted:
@@ -1189,6 +1345,7 @@ def main(argv: list[str] | None = None) -> int:
         payload: dict[str, Any] = {
             "dry_run": not apply_mode,
             "verified_mode": verify_mode,
+            "check_clang_tidy": check_clang_tidy,
             "files_scanned": len(results),
             "files_with_candidates": len([r for r in results if r.found]),
             "files_changed": len(changed_files),

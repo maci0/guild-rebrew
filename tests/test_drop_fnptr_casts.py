@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -302,12 +303,21 @@ def test_skip_list_formats_and_check_exit(tmp_path: Path) -> None:
     assert chk.returncode == 0
 
 
-def test_verify_requires_apply(tmp_path: Path) -> None:
+def test_verify_requires_apply_and_clang_tidy_requires_verify(tmp_path: Path) -> None:
     f = tmp_path / "a.c"
     f.write_text("void f(void) { ((void (*)(void)) g)(); }\n", encoding="utf-8")
+
     proc = _run_tool(["--dry-run", "--verify", str(f)], cwd=tmp_path)
     assert proc.returncode == 2
     assert "--verify requires --apply" in proc.stderr
+
+    proc2 = _run_tool(["--apply", "--check-clang-tidy", str(f)], cwd=tmp_path)
+    assert proc2.returncode == 2
+    assert "--check-clang-tidy requires --verify" in proc2.stderr
+
+    proc3 = _run_tool(["--dry-run", "--check-clang-tidy", str(f)], cwd=tmp_path)
+    assert proc3.returncode == 2
+    assert "--check-clang-tidy requires --verify" in proc3.stderr
 
 
 def _make_row(
@@ -523,3 +533,160 @@ def test_verify_restores_exact_bytes_when_baseline_or_all_sites_fail(
     assert kept2 == []
     assert len(reverted2) == 1
     assert c_file.read_bytes() == orig_bytes
+
+
+def test_verify_with_clang_tidy_isolates_tidy_and_byte_regressions(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    names = ["ok0", "bad_bytes", "ok2", "bad_tidy", "ok4", "bad_tidy2"]
+    orig_text = "\n".join(
+        ["void f(void) {", *(f"    ((void (*)(void)) {name})();" for name in names), "}\n"]
+    )
+    orig_bytes = orig_text.encode("utf-8")
+    c_file = tmp_path / "f.c"
+    c_file.write_bytes(orig_bytes)
+
+    baseline = {
+        "T:0x1:_f": tool.RowMetrics(
+            status="RELOC", graded_similarity=100.0, instr_diff=0, similarity=100.0
+        )
+    }
+    tidy_calls_after_byte_fail = 0
+
+    def fake_rebrew(root: Path, rel: str, _timeout: float) -> dict[str, tool.RowMetrics]:
+        text = (root / rel).read_text(encoding="utf-8")
+        if "((void (*)(void)) bad_bytes)()" not in text:
+            return {
+                "T:0x1:_f": tool.RowMetrics(
+                    status="NEAR_MATCHING", graded_similarity=98.0, instr_diff=2
+                )
+            }
+        return baseline
+
+    def fake_tidy(root: Path, rel: str, _timeout: float) -> bool:
+        nonlocal tidy_calls_after_byte_fail
+        text = (root / rel).read_text(encoding="utf-8")
+        if "((void (*)(void)) bad_bytes)()" not in text:
+            tidy_calls_after_byte_fail += 1
+        return "((void (*)(void)) bad_tidy)()" in text and "((void (*)(void)) bad_tidy2)()" in text
+
+    monkeypatch.setattr(tool, "_run_rebrew_test", fake_rebrew)
+    monkeypatch.setattr(tool, "_run_clang_tidy", fake_tidy)
+
+    cands = tool.find_candidates(orig_text, "f.c")
+    kept, reverted, ok, err = tool.verify_and_apply_file(
+        tmp_path, "f.c", orig_bytes, orig_text, cands, 10.0, check_clang_tidy=True
+    )
+    assert ok is True
+    assert err is None
+    assert tidy_calls_after_byte_fail == 0
+    assert [c.callee for c in kept] == ["ok0", "ok2", "ok4"]
+    assert [c.callee for c in reverted] == ["bad_bytes", "bad_tidy", "bad_tidy2"]
+
+    final_text = c_file.read_text(encoding="utf-8")
+    for kept_name in ("ok0", "ok2", "ok4"):
+        assert f"    {kept_name}();" in final_text
+    for bad_name in ("bad_bytes", "bad_tidy", "bad_tidy2"):
+        assert f"((void (*)(void)) {bad_name})();" in final_text
+
+
+def test_verify_with_clang_tidy_aborts_when_baseline_fails_tidy(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    orig_bytes = b"void f(void) {\n    ((void (*)(void)) ok0)();\n}\n"
+    orig_text = orig_bytes.decode("utf-8")
+    c_file = tmp_path / "f.c"
+    c_file.write_bytes(orig_bytes)
+    cands = tool.find_candidates(orig_text, "f.c")
+
+    monkeypatch.setattr(
+        tool,
+        "_run_rebrew_test",
+        lambda *_a: {
+            "T:0x1:_f": tool.RowMetrics(status="EXACT", graded_similarity=100.0, instr_diff=0)
+        },
+    )
+    monkeypatch.setattr(tool, "_run_clang_tidy", lambda *_a: False)
+
+    kept, reverted, ok, err = tool.verify_and_apply_file(
+        tmp_path, "f.c", orig_bytes, orig_text, cands, 10.0, check_clang_tidy=True
+    )
+    assert ok is False
+    assert err == "baseline fails clang-tidy"
+    assert kept == []
+    assert len(reverted) == 1
+    assert c_file.read_bytes() == orig_bytes
+
+
+def test_run_clang_tidy_uses_temp_index_for_git_tracked_and_direct_for_untracked(
+    tmp_path: Path,
+) -> None:
+    scripts_dir = tmp_path / "scripts"
+    scripts_dir.mkdir()
+    hook = scripts_dir / "clang-tidy-hook.sh"
+    # Stub hook records args and checks git diff --cached when --staged is passed.
+    hook.write_text(
+        "#!/bin/sh\n"
+        "set -eu\n"
+        'printf "%s\\n" "$*" > hook_args.txt\n'
+        'if [ "${1:-}" = "--staged" ]; then\n'
+        "    shift\n"
+        '    git diff --cached -- "$1" > staged_diff.txt\n'
+        '    if grep -q "BAD_CALL" "$1"; then exit 1; fi\n'
+        "    exit 0\n"
+        "fi\n"
+        'if grep -q "BAD_CALL" "$1"; then exit 1; fi\n'
+        "exit 0\n",
+        encoding="utf-8",
+    )
+
+    # 1. Non-git directory invokes hook directly without --staged.
+    plain = tmp_path / "plain.c"
+    plain.write_text("void f(void) { OK_CALL(); }\n", encoding="utf-8")
+    assert tool._run_clang_tidy(tmp_path, "plain.c", 10.0) is True  # noqa: SLF001
+    assert (tmp_path / "hook_args.txt").read_text(encoding="utf-8").strip() == "plain.c"
+
+    plain.write_text("void f(void) { BAD_CALL(); }\n", encoding="utf-8")
+    assert tool._run_clang_tidy(tmp_path, "plain.c", 10.0) is False  # noqa: SLF001
+
+    # 2. Git-tracked file uses --staged with a temporary GIT_INDEX_FILE, leaving real index clean.
+    git_bin = shutil.which("git")
+    assert git_bin is not None
+    git_env = {
+        "PATH": "/usr/bin:/bin:/usr/local/bin",
+        "GIT_AUTHOR_NAME": "Test",
+        "GIT_AUTHOR_EMAIL": "test@example.com",
+        "GIT_COMMITTER_NAME": "Test",
+        "GIT_COMMITTER_EMAIL": "test@example.com",
+    }
+    subprocess.run([git_bin, "init"], cwd=tmp_path, env=git_env, check=True)  # noqa: S603
+    tracked = tmp_path / "tracked.c"
+    tracked.write_text("void f(void) { ((void (*)(void)) OK_CALL)(); }\n", encoding="utf-8")
+    subprocess.run(  # noqa: S603
+        [git_bin, "add", "tracked.c"], cwd=tmp_path, env=git_env, check=True
+    )
+    subprocess.run(  # noqa: S603
+        [git_bin, "commit", "-m", "init"], cwd=tmp_path, env=git_env, check=True
+    )
+
+    # Modify working tree without staging in the real index.
+    tracked.write_text("void f(void) { OK_CALL(); }\n", encoding="utf-8")
+    assert tool._run_clang_tidy(tmp_path, "tracked.c", 10.0) is True  # noqa: SLF001
+    assert (tmp_path / "hook_args.txt").read_text(encoding="utf-8").strip() == "--staged tracked.c"
+    assert "+void f(void) { OK_CALL(); }" in (tmp_path / "staged_diff.txt").read_text(
+        encoding="utf-8"
+    )
+    # Real git index must still have no staged changes.
+    cached = subprocess.run(  # noqa: S603
+        [git_bin, "diff", "--cached", "--name-only"],
+        cwd=tmp_path,
+        env=git_env,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert cached.stdout.strip() == ""
+
+    # Failing edit returns False via --staged.
+    tracked.write_text("void f(void) { BAD_CALL(); }\n", encoding="utf-8")
+    assert tool._run_clang_tidy(tmp_path, "tracked.c", 10.0) is False  # noqa: SLF001
