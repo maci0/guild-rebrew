@@ -107,7 +107,20 @@ if(REBREW_BUILD_GOLD)
   rebrew_add_client_scaffolds(GOLD_SOURCES gold symbol_stubs.c ../hourly_weather.c ../interface_ids.c)
 
   # LINK writes the objects in the order of its command line.
-  rebrew_order_sources(GOLD_SOURCES "Europa1400Gold.exe" GOLD)
+  rebrew_order_sources(GOLD_SOURCES "Europa1400Gold.exe" GOLD
+    --first-va adler32.c=0x004616c0
+    --first-va crc32.c=0x004617f0
+    --first-va deflate.c=0x00461930
+    --first-va gzio.c=0x00462c40
+    --first-va infblock.c=0x00463740
+    --first-va infcodes.c=0x004644f0
+    --first-va inffast.c=0x00464c50
+    --first-va inflate.c=0x00464fb0
+    --first-va inftrees.c=0x00465590
+    --first-va infutil.c=0x00465cb0
+    --first-va trees.c=0x00465df0
+    --first-va unzip.c=0x00467830
+    --first-va zutil.c=0x00468760)
 
   if(GOLD_SOURCES)
     rebrew_add_client(europa1400gold Europa1400Gold GOLD_SOURCES)
@@ -137,18 +150,22 @@ if(REBREW_BUILD_GOLDTL)
   # Sort inputs by first-function VA using bindings and explicit overrides.
   # Verify actual linked placement after the link.
   rebrew_order_sources(GOLDTL_SOURCES "Europa1400Gold_TL.exe" GOLDTL
-    --first-va adler32.c=0x45d3f0
-    --first-va crc32.c=0x45d5f0
-    --first-va deflate.c=0x45da70
-    --first-va gzio.c=0x45ee00
-    --first-va infblock.c=0x45fc50
-    --first-va infcodes.c=0x460a50
-    --first-va inffast.c=0x4611b0
-    --first-va inflate.c=0x461560
-    --first-va inftrees.c=0x462200
-    --first-va trees.c=0x462da0
-    --first-va unzip.c=0x4645a0
-    --first-va minigzip.c=0x462500)
+    --first-va adler32.c=0x0045d3f0
+    --first-va compress.c=0x0045d520
+    --first-va crc32.c=0x0045d5f0
+    --first-va deflate.c=0x0045d740
+    --first-va gzio.c=0x0045ee00
+    --first-va infblock.c=0x0045fc50
+    --first-va infcodes.c=0x00460a50
+    --first-va inffast.c=0x004611b0
+    --first-va inflate.c=0x00461510
+    --first-va inftrees.c=0x00461ca0
+    --first-va infutil.c=0x004623c0
+    --first-va minigzip.c=0x00462500
+    --first-va trees.c=0x00462a00
+    --first-va uncompr.c=0x00464500
+    --first-va unzip.c=0x004645a0
+    --first-va zutil.c=0x004657f0)
 
   if(GOLDTL_SOURCES)
     rebrew_add_client(europa1400gold_tl Europa1400Gold_TL GOLDTL_SOURCES)
@@ -168,7 +185,20 @@ if(REBREW_BUILD_GOLDDETL)
   list(FILTER GOLDDETL_SOURCES EXCLUDE REGEX "/crt_region/")
   rebrew_append_client_zlib(GOLDDETL_SOURCES)
   rebrew_add_client_scaffolds(GOLDDETL_SOURCES golddetl symbol_stubs.c)
-  rebrew_order_sources(GOLDDETL_SOURCES "GildeGold_TL.exe" GOLDDETL)
+  rebrew_order_sources(GOLDDETL_SOURCES "GildeGold_TL.exe" GOLDDETL
+    --first-va adler32.c=0x004523a0
+    --first-va crc32.c=0x004524d0
+    --first-va deflate.c=0x00452610
+    --first-va gzio.c=0x00453920
+    --first-va infblock.c=0x00454430
+    --first-va infcodes.c=0x004551e0
+    --first-va inffast.c=0x00455940
+    --first-va inflate.c=0x00455ca0
+    --first-va inftrees.c=0x00456280
+    --first-va infutil.c=0x004569a0
+    --first-va trees.c=0x00456ae0
+    --first-va unzip.c=0x00458520
+    --first-va zutil.c=0x00459450)
   rebrew_add_client(gildegold_tl GildeGold_TL GOLDDETL_SOURCES)
   rebrew_client_libraries(gildegold_tl LIBRARIES ${GOLDDETL_EXTERNAL_LIBS})
   target_link_options(gildegold_tl PRIVATE "/OPT:REF")
@@ -179,7 +209,20 @@ if(REBREW_BUILD_GOLDDE)
   list(FILTER GOLDDE_SOURCES EXCLUDE REGEX "/crt_region/")
   rebrew_append_client_zlib(GOLDDE_SOURCES)
   rebrew_add_client_scaffolds(GOLDDE_SOURCES goldde symbol_stubs.c ../hourly_weather.c ../interface_ids.c)
-  rebrew_order_sources(GOLDDE_SOURCES "GildeGold.exe" GOLDDE)
+  rebrew_order_sources(GOLDDE_SOURCES "GildeGold.exe" GOLDDE
+    --first-va adler32.c=0x004616d0
+    --first-va crc32.c=0x00461800
+    --first-va deflate.c=0x00461940
+    --first-va gzio.c=0x00462c50
+    --first-va infblock.c=0x00463750
+    --first-va infcodes.c=0x00464500
+    --first-va inffast.c=0x00464c60
+    --first-va inflate.c=0x00464fc0
+    --first-va inftrees.c=0x004655a0
+    --first-va infutil.c=0x00465cc0
+    --first-va trees.c=0x00465e00
+    --first-va unzip.c=0x00467840
+    --first-va zutil.c=0x00468770)
   rebrew_add_client(gildegold GildeGold GOLDDE_SOURCES)
   target_link_libraries(gildegold PRIVATE ${GOLDDE_EXTERNAL_LIBS} DXGUID.lib)
   target_link_options(gildegold PRIVATE "/OPT:NOREF")

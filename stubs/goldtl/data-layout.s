@@ -36,7 +36,6 @@ VAR _txt_EntryCount, 0x6b7f98
 VAR _txt_LabelCount, 0x6b7f9c
 VAR _txt_TextBuffer, 0x6b7fa0
 VAR _txt_TextBufferSize, 0x6b7fa4
-VAR _tb_TimerTicks, 0x6b7fb8
 VAR _d3_EditorModeEnabled, 0x6b8004
 VAR _d3_CurrentTick, 0x6b8008
 VAR _d3_CurrentContextIndex, 0x6b8010
@@ -232,7 +231,7 @@ VAR _g_773da8, 0x773da8
 VAR _gm_CityEntity, 0x773da8
 VAR _ls_SaveSlotIndex, 0x773de8
 VAR _d3_CamDragSavedMouseBottom, 0x773df0
-VAR _g_773df4, 0x773df4
+VAR _d3_LastCameraPanVelY, 0x773df4
 VAR _d3_CamDragLastMouseY, 0x773df8
 VAR _sv_PrevHoveredSceneObject, 0x773dfc
 VAR _d3_CamDragSavedMouseRight, 0x773e00
@@ -240,7 +239,7 @@ VAR _g_773e04, 0x773e04
 VAR _d3_CamLastTrackedPosX, 0x773e14
 VAR _d3_CamLastTrackedPosY, 0x773e18
 VAR _d3_CamLastTrackedPosZ, 0x773e1c
-VAR _g_773e24, 0x773e24
+VAR _d3_LastCameraPos, 0x773e24
 VAR _d3_CamDragSavedMouseLeft, 0x773e34
 VAR _d3_CamDragLastMouseX, 0x773e38
 VAR _d3_CamOrbitAnchorY, 0x773e3c
@@ -308,7 +307,7 @@ VAR _d3_CameraDragLastX, 0x774738
 VAR _d3_CameraDragLastY, 0x77473c
 VAR _d3_CameraDragActive, 0x774740
 VAR _d3_CameraPanVelX, 0x774744
-VAR _g_774748, 0x774748
+VAR _d3_LastCameraPanVelX, 0x774748
 VAR _d3_CameraPanVelY, 0x77474c
 VAR _d3_CameraPanLastTick, 0x774750
 VAR _d3_CamDragRestoreCursorX, 0x774754
@@ -326,7 +325,7 @@ VAR _d2_LastSelectedBuilding, 0x774780
 VAR _d2_PrevSelectedBuilding, 0x774784
 VAR _d2_LastSelectedItem, 0x774788
 VAR _d2_PrevSelectedPerson, 0x77478c
-VAR _g_774790, 0x774790
+VAR _d2_PrevSelectionGuardFlag, 0x774790
 VAR _d2_PrevSelectedCount, 0x774794
 VAR _sv_SceneHoverTimer, 0x774798
 VAR _sv_SelectedCharacter, 0x77479c
@@ -448,7 +447,7 @@ VAR _gm_LastGameTimeHour, 0x7e1f74
 VAR _main_AppInstance, 0x7e1f80
 VAR _main_Instance, 0x7e1f80
 VAR _cm_StartingBonusChoices, 0x7e1fa0
-VAR _g_7e1fc0, 0x7e1fc0
+VAR _d2_ParentSelection, 0x7e1fc0
 VAR _nt_IniHostName, 0x7e2000
 VAR _main_IniDirPath, 0x7e2080
 VAR _ls_NetworkSavePath, 0x7e21a0
@@ -473,7 +472,7 @@ VAR _nt_ServerPort, 0x7e2510
 VAR _nt_LocalSessionInfo, 0x7e2520
 VAR _g_7e254a, 0x7e254a
 VAR _g_7e25a0, 0x7e25a0
-VAR _g_7e25e0, 0x7e25e0
+VAR _nt_ServerDllDir, 0x7e25e0
 VAR _d3_MouseDragRotation, 0x7e26f0
 VAR _d2_InsideBuildingActive, 0x7e2700
 VAR _sv_EntityGreyTintFlags, 0x7e2760
@@ -517,12 +516,12 @@ VAR _d2_SelectedPerson, 0x7ea360
 VAR _d2_GroundplanElements, 0x7ea380
 VAR _sv_SelectionClearedFlag, 0x7ea3bc
 VAR _ls_SavePreviewPixels, 0x7ea3c0
-VAR _g_76f920, 0x7f39c0
-VAR _g_76f924, 0x7f39c4
+VAR _ls_LoadedHeaderVersion, 0x7f39c0
+VAR _ls_LoadedHeaderFlags, 0x7f39c4
 VAR _g_7f3a30, 0x7f3a30
 VAR _g_7f3a34, 0x7f3a34
 VAR _ls_LoadedDifficultyLevel, 0x7f3a58
-VAR _g_76f9bc, 0x7f3a5c
+VAR _ls_LoadedHeaderTitle, 0x7f3a5c
 VAR _ls_NetSavePeerChecksums, 0x7f3ac0
 VAR _g_76fa60, 0x7f3b00
 VAR _gm_CollectedTradeItemCount, 0x7f3ee4
@@ -678,7 +677,7 @@ VAR _g_9a9210, 0x9a9210
 VAR _g_9a9214, 0x9a9214
 VAR _g_9a9218, 0x9a9218
 VAR _g_9a921c, 0x9a921c
-VAR _g_9a9648, 0x9a9648
+VAR _cut_SavedContextIndex, 0x9a9648
 VAR _cut_Cutscenes, 0x9a9660
 VAR _cut_DuelFighterA, 0x9afde0
 VAR _cut_DuelFighterB, 0x9afde4
@@ -687,7 +686,7 @@ VAR _gm_TaskProgressCounter, 0x9b0000
 VAR _cut_RandomSeed, 0x9b0820
 VAR _he_EventCallbacks, 0x9b0840
 VAR _cut_CutsceneSpectators, 0x9b0dc0
-VAR _g_9b0e00, 0x9b0e00
+VAR _cut_SavedEventContextId, 0x9b0e00
 VAR _cut_ParticipantSlots, 0x9b0e20
 VAR _cut_TrialVerdicts, 0x9b0eb4
 VAR _cut_TrialVoteRecord1Field84, 0x9b1210
@@ -797,7 +796,7 @@ VAR _g_1040624, 0x1040624
 VAR _d3_ReflectionNormalMatrix, 0x1040c80
 VAR _d3_ReflectionMatrix, 0x1040cc0
 VAR _d3_ViewportZFar, 0x10421a0
-VAR _g_10421c0, 0x10421c0
+VAR _d3_AnimListEndSentinel, 0x10421c0
 VAR _d3_AnimListHead, 0x1042320
 VAR _g_1042324, 0x1042324
 VAR _d3_SceneRootSentinel, 0x1042340
@@ -815,7 +814,7 @@ VAR _d3_FogInvRange, 0x1042588
 VAR _d3_FrustumCornerRays, 0x10425a0
 VAR _d3_RasterVertexZ, 0x10425f0
 VAR _d3_SceneFogStart, 0x10425fc
-VAR _g_1042a00, 0x1042a00
+VAR _d3_CurrentSceneStat, 0x1042a00
 VAR _d3_FrameVertexCount, 0x1042a04
 VAR _d3_RenderedFaceCount, 0x1042a08
 VAR _d3_RasterLeftZStep, 0x1042a0c
@@ -831,7 +830,7 @@ VAR _d3_ViewportScreenHeight, 0x1042a24
 VAR _d3_ViewportScreenWidth, 0x1042a28
 VAR _d3_RasterRightXStep, 0x1042a2c
 VAR _g_1042a2c, 0x1042a2c
-VAR _g_1042a40, 0x1042a40
+VAR _d3_ModelListEndSentinel, 0x1042a40
 VAR _d3_ModelListHead, 0x1042c38
 VAR _g_1042c3c, 0x1042c3c
 VAR _d3_FogStart, 0x1042ce4
@@ -882,7 +881,7 @@ VAR _g_1052ba0, 0x1052ba0
 VAR _d3_AnimListTail, 0x1052ba4
 VAR _g_1052ba4, 0x1052ba4
 VAR _d3_RenderedVertexCount, 0x1052bac
-VAR _g_1052bb0, 0x1052bb0
+VAR _d3_CurrentSceneAuxStat, 0x1052bb0
 VAR _d3_ViewportHalfHeight, 0x1052bb4
 VAR _d3_ViewportHalfFovY, 0x1052bb8
 VAR _d3_ViewportHalfWidth, 0x1052bbc
@@ -901,8 +900,8 @@ VAR _txt_TextBankBuffers, 0x149d188
 VAR _txt_LabelDepths, 0x14a0b20
 VAR _txt_LabelEntryIndices, 0x14b7320
 VAR _sb_VoicePoolBase, 0x14cbc20
-VAR _g_14ce72c, 0x14ce72c
-VAR _g_14ce744, 0x14ce744
+VAR _d3_ShadowModeHeight, 0x14ce72c
+VAR _d3_ShadowModeWidth, 0x14ce744
 VAR _g_14ce77c, 0x14ce77c
 VAR _io_InputHwnd, 0x14ce89c
 VAR _io_MouseDevice, 0x14ce8a0
