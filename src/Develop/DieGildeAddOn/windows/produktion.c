@@ -6177,12 +6177,6 @@ void d3_ReleaseUnusedSceneObjects(void)
 	}
 }
 
-#if defined(REBREW_GOLD)
-#define d3_TransformPoint ((void (*)(char*, float*, float*)) d3_TransformPoint)
-#endif
-#if !defined(REBREW_GOLD)
-#define d3_TransformPoint ((void (*)(char*, float*, float*)) d3_TransformPoint)
-#endif
 /* ADDRESS: GOLDTL 0x00598550 */
 /* ADDRESS: GOLDDETL 0x0057dd00 */
 /* ADDRESS: GOLDDE 0x0058fba0 */
@@ -6194,11 +6188,7 @@ char lc_MatchGebaeudeBauplatzNode(char* object, void* context)
 
 	result = context;
 	if (strnicmp(object, "bk_", 3) == 0 || strnicmp(object + 1, "bk_", 3) == 0) {
-#ifdef REBREW_GOLD
-		d3_TransformPoint(object, (float*) (object + 0x4c), position);
-#else
-		d3_TransformPoint(object, (float*) (object + 0x4c), position);
-#endif
+		d3_TransformPoint(object, object + 0x4c, position);
 		if (CompareVector3WithinTolerance(result->position, position, 100.0f)) {
 			result->node = object;
 			name = strstr(object, "bk_");
@@ -6210,25 +6200,7 @@ char lc_MatchGebaeudeBauplatzNode(char* object, void* context)
 	}
 	return 1;
 }
-#if !defined(REBREW_GOLD)
-#undef d3_TransformPoint
-#endif
-#if defined(REBREW_GOLD)
-#undef d3_TransformPoint
-#endif
 
-#if defined(REBREW_GOLD)
-#define d3_TransformPoint ((void (*)(char*, float*, float*)) d3_TransformPoint)
-#endif
-#if defined(REBREW_GOLD)
-#define d3_VisitSceneObjects ((char (*)(char*, char*, unsigned int, void*, void*)) d3_VisitSceneObjects)
-#endif
-#if !defined(REBREW_GOLD)
-#define d3_TransformPoint ((void (*)(char*, float*, float*)) d3_TransformPoint)
-#endif
-#if !defined(REBREW_GOLD)
-#define d3_VisitSceneObjects ((char (*)(char*, char*, unsigned int, void*, void*)) d3_VisitSceneObjects)
-#endif
 /* ADDRESS: GOLDDETL 0x0057dda0 */
 /* ADDRESS: GOLDDE 0x0058fc40 */
 int lc_GetGebaeudeBauplatz(LC_GEBAEUDE_BAUPLATZ* out, unsigned char* obj)
@@ -6248,7 +6220,7 @@ int lc_GetGebaeudeBauplatz(LC_GEBAEUDE_BAUPLATZ* out, unsigned char* obj)
 	}
 	lc_ScenePoint(
 		((BUILDING_RECORD*) obj)->scene_object.p,
-		(float*) (((BUILDING_RECORD*) obj)->scene_object.p + 0x4c),
+		((BUILDING_RECORD*) obj)->scene_object.p + 0x4c,
 		out->position
 	);
 	sprintf(
@@ -6259,7 +6231,7 @@ int lc_GetGebaeudeBauplatz(LC_GEBAEUDE_BAUPLATZ* out, unsigned char* obj)
 		out->position[2]
 	);
 	out->node = 0;
-	lc_WalkScene((char*) d3_ActiveScene, 0, 0x180, lc_MatchGebaeudeBauplatzNode, out);
+	lc_WalkScene((int) d3_ActiveScene, 0, 0x180, lc_MatchGebaeudeBauplatzNode, (int) out);
 	if (out->node == 0) {
 		lc_RenderState(old, 1);
 		return 0;
@@ -6267,18 +6239,6 @@ int lc_GetGebaeudeBauplatz(LC_GEBAEUDE_BAUPLATZ* out, unsigned char* obj)
 	lc_RenderState(old, 1);
 	return 1;
 }
-#if !defined(REBREW_GOLD)
-#undef d3_VisitSceneObjects
-#endif
-#if !defined(REBREW_GOLD)
-#undef d3_TransformPoint
-#endif
-#if defined(REBREW_GOLD)
-#undef d3_VisitSceneObjects
-#endif
-#if defined(REBREW_GOLD)
-#undef d3_TransformPoint
-#endif
 
 /* ADDRESS: GOLDDETL 0x0057dea0 */
 /* ADDRESS: GOLDDE 0x0058fd40 */
