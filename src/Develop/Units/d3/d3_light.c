@@ -1424,7 +1424,6 @@ void UpdateSceneLighting(unsigned char flag)
 #endif
 
 #if defined(REBREW_GOLD)
-#define d3_TraverseSceneObjects ((char (*)(char*, char*, unsigned int, void*)) d3_TraverseSceneObjects)
 #define d3_FreeObjectLightNodes ((char (*)(char*, void*)) d3_FreeObjectLightNodes)
 #define d3_UpdateObjectLighting ((void (*)(char*)) d3_UpdateObjectLighting)
 /* ADDRESS: GOLD 0x00453890 */
@@ -1440,7 +1439,7 @@ void UpdateSceneLighting(byte mode)
 		}
 	}
 	else if (mode > 1) {
-		d3_TraverseSceneObjects((char*) d3_ActiveScene, (char*) 0, 0x40, d3_UpdateObjectLighting);
+		d3_TraverseSceneObjects((int) d3_ActiveScene, 0, 0x40, (int) d3_UpdateObjectLighting);
 		goto lDone;
 	}
 
@@ -1457,7 +1456,6 @@ lDone:
 }
 #undef d3_UpdateObjectLighting
 #undef d3_FreeObjectLightNodes
-#undef d3_TraverseSceneObjects
 
 /* ADDRESS: GOLD 0x00453910 */
 /* ADDRESS: GOLDDE 0x00453920 */

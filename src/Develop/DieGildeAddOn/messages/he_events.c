@@ -11627,17 +11627,11 @@ void d2_ShowTitleAward(char* o)
 #if defined(REBREW_GOLD)
 #define he_RunFreeAction ((void (*)(void)) he_RunFreeAction)
 #endif
-#if defined(REBREW_GOLD)
-#define he_RunFreeAction ((void (*)(void)) he_RunFreeAction)
-#endif
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 #define he_StartCourtAction ((void (*)(void)) he_StartCourtAction)
 #endif
 #if !defined(REBREW_GOLD)
 #define he_StartSkillDuelEvent ((void (*)(void)) he_StartSkillDuelEvent)
-#endif
-#if defined(REBREW_GOLD)
-#define he_RunFreeAction ((void (*)(void)) he_RunFreeAction)
 #endif
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 #define he_StartFreeAction ((void (*)(void)) he_StartFreeAction)
@@ -11654,32 +11648,17 @@ void d2_ShowTitleAward(char* o)
 #if !defined(REBREW_GOLD)
 #define he_StartSimUnfall ((void (*)(void)) he_StartSimUnfall)
 #endif
-#if defined(REBREW_GOLD)
-#define he_InitTimedActionState ((void (*)(void)) he_InitTimedActionState)
-#endif
 #if defined(REBREW_GOLDDETL)
 #define he_StartSimUnfall ((void (*)(void)) he_StartSimUnfall)
 #endif
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 #define he_InitSimKrankheiten ((void (*)(void)) he_InitSimKrankheiten)
 #endif
-#if defined(REBREW_GOLD)
-#define he_RunFreeAction ((void (*)(void)) he_RunFreeAction)
-#endif
-#if defined(REBREW_GOLD)
-#define he_ScheduleActionFromCurrentTime ((void (*)(void)) he_ScheduleActionFromCurrentTime)
-#endif
 #if defined(REBREW_GOLDDETL)
 #define he_InitInvitation ((void (*)(void)) he_InitInvitation)
 #endif
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 #define he_StartMeisterpruefungNotice ((void (*)(void)) he_StartMeisterpruefungNotice)
-#endif
-#if defined(REBREW_GOLD)
-#define he_ScheduleActionFromCurrentTime ((void (*)(void)) he_ScheduleActionFromCurrentTime)
-#endif
-#if defined(REBREW_GOLD)
-#define he_InitTimedActionState ((void (*)(void)) he_InitTimedActionState)
 #endif
 #define he_InitAction0x56 ((void (*)(void)) he_InitAction0x56)
 #define d2_NoOp ((void (*)()) d2_NoOp)

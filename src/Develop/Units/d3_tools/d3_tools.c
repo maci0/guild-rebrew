@@ -1843,7 +1843,6 @@ int d3_TestTriangleBoxOverlap(float* pointA, float* pointB, float* pointC, float
 #if defined(REBREW_GOLD)
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
-#define d3_InvalidateSubTreeFlags ((void (*)(int, int)) d3_InvalidateSubTreeFlags)
 /* ADDRESS: GOLD 0x00412800 */
 /* ADDRESS: GOLDDE 0x00412800 */
 int d3_AccumulateMeshHeightRange(D3_MESH_HEIGHT_BOUNDS* bounds, D3_MESH_HIERARCHY_NODE* node)
@@ -1864,7 +1863,7 @@ int d3_AccumulateMeshHeightRange(D3_MESH_HEIGHT_BOUNDS* bounds, D3_MESH_HIERARCH
 			return no_eligible_mesh;
 		}
 		d3_UpdateObjectLodMesh(node);
-		d3_InvalidateSubTreeFlags((int) node, 1);
+		d3_InvalidateSubTreeFlags((char*) node, 1);
 		mesh = node->kontext;
 		vertex = *(D3_MESH_VERTEX**) mesh + *(int*) (mesh + 8);
 		mesh_min.x = vertex->x;
@@ -1904,7 +1903,6 @@ int d3_AccumulateMeshHeightRange(D3_MESH_HEIGHT_BOUNDS* bounds, D3_MESH_HIERARCH
 	}
 	return no_eligible_mesh;
 }
-#undef d3_InvalidateSubTreeFlags
 #undef MAX
 #undef MIN
 
@@ -2180,7 +2178,6 @@ int d3_AlignObjectToTerrain(char* self, int arg1, int arg2)
 #undef MIN
 
 #if defined(REBREW_GOLD)
-#define d3_InvalidateSubTreeFlags ((void (*)(int, int)) d3_InvalidateSubTreeFlags)
 /* ADDRESS: GOLD 0x00413040 */
 /* ADDRESS: GOLDDE 0x00413040 */
 void d3_ExpandObjectWorldBounds(float* minBounds, float* maxBounds, char* entity)
@@ -2194,7 +2191,7 @@ void d3_ExpandObjectWorldBounds(float* minBounds, float* maxBounds, char* entity
 		return;
 	}
 	d3_UpdateObjectLodMesh(entity);
-	d3_InvalidateSubTreeFlags((int) entity, 1);
+	d3_InvalidateSubTreeFlags((char*) entity, 1);
 	mesh = *(char**) (entity + 0x1cc);
 	corner = (float*) (*(char**) mesh + *(int*) (mesh + 8) * 0x50);
 	for (i = 8; i != 0; i--) {
@@ -2210,7 +2207,6 @@ void d3_ExpandObjectWorldBounds(float* minBounds, float* maxBounds, char* entity
 		d3_ExpandObjectWorldBounds(minBounds, maxBounds, child);
 	}
 }
-#undef d3_InvalidateSubTreeFlags
 
 #endif
 
@@ -2253,7 +2249,6 @@ void d3_ExpandObjectWorldBounds(float* minBounds, float* maxBounds, char* entity
 #endif
 
 #if defined(REBREW_GOLD)
-#define d3_InvalidateSubTreeFlags ((void (*)(int, int)) d3_InvalidateSubTreeFlags)
 #define d3_SetObjectRotation ((void (*)(char*, int*)) d3_SetObjectRotation)
 /* ADDRESS: GOLD 0x00413150 */
 /* ADDRESS: GOLDDE 0x00413150 */
@@ -2278,7 +2273,7 @@ void d3_ComputeObjectWorldBounds(float* minBounds, float* maxBounds, char* obj)
 	d3_SetNodePositionXYZ((int) d3_ActiveCamera, 0, 0, 0);
 	d3_SetObjectEulerRotation(d3_ActiveCamera, 0, 0, 0);
 	d3_UpdateObjectLodMesh(obj);
-	d3_InvalidateSubTreeFlags((int) obj, 1);
+	d3_InvalidateSubTreeFlags((char*) obj, 1);
 	d3_UpdateObjectCameraTransform(obj, d3_ActiveCamera, 1);
 	mesh = *(char**) (obj + 0x1cc);
 	p = (float*) (*(char**) mesh + *(int*) (mesh + 8) * 0x50);
@@ -2305,7 +2300,6 @@ void d3_ComputeObjectWorldBounds(float* minBounds, float* maxBounds, char* obj)
 	d3_SetObjectRotation(d3_ActiveCamera, savedCameraRotation);
 }
 #undef d3_SetObjectRotation
-#undef d3_InvalidateSubTreeFlags
 
 #endif
 
@@ -2357,7 +2351,6 @@ void d3_ComputeObjectWorldBounds(float* minBounds, float* maxBounds, char* obj)
 #endif
 
 #if defined(REBREW_GOLD)
-#define d3_InvalidateSubTreeFlags ((void (*)(int, int)) d3_InvalidateSubTreeFlags)
 #define d3_SetObjectRotation ((void (*)(char*, int*)) d3_SetObjectRotation)
 /* ADDRESS: GOLD 0x00413310 */
 /* ADDRESS: GOLDDE 0x00413310 */
@@ -2381,7 +2374,7 @@ void d3_CalcObjectWorldBounds(float* minBounds, float* maxBounds, char* obj)
 	d3_SetNodePositionXYZ(g_fc2dec, 0, 0, 0);
 	d3_SetObjectEulerRotation(g_fc2dec, 0, 0, 0);
 	d3_UpdateObjectLodMesh(obj);
-	d3_InvalidateSubTreeFlags(obj, 1);
+	d3_InvalidateSubTreeFlags((char*) obj, 1);
 	mesh = *(char**) (obj + 0x1cc);
 	p = (float*) (*(char**) mesh + *(int*) (mesh + 8) * 0x50);
 	minBounds[0] = p[0];
@@ -2404,7 +2397,6 @@ void d3_CalcObjectWorldBounds(float* minBounds, float* maxBounds, char* obj)
 	d3_SetObjectRotation(g_fc2dec, savedCameraRotation);
 }
 #undef d3_SetObjectRotation
-#undef d3_InvalidateSubTreeFlags
 
 #endif
 

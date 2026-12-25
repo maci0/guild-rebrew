@@ -603,7 +603,7 @@ void d3_FreeQuadtreeNode(int);
 extern char tp_ch_PathGrid[];
 #endif
 int gm_AllocGebaeude(int geb_type, int owner);
-void d3_TraverseSceneObjects(int, int, int, void (*)(void));
+void d3_TraverseSceneObjects(int, int, int, void*);
 
 #if defined(REBREW_GOLD)
 extern int g_633444;
@@ -624,7 +624,7 @@ int tb_IsCallbackPaused(int);
 void tb_SetCallbackPaused(int, int);
 #endif
 void d3sm_Rebuild(char*, int);
-void d3_TransformPoint(char*, float*, float*);
+void d3_TransformPoint(char*, void*, float*);
 void ch_SetPosition(char*, float*, int);
 extern char d3_Universes[];
 
@@ -1434,7 +1434,6 @@ void d3_InitBuildingSceneAnimRates(char* o)
 #define d3_ActiveScene (*(char**) &d3_ActiveScene)
 #define d2_ReleaseOverlaySprite ((void (*)(unsigned char*)) d2_ReleaseOverlaySprite)
 #define d3_LoadScene ((char (*)(char*, int, int)) d3_LoadScene)
-#define d3_TraverseSceneObjects ((char (*)(char*, int, int, int)) d3_TraverseSceneObjects)
 #define ch_PlaceOnGround ((void (*)(char*, int)) ch_PlaceOnGround)
 /* ADDRESS: GOLD 0x0050d7f0 */
 /* ADDRESS: GOLDDE 0x0050d7f0 */
@@ -1482,8 +1481,8 @@ void init_LoadObjektScene(int objectTypeIndex)
 		strupr(path);
 		if (d3_LoadScene(path, 0, progressCallback)) {
 			d3_SelectSceneContext(g_633444, 0);
-			d3_TraverseSceneObjects(d3_ActiveScene, 0, 0x1e0, (int) d3_ResolveSceneObjectProtoId);
-			d3_TraverseSceneObjects(d3_ActiveScene, 0, 6, (int) d3_InitBuildingSceneAnimRates);
+			d3_TraverseSceneObjects((int) d3_ActiveScene, 0, 0x1e0, (void*) d3_ResolveSceneObjectProtoId);
+			d3_TraverseSceneObjects((int) d3_ActiveScene, 0, 6, (void*) d3_InitBuildingSceneAnimRates);
 			g_76faa0[objectTypeIndex] = (signed char) contextIndex;
 			d3_SelectSceneContext(savedContext, 0);
 		}
@@ -1504,8 +1503,8 @@ void init_LoadObjektScene(int objectTypeIndex)
 				*(int*) (d3_ActiveScene + 0xb0) = 0;
 				d3sm_GetSceneSuperMap(d3_ActiveScene);
 				d3sm_Rebuild((char*) *(int*) (d3_ActiveScene + 0xb0), g_633738);
-				d3_TraverseSceneObjects(d3_ActiveScene, 0, 0x1e0, (int) d3_ResolveSceneObjectProtoId);
-				d3_TraverseSceneObjects(d3_ActiveScene, 0, 6, (int) d3_InitBuildingSceneAnimRates);
+				d3_TraverseSceneObjects((int) d3_ActiveScene, 0, 0x1e0, (void*) d3_ResolveSceneObjectProtoId);
+				d3_TraverseSceneObjects((int) d3_ActiveScene, 0, 6, (void*) d3_InitBuildingSceneAnimRates);
 				characterSlot = ch_CharacterSlots;
 				do {
 					character = *characterSlot;
@@ -1545,7 +1544,6 @@ void init_LoadObjektScene(int objectTypeIndex)
 	}
 }
 #undef ch_PlaceOnGround
-#undef d3_TraverseSceneObjects
 #undef d3_LoadScene
 #undef d2_ReleaseOverlaySprite
 #undef d3_ActiveScene
@@ -1553,7 +1551,6 @@ void init_LoadObjektScene(int objectTypeIndex)
 #endif
 
 #if !defined(REBREW_GOLD)
-#define d3_TraverseSceneObjects ((char (*)(int, void*, int, void*)) d3_TraverseSceneObjects)
 /* ADDRESS: GOLDTL 0x00510c90 */
 /* ADDRESS: GOLDDETL 0x004fb960 */
 void init_LoadObjektScene(int objectTypeIndex)
@@ -1663,7 +1660,6 @@ void init_LoadObjektScene(int objectTypeIndex)
 		tb_SetCallbackPaused((TIMER_CALLBACK) gm_AdvanceGameClock, 0);
 	}
 }
-#undef d3_TraverseSceneObjects
 
 #endif
 /* ADDRESS: GOLDDETL 0x004fbd10 */
@@ -1692,8 +1688,6 @@ int init_GetGebaeudeSceneName(int idx, char* out)
 #define d2_StartScreenFade ((unsigned char* (*)(int, int, int, int, char*, int, int) ) d2_StartScreenFade)
 #define d3_LoadScene ((char (*)(char*, void*, int)) d3_LoadScene)
 #define d3sm_Rebuild ((void (*)(int, int)) d3sm_Rebuild)
-#define d3_TraverseSceneObjects ((void (*)(int, int, int, void*)) d3_TraverseSceneObjects)
-#define d3_TransformPoint ((void (*)(char*, char*, float*)) d3_TransformPoint)
 #define ch_SetPosition ((void (*)(int, void*, int)) ch_SetPosition)
 #define main_RunFrameLoop ((int (*)(void*, int)) main_RunFrameLoop)
 #define ch_CharacterSlots (*(char (*)[1]) ch_CharacterSlots)
@@ -1830,8 +1824,6 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 #undef ch_CharacterSlots
 #undef main_RunFrameLoop
 #undef ch_SetPosition
-#undef d3_TransformPoint
-#undef d3_TraverseSceneObjects
 #undef d3sm_Rebuild
 #undef d3_LoadScene
 #undef d2_StartScreenFade
@@ -1848,8 +1840,6 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 #define d2_StartScreenFade ((unsigned char* (*)(int, int, int, int, char*, int, int) ) d2_StartScreenFade)
 #define d3_LoadScene ((char (*)(char*, void*, int)) d3_LoadScene)
 #define d3sm_Rebuild ((void (*)(int, int)) d3sm_Rebuild)
-#define d3_TraverseSceneObjects ((void (*)(int, int, int, void*)) d3_TraverseSceneObjects)
-#define d3_TransformPoint ((void (*)(char*, char*, float*)) d3_TransformPoint)
 #define ch_SetPosition ((void (*)(int, void*, int)) ch_SetPosition)
 #define ch_CharacterSlots (*(char (*)[1]) ch_CharacterSlots)
 /* ADDRESS: GOLDTL 0x005110d0 */
@@ -1982,8 +1972,6 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 }
 #undef ch_CharacterSlots
 #undef ch_SetPosition
-#undef d3_TransformPoint
-#undef d3_TraverseSceneObjects
 #undef d3sm_Rebuild
 #undef d3_LoadScene
 #undef d2_StartScreenFade

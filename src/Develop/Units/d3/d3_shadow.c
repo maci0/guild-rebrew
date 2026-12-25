@@ -697,7 +697,7 @@ extern float d3_ProjectionMatrix[16];
 #endif
 extern float d3_UnitAxisVectors[3];
 void d3_UpdateObjectCameraTransform(char*, char*, int);
-void d3_TransformPoint(char*, char*, D3_SHADOW_PROJ_VEC4*);
+void d3_TransformPoint(char*, void*, void*);
 void d3_TransformDirection(char*, float*, D3_SHADOW_PROJ_VEC4*);
 unsigned char d3_TestBoxAgainstFrustum(float*, int, int);
 extern int d3s_ShadowsDrawn;
@@ -2426,7 +2426,6 @@ void d3_RenderObjectShadowMap(
 	((D3_SHADOW_MAP_TEX * (*)(char*, D3_SHADOW_MAP_COLOR, unsigned int, unsigned int) ) d3_LoadOrReuseTexture)
 #endif
 #define d3_LoadTextureSurface ((void (*)(D3_SHADOW_MAP_TEX*, int)) d3_LoadTextureSurface)
-#define d3_TransformPoint ((void (*)(char*, float*, float*)) d3_TransformPoint)
 #define d3_TransformDirection ((void (*)(char*, float*, float*)) d3_TransformDirection)
 #if defined(REBREW_GOLD)
 #define d3_RenderObjectShadowMap                                                                                       \
@@ -2601,7 +2600,6 @@ end:
 #undef d3_SubmitShadowDecal
 #undef d3_RenderObjectShadowMap
 #undef d3_TransformDirection
-#undef d3_TransformPoint
 #undef d3_LoadTextureSurface
 #undef d3_LoadOrReuseTexture
 #undef g_633dc4
@@ -2618,7 +2616,6 @@ end:
 	((void (*)(char*, char*, char*, char*, float*, float*, char*, D3_SHADOW_MAP_ITEM*)) d3_RenderObjectShadowMap)
 #endif
 #define d3_UnitAxisVectors (*(char (*)[1]) d3_UnitAxisVectors)
-#define d3_TransformPoint ((void (*)(char*, float*, float*)) d3_TransformPoint)
 #define d3_TransformDirection ((void (*)(char*, float*, float*)) d3_TransformDirection)
 #if !defined(REBREW_GOLD)
 #define d3_RenderProjectedShadow                                                                                       \
@@ -2814,7 +2811,6 @@ end:
 #undef d3_SubmitShadowPatch
 #undef d3_RenderProjectedShadow
 #undef d3_TransformDirection
-#undef d3_TransformPoint
 #undef d3_UnitAxisVectors
 
 #endif
