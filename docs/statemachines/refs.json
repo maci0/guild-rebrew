@@ -96,7 +96,6 @@
 "GetRndSubObjectHandle": {"at":"GOLDTL 0x0040e6e0"},
 "GetSampleBankHandle": {"at":"GOLDTL 0x00411060"},
 "GetSampleHandle": {"at":"GOLDTL 0x00411070"},
-"GetStaticDataPointer": {"at":"GOLDTL 0x0045d5f0"},
 "GetTime": {"at":"GOLDTL 0x0040c450"},
 "GetUp": {"at":"GOLDTL 0x0040d830"},
 "GetVideoWindow": {"at":"GOLDTL 0x0041f330"},
