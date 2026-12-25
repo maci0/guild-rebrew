@@ -193,7 +193,7 @@ main { min-width: 0; outline: none; }
 .btn.primary { background: var(--gold); border-color: var(--gold); color: #0a1130; font-weight: 600; }
 .btn.primary:hover:not(:disabled) { background: var(--gold-hi); color: #0a1130; }
 
-.panel { border-left: 1px solid var(--line); background: var(--bg-2); display: grid; grid-template-rows: auto minmax(0, 1fr); min-height: 0; }
+.panel { border-left: 1px solid var(--line); background: var(--bg-2); display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); min-height: 0; }
 .tabs { display: flex; border-bottom: 1px solid var(--line); padding: 0 10px; }
 .tabs button { flex: 1; padding: 13px 8px 11px; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); font: 500 13px var(--sans); letter-spacing: 0.04em; cursor: pointer; }
 .tabs button[aria-selected="true"] { color: var(--gold-hi); border-bottom-color: var(--gold); }
@@ -204,7 +204,7 @@ main { min-width: 0; outline: none; }
 .now { padding: 14px 16px; border: 1px solid var(--gold); border-radius: 12px; background: rgb(227 180 75 / 0.08); }
 .now .row:empty { display: none; }
 .now .eyebrow { color: var(--gold); }
-.now b { display: block; font: 700 23px/1.15 var(--serif); margin: 6px 0 4px; }
+.now b { display: block; font: 700 23px/1.15 var(--serif); margin: 6px 0 4px; overflow-wrap: anywhere; }
 .now p { margin: 0; color: var(--ink-2); font-size: 13.5px; }
 .now .row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
 .controls { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -367,7 +367,7 @@ details.curios > summary { cursor: pointer; color: var(--gold-hi); font-size: 13
 .graph-canvas canvas { display: block; width: 100%; height: 100%; }
 .graph-canvas .hint { max-width: calc(100% - 330px); }
 .graph-banner {
-  position: absolute; left: 14px; top: 14px; z-index: 5;
+  position: absolute; left: 14px; top: 14px; max-width: calc(100% - 28px); z-index: 5;
   display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
   padding: 8px 12px; background: rgb(16 26 66 / 0.94); border: 1px solid var(--gold);
   border-radius: 10px; font-size: 13px; color: var(--ink); box-shadow: 0 10px 30px rgb(0 0 0 / 0.5);
@@ -382,7 +382,7 @@ details.curios > summary { cursor: pointer; color: var(--gold-hi); font-size: 13
 }
 .g-link:hover { background: var(--panel-hi); border-color: var(--gold); }
 .g-link small { grid-column: 2 / -1; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
-.g-link-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.g-link-title { overflow-wrap: anywhere; }
 .g-link-sub { font: 500 11px var(--mono); color: var(--muted); white-space: nowrap; }
 .g-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: none; }
 .g-picker { display: grid; gap: 6px; }

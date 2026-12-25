@@ -235,6 +235,8 @@ export class Sources {
   private readonly names = new Map<string, Definition[]>();
   private readonly paths = new Map<string, Definition[]>();
   private readonly lines = new Map<string, string[]>();
+  private readonly raw = new Map<string, string>();
+  private readonly blanked = new Map<string, string[]>();
   private readonly bound = new Map<Definition, Set<string>>();
   private readonly fileNames = new Map<string, string | undefined>();
   private readonly distinct = new Map<string, Definition[]>();
@@ -247,6 +249,7 @@ export class Sources {
       const file = path.split("/").at(-1) as string;
       this.fileNames.set(file, this.fileNames.has(file) ? undefined : path);
       this.lines.set(path, statements(text));
+      this.raw.set(path, text);
       for (const d of found) {
         if (d.kind === "declaration") continue;
         this.names.set(d.name, [...(this.names.get(d.name) ?? []), d]);
@@ -335,6 +338,13 @@ export class Sources {
 
   text(d: Definition): string[] {
     return (this.lines.get(d.path) ?? []).slice(d.start - 1, d.end);
+  }
+
+  /** The lines of a definition with comments and strings blank, as `blank` leaves them. */
+  code(d: Definition): string[] {
+    const lines = this.blanked.get(d.path) ?? blank(this.raw.get(d.path) ?? "").split("\n");
+    this.blanked.set(d.path, lines);
+    return lines.slice(d.start - 1, d.end);
   }
 
   has(name: string): boolean {

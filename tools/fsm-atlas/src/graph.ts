@@ -3,7 +3,7 @@ import type { Curiosity, Machine } from "./schema";
 // Hub machines summarize a slice or system rather than owning individual functions.
 const isHubMachine = (id: string): boolean => /^(map|game)-|-overview$/.test(id);
 
-export type EdgeKind = "hierarchy" | "calls" | "link" | "shared";
+export type EdgeKind = "hierarchy" | "calls" | "link" | "shared" | "models" | "code";
 
 export type GraphNodeMeta = {
   id: string;
@@ -40,6 +40,29 @@ export type SliceBridge = {
   b: string;
   count: number;
 };
+
+// One C function with the machines that model it and the programs that contain it.
+export type FunctionInfo = { id: string; name: string; file: string; line: number; end: number; slice: string; targets: string[]; machines: string[] };
+export type FunctionData = { nodes: FunctionInfo[]; edges: [number, number][] };
+
+// The machine graph with the C functions behind it: "models" joins a machine to its functions, "code" is a call in the source.
+export function withFunctions(graph: KnowledgeGraph, functions: FunctionData): KnowledgeGraph {
+  const first = graph.nodes.length;
+  const machineAt = new Map(graph.nodes.map((n, i) => [n.id, i]));
+  return {
+    nodes: [...graph.nodes, ...functions.nodes.map((f) => ({ id: f.id, curiosities: 0, findings: 0, notes: 0 }))],
+    edges: [
+      ...graph.edges,
+      ...functions.nodes.flatMap((f, i) =>
+        f.machines.flatMap((id): GraphEdge[] => {
+          const s = machineAt.get(id);
+          return s === undefined ? [] : [{ s, t: first + i, k: "models" }];
+        }),
+      ),
+      ...functions.edges.map(([s, t]): GraphEdge => ({ s: first + s, t: first + t, k: "code" })),
+    ],
+  };
+}
 
 // Build the cross-machine knowledge graph from validated machines and curiosities.
 export function buildKnowledgeGraph(machines: Machine[], curiosities: Curiosity[]): KnowledgeGraph {

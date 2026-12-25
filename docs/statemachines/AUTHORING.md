@@ -142,6 +142,17 @@ the `within` row is obsolete; remove it.
 transition by transition, after correcting what was wrong. Remove an id when
 its machine changes in substance.
 
+## Functions in the graph
+
+The Knowledge graph also shows the C functions under `src/Develop/` as small
+dots, one for each body that a program has of its own. The build reads them
+from the sources; nothing is entered by hand. A `models` edge joins a machine
+to each function its `sources` name. A `code call` edge means a function names
+another in its body, directly, as a handler or through a table. The graph
+joins the code of all six targets, and the inspector lists the targets that
+compile a function. Double-click a function to open its source. **Machines
+only** (`nodes=machines` in the address) hides this layer.
+
 ## Curiosities
 
 `curiosities.json` lists funny, strange, dead or broken things in the game code,

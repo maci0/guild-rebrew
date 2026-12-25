@@ -16,20 +16,11 @@ export type SimNode = {
   visible: boolean;
 };
 
-type Quad = {
-  x0: number;
-  y0: number;
-  x1: number;
-  y1: number;
-  cx: number;
-  cy: number;
-  mass: number;
-  node: SimNode | null;
-  children: (Quad | null)[] | null;
-};
-
 const MAX_DEPTH = 22;
+// A cell acts as one body when its size over its distance is below this; coarser for very large graphs.
 const THETA = 0.78;
+const THETA_LARGE = 1.15;
+const LARGE = 3000;
 const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
 
 export type SliceAnchor = {
@@ -105,62 +96,122 @@ export function createSimNodes(
   });
 }
 
-function makeQuad(x0: number, y0: number, x1: number, y1: number): Quad {
-  return { x0, y0, x1, y1, cx: 0, cy: 0, mass: 0, node: null, children: null };
-}
+// Barnes-Hut quadtree in flat arrays: a full graph has thousands of nodes and rebuilds the tree every frame.
+class QuadTree {
+  private count = 0;
+  private x0 = new Float64Array(0);
+  private y0 = new Float64Array(0);
+  private size = new Float64Array(0);
+  private cx = new Float64Array(0);
+  private cy = new Float64Array(0);
+  private mass = new Float64Array(0);
+  // Node held by a leaf, or -1.
+  private leaf = new Int32Array(0);
+  // Whether the cell has children. A child slot holds a cell number, 0 when empty.
+  private split = new Uint8Array(0);
+  private child = new Int32Array(0);
+  private readonly stack = new Int32Array(4 * (MAX_DEPTH + 2));
 
-function insertQuad(q: Quad, node: SimNode, depth: number): void {
-  const totalMass = q.mass + node.mass;
-  q.cx = (q.cx * q.mass + node.x * node.mass) / totalMass;
-  q.cy = (q.cy * q.mass + node.y * node.mass) / totalMass;
-  q.mass = totalMass;
-
-  if (!q.children && !q.node) {
-    q.node = node;
-    return;
+  build(nodes: readonly SimNode[], x0: number, y0: number, size: number): void {
+    // Every insertion opens at most MAX_DEPTH cells; the arrays grow when a deep tree needs more.
+    this.reserve(Math.max(64, nodes.length * 4));
+    this.count = 0;
+    this.cell(x0, y0, size);
+    for (let i = 0; i < nodes.length; i++) this.insert(nodes, i);
   }
-  if (depth >= MAX_DEPTH) return;
 
-  const mx = (q.x0 + q.x1) * 0.5;
-  const my = (q.y0 + q.y1) * 0.5;
-  const place = (n: SimNode): void => {
-    const east = n.x >= mx ? 1 : 0;
-    const south = n.y >= my ? 2 : 0;
-    const ci = east + south;
-    const kids = q.children as (Quad | null)[];
-    let child = kids[ci];
-    if (!child) {
-      child = makeQuad(east ? mx : q.x0, south ? my : q.y0, east ? q.x1 : mx, south ? q.y1 : my);
-      kids[ci] = child;
+  private reserve(cells: number): void {
+    if (cells <= this.mass.length) return;
+    const grow = <T extends Float64Array | Int32Array | Uint8Array>(old: T, length: number): T => {
+      const next = new (old.constructor as new (n: number) => T)(length);
+      next.set(old);
+      return next;
+    };
+    this.x0 = grow(this.x0, cells);
+    this.y0 = grow(this.y0, cells);
+    this.size = grow(this.size, cells);
+    this.cx = grow(this.cx, cells);
+    this.cy = grow(this.cy, cells);
+    this.mass = grow(this.mass, cells);
+    this.leaf = grow(this.leaf, cells);
+    this.split = grow(this.split, cells);
+    this.child = grow(this.child, cells * 4);
+  }
+
+  private cell(x0: number, y0: number, size: number): number {
+    if (this.count === this.mass.length) this.reserve(this.count * 2);
+    const c = this.count++;
+    this.x0[c] = x0;
+    this.y0[c] = y0;
+    this.size[c] = size;
+    this.cx[c] = this.cy[c] = this.mass[c] = 0;
+    this.leaf[c] = -1;
+    this.split[c] = 0;
+    this.child.fill(0, c * 4, c * 4 + 4);
+    return c;
+  }
+
+  private childFor(c: number, x: number, y: number): number {
+    const half = this.size[c] * 0.5;
+    const east = x >= this.x0[c] + half ? 1 : 0;
+    const south = y >= this.y0[c] + half ? 1 : 0;
+    const slot = c * 4 + east + south * 2;
+    if (!this.child[slot]) {
+      const made = this.cell(this.x0[c] + east * half, this.y0[c] + south * half, half);
+      this.child[slot] = made;
     }
-    insertQuad(child, n, depth + 1);
-  };
-
-  if (!q.children) {
-    q.children = [null, null, null, null];
-    const prev = q.node;
-    q.node = null;
-    if (prev) place(prev);
+    return this.child[slot];
   }
-  place(node);
-}
 
-function applyRepulsion(q: Quad, node: SimNode, strength: number): void {
-  if (q.mass === 0) return;
-  if (q.node === node && !q.children) return;
-  const dx = node.x - q.cx;
-  const dy = node.y - q.cy;
-  const distSq = dx * dx + dy * dy + 24;
-  const size = q.x1 - q.x0;
-  if (!q.children || (size * size) / distSq < THETA * THETA) {
-    const dist = Math.sqrt(distSq);
-    const force = (strength * q.mass) / distSq;
-    node.vx += (dx / dist) * force;
-    node.vy += (dy / dist) * force;
-    return;
+  private add(c: number, n: SimNode): void {
+    const total = this.mass[c] + n.mass;
+    this.cx[c] = (this.cx[c] * this.mass[c] + n.x * n.mass) / total;
+    this.cy[c] = (this.cy[c] * this.mass[c] + n.y * n.mass) / total;
+    this.mass[c] = total;
   }
-  for (const child of q.children) {
-    if (child) applyRepulsion(child, node, strength);
+
+  private insert(nodes: readonly SimNode[], i: number): void {
+    const n = nodes[i];
+    let c = 0;
+    for (let depth = 0; ; depth++) {
+      const empty = this.mass[c] === 0;
+      this.add(c, n);
+      if (empty) {
+        this.leaf[c] = i;
+        return;
+      }
+      if (depth >= MAX_DEPTH) return;
+      if (!this.split[c]) {
+        this.split[c] = 1;
+        const held = this.leaf[c];
+        this.leaf[c] = -1;
+        const down = this.childFor(c, nodes[held].x, nodes[held].y);
+        this.add(down, nodes[held]);
+        this.leaf[down] = held;
+      }
+      c = this.childFor(c, n.x, n.y);
+    }
+  }
+
+  // Push node `i` away from all others; a far cell acts as one body.
+  repel(n: SimNode, i: number, strength: number, theta: number): void {
+    const { stack, child, cx, cy, mass, size, leaf, split } = this;
+    let top = 0;
+    stack[top++] = 0;
+    while (top > 0) {
+      const c = stack[--top];
+      if (leaf[c] === i) continue;
+      const dx = n.x - cx[c];
+      const dy = n.y - cy[c];
+      const distSq = dx * dx + dy * dy + 24;
+      if (!split[c] || (size[c] * size[c]) / distSq < theta * theta) {
+        const force = (strength * mass[c]) / (distSq * Math.sqrt(distSq));
+        n.vx += dx * force;
+        n.vy += dy * force;
+        continue;
+      }
+      for (let k = c * 4; k < c * 4 + 4; k++) if (child[k]) stack[top++] = child[k];
+    }
   }
 }
 
@@ -176,6 +227,8 @@ const EDGE_REST: Record<EdgeKind, number> = {
   shared: 48,
   link: 92,
   calls: 132,
+  models: 44,
+  code: 84,
 };
 
 const EDGE_STIFF: Record<EdgeKind, number> = {
@@ -183,6 +236,8 @@ const EDGE_STIFF: Record<EdgeKind, number> = {
   shared: 0.09,
   link: 0.055,
   calls: 0.02,
+  models: 0.07,
+  code: 0.02,
 };
 
 export class ForceSimulation {
@@ -191,6 +246,7 @@ export class ForceSimulation {
   readonly alphaMin = 0.004;
   readonly alphaDecay = 0.988;
   readonly damping = 0.82;
+  private readonly tree = new QuadTree();
 
   constructor(nodes: SimNode[]) {
     this.nodes = nodes;
@@ -224,17 +280,18 @@ export class ForceSimulation {
     const span = Math.max(maxX - minX, maxY - minY, 200) + 40;
     const cx = (minX + maxX) * 0.5;
     const cy = (minY + maxY) * 0.5;
-    const root = makeQuad(cx - span * 0.5, cy - span * 0.5, cx + span * 0.5, cy + span * 0.5);
-    for (const n of vis) insertQuad(root, n, 0);
+    this.tree.build(vis, cx - span * 0.5, cy - span * 0.5, span);
 
     const alpha = this.alpha;
     const compact = vis.length < 180;
+    const theta = vis.length > LARGE ? THETA_LARGE : THETA;
     const repStrength = cfg.repulsion * (compact ? 1.5 : 1) * alpha;
 
     // 1. Repulsion + cluster/radial gravity.
-    for (const n of vis) {
+    for (let i = 0; i < vis.length; i++) {
+      const n = vis[i];
       if (n.pinned) continue;
-      applyRepulsion(root, n, repStrength);
+      this.tree.repel(n, i, repStrength, theta);
       if (cfg.egoSeed !== null && cfg.egoHops) {
         const hop = cfg.egoHops.get(n.idx);
         if (n.idx === cfg.egoSeed) {
