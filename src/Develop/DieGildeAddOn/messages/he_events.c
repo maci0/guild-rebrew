@@ -907,15 +907,9 @@ void cm_RequestChangeBits(int entityId, int offset, int size, int setMask, int c
 int ch_StartMovement(int a, int b, int c, int d, int e, char* text);
 float gm_GetEntityMaxHealth(unsigned short* e);
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-void he_FreeAction(void);
-#endif
+void he_FreeAction(char*);
 void gm_AddTime(void* clock, int arg2, int arg3, int arg4);
 extern char str_empty[];
-
-#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
-void he_FreeAction(char*);
-#endif
 char* gm_QueryEntities(int, int, int, int, int);
 int gm_GetElapsedMinutes(pos14_7f4c00*, pos14_7f4c00*);
 void cm_RequestJoinLeaveElection(int*);
@@ -1429,7 +1423,7 @@ void he_InitializeAction41Time(char* dst)
 /* ADDRESS: GOLDTL 0x00549b80 */
 void he_FreeActionEvent41Thunk(void)
 {
-	he_FreeAction();
+	((void (*)(void)) he_FreeAction)();
 }
 
 #endif
@@ -1934,7 +1928,6 @@ void gm_HandleAllianceCommand(int cmd, int obj, int arr, int id, int extra)
 
 #endif
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_FreeAction ((void (*)(char*)) he_FreeAction)
 #endif
 #if !defined(REBREW_GOLD)
 #define gm_HandleAllianceCommand ((void (*)(int, int, int, int)) gm_HandleAllianceCommand)
@@ -2035,7 +2028,6 @@ void he_RunElectionCampaign(char* o)
 #undef gm_HandleAllianceCommand
 #endif
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_FreeAction
 #endif
 
 /* ADDRESS: GOLDDETL 0x00530a80 */
@@ -2271,7 +2263,6 @@ void he_StartCourtTrial(char* action)
 }
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_FreeAction ((void (*)(char*)) he_FreeAction)
 #endif
 /* ADDRESS: GOLD 0x00542da0 */
 /* ADDRESS: GOLDTL 0x0054ac70 */
@@ -2411,7 +2402,6 @@ void he_RunAction0x2c(char* action)
 	}
 }
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_FreeAction
 #endif
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
@@ -2472,7 +2462,6 @@ void he_StartAction0x2e(char* entity)
 }
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_FreeAction ((void (*)(char*)) he_FreeAction)
 #endif
 /* ADDRESS: GOLDDETL 0x00531770 */
 /* ADDRESS: GOLDDE 0x00543180 */
@@ -2514,7 +2503,6 @@ void he_HandleAction0x2e(char* u)
 	}
 }
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_FreeAction
 #endif
 
 #if !defined(REBREW_GOLD)
@@ -2545,7 +2533,6 @@ void he_StartSkillDuelEvent(char* entry)
 #define gm_LookupEntityRecordById ((unsigned short* (*)(int) ) gm_LookupEntityRecordById)
 #endif
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_FreeAction ((void (*)(char*)) he_FreeAction)
 #endif
 #if !defined(REBREW_GOLD)
 #define he_PostEntityMessage ((void (*)(int, int, void*, int, int, void*)) he_PostEntityMessage)
@@ -2673,7 +2660,6 @@ void he_RunSkillDuelEvent(char* action_record)
 #undef he_PostEntityMessage
 #endif
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_FreeAction
 #endif
 #if !defined(REBREW_GOLD)
 #undef gm_LookupEntityRecordById
@@ -2704,7 +2690,6 @@ void he_RunSkillDuelEvent(char* action_record)
 #define gm_LookupEntityRecordById ((unsigned short* (*)(int) ) gm_LookupEntityRecordById)
 #endif
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_FreeAction ((void (*)(char*)) he_FreeAction)
 #endif
 #if !defined(REBREW_GOLD)
 #define he_PostEntityMessage ((void (*)(int, int, void*, int, int, void*)) he_PostEntityMessage)
@@ -2842,7 +2827,6 @@ void he_RunSkillDuelEvent(char* action_record)
 #undef he_PostEntityMessage
 #endif
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_FreeAction
 #endif
 #if !defined(REBREW_GOLD)
 #undef gm_LookupEntityRecordById
@@ -2869,7 +2853,6 @@ void he_StartFreeAction(void* u)
 
 #if !defined(REBREW_GOLDDETL)
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_FreeAction ((void (*)(char*)) he_FreeAction)
 #endif
 /* ADDRESS: GOLD 0x005438e0 */
 /* ADDRESS: GOLDTL 0x0054b810 */
@@ -2879,7 +2862,6 @@ void he_RunFreeAction(char* u)
 	he_FreeAction(u);
 }
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_FreeAction
 #endif
 
 #endif
@@ -3060,7 +3042,6 @@ void he_InitInvitation(char* e)
 
 #endif
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_FreeAction ((void (*)(char*)) he_FreeAction)
 #endif
 #if defined(REBREW_GOLD)
 #define d2_CreateActionPopupSlot ((int (*)(char*, int, int, char*, int)) d2_CreateActionPopupSlot)
@@ -3291,7 +3272,6 @@ void he_RunInvitation(char* action)
 #undef d2_CreateActionPopupSlot
 #endif
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_FreeAction
 #endif
 
 /* ADDRESS: GOLDTL 0x0054c240 */
@@ -3374,7 +3354,6 @@ void he_StartPamphlet(u8* action)
 }
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_FreeAction ((void (*)(char*)) he_FreeAction)
 #endif
 /* ADDRESS: GOLDDETL 0x005329a0 */
 /* ADDRESS: GOLDDE 0x00544330 */
@@ -3444,7 +3423,6 @@ void he_RunAction53(char* e)
 	((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(-1, e);
 }
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_FreeAction
 #endif
 
 /* ADDRESS: GOLDDETL 0x00532bc0 */
@@ -3534,7 +3512,6 @@ void he_StartCourtship(char* e)
 
 #pragma optimize("y", off)
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_FreeAction ((void (*)(char*)) he_FreeAction)
 #endif
 /* ADDRESS: GOLD 0x00544a90 */
 /* ADDRESS: GOLDTL 0x0054ca10 */
@@ -3858,7 +3835,6 @@ tail_done:
 	he_FreeAction(action_record);
 }
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_FreeAction
 #endif
 #pragma optimize("", on)
 
@@ -3951,7 +3927,6 @@ void he_InitStreife(char* e)
 }
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_FreeAction ((void (*)(char*)) he_FreeAction)
 #endif
 /* ADDRESS: GOLDTL 0x0054da10 */
 /* ADDRESS: GOLDDETL 0x00533eb0 */
@@ -4202,7 +4177,6 @@ void he_UpdateRobberyAction(char* action)
 	}
 }
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_FreeAction
 #endif
 
 /* ADDRESS: GOLDDETL 0x00534770 */
@@ -4222,7 +4196,6 @@ void he_StartRazzia(char* o)
 }
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_FreeAction ((void (*)(char*)) he_FreeAction)
 #endif
 /* ADDRESS: GOLDTL 0x0054e390 */
 /* ADDRESS: GOLDDETL 0x00534830 */
@@ -4596,7 +4569,6 @@ schedule_one_minute_update:
 	((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(-1, e);
 }
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_FreeAction
 #endif
 
 /* ADDRESS: GOLD 0x00546e90 */
@@ -4811,7 +4783,6 @@ void he_DeclineDuell(char* a0, ENTITY_SLOT* firstEntity, ENTITY_SLOT* secondEnti
 }
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_FreeAction ((void (*)(char*)) he_FreeAction)
 #endif
 #if defined(REBREW_GOLD)
 #define d2_CreateActionPopupSlot ((int (*)(char*, int, int, char*, int)) d2_CreateActionPopupSlot)
@@ -4909,7 +4880,6 @@ void he_RunDuellIntro(char* o)
 #undef d2_CreateActionPopupSlot
 #endif
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_FreeAction
 #endif
 
 /* ADDRESS: GOLDTL 0x0054f910 */
@@ -5144,7 +5114,6 @@ void he_RunDuellCutscene(Order_54fd60* o)
 #undef PK
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_FreeAction ((void (*)(char*)) he_FreeAction)
 #endif
 /* ADDRESS: GOLDDETL 0x00536540 */
 /* ADDRESS: GOLDDE 0x00547ee0 */
@@ -5164,11 +5133,9 @@ void he_AllocRndGeselle(char* o)
 	gm_AddTime((pos14_7f4c00*) (o + 0x52), 0, 6, 0);
 }
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_FreeAction
 #endif
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_FreeAction ((void (*)(char*)) he_FreeAction)
 #endif
 /* ADDRESS: GOLDDETL 0x005365f0 */
 /* ADDRESS: GOLDDE 0x00547f90 */
@@ -5225,7 +5192,6 @@ void he_RunHireJourneymanAction(char* action)
 	}
 }
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_FreeAction
 #endif
 
 /* ADDRESS: GOLDDETL 0x00536770 */
@@ -5259,7 +5225,6 @@ void he_StartAction0x4b(char* u)
 }
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_FreeAction ((void (*)(char*)) he_FreeAction)
 #endif
 /* ADDRESS: GOLDDETL 0x00536890 */
 /* ADDRESS: GOLDDE 0x00548230 */
@@ -5285,7 +5250,6 @@ void he_HandleAction0x4b(char* u)
 	}
 }
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_FreeAction
 #endif
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
@@ -5422,7 +5386,6 @@ void he_StartMeisterpruefungPrompt(char* object)
 
 #endif
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_FreeAction ((void (*)(char*)) he_FreeAction)
 #endif
 #if defined(REBREW_GOLD)
 #define d2_CreateActionPopupSlot ((int (*)(char*, int, int, char*, int)) d2_CreateActionPopupSlot)
@@ -5488,7 +5451,6 @@ void he_RunMeisterpruefungPrompt(char* u)
 #undef d2_CreateActionPopupSlot
 #endif
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_FreeAction
 #endif
 
 /* ADDRESS: GOLDDETL 0x00536d70 */
@@ -5500,7 +5462,6 @@ void he_InitMeisterpruefDialog(char* e)
 }
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_FreeAction ((void (*)(char*)) he_FreeAction)
 #endif
 #if defined(REBREW_GOLD)
 #define d2_CreateActionPopupSlot ((int (*)(char*, int, int, char*, int)) d2_CreateActionPopupSlot)
@@ -5585,7 +5546,6 @@ void he_RunMeisterpruefungExam(char* u)
 #undef d2_CreateActionPopupSlot
 #endif
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_FreeAction
 #endif
 
 /* ADDRESS: GOLDDETL 0x00536fd0 */
@@ -5666,7 +5626,6 @@ void he_AllocSellObjekt(void* record)
 
 #endif
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_FreeAction ((void (*)(char*)) he_FreeAction)
 #endif
 /* ADDRESS: GOLDDETL 0x005371d0 */
 /* ADDRESS: GOLDDE 0x00548bb0 */
@@ -5759,7 +5718,6 @@ void cm_RequestSellObjekt(char* e)
 	he_FreeAction(e);
 }
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_FreeAction
 #endif
 
 #if !defined(REBREW_GOLD)
@@ -5775,7 +5733,6 @@ void he_AllocBuildingDamageEvent(char* u)
 
 #endif
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_FreeAction ((void (*)(char*)) he_FreeAction)
 #endif
 /* ADDRESS: GOLDDETL 0x00537440 */
 /* ADDRESS: GOLDDE 0x00548de0 */
@@ -5824,7 +5781,6 @@ void he_RunBuildingDamageEvent(char* u)
 	he_FreeAction(u);
 }
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_FreeAction
 #endif
 
 /* ADDRESS: GOLD 0x00549140 */
@@ -5909,7 +5865,6 @@ void he_StartPeriodicApDrain(char* a1)
 
 #endif
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_FreeAction ((void (*)(char*)) he_FreeAction)
 #endif
 /* ADDRESS: GOLD 0x005492d0 */
 /* ADDRESS: GOLDTL 0x00551330 */
@@ -5939,7 +5894,6 @@ void he_RunPeriodicApDrain(char* e)
 	}
 }
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_FreeAction
 #endif
 
 /* ADDRESS: GOLD 0x00549360 */
@@ -5953,7 +5907,6 @@ void he_InitAction0x5d(char* e)
 }
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_FreeAction ((void (*)(char*)) he_FreeAction)
 #endif
 /* ADDRESS: GOLD 0x00549370 */
 /* ADDRESS: GOLDDE 0x00549120 */
@@ -6050,7 +6003,6 @@ tail:
 	he_FreeAction(action);
 }
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_FreeAction
 #endif
 
 /* ADDRESS: GOLDTL 0x00551650 */
@@ -6077,7 +6029,6 @@ void he_AllocLevelTraining(char* e)
 }
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_FreeAction ((void (*)(char*)) he_FreeAction)
 #endif
 /* ADDRESS: GOLD 0x00549680 */
 /* ADDRESS: GOLDTL 0x005516e0 */
@@ -6145,7 +6096,6 @@ void he_RunLevelTraining(char* t)
 	}
 }
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_FreeAction
 #endif
 
 /* ADDRESS: GOLDDETL 0x00537d50 */
@@ -6169,7 +6119,6 @@ void he_AllocApTraitAction(char* action)
 }
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_FreeAction ((void (*)(char*)) he_FreeAction)
 #endif
 /* ADDRESS: GOLD 0x005499c0 */
 /* ADDRESS: GOLDDETL 0x00537dd0 */
@@ -6229,15 +6178,11 @@ void he_RunApTraitAction(char* t)
 	}
 }
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_FreeAction
 #endif
 
 static const float flt_252_0 = 252.0f;
 
 #if defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
-#define he_FreeAction ((void (*)(HE_ACTION_he_AllocTalentBoost*)) he_FreeAction)
-#endif
 #if defined(REBREW_GOLD)
 #define he_StartHandlungSearch ((HE_ACTION_he_AllocTalentBoost * (*)(int, ...)) he_StartHandlungSearch)
 #endif
@@ -6254,7 +6199,6 @@ static const float flt_252_0 = 252.0f;
 #define he_fn_Handlung ((void* (*)(void) ) he_fn_Handlung)
 #endif
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_FreeAction ((void (*)(char*)) he_FreeAction)
 #endif
 /* ADDRESS: GOLD 0x00549bc0 */
 /* ADDRESS: GOLDDE 0x00549970 */
@@ -6271,14 +6215,14 @@ void he_AllocTalentBoost(HE_ACTION_he_AllocTalentBoost* obj)
 	type = *(unsigned char*) ((unsigned char*) obj + 0xae);
 	shade = g_770c00[type + idx * 0x21c];
 	if (252.0f <= (float) shade) {
-		he_FreeAction(obj);
+		he_FreeAction((char*) obj);
 		return;
 	}
 	{
 		otherAction = he_StartHandlungSearch(2, 2, idx, 0, 0x60);
 		while (otherAction != 0) {
 			if (otherAction != obj) {
-				he_FreeAction(obj);
+				he_FreeAction((char*) obj);
 				return;
 			}
 			otherAction = he_fn_Handlung();
@@ -6303,9 +6247,6 @@ void he_AllocTalentBoost(HE_ACTION_he_AllocTalentBoost* obj)
 		*(Time*) ((unsigned char*) obj + 0x44) = g_770ae0;
 	}
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_FreeAction
-#endif
 #if !defined(REBREW_GOLD)
 #undef he_fn_Handlung
 #endif
@@ -6322,15 +6263,11 @@ void he_AllocTalentBoost(HE_ACTION_he_AllocTalentBoost* obj)
 #undef he_StartHandlungSearch
 #endif
 #if defined(REBREW_GOLD)
-#undef he_FreeAction
 #endif
 
 #endif
 
 #if !defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
-#define he_FreeAction ((void (*)(HE_ACTION_he_AllocTalentBoost*)) he_FreeAction)
-#endif
 #if defined(REBREW_GOLD)
 #define he_StartHandlungSearch ((HE_ACTION_he_AllocTalentBoost * (*)(int, ...)) he_StartHandlungSearch)
 #endif
@@ -6347,7 +6284,6 @@ void he_AllocTalentBoost(HE_ACTION_he_AllocTalentBoost* obj)
 #define he_fn_Handlung ((void* (*)(void) ) he_fn_Handlung)
 #endif
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_FreeAction ((void (*)(char*)) he_FreeAction)
 #endif
 /* ADDRESS: GOLDTL 0x00551c20 */
 /* ADDRESS: GOLDDETL 0x00537fd0 */
@@ -6396,9 +6332,6 @@ void he_AllocTalentBoost(char* obj)
 		*(pos14_7f4c00*) (obj + 0x44) = gm_GameTime;
 	}
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_FreeAction
-#endif
 #if !defined(REBREW_GOLD)
 #undef he_fn_Handlung
 #endif
@@ -6415,7 +6348,6 @@ void he_AllocTalentBoost(char* obj)
 #undef he_StartHandlungSearch
 #endif
 #if defined(REBREW_GOLD)
-#undef he_FreeAction
 #endif
 
 #endif
@@ -6875,7 +6807,6 @@ void he_RunPlagueEvent(char* ev)
 }
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_FreeAction ((void (*)(char*)) he_FreeAction)
 #endif
 /* ADDRESS: GOLDDETL 0x00538d50 */
 /* ADDRESS: GOLDDE 0x0054a6f0 */
@@ -6904,7 +6835,6 @@ void he_StartTaschendieb(char* p)
 	gm_AddTime((pos14_7f4c00*) (p + 0x52), 0, 2, 0);
 }
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_FreeAction
 #endif
 
 /* ADDRESS: GOLDTL 0x00552a60 */
@@ -7295,7 +7225,6 @@ void he_InitSchutzgeld(char* o)
 }
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_FreeAction ((void (*)(char*)) he_FreeAction)
 #endif
 /* ADDRESS: GOLDTL 0x00553490 */
 /* ADDRESS: GOLDDETL 0x00539840 */
@@ -7467,7 +7396,6 @@ void he_RunSchutzgeld(char* self)
 	}
 }
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_FreeAction
 #endif
 
 /* ADDRESS: GOLDDETL 0x0053a010 */
@@ -7485,7 +7413,6 @@ void he_AllocBetriebsPruefung(char* e)
 }
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_FreeAction ((void (*)(char*)) he_FreeAction)
 #endif
 /* ADDRESS: GOLDTL 0x00553cd0 */
 /* ADDRESS: GOLDDETL 0x0053a080 */
@@ -7595,7 +7522,6 @@ void he_RunBetriebsPruefung(char* event)
 	}
 }
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_FreeAction
 #endif
 
 /* ADDRESS: GOLDDETL 0x0053a480 */
@@ -7613,7 +7539,6 @@ void he_AllocMultiActorAction(char* action)
 }
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_FreeAction ((void (*)(char*)) he_FreeAction)
 #endif
 /* ADDRESS: GOLDTL 0x00554170 */
 /* ADDRESS: GOLDDE 0x0054bec0 */
@@ -7833,7 +7758,6 @@ void he_RunUmlandPatrol(char* obj)
 	return;
 }
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_FreeAction
 #endif
 
 #if defined(REBREW_GOLD)
@@ -7892,7 +7816,6 @@ int he_IsEntityEligibleForAccident(unsigned short* e)
 }
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_FreeAction ((void (*)(char*)) he_FreeAction)
 #endif
 /* One step of the accident simulation: walks twelve players in a
  * pseudo-random order and rolls an accident for each. */
@@ -7990,7 +7913,6 @@ void RunSimUnfall(char* s)
 	}
 }
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_FreeAction
 #endif
 
 /* ADDRESS: GOLDDETL 0x0053aed0 */
@@ -8007,7 +7929,6 @@ void he_StartPacht(char* e)
 }
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_FreeAction ((void (*)(char*)) he_FreeAction)
 #endif
 /* ADDRESS: GOLDTL 0x00554b90 */
 /* ADDRESS: GOLD 0x0054cb30 */
@@ -8146,7 +8067,6 @@ void he_RunPacht(char* e)
 	}
 }
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_FreeAction
 #endif
 
 /* ADDRESS: GOLDDETL 0x0053b280 */
@@ -8162,7 +8082,6 @@ void he_InitAction0x69(char* e)
 #define d2_CreateActionPopupSlot ((void (*)(char*, int, int, char*, int)) d2_CreateActionPopupSlot)
 #endif
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_FreeAction ((void (*)(char*)) he_FreeAction)
 #endif
 /* ADDRESS: GOLDTL 0x00554f00 */
 /* ADDRESS: GOLDDETL 0x0053b2b0 */
@@ -8399,7 +8318,6 @@ void he_RunTitleGrantEvent(char* obj)
 	}
 }
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_FreeAction
 #endif
 #if !defined(REBREW_GOLD)
 #undef d2_CreateActionPopupSlot
@@ -8441,7 +8359,6 @@ int gm_FindMatchingSimEntry(ENTITY_SLOT* o, struct SIM_ENTITY_ENTRY* tab, int* o
 }
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_FreeAction ((void (*)(char*)) he_FreeAction)
 #endif
 /* ADDRESS: GOLDTL 0x00555510 */
 /* ADDRESS: GOLD 0x0054d4b0 */
@@ -8684,7 +8601,6 @@ void gm_SimulateWirtshaus(char* action)
 #undef x1
 #undef v
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_FreeAction
 #endif
 
 /* ADDRESS: GOLDDETL 0x0053bdf0 */
@@ -8800,7 +8716,6 @@ void he_InitAction0x6bGedicht(char* e)
 }
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_FreeAction ((void (*)(char*)) he_FreeAction)
 #endif
 /* ADDRESS: GOLD 0x0054dcd0 */
 /* ADDRESS: GOLDTL 0x00555d30 */
@@ -8925,7 +8840,6 @@ void he_RunBardeEvent(char* obj)
 	}
 }
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_FreeAction
 #endif
 
 /* ADDRESS: GOLDDETL 0x0053c4c0 */
@@ -8941,7 +8855,6 @@ void he_InitAction0x6d(char* e)
 }
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_FreeAction ((void (*)(char*)) he_FreeAction)
 #endif
 #define gm_GameTime (*(char (*)[1]) & gm_GameTime)
 /* ADDRESS: GOLDTL 0x00556170 */
@@ -9173,7 +9086,6 @@ void he_RunCityPopulationEvent(char* p)
 }
 #undef gm_GameTime
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_FreeAction
 #endif
 
 static int filler_556170(char* e)
@@ -9219,7 +9131,6 @@ void he_StartAllocGeliebte(char* action)
 }
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_FreeAction ((void (*)(char*)) he_FreeAction)
 #endif
 /* ADDRESS: GOLD 0x0054eae0 */
 /* ADDRESS: GOLDTL 0x00556b40 */
@@ -9316,7 +9227,6 @@ void he_RunAction0x6f(char* e)
 	((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(-1, e);
 }
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_FreeAction
 #endif
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
@@ -9352,7 +9262,6 @@ int he_IsEntityEligibleForIllness(unsigned short* e)
 }
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_FreeAction ((void (*)(char*)) he_FreeAction)
 #endif
 /* One step of the disease simulation: walks twelve towns in a pseudo-random
  * order and rolls an illness for each one. */
@@ -9479,7 +9388,6 @@ void RunSimKrankheiten(char* s)
 	}
 }
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_FreeAction
 #endif
 
 /* ADDRESS: GOLDDETL 0x0053d5d0 */
@@ -9531,7 +9439,6 @@ void he_InitDunkleEcke(char* u)
 }
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_FreeAction ((void (*)(char*)) he_FreeAction)
 #endif
 /* ADDRESS: GOLDTL 0x00557460 */
 /* ADDRESS: GOLDDETL 0x0053d7c0 */
@@ -9889,11 +9796,9 @@ void he_RunDunkleEcke(char* dlg)
 	}
 }
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_FreeAction
 #endif
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_FreeAction ((void (*)(char*)) he_FreeAction)
 #endif
 /* ADDRESS: GOLDDETL 0x0053e1b0 */
 /* ADDRESS: GOLDDE 0x0054fb50 */
@@ -9916,7 +9821,6 @@ void he_AllocSmokeEffect(char* o)
 	he_FreeAction(o);
 }
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_FreeAction
 #endif
 
 /* ADDRESS: GOLDTL 0x00557f00 */
@@ -9968,7 +9872,6 @@ void he_SpawnTimedPunkteEffect(BUILDING_RECORD* o)
 }
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_FreeAction ((void (*)(char*)) he_FreeAction)
 #endif
 /* ADDRESS: GOLDDETL 0x0053e340 */
 /* ADDRESS: GOLDDE 0x0054fce0 */
@@ -10025,11 +9928,9 @@ void he_RunTimedEffectAction(char* action)
 	}
 }
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_FreeAction
 #endif
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_FreeAction ((void (*)(char*)) he_FreeAction)
 #endif
 /* ADDRESS: GOLDDETL 0x0053e4e0 */
 /* ADDRESS: GOLDDE 0x0054fe80 */
@@ -10047,11 +9948,9 @@ void he_AllocUnkendunk(char* o)
 	he_FreeAction(o);
 }
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_FreeAction
 #endif
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_FreeAction ((void (*)(char*)) he_FreeAction)
 #endif
 /* ADDRESS: GOLDTL 0x00558220 */
 /* ADDRESS: GOLD 0x00550170 */
@@ -10103,7 +10002,6 @@ void he_RunUnkendunk(char* obj)
 	}
 }
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_FreeAction
 #endif
 
 /* ADDRESS: GOLDTL 0x00558370 */
@@ -10432,7 +10330,6 @@ fail:
 }
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_FreeAction ((void (*)(char*)) he_FreeAction)
 #endif
 /* ADDRESS: GOLDTL 0x00558d10 */
 /* ADDRESS: GOLDDETL 0x0053f070 */
@@ -10484,11 +10381,9 @@ void he_PickNextSensenmannTarget(char* e)
 	gm_AddTime(clock, 0, 0xf, 0);
 }
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_FreeAction
 #endif
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_FreeAction ((void (*)(char*)) he_FreeAction)
 #endif
 /* ADDRESS: GOLDDETL 0x0053f1e0 */
 /* ADDRESS: GOLDDE 0x00550b60 */
@@ -10607,7 +10502,6 @@ void EvtSensenmann(char* e)
 	}
 }
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_FreeAction
 #endif
 
 /* ADDRESS: GOLDDETL 0x0053f520 */
@@ -11021,7 +10915,6 @@ void gm_SimulatePoliticians(struct job* job)
 }
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_FreeAction ((void (*)(char*)) he_FreeAction)
 #endif
 /* ADDRESS: GOLDDETL 0x005401f0 */
 /* ADDRESS: GOLDDE 0x00551b70 */
@@ -11082,20 +10975,19 @@ void he_RunPoliticians(char* u)
 	}
 }
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_FreeAction
 #endif
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x0055a020 */
 void he_FreeActionHandler123InitThunk(void)
 {
-	he_FreeAction();
+	((void (*)(void)) he_FreeAction)();
 }
 
 /* ADDRESS: GOLDTL 0x0055a030 */
 void he_FreeActionHandler123StepThunk(void)
 {
-	he_FreeAction();
+	((void (*)(void)) he_FreeAction)();
 }
 
 #endif
@@ -11236,7 +11128,6 @@ void he_StartMeisterpruefungNotice(char* e)
 
 #endif
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_FreeAction ((void (*)(char*)) he_FreeAction)
 #endif
 #if defined(REBREW_GOLD)
 #define d2_CreateActionPopupSlot ((int (*)(char*, int, int, char*, int)) d2_CreateActionPopupSlot)
@@ -11307,7 +11198,6 @@ void he_RunMeisterpruefungNoticePrompt(char* u)
 #undef d2_CreateActionPopupSlot
 #endif
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_FreeAction
 #endif
 
 /* ADDRESS: GOLD 0x00552450 */
@@ -11324,7 +11214,6 @@ void he_AllocAction0x7f(char* o)
 }
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_FreeAction ((void (*)(char*)) he_FreeAction)
 #endif
 /* ADDRESS: GOLD 0x5524c0 */
 /* ADDRESS: GOLDDETL 0x005408a0 */
@@ -11380,7 +11269,6 @@ void he_RunAction0x7f(char* u)
 	he_FreeAction(u);
 }
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_FreeAction
 #endif
 
 /* ADDRESS: GOLD 0x00552730 */
@@ -11396,7 +11284,6 @@ void he_StartCountdownAction(unsigned char* e)
 }
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_FreeAction ((void (*)(char*)) he_FreeAction)
 #endif
 /* ADDRESS: GOLDDETL 0x00540b50 */
 /* ADDRESS: GOLDDE 0x00552520 */
@@ -11414,7 +11301,6 @@ void he_RunCountdownAction(char* action)
 	}
 }
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_FreeAction
 #endif
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
@@ -11428,7 +11314,6 @@ void he_StartSideChange(char* e)
 
 #endif
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_FreeAction ((void (*)(char*)) he_FreeAction)
 #endif
 /* ADDRESS: GOLDTL 0x0055a920 */
 /* ADDRESS: GOLDDETL 0x00540bd0 */
@@ -11499,7 +11384,6 @@ void he_RunSideChange(char* action_record)
 	}
 }
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_FreeAction
 #endif
 
 /* ADDRESS: GOLDDETL 0x00540df0 */
@@ -11514,7 +11398,6 @@ void he_StartAction0x82SkillModifier(char* e)
 }
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_FreeAction ((void (*)(char*)) he_FreeAction)
 #endif
 /* ADDRESS: GOLDDETL 0x00540e50 */
 /* ADDRESS: GOLDDE 0x00552820 */
@@ -11532,7 +11415,6 @@ void he_HandleAction0x82SkillModifier(char* u)
 	}
 }
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_FreeAction
 #endif
 
 /* ADDRESS: GOLDTL 0x0055ac00 */
@@ -11667,7 +11549,6 @@ void he_StartTutorialEvent(char* o)
 }
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_FreeAction ((void (*)(char*)) he_FreeAction)
 #endif
 /* ADDRESS: GOLDDETL 0x005411f0 */
 /* ADDRESS: GOLDDE 0x00552bc0 */
@@ -11694,7 +11575,6 @@ void he_UpdateTutorialEvent(char* o)
 	}
 }
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_FreeAction
 #endif
 
 /* ADDRESS: GOLD 0x00552e80 */
@@ -11731,7 +11611,6 @@ void he_InitTitleAward(char* o)
 #define d2_CreateActionPopupSlot ((int (*)(char*, short, short, char*, int)) d2_CreateActionPopupSlot)
 #endif
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_FreeAction ((void (*)(char*)) he_FreeAction)
 #endif
 #if !defined(REBREW_GOLD)
 #define gm_LookupEntityRecordById ((char* (*)(int) ) gm_LookupEntityRecordById)
@@ -11928,7 +11807,6 @@ void d2_ShowTitleAward(char* o)
 #undef gm_LookupEntityRecordById
 #endif
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_FreeAction
 #endif
 #if !defined(REBREW_GOLD)
 #undef d2_CreateActionPopupSlot
@@ -11977,7 +11855,6 @@ void d2_ShowTitleAward(char* o)
 #define d2_CreateActionPopupSlot ((int (*)(char*, short, short, char*, int)) d2_CreateActionPopupSlot)
 #endif
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_FreeAction ((void (*)(char*)) he_FreeAction)
 #endif
 #if !defined(REBREW_GOLD)
 #define gm_LookupEntityRecordById ((char* (*)(int) ) gm_LookupEntityRecordById)
@@ -12174,7 +12051,6 @@ void d2_ShowTitleAward(char* o)
 #undef gm_LookupEntityRecordById
 #endif
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_FreeAction
 #endif
 #if !defined(REBREW_GOLD)
 #undef d2_CreateActionPopupSlot
