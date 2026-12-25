@@ -76,8 +76,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `evt_ExecuteCommand` | C source | RELOC | GOLDTL `0x00428ef0` | [`evt_ExecuteCommand.c`](../../../../src/Develop/DieGildeAddOn/game/evt_ExecuteCommand.c) |
-| `evt_InvokeExternalCommand` | C source | RELOC | GOLDTL `0x00429490` | [`evt_InvokeExternalCommand.c`](../../../../src/Develop/DieGildeAddOn/game/evt_InvokeExternalCommand.c) |
+| `evt_ExecuteCommand` | C source | RELOC | GOLDTL `0x00428ef0` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `evt_InvokeExternalCommand` | C source | RELOC | GOLDTL `0x00429490` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
 | `ecmd_Sleep` | C source | RELOC | GOLDTL `0x0040c630` | [`ecmd_Sleep.c`](../../../../src/Develop/DieGildeAddOn/game/ecmd_Sleep.c) |
 
 ## Notes

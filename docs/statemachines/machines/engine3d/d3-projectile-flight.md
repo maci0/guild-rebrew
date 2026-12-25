@@ -73,11 +73,11 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `d3_UpdateCannonProjectiles` | C source | RELOC | GOLDTL `0x004efde0` | [`d3_UpdateCannonProjectiles.c`](../../../../src/Develop/Units/d3/d3_UpdateCannonProjectiles.c) |
-| `d3_StepBallisticProjectile` | native disassembly | RELOC | GOLDTL `0x005e9870` | [`d3_StepBallisticProjectile.c`](../../../../src/Develop/Units/d3/d3_StepBallisticProjectile.c) |
-| `d3_StepProjectileHeun` | native disassembly | RELOC | GOLDTL `0x005e9da0` | [`d3_StepProjectileHeun.c`](../../../../src/Develop/Units/d3/d3_StepProjectileHeun.c) |
-| `d3_StepProjectile` | native disassembly | RELOC | GOLDTL `0x005e94b0` | [`d3_StepProjectile.c`](../../../../src/Develop/Units/d3/d3_StepProjectile.c) |
-| `d3_StepProjectilePhysics` | native disassembly | RELOC | GOLDTL `0x005e90e0` | [`d3_StepProjectilePhysics.c`](../../../../src/Develop/Units/d3/d3_StepProjectilePhysics.c) |
-| `d3_TraceTerrainSegment` | C source | RELOC | GOLDTL `0x005ea2d0` | [`d3_TraceTerrainSegment.c`](../../../../src/Develop/Units/d3/d3_TraceTerrainSegment.c) |
+| `d3_StepBallisticProjectile` | native disassembly | RELOC | GOLDTL `0x005e9870` | [`physics.c`](../../../../src/Develop/DieGildeAddOn/world/physics.c) |
+| `d3_StepProjectileHeun` | native disassembly | RELOC | GOLDTL `0x005e9da0` | [`physics.c`](../../../../src/Develop/DieGildeAddOn/world/physics.c) |
+| `d3_StepProjectile` | native disassembly | RELOC | GOLDTL `0x005e94b0` | [`physics.c`](../../../../src/Develop/DieGildeAddOn/world/physics.c) |
+| `d3_StepProjectilePhysics` | native disassembly | RELOC | GOLDTL `0x005e90e0` | [`physics.c`](../../../../src/Develop/DieGildeAddOn/world/physics.c) |
+| `d3_TraceTerrainSegment` | C source | RELOC | GOLDTL `0x005ea2d0` | [`physics.c`](../../../../src/Develop/DieGildeAddOn/world/physics.c) |
 
 ## Notes
 

@@ -10,7 +10,7 @@ Lifecycle of the 42 entry office table (Aemter). It is reset to empty slots, fil
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| lifecycle | 2 (Feature) | 7 | 11 | `amt_OfficeSlots[42] (client), g_office_slots (server)` |
+| lifecycle | 2 (Feature) | 7 | 11 | `amt_OfficeSlots[42] (client), amt_OfficeSlots (server)` |
 
 Reviewed: a second reader compared every transition with the code.
 

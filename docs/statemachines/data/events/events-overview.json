@@ -8,7 +8,7 @@
   "summary": "The script engine that plays scripted scenes such as shop greetings, and the scripts the game starts through it.",
   "sources": [
     {
-      "function": "evt_AllocScriptEngineBuffers",
+      "function": "evt_InitScriptEngine",
       "module": "GOLDTL",
       "va": "0x00429920",
       "basis": "native"

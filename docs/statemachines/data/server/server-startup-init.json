@@ -231,7 +231,7 @@
         "srv_InitBuildingTypeTable"
       ],
       "src": "srv_Init:18",
-      "doc": "Old players are removed and the table of public offices (g_office_slots) is rebuilt. Despite its name, srv_InitBuildingTypeTable fills the office table."
+      "doc": "Old players are removed and the table of public offices (amt_OfficeSlots) is rebuilt. Despite its name, srv_InitBuildingTypeTable fills the office table."
     },
     {
       "from": "slot-reset",

@@ -1955,11 +1955,6 @@ Game functions cited as the source of a machine.
 | `EmitCrashModuleLine` | [Crash dump frame line filter](machines/runtime/runtime-err-crash-frame-filter.md) | source | RELOC |
 | `eval_ObjektPreis2Credits` | [Buildings, goods and the market](machines/game-rules/map-game-rules-economy.md) | source | RELOC |
 | `eval_ObjektPreis2Credits` | [Object base price cache](machines/game-rules/objekt-price-cache.md) | source | RELOC |
-| `evt_AllocScriptEngineBuffers` | [All systems of the game](machines/app/game-systems.md) | native | RELOC |
-| `evt_AllocScriptEngineBuffers` | [Event script slot lifecycle](machines/events/script-slot-lifecycle.md) | native | RELOC |
-| `evt_AllocScriptEngineBuffers` | [Event scripts overview](machines/events/events-overview.md) | native | RELOC |
-| `evt_AllocScriptEngineBuffers` | [Script expression evaluator](machines/events/script-expression-eval.md) | native | RELOC |
-| `evt_AllocScriptEngineBuffers` | [Script keyword dispatch](machines/events/script-keyword-dispatch.md) | native | RELOC |
 | `evt_CallScriptFunction` | [Script start line](machines/events/script-run-line.md) | native | RELOC |
 | `evt_ClearScriptFlowState` | [Script step mode](machines/events/script-step-mode.md) | source | RELOC |
 | `evt_CloseAllScripts` | [Event script slot lifecycle](machines/events/script-slot-lifecycle.md) | source | RELOC |
@@ -1971,6 +1966,11 @@ Game functions cited as the source of a machine.
 | `evt_ExecuteStatements` | [Event script slot lifecycle](machines/events/script-slot-lifecycle.md) | source | RELOC |
 | `evt_ExecuteStatements` | [Script keyword dispatch](machines/events/script-keyword-dispatch.md) | source | RELOC |
 | `evt_ExecuteStatements` | [Script statement interpreter](machines/events/script-statement-dispatch.md) | source | RELOC |
+| `evt_InitScriptEngine` | [All systems of the game](machines/app/game-systems.md) | native | RELOC |
+| `evt_InitScriptEngine` | [Event script slot lifecycle](machines/events/script-slot-lifecycle.md) | native | RELOC |
+| `evt_InitScriptEngine` | [Event scripts overview](machines/events/events-overview.md) | native | RELOC |
+| `evt_InitScriptEngine` | [Script expression evaluator](machines/events/script-expression-eval.md) | native | RELOC |
+| `evt_InitScriptEngine` | [Script keyword dispatch](machines/events/script-keyword-dispatch.md) | native | RELOC |
 | `evt_InvokeExternalCommand` | [Event script slot lifecycle](machines/events/script-slot-lifecycle.md) | source | RELOC |
 | `evt_InvokeExternalCommand` | [Script engine command call](machines/events/script-command-call.md) | source | RELOC |
 | `evt_ParseVariableAssignment` | [Script variable statement](machines/events/script-variable-assignment.md) | source | RELOC |

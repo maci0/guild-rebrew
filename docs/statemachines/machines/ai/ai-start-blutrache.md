@@ -107,9 +107,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartBlutrache` | C source | RELOC | GOLDTL `0x004ab500` | [`ai_StartBlutrache.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartBlutrache.c) |
+| `ai_StartBlutrache` | C source | RELOC | GOLDTL `0x004ab500` | [`ai_sozial.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_sozial.c) |
 
 ## Notes
 
 - GOLD.ai_StartBlutrache is the same logic with g_entity_ptr and g_entity_type_table in place of lpGebaeudeINST and lpGebaeudePROT.
-- Mask 8 at +0x1cc is the Blutrache counterpart of mask 0x10 used by Verfluchen. ai_RunBlutrache sets it (cm_RequestChangeBits(..., 0x1cc, 4, 8, 0), ai_RunBlutrache:38).
+- Mask 8 at +0x1cc is the Blutrache counterpart of mask 0x10 used by Verfluchen. ai_RunBlutrache sets it (cm_RequestChangeBits(..., 0x1cc, 4, 8, 0), ai_RunBlutrache:37).

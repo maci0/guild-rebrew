@@ -116,7 +116,7 @@ Machine: [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machin
 
 A computer player's blood feud should turn the victim against up to four people, but its participant count only grows when a lookup fails. With valid participants only the first is affected, and each failed lookup adds an empty entry that the loop then reads through.
 
-Machine: [Run: Blutrache (blood feud)](machines/ai/ai-run-blutrache.md) · Evidence: `ai_RunBlutrache:24`, `ai_RunBlutrache:30`, `ai_RunBlutrache:39` · Basis: byte-verified C source
+Machine: [Run: Blutrache (blood feud)](machines/ai/ai-run-blutrache.md) · Evidence: `ai_RunBlutrache:24`, `ai_RunBlutrache:30`, `ai_RunBlutrache:38` · Basis: byte-verified C source
 
 ### Studies ordered for person 0
 
@@ -548,7 +548,7 @@ Machine: [Fallback public building cursor](machines/game-core/sim-service-buildi
 
 The semicolon handler only pops an open single-statement block when the nesting count exceeds one. A block at the first level can stay on the stack until the function’s closing brace, which pops the block instead of returning from the function.
 
-Machine: [Script expression evaluator](machines/events/script-expression-eval.md) · Evidence: `GOLDTL 0x00428800`, `GOLDTL 0x004291c0`, `evt_EvaluateExpression:200`, `evt_ExecuteStatements:13` · Basis: byte-verified C source
+Machine: [Script expression evaluator](machines/events/script-expression-eval.md) · Evidence: `GOLDTL 0x00428800`, `GOLDTL 0x004291c0`, `evt_EvaluateExpression:201`, `evt_ExecuteStatements:13` · Basis: byte-verified C source
 
 ### A failed animal spawn can still use up the population count
 
@@ -596,13 +596,13 @@ Machine: [Terrain surface type cache](machines/engine3d/d3-terrain-surface-type-
 
 The declaration parser consumes the token after the name. It allocates a plain variable at a semicolon, but the comma takes an early return before the allocation. In a comma-separated global declaration the first name can therefore go undeclared.
 
-Machine: [Script statement interpreter](machines/events/script-statement-dispatch.md) · Evidence: `GOLDTL 0x00427830`, `evt_ParseVarDecl:28`, `evt_ParseVarDecl:33`, `evt_ParseVarDecl:95`, `evt_InitScriptEngine:35` · Basis: byte-verified C source
+Machine: [Script statement interpreter](machines/events/script-statement-dispatch.md) · Evidence: `GOLDTL 0x00427830`, `evt_ParseVarDecl:28`, `evt_ParseVarDecl:33`, `evt_ParseVarDecl:92`, `evt_InitScriptEngine:35` · Basis: byte-verified C source
 
 ### A script prototype can claim the next function body
 
 After parsing a function’s arguments, the declaration parser looks for the next opening brace with a character search. A semicolon between the declaration and that brace does not stop the search.
 
-Machine: [Script statement interpreter](machines/events/script-statement-dispatch.md) · Evidence: `GOLDTL 0x00427830`, `evt_ParseVarDecl:76`, `evt_ParseVarDecl:82` · Basis: byte-verified C source
+Machine: [Script statement interpreter](machines/events/script-statement-dispatch.md) · Evidence: `GOLDTL 0x00427830`, `evt_ParseVarDecl:73`, `evt_ParseVarDecl:79` · Basis: byte-verified C source
 
 ### A typed action search can miss its only candidate
 
@@ -858,13 +858,13 @@ Machine: [Round change update](machines/game-rules/round-update.md) · Evidence:
 
 GoldTL evaluates script arithmetic in reading order, so 2 + 3 * 4 yields 20. The evaluator applies each pending operator to the accumulated value and recurses for parentheses and the right side of a comparison.
 
-Machine: [Script expression evaluator](machines/events/script-expression-eval.md) · Evidence: `GOLDTL 0x00428800`, `evt_EvaluateExpression:144`, `evt_EvaluateExpression:168` · Basis: byte-verified C source
+Machine: [Script expression evaluator](machines/events/script-expression-eval.md) · Evidence: `GOLDTL 0x00428800`, `evt_EvaluateExpression:145`, `evt_EvaluateExpression:169` · Basis: byte-verified C source
 
 ### Script keywords are prefix-matched
 
 The GoldTL script lexer accepts a token that starts with a keyword, even if more characters follow. Its comparison succeeds as soon as it reaches the end of the keyword.
 
-Machine: [Script expression evaluator](machines/events/script-expression-eval.md) · Evidence: `GOLDTL 0x00426680`, `evt_ReadToken:61`, `evt_MatchTokenPrefix:6` · Basis: byte-verified C source
+Machine: [Script expression evaluator](machines/events/script-expression-eval.md) · Evidence: `GOLDTL 0x00426680`, `evt_ReadToken:58`, `evt_MatchTokenPrefix:6` · Basis: byte-verified C source
 
 ### Action points end at 50
 
@@ -1158,7 +1158,7 @@ Machine: [Custom portrait head set ring](machines/characters/gm-portrait-scratch
 
 The expression evaluator always reads the right side of && and ||. It combines the operands with bitwise AND or OR, so the right side still runs when the left side alone would determine a conventional Boolean result.
 
-Machine: [Script expression evaluator](machines/events/script-expression-eval.md) · Evidence: `GOLDTL 0x00428800`, `evt_EvaluateExpression:163`, `evt_InitScriptEngine:41` · Basis: byte-verified C source
+Machine: [Script expression evaluator](machines/events/script-expression-eval.md) · Evidence: `GOLDTL 0x00428800`, `evt_EvaluateExpression:164`, `evt_InitScriptEngine:41` · Basis: byte-verified C source
 
 ### A new ruler resets everyone’s favour matrix
 

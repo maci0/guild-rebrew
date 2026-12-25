@@ -10,7 +10,7 @@ Per command type counters of received and sent packets and bytes. They are clear
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| fsm | 4 (Micro) | 2 | 6 | `nt_PacketStats[0x6a][4], nt_ReceivedBytes, nt_SentBytes, nt_ReceivedPacketCount, nt_SentPacketCount` |
+| fsm | 4 (Micro) | 2 | 6 | `nt_PacketCounts[0x6a][4], nt_ReceivedBytes, nt_SentBytes, nt_ReceivedPacketCount, nt_SentPacketCount` |
 
 Reviewed: a second reader compared every transition with the code.
 

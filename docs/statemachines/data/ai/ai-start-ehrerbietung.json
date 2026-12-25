@@ -256,13 +256,13 @@
         "gm_QueryEntities"
       ],
       "returns": "0",
-      "src": "ai_StartEhrerbietung:50",
+      "src": "ai_StartEhrerbietung:51",
       "doc": "The actor does not own the building this action needs."
     },
     {
       "from": "c-building",
       "to": "c-target",
-      "src": "ai_StartEhrerbietung:50",
+      "src": "ai_StartEhrerbietung:51",
       "doc": "A suitable building exists and a recipient is looked for."
     },
     {
@@ -288,11 +288,11 @@
         "gm_RandomMod"
       ],
       "doc": "The character will pay homage to the chosen person and stake some of its points. result = {type 7, +4 target id, +0xc 0, +0x10 stake}.",
-      "src": "ai_StartEhrerbietung:43"
+      "src": "ai_StartEhrerbietung:44"
     }
   ],
   "notes": [
-    "The callback returns 0x45, the id of Verfluchen, while it accepts parent id 0x47 (ai_StartEhrerbietung:19 against ai_StartEhrerbietung:47). It is registered in ai_RegisterSocialMethods:215 with ai_RunEhrerbietung. With saved_method 0x45 ai_RunSelectedMethod would call the run callback of method 0x45. This is what the matched code does.",
+    "The callback returns 0x45, the id of Verfluchen, while it accepts parent id 0x47 (ai_StartEhrerbietung:19 against ai_StartEhrerbietung:48). It is registered in ai_RegisterSocialMethods:215 with ai_RunEhrerbietung. With saved_method 0x45 ai_RunSelectedMethod would call the run callback of method 0x45. This is what the matched code does.",
     "The target search runs for the first matching building only; a failed search returns 0 without trying other buildings."
   ]
 }

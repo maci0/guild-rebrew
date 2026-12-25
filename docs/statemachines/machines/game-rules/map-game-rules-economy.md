@@ -111,7 +111,7 @@ stateDiagram-v2
 | `gm_GenerateLoanOffers` | C source | RELOC | GOLDTL `0x0050d6d0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `eval_ObjektPreis2Credits` | C source | RELOC | GOLDTL `0x0050b980` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `gm_QueryEntities` | C source | RELOC | GOLDTL `0x00502cd0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `gm_AdjustProductionShare` | C source | RELOC | GOLDTL `0x005b1ce0` | [`gm_AdjustProductionShare.c`](../../../../src/Develop/DieGildeAddOn/game/gm_AdjustProductionShare.c) |
+| `gm_AdjustProductionShare` | C source | RELOC | GOLDTL `0x005b1ce0` | [`hp.c`](../../../../src/Develop/DieGildeAddOn/windows/hp.c) |
 | `gm_ResolveWirtshausOffer` | C source | RELOC | GOLDTL `0x004927c0` | [`gm_ResolveWirtshausOffer.c`](../../../../src/Develop/DieGildeAddOn/game/gm_ResolveWirtshausOffer.c) |
 | `gm_UpdateBuildingSmokeEffect` | C source | RELOC | GOLDTL `0x0052db70` | [`gm_UpdateBuildingSmokeEffect.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateBuildingSmokeEffect.c) |
 

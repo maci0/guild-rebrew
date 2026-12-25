@@ -124,8 +124,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartVerfluchen` | C source | RELOC | GOLDTL `0x004ab910` | [`ai_StartVerfluchen.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartVerfluchen.c) |
-| `ai_RunVerfluchen` | C source | RELOC | GOLDTL `0x004abb10` | [`ai_RunVerfluchen.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RunVerfluchen.c) |
+| `ai_StartVerfluchen` | C source | RELOC | GOLDTL `0x004ab910` | [`ai_sozial.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_sozial.c) |
+| `ai_RunVerfluchen` | C source | RELOC | GOLDTL `0x004abb10` | [`ai_sozial.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_sozial.c) |
 
 ## Notes
 

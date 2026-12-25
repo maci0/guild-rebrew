@@ -134,7 +134,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunPlayerEditorDialog` | C source | RELOC | GOLDTL `0x005936f0` | [`d2_RunPlayerEditorDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunPlayerEditorDialog.c) |
+| `d2_RunPlayerEditorDialog` | C source | RELOC | GOLDTL `0x005936f0` | [`lobby.c`](../../../../src/Develop/DieGildeAddOn/windows/lobby.c) |
 
 ## Notes
 
