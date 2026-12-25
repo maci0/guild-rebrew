@@ -47275,13 +47275,13 @@ updated_by = ""
 size = 125
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:56:43+00:00"
-file = "src/Develop/DieGildeAddOn/game/io_SelectDelimitedString.c"
+updated_at = "2026-12-25T19:09:14+00:00"
+file = "src/Develop/Units/text/text.c"
 name = "io_SelectDelimitedString"
 symbol = "_io_SelectDelimitedString"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/txt_GetPackedStringEntry.c"
+moved_from = "src/Develop/DieGildeAddOn/game/io_SelectDelimitedString.c"
 
 [["GOLD.0x0042c3b0".binding_history]]
 action = "rebind"
@@ -47330,12 +47330,13 @@ updated_by = "test"
 size = 72
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-28T01:15:33+00:00"
-file = "src/Develop/Units/vfs/txt_SkipLeadingSpaces.c"
+updated_at = "2026-12-25T19:09:20+00:00"
+file = "src/Develop/Units/text/text.c"
 name = "txt_SkipLeadingSpaces"
 symbol = "_txt_SkipLeadingSpaces"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/txt_SkipLeadingSpaces.c"
 
 ["GOLD.0x0042c430".verification]
 source_hash = "eeb6623ec2cd03c2e4573fb7d9cac06359a673709c3746956561425e46573f18"
@@ -47440,12 +47441,13 @@ kind = "FUNCTION"
 size = 48
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-28T01:15:33+00:00"
-file = "src/Develop/Units/vfs/txt_TrimTrailingSpaces.c"
+updated_at = "2026-12-25T19:09:26+00:00"
+file = "src/Develop/Units/text/text.c"
 symbol = "_txt_TrimTrailingSpaces"
 kind = "FUNCTION"
 name = "txt_TrimTrailingSpaces"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/txt_TrimTrailingSpaces.c"
 
 ["GOLD.0x0042c480".verification]
 source_hash = "e607912ddb3495f424da5c986e552ce2e19e34adb73ee4d119b32bf55c517e3b"
@@ -47472,13 +47474,14 @@ measured_at = "2026-12-24T20:27:29+00:00"
 ["GOLD.0x0042c4b0"]
 size = 1173
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T22:46:38+00:00"
-file = "src/Develop/Units/vfs/txt_ParseTextVariants.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:09:32+00:00"
+file = "src/Develop/Units/text/text.c"
 name = "txt_ParseTextVariants"
 symbol = "_txt_ParseTextVariants"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/txt_ParseTextVariants.c"
 
 ["GOLD.0x0042c4b0".verification]
 source_hash = "58e5639488dbb7c7520a6343236ca445096199bf2dc92a80bf4a5df07abc29c8"
@@ -47571,13 +47574,14 @@ kind = "FUNCTION"
 ["GOLD.0x0042c950"]
 size = 107
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-02T19:32:12+00:00"
-file = "src/Develop/Units/vfs/txt_ParseRandomText.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:09:37+00:00"
+file = "src/Develop/Units/text/text.c"
 symbol = "_txt_ParseRandomText"
 kind = "FUNCTION"
 name = "txt_ParseRandomText"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/txt_ParseRandomText.c"
 
 ["GOLD.0x0042c950".verification]
 source_hash = "62ffad62b57010200ca5cf9796299f33efb3fb2b86a18293d41f86e8d8c2edd9"
@@ -47617,12 +47621,13 @@ updated_by = "test"
 size = 498
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T01:15:33+00:00"
-file = "src/Develop/Units/vfs/txt_LoadTextDefinitionList.c"
+updated_at = "2026-12-25T19:09:43+00:00"
+file = "src/Develop/Units/text/text.c"
 name = "txt_LoadTextDefinitionList"
 symbol = "_txt_LoadTextDefinitionList"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/txt_LoadTextDefinitionList.c"
 
 ["GOLD.0x0042c9c0".verification]
 source_hash = "a811300a11b831572af317ecbbe4223fbebf1b090ccad9c037885f187f6aac74"
@@ -47722,13 +47727,14 @@ updated_by = "test"
 size = 5851
 status = "RELOC"
 note = "Goal63 native role counterpart of GOLDTL.0x0042bf20. Localized text resource compiler/loader. Native/Kuna and diagnostic/resource anchors support this pairing; structural score 99.754145 alone does not establish it. Original source/provider/operand proof remains open. See docs/naming_conventions.md (Goal63). No source binding or verification status is claimed; SIZE preserves the native inventory span."
-updated_by = "test"
-updated_at = "2026-12-23T10:01:13+00:00"
-file = "src/Develop/Units/vfs/txt_CompileTextResources.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:09:49+00:00"
+file = "src/Develop/Units/text/text.c"
 name = "txt_CompileTextResources"
 symbol = "_txt_CompileTextResources"
 kind = "FUNCTION"
 similarity = 97.958057
+moved_from = "src/Develop/Units/vfs/txt_CompileTextResources.c"
 
 ["GOLD.0x0042cbc0".verification]
 source_hash = "4acad3d9658e670bebb1aa11e2f8089b72fa90ec7dcb010d98feb5b906cd1b94"
@@ -47827,13 +47833,14 @@ updated_by = "test"
 ["GOLD.0x0042e2a0"]
 size = 54
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T22:47:07+00:00"
-file = "src/Develop/Units/vfs/txt_ReleaseTextBanks.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:09:55+00:00"
+file = "src/Develop/Units/text/text.c"
 name = "txt_ReleaseTextBanks"
 symbol = "_txt_ReleaseTextBanks"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/txt_ReleaseTextBanks.c"
 
 ["GOLD.0x0042e2a0".verification]
 source_hash = "35c4a549d77fc76734b6e2f2a92664454dc0cdd0d61968cf0430d96839a632ed"
@@ -47925,13 +47932,14 @@ kind = "FUNCTION"
 ["GOLD.0x0042e2e0"]
 size = 58
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T22:48:09+00:00"
-file = "src/Develop/Units/vfs/vfs_text.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:10:00+00:00"
+file = "src/Develop/Units/text/text.c"
 name = "txt_FindTextBank"
 symbol = "_txt_FindTextBank"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/vfs_text.c"
 
 ["GOLD.0x0042e2e0".verification]
 source_hash = "4c788a851d05d20517dbf4d9e765237997430e90090b1f740cd7f427152f2c1c"
@@ -48024,12 +48032,13 @@ kind = "FUNCTION"
 size = 60
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T01:15:50+00:00"
-file = "src/Develop/Units/vfs/txt_ReleaseTextBank.c"
+updated_at = "2026-12-25T19:10:07+00:00"
+file = "src/Develop/Units/text/text.c"
 symbol = "_txt_ReleaseTextBank"
 kind = "FUNCTION"
 name = "txt_ReleaseTextBank"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/txt_ReleaseTextBank.c"
 
 ["GOLD.0x0042e320".verification]
 source_hash = "8ec7c7d5090f89d65a0825e763e65fcbeb225fe86e079bc403851a93d3c9769c"
@@ -48056,13 +48065,14 @@ measured_at = "2026-12-24T20:27:29+00:00"
 ["GOLD.0x0042e360"]
 size = 454
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T22:48:09+00:00"
-file = "src/Develop/Units/vfs/vfs_text.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:10:00+00:00"
+file = "src/Develop/Units/text/text.c"
 name = "txt_ReloadTextFile"
 symbol = "_txt_ReloadTextFile"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/vfs_text.c"
 
 ["GOLD.0x0042e360".verification]
 source_hash = "4c788a851d05d20517dbf4d9e765237997430e90090b1f740cd7f427152f2c1c"
@@ -48242,13 +48252,14 @@ kind = "FUNCTION"
 ["GOLD.0x0042e530"]
 size = 575
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-10T17:39:01+00:00"
-file = "src/Develop/Units/vfs/txt_LoadTextPointerTable.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:10:14+00:00"
+file = "src/Develop/Units/text/text.c"
 name = "txt_LoadTextPointerTable"
 symbol = "_txt_LoadTextPointerTable"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/txt_LoadTextPointerTable.c"
 
 ["GOLD.0x0042e530".verification]
 source_hash = "c7bfbbe2892eaa84e4af7ef42841365379c6020ddb9786b0f91baa27b49291e9"
@@ -48348,12 +48359,13 @@ updated_by = "test"
 size = 53
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T01:15:33+00:00"
-file = "src/Develop/Units/vfs/txt_FindEntryIndex.c"
+updated_at = "2026-12-25T19:10:20+00:00"
+file = "src/Develop/Units/text/text.c"
 name = "txt_FindEntryIndex"
 symbol = "_txt_FindEntryIndex"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/txt_FindEntryIndex.c"
 
 ["GOLD.0x0042e770".verification]
 source_hash = "aebd41c5bdd30ceee212938bc1290ec8da3034183d3c7e26d919178332ccf140"
@@ -70881,13 +70893,13 @@ kind = "FUNCTION"
 size = 1196
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:21:10+00:00"
-file = "src/Develop/Units/d3/wr_object.c"
+updated_at = "2026-12-25T19:10:26+00:00"
+file = "src/Develop/Units/d3/d3_interface_io.c"
 name = "wr_object"
 symbol = "_wr_object"
 kind = "FUNCTION"
 similarity = 96.143958
-moved_from = "src/Develop/Unassigned/wr_object.c"
+moved_from = "src/Develop/Units/d3/wr_object.c"
 
 ["GOLD.0x0044a2c0".verification]
 source_hash = "c9fcd1abf8abf6be3a98420a1260799bbf4e92559edb5004aa82e101f90b34ba"
@@ -70987,13 +70999,13 @@ updated_by = "test"
 size = 612
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:08:58+00:00"
-file = "src/Develop/Units/d3/d3_SaveFloor.c"
+updated_at = "2026-12-25T19:10:32+00:00"
+file = "src/Develop/Units/d3/d3_interface_io.c"
 symbol = "_d3_SaveFloor"
 name = "d3_SaveFloor"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3_SaveFloor.c"
+moved_from = "src/Develop/Units/d3/d3_SaveFloor.c"
 
 ["GOLD.0x0044a770".verification]
 source_hash = "83900bd5c16a9eea6ef44fed184faedd2fe022541ea075b703dd45ae8a7058b8"
@@ -71028,12 +71040,13 @@ size = 43
 status = "EXACT"
 note = "Goal71 reviewed native reference extent:43 executable bytes ending RET, followed by5 alignment NOPs in the unchanged48-byte native inventory span. Complete native43 bytes equal TL446ca0. Correct comparison SIZE only; existing SIZE_MISMATCH, status history and verification(reference_size48) remain historical, not reverified or promoted. Source/compiler output remains unmeasured under current Docker denial. Evidence .scratch/goal71/scene-loader/boundary-review.json and version-count-native.json."
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d3/d3_GetScenePresetCount.c"
+updated_at = "2026-12-25T19:10:38+00:00"
+file = "src/Develop/Units/d3/d3_interface_io.c"
 name = "d3_GetScenePresetCount"
 symbol = "_d3_GetScenePresetCount"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_GetScenePresetCount.c"
 
 ["GOLD.0x0044a9e0".verification]
 source_hash = "8fdca359f97c0f1fa75b363a6920c670273201f9fabc2d09055f29dd5a611235"
@@ -71138,13 +71151,13 @@ kind = "FUNCTION"
 size = 414
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T20:05:19+00:00"
-file = "src/Develop/Units/d3/d3_SaveScene.c"
+updated_at = "2026-12-25T19:10:44+00:00"
+file = "src/Develop/Units/d3/d3_interface_io.c"
 name = "d3_SaveScene"
 symbol = "_d3_SaveScene"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_WriteSceneFile.c"
+moved_from = "src/Develop/Units/d3/d3_SaveScene.c"
 
 ["GOLD.0x0044aa10".verification]
 source_hash = "8d6c599965d810c416d9897a9797a5235b52aa0317ef1ca55cd7a8f987ecb37d"
@@ -71251,13 +71264,13 @@ size = 3432
 status = "RELOC"
 note = "Goal72 rd_object name attested by directly referenced native diagnostic; recursive four-argument scene-object reader, pointer/NULL result. Kuna omits main switch; no C adopted. Exact native tables, version branches, callers and real Gold differences saved in .scratch/goal72/scene-deps/manifest.json and REPORT.md. Native-only mapping; original TU, source spelling and selected build provider remain unresolved. No source, symbol, status, verification or storage owner is registered. Complete comparison span includes local tables/internal alignment; separately verified trailing NOPs are excluded. No new matched bytes."
 updated_by = "rehome"
-updated_at = "2026-12-24T20:39:58+00:00"
-file = "src/Develop/Units/d3/rd_object.c"
+updated_at = "2026-12-25T19:10:49+00:00"
+file = "src/Develop/Units/d3/d3_interface_io.c"
 name = "rd_object"
 symbol = "_rd_object"
 kind = "FUNCTION"
 similarity = 96.655017
-moved_from = "src/Develop/DieGildeAddOn/game/rd_object.c"
+moved_from = "src/Develop/Units/d3/rd_object.c"
 
 ["GOLD.0x0044abb0".verification]
 source_hash = "b779027d0a995bc537a907a260f65229912b2cc6891cddc2db77cda793646905"
@@ -71374,14 +71387,14 @@ updated_by = "test"
 size = 1330
 status = "RELOC"
 note = "Goal72 Inferred terrain reader: two arguments, terrain-pointer/NULL result, borrowed stream remains open; allocations and cleanup order reviewed. Original identifier unknown. Exact native tables, version branches, callers and real Gold differences saved in .scratch/goal72/scene-deps/manifest.json and REPORT.md. Native-only mapping; original TU, source spelling and selected build provider remain unresolved. No source, symbol, status, verification or storage owner is registered. Complete comparison span includes local tables/internal alignment; separately verified trailing NOPs are excluded. No new matched bytes."
-updated_by = "test"
-updated_at = "2026-12-23T07:00:41+00:00"
-file = "src/Develop/Units/d3/d3_int_io_LoadFloor.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:10:55+00:00"
+file = "src/Develop/Units/d3/d3_interface_io.c"
 name = "d3_int_io_LoadFloor"
 symbol = "_d3_int_io_LoadFloor"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3_int_io_LoadFloor.c"
+moved_from = "src/Develop/Units/d3/d3_int_io_LoadFloor.c"
 
 ["GOLD.0x0044b920".verification]
 source_hash = "916e2dc58821d53533dfaf76690301a1e8b05bfbcb4eec17afba55ebc6d79d52"
@@ -71482,13 +71495,13 @@ size = 1417
 status = "RELOC"
 note = "Complete Gold scene-loader C body1428/native1417, SIZE_MISMATCH. Corrected clone helper to one pointer; earlier node push is deferred cleanup, not argument2. Native ret0x44c3e8 excludes7 alignment NOPs. Catalog13 VALIDATED,44 CONFLICT,6 UNRESOLVED from63 COFF slots; actual instructions diverge, so masked operands are not proof. Pointer-global and primitive reader contracts remain open. .scratch/goal83-gold-scene/contracts-root/"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:15:05+00:00"
-file = "src/Develop/Units/d3/d3_LoadScene.c"
+updated_at = "2026-12-25T19:11:04+00:00"
+file = "src/Develop/Units/d3/d3_interface_io.c"
 name = "d3_LoadScene"
 symbol = "_d3_LoadScene"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_LoadSceneStream.c"
+moved_from = "src/Develop/Units/d3/d3_LoadScene.c"
 
 ["GOLD.0x0044be60".verification]
 source_hash = "8df707060b8f66fc183b3a37044b319ac9c527bc050ca42a14927020ec4743c5"
@@ -71598,13 +71611,14 @@ updated_by = "test"
 ["GOLD.0x0044c3f0"]
 size = 288
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T10:20:41+00:00"
-file = "src/Develop/Units/d3/d3_LoadObjectFile.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:11:10+00:00"
+file = "src/Develop/Units/d3/d3_interface_io.c"
 name = "d3_LoadObjectFile"
 symbol = "_d3_LoadObjectFile"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_LoadObjectFile.c"
 
 ["GOLD.0x0044c3f0".verification]
 source_hash = "243b7a3dc4c69d3cd6eeabc9702fcfc9423bc21ab35f85e9864c20c08ba65840"
@@ -307296,12 +307310,13 @@ measured_at = "2026-12-24T22:14:56+00:00"
 size = 14
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-30T09:39:42+00:00"
-file = "src/Develop/Units/d2.v1/d2_camera_bookmarks.c"
+updated_at = "2026-12-25T19:08:07+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
 name = "d2_ClearBookmarkSlot"
 symbol = "_d2_ClearBookmarkSlot"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_camera_bookmarks.c"
 
 ["GOLD.0x005896d0".verification]
 source_hash = "3ec06d8ce28141b78895e50db33d451d5d763c456c5b5d78e62d24ef5be3affd"
@@ -307394,12 +307409,13 @@ kind = "FUNCTION"
 size = 63
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-30T09:39:42+00:00"
-file = "src/Develop/Units/d2.v1/d2_camera_bookmarks.c"
+updated_at = "2026-12-25T19:08:07+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
 name = "d2_ResetBookmarkSlots"
 symbol = "_d2_ResetBookmarkSlots"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_camera_bookmarks.c"
 
 ["GOLD.0x005896e0".verification]
 source_hash = "3ec06d8ce28141b78895e50db33d451d5d763c456c5b5d78e62d24ef5be3affd"
@@ -307492,12 +307508,13 @@ kind = "FUNCTION"
 size = 113
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T07:34:08+00:00"
-file = "src/Develop/Units/d2.v1/d2_PruneBookmarkSlots.c"
+updated_at = "2026-12-25T19:08:13+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
 symbol = "_d2_PruneBookmarkSlots"
 kind = "FUNCTION"
 name = "d2_PruneBookmarkSlots"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_PruneBookmarkSlots.c"
 
 ["GOLD.0x00589720".verification]
 source_hash = "8c0f60f23106ac921c598566819601b056b293039c385fd91c797ca853b88342"
@@ -307525,12 +307542,13 @@ measured_at = "2026-12-24T20:27:39+00:00"
 size = 151
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T07:16:33+00:00"
-file = "src/Develop/Units/d2.v1/d2_FocusBookmarkSlot.c"
+updated_at = "2026-12-25T19:08:19+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
 symbol = "_d2_FocusBookmarkSlot"
 kind = "FUNCTION"
 name = "d2_FocusBookmarkSlot"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_FocusBookmarkSlot.c"
 
 ["GOLD.0x005897a0".verification]
 source_hash = "6fa3e18f7285063f78163d0a0914e818f37ea25ed25a61721699e2eb895939e3"
@@ -307570,12 +307588,13 @@ updated_by = "test"
 size = 256
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T08:46:49+00:00"
-file = "src/Develop/Units/d2.v1/d2_SaveBookmarkSlot.c"
+updated_at = "2026-12-25T19:08:25+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
 symbol = "_d2_SaveBookmarkSlot"
 kind = "FUNCTION"
 name = "d2_SaveBookmarkSlot"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_SaveBookmarkSlot.c"
 
 ["GOLD.0x00589840".verification]
 source_hash = "434d53fd6ba000d01dacd2bd6ec4881b89238660955d953556ce9772281748e5"
@@ -307602,13 +307621,14 @@ measured_at = "2026-12-24T22:14:56+00:00"
 ["GOLD.0x00589940"]
 size = 1066
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-17T15:58:44+00:00"
-file = "src/Develop/Units/d2.v1/d2_camera_bookmarks.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:08:07+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
 name = "d2_RunGebHotkeysDialog"
 symbol = "_d2_RunGebHotkeysDialog"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_camera_bookmarks.c"
 
 ["GOLD.0x00589940".verification]
 source_hash = "3ec06d8ce28141b78895e50db33d451d5d763c456c5b5d78e62d24ef5be3affd"
@@ -307708,13 +307728,13 @@ updated_by = "test"
 size = 142
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:25:29+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_SaveCameraBookmarks.c"
+updated_at = "2026-12-25T19:08:31+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
 symbol = "_ls_SaveCameraBookmarks"
 kind = "FUNCTION"
 name = "ls_SaveCameraBookmarks"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/ls_SaveCameraBookmarks.c"
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveCameraBookmarks.c"
 
 ["GOLD.0x00589d70".verification]
 source_hash = "e6df28a704be776deda6181a76288e32da3033ae7732e5ab520ec9d35ad4a6db"
@@ -307741,13 +307761,14 @@ measured_at = "2026-12-24T20:27:39+00:00"
 ["GOLD.0x00589e00"]
 size = 136
 status = "RELOC"
-updated_by = "rename"
-updated_at = "2026-12-15T16:26:16+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadCameraBookmarks.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:08:37+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
 symbol = "_ls_LoadCameraBookmarks"
 kind = "FUNCTION"
 name = "ls_LoadCameraBookmarks"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadCameraBookmarks.c"
 
 ["GOLD.0x00589e00".verification]
 source_hash = "f19c2165ffa03205db5113e02a8574266e595100af0d0ee15cf9e839fdfbc6c1"
@@ -307774,13 +307795,14 @@ measured_at = "2026-12-24T21:43:24+00:00"
 ["GOLD.0x00589e90"]
 size = 198
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-09T23:56:10+00:00"
-file = "src/Develop/Units/d2.v1/d2_SaveScreenshot.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:08:43+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
 name = "d2_SaveScreenshot"
 symbol = "_d2_SaveScreenshot"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_SaveScreenshot.c"
 
 ["GOLD.0x00589e90".verification]
 source_hash = "851c75812dd98d10d0c8d4d6a4ebcac154f9fe773b64b73ff8771b92a0750975"
@@ -307956,12 +307978,13 @@ updated_by = "test"
 size = 86
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:59:05+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_ProcessGameHotkeys.c"
+updated_at = "2026-12-25T19:08:48+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
 symbol = "_main_ProcessGameHotkeys"
 kind = "FUNCTION"
 name = "main_ProcessGameHotkeys"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_ProcessGameHotkeys.c"
 
 ["GOLD.0x00589f60".verification]
 source_hash = "091639abab83bd9d8c321b61bf6b1a26664638e7c2654d1bf68303622cbc3c20"
@@ -307989,12 +308012,13 @@ measured_at = "2026-12-24T22:14:56+00:00"
 size = 264
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_HandleHotkeyAction.c"
+updated_at = "2026-12-25T19:08:56+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
 symbol = "_main_HandleHotkeyAction"
 kind = "FUNCTION"
 name = "main_HandleHotkeyAction"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_HandleHotkeyAction.c"
 
 ["GOLD.0x00589fc0".verification]
 source_hash = "751e95f42019f94ef6525ab0762561e942d2e2436b7fef0add0ee05d215f6601"
@@ -308022,12 +308046,13 @@ measured_at = "2026-12-24T22:14:56+00:00"
 size = 79
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T08:48:12+00:00"
-file = "src/Develop/Units/d2.v1/d2_SetBookmarkSlotEntity.c"
+updated_at = "2026-12-25T19:09:02+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
 symbol = "_d2_SetBookmarkSlotEntity"
 kind = "FUNCTION"
 name = "d2_SetBookmarkSlotEntity"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_SetBookmarkSlotEntity.c"
 
 ["GOLD.0x0058a0d0".verification]
 source_hash = "6ac00cbd28f2629b24fb205f295bf8cea8f8ec13092d8e85eab55cb435d4ac8c"
@@ -308055,12 +308080,13 @@ measured_at = "2026-12-24T20:27:39+00:00"
 size = 184
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T07:17:34+00:00"
-file = "src/Develop/Units/d2.v1/d2_InitDefaultBookmarks.c"
+updated_at = "2026-12-25T19:09:08+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
 symbol = "_d2_InitDefaultBookmarks"
 kind = "FUNCTION"
 name = "d2_InitDefaultBookmarks"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_InitDefaultBookmarks.c"
 
 ["GOLD.0x0058a120".verification]
 source_hash = "4ddd8cc4fc3962cb3f5a1ba25f785226f2de2567d34a27713fa05ae9f72b685e"
@@ -389775,13 +389801,13 @@ symbol = "_AIL_get_timer_highest_delay@0"
 size = 125
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:56:48+00:00"
-file = "src/Develop/DieGildeAddOn/game/io_SelectDelimitedString.c"
+updated_at = "2026-12-25T19:09:14+00:00"
+file = "src/Develop/Units/text/text.c"
 name = "io_SelectDelimitedString"
 kind = "FUNCTION"
 symbol = "_io_SelectDelimitedString"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/txt_GetPackedStringEntry.c"
+moved_from = "src/Develop/DieGildeAddOn/game/io_SelectDelimitedString.c"
 
 ["GOLDDE.0x0042c3b0".verification]
 source_hash = "3af882309395caf03e8e7651fffc70b3db77c94a3e7150cdb4662a584728d7dc"
@@ -389808,13 +389834,14 @@ measured_at = "2026-12-24T20:29:31+00:00"
 ["GOLDDE.0x0042c430"]
 size = 72
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/vfs/txt_SkipLeadingSpaces.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:09:20+00:00"
+file = "src/Develop/Units/text/text.c"
 name = "txt_SkipLeadingSpaces"
 kind = "FUNCTION"
 symbol = "_txt_SkipLeadingSpaces"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/txt_SkipLeadingSpaces.c"
 
 ["GOLDDE.0x0042c430".verification]
 source_hash = "eeb6623ec2cd03c2e4573fb7d9cac06359a673709c3746956561425e46573f18"
@@ -389841,13 +389868,14 @@ measured_at = "2026-12-24T20:29:31+00:00"
 ["GOLDDE.0x0042c480"]
 size = 48
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/vfs/txt_TrimTrailingSpaces.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:09:26+00:00"
+file = "src/Develop/Units/text/text.c"
 name = "txt_TrimTrailingSpaces"
 kind = "FUNCTION"
 symbol = "_txt_TrimTrailingSpaces"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/txt_TrimTrailingSpaces.c"
 
 ["GOLDDE.0x0042c480".verification]
 source_hash = "e607912ddb3495f424da5c986e552ce2e19e34adb73ee4d119b32bf55c517e3b"
@@ -389874,13 +389902,14 @@ measured_at = "2026-12-24T20:29:31+00:00"
 ["GOLDDE.0x0042c4b0"]
 size = 1173
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/vfs/txt_ParseTextVariants.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:09:32+00:00"
+file = "src/Develop/Units/text/text.c"
 name = "txt_ParseTextVariants"
 kind = "FUNCTION"
 symbol = "_txt_ParseTextVariants"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/txt_ParseTextVariants.c"
 
 ["GOLDDE.0x0042c4b0".verification]
 source_hash = "58e5639488dbb7c7520a6343236ca445096199bf2dc92a80bf4a5df07abc29c8"
@@ -389907,13 +389936,14 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x0042c950"]
 size = 107
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/vfs/txt_ParseRandomText.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:09:37+00:00"
+file = "src/Develop/Units/text/text.c"
 name = "txt_ParseRandomText"
 kind = "FUNCTION"
 symbol = "_txt_ParseRandomText"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/txt_ParseRandomText.c"
 
 ["GOLDDE.0x0042c950".verification]
 source_hash = "62ffad62b57010200ca5cf9796299f33efb3fb2b86a18293d41f86e8d8c2edd9"
@@ -389940,13 +389970,14 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x0042c9c0"]
 size = 498
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/vfs/txt_LoadTextDefinitionList.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:09:43+00:00"
+file = "src/Develop/Units/text/text.c"
 name = "txt_LoadTextDefinitionList"
 kind = "FUNCTION"
 symbol = "_txt_LoadTextDefinitionList"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/txt_LoadTextDefinitionList.c"
 
 ["GOLDDE.0x0042c9c0".verification]
 source_hash = "a811300a11b831572af317ecbbe4223fbebf1b090ccad9c037885f187f6aac74"
@@ -389973,13 +390004,14 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x0042cbc0"]
 size = 5851
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T11:02:22+00:00"
-file = "src/Develop/Units/vfs/txt_CompileTextResources.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:09:49+00:00"
+file = "src/Develop/Units/text/text.c"
 name = "txt_CompileTextResources"
 kind = "FUNCTION"
 symbol = "_txt_CompileTextResources"
 similarity = 97.958057
+moved_from = "src/Develop/Units/vfs/txt_CompileTextResources.c"
 
 ["GOLDDE.0x0042cbc0".verification]
 source_hash = "4acad3d9658e670bebb1aa11e2f8089b72fa90ec7dcb010d98feb5b906cd1b94"
@@ -390012,13 +390044,14 @@ updated_by = "test"
 ["GOLDDE.0x0042e2a0"]
 size = 54
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/vfs/txt_ReleaseTextBanks.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:09:55+00:00"
+file = "src/Develop/Units/text/text.c"
 name = "txt_ReleaseTextBanks"
 kind = "FUNCTION"
 symbol = "_txt_ReleaseTextBanks"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/txt_ReleaseTextBanks.c"
 
 ["GOLDDE.0x0042e2a0".verification]
 source_hash = "35c4a549d77fc76734b6e2f2a92664454dc0cdd0d61968cf0430d96839a632ed"
@@ -390045,13 +390078,14 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x0042e2e0"]
 size = 58
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/vfs/vfs_text.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:10:00+00:00"
+file = "src/Develop/Units/text/text.c"
 name = "txt_FindTextBank"
 kind = "FUNCTION"
 symbol = "_txt_FindTextBank"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/vfs_text.c"
 
 ["GOLDDE.0x0042e2e0".verification]
 source_hash = "4c788a851d05d20517dbf4d9e765237997430e90090b1f740cd7f427152f2c1c"
@@ -390078,13 +390112,14 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x0042e320"]
 size = 60
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/vfs/txt_ReleaseTextBank.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:10:07+00:00"
+file = "src/Develop/Units/text/text.c"
 name = "txt_ReleaseTextBank"
 kind = "FUNCTION"
 symbol = "_txt_ReleaseTextBank"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/txt_ReleaseTextBank.c"
 
 ["GOLDDE.0x0042e320".verification]
 source_hash = "8ec7c7d5090f89d65a0825e763e65fcbeb225fe86e079bc403851a93d3c9769c"
@@ -390111,13 +390146,14 @@ measured_at = "2026-12-24T20:29:31+00:00"
 ["GOLDDE.0x0042e360"]
 size = 454
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/vfs/vfs_text.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:10:00+00:00"
+file = "src/Develop/Units/text/text.c"
 name = "txt_ReloadTextFile"
 kind = "FUNCTION"
 symbol = "_txt_ReloadTextFile"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/vfs_text.c"
 
 ["GOLDDE.0x0042e360".verification]
 source_hash = "4c788a851d05d20517dbf4d9e765237997430e90090b1f740cd7f427152f2c1c"
@@ -390144,13 +390180,14 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x0042e530"]
 size = 575
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/vfs/txt_LoadTextPointerTable.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:10:14+00:00"
+file = "src/Develop/Units/text/text.c"
 name = "txt_LoadTextPointerTable"
 kind = "FUNCTION"
 symbol = "_txt_LoadTextPointerTable"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/txt_LoadTextPointerTable.c"
 
 ["GOLDDE.0x0042e530".verification]
 source_hash = "c7bfbbe2892eaa84e4af7ef42841365379c6020ddb9786b0f91baa27b49291e9"
@@ -390177,13 +390214,14 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x0042e770"]
 size = 53
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/vfs/txt_FindEntryIndex.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:10:20+00:00"
+file = "src/Develop/Units/text/text.c"
 name = "txt_FindEntryIndex"
 kind = "FUNCTION"
 symbol = "_txt_FindEntryIndex"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/txt_FindEntryIndex.c"
 
 ["GOLDDE.0x0042e770".verification]
 source_hash = "aebd41c5bdd30ceee212938bc1290ec8da3034183d3c7e26d919178332ccf140"
@@ -399096,13 +399134,13 @@ measured_at = "2026-12-24T20:29:31+00:00"
 size = 1196
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:21:17+00:00"
-file = "src/Develop/Units/d3/wr_object.c"
+updated_at = "2026-12-25T19:10:26+00:00"
+file = "src/Develop/Units/d3/d3_interface_io.c"
 name = "wr_object"
 kind = "FUNCTION"
 symbol = "_wr_object"
 similarity = 96.143958
-moved_from = "src/Develop/Unassigned/wr_object.c"
+moved_from = "src/Develop/Units/d3/wr_object.c"
 
 ["GOLDDE.0x0044a2c0".verification]
 source_hash = "c9fcd1abf8abf6be3a98420a1260799bbf4e92559edb5004aa82e101f90b34ba"
@@ -399130,13 +399168,13 @@ measured_at = "2026-12-24T20:29:31+00:00"
 size = 612
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:54:27+00:00"
-file = "src/Develop/Units/d3/d3_SaveFloor.c"
+updated_at = "2026-12-25T19:10:32+00:00"
+file = "src/Develop/Units/d3/d3_interface_io.c"
 name = "d3_SaveFloor"
 kind = "FUNCTION"
 symbol = "_d3_SaveFloor"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3_SaveFloor.c"
+moved_from = "src/Develop/Units/d3/d3_SaveFloor.c"
 
 ["GOLDDE.0x0044a770".verification]
 source_hash = "83900bd5c16a9eea6ef44fed184faedd2fe022541ea075b703dd45ae8a7058b8"
@@ -399163,13 +399201,14 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x0044a9e0"]
 size = 43
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_GetScenePresetCount.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:10:38+00:00"
+file = "src/Develop/Units/d3/d3_interface_io.c"
 name = "d3_GetScenePresetCount"
 kind = "FUNCTION"
 symbol = "_d3_GetScenePresetCount"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_GetScenePresetCount.c"
 
 ["GOLDDE.0x0044a9e0".verification]
 source_hash = "8fdca359f97c0f1fa75b363a6920c670273201f9fabc2d09055f29dd5a611235"
@@ -399197,13 +399236,13 @@ measured_at = "2026-12-24T20:29:31+00:00"
 size = 414
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T20:05:25+00:00"
-file = "src/Develop/Units/d3/d3_SaveScene.c"
+updated_at = "2026-12-25T19:10:44+00:00"
+file = "src/Develop/Units/d3/d3_interface_io.c"
 name = "d3_SaveScene"
 kind = "FUNCTION"
 symbol = "_d3_SaveScene"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_WriteSceneFile.c"
+moved_from = "src/Develop/Units/d3/d3_SaveScene.c"
 
 ["GOLDDE.0x0044aa10".verification]
 source_hash = "8d6c599965d810c416d9897a9797a5235b52aa0317ef1ca55cd7a8f987ecb37d"
@@ -399231,13 +399270,13 @@ measured_at = "2026-12-24T22:16:22+00:00"
 size = 3432
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T20:39:58+00:00"
-file = "src/Develop/Units/d3/rd_object.c"
+updated_at = "2026-12-25T19:10:49+00:00"
+file = "src/Develop/Units/d3/d3_interface_io.c"
 name = "rd_object"
 kind = "FUNCTION"
 symbol = "_rd_object"
 similarity = 96.655017
-moved_from = "src/Develop/DieGildeAddOn/game/rd_object.c"
+moved_from = "src/Develop/Units/d3/rd_object.c"
 
 ["GOLDDE.0x0044abb0".verification]
 source_hash = "b779027d0a995bc537a907a260f65229912b2cc6891cddc2db77cda793646905"
@@ -399276,14 +399315,14 @@ updated_by = "test"
 ["GOLDDE.0x0044b920"]
 size = 1330
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T07:00:49+00:00"
-file = "src/Develop/Units/d3/d3_int_io_LoadFloor.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:10:55+00:00"
+file = "src/Develop/Units/d3/d3_interface_io.c"
 name = "d3_int_io_LoadFloor"
 kind = "FUNCTION"
 symbol = "_d3_int_io_LoadFloor"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3_int_io_LoadFloor.c"
+moved_from = "src/Develop/Units/d3/d3_int_io_LoadFloor.c"
 
 ["GOLDDE.0x0044b920".verification]
 source_hash = "916e2dc58821d53533dfaf76690301a1e8b05bfbcb4eec17afba55ebc6d79d52"
@@ -399317,13 +399356,13 @@ updated_by = "test"
 size = 1417
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:15:11+00:00"
-file = "src/Develop/Units/d3/d3_LoadScene.c"
+updated_at = "2026-12-25T19:11:04+00:00"
+file = "src/Develop/Units/d3/d3_interface_io.c"
 name = "d3_LoadScene"
 kind = "FUNCTION"
 symbol = "_d3_LoadScene"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_LoadSceneStream.c"
+moved_from = "src/Develop/Units/d3/d3_LoadScene.c"
 
 ["GOLDDE.0x0044be60".verification]
 source_hash = "8df707060b8f66fc183b3a37044b319ac9c527bc050ca42a14927020ec4743c5"
@@ -399350,13 +399389,14 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x0044c3f0"]
 size = 288
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T10:20:45+00:00"
-file = "src/Develop/Units/d3/d3_LoadObjectFile.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:11:10+00:00"
+file = "src/Develop/Units/d3/d3_interface_io.c"
 name = "d3_LoadObjectFile"
 kind = "FUNCTION"
 symbol = "_d3_LoadObjectFile"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_LoadObjectFile.c"
 
 ["GOLDDE.0x0044c3f0".verification]
 source_hash = "243b7a3dc4c69d3cd6eeabc9702fcfc9423bc21ab35f85e9864c20c08ba65840"
@@ -510191,13 +510231,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x00589400"]
 size = 14
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_camera_bookmarks.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:08:07+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
 name = "d2_ClearBookmarkSlot"
 kind = "FUNCTION"
 symbol = "_d2_ClearBookmarkSlot"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_camera_bookmarks.c"
 
 ["GOLDDE.0x00589400".verification]
 source_hash = "3ec06d8ce28141b78895e50db33d451d5d763c456c5b5d78e62d24ef5be3affd"
@@ -510224,13 +510265,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x00589410"]
 size = 63
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_camera_bookmarks.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:08:07+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
 name = "d2_ResetBookmarkSlots"
 kind = "FUNCTION"
 symbol = "_d2_ResetBookmarkSlots"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_camera_bookmarks.c"
 
 ["GOLDDE.0x00589410".verification]
 source_hash = "3ec06d8ce28141b78895e50db33d451d5d763c456c5b5d78e62d24ef5be3affd"
@@ -510257,13 +510299,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x00589450"]
 size = 113
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_PruneBookmarkSlots.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:08:13+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
 name = "d2_PruneBookmarkSlots"
 kind = "FUNCTION"
 symbol = "_d2_PruneBookmarkSlots"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_PruneBookmarkSlots.c"
 
 ["GOLDDE.0x00589450".verification]
 source_hash = "8c0f60f23106ac921c598566819601b056b293039c385fd91c797ca853b88342"
@@ -510290,13 +510333,14 @@ measured_at = "2026-12-24T20:29:36+00:00"
 ["GOLDDE.0x005894d0"]
 size = 151
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_FocusBookmarkSlot.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:08:19+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
 name = "d2_FocusBookmarkSlot"
 kind = "FUNCTION"
 symbol = "_d2_FocusBookmarkSlot"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_FocusBookmarkSlot.c"
 
 ["GOLDDE.0x005894d0".verification]
 source_hash = "6fa3e18f7285063f78163d0a0914e818f37ea25ed25a61721699e2eb895939e3"
@@ -510323,13 +510367,14 @@ measured_at = "2026-12-24T21:45:00+00:00"
 ["GOLDDE.0x00589570"]
 size = 256
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_SaveBookmarkSlot.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:08:25+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
 name = "d2_SaveBookmarkSlot"
 kind = "FUNCTION"
 symbol = "_d2_SaveBookmarkSlot"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_SaveBookmarkSlot.c"
 
 ["GOLDDE.0x00589570".verification]
 source_hash = "434d53fd6ba000d01dacd2bd6ec4881b89238660955d953556ce9772281748e5"
@@ -510356,13 +510401,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x00589670"]
 size = 1066
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_camera_bookmarks.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:08:07+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
 name = "d2_RunGebHotkeysDialog"
 kind = "FUNCTION"
 symbol = "_d2_RunGebHotkeysDialog"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_camera_bookmarks.c"
 
 ["GOLDDE.0x00589670".verification]
 source_hash = "3ec06d8ce28141b78895e50db33d451d5d763c456c5b5d78e62d24ef5be3affd"
@@ -510390,13 +510436,13 @@ measured_at = "2026-12-24T22:16:26+00:00"
 size = 142
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:54:27+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_SaveCameraBookmarks.c"
+updated_at = "2026-12-25T19:08:31+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
 name = "ls_SaveCameraBookmarks"
 kind = "FUNCTION"
 symbol = "_ls_SaveCameraBookmarks"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/ls_SaveCameraBookmarks.c"
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveCameraBookmarks.c"
 
 ["GOLDDE.0x00589aa0".verification]
 source_hash = "e6df28a704be776deda6181a76288e32da3033ae7732e5ab520ec9d35ad4a6db"
@@ -510423,13 +510469,14 @@ measured_at = "2026-12-24T20:29:36+00:00"
 ["GOLDDE.0x00589b30"]
 size = 136
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadCameraBookmarks.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:08:37+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
 name = "ls_LoadCameraBookmarks"
 kind = "FUNCTION"
 symbol = "_ls_LoadCameraBookmarks"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadCameraBookmarks.c"
 
 ["GOLDDE.0x00589b30".verification]
 source_hash = "f19c2165ffa03205db5113e02a8574266e595100af0d0ee15cf9e839fdfbc6c1"
@@ -510456,13 +510503,14 @@ measured_at = "2026-12-24T21:45:00+00:00"
 ["GOLDDE.0x00589bc0"]
 size = 198
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_SaveScreenshot.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:08:43+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
 name = "d2_SaveScreenshot"
 kind = "FUNCTION"
 symbol = "_d2_SaveScreenshot"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_SaveScreenshot.c"
 
 ["GOLDDE.0x00589bc0".verification]
 source_hash = "851c75812dd98d10d0c8d4d6a4ebcac154f9fe773b64b73ff8771b92a0750975"
@@ -510489,13 +510537,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x00589c90"]
 size = 86
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_ProcessGameHotkeys.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:08:48+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
 name = "main_ProcessGameHotkeys"
 kind = "FUNCTION"
 symbol = "_main_ProcessGameHotkeys"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_ProcessGameHotkeys.c"
 
 ["GOLDDE.0x00589c90".verification]
 source_hash = "091639abab83bd9d8c321b61bf6b1a26664638e7c2654d1bf68303622cbc3c20"
@@ -510522,13 +510571,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x00589cf0"]
 size = 264
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_HandleHotkeyAction.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:08:56+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
 name = "main_HandleHotkeyAction"
 kind = "FUNCTION"
 symbol = "_main_HandleHotkeyAction"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_HandleHotkeyAction.c"
 
 ["GOLDDE.0x00589cf0".verification]
 source_hash = "751e95f42019f94ef6525ab0762561e942d2e2436b7fef0add0ee05d215f6601"
@@ -510555,13 +510605,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x00589e00"]
 size = 79
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_SetBookmarkSlotEntity.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:09:02+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
 name = "d2_SetBookmarkSlotEntity"
 kind = "FUNCTION"
 symbol = "_d2_SetBookmarkSlotEntity"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_SetBookmarkSlotEntity.c"
 
 ["GOLDDE.0x00589e00".verification]
 source_hash = "6ac00cbd28f2629b24fb205f295bf8cea8f8ec13092d8e85eab55cb435d4ac8c"
@@ -510588,13 +510639,14 @@ measured_at = "2026-12-24T20:29:36+00:00"
 ["GOLDDE.0x00589e50"]
 size = 184
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_InitDefaultBookmarks.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:09:08+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
 name = "d2_InitDefaultBookmarks"
 kind = "FUNCTION"
 symbol = "_d2_InitDefaultBookmarks"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_InitDefaultBookmarks.c"
 
 ["GOLDDE.0x00589e50".verification]
 source_hash = "4ddd8cc4fc3962cb3f5a1ba25f785226f2de2567d34a27713fa05ae9f72b685e"
@@ -553652,13 +553704,14 @@ updated_by = "verify"
 ["GOLDDETL.0x004256a0"]
 size = 125
 status = "EXACT"
-updated_by = "test"
-updated_at = "2026-12-03T19:35:29+00:00"
-file = "src/Develop/DieGildeAddOn/game/io_SelectDelimitedString.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:09:14+00:00"
+file = "src/Develop/Units/text/text.c"
 name = "io_SelectDelimitedString"
 kind = "FUNCTION"
 symbol = "_io_SelectDelimitedString"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/io_SelectDelimitedString.c"
 
 ["GOLDDETL.0x004256a0".verification]
 source_hash = "3af882309395caf03e8e7651fffc70b3db77c94a3e7150cdb4662a584728d7dc"
@@ -553691,13 +553744,14 @@ updated_by = "test"
 ["GOLDDETL.0x00425720"]
 size = 72
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/Units/vfs/txt_SkipLeadingSpaces.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:09:20+00:00"
+file = "src/Develop/Units/text/text.c"
 name = "txt_SkipLeadingSpaces"
 kind = "FUNCTION"
 symbol = "_txt_SkipLeadingSpaces"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/txt_SkipLeadingSpaces.c"
 
 ["GOLDDETL.0x00425720".verification]
 source_hash = "eeb6623ec2cd03c2e4573fb7d9cac06359a673709c3746956561425e46573f18"
@@ -553724,13 +553778,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x00425770"]
 size = 48
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/Units/vfs/txt_TrimTrailingSpaces.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:09:26+00:00"
+file = "src/Develop/Units/text/text.c"
 name = "txt_TrimTrailingSpaces"
 kind = "FUNCTION"
 symbol = "_txt_TrimTrailingSpaces"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/txt_TrimTrailingSpaces.c"
 
 ["GOLDDETL.0x00425770".verification]
 source_hash = "e607912ddb3495f424da5c986e552ce2e19e34adb73ee4d119b32bf55c517e3b"
@@ -553757,13 +553812,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x004257a0"]
 size = 1173
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/Units/vfs/txt_ParseTextVariants.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:09:32+00:00"
+file = "src/Develop/Units/text/text.c"
 name = "txt_ParseTextVariants"
 kind = "FUNCTION"
 symbol = "_txt_ParseTextVariants"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/txt_ParseTextVariants.c"
 
 ["GOLDDETL.0x004257a0".verification]
 source_hash = "58e5639488dbb7c7520a6343236ca445096199bf2dc92a80bf4a5df07abc29c8"
@@ -553790,13 +553846,14 @@ measured_at = "2026-12-24T22:16:38+00:00"
 ["GOLDDETL.0x00425c40"]
 size = 107
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-02T19:32:14+00:00"
-file = "src/Develop/Units/vfs/txt_ParseRandomText.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:09:37+00:00"
+file = "src/Develop/Units/text/text.c"
 name = "txt_ParseRandomText"
 kind = "FUNCTION"
 symbol = "_txt_ParseRandomText"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/txt_ParseRandomText.c"
 
 ["GOLDDETL.0x00425c40".verification]
 source_hash = "62ffad62b57010200ca5cf9796299f33efb3fb2b86a18293d41f86e8d8c2edd9"
@@ -553829,13 +553886,14 @@ updated_by = "test"
 ["GOLDDETL.0x00425cb0"]
 size = 498
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/Units/vfs/txt_LoadTextFileDefinition.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:18:06+00:00"
+file = "src/Develop/Units/text/text.c"
 name = "txt_LoadTextFileDefinition"
 kind = "FUNCTION"
 symbol = "_txt_LoadTextFileDefinition"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/txt_LoadTextFileDefinition.c"
 
 ["GOLDDETL.0x00425cb0".verification]
 source_hash = "1ef5818d35e329bee18ac2d599b9d78f5eb83018a8dfc69674f76a6b11f6fd38"
@@ -553862,13 +553920,14 @@ measured_at = "2026-12-24T22:16:38+00:00"
 ["GOLDDETL.0x00425eb0"]
 size = 5851
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T08:18:45+00:00"
-file = "src/Develop/Units/vfs/txt_OpenText.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:18:12+00:00"
+file = "src/Develop/Units/text/text.c"
 name = "txt_OpenText"
 kind = "FUNCTION"
 symbol = "_txt_OpenText"
 similarity = 98.943948
+moved_from = "src/Develop/Units/vfs/txt_OpenText.c"
 
 ["GOLDDETL.0x00425eb0".verification]
 source_hash = "02173f38f753ccf3876eb20f7070e3b1a060930e1c02665e0bb89255ae127d9b"
@@ -553906,13 +553965,14 @@ updated_by = "test"
 ["GOLDDETL.0x00427590"]
 size = 54
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/Units/vfs/txt_ReleaseTextBanks.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:09:55+00:00"
+file = "src/Develop/Units/text/text.c"
 name = "txt_ReleaseTextBanks"
 kind = "FUNCTION"
 symbol = "_txt_ReleaseTextBanks"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/txt_ReleaseTextBanks.c"
 
 ["GOLDDETL.0x00427590".verification]
 source_hash = "35c4a549d77fc76734b6e2f2a92664454dc0cdd0d61968cf0430d96839a632ed"
@@ -553939,13 +553999,14 @@ measured_at = "2026-12-24T22:16:38+00:00"
 ["GOLDDETL.0x004275d0"]
 size = 58
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/Units/vfs/vfs_text.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:10:00+00:00"
+file = "src/Develop/Units/text/text.c"
 name = "txt_FindTextBank"
 kind = "FUNCTION"
 symbol = "_txt_FindTextBank"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/vfs_text.c"
 
 ["GOLDDETL.0x004275d0".verification]
 source_hash = "4c788a851d05d20517dbf4d9e765237997430e90090b1f740cd7f427152f2c1c"
@@ -553972,13 +554033,14 @@ measured_at = "2026-12-24T22:16:38+00:00"
 ["GOLDDETL.0x00427610"]
 size = 60
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/Units/vfs/txt_ReleaseTextBank.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:10:07+00:00"
+file = "src/Develop/Units/text/text.c"
 name = "txt_ReleaseTextBank"
 kind = "FUNCTION"
 symbol = "_txt_ReleaseTextBank"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/txt_ReleaseTextBank.c"
 
 ["GOLDDETL.0x00427610".verification]
 source_hash = "8ec7c7d5090f89d65a0825e763e65fcbeb225fe86e079bc403851a93d3c9769c"
@@ -554005,13 +554067,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x00427650"]
 size = 454
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/Units/vfs/vfs_text.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:10:00+00:00"
+file = "src/Develop/Units/text/text.c"
 name = "txt_ReloadTextFile"
 kind = "FUNCTION"
 symbol = "_txt_ReloadTextFile"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/vfs_text.c"
 
 ["GOLDDETL.0x00427650".verification]
 source_hash = "4c788a851d05d20517dbf4d9e765237997430e90090b1f740cd7f427152f2c1c"
@@ -554038,13 +554101,14 @@ measured_at = "2026-12-24T22:16:38+00:00"
 ["GOLDDETL.0x00427820"]
 size = 575
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-13T13:06:45+00:00"
-file = "src/Develop/Units/vfs/txt_loadTextFile.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:14:43+00:00"
+file = "src/Develop/Units/text/text.c"
 name = "txt_loadTextFile"
 kind = "FUNCTION"
 symbol = "_txt_loadTextFile"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/txt_loadTextFile.c"
 
 ["GOLDDETL.0x00427820".verification]
 source_hash = "d4aea687124243e4512f74f7776f9b1071ecf8a41e86e1ea2e4ee45c3d8cfeda"
@@ -554077,13 +554141,14 @@ updated_by = "verify"
 ["GOLDDETL.0x00427a60"]
 size = 53
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/Units/vfs/txt_FindEntryIndex.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:10:20+00:00"
+file = "src/Develop/Units/text/text.c"
 name = "txt_FindEntryIndex"
 kind = "FUNCTION"
 symbol = "_txt_FindEntryIndex"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/txt_FindEntryIndex.c"
 
 ["GOLDDETL.0x00427a60".verification]
 source_hash = "aebd41c5bdd30ceee212938bc1290ec8da3034183d3c7e26d919178332ccf140"
@@ -561734,13 +561799,13 @@ measured_at = "2026-12-24T20:29:51+00:00"
 size = 1172
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:09:03+00:00"
-file = "src/Develop/Units/d3/d3_WriteSceneNodeTree.c"
+updated_at = "2026-12-25T19:14:55+00:00"
+file = "src/Develop/Units/d3/d3_interface_io.c"
 name = "d3_WriteSceneNodeTree"
 kind = "FUNCTION"
 symbol = "_d3_WriteSceneNodeTree"
 similarity = 95.348837
-moved_from = "src/Develop/Units/vfs/d3_WriteSceneNodeTree.c"
+moved_from = "src/Develop/Units/d3/d3_WriteSceneNodeTree.c"
 
 ["GOLDDETL.0x0043dfa0".verification]
 source_hash = "c22d48f55102b6d1526bb54a6a75872a29682a776b8d0f54eefc5957fe1d6235"
@@ -561774,13 +561839,13 @@ updated_by = "test"
 size = 632
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:09:03+00:00"
-file = "src/Develop/Units/d3/d3_SaveFloor.c"
+updated_at = "2026-12-25T19:10:32+00:00"
+file = "src/Develop/Units/d3/d3_interface_io.c"
 name = "d3_SaveFloor"
 kind = "FUNCTION"
 symbol = "_d3_SaveFloor"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3_SaveFloor.c"
+moved_from = "src/Develop/Units/d3/d3_SaveFloor.c"
 
 ["GOLDDETL.0x0043e440".verification]
 source_hash = "83900bd5c16a9eea6ef44fed184faedd2fe022541ea075b703dd45ae8a7058b8"
@@ -561807,13 +561872,14 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x0043e6c0"]
 size = 43
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/Units/d3/d3_GetSceneVersionSlotCount.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:15:07+00:00"
+file = "src/Develop/Units/d3/d3_interface_io.c"
 name = "d3_GetSceneVersionSlotCount"
 kind = "FUNCTION"
 symbol = "_d3_GetSceneVersionSlotCount"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_GetSceneVersionSlotCount.c"
 
 ["GOLDDETL.0x0043e6c0".verification]
 source_hash = "5ddde812ce1c3c4657a2c8deea2650d422b6e67c145c4d2e53f85e2e4a053e24"
@@ -561841,13 +561907,13 @@ measured_at = "2026-12-24T20:29:51+00:00"
 size = 409
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:09:03+00:00"
-file = "src/Develop/Units/d3/d3_SaveScene.c"
+updated_at = "2026-12-25T19:10:44+00:00"
+file = "src/Develop/Units/d3/d3_interface_io.c"
 name = "d3_SaveScene"
 kind = "FUNCTION"
 symbol = "_d3_SaveScene"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/d3_SaveScene.c"
+moved_from = "src/Develop/Units/d3/d3_SaveScene.c"
 
 ["GOLDDETL.0x0043e6f0".verification]
 source_hash = "8d6c599965d810c416d9897a9797a5235b52aa0317ef1ca55cd7a8f987ecb37d"
@@ -561875,13 +561941,13 @@ measured_at = "2026-12-24T22:16:39+00:00"
 size = 3348
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T20:39:58+00:00"
-file = "src/Develop/Units/d3/rd_object.c"
+updated_at = "2026-12-25T19:10:49+00:00"
+file = "src/Develop/Units/d3/d3_interface_io.c"
 name = "rd_object"
 kind = "FUNCTION"
 symbol = "_rd_object"
 similarity = 96.629213
-moved_from = "src/Develop/DieGildeAddOn/game/rd_object.c"
+moved_from = "src/Develop/Units/d3/rd_object.c"
 
 ["GOLDDETL.0x0043e890".verification]
 source_hash = "b779027d0a995bc537a907a260f65229912b2cc6891cddc2db77cda793646905"
@@ -561908,14 +561974,14 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x0043f5b0"]
 size = 1319
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T23:07:50+00:00"
-file = "src/Develop/Units/d3/d3_int_io_LoadFloor.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:10:55+00:00"
+file = "src/Develop/Units/d3/d3_interface_io.c"
 name = "d3_int_io_LoadFloor"
 kind = "FUNCTION"
 symbol = "_d3_int_io_LoadFloor"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3_int_io_LoadFloor.c"
+moved_from = "src/Develop/Units/d3/d3_int_io_LoadFloor.c"
 
 ["GOLDDETL.0x0043f5b0".verification]
 source_hash = "916e2dc58821d53533dfaf76690301a1e8b05bfbcb4eec17afba55ebc6d79d52"
@@ -561954,13 +562020,14 @@ updated_by = "test"
 ["GOLDDETL.0x0043fae0"]
 size = 1406
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/Units/d3/d3_LoadScene.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:11:04+00:00"
+file = "src/Develop/Units/d3/d3_interface_io.c"
 name = "d3_LoadScene"
 kind = "FUNCTION"
 symbol = "_d3_LoadScene"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_LoadScene.c"
 
 ["GOLDDETL.0x0043fae0".verification]
 source_hash = "8df707060b8f66fc183b3a37044b319ac9c527bc050ca42a14927020ec4743c5"
@@ -561987,13 +562054,14 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x00440060"]
 size = 288
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T10:20:49+00:00"
-file = "src/Develop/Units/d3/d3_LoadObjectFile.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:11:10+00:00"
+file = "src/Develop/Units/d3/d3_interface_io.c"
 name = "d3_LoadObjectFile"
 kind = "FUNCTION"
 symbol = "_d3_LoadObjectFile"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_LoadObjectFile.c"
 
 ["GOLDDETL.0x00440060".verification]
 source_hash = "243b7a3dc4c69d3cd6eeabc9702fcfc9423bc21ab35f85e9864c20c08ba65840"
@@ -676301,12 +676369,13 @@ measured_at = "2026-12-24T22:16:43+00:00"
 size = 14
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-30T09:39:42+00:00"
-file = "src/Develop/Units/d2.v1/d2_camera_bookmarks.c"
+updated_at = "2026-12-25T19:08:07+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
 name = "d2_ClearBookmarkSlot"
 kind = "FUNCTION"
 symbol = "_d2_ClearBookmarkSlot"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_camera_bookmarks.c"
 
 ["GOLDDETL.0x005778e0".verification]
 source_hash = "3ec06d8ce28141b78895e50db33d451d5d763c456c5b5d78e62d24ef5be3affd"
@@ -676334,12 +676403,13 @@ measured_at = "2026-12-24T22:16:43+00:00"
 size = 63
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-30T09:39:42+00:00"
-file = "src/Develop/Units/d2.v1/d2_camera_bookmarks.c"
+updated_at = "2026-12-25T19:08:07+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
 name = "d2_ResetBookmarkSlots"
 kind = "FUNCTION"
 symbol = "_d2_ResetBookmarkSlots"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_camera_bookmarks.c"
 
 ["GOLDDETL.0x005778f0".verification]
 source_hash = "3ec06d8ce28141b78895e50db33d451d5d763c456c5b5d78e62d24ef5be3affd"
@@ -676367,12 +676437,13 @@ measured_at = "2026-12-24T22:16:43+00:00"
 size = 113
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T07:34:08+00:00"
-file = "src/Develop/Units/d2.v1/d2_PruneBookmarkSlots.c"
+updated_at = "2026-12-25T19:08:13+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
 name = "d2_PruneBookmarkSlots"
 kind = "FUNCTION"
 symbol = "_d2_PruneBookmarkSlots"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_PruneBookmarkSlots.c"
 
 ["GOLDDETL.0x00577930".verification]
 source_hash = "8c0f60f23106ac921c598566819601b056b293039c385fd91c797ca853b88342"
@@ -676400,12 +676471,13 @@ measured_at = "2026-12-24T20:29:57+00:00"
 size = 151
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T07:16:33+00:00"
-file = "src/Develop/Units/d2.v1/d2_FocusBookmarkSlot.c"
+updated_at = "2026-12-25T19:08:19+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
 name = "d2_FocusBookmarkSlot"
 kind = "FUNCTION"
 symbol = "_d2_FocusBookmarkSlot"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_FocusBookmarkSlot.c"
 
 ["GOLDDETL.0x005779b0".verification]
 source_hash = "6fa3e18f7285063f78163d0a0914e818f37ea25ed25a61721699e2eb895939e3"
@@ -676433,12 +676505,13 @@ measured_at = "2026-12-24T21:45:12+00:00"
 size = 256
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T08:46:49+00:00"
-file = "src/Develop/Units/d2.v1/d2_SaveBookmarkSlot.c"
+updated_at = "2026-12-25T19:08:25+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
 name = "d2_SaveBookmarkSlot"
 kind = "FUNCTION"
 symbol = "_d2_SaveBookmarkSlot"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_SaveBookmarkSlot.c"
 
 ["GOLDDETL.0x00577a50".verification]
 source_hash = "434d53fd6ba000d01dacd2bd6ec4881b89238660955d953556ce9772281748e5"
@@ -676465,13 +676538,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x00577b50"]
 size = 1073
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T13:26:18+00:00"
-file = "src/Develop/Units/d2.v1/d2_camera_bookmarks.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:08:07+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
 name = "d2_RunGebHotkeysDialog"
 kind = "FUNCTION"
 symbol = "_d2_RunGebHotkeysDialog"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_camera_bookmarks.c"
 
 ["GOLDDETL.0x00577b50".verification]
 source_hash = "3ec06d8ce28141b78895e50db33d451d5d763c456c5b5d78e62d24ef5be3affd"
@@ -676517,13 +676591,13 @@ updated_by = "test"
 size = 142
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:25:34+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_SaveCameraBookmarks.c"
+updated_at = "2026-12-25T19:08:31+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
 name = "ls_SaveCameraBookmarks"
 kind = "FUNCTION"
 symbol = "_ls_SaveCameraBookmarks"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/ls_SaveCameraBookmarks.c"
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveCameraBookmarks.c"
 
 ["GOLDDETL.0x00577f90".verification]
 source_hash = "e6df28a704be776deda6181a76288e32da3033ae7732e5ab520ec9d35ad4a6db"
@@ -676550,13 +676624,14 @@ measured_at = "2026-12-24T20:29:57+00:00"
 ["GOLDDETL.0x00578020"]
 size = 136
 status = "RELOC"
-updated_by = "rename"
-updated_at = "2026-12-15T16:26:16+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadCameraBookmarks.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:08:37+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
 name = "ls_LoadCameraBookmarks"
 kind = "FUNCTION"
 symbol = "_ls_LoadCameraBookmarks"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadCameraBookmarks.c"
 
 ["GOLDDETL.0x00578020".verification]
 source_hash = "f19c2165ffa03205db5113e02a8574266e595100af0d0ee15cf9e839fdfbc6c1"
@@ -676583,13 +676658,14 @@ measured_at = "2026-12-24T21:45:12+00:00"
 ["GOLDDETL.0x005780b0"]
 size = 111
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:01+00:00"
-file = "src/Develop/Units/d2.v1/d2_SaveScreenshot.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:08:43+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
 name = "d2_SaveScreenshot"
 kind = "FUNCTION"
 symbol = "_d2_SaveScreenshot"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_SaveScreenshot.c"
 
 ["GOLDDETL.0x005780b0".verification]
 source_hash = "851c75812dd98d10d0c8d4d6a4ebcac154f9fe773b64b73ff8771b92a0750975"
@@ -676616,13 +676692,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x00578120"]
 size = 86
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:01+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_ProcessGameHotkeys.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:08:48+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
 name = "main_ProcessGameHotkeys"
 kind = "FUNCTION"
 symbol = "_main_ProcessGameHotkeys"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_ProcessGameHotkeys.c"
 
 ["GOLDDETL.0x00578120".verification]
 source_hash = "091639abab83bd9d8c321b61bf6b1a26664638e7c2654d1bf68303622cbc3c20"
@@ -676649,13 +676726,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x00578180"]
 size = 264
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:01+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_HandleHotkeyAction.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:08:56+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
 name = "main_HandleHotkeyAction"
 kind = "FUNCTION"
 symbol = "_main_HandleHotkeyAction"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_HandleHotkeyAction.c"
 
 ["GOLDDETL.0x00578180".verification]
 source_hash = "751e95f42019f94ef6525ab0762561e942d2e2436b7fef0add0ee05d215f6601"
@@ -676683,12 +676761,13 @@ measured_at = "2026-12-24T22:16:43+00:00"
 size = 79
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T08:48:12+00:00"
-file = "src/Develop/Units/d2.v1/d2_SetBookmarkSlotEntity.c"
+updated_at = "2026-12-25T19:09:02+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
 name = "d2_SetBookmarkSlotEntity"
 kind = "FUNCTION"
 symbol = "_d2_SetBookmarkSlotEntity"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_SetBookmarkSlotEntity.c"
 
 ["GOLDDETL.0x00578290".verification]
 source_hash = "6ac00cbd28f2629b24fb205f295bf8cea8f8ec13092d8e85eab55cb435d4ac8c"
@@ -676716,12 +676795,13 @@ measured_at = "2026-12-24T20:29:57+00:00"
 size = 184
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T07:17:34+00:00"
-file = "src/Develop/Units/d2.v1/d2_InitDefaultBookmarks.c"
+updated_at = "2026-12-25T19:09:08+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
 name = "d2_InitDefaultBookmarks"
 kind = "FUNCTION"
 symbol = "_d2_InitDefaultBookmarks"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_InitDefaultBookmarks.c"
 
 ["GOLDDETL.0x005782e0".verification]
 source_hash = "4ddd8cc4fc3962cb3f5a1ba25f785226f2de2567d34a27713fa05ae9f72b685e"
@@ -753377,13 +753457,14 @@ updated_by = "verify"
 ["GOLDTL.0x0042b2f0"]
 size = 125
 status = "EXACT"
-updated_by = "test"
-updated_at = "2026-12-03T19:35:25+00:00"
-file = "src/Develop/DieGildeAddOn/game/io_SelectDelimitedString.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:09:14+00:00"
+file = "src/Develop/Units/text/text.c"
 symbol = "_io_SelectDelimitedString"
 name = "io_SelectDelimitedString"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/io_SelectDelimitedString.c"
 
 ["GOLDTL.0x0042b2f0".verification]
 source_hash = "3af882309395caf03e8e7651fffc70b3db77c94a3e7150cdb4662a584728d7dc"
@@ -753417,12 +753498,13 @@ updated_by = "test"
 size = 68
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-30T10:17:46+00:00"
-file = "src/Develop/Units/vfs/txt_text_index.c"
+updated_at = "2026-12-25T19:18:00+00:00"
+file = "src/Develop/Units/text/text.c"
 symbol = "_txt_FindLabelIndex"
 kind = "FUNCTION"
 name = "txt_FindLabelIndex"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/txt_text_index.c"
 
 ["GOLDTL.0x0042b370".verification]
 source_hash = "a99cb327fb2d41a979a699950a8df449e20812c2a7e881bb741fefd04a18d180"
@@ -753450,12 +753532,13 @@ measured_at = "2026-12-24T20:27:49+00:00"
 size = 972
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-30T10:17:46+00:00"
-file = "src/Develop/Units/vfs/txt_text_index.c"
+updated_at = "2026-12-25T19:18:00+00:00"
+file = "src/Develop/Units/text/text.c"
 symbol = "_txt_GenerateTextIndexHeader"
 name = "txt_GenerateTextIndexHeader"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/txt_text_index.c"
 
 ["GOLDTL.0x0042b3c0".verification]
 source_hash = "a99cb327fb2d41a979a699950a8df449e20812c2a7e881bb741fefd04a18d180"
@@ -753495,12 +753578,13 @@ updated_by = "test"
 size = 72
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-28T01:15:42+00:00"
-file = "src/Develop/Units/vfs/txt_SkipLeadingSpaces.c"
+updated_at = "2026-12-25T19:09:20+00:00"
+file = "src/Develop/Units/text/text.c"
 symbol = "_txt_SkipLeadingSpaces"
 kind = "FUNCTION"
 name = "txt_SkipLeadingSpaces"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/txt_SkipLeadingSpaces.c"
 
 ["GOLDTL.0x0042b790".verification]
 source_hash = "eeb6623ec2cd03c2e4573fb7d9cac06359a673709c3746956561425e46573f18"
@@ -753528,12 +753612,13 @@ measured_at = "2026-12-24T20:27:49+00:00"
 size = 48
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-28T01:15:42+00:00"
-file = "src/Develop/Units/vfs/txt_TrimTrailingSpaces.c"
+updated_at = "2026-12-25T19:09:26+00:00"
+file = "src/Develop/Units/text/text.c"
 symbol = "_txt_TrimTrailingSpaces"
 kind = "FUNCTION"
 name = "txt_TrimTrailingSpaces"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/txt_TrimTrailingSpaces.c"
 
 ["GOLDTL.0x0042b7e0".verification]
 source_hash = "e607912ddb3495f424da5c986e552ce2e19e34adb73ee4d119b32bf55c517e3b"
@@ -753561,12 +753646,13 @@ measured_at = "2026-12-24T20:27:49+00:00"
 size = 1173
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T01:15:42+00:00"
-file = "src/Develop/Units/vfs/txt_ParseTextVariants.c"
+updated_at = "2026-12-25T19:09:32+00:00"
+file = "src/Develop/Units/text/text.c"
 symbol = "_txt_ParseTextVariants"
 name = "txt_ParseTextVariants"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/txt_ParseTextVariants.c"
 
 ["GOLDTL.0x0042b810".verification]
 source_hash = "58e5639488dbb7c7520a6343236ca445096199bf2dc92a80bf4a5df07abc29c8"
@@ -753605,13 +753691,14 @@ updated_by = "test"
 ["GOLDTL.0x0042bcb0"]
 size = 107
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-02T19:32:09+00:00"
-file = "src/Develop/Units/vfs/txt_ParseRandomText.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:09:37+00:00"
+file = "src/Develop/Units/text/text.c"
 symbol = "_txt_ParseRandomText"
 kind = "FUNCTION"
 name = "txt_ParseRandomText"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/txt_ParseRandomText.c"
 
 ["GOLDTL.0x0042bcb0".verification]
 source_hash = "62ffad62b57010200ca5cf9796299f33efb3fb2b86a18293d41f86e8d8c2edd9"
@@ -753651,12 +753738,13 @@ updated_by = "test"
 size = 498
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T01:15:42+00:00"
-file = "src/Develop/Units/vfs/txt_LoadTextFileDefinition.c"
+updated_at = "2026-12-25T19:18:06+00:00"
+file = "src/Develop/Units/text/text.c"
 symbol = "_txt_LoadTextFileDefinition"
 name = "txt_LoadTextFileDefinition"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/txt_LoadTextFileDefinition.c"
 
 ["GOLDTL.0x0042bd20".verification]
 source_hash = "1ef5818d35e329bee18ac2d599b9d78f5eb83018a8dfc69674f76a6b11f6fd38"
@@ -753752,13 +753840,14 @@ measured_at = "2026-10-23T10:34:08+00:00"
 size = 5839
 status = "RELOC"
 note = "Goal63 native mapping. Localized text resource compiler/loader. Initializes text tables, parses include/define/headerfile/outputpath directives, validates comment/string syntax and writes compiled resources/headers. Both txt_OpenText diagnostics and an inconsistent txt_TextOpen diagnostic occur inside this body. Evidence: 0x42d039 -> txt_OpenText(): %s compiled!. native diagnostic; see shared-diagnostic caveat. Gold counterpart GOLD.0x0042cbc0, supported by native/Kuna role comparison and diagnostic/resource anchors; structural score 99.754145 is supporting evidence, not bound-operand proof. See docs/naming_conventions.md (Goal63). No source provider, compilation verdict, storage owner or executable extent is claimed; SIZE retains the native inventory span."
-updated_by = "test"
-updated_at = "2026-12-23T10:07:13+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:18:12+00:00"
 name = "txt_OpenText"
-file = "src/Develop/Units/vfs/txt_OpenText.c"
+file = "src/Develop/Units/text/text.c"
 symbol = "_txt_OpenText"
 kind = "FUNCTION"
 similarity = 99.186109
+moved_from = "src/Develop/Units/vfs/txt_OpenText.c"
 
 ["GOLDTL.0x0042bf20".verification]
 source_hash = "02173f38f753ccf3876eb20f7070e3b1a060930e1c02665e0bb89255ae127d9b"
@@ -753798,12 +753887,13 @@ updated_by = "test"
 size = 54
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T01:15:42+00:00"
-file = "src/Develop/Units/vfs/txt_ReleaseTextBanks.c"
+updated_at = "2026-12-25T19:09:55+00:00"
+file = "src/Develop/Units/text/text.c"
 symbol = "_txt_ReleaseTextBanks"
 kind = "FUNCTION"
 name = "txt_ReleaseTextBanks"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/txt_ReleaseTextBanks.c"
 
 ["GOLDTL.0x0042d5f0".verification]
 source_hash = "35c4a549d77fc76734b6e2f2a92664454dc0cdd0d61968cf0430d96839a632ed"
@@ -753830,13 +753920,14 @@ measured_at = "2026-12-24T22:15:05+00:00"
 ["GOLDTL.0x0042d630"]
 size = 58
 status = "RELOC"
-updated_by = "rename"
-updated_at = "2026-11-27T13:46:58+00:00"
-file = "src/Develop/Units/vfs/vfs_text.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:10:00+00:00"
+file = "src/Develop/Units/text/text.c"
 symbol = "_txt_FindTextBank"
 kind = "FUNCTION"
 name = "txt_FindTextBank"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/vfs_text.c"
 
 ["GOLDTL.0x0042d630".verification]
 source_hash = "4c788a851d05d20517dbf4d9e765237997430e90090b1f740cd7f427152f2c1c"
@@ -753864,12 +753955,13 @@ measured_at = "2026-12-24T22:15:05+00:00"
 size = 60
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T01:15:50+00:00"
-file = "src/Develop/Units/vfs/txt_ReleaseTextBank.c"
+updated_at = "2026-12-25T19:10:07+00:00"
+file = "src/Develop/Units/text/text.c"
 symbol = "_txt_ReleaseTextBank"
 kind = "FUNCTION"
 name = "txt_ReleaseTextBank"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/txt_ReleaseTextBank.c"
 
 ["GOLDTL.0x0042d670".verification]
 source_hash = "8ec7c7d5090f89d65a0825e763e65fcbeb225fe86e079bc403851a93d3c9769c"
@@ -753896,13 +753988,14 @@ measured_at = "2026-12-24T20:27:49+00:00"
 ["GOLDTL.0x0042d6b0"]
 size = 454
 status = "RELOC"
-updated_by = "rename"
-updated_at = "2026-11-19T15:29:08+00:00"
-file = "src/Develop/Units/vfs/vfs_text.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:10:00+00:00"
+file = "src/Develop/Units/text/text.c"
 symbol = "_txt_ReloadTextFile"
 kind = "FUNCTION"
 name = "txt_ReloadTextFile"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/vfs_text.c"
 
 ["GOLDTL.0x0042d6b0".verification]
 source_hash = "4c788a851d05d20517dbf4d9e765237997430e90090b1f740cd7f427152f2c1c"
@@ -753929,13 +754022,14 @@ measured_at = "2026-12-24T22:15:05+00:00"
 ["GOLDTL.0x0042d880"]
 size = 575
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-13T13:06:39+00:00"
-file = "src/Develop/Units/vfs/txt_loadTextFile.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:14:43+00:00"
+file = "src/Develop/Units/text/text.c"
 symbol = "_txt_loadTextFile"
 name = "txt_loadTextFile"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/txt_loadTextFile.c"
 
 ["GOLDTL.0x0042d880".verification]
 source_hash = "d4aea687124243e4512f74f7776f9b1071ecf8a41e86e1ea2e4ee45c3d8cfeda"
@@ -753987,12 +754081,13 @@ updated_by = "verify"
 size = 451
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T01:15:42+00:00"
-file = "src/Develop/Units/vfs/txt_SaveTextFile.c"
+updated_at = "2026-12-25T19:14:49+00:00"
+file = "src/Develop/Units/text/text.c"
 symbol = "_txt_SaveTextFile"
 name = "txt_SaveTextFile"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/txt_SaveTextFile.c"
 
 ["GOLDTL.0x0042dac0".verification]
 source_hash = "e48d7ededce58820145ce7a83c48ff78c81b8a2bcc69f8faee79a4ad508cc853"
@@ -754026,12 +754121,13 @@ updated_by = "test"
 size = 53
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T01:15:42+00:00"
-file = "src/Develop/Units/vfs/txt_FindEntryIndex.c"
+updated_at = "2026-12-25T19:10:20+00:00"
+file = "src/Develop/Units/text/text.c"
 symbol = "_txt_FindEntryIndex"
 kind = "FUNCTION"
 name = "txt_FindEntryIndex"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/txt_FindEntryIndex.c"
 
 ["GOLDTL.0x0042dc90".verification]
 source_hash = "aebd41c5bdd30ceee212938bc1290ec8da3034183d3c7e26d919178332ccf140"
@@ -766546,13 +766642,13 @@ updated_by = "verify"
 size = 1172
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:08:54+00:00"
-file = "src/Develop/Units/d3/d3_WriteSceneNodeTree.c"
+updated_at = "2026-12-25T19:14:55+00:00"
+file = "src/Develop/Units/d3/d3_interface_io.c"
 symbol = "_d3_WriteSceneNodeTree"
 name = "d3_WriteSceneNodeTree"
 kind = "FUNCTION"
 similarity = 95.348837
-moved_from = "src/Develop/Units/vfs/d3_WriteSceneNodeTree.c"
+moved_from = "src/Develop/Units/d3/d3_WriteSceneNodeTree.c"
 
 ["GOLDTL.0x00446540".verification]
 source_hash = "c22d48f55102b6d1526bb54a6a75872a29682a776b8d0f54eefc5957fe1d6235"
@@ -766604,13 +766700,13 @@ updated_by = "test"
 size = 632
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:08:54+00:00"
-file = "src/Develop/Units/d3/d3_SaveFloor.c"
+updated_at = "2026-12-25T19:10:32+00:00"
+file = "src/Develop/Units/d3/d3_interface_io.c"
 symbol = "_d3_SaveFloor"
 kind = "FUNCTION"
 name = "d3_SaveFloor"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3_SaveFloor.c"
+moved_from = "src/Develop/Units/d3/d3_SaveFloor.c"
 
 ["GOLDTL.0x004469e0".verification]
 source_hash = "83900bd5c16a9eea6ef44fed184faedd2fe022541ea075b703dd45ae8a7058b8"
@@ -766638,13 +766734,13 @@ measured_at = "2026-12-24T22:15:05+00:00"
 size = 57
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:08:54+00:00"
-file = "src/Develop/Units/d3/d3_WriteSceneObjectCallback.c"
+updated_at = "2026-12-25T19:15:01+00:00"
+file = "src/Develop/Units/d3/d3_interface_io.c"
 symbol = "_d3_WriteSceneObjectCallback"
 kind = "FUNCTION"
 name = "d3_WriteSceneObjectCallback"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/d3_WriteSceneObjectCallback.c"
+moved_from = "src/Develop/Units/d3/d3_WriteSceneObjectCallback.c"
 
 ["GOLDTL.0x00446c60".verification]
 source_hash = "4dab92e88c5d282d7816c2f52d0da6eb52a750580b3e3925f677e7adff2e9655"
@@ -766924,12 +767020,13 @@ updated_by = "verify"
 size = 43
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_GetSceneVersionSlotCount.c"
+updated_at = "2026-12-25T19:15:07+00:00"
+file = "src/Develop/Units/d3/d3_interface_io.c"
 symbol = "_d3_GetSceneVersionSlotCount"
 kind = "FUNCTION"
 name = "d3_GetSceneVersionSlotCount"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_GetSceneVersionSlotCount.c"
 
 ["GOLDTL.0x00446ca0".verification]
 source_hash = "5ddde812ce1c3c4657a2c8deea2650d422b6e67c145c4d2e53f85e2e4a053e24"
@@ -766957,13 +767054,13 @@ measured_at = "2026-12-24T20:27:50+00:00"
 size = 283
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:08:54+00:00"
-file = "src/Develop/Units/d3/d3_SaveSceneFile.c"
+updated_at = "2026-12-25T19:15:13+00:00"
+file = "src/Develop/Units/d3/d3_interface_io.c"
 symbol = "_d3_SaveSceneFile"
 kind = "FUNCTION"
 name = "d3_SaveSceneFile"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/d3_SaveSceneFile.c"
+moved_from = "src/Develop/Units/d3/d3_SaveSceneFile.c"
 
 ["GOLDTL.0x00446cd0".verification]
 source_hash = "e67f28d917cc9333886555bf180fe61d52c18801d17aefdc77b1a6afb591a74c"
@@ -766991,13 +767088,13 @@ measured_at = "2026-12-24T22:15:05+00:00"
 size = 382
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:08:54+00:00"
-file = "src/Develop/Units/d3/d3_LoadSceneHeaderAndObjects.c"
+updated_at = "2026-12-25T19:15:18+00:00"
+file = "src/Develop/Units/d3/d3_interface_io.c"
 symbol = "_d3_LoadSceneHeaderAndObjects"
 kind = "FUNCTION"
 name = "d3_LoadSceneHeaderAndObjects"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/d3_LoadSceneHeaderAndObjects.c"
+moved_from = "src/Develop/Units/d3/d3_LoadSceneHeaderAndObjects.c"
 
 ["GOLDTL.0x00446df0".verification]
 source_hash = "00326584e17a6c714659914ef442f213b343923ffb0f57beb73412147006abf7"
@@ -767025,13 +767122,13 @@ measured_at = "2026-12-24T22:15:05+00:00"
 size = 409
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:08:54+00:00"
-file = "src/Develop/Units/d3/d3_SaveScene.c"
+updated_at = "2026-12-25T19:10:44+00:00"
+file = "src/Develop/Units/d3/d3_interface_io.c"
 symbol = "_d3_SaveScene"
 kind = "FUNCTION"
 name = "d3_SaveScene"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/d3_SaveScene.c"
+moved_from = "src/Develop/Units/d3/d3_SaveScene.c"
 
 ["GOLDTL.0x00446f70".verification]
 source_hash = "8d6c599965d810c416d9897a9797a5235b52aa0317ef1ca55cd7a8f987ecb37d"
@@ -767060,13 +767157,13 @@ size = 3348
 status = "RELOC"
 note = "Goal72 rd_object name attested by directly referenced native diagnostic; recursive four-argument scene-object reader, pointer/NULL result. Kuna omits main switch; no C adopted. Exact native tables, version branches, callers and real Gold differences saved in .scratch/goal72/scene-deps/manifest.json and REPORT.md. Native-only mapping; original TU, source spelling and selected build provider remain unresolved. No source, symbol, status, verification or storage owner is registered. Complete comparison span includes local tables/internal alignment; separately verified trailing NOPs are excluded. No new matched bytes."
 updated_by = "rehome"
-updated_at = "2026-12-24T20:39:58+00:00"
+updated_at = "2026-12-25T19:10:49+00:00"
 name = "rd_object"
-file = "src/Develop/Units/d3/rd_object.c"
+file = "src/Develop/Units/d3/d3_interface_io.c"
 symbol = "_rd_object"
 kind = "FUNCTION"
 similarity = 96.728016
-moved_from = "src/Develop/DieGildeAddOn/game/rd_object.c"
+moved_from = "src/Develop/Units/d3/rd_object.c"
 
 ["GOLDTL.0x00447110".verification]
 source_hash = "b779027d0a995bc537a907a260f65229912b2cc6891cddc2db77cda793646905"
@@ -767136,14 +767233,14 @@ updated_by = "test"
 size = 1319
 status = "RELOC"
 note = "Goal72 Inferred terrain reader: two arguments, terrain-pointer/NULL result, borrowed stream remains open; allocations and cleanup order reviewed. Original identifier unknown. Exact native tables, version branches, callers and real Gold differences saved in .scratch/goal72/scene-deps/manifest.json and REPORT.md. Native-only mapping; original TU, source spelling and selected build provider remain unresolved. No source, symbol, status, verification or storage owner is registered. Complete comparison span includes local tables/internal alignment; separately verified trailing NOPs are excluded. No new matched bytes."
-updated_by = "test"
-updated_at = "2026-12-22T20:33:18+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:10:55+00:00"
 name = "d3_int_io_LoadFloor"
-file = "src/Develop/Units/d3/d3_int_io_LoadFloor.c"
+file = "src/Develop/Units/d3/d3_interface_io.c"
 symbol = "_d3_int_io_LoadFloor"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3_int_io_LoadFloor.c"
+moved_from = "src/Develop/Units/d3/d3_int_io_LoadFloor.c"
 
 ["GOLDTL.0x00447e30".verification]
 source_hash = "916e2dc58821d53533dfaf76690301a1e8b05bfbcb4eec17afba55ebc6d79d52"
@@ -767190,12 +767287,13 @@ size = 1406
 status = "RELOC"
 note = "Complete TL scene-loader C body1353/native1406, SIZE_MISMATCH. Native38-call set and literal bytes agree, but shifted84 operands are not native-site proof. After identity-only data bindings82 slots CONFLICT and2 CRT targets unresolved; stricter comparison76/1406 is not a source regression. Native ret0x4488dd excludes2 alignment NOPs. Primitive stream, universe-pointer and provider contracts remain open. .scratch/goal83-scene-data-integration/"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
+updated_at = "2026-12-25T19:11:04+00:00"
 name = "d3_LoadScene"
-file = "src/Develop/Units/d3/d3_LoadScene.c"
+file = "src/Develop/Units/d3/d3_interface_io.c"
 symbol = "_d3_LoadScene"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_LoadScene.c"
 
 ["GOLDTL.0x00448360".verification]
 source_hash = "8df707060b8f66fc183b3a37044b319ac9c527bc050ca42a14927020ec4743c5"
@@ -767234,13 +767332,14 @@ updated_by = "test"
 ["GOLDTL.0x004488e0"]
 size = 288
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T10:20:35+00:00"
-file = "src/Develop/Units/d3/d3_LoadObjectFile.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:11:10+00:00"
+file = "src/Develop/Units/d3/d3_interface_io.c"
 symbol = "_d3_LoadObjectFile"
 name = "d3_LoadObjectFile"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_LoadObjectFile.c"
 
 ["GOLDTL.0x004488e0".verification]
 source_hash = "243b7a3dc4c69d3cd6eeabc9702fcfc9423bc21ab35f85e9864c20c08ba65840"
@@ -934129,12 +934228,13 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 14
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-30T09:39:42+00:00"
-file = "src/Develop/Units/d2.v1/d2_camera_bookmarks.c"
+updated_at = "2026-12-25T19:08:07+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
 symbol = "_d2_ClearBookmarkSlot"
 kind = "FUNCTION"
 name = "d2_ClearBookmarkSlot"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_camera_bookmarks.c"
 
 ["GOLDTL.0x00591c30".verification]
 source_hash = "3ec06d8ce28141b78895e50db33d451d5d763c456c5b5d78e62d24ef5be3affd"
@@ -934162,12 +934262,13 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 63
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-30T09:39:42+00:00"
-file = "src/Develop/Units/d2.v1/d2_camera_bookmarks.c"
+updated_at = "2026-12-25T19:08:07+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
 symbol = "_d2_ResetBookmarkSlots"
 kind = "FUNCTION"
 name = "d2_ResetBookmarkSlots"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_camera_bookmarks.c"
 
 ["GOLDTL.0x00591c40".verification]
 source_hash = "3ec06d8ce28141b78895e50db33d451d5d763c456c5b5d78e62d24ef5be3affd"
@@ -934195,12 +934296,13 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 113
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T07:34:08+00:00"
-file = "src/Develop/Units/d2.v1/d2_PruneBookmarkSlots.c"
+updated_at = "2026-12-25T19:08:13+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
 symbol = "_d2_PruneBookmarkSlots"
 kind = "FUNCTION"
 name = "d2_PruneBookmarkSlots"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_PruneBookmarkSlots.c"
 
 ["GOLDTL.0x00591c80".verification]
 source_hash = "8c0f60f23106ac921c598566819601b056b293039c385fd91c797ca853b88342"
@@ -934228,12 +934330,13 @@ measured_at = "2026-12-24T20:27:57+00:00"
 size = 151
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T07:16:33+00:00"
-file = "src/Develop/Units/d2.v1/d2_FocusBookmarkSlot.c"
+updated_at = "2026-12-25T19:08:19+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
 symbol = "_d2_FocusBookmarkSlot"
 kind = "FUNCTION"
 name = "d2_FocusBookmarkSlot"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_FocusBookmarkSlot.c"
 
 ["GOLDTL.0x00591d00".verification]
 source_hash = "6fa3e18f7285063f78163d0a0914e818f37ea25ed25a61721699e2eb895939e3"
@@ -934261,12 +934364,13 @@ measured_at = "2026-12-24T21:43:38+00:00"
 size = 256
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T08:46:49+00:00"
-file = "src/Develop/Units/d2.v1/d2_SaveBookmarkSlot.c"
+updated_at = "2026-12-25T19:08:25+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
 symbol = "_d2_SaveBookmarkSlot"
 kind = "FUNCTION"
 name = "d2_SaveBookmarkSlot"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_SaveBookmarkSlot.c"
 
 ["GOLDTL.0x00591da0".verification]
 source_hash = "434d53fd6ba000d01dacd2bd6ec4881b89238660955d953556ce9772281748e5"
@@ -934293,13 +934397,14 @@ measured_at = "2026-12-24T22:15:10+00:00"
 ["GOLDTL.0x00591ea0"]
 size = 1073
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-16T07:01:24+00:00"
-file = "src/Develop/Units/d2.v1/d2_camera_bookmarks.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:08:07+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
 symbol = "_d2_RunGebHotkeysDialog"
 name = "d2_RunGebHotkeysDialog"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_camera_bookmarks.c"
 
 ["GOLDTL.0x00591ea0".verification]
 source_hash = "3ec06d8ce28141b78895e50db33d451d5d763c456c5b5d78e62d24ef5be3affd"
@@ -934339,13 +934444,13 @@ updated_by = "test"
 size = 142
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:25:24+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_SaveCameraBookmarks.c"
+updated_at = "2026-12-25T19:08:31+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
 symbol = "_ls_SaveCameraBookmarks"
 kind = "FUNCTION"
 name = "ls_SaveCameraBookmarks"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/ls_SaveCameraBookmarks.c"
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveCameraBookmarks.c"
 
 ["GOLDTL.0x005922e0".verification]
 source_hash = "e6df28a704be776deda6181a76288e32da3033ae7732e5ab520ec9d35ad4a6db"
@@ -934372,13 +934477,14 @@ measured_at = "2026-12-24T20:27:57+00:00"
 ["GOLDTL.0x00592370"]
 size = 136
 status = "RELOC"
-updated_by = "rename"
-updated_at = "2026-12-15T16:26:16+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadCameraBookmarks.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T19:08:37+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
 symbol = "_ls_LoadCameraBookmarks"
 kind = "FUNCTION"
 name = "ls_LoadCameraBookmarks"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadCameraBookmarks.c"
 
 ["GOLDTL.0x00592370".verification]
 source_hash = "f19c2165ffa03205db5113e02a8574266e595100af0d0ee15cf9e839fdfbc6c1"
@@ -934406,12 +934512,13 @@ measured_at = "2026-12-24T21:43:38+00:00"
 size = 111
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_SaveScreenshot.c"
+updated_at = "2026-12-25T19:08:43+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
 symbol = "_d2_SaveScreenshot"
 kind = "FUNCTION"
 name = "d2_SaveScreenshot"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_SaveScreenshot.c"
 
 ["GOLDTL.0x00592400".verification]
 source_hash = "851c75812dd98d10d0c8d4d6a4ebcac154f9fe773b64b73ff8771b92a0750975"
@@ -934439,12 +934546,13 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 86
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:59:05+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_ProcessGameHotkeys.c"
+updated_at = "2026-12-25T19:08:48+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
 symbol = "_main_ProcessGameHotkeys"
 kind = "FUNCTION"
 name = "main_ProcessGameHotkeys"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_ProcessGameHotkeys.c"
 
 ["GOLDTL.0x00592470".verification]
 source_hash = "091639abab83bd9d8c321b61bf6b1a26664638e7c2654d1bf68303622cbc3c20"
@@ -934472,12 +934580,13 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 264
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_HandleHotkeyAction.c"
+updated_at = "2026-12-25T19:08:56+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
 symbol = "_main_HandleHotkeyAction"
 kind = "FUNCTION"
 name = "main_HandleHotkeyAction"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_HandleHotkeyAction.c"
 
 ["GOLDTL.0x005924d0".verification]
 source_hash = "751e95f42019f94ef6525ab0762561e942d2e2436b7fef0add0ee05d215f6601"
@@ -934505,12 +934614,13 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 79
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T08:48:12+00:00"
-file = "src/Develop/Units/d2.v1/d2_SetBookmarkSlotEntity.c"
+updated_at = "2026-12-25T19:09:02+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
 symbol = "_d2_SetBookmarkSlotEntity"
 kind = "FUNCTION"
 name = "d2_SetBookmarkSlotEntity"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_SetBookmarkSlotEntity.c"
 
 ["GOLDTL.0x005925e0".verification]
 source_hash = "6ac00cbd28f2629b24fb205f295bf8cea8f8ec13092d8e85eab55cb435d4ac8c"
@@ -934538,12 +934648,13 @@ measured_at = "2026-12-24T20:27:57+00:00"
 size = 184
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T07:17:34+00:00"
-file = "src/Develop/Units/d2.v1/d2_InitDefaultBookmarks.c"
+updated_at = "2026-12-25T19:09:08+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
 symbol = "_d2_InitDefaultBookmarks"
 kind = "FUNCTION"
 name = "d2_InitDefaultBookmarks"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_InitDefaultBookmarks.c"
 
 ["GOLDTL.0x00592630".verification]
 source_hash = "4ddd8cc4fc3962cb3f5a1ba25f785226f2de2567d34a27713fa05ae9f72b685e"
@@ -1376757,22 +1376868,6 @@ evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+ed
 source_hash = "864ee852219865ebbf4b10ab8ad623d286e1f0c12299934352cd670fde4ce91c"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4b3377, 0x4b33a9, 0x4b34b3, 0x4b34e5, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/Units/d3/d3_int_io_LoadFloor.c".d3_int_io_LoadFloor.GOLD]
-source_hash = "0f874cbe4844d93e4908eedd9dad6ae8983dbe951cefd26273437d7f6fb482f6"
-evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x44b955, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/d3/d3_int_io_LoadFloor.c".d3_int_io_LoadFloor.GOLDDE]
-source_hash = "0f874cbe4844d93e4908eedd9dad6ae8983dbe951cefd26273437d7f6fb482f6"
-evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x44b955, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/d3/d3_int_io_LoadFloor.c".d3_int_io_LoadFloor.GOLDDETL]
-source_hash = "0f874cbe4844d93e4908eedd9dad6ae8983dbe951cefd26273437d7f6fb482f6"
-evidence = "The native GOLDDETL body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x43f5e5, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/d3/d3_int_io_LoadFloor.c".d3_int_io_LoadFloor.GOLDTL]
-source_hash = "0f874cbe4844d93e4908eedd9dad6ae8983dbe951cefd26273437d7f6fb482f6"
-evidence = "The native GOLDTL body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x447e65, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
 [source.definitions."src/Develop/Units/d3/d3_float_to_int.h".d3_FloatToInt.GOLDTL]
 source_hash = "6a5936cd7b24a8ed57802b709b6f5593fc81b62aaa2f4281f75657467a4e098a"
 evidence = "Inlined fld, mov edx, fistp [edx] beside _ftol calls in the same functions; no cast or /QIfist produces it (docs/handwritten-asm.md)"
@@ -1377980,6 +1378075,22 @@ evidence = "Native Gold 0x00409bd0 carries int3 at 0x00409d09 when waypoint allo
 [source.definitions."src/Develop/Units/ch/ch.c".ch_WalkOnPath58.GOLDDE]
 source_hash = "4f0859e4b082d9fca6ccd08096909e576878ffeb63459b0d11a223f1108dc413"
 evidence = "The German GildeGold.exe body at 0x00409bd0 equals Gold 0x00409bd0 once relocated operands are masked (docs/de/map-en-de-gold.csv). The reviewed GOLD evidence for this definition applies. Rechecked 2026-12-22 after rebrew-sr sweep round 7 statement edits in this file: no __asm instruction changed."
+
+[source.definitions."src/Develop/Units/d3/d3_interface_io.c".d3_int_io_LoadFloor.GOLD]
+source_hash = "0f874cbe4844d93e4908eedd9dad6ae8983dbe951cefd26273437d7f6fb482f6"
+evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x44b955, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d3/d3_interface_io.c".d3_int_io_LoadFloor.GOLDDE]
+source_hash = "0f874cbe4844d93e4908eedd9dad6ae8983dbe951cefd26273437d7f6fb482f6"
+evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x44b955, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d3/d3_interface_io.c".d3_int_io_LoadFloor.GOLDDETL]
+source_hash = "0f874cbe4844d93e4908eedd9dad6ae8983dbe951cefd26273437d7f6fb482f6"
+evidence = "The native GOLDDETL body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x43f5e5, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d3/d3_interface_io.c".d3_int_io_LoadFloor.GOLDTL]
+source_hash = "0f874cbe4844d93e4908eedd9dad6ae8983dbe951cefd26273437d7f6fb482f6"
+evidence = "The native GOLDTL body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x447e65, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.files."src/crt_region/data_restore.c".SERVER]
 purpose = "Historical raw .data gap blob for the retired postlink experiment; excluded from the current server build."
