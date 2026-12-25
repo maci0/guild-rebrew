@@ -3,6 +3,7 @@ services:
   worker:
     backend: grok
     profile: ./tools/sortie/worker.sh
+    profile_name: guild-worker
     profile_lock: de373ff5363fd07babb4c23a8bcad43f8eaa4ff9f9a32e8d900b2106ae36af81
     replicas: 20
     labels:
