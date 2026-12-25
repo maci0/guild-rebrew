@@ -3,6 +3,7 @@
  * Columns: module, address, size in bytes, native symbol. */
 
 // GOLDDETL 0x006055a0 39 _strrchr
+// GOLDDETL 0x006055c7 23 libcmt_sections_006055c7
 // GOLDDETL 0x006055de 56 __cfltcvt_init
 // GOLDDETL 0x00605618 39 __ftol
 // GOLDDETL 0x0060563f 60 _fprintf
@@ -72,7 +73,7 @@
 // GOLDDETL 0x00607420 56 _strncmp
 // GOLDDETL 0x00607460 291 _strncat
 // GOLDDETL 0x00607583 140 _bsearch
-// GOLDDETL 0x0060760f 8 _toupper
+// GOLDDETL 0x0060760f 111 _toupper
 // GOLDDETL 0x0060767e 204 __toupper_lk
 // GOLDDETL 0x0060774a 205 __findfirst
 // GOLDDETL 0x00607817 32 __findclose
@@ -107,6 +108,7 @@
 // GOLDDETL 0x006085f2 94 ?__ArrayUnwind@@YGXPAXIHP6EX0@Z@Z
 // GOLDDETL 0x00608650 130 ??_L@YGXPAXIHP6EX0@Z1@Z
 // GOLDDETL 0x006086d2 52 ?_JumpToContinuation@@YGXPAXPAUEHRegistrationNode@@@Z
+// GOLDDETL 0x00608706 14 libcmt_sections_00608706
 // GOLDDETL 0x00608714 79 ?_UnwindNestedFrames@@YGXPAUEHRegistrationNode@@PAUEHExceptionRecord@@@Z
 // GOLDDETL 0x00608763 54 ___CxxFrameHandler
 // GOLDDETL 0x00608799 84 ?_CallCatchBlock2@@YAPAXPAUEHRegistrationNode@@PBU_s_FuncInfo@@PAXHK@Z
@@ -120,6 +122,8 @@
 // GOLDDETL 0x00608a52 16 __NLG_Return2
 // GOLDDETL 0x00608a62 35 __abnormal_termination
 // GOLDDETL 0x00608a85 9 __NLG_Notify1
+// GOLDDETL 0x00608a8e 19 __NLG_Notify
+// GOLDDETL 0x00608aa1 5 __NLG_Dispatch
 // GOLDDETL 0x00608aa8 31 __EH_prolog
 // GOLDDETL 0x00608ac7 53 __control87
 // GOLDDETL 0x00608afc 22 __controlfp
@@ -127,6 +131,7 @@
 // GOLDDETL 0x00608ba4 137 __hw_cw
 // GOLDDETL 0x00608c2d 40 _isdigit
 // GOLDDETL 0x00608c55 40 _isspace
+// GOLDDETL 0x00608c7d 43 libcmt_sections_00608c7d
 // GOLDDETL 0x00608ca8 121 _longjmp
 // GOLDDETL 0x00608d24 123 __setjmp3
 // GOLDDETL 0x00608da0 31 __aullshr
@@ -154,6 +159,7 @@
 // GOLDDETL 0x00609b01 16 _get_int64_arg
 // GOLDDETL 0x00609b11 14 _get_short_arg
 // GOLDDETL 0x00609b1f 444 __ioinit
+// GOLDDETL 0x00609cdb 129 libcmt_sections_00609cdb
 // GOLDDETL 0x00609d5c 41 __mtinitlocks
 // GOLDDETL 0x00609d85 97 __lock
 // GOLDDETL 0x00609de6 21 __unlock
@@ -213,7 +219,7 @@
 // GOLDDETL 0x0060c349 328 ___heap_select
 // GOLDDETL 0x0060c491 93 __heap_init
 // GOLDDETL 0x0060c4f0 88 _memset
-// GOLDDETL 0x0060c548 31 ___sbh_heap_init
+// GOLDDETL 0x0060c548 72 ___sbh_heap_init
 // GOLDDETL 0x0060c590 43 ___sbh_find_block
 // GOLDDETL 0x0060c5bb 809 ___sbh_free_block
 // GOLDDETL 0x0060c8e4 777 ___sbh_alloc_block
@@ -228,6 +234,7 @@
 // GOLDDETL 0x0060d387 520 ___old_sbh_alloc_block
 // GOLDDETL 0x0060d58f 292 ___old_sbh_alloc_block_from_page
 // GOLDDETL 0x0060d6b3 169 ___old_sbh_resize_block
+// GOLDDETL 0x0060d75c 8 libcmt_sections_0060d75c
 // GOLDDETL 0x0060d764 189 __except_handler3
 // GOLDDETL 0x0060d821 27 __seh_longjmp_unwind@4
 // GOLDDETL 0x0060d83c 93 __close
@@ -245,7 +252,7 @@
 // GOLDDETL 0x0060df82 175 _setvbuf
 // GOLDDETL 0x0060e031 386 _raise
 // GOLDDETL 0x0060e1b3 61 _siglookup
-// GOLDDETL 0x0060e1f0 9 ___crtMessageBoxA
+// GOLDDETL 0x0060e1f0 137 ___crtMessageBoxA
 // GOLDDETL 0x0060e279 45 __itoa
 // GOLDDETL 0x0060e2a6 92 _xtoa
 // GOLDDETL 0x0060e310 16 _strcpy

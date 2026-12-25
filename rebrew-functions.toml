@@ -8507,7 +8507,6 @@ kind = "FUNCTION"
 ["GOLD.0x004011a0"]
 size = 34
 status = "RELOC"
-source = "naked"
 updated_by = "rehome"
 updated_at = "2026-11-28T00:42:38+00:00"
 file = "src/Develop/Units/vfs/vfs_low.c"
@@ -20602,7 +20601,6 @@ updated_by = "test"
 ["GOLD.0x0040cfd0"]
 size = 56
 status = "RELOC"
-source = "naked"
 updated_by = "rehome"
 updated_at = "2026-12-24T18:56:43+00:00"
 file = "src/Develop/DieGildeAddOn/game/ch_script_character_queries.c"
@@ -20986,7 +20984,6 @@ updated_by = "test"
 ["GOLD.0x0040d1e0"]
 size = 56
 status = "RELOC"
-source = "naked"
 updated_by = "rehome"
 updated_at = "2026-12-24T18:56:43+00:00"
 file = "src/Develop/DieGildeAddOn/game/ch_script_character_checks.c"
@@ -79585,7 +79582,6 @@ measured_at = "2026-12-24T22:14:48+00:00"
 ["GOLD.0x0044c5d0"]
 size = 60
 status = "RELOC"
-source = "naked"
 updated_by = "rehome"
 updated_at = "2026-12-24T19:37:03+00:00"
 file = "src/Develop/Units/d3/d3_FindCachedModel.c"
@@ -84100,7 +84096,6 @@ measured_at = "2026-12-24T20:27:30+00:00"
 ["GOLD.0x0044f5f0"]
 size = 37
 status = "EXACT"
-source = "naked"
 updated_by = "rehome"
 updated_at = "2026-12-06T09:04:15+00:00"
 file = "src/Develop/Units/d3/d3_AccumulateMeshCounts.c"
@@ -88179,7 +88174,6 @@ updated_by = "test"
 ["GOLD.0x00454500"]
 size = 72
 status = "EXACT"
-source = "naked"
 updated_by = "rehome"
 updated_at = "2026-11-27T23:09:20+00:00"
 file = "src/Develop/Units/d3/d3_SetIdentityMatrix4x4.c"
@@ -94317,7 +94311,6 @@ updated_by = "test"
 ["GOLD.0x0045ca10"]
 size = 62
 status = "RELOC"
-source = "naked"
 updated_by = "rehome"
 updated_at = "2026-12-06T09:04:16+00:00"
 file = "src/Develop/Units/d3/d3_UpdateObjectShadowMaps.c"
@@ -97193,7 +97186,6 @@ updated_by = "test"
 ["GOLD.0x0045f600"]
 size = 60
 status = "RELOC"
-source = "naked"
 updated_by = "rehome"
 updated_at = "2026-12-24T19:51:29+00:00"
 file = "src/Develop/Units/d3/ts_texture.c"
@@ -100637,7 +100629,6 @@ kind = "FUNCTION"
 ["GOLD.0x00461690"]
 size = 47
 status = "RELOC"
-source = "naked"
 updated_by = "rehome"
 updated_at = "2026-12-24T20:05:19+00:00"
 file = "src/Develop/Units/d3/ts_texture.c"
@@ -119803,7 +119794,6 @@ measured_at = "2026-12-24T22:14:49+00:00"
 ["GOLD.0x00475fe0"]
 size = 57
 status = "RELOC"
-source = "naked"
 updated_by = "rehome"
 updated_at = "2026-12-24T19:15:05+00:00"
 file = "src/Develop/Units/d2.v1/d2_GetFormWindow.c"
@@ -128656,7 +128646,6 @@ kind = "FUNCTION"
 ["GOLD.0x0047ce20"]
 size = 33
 status = "RELOC"
-source = "naked"
 updated_by = "rehome"
 updated_at = "2026-12-24T19:15:05+00:00"
 file = "src/Develop/Units/d2.v1/d2_ClearAnimationSlot.c"
@@ -157250,7 +157239,6 @@ measured_at = "2026-12-24T22:14:49+00:00"
 ["GOLD.0x004a8650"]
 size = 58
 status = "RELOC"
-source = "naked"
 updated_by = "rehome"
 updated_at = "2026-12-02T02:13:13+00:00"
 file = "src/Develop/DieGildeAddOn/game/gm_card_game_settlement.c"
@@ -162770,7 +162758,6 @@ kind = "FUNCTION"
 ["GOLD.0x004aca90"]
 size = 74
 status = "RELOC"
-source = "naked"
 updated_by = "rehome"
 updated_at = "2026-11-30T09:48:03+00:00"
 file = "src/Develop/DieGildeAddOn/game/gm_historical_table.c"
@@ -169755,7 +169742,6 @@ kind = "FUNCTION"
 ["GOLD.0x004b3ca0"]
 size = 165
 status = "RELOC"
-source = "naked"
 updated_by = "rehome"
 updated_at = "2026-12-24T18:20:28+00:00"
 file = "src/Develop/DieGildeAddOn/game/gm_AllocMissionJob.c"
@@ -190788,7 +190774,6 @@ measured_at = "2026-12-24T22:14:50+00:00"
 ["GOLD.0x004c60b0"]
 size = 56
 status = "RELOC"
-source = "naked"
 updated_by = "rehome"
 updated_at = "2026-12-24T19:25:55+00:00"
 file = "src/Develop/DieGildeAddOn/command/command.c"
@@ -198777,7 +198762,6 @@ measured_at = "2026-12-24T22:14:51+00:00"
 ["GOLD.0x004cd650"]
 size = 74
 status = "RELOC"
-source = "naked"
 updated_by = "rehome"
 updated_at = "2026-12-24T19:41:20+00:00"
 file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
@@ -199920,7 +199904,6 @@ measured_at = "2026-12-24T22:14:51+00:00"
 ["GOLD.0x004ce1b0"]
 size = 70
 status = "EXACT"
-source = "naked"
 updated_by = "rehome"
 updated_at = "2026-12-24T18:56:43+00:00"
 file = "src/Develop/DieGildeAddOn/game/gm_CalcEntityFlatDistance.c"
@@ -207643,7 +207626,6 @@ measured_at = "2026-12-24T20:27:35+00:00"
 ["GOLD.0x004d8c70"]
 size = 54
 status = "RELOC"
-source = "naked"
 updated_by = "rehome"
 updated_at = "2026-12-08T05:46:23+00:00"
 file = "src/Develop/Units/d2.v1/d2_AddPageCounterElement.c"
@@ -221202,7 +221184,6 @@ kind = "FUNCTION"
 ["GOLD.0x004ebf60"]
 size = 65
 status = "RELOC"
-source = "naked"
 updated_by = "rehome"
 updated_at = "2026-12-24T20:36:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
@@ -244359,25 +244340,36 @@ measured_at = "2026-12-24T22:14:52+00:00"
 
 ["GOLD.0x00503c60"]
 size = 540
-updated_by = "rehome"
-updated_at = "2026-10-24T13:58:46+00:00"
+updated_by = "test"
+updated_at = "2026-12-25T00:22:14+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
+name = "gm_KillSpieler"
+symbol = "_gm_KillSpieler"
+kind = "FUNCTION"
+status = "RELOC"
+similarity = 100.0
 
 ["GOLD.0x00503c60".verification]
-source_hash = "4ee107582c1e0c57765de9b4bd1fb201c1c9be255b68d44253afb340a6b6479b"
-reference_hash = "4b2eff3640d6c69143e41aba4fcd5010b75be010c8118e92119b7acff8c042ac"
-reference_size = "544"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+source_hash = "5d277ba3eb0346fdbeb45f4ad71829c2fd11adf8f3b3486230bd602300fe3379"
+reference_hash = "b5475158813f65815e6eeec4d9fad8a17716fe9f7ad830d05cd2e493d14b88cf"
+reference_size = "540"
+headers_hash = "2133220bcfdf2c412006ff598961a93d565d66c707c70bf1bc2553375b738d1d"
+compiler_hash = "834f622609dcb63a75aacb734e7e38526326f269e6ef12d3c3a798e880eaaa0d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x503c60"
 context_hash = ""
-defines = "[\"REBREW_GOLD\"]"
-input_hash = "15cff63a6c47f5b00e70578c149dafef3bfac34616f6704ce57460eabdd57dc8"
-writer = "verify"
-status = "STUB"
-measured_at = "2026-10-22T08:35:57+00:00"
+defines = "REBREW_GOLD"
+input_hash = "fa19bef5f4030f949f29f5afcf31f164cff974f2a6868e17fd2d17ad8348bcb2"
+aligned_pairs = 166
+target_instructions = 166
+candidate_instructions = 166
+hunks = 0
+similarity = 100.0
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-25T00:22:14+00:00"
 
 [["GOLD.0x00503c60".binding_history]]
 action = "retire"
@@ -244413,6 +244405,38 @@ measured_at = "2026-10-22T08:35:57+00:00"
 
 ["GOLD.0x00503c60".binding_history.replacement]
 
+
+[["GOLD.0x00503c60".binding_history]]
+action = "rebind"
+reason = "The 540 bytes at 0x503c60 are a function of their own: the row before ends at 0x503c60, five functions call it, and the body of spiel.c matches 540 of 540 bytes (issue 69)"
+changed_at = "2026-12-25T00:21:52.356635+00:00"
+counterpart_va = 0
+
+["GOLD.0x00503c60".binding_history.previous]
+size = 540
+
+["GOLD.0x00503c60".binding_history.previous.verification]
+source_hash = "4ee107582c1e0c57765de9b4bd1fb201c1c9be255b68d44253afb340a6b6479b"
+reference_hash = "4b2eff3640d6c69143e41aba4fcd5010b75be010c8118e92119b7acff8c042ac"
+reference_size = "544"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x503c60"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "15cff63a6c47f5b00e70578c149dafef3bfac34616f6704ce57460eabdd57dc8"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:35:57+00:00"
+
+["GOLD.0x00503c60".binding_history.replacement]
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
+name = "gm_KillSpieler"
+symbol = "_gm_KillSpieler"
+kind = "FUNCTION"
 ["GOLD.0x00503e80"]
 size = 81
 status = "RELOC"
@@ -254676,7 +254700,6 @@ measured_at = "2026-12-24T22:14:53+00:00"
 ["GOLD.0x005115e0"]
 size = 67
 status = "RELOC"
-source = "naked"
 updated_by = "rehome"
 updated_at = "2026-12-24T19:10:23+00:00"
 file = "src/Develop/Units/d3/d3_CollectFackelObjects.c"
@@ -254881,7 +254904,6 @@ kind = "FUNCTION"
 ["GOLD.0x005116e0"]
 size = 71
 status = "RELOC"
-source = "naked"
 updated_by = "rehome"
 updated_at = "2026-12-01T09:07:31+00:00"
 file = "src/Develop/Units/d3/d3_RebuildSceneQuadtreeAndLighting.c"
@@ -255234,7 +255256,6 @@ updated_by = "test"
 ["GOLD.0x00511870"]
 size = 70
 status = "RELOC"
-source = "naked"
 updated_by = "rehome"
 updated_at = "2026-12-21T08:08:58+00:00"
 file = "src/Develop/Units/d3/d3_RebuildSceneQuadtree.c"
@@ -255970,7 +255991,6 @@ updated_by = "test"
 ["GOLD.0x005127b0"]
 size = 61
 status = "RELOC"
-source = "naked"
 updated_by = "rehome"
 updated_at = "2026-12-24T19:15:05+00:00"
 file = "src/Develop/Units/d3/d3_InitGateNodeFlags.c"
@@ -258211,7 +258231,6 @@ updated_by = "test"
 ["GOLD.0x0051ad60"]
 size = 39
 status = "RELOC"
-source = "naked"
 updated_by = "rehome"
 updated_at = "2026-12-24T20:38:34+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
@@ -265258,7 +265277,6 @@ updated_by = "test"
 ["GOLD.0x005286a0"]
 size = 52
 status = "RELOC"
-source = "naked"
 updated_by = "test"
 updated_at = "2026-11-30T22:24:25+00:00"
 file = "src/Develop/Units/d3/d3_CollectWimpelNodes.c"
@@ -276518,7 +276536,6 @@ kind = "FUNCTION"
 ["GOLD.0x0053d6d0"]
 size = 60
 status = "RELOC"
-source = "naked"
 updated_by = "rehome"
 updated_at = "2026-12-06T14:55:33+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_RunNone.c"
@@ -288179,7 +288196,6 @@ kind = "FUNCTION"
 ["GOLD.0x00552290"]
 size = 71
 status = "RELOC"
-source = "naked"
 updated_by = "rehome"
 updated_at = "2026-12-06T08:58:11+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_ScheduleActionFromCurrentTime.c"
@@ -289964,7 +289980,6 @@ updated_by = "test"
 ["GOLD.0x00555410"]
 size = 67
 status = "RELOC"
-source = "naked"
 updated_by = "rehome"
 updated_at = "2026-12-24T18:56:43+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_CollectTransporterDummies.c"
@@ -290907,7 +290922,6 @@ updated_by = "test"
 ["GOLD.0x00557d80"]
 size = 54
 status = "RELOC"
-source = "naked"
 updated_by = "rehome"
 updated_at = "2026-12-24T18:56:43+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_StartLagerErweitern.c"
@@ -297950,7 +297964,6 @@ measured_at = "2026-12-24T20:27:38+00:00"
 ["GOLD.0x0056b9f0"]
 size = 44
 status = "EXACT"
-source = "naked"
 updated_by = "test"
 updated_at = "2026-11-30T22:23:57+00:00"
 file = "src/Develop/Units/d3/d3_CollectObjectCallback.c"
@@ -303696,7 +303709,6 @@ measured_at = "2026-12-24T20:27:39+00:00"
 ["GOLD.0x00575900"]
 size = 196
 status = "RELOC"
-source = "naked"
 updated_by = "rehome"
 updated_at = "2026-12-24T19:15:05+00:00"
 file = "src/Develop/Units/d2.v1/d2_IsPrivilegeMessageEnabled.c"
@@ -331799,7 +331811,6 @@ measured_at = "2026-12-24T22:14:56+00:00"
 ["GOLD.0x005a9ae0"]
 size = 69
 status = "RELOC"
-source = "naked"
 updated_by = "test"
 updated_at = "2026-12-17T03:58:34+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_NotifyFriedhof12.c"
@@ -331941,7 +331952,6 @@ kind = "FUNCTION"
 ["GOLD.0x005a9b30"]
 size = 69
 status = "RELOC"
-source = "naked"
 updated_by = "test"
 updated_at = "2026-12-17T03:58:47+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_NotifyFriedhof13.c"
@@ -357072,26 +357082,13 @@ changed_at = "2026-12-23T21:10:02.302402+00:00"
 updated_by = "test"
 
 ["GOLD.0x005dd530"]
-size = 4224
-updated_by = "rehome"
-updated_at = "2026-10-24T13:58:54+00:00"
-
-["GOLD.0x005dd530".verification]
-source_hash = "c0f740e91cc36cce535d26fced2bc1dab98f823f6130764d70a624de9b11d21d"
-reference_hash = "2bf4bceb8d9f9527b1181804ee102e7aaa51665665efcaa4e8a9bdd8d22f756d"
-reference_size = "4224"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
-module = "GOLD"
-va = "0x5dd530"
-context_hash = ""
-defines = "[\"REBREW_GOLD\"]"
-input_hash = "4802a213dc6984bff8fc601ea1b736ebc066f6360b9df28760f5a25e1f905af4"
-writer = "verify"
-status = "STUB"
-measured_at = "2026-10-22T08:36:01+00:00"
+size = 4208
+updated_by = "match"
+updated_at = "2026-12-25T00:34:48+00:00"
+file = "src/library_dinput.h"
+symbol = "dinput_sections_005dd530"
+name = "dinput_sections_005dd530"
+kind = "LIBRARY"
 
 [["GOLD.0x005dd530".binding_history]]
 action = "retire"
@@ -357127,6 +357124,52 @@ measured_at = "2026-10-22T08:36:01+00:00"
 
 ["GOLD.0x005dd530".binding_history.replacement]
 
+
+[["GOLD.0x005dd530".binding_history]]
+action = "rebind"
+reason = "The bytes equal the archive body outside relocations"
+changed_at = "2026-12-25T00:34:45.304407+00:00"
+counterpart_va = 0
+
+["GOLD.0x005dd530".binding_history.previous]
+size = 4208
+
+["GOLD.0x005dd530".binding_history.previous.verification]
+source_hash = "c0f740e91cc36cce535d26fced2bc1dab98f823f6130764d70a624de9b11d21d"
+reference_hash = "2bf4bceb8d9f9527b1181804ee102e7aaa51665665efcaa4e8a9bdd8d22f756d"
+reference_size = "4224"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x5dd530"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "4802a213dc6984bff8fc601ea1b736ebc066f6360b9df28760f5a25e1f905af4"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:36:01+00:00"
+
+["GOLD.0x005dd530".binding_history.replacement]
+file = "src/library_dinput.h"
+symbol = "dinput_sections_005dd530"
+name = "dinput_sections_005dd530"
+kind = "LIBRARY"
+
+[["GOLD.0x005dd530".library_sections]]
+offset = 0
+size = 4096
+object = "msvc-6.0-sp5-pp_dinput_stock.lib:obj\\i386\\dilib2.obj"
+section = 4
+name = ".text"
+
+[["GOLD.0x005dd530".library_sections]]
+offset = 4096
+size = 112
+object = "msvc-6.0-sp5-pp_dinput_stock.lib:obj\\i386\\dilib1.obj"
+section = 4
+name = ".text"
 ["GOLD.0x005de5a0"]
 file = "src/library_dinput.h"
 symbol = "DirectInputCreateA"
@@ -359144,9 +359187,9 @@ name = "time"
 kind = "LIBRARY"
 
 ["GOLD.0x005df0f0"]
-size = 5
+size = 16
 updated_by = "match"
-updated_at = "2026-12-22T12:46:02+00:00"
+updated_at = "2026-12-25T00:34:11+00:00"
 file = "src/library_libc.h"
 symbol = "libc_sections_005df0f0"
 name = "libc_sections_005df0f0"
@@ -359186,6 +359229,8 @@ measured_at = "2026-10-22T08:36:01+00:00"
 
 ["GOLD.0x005df0f0".binding_history.replacement]
 
+
+
 [["GOLD.0x005df0f0".binding_history]]
 action = "rebind"
 reason = "Whole archive code sections tile this extent, equal outside their relocations"
@@ -359218,13 +359263,43 @@ symbol = "libc_sections_005df0f0"
 name = "libc_sections_005df0f0"
 kind = "LIBRARY"
 
+
+
+[["GOLD.0x005df0f0".binding_history]]
+action = "retire"
+reason = "The library row stopped before the end of its archive section; adopted again at full length"
+changed_at = "2026-12-25T00:32:56.753719+00:00"
+counterpart_va = 0
+
+["GOLD.0x005df0f0".binding_history.previous]
+size = 16
+file = "src/library_libc.h"
+symbol = "libc_sections_005df0f0"
+name = "libc_sections_005df0f0"
+kind = "LIBRARY"
+
+["GOLD.0x005df0f0".binding_history.replacement]
+
+[["GOLD.0x005df0f0".binding_history]]
+action = "rebind"
+reason = "The bytes equal the archive body outside relocations"
+changed_at = "2026-12-25T00:34:09.629593+00:00"
+counterpart_va = 0
+
+["GOLD.0x005df0f0".binding_history.previous]
+size = 16
+
+["GOLD.0x005df0f0".binding_history.replacement]
+file = "src/library_libc.h"
+symbol = "libc_sections_005df0f0"
+name = "libc_sections_005df0f0"
+kind = "LIBRARY"
 [["GOLD.0x005df0f0".library_sections]]
 offset = 0
-size = 5
+size = 16
 object = "msvc-6.0-sp5-pp_libc_stock.lib:build\\intel\\st_obj\\strchr.obj"
 section = 1
 name = ".text"
-
 ["GOLD.0x005df100"]
 size = 6
 updated_by = "rehome"
@@ -534161,9 +534236,9 @@ kind = "LIBRARY"
 symbol = "_time"
 
 ["GOLDDE.0x005defa0"]
-size = 5
+size = 16
 updated_by = "match"
-updated_at = "2026-12-22T12:46:13+00:00"
+updated_at = "2026-12-25T00:34:20+00:00"
 file = "src/library_libc.h"
 symbol = "libc_sections_005defa0"
 name = "libc_sections_005defa0"
@@ -534171,11 +534246,39 @@ kind = "LIBRARY"
 
 [["GOLDDE.0x005defa0".library_sections]]
 offset = 0
-size = 5
+size = 16
 object = "msvc-6.0-sp5-pp_libc_stock.lib:build\\intel\\st_obj\\strchr.obj"
 section = 1
 name = ".text"
+[["GOLDDE.0x005defa0".binding_history]]
+action = "retire"
+reason = "The library row stopped before the end of its archive section; adopted again at full length"
+changed_at = "2026-12-25T00:33:05.230782+00:00"
+counterpart_va = 0
 
+["GOLDDE.0x005defa0".binding_history.previous]
+size = 16
+file = "src/library_libc.h"
+symbol = "libc_sections_005defa0"
+name = "libc_sections_005defa0"
+kind = "LIBRARY"
+
+["GOLDDE.0x005defa0".binding_history.replacement]
+
+[["GOLDDE.0x005defa0".binding_history]]
+action = "rebind"
+reason = "The bytes equal the archive body outside relocations"
+changed_at = "2026-12-25T00:34:18.124914+00:00"
+counterpart_va = 0
+
+["GOLDDE.0x005defa0".binding_history.previous]
+size = 16
+
+["GOLDDE.0x005defa0".binding_history.replacement]
+file = "src/library_libc.h"
+symbol = "libc_sections_005defa0"
+name = "libc_sections_005defa0"
+kind = "LIBRARY"
 ["GOLDDE.0x005defb0"]
 size = 6
 updated_by = "match"
@@ -703721,9 +703824,9 @@ name = "OnLostDevice_CD3DXSprite_UAGJXZ"
 kind = "LIBRARY"
 
 ["GOLDDETL.0x005da40d"]
-size = 24
+size = 73
 updated_by = "match"
-updated_at = "2026-12-19T03:31:06+00:00"
+updated_at = "2026-12-25T00:33:41+00:00"
 file = "src/library_d3dx8.h"
 symbol = "d3dx8_sections_005da40d"
 name = "d3dx8_sections_005da40d"
@@ -703744,6 +703847,37 @@ symbol = "d3dx8_sections_005da40d"
 name = "d3dx8_sections_005da40d"
 kind = "LIBRARY"
 
+
+
+[["GOLDDETL.0x005da40d".binding_history]]
+action = "retire"
+reason = "The library row stopped before the end of its archive section; adopted again at full length"
+changed_at = "2026-12-25T00:32:28.287441+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005da40d".binding_history.previous]
+size = 73
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005da40d"
+name = "d3dx8_sections_005da40d"
+kind = "LIBRARY"
+
+["GOLDDETL.0x005da40d".binding_history.replacement]
+
+[["GOLDDETL.0x005da40d".binding_history]]
+action = "rebind"
+reason = "The bytes equal the archive body outside relocations"
+changed_at = "2026-12-25T00:33:39.328729+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005da40d".binding_history.previous]
+size = 73
+
+["GOLDDETL.0x005da40d".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005da40d"
+name = "d3dx8_sections_005da40d"
+kind = "LIBRARY"
 [["GOLDDETL.0x005da40d".library_sections]]
 offset = 0
 size = 5
@@ -703753,11 +703887,10 @@ name = ".text"
 
 [["GOLDDETL.0x005da40d".library_sections]]
 offset = 5
-size = 19
+size = 68
 object = "d3dx8.lib:obj\\i386\\cd3dxfont.obj"
 section = 34
 name = ".text"
-
 ["GOLDDETL.0x005da456"]
 size = 24
 updated_by = "match"
@@ -704499,9 +704632,9 @@ name = "mmx_BoxFilter2D_A8R8G8B8_YAJPAI0IIII_Z"
 kind = "LIBRARY"
 
 ["GOLDDETL.0x005de710"]
-size = 44
+size = 56
 updated_by = "match"
-updated_at = "2026-12-19T03:31:39+00:00"
+updated_at = "2026-12-25T00:33:54+00:00"
 file = "src/library_d3dx8.h"
 symbol = "d3dx8_sections_005de710"
 name = "d3dx8_sections_005de710"
@@ -704522,13 +704655,43 @@ symbol = "d3dx8_sections_005de710"
 name = "d3dx8_sections_005de710"
 kind = "LIBRARY"
 
+
+
+[["GOLDDETL.0x005de710".binding_history]]
+action = "retire"
+reason = "The library row stopped before the end of its archive section; adopted again at full length"
+changed_at = "2026-12-25T00:32:39.183420+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005de710".binding_history.previous]
+size = 56
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005de710"
+name = "d3dx8_sections_005de710"
+kind = "LIBRARY"
+
+["GOLDDETL.0x005de710".binding_history.replacement]
+
+[["GOLDDETL.0x005de710".binding_history]]
+action = "rebind"
+reason = "The bytes equal the archive body outside relocations"
+changed_at = "2026-12-25T00:33:51.936045+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005de710".binding_history.previous]
+size = 56
+
+["GOLDDETL.0x005de710".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005de710"
+name = "d3dx8_sections_005de710"
+kind = "LIBRARY"
 [["GOLDDETL.0x005de710".library_sections]]
 offset = 0
-size = 44
+size = 56
 object = "d3dx8.lib:obj\\i386\\cd3dxblt.obj"
 section = 47
 name = ".text"
-
 ["GOLDDETL.0x005de748"]
 size = 47
 updated_by = "match"
@@ -710781,9 +710944,9 @@ name = "png_get_uint_32_D3DX_YAKPAE_Z"
 kind = "LIBRARY"
 
 ["GOLDDETL.0x005f890e"]
-size = 19
+size = 26
 updated_by = "fix-sizes"
-updated_at = "2026-12-07T00:06:43+00:00"
+updated_at = "2026-12-25T00:30:59+00:00"
 file = "src/library_d3dx8.h"
 symbol = "?png_crc_read@D3DX@@YAXPAUpng_struct_def@1@PAEI@Z"
 name = "png_crc_read_D3DX_YAXPAUpng_struct_def_1_PAEI_Z"
@@ -710976,9 +711139,9 @@ name = "sse2_SinCos4_YAXQBMQAM1_Z"
 kind = "LIBRARY"
 
 ["GOLDDETL.0x005fa140"]
-size = 16
+size = 88
 updated_by = "match"
-updated_at = "2026-12-19T03:33:22+00:00"
+updated_at = "2026-12-25T00:34:03+00:00"
 file = "src/library_d3dx8.h"
 symbol = "d3dx8_sections_005fa140"
 name = "d3dx8_sections_005fa140"
@@ -710999,13 +711162,43 @@ symbol = "d3dx8_sections_005fa140"
 name = "d3dx8_sections_005fa140"
 kind = "LIBRARY"
 
+
+
+[["GOLDDETL.0x005fa140".binding_history]]
+action = "retire"
+reason = "The library row stopped before the end of its archive section; adopted again at full length"
+changed_at = "2026-12-25T00:32:48.269293+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005fa140".binding_history.previous]
+size = 88
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005fa140"
+name = "d3dx8_sections_005fa140"
+kind = "LIBRARY"
+
+["GOLDDETL.0x005fa140".binding_history.replacement]
+
+[["GOLDDETL.0x005fa140".binding_history]]
+action = "rebind"
+reason = "The bytes equal the archive body outside relocations"
+changed_at = "2026-12-25T00:34:00.907048+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005fa140".binding_history.previous]
+size = 88
+
+["GOLDDETL.0x005fa140".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005fa140"
+name = "d3dx8_sections_005fa140"
+kind = "LIBRARY"
 [["GOLDDETL.0x005fa140".library_sections]]
 offset = 0
-size = 16
+size = 88
 object = "d3dx8.lib:.\\Release\\math.obj"
 section = 2
 name = ".text"
-
 ["GOLDDETL.0x005fa200"]
 size = 256
 updated_by = "match"
@@ -713242,9 +713435,9 @@ name = "bsearch"
 kind = "LIBRARY"
 
 ["GOLDDETL.0x0060760f"]
-size = 8
+size = 111
 updated_by = "fix-sizes"
-updated_at = "2026-12-07T00:35:03+00:00"
+updated_at = "2026-12-25T00:31:09+00:00"
 file = "src/library_libcmt.h"
 symbol = "_toupper"
 name = "toupper"
@@ -714954,9 +715147,9 @@ name = "memset"
 kind = "LIBRARY"
 
 ["GOLDDETL.0x0060c548"]
-size = 31
+size = 72
 updated_by = "fix-sizes"
-updated_at = "2026-12-07T00:36:58+00:00"
+updated_at = "2026-12-25T00:33:12+00:00"
 file = "src/library_libcmt.h"
 symbol = "___sbh_heap_init"
 name = "__sbh_heap_init"
@@ -715332,9 +715525,9 @@ name = "siglookup"
 kind = "LIBRARY"
 
 ["GOLDDETL.0x0060e1f0"]
-size = 9
+size = 137
 updated_by = "fix-sizes"
-updated_at = "2026-12-07T00:38:53+00:00"
+updated_at = "2026-12-25T00:31:18+00:00"
 file = "src/library_libcmt.h"
 symbol = "___crtMessageBoxA"
 name = "__crtMessageBoxA"
@@ -974000,7 +974193,6 @@ kind = "LIBRARY"
 
 ["GOLDTL.0x00605233"]
 size = 134
-source = "naked"
 updated_by = "rehome"
 updated_at = "2026-11-21T15:10:14+00:00"
 file = "src/library_d3dx8.h"
@@ -1378164,3 +1378356,794 @@ similarity = 100.0
 writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-24T21:44:55+00:00"
+
+["GOLDTL.0x005ec66e"]
+size = 38
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005ec66e"
+name = "d3dx8_sections_005ec66e"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-25T00:20:13+00:00"
+
+[["GOLDTL.0x005ec66e".library_sections]]
+offset = 0
+size = 32
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 250
+name = ".text"
+
+[["GOLDTL.0x005ec66e".library_sections]]
+offset = 32
+size = 6
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 12
+name = ".text"
+
+["GOLDTL.0x005eb10e"]
+size = 3
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005eb10e"
+name = "d3dx8_sections_005eb10e"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-25T00:20:26+00:00"
+
+[["GOLDTL.0x005eb10e".library_sections]]
+offset = 0
+size = 3
+object = "d3dx8.lib:obj\\i386\\btri.obj"
+section = 8
+name = ".text"
+
+["GOLDTL.0x005eb16e"]
+size = 12
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005eb16e"
+name = "d3dx8_sections_005eb16e"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-25T00:20:36+00:00"
+
+[["GOLDTL.0x005eb16e".library_sections]]
+offset = 0
+size = 3
+object = "d3dx8.lib:obj\\i386\\btri.obj"
+section = 8
+name = ".text"
+
+[["GOLDTL.0x005eb16e".library_sections]]
+offset = 3
+size = 3
+object = "d3dx8.lib:obj\\i386\\btri.obj"
+section = 10
+name = ".text"
+
+[["GOLDTL.0x005eb16e".library_sections]]
+offset = 6
+size = 3
+object = "d3dx8.lib:obj\\i386\\btri.obj"
+section = 14
+name = ".text"
+
+[["GOLDTL.0x005eb16e".library_sections]]
+offset = 9
+size = 3
+object = "d3dx8.lib:obj\\i386\\cd3dxassembler.obj"
+section = 13
+name = ".text"
+
+["GOLDDETL.0x005cb56d"]
+size = 6
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cb56d"
+name = "d3dx8_sections_005cb56d"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-25T00:24:18+00:00"
+
+[["GOLDDETL.0x005cb56d".library_sections]]
+offset = 0
+size = 6
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 12
+name = ".text"
+
+["GOLDDETL.0x005cc382"]
+size = 6
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cc382"
+name = "d3dx8_sections_005cc382"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-25T00:24:27+00:00"
+
+[["GOLDDETL.0x005cc382".library_sections]]
+offset = 0
+size = 6
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 12
+name = ".text"
+
+["GOLDDETL.0x005cc84b"]
+size = 6
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cc84b"
+name = "d3dx8_sections_005cc84b"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-25T00:24:36+00:00"
+
+[["GOLDDETL.0x005cc84b".library_sections]]
+offset = 0
+size = 6
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 12
+name = ".text"
+
+["GOLDDETL.0x005ccb29"]
+size = 6
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005ccb29"
+name = "d3dx8_sections_005ccb29"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-25T00:24:44+00:00"
+
+[["GOLDDETL.0x005ccb29".library_sections]]
+offset = 0
+size = 6
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 12
+name = ".text"
+
+["GOLDDETL.0x005ccc50"]
+size = 6
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005ccc50"
+name = "d3dx8_sections_005ccc50"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-25T00:24:53+00:00"
+
+[["GOLDDETL.0x005ccc50".library_sections]]
+offset = 0
+size = 6
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 12
+name = ".text"
+
+["GOLDDETL.0x005cd156"]
+size = 6
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cd156"
+name = "d3dx8_sections_005cd156"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-25T00:25:02+00:00"
+
+[["GOLDDETL.0x005cd156".library_sections]]
+offset = 0
+size = 6
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 12
+name = ".text"
+
+["GOLDDETL.0x005cd3b1"]
+size = 6
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cd3b1"
+name = "d3dx8_sections_005cd3b1"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-25T00:25:10+00:00"
+
+[["GOLDDETL.0x005cd3b1".library_sections]]
+offset = 0
+size = 6
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 12
+name = ".text"
+
+["GOLDDETL.0x005cd46b"]
+size = 6
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cd46b"
+name = "d3dx8_sections_005cd46b"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-25T00:25:18+00:00"
+
+[["GOLDDETL.0x005cd46b".library_sections]]
+offset = 0
+size = 6
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 12
+name = ".text"
+
+["GOLDDETL.0x005cd4ef"]
+size = 6
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cd4ef"
+name = "d3dx8_sections_005cd4ef"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-25T00:25:28+00:00"
+
+[["GOLDDETL.0x005cd4ef".library_sections]]
+offset = 0
+size = 6
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 12
+name = ".text"
+
+["GOLDDETL.0x005cd5b4"]
+size = 6
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cd5b4"
+name = "d3dx8_sections_005cd5b4"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-25T00:25:40+00:00"
+
+[["GOLDDETL.0x005cd5b4".library_sections]]
+offset = 0
+size = 6
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 12
+name = ".text"
+
+["GOLDDETL.0x005cd7f6"]
+size = 6
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cd7f6"
+name = "d3dx8_sections_005cd7f6"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-25T00:25:49+00:00"
+
+[["GOLDDETL.0x005cd7f6".library_sections]]
+offset = 0
+size = 6
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 12
+name = ".text"
+
+["GOLDDETL.0x005cd9a7"]
+size = 6
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cd9a7"
+name = "d3dx8_sections_005cd9a7"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-25T00:25:59+00:00"
+
+[["GOLDDETL.0x005cd9a7".library_sections]]
+offset = 0
+size = 6
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 12
+name = ".text"
+
+["GOLDDETL.0x005cda5c"]
+size = 6
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cda5c"
+name = "d3dx8_sections_005cda5c"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-25T00:26:09+00:00"
+
+[["GOLDDETL.0x005cda5c".library_sections]]
+offset = 0
+size = 6
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 12
+name = ".text"
+
+["GOLDDETL.0x005d44ed"]
+size = 10
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005d44ed"
+name = "d3dx8_sections_005d44ed"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-25T00:26:17+00:00"
+
+[["GOLDDETL.0x005d44ed".library_sections]]
+offset = 0
+size = 10
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 442
+name = ".text"
+
+["GOLDDETL.0x005d5b36"]
+size = 1778
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005d5b36"
+name = "d3dx8_sections_005d5b36"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-25T00:26:26+00:00"
+
+[["GOLDDETL.0x005d5b36".library_sections]]
+offset = 0
+size = 628
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 804
+name = ".text"
+
+[["GOLDDETL.0x005d5b36".library_sections]]
+offset = 628
+size = 1150
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 808
+name = ".text"
+
+["GOLDDETL.0x005d704d"]
+size = 457
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005d704d"
+name = "d3dx8_sections_005d704d"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-25T00:26:34+00:00"
+
+[["GOLDDETL.0x005d704d".library_sections]]
+offset = 0
+size = 457
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 794
+name = ".text"
+
+["GOLDDETL.0x005d8512"]
+size = 418
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005d8512"
+name = "d3dx8_sections_005d8512"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-25T00:26:42+00:00"
+
+[["GOLDDETL.0x005d8512".library_sections]]
+offset = 0
+size = 418
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 1193
+name = ".text"
+
+["GOLDDETL.0x005e13c0"]
+size = 6
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005e13c0"
+name = "d3dx8_sections_005e13c0"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-25T00:26:54+00:00"
+
+[["GOLDDETL.0x005e13c0".library_sections]]
+offset = 0
+size = 6
+object = "d3dx8.lib:obj\\i386\\cd3dxlock.obj"
+section = 7
+name = ".text"
+
+["GOLDDETL.0x005e13dc"]
+size = 5
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005e13dc"
+name = "d3dx8_sections_005e13dc"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-25T00:27:02+00:00"
+
+[["GOLDDETL.0x005e13dc".library_sections]]
+offset = 0
+size = 5
+object = "d3dx8.lib:obj\\i386\\cd3dxbuffer.obj"
+section = 52
+name = ".text"
+
+["GOLDDETL.0x005e17f4"]
+size = 5
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005e17f4"
+name = "d3dx8_sections_005e17f4"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-25T00:27:10+00:00"
+
+[["GOLDDETL.0x005e17f4".library_sections]]
+offset = 0
+size = 5
+object = "d3dx8.lib:obj\\i386\\cd3dxbuffer.obj"
+section = 52
+name = ".text"
+
+["GOLDDETL.0x005e664f"]
+size = 5
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005e664f"
+name = "d3dx8_sections_005e664f"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-25T00:27:19+00:00"
+
+[["GOLDDETL.0x005e664f".library_sections]]
+offset = 0
+size = 5
+object = "d3dx8.lib:obj\\i386\\cd3dxbuffer.obj"
+section = 52
+name = ".text"
+
+["GOLDDETL.0x005e838d"]
+size = 5
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005e838d"
+name = "d3dx8_sections_005e838d"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-25T00:27:27+00:00"
+
+[["GOLDDETL.0x005e838d".library_sections]]
+offset = 0
+size = 5
+object = "d3dx8.lib:obj\\i386\\cd3dxbuffer.obj"
+section = 52
+name = ".text"
+
+["GOLDDETL.0x005e9f99"]
+size = 78
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005e9f99"
+name = "d3dx8_sections_005e9f99"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-25T00:27:35+00:00"
+
+[["GOLDDETL.0x005e9f99".library_sections]]
+offset = 0
+size = 29
+object = "d3dx8.lib:obj\\i386\\cd3dximage.obj"
+section = 20
+name = ".text"
+
+[["GOLDDETL.0x005e9f99".library_sections]]
+offset = 29
+size = 49
+object = "d3dx8.lib:obj\\i386\\jerror.obj"
+section = 127
+name = ".text"
+
+["GOLDDETL.0x005ec5e6"]
+size = 5
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005ec5e6"
+name = "d3dx8_sections_005ec5e6"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-25T00:27:44+00:00"
+
+[["GOLDDETL.0x005ec5e6".library_sections]]
+offset = 0
+size = 5
+object = "d3dx8.lib:obj\\i386\\cd3dxbuffer.obj"
+section = 52
+name = ".text"
+
+["GOLDDETL.0x005fae0e"]
+size = 5
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005fae0e"
+name = "d3dx8_sections_005fae0e"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-25T00:27:56+00:00"
+
+[["GOLDDETL.0x005fae0e".library_sections]]
+offset = 0
+size = 5
+object = "d3dx8.lib:obj\\i386\\jmemnobs.obj"
+section = 10
+name = ".text"
+
+["GOLDDETL.0x005fae27"]
+size = 4
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005fae27"
+name = "d3dx8_sections_005fae27"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-25T00:28:04+00:00"
+
+[["GOLDDETL.0x005fae27".library_sections]]
+offset = 0
+size = 3
+object = "d3dx8.lib:obj\\i386\\cvalue.obj"
+section = 12
+name = ".text"
+
+[["GOLDDETL.0x005fae27".library_sections]]
+offset = 3
+size = 1
+object = "d3dx8.lib:obj\\i386\\cd3dxcodec.obj"
+section = 29
+name = ".text"
+
+["GOLDDETL.0x00604520"]
+size = 493
+file = "src/library_dinput8.h"
+symbol = "dinput8_sections_00604520"
+name = "dinput8_sections_00604520"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-25T00:28:12+00:00"
+
+[["GOLDDETL.0x00604520".library_sections]]
+offset = 0
+size = 493
+object = "dinput8.lib:obj\\i386\\dilib2.obj"
+section = 4
+name = ".text"
+
+["GOLDDETL.0x006055c7"]
+size = 23
+file = "src/library_libcmt.h"
+symbol = "libcmt_sections_006055c7"
+name = "libcmt_sections_006055c7"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-25T00:28:21+00:00"
+
+[["GOLDDETL.0x006055c7".library_sections]]
+offset = 0
+size = 23
+object = "msvc-6.0-sp5-pp_libcmt_stock.lib:..\\build\\intel\\mt_obj\\fpinit.obj"
+section = 3
+name = ".text"
+
+["GOLDDETL.0x00608706"]
+size = 14
+file = "src/library_libcmt.h"
+symbol = "libcmt_sections_00608706"
+name = "libcmt_sections_00608706"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-25T00:28:30+00:00"
+
+[["GOLDDETL.0x00608706".library_sections]]
+offset = 0
+size = 7
+object = "msvc-6.0-sp5-pp_libcmt_stock.lib:build\\intel\\mt_obj\\trnsctrl.obj"
+section = 2
+name = ".text"
+
+[["GOLDDETL.0x00608706".library_sections]]
+offset = 7
+size = 7
+object = "msvc-6.0-sp5-pp_libcmt_stock.lib:build\\intel\\mt_obj\\trnsctrl.obj"
+section = 3
+name = ".text"
+
+["GOLDDETL.0x00608c7d"]
+size = 43
+file = "src/library_libcmt.h"
+symbol = "libcmt_sections_00608c7d"
+name = "libcmt_sections_00608c7d"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-25T00:28:40+00:00"
+
+[["GOLDDETL.0x00608c7d".library_sections]]
+offset = 0
+size = 43
+object = "msvc-6.0-sp5-pp_libcmt_stock.lib:build\\intel\\mt_obj\\mbsdup.obj"
+section = 1
+name = ".text"
+
+["GOLDDETL.0x00609cdb"]
+size = 129
+file = "src/library_libcmt.h"
+symbol = "libcmt_sections_00609cdb"
+name = "libcmt_sections_00609cdb"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-25T00:28:48+00:00"
+
+[["GOLDDETL.0x00609cdb".library_sections]]
+offset = 0
+size = 129
+object = "msvc-6.0-sp5-pp_libcmt_stock.lib:build\\intel\\mt_obj\\closeall.obj"
+section = 1
+name = ".text"
+
+["GOLDDETL.0x0060d75c"]
+size = 8
+file = "src/library_libcmt.h"
+symbol = "libcmt_sections_0060d75c"
+name = "libcmt_sections_0060d75c"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-25T00:28:57+00:00"
+
+[["GOLDDETL.0x0060d75c".library_sections]]
+offset = 0
+size = 8
+object = "msvc-6.0-sp5-pp_libcmt_stock.lib:build\\intel\\mt_obj\\exsup3.obj"
+section = 1
+name = ".text"
+
+["GOLDDETL.0x006141e9"]
+size = 32
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_006141e9"
+name = "d3dx8_sections_006141e9"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-25T00:29:08+00:00"
+
+[["GOLDDETL.0x006141e9".library_sections]]
+offset = 0
+size = 30
+object = "d3dx8.lib:obj\\i386\\cd3dxblt.obj"
+section = 93
+name = ".text$x"
+
+[["GOLDDETL.0x006141e9".library_sections]]
+offset = 30
+size = 2
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 290
+name = ".text$x"
+
+["GOLD.0x005de6c1"]
+size = 185
+file = "src/library_libc.h"
+symbol = "libc_sections_005de6c1"
+name = "libc_sections_005de6c1"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-25T00:29:17+00:00"
+
+[["GOLD.0x005de6c1".library_sections]]
+offset = 0
+size = 165
+object = "msvc-6.0-sp5-pp_libc_stock.lib:build\\intel\\st_obj\\_file.obj"
+section = 5
+name = ".text"
+
+[["GOLD.0x005de6c1".library_sections]]
+offset = 165
+size = 20
+object = "msvc-6.0-sp5-pp_libc_stock.lib:build\\intel\\st_obj\\_file.obj"
+section = 7
+name = ".text"
+
+["GOLD.0x005e7778"]
+size = 8
+file = "src/library_libc.h"
+symbol = "libc_sections_005e7778"
+name = "libc_sections_005e7778"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-25T00:29:29+00:00"
+
+[["GOLD.0x005e7778".library_sections]]
+offset = 0
+size = 8
+object = "msvc-6.0-sp5-pp_libc_stock.lib:build\\intel\\st_obj\\exsup3.obj"
+section = 1
+name = ".text"
+
+["GOLD.0x005e9700"]
+size = 3
+file = "src/library_libc.h"
+symbol = "libc_sections_005e9700"
+name = "libc_sections_005e9700"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-25T00:29:38+00:00"
+
+[["GOLD.0x005e9700".library_sections]]
+offset = 0
+size = 3
+object = "msvc-6.0-sp5-pp_libc_stock.lib:..\\build\\intel\\st_obj\\filter_simd.obj"
+section = 58
+name = ".text"
+
+["GOLDDE.0x005dd3e0"]
+size = 4208
+file = "src/library_dinput.h"
+symbol = "dinput_sections_005dd3e0"
+name = "dinput_sections_005dd3e0"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-25T00:29:47+00:00"
+
+[["GOLDDE.0x005dd3e0".library_sections]]
+offset = 0
+size = 4096
+object = "msvc-6.0-sp5-pp_dinput_stock.lib:obj\\i386\\dilib2.obj"
+section = 4
+name = ".text"
+
+[["GOLDDE.0x005dd3e0".library_sections]]
+offset = 4096
+size = 112
+object = "msvc-6.0-sp5-pp_dinput_stock.lib:obj\\i386\\dilib1.obj"
+section = 4
+name = ".text"
+
+["GOLDDE.0x005e7628"]
+size = 8
+file = "src/library_libc.h"
+symbol = "libc_sections_005e7628"
+name = "libc_sections_005e7628"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-25T00:29:59+00:00"
+
+[["GOLDDE.0x005e7628".library_sections]]
+offset = 0
+size = 8
+object = "msvc-6.0-sp5-pp_libc_stock.lib:build\\intel\\st_obj\\exsup3.obj"
+section = 1
+name = ".text"
+
+["GOLDDE.0x005e95b0"]
+size = 3
+file = "src/library_libc.h"
+symbol = "libc_sections_005e95b0"
+name = "libc_sections_005e95b0"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-25T00:30:08+00:00"
+
+[["GOLDDE.0x005e95b0".library_sections]]
+offset = 0
+size = 3
+object = "msvc-6.0-sp5-pp_libc_stock.lib:..\\build\\intel\\st_obj\\filter_simd.obj"
+section = 58
+name = ".text"
+
+["GOLDDETL.0x00608a8e"]
+size = 19
+updated_by = "rehome"
+updated_at = "2026-12-25T00:34:26+00:00"
+file = "src/library_libcmt.h"
+symbol = "__NLG_Notify"
+name = "_NLG_Notify"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x00608a8e".binding_history]]
+action = "rebind"
+reason = "exsup.obj of the C runtime: whole-section match, same place as in the other clients"
+changed_at = "2026-12-25T00:34:26.963590+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x00608a8e".binding_history.previous]
+size = 19
+
+["GOLDDETL.0x00608a8e".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "__NLG_Notify"
+name = "_NLG_Notify"
+kind = "LIBRARY"
+
+["GOLDDETL.0x00608aa1"]
+size = 5
+file = "src/library_libcmt.h"
+symbol = "__NLG_Dispatch"
+name = "_NLG_Dispatch"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-25T00:34:33+00:00"
+
+["GOLD.0x005e76a8"]
+size = 34
+file = "src/library_libc.h"
+symbol = "__unwind_handler"
+name = "_unwind_handler"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-25T00:34:38+00:00"

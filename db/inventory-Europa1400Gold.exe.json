@@ -39320,6 +39320,20 @@
     ]
   },
   {
+    "va": 6149424,
+    "size": 4208,
+    "name": "fcn.005dd530",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 4208,
+        "reason": "4208 bytes between two recorded library rows; whole sections of a linked archive, see the library row at 0x5dd530",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-25T00:29:11.492688+00:00"
+      }
+    ]
+  },
+  {
     "va": 6153632,
     "size": 16,
     "name": "fcn.005de5a0",
@@ -39397,6 +39411,20 @@
         "reason": "Inventory 0x5de68f size 235 runs past ret at 0x5de6c0 into the next function; code is 50 bytes",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-12-19T05:51:22.973348+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6153921,
+    "size": 185,
+    "name": "fcn.005de6c1",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 185,
+        "reason": "185 bytes between two recorded library rows; whole sections of a linked archive, see the library row at 0x5de6c1",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-25T00:29:13.277224+00:00"
       }
     ]
   },
@@ -39583,7 +39611,7 @@
   },
   {
     "va": 6156528,
-    "size": 5,
+    "size": 16,
     "name": "fcn.005df0f0",
     "extent_history": [
       {
@@ -39592,6 +39620,27 @@
         "reason": "Inventory 0x5df0f0 size 16 runs past ret at 0x5df0f4 into alignment padding; code is 5 bytes",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-12-19T05:49:28.069895+00:00"
+      },
+      {
+        "old_size": 5,
+        "new_size": 16,
+        "reason": "The entry at 0x5df0f5 is the rest of the library function at 0x5df0f0: the archive body continues there",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-25T00:31:21.901704+00:00",
+        "merged": {
+          "va": 6156533,
+          "size": 11,
+          "name": "fcn.005df0f5",
+          "extent_history": [
+            {
+              "old_size": null,
+              "new_size": 11,
+              "reason": "11 bytes between two recorded library rows; whole sections of a linked archive, see the library row at 0x5df0f5",
+              "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+              "changed_at": "2026-12-25T00:29:19.850014+00:00"
+            }
+          ]
+        }
       }
     ]
   },
@@ -41036,6 +41085,20 @@
     ]
   },
   {
+    "va": 6190760,
+    "size": 34,
+    "name": "fcn.005e76a8",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 34,
+        "reason": "34 bytes between two recorded library rows; whole sections of a linked archive, see the library row at 0x5e76a8",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-25T00:29:22.714689+00:00"
+      }
+    ]
+  },
+  {
     "va": 6190794,
     "size": 148,
     "name": "fcn.005e76ca"
@@ -41072,6 +41135,20 @@
         "reason": "Inventory 0x5e7771 size 15 runs past ret 4 at 0x5e7773 into int3 padding; code is 5 bytes",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-12-19T05:49:24.135911+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6190968,
+    "size": 8,
+    "name": "fcn.005e7778",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 8,
+        "reason": "8 bytes between two recorded library rows; whole sections of a linked archive, see the library row at 0x5e7778",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-25T00:29:24.385873+00:00"
       }
     ]
   },
@@ -41313,6 +41390,20 @@
     "va": 6198791,
     "size": 249,
     "name": "fcn.005e9607"
+  },
+  {
+    "va": 6199040,
+    "size": 3,
+    "name": "fcn.005e9700",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 3,
+        "reason": "3 bytes between two recorded library rows; whole sections of a linked archive, see the library row at 0x5e9700",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-25T00:29:31.227692+00:00"
+      }
+    ]
   },
   {
     "va": 6199043,
