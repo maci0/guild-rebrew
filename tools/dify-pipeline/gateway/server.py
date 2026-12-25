@@ -347,7 +347,10 @@ def measure(step: Step, wt: Path, rel: str) -> tuple[dict[str, str], list[str]]:
     problems: list[str] = []
     if not isinstance(doc, dict) or not isinstance(doc.get("targets"), dict):
         return rows, ["rebrew test returned no per-target JSON"]
-    for name, res in doc["targets"].items():
+    for name, outcome in doc["targets"].items():
+        # A failed target keeps its rows under "result", beside "error".
+        nested = outcome.get("result") if isinstance(outcome, dict) and "error" in outcome else None
+        res = nested if isinstance(nested, dict) else outcome
         entries = res.get("results") if isinstance(res, dict) and "results" in res else [res]
         for r in entries if isinstance(entries, list) else [entries]:
             if not isinstance(r, dict):
@@ -658,7 +661,12 @@ def gate(target: str, va: str, rel: str, patch: str, wt: Path, report: JSON, ste
     rows, problems = measure(step, wt, rel)
     key = f"{target}:0x{int(va, 16):08x}"
     report["baseline"], report["result"] = base_rows, rows
-    falls = sorted(k for k, s in base_rows.items() if RANK.get(rows.get(k, ""), 0) < RANK[s])
+    # A row that does not compile is never kept, even when it did not before.
+    falls = sorted(
+        k
+        for k, s in base_rows.items()
+        if rows.get(k) == "COMPILE_ERROR" or RANK.get(rows.get(k, ""), 0) < RANK[s]
+    )
     # .agents/ is untracked; regenerate it so lint does not report W033.
     step(rebrew("init", "--refresh-agents", "--json"), wt)
     lint = step(rebrew("lint", "--target", target, "--warnings-as-errors", rel), wt)
