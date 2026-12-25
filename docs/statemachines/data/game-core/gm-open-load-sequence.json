@@ -262,7 +262,7 @@
         "gm_InitObjektHersteller"
       ],
       "doc": "For every good the game now knows the simplest workshop that can make it, which prices use later.",
-      "src": "gm_Open:?"
+      "src": "gm_Open:104"
     },
     {
       "from": "kill-all-spieler",
