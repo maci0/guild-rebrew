@@ -50,7 +50,7 @@
       "basis": "source"
     },
     {
-      "function": "gm_UpdateWorkerArrival",
+      "function": "ai_ClearWorkerAiFlag",
       "module": "GOLDTL",
       "va": "0x004833a0",
       "basis": "source"
@@ -178,7 +178,7 @@
     {
       "id": "worker-hour-latch",
       "label": "Shift hour latch",
-      "doc": "gm_UpdateWorkerArrival acts once per character at 7:00, 12:00 and 18:00. Bit 0x1000 of the character flags at +0x1b4 remembers that the hour was handled; any other hour clears it.",
+      "doc": "ai_ClearWorkerAiFlag acts once per character at 7:00, 12:00 and 18:00. Bit 0x1000 of the character flags at +0x1b4 remembers that the hour was handled; any other hour clears it.",
       "machine": "worker-hour-latch"
     },
     {

@@ -272,7 +272,7 @@
         "ai_ManageMeisterWorkers",
         "gm_TryAutoUpgradeBuildingSlots",
         "ai_RequestAusbauUpgrade",
-        "ai_BuyStallGoods"
+        "ai_UpgradeMasterBuilding"
       ],
       "doc": "With the plan table built, the Meister turns to the product choice.",
       "src": "0x00483f83"
@@ -415,7 +415,7 @@
       "from": "chosen",
       "to": "c-prune",
       "calls": [
-        "ai_RequestProductionGoods",
+        "ai_ClearUnusedPlannedStorage",
         "ai_PlanResourceRestock"
       ],
       "doc": "Purchases for the missing ingredients are requested and restocking is planned.",

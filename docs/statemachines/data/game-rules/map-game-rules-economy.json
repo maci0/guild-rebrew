@@ -50,7 +50,7 @@
       "basis": "source"
     },
     {
-      "function": "gm_ResolveWirtshausOffer",
+      "function": "gm_SetupDiceGame",
       "module": "GOLDTL",
       "va": "0x004927c0",
       "basis": "source"
@@ -167,7 +167,7 @@
     {
       "id": "wirtshaus-offer-direction",
       "label": "Tavern deal direction bias",
-      "doc": "When the player asks a tavern guest for a deal (d2_ShowWirtshausDialog), gm_ResolveWirtshausOffer prices it from the player's wealth and decides whether the player is the seller or the buyer.",
+      "doc": "When the player asks a tavern guest for a deal (d2_ShowWirtshausDialog), gm_SetupDiceGame prices it from the player's wealth and decides whether the player is the seller or the buyer.",
       "machine": "wirtshaus-offer-direction"
     },
     {

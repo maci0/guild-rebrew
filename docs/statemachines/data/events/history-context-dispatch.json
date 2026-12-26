@@ -294,7 +294,7 @@
       "id": "rnd-npc-einwohner",
       "label": "RND_NPC_EINWOHNER",
       "value": "12",
-      "doc": "An inhabitant who is not yet in any group, optionally of a given sex. Despite the RND in the name the handler takes the first such slot in table order that also passes gm_IsSlotActiveBuilding, with no random draw (hst_HandleRndNpcEinwohner).",
+      "doc": "An inhabitant who is not yet in any group, optionally of a given sex. Despite the RND in the name the handler takes the first such slot in table order that also passes gm_IsLivingPersonKind0, with no random draw (hst_HandleRndNpcEinwohner).",
       "kind": "choice"
     },
     {

@@ -389,7 +389,7 @@
         "tb_SetCallbackPaused",
         "d2_RunMessageBox",
         "main_ExitToFrameHandler",
-        "d2_HandleMissionTurnEnd"
+        "d2_ShowMissionDoneDialog"
       ],
       "doc": "The frame counter went up and the checks for round end and mission end ran.",
       "src": "main_RunFrameLoop:492"
@@ -412,6 +412,6 @@
   "notes": [
     "Addresses: GOLD 0x005309d0, GOLDDE 0x005309a0, GOLDTL 0x005373e0 and GOLDDETL 0x0051ed60. main_RunFrameLoop holds one body with small REBREW_GOLD branches.",
     "hotkeys_ran also needs d2_HudThemeResourceId != -1 and main_FrameLoopDepth == main_BaseFrameLoopDepth (main_RunFrameLoop:429); the simulator output shows the flag part only.",
-    "The mission overlay check at main_RunFrameLoop:513 runs d2_HandleMissionTurnEnd(0x65fff) once per frame while gm_ActiveMissionEntityId != -1 in the world HUD, guarded against re-entry by main_HudOverlayTriggered."
+    "The mission overlay check at main_RunFrameLoop:513 runs d2_ShowMissionDoneDialog(0x65fff) once per frame while gm_ActiveMissionEntityId != -1 in the world HUD, guarded against re-entry by main_HudOverlayTriggered."
   ]
 }

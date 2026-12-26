@@ -165,7 +165,7 @@
   {
     "functions": ["he_DispatchEntityInteractReturn"],
     "verdict": "stateless",
-    "reason": "One-shot click handler: if the hovered character has bit 0 (value 1) of +0x1b4 set and the left button was clicked, clears that bit through he_SetEntityScriptFlag (which also exits the entity's script), sends copy command -5 and attaches the friedhof schlag script with +0xc8c = 1. he_RunAction0x93 and gm_UpdateWorkerArrival write the bit and many action handlers read it; no machine models it yet."
+    "reason": "One-shot click handler: if the hovered character has bit 0 (value 1) of +0x1b4 set and the left button was clicked, clears that bit through he_SetEntityScriptFlag (which also exits the entity's script), sends copy command -5 and attaches the friedhof schlag script with +0xc8c = 1. he_RunAction0x93 and ai_ClearWorkerAiFlag write the bit and many action handlers read it; no machine models it yet."
   },
   {
     "functions": ["he_DispatchFlaggedEvents"],

@@ -110,7 +110,7 @@
     "reason": "Run handler of action kind 0x57: frees a cancelled record, else removes a quarter of every ware from a random building's storage, tells a player owner the value and frees the record."
   },
   {
-    "functions": ["cm_TestCommandResult"],
+    "functions": ["ai_PlanMethodUnversehrtheit"],
     "verdict": "stateless",
     "reason": "Method start callback that returns 0 for a nonzero first argument, else 1 when no result buffer is given."
   },
@@ -651,7 +651,7 @@
     "reason": "Predicate of privilege 0x24 that passes with chance 1 in 4 when the actor's id matches game time modulo 4 and the hour modulo 8."
   },
   {
-    "functions": ["ai_CollectThiefGoodsResources"],
+    "functions": ["ai_BuildFernTradeLists"],
     "verdict": "part-of",
     "machine": "ai-meister-trade",
     "reason": "Fills the warehouse master's buy and sell tables from the town's markets and resets ai_ResourceCount and ai_ProductionGoodsCount, the counts the lager-choice guards test. Native GOLDTL 0x00485970 checked: same calls, offsets and loops (the sell pass re-queries the first container as the C does)."
@@ -831,7 +831,7 @@
     "reason": "Mission condition test that is true when the entity's money (+0x38, in town units) exceeds the threshold at +0x14 of the condition."
   },
   {
-    "functions": ["ai_FilterCandidateLimit"],
+    "functions": ["gm_CheckMissionHoldDuration"],
     "verdict": "part-of",
     "machine": "mission-condition-check",
     "reason": "Keeps a start timestamp in the holder: stamps the game time when the flag first holds, reports whether at least limit minutes have passed since, and clears the stamp when the flag is false."
@@ -840,7 +840,7 @@
     "functions": ["ai_FilterRankCandidateLimit"],
     "verdict": "part-of",
     "machine": "mission-condition-check",
-    "reason": "Mission condition that runs the minute timer of ai_FilterCandidateLimit with the flag \"rank byte +0xd at least spec[5]\" and limit spec[6]."
+    "reason": "Mission condition that runs the minute timer of gm_CheckMissionHoldDuration with the flag \"rank byte +0xd at least spec[5]\" and limit spec[6]."
   },
   {
     "functions": ["ai_FindDunkleEckeStraftat"],
@@ -1016,7 +1016,7 @@
     "reason": "Buys a crime evidence piece offered in room 0x120 object 0x12c of the target building: sends trade code 'buy ', links the evidence to the actor and pays the owner."
   },
   {
-    "functions": ["ai_RequestProductionGoods"],
+    "functions": ["ai_ClearUnusedPlannedStorage"],
     "verdict": "part-of",
     "machine": "ai-master-production",
     "reason": "Sends cm_RequestClearLagerslot for every plan row with no stock and without mark 8."

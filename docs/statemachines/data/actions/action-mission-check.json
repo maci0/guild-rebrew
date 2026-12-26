@@ -335,7 +335,7 @@
     }
   ],
   "notes": [
-    "job_flag is never reset in this function. Byte +0x20 of the job record returns to 0 when gm_AllocMissionJob:10/35 creates a job, when gm_ResetMissionEntry (RELOC, GOLDTL 0x004b3c00) runs from gm_TransferDynastyEstate for cm_ExChangePlayerIdentity (the player continues as another character), and when the whole job is zeroed by d2_FinishHistoryMissionDialog:18 (single player mission end, through d2_HandleMissionTurnEnd) or by gm_ClearMissionJobs and gm_ClearMissionTable. ls_LoadMissionJobs restores it from a save game.",
+    "job_flag is never reset in this function. Byte +0x20 of the job record returns to 0 when gm_AllocMissionJob:10/35 creates a job, when gm_ResetMissionEntry (RELOC, GOLDTL 0x004b3c00) runs from gm_TransferDynastyEstate for cm_ExChangePlayerIdentity (the player continues as another character), and when the whole job is zeroed by d2_FinishHistoryMissionDialog:18 (single player mission end, through d2_ShowMissionDoneDialog) or by gm_ClearMissionJobs and gm_ClearMissionTable. ls_LoadMissionJobs restores it from a save game.",
     "Nothing in this function writes -1 or -2; the cancel event stands for an outside writer.",
     "GOLD 0x0056d0e0 and GOLDDETL 0x0055b440 have the same size (524 bytes)."
   ]

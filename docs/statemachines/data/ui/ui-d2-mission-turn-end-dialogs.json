@@ -5,10 +5,10 @@
   "parent": "map-ui-session",
   "subsystem": "ui",
   "kind": "fsm",
-  "summary": "Picks the dialog shown when a mission ends its turn. main_RunFrameLoop calls d2_HandleMissionTurnEnd once per frame while gm_ActiveMissionEntityId is set in the world HUD. Single player goes to d2_FinishHistoryMissionDialog. In a network game the mission holder gets the mission dialog, every other player a briefing; for the history mission (index 5) the other players wait in the special_mission form until the holder has decided, then get the follow up dialog.",
+  "summary": "Picks the dialog shown when a mission ends its turn. main_RunFrameLoop calls d2_ShowMissionDoneDialog once per frame while gm_ActiveMissionEntityId is set in the world HUD. Single player goes to d2_FinishHistoryMissionDialog. In a network game the mission holder gets the mission dialog, every other player a briefing; for the history mission (index 5) the other players wait in the special_mission form until the holder has decided, then get the follow up dialog.",
   "sources": [
     {
-      "function": "d2_HandleMissionTurnEnd",
+      "function": "d2_ShowMissionDoneDialog",
       "module": "GOLDTL",
       "va": "0x004b6470",
       "basis": "source"
@@ -85,7 +85,7 @@
   "events": [
     {
       "id": "turn-end",
-      "label": "d2_HandleMissionTurnEnd()",
+      "label": "d2_ShowMissionDoneDialog()",
       "doc": "Frame loop check while a mission is pending in the world HUD."
     },
     {
@@ -133,7 +133,7 @@
       "from": "idle",
       "to": "route",
       "event": "turn-end",
-      "src": "d2_HandleMissionTurnEnd:1",
+      "src": "d2_ShowMissionDoneDialog:1",
       "doc": "A mission turn ended while the world HUD is shown."
     },
     {
@@ -143,7 +143,7 @@
       "calls": [
         "d2_FinishHistoryMissionDialog"
       ],
-      "src": "d2_HandleMissionTurnEnd:9",
+      "src": "d2_ShowMissionDoneDialog:9",
       "doc": "In single player the history mission dialog is finished directly."
     },
     {
@@ -177,7 +177,7 @@
         "d2_WaitHistoryMissionDialog",
         "gm_LookupMissionSpec",
         "d2_LoadForm",
-        "d2_RunMissionBriefingDialog",
+        "d2_ShowMissionSuccessCongrats",
         "io_AppendText"
       ],
       "src": "d2_DispatchMissionBriefing:4",
@@ -277,7 +277,7 @@
       "from": "done",
       "to": "route",
       "event": "turn-end",
-      "src": "d2_HandleMissionTurnEnd:1",
+      "src": "d2_ShowMissionDoneDialog:1",
       "doc": "The frame loop calls again on a later frame while gm_ActiveMissionEntityId is still set."
     }
   ],

@@ -5,11 +5,11 @@
   "parent": "ai-buy-stall-goods",
   "subsystem": "ai",
   "kind": "flags",
-  "summary": "Bit 0x400 of the Meister entity field +0x1b4 lets ai_BuyStallGoods run its purchase logic once in each of the game hours 7, 12 and 18. The bit is set on the first call in such an hour and cleared by a call in another hour while the done bit 8 of +0x1c8 is clear.",
+  "summary": "Bit 0x400 of the Meister entity field +0x1b4 lets ai_UpgradeMasterBuilding run its purchase logic once in each of the game hours 7, 12 and 18. The bit is set on the first call in such an hour and cleared by a call in another hour while the done bit 8 of +0x1c8 is clear.",
   "stateVar": "actor->f_1b4 & 0x400",
   "sources": [
     {
-      "function": "ai_BuyStallGoods",
+      "function": "ai_UpgradeMasterBuilding",
       "module": "GOLDTL",
       "va": "0x00487470",
       "status": "RELOC",
@@ -44,8 +44,8 @@
   "events": [
     {
       "id": "call",
-      "label": "ai_BuyStallGoods(actor)",
-      "doc": "A Meister routine (workshop, Diebe, Wache and other masters) calls ai_BuyStallGoods to check building repair and extension purchases."
+      "label": "ai_UpgradeMasterBuilding(actor)",
+      "doc": "A Meister routine (workshop, Diebe, Wache and other masters) calls ai_UpgradeMasterBuilding to check building repair and extension purchases."
     }
   ],
   "initial": "clear",
@@ -72,7 +72,7 @@
       "actions": [
         "ran = 0"
       ],
-      "src": "ai_BuyStallGoods:24",
+      "src": "ai_UpgradeMasterBuilding:24",
       "doc": "The master is done for this round; the latch is not touched."
     },
     {
@@ -83,7 +83,7 @@
       "actions": [
         "ran = 0"
       ],
-      "src": "ai_BuyStallGoods:24",
+      "src": "ai_UpgradeMasterBuilding:24",
       "doc": "The master is done for this round; the latch is not touched."
     },
     {
@@ -94,7 +94,7 @@
       "actions": [
         "ran = 0"
       ],
-      "src": "ai_BuyStallGoods:29",
+      "src": "ai_UpgradeMasterBuilding:29",
       "doc": "Outside 07:00, 12:00 and 18:00 the latch is released."
     },
     {
@@ -104,7 +104,7 @@
       "actions": [
         "ran = 0"
       ],
-      "src": "ai_BuyStallGoods:32",
+      "src": "ai_UpgradeMasterBuilding:32",
       "doc": "The check already ran in this hour."
     },
     {
@@ -114,11 +114,11 @@
       "actions": [
         "ran = 1"
       ],
-      "src": "ai_BuyStallGoods:36",
+      "src": "ai_UpgradeMasterBuilding:36",
       "doc": "The first call in a purchase hour runs the check and sets the latch."
     }
   ],
   "notes": [
-    "The bit is set before the owner state and bit 8 checks at ai_BuyStallGoods:38,41, so a call that fails those checks still uses up the hour."
+    "The bit is set before the owner state and bit 8 checks at ai_UpgradeMasterBuilding:38,41, so a call that fails those checks still uses up the hour."
   ]
 }

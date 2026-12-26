@@ -7498,7 +7498,7 @@ int he_IsEntityEligibleForAccident(unsigned short* e)
 	}
 	if (c[2] == 0 && ok && *(int*) (c + 0x16c) != 0 && *(int*) (c + 0x184) != 0 &&
 		*(int*) (*(int*) (c + 0x184) + 0x2c) == *(int*) (*(int*) (c + 0x16c) + 1)) {
-		return gm_IsEntityHomeInLocalShard(e);
+		return gm_IsPersonKind01InLocalTown(e);
 	}
 	return 0;
 }
@@ -8909,7 +8909,7 @@ int he_IsEntityEligibleForIllness(unsigned short* e)
 	if (((unsigned char*) e)[2] >= 10) {
 		return 0;
 	}
-	if (gm_IsEntityHomeInLocalShard(e)) {
+	if (gm_IsPersonKind01InLocalTown(e)) {
 		return 1;
 	}
 	return gm_IsLocalSimEntity((char*) e) != 0;

@@ -865,7 +865,7 @@ int gm_IsLocalSimEntity(char* entity)
 /* ADDRESS: GOLDTL 0x0047dcf0 */
 /* ADDRESS: GOLDDETL 0x0046ccb0 */
 /* ADDRESS: GOLDDE 0x0047e840 */
-int gm_IsEntityHomeInLocalShard(unsigned short* e_arg)
+int gm_IsPersonKind01InLocalTown(unsigned short* e_arg)
 {
 	char* e = (char*) e_arg;
 	char* o;

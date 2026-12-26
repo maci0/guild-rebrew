@@ -28,7 +28,6 @@ VAR _ch_RenderContextSceneCache, 0x65ef78
 VAR _ch_PathGridMap, 0x65ef7c
 VAR _s_6b5c60, 0x65ef80
 VAR _str_empty, 0x65ef80
-VAR _io_MouseLeftBound, 0x65efa0
 VAR _g_6b5c84, 0x65efa4
 VAR _txt_EntryCount, 0x6612b8
 VAR _txt_LabelCount, 0x6612bc

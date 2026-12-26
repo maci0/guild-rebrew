@@ -142,7 +142,7 @@ void cm_SendUpdateSlot80(char* data, char slot_kind);
 int cm_StageRawPacketPayload(unsigned short payload_size, void* payload);
 int cm_StartUseTrank(int a1, int a2, int a3, unsigned char* a4);
 void cm_SubtractCrimeGrid(int key, unsigned char kind);
-int cm_TestCommandResult(int cmd, int dummy, char* result);
+int ai_PlanMethodUnversehrtheit(int cmd, int dummy, char* result);
 extern int* cut_ActiveCutscene;
 extern int cut_NextCutsceneId;
 void lb_AppendChatLog(int a, int b, char* s);

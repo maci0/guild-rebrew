@@ -517,7 +517,7 @@
     "machine": "weather-day"
   },
   {
-    "functions": ["gm_UpdateWorkerArrival"],
+    "functions": ["ai_ClearWorkerAiFlag"],
     "verdict": "machine",
     "machine": "worker-hour-latch"
   },

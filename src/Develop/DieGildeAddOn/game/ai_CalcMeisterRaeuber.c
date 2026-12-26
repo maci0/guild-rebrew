@@ -38,9 +38,9 @@ void ai_MeisterTrade(char*, char*);
 void ai_ManageMeisterWorkers(char*);
 void gm_TryAutoUpgradeBuildingSlots(char*, char*, int);
 void ai_RequestAusbauUpgrade(char*, char*, int);
-void ai_BuyStallGoods(char*);
-void ai_FlagIdleWorkersForRecovery(char*);
-void ai_DispatchWorkerRecovery(char*);
+void ai_UpgradeMasterBuilding(char*);
+void ai_PickWorkersForTraining(char*);
+void ai_PostWorkerTraining(char*);
 void ai_CalcAngriff(char*, int);
 
 extern unsigned char g_entity_base[];
@@ -102,9 +102,9 @@ void ai_CalcMeisterRaeuber(Master47de* master)
 	ai_ManageMeisterWorkers((char*) meister);
 	gm_TryAutoUpgradeBuildingSlots(res, (char*) meister, 10);
 	ai_RequestAusbauUpgrade(res, (char*) meister, 10);
-	ai_BuyStallGoods((char*) meister);
-	ai_FlagIdleWorkersForRecovery((char*) meister);
-	ai_DispatchWorkerRecovery((char*) meister);
+	ai_UpgradeMasterBuilding((char*) meister);
+	ai_PickWorkersForTraining((char*) meister);
+	ai_PostWorkerTraining((char*) meister);
 	if ((unsigned short) gm_GameTime.b > 6 && ((unsigned short) gm_GameTime.b + meister->entity_id.u32) % 3 == 0) {
 		if (meister->f_1b4.s32 & 0x20) {
 			return;

@@ -82,7 +82,7 @@
     {
       "id": "briefing",
       "label": "Mission briefing dialog",
-      "doc": "d2_RunMissionBriefingDialog(spec, (mode & ~9) | 0x100) runs first.",
+      "doc": "d2_ShowMissionSuccessCongrats(spec, (mode & ~9) | 0x100) runs first.",
       "kind": "choice"
     },
     {
@@ -110,7 +110,7 @@
       "event": "enter",
       "calls": [
         "gm_LookupMissionSpec",
-        "d2_RunMissionBriefingDialog"
+        "d2_ShowMissionSuccessCongrats"
       ],
       "doc": "A history mission ended. All pending mission jobs are cleared and the mission's closing briefing is shown first.",
       "src": "d2_RunActiveHistoryMissionDialog:23"

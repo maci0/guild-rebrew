@@ -23,7 +23,7 @@
     "reason": "Returns 1 when the entity's scene object is within 750 units of the building's door dummy and idle, or already linked to that building id."
   },
   {
-    "functions": ["gm_IsEntityHomeInLocalShard"],
+    "functions": ["gm_IsPersonKind01InLocalTown"],
     "verdict": "stateless",
     "reason": "Returns whether a kind 0 or 1 entity, or the owner of its home building, hashes by id modulo player count to this client's shard in a network game."
   },
@@ -341,7 +341,7 @@
     "reason": "Returns the id of a random gm_SpecialObjectOffers entry whose text id lies in the given range, scanning cyclically from a random start."
   },
   {
-    "functions": ["gm_PickRandomOrNearestBuilding"],
+    "functions": ["ai_PickBuildingSite"],
     "verdict": "stateless",
     "reason": "Returns an unused building lot for the key: the one nearest (randomly weighted) to the owner's home or the market, else a random lot."
   },
@@ -469,7 +469,7 @@
     "reason": "Lazily resolves a head set's four icon indices by name when head[0] is still 0xff and stores them, so later calls return at once."
   },
   {
-    "functions": ["gm_ResolveWirtshausOffer"],
+    "functions": ["gm_SetupDiceGame"],
     "verdict": "machine",
     "machine": "wirtshaus-offer-direction",
     "reason": "Prices a tavern deal from the player's wealth and decides by the per-player bias at entity table +0x58 whether the player sells or buys, then moves the bias toward the other side."
@@ -683,7 +683,7 @@
     "reason": "gm_ApplyLawChange, reached from cm_ExSetLaw, writes the new value into the law table and notifies the changer; the rest copies law entries and prices or sums an entity's crime records."
   },
   {
-    "functions": ["gm_IsSlotActiveBuilding", "gm_IsSlotLivingPerson"],
+    "functions": ["gm_IsLivingPersonKind0", "gm_IsSlotLivingPerson"],
     "verdict": "stateless",
     "reason": "Returns whether an entity slot is in use, has a nonzero byte at +8 and is a living person (kind 5, 6 or 7) or an active building (kind 0)."
   },

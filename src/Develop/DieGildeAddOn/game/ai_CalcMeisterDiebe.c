@@ -50,9 +50,9 @@ int ai_MeisterTrade(ENTITY_SLOT*, OBJECT_INSTANCE*);
 void ai_ManageMeisterWorkers(ENTITY_SLOT*);
 void gm_TryAutoUpgradeBuildingSlots(OBJECT_INSTANCE*, ENTITY_SLOT*, int);
 void ai_RequestAusbauUpgrade(OBJECT_INSTANCE*, ENTITY_SLOT*, int);
-void ai_BuyStallGoods(ENTITY_SLOT*);
-void ai_FlagIdleWorkersForRecovery(ENTITY_SLOT*);
-void ai_DispatchWorkerRecovery(ENTITY_SLOT*);
+void ai_UpgradeMasterBuilding(ENTITY_SLOT*);
+void ai_PickWorkersForTraining(ENTITY_SLOT*);
+void ai_PostWorkerTraining(ENTITY_SLOT*);
 void ai_CalcAngriff(ENTITY_SLOT*, int);
 BUILDING_RECORD* gm_SearchTable67(int);
 int gm_PosToStatsGrid(int, int*, int*);
@@ -126,11 +126,11 @@ void ai_CalcMeisterDiebe(ENTITY_SLOT* meister)
 	ai_ManageMeisterWorkers(meister);
 	gm_TryAutoUpgradeBuildingSlots(lager, meister, 10);
 	ai_RequestAusbauUpgrade(lager, meister, 10);
-	ai_BuyStallGoods(meister);
+	ai_UpgradeMasterBuilding(meister);
 	if (gm_QueryEntities(HOME->object_list_head.s32, 2, 6, 0, 0x60)) {
-		ai_FlagIdleWorkersForRecovery(meister);
+		ai_PickWorkersForTraining(meister);
 	}
-	ai_DispatchWorkerRecovery(meister);
+	ai_PostWorkerTraining(meister);
 
 	if ((unsigned short) gm_GameTime.b > 6 && ((unsigned short) gm_GameTime.b + meister->entity_id.u32) % 3 == 0) {
 		if (meister->f_1b4.s32 & 0x20) {

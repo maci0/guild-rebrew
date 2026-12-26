@@ -5,11 +5,11 @@
   "parent": "ai-buy-stall-goods",
   "subsystem": "ai",
   "kind": "flags",
-  "summary": "Bit 8 of the Meister entity field +0x1c8 is tested at the top of ai_BuyStallGoods and set when a pass reaches the component purchase step. While it is set every call returns at once.",
+  "summary": "Bit 8 of the Meister entity field +0x1c8 is tested at the top of ai_UpgradeMasterBuilding and set when a pass reaches the component purchase step. While it is set every call returns at once.",
   "stateVar": "actor->f_1c8 & 8",
   "sources": [
     {
-      "function": "ai_BuyStallGoods",
+      "function": "ai_UpgradeMasterBuilding",
       "module": "GOLDTL",
       "va": "0x00487470",
       "status": "RELOC",
@@ -34,7 +34,7 @@
   "events": [
     {
       "id": "call",
-      "label": "ai_BuyStallGoods(actor)",
+      "label": "ai_UpgradeMasterBuilding(actor)",
       "doc": "A call that ends before the component purchase step."
     },
     {
@@ -60,7 +60,7 @@
       "id": "set",
       "label": "Bit set",
       "value": "8",
-      "doc": "The master has completed its building purchases; ai_BuyStallGoods returns at once."
+      "doc": "The master has completed its building purchases; ai_UpgradeMasterBuilding returns at once."
     }
   ],
   "transitions": [
@@ -71,7 +71,7 @@
       "actions": [
         "skipped = 0"
       ],
-      "src": "ai_BuyStallGoods:24",
+      "src": "ai_UpgradeMasterBuilding:24",
       "doc": "The call did not find anything to decide about; the master may try again."
     },
     {
@@ -81,7 +81,7 @@
       "actions": [
         "skipped = 0"
       ],
-      "src": "ai_BuyStallGoods:175",
+      "src": "ai_UpgradeMasterBuilding:175",
       "doc": "The master bought a component, or decided it could not."
     },
     {
@@ -91,7 +91,7 @@
       "actions": [
         "skipped = 1"
       ],
-      "src": "ai_BuyStallGoods:24",
+      "src": "ai_UpgradeMasterBuilding:24",
       "doc": "The master is done for this round; the call returns at once."
     },
     {
@@ -102,7 +102,7 @@
         "skipped = 1"
       ],
       "doc": "Cannot be reached in the game: the call returns at the bit test first.",
-      "src": "ai_BuyStallGoods:24"
+      "src": "ai_UpgradeMasterBuilding:24"
     },
     {
       "from": "set",

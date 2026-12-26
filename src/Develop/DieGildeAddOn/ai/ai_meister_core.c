@@ -166,7 +166,7 @@ extern Ent47de* ai_EvaluatedMeisterOwner;
 struct WORKER_RECOVERY_UNIT;
 void ai_EvaluateMeister(char* ent);
 void ai_PlanResourceRestock(int building, char* pkt);
-void ai_RequestProductionGoods(OBJECT_INSTANCE* x);
+void ai_ClearUnusedPlannedStorage(OBJECT_INSTANCE* x);
 void ai_UpdateMeisterBuilding(Master47de* master);
 void ai_StartMeisterProduction(Master47de* master);
 void ai_RunResourceMaster(ENTITY_SLOT* meister);
@@ -180,20 +180,20 @@ void ai_PlanMasterProduction(void* master);
 void ai_RunWorkshopMaster(void* master);
 void ai_CollectBuildingGoodsPlan(void* entity, void* prod, void* craft);
 void ai_CollectGoodsResources(void* a, void* b);
-void ai_CollectThiefGoodsResources(void* actorArg, void* buildingPtr, int skipSell);
+void ai_BuildFernTradeLists(void* actorArg, void* buildingPtr, int skipSell);
 void ai_CalcProductionGoodProfit(void* good);
 int ai_CanProduceGood(void* building, void* goods_plan, int stock_only);
 int ai_PlanGoodIngredients(void* actor, void* goodsPlan);
 void ai_PlanMeisterSupplies(void* entity, unsigned int unused, int budget);
 void ai_ManageMeisterWorkers(void* meister);
 void ai_TryHireWorker(void* e);
-void ai_BuyStallGoods(void* actor);
+void ai_UpgradeMasterBuilding(void* actor);
 void gm_TryAutoUpgradeBuildingSlots(void* building, void* owner, int chance);
 void ai_RequestAusbauUpgrade(void* slot, void* entity, int chance);
 void ai_CountProductionGoodsKinds(void* ca, void* cb, void* n);
 void ai_CancelBlockedActions(void* workshop_entity, int action_kind);
 void ai_DispatchMeisterAction(void* actionCtx_);
-void ai_DispatchWorkerRecovery(void* meister);
+void ai_PostWorkerTraining(void* meister);
 void ai_ArmMeisterWorkers(void* meister_entity, void* supply_slot);
 void ai_MeisterCollectTrans(void* e);
 void ai_RepairMeisterObjects(void* e);
@@ -338,7 +338,7 @@ void ai_PlanResourceRestock(int building, char* pkt)
 /* ADDRESS: GOLDTL 0x0047e220 */
 /* ADDRESS: GOLDDETL 0x0046d1d0 */
 /* ADDRESS: GOLDDE 0x0047ed60 */
-void ai_RequestProductionGoods(OBJECT_INSTANCE* x)
+void ai_ClearUnusedPlannedStorage(OBJECT_INSTANCE* x)
 {
 	int i;
 
@@ -422,7 +422,7 @@ void ai_UpdateMeisterBuilding(Master47de* master)
 	ai_ManageMeisterWorkers(bld);
 	gm_TryAutoUpgradeBuildingSlots((void*) craft, bld, 0x4b);
 	ai_RequestAusbauUpgrade((void*) craft, bld, 0x19);
-	ai_BuyStallGoods(bld);
+	ai_UpgradeMasterBuilding(bld);
 	found = 0;
 	if (gm_GameTimeHour != 8 && gm_GameTimeHour != 0xd) {
 		for (i = 0; i < ai_ProductionGoodsCount; i++) {
@@ -593,7 +593,7 @@ void ai_UpdateMeisterBuilding(Master47de* master)
 	}
 	bld->selected_goods_id = 0;
 done:
-	ai_RequestProductionGoods((OBJECT_INSTANCE*) craft);
+	ai_ClearUnusedPlannedStorage((OBJECT_INSTANCE*) craft);
 	ai_PlanResourceRestock((int) bld, (char*) craft);
 	if (ai_MeisterDebugState.owner == (char*) bld->building_context) {
 		for (i = 0; ai_MeisterDebugState.tracked_count < 4 && i < ai_ProductionGoodsCount; i++) {
@@ -747,7 +747,7 @@ void ai_StartMeisterProduction(Master47de* master)
 	ai_ManageMeisterWorkers(bld);
 	gm_TryAutoUpgradeBuildingSlots(craft, bld, 0x4b);
 	ai_RequestAusbauUpgrade(craft, bld, 0x19);
-	ai_BuyStallGoods(bld);
+	ai_UpgradeMasterBuilding(bld);
 	if (gm_GameTimeHour != 8 && gm_GameTimeHour != 0xd) {
 		for (i = 0; i < ai_ProductionGoodsCount; i++) {
 			if (ai_ProductionGoodsPlans[i].goods_id == bld->id) {
@@ -915,7 +915,7 @@ void ai_StartMeisterProduction(Master47de* master)
 	}
 	bld->id = 0;
 done:
-	ai_RequestProductionGoods((OBJECT_INSTANCE*) craft);
+	ai_ClearUnusedPlannedStorage((OBJECT_INSTANCE*) craft);
 	ai_PlanResourceRestock((int) bld, (char*) craft);
 	for (i = 0; i < ai_ProductionGoodsCount; i++) {
 		if ((ai_ProductionGoodsPlans[i].flags & 8) != 0) {
@@ -1161,7 +1161,7 @@ void ai_RunResourceMaster(ENTITY_SLOT* meister)
 	ai_ManageMeisterWorkers(meister);
 	gm_TryAutoUpgradeBuildingSlots(craft, meister, 10);
 	ai_RequestAusbauUpgrade(craft, meister, 0x19);
-	ai_BuyStallGoods(meister);
+	ai_UpgradeMasterBuilding(meister);
 
 	/* Once per round: ask for the setup of the first raw material entry of quantity 1.
 	 * item stays unset when this block is skipped, as in the native code: the test below
@@ -1463,7 +1463,7 @@ planned:
 			}
 		}
 	}
-	ai_RequestProductionGoods((OBJECT_INSTANCE*) craft);
+	ai_ClearUnusedPlannedStorage((OBJECT_INSTANCE*) craft);
 	ai_MeisterCollectTrans(meister);
 	ai_MeisterTrade(meister, craft);
 }
@@ -1568,9 +1568,9 @@ void ai_CalcMeisterWache(Master47de* master)
 	ai_ManageMeisterWorkers((char*) master);
 	gm_TryAutoUpgradeBuildingSlots(res, (char*) master, 10);
 	ai_RequestAusbauUpgrade(res, (char*) master, 10);
-	ai_BuyStallGoods((char*) master);
-	ai_FlagIdleWorkersForRecovery((char*) master);
-	ai_DispatchWorkerRecovery((char*) master);
+	ai_UpgradeMasterBuilding((char*) master);
+	ai_PickWorkersForTraining((char*) master);
+	ai_PostWorkerTraining((char*) master);
 	if (((unsigned short) gm_GameTime.b <= 6) ||
 		((((ENTITY_SLOT*) master)->entity_id.s32 + (unsigned int) (unsigned short) gm_GameTime.b) % 3 != 0)) {
 		((ENTITY_SLOT*) master)->f_1b4.u32 &= 0xffffffdf;

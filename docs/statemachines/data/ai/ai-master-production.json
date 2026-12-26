@@ -185,7 +185,7 @@
     {
       "id": "housekeeping",
       "label": "Staff and upgrade upkeep",
-      "doc": "Before choosing a product the Meister hires or manages workers, asks for building upgrades and may pay for a repair or a missing building extension (ai_BuyStallGoods)."
+      "doc": "Before choosing a product the Meister hires or manages workers, asks for building upgrades and may pay for a repair or a missing building extension (ai_UpgradeMasterBuilding)."
     },
     {
       "id": "pick-graveyard",
@@ -412,10 +412,10 @@
         "ai_TryHireWorker",
         "gm_TryAutoUpgradeBuildingSlots",
         "ai_RequestAusbauUpgrade",
-        "ai_BuyStallGoods",
+        "ai_UpgradeMasterBuilding",
         "ai_FlagWorkerTrainingNeeded",
         "ai_SendAction0x8f",
-        "gm_UpdateWorkerArrival"
+        "ai_ClearWorkerAiFlag"
       ],
       "src": "0x004834e9",
       "doc": "Graveyard upkeep: hire a worker, request slot and extension upgrades, pay for a repair or a missing extension, flag workers for training, send action 0x8f and update arriving workers."
@@ -428,7 +428,7 @@
         "ai_ManageMeisterWorkers",
         "gm_TryAutoUpgradeBuildingSlots",
         "ai_RequestAusbauUpgrade",
-        "ai_BuyStallGoods"
+        "ai_UpgradeMasterBuilding"
       ],
       "src": "0x0047f7fd",
       "doc": "Raw material building upkeep: goods that are ingredients of another local good get flag 4, then workers are managed, upgrades requested and a repair or missing extension paid for."
@@ -490,7 +490,7 @@
       "event": "step",
       "guard": "building_kind == 0",
       "calls": [
-        "ai_RequestProductionGoods",
+        "ai_ClearUnusedPlannedStorage",
         "ai_PlanResourceRestock"
       ],
       "src": "0x00483b79",
@@ -564,7 +564,7 @@
       "event": "step",
       "calls": [
         "ai_DispatchMeisterAction",
-        "ai_RequestProductionGoods"
+        "ai_ClearUnusedPlannedStorage"
       ],
       "src": "0x00483e13",
       "doc": "Every marked row was passed to ai_DispatchMeisterAction. The resource pass also clears empty storage slots here."

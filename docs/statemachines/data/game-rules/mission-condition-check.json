@@ -285,7 +285,7 @@
         "ret = 1"
       ],
       "calls": [
-        "gm_HasMinDynastyWealth"
+        "gm_CheckMissionPersonWealthMin"
       ],
       "doc": "Condition 5, 13, 21, 30 is fulfilled: the player's wealth (gm_CalcPersonWealth), in the town's coin units, must reach the mission amount.",
       "src": "gm_CheckMissionCondition:36"
@@ -295,7 +295,7 @@
       "to": "not-met",
       "guard": "(op == 5 || op == 13 || op == 21 || op == 30)",
       "calls": [
-        "gm_HasMinDynastyWealth"
+        "gm_CheckMissionPersonWealthMin"
       ],
       "doc": "Condition 5, 13, 21, 30 is not fulfilled yet: the player's wealth (gm_CalcPersonWealth), in the town's coin units, must reach the mission amount.",
       "src": "gm_CheckMissionCondition:36"
@@ -492,7 +492,7 @@
         "ret = 1"
       ],
       "calls": [
-        "gm_HasMinOwnedEntityPercent"
+        "gm_CheckMissionSameFaithPercent"
       ],
       "doc": "Condition 41 is fulfilled: the share of persons (kind below 10) who have the player's faith (+0xc) must reach spec +0x14 percent.",
       "src": "gm_CheckMissionCondition:70"
@@ -502,7 +502,7 @@
       "to": "not-met",
       "guard": "op == 41",
       "calls": [
-        "gm_HasMinOwnedEntityPercent"
+        "gm_CheckMissionSameFaithPercent"
       ],
       "doc": "Condition 41 is not fulfilled yet: the share of persons (kind below 10) who have the player's faith (+0xc) must reach spec +0x14 percent.",
       "src": "gm_CheckMissionCondition:70"
@@ -538,7 +538,7 @@
         "ret = 1"
       ],
       "calls": [
-        "gm_HasThreeEntityHoldings"
+        "gm_CheckMissionOwnsAllCrafts"
       ],
       "doc": "Condition 38 is fulfilled: the player must own at least 3 buildings of each of the classes 0x15, 0x14 and 0x12, and all of them.",
       "src": "gm_CheckMissionCondition:74"
@@ -548,7 +548,7 @@
       "to": "not-met",
       "guard": "op == 38",
       "calls": [
-        "gm_HasThreeEntityHoldings"
+        "gm_CheckMissionOwnsAllCrafts"
       ],
       "doc": "Condition 38 is not fulfilled yet: the player must own at least 3 buildings of each of the classes 0x15, 0x14 and 0x12, and all of them.",
       "src": "gm_CheckMissionCondition:74"
@@ -748,6 +748,6 @@
     "All test functions are RELOC in GoldTL and were read; the docs give what each one compares. The dynasty record fields are money totals: +0x2c crime, +0x30 fights, +0x34 ransom, +0x38 production, +0x3c trade. The game names of the building classes and of the town summary entries are not established.",
     "gm_MissionCheckTriggerFlag is only read and cleared here (gm_CheckMissionCondition:10-12). No C file in the repository sets it.",
     "Condition numbers without a case (0, 42 and above 49) return 0. Cases 8, 12, 27, 31, 33, 38, 39 and 41 to 49 are written with the names of mission_ids.h.",
-    "gm_HasMissionOfficeWithinLimit and ai_FilterRankCandidateLimit are declared void, but native GOLDTL 0x004b4830 and 0x004b4730 (both RELOC) end right after ai_FilterCandidateLimit, so the callers (gm_CheckMissionCondition:31,49, gm_HasThreeType7Entities) receive that call's result in eax; pred is that result."
+    "gm_HasMissionOfficeWithinLimit and ai_FilterRankCandidateLimit are declared void, but native GOLDTL 0x004b4830 and 0x004b4730 (both RELOC) end right after gm_CheckMissionHoldDuration, so the callers (gm_CheckMissionCondition:31,49, gm_HasThreeType7Entities) receive that call's result in eax; pred is that result."
   ]
 }

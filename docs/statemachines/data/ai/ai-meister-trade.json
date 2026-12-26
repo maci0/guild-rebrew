@@ -5,7 +5,7 @@
   "parent": "ai-overview",
   "subsystem": "ai",
   "kind": "sequence",
-  "summary": "Trade logic of the AI Meister (workshop master) of one building. ai_MeisterTrade stages surplus goods for sale, runs a pricing pass once per odd game hour, then walks the building's trade carts: it empties each cart, loads goods to sell, lists up to three purchases and sends a kind 0x0b trade message. The Lager (warehouse) master uses ai_MeisterTradeFernEinkauf or ai_MeisterTradeFernEinkaufByRecipe instead, and ai_BuyStallGoods handles building upkeep purchases.",
+  "summary": "Trade logic of the AI Meister (workshop master) of one building. ai_MeisterTrade stages surplus goods for sale, runs a pricing pass once per odd game hour, then walks the building's trade carts: it empties each cart, loads goods to sell, lists up to three purchases and sends a kind 0x0b trade message. The Lager (warehouse) master uses ai_MeisterTradeFernEinkauf or ai_MeisterTradeFernEinkaufByRecipe instead, and ai_UpgradeMasterBuilding handles building upkeep purchases.",
   "sources": [
     {
       "function": "ai_MeisterTrade",
@@ -22,7 +22,7 @@
       "basis": "source"
     },
     {
-      "function": "ai_BuyStallGoods",
+      "function": "ai_UpgradeMasterBuilding",
       "module": "GOLDTL",
       "va": "0x00487470",
       "status": "RELOC",
@@ -158,7 +158,7 @@
         "2": "ai_MeisterTradeAllgemein",
         "3": "ai_MeisterTradeFernEinkauf",
         "4": "ai_MeisterTradeFernEinkaufByRecipe",
-        "5": "ai_BuyStallGoods"
+        "5": "ai_UpgradeMasterBuilding"
       },
       "doc": "Trade routine that ran last."
     },
@@ -226,7 +226,7 @@
     },
     {
       "id": "call-buy-stall-goods",
-      "label": "ai_BuyStallGoods(actor)",
+      "label": "ai_UpgradeMasterBuilding(actor)",
       "doc": "One call from a building master routine."
     }
   ],
@@ -683,15 +683,15 @@
       "to": "stall-goods",
       "event": "call-buy-stall-goods",
       "calls": [
-        "ai_BuyStallGoods"
+        "ai_UpgradeMasterBuilding"
       ],
-      "src": "ai_BuyStallGoods:1",
+      "src": "ai_UpgradeMasterBuilding:1",
       "doc": "A building master checks repair and components during its pass."
     },
     {
       "from": "stall-goods",
       "to": "idle",
-      "src": "ai_BuyStallGoods:175",
+      "src": "ai_UpgradeMasterBuilding:175",
       "doc": "The building has been repaired and completed as far as the master's budget and the goods on sale permit. The master returns to other work."
     }
   ],
@@ -699,7 +699,7 @@
     "The control skeleton of ai_MeisterTrade was read from GOLDTL 0x489a70 to 0x48b216: every branch, call target and global reference. The pricing pass's float comparisons were decoded too and agree with the C (see ai-meister-trade-price-pass).",
     "ai_MeisterTrade does not call ai_DispatchMeisterAction or ai_CancelBlockedActions and uses no action context array. It sends its results directly with cm_SendSellObjekt, cm_RequestClearLagerslot, cm_RequestChangeAttribute and cm_SendCopyEntityData.",
     "Goods tables: ai_ResourceRequests at 0x100b0c0 (0x40 bytes per record, count ai_ResourceCount at 0x100b0a8, flags at +0x3c) and ai_ProductionGoodsPlans at 0x100d0c0 (0x58 bytes per record, count ai_ProductionGoodsCount at 0x100b0ac, flags at +0x54). The trade functions only read the flags: mask 6 (bits 2 and 4) and bit 8 in the staging and pricing steps, bit 2 of a resource request in the cart unload. They write the sell quantity fields (+0x18 and +0x44) and zero requested (+0x14). The flag writers are outside this machine (ai_CollectBuildingGoodsPlan writes 0x24, 0x204, 0x404 and 0x40).",
-    "Native direct callers of ai_MeisterTrade in GOLDTL, found by scanning for call instructions: ai_UpdateMeisterBuilding (0x47eb2e, 0x47eba1), ai_StartMeisterProduction (0x47f672, 0x47f691), ai_RunResourceMaster (0x4802f0, 0x480316), ai_CalcMeisterWache (0x480395), ai_CalcMeisterDiebe (0x4814cb), ai_CalcMeisterRaeuber (0x48242c), ai_PlanMasterProduction (0x483ee5, 0x483f04), ai_RunWorkshopMaster (0x484974, 0x484993). ai_BuyStallGoods is called from the same eight functions. ai_MeisterTradeFernEinkauf and ai_MeisterTradeFernEinkaufByRecipe are called only from ai_CalcMeisterLager (0x483168, 0x483175).",
+    "Native direct callers of ai_MeisterTrade in GOLDTL, found by scanning for call instructions: ai_UpdateMeisterBuilding (0x47eb2e, 0x47eba1), ai_StartMeisterProduction (0x47f672, 0x47f691), ai_RunResourceMaster (0x4802f0, 0x480316), ai_CalcMeisterWache (0x480395), ai_CalcMeisterDiebe (0x4814cb), ai_CalcMeisterRaeuber (0x48242c), ai_PlanMasterProduction (0x483ee5, 0x483f04), ai_RunWorkshopMaster (0x484974, 0x484993). ai_UpgradeMasterBuilding is called from the same eight functions. ai_MeisterTradeFernEinkauf and ai_MeisterTradeFernEinkaufByRecipe are called only from ai_CalcMeisterLager (0x483168, 0x483175).",
     "Message kind 0x10 is HE_REPARATUR. Its handlers are he_StartReparatur (RELOC, he_StartReparatur:24), which sets the target condition to min(object +0x12 + message +0x5c, 100), and he_RunObjektReparatur (RELOC, he_RunObjektReparatur:21), which raises object byte +0x12 step by step up to that target (see actions/action-objekt-reparatur). Cart byte +0x12 is therefore the cart's condition in percent, and a cart below 33 is repaired to 100.",
     "GOLD (0x0048a4c0) and GOLDDETL (0x00478940) carry the same function at other addresses. Only the GOLDTL body was read."
   ]

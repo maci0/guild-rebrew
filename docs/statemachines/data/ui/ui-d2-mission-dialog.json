@@ -130,7 +130,7 @@
       "id": "briefing",
       "label": "Briefing replay",
       "kind": "choice",
-      "doc": "The finished mission's briefing is shown once more before the player decides how to go on. d2_RunMissionBriefingDialog(spec, (flags & ~9) | 0x100) completes before the form is loaded."
+      "doc": "The finished mission's briefing is shown once more before the player decides how to go on. d2_ShowMissionSuccessCongrats(spec, (flags & ~9) | 0x100) completes before the form is loaded."
     },
     {
       "id": "open",
@@ -203,7 +203,7 @@
       "to": "open",
       "src": "d2_RunMissionDialog:34",
       "calls": [
-        "d2_RunMissionBriefingDialog",
+        "d2_ShowMissionSuccessCongrats",
         "d2_LoadForm",
         "d2_CenterDialogWindows",
         "d2_SetForm",
@@ -316,7 +316,7 @@
     }
   ],
   "notes": [
-    "When no job is found the code still calls d2_RunMissionBriefingDialog with a null spec.",
+    "When no job is found the code still calls d2_ShowMissionSuccessCongrats with a null spec.",
     "b_ok starts at -1 and is only assigned when level is 0 to 3, so the next mission button cannot match otherwise.",
     "Addresses: GOLD 0x004b5c20, GOLDDE 0x004b5c20, GOLDTL 0x004b5df0 and GOLDDETL 0x004a4080, 711 bytes each.",
     "The exit condition of main_RunFrameLoop is modeled as d2_DialogCloseRequested being set. The loop can also end for reasons inside main_RunFrameLoop that this file does not show."

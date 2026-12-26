@@ -163,7 +163,7 @@ extern Ent47de* ai_EvaluatedMeisterOwner;
 struct WORKER_RECOVERY_UNIT;
 void ai_EvaluateMeister(char* ent);
 void ai_PlanResourceRestock(int building, void* pkt);
-void ai_RequestProductionGoods(void* x);
+void ai_ClearUnusedPlannedStorage(void* x);
 void ai_UpdateMeisterBuilding(Master47de* master);
 void ai_StartMeisterProduction(Master47de* master);
 void ai_RunResourceMaster(ENTITY_SLOT* meister);
@@ -178,20 +178,20 @@ void ai_PlanMasterProduction(Master47de* master);
 void ai_RunWorkshopMaster(Master47de* master);
 void ai_CollectBuildingGoodsPlan(ENTITY_SLOT* entity, OBJECT_INSTANCE* prod, char* craft);
 void ai_CollectGoodsResources(ENTITY_SLOT* a, char* b);
-void ai_CollectThiefGoodsResources(void* actorArg, char* buildingPtr, int skipSell);
+void ai_BuildFernTradeLists(void* actorArg, char* buildingPtr, int skipSell);
 void ai_CalcProductionGoodProfit(PRODUCTION_GOODS_RECORD* good);
 int ai_CanProduceGood(char* building, int* goods_plan, int stock_only);
 int ai_PlanGoodIngredients(char* actor, int* goodsPlan);
 void ai_PlanMeisterSupplies(ENTITY_RECORD* entity, unsigned int unused, int budget);
 void ai_ManageMeisterWorkers(ENTITY_SLOT* meister);
 void ai_TryHireWorker(ENTITY_SLOT* e);
-void ai_BuyStallGoods(ENTITY_SLOT* actor);
+void ai_UpgradeMasterBuilding(ENTITY_SLOT* actor);
 void gm_TryAutoUpgradeBuildingSlots(char* building, ENTITY_SLOT* owner, int chance);
 void ai_RequestAusbauUpgrade(char* slot, ENTITY_SLOT* entity, int chance);
 void ai_CountProductionGoodsKinds(int* ca, int* cb, PRODUCTION_GOODS_RECORD* n);
 void ai_CancelBlockedActions(ENTITY_SLOT* workshop_entity, int action_kind);
 void ai_DispatchMeisterAction(int* actionCtx_);
-void ai_DispatchWorkerRecovery(struct WORKER_RECOVERY_UNIT* meister);
+void ai_PostWorkerTraining(struct WORKER_RECOVERY_UNIT* meister);
 void ai_SendAction0x8f(char* e);
 void ai_ArmMeisterWorkers(char* meister_entity, char* supply_slot);
 void ai_MeisterCollectTrans(ENTITY_SLOT* e);
@@ -305,7 +305,7 @@ typedef struct Ent4833a0 {
 /* ADDRESS: GOLDTL 0x004833a0 */
 /* ADDRESS: GOLDDETL 0x00472350 */
 /* ADDRESS: GOLDDE 0x00483ee0 */
-void gm_UpdateWorkerArrival(Ent4833a0* entity)
+void ai_ClearWorkerAiFlag(Ent4833a0* entity)
 {
 	Ent4833a0* found;
 	int i;
@@ -383,10 +383,10 @@ void ai_PlanMasterProduction(Master47de* master)
 	ai_TryHireWorker((ENTITY_SLOT*) e);
 	gm_TryAutoUpgradeBuildingSlots((char*) rec1, (ENTITY_SLOT*) e, 0x4b);
 	ai_RequestAusbauUpgrade((char*) rec1, (ENTITY_SLOT*) e, 0x19);
-	ai_BuyStallGoods((ENTITY_SLOT*) e);
+	ai_UpgradeMasterBuilding((ENTITY_SLOT*) e);
 	ai_FlagWorkerTrainingNeeded((int) e);
 	ai_SendAction0x8f((char*) e);
-	gm_UpdateWorkerArrival((Ent4833a0*) e);
+	ai_ClearWorkerAiFlag((Ent4833a0*) e);
 	if (gm_GameTimeHour != 8 && gm_GameTimeHour != 0xd) {
 		for (i = 0; i < ai_ProductionGoodsCount; i++) {
 			if (ai_ProductionGoodsPlans[i].goods_id == e->f_1bc) {
@@ -523,7 +523,7 @@ void ai_PlanMasterProduction(Master47de* master)
 	}
 	e->f_1bc = 0;
 tail:
-	ai_RequestProductionGoods((void*) rec1);
+	ai_ClearUnusedPlannedStorage((void*) rec1);
 	ai_PlanResourceRestock((int) e, (void*) rec1);
 	for (i = 0; i < ai_ProductionGoodsCount; i++) {
 		if ((ai_ProductionGoodsPlans[i].flags & 8) != 0) {
@@ -766,7 +766,7 @@ void ai_RunWorkshopMaster(Master47de* master)
 	ai_ManageMeisterWorkers((ENTITY_SLOT*) e);
 	gm_TryAutoUpgradeBuildingSlots((char*) stk, (ENTITY_SLOT*) e, 0x4b);
 	ai_RequestAusbauUpgrade((char*) stk, (ENTITY_SLOT*) e, 0x19);
-	ai_BuyStallGoods((ENTITY_SLOT*) e);
+	ai_UpgradeMasterBuilding((ENTITY_SLOT*) e);
 
 	found = 0;
 	if (gm_GameTimeHour != 8 && gm_GameTimeHour != 0xd) {
@@ -873,7 +873,7 @@ void ai_RunWorkshopMaster(Master47de* master)
 	e->item = 0;
 
 after_start:
-	ai_RequestProductionGoods((void*) stk);
+	ai_ClearUnusedPlannedStorage((void*) stk);
 	ai_PlanResourceRestock((int) e, (void*) stk);
 
 	for (i = 0; i < ai_ProductionGoodsCount; i++) {
@@ -1495,7 +1495,7 @@ typedef struct {
 /* ADDRESS: GOLDTL 0x00485970 */
 /* ADDRESS: GOLDDETL 0x00474920 */
 /* ADDRESS: GOLDDE 0x004864b0 */
-void ai_CollectThiefGoodsResources(void* actorArg, char* buildingPtr, int skipSell)
+void ai_BuildFernTradeLists(void* actorArg, char* buildingPtr, int skipSell)
 {
 	ENTITY_SLOT* actor = (ENTITY_SLOT*) actorArg;
 	int building;
@@ -2502,7 +2502,7 @@ static const float flt_0_005 = 0.005f;
 /* ADDRESS: GOLDDETL 0x00476420 */
 /* ADDRESS: GOLDTL 0x00487470 */
 /* ADDRESS: GOLDDE 0x00487fb0 */
-void ai_BuyStallGoods(ENTITY_SLOT* actor)
+void ai_UpgradeMasterBuilding(ENTITY_SLOT* actor)
 {
 	unsigned int found;
 	int cand;
@@ -3311,7 +3311,7 @@ typedef struct Ent4888a0 {
 /* ADDRESS: GOLDTL 0x004888a0 */
 /* ADDRESS: GOLDDETL 0x00477770 */
 /* ADDRESS: GOLDDE 0x00489300 */
-int ai_FlagIdleWorkersForRecovery(Ent4888a0* meister)
+int ai_PickWorkersForTraining(Ent4888a0* meister)
 {
 	int found;
 	int i;
@@ -3493,7 +3493,7 @@ typedef struct WORKER_RECOVERY_RACE {
 
 /* ADDRESS: GOLDDETL 0x00477ad0 */
 /* ADDRESS: GOLDDE 0x00489660 */
-void ai_DispatchWorkerRecovery(WORKER_RECOVERY_UNIT* meister)
+void ai_PostWorkerTraining(WORKER_RECOVERY_UNIT* meister)
 {
 	WORKER_RECOVERY_MSG msg;
 	OBJECT_INSTANCE* res;

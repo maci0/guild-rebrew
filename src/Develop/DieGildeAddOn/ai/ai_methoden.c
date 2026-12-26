@@ -800,7 +800,7 @@ int am_RunDummyFortpflanzung(void)
 /* Inferred name. */
 /* ADDRESS: GOLDDETL 0x004844a0 */
 /* ADDRESS: GOLDDE 0x00496030 */
-int cm_TestCommandResult(int cmd, int dummy, char* result)
+int ai_PlanMethodUnversehrtheit(int cmd, int dummy, char* result)
 {
 	if (cmd != 0) {
 		return 0;
@@ -8670,7 +8670,7 @@ int am_RegisterGameMethods(char* e)
 	d.type = 0x1;
 	strcpy(d.name, "DummyUnversehrtheit");
 	d.score = ai_ComputeBaseActionScore;
-	d.start = cm_TestCommandResult;
+	d.start = ai_PlanMethodUnversehrtheit;
 	d.run = cm_RunDummyUnversehrtheit;
 	d.flags = 0x1;
 	if (am_RegisterMethod(&d, e) == 0) {

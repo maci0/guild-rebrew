@@ -2359,7 +2359,7 @@ int d2_CheckActionBlocker(void* p, int flag);
 float gm_CalcActionCompletionTime(int, int*);
 void gm_AddTime(void*, int, int, int);
 int gm_CountChildren(char* e, int* out_count);
-int gm_ResolveWirtshausOffer();
+int gm_SetupDiceGame();
 int gm_IsDiceStageValid();
 int gm_ExecuteDiceStage();
 int ai_EvalBlackjackAction();
@@ -11563,7 +11563,7 @@ void d2_ShowWirtshausDialog(void)
 				else if (d2_CurrentElementId == third_offer_item_id) {
 					offer_kind_dice_action_or_text_handle = 4;
 				}
-				gm_ResolveWirtshausOffer(local_player_entity, &offer_price, offer_kind_dice_action_or_text_handle);
+				gm_SetupDiceGame(local_player_entity, &offer_price, offer_kind_dice_action_or_text_handle);
 				d2_DialogCloseRequested = 1;
 			}
 		} while (main_RunFrameLoop(WIRT_FRAME_CALLBACK, 0x777c7));
@@ -12018,7 +12018,7 @@ void d2_ShowWirtshausDialog(void)
 			else if (d2_CurrentElementId == third_offer_item_id) {
 				offer_kind_dice_action_or_text_handle = 4;
 			}
-			gm_ResolveWirtshausOffer(local_player_entity, &deal, offer_kind_dice_action_or_text_handle);
+			gm_SetupDiceGame(local_player_entity, &deal, offer_kind_dice_action_or_text_handle);
 			d2_DialogCloseRequested = 1;
 		}
 	} while (main_RunFrameLoop(WIRT_FRAME_CALLBACK, 0x777c7));

@@ -173227,109 +173227,139 @@ updated_by = "data"
 updated_at = "2026-12-26T04:28:30+00:00"
 
 ["GOLD.0x014673e6"]
-name = "g_14673e6"
+name = "io_ActiveInputDeltaX"
 storage_kind = "alias"
 backing = "io_ActiveInputCursorX"
 type = "short"
 size = 2
+updated_by = "data"
+updated_at = "2026-12-26T04:47:20+00:00"
 
 ["GOLD.0x014673e8"]
-name = "g_14673e8"
+name = "io_ActiveInputDeltaY"
 storage_kind = "alias"
 backing = "io_ActiveInputCursorX"
 type = "short"
 size = 2
+updated_by = "data"
+updated_at = "2026-12-26T04:47:20+00:00"
 
 ["GOLD.0x014673ea"]
-name = "g_14673ea"
+name = "io_ActiveInputWheelDelta"
 storage_kind = "alias"
 backing = "io_ActiveInputCursorX"
 type = "short"
 size = 2
+updated_by = "data"
+updated_at = "2026-12-26T04:47:20+00:00"
 
 ["GOLD.0x014673ec"]
-name = "g_14673ec"
+name = "io_ActiveInputLeftClicked"
 storage_kind = "alias"
 backing = "io_ActiveInputCursorX"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:47:20+00:00"
 
 ["GOLD.0x014673f0"]
-name = "g_14673f0"
+name = "io_ActiveInputLeftHeld"
 storage_kind = "alias"
 backing = "io_ActiveInputCursorX"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:47:20+00:00"
 
 ["GOLD.0x014673f8"]
-name = "g_14673f8"
+name = "io_ActiveInputLeftPressed"
 storage_kind = "alias"
 backing = "io_ActiveInputCursorX"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:47:20+00:00"
 
 ["GOLD.0x014673fc"]
-name = "g_14673fc"
+name = "io_ActiveInputLeftDragLock"
 storage_kind = "alias"
 backing = "io_ActiveInputCursorX"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:47:20+00:00"
 
 ["GOLD.0x01467400"]
-name = "g_1467400"
+name = "io_ActiveInputRightReleased"
 storage_kind = "alias"
 backing = "io_ActiveInputCursorX"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:47:20+00:00"
 
 ["GOLD.0x01467404"]
-name = "g_1467404"
+name = "io_ActiveInputRightHeld"
 storage_kind = "alias"
 backing = "io_ActiveInputCursorX"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:47:20+00:00"
 
 ["GOLD.0x0146740c"]
-name = "g_146740c"
+name = "io_ActiveInputRightPressed"
 storage_kind = "alias"
 backing = "io_ActiveInputCursorX"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:47:20+00:00"
 
 ["GOLD.0x01467410"]
-name = "g_1467410"
+name = "io_ActiveInputMiddleReleased"
 storage_kind = "alias"
 backing = "io_ActiveInputCursorX"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:47:20+00:00"
 
 ["GOLD.0x01467414"]
-name = "g_1467414"
+name = "io_ActiveInputMiddleHeld"
 storage_kind = "alias"
 backing = "io_ActiveInputCursorX"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:47:20+00:00"
 
 ["GOLD.0x0146741c"]
-name = "g_146741c"
+name = "io_ActiveInputMiddlePressed"
 storage_kind = "alias"
 backing = "io_ActiveInputCursorX"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:47:20+00:00"
 
 ["GOLD.0x01467420"]
-name = "g_1467420"
+name = "io_ActiveInputWheelUp"
 storage_kind = "alias"
 backing = "io_ActiveInputCursorX"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:47:20+00:00"
 
 ["GOLD.0x01467424"]
-name = "g_1467424"
+name = "io_ActiveInputWheelDown"
 storage_kind = "alias"
 backing = "io_ActiveInputCursorX"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:47:20+00:00"
 
 ["GOLD.0x01467440"]
 name = "io_QueuedInputStates"
@@ -173340,22 +173370,22 @@ updated_by = "data"
 updated_at = "2026-12-23T22:53:07+00:00"
 
 ["GOLD.0x01467488"]
-name = "g_1467488"
+name = "io_QueuedInputFirstPending"
 type = "int"
 size = 4
 storage_kind = "alias"
 backing = "io_QueuedInputStates"
 updated_by = "data"
-updated_at = "2026-12-24T02:42:08+00:00"
+updated_at = "2026-12-26T04:47:20+00:00"
 
 ["GOLD.0x01467dbc"]
-name = "g_1467dbc"
+name = "io_QueuedInputLastPending"
 type = "int"
 size = 4
 storage_kind = "alias"
 backing = "io_QueuedInputStates"
 updated_by = "data"
-updated_at = "2026-12-24T02:42:08+00:00"
+updated_at = "2026-12-26T04:47:20+00:00"
 
 ["GOLD.0x014681c1"]
 name = "g_14cf701"
@@ -173871,14 +173901,18 @@ updated_by = "rename"
 updated_at = "2026-12-25T15:36:43+00:00"
 
 ["GOLDTL.0x006b5c70"]
-name = "g_6b5c70"
+name = "io_SavedMouseTopBound"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:47:15+00:00"
 
 ["GOLDTL.0x006b5c74"]
-name = "g_6b5c74"
+name = "io_SavedMouseLeftBound"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:47:15+00:00"
 
 ["GOLDTL.0x006b5cb0"]
 name = "io_RepeatKeyScancode"
@@ -178483,22 +178517,22 @@ updated_by = "data"
 updated_at = "2026-12-23T22:52:26+00:00"
 
 ["GOLDTL.0x014ce9c8"]
-name = "g_14ce9c8"
+name = "io_QueuedInputFirstPending"
 type = "int"
 size = 4
 storage_kind = "alias"
 backing = "io_QueuedInputStates"
 updated_by = "data"
-updated_at = "2026-12-24T02:42:18+00:00"
+updated_at = "2026-12-26T04:47:15+00:00"
 
 ["GOLDTL.0x014cf2fc"]
-name = "g_14cf2fc"
+name = "io_QueuedInputLastPending"
 type = "int"
 size = 4
 storage_kind = "alias"
 backing = "io_QueuedInputStates"
 updated_by = "data"
-updated_at = "2026-12-24T02:42:18+00:00"
+updated_at = "2026-12-26T04:47:15+00:00"
 
 ["GOLDTL.0x014cf701"]
 name = "g_14cf701"
@@ -184780,109 +184814,139 @@ updated_by = "data"
 updated_at = "2026-12-26T04:28:32+00:00"
 
 ["GOLDDE.0x014673e6"]
-name = "g_14673e6"
+name = "io_ActiveInputDeltaX"
 storage_kind = "alias"
 backing = "io_ActiveInputCursorX"
 type = "short"
 size = 2
+updated_by = "data"
+updated_at = "2026-12-26T04:47:22+00:00"
 
 ["GOLDDE.0x014673e8"]
-name = "g_14673e8"
+name = "io_ActiveInputDeltaY"
 storage_kind = "alias"
 backing = "io_ActiveInputCursorX"
 type = "short"
 size = 2
+updated_by = "data"
+updated_at = "2026-12-26T04:47:22+00:00"
 
 ["GOLDDE.0x014673ea"]
-name = "g_14673ea"
+name = "io_ActiveInputWheelDelta"
 storage_kind = "alias"
 backing = "io_ActiveInputCursorX"
 type = "short"
 size = 2
+updated_by = "data"
+updated_at = "2026-12-26T04:47:22+00:00"
 
 ["GOLDDE.0x014673ec"]
-name = "g_14673ec"
+name = "io_ActiveInputLeftClicked"
 storage_kind = "alias"
 backing = "io_ActiveInputCursorX"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:47:22+00:00"
 
 ["GOLDDE.0x014673f0"]
-name = "g_14673f0"
+name = "io_ActiveInputLeftHeld"
 storage_kind = "alias"
 backing = "io_ActiveInputCursorX"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:47:22+00:00"
 
 ["GOLDDE.0x014673f8"]
-name = "g_14673f8"
+name = "io_ActiveInputLeftPressed"
 storage_kind = "alias"
 backing = "io_ActiveInputCursorX"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:47:22+00:00"
 
 ["GOLDDE.0x014673fc"]
-name = "g_14673fc"
+name = "io_ActiveInputLeftDragLock"
 storage_kind = "alias"
 backing = "io_ActiveInputCursorX"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:47:22+00:00"
 
 ["GOLDDE.0x01467400"]
-name = "g_1467400"
+name = "io_ActiveInputRightReleased"
 storage_kind = "alias"
 backing = "io_ActiveInputCursorX"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:47:22+00:00"
 
 ["GOLDDE.0x01467404"]
-name = "g_1467404"
+name = "io_ActiveInputRightHeld"
 storage_kind = "alias"
 backing = "io_ActiveInputCursorX"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:47:22+00:00"
 
 ["GOLDDE.0x0146740c"]
-name = "g_146740c"
+name = "io_ActiveInputRightPressed"
 storage_kind = "alias"
 backing = "io_ActiveInputCursorX"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:47:22+00:00"
 
 ["GOLDDE.0x01467410"]
-name = "g_1467410"
+name = "io_ActiveInputMiddleReleased"
 storage_kind = "alias"
 backing = "io_ActiveInputCursorX"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:47:22+00:00"
 
 ["GOLDDE.0x01467414"]
-name = "g_1467414"
+name = "io_ActiveInputMiddleHeld"
 storage_kind = "alias"
 backing = "io_ActiveInputCursorX"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:47:22+00:00"
 
 ["GOLDDE.0x0146741c"]
-name = "g_146741c"
+name = "io_ActiveInputMiddlePressed"
 storage_kind = "alias"
 backing = "io_ActiveInputCursorX"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:47:22+00:00"
 
 ["GOLDDE.0x01467420"]
-name = "g_1467420"
+name = "io_ActiveInputWheelUp"
 storage_kind = "alias"
 backing = "io_ActiveInputCursorX"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:47:22+00:00"
 
 ["GOLDDE.0x01467424"]
-name = "g_1467424"
+name = "io_ActiveInputWheelDown"
 storage_kind = "alias"
 backing = "io_ActiveInputCursorX"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:47:22+00:00"
 
 ["GOLDDE.0x01467440"]
 name = "io_QueuedInputStates"
@@ -184893,22 +184957,22 @@ updated_by = "data"
 updated_at = "2026-12-23T22:54:11+00:00"
 
 ["GOLDDE.0x01467488"]
-name = "g_1467488"
+name = "io_QueuedInputFirstPending"
 type = "int"
 size = 4
 storage_kind = "alias"
 backing = "io_QueuedInputStates"
 updated_by = "data"
-updated_at = "2026-12-24T02:42:22+00:00"
+updated_at = "2026-12-26T04:47:22+00:00"
 
 ["GOLDDE.0x01467dbc"]
-name = "g_1467dbc"
+name = "io_QueuedInputLastPending"
 type = "int"
 size = 4
 storage_kind = "alias"
 backing = "io_QueuedInputStates"
 updated_by = "data"
-updated_at = "2026-12-24T02:42:22+00:00"
+updated_at = "2026-12-26T04:47:22+00:00"
 
 ["GOLDDE.0x014681c1"]
 name = "g_14cf701"
@@ -190237,22 +190301,22 @@ updated_by = "data"
 updated_at = "2026-12-23T22:53:25+00:00"
 
 ["GOLDDETL.0x014738c8"]
-name = "g_14ce9c8"
+name = "io_QueuedInputFirstPending"
 type = "int"
 size = 4
 storage_kind = "alias"
 backing = "io_QueuedInputStates"
 updated_by = "data"
-updated_at = "2026-12-24T02:42:31+00:00"
+updated_at = "2026-12-26T04:49:07+00:00"
 
 ["GOLDDETL.0x014741fc"]
-name = "g_14cf2fc"
+name = "io_QueuedInputLastPending"
 type = "int"
 size = 4
 storage_kind = "alias"
 backing = "io_QueuedInputStates"
 updated_by = "data"
-updated_at = "2026-12-24T02:42:31+00:00"
+updated_at = "2026-12-26T04:49:07+00:00"
 
 ["GOLDDETL.0x01474601"]
 name = "g_14cf701"
@@ -193819,3 +193883,4 @@ section = ".bss"
 file = "src/Develop/Units/net/net.c"
 updated_by = "data"
 updated_at = "2026-12-24T23:34:39+00:00"
+

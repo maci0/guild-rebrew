@@ -40,7 +40,7 @@
       "basis": "source"
     },
     {
-      "function": "d2_HandleMissionTurnEnd",
+      "function": "d2_ShowMissionDoneDialog",
       "module": "GOLDTL",
       "va": "0x004b6470",
       "basis": "source"
@@ -180,7 +180,7 @@
     {
       "id": "ui-d2-mission-turn-end-dialogs",
       "label": "Mission turn end dialog routing",
-      "doc": "Picks the dialog shown when a mission ends its turn. main_RunFrameLoop calls d2_HandleMissionTurnEnd once per frame while gm_ActiveMissionEntityId is set in the world HUD. Single player goes to d2_FinishHistoryMissionDialog.",
+      "doc": "Picks the dialog shown when a mission ends its turn. main_RunFrameLoop calls d2_ShowMissionDoneDialog once per frame while gm_ActiveMissionEntityId is set in the world HUD. Single player goes to d2_FinishHistoryMissionDialog.",
       "machine": "ui-d2-mission-turn-end-dialogs"
     },
     {

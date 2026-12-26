@@ -173,7 +173,7 @@ int gm_IsSlotPlayerPerson(int slot)
 /* ADDRESS: GOLDTL 0x004ae260 */
 /* ADDRESS: GOLDDETL 0x0049c580 */
 /* ADDRESS: GOLDDE 0x004ae120 */
-int gm_IsSlotActiveBuilding(int slot)
+int gm_IsLivingPersonKind0(int slot)
 {
 	int o;
 
@@ -1653,7 +1653,7 @@ int hst_HandleRndNpcEinwohner(int selectionMode, int pairs, int idx, char* text,
 			if (hst_IsCandidateUnlisted(*(int*) slotCursor) != 0) {
 				entityRecord = slotCursor - 4;
 				if (flag == 0 || *(unsigned char*) (slotCursor + 5) == wantGender) {
-					if (gm_IsSlotActiveBuilding(i) != 0) {
+					if (gm_IsLivingPersonKind0(i) != 0) {
 						break;
 					}
 					entityRecord = 0;

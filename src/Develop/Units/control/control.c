@@ -36,10 +36,7 @@
 
 #if defined(REBREW_GOLD)
 #define INPUT_STATE_C_ADDR ((int) &io_ActiveInputCursorX + 0x20)
-#define io_DirectInputInstance g_1467364
 #define g_14ce980 g_1467440
-#define g_14ce9c8 g_1467488
-#define g_14cf2fc g_1467dbc
 #define MIN410F20(a, b) ((a) < (b) ? (a) : (b))
 #define MAX410F20(a, b) ((a) > (b) ? (a) : (b))
 #endif
@@ -196,19 +193,13 @@ struct IO_CURSOR_STATE {
 extern int io_ActiveInputState[];
 extern short io_ActiveInputCursorX;
 
-#if defined(REBREW_GOLD)
-extern HINSTANCE g_1467364;
-#endif
-
-#if !defined(REBREW_GOLD)
 extern HINSTANCE io_DirectInputInstance;
-#endif
 extern char IID_IDirectInput8A[];
 HRESULT __stdcall DirectInput8Create(HINSTANCE hinst, DWORD version, const void* iid, void** out, void* outer);
 
 #if defined(REBREW_GOLD)
-extern int io_GoldMouseAcquireFlags;
-extern short g_14673e4;
+extern int io_MouseAcquireFlags;
+extern short io_MouseWheelDelta;
 #endif
 extern int io_LeftClickDownTick;
 extern int io_ClickOriginX;
@@ -229,46 +220,30 @@ extern IoInputSlot g_1467440[];
 extern IoInputSlot g_14ce980[];
 #endif
 
-#if defined(REBREW_GOLD)
-extern int g_1467488;
-#endif
-
-#if !defined(REBREW_GOLD)
-extern int g_14ce9c8;
-#endif
+extern int io_QueuedInputFirstPending;
+extern int io_QueuedInputLastPending;
 
 #if defined(REBREW_GOLD)
-extern int g_1467dbc;
-#endif
-
-#if !defined(REBREW_GOLD)
-extern int g_14cf2fc;
-#endif
-
-#if defined(REBREW_GOLD)
-extern MouseDevice410F20* g_1467360;
-extern int g_146735c;
-extern short g_1467380;
-extern short g_1467382;
-extern int g_14673a8;
-extern short g_14673e0;
-extern short g_14673e2;
-extern short g_14673e6;
-extern short g_14673e8;
-extern short g_14673ea;
-extern int g_14673ec;
-extern int g_14673f0;
-extern int g_14673f8;
-extern int g_14673fc;
-extern int g_1467400;
-extern int g_1467404;
-extern int g_146740c;
-extern int g_1467410;
-extern int g_1467414;
-extern int g_146741c;
-extern int g_1467420;
-extern int g_1467424;
-extern int g_6310b8;
+extern short io_CursorXGold;
+extern short io_CursorYGold;
+extern int io_MiddleButtonHeld;
+extern short io_ActiveInputCursorX;
+extern short CursorY2;
+extern short io_ActiveInputDeltaX;
+extern short io_ActiveInputDeltaY;
+extern short io_ActiveInputWheelDelta;
+extern int io_ActiveInputLeftClicked;
+extern int io_ActiveInputLeftHeld;
+extern int io_ActiveInputLeftPressed;
+extern int io_ActiveInputLeftDragLock;
+extern int io_ActiveInputRightReleased;
+extern int io_ActiveInputRightHeld;
+extern int io_ActiveInputRightPressed;
+extern int io_ActiveInputMiddleReleased;
+extern int io_ActiveInputMiddleHeld;
+extern int io_ActiveInputMiddlePressed;
+extern int io_ActiveInputWheelUp;
+extern int io_ActiveInputWheelDown;
 __declspec(dllimport) int __stdcall GetCursorPos(Pt410F20*);
 __declspec(dllimport) int __stdcall ScreenToClient(void*, Pt410F20*);
 __declspec(dllimport) int __stdcall ClientToScreen(void*, Pt410F20*);
@@ -276,16 +251,12 @@ __declspec(dllimport) int __stdcall SetCursorPos(int, int);
 #endif
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-extern INPUT_DEVICE_io_PollDirectInputMouse* g_14ce8a0;
-extern void* g_14ce89c;
-extern int g_14ce8d0;
-extern int g_14ce8d8;
-extern int g_14ce920;
-extern short g_14ce922;
-extern short g_14ce8c0;
-extern short g_14ce8c2;
-extern short g_14cf900;
-extern short g_14cf902;
+extern int io_LeftButtonHeld;
+extern int io_LeftButtonPressed;
+extern short io_MouseY;
+extern short io_ActiveCursorX;
+extern short io_ActiveCursorY;
+extern short io_PolledCursorY;
 __declspec(dllimport) BOOL __stdcall ClientToScreen(void*, POINT_io_PollDirectInputMouse*);
 __declspec(dllimport) BOOL __stdcall SetCursorPos(int, int);
 #endif
@@ -302,10 +273,10 @@ extern IO_INPUT_STATE io_QueuedInputStates[32];
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 extern int io_SavedMouseRightBound;
 extern int io_SavedMouseBottomBound;
-extern int g_6b5c70;
-extern int g_6b5c74;
-extern int g_6b5c80;
-extern int g_6b5c84;
+extern int io_SavedMouseTopBound;
+extern int io_SavedMouseLeftBound;
+extern int io_MouseLeftBound;
+extern int io_MouseTopBound;
 #endif
 extern int io_PolledLeftButtonPressed;
 extern int io_PolledRightButtonPressed;
@@ -326,22 +297,16 @@ int io_MouseLeftBound = 0;
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 int io_SavedMouseBottomBound = 0;
-int g_6b5c70 = 0;
-int g_6b5c74 = 0;
+int io_SavedMouseTopBound = 0;
+int io_SavedMouseLeftBound = 0;
 #endif
 
 #if !defined(REBREW_GOLD)
-int g_6b5c80 = 0;
+int io_MouseLeftBound = 0;
 #endif
 int io_MouseTopBound = 0;
 
-#if defined(REBREW_GOLD)
-int g_6310b8 = 0;
-#endif
-
-#if !defined(REBREW_GOLD)
 int io_MouseAcquireFlags = 0;
-#endif
 int io_MessageBoxClickPending = 0;
 int io_InputSuspended = 0;
 int io_SwapMouseButtonsFlag = 0;
@@ -353,17 +318,12 @@ int io_ClickOriginY = 0;
 int io_LeftDoubleClickTick = 0;
 int io_RepeatKeyScancode = 0;
 
-#if defined(REBREW_GOLDDETL)
 HWND io_InputHwnd;
 INPUT_DEVICE* io_MouseDevice;
-#endif
 
 #if defined(REBREW_GOLD)
-int g_146735c;
-MouseDevice410F20* g_1467360;
-HINSTANCE g_1467364;
-short g_1467380;
-short g_1467382;
+short io_CursorXGold;
+short io_CursorYGold;
 #endif
 
 #if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
@@ -372,55 +332,23 @@ char io_NetSyncStateShort2[2];
 char io_NetSyncStateShort4[2];
 #endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-void* g_14ce89c;
-INPUT_DEVICE_io_PollDirectInputMouse* g_14ce8a0;
-#endif
-
-#if !defined(REBREW_GOLD)
 HINSTANCE io_DirectInputInstance;
-#endif
-
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-short g_14ce8c0;
-#endif
-
-#if defined(REBREW_GOLDDETL)
-int g_14ce8c0[19];
-#endif
 
 #if !defined(REBREW_GOLD)
-short g_14ce8c2;
+short io_ActiveCursorX;
+short io_ActiveCursorY;
 #endif
 int io_LeftButtonClicked;
 
-#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
 int io_LeftButtonHeld;
-#endif
-
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-int g_14ce8d0;
-#endif
 int io_LeftButtonDoubleClicked;
 
-#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
 int io_LeftButtonPressed;
-#endif
-
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-int g_14ce8d8;
-#endif
 int io_LeftButtonDragLock;
 int dword_14ce8e0;
 int io_RightButtonHeld;
 
-#if defined(REBREW_GOLD)
-int g_14673a8;
-#endif
-
-#if !defined(REBREW_GOLD)
-int g_14ce8e8;
-#endif
+int io_MiddleButtonHeld;
 int io_RightButtonPressed;
 
 #if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
@@ -439,38 +367,36 @@ short io_MouseY;
 #endif
 
 #if defined(REBREW_GOLD)
-short g_14673e0;
+short io_ActiveInputCursorX;
 short CursorY2;
-short g_14673e4;
-short g_14673e6;
-short g_14673e8;
-short g_14673ea;
-int g_14673ec;
-int g_14673f0;
-int g_14673f8;
-int g_14673fc;
-int g_1467400;
-int g_1467404;
-int g_146740c;
-int g_1467410;
-int g_1467414;
-int g_146741c;
-int g_1467420;
-int g_1467424;
-int g_1467488;
-int g_1467dbc;
+short io_MouseWheelDelta;
+short io_ActiveInputDeltaX;
+short io_ActiveInputDeltaY;
+short io_ActiveInputWheelDelta;
+int io_ActiveInputLeftClicked;
+int io_ActiveInputLeftHeld;
+int io_ActiveInputLeftPressed;
+int io_ActiveInputLeftDragLock;
+int io_ActiveInputRightReleased;
+int io_ActiveInputRightHeld;
+int io_ActiveInputRightPressed;
+int io_ActiveInputMiddleReleased;
+int io_ActiveInputMiddleHeld;
+int io_ActiveInputMiddlePressed;
+int io_ActiveInputWheelUp;
+int io_ActiveInputWheelDown;
 #endif
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-int g_14ce920;
-short g_14ce922;
+int io_ActiveInputState[19];
+short io_MouseY;
 #endif
 
 #if !defined(REBREW_GOLD)
 short io_MouseWheelDelta;
-int g_14ce9c8;
-int g_14cf2fc;
 #endif
+int io_QueuedInputFirstPending;
+int io_QueuedInputLastPending;
 unsigned short io_KeyTranslateTable[256];
 unsigned char io_KeyDownTable[256];
 
@@ -484,19 +410,15 @@ char io_RightKeyDown;
 char io_DownKeyDown;
 
 #if defined(REBREW_GOLD)
-int g_14683c0[19];
+short io_PolledCursorX;
+#endif
+
+#if !defined(REBREW_GOLD)
+int io_PolledCursorState[19];
 #endif
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-short g_14cf900;
-#endif
-
-#if defined(REBREW_GOLDDETL)
-int g_14cf900[19];
-#endif
-
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-short g_14cf902;
+short io_PolledCursorY;
 #endif
 int io_PolledLeftButtonClicked;
 int io_PolledLeftButtonHeld;
@@ -716,12 +638,6 @@ int io_AcquireMouse(int enable)
 }
 
 #if defined(REBREW_GOLD)
-#define io_MouseAcquireFlags io_GoldMouseAcquireFlags
-#endif
-#if defined(REBREW_GOLD)
-#define io_MouseWheelDelta g_14673e4
-#endif
-#if defined(REBREW_GOLD)
 #define io_ActiveInputState (&io_ActiveInputCursorX)
 #endif
 #if defined(REBREW_GOLD)
@@ -843,12 +759,6 @@ int io_InitDirectInput(HWND hwnd, HINSTANCE hinst, int flags)
 #endif
 #if defined(REBREW_GOLD)
 #undef io_ActiveInputState
-#endif
-#if defined(REBREW_GOLD)
-#undef io_MouseWheelDelta
-#endif
-#if defined(REBREW_GOLD)
-#undef io_MouseAcquireFlags
 #endif
 
 /* ADDRESS: GOLDDETL 0x00410770 */
@@ -1012,12 +922,12 @@ void io_UpdateMouseClickState(void)
 		int* p;
 
 		i = 0x1f;
-		if (g_14cf2fc == 0) {
-			p = &g_14cf2fc;
+		if (io_QueuedInputLastPending == 0) {
+			p = &io_QueuedInputLastPending;
 			do {
 				p = (int*) ((char*) p - 0x4c);
 				i--;
-				if ((int) p < (int) &g_14ce9c8) {
+				if ((int) p < (int) &io_QueuedInputFirstPending) {
 					i = 0;
 					goto store_slot;
 				}
@@ -1068,62 +978,64 @@ void io_PollMouseInput(void)
 	int v;
 
 	count = 1;
-	g_14673e6 = 0;
-	g_14673e8 = 0;
-	g_14673ea = 0;
-	if (g_1467360 == 0) {
+	io_ActiveInputDeltaX = 0;
+	io_ActiveInputDeltaY = 0;
+	io_ActiveInputWheelDelta = 0;
+	if (io_MouseDevice == 0) {
 		return;
 	}
 	while (1) {
-		g_14673f8 = 0;
-		g_14673ec = 0;
-		g_14673fc = 0;
-		g_146740c = 0;
-		g_1467400 = 0;
-		g_146741c = 0;
-		g_1467410 = 0;
-		g_1467420 = 0;
-		g_1467424 = 0;
-		if (g_1467360->vtbl->GetDeviceData(g_1467360, sizeof(ev), &ev, &count, 0) < 0 || count == 0) {
+		io_ActiveInputLeftPressed = 0;
+		io_ActiveInputLeftClicked = 0;
+		io_ActiveInputLeftDragLock = 0;
+		io_ActiveInputRightPressed = 0;
+		io_ActiveInputRightReleased = 0;
+		io_ActiveInputMiddlePressed = 0;
+		io_ActiveInputMiddleReleased = 0;
+		io_ActiveInputWheelUp = 0;
+		io_ActiveInputWheelDown = 0;
+		if (io_MouseDevice->vtbl->GetDeviceData(io_MouseDevice, sizeof(ev), (LPDIDEVICEOBJECTDATA) &ev, &count, 0) <
+				0 ||
+			count == 0) {
 			break;
 		}
 		switch (ev.dwOfs) {
 		case 0:
 			v = (int) (((float) io_MouseSensitivityLevel / 256.0f) * ev.dwData);
-			g_14673e0 += (short) v;
-			g_14673e6 = (short) v;
+			io_ActiveInputCursorX += (short) v;
+			io_ActiveInputDeltaX = (short) v;
 			break;
 		case 4:
 			v = (int) (((float) io_MouseSensitivityLevel / 256.0f) * ev.dwData);
-			g_14673e2 += (short) v;
-			g_14673e8 = (short) v;
+			CursorY2 += (short) v;
+			io_ActiveInputDeltaY = (short) v;
 			break;
 		case 8:
 			v = (io_MouseSensitivityLevel * ev.dwData) >> 8;
 			if (v > 0) {
-				g_1467424 = 1;
+				io_ActiveInputWheelDown = 1;
 			}
 			else if (v < 0) {
-				g_1467420 = 1;
+				io_ActiveInputWheelUp = 1;
 			}
-			g_14673e4 += (short) v;
-			g_14673ea = (short) v;
+			io_MouseWheelDelta += (short) v;
+			io_ActiveInputWheelDelta = (short) v;
 			io_UpdateMouseClickState();
 			break;
 		case 12:
 			v = ev.dwData;
 			if (v & 0x80) {
-				g_14673f0 = 1;
-				g_14673ec = 0;
-				if (g_14673a8 == 0) {
-					g_14673f8 = 1;
+				io_ActiveInputLeftHeld = 1;
+				io_ActiveInputLeftClicked = 0;
+				if (io_MiddleButtonHeld == 0) {
+					io_ActiveInputLeftPressed = 1;
 				}
 				io_SwapMouseButtons();
 				io_UpdateMouseClickState();
 			}
 			if (!(v & 0x80)) {
-				g_14673ec = 1;
-				g_14673f0 = 0;
+				io_ActiveInputLeftClicked = 1;
+				io_ActiveInputLeftHeld = 0;
 				io_SwapMouseButtons();
 				io_UpdateMouseClickState();
 			}
@@ -1131,15 +1043,15 @@ void io_PollMouseInput(void)
 		case 13:
 			v = ev.dwData;
 			if (v & 0x80) {
-				g_1467404 = 1;
-				g_1467400 = 0;
-				g_146740c = 1;
+				io_ActiveInputRightHeld = 1;
+				io_ActiveInputRightReleased = 0;
+				io_ActiveInputRightPressed = 1;
 				io_SwapMouseButtons();
 				io_UpdateMouseClickState();
 			}
 			if (!(v & 0x80)) {
-				g_1467400 = 1;
-				g_1467404 = 0;
+				io_ActiveInputRightReleased = 1;
+				io_ActiveInputRightHeld = 0;
 				io_SwapMouseButtons();
 				io_UpdateMouseClickState();
 			}
@@ -1147,50 +1059,50 @@ void io_PollMouseInput(void)
 		case 14:
 			v = ev.dwData;
 			if (v & 0x80) {
-				g_1467414 = 1;
-				g_1467410 = 0;
-				g_146741c = 1;
+				io_ActiveInputMiddleHeld = 1;
+				io_ActiveInputMiddleReleased = 0;
+				io_ActiveInputMiddlePressed = 1;
 				io_SwapMouseButtons();
 				io_UpdateMouseClickState();
 			}
 			if (!(v & 0x80)) {
-				g_1467410 = 1;
-				g_1467414 = 0;
+				io_ActiveInputMiddleReleased = 1;
+				io_ActiveInputMiddleHeld = 0;
 				io_SwapMouseButtons();
 				io_UpdateMouseClickState();
 			}
 			break;
 		}
 	}
-	if ((int) g_14673e0 < io_MouseLeftBound) {
-		g_14673e0 = (short) io_MouseLeftBound;
+	if ((int) io_ActiveInputCursorX < io_MouseLeftBound) {
+		io_ActiveInputCursorX = (short) io_MouseLeftBound;
 	}
-	if ((int) g_14673e0 > io_MouseRightBound) {
-		g_14673e0 = (short) io_MouseRightBound;
+	if ((int) io_ActiveInputCursorX > io_MouseRightBound) {
+		io_ActiveInputCursorX = (short) io_MouseRightBound;
 	}
-	if ((int) g_14673e2 < io_MouseTopBound) {
-		g_14673e2 = (short) io_MouseTopBound;
+	if ((int) CursorY2 < io_MouseTopBound) {
+		CursorY2 = (short) io_MouseTopBound;
 	}
-	if ((int) g_14673e2 > io_MouseBottomBound) {
-		g_14673e2 = (short) io_MouseBottomBound;
+	if ((int) CursorY2 > io_MouseBottomBound) {
+		CursorY2 = (short) io_MouseBottomBound;
 	}
-	if (g_6310b8 & 4) {
+	if (io_MouseAcquireFlags & 4) {
 		Pt410F20 pt;
 
 		GetCursorPos(&pt);
-		ScreenToClient((void*) g_146735c, &pt);
+		ScreenToClient((void*) io_InputHwnd, &pt);
 		if (CursorOsBypass == 0) {
-			g_14673e0 = (short) (g_14673e0 + pt.x - *(int*) &g_1467380);
-			g_14673e2 = (short) (g_14673e2 + (short) pt.y - g_1467382);
-			pt.x = (short) *(int*) &g_1467380;
-			pt.y = g_1467382;
-			ClientToScreen((void*) g_146735c, &pt);
+			io_ActiveInputCursorX = (short) (io_ActiveInputCursorX + pt.x - *(int*) &io_CursorXGold);
+			CursorY2 = (short) (CursorY2 + (short) pt.y - io_CursorYGold);
+			pt.x = (short) *(int*) &io_CursorXGold;
+			pt.y = io_CursorYGold;
+			ClientToScreen((void*) io_InputHwnd, &pt);
 			SetCursorPos(pt.x, pt.y);
 			io_UpdateMouseClickState();
 			return;
 		}
-		g_14673e0 = (short) MAX410F20(io_MouseLeftBound, MIN410F20(pt.x, io_MouseRightBound));
-		g_14673e2 = (short) MAX410F20(io_MouseTopBound, MIN410F20(pt.y, io_MouseBottomBound));
+		io_ActiveInputCursorX = (short) MAX410F20(io_MouseLeftBound, MIN410F20(pt.x, io_MouseRightBound));
+		CursorY2 = (short) MAX410F20(io_MouseTopBound, MIN410F20(pt.y, io_MouseBottomBound));
 	}
 	io_UpdateMouseClickState();
 }
@@ -1345,12 +1257,12 @@ void io_PollDirectInputMouse(void)
 {
 	DIMOUSESTATE_io_PollDirectInputMouse state;
 	POINT_io_PollDirectInputMouse pt;
-	INPUT_DEVICE_io_PollDirectInputMouse* dev;
+	INPUT_DEVICE* dev;
 	int err;
 	short dx;
 	short dy;
 
-	dev = g_14ce8a0;
+	dev = io_MouseDevice;
 	err = dev->vtbl->GetDeviceState(dev, sizeof(state), &state);
 	if (err != 0) {
 		if (err == 0x8007001e) {
@@ -1370,24 +1282,24 @@ void io_PollDirectInputMouse(void)
 		}
 	}
 	if (state.rgbButtons[0] & 0x80) {
-		g_14ce8d0 = 1;
+		io_LeftButtonHeld = 1;
 	}
 	if ((state.rgbButtons[0] & 0x80) == 0) {
-		g_14ce8d8 = 0;
-		g_14ce8d0 = 0;
+		io_LeftButtonPressed = 0;
+		io_LeftButtonHeld = 0;
 	}
-	dx = (short) (g_14ce920 + state.lX);
-	dy = (short) (g_14ce922 + state.lY);
+	dx = (short) (io_ActiveInputState[0] + state.lX);
+	dy = (short) (io_MouseY + state.lY);
 	CursorOsBypass = 1;
-	g_14ce8c0 = dx;
-	g_14cf900 = dx;
-	g_14ce8c2 = dy;
-	g_14cf902 = dy;
-	*(short*) &g_14ce920 = dx;
-	g_14ce922 = dy;
+	io_ActiveCursorX = dx;
+	*(short*) &io_PolledCursorState[0] = dx;
+	io_ActiveCursorY = dy;
+	io_PolledCursorY = dy;
+	*(short*) &io_ActiveInputState[0] = dx;
+	io_MouseY = dy;
 	pt.x = dx;
 	pt.y = dy;
-	ClientToScreen(g_14ce89c, &pt);
+	ClientToScreen(io_InputHwnd, &pt);
 	SetCursorPos(pt.x, pt.y);
 }
 
@@ -1545,18 +1457,18 @@ void d2_ToggleMouseClipBounds(int save)
 	if (save == 0) {
 		io_SavedMouseRightBound = io_MouseRightBound;
 		io_SavedMouseBottomBound = io_MouseBottomBound;
-		g_6b5c74 = g_6b5c80;
-		g_6b5c70 = g_6b5c84;
+		io_SavedMouseLeftBound = io_MouseLeftBound;
+		io_SavedMouseTopBound = io_MouseTopBound;
 		io_MouseRightBound = 32000;
 		io_MouseBottomBound = 32000;
-		g_6b5c80 = -32000;
-		g_6b5c84 = -32000;
+		io_MouseLeftBound = -32000;
+		io_MouseTopBound = -32000;
 	}
 	else {
 		io_MouseRightBound = io_SavedMouseRightBound;
 		io_MouseBottomBound = io_SavedMouseBottomBound;
-		g_6b5c80 = g_6b5c74;
-		g_6b5c84 = g_6b5c70;
+		io_MouseLeftBound = io_SavedMouseLeftBound;
+		io_MouseTopBound = io_SavedMouseTopBound;
 	}
 }
 

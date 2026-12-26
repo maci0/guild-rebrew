@@ -5,11 +5,11 @@
   "parent": "map-game-rules-time",
   "subsystem": "game-rules",
   "kind": "flags",
-  "summary": "gm_UpdateWorkerArrival acts once per character at 7:00, 12:00 and 18:00. Bit 0x1000 of the character flags at +0x1b4 remembers that the hour was handled; any other hour clears it.",
+  "summary": "ai_ClearWorkerAiFlag acts once per character at 7:00, 12:00 and 18:00. Bit 0x1000 of the character flags at +0x1b4 remembers that the hour was handled; any other hour clears it.",
   "stateVar": "entity + 0x1b4 & 0x1000",
   "sources": [
     {
-      "function": "gm_UpdateWorkerArrival",
+      "function": "ai_ClearWorkerAiFlag",
       "module": "GOLDTL",
       "va": "0x004833a0",
       "basis": "source"
@@ -57,7 +57,7 @@
   "events": [
     {
       "id": "update",
-      "label": "gm_UpdateWorkerArrival(entity)",
+      "label": "ai_ClearWorkerAiFlag(entity)",
       "doc": "Per character update."
     }
   ],
@@ -90,7 +90,7 @@
         "he_SetEntityScriptFlag"
       ],
       "doc": "At a shift hour the first churchyard helper of the same building is picked and, one time in four, its script flag is set to 0. Its script, not read here, decides what it then does.",
-      "src": "gm_UpdateWorkerArrival:27"
+      "src": "ai_ClearWorkerAiFlag:27"
     },
     {
       "from": "armed",
@@ -101,14 +101,14 @@
         "latched = 1"
       ],
       "doc": "A shift hour without an idle helper or without luck still sets the latch.",
-      "src": "gm_UpdateWorkerArrival:15"
+      "src": "ai_ClearWorkerAiFlag:15"
     },
     {
       "from": "armed",
       "to": "armed",
       "event": "update",
       "doc": "No shift begins at this hour, so nobody is called. Shift hours are 7:00, 12:00 and 18:00.",
-      "src": "gm_UpdateWorkerArrival:9"
+      "src": "ai_ClearWorkerAiFlag:9"
     },
     {
       "from": "done",
@@ -116,7 +116,7 @@
       "event": "update",
       "guard": "hour == 7 || hour == 12 || hour == 18",
       "doc": "Same hour again: nothing happens.",
-      "src": "gm_UpdateWorkerArrival:12"
+      "src": "ai_ClearWorkerAiFlag:12"
     },
     {
       "from": "done",
@@ -126,7 +126,7 @@
         "latched = 0"
       ],
       "doc": "The hour has passed and the latch is cleared for the next shift hour.",
-      "src": "gm_UpdateWorkerArrival:9"
+      "src": "ai_ClearWorkerAiFlag:9"
     }
   ],
   "notes": [

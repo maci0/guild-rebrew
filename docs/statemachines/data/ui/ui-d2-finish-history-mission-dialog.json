@@ -111,7 +111,7 @@
       ],
       "calls": [
         "gm_LookupMissionSpec",
-        "d2_RunMissionBriefingDialog",
+        "d2_ShowMissionSuccessCongrats",
         "main_PlayOutroMovie"
       ],
       "doc": "The mission ended. The frame mask for the following dialogs gets mask 9 cleared and mask 0x100 set. If no job of the local player is found in the job table (0x004b6326), nothing is removed, the debriefing gets a null mission spec and the level dialog is offered level -1 instead of the finished level plus one.",

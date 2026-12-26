@@ -5,11 +5,11 @@
   "parent": "map-game-rules-economy",
   "subsystem": "game-rules",
   "kind": "fsm",
-  "summary": "When the player asks a tavern guest for a deal (d2_ShowWirtshausDialog), gm_ResolveWirtshausOffer prices it from the player's wealth and decides whether the player is the seller or the buyer. A per-player float at entity table +0x58 biases the choice: after the player sells it rises by 0.2 to 0.31, after the player buys it falls by the same amount, so deals tend to alternate.",
+  "summary": "When the player asks a tavern guest for a deal (d2_ShowWirtshausDialog), gm_SetupDiceGame prices it from the player's wealth and decides whether the player is the seller or the buyer. A per-player float at entity table +0x58 biases the choice: after the player sells it rises by 0.2 to 0.31, after the player buys it falls by the same amount, so deals tend to alternate.",
   "stateVar": "ENTITY_TABLE_ENTRY.f_58",
   "sources": [
     {
-      "function": "gm_ResolveWirtshausOffer",
+      "function": "gm_SetupDiceGame",
       "module": "GOLDTL",
       "va": "0x004927c0",
       "basis": "source"
@@ -52,7 +52,7 @@
   "events": [
     {
       "id": "offer",
-      "label": "gm_ResolveWirtshausOffer(player, deal, kind)",
+      "label": "gm_SetupDiceGame(player, deal, kind)",
       "doc": "The player picks one of the deal offers in the tavern dialog."
     }
   ],
@@ -76,7 +76,7 @@
       "to": "idle",
       "event": "offer",
       "guard": "!valid",
-      "src": "gm_ResolveWirtshausOffer:10",
+      "src": "gm_SetupDiceGame:10",
       "doc": "The request is not a player's deal of a known kind and nothing is offered.",
       "calls": [
         "gm_GetEntityTableEntry"
@@ -93,7 +93,7 @@
         "gm_AmountToUnits",
         "gm_ConvertUnitsToAmount"
       ],
-      "src": "gm_ResolveWirtshausOffer:15",
+      "src": "gm_SetupDiceGame:15",
       "doc": "A guest is picked and the price is set from the player's wealth (at least 10000 units, damped by log10) times a quarter of the deal kind, with 10 percent tax."
     },
     {
@@ -104,7 +104,7 @@
         "player_sells = 1",
         "bias = bias + 20"
       ],
-      "src": "gm_ResolveWirtshausOffer:30",
+      "src": "gm_SetupDiceGame:30",
       "doc": "The player sells to the guest. The bias rises, so the next deal is more likely to be a purchase.",
       "calls": [
         "gm_RandomFloat01"
@@ -117,7 +117,7 @@
         "player_sells = 0",
         "bias = bias - 20"
       ],
-      "src": "gm_ResolveWirtshausOffer:37",
+      "src": "gm_SetupDiceGame:37",
       "doc": "The player buys from the guest. The bias falls, so the next deal is more likely to be a sale.",
       "calls": [
         "gm_RandomFloat01"
@@ -125,6 +125,6 @@
     }
   ],
   "notes": [
-    "The real step is 0.2 plus a random 0 to 0.11 in both directions (gm_ResolveWirtshausOffer:35,42)."
+    "The real step is 0.2 plus a random 0 to 0.11 in both directions (gm_SetupDiceGame:35,42)."
   ]
 }

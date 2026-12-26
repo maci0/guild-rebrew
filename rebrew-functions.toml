@@ -123077,11 +123077,11 @@ kind = "FUNCTION"
 ["GOLD.0x0047e830"]
 size = 106
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:46:14+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-name = "gm_IsEntityHomeInLocalShard"
-symbol = "_gm_IsEntityHomeInLocalShard"
+name = "gm_IsPersonKind01InLocalTown"
+symbol = "_gm_IsPersonKind01InLocalTown"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_IsEntityHomeInLocalShard.c"
@@ -123520,11 +123520,11 @@ kind = "FUNCTION"
 ["GOLD.0x0047ed50"]
 size = 68
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T01:54:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:46:20+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_meister_core.c"
-name = "ai_RequestProductionGoods"
-symbol = "_ai_RequestProductionGoods"
+name = "ai_ClearUnusedPlannedStorage"
+symbol = "_ai_ClearUnusedPlannedStorage"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
@@ -124711,11 +124711,11 @@ updated_by = "test"
 ["GOLD.0x00483ed0"]
 size = 212
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T01:54:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:46:26+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
-name = "gm_UpdateWorkerArrival"
-symbol = "_gm_UpdateWorkerArrival"
+name = "ai_ClearWorkerAiFlag"
+symbol = "_ai_ClearWorkerAiFlag"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
@@ -125263,11 +125263,11 @@ kind = "FUNCTION"
 ["GOLD.0x004864a0"]
 size = 2953
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T01:54:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:46:33+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
-name = "ai_CollectThiefGoodsResources"
-symbol = "_ai_CollectThiefGoodsResources"
+name = "ai_BuildFernTradeLists"
+symbol = "_ai_BuildFernTradeLists"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
@@ -125920,11 +125920,11 @@ measured_at = "2026-12-24T22:14:49+00:00"
 ["GOLD.0x00487fa0"]
 size = 1266
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T01:54:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:46:39+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
-name = "ai_BuyStallGoods"
-symbol = "_ai_BuyStallGoods"
+name = "ai_UpgradeMasterBuilding"
+symbol = "_ai_UpgradeMasterBuilding"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
@@ -126370,11 +126370,11 @@ updated_by = "test"
 ["GOLD.0x004892f0"]
 size = 378
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T01:54:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:46:46+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
-name = "ai_FlagIdleWorkersForRecovery"
-symbol = "_ai_FlagIdleWorkersForRecovery"
+name = "ai_PickWorkersForTraining"
+symbol = "_ai_PickWorkersForTraining"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
@@ -126592,12 +126592,12 @@ kind = "FUNCTION"
 ["GOLD.0x00489650"]
 size = 522
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T01:54:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:46:52+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
-symbol = "_ai_DispatchWorkerRecovery"
+symbol = "_ai_PostWorkerTraining"
 kind = "FUNCTION"
-name = "ai_DispatchWorkerRecovery"
+name = "ai_PostWorkerTraining"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
@@ -132550,11 +132550,11 @@ updated_by = "test"
 ["GOLD.0x004931f0"]
 size = 394
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:46:59+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c"
-name = "gm_ResolveWirtshausOffer"
-symbol = "_gm_ResolveWirtshausOffer"
+name = "gm_SetupDiceGame"
+symbol = "_gm_SetupDiceGame"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ResolveWirtshausOffer.c"
@@ -135924,11 +135924,11 @@ measured_at = "2026-12-24T20:27:32+00:00"
 ["GOLD.0x00496020"]
 size = 23
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:47:06+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "cm_TestCommandResult"
-symbol = "_cm_TestCommandResult"
+name = "ai_PlanMethodUnversehrtheit"
+symbol = "_ai_PlanMethodUnversehrtheit"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cm_TestCommandResult.c"
@@ -147039,11 +147039,11 @@ kind = "FUNCTION"
 ["GOLD.0x004a4e70"]
 size = 718
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:47:12+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-name = "gm_PickRandomOrNearestBuilding"
-symbol = "_gm_PickRandomOrNearestBuilding"
+name = "ai_PickBuildingSite"
+symbol = "_ai_PickBuildingSite"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_PickRandomOrNearestBuilding.c"
@@ -157676,12 +157676,12 @@ measured_at = "2026-12-24T22:14:49+00:00"
 ["GOLD.0x004ae120"]
 size = 61
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:30:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:47:24+00:00"
 file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
-symbol = "_gm_IsSlotActiveBuilding"
+symbol = "_gm_IsLivingPersonKind0"
 kind = "FUNCTION"
-name = "gm_IsSlotActiveBuilding"
+name = "gm_IsLivingPersonKind0"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_slot_kind_checks.c"
 
@@ -163505,11 +163505,11 @@ measured_at = "2026-12-24T20:27:33+00:00"
 ["GOLD.0x004b45f0"]
 size = 50
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:47:31+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_HasMinDynastyWealth"
-symbol = "_gm_HasMinDynastyWealth"
+name = "gm_CheckMissionPersonWealthMin"
+symbol = "_gm_CheckMissionPersonWealthMin"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HasMinDynastyWealth.c"
@@ -164136,12 +164136,12 @@ kind = "FUNCTION"
 ["GOLD.0x004b48f0"]
 size = 111
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:47:38+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_gm_HasMinOwnedEntityPercent"
+symbol = "_gm_CheckMissionSameFaithPercent"
 kind = "FUNCTION"
-name = "gm_HasMinOwnedEntityPercent"
+name = "gm_CheckMissionSameFaithPercent"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HasMinOwnedEntityPercent.c"
 
@@ -164228,12 +164228,12 @@ updated_by = "test"
 ["GOLD.0x004b4a00"]
 size = 151
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:47:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_gm_HasThreeEntityHoldings"
+symbol = "_gm_CheckMissionOwnsAllCrafts"
 kind = "FUNCTION"
-name = "gm_HasThreeEntityHoldings"
+name = "gm_CheckMissionOwnsAllCrafts"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HasThreeEntityHoldings.c"
 
@@ -164941,12 +164941,12 @@ updated_by = "test"
 ["GOLD.0x004b5160"]
 size = 140
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:47:52+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_ai_FilterCandidateLimit"
+symbol = "_gm_CheckMissionHoldDuration"
 kind = "FUNCTION"
-name = "ai_FilterCandidateLimit"
+name = "gm_CheckMissionHoldDuration"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_FilterCandidateLimit.c"
 
@@ -165117,11 +165117,11 @@ updated_by = "test"
 ["GOLD.0x004b5460"]
 size = 1095
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:48:05+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "d2_RunMissionBriefingDialog"
-symbol = "_d2_RunMissionBriefingDialog"
+name = "d2_ShowMissionSuccessCongrats"
+symbol = "_d2_ShowMissionSuccessCongrats"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunMissionBriefingDialog.c"
@@ -165801,11 +165801,11 @@ updated_by = "test"
 ["GOLD.0x004b62a0"]
 size = 57
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:48:12+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "d2_HandleMissionTurnEnd"
-symbol = "_d2_HandleMissionTurnEnd"
+name = "d2_ShowMissionDoneDialog"
+symbol = "_d2_ShowMissionDoneDialog"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_mission_dialogs.c"
@@ -420415,12 +420415,12 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x0047e840"]
 size = 106
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:46:14+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-name = "gm_IsEntityHomeInLocalShard"
+name = "gm_IsPersonKind01InLocalTown"
 kind = "FUNCTION"
-symbol = "_gm_IsEntityHomeInLocalShard"
+symbol = "_gm_IsPersonKind01InLocalTown"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_IsEntityHomeInLocalShard.c"
 
@@ -420585,12 +420585,12 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x0047ed60"]
 size = 68
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T01:54:07+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:46:20+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_meister_core.c"
-name = "ai_RequestProductionGoods"
+name = "ai_ClearUnusedPlannedStorage"
 kind = "FUNCTION"
-symbol = "_ai_RequestProductionGoods"
+symbol = "_ai_ClearUnusedPlannedStorage"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
@@ -420997,12 +420997,12 @@ updated_by = "test"
 ["GOLDDE.0x00483ee0"]
 size = 212
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T01:54:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:46:26+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
-name = "gm_UpdateWorkerArrival"
+name = "ai_ClearWorkerAiFlag"
 kind = "FUNCTION"
-symbol = "_gm_UpdateWorkerArrival"
+symbol = "_ai_ClearWorkerAiFlag"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
@@ -421179,12 +421179,12 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x004864b0"]
 size = 2953
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T01:54:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:46:33+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
-name = "ai_CollectThiefGoodsResources"
+name = "ai_BuildFernTradeLists"
 kind = "FUNCTION"
-symbol = "_ai_CollectThiefGoodsResources"
+symbol = "_ai_BuildFernTradeLists"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
@@ -421429,12 +421429,12 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x00487fb0"]
 size = 1266
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T01:54:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:46:39+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
-name = "ai_BuyStallGoods"
+name = "ai_UpgradeMasterBuilding"
 kind = "FUNCTION"
-symbol = "_ai_BuyStallGoods"
+symbol = "_ai_UpgradeMasterBuilding"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
@@ -421604,12 +421604,12 @@ updated_by = "test"
 ["GOLDDE.0x00489300"]
 size = 378
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T01:54:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:46:46+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
-name = "ai_FlagIdleWorkersForRecovery"
+name = "ai_PickWorkersForTraining"
 kind = "FUNCTION"
-symbol = "_ai_FlagIdleWorkersForRecovery"
+symbol = "_ai_PickWorkersForTraining"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
@@ -421672,12 +421672,12 @@ measured_at = "2026-12-24T22:16:23+00:00"
 ["GOLDDE.0x00489660"]
 size = 522
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T01:54:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:46:52+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
-name = "ai_DispatchWorkerRecovery"
+name = "ai_PostWorkerTraining"
 kind = "FUNCTION"
-symbol = "_ai_DispatchWorkerRecovery"
+symbol = "_ai_PostWorkerTraining"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
@@ -424237,12 +424237,12 @@ measured_at = "2026-12-24T22:16:23+00:00"
 ["GOLDDE.0x00493200"]
 size = 394
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:46:59+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c"
-name = "gm_ResolveWirtshausOffer"
+name = "gm_SetupDiceGame"
 kind = "FUNCTION"
-symbol = "_gm_ResolveWirtshausOffer"
+symbol = "_gm_SetupDiceGame"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ResolveWirtshausOffer.c"
 
@@ -425631,12 +425631,12 @@ measured_at = "2026-12-24T20:29:32+00:00"
 ["GOLDDE.0x00496030"]
 size = 23
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:47:06+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "cm_TestCommandResult"
+name = "ai_PlanMethodUnversehrtheit"
 kind = "FUNCTION"
-symbol = "_cm_TestCommandResult"
+symbol = "_ai_PlanMethodUnversehrtheit"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cm_TestCommandResult.c"
 
@@ -430203,12 +430203,12 @@ measured_at = "2026-12-24T20:29:32+00:00"
 ["GOLDDE.0x004a4e70"]
 size = 718
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:47:12+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-name = "gm_PickRandomOrNearestBuilding"
+name = "ai_PickBuildingSite"
 kind = "FUNCTION"
-symbol = "_gm_PickRandomOrNearestBuilding"
+symbol = "_ai_PickBuildingSite"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_PickRandomOrNearestBuilding.c"
 
@@ -434389,12 +434389,12 @@ measured_at = "2026-12-24T22:16:23+00:00"
 ["GOLDDE.0x004ae120"]
 size = 61
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:30:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:47:24+00:00"
 file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
-name = "gm_IsSlotActiveBuilding"
+name = "gm_IsLivingPersonKind0"
 kind = "FUNCTION"
-symbol = "_gm_IsSlotActiveBuilding"
+symbol = "_gm_IsLivingPersonKind0"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_slot_kind_checks.c"
 
@@ -437179,12 +437179,12 @@ measured_at = "2026-12-24T20:29:33+00:00"
 ["GOLDDE.0x004b45f0"]
 size = 50
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:47:31+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_HasMinDynastyWealth"
+name = "gm_CheckMissionPersonWealthMin"
 kind = "FUNCTION"
-symbol = "_gm_HasMinDynastyWealth"
+symbol = "_gm_CheckMissionPersonWealthMin"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HasMinDynastyWealth.c"
 
@@ -437485,12 +437485,12 @@ measured_at = "2026-12-24T22:16:23+00:00"
 ["GOLDDE.0x004b48f0"]
 size = 111
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:47:38+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_HasMinOwnedEntityPercent"
+name = "gm_CheckMissionSameFaithPercent"
 kind = "FUNCTION"
-symbol = "_gm_HasMinOwnedEntityPercent"
+symbol = "_gm_CheckMissionSameFaithPercent"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HasMinOwnedEntityPercent.c"
 
@@ -437553,12 +437553,12 @@ measured_at = "2026-12-24T20:29:33+00:00"
 ["GOLDDE.0x004b4a00"]
 size = 151
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:47:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_HasThreeEntityHoldings"
+name = "gm_CheckMissionOwnsAllCrafts"
 kind = "FUNCTION"
-symbol = "_gm_HasThreeEntityHoldings"
+symbol = "_gm_CheckMissionOwnsAllCrafts"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HasThreeEntityHoldings.c"
 
@@ -437893,12 +437893,12 @@ measured_at = "2026-12-24T20:29:33+00:00"
 ["GOLDDE.0x004b5160"]
 size = 140
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:47:52+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "ai_FilterCandidateLimit"
+name = "gm_CheckMissionHoldDuration"
 kind = "FUNCTION"
-symbol = "_ai_FilterCandidateLimit"
+symbol = "_gm_CheckMissionHoldDuration"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_FilterCandidateLimit.c"
 
@@ -438063,12 +438063,12 @@ measured_at = "2026-12-24T22:16:23+00:00"
 ["GOLDDE.0x004b5460"]
 size = 1095
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:48:05+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "d2_RunMissionBriefingDialog"
+name = "d2_ShowMissionSuccessCongrats"
 kind = "FUNCTION"
-symbol = "_d2_RunMissionBriefingDialog"
+symbol = "_d2_ShowMissionSuccessCongrats"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunMissionBriefingDialog.c"
 
@@ -438414,12 +438414,12 @@ updated_by = "test"
 ["GOLDDE.0x004b62a0"]
 size = 57
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:48:12+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "d2_HandleMissionTurnEnd"
+name = "d2_ShowMissionDoneDialog"
 kind = "FUNCTION"
-symbol = "_d2_HandleMissionTurnEnd"
+symbol = "_d2_ShowMissionDoneDialog"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_mission_dialogs.c"
 
@@ -584295,12 +584295,12 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x0046ccb0"]
 size = 106
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:46:14+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-name = "gm_IsEntityHomeInLocalShard"
+name = "gm_IsPersonKind01InLocalTown"
 kind = "FUNCTION"
-symbol = "_gm_IsEntityHomeInLocalShard"
+symbol = "_gm_IsPersonKind01InLocalTown"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_IsEntityHomeInLocalShard.c"
 
@@ -584465,12 +584465,12 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x0046d1d0"]
 size = 68
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T01:54:12+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:46:20+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_meister_core.c"
-name = "ai_RequestProductionGoods"
+name = "ai_ClearUnusedPlannedStorage"
 kind = "FUNCTION"
-symbol = "_ai_RequestProductionGoods"
+symbol = "_ai_ClearUnusedPlannedStorage"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
@@ -584901,12 +584901,12 @@ updated_by = "test"
 ["GOLDDETL.0x00472350"]
 size = 212
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T01:54:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:46:26+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
-name = "gm_UpdateWorkerArrival"
+name = "ai_ClearWorkerAiFlag"
 kind = "FUNCTION"
-symbol = "_gm_UpdateWorkerArrival"
+symbol = "_ai_ClearWorkerAiFlag"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
@@ -585089,12 +585089,12 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x00474920"]
 size = 2953
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T01:54:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:46:33+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
-name = "ai_CollectThiefGoodsResources"
+name = "ai_BuildFernTradeLists"
 kind = "FUNCTION"
-symbol = "_ai_CollectThiefGoodsResources"
+symbol = "_ai_BuildFernTradeLists"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
@@ -585351,12 +585351,12 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x00476420"]
 size = 1266
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T01:54:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:46:39+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
-name = "ai_BuyStallGoods"
+name = "ai_UpgradeMasterBuilding"
 kind = "FUNCTION"
-symbol = "_ai_BuyStallGoods"
+symbol = "_ai_UpgradeMasterBuilding"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
@@ -585538,12 +585538,12 @@ updated_by = "test"
 ["GOLDDETL.0x00477770"]
 size = 378
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T01:54:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:46:46+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
-name = "ai_FlagIdleWorkersForRecovery"
+name = "ai_PickWorkersForTraining"
 kind = "FUNCTION"
-symbol = "_ai_FlagIdleWorkersForRecovery"
+symbol = "_ai_PickWorkersForTraining"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
@@ -585606,12 +585606,12 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x00477ad0"]
 size = 522
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T01:54:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:46:52+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
-name = "ai_DispatchWorkerRecovery"
+name = "ai_PostWorkerTraining"
 kind = "FUNCTION"
-symbol = "_ai_DispatchWorkerRecovery"
+symbol = "_ai_PostWorkerTraining"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
@@ -588222,12 +588222,12 @@ updated_by = "test"
 ["GOLDDETL.0x00481670"]
 size = 394
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:46:59+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c"
-name = "gm_ResolveWirtshausOffer"
+name = "gm_SetupDiceGame"
 kind = "FUNCTION"
-symbol = "_gm_ResolveWirtshausOffer"
+symbol = "_gm_SetupDiceGame"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ResolveWirtshausOffer.c"
 
@@ -589761,12 +589761,12 @@ measured_at = "2026-12-24T20:29:53+00:00"
 ["GOLDDETL.0x004844a0"]
 size = 23
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:47:06+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "cm_TestCommandResult"
+name = "ai_PlanMethodUnversehrtheit"
 kind = "FUNCTION"
-symbol = "_cm_TestCommandResult"
+symbol = "_ai_PlanMethodUnversehrtheit"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cm_TestCommandResult.c"
 
@@ -594532,12 +594532,12 @@ measured_at = "2026-12-24T20:29:53+00:00"
 ["GOLDDETL.0x004932e0"]
 size = 718
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:47:12+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-name = "gm_PickRandomOrNearestBuilding"
+name = "ai_PickBuildingSite"
 kind = "FUNCTION"
-symbol = "_gm_PickRandomOrNearestBuilding"
+symbol = "_ai_PickBuildingSite"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_PickRandomOrNearestBuilding.c"
 
@@ -598800,12 +598800,12 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x0049c580"]
 size = 61
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:30:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:47:24+00:00"
 file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
-name = "gm_IsSlotActiveBuilding"
+name = "gm_IsLivingPersonKind0"
 kind = "FUNCTION"
-symbol = "_gm_IsSlotActiveBuilding"
+symbol = "_gm_IsLivingPersonKind0"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_slot_kind_checks.c"
 
@@ -601698,12 +601698,12 @@ measured_at = "2026-12-24T20:29:53+00:00"
 ["GOLDDETL.0x004a2a50"]
 size = 50
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:47:31+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_HasMinDynastyWealth"
+name = "gm_CheckMissionPersonWealthMin"
 kind = "FUNCTION"
-symbol = "_gm_HasMinDynastyWealth"
+symbol = "_gm_CheckMissionPersonWealthMin"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HasMinDynastyWealth.c"
 
@@ -602004,12 +602004,12 @@ measured_at = "2026-12-24T22:16:40+00:00"
 ["GOLDDETL.0x004a2d50"]
 size = 111
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:47:38+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_HasMinOwnedEntityPercent"
+name = "gm_CheckMissionSameFaithPercent"
 kind = "FUNCTION"
-symbol = "_gm_HasMinOwnedEntityPercent"
+symbol = "_gm_CheckMissionSameFaithPercent"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HasMinOwnedEntityPercent.c"
 
@@ -602072,12 +602072,12 @@ measured_at = "2026-12-24T20:29:53+00:00"
 ["GOLDDETL.0x004a2e60"]
 size = 151
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:47:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "gm_HasThreeEntityHoldings"
+name = "gm_CheckMissionOwnsAllCrafts"
 kind = "FUNCTION"
-symbol = "_gm_HasThreeEntityHoldings"
+symbol = "_gm_CheckMissionOwnsAllCrafts"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HasThreeEntityHoldings.c"
 
@@ -602412,12 +602412,12 @@ measured_at = "2026-12-24T20:29:53+00:00"
 ["GOLDDETL.0x004a35c0"]
 size = 140
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:47:52+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "ai_FilterCandidateLimit"
+name = "gm_CheckMissionHoldDuration"
 kind = "FUNCTION"
-symbol = "_ai_FilterCandidateLimit"
+symbol = "_gm_CheckMissionHoldDuration"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_FilterCandidateLimit.c"
 
@@ -602582,12 +602582,12 @@ measured_at = "2026-12-24T22:16:40+00:00"
 ["GOLDDETL.0x004a38c0"]
 size = 1095
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:48:05+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "d2_RunMissionBriefingDialog"
+name = "d2_ShowMissionSuccessCongrats"
 kind = "FUNCTION"
-symbol = "_d2_RunMissionBriefingDialog"
+symbol = "_d2_ShowMissionSuccessCongrats"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunMissionBriefingDialog.c"
 
@@ -602945,12 +602945,12 @@ updated_by = "test"
 ["GOLDDETL.0x004a4700"]
 size = 57
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:48:12+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-name = "d2_HandleMissionTurnEnd"
+name = "d2_ShowMissionDoneDialog"
 kind = "FUNCTION"
-symbol = "_d2_HandleMissionTurnEnd"
+symbol = "_d2_ShowMissionDoneDialog"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_mission_dialogs.c"
 
@@ -815472,12 +815472,12 @@ measured_at = "2026-12-24T22:15:06+00:00"
 ["GOLDTL.0x0047dcf0"]
 size = 106
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:15+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:46:14+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-symbol = "_gm_IsEntityHomeInLocalShard"
+symbol = "_gm_IsPersonKind01InLocalTown"
 kind = "FUNCTION"
-name = "gm_IsEntityHomeInLocalShard"
+name = "gm_IsPersonKind01InLocalTown"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_IsEntityHomeInLocalShard.c"
 
@@ -815706,12 +815706,12 @@ measured_at = "2026-12-24T22:15:06+00:00"
 ["GOLDTL.0x0047e220"]
 size = 68
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T01:54:17+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:46:20+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_meister_core.c"
-symbol = "_ai_RequestProductionGoods"
+symbol = "_ai_ClearUnusedPlannedStorage"
 kind = "FUNCTION"
-name = "ai_RequestProductionGoods"
+name = "ai_ClearUnusedPlannedStorage"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
@@ -816200,12 +816200,12 @@ updated_by = "test"
 ["GOLDTL.0x004833a0"]
 size = 212
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T01:54:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:46:26+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
-symbol = "_gm_UpdateWorkerArrival"
+symbol = "_ai_ClearWorkerAiFlag"
 kind = "FUNCTION"
-name = "gm_UpdateWorkerArrival"
+name = "ai_ClearWorkerAiFlag"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
@@ -816418,11 +816418,11 @@ measured_at = "2026-12-24T22:15:06+00:00"
 ["GOLDTL.0x00485970"]
 size = 2953
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T01:54:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:46:33+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
-symbol = "_ai_CollectThiefGoodsResources"
-name = "ai_CollectThiefGoodsResources"
+symbol = "_ai_BuildFernTradeLists"
+name = "ai_BuildFernTradeLists"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
@@ -816722,11 +816722,11 @@ measured_at = "2026-12-24T22:15:06+00:00"
 ["GOLDTL.0x00487470"]
 size = 1266
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T01:54:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:46:39+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
-symbol = "_ai_BuyStallGoods"
-name = "ai_BuyStallGoods"
+symbol = "_ai_UpgradeMasterBuilding"
+name = "ai_UpgradeMasterBuilding"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
@@ -816967,12 +816967,12 @@ updated_by = "test"
 ["GOLDTL.0x004888a0"]
 size = 378
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T01:54:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:46:46+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
-symbol = "_ai_FlagIdleWorkersForRecovery"
+symbol = "_ai_PickWorkersForTraining"
 kind = "FUNCTION"
-name = "ai_FlagIdleWorkersForRecovery"
+name = "ai_PickWorkersForTraining"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
@@ -817035,12 +817035,12 @@ measured_at = "2026-12-24T22:15:06+00:00"
 ["GOLDTL.0x00488c00"]
 size = 522
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T01:54:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:46:52+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
-symbol = "_ai_DispatchWorkerRecovery"
+symbol = "_ai_PostWorkerTraining"
 kind = "FUNCTION"
-name = "ai_DispatchWorkerRecovery"
+name = "ai_PostWorkerTraining"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
@@ -820362,12 +820362,12 @@ updated_by = "test"
 ["GOLDTL.0x004927c0"]
 size = 394
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:15+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:46:59+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c"
-symbol = "_gm_ResolveWirtshausOffer"
+symbol = "_gm_SetupDiceGame"
 kind = "FUNCTION"
-name = "gm_ResolveWirtshausOffer"
+name = "gm_SetupDiceGame"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ResolveWirtshausOffer.c"
 
@@ -822382,12 +822382,12 @@ measured_at = "2026-12-24T20:27:52+00:00"
 ["GOLDTL.0x004959f0"]
 size = 23
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:15+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:47:06+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-symbol = "_cm_TestCommandResult"
+symbol = "_ai_PlanMethodUnversehrtheit"
 kind = "FUNCTION"
-name = "cm_TestCommandResult"
+name = "ai_PlanMethodUnversehrtheit"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cm_TestCommandResult.c"
 
@@ -828402,12 +828402,12 @@ measured_at = "2026-12-24T20:27:52+00:00"
 ["GOLDTL.0x004a48e0"]
 size = 718
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:15+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:47:12+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_objekte.c"
-symbol = "_gm_PickRandomOrNearestBuilding"
+symbol = "_ai_PickBuildingSite"
 kind = "FUNCTION"
-name = "gm_PickRandomOrNearestBuilding"
+name = "ai_PickBuildingSite"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_PickRandomOrNearestBuilding.c"
 
@@ -833778,12 +833778,12 @@ measured_at = "2026-12-24T22:15:06+00:00"
 ["GOLDTL.0x004ae260"]
 size = 61
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:30:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:47:24+00:00"
 file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
-symbol = "_gm_IsSlotActiveBuilding"
+symbol = "_gm_IsLivingPersonKind0"
 kind = "FUNCTION"
-name = "gm_IsSlotActiveBuilding"
+name = "gm_IsLivingPersonKind0"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_slot_kind_checks.c"
 
@@ -837181,12 +837181,12 @@ measured_at = "2026-12-24T20:27:52+00:00"
 ["GOLDTL.0x004b4760"]
 size = 50
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:15+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:47:31+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_gm_HasMinDynastyWealth"
+symbol = "_gm_CheckMissionPersonWealthMin"
 kind = "FUNCTION"
-name = "gm_HasMinDynastyWealth"
+name = "gm_CheckMissionPersonWealthMin"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HasMinDynastyWealth.c"
 
@@ -837487,12 +837487,12 @@ measured_at = "2026-12-24T22:15:06+00:00"
 ["GOLDTL.0x004b4a60"]
 size = 111
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:15+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:47:38+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_gm_HasMinOwnedEntityPercent"
+symbol = "_gm_CheckMissionSameFaithPercent"
 kind = "FUNCTION"
-name = "gm_HasMinOwnedEntityPercent"
+name = "gm_CheckMissionSameFaithPercent"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HasMinOwnedEntityPercent.c"
 
@@ -837555,12 +837555,12 @@ measured_at = "2026-12-24T20:27:52+00:00"
 ["GOLDTL.0x004b4b70"]
 size = 151
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:15+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:47:45+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_gm_HasThreeEntityHoldings"
+symbol = "_gm_CheckMissionOwnsAllCrafts"
 kind = "FUNCTION"
-name = "gm_HasThreeEntityHoldings"
+name = "gm_CheckMissionOwnsAllCrafts"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_HasThreeEntityHoldings.c"
 
@@ -837931,12 +837931,12 @@ updated_by = "test"
 ["GOLDTL.0x004b52d0"]
 size = 140
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:15+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:47:52+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_ai_FilterCandidateLimit"
+symbol = "_gm_CheckMissionHoldDuration"
 kind = "FUNCTION"
-name = "ai_FilterCandidateLimit"
+name = "gm_CheckMissionHoldDuration"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_FilterCandidateLimit.c"
 
@@ -837965,12 +837965,12 @@ measured_at = "2026-12-24T20:27:52+00:00"
 ["GOLDTL.0x004b5360"]
 size = 82
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:15+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:47:59+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_gm_CountPlayerBuildingsByCategory"
+symbol = "_gm_CountAllPlayerOwnedBuildings"
 kind = "FUNCTION"
-name = "gm_CountPlayerBuildingsByCategory"
+name = "gm_CountAllPlayerOwnedBuildings"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CountPlayerBuildingsByCategory.c"
 
@@ -838147,11 +838147,11 @@ measured_at = "2026-12-24T22:15:06+00:00"
 ["GOLDTL.0x004b5630"]
 size = 1095
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:15+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:48:05+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_d2_RunMissionBriefingDialog"
-name = "d2_RunMissionBriefingDialog"
+symbol = "_d2_ShowMissionSuccessCongrats"
+name = "d2_ShowMissionSuccessCongrats"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunMissionBriefingDialog.c"
@@ -838597,12 +838597,12 @@ updated_by = "test"
 ["GOLDTL.0x004b6470"]
 size = 57
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:15+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:48:12+00:00"
 file = "src/Develop/DieGildeAddOn/ai/gm_mission.c"
-symbol = "_d2_HandleMissionTurnEnd"
+symbol = "_d2_ShowMissionDoneDialog"
 kind = "FUNCTION"
-name = "d2_HandleMissionTurnEnd"
+name = "d2_ShowMissionDoneDialog"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_mission_dialogs.c"
 
@@ -1381698,15 +1381698,15 @@ source_hash = "c17bfac6de394ef119792df67ac067212035c74d5db8aec9d914c3821d3ca766"
 evidence = "The native GOLDDETL body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x48725b, 0x487286, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/DieGildeAddOn/ai/ai_methoden.c".am_RegisterGameMethods.GOLDTL]
-source_hash = "e6b3304fd61134188986b405c02a71e5d2b0d033cfb4585440c1d74ffd542c43"
+source_hash = "378f155815149800495e2c93b5b1abb463e03a3c4e7e70d23ce67bb2c7636d01"
 evidence = "Inference: very likely original inline assembly, not a claim of recovered macro name or authorship. Positive structural evidence in docs/msvc6-allocator.md (hand-written asm section): the same fixed-EBX fill/copy core across 725 diverse native sites, versus varying allocated scratch registers around ordinary compiler expansions, plus operand homing including a literal 0x3f0 spilled and reloaded before the core. This is stronger than an unsuccessful C search; stock-library exclusions and byte agreement only corroborate it. Fresh Goal85 check: this target registry contains all 60 complete 26-byte fill cores (8d0c7f...03cbf3aa) inside its 9106-byte body; all 60 source blocks were preserved in Goal84. Whole-function byte agreement, callback bindings and raw-link provider/placement are separate and are not established by this receipt. Rechecked 2026-12-06: all 60 source assembly blocks are unchanged after the declaration cleanup, both native first cores retain the documented structure, and the full object body and relocations are unchanged."
 
 [source.definitions."src/Develop/DieGildeAddOn/ai/ai_methoden.c".am_RegisterGameMethods.GOLD]
-source_hash = "e6b3304fd61134188986b405c02a71e5d2b0d033cfb4585440c1d74ffd542c43"
+source_hash = "378f155815149800495e2c93b5b1abb463e03a3c4e7e70d23ce67bb2c7636d01"
 evidence = "Inference: very likely original inline assembly, not a claim of recovered macro name or authorship. Positive structural evidence in docs/msvc6-allocator.md (hand-written asm section): the same fixed-EBX fill/copy core across 725 diverse native sites, versus varying allocated scratch registers around ordinary compiler expansions, plus operand homing including a literal 0x3f0 spilled and reloaded before the core. This is stronger than an unsuccessful C search; stock-library exclusions and byte agreement only corroborate it. Fresh Goal85 check: this target registry contains all 60 complete 26-byte fill cores (8d0c7f...03cbf3aa) inside its 9106-byte body; all 60 source blocks were preserved in Goal84. Whole-function byte agreement, callback bindings and raw-link provider/placement are separate and are not established by this receipt. Rechecked 2026-12-06: all 60 source assembly blocks are unchanged after the declaration cleanup, both native first cores retain the documented structure, and the full object body and relocations are unchanged."
 
 [source.definitions."src/Develop/DieGildeAddOn/ai/ai_methoden.c".am_RegisterGameMethods.GOLDDE]
-source_hash = "e6b3304fd61134188986b405c02a71e5d2b0d033cfb4585440c1d74ffd542c43"
+source_hash = "378f155815149800495e2c93b5b1abb463e03a3c4e7e70d23ce67bb2c7636d01"
 evidence = "The German GildeGold.exe body at 0x004a16f0 equals Gold 0x004a16f0 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x4a1714, 0x4a1799, 0x4a1839, 0x4a18d7, 0x4a195e, 0x4a19fd, 0x4a1a85, 0x4a1b23, 0x4a1bdb, 0x4a1c7c, 0x4a1d1d, 0x4a1dbe, 0x4a1e76, 0x4a1f09, 0x4a1fa7, 0x4a2045, 0x4a20f1, 0x4a2176, 0x4a2216, 0x4a229d, 0x4a2325, 0x4a23dd, 0x4a247e, 0x4a2511, 0x4a25af, 0x4a2644, 0x4a26ca, 0x4a274f, 0x4a27ee, 0x4a2873, 0x4a28fb, 0x4a2981, 0x4a2a09, 0x4a2a91, 0x4a2b24, 0x4a2bb9, 0x4a2c4c, 0x4a2cd3, 0x4a2d74, 0x4a2e09, 0x4a2e9e, 0x4a2f33, 0x4a2fd2, 0x4a3073, 0x4a3108, 0x4a319b, 0x4a3247, 0x4a32e8, 0x4a3370, 0x4a33f8, 0x4a347f, 0x4a3512, 0x4a35b3, 0x4a365f, 0x4a36ff, 0x4a3784, 0x4a3825, 0x4a38c6, 0x4a3967, 0x4a3a11. The reviewed GOLD evidence for this definition applies."
 
 [source.definitions."src/Develop/DieGildeAddOn/messages/he_events.c".he_RunCourtship.GOLDTL]

@@ -96,7 +96,7 @@
     "machine": "ui-d2-mine-interior-hud"
   },
   {
-    "functions": ["d2_RunMissionBriefingDialog"],
+    "functions": ["d2_ShowMissionSuccessCongrats"],
     "verdict": "machine",
     "machine": "ui-d2-mission-briefing-dialog"
   },

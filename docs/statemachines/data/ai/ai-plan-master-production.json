@@ -308,10 +308,10 @@
         "ai_TryHireWorker",
         "gm_TryAutoUpgradeBuildingSlots",
         "ai_RequestAusbauUpgrade",
-        "ai_BuyStallGoods",
+        "ai_UpgradeMasterBuilding",
         "ai_FlagWorkerTrainingNeeded",
         "ai_SendAction0x8f",
-        "gm_UpdateWorkerArrival"
+        "ai_ClearWorkerAiFlag"
       ],
       "src": "0x004834e3",
       "doc": "Both stores exist, so the plan table is built and upkeep runs."
@@ -490,7 +490,7 @@
         "flag10 = special_short"
       ],
       "calls": [
-        "ai_RequestProductionGoods",
+        "ai_ClearUnusedPlannedStorage",
         "ai_PlanResourceRestock"
       ],
       "src": "0x00483b79",

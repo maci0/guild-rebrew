@@ -339,7 +339,7 @@ unsigned int gm_FindFilteredEntity(
 	float maxFavor,
 	unsigned short* out
 );
-int gm_HasThreeEntityHoldings(int ownerRef);
+int gm_CheckMissionOwnsAllCrafts(int ownerRef);
 unsigned int gm_FindSimilarEntities(
 	unsigned short* e,
 	unsigned int max,
@@ -398,7 +398,7 @@ void* ahm_PickRandomUnknownRecipe(int player);
 #endif
 
 #ifndef REBREW_SERVER
-int ai_FilterCandidateLimit(void* p, int flag, int limit);
+int gm_CheckMissionHoldDuration(void* p, int flag, int limit);
 #endif
 
 #ifndef REBREW_SERVER

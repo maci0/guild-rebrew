@@ -1037,7 +1037,7 @@ int gm_CalcBuildingRepairCost(int building, int kind)
 /* ADDRESS: GOLDTL 0x004a48e0 */
 /* ADDRESS: GOLDDETL 0x004932e0 */
 /* ADDRESS: GOLDDE 0x004a4e70 */
-char* gm_PickRandomOrNearestBuilding(char* u, int key)
+char* ai_PickBuildingSite(char* u, int key)
 {
 	char* list[0x100];
 	char text[0x40];
@@ -1174,7 +1174,7 @@ int ai_PrepareBuildSite(char* action, char* e, char* mode, char* cmd, char* out,
 	if (want == 0) {
 		return 1;
 	}
-	r = (int) gm_PickRandomOrNearestBuilding(e, *(int*) (cmd + 4));
+	r = (int) ai_PickBuildingSite(e, *(int*) (cmd + 4));
 	if (r == 0) {
 		return 0;
 	}

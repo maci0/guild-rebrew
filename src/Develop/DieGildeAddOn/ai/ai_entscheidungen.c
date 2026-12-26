@@ -329,7 +329,7 @@ int gm_PickWirtshausGuest(int kind)
 /* ADDRESS: GOLDTL 0x004927c0 */
 /* ADDRESS: GOLDDETL 0x00481670 */
 /* ADDRESS: GOLDDE 0x00493200 */
-int gm_ResolveWirtshausOffer(unsigned char* e, Deal* o, int kind)
+int gm_SetupDiceGame(unsigned char* e, Deal* o, int kind)
 {
 	ENTITY_TABLE_ENTRY* d;
 	int k;

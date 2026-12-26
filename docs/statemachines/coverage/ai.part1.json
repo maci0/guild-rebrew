@@ -5,7 +5,7 @@
     "machine": "ai-action-candidates"
   },
   {
-    "functions": ["ai_BuyStallGoods"],
+    "functions": ["ai_UpgradeMasterBuilding"],
     "verdict": "machine",
     "machine": "ai-buy-stall-goods",
     "reason": "Upkeep purchase sequence with the hour latch (f_1b4 bit 0x400) and done bit (f_1c8 bit 8). Byte matched, C is the evidence."
@@ -48,7 +48,7 @@
     "machine": "ai-privilege-dispatch"
   },
   {
-    "functions": ["ai_DispatchWorkerRecovery"],
+    "functions": ["ai_PostWorkerTraining"],
     "verdict": "machine",
     "machine": "ai-worker-training"
   },
@@ -78,7 +78,7 @@
     "machine": "ai-building-filter"
   },
   {
-    "functions": ["ai_FlagIdleWorkersForRecovery"],
+    "functions": ["ai_PickWorkersForTraining"],
     "verdict": "machine",
     "machine": "ai-worker-training"
   },

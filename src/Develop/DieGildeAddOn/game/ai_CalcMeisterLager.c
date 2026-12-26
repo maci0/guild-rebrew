@@ -55,7 +55,7 @@ char* gm_NextEntityQueryMatch(void);
 char* he_StartHandlungSearch(int, int, int, int, int);
 char* he_fn_Handlung(void);
 void ai_MeisterCollectTrans(char*);
-void ai_CollectThiefGoodsResources(char*, char*, int);
+void ai_BuildFernTradeLists(char*, char*, int);
 void ai_MeisterTradeFernEinkauf(char*, char*);
 void ai_MeisterTradeFernEinkaufByRecipe(char*, char*);
 
@@ -122,7 +122,7 @@ void ai_CalcMeisterLager(char* meister)
 			return;
 		}
 		MEISTER_FLAGS(meister) |= 0x20;
-		ai_CollectThiefGoodsResources(meister, warehouse, flag);
+		ai_BuildFernTradeLists(meister, warehouse, flag);
 		bld = *(char**) (meister + 0x16c);
 		lvl = ((Level*) lpGebaeudePROT)[((BUILDING_RECORD*) bld)->type.u8].level;
 		if (lvl == 1) {

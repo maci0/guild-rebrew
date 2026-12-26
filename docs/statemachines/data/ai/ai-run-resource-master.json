@@ -365,7 +365,7 @@
         "ai_ManageMeisterWorkers",
         "gm_TryAutoUpgradeBuildingSlots",
         "ai_RequestAusbauUpgrade",
-        "ai_BuyStallGoods"
+        "ai_UpgradeMasterBuilding"
       ],
       "src": "0x0047f73e",
       "doc": "The plan table is built. Every plan row that an ingredient request points back to gets flag 4, as do all requests for the same good. Then workers are managed, upgrades requested (slot threshold 0xa, extension 0x19) and the stall restocked."
@@ -639,7 +639,7 @@
       ],
       "calls": [
         "ai_DispatchMeisterAction",
-        "ai_RequestProductionGoods"
+        "ai_ClearUnusedPlannedStorage"
       ],
       "src": "0x0048019f",
       "doc": "Per row: flag 0x10 outside category 0xb dispatches kind 8. Flag 8 dispatches kind 0x28 for a crop in category 0xb, kind 3 for a crop elsewhere and kind 4 for any other good. Then empty storage slots are cleared."

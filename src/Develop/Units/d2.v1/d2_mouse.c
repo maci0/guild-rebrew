@@ -761,7 +761,7 @@ extern int d2_HoverPreviousControlId;
 #if defined(REBREW_GOLD)
 extern short g_f8a674;
 extern short g_f8a676;
-extern int g_14673a8;
+extern int io_MiddleButtonHeld;
 #endif
 extern int d2_HoverLatchedFlag;
 extern int d2_HoverStartTime;
@@ -1381,7 +1381,7 @@ void d2_UpdateMouseHoverAndScroll(void)
 		d2_GoldHoverAnchorY = g_f8a676;
 	}
 	if (d2_HoverLatchedFlag == -1) {
-		if (d2_HoveredControlId == -1 || g_14673a8 == 0) {
+		if (d2_HoveredControlId == -1 || io_MiddleButtonHeld == 0) {
 			goto done;
 		}
 		d2_HoverLatchedFlag = d2_HoveredControlId;
@@ -1392,7 +1392,7 @@ void d2_UpdateMouseHoverAndScroll(void)
 	else if (d2_HoverPendingFlag == 0) {
 		goto done;
 	}
-	if (g_14673a8 == 0) {
+	if (io_MiddleButtonHeld == 0) {
 		d2_HoverLatchedFlag = -1;
 		d2_HoverStartTime = g_6333d0;
 		d2_GoldHoverAnchorX = g_f8a674;

@@ -83,7 +83,7 @@
     "machine": "ui-d2-mission-turn-end-dialogs"
   },
   {
-    "functions": ["d2_DispatchMissionBriefing", "d2_DispatchMissionDialog", "d2_HandleMissionTurnEnd"],
+    "functions": ["d2_DispatchMissionBriefing", "d2_DispatchMissionDialog", "d2_ShowMissionDoneDialog"],
     "verdict": "machine",
     "machine": "ui-d2-mission-turn-end-dialogs"
   },

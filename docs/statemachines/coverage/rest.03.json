@@ -689,7 +689,7 @@
     "reason": "Counts the mission specs with the given key 0 to 5, or returns -1 for another key."
   },
   {
-    "functions": ["gm_CountPlayerBuildingsByCategory"],
+    "functions": ["gm_CountAllPlayerOwnedBuildings"],
     "verdict": "stateless",
     "reason": "Counts the buildings of a category when all of them belong to player characters, else returns -1; no caller in the C sources."
   },
@@ -1117,7 +1117,7 @@
     "reason": "Mission test: the overall building ownership ratio must reach the spec percentage at +0x14."
   },
   {
-    "functions": ["gm_HasMinDynastyWealth"],
+    "functions": ["gm_CheckMissionPersonWealthMin"],
     "verdict": "part-of",
     "machine": "mission-condition-check",
     "reason": "Mission test: the person's wealth in town currency units must reach the spec value at +0x14."
@@ -1129,7 +1129,7 @@
     "reason": "Mission test: the entity's cash in town currency units must reach the spec value at +0x14."
   },
   {
-    "functions": ["gm_HasMinOwnedEntityPercent"],
+    "functions": ["gm_CheckMissionSameFaithPercent"],
     "verdict": "part-of",
     "machine": "mission-condition-check",
     "reason": "Mission test: the share of live persons whose byte +8 equals the entity's byte +0xc must reach the spec percentage at +0x14."
@@ -1138,7 +1138,7 @@
     "functions": ["gm_HasMissionOfficeWithinLimit"],
     "verdict": "part-of",
     "machine": "mission-condition-check",
-    "reason": "Mission test that calls ai_FilterCandidateLimit with whether the office class +0x166 equals spec[5] and the limit spec[6]. The C is declared void, but native GOLDTL 0x004b4830 (RELOC) returns straight after that call, so eax holds ai_FilterCandidateLimit's result, which gm_CheckMissionCondition uses as the condition."
+    "reason": "Mission test that calls gm_CheckMissionHoldDuration with whether the office class +0x166 equals spec[5] and the limit spec[6]. The C is declared void, but native GOLDTL 0x004b4830 (RELOC) returns straight after that call, so eax holds gm_CheckMissionHoldDuration's result, which gm_CheckMissionCondition uses as the condition."
   },
   {
     "functions": ["gm_HasNoType5Owner"],
@@ -1153,7 +1153,7 @@
     "reason": "Mission test: counts the five skills whose scaled value reaches the spec level at +0x18 and compares the count with +0x14."
   },
   {
-    "functions": ["gm_HasThreeEntityHoldings"],
+    "functions": ["gm_CheckMissionOwnsAllCrafts"],
     "verdict": "part-of",
     "machine": "mission-condition-check",
     "reason": "Mission test: the owner must fully hold at least three buildings each of groups 0x15, 0x14 and 0x12."

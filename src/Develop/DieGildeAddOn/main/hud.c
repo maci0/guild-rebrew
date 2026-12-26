@@ -14840,7 +14840,7 @@ extern void d2_RunStammbaumDialog(int, int, int, int);
 /* takes TIMER_CALLBACK; void* keeps this header-free view; callers pass gm_AdvanceGameClock */
 /* removed dup extern void tb_SetCallbackPaused(void*, int); */
 extern int d2_RunMessageBox(int parent, int flags);
-extern void d2_HandleMissionTurnEnd();
+extern void d2_ShowMissionDoneDialog();
 extern int sprintf(char* buf, const char* fmt, ...);
 extern void ls_SaveNetworkGame(char*, char*);
 extern void cm_SaveGameAndWait(int, char*);
@@ -15387,7 +15387,7 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 		gm_InWorldHud != 0) {
 		main_HudOverlayTriggered = 1;
 		tb_SetCallbackPaused((void*) gm_AdvanceGameClock, 1);
-		d2_HandleMissionTurnEnd(0x65fff);
+		d2_ShowMissionDoneDialog(0x65fff);
 		tb_SetCallbackPaused((void*) gm_AdvanceGameClock, 0);
 		main_HudOverlayTriggered = 0;
 	}
