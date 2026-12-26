@@ -30,10 +30,7 @@
 #define EVIDENCE_KIND_FIELD ((int) cm_CrimeRecords + 0x1c)
 #define EVIDENCE_ENTITY_FIELD ((int) cm_CrimeRecords + 0x16)
 
-#if !defined(REBREW_GOLD)
-#define ENTITY_SLOT_gm_FindMostWantedCrimeTarget ENTITY_SLOT
 #define EVIDENCE_END ((int) &cm_CrimeEvidenceLinks + 0x4004)
-#endif
 
 typedef int (*GM_LAW_CHECK)(int actor, int kind, int* out);
 
@@ -166,25 +163,6 @@ typedef struct {
 	int b;
 } Pair_gs_CollectEvidenceForTarget;
 
-#if defined(REBREW_GOLD)
-typedef struct {
-	union {
-		short s16;
-		unsigned short u16;
-	} entity_index;
-	union {
-		short s16;
-		char c;
-		unsigned char u8;
-	} entity_state;
-	union {
-		int s32;
-		unsigned int u32;
-		void* vp;
-	} entity_id;
-} ENTITY_SLOT_gm_FindMostWantedCrimeTarget;
-
-#endif
 #pragma pack(push, 1)
 typedef struct {
 	int id;
@@ -248,10 +226,7 @@ void he_PostEntityMessage(int, int, void*, int, int, void*);
 #endif
 extern unsigned char g_85a0a2[];
 extern char gm_SlotTableKindView[];
-
-#if defined(REBREW_GOLD)
-extern int gm_GameTimeHour;
-#endif
+extern unsigned short gm_GameTimeHour;
 int gm_RandomMod(int);
 void gm_AddTime(GAME_TIMESTAMP*, int, int, int);
 void cm_SendCopyEntityData(char*);
@@ -260,20 +235,13 @@ void cm_AppendPacketFieldDelta(int, int, int, void*);
 void cm_RequestChangeAttribute(void);
 int srv_GetEntityOfficeSlot(unsigned char*, void*, void*);
 int amt_SendOfficeCommand(unsigned char, int, int, int, int);
-
-#if defined(REBREW_GOLD)
 extern unsigned char gm_PlayerCount;
-#endif
 extern unsigned short* gm_QueryEntities(int, int, ...);
 extern void cm_RequestChangeBits(int, int, int, int, int);
 extern void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
 /* gm_UpdateAllTitles -- for(i=0;i<0x300;i++) gm_AdvanceTitle(i). */
 void gm_AdvanceTitle(unsigned int);
 int gm_FormatLawName(void* buf, int a2);
-
-#if !defined(REBREW_GOLD)
-void* gm_FindMostWantedCrimeTarget(ENTITY_SLOT_gm_FindMostWantedCrimeTarget* actor, int cap, int* out, int* out_count);
-#endif
 char str_Hm_das_ist_doch_nicht_verboten[] = "Hm, das ist doch nicht verboten";
 
 /* ADDRESS: GOLDTL 0x0068ff68 */
@@ -1778,115 +1746,12 @@ int CountMatchingStraftatEntries(int entity_id, int player_slot)
 	return count;
 }
 
-#if defined(REBREW_GOLD)
 #define cm_CrimeEvidenceLinks (*(Pair_99f800(*)[0x800]) cm_CrimeEvidenceLinks)
-#define cm_CrimeRecords (*(unsigned char (*)[1]) cm_CrimeRecords)
 /* ADDRESS: GOLD 0x004f41b0 */
 /* ADDRESS: GOLDDE 0x004f41b0 */
-unsigned short* gm_FindMostWantedCrimeTarget(void* actor, int cap, int* out, int* out_count)
-{
-	ENTITY_SLOT_gm_FindMostWantedCrimeTarget* actor_slot = (ENTITY_SLOT_gm_FindMostWantedCrimeTarget*) actor;
-	unsigned char* groups[0x300];
-	int counts[0x300];
-	unsigned char* list[0x200];
-	unsigned char* best;
-	int group_count;
-	int n_saved;
-	int best_count;
-	int n;
-	int group_limit;
-	int off;
-	int i;
-	int k;
-	int j;
-	unsigned char* ent;
-	unsigned char* rec;
-	*out_count = 0;
-	for (i = 0; i < 0x300; i++) {
-		groups[i] = 0;
-	}
-	for (i = 0; i < 0x300; i++) {
-		counts[i] = 0;
-	}
-	best = 0;
-	best_count = 0;
-	group_count = 0;
-	n = 0;
-	group_limit = 1;
-	for (off = 0; off < 0x5a00; off += 0x2d) {
-		if (*(unsigned int*) ((char*) cm_CrimeRecords + off + 0x25) <= 0) {
-			goto next;
-		}
-		if (*(int*) ((char*) cm_CrimeRecords + off + 0x16) == actor_slot->entity_id.s32) {
-			goto next;
-		}
-		ent = (unsigned char*) gm_LookupEntityRecordById(*(int*) ((char*) cm_CrimeRecords + off + 0x16));
-		if (ent == 0) {
-			goto next;
-		}
-		k = actor_slot->entity_id.s32;
-		rec = (unsigned char*) cm_CrimeEvidenceLinks + 4;
-		do {
-			if (*(int*) (rec - 4) == k && *(int*) rec == *(int*) ((char*) cm_CrimeRecords + off)) {
-				goto next;
-			}
-			rec += 8;
-		} while ((int) rec < (int) ((unsigned char*) cm_CrimeEvidenceLinks + sizeof(cm_CrimeEvidenceLinks) + 4));
-		list[n++] = (unsigned char*) ((char*) cm_CrimeRecords + off);
-		for (k = 0; k < group_limit; k++) {
-			if (k >= 0x300) {
-				break;
-			}
-			if (groups[k] == 0) {
-				groups[k] = ent;
-				counts[k]++;
-				group_count = group_limit;
-				group_limit++;
-				break;
-			}
-			if (*(int*) (groups[k] + 4) == ((ENTITY_SLOT_gm_FindMostWantedCrimeTarget*) ent)->entity_id.s32) {
-				counts[k]++;
-				break;
-			}
-		}
-	next:;
-	}
-	if (n != 0) {
-		n_saved = n;
-		if (group_count != 0) {
-			for (i = 0; i < group_count; i++) {
-				if (counts[i] > best_count) {
-					best_count = counts[i];
-					best = groups[i];
-				}
-			}
-			k = 0;
-			for (j = 0; j < n_saved; j++) {
-				if (k >= cap) {
-					break;
-				}
-				rec = list[j];
-				if (*(int*) (rec + 0x16) == *(int*) (best + 4)) {
-					out[k] = *(int*) rec;
-					k++;
-				}
-			}
-			*out_count = k;
-			return (unsigned short*) best;
-		}
-	}
-	return 0;
-}
-#undef cm_CrimeRecords
-#undef cm_CrimeEvidenceLinks
-
-#endif
-
-#if !defined(REBREW_GOLD)
-#define cm_CrimeEvidenceLinks (*(Pair_99f800(*)[0x800]) cm_CrimeEvidenceLinks)
 /* ADDRESS: GOLDTL 0x004f65a0 */
 /* ADDRESS: GOLDDETL 0x004e2380 */
-void* gm_FindMostWantedCrimeTarget(ENTITY_SLOT_gm_FindMostWantedCrimeTarget* actor, int cap, int* out, int* out_count)
+void* gm_FindMostWantedCrimeTarget(ENTITY_SLOT* actor, int cap, int* out, int* out_count)
 {
 	unsigned char* groups[0x300];
 	int counts[0x300];
@@ -1947,7 +1812,7 @@ void* gm_FindMostWantedCrimeTarget(ENTITY_SLOT_gm_FindMostWantedCrimeTarget* act
 				group_limit++;
 				break;
 			}
-			if (*(int*) (groups[k] + 4) == ((ENTITY_SLOT_gm_FindMostWantedCrimeTarget*) ent)->entity_id.s32) {
+			if (*(int*) (groups[k] + 4) == ((ENTITY_SLOT*) ent)->entity_id.s32) {
 				counts[k]++;
 				break;
 			}
@@ -1981,8 +1846,6 @@ void* gm_FindMostWantedCrimeTarget(ENTITY_SLOT_gm_FindMostWantedCrimeTarget* act
 	return 0;
 }
 #undef cm_CrimeEvidenceLinks
-
-#endif
 /* ADDRESS: GOLD 0x004f4350 */
 /* ADDRESS: GOLDTL 0x004f6740 */
 /* ADDRESS: GOLDDETL 0x004e2520 */
@@ -2052,9 +1915,6 @@ int gm_ValidateProzessCharge(char* entity, unsigned int kind)
 	return result;
 }
 
-#if !defined(REBREW_GOLD)
-#define gm_GameTimeHour (*(int*) &gm_GameTimeHour)
-#endif
 /* ADDRESS: GOLDTL 0x004f6850 */
 /* ADDRESS: GOLDDETL 0x004e2630 */
 /* ADDRESS: GOLDDE 0x004f4460 */
@@ -2076,7 +1936,7 @@ void cut_ExecuteProzessPunishment(ENTITY_SLOT* entity, int action)
 		msg[4] = 0x5c;
 		msg[0x36] = 1;
 		((HE_MESSAGE_HEADER*) msg)->game_time = gm_GameTime.a;
-		((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = gm_GameTimeHour;
+		((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = *(int*) &gm_GameTimeHour;
 		((HE_MESSAGE_HEADER*) msg)->game_time_slice = gm_GameTimeSliceDword;
 		((HE_MESSAGE_HEADER*) msg)->game_time_tail.u16 = gm_GameTimeTailWord;
 		gm_AddTime((GAME_TIMESTAMP*) (msg + 0x28), 1, 0, 0);
@@ -2090,7 +1950,7 @@ void cut_ExecuteProzessPunishment(ENTITY_SLOT* entity, int action)
 		msg[4] = 0x5b;
 		msg[0x36] = 1;
 		((HE_MESSAGE_HEADER*) msg)->game_time = gm_GameTime.a;
-		((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = gm_GameTimeHour;
+		((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = *(int*) &gm_GameTimeHour;
 		((HE_MESSAGE_HEADER*) msg)->game_time_slice = gm_GameTimeSliceDword;
 		((HE_MESSAGE_HEADER*) msg)->game_time_tail.u16 = gm_GameTimeTailWord;
 		gm_AddTime((GAME_TIMESTAMP*) (msg + 0x28), 1, 0, 0);
@@ -2104,7 +1964,7 @@ void cut_ExecuteProzessPunishment(ENTITY_SLOT* entity, int action)
 		msg[4] = 0x5c;
 		msg[0x36] = 1;
 		((HE_MESSAGE_HEADER*) msg)->game_time = gm_GameTime.a;
-		((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = gm_GameTimeHour;
+		((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = *(int*) &gm_GameTimeHour;
 		((HE_MESSAGE_HEADER*) msg)->game_time_slice = gm_GameTimeSliceDword;
 		((HE_MESSAGE_HEADER*) msg)->game_time_tail.u16 = gm_GameTimeTailWord;
 		gm_AddTime((GAME_TIMESTAMP*) (msg + 0x28), 1, 0, 0);
@@ -2118,7 +1978,7 @@ void cut_ExecuteProzessPunishment(ENTITY_SLOT* entity, int action)
 		msg[4] = 0x5b;
 		msg[0x36] = 1;
 		((HE_MESSAGE_HEADER*) msg)->game_time = gm_GameTime.a;
-		((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = gm_GameTimeHour;
+		((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = *(int*) &gm_GameTimeHour;
 		((HE_MESSAGE_HEADER*) msg)->game_time_slice = gm_GameTimeSliceDword;
 		((HE_MESSAGE_HEADER*) msg)->game_time_tail.u16 = gm_GameTimeTailWord;
 		gm_AddTime((GAME_TIMESTAMP*) (msg + 0x28), 1, 0, 0);
@@ -2165,7 +2025,7 @@ void cut_ExecuteProzessPunishment(ENTITY_SLOT* entity, int action)
 		*(int*) (pkt + 0x0c) = *(int*) (gm_EntityIdField + (unsigned int) gm_LocalPlayerSlot * 0x21c);
 		*(int*) (pkt + 0x14) = -1;
 		*(int*) (pkt + 0x18) = gm_GameTime.a;
-		*(int*) (pkt + 0x1c) = gm_GameTimeHour;
+		*(int*) (pkt + 0x1c) = *(int*) &gm_GameTimeHour;
 		*(int*) (pkt + 0x20) = gm_GameTimeSliceDword;
 		*(unsigned short*) (pkt + 0x24) = gm_GameTimeTailWord;
 		gm_AddTime((GAME_TIMESTAMP*) (pkt + 0x18), 0x18, 0, 0);
@@ -2189,9 +2049,6 @@ void cut_ExecuteProzessPunishment(ENTITY_SLOT* entity, int action)
 		return;
 	}
 }
-#if !defined(REBREW_GOLD)
-#undef gm_GameTimeHour
-#endif
 
 /* ADDRESS: GOLDDETL 0x004e2ac0 */
 /* ADDRESS: GOLDDE 0x004f48f0 */

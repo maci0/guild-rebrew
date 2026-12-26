@@ -1379,21 +1379,13 @@ unsigned int ahm_ExAllocAlchemist(int cmd_payload)
 		char* dst;
 		char c;
 
-#if defined(REBREW_GOLDDETL)
 		src = *(char**) (((int) txt_TextEntries + 0x105e8) + *(int*) (cmd_payload + 0x18) * 4);
-#else
-		src = *(char**) (((int) txt_TextEntries + 0x105e8) + *(int*) (cmd_payload + 0x18) * 4);
-#endif
 		dst = slot + 0x30;
 		do {
 			c = *src++;
 			*dst++ = c;
 		} while (c != 0);
-#if defined(REBREW_GOLDDETL)
 		src = *(char**) (((int) txt_TextEntries + 0x1064c) + *(int*) (cmd_payload + 0x1c) * 4);
-#else
-		src = *(char**) (((int) txt_TextEntries + 0x1064c) + *(int*) (cmd_payload + 0x1c) * 4);
-#endif
 		dst = slot + 0x40;
 		do {
 			c = *src++;

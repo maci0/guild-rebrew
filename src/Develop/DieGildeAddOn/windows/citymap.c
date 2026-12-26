@@ -6,10 +6,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-
-#if defined(REBREW_GOLD)
-#include "Develop/DieGildeAddOn/game/entity_slot.h"
-#endif
+#include "Develop/Units/d2.v1/d2_gui_control.h"
 #include "Develop/Units/d2.v1/d2_surface.h"
 #include "Develop/Units/d2.v1/gold_window.h"
 #include "Develop/client_types.h"
@@ -23,51 +20,26 @@
 #define g_town_count(t) (*(int*) ((t) + 0x27a4))
 #define CITY_SLOTS (((CityScrollMap*) town)->slots)
 #define CITY_SLOT_KIND(i) (*(unsigned short*) (CITY_SLOTS[i].ent + 0x27))
-#define g_entity_type(t) ((unsigned char*) ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[(t)]))
 #define CITY_GRID tp_ch_PathGrid
-
-#if defined(REBREW_GOLD)
-#define CITY_BASE_X (int) (gm_TownTable + 0x2ec)
-#define CITY_BASE_Y (int) (gm_TownTable + 0x2f0)
-#endif
+#define CITY_BASE_X ((int) gm_TownTable + 0x2ec)
+#define CITY_BASE_Y ((int) gm_TownTable + 0x2f0)
 #define CITY_SCALE d2_CityMapScale
 #define CITY_TOWNS gm_TownTable
-
-#if defined(REBREW_GOLD)
-#define CITY_ENTITY(i) ((ENTITY_RECORD*) (gm_EntitySlotTable + (i) * 0x21c))
-#define CITY_KIND(i) (((ENTITY_SLOT*) CITY_ENTITY(i))->grade.u8)
-#endif
+#define CITY_ENTITY(i) (&((ENTITY_RECORD*) gm_EntitySlotTable)[i])
 #define CITY_WINDOW(i) ((char*) &d2_Windows[i])
 #define g_cur_dir d2_CurrentWindowId
 #define g_cur_building d2_CurrentWindow
-
-#if defined(REBREW_GOLD)
-#define CITY_CONTROL(i) (((D2_CONTROL_GOLD*) d2_Controls)[i])
-#define CITY_VISIBLE(i) CITY_CONTROL(i).value_04c
-#define CITY_FLAGS(i) CITY_CONTROL(i).flags_1c0
-#define CITY_MODE(i) (*(int*) &CITY_CONTROL(i).payload[0x140])
-#define CITY_FIRST(i) CITY_CONTROL(i).value_1cc
-#define CITY_SECOND(i) CITY_CONTROL(i).value_1d0
-#endif
+#define CITY_CONTROL(i) (((D2_GUI_CONTROL*) d2_Controls)[i])
+#define CITY_VISIBLE(i) CITY_CONTROL(i).value_05c
+#define CITY_FLAGS(i) CITY_CONTROL(i).flags_1d0
+#define CITY_MODE(i) CITY_CONTROL(i).value_1cc
+#define CITY_FIRST(i) CITY_CONTROL(i).value_1dc
+#define CITY_SECOND(i) CITY_CONTROL(i).value_1e0
 #define CITY_WIDTH(i) CITY_CONTROL(i).width
 #define CITY_HEIGHT(i) CITY_CONTROL(i).height
-
-#if defined(REBREW_GOLD)
-#define CITY_TEXT(i) ((char*) &CITY_CONTROL(i).payload[0x40])
-#define CITY_OBJECT(i) (*(int*) CITY_CONTROL(i).unknown_2e8)
-#define CITY_X (((GOLD_GUI_WINDOW*) g_cur_building)->x)
-#define CITY_Y (((GOLD_GUI_WINDOW*) g_cur_building)->y)
-#define CITY_WIN_WIDTH (((GOLD_GUI_WINDOW*) g_cur_building)->width)
-#define CITY_WIN_HEIGHT (((GOLD_GUI_WINDOW*) g_cur_building)->height)
-#define CITY_SCROLL_X (*(int*) &((GOLD_GUI_WINDOW*) g_cur_building)->scroll_state[0x0c])
-#define CITY_SCROLL_Y (((GOLD_GUI_WINDOW*) g_cur_building)->scroll)
-#endif
+#define CITY_TEXT(i) ((char*) &CITY_CONTROL(i).payload.bytes[0x40])
+#define CITY_OBJECT(i) (*(int*) &CITY_CONTROL(i).associated_object)
 #define CITY_CONTEXT d3_CurrentContextIndex
-
-#if defined(REBREW_GOLD)
-#define CITY_AMBUSH "sp_AUFLAUERLEGEN_NORDEN"
-#define CITY_AMBUSH_END "HE_NULL"
-#endif
 #define CITY_OBJECTS d2_CityScrollMapObjects
 #define CITY_VISITED d2_VisitedBuilding
 #define CITY_INTERIOR d2_InteriorBuilding
@@ -76,112 +48,55 @@
 #define CITY_MAP_HEIGHT d2_CityMapHeight
 #define CITY_SAMPLE d3sm_3D2SuperMap
 #define CITY_POSITION d2_PositionControl
-
-#if defined(REBREW_GOLD)
-#define CITY_FORMAT d2_FormatCityScrollEntryText
-#endif
 #define CITY_FIND d3_FindSceneObject
-
-#if defined(REBREW_GOLD)
-#define CITY_DIR_WIDTH(i) d2_Windows[i].width
-#define CITY_DIR_HEIGHT(i) d2_Windows[i].height
-#define CITY_SET_SCROLL_X(w) (*(int*) ((w) + 0x258))
-#define CITY_SET_SCROLL_Y(w) (*(int*) ((w) + 0x248))
-#endif
-
-#if !defined(REBREW_GOLD)
-#define CITY_DIR_WIDTH(i) (*(int*) (CITY_WINDOW(i) + 0xc))
-#define CITY_DIR_HEIGHT(i) (*(int*) (CITY_WINDOW(i) + 0x10))
-#define CITY_SET_SCROLL_X(w) (*(int*) ((w) + 0x268))
-#define CITY_SET_SCROLL_Y(w) (*(int*) ((w) + 0x258))
-#endif
-
-#if defined(REBREW_GOLDDETL)
-#define CITY_BASE_X ((int) gm_TownTable + 0x2ec)
-#define CITY_BASE_Y ((int) gm_TownTable + 0x2f0)
-#endif
-
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define CITY_BASE_X ((int) &gm_TownTable + 0x2ec)
-#define CITY_BASE_Y ((int) &gm_TownTable + 0x2f0)
-#endif
-
-#if !defined(REBREW_GOLD)
-#define CITY_ENTITY(i) (&((ENTITY_RECORD*) gm_EntitySlotTable)[i])
-#define CITY_KIND(i) gm_SlotTableKindView[i].kind
-#define CITY_CONTROL(i) (((D2_CONTROL_TL*) d2_Controls)[i])
-#define CITY_VISIBLE(i) CITY_CONTROL(i).value_05c
-#define CITY_FLAGS(i) CITY_CONTROL(i).flags_1d0
-#define CITY_MODE(i) CITY_CONTROL(i).value_1cc
-#define CITY_FIRST(i) CITY_CONTROL(i).value_1dc
-#define CITY_SECOND(i) CITY_CONTROL(i).value_1e0
-#define CITY_TEXT(i) ((char*) &CITY_CONTROL(i) + 0xcc)
-#define CITY_OBJECT(i) (*(int*) &CITY_CONTROL(i).associated_object)
-#define CITY_X (*(int*) (g_cur_building + 4))
-#define CITY_Y (*(int*) (g_cur_building + 8))
-#define CITY_WIN_WIDTH (*(int*) (g_cur_building + 0xc))
-#define CITY_WIN_HEIGHT (*(int*) (g_cur_building + 0x10))
-#define CITY_SCROLL_X (*(int*) (g_cur_building + 0x268))
-#define CITY_SCROLL_Y (*(int*) (g_cur_building + 0x258))
-#define CITY_AMBUSH g_AmbushLocationNames[0]
-#define CITY_AMBUSH_END ((char*) (g_AmbushLocationNames + 8))
-#define CITY_FORMAT d2_FormatPriceText
-#endif
 #define LANDKARTE_FORM "Misc\\Landkarte2"
 #define LANDKARTE_WINDOW d2_CurrentWindowId
-
-#if defined(REBREW_GOLD)
-#define LANDKARTE_CONTEXT (*(int*) &d2_WhiteSurface)
-#define LANDKARTE_MAP_CONTEXT (d2_CityMapPreviewSurface)
-#define LANDKARTE_WINDOW_MODE (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->map_preview_enabled)
-#endif
-
-#if !defined(REBREW_GOLD)
-#define LANDKARTE_WINDOW_MODE (*(int*) (d2_CurrentWindow + 0x3c8))
-#endif
-
-#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
 #define ADDR_86834C ((int) gm_TownTable + 0x2ec)
 #define ADDR_868350 ((int) gm_TownTable + 0x2f0)
-#endif
 #define ADDR_1015F40 ((int) d2_Windows)
 #define ADDR_7F4CA2 ((int) gm_EntitySlotTable + 0x2)
 #define ADDR_7F4CF4 ((int) gm_EntitySlotTable + 0x54)
 #define ADDR_1038140 ((int) d2_Forms)
-
-#if defined(REBREW_GOLD)
-#define MAP_WINDOW_STRIDE 0x3c4
-#define MAP_FORM_STRIDE 684
-#define MAP_RELATED_OFFSET 0x200
-#define MAP_SCROLL d2_ScrollMinimapViewport
-#define MAP_PERSON ShowPersonTooltip
-#endif
+#define MAP_WINDOW_STRIDE D2_WINDOW_SIZE
+#define MAP_FORM_STRIDE D2_FORM_SIZE
 #define MAP_CREATE d2_CreateElement
 #define MAP_MOVE d2_PositionControl
 #define MAP_DESTROY d2_DestroyElement
+#define MAP_CLIP_LEFT (CITY_CONTROL(*slot).clip_left)
+#define MAP_CLIP_RIGHT (CITY_CONTROL(*slot).clip_right)
+#define MAP_CLIP_TOP (CITY_CONTROL(*slot).clip_top)
+#define MAP_CLIP_BOTTOM (CITY_CONTROL(*slot).clip_bottom)
+#define MAP_FORM (*(char**) &CITY_CONTROL(*slot).value_050)
 
 #if defined(REBREW_GOLD)
+#define CITY_X (((GOLD_GUI_WINDOW*) g_cur_building)->x)
+#define CITY_Y (((GOLD_GUI_WINDOW*) g_cur_building)->y)
+#define CITY_FORMAT d2_FormatCityScrollEntryText
+#define CITY_DIR_WIDTH(i) d2_Windows[i].width
+#define CITY_DIR_HEIGHT(i) d2_Windows[i].height
+#define CITY_SET_SCROLL_X(w) (*(int*) ((w) + 0x258))
+#define CITY_SET_SCROLL_Y(w) (*(int*) ((w) + 0x248))
+#define LANDKARTE_CONTEXT (*(int*) &d2_WhiteSurface)
+#define LANDKARTE_MAP_CONTEXT (d2_CityMapPreviewSurface)
+#define LANDKARTE_WINDOW_MODE (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->map_preview_enabled)
+#define MAP_RELATED_OFFSET 0x200
+#define MAP_SCROLL d2_ScrollMinimapViewport
+#define MAP_PERSON ShowPersonTooltip
 #define MAP_WIN_X (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->x)
 #define MAP_WIN_Y (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->y)
 #define MAP_WIN_WIDTH (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->width)
 #define MAP_WIN_HEIGHT (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->height)
 #define MAP_SCROLL_X (*(short*) &((GOLD_GUI_WINDOW*) d2_CurrentWindow)->scroll_state[0x0c])
 #define MAP_SCROLL_Y (*(short*) &((GOLD_GUI_WINDOW*) t)->scroll)
-#define MAP_CLIP_LEFT (((D2_CONTROL_GOLD*) d2_Controls)[*slot].clip_left)
-#define MAP_CLIP_RIGHT (((D2_CONTROL_GOLD*) d2_Controls)[*slot].clip_right)
-#define MAP_CLIP_TOP (((D2_CONTROL_GOLD*) d2_Controls)[*slot].clip_top)
-#define MAP_CLIP_BOTTOM (((D2_CONTROL_GOLD*) d2_Controls)[*slot].clip_bottom)
-#define MAP_FORM (*(char**) &((D2_CONTROL_GOLD*) d2_Controls)[*slot].value_040)
-#endif
-
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define ADDR_86834C ((int) &gm_TownTable + 0x2ec)
-#define ADDR_868350 ((int) &gm_TownTable + 0x2f0)
-#endif
-
-#if !defined(REBREW_GOLD)
-#define MAP_WINDOW_STRIDE 0x3cc
-#define MAP_FORM_STRIDE 700
+#else
+#define CITY_X (*(int*) (g_cur_building + 4))
+#define CITY_Y (*(int*) (g_cur_building + 8))
+#define CITY_FORMAT d2_FormatPriceText
+#define CITY_DIR_WIDTH(i) (*(int*) (CITY_WINDOW(i) + 0xc))
+#define CITY_DIR_HEIGHT(i) (*(int*) (CITY_WINDOW(i) + 0x10))
+#define CITY_SET_SCROLL_X(w) (*(int*) ((w) + 0x268))
+#define CITY_SET_SCROLL_Y(w) (*(int*) ((w) + 0x258))
+#define LANDKARTE_WINDOW_MODE (*(int*) (d2_CurrentWindow + 0x3c8))
 #define MAP_RELATED_OFFSET 0x204
 #define MAP_SCROLL d2_ScrollMapViewport
 #define MAP_PERSON d2_RunPersonDialog
@@ -191,11 +106,6 @@
 #define MAP_WIN_HEIGHT (*(int*) (d2_CurrentWindow + 0x10))
 #define MAP_SCROLL_X (*(int*) (d2_CurrentWindow + 0x268))
 #define MAP_SCROLL_Y (*(int*) (t + 0x258))
-#define MAP_CLIP_LEFT (((D2_CONTROL_TL*) d2_Controls)[*slot].clip_left)
-#define MAP_CLIP_RIGHT (((D2_CONTROL_TL*) d2_Controls)[*slot].clip_right)
-#define MAP_CLIP_TOP (((D2_CONTROL_TL*) d2_Controls)[*slot].clip_top)
-#define MAP_CLIP_BOTTOM (((D2_CONTROL_TL*) d2_Controls)[*slot].clip_bottom)
-#define MAP_FORM (*(char**) &((D2_CONTROL_TL*) d2_Controls)[*slot].value_050)
 #endif
 
 typedef struct ScrollSlot {
@@ -225,72 +135,22 @@ typedef struct {
 #endif
 } MsgBox;
 
-#if !defined(REBREW_GOLD)
-void io_FormatTextBuffer(int, int, int);
-#endif
 extern char tp_ch_PathGrid[];
-int d2_AddElementToWindow(int, int, int, int);
+int d2_AddElementToWindow(D2_GUI_COORD, D2_GUI_COORD, int, int);
 extern char* d2_CityScrollMapObjects;
 extern char* d2_CurrentWindow;
 unsigned char* gm_StartFilteredEntitySearch(int, ...);
 unsigned char* gm_FindNextFilteredEntity(void);
 void d3_TransformPoint(char*, float*, float*);
-
-#if !defined(REBREW_GOLD)
-void d2_PositionControl(int, int, int);
-#endif
+void d2_PositionControl(D2_GUI_COORD, D2_GUI_COORD, int);
 void d3_SelectSceneContext(int, int);
-
-#if defined(REBREW_GOLD)
-void d2_PositionControl(short, short, int);
-#endif
 extern int d2_CityMapPreviewSurface;
 int d2_LoadForm(int, int, char*);
 void d2_CenterForm(int, int);
 void d2_SetForm(int, int);
 int d2_CreateChildWindow(int, int, int, int, int, int);
 int io_AppendText(char*, ...);
-
-#if defined(REBREW_GOLD)
-extern int io_MiddleButtonHeld;
-extern short io_CursorXGold;
-extern short io_CursorYGold;
-extern short io_PolledCursorX;
-extern short g_14683c2;
-extern int d2_GoldWindowDragActive;
-extern int d2_GoldDragStartCursorX;
-extern int d2_GoldDragStartCursorY;
-extern int d2_GoldDragStartWindowX;
-extern int d2_GoldDragStartWindowY;
-extern int d2_GoldDragSavedMouseRightBound;
-extern int d2_GoldDragSavedMouseBottomBound;
-extern int d2_GoldDragSavedMouseLeftBound;
-extern int d2_GoldDragSavedMouseTopBound;
-extern int g_6f4ee4;
-extern int g_6f4ee8;
-extern short g_f8a674;
-extern short g_f8a676;
-#endif
 void io_SetMouseCursorPos(int x, int y);
-
-#if !defined(REBREW_GOLD)
-extern int io_MiddleButtonHeld;
-extern int d2_WindowDragActive;
-extern int d2_WindowDragStartMouseX;
-extern int d2_WindowDragStartMouseY;
-extern int d2_WindowDragStartWindowX;
-extern int d2_WindowDragStartWindowY;
-extern int d2_WindowDragSavedRightBound;
-extern int d2_WindowDragSavedBottomBound;
-extern int d2_WindowDragSavedLeftBound;
-extern int d2_WindowDragSavedTopBound;
-extern int io_MouseLeftBound;
-extern int io_MouseTopBound;
-extern int g_778d20;
-extern int g_778d24;
-extern int g_100f1e8;
-extern int g_100f1ec;
-#endif
 extern int d2_CityMapScrollX;
 extern int d2_CityMapScrollY;
 extern int d2_HoverLatchedFlag;
@@ -301,8 +161,20 @@ int d2_UpdateWindowDrag(char*);
 void d2_RunPersonDialog(char*);
 
 #if defined(REBREW_GOLD)
+extern short g_14683c2;
+extern int g_6f4ee4;
+extern int g_6f4ee8;
+extern short g_f8a674;
+extern short g_f8a676;
 void ShowPersonTooltip(char*);
 int d2_CreateElement(short x, short y, int type);
+#else
+void io_FormatTextBuffer(int, int, int);
+extern int io_MouseLeftBound;
+extern int g_778d20;
+extern int g_778d24;
+extern int g_100f1e8;
+extern int g_100f1ec;
 #endif
 
 int d2_CityScrollMapDragEnabled = 1;
@@ -317,9 +189,7 @@ const unsigned int gm_ActionClassMaskHi = 2;
 #if defined(REBREW_GOLD)
 int d2_GoldDragSavedMouseBottomBound = 0;
 int d2_GoldDragSavedMouseTopBound = 0;
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 int d2_WindowDragSavedBottomBound = 0;
 int d2_WindowDragSavedTopBound = 0;
 #endif
@@ -328,9 +198,7 @@ int d2_CityMapScrollY = 0;
 #if defined(REBREW_GOLD)
 int d2_GoldDragSavedMouseRightBound = 0;
 int d2_GoldDragSavedMouseLeftBound = 0;
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 int d2_WindowDragSavedRightBound = 0;
 int d2_WindowDragSavedLeftBound = 0;
 #endif
@@ -339,9 +207,7 @@ int d2_CityMapScrollX = 0;
 #if defined(REBREW_GOLD)
 int d2_GoldDragStartWindowX = 0;
 int d2_GoldDragStartWindowY = 0;
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 int d2_WindowDragStartWindowX = 0;
 int d2_WindowDragStartWindowY = 0;
 #endif
@@ -352,9 +218,7 @@ char* d2_CityScrollMapObjects = 0;
 int d2_GoldDragStartCursorX = 0;
 int d2_GoldDragStartCursorY = 0;
 int d2_GoldWindowDragActive = 0;
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 int d2_WindowDragStartMouseX = 0;
 int d2_WindowDragStartMouseY = 0;
 int d2_WindowDragActive = 0;
@@ -413,12 +277,6 @@ void d2_AddWindowFrame(int layer, int id)
 	d2_ReorderControlStack(d2_AddElementToWindow(0x243, 0x78, id + 3, layer));
 }
 
-#if !defined(REBREW_GOLD)
-#define d3sm_3D2SuperMap ((int (*)(float*, float*, int*, int*, float*)) d3sm_3D2SuperMap)
-#endif
-#if defined(REBREW_GOLD)
-#define d2_AddElementToWindow ((int (*)(short, short, int, int)) d2_AddElementToWindow)
-#endif
 #define tp_ch_PathGrid (*(char**) tp_ch_PathGrid)
 /* ADDRESS: GOLDTL 0x005b0230 */
 /* ADDRESS: GOLDDETL 0x00594c30 */
@@ -730,12 +588,6 @@ void d2_BuildCityScrollMap(char* town)
 	d2_UpdateWindowScroll(*(int*) win);
 }
 #undef tp_ch_PathGrid
-#if defined(REBREW_GOLD)
-#undef d2_AddElementToWindow
-#endif
-#if !defined(REBREW_GOLD)
-#undef d3sm_3D2SuperMap
-#endif
 
 /* ADDRESS: GOLDDETL 0x005957d0 */
 /* ADDRESS: GOLD 0x005a79f0 */
@@ -841,9 +693,57 @@ done:
 	return r;
 }
 
-#endif
+/* ADDRESS: GOLDDE 0x005a7bc0 */
+int d2_ScrollMinimapViewport(char* widget)
+{
+	int r;
+	int x;
+	int y;
 
-#if !defined(REBREW_GOLD)
+	r = 0;
+	x = *(int*) (widget + 0x258);
+	d2_CityMapScrollX = x;
+	y = *(int*) (widget + 0x248);
+	if (io_ActiveCursorX <= io_MouseLeftBound) {
+		x -= 10;
+	}
+	else if (io_ActiveCursorX >= io_MouseRightBound) {
+		x += 10;
+	}
+	if (io_ActiveCursorY <= io_MouseTopBound) {
+		y -= 10;
+	}
+	else if (io_ActiveCursorY >= io_MouseBottomBound) {
+		y += 10;
+	}
+	if (io_UpKeyDown != 0) {
+		y -= 10;
+	}
+	else if (io_DownKeyDown != 0) {
+		y += 10;
+	}
+	else if (io_LeftKeyDown != 0) {
+		x -= 10;
+	}
+	else if (io_RightKeyDown != 0) {
+		x += 10;
+	}
+	d2_CityMapScrollX = x < 0 ? 0 : x;
+	if (d2_CityMapWidth - 0x200 < d2_CityMapScrollX) {
+		d2_CityMapScrollX = d2_CityMapWidth - 0x200;
+	}
+	d2_CityMapScrollY = y < 0 ? 0 : y;
+	if (d2_CityMapHeight - 0x168 < d2_CityMapScrollY) {
+		d2_CityMapScrollY = d2_CityMapHeight - 0x168;
+	}
+	if (d2_CityMapScrollX != *(int*) (widget + 0x258) || d2_CityMapScrollY != *(int*) (widget + 0x248)) {
+		*(int*) (widget + 0x258) = d2_CityMapScrollX;
+		*(int*) (widget + 0x248) = d2_CityMapScrollY;
+		r = 1;
+	}
+	return r;
+}
+#else
 /* ADDRESS: GOLDTL 0x005b0f00 */
 /* ADDRESS: GOLDDETL 0x00595900 */
 int d2_UpdateWindowDrag(char* w)
@@ -896,63 +796,6 @@ done:
 	return r;
 }
 
-#endif
-
-#if defined(REBREW_GOLD)
-/* ADDRESS: GOLDDE 0x005a7bc0 */
-int d2_ScrollMinimapViewport(char* widget)
-{
-	int r;
-	int x;
-	int y;
-
-	r = 0;
-	x = *(int*) (widget + 0x258);
-	d2_CityMapScrollX = x;
-	y = *(int*) (widget + 0x248);
-	if (io_ActiveCursorX <= io_MouseLeftBound) {
-		x -= 10;
-	}
-	else if (io_ActiveCursorX >= io_MouseRightBound) {
-		x += 10;
-	}
-	if (io_ActiveCursorY <= io_MouseTopBound) {
-		y -= 10;
-	}
-	else if (io_ActiveCursorY >= io_MouseBottomBound) {
-		y += 10;
-	}
-	if (io_UpKeyDown != 0) {
-		y -= 10;
-	}
-	else if (io_DownKeyDown != 0) {
-		y += 10;
-	}
-	else if (io_LeftKeyDown != 0) {
-		x -= 10;
-	}
-	else if (io_RightKeyDown != 0) {
-		x += 10;
-	}
-	d2_CityMapScrollX = x < 0 ? 0 : x;
-	if (d2_CityMapWidth - 0x200 < d2_CityMapScrollX) {
-		d2_CityMapScrollX = d2_CityMapWidth - 0x200;
-	}
-	d2_CityMapScrollY = y < 0 ? 0 : y;
-	if (d2_CityMapHeight - 0x168 < d2_CityMapScrollY) {
-		d2_CityMapScrollY = d2_CityMapHeight - 0x168;
-	}
-	if (d2_CityMapScrollX != *(int*) (widget + 0x258) || d2_CityMapScrollY != *(int*) (widget + 0x248)) {
-		*(int*) (widget + 0x258) = d2_CityMapScrollX;
-		*(int*) (widget + 0x248) = d2_CityMapScrollY;
-		r = 1;
-	}
-	return r;
-}
-
-#endif
-
-#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDDETL 0x00595ae0 */
 int d2_ScrollMapViewport(char* w)
 {
@@ -1003,11 +846,8 @@ int d2_ScrollMapViewport(char* w)
 	}
 	return r;
 }
+#endif
 
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_Windows (*(GOLD_GUI_WINDOW(*)[1]) d2_Windows)
-#endif
 /* ADDRESS: GOLDTL 0x005b11f0 */
 /* ADDRESS: GOLDDETL 0x00595bf0 */
 /* ADDRESS: GOLD 0x005a7e20 */
@@ -1195,9 +1035,6 @@ void d2_UpdateCityScrollMap(int* state)
 		d2_ScrollWindow(4, 0, d2_CurrentWindowId);
 	}
 }
-#if !defined(REBREW_GOLD)
-#undef d2_Windows
-#endif
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x005a8440 */
@@ -1219,10 +1056,7 @@ void d2_DestroyControlPanel(int obj)
 	}
 	*(int*) obj = -1;
 }
-
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 /* ADDRESS: GOLDDETL 0x005962c0 */
 void d2_DestroyMapDialog(int* obj)
 {
@@ -1237,5 +1071,4 @@ void d2_DestroyMapDialog(int* obj)
 	}
 	*obj = -1;
 }
-
 #endif

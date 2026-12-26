@@ -18,40 +18,19 @@
 /* clang-format on */
 
 #define CLEARED_BLOCK ((int) d2_InteractionScratchTable)
-
-#if defined(REBREW_GOLD)
-#define TOOLTIP_MOUSE_X g_f8a674
-#define TOOLTIP_MOUSE_Y g_f8a676
-#endif
-
-#if !defined(REBREW_GOLD)
-#define TOOLTIP_MOUSE_X g_100f1e8
-#define TOOLTIP_MOUSE_Y g_100f1ec
-#endif
-
-#if defined(REBREW_GOLD)
-#define D2_FORM_WIN0(w) (*(int*) ((char*) d2_FormPageWindows + (w) * 0x2ac))
-#endif
-
-#if !defined(REBREW_GOLD)
-#define D2_FORM_WIN0(w) (d2_FormPageWindows[(w)].i[0])
-#endif
+#define D2_FORM_WIN0(w) (*(int*) ((char*) d2_FormPageWindows + (w) * D2_FORM_SIZE))
 #define IS_CLAY(id) (((id) == 0x225 || (id) == 0x226 || (id) == 0x227) ? 1 : 0)
 #define IS_GEM(id) (((id) == 0x293 || (id) == 0x294 || (id) == 0x295) ? 1 : 0)
 #define IS_CLAY_OR_GEM(id)                                                                                             \
 	(((id) == 0x225 || (id) == 0x226 || (id) == 0x227 || (id) == 0x293 || (id) == 0x294 || (id) == 0x295) ? 1 : 0)
 #define IS_WOOD(id) (((id) == 0x1c1 || (id) == 0x1c2 || (id) == 0x1c3) ? 1 : 0)
 #define IS_HERB(id) ((id) == 0x1c7 || (id) == 0x1c4 || (id) == 0x1c5 || (id) == 0x1c6 || (id) == 0x2af || (id) == 0x2b0)
+#define D2_FORM_STRIDE D2_FORM_SIZE
 
 #if defined(REBREW_GOLD)
-#define D2_FORM_STRIDE 684
-#endif
+#define TOOLTIP_MOUSE_X g_f8a674
+#define TOOLTIP_MOUSE_Y g_f8a676
 
-#if !defined(REBREW_GOLD)
-#define D2_FORM_STRIDE 700
-#endif
-
-#if defined(REBREW_GOLD)
 typedef struct D2_WIN {
 	char pad00[4];
 	short left;
@@ -62,7 +41,9 @@ typedef struct D2_WIN {
 	int slot;
 	char pad270[0x3c4 - 0x270];
 } D2_WIN;
-
+#else
+#define TOOLTIP_MOUSE_X g_100f1e8
+#define TOOLTIP_MOUSE_Y g_100f1ec
 #endif
 /* 0x007e2aa0 */
 typedef struct TOOLTIP_ENTITY {
@@ -83,26 +64,9 @@ extern int d2_HoverLatchedFlag;
 extern int d2_TooltipHoveredObject;
 extern int d2_SceneTooltipVisible;
 
-#if defined(REBREW_GOLD)
-extern unsigned short* sv_HoveredObjekt;
-#endif
 extern unsigned char g_entity_base[];
 extern unsigned char* lpGebaeudeINST;
-
-#if defined(REBREW_GOLD)
-extern unsigned char* lpObjekteINST;
-#endif
 void io_SetMouseCursorPos(int, int);
-
-#if defined(REBREW_GOLD)
-extern short g_f8a674;
-extern short g_f8a676;
-#endif
-
-#if !defined(REBREW_GOLD)
-extern int g_100f1e8;
-extern int g_100f1ec;
-#endif
 int d2_LoadForm(int, int, char*);
 void d2_SetForm(int, int);
 int io_AppendText(char*, ...);
@@ -112,14 +76,7 @@ int gm_CalcBuildingCost(void*, int);
 extern int d2_SelectedBuilding;
 extern GM_RECIPE_ENTRY gm_RecipeTable[37];
 int* gm_LookupWeaponSpec(int);
-
-#if defined(REBREW_GOLD)
-void d2_PositionControl(short, short, int);
-#endif
-
-#if !defined(REBREW_GOLD)
-void d2_PositionControl(int, int, int);
-#endif
+void d2_PositionControl(D2_COORD, D2_COORD, int);
 float eval_ObjektPreis2Credits(int, int);
 float gm_GetSeasonPrice(int, unsigned char);
 int gm_GetBuildingTechEffect(int, int, int);
@@ -133,22 +90,20 @@ ENTITY_SLOT* gm_LookupEntityRecordById(int);
 HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int);
 HE_ACTION_RECORD* he_fn_Handlung(void);
 void io_FormatTextBuffer(char*, char*, ...);
-
-#if defined(REBREW_GOLD)
-void d2_DispatchTutorialInput(int, int, int, int);
-#endif
 int main_RunFrameLoop(void*, int);
-
-#if !defined(REBREW_GOLD)
-void d2_DispatchTutorialInput(int, char*, int, int);
-#endif
 int d2_ShowContactTooltip(char* name);
 
 #if defined(REBREW_GOLD)
+extern unsigned short* sv_HoveredObjekt;
+extern unsigned char* lpObjekteINST;
+extern short g_f8a674;
+extern short g_f8a676;
+void d2_DispatchTutorialInput(int, int, int, int);
 int d2_CreatePersonTooltip(ENTITY_SLOT* entity);
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
+extern int g_100f1e8;
+extern int g_100f1ec;
+void d2_DispatchTutorialInput(int, char*, int, int);
 int d2_ShowPersonTooltip(ENTITY_SLOT* w);
 #endif
 
@@ -170,18 +125,9 @@ void main_ClearStartupBuffer(void)
 
 #if defined(REBREW_GOLD)
 #define d2_ShowPersonTooltip d2_CreatePersonTooltip
-#endif
-#if !defined(REBREW_GOLD)
+#else
 #define sv_HoveredObjekt (*(unsigned short**) &sv_HoveredObjekt)
-#endif
-#if !defined(REBREW_GOLD)
 #define lpObjekteINST (*(unsigned char**) &lpObjekteINST)
-#endif
-#if defined(REBREW_GOLD)
-#define d2_CreatePersonTooltip ((int (*)(unsigned short*)) d2_CreatePersonTooltip)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_ShowPersonTooltip ((int (*)(unsigned short*)) d2_ShowPersonTooltip)
 #endif
 /* ADDRESS: GOLDTL 0x00590670 */
 /* ADDRESS: GOLDDETL 0x00576320 */
@@ -290,7 +236,7 @@ void d2_UpdateSceneTooltip(void)
 			d2_SceneTooltipFormId = d2_ShowContactTooltip((char*) contact_id);
 		}
 		else if (p != 0) {
-			d2_SceneTooltipFormId = d2_ShowPersonTooltip(p);
+			d2_SceneTooltipFormId = d2_ShowPersonTooltip((ENTITY_SLOT*) p);
 		}
 		if (d2_SceneTooltipFormId != -1) {
 			d2_SceneTooltipEntityId = d2_HoverLatchedFlag;
@@ -315,20 +261,11 @@ void d2_UpdateSceneTooltip(void)
 		d2_SceneTooltipVisible = 0;
 	}
 }
-#if !defined(REBREW_GOLD)
-#undef d2_ShowPersonTooltip
-#endif
 #if defined(REBREW_GOLD)
-#undef d2_CreatePersonTooltip
-#endif
-#if !defined(REBREW_GOLD)
+#undef d2_ShowPersonTooltip
+#else
 #undef lpObjekteINST
-#endif
-#if !defined(REBREW_GOLD)
 #undef sv_HoveredObjekt
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_ShowPersonTooltip
 #endif
 
 /* ADDRESS: GOLDDETL 0x00576680 */
@@ -364,12 +301,6 @@ int d2_CreateGebaeudeTooltip(int i)
 	return dlg;
 }
 
-#if defined(REBREW_GOLD)
-#define d2_AddWindowImage ((int (*)(short, short, int, int, int)) d2_AddWindowImage)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_AddWindowImage ((int (*)(int, int, int, int, int)) d2_AddWindowImage)
-#endif
 /* ADDRESS: GOLD 0x005885e0 */
 /* ADDRESS: GOLDTL 0x00590b80 */
 /* ADDRESS: GOLDDETL 0x00576830 */
@@ -531,16 +462,7 @@ int d2_ShowObjectTooltip(int itemId)
 	}
 	return win;
 }
-#if !defined(REBREW_GOLD)
-#undef d2_AddWindowImage
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_AddWindowImage
-#endif
 
-#if defined(REBREW_GOLD)
-#define d2_Windows (*(Win_1015f40(*)[0x60]) d2_Windows)
-#endif
 /* ADDRESS: GOLDDETL 0x00576e40 */
 /* ADDRESS: GOLDDE 0x00588950 */
 int d2_OpenObjektUpgradeTooltip(int id)
@@ -610,9 +532,6 @@ int d2_OpenObjektUpgradeTooltip(int id)
 	}
 	return dlg;
 }
-#if defined(REBREW_GOLD)
-#undef d2_Windows
-#endif
 
 /* ADDRESS: GOLDDETL 0x00577090 */
 /* ADDRESS: GOLDDE 0x00588bb0 */
@@ -867,10 +786,7 @@ void ShowPersonTooltip(ENTITY_SLOT* w)
 	d2_ResetUiInputAndBounds();
 	d2_DestroyForm(h);
 }
-
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 /* ADDRESS: GOLDDETL 0x00577140 */
 int d2_ShowPersonTooltip(ENTITY_SLOT* w)
 {

@@ -1824,9 +1824,9 @@ unsigned char d3_RenderRootSceneObjects(int scene_object)
 			p->f00 = scene_object;
 			p->f04 = *(int*) (scene_object + 0x1ec) + 0x48;
 			p->f08 = drawable_mesh;
+			p->f0c = (int) rec;
 			p->f10 = light_radius;
 			p->f14 = light_scale;
-			p->f0c = (int) rec;
 			p->f18 = slotIndex;
 			p->f1c =
 				(*(unsigned char*) (scene_object + 0x215) & 0x20) ? render_object->f49c : *(int*) ((char*) rec + 0x58);

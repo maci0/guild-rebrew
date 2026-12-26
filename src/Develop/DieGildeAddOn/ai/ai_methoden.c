@@ -698,7 +698,6 @@ int CheckGameDisc(void);
 #if !defined(REBREW_GOLD)
 int ai_StartUseObjectMilitary(int methodKindArg, char* e, int busy, Pos* out1, Pos* out2);
 #endif
-static const float flt_neg_0_5 = -0.5f;
 char str_NACHRICHTEN_HS_22[] = "_NACHRICHTEN_HS_22";
 
 /* ADDRESS: GOLDTL 0x00495890 */
@@ -2180,8 +2179,6 @@ int ai_RunRepairBuilding(char* entity, char* repair_request, char* treasury_requ
 	return 0xf;
 }
 
-static const float flt_0_66 = 0.66f;
-
 /* ADDRESS: GOLDTL 0x00497990 */
 /* ADDRESS: GOLDDETL 0x00486410 */
 /* ADDRESS: GOLDDE 0x00497fa0 */
@@ -2249,7 +2246,7 @@ int ai_StartWohnsitzKaufen(int unusedParam, char* entityRec, int phaseFlag, char
 	return 0;
 found:
 	A = gm_GetSeasonTreasury(entityRec, (*(char*) &gm_ActiveTownIndex));
-	A = A * flt_0_66;
+	A = A * 0.66f;
 	r = gm_CheckPrivilege(1, (int) entityRec, (int) buf);
 	q[0] = (r == 2 || r == 4);
 	r = gm_CheckPrivilege(5, (int) entityRec, (int) buf);
@@ -2276,7 +2273,7 @@ found:
 						B = t->f_b0;
 						if (A < B) {
 							v = gm_CalculateGebaeudeValue((char*) e, *(signed char*) (e + 0x5c));
-							if ((float) (B - A) / (float) B < (float) (B - v) / (float) v * flt_neg_0_5 + 0.25f) {
+							if ((float) (B - A) / (float) B < (float) ((float) (B - v) / (float) v * -0.5f) + 0.25f) {
 								((AI_CREDIT_SHORTFALL_REQUEST*) decisionMsg)->kind = 0x12;
 								((AI_CREDIT_SHORTFALL_REQUEST*) decisionMsg)->credit_shortfall = B - A;
 								return ai_StartKreditNehmen(
@@ -2316,23 +2313,24 @@ found:
 				for (t = ((HE_ACTION_RECORD * (*)(int, ...)) he_StartHandlungSearch)(1, 0, 0x1b); t != 0;
 					 t = he_fn_Handlung()) {
 					if (t->f_ac.s32 == *(int*) (e + 1)) {
-						B = t->f_b0;
-						if (A < B) {
-							w = gm_CalculateGebaeudeValue((char*) e, *(signed char*) (e + 0x5c));
-							v = B - A;
-							r = v;
-							if ((float) r / (float) B < (float) (v = B - w) / (float) w * flt_neg_0_5 + 0.25f) {
-								((AI_CREDIT_SHORTFALL_REQUEST*) decisionMsg)->kind = 0x12;
-								((AI_CREDIT_SHORTFALL_REQUEST*) decisionMsg)->credit_shortfall = r;
-								return ai_StartKreditNehmen(
-									0x10,
-									(short*) entityRec,
-									(char*) phaseFlag,
-									decisionMsg,
-									(char*) secondaryMsg
-								);
+						{
+							int B2 = t->f_b0;
+							if (A < B2) {
+								w = gm_CalculateGebaeudeValue((char*) e, *(signed char*) (e + 0x5c));
+								r = B2 - A;
+								if ((float) r / (float) B2 < (float) ((float) (B2 - w) / (float) w * -0.5f) + 0.25f) {
+									((AI_CREDIT_SHORTFALL_REQUEST*) decisionMsg)->kind = 0x12;
+									((AI_CREDIT_SHORTFALL_REQUEST*) decisionMsg)->credit_shortfall = r;
+									return ai_StartKreditNehmen(
+										0x10,
+										(short*) entityRec,
+										(char*) phaseFlag,
+										decisionMsg,
+										(char*) secondaryMsg
+									);
+								}
+								return 0;
 							}
-							return 0;
 						}
 						*decisionMsg = 4;
 						*(int*) (decisionMsg + 4) = *(int*) (e + 1);
@@ -2932,7 +2930,7 @@ int ai_StartBetriebBauen(int target_action, short* ent, int mode, Cmd* out1, Cmd
 							value = gm_CalculateGebaeudeValue(p, (char) p[0x5c]);
 							ratio = price - ratio;
 							if ((float) ratio / (float) price <
-								(((float) (price - value) / (float) value) * flt_neg_0_5 + 0.25f)) {
+								((float) (((float) (price - value) / (float) value) * -0.5f) + 0.25f)) {
 								out1->f2 = ratio;
 								out1->kind = 0x12;
 								return ai_StartKreditNehmen(0x13, ent, mode, out1, out2);
@@ -6850,8 +6848,6 @@ int ai_RunDunkleEcke(char* e, char* a, char* b)
 	return 0;
 }
 
-static const float flt_neg_1_0 = -1.0f;
-
 /* ADDRESS: GOLD 0x0049eec0 */
 /* ADDRESS: GOLDTL 0x0049e900 */
 /* ADDRESS: GOLDDETL 0x0048d330 */
@@ -6982,14 +6978,11 @@ int ai_StartKreditNehmen(int code, short* target, char* ent, char* out1, char* o
 	}
 	gm_GetLawEntry(0xe, &law);
 	for (offer_index = 0; offer_index < offer_count; offer_index++) {
-		if ((unsigned int) offer_terms[offer_index * 3] >
-			(unsigned int) ((AI_CREDIT_SHORTFALL_REQUEST*) out1)->credit_shortfall) {
-			score[offer_index + 1] = (float) (law.value - 2) / offer_terms[offer_index * 3 + 2] *
-									 (offer_terms[offer_index * 3 + 1] * 0.14285715f) * offer_terms[offer_index * 3];
-		}
-		else {
-			score[offer_index + 1] = flt_neg_1_0;
-		}
+		score[offer_index + 1] = ((unsigned int) offer_terms[offer_index * 3] >
+								  (unsigned int) ((AI_CREDIT_SHORTFALL_REQUEST*) out1)->credit_shortfall)
+									 ? ((float) (law.value - 2) / offer_terms[offer_index * 3 + 2] *
+										(offer_terms[offer_index * 3 + 1] * 0.14285715f) * offer_terms[offer_index * 3])
+									 : -1.0f;
 	}
 	best_score = flt_0_0;
 	best_offer = -1;
@@ -7405,9 +7398,6 @@ int ai_RunStammtisch(char* actor, char* request)
 	return 0;
 }
 
-/* Building categories that belong to a guild, one bit per category. */
-static const unsigned __int64 guild_category_mask = 0x744180;
-
 /* ADDRESS: GOLDTL 0x0049f6d0 */
 /* ADDRESS: GOLDDETL 0x0048e100 */
 /* ADDRESS: GOLDDE 0x0049fc90 */
@@ -7435,6 +7425,7 @@ unsigned int ai_StartZunftPreismanipulation(
 	float score;
 	int clear_byte_count;
 	int* clear_destination;
+	const unsigned __int64 guild_category_mask = 0x744180;
 
 	if (parent_method != 0 || selection_mode != 0) {
 		return 0;

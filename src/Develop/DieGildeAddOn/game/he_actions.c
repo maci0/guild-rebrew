@@ -1677,11 +1677,7 @@ void he_StepTransportCarrier(char* e)
 /* --- he_TransportStadtStadt.c --- */
 #define VISITED_BUILDING_ADDRESS ((int) &d2_VisitedBuilding)
 #define SELECTED_BUILDING_ADDRESS ((int) &sv_SelectedBuilding)
-#if defined(REBREW_GOLD)
 #define TRADE_FRAME_HANDLER_ADDRESS ((int) d2_RunTradeInventoryPanel)
-#else
-#define TRADE_FRAME_HANDLER_ADDRESS ((int) d2_RunTradeInventoryPanel)
-#endif
 
 extern char* d3sm_GetObjectSuperMap(char*);
 extern void cm_RequestWalkOnPath(int, int, int, int);
@@ -2093,21 +2089,6 @@ void he_StepTransportEntry(char* ev)
 /* --- he_RunTransport.c --- */
 extern int d3snd_CartSampleBank;
 #define TRANSPORT_GAME_TIME (gm_GameTime)
-#if defined(REBREW_GOLDDETL)
-#define TRANSPORT_ENTITY_SLOTS (((HE_22_Slot21c*) ((int) &gm_EntitySlotTable)))
-#define TRANSPORT_VOICE_HANDLE ((d3snd_CartSampleBank))
-#define TRANSPORT_VISITED_BUILDING ((d2_VisitedBuilding))
-#define TRANSPORT_INTERIOR_BUILDING ((d2_InteriorBuilding))
-#define TRANSPORT_ACTIVE_TOWN ((gm_ActiveTownIndex))
-#define TRANSPORT_CITY_ENTITY ((unsigned short*) gm_CityEntity)
-#define TRANSPORT_SNOW_EFFECT ((int*) gm_HourlyWeatherSlots.snow_effect)
-#define TRANSPORT_RAIN_EFFECT ((int*) gm_HourlyWeatherSlots.rain_effect)
-#define TRANSPORT_BASE_CHANCE ((100.0f))
-#define TRANSPORT_SNOW_PENALTY ((15.0f))
-#define TRANSPORT_RAIN_PENALTY ((10.0f))
-#define TRANSPORT_ERROR_TEXT "he_RunTransport: invalid type!"
-#define TRANSPORT_VOICE_TAG "Karrenrumpeln_r"
-#else
 #define TRANSPORT_ENTITY_SLOTS ((HE_22_Slot21c*) gm_EntitySlotTable)
 #define TRANSPORT_VOICE_HANDLE (d3snd_CartSampleBank)
 #define TRANSPORT_VISITED_BUILDING (d2_VisitedBuilding)
@@ -2121,7 +2102,6 @@ extern int d3snd_CartSampleBank;
 #define TRANSPORT_RAIN_PENALTY (10.0f)
 #define TRANSPORT_ERROR_TEXT "he_RunTransport: invalid type!"
 #define TRANSPORT_VOICE_TAG "Karrenrumpeln_r"
-#endif
 
 typedef struct HE_22_Slot21c {
 	char pad0[2];
@@ -6931,13 +6911,8 @@ void he_StartWorkerQuitAction(char* h)
 	he_FreeAction(h);
 }
 
-#if defined(REBREW_GOLDDETL)
 #define QUIT_MOVE_TAG "Entlassen"
 #define QUIT_MESSAGE_TAG "_NACHRICHTEN_HS_01"
-#else
-#define QUIT_MOVE_TAG "Entlassen"
-#define QUIT_MESSAGE_TAG "_NACHRICHTEN_HS_01"
-#endif
 
 /* ADDRESS: GOLDDETL 0x0054c810 */
 /* ADDRESS: GOLDDE 0x0055e1d0 */
@@ -7202,98 +7177,13 @@ void he_StartCaptiveReleaseOffer(char* e)
 }
 
 /* --- he_RunCaptiveReleaseOffer.c --- */
-#if defined(REBREW_GOLD)
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+
 /* ADDRESS: GOLD 0x0055ea20 */
 /* ADDRESS: GOLDDE 0x0055e730 */
-void he_RunCaptiveReleaseOffer(int action)
-{
-	char buf[256];
-	ENTITY_SLOT* a;
-	ENTITY_SLOT* b;
-	int entityId;
-
-	int state;
-	int selection;
-
-	a = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) action)->f_ac.s32);
-	b = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) action)->f_b0);
-	if (!a || !b) {
-		he_FreeAction((void*) action);
-		return;
-	}
-	if (b->entity_state.c != 6 && b->entity_state.c != 7) {
-		if (gm_CompareGameTime((char*) action + 0x52, &gm_GameTime) > 0) {
-			return;
-		}
-		((HE_ACTION_RECORD*) action)->action_state = 2;
-	}
-	state = ((HE_ACTION_RECORD*) action)->action_state;
-	switch (state) {
-	case 0:
-		d2_CreateActionPopupSlot((void*) action, 0, 0, "Berufe\\Messagebox_Meisterpruefung", 0x5ec);
-		d2_SetForm(*(int*) (*(int*) (action + 0x74) + 8), 0);
-		entityId = a->entity_index.u16;
-		io_AppendText((char*) (0x19b2), entityId, ((HE_ACTION_RECORD*) action)->f_b4.s32, entityId, entityId);
-		((HE_ACTION_RECORD*) action)->action_state = ((HE_ACTION_RECORD*) action)->action_state + 1;
-		return;
-	case 1:
-		if (he_ActivePromptActorId != *(int*) (*(int*) (action + 0x74) + 8)) {
-			return;
-		}
-		selection = *&d2_DialogButtonAction;
-		if (selection == -1) {
-			return;
-		}
-		if (selection == 0) {
-			io_FormatTextBuffer(buf, 0x19b3, b->entity_index.u16);
-			he_PostEntityMessage(a->entity_id.s32, a->entity_id.s32, buf, 0, 0x5fa, 0);
-			cm_SendBlockCharacter(a->entity_id.s32, -(unsigned int) a->f_1b1.u8, 0);
-		}
-		else if (selection == 1) {
-			io_FormatTextBuffer(buf, 0x19b4, b->entity_index.u16, ((HE_ACTION_RECORD*) action)->f_b4.s32);
-			he_PostEntityMessage(a->entity_id.s32, a->entity_id.s32, buf, 0, 0x5fa, 0);
-		}
-		d2_CloseActionPopup((char*) action);
-		he_FreeAction((void*) action);
-		return;
-	case -1:
-	case -2:
-		d2_CloseActionPopup((char*) action);
-		he_FreeAction((void*) action);
-		return;
-	case 2:
-
-		if (gm_RollFavorRatioCheck(
-				a->entity_index.u16,
-				b->entity_index.u16,
-				((HE_ACTION_RECORD*) action)->f_b4.s32,
-				a->f_1b1.u8 * 16000
-			)) {
-			io_FormatTextBuffer(buf, 0x19b3, b->entity_index.u16);
-			he_PostEntityMessage(a->entity_id.s32, a->entity_id.s32, buf, 0, 0x5fa, 0);
-			cm_SendBlockCharacter(a->entity_id.s32, -(unsigned int) a->f_1b1.u8, 0);
-		}
-		else {
-			io_FormatTextBuffer(buf, 0x19b4, b->entity_index.u16, ((HE_ACTION_RECORD*) action)->f_b4.s32);
-			he_PostEntityMessage(a->entity_id.s32, a->entity_id.s32, buf, 0, 0x5fa, 0);
-			cm_RequestCopyEntityData(a->entity_id.s32, b->entity_id.s32, 10, 1);
-		}
-		he_FreeAction((void*) action);
-		return;
-	}
-	return;
-}
-#else
-#include "Develop/DieGildeAddOn/command/command.h"
-#include "Develop/DieGildeAddOn/game/entity_slot.h"
-#include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/DieGildeAddOn/game/he_action_record.h"
-
-/* ADDRESS: GOLD 0x0055ea20 */
 /* ADDRESS: GOLDTL 0x00566d00 */
 /* ADDRESS: GOLDDETL 0x0054cd40 */
 void he_RunCaptiveReleaseOffer(int action)
@@ -7378,7 +7268,6 @@ void he_RunCaptiveReleaseOffer(int action)
 	}
 	return;
 }
-#endif
 
 /* --- he_GetEntityReturnTarget.c --- */
 
@@ -9021,13 +8910,7 @@ void cm_RequestChangeAttribute(void);
 int __ftol(void);
 int he_HasNoActiveAction0x62(char*);
 
-#if defined(REBREW_GOLDDETL)
 #define EINBRUCH_EMPTY_LOOT_TEXT (((int) txt_TextEntries + 0x67b0))
-#elif defined(REBREW_GOLD) /* Gold twin GOLD 0x561cc0: loads at 0x561d7e..0x561f3b and 0x5627c6..0x562878 */
-#define EINBRUCH_EMPTY_LOOT_TEXT (((int) txt_TextEntries + 0x67b0))
-#else
-#define EINBRUCH_EMPTY_LOOT_TEXT (((int) txt_TextEntries + 0x67b0))
-#endif
 
 /* Slot of the entity table by index. */
 #define EINBRUCH_SLOT(index) ((ENTITY_SLOT*) &gm_EntitySlotTable[(index) * sizeof(ENTITY_SLOT)])
@@ -10162,22 +10045,12 @@ void* memset(void*, int, unsigned int);
 /* ADDRESS: GOLDDE 0x005639c0 */
 void he_RunAngriff(char* ent)
 {
+#define ANGRIFF_VA_6A6AAC ((int) "Angriff")
+#define ANGRIFF_VA_7F4CA0 ((int) gm_EntitySlotTable)
+#define ANGRIFF_VA_7F4CA2 ((int) gm_EntitySlotTable + 0x2)
+#define ANGRIFF_VA_7F4E0C ((int) gm_EntitySlotTable + 0x16c)
 #if defined(REBREW_GOLD)
-#define ANGRIFF_VA_6A6AAC ((int) "Angriff")
-#define ANGRIFF_VA_7F4CA0 ((int) gm_EntitySlotTable)
-#define ANGRIFF_VA_7F4CA2 ((int) gm_EntitySlotTable + 0x2)
-#define ANGRIFF_VA_7F4E0C ((int) gm_EntitySlotTable + 0x16c)
 #define gm_GameTime ((*(pos14_7f4c00*) &gm_CurrentYear))
-#elif defined(REBREW_GOLDDETL)
-#define ANGRIFF_VA_6A6AAC ((int) "Angriff")
-#define ANGRIFF_VA_7F4CA0 ((int) gm_EntitySlotTable)
-#define ANGRIFF_VA_7F4CA2 ((int) gm_EntitySlotTable + 0x2)
-#define ANGRIFF_VA_7F4E0C ((int) gm_EntitySlotTable + 0x16c)
-#else
-#define ANGRIFF_VA_6A6AAC ((int) "Angriff")
-#define ANGRIFF_VA_7F4CA0 ((int) gm_EntitySlotTable)
-#define ANGRIFF_VA_7F4CA2 ((int) gm_EntitySlotTable + 0x2)
-#define ANGRIFF_VA_7F4E0C ((int) gm_EntitySlotTable + 0x16c)
 #endif
 	int entry;
 	int count;
@@ -10469,14 +10342,6 @@ void he_RunAngriff(char* ent)
 #endif
 }
 
-#if defined(REBREW_GOLD)
-#undef gm_StartFilteredEntitySearch
-#undef gm_NextEntityQueryMatch
-#undef gm_RandomMod
-#undef he_MessageBoxQuickjump
-#undef gm_SetupEntityQuery
-#endif
-
 /* --- he_StartFireEvent.c --- */
 
 char* gm_AddObjekt(void);
@@ -10751,8 +10616,7 @@ void he_StartHausbrand(char* obj)
 /* Gold scan/time operands and cleanup field verified at 0x00564c50. */
 #if defined(REBREW_GOLD)
 #define HAUSBRAND_VOICE_FIELD (0x20c)
-#endif
-#if !defined(REBREW_GOLD)
+#else
 #define HAUSBRAND_VOICE_FIELD (0x210)
 #endif
 

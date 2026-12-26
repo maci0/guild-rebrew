@@ -316,14 +316,9 @@ void ShutdownVideo(void);
 #if defined(REBREW_GOLD)
 /* The Gold linker folded equal functions. */
 #define d2_ClearBackdropResource d2_NoOp
-#endif
-
-#if defined(REBREW_GOLD)
 #define d2_LoadingScreenTimerCallback ((TIMER_CALLBACK) d2_NoOp)
-#define FADE_BLACK_NAME "BLACK"
-#else
-#define FADE_BLACK_NAME "BLACK"
 #endif
+#define FADE_BLACK_NAME "BLACK"
 
 /* ADDRESS: GOLDDETL 0x00526230 */
 /* ADDRESS: GOLDDE 0x00537be0 */
@@ -741,21 +736,17 @@ typedef struct {
 #define ENTCLASS(t) (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(t)].level)
 #define OBJBYTE (*(unsigned char*) objekt)
 
-#if defined(REBREW_GOLD)
 #define TURN_CALLBACK ((void*) gm_BeginPlayerTurn)
 #define TURN_PAUSED_CALLBACK ((void*) gm_AdvanceGameClock)
 #define TURN_TRACE_NAME ((int) "renovieren")
+#define TURN_SUMMARY_BYTES 0x220
+#if defined(REBREW_GOLD)
 #define TURN_ACCEPT_ACTION 0
 #define TURN_WINDOW_STRIDE 0x3c4
-#define TURN_SUMMARY_BYTES 0x220
 #define ADDR_10161B4 ((int) d2_Windows + 0x264)
 #else
-#define TURN_CALLBACK ((void*) gm_BeginPlayerTurn)
-#define TURN_PAUSED_CALLBACK ((void*) gm_AdvanceGameClock)
-#define TURN_TRACE_NAME ((int) "renovieren")
 #define TURN_ACCEPT_ACTION 2
 #define TURN_WINDOW_STRIDE 972
-#define TURN_SUMMARY_BYTES 0x220
 #define ADDR_10161B4 ((int) d2_Windows + 0x274)
 #endif
 /* ADDRESS: GOLD 0x00538740 */
@@ -1203,10 +1194,6 @@ void gm_BeginPlayerTurn(void)
 
 		kandidat = -1;
 		alters_bits = -1;
-#if defined(REBREW_GOLD)
-		kandidat = -1;
-		alters_bits = -1;
-#endif
 		if (*(char**) (SLOTPTR(i) + 0x184) != 0 &&
 			he_GetEntityHomeTarget(SLOTPTR(i), &kandidat, &alters_bits, &verbleibend) != 0 &&
 			(kandidat != *(int*) (*(char**) (SLOTPTR(i) + 0x184) + 0x2c) ||
@@ -1446,29 +1433,24 @@ void gm_ResetDynastySlot(int idx)
 
 /* Black editor panel for the current 0x7f4ca0 entity: prints the building
  * and unit counters, then runs the modal 0x24087 message loop. */
+#define SUMMARY_BLACK "BLACK"
 #if defined(REBREW_GOLD)
 #define SUMMARY_GAME_TIME ((char*) &gm_CurrentYear)
 static char str_RollenKurz_s_01[] = "RollenKurz_s_01";
 #define SUMMARY_ENTITY_ID_FIELD (gm_EntitySlotTable + 4)
-#define SUMMARY_BLACK "BLACK"
 #define SUMMARY_VOICE str_RollenKurz_s_01
 #define SUMMARY_WINDOW_STRIDE 0x3c4
 #define SUMMARY_SCROLL_FIELD ((int) d2_Windows + 0x264)
 #define SUMMARY_ACCEPT_ACTION 0
 #define SUMMARY_TAX_FORMAT "$L%s %i%%:$R-%T$A"
 #else
-#define SUMMARY_BLACK "BLACK"
 #define SUMMARY_VOICE "RollenKurz_s_01"
 #define SUMMARY_WINDOW_STRIDE 0x3cc
 #define SUMMARY_ACCEPT_ACTION 2
 #define SUMMARY_GAME_TIME ((char*) &gm_GameTime)
 #define SUMMARY_ENTITY_ID_FIELD gm_EntityIdField
 #define SUMMARY_TAX_FORMAT ((int) "$L%s %i%%:$R-%T$A")
-#if defined(REBREW_GOLDDETL)
 #define SUMMARY_SCROLL_FIELD ((int) d2_Windows + 0x274)
-#else
-#define SUMMARY_SCROLL_FIELD ((int) d2_Windows + 0x274)
-#endif
 #endif
 #define SUMMARY_INCOME_A ((int) (gm_EntitySlotTable + 0x1a4))
 #define SUMMARY_INCOME_B ((int) (gm_EntitySlotTable + 0x1a0))
@@ -2498,17 +2480,10 @@ void gm_RunRoundUpdate(void)
 	}
 	cut_ResetEventSlots(0);
 	if (cut_RunPendingCutscenes(tmpIdx) && cut_PendingCutscenesReady) {
-#if defined(REBREW_GOLD)
 		d2_DirtyMinX = 0;
 		d2_DirtyMaxX = d2_ViewportWidth;
 		d2_DirtyMaxY = 0;
 		d2_DirtyMinY = d2_ScreenHeight;
-#else
-		d2_DirtyMinX = 0;
-		d2_DirtyMaxX = d2_ViewportWidth;
-		d2_DirtyMaxY = 0;
-		d2_DirtyMinY = d2_ScreenHeight;
-#endif
 		d2_ClearSurface(*&d2_ScreenSurface);
 		d2_SetBackdropResource(0x79d);
 	}
@@ -2658,9 +2633,7 @@ void gm_RunRoundUpdate(void)
 	*(char*) &d3snd_AmbientEnabled = savedSpeed;
 }
 
-#if defined(REBREW_GOLD)
 #undef CheckGameDisc
-#endif
 
 /* ADDRESS: GOLDTL 0x005435d0 */
 /* ADDRESS: GOLDDETL 0x005be140 */
@@ -2798,12 +2771,9 @@ void gm_CreateSetupFamily(void)
 
 #if defined(REBREW_GOLDDETL) || defined(REBREW_GOLDDE)
 #define str_player_left_terminated "$3AEin Spieler hat die Partie verlassen. Das Spiel wurde beendet...$2A%ia[Okay]"
-#else
-#define str_player_left_terminated "$3AA player has left the game. The game was terminated...          $2A%ia[Okay]"
-#endif
-#if defined(REBREW_GOLDDETL) || defined(REBREW_GOLDDE)
 #define str_network_error_terminated "$3AEs trat ein Netzwerkfehler auf! Das Spiel wurde beendet...$2A%ia[Okay]"
 #else
+#define str_player_left_terminated "$3AA player has left the game. The game was terminated...          $2A%ia[Okay]"
 #define str_network_error_terminated "$3AA network error has occured! The game was terminated......$2A%ia[Okay]"
 #endif
 #if defined(REBREW_GOLDDETL)

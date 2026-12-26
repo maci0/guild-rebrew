@@ -2657,15 +2657,9 @@ typedef struct FAITH_SLOT {
 	float piety;
 	char pad1d4[0x21c - 0x1d4];
 } FAITH_SLOT;
-#if defined(REBREW_GOLD)
 int gm_TryRecordCrime(int, int, int, int, int);
 #define GM_RECORD_CRIME gm_TryRecordCrime
 #define FAITH_SCAN_START ((int) gm_EntitySlotTable + 0x2)
-#else
-int gm_TryRecordCrime(int, int, int, int, int);
-#define GM_RECORD_CRIME gm_TryRecordCrime
-#define FAITH_SCAN_START ((int) gm_EntitySlotTable + 0x2)
-#endif
 
 /* Per-frame object tick: on every fourth frame, walks the object table and
  * either advances the animation of the visible objects or updates the state of

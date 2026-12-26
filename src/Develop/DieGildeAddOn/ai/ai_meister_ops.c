@@ -2472,7 +2472,6 @@ void ai_TryHireWorker(ENTITY_SLOT* e)
 /* ================================================================ */
 /* [26] ai_BuyStallGoods.c (0x00487470) */
 /* ================================================================ */
-static const float flt_0_005 = 0.005f;
 /* Picks a trade partner for the selected market stall and sends the offer. The stall's candidate
  * list belongs to the entity table row of the current shop. The first pass prefers a partner not
  * already locked out by the guild filter; the fallback pass only accepts the first free one. */
@@ -2531,7 +2530,8 @@ void ai_UpgradeMasterBuilding(ENTITY_SLOT* actor)
 		return;
 	}
 	if (gm_GetEntityMood((unsigned char*) p) < gm_RandomMod(0x14) + 0x4b) {
-		amountf = (float) gm_CalculateGebaeudeValue(actor->home_building.s32, 100) * flt_0_005 * flt_0_005;
+		amountf = (float) gm_CalculateGebaeudeValue(actor->home_building.s32, 100) * 0.005f;
+		amountf *= 0.005f;
 		if (128.0f > amountf) {
 			amountf = 128.0f;
 		}
@@ -4198,8 +4198,6 @@ typedef struct {
 	char* xb4;
 } Stock;
 
-static const float flt_1_0 = 1.0f;
-
 int gm_CollectBuildingStock(void* o, void* out, int producers);
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
@@ -4281,7 +4279,7 @@ int ai_MeisterTrade(ENTITY_SLOT* besitzer, OBJECT_INSTANCE* anfrage)
 				}
 				else {
 					if ((preis_faktor = eval_ObjektPreis2Credits(TOWN_STOCK[i].object_id, 100) /
-										gm_GetSeasonPrice(TOWN_STOCK[i].object_id, gm_ActiveTownIndex)) < flt_1_0 &&
+										gm_GetSeasonPrice(TOWN_STOCK[i].object_id, gm_ActiveTownIndex)) < 1.0f &&
 						((float (*)(void)) gm_RandomFloat01)() * 1.25f + 0.25 >= preis_faktor) {
 						TOWN_STOCK[i].sell_quantity = TOWN_STOCK[i].available_quantity;
 						if ((char*) besitzer == ai_CurrentMeisterBuilding) {

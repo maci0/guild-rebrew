@@ -1366,11 +1366,7 @@ int ai_SelectDrohenTarget(char* entity, char* res, char* out)
 	if (*(int*) (entity + 0x194) < 2) {
 		return 0;
 	}
-#if defined(REBREW_GOLD)
 	count = gm_CollectFrequentCrimeTargets(ids, d, *(unsigned short*) entity);
-#else
-	count = gm_CollectFrequentCrimeTargets(ids, d, *(unsigned short*) entity);
-#endif
 	if (!count) {
 		return 0;
 	}

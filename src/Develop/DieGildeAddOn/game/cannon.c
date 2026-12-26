@@ -7,42 +7,23 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/d3/d3_projectile_entry.h"
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-#endif
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
 #include "Develop/client_types.h"
 #include <math.h>
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
-
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 #include "Develop/DieGildeAddOn/command/command.h"
-#endif
 #undef gm_ApplyCannonImpact
 /* clang-format on */
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define SLOTS ((D3_PROJECTILE_SLOT*) gm_CannonTowers)
 
-#if defined(REBREW_GOLD)
-#define CANNON_BUILDINGS ((char*) g_entity_ptr)
-#endif
-
-#if !defined(REBREW_GOLD)
 #define CANNON_BUILDINGS ((char*) lpGebaeudeINST)
-#endif
 #define GM_RECORD_CRIME gm_TryRecordCrime
-
-#if defined(REBREW_GOLD)
-/* The linked float literal does not yet occupy the native address. */
-#define ART_MUL (0.002f)
-#endif
-
-#if !defined(REBREW_GOLD)
 #define ART_MUL 0.002f
-#endif
 #define MAXV(a, b) ((a) > (b) ? (a) : (b))
 #define MINV(a, b) ((a) < (b) ? (a) : (b))
 
@@ -218,14 +199,9 @@ int d3_StepProjectileHeun(D3_PROJECTILE_ENTRY* obj);
 char* d3_CreateSceneModelObject(int, float*, float*, char*);
 void d3_SetNodePosition(char*, int*);
 
-#if defined(REBREW_GOLD)
-extern unsigned char* g_entity_ptr;
-#endif
+extern unsigned char* lpGebaeudeINST;
 extern char* gm_CityEntity;
-
-#if defined(REBREW_GOLD)
-extern int gm_GameTimeHour;
-#endif
+extern unsigned short gm_GameTimeHour;
 void d3_TransformPoint(char* obj, float* in, float* out);
 int d3_CreateSmokeEmitter(
 	int a1,
@@ -259,10 +235,6 @@ int d3_SpawnRockDebrisEffect(
 int* d3_CreateExplosionEmitter(int a1, float* pos, int n, float a4, float a5, float a6, float a7, int a8);
 char* sb_PrepareVoice(int bank, char* name);
 void d3snd_PlayObjectSound(int a1, int a2, int a3, float a4);
-
-#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
-int gm_ResolveEntityById(char** dynamic, int a2, int a3, int entity_id);
-#endif
 void cm_SendCopyEntityData(char* packet);
 void cm_BeginPacketFieldDelta(char* src, int id);
 int cm_AppendPacketFieldValue(unsigned char type, unsigned char count, short id, void* data);
@@ -832,12 +804,6 @@ void d3_UpdateCannonProjectiles(void)
 /* A named constant: the native code loads it from memory for each use. */
 static const float one = 1.0f;
 
-#if !defined(REBREW_GOLD)
-#define gm_GameTimeHour (*(int*) &gm_GameTimeHour)
-#endif
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define gm_ResolveEntityById ((int (*)(char**, int, int, int)) gm_ResolveEntityById)
-#endif
 /* ADDRESS: GOLD 0x004ee360 */
 /* ADDRESS: GOLDTL 0x004f01c0 */
 /* ADDRESS: GOLDDETL 0x004dc530 */
@@ -1024,7 +990,7 @@ void gm_ApplyCannonImpact(int applyDamage, int impactId, char* projectilePtr, in
 			if (out.slot[i].id == -1) {
 				continue;
 			}
-			gm_ResolveEntityById(&ent, 0, 0, out.slot[i].id);
+			gm_ResolveEntityById((void**) &ent, 0, 0, out.slot[i].id);
 			p = ent;
 			if (p == 0) {
 				continue;
@@ -1039,7 +1005,7 @@ void gm_ApplyCannonImpact(int applyDamage, int impactId, char* projectilePtr, in
 				}
 				*(int*) (msg + 12) = *(int*) (p + 1);
 				*(int*) (msg + 40) = *(int*) &gm_GameTime;
-				*(int*) (msg + 44) = gm_GameTimeHour;
+				*(int*) (msg + 44) = *(int*) &gm_GameTimeHour;
 				*(int*) (msg + 48) = gm_GameTimeSliceDword;
 				*(short*) (msg + 52) = gm_GameTimeTailWord;
 				msg[54] = 2;
@@ -1060,12 +1026,6 @@ void gm_ApplyCannonImpact(int applyDamage, int impactId, char* projectilePtr, in
 		*(CANNON_HIT_RESULT*) resultOut = out;
 	}
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef gm_ResolveEntityById
-#endif
-#if !defined(REBREW_GOLD)
-#undef gm_GameTimeHour
-#endif
 
 /* ADDRESS: GOLDTL 0x004f08d0 */
 /* ADDRESS: GOLD 0x004eea70 */
@@ -1233,12 +1193,7 @@ int gm_SendCannonVolleys(
 bad:
 	return -1;
 }
-#if !defined(REBREW_GOLD)
 #undef gm_TryRecordCrime
-#endif
-#if defined(REBREW_GOLD)
-#undef gm_TryRecordCrime
-#endif
 
 /* ADDRESS: GOLD 0x004eedd0 */
 /* ADDRESS: GOLDTL 0x004f0c90 */

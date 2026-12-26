@@ -131,14 +131,11 @@ __inline static void _mm_empty(void){__asm emms}
 #endif
 #define HEAD(floor) ((D3_FLOOR_HEAD*) (floor))
 
-#if defined(REBREW_GOLD)
 /* Height bounds inside a tile record. Native 441553/44161c: Gold tiles have 0x64 bytes, T&L tiles 0x1f4. */
+#if defined(REBREW_GOLD)
 #define TILE_BOUNDS_AT 0x13c
 #define TILE_SIZE 0x64
-#endif
-
-#if !defined(REBREW_GOLD)
-/* Height bounds inside a tile record. Native 441553/44161c: Gold tiles have 0x64 bytes, T&L tiles 0x1f4. */
+#else
 #define TILE_BOUNDS_AT 0x28c
 #define TILE_SIZE 0x1f4
 #endif
@@ -166,24 +163,12 @@ __inline static void _mm_empty(void){__asm emms}
 #if defined(REBREW_GOLD)
 #define D3_FLOOR_LIGHT_FLAG_OFFSET 0x211
 #define D3_FLOOR_LIGHT_FLAG_MASK 0x10
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 #define D3_FLOOR_LIGHT_FLAG_OFFSET 0x215
 #define D3_FLOOR_LIGHT_FLAG_MASK 4
 #endif
 
-#if defined(REBREW_GOLD)
 #define D3_FLOOR_LIGHT_SCALE d3_FloorLightScale
-#endif
-
-#if defined(REBREW_GOLDDETL)
-#define D3_FLOOR_LIGHT_SCALE d3_FloorLightScale
-#endif
-
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define D3_FLOOR_LIGHT_SCALE d3_FloorLightScale
-#endif
 
 #if defined(REBREW_GOLD)
 /* the floor's x, z and y axes from +0xa0, four floats each */
@@ -260,24 +245,6 @@ __inline static void _mm_empty(void){__asm emms}
 #endif
 
 #if !defined(REBREW_GOLD)
-#define FLOOR_CELL_AXIS_Z_X_VA ((int) d3_FloorCellAxisZ)
-#define SCENE_LIGHTING_Y_VA ((int) &d3_SceneLightingVec + 0x4)
-#define SCENE_AMBIENT_BLUE_VA ((int) &d3_SceneAmbientColor + 0x8)
-#define WATER_COLOR_CHANNEL_MAX_VA ((int) &flt_255_0)
-#define UNIT_AXIS_X_VA ((int) d3_UnitAxisVectors)
-#define UNIT_AXIS_Y_VA ((int) d3_UnitAxisVectors + 0x4)
-#define UNIT_AXIS_Z_VA ((int) d3_UnitAxisVectors + 0x8)
-#define SCENE_AMBIENT_RED_VA ((int) &d3_SceneAmbientColor)
-#define SCENE_AMBIENT_GREEN_VA ((int) &d3_SceneAmbientColor + 0x4)
-#define DIRECT3D_DEVICE_VA ((int) &d3_Direct3DDevice8)
-#define SCENE_LIGHTING_X_VA ((int) &d3_SceneLightingVec)
-#define SCENE_LIGHTING_Z_VA ((int) &d3_SceneLightingVec + 0x8)
-#define FLOOR_CELL_AXIS_Z_Y_VA ((int) d3_FloorCellAxisZ + 0x4)
-#define FLOOR_CELL_AXIS_Z_Z_VA ((int) d3_FloorCellAxisZ + 0x8)
-#define FRAME_VERTEX_COUNT_VA ((int) &d3_FrameVertexCount)
-#define RENDERED_FACE_COUNT_VA ((int) &d3_RenderedFaceCount)
-#define FRAME_FACE_COUNT_VA ((int) &d3_FrameFaceCount)
-#define RENDERED_VERTEX_COUNT_VA ((int) &d3_RenderedVertexCount)
 #define WATER_WAVE(k) ((D3_FLOOR_MATERIAL*) patch_record)->wave_output[(span_column & 3) + patch_row_index * 4][k]
 #endif
 #define I32(p) (*(int*) (p))
@@ -721,9 +688,6 @@ extern void dd_BuildPixelChannelTables(unsigned int red, unsigned int green, uns
 #endif
 extern unsigned long d3_LastReleaseRefCount;
 
-#if !defined(REBREW_GOLD)
-/* forward decl removed: D3DXCreateMeshFVF defined above */
-#endif
 char* d3_FindTextureByName(const char* name);
 
 #if !defined(REBREW_GOLD)
@@ -734,23 +698,12 @@ void d3_AddRefTexture(void* tex, char all);
 
 /* forward decl removed: d3_RebuildFloorMeshes defined above */
 
-#if defined(REBREW_GOLD)
 extern float d3_FloorLightScale;
-#endif
-
-#if defined(REBREW_GOLDDETL)
-extern float d3_FloorLightScale;
-#endif
-
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-extern float d3_FloorLightScale;
-#endif
 void d3_TransformPoint(char* object, float* in, float* out);
 extern float d3_UnitAxisVectors[3];
+void d3_TransformDirection(char* node, float* input, float* output);
 
 #if defined(REBREW_GOLD)
-void d3_TransformDirection(char* node, float* input, float* output);
-/* forward decl removed: d3_VisitSceneObjects defined above */
 /* Gold 44217a..4421a0 uses the resolver's result as a pathname pointer. */
 char* d3_ResolveTexturePath(char* name);
 #endif
@@ -769,11 +722,7 @@ extern int g_fe73f8;
 extern VECTOR3 d3_SceneLightingVec;
 
 #if !defined(REBREW_GOLD)
-void d3_TransformDirection(char* node, float* in, float* out);
-/* forward decl removed: d3_VisitSceneObjects defined above */
 void vfs_BuildDirPath(int, int, char*);
-/* forward decl removed: vfs_ReadBmpInfo from vfs.h */
-/* forward decl removed: vfs_LoadBmpBuffer from vfs.h */
 void d3_InitFloorGrid(Grid*);
 /* SIZE 0x4 */
 int d3_ResolveTexturePath(char* name);
@@ -787,21 +736,19 @@ int d3_LoadFloorTexture(D3_FLOOR_TL*, char* name, int slot);
 int d3_FindTextureVariant(int, int);
 #endif
 
+unsigned char d3_TestBoxAgainstFrustum(float* box, float* pmin, float* pmax);
+
 #if defined(REBREW_GOLD)
 float* d3_BuildFloorChunkBounds(char* floor, char* chunk, int gridX, int gridY);
-unsigned char d3_TestBoxAgainstFrustum(float* box, float* pmin, float* pmax);
 extern unsigned char g_633450;
 void d3_UpdateAnimatedFloorMaterials(unsigned int animation_time, unsigned int material_count, char* material);
 char* d3_EnsureTextureSurface(char* texture);
 void* d3_LockSurface(void* surface, unsigned int flags);
-/* forward decl removed: d3_BuildTextureMipMaps defined above */
 void d3_PrepareFloorWaterBatch(D3_FLOOR_GOLD* floor, D3_FLOOR_CHUNK* chunk);
 #endif
 
 #if !defined(REBREW_GOLD)
 float* __stdcall D3DXMatrixTranslation(float*, float, float, float);
-/* forward decl removed: D3DXMatrixMultiply from d3d */
-unsigned char d3_TestBoxAgainstFrustum(float* box, float* pmin, float* pmax);
 #endif
 /* forward decl removed: _ftol */
 
@@ -819,9 +766,6 @@ char d3_SelectFloorChunkLod(char* floor, char* cell, int unused, int n);
 void d3_UpdateFloorLighting(D3_FLOOR_GOLD* self);
 #endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-/* forward decl removed: d3_ReloadFloorTextureSlots defined above */
-#endif
 unsigned char d3_GetFloorHeight(
 	int* floor,
 	float* worldPos,
@@ -866,13 +810,6 @@ unsigned char d3_FloorTextureMipLevel = 0;
 
 #if !defined(REBREW_GOLD)
 unsigned char d3_FloorMipmapEnabled = 0;
-#endif
-
-#if defined(REBREW_GOLDDETL)
-float d3_FloorLightScale = 0;
-#endif
-
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 float d3_FloorLightScale = 0;
 #endif
 
@@ -7546,104 +7483,27 @@ void d3_SetFloorHeightScale(void* p, int v)
 #endif
 
 #if defined(REBREW_GOLD)
-/* ADDRESS: GOLD 0x004463b0 */
-/* ADDRESS: GOLDDE 0x004463b0 */
-unsigned char d3_GetFloorHeight(
-	int* floor,
-	float* worldPos,
-	unsigned char coarse,
-	unsigned int* gridX,
-	unsigned int* gridZ,
-	float* heightOut
-)
-{
-	int ix;
-	int iz;
-	float pp[4];
-	float base;
-	float hx;
-	float hz;
-	unsigned char* data;
-	int b;
-	unsigned int s;
-	int gz;
-	int gx;
-	float diffX;
-	float diffZ;
-
-	if (floor == 0) {
-		return 0;
-	}
-	pp[0] = worldPos[0] - *(float*) ((char*) floor + 0x90);
-	pp[2] = worldPos[2] - *(float*) ((char*) floor + 0x98);
-	if (*(float*) ((char*) floor + 0xa0) != 0.0f) {
-		pp[0] = pp[0] / *(float*) ((char*) floor + 0xa0);
-	}
-	if (*(float*) ((char*) floor + 0xb8) != 0.0f) {
-		pp[2] = pp[2] / *(float*) ((char*) floor + 0xb8);
-	}
-	ix = (int) (pp[0] + 0.5f);
-	*gridX = ix;
-	iz = (int) (pp[2] + 0.5f);
-	*gridZ = iz;
-	if ((int) *gridX < 0 || (int) *gridX >= floor[0] || (int) *gridZ < 0 || (int) *gridZ >= floor[0]) {
-		return 0;
-	}
-	if (heightOut == 0) {
-		goto success;
-	}
-	data = (unsigned char*) floor[9];
-	s = 1;
-	if (coarse != 0) {
-		b = *(unsigned char*) ((char*) floor + ((iz / floor[1]) * 8 + ix / floor[1]) * 100 + 0x13e);
-		if (b == 2 || b == 4) {
-			s = b;
-			data = (unsigned char*) floor[(b >> 1) + 9];
-		}
-	}
-	gx = ix & ~(s - 1);
-	gz = iz & ~(s - 1);
-	hx = (pp[0] - (float) gx) / (float) s;
-	hz = (pp[2] - (float) gz) / (float) s;
-	if (data != 0 && (*(data + ((gz / s) * floor[0]) / s + gx / s) & 0x80) != 0) {
-		if (hz + hx > 1.0f) {
-			base = (float) ((unsigned char*) floor[4])[((gx + s) & floor[3]) + ((gz + s) & floor[3]) * floor[0]];
-			diffX = (float) ((unsigned char*) floor[4])[((gz + s) & floor[3]) * floor[0] + gx] - base;
-			diffZ = (float) ((unsigned char*) floor[4])[gz * floor[0] + ((gx + s) & floor[3])] - base;
-			hx = 1.0f - hx;
-			hz = 1.0f - hz;
-		}
-		else {
-			base = (float) ((unsigned char*) floor[4])[gz * floor[0] + gx];
-			diffX = (float) ((unsigned char*) floor[4])[gz * floor[0] + ((gx + s) & floor[3])] - base;
-			diffZ = (float) ((unsigned char*) floor[4])[((gz + s) & floor[3]) * floor[0] + gx] - base;
-		}
-	}
-	else {
-		if (1.0f - hz + hx > 1.0f) {
-			base = (float) ((unsigned char*) floor[4])[((gx + s) & floor[3]) + gz * floor[0]];
-			diffX = (float) ((unsigned char*) floor[4])[gz * floor[0] + gx] - base;
-			diffZ =
-				(float) ((unsigned char*) floor[4])[((gz + s) & floor[3]) * floor[0] + ((gx + s) & floor[3])] - base;
-			hx = 1.0f - hx;
-		}
-		else {
-			base = (float) ((unsigned char*) floor[4])[((gz + s) & floor[3]) * floor[0] + gx];
-			diffX =
-				(float) ((unsigned char*) floor[4])[((gz + s) & floor[3]) * floor[0] + ((gx + s) & floor[3])] - base;
-			diffZ = (float) ((unsigned char*) floor[4])[gz * floor[0] + gx] - base;
-			hz = 1.0f - hz;
-		}
-	}
-	*heightOut = (diffX * hx + diffZ * hz + base) * *(float*) ((char*) floor + 0xc4) + *(float*) ((char*) floor + 0x94);
-	goto success;
-success:
-	return 1;
-}
-
+#define FLOOR_ORIGIN_X_OFF 0x90
+#define FLOOR_ORIGIN_Y_OFF 0x94
+#define FLOOR_ORIGIN_Z_OFF 0x98
+#define FLOOR_AXIS_X_OFF 0xa0
+#define FLOOR_AXIS_Z_OFF 0xb8
+#define FLOOR_AXIS_Y_OFF 0xc4
+#define FLOOR_COARSE_STRIDE 100
+#define FLOOR_COARSE_OFF 0x13e
+#else
+#define FLOOR_ORIGIN_X_OFF 0x50
+#define FLOOR_ORIGIN_Y_OFF 0x54
+#define FLOOR_ORIGIN_Z_OFF 0x58
+#define FLOOR_AXIS_X_OFF 0x60
+#define FLOOR_AXIS_Z_OFF 0x78
+#define FLOOR_AXIS_Y_OFF 0x84
+#define FLOOR_COARSE_STRIDE 500
+#define FLOOR_COARSE_OFF 0x28e
 #endif
 
-#if !defined(REBREW_GOLD)
+/* ADDRESS: GOLD 0x004463b0 */
+/* ADDRESS: GOLDDE 0x004463b0 */
 /* ADDRESS: GOLDTL 0x00441720 */
 /* ADDRESS: GOLDDETL 0x0043a0a0 */
 unsigned char d3_GetFloorHeight(
@@ -7672,13 +7532,13 @@ unsigned char d3_GetFloorHeight(
 	if (floor == 0) {
 		return 0;
 	}
-	pp[0] = worldPos[0] - *(float*) ((char*) floor + 0x50);
-	pp[2] = worldPos[2] - *(float*) ((char*) floor + 0x58);
-	if (*(float*) ((char*) floor + 0x60) != 0.0f) {
-		pp[0] = pp[0] / *(float*) ((char*) floor + 0x60);
+	pp[0] = worldPos[0] - *(float*) ((char*) floor + FLOOR_ORIGIN_X_OFF);
+	pp[2] = worldPos[2] - *(float*) ((char*) floor + FLOOR_ORIGIN_Z_OFF);
+	if (*(float*) ((char*) floor + FLOOR_AXIS_X_OFF) != 0.0f) {
+		pp[0] = pp[0] / *(float*) ((char*) floor + FLOOR_AXIS_X_OFF);
 	}
-	if (*(float*) ((char*) floor + 0x78) != 0.0f) {
-		pp[2] = pp[2] / *(float*) ((char*) floor + 0x78);
+	if (*(float*) ((char*) floor + FLOOR_AXIS_Z_OFF) != 0.0f) {
+		pp[2] = pp[2] / *(float*) ((char*) floor + FLOOR_AXIS_Z_OFF);
 	}
 	ix = (int) (pp[0] + 0.5f);
 	*gridX = ix;
@@ -7693,7 +7553,8 @@ unsigned char d3_GetFloorHeight(
 	data = (unsigned char*) floor[9];
 	s = 1;
 	if (coarse != 0) {
-		b = *(unsigned char*) ((char*) floor + ((iz / floor[1]) * 8 + ix / floor[1]) * 500 + 0x28e);
+		b = *(unsigned char*) ((char*) floor + ((iz / floor[1]) * 8 + ix / floor[1]) * FLOOR_COARSE_STRIDE +
+							   FLOOR_COARSE_OFF);
 		if (b == 2 || b == 4) {
 			s = b;
 			data = (unsigned char*) floor[(b >> 1) + 9];
@@ -7733,13 +7594,20 @@ unsigned char d3_GetFloorHeight(
 			hz = 1.0f - hz;
 		}
 	}
-	*heightOut = (diffX * hx + diffZ * hz + base) * *(float*) ((char*) floor + 0x84) + *(float*) ((char*) floor + 0x54);
+	*heightOut = (diffX * hx + diffZ * hz + base) * *(float*) ((char*) floor + FLOOR_AXIS_Y_OFF) +
+				 *(float*) ((char*) floor + FLOOR_ORIGIN_Y_OFF);
 	goto success;
 success:
 	return 1;
 }
-
-#endif
+#undef FLOOR_ORIGIN_X_OFF
+#undef FLOOR_ORIGIN_Y_OFF
+#undef FLOOR_ORIGIN_Z_OFF
+#undef FLOOR_AXIS_X_OFF
+#undef FLOOR_AXIS_Z_OFF
+#undef FLOOR_AXIS_Y_OFF
+#undef FLOOR_COARSE_STRIDE
+#undef FLOOR_COARSE_OFF
 
 #if defined(REBREW_GOLD)
 /* Inferred: pick from already projected visible floor-grid vertices. */
@@ -7916,28 +7784,12 @@ int d3_PickFloorPoint(D3_FLOOR_TL* floor, int mx, int my, float radius, float* o
 #endif
 
 #if defined(REBREW_GOLD)
+#define WATER_RUN_OFF 0x114
+#else
+#define WATER_RUN_OFF 0x258
+#endif
 /* ADDRESS: GOLD 0x00446910 */
 /* ADDRESS: GOLDDE 0x00446910 */
-int d3_GetFloorWaterType(int* floor, int x, int y)
-{
-	D3_WATER_TYPE_RUN* water_run;
-
-	if (x > 0 && y > 0 && x < floor[0] && y < floor[0]) {
-		water_run = *(D3_WATER_TYPE_RUN**) ((char*) floor + 0x114 + ((y / floor[1]) * 8 + x / floor[1]) * 0x64);
-		if (water_run != 0) {
-			for (; water_run != 0 && water_run->y >= 0; water_run++) {
-				if (y == water_run->y && x >= water_run->first_x && x <= water_run->last_x) {
-					return water_run->water_type;
-				}
-			}
-		}
-	}
-	return -1;
-}
-
-#endif
-
-#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00441f10 */
 /* ADDRESS: GOLDDETL 0x0043a890 */
 int d3_GetFloorWaterType(int* floor, int x, int y)
@@ -7945,7 +7797,8 @@ int d3_GetFloorWaterType(int* floor, int x, int y)
 	D3_WATER_TYPE_RUN* water_run;
 
 	if (x > 0 && y > 0 && x < floor[0] && y < floor[0]) {
-		water_run = *(D3_WATER_TYPE_RUN**) ((char*) floor + 0x258 + ((y / floor[1]) * 8 + x / floor[1]) * 0x1f4);
+		water_run =
+			*(D3_WATER_TYPE_RUN**) ((char*) floor + WATER_RUN_OFF + ((y / floor[1]) * 8 + x / floor[1]) * TILE_SIZE);
 		if (water_run != 0) {
 			for (; water_run != 0 && water_run->y >= 0; water_run++) {
 				if (y == water_run->y && x >= water_run->first_x && x <= water_run->last_x) {
@@ -7956,17 +7809,12 @@ int d3_GetFloorWaterType(int* floor, int x, int y)
 	}
 	return -1;
 }
+#undef WATER_RUN_OFF
 
-#endif
-
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 #undef MAX
 #define MAX(a, b) ((a) < (b) ? (b) : (a))
-#endif
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
-#endif
 /* ADDRESS: GOLDTL 0x00441f90 */
 void d3_ResampleHeightMapRegion(
 	unsigned char* pixels,
@@ -8070,12 +7918,8 @@ void d3_ResampleHeightMapRegion(
 		}
 	}
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 #undef MIN
-#endif
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 #undef MAX
-#endif
 
 #endif
 
@@ -8323,18 +8167,5 @@ void d3_SetFloorDetailLevel(char* floor, unsigned char level, char update)
 		}
 	}
 }
-
-#endif
-
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-/* Layout scaffolding: shifts the next source object to its reference
- * VA. 0x90 filler, not reconstruction. Generated by the text lead pass. */
-
-/* Layout filler only (0x90), not reconstruction: shifts the next source object to its reference VA. */
-
-#endif
-
-#if !defined(REBREW_GOLD)
-/* Layout filler only (0x90), not reconstruction: shifts the next source object to its reference VA. */
 
 #endif

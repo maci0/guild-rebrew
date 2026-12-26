@@ -23,27 +23,7 @@
 #include "Develop/Units/vfs/vfs.h"
 #include <stdlib.h>
 #include <windows.h>
-#include "Develop/Units/d3/d3_triangle_neighbors.h"
-#include "Develop/Units/d3/object_kinds.h"
-#include "Develop/Units/d3/d3_camera.h"
-#include "Develop/Units/d3/d3_draw_part_gold.h"
-#include "Develop/Units/d3/d3_object_view_gold.h"
-#include "Develop/Units/d3/d3_object_view_tl.h"
-#include "Develop/Units/d3/d3_draw_part_tl.h"
-#include "Develop/Units/d3/d3_gold_scene_visit.h"
-#include "Develop/Units/d3/d3_floor_gold.h"
-#include "Develop/Units/d3/d3_floor_tl.h"
-#include "Develop/Units/d3/client_scene_loader.h"
 #include "Develop/Units/d3/d3_sorted_triangles.h"
-#include "Develop/Units/d3/d3_float_to_int.h"
-#include "Develop/DieGildeAddOn/game/client_timer.h"
-#include "Develop/Units/d3/scene_event_entry.h"
-#include "Develop/Units/d3/client_scene_resources.h"
-#include "Develop/Units/d3/d3_floor_chunk.h"
-#include "Develop/Units/d3/d3_floor_water.h"
-#include "Develop/Units/d3/d3_floor_material.h"
-#include "Develop/Units/d3/d3_floor_spec.h"
-#include "Develop/Units/d3/d3_floor.h"
 /* clang-format on */
 
 /* --- d3_RenderSortedTrianglesHW.c --- */
@@ -2356,6 +2336,48 @@ extern char* d3_AnimListTail;
 #define MORPH_MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MORPH_MAX(a, b) ((a) > (b) ? (a) : (b))
 
+/* Native morph frame and attachment layouts (SIZE 0x18, 0xc0, 0x58). */
+typedef struct D3_MORPH_ATTACHMENT_POSE {
+	float pos_x;
+	float pos_y;
+	float pos_z;
+	float rot_x;
+	float rot_y;
+	float rot_z;
+} D3_MORPH_ATTACHMENT_POSE;
+
+typedef struct D3_MORPH_FRAME {
+	int start_tick;
+	int duration;
+	float min_x;
+	float min_y;
+	float min_z;
+	float scale_x;
+	float scale_y;
+	float scale_z;
+	float pos_x;
+	float pos_y;
+	float pos_z;
+	float rot_x;
+	float rot_y;
+	float rot_z;
+	char pad38[0x1c];
+	D3_MORPH_ATTACHMENT_POSE slots[4];
+	unsigned char* wpoints;
+	void* pad_b8;
+	float* points;
+} D3_MORPH_FRAME;
+
+struct D3_MORPH_MESH_SLOT {
+	char name[0x40];
+	float pos_x;
+	float pos_y;
+	float pos_z;
+	float rot_x;
+	float rot_y;
+	float rot_z;
+};
+
 /* Inferred name; C-only recovery of the native morph transition builder. */
 /* ADDRESS: GOLD 0x00433f80 */
 /* ADDRESS: GOLDDE 0x00433f80 */
@@ -2386,7 +2408,8 @@ char* d3_CreateMorphAnimation(
 		*(int*) (animation + 0x148) = 2;
 		strcpy(animation, name);
 
-		*(char**) (animation + 0x15c) = m_alloc(*(int*) (animation + 0x148) * 0xc0, "d3_anim:CreateMorphAnimFrame");
+		*(char**) (animation + 0x15c) =
+			m_alloc(*(int*) (animation + 0x148) * sizeof(D3_MORPH_FRAME), "d3_anim:CreateMorphAnimFrame");
 		**(int**) (animation + 0x15c) = 0;
 		*(int*) (*(int*) (animation + 0x15c) + 4) = transition_ticks * 3;
 		*(int*) (*(int*) (animation + 0x15c) + 0x20) = *(int*) (source_frame + 0x20);
@@ -2506,7 +2529,10 @@ char* d3_CreateMorphAnimation(
 		if (target_mesh != 0) {
 			for (i = 0; i < *(int*) (animation + 0x144); i++) {
 				for (j = 0; j < 4; j++) {
-					if (strcmp(animation + 0x40 + i * 0x40, target_mesh + 0x74 + j * 0x58) == 0) {
+					if (strcmp(
+							animation + 0x40 + i * 0x40,
+							target_mesh + 0x74 + j * sizeof(struct D3_MORPH_MESH_SLOT)
+						) == 0) {
 						char* anim = animation;
 						*(int*) (*(int*) (anim + 0x15c) + 0x114 + i * 0x18) = *(int*) (target_mesh + 0xb4 + j * 0x58);
 						*(int*) (*(int*) (anim + 0x15c) + 0x118 + i * 0x18) = *(int*) (target_mesh + 0xb8 + j * 0x58);
@@ -2730,6 +2756,13 @@ int _ftol(void);
 
 extern char* d3_AnimListTail;
 
+/* Native 3D morph vertex record (SIZE 0xc). */
+struct D3_MORPH_POINT {
+	float x;
+	float y;
+	float z;
+};
+
 /* The reference frame keeps EBP; /O2 /Gd omits the frame pointer, so restore
  * it here instead of overriding the locked CFLAGS. */
 #pragma optimize("y", off)
@@ -2782,7 +2815,7 @@ char* d3_CreateMorphAnimation(
 			char* copy_src;
 			char* copy_dst;
 			*(char**) (*(int*) (p + 0x15c) + 0xbc) =
-				m_alloc(*(int*) (p + 0x140) * 0xc, "d3_anim:CreateMorphAnimPoints0");
+				m_alloc(*(int*) (p + 0x140) * sizeof(struct D3_MORPH_POINT), "d3_anim:CreateMorphAnimPoints0");
 			copy_len = *(int*) (p + 0x140) * 0xc;
 			copy_src = *(char**) (source_frame + 0xbc);
 			copy_dst = *(char**) (*(int*) (p + 0x15c) + 0xbc);
