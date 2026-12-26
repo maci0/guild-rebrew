@@ -112,12 +112,22 @@ void vfs_WriteCString(int stream, char* text)
 	vfs_fwrite(text, strlen(text) + 1, 1, (char*) stream);
 }
 
-#if !defined(REBREW_GOLD)
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x00401260 */
 void vfs_WriteInt32(int a, int b)
 {
 	vfs_fwrite(&b, 4, 1, (char*) a);
 }
+#endif
+
+#if defined(REBREW_GOLDDE)
+/* The German link places this writer before the vector readers. */
+/* ADDRESS: GOLDDE 0x00401240 */
+void vfs_WriteInt(int a, int b)
+{
+	vfs_fwrite(&b, 4, 1, (char*) a);
+}
+
 #endif
 
 /* ADDRESS: GOLDDETL 0x00401240 */
@@ -166,14 +176,11 @@ void vfs_WriteVec4(int stream, int* values)
 	stream_write(stream, values[3]);
 }
 
-#if defined(REBREW_GOLDDE)
-/* The German link places this writer before the vector readers. */
-/* ADDRESS: GOLDDE 0x00401240 */
-void vfs_WriteInt(int a, int b)
+#if defined(REBREW_GOLDDETL)
+void vfs_WriteInt32(int a, int b)
 {
 	vfs_fwrite(&b, 4, 1, (char*) a);
 }
-
 #endif
 
 #if !defined(REBREW_GOLDDE)

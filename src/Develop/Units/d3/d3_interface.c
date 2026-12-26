@@ -1710,31 +1710,6 @@ char d3_InitSceneLevel(Level_d3_InitSceneLevel* lv)
 
 #endif
 
-#if defined(REBREW_GOLD)
-/* ADDRESS: GOLD 0x00447860 */
-/* ADDRESS: GOLDDE 0x00447860 */
-void d3_PrecacheAllSceneTextures(char buildFloor)
-{
-	unsigned int i;
-	void* obj;
-	typedef void(__stdcall * method_t)(void*);
-
-	for (i = 0; i < d3_TextureBankCount; i++) {
-		d3_TextureBank[i].flags &= 0x7f;
-	}
-	obj = d3d_Device;
-	((method_t) (*(void**) (*(char**) obj + 0x24)))(obj);
-	d3_TraverseSceneObjects((int) d3_ActiveScene, 0, 0x40, (void*) d3_PrecacheObjectTextures);
-	obj = *(void**) &d3_CurrentFloor;
-	if (obj != 0 && buildFloor != 0) {
-		d3_BuildFloorTileTextures((int) obj);
-	}
-	obj = d3d_Device;
-	((method_t) (*(void**) (*(char**) obj + 0x28)))(obj);
-}
-
-#endif
-
 #if !defined(REBREW_GOLD)
 #define d3_TextureBank (*(char**) &d3_TextureBank)
 /* ADDRESS: GOLDDETL 0x0043b680 */
@@ -1788,6 +1763,31 @@ void d3_PrecacheObjectTextures(char* object)
 		}
 	}
 }
+
+#if defined(REBREW_GOLD)
+/* ADDRESS: GOLD 0x00447860 */
+/* ADDRESS: GOLDDE 0x00447860 */
+void d3_PrecacheAllSceneTextures(char buildFloor)
+{
+	unsigned int i;
+	void* obj;
+	typedef void(__stdcall * method_t)(void*);
+
+	for (i = 0; i < d3_TextureBankCount; i++) {
+		d3_TextureBank[i].flags &= 0x7f;
+	}
+	obj = d3d_Device;
+	((method_t) (*(void**) (*(char**) obj + 0x24)))(obj);
+	d3_TraverseSceneObjects((int) d3_ActiveScene, 0, 0x40, (void*) d3_PrecacheObjectTextures);
+	obj = *(void**) &d3_CurrentFloor;
+	if (obj != 0 && buildFloor != 0) {
+		d3_BuildFloorTileTextures((int) obj);
+	}
+	obj = d3d_Device;
+	((method_t) (*(void**) (*(char**) obj + 0x28)))(obj);
+}
+
+#endif
 
 #pragma optimize("y", off)
 #if defined(REBREW_GOLD)

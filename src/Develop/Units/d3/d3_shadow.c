@@ -960,11 +960,11 @@ int d3_AcquireCachedShadowTexture(int a, char b, unsigned int key, unsigned int 
 			best = s;
 		}
 		if (s->key == 0) {
-			return d3_BindShadowMapTexture(s, a, b, key, stamp);
+			return d3_BindShadowMapTexture((Tex*) s, (int*) a, b, key, stamp);
 		}
 	}
 	if (best != 0 && stamp - bs > d3s_ShadowCacheSlotSize) {
-		return d3_BindShadowMapTexture(best, a, b, key, stamp);
+		return d3_BindShadowMapTexture((Tex*) best, (int*) a, b, key, stamp);
 	}
 	best = 0;
 	bs = stamp;
@@ -976,7 +976,7 @@ int d3_AcquireCachedShadowTexture(int a, char b, unsigned int key, unsigned int 
 		}
 	}
 	if (best != 0 && stamp - bs > 1) {
-		return d3_BindShadowMapTexture(best, a, b, key, stamp);
+		return d3_BindShadowMapTexture((Tex*) best, (int*) a, b, key, stamp);
 	}
 	return 0;
 }
@@ -1705,30 +1705,6 @@ second:
 
 #endif
 
-#if defined(REBREW_GOLD)
-/* ADDRESS: GOLD 0x0045cc80 */
-/* ADDRESS: GOLDDE 0x0045cc90 */
-void d3_ReleaseMeshSlotTextures(void* holder_ptr)
-{
-	int* holder = (int*) holder_ptr;
-	int* p;
-
-	if (*holder == 0) {
-		return;
-	}
-	p = (int*) holder[2];
-	if (p != 0) {
-		p[1] = 0;
-		p[0] = 0;
-		p[3] = 0;
-	}
-	d3_ReleaseTexture((SCENE_RESOURCE*) *holder);
-	holder[0] = 0;
-	holder[2] = 0;
-}
-
-#endif
-
 #if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00456b10 */
 /* ADDRESS: GOLDDETL 0x0044c2d0 */
@@ -1950,6 +1926,65 @@ void d3_BuildSceneShadows(void)
 }
 
 #endif
+static const float flt_1_0000ep10 = 1.0e10f;
+
+#if defined(REBREW_GOLD)
+/* ADDRESS: GOLD 0x0045bcc0 */
+/* ADDRESS: GOLDDE 0x0045bcd0 */
+float d3_GetShadowPlaneHeight(D3_SHADOW_OBJ* o, D3_SHADOW_CTX* ctx)
+{
+	D3_SHADOW_OBJ* p;
+	D3_SHADOW_OV* ov;
+	D3_SHADOW_BOX* b;
+	float res;
+	double m;
+	D3_SHADOW_VEC4 pos;
+	char found;
+	int i;
+
+	res = 0.0f;
+	found = 0;
+	d3_TransformPoint((char*) o, &o->x4c, &pos);
+	if (o->parent != 0) {
+		for (p = o->parent; p != 0; p = p->parent) {
+			if ((p->flags & 4) && p->ov != 0) {
+				ov = p->ov;
+				for (i = 0; i < 4; i++) {
+					if (found) {
+						break;
+					}
+					if (ov->ents[i].active != 0 && ov->ents[i].vectorX * ov->ents[i].vectorX +
+														   ov->ents[i].vectorY * ov->ents[i].vectorY +
+														   ov->ents[i].vectorZ * ov->ents[i].vectorZ >
+													   0.0f) {
+						res = ov->ents[i].planeValue;
+						found = 1;
+					}
+				}
+			}
+		}
+		if (found) {
+			goto done;
+		}
+	}
+	if (o->ov != 0) {
+		if (o->flags & 0x20) {
+			return pos.y - ctx->api->base + o->ov->height;
+		}
+		b = ctx->api->query(o, ctx, (char*) o->ov + 8);
+		m = flt_1_0000ep10;
+		for (i = 0; i < 8; i++) {
+			if (!(m < b[i].y)) {
+				m = b[i].y;
+			}
+		}
+		res = m + o->ov->height;
+	}
+done:
+	return res;
+}
+
+#endif
 #if defined(REBREW_GOLD)
 #define d3_UpdateNodeShadowMap ((void (*)(char*, char*, int)) d3_UpdateNodeShadowMap)
 #endif
@@ -2094,62 +2129,26 @@ void d3_ProjectNodeShadows(char* node)
 #undef d3_UpdateNodeShadowMap
 #endif
 
-static const float flt_1_0000ep10 = 1.0e10f;
-
 #if defined(REBREW_GOLD)
-/* ADDRESS: GOLD 0x0045bcc0 */
-/* ADDRESS: GOLDDE 0x0045bcd0 */
-float d3_GetShadowPlaneHeight(D3_SHADOW_OBJ* o, D3_SHADOW_CTX* ctx)
+/* ADDRESS: GOLD 0x0045cc80 */
+/* ADDRESS: GOLDDE 0x0045cc90 */
+void d3_ReleaseMeshSlotTextures(void* holder_ptr)
 {
-	D3_SHADOW_OBJ* p;
-	D3_SHADOW_OV* ov;
-	D3_SHADOW_BOX* b;
-	float res;
-	double m;
-	D3_SHADOW_VEC4 pos;
-	char found;
-	int i;
+	int* holder = (int*) holder_ptr;
+	int* p;
 
-	res = 0.0f;
-	found = 0;
-	d3_TransformPoint(o, &o->x4c, &pos);
-	if (o->parent != 0) {
-		for (p = o->parent; p != 0; p = p->parent) {
-			if ((p->flags & 4) && p->ov != 0) {
-				ov = p->ov;
-				for (i = 0; i < 4; i++) {
-					if (found) {
-						break;
-					}
-					if (ov->ents[i].active != 0 && ov->ents[i].vectorX * ov->ents[i].vectorX +
-														   ov->ents[i].vectorY * ov->ents[i].vectorY +
-														   ov->ents[i].vectorZ * ov->ents[i].vectorZ >
-													   0.0f) {
-						res = ov->ents[i].planeValue;
-						found = 1;
-					}
-				}
-			}
-		}
-		if (found) {
-			goto done;
-		}
+	if (*holder == 0) {
+		return;
 	}
-	if (o->ov != 0) {
-		if (o->flags & 0x20) {
-			return pos.y - ctx->api->base + o->ov->height;
-		}
-		b = ctx->api->query(o, ctx, (char*) o->ov + 8);
-		m = flt_1_0000ep10;
-		for (i = 0; i < 8; i++) {
-			if (!(m < b[i].y)) {
-				m = b[i].y;
-			}
-		}
-		res = m + o->ov->height;
+	p = (int*) holder[2];
+	if (p != 0) {
+		p[1] = 0;
+		p[0] = 0;
+		p[3] = 0;
 	}
-done:
-	return res;
+	d3_ReleaseTexture((SCENE_RESOURCE*) *holder);
+	holder[0] = 0;
+	holder[2] = 0;
 }
 
 #endif
@@ -2851,7 +2850,11 @@ void d3_UpdateObjectShadowMaps(int obj)
 	i = 0;
 	if (*(unsigned int*) &d3_FlaggedObjectCount > 0) {
 		do {
-			d3_UpdateNodeShadowMap(obj, *(int*) (((int) d3_FlaggedObjects) + i * 4), d3_CurrentFloor);
+			d3_UpdateNodeShadowMap(
+				(D3_SHADOW_MAP_NODE*) obj,
+				(D3_SHADOW_MAP_NODE*) *(int*) (((int) d3_FlaggedObjects) + i * 4),
+				(char*) d3_CurrentFloor
+			);
 			i++;
 		} while (i < *(unsigned int*) &d3_FlaggedObjectCount);
 	}

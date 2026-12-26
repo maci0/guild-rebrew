@@ -300,6 +300,31 @@ void d3_FillDiamondAreaIfHeight(
 }
 
 #endif
+#if defined(REBREW_GOLD)
+/* ADDRESS: GOLD 0x00459e40 */
+/* ADDRESS: GOLDDE 0x00459e50 */
+void d3_SetupLeftEdgeStep(int topIdx, int botIdx)
+{
+	int dy;
+	int slope;
+	int prestep;
+
+	dy = d3_RasterVertexY[botIdx] - d3_RasterVertexY[topIdx];
+	if (dy < 0x10000) {
+		slope = 0x40000000 / dy;
+		STEP_X = imul14(d3_RasterVertexX[botIdx] - d3_RasterVertexX[topIdx], slope);
+		STEP_Z = imul14(d3_RasterVertexZ[botIdx] - d3_RasterVertexZ[topIdx], slope);
+	}
+	else {
+		STEP_X = idiv16(d3_RasterVertexX[botIdx] - d3_RasterVertexX[topIdx], dy);
+		STEP_Z = idiv16(d3_RasterVertexZ[botIdx] - d3_RasterVertexZ[topIdx], dy);
+	}
+	prestep = ((d3_RasterVertexY[topIdx] + 0xffff) & ~0xffff) - d3_RasterVertexY[topIdx];
+	d3_RasterLeftX = d3_RasterVertexX[topIdx] + imul16(prestep, STEP_X);
+	d3_RasterLeftZ = d3_RasterVertexZ[topIdx] + imul16(prestep, STEP_Z);
+}
+
+#endif
 /* ADDRESS: GOLDTL 0x00456080 */
 /* ADDRESS: GOLD 0x0045a2d0 */
 /* ADDRESS: GOLDDE 0x0045a2e0 */
@@ -687,8 +712,7 @@ exit_func:;
 }
 
 #endif
-/* ADDRESS: GOLD 0x00459e40 */
-/* ADDRESS: GOLDDE 0x00459e50 */
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00456400 */
 /* ADDRESS: GOLDDETL 0x0044bbc0 */
 void d3_SetupLeftEdgeStep(int topIdx, int botIdx)
@@ -711,6 +735,8 @@ void d3_SetupLeftEdgeStep(int topIdx, int botIdx)
 	d3_RasterLeftX = d3_RasterVertexX[topIdx] + imul16(prestep, STEP_X);
 	d3_RasterLeftZ = d3_RasterVertexZ[topIdx] + imul16(prestep, STEP_Z);
 }
+
+#endif
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00459f80 */
