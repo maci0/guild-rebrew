@@ -1,19 +1,17 @@
 /* clang-format off */
-
-#if !defined(REBREW_GOLDDETL)
-#include "Develop/Units/m_alloc/m_alloc.h"
-#endif
 #include "Develop/Units/vfs/vfs.h"
 #include <string.h>
 #include <stdlib.h>
 #include <windows.h>
+
+#if !defined(REBREW_GOLDDETL)
+#include "Develop/Units/m_alloc/m_alloc.h"
+#endif
 /* clang-format on */
 
 #if defined(REBREW_GOLD)
 #define stream_write vfs_WriteInt
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 #define stream_write vfs_WriteInt32
 #endif
 
@@ -151,9 +149,6 @@ __inline static void vfs_FillBytes(char* dst, int value, int n)
 #endif
 }
 
-#if !defined(REBREW_GOLDDETL)
-#define m_alloc ((void* (*)(int, char*) ) m_alloc)
-#endif
 /* flags: 1 load the pixels, 2 load the palette, 8 expand to 24 bit,
  * 0x10 expand to 32 bit, 0x20 swap red and blue in the 32 bit output. */
 /* ADDRESS: GOLD 0x004014d0 */
@@ -389,10 +384,6 @@ char vfs_LoadBmpBuffer(const char* name, char* buf, char* palbuf, int flags)
 	}
 	return 1;
 }
-#if !defined(REBREW_GOLDDETL)
-#undef m_alloc
-#endif
-
 #if !defined(REBREW_GOLDDETL)
 /* Inferred helper name; original operand-homed assembly is documented in
  * docs/msvc6-allocator.md and the target-scoped source evidence. */

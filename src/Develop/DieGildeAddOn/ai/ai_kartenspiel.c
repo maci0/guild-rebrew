@@ -10,8 +10,6 @@
 #undef gm_ResetCardGameRound
 /* clang-format on */
 
-#define MAXV(a, b) ((a) > (b) ? (a) : (b))
-
 /* Unreferenced poker hand names table present in all 4 client originals. */
 char ai_PokerHandNames[9][256] = {
 	"H\xf6"
@@ -276,7 +274,7 @@ int gm_InitCardGame(char* owner, Game* game)
 		gm_SumQueryEntryValues(((ENTITY_SLOT*) owner)->linked_list_head, gm_ActiveTownIndex),
 		gm_ActiveTownIndex
 	);
-	d = MAXV(10000.0, money);
+	d = 10000.0 > money ? 10000.0 : money;
 	((Game*) gm_CardGameState)->pot = gm_ConvertUnitsToAmount((d / (log10(d) + 1.0) * 0.1f), gm_ActiveTownIndex);
 	((Game*) gm_CardGameState)->limit = ((Game*) gm_CardGameState)->pot / (gm_RandomMod(3) + 7);
 	((Game*) gm_CardGameState)->stake = ((Game*) gm_CardGameState)->limit;
@@ -1654,9 +1652,7 @@ void gm_ReplacePlayerCardSlot(int slotIdx)
 	gm_ReplaceCardSlot(*(int*) &gm_CardGameState + 4, slotIdx);
 }
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 /* ADDRESS: GOLDDETL 0x00496aa0 */
 int gm_ReplaceActivePlayerCardSlot(int slot_index)
 {

@@ -1,7 +1,7 @@
 /* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern volatile int gm_GameTicks;
 void d2_SelectFont(int);
 unsigned char d3_GetObjectScreenRect(char*, int*);
 void d2_DrawWordWrappedText(int, int, int, int, int, char*, int);

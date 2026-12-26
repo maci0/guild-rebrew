@@ -21,31 +21,14 @@
 #include "Develop/DieGildeAddOn/game/gv_slot_entry.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
+#include "Develop/DieGildeAddOn/game/client_actions.h"
 /* clang-format on */
 
-#define ADDR_7F4E6C ((int) gm_EntitySlotTable + 0x1cc)
-
 #if defined(REBREW_GOLD)
-#define DEATH_PACT_ACCEPT 0
+#define BUTTON_ACCEPT_OR_REFUSE 0
+#else
+#define BUTTON_ACCEPT_OR_REFUSE 2
 #endif
-
-#if !defined(REBREW_GOLD)
-#define DEATH_PACT_ACCEPT 2
-#endif
-#define ADDR_7F4C00 ((int) &gm_GameTime)
-#define FX_MAGIC 0x66675073
-
-#if defined(REBREW_GOLD)
-/* Button code of the refusal in this message box. */
-#define BUTTON_REFUSE 0
-#endif
-
-#if !defined(REBREW_GOLD)
-/* Button code of the refusal in this message box. */
-#define BUTTON_REFUSE 2
-#endif
-#define ACTION_ENTITIES ((int) gm_EntitySlotTable)
-#define ACTION_ENTITIES_END ((int) (gm_EntitySlotTable + 0x65400))
 
 typedef struct Time14 {
 	char raw[14];
@@ -318,7 +301,6 @@ extern char str_empty[];
 int gm_CalcElapsedWorkMinutes(Time* start, Time* end, char* building);
 char* gm_SetupEntityQuery(char*);
 int gm_GetKindRecord(int type, int* out);
-extern char* gm_CityEntity;
 int he_InflictAffliction(ENTITY_SLOT* off, float chance, int kind, float* out);
 EVT_SCRIPT_RECORD* evt_FindScriptById(int);
 EVT_SCRIPT_RECORD* evt_LoadGfxScript(const char* name);
@@ -347,21 +329,6 @@ void he_UpdateNecromancerFog(char* u);
 void he_StartMeisterpruefung(char* obj);
 #endif
 
-#if defined(REBREW_GOLD)
-#define he_StartFriedhofStealAction he_ResetActionEndTime
-#endif
-#if defined(REBREW_GOLD)
-#define he_StartMeisterpruefung he_StartDeathPactPrompt
-#endif
-#if defined(REBREW_GOLD)
-#define he_StartDeathPactPrompt ((void (*)(void)) he_StartDeathPactPrompt)
-#endif
-#if !defined(REBREW_GOLD)
-#define he_StartMeisterpruefung ((void (*)(void)) he_StartMeisterpruefung)
-#endif
-#if !defined(REBREW_GOLD)
-#define he_StartDeathPactPrompt ((void (*)(void)) he_StartDeathPactPrompt)
-#endif
 /* ADDRESS: GOLDDETL 0x0055df80 */
 /* ADDRESS: GOLDDE 0x0056f980 */
 int he_RegisterFriedhofHandlers(void)
@@ -377,7 +344,7 @@ int he_RegisterFriedhofHandlers(void)
 		he_RegisterHandler(0x8a, (void (*)(char*)) he_StartDeathPact, (void (*)(char*)) he_RunDeathPact) ||
 		he_RegisterHandler(
 			0x8b,
-			(void (*)(char*)) he_StartDeathPactPrompt,
+			(void (*)(char*))(void (*)(void)) he_StartDeathPactPrompt,
 			(void (*)(char*)) he_HandleDeathPactPrompt
 		) ||
 		he_RegisterHandler(0x8d, (void (*)(char*)) he_StartGrabpflege, (void (*)(char*)) he_RunGrabpflege) ||
@@ -386,12 +353,29 @@ int he_RegisterFriedhofHandlers(void)
 		he_RegisterHandler(0x90, (void (*)(char*)) he_StartAction0x90, (void (*)(char*)) he_RunAction0x90) ||
 		he_RegisterHandler(0x91, (void (*)(char*)) he_StartNecromancerFog, (void (*)(char*)) he_UpdateNecromancerFog) ||
 		he_RegisterHandler(0x93, (void (*)(char*)) he_StartAction0x93, (void (*)(char*)) he_RunAction0x93) ||
+#if defined(REBREW_GOLD)
+		he_RegisterHandler(
+			0x94,
+			(void (*)(char*)) he_ResetActionEndTime,
+			(void (*)(char*)) he_RunFriedhofStealAction
+		) ||
+		he_RegisterHandler(
+			0x92,
+			(void (*)(char*))(void (*)(void)) he_StartDeathPactPrompt,
+			(void (*)(char*)) he_RunMeisterpruefung
+		)) {
+#else
 		he_RegisterHandler(
 			0x94,
 			(void (*)(char*)) he_StartFriedhofStealAction,
 			(void (*)(char*)) he_RunFriedhofStealAction
 		) ||
-		he_RegisterHandler(0x92, (void (*)(char*)) he_StartMeisterpruefung, (void (*)(char*)) he_RunMeisterpruefung)) {
+		he_RegisterHandler(
+			0x92,
+			(void (*)(char*))(void (*)(void)) he_StartMeisterpruefung,
+			(void (*)(char*)) he_RunMeisterpruefung
+		)) {
+#endif
 		return 1;
 	}
 	he_RegisterActionMeta(0x8d, "grabpflege", 1, 0x513, -1);
@@ -401,21 +385,6 @@ int he_RegisterFriedhofHandlers(void)
 	he_RegisterActionMeta(0x88, 0, 0, 0x511, -1);
 	return 0;
 }
-#if !defined(REBREW_GOLD)
-#undef he_StartDeathPactPrompt
-#endif
-#if !defined(REBREW_GOLD)
-#undef he_StartMeisterpruefung
-#endif
-#if defined(REBREW_GOLD)
-#undef he_StartDeathPactPrompt
-#endif
-#if defined(REBREW_GOLD)
-#undef he_StartMeisterpruefung
-#endif
-#if defined(REBREW_GOLD)
-#undef he_StartFriedhofStealAction
-#endif
 
 /* ADDRESS: GOLDDETL 0x0055e1c0 */
 /* ADDRESS: GOLDDE 0x0056fbc0 */
@@ -891,7 +860,8 @@ void he_RunDeathPact(char* event)
 					gm_CalcScaledWealthValue((char*) ((found & 0xffff) * 0x21c + (unsigned long) &gm_EntitySlotTable));
 				k = gm_AmountToUnits(gm_CalcPersonWealth(found), gm_ActiveTownIndex);
 				*(unsigned short*) (event + 0xc8 + ((HE_ACTION_RECORD*) event)->f_b0 * 2) = (unsigned short) found;
-				if (k > ref && (*(unsigned char*) ((found & 0xffff) * 0x21c + ADDR_7F4E6C) & 1) == 0) {
+				if (k > ref &&
+					(*(unsigned char*) ((found & 0xffff) * 0x21c + ((int) gm_EntitySlotTable + 0x1cc)) & 1) == 0) {
 					if (*(unsigned char*) ((found & 0xffff) * 0x21c + (unsigned long) &gm_SlotTableKindView) == 6 ||
 						*(unsigned char*) ((found & 0xffff) * 0x21c + (unsigned long) &gm_SlotTableKindView) == 7) {
 						msg.kind = 0x8b;
@@ -1061,7 +1031,7 @@ void he_HandleDeathPactPrompt(char* u)
 		if (he_ActivePromptActorId != *(int*) (*(char**) (u + 0x74) + 8) || d2_DialogButtonAction == -1) {
 			return;
 		}
-		if (d2_DialogButtonAction == DEATH_PACT_ACCEPT) {
+		if (d2_DialogButtonAction == BUTTON_ACCEPT_OR_REFUSE) {
 			he_AcceptDeathPactPayment(p, &((struct house*) gm_EntitySlotTable)[gm_LocalPlayerSlot]);
 			d2_CloseActionPopup(u);
 			he_FreeAction(u);
@@ -1978,7 +1948,7 @@ void he_UpdateNecromancerFog(char* u)
 	e = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) u)->f_10);
 	if (e == 0 || e->scene_object.p == 0 || q == 0 || q->action_state == -2 || q->action_state == -1) {
 		o = evt_FindScriptById(((HE_ACTION_RECORD*) u)->f_b0);
-		if (o != 0 && o->f_0 == FX_MAGIC && o->f_4 == ((HE_ACTION_RECORD*) u)->f_10) {
+		if (o != 0 && o->f_0 == 0x66675073 && o->f_4 == ((HE_ACTION_RECORD*) u)->f_10) {
 			saved = d3_CurrentContextIndex;
 			d3_SelectSceneContext(0, 1);
 			evt_RequestScriptExit((char*) o);
@@ -1990,7 +1960,7 @@ void he_UpdateNecromancerFog(char* u)
 	if (((HE_ACTION_RECORD*) u)->f_b0 != -1) {
 		o = evt_FindScriptById(((HE_ACTION_RECORD*) u)->f_b0);
 		if (o != 0) {
-			if (o->f_0 == FX_MAGIC && o->f_4 == ((HE_ACTION_RECORD*) u)->f_10) {
+			if (o->f_0 == 0x66675073 && o->f_4 == ((HE_ACTION_RECORD*) u)->f_10) {
 				return;
 			}
 			((HE_ACTION_RECORD*) u)->f_b0 = -1;
@@ -2008,7 +1978,7 @@ void he_UpdateNecromancerFog(char* u)
 	if (o == 0) {
 		return;
 	}
-	o->f_0 = FX_MAGIC;
+	o->f_0 = 0x66675073;
 	o->f_4 = ((HE_ACTION_RECORD*) u)->f_10;
 	saved = d3_CurrentContextIndex;
 	d3_SelectSceneContext(0, 1);
@@ -2125,7 +2095,7 @@ void he_RunMeisterpruefung(char* a)
 		if (*&d2_DialogButtonAction == -1) {
 			return;
 		}
-		if (*&d2_DialogButtonAction == BUTTON_REFUSE) {
+		if (*&d2_DialogButtonAction == BUTTON_ACCEPT_OR_REFUSE) {
 			he_ApplyAction0x92Favor(a);
 			d2_CloseActionPopup(a);
 			he_FreeAction(a);
@@ -2189,7 +2159,7 @@ void he_RunAction0x93(char* e)
 			if (((BUILDING_RECORD*) u)->slot_index.u16 != 0xffff) {
 				lim = (float) gm_GetBuildingTechEffect(u, 0x15, 1) * 0.0025f;
 				count = 0;
-				for (p = ACTION_ENTITIES; p < ACTION_ENTITIES_END; p += 0x21c) {
+				for (p = (int) gm_EntitySlotTable; p < (int) (gm_EntitySlotTable + 0x65400); p += 0x21c) {
 					if (*(unsigned short*) p != 0xffff && *(int*) (p + 0x16c) == (int) u) {
 						list[count++] = (char*) p;
 					}
@@ -2231,7 +2201,7 @@ void he_RunAction0x93(char* e)
 		while (u != 0) {
 			count = 0;
 			cur = gm_FindBuildingOwner(u);
-			for (p = ACTION_ENTITIES; p < ACTION_ENTITIES_END; p += 0x21c) {
+			for (p = (int) gm_EntitySlotTable; p < (int) (gm_EntitySlotTable + 0x65400); p += 0x21c) {
 				if (*(unsigned short*) p != 0xffff && *(int*) (p + 0x16c) == (int) u) {
 					list[count++] = (char*) p;
 				}

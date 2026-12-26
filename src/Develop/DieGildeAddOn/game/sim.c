@@ -37,7 +37,6 @@ extern int gm_RandomMod(unsigned short range);
 unsigned int gm_AllocSpieler(int p1, int p2, int p3, int p4, int p5, int p6, int p7, int p8);
 extern unsigned char g_slot_table[];
 /* Worker role byte in each entity slot. */
-#define SIM_WORKER_ROLE_IDS ((unsigned char*) g_slot_table + 0x165)
 unsigned short* gm_QueryEntities(int, int, ...);
 
 /* 0x58 pairs read by gm_GetBuildingSlotLimits; a struct
@@ -159,9 +158,7 @@ int gm_GetBuildingSlotLimits(int index, int* out)
 }
 
 #if !defined(REBREW_SERVER)
-#if defined(REBREW_GOLD)
 extern unsigned char* lpGebaeudeINST;
-#endif
 extern RGB_COLOR shp_KeyColor;
 extern char d2_ResourceBaseDir[];
 
@@ -216,9 +213,6 @@ void m_FreeTracked(void*);
 void d2_ReleaseSurface(int h);
 char* m_alloc(int size, char* tag);
 float gm_GetEntityAge(int);
-#endif
-
-#if !defined(REBREW_SERVER)
 
 #pragma pack(push, 2)
 typedef struct {
@@ -232,7 +226,6 @@ typedef struct {
 #pragma pack(pop)
 
 extern Blob14 gm_LastCityPopTime;
-extern pos14_7f4c00 gm_GameTime;
 extern char d3_Universes[];
 
 void cm_RequestTransferCurrencyNoKill(int destination_entity_id, int source_entity_id, char slot_kind, int amount);
@@ -285,8 +278,6 @@ void gm_PushCityHistorySample(void)
 int gm_GetLawEntry(int idx, void* dst);
 extern CRIME_GRID_CELL gm_CrimeGrid[9][8];
 extern char cm_CrimeRecords[];
-#define CRIME_GRID_START ((int) gm_CrimeGrid + 0xc)
-#define CRIME_REC_END ((int) (cm_CrimeRecords + 512 * 0x2d))
 typedef struct {
 	float half;
 	float full;
@@ -315,7 +306,7 @@ void gm_RebuildCrimeGrid(void)
 	int j;
 	float full;
 
-	p = (CrimeCell*) CRIME_GRID_START;
+	p = (CrimeCell*) ((int) gm_CrimeGrid + 0xc);
 	do {
 		j = 8;
 		do {
@@ -324,7 +315,7 @@ void gm_RebuildCrimeGrid(void)
 			p->count = 0;
 			p++;
 		} while (--j);
-	} while ((int) p < (int) (CRIME_GRID_START + 0x600));
+	} while ((int) p < (int) (((int) gm_CrimeGrid + 0xc) + 0x600));
 	rec = cm_CrimeRecords;
 	do {
 		if (*(int*) (rec + 0x25) != 0 && *(int*) rec != -1) {
@@ -358,7 +349,7 @@ void gm_RebuildCrimeGrid(void)
 			}
 		}
 		rec += 0x2d;
-	} while ((int) rec < (int) CRIME_REC_END);
+	} while ((int) rec < (int) (cm_CrimeRecords + 512 * 0x2d));
 }
 
 /* --- gm_CollectOccupancyStats.c --- */
@@ -372,12 +363,9 @@ typedef struct StatsProto {
 	unsigned char field247, field248;
 	char tail[4];
 } StatsProto;
-extern unsigned char* g_entity_ptr;
 /* plt_PairTable defined above as PLANT_PAIR plt_PairTable[0x58] */
 #if defined(REBREW_GOLD)
 #define g_7f4e0c ((int*) ((char*) gm_EntitySlotTable + 0x16c))
-#undef lpGebaeudeINST
-#define lpGebaeudeINST (*(char**) &g_entity_ptr)
 #define g_99ef90 ((float*) ((char*) gm_CrimeGrid + 0x10))
 #define g_99ef94 ((float*) ((char*) gm_CrimeGrid + 0x14))
 #else
@@ -385,7 +373,6 @@ extern int g_7f4e0c[];   /* record array base + 0x16c, stride 0x21c */
 extern float g_99ef90[]; /* cell table, 6 floats per entry */
 extern float g_99ef94[];
 #endif
-#define ADDR_99F590 ((int) &gm_LastCityPopTime)
 
 int gm_PosToStatsGrid(char*, int*, int*);
 double gm_CalcLaw00And01Factor(int*);
@@ -485,7 +472,11 @@ void gm_CollectOccupancyStats(float* out)
 	slot0_e = 0;
 	sum_b = 0;
 	slot1_e = 0;
+#if defined(REBREW_GOLD)
+	rec = (char*) g_entity_ptr;
+#else
 	rec = (char*) lpGebaeudeINST;
+#endif
 	for (n = 0x100; n != 0; n--) {
 		if (*(unsigned char*) rec != 0 && *(unsigned char*) rec < 0x44 && *(unsigned short*) (rec + 0x27) != 0xffff) {
 			proto = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) rec];
@@ -537,7 +528,7 @@ void gm_CollectOccupancyStats(float* out)
 			accum = (*(float*) (rec - 4) / f) * *(float*) (rec + 4) + accum;
 			rec += 0x18;
 		}
-	} while ((int) rec < ADDR_99F590);
+	} while ((int) rec < (int) &gm_LastCityPopTime);
 	lit = gm_CalcWeightedLawFactor(buf_a);
 	out[2] = ((1.0 - (gm_CalcLaw00And01Factor(buf_a) * 0.3 + lit * 0.7f)) * (double) accum);
 	{
@@ -550,11 +541,8 @@ void gm_CollectOccupancyStats(float* out)
 	}
 }
 
-#undef lpGebaeudeINST
-
 /* --- gm_UpdateCityStats.c --- */
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-extern float gm_PrevCityPopulation, gm_CityPopulationSlope;
 
 #pragma intrinsic(memcpy)
 
@@ -685,10 +673,6 @@ void gm_UpdateEconomyStats(void)
 }
 /* clang-format on */
 #else
-/* clang-format off */
-/* clang-format on */
-extern float gm_CityPopulationSlope;
-
 void* memcpy(void* dst, const void* src, unsigned int n);
 
 typedef struct {
@@ -850,17 +834,6 @@ void gm_InitDisasterState(int enabled, int scaleA, int scaleB, int duration)
 		len = 0x24;
 		p = (char*) buf;
 		/* block-copy prelude, see archived docs/codegen-walls.md section 6b */
-#ifdef NOASM
-		{
-			char* copy_dst_ = (char*) (p);
-			const char* copy_src_ = (const char*) (&gm_DisasterState);
-			int copy_len_ = (int) (len);
-
-			while (copy_len_-- > 0) {
-				*copy_dst_++ = *copy_src_++;
-			}
-		}
-#else
 		/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
 		 * destination boundary, then dwords, then the tail. Inputs: edi
 		 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
@@ -887,7 +860,6 @@ void gm_InitDisasterState(int enabled, int scaleA, int scaleB, int duration)
 			rep movsb                        ; copy one byte at a time
 		}
 		/* clang-format on */
-#endif
 	}
 	buf[9] = 0x696e6974;
 	buf[0] = enabled;
@@ -914,17 +886,6 @@ void gm_EnableDisasterState(void)
 		len = 0x24;
 		p = (char*) buf;
 		/* block-copy prelude, see archived docs/codegen-walls.md section 6b */
-#ifdef NOASM
-		{
-			char* copy_dst_ = (char*) (p);
-			const char* copy_src_ = (const char*) (&gm_DisasterState);
-			int copy_len_ = (int) (len);
-
-			while (copy_len_-- > 0) {
-				*copy_dst_++ = *copy_src_++;
-			}
-		}
-#else
 		/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
 		 * destination boundary, then dwords, then the tail. Inputs: edi
 		 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
@@ -951,7 +912,6 @@ void gm_EnableDisasterState(void)
 			rep movsb                        ; copy one byte at a time
 		}
 		/* clang-format on */
-#endif
 	}
 	buf[0] = 1;
 	buf[9] = 0x656e626c;
@@ -970,17 +930,6 @@ void gm_DisableDisasterState(void)
 		len = 0x24;
 		p = (char*) buf;
 		/* block-copy prelude, see archived docs/codegen-walls.md section 6b */
-#ifdef NOASM
-		{
-			char* copy_dst_ = (char*) (p);
-			const char* copy_src_ = (const char*) (&gm_DisasterState);
-			int copy_len_ = (int) (len);
-
-			while (copy_len_-- > 0) {
-				*copy_dst_++ = *copy_src_++;
-			}
-		}
-#else
 		/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
 		 * destination boundary, then dwords, then the tail. Inputs: edi
 		 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
@@ -1007,7 +956,6 @@ void gm_DisableDisasterState(void)
 			rep movsb                        ; copy one byte at a time
 		}
 		/* clang-format on */
-#endif
 	}
 	buf[0] = 0;
 	buf[9] = 0x6473626c;
@@ -1029,15 +977,7 @@ int he_StartHandlungSearch(int, int, int);
 void gm_AddTime(Time14* t, int hours, int minutes, int seconds);
 
 extern unsigned short gm_GameTimeHour;
-extern int gm_GameTimeSliceDword;
-extern short gm_GameTimeTailWord;
 
-#define ADDR_99F5BC ((int) ((char*) &gm_DisasterState + 0x1c))
-#if defined(REBREW_GOLD)
-#define ADDR_7F4C00 ((int) &gm_CurrentYear)
-#else
-#define ADDR_7F4C00 ((int) &gm_GameTime)
-#endif
 /* ADDRESS: GOLD 0x004f9220 */
 /* ADDRESS: GOLDTL 0x004fb7a0 */
 /* ADDRESS: GOLDDETL 0x004e73f0 */
@@ -1056,7 +996,7 @@ void gm_UpdateDisasterState(void)
 		return;
 	}
 	st = gm_DisasterState;
-	phase = *(int*) ADDR_99F5BC;
+	phase = *(int*) ((char*) &gm_DisasterState + 0x1c);
 	if (phase > 0) {
 		if (phase == 1) {
 			if (he_StartHandlungSearch(1, 0, 0x59)) {
@@ -1194,17 +1134,6 @@ send_state:
 	copyInfo[0] = (int) &st;
 	copyInfo[1] = (int) msg;
 	/* block-copy prelude, see archived docs/codegen-walls.md section 6b */
-#ifdef NOASM
-	{
-		char* copy_dst_ = (char*) copyInfo[1];
-		const char* copy_src_ = (const char*) copyInfo[0];
-		int copy_len_ = copyInfo[2];
-
-		while (copy_len_-- > 0) {
-			*copy_dst_++ = *copy_src_++;
-		}
-	}
-#else
 	/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
 	 * destination boundary, then dwords, then the tail. Inputs: edi
 	 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
@@ -1231,7 +1160,6 @@ send_state:
 		rep movsb                        ; copy one byte at a time
 	}
 	/* clang-format on */
-#endif
 	msg[9] = 0x73657420;
 	cm_SendRandomEventState(msg);
 }
@@ -1255,17 +1183,6 @@ int gm_DispatchDisasterCommand(unsigned int* msg)
 	case 0x73657420:
 		len = 0x24;
 		/* block-copy prelude, see archived docs/codegen-walls.md section 6b */
-#ifdef NOASM
-		{
-			char* copy_dst_ = (char*) (&gm_DisasterState);
-			const char* copy_src_ = (const char*) (msg);
-			int copy_len_ = (int) (len);
-
-			while (copy_len_-- > 0) {
-				*copy_dst_++ = *copy_src_++;
-			}
-		}
-#else
 		/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
 		 * destination boundary, then dwords, then the tail. Inputs: edi
 		 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
@@ -1292,7 +1209,6 @@ int gm_DispatchDisasterCommand(unsigned int* msg)
 			rep movsb                        ; copy one byte at a time
 		}
 		/* clang-format on */
-#endif
 		break;
 	default:
 		return 0;
@@ -1314,9 +1230,6 @@ unsigned char gm_GetCitySkillAverage(int index)
 }
 
 /* --- gm_GetBuildingLevelRatio.c --- */
-/* clang-format off */
-extern unsigned char* lpGebaeudeINST;
-/* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x004e7990 */
 /* ADDRESS: GOLDDE 0x004f97c0 */
@@ -1504,7 +1417,6 @@ void gm_StepCityPopulation(void)
 }
 
 /* --- gm_GetDefaultPopulationFactor.c --- */
-extern float flt_0_0;
 
 /* ADDRESS: GOLDTL 0x004fc260 */
 float gm_GetDefaultPopulationFactor(void)
@@ -1677,7 +1589,6 @@ typedef struct {
 	char pad1a0[0x21c - 0x1a0];
 } TaxOffersObj;
 
-extern int gm_QueuedCommandCount;
 extern int g_99f6e0;
 
 char* gm_GetGuildHall(int n);
@@ -2016,7 +1927,6 @@ extern char g_85a210[];
 #endif
 
 char* gm_FindPublicTreasury(int a);
-extern unsigned char g_entity_base[];
 int gm_ConvertUnitsToAmount(int a, unsigned char b);
 void cm_StepCommandQueue(void);
 void cm_RequestCopyEntityData(int targetId, int sourceId, int value, int mode);
@@ -2245,10 +2155,10 @@ void gm_CollectAllTaxes(void)
 }
 
 /* --- gm_RefreshEntityChainStats.c --- */
-#if defined(REBREW_GOLD)
 extern int g_6f1b98;
-extern unsigned char g_770b80[];
 extern char* cm_PacketDeltaBase;
+#if defined(REBREW_GOLD)
+extern unsigned char g_770b80[];
 
 int gm_FindRichestEntity(short* out, int* value);
 void cm_StepCommandQueue(void);
@@ -2323,7 +2233,6 @@ void gm_RefreshEntityChainStats(void)
 #else
 /* Per-tick refresh of the visible entity rows: sends the three slot amounts
  * and the averaged fill level, then updates the row's animation values. */
-extern char* cm_PacketDeltaBase;
 void cm_RequestChangeAttribute(void);
 void cm_StepCommandQueue(void);
 /* ADDRESS: GOLDTL 0x004fd0a0 */
@@ -2401,7 +2310,6 @@ extern unsigned char g_91b608[], g_91b60c[];
 extern unsigned char g_91b64c[], g_91b650[];
 extern unsigned char g_91b690[], g_91b694[];
 extern int g_91b5c0, g_91b604, g_91b648, g_91b68c, g_91b6d0;
-extern int g_6f1b98;
 extern unsigned char g_770d18[], g_7d6118[];
 typedef struct {
 	unsigned char padding[0x247];
@@ -2658,8 +2566,6 @@ typedef struct FAITH_SLOT {
 	char pad1d4[0x21c - 0x1d4];
 } FAITH_SLOT;
 int gm_TryRecordCrime(int, int, int, int, int);
-#define GM_RECORD_CRIME gm_TryRecordCrime
-#define FAITH_SCAN_START ((int) gm_EntitySlotTable + 0x2)
 
 /* Per-frame object tick: on every fourth frame, walks the object table and
  * either advances the animation of the visible objects or updates the state of
@@ -2735,7 +2641,7 @@ void gm_ApplyFaithLaw(void)
 				if (((FAITH_SLOT*) g_slot_table)[i].house != 0) {
 					arg = *(int*) (((FAITH_SLOT*) g_slot_table)[i].house + 1);
 				}
-				if (GM_RECORD_CRIME(2, crime, ((FAITH_SLOT*) g_slot_table)[i].entity_id, -1, arg) != -1) {
+				if (gm_TryRecordCrime(2, crime, ((FAITH_SLOT*) g_slot_table)[i].entity_id, -1, arg) != -1) {
 					gm_QueuedCommandCount++;
 				}
 				if (((FAITH_SLOT*) g_slot_table)[i].piety > 0.1f) {
@@ -2796,11 +2702,6 @@ int gm_HeadSetRotationIdx;
 /* ADDRESS: GOLDTL 0x0099ed60 */
 /* ADDRESS: GOLDDETL 0x00946e00 */
 HEAD_SET gm_PortraitHeadSets[8];
-
-#define ADDR_7F4E94 ((int) gm_EntitySlotTable + 0x1f4)
-#define HEAD_GENDER ((int) gm_EntitySlotTable + 0x9)
-#define HEAD_PORTRAIT ((int) gm_EntitySlotTable + 0x18c)
-#define HEAD_SPECIAL ((int) gm_EntitySlotTable + 0x165)
 
 /* ADDRESS: GOLDTL 0x004fda30 */
 /* ADDRESS: GOLDDETL 0x004e9560 */
@@ -3527,7 +3428,6 @@ char* init_SpawnBuildingCharacter(int id, int type, int sub, int x, int y)
 
 /* --- gm_AgeAndUpdateEntity.c --- */
 static const float k_neg_one_f = -1.0f;
-extern char* cm_PacketDeltaBase;
 extern char str_empty[];
 
 int gm_CanDeleteEntity(char*);
@@ -3904,7 +3804,6 @@ int gm_EstimateEntityDeathAge(char* p)
  * pointer built from the address of a scalar folds the final *4 into the SIB
  * scale and adds the symbol into the pointer, which cost every access in both
  * scan loops. */
-#define SIM_ENT_OFF(i) (((i) & 0xffff) * 0x21c)
 
 /* Client-only family check (the Gold T&L client's sim order).  No server
  * function calls it, so /OPT:REF discards it; its absolute fixups still count
@@ -4110,9 +4009,7 @@ float gm_CalcEntityHealthScore(unsigned short id)
 	b = (v * 0.001f * 0.2);
 	return a + b;
 }
-#endif
-
-#if defined(REBREW_SERVER)
+#else
 int sim_IsUnrelated(unsigned char* entity)
 {
 	int id;
@@ -4754,7 +4651,7 @@ unsigned short sim_FindAndMatchParents(unsigned int param)
 	for (; attempt < 0x10; attempt++) {
 		rnd = gm_RandomMod(slot_limit);
 		parentA = rnd;
-		off = SIM_ENT_OFF(rnd);
+		off = (((rnd) & 0xffff) * 0x21c);
 		if (*(unsigned short*) &g_slot_table[off] == 0xffff) {
 			slot_limit = slot_limit * 3 / 4;
 			continue;
@@ -4783,7 +4680,7 @@ done1:
 	for (attempt = 0; attempt < 0x10; attempt++) {
 		rnd = gm_RandomMod(slot_limit);
 		parentB = rnd;
-		off = SIM_ENT_OFF(rnd);
+		off = (((rnd) & 0xffff) * 0x21c);
 		if (*(unsigned short*) &g_slot_table[off] == 0xffff) {
 			slot_limit = slot_limit * 3 / 4;
 			continue;
@@ -4811,8 +4708,8 @@ done2:
 	}
 	return (unsigned short) gm_AllocSpieler(
 		0,
-		*(int*) &g_slot_table[SIM_ENT_OFF(parentA) + 0x4],
-		*(int*) &g_slot_table[SIM_ENT_OFF(parentB) + 0x4],
+		*(int*) &g_slot_table[(((parentA) & 0xffff) * 0x21c) + 0x4],
+		*(int*) &g_slot_table[(((parentB) & 0xffff) * 0x21c) + 0x4],
 		(int) param,
 		0,
 		0,
@@ -4820,8 +4717,7 @@ done2:
 		2
 	);
 }
-#endif
-#if !defined(REBREW_SERVER)
+#else
 /* The T&L build of sim_FindAndMatchParents (SERVER 0x100151e0). The
  * Processor Pack code generator needs the weight test spelled as
  * !(f < w) to emit the reference's test ah,5 / jnp. */
@@ -4853,7 +4749,7 @@ unsigned short sim_FindAndMatchParents(unsigned int param)
 	for (; attempt < 0x10; attempt++) {
 		rnd = gm_RandomMod(slot_limit);
 		parentA = rnd;
-		off = SIM_ENT_OFF(rnd);
+		off = (((rnd) & 0xffff) * 0x21c);
 		if (*(unsigned short*) &((unsigned char*) gm_EntitySlotTable)[off] == 0xffff) {
 			slot_limit = slot_limit * 3 / 4;
 			continue;
@@ -4884,7 +4780,7 @@ done1:
 	for (attempt = 0; attempt < 0x10; attempt++) {
 		rnd = gm_RandomMod(slot_limit);
 		parentB = rnd;
-		off = SIM_ENT_OFF(rnd);
+		off = (((rnd) & 0xffff) * 0x21c);
 		if (*(unsigned short*) &((unsigned char*) gm_EntitySlotTable)[off] == 0xffff) {
 			slot_limit = slot_limit * 3 / 4;
 			continue;
@@ -4914,8 +4810,8 @@ done2:
 
 	return (unsigned short) gm_AllocClientSpieler(
 		0,
-		*(int*) &((unsigned char*) gm_EntitySlotTable)[SIM_ENT_OFF(parentA) + 0x4],
-		*(int*) &((unsigned char*) gm_EntitySlotTable)[SIM_ENT_OFF(parentB) + 0x4],
+		*(int*) &((unsigned char*) gm_EntitySlotTable)[(((parentA) & 0xffff) * 0x21c) + 0x4],
+		*(int*) &((unsigned char*) gm_EntitySlotTable)[(((parentB) & 0xffff) * 0x21c) + 0x4],
 		(int) param,
 		0,
 		0,
@@ -4923,9 +4819,10 @@ done2:
 		2
 	);
 }
-#endif
 
 /* Client-only: whether an entity is younger than its adult age (discarded). */
+#endif
+
 #if defined(REBREW_SERVER)
 int sim_IsUnderage(int slot)
 {
@@ -4934,9 +4831,7 @@ int sim_IsUnderage(int slot)
 	i = (unsigned int) slot & 0xffff;
 	return *(unsigned short*) (g_slot_table + 0xa + i * 0x21c) < *(float*) (g_slot_table + 0x20 + i * 0x21c);
 }
-#endif
-
-#if !defined(REBREW_SERVER)
+#else
 /* ADDRESS: GOLD 0x004fd7e0 */
 /* ADDRESS: GOLDTL 0x004fffb0 */
 /* ADDRESS: GOLDDETL 0x004eb9c0 */
@@ -4952,9 +4847,7 @@ int gm_CheckEntityAgeLimit(unsigned short index)
 	v = w;
 	return v < *(float*) (gm_EntityAgeLimitField + slot * 540);
 }
-#endif
 
-#if !defined(REBREW_SERVER)
 /* ADDRESS: GOLDTL 0x004ffff0 */
 /* ADDRESS: GOLD 0x004fd820 */
 /* ADDRESS: GOLDDETL 0x004eba00 */
@@ -5103,9 +4996,7 @@ found:
 	*(int*) (candidate + 0x1c8) |= 0x2000;
 	return candidate;
 }
-#endif
-
-#if !defined(REBREW_SERVER)
+#else
 /* ADDRESS: GOLDTL 0x00500240 */
 /* ADDRESS: GOLD 0x004fda70 */
 /* ADDRESS: GOLDDETL 0x004ebc50 */
@@ -5245,9 +5136,7 @@ char* sim_NextServiceBuilding(char* entity, int* id, int* sub)
 	} while (--attempts_remaining != 0);
 	return 0;
 }
-#endif
-
-#if !defined(REBREW_SERVER)
+#else
 /* ADDRESS: GOLDTL 0x00500480 */
 /* ADDRESS: GOLD 0x004fdcb0 */
 /* ADDRESS: GOLDDETL 0x004ebe90 */
@@ -5314,7 +5203,7 @@ char* sim_CreateCitizen(
 			goto error;
 		}
 		if ((flags & 2) != 0) {
-			SIM_WORKER_ROLE_IDS[new_entity_slot * 0x21c] = worker_role_id;
+			((unsigned char*) g_slot_table + 0x165)[new_entity_slot * 0x21c] = worker_role_id;
 			gm_EntityOccupationCode[new_entity_slot * 0x21c] = occupation_code;
 		}
 	}
@@ -5344,9 +5233,7 @@ error:
 	);
 	return (void*) 0;
 }
-#endif
-
-#if !defined(REBREW_SERVER)
+#else
 /* ADDRESS: GOLDTL 0x00500580 */
 /* ADDRESS: GOLDDETL 0x004ebf90 */
 /* ADDRESS: GOLD 0x004fddb0 */
@@ -5455,9 +5342,9 @@ void sim_WalkDirectory(char* dir, int arg, void (*visit)(char* path))
 	} while (_findnext(h, &fd) == 0);
 	_findclose(h);
 }
-#endif
+#else
 
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00500660 */
 void sim_WalkDirectoryClient(char* dir, int arg, void (*visit)(char*))
 {
@@ -5530,7 +5417,6 @@ void sim_LoadBmpShape(char* path)
 }
 #endif
 
-#if !defined(REBREW_SERVER)
 /* ADDRESS: GOLDTL 0x00500900 */
 /* ADDRESS: GOLD 0x004fde90 */
 /* ADDRESS: GOLDDETL 0x004ec070 */
@@ -5565,9 +5451,7 @@ void init_LoadCharacterNames(void)
 		fclose(file);
 	}
 }
-#endif
-
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00500a20 */
 /* ADDRESS: GOLDDETL 0x004ec190 */
 void gm_FreeHeadIconTable(void)
@@ -5577,9 +5461,7 @@ void gm_FreeHeadIconTable(void)
 		*(int*) &gm_HeadIconEntries = 0;
 	}
 }
-#endif
-
-#if defined(REBREW_GOLD)
+#else
 /* ADDRESS: GOLD 0x004fdfb0 */
 /* ADDRESS: GOLDDE 0x004fdfb0 */
 void gm_FreeHeadIconTable(void)
@@ -5592,8 +5474,6 @@ void gm_FreeHeadIconTable(void)
 	}
 }
 #endif
-
-#if !defined(REBREW_SERVER)
 /* gm_SimCityStatsRecord fields. */
 typedef struct {
 	int count;
@@ -5603,7 +5483,6 @@ typedef struct {
 	float max_health[8];
 } SIM_CITY_STATS;
 /* SIZE 0x68 */
-#define SIM_CITY_STATS_REC ((SIM_CITY_STATS*) gm_SimCityStatsRecord)
 
 /* ADDRESS: GOLDTL 0x00500a40 */
 /* ADDRESS: GOLD 0x004fdfd0 */
@@ -5623,25 +5502,30 @@ void gm_CollectPopulationStats(void)
 	do {
 		if (*(unsigned short*) entity_record != 0xffff && *(unsigned char*) (entity_record + 8) > 0 &&
 			*(unsigned char*) (entity_record + 2) < 0xa) {
-			SIM_CITY_STATS_REC->count += 1;
+			((SIM_CITY_STATS*) gm_SimCityStatsRecord)->count += 1;
 			idx = (int) MAX(MIN(gm_GetEntityAge(slot_index) * 0.1f, 7.0f), 0.0f);
-			SIM_CITY_STATS_REC->age_count[idx] += 1;
+			((SIM_CITY_STATS*) gm_SimCityStatsRecord)->age_count[idx] += 1;
 			if (gm_CheckEntityAgeLimit(slot_index) != 0) {
-				SIM_CITY_STATS_REC->over_age_pct += 1.0f;
+				((SIM_CITY_STATS*) gm_SimCityStatsRecord)->over_age_pct += 1.0f;
 			}
-			SIM_CITY_STATS_REC->health[idx] += gm_GetEntityHealth((ENTITY_HEALTH_OBJ*) entity_record);
-			SIM_CITY_STATS_REC->max_health[idx] += gm_GetEntityMaxHealth((ENTITY_HEALTH_VIEW*) entity_record);
+			((SIM_CITY_STATS*) gm_SimCityStatsRecord)->health[idx] +=
+				gm_GetEntityHealth((ENTITY_HEALTH_OBJ*) entity_record);
+			((SIM_CITY_STATS*) gm_SimCityStatsRecord)->max_health[idx] +=
+				gm_GetEntityMaxHealth((ENTITY_HEALTH_VIEW*) entity_record);
 		}
 		entity_record += 0x21c;
 		slot_index++;
 	} while ((int) entity_record < entityTableEnd);
-	max_health_cursor = SIM_CITY_STATS_REC->max_health;
+	max_health_cursor = ((SIM_CITY_STATS*) gm_SimCityStatsRecord)->max_health;
 	do {
 		*(max_health_cursor - 8) = (*(max_health_cursor - 8) / *max_health_cursor) * 100.0f;
 		*max_health_cursor = *max_health_cursor / (float) *(int*) ((char*) max_health_cursor - 0x44);
 		max_health_cursor++;
-	} while ((int) max_health_cursor < (int) (SIM_CITY_STATS_REC->max_health + 8));
-	SIM_CITY_STATS_REC->over_age_pct = (SIM_CITY_STATS_REC->over_age_pct / (float) SIM_CITY_STATS_REC->count) * 100.0f;
+	} while ((int) max_health_cursor < (int) (((SIM_CITY_STATS*) gm_SimCityStatsRecord)->max_health + 8));
+	((SIM_CITY_STATS*) gm_SimCityStatsRecord)->over_age_pct =
+		(((SIM_CITY_STATS*) gm_SimCityStatsRecord)->over_age_pct /
+		 (float) ((SIM_CITY_STATS*) gm_SimCityStatsRecord)->count) *
+		100.0f;
 }
 #endif
 
@@ -5732,20 +5616,16 @@ void sim_AdvanceGameClock(SIM_CLOCK* clock, int hours_to_add, int minutes_to_add
 #endif
 }
 #pragma optimize("", on)
-#endif
 
 /* Stores the target, type, and field values of the
  * entity query for later use by the query
  * dispatcher. */
 
-/* ADDRESS: GOLDTL 0x00500c50 */
-/* ADDRESS: GOLD 0x004fe1e0 */
-/* ADDRESS: GOLDDETL 0x004ec3c0 */
 /* ADDRESS: SERVERDE 0x100140c0 */
-/* ADDRESS: GOLDDE 0x004fe1e0 */
 void sim_SetSyncParams(int target, unsigned char type_id, unsigned int field_6, unsigned int field_10)
 {
 	*(unsigned int*) (target + 10) = field_10 & 0xff;
 	*(unsigned short*) (target + 4) = (unsigned short) type_id;
 	*(unsigned int*) (target + 6) = field_6 & 0xff;
 }
+#endif

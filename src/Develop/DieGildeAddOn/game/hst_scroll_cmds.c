@@ -12,7 +12,6 @@ int hst_DueEventStartOffset = -1;
 int hst_DueEventEndOffset = -1;
 int hst_DueEventReadOffset = -1;
 
-extern char hst_EventHistoryFlags[16];
 extern char hst_HistoryTextActive;
 
 typedef struct Pair {

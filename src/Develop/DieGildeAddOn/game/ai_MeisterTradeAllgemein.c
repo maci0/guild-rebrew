@@ -110,7 +110,6 @@ typedef struct {
 extern unsigned char gm_ActiveTownIndex;
 extern int ai_ResourceRequestCount, ai_ProductionGoodsCount;
 extern char* gm_MarketEntity;
-static const float flt_1_0 = 1.0f;
 extern char* ai_CurrentMeisterBuilding;
 extern char* lpObjektePROT;
 
@@ -186,7 +185,7 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* besitzer, OBJECT_INSTANCE* anfrage)
 				}
 				preis_faktor = eval_ObjektPreis2Credits(TOWN_STOCK[i].object_id, 100) /
 							   gm_GetSeasonPrice(TOWN_STOCK[i].object_id, gm_ActiveTownIndex);
-				if (preis_faktor < flt_1_0 && gm_RandomFloat01() * 1.25f >= preis_faktor) {
+				if (preis_faktor < 1.0f && gm_RandomFloat01() * 1.25f >= preis_faktor) {
 					TOWN_STOCK[i].sell_quantity = TOWN_STOCK[i].available_quantity;
 					if ((char*) besitzer == ai_CurrentMeisterBuilding) {
 						sprintf(

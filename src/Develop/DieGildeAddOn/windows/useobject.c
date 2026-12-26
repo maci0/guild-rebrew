@@ -9,7 +9,7 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/command/command.h"
-#include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/DieGildeAddOn/game/offer.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
@@ -54,10 +54,6 @@ typedef struct Cmd_gm_ObjBoostEntityHealth {
 	int shown;
 	int done;
 } Cmd_gm_ObjBoostEntityHealth;
-
-typedef struct {
-	short w[7];
-} T14;
 
 typedef struct {
 	int h;
@@ -392,7 +388,6 @@ int main_RunFrameLoop(void*, int);
 #if defined(REBREW_GOLD)
 extern unsigned short gm_GameTimeHour;
 #endif
-extern pos14_7f4c00 gm_GameTime;
 extern int g_7f4c0a;
 char* gm_LookupSpecialObject(int);
 double gm_RandomFloat01(void);
@@ -411,7 +406,6 @@ unsigned short* gm_StartFilteredEntitySearch(int a, ...);
 int gm_HasActiveSpecialObject(char* slot, int mode);
 int he_PostEntityMessage(int a, int b, char* buf, unsigned char c, int d, char* e);
 int gm_ApplyRandomDisease(char* entity, unsigned int* selectionOut, float* valueOut);
-extern unsigned char gm_SlotTableKindView[];
 unsigned char* gm_LookupEntityRecordById(int);
 unsigned char* d2_OpenTargetPicker(Req*, char*, int, void*);
 int d2_OpenEntityPicker(void* unused, void* buf);
@@ -592,11 +586,7 @@ int gm_ObjInflictTargetAffliction(char* cmd, char* action)
 			Msg msg;
 
 			msg.id = *(int*) (cmd + 4);
-#if defined(REBREW_GOLD)
-			msg.y28 = gm_CurrentYear;
-#else
 			msg.y28 = (*(int*) &gm_GameTime);
-#endif
 			msg.y2c = (*(int*) &gm_GameTimeHour);
 			msg.y30 = gm_GameTimeSliceDword;
 			msg.type = 0x76;
@@ -634,11 +624,7 @@ int gm_ObjInflictTargetAffliction(char* cmd, char* action)
 		Msg msg;
 
 		msg.id = *(int*) (cmd + 4);
-#if defined(REBREW_GOLD)
-		msg.y28 = gm_CurrentYear;
-#else
 		msg.y28 = (*(int*) &gm_GameTime);
-#endif
 		msg.y2c = (*(int*) &gm_GameTimeHour);
 		msg.y30 = gm_GameTimeSliceDword;
 		msg.type = 0x76;
@@ -773,7 +759,7 @@ int gm_UseSmokeOrUnkendunkEffect(char* entity, int* target)
 			cm_RequestChangeBits(((BUILDING_RECORD*) pkt)->entity_id.s32, 0x5a, 2, 0x20, 0);
 			if (((BUILDING_RECORD*) pkt)->slot_index.u16 != 0xffff) {
 				ent = ((BUILDING_RECORD*) pkt)->slot_index.u16;
-				kind = gm_SlotTableKindView[ent * 0x21c];
+				kind = gm_SlotTableKindView[ent].kind;
 				if (kind == 6 || kind == 7) {
 					io_FormatTextBuffer(text, 0xff2, pkt);
 					ent = ((BUILDING_RECORD*) pkt)->slot_index.u16;
@@ -824,7 +810,7 @@ int gm_UseSmokeOrUnkendunkEffect(char* entity, int* target)
 			cm_RequestChangeBits(((BUILDING_RECORD*) pkt)->entity_id.s32, 0x5a, 2, 0x20, 0);
 			if (((BUILDING_RECORD*) pkt)->slot_index.u16 != 0xffff) {
 				ent = ((BUILDING_RECORD*) pkt)->slot_index.u16;
-				kind = gm_SlotTableKindView[ent * 0x21c];
+				kind = gm_SlotTableKindView[ent].kind;
 				if (kind == 6 || kind == 7) {
 					io_FormatTextBuffer(text, 0xff2, pkt);
 					ent = ((BUILDING_RECORD*) pkt)->slot_index.u16;

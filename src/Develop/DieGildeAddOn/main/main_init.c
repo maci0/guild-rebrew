@@ -399,10 +399,8 @@ void main_DestroyGameWindow(void)
 }
 
 #if defined(REBREW_GOLD)
-#define SHUTDOWN_ACTIVE_FLAG main_WindowActivated
 #define SHUTDOWN_FREE_BUFFERS d3_FreeSlotBufferTables
 #else
-#define SHUTDOWN_ACTIVE_FLAG main_WindowActivated
 #define SHUTDOWN_FREE_BUFFERS d3_FreeRenderVertexBuffers
 #endif
 /* ADDRESS: GOLDDETL 0x0051fa30 */
@@ -410,7 +408,7 @@ void main_DestroyGameWindow(void)
 /* ADDRESS: GOLDDE 0x00531690 */
 void main_ShutdownSubsystems(void)
 {
-	SHUTDOWN_ACTIVE_FLAG = 0;
+	main_WindowActivated = 0;
 	d2_SuppressOverlay = 1;
 	d2_ShutdownOverlayState();
 	io_SaveIniSettings();
@@ -423,7 +421,6 @@ void main_ShutdownSubsystems(void)
 #endif
 	io_ShutdownInput();
 }
-#undef SHUTDOWN_ACTIVE_FLAG
 #undef SHUTDOWN_FREE_BUFFERS
 
 /* The inventory entry also holds two more functions:
@@ -1568,13 +1565,9 @@ void main_LoadCitySelectionScene(char* name, int net)
 }
 
 #if defined(REBREW_GOLD)
-#define COUNT_CENTER d2_CenterDialogWindows
-#define COUNT_DESTROY d2_DestroyForm
 #define COUNT_ACCEPT_ACTION 0
 #define COUNT_INITIAL_VALUE (*(int*) &gm_PlayerCount & 0xff)
 #else
-#define COUNT_CENTER d2_CenterDialogWindows
-#define COUNT_DESTROY d2_DestroyForm
 #define COUNT_ACCEPT_ACTION 2
 #define COUNT_INITIAL_VALUE ((unsigned char) (*(int*) &gm_PlayerCount))
 #endif
@@ -1590,7 +1583,7 @@ int d2_ChoosePlayerCount(void)
 
 	result = 0;
 	h = d2_LoadForm(0, 0, "Menu\\CHOOSE_PLAYERCOUNT");
-	COUNT_CENTER(h);
+	d2_CenterDialogWindows(h);
 	d = d2_GetWindowListItem(h, 0, 0);
 	mode = *(unsigned char*) &(*(int*) &gm_PlayerCount);
 	*(unsigned char*) &(*(int*) &gm_PlayerCount) = 2;
@@ -1618,12 +1611,10 @@ int d2_ChoosePlayerCount(void)
 		}
 	}
 	if (h != -1) {
-		COUNT_DESTROY(h);
+		d2_DestroyForm(h);
 	}
 	return result;
 }
-#undef COUNT_CENTER
-#undef COUNT_DESTROY
 #undef COUNT_ACCEPT_ACTION
 #undef COUNT_INITIAL_VALUE
 
@@ -1782,11 +1773,6 @@ int d2_PromptNetworkHost(void)
  * Network game browser: poll the advertised sessions, build one list row per
  * compatible host (name, map, players, ping) and drive the modal dialog.
  */
-#define BROWSER_CALLBACK ((int) d2_ShowServerBrowser)
-#define BROWSER_SESSION_BUFFER ((int) &d2_BrowserSelectedHost)
-#define BROWSER_SAVE_BUFFER ((int) &nt_LocalSessionInfo + 0x2a)
-#define ADDR_9BADA0 ((int) lb_SavedPlayerConfig.first_name)
-#define ADDR_9BADB0 ((int) lb_SavedPlayerConfig.last_name)
 #if defined(REBREW_GOLD)
 #define BROWSER_CONTROL_STRIDE 0x2ec
 #define BROWSER_CONTROL_FLAGS 0x4c
@@ -1882,7 +1868,7 @@ int d2_ShowServerBrowser(int load_saved_game)
 		(int) txt_TextEntries[7359]
 	);
 	d2_SetElementEnabled(buttons[0], 0);
-	while (main_RunFrameLoop(BROWSER_CALLBACK, 0x24087) != 0) {
+	while (main_RunFrameLoop((int) d2_ShowServerBrowser, 0x24087) != 0) {
 		if (gm_GameTicks > last_refresh_tick + 0x5dc || refresh != 0) {
 			int scan_message_dialog;
 			save_match = 1;
@@ -1965,11 +1951,11 @@ int d2_ShowServerBrowser(int load_saved_game)
 					WritePrivateProfileStringA("Network", "Host", nt_IniHostName, io_GameIniPath);
 					d2_DialogCloseRequested = 1;
 					host_confirmed = 1;
-					memcpy((void*) BROWSER_SESSION_BUFFER, &hosts[selection], 0x80);
+					memcpy((void*) ((int) &d2_BrowserSelectedHost), &hosts[selection], 0x80);
 					if (load_saved_game != 0 && hosts[selection].size == 0x7f) {
 						strcpy(d2_SelectedPlayerName, hosts[selection].name);
 						strcpy(ls_NetworkSavePath, hosts[selection].save_name);
-						strcpy((char*) BROWSER_SAVE_BUFFER, hosts[selection].save_name);
+						strcpy((char*) ((int) &nt_LocalSessionInfo + 0x2a), hosts[selection].save_name);
 						*(int*) &gm_ClientModeFlags |= 0x40;
 						sprintf(savePath, "Gamedata\\network\\%s.SAV", ls_NetworkSavePath);
 						memset(&header2, 0, sizeof(header2));
@@ -1978,12 +1964,12 @@ int d2_ShowServerBrowser(int load_saved_game)
 							ls_LoadSavegameHeader((void*) stream, (char*) &header2);
 							CloseVfsStream((void*) stream);
 						}
-						memset((void*) ADDR_9BADA0, 0, 0x30);
+						memset((void*) ((int) lb_SavedPlayerConfig.first_name), 0, 0x30);
 						lb_SavedPlayerConfig.flags = header2.flags;
 						lb_SavedPlayerConfig.difficulty = header2.difficulty;
-						strcpy((char*) ADDR_9BADA0, header2.first_name);
+						strcpy((char*) ((int) lb_SavedPlayerConfig.first_name), header2.first_name);
 						if (header2.version >= 0x10054) {
-							strcpy((char*) ADDR_9BADB0, header2.last_name);
+							strcpy((char*) ((int) lb_SavedPlayerConfig.last_name), header2.last_name);
 							lb_SavedPlayerConfig.map_or_speed = header2.map_or_speed;
 							lb_SavedPlayerConfig.start_year = header2.start_year;
 						}

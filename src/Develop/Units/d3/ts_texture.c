@@ -134,6 +134,7 @@ unsigned int d3_TextureScrollLastTick;
 int d3_TextureRootDir;
 
 extern volatile int gm_GameTicks;
+extern unsigned char d3_TextureMipSkip;
 
 int vfs_ResolvePath(int path, int root, int a3, int a4);
 struct VFS_DIR* vfs_FindPathNode(char* path, struct VFS_DIR* root);
@@ -176,10 +177,8 @@ D3_PALETTE* d3_HiColorTextureBank;
 unsigned int d3_HiColorTextureCount;
 int d3_SurfaceCacheCursor;
 
-extern unsigned char g_633450;          /* hardware rendering */
-extern unsigned char d3_TextureMipSkip; /* mip levels to skip */
+extern unsigned char g_633450; /* hardware rendering */
 extern unsigned int d3_CurrentTick;
-extern volatile int gm_GameTicks;
 
 unsigned int d2_PackColorForPixelFormat(unsigned char r, unsigned char g, unsigned char b);
 void d3d_CreateSquareTexture(
@@ -403,8 +402,6 @@ void d3_AcquireCachedSurface(D3_TEXTURE* texture, unsigned int paletteCount, uns
 
 extern unsigned long d3_LastReleaseRefCount;
 #define RELEASE_INTERFACE(object) d3_LastReleaseRefCount = (object)->vtbl->Release(object)
-
-extern unsigned char d3_TextureMipSkip;
 
 int d3_CreateDeviceTexture(
 	int edge_length,

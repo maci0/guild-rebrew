@@ -23,9 +23,6 @@ extern int d2_ScrollbarDownButtonId;
 extern int d2_ScrollbarUpButtonId;
 extern int d2_ScrollbarCountLabelId;
 extern char g_f8f368[];
-#ifndef REBREW_GOLD
-extern char* d2_Controls;
-#endif
 #include "Develop/DieGildeAddOn/game/game_player.h"
 
 int d2_LoadForm(int, int, char*);

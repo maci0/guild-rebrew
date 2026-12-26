@@ -97,35 +97,17 @@ void d2_SetElementEnabled(int, int);
 void d2_FocusBookmarkSlot(void);
 int main_RunFrameLoop(int, int);
 void d2_DestroyForm(int);
-#define BOOKMARK_BUILDING_IDS ((int) ((char*) main_CameraBookmarks + 4))
-#define BOOKMARK_ENTITY_IDS ((int) ((char*) main_CameraBookmarks + 8))
 #if defined(REBREW_GOLD)
-extern char io_LastKeyScancode;
 static char bookmark_form_name[] = "special\\geb_hotkeys";
 #define D2_CTRL_ARR ((D2_CONTROL_GOLD*) d2_Controls)
 #define BOOKMARK_FORM_NAME ((int) bookmark_form_name)
-#define BOOKMARK_BUILDING_FORMAT ((int) "%2N8~ %1G")
-#define BOOKMARK_ENTITY_FORMAT ((int) "%1s")
-#define BOOKMARK_SAVE_TEXT_SLOT ((int) txt_TextEntries + 0x81ac)
-#define BOOKMARK_CLEAR_TEXT_SLOT ((int) txt_TextEntries + 0x81a8)
-#define BOOKMARK_EMPTY_TEXT_SLOT ((int) txt_TextEntries + 0x8174)
 #elif defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x577b50, paired with GOLDTL operands (D18) */
 static char bookmark_form_name[] = "special\\geb_hotkeys";
 #define D2_CTRL_ARR ((D2_CONTROL_TL*) (*(int*) &d2_Controls))
 #define BOOKMARK_FORM_NAME ((int) bookmark_form_name)
-#define BOOKMARK_BUILDING_FORMAT ((int) "%2N8~ %1G")
-#define BOOKMARK_ENTITY_FORMAT ((int) "%1s")
-#define BOOKMARK_SAVE_TEXT_SLOT ((int) txt_TextEntries + 0x81ac)
-#define BOOKMARK_CLEAR_TEXT_SLOT ((int) txt_TextEntries + 0x81a8)
-#define BOOKMARK_EMPTY_TEXT_SLOT ((int) txt_TextEntries + 0x8174)
 #else
 #define D2_CTRL_ARR ((D2_CONTROL_TL*) (*(int*) &d2_Controls))
 #define BOOKMARK_FORM_NAME ((int) "special\\geb_hotkeys")
-#define BOOKMARK_BUILDING_FORMAT ((int) "%2N8~ %1G")
-#define BOOKMARK_ENTITY_FORMAT ((int) "%1s")
-#define BOOKMARK_SAVE_TEXT_SLOT ((int) txt_TextEntries + 0x81ac)
-#define BOOKMARK_CLEAR_TEXT_SLOT ((int) txt_TextEntries + 0x81a8)
-#define BOOKMARK_EMPTY_TEXT_SLOT ((int) txt_TextEntries + 0x8174)
 #endif
 /* --- d2_PruneBookmarkSlots.c --- */
 /* SIZE 0xc */
@@ -319,8 +301,8 @@ void d2_RunGebHotkeysDialog(void)
 		0,
 		action_buttons,
 		2,
-		*(int*) BOOKMARK_SAVE_TEXT_SLOT,
-		*(int*) BOOKMARK_CLEAR_TEXT_SLOT
+		*(int*) ((int) txt_TextEntries + 0x81ac),
+		*(int*) ((int) txt_TextEntries + 0x81a8)
 	);
 	d2_ResetSelectionAndInput();
 	group_offset = -0x8c;
@@ -342,28 +324,32 @@ void d2_RunGebHotkeysDialog(void)
 				entity_type = 0;
 				item = d2_AddElementToWindow(0x10, (i * 0x38 + 9) - 5, i + 0x769, *&d2_CurrentWindowId);
 				d2_AddToRadioGroup(radio_group_id, item);
-				if (((int*) BOOKMARK_ENTITY_IDS)[i * 3 - 1] != -1) {
-					building = gm_SearchTable67(((int*) BOOKMARK_ENTITY_IDS)[i * 3 - 1]);
+				if (((int*) ((int) ((char*) main_CameraBookmarks + 8)))[i * 3 - 1] != -1) {
+					building = gm_SearchTable67(((int*) ((int) ((char*) main_CameraBookmarks + 8)))[i * 3 - 1]);
 				}
-				if (((int*) BOOKMARK_ENTITY_IDS)[i * 3] != -1) {
-					entity_type = gm_FindRecordById(((int*) BOOKMARK_ENTITY_IDS)[i * 3]);
+				if (((int*) ((int) ((char*) main_CameraBookmarks + 8)))[i * 3] != -1) {
+					entity_type = gm_FindRecordById(((int*) ((int) ((char*) main_CameraBookmarks + 8)))[i * 3]);
 				}
 				if (building != 0) {
 					d2_AddElementToWindow(0x60, (i * 0x38 + 9) - 9, building->type.u8 + 0x427, *&d2_CurrentWindowId);
 					building_slot = building->slot_index.u16;
-					io_FormatTextBuffer(label_text, BOOKMARK_BUILDING_FORMAT, building_slot, building);
+					io_FormatTextBuffer(label_text, ((int) "%2N8~ %1G"), building_slot, building);
 					text_control_id = d2_ShowTxt(0x9c, i * 0x38 + 9, label_text, *&d2_CurrentWindowId);
 					D2_CTRL_ARR[text_control_id].width = 0x80;
 					D2_CTRL_ARR[text_control_id].font = 0x54;
 				}
 				else {
-					text_control_id =
-						d2_ShowTxt(0x60, i * 0x38 + 9, *(char**) BOOKMARK_EMPTY_TEXT_SLOT, *&d2_CurrentWindowId);
+					text_control_id = d2_ShowTxt(
+						0x60,
+						i * 0x38 + 9,
+						*(char**) ((int) txt_TextEntries + 0x8174),
+						*&d2_CurrentWindowId
+					);
 					D2_CTRL_ARR[text_control_id].font = 0x53;
 				}
 				if (entity_type != 0 && *entity_type != 0xfd) {
 					d2_AddElementToWindow(0x128, (i * 0x38 + 9) - 9, *entity_type + 0xdf, *&d2_CurrentWindowId);
-					io_FormatTextBuffer(label_text, BOOKMARK_ENTITY_FORMAT, (int) *entity_type * 2 + 0x9a8);
+					io_FormatTextBuffer(label_text, ((int) "%1s"), (int) *entity_type * 2 + 0x9a8);
 					text_control_id = d2_ShowTxt(0x164, (i * 0x38 + 9) + 9, label_text, *&d2_CurrentWindowId);
 					D2_CTRL_ARR[text_control_id].width = 0x80;
 					D2_CTRL_ARR[text_control_id].font = 0x54;
@@ -393,7 +379,7 @@ void d2_RunGebHotkeysDialog(void)
 		}
 		d2_UpdateRadioGroup(radio_group_id);
 		item = *(int*) ((char*) d2_RadioGroupItems + group_offset);
-		if (item != -1 && *(int*) (item * 0xc + BOOKMARK_BUILDING_IDS) != -1) {
+		if (item != -1 && *(int*) (item * 0xc + ((int) ((char*) main_CameraBookmarks + 4))) != -1) {
 			d2_SetElementEnabled(action_buttons[1], 1);
 		}
 		else {

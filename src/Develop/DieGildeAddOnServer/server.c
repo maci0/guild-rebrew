@@ -153,20 +153,17 @@ int lb_ExLobbyServerCommand(unsigned int*, int);
 
 char* gm_LookupEntityRecordById(int);
 void srv_FormatStatFamily(char* x, char* out);
-#endif
+#else
 
-#if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x10008cb0 */
 int WINAPI DllMain(int a, int b, int c)
 {
 	return 1;
 }
-#endif
 
 /* Server initialization: creates the main server thread
  * and stores its handle in g_thread_handle. */
 
-#if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x10008cc0 */
 int Init(LPVOID param)
 {
@@ -179,12 +176,10 @@ int Init(LPVOID param)
 	return srv_ThreadHandle != 0;
 #endif
 }
-#endif
 
 /* Server shutdown: signals the main thread to stop,
  * terminates it, and closes the handle. */
 
-#if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x10008cf0 */
 void Exit(void)
 {
@@ -200,13 +195,11 @@ void Exit(void)
 	CloseHandle(srv_ThreadHandle);
 #endif
 }
-#endif
 
 /* Main server thread entry point. Runs the game loop:
  * initializes systems, accepts connections, processes
  * commands, advances simulation, and handles I/O. */
 
-#if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x10008d20 */
 SERVER_THREAD_RET SERVER_THREAD_CC ServerMainThread(void* lpThreadParameter)
 {
@@ -798,9 +791,7 @@ cleanup_and_exit:
 	return 0;
 #endif
 }
-#endif
 
-#if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x10009590 */
 int srv_Init(void)
 {
@@ -834,7 +825,6 @@ int srv_Init(void)
 	*(int*) &srv_AllPlayersSynced = 0;
 srv_done:;
 }
-#endif
 
 /* WSAStartup = 0x10024178, WSACleanup = 0x1002417c */
 /* socket = 0x10024180, setsockopt = 0x10024184, ioctlsocket = 0x1002416c */
@@ -842,7 +832,6 @@ srv_done:;
 /* closesocket = 0x10024198, shutdown = 0x10024174 */
 
 /* SIZE 0x10: struct sockaddr_in (Winsock system struct) */
-#if defined(REBREW_SERVER)
 int srv_CreateListenSocket(int port)
 {
 	char wsadata[0x190];
@@ -924,12 +913,10 @@ cleanup_wsa:
 	WSACleanup();
 	return -1;
 }
-#endif
 
 /* Cleans up all network sockets. Closes client connections,
  * the listen socket, and calls WSACleanup. */
 
-#if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x100097d0 */
 void srv_CleanupSockets(void)
 {
@@ -952,7 +939,6 @@ void srv_CleanupSockets(void)
 	m_ShutdownAllocator();
 	ShutdownLogAndErrorHandler();
 }
-#endif
 
 /* Accepts new client connections using select() + accept().
  * Assigns connected clients to player slots and configures
@@ -981,7 +967,6 @@ void srv_CleanupSockets(void)
  * with the dst head reopened the sprintf cluster (546).
  */
 
-#if defined(REBREW_SERVER)
 int srv_AcceptConnections(void)
 {
 	int socket_buffer_bytes;

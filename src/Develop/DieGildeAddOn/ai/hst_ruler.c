@@ -19,36 +19,9 @@
 #include "Develop/DieGildeAddOn/game/aemter.h"
 /* clang-format on */
 
-#define MAXV(a, b) ((a) < (b) ? (b) : (a))
-#define MINV(a, b) ((b) < (a) ? (b) : (a))
-#define HISTORICAL_MAGIC 0x68466153
-#define VA_664E10 ((int) gm_SpecialOfficeIds)
-#define VA_7728D0 ((int) &amt_SelectedSpecialOfficeIdx)
-
-#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
-#define SPECIAL_OFFICE_HOLDER ((int) &amt_SelectedSpecialOfficeIdx)
-#define SPECIAL_OFFICE_IDS ((int) gm_SpecialOfficeIds)
-#endif
-
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define SPECIAL_OFFICE_HOLDER VA_7728D0
-#define SPECIAL_OFFICE_IDS VA_664E10
-#endif
-
-#if !defined(REBREW_GOLD)
-/* 0x006f0720 */
-#define SPECIAL_OFFICE_INDEX ((int) &amt_SelectedSpecialOfficeIdx)
-#endif
-#define ADDR_664E18 ((int) gm_SpecialOfficeIds + 0x8)
-#define ADDR_664E0C ((int) gm_SpecialOfficeIds - 0x4)
-#define ADDR_664E24 ((int) gm_OfficeCandidateIncludeMasks + 0x8)
-
 #if defined(REBREW_GOLD)
 #define OFFICE_TIME gm_CurrentYear
-#endif
-#define OFFICE_ENTITY_BASE ((int) gm_EntitySlotTable)
-
-#if !defined(REBREW_GOLD)
+#else
 #define OFFICE_TIME gm_GameTime.a
 #endif
 
@@ -207,12 +180,9 @@ extern int g_770ae0;
 extern int g_770ae4;
 extern int g_770ae8;
 extern short g_770aec;
-#endif
-void cm_SendCopyEntityData(char* msg);
-
-#if defined(REBREW_GOLD)
 extern unsigned char g_770b80[];
 #endif
+void cm_SendCopyEntityData(char* msg);
 int __ftol(void);
 int gm_GetRangeStatId(int, int);
 void cm_StepCommandQueue(void);
@@ -379,7 +349,11 @@ int gm_CalcBardPoemCost(unsigned short* e)
 
 	gm_FindRichestEntity(&s, &n);
 	r = gm_AccumulateTyped2(e);
-	x = (int) MINV(MAXV(gm_CalcPersonWealth(*e) * 500.0f / n, 1600.0f), 16000.0f);
+	x = (int) ((16000.0f <
+				((gm_CalcPersonWealth(*e) * 500.0f / n) < 1600.0f ? 1600.0f : (gm_CalcPersonWealth(*e) * 500.0f / n)))
+				   ? 16000.0f
+				   : ((gm_CalcPersonWealth(*e) * 500.0f / n) < 1600.0f ? 1600.0f
+																	   : (gm_CalcPersonWealth(*e) * 500.0f / n)));
 	return r > x ? x : 0;
 }
 
@@ -608,12 +582,12 @@ int ai_LoadHistoricalDfn(Table* t)
 	void* f;
 	int i;
 
-	magic = HISTORICAL_MAGIC;
+	magic = 0x68466153;
 	f = vfs_Tfopen("/gamedata/ai/historical.dfn", "rb", vfs_RootDir);
 	if (f == 0) {
 		goto fail;
 	}
-	if (vfs_ReadData((char*) &magic, 4, 1, f) <= 0 || magic != HISTORICAL_MAGIC) {
+	if (vfs_ReadData((char*) &magic, 4, 1, f) <= 0 || magic != 0x68466153) {
 		goto fail_close;
 	}
 	if (vfs_ReadData((char*) &t->n_first, 4, 1, f) <= 0) {
@@ -849,33 +823,21 @@ void amt_SpawnHistoricalOfficeHolders(void)
 int amt_GetSpecialOfficeId(void)
 {
 	unsigned int h;
-	h = *(unsigned int*) SPECIAL_OFFICE_HOLDER;
+	h = *(unsigned int*) ((int) &amt_SelectedSpecialOfficeIdx);
 	if (h >= 3) {
 		return 0;
 	}
-	return *(int*) (SPECIAL_OFFICE_IDS + h * 4);
+	return *(int*) (((int) gm_SpecialOfficeIds) + h * 4);
 }
 
-#if defined(REBREW_GOLD)
-/* 0x006f0720 */
 /* ADDRESS: GOLD 0x004ad1b0 */
 /* ADDRESS: GOLDDE 0x004ad1b0 */
+/* ADDRESS: GOLDTL 0x004ad2d0 */
+/* ADDRESS: GOLDDETL 0x0049b610 */
 void amt_SetSpecialOfficeIndex(int value)
 {
 	amt_SelectedSpecialOfficeIdx = value;
 }
-
-#endif
-
-#if !defined(REBREW_GOLD)
-/* ADDRESS: GOLDTL 0x004ad2d0 */
-/* ADDRESS: GOLDDETL 0x0049b610 */
-void amt_SetSpecialOfficeIndex(int index)
-{
-	*(int*) SPECIAL_OFFICE_INDEX = index;
-}
-
-#endif
 /* ADDRESS: GOLDTL 0x004ad2e0 */
 /* ADDRESS: GOLDDETL 0x0049b620 */
 /* ADDRESS: GOLDDE 0x004ad1c0 */
@@ -904,9 +866,9 @@ void amt_NominateSpecialOfficeCandidates(void)
 	if (idx == 0) {
 		return;
 	}
-	requiredMask = *(int*) (idx * 4 + ADDR_664E18);
-	office_id = *(int*) (idx * 4 + ADDR_664E0C);
-	excludedMask = *(int*) (idx * 4 + ADDR_664E24);
+	requiredMask = *(int*) (idx * 4 + ((int) gm_SpecialOfficeIds + 0x8));
+	office_id = *(int*) (idx * 4 + ((int) gm_SpecialOfficeIds - 0x4));
+	excludedMask = *(int*) (idx * 4 + ((int) gm_OfficeCandidateIncludeMasks + 0x8));
 	idx--;
 	nomination_flag_mask = amt_SpecialOfficeFlagMasks[idx];
 	amt_SendSpecialOfficeSlot(idx);
@@ -916,7 +878,7 @@ void amt_NominateSpecialOfficeCandidates(void)
 	}
 	memset(hits, 0, sizeof(hits));
 	count = 0;
-	p = (char*) OFFICE_ENTITY_BASE + 2;
+	p = (char*) ((int) gm_EntitySlotTable) + 2;
 	do {
 		rec = (ENTITY_RECORD*) (p - 2);
 		if (!(excludedMask & *(int*) (p + 0x1ca)) && (requiredMask & *(int*) (p + 0x1ca)) &&
@@ -1022,17 +984,10 @@ void amt_VacateSpecialOffice(void)
 
 #if defined(REBREW_GOLD)
 #define amt_SelectedSpecialOfficeIdx g_6f0720
-#endif
-#if defined(REBREW_GOLD)
 #define gm_EntitySlotTable ((char*) g_770b80)
-#endif
-#if defined(REBREW_GOLD)
 #define gm_GameTime g_770ae0
-#endif
-#if !defined(REBREW_GOLD)
+#else
 #define gm_GameTime (*(int*) &gm_GameTime)
-#endif
-#if !defined(REBREW_GOLD)
 #define gm_GameTimeHour (*(int*) &gm_GameTimeHour)
 #endif
 /* ADDRESS: GOLDTL 0x004ad6a0 */
@@ -1129,20 +1084,13 @@ void amt_AssignSpecialOffices(void)
 end:
 	amt_SendSpecialOfficeSlot(-1);
 }
-#if !defined(REBREW_GOLD)
-#undef gm_GameTimeHour
-#endif
-#if !defined(REBREW_GOLD)
-#undef gm_GameTime
-#endif
 #if defined(REBREW_GOLD)
 #undef gm_GameTime
-#endif
-#if defined(REBREW_GOLD)
 #undef gm_EntitySlotTable
-#endif
-#if defined(REBREW_GOLD)
 #undef amt_SelectedSpecialOfficeIdx
+#else
+#undef gm_GameTimeHour
+#undef gm_GameTime
 #endif
 
 /* ADDRESS: GOLD 0x4ad7a0 */

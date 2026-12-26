@@ -29,55 +29,28 @@
 #include "Develop/Units/vfs/vfs.h"
 /* clang-format on */
 
-#define ADDR_14B5E84 ((int) &txt_TextEntries[TXT_TRADE_ROUTE_DEFAULT_NAME])
-#define ADDR_14B5E90 ((int) ((char*) &txt_TextEntries[TXT_TRADE_ROUTE_DEFAULT_NAME] + 0x0c))
-#define ADDR_14B5E94 ((int) ((char*) &txt_TextEntries[TXT_TRADE_ROUTE_DEFAULT_NAME] + 0x10))
-#define ADDR_14B5E98 ((int) ((char*) &txt_TextEntries[TXT_TRADE_ROUTE_DEFAULT_NAME] + 0x14))
-
 #if defined(REBREW_GOLDDETL)
 /* German twins GOLDDETL 0x4ad980: paired native operands (D18) */
 #define ADDR_102CBC8 ((int) d2_RadioGroups + 0x8)
-#endif
-
-#if !defined(REBREW_GOLDDETL)
+#else
 #define ADDR_102CBC8 ((int) d2_RadioGroupItems)
 #endif
-#define POINT_FORM_WINDOW d2_GetFormWindow
-#define POINT_VISIBILITY d2_SetFormControlsEnabled
-#define POINT_CLEAR_SLOT d2_ClearRoutePointSlot
-#define ROUTE_FORM "misc\\routing_choose_good_enhanced"
-#define POINT_CLEAR_GROUP d2_ResetRouteRadioGroup
 
 #if defined(REBREW_GOLD)
 #define POINT_FIELD(index, field, offset) (*(int*) ((char*) &d2_Controls[index] + (offset)))
 #define POINT_WIDTH(index) (*(unsigned short*) &d2_Controls[index].w)
-#endif
-
-#if !defined(REBREW_GOLD)
-#define POINT_FIELD(index, field, offset) (((D2_CONTROL_TL*) d2_Controls)[index].field)
-#define POINT_WIDTH(index) (((D2_CONTROL_TL*) d2_Controls)[index].width)
-#endif
-
-#if defined(REBREW_GOLD)
 #define ROUTE_NAME(entry) ((char*) &((D2_CONTROL_GOLD*) d2_Controls)[entry] + 0xbc)
 #define ROUTE_ENABLED(entry) (((D2_CONTROL_GOLD*) d2_Controls)[entry].value_04c)
 #define ROUTE_STYLE(entry) (((D2_CONTROL_GOLD*) d2_Controls)[entry].flags_1c0)
-#endif
-
-#if !defined(REBREW_GOLD)
+#define ROUTE_VALUE(entry) (((D2_CONTROL_GOLD*) d2_Controls)[entry].overlay_sprite_resource_id)
+#else
+#define POINT_FIELD(index, field, offset) (((D2_CONTROL_TL*) d2_Controls)[index].field)
+#define POINT_WIDTH(index) (((D2_CONTROL_TL*) d2_Controls)[index].width)
 #define ROUTE_FIELD(entry, tl_offset, gold_offset)                                                                     \
 	(*(int*) ((char*) &((D2_CONTROL_TL*) d2_Controls)[entry] + (tl_offset)))
 #define ROUTE_NAME(entry) ((char*) &((D2_CONTROL_TL*) d2_Controls)[entry] + 0xcc)
 #define ROUTE_ENABLED(entry) ROUTE_FIELD(entry, 0x5c, 0x4c)
 #define ROUTE_STYLE(entry) ROUTE_FIELD(entry, 0x1d0, 0x1c0)
-#endif
-#define LS_ROUTE_ALLOC_TAG "rt_load"
-
-#if defined(REBREW_GOLD)
-#define ROUTE_VALUE(entry) (((D2_CONTROL_GOLD*) d2_Controls)[entry].overlay_sprite_resource_id)
-#endif
-
-#if !defined(REBREW_GOLD)
 #define ROUTE_VALUE(entry) ROUTE_FIELD(entry, 0x1e4, 0x1d4)
 #endif
 
@@ -513,7 +486,7 @@ unsigned int d2_ShowRoutingChooseGoodDialog(void* buildingArg, int unused, unsig
 	(void) unused;
 	ret = default_good;
 	src = (unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(unsigned char) building->type.c];
-	default_good = (int) d2_LoadForm(0, 0, ROUTE_FORM);
+	default_good = (int) d2_LoadForm(0, 0, "misc\\routing_choose_good_enhanced");
 	d2_CenterDialogWindows(default_good);
 	d2_SetForm(default_good, 4);
 	d2_GetWindowListItem(default_good, 4, io_AppendText((char*) (0x7d)));
@@ -645,7 +618,7 @@ int d2_RunChooseRoutingGoodDialog(char* ctx, D2_ROUTE_NODE* list)
 			item++;
 		} while (--i);
 	}
-	menu = d2_LoadForm(0, 0, ROUTE_FORM);
+	menu = d2_LoadForm(0, 0, "misc\\routing_choose_good_enhanced");
 	d2_CenterDialogWindows(menu);
 	d2_SetForm(menu, 4);
 	active = d2_GetWindowListItem(menu, 4, io_AppendText((char*) (0x7d)));
@@ -922,12 +895,12 @@ void d2_EditRoutePointDialog(ROUTING_NODE* route_point, int* ui_context)
 	if (rec == 0 || tbl == 0) {
 		return;
 	}
-	POINT_VISIBILITY(ui_context[0], 0);
+	d2_SetFormControlsEnabled(ui_context[0], 0);
 	types = (char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) tbl];
 	h = d2_LoadForm(0, 0, "misc/routing_edit_point");
 	d2_CenterDialogWindows(h);
-	first = POINT_FORM_WINDOW(h, 2);
-	POINT_FORM_WINDOW(h, 1);
+	first = d2_GetFormWindow(h, 2);
+	d2_GetFormWindow(h, 1);
 	d2_SetForm(h, 1);
 	io_AppendText("$Z%2N3$A%1G", *(unsigned short*) (tbl + 0x27), tbl);
 	d2_SetForm(h, 3);
@@ -1057,7 +1030,7 @@ void d2_EditRoutePointDialog(ROUTING_NODE* route_point, int* ui_context)
 					}
 				}
 				if (selected_ware_id != 0) {
-					POINT_VISIBILITY(h, 0);
+					d2_SetFormControlsEnabled(h, 0);
 					if (kind == 1) {
 						n = *selected_ware_id;
 						if (*types == 0x0a) {
@@ -1074,15 +1047,15 @@ void d2_EditRoutePointDialog(ROUTING_NODE* route_point, int* ui_context)
 					else {
 						*selected_ware_id = d2_RunChooseRoutingGoodDialog(rec, (D2_ROUTE_NODE*) d2_ActiveRouteListHead);
 					}
-					POINT_VISIBILITY(h, 1);
+					d2_SetFormControlsEnabled(h, 1);
 					selected_ware_id = 0;
 				}
 				if (d2_CurrentElementId == selB) {
 					k = d2_FindRadioSlotByValue((int) route_point);
 					if (k != -1) {
-						POINT_CLEAR_SLOT(k);
+						d2_ClearRoutePointSlot(k);
 					}
-					POINT_CLEAR_GROUP();
+					d2_ResetRouteRadioGroup();
 					d2_BuildRadioGroupFromSlots();
 					if (route_point == d2_ActiveRouteListHead) {
 						d2_ActiveRouteListHead = route_point->next;
@@ -1090,11 +1063,11 @@ void d2_EditRoutePointDialog(ROUTING_NODE* route_point, int* ui_context)
 					m_UnlinkAndFreeNode((char*) route_point);
 					for (i = 0; i < 8; i++) {
 						if (d2_RadioSlots[i].id != -1) {
-							POINT_CLEAR_SLOT(i);
+							d2_ClearRoutePointSlot(i);
 						}
 					}
 					d2_RouteRadioSlotCount = 0;
-					POINT_CLEAR_GROUP();
+					d2_ResetRouteRadioGroup();
 					route_point = d2_ActiveRouteListHead;
 					while (route_point != 0) {
 						d2_AddRoutePointMarker(ui_context, rec, (void*) d2_ActiveRouteListHead, (void*) route_point);
@@ -1119,7 +1092,7 @@ void d2_EditRoutePointDialog(ROUTING_NODE* route_point, int* ui_context)
 		}
 	}
 	d2_DestroyForm(h);
-	POINT_VISIBILITY(ui_context[0], 1);
+	d2_SetFormControlsEnabled(ui_context[0], 1);
 }
 
 /* ADDRESS: GOLD 0x004bf080 */
@@ -1346,7 +1319,7 @@ void d2_RunTradeRouteEditor(char* obj)
 	}
 	d2_ActiveRouteListHead = rt_CloneRoutePoints(*(void**) (obj + 0x29));
 	memset(town + 0xc, 0, 0x50);
-	p = *(char**) ADDR_14B5E84;
+	p = *(char**) ((int) &txt_TextEntries[TXT_TRADE_ROUTE_DEFAULT_NAME]);
 	*(int*) (town + 0x10) = 0x400;
 	*(int*) (town + 0x1c) = 0;
 	*(int*) (town + 0x18) = 0x40000001;
@@ -1384,9 +1357,9 @@ void d2_RunTradeRouteEditor(char* obj)
 		}
 	}
 	d2_SetForm(*(int*) town, 2);
-	n = *(int*) ADDR_14B5E98;
-	j = *(int*) ADDR_14B5E94;
-	i = *(int*) ADDR_14B5E90;
+	n = *(int*) ((int) ((char*) &txt_TextEntries[TXT_TRADE_ROUTE_DEFAULT_NAME] + 0x14));
+	j = *(int*) ((int) ((char*) &txt_TextEntries[TXT_TRADE_ROUTE_DEFAULT_NAME] + 0x10));
+	i = *(int*) ((int) ((char*) &txt_TextEntries[TXT_TRADE_ROUTE_DEFAULT_NAME] + 0x0c));
 	d2_LayoutCenteredButtonRow(d2_CurrentWindowId, 5, forms, 3, i, j, n);
 	form0 = forms[0];
 	form1 = forms[1];
@@ -1737,7 +1710,7 @@ int ls_LoadRoutePoints(int streamHandle)
 	if (ls_ReadVfsDataChecked(&recordCount, 4, 1, fileHandle) == 0) {
 		return 0;
 	}
-	savedRouteRecords = m_alloc(recordCount * sizeof(LS_SAVED_ROUTE_POINT), LS_ROUTE_ALLOC_TAG);
+	savedRouteRecords = m_alloc(recordCount * sizeof(LS_SAVED_ROUTE_POINT), "rt_load");
 	for (recordIndex = 0; recordIndex < recordCount; recordIndex++) {
 		if (ls_ReadVfsDataChecked(&savedRouteRecords[recordIndex].owner_entity_id, 4, 1, fileHandle) == 0) {
 			return 0;

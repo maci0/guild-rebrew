@@ -25,25 +25,13 @@
 #include "Develop/Units/d3/client_scene_loader.h"
 #include "Develop/Units/d3/d3_gold_scene_lookup.h"
 
-#if defined(REBREW_GOLD)
-#undef d3_FindSceneObject
-#endif
 /* clang-format on */
-
-#define VA_40CAE0 ((int) WalkToDummy)
-#define VA_40D980 ((int) MoveCharacterCamera)
 
 #if defined(REBREW_GOLD)
 #define VA_40DAC0 ((int) am_RunBuergermeisterUpgrade)
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 #define VA_40DAC0 ((int) PreloadSitMesh)
 #endif
-#define VA_40D130 ((int) PlayCharacterAniScriptInt)
-#define VA_40CFB0 ((int) ch_RunAnimationScript)
-#define VA_40CFF0 ((int) PlayCharacterAniScript)
-#define VA_40CEE0 ((int) PlayCharacterAniSound)
 
 /* SIZE 0x4 */
 typedef struct {

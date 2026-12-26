@@ -1,43 +1,40 @@
 /* clang-format off */
-
-#if !defined(REBREW_GOLD)
-#include <stdlib.h>
-#endif
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/d3/d3_float_to_int.h"
 #include "Develop/Units/d3/d3_triangle_neighbors.h"
 #include "Develop/Units/d3/d3_fixed_math.h"
+#if !defined(REBREW_GOLD)
+#include <stdlib.h>
+#endif
 /* clang-format on */
+
+extern int d3_RasterLeftStepZ;
 
 #if defined(REBREW_GOLD)
 #define RASTERIZE_ROWS d3_RasterizeHeightRows
-#endif
-
-#if !defined(REBREW_GOLD)
-#define RASTERIZE_ROWS d3_RasterizeTriangleSpans
-#endif
-
-#if defined(REBREW_GOLD)
 #define CEIL16(v) ((int) ((unsigned int) (v) + 65535U) >> 16)
 #define NEXT_VERTEX_INDEX(i) (((int*) d3_TriangleVertexNeighbors)[(i) * 2])
 #define PREVIOUS_VERTEX_INDEX(i) (((int*) d3_TriangleVertexNeighbors)[(i) * 2 + 1])
-#define CEIL_FIXED_Y(v) ((int) ((unsigned int) (v) + 65535U) >> 16)
-#define STEP_X (d3_RasterLeftXStep)
-#define STEP_Z (d3_RasterLeftStepZ)
-#endif
-
-#if !defined(REBREW_GOLD)
-#define STEP_X d3_RasterLeftXStep
-#define STEP_Z d3_RasterLeftZStep
-#endif
-
-#if defined(REBREW_GOLD)
+#define STEP_Z d3_RasterLeftStepZ
 #define GRID (*(char**) &d3_RasterHeightGrid)
 #define HEIGHTS (*(unsigned char**) &d3_RasterRowOffset)
 #define RECORD_SIZE 0x1c
-#endif
 
-#if !defined(REBREW_GOLD)
+extern int d3_RasterGridRadius;
+extern int d3_RasterRowWidth;
+extern int d3_ShadowRasterColor;
+extern int dd_SurfacePitch;
+extern int dd_SurfacePitchPixels;
+extern unsigned char d3_ShadowRows8Bit;
+extern unsigned short* d3_RasterOutput16;
+extern void* dd_LockedPixels;
+void d3_RasterizeHeightRows(int rows, int stride, unsigned char flags, char capTop, int startY);
+void d3_SetupShadowLeftEdgeStep(int top, int bottom);
+void d3_SetupLeftEdgeStep(int topIdx, int botIdx);
+#else
+#define RASTERIZE_ROWS d3_RasterizeTriangleSpans
+#define STEP_Z d3_RasterLeftZStep
+
 typedef struct Cell0455e60 {
 	int kind;
 	char pad4[0x1c - 4];
@@ -48,14 +45,6 @@ typedef struct DiamondCell {
 	char pad[0x18];
 } DiamondCell;
 
-#endif
-
-#if defined(REBREW_GOLD)
-extern int d3_RasterGridRadius;
-void d3_RasterizeHeightRows(int rows, int stride, unsigned char flags, char capTop, int startY);
-#endif
-
-#if !defined(REBREW_GOLD)
 extern int g_1040620;
 extern int g_1040624;
 extern int g_1042580;
@@ -67,21 +56,6 @@ extern int g_1043290;
 extern int g_1043298;
 extern int g_10529c0;
 extern int g_10529cc;
-#endif
-
-#if defined(REBREW_GOLD)
-extern int d3_RasterRowWidth;
-extern int d3_ShadowRasterColor;
-extern int dd_SurfacePitch;
-extern int dd_SurfacePitchPixels;
-extern unsigned char d3_ShadowRows8Bit;
-extern unsigned short* d3_RasterOutput16;
-extern void* dd_LockedPixels;
-void d3_SetupShadowLeftEdgeStep(int top, int bottom);
-#endif
-extern int d3_RasterLeftStepZ;
-
-#if !defined(REBREW_GOLD)
 void d3_RasterizeHeightSpanAndMarkGrid(
 	int fixed,
 	int unused,
@@ -297,31 +271,6 @@ void d3_FillDiamondAreaIfHeight(
 		p++;
 		n--;
 	} while (n != 0);
-}
-
-#endif
-#if defined(REBREW_GOLD)
-/* ADDRESS: GOLD 0x00459e40 */
-/* ADDRESS: GOLDDE 0x00459e50 */
-void d3_SetupLeftEdgeStep(int topIdx, int botIdx)
-{
-	int dy;
-	int slope;
-	int prestep;
-
-	dy = d3_RasterVertexY[botIdx] - d3_RasterVertexY[topIdx];
-	if (dy < 0x10000) {
-		slope = 0x40000000 / dy;
-		STEP_X = imul14(d3_RasterVertexX[botIdx] - d3_RasterVertexX[topIdx], slope);
-		STEP_Z = imul14(d3_RasterVertexZ[botIdx] - d3_RasterVertexZ[topIdx], slope);
-	}
-	else {
-		STEP_X = idiv16(d3_RasterVertexX[botIdx] - d3_RasterVertexX[topIdx], dy);
-		STEP_Z = idiv16(d3_RasterVertexZ[botIdx] - d3_RasterVertexZ[topIdx], dy);
-	}
-	prestep = ((d3_RasterVertexY[topIdx] + 0xffff) & ~0xffff) - d3_RasterVertexY[topIdx];
-	d3_RasterLeftX = d3_RasterVertexX[topIdx] + imul16(prestep, STEP_X);
-	d3_RasterLeftZ = d3_RasterVertexZ[topIdx] + imul16(prestep, STEP_Z);
 }
 
 #endif
@@ -676,20 +625,19 @@ void d3_RasterizeShadowTriangle(char* face, unsigned char depth, int size)
 	d3_ShadowRows8Bit = uses_8bit_rows;
 	if (uses_8bit_rows) {
 		*(unsigned char**) &d3_RasterRowOffset =
-			*(unsigned char**) &dd_LockedPixels + CEIL_FIXED_Y(top_y_fixed) * *(int*) &dd_SurfacePitch;
+			*(unsigned char**) &dd_LockedPixels + CEIL16(top_y_fixed) * *(int*) &dd_SurfacePitch;
 		d3_ShadowRasterColor = 1;
 	}
 	else {
-		d3_RasterOutput16 =
-			*(unsigned short**) &dd_LockedPixels + CEIL_FIXED_Y(top_y_fixed) * *(int*) &dd_SurfacePitchPixels;
+		d3_RasterOutput16 = *(unsigned short**) &dd_LockedPixels + CEIL16(top_y_fixed) * *(int*) &dd_SurfacePitchPixels;
 		d3_ShadowRasterColor = 0xffff;
 	}
 	left_edge_ends_first = d3_RasterVertexY[left_bottom_vertex] < d3_RasterVertexY[right_bottom_vertex];
 	if (left_edge_ends_first) {
-		scanline_count = CEIL_FIXED_Y(d3_RasterVertexY[left_bottom_vertex]) - CEIL_FIXED_Y(top_y_fixed);
+		scanline_count = CEIL16(d3_RasterVertexY[left_bottom_vertex]) - CEIL16(top_y_fixed);
 	}
 	else {
-		scanline_count = CEIL_FIXED_Y(d3_RasterVertexY[right_bottom_vertex]) - CEIL_FIXED_Y(top_y_fixed);
+		scanline_count = CEIL16(d3_RasterVertexY[right_bottom_vertex]) - CEIL16(top_y_fixed);
 	}
 	d3_FillFlatTriangleRows(scanline_count);
 	if (d3_RasterVertexY[left_bottom_vertex] == d3_RasterVertexY[right_bottom_vertex]) {
@@ -697,14 +645,14 @@ void d3_RasterizeShadowTriangle(char* face, unsigned char depth, int size)
 	}
 	if (left_edge_ends_first) {
 		d3_SetupShadowLeftEdgeStep(left_bottom_vertex, right_bottom_vertex);
-		t1 = CEIL_FIXED_Y(d3_RasterVertexY[left_bottom_vertex]);
-		right_end_scanline = CEIL_FIXED_Y(d3_RasterVertexY[right_bottom_vertex]);
+		t1 = CEIL16(d3_RasterVertexY[left_bottom_vertex]);
+		right_end_scanline = CEIL16(d3_RasterVertexY[right_bottom_vertex]);
 		scanline_count = right_end_scanline - t1;
 	}
 	else {
 		d3_SetupRightEdgeStep(right_bottom_vertex, left_bottom_vertex);
-		right_end_scanline = CEIL_FIXED_Y(d3_RasterVertexY[right_bottom_vertex]);
-		t1 = CEIL_FIXED_Y(d3_RasterVertexY[left_bottom_vertex]);
+		right_end_scanline = CEIL16(d3_RasterVertexY[right_bottom_vertex]);
+		t1 = CEIL16(d3_RasterVertexY[left_bottom_vertex]);
 		scanline_count = t1 - right_end_scanline;
 	}
 	d3_FillFlatTriangleRows(scanline_count);
@@ -712,7 +660,8 @@ exit_func:;
 }
 
 #endif
-#if !defined(REBREW_GOLD)
+/* ADDRESS: GOLD 0x00459e40 */
+/* ADDRESS: GOLDDE 0x00459e50 */
 /* ADDRESS: GOLDTL 0x00456400 */
 /* ADDRESS: GOLDDETL 0x0044bbc0 */
 void d3_SetupLeftEdgeStep(int topIdx, int botIdx)
@@ -724,19 +673,17 @@ void d3_SetupLeftEdgeStep(int topIdx, int botIdx)
 	dy = d3_RasterVertexY[botIdx] - d3_RasterVertexY[topIdx];
 	if (dy < 0x10000) {
 		slope = 0x40000000 / dy;
-		STEP_X = imul14(d3_RasterVertexX[botIdx] - d3_RasterVertexX[topIdx], slope);
+		d3_RasterLeftXStep = imul14(d3_RasterVertexX[botIdx] - d3_RasterVertexX[topIdx], slope);
 		STEP_Z = imul14(d3_RasterVertexZ[botIdx] - d3_RasterVertexZ[topIdx], slope);
 	}
 	else {
-		STEP_X = idiv16(d3_RasterVertexX[botIdx] - d3_RasterVertexX[topIdx], dy);
+		d3_RasterLeftXStep = idiv16(d3_RasterVertexX[botIdx] - d3_RasterVertexX[topIdx], dy);
 		STEP_Z = idiv16(d3_RasterVertexZ[botIdx] - d3_RasterVertexZ[topIdx], dy);
 	}
 	prestep = ((d3_RasterVertexY[topIdx] + 0xffff) & ~0xffff) - d3_RasterVertexY[topIdx];
-	d3_RasterLeftX = d3_RasterVertexX[topIdx] + imul16(prestep, STEP_X);
+	d3_RasterLeftX = d3_RasterVertexX[topIdx] + imul16(prestep, d3_RasterLeftXStep);
 	d3_RasterLeftZ = d3_RasterVertexZ[topIdx] + imul16(prestep, STEP_Z);
 }
-
-#endif
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00459f80 */

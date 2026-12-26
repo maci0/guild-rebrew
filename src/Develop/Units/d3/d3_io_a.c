@@ -1,16 +1,11 @@
 /* clang-format off */
-
-#define d3_ParseTextBlock d3_ParseTextBlock_in_header
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <stdlib.h>
 #include "Develop/Units/vfs/vfs.h"
 #include <string.h>
-
 #include "Develop/Units/d3/client_scene_loader.h"
-
-#undef d3_ParseTextBlock
 /* clang-format on */
 
 /* SIZE 0xc */
@@ -111,12 +106,11 @@ int vfs_ReadDwordTL(void* stream, void* dst);
 #endif
 void d3_SetNodePosition(char*, float*);
 
-void* d3_ParseMatDone(void* stream, void* context);
+void* d3_ParseMatDone(void* parserContext, void* materialRecord);
 void d3_InitMeshFaces(void);
 void d3_ParseMeshFaceNormal(void);
 void d3_ParseObjectName(void);
 void d3_ParseHasShadow(void);
-void* d3_ParseMatDone(void* parserContext, void* materialRecord);
 void d3_ParseMatBaseMap(int unused, int* o);
 void d3_ParseMatBumpMap(int unused, int* o);
 void d3_ParseMatEnvMap(void* stream, D3_MAT_PARSER_CTX* ctx);
@@ -146,7 +140,6 @@ void d3_ParseSpaceType(int unused, char* out);
 
 #if defined(REBREW_GOLD)
 void d3_ParseMeshRecordByte(int unused, int obj);
-#define d3_ParseMatScrollX d3_ParseMeshRecordByte
 #endif
 D3_TEXT_TOKEN d3_TextMaterialTokens[16] = {
 	{"*INIT*", 0, 0},
@@ -158,7 +151,11 @@ D3_TEXT_TOKEN d3_TextMaterialTokens[16] = {
 	{"ALPHA_VALUE", (void*) d3_ParseMatAlphaValue, 0},
 	{"COLORKEYING", (void*) d3_ParseMatColorKeying, 0},
 	{"NO_MIPMAP", (void*) d3_ParseMatNoMipMap, 0},
+#if defined(REBREW_GOLD)
+	{"SCROLL_X", (void*) d3_ParseMeshRecordByte, 0},
+#else
 	{"SCROLL_X", (void*) d3_ParseMatScrollX, 0},
+#endif
 	{"SCROLL_Y", (void*) d3_ParseMatScrollY, 0},
 	{"U_TILE", (void*) d3_ParseMatUTile, 0},
 	{"V_TILE", (void*) d3_ParseMatVTile, 0},
@@ -275,8 +272,9 @@ int d3_LookupParserToken(char* name, Ent* tbl, int n)
 }
 
 /* ADDRESS: GOLDTL 0x0044cdb0 */
-void d3_ParseTextBlock(void* stream, Entry* tbl, int count, int user)
+void d3_ParseTextBlock(void* stream, void* tblArg, int count, int user)
 {
+	Entry* tbl = (Entry*) tblArg;
 	char line[0x100];
 	char tmp[0x100];
 	char* p;
@@ -473,10 +471,7 @@ void d3_ParseMeshRecordByte(int unused, int obj)
 	base = *(int*) (obj + 0x10);
 	*(unsigned char*) (base + idx * 224 + 0xc8) = v;
 }
-
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 void d3_ParseMatScrollX(int unused, char* ctx)
 {
 	char v;

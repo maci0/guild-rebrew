@@ -1,54 +1,21 @@
 /* clang-format off */
-
-#if defined(REBREW_GOLD)
-#define UpdateSceneLighting UpdateSceneLighting_in_header
-#endif
-
-#if !defined(REBREW_GOLD)
-#define flt_inv_32767 flt_inv_32767_in_header
-#endif
-
-#if !defined(REBREW_GOLD)
-#include "Develop/Units/d3/d3_object_view_tl.h"
-#endif
 #include <math.h>
-
+#include <stdlib.h>
 #if defined(REBREW_GOLD)
 #include <float.h>
 #include "Develop/Units/d3/d3_float_to_int.h"
-#endif
-#include <stdlib.h>
-
-#if !defined(REBREW_GOLD)
+#include "Develop/Units/d3/d3_camera.h"
+#else
+#include "Develop/Units/d3/d3_object_view_tl.h"
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
+#include "Develop/Units/d3/client_scene_loader.h"
 #endif
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/client_lighting.h"
-
-#if defined(REBREW_GOLD)
-#include "Develop/Units/d3/d3_camera.h"
-#endif
 #include "Develop/client_types.h"
-
-#if !defined(REBREW_GOLD)
-#include "Develop/Units/d3/client_scene_loader.h"
-#endif
-
-#if defined(REBREW_GOLD)
-#undef UpdateSceneLighting
-#endif
-
-#if !defined(REBREW_GOLD)
-#undef flt_inv_32767
-#endif
 /* clang-format on */
-
-#if defined(REBREW_GOLD)
-#define RANDOM_UNIT ((float) rand() * 0.000030518509447574615f)
-#define MAX(a, b) ((a) > (b) ? (a) : (b))
-#endif
 
 #if defined(REBREW_GOLD)
 typedef struct Item {
@@ -221,9 +188,22 @@ typedef struct D3_LIGHT_QUERY_d3_UpdateAnimatedObjectLighting {
 	unsigned char flag;
 } D3_LIGHT_QUERY_d3_UpdateAnimatedObjectLighting;
 
-#endif
-
-#if !defined(REBREW_GOLD)
+extern unsigned char g_633450;
+void d3_BuildViewMatrix(char* source, char* view, int flags, float* out);
+extern double dbl_0_0;
+void d3_TransformPointToRef(char*, char*, float*, float*);
+int d3_TraverseSceneObjects(int, int, int, int);
+void d3_RestoreItemStates(struct Context* context);
+void d3_ApplyLightFlicker();
+char* d3_SelectObjectLod(char* object);
+void d3_TransformDirectionToView(char* o, char* ref, D3_LIGHT_VEC3* v, D3_LIGHT_VEC3* out);
+char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (*callback)(char*, void*), void* context);
+void d3_TransformMorphNormalsToView(char* object, char* mesh, char* morph_frame);
+extern int g_633b0c;
+extern int g_633b08;
+extern int g_633b10;
+char d3_FreeObjectLightNodes(char* obj, int id);
+#else
 typedef struct D3_FLICKER_ANIM {
 	char pad0[0x24];
 	float peak;
@@ -245,14 +225,6 @@ typedef struct D3_FLICKER_OBJ {
 	D3_FLICKER_ANIM* anim;
 } D3_FLICKER_OBJ;
 
-#endif
-
-#if defined(REBREW_GOLD)
-typedef struct D3_FLOOR_GOLD D3_FLOOR_GOLD;
-
-#endif
-
-#if !defined(REBREW_GOLD)
 /* SIZE 0x44 */
 typedef struct {
 	float diffuse[4];
@@ -264,14 +236,10 @@ typedef struct {
 
 typedef int(__stdcall* Material450b20Fn)(D3D_DEVICE_VIEW*, Material*);
 
-#endif
-
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLDDETL)
 typedef int(__stdcall* Fn3)(void* self, int a, int b);
-
 #endif
 
-#if !defined(REBREW_GOLD)
 /* SIZE 0xc */
 typedef struct D3_LIGHT_SLOT {
 	int a;
@@ -345,42 +313,6 @@ typedef struct {
 
 typedef int(__stdcall* D3D8_SET_LIGHT_FN)(D3D_DEVICE_VIEW*, int, D3_D3DLIGHT8*);
 
-#endif
-
-#if defined(REBREW_GOLD)
-extern unsigned char g_633450;
-void d3_BuildViewMatrix(char* source, char* view, int flags, float* out);
-extern float d3_MorphLightRadius;
-extern double dbl_0_0;
-void d3_TransformPointToRef(char*, char*, float*, float*);
-int d3_TraverseSceneObjects(int, int, int, int);
-void d3_RestoreItemStates(struct Context* context);
-void d3_ApplyLightFlicker();
-char* d3_SelectObjectLod(char* object);
-#endif
-extern float d3_UnitAxisVectors[3];
-
-#if defined(REBREW_GOLD)
-void d3_TransformDirectionToView(char* o, char* ref, D3_LIGHT_VEC3* v, D3_LIGHT_VEC3* out);
-char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (*callback)(char*, void*), void* context);
-void d3_TransformMorphNormalsToView(char* object, char* mesh, char* morph_frame);
-#endif
-
-#if !defined(REBREW_GOLD)
-extern char* d3_SceneLightListHead;
-#endif
-
-#if defined(REBREW_GOLD)
-extern void d3_UpdateFloorLighting(D3_FLOOR_GOLD* self);
-extern int d3_SineTableReady;
-extern int g_633b0c;
-extern int g_633b08;
-extern int g_633b10;
-extern float d3_AcosFalloffLut[];
-#endif
-
-#if !defined(REBREW_GOLD)
-extern char* d3_DirectionalLightList;
 void d3_VisitSceneObjects(int scene, int node, int flags, void* callback, int context);
 void d3_TransformDirectionToRef(char* o, char* a, float* v, char* m);
 void d3_TransformPointToRef(char* o, char* a, char* v, char* m);
@@ -388,16 +320,12 @@ void __stdcall D3DXVec3TransformCoord(D3_D3DLIGHT_VEC3*, D3_D3DLIGHT_VEC3*, floa
 void __stdcall D3DXVec3TransformNormal(D3_D3DLIGHT_VEC3*, D3_D3DLIGHT_VEC3*, float*);
 #endif
 
-#if defined(REBREW_GOLD)
-char d3_FreeObjectLightNodes(char* obj, int id);
-void UpdateSceneLighting(byte mode);
-#endif
+extern float d3_UnitAxisVectors[3];
 
 #if defined(REBREW_GOLD)
 float d3_SceneFogDistance = 200.0f;
 #endif
 D3_VECTOR4 d3_SceneAmbientColor = {200.0f, 200.0f, 200.0f, 0.0f};
-
 #if !defined(REBREW_GOLD)
 D3_SCENE_VECTOR4 d3_DefaultMaterialDiffuse = {1.0f, 1.0f, 1.0f, 0.0f};
 D3_SCENE_VECTOR4 d3_LightAttenBase = {0.0f, 0.0f, 1.0f, 0.0f};
@@ -405,9 +333,7 @@ D3_SCENE_VECTOR4 d3_LightAttenScale = {0.0f, 0.0f, 1.0f, 0.0f};
 float d3_DirLightPowerScale = 3.921569e-06f;
 float d3_PointLightPowerScale = 0.039215688f;
 char d3_DynamicLightSortEnabled = 1;
-#endif
-
-#if defined(REBREW_GOLD)
+#else
 int d3_SineTableReady = 0;
 int LightingUpdateCount = 0;
 unsigned char d3_LightingUpdatePending = 0;
@@ -415,20 +341,14 @@ float d3_MorphLightRadius = 0;
 VECTOR3 d3_SceneLightingVec = {0};
 #endif
 int d3_SceneRenderLock = 0;
-
 #if defined(REBREW_GOLD)
 int d3_MaxLightingUpdateVerts = 512;
-#endif
-
-#if !defined(REBREW_GOLD)
-int d3_MaxLightingUpdateVerts = 0;
-#endif
-
-#if defined(REBREW_GOLD)
 int d3_MaxGeometryUpdateVerts = 128;
-#endif
-
-#if !defined(REBREW_GOLD)
+int d3_MirrorRenderFlags;
+float d3_AcosFalloffLut[1];
+float d3_FloorLightFalloffTable[1024];
+#else
+int d3_MaxLightingUpdateVerts = 0;
 int d3_MaxGeometryUpdateVerts = 0;
 char* d3_ShadowLightListHead = 0;
 char* d3_DirectionalLightList = 0;
@@ -442,15 +362,7 @@ int d3_LightBufferResetSlot = 0;
 int d3_MaxLightListCount = 0;
 int d3_LightSortCount = 0;
 void* d3_ActiveLights = 0;
-#endif
-
-#if defined(REBREW_GOLD)
-int d3_MirrorRenderFlags;
-float d3_AcosFalloffLut[1];
-#endif
 float d3_FloorLightFalloffTable[1024];
-
-#if !defined(REBREW_GOLD)
 char* d3_CulledObjectListHead;
 void* d3_LightSortList;
 #endif
@@ -538,17 +450,17 @@ void d3_ApplyLightFlicker(D3_FLICKER_LIGHT* light)
 	if (elapsed >= period) {
 		range = light->range;
 		for (i = 0; i < 7; i++) {
-			range = MAX(range, light->data->keys[i].range);
+			range = ((range) > (light->data->keys[i].range) ? (range) : (light->data->keys[i].range));
 		}
 		amount = light->data->flicker_amount * light->range;
 		amount /= range;
 		if (light->data->flicker_tick == 0) {
-			light->flicker_start = 2.0f * (amount * RANDOM_UNIT) - amount + 1.0f;
+			light->flicker_start = 2.0f * (amount * ((float) rand() * 0.000030518509447574615f)) - amount + 1.0f;
 		}
 		else {
 			light->flicker_start = light->flicker_target;
 		}
-		light->flicker_target = 2.0f * (amount * RANDOM_UNIT) - amount + 1.0f;
+		light->flicker_target = 2.0f * (amount * ((float) rand() * 0.000030518509447574615f)) - amount + 1.0f;
 		light->data->flicker_tick = tick;
 		elapsed = 0;
 	}
@@ -569,7 +481,8 @@ void d3_ApplyLightFlicker(D3_FLICKER_LIGHT* light)
 					red = color.channel.red * strength + vertex->color.channel.red;
 					green = color.channel.green * strength + vertex->color.channel.green;
 					blue = color.channel.blue * strength + vertex->color.channel.blue;
-					peak = MAX(MAX(red, green), blue);
+					peak =
+						(((red) > (green) ? (red) : (green)) > (blue) ? ((red) > (green) ? (red) : (green)) : (blue));
 					if (peak <= 255.0f) {
 						d3_FloatToInt(&shade, red);
 						vertex->color.channel.red = (unsigned char) shade;
@@ -1339,90 +1252,9 @@ void d3_UpdateAnimatedObjectLighting(char* object, char* morph_frame)
 	d3_SceneRenderLock--;
 }
 
-#endif
-
-#if !defined(REBREW_GOLD)
-static const float flt_inv_32767 = 3.051851e-5f;
-
-/* ADDRESS: GOLDTL 0x004508a0 */
-/* ADDRESS: GOLDDETL 0x004464c0 */
-void d3_UpdateLightFlicker(D3_FLICKER_OBJ* o)
-{
-	D3_FLICKER_ANIM* a;
-	float* p;
-	double m;
-	float s;
-	float f;
-	unsigned int t;
-	unsigned int period;
-	int now;
-	int i;
-
-	now = *(int*) &gm_GameTicks;
-	a = o->anim;
-	period = a->period;
-	t = now - a->start;
-	if (t >= period) {
-		m = o->base;
-		p = &a->peak;
-		for (i = 7; i != 0; i--) {
-			if (!(m > *p)) {
-				m = *p;
-			}
-			p += 14;
-		}
-		s = (o->base * a->scale / m);
-		if (a->start == 0) {
-			f = rand() * *&flt_inv_32767 * s;
-			o->prev = f + f - s + 1.0f;
-		}
-		else {
-			o->prev = o->next;
-		}
-		f = rand() * *&flt_inv_32767 * s;
-		o->next = f + f - s + 1.0f;
-		o->anim->start = now;
-		t = 0;
-	}
-	f = (float) t / (float) period;
-	o->anim->value = f * o->next + (1.0f - f) * o->prev;
-}
-
-/* ADDRESS: GOLDTL 0x004509c0 */
-/* ADDRESS: GOLDDETL 0x004465e0 */
-void d3_UpdateSceneLightFlickers(void)
-{
-	char* p;
-
-	for (p = d3_SceneLightListHead; p != 0 && d3_LightSortCount < d3_MaxLightListCount; p = *(char**) (p + 0x1f0)) {
-		if (*(int*) (p + 0x218) == 6) {
-			d3_UpdateLightFlicker(p);
-		}
-	}
-}
-
-#define d3_UpdateFloorLighting ((void (*)(int)) d3_UpdateFloorLighting)
-/* The TL build ignores the flag; Gold has native flag-dependent work. */
-/* ADDRESS: GOLDTL 0x00450a00 */
-/* ADDRESS: GOLDDETL 0x00446620 */
-void UpdateSceneLighting(unsigned char flag)
-{
-	d3_SceneRenderLock++;
-	if (d3_CurrentFloor != 0) {
-		d3_UpdateFloorLighting(d3_CurrentFloor);
-	}
-	d3_SceneRenderLock--;
-}
-#undef d3_UpdateFloorLighting
-
-#endif
-
-#if defined(REBREW_GOLD)
-#define d3_FreeObjectLightNodes ((char (*)(char*, void*)) d3_FreeObjectLightNodes)
-#define d3_UpdateObjectLighting ((void (*)(char*)) d3_UpdateObjectLighting)
 /* ADDRESS: GOLD 0x00453890 */
 /* ADDRESS: GOLDDE 0x004538a0 */
-void UpdateSceneLighting(byte mode)
+void UpdateSceneLighting(unsigned char mode)
 {
 	d3_SceneRenderLock = d3_SceneRenderLock + 1;
 	LightingUpdateCount = LightingUpdateCount + 1;
@@ -1437,19 +1269,23 @@ void UpdateSceneLighting(byte mode)
 		goto lDone;
 	}
 
-	d3_VisitSceneObjects((char*) d3_ActiveScene, (char*) 0, 2, d3_FreeObjectLightNodes, (void*) 0);
+	d3_VisitSceneObjects(
+		(char*) d3_ActiveScene,
+		(char*) 0,
+		2,
+		(char (*)(char*, void*)) d3_FreeObjectLightNodes,
+		(void*) 0
+	);
 	d3_LightingUpdatePending = 1;
 
 lDone:
 	if (d3_CurrentFloor != 0) {
-		d3_UpdateFloorLighting((D3_FLOOR_GOLD*) d3_CurrentFloor);
+		d3_UpdateFloorLighting((char*) d3_CurrentFloor);
 	}
 
 	d3_SceneRenderLock = d3_SceneRenderLock - 1;
 	return;
 }
-#undef d3_UpdateObjectLighting
-#undef d3_FreeObjectLightNodes
 
 /* ADDRESS: GOLD 0x00453910 */
 /* ADDRESS: GOLDDE 0x00453920 */
@@ -1481,10 +1317,78 @@ int d3_ResetGeometryScratchState(void)
 	LightingUpdateCount = zero;
 	return zero;
 }
+#else
+static const float d3_LightInv32767 = 3.051851e-5f;
 
-#endif
+/* ADDRESS: GOLDTL 0x004508a0 */
+/* ADDRESS: GOLDDETL 0x004464c0 */
+void d3_UpdateLightFlicker(D3_FLICKER_OBJ* o)
+{
+	D3_FLICKER_ANIM* a;
+	float* p;
+	double m;
+	float s;
+	float f;
+	unsigned int t;
+	unsigned int period;
+	int now;
+	int i;
 
-#if !defined(REBREW_GOLD)
+	now = *(int*) &gm_GameTicks;
+	a = o->anim;
+	period = a->period;
+	t = now - a->start;
+	if (t >= period) {
+		m = o->base;
+		p = &a->peak;
+		for (i = 7; i != 0; i--) {
+			if (!(m > *p)) {
+				m = *p;
+			}
+			p += 14;
+		}
+		s = (o->base * a->scale / m);
+		if (a->start == 0) {
+			f = rand() * *&d3_LightInv32767 * s;
+			o->prev = f + f - s + 1.0f;
+		}
+		else {
+			o->prev = o->next;
+		}
+		f = rand() * *&d3_LightInv32767 * s;
+		o->next = f + f - s + 1.0f;
+		o->anim->start = now;
+		t = 0;
+	}
+	f = (float) t / (float) period;
+	o->anim->value = f * o->next + (1.0f - f) * o->prev;
+}
+
+/* ADDRESS: GOLDTL 0x004509c0 */
+/* ADDRESS: GOLDDETL 0x004465e0 */
+void d3_UpdateSceneLightFlickers(void)
+{
+	char* p;
+
+	for (p = d3_SceneLightListHead; p != 0 && d3_LightSortCount < d3_MaxLightListCount; p = *(char**) (p + 0x1f0)) {
+		if (*(int*) (p + 0x218) == 6) {
+			d3_UpdateLightFlicker(p);
+		}
+	}
+}
+
+/* The TL build ignores the flag; Gold has native flag-dependent work. */
+/* ADDRESS: GOLDTL 0x00450a00 */
+/* ADDRESS: GOLDDETL 0x00446620 */
+void UpdateSceneLighting(unsigned char flag)
+{
+	d3_SceneRenderLock++;
+	if (d3_CurrentFloor != 0) {
+		((void (*)(int)) d3_UpdateFloorLighting)(d3_CurrentFloor);
+	}
+	d3_SceneRenderLock--;
+}
+
 /* ADDRESS: GOLDTL 0x00450a30 */
 /* ADDRESS: GOLDDETL 0x00446650 */
 void d3_InitLightBuffers(int nlist, int nactive)
@@ -1551,9 +1455,7 @@ void d3_SetScaledMaterial(float scale, float* v, unsigned int color, char tint)
 	);
 }
 
-#endif
-
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x00450c70 */
 void d3_DisableAllLights(void)
 {
@@ -1565,10 +1467,8 @@ void d3_DisableAllLights(void)
 		*(int*) (((char*) d3_ActiveLights) + i * 0xc + 4) = 0;
 	}
 }
-
 #endif
 
-#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDDETL 0x00446890 */
 void d3_CollectSceneRenderLists(int ctx, unsigned char mask)
 {

@@ -815,8 +815,8 @@ void d2_ShowBlutracheDialog(char* participant)
 	d3_EndCameraAndUiMode();
 }
 
-#if defined(REBREW_GOLD)
 #define d2_CheckActionBlocker ((int (*)(void*, int)) d2_CheckActionBlocker)
+#if defined(REBREW_GOLD)
 #define main_RunFrameLoop ((int (*)(void*, unsigned int)) main_RunFrameLoop)
 /* ADDRESS: GOLD 0x005d96f0 */
 /* ADDRESS: GOLDDE 0x005d95a0 */
@@ -910,12 +910,7 @@ void d2_RunEhrerbietungDialog(char* entity)
 	d3_EndCameraAndUiMode();
 }
 #undef main_RunFrameLoop
-#undef d2_CheckActionBlocker
-
-#endif
-
-#if !defined(REBREW_GOLD)
-#define d2_CheckActionBlocker ((int (*)(void*, int)) d2_CheckActionBlocker)
+#else
 /* ADDRESS: GOLDTL 0x005e6360 */
 /* ADDRESS: GOLDDETL 0x005c7620 */
 void d2_RunEhrerbietungDialog(char* entity)

@@ -25,10 +25,6 @@
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 /* clang-format on */
 
-#define CONTROLS ((D2_GUI_CONTROL*) d2_Controls)
-#define WINDOW_WIDTH(n) (((WINDOW_BOUNDS*) ((char*) d2_Windows + (n) * D2_WINDOW_SIZE))->width)
-#define D2_LAEHMUNG_PICKER_TITLE ((int) txt_TextEntries[16428])
-
 /* The start of a d2_Windows record. */
 typedef struct {
 	int value_00;
@@ -193,12 +189,10 @@ void d2_ShowModalMessageBox(int, int);
 
 #if !defined(REBREW_GOLD)
 extern char d2_Windows[];
-#endif
-extern pos14_7f4c00 gm_GameTime;
-
-#if defined(REBREW_GOLD)
+#else
 extern int gm_GameTimeHour;
 #endif
+extern pos14_7f4c00 gm_GameTime;
 int gm_CalcPersonWealth(unsigned short);
 int d2_LoadForm(int, int, char*);
 void d2_SetOverlayAnimation(int, int);
@@ -247,12 +241,6 @@ int he_HasNoActiveAssassinAction(void* entry)
 	return match == 0;
 }
 
-#if defined(REBREW_GOLD)
-#define d2_Windows (*(char (*)[1]) d2_Windows)
-#endif
-#if !defined(REBREW_GOLD)
-#define gm_GameTimeHour (*(int*) &gm_GameTimeHour)
-#endif
 /* ADDRESS: GOLD 0x005812e0 */
 /* ADDRESS: GOLDDE 0x00581020 */
 /* ADDRESS: GOLDDETL 0x0056f5f0 */
@@ -287,8 +275,14 @@ void d2_ShowCabinetSpyDialog(char* building)
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm(dlg, 2);
 	i = d2_ShowTxt(0, 3, txt_TextEntries[0x4020], d2_CurrentWindowId);
-	CONTROLS[i].value_06c = 1;
-	CONTROLS[i].width = WINDOW_WIDTH(d2_CurrentWindowId);
+	((D2_GUI_CONTROL*) d2_Controls)[i].value_06c = 1;
+#if defined(REBREW_GOLD)
+	((D2_GUI_CONTROL*) d2_Controls)[i].width =
+		(((WINDOW_BOUNDS*) ((char*) (*(char (*)[1]) d2_Windows) + (d2_CurrentWindowId) *D2_WINDOW_SIZE))->width);
+#else
+	((D2_GUI_CONTROL*) d2_Controls)[i].width =
+		(((WINDOW_BOUNDS*) ((char*) d2_Windows + (d2_CurrentWindowId) *D2_WINDOW_SIZE))->width);
+#endif
 	d2_SetElementFont(i, 0x54);
 	lst = d2_AddWindowValueGauge(0x57, 0x14, 0xc8, 0, 0x64, 0x7b, 2, d2_CurrentWindowId);
 	d2_SetElementValue(lst, 0, 2, 0, 1);
@@ -345,7 +339,11 @@ void d2_ShowCabinetSpyDialog(char* building)
 					m.owner = ((ENTITY_RECORD_d2_ShowCabinetSpyDialog*)
 								   gm_EntitySlotTable)[*(unsigned short*) (building + 0x27)]
 								  .entity_id;
+#if defined(REBREW_GOLD)
 					m.when_b = gm_GameTimeHour;
+#else
+					m.when_b = (*(int*) &gm_GameTimeHour);
+#endif
 					target = *(int*) (building + 1);
 					m.when_a = *(int*) &gm_GameTime;
 					m.when_d = (*(unsigned short*) &gm_GameTimeTailWord);
@@ -381,19 +379,7 @@ void d2_ShowCabinetSpyDialog(char* building)
 	d2_DestroyForm(dlg);
 	d3_EndCameraAndUiMode();
 }
-#if !defined(REBREW_GOLD)
-#undef gm_GameTimeHour
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_Windows
-#endif
 
-#if defined(REBREW_GOLD)
-#define d2_Windows (*(char (*)[1]) d2_Windows)
-#endif
-#if !defined(REBREW_GOLD)
-#define gm_GameTimeHour (*(int*) &gm_GameTimeHour)
-#endif
 static void d2_ShowCabinetSpyDialog_2(char* building)
 {
 	int count;
@@ -440,8 +426,14 @@ static void d2_ShowCabinetSpyDialog_2(char* building)
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm(dlg, 2);
 	i = d2_ShowTxt(0, 3, txt_TextEntries[0x4010], d2_CurrentWindowId);
-	CONTROLS[i].value_06c = 1;
-	CONTROLS[i].width = WINDOW_WIDTH(d2_CurrentWindowId);
+	((D2_GUI_CONTROL*) d2_Controls)[i].value_06c = 1;
+#if defined(REBREW_GOLD)
+	((D2_GUI_CONTROL*) d2_Controls)[i].width =
+		(((WINDOW_BOUNDS*) ((char*) (*(char (*)[1]) d2_Windows) + (d2_CurrentWindowId) *D2_WINDOW_SIZE))->width);
+#else
+	((D2_GUI_CONTROL*) d2_Controls)[i].width =
+		(((WINDOW_BOUNDS*) ((char*) d2_Windows + (d2_CurrentWindowId) *D2_WINDOW_SIZE))->width);
+#endif
 	d2_SetElementFont(i, 0x54);
 	lst = d2_AddWindowValueGauge(0x57, 0x14, 0xc8, 0, 0x64, 0x7b, 2, d2_CurrentWindowId);
 	d2_SetElementValue(lst, 0, 2, 0, 1);
@@ -505,7 +497,11 @@ static void d2_ShowCabinetSpyDialog_2(char* building)
 								  .entity_id;
 					target = *(int*) (building + 1);
 					m.when_a = *(int*) &gm_GameTime;
+#if defined(REBREW_GOLD)
 					m.when_b = gm_GameTimeHour;
+#else
+					m.when_b = (*(int*) &gm_GameTimeHour);
+#endif
 					m.when_c = gm_GameTimeSliceDword;
 					m.when_d = (*(unsigned short*) &gm_GameTimeTailWord);
 					m.target = target;
@@ -548,12 +544,6 @@ static void d2_ShowCabinetSpyDialog_2(char* building)
 	d2_DestroyForm(dlg);
 	d3_EndCameraAndUiMode();
 }
-#if !defined(REBREW_GOLD)
-#undef gm_GameTimeHour
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_Windows
-#endif
 
 /* ADDRESS: GOLDTL 0x00589d00 */
 /* ADDRESS: GOLDDETL 0x0056f9c0 */
@@ -718,8 +708,8 @@ void d2_RunBeweiseFaelschenDialog(FORGE_BUILDING* building)
 	d3_EndCameraAndUiMode();
 }
 
-#if defined(REBREW_GOLD)
 #define d3snd_PlaySoundEffect ((int (*)(int, int, char*, int)) d3snd_PlaySoundEffect)
+#if defined(REBREW_GOLD)
 /* Builds the stock-trade dialog for the selected building, pumps the dialog
  * message loop and hands the scene back to the shared frame function. */
 /* ADDRESS: GOLD 0x00581c10 */
@@ -844,12 +834,7 @@ void d2_RunSpyCabinetDialog(int building)
 	d2_DestroyForm(dlg);
 	d3_EndCameraAndUiMode();
 }
-#undef d3snd_PlaySoundEffect
-
-#endif
-
-#if !defined(REBREW_GOLD)
-#define d3snd_PlaySoundEffect ((int (*)(int, int, char*, int)) d3snd_PlaySoundEffect)
+#else
 /* Builds the stock-trade dialog for the selected building, pumps the dialog
  * message loop and hands the scene back to the shared frame function. */
 /* ADDRESS: GOLDTL 0x0058a250 */
@@ -977,12 +962,8 @@ void d2_RunSpyCabinetDialog(int building)
 	d2_DestroyForm(dlg);
 	d3_EndCameraAndUiMode();
 }
+#endif
 #undef d3snd_PlaySoundEffect
-
-#endif
-#if defined(REBREW_GOLD)
-#define gm_GameTimeHour (*(unsigned short*) &gm_GameTimeHour)
-#endif
 /* ADDRESS: GOLDTL 0x0058a6b0 */
 /* ADDRESS: GOLDDETL 0x00570370 */
 /* ADDRESS: GOLDDE 0x00581db0 */
@@ -1014,7 +995,7 @@ void d2_RunSchleichendeLaehmungDialog(int gebaeudeArg)
 	query.kind = 1;
 	query.mask = 0x400;
 	query.mode = 6;
-	sel = d2_OpenTargetPicker(&query.kind, (void*) D2_LAEHMUNG_PICKER_TITLE, 0, 0);
+	sel = d2_OpenTargetPicker(&query.kind, (void*) ((int) txt_TextEntries[16428]), 0, 0);
 	if (he_HasNoActiveAction0x9b(sel) == 0) {
 		io_FormatTextBuffer(text, 0x4030, ((ENTITY_SLOT*) sel)->entity_index.u16);
 		d2_ShowModalMessageBox(text, 0);
@@ -1119,9 +1100,6 @@ void d2_RunSchleichendeLaehmungDialog(int gebaeudeArg)
 	d2_DestroyForm(dlg);
 	d3_EndCameraAndUiMode();
 }
-#if defined(REBREW_GOLD)
-#undef gm_GameTimeHour
-#endif
 
 /* ADDRESS: GOLDDETL 0x00570790 */
 /* ADDRESS: GOLDDE 0x005821d0 */

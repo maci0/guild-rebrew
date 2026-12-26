@@ -42,7 +42,7 @@ int d3e_EventHandlerResolver = (int) d3_GetEventNoneHandler;
 void vfs_WriteInt(int, int);
 void vfs_WriteCString(int, char*);
 #ifdef REBREW_GOLD
-int vfs_ReadDword(void* stream, void* dst);
+#define vfs_ReadDwordTL vfs_ReadDword
 #else
 int vfs_ReadDwordTL(void* stream, void* dst);
 #endif
@@ -223,11 +223,7 @@ void d3_ReadObjectEvents(void* r, char* o)
 	int i;
 	int id;
 
-#ifdef REBREW_GOLD
-	vfs_ReadDword(r, &n);
-#else
 	vfs_ReadDwordTL(r, &n);
-#endif
 	for (i = 0; i < n; i++) {
 		vfs_ReadCString(r, name);
 		id = d3_FindSceneEventId(name);
@@ -250,11 +246,7 @@ void d3e_ReadSceneEvents(void* r)
 	int i;
 	int id;
 
-#ifdef REBREW_GOLD
-	vfs_ReadDword(r, &n);
-#else
 	vfs_ReadDwordTL(r, &n);
-#endif
 	for (i = 0; i < n; i++) {
 		vfs_ReadCString(r, name);
 		id = d3_FindSceneEventId(name);

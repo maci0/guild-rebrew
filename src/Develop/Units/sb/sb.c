@@ -21,11 +21,6 @@
 #include "Develop/client_types.h"
 /* clang-format on */
 
-#define SB_UNUSED_FALLBACK ((char*) sb_UnusedVoice)
-#define SB_LOG_BUF sb_LogBuffer
-#define STR_UNLOAD_BEFORE "Unloading Samplebank %s ... MemUsed before unloading %d bytes."
-#define STR_UNLOAD_AFTER "Finished unloading Samplebank %s ... MemUsed after unloading %d bytes."
-
 typedef SOUND_VOICE VOICE_FADE_STATE;
 
 typedef SOUND_VOICE Voice;
@@ -36,26 +31,16 @@ extern char* sb_DummyVoice_sample;
 extern char sb_VoicePoolBase[];
 int msx_AllocateSampleHandle(int h, char* slot);
 
-#if !defined(REBREW_GOLD)
-extern void msx_SetSampleVolume(int sampleHandle, int volume);
-#endif
 Voice* sb_AllocVoice(void);
-
-#if !defined(REBREW_GOLD)
-void msx_SetSamplePan(int sample_handle, int value);
-void msx_SetSampleLoopCount(int sample_handle, int value);
-#endif
 extern char sb_UnusedVoice[64];
-
-#if !defined(REBREW_GOLD)
-void msx_InitSample(int sample_handle);
-#endif
 
 #if defined(REBREW_GOLD)
 void msx_StartSamplePlayback(int sampleHandle);
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
+extern void msx_SetSampleVolume(int sampleHandle, int volume);
+void msx_SetSamplePan(int sample_handle, int value);
+void msx_SetSampleLoopCount(int sample_handle, int value);
+void msx_InitSample(int sample_handle);
 void msx_StartSample(int sampleHandle);
 #endif
 
@@ -318,16 +303,7 @@ void sb_UpdateVoices(void)
 	}
 }
 #if defined(REBREW_GOLD)
-#undef msx_SetSampleVolume
-#endif
-
-#if defined(REBREW_GOLD)
-#define msx_SetSampleVolume ((void (*)(int, int)) msx_SetSampleVolume)
-#endif
-#if defined(REBREW_GOLD)
 #define msx_SetSamplePan ((void (*)(int, int)) msx_SetSamplePan)
-#endif
-#if defined(REBREW_GOLD)
 #define msx_SetSampleLoopCount ((void (*)(int, int)) msx_SetSampleLoopCount)
 #endif
 /* ADDRESS: GOLDDETL 0x0041f320 */
@@ -361,11 +337,7 @@ Voice* sb_PrepareVoice(int bank_address, int sample_name_address)
 }
 #if defined(REBREW_GOLD)
 #undef msx_SetSampleLoopCount
-#endif
-#if defined(REBREW_GOLD)
 #undef msx_SetSamplePan
-#endif
-#if defined(REBREW_GOLD)
 #undef msx_SetSampleVolume
 #endif
 
@@ -572,7 +544,7 @@ char* sb_FindOldestUnusedSample(void)
 	sample_bank = (SB_SAMPLE_BANK*) sb_BankListHead;
 	selected_sample_slot = 0;
 	if (sb_WaveDriver == 0) {
-		return SB_UNUSED_FALLBACK;
+		return ((char*) sb_UnusedVoice);
 	}
 	while (sample_bank != 0) {
 		slot_index = 0;
@@ -887,9 +859,7 @@ int sb_LoadEntry(char* sample_bank, SB_BANK_SAMPLE_SLOT* sample_slot)
 	return result;
 }
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 /* ADDRESS: GOLDTL 0x00422ad0 */
 /* ADDRESS: GOLDDETL 0x0041f950 */
 int sb_LoadEntry(char* sample_bank, SB_BANK_SAMPLE_SLOT* sample_slot)
@@ -1191,7 +1161,7 @@ found:
 		sb_BankListHead = (char*) bank->next_bank;
 	}
 	release.file_path = ((SB_SAMPLE_BANK*) bank_to_release)->file_path;
-	sprintf(SB_LOG_BUF, STR_UNLOAD_BEFORE, release.file_path, MemUsed);
+	sprintf(sb_LogBuffer, "Unloading Samplebank %s ... MemUsed before unloading %d bytes.", release.file_path, MemUsed);
 	release.sample_index = 0;
 	if (bank->sample_count > 0) {
 		do {
@@ -1222,7 +1192,12 @@ found:
 		} while (release.sample_index < bank->sample_count);
 	}
 	MemUsed -= (int) sizeof(SB_SAMPLE_BANK) + bank->sample_count * (int) sizeof(SB_BANK_SAMPLE_SLOT);
-	sprintf(SB_LOG_BUF, STR_UNLOAD_AFTER, release.file_path, MemUsed);
+	sprintf(
+		sb_LogBuffer,
+		"Finished unloading Samplebank %s ... MemUsed after unloading %d bytes.",
+		release.file_path,
+		MemUsed
+	);
 	m_FreeTracked((int) bank);
 done:
 	return result;
@@ -1433,8 +1408,6 @@ Voice* sb_PlayPrioritizedVoice(
 
 #if defined(REBREW_GOLD)
 #define msx_StartSample msx_StartSamplePlayback
-#endif
-#if defined(REBREW_GOLD)
 #define msx_StartSamplePlayback ((int (*)(int)) msx_StartSamplePlayback)
 #endif
 /* Inferred name: configures and starts an allocated voice. */
@@ -1541,8 +1514,6 @@ int sb_StartVoice(int* voice, int fadeIn, int loopLimit)
 }
 #if defined(REBREW_GOLD)
 #undef msx_StartSamplePlayback
-#endif
-#if defined(REBREW_GOLD)
 #undef msx_StartSample
 #endif
 
@@ -1595,9 +1566,6 @@ int sb_SetVoicePan(int* voice, int pan)
 }
 #if !defined(REBREW_GOLD)
 #undef msx_SetSamplePan
-#endif
-
-#if !defined(REBREW_GOLD)
 #define msx_SetSampleVolume ((int (*)(int, int)) msx_SetSampleVolume)
 #endif
 /* ADDRESS: GOLDDETL 0x00420620 */

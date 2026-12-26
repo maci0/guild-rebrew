@@ -68,9 +68,7 @@
 			d3d_LogResultError("D:\\develop\\Units\\d3\\d3_d3d.c", (line), (char*) (expression));                      \
 	} while (0)
 #define TEX_VTBL(t) (*(int**) (t))
-#endif
 
-#if defined(REBREW_GOLD)
 /* Same 16-byte GUID view as d3_ParseGuid.c. */
 typedef struct {
 	unsigned long d1;
@@ -117,9 +115,7 @@ typedef int(__stdcall* D3D_STATE_METHOD)(void*, int, int);
 
 typedef int(__stdcall* D3D_BLEND_METHOD)(void*, unsigned int, unsigned int);
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 struct D3D_DEV_CTX;
 
 struct D3D_DEV_CTX_VTBL {
@@ -182,9 +178,7 @@ extern int __stdcall dd_EnumDevicesCallback(
 );
 char d3_ParseGuid(const char*, Guid*);
 int io_ReadRegistryString(HKEY, const char*, char*);
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 float* __stdcall D3DXMatrixPerspectiveFovLH(float*, float, float, float, float);
 void __stdcall D3DXFilterTexture(void*, int, int, int);
 extern unsigned long d3_LastReleaseRefCount;
@@ -235,9 +229,7 @@ float d3d_ViewportNearClip = -1.0f;
 float d3d_ViewportFarClip = -1.0f;
 /* Set while a scene writes depth; blending then turns depth writes off. */
 unsigned char d3d_BlendDisablesZWrite = 1;
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 /* Viewport and projection last sent to the device. */
 float d3_CachedViewportWidth = -1.0f;
 float d3_CachedViewportHeight = -1.0f;
@@ -273,9 +265,7 @@ unsigned char d3d_ColorKeyEnabled = 0;
 unsigned char d3d_AlternateBlend = 0;
 unsigned char d3d_OptionsCached = 0;
 unsigned char d3d_HasMultitexture = 0;
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 /* Render state last sent to the device. */
 char d3_RenderAmbientOnly = 0;
 unsigned char d3_AdditiveBlendActive = 0;
@@ -294,9 +284,7 @@ D3D_RENDER_OPTIONS d3d_AppliedOptions;
 DD_DEVICE d3d_UsedCard;
 D3D_TEX_FORMATS d3d_UsedTexFormat;
 D3D_TL_VERTEX d3d_PrecacheBuffer[3];
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 float d3_CachedMaterialAlpha;
 int d3_CachedMaterialColor;
 char d3_D3DViewport[sizeof(struct D3D_VIEWPORT8)];
@@ -3248,9 +3236,7 @@ void d3d_SetBlendAndAlphaState(unsigned char blend, unsigned char additive, unsi
 	}
 }
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 #pragma optimize("y", off)
 /* ADDRESS: GOLDTL 0x00436aa0 */
 /* ADDRESS: GOLDDETL 0x0042ffc0 */
@@ -3426,7 +3412,7 @@ char d3_GetDefaultRenderResult(void)
 	return 1;
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLDDETL)
 #pragma optimize("g", off)
 #ifdef NOASM
 /* ADDRESS: GOLDTL 0x00436fc0 */

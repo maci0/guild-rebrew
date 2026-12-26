@@ -10,6 +10,7 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/game_timestamp.h"
 #include "Develop/client_types.h"
 /* clang-format on */
 
@@ -137,7 +138,6 @@ struct level {
 int he_RegisterHandler(int, void*, void*);
 void he_UpdateEvent09e(Node* o);
 void he_UpdateEvent0a3(char* a);
-extern pos14_7f4c00 gm_GameTime;
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 void he_FreeAction(char*);
 void gm_AddTime(pos14_7f4c00*, int, int, int);

@@ -1,19 +1,13 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-
+#include <string.h>
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 #include "Develop/Units/Error/error.h"
-#endif
-#include <string.h>
-
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
 #include "Develop/Units/d3/d3_object.h"
-#endif
 /* clang-format on */
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 typedef struct CH_ACTOR_VALIDATE_SUB {
 	char pad_000[0x68];
 	void* f068;
@@ -31,12 +25,6 @@ typedef struct VAL_OBJ {
 	void* f080;
 } CH_ACTOR_VALIDATE_OBJ;
 
-#endif
-
-extern char* err_TraceStackBase;
-extern char* err_TraceStackEnd;
-
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 void d3_VisitSceneObjects(int scene, int node, int flags, int callback, int context);
 #endif
 

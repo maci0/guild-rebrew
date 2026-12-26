@@ -22,15 +22,10 @@
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/client_data.h"
+#include "Develop/DieGildeAddOn/game/gold_client_globals.h"
 #undef gm_LawEntries
 /* clang-format on */
-
-/* The state field of the first crime record. */
-#define CRIME_STATE_FIELD ((int) cm_CrimeRecords + 0x25)
-#define EVIDENCE_KIND_FIELD ((int) cm_CrimeRecords + 0x1c)
-#define EVIDENCE_ENTITY_FIELD ((int) cm_CrimeRecords + 0x16)
-
-#define EVIDENCE_END ((int) &cm_CrimeEvidenceLinks + 0x4004)
 
 typedef int (*GM_LAW_CHECK)(int actor, int kind, int* out);
 
@@ -225,8 +220,6 @@ extern char str_empty[];
 void he_PostEntityMessage(int, int, void*, int, int, void*);
 #endif
 extern unsigned char g_85a0a2[];
-extern char gm_SlotTableKindView[];
-extern unsigned short gm_GameTimeHour;
 int gm_RandomMod(int);
 void gm_AddTime(GAME_TIMESTAMP*, int, int, int);
 void cm_SendCopyEntityData(char*);
@@ -235,7 +228,6 @@ void cm_AppendPacketFieldDelta(int, int, int, void*);
 void cm_RequestChangeAttribute(void);
 int srv_GetEntityOfficeSlot(unsigned char*, void*, void*);
 int amt_SendOfficeCommand(unsigned char, int, int, int, int);
-extern unsigned char gm_PlayerCount;
 extern unsigned short* gm_QueryEntities(int, int, ...);
 extern void cm_RequestChangeBits(int, int, int, int, int);
 extern void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
@@ -243,6 +235,10 @@ extern void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, cha
 void gm_AdvanceTitle(unsigned int);
 int gm_FormatLawName(void* buf, int a2);
 char str_Hm_das_ist_doch_nicht_verboten[] = "Hm, das ist doch nicht verboten";
+#if !defined(REBREW_SERVER)
+const int gm_TitleWealthThresholds[10] =
+	{0, 160000, 320000, 640000, 1600000, 3200000, 6400000, 8000000, 16000000, 32000000};
+#endif
 
 /* ADDRESS: GOLDTL 0x0068ff68 */
 /* ADDRESS: GOLDDETL 0x0063a4e8 */
@@ -1340,7 +1336,6 @@ int gm_CountStraftatenForEntity(int a)
 	return n;
 }
 
-#define cm_CrimeRecords (*(Rec2d_9a3800(*)[512]) cm_CrimeRecords)
 /* ADDRESS: GOLD 0x004f39e0 */
 /* ADDRESS: GOLDTL 0x004f5dd0 */
 /* ADDRESS: GOLDDETL 0x004e1bb0 */
@@ -1352,7 +1347,7 @@ int gm_SumStraftatSeverity(int entityId)
 	int cursor;
 
 	sum = 0;
-	for (cursor = CRIME_STATE_FIELD; cursor < CRIME_STATE_FIELD + 0x5a00; cursor += 0x2d) {
+	for (cursor = ((int) cm_CrimeRecords + 0x25); cursor < ((int) cm_CrimeRecords + 0x25) + 0x5a00; cursor += 0x2d) {
 		if (*(int*) (cursor - 0xf) == entityId && *(int*) cursor == 1) {
 			gm_GetLawEntry(*(unsigned char*) (cursor - 9), &buf);
 			sum += buf.severity;
@@ -1360,7 +1355,6 @@ int gm_SumStraftatSeverity(int entityId)
 	}
 	return sum;
 }
-#undef cm_CrimeRecords
 
 /* ADDRESS: GOLDDETL 0x004e1c00 */
 /* ADDRESS: GOLDDE 0x004f3a30 */
@@ -1746,7 +1740,6 @@ int CountMatchingStraftatEntries(int entity_id, int player_slot)
 	return count;
 }
 
-#define cm_CrimeEvidenceLinks (*(Pair_99f800(*)[0x800]) cm_CrimeEvidenceLinks)
 /* ADDRESS: GOLD 0x004f41b0 */
 /* ADDRESS: GOLDDE 0x004f41b0 */
 /* ADDRESS: GOLDTL 0x004f65a0 */
@@ -1799,7 +1792,7 @@ void* gm_FindMostWantedCrimeTarget(ENTITY_SLOT* actor, int cap, int* out, int* o
 				goto next;
 			}
 			rec += 8;
-		} while ((int) rec < EVIDENCE_END);
+		} while ((int) rec < ((int) &cm_CrimeEvidenceLinks + 0x4004));
 		list[n++] = (unsigned char*) ((char*) cm_CrimeRecords + off);
 		for (k = 0; k < group_limit; k++) {
 			if (k >= 0x300) {
@@ -1845,7 +1838,6 @@ void* gm_FindMostWantedCrimeTarget(ENTITY_SLOT* actor, int cap, int* out, int* o
 	}
 	return 0;
 }
-#undef cm_CrimeEvidenceLinks
 /* ADDRESS: GOLD 0x004f4350 */
 /* ADDRESS: GOLDTL 0x004f6740 */
 /* ADDRESS: GOLDDETL 0x004e2520 */
@@ -2288,7 +2280,6 @@ void gm_UpdateAllTitles(void)
 	}
 }
 
-#define cm_CrimeRecords (*(Rec2d_9a3800(*)[512]) cm_CrimeRecords)
 /* ADDRESS: GOLD 0x004f4d30 */
 /* ADDRESS: GOLDTL 0x004f7120 */
 /* ADDRESS: GOLDDETL 0x004e2f00 */
@@ -2306,10 +2297,10 @@ int gm_GetStraftatEvidenceOffer(int id, short* referenceId, int* outAmount, shor
 	if (id != -1) {
 		idx = FindStraftatIndexById(id);
 		if (idx != -1) {
-			if (gm_GetLawEntry(*(unsigned char*) (EVIDENCE_KIND_FIELD + idx * 0x2d), &rec) != 0) {
+			if (gm_GetLawEntry(*(unsigned char*) (((int) cm_CrimeRecords + 0x1c) + idx * 0x2d), &rec) != 0) {
 				sum = rec.severity;
 				if (sum != 0) {
-					o = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) (EVIDENCE_ENTITY_FIELD + idx * 0x2d));
+					o = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) (((int) cm_CrimeRecords + 0x16) + idx * 0x2d));
 					if (o != 0) {
 						*outEntityId = o->entity_index.s16;
 						extra = amt_GetEffectiveRoleLevel(o->entity_index.u16, 1);
@@ -2332,4 +2323,3 @@ int gm_GetStraftatEvidenceOffer(int id, short* referenceId, int* outAmount, shor
 _sr_done:
 	return _sr_ret;
 }
-#undef cm_CrimeRecords

@@ -27,6 +27,9 @@
 #include "Develop/Units/d3/d3_gold_scene_visit.h"
 #include "Develop/Units/d3/d3_object_anim.h"
 #include "Develop/DieGildeAddOn/game/ch_walk_path.h"
+#ifndef REBREW_SERVER
+#include "Develop/DieGildeAddOn/game/ch_script.h"
+#endif
 /* clang-format on */
 
 char ch_AnimationPath[256] = "x:\\gfx\\engine\\animations\\character";
@@ -305,9 +308,6 @@ __declspec(naked) void ch_EnsureCharacterMeshes(char* character)
 #endif
 
 /* --- ch_SetPosition.c --- */
-#ifndef REBREW_SERVER
-#include "Develop/DieGildeAddOn/game/ch_script.h"
-#endif
 void d3_SetNodePosition(void* obj, void* pos);
 
 int d3_GetContextIndex(void* obj);
@@ -321,14 +321,21 @@ D3_OBJECT* d3_CreateSceneModelObject(D3_OBJECT*, float*, float*, char*);
 void d3_InvalidateSubTreeFlags(char*, int);
 void ch_PreloadCharacterMotions(char*, int, ...);
 
-#ifdef REBREW_GOLD
+#if defined(REBREW_GOLD)
 #define ch_UNIVERSE_STRIDE 0x3e0
+#define CH_WALK_MODEL_FIELD 0x200
+#define CH_SCENE_OFF 0x208
+#define TAKE_SOURCE_MODEL_NAME 0x104
+#define CH_UPDATE_FLAG_OFF 0x96d
+#define ANIMATION_BLOCK_OFFSET 0x84
 #else
-#undef ch_UNIVERSE_STRIDE
 #define ch_UNIVERSE_STRIDE 0x3dc
+#define CH_WALK_MODEL_FIELD 0x204
+#define CH_SCENE_OFF 0x20c
+#define TAKE_SOURCE_MODEL_NAME 0x40c
+#define CH_UPDATE_FLAG_OFF 0x163d
+#define ANIMATION_BLOCK_OFFSET 0x390
 #endif
-
-#undef ch_UNIVERSE_STRIDE
 /* ADDRESS: GOLDDETL 0x00402360 */
 /* ADDRESS: GOLDDE 0x004025c0 */
 void ch_SetPosition(char* obj, float* pos, int flag)
@@ -402,11 +409,6 @@ int ch_CountOccupiedQueueSlots(void)
 
 /* --- ch_CountCharacters.c --- */
 extern char d3_Universes[];
-#ifdef REBREW_GOLD
-#define UNIVERSE_SIZE 0x3e0
-#else
-#define UNIVERSE_SIZE 0x3dc
-#endif
 
 /* ADDRESS: GOLDTL 0x00402ba0 */
 /* ADDRESS: GOLDDETL 0x00402430 */
@@ -424,7 +426,7 @@ int ch_CountCharacters(int contextIndexArg, int includeTypeOne)
 		e = *p;
 		if (e != 0) {
 			if (contextIndexArg == -1 ||
-				*(int*) ((char*) e + 0x88) == (int) (d3_Universes + contextIndexArg * UNIVERSE_SIZE)) {
+				*(int*) ((char*) e + 0x88) == (int) (d3_Universes + contextIndexArg * ch_UNIVERSE_STRIDE)) {
 				if (includeTypeOne != 0 || *(int*) (*(int*) ((char*) e + 0x34) + 0x218) != 1) {
 					count++;
 				}
@@ -657,21 +659,9 @@ void ch_UpdateCharacterObjectPositions(void)
 }
 
 /* --- ch_UpdatePendingPositions.c --- */
-#ifndef REBREW_SERVER
-#include "Develop/DieGildeAddOn/game/ch_script.h"
-#endif
 
 void ch_EnsureCharacterMeshes(char*);
 
-#ifdef REBREW_GOLD
-#undef ch_UNIVERSE_STRIDE
-#define ch_UNIVERSE_STRIDE 0x3e0
-#else
-#undef ch_UNIVERSE_STRIDE
-#define ch_UNIVERSE_STRIDE 0x3dc
-#endif
-
-#undef ch_UNIVERSE_STRIDE
 /* ADDRESS: GOLDDETL 0x00402570 */
 /* ADDRESS: GOLDDE 0x00402800 */
 void ch_UpdatePendingPositions(void)
@@ -1069,22 +1059,12 @@ void ch_Updatelowpoly(char* character)
 	}
 }
 #else
-#ifndef REBREW_SERVER
-#include "Develop/DieGildeAddOn/game/ch_script.h"
-#endif
-#include "Develop/DieGildeAddOn/game/ch_ground.h"
-#include "Develop/DieGildeAddOn/game/ch_motion.h"
-#include "Develop/Units/d3/d3_object.h"
 
 void ch_EnsureCharacterMeshes(char*);
 char* ch_CreateQueuedAction(char*, void (*)(), unsigned char, int, ...);
 void evt_LogScriptError(char*, int, const char*);
 
-#include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/Units/d3/client_scene_transform.h"
 void d3_GetFloorHeight(char*, float*, int, int*, int*, float*);
-#include "Develop/Units/d3/d3_animation.h"
-#include "Develop/Units/d3/d3_camera.h"
 
 void vfs_ToSlashes(char*);
 
@@ -1092,21 +1072,6 @@ D3_OBJECT* d3_CreateSceneModelObject(D3_OBJECT*, float*, float*, char*);
 void d3_InvalidateSubTreeFlags(char*, int);
 void ch_PreloadCharacterMotions(char*, int, ...);
 
-#include "Develop/DieGildeAddOn/game/ch_queue.h"
-#include "Develop/Units/Error/error_message.h"
-#include "Develop/Units/d3/client_scene_loader.h"
-
-#include <stdarg.h>
-
-#ifdef REBREW_GOLD
-#undef ch_UNIVERSE_STRIDE
-#define ch_UNIVERSE_STRIDE 0x3e0
-#else
-#undef ch_UNIVERSE_STRIDE
-#define ch_UNIVERSE_STRIDE 0x3dc
-#endif
-
-#undef ch_UNIVERSE_STRIDE
 /* ADDRESS: GOLDTL 0x004033e0 */
 /* ADDRESS: GOLDDETL 0x00402910 */
 void ch_Updatelowpoly(char* obj)
@@ -1260,21 +1225,9 @@ int ch_LeaveLowPolyUnchanged(void)
 #endif
 
 /* --- ch_CreateMesh.c --- */
-#ifndef REBREW_SERVER
-#include "Develop/DieGildeAddOn/game/ch_script.h"
-#endif
 
 extern char str_empty[];
 
-#ifdef REBREW_GOLD
-#undef ch_UNIVERSE_STRIDE
-#define ch_UNIVERSE_STRIDE 0x3e0
-#else
-#undef ch_UNIVERSE_STRIDE
-#define ch_UNIVERSE_STRIDE 0x3dc
-#endif
-
-#undef ch_UNIVERSE_STRIDE
 /* ADDRESS: GOLD 0x00403070 */
 /* ADDRESS: GOLDTL 0x00403880 */
 /* ADDRESS: GOLDDETL 0x00402db0 */
@@ -1388,19 +1341,7 @@ char* ch_CreateAtPosition(char* resource, float* position)
 }
 
 /* --- ch_MoveCharacter2Universe.c --- */
-#ifndef REBREW_SERVER
-#include "Develop/DieGildeAddOn/game/ch_script.h"
-#endif
 
-#ifdef REBREW_GOLD
-#undef ch_UNIVERSE_STRIDE
-#define ch_UNIVERSE_STRIDE 0x3e0
-#else
-#undef ch_UNIVERSE_STRIDE
-#define ch_UNIVERSE_STRIDE 0x3dc
-#endif
-
-#undef ch_UNIVERSE_STRIDE
 /* ADDRESS: GOLDDETL 0x004030f0 */
 /* ADDRESS: GOLDDE 0x004033c0 */
 int ch_MoveCharacter2Universe(char* obj, void* universe)
@@ -1520,19 +1461,7 @@ void ch_FreeAuxData(char* p)
 }
 
 /* --- ch_UpdateAttachedModelPosition.c --- */
-#ifndef REBREW_SERVER
-#include "Develop/DieGildeAddOn/game/ch_script.h"
-#endif
 
-#ifdef REBREW_GOLD
-#undef ch_UNIVERSE_STRIDE
-#define ch_UNIVERSE_STRIDE 0x3e0
-#else
-#undef ch_UNIVERSE_STRIDE
-#define ch_UNIVERSE_STRIDE 0x3dc
-#endif
-
-#undef ch_UNIVERSE_STRIDE
 /* ADDRESS: GOLDDETL 0x00403350 */
 /* ADDRESS: GOLDDE 0x00403620 */
 void ch_UpdateAttachedModelPosition(char* obj, unsigned char force)
@@ -2131,11 +2060,6 @@ void ch_PreloadModelMotions(char* model, int n, ...)
 
 /* --- ch_AttachAni.c --- */
 
-#if defined(REBREW_GOLD)
-/* Gold4045f9 calls the scene-context helper;40460e loads this frame. */
-#define d3_GetContextIndex(object) d3_GetContextIndex((char*) (object))
-#endif
-
 /* ADDRESS: GOLDTL 0x00404dc0 */
 /* ADDRESS: GOLDDETL 0x004041d0 */
 /* ADDRESS: GOLDDE 0x004044a0 */
@@ -2185,7 +2109,6 @@ char* ch_AttachAni(char* obj, char* name, unsigned char force)
 	obj[0x85] = -1;
 	return anim;
 }
-#undef d3_GetContextIndex
 
 /* --- ch_FinishAnimation.c --- */
 
@@ -2262,21 +2185,8 @@ fail:
 }
 
 /* --- character.c --- */
-#ifndef REBREW_SERVER
-#include "Develop/DieGildeAddOn/game/ch_script.h"
-#endif
 
 #ifndef REBREW_SERVER
-#include "Develop/DieGildeAddOn/game/ch_queue.h"
-#include "Develop/Units/Error/error_message.h"
-
-#ifdef REBREW_GOLD
-#undef ch_UNIVERSE_STRIDE
-#define ch_UNIVERSE_STRIDE 0x3e0
-#else
-#undef ch_UNIVERSE_STRIDE
-#define ch_UNIVERSE_STRIDE 0x3dc
-#endif
 
 /* ADDRESS: GOLDDETL 0x00404490 */
 /* ADDRESS: GOLDDE 0x00404760 */
@@ -2332,8 +2242,6 @@ clear:
 	memset(task, 0, 0x194);
 	return 1;
 }
-
-#include "Develop/Units/m_alloc/m_alloc.h"
 
 /* ADDRESS: GOLDDETL 0x00404540 */
 /* ADDRESS: GOLDDE 0x00404810 */
@@ -2497,9 +2405,6 @@ char* ch_InsertAction(char* object, char* position, int kind, ...)
 	return (char*) action;
 }
 
-#include "Develop/DieGildeAddOn/game/ch_action.h"
-#include "Develop/Units/d3/client_scene_loader.h"
-
 /* Drops an object onto the ground of its map cell; returns the cell type. */
 /* ADDRESS: GOLDDETL 0x004047b0 */
 /* ADDRESS: GOLDDE 0x00404a80 */
@@ -2572,7 +2477,6 @@ int ch_ExecuteAction(char* e)
 	return 1;
 }
 
-#undef ch_UNIVERSE_STRIDE
 #endif
 
 /* --- ch_animation_camera.c --- */
@@ -3023,14 +2927,6 @@ int ch_FindNearbyCharacters(char* self, char** out, float range)
 /* --- ch_Update.c --- */
 char* ch_CreateAction(char* e, int kind, ...);
 
-#if defined(REBREW_GOLD)
-#define CH_UPDATE_FLAG_OFF 0x96d
-#define CH_UPDATE_SCENE_OFF 0x208
-#else
-#define CH_UPDATE_FLAG_OFF 0x163d
-#define CH_UPDATE_SCENE_OFF 0x20c
-#endif
-
 /* ADDRESS: GOLDDETL 0x00405050 */
 /* ADDRESS: GOLDDE 0x00405310 */
 int ch_Update(void)
@@ -3128,7 +3024,7 @@ int ch_Update(void)
 				}
 			}
 		}
-		if (*p != 0 && *(int*) (*p + 0x88) != *(int*) (*(char**) (*p + 0x34) + CH_UPDATE_SCENE_OFF)) {
+		if (*p != 0 && *(int*) (*p + 0x88) != *(int*) (*(char**) (*p + 0x34) + CH_SCENE_OFF)) {
 			ReportMessage("ch_Update(): invalid c->universe!");
 		}
 	}
@@ -3306,11 +3202,6 @@ char* ch_NewAnimationAction(int actor, char* s, int param, float speed)
 
 /* --- ch_RunAnimationEvent.c --- */
 /* Inferred version selector; original animation-block offsets differ. */
-#if defined(REBREW_GOLD)
-#define ANIMATION_BLOCK_OFFSET 0x84
-#else
-#define ANIMATION_BLOCK_OFFSET 0x390
-#endif
 
 /* SIZE 0x76 */
 struct anim_406410 {
@@ -3504,8 +3395,6 @@ void d3_TransformPoint(char*, char*, float*);
 /* Native405bb0..405bbd select the 992-byte Gold scene record. */
 #define GATE_SCENE_MAP(room) (((char**) tp_ch_PathGrid)[(room) * 248])
 char* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchName);
-#undef d3_GetContextIndex
-#define d3_GetContextIndex(object) d3_GetContextIndex((char*) (object))
 #else
 #define GATE_SCENE_MAP(room) (((struct room_4066d0*) tp_ch_PathGrid)[room].map)
 #endif
@@ -3560,7 +3449,6 @@ void UsingGate(char* ev)
 	ch_InsertAction(obj, next, 0x38, 1);
 	ch_RemoveQueueEntry(ev);
 }
-#undef d3_GetContextIndex
 
 /* --- ch_UseGate.c --- */
 
@@ -3635,14 +3523,6 @@ void ch_TakingObject(char* ev)
 
 /* --- ch_QueueTakeObject.c --- */
 
-#if defined(REBREW_GOLD)
-/* Native Gold loads the source model name at104; TL uses40c. */
-#define TAKE_SOURCE_MODEL_NAME 0x104
-#else
-#undef TAKE_SOURCE_MODEL_NAME
-#define TAKE_SOURCE_MODEL_NAME 0x40c
-#endif
-
 /* ADDRESS: GOLDDETL 0x00405bb0 */
 /* ADDRESS: GOLDDE 0x00405e70 */
 int ch_QueueTakeObject(char* e, const char* name, char* src, int param)
@@ -3683,15 +3563,6 @@ int ch_QueueTakeObject(char* e, const char* name, char* src, int param)
 }
 
 /* --- ch_QueueTakeObjectLeft.c --- */
-
-#if defined(REBREW_GOLD)
-/* Native Gold loads the source model name at104; TL uses40c. */
-#undef TAKE_SOURCE_MODEL_NAME
-#define TAKE_SOURCE_MODEL_NAME 0x104
-#else
-#undef TAKE_SOURCE_MODEL_NAME
-#define TAKE_SOURCE_MODEL_NAME 0x40c
-#endif
 
 /* ADDRESS: GOLDDETL 0x00405c50 */
 /* ADDRESS: GOLDDE 0x00405f10 */
@@ -4010,15 +3881,6 @@ void ReportMessage(const char* msg);
 char* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchName);
 char SelectTextureSet(void* obj, void* ctx, unsigned char a, char b);
 
-#define MOVE_DEFAULT_NAME ((void*) "dummy_EINGANG")
-
-#ifdef REBREW_GOLD
-#undef ch_UNIVERSE_STRIDE
-#define ch_UNIVERSE_STRIDE 0x3e0
-#else
-#undef ch_UNIVERSE_STRIDE
-#define ch_UNIVERSE_STRIDE 0x3dc
-#endif
 /* ADDRESS: GOLDTL 0x00407390 */
 /* ADDRESS: GOLDDETL 0x00406530 */
 /* ADDRESS: GOLDDE 0x004067f0 */
@@ -4102,9 +3964,9 @@ void ch_Move2Universe(char* handlung_rec)
 			}
 			else {
 				*(int*) entrance_name = *(int*) "dummy_EINGANG";
-				*(int*) (entrance_name + 4) = *(int*) ((char*) MOVE_DEFAULT_NAME + 4);
-				*(int*) (entrance_name + 8) = *(int*) ((char*) MOVE_DEFAULT_NAME + 8);
-				*(short*) (entrance_name + 12) = *(short*) ((char*) MOVE_DEFAULT_NAME + 12);
+				*(int*) (entrance_name + 4) = *(int*) ((char*) ((void*) "dummy_EINGANG") + 4);
+				*(int*) (entrance_name + 8) = *(int*) ((char*) ((void*) "dummy_EINGANG") + 8);
+				*(short*) (entrance_name + 12) = *(short*) ((char*) ((void*) "dummy_EINGANG") + 12);
 			}
 			entrance_object = d3_FindSceneObject(0, 0x100, 0, entrance_name);
 			if (entrance_object != 0 || (entrance_object = d3_FindSceneObject(0, 0x100, 0, "dummy_EINGANG")) != 0 ||
@@ -4701,15 +4563,6 @@ void ch_CopyMapBounds(Vec3i* dst, Vec3i* src)
 
 /* --- ch_ReplanBlockedPath.c --- */
 
-#if defined(REBREW_GOLD)
-#define SCENE_STRIDE 0x3e0
-#else
-#define SCENE_STRIDE 0x3dc
-#endif
-
-#define BLOCKED_CELL 0xd
-#define TAIL_POINTS 1024
-
 typedef struct {
 	unsigned char x;
 	unsigned char y;
@@ -5000,7 +4853,7 @@ int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers)
 	int tail_count;
 	int count;
 	OCCUPIED_CELL cells[32];
-	PATH_POINT tail[TAIL_POINTS];
+	PATH_POINT tail[1024];
 
 	walk = self->walk;
 	scene = d3_GetContextIndex(self->universe);
@@ -5013,7 +4866,7 @@ int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers)
 	radius = min(10, radius);
 	position = walk->position;
 	/* NOLINTNEXTLINE(bugprone-branch-clone): both arms are in the native code. */
-	if (*(int*) (d3_ActiveScene + scene * SCENE_STRIDE + 0xac)) {
+	if (*(int*) (d3_ActiveScene + scene * ch_UNIVERSE_STRIDE + 0xac)) {
 		((GRID*) ch_PathGridMap)->cell_size = 60.0f;
 	}
 	else {
@@ -5146,7 +4999,7 @@ int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers)
 						x = other_walk->points[k].x;
 						y = other_walk->points[k].y;
 						if (k == other_walk->count - 1) {
-							ch_MarkGridDiamond(x, y, scene, BLOCKED_CELL, reach);
+							ch_MarkGridDiamond(x, y, scene, 0xd, reach);
 						}
 						else {
 							ch_MarkGridDiamond(x, y, scene, 1, reach);
@@ -5173,12 +5026,12 @@ int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers)
 							ch_MarkGridDiamond(x, y, scene, 0, reach);
 						}
 						else {
-							ch_MarkGridDiamond(x, y, scene, BLOCKED_CELL, reach);
+							ch_MarkGridDiamond(x, y, scene, 0xd, reach);
 						}
 					}
 					if (((WALKER*) blockers[i])->linked &&
 						d3sm_3D2SuperMap((float*) map, (*((WALKER*) blockers[i])->linked)->position, &x, &y, &height)) {
-						ch_MarkGridDiamond(x, y, scene, BLOCKED_CELL, radius * 2);
+						ch_MarkGridDiamond(x, y, scene, 0xd, radius * 2);
 					}
 				}
 			}
@@ -5221,7 +5074,7 @@ int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers)
 				y = free_y;
 				ch_WalkPathState.cells = (unsigned char*) ch_WalkPathCells;
 				ch_WalkPathState.max = 0x200;
-				if (map->cells[map->size * goal_y + goal_x].type == BLOCKED_CELL) {
+				if (map->cells[map->size * goal_y + goal_x].type == 0xd) {
 					if (self->universe == d3_Universes || d3_CurrentFloor) {
 						blocked = 5;
 					}
@@ -5507,8 +5360,6 @@ int ch_StartTurn90Animation(char* owner, float angle)
 #endif
 
 /* --- ch_BuildWalkPath.c --- */
-
-#define VA_6B5C38 ((int) ch_WalkPathWorldOffset)
 
 /* Path start offset vector, VA_6B5C38..0x6b5c44. */
 float ch_WalkPathWorldOffset[3];
@@ -6104,8 +5955,6 @@ Lafter:
 
 /* --- ch_WalkOnPathRotation.c --- */
 
-extern int sprintf(char* buf, const char* fmt, ...);
-
 void d3_SetObjectEulerRotation(int object, int x, int y, int z);
 
 /* ADDRESS: GOLDTL 0x0040a200 */
@@ -6256,12 +6105,6 @@ void ch_WalkOnPathRotation(char* obj)
 /* ADDRESS: GOLDDE 0x004097d0 */
 void ch_WalkOnPath(char* obj)
 {
-#if defined(REBREW_GOLD)
-#define CH_WALK_MODEL_FIELD 0x200
-#else
-#undef CH_WALK_MODEL_FIELD
-#define CH_WALK_MODEL_FIELD 0x204
-#endif
 	char buf[256];
 	char* inst;
 	char* anim;
@@ -6426,26 +6269,12 @@ void ch_WalkOnPath(char* obj)
 		}
 		*(float*) (anim + 0x60) = ((*(float*) (inst + 0x1a0) * *(float*) (inst + 0x1a4)) * speed) * 2.5f;
 	}
-#undef CH_WALK_MODEL_FIELD
-#if defined(REBREW_GOLD)
-#undef ch_UpdateTime
-#undef d3_CurrentContextIndex
-#undef ch_GameWalkSpeedScale
-#endif
 }
 char ch_SceneDebugSwitch;
 
 /* --- ch_WalkOnPath58.c --- */
 
-extern float d3_ComputeYawToTarget(char*, float*);
-
-#if defined(REBREW_GOLD)
-#undef CH_WALK_MODEL_FIELD
-#define CH_WALK_MODEL_FIELD 0x200
-#else
-#undef CH_WALK_MODEL_FIELD
-#define CH_WALK_MODEL_FIELD 0x204
-#endif
+float d3_ComputeYawToTarget(char*, float*);
 
 /* ADDRESS: GOLDTL 0x0040aa00 */
 /* ADDRESS: GOLD 0x00409bd0 */
@@ -6915,11 +6744,6 @@ void ch_WalkOnPath58(char* obj)
 /* ADDRESS: GOLDDE 0x0040a900 */
 char* ch_QueueWalkToDummy(char* owner, char* target_object)
 {
-#if defined(REBREW_GOLD)
-#define CH_WALK_DUMMY_SCENE 0x208
-#else
-#define CH_WALK_DUMMY_SCENE 0x20c
-#endif
 	char* walk_action;
 	char* supermap;
 	float world_position[4];
@@ -6929,18 +6753,13 @@ char* ch_QueueWalkToDummy(char* owner, char* target_object)
 
 	walk_action = 0;
 	d3_TransformPoint(target_object, target_object + 0x4c, world_position);
-	supermap = *(char**) (*(char**) (target_object + CH_WALK_DUMMY_SCENE) + 0xb0);
+	supermap = *(char**) (*(char**) (target_object + CH_SCENE_OFF) + 0xb0);
 	if (supermap == 0) {
-		supermap = (char*) d3sm_GetSceneSuperMap(*(char**) (target_object + CH_WALK_DUMMY_SCENE));
+		supermap = (char*) d3sm_GetSceneSuperMap(*(char**) (target_object + CH_SCENE_OFF));
 	}
 	if (d3sm_3D2SuperMap((float*) supermap, world_position, &grid_x, &grid_y, (float*) &c)) {
-		walk_action = ch_CreateAction(
-			owner,
-			0x2d,
-			grid_x,
-			grid_y,
-			d3_GetContextIndex(*(char**) (target_object + CH_WALK_DUMMY_SCENE))
-		);
+		walk_action =
+			ch_CreateAction(owner, 0x2d, grid_x, grid_y, d3_GetContextIndex(*(char**) (target_object + CH_SCENE_OFF)));
 		if (walk_action != 0) {
 			((CH_ACTION_RECORD*) walk_action)->f_160 |= 0x10;
 			((CH_ACTION_RECORD*) walk_action)->f_144 = world_position[0];
@@ -6949,12 +6768,7 @@ char* ch_QueueWalkToDummy(char* owner, char* target_object)
 		}
 	}
 	return walk_action;
-#undef CH_WALK_DUMMY_SCENE
 }
-#if defined(REBREW_GOLD)
-#undef d3sm_3D2SuperMap
-#undef d3_GetContextIndex
-#endif
 
 /* --- ch_RunWalkToRandomDummy.c --- */
 
@@ -7206,7 +7020,6 @@ void ch_UpdateFade(Fade* f)
 }
 
 /* --- ch_UpdateWait.c --- */
-extern volatile int gm_GameTicks;
 
 /* ADDRESS: GOLDDETL 0x0040ac80 */
 /* ADDRESS: GOLDDE 0x0040af50 */
@@ -7224,22 +7037,6 @@ void ch_UpdateWait(char* entry)
 /* --- ch_ResetGridAndUniverseCache.c --- */
 extern char* ch_PathGridSceneCache;
 extern char* ch_RenderContextSceneCache;
-#define VA_67530C ((int) &ch_RenderSceneId)
-#define VA_675310 ((int) &ch_RenderSectorId)
-#define VA_6B5C54 ((int) &ch_PathGridSceneCache)
-#define VA_6B5C58 ((int) &ch_RenderContextSceneCache)
-
-#if defined(REBREW_GOLDDETL)
-#define GRID_CACHE_X ((int) &ch_RenderSceneId)
-#define GRID_CACHE_Y ((int) &ch_RenderSectorId)
-#define UNIVERSE_CACHE_A ((int) &ch_PathGridSceneCache)
-#define UNIVERSE_CACHE_B ((int) &ch_RenderContextSceneCache)
-#else
-#define GRID_CACHE_X VA_67530C
-#define GRID_CACHE_Y VA_675310
-#define UNIVERSE_CACHE_A VA_6B5C54
-#define UNIVERSE_CACHE_B VA_6B5C58
-#endif
 
 /* ADDRESS: GOLD 0x0040af90 */
 /* ADDRESS: GOLDTL 0x0040bdc0 */
@@ -7247,10 +7044,10 @@ extern char* ch_RenderContextSceneCache;
 /* ADDRESS: GOLDDE 0x0040af90 */
 void ch_ResetGridAndUniverseCache(void)
 {
-	*(int*) GRID_CACHE_X = -1;
-	*(int*) GRID_CACHE_Y = -1;
-	*(int*) UNIVERSE_CACHE_A = 0;
-	*(int*) UNIVERSE_CACHE_B = 0;
+	*(int*) ((int) &ch_RenderSceneId) = -1;
+	*(int*) ((int) &ch_RenderSectorId) = -1;
+	*(int*) ((int) &ch_PathGridSceneCache) = 0;
+	*(int*) ((int) &ch_RenderContextSceneCache) = 0;
 }
 
 /* --- ch_InitActionQueue.c --- */

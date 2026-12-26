@@ -32,28 +32,24 @@ int d2_CreateWindow(int, int, int, int, int);
 int io_AppendText(char*, ...);
 void d2_CloseWindow(int);
 
-#if !defined(REBREW_GOLD)
-extern Win_1015f40 d2_Windows[0x60];
-#endif
-
 #if defined(REBREW_GOLD)
 extern char gm_InWorldHud;
+#else
+extern Win_1015f40 d2_Windows[0x60];
 #endif
 int RegisterStatusText(char*, int, int);
 extern char str_empty[];
 void d2_ShowStatusBanner(char*);
 
 #if defined(REBREW_GOLD)
-extern int d2_LoadForm(int, int, char*);
-extern int d2_SetForm(int, int);
-extern int d2_AddElementToWindow(short, short, int, int);
-extern void d2_SetElementFont(int, int);
-extern void d2_SetControlText(int, char*);
-extern int d2_IsPrivilegeMessageEnabled(int);
-extern int d2_GetControlValue(int);
-#endif
-
-#if !defined(REBREW_GOLD)
+int d2_LoadForm(int, int, char*);
+int d2_SetForm(int, int);
+int d2_AddElementToWindow(short, short, int, int);
+void d2_SetElementFont(int, int);
+void d2_SetControlText(int, char*);
+int d2_IsPrivilegeMessageEnabled(int);
+int d2_GetControlValue(int);
+#else
 int d2_LoadForm(int, int, char*);
 void d2_SetForm(int, int);
 int d2_AddElementToWindow(int, int, int, int);
@@ -137,9 +133,7 @@ void d2_ShowCreditsScreen(void)
 	d2_SuppressOverlay = 0;
 }
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 /* ADDRESS: GOLDTL 0x005e4970 */
 /* ADDRESS: GOLDDETL 0x005c5c30 */
 void d2_ShowCreditsScreen(void)
@@ -276,9 +270,7 @@ void d2_ShowTutorialOptionsDialog(void)
 	d2_DestroyForm(window);
 }
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 /* ADDRESS: GOLDDETL 0x005c5f90 */
 void d2_RunMessageFilterDialog(void)
 {

@@ -3,9 +3,6 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/dd_vesa/dd_vesa.h"
 
-#define MAXV(a, b) ((a) > (b) ? (a) : (b))
-#define MINV(a, b) ((a) < (b) ? (a) : (b))
-
 typedef struct D3_VEC4 {
 	float x;
 	float y;
@@ -36,12 +33,18 @@ void d3_UpdateSelectionBoxHighlights(void)
 	D3_VERTEX80* vertex;
 	D3_VEC4 center;
 	if (d3_SelectionBoxActive != 0) {
-		d3_SelectionBoxEndX = MINV(MAXV(d3_ViewportRect[0], io_CursorXGold), d3_ViewportRect[2] - 1);
-		d3_SelectionBoxEndY = MINV(MAXV(d3_ViewportRect[1], io_CursorYGold), d3_ViewportRect[3] - 1);
-		left = MINV(d3_SelectionBoxStartX, d3_SelectionBoxEndX);
-		top = MINV(d3_SelectionBoxStartY, d3_SelectionBoxEndY);
-		right = MAXV(d3_SelectionBoxStartX, d3_SelectionBoxEndX);
-		bottom = MAXV(d3_SelectionBoxStartY, d3_SelectionBoxEndY);
+		d3_SelectionBoxEndX =
+			((d3_ViewportRect[0] > io_CursorXGold ? d3_ViewportRect[0] : io_CursorXGold) < d3_ViewportRect[2] - 1
+				 ? (d3_ViewportRect[0] > io_CursorXGold ? d3_ViewportRect[0] : io_CursorXGold)
+				 : d3_ViewportRect[2] - 1);
+		d3_SelectionBoxEndY =
+			((d3_ViewportRect[1] > io_CursorYGold ? d3_ViewportRect[1] : io_CursorYGold) < d3_ViewportRect[3] - 1
+				 ? (d3_ViewportRect[1] > io_CursorYGold ? d3_ViewportRect[1] : io_CursorYGold)
+				 : d3_ViewportRect[3] - 1);
+		left = (d3_SelectionBoxStartX < d3_SelectionBoxEndX ? d3_SelectionBoxStartX : d3_SelectionBoxEndX);
+		top = (d3_SelectionBoxStartY < d3_SelectionBoxEndY ? d3_SelectionBoxStartY : d3_SelectionBoxEndY);
+		right = (d3_SelectionBoxStartX > d3_SelectionBoxEndX ? d3_SelectionBoxStartX : d3_SelectionBoxEndX);
+		bottom = (d3_SelectionBoxStartY > d3_SelectionBoxEndY ? d3_SelectionBoxStartY : d3_SelectionBoxEndY);
 		for (character_index = 0; character_index < 32; character_index++) {
 			character = ch_ContextCharacters[character_index];
 			if (character == 0 || character[8] == 0) {
@@ -97,12 +100,18 @@ void d3_UpdateControllableBoxHighlights(void)
 	D3_VERTEX80* vertex;
 	D3_VEC4 center;
 	if (d3_SelectionBoxActive != 0) {
-		d3_SelectionBoxEndX = MINV(MAXV(d3_ViewportRect[0], io_CursorXGold), d3_ViewportRect[2] - 1);
-		d3_SelectionBoxEndY = MINV(MAXV(d3_ViewportRect[1], io_CursorYGold), d3_ViewportRect[3] - 1);
-		left = MINV(d3_SelectionBoxStartX, d3_SelectionBoxEndX);
-		top = MINV(d3_SelectionBoxStartY, d3_SelectionBoxEndY);
-		right = MAXV(d3_SelectionBoxStartX, d3_SelectionBoxEndX);
-		bottom = MAXV(d3_SelectionBoxStartY, d3_SelectionBoxEndY);
+		d3_SelectionBoxEndX =
+			((d3_ViewportRect[0] > io_CursorXGold ? d3_ViewportRect[0] : io_CursorXGold) < d3_ViewportRect[2] - 1
+				 ? (d3_ViewportRect[0] > io_CursorXGold ? d3_ViewportRect[0] : io_CursorXGold)
+				 : d3_ViewportRect[2] - 1);
+		d3_SelectionBoxEndY =
+			((d3_ViewportRect[1] > io_CursorYGold ? d3_ViewportRect[1] : io_CursorYGold) < d3_ViewportRect[3] - 1
+				 ? (d3_ViewportRect[1] > io_CursorYGold ? d3_ViewportRect[1] : io_CursorYGold)
+				 : d3_ViewportRect[3] - 1);
+		left = (d3_SelectionBoxStartX < d3_SelectionBoxEndX ? d3_SelectionBoxStartX : d3_SelectionBoxEndX);
+		top = (d3_SelectionBoxStartY < d3_SelectionBoxEndY ? d3_SelectionBoxStartY : d3_SelectionBoxEndY);
+		right = (d3_SelectionBoxStartX > d3_SelectionBoxEndX ? d3_SelectionBoxStartX : d3_SelectionBoxEndX);
+		bottom = (d3_SelectionBoxStartY > d3_SelectionBoxEndY ? d3_SelectionBoxStartY : d3_SelectionBoxEndY);
 		for (character_index = 0; character_index < 32; character_index++) {
 			character = ch_ContextCharacters[character_index];
 			if (character == 0 || character[8] == 0) {

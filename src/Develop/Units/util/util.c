@@ -4,17 +4,14 @@
  * discards them. The file name is not attested; it sorts after spiel.c, where the object links. */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern float gm_RandUnitScale;
 
-extern int rand(void);
-extern void srand(unsigned int);
+#include <stdlib.h>
+
 __declspec(dllimport) unsigned int __stdcall timeGetTime(void);
-extern const float g_const_neg_1_0;
 
-/* The servers link these constants by name; the clients hold them as literals. */
-#if !defined(REBREW_SERVER)
-#define g_const_neg_1_0 (-1.0f)
-#define gm_RandUnitScale 3.051851e-5f
+#if defined(REBREW_SERVER)
+extern float gm_RandUnitScale;
+extern const float g_const_neg_1_0;
 #endif
 
 /* Returns a random integer in [0, n), or 0 for n == 0. */
@@ -42,7 +39,11 @@ int gm_RandomRange(int n)
 /* ADDRESS: GOLDDE 0x0042ec20 */
 double gm_RandomFloat01(void)
 {
+#if defined(REBREW_SERVER)
 	return (float) rand() * gm_RandUnitScale;
+#else
+	return (float) rand() * 3.051851e-5f;
+#endif
 }
 
 /* ADDRESS: GOLDDETL 0x00427f30 */
@@ -54,7 +55,11 @@ float gm_RandomQuadratic(void)
 
 	rand_val = (float) gm_RandomFloat01();
 	rand_val = (rand_val + rand_val) - 1.0f;
+#if defined(REBREW_SERVER)
 	return (rand_val < g_const_0_0 ? g_const_neg_1_0 : 1.0f) * rand_val * rand_val;
+#else
+	return (rand_val < g_const_0_0 ? (-1.0f) : 1.0f) * rand_val * rand_val;
+#endif
 }
 
 /* Returns gm_RandomFloat01() squared. */

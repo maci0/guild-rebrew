@@ -25,60 +25,22 @@
 #if defined(REBREW_GOLD)
 /* Offset of the link to the next model */
 #define MODEL_NEXT 0x1fc
-#endif
-
-#if !defined(REBREW_GOLD)
+#define MODEL_PART_SIZE 0x198
+#define FINALIZE_MESH d3_RecalculateAndSmoothMesh
+#define NODE_MODEL 0x10
+#define RELEASE_MODEL d3_ReleaseStockModel
+/* Live references held on a cached model record. */
+#define MODEL_USE_COUNT 0x1dc
+#define READ_DWORD vfs_ReadDword
+#else
 /* Offset of the link to the next model */
 #define MODEL_NEXT 0x1f8
-#endif
-
-#if defined(REBREW_GOLD)
-#define MODEL_PART_SIZE 0x198
-#endif
-
-#if !defined(REBREW_GOLD)
 #define MODEL_PART_SIZE 0x4a4
-#endif
-
-#if defined(REBREW_GOLD)
-#define FINALIZE_MESH d3_RecalculateAndSmoothMesh
-#endif
-
-#if !defined(REBREW_GOLD)
 #define FINALIZE_MESH d3_FinalizeStockObjectMesh
-#endif
-
-#if defined(REBREW_GOLD)
-#define NODE_MODEL 0x10
-#endif
-
-#if !defined(REBREW_GOLD)
 #define NODE_MODEL 0x318
-#endif
-
-#if defined(REBREW_GOLD)
-#define RELEASE_MODEL d3_ReleaseStockModel
-#endif
-
-#if !defined(REBREW_GOLD)
 #define RELEASE_MODEL d3_ReleaseAGFMesh
-#endif
-
-#if defined(REBREW_GOLD)
-/* Offset of the use count of a cached model. */
-#define MODEL_USE_COUNT 0x1dc
-#endif
-
-#if !defined(REBREW_GOLD)
-/* Offset of the use count of a cached model. */
+/* Live references held on a cached model record. */
 #define MODEL_USE_COUNT 0x1e0
-#endif
-
-#if defined(REBREW_GOLD)
-#define READ_DWORD vfs_ReadDword
-#endif
-
-#if !defined(REBREW_GOLD)
 #define READ_DWORD vfs_ReadDwordTL
 #endif
 
@@ -1415,18 +1377,6 @@ void d3_RecalculateAndSmoothMesh(int a, char b)
 #endif
 
 #if !defined(REBREW_GOLD)
-#if defined(REBREW_GOLDDETL)
-#define d3_RecalculateMeshNormals d3_CalculateMeshNormals
-#endif
-#if defined(REBREW_GOLDDETL)
-#define d3_CalculateMeshNormals ((void (*)(StockObjectData*)) d3_CalculateMeshNormals)
-#endif
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define d3_RecalculateMeshNormals ((void (*)(StockObjectData*)) d3_RecalculateMeshNormals)
-#endif
-#if defined(REBREW_GOLDDETL)
-#define d3_CalculateMeshNormals ((void (*)(StockObjectData*)) d3_CalculateMeshNormals)
-#endif
 /* ADDRESS: GOLDTL 0x0044a770 */
 /* ADDRESS: GOLDDETL 0x00440d50 */
 void d3_FinalizeStockObjectMesh(StockObjectData* mesh, char recalculateNormals)
@@ -1438,7 +1388,11 @@ void d3_FinalizeStockObjectMesh(StockObjectData* mesh, char recalculateNormals)
 
 	d3_RecalculateObjectBounds(mesh);
 	if (recalculateNormals) {
-		d3_RecalculateMeshNormals(mesh);
+#if defined(REBREW_GOLDDETL)
+		((void (*)(StockObjectData*)) d3_CalculateMeshNormals)(mesh);
+#else
+		((void (*)(StockObjectData*)) d3_RecalculateMeshNormals)(mesh);
+#endif
 	}
 	for (i = 0; i < 8; i++) {
 		mesh->box[i].x = mesh->verts[mesh->nverts + i].pos.x;
@@ -1486,18 +1440,6 @@ void d3_FinalizeStockObjectMesh(StockObjectData* mesh, char recalculateNormals)
 	m_FreeTracked(mesh->faces);
 	mesh->faces = 0;
 }
-#if defined(REBREW_GOLDDETL)
-#undef d3_CalculateMeshNormals
-#endif
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef d3_RecalculateMeshNormals
-#endif
-#if defined(REBREW_GOLDDETL)
-#undef d3_CalculateMeshNormals
-#endif
-#if defined(REBREW_GOLDDETL)
-#undef d3_RecalculateMeshNormals
-#endif
 
 /* ADDRESS: GOLDTL 0x0044a9f0 */
 /* ADDRESS: GOLDDETL 0x00440fd0 */
@@ -1779,9 +1721,6 @@ void d3_WriteTxsFile(char* o)
 }
 
 #endif
-#if defined(REBREW_GOLD)
-#define vfs_ReadDwordTL vfs_ReadDword
-#endif
 /* ADDRESS: GOLDTL 0x0044b340 */
 /* ADDRESS: GOLDDETL 0x004417e0 */
 /* ADDRESS: GOLDDE 0x0044d1f0 */
@@ -1796,10 +1735,10 @@ void d3_LoadTextureSet(char* name, char** tex, int* width, int* height)
 		if (f != 0) {
 			f = vfs_Tfopen((char*) f, "rb", (struct VFS_DIR*) vfs_RootDir);
 			if (f != 0) {
-				vfs_ReadDwordTL(f, &w);
+				READ_DWORD(f, &w);
 				if (w == 0x23f209ae) {
-					vfs_ReadDwordTL(f, &w);
-					vfs_ReadDwordTL(f, &h);
+					READ_DWORD(f, &w);
+					READ_DWORD(f, &h);
 					if (w > 0 && h > 0) {
 						if (*tex != 0) {
 							m_FreeTracked(*tex);
@@ -1820,21 +1759,8 @@ void d3_LoadTextureSet(char* name, char** tex, int* width, int* height)
 		}
 	}
 }
-#if defined(REBREW_GOLD)
-#undef vfs_ReadDwordTL
-#endif
 
 #pragma optimize("y", off)
-#if defined(REBREW_GOLD)
-#define d3_LoadOrReuseTexture                                                                                          \
-	((void* (*)(char*, BGF_TEXTURE_STYLE, unsigned char, unsigned char) ) d3_LoadOrReuseTexture)
-#endif
-#if defined(REBREW_GOLD)
-#define d3_RecalculateAndSmoothMesh ((void (*)(BGF_OBJ*, char)) d3_RecalculateAndSmoothMesh)
-#endif
-#if !defined(REBREW_GOLD)
-#define d3_FinalizeStockObjectMesh ((void (*)(BGF_OBJ*, char)) d3_FinalizeStockObjectMesh)
-#endif
 /* ADDRESS: GOLDTL 0x0044b480 */
 /* ADDRESS: GOLD 0x0044d330 */
 /* ADDRESS: GOLDDE 0x0044d330 */
@@ -1873,13 +1799,13 @@ char* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, int 
 #ifdef REBREW_GOLD
 	obj = d3_LoadFastChunk(buf, objectName, nametab, namestep, namecount);
 	if (obj != 0) {
-		FINALIZE_MESH(obj, 0);
+		((void (*)(BGF_OBJ*, char)) FINALIZE_MESH)(obj, 0);
 		return (char*) obj;
 	}
 	d3_AddFLChunk(buf, d3_CheckVfsHeaderFlag(buf));
 	obj = d3_LoadFastChunk(buf, objectName, nametab, namestep, namecount);
 	if (obj != 0) {
-		FINALIZE_MESH(obj, 0);
+		((void (*)(BGF_OBJ*, char)) FINALIZE_MESH)(obj, 0);
 		return (char*) obj;
 	}
 #else
@@ -1887,14 +1813,14 @@ char* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, int 
 	obj = d3_LoadFastChunk(buf, objectName, nametab, namestep, namecount);
 	if (obj != 0) {
 		obj->recalculated = ok == 0;
-		FINALIZE_MESH(obj, 0);
+		((void (*)(BGF_OBJ*, char)) FINALIZE_MESH)(obj, 0);
 		return (char*) obj;
 	}
 	d3_AddFLChunk(buf, ok);
 	obj = d3_LoadFastChunk(buf, objectName, nametab, namestep, namecount);
 	if (obj != 0) {
 		obj->recalculated = ok == 0;
-		FINALIZE_MESH(obj, 0);
+		((void (*)(BGF_OBJ*, char)) FINALIZE_MESH)(obj, 0);
 		return (char*) obj;
 	}
 #endif
@@ -2058,12 +1984,11 @@ char* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, int 
 		{
 			int block_count = obj->anzahl_polys * sizeof(BGF_POL);
 			void* block_dst = obj->polys;
-#define block_src hdr.pol
 
 #ifdef NOASM
 			{
 				char* copy_dst_ = (char*) (block_dst);
-				const char* copy_src_ = (const char*) (block_src);
+				const char* copy_src_ = (const char*) (hdr.pol);
 				int copy_len_ = (int) (block_count);
 
 				while (copy_len_-- > 0) {
@@ -2079,7 +2004,7 @@ char* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, int 
 			/* clang-format off */
 	__asm {
         mov edi, block_dst   ; edi = destination
-        mov esi, block_src   ; esi = source
+        mov esi, hdr.pol     ; esi = source
         mov ebx, block_count ; ebx = byte count
         lea ecx, [edi+edi*2] ; ecx = 3 * destination
         and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
@@ -2096,7 +2021,6 @@ char* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, int 
 	}
 	/* clang-format on */
 #endif
-#undef block_src
 		}
 
 		/* Bring the materials into the order the polygons use them in. */
@@ -2104,13 +2028,11 @@ char* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, int 
 		snapshot = m_alloc(hdr.anzahl_tex * 0xe0, "d3_io:TempMat[ReOrder]");
 		{
 			int block_count = hdr.anzahl_tex * sizeof(BGF_TEX);
-#define block_src hdr.tex
-#define block_dst snapshot
 
 #ifdef NOASM
 			{
-				char* copy_dst_ = (char*) (block_dst);
-				const char* copy_src_ = (const char*) (block_src);
+				char* copy_dst_ = (char*) (snapshot);
+				const char* copy_src_ = (const char*) (hdr.tex);
 				int copy_len_ = (int) (block_count);
 
 				while (copy_len_-- > 0) {
@@ -2125,8 +2047,8 @@ char* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, int 
 			 * (docs/handwritten-asm.md). */
 			/* clang-format off */
 	__asm {
-        mov edi, block_dst    ; edi = destination
-        mov esi, block_src    ; esi = source
+        mov edi, snapshot     ; edi = destination
+        mov esi, hdr.tex      ; esi = source
         mov ebx, block_count  ; ebx = byte count
         lea ecx, [edi+edi*2]  ; ecx = 3 * destination
         and ecx, 3            ; low 2 bits: bytes up to the next 4-byte boundary
@@ -2143,8 +2065,6 @@ char* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, int 
 	}
 	/* clang-format on */
 #endif
-#undef block_src
-#undef block_dst
 		}
 		next = 0;
 		for (p = 0; p < obj->anzahl_polys; p++) {
@@ -2277,7 +2197,8 @@ char* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, int 
 			style.color = hdr.tex[i].color_byte;
 			style.force_full_resolution = hdr.tex[i].full_resolution_flags;
 			if (hdr.tex[i].preferred_name[0] == 0) {
-				loaded_texture = d3_LoadOrReuseTexture(
+				loaded_texture = ((void* (*)(char*, BGF_TEXTURE_STYLE, unsigned char, unsigned char) )
+									  d3_LoadOrReuseTexture)(
 					obj->texnamen[i],
 					style,
 					(unsigned char) (((hdr.tex[i].load_flag_bit_6_source << 4 | hdr.tex[i].load_flag_bits_2_to_5_source)
@@ -2288,17 +2209,18 @@ char* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, int 
 				);
 			}
 			else {
-				loaded_texture = d3_LoadOrReuseTexture(
-					obj->texnamen[i],
-					style,
-					(unsigned char) ((((hdr.tex[i].load_flag_bit_6_source << 4 |
-										hdr.tex[i].load_flag_bits_2_to_5_source)
-										   << 1 |
-									   hdr.tex[i].load_flag_bit_1_source)
-									  << 1) |
-									 1),
-					(unsigned char) (hdr.tex[i].control_high_source << 4 | hdr.tex[i].control_low_source)
-				);
+				loaded_texture =
+					((void* (*)(char*, BGF_TEXTURE_STYLE, unsigned char, unsigned char) ) d3_LoadOrReuseTexture)(
+						obj->texnamen[i],
+						style,
+						(unsigned char) ((((hdr.tex[i].load_flag_bit_6_source << 4 |
+											hdr.tex[i].load_flag_bits_2_to_5_source)
+											   << 1 |
+										   hdr.tex[i].load_flag_bit_1_source)
+										  << 1) |
+										 1),
+						(unsigned char) (hdr.tex[i].control_high_source << 4 | hdr.tex[i].control_low_source)
+					);
 			}
 			if (loaded_texture != 0) {
 				idx = (BGF_BANK_ENTRY*) loaded_texture - (BGF_BANK_ENTRY*) ((char*) d3_TextureBank);
@@ -2325,7 +2247,7 @@ char* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, int 
 			obj->teile[i].wert[4] = hdr.teil[i].wert[4];
 			obj->teile[i].wert[5] = hdr.teil[i].wert[5];
 		}
-		FINALIZE_MESH(obj, 1);
+		((void (*)(BGF_OBJ*, char)) FINALIZE_MESH)(obj, 1);
 	}
 	if (hdr.anzahl_tex > 0 && hdr.tex != 0) {
 		m_FreeTracked(hdr.tex);
@@ -2342,15 +2264,6 @@ char* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, int 
 done:
 	return (char*) obj;
 }
-#if !defined(REBREW_GOLD)
-#undef d3_FinalizeStockObjectMesh
-#endif
-#if defined(REBREW_GOLD)
-#undef d3_RecalculateAndSmoothMesh
-#endif
-#if defined(REBREW_GOLD)
-#undef d3_LoadOrReuseTexture
-#endif
 #pragma optimize("", on)
 
 /* ADDRESS: GOLDTL 0x0044c0c0 */
@@ -2364,16 +2277,9 @@ float d3_GetModelRadius(int unused, char* node)
 			return *(float*) (*(int*) (node + NODE_MODEL) + 0x1d4);
 		}
 	}
-#if defined(REBREW_GOLDDETL)
 	return flt_0_0;
-#else
-	return flt_0_0;
-#endif
 }
 
-#if defined(REBREW_GOLD)
-#define d3_ReleaseStockModel ((void (*)(int)) d3_ReleaseStockModel)
-#endif
 /* ADDRESS: GOLD 0x0044df40 */
 /* ADDRESS: GOLDTL 0x0044c0e0 */
 /* ADDRESS: GOLDDETL 0x00442580 */
@@ -2425,9 +2331,6 @@ char* d3_LoadCachedModel(char* path, char* name)
 	}
 	return (char*) model;
 }
-#if defined(REBREW_GOLD)
-#undef d3_ReleaseStockModel
-#endif
 
 /* ADDRESS: GOLD 0x0044e080 */
 /* ADDRESS: GOLDTL 0x0044c200 */
@@ -2510,16 +2413,14 @@ char* d3_AcquireModel(char* name, char* path)
 }
 
 #if defined(REBREW_GOLD)
-#define d3_ReleaseStockModel ((void (*)(int)) d3_ReleaseStockModel)
 /* ADDRESS: GOLD 0x0044e2c0 */
 /* ADDRESS: GOLDDE 0x0044e2c0 */
 void d3_ReleaseModelIfUsed(int a)
 {
 	if (a != 0 && *(int*) (a + 0x1dc) > 0) {
-		d3_ReleaseStockModel(a);
+		((void (*)(int)) d3_ReleaseStockModel)(a);
 	}
 }
-#undef d3_ReleaseStockModel
 
 #endif
 

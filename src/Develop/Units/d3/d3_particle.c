@@ -14,38 +14,8 @@
 #undef flt_inv_32767
 /* clang-format on */
 
-#if !defined(REBREW_GOLD)
-#define VERTEX_BUFFER ((int) d3_SceneRenderListTailSentinel + 0x31c)
-#endif
-
-#if defined(REBREW_GOLD)
-/* Offsets of the scene, the texture and two owned blocks of an effect. */
-#define EFFECT_SCENE 0x2f0
-#define EFFECT_TEXTURE 0xd4
-#define EFFECT_BLOCK_B 0xdc
-#define EFFECT_BLOCK_C 0xe0
-#endif
-
-#if !defined(REBREW_GOLD)
-/* Offsets of the scene, the texture and two owned blocks of an effect. */
-#define EFFECT_SCENE 0x2f4
-#define EFFECT_TEXTURE 0xdc
-#define EFFECT_BLOCK_B 0x2c
-#define EFFECT_BLOCK_C 0x30
-#define D3_PARTICLE_SYSTEM_d3_CreateParticleSystem D3_PARTICLE_SYSTEM
-#endif
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
-#define GOLDTL_MIN(a, b) ((a) < (b) ? (a) : (b))
-#define GOLDTL_MAX(a, b) ((a) > (b) ? (a) : (b))
-
-#if defined(REBREW_GOLD)
-#define TEXTURE_FRAME_COUNT 0x70
-#endif
-
-#if !defined(REBREW_GOLD)
-#define TEXTURE_FRAME_COUNT 0x5c
-#endif
 #define PARTICLE_STRIDE 0x54
 #define RAND_TO_UNIT_FLOAT 0.000030518509447574615f
 #define TWO_PI_FLOAT 6.2831855f
@@ -55,11 +25,23 @@
 #define TWO_PI_DOUBLE 6.2831854820251465
 
 #if defined(REBREW_GOLD)
+/* Offsets of the scene, the texture and two owned blocks of an effect. */
+#define EFFECT_SCENE 0x2f0
+#define EFFECT_TEXTURE 0xd4
+#define EFFECT_BLOCK_B 0xdc
+#define EFFECT_BLOCK_C 0xe0
+#define TEXTURE_FRAME_COUNT 0x70
 /* Offset of the emitter settings in a particle system */
 #define EMITTER_SETTINGS 0x2c
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
+#define VERTEX_BUFFER ((int) d3_SceneRenderListTailSentinel + 0x31c)
+/* Offsets of the scene, the texture and two owned blocks of an effect. */
+#define EFFECT_SCENE 0x2f4
+#define EFFECT_TEXTURE 0xdc
+#define EFFECT_BLOCK_B 0x2c
+#define EFFECT_BLOCK_C 0x30
+#define D3_PARTICLE_SYSTEM_d3_CreateParticleSystem D3_PARTICLE_SYSTEM
+#define TEXTURE_FRAME_COUNT 0x5c
 /* Offset of the emitter settings in a particle system */
 #define EMITTER_SETTINGS 0x34
 #endif
@@ -351,59 +333,18 @@ enum {
 	D3_EMITTER_MODE_STEPPED = 2
 };
 
-#if defined(REBREW_GOLD)
-/* Reset of the render-geometry scratch block. Pointer and counter
-   fields are integers (the compiler zeroes them through a shared
-   eax), while the unit-scale fields are real floats assigned 1.0f so
-   VC6 emits the immediate dword stores instead of caching the bit
-   pattern in a register. */
-extern char d3_SceneRenderListHeadSentinel[788];
-extern int g_fb98f4;
-extern int d3_SceneRenderListTailNext;
-extern int d3_SceneRenderListHeadPrev;
-extern int d3_EffectFace0U0;
-extern int d3_EffectFace0V0;
-extern float d3_EffectFace0U1;
-extern float d3_EffectFace0V1;
-extern int d3_EffectFace0U2;
-extern float d3_EffectFace0V2;
-extern int d3_EffectFace1U0;
-extern int d3_EffectFace1V0;
-extern float d3_EffectFace1U1;
-extern int d3_EffectFace1V1;
-extern float d3_EffectFace1U2;
-extern float d3_EffectFace1V2;
-#endif
-
-#if !defined(REBREW_GOLD)
-extern char d3_SceneRenderListHeadSentinel[];
-extern int d3_SceneRenderListTailNext;
-extern int d3_SceneRenderListHeadPrev;
-extern unsigned long d3_LastReleaseRefCount;
-extern char* d3_TextureBank;
-int d3_LoadOrReuseTexture(char* name, int style, int flags, int control);
-void d3_LoadTextureSurface(int texture);
-#endif
-
-#if defined(REBREW_GOLD)
-extern int d3_TextureBank;
-extern volatile int gm_GameTicks;
-extern char g_fb9280[];
-SCENE_RESOURCE* d3_LoadOrReuseTexture(const char* name, unsigned int style, unsigned char flags, unsigned char control);
-void d3_LoadTextureSurface(SCENE_RESOURCE* resource, int selector);
-int vfs_ReadDword(void* a, void* b);
-#endif
-
-#if !defined(REBREW_GOLD)
-int vfs_ReadDwordTL(void* stream, void* dst);
-#endif
 char* vfs_ReadCString(void* stream, char* text);
 void d3_SetNodePosition(char*, float*);
 void d3_BuildBasisMatrixFromDir(int b, int c, float* m);
 void d3_SetObjectRotation(char* p, float* v);
 void d3_ComposeObserverMatrix(char*, char*, int, float*);
+char d3_UpdateDriftEmitter();
 
 #if defined(REBREW_GOLD)
+extern int g_fb98f4;
+extern int d3_TextureBank;
+extern volatile int gm_GameTicks;
+extern char g_fb9280[];
 extern float g_fc5338;
 /* Squared distance of the vertex being fogged. */
 extern float g_fc294c;
@@ -414,15 +355,10 @@ extern int g_fc7b60;
 extern int g_fc2dcc;
 extern int g_fe73f8;
 extern EFFECT_SORT_ENTRY* g_fc2dc8;
+SCENE_RESOURCE* d3_LoadOrReuseTexture(const char* name, unsigned int style, unsigned char flags, unsigned char control);
+void d3_LoadTextureSurface(SCENE_RESOURCE* resource, int selector);
+int vfs_ReadDword(void* a, void* b);
 void d3_BuildViewMatrix(char* source, char* view, int flags, float* out);
-#endif
-
-#if !defined(REBREW_GOLD)
-char* d3_FindTextureVariant(int texture_index, char animation_frame_index);
-#endif
-char d3_UpdateDriftEmitter();
-
-#if defined(REBREW_GOLD)
 char* d3_CreateParticleSystem(
 	unsigned int entryCount,
 	char* assetName,
@@ -431,27 +367,23 @@ char* d3_CreateParticleSystem(
 	int a4,
 	int a5
 );
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
+extern unsigned long d3_LastReleaseRefCount;
+extern char* d3_TextureBank;
+int d3_LoadOrReuseTexture(char* name, int style, int flags, int control);
+void d3_LoadTextureSurface(int texture);
+int vfs_ReadDwordTL(void* stream, void* dst);
+char* d3_FindTextureVariant(int texture_index, char animation_frame_index);
 void d3_UpdateAndRenderEffect(void* arg);
-#endif
 
-#if !defined(REBREW_GOLD)
 int d3_RenderVertexBufferCapacity = 4096;
 unsigned int d3_RenderVertexFvf = 0;
 unsigned int d3_RenderVertexStride = 0;
 int d3_RenderVertexBufferCursor = 0;
 #endif
+
 char d3_SceneRenderListTailSentinel[796];
-
-#if defined(REBREW_GOLD)
 int d3_SceneRenderListTailNext;
-#endif
-
-#if !defined(REBREW_GOLD)
-int d3_SceneRenderListTailNext;
-#endif
 char* d3_SceneRenderListTail;
 
 #if defined(REBREW_GOLD)
@@ -467,21 +399,13 @@ float d3_EffectFace1U1;
 int d3_EffectFace1V1;
 float d3_EffectFace1U2;
 float d3_EffectFace1V2;
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 void* tp_d3_RenderVertexBuffer;
 #endif
+
 char d3_SceneRenderListHeadSentinel[788];
 char* d3_SceneRenderListHead;
-
-#if defined(REBREW_GOLD)
 int d3_SceneRenderListHeadPrev;
-#endif
-
-#if !defined(REBREW_GOLD)
-int d3_SceneRenderListHeadPrev;
-#endif
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00455620 */
@@ -791,7 +715,6 @@ char* d3_CreateParticleSystem(
 }
 
 #endif
-/* ADDRESS: GOLD 0x005fc6b4 */
 
 /* ADDRESS: GOLD 0x00455a10 */
 /* ADDRESS: GOLDTL 0x004526d0 */
@@ -1273,8 +1196,8 @@ unsigned char d3_UpdateDirectedEmitter(PARTICLE_EMITTER* emitter, unsigned int t
 			else {
 				r = d3_RandomUnit();
 				particle->birthTick = (int) ((double) tick - emitter->lifetimeEndAge * r);
-				min_spawn_radius = GOLDTL_MIN(emitter->startRadius, emitter->endRadius);
-				max_spawn_radius = GOLDTL_MAX(emitter->startRadius, emitter->endRadius);
+				min_spawn_radius = MIN(emitter->startRadius, emitter->endRadius);
+				max_spawn_radius = MAX(emitter->startRadius, emitter->endRadius);
 				r = min_spawn_radius + (max_spawn_radius - min_spawn_radius) * r;
 				particle->positionX = scratch_vector[0] * r;
 				particle->positionY = scratch_vector[1] * r;
@@ -1355,20 +1278,18 @@ unsigned char d3_UpdateDirectedEmitter(PARTICLE_EMITTER* emitter, unsigned int t
 				particle->velocityZ *= emitter->limitVelocityScaleZ;
 			}
 			if (age < emitter->fadeInEndAge) {
-				particle->alpha = (char) GOLDTL_MAX(
+				particle->alpha = (char) MAX(
 					0.0f,
-					GOLDTL_MIN(
-						255.0f,
-						(1.0f - (float) (emitter->fadeInEndAge - age) * emitter->fadeInReciprocal) * particle->opacity
-					)
+					MIN(255.0f,
+						(1.0f - (float) (emitter->fadeInEndAge - age) * emitter->fadeInReciprocal) * particle->opacity)
 				);
 			}
 			else if (age < emitter->fadeOutStartAge) {
-				particle->alpha = (char) GOLDTL_MAX(0.0f, GOLDTL_MIN(255.0f, particle->opacity));
+				particle->alpha = (char) MAX(0.0f, MIN(255.0f, particle->opacity));
 			}
 			else if (age < emitter->lifetimeEndAge) {
 				r = (float) (emitter->lifetimeEndAge - age) * particle->opacity;
-				particle->alpha = (char) GOLDTL_MAX(0.0f, GOLDTL_MIN(255.0f, r * emitter->fadeOutReciprocal));
+				particle->alpha = (char) MAX(0.0f, MIN(255.0f, r * emitter->fadeOutReciprocal));
 			}
 			else {
 				particle->flags = particle->flags & 0xfe;

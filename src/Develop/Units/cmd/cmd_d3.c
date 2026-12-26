@@ -35,74 +35,24 @@
 #endif
 /* clang-format on */
 
-#define VA_40EFF0 ((int) AttachAnimLooped)
-#define NO_TEXTURES ((int) &d3_NoTextures)
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
 #if defined(REBREW_GOLD)
 #define EMITTER_AMPLITUDE_OFFSET 0x40
-#endif
-
-#if !defined(REBREW_GOLD)
-#define EMITTER_AMPLITUDE_OFFSET 0x48
-#endif
-
-#if defined(REBREW_GOLD)
 #define EMITTER_PHASESPEED_OFFSET 0x50
-#endif
-
-#if !defined(REBREW_GOLD)
-#define EMITTER_PHASESPEED_OFFSET 0x58
-#endif
-
-#if defined(REBREW_GOLD)
 #define EMITTER_ACCELERATION_OFFSET 0x90
-#endif
-
-#if !defined(REBREW_GOLD)
-#define EMITTER_ACCELERATION_OFFSET 0x98
-#endif
-
-#if defined(REBREW_GOLD)
 #define EMITTER_RANDOM_VELOCITY 0x84
-#endif
-
-#if !defined(REBREW_GOLD)
-#define EMITTER_RANDOM_VELOCITY 0x8c
-#endif
-
-#if defined(REBREW_GOLD)
 #define EMITTER_PLANE 0x9c
-#endif
-
-#if !defined(REBREW_GOLD)
-#define EMITTER_PLANE 0xa4
-#endif
-
-#if defined(REBREW_GOLD)
-/* Offset of the texture-mode bits in the emitter object. */
-#define TEXTURE_MODE_BITS 0xcc
-#endif
-
-#if !defined(REBREW_GOLD)
-/* Offset of the texture-mode bits in the emitter object. */
-#define TEXTURE_MODE_BITS 0xd4
-#endif
-
-#if defined(REBREW_GOLD)
 #define EMITTER_FLAGS_OFFSET 0xcc
-#endif
-
-#if !defined(REBREW_GOLD)
-#define EMITTER_FLAGS_OFFSET 0xd4
-#endif
-
-#if defined(REBREW_GOLD)
 #define EMITTER_MAX_TRIGGER 0xac
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
+#define EMITTER_AMPLITUDE_OFFSET 0x48
+#define EMITTER_PHASESPEED_OFFSET 0x58
+#define EMITTER_ACCELERATION_OFFSET 0x98
+#define EMITTER_RANDOM_VELOCITY 0x8c
+#define EMITTER_PLANE 0xa4
+#define EMITTER_FLAGS_OFFSET 0xd4
 #define EMITTER_MAX_TRIGGER 0xb4
 #endif
 
@@ -342,9 +292,7 @@ void d3_VisitSceneObjects(int scene, int node, int flags, void* cb, void* contex
 #if defined(REBREW_GOLD)
 char* d3_CreateSceneModelObject(char* parent, float* pos, float* rot, char* name);
 char d3_UpdateObjectLighting(char* o);
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 void d3_CreateSceneModelObject(int, int*, float*, int);
 #endif
 void d3_TransformPoint(char*, char*, char*);
@@ -526,9 +474,7 @@ char* CreateObject(int* x, int* y, int* z, char** model)
 	return createdObject;
 }
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 /* ADDRESS: GOLDDETL 0x0040d600 */
 void CreateObject(int* x, int* y, int* z, int* nameRef)
 {
@@ -1164,7 +1110,7 @@ int SelectAllTextureSets(char** args, char* pflag)
 /* ADDRESS: GOLDDE 0x0040e620 */
 int SetNoTextures(int* value)
 {
-	*(int*) NO_TEXTURES = *value;
+	*(int*) ((int) &d3_NoTextures) = *value;
 	return 1;
 }
 
@@ -1471,9 +1417,7 @@ int ecmd_KillParticle(int* p)
 	return 0;
 }
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 /* ADDRESS: GOLDTL 0x0040fcd0 */
 /* ADDRESS: GOLDDETL 0x0040ead0 */
 int ecmd_KillParticle(int cmd)
@@ -1523,9 +1467,7 @@ void d3_StopCameraFlight(void)
 	d3_CameraAnimating = 0;
 }
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 /* ADDRESS: GOLDDETL 0x0040ebb0 */
 void d3_RemoveCameraAnim(void)
 {
@@ -1592,9 +1534,7 @@ int ecmd_SetTransient(int* slot, unsigned char* tag)
 	return 1;
 }
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 /* ADDRESS: GOLDDETL 0x0040ec00 */
 int SetBlocked(S40fe00** object, char* blocked)
 {
@@ -1727,9 +1667,7 @@ int ecmd_KillEmitter(int* p)
 	return 0;
 }
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 /* ADDRESS: GOLDTL 0x0040ffd0 */
 /* ADDRESS: GOLDDETL 0x0040edd0 */
 int KillEmitter(int* allocation)
@@ -1861,9 +1799,7 @@ int SetEmitterSize(char** objectRef, int* firstValue, int* secondValue, int* thi
 	return 0;
 }
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 /* ADDRESS: GOLDTL 0x00410160 */
 /* ADDRESS: GOLDDETL 0x0040ef60 */
 int SetEmitterDirection(char** a, int* x, int* y, int* z)
@@ -1934,9 +1870,7 @@ int SetEmitterVelocity(char** handle, int* x, int* y, int* z)
 	return 0;
 }
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 /* SetEmitterVelocity: sets a particle emitter's velocity in hundredths. */
 /* ADDRESS: GOLDTL 0x00410230 */
 /* ADDRESS: GOLDDETL 0x0040f030 */
@@ -2178,9 +2112,7 @@ int evt_SetEmitterRebirthFill(S410600** objectRef, char* flag)
 	return 0;
 }
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 /* ADDRESS: GOLDTL 0x00410400 */
 /* ADDRESS: GOLDDETL 0x0040f200 */
 int SetEmitterTimeAndAlpha(char** objectRef, int* positionX, int* positionY, int* positionZ, int* timeAlpha)
@@ -2313,7 +2245,7 @@ int SetEmitterTextureMode(char** objectRef, unsigned char* textureMode)
 		);
 		return 0;
 	}
-	((EMITTER_MODE_FLAGS*) (emitter + TEXTURE_MODE_BITS))->textureMode = *textureMode;
+	((EMITTER_MODE_FLAGS*) (emitter + EMITTER_FLAGS_OFFSET))->textureMode = *textureMode;
 	return 0;
 }
 
@@ -2356,9 +2288,7 @@ int evt_SetEmitterTriggerOnce(char** emitterRef, unsigned char* triggerOnce)
 	return 0;
 }
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 /* ADDRESS: GOLDTL 0x00410710 */
 /* ADDRESS: GOLDDETL 0x0040f510 */
 int SetEmitterTriggerOnce(char** objectRef, unsigned char* triggerOnce)
@@ -2415,9 +2345,7 @@ int d3_TriggerEmitter(char** emitterRef)
 	return 0;
 }
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 /* ADDRESS: GOLDDETL 0x0040f5b0 */
 int TriggerEmitter(char** emitterRef)
 {
@@ -2527,9 +2455,7 @@ void evt_RegisterSceneCommands(void)
 	evt_ImportCommand("SelectAllTextureSets", (void*) SelectAllTextureSets, 1, 2, 6, 1);
 }
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 /* Register every script command handled by this module. */
 /* ADDRESS: GOLDTL 0x00410870 */
 /* ADDRESS: GOLDDETL 0x0040f670 */

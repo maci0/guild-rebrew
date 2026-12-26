@@ -1,165 +1,9 @@
 /* clang-format off */
-
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define AIL_active_sample_count AIL_active_sample_count_in_header
-#endif
-#define AIL_allocate_sample_handle AIL_allocate_sample_handle_in_header
-#define AIL_close_stream AIL_close_stream_in_header
-#define AIL_digital_handle_reacquire AIL_digital_handle_reacquire_in_header
-#define AIL_digital_handle_release AIL_digital_handle_release_in_header
-#define AIL_end_sample AIL_end_sample_in_header
-#define AIL_get_preference AIL_get_preference_in_header
-
-#if !defined(REBREW_GOLD)
-#define AIL_get_timer_highest_delay AIL_get_timer_highest_delay_in_header
-#endif
-#define AIL_init_sample AIL_init_sample_in_header
-#define AIL_last_error AIL_last_error_in_header
-#define AIL_open_stream AIL_open_stream_in_header
-#define AIL_pause_stream AIL_pause_stream_in_header
-#define AIL_register_EOS_callback AIL_register_EOS_callback_in_header
-
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define AIL_register_stream_callback AIL_register_stream_callback_in_header
-#endif
-#define AIL_release_sample_handle AIL_release_sample_handle_in_header
-#define AIL_resume_sample AIL_resume_sample_in_header
-#define AIL_sample_loop_count AIL_sample_loop_count_in_header
-#define AIL_sample_ms_position AIL_sample_ms_position_in_header
-#define AIL_sample_pan AIL_sample_pan_in_header
-#define AIL_sample_playback_rate AIL_sample_playback_rate_in_header
-#define AIL_sample_position AIL_sample_position_in_header
-#define AIL_sample_status AIL_sample_status_in_header
-#define AIL_sample_volume AIL_sample_volume_in_header
-#define AIL_set_digital_master_volume AIL_set_digital_master_volume_in_header
-#define AIL_set_named_sample_file AIL_set_named_sample_file_in_header
-#define AIL_set_preference AIL_set_preference_in_header
-
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define AIL_set_sample_file AIL_set_sample_file_in_header
-#endif
-#define AIL_set_sample_loop_count AIL_set_sample_loop_count_in_header
-#define AIL_set_sample_ms_position AIL_set_sample_ms_position_in_header
-#define AIL_set_sample_pan AIL_set_sample_pan_in_header
-#define AIL_set_sample_playback_rate AIL_set_sample_playback_rate_in_header
-
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define AIL_set_sample_type AIL_set_sample_type_in_header
-#endif
-#define AIL_set_sample_volume AIL_set_sample_volume_in_header
-#define AIL_set_stream_loop_count AIL_set_stream_loop_count_in_header
-#define AIL_set_stream_ms_position AIL_set_stream_ms_position_in_header
-
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define AIL_set_stream_pan AIL_set_stream_pan_in_header
-#define AIL_set_stream_playback_rate AIL_set_stream_playback_rate_in_header
-#endif
-#define AIL_set_stream_volume AIL_set_stream_volume_in_header
-#define AIL_shutdown AIL_shutdown_in_header
-#define AIL_start_sample AIL_start_sample_in_header
-#define AIL_start_stream AIL_start_stream_in_header
-#define AIL_startup AIL_startup_in_header
-
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define AIL_stop_sample AIL_stop_sample_in_header
-#define AIL_stream_loop_count AIL_stream_loop_count_in_header
-#endif
-#define AIL_stream_ms_position AIL_stream_ms_position_in_header
-
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define AIL_stream_pan AIL_stream_pan_in_header
-#define AIL_stream_playback_rate AIL_stream_playback_rate_in_header
-#endif
-#define AIL_stream_status AIL_stream_status_in_header
-
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define AIL_stream_volume AIL_stream_volume_in_header
-#endif
-#define AIL_waveOutClose AIL_waveOutClose_in_header
-#define AIL_waveOutOpen AIL_waveOutOpen_in_header
 #define PostMessageA PostMessageA_in_header
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
 #include "Develop/Units/Msx/msx_dig_driver.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef AIL_active_sample_count
-#endif
-#undef AIL_allocate_sample_handle
-#undef AIL_close_stream
-#undef AIL_digital_handle_reacquire
-#undef AIL_digital_handle_release
-#undef AIL_end_sample
-#undef AIL_get_preference
-
-#if !defined(REBREW_GOLD)
-#undef AIL_get_timer_highest_delay
-#endif
-#undef AIL_init_sample
-#undef AIL_last_error
-#undef AIL_open_stream
-#undef AIL_pause_stream
-#undef AIL_register_EOS_callback
-
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef AIL_register_stream_callback
-#endif
-#undef AIL_release_sample_handle
-#undef AIL_resume_sample
-#undef AIL_sample_loop_count
-#undef AIL_sample_ms_position
-#undef AIL_sample_pan
-#undef AIL_sample_playback_rate
-#undef AIL_sample_position
-#undef AIL_sample_status
-#undef AIL_sample_volume
-#undef AIL_set_digital_master_volume
-#undef AIL_set_named_sample_file
-#undef AIL_set_preference
-
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef AIL_set_sample_file
-#endif
-#undef AIL_set_sample_loop_count
-#undef AIL_set_sample_ms_position
-#undef AIL_set_sample_pan
-#undef AIL_set_sample_playback_rate
-
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef AIL_set_sample_type
-#endif
-#undef AIL_set_sample_volume
-#undef AIL_set_stream_loop_count
-#undef AIL_set_stream_ms_position
-
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef AIL_set_stream_pan
-#undef AIL_set_stream_playback_rate
-#endif
-#undef AIL_set_stream_volume
-#undef AIL_shutdown
-#undef AIL_start_sample
-#undef AIL_start_stream
-#undef AIL_startup
-
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef AIL_stop_sample
-#undef AIL_stream_loop_count
-#endif
-#undef AIL_stream_ms_position
-
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef AIL_stream_pan
-#undef AIL_stream_playback_rate
-#endif
-#undef AIL_stream_status
-
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef AIL_stream_volume
-#endif
-#undef AIL_waveOutClose
-#undef AIL_waveOutOpen
 #undef PostMessageA
 /* clang-format on */
 
@@ -167,12 +11,8 @@ typedef void(__stdcall* AIL_INIT_SAMPLE_FN)(int);
 
 #if defined(REBREW_GOLD)
 typedef void(__stdcall* MSX_START_SAMPLE_PROC)(int);
-
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 typedef void(__stdcall* MSX_START_SAMPLE_FN)(int);
-
 #endif
 typedef void(__stdcall* AIL_END_SAMPLE_FN)(int);
 
@@ -196,22 +36,10 @@ __declspec(dllimport) int __stdcall PostMessageA(int, unsigned int, int*, int);
 __declspec(dllimport) void __stdcall AIL_set_preference(int, int);
 __declspec(dllimport) int __stdcall AIL_allocate_sample_handle(int);
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-__declspec(dllimport) int __stdcall AIL_set_sample_file(int, int, int);
-#endif
 __declspec(dllimport) int __stdcall AIL_set_named_sample_file(int, int, int, int, int);
-
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-__declspec(dllimport) void __stdcall AIL_set_sample_type(int, int, int);
-__declspec(dllimport) int __stdcall AIL_active_sample_count(int);
-#endif
 __declspec(dllimport) void __stdcall AIL_release_sample_handle(int);
 __declspec(dllimport) void __stdcall AIL_init_sample(int);
 __declspec(dllimport) void __stdcall AIL_start_sample(int);
-
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-__declspec(dllimport) void __stdcall AIL_stop_sample(int);
-#endif
 __declspec(dllimport) void __stdcall AIL_resume_sample(int);
 __declspec(dllimport) void __stdcall AIL_end_sample(int);
 __declspec(dllimport) void __stdcall AIL_set_sample_volume(int, int);
@@ -229,31 +57,25 @@ __declspec(dllimport) int __stdcall AIL_set_sample_ms_position(int, int);
 __declspec(dllimport) int __stdcall AIL_register_EOS_callback(int, int);
 __declspec(dllimport) int __stdcall AIL_open_stream(int, int, int);
 __declspec(dllimport) void __stdcall AIL_close_stream(int);
-
 __declspec(dllimport) void __stdcall AIL_start_stream(int);
 __declspec(dllimport) int __stdcall AIL_pause_stream(int, int);
-
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-__declspec(dllimport) int __stdcall AIL_set_stream_playback_rate(int, int);
-#endif
 __declspec(dllimport) int __stdcall AIL_set_stream_volume(int, int);
-
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-__declspec(dllimport) int __stdcall AIL_set_stream_pan(int, int);
-#endif
 __declspec(dllimport) int __stdcall AIL_set_stream_loop_count(int, int);
 __declspec(dllimport) int __stdcall AIL_set_stream_ms_position(int, int);
 __declspec(dllimport) int __stdcall AIL_stream_status(int);
+__declspec(dllimport) void __stdcall AIL_stream_ms_position(int, int*, int*);
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+__declspec(dllimport) int __stdcall AIL_set_sample_file(int, int, int);
+__declspec(dllimport) void __stdcall AIL_set_sample_type(int, int, int);
+__declspec(dllimport) int __stdcall AIL_active_sample_count(int);
+__declspec(dllimport) void __stdcall AIL_stop_sample(int);
+__declspec(dllimport) int __stdcall AIL_set_stream_playback_rate(int, int);
+__declspec(dllimport) int __stdcall AIL_set_stream_pan(int, int);
 __declspec(dllimport) int __stdcall AIL_stream_playback_rate(int);
 __declspec(dllimport) int __stdcall AIL_stream_volume(int);
 __declspec(dllimport) int __stdcall AIL_stream_pan(int);
 __declspec(dllimport) int __stdcall AIL_stream_loop_count(int);
-#endif
-__declspec(dllimport) void __stdcall AIL_stream_ms_position(int, int*, int*);
-
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 __declspec(dllimport) int __stdcall AIL_register_stream_callback(int, int);
 #endif
 

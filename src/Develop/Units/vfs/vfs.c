@@ -619,9 +619,8 @@ void vfs_AddFilePath(
 		vfs_AddFile(s, node, source, stamp, packed, archive, offset);
 	}
 }
-#endif
 
-#if !defined(REBREW_SERVER)
+#else
 /* ADDRESS: GOLD 0x0042f4d0 */
 /* ADDRESS: GOLDTL 0x0042ed00 */
 /* ADDRESS: GOLDDETL 0x004287c0 */
@@ -771,9 +770,8 @@ VFS_DIR* vfs_FindPathNode(char* path, VFS_DIR* dir)
 	}
 	return cur;
 }
-#endif
 
-#if !defined(REBREW_SERVER)
+#else
 /* ADDRESS: GOLD 0x0042f7e0 */
 /* ADDRESS: GOLDTL 0x0042f010 */
 /* ADDRESS: GOLDDETL 0x00428ad0 */
@@ -935,9 +933,8 @@ char* vfs_BuildDirPath(VFS_DIR* dir, VFS_DIR* stop, char* out)
 	}
 	return out;
 }
-#endif
 
-#if !defined(REBREW_SERVER)
+#else
 /* SIZE 0x11c */
 typedef struct Node {
 	char name[0x100];
@@ -1065,9 +1062,8 @@ char* vfs_GetFilePathOf(char* path, VFS_DIR* root, VFS_DIR* stop, char* out)
 	REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 793, "vfs_GetFilePathOf(): file not found", 1);
 	return 0;
 }
-#endif
 
-#if !defined(REBREW_SERVER)
+#else
 
 /* ADDRESS: GOLDTL 0x0042f690 */
 /* ADDRESS: GOLD 0x0042fca0 */
@@ -1202,9 +1198,8 @@ VFS_DIR* vfs_MountPath(char* path, VFS_DIR* parent)
 	}
 	return dir;
 }
-#endif
 
-#if !defined(REBREW_SERVER)
+#else
 /* Mounts path below parent: a .BIN archive directly, or a directory tree whose
  * files and .BIN archives are added recursively; returns the new directory
  * node (sorted when parent is 0). */
@@ -1501,6 +1496,7 @@ char vfs_RemoveFile(char* path, VFS_DIR* root)
 }
 extern int unzGoToFilePos(char* file, unsigned long pos, unsigned long num);
 extern int unzOpenCurrentFile(char* file);
+extern long unztell(void* file);
 #if defined(REBREW_SERVER)
 /* Opens path below root (TL client 0x42ff50; its messages name it vfs:Open and vfs_Tfopen). mode letters:
  * R or W read or write, B or T binary or text, Z or N gzip or plain. A file inside a zip archive opens as
@@ -1686,8 +1682,7 @@ void* vfs_Tfopen(char* path, char* mode, VFS_DIR* root)
 done:
 	return stream;
 }
-#endif
-#if !defined(REBREW_SERVER)
+#else
 /* ADDRESS: GOLDTL 0x0042ff50 */
 /* ADDRESS: GOLDDETL 0x00429760 */
 /* ADDRESS: GOLD 0x00430470 */
@@ -1939,8 +1934,7 @@ int CloseVfsStream(void* stream)
 	}
 	return result;
 }
-#endif
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
+#else
 /* ADDRESS: GOLDTL 0x00430580 */
 /* ADDRESS: GOLDDETL 0x00429d90 */
 int CloseVfsStream(void* stream)
@@ -2433,9 +2427,8 @@ int vfs_GetChar(char* stream)
 	}
 	return -1;
 }
-#endif
 
-#if !defined(REBREW_SERVER)
+#else
 /* ADDRESS: GOLD 0x00430d90 */
 /* ADDRESS: GOLDTL 0x00430870 */
 /* ADDRESS: GOLDDETL 0x0042a080 */
@@ -2597,8 +2590,6 @@ done:
 /* ADDRESS: GOLDDE 0x00430fa0 */
 int vfs_fseek(char* s, int off, int whence)
 {
-	extern long unztell(void* file);
-	extern int unzOpenCurrentFile(char* file);
 	int r;
 	int pos;
 	void* buf;
@@ -2677,7 +2668,6 @@ int vfs_fseek(char* s, int off, int whence)
 /* Position in a memory, zip-member, gzip or plain stream; -1 on error. */
 long vfs_ftell(char* a)
 {
-	extern long unztell(void* file);
 	void* h;
 	long r;
 
@@ -2711,8 +2701,7 @@ long vfs_ftell(char* a)
 	}
 	return r;
 }
-#endif
-#if !defined(REBREW_SERVER)
+#else
 typedef struct VfsFlags {
 	unsigned char plain : 1;
 	unsigned char b1 : 1;
@@ -2884,8 +2873,7 @@ cleanup:
 	result = 0;
 	goto done;
 }
-#endif
-#if !defined(REBREW_SERVER)
+#else
 typedef struct {
 	unsigned char read : 1;
 	unsigned char b1 : 1;
@@ -2896,9 +2884,6 @@ typedef struct {
 	unsigned char b6 : 1;
 	unsigned char b7 : 1;
 } vfs_mode_bits_tl;
-
-#define VFS_CLIENT_GZIP_MAGIC_1F ((int) &g_gzip_magic_1f)
-#define VFS_CLIENT_GZIP_MAGIC_8B ((int) &g_gzip_magic_8b)
 
 /* ADDRESS: GOLDTL 0x00430cb0 */
 /* ADDRESS: GOLDDETL 0x0042a4c0 */
@@ -2948,7 +2933,7 @@ void* vfs_OpenStream(unsigned char* buf, unsigned int size, char* mode_flags)
 			if (size <= 10) { /* NOLINT(bugprone-branch-clone) */
 				mode18 = 0;
 			}
-			else if (buf[0] == *(int*) VFS_CLIENT_GZIP_MAGIC_1F && buf[1] == *(int*) VFS_CLIENT_GZIP_MAGIC_8B) {
+			else if (buf[0] == *(int*) ((int) &g_gzip_magic_1f) && buf[1] == *(int*) ((int) &g_gzip_magic_8b)) {
 				mode18 = 1;
 				goto inflate_setup;
 			}
@@ -2979,8 +2964,8 @@ void* vfs_OpenStream(unsigned char* buf, unsigned int size, char* mode_flags)
 		if (size < 0x12) {
 			goto cleanup;
 		}
-		buf[0] = *(unsigned char*) VFS_CLIENT_GZIP_MAGIC_1F;
-		buf[1] = *(unsigned char*) VFS_CLIENT_GZIP_MAGIC_8B;
+		buf[0] = *(unsigned char*) ((int) &g_gzip_magic_1f);
+		buf[1] = *(unsigned char*) ((int) &g_gzip_magic_8b);
 		buf[2] = 8;
 		buf[8] = 0;
 		buf[7] = 0;
@@ -3101,9 +3086,6 @@ int vfs_init(char* name, char flag)
 /* Existing client storage and native callees; these declarations allocate nothing. */
 #ifndef REBREW_SERVER
 #include "Develop/Units/Error/error_message.h"
-
-#define VA_42F420 ((int) vfs_BuildDirPath)
-
 #endif
 /* ADDRESS: GOLDDETL 0x0042a800 */
 /* ADDRESS: GOLDDE 0x00431510 */

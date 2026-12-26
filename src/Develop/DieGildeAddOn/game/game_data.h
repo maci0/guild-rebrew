@@ -441,8 +441,8 @@ extern const float g_const_2f;
 extern double gm_InitialExtraTraitScale;
 extern double gm_InitialTraitThirdComponentBase;
 extern int cut_ServerNextCutsceneId;
-extern int gv_FieldEntryCapacity[4];
-extern int gv_FieldWorkerCapacity[4];
+extern const int gv_FieldEntryCapacity[4];
+extern const int gv_FieldWorkerCapacity[4];
 extern int gm_ObjectQueryIdFilter;
 extern int gm_ObjectQueryOwnerFilter;
 extern unsigned short gm_ObjectQueryTypeFilter;
@@ -1287,7 +1287,7 @@ extern float flt_30_0;
 extern float flt_4_0;
 extern float g_alchemy_half;
 extern float g_alchemy_one;
-extern int gm_PowerOfTwoMasks[];
+extern const int gm_PowerOfTwoMasks[];
 extern const int g_field_worker_count_wt3[4];
 char* sim_CreateCitizen(
 	char flags,

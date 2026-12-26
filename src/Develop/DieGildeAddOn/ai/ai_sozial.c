@@ -6,6 +6,7 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/gold_client_globals.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
@@ -15,7 +16,6 @@
 
 extern pos14_7f4c00 gm_GameTime;
 #if defined(REBREW_GOLD)
-extern unsigned short gm_GameTimeHour;
 extern unsigned char* lpGebaeudeINST;
 #endif
 

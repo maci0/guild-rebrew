@@ -6,6 +6,7 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/client_actions.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -16,8 +17,6 @@
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 /* clang-format on */
-
-extern char* gm_CityEntity;
 
 void* gm_LookupEntityRecordById(int);
 int gm_AmountToUnits(int, unsigned char);

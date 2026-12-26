@@ -30,24 +30,14 @@
 #undef SetCursorPos
 /* clang-format on */
 
-#if !defined(REBREW_GOLD)
-#define INPUT_STATE_C_ADDR ((int) io_ActiveInputState + 0x20)
-#endif
-
 #if defined(REBREW_GOLD)
 #define INPUT_STATE_C_ADDR ((int) &io_ActiveInputCursorX + 0x20)
 #define g_14ce980 g_1467440
-#define MIN410F20(a, b) ((a) < (b) ? (a) : (b))
-#define MAX410F20(a, b) ((a) > (b) ? (a) : (b))
+#else
+#define INPUT_STATE_C_ADDR ((int) io_ActiveInputState + 0x20)
 #endif
-
-#if !defined(REBREW_GOLD)
-#define MIN411FE0(a, b) ((a) < (b) ? (a) : (b))
-#define MAX411FE0(a, b) ((a) > (b) ? (a) : (b))
-#define IO_MOUSE_SCALE ((int) &io_MouseSensitivityLevel)
-#endif
-#define IO_KEY_DOWN_ADDRESS ((int) io_KeyDownTable)
-#define IO_KEY_UP_ADDRESS ((int) io_KeyUpTable)
+#define IO_MIN(a, b) ((a) < (b) ? (a) : (b))
+#define IO_MAX(a, b) ((a) > (b) ? (a) : (b))
 
 typedef int(__stdcall* INPUT_ACQUIRE_FN)(int*);
 
@@ -105,9 +95,7 @@ typedef struct MouseDevice410F20 {
 	MouseVtbl410F20* vtbl;
 } MouseDevice410F20;
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 typedef struct {
 	int dwOfs;
 	int dwData;
@@ -214,9 +202,7 @@ extern volatile int tb_TimerTicks;
 
 #if defined(REBREW_GOLD)
 extern IoInputSlot g_1467440[];
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 extern IoInputSlot g_14ce980[];
 #endif
 
@@ -227,7 +213,6 @@ extern int io_QueuedInputLastPending;
 extern short io_CursorXGold;
 extern short io_CursorYGold;
 extern int io_MiddleButtonHeld;
-extern short io_ActiveInputCursorX;
 extern short CursorY2;
 extern short io_ActiveInputDeltaX;
 extern short io_ActiveInputDeltaY;
@@ -408,9 +393,7 @@ char io_DownKeyDown;
 
 #if defined(REBREW_GOLD)
 short io_PolledCursorX;
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 int io_PolledCursorState[19];
 #endif
 
@@ -636,8 +619,6 @@ int io_AcquireMouse(int enable)
 
 #if defined(REBREW_GOLD)
 #define io_ActiveInputState (&io_ActiveInputCursorX)
-#endif
-#if defined(REBREW_GOLD)
 #define io_MouseY CursorY2
 #endif
 /* ADDRESS: GOLDDETL 0x00410480 */
@@ -753,8 +734,6 @@ int io_InitDirectInput(HWND hwnd, HINSTANCE hinst, int flags)
 }
 #if defined(REBREW_GOLD)
 #undef io_MouseY
-#endif
-#if defined(REBREW_GOLD)
 #undef io_ActiveInputState
 #endif
 
@@ -785,11 +764,7 @@ void io_ShutdownInput(void)
 
 #if defined(REBREW_GOLD)
 #define io_ActiveInputState (*(int (*)[19]) & io_ActiveInputCursorX)
-#endif
-#if defined(REBREW_GOLD)
 #define io_PolledCursorState (*(int (*)[19]) & io_PolledCursorX)
-#endif
-#if defined(REBREW_GOLD)
 #define io_MouseY CursorY2
 #endif
 /* ADDRESS: GOLD 0x00410ac0 */
@@ -942,11 +917,7 @@ void io_UpdateMouseClickState(void)
 }
 #if defined(REBREW_GOLD)
 #undef io_MouseY
-#endif
-#if defined(REBREW_GOLD)
 #undef io_PolledCursorState
-#endif
-#if defined(REBREW_GOLD)
 #undef io_ActiveInputState
 #endif
 
@@ -1098,15 +1069,13 @@ void io_PollMouseInput(void)
 			io_UpdateMouseClickState();
 			return;
 		}
-		io_ActiveInputCursorX = (short) MAX410F20(io_MouseLeftBound, MIN410F20(pt.x, io_MouseRightBound));
-		CursorY2 = (short) MAX410F20(io_MouseTopBound, MIN410F20(pt.y, io_MouseBottomBound));
+		io_ActiveInputCursorX = (short) IO_MAX(io_MouseLeftBound, IO_MIN(pt.x, io_MouseRightBound));
+		CursorY2 = (short) IO_MAX(io_MouseTopBound, IO_MIN(pt.y, io_MouseBottomBound));
 	}
 	io_UpdateMouseClickState();
 }
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 /* ADDRESS: GOLDTL 0x00411fe0 */
 /* ADDRESS: GOLDDETL 0x00410c40 */
 void io_PollMouseInput(void)
@@ -1140,17 +1109,17 @@ void io_PollMouseInput(void)
 		}
 		switch (ev.dwOfs) {
 		case 0:
-			v = ((*(int*) IO_MOUSE_SCALE / 256.0f) * ev.dwData);
+			v = ((*(int*) ((int) &io_MouseSensitivityLevel) / 256.0f) * ev.dwData);
 			*(short*) io_ActiveInputState += (short) v;
 			((short*) io_ActiveInputState)[3] = v;
 			break;
 		case 4:
-			v = ((*(int*) IO_MOUSE_SCALE / 256.0f) * ev.dwData);
+			v = ((*(int*) ((int) &io_MouseSensitivityLevel) / 256.0f) * ev.dwData);
 			io_MouseY += (short) v;
 			((short*) io_ActiveInputState)[4] = v;
 			break;
 		case 8:
-			v = *(int*) IO_MOUSE_SCALE * ev.dwData;
+			v = *(int*) ((int) &io_MouseSensitivityLevel) * ev.dwData;
 			v >>= 8;
 			if (v > 0) {
 				io_ActiveInputState[17] = 1;
@@ -1240,8 +1209,8 @@ void io_PollMouseInput(void)
 			io_UpdateMouseClickState();
 			return;
 		}
-		*(short*) io_ActiveInputState = (short) MAX411FE0(io_MouseLeftBound, MIN411FE0(pt.x, io_MouseRightBound));
-		io_MouseY = (short) MAX411FE0(io_MouseTopBound, MIN411FE0(pt.y, io_MouseBottomBound));
+		*(short*) io_ActiveInputState = (short) IO_MAX(io_MouseLeftBound, IO_MIN(pt.x, io_MouseRightBound));
+		io_MouseY = (short) IO_MAX(io_MouseTopBound, IO_MIN(pt.y, io_MouseBottomBound));
 	}
 	io_UpdateMouseClickState();
 }
@@ -1335,13 +1304,13 @@ void io_PollKeyboardInput(void)
 			if (io_InputSuspended == 0) {
 				ofs = ev.ofs;
 				io_LastKeyScancode = ofs;
-				((unsigned char*) IO_KEY_DOWN_ADDRESS)[(unsigned char) ofs] = one;
+				((unsigned char*) ((int) io_KeyDownTable))[(unsigned char) ofs] = one;
 			}
 		}
 		else if (io_InputSuspended == 0) {
 			ofs = ev.ofs;
-			((unsigned char*) IO_KEY_DOWN_ADDRESS)[ofs] = 0;
-			((unsigned char*) IO_KEY_UP_ADDRESS)[ofs] = one;
+			((unsigned char*) ((int) io_KeyDownTable))[ofs] = 0;
+			((unsigned char*) ((int) io_KeyUpTable))[ofs] = one;
 		}
 	} while (hr >= 0);
 	if (io_LastKeyScancode != 0) {
@@ -1356,12 +1325,12 @@ void io_PollKeyboardInput(void)
 		key = *(unsigned char*) &io_RepeatKeyScancode;
 	}
 	if (key != 0) {
-		if (io_LastKeyScancode == 0 && ((unsigned char*) IO_KEY_DOWN_ADDRESS)[io_RepeatKeyScancode & 0xff] != 0 &&
+		if (io_LastKeyScancode == 0 && ((unsigned char*) ((int) io_KeyDownTable))[io_RepeatKeyScancode & 0xff] != 0 &&
 			(unsigned int) tb_TimerTicks > (unsigned int) stamp + 5) {
 			io_LastKeyScancode = key;
 			io_RepeatKeyTick = tb_TimerTicks;
 		}
-		if (((unsigned char*) IO_KEY_DOWN_ADDRESS)[io_RepeatKeyScancode & 0xff] == 0) {
+		if (((unsigned char*) ((int) io_KeyDownTable))[io_RepeatKeyScancode & 0xff] == 0) {
 			*(unsigned char*) &io_RepeatKeyScancode = 0;
 			io_RepeatKeyTick = 0x4e729fff;
 		}

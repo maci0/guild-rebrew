@@ -77,13 +77,7 @@ extern char ai_ProductionGoodsPlans[];
 extern int ai_MeisterTradeAbortFlag;
 extern char gm_EntityIdField[];
 #define FERN_RESOURCE_BASE ((int) ai_ResourceRequests)
-#define FERN_PRODUCTION_BASE ((int) ai_ProductionGoodsPlans)
-#define FERN_DISPATCH_FLAG ((int) &ai_MeisterTradeAbortFlag)
 #define FERN_ENTITY_IDS ((int) gm_EntityIdField)
-#define FERN_ENTITY_STOCK ((int) (gm_EntityIdField + 0x174))
-#define FERN_STOCK_FORMAT ((int) "ai_MeisterTradeFernEinkauf(): Von Auto in \"%s\" %li Einheiten %s entladen")
-#define FERN_SELL_FORMAT ((int) "ai_MeisterTradeFernEinkauf(): Fake-Verkauf aus Auto in \"%s\" von %li Einheiten %s")
-#define FERN_TRADE_FORMAT ((int) "cm_RequestSellObjekt(%i, %i, %i, %i, %i, %i)")
 #define FERN_TRACE_TAG ((int) "Fernh\xe4ndler")
 
 /* ADDRESS: GOLDTL 0x0048c5b0 */
@@ -171,14 +165,14 @@ int ai_MeisterTradeFernEinkauf(void* meisterArg, void* warehouseArg)
 			if (*(unsigned short*) pPtr != 0) {
 				sprintf(
 					log_message,
-					(char*) FERN_STOCK_FORMAT,
+					"ai_MeisterTradeFernEinkauf(): Von Auto in \"%s\" %li Einheiten %s entladen",
 					meister->home_building.s32 + 5,
 					st.goods_quantities[i],
 					*(unsigned short*) pPtr * 0x41 + 1 + lpObjektePROT
 				);
 				tmp = 0;
 				for (currency = FERN_RESOURCE_BASE; tmp == 0; currency += 0x40) {
-					if (currency >= FERN_PRODUCTION_BASE) {
+					if (currency >= ((int) ai_ProductionGoodsPlans)) {
 						break;
 					}
 					if (*(int*) currency == (int) *(unsigned short*) pPtr) {
@@ -188,14 +182,14 @@ int ai_MeisterTradeFernEinkauf(void* meisterArg, void* warehouseArg)
 				if (st.goods_quantities[i] != 0) {
 					sprintf(
 						log_message,
-						(char*) FERN_SELL_FORMAT,
+						"ai_MeisterTradeFernEinkauf(): Fake-Verkauf aus Auto in \"%s\" von %li Einheiten %s",
 						meister->home_building.s32 + 5,
 						st.goods_quantities[i],
 						*(unsigned short*) pPtr * 0x41 + 1 + lpObjektePROT
 					);
 					sprintf(
 						log_message,
-						(char*) FERN_TRADE_FORMAT,
+						"cm_RequestSellObjekt(%i, %i, %i, %i, %i, %i)",
 						-1,
 						cart_contents->entity_id.s32,
 						*(unsigned short*) pPtr,
@@ -263,7 +257,8 @@ int ai_MeisterTradeFernEinkauf(void* meisterArg, void* warehouseArg)
 		{
 			for (currency = 1; currency < 4; currency++) {
 				tmp = gm_QueryEntitySum(
-					*(int*) (FERN_ENTITY_STOCK + *(unsigned short*) (meister->home_building.s32 + 0x27) * 0x21c),
+					*(int*) (((int) (gm_EntityIdField + 0x174)) +
+							 *(unsigned short*) (meister->home_building.s32 + 0x27) * 0x21c),
 					currency
 				);
 				if (tmp < currency_stock_totals[currency]) {
@@ -304,7 +299,7 @@ int ai_MeisterTradeFernEinkauf(void* meisterArg, void* warehouseArg)
 		}
 		i = 0;
 		if (k < 3) {
-			pPtr = (char*) (FERN_PRODUCTION_BASE + 0x4c);
+			pPtr = (char*) (((int) ai_ProductionGoodsPlans) + 0x4c);
 			while (1) {
 				if (i >= ai_ProductionGoodsCount) {
 					break;
@@ -321,7 +316,7 @@ int ai_MeisterTradeFernEinkauf(void* meisterArg, void* warehouseArg)
 						}
 						sprintf(
 							log_message,
-							(char*) FERN_TRADE_FORMAT,
+							"cm_RequestSellObjekt(%i, %i, %i, %i, %i, %i)",
 							cart_contents->entity_id.s32,
 							warehouse->entity_id.s32,
 							*(int*) (pPtr - 0x4c),
@@ -366,7 +361,7 @@ int ai_MeisterTradeFernEinkauf(void* meisterArg, void* warehouseArg)
 		m.trade_cart_entity_id = *(int*) (trade_cart + 2);
 		m.f5c = tmp;
 		m.meister_entity_id = meister->entity_id.s32;
-		if (*(int*) FERN_DISPATCH_FLAG == 0) {
+		if (*(int*) ((int) &ai_MeisterTradeAbortFlag) == 0) {
 			cm_SendCopyEntityData(&m);
 			ai_DispatchedTradeCount++;
 		}

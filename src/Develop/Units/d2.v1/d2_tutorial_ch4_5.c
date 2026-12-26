@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/gold_client_globals.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/Units/Msx/msx.h"
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
@@ -20,7 +21,6 @@ typedef struct {
 } Name5;
 
 extern int* const d2_TutorialState;
-extern int main_FrameLoopDepth;
 extern char d2_MenuPlayerSetup[];
 extern char d2_PlayerProfession;
 extern int d2_PlayerCoatOfArms;
@@ -29,10 +29,6 @@ extern char d2_PlayerFaith;
 extern char d2_PlayerFirstName[];
 extern char d2_PlayerFamilyName[];
 extern int d2_PlayerHeadIcon;
-extern char* txt_TextEntries[];
-#ifdef REBREW_GOLD
-extern char io_LastKeyScancode;
-#endif
 extern int d2_CompletedTutorialFlags[5];
 
 #pragma intrinsic(strcpy)
@@ -400,12 +396,6 @@ fail:
 	return 0;
 }
 
-#if defined(REBREW_GOLD)
-#define TUTORIAL_SCREEN_WIDTH (*(unsigned short*) &d2_ViewportWidth)
-#else
-#define TUTORIAL_SCREEN_WIDTH d2_ViewportWidth
-#endif
-
 /* ADDRESS: GOLDDETL 0x005694d0 */
 /* ADDRESS: GOLDDE 0x0057aeb0 */
 int* d2_CreateTutorialChapter5(void)
@@ -684,7 +674,8 @@ int* d2_CreateTutorialChapter5(void)
 	if (p[0x19] == 0) {
 		goto fail;
 	}
-	if (TUTORIAL_SCREEN_WIDTH == 800) {
+#if defined(REBREW_GOLD)
+	if ((*(unsigned short*) &d2_ViewportWidth) == 800) {
 		((float*) p[0x19])[0] = 140.0f;
 		((float*) p[0x19])[1] = 170.0f;
 		((float*) p[0x19])[2] = 250.0f;
@@ -694,7 +685,7 @@ int* d2_CreateTutorialChapter5(void)
 		((float*) p[0x19])[6] = 600.0f;
 		((float*) p[0x19])[7] = 305.0f;
 	}
-	else if (TUTORIAL_SCREEN_WIDTH == 1024) {
+	else if ((*(unsigned short*) &d2_ViewportWidth) == 1024) {
 		((float*) p[0x19])[0] = 250.0f;
 		((float*) p[0x19])[1] = 255.0f;
 		((float*) p[0x19])[2] = 400.0f;
@@ -717,7 +708,7 @@ int* d2_CreateTutorialChapter5(void)
 	((float*) p[0x19])[8] = 35.0f;
 	((float*) p[0x19])[9] = 177.0f;
 	((float*) p[0x19])[10] = 106.0f;
-	if (TUTORIAL_SCREEN_WIDTH == 800) {
+	if ((*(unsigned short*) &d2_ViewportWidth) == 800) {
 		((float*) p[0x19])[11] = 700.0f;
 		((float*) p[0x19])[12] = 310.0f;
 		((float*) p[0x19])[13] = 700.0f;
@@ -727,7 +718,53 @@ int* d2_CreateTutorialChapter5(void)
 		((float*) p[0x19])[17] = 700.0f;
 		((float*) p[0x19])[18] = 310.0f;
 	}
-	else if (TUTORIAL_SCREEN_WIDTH == 1024) {
+	else if ((*(unsigned short*) &d2_ViewportWidth) == 1024) {
+#else
+	if (d2_ViewportWidth == 800) {
+		((float*) p[0x19])[0] = 140.0f;
+		((float*) p[0x19])[1] = 170.0f;
+		((float*) p[0x19])[2] = 250.0f;
+		((float*) p[0x19])[3] = 290.0f;
+		((float*) p[0x19])[4] = 450.0f;
+		((float*) p[0x19])[5] = 290.0f;
+		((float*) p[0x19])[6] = 600.0f;
+		((float*) p[0x19])[7] = 305.0f;
+	}
+	else if (d2_ViewportWidth == 1024) {
+		((float*) p[0x19])[0] = 250.0f;
+		((float*) p[0x19])[1] = 255.0f;
+		((float*) p[0x19])[2] = 400.0f;
+		((float*) p[0x19])[3] = 400.0f;
+		((float*) p[0x19])[4] = 600.0f;
+		((float*) p[0x19])[5] = 450.0f;
+		((float*) p[0x19])[6] = 710.0f;
+		((float*) p[0x19])[7] = 390.0f;
+	}
+	else {
+		((float*) p[0x19])[0] = 626.0f;
+		((float*) p[0x19])[1] = 350.0f;
+		((float*) p[0x19])[2] = 636.0f;
+		((float*) p[0x19])[3] = 430.0f;
+		((float*) p[0x19])[4] = 376.0f;
+		((float*) p[0x19])[5] = 440.0f;
+		((float*) p[0x19])[6] = 336.0f;
+		((float*) p[0x19])[7] = 320.0f;
+	}
+	((float*) p[0x19])[8] = 35.0f;
+	((float*) p[0x19])[9] = 177.0f;
+	((float*) p[0x19])[10] = 106.0f;
+	if (d2_ViewportWidth == 800) {
+		((float*) p[0x19])[11] = 700.0f;
+		((float*) p[0x19])[12] = 310.0f;
+		((float*) p[0x19])[13] = 700.0f;
+		((float*) p[0x19])[14] = 310.0f;
+		((float*) p[0x19])[15] = 700.0f;
+		((float*) p[0x19])[16] = 310.0f;
+		((float*) p[0x19])[17] = 700.0f;
+		((float*) p[0x19])[18] = 310.0f;
+	}
+	else if (d2_ViewportWidth == 1024) {
+#endif
 		((float*) p[0x19])[11] = 924.0f;
 		((float*) p[0x19])[12] = 310.0f;
 		((float*) p[0x19])[13] = 924.0f;
@@ -1285,7 +1322,6 @@ typedef struct D2_CONTROL_TL {
 	int flags_1d0;
 	char pad1c4[0x2ec - 0x1c4];
 } D2_CONTROL_TL;
-#define d2_Controls ((char*) d2_Controls)
 #endif
 
 /* ADDRESS: GOLDTL 0x005845e0 */
@@ -1316,9 +1352,9 @@ int d2_ChooseTutorial(void)
 		item = (char*) d2_GetWindowListItem((int) menu, 2, (int) item);
 		ids[i] = (int) item;
 		index = (int) item;
-		(*&((D2_CONTROL_TL*) d2_Controls)[index].value_058) = 1;
-		(*&((D2_CONTROL_TL*) d2_Controls)[index].value_038) = d2_CompletedTutorialFlags[i];
-		(*&((D2_CONTROL_TL*) d2_Controls)[index].flags_1d0) &= -3;
+		(*&((D2_CONTROL_TL*) ((char*) d2_Controls))[index].value_058) = 1;
+		(*&((D2_CONTROL_TL*) ((char*) d2_Controls))[index].value_038) = d2_CompletedTutorialFlags[i];
+		(*&((D2_CONTROL_TL*) ((char*) d2_Controls))[index].flags_1d0) &= -3;
 	}
 	item = (char*) io_AppendText("%ia[%s]$N", 0x3f20);
 	result = d2_GetWindowListItem((int) menu, 2, (int) item);
@@ -1337,7 +1373,7 @@ int d2_ChooseTutorial(void)
 				index = index * 0x40 - index;
 				index = index * 0xc;
 #endif
-				if (*&((D2_CONTROL_TL*) (d2_Controls + index))->value_038 != 0) {
+				if (*&((D2_CONTROL_TL*) (((char*) d2_Controls) + index))->value_038 != 0) {
 					d2_SetElementEnabled(result, 1);
 					break;
 				}
@@ -1364,7 +1400,7 @@ int d2_ChooseTutorial(void)
 						index = index * 0x40 - index;
 						index = index * 0xc;
 #endif
-						if (*&((D2_CONTROL_TL*) (d2_Controls + index))->value_038 != 0) {
+						if (*&((D2_CONTROL_TL*) (((char*) d2_Controls) + index))->value_038 != 0) {
 							n++;
 							d2_CompletedTutorialFlags[k] = 1;
 						}
@@ -1382,9 +1418,6 @@ int d2_ChooseTutorial(void)
 	d2_DestroyForm((int) menu);
 	return flag;
 }
-#ifdef REBREW_GOLD
-#undef d2_Controls
-#endif
 
 char* d2_TutorialExecStateNames[13] = {
 	"FTDisabled",

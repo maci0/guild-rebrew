@@ -18,6 +18,8 @@
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/game_timestamp.h"
+#include "Develop/DieGildeAddOn/game/gold_client_globals.h"
 /* clang-format on */
 
 #define max(a, b) ((a) > (b) ? (a) : (b))
@@ -160,8 +162,6 @@ Ent* gm_LookupEntityRecordById(int id);
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 unsigned short gm_RandomMod(int n);
 int ai_SelectRankedCandidates(char* e, int a, int* b, int c, float r, int* out);
-extern pos14_7f4c00 gm_GameTime;
-extern unsigned short gm_GameTimeHour;
 extern char* ai_FeudTargetEntity;
 /* SIZE 0x8 */
 int ai_FindEntityInFavorRange(
@@ -1742,8 +1742,6 @@ int ai_DispatchDunkleEcke(char* actor, char* target, char* secondary)
 }
 #pragma optimize("", on)
 
-static const float flt_0_5 = 0.5f;
-
 /* ADDRESS: GOLDTL 0x004ab1a0 */
 /* ADDRESS: GOLDDETL 0x004994e0 */
 /* ADDRESS: GOLDDE 0x004ab080 */
@@ -1809,7 +1807,7 @@ int ai_FindDunkleEckeStraftat(unsigned short* subject, AM_METHOD_RESULT* firstMe
 							if (gm_RandomMod(0xc) > (unsigned short) rec.x8) {
 								return 0;
 							}
-							if ((float) gm_RandomFloat01() < *&flt_0_5) {
+							if ((float) gm_RandomFloat01() < 0.5f) {
 								memset(firstMessage, 0, 0x18);
 								memset(secondMessage, 0, 0x18);
 							}

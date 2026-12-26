@@ -20,19 +20,6 @@
 #define gm_ReplaceActivePlayerCardSlot gm_ReplacePlayerCardSlot
 #endif
 
-#if !defined(REBREW_GOLD)
-#define POKER_BUTTON_TEXT ((int) txt_TextEntries + 0x10924)
-#define POKER_WINDOW_EXTENT ((int) d2_Windows + 0x254)
-#define POKER_TEXT_0 ((int) txt_TextEntries + 0x108fc)
-#define POKER_TEXT_1 ((int) txt_TextEntries + 0x10900)
-#define POKER_TEXT_2 ((int) txt_TextEntries + 0x10904)
-#define POKER_TEXT_3 ((int) txt_TextEntries + 0x10908)
-#define POKER_TEXT_4 ((int) txt_TextEntries + 0x1090c)
-#define POKER_TEXT_5 ((int) txt_TextEntries + 0x10910)
-#define POKER_TEXT_6 ((int) txt_TextEntries + 0x10914)
-#define POKER_TEXT_7 ((int) txt_TextEntries + 0x10918)
-#endif
-
 /* SIZE 0x1c */
 typedef struct {
 	int win;
@@ -92,9 +79,7 @@ typedef struct {
 	char pad60[0x28c];
 } D2_CARD_CTL;
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 /* SIZE 0x3cc */
 typedef struct {
 	char pad0[0xc];
@@ -158,28 +143,12 @@ void d2_SetOverlayAnimation(int, int);
 int d2_SetForm(int dlg, int stage);
 void d2_CreateButtonRow(int windowId, int y, int* outIds, int labelCount, ...);
 
-#if defined(REBREW_GOLD)
-extern int d2_CardGameAnte;
-extern int d2_CardGameMaxBet;
-int d2_AddWindowValueGauge(
-	int x,
-	int y,
-	int barLength,
-	int value,
-	int maxValue,
-	int resourceId,
-	int flags,
-	int windowId
-);
-int gm_AmountToUnits(int a, unsigned char k);
-#endif
-
-#if !defined(REBREW_GOLD)
-extern s_1015f4c d2_WindowMetricsView[];
 extern int d2_CardGameAnte;
 extern int d2_CardGameMaxBet;
 int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
-int gm_AmountToUnits(int, char);
+int gm_AmountToUnits(int a, unsigned char k);
+#if !defined(REBREW_GOLD)
+extern s_1015f4c d2_WindowMetricsView[];
 #endif
 extern CARD_GAME d2_CardGameState;
 
@@ -207,9 +176,7 @@ int d2_GetControlValue(int);
 #if defined(REBREW_GOLD)
 void d2_CloseExpelWorkersWindow(void);
 int gm_ReplacePlayerCardSlot(int a1);
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 extern Win_1015f40 d2_Windows[0x60];
 #endif
 extern short d2_CardGameWinner;
@@ -230,15 +197,8 @@ int d2_CardGameButtonIds[5] = {0, 0, 0, 0, 0};
 int d2_CardGameBetGaugeId = 0;
 CARD_GAME d2_CardGameState;
 
-#if defined(REBREW_GOLD)
 int d2_CardGameAnte;
 int d2_CardGameMaxBet;
-#endif
-
-#if !defined(REBREW_GOLD)
-int d2_CardGameAnte;
-int d2_CardGameMaxBet;
-#endif
 short d2_CardGameWinner;
 
 /* ADDRESS: GOLDTL 0x005e6ba0 */
@@ -325,9 +285,7 @@ void d2_UpdateCardGameBetGauge(int show)
 	}
 }
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 /* ADDRESS: GOLDDETL 0x005c7fd0 */
 void d2_UpdateCardGameBetGauge(int show)
 {
@@ -368,9 +326,7 @@ void d2_CloseExpelWorkersWindow(void)
 	d2_CardGameFormId = -1;
 }
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 /* ADDRESS: GOLDTL 0x005e6dd0 */
 /* ADDRESS: GOLDDETL 0x005c8090 */
 void d2_DestroyCardGameForm(void)
@@ -390,9 +346,6 @@ void d2_FinalizeCardGameFormNoop(void)
 #endif
 #if defined(REBREW_GOLD)
 #define d2_DestroyCardGameForm d2_CloseExpelWorkersWindow
-#endif
-#if !defined(REBREW_GOLD)
-#define gm_AmountToUnits ((int (*)(int, unsigned char)) gm_AmountToUnits)
 #endif
 /* ADDRESS: GOLDTL 0x005e6e00 */
 /* ADDRESS: GOLD 0x005da180 */
@@ -742,9 +695,6 @@ int d2_RunCardGameDialog(void)
 	d2_DestroyForm(dialog_id);
 	return 0;
 }
-#if !defined(REBREW_GOLD)
-#undef gm_AmountToUnits
-#endif
 #if defined(REBREW_GOLD)
 #undef d2_DestroyCardGameForm
 #endif
@@ -1005,7 +955,7 @@ void d2_ShowPokerHandsDialog(void)
 	d2_SetForm(dialog_id, 1);
 	io_AppendText((char*) 0x423e);
 	d2_SetForm(dialog_id, 3);
-	d2_CreateButtonRow((d2_CurrentWindowId), 0, &close_button_id, 1, (*(char**) POKER_BUTTON_TEXT));
+	d2_CreateButtonRow((d2_CurrentWindowId), 0, &close_button_id, 1, (*(char**) ((int) txt_TextEntries + 0x10924)));
 	d2_SetForm(dialog_id, 2);
 	description_width = *(int*) ((d2_CurrentWindowId) * 0x3cc + (int) d2_WindowMetricsView) - 0xd2;
 	content_window_or_control_id = (d2_CurrentWindowId);
@@ -1033,7 +983,8 @@ void d2_ShowPokerHandsDialog(void)
 	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].value_060 = 1;
 	content_window_or_control_id = d2_AddElementToWindow(0x85, 0xa0, 0x78a, (d2_CurrentWindowId));
 	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].value_060 = 1;
-	content_window_or_control_id = d2_ShowTxt(0xcb, 0xc9, (*(char**) POKER_TEXT_0), (d2_CurrentWindowId));
+	content_window_or_control_id =
+		d2_ShowTxt(0xcb, 0xc9, (*(char**) ((int) txt_TextEntries + 0x108fc)), (d2_CurrentWindowId));
 	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].width = description_width;
 	d2_SetElementFont(content_window_or_control_id, 0x54);
 	content_window_or_control_id = d2_AddElementToWindow(5, 0x10d, 0x779, (d2_CurrentWindowId));
@@ -1046,7 +997,8 @@ void d2_ShowPokerHandsDialog(void)
 	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].value_03c = 1;
 	content_window_or_control_id = d2_AddElementToWindow(0x85, 0x10d, 0x78a, (d2_CurrentWindowId));
 	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].value_060 = 1;
-	content_window_or_control_id = d2_ShowTxt(0xcb, 0x136, (*(char**) POKER_TEXT_1), (d2_CurrentWindowId));
+	content_window_or_control_id =
+		d2_ShowTxt(0xcb, 0x136, (*(char**) ((int) txt_TextEntries + 0x10900)), (d2_CurrentWindowId));
 	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].width = description_width;
 	d2_SetElementFont(content_window_or_control_id, 0x54);
 	content_window_or_control_id = d2_AddElementToWindow(5, 0x17a, 0x781, (d2_CurrentWindowId));
@@ -1059,7 +1011,8 @@ void d2_ShowPokerHandsDialog(void)
 	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].value_060 = 1;
 	content_window_or_control_id = d2_AddElementToWindow(0x85, 0x17a, 0x77b, (d2_CurrentWindowId));
 	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].value_060 = 1;
-	content_window_or_control_id = d2_ShowTxt(0xcb, 0x1a3, (*(char**) POKER_TEXT_2), (d2_CurrentWindowId));
+	content_window_or_control_id =
+		d2_ShowTxt(0xcb, 0x1a3, (*(char**) ((int) txt_TextEntries + 0x10904)), (d2_CurrentWindowId));
 	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].width = description_width;
 	d2_SetElementFont(content_window_or_control_id, 0x54);
 	content_window_or_control_id = d2_AddElementToWindow(5, 0x1e7, 0x775, (d2_CurrentWindowId));
@@ -1072,7 +1025,8 @@ void d2_ShowPokerHandsDialog(void)
 	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].value_03c = 1;
 	content_window_or_control_id = d2_AddElementToWindow(0x85, 0x1e7, 0x786, (d2_CurrentWindowId));
 	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].value_03c = 1;
-	content_window_or_control_id = d2_ShowTxt(0xcb, 0x210, (*(char**) POKER_TEXT_3), (d2_CurrentWindowId));
+	content_window_or_control_id =
+		d2_ShowTxt(0xcb, 0x210, (*(char**) ((int) txt_TextEntries + 0x10908)), (d2_CurrentWindowId));
 	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].width = description_width;
 	d2_SetElementFont(content_window_or_control_id, 0x54);
 	content_window_or_control_id = d2_AddElementToWindow(5, 0x254, 0x781, (d2_CurrentWindowId));
@@ -1085,7 +1039,8 @@ void d2_ShowPokerHandsDialog(void)
 	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].value_03c = 1;
 	content_window_or_control_id = d2_AddElementToWindow(0x85, 0x254, 0x78a, (d2_CurrentWindowId));
 	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].value_03c = 1;
-	content_window_or_control_id = d2_ShowTxt(0xcb, 0x27d, (*(char**) POKER_TEXT_4), (d2_CurrentWindowId));
+	content_window_or_control_id =
+		d2_ShowTxt(0xcb, 0x27d, (*(char**) ((int) txt_TextEntries + 0x1090c)), (d2_CurrentWindowId));
 	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].width = description_width;
 	d2_SetElementFont(content_window_or_control_id, 0x54);
 	content_window_or_control_id = d2_AddElementToWindow(5, 0x2c1, 0x777, (d2_CurrentWindowId));
@@ -1098,7 +1053,8 @@ void d2_ShowPokerHandsDialog(void)
 	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].value_03c = 1;
 	content_window_or_control_id = d2_AddElementToWindow(0x85, 0x2c1, 0x78b, (d2_CurrentWindowId));
 	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].value_03c = 1;
-	content_window_or_control_id = d2_ShowTxt(0xcb, 0x2ea, (*(char**) POKER_TEXT_5), (d2_CurrentWindowId));
+	content_window_or_control_id =
+		d2_ShowTxt(0xcb, 0x2ea, (*(char**) ((int) txt_TextEntries + 0x10910)), (d2_CurrentWindowId));
 	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].width = description_width;
 	d2_SetElementFont(content_window_or_control_id, 0x54);
 	content_window_or_control_id = d2_AddElementToWindow(5, 0x32e, 0x789, (d2_CurrentWindowId));
@@ -1111,7 +1067,8 @@ void d2_ShowPokerHandsDialog(void)
 	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].value_03c = 1;
 	content_window_or_control_id = d2_AddElementToWindow(0x85, 0x32e, 0x77b, (d2_CurrentWindowId));
 	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].value_060 = 1;
-	content_window_or_control_id = d2_ShowTxt(0xcb, 0x357, (*(char**) POKER_TEXT_6), (d2_CurrentWindowId));
+	content_window_or_control_id =
+		d2_ShowTxt(0xcb, 0x357, (*(char**) ((int) txt_TextEntries + 0x10914)), (d2_CurrentWindowId));
 	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].width = description_width;
 	d2_SetElementFont(content_window_or_control_id, 0x54);
 	content_window_or_control_id = d2_AddElementToWindow(5, 0x39b, 0x778, (d2_CurrentWindowId));
@@ -1124,7 +1081,8 @@ void d2_ShowPokerHandsDialog(void)
 	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].value_03c = 1;
 	content_window_or_control_id = d2_AddElementToWindow(0x85, 0x39b, 0x788, (d2_CurrentWindowId));
 	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].value_03c = 1;
-	content_window_or_control_id = d2_ShowTxt(0xcb, 0x3c4, (*(char**) POKER_TEXT_7), (d2_CurrentWindowId));
+	content_window_or_control_id =
+		d2_ShowTxt(0xcb, 0x3c4, (*(char**) ((int) txt_TextEntries + 0x10918)), (d2_CurrentWindowId));
 	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].width = description_width;
 	d2_SetElementFont(content_window_or_control_id, 0x54);
 	d2_DialogButtonAction = 1;

@@ -1,12 +1,9 @@
 /* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/gold_client_globals.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
-
-#if defined(REBREW_GOLD)
-extern unsigned short gm_GameTimeHour;
-#endif
 
 void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
@@ -50,7 +47,6 @@ struct fsm {
 extern pos14_7f4c00 gm_GameTime;
 extern int* const d2_TutorialState;
 extern unsigned char** tp_d2_ActiveHudSlot;
-extern char io_LastKeyScancode;
 extern char str_empty[];
 
 void cm_EnqueueStagedPacket(Msg*);

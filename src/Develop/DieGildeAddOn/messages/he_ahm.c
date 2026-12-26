@@ -5,6 +5,8 @@
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/client_data.h"
+#include "Develop/DieGildeAddOn/game/client_game_tables.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
@@ -16,14 +18,11 @@
 /* clang-format on */
 
 int he_RegisterHandler(int, void*, void*);
-extern pos14_7f4c00 gm_GameTime;
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 int ahm_CalcUnlockDuration(char*, int*);
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 int gm_QueryEntities(int, int, int, int, int);
 void he_FreeAction(char*);
-extern float gm_BuildingCloseHours[];
-extern float gm_BuildingOpenHours[];
 int gm_GetSeason(pos14_7f4c00*);
 int gm_GetElapsedMinutes(pos14_7f4c00*, pos14_7f4c00*);
 char* ahm_FindRecipeSlot(char*, int);

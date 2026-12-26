@@ -16,22 +16,6 @@
 #include "Develop/DieGildeAddOn/game/alchemistry_logic.h"
 /* clang-format on */
 
-#define ADDR_67D370 ((int) &d2_CurrentElementId)
-#define ADDR_679060 ((int) str_fmt_s)
-#define ADDR_68B3F8 ((int) "%s %s")
-#define ADDR_6A9380 ((int) "Locations\\Domizil\\Alchemistry1")
-#define ADDR_868060 ((int) gm_TownTable)
-#define ADDR_5848B0 ((int) d2_RunAlchemyDialog)
-#define ADDR_14B5404 ((int) txt_TextEntries + 0x100e4)
-#define ADDR_14B5428 ((int) txt_TextEntries + 0x10108)
-#define ADDR_14B542C ((int) txt_TextEntries + 0x1010c)
-#define ADDR_14B58E8 ((int) txt_TextEntries + 0x105c8)
-#define ADDR_14B58EC ((int) txt_TextEntries + 0x105cc)
-#define ADDR_14B58F0 ((int) txt_TextEntries + 0x105d0)
-#define ADDR_14B58F4 ((int) txt_TextEntries + 0x105d4)
-#define ADDR_14B5908 ((int) txt_TextEntries + 0x105e8)
-#define ADDR_14B596C ((int) txt_TextEntries + 0x1064c)
-
 #if defined(REBREW_GOLD)
 /* Gold passes 16-bit coordinates; its records are 8 bytes shorter and keep 16-bit sizes. */
 #define ALCHEMY_SHOW_TXT ((int (*)(short, short, char*, int)) d2_ShowTxt)
@@ -42,9 +26,7 @@
 #define ALCHEMY_CTL_5C(id) *(int*) ((unsigned int) d2_Controls + (id) * 0x2ec + 0x4c)
 #define ALCHEMY_CTL_6C(id) *(int*) ((unsigned int) d2_Controls + (id) * 0x2ec + 0x5c)
 #define ALCHEMY_LIST_WIDTH *(short*) ((int) d2_Windows + 8 + dlg.list_window * 0x3c4)
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 #define ALCHEMY_SHOW_TXT d2_ShowTxt
 #define ALCHEMY_SHOW_TXT_INT d2_ShowTxt
 #define ALCHEMY_ROW_Y (i * 0x64 + 0x18)
@@ -54,24 +36,17 @@
 #define ALCHEMY_CTL_6C(id) *(int*) ((unsigned int) d2_Controls + (id) * 0x2f4 + 0x6c)
 #define ALCHEMY_LIST_WIDTH d2_WindowMetricsView[midx]
 #endif
-#define AHM_ERR_BUSY_STR ((int) txt_TextEntries + 0x10120)
-#define AHM_ORDER_NAME1_TBL ((int) txt_TextEntries + 0x105e8)
-#define AHM_ORDER_NAME2_TBL ((int) txt_TextEntries + 0x1064c)
 
 #if defined(REBREW_GOLD)
 #define WINDOW_WIDTH(windows, index) (((D2_WIN*) (windows))[(index)].width)
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 #define WINDOW_WIDTH(windows, index) (((Screen*) (windows))[(index)].xc)
 #define D2_CONTROL_TL_d2_RunAlchemistryWorkshopDialog D2_CONTROL_TL
 #endif
 
 #if defined(REBREW_GOLD)
 #define MAIN_WINDOW_WIDTH (*window_width)
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 #define MAIN_WINDOW_WIDTH (((D2_WIN*) d2_Windows)[ids[1]].width)
 #endif
 
@@ -222,9 +197,7 @@ int d2_CreateRadioGroup(int n, ...);
 
 #if defined(REBREW_GOLD)
 int d2_AddElementToWindow(short, short, int, int);
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 int d2_AddElementToWindow(int, int, int, int);
 #endif
 int io_FormatTextBuffer(char*, int, ...);
@@ -310,12 +283,12 @@ void d2_RunAlchemyDialog(char* building)
 		}
 	}
 	if (count == 0) {
-		io_FormatTextBuffer(msg, 0x404a, gm_ActiveTownIndex * 0x2f4 + ADDR_868060);
-		d2_ShowGreenMessageBox(*(void**) ADDR_14B5404, msg, 0);
+		io_FormatTextBuffer(msg, 0x404a, gm_ActiveTownIndex * 0x2f4 + ((int) gm_TownTable));
+		d2_ShowGreenMessageBox(*(void**) ((int) txt_TextEntries + 0x100e4), msg, 0);
 		d3_EndCameraAndUiMode();
 		return;
 	}
-	dlg.form = d2_LoadForm(0, 0, (void*) ADDR_6A9380);
+	dlg.form = d2_LoadForm(0, 0, (void*) ((int) "Locations\\Domizil\\Alchemistry1"));
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows((int) dlg.form);
 	d2_SetForm(dlg.form, 0);
@@ -341,9 +314,9 @@ void d2_RunAlchemyDialog(char* building)
 		rp = *(ALCHEMY_DRAW_SLOT**) ((char*) rec + off);
 		io_FormatTextBuffer(
 			buf,
-			ADDR_68B3F8,
-			*(unsigned int*) (ADDR_14B5908 + rp->screen_y * 4),
-			*(unsigned int*) (ADDR_14B596C + rp->screen_x * 4)
+			((int) "%s %s"),
+			*(unsigned int*) (((int) txt_TextEntries + 0x105e8) + rp->screen_y * 4),
+			*(unsigned int*) (((int) txt_TextEntries + 0x1064c) + rp->screen_x * 4)
 		);
 		id = ALCHEMY_SHOW_TXT_INT(0, i * 0x64 + 1, buf, dlg.list_window);
 #ifndef REBREW_GOLD
@@ -352,25 +325,25 @@ void d2_RunAlchemyDialog(char* building)
 		ALCHEMY_CTL_WIDTH(id) = ALCHEMY_LIST_WIDTH;
 		ALCHEMY_CTL_6C(id) = 1;
 		d2_SetElementFont(id, 0x54);
-		io_FormatTextBuffer(buf, ADDR_679060, *(unsigned int*) ADDR_14B58E8);
+		io_FormatTextBuffer(buf, ((int) str_fmt_s), *(unsigned int*) ((int) txt_TextEntries + 0x105c8));
 		y = i * 0x64 + 0x17;
 		id = ALCHEMY_SHOW_TXT(0x50, y, buf, dlg.list_window);
 		ALCHEMY_CTL_WIDTH(id) = ALCHEMY_LIST_WIDTH - 0x50;
 		d2_SetElementFont(id, 0x54);
 		d2_DrawSegmentedBar(0x8c, y, (unsigned char) rp->player_prototype.essence_0, 0x4df);
-		io_FormatTextBuffer(buf, ADDR_679060, *(unsigned int*) ADDR_14B58EC);
+		io_FormatTextBuffer(buf, ((int) str_fmt_s), *(unsigned int*) ((int) txt_TextEntries + 0x105cc));
 		y += 0xd;
 		id = ALCHEMY_SHOW_TXT(0x50, y, buf, dlg.list_window);
 		ALCHEMY_CTL_WIDTH(id) = ALCHEMY_LIST_WIDTH - 0x50;
 		d2_SetElementFont(id, 0x54);
 		d2_DrawSegmentedBar(0x8c, y, (unsigned char) rp->player_prototype.essence_1, 0x4df);
-		io_FormatTextBuffer(buf, ADDR_679060, *(unsigned int*) ADDR_14B58F0);
+		io_FormatTextBuffer(buf, ((int) str_fmt_s), *(unsigned int*) ((int) txt_TextEntries + 0x105d0));
 		y += 0xd;
 		id = ALCHEMY_SHOW_TXT(0x50, y, buf, dlg.list_window);
 		ALCHEMY_CTL_WIDTH(id) = ALCHEMY_LIST_WIDTH - 0x50;
 		d2_SetElementFont(id, 0x54);
 		d2_DrawSegmentedBar(0x8c, y, (unsigned char) rp->player_prototype.essence_2, 0x4df);
-		io_FormatTextBuffer(buf, ADDR_679060, *(unsigned int*) ADDR_14B58F4);
+		io_FormatTextBuffer(buf, ((int) str_fmt_s), *(unsigned int*) ((int) txt_TextEntries + 0x105d4));
 		y += 0xd;
 		id = ALCHEMY_SHOW_TXT(0x50, y, buf, dlg.list_window);
 		ALCHEMY_CTL_WIDTH(id) = ALCHEMY_LIST_WIDTH - 0x50;
@@ -393,7 +366,14 @@ void d2_RunAlchemyDialog(char* building)
 	{
 		int buttons[2];
 
-		d2_CreateButtonRow(dlg.button_window, 0, buttons, 2, *(int*) ADDR_14B5428, *(int*) ADDR_14B542C);
+		d2_CreateButtonRow(
+			dlg.button_window,
+			0,
+			buttons,
+			2,
+			*(int*) ((int) txt_TextEntries + 0x10108),
+			*(int*) ((int) txt_TextEntries + 0x1010c)
+		);
 		confirm = buttons[0];
 		cancel = buttons[1];
 	}
@@ -440,14 +420,14 @@ int d2_DispatchAlchemyOrder(char* building, ALCHEMY_DRAW_SLOT* order, int cost)
 	if (gm_CheckEntityStock((void*) (540 * gm_LocalPlayerSlot + (int) gm_EntitySlotTable), cost, gm_ActiveTownIndex) !=
 		0) {
 		if (h != 0) {
-			d2_ShowModalMessageBox((void*) *(int*) AHM_ERR_BUSY_STR, 0x100);
+			d2_ShowModalMessageBox((void*) *(int*) ((int) txt_TextEntries + 0x10120), 0x100);
 		}
 		else {
 			io_FormatTextBuffer(
 				buf,
 				0x4044,
-				*(int*) (AHM_ORDER_NAME1_TBL + order->screen_y * 4),
-				*(int*) (AHM_ORDER_NAME2_TBL + order->screen_x * 4)
+				*(int*) (((int) txt_TextEntries + 0x105e8) + order->screen_y * 4),
+				*(int*) (((int) txt_TextEntries + 0x1064c) + order->screen_x * 4)
 			);
 			if (d2_ShowModalMessageBox(buf, 1) != 0) {
 				r = ahm_DispatchAlchemistCommand(building, order);

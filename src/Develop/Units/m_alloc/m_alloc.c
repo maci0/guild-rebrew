@@ -700,7 +700,6 @@ void* m_alloc(unsigned int size, const char* tag)
  * array therefore lands FIRST, at 0x100288e0, where the reference has "Memory-Underflow Error",
  * as in round 511's first attempt. The reference puts "_main_:" LAST in this TU's run, after both
  * Memory* strings, so it has to be a literal too. */
-extern void LogMessageInternal(char* file, unsigned int line, char* msg, int level);
 extern void ReportFatalError(char* modulePath, unsigned int lineNumber, char* message);
 
 /* Returns 1 when ptr is null or a tracked allocation. */
@@ -953,8 +952,6 @@ void m_ReportGroupInfo(const char* toggle)
 	}
 #ifdef REBREW_SERVER
 	LogMessageInternal("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 0x1b5, buf, 1);
-#endif
-#ifdef REBREW_SERVER
 	LogMessageInternal("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 0x1b6, "---g-r-o-u-p---i-n-f-o-s---", 1);
 #endif
 	node = &m_AllocRoot;

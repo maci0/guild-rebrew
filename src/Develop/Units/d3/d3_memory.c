@@ -1,6 +1,7 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/client_scene_loader.h"
+#include "Develop/Units/d3/client_scene_resources.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/d3/d3_object_view_tl.h"
 #include "Develop/Units/d3/d3_texture_tl.h"
@@ -66,15 +67,12 @@ struct D3_TERRAIN_TEX {
 	unsigned char nparts;
 };
 
-#define PARTS(t) (*(D3_TERRAIN_PART**) ((char*) (t) + 0x7da0))
-
 /* SIZE 0x8 */
 typedef struct Count {
 	int n;
 	int flags;
 } Count;
 
-extern char* d3_TextureBank;
 void d3_VisitSceneObjects(int scene, int node, int flags, void* callback, void* context);
 
 /* --- d3_ResetMemoryCountFlags.c --- */
@@ -149,7 +147,7 @@ int d3_GetTextureMemorySize(char* texture_record, int unused)
 		if (((D3_TEXTURE_MEMORY_FLAGS*) (&((D3_TEXTURE_TL*) texture_record)->texture_flags))->is_alias) {
 			((D3_TEXTURE_MEMORY_FLAGS*) (&((D3_TEXTURE_TL*) texture_record)->texture_flags))->memory_counted = 1;
 			texture_record =
-				d3_TextureBank + ((D3_TEXTURE_TL*) texture_record)->alias_texture_index * sizeof(D3_TEXTURE_TL);
+				(char*) d3_TextureBank + ((D3_TEXTURE_TL*) texture_record)->alias_texture_index * sizeof(D3_TEXTURE_TL);
 		}
 		if (!((D3_TEXTURE_MEMORY_FLAGS*) (&((D3_TEXTURE_TL*) texture_record)->texture_flags))->memory_counted) {
 			((D3_TEXTURE_MEMORY_FLAGS*) (&((D3_TEXTURE_TL*) texture_record)->texture_flags))->memory_counted = 1;
@@ -217,11 +215,11 @@ int d3_GetTerrainMemorySize(D3_TERRAIN_TEX* t, char flag)
 				r += s * s;
 			}
 		}
-		if (PARTS(t) != 0) {
+		if ((*(D3_TERRAIN_PART**) ((char*) (t) + 0x7da0)) != 0) {
 			r += t->nparts * sizeof(D3_TERRAIN_PART);
 			for (i = 0; i < t->nparts; i++) {
-				if (PARTS(t)[i].texture != 0) {
-					r += d3_GetTextureMemorySize(PARTS(t)[i].texture, 1);
+				if ((*(D3_TERRAIN_PART**) ((char*) (t) + 0x7da0))[i].texture != 0) {
+					r += d3_GetTextureMemorySize((*(D3_TERRAIN_PART**) ((char*) (t) + 0x7da0))[i].texture, 1);
 				}
 			}
 		}

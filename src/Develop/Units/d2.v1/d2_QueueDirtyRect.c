@@ -1,5 +1,4 @@
-extern int d2_ClipRight;
-extern int d2_ClipBottom;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_6f045c;
 extern int g_6f0458;
 extern void* d2_DirtyRects;

@@ -32,10 +32,10 @@
 #include "Develop/DieGildeAddOn/game/he_action.h"
 #include <math.h>
 #include "Develop/DieGildeAddOn/game/he_message_23.h"
+#include "Develop/DieGildeAddOn/game/gold_client_globals.h"
 #undef ai_SelectZunftPrivilegeGroup
 /* clang-format on */
 
-#define MINV(a, b) ((a) < (b) ? (a) : (b))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
@@ -648,7 +648,6 @@ int he_HasNoActiveEvent04b(char* obj, char* e);
 int he_HasNoActiveAction0x2e(char* obj, char* e);
 int he_HasNoActiveAction0x62(int* p);
 int gm_SelectRandomEntityCandidate(int e);
-extern unsigned char gm_PlayerCount;
 void gm_AddTime(GAME_TIMESTAMP*, int, int, int);
 extern unsigned char g_entity_base[];
 extern int g_7f4e0c[];
@@ -695,9 +694,7 @@ int ai_StartBaumeister();
 int CheckGameDisc(void);
 #endif
 
-#if !defined(REBREW_GOLD)
 int ai_StartUseObjectMilitary(int methodKindArg, char* e, int busy, Pos* out1, Pos* out2);
-#endif
 char str_NACHRICHTEN_HS_22[] = "_NACHRICHTEN_HS_22";
 
 /* ADDRESS: GOLDTL 0x00495890 */
@@ -3686,100 +3683,8 @@ int cm_RunApsSparen(void)
 	return 26;
 }
 
-#if defined(REBREW_GOLD)
-#define gm_ResolveEntityById ((void (*)(char**, int, int, int)) gm_ResolveEntityById)
-#define gm_RandomMod ((int (*)(unsigned short)) gm_RandomMod)
 /* ADDRESS: GOLD 0x0049a380 */
 /* ADDRESS: GOLDDE 0x0049a390 */
-int ai_StartUseObjectMilitary(int methodKindArg, char* e, int busy, void* target, void* destination)
-{
-	Pos* out1 = (Pos*) target;
-	Pos* out2 = (Pos*) destination;
-	Slot slot;
-	Counts cnt;
-	F8_ai_StartUseObjectMilitary f;
-	char* p;
-	int kind;
-	int found;
-	int count;
-	int sum;
-	int roll;
-	int r;
-	char* q;
-
-	kind = methodKindArg;
-	if (kind == 0) {
-		kind = 0x1c;
-	}
-	if (busy == 0 && methodKindArg == 0) {
-		f.mask = 0x90010;
-		f.b = 0;
-		if (((int (*)(char* p, int kind, F8_ai_StartUseObjectMilitary f, int c, float r, int* out))
-				 ai_FindEntityInFavorRange)(e, 4, f, 0, 100.0f, &found) != 0) {
-			gm_ResolveEntityById(&p, 0, 0, found);
-			if (p != 0) {
-				count = 0;
-				sum = 0;
-				q = (char*) g_7f4e0c + 0x59;
-				do {
-					if (*(char**) (q - 0x59) == p) {
-						count++;
-						sum += *(unsigned char*) q;
-					}
-					q += 0x21c;
-				} while ((int) q < ((int) g_entity_base + 0x1c5));
-				roll = (unsigned short) gm_RandomMod(4);
-				if (!((float) roll + (float) sum / (float) count < 6.0f)) {
-					memset(&slot, 0, sizeof(slot));
-					slot.id = 0x161;
-					gm_CheckEntityObjectSlots(e, 1, &slot, &cnt);
-					if (!(cnt.total == 6 && cnt.free == 0) && cnt.blocked != 1) {
-						if (cnt.total < 6 && cnt.free == 0) {
-							Pos a;
-							Pos b;
-							a.valid = 2;
-							a.v[0] = slot.id;
-							a.v[1] = 1;
-							a.f14 = 0.05f;
-							b.valid = 7;
-							b.v[0] = *(int*) (e + 4);
-							b.v[1] = 1;
-							r = ai_SelectBestMethod(kind, *(unsigned short*) e, 2, &a, &b);
-							if (r != 0) {
-								*out1 = a;
-								*out2 = b;
-							}
-							return r;
-						}
-						if (cnt.free != 0) {
-							Pos a;
-							Pos b;
-							a.valid = 1;
-							a.v[0] = slot.b;
-							b.valid = 4;
-							b.v[0] = ((BUILDING_RECORD*) p)->entity_id.s32;
-							a.v[1] = 1;
-							b.v[1] = -1;
-							b.v[3] = 0x1b;
-							*out1 = a;
-							*out2 = b;
-							return 0x1b;
-						}
-					}
-				}
-			}
-		}
-	}
-	return 0;
-}
-#undef gm_RandomMod
-#undef gm_ResolveEntityById
-
-#endif
-
-#if !defined(REBREW_GOLD)
-#define gm_ResolveEntityById ((void (*)(char**, int, int, int)) gm_ResolveEntityById)
-#define gm_RandomMod ((int (*)(unsigned short)) gm_RandomMod)
 /* ADDRESS: GOLDTL 0x00499dc0 */
 /* ADDRESS: GOLDDETL 0x00488800 */
 int ai_StartUseObjectMilitary(int methodKindArg, char* e, int busy, Pos* out1, Pos* out2)
@@ -3805,7 +3710,7 @@ int ai_StartUseObjectMilitary(int methodKindArg, char* e, int busy, Pos* out1, P
 		f.b = 0;
 		if (((int (*)(char* p, int kind, F8_ai_StartUseObjectMilitary f, int c, float r, int* out))
 				 ai_FindEntityInFavorRange)(e, 4, f, 0, 100.0f, &found) != 0) {
-			gm_ResolveEntityById(&p, 0, 0, found);
+			((void (*)(char**, int, int, int)) gm_ResolveEntityById)(&p, 0, 0, found);
 			if (p != 0) {
 				count = 0;
 				sum = 0;
@@ -3817,7 +3722,7 @@ int ai_StartUseObjectMilitary(int methodKindArg, char* e, int busy, Pos* out1, P
 					}
 					q += 0x21c;
 				} while ((int) q < ((int) g_entity_base + 0x1c5));
-				roll = (unsigned short) gm_RandomMod(4);
+				roll = (unsigned short) ((int (*)(unsigned short)) gm_RandomMod)(4);
 				if (!((float) roll + (float) sum / (float) count < 6.0f)) {
 					memset(&slot, 0, sizeof(slot));
 					slot.id = 0x161;
@@ -3861,10 +3766,6 @@ int ai_StartUseObjectMilitary(int methodKindArg, char* e, int busy, Pos* out1, P
 	}
 	return 0;
 }
-#undef gm_RandomMod
-#undef gm_ResolveEntityById
-
-#endif
 /* ADDRESS: GOLD 0x0049a5a0 */
 /* ADDRESS: GOLDTL 0x00499fe0 */
 /* ADDRESS: GOLDDETL 0x00488a20 */
@@ -5259,7 +5160,6 @@ int ai_RunObjektKaufen(int* a, char* e, int* b)
 	return 0xc;
 }
 
-#define MAXV(a, b) ((a) > (b) ? (a) : (b))
 /* ADDRESS: GOLDTL 0x0049c310 */
 /* ADDRESS: GOLDDETL 0x0048ad50 */
 /* ADDRESS: GOLDDE 0x0049c8e0 */
@@ -5302,7 +5202,7 @@ int ai_StartAblassKaufen(int unused, char* e, int busy, char* out, char* kind)
 							 ((200.0f - gm_CalcEntityFavor(*(unsigned short*) e, *(unsigned short*) (t + 0x27), 1)) *
 							  0.01f) *
 							 wealth_scale);
-						amt = (int) MINV(MAXV(amt * 0.01, 3200.0), 320000.0);
+						amt = (int) MIN(MAX(amt * 0.01, 3200.0), 320000.0);
 						if (gm_HasActiveSpecialObject(e, 0x2c6) != 0) {
 							amt /= 2;
 						}
@@ -5339,7 +5239,6 @@ int ai_StartAblassKaufen(int unused, char* e, int busy, char* out, char* kind)
 	}
 	return 0;
 }
-#undef MAXV
 
 /* ADDRESS: GOLDTL 0x0049c590 */
 /* ADDRESS: GOLDDETL 0x0048afd0 */
@@ -7003,15 +6902,6 @@ int ai_StartKreditNehmen(int code, short* target, char* ent, char* out1, char* o
 	((AI_CREDIT_TERMS*) out2)->term_days = offer_terms[best_offer * 3 + 1];
 	((AI_CREDIT_TERMS*) out2)->interest_rate_percent = offer_terms[best_offer * 3 + 2];
 	return 0x33;
-#undef AI_CREDIT_THRESHOLD_1
-#undef AI_CREDIT_THRESHOLD_2
-#undef AI_CREDIT_THRESHOLD_3
-#undef AI_CREDIT_RATE_SCALE
-#if defined(REBREW_GOLDDETL)
-#undef ai_SmallCellSearchSteps
-#undef lpGebaeudePROT
-#undef lpGebaeudeINST
-#endif
 }
 
 /* ADDRESS: GOLDDETL 0x0048d7e0 */
@@ -7213,11 +7103,6 @@ unsigned int ai_StartChangeProfession(int context, char* actor, int phaseFlag, i
 		entity_entry_or_budget_or_stat_id--;
 	} while (entity_entry_or_budget_or_stat_id != 0);
 	return 0;
-#if defined(REBREW_GOLDDETL)
-#undef(*(char*) &gm_ActiveTownIndex)
-#undef lpGebaeudeINST
-#undef lpGebaeudePROT
-#endif
 }
 
 /* ADDRESS: GOLD 0x0049f7f0 */
@@ -7667,7 +7552,6 @@ int ai_RunZunftPreismanipulation(int actor, char* e)
 	return 0;
 }
 
-#define max(a, b) ((a) > (b) ? (a) : (b))
 /* ADDRESS: GOLDDETL 0x0048e500 */
 /* ADDRESS: GOLDDE 0x004a0090 */
 int ai_StartZunftAufruhr(int hasTarget, char* e, int phaseFlag, char* out)
@@ -7688,7 +7572,7 @@ int ai_StartZunftAufruhr(int hasTarget, char* e, int phaseFlag, char* out)
 	if (amt_CanUpgradeBuildingTier2(e) != 1) {
 		return 0;
 	}
-	v = (int) max(gm_CalcPersonWealth(*(unsigned short*) e) * 0.01f, 160.0f);
+	v = (int) MAX(gm_CalcPersonWealth(*(unsigned short*) e) * 0.01f, 160.0f);
 	if (v > (int) (gm_GetSeasonTreasury(e, (*(char*) &gm_ActiveTownIndex)) * 0.22f)) {
 		return 0;
 	}
@@ -7716,7 +7600,6 @@ int ai_StartZunftAufruhr(int hasTarget, char* e, int phaseFlag, char* out)
 	*(int*) (out + 4) = targetId;
 	return 0x37;
 }
-#undef max
 
 /* ADDRESS: GOLD 0x004a01f0 */
 /* ADDRESS: GOLDTL 0x0049fc30 */
@@ -8477,7 +8360,6 @@ int ai_RunBerufsausbildung(char* actor, char* selected_entity_request, char* tra
 }
 
 /* SIZE 0x6 */
-#define MAXV(a, b) (((a) > (b)) ? (a) : (b))
 /* The block-scoped r shares the stat-record return slot. The unsigned p[8]
  * test matches the reference's jbe. */
 /* ADDRESS: GOLDDETL 0x0048f850 */
@@ -8534,9 +8416,9 @@ int ai_StartStudium(
 		float r[3];
 
 		for (i = 0; i < 3; i++) {
-			r[i] = best_student[0x80 + offers[i].stat_id] / MAXV((float) stat_values.values[offers[i].stat_id], 1.0f) +
+			r[i] = best_student[0x80 + offers[i].stat_id] / MAX((float) stat_values.values[offers[i].stat_id], 1.0f) +
 				   best_student[0x80 + offers[i].goal_stat_id] /
-					   MAXV((float) stat_values.values[offers[i].goal_stat_id], 1.0f);
+					   MAX((float) stat_values.values[offers[i].goal_stat_id], 1.0f);
 		}
 		if (gm_RandomMod(2) != 0) {
 			selected_offer_index = r[0] > r[1] ? 0 : 1;
@@ -8564,7 +8446,6 @@ int ai_StartStudium(
 	study_details->goal_stat_id = offers[selected_offer_index].goal_stat_id;
 	return 0x3b;
 }
-#undef MAXV
 
 /* ADDRESS: GOLD 0x004a1640 */
 /* ADDRESS: GOLDTL 0x004a1080 */
@@ -8598,15 +8479,6 @@ int ai_RunStudium(char* actor, char* study_request, char* study_details)
 	return 0;
 }
 
-#if defined(REBREW_GOLD)
-#define cm_RunDummyUnversehrtheit ai_PrivilegeAction33AlwaysAllowed
-#endif
-#if defined(REBREW_GOLDDETL)
-#define cm_RunDummyUnversehrtheit CheckGameDisc
-#endif
-#if !defined(REBREW_GOLD)
-#define ai_StartUseObjectMilitary ((int (*)(int, char*, int, void*, void*)) ai_StartUseObjectMilitary)
-#endif
 /* ADDRESS: GOLDTL 0x004a1130 */
 /* ADDRESS: GOLDDETL 0x0048fb60 */
 /* ADDRESS: GOLDDE 0x004a16f0 */
@@ -8661,7 +8533,13 @@ int am_RegisterGameMethods(char* e)
 	strcpy(d.name, "DummyUnversehrtheit");
 	d.score = ai_ComputeBaseActionScore;
 	d.start = ai_PlanMethodUnversehrtheit;
+#if defined(REBREW_GOLD)
+	d.run = ai_PrivilegeAction33AlwaysAllowed;
+#elif defined(REBREW_GOLDDETL)
+	d.run = CheckGameDisc;
+#else
 	d.run = cm_RunDummyUnversehrtheit;
+#endif
 	d.flags = 0x1;
 	if (am_RegisterMethod(&d, e) == 0) {
 		return 0;
@@ -9960,7 +9838,7 @@ int am_RegisterGameMethods(char* e)
 	d.type = 0x1b;
 	strcpy(d.name, "UseObject (Military)");
 	d.score = ai_ComputeBaseActionScore;
-	d.start = ai_StartUseObjectMilitary;
+	d.start = (int (*)(int, char*, int, void*, void*)) ai_StartUseObjectMilitary;
 	d.run = ai_RunUseObjectMilitary;
 	d.flags = 0x3;
 	if (am_RegisterMethod(&d, e) == 0) {
@@ -11733,12 +11611,3 @@ int am_RegisterGameMethods(char* e)
 	d.flags = 0x13;
 	return am_RegisterMethod(&d, e) != 0;
 }
-#if !defined(REBREW_GOLD)
-#undef ai_StartUseObjectMilitary
-#endif
-#if defined(REBREW_GOLDDETL)
-#undef cm_RunDummyUnversehrtheit
-#endif
-#if defined(REBREW_GOLD)
-#undef cm_RunDummyUnversehrtheit
-#endif

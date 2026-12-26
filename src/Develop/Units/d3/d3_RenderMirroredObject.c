@@ -1,17 +1,15 @@
 /* clang-format off */
 #include <stdlib.h>
 #include "Develop/Units/d3/client_scene_resources.h"
+#include "Develop/Units/d3/d3_object.h"
 /* clang-format on */
 
 void* m_alloc(int size, char* tag);
 void m_FreeTracked(void* block);
 unsigned char d3_IsMirroredObjectVisible(char* object, char* context);
 
-extern unsigned int d3_CurrentTick;
-extern char* d3_FrameVertexCount;
 extern int* g_fc2dc8;
 extern int g_fc2dcc;
-extern float d3_FrameMaxDepth;
 extern int g_fe73f8;
 
 /* SIZE 0x50 */
@@ -74,7 +72,7 @@ char d3_RenderMirroredObject(char* object, char* context)
 	int k;
 
 	mesh = *(char**) (object + 0x1cc);
-	if (mesh == 0 || object == d3_FrameVertexCount) {
+	if (mesh == 0 || object == (char*) d3_FrameVertexCount) {
 		return 1;
 	}
 	((D3_MIRROR_FLAGS*) (object + 0x211))->visible = d3_IsMirroredObjectVisible(object, context);

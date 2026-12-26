@@ -47,43 +47,13 @@
 #define he_EventShutdownPostFreeNoop am_RunBuergermeisterUpgrade
 #define he_EventShutdownPreCoreNoop am_RunBuergermeisterUpgrade
 #define he_ShutdownCoreActionHandlers am_RunBuergermeisterUpgrade
-#endif
-#define EVENT_BAR_FORM "Panel\\Event_Leiste"
-
-#if defined(REBREW_GOLD)
 #define EVENT_BAR_WINDOW_HANDLE (*(int*) (((int) d2_Windows + 0x26c) + d2_CurrentWindowId * 0x3c4))
-#endif
-
-#if !defined(REBREW_GOLD)
-#define EVENT_BAR_WINDOW_HANDLE d2_WindowMetricsView[d2_CurrentWindowId].f270
-#endif
-
-#if defined(REBREW_GOLD)
 #define POPUP_BAR_WINDOW_HANDLE (((GOLD_GUI_WINDOW*) d2_Windows)[d2_CurrentWindowId].id)
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
+#define EVENT_BAR_WINDOW_HANDLE d2_WindowMetricsView[d2_CurrentWindowId].f270
 #define POPUP_BAR_WINDOW_HANDLE d2_WindowMetricsView[d2_CurrentWindowId].f270
 #endif
-#define DEALS_FIRST ((int) he_EventDeals + 0x4)
-#define DEALS_END ((int) &he_ActiveActionCount)
 #define REC_SIZE 0xa9
-#define FIND_REC(T)                                                                                                    \
-	gebaeude_rec = (u8*) lpGebaeudeINST;                                                                               \
-	proto_base = lpGebaeudePROT;                                                                                       \
-	stadt_id = (u2*) gm_CityEntity;                                                                                    \
-	for (scan_i = 0; scan_i < 0x100; scan_i++, gebaeude_rec += REC_SIZE) {                                             \
-		if (*gebaeude_rec != 0) {                                                                                      \
-			proto_eintrag = (u8*) &((BuildingProtoEntry*) proto_base)[*gebaeude_rec];                                  \
-			if (*proto_eintrag == (T)) {                                                                               \
-				besitzer_id = *(u2*) (gebaeude_rec + 0x27);                                                            \
-				if ((besitzer_id == 0xffff) || (besitzer_id == *stadt_id)) {                                           \
-					break;                                                                                             \
-				}                                                                                                      \
-			}                                                                                                          \
-		}                                                                                                              \
-	}
-#define IMM_SLOT_F0C ((int) gm_EntitySlotTable + 0xc)
 /* Reads both globals inside the loop: the compiler hoists them per use. */
 #define FIND_BUILDING(T)                                                                                               \
 	gebaeude_rec = (u8*) lpGebaeudeINST;                                                                               \
@@ -120,9 +90,7 @@ struct gadget {
 	char pad30[0x2bc];
 };
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 /* SIZE 0x2f4 */
 struct gadget {
 	char pad0[0x38];
@@ -248,9 +216,7 @@ typedef struct {
 	char pad20[0x38];
 } AnimationFrame;
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 typedef struct {
 	unsigned char r;
 	unsigned char g;
@@ -542,9 +508,7 @@ char* d3_CreateSceneModelObject(int parent, float* pos, float* dir, char* name);
 #if defined(REBREW_GOLD)
 void d3_ChangeObjectTransparency(char* obj, char* context, MarkerColor color);
 int d3_CreateObjectAnimation(char* obj, AnimationFlags flags, int count, AnimationFrame* frames);
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 void d3_ChangeObjectTransparency(char* a, char* b, COLOR546590 c);
 int d3_CreateObjectAnimation(char* obj, FLAGS546590 fl, int n, FRAME546590* frames);
 #endif
@@ -815,8 +779,6 @@ void he_RunDummyEvent(void)
 #endif
 #if defined(REBREW_GOLD)
 #define he_RunDummyEvent d2_NoOp
-#endif
-#if defined(REBREW_GOLD)
 #define he_AllocDummyEvent d2_NoOp
 #endif
 /* ADDRESS: GOLDDETL 0x0052bae0 */
@@ -860,8 +822,6 @@ int he_InitEventSystem(void)
 }
 #if defined(REBREW_GOLD)
 #undef he_AllocDummyEvent
-#endif
-#if defined(REBREW_GOLD)
 #undef he_RunDummyEvent
 #endif
 
@@ -1128,8 +1088,7 @@ void d2_CloseActionPopup(char* obj)
 
 #if defined(REBREW_GOLD)
 #define d2_Windows (*(Win_1015f40(*)[0x60]) d2_Windows)
-#endif
-#if !defined(REBREW_GOLD)
+#else
 #define d2_PositionControl ((void (*)(int, int, int)) d2_PositionControl)
 #endif
 #if defined(REBREW_GOLD)
@@ -1142,7 +1101,7 @@ void d2_CreateEventBar(void)
 {
 	int i;
 
-	d2_ActionPopupFormId = d2_LoadForm(0, 0, (int) EVENT_BAR_FORM);
+	d2_ActionPopupFormId = d2_LoadForm(0, 0, (int) "Panel\\Event_Leiste");
 	d2_SetForm(d2_ActionPopupFormId, 0);
 	d2_PositionControl(d2_ViewportWidth - 0x7d, d2_ScreenHeight - 0x21, EVENT_BAR_WINDOW_HANDLE);
 	for (i = 0; i < 16; i++) {
@@ -1191,8 +1150,7 @@ int gm_GetPlayerOrdinal(int index)
 #endif
 #if !defined(REBREW_GOLD)
 #define d2_PositionControl ((void (*)(int, int, int)) d2_PositionControl)
-#endif
-#if defined(REBREW_GOLD)
+#else
 #define d2_PositionControl ((void (*)(short, short, int)) d2_PositionControl)
 #endif
 /* ADDRESS: GOLD 0x0053dc50 */
@@ -1289,9 +1247,7 @@ void d2_UpdateHoverSlotDialogs(void)
 	}
 }
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 /* ADDRESS: GOLDDETL 0x0052c120 */
 void d2_UpdateActionPopupFocus(void)
 {
@@ -1746,8 +1702,6 @@ void he_ArrangeEntityMarkers(char* entity)
 
 #if defined(REBREW_GOLD)
 #define d3_GetObjectVerticalBounds ((void (*)(char*, float*, float*)) d3_GetObjectVerticalBounds)
-#endif
-#if defined(REBREW_GOLD)
 #define d3_SetObjectColorRgb ((void (*)(char*, unsigned char, unsigned char, unsigned char)) d3_SetObjectColorRgb)
 #endif
 /* ADDRESS: GOLDTL 0x00546590 */
@@ -1860,12 +1814,7 @@ char* he_CreateAnimatedEntityMarker(char* effectState, char* name, char* entity)
 }
 #if defined(REBREW_GOLD)
 #undef d3_SetObjectColorRgb
-#endif
-#if defined(REBREW_GOLD)
 #undef d3_GetObjectVerticalBounds
-#endif
-
-#if defined(REBREW_GOLD)
 /* Gold 0x449690 saves the sibling at +0x1f0. TL uses +0x1f4. */
 #define d3_FindSceneObject(root, flags, ptr, name)                                                                     \
 	d3_FindSceneObject((char*) (root), (flags), (char*) (ptr), (char*) (name))
@@ -1912,15 +1861,7 @@ void he_CreateGfxInfo(HE_ACTION_RECORD* p, char* name, char* entity)
 done:
 	return;
 }
-#if defined(REBREW_GOLD)
-#undef d3_FindSceneObject
-#endif
 
-#if defined(REBREW_GOLD)
-/* Gold 0x449690 saves the sibling at +0x1f0. TL uses +0x1f4. */
-#define d3_FindSceneObject(root, flags, ptr, name)                                                                     \
-	d3_FindSceneObject((char*) (root), (flags), (char*) (ptr), (char*) (name))
-#endif
 /* ADDRESS: GOLDDETL 0x0052ce60 */
 /* ADDRESS: GOLDDE 0x0053e840 */
 void d3_FreeEventGfxSlot(int* s)
@@ -1945,9 +1886,7 @@ void d3_FreeEventGfxSlot(int* s)
 }
 #if defined(REBREW_GOLD)
 #undef d3_FindSceneObject
-#endif
 
-#if defined(REBREW_GOLD)
 #define g_7f4e68 ((int*) (g_slot_table + 0x1c8))
 #endif
 /* ADDRESS: GOLD 0x0053eb10 */
@@ -2223,7 +2162,7 @@ void he_AddEventDeal(int id, int owner, char* name, int amount, void* pos)
 void he_TickEventDeals(void)
 {
 	int p;
-	for (p = DEALS_FIRST; p < DEALS_END; p += 0xa4) {
+	for (p = (int) he_EventDeals + 0x4; p < (int) &he_ActiveActionCount; p += 0xa4) {
 		if (--*(char*) p == 0) {
 			*(int*) (p - 4) = 0;
 		}

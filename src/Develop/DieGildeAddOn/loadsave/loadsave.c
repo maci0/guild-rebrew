@@ -140,9 +140,7 @@ void InitNewDynastyEntity(int a, void* unused, unsigned short word_arg, void* en
 	gm_RandomMod(2);
 	*(char*) ((char*) entity + 2) = 3;
 }
-#endif
-
-#if !defined(REBREW_SERVER)
+#else
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -558,12 +556,8 @@ int ls_WriteSaveHeader(void* f, int flags)
 
 #if defined(REBREW_GOLD)
 #define SCENE_OBJECT_ENTITY_ID 0x200
-#define SCENE_OBJECT_STATE_FLAGS 0x213
-#define SCENE_OBJECT_ACTIVE 4
 #else
 #define SCENE_OBJECT_ENTITY_ID 0x204
-#define SCENE_OBJECT_STATE_FLAGS 0x217
-#define SCENE_OBJECT_ACTIVE 1
 #endif
 
 #include "Develop/DieGildeAddOn/command/command_status_queue.h"
@@ -1685,12 +1679,8 @@ int ls_SaveFiguresAndAnimQueue(void* handle)
 
 #if defined(REBREW_SERVER)
 extern unsigned char g_city_records[];
-#define MARKET_TABLES gm_SeasonalMarketTables
-#define TOWN_RECORDS g_city_records
 #else
 #include "Develop/DieGildeAddOn/game/season_slots.h"
-#define MARKET_TABLES gm_SeasonTable
-#define TOWN_RECORDS gm_TownTable
 #endif
 
 /* Writes the five market tables and four town records that ls_LoadTownData
@@ -1772,7 +1762,11 @@ int ls_SaveMarketsAndSeasons(void* file)
 		return 0;
 	}
 	for (record_count_or_table_index = 0; record_count_or_table_index < 5; record_count_or_table_index++) {
-		town = &((TOWN*) MARKET_TABLES)[record_count_or_table_index];
+#if defined(REBREW_SERVER)
+		town = &((TOWN*) gm_SeasonalMarketTables)[record_count_or_table_index];
+#else
+		town = &((TOWN*) gm_SeasonTable)[record_count_or_table_index];
+#endif
 		if (vfs_fwrite(&town->header_words[0], 4, 1, file) <= 0) {
 			return 0;
 		}
@@ -1823,7 +1817,11 @@ int ls_SaveMarketsAndSeasons(void* file)
 		}
 	}
 	for (record_count_or_table_index = 0; record_count_or_table_index < 4; record_count_or_table_index++) {
-		city = &((City*) TOWN_RECORDS)[record_count_or_table_index];
+#if defined(REBREW_SERVER)
+		city = &((City*) g_city_records)[record_count_or_table_index];
+#else
+		city = &((City*) gm_TownTable)[record_count_or_table_index];
+#endif
 		if (vfs_fwrite(city->name, 0x20, 1, file) <= 0) {
 			return 0;
 		}
@@ -3087,7 +3085,11 @@ char d3_BindBuildingSceneObjects(char* e)
 /* ADDRESS: GOLDDE 0x0051d530 */
 char d3_ClearSceneObjectActiveFlag(unsigned char* obj)
 {
-	obj[SCENE_OBJECT_STATE_FLAGS] &= ~SCENE_OBJECT_ACTIVE;
+#if defined(REBREW_GOLD)
+	obj[0x213] &= ~4;
+#else
+	obj[0x217] &= ~1;
+#endif
 	return 1;
 }
 
@@ -4173,11 +4175,9 @@ Figure* ls_ReadCharacterRecord(void* stream)
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d3/d3_object_view_gold.h"
 typedef D3_OBJECT_VIEW_GOLD SCENE_OBJECT_VIEW;
-#define SCENE_PICK_MASK pick_mask
 #else
 #include "Develop/Units/d3/d3_object_view_tl.h"
 typedef D3_OBJECT_VIEW_TL SCENE_OBJECT_VIEW;
-#define SCENE_PICK_MASK pick_mask.s32
 #endif
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 
@@ -4197,7 +4197,6 @@ int init_AllocateGebaeudeSceneSlot(char*);
 
 /* Reads the saved figure records, turns the saved action and stock ids back
  * into pointers and builds the meshes again. */
-#define LS_CHARACTERS_END ((int) (ch_CharacterSlots + 0x300))
 /* ADDRESS: GOLDTL 0x005238c0 */
 /* ADDRESS: GOLD 0x0051e930 */
 /* ADDRESS: GOLDDETL 0x0050cb90 */
@@ -4346,7 +4345,11 @@ int ls_LoadCharacter(void* stream)
 						}
 						SelectTextureSet(found, *(void**) ((char*) found + 0x1cc), tex, 1);
 						ch_AttachTransport(rec, found);
-						((SCENE_OBJECT_VIEW*) found)->SCENE_PICK_MASK = 1;
+#if defined(REBREW_GOLD)
+						((SCENE_OBJECT_VIEW*) found)->pick_mask = 1;
+#else
+						((SCENE_OBJECT_VIEW*) found)->pick_mask.s32 = 1;
+#endif
 						d3_BindEntitySceneObject((char*) found, (unsigned char*) u, 1);
 					}
 				}
@@ -4356,7 +4359,7 @@ int ls_LoadCharacter(void* stream)
 			}
 		}
 		list++;
-	} while ((int) list < LS_CHARACTERS_END);
+	} while ((int) list < (int) (ch_CharacterSlots + 0x300));
 	d3_SelectSceneContext(total, 1);
 	{
 		*(unsigned int*) ch_ActionQueuePool = 0;

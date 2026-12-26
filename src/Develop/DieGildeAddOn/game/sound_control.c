@@ -21,31 +21,9 @@
 #include "Develop/DieGildeAddOn/game/game_player.h"
 /* clang-format on */
 
-#define VA_772D34 ((int) &d3snd_TrackedVoiceListHead)
-
-#if defined(REBREW_GOLDDETL)
-#define TRACKED_VOICES ((int) &d3snd_TrackedVoiceListHead)
-#endif
-
-#if !defined(REBREW_GOLDDETL)
-#define TRACKED_VOICES VA_772D34
-#endif
 #define dbl_2600 2600.0f
 #define flt_889 88.9f
-#define flt_inv2600 (1.0f / 2600.0f)
-#define flt_inv1300k (1.0f / 1300000.0f)
-#define flt_inv910k (1.0f / 910000.0f)
-#define flt_inv387k (1.0f / 387400.0f)
-#define flt_500 500.0f
-#define flt_350 350.0f
-#define flt_127 127.0f
-#define flt_1 1.0f
-#define flt_inv32768 (1.0f / 32767.0f)
-#define d3snd_WIND_PROB (&d3snd_WindSeasons[0].probability)
-#define d3snd_WIND_VOL (&d3snd_WindSeasons[0].volume)
-#define d3snd_WIND_INT (&d3snd_WindSeasons[0].interval)
 #define flt_64 (64.0f)
-#define flt_time_scale (0.0005f)
 
 typedef struct D3SND_VOICE_NODE D3SND_VOICE_NODE;
 
@@ -111,15 +89,17 @@ int sb_CheckVoicePlaying(char**);
 
 #if defined(REBREW_GOLD)
 extern int gm_GameTimeHour;
+#else
+#define gm_GameTimeHour (*(int*) &gm_GameTimeHour)
 #endif
 int gm_GetSeason(int* p);
 int* sb_PlayVoice(char* bank, char* name, int loop, int pan, int vol, int a, int b);
 int sb_SetVoiceVolume(int* voice, int vol);
 void sb_StopVoice(int* voice, int fade);
 int _ftol(void);
-extern int ch_CountCharactersNear(int a, int b, char* buf, int d);
-extern void d3_TransformPoint(int a, int b, char* buf);
-extern void d3snd_SetSourceVolume(int a, int b);
+int ch_CountCharactersNear(int a, int b, char* buf, int d);
+void d3_TransformPoint(int a, int b, char* buf);
+void d3snd_SetSourceVolume(int a, int b);
 unsigned short* gm_StartFilteredEntitySearch(int, ...);
 unsigned short gm_RandomMod(int);
 extern char str_empty;
@@ -381,7 +361,7 @@ void* d3snd_GetLastTrackedVoice(void)
 {
 	void* result;
 
-	result = *(void**) TRACKED_VOICES;
+	result = *(void**) ((int) &d3snd_TrackedVoiceListHead);
 	if (result != 0) {
 		while (*(void**) ((char*) result + 0xc) != 0) {
 			result = *(void**) ((char*) result + 0xc);
@@ -540,9 +520,6 @@ void d3snd_UpdateVoiceQueue(void)
 	}
 }
 
-#if !defined(REBREW_GOLD)
-#define gm_GameTimeHour (*(int*) &gm_GameTimeHour)
-#endif
 /* ADDRESS: GOLDDETL 0x004ae7f0 */
 /* ADDRESS: GOLDTL 0x004c0cd0 */
 /* ADDRESS: GOLDDE 0x004c0470 */
@@ -640,7 +617,7 @@ void d3snd_UpdateRainSoundTier(void)
 						"StarkFern_l_01",
 						0,
 						0x3f,
-						(int) (((tier_rain_intensity * camera_height_above_terrain) * flt_889) * flt_inv1300k),
+						(int) (((tier_rain_intensity * camera_height_above_terrain) * flt_889) * (1.0f / 1300000.0f)),
 						0,
 						0
 					);
@@ -648,10 +625,10 @@ void d3snd_UpdateRainSoundTier(void)
 				else {
 					sb_SetVoiceVolume(
 						d3snd_RainHeavyFarVoice,
-						(int) (((tier_rain_intensity * camera_height_above_terrain) * flt_889) * flt_inv1300k)
+						(int) (((tier_rain_intensity * camera_height_above_terrain) * flt_889) * (1.0f / 1300000.0f))
 					);
 				}
-				next_lower_tier_intensity = flt_500 - tier_rain_intensity;
+				next_lower_tier_intensity = 500.0f - tier_rain_intensity;
 				if (d3snd_RainMediumNearVoice == 0) {
 					d3snd_RainMediumNearVoice = sb_PlayVoice(
 						(char*) d3snd_RainSampleBank,
@@ -737,7 +714,7 @@ void d3snd_UpdateRainSoundTier(void)
 						(int) (((tier_rain_intensity * camera_height_above_terrain) * flt_889) / 910000.0f)
 					);
 				}
-				next_lower_tier_intensity = flt_350 - tier_rain_intensity;
+				next_lower_tier_intensity = 350.0f - tier_rain_intensity;
 				if (d3snd_RainLightNearVoice == 0) {
 					d3snd_RainLightNearVoice = sb_PlayVoice(
 						(char*) d3snd_RainSampleBank,
@@ -888,9 +865,11 @@ void d3snd_UpdateRainSoundTier(void)
 		}
 		if (d3_CurrentFloor != 0 && (*(char*) &d3snd_AmbientEnabled) != 0 &&
 			(unsigned int) ((gm_GameTicks + gm_GameTicks * 2) * 4 - d3snd_WindGustLastTick + scaled_rain_effect_count +
-							gm_GameTicks) >= (unsigned int) d3snd_WIND_INT[d3snd_RainLastSeason * 3]) {
+							gm_GameTicks) >=
+				(unsigned int) (&d3snd_WindSeasons[0].interval)[d3snd_RainLastSeason * 3]) {
 			d3snd_WindGustLastTick = (gm_GameTicks + gm_GameTicks * 2) * 4 + gm_GameTicks;
-			if (d3snd_WIND_PROB[d3snd_RainLastSeason * 3] + (float) rand() * flt_inv32768 > flt_1) {
+			if ((&d3snd_WindSeasons[0].probability)[d3snd_RainLastSeason * 3] + (float) rand() * (1.0f / 32767.0f) >
+				1.0f) {
 				wind_name_index = 0;
 				if (scaled_rain_effect_count > 0x28a) {
 					wind_name_index = rand() % 3;
@@ -903,7 +882,7 @@ void d3snd_UpdateRainSoundTier(void)
 					d3snd_WindNames[wind_name_index],
 					1,
 					0x3f,
-					(d3snd_WIND_VOL[d3snd_RainLastSeason * 3] * flt_127),
+					((&d3snd_WindSeasons[0].volume)[d3snd_RainLastSeason * 3] * 127.0f),
 					0,
 					0
 				);
@@ -942,9 +921,6 @@ void d3snd_UpdateRainSoundTier(void)
 		}
 	}
 }
-#if !defined(REBREW_GOLD)
-#undef gm_GameTimeHour
-#endif
 
 /* ADDRESS: GOLDTL 0x004c16c0 */
 /* ADDRESS: GOLDDETL 0x004af1e0 */
@@ -978,7 +954,7 @@ void gm_UpdateAmbientAudio(void)
 		}
 		f = (2000.0f - *(float*) (d3_ActiveCamera + 0x50) -
 			 d3_SampleAverageTerrainHeight((float*) (d3_ActiveCamera + 0x4c))) *
-			flt_time_scale;
+			(0.0005f);
 		if (gm_HourlyWeatherSlots.rain_effect != 0) {
 			metric = *(int*) gm_HourlyWeatherSlots.rain_effect;
 		}

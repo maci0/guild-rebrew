@@ -186,8 +186,6 @@ int ai_MeisterTrade(ENTITY_SLOT* besitzer, OBJECT_INSTANCE* anfrage);
 /* ================================================================ */
 /* [13] ai_StartGrabpflege.c (0x004831f0) */
 /* ================================================================ */
-#define GRABPFLEGE_OWNER_FIELD ((int) gm_EntityIdField)
-#define GRABPFLEGE_TABLE_END ((int) (gm_EntityIdField + 0x65578))
 
 struct unit;
 
@@ -224,7 +222,7 @@ void ai_StartGrabpflege(char* obj)
 	found = 0;
 	p = (ENTITY_RECORD*) gm_EntitySlotTable;
 	while (found == 0) {
-		if ((int) &p->unk_17c >= GRABPFLEGE_TABLE_END) {
+		if ((int) &p->unk_17c >= ((int) (gm_EntityIdField + 0x65578))) {
 			break;
 		}
 		if (p->entity_index != 0xffff) {
@@ -251,7 +249,7 @@ void ai_StartGrabpflege(char* obj)
 			memset(s, 0, sizeof(s));
 			c = (BUILDING_RECORD*) ((ENTITY_SLOT*) obj)->home_building.s32;
 			s[4] = 0x8d;
-			((HE_MESSAGE_HEADER*) s)->f_8.s32 = *(int*) (c->slot_index.u16 * 0x21c + GRABPFLEGE_OWNER_FIELD);
+			((HE_MESSAGE_HEADER*) s)->f_8.s32 = *(int*) (c->slot_index.u16 * 0x21c + ((int) gm_EntityIdField));
 			((HE_MESSAGE_HEADER*) s)->f_c.s32 = c->entity_id.s32;
 			((HE_MESSAGE_HEADER*) s)->game_time = gm_GameTime.a;
 			((HE_MESSAGE_HEADER*) s)->game_time_hour.s32 = gm_GameTime.b;
@@ -265,9 +263,6 @@ void ai_StartGrabpflege(char* obj)
 		}
 	}
 }
-
-#undef GRABPFLEGE_OWNER_FIELD
-#undef GRABPFLEGE_TABLE_END
 
 /* ================================================================ */
 /* [14] gm_UpdateWorkerArrival.c (0x004833a0) */
@@ -2284,9 +2279,6 @@ typedef struct Ent487000 {
 
 /* Offers a building slot to the local player: counts the records and work slots bound to the
  * entity's owner, then reports the pending offer or asks for a new builder. */
-#define ADDR_7F4E0C ((int) gm_EntitySlotTable + 0x16c)
-#define ADDR_85A20C ((int) gm_EntitySlotTable + 0x6556c)
-#define ADDR_7F4CA0 ((int) gm_EntitySlotTable)
 
 /* ADDRESS: GOLDTL 0x00487000 */
 /* ADDRESS: GOLDDETL 0x00475fb0 */
@@ -2314,10 +2306,10 @@ void ai_ManageMeisterWorkers(ENTITY_SLOT* meister)
 		return;
 	}
 	meister->f_1b4.u32 |= 0x40;
-	if ((*(unsigned char*) ((char*) ADDR_7F4CA0 + *(unsigned short*) (meister->home_building.p + 0x27) * 0x21c + 2) ==
-			 6 ||
-		 *(unsigned char*) ((char*) ADDR_7F4CA0 + *(unsigned short*) (meister->home_building.p + 0x27) * 0x21c + 2) ==
-			 7) &&
+	if ((*(unsigned char*) ((char*) ((int) gm_EntitySlotTable) +
+							*(unsigned short*) (meister->home_building.p + 0x27) * 0x21c + 2) == 6 ||
+		 *(unsigned char*) ((char*) ((int) gm_EntitySlotTable) +
+							*(unsigned short*) (meister->home_building.p + 0x27) * 0x21c + 2) == 7) &&
 		!(meister->f_1b4.u32 & 2)) {
 		return;
 	}
@@ -2353,7 +2345,7 @@ void ai_ManageMeisterWorkers(ENTITY_SLOT* meister)
 		cm_SendCopyEntityData(msg);
 	}
 	n = 0;
-	for (q = ADDR_7F4E0C; q < ADDR_85A20C; q += 0x21c) {
+	for (q = ((int) gm_EntitySlotTable + 0x16c); q < ((int) gm_EntitySlotTable + 0x6556c); q += 0x21c) {
 		if (*(unsigned short*) (q - 0x16c) == 0xffff) {
 			continue;
 		}
@@ -2380,7 +2372,7 @@ void ai_ManageMeisterWorkers(ENTITY_SLOT* meister)
 			  ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[p].capacity_232)) {
 		return;
 	}
-	rec = (char*) ADDR_7F4CA0 + *(unsigned short*) (meister->home_building.p + 0x27) * 0x21c;
+	rec = (char*) ((int) gm_EntitySlotTable) + *(unsigned short*) (meister->home_building.p + 0x27) * 0x21c;
 	tick = gm_GetHireWage((unsigned char*) rec, p, -1, 1);
 	if (n != 0) {
 		if (meister->f_1c8.u32 & 8) {
@@ -2414,10 +2406,6 @@ void ai_ManageMeisterWorkers(ENTITY_SLOT* meister)
 	cm_SendCopyEntityData(msg);
 	meister->ai_spending_budget -= tick;
 }
-
-#undef ADDR_7F4E0C
-#undef ADDR_85A20C
-#undef ADDR_7F4CA0
 
 /* ================================================================ */
 /* [25] ai_TryHireWorker.c (0x00487360) */
@@ -2475,13 +2463,6 @@ void ai_TryHireWorker(ENTITY_SLOT* e)
 /* Picks a trade partner for the selected market stall and sends the offer. The stall's candidate
  * list belongs to the entity table row of the current shop. The first pass prefers a partner not
  * already locked out by the guild filter; the fallback pass only accepts the first free one. */
-#if defined(REBREW_GOLD)
-#define ENTITY_TABLE_BASE ((int) gm_EntitySlotTable)
-#elif defined(REBREW_GOLDDETL)
-#define ENTITY_TABLE_BASE ((int) gm_EntitySlotTable)
-#else
-#define ENTITY_TABLE_BASE ((int) gm_EntitySlotTable)
-#endif
 
 /* ADDRESS: GOLDDETL 0x00476420 */
 /* ADDRESS: GOLDTL 0x00487470 */
@@ -2542,14 +2523,14 @@ void ai_UpgradeMasterBuilding(ENTITY_SLOT* actor)
 			slot = *(unsigned short*) (p + 0x27);
 			((HE_MESSAGE_HEADER*) pkt1)->f_c.s32 = -1;
 			pkt1[0x36] = 1;
-			((HE_MESSAGE_HEADER*) pkt1)->f_8.s32 = ((ENTITY_RECORD*) ENTITY_TABLE_BASE)[slot].entity_id;
+			((HE_MESSAGE_HEADER*) pkt1)->f_8.s32 = ((ENTITY_RECORD*) ((int) gm_EntitySlotTable))[slot].entity_id;
 			*(int*) (pkt1 + 0x58) = *(int*) (p + 1);
 			*(int*) (pkt1 + 0x5c) = 100 - p[0x5c];
 			cm_SendLogAction((int) "renovieren");
 			p = actor->home_building.p;
 			cm_RequestMoveCredits(
 				-1,
-				((ENTITY_RECORD*) ENTITY_TABLE_BASE)[*(unsigned short*) (p + 0x27)].entity_id,
+				((ENTITY_RECORD*) ((int) gm_EntitySlotTable))[*(unsigned short*) (p + 0x27)].entity_id,
 				gm_ActiveTownIndex,
 				amountf
 			);
@@ -2633,7 +2614,7 @@ have:
 			building = (BUILDING_RECORD*) actor->home_building.p;
 			pkt2[4] = 2;
 			((HE_MESSAGE_HEADER*) pkt2)->f_8.s32 =
-				((ENTITY_RECORD*) ENTITY_TABLE_BASE)[building->owner_slot_index.u16].entity_id;
+				((ENTITY_RECORD*) ((int) gm_EntitySlotTable))[building->owner_slot_index.u16].entity_id;
 			((HE_MESSAGE_HEADER*) pkt2)->f_c.s32 = building->entity_id.s32;
 			((HE_MESSAGE_HEADER*) pkt2)->game_time = *(int*) &gm_GameTime;
 			((HE_MESSAGE_HEADER*) pkt2)->game_time_hour.s32 = (*(int*) &gm_GameTimeHour);
@@ -2652,7 +2633,7 @@ have:
 			building = (BUILDING_RECORD*) actor->home_building.p;
 			cm_RequestMoveCredits(
 				-1,
-				((ENTITY_RECORD*) ENTITY_TABLE_BASE)[building->owner_slot_index.u16].entity_id,
+				((ENTITY_RECORD*) ((int) gm_EntitySlotTable))[building->owner_slot_index.u16].entity_id,
 				gm_ActiveTownIndex,
 				amount
 			);
@@ -2663,8 +2644,6 @@ have:
 	}
 	actor->f_1c8.s32 |= 8;
 }
-
-#undef ENTITY_TABLE_BASE
 
 /* ================================================================ */
 /* [27] gm_TryAutoUpgradeBuildingSlots.c (0x00487970) */
@@ -3607,13 +3586,7 @@ void ai_SendAction0x8f(char* e)
 		s[0x36] = 1;
 	}
 	*(int*) (s + 0x60) = r->entity_id.s32;
-#if defined(REBREW_GOLD)
 	p = ((char*) gm_EntitySlotTable);
-#elif defined(REBREW_GOLDDETL)
-	p = gm_EntitySlotTable;
-#else
-	p = gm_EntitySlotTable;
-#endif
 	do {
 		if ((int) (p + 0x17c) >= ((int) g_entity_base + 0x17c)) {
 			break;

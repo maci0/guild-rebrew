@@ -1262,7 +1262,6 @@ void d2_ShowHistoryScrollDialog(int arg)
 					d2_SetForm(h, 1);
 					io_AppendText("$C%s", text);
 					{
-						extern char* d2_CurrentWindow;
 						*(int*) (d2_CurrentWindow + 0x248) = 0;
 						*(unsigned char*) (d2_CurrentWindow + 0x260) = 2;
 					}

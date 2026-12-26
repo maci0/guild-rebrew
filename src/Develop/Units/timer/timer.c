@@ -41,15 +41,8 @@ __declspec(dllimport) unsigned int __stdcall timeEndPeriod(unsigned int);
 
 int tb_TimerId = 0;
 
-#if defined(REBREW_GOLD)
 volatile int gm_GameTicks = 0;
 volatile int tb_AnimationTicks = 0;
-#endif
-
-#if !defined(REBREW_GOLD)
-volatile int gm_GameTicks = 0;
-volatile int tb_AnimationTicks = 0;
-#endif
 volatile int tb_HalfRateTicks = 0;
 
 volatile int tb_TimerTicks = 0;

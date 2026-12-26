@@ -15,15 +15,6 @@
 #include "Develop/Units/vfs/txt_text_ids.h"
 /* clang-format on */
 
-#if !defined(REBREW_GOLD)
-#define ADDR_6A7EA8 ((int) "_NACHRICHTEN_DOMIZIL_10")
-#define ADDR_6A7E3C ((int) "Spy Killer")
-#endif
-
-#if defined(REBREW_GOLD)
-#define ADDR_6A7EA8 "_NACHRICHTEN_DOMIZIL_10"
-#endif
-
 typedef struct F8 {
 	int mask;
 	int b;
@@ -86,8 +77,7 @@ unsigned int he_RunSpyKillerCheck(ENTITY_SLOT* assassin, char* action, char* spy
 #if defined(REBREW_GOLD)
 /* The Gold linker folded equal functions. */
 #define he_FreeActionEvent154Thunk ((void (*)(void)) he_RunFreeAction)
-#endif
-#if defined(REBREW_GOLDDETL)
+#elif defined(REBREW_GOLDDETL)
 #define he_FreeActionEvent154Thunk he_FreeActionHandlerThunk
 #endif
 /* ADDRESS: GOLDDETL 0x0055ca10 */
@@ -101,10 +91,7 @@ int he_RegisterAssassinHandlers(void)
 	}
 	return 0;
 }
-#if defined(REBREW_GOLDDETL)
-#undef he_FreeActionEvent154Thunk
-#endif
-#if defined(REBREW_GOLD)
+#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
 #undef he_FreeActionEvent154Thunk
 #endif
 
@@ -142,8 +129,6 @@ void he_StartAssassinAction(char* u)
 	((HE_ACTION_RECORD*) u)->pending_command_id = cm_SendSetHE(0, u);
 }
 
-#undef ADDR_6A7E3C
-#define ADDR_6A7E3C ((int) "Spy Killer")
 /* ADDRESS: GOLDTL 0x00576c90 */
 /* ADDRESS: GOLDDETL 0x0055cbc0 */
 /* ADDRESS: GOLDDE 0x0056e5b0 */
@@ -333,7 +318,7 @@ void he_RunAssassinAction(char* e)
 			((HE_ACTION_RECORD*) e)->f_c4.s32 = *(int*) (r + 4);
 			((HE_ACTION_RECORD*) e)->f_c8.s32 = 1;
 			cm_SendCancelCharacterActions(q->entity_id.s32);
-			ch_StartMovement(q->entity_id.s32, ((HE_ACTION_RECORD*) e)->f_ac.s32, -1, 0, 1, (char*) ADDR_6A7E3C);
+			ch_StartMovement(q->entity_id.s32, ((HE_ACTION_RECORD*) e)->f_ac.s32, -1, 0, 1, (char*) "Spy Killer");
 			*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 			gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 5, 0);
 			((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(7, e);
@@ -346,7 +331,7 @@ void he_RunAssassinAction(char* e)
 		((HE_ACTION_RECORD*) e)->f_c4.s32 = -1;
 		((HE_ACTION_RECORD*) e)->f_c8.s32 = 0;
 		cm_SendCancelCharacterActions(q->entity_id.s32);
-		ch_StartMovement(q->entity_id.s32, ((HE_ACTION_RECORD*) e)->f_ac.s32, -1, 0, 1, (char*) ADDR_6A7E3C);
+		ch_StartMovement(q->entity_id.s32, ((HE_ACTION_RECORD*) e)->f_ac.s32, -1, 0, 1, (char*) "Spy Killer");
 		*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 		gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 0xf, 0);
 		((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(6, e);
@@ -400,10 +385,6 @@ state_minus:
 	}
 	he_FreeAction(e);
 }
-#undef ADDR_6A7E3C
-#if !defined(REBREW_GOLD)
-#define ADDR_6A7E3C ((int) "Spy Killer")
-#endif
 
 /* ADDRESS: GOLDTL 0x005776a0 */
 /* ADDRESS: GOLDDETL 0x0055d5d0 */
@@ -723,9 +704,6 @@ char* he_FindAction0x18ByActor(char* b)
 }
 
 #endif
-#if defined(REBREW_GOLD)
-#define ADDR_6A7E3C "Spy Killer"
-#endif
 /* ADDRESS: GOLDTL 0x00577e70 */
 /* ADDRESS: GOLDDETL 0x0055dd40 */
 /* ADDRESS: GOLD 0x0056f9d0 */
@@ -774,9 +752,23 @@ unsigned int he_RunSpyKillerCheck(ENTITY_SLOT* assassin, char* action, char* spy
 					if (s1 + t1 > s0 + t0) {
 						*(unsigned int*) (spyAction + 0x84) = cm_SendSetHE(-1, (unsigned char*) spyAction);
 						io_FormatTextBuffer(message, 0x4028, spy_subject->entity_index.u16);
-						he_PostEntityMessage(spy_house->entity_id.u32, -1, message, 1, 0x5fb, (char*) ADDR_6A7EA8);
+						he_PostEntityMessage(
+							spy_house->entity_id.u32,
+							-1,
+							message,
+							1,
+							0x5fb,
+							(char*) "_NACHRICHTEN_DOMIZIL_10"
+						);
 						io_FormatTextBuffer(message, 0x4029, spy_house->entity_index.u16);
-						he_PostEntityMessage(spy_subject->entity_id.u32, -1, message, 1, 0x5fb, (char*) ADDR_6A7EA8);
+						he_PostEntityMessage(
+							spy_subject->entity_id.u32,
+							-1,
+							message,
+							1,
+							0x5fb,
+							(char*) "_NACHRICHTEN_DOMIZIL_10"
+						);
 						return 1;
 					}
 				}
@@ -790,7 +782,7 @@ unsigned int he_RunSpyKillerCheck(ENTITY_SLOT* assassin, char* action, char* spy
 							-1,
 							0,
 							1,
-							(char*) ADDR_6A7E3C
+							(char*) "Spy Killer"
 						);
 					}
 					return 0;
@@ -800,6 +792,3 @@ unsigned int he_RunSpyKillerCheck(ENTITY_SLOT* assassin, char* action, char* spy
 	}
 	return 0xffffffff;
 }
-#if defined(REBREW_GOLD)
-#undef ADDR_6A7E3C
-#endif

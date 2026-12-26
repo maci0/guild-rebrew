@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 
@@ -29,7 +30,6 @@ typedef struct D3_CLIP_FACE {
 } D3_CLIP_FACE;
 
 extern D3_CLIP_PLANE_SET d3_FrustumPlaneSets[64];
-extern float d3_ZeroVec4[4];
 
 void d3_CalculateTriangleNormal(float* a, float* b, float* c, float* n);
 

@@ -33,12 +33,10 @@ char err_MessageBuffer[8192];
 HWND err_MainWindow;
 char err_LogPath[260];
 HANDLE err_OutputHandle;
+int WINAPI CrashDumpClientUnhandledExceptionFilter(EXCEPTION_POINTERS* pExceptionPointers);
 #endif
 
 void DispatchLogOutput(const char* text, int output_mask, int severity);
-#if !defined(REBREW_SERVER)
-int WINAPI CrashDumpClientUnhandledExceptionFilter(EXCEPTION_POINTERS* pExceptionPointers);
-#endif
 unsigned char EmitCrashModuleLine(int*);
 char* GetDebugRecordByIndex(char* arg1, unsigned int arg2);
 char check_memory_protection(unsigned int);
@@ -1312,8 +1310,7 @@ void ReportMessage(const char* msg)
 		MessageBoxA(0, msg, "Message:", 0x1030);
 	}
 }
-#endif
-#if !defined(REBREW_SERVER)
+#else
 /* ADDRESS: GOLD 0x004222b0 */
 /* ADDRESS: GOLDTL 0x0041d9e0 */
 /* ADDRESS: GOLDDETL 0x0041b550 */

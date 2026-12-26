@@ -503,15 +503,6 @@ __inline static void fill0(char* dst, int size)
 /* ADDRESS: GOLDDE 0x004b2530 */
 int hst_ParseCommandline_2nd_Pass(int textRef)
 {
-#if defined(REBREW_GOLDDETL)
-#define HST_COMMAND_CALLBACKS ((int) hst_CommandCallbacks)
-#elif defined(REBREW_GOLDDE)
-#define HST_COMMAND_CALLBACKS ((int) &hst_CommandCallbacks)
-#elif defined(REBREW_GOLD)
-#define HST_COMMAND_CALLBACKS ((int) hst_CommandCallbacks)
-#else
-#define HST_COMMAND_CALLBACKS ((int) hst_CommandCallbacks)
-#endif
 	char label[0x17d0];
 	char buf[0x100];
 	int rec;
@@ -592,7 +583,7 @@ int hst_ParseCommandline_2nd_Pass(int textRef)
 				}
 				if (i < 27) {
 					end = start + strlen(hst_CommandNames[i]);
-					(*(void (**)(int, int, char*))(HST_COMMAND_CALLBACKS + i * 4))(rec, len, end);
+					(*(void (**)(int, int, char*))((int) hst_CommandCallbacks + i * 4))(rec, len, end);
 				}
 				inToken = 0;
 				fill0(buf, 0x100);
@@ -626,17 +617,10 @@ int hst_ParseCommandline_2nd_Pass(int textRef)
 		}
 		if (i < 27) {
 			end = start + strlen(hst_CommandNames[i]);
-			(*(void (**)(int, int, char*))(HST_COMMAND_CALLBACKS + i * 4))(rec, textRef, end);
+			(*(void (**)(int, int, char*))((int) hst_CommandCallbacks + i * 4))(rec, textRef, end);
 		}
 	}
 	return 1;
-#undef HST_COMMAND_CALLBACKS
-#if defined(REBREW_GOLDDETL)
-#undef hst_CommandlineErrorFlag
-#undef hst_CommandTagFourcc
-#undef hst_HistoryTextBase
-#undef hst_CommandNames
-#endif
 }
 
 int hst_HandleBuergermeister(int, int*, int, char*, void*);

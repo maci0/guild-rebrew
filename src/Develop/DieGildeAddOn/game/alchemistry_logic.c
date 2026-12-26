@@ -45,6 +45,7 @@
 
 #if !defined(REBREW_SERVER)
 /* The servers link these constants by name; the clients hold them as literals. */
+#define g_const_0_0 0.0f
 #define g_const_neg_1_0 (-1.0f)
 #define gm_CharacterStatScale 252.0f
 #endif
@@ -174,11 +175,13 @@ void ch_AssignHeadIcon(unsigned short*);
 int ahm_AllocateEntitySlot(char* obj, char* tgt, char* src);
 int ahm_fio_SaveAhmInfo(void* file, BUILDING_RECORD* obj);
 #endif
+#if defined(REBREW_SERVER)
 /* 32 records at a 244-byte stride.  ahm_InitRandomEntity addresses them by raw
  * address (0x1002a1d0, 0x1002a200 and the in-use byte at 0x1002a2c2, each
  * plus idx * 244); the bytes are the reference's. */
 float g_alchemy_one = 1.0f;
 float g_alchemy_half = 0.5f;
+#endif
 
 #if !defined(REBREW_SERVER)
 int ahm_DrawStepCandidates[8] = {1, 3, 7, 11, 13, 17, 19, 21};

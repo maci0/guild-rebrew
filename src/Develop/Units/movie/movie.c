@@ -49,13 +49,6 @@
 #undef UpdateWindow
 /* clang-format on */
 
-#define ADDR_66F900 ((int) &IID_IBasicVideo)
-#define ADDR_66F920 ((int) &IID_IBasicAudio)
-#define ADDR_66F230 ((int) &IID_IGraphBuilder)
-#define ADDR_66F910 ((int) &IID_IVideoWindow)
-#define ADDR_66F940 ((int) &IID_IMediaEventEx)
-#define ADDR_66F960 ((int) &IID_IMediaControl)
-#define ADDR_6707A0 ((int) &CLSID_FilterGraph)
 #define VCOM(off) (v->com[((off) - 0x11c) / 4])
 #define VCOM_QUERY(off, iid, out)                                                                                      \
 	((*(long(__stdcall**)(Com*, void*, void**)) VCOM(off)->vt)(VCOM(off), (void*) (iid), (void**) &VCOM(out)))
@@ -489,26 +482,32 @@ int OpenMovieWindow(char* name, void* hwnd, void* inst, int x, int y, int w, int
 				strcpy(v->name, name);
 				v->hwnd = hwnd;
 				v->flags = flags;
-				if (CoCreateInstance((void*) ADDR_6707A0, 0, 1, (void*) ADDR_66F230, (void**) &VCOM(0x11c)) < 0) {
+				if (CoCreateInstance(
+						(void*) ((int) &CLSID_FilterGraph),
+						0,
+						1,
+						(void*) ((int) &IID_IGraphBuilder),
+						(void**) &VCOM(0x11c)
+					) < 0) {
 					VIDEO_FAIL();
 				}
-				if (VCOM_QUERY(0x11c, ADDR_66F900, 0x128) < 0) {
+				if (VCOM_QUERY(0x11c, ((int) &IID_IBasicVideo), 0x128) < 0) {
 					VIDEO_FAIL();
 				}
-				if (VCOM_QUERY(0x11c, ADDR_66F920, 0x12c) < 0) {
+				if (VCOM_QUERY(0x11c, ((int) &IID_IBasicAudio), 0x12c) < 0) {
 					VIDEO_FAIL();
 				}
-				if (VCOM_QUERY(0x11c, ADDR_66F960, 0x120) < 0) {
+				if (VCOM_QUERY(0x11c, ((int) &IID_IMediaControl), 0x120) < 0) {
 					VIDEO_FAIL();
 				}
-				if (VCOM_QUERY(0x11c, ADDR_66F940, 0x124) < 0) {
+				if (VCOM_QUERY(0x11c, ((int) &IID_IMediaEventEx), 0x124) < 0) {
 					VIDEO_FAIL();
 				}
 				MultiByteToWideChar(0, 2, name, strlen(name) + 1, wname, 0x104);
 				if ((*(long(__stdcall**)(Com*, void*, void*))(VCOM(0x11c)->vt + 0x34 / 4))(VCOM(0x11c), wname, 0) < 0) {
 					VIDEO_FAIL();
 				}
-				if (VCOM_QUERY(0x11c, ADDR_66F910, 0x130) < 0) {
+				if (VCOM_QUERY(0x11c, ((int) &IID_IVideoWindow), 0x130) < 0) {
 					VIDEO_FAIL();
 				}
 				if ((*(long(__stdcall**)(Com*, void*))(VCOM(0x130)->vt + 0x74 / 4))(VCOM(0x130), v->hwnd) < 0) {
@@ -611,9 +610,7 @@ int OpenMovieWindow(char* name, void* hwnd, void* inst, int x, int y, int w, int
 #undef FreeVideoListNode
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 #define FreeVideoListNode ((void (*)(char*)) FreeVideoListNode)
-#endif
 /* Starts playback of a video file: opens the DirectDraw surface and the
    DirectShow filter graph, then places the video window. Returns the new
    client id, or 0 on failure. */
@@ -838,9 +835,7 @@ int OpenVideo(char* name, void* hwnd, int x, int y, int w, int h, int flags, int
 	}
 	return id;
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 #undef FreeVideoListNode
-#endif
 
 int IsVideoWindowed(int videoId)
 {

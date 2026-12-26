@@ -1,5 +1,6 @@
 /* clang-format off */
 #include <ctype.h>
+#include <stdio.h>
 #include <string.h>
 #include "Develop/Units/d3/object_kinds.h"
 #include "Develop/Units/vfs/vfs.h"
@@ -473,8 +474,6 @@ typedef struct {
 
 extern char str_empty[];
 
-#define PART(i) ((*(FLOOR_PART_REC**) (o + 0x7da0))[i])
-
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0044a770 */
 /* ADDRESS: GOLDDE 0x0044a770 */
@@ -598,11 +597,11 @@ void d3_SaveFloor(void* s, char* o)
 				);
 			}
 			for (i = 0; i < ((D3_FLOOR_TL*) o)->waterRegionCount; i++) {
-				if (PART(i).model != 0) {
-					vfs_WriteCString(s, (const char*) PART(i).model);
+				if ((*(FLOOR_PART_REC**) (o + 0x7da0))[i].model != 0) {
+					vfs_WriteCString(s, (const char*) (*(FLOOR_PART_REC**) (o + 0x7da0))[i].model);
 					vfs_WriteByte(s, 0);
-					vfs_WriteByte(s, PART(i).model->f5e & 0xf);
-					vfs_WriteByte(s, PART(i).model->f54 & 1);
+					vfs_WriteByte(s, (*(FLOOR_PART_REC**) (o + 0x7da0))[i].model->f5e & 0xf);
+					vfs_WriteByte(s, (*(FLOOR_PART_REC**) (o + 0x7da0))[i].model->f54 & 1);
 				}
 				else {
 					vfs_WriteCString(s, str_empty);
@@ -610,16 +609,16 @@ void d3_SaveFloor(void* s, char* o)
 					vfs_WriteByte(s, 0);
 					vfs_WriteByte(s, 0);
 				}
-				vfs_WriteByte(s, PART(i).b8);
-				vfs_WriteByte(s, PART(i).b9);
-				vfs_WriteByte(s, PART(i).flags & 1);
-				vfs_WriteByte(s, (PART(i).flags >> 1) & 1);
-				vfs_WriteInt32(s, PART(i).e);
-				vfs_WriteInt32(s, PART(i).c);
-				vfs_WriteInt32(s, PART(i).d);
-				vfs_WriteVec4(s, PART(i).v18);
-				vfs_WriteVec4(s, PART(i).v28);
-				vfs_WriteInt(s, PART(i).f154);
+				vfs_WriteByte(s, (*(FLOOR_PART_REC**) (o + 0x7da0))[i].b8);
+				vfs_WriteByte(s, (*(FLOOR_PART_REC**) (o + 0x7da0))[i].b9);
+				vfs_WriteByte(s, (*(FLOOR_PART_REC**) (o + 0x7da0))[i].flags & 1);
+				vfs_WriteByte(s, ((*(FLOOR_PART_REC**) (o + 0x7da0))[i].flags >> 1) & 1);
+				vfs_WriteInt32(s, (*(FLOOR_PART_REC**) (o + 0x7da0))[i].e);
+				vfs_WriteInt32(s, (*(FLOOR_PART_REC**) (o + 0x7da0))[i].c);
+				vfs_WriteInt32(s, (*(FLOOR_PART_REC**) (o + 0x7da0))[i].d);
+				vfs_WriteVec4(s, (*(FLOOR_PART_REC**) (o + 0x7da0))[i].v18);
+				vfs_WriteVec4(s, (*(FLOOR_PART_REC**) (o + 0x7da0))[i].v28);
+				vfs_WriteInt(s, (*(FLOOR_PART_REC**) (o + 0x7da0))[i].f154);
 			}
 		}
 	}
@@ -658,11 +657,8 @@ int d3_GetScenePresetCount(unsigned int a)
 	}
 	return (a < 0x3a6c00a1 ? -4 : 0) + 4;
 }
-
-#endif
+#else
 /* --- d3_WriteSceneObjectCallback.c --- */
-#if !defined(REBREW_GOLD)
-
 char d3_WriteSceneObjectCallback(void* node, void* stream)
 {
 	int saved;
@@ -674,10 +670,8 @@ char d3_WriteSceneObjectCallback(void* node, void* stream)
 	*(int*) ((char*) node + 0x1f4) = saved;
 	return 1;
 }
-#endif
 
 /* --- d3_GetSceneVersionSlotCount.c --- */
-#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00446ca0 */
 /* ADDRESS: GOLDDETL 0x0043e6c0 */
 int d3_GetSceneVersionSlotCount(unsigned version)
@@ -693,10 +687,8 @@ int d3_GetSceneVersionSlotCount(unsigned version)
 	}
 	return 0;
 }
-#endif
 
 /* --- d3_SaveSceneFile.c --- */
-#if !defined(REBREW_GOLD)
 typedef struct {
 	int k;
 	int a;
@@ -752,10 +744,8 @@ void d3_SaveSceneFile(char* name, void* stream)
 	}
 	d3_SceneRenderLock--;
 }
-#endif
 
 /* --- d3_LoadSceneHeaderAndObjects.c --- */
-#if !defined(REBREW_GOLD)
 /* SIZE 0xc */
 typedef VECTOR3 LshVec3;
 /* SIZE 0xc */
@@ -843,24 +833,11 @@ typedef struct {
 } SCENE_CONFIG;
 
 extern int d3_MegaCamera;
-
-extern VECTOR3 d3_SceneLightingVec;
 #ifdef REBREW_GOLD
-extern float d3_SceneFogDistance;
+extern VECTOR3 d3_SceneLightingVec;
 extern int d3_SceneBackgroundColor;
 void wr_object(int, Node*);
-/* Gold writes integers and floats with one function. */
-#define WRITE_FLOAT ((void (*)(void*, float)) vfs_WriteInt)
-#define FOG_DISTANCE d3_SceneFogDistance
-#define FOG_COLOR d3_SceneBackgroundColor
-#define WRITE_NODE(s, n) wr_object((int) (s), (Node*) (n))
-#else
-#define WRITE_FLOAT ((void (*)(void*, float)) vfs_WriteInt32)
-#define FOG_DISTANCE 0.0f
-#define FOG_COLOR d3_FogColor
-#define WRITE_NODE(s, n) d3_WriteSceneNodeTree((int) (s), (struct Node*) (n))
 #endif
-#define LIGHTING_PRESET ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)
 
 /* ADDRESS: GOLD 0x0044aa10 */
 /* ADDRESS: GOLDDE 0x0044aa10 */
@@ -883,20 +860,21 @@ void d3_SaveScene(const char* name, void* stream)
 	}
 	vfs_WriteInt(s, 0x3a6c00bb);
 	vfs_WriteCString(s, (const char*) d3_MegaCamera);
-	WRITE_FLOAT(s, FOG_DISTANCE);
+#ifdef REBREW_GOLD
+	((void (*)(void*, float)) vfs_WriteInt)(s, d3_SceneFogDistance);
 	vfs_WriteVec3(s, &d3_SceneAmbientColor);
 	vfs_WriteVec3(s, &d3_SceneLightingVec);
 	vfs_WriteInt(s, ((SCENE_CONFIG*) d3_ActiveScene)->xb4);
-	vfs_WriteInt(s, FOG_COLOR);
-	WRITE_FLOAT(s, d3_SceneFogStart);
-	WRITE_FLOAT(s, d3_SceneFogEnd);
+	vfs_WriteInt(s, d3_SceneBackgroundColor);
+	((void (*)(void*, float)) vfs_WriteInt)(s, d3_SceneFogStart);
+	((void (*)(void*, float)) vfs_WriteInt)(s, d3_SceneFogEnd);
 	for (i = 0; i < 7; i++) {
-		vfs_WriteVec3(s, (VECTOR3*) &LIGHTING_PRESET[i].a);
-		vfs_WriteVec3(s, (VECTOR3*) &LIGHTING_PRESET[i].b);
+		vfs_WriteVec3(s, (VECTOR3*) &((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].a);
+		vfs_WriteVec3(s, (VECTOR3*) &((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].b);
 		for (k = 0; k < 6; k++) {
-			vfs_WriteInt(s, LIGHTING_PRESET[i].pal[k].color);
-			WRITE_FLOAT(s, LIGHTING_PRESET[i].pal[k].f4);
-			WRITE_FLOAT(s, LIGHTING_PRESET[i].pal[k].f8);
+			vfs_WriteInt(s, ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].pal[k].color);
+			((void (*)(void*, float)) vfs_WriteInt)(s, ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].pal[k].f4);
+			((void (*)(void*, float)) vfs_WriteInt)(s, ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].pal[k].f8);
 		}
 	}
 	n = 0;
@@ -905,8 +883,34 @@ void d3_SaveScene(const char* name, void* stream)
 	}
 	vfs_WriteInt(s, n);
 	for (p = d3_ObjectListHead; p != d3_SceneRootSentinel; p = d3_GetNextSceneNode(p)) {
-		WRITE_NODE(s, p);
+		wr_object((int) s, (Node*) p);
 	}
+#else
+	((void (*)(void*, float)) vfs_WriteInt32)(s, 0.0f);
+	vfs_WriteVec3(s, &d3_SceneAmbientColor);
+	vfs_WriteVec3(s, &d3_SceneLightingVec);
+	vfs_WriteInt(s, ((SCENE_CONFIG*) d3_ActiveScene)->xb4);
+	vfs_WriteInt(s, d3_FogColor);
+	((void (*)(void*, float)) vfs_WriteInt32)(s, d3_SceneFogStart);
+	((void (*)(void*, float)) vfs_WriteInt32)(s, d3_SceneFogEnd);
+	for (i = 0; i < 7; i++) {
+		vfs_WriteVec3(s, (VECTOR3*) &((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].a);
+		vfs_WriteVec3(s, (VECTOR3*) &((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].b);
+		for (k = 0; k < 6; k++) {
+			vfs_WriteInt(s, ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].pal[k].color);
+			((void (*)(void*, float)) vfs_WriteInt32)(s, ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].pal[k].f4);
+			((void (*)(void*, float)) vfs_WriteInt32)(s, ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].pal[k].f8);
+		}
+	}
+	n = 0;
+	for (p = d3_ObjectListHead; p != d3_SceneRootSentinel; p = d3_GetNextSceneNode(p)) {
+		n++;
+	}
+	vfs_WriteInt(s, n);
+	for (p = d3_ObjectListHead; p != d3_SceneRootSentinel; p = d3_GetNextSceneNode(p)) {
+		d3_WriteSceneNodeTree((int) s, (struct Node*) p);
+	}
+#endif
 	vfs_WriteByte(s, d3_CurrentFloor != 0);
 	if (d3_CurrentFloor != 0) {
 		d3_SaveFloor(s, (char*) d3_CurrentFloor);
@@ -918,28 +922,6 @@ void d3_SaveScene(const char* name, void* stream)
 }
 
 /* --- rd_object.c --- */
-#if defined(REBREW_GOLD)
-#include "Develop/Units/d3/d3_object.h"
-#include "Develop/Units/d3/d3_object_view_gold.h"
-#include "Develop/Units/d3/object_kinds.h"
-#include "Develop/Units/m_alloc/m_alloc.h"
-
-#include <stdio.h>
-#include <string.h>
-int vfs_ReadByte(void* stream, void* dst);
-int vfs_ReadDword(void* stream, void* dst);
-void vfs_ReadVec3(void* stream, void* dst);
-void ReportMessage(const char* msg);
-void d3_SetNodePosition(char* object, void* vector);
-void d3_SetObjectRotation(char* object, void* vector);
-void d3_RegisterSceneObject(char* object);
-void d3_AppendObjectSibling(char* object, char* sibling);
-void d3_AttachSceneNode(char* object, char* child);
-void d3_AddObjectDrawData(char* object);
-char d3_SetObjectVisible(char* object, char on);
-int d3_LoadModel(char* a, char* b);
-void d3_LoadTextureSurface(void* resource, int selector);
-
 #define RD_DRAW(o) (*(char**) ((o) + 0x1ec))
 #define RD_LIGHTS(o) (*(char**) ((o) + 0x1e8))
 
@@ -953,6 +935,22 @@ void d3_LoadTextureSurface(void* resource, int selector);
 	*(int*) (RD_LIGHTS(object) + (dst) + 0x00) = *(int*) (RD_LIGHTS(object) + (src) + 0x00);                           \
 	*(int*) (RD_LIGHTS(object) + (dst) + 0x04) = *(int*) (RD_LIGHTS(object) + (src) + 0x04);                           \
 	*(int*) (RD_LIGHTS(object) + (dst) + 0x08) = *(int*) (RD_LIGHTS(object) + (src) + 0x08);
+
+#if defined(REBREW_GOLD)
+#include "Develop/Units/d3/d3_object_view_gold.h"
+int vfs_ReadByte(void* stream, void* dst);
+int vfs_ReadDword(void* stream, void* dst);
+void vfs_ReadVec3(void* stream, void* dst);
+void ReportMessage(const char* msg);
+void d3_SetNodePosition(char* object, void* vector);
+void d3_SetObjectRotation(char* object, void* vector);
+void d3_RegisterSceneObject(char* object);
+void d3_AppendObjectSibling(char* object, char* sibling);
+void d3_AttachSceneNode(char* object, char* child);
+void d3_AddObjectDrawData(char* object);
+char d3_SetObjectVisible(char* object, char on);
+int d3_LoadModel(char* a, char* b);
+void d3_LoadTextureSurface(void* resource, int selector);
 
 /* ADDRESS: GOLD 0x0044abb0 */
 /* ADDRESS: GOLDDE 0x0044abb0 */
@@ -1334,17 +1332,7 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 	return object;
 }
 #else
-#include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/d3/d3_object_view_tl.h"
-#include "Develop/Units/d3/object_kinds.h"
-#include "Develop/Units/m_alloc/m_alloc.h"
-
-#include <stdio.h>
-#include <string.h>
-int vfs_ReadByte(void* stream, void* dst);
-int vfs_ReadDword(void* stream, void* dst);
-int vfs_ReadDwordTL(void* stream, void* dst);
-void vfs_ReadVec3(void* stream, void* dst);
 void ReportMessage(const char* msg);
 void d3_SetNodePosition(char* object, void* vector);
 void d3_SetObjectRotation(char* object, void* vector);
@@ -1356,20 +1344,6 @@ char d3_SetObjectVisible(char* object, char on);
 int d3_GetSceneVersionSlotCount(unsigned int version);
 int d3_LoadModel(char* a, char* b);
 void d3_LoadTextureSurface(void* resource);
-
-#define RD_DRAW(o) (*(char**) ((o) + 0x1ec))
-#define RD_LIGHTS(o) (*(char**) ((o) + 0x1e8))
-
-#define RD_LIGHT_NINE(dst, src)                                                                                        \
-	*(int*) (RD_LIGHTS(object) + (dst) + 0x28) = *(int*) (RD_LIGHTS(object) + (src) + 0x28);                           \
-	*(int*) (RD_LIGHTS(object) + (dst) + 0x24) = *(int*) (RD_LIGHTS(object) + (src) + 0x24);                           \
-	*(int*) (RD_LIGHTS(object) + (dst) + 0x2c) = *(int*) (RD_LIGHTS(object) + (src) + 0x2c);                           \
-	*(int*) (RD_LIGHTS(object) + (dst) + 0x18) = *(int*) (RD_LIGHTS(object) + (src) + 0x18);                           \
-	*(int*) (RD_LIGHTS(object) + (dst) + 0x1c) = *(int*) (RD_LIGHTS(object) + (src) + 0x1c);                           \
-	*(int*) (RD_LIGHTS(object) + (dst) + 0x20) = *(int*) (RD_LIGHTS(object) + (src) + 0x20);                           \
-	*(int*) (RD_LIGHTS(object) + (dst) + 0x00) = *(int*) (RD_LIGHTS(object) + (src) + 0x00);                           \
-	*(int*) (RD_LIGHTS(object) + (dst) + 0x04) = *(int*) (RD_LIGHTS(object) + (src) + 0x04);                           \
-	*(int*) (RD_LIGHTS(object) + (dst) + 0x08) = *(int*) (RD_LIGHTS(object) + (src) + 0x08);
 
 /* ADDRESS: GOLDTL 0x00447110 */
 /* ADDRESS: GOLDDETL 0x0043e890 */
@@ -1802,12 +1776,10 @@ typedef struct FLOOR_OBJ {
 	int z;
 } FLOOR_OBJ;
 
-#ifdef REBREW_GOLD
-#define vfs_ReadDwordTL vfs_ReadDword
-#endif
 int ReadVfsFourDwords(char*, void*);
 int d3_LoadOrReuseTexture(char* name, FLOOR_COLOR_BITS style, unsigned char flags, unsigned int control);
 #ifdef REBREW_GOLD
+#define vfs_ReadDwordTL vfs_ReadDword
 char* d3_LoadFloorPatchFromSpec(char*);
 #define LOAD_TEXTURE_SURFACE(texture) d3_LoadTextureSurface(texture, 0)
 #define d3_LoadFloorPatch d3_LoadFloorPatchFromSpec
@@ -2058,8 +2030,6 @@ int strcmpi(const char* a, const char* b);
 
 #ifdef REBREW_GOLD
 #define d3_GetSceneVersionSlotCount d3_GetScenePresetCount
-#undef vfs_ReadDwordTL
-#define vfs_ReadDwordTL vfs_ReadDword
 #define OBJECT_NEXT 0x1f0
 #define CAMERA_FLAG_BYTE 0x211
 #define CAMERA_FLAG 1
@@ -2284,17 +2254,11 @@ char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress)
 }
 
 /* --- d3_LoadObjectFile.c --- */
-extern unsigned char d3_MissingLodFlag;
-
 int vfs_ReadDwordTL(void* stream, void* dst);
 void d3_AppendObjectSibling(char* object, char* sibling);
 void d3_AttachSceneNode(char* object, char* child);
 
 /* Reads one object, or a list of objects, and attaches them under the parent. */
-#if defined(REBREW_GOLD)
-#undef vfs_ReadDwordTL
-#define vfs_ReadDwordTL vfs_ReadDword
-#endif
 
 /* ADDRESS: GOLDTL 0x004488e0 */
 /* ADDRESS: GOLDDETL 0x00440060 */

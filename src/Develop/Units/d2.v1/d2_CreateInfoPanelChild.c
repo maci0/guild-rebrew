@@ -1,7 +1,7 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern int d2_InventoryPanelWindowId;
 extern int* g_6f2f60;
 extern unsigned char g_slot_table[];
-extern int d2_CurrentWindowId;
 extern char* d2_CurrentWindow;
 extern short g_f8f39c[];
 extern int g_6f3844;

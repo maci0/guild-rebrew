@@ -106,7 +106,6 @@
 
 /* gm_QueryEntitySum keeps its (int, unsigned char) form here by design;
  * see command_internal.h. LogMessageInternal comes from error.h. */
-#define CM_QUERY_ENTITY_SUM ((int (*)(int, unsigned char)) gm_QueryEntitySum)
 #define STAT(off) (*(float*) ((char*) resolved + (off)))
 #define AVATAR_ZERO_2 "\0\0"
 #define AVATAR_ZERO_4 AVATAR_ZERO_2 AVATAR_ZERO_2
@@ -119,38 +118,26 @@
 #define nt_SendBuffer nt_SendCmd
 #define nt_CloseClientConnection nt_Disconnect
 #define nt_FlushSend nt_Send
-#endif
-
-#if !defined(REBREW_SERVER)
-#define CM_EXEC_EXIT_HANDLER ((int) main_RunGameLoop)
-#define CM_EXEC_DISPATCH_TABLE ((int) cm_CommandDispatchTable)
-/* Packet type 6 (trace end); no cmdt_ constant evidenced in command_ids.h. */
-#define CM_TRACE_END_TYPE 6
-#endif
-
-#if defined(REBREW_SERVERDE)
+#define nt_ClientSocket nt_Socket
 /* g_alchemy_one/g_alchemy_half declared in game_data.h. */
 #define ai_DifficultyRate g_alchemy_half
 #define ai_DifficultyFactor g_alchemy_one
-#endif
-
-#if !defined(REBREW_LEGACY_SERVER_LAYOUT)
-#define RAW_PACKET_ALLOC_TAG "tmp"
-#endif
-
-#if defined(REBREW_SERVERDE)
 #define CM_GAME_CLOCK ((pos14_7f4c00*) &gm_CurrentYear)
+#define cm_LastCrimeId cm_NextCrimeId
+#endif
+
+#if defined(REBREW_GOLD)
+#define CHR_DUMMY_SCENE_STRIDE 992
+#define PATHGRID_STRIDE 248
+#endif
+
+#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
+#define CHR_DUMMY_SCENE_STRIDE 988
+#define PATHGRID_STRIDE 247
 #endif
 
 #if !defined(REBREW_SERVER)
 #define CM_GAME_CLOCK (&gm_GameTime)
-#endif
-
-#if defined(REBREW_SERVERDE)
-#define cm_LastCrimeId cm_NextCrimeId
-#endif
-
-#if !defined(REBREW_SERVER)
 /* Dispatch 0x2e -> cm_ExWalkToDummyAction (table at 0x68a9e0+0x2e*4). */
 #define cmdt_EX_WALK_TO_DUMMY_ACTION 0x2e
 /* Dispatch 0x3f -> cm_ExSetMarktSlot (ledger 2323). */
@@ -159,97 +146,13 @@
 #define cmdt_UPDATE_ECONOMY_STATS 0x41
 /* Dispatch 0x58 -> cut_RemoveCutsceneCommand (ledger 1897). */
 #define cmdt_REMOVE_CUTSCENE 0x58
-#endif
-
-#if defined(REBREW_SERVERDE)
-/*
- * Ghidra decompilation reference:
- * /+ WARNING: Unknown calling convention -- yet parameter storage is locked * / * / *
- *    Origin: GAME
- *    Size: 6B
- *    CFlags:
- *    Symbol: _RejectCommand
- *    Files: DieGildeAddOn/command/command.c * /
- *
- * int cm_RejectCommand(void)
- *
- * {
- *   return 1;
- * }
- */
-#define CM_LOAD_TAG "cm_LoadBuf"
-#endif
-
-#if !defined(REBREW_SERVER)
-#define CM_LOAD_TAG str_cm_LoadBuf
-/* The native call passes the age as a word; game_data.h declares an int. */
-#define CM_ALLOC_CLIENT_SPIELER                                                                                        \
-	((unsigned short (*)(unsigned int, int, int, unsigned short, int, unsigned int, unsigned int, unsigned int))       \
-		 gm_AllocClientSpieler)
-/* Execution handler: modifies a character's desire/need stat.
- * Resolves the entity, then adds each float delta from the command
- * payload to the corresponding stat slot, clamping to
- * [0.0, 1000.0].
- *
- * Byte-match note: RELOC, 214/214.  Four shapes are load-bearing:
- *   1. Address the slot by byte offset off `resolved` rather than
- *      caching a `float*`.  `resolved` is address-taken, so the target
- *      reloads it per use and addresses as [ecx+reg] with the scaled
- *      offset in ecx (`lea ecx,[eax+eax*2+0x24]` + `shl ecx,2`).
- *   2. Load the payload float into a local before computing the
- *      offset.  That emits `fld [edx]` ahead of `fadd [ecx+eax]`,
- *      matching the target; `STAT(off) += *(float*)src` inline instead
- *      emits `fld [slot]` + `fadds -4(src)` in the other order.
- *   3. Spell the clamp as an explicit goto chain over a `double` join
- *      temp, with the two early tests jumping forward to the shared
- *      min-recheck block and the max-const block placed between them
- *      and the store.  That is the target's own layout: it falls
- *      through the second test into the min recheck and reaches the
- *      1000.0 load only by the `je` taken from that test.
- *   4. Both early tests must branch to the same label.  Any expression
- *      form of the same predicate (`||` with a nested ternary, its De
- *      Morgan dual, `&&` with the bounds negated, `>=` compares,
- *      operand-swapped `||`, if/else with a `float` or `double` join
- *      temp, goto layouts placing the max block last) leaves msvc6 free
- *      to pick its own block order and lands on 188/214 at the exact
- *      214-byte size, with the two branch polarities inverted.  Only
- *      the goto chain below pins the order.
- *
- * Note the symbol names are reversed relative to their values: the
- * constant at 0x10025698 (0.0) is 0.0 and 0x10025690
- * (1000.0) is 1000.0. */
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) < (b) ? (b) : (a))
-#define REL_MAX(a, b) (((a) > (b)) ? (a) : (b))
 #define REL_MIN(a, b) (((a) < (b)) ? (a) : (b))
 #define REL_FLOOR(a, b) (((a) >= (b)) ? (a) : (b))
 /* SIZE 0xf8 */
 /* The text follows the request. */
 #define cm_MessageBoxText ((char*) &cm_IncomingPacketData[sizeof(CM_EVENT_REQUEST)])
-#define ADDR_79CD44 ((int) gm_EntitySlotTable + 0x4)
-#define ADDR_71DA90 ((int) &gm_LocalPlayerSlot)
-#define ADDR_71C1A4 ((int) &main_FrameCountdownTicks)
-#endif
-
-#if defined(REBREW_GOLD)
-#define CHR_DUMMY_SCENE_STRIDE 992
-#endif
-
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
-#define CHR_DUMMY_SCENE_STRIDE 988
-#endif
-
-#if defined(REBREW_GOLD)
-#define PATHGRID_STRIDE 248
-#endif
-
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
-#define PATHGRID_STRIDE 247
-#endif
-
-#if !defined(REBREW_SERVER)
-#define MINF(a, b) ((a) < (b) ? (a) : (b))
-#define MAXF(a, b) ((a) > (b) ? (a) : (b))
 /* 0x100256cc: stat lower bound, 0.0 */
 /* Execution handler: modifies a character stat by index.
  * Reads entity ID, stat index, and delta from the command
@@ -2614,9 +2517,7 @@ unsigned char ahm_AvatarTable[0x1e84] = AVATAR_ZERO_4
 	"\x00\x80\x63\x44"
 	"\x33\x00\x00"
 	"buerger3_DICKER" AVATAR_ZERO_8 AVATAR_ZERO_2 "\xff\xff" AVATAR_ZERO_2;
-#endif
 
-#if defined(REBREW_SERVER)
 unsigned char ahm_CombatActionRecords[920] =
 	/* Entity 340 */
 	"\x54\x01\x00\x00\x78\x05\x14\x00\x01\x04\x01\x00\x00\x00\xa0\x42\x02"
@@ -2687,15 +2588,12 @@ unsigned char ahm_CombatActionRecords[920] =
 	"\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"
 	"\x00\x00\x00\x00\x00\x00\x00"
 	"\x63\x11\x00\x00\x00\x00\x00\x00";
-#endif
 float cut_CombatDamageScale = 1.0f;
 int cut_CombatActive = -1;
+#endif
 
 #if !defined(REBREW_SERVER)
-/* Writes the next cutscene ID at packet offset 0x10
- * and the timestamp at 0x14, then advances the
- * server cutscene counter. */
-int cut_NextCutsceneId = 1;
+const int cm_GameSpeedTickMs[5] = {1155, 937, 770, 577, 385};
 #endif
 
 #if defined(REBREW_SERVER)
@@ -3391,9 +3289,6 @@ int cm_RecvSceneInitPacket(void)
 #endif
 
 #if !defined(REBREW_LEGACY_SERVER_LAYOUT)
-#if defined(REBREW_SERVERDE)
-#define nt_ClientSocket nt_Socket
-#endif
 /* ADDRESS: GOLD 0x004c3680 */
 /* ADDRESS: GOLDTL 0x004c3ff0 */
 /* ADDRESS: GOLDDETL 0x004b1a00 */
@@ -3432,9 +3327,6 @@ int cm_FlushCommandQueue(void)
 	} while (cm_ClientPacketQueueHead != 0);
 	return 0;
 }
-#if defined(REBREW_SERVERDE)
-#undef nt_ClientSocket
-#endif
 
 /* ADDRESS: GOLD 0x004c3720 */
 /* ADDRESS: GOLDTL 0x004c4090 */
@@ -3591,9 +3483,6 @@ int cm_ReassembleQueuedCommand(CLIENT_QUEUED_PACKET* request)
 	return cm_ReassembledCommandLen;
 }
 
-#if defined(REBREW_SERVERDE)
-#define nt_ClientSocket nt_Socket
-#endif
 /* ADDRESS: GOLD 0x004c39c0 */
 /* ADDRESS: GOLDTL 0x004c4330 */
 /* ADDRESS: GOLDDETL 0x004b1d40 */
@@ -3650,9 +3539,6 @@ int cm_EnqueueClientPacket(CLIENT_QUEUED_PACKET* queuedInput)
 	}
 	return status_slot;
 }
-#if defined(REBREW_SERVERDE)
-#undef nt_ClientSocket
-#endif
 
 /* ADDRESS: GOLD 0x004c3ae0 */
 /* ADDRESS: GOLDTL 0x004c4450 */
@@ -3984,9 +3870,6 @@ void cm_SendQuitGameCommand(void)
 	cm_RequestSysMessage(0x13, buf);
 }
 
-#if defined(REBREW_SERVERDE)
-#define nt_ClientSocket nt_Socket
-#endif
 /* ADDRESS: GOLD 0x004c3fd0 */
 /* ADDRESS: GOLDTL 0x004c4940 */
 /* ADDRESS: GOLDDETL 0x004b2350 */
@@ -4012,9 +3895,6 @@ int cm_PollCommandQueue(void)
 	} while (nt_RecvBuffer == 0);
 	return 0;
 }
-#if defined(REBREW_SERVERDE)
-#undef nt_ClientSocket
-#endif
 
 /* ADDRESS: GOLD 0x004c4030 */
 /* ADDRESS: GOLDTL 0x004c49a0 */
@@ -4041,9 +3921,6 @@ char* cm_WaitForQueuedCommand(char kind, int timeout)
 #endif
 
 #if !defined(REBREW_LEGACY_SERVER_LAYOUT)
-#if defined(REBREW_SERVERDE)
-#define nt_ClientSocket nt_Socket
-#endif
 /* ADDRESS: GOLD 0x004c4080 */
 /* ADDRESS: GOLDTL 0x004c49f0 */
 /* ADDRESS: GOLDDETL 0x004b2400 */
@@ -4079,9 +3956,6 @@ int cm_EnqueueCommand(char* src)
 	}
 	return 0;
 }
-#if defined(REBREW_SERVERDE)
-#undef nt_ClientSocket
-#endif
 
 /* ADDRESS: GOLD 0x004c4130 */
 /* ADDRESS: GOLDTL 0x004c4aa0 */
@@ -4151,7 +4025,7 @@ int cm_ExecCommand(void)
 		} while ((int) p < (int) cm_CommandStatusQueue + 0x50000);
 		if (!main_ExitGameLoopFlag) {
 			main_ExitGameLoopFlag = 1;
-			main_ExitToFrameHandler(CM_EXEC_EXIT_HANDLER);
+			main_ExitToFrameHandler((int) main_RunGameLoop);
 			node = cm_CommandQueueHead;
 		}
 	}
@@ -4233,7 +4107,7 @@ int cm_ExecCommand(void)
 							cm_LastRequCount = *(int*) (node + 8);
 						}
 					}
-					(*(void (**)(char*, char*))((int) (unsigned char) *node * 4 + CM_EXEC_DISPATCH_TABLE))(
+					(*(void (**)(char*, char*))((int) (unsigned char) *node * 4 + ((int) cm_CommandDispatchTable)))(
 						node,
 						(char*) cell
 					);
@@ -4429,7 +4303,7 @@ void cm_SendTraceEnd(int source)
 {
 	char buf[0x9c];
 
-	buf[0] = CM_TRACE_END_TYPE;
+	buf[0] = 6;
 	strncpy(buf + 0x10, (char*) source, 0x80);
 	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }
@@ -4799,7 +4673,7 @@ int cm_SendRawEntityPacket(char* rec, int size, char* src)
 	if (gm_LookupEntityRecordById(*(int*) (rec + 8)) == 0) {
 		return -1;
 	}
-	p = m_alloc(size + 0xf8, RAW_PACKET_ALLOC_TAG);
+	p = m_alloc(size + 0xf8, "tmp");
 	memcpy(p, rec, 0xf8);
 	memcpy(p + 0xf8, src, size);
 	cm_StageRawPacketPayload(size + 0xf8, p);
@@ -4917,11 +4791,6 @@ int cm_SendAddStraftat(void* crimeRecord)
 	*(int*) (buf + 0x39) = rand();
 	return cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }
-
-#endif
-
-#if defined(REBREW_SERVERDE)
-#undef cm_LastCrimeId
 
 #endif
 
@@ -6171,7 +6040,9 @@ int cm_ChkMoveCredits(int cmd, char* result)
 		else {
 			sum_src = (int*) ((char*) ent_c + 0x178);
 		}
-		if (CM_QUERY_ENTITY_SUM(*sum_src, *(unsigned char*) (cmd + 0x1c)) - *(int*) (cmd + 0x1d) < 0) {
+		if (((int (*)(int, unsigned char)) gm_QueryEntitySum)(*sum_src, *(unsigned char*) (cmd + 0x1c)) -
+				*(int*) (cmd + 0x1d) <
+			0) {
 			LogMessageInternal(
 				"D:\\Develop\\DieGildeAddOn\\command\\command.c",
 				0x231b,
@@ -6212,7 +6083,7 @@ int cm_ChkMoveCredits(char* x)
 		else {
 			p = (int*) (e3 + 0x178);
 		}
-		if (CM_QUERY_ENTITY_SUM(*p, x[0x1c]) - *(int*) (x + 0x1d) < 0) {
+		if (((int (*)(int, unsigned char)) gm_QueryEntitySum)(*p, x[0x1c]) - *(int*) (x + 0x1d) < 0) {
 			return 1;
 		}
 	}
@@ -6491,13 +6362,11 @@ int cm_ChkSellObjekt(char* cmd)
 	}
 	return 0;
 }
-#endif
 
 /* Round-532: ascending REF VA decl order (R521/R531 mid-pocket lever; abuts ChkSellObjekt). */
 /* Validation handler: resolves entity by ID and validates each
  * attribute field descriptor (kind/value/offset) in the command
  * payload. Returns 1 on invalid entity ID. */
-#if defined(REBREW_SERVER)
 int cm_ChkChangeAttribute(int cmd, char* result)
 {
 	char* existing_record;
@@ -6598,9 +6467,7 @@ int cm_ChkChangeAttribute(int cmd, char* result)
 	}
 	return 0;
 }
-#endif
 
-#if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000c150 */
 int cm_ChkChangeBits(int cmd, char* result)
 {
@@ -6734,9 +6601,7 @@ int cm_ChkOfficeCandidate(void* obj)
 {
 	return amt_ValidateOfficeCandidate((int*) obj + 4) == 0;
 }
-#endif
 
-#if defined(REBREW_SERVER)
 /* Validation handler: delegates to amt_ValidateCommand with the payload at cmd+0x10. Returns 1 if
  * validation failed, 0 on success. */
 int cm_ValidateGeneric(void* cmd, char* result)
@@ -6840,9 +6705,7 @@ int cm_ChkElectionOrTrade(int cmd)
 	}
 	return 1;
 }
-#endif
 
-#if defined(REBREW_SERVER)
 /* Validation handler: checks preconditions for joining or
  * leaving an election. For 'join', verifies player isn't already
  * in the election slots and an empty slot exists. For 'leav',
@@ -7191,8 +7054,6 @@ int cm_OrCommandFlags(unsigned char* command, char* result)
 	return 0;
 }
 
-char str_cm_LoadBuf[] = "cm_LoadBuf";
-
 #endif
 
 #if !defined(REBREW_LEGACY_SERVER_LAYOUT)
@@ -7206,7 +7067,7 @@ int cm_AllocateLoadBuffer(void* packet, char* reply)
 
 	n = *(int*) ((char*) packet + 0x10);
 	cm_LoadBufSize = n;
-	cm_LoadBuf = (char*) m_alloc(n, CM_LOAD_TAG);
+	cm_LoadBuf = (char*) m_alloc(n, "cm_LoadBuf");
 	cm_LoadBufOffset = 0;
 	if (reply != 0) {
 		*reply = 1;
@@ -7231,9 +7092,6 @@ int cm_AppendLoadChunk(char* src, char* out)
 #endif
 
 #if !defined(REBREW_SERVER)
-#if defined(REBREW_SERVERDE)
-#define nt_ClientSocket nt_Socket
-#endif
 /* ADDRESS: GOLD 0x004c6b20 */
 /* ADDRESS: GOLDTL 0x004c76c0 */
 /* ADDRESS: GOLDDETL 0x004b4ea0 */
@@ -7284,9 +7142,6 @@ int cm_CreateGebaeude(int cmd, char* result)
 	}
 	return 0;
 }
-#if defined(REBREW_SERVERDE)
-#undef nt_ClientSocket
-#endif
 
 #endif
 #if defined(REBREW_SERVER)
@@ -7338,9 +7193,7 @@ int cm_ExAllocRaum(int cmd, char* result)
 	}
 	return 0;
 }
-#endif
 
-#if defined(REBREW_SERVER)
 /* Execution handler: allocates a new player entity (Spieler), sets structure defaults, links entity
  * records, and assigns the initial player state. */
 int cm_ExAllocSpieler(int cmd, char* result)
@@ -7406,9 +7259,6 @@ int cm_ExAllocSpieler(int cmd, char* result)
 #endif
 
 #if !defined(REBREW_SERVER)
-#if defined(REBREW_SERVERDE)
-#define nt_ClientSocket nt_Socket
-#endif
 /* Execution handler: allocates a new player entity (Spieler), sets structure defaults, links entity
  * records, and assigns the initial player state. */
 /* ADDRESS: GOLDTL 0x004c7790 */
@@ -7462,9 +7312,6 @@ int cm_ExAllocSpieler(CM_ALLOC_SPIELER_CMD* packet, char* reply)
 	}
 	return 0;
 }
-#if defined(REBREW_SERVERDE)
-#undef nt_ClientSocket
-#endif
 
 #endif
 
@@ -7533,9 +7380,6 @@ int cm_ExAllocClientSpieler(int cmd, char* result)
 #endif
 
 #if !defined(REBREW_SERVER)
-#if defined(REBREW_SERVERDE)
-#define nt_ClientSocket nt_Socket
-#endif
 /* ADDRESS: GOLD 0x004c6cd0 */
 /* ADDRESS: GOLDTL 0x004c7870 */
 /* ADDRESS: GOLDDETL 0x004b5050 */
@@ -7565,7 +7409,9 @@ int cm_ExAllocClientSpieler(CM_ALLOC_CLIENT_SPIELER_CMD* cmd, char* result)
 		else {
 			kind = 7;
 		}
-		entity = CM_ALLOC_CLIENT_SPIELER(
+		entity = ((
+			unsigned short (*)(unsigned int, int, int, unsigned short, int, unsigned int, unsigned int, unsigned int)
+		) gm_AllocClientSpieler)(
 			kind,
 			c->mother_id,
 			c->father_id,
@@ -7603,9 +7449,6 @@ int cm_ExAllocClientSpieler(CM_ALLOC_CLIENT_SPIELER_CMD* cmd, char* result)
 	}
 	return 0;
 }
-#if defined(REBREW_SERVERDE)
-#undef nt_ClientSocket
-#endif
 
 #endif
 
@@ -7708,9 +7551,6 @@ int cm_ExFreeEntity(void* e, char* flag)
 	return 0;
 }
 
-#if defined(REBREW_SERVERDE)
-#define nt_ClientSocket nt_Socket
-#endif
 /* ADDRESS: GOLD 0x004c6f60 */
 /* ADDRESS: GOLDTL 0x004c7b00 */
 /* ADDRESS: GOLDDETL 0x004b52e0 */
@@ -7746,13 +7586,7 @@ int cm_ClientExMoveCredits(unsigned char* command, char* result)
 	}
 	return 0;
 }
-#if defined(REBREW_SERVERDE)
-#undef nt_ClientSocket
-#endif
 
-#if defined(REBREW_SERVERDE)
-#define nt_ClientSocket nt_Socket
-#endif
 /* ADDRESS: GOLDTL 0x004c7bb0 */
 /* ADDRESS: GOLDDETL 0x004b5390 */
 /* ADDRESS: GOLDDE 0x004c7010 */
@@ -7784,9 +7618,6 @@ int cm_ExTransferCurrency(CM_TRANSFER_CURRENCY_CMD* packet, char* result)
 	}
 	return 0;
 }
-#if defined(REBREW_SERVERDE)
-#undef nt_ClientSocket
-#endif
 
 #endif
 /* Execution handler: frees/deallocates a game entity. Resolves
@@ -7837,14 +7668,12 @@ int cm_ExFree(int cmd, char* result)
 	}
 	return 0;
 }
-#endif
 
 /* Execution handler: transfers currency between two entities.
  * Subtracts from source (cmd+0x14) via gm_SubObjekt and adds
  * to destination (cmd+0x10) via gm_AddObjekt.
  * Currency type is indexed from g_entity_slot_table. Returns 1
  * if subtraction fails (insufficient funds). */
-#if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000c8d0 */
 int cm_ExMoveCredits(int cmd, char* result)
 {
@@ -7886,9 +7715,7 @@ int cm_ExMoveCredits(int cmd, char* result)
 	}
 	return 0;
 }
-#endif
 
-#if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000c980 */
 int cm_ExTransferCurrencyNoKill(int cmd, char* result)
 {
@@ -7920,9 +7747,6 @@ int cm_ExTransferCurrencyNoKill(int cmd, char* result)
 }
 #endif
 
-#if defined(REBREW_SERVERDE)
-#define nt_ClientSocket nt_Socket
-#endif
 /* Execution handler: sells an object (Objekt) from one entity to another.
  * Handles object type validation, inventory transfers, production slot
  * updates, and building ownership changes.
@@ -7987,7 +7811,7 @@ int cm_ExTransferCurrencyNoKill(int cmd, char* result)
 /* ADDRESS: GOLDDE 0x004c70b0 */
 uint cm_ExSellObjekt(char* cmd, uchar* result)
 {
-#ifdef REBREW_SERVER
+#if defined(REBREW_SERVER)
 	int amount;
 	int resolve_result;
 	char* capacity_check;
@@ -8373,11 +8197,7 @@ write_sale_result:
 	}
 	return 0;
 #else
-	extern int gm_NextEntityId;
-	extern unsigned short gm_LocalPlayerSlot;
-	extern int cm_LastObjectId;
 	extern void io_FormatTextBuffer(char*, int, ...);
-	extern void d2_ShowStatusBanner(char*);
 	extern int sb_PlayVoice();
 
 	int target_id;
@@ -8728,9 +8548,6 @@ notify_local_seller:
 	return 0;
 #endif
 }
-#if defined(REBREW_SERVERDE)
-#undef nt_ClientSocket
-#endif
 
 #if defined(REBREW_SERVER)
 /*
@@ -8953,9 +8770,6 @@ int cm_ExProdObjekt(int msg, char* result)
 #endif
 
 #if !defined(REBREW_SERVER)
-#if defined(REBREW_SERVERDE)
-#define nt_ClientSocket nt_Socket
-#endif
 /*
  * Ghidra decompilation reference:
  * /+
@@ -9147,9 +8961,6 @@ int cm_ExProdObjekt(int msg, char* result)
 	}
 	return 0;
 }
-#if defined(REBREW_SERVERDE)
-#undef nt_ClientSocket
-#endif
 
 #endif
 
@@ -9349,9 +9160,6 @@ int cm_ExClearStorageSlot(CM_CLEAR_STORAGE_SLOT_CMD* request, char* result)
 	return 0;
 }
 
-#if defined(REBREW_SERVERDE)
-#define nt_ClientSocket nt_Socket
-#endif
 /* ADDRESS: GOLDTL 0x004c89c0 */
 /* ADDRESS: GOLDDETL 0x004b61a0 */
 /* ADDRESS: GOLDDE 0x004c7e20 */
@@ -9377,9 +9185,6 @@ int cm_ExAllocObjektCmd(char* packet, char* response)
 	}
 	return 0;
 }
-#if defined(REBREW_SERVERDE)
-#undef nt_ClientSocket
-#endif
 
 /* ADDRESS: GOLDDETL 0x004b6210 */
 /* ADDRESS: GOLD 0x004c7e90 */
@@ -9514,12 +9319,10 @@ int cm_ExClearLagerslot(short* cmd, uchar* result)
 	);
 	return 1;
 }
-#endif
 
 /* Execution handler: allocates a new object in an entity's
  * inventory via gm_AllocObjekt. Takes entity ID from cmd+0x10
  * and object parameters from the command payload. */
-#if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000d710 */
 int cm_ExAllocObjekt(int cmd, char* result)
 {
@@ -9544,7 +9347,6 @@ int cm_ExAllocObjekt(int cmd, char* result)
 	}
 	return 0;
 }
-#endif
 
 /* Execution handler: applies a batch of attribute deltas to an entity. Resolves the entity, then
  * walks the payload's field descriptors (kind/value-count/offset) and adds each value sequence to
@@ -9559,7 +9361,6 @@ int cm_ExAllocObjekt(int cmd, char* result)
  * into `off`, bumping `src`, and only then forming `dst2 = entity + off` puts the cursor in eax and
  * the destination in ecx as in the original. Folding the offset load into `dst2 = entity +
  * *(unsigned short*) src` swaps them. */
-#if defined(REBREW_SERVER)
 int cm_ExChangeAttribute(int cmd, char* result)
 {
 	void* entity_or_node;
@@ -9641,9 +9442,7 @@ int cm_ExChangeAttribute(int cmd, char* result)
 	}
 	return 0;
 }
-#endif
 
-#if defined(REBREW_SERVER)
 /* Command handler: applies attribute updates to a game entity. Resolves the entity by the ID at
  * packet offset 0x10, then iterates over the field descriptors from offset 0x15. Each contains
  * fieldSize (1/2/4 bytes), count, and a 16-bit offset into the entity struct; 'count' elements of
@@ -10151,7 +9950,7 @@ int cm_ExUpdateRelationMatrix(int* packet_words, unsigned char* changed)
 					else if (relation_value < lower_threshold) {
 						relation_value += lower_adjustment;
 					}
-					relation_value = REL_MIN(REL_MAX(relation_value, -0x7f), 0x7f);
+					relation_value = REL_MIN((((relation_value) > (-0x7f)) ? (relation_value) : (-0x7f)), 0x7f);
 					gm_EntityRelationMatrix[row_index][column_index] = (signed char) relation_value;
 				}
 			}
@@ -10220,9 +10019,6 @@ int cm_ExUpdateRelationMatrix(int* packet_words, unsigned char* changed)
 	return 0;
 }
 
-#if defined(REBREW_SERVERDE)
-#define nt_ClientSocket nt_Socket
-#endif
 /* ADDRESS: GOLDTL 0x004c9160 */
 /* ADDRESS: GOLD 0x004c85c0 */
 /* ADDRESS: GOLDDETL 0x004b6940 */
@@ -10279,9 +10075,6 @@ int cm_ExCreateEvent(char* packet, char* reply)
 	}
 	return 0;
 }
-#if defined(REBREW_SERVERDE)
-#undef nt_ClientSocket
-#endif
 
 #endif
 /* Execution handler: resolves an entity and adds the command's float delta to its floating-point
@@ -10326,7 +10119,6 @@ int cm_ExChangeFloat(int cmd, char* result)
 	}
 	return 0;
 }
-#endif
 
 /* Execution handler: applies a relationship update from the command payload
  * to the 0x300 x 0x300 relationship matrices.  Type 4 decays the whole
@@ -10358,7 +10150,6 @@ int cm_ExChangeFloat(int cmd, char* result)
  * where the reference re-reads it.  A volatile read in the type-2 arm was
  * byte-neutral there but moved the type-1 arm's src_slot scale from eax to
  * edx (3 linked bytes). */
-#if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000db40 */
 int cm_ExCopyEntityData(char* cmd_ptr, char* response)
 {
@@ -10585,9 +10376,7 @@ int cm_ExCopyEntityData(char* cmd_ptr, char* response)
 	}
 	return 0;
 }
-#endif
 
-#if defined(REBREW_SERVER)
 /* Chain handler: writes the next sequential chain ID at packet offset 0x10, then increments the global counter. */
 /* ADDRESS: SERVERDE 0x1000dec0 */
 int cm_ExSetHE(int cmd, char* result)
@@ -10748,13 +10537,6 @@ int cm_ExSysMessage(int cmd, char* result)
 /* ADDRESS: GOLDDE 0x004c89b0 */
 int cm_ExSysMessage(char* pkt, char* out)
 {
-#if defined(REBREW_GOLDDETL)
-#define SYSMSG_ADDRESS(tl, de, gold) de
-#elif defined(REBREW_GOLD)
-#define SYSMSG_ADDRESS(tl, de, gold) gold
-#else
-#define SYSMSG_ADDRESS(tl, de, gold) tl
-#endif
 	int status;
 	unsigned int cmd_masked;
 
@@ -10849,12 +10631,8 @@ int cm_ExSysMessage(char* pkt, char* out)
 				}
 				if (gm_SelectedMissionIndex == 5) {
 					gm_SetFirstMissionJob(
-						*(int*) (SYSMSG_ADDRESS(gm_EntityIdField, ADDR_79CD44, ((int) gm_EntitySlotTable + 0x4)) +
-								 (unsigned int) *(unsigned short*) SYSMSG_ADDRESS(
-									 ((int) &gm_LocalPlayerSlot),
-									 ADDR_71DA90,
-									 ((int) &gm_LocalPlayerSlot)
-								 ) * 0x21c),
+						*(int*) (((int) gm_EntitySlotTable + 0x4) +
+								 (unsigned int) *(unsigned short*) ((int) &gm_LocalPlayerSlot) * 0x21c),
 						*(int*) ((char*) &packet + 0x31)
 					);
 				}
@@ -10932,7 +10710,6 @@ int cm_ExSysMessage(char* pkt, char* out)
 		*(int*) (out + 6) = 0;
 	}
 	return 0;
-#undef SYSMSG_ADDRESS
 }
 
 /* ADDRESS: GOLD 0x004c8de0 */
@@ -10985,9 +10762,6 @@ int cm_ExKillSpieler(int cmd)
 	return 0;
 }
 
-#endif
-
-#if defined(REBREW_SERVER)
 /* Writes the next sequential ID at packet offset 0x10, then increments the global counter. */
 /* ADDRESS: SERVERDE 0x1000df90 */
 int cm_ExAddStraftat(int cmd, char* result)
@@ -11002,9 +10776,6 @@ int cm_ExAddStraftat(int cmd, char* result)
 #endif
 
 #if !defined(REBREW_SERVER)
-#if defined(REBREW_SERVERDE)
-#define nt_ClientSocket nt_Socket
-#endif
 /* Block copy: copies ebx bytes from esi to edi, bytewise up to a 4-byte destination boundary, then
  * dwords, then the tail. Clobbers ebx, ecx, esi and edi; the compiler saves the ebx, esi and edi it
  * sees used. Asm because the original likely used an inline asm copy macro, and no MSVC 6 memcpy
@@ -11105,9 +10876,6 @@ int cm_ExAddStraftat(char* src, char* out)
 	}
 	return -1;
 }
-#if defined(REBREW_SERVERDE)
-#undef nt_ClientSocket
-#endif
 
 /* ADDRESS: GOLD 0x004c9090 */
 /* ADDRESS: GOLDTL 0x004c9c30 */
@@ -11236,18 +11004,12 @@ int cm_ExAllocCutscene(int cmd, char* result)
 #endif
 
 #if !defined(REBREW_SERVER)
-#if defined(REBREW_SERVERDE)
-#define nt_ClientSocket nt_Socket
-#endif
 /* ADDRESS: GOLDTL 0x004c9e20 */
 /* ADDRESS: GOLDDETL 0x004b7600 */
 /* ADDRESS: GOLD 0x004c9280 */
 /* ADDRESS: GOLDDE 0x004c9280 */
 int cm_ExAllocCutscene(int* obj, char* result)
 {
-#if defined(REBREW_GOLDDETL)
-#define gm_EntityIdField ((char*) ((char*) gm_EntitySlotTable + 0x4))
-#endif
 	unsigned int payload[69];
 	char* entry;
 	int ret;
@@ -11277,7 +11039,7 @@ int cm_ExAllocCutscene(int* obj, char* result)
 	}
 	if (*(unsigned char*) (entry + 8) == 5) {
 		idx = (unsigned short) gm_LocalPlayerSlot;
-		if (*(int*) (gm_EntityIdField + idx * 0x21c) != *(int*) (entry + 0x34)) {
+		if (*(int*) (((char*) gm_EntitySlotTable + 0x4) + idx * 0x21c) != *(int*) (entry + 0x34)) {
 			if (!(gm_ClientModeFlags & 4)) {
 				*(unsigned char*) (entry + 0x26) &= 0x7f;
 			}
@@ -11285,16 +11047,7 @@ int cm_ExAllocCutscene(int* obj, char* result)
 	}
 	cut_NextCutsceneId++;
 	return ret;
-#if defined(REBREW_GOLDDETL)
-#undef cm_IncomingPacketData
-#undef gm_ClientModeFlags
-#undef gm_LocalPlayerSlot
-#undef gm_EntityIdField
-#endif
 }
-#if defined(REBREW_SERVERDE)
-#undef nt_ClientSocket
-#endif
 
 /* Inferred name. */
 /* ADDRESS: GOLDTL 0x004c9ee0 */
@@ -11425,9 +11178,6 @@ ok:
 }
 
 #if !defined(REBREW_SERVER)
-#if defined(REBREW_SERVERDE)
-#define nt_ClientSocket nt_Socket
-#endif
 /* ADDRESS: GOLD 0x004c9520 */
 /* ADDRESS: GOLDTL 0x004ca0c0 */
 /* ADDRESS: GOLDDETL 0x004b78a0 */
@@ -11533,9 +11283,6 @@ int plt_ExecutePlantSlotCommand(int cmd, char* result)
 
 	return 0;
 }
-#if defined(REBREW_SERVERDE)
-#undef nt_ClientSocket
-#endif
 
 #endif
 #if defined(REBREW_SERVER)
@@ -11623,9 +11370,7 @@ int cm_ChainRecordLookup(int cmd, char* result)
 
 	return 0;
 }
-#endif
 
-#if defined(REBREW_SERVER)
 /* Execution handler: allocates a sermon theme (Thema Predigt)
  * for a church/religious building entity. */
 /* ADDRESS: SERVERDE 0x1000e200 */
@@ -11675,9 +11420,6 @@ int cm_ExAllocThemaPredigt(int cmd, char* result)
 #endif
 
 #if !defined(REBREW_SERVER)
-#if defined(REBREW_SERVERDE)
-#define nt_ClientSocket nt_Socket
-#endif
 /* ADDRESS: GOLDTL 0x004ca2e0 */
 /* ADDRESS: GOLD 0x004c9740 */
 /* ADDRESS: GOLDDETL 0x004b7ac0 */
@@ -11708,9 +11450,6 @@ int cm_ExAllocThemaPredigt(char* x, char* out)
 	}
 	return 0;
 }
-#if defined(REBREW_SERVERDE)
-#undef nt_ClientSocket
-#endif
 
 /* ADDRESS: GOLDTL 0x004ca360 */
 /* ADDRESS: GOLDDETL 0x004b7b40 */
@@ -12718,9 +12457,6 @@ done:
 #endif
 
 #if !defined(REBREW_SERVER)
-#if defined(REBREW_SERVERDE)
-#define nt_ClientSocket nt_Socket
-#endif
 #if defined(REBREW_GOLD)
 #define lpGebaeudePROT ((unsigned char*) g_entity_type_table)
 #endif
@@ -12883,9 +12619,6 @@ done:
 #if defined(REBREW_GOLD)
 #undef lpGebaeudePROT
 #endif
-#if defined(REBREW_SERVERDE)
-#undef nt_ClientSocket
-#endif
 
 #endif
 #if defined(REBREW_SERVER)
@@ -12951,12 +12684,10 @@ int cm_ExSetWohnsitz(int cmd, char* result)
 
 	return 0;
 }
-#endif
 
 /* Execution handler: upgrades a building one tier. Increments the type byte, recalculates worker
  * limits via gm_SetBuildingWorkerLimits, and adjusts building quality. Returns 1 if already at max
  * upgrade level. */
-#if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000e430 */
 int cm_ExSetGebUpgrade(int cmd, char* result)
 {
@@ -13010,13 +12741,13 @@ int cm_ExSetGebUpgrade(int cmd, char* result)
 /* ADDRESS: GOLDDE 0x004cb100 */
 int cm_ExDestroyBuilding(int cmd, char* result)
 {
-#ifndef REBREW_SERVER
+#if !defined(REBREW_SERVER)
 	int saved_mode;
 #endif
 	ushort* building;
 	ushort* match;
 	int* slot_scan;
-#ifndef REBREW_SERVER
+#if !defined(REBREW_SERVER)
 	void* handle;
 
 	saved_mode = d3_CurrentContextIndex;
@@ -13024,7 +12755,7 @@ int cm_ExDestroyBuilding(int cmd, char* result)
 
 	building = gm_StartFilteredEntitySearch(1, 1, *(int*) (cmd + 0x10));
 	if (building == (ushort*) 0x0) {
-#ifdef REBREW_SERVER
+#if defined(REBREW_SERVER)
 		LogMessageInternal(
 			"D:\\Develop\\DieGildeAddOn\\command\\command.c",
 			0x4c32,
@@ -13035,7 +12766,7 @@ int cm_ExDestroyBuilding(int cmd, char* result)
 		return 1;
 	}
 
-#ifndef REBREW_SERVER
+#if !defined(REBREW_SERVER)
 	if ((char*) building == d2_SelectedBuilding) {
 		sv_ResetSelectionState();
 	}
@@ -13044,7 +12775,7 @@ int cm_ExDestroyBuilding(int cmd, char* result)
 	match = gm_QueryEntities(0, 2, 7, 4, 0x1d);
 	while (match != (ushort*) 0x0) {
 		if (*(int*) (match + 0xe) == *(int*) ((int) building + 1)) {
-#ifdef REBREW_SERVER
+#if defined(REBREW_SERVER)
 			gm_RemoveEntityLink((int) match);
 #else
 			gm_RemoveClientEntityLink((char*) match);
@@ -13061,7 +12792,7 @@ int cm_ExDestroyBuilding(int cmd, char* result)
 		slot_scan = slot_scan + 0x87;
 	} while ((int) slot_scan < (int) (g_slot_table + 0x6556c));
 
-#ifndef REBREW_SERVER
+#if !defined(REBREW_SERVER)
 	d3_SelectSceneContext(0, 1);
 	if (d3_SceneCellTree != 0) {
 		d3_RemoveSubTreeFromCellTree(*(int*) ((char*) building + 0x61), (int*) d3_SceneCellTree);
@@ -13107,9 +12838,6 @@ int cm_ExUpdateStraftatState(CM_EX_UPDATE_STRAFTAT_STATE_CMD* input, char* respo
 	return 0;
 }
 
-#if defined(REBREW_SERVERDE)
-#define nt_ClientSocket nt_Socket
-#endif
 /* ADDRESS: GOLDTL 0x004cbde0 */
 /* ADDRESS: GOLDDETL 0x004b95c0 */
 /* ADDRESS: GOLDDE 0x004cb250 */
@@ -13236,9 +12964,6 @@ int cm_ClientExEmployWorker(CM_EMPLOY_WORKER_CMD* cmd, char* result)
 	}
 	return 0;
 }
-#if defined(REBREW_SERVERDE)
-#undef nt_ClientSocket
-#endif
 
 #endif
 
@@ -13604,9 +13329,7 @@ int cm_ExEmployWorker(int cmd, char* result)
 	}
 	return 0;
 }
-#endif
 
-#if defined(REBREW_SERVER)
 /* Execution handler: assigns the office described by the command
  * payload at offset 0x10 to the requesting player. Returns 1 on
  * success, 0 on failure. */
@@ -13822,9 +13545,6 @@ int cm_ExAllocCharacter(int cmd, char* result)
 #endif
 
 #if !defined(REBREW_SERVER)
-#if defined(REBREW_SERVERDE)
-#define nt_ClientSocket nt_Socket
-#endif
 /* ADDRESS: GOLD 0x004cba10 */
 /* ADDRESS: GOLDTL 0x004cc590 */
 /* ADDRESS: GOLDDETL 0x004b9d70 */
@@ -13894,9 +13614,6 @@ int cm_ExAllocCharacter(unsigned char* request, char* response)
 	}
 	return 0;
 }
-#if defined(REBREW_SERVERDE)
-#undef nt_ClientSocket
-#endif
 
 #endif
 
@@ -14047,9 +13764,6 @@ int cm_ExCreateGeb(int cmd, char* result)
 #endif
 
 #if !defined(REBREW_SERVER)
-#if defined(REBREW_SERVERDE)
-#define nt_ClientSocket nt_Socket
-#endif
 #if defined(REBREW_GOLD)
 #define lpGebaeudePROT ((unsigned char*) g_entity_type_table)
 #endif
@@ -14179,9 +13893,6 @@ done:
 }
 #if defined(REBREW_GOLD)
 #undef lpGebaeudePROT
-#endif
-#if defined(REBREW_SERVERDE)
-#undef nt_ClientSocket
 #endif
 
 /* ADDRESS: GOLD 0x004cbff0 */
@@ -14819,11 +14530,9 @@ int cm_InitDefaultResponse(int cmd, char* result)
 	}
 	return 0;
 }
-#endif
 
 /* Execution handler: processes 'elec' (election) and 'buy ' (trade/purchase) commands with entity
  * resolution and state updates. */
-#if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000ea30 */
 int cm_ExElectionOrTrade(int cmd, char* result)
 {
@@ -14887,11 +14596,9 @@ int cm_ExElectionOrTrade(int cmd, char* result)
 	}
 	return 0;
 }
-#endif
 
 /* Execution handler: join/leave actions for elections. 'join' finds an empty election slot and
  * assigns the player; 'leav' finds the player's slot and clears it. */
-#if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000eb70 */
 int cm_ExJoinLeaveElection(int cmd, char* result)
 {
@@ -15000,7 +14707,6 @@ cler_query:
 	}
 	return 0;
 }
-#endif
 
 /*
  * Ghidra decompilation reference:
@@ -15024,7 +14730,6 @@ cler_query:
  *   return 0;
  * }
  */
-#if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000ed30 */
 int cm_ExCondWrite2(void* obj, char* buf)
 {
@@ -15035,12 +14740,10 @@ int cm_ExCondWrite2(void* obj, char* buf)
 	}
 	return 0;
 }
-#endif
 
 /* Validation handler: looks up an entity by ID from offset 0x10
  * of the command. Returns 1 (fail) if no entity found, 0 on
  * success. Clears param_2[1] if result buffer is non-null. */
-#if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000ed50 */
 int cm_ChkEntityLookup(int cmd, char* result)
 {
@@ -15054,9 +14757,7 @@ int cm_ChkEntityLookup(int cmd, char* result)
 	found = gm_LookupEntityRecordById(*(int*) (cmd + 0x10));
 	return (unsigned int) (found == 0);
 }
-#endif
 
-#if defined(REBREW_SERVER)
 /* Execution handler: updates cutscene state. Dispatches
  * cutscene-related commands for entity state transitions
  * during in-game cinematics. */
@@ -15242,9 +14943,7 @@ int cm_ExModifyStamina(int cmd)
 	amt_ReleaseEntityOffices(entity, *(int*) (cmd + 0x18));
 	return 0;
 }
-#endif
 
-#if defined(REBREW_SERVER)
 /* Execution handler: processes a simulation command via amt_SwapOfficeHolders. Returns 1 if the
  * swap failed (result == 0), 0 on success. */
 int cm_ExSimCommand(void* cmd, char* result)
@@ -15311,16 +15010,17 @@ int cm_ExModifyEntityLevel(CM_MODIFY_ENTITY_LEVEL_CMD* command, char* result)
 		return 1;
 	}
 	updated_stat = (entity_bytes[0x80 + stat_index] + command->stat_delta);
-	entity_bytes[0x80 + stat_index] = (unsigned char) (int) MAXF(MINF(updated_stat, 252.0f), 0.0f);
+	entity_bytes[0x80 + stat_index] = (unsigned char) (int) ((
+		(((updated_stat) < (252.0f) ? (updated_stat) : (252.0f))) > (0.0f)
+			? (((updated_stat) < (252.0f) ? (updated_stat) : (252.0f)))
+			: (0.0f)
+	));
 	if (result != 0) {
 		result[0] = 1;
 	}
 	return 0;
 }
 
-#if defined(REBREW_SERVERDE)
-#define nt_ClientSocket nt_Socket
-#endif
 /* ADDRESS: GOLD 0x004ccce0 */
 /* ADDRESS: GOLDTL 0x004cd860 */
 /* ADDRESS: GOLDDETL 0x004bb040 */
@@ -15370,9 +15070,6 @@ found:
 	}
 	return 0;
 }
-#if defined(REBREW_SERVERDE)
-#undef nt_ClientSocket
-#endif
 
 /* ADDRESS: GOLDTL 0x004cd980 */
 /* ADDRESS: GOLD 0x004cce00 */
@@ -15383,9 +15080,6 @@ int lb_DispatchLobbyCommand(char* rec, char* out)
 	return lb_ExLobbyClientCommand(rec, out);
 }
 
-#if defined(REBREW_SERVERDE)
-#define nt_ClientSocket nt_Socket
-#endif
 /* ADDRESS: GOLDTL 0x004cd990 */
 /* ADDRESS: GOLDDETL 0x004bb170 */
 /* ADDRESS: GOLDDE 0x004cce10 */
@@ -15437,9 +15131,6 @@ int cm_DispatchGraveyardCommand(char* input, char* response)
 	}
 	return r;
 }
-#if defined(REBREW_SERVERDE)
-#undef nt_ClientSocket
-#endif
 
 /* cm_ChkGraveyardTransfer: set b header; r=gv_MoveSlotEntry(a+0x10); if(b&&!r) b[0]=1. */
 /* ADDRESS: GOLD 0x004cced0 */
@@ -15513,7 +15204,6 @@ store:
 	return 0;
 #undef CM_STAT_SUM
 }
-#endif
 
 /* Execution handler: allocates a war/battle event entity. Resolves the attacker and target
  * entities, reuses a matching event if one is already queued, and initializes the event parameters.
@@ -15522,7 +15212,6 @@ store:
  * once after the join. That emits the reference's `mov ecx,0x64` / `xor ecx,ecx; mov cl,[eax+0x37]`
  * register-width materialization; storing the constant or the reloaded byte at each return folds to
  * an immediate store. */
-#if defined(REBREW_SERVER)
 int cm_ExAllocWarEvent(int cmd, char* result)
 {
 	void* attacker;
@@ -15577,14 +15266,12 @@ int cm_ExAllocWarEvent(int cmd, char* result)
 	*(unsigned char*) (obj + 0x37) = (unsigned char) clamped;
 	return 0;
 }
-#endif
 
 /* Dispatch handler: routes production commands by the sub-command type at cmd+0x10:
  * 0=AssignProductionSlot, 1=gv_HireProductionWorker,
  * 2=gv_ExtendProductionTime, 3=gv_ReplaceProductionWorker,
  * 4=gv_ActivateSection, 5=gv_UpdateProductionProgress,
  * 6=gv_ValidateEntityAction. Stamps timestamp and random seed. */
-#if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000f090 */
 int cm_DispatchProduction(int cmd, char* result)
 {
@@ -15624,11 +15311,9 @@ int cm_DispatchProduction(int cmd, char* result)
 		return -1;
 	}
 }
-#endif
 
 /* Dispatch handler: forwards the command payload at offset 0x10 to
  * gv_MoveSlotEntry, which relocates an entity between inventory slots. */
-#if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000f120 */
 int cm_DispatchMoveSlot(void* cmd, char* result_buf)
 {
@@ -15636,9 +15321,7 @@ int cm_DispatchMoveSlot(void* cmd, char* result_buf)
 
 	return gv_MoveSlotEntry((char*) cmd + 0x10);
 }
-#endif
 
-#if defined(REBREW_SERVER)
 /* Execution handler: allocates a graveyard worker entity via gv_ExAllocGraveyardWorker. */
 /* ADDRESS: SERVERDE 0x1000f140 */
 int cm_ExAllocGraveyardWorker(int cmd, char* result)
@@ -15660,9 +15343,6 @@ int cm_ExAllocGraveyardWorker(int cmd, char* result)
 #endif
 
 #if !defined(REBREW_SERVER)
-#if defined(REBREW_SERVERDE)
-#define nt_ClientSocket nt_Socket
-#endif
 /* Execution handler: allocates a graveyard worker entity via gv_ExAllocGraveyardWorker. */
 /* ADDRESS: GOLDDETL 0x004bb270 */
 /* ADDRESS: GOLD 0x004ccf10 */
@@ -15694,13 +15374,7 @@ int cm_ExAllocGraveyardWorker(int cmd, char* result)
 	}
 	return 0;
 }
-#if defined(REBREW_SERVERDE)
-#undef nt_ClientSocket
-#endif
 
-#if defined(REBREW_SERVERDE)
-#define nt_ClientSocket nt_Socket
-#endif
 /* ADDRESS: GOLDTL 0x004cdb10 */
 /* ADDRESS: GOLDDETL 0x004bb2f0 */
 /* ADDRESS: GOLDDE 0x004ccf90 */
@@ -15732,9 +15406,6 @@ int cm_ClientExAllocAlchemist(int* p, unsigned char* out)
 	}
 	return 0;
 }
-#if defined(REBREW_SERVERDE)
-#undef nt_ClientSocket
-#endif
 
 /* ADDRESS: GOLD 0x004cd010 */
 /* ADDRESS: GOLDTL 0x004cdb90 */
@@ -15961,9 +15632,6 @@ int cm_ExAllocAlchemist(int cmd, char* result)
 	return (alloc_id != 0) - 1;
 }
 
-#endif
-
-#if defined(REBREW_SERVER)
 /* returns 1 on slot found, 0 otherwise (alchemistry_logic2.c:81) */
 /* Execution handler: dispatches special simulation actions by a 4-byte action type code: alchemy
  * search (aSRc), alchemy clamp (aSmS), fire entity (FirE), and other alchemist-related operations. */

@@ -52,74 +52,6 @@ void d2_FreeTutorialNodes(int*);
 
 #pragma optimize("y", off)
 
-#define TUTORIAL_ALLOC_CHAPTER_2INTRO "FTInitChapter2Intro"
-#define TUTORIAL_ALLOC_CHAPTER_3STEP_1 "FTInitChapter3Step1"
-#define TUTORIAL_KEY_CHAPTER_3_INTRO ((int) "CHAPTER_3_INTRO")
-#define TUTORIAL_ALLOC_SCRIPT_CHAPTER_3STEP_1 "FTInitScriptChapter3Step1"
-#define TUTORIAL_KEY_CHAPTER_3_A_MAIN ((int) "CHAPTER_3_A_MAIN")
-#define TUTORIAL_KEY_CHAPTER_3_A_REMIND ((int) "CHAPTER_3_A_REMIND")
-#define TUTORIAL_KEY_CHAPTER_3_A_DONE ((int) "CHAPTER_3_A_DONE")
-#define TUTORIAL_ALLOC_CHAPTER_3STEP_2 "FTInitChapter3Step2"
-#define TUTORIAL_KEY_CHAPTER_3_A_STEP_RIGHT ((int) "CHAPTER_3_A_STEP_RIGHT")
-#define TUTORIAL_KEY_CHAPTER_3_A_STEP_LEFT ((int) "CHAPTER_3_A_STEP_LEFT")
-#define TUTORIAL_KEY_CHAPTER_3_A_STEP_TOP ((int) "CHAPTER_3_A_STEP_TOP")
-#define TUTORIAL_ALLOC_SCRIPT_CHAPTER_3STEP_2 "FTInitScriptChapter3Step2"
-#define TUTORIAL_KEY_CHAPTER_3_B_MAIN ((int) "CHAPTER_3_B_MAIN")
-#define TUTORIAL_KEY_CHAPTER_3_B_REMIND ((int) "CHAPTER_3_B_REMIND")
-#define TUTORIAL_KEY_CHAPTER_3_B_STEP_AUX ((int) "Chapter_3_B_Step_Aux")
-#define TUTORIAL_KEY_CHAPTER_3_B_DONE ((int) "CHAPTER_3_B_DONE")
-#define TUTORIAL_ALLOC_ANIM_CHAPTER_3STEP_2 "FTInitAnimChapter3Step2"
-#define TUTORIAL_KEY_CHAPTER_3_B_STEP_RIGHT ((int) "CHAPTER_3_B_STEP_RIGHT")
-#define TUTORIAL_KEY_CHAPTER_3_B_STEP_LEFT ((int) "CHAPTER_3_B_STEP_LEFT")
-#define TUTORIAL_ALLOC_CHAPTER_3STEP_4 "FTInitChapter3Step4"
-#define TUTORIAL_ALLOC_SCRIPT_CHAPTER_3STEP_4 "FTInitScriptChapter3Step4"
-#define TUTORIAL_KEY_CHAPTER_3_D_MAIN ((int) "CHAPTER_3_D_MAIN")
-#define TUTORIAL_KEY_CHAPTER_3_D_REMIND ((int) "CHAPTER_3_D_REMIND")
-#define TUTORIAL_KEY_CHAPTER_3_D_AUX ((int) "Chapter_3_D_Aux")
-#define TUTORIAL_KEY_CHAPTER_3_D_DONE ((int) "CHAPTER_3_D_DONE")
-#define TUTORIAL_ALLOC_CHAPTER_3STEP_6 "FTInitChapter3Step6"
-#define TUTORIAL_KEY_CHAPTER_3_D_STEP_RIGHT ((int) "CHAPTER_3_D_STEP_RIGHT")
-#define TUTORIAL_KEY_CHAPTER_3_D_STEP_LEFT ((int) "CHAPTER_3_D_STEP_LEFT")
-#define TUTORIAL_KEY_CHAPTER_3_D_STEP_NEXT_LEFT ((int) "CHAPTER_3_D_STEP_NEXT_LEFT")
-#define TUTORIAL_ALLOC_SCRIPT_CHAPTER_3STEP_6 "FTInitScriptChapter3Step6"
-#define TUTORIAL_KEY_CHAPTER_3_E_MAIN ((int) "CHAPTER_3_E_MAIN")
-#define TUTORIAL_KEY_CHAPTER_3_E_REMIND ((int) "CHAPTER_3_E_REMIND")
-#define TUTORIAL_KEY_CHAPTER_3_E_STEP_AUX ((int) "Chapter_3_E_Step_Aux")
-#define TUTORIAL_KEY_CHAPTER_3_E_DONE ((int) "CHAPTER_3_E_DONE")
-#define TUTORIAL_ALLOC_ANIM_CHAPTER_3STEP_6 "FTInitAnimChapter3Step6"
-#define TUTORIAL_KEY_CHAPTER_3_E_STEP_RIGHT ((int) "CHAPTER_3_E_STEP_RIGHT")
-#define TUTORIAL_KEY_CHAPTER_3_E_STEP_LEFT ((int) "CHAPTER_3_E_STEP_LEFT")
-#define TUTORIAL_KEY_CHAPTER_3_E_STEP_TOP ((int) "CHAPTER_3_E_STEP_TOP")
-#define TUTORIAL_ALLOC_CHAPTER_3STEP_7 "FTInitChapter3Step7"
-#define TUTORIAL_ALLOC_CHAPTER_3STEP_8 "FTInitChapter3Step8"
-#define TUTORIAL_KEY_CHAPTER_3_F_MAIN ((int) "CHAPTER_3_F_MAIN")
-#define TUTORIAL_ALLOC_ANIM_CHAPTER_3STEP_8 "FTInitAnimChapter3Step8"
-#define TUTORIAL_KEY_CHAPTER_3_G_MAIN ((int) "CHAPTER_3_G_MAIN")
-#define TUTORIAL_KEY_CHAPTER_3_G_REMIND ((int) "CHAPTER_3_G_REMIND")
-#define TUTORIAL_KEY_CHAPTER_3_G_STEP_AUX ((int) "Chapter_3_G_Step_Aux")
-#define TUTORIAL_KEY_CHAPTER_3_G_DONE ((int) "CHAPTER_3_G_DONE")
-#define TUTORIAL_ALLOC_CHAPTER_3STEP_9 "FTInitChapter3Step9"
-#define TUTORIAL_ALLOC_CHAPTER_3STEP_10 "FTInitChapter3Step10"
-#define TUTORIAL_KEY_CHAPTER_3_H_MAIN ((int) "CHAPTER_3_H_MAIN")
-#define TUTORIAL_KEY_CHAPTER_3_I_MAIN ((int) "CHAPTER_3_I_MAIN")
-#define TUTORIAL_KEY_CHAPTER_3_I_STEP_AUX ((int) "Chapter_3_I_Step_Aux")
-#define TUTORIAL_KEY_CHAPTER_3_I_DONE ((int) "CHAPTER_3_I_DONE")
-#define TUTORIAL_ALLOC_CHAPTER_3OUTRO "FTInitChapter3Outro"
-#define TUTORIAL_CHAPTER_3_SAMPLE_BANK "TUTORIAL_CHAPTER_3.sbf"
-#define TUTORIAL_KEY_CHAPTER_3_OUTRO ((int) "CHAPTER_3_OUTRO")
-
-#define TUTORIAL_CALLBACK_CHECK_MSG_1A_NOT_CAT_12_NODE_74_VA ((int) d2_CheckTutMsg1aNotCat12Node74)
-#define TUTORIAL_CALLBACK_CHECK_ACTION_155_GATE_VA ((int) d2_CheckTutCh3Action155Gate)
-#define TUTORIAL_CALLBACK_ADVANCE_BOOK_CUE_VA ((int) d2_AdvanceTutCh3BookCue)
-#define TUTORIAL_CALLBACK_CHECK_CAT_0A_BUILD_GATE_VA ((int) d2_CheckTutCh3Cat0aBuildGate)
-#define TUTORIAL_CALLBACK_GET_TUTORIAL_SUBSTEP_INDEX_VA ((int) d2_GetTutSubStepIndex)
-#define TUTORIAL_CALLBACK_CHECK_CAT_12_BUY_GATE_VA ((int) d2_CheckTutCh3Cat12BuyGate)
-#define TUTORIAL_CALLBACK_GET_CHAPTER_3_SUBSTEP_VA ((int) d2_GetTutCh3SubStep)
-#define TUTORIAL_CALLBACK_IS_TUTORIAL_STEP_ALLOWED_VA ((int) d2_IsTutorialStepAllowed)
-#define TUTORIAL_CALLBACK_CHECK_MSG_26_NODE_1D0_GATE_VA ((int) d2_CheckTutCh3Msg26Node1d0Gate)
-#define TUTORIAL_CALLBACK_FOCUS_BUILDING_0X12_VA ((int) d2_FocusTutorialBuilding0x12)
-#define TUTORIAL_CALLBACK_RETURN_PLAYER_TO_BUILDING_VA ((int) cm_SendPlayerReturnToBuilding)
-
 /* ADDRESS: GOLD 0x00579830 */
 /* ADDRESS: GOLDTL 0x00581e20 */
 /* ADDRESS: GOLDDETL 0x00567b90 */
@@ -130,7 +62,7 @@ TaskNode* d2_CreateTutorialChapter3(void)
 	int* p;
 
 	first = 0;
-	p = m_alloc(0x74, (const char*) TUTORIAL_ALLOC_CHAPTER_2INTRO);
+	p = m_alloc(0x74, (const char*) "FTInitChapter2Intro");
 	if (p == 0) {
 		goto fail;
 	}
@@ -180,14 +112,14 @@ TaskNode* d2_CreateTutorialChapter3(void)
 	p[0x1] = 0x6e747233;
 	p[0x2] = 0x0;
 	p[0x3] = 0x3f72;
-	p[0x4] = TUTORIAL_KEY_CHAPTER_3_INTRO;
+	p[0x4] = ((int) "CHAPTER_3_INTRO");
 	p[0x5] = 0x0;
 	p[0x6] = 0x0;
 	p[0x7] = 0x0;
 	p[0x8] = 0x0;
 	p[0xb] = 0xffffffff;
 	p[0xc] = 0x8e;
-	p[0xd] = TUTORIAL_CALLBACK_FOCUS_BUILDING_0X12_VA;
+	p[0xd] = ((int) d2_FocusTutorialBuilding0x12);
 	p[0xe] = 0x0;
 	p[0x10] = 0x0;
 	p[0x11] = 0x0;
@@ -197,7 +129,7 @@ TaskNode* d2_CreateTutorialChapter3(void)
 	p[0x1c] = 0x0;
 	first = p;
 
-	p[0x1c] = (int) m_alloc(0x74, (const char*) TUTORIAL_ALLOC_CHAPTER_3STEP_1);
+	p[0x1c] = (int) m_alloc(0x74, (const char*) "FTInitChapter3Step1");
 	if (p[0x1c] == 0) {
 		goto fail;
 	}
@@ -249,16 +181,16 @@ TaskNode* d2_CreateTutorialChapter3(void)
 	p[0x1] = 0x63337331;
 	p[0x2] = 0x2;
 	p[0x3] = 0x3f74;
-	p[0x4] = TUTORIAL_KEY_CHAPTER_3_A_MAIN;
+	p[0x4] = ((int) "CHAPTER_3_A_MAIN");
 	p[0x5] = 0x3f7a;
-	p[0x6] = TUTORIAL_KEY_CHAPTER_3_A_REMIND;
+	p[0x6] = ((int) "CHAPTER_3_A_REMIND");
 	p[0x9] = 0x3f79;
-	p[0xa] = TUTORIAL_KEY_CHAPTER_3_A_DONE;
+	p[0xa] = ((int) "CHAPTER_3_A_DONE");
 	p[0x7] = 0x0;
 	p[0x8] = 0x0;
 	p[0xb] = 0x429;
 	p[0xc] = 0xd5;
-	p[0xf] = TUTORIAL_CALLBACK_CHECK_MSG_1A_NOT_CAT_12_NODE_74_VA;
+	p[0xf] = ((int) d2_CheckTutMsg1aNotCat12Node74);
 	p[0xd] = 0x0;
 	p[0xe] = 0x0;
 	p[0x10] = 0x1d;
@@ -269,7 +201,7 @@ TaskNode* d2_CreateTutorialChapter3(void)
 	p[0x13] = 0x0;
 	p[0x14] = 0x3;
 	p[0x15] = 0x0;
-	p[0x16] = (int) m_alloc(0x30, (const char*) TUTORIAL_ALLOC_SCRIPT_CHAPTER_3STEP_1);
+	p[0x16] = (int) m_alloc(0x30, (const char*) "FTInitScriptChapter3Step1");
 	if (p[0x16] == 0) {
 		goto fail;
 	}
@@ -277,17 +209,17 @@ TaskNode* d2_CreateTutorialChapter3(void)
 	((int*) p[0x16])[0x0] = 0x2c6;
 	((int*) p[0x16])[0x1] = 0x1;
 	((int*) p[0x16])[0x2] = 0x3f76;
-	((int*) p[0x16])[0x3] = TUTORIAL_KEY_CHAPTER_3_A_STEP_RIGHT;
+	((int*) p[0x16])[0x3] = ((int) "CHAPTER_3_A_STEP_RIGHT");
 	((int*) p[0x16])[0x4] = 0x2c6;
 	((int*) p[0x16])[0x5] = 0x0;
 	((int*) p[0x16])[0x6] = 0x3f77;
-	((int*) p[0x16])[0x7] = TUTORIAL_KEY_CHAPTER_3_A_STEP_LEFT;
+	((int*) p[0x16])[0x7] = ((int) "CHAPTER_3_A_STEP_LEFT");
 	((int*) p[0x16])[0x8] = 0x2c6;
 	((int*) p[0x16])[0x9] = 0x2;
 	((int*) p[0x16])[0xa] = 0x3f78;
-	((int*) p[0x16])[0xb] = TUTORIAL_KEY_CHAPTER_3_A_STEP_TOP;
+	((int*) p[0x16])[0xb] = ((int) "CHAPTER_3_A_STEP_TOP");
 	p[0x1c] = 0x0;
-	p[0x1c] = (int) m_alloc(0x74, (const char*) TUTORIAL_ALLOC_CHAPTER_3STEP_2);
+	p[0x1c] = (int) m_alloc(0x74, (const char*) "FTInitChapter3Step2");
 	if (p[0x1c] == 0) {
 		goto fail;
 	}
@@ -339,18 +271,18 @@ TaskNode* d2_CreateTutorialChapter3(void)
 	p[0x1] = 0x63337332;
 	p[0x2] = 0x2;
 	p[0x3] = 0x3f7b;
-	p[0x4] = TUTORIAL_KEY_CHAPTER_3_B_MAIN;
+	p[0x4] = ((int) "CHAPTER_3_B_MAIN");
 	p[0x5] = 0x3f80;
-	p[0x6] = TUTORIAL_KEY_CHAPTER_3_B_REMIND;
+	p[0x6] = ((int) "CHAPTER_3_B_REMIND");
 	p[0x7] = 0x3f7f;
-	p[0x8] = TUTORIAL_KEY_CHAPTER_3_B_STEP_AUX;
+	p[0x8] = ((int) "Chapter_3_B_Step_Aux");
 	p[0x9] = 0x3f81;
-	p[0xa] = TUTORIAL_KEY_CHAPTER_3_B_DONE;
+	p[0xa] = ((int) "CHAPTER_3_B_DONE");
 	p[0xb] = 0x429;
 	p[0xc] = 0xd5;
-	p[0xd] = TUTORIAL_CALLBACK_RETURN_PLAYER_TO_BUILDING_VA;
+	p[0xd] = ((int) cm_SendPlayerReturnToBuilding);
 	p[0xe] = 0x0;
-	p[0xf] = TUTORIAL_CALLBACK_CHECK_ACTION_155_GATE_VA;
+	p[0xf] = ((int) d2_CheckTutCh3Action155Gate);
 	p[0x10] = 0x1f;
 	p[0x11] = 0x58c;
 	p[0x12] = 0x9;
@@ -359,7 +291,7 @@ TaskNode* d2_CreateTutorialChapter3(void)
 	p[0x13] = 0x20;
 	p[0x14] = 0x2;
 	p[0x15] = 0x0;
-	p[0x16] = (int) m_alloc(0x20, (const char*) TUTORIAL_ALLOC_SCRIPT_CHAPTER_3STEP_2);
+	p[0x16] = (int) m_alloc(0x20, (const char*) "FTInitScriptChapter3Step2");
 	if (p[0x16] == 0) {
 		goto fail;
 	}
@@ -367,13 +299,13 @@ TaskNode* d2_CreateTutorialChapter3(void)
 	((int*) p[0x16])[0x0] = 0x2c6;
 	((int*) p[0x16])[0x1] = 0x1;
 	((int*) p[0x16])[0x2] = 0x3f7d;
-	((int*) p[0x16])[0x3] = TUTORIAL_KEY_CHAPTER_3_B_STEP_RIGHT;
+	((int*) p[0x16])[0x3] = ((int) "CHAPTER_3_B_STEP_RIGHT");
 	((int*) p[0x16])[0x4] = 0x2c6;
 	((int*) p[0x16])[0x5] = 0x0;
 	((int*) p[0x16])[0x6] = 0x3f7e;
-	((int*) p[0x16])[0x7] = TUTORIAL_KEY_CHAPTER_3_B_STEP_LEFT;
+	((int*) p[0x16])[0x7] = ((int) "CHAPTER_3_B_STEP_LEFT");
 	p[0x17] = 0x1;
-	p[0x19] = (int) m_alloc(0x2c, (const char*) TUTORIAL_ALLOC_ANIM_CHAPTER_3STEP_2);
+	p[0x19] = (int) m_alloc(0x2c, (const char*) "FTInitAnimChapter3Step2");
 	if (p[0x19] == 0) {
 		goto fail;
 	}
@@ -413,7 +345,7 @@ TaskNode* d2_CreateTutorialChapter3(void)
 	((int*) p[0x19])[0x9] = 0x430e0000;
 	((int*) p[0x19])[0xa] = 0x428e0000;
 	p[0x1c] = 0x0;
-	p[0x1c] = (int) m_alloc(0x74, (const char*) TUTORIAL_ALLOC_CHAPTER_3STEP_4);
+	p[0x1c] = (int) m_alloc(0x74, (const char*) "FTInitChapter3Step4");
 	if (p[0x1c] == 0) {
 		goto fail;
 	}
@@ -465,16 +397,16 @@ TaskNode* d2_CreateTutorialChapter3(void)
 	p[0x1] = 0x63337334;
 	p[0x2] = 0x2;
 	p[0x3] = 0x3f82;
-	p[0x4] = TUTORIAL_KEY_CHAPTER_3_D_MAIN;
+	p[0x4] = ((int) "CHAPTER_3_D_MAIN");
 	p[0x5] = 0x3f88;
-	p[0x6] = TUTORIAL_KEY_CHAPTER_3_D_REMIND;
+	p[0x6] = ((int) "CHAPTER_3_D_REMIND");
 	p[0x7] = 0x3f87;
-	p[0x8] = TUTORIAL_KEY_CHAPTER_3_D_AUX;
+	p[0x8] = ((int) "Chapter_3_D_Aux");
 	p[0x9] = 0x3f89;
-	p[0xa] = TUTORIAL_KEY_CHAPTER_3_D_DONE;
+	p[0xa] = ((int) "CHAPTER_3_D_DONE");
 	p[0xb] = 0x429;
 	p[0xc] = 0x8e;
-	p[0xf] = TUTORIAL_CALLBACK_CHECK_MSG_1A_NOT_CAT_12_NODE_74_VA;
+	p[0xf] = ((int) d2_CheckTutMsg1aNotCat12Node74);
 	p[0xd] = 0x0;
 	p[0xe] = 0x0;
 	p[0x10] = 0x21;
@@ -484,8 +416,8 @@ TaskNode* d2_CreateTutorialChapter3(void)
 	p[0x1b] = 0x1e70;
 	p[0x13] = 0x22;
 	p[0x14] = 0x3;
-	p[0x15] = TUTORIAL_CALLBACK_ADVANCE_BOOK_CUE_VA;
-	p[0x16] = (int) m_alloc(0x30, (const char*) TUTORIAL_ALLOC_SCRIPT_CHAPTER_3STEP_4);
+	p[0x15] = ((int) d2_AdvanceTutCh3BookCue);
+	p[0x16] = (int) m_alloc(0x30, (const char*) "FTInitScriptChapter3Step4");
 	if (p[0x16] == 0) {
 		goto fail;
 	}
@@ -493,17 +425,17 @@ TaskNode* d2_CreateTutorialChapter3(void)
 	((int*) p[0x16])[0x0] = 0x2c6;
 	((int*) p[0x16])[0x1] = 0x1;
 	((int*) p[0x16])[0x2] = 0x3f84;
-	((int*) p[0x16])[0x3] = TUTORIAL_KEY_CHAPTER_3_D_STEP_RIGHT;
+	((int*) p[0x16])[0x3] = ((int) "CHAPTER_3_D_STEP_RIGHT");
 	((int*) p[0x16])[0x4] = 0x2c6;
 	((int*) p[0x16])[0x5] = 0x0;
 	((int*) p[0x16])[0x6] = 0x3f85;
-	((int*) p[0x16])[0x7] = TUTORIAL_KEY_CHAPTER_3_D_STEP_LEFT;
+	((int*) p[0x16])[0x7] = ((int) "CHAPTER_3_D_STEP_LEFT");
 	((int*) p[0x16])[0x8] = 0x2c6;
 	((int*) p[0x16])[0x9] = 0x0;
 	((int*) p[0x16])[0xa] = 0x3f86;
-	((int*) p[0x16])[0xb] = TUTORIAL_KEY_CHAPTER_3_D_STEP_NEXT_LEFT;
+	((int*) p[0x16])[0xb] = ((int) "CHAPTER_3_D_STEP_NEXT_LEFT");
 	p[0x1c] = 0x0;
-	p[0x1c] = (int) m_alloc(0x74, (const char*) TUTORIAL_ALLOC_CHAPTER_3STEP_6);
+	p[0x1c] = (int) m_alloc(0x74, (const char*) "FTInitChapter3Step6");
 	if (p[0x1c] == 0) {
 		goto fail;
 	}
@@ -555,18 +487,18 @@ TaskNode* d2_CreateTutorialChapter3(void)
 	p[0x1] = 0x63337336;
 	p[0x2] = 0x2;
 	p[0x3] = 0x3f8a;
-	p[0x4] = TUTORIAL_KEY_CHAPTER_3_E_MAIN;
+	p[0x4] = ((int) "CHAPTER_3_E_MAIN");
 	p[0x5] = 0x3f90;
-	p[0x6] = TUTORIAL_KEY_CHAPTER_3_E_REMIND;
+	p[0x6] = ((int) "CHAPTER_3_E_REMIND");
 	p[0x7] = 0x3f8f;
-	p[0x8] = TUTORIAL_KEY_CHAPTER_3_E_STEP_AUX;
+	p[0x8] = ((int) "Chapter_3_E_Step_Aux");
 	p[0x9] = 0x3f91;
-	p[0xa] = TUTORIAL_KEY_CHAPTER_3_E_DONE;
+	p[0xa] = ((int) "CHAPTER_3_E_DONE");
 	p[0xb] = 0x58c;
 	p[0xc] = 0xd5;
 	p[0xd] = 0x0;
 	p[0xe] = 0x0;
-	p[0xf] = TUTORIAL_CALLBACK_CHECK_CAT_0A_BUILD_GATE_VA;
+	p[0xf] = ((int) d2_CheckTutCh3Cat0aBuildGate);
 	p[0x10] = 0x23;
 	p[0x11] = 0x58c;
 	p[0x12] = 0x9;
@@ -575,7 +507,7 @@ TaskNode* d2_CreateTutorialChapter3(void)
 	p[0x13] = 0x24;
 	p[0x14] = 0x3;
 	p[0x15] = 0x0;
-	p[0x16] = (int) m_alloc(0x30, (const char*) TUTORIAL_ALLOC_SCRIPT_CHAPTER_3STEP_6);
+	p[0x16] = (int) m_alloc(0x30, (const char*) "FTInitScriptChapter3Step6");
 	if (p[0x16] == 0) {
 		goto fail;
 	}
@@ -583,18 +515,18 @@ TaskNode* d2_CreateTutorialChapter3(void)
 	((int*) p[0x16])[0x0] = 0x2c6;
 	((int*) p[0x16])[0x1] = 0x1;
 	((int*) p[0x16])[0x2] = 0x3f8c;
-	((int*) p[0x16])[0x3] = TUTORIAL_KEY_CHAPTER_3_E_STEP_RIGHT;
+	((int*) p[0x16])[0x3] = ((int) "CHAPTER_3_E_STEP_RIGHT");
 	((int*) p[0x16])[0x4] = 0x2c6;
 	((int*) p[0x16])[0x5] = 0x0;
 	((int*) p[0x16])[0x6] = 0x3f8d;
-	((int*) p[0x16])[0x7] = TUTORIAL_KEY_CHAPTER_3_E_STEP_LEFT;
+	((int*) p[0x16])[0x7] = ((int) "CHAPTER_3_E_STEP_LEFT");
 	((int*) p[0x16])[0x8] = 0x2c6;
 	((int*) p[0x16])[0x9] = 0x0;
 	((int*) p[0x16])[0xa] = 0x3f8e;
-	((int*) p[0x16])[0xb] = TUTORIAL_KEY_CHAPTER_3_E_STEP_TOP;
+	((int*) p[0x16])[0xb] = ((int) "CHAPTER_3_E_STEP_TOP");
 	p[0x17] = 0x2;
-	p[0x18] = TUTORIAL_CALLBACK_GET_TUTORIAL_SUBSTEP_INDEX_VA;
-	p[0x19] = (int) m_alloc(0x58, (const char*) TUTORIAL_ALLOC_ANIM_CHAPTER_3STEP_6);
+	p[0x18] = ((int) d2_GetTutSubStepIndex);
+	p[0x19] = (int) m_alloc(0x58, (const char*) "FTInitAnimChapter3Step6");
 	if (p[0x19] == 0) {
 		goto fail;
 	}
@@ -668,7 +600,7 @@ TaskNode* d2_CreateTutorialChapter3(void)
 	((int*) p[0x19])[0x14] = 0x430e0000;
 	((int*) p[0x19])[0x15] = 0x428e0000;
 	p[0x1c] = 0x0;
-	p[0x1c] = (int) m_alloc(0x74, (const char*) TUTORIAL_ALLOC_CHAPTER_3STEP_7);
+	p[0x1c] = (int) m_alloc(0x74, (const char*) "FTInitChapter3Step7");
 	if (p[0x1c] == 0) {
 		goto fail;
 	}
@@ -720,14 +652,14 @@ TaskNode* d2_CreateTutorialChapter3(void)
 	p[0x1] = 0x63337337;
 	p[0x2] = 0x1;
 	p[0x3] = 0x3f92;
-	p[0x4] = TUTORIAL_KEY_CHAPTER_3_F_MAIN;
+	p[0x4] = ((int) "CHAPTER_3_F_MAIN");
 	p[0x5] = 0x0;
 	p[0x6] = 0x0;
 	p[0x7] = 0x0;
 	p[0x8] = 0x0;
 	p[0xb] = 0x58c;
 	p[0xc] = 0x47;
-	p[0xf] = TUTORIAL_CALLBACK_CHECK_MSG_1A_NOT_CAT_12_NODE_74_VA;
+	p[0xf] = ((int) d2_CheckTutMsg1aNotCat12Node74);
 	p[0xd] = 0x0;
 	p[0xe] = 0x0;
 	p[0x10] = 0x3;
@@ -736,7 +668,7 @@ TaskNode* d2_CreateTutorialChapter3(void)
 	p[0x1a] = 0x5837;
 	p[0x1b] = 0x1f70;
 	p[0x1c] = 0x0;
-	p[0x1c] = (int) m_alloc(0x74, (const char*) TUTORIAL_ALLOC_CHAPTER_3STEP_8);
+	p[0x1c] = (int) m_alloc(0x74, (const char*) "FTInitChapter3Step8");
 	if (p[0x1c] == 0) {
 		goto fail;
 	}
@@ -788,18 +720,18 @@ TaskNode* d2_CreateTutorialChapter3(void)
 	p[0x1] = 0x63337338;
 	p[0x2] = 0x2;
 	p[0x3] = 0x3f94;
-	p[0x4] = TUTORIAL_KEY_CHAPTER_3_G_MAIN;
+	p[0x4] = ((int) "CHAPTER_3_G_MAIN");
 	p[0x5] = 0x3f97;
-	p[0x6] = TUTORIAL_KEY_CHAPTER_3_G_REMIND;
+	p[0x6] = ((int) "CHAPTER_3_G_REMIND");
 	p[0x7] = 0x3f96;
-	p[0x8] = TUTORIAL_KEY_CHAPTER_3_G_STEP_AUX;
+	p[0x8] = ((int) "Chapter_3_G_Step_Aux");
 	p[0x9] = 0x3f98;
-	p[0xa] = TUTORIAL_KEY_CHAPTER_3_G_DONE;
+	p[0xa] = ((int) "CHAPTER_3_G_DONE");
 	p[0xb] = 0x429;
 	p[0xc] = 0xd5;
 	p[0xd] = 0x0;
 	p[0xe] = 0x0;
-	p[0xf] = TUTORIAL_CALLBACK_CHECK_CAT_12_BUY_GATE_VA;
+	p[0xf] = ((int) d2_CheckTutCh3Cat12BuyGate);
 	p[0x10] = 0x17;
 	p[0x11] = 0x58c;
 	p[0x12] = 0x9;
@@ -809,8 +741,8 @@ TaskNode* d2_CreateTutorialChapter3(void)
 	p[0x14] = 0x0;
 	p[0x15] = 0x0;
 	p[0x17] = 0x5;
-	p[0x18] = TUTORIAL_CALLBACK_GET_CHAPTER_3_SUBSTEP_VA;
-	p[0x19] = (int) m_alloc(0xdc, (const char*) TUTORIAL_ALLOC_ANIM_CHAPTER_3STEP_8);
+	p[0x18] = ((int) d2_GetTutCh3SubStep);
+	p[0x19] = (int) m_alloc(0xdc, (const char*) "FTInitAnimChapter3Step8");
 	if (p[0x19] == 0) {
 		goto fail;
 	}
@@ -986,7 +918,7 @@ TaskNode* d2_CreateTutorialChapter3(void)
 	((int*) p[0x19])[0x35] = 0x40e00000;
 	((int*) p[0x19])[0x36] = 0x41a80000;
 	p[0x1c] = 0x0;
-	p[0x1c] = (int) m_alloc(0x74, (const char*) TUTORIAL_ALLOC_CHAPTER_3STEP_9);
+	p[0x1c] = (int) m_alloc(0x74, (const char*) "FTInitChapter3Step9");
 	if (p[0x1c] == 0) {
 		goto fail;
 	}
@@ -1038,12 +970,12 @@ TaskNode* d2_CreateTutorialChapter3(void)
 	p[0x1] = 0x63337339;
 	p[0x2] = 0x1;
 	p[0x3] = 0x3f99;
-	p[0x4] = TUTORIAL_KEY_CHAPTER_3_H_MAIN;
+	p[0x4] = ((int) "CHAPTER_3_H_MAIN");
 	p[0x5] = 0x0;
 	p[0x6] = 0x0;
 	p[0x7] = 0x0;
 	p[0x8] = 0x0;
-	p[0xf] = TUTORIAL_CALLBACK_IS_TUTORIAL_STEP_ALLOWED_VA;
+	p[0xf] = ((int) d2_IsTutorialStepAllowed);
 	p[0xb] = 0x429;
 	p[0xc] = 0x47;
 	p[0xd] = 0x0;
@@ -1054,7 +986,7 @@ TaskNode* d2_CreateTutorialChapter3(void)
 	p[0x1a] = 0x5837;
 	p[0x1b] = 0x1f70;
 	p[0x1c] = 0x0;
-	p[0x1c] = (int) m_alloc(0x74, (const char*) TUTORIAL_ALLOC_CHAPTER_3STEP_10);
+	p[0x1c] = (int) m_alloc(0x74, (const char*) "FTInitChapter3Step10");
 	if (p[0x1c] == 0) {
 		goto fail;
 	}
@@ -1106,18 +1038,18 @@ TaskNode* d2_CreateTutorialChapter3(void)
 	p[0x1] = 0x63337341;
 	p[0x2] = 0x2;
 	p[0x3] = 0x3f9b;
-	p[0x4] = TUTORIAL_KEY_CHAPTER_3_I_MAIN;
+	p[0x4] = ((int) "CHAPTER_3_I_MAIN");
 	p[0x5] = 0x0;
 	p[0x6] = 0x0;
 	p[0x7] = 0x3f9d;
-	p[0x8] = TUTORIAL_KEY_CHAPTER_3_I_STEP_AUX;
+	p[0x8] = ((int) "Chapter_3_I_Step_Aux");
 	p[0x9] = 0x3f9f;
-	p[0xa] = TUTORIAL_KEY_CHAPTER_3_I_DONE;
+	p[0xa] = ((int) "CHAPTER_3_I_DONE");
 	p[0xb] = 0x429;
 	p[0xc] = 0xd5;
 	p[0xd] = 0x0;
 	p[0xe] = 0x0;
-	p[0xf] = TUTORIAL_CALLBACK_CHECK_MSG_26_NODE_1D0_GATE_VA;
+	p[0xf] = ((int) d2_CheckTutCh3Msg26Node1d0Gate);
 	p[0x10] = 0x12;
 	p[0x11] = 0x58c;
 	p[0x12] = 0x9;
@@ -1127,7 +1059,7 @@ TaskNode* d2_CreateTutorialChapter3(void)
 	p[0x14] = 0x0;
 	p[0x15] = 0x0;
 	p[0x17] = 0x1;
-	p[0x19] = (int) m_alloc(0x2c, (const char*) TUTORIAL_ALLOC_ANIM_CHAPTER_3STEP_8);
+	p[0x19] = (int) m_alloc(0x2c, (const char*) "FTInitAnimChapter3Step8");
 	if (p[0x19] == 0) {
 		goto fail;
 	}
@@ -1167,7 +1099,7 @@ TaskNode* d2_CreateTutorialChapter3(void)
 	((int*) p[0x19])[0x9] = 0x432a0000;
 	((int*) p[0x19])[0xa] = 0x42d40000;
 	p[0x1c] = 0x0;
-	p[0x1c] = (int) m_alloc(0x74, (const char*) TUTORIAL_ALLOC_CHAPTER_3OUTRO);
+	p[0x1c] = (int) m_alloc(0x74, (const char*) "FTInitChapter3Outro");
 	if (p[0x1c] == 0) {
 	fail:
 		d2_FreeTutorialNodes(first);
@@ -1221,7 +1153,7 @@ TaskNode* d2_CreateTutorialChapter3(void)
 	p[0x1] = 0x75747233;
 	p[0x2] = 0x3;
 	p[0x3] = 0x3fa0;
-	p[0x4] = TUTORIAL_KEY_CHAPTER_3_OUTRO;
+	p[0x4] = ((int) "CHAPTER_3_OUTRO");
 	p[0x5] = 0x0;
 	p[0x6] = 0x0;
 	p[0x7] = 0x0;
@@ -1236,7 +1168,6 @@ TaskNode* d2_CreateTutorialChapter3(void)
 	p[0x1a] = 0x5837;
 	p[0x1b] = 0x1f70;
 	p[0x1c] = 0x0;
-	*(int*) ((char*) d2_TutorialSampleBanks + 0xc) =
-		sb_LoadLocalizedSampleBank((char*) TUTORIAL_CHAPTER_3_SAMPLE_BANK, 0x0);
+	*(int*) ((char*) d2_TutorialSampleBanks + 0xc) = sb_LoadLocalizedSampleBank((char*) "TUTORIAL_CHAPTER_3.sbf", 0x0);
 	return (TaskNode*) first;
 }

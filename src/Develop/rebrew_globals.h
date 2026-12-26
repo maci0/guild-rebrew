@@ -107,7 +107,7 @@ extern const float gm_CharacterStatScale; /* 0x100256A4 */
  * g_const_neg_1_0f spelling here had no row and no user. */
 extern double gm_InitialAttributeScale; /* 0x100256D0 */
 /* ADDRESS: SERVER 0x10025718 */
-extern int cm_GameSpeedTickMs[5];                /* 0x10025718 */
+extern const int cm_GameSpeedTickMs[5];          /* 0x10025718 */
 extern float g_const_42_0;                       /* 0x100257BC */
 extern float gv_WorkerStatSeedStep;              /* 0x100257C0 */
 extern double g_const_half;                      /* 0x100257D0 */

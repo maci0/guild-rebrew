@@ -5,9 +5,6 @@
 extern int d2_TutorialStateData[32];
 int* const d2_TutorialState = d2_TutorialStateData;
 
-int d2_CombatCommandFormId = -1;
-int d2_CombatTurnTimerGaugeId = -1;
-int d2_CombatSpecialActionBtnId = -1;
 int d2_ProgressBarTotalDuration = 1;
 int d2_StatusBannerStartTick = -1;
 int d2_SelectionPanelDirty = 1;
@@ -47,6 +44,9 @@ int d2_QuickChatFormId = -1;
 int d2_HistoryMessageBoxForm = -1;
 
 int d2_CompletedTutorialFlags[5] = {1, 1, 1, 1, 1};
+
+/* Temporary home for GOLDTL 0x00699368 (near spiel.c) pending final TU owner. */
+int cut_NextCutsceneId = 1;
 
 #ifndef REBREW_GOLD
 int d2_HudTopBarXOffsets[3] = {10, 124, 190};

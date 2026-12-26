@@ -15,23 +15,14 @@
 /* NOLINTEND(bugprone-macro-parentheses) */
 /* determinant of rows r, s, t and columns i, j, k */
 #define MINOR(r, s, t, i, j, k) det3x3(A(r, i), A(r, j), A(r, k), A(s, i), A(s, j), A(s, k), A(t, i), A(t, j), A(t, k))
-#endif
 
-#if defined(REBREW_GOLD)
 typedef struct {
 	float m[4][4];
 } INV_MATRIX;
 
-#endif
-
-#if defined(REBREW_GOLD)
 extern float g_5eb788;
 #endif
 extern float flt_0_0;
-
-#if !defined(REBREW_GOLD)
-void d3_BuildBasisMatrixFromDir(float* dir, float angle, float* mat);
-#endif
 
 /* Three rows of four: the forward and the right axis, then the up axis, whose three values
  * have their own names. d3_UpdateCannonAimMatrices reads each row as a vector. */
@@ -96,9 +87,7 @@ float d3_SignedPlanarAngle(float* a, float* b)
 	return acos(second[0] * first[0] + (second[2] * first[2] + second[1] * first[1])) - 6.2831855f;
 }
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 /* ADDRESS: GOLDTL 0x00451380 */
 /* ADDRESS: GOLDDETL 0x00446f60 */
 float d3_SignedPlanarAngle(float* vecA, float* vecB)
@@ -205,9 +194,7 @@ void d3_BuildBasisMatrixFromDir(int dirArg, int angleArg, float* mat)
 	mat[2] = mat[4] * mat[9] - mat[8] * mat[5];
 }
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 /* ADDRESS: GOLDTL 0x00451500 */
 /* ADDRESS: GOLDDETL 0x004470e0 */
 void d3_BuildBasisMatrixFromDir(float* dir, float angle, float* mat)

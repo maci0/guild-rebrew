@@ -14,6 +14,8 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/he_message_99.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
+#include "Develop/DieGildeAddOn/game/game_timestamp.h"
+#include "Develop/DieGildeAddOn/game/gold_client_globals.h"
 #include <stdio.h>
 /* clang-format on */
 
@@ -88,7 +90,6 @@ typedef struct Req {
 	int pad;
 } Req;
 
-extern pos14_7f4c00 gm_GameTime;
 int gm_StartFilteredEntitySearch(int a, int b, int c, int d, int id);
 int he_StartHandlungSearch(int, ...);
 int gm_CalcBuildingCost(char*, int);
@@ -96,9 +97,6 @@ int gm_SumQueryEntryValues(int, unsigned char);
 int ai_PrepareBuildSite(int, char*, int, int*, int*, int);
 int ai_StartKreditNehmen(int code, short* target, char* ent, char* out1, char* out2);
 
-#if defined(REBREW_GOLD)
-extern unsigned short gm_GameTimeHour;
-#endif
 void cm_SendLogAction(char* s);
 void cm_SendTraceEnd(char* s);
 void cm_RequestMoveCredits(int destination_entity_id, int source_entity_id, char slot_kind, int amount);

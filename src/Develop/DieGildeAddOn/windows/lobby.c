@@ -50,16 +50,6 @@ typedef char LB_PLAYER_RECORD_size_check[(sizeof(LB_PLAYER_RECORD) == 0x57) ? 1 
 #define WINDOW_SCROLL(id) (*(int*) &WINDOW(id).pad3c[0x21c])
 #endif
 
-/* The stored player setup; the wizard owns it. */
-#define d2_PlayerProfession (d2_MenuPlayerSetup[3])
-#define d2_PlayerCoatOfArms (*(int*) (d2_MenuPlayerSetup + 0x04))
-#define d2_PlayerGender (d2_MenuPlayerSetup[0x08])
-#define d2_PlayerFaith (d2_MenuPlayerSetup[0x09])
-#define d2_PlayerFirstName (d2_MenuPlayerSetup + 0x0a)
-#define d2_PlayerFamilyName (d2_MenuPlayerSetup + 0x2a)
-#define D2_RADIO_CONTROL(g)                                                                                            \
-	(((D2_RADIO_GROUP*) (d2_RadioGroups + 4))[(g)].ids[((D2_RADIO_GROUP*) (d2_RadioGroups + 4))[(g)].sel])
-
 extern char d2_MenuPlayerSetup[];
 extern char* tp_d2_HoveredControl;
 #ifdef REBREW_GOLD
@@ -677,11 +667,11 @@ int d2_RunPlayerEditorDialog(int msg, int param)
 	redraw = 1;
 	result = 0;
 	sel = 0;
-	GetPrivateProfileStringA("Network", "Name", "Vorname", d2_PlayerFirstName, 0x20, io_GameIniPath);
-	GetPrivateProfileStringA("Network", "Familienname", "Nachname", d2_PlayerFamilyName, 0x20, io_GameIniPath);
-	d2_PlayerCoatOfArms = GetPrivateProfileIntA("Network", "Wappen", 0, io_GameIniPath) + 0x59a;
-	d2_PlayerGender = GetPrivateProfileIntA("Network", "Geschlecht", 0, io_GameIniPath);
-	d2_PlayerFaith = GetPrivateProfileIntA("Network", "Glauben", 0, io_GameIniPath);
+	GetPrivateProfileStringA("Network", "Name", "Vorname", (d2_MenuPlayerSetup + 0x0a), 0x20, io_GameIniPath);
+	GetPrivateProfileStringA("Network", "Familienname", "Nachname", (d2_MenuPlayerSetup + 0x2a), 0x20, io_GameIniPath);
+	(*(int*) (d2_MenuPlayerSetup + 0x04)) = GetPrivateProfileIntA("Network", "Wappen", 0, io_GameIniPath) + 0x59a;
+	(d2_MenuPlayerSetup[0x08]) = GetPrivateProfileIntA("Network", "Geschlecht", 0, io_GameIniPath);
+	(d2_MenuPlayerSetup[0x09]) = GetPrivateProfileIntA("Network", "Glauben", 0, io_GameIniPath);
 	h = d2_LoadForm(0, 0, "Menu\\CHOOSEPLAYER");
 	d2_CenterDialogWindows(h);
 	txt_GetCitySelectInfo(d2_BrowserSelectedHost.info.player_name, text);
@@ -716,10 +706,10 @@ int d2_RunPlayerEditorDialog(int msg, int param)
 	}
 	d2_SetForm(h, 6);
 	elem6 = d2_GetWindowListItem(h, 6, io_AppendText((char*) 0x7e));
-	d2_SetElementValue(first, d2_PlayerFirstName);
-	d2_SetElementValue(second, d2_PlayerFamilyName);
+	d2_SetElementValue(first, (d2_MenuPlayerSetup + 0x0a));
+	d2_SetElementValue(second, (d2_MenuPlayerSetup + 0x2a));
 	for (i = 0; i < 8; i++) {
-		if (CONTROL(ids[i]).value_008 == d2_PlayerCoatOfArms) {
+		if (CONTROL(ids[i]).value_008 == (*(int*) (d2_MenuPlayerSetup + 0x04))) {
 			d2_SelectRadioGroup(group, i);
 			break;
 		}
@@ -727,9 +717,9 @@ int d2_RunPlayerEditorDialog(int msg, int param)
 	d2_SetBildArgument(first, 0xc);
 	d2_SetBildArgument(second, 0xc);
 	w8 = d2_CreateRadioGroup(2, sex0, sex1);
-	d2_SelectRadioGroup(w8, (*(int*) &d2_PlayerGender) & 0xff);
+	d2_SelectRadioGroup(w8, (*(int*) &(d2_MenuPlayerSetup[0x08])) & 0xff);
 	w24 = d2_CreateRadioGroup(2, faith0, faith1);
-	d2_SelectRadioGroup(w24, d2_PlayerFaith & 0xff);
+	d2_SelectRadioGroup(w24, (d2_MenuPlayerSetup[0x09]) & 0xff);
 	d2_ResetSelectionAndInput();
 	io_LastKeyScancode = 0;
 	for (i = 0; i < 8; i++) {
@@ -805,7 +795,7 @@ int d2_RunPlayerEditorDialog(int msg, int param)
 		if (sel == 0) {
 			if (io_LastKeyScancode == 0x1c) {
 				s = (char*) d2_GetControlValue(first);
-				strcpy(d2_PlayerFirstName, s);
+				strcpy((d2_MenuPlayerSetup + 0x0a), s);
 				sel = 1;
 				redraw = 1;
 				io_LastKeyScancode = 0;
@@ -814,7 +804,7 @@ int d2_RunPlayerEditorDialog(int msg, int param)
 		else if (sel == 1) {
 			if (io_LastKeyScancode == 0x1c) {
 				s = (char*) d2_GetControlValue(second);
-				strcpy(d2_PlayerFamilyName, s);
+				strcpy((d2_MenuPlayerSetup + 0x2a), s);
 				sel = 2;
 				redraw = 1;
 				io_LastKeyScancode = 0;
@@ -824,12 +814,12 @@ int d2_RunPlayerEditorDialog(int msg, int param)
 			d2_UpdateRadioGroup(w8);
 			if (d2_DialogButtonAction != -1) {
 				if (d2_CurrentElementId == sex0) {
-					d2_PlayerGender = 0;
+					(d2_MenuPlayerSetup[0x08]) = 0;
 					sel = 3;
 					redraw = 1;
 				}
 				else if (d2_CurrentElementId == sex1) {
-					d2_PlayerGender = 1;
+					(d2_MenuPlayerSetup[0x08]) = 1;
 					sel = 3;
 					redraw = 1;
 				}
@@ -839,12 +829,12 @@ int d2_RunPlayerEditorDialog(int msg, int param)
 			d2_UpdateRadioGroup(w24);
 			if (d2_DialogButtonAction != -1) {
 				if (d2_CurrentElementId == faith1) {
-					d2_PlayerFaith = 1;
+					(d2_MenuPlayerSetup[0x09]) = 1;
 					sel = 4;
 					redraw = 1;
 				}
 				else if (d2_CurrentElementId == faith0) {
-					d2_PlayerFaith = 0;
+					(d2_MenuPlayerSetup[0x09]) = 0;
 					sel = 4;
 					redraw = 1;
 				}
@@ -871,7 +861,10 @@ int d2_RunPlayerEditorDialog(int msg, int param)
 			d2_MenuPlayerSetup[0] = 0;
 			d2_MenuPlayerSetup[1] = 0;
 			d2_MenuPlayerSetup[2] = 0x12;
-			d2_PlayerCoatOfArms = CONTROL(D2_RADIO_CONTROL(group)).value_008;
+			(*(int*) (d2_MenuPlayerSetup + 0x04)) =
+				CONTROL((((D2_RADIO_GROUP*) (d2_RadioGroups + 4))[(group)]
+							 .ids[((D2_RADIO_GROUP*) (d2_RadioGroups + 4))[(group)].sel]))
+					.value_008;
 			/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
 			if (gm_SelectedMissionIndex != -1 && param != 0) {
 				result = 1;
@@ -886,13 +879,13 @@ int d2_RunPlayerEditorDialog(int msg, int param)
 			d2_ClearRadioGroup(w24);
 			d2_ClearRadioGroup(group);
 			d2_DestroyForm(h);
-			WritePrivateProfileStringA("Network", "Name", d2_PlayerFirstName, io_GameIniPath);
-			WritePrivateProfileStringA("Network", "Familienname", d2_PlayerFamilyName, io_GameIniPath);
-			itoa(d2_PlayerCoatOfArms - 0x59a, digit, 10);
+			WritePrivateProfileStringA("Network", "Name", (d2_MenuPlayerSetup + 0x0a), io_GameIniPath);
+			WritePrivateProfileStringA("Network", "Familienname", (d2_MenuPlayerSetup + 0x2a), io_GameIniPath);
+			itoa((*(int*) (d2_MenuPlayerSetup + 0x04)) - 0x59a, digit, 10);
 			WritePrivateProfileStringA("Network", "Wappen", digit, io_GameIniPath);
-			itoa((*(int*) &d2_PlayerGender) & 0xff, digit, 10);
+			itoa((*(int*) &(d2_MenuPlayerSetup[0x08])) & 0xff, digit, 10);
 			WritePrivateProfileStringA("Network", "Geschlecht", digit, io_GameIniPath);
-			itoa(d2_PlayerFaith & 0xff, digit, 10);
+			itoa((d2_MenuPlayerSetup[0x09]) & 0xff, digit, 10);
 			WritePrivateProfileStringA("Network", "Glauben", digit, io_GameIniPath);
 			return result;
 		}
@@ -953,7 +946,7 @@ int d2_ChooseProfession(int flags)
 		if (d2_DialogButtonAction != -1) {
 			for (i = 0; i < 11; i++) {
 				if (d2_CurrentElementId == btns[i]) {
-					d2_PlayerProfession = gm_GetRangeStatId(types[i], 1);
+					(d2_MenuPlayerSetup[3]) = gm_GetRangeStatId(types[i], 1);
 					d2_DialogCloseRequested = 1;
 					r = 1;
 					break;

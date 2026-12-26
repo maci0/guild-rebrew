@@ -11,16 +11,11 @@
 /* Flag of an object whose points stay in world space. */
 #define OBJECT_FLAGS_OFF 0x210
 #define OBJECT_WORLD_SPACE_FLAG 0x80
-#endif
-
-#if !defined(REBREW_GOLD)
+#define MORPH_SLOT ((MeshMorphSlot*) (mesh + 0x1c))
+#else
 /* Flag of an object whose points stay in world space. */
 #define OBJECT_FLAGS_OFF 0x214
 #define OBJECT_WORLD_SPACE_FLAG 0x20
-#endif
-
-#if defined(REBREW_GOLD)
-#define MORPH_SLOT ((MeshMorphSlot*) (mesh + 0x1c))
 #endif
 
 /* GOLD twin of GOLDTL d3_TransformDirection: the parent link sits at 0x1f8, not 0x1fc. */
@@ -142,6 +137,11 @@ typedef struct {
 	char pad_6c[0x10];
 } D3_BOUNDS_CHANNEL;
 
+#define MIN(a, b) ((a) < (b) ? (a) : (b))
+#define MAX(a, b) ((a) > (b) ? (a) : (b))
+
+float* __stdcall D3DXMatrixMultiply(float*, float*, float*);
+
 #if defined(REBREW_GOLD)
 /* The eight bounds corners follow the vertex_count vertices. */
 typedef struct {
@@ -154,9 +154,8 @@ typedef struct {
 	char animated;
 } D3_BOUNDS_MESH;
 
-#endif
-
-#if !defined(REBREW_GOLD)
+void d3_BuildViewMatrix(int source, char* view, int flags, float* out);
+#else
 typedef struct {
 	float m[4][4];
 } D3_MAT4X4;
@@ -183,23 +182,9 @@ typedef struct {
 	char animated;
 } D3_BOUNDS_NODE;
 
-#endif
-
-#if !defined(REBREW_GOLD)
 void d3_ComposeNodeMatrix(int, int, float*, float*);
-#endif
-float* __stdcall D3DXMatrixMultiply(float*, float*, float*);
-
-#if !defined(REBREW_GOLD)
 void d3_TransformDirection(D3_DIR_XFORM_NODE* node, float* in, float* out);
 void d3_TransformPoint(char* object, float* in, float* out);
-#endif
-
-#if defined(REBREW_GOLD)
-void d3_BuildViewMatrix(int source, char* view, int flags, float* out);
-#endif
-
-#if !defined(REBREW_GOLD)
 void d3_BuildViewMatrix(D3_OBJECT_VIEW_TL* node, char flag, float* mat, float* out);
 void d3_ComposeObserverMatrix(char* node, char* observer, int flag, D3_MAT4X4* out);
 int d3_ComputeNodeBoundsBox(int unused, int node, float* matrix);
@@ -228,9 +213,7 @@ void d3_TransformDirection(D3_XFORM_NODE* n, float* in, float* out)
 	}
 }
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 /* ADDRESS: GOLDTL 0x00455140 */
 /* ADDRESS: GOLDDETL 0x0044a9f0 */
 void d3_TransformDirection(D3_DIR_XFORM_NODE* node, float* in, float* out)
@@ -256,40 +239,32 @@ void d3_TransformDirection(D3_DIR_XFORM_NODE* node, float* in, float* out)
 #endif
 
 #if defined(REBREW_GOLD)
-#define d3_BuildViewMatrix ((void (*)(void*, char*, int, void*)) d3_BuildViewMatrix)
-#define d3_MatrixToEulerAngles ((void (*)(void*, int)) d3_MatrixToEulerAngles)
 /* ADDRESS: GOLD 0x00458900 */
 /* ADDRESS: GOLDDE 0x00458910 */
 void d3_GetObjectEulerRotation(void* obj, int out_angles)
 {
 	char view_matrix[0x40];
 
-	d3_BuildViewMatrix(obj, (*(unsigned char*) ((char*) obj + 0x210) & 0x80) ? 0 : d3_ActiveCamera, 1, view_matrix);
-	d3_MatrixToEulerAngles(view_matrix, out_angles);
+	((
+		void (*)(void*, char*, int, void*)
+	) d3_BuildViewMatrix)(obj, (*(unsigned char*) ((char*) obj + 0x210) & 0x80) ? 0 : d3_ActiveCamera, 1, view_matrix);
+	((void (*)(void*, int)) d3_MatrixToEulerAngles)(view_matrix, out_angles);
 }
-#undef d3_MatrixToEulerAngles
-#undef d3_BuildViewMatrix
 
-#endif
-
-#if !defined(REBREW_GOLD)
-#define d3_ComposeObserverMatrix ((void (*)(void*, char*, int, void*)) d3_ComposeObserverMatrix)
-#define d3_MatrixToEulerAngles ((void (*)(void*, int)) d3_MatrixToEulerAngles)
+#else
 /* ADDRESS: GOLDDETL 0x0044aaf0 */
 void d3_GetObjectEulerRotation(void* obj, int out_angles)
 {
 	char view_matrix[0x40];
 
-	d3_ComposeObserverMatrix(
+	((void (*)(void*, char*, int, void*)) d3_ComposeObserverMatrix)(
 		obj,
 		(*(unsigned char*) ((char*) obj + 0x214) & 0x20) ? 0 : d3_ActiveCamera,
 		1,
 		view_matrix
 	);
-	d3_MatrixToEulerAngles(view_matrix, out_angles);
+	((void (*)(void*, int)) d3_MatrixToEulerAngles)(view_matrix, out_angles);
 }
-#undef d3_MatrixToEulerAngles
-#undef d3_ComposeObserverMatrix
 
 #endif
 
@@ -310,9 +285,7 @@ void d3_TransformDirectionToView(char* o, char* ref, Vec3* v, Vec3* out)
 	}
 }
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 /* ADDRESS: GOLDDETL 0x0044ab30 */
 void d3_TransformDirectionToRef(char* node, char* ref, Vec3* dir, Vec3* out)
 {
@@ -364,9 +337,7 @@ void d3_TransformPoint(D3_OBJECT_VIEW_GOLD* obj, const float* in, float* out)
 	}
 }
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 /* ADDRESS: GOLDTL 0x00455350 */
 /* ADDRESS: GOLDDETL 0x0044ac00 */
 void d3_TransformPoint(char* object, float* in, float* out)
@@ -511,7 +482,6 @@ void d3_TransformWorldPointToRef(char* node, D3_OBJECT_VIEW_TL* ref, float* poin
 #endif
 
 #if defined(REBREW_GOLD)
-#define d3_ComposeNodeMatrix ((void (*)(int, int, float*, float*)) d3_ComposeNodeMatrix)
 /* ADDRESS: GOLD 0x00458d90 */
 /* ADDRESS: GOLDDE 0x00458da0 */
 void d3_BuildViewMatrix(int source, char* view, int flags, float* out)
@@ -521,7 +491,7 @@ void d3_BuildViewMatrix(int source, char* view, int flags, float* out)
 
 	d3_SetIdentityMatrix4x4(identity);
 	if (view != 0) {
-		d3_ComposeNodeMatrix(source, flags, identity, transform);
+		((void (*)(int, int, float*, float*)) d3_ComposeNodeMatrix)(source, flags, identity, transform);
 		transform[12] -= *(float*) (view + 0x4c);
 		transform[13] -= *(float*) (view + 0x50);
 		transform[14] -= *(float*) (view + 0x54);
@@ -531,14 +501,10 @@ void d3_BuildViewMatrix(int source, char* view, int flags, float* out)
 		d3_MultiplyAffineMatrices(transform, (float*) (view + 0x18c), out);
 	}
 	else {
-		d3_ComposeNodeMatrix(source, flags, identity, out);
+		((void (*)(int, int, float*, float*)) d3_ComposeNodeMatrix)(source, flags, identity, out);
 	}
 }
-#undef d3_ComposeNodeMatrix
-
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 /* ADDRESS: GOLDTL 0x00455700 */
 /* ADDRESS: GOLDDETL 0x0044aec0 */
 void d3_BuildViewMatrix(D3_OBJECT_VIEW_TL* node, char flag, float* mat, float* out)
@@ -1057,8 +1023,6 @@ void d3_TransformMorphNormalsToView(char* object, char* mesh, char* morph_frame)
 	}
 }
 
-#define MIN(a, b) ((a) < (b) ? (a) : (b))
-#define MAX(a, b) ((a) > (b) ? (a) : (b))
 /* Transforms the eight bounds corners of the mesh and returns the first. */
 /* ADDRESS: GOLD 0x00459aa0 */
 /* ADDRESS: GOLDDE 0x00459ab0 */
@@ -1154,12 +1118,8 @@ D3_BOUNDS_VERTEX* d3_ComputeNodeBoundsBox(char* object, D3_BOUNDS_MESH* n, float
 	}
 	return n->vertices + n->vertex_count;
 }
-#undef MAX
-#undef MIN
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 /* ADDRESS: GOLDTL 0x004557c0 */
 /* ADDRESS: GOLDDETL 0x0044af80 */
 void d3_ComposeObserverMatrix(char* node, char* observer, int flag, D3_MAT4X4* out)
@@ -1185,8 +1145,6 @@ void d3_ComposeObserverMatrix(char* node, char* observer, int flag, D3_MAT4X4* o
 	}
 }
 
-#define MIN(a, b) ((a) < (b) ? (a) : (b))
-#define MAX(a, b) ((a) > (b) ? (a) : (b))
 /* ADDRESS: GOLDTL 0x00455910 */
 /* ADDRESS: GOLDDETL 0x0044b0d0 */
 int d3_ComputeNodeBoundsBox(int unused, int node, float* matrix)
@@ -1271,7 +1229,5 @@ int d3_ComputeNodeBoundsBox(int unused, int node, float* matrix)
 	}
 	return node;
 }
-#undef MAX
-#undef MIN
 
 #endif

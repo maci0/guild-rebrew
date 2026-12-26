@@ -10,14 +10,11 @@
 
 #if defined(REBREW_GOLD)
 #define READ_DWORD vfs_ReadDword
-#endif
-
-#if !defined(REBREW_GOLD)
+#define vfs_ReadDwordTL vfs_ReadDword
+#else
 #define READ_DWORD vfs_ReadDwordTL
 #endif
 #define ANIM_STR_RB "rb"
-
-#if defined(REBREW_GOLDDETL)
 #define ANIM_RECORD_ALLOC_TAG "d3_io_b:d3_LoadBinaryAnimation(tp_veranimstream)"
 #define ANIM_FRAME_TABLE_ALLOC_TAG "d3_io_b:d3_LoadBinaryAnimation(tp_veranimstream->framedata)"
 #define ANIM_VERTEX_COUNT_ERROR "Inconsistent number of vertices in d3_LoadBinaryAnimStream()"
@@ -26,18 +23,6 @@
 #define ANIM_UV_END_TOKEN_ERROR "Expected EXP_DONE in d3_LoadBinaryAnimStream(): ReadUVFaces"
 #define ANIM_CHUNK_END_TOKEN_ERROR "Expected EXP_EOCHUNK in d3_LoadBinaryAnimStream(): EndOfFrameLoop"
 #define ANIM_PACKED_VERTICES_ALLOC_TAG "d3_io_b:d3_LoadBinaryAnimation(tp_veranimstream->framedata->wpoints)"
-#endif
-
-#if !defined(REBREW_GOLDDETL)
-#define ANIM_RECORD_ALLOC_TAG ("d3_io_b:d3_LoadBinaryAnimation(tp_veranimstream)")
-#define ANIM_FRAME_TABLE_ALLOC_TAG ("d3_io_b:d3_LoadBinaryAnimation(tp_veranimstream->framedata)")
-#define ANIM_VERTEX_COUNT_ERROR ("Inconsistent number of vertices in d3_LoadBinaryAnimStream()")
-#define ANIM_VERTEX_DELTAS_ALLOC_TAG ("d3_io_b:d3_LoadBinaryAnimation(tp_veranimstream->framedata->points)")
-#define ANIM_VERTEX_END_TOKEN_ERROR ("Expected EXP_DONE in d3_LoadBinaryAnimStream(): ReadVertices")
-#define ANIM_UV_END_TOKEN_ERROR ("Expected EXP_DONE in d3_LoadBinaryAnimStream(): ReadUVFaces")
-#define ANIM_CHUNK_END_TOKEN_ERROR ("Expected EXP_EOCHUNK in d3_LoadBinaryAnimStream(): EndOfFrameLoop")
-#define ANIM_PACKED_VERTICES_ALLOC_TAG ("d3_io_b:d3_LoadBinaryAnimation(tp_veranimstream->framedata->wpoints)")
-#endif
 #define ANIM_FRAMES(anim) (*(ANIM_STREAM_FRAME**) &(anim)->frame_data)
 #define ANIM_MIN(a, b) ((a) > (b) ? (b) : (a))
 #define ANIM_MAX(a, b) ((b) > (a) ? (b) : (a))
@@ -274,13 +259,7 @@ void d3_FinalizeBinMeshSection(int unused, D3_BIN_MESH_BUILD_CTX* ctx);
 #endif
 void d3_ReadBinPointBufferHeader(void* stream, D3_BIN_POINT_BUF* r);
 
-#if defined(REBREW_GOLD)
 void d3_AllocBgiPolyBuffer(void* stream, char* object);
-#endif
-
-#if !defined(REBREW_GOLD)
-void d3_AllocBgiPolyBuffer(void* a, char* s);
-#endif
 void d3_ReadMeshVertices(void* r, char* o);
 void vfs_SkipCString(void* inputStream);
 void d3_SkipBinObjectInt(void* stream, void* unused);
@@ -693,18 +672,6 @@ int d3_ReadMatUvwRotate(int stream, int* material_context)
 	return vfs_ReadDword(stream, ((char*) material_context[4] + material_context[2] * 0xe0 + 0xdc));
 }
 
-#if defined(REBREW_GOLD)
-#define vfs_ReadDwordTL vfs_ReadDword
-#endif
-#if defined(REBREW_GOLD)
-#define vfs_ReadDword ((void (*)(void*, void*)) vfs_ReadDword)
-#endif
-#if !defined(REBREW_GOLD)
-#define vfs_ReadDwordTL ((void (*)(void*, void*)) vfs_ReadDwordTL)
-#endif
-#if defined(REBREW_GOLD)
-#define vfs_ReadDword ((void (*)(void*, void*)) vfs_ReadDword)
-#endif
 /* ADDRESS: GOLDTL 0x0044dcf0 */
 /* ADDRESS: GOLDDETL 0x00443a30 */
 /* ADDRESS: GOLDDE 0x0044f420 */
@@ -720,22 +687,7 @@ void d3_ReadNumMaterials(void* p, char* obj)
 		*(void**) (obj + 0x10) = m_alloc(count * 224, "d3_io_b:BGIMaterialBuffer");
 	}
 }
-#if defined(REBREW_GOLD)
-#undef vfs_ReadDword
-#endif
-#if !defined(REBREW_GOLD)
-#undef vfs_ReadDwordTL
-#endif
-#if defined(REBREW_GOLD)
-#undef vfs_ReadDword
-#endif
-#if defined(REBREW_GOLD)
-#undef vfs_ReadDwordTL
-#endif
 
-#if defined(REBREW_GOLD)
-#define vfs_ReadDwordTL vfs_ReadDword
-#endif
 /* ADDRESS: GOLDDETL 0x00443a80 */
 /* ADDRESS: GOLDDE 0x0044f470 */
 void d3_ReadFaceIndices(void* stream, char* ctx)
@@ -749,9 +701,6 @@ void d3_ReadFaceIndices(void* stream, char* ctx)
 	vfs_ReadDwordTL(stream, &t);
 	(*(D3_MESH_FACE_RECORD**) (ctx + 0x20))[*(int*) (ctx + 0x18)].vertexIndices[2] = *(int*) (ctx + 0x2c) + t;
 }
-#if defined(REBREW_GOLD)
-#undef vfs_ReadDwordTL
-#endif
 
 /* ADDRESS: GOLDDETL 0x00443b10 */
 /* ADDRESS: GOLDDE 0x0044f500 */
@@ -783,9 +732,6 @@ void d3_SkipVector3(void* r)
 	}
 }
 
-#if defined(REBREW_GOLD)
-#define vfs_ReadDwordTL vfs_ReadDword
-#endif
 /* ADDRESS: GOLD 0x0044f540 */
 /* ADDRESS: GOLDTL 0x0044de70 */
 /* ADDRESS: GOLDDETL 0x00443bb0 */
@@ -809,9 +755,6 @@ void d3_ReadFaceMaterialId(void* stream, D3_MESH_STREAM_CTX* c)
 	((D3_FACE_MAT_REC*) c->recs)[c->n].f28 = materialIdByte;
 	c->n++;
 }
-#if defined(REBREW_GOLD)
-#undef vfs_ReadDwordTL
-#endif
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0044f5f0 */
@@ -855,9 +798,6 @@ void d3_ReadMeshTimeIndex(void* stream, char* out)
 }
 
 #endif
-#if defined(REBREW_GOLD)
-#define vfs_ReadDwordTL vfs_ReadDword
-#endif
 /* ADDRESS: GOLDTL 0x0044df60 */
 /* ADDRESS: GOLDDETL 0x00443c70 */
 /* ADDRESS: GOLDDE 0x0044f660 */
@@ -875,9 +815,6 @@ void d3_ReadBinPointBufferHeader(void* stream, D3_BIN_POINT_BUF* r)
 	r->f2c = 0;
 	r->f30 = m_alloc(0x60000, "d3_io_b:BGIPointBuffer");
 }
-#if defined(REBREW_GOLD)
-#undef vfs_ReadDwordTL
-#endif
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0044f680 */
@@ -939,9 +876,6 @@ void vfs_SkipCString(void* inputStream)
 	vfs_ReadCString(inputStream, buf);
 }
 
-#if defined(REBREW_GOLD)
-#define vfs_ReadDwordTL vfs_ReadDword
-#endif
 /* ADDRESS: GOLD 0x0044f760 */
 /* ADDRESS: GOLDTL 0x0044e090 */
 /* ADDRESS: GOLDDETL 0x00443da0 */
@@ -950,9 +884,6 @@ void d3_SkipBinObjectInt(void* stream, void* unused)
 {
 	vfs_ReadDwordTL(stream, &stream);
 }
-#if defined(REBREW_GOLD)
-#undef vfs_ReadDwordTL
-#endif
 
 /* ADDRESS: GOLD 0x0044f770 */
 /* ADDRESS: GOLDTL 0x0044e0a0 */
@@ -1005,11 +936,7 @@ void d3_ReadBinBones(void* stream, char* obj)
 	int i;
 
 	n = 0;
-#if defined(REBREW_GOLD)
-	vfs_ReadDword(stream, &n);
-#else
-	vfs_ReadDwordTL(stream, &n);
-#endif
+	READ_DWORD(stream, &n);
 	*(int*) (obj + 0x34) = n;
 	for (i = 0; i < n; i++) {
 		vfs_ReadByte(stream, &c);
@@ -1038,9 +965,6 @@ void d3_LoadFlInfoChunks(void* magic, int info)
 	}
 }
 
-#if defined(REBREW_GOLD)
-#define vfs_ReadDwordTL vfs_ReadDword
-#endif
 /* ADDRESS: GOLDTL 0x0044e1e0 */
 /* ADDRESS: GOLD 0x0044f8b0 */
 /* ADDRESS: GOLDDETL 0x00443ed0 */
@@ -1385,6 +1309,3 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char loop)
 	}
 	return (char*) animation;
 }
-#if defined(REBREW_GOLD)
-#undef vfs_ReadDwordTL
-#endif

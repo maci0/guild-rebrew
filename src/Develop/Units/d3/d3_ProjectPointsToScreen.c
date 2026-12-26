@@ -1,11 +1,9 @@
+#include "Develop/Units/d3/d3_object.h"
+
 extern float d3_ReflectionPlaneNormalX;
 extern float d3_ReflectionPlaneNormalZ;
 extern float d3_ReflectionPlaneNormalY;
 extern float d3_ReflectionPlaneOffset;
-extern float d3_ProjectionDist;
-extern float d3_ViewportCenterX;
-extern float d3_ProjectionScaleY;
-extern float d3_ViewportCenterY;
 /* ADDRESS: GOLD 0x00454eb0 */
 /* ADDRESS: GOLDDE 0x00454ec0 */
 void d3_ProjectPointsToScreen(float* points, int count)

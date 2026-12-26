@@ -8,21 +8,6 @@
 #include "Develop/Units/d3/client_scene_loader.h"
 /* clang-format on */
 
-#ifdef REBREW_GOLD
-/* Model of the first draw part and the flag of an active object. */
-#define DRAW_DATA_MODEL_OFF 0x104
-#define OBJECT_ACTIVE_OFF 0x213
-#define OBJECT_ACTIVE_FLAG 4
-#define d3_HAS_CAMERA_TRANSFORM(e) ((e)[0x212] & 0x80)
-#else
-#define DRAW_DATA_MODEL_OFF 0x40c
-#define OBJECT_ACTIVE_OFF 0x217
-#define OBJECT_ACTIVE_FLAG 1
-#define d3_HAS_CAMERA_TRANSFORM(e) (*(unsigned char*) ((e) + 0x216) & 0x20)
-#endif
-#define MIN(a, b) ((a) < (b) ? (a) : (b))
-#define MAX(a, b) ((a) > (b) ? (a) : (b))
-
 typedef struct Link {
 	char* e;
 	struct Link* next;
@@ -108,7 +93,11 @@ char d3_CollectActiveMeshObjects(char* e, char* ctx)
 	Link* n;
 
 	d = *(char**) (e + 0x1ec);
-	if (d != 0 && *(int*) (d + DRAW_DATA_MODEL_OFF) != 0 && (e[OBJECT_ACTIVE_OFF] & OBJECT_ACTIVE_FLAG) != 0) {
+#ifdef REBREW_GOLD
+	if (d != 0 && *(int*) (d + 0x104) != 0 && (e[0x213] & 4) != 0) {
+#else
+	if (d != 0 && *(int*) (d + 0x40c) != 0 && (e[0x217] & 1) != 0) {
+#endif
 		(((D3_QUADTREE_RECORD*) ctx)->object_count)++;
 		n = m_PoolAlloc(&d3_QuadtreeLinkPool, 8, 0x80);
 		n->e = e;
@@ -157,7 +146,11 @@ char d3_ComputeObjectBounds(char* e, float* lo, float* hi)
 	int i;
 	int h;
 
-	if (!d3_HAS_CAMERA_TRANSFORM(e)) {
+#ifdef REBREW_GOLD
+	if (!((e)[0x212] & 0x80)) {
+#else
+	if (!(*(unsigned char*) ((e) + 0x216) & 0x20)) {
+#endif
 		d3_UpdateObjectCameraTransform(e, *(char**) &d3_ActiveCamera, 0);
 	}
 	h = *(int*) (e + 0x1ec);
@@ -170,12 +163,12 @@ char d3_ComputeObjectBounds(char* e, float* lo, float* hi)
 		hi[1] = -1.0e10f;
 		hi[2] = -1.0e10f;
 		for (i = 8; i != 0; i--) {
-			*lo = MIN(*lo, q[0]);
-			lo[1] = MIN(lo[1], q[1]);
-			lo[2] = MIN(lo[2], q[2]);
-			*hi = MAX(*hi, q[0]);
-			hi[1] = MAX(hi[1], q[1]);
-			hi[2] = MAX(hi[2], q[2]);
+			*lo = ((*lo) < (q[0]) ? (*lo) : (q[0]));
+			lo[1] = ((lo[1]) < (q[1]) ? (lo[1]) : (q[1]));
+			lo[2] = ((lo[2]) < (q[2]) ? (lo[2]) : (q[2]));
+			*hi = ((*hi) > (q[0]) ? (*hi) : (q[0]));
+			hi[1] = ((hi[1]) > (q[1]) ? (hi[1]) : (q[1]));
+			hi[2] = ((hi[2]) > (q[2]) ? (hi[2]) : (q[2]));
 			q += 20;
 		}
 		*(float*) (*(int*) (e + 0x1ec) + 0x90) = *lo;

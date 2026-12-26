@@ -17,16 +17,6 @@
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 /* clang-format on */
 
-#define CLEARED_BLOCK ((int) d2_InteractionScratchTable)
-#define D2_FORM_WIN0(w) (*(int*) ((char*) d2_FormPageWindows + (w) * D2_FORM_SIZE))
-#define IS_CLAY(id) (((id) == 0x225 || (id) == 0x226 || (id) == 0x227) ? 1 : 0)
-#define IS_GEM(id) (((id) == 0x293 || (id) == 0x294 || (id) == 0x295) ? 1 : 0)
-#define IS_CLAY_OR_GEM(id)                                                                                             \
-	(((id) == 0x225 || (id) == 0x226 || (id) == 0x227 || (id) == 0x293 || (id) == 0x294 || (id) == 0x295) ? 1 : 0)
-#define IS_WOOD(id) (((id) == 0x1c1 || (id) == 0x1c2 || (id) == 0x1c3) ? 1 : 0)
-#define IS_HERB(id) ((id) == 0x1c7 || (id) == 0x1c4 || (id) == 0x1c5 || (id) == 0x1c6 || (id) == 0x2af || (id) == 0x2b0)
-#define D2_FORM_STRIDE D2_FORM_SIZE
-
 #if defined(REBREW_GOLD)
 #define TOOLTIP_MOUSE_X g_f8a674
 #define TOOLTIP_MOUSE_Y g_f8a676
@@ -120,15 +110,9 @@ char d2_InteractionScratchTable[16384];
 /* ADDRESS: GOLDDE 0x00587de0 */
 void main_ClearStartupBuffer(void)
 {
-	memset((void*) CLEARED_BLOCK, 0, 0x4000);
+	memset((void*) d2_InteractionScratchTable, 0, 0x4000);
 }
 
-#if defined(REBREW_GOLD)
-#define d2_ShowPersonTooltip d2_CreatePersonTooltip
-#else
-#define sv_HoveredObjekt (*(unsigned short**) &sv_HoveredObjekt)
-#define lpObjekteINST (*(unsigned char**) &lpObjekteINST)
-#endif
 /* ADDRESS: GOLDTL 0x00590670 */
 /* ADDRESS: GOLDDETL 0x00576320 */
 /* ADDRESS: GOLDDE 0x00587e00 */
@@ -158,7 +142,11 @@ void d2_UpdateSceneTooltip(void)
 	}
 	if (((int) d2_HoveredSceneObject) != 0 && d2_TooltipHoveredObject != ((int) d2_HoveredSceneObject) &&
 		io_MiddleButtonHeld != 0) {
+#if defined(REBREW_GOLD)
 		object_id = sv_HoveredObjekt != 0 ? *sv_HoveredObjekt : 0;
+#else
+		object_id = (*(unsigned short**) &sv_HoveredObjekt) != 0 ? *(*(unsigned short**) &sv_HoveredObjekt) : 0;
+#endif
 		if (object_id == 0) {
 			contact_id = ((int) d2_HoveredSceneObject);
 		}
@@ -191,8 +179,13 @@ void d2_UpdateSceneTooltip(void)
 				building_id = ((int) q - (int) lpGebaeudePROT) / 0x24d;
 			}
 			else if (
+#if defined(REBREW_GOLD)
 				(unsigned int) q >= (unsigned int) lpObjekteINST &&
 				(unsigned int) q < (unsigned int) lpObjekteINST + 0x14f218
+#else
+				(unsigned int) q >= (unsigned int) (*(unsigned char**) &lpObjekteINST) &&
+				(unsigned int) q < (unsigned int) (*(unsigned char**) &lpObjekteINST) + 0x14f218
+#endif
 			) {
 				object_id = *q;
 				if (object_id >= 0x2dc) {
@@ -236,7 +229,11 @@ void d2_UpdateSceneTooltip(void)
 			d2_SceneTooltipFormId = d2_ShowContactTooltip((char*) contact_id);
 		}
 		else if (p != 0) {
+#if defined(REBREW_GOLD)
+			d2_SceneTooltipFormId = d2_CreatePersonTooltip((ENTITY_SLOT*) p);
+#else
 			d2_SceneTooltipFormId = d2_ShowPersonTooltip((ENTITY_SLOT*) p);
+#endif
 		}
 		if (d2_SceneTooltipFormId != -1) {
 			d2_SceneTooltipEntityId = d2_HoverLatchedFlag;
@@ -261,12 +258,6 @@ void d2_UpdateSceneTooltip(void)
 		d2_SceneTooltipVisible = 0;
 	}
 }
-#if defined(REBREW_GOLD)
-#undef d2_ShowPersonTooltip
-#else
-#undef lpObjekteINST
-#undef sv_HoveredObjekt
-#endif
 
 /* ADDRESS: GOLDDETL 0x00576680 */
 /* ADDRESS: GOLDDE 0x00588160 */
@@ -334,7 +325,7 @@ int d2_ShowObjectTooltip(int itemId)
 		win = d2_LoadForm(0, 0, "ToolTip\\ToolTip_Objekte_Handelsgut");
 	}
 	d2_CenterDialogWindows(win);
-	w = &((D2_WIN*) d2_Windows)[D2_FORM_WIN0(win)];
+	w = &((D2_WIN*) d2_Windows)[*(int*) ((char*) d2_FormPageWindows + win * D2_FORM_SIZE)];
 	if (w->left + w->width > d2_ViewportWidth - 16) {
 		d2_PositionControl(d2_ViewportWidth - w->width - 16, w->top, w->slot);
 	}
@@ -409,19 +400,22 @@ int d2_ShowObjectTooltip(int itemId)
 	}
 	slot = 0;
 	if (def[0] == 0x17 || def[0] == 0x25) {
-		if (IS_CLAY_OR_GEM(itemId)) {
-			if (IS_CLAY(itemId)) {
+		if (((itemId == 0x225 || itemId == 0x226 || itemId == 0x227 || itemId == 0x293 || itemId == 0x294 ||
+			  itemId == 0x295)
+				 ? 1
+				 : 0)) {
+			if (((itemId == 0x225 || itemId == 0x226 || itemId == 0x227) ? 1 : 0)) {
 				arr[slot++] = 0x48;
 				arr[slot++] = 0x49;
 				arr[slot++] = 0x4a;
 			}
-			else if (IS_GEM(itemId)) {
+			else if (((itemId == 0x293 || itemId == 0x294 || itemId == 0x295) ? 1 : 0)) {
 				arr[slot++] = 0x4e;
 				arr[slot++] = 0x4f;
 				arr[slot++] = 0x50;
 			}
 		}
-		else if (IS_WOOD(itemId)) {
+		else if (((itemId == 0x1c1 || itemId == 0x1c2 || itemId == 0x1c3) ? 1 : 0)) {
 			arr[slot++] = 0x18;
 			arr[slot++] = 0x19;
 		}
@@ -482,7 +476,7 @@ int d2_OpenObjektUpgradeTooltip(int id)
 	}
 	dlg = d2_LoadForm(0, 0, "ToolTip\\ToolTip_Objekte_Upgrades");
 	d2_CenterDialogWindows(dlg);
-	p = &((D2_WIN*) d2_Windows)[*(int*) (((char*) d2_Forms) + dlg * D2_FORM_STRIDE + 4)];
+	p = &((D2_WIN*) d2_Windows)[*(int*) (((char*) d2_Forms) + dlg * D2_FORM_SIZE + 4)];
 	if (p->left + p->width > d2_ViewportWidth - 16) {
 		d2_PositionControl(d2_ViewportWidth - p->width - 16, p->top, p->slot);
 	}

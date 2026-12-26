@@ -5,14 +5,6 @@
 #include <windows.h>
 /* clang-format on */
 
-#if defined(REBREW_GOLD)
-#define stream_write vfs_WriteInt
-#endif
-
-#if !defined(REBREW_GOLD)
-#define stream_write vfs_WriteInt32
-#endif
-
 typedef struct VFS_FILE VFS_FILE;
 
 typedef struct VFS_DIR VFS_DIR;
@@ -31,7 +23,6 @@ typedef struct {
 	unsigned int biClrImportant;
 } BmpInfoHeader;
 
-extern char vfs_ConfigLineBuffer[];
 VFS_FILE* vfs_LookupPath(char*, VFS_DIR*, VFS_DIR**);
 char* vfs_fgets(char* buf, int size, void* f);
 int vfs_ReadData(char* buf, int size, int count, char* stream);

@@ -218,6 +218,15 @@ HEAD_SET gm_FemaleHeadSets[95] = {
 	{94, "schneiderin3_FRAU", {255, 255, 255, 255}},   {0, "minerin_FRAU", {255, 255, 255, 255}},
 };
 
+/* Unreferenced patrician head set tables present in all 4 client originals. */
+HEAD_SET gm_PatricianMaleHeadSets[40] = {
+	{0, "patrizier_MANN2", {255, 255, 255, 255}},
+};
+
+HEAD_SET gm_PatricianFemaleHeadSets[40] = {
+	{0, "patrizierin_FRAU", {255, 255, 255, 255}},
+};
+
 /* Keep the byte modifiers readable while initializing the three-word ABI view. */
 #define STAT_RECORD(a, b, c, d, e, f)                                                                                  \
 	{                                                                                                                  \

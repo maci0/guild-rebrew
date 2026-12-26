@@ -69,7 +69,6 @@ extern unsigned short* lpObjekteINST;
 extern char* lpObjektePROT;
 extern int d2_BuildingUiRefreshNeeded;
 extern int gm_AllEntitiesControllable;
-extern int gm_DynastySequenceCounter;
 extern unsigned short gm_GameTimeHour;
 extern const float gm_InitialTraitRanges[17][28];
 extern unsigned char gm_QueryFilterFlag1;
@@ -116,10 +115,8 @@ HE_ACTION_RECORD* he_fn_Handlung(void);
 void hp_AddProdSetting(char* building);
 void hp_RemoveProdEntry(int building_key);
 void io_FormatTextBuffer(char*, int, ...);
-#endif
 
 /* The servers link these constants by name; the clients hold them as literals. */
-#if !defined(REBREW_SERVER)
 #define g_const_42_0 42.0f
 #define g_const_neg_1_0 (-1.0f)
 #define gm_ItemPricePercentToRatio 0.01f
@@ -146,7 +143,6 @@ unsigned short gm_RandomMod(unsigned short n);
 #endif
 int gm_RemoveObjectByType(int a, int b);
 char* gm_SearchStruct(void);
-#define SPIEL_EARLY_STAT_DECLARATIONS /* Preserve the original VC6 declaration order. */
 #if defined(REBREW_SERVER)
 unsigned short* gm_QueryEntities(int container_id, int arg_count, int first_arg, ...);
 #else
@@ -309,6 +305,21 @@ void gm_AddTime(GAME_TIMESTAMP* clock, int hours_to_add, int minutes_to_add, int
 	}
 
 	clock->hour = hour_total;
+}
+
+/* Stores the target, type, and field values of the
+ * entity query for later use by the query
+ * dispatcher. */
+
+/* ADDRESS: GOLDTL 0x00500c50 */
+/* ADDRESS: GOLD 0x004fe1e0 */
+/* ADDRESS: GOLDDETL 0x004ec3c0 */
+/* ADDRESS: GOLDDE 0x004fe1e0 */
+void sim_SetSyncParams(int target, unsigned char type_id, unsigned int field_6, unsigned int field_10)
+{
+	*(unsigned int*) (target + 10) = field_10 & 0xff;
+	*(unsigned short*) (target + 4) = (unsigned short) type_id;
+	*(unsigned int*) (target + 6) = field_6 & 0xff;
 }
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
@@ -1344,7 +1355,9 @@ int gm_InitGameData(char* dir)
 	gm_KillAllSpieler();
 	row = 0;
 	do {
+#if !defined(REBREW_GOLD)
 		BUILDING_PROTOTYPE* proto;
+#endif
 
 		count = 0;
 		left = 0x40;
@@ -1361,15 +1374,18 @@ int gm_InitGameData(char* dir)
 			slot++;
 			left--;
 		} while (left != 0);
+#if defined(REBREW_GOLD)
+		/* GOLD/GOLDDE need the esi/edi flip (625B) after sim_SetSyncParams moved here. */
+		((BUILDING_PROTOTYPE*) lpGebaeudePROT)[row].count_021 += count;
+#else
 		proto = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[row];
 		proto->count_021 += count;
+#endif
 		row++;
 	} while (row < 0x58);
 	srv_SeedRandomWithTime();
 	return 0;
 }
-#endif
-#if !defined(REBREW_SERVER)
 /* The registers of gm_InitGameData depend on the number of names declared above it: new declarations go here. */
 #include "Develop/DieGildeAddOn/game/event_deal.h"
 #include "Develop/DieGildeAddOn/game/game_law.h"
@@ -1506,8 +1522,7 @@ int gm_IsRawItem(int i)
 	}
 	return 0;
 }
-#endif                     /* !REBREW_SERVER */
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
+#else
 int gm_IsRawItem(int item)
 {
 	char kind;
@@ -1652,8 +1667,6 @@ void gm_UpdateAllTownSeasonPrices(void)
 	}
 }
 
-#define TOWN_GOODS_DEST_BASE ((int) gm_MarketStockTable + 0x30)
-#define TOWN_GOODS_TEMPLATE_BASE ((int) gm_ProducerInitDataTable + 0x30)
 /* ADDRESS: GOLD 0x004feb60 */
 /* ADDRESS: GOLDTL 0x005016f0 */
 /* ADDRESS: GOLDDETL 0x004ecd30 */
@@ -1666,11 +1679,11 @@ void gm_InitTownGoodsTable(int which)
 	int i;
 
 	i = 0;
-	dst = (char*) TOWN_GOODS_DEST_BASE + which * 0x2a90;
+	dst = (char*) ((int) gm_MarketStockTable + 0x30) + which * 0x2a90;
 	do {
 		def = ((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[*(unsigned short*) (dst - 0x30)]);
-		*(int*) (dst - 0x24) = *(int*) (TOWN_GOODS_TEMPLATE_BASE - 0x24 + i * 0x80);
-		*(int*) dst = *(int*) (TOWN_GOODS_TEMPLATE_BASE + i * 0x80);
+		*(int*) (dst - 0x24) = *(int*) (((int) gm_ProducerInitDataTable + 0x30) - 0x24 + i * 0x80);
+		*(int*) dst = *(int*) (((int) gm_ProducerInitDataTable + 0x30) + i * 0x80);
 		kind = *(volatile unsigned char*) def;
 		if (kind != 0x17 && kind != 0x25) {
 			*(float*) (dst - 0x10) = gm_CalcTownSlotTargetStock(which, i);
@@ -2013,9 +2026,7 @@ int gm_GetItemCategory(unsigned short* item)
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 1302, "gm_GetItemCategory(): item not found", 1);
 	return 0;
 }
-#endif
 
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* Client-only (TL 0x501490, discarded): the item type whose name is name, or 0. The client calls the
  * case-insensitive compare by its old name, strcmpi. */
 int gm_FindItemTypeByName(char* name)
@@ -2339,7 +2350,6 @@ float gm_CalcMarketSlotPrice(int season, int slot)
 	return eval_ObjektPreis2Credits(id, 100);
 }
 
-#if !defined(REBREW_SERVER)
 /* ADDRESS: GOLDDETL 0x004eddc0 */
 /* ADDRESS: GOLDDE 0x004ffbf0 */
 float gm_CalcMarketSlotPriceByObjektId(int a, int id)
@@ -2353,7 +2363,6 @@ float gm_CalcMarketSlotPriceByObjektId(int a, int id)
 	}
 	return -1.0f;
 }
-#endif /* !REBREW_SERVER */
 #endif /* !REBREW_SERVER */
 #if defined(REBREW_SERVERDE)
 #undef gm_MarketStockTable
@@ -2389,9 +2398,7 @@ int gm_GetSlotBase(int season, int slot)
 	}
 	return (int) (*(int*) ((char*) &gm_MarketSlots - 0x10 + season * 0x2a90) * *(float*) (cell + 8) * 0.0005);
 }
-#endif
 
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* Client-only (TL 0x5016f0, discarded): refreshes season's 0x55 slots from gm_ProducerInitDataTable (fields
  * +0xc and +0x30), their base (gm_GetSlotBase, or gm_GetSlotProduction for kinds 0x17 and 0x25) and
  * their production value. */
@@ -2419,9 +2426,7 @@ void gm_RefreshSeasonSlots(int season)
 		*(int*) (cell + 0x24) = *(int*) (cell + 0x20);
 	}
 }
-#endif
 
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* Client-only: production of slot b of player a's building slots, summed
  * over the items they hold (discarded). */
 int gm_GetSlotProduction(int player, int slot)
@@ -2530,11 +2535,10 @@ float gm_GetObjektPrice(int season, int id)
 	}
 	return g_const_neg_1_0;
 }
-#endif
+#else
 
 /* Find the item in the market's 0x55 stock slots. */
 
-#if !defined(REBREW_SERVER)
 #include "season_slots.h"
 #endif
 
@@ -2970,9 +2974,8 @@ query_tail:
 	gm_QueryCursor = (unsigned short*) container_id;
 	return gm_NextEntityQueryMatch();
 }
-#endif /* !REBREW_SERVER */
+#else
 
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* Client-only: the item-list variant of gm_NextEntityQueryMatch.  It walks
  * fixed-size query records in array mode or follows their sibling links,
  * stacks child-list cursors, and applies the id, owner,
@@ -3120,9 +3123,7 @@ void* gm_NextQueryItemMatch(void)
 		}
 	}
 }
-#endif
 
-#if defined(REBREW_SERVER)
 /* Initializes the query state from a list of (type, value) vararg pairs.
  * Type 0 = max id (word), 1 = owner (int), 3 = type (word), 4 = state
  * (byte), 5 = flag3, 6 = flag2, 7 = flag1. When flag1 is set the cursor
@@ -3379,9 +3380,7 @@ int gm_GetDefaultObjektResult(void)
 	return 0;
 }
 #endif
-#endif /* !REBREW_SERVER */
 /* 0x1001a299 */
-#ifndef REBREW_SERVER
 #include "../../Units/d3/d3_object.h"
 int init_AllocateGebaeudeSceneSlot(unsigned char*);
 void d3_SelectSceneContext(int, int);
@@ -3400,18 +3399,12 @@ void ch_SetVisible(char*, int);
 #if defined(REBREW_GOLD)
 char* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchName);
 char* d3_CreateSceneModelObject(char*, float*, float*, char*);
-#define OBJ_NEXT_ID gm_NextEntityId
 #define OBJ_ENTITY_ID_FIELD (*(int*) ((char*) g_slot_table + 4))
-#define OBJ_FIND_SCENE d3_FindSceneObject
 #define OBJ_CREATE_MODEL(parent, pos, rot, name)                                                                       \
 	((D3_OBJECT*) d3_CreateSceneModelObject((char*) (parent), pos, rot, name))
-#define OBJ_BIND_SCENE ((void (*)(char*, unsigned char*, int)) d3_BindEntitySceneObject)
 #else
-#define OBJ_NEXT_ID gm_NextEntityId
 #define OBJ_ENTITY_ID_FIELD g_entity_id_field
-#define OBJ_FIND_SCENE d3_FindSceneObject
 #define OBJ_CREATE_MODEL d3_CreateSceneModelObject
-#define OBJ_BIND_SCENE d3_BindEntitySceneObject
 #endif
 
 /* ADDRESS: GOLD 0x00500190 */
@@ -3533,12 +3526,12 @@ char* gm_AllocObjekt(int parent_id, int type, int amount)
 
 	entry = g_item_def_table + (type << 6) + type;
 	*(unsigned short*) slot = (unsigned short) type;
-	sprintf(buffer, "----->ObjID= %i ObjProt= %i", OBJ_NEXT_ID, type & 0xffff);
+	sprintf(buffer, "----->ObjID= %i ObjProt= %i", gm_NextEntityId, type & 0xffff);
 #ifdef REBREW_SERVER
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 0xcee, buffer, 8);
 #endif
-	*(int*) (slot + 2) = OBJ_NEXT_ID;
-	OBJ_NEXT_ID++;
+	*(int*) (slot + 2) = gm_NextEntityId;
+	gm_NextEntityId++;
 	if (dynamic != NULL) {
 		*(int*) (slot + 0xa) = *(int*) ((char*) dynamic + 1);
 	}
@@ -3628,10 +3621,10 @@ char* gm_AllocObjekt(int parent_id, int type, int amount)
 		saved_mode = d3_CurrentContextIndex;
 		d3_SelectSceneContext(universe, 1);
 		if (gm_CheckEntityType((unsigned char*) existing) != 0) {
-			found = OBJ_FIND_SCENE(NULL, 0x100, NULL, "dummy_TRANSPORTER");
+			found = d3_FindSceneObject(NULL, 0x100, NULL, "dummy_TRANSPORTER");
 		}
 		else {
-			found = OBJ_FIND_SCENE(*(char**) ((char*) existing + 0x61), 0x100, NULL, "dummy_TRANSPORTER");
+			found = d3_FindSceneObject(*(char**) ((char*) existing + 0x61), 0x100, NULL, "dummy_TRANSPORTER");
 		}
 		if (found != NULL) {
 			d3_TransformPoint(found, (float*) (found + 0x4c), position);
@@ -3787,8 +3780,7 @@ int gm_AddObjekt(int parent_entity_id, int object_type, int amount)
 	*(int*) ((char*) existing_or_matching_object + 0xe) += amount;
 	return (int) existing_or_matching_object;
 }
-#endif
-#if !defined(REBREW_SERVER)
+#else
 static char str_gm_AddObjekt_Parent_not_found_ObjProt_i_Meng[] =
 	"gm_AddObjekt(): Parent not found. ObjProt:%i Menge:%i";
 #if defined(__clang__)
@@ -3839,9 +3831,7 @@ int gm_AddObjekt(int parent_entity_id, int object_type, int amount)
 	*(int*) ((char*) object_entry + 0xe) += amount;
 	return (int) object_entry;
 }
-#endif
 
-#if !defined(REBREW_SERVER)
 /* ADDRESS: GOLDDETL 0x004eec10 */
 /* ADDRESS: GOLDDE 0x00500a40 */
 int gm_SubObjekt(int a, int b, int c)
@@ -4127,11 +4117,10 @@ char* gm_FindCityItemHolder(int who)
 	}
 	return 0;
 }
-#endif /* !REBREW_SERVER */
+#else
 
 /* Client-only tavern and owner lookups (discarded). */
 
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 char* gm_FindTavernServing(int item)
 {
 	char* list[8];
@@ -4453,9 +4442,8 @@ cleanup_loop:
 	*building = 0;
 	return 0;
 }
-#endif
+#else
 
-#if !defined(REBREW_SERVER)
 /* ADDRESS: GOLDDETL 0x004ef4b0 */
 /* ADDRESS: GOLDDE 0x005012e0 */
 int gm_FreeGebaeude(unsigned char* o)
@@ -4635,7 +4623,6 @@ typedef struct {
 } BUILDING_NAME_ROW;
 
 /* SIZE 0x38 */
-#define BUILDING_NAMES ((BUILDING_NAME_ROW*) &txt_TextEntries[TXT_BUILDING_NAMES])
 /* Plot record allocated for type 0x1e. */
 typedef struct {
 	unsigned char unknown00[0xd];
@@ -4646,9 +4633,8 @@ typedef struct {
 
 /* SIZE 0x18 */
 #pragma pack(pop)
-#endif /* !REBREW_SERVER */
+#else
 
-#if defined(REBREW_SERVER)
 #pragma optimize("y", off)
 #endif
 /* Allocates a building entity for a prototype type and owner slot and fills in
@@ -4723,16 +4709,6 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 		int fill_len = 0x30;
 		char* fill_dst = ((char*) geb) + 0x65;
 
-#ifdef NOASM
-		{
-			char* fill_dst_ = (char*) (fill_dst);
-			int fill_len_ = (int) (fill_len);
-
-			while (fill_len_-- > 0) {
-				*fill_dst_++ = 0;
-			}
-		}
-#else
 		/* Block fill: sets the ebx bytes at edi to zero (value variant: to the low byte of eax),
 		 * bytewise up to a 4-byte boundary, then dwords, then the tail. Clobbers eax, ebx, ecx and
 		 * edi; the compiler saves the ebx and edi it sees used. Asm because the original likely
@@ -4757,20 +4733,22 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 		rep stosb            ; fill one byte at a time
 		}
 		/* clang-format on */
-#endif
 	}
 	n = 0;
-	if (*BUILDING_NAMES[(unsigned char) type].alias[0] != 0) {
-		strcpy(((char*) geb) + 5, BUILDING_NAMES[(unsigned char) type].name);
+	if (*((BUILDING_NAME_ROW*) &txt_TextEntries[TXT_BUILDING_NAMES])[(unsigned char) type].alias[0] != 0) {
+		strcpy(
+			((char*) geb) + 5,
+			((BUILDING_NAME_ROW*) &txt_TextEntries[TXT_BUILDING_NAMES])[(unsigned char) type].name
+		);
 	}
 	else {
 		geb->name_first_byte.c = str_empty;
 	}
 	for (i = 0; i < 12; i++) {
-		if (*BUILDING_NAMES[(unsigned char) type].alias[i] == 0) {
+		if (*((BUILDING_NAME_ROW*) &txt_TextEntries[TXT_BUILDING_NAMES])[(unsigned char) type].alias[i] == 0) {
 			continue;
 		}
-		strcpy(tmp, BUILDING_NAMES[(unsigned char) type].alias[i]);
+		strcpy(tmp, ((BUILDING_NAME_ROW*) &txt_TextEntries[TXT_BUILDING_NAMES])[(unsigned char) type].alias[i]);
 		for (j = 0; j < 0x100; j++) {
 			if (lpGebaeudeINST[j * 0xa9] != 0 && strcmp(lpGebaeudeINST + j * 0xa9 + 5, tmp) == 0) {
 				break;
@@ -4994,16 +4972,6 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 	 * docs/msvc6-allocator.md Finding 19); no msvc6 C memset spelling emits it. Reproduced with
 	 * ordinary named operands. */
 #ifdef REBREW_SERVER
-#ifdef NOASM
-	{
-		char* fill_dst_ = (char*) (s.dest);
-		int fill_len_ = (int) (count);
-
-		while (fill_len_-- > 0) {
-			*fill_dst_++ = 0;
-		}
-	}
-#else
 	/* Block fill: sets the ebx bytes at edi to zero (value variant: to the low byte of eax),
 	 * bytewise up to a 4-byte boundary, then dwords, then the tail. Clobbers eax, ebx, ecx and edi;
 	 * the compiler saves the ebx and edi it sees used. Asm because the original likely used an
@@ -5028,7 +4996,6 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 		rep stosb            ; fill one byte at a time
 	}
 	/* clang-format on */
-#endif
 #else
 	memset(s.dest, 0, count);
 #endif
@@ -5422,9 +5389,8 @@ unsigned char* gm_FindNearestEligibleEntity(unsigned char* self, int kind)
 	}
 	return r;
 }
-#endif /* !REBREW_SERVER */
+#else
 
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* Client-only: nearest free building of `kind` to `self` (discarded). */
 unsigned char* gm_FindNearestOfKind(unsigned char* self, int kind)
 {
@@ -5691,14 +5657,11 @@ int gm_IsWarehouse(unsigned char* e)
 {
 	return ((char) ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*e].category) == 10;
 }
-#endif /* !REBREW_SERVER */
-#if defined(REBREW_SERVER)
+#else
 #undef lpGebaeudePROT
-#endif
 
 /* Client-only building-type queries (discarded). */
 
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int gm_ListTypesOfKind(int kind, int* out)
 {
 	int n;
@@ -5713,9 +5676,7 @@ int gm_ListTypesOfKind(int kind, int* out)
 	}
 	return n;
 }
-#endif
 
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int gm_IsWarehouse(unsigned char* building)
 {
 	return g_entity_type_table[*building * 0x24d] == 10;
@@ -5780,9 +5741,7 @@ int gm_GetWareIconId(unsigned short* slot)
 }
 #if defined(REBREW_SERVER)
 #undef lpObjektePROT
-#endif
 
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* ADDRESS: SERVERDE 0x10016230 */
 void gm_AssignBuildingOwner(unsigned char* building, unsigned short new_owner, unsigned int owner_slot)
 {
@@ -5835,8 +5794,7 @@ void gm_AssignBuildingOwner(unsigned char* building, unsigned short new_owner, u
 		} while (loop_count != 0);
 	}
 }
-#endif
-#if !defined(REBREW_SERVER)
+#else
 /* Preserve the native compiler declaration order. */
 /* clang-format off */
 #include "object_prototype.h"
@@ -5918,7 +5876,6 @@ void ch_EnsureCharacterMeshes(char*);
 void d3_DestroyEntityWimpelNodes(char* e);
 void d3_CreateEntityFlagPennant(Estate*);
 
-#if !defined(REBREW_SERVER)
 /* ADDRESS: GOLDTL 0x00505840 */
 /* ADDRESS: GOLDDETL 0x004f0bc0 */
 /* ADDRESS: GOLDDE 0x005029f0 */
@@ -5937,9 +5894,7 @@ unsigned char d3_CollectEntityStageMeshNode(char* obj, char* list)
 	}
 	return *(int*) (list + 0x200) < 0x40 ? 1 : 0;
 }
-#endif
 
-#if !defined(REBREW_SERVER)
 /* SIZE 0x204 */
 typedef struct {
 	int ids[64];
@@ -5982,7 +5937,6 @@ void d3_UpdateEntityStageMeshes(int unused, int who, int id)
 		}
 	}
 }
-#endif /* !REBREW_SERVER */
 /* ADDRESS: GOLDTL 0x005059b0 */
 /* ADDRESS: GOLD 0x00502b60 */
 /* ADDRESS: GOLDDETL 0x004f0d30 */
@@ -6077,9 +6031,7 @@ void gm_AssignBuildingOwner(Estate* building, unsigned short owner, int slot)
 	d3_DestroyEntityWimpelNodes((char*) building);
 	d3_SelectSceneContext(saved, 1);
 }
-#endif
 
-#if !defined(REBREW_SERVER)
 /* ADDRESS: GOLDDETL 0x004f1000 */
 /* ADDRESS: GOLDDE 0x00502e30 */
 void gm_UpdateResidenceOwnerDecor(unsigned char* e)
@@ -6396,9 +6348,8 @@ int gm_RemoveObjectWrapper(int entity_record, unsigned int obj_type)
 	}
 	return 0;
 }
-#endif
+#else
 
-#if !defined(REBREW_SERVER)
 /* ADDRESS: GOLDDETL 0x004f1650 */
 /* ADDRESS: GOLDDE 0x00503480 */
 int gm_RemoveObjectWrapper(void* object, int type)
@@ -6845,8 +6796,7 @@ void gm_KillSpieler(unsigned int index, int removeMode)
 
 /* Initializes entity slots to default/empty values. Zeros
  * link fields and sets capacity counters. */
-#endif
-#if !defined(REBREW_SERVER)
+#else
 /* Per-slot id list at slot + 0x5c: GOLDDETL lea edi,[ebp+0x79cd9c] at 0x4f1feb,
  * GOLDTL lea edi,[ebp+0x7f4cfc] at 0x506c6b, GOLD and GOLDDE lea edi,[ebp+0x770bdc]
  * at 0x503e1b. gm_EntitySlotTable + 0x5c + v12 is scheduled differently. */
@@ -7000,9 +6950,7 @@ int gm_GetEntityCount(void)
 {
 	return gm_EntityCount;
 }
-#endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x00506d40 */
 int gm_GetDynastyCounter(void)
 {
@@ -7073,9 +7021,7 @@ int gm_IsInRange(int x)
 	}
 	return 2;
 }
-#endif
-
-#if !defined(REBREW_SERVER)
+#else
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 int gm_GetDefaultStatRangeResult(void)
@@ -7163,9 +7109,7 @@ int gm_HasEntityClassOrGrade(unsigned int entity_id, int count, ...)
 	va_end(values);
 	return found;
 }
-#endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 typedef struct {
 	char pad0[0x164];
 	unsigned char b164;
@@ -7196,9 +7140,7 @@ int gm_EntityKindMatchesAny(unsigned short entity_id, int kind_count, ...)
 	va_end(kinds);
 	return matches;
 }
-#endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x00506f70 */
 int gm_MapClassToBuildingCategory(int k)
 {
@@ -7480,9 +7422,7 @@ int gm_EntityHasOffice(unsigned short slot, int n, ...)
 	}
 	return found;
 }
-#endif
 
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int gm_EntityHasProfession(unsigned short slot, int n, ...)
 {
 	unsigned char profession;
@@ -7504,9 +7444,7 @@ int gm_EntityHasProfession(unsigned short slot, int n, ...)
 	}
 	return found;
 }
-#endif
 
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* Client-only (TL 0x506ee0, discarded): 1 when slot's kind byte (+0x164) equals one of the n ints that
  * follow. */
 int gm_SlotKindIsOneOf(unsigned short slot, int n, ...)
@@ -7535,9 +7473,7 @@ int gm_SlotKindIsOneOf(unsigned short slot, int n, ...)
 	va_end(ap);
 	return r;
 }
-#endif
 
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int gm_GetGuildBuildingKind(int guild)
 {
 	switch (guild) {
@@ -7565,9 +7501,7 @@ int gm_GetGuildBuildingKind(int guild)
 	);
 	return 0;
 }
-#endif
 
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int gm_GetStatBuildingKind(int stat)
 {
 	int range;
@@ -7622,9 +7556,7 @@ int gm_GetStatBuildingKind(int stat)
 	);
 	return 0;
 }
-#endif
 
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int gm_GetRangeBuildingKind(int range)
 {
 	switch (range) {
@@ -7666,9 +7598,7 @@ int gm_GetRangeBuildingKind(int range)
 	);
 	return 0;
 }
-#endif
 
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int gm_GetItemGuild(int item)
 {
 	if (item >= 1 && item <= 6) {
@@ -7697,9 +7627,8 @@ int gm_GetItemGuild(int item)
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 4005, "gm_GetItemGuild(): guild not found", 1);
 	return 0;
 }
-#endif
+#else
 
-#if !defined(REBREW_SERVER)
 /* ADDRESS: GOLD 0x005043d0 */
 /* ADDRESS: GOLDTL 0x00507400 */
 /* ADDRESS: GOLDDETL 0x004f25a0 */
@@ -7911,7 +7840,6 @@ float gm_CalcActionCompletionTime(int entity_slot_index, int* completion_time)
 	return 1.0f;
 }
 
-#if !defined(REBREW_SERVER)
 /* ADDRESS: GOLDDETL 0x004f2960 */
 /* ADDRESS: GOLDDE 0x00504790 */
 void gm_SetEntityLevel(int id, int nk)
@@ -7965,7 +7893,6 @@ int gm_ApplyPromotionRoleChange(ENTITY_SLOT* e)
 	cm_SendSetAttribute();
 	return -1;
 }
-#endif /* !REBREW_SERVER */
 #undef ENTITY_VIEW
 #endif /* !REBREW_SERVER */
 
@@ -8496,8 +8423,6 @@ float gm_BlendWeights(float a, float b)
 }
 
 #if !defined(REBREW_SERVER)
-#define MIN(a, b) ((b) < (a) ? (b) : (a))
-#define MAX(a, b) ((a) > (b) ? (a) : (b))
 /* SIZE 0x1d0 */
 typedef struct {
 	unsigned short id;
@@ -8583,7 +8508,7 @@ float gm_GetEntitySkill(char* entity, int skill_index)
 			skill_value += 0.5f;
 		}
 	}
-	skill_value = MAX(MIN(skill_value, 1.0f), 0.0f);
+	skill_value = (1.0f < skill_value ? 1.0f : skill_value) > 0.0f ? (1.0f < skill_value ? 1.0f : skill_value) : 0.0f;
 	if (he_HasNoActiveAction0x9b(entity) == 0) {
 		if (gm_HasActiveSpecialObject(entity, 0x2c4) == 0) {
 			return skill_value * 0.5f;
@@ -8592,8 +8517,6 @@ float gm_GetEntitySkill(char* entity, int skill_index)
 	}
 	return skill_value;
 }
-#undef MIN
-#undef MAX
 #endif /* !REBREW_SERVER */
 
 /* Client-only (TL 0x508220, discarded): copies the 12-byte record of kind (0..9) from the table at
@@ -8627,9 +8550,7 @@ int gm_GetKindRecord(int idx, SeasonKindRecord* out)
 	*out = gm_SeasonKindRecords[idx];
 	return 1;
 }
-#endif
 
-#if !defined(REBREW_SERVER)
 typedef struct {
 	unsigned int b0 : 4;
 	unsigned int b4 : 4;
@@ -9632,9 +9553,7 @@ int gm_CalcPersonBirthDate(ENTITY_SLOT* person, char* outDate)
 	*(GM_PACKED_BIRTH_TIME*) outDate = *(GM_PACKED_BIRTH_TIME*) packed;
 	return 1;
 }
-#endif
 
-#if !defined(REBREW_SERVER)
 typedef struct {
 	unsigned short id;
 	short pad;
@@ -9992,9 +9911,7 @@ int gm_CountChildren(char* e, int* out_count)
 	}
 	return flag;
 }
-#endif
 
-#if !defined(REBREW_SERVER)
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity.h"
 extern char* lpObjektePROT;
@@ -10002,7 +9919,6 @@ extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 
 #include <string.h>
-extern unsigned char* g_entity_ptr;
 
 extern void* gm_ResetMissionEntry(void* entity);
 extern void he_FreeActionsByKind(void* entity);
@@ -10330,9 +10246,7 @@ void gm_TransferEntityBuildings(void* fromEntity, void* toEntity)
 	strcat(out, buf);
 	he_PostEntityMessage(*(int*) ((char*) toEntity + 4), -1, (int) out, 1, 0x5ff, "_NACHRICHTEN_HS_63");
 }
-#endif
 
-#if !defined(REBREW_SERVER)
 typedef struct {
 	int x0;
 	unsigned char type;
@@ -11949,7 +11863,6 @@ unsigned short gm_AllocClientSpieler(
 	return idx;
 }
 
-#if !defined(REBREW_SERVER)
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 typedef struct {
 	char c0;
@@ -11965,7 +11878,6 @@ void gm_ClearRecordState(GM_RESET_RECORD* p)
 	p->d8 = 0;
 }
 #endif
-#endif /* !REBREW_SERVER */
 #undef B
 #undef W
 #undef D
@@ -12098,11 +12010,10 @@ int gm_SumQueryEntryValues(int list, unsigned char town)
 	return total;
 }
 #endif
-#endif /* !REBREW_SERVER */
+#else
 
 /* Client-only store and manufacturer queries (discarded). */
 
-#if defined(REBREW_SERVER)
 int gm_SumStoreCount(int store)
 {
 	void* entry;
@@ -12157,9 +12068,7 @@ float gm_CalcGoodBaseValue(int goodId)
 	return acc * ((OBJECT_PROTOTYPE*) lpObjektePROT)[goodId].value_022 /
 		   ((OBJECT_PROTOTYPE*) lpObjektePROT)[goodId].value_036;
 }
-#endif
 
-#if !defined(REBREW_SERVER)
 /* ADDRESS: GOLDDETL 0x004f6910 */
 /* ADDRESS: GOLDDE 0x00508740 */
 float gm_GetTypeWageBase(unsigned char* p, int k, int a, int b)
@@ -12388,8 +12297,6 @@ double eval_ObjektPreis2Credits(int entity_index, int price_percentage)
 	return acc * gm_ItemPriceResultMultiplier;
 }
 #pragma optimize("", on)
-#endif
-#if defined(REBREW_SERVER)
 #include "season_slots.h"
 #define gm_MarketStockTable ((char*) &gm_MarketSlots)
 #endif
@@ -13320,9 +13227,7 @@ int gm_SumBuildingComponentValues(int idx, int type)
 	}
 	return sum;
 }
-#endif
 
-#if !defined(REBREW_SERVER)
 #define MAXF(a, b) ((a) > (b) ? (a) : (b))
 #define MINF(a, b) ((a) < (b) ? (a) : (b))
 #define CLAMPF(v, lo, hi) MINF(MAXF((lo), (v)), (hi))
@@ -13447,7 +13352,6 @@ int gm_DaytimeMinutesBetween(char* from, char* to)
 }
 #else
 /* Work runs from 6:00 to 23:00. */
-#define WORK_MINUTE(m) (__min(__max(360.0f, (m)), 1380.0f))
 /* ADDRESS: GOLDTL 0x0050cad0 */
 /* ADDRESS: GOLDDETL 0x004f7870 */
 /* ADDRESS: GOLDDE 0x005096a0 */
@@ -13468,7 +13372,7 @@ int gm_CalcWorkMinutesBetween(int* startTime, int* endTime)
 	days = endTime[0];
 	if (cursor_day < days) {
 		minute = *(unsigned short*) ((char*) &cur + 4) * 60 + *(int*) ((char*) &cur + 6);
-		minute = WORK_MINUTE(minute);
+		minute = (__min(__max(360.0f, (minute)), 1380.0f));
 		minutes = 1380.0f - minute;
 		cur.a = cursor_day + 1;
 		sim_SetSyncParams((int) &cur, 6, 0, 0);
@@ -13484,13 +13388,12 @@ int gm_CalcWorkMinutesBetween(int* startTime, int* endTime)
 		} while (--days);
 	}
 	minute = *(unsigned short*) ((char*) endTime + 4) * 60 + *(int*) ((char*) endTime + 6);
-	minute = WORK_MINUTE(minute);
+	minute = (__min(__max(360.0f, (minute)), 1380.0f));
 	cursor_minute = *(unsigned short*) ((char*) &cur + 4) * 60 + *(int*) ((char*) &cur + 6);
-	cursor_minute = WORK_MINUTE(cursor_minute);
+	cursor_minute = (__min(__max(360.0f, (cursor_minute)), 1380.0f));
 	return (minutes - cursor_minute) + minute;
 }
 
-#if !defined(REBREW_SERVER)
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x0050ccd0 */
 int gm_GetDefaultStockResult(void)
@@ -13498,8 +13401,6 @@ int gm_GetDefaultStockResult(void)
 	return 12;
 }
 #endif
-#endif /* !REBREW_SERVER */
-#undef WORK_MINUTE
 #endif
 
 /* Client-only: a building's stock (its market or tavern store, the items it
@@ -13917,9 +13818,7 @@ int gm_GetTypeProductValue(int k)
 	}
 	return total;
 }
-#endif
 
-#if !defined(REBREW_SERVER)
 /* ADDRESS: GOLDDETL 0x004f7f90 */
 /* ADDRESS: GOLDDE 0x00509dc0 */
 int gm_CalcBuildingCost(unsigned char* p, int k)
@@ -14585,9 +14484,7 @@ char* gm_FindBuildingOwner(int building)
 	}
 	return record;
 }
-#endif
 
-#if !defined(REBREW_SERVER)
 /* ADDRESS: GOLDDETL 0x004f8a50 */
 /* ADDRESS: GOLDDE 0x0050a880 */
 void gm_SortEntitiesByName(int n, int* arr, int flag)
@@ -14929,8 +14826,7 @@ int gm_eval_SlotVoll(char* obj, int item_id, int requested)
 limited:
 	return size < requested ? size : requested;
 }
-#endif
-#if !defined(REBREW_SERVER)
+#else
 /* Preserve the native compiler declaration order. */
 /* clang-format off */
 #include "spiel.h"
@@ -15523,9 +15419,8 @@ void gm_GetKircheTop5(int* ids, int* vals)
 }
 #if defined(REBREW_SERVER)
 #undef gm_EntitySlotTable
-#endif
+#else
 
-#if !defined(REBREW_SERVER)
 /* ADDRESS: GOLDTL 0x0050e720 */
 /* ADDRESS: GOLDDETL 0x004f9460 */
 /* ADDRESS: GOLDDE 0x0050b290 */
@@ -16307,9 +16202,7 @@ int gm_GetEntityRelation(int row, int column)
 	}
 	return (signed char) *(((char*) gm_EntityRelationMatrix) + row * 768 + column);
 }
-#endif
 
-#if !defined(REBREW_SERVER)
 /* Favor of an entity towards a target: relation, building techs, office and
  * special objects, clamped to 0..100. */
 /* ADDRESS: GOLDTL 0x0050f980 */
@@ -16690,9 +16583,7 @@ int gm_IsActiveWithoutThievesGuild(char* a)
 	}
 	return 1;
 }
-#endif
 
-#if !defined(REBREW_SERVER)
 /* ADDRESS: GOLD 0x0050cd40 */
 /* ADDRESS: GOLDTL 0x005101e0 */
 /* ADDRESS: GOLDDETL 0x004faeb0 */

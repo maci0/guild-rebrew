@@ -318,7 +318,6 @@ void ShutdownVideo(void);
 #define d2_ClearBackdropResource d2_NoOp
 #define d2_LoadingScreenTimerCallback ((TIMER_CALLBACK) d2_NoOp)
 #endif
-#define FADE_BLACK_NAME "BLACK"
 
 /* ADDRESS: GOLDDETL 0x00526230 */
 /* ADDRESS: GOLDDE 0x00537be0 */
@@ -332,7 +331,7 @@ void main_FadeOutToBlack(void)
 		flags = 0x24086;
 	}
 	tb_CloseFunction(d2_LoadingScreenTimerCallback);
-	p = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, FADE_BLACK_NAME, 0x1e, 1);
+	p = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, "BLACK", 0x1e, 1);
 	while ((*p & 4) == 0) {
 		main_RunFrameLoop(0, flags);
 	}
@@ -736,10 +735,7 @@ typedef struct {
 #define ENTCLASS(t) (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(t)].level)
 #define OBJBYTE (*(unsigned char*) objekt)
 
-#define TURN_CALLBACK ((void*) gm_BeginPlayerTurn)
-#define TURN_PAUSED_CALLBACK ((void*) gm_AdvanceGameClock)
 #define TURN_TRACE_NAME ((int) "renovieren")
-#define TURN_SUMMARY_BYTES 0x220
 #if defined(REBREW_GOLD)
 #define TURN_ACCEPT_ACTION 0
 #define TURN_WINDOW_STRIDE 0x3c4
@@ -758,7 +754,7 @@ void gm_BeginPlayerTurn(void)
 	int i;
 	Pos uhr_pos;
 	Ev timer_msg;
-	unsigned char zusammenfassung[TURN_SUMMARY_BYTES];
+	unsigned char zusammenfassung[0x220];
 	ENTITY_TABLE_ENTRY* lokaler_spieler;
 	int saison;
 	void* fade_overlay;
@@ -816,7 +812,7 @@ void gm_BeginPlayerTurn(void)
 			cm_StepCommandQueue();
 		} while (cm_GetCommandStatus((int) befehl_wartend) == 0);
 	}
-	tb_SetCallbackPaused((TIMER_CALLBACK) TURN_PAUSED_CALLBACK, 1);
+	tb_SetCallbackPaused((TIMER_CALLBACK) ((void*) gm_AdvanceGameClock), 1);
 
 	if ((gm_ClientModeFlags & 0x80) == 0) {
 		if (he_StartHandlungSearch(1, 0, 0x66) == 0) {
@@ -972,7 +968,7 @@ void gm_BeginPlayerTurn(void)
 			io_AppendText((char*) 0x1efd, zusammenfassung[4 + i * 5] + 0x253, *(int*) (zusammenfassung + 5 + i * 5));
 		}
 		io_AppendText((char*) 0x1efa, *(int*) (SLOTPTR((*(int*) &gm_LocalPlayerSlot) & 0xffff) + 0x194));
-		while (main_RunFrameLoop(TURN_CALLBACK, 0x24087) != 0) {
+		while (main_RunFrameLoop((void*) gm_BeginPlayerTurn, 0x24087) != 0) {
 			if (d2_DialogButtonAction == TURN_ACCEPT_ACTION || io_LastKeyScancode == 0x1c) {
 				d2_DialogCloseRequested = 1;
 			}
@@ -1433,7 +1429,6 @@ void gm_ResetDynastySlot(int idx)
 
 /* Black editor panel for the current 0x7f4ca0 entity: prints the building
  * and unit counters, then runs the modal 0x24087 message loop. */
-#define SUMMARY_BLACK "BLACK"
 #if defined(REBREW_GOLD)
 #define SUMMARY_GAME_TIME ((char*) &gm_CurrentYear)
 static char str_RollenKurz_s_01[] = "RollenKurz_s_01";
@@ -1452,12 +1447,9 @@ static char str_RollenKurz_s_01[] = "RollenKurz_s_01";
 #define SUMMARY_TAX_FORMAT ((int) "$L%s %i%%:$R-%T$A")
 #define SUMMARY_SCROLL_FIELD ((int) d2_Windows + 0x274)
 #endif
-#define SUMMARY_INCOME_A ((int) (gm_EntitySlotTable + 0x1a4))
-#define SUMMARY_INCOME_B ((int) (gm_EntitySlotTable + 0x1a0))
 #define SUMMARY_RECEIVED ((int) (gm_EntitySlotTable + 0x19c))
 #define SUMMARY_PAID ((int) (gm_EntitySlotTable + 0x198))
 #define SUMMARY_TITLE_A ((int) (gm_EntitySlotTable + 0x166))
-#define SUMMARY_GENDER ((int) (gm_EntitySlotTable + 0x09))
 #define ADDR_7F4E09 ((int) (gm_EntitySlotTable + 0x169))
 /* Keep this include here to preserve compiler declaration order. */
 /* ADDRESS: GOLD 0x00539ad0 */
@@ -1500,7 +1492,7 @@ void d2_RunRoundSummaryDialog(void)
 	g1f4 = 0;
 	*(int*) (char*) &d2_InsideBuildingActive = 0;
 	if (cut_PendingCutscenesReady != 0) {
-		win = (unsigned char*) d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, SUMMARY_BLACK, 0x1e, 1);
+		win = (unsigned char*) d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, "BLACK", 0x1e, 1);
 		g1f4 = (int) win;
 		while ((*win & 4) == 0) {
 			main_RunFrameLoop(0, main_LoopFlags);
@@ -1512,7 +1504,8 @@ void d2_RunRoundSummaryDialog(void)
 		&gm_EntitySlotTable[(((unsigned short) (*(int*) &gm_LocalPlayerSlot)) & 0xffff) * 0x21c]
 	);
 	k = (((unsigned short) (*(int*) &gm_LocalPlayerSlot)) & 0xffff) * 0x21c;
-	sel->f_3c += *(int*) (k + SUMMARY_INCOME_B) + *(int*) (k + SUMMARY_INCOME_A);
+	sel->f_3c +=
+		*(int*) (k + ((int) (gm_EntitySlotTable + 0x1a0))) + *(int*) (k + ((int) (gm_EntitySlotTable + 0x1a4)));
 	d3_SetNodePosition((char*) d3_ActiveCamera, (int*) (((int) sel) + 0x8c));
 	d3_SetObjectRotation((char*) d3_ActiveCamera, (int*) (((int) sel) + 0x9c));
 	if (cut_PendingCutscenesReady == 0) {
@@ -1528,7 +1521,7 @@ void d2_RunRoundSummaryDialog(void)
 		d2_ReleaseOverlaySprite((unsigned char*) g1f4);
 		g1f4 = 0;
 	}
-	d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, SUMMARY_BLACK, 0x1e, 10);
+	d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, "BLACK", 0x1e, 10);
 	d2_SetForm(dlg, 2);
 	io_AppendText((char*) (0x7d));
 	gm_PackGameTime(SUMMARY_GAME_TIME, date);
@@ -1661,7 +1654,7 @@ void d2_RunRoundSummaryDialog(void)
 	if (*(char*) (k + SUMMARY_TITLE_A) != 0 || *(char*) (k + ADDR_7F4E09) != 0) {
 		amt_ProcessPrivilegeIncome(((*(int*) &gm_LocalPlayerSlot)), 0, priv);
 		k = (((unsigned short) (*(int*) &gm_LocalPlayerSlot)) & 0xffff) * 0x21c;
-		h1f0 = (*(char*) (k + SUMMARY_GENDER) != 0 ? 0x28 : 0) + 0x253;
+		h1f0 = (*(char*) (k + ((int) (gm_EntitySlotTable + 0x09))) != 0 ? 0x28 : 0) + 0x253;
 		if (*(unsigned char*) (k + SUMMARY_TITLE_A) != 0) {
 			io_AppendText((char*) (0x2049), *(unsigned char*) (k + SUMMARY_TITLE_A) + h1f0, priv[1]);
 		}
@@ -2793,8 +2786,6 @@ typedef struct {
 	short h;
 } SyncRect;
 
-#define LOOP_CREDIT_END ((int) (gm_SlotTableKindView + 0x65400))
-#define LOOP_FRAME_CALLBACK ((int) main_RunGameLoop)
 #define LOOP_PAUSE_CALLBACK ((int) gm_AdvanceGameClock)
 /* ADDRESS: GOLD 0x0053bd80 */
 /* ADDRESS: GOLDTL 0x005438c0 */
@@ -3034,7 +3025,7 @@ void main_RunGameLoop(int skipBuildingInit)
 					) &cm_RequestMoveCredits)(*(int*) (p + 2), -1, gm_ActiveTownIndex, c);
 				}
 				p += 0x21c;
-			} while (!(p >= LOOP_CREDIT_END));
+			} while (!(p >= ((int) (gm_SlotTableKindView + 0x65400))));
 		}
 		if (gm_ClientModeFlags & 1) {
 			hst_LoadHistoryText();
@@ -3113,7 +3104,7 @@ void main_RunGameLoop(int skipBuildingInit)
 		if (main_ExitGameLoopFlag != 0) {
 			break;
 		}
-		if (main_RunFrameLoop((void*) LOOP_FRAME_CALLBACK, 0x20007) == 0) {
+		if (main_RunFrameLoop((void*) ((int) main_RunGameLoop), 0x20007) == 0) {
 			break;
 		}
 		if (gm_TurnTickCounter >= 0x320) {
@@ -3391,8 +3382,7 @@ void main_PlayIntroMovies(void)
 #define EFFECT_VOLUME msx_AudioVolumeSettings[2]
 #else
 /* Both TL editions place msx_AudioVolumeSettings[2] at this displacement. */
-#define EFFECT_VOLUME_FROM_GAME_WINDOW_OFFSET 0x1d62
-#define EFFECT_VOLUME *(unsigned char*) ((int) &main_GameWindow + EFFECT_VOLUME_FROM_GAME_WINDOW_OFFSET)
+#define EFFECT_VOLUME *(unsigned char*) ((int) &main_GameWindow + 0x1d62)
 #endif
 
 /* ADDRESS: GOLDTL 0x005448e0 */

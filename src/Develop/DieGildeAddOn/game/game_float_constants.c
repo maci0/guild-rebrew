@@ -8,14 +8,17 @@
  * are literal COMDATs too,
  * shared by game and stock CRT readers. */
 
+#if defined(REBREW_SERVER)
 __declspec(selectany) const double gm_InitialExtraTraitBias = 2.0;
 
 __declspec(selectany) const float gm_CharacterStatScale = 252.0f;
 
 __declspec(selectany) const float g_const_neg_1_0 = -1.0f;
+#endif
 
 __declspec(selectany) const float g_const_0_0 = 0.0f;
 
+#if defined(REBREW_SERVER)
 __declspec(selectany) const double gm_InitialAttributeScale = 0.001;
 
 __declspec(selectany) const float gm_CannonShotParameters[5][3] = {
@@ -29,7 +32,9 @@ __declspec(selectany) const float gm_CannonShotParameters[5][3] = {
 __declspec(selectany) const float gm_InitialPietyMinimum = 0.25f;
 
 __declspec(selectany) const int cm_GameSpeedTickMs[5] = {1155, 937, 770, 577, 385};
+#endif
 
+#if defined(REBREW_SERVER)
 __declspec(selectany)
 const float gv_GraveOwnerShare[4] = {0.800000011920929f, 0.699999988079071f, 0.6000000238418579f, 0.5f};
 
@@ -61,6 +66,7 @@ __declspec(selectany) const int gm_TitleWealthThresholds[10] =
 __declspec(selectany) const float gm_DynastyInitialAttributeBase = 210.0f;
 
 __declspec(selectany) const double g_const_0_2 = 0.2;
+#endif
 /* 17 stat classes, each with 14 minimum/maximum trait pairs. */
 
 __declspec(selectany) const float gm_InitialTraitRanges[17][28] = {
@@ -438,6 +444,7 @@ __declspec(selectany) const float gm_InitialTraitRanges[17][28] = {
 	 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f},
 };
 
+#if defined(REBREW_SERVER)
 __declspec(selectany) const float gm_ChildBaselineDecayWeight = 0.6000000238418579f;
 
 __declspec(selectany) const double gm_InitialExtraTraitScale = 8.0;
@@ -457,3 +464,4 @@ __declspec(selectany) const float gm_ItemPriceKind3CachedMultiplier = 1.5f;
 __declspec(selectany) const float gm_ItemPricePercentToRatio = 0.01f;
 
 __declspec(selectany) const float gm_RandUnitScale = 3.0518509447574615e-05f;
+#endif

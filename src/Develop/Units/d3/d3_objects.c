@@ -52,29 +52,66 @@ int d3_ActiveScene = (int) d3_Universes;
 /* Flag bits, fill mode and, in Gold, the largest mip filter (D3D_RENDER_OPTIONS). */
 #ifdef REBREW_GOLD
 int d3_DefaultRenderStateFlags[3] = {350, 3, 2};
+enum {
+	OBJECT_NEXT = 0x1f0,
+	OBJECT_PREVIOUS = 0x1f4,
+	OBJECT_PARENT = 0x1f8,
+	OBJECT_CHILD = 0x1fc,
+	OBJECT_SCENE = 0x208,
+	OBJECT_LIST_FLAGS = 0x210,
+	OBJECT_CACHE_FLAG_OFF = 0x212,
+	OBJECT_CACHE_FLAG = 0x80,
+	OBJECT_CACHE_FLAG2_OFF = 0x213,
+	OBJECT_CACHE_FLAG2 = 0x01,
+	PART_MESH = 0x10,
+	PART_TEXTURES = 0x14,
+	PART_MATERIAL = 0x18,
+	PART_ANIMS = 0x84,
+	PART_ALPHA = 0x190,
+	MESH_TEXTURE_COUNT = 0x1e0,
+	MESH_RELEASE = 0x1e8,
+	CLONE_EXT_A = 0x954,
+	CLONE_EXT_B = 0x958,
+	CLONE_EXT_PARTS = 0x96c,
+	CLONE_EXT_MODEL = 0x104,
+	CLONE_FLAG1_MASK = 0x9f,
+	D3_COLOR_OBJ_STRIDE = 0x198,
+	SCENE_CONTEXT_SIZE = 0x3e0
+};
 #else
 int d3_DefaultRenderStateFlags[2] = {7, 3};
+enum {
+	OBJECT_NEXT = 0x1f4,
+	OBJECT_PREVIOUS = 0x1f8,
+	OBJECT_PARENT = 0x1fc,
+	OBJECT_CHILD = 0x200,
+	OBJECT_SCENE = 0x20c,
+	OBJECT_LIST_FLAGS = 0x214,
+	OBJECT_CACHE_FLAG_OFF = 0x216,
+	OBJECT_CACHE_FLAG = 0x20,
+	OBJECT_CACHE_FLAG2_OFF = 0x216,
+	OBJECT_CACHE_FLAG2 = 0x40,
+	PART_MESH = 0x318,
+	PART_TEXTURES = 0x31c,
+	PART_MATERIAL = 0x320,
+	PART_ANIMS = 0x390,
+	PART_ALPHA = 0x49c,
+	MESH_TEXTURE_COUNT = 0x1e4,
+	MESH_RELEASE = 0x1ec,
+	CLONE_EXT_A = 0x15f4,
+	CLONE_EXT_B = 0x15f8,
+	CLONE_EXT_PARTS = 0x163c,
+	CLONE_EXT_MODEL = 0x40c,
+	CLONE_FLAG1_MASK = 0xef,
+	D3_COLOR_OBJ_STRIDE = 0x4a4,
+	SCENE_CONTEXT_SIZE = 0x3dc
+};
 #endif
 
 int d3_SceneFogMode = 4;
 int d3_SceneFogFlags = 15;
 
 /* --- d3_each.c --- */
-
-/* Offsets of the links to the next, the parent and the first child object and of the flags */
-#if defined(REBREW_GOLD)
-#define OBJECT_NEXT 0x1f0
-#define OBJECT_PARENT 0x1f8
-#define OBJECT_CHILD 0x1fc
-#define OBJECT_LIST_FLAGS 0x210
-#else
-#undef OBJECT_NEXT
-#define OBJECT_NEXT 0x1f4
-#define OBJECT_PARENT 0x1fc
-#define OBJECT_CHILD 0x200
-#undef OBJECT_LIST_FLAGS
-#define OBJECT_LIST_FLAGS 0x214
-#endif
 
 /* ADDRESS: GOLD 0x00438c30 */
 /* ADDRESS: GOLDTL 0x00437890 */
@@ -222,16 +259,21 @@ char d3_TraverseSceneObjects(char* scene, char* node, unsigned int flags, void (
 }
 
 /* --- d3_ProjectObjectVertices.c --- */
-#if defined(REBREW_GOLD)
+#ifdef REBREW_GOLD
 extern char d3_FogEnabled;
 extern unsigned char g_633450;
 extern volatile float g_fc294c;
 extern float d3_FogInvRange;
 extern float d3_FogStart;
 extern float d3_FogStartSquared;
-extern float d3_ProjectionScaleY;
-extern float d3_ProjectionDist;
-extern float d3_ViewportCenterY;
+extern float d3_FrustumCornerRays[20];
+extern float d3_FrustumPlanes[24];
+extern D3_CLIP_PLANE_SET d3_FrustumPlaneSets[64];
+extern char g_fb9900[];
+extern void* d3_PolyList1;
+extern void* d3_PolyList2;
+extern char d3_HardwareAvailable;
+extern void* g_633448;
 
 /* ADDRESS: GOLD 0x00438f60 */
 /* ADDRESS: GOLDDE 0x00438f60 */
@@ -353,11 +395,7 @@ void d3_ProjectObjectVertices(char* object)
 #endif
 
 /* --- d3_view_frustum.c --- */
-#if defined(REBREW_GOLD)
-extern float d3_FrustumCornerRays[20];
-extern float d3_FrustumPlanes[24];
-extern float d3_FrameMinDepth;
-#include <math.h>
+#ifdef REBREW_GOLD
 
 /* ADDRESS: GOLD 0x004391d0 */
 /* ADDRESS: GOLDDE 0x004391d0 */
@@ -369,7 +407,6 @@ void d3_UpdateViewFrustum(void)
 		char pad05[3];
 		float planes[6][4];
 	} FrustumPlaneSet;
-	extern D3_CLIP_PLANE_SET d3_FrustumPlaneSets[64];
 	double angle_x;
 	double angle_y;
 	double D3C_27_s;
@@ -605,13 +642,10 @@ unsigned char d3_TestBoxAgainstFrustum(float* p, float* pmin, float* pmax)
 }
 
 #else
-#include <math.h>
-
 double atan2(double, double);
 double sin(double);
 double cos(double);
 
-#include "Develop/DieGildeAddOn/game/game_data.h"
 extern float d3_FrustumCornerRays[19];
 
 typedef struct {
@@ -1116,7 +1150,6 @@ typedef struct D3_CLIP_VERTEX {
 } D3_CLIP_VERTEX;
 
 /* --- d3_ClassifyMeshClipFlags.c --- */
-#if defined(REBREW_GOLD)
 typedef struct ClipVertex {
 	float x;
 	float y;
@@ -1204,7 +1237,6 @@ void d3_ClassifyMeshClipFlags(unsigned char mask, char* vertices, int vertex_cou
 		face_count--;
 	}
 }
-#endif
 
 /* Clips the vertex list in the first list buffer against the planes of planes
  * (Sutherland-Hodgman), alternating the two list buffers at 0xfc4c60. */
@@ -1313,9 +1345,7 @@ int d3_ClipVertexList(unsigned int* planes)
 
 /* --- d3_SelectObjectLod.c --- */
 
-extern float d3_InvViewportZFar;
-
-#if defined(REBREW_GOLD)
+#ifdef REBREW_GOLD
 /* ADDRESS: GOLD 0x0043a000 */
 /* ADDRESS: GOLDDE 0x0043a000 */
 char* d3_SelectObjectLod(D3_OBJECT_VIEW_GOLD* object)
@@ -1447,12 +1477,8 @@ int d3_SelectObjectLod(D3_OBJECT_VIEW_TL* obj)
 #endif
 
 /* --- d3_RenderSceneObject.c --- */
-#if defined(REBREW_GOLD)
+#ifdef REBREW_GOLD
 extern int d3s_ShadowsDrawn;
-extern D3_CLIP_PLANE_SET d3_FrustumPlaneSets[64];
-
-#define SHADOWS_DRAWN (*(unsigned int*) &d3s_ShadowsDrawn)
-#define MATERIAL_STATES ((char*) d3_FrustumPlaneSets)
 
 /* The state bits at object +0x210. */
 typedef struct OBJECT_STATE_BITS {
@@ -1465,26 +1491,15 @@ typedef struct OBJECT_STATE_BITS {
 	unsigned char bit7 : 1;
 } OBJECT_STATE_BITS;
 
-#define OBJECT_FLAGS(o) ((OBJECT_STATE_BITS*) ((o) + 0x210))
-
 char d3_UpdateObjectLighting(char* object);
 void d3_UpdateObjectShadowMaps(char* object);
 void d3_PrepareObjectMaterialClipPlane(char* object, char* context);
 
-extern char* d3_ActiveCamera;
-extern float d3_FrameMinDepth;
-extern float d3_InvViewportZFar;
-extern int d3_MaxLightingUpdateVerts;
-extern int d3_MaxGeometryUpdateVerts;
-extern int d3_FrameUpdatedObjectCount;
-extern unsigned char g_633450;
 extern int g_633494;
 extern int g_633498;
 extern int d3_SineTableReady;
-extern char g_fb9900[];
 extern int g_fc2dc4;
 extern int* g_fc2dc8;
-extern int g_fc2dcc;
 extern int g_fc7b60;
 extern int g_fe73f8;
 extern int g_fe75b0;
@@ -1510,14 +1525,14 @@ char d3_RenderSceneObject(char* object, void* context)
 		bounds = *(char**) (object + 0x1ec);
 		g_fc7b60 += *(int*) (mesh + 0xc);
 		g_fc2dc4 += *(int*) (mesh + 8);
-		OBJECT_FLAGS(object)->mirrored = 0;
-		lod_changed = OBJECT_FLAGS(object)->dirty;
-		OBJECT_FLAGS(object)->was_dirty = lod_changed;
-		OBJECT_FLAGS(object)->dirty = 0;
+		((OBJECT_STATE_BITS*) (object + 0x210))->mirrored = 0;
+		lod_changed = ((OBJECT_STATE_BITS*) (object + 0x210))->dirty;
+		((OBJECT_STATE_BITS*) (object + 0x210))->was_dirty = lod_changed;
+		((OBJECT_STATE_BITS*) (object + 0x210))->dirty = 0;
 		if (*(unsigned int*) (bounds + 0xb0) == d3_CurrentTick) {
 			bounds[0x96d] |= 0x40;
 		}
-		else if (lod_changed || OBJECT_FLAGS(object)->lod_switched) {
+		else if (lod_changed || ((OBJECT_STATE_BITS*) (object + 0x210))->lod_switched) {
 			D3C_29_Res frustum_mask = d3_CalcObjectFrustumMask(object, mesh, (int) d3_ActiveCamera);
 			bounds[0x96d] = *(unsigned char*) &frustum_mask;
 		}
@@ -1526,18 +1541,18 @@ char d3_RenderSceneObject(char* object, void* context)
 			g_fe75b0 += *(int*) (mesh + 8);
 			g_633498++;
 			sort_base = 1;
-			if (OBJECT_FLAGS(object)->lod_switched) {
+			if (((OBJECT_STATE_BITS*) (object + 0x210))->lod_switched) {
 				*(char**) (object + 0x1cc) = mesh;
 				lod_changed = 1;
-				OBJECT_FLAGS(object)->dirty = lod_changed;
-				if (*(int*) (object + 0x218) == 4 && object != d3_FrameVertexCount &&
+				((OBJECT_STATE_BITS*) (object + 0x210))->dirty = lod_changed;
+				if (*(int*) (object + 0x218) == 4 && object != (char*) d3_FrameVertexCount &&
 					(*(unsigned int*) (*(char**) (object + 0x1ec) + 0x95c) < (unsigned int) LightingUpdateCount ||
 					 d3_LightingUpdatePending)) {
 					d3_UpdateObjectLighting(object);
 				}
-				OBJECT_FLAGS(object)->lod_switched = 0;
+				((OBJECT_STATE_BITS*) (object + 0x210))->lod_switched = 0;
 			}
-			else if (!OBJECT_FLAGS(object)->dirty) {
+			else if (!((OBJECT_STATE_BITS*) (object + 0x210))->dirty) {
 				if (!(*(float*) (bounds + 0x88) > d3_FrameMinDepth)) {
 					depth = *(float*) (bounds + 0x88);
 					d3_FrameMinDepth = depth;
@@ -1548,9 +1563,9 @@ char d3_RenderSceneObject(char* object, void* context)
 				}
 			}
 			if (((unsigned char) object[0x211] >> 2) & g_633450 & d3d_AppliedOptions.shadows & 1) {
-				SHADOWS_DRAWN = 0;
+				(*(unsigned int*) &d3s_ShadowsDrawn) = 0;
 				d3_UpdateObjectShadowMaps(object);
-				if (SHADOWS_DRAWN > 0) {
+				if ((*(unsigned int*) &d3s_ShadowsDrawn) > 0) {
 					goto project;
 				}
 			}
@@ -1571,14 +1586,14 @@ char d3_RenderSceneObject(char* object, void* context)
 				);
 				d3_ProjectObjectVertices(object);
 			}
-			if (object != d3_FrameVertexCount && *(int*) (object + 0x218) == 4 &&
+			if (object != (char*) d3_FrameVertexCount && *(int*) (object + 0x218) == 4 &&
 				*(unsigned int*) (bounds + 0x95c) < (unsigned int) LightingUpdateCount &&
 				(unsigned int) d3_FrameUpdatedObjectCount < (unsigned int) d3_MaxLightingUpdateVerts) {
 				d3_FrameUpdatedObjectCount += *(int*) (mesh + 8);
 				d3_UpdateObjectLighting(object);
 			}
 			d3_PrepareObjectMaterialClipPlane(object, g_fb9900);
-			if (object == d3_FrameVertexCount || (unsigned char) mesh[0x190] < 0xff || (mesh[0x192] & 1)) {
+			if (object == (char*) d3_FrameVertexCount || (unsigned char) mesh[0x190] < 0xff || (mesh[0x192] & 1)) {
 				sort_base = 0x4000;
 			}
 			count = g_fe73f8 - g_fc2dcc;
@@ -1600,7 +1615,7 @@ char d3_RenderSceneObject(char* object, void* context)
 					else {
 						*g_fc2dc8 = 0;
 					}
-					*(char**) (face + 0xc) = MATERIAL_STATES + (face[0x24] & 0x3f) * 0x68;
+					*(char**) (face + 0xc) = ((char*) d3_FrustumPlaneSets) + (face[0x24] & 0x3f) * 0x68;
 					g_fc2dc8 += 2;
 					g_fc2dcc++;
 				}
@@ -1625,7 +1640,7 @@ char d3_RenderSceneObject(char* object, void* context)
 					if (resource) {
 						*(unsigned int*) (resource + 0x54) = d3_CurrentTick;
 					}
-					*(char**) (face + 0xc) = MATERIAL_STATES + (face[0x24] & 0x3f) * 0x68;
+					*(char**) (face + 0xc) = ((char*) d3_FrustumPlaneSets) + (face[0x24] & 0x3f) * 0x68;
 					g_fc2dc8 += 2;
 					g_fc2dcc++;
 				}
@@ -1634,7 +1649,7 @@ char d3_RenderSceneObject(char* object, void* context)
 		}
 		if ((((unsigned char) object[0x213] >> 1) | lod_changed) & ((unsigned char) object[0x211] >> 2) &
 			d3d_AppliedOptions.shadows & g_633450 & 1) {
-			SHADOWS_DRAWN = 0;
+			(*(unsigned int*) &d3s_ShadowsDrawn) = 0;
 			if (lod_changed) {
 				d3_ProjectNodeShadows(object);
 			}
@@ -1642,7 +1657,7 @@ char d3_RenderSceneObject(char* object, void* context)
 				d3_UpdateObjectShadowMaps(object);
 			}
 		}
-		if (object != d3_FrameVertexCount && *(int*) (object + 0x218) == 4 &&
+		if (object != (char*) d3_FrameVertexCount && *(int*) (object + 0x218) == 4 &&
 			*(unsigned int*) (bounds + 0x95c) < (unsigned int) LightingUpdateCount &&
 			(unsigned int) d3_SineTableReady < (unsigned int) d3_MaxGeometryUpdateVerts) {
 			d3_SineTableReady += *(int*) (mesh + 8);
@@ -1652,8 +1667,7 @@ char d3_RenderSceneObject(char* object, void* context)
 	}
 	return 1;
 }
-#endif
-
+#else
 /* --- d3_UpdateSceneObjectLodAndBounds.c --- */
 
 /* Object flag byte at +0x214. */
@@ -1666,7 +1680,6 @@ typedef struct {
 	unsigned char rest : 3;
 } ObjFlags214;
 
-#if !defined(REBREW_GOLD)
 /* forward decls removed: d3_SelectObjectLod and d3_UpdateObjectCameraTransform defined above */
 D3C_29_Res d3_TestObjectFrustum(char* a0, char* a1, int a2);
 
@@ -1721,10 +1734,8 @@ unsigned char d3_UpdateSceneObjectLodAndBounds(char* o)
 	}
 	return result;
 }
-#endif
 
 /* --- d3_RenderRootSceneObjects.c --- */
-#if !defined(REBREW_GOLD)
 /* Builds one renderable particle per visible entity slot: allocates the
  * pool record, fills its transform and colour fields and links it into the
  * active list, or re-submits an already lit slot through the device. */
@@ -1741,11 +1752,8 @@ struct D3_DEVICE_VIEW {
 	D3_DEVICE_VTABLE* vtbl;
 };
 
-extern void* d3_Direct3DDevice8;
-#define D3_DEVICE ((D3_DEVICE_VIEW*) d3_Direct3DDevice8)
 extern int d3_RenderedRootObjectCount;
 extern void* d3_PlanarReflectionTarget;
-extern int d3_RenderedVertexCount, d3_RenderedFaceCount;
 typedef struct {
 	char pad0[0x1dc];
 	float f1dc;
@@ -1844,10 +1852,16 @@ unsigned char d3_RenderRootSceneObjects(int scene_object)
 		else {
 			if (!flag) {
 				d3_SelectActiveObjectLights(light_radius, light_scale, render_object->f280, 0, 0);
-				D3_DEVICE->vtbl->SetTransform(D3_DEVICE, 0x100, (void*) (*(int*) (scene_object + 0x1ec) + 0x48));
+				((D3_DEVICE_VIEW*) d3_Direct3DDevice8)
+					->vtbl->SetTransform(
+						(D3_DEVICE_VIEW*) d3_Direct3DDevice8,
+						0x100,
+						(void*) (*(int*) (scene_object + 0x1ec) + 0x48)
+					);
 				flag = 1;
 			}
-			D3_DEVICE->vtbl->SetTexture(D3_DEVICE, 0, (void*) rec[0x14]);
+			((D3_DEVICE_VIEW*) d3_Direct3DDevice8)
+				->vtbl->SetTexture((D3_DEVICE_VIEW*) d3_Direct3DDevice8, 0, (void*) rec[0x14]);
 			d3_SetRenderMaterialState(
 				*(unsigned char*) ((char*) rec + 0x58),
 				(*(unsigned char*) ((char*) rec + 0x54) & 1) * 2 | (*(unsigned char*) ((char*) rec + 0x5a) & 1),
@@ -1910,10 +1924,7 @@ void d3_SetFogRange(float a, float b)
 	d3_InvalidateSceneRenderCache(0);
 }
 
-#if defined(REBREW_GOLD)
-extern unsigned char g_633450;
-#include "Develop/Units/dd_vesa/dd_device.h"
-
+#ifdef REBREW_GOLD
 /* ADDRESS: GOLD 0x0043a6f0 */
 /* ADDRESS: GOLDDE 0x0043a6f0 */
 void d3_SetFog(float fog_start, float fog_end, int fog_color)
@@ -2150,14 +2161,10 @@ void d3_RenderSortedTrianglesSW(void)
 	}
 	dd_UnlockDrawingBuffer();
 }
-#endif
 
 /* --- d3_RadixSortRenderEntries.c --- */
-#if defined(REBREW_GOLD)
 extern unsigned char* d3_RadixSource;
 extern unsigned int d3_RadixHistogram[256];
-extern void* d3_PolyList1;
-extern void* d3_PolyList2;
 extern unsigned char* d3_RadixDestination;
 
 /* ADDRESS: GOLD 0x0043b300 */
@@ -2619,17 +2626,9 @@ void d3_RadixSortRenderEntries(unsigned int count, unsigned char short_keys)
 #endif
 	}
 }
-#endif
 
 /* --- d3_FlushRenderQueues.c --- */
-#if defined(REBREW_GOLD)
-extern unsigned char g_633450;
 extern int d3_SoftwareVertexCount;
-extern int g_fc2dcc;
-extern int g_fc7b60;
-extern int g_fc2dc4;
-extern int g_fe75b0;
-extern int* g_fc2dc8;
 
 /* ADDRESS: GOLD 0x0043b600 */
 /* ADDRESS: GOLDDE 0x0043b600 */
@@ -2655,8 +2654,14 @@ void d3_FlushRenderQueues(void)
 #endif
 
 /* --- d3_GetLastRenderedFaceCount.c --- */
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 extern int d3_LastRenderedFaceCount;
+extern int d3_LastFrameFaceCount;
+extern int d3_LastRenderedVertexCount;
+extern int d3_LastFrameVertexCount;
+extern int d3_LastFramePolyCount;
+extern int d3_LastSceneAuxStat;
+extern int d3_LastSceneStat;
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x00438a10 */
 int d3_GetLastRenderedFaceCount(void)
 {
@@ -2664,8 +2669,6 @@ int d3_GetLastRenderedFaceCount(void)
 }
 
 /* --- d3_GetLastFrameFaceCount.c --- */
-extern int d3_LastFrameFaceCount;
-
 /* ADDRESS: GOLDTL 0x00438a20 */
 int d3_GetLastFrameFaceCount(void)
 {
@@ -2673,7 +2676,6 @@ int d3_GetLastFrameFaceCount(void)
 }
 
 /* --- d3_GetAuxiliaryFrameStatistic.c --- */
-extern int d3_AuxiliaryFrameStat;
 /* ADDRESS: GOLDTL 0x00438a30 */
 int d3_GetAuxiliaryFrameStatistic(void)
 {
@@ -2681,7 +2683,6 @@ int d3_GetAuxiliaryFrameStatistic(void)
 }
 
 /* --- d3_GetLastRenderedVertexCount.c --- */
-extern int d3_LastRenderedVertexCount;
 /* ADDRESS: GOLDTL 0x00438a40 */
 int d3_GetLastRenderedVertexCount(void)
 {
@@ -2689,9 +2690,6 @@ int d3_GetLastRenderedVertexCount(void)
 }
 
 /* --- d3_GetLastFrameStats.c --- */
-extern int d3_LastFramePolyCount;
-extern int d3_LastSceneAuxStat;
-extern int d3_LastSceneStat;
 /* ADDRESS: GOLDTL 0x00438a50 */
 int d3_GetLastFramePolyCount(void)
 {
@@ -2712,28 +2710,13 @@ int d3_GetLastSceneStatistic(void)
 #endif
 
 /* --- d3_InvalidateNodeRenderCacheCallback.c --- */
-/* Flag bytes of an object: the cache is stale, and the two flags of a valid cache. */
-#ifdef REBREW_GOLD
-#define OBJECT_FLAGS_OFF 0x210
-#define OBJECT_CACHE_FLAG_OFF 0x212
-#define OBJECT_CACHE_FLAG 0x80
-#define OBJECT_CACHE_FLAG2_OFF 0x213
-#define OBJECT_CACHE_FLAG2 0x01
-#else
-#define OBJECT_FLAGS_OFF 0x214
-#define OBJECT_CACHE_FLAG_OFF 0x216
-#define OBJECT_CACHE_FLAG 0x20
-#define OBJECT_CACHE_FLAG2_OFF 0x216
-#define OBJECT_CACHE_FLAG2 0x40
-#endif
-
 /* ADDRESS: GOLD 0x0043b670 */
 /* ADDRESS: GOLDTL 0x00438a80 */
 /* ADDRESS: GOLDDETL 0x00431c60 */
 /* ADDRESS: GOLDDE 0x0043b670 */
 char d3_InvalidateNodeRenderCacheCallback(char* object, char clearBit)
 {
-	*(unsigned char*) (object + OBJECT_FLAGS_OFF) |= 4;
+	*(unsigned char*) (object + OBJECT_LIST_FLAGS) |= 4;
 	if (clearBit != 0) {
 		*(unsigned char*) (object + OBJECT_CACHE_FLAG_OFF) &= ~OBJECT_CACHE_FLAG;
 	}
@@ -2742,43 +2725,23 @@ char d3_InvalidateNodeRenderCacheCallback(char* object, char clearBit)
 }
 
 /* --- d3_InvalidateSubTreeFlags.c --- */
-#ifdef REBREW_GOLD
-char d3_InvalidateNodeRenderCacheCallback(char* p, char clearBit);
-#define CAMERA_HELPER_LIST ((int) &d3_ActiveScene)
-#define CAMERA_HELPER_CALLBACK ((int) d3_InvalidateNodeRenderCacheCallback)
-#else
-extern int d3_ActiveScene;
-char d3_InvalidateNodeRenderCacheCallback(char* p, char clearBit);
-#define CAMERA_HELPER_LIST &d3_ActiveScene
-#define CAMERA_HELPER_CALLBACK (int) d3_InvalidateNodeRenderCacheCallback
-#endif
-
-#if !defined(REBREW_GOLD)
-/* forward decl removed: d3_VisitSceneObjects defined above */
-#endif
-extern int d3_ActiveScene;
-
 /* ADDRESS: GOLDDETL 0x00431ca0 */
 /* ADDRESS: GOLDDE 0x0043b6b0 */
 void d3_InvalidateSubTreeFlags(int node, int clearBit)
 {
 	d3_VisitSceneObjects(
-		*(char**) CAMERA_HELPER_LIST,
+		*(char**) &d3_ActiveScene,
 		(char*) node,
 		0x1ff,
-		(char (*)(char*, void*)) CAMERA_HELPER_CALLBACK,
+		(char (*)(char*, void*)) d3_InvalidateNodeRenderCacheCallback,
 		(void*) (clearBit & 0xff)
 	);
 }
 
 /* --- d3_InvalidateSceneRenderCache.c --- */
-extern int d3_FrameVertexCount;
 extern int d3s_BuildingPointCount;
 extern int d3s_BuildingPolyCount;
 #ifdef REBREW_GOLD
-/* forward decl removed: d3_VisitSceneObjects defined above */
-char d3_InvalidateNodeRenderCacheCallback(char* a, char b);
-/* forward decl removed: d3_ResetSkyDomeNormals from d3_object.h */
 /* ADDRESS: GOLD 0x0043b6e0 */
 /* ADDRESS: GOLDDE 0x0043b6e0 */
 void d3_InvalidateSceneRenderCache(unsigned char a)
@@ -2939,7 +2902,6 @@ void d3_SetObjectPositionXYZ(int a, int b, int c, int d)
 /* --- d3_SetObjectRotation.c --- */
 
 /* forward decl removed: d3_InvalidateSubTreeFlags defined above */
-void d3_InvalidateSceneRenderCache(unsigned char);
 /* forward decl removed: d3_BuildEulerRotationMatrix defined above */
 /* forward decl removed: d3_TraverseSceneObjects defined above */
 /* forward decl removed: d3_ClearAuxSlotState from header */
@@ -2987,24 +2949,9 @@ void d3_SetObjectEulerRotation(int object, int x, int y, int z)
 
 /* --- d3_SetViewport.c --- */
 #ifdef REBREW_GOLD
-extern float d3_ViewportWidthF;
-extern float d3_ViewportHeightF;
-extern int d3_ViewportRect[4];
-extern float d3_ProjectionDist;
-extern float d3_ViewportZNear;
-extern float d3_ViewportZFar;
-extern char d3_HardwareAvailable;
-extern float d3_ViewportHalfWidth;
-extern float d3_ViewportCenterX;
 extern int d3_ViewportBottomFixed16;
-extern float d3_ViewportHalfHeight;
-extern float d3_ViewportCenterY;
-extern float d3_InvViewportZFar;
 extern char g_631222;
 extern char g_631223;
-extern float d3_ProjectionScaleY;
-extern float d3_ViewportX;
-extern float d3_ViewportY;
 extern float g_fc2ddc;
 
 void d3d_SetViewportProjection(float, float, float, float, float, float);
@@ -3061,11 +3008,6 @@ void d3_SetViewport(float w, float h, float x, float y, float znear, float zfar,
 	d3_InvalidateSceneRenderCache(0);
 }
 #else
-#include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/Units/d3/d3_object.h"
-
-void d3_InvalidateSceneRenderCache(unsigned char);
-
 /* Sets the 3D viewport (size, origin, depth range, view distance, screen
  * mode) and rebuilds the projection when anything changed. */
 /* ADDRESS: GOLDTL 0x00438da0 */
@@ -3137,12 +3079,7 @@ void d3_SetProjectionDistance(float v)
 #endif
 
 /* --- d3_SetHardwareRendering.c --- */
-#if defined(REBREW_GOLD)
-extern unsigned char g_633450;
-
-extern char d3_HardwareAvailable;
-extern char d3_Initialized;
-
+#ifdef REBREW_GOLD
 void d3_ResetFloorTileCache(void);
 void d3_InvalidateSkyGrid(char*, char);
 void UpdateSceneLighting(unsigned char);
@@ -3180,18 +3117,9 @@ void d3_SetHardwareRendering(int enabled)
 
 /* --- d3_Init.c --- */
 #ifdef REBREW_GOLD
-#include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/Units/d3/d3_d3d_device.h"
-#include "Develop/Units/d3/d3_floor_gold.h"
-#include "Develop/Units/d3/d3_object.h"
-extern char d3_ClipVertices[];
 extern char d3_AnimListTailSentinel[360];
 extern int d3_SceneBackgroundColor;
 extern unsigned int d3s_ShadowCellCount;
-extern void* d3_PolyList1;
-extern void* d3_PolyList2;
-extern int g_fc2dcc;
-extern int* g_fc2dc8;
 extern unsigned char dd_BlueBits;
 extern unsigned char dd_GreenBits;
 extern unsigned char dd_RedBits;
@@ -3232,40 +3160,23 @@ typedef struct {
 /* SIZE 0x60 */
 
 extern D3C_52_D3_INIT_CONFIG d3_InitConfig;
-extern char d3_Universes[64][992];
-extern char d3_HardwareAvailable;
-#define GOLD_SHADOW_OBJECT (*(char**) &d3_FrameVertexCount)
 
 void d2_NoOp(void);
 int rand(void);
 char dd_SelectDirectDrawDriver(int mode, int driver, int a2, int a3);
-/* forward decl removed: d3d_SelectRenderDevice defined above */
 char dd_InitDisplayMode(unsigned int w, unsigned int h, int driver, int mode, int a2, int a3, unsigned char flags);
 void dd_SetSoftwareClipRect(int x0, int y0, int x1, int y1);
-/* forward decl removed: m_alloc from m_alloc.h */
 void d3_InitSineTable(int count, int lights);
-/* forward decl removed: d3d_CreateRenderDevice defined above */
-/* forward decl removed: d3_SetZEnable defined above */
 void d3_InitFloorTileRenderer(int a, unsigned int b, unsigned char c, unsigned char d);
 void d3_InitShadowSystem(int bpp, int a, int b, int c, int d, int e, int f);
-#ifdef REBREW_GOLD
 void d3_AddObjectDrawData(D3_OBJECT_VIEW_GOLD* o);
-#else
-void d3_AddObjectDrawData(D3_OBJECT_VIEW_TL* o);
-#endif
 void d3_AllocObjectGeometry(char* geometry);
 void d3_SetHardwareRendering(int on);
 void d3_SetViewport(float, float, float, float, float, float, float, int, int);
 void d3_ResetRenderGeometryScratch(void);
 
-extern char d3_SceneRootSentinel[];
-extern char d3_AnimListSentinel[];
-extern char d3_ModelListSentinel[];
 extern char d3_ModelListTailSentinel[];
-extern int d3_ObjectBasePathDir;
 #else
-#include "Develop/Units/m_alloc/m_alloc.h"
-double atan2(double, double);
 #pragma intrinsic(atan2)
 
 typedef struct {
@@ -3292,9 +3203,6 @@ typedef struct {
 } D3C_52_D3_INIT_CONFIG;
 /* SIZE 0x58 */
 
-#include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/Units/d3/d3_camera.h"
-#include "Develop/Units/d3/d3_object.h"
 extern D3C_52_D3_INIT_CONFIG d3_InitConfig;
 extern char g_1042fc4;
 extern char g_1042fc5;
@@ -3306,7 +3214,6 @@ extern char d3_ModelListEndSentinel[];
 extern int g_1052ba0;
 extern int g_1042324;
 extern char d3_AnimListEndSentinel[];
-extern char d3_Universes[64][992];
 
 void d3_SetZEnableMode(char on);
 void d3_SetViewport(float, float, float, float, float, float, float, int, int);
@@ -3460,18 +3367,18 @@ char d3_Init(D3C_52_D3_INIT_CONFIG* cfg, int window, int instance)
 	d3_InitFloorTileRenderer(0x400, 0x40 >> d3_InitConfig.tileShift, d3_InitConfig.b38, d3_InitConfig.b30);
 	d3_InitShadowSystem(d3_InitConfig.shadowBpp, 0x80, 0x40, 0x20, 0, 0x40, 0x20);
 	InitColorTable();
-	GOLD_SHADOW_OBJECT = d3_SpawnObject(4, "shadow_fake");
-	*(int*) (GOLD_SHADOW_OBJECT + 0x214) = 3;
-	*(unsigned char*) (GOLD_SHADOW_OBJECT + 0x211) |= 0x20;
-	d3_AddObjectDrawData((void*) GOLD_SHADOW_OBJECT);
-	*(unsigned char*) (*(char**) (GOLD_SHADOW_OBJECT + 0x1ec) + 0x96c) = 1;
-	*(char**) (GOLD_SHADOW_OBJECT + 0x1cc) = *(char**) (GOLD_SHADOW_OBJECT + 0x1ec) + 0xf4;
-	*(int*) (*(char**) (GOLD_SHADOW_OBJECT + 0x1cc) + 0x10) = 0;
-	*(int*) (*(char**) (GOLD_SHADOW_OBJECT + 0x1cc) + 8) = (d3s_ShadowCellCount >> 4) * 25;
-	*(int*) (*(char**) (GOLD_SHADOW_OBJECT + 0x1cc) + 0xc) = *(int*) &d3s_ShadowCellCount * 2;
-	d3_AllocObjectGeometry(*(char**) (GOLD_SHADOW_OBJECT + 0x1cc));
-	*(int*) (*(char**) (GOLD_SHADOW_OBJECT + 0x1cc) + 8) = 0;
-	*(int*) (*(char**) (GOLD_SHADOW_OBJECT + 0x1cc) + 0xc) = 0;
+	(*(char**) &d3_FrameVertexCount) = d3_SpawnObject(4, "shadow_fake");
+	*(int*) ((*(char**) &d3_FrameVertexCount) + 0x214) = 3;
+	*(unsigned char*) ((*(char**) &d3_FrameVertexCount) + 0x211) |= 0x20;
+	d3_AddObjectDrawData((void*) (*(char**) &d3_FrameVertexCount));
+	*(unsigned char*) (*(char**) ((*(char**) &d3_FrameVertexCount) + 0x1ec) + 0x96c) = 1;
+	*(char**) ((*(char**) &d3_FrameVertexCount) + 0x1cc) = *(char**) ((*(char**) &d3_FrameVertexCount) + 0x1ec) + 0xf4;
+	*(int*) (*(char**) ((*(char**) &d3_FrameVertexCount) + 0x1cc) + 0x10) = 0;
+	*(int*) (*(char**) ((*(char**) &d3_FrameVertexCount) + 0x1cc) + 8) = (d3s_ShadowCellCount >> 4) * 25;
+	*(int*) (*(char**) ((*(char**) &d3_FrameVertexCount) + 0x1cc) + 0xc) = *(int*) &d3s_ShadowCellCount * 2;
+	d3_AllocObjectGeometry(*(char**) ((*(char**) &d3_FrameVertexCount) + 0x1cc));
+	*(int*) (*(char**) ((*(char**) &d3_FrameVertexCount) + 0x1cc) + 8) = 0;
+	*(int*) (*(char**) ((*(char**) &d3_FrameVertexCount) + 0x1cc) + 0xc) = 0;
 	d3_SetHardwareRendering(*(int*) &d3_HardwareAvailable & 0xff);
 	d3_Initialized = 1;
 	d3_SetViewport(
@@ -3698,12 +3605,9 @@ extern char* d3_MegaCamera;
 void d3_SelectSceneContext(int a, int b);
 #ifdef REBREW_GOLD
 void d3_DisposeObject(D3_OBJECT_VIEW_GOLD* obj);
-#else
-void d3_DisposeObject(D3_OBJECT_VIEW_TL* obj);
-#endif
-#ifdef REBREW_GOLD
 void d3_ReleaseRenderDeviceContext(D3_FLOOR_GOLD* a);
 #else
+void d3_DisposeObject(D3_OBJECT_VIEW_TL* obj);
 void d3_ReleaseRenderDeviceContext(D3_FLOOR_TL* a);
 #endif
 /* forward decl removed: d3_FreeSkyDome from d3_object.h */
@@ -3776,33 +3680,25 @@ void d3_ResetScene(void)
 /* --- d3_Shutdown.c --- */
 void d3_ShutdownShadowSystem(void);
 extern char d3_GoldInitialized;
-extern char d3_HardwareAvailable;
 extern unsigned int g_633dc4;
-extern void* g_633448;
 extern int g_633444;
 extern char g_fd7c20;
 extern char g_fe7420;
-extern char* d3_ObjectListHead;
 extern char g_fc2700;
 extern char* g_fb98f4;
 extern char g_fb9280[];
 extern int g_6338c4;
 extern char* g_633738;
-extern int d3_ActiveScene;
 extern char* g_fc2ffc;
 extern char g_fc4a40;
 extern char* g_fc26e0;
 extern char g_fe7440;
-extern char g_fb9900[];
 extern int g_fb9904;
 extern void* g_fb9908;
 extern void* g_fe75c0;
 extern void* g_fba940;
 #ifdef REBREW_GOLD
-#include "Develop/Units/d3/d3_animation.h"
-#include "Develop/Units/m_alloc/m_alloc.h"
 void d3_SelectSceneContext(int, int);
-void d3_DisposeObject(D3_OBJECT_VIEW_GOLD* obj);
 void d3_FreeMeshObject(char*);
 void d3_DestroyFloor(char*);
 void d3_FreeSkyDome(char*);
@@ -3920,30 +3816,10 @@ typedef struct {
 
 typedef void (*node_fn_439490)(char* node);
 
-extern char d3_Initialized;
-#include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/client_types.h"
-extern D3_SCENE_CONTEXT_SLOT d3_SceneContextSlots[64];
-extern char* d3_MegaCamera;
-extern void* d3_RenderNodePool;
-
 void d3_SelectSceneContext(int a, int b);
-#ifdef REBREW_GOLD
-void d3_DisposeObject(D3_OBJECT_VIEW_GOLD* obj);
-#else
-void d3_DisposeObject(D3_OBJECT_VIEW_TL* obj);
-#endif
 void d3_FreeMeshObject(char* p);
-#ifdef REBREW_GOLD
-void d3_ReleaseRenderDeviceContext(D3_FLOOR_GOLD* a);
-#else
-void d3_ReleaseRenderDeviceContext(D3_FLOOR_TL* a);
-#endif
-/* forward decl removed: d3_FreeSkyDome from d3_object.h */
 void m_FreeTracked(void* p);
 void d3_ReleaseRenderVertexBuffer(void);
-#include "Develop/Units/d3/d3_animation.h"
-/* forward decl removed: m_pool_free_all from m_alloc.h */
 void d3_DestroySkySystem(void);
 void d3_ShutdownNoop(void);
 void d3_ReleaseAllRenderTextures(void);
@@ -4023,56 +3899,8 @@ void d3_Shutdown(void)
 #endif
 
 /* --- d3_ConfigureSceneRenderQuality.c --- */
-#if !defined(REBREW_GOLD)
-/* SIZE 0x3dc */
-typedef struct Player {
-	int active;
-	char rest[0x3d8];
-} Player;
-
-extern D3_SCENE_CONTEXT_SLOT d3_SceneContextSlots[64];
-
-void d3_SelectSceneContext(int, int);
-
-/* ADDRESS: GOLDDETL 0x004325a0 */
-void d3_ConfigureSceneRenderQuality(
-	unsigned char floor_mipmapping,
-	int unused,
-	unsigned char texture_mip_skip,
-	unsigned int requested_shadow_texture_size,
-	SCENE_PROGRESS progress
-)
-{
-	int previous_context;
-	unsigned int context_index;
-	unsigned int max_shadow_texture_size;
-
-	previous_context = d3_CurrentContextIndex;
-	d3_ResetSceneAuxSlots();
-	for (context_index = 0; context_index < 64; context_index++) {
-		if (context_index != (unsigned int) previous_context &&
-			((Player*) d3_SceneContextSlots)[context_index].active != 0) {
-			d3_SelectSceneContext(context_index, 1);
-			d3_ResetSceneAuxSlots();
-		}
-	}
-	d3_SelectSceneContext(previous_context, 1);
-	max_shadow_texture_size = d3_ShadowMaxTextureSize;
-	d3_ReleaseAllShadowTextures();
-	d3_RenderQualityFlags.shadows = requested_shadow_texture_size > 0;
-	d3_ShadowTextureSize = max_shadow_texture_size < requested_shadow_texture_size ? max_shadow_texture_size
-																				   : requested_shadow_texture_size;
-	d3_AllocShadowTextures();
-	d3_SetFloorMipmapping(floor_mipmapping);
-	if (d3_TextureMipSkip != texture_mip_skip) {
-		d3_TextureMipSkip = texture_mip_skip;
-		d3_ReloadAllTextures(progress);
-	}
-}
-#endif
-
+#ifdef REBREW_GOLD
 /* --- d3_SetTextureQuality.c --- */
-#if defined(REBREW_GOLD)
 /* Inferred name; sets floor texture options, shadows and texture detail. */
 /* ADDRESS: GOLD 0x0043c4e0 */
 /* ADDRESS: GOLDDE 0x0043c4e0 */
@@ -4096,16 +3924,8 @@ void d3_SetTextureQuality(
 		d3_ReloadAllTextures(1, progress);
 	}
 }
-#endif
 
 /* --- d3_SpawnObject.c --- */
-#if defined(REBREW_GOLD)
-#include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/Units/d3/d3_object.h"
-#include "Develop/Units/d3/d3_object_view_gold.h"
-
-/* forward decls removed: m_alloc from m_alloc.h, strncpy from string.h */
-
 /* ADDRESS: GOLD 0x0043c570 */
 /* ADDRESS: GOLDDE 0x0043c570 */
 char* d3_SpawnObject(int kind, char* name)
@@ -4153,11 +3973,49 @@ char* d3_SpawnObject(int kind, char* name)
 	return o;
 }
 #else
-#include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/Units/d3/d3_object.h"
-#include "Develop/Units/d3/d3_object_view_tl.h"
+/* SIZE 0x3dc */
+typedef struct Player {
+	int active;
+	char rest[0x3d8];
+} Player;
 
-/* forward decls removed: m_alloc from m_alloc.h, strncpy from string.h */
+void d3_SelectSceneContext(int, int);
+
+/* ADDRESS: GOLDDETL 0x004325a0 */
+void d3_ConfigureSceneRenderQuality(
+	unsigned char floor_mipmapping,
+	int unused,
+	unsigned char texture_mip_skip,
+	unsigned int requested_shadow_texture_size,
+	SCENE_PROGRESS progress
+)
+{
+	int previous_context;
+	unsigned int context_index;
+	unsigned int max_shadow_texture_size;
+
+	previous_context = d3_CurrentContextIndex;
+	d3_ResetSceneAuxSlots();
+	for (context_index = 0; context_index < 64; context_index++) {
+		if (context_index != (unsigned int) previous_context &&
+			((Player*) d3_SceneContextSlots)[context_index].active != 0) {
+			d3_SelectSceneContext(context_index, 1);
+			d3_ResetSceneAuxSlots();
+		}
+	}
+	d3_SelectSceneContext(previous_context, 1);
+	max_shadow_texture_size = d3_ShadowMaxTextureSize;
+	d3_ReleaseAllShadowTextures();
+	d3_RenderQualityFlags.shadows = requested_shadow_texture_size > 0;
+	d3_ShadowTextureSize = max_shadow_texture_size < requested_shadow_texture_size ? max_shadow_texture_size
+																				   : requested_shadow_texture_size;
+	d3_AllocShadowTextures();
+	d3_SetFloorMipmapping(floor_mipmapping);
+	if (d3_TextureMipSkip != texture_mip_skip) {
+		d3_TextureMipSkip = texture_mip_skip;
+		d3_ReloadAllTextures(progress);
+	}
+}
 
 /* ADDRESS: GOLDTL 0x00439750 */
 /* ADDRESS: GOLDDETL 0x00432660 */
@@ -4212,9 +4070,6 @@ char* d3_SpawnObject(int kind, char* name)
 extern int d3_SceneResourceCount;
 extern void* d3_SceneResourceTable;
 #ifdef REBREW_GOLD
-#include "Develop/Units/d3/d3_object.h"
-#include "Develop/Units/m_alloc/m_alloc.h"
-extern char g_fb9900[];
 char d3_FreeObjectLightNodes(char*, int);
 /* forward decl removed: d3_VisitSceneObjects defined above */
 char d3_ClearMatchingAuxSlot(char* this, int id);
@@ -4263,9 +4118,6 @@ void d3_CleanupObjectResources(D3_OBJECT_VIEW_GOLD* o)
 	d3_CleanupObjectDrawData((D3_OBJECT*) o);
 }
 #else
-#include "Develop/Units/d3/d3_object.h"
-
-/* forward decl removed: d3_VisitSceneObjects defined above */
 char d3_ClearMatchingAuxSlot(char* this, int id);
 
 /* ADDRESS: GOLDDETL 0x00432770 */
@@ -4295,6 +4147,7 @@ void d3_CleanupObjectResources(D3_OBJECT_VIEW_TL* o)
 
 typedef void (*dispose_fn_4398d0)(char* obj);
 
+/* Kept to preserve MSVC6 stack-slot parity in GOLDDETL 0x00433050 (d3_CloneObject). */
 extern int d3_SceneResourceCount;
 extern void* d3_SceneResourceTable;
 extern char d3_Universes[64][992];
@@ -4303,15 +4156,11 @@ extern char g_fb9900[];
 void d3_SelectSceneContext(int a, int b);
 void d3_FreeObjectAnimation(char* obj);
 char d3_ClearMatchingAuxSlot(char* this, int id);
-#if !defined(REBREW_GOLD)
-/* forward decl removed: d3_VisitSceneObjects defined above */
-#endif
 
 void d3snd_StopSourceVoiceSafe(int a);
 
-#if defined(REBREW_GOLD)
+#ifdef REBREW_GOLD
 char d3_FreeObjectLightNodes(char* obj, int id);
-/* forward decl removed: d3_VisitSceneObjects defined above */
 
 /* ADDRESS: GOLD 0x0043c7a0 */
 /* ADDRESS: GOLDDE 0x0043c7a0 */
@@ -4478,25 +4327,6 @@ void d3_DisposeObject(D3_OBJECT_VIEW_TL* obj)
 
 /* --- d3_RegisterSceneObject.c --- */
 
-/* forward decl removed: d3_SetObjectRotation defined below */
-
-/* Offsets of the list links, the flags and the scene of an object. */
-#ifdef REBREW_GOLD
-#undef OBJECT_NEXT
-#define OBJECT_NEXT 0x1f0
-#define OBJECT_PREVIOUS 0x1f4
-#define OBJECT_SCENE 0x208
-#undef OBJECT_LIST_FLAGS
-#define OBJECT_LIST_FLAGS 0x210
-#else
-#undef OBJECT_NEXT
-#define OBJECT_NEXT 0x1f4
-#define OBJECT_PREVIOUS 0x1f8
-#define OBJECT_SCENE 0x20c
-#undef OBJECT_LIST_FLAGS
-#define OBJECT_LIST_FLAGS 0x214
-#endif
-
 /* ADDRESS: GOLD 0x0043ca20 */
 /* ADDRESS: GOLDDETL 0x004329b0 */
 /* ADDRESS: GOLDDE 0x0043ca20 */
@@ -4518,8 +4348,6 @@ void d3_RegisterSceneObject(char* object)
 
 /* --- d3_object.c --- */
 
-extern char d3_ClipVertices[];
-
 typedef struct D3_RELEASE_COL {
 	unsigned char a;
 	unsigned char b;
@@ -4534,33 +4362,7 @@ typedef struct D3_RELEASE_SLOT {
 
 typedef void (*D3_MODEL_RELEASE_FN)(char*);
 
-/* forward decl removed: d3_ChangeObjectTransparency defined below */
 void d3_ReleaseObjectResources(char*);
-
-/* Offsets in the drawing data of an object part and in its mesh. */
-#ifdef REBREW_GOLD
-#define PART_MESH 0x10
-#define PART_TEXTURES 0x14
-#define PART_MATERIAL 0x18
-#define PART_ANIMS 0x84
-#define PART_ALPHA 0x190
-#define MESH_TEXTURE_COUNT 0x1e0
-#define MESH_RELEASE 0x1e8
-#else
-#define PART_MESH 0x318
-#define PART_TEXTURES 0x31c
-#define PART_MATERIAL 0x320
-#define PART_ANIMS 0x390
-#define PART_ALPHA 0x49c
-#define MESH_TEXTURE_COUNT 0x1e4
-#define MESH_RELEASE 0x1ec
-#endif
-
-#ifdef REBREW_GOLD
-void d3_DisposeObject(D3_OBJECT_VIEW_GOLD* obj);
-#else
-void d3_DisposeObject(D3_OBJECT_VIEW_TL* obj);
-#endif
 
 /* Inferred name and placement; this removes a list node, not its hierarchy. */
 /* ADDRESS: GOLDDETL 0x00432a40 */
@@ -4588,11 +4390,7 @@ void d3_RemoveObjectFromList(D3_OBJECT* object)
 
 /* --- d3_AppendObjectSibling.c --- */
 typedef struct D3C_61_D3_SCENE_NODE {
-#if defined(REBREW_GOLD)
-	char pad0[0x1f0];
-#else
-	char pad0[0x1f4];
-#endif
+	char pad0[OBJECT_NEXT];
 	struct D3C_61_D3_SCENE_NODE* nextSibling;
 	struct D3C_61_D3_SCENE_NODE* previousSibling;
 	struct D3C_61_D3_SCENE_NODE* parent;
@@ -4622,11 +4420,7 @@ void d3_AppendObjectSibling(D3C_61_D3_SCENE_NODE* a, D3C_61_D3_SCENE_NODE* b)
 
 /* --- d3_AttachSceneNode.c --- */
 typedef struct D3C_62_D3_SCENE_NODE {
-#ifdef REBREW_GOLD
-	char pad0[0x1f0];
-#else
-	char pad0[0x1f4];
-#endif
+	char pad0[OBJECT_NEXT];
 	struct D3C_62_D3_SCENE_NODE* nextSibling;
 	struct D3C_62_D3_SCENE_NODE* previousSibling;
 	struct D3C_62_D3_SCENE_NODE* parent;
@@ -4793,11 +4587,6 @@ void d3_CleanupObjectDrawData(D3_OBJECT* object)
 	object->kontext = 0;
 }
 
-/* Inferred auxiliary cleanup; per-record providers retain their native identities. */
-#ifdef REBREW_GOLD
-/* forward decl removed: d3_ReleaseMeshSlotTextures defined above */
-#endif
-
 /* --- d3_ResetMorphExt.c --- */
 typedef struct D3_MORPH_SLOT_STATE {
 	int f0;
@@ -4905,8 +4694,6 @@ void d3_InitSceneObject(char* o)
 	unsigned int j;
 #ifdef REBREW_GOLD
 	unsigned char b0, b1, b2, b3;
-#endif
-#ifdef REBREW_GOLD
 	char* anim;
 #endif
 
@@ -4987,7 +4774,6 @@ void d3_InitSceneObject(char* o)
 
 /* --- d3_AddObjectDrawData.c --- */
 #ifdef REBREW_GOLD
-#include "Develop/Units/m_alloc/m_alloc.h"
 void d3_ResetObjectAnimationContext(unsigned char*, int);
 
 /* ADDRESS: GOLD 0x0043cfb0 */
@@ -5021,10 +4807,6 @@ void d3_AddObjectDrawData(D3_OBJECT_VIEW_GOLD* o)
 	}
 }
 #else
-#include "Develop/Units/d3/d3_object.h"
-
-/* forward decl removed: m_alloc from m_alloc.h */
-
 /* ADDRESS: GOLDDETL 0x00432eb0 */
 void d3_AddObjectDrawData(D3_OBJECT_VIEW_TL* o)
 {
@@ -5102,35 +4884,10 @@ typedef struct Obj {
 	char pad1d4[0x1e8 - 0x1d4];
 	char* light;
 	char* ext;
-#ifdef REBREW_GOLD
-	char pad1f0[0x210 - 0x1f0];
-	unsigned char flags[0x18];
-#else
-	char pad1f0[0x214 - 0x1f0];
-	unsigned char flags[0x14];
-#endif
+	char pad1f0[OBJECT_LIST_FLAGS - 0x1f0];
+	unsigned char flags[0x228 - OBJECT_LIST_FLAGS];
 } Obj;
 /* SIZE 0x228 */
-
-/* forward decl removed: m_alloc from m_alloc.h */
-/* forward decls removed: d3_InitSceneObject and d3_AddObjectDrawData defined above */
-/* forward decl removed: d3_SetNodePosition defined above */
-/* forward decl removed: d3_SetObjectRotation defined below */
-
-#ifdef REBREW_GOLD
-#define CLONE_EXT_A 0x954
-#define CLONE_EXT_B 0x958
-#define CLONE_EXT_PARTS 0x96c
-#define CLONE_EXT_MODEL 0x104
-#define CLONE_FLAG1_MASK 0x9f
-#else
-#define CLONE_EXT_A 0x15f4
-#define CLONE_EXT_B 0x15f8
-#define CLONE_EXT_PARTS 0x163c
-#define CLONE_EXT_MODEL 0x40c
-#define CLONE_FLAG1_MASK 0xef
-#endif
-/* forward decl removed: d3_AttachCachedModelParts defined above */
 
 /* ADDRESS: GOLD 0x0043d180 */
 /* ADDRESS: GOLDTL 0x0043a140 */
@@ -5451,15 +5208,6 @@ void d3_ChangeObjectTransparency(char* a, char* b, V43a3f0 c)
 #endif
 
 /* --- d3_SetObjectColorCallback.c --- */
-/* forward decl removed: d3_ChangeObjectTransparency defined above */
-
-#if defined(REBREW_GOLD)
-#define D3_COLOR_OBJ_COUNT_OFF 0x96c
-#define D3_COLOR_OBJ_STRIDE 0x198
-#else
-#define D3_COLOR_OBJ_COUNT_OFF 0x163c
-#define D3_COLOR_OBJ_STRIDE 0x4a4
-#endif
 
 /* ADDRESS: GOLDTL 0x0043a540 */
 /* ADDRESS: GOLDDETL 0x00433450 */
@@ -5469,7 +5217,7 @@ char d3_SetObjectColorCallback(char* a, int* v)
 	unsigned int i;
 
 	if (*(char**) (a + 0x1ec) != 0) {
-		for (i = 0; i < *(unsigned char*) (*(char**) (a + 0x1ec) + D3_COLOR_OBJ_COUNT_OFF); i++) {
+		for (i = 0; i < *(unsigned char*) (*(char**) (a + 0x1ec) + CLONE_EXT_PARTS); i++) {
 			d3_ChangeObjectTransparency(a, *(char**) (a + 0x1ec) + i * D3_COLOR_OBJ_STRIDE + 0xf4, *(V43a3f0*) v);
 		}
 	}
@@ -5477,17 +5225,10 @@ char d3_SetObjectColorCallback(char* a, int* v)
 }
 
 /* --- d3_VisitObjectAttachments.c --- */
-extern int d3_ActiveScene;
-
-#if defined(REBREW_GOLD)
-/* forward decl removed: d3_VisitSceneObjects defined above */
-#else
-/* forward decl removed: d3_VisitSceneObjects defined above */
-#endif
-
-#if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0043d690 */
 /* ADDRESS: GOLDDE 0x0043d690 */
+/* ADDRESS: GOLDTL 0x0043a5a0 */
+/* ADDRESS: GOLDDETL 0x004334b0 */
 void d3_VisitObjectAttachments(int objectHandle, int callbackContext)
 {
 	if (objectHandle != 0) {
@@ -5500,23 +5241,6 @@ void d3_VisitObjectAttachments(int objectHandle, int callbackContext)
 		);
 	}
 }
-#else
-/* ADDRESS: GOLDTL 0x0043a5a0 */
-/* ADDRESS: GOLDDETL 0x004334b0 */
-void d3_VisitObjectAttachments(int objectHandle, int callbackContext)
-{
-	if (objectHandle == 0) {
-		return;
-	}
-	d3_VisitSceneObjects(
-		(char*) d3_ActiveScene,
-		(char*) objectHandle,
-		0x240,
-		(char (*)(char*, void*)) d3_SetObjectColorCallback,
-		(void*) callbackContext
-	);
-}
-#endif
 
 /* --- d3_AccumulateObjectBounds.c --- */
 typedef float* (*D3_ACCUM_BOUNDS_FN)(char*, char*, char*);
@@ -5648,7 +5372,7 @@ char d3_AttachChildToParentPoint(D3_ANIM_OBJ* o, char* name)
 }
 
 /* --- d3_UpdateObjectLodMesh.c --- */
-#if defined(REBREW_GOLD)
+#ifdef REBREW_GOLD
 /* ADDRESS: GOLDDE 0x0043d7c0 */
 void d3_UpdateObjectLodMesh(void* obj)
 {
@@ -5671,12 +5395,9 @@ void d3_UpdateObjectLodMesh(void* obj)
 		*(unsigned char*) ((char*) obj + 0x210) |= 4;
 	}
 }
-#endif
 
 /* --- d3_UpdateAllObjectLods.c --- */
-#if defined(REBREW_GOLD)
 /* d3_UpdateAllObjectLods: d3_TraverseSceneObjects(*0x5fb5b0, 0, 0x40, 0x43d7c0). */
-
 /* ADDRESS: GOLDDE 0x0043d840 */
 void d3_UpdateAllObjectLods(void)
 {
@@ -5706,7 +5427,7 @@ typedef struct D3_BOUNDING_CORNER {
 typedef struct D3_BOUNDING_OBJ D3_BOUNDING_OBJ;
 
 typedef struct D3_BOUNDING_API {
-#if defined(REBREW_GOLD)
+#ifdef REBREW_GOLD
 	char pad0[0x1f4];
 #else
 	char pad0[0x1f0];
@@ -5715,11 +5436,7 @@ typedef struct D3_BOUNDING_API {
 } D3_BOUNDING_API;
 
 typedef struct D3_BOUNDING_CTX {
-#if defined(REBREW_GOLD)
-	char pad0[0x10];
-#else
-	char pad0[0x318];
-#endif
+	char pad0[PART_MESH];
 	D3_BOUNDING_API* api;
 } D3_BOUNDING_CTX;
 
@@ -5736,82 +5453,10 @@ struct D3_BOUNDING_OBJ {
 	int x218;
 };
 
-#if defined(REBREW_GOLD)
-void d3_TransformPointToRef(D3_BOUNDING_OBJ* o, int arg, int* p, D3_SPHERE_VEC4* out);
-#else
 void d3_TransformPointToRef(D3_BOUNDING_OBJ* o, char* arg, int* p, D3_SPHERE_VEC4* out);
-#endif
-/* forward decl removed: d3_UpdateObjectCameraTransform defined above */
 
-#if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0043d860 */
 /* ADDRESS: GOLDDE 0x0043d860 */
-char d3_GetObjectBoundingSphere(D3_BOUNDING_OBJ* o, int arg, D3_SPHERE_VEC4* out, float* radius)
-{
-	D3_BOUNDING_CTX* ctx;
-	D3_BOUNDING_CORNER* b;
-	D3_BOUNDING_CORNER* q;
-	D3_SPHERE_VEC4 c;
-	float r;
-	float d;
-	float* pz;
-	float dx;
-	float dy;
-	float dz;
-	char ok;
-	int i;
-
-	ok = 0;
-	if (o != 0 && (out != 0 || radius != 0)) {
-		if (o->x218 == 0) {
-			d3_TransformPointToRef(o, arg, &o->x4c, &c);
-			r = o->radius;
-			goto done;
-		}
-		ctx = o->ctx;
-		if (ctx != 0 && ctx->api != 0) {
-			d3_UpdateObjectCameraTransform((char*) o, (char*) arg, 0);
-			b = ctx->api->query(o, ctx, o->ov + 0x48);
-			if (b != 0) {
-				c.x = b->x;
-				c.y = b->y;
-				pz = &b->z;
-				c.z = *pz;
-				for (q = b + 1, i = 7; i != 0; i--, q++) {
-					c.x += q->x;
-					c.y += q->y;
-					c.z += q->z;
-				}
-				c.x = c.x * 0.125f;
-				c.y = c.y * 0.125f;
-				c.z = c.z * 0.125f;
-				r = 0.0f;
-				for (i = 8; i != 0; i--, pz += 20) {
-					dx = c.x - pz[-2];
-					dy = c.y - pz[-1];
-					dz = c.z - pz[0];
-					d = dx * dx + dy * dy + dz * dz;
-					if (!(r > d)) {
-						r = d;
-					}
-				}
-				r = sqrt(r);
-			done:
-				ok = 1;
-				if (radius != 0) {
-					*radius = r;
-				}
-				if (out != 0) {
-					out->x = c.x;
-					out->y = c.y;
-					out->z = c.z;
-				}
-			}
-		}
-	}
-	return ok;
-}
-#else
 /* ADDRESS: GOLDTL 0x0043a820 */
 /* ADDRESS: GOLDDETL 0x004335e0 */
 char d3_GetObjectBoundingSphere(D3_BOUNDING_OBJ* o, char* arg, D3_SPHERE_VEC4* out, float* radius)
@@ -5879,7 +5524,6 @@ char d3_GetObjectBoundingSphere(D3_BOUNDING_OBJ* o, char* arg, D3_SPHERE_VEC4* o
 	}
 	return ok;
 }
-#endif
 
 /* --- d3_FreeObjectInflatedBanks.c --- */
 #if defined(REBREW_GOLD)
@@ -6326,12 +5970,7 @@ char d3_ReloadObjectResourcesCallback(char* o, SCENE_PROGRESS_CONTEXT* cb)
 
 #ifdef REBREW_GOLD
 char d3_RefreshObjectMesh(char* object, int* state);
-#define RELOAD_OBJECT ((void*) d3_RefreshObjectMesh)
-#else
-#define RELOAD_OBJECT d3_ReloadObjectResourcesCallback
 #endif
-
-/* forward decl removed: d3_VisitSceneObjects defined above */
 
 /* ADDRESS: GOLD 0x0043e090 */
 /* ADDRESS: GOLDDE 0x0043e090 */
@@ -6345,12 +5984,27 @@ void d3_ReloadSceneResources(int mask, int b, SCENE_PROGRESS a)
 	s.total = 0;
 	s.fn = a;
 	s.id = b;
-	d3_VisitSceneObjects((char*) d3_ActiveScene, 0, mask, (char (*)(char*, void*)) RELOAD_OBJECT, &s);
-	s.skip = 0;
-	d3_VisitSceneObjects((char*) d3_ActiveScene, 0, mask, (char (*)(char*, void*)) RELOAD_OBJECT, &s);
 #ifdef REBREW_GOLD
+	d3_VisitSceneObjects((char*) d3_ActiveScene, 0, mask, (char (*)(char*, void*)) d3_RefreshObjectMesh, &s);
+	s.skip = 0;
+	d3_VisitSceneObjects((char*) d3_ActiveScene, 0, mask, (char (*)(char*, void*)) d3_RefreshObjectMesh, &s);
 	d3_ReloadAllTextures(0, a);
 #else
+	d3_VisitSceneObjects(
+		(char*) d3_ActiveScene,
+		0,
+		mask,
+		(char (*)(char*, void*)) d3_ReloadObjectResourcesCallback,
+		&s
+	);
+	s.skip = 0;
+	d3_VisitSceneObjects(
+		(char*) d3_ActiveScene,
+		0,
+		mask,
+		(char (*)(char*, void*)) d3_ReloadObjectResourcesCallback,
+		&s
+	);
 	d3_ReloadAllTextures(a);
 #endif
 	UpdateSceneLighting(1);
@@ -6358,7 +6012,6 @@ void d3_ReloadSceneResources(int mask, int b, SCENE_PROGRESS a)
 
 /* --- d3_ToggleObjectHighlightCallback.c --- */
 
-/* forward decl removed: d3_InvalidateSubTreeFlags defined above */
 #ifdef REBREW_GOLD
 char d3_FreeObjectLightNodes(char* object, int flags);
 #endif
@@ -6389,10 +6042,6 @@ char d3_ToggleObjectHighlightCallback(char* object, char on)
 
 /* --- d3_SetHighlightMode.c --- */
 
-#if !defined(REBREW_GOLD)
-/* forward decl removed: d3_VisitSceneObjects defined above */
-#endif
-
 /* ADDRESS: GOLD 0x0043e180 */
 /* ADDRESS: GOLDTL 0x0043ace0 */
 /* ADDRESS: GOLDDETL 0x00433aa0 */
@@ -6422,7 +6071,6 @@ typedef struct ResetOwner {
 	ResetState* state;
 } ResetOwner;
 
-extern void* g_633448;
 extern unsigned char g_633b14;
 extern unsigned int g_fb925c;
 extern unsigned int g_fb9220;
@@ -6440,10 +6088,7 @@ void d3_ResetSceneState(char increment)
 	g_fb925c = 0;
 	g_fb9220 = 0;
 }
-#endif
-
-/* --- d3_IncrementScenePass.c --- */
-
+#else
 /* ADDRESS: GOLDTL 0x0043ad10 */
 /* ADDRESS: GOLDDETL 0x00433ad0 */
 void d3_IncrementScenePass(char a)
@@ -6452,25 +6097,22 @@ void d3_IncrementScenePass(char a)
 		++d3_CurrentTick;
 	}
 }
+#endif
 
 /* --- d3_RenderScene.c --- */
-extern void* d3_RenderNodePool;
-
 float d3_CalcFloorFogDistance();
 void d3_SetFogRange(float, float);
 
 typedef void (*MaterialStateFn)(unsigned char, unsigned char, int, unsigned char, unsigned char);
 typedef void (*BeginPassFn)(unsigned char, int, char);
-extern int d3_FogColor;
 extern int d3_CurrentSceneStat, d3_CurrentSceneAuxStat;
-#if defined(REBREW_GOLD)
+#ifdef REBREW_GOLD
 
 void d3_ClearViewport(void);
 void d3_ClearSoftwareViewport(void*, unsigned char, unsigned char, unsigned char);
 typedef struct FLOOR FLOOR;
 void d3_RenderFloor(FLOOR* floor, unsigned char animate);
 void d3_CollectFlaggedObjects(void);
-/* forward decl removed: d3_VisitSceneObjects defined above */
 char d3_RenderSceneObject(char*, void*);
 char d3_RenderMirroredObject(char*, void*);
 void d3_UpdateAndRenderEffect(char*);
@@ -6478,24 +6120,13 @@ void d3_UpdateAndRenderSky(void*);
 void d3_UpdateSceneOverlayObjects(void);
 void d3_FlushRenderQueues(void);
 
-extern unsigned char g_633450, g_6334a2;
-extern char d3_FogEnabled, d3_FloorFogClampEnabled;
-extern char d3_Initialized;
 extern unsigned char d3_MirrorRenderFlags;
-extern char* d3_SceneRenderListHead;
-extern int d3_ActiveScene;
-extern void *g_633448, *g_63344c;
-extern int d3_ViewportRect[4];
-extern char d3_SceneRenderListTailSentinel[], g_fb9900[];
+extern void* g_63344c;
 extern unsigned int g_6334a0;
-extern int g_633b08, d3_FrameUpdatedObjectCount, g_633498, g_633494;
-extern char g_fb9900[];
-extern int g_fb9904;
-extern void* g_fb9908;
-extern float g_fc5338, d3_FrameMinDepth, d3_SceneFogEnd, d3_SceneFogStart;
-extern int d3_LastRenderedFaceCount, g_633488, d3_LastFrameFaceCount, d3_LastFrameVertexCount, g_633478,
-	d3_LastFramePolyCount, d3_LastFrameTextureBytes;
-extern int g_fc2dcc, g_fe75b0, g_fc7b60, g_fc2dc4, d3_TextureSwitchCount, d3_FrameTextureBytes;
+extern int g_633b08;
+extern float g_fc5338;
+extern int g_633488, g_633478, d3_LastFrameTextureBytes;
+extern int d3_FrameTextureBytes;
 /* ADDRESS: GOLD 0x0043e200 */
 /* ADDRESS: GOLDDE 0x0043e200 */
 void d3_RenderScene(unsigned int pass, int overlay)
@@ -6632,23 +6263,7 @@ struct D3_SCENE_MESH {
 	D3_SCENE_MESH_VTBL* vtbl;
 };
 
-extern void* d3_Direct3DDevice8;
-extern char d3_Initialized, d3_FogEnabled, d3_FloorFogClampEnabled;
-extern float d3_SceneFogEnd, d3_SceneFogStart, d3_FrameMinDepth;
-extern int d3_ActiveSky, d3_FrameUpdatedObjectCount, d3_RenderedFaceCount, d3_FrameFaceCount, d3_FrameVertexCount,
-	d3_AuxiliaryFrameStat;
-extern void* d3_AlphaRenderListHead;
-extern char* d3_VisibleObjectListHead;
-extern unsigned char d3_CullDisabled;
-#define DEV_43ad20 ((D3_SCENE_DEVICE*) d3_Direct3DDevice8)
-
-extern int d3_ViewportRect[4];
-extern float d3_FrameMaxDepth, d3_FogStart, d3_FogEnd;
-extern float d3_ReflectionMatrix[16], d3_ReflectionNormalMatrix[16];
-extern int d3_RenderedRootObjectCount, d3_LastRenderedVertexCount, d3_RenderedVertexCount;
-extern int d3_LastRenderedFaceCount, d3_LastSceneStat, d3_LastFrameFaceCount, d3_LastSceneAuxStat;
-extern void* d3_PlanarReflectionTarget;
-extern int d3_LastFramePolyCount;
+/* Non-Gold d3_RenderScene externs (header-covered ones removed). */
 /* ADDRESS: GOLDTL 0x0043ad20 */
 /* ADDRESS: GOLDDETL 0x00433ae0 */
 void d3_RenderScene(unsigned int pass, int update_animated_materials)
@@ -6665,7 +6280,8 @@ void d3_RenderScene(unsigned int pass, int update_animated_materials)
 	if (d3_Initialized && !d3_SceneRenderLock && *(int*) &d3_ActiveCamera) {
 		cull_mode = 3;
 		d3_SceneRenderLock = 1;
-		DEV_43ad20->vtbl->Clear(DEV_43ad20, 1, d3_ViewportRect, 3, d3_FogColor, 1.0f, 0);
+		((D3_SCENE_DEVICE*) d3_Direct3DDevice8)
+			->vtbl->Clear((D3_SCENE_DEVICE*) d3_Direct3DDevice8, 1, d3_ViewportRect, 3, d3_FogColor, 1.0f, 0);
 		d3_FrameMaxDepth = 0.0f;
 		d3_FrameMinDepth = 10000000000.0f;
 		if (*(int*) &d3_CurrentFloor) {
@@ -6696,10 +6312,12 @@ void d3_RenderScene(unsigned int pass, int update_animated_materials)
 					d3_SetFogRange(d3_SceneFogStart, d3_SceneFogEnd);
 				}
 			}
-			DEV_43ad20->vtbl->SetRenderState(DEV_43ad20, 0x24, *(int*) &d3_FogStart);
-			DEV_43ad20->vtbl->SetRenderState(DEV_43ad20, 0x25, *(int*) &d3_FogEnd);
+			((D3_SCENE_DEVICE*) d3_Direct3DDevice8)
+				->vtbl->SetRenderState((D3_SCENE_DEVICE*) d3_Direct3DDevice8, 0x24, *(int*) &d3_FogStart);
+			((D3_SCENE_DEVICE*) d3_Direct3DDevice8)
+				->vtbl->SetRenderState((D3_SCENE_DEVICE*) d3_Direct3DDevice8, 0x25, *(int*) &d3_FogEnd);
 		}
-		DEV_43ad20->vtbl->SetRenderState(DEV_43ad20, 0x8b, -1);
+		((D3_SCENE_DEVICE*) d3_Direct3DDevice8)->vtbl->SetRenderState((D3_SCENE_DEVICE*) d3_Direct3DDevice8, 0x8b, -1);
 		((BeginPassFn) d3_BeginScenePass)(d3_FogEnabled, d3_FogColor, 1);
 		if (d3_ActiveSky) {
 			d3_UpdateAndRenderSky(d3_ActiveSky);
@@ -6709,7 +6327,7 @@ void d3_RenderScene(unsigned int pass, int update_animated_materials)
 		}
 		*(int*) &d3_RenderedRootObjectCount = 0;
 		d3_FrameUpdatedObjectCount = 0;
-		DEV_43ad20->vtbl->SetRenderState(DEV_43ad20, 0x89, 1);
+		((D3_SCENE_DEVICE*) d3_Direct3DDevice8)->vtbl->SetRenderState((D3_SCENE_DEVICE*) d3_Direct3DDevice8, 0x89, 1);
 		node = (int) d3_VisibleObjectListHead;
 		while (node) {
 			((unsigned char (*)(int, int)) d3_RenderRootSceneObjects)(node, 0);
@@ -6719,7 +6337,8 @@ void d3_RenderScene(unsigned int pass, int update_animated_materials)
 			d3_RenderPlanarReflections(*(int*) &d3_PlanarReflectionTarget);
 		}
 		for (outer = d3_AlphaRenderListHead; outer; outer = (int*) outer[10]) {
-			DEV_43ad20->vtbl->SetTransform(DEV_43ad20, 0x100, (void*) outer[1]);
+			((D3_SCENE_DEVICE*) d3_Direct3DDevice8)
+				->vtbl->SetTransform((D3_SCENE_DEVICE*) d3_Direct3DDevice8, 0x100, (void*) outer[1]);
 			if ((outer[6] & 0x80000000) != 0) {
 				d3_SelectActiveObjectLights(
 					*(float*) &outer[4],
@@ -6741,7 +6360,8 @@ void d3_RenderScene(unsigned int pass, int update_animated_materials)
 			drawNode = outer;
 			do {
 				node = drawNode[3];
-				DEV_43ad20->vtbl->SetTexture(DEV_43ad20, 0, *(int*) (node + 0x50));
+				((D3_SCENE_DEVICE*) d3_Direct3DDevice8)
+					->vtbl->SetTexture((D3_SCENE_DEVICE*) d3_Direct3DDevice8, 0, *(int*) (node + 0x50));
 				((MaterialStateFn) d3_SetRenderMaterialState)(
 					((unsigned char*) drawNode)[0x1c],
 					((*(unsigned char*) (node + 0x54) & 1) << 1) | (((unsigned char*) drawNode)[0x1e] & 1),
@@ -6752,14 +6372,16 @@ void d3_RenderScene(unsigned int pass, int update_animated_materials)
 				if (!(*(unsigned char*) (node + 0x54) & 8) &&
 					((unsigned int) drawNode[6] >> 0x1b & 1) != (unsigned int) (cull_mode == 2)) {
 					cull_mode = (~drawNode[6] & 0x8000000U | 0x10000000) >> 0x1b;
-					DEV_43ad20->vtbl->SetRenderState(DEV_43ad20, 0x16, cull_mode);
+					((D3_SCENE_DEVICE*) d3_Direct3DDevice8)
+						->vtbl->SetRenderState((D3_SCENE_DEVICE*) d3_Direct3DDevice8, 0x16, cull_mode);
 				}
 				((D3_SCENE_MESH*) drawNode[2])->vtbl->DrawSubset((D3_SCENE_MESH*) drawNode[2], drawNode[6] & 0x7ffffff);
 				drawNode = (int*) drawNode[9];
 			} while (drawNode);
 		}
-		DEV_43ad20->vtbl->SetRenderState(DEV_43ad20, 0x16, (d3_CullDisabled == 0) * 2 + 1);
-		DEV_43ad20->vtbl->SetRenderState(DEV_43ad20, 0x89, 0);
+		((D3_SCENE_DEVICE*) d3_Direct3DDevice8)
+			->vtbl->SetRenderState((D3_SCENE_DEVICE*) d3_Direct3DDevice8, 0x16, (d3_CullDisabled == 0) * 2 + 1);
+		((D3_SCENE_DEVICE*) d3_Direct3DDevice8)->vtbl->SetRenderState((D3_SCENE_DEVICE*) d3_Direct3DDevice8, 0x89, 0);
 		if (d3_RenderQualityFlags.shadows) {
 			d3_RenderShadowPatches(*(int*) &d3_ActiveCamera);
 		}
@@ -6787,40 +6409,15 @@ void d3_RenderScene(unsigned int pass, int update_animated_materials)
 #endif
 
 /* --- d3_UpdateScene.c --- */
-extern char d3_Universes[64][992];
 extern unsigned int d3_SceneFrameRate;
 extern unsigned int d3_SceneShortFrameRate;
 extern unsigned int d3_SceneFrameCount;
 extern unsigned int d3_SceneLastFrameTick;
 extern unsigned int d3_SceneLastShortTick;
 extern unsigned int d3_SceneShortFrameCount;
-extern char d3_AnimListSentinel[];
-#if defined(REBREW_GOLD)
-#define SCENE_CONTEXT_START ((int) d3_Universes + 0x80)
-#define SCENE_CONTEXT_END ((int) &d3_Universes + 0xf880)
-#define SCENE_NODE_NEXT 0x1f0
-#define d3_IncrementScenePass d3_ResetSceneState
-#define SCENE_CONTEXT_SIZE 0x3e0
+#ifdef REBREW_GOLD
 char d3_UpdateSceneObjectAnimCallback(char* object, void* ctx);
-#elif defined(REBREW_GOLDDETL)
-#define SCENE_CONTEXT_END ((int) d3_AnimListSentinel)
-#define SCENE_CONTEXT_START ((int) d3_Universes + 0x80)
-#define SCENE_NODE_NEXT 0x1f4
-#define SCENE_CONTEXT_SIZE 0x3dc
-#else
-#define SCENE_CONTEXT_END ((int) d3_AnimListSentinel)
-#define SCENE_CONTEXT_START ((int) d3_Universes + 0x80)
-#define SCENE_NODE_NEXT 0x1f4
-#define SCENE_CONTEXT_SIZE 0x3dc
 #endif
-
-extern int d3_ActiveScene;
-extern volatile int gm_GameTicks;
-extern int d3_CurrentContextIndex;
-extern char* d3_ActiveCamera;
-
-/* forward decl removed: d3_VisitSceneObjects defined above */
-/* forward decl removed: d3_IncrementScenePass defined above */
 
 typedef struct {
 	char* node;
@@ -6859,7 +6456,7 @@ void d3_UpdateScene(unsigned int flags, char force, unsigned int mode, char deep
 		d3_VisitSceneObjects((char*) d3_ActiveScene, 0, fl, d3_UpdateSceneObjectAnimCallback, (void*) now);
 		if (deep) {
 			i = 0;
-			entry = (D3_SCENE_CTX_ENTRY*) SCENE_CONTEXT_START;
+			entry = (D3_SCENE_CTX_ENTRY*) ((int) d3_Universes + 0x80);
 			do {
 				if (i != d3_CurrentContextIndex) {
 					node = entry->node;
@@ -6872,13 +6469,17 @@ void d3_UpdateScene(unsigned int flags, char force, unsigned int mode, char deep
 								d3_UpdateSceneObjectAnimCallback,
 								(void*) (now | 0x80000000)
 							);
-							node = *(char**) (node + SCENE_NODE_NEXT);
+							node = *(char**) (node + OBJECT_NEXT);
 						} while (node != d3_SceneRootSentinel);
 					}
 				}
 				i++;
 				entry++;
-			} while ((int) entry < (int) SCENE_CONTEXT_END);
+#ifdef REBREW_GOLD
+			} while ((int) entry < ((int) &d3_Universes + 0xf880));
+#else
+			} while ((int) entry < (int) d3_AnimListSentinel);
+#endif
 		}
 		frames = ++d3_SceneFrameCount;
 		elapsed = now - d3_SceneLastFrameTick;
@@ -6896,7 +6497,11 @@ void d3_UpdateScene(unsigned int flags, char force, unsigned int mode, char deep
 			d3_SceneShortFrameRate = frames2 * 1000 / (elapsed2 * (unsigned int) node);
 		}
 	}
+#ifdef REBREW_GOLD
+	d3_ResetSceneState(mode);
+#else
 	d3_IncrementScenePass(mode);
+#endif
 	d3_SceneRenderLock--;
 }
 

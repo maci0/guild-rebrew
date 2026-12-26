@@ -17,12 +17,8 @@ static const float DebugScaleBias = 1.0f;
 static const float DebugScaleMax = 3.0f;
 static const float DebugScaleStep = 30.0f;
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
-
 extern unsigned char d3_NoTextures;
 extern char d3_DebugHotkeyLastScancode;
-extern char d3_QuadViewEnabled;
 extern char io_KeyDownTable[]; /* key-down table, indexed by DirectInput scan code */
 extern char io_ShiftKeyDown;
 extern char io_LeftControlKeyDown;
@@ -31,10 +27,6 @@ extern int d3_TopViewCamera;
 extern int d3_FrontViewCamera;
 extern int d3_SideViewCamera;
 extern int d3_MegaCamera;
-extern int d3_DebugObjLastMouseX;
-extern int d3_DebugObjLastMouseY;
-extern int d3_DebugObjLeftDragActive;
-extern int d3_DebugObjRightDragActive;
 
 void d3_SetZEnableMode(char on);
 void d3_TraverseSceneObjects(int list, char* p, int mask, void (*fn)(char*));
@@ -46,9 +38,6 @@ void d3_SetObjectRotation(int h, void* p);
 void UpdateSceneLighting(int a);
 int d3_SelectDebugLightAxis(int a);
 char d3_HandleDebugCameraHotkeys(void);
-
-#define FREE_CAMERA_MIN(a, b) (((a) < (b)) ? (a) : (b))
-#define DEBUG_INPUT_MIN(a, b) (((a) < (b)) ? (a) : (b))
 
 /* --- d3_HandleDebugCameraHotkeys.c --- */
 /* ADDRESS: GOLDTL 0x00448b10 */
@@ -154,12 +143,12 @@ char d3_HandleDebugCameraHotkeys(void)
 }
 
 /* --- d3_StepObjectBasisTransform.c --- */
-extern int CompareVector3WithinTolerance(float*, float*, float);
-extern void d3_ComposeObserverMatrix(void*, void*, int, float*);
-extern float* __stdcall D3DXMatrixTranspose(float*, const float*);
-extern void d3_BuildEulerRotationMatrix(float*, float*);
-extern float* __stdcall D3DXMatrixMultiply(float*, const float*, const float*);
-extern void d3_MatrixToEulerAngles(float*, float*);
+int CompareVector3WithinTolerance(float*, float*, float);
+void d3_ComposeObserverMatrix(void*, void*, int, float*);
+float* __stdcall D3DXMatrixTranspose(float*, const float*);
+void d3_BuildEulerRotationMatrix(float*, float*);
+float* __stdcall D3DXMatrixMultiply(float*, const float*, const float*);
+void d3_MatrixToEulerAngles(float*, float*);
 extern const float d3_UnitAxisVectors[3];
 
 typedef struct STEP_VEC4 {
@@ -417,14 +406,16 @@ char d3_UpdateFreeCameraInput(void)
 		d3_FreeCamLastMouseY = ((short*) io_PolledCursorState)[1];
 		horizontal_ratio = (float) mouse_delta_x / (float) (unsigned int) d3_ScreenWidth;
 		vertical_ratio = (float) mouse_delta_y / (float) (unsigned int) d3_ScreenHeight;
-		horizontal_drag_scale = FREE_CAMERA_MIN(
-			FreeCamScaleMax,
-			(fabs((double) mouse_delta_x) + 1.0) * FreeCamScaleStep / (float) (unsigned int) d3_ScreenWidth
-		);
-		vertical_drag_scale = FREE_CAMERA_MIN(
-			FreeCamScaleMax,
-			(fabs((double) mouse_delta_y) + 1.0) * FreeCamScaleStep / (float) (unsigned int) d3_ScreenHeight
-		);
+		horizontal_drag_scale =
+			(((FreeCamScaleMax) <
+			  ((fabs((double) mouse_delta_x) + 1.0) * FreeCamScaleStep / (float) (unsigned int) d3_ScreenWidth))
+				 ? (FreeCamScaleMax)
+				 : ((fabs((double) mouse_delta_x) + 1.0) * FreeCamScaleStep / (float) (unsigned int) d3_ScreenWidth));
+		vertical_drag_scale =
+			(((FreeCamScaleMax) <
+			  ((fabs((double) mouse_delta_y) + 1.0) * FreeCamScaleStep / (float) (unsigned int) d3_ScreenHeight))
+				 ? (FreeCamScaleMax)
+				 : ((fabs((double) mouse_delta_y) + 1.0) * FreeCamScaleStep / (float) (unsigned int) d3_ScreenHeight));
 		horizontal_drag_delta = horizontal_drag_scale * horizontal_ratio * 256.0f;
 		vertical_drag_delta = vertical_drag_scale * vertical_ratio * -256.0f;
 	}
@@ -606,14 +597,16 @@ char d3_HandleDebugObjectInput(void)
 			d3_DebugObjLastMouseY = io_ActiveCursorY; /* R */
 			fx = (float) dx / (float) (unsigned int) d3_ScreenWidth;
 			fy = (float) dy / (float) (unsigned int) d3_ScreenHeight;
-			scale_x = DEBUG_INPUT_MIN(
-				DebugScaleMax,
-				(fabs(dx) + DebugScaleBias) * DebugScaleStep / (float) (unsigned int) d3_ScreenWidth
-			);
-			scale_y = DEBUG_INPUT_MIN(
-				DebugScaleMax,
-				(fabs(dy) + DebugScaleBias) * DebugScaleStep / (float) (unsigned int) d3_ScreenHeight
-			);
+			scale_x =
+				(((DebugScaleMax) <
+				  ((fabs(dx) + DebugScaleBias) * DebugScaleStep / (float) (unsigned int) d3_ScreenWidth))
+					 ? (DebugScaleMax)
+					 : ((fabs(dx) + DebugScaleBias) * DebugScaleStep / (float) (unsigned int) d3_ScreenWidth));
+			scale_y =
+				(((DebugScaleMax) <
+				  ((fabs(dy) + DebugScaleBias) * DebugScaleStep / (float) (unsigned int) d3_ScreenHeight))
+					 ? (DebugScaleMax)
+					 : ((fabs(dy) + DebugScaleBias) * DebugScaleStep / (float) (unsigned int) d3_ScreenHeight));
 			r = scale_x * fx * 256.0f;
 			f04 = scale_y * fy * -256.0f;
 		}

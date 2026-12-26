@@ -1,18 +1,32 @@
 typedef char* (*pagefn)(void);
 
+#include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/client_types.h"
 
 extern int d2_CompletedTutorialFlags[5];
-extern char str_dollar_C[];
 extern char str_empty[];
 extern int* const d2_TutorialState;
 extern char* d2_TutorialNodeList;
-extern pagefn d2_TutorialChapterInitFns[5];
-extern Win_1015f40 d2_Windows[0x60];
-extern s_1015f4c d2_WindowMetricsView[];
-extern volatile int gm_GameTicks;
+
+int* d2_CreateTutorialChapter1(void);
+int* d2_CreateTutorialChapter2(void);
+void* d2_CreateTutorialChapter3(void);
+int* d2_CreateTutorialChapter4(void);
+int* d2_CreateTutorialChapter5(void);
+
+/* ADDRESS: GOLDTL 0x006a81f0 */
+/* ADDRESS: GOLDDETL 0x00652460 */
+/* ADDRESS: GOLD 0x006291a0 */
+/* ADDRESS: GOLDDE 0x006291a0 */
+pagefn d2_TutorialChapterInitFns[5] = {
+	(pagefn) d2_CreateTutorialChapter1,
+	(pagefn) d2_CreateTutorialChapter2,
+	(pagefn) d2_CreateTutorialChapter3,
+	(pagefn) d2_CreateTutorialChapter4,
+	(pagefn) d2_CreateTutorialChapter5,
+};
 
 void d2_SetForm(int, int);
 int io_AppendText(char*, ...);
@@ -126,13 +140,28 @@ void d2_OpenTutorialProgress(void)
 	d2_CenterForm(d2_TutorialState[26], 3);
 	d2_SetForm(d2_TutorialState[26], 0);
 #if defined(REBREW_GOLD)
-#define TUTORIAL_WIDTH() (*(short*) (((int) d2_Windows + 0x8) + d2_CurrentWindowId * 964))
+	d2_TutorialState[27] = d2_AddWindowValueGauge(
+		(*(short*) (((int) d2_Windows + 0x8) + d2_CurrentWindowId * 964)) / 2 - 200,
+		5,
+		0x190,
+		0,
+		0x190,
+		0x75,
+		0x42,
+		d2_CurrentWindowId
+	);
 #else
-#define TUTORIAL_WIDTH() (((int*) d2_WindowMetricsView)[d2_CurrentWindowId * 243])
+	d2_TutorialState[27] = d2_AddWindowValueGauge(
+		(((int*) d2_WindowMetricsView)[d2_CurrentWindowId * 243]) / 2 - 200,
+		5,
+		0x190,
+		0,
+		0x190,
+		0x75,
+		0x42,
+		d2_CurrentWindowId
+	);
 #endif
-	d2_TutorialState[27] =
-		d2_AddWindowValueGauge(TUTORIAL_WIDTH() / 2 - 200, 5, 0x190, 0, 0x190, 0x75, 0x42, d2_CurrentWindowId);
-#undef TUTORIAL_WIDTH
 }
 
 /* ADDRESS: GOLD 0x00578020 */
@@ -152,9 +181,6 @@ void d2_CloseTutorialProgress(void)
 
 /* --- d2_UpdateTutorialProgress.c --- */
 
-#define ELAPSED(t) (((unsigned int) gm_GameTicks) - (t) ? ((unsigned int) gm_GameTicks) - (t) : 0)
-#define MIN(a, b) ((a) < (b) ? (a) : (b))
-
 /* ADDRESS: GOLD 0x00578050 */
 /* ADDRESS: GOLDTL 0x00580610 */
 /* ADDRESS: GOLDDETL 0x005663b0 */
@@ -168,7 +194,14 @@ void d2_UpdateTutorialProgress(void)
 		if (d2_TutorialState[26] == -1) {
 			d2_OpenTutorialProgress();
 		}
-		el = MIN(ELAPSED(d2_TutorialState[3]), *(unsigned int*) (d2_TutorialState[6] + 0x44));
+		el =
+			((((unsigned int) gm_GameTicks) - (d2_TutorialState[3])
+				  ? ((unsigned int) gm_GameTicks) - (d2_TutorialState[3])
+				  : 0) < (*(unsigned int*) (d2_TutorialState[6] + 0x44))
+				 ? (((unsigned int) gm_GameTicks) - (d2_TutorialState[3])
+						? ((unsigned int) gm_GameTicks) - (d2_TutorialState[3])
+						: 0)
+				 : (*(unsigned int*) (d2_TutorialState[6] + 0x44)));
 		dur = *(unsigned int*) (d2_TutorialState[6] + 0x44);
 		d2_SetElementValue(d2_TutorialState[27], 0, 0x190, (int) ((float) (int) (dur - el) / dur * 400.0f), 1);
 	}
@@ -176,9 +209,6 @@ void d2_UpdateTutorialProgress(void)
 		d2_CloseTutorialProgress();
 	}
 }
-
-#undef ELAPSED
-#undef MIN
 
 /* --- d2_ShowTutorialStep.c --- */
 
@@ -311,22 +341,14 @@ int d2_BindTutorialAction(int action)
 	return 0;
 }
 
-#if defined(REBREW_GOLDDETL)
-#define TUTORIAL_STATE ((int) &d2_TutorialState)
-#elif defined(REBREW_GOLD)
-#define TUTORIAL_STATE ((int) &d2_TutorialState)
-#else
-#define TUTORIAL_STATE ((int) &d2_TutorialState)
-#endif
-
 /* ADDRESS: GOLD 0x00578410 */
 /* ADDRESS: GOLDTL 0x005809d0 */
 /* ADDRESS: GOLDDETL 0x00566770 */
 /* ADDRESS: GOLDDE 0x00578150 */
 void d2_ResetTutorialStep(void)
 {
-	*(int*) (*(int*) TUTORIAL_STATE + 0x1c) = 0;
-	*(int*) (*(int*) TUTORIAL_STATE + 0x20) = -1;
+	*(int*) (*(int*) ((int) &d2_TutorialState) + 0x1c) = 0;
+	*(int*) (*(int*) ((int) &d2_TutorialState) + 0x20) = -1;
 }
 
 /* ADDRESS: GOLD 0x00578430 */
@@ -383,7 +405,7 @@ int d2_StartTutorial(void)
 	}
 	for (i = 0; i < 5; i++) {
 		if (d2_CompletedTutorialFlags[i] == 1) {
-			*(char**) (last_tutorial_node + 0x70) = d2_TutorialChapterInitFns[i]();
+			*(char**) (last_tutorial_node + 0x70) = ((pagefn*) d2_TutorialChapterInitFns)[i]();
 			if (*(char**) (last_tutorial_node + 0x70) == 0) {
 				goto fail;
 			}
@@ -429,21 +451,3 @@ int d2_StartTutorial(void)
 	d2_TutorialPaused = 1;
 	return 0;
 }
-
-int* d2_CreateTutorialChapter1(void);
-int* d2_CreateTutorialChapter2(void);
-void* d2_CreateTutorialChapter3(void);
-int* d2_CreateTutorialChapter4(void);
-int* d2_CreateTutorialChapter5(void);
-
-/* ADDRESS: GOLDTL 0x006a81f0 */
-/* ADDRESS: GOLDDETL 0x00652460 */
-/* ADDRESS: GOLD 0x006291a0 */
-/* ADDRESS: GOLDDE 0x006291a0 */
-pagefn d2_TutorialChapterInitFns[5] = {
-	(pagefn) d2_CreateTutorialChapter1,
-	(pagefn) d2_CreateTutorialChapter2,
-	(pagefn) d2_CreateTutorialChapter3,
-	(pagefn) d2_CreateTutorialChapter4,
-	(pagefn) d2_CreateTutorialChapter5,
-};

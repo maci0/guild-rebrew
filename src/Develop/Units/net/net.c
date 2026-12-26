@@ -149,11 +149,11 @@ __declspec(selectany) int nt_Closed = 0;
 /* Per command type: received packets, received bytes, sent packets, sent bytes. */
 __declspec(selectany) unsigned int nt_CmdStats[0x6a][4] = {0};
 __declspec(selectany) int cm_LastSyncCount = 0;
+#endif
 
 /* A command starts with its type byte and its total length (unaligned word at offset 1). */
 #define NT_CMD_LEN(cmd) (*(unsigned short*) ((cmd) + 1))
 #define NT_CMD_HEADER 3
-#endif
 
 /* ADDRESS: GOLDTL 0x004208a0 */
 /* ADDRESS: GOLD 0x00424510 */
@@ -602,10 +602,6 @@ int nt_LastRecvSequence;
 NT_CONNECTION nt_Connection;
 /* Per packet type: received packets, received bytes, sent packets, sent bytes. */
 unsigned int nt_PacketCounts[0x6a][4];
-
-/* A command starts with its type byte and its total length (unaligned word at offset 1). */
-#define NT_CMD_LEN(cmd) (*(unsigned short*) ((cmd) + 1))
-#define NT_CMD_HEADER 3
 
 /* ADDRESS: GOLDDETL 0x0041dad0 */
 /* ADDRESS: GOLDDE 0x004247e0 */

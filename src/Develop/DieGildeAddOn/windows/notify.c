@@ -12,12 +12,9 @@
 
 #if defined(REBREW_GOLD)
 #define GRAVE_ACTION_NAME(i) (((int*) he_GraveSlotTextIds)[i])
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 #define GRAVE_ACTION_NAME(i) (*(int*) ((int) &he_GraveSlotTextIds + (i) * 4))
 #endif
-#define GRAVE_LABEL str_empty
 
 extern pos14_7f4c00 gm_GameTime;
 extern char str_empty[];
@@ -25,7 +22,6 @@ void io_FormatTextBuffer(void*, int, ...);
 void he_PostEntityMessage(int, int, void*, int, int, void*);
 int gm_RandomMod(int);
 extern const char he_GraveSlotTextIds[];
-extern char he_NotifyDetailBuf[];
 void he_MessageBoxQuickjump(int, int, void*, int, int, int, int, int, void*);
 char str_NACHRICHTEN_FRIEDHOF_00[] = "_NACHRICHTEN_FRIEDHOF_00";
 char he_DomizilNotifyKey[] = "_NACHRICHTEN_DOMIZIL_04";
@@ -34,9 +30,7 @@ char io_MessageFormatBuf[1024] = {0};
 
 #if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
 char he_NotifyDetailBuf[1176] = {0};
-#endif
-
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#else
 char he_NotifyDetailBuf[1024] = {0};
 #endif
 
@@ -543,7 +537,7 @@ void he_NotifyFriedhofEvent0x414f(void* entity, void* otherEntity, int targetPtr
 			);
 			break;
 		}
-		he_PostEntityMessage(((ENTITY_SLOT*) entity)->entity_id.s32, -1, io_MessageFormatBuf, 0, 0x5fc, GRAVE_LABEL);
+		he_PostEntityMessage(((ENTITY_SLOT*) entity)->entity_id.s32, -1, io_MessageFormatBuf, 0, 0x5fc, str_empty);
 	}
 }
 

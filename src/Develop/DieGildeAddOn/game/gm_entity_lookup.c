@@ -124,6 +124,12 @@ unsigned char ahm_CombatActionRecords[920] =
 	"\x00\x00\x00\x00\x00\x00\x00"
 	"\x63\x11\x00\x00\x00\x00\x00\x00";
 
+float cut_CombatDamageScale = 1.0f;
+int cut_CombatActive = -1;
+int d2_CombatCommandFormId = -1;
+int d2_CombatTurnTimerGaugeId = -1;
+int d2_CombatSpecialActionBtnId = -1;
+
 /* ADDRESS: GOLDDETL 0x004bbe20 */
 /* ADDRESS: GOLDDE 0x004cdac0 */
 unsigned short* gm_FindEntityActiveItem(char* entity)

@@ -10,6 +10,7 @@
 #include <stdarg.h>
 #include <string.h>
 #include "Develop/Units/vfs/txt_text_entries.h"
+#include "Develop/DieGildeAddOn/game/client_actions.h"
 /* clang-format on */
 
 /* genitive ending test on the last character of a name */
@@ -49,20 +50,6 @@ typedef int IO_WINDOW_FIELD;
 #endif
 
 /* The window selected on entry, and the one selected now. */
-#define ENTRY_WINDOW(type, field) (*(type*) (windows + window_offset + (field)))
-#define CURRENT_WINDOW(type, field) (*(type*) ((char*) d2_Windows + d2_CurrentWindowId * IO_WINDOW_SIZE + (field)))
-#define NEXT_ARG(type) (*(type*) ((arg_cursor += sizeof(type)) - sizeof(type)))
-#define BEFORE(s) (text + (text_index + strlen(s) - 1))
-/* Where the tail goes when s replaces the directive sign and its letter. */
-#define HAUPT_BEFORE(s) (haupt_buf + (i + strlen(s) - 1))
-#define TEXT_ENTRY_WINDOW (*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset))
-#define TEXT_CURRENT_WINDOW (((TEXT_WINDOW*) d2_Windows)[d2_CurrentWindowId])
-#define ENTRY_CHILD_COUNT ENTRY_WINDOW(int, IO_WINDOW_CHILD_COUNT)
-#define ENTRY_CHILD (&ENTRY_WINDOW(int, IO_WINDOW_CHILDREN))[ENTRY_CHILD_COUNT]
-#define d2_ObjektNameTable ((char**) ((char*) txt_TextEntries + 0x26a0))
-#define TXT_SEASON_NAMES (&txt_TextEntries[76])
-#define IO_FORMAT_ENTITY_BASE ((int) gm_TownTable + 0x54)
-#define PUT_ICON(value) (TEXT_ENTRY_WINDOW.icons[TEXT_ENTRY_WINDOW.icon_count] = (value))
 
 /* The fields of a window this file uses. */
 typedef struct TEXT_WINDOW {
@@ -98,7 +85,6 @@ typedef struct TEXT_PERSON {
 } TEXT_PERSON;
 #pragma pack(pop)
 
-extern char* gm_CityEntity;
 int sprintf(char*, const char*, ...);
 char* io_SelectDelimitedString(char*, int, int);
 extern Win_1015f40 d2_Windows[0x60];
@@ -744,7 +730,7 @@ int io_AppendText(char* format_selector, ...)
 	}
 	windows = (char*) d2_Windows;
 	window_offset = d2_CurrentWindowId * IO_WINDOW_SIZE;
-	if (ENTRY_WINDOW(int, IO_WINDOW_ACTIVE) == 0) {
+	if ((*(int*) (windows + window_offset + (IO_WINDOW_ACTIVE))) == 0) {
 		return -1;
 	}
 	arg_cursor = (char*) &format_selector + 4;
@@ -787,10 +773,10 @@ int io_AppendText(char* format_selector, ...)
 			switch (directive) {
 			case 'C':
 				text_index++;
-				memset(ENTRY_WINDOW(char*, IO_WINDOW_TEXT), 0, 0x80);
-				ENTRY_CHILD_COUNT = 0;
-				memset(&ENTRY_WINDOW(int, IO_WINDOW_CHILDREN), 0, 0x100);
-				d2_ClearWindowChildren(ENTRY_WINDOW(int, 0), 0);
+				memset((*(char**) (windows + window_offset + (IO_WINDOW_TEXT))), 0, 0x80);
+				(*(int*) (windows + window_offset + (IO_WINDOW_CHILD_COUNT))) = 0;
+				memset(&(*(int*) (windows + window_offset + (IO_WINDOW_CHILDREN))), 0, 0x100);
+				d2_ClearWindowChildren((*(int*) (windows + window_offset + (0))), 0);
 				break;
 			case 'S':
 			case 's':
@@ -807,10 +793,10 @@ int io_AppendText(char* format_selector, ...)
 				text_index++;
 				/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
 				if (digit != -1) {
-					value = NEXT_ARG(int);
+					value = (*(int*) ((arg_cursor += sizeof(int)) - sizeof(int)));
 				}
 				else {
-					value = NEXT_ARG(int);
+					value = (*(int*) ((arg_cursor += sizeof(int)) - sizeof(int)));
 				}
 				if (value > 0x4800) {
 					source = (char*) value;
@@ -928,14 +914,24 @@ int io_AppendText(char* format_selector, ...)
 			case 'l':
 			case 't':
 				redraw = 1;
-				ENTRY_CHILD = NEXT_ARG(int);
-				ENTRY_CHILD_COUNT++;
+				(&(*(int*) (windows + window_offset +
+							(IO_WINDOW_CHILDREN))))[(*(int*) (windows + window_offset + (IO_WINDOW_CHILD_COUNT)))] =
+					(*(int*) ((arg_cursor += sizeof(int)) - sizeof(int)));
+				(*(int*) (windows + window_offset + (IO_WINDOW_CHILD_COUNT)))++;
 				text_index++;
 				break;
 			case 'T':
 				if (text[text_index - 1] == '%') {
-					d2_FormatCurrencyString(NEXT_ARG(int), gm_ActiveTownIndex, work);
-					memmove(BEFORE(work), text + text_index + 1, strlen(text) + 1 - text_index);
+					d2_FormatCurrencyString(
+						(*(int*) ((arg_cursor += sizeof(int)) - sizeof(int))),
+						gm_ActiveTownIndex,
+						work
+					);
+					memmove(
+						(text + (text_index + strlen(work) - 1)),
+						text + text_index + 1,
+						strlen(text) + 1 - text_index
+					);
 					memcpy(text + text_index - 1, work, strlen(work));
 				}
 				text_index++;
@@ -943,10 +939,10 @@ int io_AppendText(char* format_selector, ...)
 			case 'w':
 				/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
 				if (digit != -1) {
-					value = NEXT_ARG(int);
+					value = (*(int*) ((arg_cursor += sizeof(int)) - sizeof(int)));
 				}
 				else {
-					value = NEXT_ARG(int);
+					value = (*(int*) ((arg_cursor += sizeof(int)) - sizeof(int)));
 				}
 				strcpy(
 					work,
@@ -956,7 +952,7 @@ int io_AppendText(char* format_selector, ...)
 						8
 					)
 				);
-				memmove(BEFORE(work), text + text_index + 1, strlen(text) + 1 - text_index);
+				memmove((text + (text_index + strlen(work) - 1)), text + text_index + 1, strlen(text) + 1 - text_index);
 				memcpy(text + text_index - 1, work, strlen(work));
 				break;
 			case 'i':
@@ -968,7 +964,7 @@ int io_AppendText(char* format_selector, ...)
 						strcpy(scratch_buf, "%0");
 						strcat(scratch_buf, number_buf);
 						strcat(scratch_buf, "i");
-						value = NEXT_ARG(int);
+						value = (*(int*) ((arg_cursor += sizeof(int)) - sizeof(int)));
 						if (value > 1 || value == 0) {
 							plural = 2;
 						}
@@ -992,7 +988,7 @@ int io_AppendText(char* format_selector, ...)
 						memcpy(text + text_index - 2, scratch_buf, strlen(scratch_buf));
 					}
 					else {
-						value = NEXT_ARG(int);
+						value = (*(int*) ((arg_cursor += sizeof(int)) - sizeof(int)));
 						if (value > 1 || value == 0) {
 							plural = 2;
 						}
@@ -1008,43 +1004,60 @@ int io_AppendText(char* format_selector, ...)
 							result++;
 						}
 						work[value] = 0;
-						memmove(BEFORE(work), text + text_index + 1, strlen(text) + 1 - text_index);
+						memmove(
+							(text + (text_index + strlen(work) - 1)),
+							text + text_index + 1,
+							strlen(text) + 1 - text_index
+						);
 						memcpy(text + text_index - 1, work, strlen(work));
 					}
 					break;
 				}
-				if (ENTRY_CHILD_COUNT > 0x40) {
+				if ((*(int*) (windows + window_offset + (IO_WINDOW_CHILD_COUNT))) > 0x40) {
 					ReportMessage("io_Text(): too many icons before redraw!");
 					text_index += 2;
 					break;
 				}
-				ENTRY_CHILD = -1;
+				(&(*(int*) (windows + window_offset +
+							(IO_WINDOW_CHILDREN))))[(*(int*) (windows + window_offset + (IO_WINDOW_CHILD_COUNT)))] = -1;
 				/* NOLINTBEGIN(bugprone-branch-clone): identical branches reproduce the native code */
 				/* Gold keeps one copy of the 'a' and 'n' arms, the first (0x516516); the early exits select it. */
 				do {
 					if (text[text_index + 1] == 'a') {
-						if (CURRENT_WINDOW(IO_WINDOW_FIELD, IO_WINDOW_FONT) == 0x53 ||
-							CURRENT_WINDOW(IO_WINDOW_FIELD, IO_WINDOW_FONT) == 0x55) {
-							ENTRY_CHILD = -1;
-							ENTRY_CHILD_COUNT++;
+						if ((*(IO_WINDOW_FIELD*) ((char*) d2_Windows + d2_CurrentWindowId * IO_WINDOW_SIZE +
+												  (IO_WINDOW_FONT))) == 0x53 ||
+							(*(IO_WINDOW_FIELD*) ((char*) d2_Windows + d2_CurrentWindowId * IO_WINDOW_SIZE +
+												  (IO_WINDOW_FONT))) == 0x55) {
+							(&(
+								*(int*) (windows + window_offset + (IO_WINDOW_CHILDREN))
+							))[(*(int*) (windows + window_offset + (IO_WINDOW_CHILD_COUNT)))] = -1;
+							(*(int*) (windows + window_offset + (IO_WINDOW_CHILD_COUNT)))++;
 							text_index += 2;
 						}
 						else {
-							ENTRY_CHILD = -1;
-							ENTRY_CHILD_COUNT++;
+							(&(
+								*(int*) (windows + window_offset + (IO_WINDOW_CHILDREN))
+							))[(*(int*) (windows + window_offset + (IO_WINDOW_CHILD_COUNT)))] = -1;
+							(*(int*) (windows + window_offset + (IO_WINDOW_CHILD_COUNT)))++;
 							text_index += 2;
 						}
 					}
 					else if (text[text_index + 1] == 'n') {
-						if (CURRENT_WINDOW(IO_WINDOW_FIELD, IO_WINDOW_FONT) == 0x53 ||
-							CURRENT_WINDOW(IO_WINDOW_FIELD, IO_WINDOW_FONT) == 0x55) {
-							ENTRY_CHILD = -1;
-							ENTRY_CHILD_COUNT++;
+						if ((*(IO_WINDOW_FIELD*) ((char*) d2_Windows + d2_CurrentWindowId * IO_WINDOW_SIZE +
+												  (IO_WINDOW_FONT))) == 0x53 ||
+							(*(IO_WINDOW_FIELD*) ((char*) d2_Windows + d2_CurrentWindowId * IO_WINDOW_SIZE +
+												  (IO_WINDOW_FONT))) == 0x55) {
+							(&(
+								*(int*) (windows + window_offset + (IO_WINDOW_CHILDREN))
+							))[(*(int*) (windows + window_offset + (IO_WINDOW_CHILD_COUNT)))] = -1;
+							(*(int*) (windows + window_offset + (IO_WINDOW_CHILD_COUNT)))++;
 							text_index += 2;
 						}
 						else {
-							ENTRY_CHILD = -1;
-							ENTRY_CHILD_COUNT++;
+							(&(
+								*(int*) (windows + window_offset + (IO_WINDOW_CHILDREN))
+							))[(*(int*) (windows + window_offset + (IO_WINDOW_CHILD_COUNT)))] = -1;
+							(*(int*) (windows + window_offset + (IO_WINDOW_CHILD_COUNT)))++;
 							text_index += 2;
 						}
 #if defined(REBREW_GOLD)
@@ -1052,21 +1065,30 @@ int io_AppendText(char* format_selector, ...)
 #endif
 					}
 					else if (text[text_index + 1] == 't') {
-						if (CURRENT_WINDOW(IO_WINDOW_FIELD, IO_WINDOW_FONT) == 0x53 ||
-							CURRENT_WINDOW(IO_WINDOW_FIELD, IO_WINDOW_FONT) == 0x55) {
-							ENTRY_CHILD = IO_SMALL_FONT_ICON;
-							ENTRY_CHILD_COUNT++;
+						if ((*(IO_WINDOW_FIELD*) ((char*) d2_Windows + d2_CurrentWindowId * IO_WINDOW_SIZE +
+												  (IO_WINDOW_FONT))) == 0x53 ||
+							(*(IO_WINDOW_FIELD*) ((char*) d2_Windows + d2_CurrentWindowId * IO_WINDOW_SIZE +
+												  (IO_WINDOW_FONT))) == 0x55) {
+							(&(
+								*(int*) (windows + window_offset + (IO_WINDOW_CHILDREN))
+							))[(*(int*) (windows + window_offset + (IO_WINDOW_CHILD_COUNT)))] = IO_SMALL_FONT_ICON;
+							(*(int*) (windows + window_offset + (IO_WINDOW_CHILD_COUNT)))++;
 							text_index += 2;
 						}
 						else {
-							ENTRY_CHILD = 5;
-							ENTRY_CHILD_COUNT++;
+							(&(
+								*(int*) (windows + window_offset + (IO_WINDOW_CHILDREN))
+							))[(*(int*) (windows + window_offset + (IO_WINDOW_CHILD_COUNT)))] = 5;
+							(*(int*) (windows + window_offset + (IO_WINDOW_CHILD_COUNT)))++;
 							text_index += 2;
 						}
 					}
 					else {
-						ENTRY_CHILD = NEXT_ARG(int);
-						ENTRY_CHILD_COUNT++;
+						(&(
+							*(int*) (windows + window_offset + (IO_WINDOW_CHILDREN))
+						))[(*(int*) (windows + window_offset + (IO_WINDOW_CHILD_COUNT)))] =
+							(*(int*) ((arg_cursor += sizeof(int)) - sizeof(int)));
+						(*(int*) (windows + window_offset + (IO_WINDOW_CHILD_COUNT)))++;
 						text_index += 2;
 #if defined(REBREW_GOLD)
 						break;
@@ -1078,15 +1100,19 @@ int io_AppendText(char* format_selector, ...)
 				break;
 			case 'I':
 				if (digit != -1) {
-					value = NEXT_ARG(int);
+					value = (*(int*) ((arg_cursor += sizeof(int)) - sizeof(int)));
 					sprintf(scratch_buf, "%0%ii", digit);
 					sprintf(work, scratch_buf, value);
 					memmove(text + text_index - 3 + strlen(work), text + text_index, strlen(text) + 1 - text_index);
 					memcpy(text + text_index - 2, work, strlen(work));
 				}
 				else {
-					sprintf(work, "%i", NEXT_ARG(int));
-					memmove(BEFORE(work), text + text_index + 1, strlen(text) + 1 - text_index);
+					sprintf(work, "%i", (*(int*) ((arg_cursor += sizeof(int)) - sizeof(int))));
+					memmove(
+						(text + (text_index + strlen(work) - 1)),
+						text + text_index + 1,
+						strlen(text) + 1 - text_index
+					);
 					memcpy(text + text_index - 1, work, strlen(work));
 				}
 				break;
@@ -1107,7 +1133,7 @@ int io_AppendText(char* format_selector, ...)
 					strcat(scratch_buf, number_buf);
 					strcat(scratch_buf, "f");
 					{
-						double number = NEXT_ARG(double);
+						double number = (*(double*) ((arg_cursor += sizeof(double)) - sizeof(double)));
 						sprintf(work, scratch_buf, number);
 					}
 					if (strlen(work) + text_index > 0x17cb) {
@@ -1124,7 +1150,7 @@ int io_AppendText(char* format_selector, ...)
 					strcat(scratch_buf, number_buf);
 					strcat(scratch_buf, "f");
 					{
-						double number = NEXT_ARG(double);
+						double number = (*(double*) ((arg_cursor += sizeof(double)) - sizeof(double)));
 						sprintf(work, scratch_buf, number);
 					}
 					if (strlen(work) + text_index > 0x17cb) {
@@ -1146,20 +1172,28 @@ int io_AppendText(char* format_selector, ...)
 				text_index++;
 				redraw = 1;
 				if (text[text_index] == 't') {
-					ENTRY_CHILD = NEXT_ARG(int);
-					ENTRY_CHILD_COUNT++;
-					ENTRY_CHILD = NEXT_ARG(int);
-					ENTRY_CHILD_COUNT++;
+					(&(*(int*) (windows + window_offset +
+								(IO_WINDOW_CHILDREN))))[(*(int*) (windows + window_offset + (IO_WINDOW_CHILD_COUNT)))] =
+						(*(int*) ((arg_cursor += sizeof(int)) - sizeof(int)));
+					(*(int*) (windows + window_offset + (IO_WINDOW_CHILD_COUNT)))++;
+					(&(*(int*) (windows + window_offset +
+								(IO_WINDOW_CHILDREN))))[(*(int*) (windows + window_offset + (IO_WINDOW_CHILD_COUNT)))] =
+						(*(int*) ((arg_cursor += sizeof(int)) - sizeof(int)));
+					(*(int*) (windows + window_offset + (IO_WINDOW_CHILD_COUNT)))++;
 					text_index++;
 				}
 				else if (text[text_index] == 'b') {
-					ENTRY_CHILD = -1;
-					ENTRY_CHILD_COUNT++;
+					(&(*(int*) (windows + window_offset +
+								(IO_WINDOW_CHILDREN))))[(*(int*) (windows + window_offset + (IO_WINDOW_CHILD_COUNT)))] =
+						-1;
+					(*(int*) (windows + window_offset + (IO_WINDOW_CHILD_COUNT)))++;
 					text_index++;
 				}
 				else {
-					ENTRY_CHILD = -1;
-					ENTRY_CHILD_COUNT++;
+					(&(*(int*) (windows + window_offset +
+								(IO_WINDOW_CHILDREN))))[(*(int*) (windows + window_offset + (IO_WINDOW_CHILD_COUNT)))] =
+						-1;
+					(*(int*) (windows + window_offset + (IO_WINDOW_CHILD_COUNT)))++;
 				}
 				break;
 			case 'X':
@@ -1176,11 +1210,15 @@ int io_AppendText(char* format_selector, ...)
 				if (result <= 0 || result >= 9) {
 					result = -1;
 				}
-				window_text = CURRENT_WINDOW(char*, IO_WINDOW_TEXT);
+				window_text = (*(char**) ((char*) d2_Windows + d2_CurrentWindowId * IO_WINDOW_SIZE + (IO_WINDOW_TEXT)));
 				if (strlen(window_text) + strlen(text) < 0x17cf) {
 					strncat(window_text, text, text_index);
-					strcat(CURRENT_WINDOW(char*, IO_WINDOW_TEXT), " ");
-					CURRENT_WINDOW(IO_WINDOW_FIELD, IO_WINDOW_STATE) = 2;
+					strcat(
+						(*(char**) ((char*) d2_Windows + d2_CurrentWindowId * IO_WINDOW_SIZE + (IO_WINDOW_TEXT))),
+						" "
+					);
+					(*(IO_WINDOW_FIELD*) ((char*) d2_Windows + d2_CurrentWindowId * IO_WINDOW_SIZE +
+										  (IO_WINDOW_STATE))) = 2;
 				}
 				memmove(text, text + text_index + 2, strlen(text) - text_index);
 				text[strlen(text) - text_index] = 0;
@@ -1262,20 +1300,33 @@ int io_AppendText(char* format_selector, ...)
 			case 'N':
 				text_index++;
 				if (digit != -1 && text[text_index - 3] == '%' && text[text_index - 2] != '$') {
-					gm_FormatEntityTitleAndName(NEXT_ARG(int), digit, text[text_index] - '0', work);
+					gm_FormatEntityTitleAndName(
+						(*(int*) ((arg_cursor += sizeof(int)) - sizeof(int))),
+						digit,
+						text[text_index] - '0',
+						work
+					);
 					memmove(text + text_index - 4 + strlen(work), text + text_index, strlen(text) + 2 - text_index);
 					memcpy(text + text_index - 3, work, strlen(work));
 				}
 				break;
 			case 'a':
 				if (text[text_index - 1] == '%') {
-					sprintf(work, "%i%c", NEXT_ARG(int), 0x14);
-					memmove(BEFORE(work), text + text_index + 1, strlen(text) + 1 - text_index);
+					sprintf(work, "%i%c", (*(int*) ((arg_cursor += sizeof(int)) - sizeof(int))), 0x14);
+					memmove(
+						(text + (text_index + strlen(work) - 1)),
+						text + text_index + 1,
+						strlen(text) + 1 - text_index
+					);
 					memcpy(text + text_index - 1, work, strlen(work));
 				}
 				else {
 					sprintf(work, "%c", 0x14);
-					memmove(BEFORE(work), text + text_index + 1, strlen(text) + 1 - text_index);
+					memmove(
+						(text + (text_index + strlen(work) - 1)),
+						text + text_index + 1,
+						strlen(text) + 1 - text_index
+					);
 					memcpy(text + text_index - 1, work, strlen(work));
 				}
 				break;
@@ -1314,14 +1365,14 @@ int io_AppendText(char* format_selector, ...)
 				}
 				break;
 			case 'D':
-				gm_PackGameTime(NEXT_ARG(int), date);
+				gm_PackGameTime((*(int*) ((arg_cursor += sizeof(int)) - sizeof(int))), date);
 				sprintf(work, "%s %i", (txt_TextEntries + 0x4c)[gm_GetSeasonFromDate((char*) date)], date[1]);
 				memmove(text + text_index - 2 + strlen(work), text + text_index, strlen(text) + 2 - text_index);
 				memcpy(text + text_index - 1, work, strlen(work));
 				break;
 			case 'G':
 				text_index++;
-				person = NEXT_ARG(char*);
+				person = (*(char**) ((arg_cursor += sizeof(char*)) - sizeof(char*)));
 				value = *(unsigned char*) person * 14 + 0x48e;
 				if (value > 0x4800) {
 					source = (char*) value;
@@ -1412,17 +1463,19 @@ int io_AppendText(char* format_selector, ...)
 			}
 		}
 	}
-	source = CURRENT_WINDOW(char*, IO_WINDOW_TEXT);
+	source = (*(char**) ((char*) d2_Windows + d2_CurrentWindowId * IO_WINDOW_SIZE + (IO_WINDOW_TEXT)));
 	if (strlen(source) + strlen(text) > 0x17cf) {
 		return -1;
 	}
 	strcat(source, text);
-	CURRENT_WINDOW(IO_WINDOW_FIELD, IO_WINDOW_STATE) = 2;
-	result = CURRENT_WINDOW(IO_WINDOW_FIELD, IO_WINDOW_LINES);
+	(*(IO_WINDOW_FIELD*) ((char*) d2_Windows + d2_CurrentWindowId * IO_WINDOW_SIZE + (IO_WINDOW_STATE))) = 2;
+	result = (*(IO_WINDOW_FIELD*) ((char*) d2_Windows + d2_CurrentWindowId * IO_WINDOW_SIZE + (IO_WINDOW_LINES)));
 	if (redraw && !present_frame) {
 		saved = d2_SuppressTextOutput;
 		d2_SuppressTextOutput = 1;
-		form = *(int**) ((char*) d2_Controls + CURRENT_WINDOW(int, IO_WINDOW_ELEMENT_ID) * IO_ELEMENT_SIZE +
+		form = *(int**) ((char*) d2_Controls +
+						 (*(int*) ((char*) d2_Windows + d2_CurrentWindowId * IO_WINDOW_SIZE + (IO_WINDOW_ELEMENT_ID))) *
+							 IO_ELEMENT_SIZE +
 						 IO_ELEMENT_FORM);
 		if (form != 0) {
 			if (form[0x198 / 4] != 0) {
@@ -1531,7 +1584,7 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 			case 'S':
 			case 's':
 				i++;
-				j = NEXT_ARG(int);
+				j = (*(int*) ((arg_cursor += sizeof(int)) - sizeof(int)));
 				if (j > 0x4800) {
 					eingabe_zeiger = (char*) j;
 				}
@@ -1647,7 +1700,7 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 					i += 2;
 				}
 				else if (r != -1) {
-					j = NEXT_ARG(int);
+					j = (*(int*) ((arg_cursor += sizeof(int)) - sizeof(int)));
 					if (j > 1 || j == 0) {
 						erfolg_flag = 1;
 					}
@@ -1657,12 +1710,12 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 					memcpy(haupt_buf + i - 2, zwischen_buf, strlen(zwischen_buf));
 				}
 				else {
-					j = NEXT_ARG(int);
+					j = (*(int*) ((arg_cursor += sizeof(int)) - sizeof(int)));
 					if (j > 1 || j == 0) {
 						erfolg_flag = 1;
 					}
 					sprintf(zwischen_buf, "%i", j);
-					memmove(HAUPT_BEFORE(zwischen_buf), haupt_buf + i + 1, strlen(haupt_buf) + 1 - i);
+					memmove((haupt_buf + (i + strlen(zwischen_buf) - 1)), haupt_buf + i + 1, strlen(haupt_buf) + 1 - i);
 					memcpy(haupt_buf + i - 1, zwischen_buf, strlen(zwischen_buf));
 				}
 				break;
@@ -1672,7 +1725,7 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 					strcpy(zahl_buf, "%0");
 					strcat(zahl_buf, itoa_buf);
 					strcat(zahl_buf, "i");
-					j = NEXT_ARG(int);
+					j = (*(int*) ((arg_cursor += sizeof(int)) - sizeof(int)));
 					if (j > 1 || j == 0) {
 						erfolg_flag = 1;
 					}
@@ -1692,7 +1745,7 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 					memcpy(haupt_buf + i - 2, zahl_buf, strlen(zahl_buf));
 				}
 				else {
-					wert = NEXT_ARG(int);
+					wert = (*(int*) ((arg_cursor += sizeof(int)) - sizeof(int)));
 					if (wert > 1 || wert == 0) {
 						erfolg_flag = 1;
 					}
@@ -1724,28 +1777,33 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 						strcpy(slot298 + 1, zwischen_buf);
 						slot298[0] = '-';
 					}
-					memmove(HAUPT_BEFORE(slot298), haupt_buf + i + 1, strlen(haupt_buf) + 1 - i);
+					memmove((haupt_buf + (i + strlen(slot298) - 1)), haupt_buf + i + 1, strlen(haupt_buf) + 1 - i);
 					memcpy(haupt_buf + i - 1, slot298, strlen(slot298));
 				}
 				break;
 			case 'T':
 				if (haupt_buf[i - 1] == '%') {
-					d2_FormatCurrencyString(NEXT_ARG(int), gm_ActiveTownIndex, zwischen_buf);
-					memmove(HAUPT_BEFORE(zwischen_buf), haupt_buf + i + 1, strlen(haupt_buf) + 1 - i);
+					d2_FormatCurrencyString(
+						(*(int*) ((arg_cursor += sizeof(int)) - sizeof(int))),
+						gm_ActiveTownIndex,
+						zwischen_buf
+					);
+					memmove((haupt_buf + (i + strlen(zwischen_buf) - 1)), haupt_buf + i + 1, strlen(haupt_buf) + 1 - i);
 					memcpy(haupt_buf + i - 1, zwischen_buf, strlen(zwischen_buf));
 				}
 				break;
 			case 'w':
-				entity = NEXT_ARG(int);
+				entity = (*(int*) ((arg_cursor += sizeof(int)) - sizeof(int)));
 				strcpy(
 					zwischen_buf,
 					io_SelectDelimitedString(
-						d2_ObjektNameTable[*(unsigned short*) (IO_FORMAT_ENTITY_BASE + entity * 189 * 4) * 2],
+						((char**) ((char*) txt_TextEntries +
+								   0x26a0))[*(unsigned short*) (((int) gm_TownTable + 0x54) + entity * 189 * 4) * 2],
 						1,
 						8
 					)
 				);
-				memmove(HAUPT_BEFORE(zwischen_buf), haupt_buf + i + 1, strlen(haupt_buf) + 1 - i);
+				memmove((haupt_buf + (i + strlen(zwischen_buf) - 1)), haupt_buf + i + 1, strlen(haupt_buf) + 1 - i);
 				memcpy(haupt_buf + i - 1, zwischen_buf, strlen(zwischen_buf));
 				break;
 			case 'f':
@@ -1765,7 +1823,7 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 					strcat(zahl_buf, itoa_buf);
 					strcat(zahl_buf, "f");
 					{
-						double d = NEXT_ARG(double);
+						double d = (*(double*) ((arg_cursor += sizeof(double)) - sizeof(double)));
 						sprintf(zwischen_buf, zahl_buf, d);
 					}
 					if (strlen(zwischen_buf) + i > 0x17cb) {
@@ -1781,7 +1839,7 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 					strcat(zahl_buf, itoa_buf);
 					strcat(zahl_buf, "f");
 					{
-						double d = NEXT_ARG(double);
+						double d = (*(double*) ((arg_cursor += sizeof(double)) - sizeof(double)));
 						sprintf(zwischen_buf, zahl_buf, d);
 					}
 					if (strlen(zwischen_buf) + i > 0x17cb) {
@@ -1845,32 +1903,37 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 			case 'N':
 				i++;
 				if (r != -1 && haupt_buf[i - 3] == '%' && haupt_buf[i - 2] != '$') {
-					gm_FormatEntityTitleAndName(NEXT_ARG(int), r, haupt_buf[i] - '0', zwischen_buf);
+					gm_FormatEntityTitleAndName(
+						(*(int*) ((arg_cursor += sizeof(int)) - sizeof(int))),
+						r,
+						haupt_buf[i] - '0',
+						zwischen_buf
+					);
 					memmove(haupt_buf + i - 4 + strlen(zwischen_buf), haupt_buf + i, strlen(haupt_buf) + 2 - i);
 					memcpy(haupt_buf + i - 3, zwischen_buf, strlen(zwischen_buf));
 				}
 				break;
 			case 'a':
 				if (haupt_buf[i - 1] == '%') {
-					sprintf(zwischen_buf, "%i%c", NEXT_ARG(int), 0x14);
-					memmove(HAUPT_BEFORE(zwischen_buf), haupt_buf + i + 1, strlen(haupt_buf) + 1 - i);
+					sprintf(zwischen_buf, "%i%c", (*(int*) ((arg_cursor += sizeof(int)) - sizeof(int))), 0x14);
+					memmove((haupt_buf + (i + strlen(zwischen_buf) - 1)), haupt_buf + i + 1, strlen(haupt_buf) + 1 - i);
 					memcpy(haupt_buf + i - 1, zwischen_buf, strlen(zwischen_buf));
 				}
 				else {
 					sprintf(zwischen_buf, "%c", 0x14);
-					memmove(HAUPT_BEFORE(zwischen_buf), haupt_buf + i + 1, strlen(haupt_buf) + 1 - i);
+					memmove((haupt_buf + (i + strlen(zwischen_buf) - 1)), haupt_buf + i + 1, strlen(haupt_buf) + 1 - i);
 					memcpy(haupt_buf + i - 1, zwischen_buf, strlen(zwischen_buf));
 				}
 				break;
 			case 'D':
-				gm_PackGameTime(NEXT_ARG(int), datum);
-				sprintf(zwischen_buf, "%s %i", TXT_SEASON_NAMES[gm_GetSeasonFromDate((char*) datum)], datum[1]);
+				gm_PackGameTime((*(int*) ((arg_cursor += sizeof(int)) - sizeof(int))), datum);
+				sprintf(zwischen_buf, "%s %i", (&txt_TextEntries[76])[gm_GetSeasonFromDate((char*) datum)], datum[1]);
 				memmove(haupt_buf + i - 2 + strlen(zwischen_buf), haupt_buf + i, strlen(haupt_buf) + 2 - i);
 				memcpy(haupt_buf + i - 1, zwischen_buf, strlen(zwischen_buf));
 				break;
 			case 'G':
 				i++;
-				eintrag = NEXT_ARG(int);
+				eintrag = (*(int*) ((arg_cursor += sizeof(int)) - sizeof(int)));
 				j = *(unsigned char*) eintrag * 14 + 0x48e;
 				if (j > 0x4800) {
 					wort = (char*) j;
@@ -2061,7 +2124,7 @@ int d2_AppendPlaceholderMarkup(int text_id)
 		return -1;
 	}
 	window_offset = d2_CurrentWindowId * sizeof(TEXT_WINDOW);
-	if (TEXT_ENTRY_WINDOW.active == 0) {
+	if ((*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset)).active == 0) {
 		return -1;
 	}
 	memset(haupt_buf, 0, 0x17d0);
@@ -2095,10 +2158,14 @@ int d2_AppendPlaceholderMarkup(int text_id)
 				switch (haupt_buf[i]) {
 				case 'C':
 					i++;
-					memset(TEXT_ENTRY_WINDOW.text, 0, 0x80);
-					TEXT_ENTRY_WINDOW.icon_count = 0;
-					memset(TEXT_ENTRY_WINDOW.icons, 0, sizeof(TEXT_ENTRY_WINDOW.icons));
-					d2_ClearWindowChildren(TEXT_ENTRY_WINDOW.id, 0);
+					memset((*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset)).text, 0, 0x80);
+					(*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset)).icon_count = 0;
+					memset(
+						(*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset)).icons,
+						0,
+						sizeof((*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset)).icons)
+					);
+					d2_ClearWindowChildren((*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset)).id, 0);
 					break;
 				case 'S':
 				case 's':
@@ -2204,69 +2271,86 @@ int d2_AppendPlaceholderMarkup(int text_id)
 					break;
 				/* NOLINTNEXTLINE(bugprone-branch-clone): native has both copies */
 				case 't':
-					PUT_ICON(0x1c70);
-					TEXT_ENTRY_WINDOW.icon_count++;
+					((*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset))
+						 .icons[(*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset)).icon_count] = (0x1c70));
+					(*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset)).icon_count++;
 					i++;
 					break;
 				case 'l':
-					PUT_ICON(0x1c70);
-					TEXT_ENTRY_WINDOW.icon_count++;
+					((*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset))
+						 .icons[(*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset)).icon_count] = (0x1c70));
+					(*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset)).icon_count++;
 					i++;
 					break;
 				case 'T':
 					if (haupt_buf[i - 1] == '%') {
 						/* Native calls printf here, with the buffer as the format. */
 						printf(zwischen_buf, "%i%c", 1000, 0x11);
-						memmove(HAUPT_BEFORE(zwischen_buf), haupt_buf + i + 1, strlen(haupt_buf) + 1 - i);
+						memmove(
+							(haupt_buf + (i + strlen(zwischen_buf) - 1)),
+							haupt_buf + i + 1,
+							strlen(haupt_buf) + 1 - i
+						);
 						memcpy(haupt_buf + i - 1, zwischen_buf, strlen(zwischen_buf));
 					}
 					i++;
 					break;
 				case 'w':
 					strcpy(zwischen_buf, io_SelectDelimitedString(txt_TextEntries[2596], 1, 8));
-					memmove(HAUPT_BEFORE(zwischen_buf), haupt_buf + i + 1, strlen(haupt_buf) + 1 - i);
+					memmove((haupt_buf + (i + strlen(zwischen_buf) - 1)), haupt_buf + i + 1, strlen(haupt_buf) + 1 - i);
 					memcpy(haupt_buf + i - 1, zwischen_buf, strlen(zwischen_buf));
 					break;
 				case 'i':
 					c = haupt_buf[i + 1];
 					if (c == 'i' || c == 'c' || c == 'b' || c == 'a' || c == 'n' || c == 't') {
-						if (TEXT_ENTRY_WINDOW.icon_count > 0x40) {
+						if ((*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset)).icon_count > 0x40) {
 							ReportMessage("io_Text(): too many icons before redraw!");
 							i += 2;
 							break;
 						}
-						PUT_ICON(-1);
+						((*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset))
+							 .icons[(*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset)).icon_count] = (-1));
 						wort = haupt_buf + i + 1;
 						/* NOLINTBEGIN(bugprone-branch-clone): native has these equal branches */
 						if (*wort == 'a') {
-							if (TEXT_CURRENT_WINDOW.kind == 0x53 || TEXT_CURRENT_WINDOW.kind == 0x55) {
-								PUT_ICON(-1);
+							if ((((TEXT_WINDOW*) d2_Windows)[d2_CurrentWindowId]).kind == 0x53 ||
+								(((TEXT_WINDOW*) d2_Windows)[d2_CurrentWindowId]).kind == 0x55) {
+								((*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset))
+									 .icons[(*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset)).icon_count] = (-1));
 							}
 							else {
-								PUT_ICON(-1);
+								((*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset))
+									 .icons[(*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset)).icon_count] = (-1));
 							}
 						}
 						else if (*wort == 'n') {
-							if (TEXT_CURRENT_WINDOW.kind == 0x53 || TEXT_CURRENT_WINDOW.kind == 0x55) {
-								PUT_ICON(-1);
+							if ((((TEXT_WINDOW*) d2_Windows)[d2_CurrentWindowId]).kind == 0x53 ||
+								(((TEXT_WINDOW*) d2_Windows)[d2_CurrentWindowId]).kind == 0x55) {
+								((*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset))
+									 .icons[(*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset)).icon_count] = (-1));
 							}
 							else {
-								PUT_ICON(-1);
+								((*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset))
+									 .icons[(*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset)).icon_count] = (-1));
 							}
 						}
 						else if (*wort == 't') {
-							if (TEXT_CURRENT_WINDOW.kind == 0x53 || TEXT_CURRENT_WINDOW.kind == 0x55) {
-								PUT_ICON(2);
+							if ((((TEXT_WINDOW*) d2_Windows)[d2_CurrentWindowId]).kind == 0x53 ||
+								(((TEXT_WINDOW*) d2_Windows)[d2_CurrentWindowId]).kind == 0x55) {
+								((*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset))
+									 .icons[(*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset)).icon_count] = (2));
 							}
 							else {
-								PUT_ICON(5);
+								((*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset))
+									 .icons[(*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset)).icon_count] = (5));
 							}
 						}
 						else {
-							PUT_ICON(2);
+							((*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset))
+								 .icons[(*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset)).icon_count] = (2));
 						}
 						/* NOLINTEND(bugprone-branch-clone) */
-						TEXT_ENTRY_WINDOW.icon_count++;
+						(*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset)).icon_count++;
 						i += 2;
 						break;
 					}
@@ -2305,7 +2389,11 @@ int d2_AppendPlaceholderMarkup(int text_id)
 							stellen++;
 						}
 						zwischen_buf[j] = 0;
-						memmove(HAUPT_BEFORE(zwischen_buf), haupt_buf + i + 1, strlen(haupt_buf) + 1 - i);
+						memmove(
+							(haupt_buf + (i + strlen(zwischen_buf) - 1)),
+							haupt_buf + i + 1,
+							strlen(haupt_buf) + 1 - i
+						);
 						memcpy(haupt_buf + i - 1, zwischen_buf, strlen(zwischen_buf));
 					}
 					break;
@@ -2318,27 +2406,35 @@ int d2_AppendPlaceholderMarkup(int text_id)
 					}
 					else {
 						sprintf(zwischen_buf, "%i", 9999);
-						memmove(HAUPT_BEFORE(zwischen_buf), haupt_buf + i + 1, strlen(haupt_buf) + 1 - i);
+						memmove(
+							(haupt_buf + (i + strlen(zwischen_buf) - 1)),
+							haupt_buf + i + 1,
+							strlen(haupt_buf) + 1 - i
+						);
 						memcpy(haupt_buf + i - 1, zwischen_buf, strlen(zwischen_buf));
 					}
 					break;
 				case 'm':
 					i++;
 					if (haupt_buf[i] == 't') {
-						PUT_ICON(0x1c70);
-						TEXT_ENTRY_WINDOW.icon_count++;
-						PUT_ICON(0x1c70);
-						TEXT_ENTRY_WINDOW.icon_count++;
+						((*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset))
+							 .icons[(*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset)).icon_count] = (0x1c70));
+						(*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset)).icon_count++;
+						((*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset))
+							 .icons[(*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset)).icon_count] = (0x1c70));
+						(*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset)).icon_count++;
 						i++;
 					}
 					else if (haupt_buf[i] == 'b') {
-						PUT_ICON(-1);
-						TEXT_ENTRY_WINDOW.icon_count++;
+						((*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset))
+							 .icons[(*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset)).icon_count] = (-1));
+						(*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset)).icon_count++;
 						i++;
 					}
 					else {
-						PUT_ICON(-1);
-						TEXT_ENTRY_WINDOW.icon_count++;
+						((*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset))
+							 .icons[(*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset)).icon_count] = (-1));
+						(*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset)).icon_count++;
 					}
 					break;
 				case 'W':
@@ -2349,10 +2445,10 @@ int d2_AppendPlaceholderMarkup(int text_id)
 					if (e <= 0 || e >= 9) {
 						e = -1;
 					}
-					if (strlen(TEXT_CURRENT_WINDOW.text) + strlen(haupt_buf) < 0x17cf) {
-						strncat(TEXT_CURRENT_WINDOW.text, haupt_buf, i);
-						strcat(TEXT_CURRENT_WINDOW.text, " ");
-						TEXT_CURRENT_WINDOW.redraw = 2;
+					if (strlen((((TEXT_WINDOW*) d2_Windows)[d2_CurrentWindowId]).text) + strlen(haupt_buf) < 0x17cf) {
+						strncat((((TEXT_WINDOW*) d2_Windows)[d2_CurrentWindowId]).text, haupt_buf, i);
+						strcat((((TEXT_WINDOW*) d2_Windows)[d2_CurrentWindowId]).text, " ");
+						(((TEXT_WINDOW*) d2_Windows)[d2_CurrentWindowId]).redraw = 2;
 					}
 					memmove(haupt_buf, haupt_buf + i + 2, strlen(haupt_buf) - i);
 					haupt_buf[strlen(haupt_buf) - i] = 0;
@@ -2431,12 +2527,20 @@ int d2_AppendPlaceholderMarkup(int text_id)
 				case 'a':
 					if (haupt_buf[i - 1] == '%') {
 						sprintf(zwischen_buf, "%i%c", 4, 0x14);
-						memmove(HAUPT_BEFORE(zwischen_buf), haupt_buf + i + 1, strlen(haupt_buf) + 1 - i);
+						memmove(
+							(haupt_buf + (i + strlen(zwischen_buf) - 1)),
+							haupt_buf + i + 1,
+							strlen(haupt_buf) + 1 - i
+						);
 						memcpy(haupt_buf + i - 1, zwischen_buf, strlen(zwischen_buf));
 					}
 					else {
 						sprintf(zwischen_buf, "%c", 0x14);
-						memmove(HAUPT_BEFORE(zwischen_buf), haupt_buf + i + 1, strlen(haupt_buf) + 1 - i);
+						memmove(
+							(haupt_buf + (i + strlen(zwischen_buf) - 1)),
+							haupt_buf + i + 1,
+							strlen(haupt_buf) + 1 - i
+						);
 						memcpy(haupt_buf + i - 1, zwischen_buf, strlen(zwischen_buf));
 					}
 					break;
@@ -2477,7 +2581,12 @@ int d2_AppendPlaceholderMarkup(int text_id)
 					break;
 				case 'D':
 					gm_PackGameTime((int) &spielzeit, datum);
-					sprintf(zwischen_buf, "%s %i", TXT_SEASON_NAMES[gm_GetSeasonFromDate((char*) datum)], datum[1]);
+					sprintf(
+						zwischen_buf,
+						"%s %i",
+						(&txt_TextEntries[76])[gm_GetSeasonFromDate((char*) datum)],
+						datum[1]
+					);
 					memmove(haupt_buf + i - 2 + strlen(zwischen_buf), haupt_buf + i, strlen(haupt_buf) + 2 - i);
 					memcpy(haupt_buf + i - 1, zwischen_buf, strlen(zwischen_buf));
 					break;
@@ -2568,10 +2677,10 @@ int d2_AppendPlaceholderMarkup(int text_id)
 			break;
 		}
 	}
-	if (strlen(TEXT_CURRENT_WINDOW.text) + strlen(haupt_buf) > 0x17cf) {
+	if (strlen((((TEXT_WINDOW*) d2_Windows)[d2_CurrentWindowId]).text) + strlen(haupt_buf) > 0x17cf) {
 		return -1;
 	}
-	strcat(TEXT_CURRENT_WINDOW.text, haupt_buf);
-	TEXT_CURRENT_WINDOW.redraw = 2;
+	strcat((((TEXT_WINDOW*) d2_Windows)[d2_CurrentWindowId]).text, haupt_buf);
+	(((TEXT_WINDOW*) d2_Windows)[d2_CurrentWindowId]).redraw = 2;
 	return 0;
 }

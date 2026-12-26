@@ -59,13 +59,6 @@ int d3_CollectSceneObjectsByName(char*, pickctx*);
 void d3_VisitSceneObjects(int scene, int node, int flags, int (*callback)(char*, pickctx*), pickctx* context);
 #endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-char* d3_AcquireModel(char* key, char* val);
-void d3_ReleaseModelIfUsed(char*);
-void anm_SpawnQueuedAnimals(void);
-char* anm_QueueAnimalModel(char*);
-#endif
-
 char ch_AmbientLivestockNames[8][32] = {"DOG", "CAT", "BIRD", "COW", "SHEEP", "CHICK", "PIG", "HORSE"};
 int gm_ActiveAmbientAnimalCount = 0;
 AMBIENT_ANIMAL_SLOT* gm_AmbientAnimals = 0;
@@ -73,6 +66,10 @@ int gm_AmbientAnimalRetireCursor = 0;
 unsigned int gm_AmbientAnimalSpawnTick = 0;
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+char* d3_AcquireModel(char* key, char* val);
+void d3_ReleaseModelIfUsed(char*);
+void anm_SpawnQueuedAnimals(void);
+char* anm_QueueAnimalModel(char*);
 int gm_QueuedAnimalModelCount = 0;
 char* gm_QueuedAnimalModels[32];
 #endif

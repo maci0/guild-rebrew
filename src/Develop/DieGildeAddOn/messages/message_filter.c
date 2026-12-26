@@ -4,8 +4,6 @@
 /* clang-format on */
 
 __declspec(dllimport) unsigned int __stdcall GetPrivateProfileIntA(const char*, const char*, int, const char*);
-extern char main_MessageFilterIniPath[256];
-extern int main_MessageFilterMask;
 __declspec(dllimport) int __stdcall WritePrivateProfileStringA(const char*, const char*, const char*, const char*);
 
 int main_MessageFilterMask = 0;

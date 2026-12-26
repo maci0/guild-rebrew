@@ -12,6 +12,8 @@
 
 char main_IniLanguage[64] = "german";
 
+extern char txt_TextSourceDir[0x100];
+
 /* --- io_SelectDelimitedString.c --- */
 /* ADDRESS: GOLDTL 0x0042b2f0 */
 /* ADDRESS: GOLDDETL 0x004256a0 */
@@ -62,9 +64,8 @@ char* io_SelectDelimitedString(char* base, int count, char mode)
 }
 
 /* --- txt_text_index.c --- */
-#if !defined(REBREW_GOLD)
 
-extern char txt_TextSourceDir[];
+#if !defined(REBREW_GOLD)
 
 int txt_FindLabelIndex(const char* name);
 
@@ -464,7 +465,6 @@ typedef struct {
 } TextBank_42bf20;
 
 extern char txt_ResourceOutputDir[0x100];
-extern char txt_TextSourceDir[0x100];
 extern char txt_HeaderFileName[0x100];
 extern char txt_TextRecords[][0x50];
 extern int txt_LabelCount;
@@ -475,7 +475,6 @@ char* itoa(int value, char* buf, int radix);
 
 /* The scratch buffer holds 0x4800 texts of 0x1000 bytes each. */
 #define TEXT_TABLE ((char (*)[0x4800][0x1000]) txt_TextBuffer)
-#define ENTRY_TEXT ((char*) ((int) txt_TextBuffer + (txt_EntryCount << 12)))
 
 #define BANK(i) ((TextBank_42bf20*) txt_TextBanks)[i]
 
@@ -1026,10 +1025,9 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 	return 1;
 }
 
-#endif
+#else
 
 /* --- txt_LoadTextFileDefinition.c --- */
-#if !defined(REBREW_GOLD)
 
 extern char str_empty[];
 
@@ -1120,7 +1118,6 @@ typedef struct {
 } TextBank_42bf20;
 
 extern char txt_ResourceOutputDir[0x100];
-extern char txt_TextSourceDir[0x100];
 extern char txt_HeaderFileName[0x100];
 extern int txt_LabelCount;
 
@@ -1711,8 +1708,6 @@ void txt_ReleaseTextBanks(void)
 
 /* --- vfs_text.c --- */
 
-#define VA_42D630 ((int) txt_FindTextBank)
-
 typedef struct {
 	char name[0x60];
 	int first;
@@ -1818,8 +1813,6 @@ extern int vfs_ReadData(char* buf, int size, int count, char* stream);
  * record file for it, then reads counts, pointer tables and record payloads
  * into the slot. Native body ends at 0x42dabe (extent 0x240). */
 #define TEXT_FILE_SLOTS ((int) txt_TextBanks)
-#define TEXT_FILE_SLOTS_END ((int) txt_TextBanks + 0x3a00)
-#define TEXT_POINTERS ((int) txt_TextEntries)
 
 /* ADDRESS: GOLDTL 0x0042d880 */
 /* ADDRESS: GOLDDETL 0x00427820 */
@@ -1852,7 +1845,7 @@ unsigned int txt_loadTextFile(char* name)
 		}
 		rec += 0x74;
 		i++;
-		if ((int) rec >= TEXT_FILE_SLOTS_END) {
+		if ((int) rec >= (int) txt_TextBanks + 0x3a00) {
 			return 0;
 		}
 	}
@@ -1911,12 +1904,9 @@ unsigned int txt_loadTextFile(char* name)
 	}
 	return 0;
 }
-#endif
 
 /* --- txt_SaveTextFile.c --- */
-#if !defined(REBREW_GOLD)
 extern char txt_TextRecords[][0x50];
-extern char main_IniLanguage[];
 
 /* ADDRESS: GOLDTL 0x0042dac0 */
 int txt_SaveTextFile(int a)

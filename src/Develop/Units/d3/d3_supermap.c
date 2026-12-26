@@ -1,19 +1,15 @@
 /* clang-format off */
 
-#if defined(REBREW_GOLD)
-#include "Develop/Units/d3/d3_floor_gold.h"
-#endif
 #include <string.h>
-#include "Develop/DieGildeAddOn/game/game_data.h"
-
-#if !defined(REBREW_GOLD)
-#include "Develop/Units/d3/d3_floor_tl.h"
-#endif
-#include "Develop/Units/d3/d3_object.h"
 #include <math.h>
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/d3/d3sm_map_record.h"
 
-#if !defined(REBREW_GOLD)
+#if defined(REBREW_GOLD)
+#include "Develop/Units/d3/d3_floor_gold.h"
+#else
+#include "Develop/Units/d3/d3_floor_tl.h"
 #include "Develop/Units/d3/d3_camera.h"
 #endif
 #include "Develop/Units/d3/d3_triangle_neighbors.h"
@@ -24,23 +20,16 @@
 
 #if defined(REBREW_GOLD)
 #define SUPERMAP ((D3_SUPERMAP*) dstMap)
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 #define FLOOR ((D3_FLOOR_TL*) floor)
 #define HEIGHT(record, x, y) ((record)->f_28.up[(y) * count + (x)])
 #define ENTRY(record, x, y) (((SM_ENTRY*) (record)->f_24.vp)[(y) * count + (x)])
 #endif
 
-#if defined(REBREW_GOLD)
-#define MIN(a, b) (((a) < (b)) ? (a) : (b))
-#define MAX(a, b) (((a) > (b)) ? (a) : (b))
-#endif
-
-#if !defined(REBREW_GOLD)
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
-#endif
+#define D3_MIN(a, b) ((b) < (a) ? (b) : (a))
+#define D3_MAX(a, b) ((b) > (a) ? (b) : (a))
 
 #if defined(REBREW_GOLD)
 /* Supermap record written by d3_ResampleTerrainSupermap; the offsets are native, the names inferred. */
@@ -66,9 +55,7 @@ typedef struct {
 	unsigned char visible : 1;
 } D3_FACE_FLAGS;
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 /* One cell of the super map, SIZE 0x1c. */
 typedef struct SM_ENTRY {
 	int material;
@@ -201,9 +188,7 @@ typedef struct {
 extern int* g_fc2dc8;
 extern int g_fc2dcc;
 extern int g_fe73f8;
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 void d3_UpdateObjectCameraTransform(char* obj, char* cam, int flag);
 void d3_RasterizeHeightTriangle(
 	float* uvs,
@@ -461,12 +446,8 @@ char d3_ExpandObjectBounds(void* obj, float* bounds)
 	return 1;
 }
 
-#if defined(REBREW_GOLD)
 /* GOLD twin of GOLDTL d3sm_GetCellMaterial: the name strings sit at img + 0x1a64
  * instead of 0x7e24. */
-#define D3_MIN(a, b) ((b) < (a) ? (b) : (a))
-#endif
-#define D3_MAX(a, b) ((b) > (a) ? (b) : (a))
 /* ADDRESS: GOLD 0x0045e200 */
 /* ADDRESS: GOLDDE 0x0045e210 */
 char d3_ProjectObjectToSupermap(void* obj, void* smap)
@@ -595,12 +576,8 @@ char d3_ProjectObjectToSupermap(void* obj, void* smap)
 	}
 	return 1;
 }
-#undef D3_MAX
-#undef D3_MIN
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 /* ADDRESS: GOLDDETL 0x0044f3a0 */
 int d3sm_GetCellMaterial(int x, int y, int* img)
 {
@@ -811,8 +788,6 @@ char d3sm_AccumulateObjectBounds(char* object, float* bounds)
 	return 1;
 }
 
-#define D3_MIN(a, b) ((b) < (a) ? (b) : (a))
-#define D3_MAX(a, b) ((b) > (a) ? (b) : (a))
 /* ADDRESS: GOLDTL 0x0045a9d0 */
 /* ADDRESS: GOLDDETL 0x0044fa90 */
 char d3sm_DrawMeshTriangles(D3SM_MESH_OBJ* object, D3SM_VIEWPORT_CTX* map)
@@ -1004,8 +979,6 @@ char d3sm_DrawMeshTriangles(D3SM_MESH_OBJ* object, D3SM_VIEWPORT_CTX* map)
 	m_FreeTracked(pts);
 	return 1;
 }
-#undef D3_MAX
-#undef D3_MIN
 
 #endif
 /* ADDRESS: GOLDDETL 0x00450290 */
@@ -1028,36 +1001,6 @@ void d3_RelabelMatchingCells(char* g, int from, int to)
 	}
 }
 
-#if defined(REBREW_GOLD)
-#define D3_MIN(a, b) ((b) < (a) ? (b) : (a))
-#endif
-#if defined(REBREW_GOLD)
-#define D3_MAX(a, b) ((b) > (a) ? (b) : (a))
-#endif
-#if defined(REBREW_GOLD)
-#define g_fc2dc8 (*(int*) &g_fc2dc8)
-#endif
-#if defined(REBREW_GOLD)
-#define d3_ExpandObjectBounds ((void (*)(void)) d3_ExpandObjectBounds)
-#endif
-#if defined(REBREW_GOLD)
-#define d3_ProjectObjectToSupermap ((void (*)(void)) d3_ProjectObjectToSupermap)
-#endif
-#if defined(REBREW_GOLD)
-#define d3_ResampleTerrainSupermap ((void (*)(unsigned char*, int*)) d3_ResampleTerrainSupermap)
-#endif
-#if defined(REBREW_GOLD)
-#define d3_RelabelMatchingCells ((void (*)(int*, int, int)) d3_RelabelMatchingCells)
-#endif
-#if !defined(REBREW_GOLD)
-#define d3sm_AccumulateObjectBounds ((void (*)(void)) d3sm_AccumulateObjectBounds)
-#endif
-#if !defined(REBREW_GOLD)
-#define d3sm_DrawMeshTriangles ((void (*)(void)) d3sm_DrawMeshTriangles)
-#endif
-#if !defined(REBREW_GOLD)
-#define d3_RelabelMatchingCells ((void (*)(int*, int, int)) d3_RelabelMatchingCells)
-#endif
 /* ADDRESS: GOLD 0x0045e610 */
 /* ADDRESS: GOLDDE 0x0045e620 */
 /* ADDRESS: GOLDTL 0x0045b290 */
@@ -1121,7 +1064,7 @@ void d3sm_Rebuild(int* m, unsigned char* t)
 	box.mx[0] = -1e10f;
 	box.mx[1] = -1e10f;
 	box.mx[2] = -1e10f;
-	d3_VisitSceneObjects((int) d3_ActiveScene, 0, 0x40, d3_ExpandObjectBounds, &box);
+	d3_VisitSceneObjects((int) d3_ActiveScene, 0, 0x40, (void (*)(void)) d3_ExpandObjectBounds, &box);
 	if (m[9]) {
 		{
 			int fill_size = m[8] * m[8] * 0x1c;
@@ -1250,7 +1193,7 @@ void d3sm_Rebuild(int* m, unsigned char* t)
 		steps = 4;
 	}
 	if (t) {
-		d3_ResampleTerrainSupermap(t, m);
+		((void (*)(unsigned char*, int*)) d3_ResampleTerrainSupermap)(t, m);
 	}
 	else {
 		{
@@ -1295,8 +1238,8 @@ void d3sm_Rebuild(int* m, unsigned char* t)
 		}
 	}
 	g_fc2dcc = 0;
-	g_fc2dc8 = g_fc2de0;
-	d3_VisitSceneObjects((int) d3_ActiveScene, 0, 0x40, d3_ProjectObjectToSupermap, m);
+	(*(int*) &g_fc2dc8) = g_fc2de0;
+	d3_VisitSceneObjects((int) d3_ActiveScene, 0, 0x40, (void (*)(void)) d3_ProjectObjectToSupermap, m);
 	d3_RadixSortRenderEntries(g_fc2dcc, 0);
 	for (i = 0; i < g_fc2dcc; i++) {
 		face = ((D3SM_ENTRY*) g_fc2de0)[i].face;
@@ -1354,9 +1297,9 @@ void d3sm_Rebuild(int* m, unsigned char* t)
 		d3_RasterizeHeightTriangle(uvs, depths, m[10], m[8], face->verts[0]->draw_flags, m[9], steps);
 	}
 	g_fc2dcc = 0;
-	g_fc2dc8 = g_fc2de0;
+	(*(int*) &g_fc2dc8) = g_fc2de0;
 	if (m[9]) {
-		d3_RelabelMatchingCells(m, 0xb, 0xc);
+		((void (*)(int*, int, int)) d3_RelabelMatchingCells)(m, 0xb, 0xc);
 		for (i = 0; i < m[8]; i++) {
 			((int*) m[9])[i * 7] = 0xd;
 			((int*) m[9])[((m[8] - 1) * m[8] + i) * 7] = 0xd;
@@ -1402,7 +1345,7 @@ void d3sm_Rebuild(int* m, unsigned char* t)
 	box.mx[0] = -1e10f;
 	box.mx[1] = -1e10f;
 	box.mx[2] = -1e10f;
-	d3_VisitSceneObjects(d3_ActiveScene, 0, 0x40, d3sm_AccumulateObjectBounds, &box);
+	d3_VisitSceneObjects(d3_ActiveScene, 0, 0x40, (void (*)(void)) d3sm_AccumulateObjectBounds, &box);
 	if (m[9]) {
 		byte_count = m[8] * m[8] * 0x1c;
 		cells = (int*) m[9];
@@ -1561,9 +1504,9 @@ void d3sm_Rebuild(int* m, unsigned char* t)
 		/* clang-format on */
 #endif
 	}
-	d3_VisitSceneObjects(d3_ActiveScene, 0, 0x40, d3sm_DrawMeshTriangles, m);
+	d3_VisitSceneObjects(d3_ActiveScene, 0, 0x40, (void (*)(void)) d3sm_DrawMeshTriangles, m);
 	if (m[9]) {
-		d3_RelabelMatchingCells(m, 0xb, 0xc);
+		((void (*)(int*, int, int)) d3_RelabelMatchingCells)(m, 0xb, 0xc);
 		for (i = 0; i < m[8]; i++) {
 			((int*) m[9])[i * 7] = 0xd;
 			((int*) m[9])[((m[8] - 1) * m[8] + i) * 7] = 0xd;
@@ -1573,36 +1516,6 @@ void d3sm_Rebuild(int* m, unsigned char* t)
 	}
 #endif
 }
-#if !defined(REBREW_GOLD)
-#undef d3_RelabelMatchingCells
-#endif
-#if !defined(REBREW_GOLD)
-#undef d3sm_DrawMeshTriangles
-#endif
-#if !defined(REBREW_GOLD)
-#undef d3sm_AccumulateObjectBounds
-#endif
-#if defined(REBREW_GOLD)
-#undef d3_RelabelMatchingCells
-#endif
-#if defined(REBREW_GOLD)
-#undef d3_ResampleTerrainSupermap
-#endif
-#if defined(REBREW_GOLD)
-#undef d3_ProjectObjectToSupermap
-#endif
-#if defined(REBREW_GOLD)
-#undef d3_ExpandObjectBounds
-#endif
-#if defined(REBREW_GOLD)
-#undef g_fc2dc8
-#endif
-#if defined(REBREW_GOLD)
-#undef D3_MAX
-#endif
-#if defined(REBREW_GOLD)
-#undef D3_MIN
-#endif
 
 /* Creates the shadow map of a floor; a negative size leaves out the entries. */
 /* ADDRESS: GOLD 0x0045eea0 */
@@ -1781,7 +1694,6 @@ char d3sm_3D2SuperMap(float* tex, float* pt, int* outx, int* outy, float* out)
 }
 
 #if defined(REBREW_GOLD)
-#define d3_TransposeMatrix4x4 ((void (*)(float*, float*)) d3_TransposeMatrix4x4)
 /* ADDRESS: GOLDDE 0x0045f2b0 */
 char d3sm_RaycastScreenPoint(float* smap, int sx, int sy, int* outX, int* outY)
 {
@@ -1807,7 +1719,7 @@ char d3sm_RaycastScreenPoint(float* smap, int sx, int sy, int* outX, int* outY)
 	o.z = o.z / smap[6];
 	uv.x = ((float) sx - d3_ViewportCenterX) / d3_ProjectionDist;
 	uv.y = ((float) sy - d3_ViewportCenterY) / d3_ProjectionScaleY;
-	d3_TransposeMatrix4x4((float*) (cam + 0x18c), m);
+	((void (*)(float*, float*)) d3_TransposeMatrix4x4)((float*) (cam + 0x18c), m);
 	p.x = m[4] * uv.y + m[0] * uv.x + m[8];
 	p.y = m[5] * uv.y + m[1] * uv.x + m[9];
 	p.z = m[6] * uv.y + m[2] * uv.x + m[10];
@@ -1846,11 +1758,8 @@ char d3sm_RaycastScreenPoint(float* smap, int sx, int sy, int* outX, int* outY)
 	}
 	return 0;
 }
-#undef d3_TransposeMatrix4x4
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 /* ADDRESS: GOLDTL 0x0045bad0 */
 /* ADDRESS: GOLDDETL 0x00450b90 */
 char d3sm_RaycastScreenPoint(char* e, int gx, int gy, int* ox, int* oy)

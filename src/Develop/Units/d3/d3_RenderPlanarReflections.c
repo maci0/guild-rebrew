@@ -44,11 +44,8 @@ typedef struct {
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_camera.h"
+#include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
-extern float d3_ReflectionMatrix[16];
-extern float d3_ReflectionNormalMatrix[16];
-
-extern char d3_ReflectionPassActive;
 
 void d3_UpdateObjectCameraTransform(Ent*, char*, int);
 Mat* __stdcall D3DXMatrixInverse(Mat*, float*, Mat*);

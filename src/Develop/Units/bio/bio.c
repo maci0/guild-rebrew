@@ -9,9 +9,7 @@
 
 #if defined(REBREW_GOLD)
 #define stream_write vfs_WriteInt
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 #define stream_write vfs_WriteInt32
 #endif
 
@@ -335,8 +333,6 @@ int bio_rd_array_debug(void* stream, int expected_count, void** array_out, const
 #endif
 
 #if defined(REBREW_GOLD)
-#define vfs_fseek ((int (*)(char*, int, int)) vfs_fseek)
-#define vfs_ReadData ((int (*)(void*, int, int, void*)) vfs_ReadData)
 /* ADDRESS: GOLD 0x00401380 */
 /* ADDRESS: GOLDDE 0x00401380 */
 int bio_rd_array_quick(void* f, int count, void** out)
@@ -348,22 +344,16 @@ int bio_rd_array_quick(void* f, int count, void** out)
 	vfs_ReadDword(stream, &f);
 	vfs_ReadDword(stream, &n);
 	if (n != count) {
-		vfs_fseek(stream, n * *(int*) &f, 1);
+		((int (*)(char*, int, int)) vfs_fseek)(stream, n * *(int*) &f, 1);
 		*out = 0;
 		ReportMessage("bio_rd_array_quick: Tried to load invalid array-sizes...");
 		return 0;
 	}
 	*out = m_alloc(*(int*) &f * count, "bio:bio_rd_array_quick");
-	vfs_ReadData(*out, count, *(int*) &f, stream);
+	((int (*)(void*, int, int, void*)) vfs_ReadData)(*out, count, *(int*) &f, stream);
 	return *(int*) &f;
 }
-#undef vfs_ReadData
-#undef vfs_fseek
-
-#endif
-
-#if !defined(REBREW_GOLD)
-#define vfs_fseek ((int (*)(char*, int, int)) vfs_fseek)
+#else
 /* ADDRESS: GOLDTL 0x00401500 */
 /* ADDRESS: GOLDDETL 0x00401380 */
 int bio_rd_array_quick(void* f, int count, void** out)
@@ -374,7 +364,7 @@ int bio_rd_array_quick(void* f, int count, void** out)
 	vfs_ReadDwordTL(f, &size);
 	vfs_ReadDwordTL(f, &n);
 	if (n != count) {
-		vfs_fseek(f, n * size, 1);
+		((int (*)(char*, int, int)) vfs_fseek)(f, n * size, 1);
 		*out = 0;
 		ReportMessage("bio_rd_array_quick: Tried to load invalid array-sizes...");
 		return 0;
@@ -383,6 +373,4 @@ int bio_rd_array_quick(void* f, int count, void** out)
 	vfs_ReadData(*out, count, size, f);
 	return size;
 }
-#undef vfs_fseek
-
 #endif

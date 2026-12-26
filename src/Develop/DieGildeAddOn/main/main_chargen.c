@@ -15,6 +15,7 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #ifdef REBREW_GOLD
+#include "Develop/DieGildeAddOn/game/gold_client_globals.h"
 #include "Develop/Units/d2.v1/d2_gold_gauge_calls.h"
 #endif
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -23,12 +24,10 @@
 #include "Develop/Units/d3/client_scene_loader.h"
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/Units/d3/d3_object.h"
-#ifndef REBREW_GOLD
-#include "Develop/Units/d3/d3_object_view_tl.h"
-#endif
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/vfs/txt_text_ids.h"
 #ifndef REBREW_GOLD
+#include "Develop/Units/d3/d3_object_view_tl.h"
 #include "Develop/Units/vfs/txt_text_entries.h"
 #endif
 #include "Develop/Units/vfs/vfs.h"
@@ -76,18 +75,6 @@ typedef struct {
 
 typedef void (*VirtFn)(int, int, int, int);
 
-#if defined(REBREW_GOLD)
-struct control {
-	char prefix[0x4c];
-	int value;
-	char padding[0x6c];
-	char label[0x100];
-	int color;
-	int flags;
-	char tail[0x128];
-};
-#endif
-
 typedef struct {
 	char b[5];
 } Stats5;
@@ -129,6 +116,16 @@ struct ctlinfo {
 };
 
 #if defined(REBREW_GOLD)
+struct control {
+	char prefix[0x4c];
+	int value;
+	char padding[0x6c];
+	char label[0x100];
+	int color;
+	int flags;
+	char tail[0x128];
+};
+
 typedef struct {
 	int image;
 	int window;
@@ -156,16 +153,13 @@ extern float d3_UnitAxisVectors[3];
 extern int g_7e242c;
 #endif
 extern unsigned char hst_HistoryTextActive;
-extern char io_GameIniPath[];
-extern signed char gm_SelectedMissionIndex;
 extern char* sv_ClickedObjekt;
 extern int tp_d2_HoveredControl;
 extern ParentSelection d2_ParentSelection;
 
-#if defined(REBREW_GOLD)
-extern char io_LastKeyScancode;
-extern unsigned char gm_PlayerCount;
 extern int d2_LoadingScreenFormId;
+#if defined(REBREW_GOLD)
+extern signed char gm_SelectedMissionIndex;
 extern char* g_6f22e8;
 extern unsigned char g_75e5a3;
 extern int d2_GoldDirtyMaxX;
@@ -177,7 +171,6 @@ extern LoadingScreen g_fb1024[];
 extern char g_f8f12a[];
 extern char g_f8f38c[];
 #else
-extern int d2_LoadingScreenFormId;
 extern int d2_PlayerCoatOfArms;
 extern char d2_PlayerFaith;
 extern char d2_PlayerFamilyName[];
@@ -454,12 +447,6 @@ Figure* ch_CreateCharacterAtSceneObject(char* res, char* kind, int anim)
 /* 3. d2_RunChooseTalentDialog (GOLDTL 0x0053b1b0) */
 
 #if defined(REBREW_GOLD)
-#define g_75e198 (((int*) &d2_ParentSelection) + 6)
-#define TALENT_CONTROL_VALUE(id) (((D2_CONTROL_GOLD*) d2_Controls)[id].value_04c)
-#define TALENT_CONTROL_FLAGS(id) (((D2_CONTROL_GOLD*) d2_Controls)[id].flags_1c0)
-#define TALENT_CONTROL_DISABLED(id) (((D2_CONTROL_GOLD*) d2_Controls)[id].hidden)
-#define TALENT_CONTROL_STATE(id) (*(int*) ((char*) d2_Controls + (id) * sizeof(D2_CONTROL_GOLD) + 0x50))
-#define TALENT_WINDOW_WIDTH (*(short*) (d2_CurrentWindow + 8))
 /* ADDRESS: GOLD 0x00534680 */
 /* ADDRESS: GOLDDE 0x00534610 */
 int d2_RunChooseTalentDialog(void)
@@ -479,7 +466,7 @@ int d2_RunChooseTalentDialog(void)
 	int act;
 
 	v_ret = 0;
-	memset((void*) g_75e198, 0, 24);
+	memset((void*) (((int*) &d2_ParentSelection) + 6), 0, 24);
 	v_first = 1;
 	v_len = 0x7e;
 	memcpy(st, (void*) &d2_ParentSelection, 44);
@@ -519,15 +506,25 @@ int d2_RunChooseTalentDialog(void)
 					io_AppendText("%s:$N", i + 0x16b7);
 					d2_DrawSegmentedBar(0xd2, y, st[6 + i], 0x4d9);
 
-					id = d2_AddElementToWindow(TALENT_WINDOW_WIDTH - 0x2c, i * 0x25 + 0x1c, 0x519, d2_CurrentWindowId);
+					id = d2_AddElementToWindow(
+						(*(short*) (d2_CurrentWindow + 8)) - 0x2c,
+						i * 0x25 + 0x1c,
+						0x519,
+						d2_CurrentWindowId
+					);
 					ids[2 * i] = id;
-					TALENT_CONTROL_VALUE(id) = 1;
-					TALENT_CONTROL_FLAGS(id) = 3;
+					(((D2_CONTROL_GOLD*) d2_Controls)[id].value_04c) = 1;
+					(((D2_CONTROL_GOLD*) d2_Controls)[id].flags_1c0) = 3;
 
-					id = d2_AddElementToWindow(TALENT_WINDOW_WIDTH - 0x18, i * 0x25 + 0x1c, 0x51a, d2_CurrentWindowId);
+					id = d2_AddElementToWindow(
+						(*(short*) (d2_CurrentWindow + 8)) - 0x18,
+						i * 0x25 + 0x1c,
+						0x51a,
+						d2_CurrentWindowId
+					);
 					ids[2 * i + 1] = id;
-					TALENT_CONTROL_VALUE(id) = 1;
-					TALENT_CONTROL_FLAGS(id) = 3;
+					(((D2_CONTROL_GOLD*) d2_Controls)[id].value_04c) = 1;
+					(((D2_CONTROL_GOLD*) d2_Controls)[id].flags_1c0) = 3;
 				}
 
 				io_AppendText((char*) 0x1ae3);
@@ -535,26 +532,26 @@ int d2_RunChooseTalentDialog(void)
 				v_id = d2_GetWindowListItem(dlg, 1, io_AppendText((char*) 0x1ae4));
 
 				for (i = 0; i < 5; i++) {
-					if (st[6 + i] > g_75e198[i]) {
+					if (st[6 + i] > (((int*) &d2_ParentSelection) + 6)[i]) {
 						id = ids[2 * i];
-						TALENT_CONTROL_DISABLED(id) = 0;
-						TALENT_CONTROL_STATE(id) = 0;
+						(((D2_CONTROL_GOLD*) d2_Controls)[id].hidden) = 0;
+						(*(int*) ((char*) d2_Controls + (id) * sizeof(D2_CONTROL_GOLD) + 0x50)) = 0;
 					}
 					else {
 						id = ids[2 * i];
-						TALENT_CONTROL_DISABLED(id) = 1;
-						TALENT_CONTROL_STATE(id) = 1;
+						(((D2_CONTROL_GOLD*) d2_Controls)[id].hidden) = 1;
+						(*(int*) ((char*) d2_Controls + (id) * sizeof(D2_CONTROL_GOLD) + 0x50)) = 1;
 					}
 
 					if (v_len > 0 && st[6 + i] < 126.0f) {
 						id = ids[2 * i + 1];
-						TALENT_CONTROL_DISABLED(id) = 0;
-						TALENT_CONTROL_STATE(id) = 0;
+						(((D2_CONTROL_GOLD*) d2_Controls)[id].hidden) = 0;
+						(*(int*) ((char*) d2_Controls + (id) * sizeof(D2_CONTROL_GOLD) + 0x50)) = 0;
 					}
 					else {
 						id = ids[2 * i + 1];
-						TALENT_CONTROL_DISABLED(id) = 1;
-						TALENT_CONTROL_STATE(id) = 1;
+						(((D2_CONTROL_GOLD*) d2_Controls)[id].hidden) = 1;
+						(*(int*) ((char*) d2_Controls + (id) * sizeof(D2_CONTROL_GOLD) + 0x50)) = 1;
 					}
 				}
 
@@ -635,7 +632,7 @@ int d2_RunChooseTalentDialog(void)
 								v_len = v_len - 21.0f;
 							}
 						}
-						else if (st[6 + k] > g_75e198[k]) {
+						else if (st[6 + k] > (((int*) &d2_ParentSelection) + 6)[k]) {
 							st[6 + k] = st[6 + k] - 21.0f;
 							v_len = v_len + 21.0f;
 						}
@@ -648,17 +645,7 @@ int d2_RunChooseTalentDialog(void)
 	d2_DestroyForm(dlg);
 	return v_ret;
 }
-#undef g_75e198
 #else
-#define g_7e1fd8 (((int*) &d2_ParentSelection) + 6)
-#define TALENT_CONTROL_VALUE(id) (((D2_CONTROL_TL*) d2_Controls)[id].value_05c)
-#define TALENT_CONTROL_FLAGS(id) (((D2_CONTROL_TL*) d2_Controls)[id].flags_1d0)
-#define TALENT_CONTROL_DISABLED(id) (((D2_CONTROL_TL*) d2_Controls)[id].disabled)
-#define TALENT_CONTROL_STATE(id) (((D2_CONTROL_TL*) d2_Controls)[id].value_060)
-#define TALENT_WINDOW_WIDTH (*(int*) (d2_CurrentWindow + 0xc))
-#define TALENT_ACCEPT_ACTION 2
-#define ADDR_7E23E0 ((int) d2_MenuPlayerSetup)
-#define ADDR_7E2430 ((int) (d2_MenuPlayerSetup + 0x50))
 
 /* ADDRESS: GOLDTL 0x0053b1b0 */
 /* ADDRESS: GOLDDETL 0x005229b0 */
@@ -679,7 +666,7 @@ int d2_RunChooseTalentDialog(void)
 	int act;
 
 	v_ret = 0;
-	memset((void*) g_7e1fd8, 0, 24);
+	memset((void*) (((int*) &d2_ParentSelection) + 6), 0, 24);
 	v_first = 1;
 	v_len = 0x7e;
 	memcpy(st, (void*) &d2_ParentSelection, 44);
@@ -711,38 +698,38 @@ int d2_RunChooseTalentDialog(void)
 					y = i * 0x25 + 0x1c;
 					io_AppendText("%s:$N", i + 0x16b7);
 					d2_DrawSegmentedBar(0xd2, y, st[6 + i], 0x4d9);
-					id = d2_AddElementToWindow(TALENT_WINDOW_WIDTH - 0x2c, y, 0x519, d2_CurrentWindowId);
+					id = d2_AddElementToWindow((*(int*) (d2_CurrentWindow + 0xc)) - 0x2c, y, 0x519, d2_CurrentWindowId);
 					ids[2 * i] = id;
-					TALENT_CONTROL_VALUE(id) = 1;
-					TALENT_CONTROL_FLAGS(id) = 3;
-					id = d2_AddElementToWindow(TALENT_WINDOW_WIDTH - 0x18, y, 0x51a, d2_CurrentWindowId);
+					(((D2_CONTROL_TL*) d2_Controls)[id].value_05c) = 1;
+					(((D2_CONTROL_TL*) d2_Controls)[id].flags_1d0) = 3;
+					id = d2_AddElementToWindow((*(int*) (d2_CurrentWindow + 0xc)) - 0x18, y, 0x51a, d2_CurrentWindowId);
 					ids[2 * i + 1] = id;
-					TALENT_CONTROL_VALUE(id) = 1;
-					TALENT_CONTROL_FLAGS(id) = 3;
+					(((D2_CONTROL_TL*) d2_Controls)[id].value_05c) = 1;
+					(((D2_CONTROL_TL*) d2_Controls)[id].flags_1d0) = 3;
 				}
 				io_AppendText((char*) (0x1ae3));
 				d2_DrawSegmentedBar(0xd2, 0xec, v_len, 0x4d9);
 				v_id = d2_GetWindowListItem(dlg, 1, io_AppendText((char*) (0x1ae4)));
 				for (i = 0; i < 5; i++) {
-					if (st[6 + i] > g_7e1fd8[i]) {
+					if (st[6 + i] > (((int*) &d2_ParentSelection) + 6)[i]) {
 						id = ids[2 * i];
-						TALENT_CONTROL_DISABLED(id) = 0;
-						TALENT_CONTROL_STATE(id) = 0;
+						(((D2_CONTROL_TL*) d2_Controls)[id].disabled) = 0;
+						(((D2_CONTROL_TL*) d2_Controls)[id].value_060) = 0;
 					}
 					else {
 						id = ids[2 * i];
-						TALENT_CONTROL_DISABLED(id) = 1;
-						TALENT_CONTROL_STATE(id) = 1;
+						(((D2_CONTROL_TL*) d2_Controls)[id].disabled) = 1;
+						(((D2_CONTROL_TL*) d2_Controls)[id].value_060) = 1;
 					}
 					if (v_len > 0 && st[6 + i] < 126.0f) {
 						id = ids[2 * i + 1];
-						TALENT_CONTROL_DISABLED(id) = 0;
-						TALENT_CONTROL_STATE(id) = 0;
+						(((D2_CONTROL_TL*) d2_Controls)[id].disabled) = 0;
+						(((D2_CONTROL_TL*) d2_Controls)[id].value_060) = 0;
 					}
 					else {
 						id = ids[2 * i + 1];
-						TALENT_CONTROL_DISABLED(id) = 1;
-						TALENT_CONTROL_STATE(id) = 1;
+						(((D2_CONTROL_TL*) d2_Controls)[id].disabled) = 1;
+						(((D2_CONTROL_TL*) d2_Controls)[id].value_060) = 1;
 					}
 				}
 				v_first = 0;
@@ -755,43 +742,43 @@ int d2_RunChooseTalentDialog(void)
 			}
 			act = d2_DialogButtonAction;
 			if (act != -1) {
-				if (act == TALENT_ACCEPT_ACTION || io_LastKeyScancode == 0x1c) {
+				if (act == 2 || io_LastKeyScancode == 0x1c) {
 					v_ret = 1;
 					for (i = 0; i < 5; i++) {
-						((char*) ADDR_7E2430)[i] = st[6 + i];
+						((char*) ((int) (d2_MenuPlayerSetup + 0x50)))[i] = st[6 + i];
 					}
 					switch (st[4]) {
 					case 0:
-						*(char*) ADDR_7E23E0 = 0x1c;
+						*(char*) ((int) d2_MenuPlayerSetup) = 0x1c;
 						break;
 					case 1:
-						*(char*) ADDR_7E23E0 = 0x31;
+						*(char*) ((int) d2_MenuPlayerSetup) = 0x31;
 						break;
 					case 2:
-						*(char*) ADDR_7E23E0 = 4;
+						*(char*) ((int) d2_MenuPlayerSetup) = 4;
 						break;
 					case 3:
-						*(char*) ADDR_7E23E0 = 0x37;
+						*(char*) ((int) d2_MenuPlayerSetup) = 0x37;
 						break;
 					case 4:
-						*(char*) ADDR_7E23E0 = 0x10;
+						*(char*) ((int) d2_MenuPlayerSetup) = 0x10;
 						break;
 					}
 					switch (st[5]) {
 					case 0:
-						*(char*) (ADDR_7E23E0 + 1) = 0x1c;
+						*(char*) (((int) d2_MenuPlayerSetup) + 1) = 0x1c;
 						break;
 					case 1:
-						*(char*) (ADDR_7E23E0 + 1) = 0x25;
+						*(char*) (((int) d2_MenuPlayerSetup) + 1) = 0x25;
 						break;
 					case 2:
-						*(char*) (ADDR_7E23E0 + 1) = 4;
+						*(char*) (((int) d2_MenuPlayerSetup) + 1) = 4;
 						break;
 					case 3:
-						*(char*) (ADDR_7E23E0 + 1) = 0;
+						*(char*) (((int) d2_MenuPlayerSetup) + 1) = 0;
 						break;
 					case 4:
-						*(char*) (ADDR_7E23E0 + 1) = 0x49;
+						*(char*) (((int) d2_MenuPlayerSetup) + 1) = 0x49;
 						break;
 					}
 					d2_DialogCloseRequested = 1;
@@ -815,7 +802,7 @@ int d2_RunChooseTalentDialog(void)
 								v_len = (v_len - 21.0f);
 							}
 						}
-						else if (st[6 + k] > g_7e1fd8[k]) {
+						else if (st[6 + k] > (((int*) &d2_ParentSelection) + 6)[k]) {
 							st[6 + k] = (st[6 + k] - 21.0f);
 							v_len = (v_len + 21.0f);
 						}
@@ -827,36 +814,21 @@ int d2_RunChooseTalentDialog(void)
 	d2_DestroyForm(dlg);
 	return v_ret;
 }
-#undef g_7e1fd8
-#undef TALENT_ACCEPT_ACTION
-#undef ADDR_7E23E0
-#undef ADDR_7E2430
 #endif
-#undef TALENT_CONTROL_VALUE
-#undef TALENT_CONTROL_FLAGS
-#undef TALENT_CONTROL_DISABLED
-#undef TALENT_CONTROL_STATE
-#undef TALENT_WINDOW_WIDTH
 
 /* 4. d2_ChooseCharacterModel (GOLDTL 0x0053b6b0) */
 
 #if defined(REBREW_GOLD)
-#define d2_PlayerHeadIcon (*(int*) ((char*) d2_MenuPlayerSetup + 0x88))
-#define d2_PlayerGender (*(char*) ((char*) d2_MenuPlayerSetup + 0x8))
-#define str_empty ""
 #define MODEL_CONTROL_VALUE(id) (((D2_CONTROL_GOLD*) d2_Controls)[id].value_04c)
 #define MODEL_CONTROL_FLAGS(id) (((D2_CONTROL_GOLD*) d2_Controls)[id].flags_1c0)
-#define MODEL_SELECTION_NAME ((char*) ((char*) d2_MenuPlayerSetup + 0x55))
 #define MODEL_SELECTION_FLAG_OFFSET 0x211
 #define MODEL_SELECTION_FLAG_MASK 0xfb
 #else
 #define MODEL_CONTROL_VALUE(id) (((D2_CONTROL_TL*) d2_Controls)[id].value_05c)
 #define MODEL_CONTROL_FLAGS(id) (((D2_CONTROL_TL*) d2_Controls)[id].flags_1d0)
-#define MODEL_SELECTION_NAME (d2_MenuPlayerSetup + 0x55)
 #define MODEL_SELECTION_FLAG_OFFSET 0x215
 #define MODEL_SELECTION_FLAG_MASK 0xfe
 #endif
-#define MODEL_SELECTION_CALLBACK ((int) d2_ChooseCharacterModel)
 
 /* ADDRESS: GOLDTL 0x0053b6b0 */
 /* ADDRESS: GOLDDETL 0x00522eb0 */
@@ -964,7 +936,7 @@ unsigned int d2_ChooseCharacterModel(int jobCode)
 		}
 	}
 
-	while (main_RunFrameLoop(MODEL_SELECTION_CALLBACK, 0x12d6)) {
+	while (main_RunFrameLoop((int) d2_ChooseCharacterModel, 0x12d6)) {
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
 			selected = 0;
@@ -993,7 +965,11 @@ unsigned int d2_ChooseCharacterModel(int jobCode)
 					(int) pos[2],
 					0x28,
 					0x5a,
+#if defined(REBREW_GOLD)
+					""
+#else
 					str_empty
+#endif
 				);
 			}
 			if (character != 0) {
@@ -1005,7 +981,11 @@ unsigned int d2_ChooseCharacterModel(int jobCode)
 				} while (((CH_CHARACTER_RECORD*) character)->f_128.s32 != 0);
 				ch_DestroyCharacter(character);
 			}
+#if defined(REBREW_GOLD)
+			if ((*(char*) ((char*) d2_MenuPlayerSetup + 0x8)) == 0) {
+#else
 			if (d2_PlayerGender == 0) {
+#endif
 				idx = idx % maenner_count;
 				if (idx < 0) {
 					idx = maenner_count - 1;
@@ -1022,10 +1002,14 @@ unsigned int d2_ChooseCharacterModel(int jobCode)
 			i = 0;
 			do {
 				c = name[i];
-				MODEL_SELECTION_NAME[i] = c;
+				(d2_MenuPlayerSetup + 0x55)[i] = c;
 				i++;
 			} while (c != 0);
+#if defined(REBREW_GOLD)
+			(*(int*) ((char*) d2_MenuPlayerSetup + 0x88)) = gm_FindHeadIconIndex(name) + 0x639;
+#else
 			d2_PlayerHeadIcon = gm_FindHeadIconIndex(name) + 0x639;
+#endif
 			character = ch_CreateAtPosition(name, pos);
 			ch_SetToDummy(character, dummy_spieler);
 			ch_SetVisible(character, 0);
@@ -1044,33 +1028,17 @@ unsigned int d2_ChooseCharacterModel(int jobCode)
 	d2_DestroyElement(confirm_btn);
 	return selected;
 }
-#if defined(REBREW_GOLD)
-#undef d2_PlayerHeadIcon
-#undef d2_PlayerGender
-#undef str_empty
-#endif
 #undef MODEL_CONTROL_VALUE
 #undef MODEL_CONTROL_FLAGS
-#undef MODEL_SELECTION_NAME
 #undef MODEL_SELECTION_FLAG_OFFSET
 #undef MODEL_SELECTION_FLAG_MASK
-#undef MODEL_SELECTION_CALLBACK
 
 /* 5. d2_RunParentProfessionSelection (GOLDTL 0x0053c560) */
 
-#define PARENT_PREVIOUS_FORM (d2_HistoryMessageBoxForm)
 #if defined(REBREW_GOLD)
-#define PARENT_MODEL_NN_FRAU "zigeunerin_FRAU"
-#define PARENT_MODEL_HW_FRAU "handwerkerin2_FRAU"
-#define PARENT_MODEL_KAMPF_MANN "offizier_SOLDAT"
-#define PARENT_MODEL_RH_FRAU "buergerin_FRAU"
 #define PARENT_FLOOR_FLAGS 0x1c70
 #define PARENT_CLICKED_FIGURE 0x200
 #else
-#define PARENT_MODEL_NN_FRAU "zigeunerin_FRAU"
-#define PARENT_MODEL_HW_FRAU "handwerkerin2_FRAU"
-#define PARENT_MODEL_KAMPF_MANN "offizier_SOLDAT"
-#define PARENT_MODEL_RH_FRAU "buergerin_FRAU"
 #define PARENT_FLOOR_FLAGS 0x8036
 #define PARENT_CLICKED_FIGURE 0x204
 #endif
@@ -1136,22 +1104,22 @@ int d2_RunParentProfessionSelection(void)
 	}
 	memset(&obj2, 0, sizeof(obj2));
 	nnMann = ch_CreateCharacterAtSceneObject("dummy_NACHT_UND_NEBEL_MANN", "dieb_MANN2", (int) obj2);
-	nnFrau = ch_CreateCharacterAtSceneObject("dummy_NACHT_UND_NEBEL_FRAU", (char*) PARENT_MODEL_NN_FRAU, 8);
+	nnFrau = ch_CreateCharacterAtSceneObject("dummy_NACHT_UND_NEBEL_FRAU", (char*) "zigeunerin_FRAU", 8);
 	hwMann = ch_CreateCharacterAtSceneObject("dummy_HANDWERKSKUNST_MANN", "handwerker_MANN", 1);
-	hwFrau = ch_CreateCharacterAtSceneObject("dummy_HANDWERKSKUNST_FRAU", (char*) PARENT_MODEL_HW_FRAU, 7);
-	kampfMann = ch_CreateCharacterAtSceneObject("dummy_KAMPF_MANN", (char*) PARENT_MODEL_KAMPF_MANN, 4);
+	hwFrau = ch_CreateCharacterAtSceneObject("dummy_HANDWERKSKUNST_FRAU", (char*) "handwerkerin2_FRAU", 7);
+	kampfMann = ch_CreateCharacterAtSceneObject("dummy_KAMPF_MANN", (char*) "offizier_SOLDAT", 4);
 	vhMann = ch_CreateCharacterAtSceneObject("dummy_VERHANDELN_MANN", "buerger3_DICKER", 3);
 	vhFrau = ch_CreateCharacterAtSceneObject("dummy_VERHANDELN_FRAU", "buergerin2_FRAU", 5);
 	rhMann = ch_CreateCharacterAtSceneObject("dummy_RHETORIK_MANN", "priester_KUTTE", 2);
-	rhFrau = ch_CreateCharacterAtSceneObject("dummy_RHETORIK_FRAU", (char*) PARENT_MODEL_RH_FRAU, 6);
+	rhFrau = ch_CreateCharacterAtSceneObject("dummy_RHETORIK_FRAU", (char*) "buergerin_FRAU", 6);
 	obj = d2_LoadForm((int) obj2, (int) obj2, "Menu\\CHOOSECITY_HEADER");
 	d2_CenterForm(obj, 1);
 	i = 4;
 	d3_InitSkyLayer("Sky_Mittel_02");
 	d3_BlendSceneLightingPreset(i, (int) obj2, 1.0f, 1);
-	if (PARENT_PREVIOUS_FORM != -1) {
-		d2_DestroyForm(PARENT_PREVIOUS_FORM);
-		PARENT_PREVIOUS_FORM = -1;
+	if (d2_HistoryMessageBoxForm != -1) {
+		d2_DestroyForm(d2_HistoryMessageBoxForm);
+		d2_HistoryMessageBoxForm = -1;
 	}
 	d2_SuppressOverlay = (int) obj2;
 	while (main_RunFrameLoop((int) d2_RunParentProfessionSelection, 0x12d6) != 0) {
@@ -1333,27 +1301,10 @@ int d2_RunParentProfessionSelection(void)
 	}
 	return ret;
 }
-#undef PARENT_PREVIOUS_FORM
-#undef PARENT_MODEL_NN_FRAU
-#undef PARENT_MODEL_HW_FRAU
-#undef PARENT_MODEL_KAMPF_MANN
-#undef PARENT_MODEL_RH_FRAU
 #undef PARENT_FLOOR_FLAGS
 #undef PARENT_CLICKED_FIGURE
 
 /* 6. d2_ShowChooseProfessionDialog (GOLDTL 0x0053cd40) */
-
-#if defined(REBREW_GOLD)
-#define PROFESSION_CONTROL_VALUE(id) (((D2_CONTROL_GOLD*) d2_Controls)[id].value_04c)
-#define PROFESSION_CONTROL_FLAGS(id) (((D2_CONTROL_GOLD*) d2_Controls)[id].flags_1c0)
-#define PROFESSION_CONTROL_LABEL(id) ((char*) &((D2_CONTROL_GOLD*) d2_Controls)[id] + 0xbc)
-#define PROFESSION_CONTROL_COLOR(id) (*(int*) ((char*) &((D2_CONTROL_GOLD*) d2_Controls)[id] + 0x1bc))
-#else
-#define PROFESSION_CONTROL_VALUE(id) (((D2_CONTROL_TL*) d2_Controls)[id].value_05c)
-#define PROFESSION_CONTROL_FLAGS(id) (((D2_CONTROL_TL*) d2_Controls)[id].flags_1d0)
-#define PROFESSION_CONTROL_LABEL(id) ((char*) &((D2_CONTROL_TL*) d2_Controls)[id] + 0xcc)
-#define PROFESSION_CONTROL_COLOR(id) (((D2_CONTROL_TL*) d2_Controls)[id].value_1cc)
-#endif
 
 /* ADDRESS: GOLDDETL 0x00524540 */
 /* ADDRESS: GOLD 0x00536240 */
@@ -1462,10 +1413,10 @@ int d2_ShowChooseProfessionDialog(int flags)
 		t = types[i];
 		id = d2_AddElementToWindow((i % 3) * 0x60 + 0x64, (i / 3 * 5 + 5) * 0x10, t + 0x5a1, d2_CurrentWindowId);
 		ids[i] = id;
-		PROFESSION_CONTROL_VALUE(id) = 1;
-		PROFESSION_CONTROL_FLAGS(id) = 3;
-		strcpy(PROFESSION_CONTROL_LABEL(id), txt_TextEntries[494 + t]);
-		PROFESSION_CONTROL_COLOR(id) = 0x56;
+		(((D2_CONTROL_TL*) d2_Controls)[id].value_05c) = 1;
+		(((D2_CONTROL_TL*) d2_Controls)[id].flags_1d0) = 3;
+		strcpy(((char*) &((D2_CONTROL_TL*) d2_Controls)[id] + 0xcc), txt_TextEntries[494 + t]);
+		(((D2_CONTROL_TL*) d2_Controls)[id].value_1cc) = 0x56;
 		d2_AddToRadioGroup(list, id);
 	}
 	d2_DialogButtonAction = -1;
@@ -1487,10 +1438,6 @@ int d2_ShowChooseProfessionDialog(int flags)
 	return result;
 #endif
 }
-#undef PROFESSION_CONTROL_VALUE
-#undef PROFESSION_CONTROL_FLAGS
-#undef PROFESSION_CONTROL_LABEL
-#undef PROFESSION_CONTROL_COLOR
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* 7. d2_RunChooseMissionWarning (GOLDTL 0x0053cf30) */
@@ -1686,9 +1633,8 @@ unsigned int d2_ShowChoosePlayerDialog(int flags)
 #define PLAYER_CONTROL_DIRTY(id) (*(int*) (PLAYER_CONTROL_ADDRESS(id) + 0x50))
 #define PLAYER_CONTROL_FLAGS(id) (((D2_CONTROL_GOLD*) d2_Controls)[id].flags_1c0)
 #define PLAYER_CONTROL_RESOURCE(id) (((D2_CONTROL_GOLD*) d2_Controls)[id].resource_id)
-#define PLAYER_CONTROL_STRING(id) ((char*) d2_GetControlValue(id))
 #else
-#define PLAYER_WINDOW_EXTENT (*(int*) (d2_CurrentWindowId * 0x3cc + PLAYER_WINDOW_HEIGHT))
+#define PLAYER_WINDOW_EXTENT (*(int*) (d2_CurrentWindowId * 0x3cc + ((int) d2_Windows + 0xc)))
 #define PLAYER_CONTROL_ADDRESS(id) ((char*) &((D2_CONTROL_TL*) d2_Controls)[id])
 #define PLAYER_CONTROL_VISIBLE(id) (((D2_CONTROL_TL*) d2_Controls)[id].value_058)
 #define PLAYER_CONTROL_VALUE(id) (((D2_CONTROL_TL*) d2_Controls)[id].value_038)
@@ -1696,18 +1642,12 @@ unsigned int d2_ShowChoosePlayerDialog(int flags)
 #define PLAYER_CONTROL_DIRTY(id) (((D2_CONTROL_TL*) d2_Controls)[id].value_060)
 #define PLAYER_CONTROL_FLAGS(id) (((D2_CONTROL_TL*) d2_Controls)[id].flags_1d0)
 #define PLAYER_CONTROL_RESOURCE(id) (((D2_CONTROL_TL*) d2_Controls)[id].value_008)
-#define PLAYER_CONTROL_STRING(id) ((char*) d2_GetControlValue(id))
 #endif
 
-#if defined(REBREW_GOLD)
-#define PLAYER_RADIO_SELECTED ((int) d2_RadioGroups + 0x8)
-#define PLAYER_RADIO_IDS ((int) d2_RadioGroups + 0xc)
-#elif defined(REBREW_GOLDDETL)
-#define PLAYER_WINDOW_HEIGHT ((int) d2_Windows + 0xc)
+#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
 #define PLAYER_RADIO_SELECTED ((int) d2_RadioGroups + 0x8)
 #define PLAYER_RADIO_IDS ((int) d2_RadioGroups + 0xc)
 #else
-#define PLAYER_WINDOW_HEIGHT ((int) d2_Windows + 0xc)
 #define PLAYER_RADIO_SELECTED ((int) d2_RadioGroupItems)
 #define PLAYER_RADIO_IDS ((int) &d2_RadioGroups + 0xc)
 #endif
@@ -1828,7 +1768,7 @@ int d2_RunChoosePlayerDialog(int flags, int is_mission)
 		}
 		if (wizard_step == 0) {
 			if (io_LastKeyScancode == 0x1c) {
-				s = PLAYER_CONTROL_STRING(firstNameField);
+				s = ((char*) d2_GetControlValue(firstNameField));
 				strcpy(d2_PlayerFirstName, s);
 				wizard_step = 1;
 				redraw = 1;
@@ -1837,7 +1777,7 @@ int d2_RunChoosePlayerDialog(int flags, int is_mission)
 		}
 		else if (wizard_step == 1) {
 			if (io_LastKeyScancode == 0x1c) {
-				s = PLAYER_CONTROL_STRING(surnameField);
+				s = ((char*) d2_GetControlValue(surnameField));
 				strcpy(d2_PlayerFamilyName, s);
 				wizard_step = 2;
 				redraw = 1;
@@ -1941,12 +1881,8 @@ int d2_RunChoosePlayerDialog(int flags, int is_mission)
 #undef PLAYER_CONTROL_DIRTY
 #undef PLAYER_CONTROL_FLAGS
 #undef PLAYER_CONTROL_RESOURCE
-#undef PLAYER_CONTROL_STRING
 #undef PLAYER_RADIO_SELECTED
 #undef PLAYER_RADIO_IDS
-#ifdef PLAYER_WINDOW_HEIGHT
-#undef PLAYER_WINDOW_HEIGHT
-#endif
 
 /* 10. d2_RunChooseHistoryDialog (GOLDTL 0x0053dc20) */
 
@@ -2248,11 +2184,9 @@ int d2_RunChooseHistoryDialog(void)
 	}
 	return again;
 }
-#endif
 
 /* 11. d2_RunChooseHistoryMenu (GOLDTL 0x0053e020) */
 
-#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0053e020 */
 int d2_RunChooseHistoryMenu(void)
 {
@@ -2408,11 +2342,9 @@ int d2_RunChooseHistoryMenu(void)
 	}
 	return accepted_selection;
 }
-#endif
 
 /* 12. d2_ChooseHistory (GOLDTL 0x0053e420) */
 
-#if !defined(REBREW_GOLD)
 int d2_ChooseHistory(void)
 {
 	int option1;
@@ -2494,11 +2426,9 @@ int d2_ChooseHistory(void)
 	d2_DestroyForm(dialogHandle);
 	return result;
 }
-#endif
 
 /* 13. d3_CreateMapTableTowerMarker (GOLDTL 0x0053e660) */
 
-#if !defined(REBREW_GOLD)
 char* d3_CreateMapTableTowerMarker(float tx, float tz)
 {
 	struct vec4 v;
@@ -2577,9 +2507,9 @@ char* d3_SpawnCityMapMarker(char* name)
 /* 15. d2_RunChooseCharacterIntroDialog (GOLDTL 0x0053e8a0) */
 
 #if defined(REBREW_GOLD)
-#define CHARACTER_INTRO_ACCEPT_ACTION 0
+#define CHARGEN_ACCEPT_ACTION 0
 #else
-#define CHARACTER_INTRO_ACCEPT_ACTION 2
+#define CHARGEN_ACCEPT_ACTION 2
 #endif
 /* ADDRESS: GOLD 0x00536fe0 */
 /* ADDRESS: GOLDDETL 0x005253c0 */
@@ -2612,7 +2542,7 @@ int d2_RunChooseCharacterIntroDialog(void)
 			d2_DialogCloseRequested = 1;
 		}
 		action = d2_DialogButtonAction;
-		if (action == CHARACTER_INTRO_ACCEPT_ACTION || key == 0x1c) {
+		if (action == CHARGEN_ACCEPT_ACTION || key == 0x1c) {
 			result = 1;
 			d2_DialogCloseRequested = 1;
 		}
@@ -2624,15 +2554,8 @@ int d2_RunChooseCharacterIntroDialog(void)
 	d2_DestroyForm(h);
 	return result;
 }
-#undef CHARACTER_INTRO_ACCEPT_ACTION
 
 /* 16. d2_RunChooseIntroMenu (GOLDTL 0x0053e9a0) */
-
-#if defined(REBREW_GOLD)
-#define INTRO_MENU_ACCEPT_ACTION 0
-#else
-#define INTRO_MENU_ACCEPT_ACTION 2
-#endif
 
 /* ADDRESS: GOLDDETL 0x005254c0 */
 /* ADDRESS: GOLDDE 0x00536e80 */
@@ -2666,7 +2589,7 @@ int d2_RunChooseIntroMenu(void)
 			result = 0;
 			d2_DialogCloseRequested = 1;
 		}
-		if (d2_DialogButtonAction == INTRO_MENU_ACCEPT_ACTION || io_LastKeyScancode == 0x1c) {
+		if (d2_DialogButtonAction == CHARGEN_ACCEPT_ACTION || io_LastKeyScancode == 0x1c) {
 			if (d2_CurrentElementId == option0) {
 				gm_DifficultyLevel = 0;
 			}
@@ -2694,18 +2617,13 @@ int d2_RunChooseIntroMenu(void)
 	d2_DestroyForm(h);
 	return result;
 }
-#undef INTRO_MENU_ACCEPT_ACTION
 
 /* 17. d2_RunChooseOpponentsDialog (GOLDTL 0x0053eb60) */
 
 #if defined(REBREW_GOLD)
 #define OPPONENTS_WINDOW_HEIGHT (*(short*) (d2_CurrentWindow + 0xa))
-#define OPPONENTS_NAME_FORMAT "%s %c"
-#define OPPONENTS_ACCEPT_ACTION 0
 #else
 #define OPPONENTS_WINDOW_HEIGHT (*(int*) (d2_CurrentWindow + 0x10))
-#define OPPONENTS_NAME_FORMAT "%s %c"
-#define OPPONENTS_ACCEPT_ACTION 2
 #endif
 
 /* ADDRESS: GOLDDETL 0x00525680 */
@@ -2730,7 +2648,7 @@ void d2_RunChooseOpponentsDialog(int n)
 	w = (10.0f / n * 24.0f);
 	x = (OPPONENTS_WINDOW_HEIGHT - w * n) / 2 + 0xe;
 	for (i = 0; i < n; i++) {
-		sprintf(buf, OPPONENTS_NAME_FORMAT, txt_TextEntries[17094], i + 0x41);
+		sprintf(buf, "%s %c", txt_TextEntries[17094], i + 0x41);
 		ids[i] = d2_AddWindowValueGauge(0x80, x + i * w, 0xc8, 0, 0x64, 0x7b, 0x802, d2_CurrentWindowId);
 		d2_SetElementValue(ids[i], 0, 4, cm_StartingBonusChoices[i]);
 		d2_SetValueGaugeFlags(ids[i], 0x82);
@@ -2749,7 +2667,7 @@ void d2_RunChooseOpponentsDialog(int n)
 	ok = d2_GetWindowListItem(h, 2, io_AppendText((char*) (0x7d)));
 	while (main_RunFrameLoop((int) d2_RunChooseOpponentsDialog, 0xc6) != 0) {
 		if (io_RightButtonReleased != 0 || io_LastKeyScancode == 1 ||
-			(d2_DialogButtonAction == OPPONENTS_ACCEPT_ACTION && d2_CurrentElementId == ok)) {
+			(d2_DialogButtonAction == CHARGEN_ACCEPT_ACTION && d2_CurrentElementId == ok)) {
 			d2_DialogCloseRequested = 1;
 		}
 	}
@@ -2759,8 +2677,7 @@ void d2_RunChooseOpponentsDialog(int n)
 	d2_DestroyForm(h);
 }
 #undef OPPONENTS_WINDOW_HEIGHT
-#undef OPPONENTS_NAME_FORMAT
-#undef OPPONENTS_ACCEPT_ACTION
+#undef CHARGEN_ACCEPT_ACTION
 
 /* 18. d2_RunChooseCityDialog (GOLDTL 0x0053ed60) */
 
@@ -2978,18 +2895,6 @@ int d2_RunChooseCityDialog(int unused, int network)
 	return result;
 }
 #else
-#define ADDR_6A41B8 ((int) ".CTY")
-#define ADDR_6A41B0 ((int) ".NET")
-#define CITY_ACCEPT_ACTION 2
-#define CITY_HIGHLIGHT_MODEL ((int) "sp_STADTTURM")
-#define CITY_HIGHLIGHT_ANIMATION ((int) "sonstiges\\wimpel_STADTTURM.baf")
-#define CITY_LEAVE_SCRIPT ((int) "Startmenu/A_Stadtwahl.esc")
-#define CITY_MAIN_FORM ((int) "Menu\\CHOOSECITY_HEADER")
-#define CITY_INFO_FORM ((int) "Menu\\CHOOSECITY")
-#define CITY_OBJECT_PREFIX ((int) "stadt_")
-#define CITY_CLEAR_TEXT ((int) "$C")
-#define CITY_INFO_KEY_FORMAT ((int) "_STADTAUSWAHL_%s_BESCHR+0")
-#define CITY_ANIMATION_SLOT ((int) "wimpel_STADTTURM")
 /* ADDRESS: GOLDTL 0x0053ed60 */
 /* ADDRESS: GOLDDETL 0x00525880 */
 int d2_RunChooseCityDialog(int unused, int network)
@@ -3028,10 +2933,10 @@ int d2_RunChooseCityDialog(int unused, int network)
 	d3_SetObjectRotation(d3_ActiveCamera, (float*) (d3_ActiveCamera + 0x90));
 	d3_BlendSceneLightingPreset(0, 0, 1.0f, 0);
 	if (network == 0) {
-		count = vfs_ListFilesByExtension(main_CitiesDataPath, (char*) ADDR_6A41B8, names);
+		count = vfs_ListFilesByExtension(main_CitiesDataPath, (char*) ((int) ".CTY"), names);
 	}
 	else {
-		count = vfs_ListFilesByExtension(main_CitiesDataPath, (char*) ADDR_6A41B0, names);
+		count = vfs_ListFilesByExtension(main_CitiesDataPath, (char*) ((int) ".NET"), names);
 	}
 	for (i = 0; i < count; i++) {
 		h = (int) vfs_Tfopen(names[i].path, "rb", vfs_RootDir);
@@ -3070,16 +2975,16 @@ int d2_RunChooseCityDialog(int unused, int network)
 		pos[0] = *(float*) (city + 0x4c);
 		pos[1] = *(float*) (city + 0x50);
 		pos[2] = *(float*) (city + 0x54);
-		obj = (char*) d3_CreateSceneModelObject(0, pos, dir, (char*) CITY_HIGHLIGHT_MODEL);
+		obj = (char*) d3_CreateSceneModelObject(0, pos, dir, (char*) ((int) "sp_STADTTURM"));
 		obj[0x215] = obj[0x215] | 1;
 		obj[0x216] = (obj[0x216] & 0xfd) | 1;
-		d3_ApplyObjectAnimation(obj, (char*) CITY_HIGHLIGHT_ANIMATION, 1);
+		d3_ApplyObjectAnimation(obj, (char*) ((int) "sonstiges\\wimpel_STADTTURM.baf"), 1);
 	}
 	d3_SetObjectVisible(city, 0);
 	main_LoopFlags = 0x12d6;
 	cut_EventLoopFlags = 0x12d6;
-	cut_WaitForScript(cut_PlayEventScript((char*) CITY_LEAVE_SCRIPT));
-	win1 = d2_LoadForm(0, 0, (char*) CITY_MAIN_FORM);
+	cut_WaitForScript(cut_PlayEventScript((char*) ((int) "Startmenu/A_Stadtwahl.esc")));
+	win1 = d2_LoadForm(0, 0, (char*) ((int) "Menu\\CHOOSECITY_HEADER"));
 	d2_CenterForm(win1, 3);
 	d2_PositionFormWindows(win1, 1);
 	d2_SetForm(win1, 0);
@@ -3095,7 +3000,7 @@ int d2_RunChooseCityDialog(int unused, int network)
 		d2_ViewportWidth,
 		d2_ScreenHeight
 	);
-	win2 = d2_LoadForm(0, 0, (char*) CITY_INFO_FORM);
+	win2 = d2_LoadForm(0, 0, (char*) ((int) "Menu\\CHOOSECITY"));
 	d2_CenterForm(win2, 3);
 	d2_PositionFormWindows(win2, 1);
 	d2_SetForm(win2, 2);
@@ -3112,14 +3017,14 @@ int d2_RunChooseCityDialog(int unused, int network)
 		else if (io_RightButtonReleased != 0 || io_LastKeyScancode == 1) {
 			d2_DialogCloseRequested = 1;
 		}
-		if (sv_ClickedObjekt != 0 && strncmp(sv_ClickedObjekt, (char*) CITY_OBJECT_PREFIX, 6) == 0) {
+		if (sv_ClickedObjekt != 0 && strncmp(sv_ClickedObjekt, (char*) ((int) "stadt_"), 6) == 0) {
 			sel = sv_ClickedObjekt;
 		}
 		if (sel != (char*) prev) {
 			float pos[4] = {0.0f, 0.0f, 0.0f, 0.0f};
 			float dir[3] = {0.0f, 0.0f, 0.0f};
 			d2_SetForm(win2, 1);
-			io_AppendText((char*) (CITY_CLEAR_TEXT));
+			io_AppendText((char*) (((int) "$C")));
 			pos[0] = pos[0] + *(float*) (sel + 0x4c);
 			pos[1] = pos[1] + *(float*) (sel + 0x50);
 			pos[2] = pos[2] + *(float*) (sel + 0x54);
@@ -3129,7 +3034,7 @@ int d2_RunChooseCityDialog(int unused, int network)
 					if (cities[i] != 0) {
 						char keybuf[0x100];
 						strcpy(d2_SelectedPlayerName, sel + 6);
-						sprintf(keybuf, (char*) CITY_INFO_KEY_FORMAT, d2_SelectedPlayerName);
+						sprintf(keybuf, (char*) ((int) "_STADTAUSWAHL_%s_BESCHR+0"), d2_SelectedPlayerName);
 						strupr(keybuf);
 						idx = txt_FindEntryIndex(keybuf);
 						if (idx != -1) {
@@ -3148,14 +3053,14 @@ int d2_RunChooseCityDialog(int unused, int network)
 			}
 			prev = (int) sel;
 		}
-		if (d2_DialogButtonAction == CITY_ACCEPT_ACTION) {
+		if (d2_DialogButtonAction == 2) {
 			if (d2_CurrentElementId == info_id) {
 				d2_SetFormVisibility(win2, 0);
 				d2_SetFormVisibility(win1, 0);
 				d2_RunChooseOpponentsDialog(highlight);
 				d2_SetFormVisibility(win2, 1);
 				d2_SetFormVisibility(win1, 1);
-				if (d2_DialogButtonAction != CITY_ACCEPT_ACTION) {
+				if (d2_DialogButtonAction != 2) {
 					goto not_checked;
 				}
 			}
@@ -3191,7 +3096,7 @@ int d2_RunChooseCityDialog(int unused, int network)
 		d2_DestroyForm(win1);
 	}
 	if (obj != 0) {
-		d3_ClearSlotAnimation(obj, (char*) CITY_ANIMATION_SLOT);
+		d3_ClearSlotAnimation(obj, (char*) ((int) "wimpel_STADTTURM"));
 		d3_DestroyObject((D3_OBJECT*) obj);
 	}
 	for (i = 0; i < count; i++) {
@@ -3201,18 +3106,6 @@ int d2_RunChooseCityDialog(int unused, int network)
 	}
 	return result;
 }
-#undef ADDR_6A41B8
-#undef ADDR_6A41B0
-#undef CITY_ACCEPT_ACTION
-#undef CITY_HIGHLIGHT_MODEL
-#undef CITY_HIGHLIGHT_ANIMATION
-#undef CITY_LEAVE_SCRIPT
-#undef CITY_MAIN_FORM
-#undef CITY_INFO_FORM
-#undef CITY_OBJECT_PREFIX
-#undef CITY_CLEAR_TEXT
-#undef CITY_INFO_KEY_FORMAT
-#undef CITY_ANIMATION_SLOT
 #endif
 
 /* 19. d2_StartSinglePlayerChooseCity (GOLDTL 0x0053f460) */
@@ -3245,16 +3138,6 @@ void d2_LoadingScreenTimerCallback(void)
 
 /* 21. d2_ShowLoadingScreen (GOLDTL 0x0053f4c0) */
 
-#if defined(REBREW_GOLD)
-#define d2_LoadingScreenTimerCallback d2_NoOp
-#define d2_DirtyMaxX d2_GoldDirtyMaxX
-#define d2_DirtyMinX d2_GoldDirtyMinX
-#define d2_DirtyMaxY d2_GoldDirtyMaxY
-#define d2_DirtyMinY d2_GoldDirtyMinY
-#define d2_LoadingScreenFormId d2_GoldLoadingScreenFormId
-#define LOADING_WINDOW_INDEX (g_fb1024[d2_LoadingScreenFormId].image)
-#endif
-
 /* ADDRESS: GOLDDETL 0x00525fd0 */
 /* ADDRESS: GOLD 0x00537be0 */
 /* ADDRESS: GOLDDE 0x00537980 */
@@ -3264,10 +3147,17 @@ void d2_ShowLoadingScreen(void)
 	d2_ClearScreen();
 	d2_UpdateViewportCenter(0x24087);
 	d2_SetBackdropResource(gm_RandomMod(2) == 1 ? 0x78e : 0x791);
+#if defined(REBREW_GOLD)
+	d2_GoldDirtyMaxX = -1;
+	d2_GoldDirtyMinX = -1;
+	d2_GoldDirtyMaxY = -1;
+	d2_GoldDirtyMinY = -1;
+#else
 	d2_DirtyMaxX = -1;
 	d2_DirtyMinX = -1;
 	d2_DirtyMaxY = -1;
 	d2_DirtyMinY = -1;
+#endif
 	d3_SetViewport(
 		(float) d2_ViewportWidth,
 		(float) d2_ScreenHeight,
@@ -3279,41 +3169,42 @@ void d2_ShowLoadingScreen(void)
 		d2_ViewportWidth,
 		d2_ScreenHeight
 	);
+#if defined(REBREW_GOLD)
+	if (gm_ClientModeFlags & 4) {
+		d2_GoldLoadingScreenFormId = d2_LoadForm(0, 0, "Misc\\Loading_net");
+	}
+	else {
+		d2_GoldLoadingScreenFormId = d2_LoadForm(0, 0, "Misc\\Loading_game");
+	}
+	d2_PositionControl(
+		0,
+		(d2_ScreenHeight - *(short*) (g_f8f12a + (g_fb1024[d2_GoldLoadingScreenFormId].image) * 0x3c4) - 0x30),
+		*(int*) (g_f8f38c + (g_fb1024[d2_GoldLoadingScreenFormId].image) * 0x3c4)
+	);
+	d2_CenterWindowAxes((g_fb1024[d2_GoldLoadingScreenFormId].image), 1);
+	d2_SetForm(d2_GoldLoadingScreenFormId, 1);
+	d2_AddWindowValueGauge(0, 0, 0x246, 0, 0x246, 0x83, 0x42, d2_CurrentWindowId);
+	d2_RenderAndPresentFrame();
+	tb_OpenFunction((TIMER_CALLBACK) d2_NoOp, 7);
+#else
 	if (gm_ClientModeFlags & 4) {
 		d2_LoadingScreenFormId = d2_LoadForm(0, 0, "Misc\\Loading_net");
 	}
 	else {
 		d2_LoadingScreenFormId = d2_LoadForm(0, 0, "Misc\\Loading_game");
 	}
-#if defined(REBREW_GOLD)
-	d2_PositionControl(
-		0,
-		(d2_ScreenHeight - *(short*) (g_f8f12a + LOADING_WINDOW_INDEX * 0x3c4) - 0x30),
-		*(int*) (g_f8f38c + LOADING_WINDOW_INDEX * 0x3c4)
-	);
-	d2_CenterWindowAxes(LOADING_WINDOW_INDEX, 1);
-#else
 	d2_PositionControl(
 		0,
 		d2_ScreenHeight - g_1015f50[((struct dlgslot*) d2_FormPageWindows)[d2_LoadingScreenFormId].ctl].y - 0x30,
 		g_1015f50[((struct dlgslot*) d2_FormPageWindows)[d2_LoadingScreenFormId].ctl].h
 	);
 	d2_PositionWindow(((struct dlgslot*) d2_FormPageWindows)[d2_LoadingScreenFormId].ctl, 1);
-#endif
 	d2_SetForm(d2_LoadingScreenFormId, 1);
 	d2_AddWindowValueGauge(0, 0, 0x246, 0, 0x246, 0x83, 0x42, d2_CurrentWindowId);
 	d2_RenderAndPresentFrame();
 	tb_OpenFunction((TIMER_CALLBACK) d2_LoadingScreenTimerCallback, 7);
-}
-#if defined(REBREW_GOLD)
-#undef d2_LoadingScreenTimerCallback
-#undef d2_DirtyMaxX
-#undef d2_DirtyMinX
-#undef d2_DirtyMaxY
-#undef d2_DirtyMinY
-#undef d2_LoadingScreenFormId
-#undef LOADING_WINDOW_INDEX
 #endif
+}
 
 /* 22. d2_SetProgressPercent (GOLDTL 0x0053f630) */
 

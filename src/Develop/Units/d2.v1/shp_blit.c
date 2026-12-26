@@ -15,35 +15,21 @@
  * `jz LABEL` to 2 bytes but keeps `jz $+6` at full size. clang's inline
  * assembler parser (used only by clang-tidy) has no `$`, so it sees a nop. */
 #define JZ_NEXT_LONG jz $ + 6
+extern unsigned short* shp_ColorRemapTable16;
+void d2_DarkenRect16(unsigned int*, unsigned int, int);
+int d2_RleClipCurX;
+int d2_RleClipY;
+int d2_RleClipStartX;
 #endif
 
 extern short d2_LastDrawnShapeWidth;
 extern short d2_LastDrawnShapeHeight;
 extern unsigned int shp_HalfPixelMask32;
-
-#if defined(REBREW_GOLD)
-extern unsigned char shp_BlitMode;
-extern unsigned int shp_BlitHeight;
-extern int d2_DarkenRectWidth;
-extern unsigned short* shp_ColorRemapTable16;
-extern unsigned short* shp_PaletteLookup16;
-extern unsigned int shp_FillColor32;
-void d2_DarkenRect16(unsigned int*, unsigned int, int);
-#endif
-
-#if defined(REBREW_GOLD)
-extern int d2_RleSpriteDataOffset;
-int d2_RleClipCurX;
-int d2_RleClipY;
-int d2_RleClipStartX;
-#endif
 int d2_RleSpriteRowSkip;
 
 #if defined(REBREW_GOLD)
 int d2_RleSpriteDataOffset = 50;
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 int d2_RleSpriteDataOffset;
 #endif
 int d2_RleSpriteRows;
@@ -61,9 +47,7 @@ unsigned int shp_BlitHeight;
 unsigned int shp_ColorMask32;
 unsigned short* shp_PaletteLookup16;
 unsigned char shp_BlitMode;
-#endif
 
-#if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0047ce50 */
 /* ADDRESS: GOLDDE 0x0047ce60 */
 void d2_BlitClippedRegion(int x, int y, int width, int height, char* surface)

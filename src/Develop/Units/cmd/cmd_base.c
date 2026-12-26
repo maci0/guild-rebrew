@@ -7,8 +7,6 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 /* clang-format on */
 
-#define VA_40C630 ((int) ecmd_Sleep)
-
 EVT_SCRIPT_RECORD* evt_LoadGfxScript(int);
 void evt_CallScriptFunction(char* o, int n, ...);
 int evt_RequestScriptExit(int);
@@ -285,67 +283,39 @@ int CallUserFunctionExtended(int** pp, int** pp2, int** pp3)
 	return 1;
 }
 
-#if defined(REBREW_GOLD)
-/* The Gold linker folded equal functions. */
-#define ecmd_Dummy ai_PrivilegeAction33AlwaysAllowed
-#endif
-#if defined(REBREW_GOLD)
-#define evt_PrintStub am_RunBuergermeisterUpgrade
-#endif
-#if defined(REBREW_GOLD)
-#define PrintInt am_RunBuergermeisterUpgrade
-#endif
-#if defined(REBREW_GOLD)
-#define ecmd_PrintFloat am_RunBuergermeisterUpgrade
-#endif
-#if defined(REBREW_GOLD)
-#define RunScriptString ecmd_RunScriptInt
-#endif
-#if defined(REBREW_GOLDDETL)
-#define ecmd_Dummy CheckGameDisc
-#endif
-#if defined(REBREW_GOLDDETL)
-#define RunScriptString ecmd_RunScriptInt
-#endif
-#if defined(REBREW_GOLD)
-#define ecmd_RunScriptInt ((int (*)()) ecmd_RunScriptInt)
-#endif
-#if defined(REBREW_GOLDDETL)
-#define ecmd_RunScriptInt ((int (*)()) ecmd_RunScriptInt)
-#endif
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define RunScriptString ((int (*)()) RunScriptString)
-#endif
-#define ai_PrivilegeAction33AlwaysAllowed ((int (*)()) ai_PrivilegeAction33AlwaysAllowed)
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define ecmd_Dummy ((int (*)()) ecmd_Dummy)
-#endif
-#define am_RunBuergermeisterUpgrade ((int (*)()) am_RunBuergermeisterUpgrade)
-#if !defined(REBREW_GOLD)
-#define evt_PrintStub ((int (*)()) evt_PrintStub)
-#endif
-#if !defined(REBREW_GOLD)
-#define PrintInt ((int (*)()) PrintInt)
-#endif
-#if !defined(REBREW_GOLD)
-#define ecmd_PrintFloat ((int (*)()) ecmd_PrintFloat)
-#endif
 /* Registers the core script commands. */
 /* ADDRESS: GOLDTL 0x0040c7c0 */
 /* ADDRESS: GOLDDETL 0x0040b5d0 */
 /* ADDRESS: GOLDDE 0x0040b8a0 */
 void evt_RegisterCoreCommands(void)
 {
-	evt_ImportCommand("ecmd_Dummy", ecmd_Dummy, 5, 0);
-	evt_ImportCommand("Print", evt_PrintStub, 5, 1, 6);
-	evt_ImportCommand("PrintInt", PrintInt, 5, 1, 1);
-	evt_ImportCommand("PrintFloat", ecmd_PrintFloat, 5, 1, 7);
+#if defined(REBREW_GOLD)
+	/* The Gold linker folded equal functions. */
+	evt_ImportCommand("ecmd_Dummy", (int (*)()) ai_PrivilegeAction33AlwaysAllowed, 5, 0);
+	evt_ImportCommand("Print", (int (*)()) am_RunBuergermeisterUpgrade, 5, 1, 6);
+	evt_ImportCommand("PrintInt", (int (*)()) am_RunBuergermeisterUpgrade, 5, 1, 1);
+	evt_ImportCommand("PrintFloat", (int (*)()) am_RunBuergermeisterUpgrade, 5, 1, 7);
+#elif defined(REBREW_GOLDDETL)
+	evt_ImportCommand("ecmd_Dummy", (int (*)()) CheckGameDisc, 5, 0);
+	evt_ImportCommand("Print", (int (*)()) evt_PrintStub, 5, 1, 6);
+	evt_ImportCommand("PrintInt", (int (*)()) PrintInt, 5, 1, 1);
+	evt_ImportCommand("PrintFloat", (int (*)()) ecmd_PrintFloat, 5, 1, 7);
+#else
+	evt_ImportCommand("ecmd_Dummy", (int (*)()) ecmd_Dummy, 5, 0);
+	evt_ImportCommand("Print", (int (*)()) evt_PrintStub, 5, 1, 6);
+	evt_ImportCommand("PrintInt", (int (*)()) PrintInt, 5, 1, 1);
+	evt_ImportCommand("PrintFloat", (int (*)()) ecmd_PrintFloat, 5, 1, 7);
+#endif
 	evt_ImportCommand("rnd", ecmd_Rnd, 1, 1, 1);
 	evt_ImportCommand("GetTime", GetTime, 1, 0);
 	evt_ImportCommand("RunScript", RunScript, 1, 1, 6);
-	evt_ImportCommand("RunScriptInt", ecmd_RunScriptInt, 1, 2, 6, 1);
+	evt_ImportCommand("RunScriptInt", (int (*)()) ecmd_RunScriptInt, 1, 2, 6, 1);
 	evt_ImportCommand("RunScriptInt2", RunScriptInt2, 1, 3, 6, 1, 1);
-	evt_ImportCommand("RunScriptString", RunScriptString, 1, 2, 6, 6);
+#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
+	evt_ImportCommand("RunScriptString", (int (*)()) ecmd_RunScriptInt, 1, 2, 6, 6);
+#else
+	evt_ImportCommand("RunScriptString", (int (*)()) RunScriptString, 1, 2, 6, 6);
+#endif
 	evt_ImportCommand("StopScript", StopScript, 5, 1, 1);
 	evt_ImportCommand("Sleep", ecmd_Sleep, 5, 1, 1);
 	evt_ImportCommand("FindScript", FindScript, 1, 1, 6);
@@ -353,47 +323,3 @@ void evt_RegisterCoreCommands(void)
 	evt_ImportCommand("CallUserFunction", CallUserFunction, 1, 2, 1, 1);
 	evt_ImportCommand("CallUserFunctionExtended", CallUserFunctionExtended, 1, 3, 1, 1, 1);
 }
-#if !defined(REBREW_GOLD)
-#undef ecmd_PrintFloat
-#endif
-#if !defined(REBREW_GOLD)
-#undef PrintInt
-#endif
-#if !defined(REBREW_GOLD)
-#undef evt_PrintStub
-#endif
-#undef am_RunBuergermeisterUpgrade
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef ecmd_Dummy
-#endif
-#undef ai_PrivilegeAction33AlwaysAllowed
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef RunScriptString
-#endif
-#if defined(REBREW_GOLDDETL)
-#undef ecmd_RunScriptInt
-#endif
-#if defined(REBREW_GOLD)
-#undef ecmd_RunScriptInt
-#endif
-#if defined(REBREW_GOLDDETL)
-#undef RunScriptString
-#endif
-#if defined(REBREW_GOLDDETL)
-#undef ecmd_Dummy
-#endif
-#if defined(REBREW_GOLD)
-#undef RunScriptString
-#endif
-#if defined(REBREW_GOLD)
-#undef ecmd_PrintFloat
-#endif
-#if defined(REBREW_GOLD)
-#undef PrintInt
-#endif
-#if defined(REBREW_GOLD)
-#undef evt_PrintStub
-#endif
-#if defined(REBREW_GOLD)
-#undef ecmd_Dummy
-#endif

@@ -276,38 +276,16 @@ static const float d3_CannonPitchMax = 0.78539819f;
 static const float d3_CannonPitchRest = 0.0f;
 static const float flt_7874_0 = 7874.0f;
 
-#define ADDR_662D80 ((int) d3_ZeroRotationVec4)
-#define ADDR_6A93F8 "_ADDON\\AO_KANONE_WIMPEL_Aa.baf"
-#define KANONE_CB_FN d2_OnKanoneSlotUpdate
-#define KANONE_FADE_TAG ((int) "BLACK")
 #define KANONE_TBL_START ((int) d2_Forms + 0x1a0)
 #define KANONE_TBL_END (KANONE_TBL_START + 48 * KANONE_TBL_STRIDE)
-#define KANONE_STR_98 "KANONE_UNTERBAU_Aa"
-#define KANONE_STR_8C "KANONE_ROHR_Aa"
-#define KANONE_STR_90 "KANONE_DOPPEL_ROHR_Aa"
-#define KANONE_STR_94 "KANONE_DREIFACH_ROHR_Aa"
-#define KANONE_STR_9C "AO_KANONE_WIMPEL_Aa"
 #if defined(REBREW_GOLD)
-#define KANONE_FLAG_BYTE ((int) &io_KeyDownTable + 0x2f)
-#define KANONE_CB_ARG ((int) d2_KanoneState)
 #define KANONE_TBL_STRIDE 0x2ac
-#define KANONE_VEC_9C ((int) d2_CannonBarrelBasePos)
-#elif defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x56c8d0: addresses read from its body */
-#define KANONE_FLAG_BYTE ((int) &io_KeyDownTable + 0x2f)
-#define KANONE_CB_ARG ((int) d2_KanoneState)
-#define KANONE_TBL_STRIDE 0x2bc
-#define KANONE_VEC_9C ((int) d2_CannonBarrelBasePos)
 #else
-#define KANONE_FLAG_BYTE ((int) &io_KeyDownTable + 0x2f)
-#define KANONE_CB_ARG ((int) d2_KanoneState)
 #define KANONE_TBL_STRIDE 0x2bc
-#define KANONE_VEC_9C ((int) d2_CannonBarrelBasePos)
 #endif
 
 #define MAX(a, b) ((a) < (b) ? (b) : (a))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
-
-#define CANNON_PARAMETER_TABLE ((int) gm_CannonShotParameters)
 
 #define VEC_SCALE(out, v, scale)                                                                                       \
 	(out).x = (v).x * (scale);                                                                                         \
@@ -318,22 +296,6 @@ static const float flt_7874_0 = 7874.0f;
 	(out).x = (a).x + (b).x;                                                                                           \
 	(out).y = (a).y + (b).y;                                                                                           \
 	(out).z = (a).z + (b).z
-
-#define ADDR_9A9214 ((int) d2_ActiveCannonUiState + 0x14)
-#define ADDR_9A9218 ((int) d2_ActiveCannonUiState + 0x18)
-#define CANNON_MAIN_FORM "Locations\\domizil\\cannon_bottom"
-#define CANNON_WEATHER_FORM "Locations\\domizil\\cannon_top"
-#define CANNON_AIM_FORM "Locations\\domizil\\cannon_res"
-#define CANNON_LABEL_14B5498 ((int) txt_TextEntries + 0x10178)
-#define CANNON_LABEL_14B549C ((int) txt_TextEntries + 0x1017c)
-#define CANNON_LABEL_14B54A0 ((int) txt_TextEntries + 0x10180)
-#define CANNON_LABEL_14B54A4 ((int) txt_TextEntries + 0x10184)
-#define CANNON_LABEL_14B54A8 ((int) txt_TextEntries + 0x10188)
-#define CANNON_LABEL_14B54AC ((int) txt_TextEntries + 0x1018c)
-#define CANNON_LABEL_14B54B0 ((int) txt_TextEntries + 0x10190)
-#define CANNON_LABEL_14B54B4 ((int) txt_TextEntries + 0x10194)
-#define CANNON_LABEL_14B54B8 ((int) txt_TextEntries + 0x10198)
-#define CANNON_LABEL_14B54BC ((int) txt_TextEntries + 0x1019c)
 
 __inline static void vec_scale(float* d, const float* a, float s)
 {
@@ -392,7 +354,7 @@ void d2_RunKanoneUI(BUILDING_RECORD* obj)
 	float dt;
 
 	flags = main_LoopFlags;
-	*(u8*) KANONE_FLAG_BYTE = 0;
+	*(u8*) ((int) &io_KeyDownTable + 0x2f) = 0;
 	memset(S, 0, sizeof(S));
 	flags |= 0x80;
 	S_record->f_68.s32 = gm_GameTicks;
@@ -417,7 +379,7 @@ void d2_RunKanoneUI(BUILDING_RECORD* obj)
 		}
 	}
 
-	gm_SetSlotCallback(obj->entity_id.s32, (void*) KANONE_CB_FN, (void*) KANONE_CB_ARG);
+	gm_SetSlotCallback(obj->entity_id.s32, (void*) d2_OnKanoneSlotUpdate, (void*) ((int) d2_KanoneState));
 	flags = (flags & 0xffffdef7) | 0x10000;
 	g = (int*) d3_ActiveCamera;
 	p[0] = *(float*) ((char*) g + 0x4c);
@@ -438,7 +400,7 @@ void d2_RunKanoneUI(BUILDING_RECORD* obj)
 	d2_ResetUiInputAndBounds();
 	d2_InsideBuildingActive = 0;
 	d2_HoverTextBuffer[0] = 0;
-	sp = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, KANONE_FADE_TAG, 0x5a, 1);
+	sp = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, ((int) "BLACK"), 0x5a, 1);
 	while (!(*(u8*) sp & 4)) {
 		main_RunFrameLoop(0, flags | 0x100);
 	}
@@ -517,25 +479,37 @@ void d2_RunKanoneUI(BUILDING_RECORD* obj)
 		anchor[1] = S_record->f_14.f32;
 		anchor[2] = S_record->f_18.f32;
 		anchor[0] = 0.0f;
-		S_record->f_98 = d3_CreateSceneModelObject(0, d3_ZeroVec4, anchor, (char*) KANONE_STR_98);
+		S_record->f_98 = d3_CreateSceneModelObject(0, d3_ZeroVec4, anchor, (char*) "KANONE_UNTERBAU_Aa");
 	}
-	*(char**) ((char*) S + 0x8c) =
-		d3_CreateSceneModelObject((int) S_record->f_98, d3_ZeroVec4, (float*) ADDR_662D80, (char*) KANONE_STR_8C);
-	S_record->f_90.p =
-		d3_CreateSceneModelObject((int) S_record->f_98, d3_ZeroVec4, (float*) ADDR_662D80, (char*) KANONE_STR_90);
-	S_record->f_94.p =
-		d3_CreateSceneModelObject((int) S_record->f_98, d3_ZeroVec4, (float*) ADDR_662D80, (char*) KANONE_STR_94);
+	*(char**) ((char*) S + 0x8c) = d3_CreateSceneModelObject(
+		(int) S_record->f_98,
+		d3_ZeroVec4,
+		(float*) ((int) d3_ZeroRotationVec4),
+		(char*) "KANONE_ROHR_Aa"
+	);
+	S_record->f_90.p = d3_CreateSceneModelObject(
+		(int) S_record->f_98,
+		d3_ZeroVec4,
+		(float*) ((int) d3_ZeroRotationVec4),
+		(char*) "KANONE_DOPPEL_ROHR_Aa"
+	);
+	S_record->f_94.p = d3_CreateSceneModelObject(
+		(int) S_record->f_98,
+		d3_ZeroVec4,
+		(float*) ((int) d3_ZeroRotationVec4),
+		(char*) "KANONE_DREIFACH_ROHR_Aa"
+	);
 	S_record->f_a0 = d2_ActiveCannonUiState[7];
 	S_record->f_20 = 0.0f;
 	d3_SetNodePosition(S_record->f_98, (float*) S);
 	d3_SetObjectRotation(S_record->f_98, (float*) ((char*) S + 0x10));
 	S_record->f_9c = d3_CreateSceneModelObject(
 		(int) S_record->f_98,
-		(float*) KANONE_VEC_9C,
-		(float*) ADDR_662D80,
-		(char*) KANONE_STR_9C
+		(float*) ((int) d2_CannonBarrelBasePos),
+		(float*) ((int) d3_ZeroRotationVec4),
+		(char*) "AO_KANONE_WIMPEL_Aa"
 	);
-	d3_ApplyObjectAnimation(S_record->f_9c, (char*) ADDR_6A93F8, 1);
+	d3_ApplyObjectAnimation(S_record->f_9c, (char*) "_ADDON\\AO_KANONE_WIMPEL_Aa.baf", 1);
 #if defined(REBREW_GOLD)
 	*(u8*) (S_record->f_9c + 0x212) = (((u8) (S_record->f_9c)[0x212] & 0xf7) | 4);
 	*(u8*) (S_record->f_9c + 0x212) |= 0x40;
@@ -550,7 +524,7 @@ void d2_RunKanoneUI(BUILDING_RECORD* obj)
 	d2_ClearSurface((void*) d2_ScreenSurface);
 	d2_ReleaseOverlaySprite(sp);
 
-	sp = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, KANONE_FADE_TAG, 0x5a, 0xa);
+	sp = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, ((int) "BLACK"), 0x5a, 0xa);
 	d2_CreateCannonControls(S_record, (int) res);
 	d2_UpdateKanoneDialog((char*) obj, S_record, res);
 	if (S_record->f_a0 > S_record->f_dc) {
@@ -605,7 +579,7 @@ void d2_RunKanoneUI(BUILDING_RECORD* obj)
 	}
 
 	d2_ShowStatusBanner(str_empty);
-	sp = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, KANONE_FADE_TAG, 0x5a, 1);
+	sp = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, ((int) "BLACK"), 0x5a, 1);
 	while (!(*(u8*) sp & 4)) {
 		main_RunFrameLoop(0, flags);
 	}
@@ -660,7 +634,7 @@ void d2_RunKanoneUI(BUILDING_RECORD* obj)
 	d3_UpdateSceneDetailLevel((int) d3_CurrentFloor, 0);
 	d3_PrecacheAllSceneTextures(1);
 	d2_ReleaseOverlaySprite(sp);
-	d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, KANONE_FADE_TAG, 0x5a, 0xa);
+	d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, ((int) "BLACK"), 0x5a, 0xa);
 	gm_SetSlotCallback(obj->entity_id.s32, 0, 0);
 }
 
@@ -1427,7 +1401,7 @@ void d2_FireKanone(Emitter* emitter, char* building)
 	}
 	gm_CalcArtillerySpread(building, &spread, &scale);
 	k = gm_GetCannonPowerScale(building);
-	row = (CANNON_ROW_588AA0*) CANNON_PARAMETER_TABLE + slot0;
+	row = (CANNON_ROW_588AA0*) ((int) gm_CannonShotParameters) + slot0;
 	speed = (k * row->f04 - row->f00) * ((float) slot1 * 0.01f) + row->f00;
 	b = row->f08;
 	d2_ResetKanoneHitTable();
@@ -1679,7 +1653,7 @@ void d2_CreateCannonControls(D2_CANNON_STATE* w, int cannon)
 	w->f_d4 = d2_CreateElement(0, 0, id);
 	w->f_d8 = d2_CreateElement(0, d2_ScreenHeight - ((D2_BILD_GROESSE*) d2_FileObjTable)[id2].hoehe, id2);
 #endif
-	w->f_a4 = d2_LoadForm(0, 0, (char*) CANNON_MAIN_FORM);
+	w->f_a4 = d2_LoadForm(0, 0, (char*) "Locations\\domizil\\cannon_bottom");
 	one = 1;
 	d2_CenterForm(w->f_a4, one);
 	d2_SetForm(w->f_a4, 0);
@@ -1694,20 +1668,20 @@ void d2_CreateCannonControls(D2_CANNON_STATE* w, int cannon)
 	(*&((D2_CONTROL_TL*) d2_Controls)[w->f_bc].flags_1d0) = 3;
 	d2_SetForm(w->f_a4, one);
 	w->f_b0 = d2_AddWindowValueGauge(0x140, 0x14, 100, 0, 100, 0x7b, 0x82, *&d2_CurrentWindowId);
-	d2_SetElementValue(w->f_b0, 0, 4, *(int*) ADDR_9A9214, one);
-	d2_SetValueGaugeLabel(w->f_b0, *(int*) CANNON_LABEL_14B54A4);
+	d2_SetElementValue(w->f_b0, 0, 4, *(int*) ((int) d2_ActiveCannonUiState + 0x14), one);
+	d2_SetValueGaugeLabel(w->f_b0, *(int*) ((int) txt_TextEntries + 0x10184));
 	d2_SetValueGaugeStepLabels(
 		w->f_b0,
 		5,
-		*(int*) CANNON_LABEL_14B54AC,
-		*(int*) CANNON_LABEL_14B54B0,
-		*(int*) CANNON_LABEL_14B54B4,
-		*(int*) CANNON_LABEL_14B54B8,
-		*(int*) CANNON_LABEL_14B54BC
+		*(int*) ((int) txt_TextEntries + 0x1018c),
+		*(int*) ((int) txt_TextEntries + 0x10190),
+		*(int*) ((int) txt_TextEntries + 0x10194),
+		*(int*) ((int) txt_TextEntries + 0x10198),
+		*(int*) ((int) txt_TextEntries + 0x1019c)
 	);
 	w->f_b4 = d2_AddWindowValueGauge(0x140, 0x32, 100, 0, 100, 0x7b, 0x82, *&d2_CurrentWindowId);
-	d2_SetElementValue(w->f_b4, 0, 100, *(int*) ADDR_9A9218, one);
-	d2_SetValueGaugeLabel(w->f_b4, *(int*) CANNON_LABEL_14B54A8);
+	d2_SetElementValue(w->f_b4, 0, 100, *(int*) ((int) d2_ActiveCannonUiState + 0x18), one);
+	d2_SetValueGaugeLabel(w->f_b4, *(int*) ((int) txt_TextEntries + 0x10188));
 	w->f_c8 = d2_AddElementToWindow(0x14, 0x17, 0x7d3, *&d2_CurrentWindowId);
 	(*&((D2_CONTROL_TL*) d2_Controls)[w->f_c8].value_05c) = one;
 	(*&((D2_CONTROL_TL*) d2_Controls)[w->f_c8].flags_1d0) = 3;
@@ -1717,7 +1691,7 @@ void d2_CreateCannonControls(D2_CANNON_STATE* w, int cannon)
 	w->f_d0 = d2_AddElementToWindow(0x98, 0x17, 0x7d2, *&d2_CurrentWindowId);
 	(*&((D2_CONTROL_TL*) d2_Controls)[w->f_d0].value_05c) = one;
 	(*&((D2_CONTROL_TL*) d2_Controls)[w->f_d0].flags_1d0) = 3;
-	w->f_c0 = d2_LoadForm(0, 0, (char*) CANNON_WEATHER_FORM);
+	w->f_c0 = d2_LoadForm(0, 0, (char*) "Locations\\domizil\\cannon_top");
 	d2_CenterForm(w->f_c0, one);
 	d2_SetForm(w->f_c0, 0);
 	win = &((D2_WIN*) d2_Windows)[d2_CurrentWindowId];
@@ -1725,14 +1699,14 @@ void d2_CreateCannonControls(D2_CANNON_STATE* w, int cannon)
 	d2_SetForm(w->f_c0, one);
 	w->f_a8 = d2_AddWindowValueGauge(0x96, 0xb, 200, 0, 100, 0x75, 0x4c2, *&d2_CurrentWindowId);
 	d2_SetElementValue(w->f_a8, 0, 100, (int) (gm_GetNormalizedWeatherStrength() * 100.0f), one);
-	d2_SetValueGaugeLabel(w->f_a8, *(int*) CANNON_LABEL_14B5498);
+	d2_SetValueGaugeLabel(w->f_a8, *(int*) ((int) txt_TextEntries + 0x10178));
 	w->f_ac = d2_AddWindowValueGauge(0x96, 0x1f, 200, 0, 100, 0x75, 0x4c2, *&d2_CurrentWindowId);
 	d2_SetElementValue(w->f_ac, 0, 100, (int) (gm_GetNormalizedWeatherStrength() * 100.0f), one);
-	d2_SetValueGaugeLabel(w->f_ac, *(int*) CANNON_LABEL_14B549C);
+	d2_SetValueGaugeLabel(w->f_ac, *(int*) ((int) txt_TextEntries + 0x1017c));
 	w->f_c4 = d2_AddWindowValueGauge(0x96, 0x33, 200, 0, 100, 0x75, 0x4c2, *&d2_CurrentWindowId);
 	d2_SetElementValue(w->f_c4, 0, 100, (int) (*(float*) (cannon + w->f_a0 * 4 + 8) * 100.0f), one);
-	d2_SetValueGaugeLabel(w->f_c4, *(int*) CANNON_LABEL_14B54A0);
-	w->f_74 = d2_LoadForm(0, 0, (char*) CANNON_AIM_FORM);
+	d2_SetValueGaugeLabel(w->f_c4, *(int*) ((int) txt_TextEntries + 0x10180));
+	w->f_74 = d2_LoadForm(0, 0, (char*) "Locations\\domizil\\cannon_res");
 	d2_CenterForm(w->f_74, 3);
 	d2_SetFormVisibility(w->f_74, 0);
 	w->f_70 = *&gm_GameTicks;

@@ -10,21 +10,13 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 /* clang-format on */
 
-#if !defined(REBREW_GOLD)
-#define DDPIXELFORMAT_d2_SwapWordBytesExceptLast DDPIXELFORMAT
-#define DDSURFACEDESC2_d2_SwapWordBytesExceptLast DDSURFACEDESC2
-#define BLIT_DEVICE ((BlitDevice*) d3_Direct3DDevice8)
-#define BLIT_VB ((BlitVB*) tp_d2_QuadVertexBuffer)
-#define BLIT_RTS ((BlitRTS*) d2_RenderToSurface)
-#endif
-
 #if defined(REBREW_GOLD)
 typedef struct DDCOLORKEY {
 	DWORD dwColorSpaceLowValue;
 	DWORD dwColorSpaceHighValue;
 } DDCOLORKEY;
 
-typedef struct DDPIXELFORMAT_d2_SwapWordBytesExceptLast {
+typedef struct DDPIXELFORMAT {
 	DWORD dwSize;
 	DWORD dwFlags;
 	DWORD dwFourCC;
@@ -33,9 +25,9 @@ typedef struct DDPIXELFORMAT_d2_SwapWordBytesExceptLast {
 	DWORD dwGBitMask;
 	DWORD dwBBitMask;
 	DWORD dwRGBAlphaBitMask;
-} DDPIXELFORMAT_d2_SwapWordBytesExceptLast;
+} DDPIXELFORMAT;
 
-typedef struct DDSURFACEDESC2_d2_SwapWordBytesExceptLast {
+typedef struct DDSURFACEDESC2 {
 	DWORD dwSize;
 	DWORD dwFlags;
 	DWORD dwHeight;
@@ -50,13 +42,13 @@ typedef struct DDSURFACEDESC2_d2_SwapWordBytesExceptLast {
 	DDCOLORKEY ddckCKDestBlt;
 	DDCOLORKEY ddckCKSrcOverlay;
 	DDCOLORKEY ddckCKSrcBlt;
-	DDPIXELFORMAT_d2_SwapWordBytesExceptLast ddpfPixelFormat;
+	DDPIXELFORMAT ddpfPixelFormat;
 	DWORD dwCaps;
 	DWORD dwCaps2;
 	DWORD dwCaps3;
 	DWORD dwCaps4;
 	DWORD dwTextureStage;
-} DDSURFACEDESC2_d2_SwapWordBytesExceptLast;
+} DDSURFACEDESC2;
 
 /* SIZE 0x7c */
 typedef struct DDBLTFX {
@@ -98,15 +90,9 @@ typedef struct GFX_HANDLE_VTBL {
 		DDBLTFX* effects
 	);
 	void* slots6[16];
-	long(__stdcall* GetSurfaceDesc)(GFX_HANDLE* self, DDSURFACEDESC2_d2_SwapWordBytesExceptLast* desc);
+	long(__stdcall* GetSurfaceDesc)(GFX_HANDLE* self, DDSURFACEDESC2* desc);
 	void* slots23[2];
-	int(__stdcall* Lock)(
-		GFX_HANDLE* self,
-		void* rect,
-		DDSURFACEDESC2_d2_SwapWordBytesExceptLast* desc,
-		unsigned long flags,
-		void* event
-	);
+	int(__stdcall* Lock)(GFX_HANDLE* self, void* rect, DDSURFACEDESC2* desc, unsigned long flags, void* event);
 	void* slots26[3];
 	long(__stdcall* SetColorKey)(GFX_HANDLE* self, DWORD flags, DDCOLORKEY* key);
 } GFX_HANDLE_VTBL;
@@ -120,12 +106,7 @@ typedef struct GFX_DDRAW GFX_DDRAW;
 
 typedef struct GFX_DDRAW_VTBL {
 	void* slots[6];
-	long(__stdcall* CreateSurface)(
-		GFX_DDRAW* self,
-		DDSURFACEDESC2_d2_SwapWordBytesExceptLast* desc,
-		GFX_HANDLE** surface,
-		void* outer
-	);
+	long(__stdcall* CreateSurface)(GFX_DDRAW* self, DDSURFACEDESC2* desc, GFX_HANDLE** surface, void* outer);
 } GFX_DDRAW_VTBL;
 
 struct GFX_DDRAW {
@@ -159,13 +140,11 @@ typedef struct Quad {
 typedef struct CreateSurfaceLocals {
 	GFX_HANDLE* dd_DDSOne;
 	DDCOLORKEY ddck;
-	DDSURFACEDESC2_d2_SwapWordBytesExceptLast ddsd;
-	DDSURFACEDESC2_d2_SwapWordBytesExceptLast ddsd2;
+	DDSURFACEDESC2 ddsd;
+	DDSURFACEDESC2 ddsd2;
 } CreateSurfaceLocals;
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 /* SIZE 0x1c */
 typedef struct BlitVert {
 	float x;
@@ -245,9 +224,7 @@ typedef GFX_HANDLE GFX_BLIT_SOURCE;
 
 typedef GFX_SURFACE GFX_BLIT_TARGET;
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 typedef GFX_SURFACE GFX_BLIT_SOURCE;
 
 typedef GFX_HANDLE GFX_BLIT_TARGET;
@@ -271,9 +248,8 @@ void gfx_UnpackPixelRgb(int color, unsigned char* red, unsigned char* green, uns
 char dd_SetSurfaceStringTag(void* surface, char* text, unsigned char tag);
 void dd_ReleaseSurface(void* surface);
 int d3_UnlockSurface(void* surface);
-#endif
 
-#if !defined(REBREW_GOLD)
+#else
 extern int d3_RenderPixelFormat;
 extern unsigned long d3_LastReleaseRefCount;
 extern void* tp_d2_QuadVertexBuffer;
@@ -301,9 +277,8 @@ int d2_WriteSurfacePixel(int x, int y, unsigned char r, unsigned char g, unsigne
 signed char d2_CreateSurfFlagBit1 = 1;
 signed char d2_CreateSurfFlagBit5 = 1;
 int d2_MaxBmpTextureSize = 256;
-#endif
 
-#if defined(REBREW_GOLD)
+#else
 /* GOLD and GOLDDE have 10,836 bytes of .bss at 0x6ed9f8 to 0x6f044c that no code or data in either image refers to.
  * Inferred: that they belong to this file, the type, the name, and that they are one variable and not several. */
 char d2_UnreferencedGfxBuffer[10836] = {0};
@@ -934,9 +909,7 @@ int d2_ReleaseSurface(GFX_SURFACE* surface)
 	return 1;
 }
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 /* ADDRESS: GOLDTL 0x00475f80 */
 /* ADDRESS: GOLDDETL 0x00468330 */
 int d2_ReleaseSurface(GFX_SURFACE* surface)
@@ -966,7 +939,7 @@ int d2_ReleaseSurface(GFX_SURFACE* surface)
 /* ADDRESS: GOLDDE 0x00479020 */
 int d2_LockSurface(GFX_SURFACE* s)
 {
-	DDSURFACEDESC2_d2_SwapWordBytesExceptLast ddsd;
+	DDSURFACEDESC2 ddsd;
 	GFX_HANDLE* surf;
 	int mode;
 
@@ -1006,9 +979,7 @@ int d2_LockSurface(GFX_SURFACE* s)
 	return 1;
 }
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 /* ADDRESS: GOLDTL 0x00475fd0 */
 /* ADDRESS: GOLDDETL 0x00468380 */
 int d2_LockSurface(GFX_SURFACE* surface)
@@ -1057,9 +1028,7 @@ int d2_UnlockSurface(GFX_SURFACE* surface)
 	return 1;
 }
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 /* ADDRESS: GOLDTL 0x00476060 */
 /* ADDRESS: GOLDDETL 0x00468410 */
 int d2_UnlockSurface(GFX_SURFACE* surface)
@@ -1088,7 +1057,7 @@ int d2_UnlockSurface(GFX_SURFACE* surface)
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00479110 */
 /* ADDRESS: GOLDDE 0x00479120 */
-int d2_QuerySurfaceDesc(GFX_SURFACE* surface, DDSURFACEDESC2_d2_SwapWordBytesExceptLast* desc)
+int d2_QuerySurfaceDesc(GFX_SURFACE* surface, DDSURFACEDESC2* desc)
 {
 	GFX_HANDLE* handle;
 	int result;
@@ -1102,9 +1071,7 @@ int d2_QuerySurfaceDesc(GFX_SURFACE* surface, DDSURFACEDESC2_d2_SwapWordBytesExc
 	return result == 0;
 }
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 /* ADDRESS: GOLDTL 0x004760c0 */
 /* ADDRESS: GOLDDETL 0x00468470 */
 int d2_GetSurfaceDesc(GFX_SURFACE* surface, GFX_LEVEL_DESC* desc)
@@ -1156,15 +1123,17 @@ int d2_BlitSurfaceCore(
 		}
 		quad.texture = src->handle;
 		/* The native frame keeps the locked vertex pointer in src_surface's slot. */
-		if (BLIT_VB->vtbl->Lock(BLIT_VB, 0, 0x18, (void**) &src_surface, 0x2000) < 0) {
+		if (((BlitVB*) tp_d2_QuadVertexBuffer)
+				->vtbl->Lock(((BlitVB*) tp_d2_QuadVertexBuffer), 0, 0x18, (void**) &src_surface, 0x2000) < 0) {
 			return 0;
 		}
 		*(BlitVerts*) src_surface = quad.vs;
-		BLIT_VB->vtbl->Unlock(BLIT_VB);
-		BLIT_DEVICE->vtbl->SetStreamSource(BLIT_DEVICE, 0, BLIT_VB, 0x1c);
-		BLIT_DEVICE->vtbl->SetVertexShader(BLIT_DEVICE, 0x144);
+		((BlitVB*) tp_d2_QuadVertexBuffer)->vtbl->Unlock(((BlitVB*) tp_d2_QuadVertexBuffer));
+		((BlitDevice*) d3_Direct3DDevice8)
+			->vtbl->SetStreamSource(((BlitDevice*) d3_Direct3DDevice8), 0, ((BlitVB*) tp_d2_QuadVertexBuffer), 0x1c);
+		((BlitDevice*) d3_Direct3DDevice8)->vtbl->SetVertexShader(((BlitDevice*) d3_Direct3DDevice8), 0x144);
 		d3_SetRenderMaterialState(0xfe, 0, 0, 1, 1);
-		BLIT_DEVICE->vtbl->SetRenderState(BLIT_DEVICE, 7, 0);
+		((BlitDevice*) d3_Direct3DDevice8)->vtbl->SetRenderState(((BlitDevice*) d3_Direct3DDevice8), 7, 0);
 		/* D3DVIEWPORT8 */
 		area[0] = 0;
 		area[1] = 0;
@@ -1172,14 +1141,15 @@ int d2_BlitSurfaceCore(
 		area[3] = dst->texture_height;
 		((float*) area)[5] = 1.0f;
 		((float*) area)[4] = 0.0f;
-		if (BLIT_RTS->vtbl->BeginScene(BLIT_RTS, dst->level, (float*) area) >= 0) {
-			BLIT_DEVICE->vtbl->SetRenderState(BLIT_DEVICE, 7, 0);
-			BLIT_DEVICE->vtbl->Clear(BLIT_DEVICE, 0, 0, 1, 0xff, 1.0f, 0);
-			BLIT_DEVICE->vtbl->SetTexture(BLIT_DEVICE, 0, src->handle);
-			BLIT_DEVICE->vtbl->DrawPrimitive(BLIT_DEVICE, 4, 0, 2);
-			BLIT_RTS->vtbl->EndScene(BLIT_RTS);
+		if (((BlitRTS*) d2_RenderToSurface)
+				->vtbl->BeginScene(((BlitRTS*) d2_RenderToSurface), dst->level, (float*) area) >= 0) {
+			((BlitDevice*) d3_Direct3DDevice8)->vtbl->SetRenderState(((BlitDevice*) d3_Direct3DDevice8), 7, 0);
+			((BlitDevice*) d3_Direct3DDevice8)->vtbl->Clear(((BlitDevice*) d3_Direct3DDevice8), 0, 0, 1, 0xff, 1.0f, 0);
+			((BlitDevice*) d3_Direct3DDevice8)->vtbl->SetTexture(((BlitDevice*) d3_Direct3DDevice8), 0, src->handle);
+			((BlitDevice*) d3_Direct3DDevice8)->vtbl->DrawPrimitive(((BlitDevice*) d3_Direct3DDevice8), 4, 0, 2);
+			((BlitRTS*) d2_RenderToSurface)->vtbl->EndScene(((BlitRTS*) d2_RenderToSurface));
 		}
-		BLIT_DEVICE->vtbl->SetRenderState(BLIT_DEVICE, 7, 1);
+		((BlitDevice*) d3_Direct3DDevice8)->vtbl->SetRenderState(((BlitDevice*) d3_Direct3DDevice8), 7, 1);
 		return 1;
 	}
 
@@ -1207,7 +1177,8 @@ int d2_BlitSurfaceCore(
 	else {
 		src_surface = src->level;
 	}
-	BLIT_DEVICE->vtbl->CopyRects(BLIT_DEVICE, src_surface, area, 1, dst_surface, point);
+	((BlitDevice*) d3_Direct3DDevice8)
+		->vtbl->CopyRects(((BlitDevice*) d3_Direct3DDevice8), src_surface, area, 1, dst_surface, point);
 	return 1;
 }
 
@@ -1583,9 +1554,7 @@ int d2_BlitBufferToSurface(int x, int y, int w, int h, GFX_HANDLE* src, int sx, 
 	return 1;
 }
 
-#endif
-
-#if defined(REBREW_GOLD)
+#else
 /* ADDRESS: GOLD 0x004796b0 */
 /* ADDRESS: GOLDDE 0x004796c0 */
 int d2_ClearSurface(GFX_SURFACE* surface)
@@ -1755,9 +1724,7 @@ void d2_ReadSurfacePixel(int x, int y, GFX_SURFACE* s, unsigned char* dst)
 	dst[2] = c2;
 }
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 /* ADDRESS: GOLDTL 0x00476a50 */
 /* ADDRESS: GOLDDETL 0x00468c20 */
 void d2_ReadSurfacePixel(int x, int y, GFX_SURFACE* s, unsigned char* dst)
@@ -1828,9 +1795,7 @@ int d2_WriteSurfacePixel(int x, int y, unsigned char r, unsigned char g, unsigne
 	return 1;
 }
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 /* ADDRESS: GOLDTL 0x00476b10 */
 /* ADDRESS: GOLDDETL 0x00468ce0 */
 int d2_WriteSurfacePixel(int x, int y, unsigned char r, unsigned char g, unsigned char b, GFX_SURFACE* s)
@@ -2055,9 +2020,7 @@ __inline static void d2_ReadTextureDesc(GFX_SURFACE* tex)
 	tex->valid = 0;
 }
 
-#endif
-
-#if defined(REBREW_GOLD)
+#else
 /* ADDRESS: GOLD 0x00478cb0 */
 /* ADDRESS: GOLDDE 0x00478cc0 */
 GFX_SURFACE* d2_CreateSurface(GFX_SURFACE* pSrc, int flags)

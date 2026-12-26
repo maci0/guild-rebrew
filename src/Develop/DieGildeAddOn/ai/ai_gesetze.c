@@ -7,12 +7,11 @@
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/game_timestamp.h"
 /* clang-format on */
 
-#define MAXV(a, b) (((a) > (b)) ? (a) : (b))
-#define MINV(a, b) (((a) < (b)) ? (a) : (b))
-#define MAXF(a, b) (((a) > (b)) ? (a) : (b))
-#define MINF(a, b) (((a) < (b)) ? (a) : (b))
+#define MAX(a, b) (((a) > (b)) ? (a) : (b))
+#define MIN(a, b) (((a) < (b)) ? (a) : (b))
 
 typedef struct Ent {
 	char pad0[0xac];
@@ -40,7 +39,6 @@ struct BUF_490c10 {
 
 int gm_RandomMod(int);
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
-extern int gm_GameTime;
 int gm_GetGuildHall(int);
 int gm_QueryEntities(int, int, int, int, int);
 int gm_SumQueryEntryValues(int, char);
@@ -366,7 +364,7 @@ int ai_EvaluateLaw0x09(char* entity, int unused, int* outResult)
 	int rangeSpan;
 
 	mode = gm_MapEntityStatRange(*(unsigned char*) (entity + 0x164));
-	if (gm_GameTime >= 4) {
+	if (*(int*) &gm_GameTime >= 4) {
 		gm_GetLawEntry(9, &law);
 		levelRatio = gm_GetBuildingLevelRatio();
 		rangeSpan = law.maximum - law.minimum;
@@ -421,7 +419,7 @@ int ai_EvaluateLaw0x0a(char* actor, int unused, int* outValue)
 
 	mode = gm_MapEntityStatRange(*(unsigned char*) (actor + 0x164));
 	cnt = 0;
-	if (gm_GameTime >= 10) {
+	if (*(int*) &gm_GameTime >= 10) {
 		if (gm_StartFilteredEntitySearch(1, 5, 0x17)) {
 			cnt = 1;
 		}
@@ -487,7 +485,7 @@ int ai_EvaluateLaw0x0b(Ent* e, int unused, int* out)
 	d = st.maximum - st.minimum;
 	if (r == 7) {
 		x = ((e->mood - 2.0) * d + st.minimum);
-		c = MINV(MAXV(st.minimum, x), st.maximum);
+		c = MIN(MAX(st.minimum, x), st.maximum);
 		if (c > st.value) {
 			*out = c;
 			return 1;
@@ -495,7 +493,7 @@ int ai_EvaluateLaw0x0b(Ent* e, int unused, int* out)
 	}
 	else {
 		x = ((3.0f - e->mood) * d + st.minimum);
-		c = MINV(MAXV(st.minimum, x), st.maximum);
+		c = MIN(MAX(st.minimum, x), st.maximum);
 		if (c < st.value) {
 			*out = c;
 			return 1;
@@ -546,7 +544,7 @@ int ai_EvaluateLaw0x0d(Ent* e, int unused, int* out)
 	int d;
 	int x;
 
-	v = MAXF(MINF((3.0f - e->mood) * (*(float*) ((char*) e + 0x1c) * (1.0f / 700.0f)), 1.0f), 0.0f);
+	v = MAX(MIN((3.0f - e->mood) * (*(float*) ((char*) e + 0x1c) * (1.0f / 700.0f)), 1.0f), 0.0f);
 	gm_GetLawEntry(0xd, &st);
 	d = st.maximum - st.minimum;
 	x = (d * v + st.minimum);
