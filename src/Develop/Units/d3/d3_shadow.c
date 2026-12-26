@@ -1456,385 +1456,6 @@ char d3_SubmitShadowDecal(int* decal, D3_FLOOR_GOLD* floor)
 	return ok;
 }
 
-#else
-/* ADDRESS: GOLDDETL 0x0044bf10 */
-/* ADDRESS: GOLDTL 0x00456750 */
-void d3_SelectShadowTextureFormat(
-	unsigned int minSize,
-	unsigned int maxSize,
-	int unused2,
-	int unused3,
-	char formatFlag,
-	char tryAdditionalModes,
-	int shadowDepth
-)
-{
-	int r;
-	unsigned int h;
-
-	h = maxSize;
-	if (h >= d3_MaxTextureWidth) {
-		maxSize = d3_MaxTextureWidth;
-	}
-	d3_ShadowMaxTextureSize = maxSize;
-	d3_ShadowTextureSize = minSize;
-	if (minSize >= maxSize) {
-		d3_ShadowTextureSize = maxSize;
-	}
-	d3_ShadowSupermapDepth = shadowDepth;
-	d3_ShadowRenderEnabled = 1;
-	d3_ShadowFormatFlag[0] = formatFlag;
-	d3_ShadowMapEnabled[0] = 1;
-	d3s_AllocCache(unused2, unused3);
-	r = 0;
-	d3_ShadowTextureFormat = r;
-	if (tryAdditionalModes) {
-		r = SET_MODE(0x1c);
-		if (r >= 0) {
-			r = 0x1c;
-			d3_ShadowTextureFormat = r;
-			goto chosen;
-		}
-		r = d3_ShadowTextureFormat;
-		if (r != 0) {
-			goto chosen;
-		}
-		r = SET_MODE(0x19);
-		if (r >= 0) {
-			r = 0x19;
-			d3_ShadowTextureFormat = r;
-			goto chosen;
-		}
-		r = d3_ShadowTextureFormat;
-		if (r != 0) {
-			goto chosen;
-		}
-		r = SET_MODE(0x1a);
-		if (r >= 0) {
-			r = 0x1a;
-			d3_ShadowTextureFormat = r;
-			goto chosen;
-		}
-		r = d3_ShadowTextureFormat;
-		if (r != 0) {
-			goto chosen;
-		}
-		r = SET_MODE(0x1d);
-		if (r >= 0) {
-			r = 0x1d;
-			d3_ShadowTextureFormat = r;
-			goto chosen;
-		}
-		r = d3_ShadowTextureFormat;
-		if (r != 0) {
-			goto chosen;
-		}
-		r = SET_MODE(0x15);
-		if (r >= 0) {
-			r = 0x15;
-			d3_ShadowTextureFormat = r;
-			goto chosen;
-		}
-		r = d3_ShadowTextureFormat;
-		if (r != 0) {
-			goto chosen;
-		}
-		r = SET_MODE(0x1f);
-		if (r >= 0) {
-			r = 0x1f;
-			d3_ShadowTextureFormat = r;
-			goto chosen;
-		}
-		r = d3_ShadowTextureFormat;
-	}
-chosen:
-	d3_ShadowFormatHasAlpha = r != 0;
-	if (r != 0) {
-		goto second;
-	}
-	r = SET_MODE(0x1b);
-	if (r >= 0) {
-		r = 0x1b;
-		goto store;
-	}
-	r = d3_ShadowTextureFormat;
-	if (r != 0) {
-		goto second;
-	}
-	r = SET_MODE(0x17);
-	if (r >= 0) {
-		r = 0x17;
-		goto store;
-	}
-	r = d3_ShadowTextureFormat;
-	if (r != 0) {
-		goto second;
-	}
-	r = SET_MODE(0x18);
-	if (r >= 0) {
-		r = 0x18;
-		goto store;
-	}
-	r = d3_ShadowTextureFormat;
-	if (r != 0) {
-		goto second;
-	}
-	r = SET_MODE(0x1e);
-	if (r >= 0) {
-		r = 0x1e;
-		goto store;
-	}
-	r = d3_ShadowTextureFormat;
-	if (r != 0) {
-		goto second;
-	}
-	r = SET_MODE(0x14);
-	if (r >= 0) {
-		r = 0x14;
-		goto store;
-	}
-	r = d3_ShadowTextureFormat;
-	if (r != 0) {
-		goto second;
-	}
-	r = SET_MODE(0x16);
-	if (r >= 0) {
-		r = 0x16;
-		goto store;
-	}
-	r = d3_ShadowTextureFormat;
-	if (r != 0) {
-		goto second;
-	}
-	r = d3_RenderPixelFormat;
-store:
-	d3_ShadowTextureFormat = r;
-second:
-	r = SET_MODE(r);
-	d3_ShadowFormatSupported = r >= 0;
-	d3_AllocShadowTextures();
-}
-
-/* ADDRESS: GOLDTL 0x00456b10 */
-/* ADDRESS: GOLDDETL 0x0044c2d0 */
-void d3_ReleaseMeshSlotTextures(void* s_ptr)
-{
-	char* s = (char*) s_ptr;
-	int* p;
-
-	if (*(int*) s != 0) {
-		p = *(int**) (s + 0xc);
-		if (p != 0) {
-			p[1] = 0;
-			p[0] = 0;
-			p[3] = 0;
-		}
-		d3_ReleaseTexture(*(int*) s);
-		*(int*) s = 0;
-		*(int**) (s + 0xc) = 0;
-	}
-	if (*(IUnk**) (s + 0x80) != 0) {
-		d3_LastReleaseRefCount = (*(IUnk**) (s + 0x80))->v->Release(*(IUnk**) (s + 0x80));
-		*(IUnk**) (s + 0x80) = 0;
-	}
-	if (*(IUnk**) (s + 0x84) != 0) {
-		d3_LastReleaseRefCount = (*(IUnk**) (s + 0x84))->v->Release(*(IUnk**) (s + 0x84));
-		*(IUnk**) (s + 0x84) = 0;
-	}
-	*(int*) (s + 0x8c) = 0;
-	*(int*) (s + 0x88) = 0;
-}
-
-#endif
-/* ADDRESS: GOLDDETL 0x0044c340 */
-/* ADDRESS: GOLDDE 0x0045ccd0 */
-void d3_CleanupObjectAuxSlots(D3_OBJECT* object)
-{
-	int i;
-	if (object->zusatz_flag && object->zeichendaten != 0) {
-		for (i = 0; i < 4; i++) {
-			if (object->zeichendaten->zusatz[i].unbekannt_000 != 0) {
-				d3_ReleaseMeshSlotTextures((char*) &object->zeichendaten->zusatz[i]);
-				object->zeichendaten->zusatz[i].objekt = 0;
-				object->zeichendaten->zusatz[i].unbekannt_a = 0;
-				object->zeichendaten->zusatz[i].unbekannt_b = 0;
-				object->zeichendaten->zusatz[i].unbekannt_c = 0;
-			}
-		}
-	}
-}
-
-#if !defined(REBREW_GOLD)
-/* ADDRESS: GOLDTL 0x00456c10 */
-/* ADDRESS: GOLDDETL 0x0044c3d0 */
-void d3_ReleaseAllShadowTextures(void)
-{
-	unsigned int i;
-	unsigned int s;
-
-	for (i = 0, s = d3_ShadowTextureSize; s <= d3_ShadowMaxTextureSize && i <= 2; i++, s += s) {
-		if (d3_ShadowRenderToSurfaces[i] != 0) {
-			(*(int*) &d3_LastReleaseRefCount) =
-				((Fn1) ((void**) *d3_ShadowRenderToSurfaces[i])[2])(d3_ShadowRenderToSurfaces[i]);
-			d3_ShadowRenderToSurfaces[i] = 0;
-		}
-	}
-}
-
-/* ADDRESS: GOLDDETL 0x0044c420 */
-void d3_ResetSceneAuxSlots(void)
-{
-	d3_TraverseSceneObjects(d3_ActiveScene, 0, 0xc0, (int) d3_CleanupObjectAuxSlots);
-}
-
-/* ADDRESS: GOLDDETL 0x0044c440 */
-void d3_AllocShadowTextures(void)
-{
-	unsigned int s;
-	unsigned int i;
-
-	s = d3_ShadowTextureSize;
-	if (s > 0 && d3_ShadowMaxTextureSize > 0) {
-		for (i = 0; s <= d3_ShadowMaxTextureSize; s += s) {
-			if (i > 2) {
-				return;
-			}
-			D3DXCreateRenderToSurface(
-				d3_Direct3DDevice8,
-				s,
-				s,
-				d3_ShadowTextureFormat,
-				0,
-				0,
-				&((void**) d3_ShadowRenderToSurfaces)[i]
-			);
-			i++;
-		}
-	}
-	else {
-		i = 0;
-	}
-	for (; i <= 2; i++) {
-		((void**) d3_ShadowRenderToSurfaces)[i] = 0;
-	}
-}
-
-/* ADDRESS: GOLDTL 0x00456cf0 */
-/* ADDRESS: GOLDDETL 0x0044c4b0 */
-void d3s_ReleaseCache(void)
-{
-	int a;
-	void* o;
-
-	for (a = ((int) &d3_ShadowMaxTextureSize + 0x14); a <= ((int) &d3_ShadowMaxTextureSize + 0x1c); a += 4) {
-		o = *(void**) a;
-		if (o != 0) {
-			(*(int*) &d3_LastReleaseRefCount) = (*(D3S_CACHE_VTBL**) o)->Release(o);
-			*(void**) a = 0;
-		}
-	}
-	(*(int*) &d3_ShadowMaxTextureSize) = 0;
-	(*(int*) &d3_ShadowTextureSize) = 0;
-	d3s_FreeCache();
-	if (((int*) d3_InteriorSupermap) != 0) {
-		d3sm_Destroy(((int*) d3_InteriorSupermap));
-		(*(int**) &d3_InteriorSupermap) = 0;
-	}
-}
-
-#else
-/* ADDRESS: GOLD 0x0045cd50 */
-/* ADDRESS: GOLDDE 0x0045cd60 */
-char d3_ClearMatchingAuxSlot(char* this, int id)
-{
-	int i;
-
-	if ((*(unsigned char*) (this + 0x211) & 4) != 0 && *(int*) (this + 0x1ec) != 0) {
-		for (i = 0; i < 0x200; i += 0x80) {
-			if (*(int*) (*(int*) (this + 0x1ec) + i + 0x754) != 0 &&
-				*(int*) (*(int*) (this + 0x1ec) + i + 0x758) == id) {
-				d3_ReleaseMeshSlotTextures((int*) (*(int*) (this + 0x1ec) + i + 0x754));
-				*(int*) (*(int*) (this + 0x1ec) + i + 0x758) = 0;
-				*(int*) (*(int*) (this + 0x1ec) + i + 0x76c) = 0;
-				*(int*) (*(int*) (this + 0x1ec) + i + 0x770) = 0;
-				*(int*) (*(int*) (this + 0x1ec) + i + 0x774) = 0;
-			}
-		}
-	}
-	return 1;
-}
-
-#endif
-
-#if !defined(REBREW_GOLD)
-/* ADDRESS: GOLDTL 0x00456d50 */
-/* ADDRESS: GOLDDETL 0x0044c510 */
-char d3_ClearMatchingAuxSlot(char* this, int id)
-{
-	int i;
-
-	if ((*(unsigned char*) (this + 0x215) & 1) != 0 && *(int*) (this + 0x1ec) != 0) {
-		for (i = 0; i < 0x270; i += 0x9c) {
-			if (*(int*) (*(int*) (this + 0x1ec) + i + 0x1384) != 0 &&
-				*(int*) (*(int*) (this + 0x1ec) + i + 0x138c) == id) {
-				d3_ReleaseMeshSlotTextures((void*) (*(int*) (this + 0x1ec) + i + 0x1384));
-				*(int*) (*(int*) (this + 0x1ec) + i + 0x138c) = 0;
-				*(int*) (*(int*) (this + 0x1ec) + i + 0x13a0) = 0;
-				*(int*) (*(int*) (this + 0x1ec) + i + 0x13a4) = 0;
-				*(int*) (*(int*) (this + 0x1ec) + i + 0x13a8) = 0;
-			}
-		}
-	}
-	return 1;
-}
-
-#endif
-/* ADDRESS: GOLD 0x0045cdf0 */
-/* ADDRESS: GOLDTL 0x00456df0 */
-/* ADDRESS: GOLDDETL 0x0044c5b0 */
-/* ADDRESS: GOLDDE 0x0045ce00 */
-void d3_ClearAuxSlotState(char* object)
-{
-	int i;
-
-	if ((object[OBJECT_AUX_FLAGS_OFF] & OBJECT_AUX_FLAG) != 0 && *(char**) (object + 0x1ec) != 0) {
-		for (i = 0; i < 4; i++) {
-			if (*(int*) (*(char**) (object + 0x1ec) + i * AUX_SLOT_SIZE + AUX_SLOT_OBJECT_OFF) != 0) {
-				*(int*) (*(char**) (object + 0x1ec) + i * AUX_SLOT_SIZE + AUX_SLOT_OBJECT_OFF + AUX_SLOT_STATE_OFF) = 0;
-				*(int*) (*(char**) (object + 0x1ec) + i * AUX_SLOT_SIZE + AUX_SLOT_OBJECT_OFF + AUX_SLOT_STATE_OFF +
-						 4) = 0;
-				*(int*) (*(char**) (object + 0x1ec) + i * AUX_SLOT_SIZE + AUX_SLOT_OBJECT_OFF + AUX_SLOT_STATE_OFF +
-						 8) = 0;
-			}
-		}
-	}
-}
-
-#if !defined(REBREW_GOLD)
-/* ADDRESS: GOLDDETL 0x0044c610 */
-void d3_BuildSceneShadows(void)
-{
-	char* p;
-
-	d3_SetRenderMaterialState(0xff, 0, 0, 0, 1);
-	((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 7, 0);
-	((D3_SET_TEXTURE_FN) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)
-		 ->vtbl->before_texture_stage_state[10])((d3_Direct3DDevice8), 0, 0);
-	if (d3_ShadowRenderEnabled != 0) {
-		for (p = d3_VisibleObjectListHead; p != 0; p = *(char**) (p + 0x1f0)) {
-			d3_ProjectNodeShadows(p);
-		}
-		for (p = d3_CulledObjectListHead; p != 0; p = *(char**) (p + 0x1f0)) {
-			d3_ProjectNodeShadows(p);
-		}
-	}
-	((D3_SET_TRANSFORM_FN) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)
-		 ->vtbl->SetTransform)((d3_Direct3DDevice8), 3, ((char*) d3_ProjectionMatrix));
-}
-
-#endif
-
-#if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0045bcc0 */
 /* ADDRESS: GOLDDE 0x0045bcd0 */
 float d3_GetShadowPlaneHeight(D3_SHADOW_OBJ* o, D3_SHADOW_CTX* ctx)
@@ -1889,220 +1510,7 @@ float d3_GetShadowPlaneHeight(D3_SHADOW_OBJ* o, D3_SHADOW_CTX* ctx)
 done:
 	return res;
 }
-#endif
-/* ADDRESS: GOLDTL 0x00456ef0 */
-/* ADDRESS: GOLDDETL 0x0044c6b0 */
-/* ADDRESS: GOLDDE 0x0045ca60 */
-void d3_ProjectNodeShadows(char* node)
-{
-	D3_SHADOW_PROJ_VEC4 position;
-	D3_SHADOW_PROJ_VEC4 direction;
-	D3_SHADOW_PROJ_VEC4 r;
-	float h;
-	D3_SHADOW_PROJ_VEC4 d;
-	float t;
-	D3_SHADOW_CAMERA* cam;
-	float* base;
-	float* q;
-	char* s;
-	char* ctx;
-	int i;
 
-#if defined(REBREW_GOLD)
-	unsigned int light_index;
-
-	*(unsigned char*) (node + 0x213) &= 0xfd;
-	if (!(*(unsigned char*) (node + 0x212) & 0x80)) {
-		d3_UpdateObjectCameraTransform(node, (*(unsigned char*) (node + 0x210) & 0x80) ? 0 : d3_ActiveCamera, 0);
-	}
-	for (light_index = 0; light_index < *(unsigned int*) &d3_FlaggedObjectCount; light_index++) {
-		ctx = *(char**) (node + 0x1cc);
-		s = ((char**) d3_FlaggedObjects)[light_index];
-		if (ctx == 0) {
-			break;
-		}
-		d3_TransformPoint(s, s + 0x4c, &position);
-		d3_TransformDirection(s, d3_UnitAxisVectors, &direction);
-		h = ((float (*)(char*, char*, char*)) d3_GetShadowPlaneHeight)(node, ctx, s);
-		base = (*(float* (**)(char*, char*, char*) )(*(char**) (ctx + 0x10) + 0x1f4))(
-			node,
-			ctx,
-			*(char**) (node + 0x1ec) + 8
-		);
-		q = base;
-		i = 8;
-		do {
-			if (*(unsigned char*) (s + 0x211) & 0x10) {
-				t = -((q[1] - h) / direction.y);
-				r.x = direction.x * t + q[0];
-				r.y = direction.y * t + q[1];
-				r.z = direction.z * t + q[2];
-			}
-			else {
-				d.x = position.x - q[0];
-				d.y = position.y - q[1];
-				d.z = position.z - q[2];
-				t = -((position.y - h) / d.y);
-				r.x = d.x * t + position.x;
-				r.y = d.y * t + position.y;
-				r.z = d.z * t + position.z;
-			}
-			cam = (D3_SHADOW_CAMERA*) d3_ActiveCamera;
-			d.x = r.x - cam->x;
-			d.y = r.y - cam->y;
-			d.z = r.z - cam->z;
-			q[0] = d.z * cam->m20 + d.y * cam->m10 + d.x * cam->m00 + cam->tx;
-			cam = (D3_SHADOW_CAMERA*) d3_ActiveCamera;
-			q[1] = d.z * cam->m21 + d.y * cam->m11 + d.x * cam->m01 + cam->ty;
-			cam = (D3_SHADOW_CAMERA*) d3_ActiveCamera;
-			q[2] = d.z * cam->m22 + d.y * cam->m12 + d.x * cam->m02 + cam->tz;
-			q += 0x14;
-			i--;
-		} while (i != 0);
-		if (!(d3_TestBoxAgainstFrustum(base, 0, 0) & 0x40)) {
-			*(unsigned char*) (node + 0x213) |= 2;
-			((void (*)(char*, char*, int)) d3_UpdateNodeShadowMap)(node, s, d3_CurrentFloor);
-		}
-	}
-#else
-	*(unsigned char*) (node + 0x216) &= 0x7f;
-	if (!(*(unsigned char*) (node + 0x215) & 1)) {
-		return;
-	}
-	if (*(char**) (node + 0x1ec) == 0) {
-		return;
-	}
-	if (!(*(unsigned char*) (node + 0x216) & 0x20)) {
-		d3_UpdateObjectCameraTransform(node, (*(unsigned char*) (node + 0x214) & 0x20) ? 0 : d3_ActiveCamera, 0);
-	}
-	for (s = d3_ShadowLightListHead; s != 0; s = *(char**) (s + 0x1f0)) {
-		ctx = *(char**) (node + 0x1cc);
-		if (ctx == 0) {
-			break;
-		}
-		d3_TransformPoint(s, s + 0x4c, &position);
-		d3_TransformDirection(s, d3_UnitAxisVectors, &direction);
-		h = ((float (*)(char*, char*, char*)) d3_GetShadowPlaneHeight)(node, ctx, s);
-		base = ((D3_SHADOW_QUERY_API*) *(char**) (ctx + 0x318))->query(node, ctx, *(char**) (node + 0x1ec) + 8);
-		q = base;
-		i = 8;
-		do {
-			if (*(unsigned char*) (s + 0x215) & 4) {
-				t = -((q[1] - h) / direction.y);
-				r.x = direction.x * t + q[0];
-				r.y = direction.y * t + q[1];
-				r.z = direction.z * t + q[2];
-			}
-			else {
-				d.x = position.x - q[0];
-				d.y = position.y - q[1];
-				d.z = position.z - q[2];
-				t = -((position.y - h) / d.y);
-				r.x = d.x * t + position.x;
-				r.y = d.y * t + position.y;
-				r.z = d.z * t + position.z;
-			}
-			cam = (D3_SHADOW_CAMERA*) d3_ActiveCamera;
-			d.x = r.x - cam->x;
-			d.y = r.y - cam->y;
-			d.z = r.z - cam->z;
-			q[0] = d.z * cam->m20 + d.y * cam->m10 + d.x * cam->m00 + cam->tx;
-			cam = (D3_SHADOW_CAMERA*) d3_ActiveCamera;
-			q[1] = d.z * cam->m21 + d.y * cam->m11 + d.x * cam->m01 + cam->ty;
-			cam = (D3_SHADOW_CAMERA*) d3_ActiveCamera;
-			q[2] = d.z * cam->m22 + d.y * cam->m12 + d.x * cam->m02 + cam->tz;
-			q += 0x14;
-			i--;
-		} while (i != 0);
-		if (!(d3_TestBoxAgainstFrustum(base, 0, 0) & 0x40)) {
-			*(unsigned char*) (node + 0x216) |= 0x80;
-			((void (*)(char*, char*, int, float)) d3_UpdateNodeShadowMap)(node, s, d3_CurrentFloor, h);
-		}
-	}
-#endif
-}
-
-#if defined(REBREW_GOLD)
-/* ADDRESS: GOLD 0x0045cc80 */
-/* ADDRESS: GOLDDE 0x0045cc90 */
-void d3_ReleaseMeshSlotTextures(void* holder_ptr)
-{
-	int* holder = (int*) holder_ptr;
-	int* p;
-
-	if (*holder == 0) {
-		return;
-	}
-	p = (int*) holder[2];
-	if (p != 0) {
-		p[1] = 0;
-		p[0] = 0;
-		p[3] = 0;
-	}
-	d3_ReleaseTexture((SCENE_RESOURCE*) *holder);
-	holder[0] = 0;
-	holder[2] = 0;
-}
-
-#else
-/* ADDRESS: GOLDTL 0x00457140 */
-/* ADDRESS: GOLDDETL 0x0044c900 */
-float d3_GetShadowPlaneHeight(D3_SHADOW_H_OBJ* node, D3_SHADOW_H_CTX* ctx)
-{
-	D3_SHADOW_H_OBJ* p;
-	D3_SHADOW_OVERLAY* ov;
-	D3_SHADOW_H_BOX* b;
-	float res;
-	float m;
-	D3_SHADOW_VEC4 pos;
-	char found;
-	int i;
-
-	res = 0.0f;
-	found = 0;
-	d3_TransformPoint(node, &node->x4c, &pos);
-	if (node->parent != 0) {
-		for (p = node->parent; p != 0; p = p->parent) {
-			if ((p->flags & 1) && p->ov != 0) {
-				ov = p->ov;
-				for (i = 0; i < 4; i++) {
-					if (found) {
-						break;
-					}
-					if (ov->ents[i].active != 0 && ov->ents[i].vectorX * ov->ents[i].vectorX +
-														   ov->ents[i].vectorY * ov->ents[i].vectorY +
-														   ov->ents[i].vectorZ * ov->ents[i].vectorZ >
-													   0.0f) {
-						res = ov->ents[i].planeValue;
-						found = 1;
-					}
-				}
-			}
-		}
-		if (found) {
-			goto done;
-		}
-	}
-	if (node->ov != 0) {
-		if (node->flags & 0x10) {
-			return pos.y - ctx->api->base + node->ov->height;
-		}
-		b = ctx->api->query(node, ctx, (char*) node->ov + 8);
-		m = 1e10f;
-		for (i = 0; i < 8; i++) {
-			if (!(b[i].y > (double) m)) {
-				m = b[i].y;
-			}
-		}
-		res = (m + node->ov->height);
-	}
-done:
-	return res;
-}
-
-#endif
-
-#if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0045be00 */
 /* ADDRESS: GOLDDE 0x0045be10 */
 void d3_RenderObjectShadowMap(
@@ -2474,7 +1882,668 @@ end:
 	return 0;
 }
 
+/* Appends the object to the list when it is flagged; returns 0 once four are collected. */
+/* ADDRESS: GOLD 0x0045c9b0 */
+/* ADDRESS: GOLDDE 0x0045c9c0 */
+int d3_CollectFlaggedObjectCallback(char* object)
+{
+	if (object[0x211] & 4) {
+		d3_FlaggedObjects[d3_FlaggedObjectCount] = object;
+		d3_FlaggedObjectCount++;
+	}
+	return (unsigned int) d3_FlaggedObjectCount < 4;
+}
+
+/* GOLD 0x0045c9b0, GOLDDE 0x0045c9c0 */
+/* ADDRESS: GOLD 0x0045c9e0 */
+/* ADDRESS: GOLDDE 0x0045c9f0 */
+void d3_CollectFlaggedObjects(void)
+{
+	int self;
+
+	self = d3_ActiveScene;
+	d3_FlaggedObjectCount = 0;
+	d3_VisitSceneObjects(self, 0, 0x10, (int) d3_CollectFlaggedObjectCallback, 0);
+}
+
+/* ADDRESS: GOLD 0x0045ca10 */
+/* ADDRESS: GOLDDE 0x0045ca20 */
+void d3_UpdateObjectShadowMaps(int obj)
+{
+	unsigned int i;
+
+	if ((*(unsigned char*) (obj + 0x211) & 4) == 0) {
+		return;
+	}
+	i = 0;
+	if (*(unsigned int*) &d3_FlaggedObjectCount > 0) {
+		do {
+			d3_UpdateNodeShadowMap(
+				(D3_SHADOW_MAP_NODE*) obj,
+				(D3_SHADOW_MAP_NODE*) *(int*) (((int) d3_FlaggedObjects) + i * 4),
+				(char*) d3_CurrentFloor
+			);
+			i++;
+		} while (i < *(unsigned int*) &d3_FlaggedObjectCount);
+	}
+}
+
 #else
+/* ADDRESS: GOLDDETL 0x0044bf10 */
+/* ADDRESS: GOLDTL 0x00456750 */
+void d3_SelectShadowTextureFormat(
+	unsigned int minSize,
+	unsigned int maxSize,
+	int unused2,
+	int unused3,
+	char formatFlag,
+	char tryAdditionalModes,
+	int shadowDepth
+)
+{
+	int r;
+	unsigned int h;
+
+	h = maxSize;
+	if (h >= d3_MaxTextureWidth) {
+		maxSize = d3_MaxTextureWidth;
+	}
+	d3_ShadowMaxTextureSize = maxSize;
+	d3_ShadowTextureSize = minSize;
+	if (minSize >= maxSize) {
+		d3_ShadowTextureSize = maxSize;
+	}
+	d3_ShadowSupermapDepth = shadowDepth;
+	d3_ShadowRenderEnabled = 1;
+	d3_ShadowFormatFlag[0] = formatFlag;
+	d3_ShadowMapEnabled[0] = 1;
+	d3s_AllocCache(unused2, unused3);
+	r = 0;
+	d3_ShadowTextureFormat = r;
+	if (tryAdditionalModes) {
+		r = SET_MODE(0x1c);
+		if (r >= 0) {
+			r = 0x1c;
+			d3_ShadowTextureFormat = r;
+			goto chosen;
+		}
+		r = d3_ShadowTextureFormat;
+		if (r != 0) {
+			goto chosen;
+		}
+		r = SET_MODE(0x19);
+		if (r >= 0) {
+			r = 0x19;
+			d3_ShadowTextureFormat = r;
+			goto chosen;
+		}
+		r = d3_ShadowTextureFormat;
+		if (r != 0) {
+			goto chosen;
+		}
+		r = SET_MODE(0x1a);
+		if (r >= 0) {
+			r = 0x1a;
+			d3_ShadowTextureFormat = r;
+			goto chosen;
+		}
+		r = d3_ShadowTextureFormat;
+		if (r != 0) {
+			goto chosen;
+		}
+		r = SET_MODE(0x1d);
+		if (r >= 0) {
+			r = 0x1d;
+			d3_ShadowTextureFormat = r;
+			goto chosen;
+		}
+		r = d3_ShadowTextureFormat;
+		if (r != 0) {
+			goto chosen;
+		}
+		r = SET_MODE(0x15);
+		if (r >= 0) {
+			r = 0x15;
+			d3_ShadowTextureFormat = r;
+			goto chosen;
+		}
+		r = d3_ShadowTextureFormat;
+		if (r != 0) {
+			goto chosen;
+		}
+		r = SET_MODE(0x1f);
+		if (r >= 0) {
+			r = 0x1f;
+			d3_ShadowTextureFormat = r;
+			goto chosen;
+		}
+		r = d3_ShadowTextureFormat;
+	}
+chosen:
+	d3_ShadowFormatHasAlpha = r != 0;
+	if (r != 0) {
+		goto second;
+	}
+	r = SET_MODE(0x1b);
+	if (r >= 0) {
+		r = 0x1b;
+		goto store;
+	}
+	r = d3_ShadowTextureFormat;
+	if (r != 0) {
+		goto second;
+	}
+	r = SET_MODE(0x17);
+	if (r >= 0) {
+		r = 0x17;
+		goto store;
+	}
+	r = d3_ShadowTextureFormat;
+	if (r != 0) {
+		goto second;
+	}
+	r = SET_MODE(0x18);
+	if (r >= 0) {
+		r = 0x18;
+		goto store;
+	}
+	r = d3_ShadowTextureFormat;
+	if (r != 0) {
+		goto second;
+	}
+	r = SET_MODE(0x1e);
+	if (r >= 0) {
+		r = 0x1e;
+		goto store;
+	}
+	r = d3_ShadowTextureFormat;
+	if (r != 0) {
+		goto second;
+	}
+	r = SET_MODE(0x14);
+	if (r >= 0) {
+		r = 0x14;
+		goto store;
+	}
+	r = d3_ShadowTextureFormat;
+	if (r != 0) {
+		goto second;
+	}
+	r = SET_MODE(0x16);
+	if (r >= 0) {
+		r = 0x16;
+		goto store;
+	}
+	r = d3_ShadowTextureFormat;
+	if (r != 0) {
+		goto second;
+	}
+	r = d3_RenderPixelFormat;
+store:
+	d3_ShadowTextureFormat = r;
+second:
+	r = SET_MODE(r);
+	d3_ShadowFormatSupported = r >= 0;
+	d3_AllocShadowTextures();
+}
+
+/* ADDRESS: GOLDTL 0x00456b10 */
+/* ADDRESS: GOLDDETL 0x0044c2d0 */
+void d3_ReleaseMeshSlotTextures(void* s_ptr)
+{
+	char* s = (char*) s_ptr;
+	int* p;
+
+	if (*(int*) s != 0) {
+		p = *(int**) (s + 0xc);
+		if (p != 0) {
+			p[1] = 0;
+			p[0] = 0;
+			p[3] = 0;
+		}
+		d3_ReleaseTexture(*(int*) s);
+		*(int*) s = 0;
+		*(int**) (s + 0xc) = 0;
+	}
+	if (*(IUnk**) (s + 0x80) != 0) {
+		d3_LastReleaseRefCount = (*(IUnk**) (s + 0x80))->v->Release(*(IUnk**) (s + 0x80));
+		*(IUnk**) (s + 0x80) = 0;
+	}
+	if (*(IUnk**) (s + 0x84) != 0) {
+		d3_LastReleaseRefCount = (*(IUnk**) (s + 0x84))->v->Release(*(IUnk**) (s + 0x84));
+		*(IUnk**) (s + 0x84) = 0;
+	}
+	*(int*) (s + 0x8c) = 0;
+	*(int*) (s + 0x88) = 0;
+}
+
+/* ADDRESS: GOLDTL 0x00456b80 */
+/* ADDRESS: GOLDDETL 0x0044c340 */
+void d3_CleanupObjectAuxSlots(D3_OBJECT* object)
+{
+	int i;
+	if (object->zusatz_flag && object->zeichendaten != 0) {
+		for (i = 0; i < 4; i++) {
+			if (object->zeichendaten->zusatz[i].unbekannt_000 != 0) {
+				d3_ReleaseMeshSlotTextures((char*) &object->zeichendaten->zusatz[i]);
+				object->zeichendaten->zusatz[i].objekt = 0;
+				object->zeichendaten->zusatz[i].unbekannt_a = 0;
+				object->zeichendaten->zusatz[i].unbekannt_b = 0;
+				object->zeichendaten->zusatz[i].unbekannt_c = 0;
+			}
+		}
+	}
+}
+
+/* ADDRESS: GOLDTL 0x00456c10 */
+/* ADDRESS: GOLDDETL 0x0044c3d0 */
+void d3_ReleaseAllShadowTextures(void)
+{
+	unsigned int i;
+	unsigned int s;
+
+	for (i = 0, s = d3_ShadowTextureSize; s <= d3_ShadowMaxTextureSize && i <= 2; i++, s += s) {
+		if (d3_ShadowRenderToSurfaces[i] != 0) {
+			(*(int*) &d3_LastReleaseRefCount) =
+				((Fn1) ((void**) *d3_ShadowRenderToSurfaces[i])[2])(d3_ShadowRenderToSurfaces[i]);
+			d3_ShadowRenderToSurfaces[i] = 0;
+		}
+	}
+}
+
+/* ADDRESS: GOLDDETL 0x0044c420 */
+void d3_ResetSceneAuxSlots(void)
+{
+	d3_TraverseSceneObjects(d3_ActiveScene, 0, 0xc0, (int) d3_CleanupObjectAuxSlots);
+}
+
+/* ADDRESS: GOLDDETL 0x0044c440 */
+void d3_AllocShadowTextures(void)
+{
+	unsigned int s;
+	unsigned int i;
+
+	s = d3_ShadowTextureSize;
+	if (s > 0 && d3_ShadowMaxTextureSize > 0) {
+		for (i = 0; s <= d3_ShadowMaxTextureSize; s += s) {
+			if (i > 2) {
+				return;
+			}
+			D3DXCreateRenderToSurface(
+				d3_Direct3DDevice8,
+				s,
+				s,
+				d3_ShadowTextureFormat,
+				0,
+				0,
+				&((void**) d3_ShadowRenderToSurfaces)[i]
+			);
+			i++;
+		}
+	}
+	else {
+		i = 0;
+	}
+	for (; i <= 2; i++) {
+		((void**) d3_ShadowRenderToSurfaces)[i] = 0;
+	}
+}
+
+/* ADDRESS: GOLDTL 0x00456cf0 */
+/* ADDRESS: GOLDDETL 0x0044c4b0 */
+void d3s_ReleaseCache(void)
+{
+	int a;
+	void* o;
+
+	for (a = ((int) &d3_ShadowMaxTextureSize + 0x14); a <= ((int) &d3_ShadowMaxTextureSize + 0x1c); a += 4) {
+		o = *(void**) a;
+		if (o != 0) {
+			(*(int*) &d3_LastReleaseRefCount) = (*(D3S_CACHE_VTBL**) o)->Release(o);
+			*(void**) a = 0;
+		}
+	}
+	(*(int*) &d3_ShadowMaxTextureSize) = 0;
+	(*(int*) &d3_ShadowTextureSize) = 0;
+	d3s_FreeCache();
+	if (((int*) d3_InteriorSupermap) != 0) {
+		d3sm_Destroy((char*) d3_InteriorSupermap);
+		(*(int**) &d3_InteriorSupermap) = 0;
+	}
+}
+
+/* ADDRESS: GOLDTL 0x00456d50 */
+/* ADDRESS: GOLDDETL 0x0044c510 */
+char d3_ClearMatchingAuxSlot(char* this, int id)
+{
+	int i;
+
+	if ((*(unsigned char*) (this + 0x215) & 1) != 0 && *(int*) (this + 0x1ec) != 0) {
+		for (i = 0; i < 0x270; i += 0x9c) {
+			if (*(int*) (*(int*) (this + 0x1ec) + i + 0x1384) != 0 &&
+				*(int*) (*(int*) (this + 0x1ec) + i + 0x138c) == id) {
+				d3_ReleaseMeshSlotTextures((void*) (*(int*) (this + 0x1ec) + i + 0x1384));
+				*(int*) (*(int*) (this + 0x1ec) + i + 0x138c) = 0;
+				*(int*) (*(int*) (this + 0x1ec) + i + 0x13a0) = 0;
+				*(int*) (*(int*) (this + 0x1ec) + i + 0x13a4) = 0;
+				*(int*) (*(int*) (this + 0x1ec) + i + 0x13a8) = 0;
+			}
+		}
+	}
+	return 1;
+}
+
+/* ADDRESS: GOLDTL 0x00456df0 */
+/* ADDRESS: GOLDDETL 0x0044c5b0 */
+void d3_ClearAuxSlotState(char* object)
+{
+	int i;
+
+	if ((object[OBJECT_AUX_FLAGS_OFF] & OBJECT_AUX_FLAG) != 0 && *(char**) (object + 0x1ec) != 0) {
+		for (i = 0; i < 4; i++) {
+			if (*(int*) (*(char**) (object + 0x1ec) + i * AUX_SLOT_SIZE + AUX_SLOT_OBJECT_OFF) != 0) {
+				*(int*) (*(char**) (object + 0x1ec) + i * AUX_SLOT_SIZE + AUX_SLOT_OBJECT_OFF + AUX_SLOT_STATE_OFF) = 0;
+				*(int*) (*(char**) (object + 0x1ec) + i * AUX_SLOT_SIZE + AUX_SLOT_OBJECT_OFF + AUX_SLOT_STATE_OFF +
+						 4) = 0;
+				*(int*) (*(char**) (object + 0x1ec) + i * AUX_SLOT_SIZE + AUX_SLOT_OBJECT_OFF + AUX_SLOT_STATE_OFF +
+						 8) = 0;
+			}
+		}
+	}
+}
+
+/* ADDRESS: GOLDDETL 0x0044c610 */
+void d3_BuildSceneShadows(void)
+{
+	char* p;
+
+	d3_SetRenderMaterialState(0xff, 0, 0, 0, 1);
+	((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 7, 0);
+	((D3_SET_TEXTURE_FN) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)
+		 ->vtbl->before_texture_stage_state[10])((d3_Direct3DDevice8), 0, 0);
+	if (d3_ShadowRenderEnabled != 0) {
+		for (p = d3_VisibleObjectListHead; p != 0; p = *(char**) (p + 0x1f0)) {
+			d3_ProjectNodeShadows(p);
+		}
+		for (p = d3_CulledObjectListHead; p != 0; p = *(char**) (p + 0x1f0)) {
+			d3_ProjectNodeShadows(p);
+		}
+	}
+	((D3_SET_TRANSFORM_FN) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)
+		 ->vtbl->SetTransform)((d3_Direct3DDevice8), 3, ((char*) d3_ProjectionMatrix));
+}
+
+#endif
+
+/* ADDRESS: GOLDTL 0x00456ef0 */
+/* ADDRESS: GOLDDETL 0x0044c6b0 */
+/* ADDRESS: GOLD 0x0045ca50 */
+/* ADDRESS: GOLDDE 0x0045ca60 */
+void d3_ProjectNodeShadows(char* node)
+{
+	D3_SHADOW_PROJ_VEC4 position;
+	D3_SHADOW_PROJ_VEC4 direction;
+	D3_SHADOW_PROJ_VEC4 r;
+	float h;
+	D3_SHADOW_PROJ_VEC4 d;
+	float t;
+	D3_SHADOW_CAMERA* cam;
+	float* base;
+	float* q;
+	char* s;
+	char* ctx;
+	int i;
+
+#if defined(REBREW_GOLD)
+	unsigned int light_index;
+
+	*(unsigned char*) (node + 0x213) &= 0xfd;
+	if (!(*(unsigned char*) (node + 0x212) & 0x80)) {
+		d3_UpdateObjectCameraTransform(node, (*(unsigned char*) (node + 0x210) & 0x80) ? 0 : d3_ActiveCamera, 0);
+	}
+	for (light_index = 0; light_index < *(unsigned int*) &d3_FlaggedObjectCount; light_index++) {
+		ctx = *(char**) (node + 0x1cc);
+		s = ((char**) d3_FlaggedObjects)[light_index];
+		if (ctx == 0) {
+			break;
+		}
+		d3_TransformPoint(s, s + 0x4c, &position);
+		d3_TransformDirection(s, d3_UnitAxisVectors, &direction);
+		h = ((float (*)(char*, char*, char*)) d3_GetShadowPlaneHeight)(node, ctx, s);
+		base = (*(float* (**)(char*, char*, char*) )(*(char**) (ctx + 0x10) + 0x1f4))(
+			node,
+			ctx,
+			*(char**) (node + 0x1ec) + 8
+		);
+		q = base;
+		i = 8;
+		do {
+			if (*(unsigned char*) (s + 0x211) & 0x10) {
+				t = -((q[1] - h) / direction.y);
+				r.x = direction.x * t + q[0];
+				r.y = direction.y * t + q[1];
+				r.z = direction.z * t + q[2];
+			}
+			else {
+				d.x = position.x - q[0];
+				d.y = position.y - q[1];
+				d.z = position.z - q[2];
+				t = -((position.y - h) / d.y);
+				r.x = d.x * t + position.x;
+				r.y = d.y * t + position.y;
+				r.z = d.z * t + position.z;
+			}
+			cam = (D3_SHADOW_CAMERA*) d3_ActiveCamera;
+			d.x = r.x - cam->x;
+			d.y = r.y - cam->y;
+			d.z = r.z - cam->z;
+			q[0] = d.z * cam->m20 + d.y * cam->m10 + d.x * cam->m00 + cam->tx;
+			cam = (D3_SHADOW_CAMERA*) d3_ActiveCamera;
+			q[1] = d.z * cam->m21 + d.y * cam->m11 + d.x * cam->m01 + cam->ty;
+			cam = (D3_SHADOW_CAMERA*) d3_ActiveCamera;
+			q[2] = d.z * cam->m22 + d.y * cam->m12 + d.x * cam->m02 + cam->tz;
+			q += 0x14;
+			i--;
+		} while (i != 0);
+		if (!(d3_TestBoxAgainstFrustum(base, 0, 0) & 0x40)) {
+			*(unsigned char*) (node + 0x213) |= 2;
+			((void (*)(char*, char*, int)) d3_UpdateNodeShadowMap)(node, s, d3_CurrentFloor);
+		}
+	}
+#else
+	*(unsigned char*) (node + 0x216) &= 0x7f;
+	if (!(*(unsigned char*) (node + 0x215) & 1)) {
+		return;
+	}
+	if (*(char**) (node + 0x1ec) == 0) {
+		return;
+	}
+	if (!(*(unsigned char*) (node + 0x216) & 0x20)) {
+		d3_UpdateObjectCameraTransform(node, (*(unsigned char*) (node + 0x214) & 0x20) ? 0 : d3_ActiveCamera, 0);
+	}
+	for (s = d3_ShadowLightListHead; s != 0; s = *(char**) (s + 0x1f0)) {
+		ctx = *(char**) (node + 0x1cc);
+		if (ctx == 0) {
+			break;
+		}
+		d3_TransformPoint(s, s + 0x4c, &position);
+		d3_TransformDirection(s, d3_UnitAxisVectors, &direction);
+		h = ((float (*)(char*, char*, char*)) d3_GetShadowPlaneHeight)(node, ctx, s);
+		base = ((D3_SHADOW_QUERY_API*) *(char**) (ctx + 0x318))->query(node, ctx, *(char**) (node + 0x1ec) + 8);
+		q = base;
+		i = 8;
+		do {
+			if (*(unsigned char*) (s + 0x215) & 4) {
+				t = -((q[1] - h) / direction.y);
+				r.x = direction.x * t + q[0];
+				r.y = direction.y * t + q[1];
+				r.z = direction.z * t + q[2];
+			}
+			else {
+				d.x = position.x - q[0];
+				d.y = position.y - q[1];
+				d.z = position.z - q[2];
+				t = -((position.y - h) / d.y);
+				r.x = d.x * t + position.x;
+				r.y = d.y * t + position.y;
+				r.z = d.z * t + position.z;
+			}
+			cam = (D3_SHADOW_CAMERA*) d3_ActiveCamera;
+			d.x = r.x - cam->x;
+			d.y = r.y - cam->y;
+			d.z = r.z - cam->z;
+			q[0] = d.z * cam->m20 + d.y * cam->m10 + d.x * cam->m00 + cam->tx;
+			cam = (D3_SHADOW_CAMERA*) d3_ActiveCamera;
+			q[1] = d.z * cam->m21 + d.y * cam->m11 + d.x * cam->m01 + cam->ty;
+			cam = (D3_SHADOW_CAMERA*) d3_ActiveCamera;
+			q[2] = d.z * cam->m22 + d.y * cam->m12 + d.x * cam->m02 + cam->tz;
+			q += 0x14;
+			i--;
+		} while (i != 0);
+		if (!(d3_TestBoxAgainstFrustum(base, 0, 0) & 0x40)) {
+			*(unsigned char*) (node + 0x216) |= 0x80;
+			((void (*)(char*, char*, int, float)) d3_UpdateNodeShadowMap)(node, s, d3_CurrentFloor, h);
+		}
+	}
+#endif
+}
+
+#if defined(REBREW_GOLD)
+/* ADDRESS: GOLD 0x0045cc80 */
+/* ADDRESS: GOLDDE 0x0045cc90 */
+void d3_ReleaseMeshSlotTextures(void* holder_ptr)
+{
+	int* holder = (int*) holder_ptr;
+	int* p;
+
+	if (*holder == 0) {
+		return;
+	}
+	p = (int*) holder[2];
+	if (p != 0) {
+		p[1] = 0;
+		p[0] = 0;
+		p[3] = 0;
+	}
+	d3_ReleaseTexture((SCENE_RESOURCE*) *holder);
+	holder[0] = 0;
+	holder[2] = 0;
+}
+
+/* ADDRESS: GOLD 0x0045ccc0 */
+/* ADDRESS: GOLDDE 0x0045ccd0 */
+void d3_CleanupObjectAuxSlots(D3_OBJECT* object)
+{
+	int i;
+	if (object->zusatz_flag && object->zeichendaten != 0) {
+		for (i = 0; i < 4; i++) {
+			if (object->zeichendaten->zusatz[i].unbekannt_000 != 0) {
+				d3_ReleaseMeshSlotTextures((char*) &object->zeichendaten->zusatz[i]);
+				object->zeichendaten->zusatz[i].objekt = 0;
+				object->zeichendaten->zusatz[i].unbekannt_a = 0;
+				object->zeichendaten->zusatz[i].unbekannt_b = 0;
+				object->zeichendaten->zusatz[i].unbekannt_c = 0;
+			}
+		}
+	}
+}
+
+/* ADDRESS: GOLD 0x0045cd50 */
+/* ADDRESS: GOLDDE 0x0045cd60 */
+char d3_ClearMatchingAuxSlot(char* this, int id)
+{
+	int i;
+
+	if ((*(unsigned char*) (this + 0x211) & 4) != 0 && *(int*) (this + 0x1ec) != 0) {
+		for (i = 0; i < 0x200; i += 0x80) {
+			if (*(int*) (*(int*) (this + 0x1ec) + i + 0x754) != 0 &&
+				*(int*) (*(int*) (this + 0x1ec) + i + 0x758) == id) {
+				d3_ReleaseMeshSlotTextures((int*) (*(int*) (this + 0x1ec) + i + 0x754));
+				*(int*) (*(int*) (this + 0x1ec) + i + 0x758) = 0;
+				*(int*) (*(int*) (this + 0x1ec) + i + 0x76c) = 0;
+				*(int*) (*(int*) (this + 0x1ec) + i + 0x770) = 0;
+				*(int*) (*(int*) (this + 0x1ec) + i + 0x774) = 0;
+			}
+		}
+	}
+	return 1;
+}
+
+/* ADDRESS: GOLD 0x0045cdf0 */
+/* ADDRESS: GOLDDE 0x0045ce00 */
+void d3_ClearAuxSlotState(char* object)
+{
+	int i;
+
+	if ((object[OBJECT_AUX_FLAGS_OFF] & OBJECT_AUX_FLAG) != 0 && *(char**) (object + 0x1ec) != 0) {
+		for (i = 0; i < 4; i++) {
+			if (*(int*) (*(char**) (object + 0x1ec) + i * AUX_SLOT_SIZE + AUX_SLOT_OBJECT_OFF) != 0) {
+				*(int*) (*(char**) (object + 0x1ec) + i * AUX_SLOT_SIZE + AUX_SLOT_OBJECT_OFF + AUX_SLOT_STATE_OFF) = 0;
+				*(int*) (*(char**) (object + 0x1ec) + i * AUX_SLOT_SIZE + AUX_SLOT_OBJECT_OFF + AUX_SLOT_STATE_OFF +
+						 4) = 0;
+				*(int*) (*(char**) (object + 0x1ec) + i * AUX_SLOT_SIZE + AUX_SLOT_OBJECT_OFF + AUX_SLOT_STATE_OFF +
+						 8) = 0;
+			}
+		}
+	}
+}
+
+#else
+/* ADDRESS: GOLDTL 0x00457140 */
+/* ADDRESS: GOLDDETL 0x0044c900 */
+float d3_GetShadowPlaneHeight(D3_SHADOW_H_OBJ* node, D3_SHADOW_H_CTX* ctx)
+{
+	D3_SHADOW_H_OBJ* p;
+	D3_SHADOW_OVERLAY* ov;
+	D3_SHADOW_H_BOX* b;
+	float res;
+	float m;
+	D3_SHADOW_VEC4 pos;
+	char found;
+	int i;
+
+	res = 0.0f;
+	found = 0;
+	d3_TransformPoint((char*) node, &node->x4c, &pos);
+	if (node->parent != 0) {
+		for (p = node->parent; p != 0; p = p->parent) {
+			if ((p->flags & 1) && p->ov != 0) {
+				ov = p->ov;
+				for (i = 0; i < 4; i++) {
+					if (found) {
+						break;
+					}
+					if (ov->ents[i].active != 0 && ov->ents[i].vectorX * ov->ents[i].vectorX +
+														   ov->ents[i].vectorY * ov->ents[i].vectorY +
+														   ov->ents[i].vectorZ * ov->ents[i].vectorZ >
+													   0.0f) {
+						res = ov->ents[i].planeValue;
+						found = 1;
+					}
+				}
+			}
+		}
+		if (found) {
+			goto done;
+		}
+	}
+	if (node->ov != 0) {
+		if (node->flags & 0x10) {
+			return pos.y - ctx->api->base + node->ov->height;
+		}
+		b = ctx->api->query(node, ctx, (char*) node->ov + 8);
+		m = 1e10f;
+		for (i = 0; i < 8; i++) {
+			if (!(b[i].y > (double) m)) {
+				m = b[i].y;
+			}
+		}
+		res = (m + node->ov->height);
+	}
+done:
+	return res;
+}
+
 /* ADDRESS: GOLDTL 0x00457290 */
 /* ADDRESS: GOLDDETL 0x0044ca50 */
 char d3_UpdateNodeShadowMap(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other, char* grid, char* target)
@@ -2645,55 +2714,7 @@ char d3_UpdateNodeShadowMap(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other,
 end:
 	return 0;
 }
-#endif
 
-#if defined(REBREW_GOLD)
-/* Appends the object to the list when it is flagged; returns 0 once four are collected. */
-/* ADDRESS: GOLD 0x0045c9b0 */
-/* ADDRESS: GOLDDE 0x0045c9c0 */
-int d3_CollectFlaggedObjectCallback(char* object)
-{
-	if (object[0x211] & 4) {
-		d3_FlaggedObjects[d3_FlaggedObjectCount] = object;
-		d3_FlaggedObjectCount++;
-	}
-	return (unsigned int) d3_FlaggedObjectCount < 4;
-}
-
-/* GOLD 0x0045c9b0, GOLDDE 0x0045c9c0 */
-/* ADDRESS: GOLDDE 0x0045c9f0 */
-void d3_CollectFlaggedObjects(void)
-{
-	int self;
-
-	self = d3_ActiveScene;
-	d3_FlaggedObjectCount = 0;
-	d3_VisitSceneObjects(self, 0, 0x10, (int) d3_CollectFlaggedObjectCallback, 0);
-}
-
-/* ADDRESS: GOLD 0x0045ca10 */
-/* ADDRESS: GOLDDE 0x0045ca20 */
-void d3_UpdateObjectShadowMaps(int obj)
-{
-	unsigned int i;
-
-	if ((*(unsigned char*) (obj + 0x211) & 4) == 0) {
-		return;
-	}
-	i = 0;
-	if (*(unsigned int*) &d3_FlaggedObjectCount > 0) {
-		do {
-			d3_UpdateNodeShadowMap(
-				(D3_SHADOW_MAP_NODE*) obj,
-				(D3_SHADOW_MAP_NODE*) *(int*) (((int) d3_FlaggedObjects) + i * 4),
-				(char*) d3_CurrentFloor
-			);
-			i++;
-		} while (i < *(unsigned int*) &d3_FlaggedObjectCount);
-	}
-}
-
-#else
 /* Patch layout: 0x00 texture, 0x04 diffuse, 0x08 entity, 0x10 base,
  * 0x14 stride, 0x18 step, 0x2c scale, 0x3c offset, 0x4c..0x5c quad corners,
  * 0x60..0x6c cell rectangle, 0x80 vertex buffer, 0x84 index buffer,

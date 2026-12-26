@@ -194567,12 +194567,13 @@ kind = "FUNCTION"
 size = 45
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:23+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetUnitWeaponSpec.c"
+updated_at = "2026-12-26T19:48:43+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 symbol = "_gm_LookupWeaponSpec"
 kind = "FUNCTION"
 name = "gm_LookupWeaponSpec"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetUnitWeaponSpec.c"
 
 ["GOLD.0x004cd9d0".verification]
 source_hash = "70bf00b0860f839c7ada4750f07f927c5dd485c2d419149122a2d43a4269f39b"
@@ -194600,12 +194601,13 @@ measured_at = "2026-12-24T22:14:51+00:00"
 size = 68
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:14+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetUnitWeaponSpec.c"
+updated_at = "2026-12-26T19:48:43+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 symbol = "_gm_GetUnitWeaponSpec"
 kind = "FUNCTION"
 name = "gm_GetUnitWeaponSpec"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetUnitWeaponSpec.c"
 
 ["GOLD.0x004cda00".verification]
 source_hash = "70bf00b0860f839c7ada4750f07f927c5dd485c2d419149122a2d43a4269f39b"
@@ -194633,12 +194635,13 @@ measured_at = "2026-12-24T22:14:51+00:00"
 size = 105
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:14+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetUnitWeaponSpec.c"
+updated_at = "2026-12-26T19:48:43+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 symbol = "_gm_GetEquippedCombatGear"
 kind = "FUNCTION"
 name = "gm_GetEquippedCombatGear"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetUnitWeaponSpec.c"
 
 ["GOLD.0x004cda50".verification]
 source_hash = "70bf00b0860f839c7ada4750f07f927c5dd485c2d419149122a2d43a4269f39b"
@@ -194666,13 +194669,13 @@ measured_at = "2026-12-24T22:14:51+00:00"
 size = 87
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-26T03:31:06+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
+updated_at = "2026-12-26T19:49:26+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 symbol = "_gm_FindEntityActiveItem"
 kind = "FUNCTION"
 name = "gm_FindEntityActiveItem"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/game/gm_FindEntityActiveItem.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLD.0x004cdac0".verification]
 source_hash = "dd2d86e7bcee029ad2577febade1a2369eb6191c2eee8e68fd6311668dfbff86"
@@ -194700,13 +194703,13 @@ measured_at = "2026-12-26T17:04:29+00:00"
 size = 93
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-26T03:31:12+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
+updated_at = "2026-12-26T19:49:26+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 symbol = "_gm_RemoveSpecialTableItems"
 kind = "FUNCTION"
 name = "gm_RemoveSpecialTableItems"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/game/gm_RemoveSpecialTableItems.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLD.0x004cdb20".verification]
 source_hash = "dd2d86e7bcee029ad2577febade1a2369eb6191c2eee8e68fd6311668dfbff86"
@@ -194734,13 +194737,13 @@ measured_at = "2026-12-26T17:04:29+00:00"
 size = 366
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-26T03:31:17+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
+updated_at = "2026-12-26T19:49:26+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "gm_CheckCombatGearWear"
 symbol = "_gm_CheckCombatGearWear"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/game/gm_CheckCombatGearWear.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLD.0x004cdb80".verification]
 source_hash = "dd2d86e7bcee029ad2577febade1a2369eb6191c2eee8e68fd6311668dfbff86"
@@ -194833,13 +194836,13 @@ kind = "FUNCTION"
 size = 303
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-26T03:31:22+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
+updated_at = "2026-12-26T19:49:26+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "gm_CalcCombatStrength"
 symbol = "_gm_CalcCombatStrength"
 kind = "FUNCTION"
 similarity = 88.52459
-moved_from = "src/Develop/DieGildeAddOn/game/gm_CalcCombatStrength.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLD.0x004cdcf0".verification]
 source_hash = "dd2d86e7bcee029ad2577febade1a2369eb6191c2eee8e68fd6311668dfbff86"
@@ -194932,13 +194935,13 @@ kind = "FUNCTION"
 size = 221
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-26T03:31:28+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
+updated_at = "2026-12-26T19:49:26+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 symbol = "_ch_UpdateHeldObjectAttachment"
 kind = "FUNCTION"
 name = "ch_UpdateHeldObjectAttachment"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/game/ch_UpdateHeldObjectAttachment.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLD.0x004cde20".verification]
 source_hash = "dd2d86e7bcee029ad2577febade1a2369eb6191c2eee8e68fd6311668dfbff86"
@@ -194966,13 +194969,13 @@ measured_at = "2026-12-26T17:04:29+00:00"
 size = 125
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-12-26T03:31:34+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
+updated_at = "2026-12-26T19:49:26+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 symbol = "_gm_FindOrCreateEntitySlot"
 kind = "FUNCTION"
 name = "gm_FindOrCreateEntitySlot"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/game/gm_FindOrCreateEntitySlot.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLD.0x004cdf00".verification]
 source_hash = "dd2d86e7bcee029ad2577febade1a2369eb6191c2eee8e68fd6311668dfbff86"
@@ -195012,13 +195015,13 @@ updated_by = "verify"
 size = 89
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-26T03:31:39+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
+updated_at = "2026-12-26T19:49:26+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 symbol = "_gm_FindEntitySlot"
 kind = "FUNCTION"
 name = "gm_FindEntitySlot"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/game/gm_FindEntitySlot.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLD.0x004cdf80".verification]
 source_hash = "dd2d86e7bcee029ad2577febade1a2369eb6191c2eee8e68fd6311668dfbff86"
@@ -253348,12 +253351,13 @@ updated_by = "test"
 size = 144
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_language.c"
+updated_at = "2026-12-26T19:39:37+00:00"
+file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
 symbol = "_main_SetLanguageByName"
 kind = "FUNCTION"
 name = "main_SetLanguageByName"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_language.c"
 
 ["GOLD.0x00519040".verification]
 source_hash = "c8eb45309806d0a3c9795c9372eefd285acd7e356af4c16d31ed3c517a32cf56"
@@ -253381,13 +253385,13 @@ measured_at = "2026-12-26T17:04:31+00:00"
 size = 6
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:56:43+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_language.c"
+updated_at = "2026-12-26T19:39:37+00:00"
+file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
 name = "main_GetLanguage"
 symbol = "_main_GetLanguage"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/game/main_GetLanguageId.c"
+moved_from = "src/Develop/DieGildeAddOn/game/main_language.c"
 
 [["GOLD.0x005190d0".binding_history]]
 action = "retire"
@@ -457373,13 +457377,14 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x004cd9d0"]
 size = 45
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetUnitWeaponSpec.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T19:48:43+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "gm_LookupWeaponSpec"
 kind = "FUNCTION"
 symbol = "_gm_LookupWeaponSpec"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetUnitWeaponSpec.c"
 
 ["GOLDDE.0x004cd9d0".verification]
 source_hash = "70bf00b0860f839c7ada4750f07f927c5dd485c2d419149122a2d43a4269f39b"
@@ -457406,13 +457411,14 @@ measured_at = "2026-12-24T22:16:24+00:00"
 ["GOLDDE.0x004cda00"]
 size = 68
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetUnitWeaponSpec.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T19:48:43+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "gm_GetUnitWeaponSpec"
 kind = "FUNCTION"
 symbol = "_gm_GetUnitWeaponSpec"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetUnitWeaponSpec.c"
 
 ["GOLDDE.0x004cda00".verification]
 source_hash = "70bf00b0860f839c7ada4750f07f927c5dd485c2d419149122a2d43a4269f39b"
@@ -457439,13 +457445,14 @@ measured_at = "2026-12-24T22:16:24+00:00"
 ["GOLDDE.0x004cda50"]
 size = 105
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetUnitWeaponSpec.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T19:48:43+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "gm_GetEquippedCombatGear"
 kind = "FUNCTION"
 symbol = "_gm_GetEquippedCombatGear"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetUnitWeaponSpec.c"
 
 ["GOLDDE.0x004cda50".verification]
 source_hash = "70bf00b0860f839c7ada4750f07f927c5dd485c2d419149122a2d43a4269f39b"
@@ -457473,13 +457480,13 @@ measured_at = "2026-12-24T22:16:24+00:00"
 size = 87
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-26T03:31:06+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
+updated_at = "2026-12-26T19:49:26+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "gm_FindEntityActiveItem"
 kind = "FUNCTION"
 symbol = "_gm_FindEntityActiveItem"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/game/gm_FindEntityActiveItem.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLDDE.0x004cdac0".verification]
 source_hash = "dd2d86e7bcee029ad2577febade1a2369eb6191c2eee8e68fd6311668dfbff86"
@@ -457507,13 +457514,13 @@ measured_at = "2026-12-26T17:05:12+00:00"
 size = 93
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-26T03:31:12+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
+updated_at = "2026-12-26T19:49:26+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "gm_RemoveSpecialTableItems"
 kind = "FUNCTION"
 symbol = "_gm_RemoveSpecialTableItems"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/game/gm_RemoveSpecialTableItems.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLDDE.0x004cdb20".verification]
 source_hash = "dd2d86e7bcee029ad2577febade1a2369eb6191c2eee8e68fd6311668dfbff86"
@@ -457541,13 +457548,13 @@ measured_at = "2026-12-26T17:05:12+00:00"
 size = 366
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-26T03:31:17+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
+updated_at = "2026-12-26T19:49:26+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "gm_CheckCombatGearWear"
 kind = "FUNCTION"
 symbol = "_gm_CheckCombatGearWear"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/game/gm_CheckCombatGearWear.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLDDE.0x004cdb80".verification]
 source_hash = "dd2d86e7bcee029ad2577febade1a2369eb6191c2eee8e68fd6311668dfbff86"
@@ -457575,13 +457582,13 @@ measured_at = "2026-12-26T17:05:12+00:00"
 size = 303
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-26T03:31:22+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
+updated_at = "2026-12-26T19:49:26+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "gm_CalcCombatStrength"
 kind = "FUNCTION"
 symbol = "_gm_CalcCombatStrength"
 similarity = 88.52459
-moved_from = "src/Develop/DieGildeAddOn/game/gm_CalcCombatStrength.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLDDE.0x004cdcf0".verification]
 source_hash = "dd2d86e7bcee029ad2577febade1a2369eb6191c2eee8e68fd6311668dfbff86"
@@ -457609,13 +457616,13 @@ measured_at = "2026-12-26T17:05:12+00:00"
 size = 221
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-26T03:31:28+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
+updated_at = "2026-12-26T19:49:26+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "ch_UpdateHeldObjectAttachment"
 kind = "FUNCTION"
 symbol = "_ch_UpdateHeldObjectAttachment"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/game/ch_UpdateHeldObjectAttachment.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLDDE.0x004cde20".verification]
 source_hash = "dd2d86e7bcee029ad2577febade1a2369eb6191c2eee8e68fd6311668dfbff86"
@@ -457643,13 +457650,13 @@ measured_at = "2026-12-26T17:05:12+00:00"
 size = 125
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-12-26T03:31:34+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
+updated_at = "2026-12-26T19:49:26+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "gm_FindOrCreateEntitySlot"
 kind = "FUNCTION"
 symbol = "_gm_FindOrCreateEntitySlot"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/game/gm_FindOrCreateEntitySlot.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLDDE.0x004cdf00".verification]
 source_hash = "dd2d86e7bcee029ad2577febade1a2369eb6191c2eee8e68fd6311668dfbff86"
@@ -457677,13 +457684,13 @@ measured_at = "2026-12-26T17:05:12+00:00"
 size = 89
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-26T03:31:39+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
+updated_at = "2026-12-26T19:49:26+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "gm_FindEntitySlot"
 kind = "FUNCTION"
 symbol = "_gm_FindEntitySlot"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/game/gm_FindEntitySlot.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLDDE.0x004cdf80".verification]
 source_hash = "dd2d86e7bcee029ad2577febade1a2369eb6191c2eee8e68fd6311668dfbff86"
@@ -486602,13 +486609,14 @@ updated_by = "test"
 ["GOLDDE.0x00519010"]
 size = 144
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_language.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T19:39:37+00:00"
+file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
 name = "main_SetLanguageByName"
 kind = "FUNCTION"
 symbol = "_main_SetLanguageByName"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_language.c"
 
 ["GOLDDE.0x00519010".verification]
 source_hash = "c8eb45309806d0a3c9795c9372eefd285acd7e356af4c16d31ed3c517a32cf56"
@@ -486636,13 +486644,13 @@ measured_at = "2026-12-26T17:05:13+00:00"
 size = 6
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:56:48+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_language.c"
+updated_at = "2026-12-26T19:39:37+00:00"
+file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
 name = "main_GetLanguage"
 kind = "FUNCTION"
 symbol = "_main_GetLanguage"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/game/main_GetLanguageId.c"
+moved_from = "src/Develop/DieGildeAddOn/game/main_language.c"
 
 ["GOLDDE.0x005190a0".verification]
 source_hash = "c8eb45309806d0a3c9795c9372eefd285acd7e356af4c16d31ed3c517a32cf56"
@@ -623909,13 +623917,14 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x004bbd30"]
 size = 45
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetUnitWeaponSpec.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T19:48:43+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "gm_LookupWeaponSpec"
 kind = "FUNCTION"
 symbol = "_gm_LookupWeaponSpec"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetUnitWeaponSpec.c"
 
 ["GOLDDETL.0x004bbd30".verification]
 source_hash = "70bf00b0860f839c7ada4750f07f927c5dd485c2d419149122a2d43a4269f39b"
@@ -623942,13 +623951,14 @@ measured_at = "2026-12-24T22:16:41+00:00"
 ["GOLDDETL.0x004bbd60"]
 size = 68
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetUnitWeaponSpec.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T19:48:43+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "gm_GetUnitWeaponSpec"
 kind = "FUNCTION"
 symbol = "_gm_GetUnitWeaponSpec"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetUnitWeaponSpec.c"
 
 ["GOLDDETL.0x004bbd60".verification]
 source_hash = "70bf00b0860f839c7ada4750f07f927c5dd485c2d419149122a2d43a4269f39b"
@@ -623975,13 +623985,14 @@ measured_at = "2026-12-24T22:16:41+00:00"
 ["GOLDDETL.0x004bbdb0"]
 size = 105
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetUnitWeaponSpec.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T19:48:43+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "gm_GetEquippedCombatGear"
 kind = "FUNCTION"
 symbol = "_gm_GetEquippedCombatGear"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetUnitWeaponSpec.c"
 
 ["GOLDDETL.0x004bbdb0".verification]
 source_hash = "70bf00b0860f839c7ada4750f07f927c5dd485c2d419149122a2d43a4269f39b"
@@ -624009,13 +624020,13 @@ measured_at = "2026-12-24T22:16:41+00:00"
 size = 87
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-26T03:31:06+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
+updated_at = "2026-12-26T19:49:26+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "gm_FindEntityActiveItem"
 kind = "FUNCTION"
 symbol = "_gm_FindEntityActiveItem"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/game/gm_FindEntityActiveItem.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLDDETL.0x004bbe20".verification]
 source_hash = "dd2d86e7bcee029ad2577febade1a2369eb6191c2eee8e68fd6311668dfbff86"
@@ -624043,13 +624054,13 @@ measured_at = "2026-12-26T17:05:52+00:00"
 size = 93
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-26T03:31:12+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
+updated_at = "2026-12-26T19:49:26+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "gm_RemoveSpecialTableItems"
 kind = "FUNCTION"
 symbol = "_gm_RemoveSpecialTableItems"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/game/gm_RemoveSpecialTableItems.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLDDETL.0x004bbe80".verification]
 source_hash = "dd2d86e7bcee029ad2577febade1a2369eb6191c2eee8e68fd6311668dfbff86"
@@ -624077,13 +624088,13 @@ measured_at = "2026-12-26T17:05:52+00:00"
 size = 366
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-26T03:31:17+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
+updated_at = "2026-12-26T19:49:26+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "gm_CheckCombatGearWear"
 kind = "FUNCTION"
 symbol = "_gm_CheckCombatGearWear"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/game/gm_CheckCombatGearWear.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLDDETL.0x004bbee0".verification]
 source_hash = "dd2d86e7bcee029ad2577febade1a2369eb6191c2eee8e68fd6311668dfbff86"
@@ -624111,13 +624122,13 @@ measured_at = "2026-12-26T17:05:52+00:00"
 size = 303
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-26T03:31:22+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
+updated_at = "2026-12-26T19:49:26+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "gm_CalcCombatStrength"
 kind = "FUNCTION"
 symbol = "_gm_CalcCombatStrength"
 similarity = 88.043478
-moved_from = "src/Develop/DieGildeAddOn/game/gm_CalcCombatStrength.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLDDETL.0x004bc050".verification]
 source_hash = "dd2d86e7bcee029ad2577febade1a2369eb6191c2eee8e68fd6311668dfbff86"
@@ -624145,13 +624156,13 @@ measured_at = "2026-12-26T17:05:52+00:00"
 size = 221
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-26T03:31:28+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
+updated_at = "2026-12-26T19:49:26+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "ch_UpdateHeldObjectAttachment"
 kind = "FUNCTION"
 symbol = "_ch_UpdateHeldObjectAttachment"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/game/ch_UpdateHeldObjectAttachment.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLDDETL.0x004bc180".verification]
 source_hash = "dd2d86e7bcee029ad2577febade1a2369eb6191c2eee8e68fd6311668dfbff86"
@@ -624179,13 +624190,13 @@ measured_at = "2026-12-26T17:05:52+00:00"
 size = 125
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-12-26T03:31:34+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
+updated_at = "2026-12-26T19:49:26+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "gm_FindOrCreateEntitySlot"
 kind = "FUNCTION"
 symbol = "_gm_FindOrCreateEntitySlot"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/game/gm_FindOrCreateEntitySlot.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLDDETL.0x004bc260".verification]
 source_hash = "dd2d86e7bcee029ad2577febade1a2369eb6191c2eee8e68fd6311668dfbff86"
@@ -624213,13 +624224,13 @@ measured_at = "2026-12-26T17:05:52+00:00"
 size = 89
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-26T03:31:39+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
+updated_at = "2026-12-26T19:49:26+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "gm_FindEntitySlot"
 kind = "FUNCTION"
 symbol = "_gm_FindEntitySlot"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/game/gm_FindEntitySlot.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLDDETL.0x004bc2e0".verification]
 source_hash = "dd2d86e7bcee029ad2577febade1a2369eb6191c2eee8e68fd6311668dfbff86"
@@ -654362,13 +654373,14 @@ measured_at = "2026-12-26T17:05:53+00:00"
 ["GOLDDETL.0x005072b0"]
 size = 144
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:59+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_language.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T19:39:37+00:00"
+file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
 name = "main_SetLanguageByName"
 kind = "FUNCTION"
 symbol = "_main_SetLanguageByName"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_language.c"
 
 ["GOLDDETL.0x005072b0".verification]
 source_hash = "c8eb45309806d0a3c9795c9372eefd285acd7e356af4c16d31ed3c517a32cf56"
@@ -654395,13 +654407,14 @@ measured_at = "2026-12-26T17:05:53+00:00"
 ["GOLDDETL.0x00507340"]
 size = 6
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T20:08:40+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_language.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T19:39:37+00:00"
+file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
 name = "main_GetLanguage"
 kind = "FUNCTION"
 symbol = "_main_GetLanguage"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_language.c"
 
 ["GOLDDETL.0x00507340".verification]
 source_hash = "c8eb45309806d0a3c9795c9372eefd285acd7e356af4c16d31ed3c517a32cf56"
@@ -867787,12 +867800,13 @@ updated_by = "verify"
 ["GOLDTL.0x004ce590"]
 size = 45
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetUnitWeaponSpec.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T19:48:43+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 symbol = "_gm_LookupWeaponSpec"
 kind = "FUNCTION"
 name = "gm_LookupWeaponSpec"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetUnitWeaponSpec.c"
 
 ["GOLDTL.0x004ce590".verification]
 source_hash = "70bf00b0860f839c7ada4750f07f927c5dd485c2d419149122a2d43a4269f39b"
@@ -867821,12 +867835,13 @@ updated_by = "verify"
 ["GOLDTL.0x004ce5c0"]
 size = 68
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetUnitWeaponSpec.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T19:48:43+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 symbol = "_gm_GetUnitWeaponSpec"
 kind = "FUNCTION"
 name = "gm_GetUnitWeaponSpec"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetUnitWeaponSpec.c"
 
 ["GOLDTL.0x004ce5c0".verification]
 source_hash = "70bf00b0860f839c7ada4750f07f927c5dd485c2d419149122a2d43a4269f39b"
@@ -867855,12 +867870,13 @@ updated_by = "verify"
 ["GOLDTL.0x004ce610"]
 size = 105
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetUnitWeaponSpec.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T19:48:43+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 symbol = "_gm_GetEquippedCombatGear"
 kind = "FUNCTION"
 name = "gm_GetEquippedCombatGear"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetUnitWeaponSpec.c"
 
 ["GOLDTL.0x004ce610".verification]
 source_hash = "70bf00b0860f839c7ada4750f07f927c5dd485c2d419149122a2d43a4269f39b"
@@ -867889,13 +867905,13 @@ updated_by = "verify"
 ["GOLDTL.0x004ce680"]
 size = 87
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T19:49:26+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 symbol = "_gm_FindEntityActiveItem"
 kind = "FUNCTION"
 name = "gm_FindEntityActiveItem"
-moved_from = "src/Develop/DieGildeAddOn/game/gm_FindEntityActiveItem.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLDTL.0x004ce680".verification]
 source_hash = "dd2d86e7bcee029ad2577febade1a2369eb6191c2eee8e68fd6311668dfbff86"
@@ -867924,13 +867940,13 @@ updated_by = "verify"
 ["GOLDTL.0x004ce6e0"]
 size = 93
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T19:49:26+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 symbol = "_gm_RemoveSpecialTableItems"
 kind = "FUNCTION"
 name = "gm_RemoveSpecialTableItems"
-moved_from = "src/Develop/DieGildeAddOn/game/gm_RemoveSpecialTableItems.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLDTL.0x004ce6e0".verification]
 source_hash = "dd2d86e7bcee029ad2577febade1a2369eb6191c2eee8e68fd6311668dfbff86"
@@ -867959,13 +867975,13 @@ updated_by = "verify"
 ["GOLDTL.0x004ce740"]
 size = 366
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T19:49:26+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 symbol = "_gm_CheckCombatGearWear"
 kind = "FUNCTION"
 name = "gm_CheckCombatGearWear"
-moved_from = "src/Develop/DieGildeAddOn/game/gm_CheckCombatGearWear.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLDTL.0x004ce740".verification]
 source_hash = "dd2d86e7bcee029ad2577febade1a2369eb6191c2eee8e68fd6311668dfbff86"
@@ -867994,13 +868010,13 @@ updated_by = "verify"
 ["GOLDTL.0x004ce8b0"]
 size = 303
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T19:49:26+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 symbol = "_gm_CalcCombatStrength"
 kind = "FUNCTION"
 name = "gm_CalcCombatStrength"
-moved_from = "src/Develop/DieGildeAddOn/game/gm_CalcCombatStrength.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLDTL.0x004ce8b0".verification]
 source_hash = "dd2d86e7bcee029ad2577febade1a2369eb6191c2eee8e68fd6311668dfbff86"
@@ -868041,13 +868057,13 @@ updated_by = "verify"
 ["GOLDTL.0x004ce9e0"]
 size = 221
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T19:49:26+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 symbol = "_ch_UpdateHeldObjectAttachment"
 kind = "FUNCTION"
 name = "ch_UpdateHeldObjectAttachment"
-moved_from = "src/Develop/DieGildeAddOn/game/ch_UpdateHeldObjectAttachment.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLDTL.0x004ce9e0".verification]
 source_hash = "dd2d86e7bcee029ad2577febade1a2369eb6191c2eee8e68fd6311668dfbff86"
@@ -868077,13 +868093,13 @@ updated_by = "verify"
 size = 125
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-12-26T03:31:34+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
+updated_at = "2026-12-26T19:49:26+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 symbol = "_gm_FindOrCreateEntitySlot"
 kind = "FUNCTION"
 name = "gm_FindOrCreateEntitySlot"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/game/gm_FindOrCreateEntitySlot.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLDTL.0x004ceac0".verification]
 source_hash = "dd2d86e7bcee029ad2577febade1a2369eb6191c2eee8e68fd6311668dfbff86"
@@ -868110,13 +868126,13 @@ measured_at = "2026-12-26T15:26:06+00:00"
 ["GOLDTL.0x004ceb40"]
 size = 89
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T19:49:26+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 symbol = "_gm_FindEntitySlot"
 kind = "FUNCTION"
 name = "gm_FindEntitySlot"
-moved_from = "src/Develop/DieGildeAddOn/game/gm_FindEntitySlot.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLDTL.0x004ceb40".verification]
 source_hash = "dd2d86e7bcee029ad2577febade1a2369eb6191c2eee8e68fd6311668dfbff86"
@@ -909606,12 +909622,13 @@ updated_by = "verify"
 ["GOLDTL.0x0051dfe0"]
 size = 144
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_language.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T19:39:37+00:00"
+file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
 symbol = "_main_SetLanguageByName"
 kind = "FUNCTION"
 name = "main_SetLanguageByName"
+moved_from = "src/Develop/DieGildeAddOn/game/main_language.c"
 
 ["GOLDTL.0x0051dfe0".verification]
 source_hash = "c8eb45309806d0a3c9795c9372eefd285acd7e356af4c16d31ed3c517a32cf56"
@@ -909640,12 +909657,13 @@ updated_by = "verify"
 ["GOLDTL.0x0051e070"]
 size = 6
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_language.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T19:39:37+00:00"
+file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
 symbol = "_main_GetLanguage"
 name = "main_GetLanguage"
 kind = "FUNCTION"
+moved_from = "src/Develop/DieGildeAddOn/game/main_language.c"
 
 ["GOLDTL.0x0051e070".verification]
 source_hash = "c8eb45309806d0a3c9795c9372eefd285acd7e356af4c16d31ed3c517a32cf56"
@@ -1141481,12 +1141499,12 @@ size = 45
 status = "EXACT"
 ghidra = "find_by_id"
 updated_by = "rehome"
-updated_at = "2026-12-24T20:18:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetUnitWeaponSpec.c"
+updated_at = "2026-12-26T19:48:43+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 symbol = "_gm_LookupWeaponSpec"
 kind = "FUNCTION"
 name = "gm_LookupWeaponSpec"
-moved_from = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetUnitWeaponSpec.c"
 
 ["SERVER.0x1000c670".verification]
 source_hash = "70bf00b0860f839c7ada4750f07f927c5dd485c2d419149122a2d43a4269f39b"
@@ -1142645,12 +1142663,12 @@ updated_by = "verify"
 size = 102
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-12-24T20:18:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetUnitWeaponSpec.c"
+updated_at = "2026-12-26T19:48:43+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 symbol = "_gm_GetEquippedCombatGear"
 kind = "FUNCTION"
 name = "gm_GetEquippedCombatGear"
-moved_from = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetUnitWeaponSpec.c"
 
 ["SERVER.0x1000c6a0".verification]
 source_hash = "70bf00b0860f839c7ada4750f07f927c5dd485c2d419149122a2d43a4269f39b"
@@ -1378368,13 +1378386,13 @@ updated_by = "verify"
 ["SERVERDE.0x1000b930"]
 size = 45
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T17:03:52+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetUnitWeaponSpec.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T19:48:43+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "gm_LookupWeaponSpec"
 kind = "FUNCTION"
 symbol = "_gm_LookupWeaponSpec"
-moved_from = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetUnitWeaponSpec.c"
 
 ["SERVERDE.0x1000b930".verification]
 source_hash = "70bf00b0860f839c7ada4750f07f927c5dd485c2d419149122a2d43a4269f39b"
@@ -1378439,13 +1378457,13 @@ updated_by = "verify"
 ["SERVERDE.0x1000b960"]
 size = 105
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T17:03:52+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetUnitWeaponSpec.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T19:48:43+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 symbol = "_gm_GetEquippedCombatGear"
 name = "gm_GetEquippedCombatGear"
 kind = "FUNCTION"
-moved_from = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetUnitWeaponSpec.c"
 
 ["SERVERDE.0x1000b960".verification]
 source_hash = "70bf00b0860f839c7ada4750f07f927c5dd485c2d419149122a2d43a4269f39b"
@@ -1408431,15 +1408449,16 @@ updated_by = "rehome"
 updated_at = "2026-12-25T00:51:40+00:00"
 
 ["GOLDTL.0x00525e80"]
-file = "src/Develop/DieGildeAddOn/game/main_ReturnFromDebugBreak.c"
+file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
 name = "main_ReturnFromDebugBreak"
 kind = "FUNCTION"
 symbol = "_main_ReturnFromDebugBreak"
 size = 2
-updated_by = "test"
-updated_at = "2026-12-26T14:22:09+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-26T19:40:04+00:00"
 status = "EXACT"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_ReturnFromDebugBreak.c"
 
 ["GOLDTL.0x00525e80".verification]
 source_hash = "1a87f056e6c64716e9fab95e79c080b11d5e6551f19c805990e4a7c1d0a0654e"

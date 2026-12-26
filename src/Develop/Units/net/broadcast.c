@@ -65,6 +65,8 @@ int nt_BroadcastSocket = -1;
 #if !defined(REBREW_SERVER)
 struct NT_SOCKADDR_IN nt_BroadcastAddr;
 struct NT_SOCKADDR_IN nt_BroadcastBindAddr;
+#elif defined(REBREW_SERVERDE)
+struct sockaddr_in nt_BroadcastAddr;
 #endif
 
 #if !defined(REBREW_SERVER)
@@ -163,7 +165,11 @@ void nt_CloseBroadcastSocket(void)
 		nt_BroadcastSocket = -1;
 	}
 }
+#endif
 
+#if !defined(REBREW_SERVER) || defined(REBREW_SERVERDE)
+/* ADDRESS: GOLD 0x00401e70 */
+/* ADDRESS: GOLDTL 0x00402340 */
 /* ADDRESS: GOLDDETL 0x00401cb0 */
 /* ADDRESS: GOLDDE 0x00401e70 */
 void nt_SendBroadcast(int packetBuffer, int packetLength)
@@ -186,7 +192,9 @@ void nt_SendBroadcast(int packetBuffer, int packetLength)
 #endif
 	}
 }
+#endif
 
+#if !defined(REBREW_SERVER)
 /* Listens on the UDP port for server announcements until the timeout
  * expires or max hosts are listed; returns the host count. */
 /* ADDRESS: GOLDDETL 0x00401ce0 */
@@ -309,39 +317,6 @@ int nt_ListenForServerAnnouncements(unsigned short port, unsigned long timeout, 
 	closesocket(socketHandle);
 	WSACleanup();
 	return hostCount;
-}
-
-#endif
-
-#if defined(REBREW_SERVERDE)
-#include "Develop/Units/net/net.h"
-#include "nt_sockaddr_in.h"
-
-#if defined(REBREW_SERVERDE)
-struct sockaddr_in nt_BroadcastAddr;
-#else
-__declspec(dllimport) int __stdcall sendto(int, int, int, int, int, int);
-#endif
-
-void nt_SendBroadcast(int packetBuffer, int packetLength)
-{
-	int socketHandle;
-
-	socketHandle = nt_BroadcastSocket;
-	if (socketHandle != -1) {
-#if defined(REBREW_SERVERDE)
-		sendto(
-			socketHandle,
-			(const char*) packetBuffer,
-			packetLength,
-			0,
-			(struct sockaddr*) &nt_BroadcastAddr,
-			sizeof(nt_BroadcastAddr)
-		);
-#else
-		sendto(socketHandle, packetBuffer, packetLength, 0, (int) &nt_BroadcastAddr, 0x10);
-#endif
-	}
 }
 
 #endif

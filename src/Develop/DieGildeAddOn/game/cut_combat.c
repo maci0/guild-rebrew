@@ -1,5 +1,13 @@
-/* Consolidated cut_combat translation unit (GOLDTL 0x004ceba0..0x004d9f20, 104 functions). */
+/* Consolidated cut_combat translation unit (GOLDTL 0x004ce590..0x004d9f20, 114 functions). */
 
+/* clang-format off */
+#include "Develop/DieGildeAddOn/command/command.h"
+/* clang-format on */
+
+void* gm_QueryEntities(int, int, ...);
+void* gm_NextEntityQueryMatch(void);
+
+#if !defined(REBREW_SERVER)
 /* clang-format off */
 #include <math.h>
 #include <stdio.h>
@@ -7,7 +15,6 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
-#include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/ch_action_record.h"
@@ -224,6 +231,25 @@ typedef struct {
 /* SIZE 0x2c */
 
 typedef struct {
+	char pad0[0x94];
+	ent2c slots[16];
+} rec35c;
+/* SIZE 0x3d4 */
+
+typedef struct {
+	int id;
+	char pad[0x28];
+} Slot2c;
+/* SIZE 0x2c */
+
+typedef struct {
+	char head[0x94];
+	Slot2c slots[16];
+	char tail[8];
+} Player35c;
+/* SIZE 0x35c */
+
+typedef struct {
 	int a;
 	int b;
 	int c;
@@ -317,8 +343,6 @@ extern D3_MINE_SLOT g_935a00[32];
 extern int d2_EntityStatusPopupWinIds[0x20];
 extern char gm_SmallEntityTable[];
 extern Timer14 d3_ActionTimers[16];
-extern int d2_CombatCommandFormId;
-extern int cut_CombatActive;
 extern volatile int gm_GameTicks;
 extern int d2_CameraPanModeX;
 extern int d2_CameraPanModeY;
@@ -342,8 +366,6 @@ extern float d3_UnitAxisVectors[3];
 extern char* d3_CombatFlagObjects[];
 extern char* d2_CurrentWindow;
 extern char g_9b4908[];
-extern int d2_CombatTurnTimerGaugeId;
-extern int d2_CombatSpecialActionBtnId;
 extern char d2_CombatUnitCardFormId[];
 extern int d2_SharedTempX;
 extern int d2_SharedTempY;
@@ -355,13 +377,11 @@ extern int gm_TaskProgressCounter;
 
 void d3_TransformPoint(char*, char*, float*);
 void d3_GridPointToWorld(char*, int, int, float*);
-float gm_CalcCombatStrength(char*);
 #if !defined(REBREW_GOLD)
 void d3_VisitSceneObjects(char* scene, int node, int flags, void* callback, void* context);
 #endif
 char* d3_CreateSceneModelObject(int parent, float* pos, float* dir, char* name);
 int d3_CreateObjectAnimation(char* obj, Flags4cf450 fl, int n, Ent4cf450* ents);
-WEAPON_SPEC* gm_LookupWeaponSpec(int lookup_key);
 int* sb_PlayVoice(char* bank, const char* name, int loop, int pan, int vol, int a, int b);
 int d3_CreateSmokeEmitter(
 	int attached_scene_object,
@@ -404,9 +424,9 @@ int d3_CreateExplosionEmitter(
 );
 unsigned int cut_RandMod(unsigned int n);
 int ch_QueuePlayAnimation(char* e, const char* name, int param);
-char* gm_GetEquippedCombatGear(char*);
 char* ch_CreateQueuedAction(char*, int (*)(void), int, int, int);
 void io_FormatTextBuffer(void*, int, ...);
+void he_PostEntityMessage(int, int, char*, int, int, int);
 void d3_ApplyWorldTransformToObject(char*, char*, char*);
 void d3_SetObjectVisible(char*, int);
 void d2_ShowStatusBanner(char*);
@@ -416,7 +436,6 @@ int evt_FindScriptById(int);
 void evt_RequestScriptExit(int);
 void d2_CloseWindow(int);
 char d3_GetObjectScreenRect(void*, int*);
-CUT_ENTITY_SLOT* gm_FindOrCreateEntitySlot(int, char*);
 int d2_CreateWindow(int, int, int, int, int);
 #if defined(REBREW_GOLD)
 int d2_AddElementToWindow(short x, short y, int image, int window);
@@ -428,7 +447,6 @@ void d2_SetLabelText(int i, const char* s);
 int d2_DrawSpriteFromSet(int, int, int, int, int);
 void d2_SetSlotVisibility(int slot, int flag);
 float gm_GetEntityHealthRatio(char* ent);
-int* gm_GetUnitWeaponSpec(char* obj);
 long _ftol(double);
 #endif
 int gm_GetScaledEntitySkill(char*, int);
@@ -436,7 +454,6 @@ int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue,
 void d2_PositionControl(int x, int y, int slot);
 int d2_LoadForm(int, int, char*);
 void d3_ChangeObjectTransparency(char*, char*, V43a3f0);
-char* gm_FindEntitySlot(char*);
 void d3_SetObjectEulerRotation(char*, int, float, int);
 void d2_SetClipRect(int, int, int, int);
 char d3sm_RaycastScreenPoint(int, int, int, int*, int*);
@@ -444,7 +461,6 @@ void d2_AddDisplayCounter(int key, int amt);
 void d2_DestroyElement(int id);
 int d2_CreateElement(int x, int y, int resourceId);
 void d2_SetElementScale(int id, int scale);
-char* gm_FindEntityActiveItem(char* entity);
 int cm_SendUpdateCutsceneEntitySlot(int slotId, void* payload);
 int* d3snd_QueueSound(int, int, char*, int, int);
 int d3snd_PlaySoundEffect(int, int, int, int);
@@ -463,9 +479,7 @@ int d3_AcquireModel(char*, char*);
 void cm_StepCommandQueue(void);
 void d3_TraverseSceneObjects(int, int, int, int);
 void gm_ShuffleBytes(unsigned char, unsigned char*);
-int gm_QueryEntities(int, int, ...);
 OBJECT_INSTANCE* gm_FindRecordById(int);
-int gm_NextEntityQueryMatch(void);
 int d3_LoadObjectFile(char* path, void* stream, char* parent);
 void d3_SetNodePosition(int, void*);
 void d3sm_Rebuild(int, int);
@@ -484,7 +498,7 @@ float gm_GetSeasonPrice(int id, unsigned char a);
 double gm_RandomFloat01(void);
 void d3_UpdateCameraAtScreenEdges(void);
 int d3sm_GetObjectSuperMap(char* obj);
-void cm_AppendPacketFieldValue(int a, int b, int c, int* d);
+void cm_AppendPacketFieldValue(int a, int b, int c, void* d);
 void ch_SetVisible(int obj, int visible);
 char* ch_CreateAction(char*, int, ...);
 int cm_GetCommandStatus(int);
@@ -514,6 +528,84 @@ void d2_InitCombatHud(void);
 void d2_UpdateCombatFrame(char* rec);
 void gm_UpdateTaskProgress(char* kontext);
 void cut_RunTacticalCombat(int arg);
+
+/* 10 combat weapon records (0x5c bytes each, total 920 bytes). */
+unsigned char ahm_CombatActionRecords[920] =
+	/* Entity 340 */
+	"\x54\x01\x00\x00\x78\x05\x14\x00\x01\x04\x01\x00\x00\x00\xa0\x42\x02"
+	"kampf/stich\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"
+	"\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"
+	"\x00\x00\x00\x00\x00\x00\x00"
+	"\x63\x11\x00\x00\x00\x00\x00\x00"
+
+	/* Entity 342 */
+	"\x56\x01\x00\x00\x5f\x0a\x0f\x00\x01\x04\x01\x00\x00\x00\xa0\x42\x05"
+	"kampf/streich\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"
+	"\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"
+	"\x00\x00\x00\x00\x00\x00\x00"
+	"\x64\x11\x00\x00\x00\x00\x00\x00"
+
+	/* Entity 344 */
+	"\x58\x01\x00\x00\x50\x14\x28\x00\x01\x04\x01\x00\x00\x00\xa0\x42\x0a"
+	"kampf/hieb\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"
+	"\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"
+	"\x00\x00\x00\x00\x00\x00\x00"
+	"\x65\x11\x00\x00\x00\x00\x00\x00"
+
+	/* Entity 370 */
+	"\x72\x01\x00\x00\x6e\x05\x0a\x00\x01\x05\x00\x00\x00\x00\xa0\x42\x0a"
+	"kampf/stich\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"
+	"\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"
+	"\x00\x00\x00\x00\x00\x00\x00"
+	"\x66\x11\x00\x00\x00\x00\x00\x00"
+
+	/* Entity 366 */
+	"\x6e\x01\x00\x00\x64\x05\x0a\x00\x01\x05\x00\x00\x00\x00\xa0\x42\x0a"
+	"kampf/stich\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"
+	"\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"
+	"\x00\x00\x00\x00\x00\x00\x00"
+	"\x67\x11\x00\x00\x00\x00\x00\x00"
+
+	/* Entity 372 */
+	"\x74\x01\x00\x00\x64\x00\x1e\x01\x02\x06\x00\x00\x00\x00\x48\x43\x02"
+	"kampf/werfen\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"
+	"\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"
+	"\x00\x00\x00\x00\x00\x00\x00"
+	"\x68\x11\x00\x00\x02\x00\x00\x00"
+
+	/* Entity 374 */
+	"\x76\x01\x00\x00\x5a\x00\x1e\x01\x01\x06\x00\x00\x00\x00\x48\x43\x02"
+	"kampf/werfen\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\x00\x00\x00\x00"
+	"\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"
+	"\x00\x00\x00\x00\x00\x00\x00"
+	"\x69\x11\x00\x00\x02\x00\x00\x00"
+
+	/* Entity 350 */
+	"\x5e\x01\x00\x00\x3c\x05\x14\x01\x01\x03\x00\x00\x00\x00\xc8\x43\x05"
+	"kampf/schiessen_pistole\0\0\0\0\0\0\0\0\0"
+	"\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"
+	"\x00\x00\x00\x00\x00\x00\x00"
+	"\x6a\x11\x00\x00\x01\x00\x00\x00"
+
+	/* Entity 352 */
+	"\x60\x01\x00\x00\x46\x0a\x1e\x01\x01\x03\x00\x00\x00\x00\x16\x44\x05"
+	"kampf/schiessen_armbrust\0\0\0\0\0\0\0\0"
+	"\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"
+	"\x00\x00\x00\x00\x00\x00\x00"
+	"\x6b\x11\x00\x00\x01\x00\x00\x00"
+
+	/* Entity 0 */
+	"\x00\x00\x00\x00\x96\x02\x08\x00\x01\x05\x01\x00\x00\x00\xa0\x42\x02"
+	"kampf/schlagen1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"
+	"\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"
+	"\x00\x00\x00\x00\x00\x00\x00"
+	"\x63\x11\x00\x00\x00\x00\x00\x00";
+
+float cut_CombatDamageScale = 1.0f;
+int cut_CombatActive = -1;
+int d2_CombatCommandFormId = -1;
+int d2_CombatTurnTimerGaugeId = -1;
+int d2_CombatSpecialActionBtnId = -1;
 
 void* cut_HoveredCombatObject = 0;
 int cut_TacticalCombatPaused = 0;
@@ -550,6 +642,290 @@ int cut_CombatUnitCount = 0;
 int cut_BootMarkerModel = 0;
 int d3_CollectedNodeCount = 0;
 char d2_CombatUnitCardFormId[4] = {0};
+#endif /* !defined(REBREW_SERVER) */
+
+/* ========================================================================
+ * 0x4ce590 gm_LookupWeaponSpec
+ * ======================================================================== */
+/* ADDRESS: GOLD 0x004cd9d0 */
+/* ADDRESS: GOLDDE 0x004cd9d0 */
+/* ADDRESS: GOLDDETL 0x004bbd30 */
+/* ADDRESS: GOLDTL 0x004ce590 */
+/* ADDRESS: SERVERDE 0x1000b930 */
+int* gm_LookupWeaponSpec(int entity_id)
+{
+	int i;
+	int* table_cursor;
+
+	for (i = 0, table_cursor = (int*) ahm_CombatActionRecords;
+		 (int) table_cursor < (int) (ahm_CombatActionRecords + 0x5c * 10);
+		 table_cursor += 0x17, i++) {
+		if (*table_cursor == entity_id) {
+			return (int*) (ahm_CombatActionRecords + i * 0x5c);
+		}
+	}
+	return (int*) 0;
+}
+
+#if !defined(REBREW_SERVER)
+/* 0x4ce5c0 gm_GetUnitWeaponSpec */
+/* ADDRESS: GOLDDETL 0x004bbd60 */
+/* ADDRESS: GOLDDE 0x004cda00 */
+int* gm_GetUnitWeaponSpec(char* obj)
+{
+	unsigned short* p;
+	int* r;
+
+	for (p = gm_QueryEntities(*(int*) (obj + 0x178), 1, 5); p != 0; p = gm_NextEntityQueryMatch()) {
+		r = gm_LookupWeaponSpec(*p);
+		if (r != 0) {
+			return r;
+		}
+	}
+	return gm_LookupWeaponSpec(0);
+}
+#endif /* !defined(REBREW_SERVER) */
+
+/* The weapon record of the entity's first equipped combat item, or record 0 when it is worn out
+ * or missing. */
+/* ADDRESS: GOLD 0x004cda50 */
+/* ADDRESS: GOLDDE 0x004cda50 */
+/* ADDRESS: GOLDDETL 0x004bbdb0 */
+/* ADDRESS: GOLDTL 0x004ce610 */
+/* ADDRESS: SERVERDE 0x1000b960 */
+void* gm_GetEquippedCombatGear(void* arg1)
+{
+	unsigned short* query;
+	int* entry;
+
+	query = gm_QueryEntities(*(int*) ((char*) arg1 + 0x178), 1, 5);
+	while (query != 0) {
+		entry = gm_LookupWeaponSpec(*(unsigned short*) query);
+		if (entry != 0) {
+			if ((*(int*) ((char*) entry + 0x58) == 1 || *(int*) ((char*) entry + 0x58) == 2) &&
+				*(int*) ((char*) query + 0x20) <= 0) {
+				entry = gm_LookupWeaponSpec(0);
+			}
+			return entry;
+		}
+		query = gm_NextEntityQueryMatch();
+	}
+	return gm_LookupWeaponSpec(0);
+}
+
+#if !defined(REBREW_SERVER)
+/* ADDRESS: GOLDDETL 0x004bbe20 */
+/* ADDRESS: GOLDDE 0x004cdac0 */
+char* gm_FindEntityActiveItem(void* entity)
+{
+	unsigned short* p;
+	WEAPON_SPEC* r;
+
+	for (p = (unsigned short*) gm_QueryEntities(*(int*) ((char*) entity + 0x178), 1, 5); p != 0;
+		 p = (unsigned short*) gm_NextEntityQueryMatch()) {
+		r = (WEAPON_SPEC*) gm_LookupWeaponSpec(*p);
+		if (r != 0) {
+			if ((r->f_58 == 1 || r->f_58 == 2) && *(int*) ((char*) p + 0x20) <= 0) {
+				return 0;
+			}
+			return (char*) p;
+		}
+	}
+	return 0;
+}
+
+/* ADDRESS: GOLDDETL 0x004bbe80 */
+/* ADDRESS: GOLDDE 0x004cdb20 */
+void gm_RemoveSpecialTableItems(char* entity)
+{
+	OBJECT_INSTANCE* p;
+	int id;
+
+	for (p = gm_QueryEntities(*(int*) (entity + 0x178), 1, 5); p != 0; p = gm_NextEntityQueryMatch()) {
+		id = p->type.u16;
+		if (gm_LookupWeaponSpec(id) != 0) {
+			cm_SendSellObjekt(-1, *(int*) (entity + 4), id, p->quantity, (*(char*) &gm_ActiveTownIndex), 0);
+		}
+	}
+}
+
+/* ADDRESS: GOLD 0x004cdb80 */
+/* ADDRESS: GOLDTL 0x004ce740 */
+/* ADDRESS: GOLDDETL 0x004bbee0 */
+/* ADDRESS: GOLDDE 0x004cdb80 */
+char gm_CheckCombatGearWear(ENTITY_SLOT* entity)
+{
+	char buf[0x800];
+	char c;
+	signed char c0;
+	unsigned short idx;
+	BUILDING_RECORD* e;
+	WEAPON_SPEC* q;
+	char* p;
+	int r;
+
+	c = 1;
+	if (entity == 0) {
+		return 0;
+	}
+	if ((entity->f_1c8.s32 & 0x20000000) == 0) {
+		return 0;
+	}
+	c0 = entity->f_1c5;
+	if (gm_RandomMod(10) < (unsigned short) (unsigned char) c0) {
+		c = -c0;
+		gm_RemoveSpecialTableItems((char*) entity);
+		cm_BeginPacketFieldDelta((char*) entity, entity->entity_id.s32);
+		cm_AppendPacketFieldValue(1, 1, ((char*) entity) - cm_PacketDeltaBase + 0x1c5, &c);
+		cm_RequestChangeAttribute();
+		e = entity->home_building.vp;
+		if (e != 0) {
+			idx = e->slot_index.u16;
+			if (idx != 0xffff) {
+				p = ((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[idx]);
+				if (*(char*) &((ENTITY_RECORD_VIEW*) p)->entity_type == 6 ||
+					*(char*) &((ENTITY_RECORD_VIEW*) p)->entity_type == 7) {
+					q = gm_GetEquippedCombatGear(entity);
+					r = q->f_0;
+					if (r != 0) {
+						io_FormatTextBuffer(
+							buf,
+							0x1bca,
+							r * 2 + 0x9a8,
+							entity->entity_index.u16,
+							entity->home_building.s32
+						);
+						he_PostEntityMessage(*&((ENTITY_RECORD_VIEW*) p)->entity_id, -1, buf, 0, 0x5f2, 0);
+					}
+				}
+			}
+		}
+		return 1;
+	}
+	cm_BeginPacketFieldDelta((char*) entity, entity->entity_id.s32);
+	cm_AppendPacketFieldValue(1, 1, ((char*) entity) - cm_PacketDeltaBase + 0x1c5, &c);
+	cm_RequestChangeAttribute();
+	cm_RequestChangeBits(entity->entity_id.s32, 0x1c8, 4, 0, 0x20000000);
+	return 0;
+}
+
+/* ADDRESS: GOLDTL 0x004ce8b0 */
+/* ADDRESS: GOLDDETL 0x004bc050 */
+/* ADDRESS: GOLDDE 0x004cdcf0 */
+float gm_CalcCombatStrength(char* e)
+{
+	float mult;
+	float base;
+	int* p;
+
+	mult = 0.5f;
+	base = gm_GetEntitySkill(e, 3);
+	p = (int*) gm_GetEquippedCombatGear(e);
+	if (p != 0) {
+		switch (*p) {
+		case 0x158:
+			mult = 1.0f;
+			break;
+		case 0x154:
+			mult = 0.5f;
+			break;
+		case 0x156:
+		case 0x16e:
+		case 0x172:
+			mult = 0.8f;
+			break;
+		case 0x174:
+		case 0x176:
+			mult = 0.9f;
+			break;
+		case 0x15e:
+		case 0x160:
+			mult = 0.7f;
+			break;
+		default:
+			mult = 0.3f;
+			break;
+		}
+	}
+	return gm_GetEntityHealthRatio(e) * base * mult;
+}
+
+/* ADDRESS: GOLDDETL 0x004bc180 */
+/* ADDRESS: GOLDDE 0x004cde20 */
+void ch_UpdateHeldObjectAttachment(char* entity)
+{
+	char buf[0x80];
+	int* obj_rec;
+	int obj_kind;
+	char* name;
+
+	obj_rec = (int*) gm_GetEquippedCombatGear(entity);
+	if (obj_rec != 0 && *obj_rec != 0) {
+		obj_kind = *obj_rec;
+		name = lpObjektePROT + obj_kind * 0x40 + obj_kind;
+		if (*(char**) (entity + 0x184) == 0) {
+			return;
+		}
+		sprintf(buf, "ob_%s", strupr(name + 1));
+		if (*(char**) (*(char**) (entity + 0x184) + 0x64) != 0 &&
+			strcmpi(*(char**) (*(char**) (entity + 0x184) + 0x64), buf) == 0) {
+			return;
+		}
+		if (*(char**) (*(char**) (entity + 0x184) + 0x64) != 0) {
+			ch_SetBodyAttachment(*(char**) (entity + 0x184), 2, 0);
+		}
+		ch_SetBodyAttachment(*(char**) (entity + 0x184), 2, buf);
+		return;
+	}
+	if (*(char**) (entity + 0x184) != 0 && *(char**) (*(char**) (entity + 0x184) + 0x64) != 0) {
+		ch_SetBodyAttachment(*(char**) (entity + 0x184), 2, 0);
+	}
+}
+
+/* ADDRESS: GOLDDETL 0x004bc260 */
+/* ADDRESS: GOLDDE 0x004cdf00 */
+CUT_ENTITY_SLOT* gm_FindOrCreateEntitySlot(int rec_addr, char* e)
+{
+	rec35c* rec;
+	int i;
+
+	rec = (rec35c*) rec_addr;
+	for (i = 0; i < 16; i++) {
+		if (rec->slots[i].id == *(int*) (e + 4)) {
+			return (CUT_ENTITY_SLOT*) &rec->slots[i];
+		}
+	}
+	for (i = 0; i < 16; i++) {
+		if (rec->slots[i].id == -1) {
+			memset(&rec->slots[i], 0, sizeof(ent2c));
+			rec->slots[i].id = *(int*) (e + 4);
+			rec->slots[i].f4 = 0;
+			return (CUT_ENTITY_SLOT*) &rec->slots[i];
+		}
+	}
+	return 0;
+}
+
+/* ADDRESS: GOLDDETL 0x004bc2e0 */
+/* ADDRESS: GOLDDE 0x004cdf80 */
+char* gm_FindEntitySlot(char* entity)
+{
+	int n;
+	int i;
+	int j;
+	Player35c* p;
+
+	n = *(unsigned char*) ((char*) cut_ActiveBattleContext + 0x30);
+	for (i = 0; i < n; i++) {
+		p = &((Player35c*) cut_ParticipantSlots)[i];
+		for (j = 0; j < 16; j++) {
+			if (p->slots[j].id == *(int*) (entity + 4)) {
+				return (char*) &p->slots[j];
+			}
+		}
+	}
+	return 0;
+}
 
 /* ========================================================================
  * 0x4ceba0 gm_IsMapTileWalkable
@@ -862,7 +1238,7 @@ int cut_UpdateActiveBombs(void)
 
 	e = 0;
 	count = 0;
-	r = gm_LookupWeaponSpec(0x174);
+	r = (WEAPON_SPEC*) gm_LookupWeaponSpec(0x174);
 	p = (int*) d3_ActiveBombs;
 	do {
 		if (*p != e) {
@@ -3313,7 +3689,7 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 		h = (int) d3_FindSceneObject(0, 0x100, 0, buf);
 		if (h != 0) {
 			if (*p != -1) {
-				ent = gm_QueryEntities(0, 2, 7, 1, *p);
+				ent = (int) gm_QueryEntities(0, 2, 7, 1, *p);
 				if (ent == 0) {
 					gm_FindRecordById(*p);
 					*p = -1;
@@ -3321,16 +3697,16 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 					goto next_cart;
 				}
 				else {
-					cargo_container = gm_QueryEntities(*(int*) (ent + 0x14), 1, 0, 0x1dd);
+					cargo_container = (int) gm_QueryEntities(*(int*) (ent + 0x14), 1, 0, 0x1dd);
 					state_count = 0;
-					m = gm_QueryEntities(((OBJECT_INSTANCE*) cargo_container)->children, 1, 5);
+					m = (int) gm_QueryEntities(((OBJECT_INSTANCE*) cargo_container)->children, 1, 5);
 					do {
 						if (m == 0) {
 							break;
 						}
 						slots[state_count] = m;
 						state_count++;
-						m = gm_NextEntityQueryMatch();
+						m = (int) gm_NextEntityQueryMatch();
 					} while (state_count < 3);
 					d3_TransformPoint((void*) h, (void*) (h + 0x4c), (float*) cart_spawn_position);
 					if (*(short*) ent == 0x134) {
@@ -3598,7 +3974,7 @@ unsigned char* cut_FindCombatTarget(char* actor)
 	best = 1000000.0f;
 	result = 0;
 	/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
-	if (*(int*) (gm_GetEquippedCombatGear(actor) + 0x58) != 2) {
+	if (*(int*) ((char*) gm_GetEquippedCombatGear(actor) + 0x58) != 2) {
 		for (i = 0; i < 32; i++) {
 			e = ((unsigned char**) ch_ContextCharacters)[i];
 			if (e != 0 && gm_EntitiesDifferByOwnerPtr(actor, (char*) e) != 0 && e[8] != 0) {
@@ -5256,7 +5632,6 @@ int gm_SearchTable67(int);
 int gm_CalcEntityInventoryStats(char*, int*);
 int d2_GetWindowListItem(int, int, int);
 void d2_DestroyForm(int);
-void gm_CheckCombatGearWear(char*);
 void gm_IncrementMissionActionCount(char*, int);
 void cm_SendSetGebBesitzer(int, int, int);
 int gm_MapEntityStatRange(int);
@@ -5807,7 +6182,7 @@ void d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
 			if (*id != -1) {
 				entity = (char*) gm_LookupEntityRecordById(*id);
 				if (entity != 0) {
-					gm_CheckCombatGearWear(entity);
+					gm_CheckCombatGearWear((ENTITY_SLOT*) entity);
 				}
 			}
 		}
@@ -5815,7 +6190,7 @@ void d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
 			if (*id != -1) {
 				entity = (char*) gm_LookupEntityRecordById(*id);
 				if (entity != 0) {
-					gm_CheckCombatGearWear(entity);
+					gm_CheckCombatGearWear((ENTITY_SLOT*) entity);
 				}
 			}
 		}
@@ -6567,12 +6942,12 @@ void cut_RunCombatCutscene(char* event)
 	}
 	for (i = 0; i < 0x10; i++) {
 		if (p->list_a[i] != -1 && (ep = (CutsceneEnt*) gm_LookupEntityRecordById(p->list_a[i])) != 0) {
-			gm_CheckCombatGearWear((char*) ep);
+			gm_CheckCombatGearWear((ENTITY_SLOT*) ep);
 		}
 	}
 	for (i = 0; i < 0x10; i++) {
 		if (p->list_b[i] != -1 && (ep = (CutsceneEnt*) gm_LookupEntityRecordById(p->list_a[i])) != 0) {
-			gm_CheckCombatGearWear((char*) ep);
+			gm_CheckCombatGearWear((ENTITY_SLOT*) ep);
 		}
 	}
 	if (p->flags & 2) {
@@ -8176,3 +8551,4 @@ void cut_RunTacticalCombat(int arg)
 	}
 	d2_DestroyCombatHud();
 }
+#endif /* !defined(REBREW_SERVER) */

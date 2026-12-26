@@ -6125,10 +6125,9 @@ int ai_StartBuergermeisterUpgrade(int kind, char* e, int busy, Blk24* o1, Blk24*
 	return 0;
 }
 
-#if !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLDDETL) && !defined(REBREW_GOLDDE)
 /* ADDRESS: GOLDTL 0x0049d920 */
 /* ADDRESS: GOLD 0x0049dee0 */
-/* ADDRESS: GOLDDE 0x0052a040 */
 int am_RunBuergermeisterUpgrade(void)
 {
 	return 0;
@@ -11610,3 +11609,12 @@ int am_RegisterGameMethods(char* e)
 	d.flags = 0x13;
 	return am_RegisterMethod(&d, e) != 0;
 }
+
+#if defined(REBREW_GOLDDE)
+/* ADDRESS: GOLDDE 0x0052a040 */
+int am_RunBuergermeisterUpgrade(void)
+{
+	return 0;
+}
+
+#endif

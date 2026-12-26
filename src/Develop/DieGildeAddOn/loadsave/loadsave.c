@@ -12,9 +12,6 @@ extern char gm_DynastyInitialAttributeBase[];
 #include "../game/entity.h"
 #include "Develop/DieGildeAddOn/auxillary/bk_box.h"
 #include "Develop/DieGildeAddOn/game/friedhof_logic.h"
-#if defined(REBREW_GOLD)
-#include "Develop/DieGildeAddOn/command/command_ids.h"
-#endif
 #include "rebrew_globals.h"
 #include "rebrew_types.h"
 
@@ -35,6 +32,12 @@ unsigned short* gm_StartFilteredEntitySearch(int, int, int, ...);
 extern int gm_ActiveObjectCount;
 extern int cut_ServerNextCutsceneId;
 extern int cm_NextCrimeId;
+
+#if !defined(REBREW_SERVER)
+static const char main_LanguageNames[5][64] = {"GERMAN", "ENGLISH", "FRENCH", "ITALIAN", "SPANISH"};
+
+int main_LanguageId = 65535;
+#endif
 
 int ls_FileVersion = 0x1005a;
 
@@ -164,6 +167,36 @@ int ls_SaveAvatarStatesThunk(void* stream);
 int ls_SaveMissionJobs(void* stream);
 int ls_SaveCameraBookmarks(void* stream);
 int ls_SaveProdSettings(void* stream);
+
+/* ADDRESS: GOLDDETL 0x005072b0 */
+/* ADDRESS: GOLDDE 0x00519010 */
+/* ADDRESS: GOLD 0x00519040 */
+/* ADDRESS: GOLDTL 0x0051dfe0 */
+int main_SetLanguageByName(char* s)
+{
+	char buf[64];
+	int i;
+
+	strcpy(buf, s);
+	strupr(buf);
+	main_LanguageId = 0xffff;
+	for (i = 0; i < 5; i++) {
+		if (strcmp(main_LanguageNames[i], buf) == 0) {
+			main_LanguageId = i;
+			return i;
+		}
+	}
+	return 0xffff;
+}
+
+/* ADDRESS: GOLDTL 0x0051e070 */
+/* ADDRESS: GOLDDETL 0x00507340 */
+/* ADDRESS: GOLD 0x005190d0 */
+/* ADDRESS: GOLDDE 0x005190a0 */
+int main_GetLanguage(void)
+{
+	return main_LanguageId;
+}
 
 /* Each failing step is written as if/else nesting, not a flat run of `if (x == 0) {cleanup; return 0;}`:
  * flat checks let MSVC6 merge the identical CloseVfsStream/ls_RebindSavedSceneRefs tails into one shared block,
@@ -6456,4 +6489,9 @@ int ls_WaitAndLoadNetSave(void)
 	cm_LoadBuf = 0;
 	return 1;
 }
+#endif
+
+#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+/* ADDRESS: GOLDTL 0x00525e80 */
+void main_ReturnFromDebugBreak(void){__asm int 3}
 #endif

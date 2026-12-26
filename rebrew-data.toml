@@ -37711,9 +37711,10 @@ type = "float"
 name = "cut_CombatDamageScale"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-26T08:53:52+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T19:49:40+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLDTL.0x006a2570"]
 type = "float"
@@ -40142,9 +40143,10 @@ type = "int"
 name = "d2_CombatCommandFormId"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-26T08:53:52+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T19:49:40+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLDTL.0x006b6f50"]
 type = "unsigned int"
@@ -46584,9 +46586,10 @@ type = "int"
 name = "cut_CombatActive"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-26T08:53:52+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T19:49:40+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLDTL.0x006b5cb8"]
 type = "void *"
@@ -47130,9 +47133,10 @@ type = "float"
 name = "cut_CombatDamageScale"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-26T08:53:54+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T19:49:40+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLD.0x0060cb38".verification]
 status = "DRIFT"
@@ -49978,9 +49982,10 @@ type = "int"
 name = "d2_CombatCommandFormId"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-26T08:53:54+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T19:49:40+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLD.0x0060cb40".verification]
 status = "DRIFT"
@@ -57862,9 +57867,10 @@ type = "int"
 name = "cut_CombatActive"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-26T08:53:54+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T19:49:40+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLD.0x0060cb3c".verification]
 status = "DISPLACED"
@@ -58584,9 +58590,10 @@ type = "float"
 name = "cut_CombatDamageScale"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-26T08:53:56+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T19:49:40+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLDDETL.0x0064caa8"]
 type = "float"
@@ -60708,9 +60715,10 @@ type = "int"
 name = "d2_CombatCommandFormId"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-26T08:53:56+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T19:49:40+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLDDETL.0x00660270"]
 type = "unsigned int"
@@ -66610,9 +66618,10 @@ type = "int"
 name = "cut_CombatActive"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-26T08:53:56+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T19:49:40+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLDDETL.0x0065efd8"]
 type = "void *"
@@ -71959,9 +71968,10 @@ type = "int"
 name = "d2_CombatTurnTimerGaugeId"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-26T08:53:54+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T19:49:40+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLD.0x0060cb44".verification]
 status = "DISPLACED"
@@ -71976,9 +71986,10 @@ type = "int"
 name = "d2_CombatSpecialActionBtnId"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-26T08:53:54+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T19:49:40+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLD.0x0060cb48".verification]
 status = "DISPLACED"
@@ -91718,18 +91729,20 @@ type = "int"
 name = "d2_CombatTurnTimerGaugeId"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-26T08:53:52+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T19:49:40+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLDTL.0x0068b7a8"]
 type = "int"
 name = "d2_CombatSpecialActionBtnId"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-26T08:53:52+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T19:49:40+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLDTL.0x0068b7ac"]
 type = "char[6]"
@@ -92272,9 +92285,10 @@ type = "int"
 name = "main_LanguageId"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-26T17:33:26+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_language.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T19:39:47+00:00"
+file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
+moved_from = "src/Develop/DieGildeAddOn/game/main_language.c"
 
 ["GOLDTL.0x006a23b0"]
 type = "char[7]"
@@ -104860,18 +104874,20 @@ type = "int"
 name = "d2_CombatTurnTimerGaugeId"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-26T08:53:56+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T19:49:40+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLDDETL.0x00635df8"]
 type = "int"
 name = "d2_CombatSpecialActionBtnId"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-26T08:53:56+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T19:49:40+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLDDETL.0x00635dfc"]
 type = "char[6]"
@@ -150202,45 +150218,50 @@ name = "cut_CombatDamageScale"
 type = "float"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-26T08:53:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T19:49:40+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLDDE.0x0060cb5c"]
 name = "cut_CombatActive"
 type = "int"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-26T08:53:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T19:49:40+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLDDE.0x0060cb60"]
 name = "d2_CombatCommandFormId"
 type = "int"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-26T08:53:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T19:49:40+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLDDE.0x0060cb64"]
 name = "d2_CombatTurnTimerGaugeId"
 type = "int"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-26T08:53:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T19:49:40+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLDDE.0x0060cb68"]
 name = "d2_CombatSpecialActionBtnId"
 type = "int"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-26T08:53:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T19:49:40+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLDDE.0x0060cb6c"]
 name = "str_ob_s"
