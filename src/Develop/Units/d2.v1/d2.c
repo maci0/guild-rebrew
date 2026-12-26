@@ -1348,7 +1348,9 @@ typedef struct {
 } D2_GLYPH;
 
 extern int tp_d2_SelectedControl;
+#if defined(REBREW_GOLD)
 static const double dbl_1_0_alt = 1.0;
+#endif
 extern int d2_HitControlId;
 extern int d2_ButtonPulldownResourceId;
 extern int d2_TooltipTargetElemId;
