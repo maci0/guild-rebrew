@@ -217,7 +217,7 @@
         "holder = -1",
         "face_up = 0"
       ],
-      "src": "gm_SettleCardGameRound:15",
+      "src": "gm_SettleCardGameRound:14",
       "doc": "After the pot is paid the card returns to the deck. The deck counter keeps its value until the next gm_ResetCardGameRound."
     },
     {
@@ -227,7 +227,7 @@
       "actions": [
         "face_up = 0"
       ],
-      "src": "gm_SettleCardGameRound:15",
+      "src": "gm_SettleCardGameRound:14",
       "doc": "After the pot is paid the discarded card returns to the deck. The deck counter keeps its value."
     }
   ],

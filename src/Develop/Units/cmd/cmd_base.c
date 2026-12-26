@@ -91,6 +91,7 @@ char* RunScript(int* scriptName)
 }
 
 #if defined(REBREW_GOLD)
+/* ADDRESS: GOLD 0x0040b610 */
 /* ADDRESS: GOLDDE 0x0040b610 */
 char* RunScriptInt2(int* a, int* b, int* c)
 {
@@ -141,6 +142,7 @@ char* ecmd_RunScriptInt(int* script_name, int* argument)
 	return (char*) script;
 }
 
+/* ADDRESS: GOLDTL 0x0040c530 */
 /* ADDRESS: GOLDDETL 0x0040b3b0 */
 char* RunScriptInt2(int* a, int* b, int* c)
 {

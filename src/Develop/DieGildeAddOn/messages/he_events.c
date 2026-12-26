@@ -855,7 +855,6 @@ int cm_RequestAllocSpieler(int, int, int, int, int, int, int, int);
 
 #if defined(REBREW_GOLD)
 extern unsigned char g_770c00[];
-extern Time g_770ae0;
 #endif
 int cm_SendAllocCharacter(int, int, int, int, int, int, const char*);
 float gm_RandomFloat01Squared(void);
@@ -5466,14 +5465,14 @@ void he_AllocTalentBoost(HE_ACTION_he_AllocTalentBoost* obj)
 		*(unsigned char*) ((unsigned char*) obj + 0xac) = 0x15;
 		*(int*) ((unsigned char*) obj + 0x70) = 0;
 		*(unsigned char*) ((unsigned char*) obj + 0xad) = tilt;
-		*(Time*) ((unsigned char*) obj + 0x52) = g_770ae0;
+		*(Time*) ((unsigned char*) obj + 0x52) = *(Time*) &gm_GameTime;
 		if (gm_AllEntitiesControllable != 0) {
 			gm_AddTime((Time*) ((unsigned char*) obj + 0x52), 0, 0, 1);
 		}
 		else {
 			gm_AddTime((Time*) ((unsigned char*) obj + 0x52), 5, 0, 0);
 		}
-		*(Time*) ((unsigned char*) obj + 0x44) = g_770ae0;
+		*(Time*) ((unsigned char*) obj + 0x44) = *(Time*) &gm_GameTime;
 	}
 }
 #undef gm_AddTime

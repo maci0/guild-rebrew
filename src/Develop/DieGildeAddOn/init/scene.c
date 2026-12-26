@@ -589,7 +589,6 @@ int gm_InitCityAndTradeState(int variant);
 
 extern char d3_Universes[];
 extern int cm_StartingBonusChoices[];
-extern char* g_entity_type_table;
 extern unsigned char* gm_CityEntity;
 extern int d2_LoadingScreenFormId;
 extern char d2_MenuPlayerSetup[];
@@ -598,21 +597,10 @@ extern char g_85a224[];
 extern unsigned char d3_GfxDetails;
 
 #if defined(REBREW_GOLD)
-extern struct GOLD_SCENE_CONTEXT_SLOT g_fd7c50[64];
-extern int d3_CurrentContextIndex;
-extern char* g_91aaf0;
-extern char g_6f25ac;
-extern int g_6f22bc;
-extern short g_fb9070;
-extern short g_fb9072;
-extern unsigned int g_760638;
-extern unsigned char g_6f23f8;
-extern char g_fd7ba0[];
-extern float g_5ebba4[];
-extern int g_633738;
+extern struct GOLD_SCENE_CONTEXT_SLOT tp_ch_PathGrid[64];
 extern unsigned char* lpGebaeudeINST;
 extern signed char gm_SelectedMissionIndex;
-extern unsigned char g_633751;
+extern unsigned char d3_FloorTextureMipLevel;
 void d3_FreeQuadtreeNode(int);
 int main_RunFrameLoop(int, int);
 unsigned char* d2_StartScreenFade(int, int, int, int, int, int, int);
@@ -1099,9 +1087,9 @@ void d3_ClearAllSceneContexts(void)
 		}
 	}
 	for (i = 0; i < 64; i++) {
-		if (g_fd7c50[i].p != 0) {
-			d3sm_Destroy((char*) g_fd7c50[i].p);
-			g_fd7c50[i].p = 0;
+		if (tp_ch_PathGrid[i].p != 0) {
+			d3sm_Destroy((char*) tp_ch_PathGrid[i].p);
+			tp_ch_PathGrid[i].p = 0;
 		}
 	}
 }
@@ -1280,15 +1268,15 @@ void init_LoadObjektScene(int objectTypeIndex)
 	void** characterSlot;
 
 	savedContext = d3_CurrentContextIndex;
-	name = (char*) &((ObjektPrototype65*) g_91aaf0)[objectTypeIndex];
+	name = (char*) &((ObjektPrototype65*) lpObjektePROT)[objectTypeIndex];
 	progressCallback = 0;
 	clockPausedHere = 0;
-	if (g_6f25ac && g_6f22bc <= 0) {
+	if (gm_InWorldHud && d2_SceneOverlayModalCount <= 0) {
 		unsigned int flags;
 		unsigned char* fadeSprite;
 
-		flags = (g_760638 & 0xfffffff7) | 0x100080;
-		fadeSprite = d2_StartScreenFade(0, 0, g_fb9072, g_fb9070, ((int) "BLACK"), 0x32, 1);
+		flags = ((unsigned int) main_LoopFlags & 0xfffffff7) | 0x100080;
+		fadeSprite = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, ((int) "BLACK"), 0x32, 1);
 		while ((*fadeSprite & 4) == 0) {
 			main_RunFrameLoop(0, flags);
 		}
@@ -1296,7 +1284,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 		d2_ClearScreen();
 		progressCallback = (int) d2_UpdateProgressOverlay;
 	}
-	if ((g_6f23f8 & 8) && !tb_IsCallbackPaused((int) gm_AdvanceGameClock)) {
+	if ((gm_ClientModeFlags & 8) && !tb_IsCallbackPaused((int) gm_AdvanceGameClock)) {
 		tb_SetCallbackPaused((int) gm_AdvanceGameClock, 1);
 		clockPausedHere = 1;
 	}
@@ -1315,13 +1303,13 @@ void init_LoadObjektScene(int objectTypeIndex)
 			scn_ObjectContextCache[objectTypeIndex] = (signed char) contextIndex;
 			d3_SelectSceneContext(savedContext, 0);
 		}
-		if ((g_6f23f8 & 8) != 0 && clockPausedHere != 0) {
+		if ((gm_ClientModeFlags & 8) != 0 && clockPausedHere != 0) {
 			tb_SetCallbackPaused((int) gm_AdvanceGameClock, 0);
 		}
 		return;
 	}
 	else {
-		if (g_fd7ba0[(signed char) scn_ObjectContextCache[objectTypeIndex] * 0xf8 * 4 + 0x3d5] != 0) {
+		if (d3_Universes[(signed char) scn_ObjectContextCache[objectTypeIndex] * 0xf8 * 4 + 0x3d5] != 0) {
 			contextIndex = (signed char) scn_ObjectContextCache[objectTypeIndex];
 			d3_SelectSceneContext(contextIndex, 0);
 			sprintf(path, "scenes/*ob_%s.ed3", name + 1);
@@ -1331,7 +1319,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 				d3sm_Destroy(*(char**) ((*(char**) &d3_ActiveScene) + 0xb0));
 				*(int*) ((*(char**) &d3_ActiveScene) + 0xb0) = 0;
 				d3sm_GetSceneSuperMap((*(char**) &d3_ActiveScene));
-				d3sm_Rebuild((char*) *(int*) ((*(char**) &d3_ActiveScene) + 0xb0), g_633738);
+				d3sm_Rebuild((char*) *(int*) ((*(char**) &d3_ActiveScene) + 0xb0), d3_CurrentFloor);
 				d3_TraverseSceneObjects(
 					(int) (*(char**) &d3_ActiveScene),
 					0,
@@ -1342,8 +1330,10 @@ void init_LoadObjektScene(int objectTypeIndex)
 				characterSlot = ch_CharacterSlots;
 				do {
 					character = *characterSlot;
-					if (character != 0 && *(int*) (character + 0x88) == (int) (g_fd7ba0 + contextIndex * 0xf8 * 4)) {
-						if (CompareVector3WithinTolerance((float*) (character + 0x38), g_5ebba4, 0.5f) != 0) {
+					if (character != 0 &&
+						*(int*) (character + 0x88) == (int) (d3_Universes + contextIndex * 0xf8 * 4)) {
+						if (CompareVector3WithinTolerance((float*) (character + 0x38), (float*) d3_ZeroVec4, 0.5f) !=
+							0) {
 							if ((*(int*) (character + 0x124) != 0 &&
 								 (placementNode = d3_FindSceneObject(0, 0x100, 0, "dummy_TRANSPORTER")) != 0) ||
 								(placementNode = ch_SelectRandomDummy()) != 0 ||
@@ -1368,12 +1358,12 @@ void init_LoadObjektScene(int objectTypeIndex)
 					characterSlot++;
 				} while ((int) characterSlot < ((int) (ch_CharacterSlots + 0x300)));
 				contextIndex = (signed char) scn_ObjectContextCache[objectTypeIndex];
-				g_fd7ba0[contextIndex * 0xf8 * 4 + 0x3d5] = 0;
+				d3_Universes[contextIndex * 0xf8 * 4 + 0x3d5] = 0;
 				d3_SelectSceneContext(savedContext, 0);
 			}
 		}
 	}
-	if ((g_6f23f8 & 8) != 0 && clockPausedHere != 0) {
+	if ((gm_ClientModeFlags & 8) != 0 && clockPausedHere != 0) {
 		tb_SetCallbackPaused((int) gm_AdvanceGameClock, 0);
 	}
 }
@@ -2546,7 +2536,7 @@ void init_Betrieb(unsigned char* building)
 	int qty;
 
 	category = gm_GetBuildingTypeCategory(*building);
-	geb = g_entity_type_table + *building * 0x24d;
+	geb = (char*) lpGebaeudePROT + *building * 0x24d;
 	if (category != 1 && category != 4) {
 		return;
 	}
@@ -2556,7 +2546,7 @@ void init_Betrieb(unsigned char* building)
 	}
 	obj = gm_QueryEntities(ent->children, 1, 5);
 	while (obj != 0) {
-		if (((init_Betrieb_Item*) g_item_def_table)[obj->type.u16].type != '%') {
+		if (((init_Betrieb_Item*) lpObjektePROT)[obj->type.u16].type != '%') {
 			break;
 		}
 		obj = gm_NextEntityQueryMatch();
@@ -2564,7 +2554,7 @@ void init_Betrieb(unsigned char* building)
 	if (obj == 0) {
 		return;
 	}
-	item = &((init_Betrieb_Item*) g_item_def_table)[obj->type.u16];
+	item = &((init_Betrieb_Item*) lpObjektePROT)[obj->type.u16];
 	total = 0;
 	for (i = 0; i < 4; i++) {
 		if (item->child[i] == 0) {
@@ -4087,7 +4077,7 @@ int init_EnsureObjektSceneContext(char* object)
 			((D3_UNIVERSE_VIEW*) d3_Universes)[index].verwendet = 1;
 			strcpy(
 				(char*) &((D3_UNIVERSE_VIEW*) d3_Universes)[index],
-				g_item_def_table + *(unsigned short*) object * 0x41 + 1
+				lpObjektePROT + *(unsigned short*) object * 0x41 + 1
 			);
 		}
 	}
@@ -5362,7 +5352,7 @@ void d3_UpdateSceneDetailLevel(char* scene, unsigned char force)
 	}
 	al = ((D3_FLOOR_GOLD*) scene)->renderFlags.u8;
 	oldmode = (al >> 2) & 7;
-	current = d3_FloorTileTexResolution << g_633751;
+	current = d3_FloorTileTexResolution << d3_FloorTextureMipLevel;
 	if (d3_CurrentContextIndex == 0) {
 		if (*(int*) scene == 0x40) {
 			al = ((al & 0xe7) | 4);

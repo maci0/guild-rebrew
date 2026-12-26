@@ -502,7 +502,6 @@ void evt_RequestScriptExit(char*);
 void gm_CheckEntityObjectSlots(ENTITY_RECORD*, int, struct offer*, struct level*);
 int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 int d3snd_PlaySoundEffect(int, int, char*, int);
-extern unsigned char g_slot_table[];
 void cm_RequestChangeBits(int, int, int, int, int);
 void gm_ModifyHealth(int, int);
 int gm_SameEntityId(void);
@@ -524,11 +523,8 @@ int ai_FindEntityInFavorRange(
 	int* resultId
 );
 extern unsigned char g_entity_base[];
-extern int dword_100f1dc;
 extern int io_RightButtonReleased;
 extern unsigned short gm_LocalPlayerSlot;
-extern unsigned char byte_7f4e28[];
-extern unsigned int dword_7e46ac;
 extern int d2_DialogCloseRequested;
 extern int d2_CurrentWindowId;
 int gv_FindEntityGraveSlot(int a, unsigned char** out1, void** out2);
@@ -2684,7 +2680,7 @@ void d2_RunSeanceAction(char* e)
 	unsigned char v;
 
 	rec = gv_FindSlotEntryFiltered(
-		g_slot_table + gm_LocalPlayerSlot * 0x21c,
+		(unsigned char*) gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c,
 		e,
 		0,
 		(void*) ((int) gm_SameEntityId),
@@ -2704,9 +2700,9 @@ void d2_RunSeanceAction(char* e)
 		r = d2_RunSeanceMenu((int) e, (char*) &dlg, (int) &result);
 		d2_DestroyForm(dlg.dlg);
 		if (r != 0) {
-			cm_RequestChangeBits(*(int*) (g_slot_table + gm_LocalPlayerSlot * 0x21c + 4), 0x1cc, 4, 0x800000, 0);
+			cm_RequestChangeBits(*(int*) (gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c + 4), 0x1cc, 4, 0x800000, 0);
 			if (result.cost != 0) {
-				gm_ModifyHealth(*(int*) (g_slot_table + gm_LocalPlayerSlot * 0x21c + 4), -result.cost);
+				gm_ModifyHealth(*(int*) (gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c + 4), -result.cost);
 			}
 			switch (result.kind) {
 			case 1:
@@ -3021,12 +3017,12 @@ void d2_RunAlternLassenDialog(const unsigned char* entity)
 	r = io_AppendText((char*) 0x40a5);
 	ok = d2_GetWindowListItem(dlg, 2, r);
 	cancel = d2_GetWindowListItem(dlg, 2, r + 1);
-	dword_100f1dc = -1;
+	d2_DialogButtonAction = -1;
 	do {
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-		else if (dword_100f1dc != -1) {
+		else if (d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == ok) {
 				denied = 0;
 				found = 0;
@@ -3035,7 +3031,7 @@ void d2_RunAlternLassenDialog(const unsigned char* entity)
 					denied = 1;
 				}
 				i = 0;
-				pe = byte_7f4e28;
+				pe = (unsigned char*) gm_EntitySlotTable + 0x188;
 				do {
 					if (*pe != 0) {
 						found = (struct entry_s*) ((int) gm_EntitySlotTable + i * 0x21c);
@@ -3085,7 +3081,7 @@ void d2_RunAlternLassenDialog(const unsigned char* entity)
 						while (r != -1 && cm_GetCommandStatus(r) == 0) {
 							main_RunFrameLoop(0, 0x20007);
 						}
-						dword_7e46ac = 0x677c7;
+						main_LoopFlags = 0x677c7;
 						io_FormatTextBuffer(text, 0x40a7, *(unsigned short*) found->data);
 						d2_ShowModalMessageBox(text, 0);
 						d2_DialogCloseRequested = 1;

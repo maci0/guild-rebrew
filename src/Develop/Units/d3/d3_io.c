@@ -595,7 +595,6 @@ void d3_TransformMeshNormalsToView(char* object, char* mesh);
 #endif
 void d3_FreeObjectAnimation(void*);
 int d3_StepAnimFrame(D3_ANIMATION_OPTIONS, int, int, int, int);
-extern char g_1052a40[];
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 extern char str_empty[];
@@ -2519,7 +2518,7 @@ char* d3_LoadAnimStream(char* name, char* a, int b)
 	if (o != 0) {
 		*(char**) (o + 0x164) = *&d3_AnimListTail;
 		*&d3_AnimListTail = o;
-		*(char**) (o + 0x160) = (char*) &g_1052a40;
+		*(char**) (o + 0x160) = (char*) &d3_AnimListSentinel;
 		*(char**) (*(char**) (o + 0x164) + 0x160) = o;
 	}
 	return o;
@@ -2546,7 +2545,7 @@ char* d3_LoadAnimStream(char* name, char* a, int b)
 	if (o != 0) {
 		*(char**) (o + 0x164) = *&d3_AnimListTail;
 		*&d3_AnimListTail = o;
-		*(char**) (o + 0x160) = (char*) &g_1052a40;
+		*(char**) (o + 0x160) = (char*) &d3_AnimListSentinel;
 		*(char**) (*(char**) (o + 0x164) + 0x160) = o;
 	}
 	return o;

@@ -101,11 +101,6 @@ extern HWND dd_DriverCombo;
 extern HWND dd_DeviceCombo;
 extern DD_DRIVER dd_Drivers[];
 extern unsigned int dd_PixelFormatCode;
-extern void* g_631208;
-extern void* g_631210;
-extern unsigned char g_631220;
-extern unsigned char g_631222;
-extern unsigned char g_631223;
 extern HWND dd_Window;
 extern HBITMAP dd_DibSection;
 extern unsigned char dd_GlyphIndexTable[256];
@@ -2364,16 +2359,16 @@ char dd_InitDisplayMode(
 	while (rounded_bits & 7) {
 		rounded_bits++;
 	}
-	g_631222 = 0;
-	g_631223 = 0;
+	dd_BackBufferCleared = 0;
+	dd_BackBufferPresented = 0;
 	dd_BytesPerPixel = rounded_bits / 8;
 	dd_SoftwarePitchBytes = dd_BytesPerPixel * width;
 	dd_SoftwareBufferSize = dd_SoftwarePitchBytes * height;
-	g_631220 = dd_HasMmx();
+	dd_CpuHasMmx = dd_HasMmx();
 	dd_HasMode800x600 = 0;
 	dd_HasMode1024x768 = 0;
 	dd_HasMode1152x864 = 0;
-	if (g_631220 == 0) {
+	if (dd_CpuHasMmx == 0) {
 		return 0;
 	}
 	dd_BuildGlyphIndexTable(dd_GlyphIndexTable);
@@ -2499,10 +2494,10 @@ char dd_InitDisplayMode(
 		desc.caps = 0x2218;
 		if (triple_buffer) {
 			desc.back_buffer_count = 2;
-			d3d_LastResult = DD_METHOD(DD_CREATE_SURFACE, dd_DD, 0x18)(dd_DD, &desc, &g_631210, 0);
+			d3d_LastResult = DD_METHOD(DD_CREATE_SURFACE, dd_DD, 0x18)(dd_DD, &desc, &dd_FrontBuffer, 0);
 			if (d3d_LastResult != 0) {
 				desc.back_buffer_count = 1;
-				d3d_LastResult = DD_METHOD(DD_CREATE_SURFACE, dd_DD, 0x18)(dd_DD, &desc, &g_631210, 0);
+				d3d_LastResult = DD_METHOD(DD_CREATE_SURFACE, dd_DD, 0x18)(dd_DD, &desc, &dd_FrontBuffer, 0);
 				if (d3d_LastResult != 0) {
 					d3d_LogResultError(
 						DD_SOURCE,
@@ -2521,7 +2516,7 @@ char dd_InitDisplayMode(
 		}
 		else {
 			desc.back_buffer_count = 1;
-			d3d_LastResult = DD_METHOD(DD_CREATE_SURFACE, dd_DD, 0x18)(dd_DD, &desc, &g_631210, 0);
+			d3d_LastResult = DD_METHOD(DD_CREATE_SURFACE, dd_DD, 0x18)(dd_DD, &desc, &dd_FrontBuffer, 0);
 			if (d3d_LastResult != 0) {
 				d3d_LogResultError(
 					DD_SOURCE,
@@ -2534,9 +2529,10 @@ char dd_InitDisplayMode(
 				}
 			}
 		}
-		dd_SetSurfaceStringTag(g_631210, "dd_FrontBuffer", 0);
+		dd_SetSurfaceStringTag(dd_FrontBuffer, "dd_FrontBuffer", 0);
 		caps.caps = 4;
-		d3d_LastResult = DD_METHOD(DD_GET_ATTACHED_SURFACE, g_631210, 0x30)(g_631210, &caps, &g_631208);
+		d3d_LastResult =
+			DD_METHOD(DD_GET_ATTACHED_SURFACE, dd_FrontBuffer, 0x30)(dd_FrontBuffer, &caps, &dd_BackBuffer);
 		if (d3d_LastResult != 0) {
 			d3d_LogResultError(
 				DD_SOURCE,
@@ -2553,7 +2549,7 @@ char dd_InitDisplayMode(
 			ReportMessage("Could not restore dd_FrontBuffer!");
 			return 0;
 		}
-		dd_SetSurfaceStringTag(g_631208, "dd_BackBuffer", 0);
+		dd_SetSurfaceStringTag(dd_BackBuffer, "dd_BackBuffer", 0);
 		break;
 	case 1:
 	case 2:
@@ -2622,7 +2618,7 @@ char dd_InitDisplayMode(
 		desc.size = sizeof(desc);
 		desc.flags = 1;
 		desc.caps = 0x200;
-		d3d_LastResult = DD_METHOD(DD_CREATE_SURFACE, dd_DD, 0x18)(dd_DD, &desc, &g_631210, 0);
+		d3d_LastResult = DD_METHOD(DD_CREATE_SURFACE, dd_DD, 0x18)(dd_DD, &desc, &dd_FrontBuffer, 0);
 		if (d3d_LastResult != 0) {
 			d3d_LogResultError(DD_SOURCE, 0x550, "dd_DD->lpVtbl->CreateSurface(dd_DD, &ddsd, &dd_FrontBuffer, NULL)");
 			if (d3d_LastResult != 0) {
@@ -2630,7 +2626,7 @@ char dd_InitDisplayMode(
 				return 0;
 			}
 		}
-		dd_SetSurfaceStringTag(g_631210, "dd_FrontBuffer", 0);
+		dd_SetSurfaceStringTag(dd_FrontBuffer, "dd_FrontBuffer", 0);
 		d3d_LastResult = DD_METHOD(DD_CREATE_CLIPPER, dd_DD, 0x10)(dd_DD, 0, &dd_WindowClipper, 0);
 		if (d3d_LastResult != 0) {
 			d3d_LogResultError(DD_SOURCE, 0x557, "dd_DD->lpVtbl->CreateClipper(dd_DD, 0, &lpClipper, NULL)");
@@ -2643,7 +2639,7 @@ char dd_InitDisplayMode(
 		if (d3d_LastResult != 0) {
 			d3d_LogResultError(DD_SOURCE, 0x55d, "lpClipper->lpVtbl->SetHWnd(lpClipper, 0, dd_Window)");
 		}
-		d3d_LastResult = DD_METHOD(DD_SET_CLIPPER, g_631210, 0x70)(g_631210, dd_WindowClipper);
+		d3d_LastResult = DD_METHOD(DD_SET_CLIPPER, dd_FrontBuffer, 0x70)(dd_FrontBuffer, dd_WindowClipper);
 		if (d3d_LastResult != 0) {
 			d3d_LogResultError(DD_SOURCE, 0x55e, "dd_FrontBuffer->lpVtbl->SetClipper(dd_FrontBuffer, lpClipper)");
 		}
@@ -2692,7 +2688,7 @@ char dd_InitDisplayMode(
 		desc.caps = 0x2040;
 		desc.height = height;
 		desc.flags = 7;
-		d3d_LastResult = DD_METHOD(DD_CREATE_SURFACE, dd_DD, 0x18)(dd_DD, &desc, &g_631208, 0);
+		d3d_LastResult = DD_METHOD(DD_CREATE_SURFACE, dd_DD, 0x18)(dd_DD, &desc, &dd_BackBuffer, 0);
 		if (d3d_LastResult != 0) {
 			d3d_LogResultError(DD_SOURCE, 0x570, "dd_DD->lpVtbl->CreateSurface(dd_DD, &ddsd, &dd_BackBuffer, NULL)");
 			if (d3d_LastResult != 0) {
@@ -2705,7 +2701,7 @@ char dd_InitDisplayMode(
 			ReportMessage("Could not restore dd_FrontBuffer(window)!");
 			return 0;
 		}
-		dd_SetSurfaceStringTag(g_631208, "dd_BackBuffer", 0);
+		dd_SetSurfaceStringTag(dd_BackBuffer, "dd_BackBuffer", 0);
 		break;
 	case 0:
 		dc = GetDC(dd_Window);
@@ -2846,7 +2842,7 @@ char dd_InitDisplayMode(
 #endif
 		}
 		format.size = sizeof(format);
-		d3d_LastResult = DD_METHOD(DD_GET_PIXEL_FORMAT, g_631210, 0x54)(g_631208, &format);
+		d3d_LastResult = DD_METHOD(DD_GET_PIXEL_FORMAT, dd_FrontBuffer, 0x54)(dd_BackBuffer, &format);
 		if (d3d_LastResult != 0) {
 			d3d_LogResultError(DD_SOURCE, 0x5b7, "dd_FrontBuffer->lpVtbl->GetPixelFormat(dd_BackBuffer, &ddpf)");
 		}

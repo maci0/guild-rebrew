@@ -836,7 +836,6 @@ typedef struct {
 extern int d3_MegaCamera;
 #ifdef REBREW_GOLD
 extern VECTOR3 d3_SceneLightingVec;
-extern int d3_SceneBackgroundColor;
 void wr_object(int, Node*);
 #endif
 
@@ -866,7 +865,7 @@ void d3_SaveScene(const char* name, void* stream)
 	vfs_WriteVec3(s, &d3_SceneAmbientColor);
 	vfs_WriteVec3(s, &d3_SceneLightingVec);
 	vfs_WriteInt(s, ((SCENE_CONFIG*) d3_ActiveScene)->xb4);
-	vfs_WriteInt(s, d3_SceneBackgroundColor);
+	vfs_WriteInt(s, d3_FogColor);
 	((void (*)(void*, float)) vfs_WriteInt)(s, d3_SceneFogStart);
 	((void (*)(void*, float)) vfs_WriteInt)(s, d3_SceneFogEnd);
 	for (i = 0; i < 7; i++) {

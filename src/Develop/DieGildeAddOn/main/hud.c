@@ -329,13 +329,12 @@ extern void evt_RequestScriptExit(void*, ...);
 extern int ch_SelectedCharacter;
 extern int d3_CurrentContextIndex;
 extern char cm_SaveRequestTitle[];
-extern int g_7f4c00;
-extern int g_7f4c04;
+extern int d2_ScreenHalfWidth;
 extern char g_7f4cf4[];
 extern void* g_7f4e1c[];
 extern short g_f8a674;
 extern short g_f8a676;
-extern unsigned char g_slot_table[];
+extern unsigned char io_KeyDownTable[];
 extern int gm_AllEntitiesControllable;
 extern char* gm_CityEntity;
 extern int gm_DebugCheatSlotIndex;
@@ -355,7 +354,7 @@ extern void he_RunQueuedActions();
 extern char* he_StartHandlungSearch(int, ...);
 extern int init_AllocateGebaeudeSceneSlot(unsigned char*);
 extern char io_LeftControlKeyDown;
-extern char io_TabKeyDown;
+extern float d3_CameraReservedHeight;
 extern char lb_QuickChatBuffer[];
 extern void ls_SaveNetworkGame(char*, char*);
 extern int main_D2TickEnabled;
@@ -2959,7 +2958,7 @@ void d2_RefreshTownView(unsigned char refreshFlags, int groundplanId)
 	void* res;
 	HUD_WINDOW* w;
 
-	if (g_slot_table[2 + gm_LocalPlayerSlot * 0x21c] != 6) {
+	if (((unsigned char*) gm_EntitySlotTable)[2 + gm_LocalPlayerSlot * 0x21c] != 6) {
 		return;
 	}
 #ifdef REBREW_GOLD
@@ -3024,7 +3023,7 @@ void d2_RefreshTownView(unsigned char refreshFlags, int groundplanId)
 		d2_HudFamilyTreeButtonId = d2_AddElementToWindow(
 			0x10,
 			8,
-			*(int*) (g_slot_table + 0x54 + gm_LocalPlayerSlot * 0x21c),
+			*(int*) (gm_EntitySlotTable + 0x54 + gm_LocalPlayerSlot * 0x21c),
 			d2_HudTopBarWindowId
 		);
 		HUD_CONTROL(d2_HudFamilyTreeButtonId).HUD_FLAGS = 0x43;
@@ -3187,7 +3186,7 @@ void d2_RefreshTownView(unsigned char refreshFlags, int groundplanId)
 			strcpy(text, name);
 			d2_SetLabelText(d2_HudPlayerTitleButtonId, text);
 		}
-		sprintf(text, "%i", *(int*) (g_slot_table + 0x194 + gm_LocalPlayerSlot * 0x21c));
+		sprintf(text, "%i", *(int*) (gm_EntitySlotTable + 0x194 + gm_LocalPlayerSlot * 0x21c));
 		d2_DrawDefaultFontText(WINDOW_X(d2_HudTopBarWindowId) + 0x23a, 0x17, d2_ScreenSurface, text, 0);
 		if (d2_HudRankingButtonId != -1) {
 			d2_PositionControl(WINDOW_X(d2_HudTopBarWindowId) + d2_LastTextWidth + 0x23d, 0x18, d2_HudRankingButtonId);
@@ -3238,7 +3237,7 @@ void d2_RefreshTownView(unsigned char refreshFlags, int groundplanId)
 			else {
 				si = gm_ActiveTownIndex;
 			}
-			val = gm_QueryEntitySum(*(int*) (g_slot_table + 0x178 + gm_LocalPlayerSlot * 0x21c), si) +
+			val = gm_QueryEntitySum(*(int*) (gm_EntitySlotTable + 0x178 + gm_LocalPlayerSlot * 0x21c), si) +
 				  d2_PendingTradeCartCostDelta;
 		}
 		else {
@@ -3268,13 +3267,13 @@ void d2_RefreshTownView(unsigned char refreshFlags, int groundplanId)
 #else
 		if (HUD_CONTROL(d2_HudFamilyTreeButtonId).value_008 !=
 #endif
-			*(int*) (g_slot_table + 0x54 + gm_LocalPlayerSlot * 0x21c)) {
+			*(int*) (gm_EntitySlotTable + 0x54 + gm_LocalPlayerSlot * 0x21c)) {
 			d2_DestroyElement(d2_HudFamilyTreeButtonId);
 			d2_HudFamilyTreeButtonId = -1;
 			d2_HudFamilyTreeButtonId = d2_AddElementToWindow(
 				0x10,
 				8,
-				*(int*) (g_slot_table + 0x54 + gm_LocalPlayerSlot * 0x21c),
+				*(int*) (gm_EntitySlotTable + 0x54 + gm_LocalPlayerSlot * 0x21c),
 				d2_HudTopBarWindowId
 			);
 			HUD_CONTROL(d2_HudFamilyTreeButtonId).HUD_FLAGS = 3;
@@ -5139,7 +5138,7 @@ int d3_UpdateMouseDragCamera(void)
 	if (io_LeftButtonHeld != 0) {
 		p = d3_ActiveCamera;
 		if (p != 0 && io_MiddleButtonHeld != 0) {
-			if (io_TabKeyDown != 0) {
+			if (io_KeyDownTable[0x0f] != 0) {
 				d[0] = (float) ((int) my - d3_CameraDragLastY) * 0.0025f + *(float*) (p + 0x84);
 				*(float*) d3_MouseDragRotation = d[0];
 				sc = (double) *(float*) (p + 0x88);
@@ -5191,7 +5190,7 @@ int d3_UpdateMouseDragCamera(void)
 		v.x = m[8] * d[2] + m[4] * d[1] + m[0] * d[0];
 		v.y = m[9] * d[2] + m[5] * d[1] + m[1] * d[0];
 		v.z = m[10] * d[2] + m[6] * d[1] + m[2] * d[0];
-		if (io_TabKeyDown != 0) {
+		if (io_KeyDownTable[0x0f] != 0) {
 			sc = ((double) (d3_CameraDragLastY - (int) io_PolledCursorY) * 2.5);
 			b[0] = ((double) sc * 0.0);
 			b[1] = (float) sc;
@@ -5855,7 +5854,7 @@ int d3_UpdateCameraController(void)
 			if (!(main_LoopFlags & 0x8000)) {
 				d3_UpdateCameraFromMouse();
 			}
-			if (cut_CameraUpdateEnabled[0] != 0 && io_TabKeyDown == 0) {
+			if (cut_CameraUpdateEnabled[0] != 0 && io_KeyDownTable[0x0f] == 0) {
 				d3_AdjustCameraHeight();
 			}
 			if (d3_CameraPanActive != 0 && main_FrameLoopDepth == main_BaseFrameLoopDepth &&
@@ -6546,8 +6545,6 @@ typedef struct {
 	unsigned char pad[0x24c];
 } H63_BUILDING_PROTOTYPE;
 
-extern H63_BUILDING_PROTOTYPE* g_868050;
-
 int gm_GetSeason(int*);
 /* removed conflicting char d3_SelectSceneContext(int, int); */
 /* removed conflicting: char* d3_FindSceneObject(char* rootObj, int flags, int matchPtr, char* matchName); */
@@ -6571,8 +6568,8 @@ void gm_UpdateBuildingSmokeEffect(unsigned char* b)
 	float ft;
 	float v[4];
 
-	season = gm_GetSeason(&g_7f4c00);
-	if (g_868050[*b].category == 7 || *(int*) (b + 0x61) == 0) {
+	season = gm_GetSeason((int*) &gm_GameTime);
+	if (((H63_BUILDING_PROTOTYPE*) lpGebaeudePROT)[*b].category == 7 || *(int*) (b + 0x61) == 0) {
 		return;
 	}
 
@@ -6604,7 +6601,7 @@ create:
 	if (*(int*) (b + 0x95) != -1) {
 		return;
 	}
-	ft = (g_7f4c04 & 0xffff);
+	ft = (gm_GameTime.b & 0xffff);
 	if (!(ft >= gm_BuildingOpenHours[season])) {
 		return;
 	}
@@ -8030,7 +8027,7 @@ void sv_UpdateSceneHover(void)
 		}
 		if (sv_HoveredObjekt) {
 			v = *(unsigned short*) sv_HoveredObjekt;
-			name = g_item_def_table + (v << 6) + v;
+			name = lpObjektePROT + (v << 6) + v;
 			if ((*name == 6 || *name == 2) && (d2_ScratchEntityUiFlags & 0x4000)) {
 				sprintf(
 					d2_HoverTextBuffer,
@@ -8116,7 +8113,7 @@ void sv_UpdateSceneHover(void)
 					text = gm_QueryEntities(*(unsigned int*) (target + 0x5d), 1, 4, 2);
 				}
 				while (text) {
-					name = g_item_def_table + (*(unsigned short*) text << 6) + *(unsigned short*) text;
+					name = lpObjektePROT + (*(unsigned short*) text << 6) + *(unsigned short*) text;
 					if (!strcmpi(key, name + 1)) {
 						break;
 					}
@@ -8281,7 +8278,7 @@ void sv_ResetSelectionState(void)
 	}
 	do {
 		id = *entity;
-		if ((unsigned char) g_item_def_table[id * 65] == 0x1d) {
+		if ((unsigned char) lpObjektePROT[id * 65] == 0x1d) {
 			*(int*) ((char*) entity + 0x20) &= 0xfffffffd;
 		}
 	} while ((entity = gm_NextEntityQueryMatch()) != 0);
@@ -10280,11 +10277,17 @@ void d2_DrawCameraScrollArrows(void)
 	}
 	d2_SetClipRect(0, 0, *(int*) (d2_ScreenSurface + 4), *(int*) (d2_ScreenSurface + 8));
 	if (bottomState == 2) {
-		d2_DrawSpriteFromSet(d2_CenterX - 0x10, d2_ScreenHeight - 0x20, d2_ScreenSurface, (D2_SPRITE_SET*) resource, 0);
+		d2_DrawSpriteFromSet(
+			d2_ScreenHalfWidth - 0x10,
+			d2_ScreenHeight - 0x20,
+			d2_ScreenSurface,
+			(D2_SPRITE_SET*) resource,
+			0
+		);
 	}
 	else if (bottomState == 1) {
 		d2_DrawSpriteFromSet(
-			d2_CenterX - 0x10,
+			d2_ScreenHalfWidth - 0x10,
 			d2_ScreenHeight - 0x20,
 			d2_ScreenSurface,
 			(D2_SPRITE_SET*) resource,
@@ -10304,10 +10307,10 @@ void d2_DrawCameraScrollArrows(void)
 		d2_DrawSpriteFromSet(d2_ViewportWidth - 0x96, d2_DialogCenterY, d2_ScreenSurface, (D2_SPRITE_SET*) resource, 5);
 	}
 	if (topState == 2) {
-		d2_DrawSpriteFromSet(d2_CenterX - 0x10, 0x38, d2_ScreenSurface, (D2_SPRITE_SET*) resource, 6);
+		d2_DrawSpriteFromSet(d2_ScreenHalfWidth - 0x10, 0x38, d2_ScreenSurface, (D2_SPRITE_SET*) resource, 6);
 	}
 	else if (topState == 1) {
-		d2_DrawSpriteFromSet(d2_CenterX - 0x10, 0x38, d2_ScreenSurface, (D2_SPRITE_SET*) resource, 7);
+		d2_DrawSpriteFromSet(d2_ScreenHalfWidth - 0x10, 0x38, d2_ScreenSurface, (D2_SPRITE_SET*) resource, 7);
 	}
 }
 
@@ -10499,7 +10502,7 @@ void d2_UpdateBuildingCameraAndUi(unsigned int flags)
 			}
 			if (io_RightButtonReleased &&
 				(sv_SelectionGuardFlag != 0 ||
-				 (d2_SelectedItem != 0 && g_item_def_table[*(unsigned short*) d2_SelectedItem * 0x41] == 0x1d))) {
+				 (d2_SelectedItem != 0 && lpObjektePROT[*(unsigned short*) d2_SelectedItem * 0x41] == 0x1d))) {
 				sv_ResetSelectionState();
 				io_ClearInputButtonFlags(0x10);
 			}
@@ -10695,11 +10698,11 @@ void d2_DrawStatusBannerText(void)
 	if (d2_StatusBannerText[0] != 0) {
 		d2_SelectFont(0x53);
 		if (main_LoopFlags & 0x8000) {
-			x = d2_CenterX - 0x12c;
+			x = d2_ScreenHalfWidth - 0x12c;
 			y = (d2_UiCenterScale * 505.0f);
 		}
 		else {
-			x = d2_CenterX - 0x12c;
+			x = d2_ScreenHalfWidth - 0x12c;
 			y = (d2_UiCenterScale * 575.0f);
 		}
 		d2_DrawWordWrappedText(x, y, 0x258, 0x18, d2_ScreenSurface, d2_StatusBannerText, 0x28);
@@ -11357,8 +11360,8 @@ void d3_BeginSelectionBox(void)
 	int a;
 	int b;
 
-	a = MINV(MAXV(d3_ViewportLeft, io_ActiveCursorX), d3_ViewportRight - 1);
-	b = MINV(MAXV(d3_ViewportTop, io_ActiveCursorY), d3_ViewportBottom - 1);
+	a = MINV(MAXV(d3_ViewportRect[0], io_ActiveCursorX), d3_ViewportRect[2] - 1);
+	b = MINV(MAXV(d3_ViewportRect[1], io_ActiveCursorY), d3_ViewportRect[3] - 1);
 	d3_SelectionBoxStartX = a;
 	d3_SelectionBoxEndX = a;
 	d3_SelectionBoxActive = 1;
@@ -11424,8 +11427,8 @@ void d3_UpdateCharacterBoxSelection(void)
 	int i;
 
 	if (d3_SelectionBoxActive != 0) {
-		d3_SelectionBoxEndX = MINV(MAXV(d3_ViewportLeft, io_ActiveCursorX), d3_ViewportRight - 1);
-		d3_SelectionBoxEndY = MINV(MAXV(d3_ViewportTop, io_ActiveCursorY), d3_ViewportBottom - 1);
+		d3_SelectionBoxEndX = MINV(MAXV(d3_ViewportRect[0], io_ActiveCursorX), d3_ViewportRect[2] - 1);
+		d3_SelectionBoxEndY = MINV(MAXV(d3_ViewportRect[1], io_ActiveCursorY), d3_ViewportRect[3] - 1);
 		x0 = MINV(d3_SelectionBoxStartX, d3_SelectionBoxEndX);
 		y0 = MINV(d3_SelectionBoxStartY, d3_SelectionBoxEndY);
 		x1 = MAXV(d3_SelectionBoxStartX, d3_SelectionBoxEndX);
@@ -13480,16 +13483,16 @@ void d2_UpdateViewportCenter(int flags)
 {
 	if (flags & 0x40) {
 		if (flags & 0x100) {
-			d2_CenterX = (d3_ViewportWidthF * 0.5f + d3_ViewportX - d2_UiCenterScale * 6.0f);
+			d2_ScreenHalfWidth = (d3_ViewportWidthF * 0.5f + d3_ViewportX - d2_UiCenterScale * 6.0f);
 			d2_DialogCenterY = (d3_ViewportHeightF * 0.5f + d2_UiCenterScale * 10.0f + d3_ViewportY);
 		}
 		else {
-			d2_CenterX = (d3_ViewportWidthF * 0.5f + d3_ViewportX);
+			d2_ScreenHalfWidth = (d3_ViewportWidthF * 0.5f + d3_ViewportX);
 			d2_DialogCenterY = (d3_ViewportHeightF * 0.5f + d3_ViewportY);
 		}
 	}
 	else {
-		d2_CenterX = d2_ViewportWidth >> 1;
+		d2_ScreenHalfWidth = d2_ViewportWidth >> 1;
 		d2_DialogCenterY = d2_ScreenHeight >> 1;
 	}
 }

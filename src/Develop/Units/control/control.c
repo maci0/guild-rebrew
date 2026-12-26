@@ -32,7 +32,6 @@
 
 #if defined(REBREW_GOLD)
 #define INPUT_STATE_C_ADDR ((int) &io_ActiveInputCursorX + 0x20)
-#define g_14ce980 g_1467440
 #else
 #define INPUT_STATE_C_ADDR ((int) io_ActiveInputState + 0x20)
 #endif
@@ -198,12 +197,6 @@ extern int io_MiddleClickDownTick;
 
 #if !defined(REBREW_GOLD)
 extern volatile int tb_TimerTicks;
-#endif
-
-#if defined(REBREW_GOLD)
-extern IoInputSlot g_1467440[];
-#else
-extern IoInputSlot g_14ce980[];
 #endif
 
 extern int io_QueuedInputFirstPending;
@@ -910,8 +903,8 @@ void io_UpdateMouseClickState(void)
 			if (i < 0x1f) {
 			store_slot:
 				i++;
-				memcpy((void*) &g_14ce980[i], (void*) io_ActiveInputState, 0x4c);
-				g_14ce980[i].v[18] = 1;
+				memcpy((void*) &io_QueuedInputStates[i], (void*) io_ActiveInputState, 0x4c);
+				io_QueuedInputStates[i].pending = 1;
 			}
 		}
 	}

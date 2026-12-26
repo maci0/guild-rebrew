@@ -198,9 +198,6 @@ char* d3_SelectObjectLod(char* object);
 void d3_TransformDirectionToView(char* o, char* ref, D3_LIGHT_VEC3* v, D3_LIGHT_VEC3* out);
 char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (*callback)(char*, void*), void* context);
 void d3_TransformMorphNormalsToView(char* object, char* mesh, char* morph_frame);
-extern int g_633b0c;
-extern int g_633b08;
-extern int g_633b10;
 char d3_FreeObjectLightNodes(char* obj, int id);
 #else
 typedef struct D3_FLICKER_ANIM {
@@ -345,7 +342,6 @@ int d3_SceneRenderLock = 0;
 int d3_MaxLightingUpdateVerts = 512;
 int d3_MaxGeometryUpdateVerts = 128;
 int d3_MirrorRenderFlags;
-float d3_AcosFalloffLut[1];
 float d3_FloorLightFalloffTable[1024];
 #else
 int d3_MaxLightingUpdateVerts = 0;
@@ -1294,14 +1290,14 @@ void d3_InitSineTable(int max_lighting_verts, int max_geometry_verts)
 	int i;
 
 	for (i = 0; i < 0x400; i++) {
-		d3_AcosFalloffLut[i + 1] = 1.0f - (float) acos((float) i * 0.0009765625f) * 0.636619747f;
+		d3_FloorLightFalloffTable[i] = 1.0f - (float) acos((float) i * 0.0009765625f) * 0.636619747f;
 	}
 
 	d3_MaxLightingUpdateVerts = max_lighting_verts;
 	d3_MaxGeometryUpdateVerts = max_geometry_verts;
-	g_633b0c = 0;
-	g_633b08 = 0;
-	g_633b10 = 0;
+	d3_FrameUpdatedObjectCount = 0;
+	d3_SineTableReady = 0;
+	LightingUpdateCount = 0;
 }
 
 /* ADDRESS: GOLD 0x00453980 */

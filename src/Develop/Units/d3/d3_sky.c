@@ -115,7 +115,6 @@ void d3_NormalizeVector(float* v);
 
 #ifdef REBREW_GOLD
 extern unsigned char d3_HardwareRendering;
-extern int d3_SceneBackgroundColor;
 void d3d_BeginScene(unsigned char fog, int color, unsigned char light);
 void d3d_SetBlendAndAlphaState(unsigned char blend, unsigned char additive, unsigned char test);
 
@@ -522,7 +521,7 @@ unsigned char d3_UpdateAndRenderSky(SKY_DOME* dome)
 			}
 			if (first_visible_layer != 0 && dome->vertex_count > 0 && d3_SceneRenderLock <= 1) {
 				d3_SceneRenderLock++;
-				d3d_BeginScene(d3_FogEnabled, d3_SceneBackgroundColor, 0);
+				d3d_BeginScene(d3_FogEnabled, d3_FogColor, 0);
 				do {
 					d3_RenderSkyLayer(dome, first_visible_layer);
 					first_visible_layer = first_visible_layer->next;

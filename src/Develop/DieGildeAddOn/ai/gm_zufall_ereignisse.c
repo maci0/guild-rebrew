@@ -2086,6 +2086,15 @@ int gm_HandleLocalTransportTheft(void)
 }
 
 #endif
+#if defined(REBREW_GOLDDETL) || defined(REBREW_GOLDDE)
+/* ADDRESS: GOLDDETL 0x004a7c70 */
+/* ADDRESS: GOLDDE 0x004b9810 */
+int gm_HandleMsgReturnUnsupported(void)
+{
+	return 0x400;
+}
+#endif
+
 /* ADDRESS: GOLDTL 0x004b9bd0 */
 /* ADDRESS: GOLDDETL 0x004a7c80 */
 /* ADDRESS: GOLDDE 0x004b9820 */
@@ -2894,14 +2903,14 @@ int gm_NotifyEntityEventTarget(void* request)
 	return 0x400;
 }
 
+#if !defined(REBREW_GOLDDETL) && !defined(REBREW_GOLDDE)
 /* ADDRESS: GOLDTL 0x004bb080 */
-/* ADDRESS: GOLDDETL 0x004a7c70 */
 /* ADDRESS: GOLD 0x004bacb0 */
-/* ADDRESS: GOLDDE 0x004b9810 */
 int gm_HandleMsgReturnUnsupported(void)
 {
 	return 0x400;
 }
+#endif
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x004bb090 */

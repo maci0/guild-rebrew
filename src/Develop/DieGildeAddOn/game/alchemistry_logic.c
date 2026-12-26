@@ -647,7 +647,7 @@ int ahm_LoadAlchemyDataIni(void)
 	int v;
 	double f;
 
-	GetModuleFileNameA((HMODULE) main_Instance, path, 0x104);
+	GetModuleFileNameA(*(HMODULE*) main_AppInstance, path, 0x104);
 	p = strrchr(path, 0x5c);
 	p[1] = 0;
 	strcat(path, "alchemy_data.ini");

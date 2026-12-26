@@ -807,11 +807,7 @@ int d2_RunChooseHistoryLevelDialog(int n)
 	if (main_RunFrameLoop(d2_RunChooseMissionDialog, main_LoopFlags) != 0) {
 		do {
 			d2_UpdateRadioGroup(list);
-#if defined(REBREW_GOLD)
-			if (d2_DialogButtonAction == 0) {
-#else
-			if (d2_DialogButtonAction == 2) {
-#endif
+			if (d2_DialogButtonAction == DIALOG_ACTION_CONFIRM) {
 				if (d2_CurrentElementId == b6) {
 					gm_SelectedMissionIndex = -1;
 					r = 0xff;

@@ -202,7 +202,7 @@ void d3_RasterizeHeightTriangle(
 #endif
 
 #if defined(REBREW_GOLD)
-extern int g_fc2de0;
+extern void* d3_PolyList1;
 #endif
 void d3_VisitSceneObjects(int scene, int node, int flags, void* callback, void* context);
 
@@ -1239,11 +1239,11 @@ void d3sm_Rebuild(int* m, unsigned char* t)
 		}
 	}
 	d3_PolyListCount = 0;
-	(*(int*) &d3_PolyListWritePtr) = g_fc2de0;
+	d3_PolyListWritePtr = (int*) d3_PolyList1;
 	d3_VisitSceneObjects((int) d3_ActiveScene, 0, 0x40, (void (*)(void)) d3_ProjectObjectToSupermap, m);
 	d3_RadixSortRenderEntries(d3_PolyListCount, 0);
 	for (i = 0; i < d3_PolyListCount; i++) {
-		face = ((D3SM_ENTRY*) g_fc2de0)[i].face;
+		face = ((D3SM_ENTRY*) d3_PolyList1)[i].face;
 		if (face->flags & 0x40) {
 			/* degenerate triangle: shift the extreme vertex and spread
 			 * the plane offset over the two remaining vertices */
@@ -1298,7 +1298,7 @@ void d3sm_Rebuild(int* m, unsigned char* t)
 		d3_RasterizeHeightTriangle(uvs, depths, m[10], m[8], face->verts[0]->draw_flags, m[9], steps);
 	}
 	d3_PolyListCount = 0;
-	(*(int*) &d3_PolyListWritePtr) = g_fc2de0;
+	d3_PolyListWritePtr = (int*) d3_PolyList1;
 	if (m[9]) {
 		((void (*)(int*, int, int)) d3_RelabelMatchingCells)(m, 0xb, 0xc);
 		for (i = 0; i < m[8]; i++) {

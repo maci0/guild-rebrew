@@ -421,6 +421,15 @@ int d2_CheckActionBlocker(char*, int);
 char* gm_SearchTable67(int);
 extern char str_empty[];
 
+#if defined(REBREW_GOLD)
+/* ADDRESS: GOLD 0x0053ba90 */
+/* ADDRESS: GOLDDE 0x0053b830 */
+int gm_AlwaysAllowSpecialObjectUse(void)
+{
+	return 1;
+}
+#endif
+
 /* ADDRESS: GOLD 0x5cf970 */
 /* ADDRESS: GOLDDETL 0x005bd430 */
 /* ADDRESS: GOLD 0x005cf970 */
@@ -920,10 +929,8 @@ __inline static void send_hit(int id)
 	cm_SendCopyEntityData(&s);
 }
 
-#if !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLDDETL) && !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x005dcba0 */
-/* ADDRESS: GOLD 0x0053ba90 */
-/* ADDRESS: GOLDDE 0x0053b830 */
 int gm_AlwaysAllowSpecialObjectUse(void)
 {
 	return 1;

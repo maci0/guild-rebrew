@@ -238,15 +238,13 @@ typedef void(__stdcall* D2_COM_RESET_FN)(void*);
 #endif
 
 #if defined(REBREW_GOLD)
+#include "Develop/Units/dd_vesa/dd_vesa.h"
+
 extern int DialogArgument1;
 extern int dd_DisplayMode;
 extern int dd_SurfacePitchPixels;
-extern GFX_HANDLE* g_631208;
-extern GFX_DDRAW* g_631204;
 int d2_PackColorForPixelFormat(unsigned char r, unsigned char g, unsigned char b);
 void gfx_UnpackPixelRgb(int color, unsigned char* red, unsigned char* green, unsigned char* blue);
-char dd_SetSurfaceStringTag(void* surface, char* text, unsigned char tag);
-void dd_ReleaseSurface(void* surface);
 int d3_UnlockSurface(void* surface);
 
 #else
@@ -2065,7 +2063,7 @@ GFX_SURFACE* d2_CreateSurface(GFX_SURFACE* pSrc, int flags)
 		loc.ddsd.dwSize = 0x7c;
 
 		if ((flags & 1) != 0) {
-			g_631208->vtbl->GetSurfaceDesc(g_631208, &loc.ddsd);
+			((GFX_HANDLE*) dd_BackBuffer)->vtbl->GetSurfaceDesc((GFX_HANDLE*) dd_BackBuffer, &loc.ddsd);
 			loc.ddsd.dwFlags = 0x1007;
 			if (flags & 8) {
 				loc.ddsd.dwCaps = 0x840;
@@ -2110,7 +2108,8 @@ GFX_SURFACE* d2_CreateSurface(GFX_SURFACE* pSrc, int flags)
 			loc.ddsd.ddpfPixelFormat.dwRGBBitCount = (DWORD) s->bpp;
 		}
 
-		d3d_LastResult = (int) g_631204->vtbl->CreateSurface(g_631204, &loc.ddsd, &loc.dd_DDSOne, 0);
+		d3d_LastResult =
+			(int) ((GFX_DDRAW*) dd_DD)->vtbl->CreateSurface((GFX_DDRAW*) dd_DD, &loc.ddsd, &loc.dd_DDSOne, 0);
 		if (d3d_LastResult != 0) {
 			d3d_LogResultError(
 				"D:\\develop\\Units\\d2.v1\\GFX.C",

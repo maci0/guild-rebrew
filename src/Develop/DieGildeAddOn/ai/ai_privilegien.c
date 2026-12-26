@@ -352,14 +352,17 @@ int ai_CheckAction01dPredicate(void)
 	return gm_RandomMod(4) == 0;
 }
 
+#if !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x004a8d30 */
 /* ADDRESS: GOLD 0x004a8c10 */
-/* ADDRESS: GOLDDETL 0x00529e60 */
 /* ADDRESS: GOLDDE 0x004a8c10 */
 int ai_PrivilegeAction33AlwaysAllowed(void)
 {
 	return 1;
 }
+#else
+int ai_PrivilegeAction33AlwaysAllowed(void);
+#endif
 
 /* ADDRESS: GOLDTL 0x004a8d40 */
 /* ADDRESS: GOLDDETL 0x00497080 */
@@ -1878,3 +1881,11 @@ int ai_RequestBuyGood(char* actor, char* good, char* target)
 	cm_SendTraceEnd("buy dunkle ecke");
 	return 1;
 }
+
+#if defined(REBREW_GOLDDETL)
+/* ADDRESS: GOLDDETL 0x00529e60 */
+int ai_PrivilegeAction33AlwaysAllowed(void)
+{
+	return 1;
+}
+#endif

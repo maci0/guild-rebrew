@@ -1,6 +1,7 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/game_timestamp.h"
 
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/d2_window.h"
@@ -161,9 +162,22 @@ extern s_1015f4c d2_WindowMetricsView[];
 #endif
 extern CARD_GAME d2_CardGameState;
 
-#if defined(REBREW_GOLD)
-extern unsigned short gm_GameTimeHour;
-#endif
+#pragma pack(push, 2)
+typedef struct {
+	int year;
+	union {
+		int pair;
+		struct {
+			unsigned short hour;
+			unsigned short minute;
+		} parts;
+	} time;
+	int slice;
+	short tail;
+} GAME_CLOCK_VIEW;
+#pragma pack(pop)
+
+#define gameClock (*(GAME_CLOCK_VIEW*) &gm_GameTime)
 extern unsigned char g_14cf701;
 extern unsigned char g_14cf71e;
 ENTITY_TABLE_ENTRY* gm_GetEntityTableEntry(char*);
@@ -342,7 +356,7 @@ int d2_RunCardGameDialog(void)
 		return 0;
 	}
 	geld = gm_AmountToUnits(gm_CalcPersonWealth(gm_LocalPlayerSlot), gm_ActiveTownIndex);
-	if (gm_RandomFloat01() < spieler_eintrag->f_60 && gm_GameTimeHour > 11 && geld >= 10000) {
+	if (gm_RandomFloat01() < spieler_eintrag->f_60 && gameClock.time.parts.hour > 11 && geld >= 10000) {
 		spieler_eintrag->f_60 = spieler_eintrag->f_60 * 0.66f - 0.1f;
 		g_14cf71e = 0;
 		if (!d2_OpenPokerDialog()) {

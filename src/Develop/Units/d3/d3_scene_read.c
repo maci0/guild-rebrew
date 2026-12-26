@@ -1449,8 +1449,10 @@ extern unsigned char d3_NoTextures;
 extern unsigned char io_KeyDownTable[256];
 extern char io_ShiftKeyDown;
 extern char io_LeftControlKeyDown;
-extern char io_TabKeyDown;
 extern int d3_TopViewCamera;
+
+#define activeCursorX (((short*) &io_ActiveCursorX)[0])
+#define activeCursorY (((short*) &io_ActiveCursorX)[1])
 extern int d3_FrontViewCamera;
 extern int d3_SideViewCamera;
 extern const float d3_UnitAxisVectors[3];
@@ -1821,8 +1823,8 @@ char d3_UpdateFreeCameraInput(void)
 	vertical_orbit_delta = 0.0f;
 	horizontal_orbit_delta = 0.0f;
 	if (io_LeftButtonPressed != 0) {
-		d3_FreeCamLastMouseX = io_ActiveCursorX;
-		d3_FreeCamLastMouseY = io_ActiveCursorY;
+		d3_FreeCamLastMouseX = activeCursorX;
+		d3_FreeCamLastMouseY = activeCursorY;
 	}
 	else if (
 		io_LeftButtonHeld != 0 && *(int*) (d3_DebugSelectedNode + 0x218) != 0 &&
@@ -1897,7 +1899,7 @@ char d3_UpdateFreeCameraInput(void)
 	if (io_RightButtonHeld == 0 && io_LeftButtonHeld == 0 && CursorOsBypass == 0) {
 		CursorOsBypass = 1;
 		d2_ToggleMouseClipBounds(1);
-		io_SetMouseCursorPos(io_ActiveCursorX, io_ActiveCursorY);
+		io_SetMouseCursorPos(activeCursorX, activeCursorY);
 	}
 	if (io_MouseWheelDown != 0) {
 		rotate[2] = rotate[2] + 100.0f;
@@ -1907,7 +1909,7 @@ char d3_UpdateFreeCameraInput(void)
 		rotate[2] = rotate[2] - 100.0f;
 		position_or_input_changed = 1;
 	}
-	if (io_TabKeyDown != 0) {
+	if (io_KeyDownTable[0x0f] != 0) {
 		position_or_input_changed = 1;
 	}
 	else if (position_or_input_changed == 0 && rotation_changed == 0) {
@@ -1925,7 +1927,7 @@ char d3_UpdateFreeCameraInput(void)
 	}
 	else {
 		rotate[0] = horizontal_drag_delta;
-		rotate[1] = (float) ((unsigned char) io_TabKeyDown * 0x28) + vertical_drag_delta;
+		rotate[1] = (float) (io_KeyDownTable[0x0f] * 0x28) + vertical_drag_delta;
 	}
 	if (position_or_input_changed != 0 || rotation_changed != 0) {
 		char transform_change_flags = d3_StepObjectBasisTransform(

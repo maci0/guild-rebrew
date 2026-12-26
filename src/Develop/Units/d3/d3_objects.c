@@ -3065,7 +3065,7 @@ void d3_SetViewport(float w, float h, float x, float y, float znear, float zfar,
 	int right;
 	int bottom;
 
-	if (d3_ViewportWidthF == w && d3_ViewportHeightF == h && d3_ViewportLeft == x && d3_ViewportTop == y &&
+	if (d3_ViewportWidthF == w && d3_ViewportHeightF == h && d3_ViewportRect[0] == x && d3_ViewportRect[1] == y &&
 		d3_ProjectionDist == dist && d3_ViewportZNear == znear && d3_ViewportZFar == zfar &&
 		(*(int*) &d3_ViewportScreenWidth) == sw && (*(int*) &d3_ViewportScreenHeight) == sh) {
 		return;
@@ -3088,11 +3088,12 @@ void d3_SetViewport(float w, float h, float x, float y, float znear, float zfar,
 	top = (y + 0.5f);
 	right = (w + x);
 	bottom = (h + y);
-	if (left != d3_ViewportLeft || right != d3_ViewportRight || top != d3_ViewportTop || bottom != d3_ViewportBottom) {
-		d3_ViewportLeft = left;
-		d3_ViewportTop = top;
-		d3_ViewportRight = right;
-		d3_ViewportBottom = bottom;
+	if (left != d3_ViewportRect[0] || right != d3_ViewportRect[2] || top != d3_ViewportRect[1] ||
+		bottom != d3_ViewportRect[3]) {
+		d3_ViewportRect[0] = left;
+		d3_ViewportRect[1] = top;
+		d3_ViewportRect[2] = right;
+		d3_ViewportRect[3] = bottom;
 	}
 	d3_UpdateViewFrustum();
 	d3_SetViewportAndProjection(d3_FrustumHalfFovY + d3_FrustumHalfFovY, w / h, w, h, x, y, znear, zfar);

@@ -141,10 +141,6 @@ int d2_CreateElement(short x, short y, int type);
 #else
 void io_FormatTextBuffer(int, int, int);
 extern int io_MouseLeftBound;
-extern int g_778d20;
-extern int g_778d24;
-extern int g_100f1e8;
-extern int g_100f1ec;
 #endif
 
 int d2_CityScrollMapDragEnabled = 1;
@@ -754,9 +750,9 @@ int d2_UpdateWindowDrag(char* w)
 		d2_WindowDragSavedLeftBound = io_MouseLeftBound;
 		d2_WindowDragSavedTopBound = io_MouseTopBound;
 		io_MouseLeftBound = d2_WindowDragStartMouseX - d2_WindowDragStartWindowX;
-		io_MouseRightBound = g_778d24 - d2_WindowDragStartWindowX - 0x200 + d2_WindowDragStartMouseX;
+		io_MouseRightBound = d2_CityMapWidth - d2_WindowDragStartWindowX - 0x200 + d2_WindowDragStartMouseX;
 		io_MouseTopBound = d2_WindowDragStartMouseY - d2_WindowDragStartWindowY;
-		io_MouseBottomBound = g_778d20 - d2_WindowDragStartWindowY - 0x168 + d2_WindowDragStartMouseY;
+		io_MouseBottomBound = d2_CityMapHeight - d2_WindowDragStartWindowY - 0x168 + d2_WindowDragStartMouseY;
 	}
 	else if (io_MiddleButtonHeld == 0) {
 		if (d2_WindowDragActive != 0) {
@@ -767,7 +763,7 @@ int d2_UpdateWindowDrag(char* w)
 			d2_WindowDragStartMouseY = 0;
 			io_MouseTopBound = d2_WindowDragSavedTopBound;
 			CursorOsBypass = 1;
-			io_SetMouseCursorPos(g_100f1e8, g_100f1ec);
+			io_SetMouseCursorPos(d2_MouseX, d2_MouseY);
 			d2_WindowDragActive = 0;
 			return 0;
 		}

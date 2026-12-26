@@ -142,7 +142,6 @@ typedef struct {
 	AI_WALK_CELL* cells;
 } AI_WALK_MAP;
 
-extern char s_7e1ae0[];
 int d3_LoadObjectFile(char* path, void* stream, char* parent);
 void d3_SetNodePosition(void*, float*);
 void d3_SetSubtreeVisible(void*, int);
@@ -660,14 +659,14 @@ void init_SetPflanzenMap(char* slot, int mode)
 		if (growth_stage < 1) {
 			growth_stage = 1;
 		}
-		sprintf(model_path, "%svegetation/*pfl_%s_0%i.ogr", s_7e1ae0, info + 2, growth_stage);
+		sprintf(model_path, "%svegetation/*pfl_%s_0%i.ogr", d3_GroupsPath, info + 2, growth_stage);
 	}
 	else {
 		growth_stage = *(signed char*) (slot + 0xd) / (unsigned char) info[0x43];
 		if (growth_stage < 1) {
 			growth_stage = 1;
 		}
-		sprintf(model_path, "%svegetation/*pfl_%s_0%i_FALL.ogr", s_7e1ae0, info + 2, growth_stage);
+		sprintf(model_path, "%svegetation/*pfl_%s_0%i_FALL.ogr", d3_GroupsPath, info + 2, growth_stage);
 	}
 	obj = ((void* (*)(char*, int, int) ) d3_LoadObjectFile)(model_path, 0, 0);
 	if (obj == NULL) {

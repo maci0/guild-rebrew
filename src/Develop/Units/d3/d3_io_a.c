@@ -326,15 +326,17 @@ void d3_ParseTextBlock(void* stream, void* tblArg, int count, int user)
 	}
 }
 
+#if !defined(REBREW_GOLDDE)
 /* ADDRESS: GOLDTL 0x0044cf20 */
 /* ADDRESS: GOLDDETL 0x00442d10 */
-/* ADDRESS: GOLDDE 0x0044f000 */
+/* ADDRESS: GOLD 0x0044e6f0 */
 void* d3_ParseMatDone(void* parserContext, void* materialRecord)
 {
 	(void) parserContext;
 	*(int*) ((char*) materialRecord + 8) += 1;
 	return materialRecord;
 }
+#endif
 
 /* ADDRESS: GOLDDETL 0x00442d20 */
 /* ADDRESS: GOLDDE 0x0044e6f0 */
@@ -732,6 +734,16 @@ void d3_ParseTextObjectStream(void* stream, int ctx)
 	d3_ParseTextBlock(stream, d3_TextSceneTokens, 5, ctx);
 }
 
+#endif
+
+#if defined(REBREW_GOLDDE)
+/* ADDRESS: GOLDDE 0x0044f000 */
+void* d3_ParseMatDone(void* parserContext, void* materialRecord)
+{
+	(void) parserContext;
+	*(int*) ((char*) materialRecord + 8) += 1;
+	return materialRecord;
+}
 #endif
 /* Layout filler only (0x90), not reconstruction: shifts the next source object to its reference VA. */
 #pragma data_seg(".text")

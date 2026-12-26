@@ -10403,15 +10403,17 @@ extern int g_6f2f6c;
 extern int g_6f2f70;
 extern unsigned short g_6f2f74;
 extern int g_6f2f78;
-extern int g_770ae0;
-extern int g_770ae4;
-extern int g_770ae8;
-extern short g_770aec;
-extern unsigned short g_770b80;
-extern unsigned char g_770b82;
-extern int g_770b84;
-extern int g_770cf8;
 extern unsigned char gm_ActiveTownIndex;
+
+typedef struct INV_STAMPED_ENTITY_SLOT {
+	unsigned short slot_flag;
+	unsigned char kind;
+	unsigned char pad_03;
+	int entity_id;
+	unsigned char pad_08[0x170];
+	int query_key;
+	unsigned char pad_17c[0xa0];
+} INV_STAMPED_ENTITY_SLOT;
 
 /* ADDRESS: GOLDTL 0x005c6310 */
 /* ADDRESS: GOLDDETL 0x005a8590 */
@@ -10430,39 +10432,39 @@ void gm_TickStampedItems(void)
 	if (gm_LocalPlayerSlot >= 0x300) {
 		return;
 	}
-	gm_GetElapsedMinutes(&g_6f2f68, &g_770ae0);
+	gm_GetElapsedMinutes(&g_6f2f68, &gm_GameTime);
 
 	n = g_6f2f78;
 	if (g_6f2f78 < g_6f2f78 + 0x20) {
-		off = g_6f2f78 * 0x21c;
+		off = g_6f2f78;
 		do {
-			if (off >= 0x65400) {
+			if (off * (int) sizeof(INV_STAMPED_ENTITY_SLOT) >= 0x65400) {
 				break;
 			}
-			if (*(unsigned short*) ((char*) &g_770b80 + off) != 0xffff) {
-				item = gm_QueryEntities(*(int*) ((char*) &g_770cf8 + off), 1, 5);
+			if (((INV_STAMPED_ENTITY_SLOT*) gm_EntitySlotTable)[off].slot_flag != 0xffff) {
+				item = gm_QueryEntities(((INV_STAMPED_ENTITY_SLOT*) gm_EntitySlotTable)[off].query_key, 1, 5);
 				while (item != 0) {
 					obj = gm_LookupSpecialObject(*(unsigned short*) item);
 					if (obj != 0) {
 						if (*(int*) ((char*) obj + 4) > 0) {
 							if (*(int*) ((char*) item + 0x21) != 0) {
 								stamp = (char*) item + 0x2d;
-								left = *(int*) ((char*) item + 0x1c) - gm_GetElapsedMinutes(stamp, &g_770ae0);
+								left = *(int*) ((char*) item + 0x1c) - gm_GetElapsedMinutes(stamp, &gm_GameTime);
 								*(int*) ((char*) item + 0x1c) = left;
-								*(int*) stamp = g_770ae0;
-								*(int*) (stamp + 4) = g_770ae4;
-								*(int*) (stamp + 8) = g_770ae8;
-								*(unsigned short*) (stamp + 0xc) = g_770aec;
+								*(int*) stamp = ((pos14_7f4c00*) &gm_GameTime)->a;
+								*(int*) (stamp + 4) = ((pos14_7f4c00*) &gm_GameTime)->b;
+								*(int*) (stamp + 8) = ((pos14_7f4c00*) &gm_GameTime)->c;
+								*(unsigned short*) (stamp + 0xc) = (unsigned short) ((pos14_7f4c00*) &gm_GameTime)->d;
 								if (left < 0) {
 									*(int*) ((char*) item + 0x21) = 0;
-									if (*(unsigned char*) ((char*) &g_770b82 + off) == 6) {
+									if (((INV_STAMPED_ENTITY_SLOT*) gm_EntitySlotTable)[off].kind == 6) {
 										io_FormatTextBuffer(
 											text,
 											0x1bc9,
 											*(unsigned short*) item * 2 + TXT_OBJEKT_NAMES
 										);
 										he_PostEntityMessage(
-											*(int*) ((char*) &g_770b84 + off),
+											((INV_STAMPED_ENTITY_SLOT*) gm_EntitySlotTable)[off].entity_id,
 											-1,
 											text,
 											0,
@@ -10476,8 +10478,10 @@ void gm_TickStampedItems(void)
 											cm_RequestChangeBits(*(int*) ((char*) obj + 1), 0x5a, 2, 0, 0x20);
 										}
 									}
-									if (gm_IsLocalSimEntity((char*) &g_770b80 + off) != 0 &&
-										*(unsigned char*) ((char*) &g_770b82 + off) != 7) {
+									if (gm_IsLocalSimEntity(
+											(char*) &((INV_STAMPED_ENTITY_SLOT*) gm_EntitySlotTable)[off]
+										) != 0 &&
+										((INV_STAMPED_ENTITY_SLOT*) gm_EntitySlotTable)[off].kind != 7) {
 										cm_SendSellObjekt(
 											-1,
 											*(int*) ((char*) item + 6),
@@ -10500,14 +10504,14 @@ void gm_TickStampedItems(void)
 				}
 			}
 			n++;
-			off += 0x21c;
+			off++;
 		} while (n < g_6f2f78 + 0x20);
 	}
 
-	g_6f2f68 = g_770ae0;
-	g_6f2f6c = g_770ae4;
-	g_6f2f70 = g_770ae8;
-	g_6f2f74 = g_770aec;
+	g_6f2f68 = ((pos14_7f4c00*) &gm_GameTime)->a;
+	g_6f2f6c = ((pos14_7f4c00*) &gm_GameTime)->b;
+	g_6f2f70 = ((pos14_7f4c00*) &gm_GameTime)->c;
+	g_6f2f74 = (unsigned short) ((pos14_7f4c00*) &gm_GameTime)->d;
 	g_6f2f78 = (n + 1) % 0x300;
 }
 

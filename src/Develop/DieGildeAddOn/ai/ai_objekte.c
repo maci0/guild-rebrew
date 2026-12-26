@@ -199,7 +199,6 @@ int gm_HasActiveSpecialObject(char* e, int id);
 extern char* ai_FeudTargetEntity;
 int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
 ENTITY_CANDIDATE* gm_StepEntityCandidateRing(void);
-extern char g_7f4e06[];
 extern unsigned char* g_entity_ptr;
 int __ftol(void);
 int gm_CanFireCannonShot(char* obj, int a1, int a2, int a3, int* out1, int* out2);
@@ -1784,7 +1783,9 @@ unsigned int ai_CollectEligibleEntities(
 							continue;
 						}
 					}
-					diff = abs(base - amt_GetRoleLevel(*(unsigned char*) (cand * 0x21c + (int) &g_7f4e06)));
+					diff =
+						abs(base -
+							amt_GetRoleLevel(*(unsigned char*) (cand * 0x21c + (int) (gm_EntitySlotTable + 0x166))));
 					if (diff <= range) {
 						hit = 1;
 						out[have] = cand;

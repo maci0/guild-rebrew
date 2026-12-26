@@ -339,11 +339,8 @@ void d3_ComposeObserverMatrix(char*, char*, int, float*);
 char d3_UpdateDriftEmitter();
 
 #if defined(REBREW_GOLD)
-extern int g_fb98f4;
 extern int d3_TextureBank;
 extern volatile int gm_GameTicks;
-extern char g_fb9280[];
-extern float g_fc5338;
 /* Squared distance of the vertex being fogged. */
 extern float d3_FogVertexDistSquared;
 extern unsigned char d3_HardwareRendering;
@@ -410,7 +407,7 @@ int d3_SceneRenderListHeadPrev;
 /* ADDRESS: GOLDDE 0x00455630 */
 void d3_ResetRenderGeometryScratch(void)
 {
-	g_fb98f4 = ((int) d3_SceneRenderListTailSentinel);
+	d3_SceneRenderListHead = d3_SceneRenderListTailSentinel;
 	d3_SceneRenderListTailNext = 0;
 	d3_SceneRenderListHeadPrev = 0;
 	d3_SceneRenderListTail = d3_SceneRenderListHeadSentinel;
@@ -704,7 +701,7 @@ char* d3_CreateParticleSystem(
 			s->f_2e0 = parentNode;
 			s->f_2f0 = d3_ActiveScene;
 			s->f_318 = d3_SceneRenderListTail;
-			s->f_314 = g_fb9280;
+			s->f_314 = d3_SceneRenderListTailSentinel;
 			*(char**) (d3_SceneRenderListTail + 0x314) = (char*) s;
 			d3_SceneRenderListTail = (char*) s;
 		}
@@ -800,7 +797,7 @@ void d3_UpdateAndRenderEffect(void* arg)
 			}
 			fog_level = (int) fog;
 			d3_FrameMinDepth = MIN(d3_FrameMinDepth, pos.z);
-			g_fc5338 = MAX(g_fc5338, pos.z);
+			d3_FrameMaxDepth = MAX(d3_FrameMaxDepth, pos.z);
 			visible = 1;
 			center_x = pos.x * (d3_ProjectionDist * inv_z) + d3_ViewportCenterX;
 			center_y = pos.y * (d3_ProjectionScaleY * inv_z) + d3_ViewportCenterY;

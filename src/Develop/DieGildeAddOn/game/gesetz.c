@@ -218,7 +218,7 @@ void cm_StepCommandQueue(void);
 extern char str_empty[];
 void he_PostEntityMessage(int, int, void*, int, int, void*);
 #endif
-extern unsigned char g_85a0a2[];
+extern unsigned char g_entity_base[];
 int gm_RandomMod(int);
 void gm_AddTime(GAME_TIMESTAMP*, int, int, int);
 void cm_SendCopyEntityData(char*);
@@ -2005,7 +2005,7 @@ void cut_ExecuteProzessPunishment(ENTITY_SLOT* entity, int action)
 		list[1] = *(int*) (gm_RichterKatholisch + 4);
 		list[2] = *(int*) (gm_RichterEvangelisch + 4);
 		n = 3;
-		for (p = (char*) &gm_SlotTableKindView; n < 0x10 && (int) p < (int) &g_85a0a2; p += 0x21c) {
+		for (p = (char*) &gm_SlotTableKindView; n < 0x10 && (int) p < (int) (g_entity_base + 2); p += 0x21c) {
 			if (id != *(int*) (p + 2) && (p[0] == 6 || p[0] == 7 || p[0] == 5)) {
 				list[n] = *(int*) (p + 2);
 				n++;
@@ -2263,7 +2263,7 @@ void gm_AdvanceTitle(unsigned int entityIndex)
 				v++;
 			}
 			other += sizeof(ENTITY_RECORD);
-		} while ((int) other < (int) &g_85a0a2);
+		} while ((int) other < (int) (g_entity_base + 2));
 	}
 }
 #pragma optimize("", on)

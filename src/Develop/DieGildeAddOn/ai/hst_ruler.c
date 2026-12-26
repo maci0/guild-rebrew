@@ -19,18 +19,6 @@
 #include "Develop/DieGildeAddOn/game/aemter.h"
 /* clang-format on */
 
-#if defined(REBREW_GOLD)
-#define OFFICE_TIME gm_CurrentYear
-#else
-#define OFFICE_TIME gm_GameTime.a
-#endif
-
-#if defined(REBREW_GOLD)
-#define gm_GameTimeHour g_770ae4
-#define gm_GameTimeSliceDword g_770ae8
-#define gm_GameTimeTailWord g_770aec
-#endif
-
 typedef struct HMT_HIST_REC {
 	int id;
 	int begin;
@@ -173,14 +161,6 @@ void cm_RequestSysMessage(char, char*);
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 float amt_GetOfficeAffinityScore(unsigned char*, int);
 extern unsigned char g_entity_base[];
-
-#if defined(REBREW_GOLD)
-extern int g_770ae0;
-extern int g_770ae4;
-extern int g_770ae8;
-extern short g_770aec;
-extern unsigned char g_770b80[];
-#endif
 void cm_SendCopyEntityData(char* msg);
 int __ftol(void);
 int gm_GetRangeStatId(int, int);
@@ -860,10 +840,10 @@ void amt_NominateSpecialOfficeCandidates(void)
 	ENTITY_RECORD* rec;
 	float f;
 
-	if (OFFICE_TIME < 4) {
+	if (gm_GameTime.a < 4) {
 		return;
 	}
-	idx = OFFICE_TIME % 4;
+	idx = gm_GameTime.a % 4;
 	if (idx == 0) {
 		return;
 	}
@@ -983,14 +963,6 @@ void amt_VacateSpecialOffice(void)
 	}
 }
 
-#if defined(REBREW_GOLD)
-#define amt_SelectedSpecialOfficeIdx amt_SelectedSpecialOfficeIdx
-#define gm_EntitySlotTable ((char*) g_770b80)
-#define gm_GameTime g_770ae0
-#else
-#define gm_GameTime (*(int*) &gm_GameTime)
-#define gm_GameTimeHour (*(int*) &gm_GameTimeHour)
-#endif
 /* ADDRESS: GOLDTL 0x004ad6a0 */
 /* ADDRESS: GOLDDETL 0x0049b9e0 */
 /* ADDRESS: GOLD 0x004ad580 */
@@ -1059,8 +1031,8 @@ void amt_AssignSpecialOffices(void)
 			struct {
 				int year, hour, owner;
 			} selected;
-			selected.year = gm_GameTime;
-			selected.hour = gm_GameTimeHour;
+			selected.year = (*(int*) &gm_GameTime);
+			selected.hour = (*(int*) &gm_GameTimeHour);
 			selected.owner = ((ENTITY_SLOT*) best)->entity_id.s32;
 			msg.timestamp.a = selected.year;
 			msg.timestamp.b = selected.hour;
@@ -1085,16 +1057,7 @@ void amt_AssignSpecialOffices(void)
 end:
 	amt_SendSpecialOfficeSlot(-1);
 }
-#if defined(REBREW_GOLD)
-#undef gm_GameTime
-#undef gm_EntitySlotTable
-#undef amt_SelectedSpecialOfficeIdx
-#else
-#undef gm_GameTimeHour
-#undef gm_GameTime
-#endif
 
-/* ADDRESS: GOLD 0x4ad7a0 */
 /* ADDRESS: GOLDDETL 0x0049bc00 */
 /* ADDRESS: GOLD 0x004ad7a0 */
 /* ADDRESS: GOLDDE 0x004ad7a0 */

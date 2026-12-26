@@ -623,6 +623,20 @@ void he_StartHireWorkerJob(char* object)
 }
 
 /* --- he_RunHireWorkerJob.c --- */
+#if defined(REBREW_GOLDDETL)
+typedef struct {
+	short w[7];
+} HE_12_Rec14;
+/* SIZE 0xe */
+
+/* ADDRESS: GOLDDETL 0x00542950 */
+void he_InitAction0x07Kugel(char* e)
+{
+	*(HE_12_Rec14*) (e + 0x52) = *(HE_12_Rec14*) (e + 0x44);
+	gm_AddTime(e + 0x52, 0, 0xf, 0);
+}
+#endif
+
 /* Resident-capacity message job.  A four-state machine: wait for the clock,
    book the move-in, wait for the booking to be accepted, then take one
    resident out of the house counters and report the result. */
@@ -825,18 +839,21 @@ void he_RunHireWorkerJob(char* ctx)
 }
 
 /* --- he_InitAction0x07Kugel.c --- */
+#if !defined(REBREW_GOLDDETL)
 typedef struct {
 	short w[7];
 } HE_12_Rec14;
 /* SIZE 0xe */
 
-/* ADDRESS: GOLDDETL 0x00542950 */
+/* ADDRESS: GOLDTL 0x0055cc40 */
+/* ADDRESS: GOLD 0x00554a70 */
 /* ADDRESS: GOLDDE 0x00554820 */
 void he_InitAction0x07Kugel(char* e)
 {
 	*(HE_12_Rec14*) (e + 0x52) = *(HE_12_Rec14*) (e + 0x44);
 	gm_AddTime(e + 0x52, 0, 0xf, 0);
 }
+#endif
 
 /* --- he_RunHireMasterJob.c --- */
 /* Kugel packet state machine (self+0x70): <0 unlinks, 0 arms 1, 1 sends request + builds
@@ -5874,12 +5891,13 @@ typedef struct {
 #pragma pack(pop)
 /* SIZE 0xe */
 
-/* ADDRESS: GOLD 0x00573260 */
-/* ADDRESS: GOLDDE 0x0055e3a0 */
+#if !defined(REBREW_GOLD)
+/* ADDRESS: GOLDTL 0x00564f90 */
 void he_ResetActionEndTime(char* action)
 {
 	*(HE_END_TIME_REC*) (action + 0x52) = *(HE_END_TIME_REC*) (action + 0x44);
 }
+#endif
 
 /* --- he_RunMeisterpruefungFinish.c --- */
 
@@ -6961,6 +6979,14 @@ void he_StartWorkerStealAction(char* obj)
 	*(HE_ACTION_TIMESTAMP*) (obj + 0x52) = *(HE_ACTION_TIMESTAMP*) (obj + 0x44);
 }
 
+#if defined(REBREW_GOLDDE)
+/* ADDRESS: GOLDDE 0x0055e3a0 */
+void he_ResetActionEndTime(char* action)
+{
+	*(HE_END_TIME_REC*) (action + 0x52) = *(HE_END_TIME_REC*) (action + 0x44);
+}
+#endif
+
 /* --- he_RunWorkerStealAction.c --- */
 
 /* SIZE 0x21c */
@@ -7114,13 +7140,15 @@ void he_RunWorkerBonus(char* obj)
 
 /* --- he_StartCaptiveReleaseOffer.c --- */
 
+#if !defined(REBREW_GOLDDE)
+/* ADDRESS: GOLDTL 0x00566cb0 */
 /* ADDRESS: GOLD 0x0055e9d0 */
-/* ADDRESS: GOLDDE 0x00561470 */
 void he_StartCaptiveReleaseOffer(char* e)
 {
 	*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 	gm_AddTime((pos14_7f4c00*) (e + 0x52), 1, gm_RandomMod(0x1e) - 0x14, 0);
 }
+#endif
 
 /* --- he_RunCaptiveReleaseOffer.c --- */
 #include "Develop/DieGildeAddOn/command/command.h"
@@ -8708,6 +8736,15 @@ void he_StartLoesegeld(char* e)
 	gm_AddTime((pos14_7f4c00*) (e + 0x52), 1, gm_RandomMod(0x1e) - 0x14, 0);
 }
 
+#if defined(REBREW_GOLDDE)
+/* ADDRESS: GOLDDE 0x00561470 */
+void he_StartCaptiveReleaseOffer(char* e)
+{
+	*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
+	gm_AddTime((pos14_7f4c00*) (e + 0x52), 1, gm_RandomMod(0x1e) - 0x14, 0);
+}
+#endif
+
 /* --- gm_HandleLoesegeld.c --- */
 
 #ifdef REBREW_GOLD
@@ -9463,12 +9500,15 @@ void he_RunEinbruch(char* aktions_rec)
 
 /* --- he_InitGebSpionage.c --- */
 
-/* ADDRESS: GOLDDE 0x00563980 */
+#if !defined(REBREW_GOLDDE)
+/* ADDRESS: GOLDTL 0x0056aeb0 */
+/* ADDRESS: GOLD 0x00562b80 */
 void he_InitGebSpionage(char* action)
 {
 	*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
 	gm_AddTime((pos14_7f4c00*) (action + 0x52), 0, 0, 1);
 }
+#endif
 
 /* --- he_RunGebSpionage.c --- */
 #pragma pack(1)
@@ -10080,6 +10120,15 @@ void he_InitAngriff(char* e)
 	*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 	gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 0, 1);
 }
+
+#if defined(REBREW_GOLDDE)
+/* ADDRESS: GOLDDE 0x00563980 */
+void he_InitGebSpionage(char* action)
+{
+	*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
+	gm_AddTime((pos14_7f4c00*) (action + 0x52), 0, 0, 1);
+}
+#endif
 
 /* --- he_RunAngriff.c --- */
 int cut_GetBuildingCombatType(char* e);
@@ -12981,3 +13030,11 @@ unsigned int he_RegisterActionHandlers(void)
 	gm_GenerateShuffledIndices(0x1a, &he_RumorMessageOrder);
 	return 0;
 }
+
+#if defined(REBREW_GOLD) && !defined(REBREW_GOLDDE)
+/* ADDRESS: GOLD 0x00573260 */
+void he_ResetActionEndTime(char* action)
+{
+	*(HE_END_TIME_REC*) (action + 0x52) = *(HE_END_TIME_REC*) (action + 0x44);
+}
+#endif

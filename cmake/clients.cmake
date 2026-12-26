@@ -37,6 +37,34 @@ function(rebrew_client_libraries target)
   target_link_libraries(${target} PRIVATE ${_libs})
 endfunction()
 
+# Prefer VS .NET 2003 Platform SDK libraries when present for Gold/GoldDE,
+# keeping configured explicit archive paths and falling back to VC6 libs
+# (e.g. DINPUT.lib, LIBC.lib) when absent.
+function(rebrew_gold_libraries target)
+  cmake_parse_arguments(PARSE_ARGV 1 arg "" "" "LIBRARIES")
+  set(_psdk_dir "${PROJECT_SOURCE_DIR}/references/vs2003-psdk/lib")
+  set(_use_psdk FALSE)
+  set(_libs)
+  foreach(_lib IN LISTS arg_LIBRARIES)
+    get_filename_component(_dir "${_lib}" DIRECTORY)
+    if(NOT _dir)
+      string(TOLOWER "${_lib}" _lower)
+      if(EXISTS "${_psdk_dir}/${_lower}")
+        set(_use_psdk TRUE)
+        set(_lib "${_lower}")
+      endif()
+    endif()
+    list(APPEND _libs "${_lib}")
+  endforeach()
+  if(_use_psdk)
+    target_link_directories(${target} BEFORE PRIVATE "${_psdk_dir}")
+  endif()
+  if(EXISTS "${_psdk_dir}/dxguid.lib")
+    target_compile_definitions(${target} PRIVATE REBREW_GOLD_PSDK_DXGUID)
+  endif()
+  target_link_libraries(${target} PRIVATE ${_libs})
+endfunction()
+
 # Reuse vendored zlib sources in client comparison builds.
 # The helper omits minigzip; GoldTL adds it back below.
 function(rebrew_append_client_zlib source_var)
@@ -101,7 +129,7 @@ if(REBREW_BUILD_GOLD)
   rebrew_load_target_inputs("Europa1400Gold.exe" GOLD)
   list(FILTER GOLD_SOURCES EXCLUDE REGEX "/crt_region/")
   rebrew_append_client_zlib(GOLD_SOURCES)
-  rebrew_add_client_scaffolds(GOLD_SOURCES gold symbol_stubs.c ../hourly_weather.c ../interface_ids.c)
+  rebrew_add_client_scaffolds(GOLD_SOURCES gold symbol_stubs.c ../hourly_weather.c)
 
   # LINK writes the objects in the order of its command line.
   rebrew_order_sources(GOLD_SOURCES "Europa1400Gold.exe" GOLD
@@ -117,11 +145,12 @@ if(REBREW_BUILD_GOLD)
     --first-va infutil.c=0x00465cb0
     --first-va trees.c=0x00465df0
     --first-va unzip.c=0x00467830
-    --first-va zutil.c=0x00468760)
+    --first-va zutil.c=0x00468760
+    --first-va useobject.c=0x005cf970)
 
   if(GOLD_SOURCES)
     rebrew_add_client(europa1400gold Europa1400Gold GOLD_SOURCES)
-    target_link_libraries(europa1400gold PRIVATE ${GOLD_EXTERNAL_LIBS} DXGUID.lib)
+    rebrew_gold_libraries(europa1400gold LIBRARIES ${GOLD_EXTERNAL_LIBS})
     target_link_options(europa1400gold PRIVATE "/OPT:REF" "/OPT:ICF")
   else()
     message(STATUS "Europa1400Gold: cmake-sources selected no TUs -- skipping")
@@ -194,7 +223,8 @@ if(REBREW_BUILD_GOLDDETL)
     --first-va infutil.c=0x004569a0
     --first-va trees.c=0x00456ae0
     --first-va unzip.c=0x00458520
-    --first-va zutil.c=0x00459450)
+    --first-va zutil.c=0x00459450
+    --first-va he_core.c=0x005570b0)
   rebrew_add_client(gildegold_tl GildeGold_TL GOLDDETL_SOURCES)
   rebrew_client_libraries(gildegold_tl LIBRARIES ${GOLDDETL_EXTERNAL_LIBS})
   target_link_options(gildegold_tl PRIVATE "/OPT:REF" "/OPT:ICF")
@@ -204,7 +234,7 @@ if(REBREW_BUILD_GOLDDE)
   rebrew_load_target_inputs("GildeGold.exe" GOLDDE)
   list(FILTER GOLDDE_SOURCES EXCLUDE REGEX "/crt_region/")
   rebrew_append_client_zlib(GOLDDE_SOURCES)
-  rebrew_add_client_scaffolds(GOLDDE_SOURCES goldde symbol_stubs.c ../hourly_weather.c ../interface_ids.c)
+  rebrew_add_client_scaffolds(GOLDDE_SOURCES goldde symbol_stubs.c ../hourly_weather.c)
   rebrew_order_sources(GOLDDE_SOURCES "GildeGold.exe" GOLDDE
     --first-va adler32.c=0x004616d0
     --first-va crc32.c=0x00461800
@@ -218,9 +248,10 @@ if(REBREW_BUILD_GOLDDE)
     --first-va infutil.c=0x00465cc0
     --first-va trees.c=0x00465e00
     --first-va unzip.c=0x00467840
-    --first-va zutil.c=0x00468770)
+    --first-va zutil.c=0x00468770
+    --first-va useobject.c=0x005cf820)
   rebrew_add_client(gildegold GildeGold GOLDDE_SOURCES)
-  target_link_libraries(gildegold PRIVATE ${GOLDDE_EXTERNAL_LIBS} DXGUID.lib)
+  rebrew_gold_libraries(gildegold LIBRARIES ${GOLDDE_EXTERNAL_LIBS})
   target_link_options(gildegold PRIVATE "/OPT:REF" "/OPT:ICF")
 endif()
 

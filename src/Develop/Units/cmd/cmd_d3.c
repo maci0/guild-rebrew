@@ -305,7 +305,11 @@ int gm_RemoveLinkedNodeById(int*, int);
 int d3_RemoveObjectAnim(int);
 extern char SelectTextureSet(void* e, void* o, unsigned char lod, char refresh);
 extern char str_empty[];
+#if defined(REBREW_GOLD)
+extern unsigned char d3_TexturingDisabled;
+#else
 extern unsigned char d3_NoTextures;
+#endif
 void d3_BlendSceneLightingPreset(int, float, float, int);
 int d3_StartCameraFlight(int duration, int count, ...);
 void d3_CreateFlightAnimation(int, int, int, int*);
@@ -1110,7 +1114,11 @@ int SelectAllTextureSets(char** args, char* pflag)
 /* ADDRESS: GOLDDE 0x0040e620 */
 int SetNoTextures(int* value)
 {
+#if defined(REBREW_GOLD)
+	*(int*) ((int) &d3_TexturingDisabled) = *value;
+#else
 	*(int*) ((int) &d3_NoTextures) = *value;
+#endif
 	return 1;
 }
 

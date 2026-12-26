@@ -145,7 +145,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "Result of the weighted comparison at ai_CalcMeisterLager:77 between the first resource request and the first goods plan."
+      "doc": "Result of the weighted comparison at ai_CalcMeisterLager:80 between the first resource request and the first goods plan."
     },
     {
       "name": "routine",
@@ -617,7 +617,7 @@
       "actions": [
         "routine = 0"
       ],
-      "src": "ai_CalcMeisterLager:75",
+      "src": "ai_CalcMeisterLager:78",
       "doc": "The warehouse master starts its trade."
     },
     {
@@ -627,7 +627,7 @@
       "calls": [
         "ai_MeisterTradeFernEinkauf"
       ],
-      "src": "ai_CalcMeisterLager:78",
+      "src": "ai_CalcMeisterLager:81",
       "doc": "It needs goods and has surplus, and the comparison says buying is more urgent."
     },
     {
@@ -637,7 +637,7 @@
       "calls": [
         "ai_MeisterTradeFernEinkaufByRecipe"
       ],
-      "src": "ai_CalcMeisterLager:81",
+      "src": "ai_CalcMeisterLager:84",
       "doc": "It needs goods and has surplus, and the comparison says selling is worth more."
     },
     {
@@ -647,7 +647,7 @@
       "calls": [
         "ai_MeisterTradeFernEinkauf"
       ],
-      "src": "ai_CalcMeisterLager:85",
+      "src": "ai_CalcMeisterLager:88",
       "doc": "The warehouse lacks goods and has no surplus, so its carts go out to buy."
     },
     {
@@ -657,25 +657,25 @@
       "calls": [
         "ai_MeisterTradeFernEinkaufByRecipe"
       ],
-      "src": "ai_CalcMeisterLager:89",
+      "src": "ai_CalcMeisterLager:92",
       "doc": "The warehouse lacks nothing but has too much of some goods, so its carts go out to sell them."
     },
     {
       "from": "lager-choice",
       "to": "idle",
-      "src": "ai_CalcMeisterLager:88",
+      "src": "ai_CalcMeisterLager:91",
       "doc": "It neither needs nor has anything; no trade."
     },
     {
       "from": "lager-fern",
       "to": "idle",
-      "src": "ai_CalcMeisterLager:78",
+      "src": "ai_CalcMeisterLager:81",
       "doc": "The purchase trips are handled."
     },
     {
       "from": "lager-rebalance",
       "to": "idle",
-      "src": "ai_CalcMeisterLager:81",
+      "src": "ai_CalcMeisterLager:84",
       "doc": "The sales trips are handled."
     },
     {

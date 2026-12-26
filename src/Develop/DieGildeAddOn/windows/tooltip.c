@@ -32,8 +32,8 @@ typedef struct D2_WIN {
 	char pad270[0x3c4 - 0x270];
 } D2_WIN;
 #else
-#define TOOLTIP_MOUSE_X g_100f1e8
-#define TOOLTIP_MOUSE_Y g_100f1ec
+#define TOOLTIP_MOUSE_X d2_MouseX
+#define TOOLTIP_MOUSE_Y d2_MouseY
 #endif
 /* 0x007e2aa0 */
 typedef struct TOOLTIP_ENTITY {
@@ -91,8 +91,6 @@ extern short g_f8a676;
 void d2_DispatchTutorialInput(int, int, int, int);
 int d2_CreatePersonTooltip(ENTITY_SLOT* entity);
 #else
-extern int g_100f1e8;
-extern int g_100f1ec;
 void d2_DispatchTutorialInput(int, char*, int, int);
 int d2_ShowPersonTooltip(ENTITY_SLOT* w);
 #endif
@@ -317,7 +315,7 @@ int d2_ShowObjectTooltip(int itemId)
 	float bonus;
 
 	rec = gm_LookupWeaponSpec(itemId);
-	def = g_item_def_table + itemId * 0x41;
+	def = lpObjektePROT + itemId * 0x41;
 	if (rec != 0 && *rec != 0) {
 		win = d2_LoadForm(0, 0, "ToolTip\\ToolTip_Objekte_Waffen");
 	}

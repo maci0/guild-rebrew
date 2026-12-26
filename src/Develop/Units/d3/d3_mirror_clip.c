@@ -131,7 +131,6 @@ extern float d3_ReflectionPlaneNormalX;
 extern float d3_ReflectionPlaneNormalZ;
 extern float d3_ReflectionPlaneNormalY;
 extern float d3_ReflectionPlaneOffset;
-extern float g_fc5338;
 extern int* d3_PolyListWritePtr;
 extern int d3_PolyListCount;
 extern int g_fe73f8;
@@ -621,7 +620,7 @@ unsigned char d3_IsMirroredObjectVisible(char* object, char* context)
 	}
 	for (i = 0; i < 8; i++) {
 		d3_FrameMinDepth = min(d3_FrameMinDepth, corners[i].z);
-		g_fc5338 = max(g_fc5338, corners[i].z);
+		d3_FrameMaxDepth = max(d3_FrameMaxDepth, corners[i].z);
 	}
 	return 1;
 }

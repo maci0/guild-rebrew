@@ -272,9 +272,6 @@ void gm_ModifyHealth(int, int);
 int ch_StartMovement(unsigned int, unsigned int, int, int, int, char*);
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
-extern Time14 g_7f4c00;
-extern char* g_868050;
-extern char g_7f4ca0[];
 double gm_RandomFloat01(void);
 int gm_RandomMod(unsigned short n);
 void he_NotifyFriedhof12(char* recipient);
@@ -681,11 +678,11 @@ void he_RunHauchDesVerfalls(char* event)
 		}
 		r = (char*) ((EntityRec*) p)->f_184;
 		if (*(int*) (r + 0x128) != 0) {
-			*(Time14*) (event + 0x52) = g_7f4c00;
+			*(Time14*) (event + 0x52) = *(Time14*) &gm_GameTime;
 			gm_AddTime((void*) (event + 0x52), 0, 4, 0);
 			return;
 		}
-		*(Time14*) (event + 0x52) = g_7f4c00;
+		*(Time14*) (event + 0x52) = *(Time14*) &gm_GameTime;
 		gm_AddTime((void*) (event + 0x52), 1, 0, 0);
 		n = (char*) gm_LookupEntityRecordById(((EventRec*) event)->f_b0);
 		m = (char*) gm_LookupEntityRecordById(((EventRec*) event)->f_b4);
@@ -693,7 +690,7 @@ void he_RunHauchDesVerfalls(char* event)
 		if (n != 0) {
 			if (t + gm_RandomFloat01() > 1.0) {
 				o = (char*) ((EntityRec*) m)->home;
-				tbl = (char*) &((CrimeProto*) g_868050)[((BuildingRec*) o)->type];
+				tbl = (char*) &((CrimeProto*) lpGebaeudePROT)[((BuildingRec*) o)->type];
 				((EventRec*) event)->f_bc = 1;
 				s = (unsigned short) gm_RandomMod(3) + ((CrimeProto*) tbl)->f_247 * 2 + ((BuildingRec*) o)->f_5c / 50;
 				gm_IncreaseEntityStat(n, s);
@@ -730,13 +727,13 @@ void he_RunHauchDesVerfalls(char* event)
 		}
 		r = (char*) ((EntityRec*) m)->f_184;
 		if (*(int*) (r + 0x128) != 0) {
-			*(Time14*) (event + 0x52) = g_7f4c00;
+			*(Time14*) (event + 0x52) = *(Time14*) &gm_GameTime;
 			gm_AddTime((void*) (event + 0x52), 0, 4, 0);
 			return;
 		}
 		gm_StartFilteredEntitySearch(1, 1, ((EventRec*) event)->f_ac);
 		n = (char*) gm_LookupEntityRecordById(((EventRec*) event)->f_b0);
-		tbl = (char*) ((int) g_7f4ca0 + ((EventRec*) event)->house * 540);
+		tbl = (char*) ((int) gm_EntitySlotTable + ((EventRec*) event)->house * 540);
 		m = (char*) gm_LookupEntityRecordById(((EventRec*) event)->f_b4);
 		if (n != 0 && tbl != 0 && m != 0) {
 			if (((EventRec*) event)->f_bc != 0) {

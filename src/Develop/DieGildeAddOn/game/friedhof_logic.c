@@ -3436,6 +3436,7 @@ int ls_LoadGraveyardData(void* stream_ctx, unsigned char* field)
 #if !defined(REBREW_SERVER)
 /* ADDRESS: GOLDTL 0x004f3e60 */
 /* ADDRESS: GOLDDETL 0x004dff20 */
+/* ADDRESS: GOLD 0x004f1d50 */
 /* ADDRESS: GOLDDE 0x004f1d50 */
 int gv_CanHireGraveyardWorker(unsigned char* building, int* count)
 {
@@ -3657,7 +3658,9 @@ void gv_UpdateGraveyardPlots(char* entity)
 	}
 }
 
+/* ADDRESS: GOLDTL 0x004f43b0 */
 /* ADDRESS: GOLDDETL 0x004e0470 */
+/* ADDRESS: GOLD 0x004f22a0 */
 /* ADDRESS: GOLDDE 0x004f22a0 */
 unsigned char* gv_FindLowestCostSlot(BUILDING_RECORD* building, unsigned char lim)
 {
@@ -3716,7 +3719,9 @@ int gv_CalcGravePrice(int handle, unsigned char value, int mode, int flag, int* 
 	return r;
 }
 
+/* ADDRESS: GOLDTL 0x004f4550 */
 /* ADDRESS: GOLDDETL 0x004e0610 */
+/* ADDRESS: GOLD 0x004f2440 */
 /* ADDRESS: GOLDDE 0x004f2440 */
 int gv_CalcGraveUpgradePrice(int entity, int currentTier, int targetTier, int* ownerShareOut)
 {

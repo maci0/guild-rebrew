@@ -415,7 +415,7 @@ extern Win_1015f40 d2_Windows[0x60];
 void d2_CenterForm(int, int);
 extern char d2_SlotInputArg1[];
 extern char d2_SlotInputArg2[];
-extern char d2_InputFields[];
+extern char d2_UiFields[];
 extern char ls_SaveSlotIndex;
 VFS_FILE* vfs_LookupPath(char*, VFS_DIR*, VFS_DIR**);
 int d2_OpenMessageBox(char*, int);
@@ -445,13 +445,62 @@ GfxQualityPreset io_OptGfxPresets[4] = {
 	{1, 1, 0, 1, 0, 1, 1, 2, 0, {0.0f, 0.0f, 0.0f}, 0.0f, {0.0f, 0.0f, 0.0f}, 0.0f, {0.0f, 0.0f, 0.0f}, 0.0f},
 };
 
+/* SIZE 0xb0 */
+typedef struct {
+	unsigned char preset;
+	unsigned char reserved1[3];
+	union {
+		int packed;
+		struct {
+			unsigned char detail;
+			unsigned char textureScale;
+			unsigned char lod;
+			unsigned char shadow;
+		} parts;
+	} graphics;
+	unsigned char mipmapping;
+	unsigned char cameraLimits;
+	unsigned char terrain;
+	unsigned char characters;
+	unsigned char fog;
+	unsigned char reservedD[3];
+	float offsetChannels[3];
+	float offsetMaster;
+	float scaleChannels[3];
+	float scaleMaster;
+	float gammaChannels[3];
+	float gammaMaster;
+	unsigned char volume[4];
+	unsigned char audioExtra[4];
+	int gameSpeed;
+	unsigned char cameraSpeed;
+	unsigned char reserved4D[3];
+	unsigned int mouseSpeed;
+	unsigned int scrollSpeed;
+	unsigned char invertMouse;
+	unsigned char nightWatchman;
+	unsigned char cursorText;
+	unsigned char buildingInfo;
+	char city[64];
+	int historySpeed;
+	int historySelection;
+	int historyMission;
+	unsigned char panelMode;
+	unsigned char helpEvents;
+	unsigned char difficulty;
+	unsigned char hints;
+	unsigned char panelHelp;
+	unsigned char reservedAD[3];
+} GAME_OPTIONS_BLOCK;
+
 /* The display modes that main_ResolutionIndex selects. */
 ScreenSize main_ScreenSizes[3] = {{800, 600}, {1024, 768}, {1152, 864}};
 int main_ScreenWidth = 800;
 int main_ScreenHeight = 600;
 unsigned char main_ResolutionIndex = 0;
 char d2_ConfirmTextMsgBoxLock = 0;
-unsigned char io_OptGfxPreset;
+GAME_OPTIONS_BLOCK io_OptGfxPreset;
+#define gameOptions io_OptGfxPreset
 unsigned char d3_GfxDetails;
 unsigned char d3_OptTextureScale;
 unsigned char d3_OptLodHandling;
@@ -477,7 +526,6 @@ unsigned char io_OptInvertMouse;
 char io_OptNightWatchman[1];
 unsigned char io_OptShowCursorTxt;
 unsigned char io_OptShowGebInfo;
-char io_OptCityName[64];
 int d2_HistorySpeedMode;
 int d2_HistoryMenuSelection;
 int d2_HistorySelectedMission;
@@ -1269,8 +1317,8 @@ int d2_EditSlotTextInput(int input_x, int input_y, char* text)
 	{
 		int* index;
 		index = &d2_Controls[input_control].bild_offset;
-		*(int*) (((char*) ((char*) d2_InputFields + 0x10)) + *index * 0x160) = 0x80;
-		*(int*) (((char*) ((int) &d2_InputFields + 0x15c)) + *index * 0x160) = 0x110;
+		*(int*) (((char*) ((char*) d2_UiFields + 0x10)) + *index * 0x160) = 0x80;
+		*(int*) (((char*) ((int) &d2_UiFields + 0x15c)) + *index * 0x160) = 0x110;
 	}
 #else
 	*(int*) (d2_SlotInputArg1 + (*(int*) ((char*) &((D2_CONTROL_TL*) d2_Controls)[input_control].value_088)) * 0x160) =
@@ -1554,7 +1602,7 @@ void io_SaveIniSettings(void)
 	WritePrivateProfileStringA("Gfx", "shadow_detail", decimal_value_text, io_GameIniPath);
 	itoa((*(unsigned int*) &d3_OptFloorMipmapping & 0xff), decimal_value_text, 10);
 	WritePrivateProfileStringA("Gfx", "floor_mipmapping", decimal_value_text, io_GameIniPath);
-	itoa((*(unsigned int*) &io_OptGfxPreset & 0xff), decimal_value_text, 10);
+	itoa((*(unsigned int*) &gameOptions.preset & 0xff), decimal_value_text, 10);
 	WritePrivateProfileStringA("Gfx", "gfx_set", decimal_value_text, io_GameIniPath);
 	itoa(d3_OptCameraLimits, decimal_value_text, 10);
 	WritePrivateProfileStringA("Gfx", "camera_limits", decimal_value_text, io_GameIniPath);
@@ -1600,7 +1648,7 @@ void io_SaveIniSettings(void)
 	WritePrivateProfileStringA("Sound", "speech_vol", decimal_value_text, io_GameIniPath);
 	itoa((*(unsigned int*) &msx_AudioExtraSettings[0] & 0xff), decimal_value_text, 10);
 	WritePrivateProfileStringA("Sound", "msx_freq", decimal_value_text, io_GameIniPath);
-	itoa(io_OptGameSpeed, decimal_value_text, 10);
+	itoa(gameOptions.gameSpeed, decimal_value_text, 10);
 	WritePrivateProfileStringA("Game", "speed", decimal_value_text, io_GameIniPath);
 	itoa(io_OptMouseSpeed, decimal_value_text, 10);
 	WritePrivateProfileStringA("Game", "mouse_speed", decimal_value_text, io_GameIniPath);
@@ -1612,14 +1660,14 @@ void io_SaveIniSettings(void)
 	WritePrivateProfileStringA("Game", "invert_mouse", decimal_value_text, io_GameIniPath);
 	itoa((unsigned char) io_OptNightWatchman[0], decimal_value_text, 10);
 	WritePrivateProfileStringA("Game", "nachtwaechter", decimal_value_text, io_GameIniPath);
-	WritePrivateProfileStringA("Game", "stadt", io_OptCityName, io_GameIniPath);
+	WritePrivateProfileStringA("Game", "stadt", gameOptions.city, io_GameIniPath);
 	itoa(d2_HistorySpeedMode, decimal_value_text, 10);
 	WritePrivateProfileStringA("Game", "historie", decimal_value_text, io_GameIniPath);
 	itoa(d2_HistoryMenuSelection, decimal_value_text, 10);
 	WritePrivateProfileStringA("Game", "mission", decimal_value_text, io_GameIniPath);
 	itoa(d2_HistorySelectedMission, decimal_value_text, 10);
 	WritePrivateProfileStringA("Game", "net_mission", decimal_value_text, io_GameIniPath);
-	itoa(io_OptShowCursorTxt, decimal_value_text, 10);
+	itoa(gameOptions.cursorText, decimal_value_text, 10);
 	WritePrivateProfileStringA("Game", "show_cursor_txt", decimal_value_text, io_GameIniPath);
 	itoa(io_OptShowGebInfo, decimal_value_text, 10);
 	WritePrivateProfileStringA("Game", "show_geb_info", decimal_value_text, io_GameIniPath);
@@ -1694,7 +1742,7 @@ void io_LoadIniSettings(void)
 		GetPrivateProfileIntA("Gfx", (io_OptGfxGammaChannels[1] = percentage * 0.01f, "gamma_b"), 100, io_GameIniPath) *
 		0.01f;
 	percentage = GetPrivateProfileIntA("Gfx", "gamma_a", 100, io_GameIniPath);
-	io_OptGfxPreset =
+	gameOptions.preset =
 		GetPrivateProfileIntA("Gfx", (io_OptGfxGammaMaster = percentage * 0.01f, "gfx_set"), 0, io_GameIniPath);
 	resolution_index = GetPrivateProfileIntA("Gfx", "cur_res", 0, io_GameIniPath);
 	main_ResolutionIndex = resolution_index;
@@ -1706,16 +1754,16 @@ void io_LoadIniSettings(void)
 	msx_AudioVolumeSettings[2] = GetPrivateProfileIntA("Sound", "msx_vol", 0, io_GameIniPath);
 	msx_AudioVolumeSettings[3] = GetPrivateProfileIntA("Sound", "speech_vol", 0, io_GameIniPath);
 	msx_AudioExtraSettings[0] = GetPrivateProfileIntA("Sound", "msx_freq", 0, io_GameIniPath);
-	io_OptGameSpeed = GetPrivateProfileIntA("Game", "speed", 0, io_GameIniPath);
+	gameOptions.gameSpeed = GetPrivateProfileIntA("Game", "speed", 0, io_GameIniPath);
 	io_OptMouseSpeed = GetPrivateProfileIntA("Game", "mouse_speed", 0, io_GameIniPath);
 	io_OptCameraSpeed = GetPrivateProfileIntA("Game", "camera_speed", 0, io_GameIniPath);
 	io_OptScrollSpeed = GetPrivateProfileIntA("Game", "scroll_speed", 0, io_GameIniPath);
 	io_OptInvertMouse = GetPrivateProfileIntA("Game", "invert_mouse", 0, io_GameIniPath);
 	io_OptNightWatchman[0] = GetPrivateProfileIntA("Game", "nachtwaechter", 1, io_GameIniPath);
-	io_OptShowCursorTxt = GetPrivateProfileIntA("Game", "show_cursor_txt", 1, io_GameIniPath);
+	gameOptions.cursorText = GetPrivateProfileIntA("Game", "show_cursor_txt", 1, io_GameIniPath);
 	io_OptShowGebInfo = GetPrivateProfileIntA("Game", "show_geb_info", 1, io_GameIniPath);
 	io_OptInvertMouse = 0;
-	GetPrivateProfileStringA("Game", "stadt", "Augsburg", io_OptCityName, 0x40, io_GameIniPath);
+	GetPrivateProfileStringA("Game", "stadt", "Augsburg", gameOptions.city, 0x40, io_GameIniPath);
 	d2_HistorySpeedMode = GetPrivateProfileIntA("Game", "historie", 0, io_GameIniPath);
 	d2_HistoryMenuSelection = GetPrivateProfileIntA("Game", "mission", 1, io_GameIniPath);
 	d2_HistorySelectedMission = GetPrivateProfileIntA("Game", "net_mission", 1, io_GameIniPath);
@@ -1930,7 +1978,7 @@ void gm_ApplyGameSettings(void)
 		ch_GameWalkSpeedScale = ((((unsigned int) cm_GameSpeedIndex) * 0.25 + 0.5) * 0.8);
 	}
 	else {
-		ch_GameWalkSpeedScale = (io_OptGameSpeed * 0.00625f + 0.25);
+		ch_GameWalkSpeedScale = (gameOptions.gameSpeed * 0.00625f + 0.25);
 	}
 	io_SetMouseSensitivity(io_OptMouseSpeed - 0x40);
 	d3_CameraAnimDuration = 100 - ((*(int*) &io_OptCameraSpeed) & 0xff);
@@ -2413,7 +2461,7 @@ void d2_ShowGameOptions(void)
 	help_events_control = d2_GetWindowListItem(dialog_id, 1, 10);
 	hints_control = d2_GetWindowListItem(dialog_id, 1, 0xb);
 	panel_help_control = d2_GetWindowListItem(dialog_id, 1, 0xc);
-	d2_SetElementValue(game_speed_control, 0, 0xa0, io_OptGameSpeed);
+	d2_SetElementValue(game_speed_control, 0, 0xa0, gameOptions.gameSpeed);
 	d2_SetValueGaugeFlags(game_speed_control, 0x882);
 	d2_SetValueGaugeLabel(game_speed_control, (char*) (*(unsigned int*) (((int) txt_TextEntries + 0x71d8) + 0x80)));
 	d2_SetElementValue(mouse_speed_control, 0, 500, io_OptMouseSpeed);
@@ -2435,7 +2483,7 @@ void d2_ShowGameOptions(void)
 		*(unsigned int*) (((int) txt_TextEntries + 0x71d8) + 0x18)
 	);
 	d2_SetSlotVisibility(invert_mouse_control, 0);
-	d2_SetElementValue(cursor_text_control, 0, 1, io_OptShowCursorTxt);
+	d2_SetElementValue(cursor_text_control, 0, 1, gameOptions.cursorText);
 	d2_SetValueGaugeFlags(cursor_text_control, 0x82);
 	d2_SetValueGaugeLabel(cursor_text_control, (char*) (*(unsigned int*) (((int) txt_TextEntries + 0x71d8) + 0x94)));
 	d2_SetValueGaugeStepLabels(
@@ -2521,12 +2569,12 @@ void d2_ShowGameOptions(void)
 			}
 		} while (main_RunFrameLoop((int) d2_ShowGameOptions, frame_flags_or_panel_mode));
 		if (apply_settings) {
-			io_OptGameSpeed = d2_GetControlValue(game_speed_control);
+			gameOptions.gameSpeed = d2_GetControlValue(game_speed_control);
 			io_OptCameraSpeed = d2_GetControlValue(camera_speed_control);
 			io_OptMouseSpeed = d2_GetControlValue(mouse_speed_control);
 			io_OptScrollSpeed = d2_GetControlValue(scroll_speed_control);
 			io_OptInvertMouse = 0;
-			io_OptShowCursorTxt = d2_GetControlValue(cursor_text_control);
+			gameOptions.cursorText = d2_GetControlValue(cursor_text_control);
 			io_OptShowGebInfo = d2_GetControlValue(building_info_control);
 			io_OptHelpEvents = d2_GetControlValue(help_events_control);
 			io_OptHints = d2_GetControlValue(hints_control);

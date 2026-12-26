@@ -43,20 +43,17 @@ typedef struct {
 	int step;
 } FadeOverlay;
 
-extern int d2_ScreenSurface;
-extern int g_63120c;
+extern int dd_FlipParity;
 extern int g_6ed9a4[];
 extern D2_DIRTY_RECT* g_6ed994[];
 extern char* d2_GoldUiDrawingSurface;
-extern int g_6f045c;
-extern int g_6f0458;
 extern void* d2_DirtyRects;
 extern char d2_ResourceFilePath[];
 extern GuiEnt** d2_ZOrderStack;
 extern int d2_MaxAllocatedElementId;
 extern int d2_ResourceCount;
 extern char* d2_BlackTexture;
-extern void* g_6ed930;
+extern void* d2_WhiteSurface;
 extern short d2_ScreenHeight;
 extern short d2_ViewportWidth;
 extern int d2_OpenWindowCount;
@@ -90,7 +87,6 @@ int d2_BlitSurface(int, int, int, int, int, int, int, int, int);
 void m_FreeTracked(void* p);
 void d2_ReleaseSurface(int surf);
 void d3_ReleaseSceneResource(int res);
-void d2_BlitSurfaceToSurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
 
 void ReportMessage(const char* msg);
 void d2_ReorderControlInWindow(int slot, GuiWin* parent);
@@ -109,9 +105,9 @@ void d2_FlushDirtyRects(void)
 	int i;
 	D2_DIRTY_RECT* r;
 
-	count = g_6ed9a4[g_63120c];
+	count = g_6ed9a4[dd_FlipParity];
 	for (i = 0; i < count; i++) {
-		r = &g_6ed994[g_63120c][i];
+		r = &g_6ed994[dd_FlipParity][i];
 		d2_BlitSurfaceToSurface(
 			r->x,
 			r->y,
@@ -123,7 +119,7 @@ void d2_FlushDirtyRects(void)
 			(int) d2_ScreenSurface
 		);
 	}
-	g_6ed9a4[g_63120c] = 0;
+	g_6ed9a4[dd_FlipParity] = 0;
 }
 
 /* ADDRESS: GOLD 0x00468fa0 */
@@ -148,11 +144,11 @@ void d2_QueueDirtyRect(int x, int y, int w, int h, char* obj)
 	if (x + w > d2_ClipRight) {
 		w = d2_ClipRight - x;
 	}
-	if (y < g_6f045c) {
-		y = g_6f045c;
+	if (y < d2_ClipTop) {
+		y = d2_ClipTop;
 	}
-	if (x < g_6f0458) {
-		x = g_6f0458;
+	if (x < d2_ClipLeft) {
+		x = d2_ClipLeft;
 	}
 	if (w < 0) {
 		w = 1;
@@ -629,8 +625,8 @@ void d2_RenderFormRecord(unsigned char* rec, int surf)
 	}
 
 	if (((GOLD_GUI_WINDOW*) rec)->map_preview_enabled != 0) {
-		tileH = ((int*) g_6ed930)[2];
-		tileW = ((int*) g_6ed930)[1];
+		tileH = ((int*) d2_WhiteSurface)[2];
+		tileW = ((int*) d2_WhiteSurface)[1];
 		d2_SetSurfaceClipRect(
 			*(short*) (rec + 4),
 			*(short*) (rec + 6),
@@ -657,9 +653,9 @@ void d2_RenderFormRecord(unsigned char* rec, int surf)
 				d2_BlitSurfaceToSurface(
 					0,
 					0,
-					((int*) g_6ed930)[1],
-					((int*) g_6ed930)[2],
-					(int) g_6ed930,
+					((int*) d2_WhiteSurface)[1],
+					((int*) d2_WhiteSurface)[2],
+					(int) d2_WhiteSurface,
 					tileX + j * tileW,
 					tileY + i * tileH,
 					surf

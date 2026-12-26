@@ -340,6 +340,14 @@ struct modelent he_BuildingSceneModels[37] = {
 	{{0}, "*bau_HAUS_a.ogr"},
 };
 
+#if defined(REBREW_GOLDDETL)
+/* ADDRESS: GOLDDETL 0x00402da0 */
+int he_ShutdownCoreActionHandlers(void)
+{
+	return 0;
+}
+#endif
+
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x005710f0 */
 int he_EventShutdownPreCoreNoop(void)
@@ -2899,9 +2907,8 @@ int he_RegisterCoreActionHandlers(void)
 #endif
 }
 
-#if !defined(REBREW_GOLD)
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x005758e0 */
-/* ADDRESS: GOLDDETL 0x00402da0 */
 int he_ShutdownCoreActionHandlers(void)
 {
 	return 0;

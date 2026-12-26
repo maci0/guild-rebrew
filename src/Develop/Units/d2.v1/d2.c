@@ -936,7 +936,7 @@ void main_FrameLoopNoop(void)
 
 /* --- d2_AddDirtyRect.c --- */
 #if defined(REBREW_GOLD)
-extern int g_63120c;
+extern int dd_FlipParity;
 extern int g_6ed9a4[];
 extern int g_6f0458;
 extern int g_6f045c;
@@ -960,7 +960,7 @@ void d2_AddDirtyRect(int x, int y, int w, int h)
 	int bottom;
 	int right;
 
-	idx = g_63120c;
+	idx = dd_FlipParity;
 	i = g_6ed9a4[idx];
 	if (i < 0x300) {
 		if (x > d2_ClipRight) {
@@ -11670,8 +11670,8 @@ char* d2_SelectFont(int id);
 extern int dd_PixelFormatCode;
 extern int d2_ScreenHalfWidth;
 extern int d2_ScreenHalfHeight;
-extern int g_631208;
-extern int g_631210;
+extern void* dd_BackBuffer;
+extern void* dd_FrontBuffer;
 
 #else
 extern int d2_MaxTextureSize;
@@ -11810,7 +11810,7 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 	memset(descriptor, 0, sizeof(descriptor));
 	descriptor[1] = d3_ScreenWidth;
 	descriptor[2] = d3_ScreenHeight;
-	descriptor[8] = g_631208;
+	descriptor[8] = (int) dd_BackBuffer;
 	d2_ScreenSurface = (int) d2_CreateSurface(descriptor, 4);
 	if (d2_ScreenSurface == 0) {
 		return 0;
@@ -11818,7 +11818,7 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 	memset(descriptor, 0, sizeof(descriptor));
 	descriptor[1] = d3_ScreenWidth;
 	descriptor[2] = d3_ScreenHeight;
-	descriptor[8] = g_631210;
+	descriptor[8] = (int) dd_FrontBuffer;
 	d2_FrontSurface = (void*) d2_CreateSurface(descriptor, 6);
 	if (d2_FrontSurface == 0) {
 		return 0;

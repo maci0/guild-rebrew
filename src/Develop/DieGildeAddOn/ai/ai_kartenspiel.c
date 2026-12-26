@@ -237,7 +237,6 @@ int gm_FindHeadIconIndex(char* name);
 int gm_SumQueryEntryValues(int a, unsigned char b);
 int gm_AmountToUnits(int a, unsigned char b);
 int gm_ConvertUnitsToAmount(int a, unsigned char b);
-extern slot_1007ce8 g_1007ce8[];
 void cm_RequestTransferCurrencyNoKill(
 	int destination_entity_id,
 	int source_entity_id,
@@ -965,11 +964,11 @@ void gm_ReplaceCardSlot(CARD_SEAT* seat, int slotIdx)
 	int oldState;
 
 	if (slotIdx < 2) {
-		oldState = g_1007ce8[seat->slot[slotIdx]].state;
-		g_1007ce8[seat->slot[slotIdx]].state = 4;
+		oldState = gm_CardGameSlots[seat->slot[slotIdx]].count;
+		gm_CardGameSlots[seat->slot[slotIdx]].count = 4;
 		seat->last = seat->slot[slotIdx];
 		seat->slot[slotIdx] = gm_DrawCard(oldState);
-		g_1007ce8[seat->slot[slotIdx]].flag = 0;
+		gm_CardGameSlots[seat->slot[slotIdx]].owner = 0;
 	}
 }
 
@@ -1625,7 +1624,7 @@ void gm_DealFourthCard(void)
 
 	for (i = 0; i < 3; i++) {
 		((FOURTH_CARD_GAME*) gm_CardGameState)->e[i].h = gm_DrawCard(i);
-		((FOURTH_CARD_SLOT*) g_1007ce8)[((FOURTH_CARD_GAME*) gm_CardGameState)->e[i].h].flag = 1;
+		gm_CardGameSlots[((FOURTH_CARD_GAME*) gm_CardGameState)->e[i].h].owner = 1;
 	}
 	((FOURTH_CARD_GAME*) gm_CardGameState)->count++;
 }
@@ -1640,7 +1639,7 @@ void gm_DealFifthCard(void)
 
 	for (i = 0; i < 3; i++) {
 		((FIFTH_CARD_GAME*) gm_CardGameState)->e[i].h = gm_DrawCard(i);
-		((FIFTH_CARD_SLOT*) g_1007ce8)[((FIFTH_CARD_GAME*) gm_CardGameState)->e[i].h].flag = 1;
+		gm_CardGameSlots[((FIFTH_CARD_GAME*) gm_CardGameState)->e[i].h].owner = 1;
 	}
 	((FIFTH_CARD_GAME*) gm_CardGameState)->count++;
 }
@@ -1691,8 +1690,8 @@ void gm_SettleCardGameRound(void)
 		);
 	}
 	for (i = 0; i < 24; i++) {
-		((CARD_GAME_SLOT_STATE*) g_1007ce8)[i].state = 3;
-		((CARD_GAME_SLOT_STATE*) g_1007ce8)[i].flag = 0;
+		gm_CardGameSlots[i].count = 3;
+		gm_CardGameSlots[i].owner = 0;
 	}
 }
 

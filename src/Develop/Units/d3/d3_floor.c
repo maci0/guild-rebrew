@@ -549,7 +549,6 @@ typedef struct Nibbles {
 #if defined(REBREW_GOLD)
 /* MMX floor-row blitter. Asm because MSVC 6 emits no MMX instructions from C
  * and the body uses ebp as a pointer (docs/handwritten-asm.md). */
-extern unsigned char g_631220;
 extern unsigned char dd_CpuHasMmx;
 extern void d3_BlitWeightedFloorRows16NoMMX(
 	char* output,
@@ -575,8 +574,6 @@ int* d3_CreateHardwareTexture(
 	unsigned char frameDelay,
 	char noMipmaps
 );
-extern unsigned char g_633750;
-extern unsigned char g_633751;
 extern void dd_BuildPixelChannelTables(unsigned int red, unsigned int green, unsigned int blue, unsigned int* table);
 #endif
 extern unsigned long d3_LastReleaseRefCount;
@@ -1055,7 +1052,7 @@ void d3_BlitFloorTileCells(char* buffer, char* desc)
 			);
 		}
 	}
-	if (g_631220) {
+	if (dd_CpuHasMmx) {
 		_mm_empty();
 	}
 }
@@ -1644,8 +1641,8 @@ int d3_AcquireFloorTileTexture(
 		slot[6] = y;
 		slot[4] = arg6;
 		if (slot[0] == 0) {
-			size = (0x40 >> g_633750) * extent;
-			lim = ((unsigned int) d3_FloorTileTexResolution) << g_633751;
+			size = (0x40 >> d3_FloorTileShift) * extent;
+			lim = ((unsigned int) d3_FloorTileTexResolution) << d3_FloorTextureMipLevel;
 			if (size >= lim) {
 				size = lim;
 			}

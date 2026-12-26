@@ -84,7 +84,7 @@ int am_InitMethods(void)
 	sig = 0x6144466e;
 	if (am_MethodInitScriptBuffer != 0) {
 		nmeth = 0x49;
-		GetModuleFileNameA((HMODULE) main_Instance, am_MethodIniPath, 0x104);
+		GetModuleFileNameA(*(HMODULE*) main_AppInstance, am_MethodIniPath, 0x104);
 		strrchr(am_MethodIniPath, '\\')[1] = 0;
 		strcat(am_MethodIniPath, "ai_method_addon.ini");
 		if (am_RegisterGameMethods(am_MethodInitScriptBuffer) == 0) {

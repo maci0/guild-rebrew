@@ -379,6 +379,18 @@ D3_CHUNK_ENTRY d3_FlInfoChunkTable[7] = {
 };
 int d3_BinaryChunkDepth = 0;
 
+#if defined(REBREW_GOLDDE)
+/* ADDRESS: GOLDDE 0x0044ecb0 */
+void d3_AccumulateMeshCounts(int unused, int* a)
+{
+	(void) unused;
+	a[7] += a[5];
+	a[5] = 0;
+	a[11] += a[9];
+	a[9] = 0;
+}
+#endif
+
 /* ADDRESS: GOLDTL 0x0044d770 */
 /* ADDRESS: GOLDDETL 0x004434c0 */
 /* ADDRESS: GOLDDE 0x0044eea0 */
@@ -487,6 +499,16 @@ void d3_SkipMatDword(void* stream)
 }
 
 #endif
+#if defined(REBREW_GOLDDE)
+/* ADDRESS: GOLDDE 0x0044f010 */
+void vfs_SkipInt(void* a)
+{
+	int x;
+	x = 0;
+	vfs_ReadDword(a, &x);
+}
+#endif
+
 /* ADDRESS: GOLD 0x0044efd0 */
 /* ADDRESS: GOLDTL 0x0044d900 */
 /* ADDRESS: GOLDDETL 0x00443640 */
@@ -756,9 +778,8 @@ void d3_ReadFaceMaterialId(void* stream, D3_MESH_STREAM_CTX* c)
 	c->n++;
 }
 
-#if defined(REBREW_GOLD)
+#if defined(REBREW_GOLD) && !defined(REBREW_GOLDDE)
 /* ADDRESS: GOLD 0x0044f5f0 */
-/* ADDRESS: GOLDDE 0x0044ecb0 */
 void d3_AccumulateMeshCounts(int unused, int* a)
 {
 	(void) unused;
@@ -767,7 +788,9 @@ void d3_AccumulateMeshCounts(int unused, int* a)
 	a[11] += a[9];
 	a[9] = 0;
 }
+#endif
 
+#if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0044f620 */
 /* ADDRESS: GOLDDE 0x0044f650 */
 void d3_ReadBgiHeaderValue(void* a, char* b)
@@ -905,8 +928,8 @@ int vfs_SkipDword(void* stream)
 	return vfs_ReadData((char*) &stream, 4, 1, stream);
 }
 
-#if defined(REBREW_GOLD)
-/* ADDRESS: GOLDDE 0x0044f010 */
+#if defined(REBREW_GOLD) && !defined(REBREW_GOLDDE)
+/* ADDRESS: GOLD 0x0044f7c0 */
 void vfs_SkipInt(void* a)
 {
 	int x;

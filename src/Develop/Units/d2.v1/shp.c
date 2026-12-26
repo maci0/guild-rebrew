@@ -213,9 +213,9 @@ void d2_ClearAnimationSlot(int index);
 
 #if defined(REBREW_GOLD)
 extern unsigned short* shp_ColorRemapTable16;
-extern unsigned char g_14650e4;
-extern unsigned char g_1463581;
-extern unsigned char g_1464fc4;
+extern unsigned char dd_RedLoss;
+extern unsigned char dd_GreenLoss;
+extern unsigned char dd_BlueLoss;
 extern unsigned char dd_RedShift;
 extern unsigned char dd_GreenShift;
 extern unsigned char dd_BlueShift;
@@ -370,8 +370,8 @@ int shp_InitRenderState(int suppressDraw, int blendMode)
 	greenShift = dd_GreenShift;
 	redShift = dd_RedShift;
 	shp_RenderStateReady = 1;
-	mask = (((1U << (7 - g_1464fc4)) - 1) << blueShift) | (((1U << (7 - g_1463581)) - 1) << greenShift) |
-		   (((1U << (7 - g_14650e4)) - 1) << redShift);
+	mask = (((1U << (7 - dd_BlueLoss)) - 1) << blueShift) | (((1U << (7 - dd_GreenLoss)) - 1) << greenShift) |
+		   (((1U << (7 - dd_RedLoss)) - 1) << redShift);
 	shp_ColorMask16 = mask;
 	wideMask = shp_ColorMask16;
 	shp_ColorMask32 = (wideMask << 16) | wideMask;

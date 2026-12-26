@@ -1176,6 +1176,208 @@ void d2_ClearSelectedControl(void)
 }
 
 #endif
+
+#if defined(REBREW_GOLD)
+/* ADDRESS: GOLD 0x00477580 */
+/* ADDRESS: GOLDDE 0x00477590 */
+void d2_HandleTextInput(void)
+{
+	int saved;
+
+	saved = io_CursorYGold;
+	if (io_LastKeyScancode == 0) {
+		return;
+	}
+	switch ((unsigned char) io_LastKeyScancode) {
+	case 14: {
+		int len;
+
+		len = strlen((*(Combo**) &tp_d2_SelectedControl)->text);
+		if (len > 0) {
+			((char*) (*(Combo**) &tp_d2_SelectedControl))[len + 0x2b] = 0;
+		}
+		io_LastKeyScancode = 0;
+		goto common_tail;
+	}
+	case 28:
+		((D2_CONTROL_GOLD*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].value_02c = 0;
+		(*(Combo**) &tp_d2_SelectedControl) = 0;
+		d2_ActiveButtonLatch = 0;
+		if (d2_TextCaretElementId != -1) {
+			d2_DestroyElement(d2_TextCaretElementId);
+			d2_TextCaretElementId = -1;
+		}
+		/* fall through */
+	case 1:
+	case 59:
+	case 60:
+	case 61:
+	case 62:
+	case 63:
+	case 64:
+	case 65:
+	case 66:
+	case 67:
+	case 68:
+	case 87:
+	case 88:
+	common_tail:
+		if ((*(Combo**) &tp_d2_SelectedControl) == 0) {
+			return;
+		}
+		if ((*(Combo**) &tp_d2_SelectedControl)->flags & 2) {
+			(*(Combo**) &tp_d2_SelectedControl)->text_len = atoi((*(Combo**) &tp_d2_SelectedControl)->text);
+		}
+		d2_EditCursorPosX = d2_MeasureTextWidth(
+								(*(Combo**) &tp_d2_SelectedControl)->text,
+								(*(Combo**) &tp_d2_SelectedControl)->text_px
+							) +
+							(*(Combo**) &tp_d2_SelectedControl)->caret_base_x_offset;
+		if (d2_TextCaretElementId != -1) {
+			d2_PositionControl(d2_EditCursorPosX, d2_EditCursorPosY - 7, d2_TextCaretElementId);
+		}
+		return;
+	case 15: {
+		ComboList* list;
+		int i;
+
+		list =
+			(ComboList*) *(int*) (&((D2_CONTROL_GOLD*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].parent);
+		if (g_14681f6 == 0 && io_ShiftKeyDown[0] == 0) {
+			if (d2_ComboCycleIndex >= list->count - 1) {
+				d2_ComboCycleIndex = -1;
+			}
+			for (i = d2_ComboCycleIndex + 1; i < list->count; i++) {
+				if (((D2_CONTROL_GOLD*) d2_Controls)[list->items[i]].kind == 0x41 &&
+					((D2_CONTROL_GOLD*) d2_Controls)[list->items[i]].value_038 == 0) {
+					d2_ComboCycleIndex = i;
+					((D2_CONTROL_GOLD*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].value_02c = 0;
+					(*(Combo**) &tp_d2_SelectedControl) =
+						(Combo*) *(int*) (&((D2_CONTROL_GOLD*) d2_Controls)[list->items[i]].data);
+					((D2_CONTROL_GOLD*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].value_02c = 1;
+					d2_ActiveSliderOffsetY = io_MouseBottomBound - saved;
+					d2_ActiveControlMaxLen = (*(Combo**) &tp_d2_SelectedControl)->text_len;
+					g_f8ab68 = 0;
+					break;
+				}
+			}
+		}
+		else {
+			if (d2_ComboCycleIndex == 0) {
+				d2_ComboCycleIndex = list->count;
+			}
+			for (i = d2_ComboCycleIndex - 1; i >= 0; i--) {
+				if (((D2_CONTROL_GOLD*) d2_Controls)[list->items[i]].kind == 0x41 &&
+					((D2_CONTROL_GOLD*) d2_Controls)[list->items[i]].value_038 == 0) {
+					d2_ComboCycleIndex = i;
+					((D2_CONTROL_GOLD*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].value_02c = 0;
+					(*(Combo**) &tp_d2_SelectedControl) =
+						(Combo*) *(int*) (&((D2_CONTROL_GOLD*) d2_Controls)[list->items[i]].data);
+					((D2_CONTROL_GOLD*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].value_02c = 1;
+					d2_ActiveSliderOffsetY = io_MouseBottomBound - saved;
+					d2_ActiveControlMaxLen = (*(Combo**) &tp_d2_SelectedControl)->text_len;
+					g_f8ab68 = 0;
+					break;
+				}
+			}
+		}
+		if (d2_TextCaretElementId != -1) {
+			d2_DestroyElement(d2_TextCaretElementId);
+			d2_TextCaretElementId = -1;
+		}
+		if ((*(Combo**) &tp_d2_SelectedControl)->flags & 1) {
+			d2_EditCursorPosX = d2_MeasureTextWidth(
+									(*(Combo**) &tp_d2_SelectedControl)->text,
+									(*(Combo**) &tp_d2_SelectedControl)->text_px
+								) +
+								(*(Combo**) &tp_d2_SelectedControl)->caret_base_x_offset;
+			d2_EditCursorPosY = (*(Combo**) &tp_d2_SelectedControl)->caret_y;
+			if (d2_TextCaretElementId == -1) {
+				d2_TextCaretElementId =
+					d2_CreateElement(d2_EditCursorPosX, d2_EditCursorPosY - 7, d2_ExtraSymbolsResourceId + 8);
+			}
+			else {
+				d2_PositionControl(d2_EditCursorPosX, d2_EditCursorPosY - 7, d2_TextCaretElementId);
+			}
+		}
+		io_LastKeyScancode = 0;
+	}
+		goto common_tail;
+	default: {
+		int len;
+		if ((*(Combo**) &tp_d2_SelectedControl)->flags & 2) {
+			if ((unsigned char) io_LastKeyScancode >= 2 && (unsigned char) io_LastKeyScancode <= 0xb &&
+				g_14681f6 == 0 && io_ShiftKeyDown[0] == 0) {
+				itoa((*(Combo**) &tp_d2_SelectedControl)->text_len, (*(Combo**) &tp_d2_SelectedControl)->text, 10);
+			}
+			else {
+				goto common_tail;
+			}
+		}
+		len = strlen((*(Combo**) &tp_d2_SelectedControl)->text);
+		if (len < (((*(Combo**) &tp_d2_SelectedControl)->flags & 1)
+					   ? (*(Combo**) &tp_d2_SelectedControl)->max_len
+					   : (unsigned char) (*(Combo**) &tp_d2_SelectedControl)->non_text_max_length)) {
+			if ((*(Combo**) &tp_d2_SelectedControl)->scroll == 0 ||
+				d2_EditCursorPosX <= (*(Combo**) &tp_d2_SelectedControl)->caret_base_x_offset +
+										 (*(Combo**) &tp_d2_SelectedControl)->scroll) {
+				if (g_14681f6 == 0 && io_ShiftKeyDown[0] == 0) {
+					(*(Combo**) &tp_d2_SelectedControl)->text[len] = io_TranslateKeyCode(0, 0, 0, io_LastKeyScancode);
+				}
+				else {
+					(*(Combo**) &tp_d2_SelectedControl)->text[len] = io_TranslateKeyCode(1, 0, 0, io_LastKeyScancode);
+				}
+				(*(Combo**) &tp_d2_SelectedControl)->text[len + 1] = 0;
+			}
+		}
+		io_LastKeyScancode = 0;
+	}
+		goto common_tail;
+	}
+}
+
+/* ADDRESS: GOLD 0x00477a60 */
+/* ADDRESS: GOLDDE 0x00477a70 */
+void d2_HandleSliderDrag(void)
+{
+	int step;
+	D2_SLIDER_STATE* spin;
+
+	if (((D2_SLIDER_STATE*) tp_d2_SelectedControl) == 0 || !(((D2_SLIDER_STATE*) tp_d2_SelectedControl)->flags & 2)) {
+		return;
+	}
+	if (io_LeftButtonDragLock != 0 &&
+		((D2_SLIDER_STATE*) tp_d2_SelectedControl)->value < ((D2_SLIDER_STATE*) tp_d2_SelectedControl)->max) {
+		((D2_SLIDER_STATE*) tp_d2_SelectedControl)->value = ((D2_SLIDER_STATE*) tp_d2_SelectedControl)->max;
+	}
+	if (io_LeftButtonHeld == 0 || ((D2_SLIDER_STATE*) tp_d2_SelectedControl)->value == -1) {
+		return;
+	}
+	if (d2_ActiveDragState == 0) {
+		step = d2_GetValueStep((char*) ((D2_SLIDER_STATE*) tp_d2_SelectedControl));
+		d2_ActiveDragState = 1;
+		d2_SavedMouseBottomBound = io_MouseBottomBound;
+		d2_SavedMouseTopBound = io_MouseTopBound;
+		spin = ((D2_SLIDER_STATE*) tp_d2_SelectedControl);
+		d2_SliderDragStartValue = spin->value;
+		d2_SliderDragStartMouseX = io_CursorXGold;
+		d2_SliderDragStartMouseY = io_CursorYGold;
+		if (spin->flags & 0x80) {
+			io_MouseBottomBound = (d2_SliderDragStartValue - spin->min) * 4 / step + d2_SliderDragStartMouseY;
+			io_MouseTopBound = (d2_SliderDragStartValue - spin->max) * 4 / step + d2_SliderDragStartMouseY;
+		}
+		spin->pos = (d2_SliderDragStartValue - spin->min) * 4 / step + d2_SliderDragStartMouseY;
+	}
+	d2_UpdateSpinValue(
+		(Spin*) ((D2_SLIDER_STATE*) tp_d2_SelectedControl),
+		d2_SliderDragStartValue,
+		d2_SliderDragStartMouseY,
+		io_CursorYGold
+	);
+}
+
+#endif
+
 /* ADDRESS: GOLD 0x00477b90 */
 /* ADDRESS: GOLDDETL 0x00466d40 */
 /* ADDRESS: GOLDDE 0x00477ba0 */
@@ -1343,168 +1545,9 @@ keyboard:;
 	}
 }
 
-#ifdef REBREW_GOLD
-/* ADDRESS: GOLD 0x00477580 */
-void d2_HandleTextInput(void)
-{
-	int saved;
-
-	saved = io_CursorYGold;
-	if (io_LastKeyScancode == 0) {
-		return;
-	}
-	switch ((unsigned char) io_LastKeyScancode) {
-	case 14: {
-		int len;
-
-		len = strlen((*(Combo**) &tp_d2_SelectedControl)->text);
-		if (len > 0) {
-			((char*) (*(Combo**) &tp_d2_SelectedControl))[len + 0x2b] = 0;
-		}
-		io_LastKeyScancode = 0;
-		goto common_tail;
-	}
-	case 28:
-		((D2_CONTROL_GOLD*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].value_02c = 0;
-		(*(Combo**) &tp_d2_SelectedControl) = 0;
-		d2_ActiveButtonLatch = 0;
-		if (d2_TextCaretElementId != -1) {
-			d2_DestroyElement(d2_TextCaretElementId);
-			d2_TextCaretElementId = -1;
-		}
-		/* fall through */
-	case 1:
-	case 59:
-	case 60:
-	case 61:
-	case 62:
-	case 63:
-	case 64:
-	case 65:
-	case 66:
-	case 67:
-	case 68:
-	case 87:
-	case 88:
-	common_tail:
-		if ((*(Combo**) &tp_d2_SelectedControl) == 0) {
-			return;
-		}
-		if ((*(Combo**) &tp_d2_SelectedControl)->flags & 2) {
-			(*(Combo**) &tp_d2_SelectedControl)->text_len = atoi((*(Combo**) &tp_d2_SelectedControl)->text);
-		}
-		d2_EditCursorPosX = d2_MeasureTextWidth(
-								(*(Combo**) &tp_d2_SelectedControl)->text,
-								(*(Combo**) &tp_d2_SelectedControl)->text_px
-							) +
-							(*(Combo**) &tp_d2_SelectedControl)->caret_base_x_offset;
-		if (d2_TextCaretElementId != -1) {
-			d2_PositionControl(d2_EditCursorPosX, d2_EditCursorPosY - 7, d2_TextCaretElementId);
-		}
-		return;
-	case 15: {
-		ComboList* list;
-		int i;
-
-		list =
-			(ComboList*) *(int*) (&((D2_CONTROL_GOLD*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].parent);
-		if (g_14681f6 == 0 && io_ShiftKeyDown[0] == 0) {
-			if (d2_ComboCycleIndex >= list->count - 1) {
-				d2_ComboCycleIndex = -1;
-			}
-			for (i = d2_ComboCycleIndex + 1; i < list->count; i++) {
-				if (((D2_CONTROL_GOLD*) d2_Controls)[list->items[i]].kind == 0x41 &&
-					((D2_CONTROL_GOLD*) d2_Controls)[list->items[i]].value_038 == 0) {
-					d2_ComboCycleIndex = i;
-					((D2_CONTROL_GOLD*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].value_02c = 0;
-					(*(Combo**) &tp_d2_SelectedControl) =
-						(Combo*) *(int*) (&((D2_CONTROL_GOLD*) d2_Controls)[list->items[i]].data);
-					((D2_CONTROL_GOLD*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].value_02c = 1;
-					d2_ActiveSliderOffsetY = io_MouseBottomBound - saved;
-					d2_ActiveControlMaxLen = (*(Combo**) &tp_d2_SelectedControl)->text_len;
-					g_f8ab68 = 0;
-					break;
-				}
-			}
-		}
-		else {
-			if (d2_ComboCycleIndex == 0) {
-				d2_ComboCycleIndex = list->count;
-			}
-			for (i = d2_ComboCycleIndex - 1; i >= 0; i--) {
-				if (((D2_CONTROL_GOLD*) d2_Controls)[list->items[i]].kind == 0x41 &&
-					((D2_CONTROL_GOLD*) d2_Controls)[list->items[i]].value_038 == 0) {
-					d2_ComboCycleIndex = i;
-					((D2_CONTROL_GOLD*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].value_02c = 0;
-					(*(Combo**) &tp_d2_SelectedControl) =
-						(Combo*) *(int*) (&((D2_CONTROL_GOLD*) d2_Controls)[list->items[i]].data);
-					((D2_CONTROL_GOLD*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].value_02c = 1;
-					d2_ActiveSliderOffsetY = io_MouseBottomBound - saved;
-					d2_ActiveControlMaxLen = (*(Combo**) &tp_d2_SelectedControl)->text_len;
-					g_f8ab68 = 0;
-					break;
-				}
-			}
-		}
-		if (d2_TextCaretElementId != -1) {
-			d2_DestroyElement(d2_TextCaretElementId);
-			d2_TextCaretElementId = -1;
-		}
-		if ((*(Combo**) &tp_d2_SelectedControl)->flags & 1) {
-			d2_EditCursorPosX = d2_MeasureTextWidth(
-									(*(Combo**) &tp_d2_SelectedControl)->text,
-									(*(Combo**) &tp_d2_SelectedControl)->text_px
-								) +
-								(*(Combo**) &tp_d2_SelectedControl)->caret_base_x_offset;
-			d2_EditCursorPosY = (*(Combo**) &tp_d2_SelectedControl)->caret_y;
-			if (d2_TextCaretElementId == -1) {
-				d2_TextCaretElementId =
-					d2_CreateElement(d2_EditCursorPosX, d2_EditCursorPosY - 7, d2_ExtraSymbolsResourceId + 8);
-			}
-			else {
-				d2_PositionControl(d2_EditCursorPosX, d2_EditCursorPosY - 7, d2_TextCaretElementId);
-			}
-		}
-		io_LastKeyScancode = 0;
-	}
-		goto common_tail;
-	default: {
-		int len;
-		if ((*(Combo**) &tp_d2_SelectedControl)->flags & 2) {
-			if ((unsigned char) io_LastKeyScancode >= 2 && (unsigned char) io_LastKeyScancode <= 0xb &&
-				g_14681f6 == 0 && io_ShiftKeyDown[0] == 0) {
-				itoa((*(Combo**) &tp_d2_SelectedControl)->text_len, (*(Combo**) &tp_d2_SelectedControl)->text, 10);
-			}
-			else {
-				goto common_tail;
-			}
-		}
-		len = strlen((*(Combo**) &tp_d2_SelectedControl)->text);
-		if (len < (((*(Combo**) &tp_d2_SelectedControl)->flags & 1)
-					   ? (*(Combo**) &tp_d2_SelectedControl)->max_len
-					   : (unsigned char) (*(Combo**) &tp_d2_SelectedControl)->non_text_max_length)) {
-			if ((*(Combo**) &tp_d2_SelectedControl)->scroll == 0 ||
-				d2_EditCursorPosX <= (*(Combo**) &tp_d2_SelectedControl)->caret_base_x_offset +
-										 (*(Combo**) &tp_d2_SelectedControl)->scroll) {
-				if (g_14681f6 == 0 && io_ShiftKeyDown[0] == 0) {
-					(*(Combo**) &tp_d2_SelectedControl)->text[len] = io_TranslateKeyCode(0, 0, 0, io_LastKeyScancode);
-				}
-				else {
-					(*(Combo**) &tp_d2_SelectedControl)->text[len] = io_TranslateKeyCode(1, 0, 0, io_LastKeyScancode);
-				}
-				(*(Combo**) &tp_d2_SelectedControl)->text[len + 1] = 0;
-			}
-		}
-		io_LastKeyScancode = 0;
-	}
-		goto common_tail;
-	}
-}
-
-#else
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDDETL 0x00467000 */
 /* ADDRESS: GOLDTL 0x00474300 */
-/* ADDRESS: GOLDDE 0x00477590 */
 void d2_HandleTextInput(void)
 {
 	int saved;
@@ -1666,47 +1709,7 @@ void d2_HandleTextInput(void)
 
 #endif
 
-#ifdef REBREW_GOLD
-/* ADDRESS: GOLDDE 0x00477a70 */
-void d2_HandleSliderDrag(void)
-{
-	int step;
-	D2_SLIDER_STATE* spin;
-
-	if (((D2_SLIDER_STATE*) tp_d2_SelectedControl) == 0 || !(((D2_SLIDER_STATE*) tp_d2_SelectedControl)->flags & 2)) {
-		return;
-	}
-	if (io_LeftButtonDragLock != 0 &&
-		((D2_SLIDER_STATE*) tp_d2_SelectedControl)->value < ((D2_SLIDER_STATE*) tp_d2_SelectedControl)->max) {
-		((D2_SLIDER_STATE*) tp_d2_SelectedControl)->value = ((D2_SLIDER_STATE*) tp_d2_SelectedControl)->max;
-	}
-	if (io_LeftButtonHeld == 0 || ((D2_SLIDER_STATE*) tp_d2_SelectedControl)->value == -1) {
-		return;
-	}
-	if (d2_ActiveDragState == 0) {
-		step = d2_GetValueStep((char*) ((D2_SLIDER_STATE*) tp_d2_SelectedControl));
-		d2_ActiveDragState = 1;
-		d2_SavedMouseBottomBound = io_MouseBottomBound;
-		d2_SavedMouseTopBound = io_MouseTopBound;
-		spin = ((D2_SLIDER_STATE*) tp_d2_SelectedControl);
-		d2_SliderDragStartValue = spin->value;
-		d2_SliderDragStartMouseX = io_CursorXGold;
-		d2_SliderDragStartMouseY = io_CursorYGold;
-		if (spin->flags & 0x80) {
-			io_MouseBottomBound = (d2_SliderDragStartValue - spin->min) * 4 / step + d2_SliderDragStartMouseY;
-			io_MouseTopBound = (d2_SliderDragStartValue - spin->max) * 4 / step + d2_SliderDragStartMouseY;
-		}
-		spin->pos = (d2_SliderDragStartValue - spin->min) * 4 / step + d2_SliderDragStartMouseY;
-	}
-	d2_UpdateSpinValue(
-		(Spin*) ((D2_SLIDER_STATE*) tp_d2_SelectedControl),
-		d2_SliderDragStartValue,
-		d2_SliderDragStartMouseY,
-		io_CursorYGold
-	);
-}
-
-#else
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDDETL 0x00467480 */
 int d2_UpdateSelectedControlDrag(void)
 {
