@@ -25361,10 +25361,10 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "int"
 name = "d3_ActiveScene"
 section = ".data"
-file = "src/Develop/Units/d3/d3_core.c"
+file = "src/Develop/Units/d3/d3_objects.c"
 note = "Type conflict canonicalized: majority .c declaration 'int' (133 of 137 .c files)."
 updated_by = "data"
-updated_at = "2026-12-26T05:36:26+00:00"
+updated_at = "2026-12-26T06:42:43+00:00"
 size = 4
 
 ["GOLDTL.0x0067a370".verification]
@@ -173770,18 +173770,18 @@ name = "d3_SceneFogMode"
 type = "int"
 size = 4
 section = ".data"
-file = "src/Develop/Units/d3/d3_core.c"
+file = "src/Develop/Units/d3/d3_objects.c"
 updated_by = "data"
-updated_at = "2026-12-26T05:38:07+00:00"
+updated_at = "2026-12-26T06:42:43+00:00"
 
 ["GOLDTL.0x0067a380"]
 name = "d3_SceneFogFlags"
 type = "int"
 size = 4
 section = ".data"
-file = "src/Develop/Units/d3/d3_core.c"
+file = "src/Develop/Units/d3/d3_objects.c"
 updated_by = "data"
-updated_at = "2026-12-26T05:36:26+00:00"
+updated_at = "2026-12-26T06:42:43+00:00"
 
 ["GOLDTL.0x0067d378"]
 name = "d2_CurrentFont"
