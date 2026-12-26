@@ -2,9 +2,11 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 #include "Develop/DieGildeAddOn/game/cutscene_clock.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/entity_table_entry.h"
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
@@ -14,6 +16,19 @@
 /* clang-format on */
 
 extern int cut_BombSampleBank;
+#if defined(REBREW_GOLD)
+extern int cut_CombatCancelledEntity;
+#endif
+extern char* d3_CombatFlagObjects[]; /* 0x9b9e40, object pointer table */
+
+char* gm_QueryEntities(int, ...);
+int gm_AccumulateTyped2(char* entity);
+int cm_RequestMoveCredits(int destination_entity_id, int source_entity_id, char slot_kind, int amount);
+int cm_SendSellObjekt(int targetId, int buildingId, int itemId, int amount, unsigned char marketId, int flags);
+float gm_GetSeasonPrice(int id, unsigned char a);
+int __ftol(void);
+OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
+ENTITY_TABLE_ENTRY* gm_GetEntityTableEntry(char* entity);
 
 WEAPON_SPEC* gm_GetEquippedCombatGear(void* obj);
 char* gm_FindEntityActiveItem(void* obj);
@@ -885,4 +900,254 @@ void cut_FinishPotThrow(char* e)
 void ch_HideAttachedCharacter(char* entity)
 {
 	ch_SetVisible(*(int*) (*(int*) (entity + 0x17c) + 0x184), 0);
+}
+
+/* --- cut_ResolveCombatWinner.c --- */
+typedef struct COMBAT_WORLD {
+	char pad00[0x80];
+	int listA[16]; /* +0x80 */
+	int listB[16]; /* +0xc0 */
+} COMBAT_WORLD;
+
+typedef struct CUTSCENE_ENTITY_SLOT {
+	int id;
+	int f4;
+	char pad8[0x24];
+} CUTSCENE_ENTITY_SLOT; /* SIZE 0x2c */
+
+#ifdef REBREW_GOLD
+#define COMBAT_FLAG_OWNER_OFF 0x200
+#else
+#define COMBAT_FLAG_OWNER_OFF 0x204
+#endif
+
+/* ADDRESS: GOLDTL 0x004d4f30 */
+/* ADDRESS: GOLDDETL 0x004c1e80 */
+/* ADDRESS: GOLDDE 0x004d3b30 */
+char* cut_ResolveCombatWinner(COMBAT_WORLD* world)
+{
+	int countA;
+	int nB;
+	int countB;
+	int countC;
+	char* result;
+	int i;
+	int n;
+	int* p;
+	char* rec;
+	CUTSCENE_ENTITY_SLOT slot;
+	CUTSCENE_ENTITY_SLOT* src;
+	float out[4];
+
+	result = 0;
+	countC = 0;
+	countB = 0;
+	if (cut_CombatCancelledEntity != 0) {
+		return (char*) cut_CombatCancelledEntity;
+	}
+
+	countA = 0;
+	for (i = 0; i < 0x10; i++) {
+		if (world->listA[i] != -1) {
+			rec = (char*) gm_LookupEntityRecordIn32SlotTable(world->listA[i]);
+			if (rec[8] != 0 && rec[8] != 4 && *(int*) (*(int*) (*(int*) (rec + 0x184) + 0x34) + 0x218) != 1) {
+				countA++;
+			}
+		}
+	}
+
+	nB = 0;
+	for (i = 0; i < 0x10; i++) {
+		if (world->listB[i] != -1) {
+			rec = (char*) gm_LookupEntityRecordIn32SlotTable(world->listB[i]);
+			if (rec[8] != 0 && rec[8] != 4 && *(int*) (*(int*) (*(int*) (rec + 0x184) + 0x34) + 0x218) != 1) {
+				nB++;
+			}
+		}
+	}
+
+	if (nB <= 0) {
+		result = (char*) cut_CombatDefenderEntity;
+	}
+	else if (countA <= 0) {
+		result = (char*) cut_CombatAttackerEntity;
+	}
+
+	i = 0;
+	if (cut_CombatUnitCount > 0) {
+		do {
+			if (strstr(d3_CombatFlagObjects[i], "sp_CONQUER") != 0) {
+				d3_TransformPoint(d3_CombatFlagObjects[i], d3_CombatFlagObjects[i] + 0x4c, out);
+				countB++;
+				rec = *(char**) (d3_CombatFlagObjects[i] + COMBAT_FLAG_OWNER_OFF);
+				if (rec != 0 && *(int*) (rec + 0x16c) == *(int*) &cut_CombatDefenderEntity) {
+					countC++;
+				}
+			}
+			i++;
+		} while (i < cut_CombatUnitCount);
+		if (countB != 0 && countC == countB) {
+			result = (char*) cut_CombatAttackerEntity;
+		}
+	}
+
+	if (result != 0) {
+		i = 0;
+		i = 0;
+		n = *(unsigned char*) ((char*) cut_ActiveBattleContext + 0x30);
+		if (n > 0) {
+			p = (int*) ((char*) cut_ActiveBattleContext + 0x34);
+			do {
+				if (*p != -1) {
+					break;
+				}
+				i++;
+				p++;
+			} while (i < n);
+		}
+		src = gm_FindOrCreateEntitySlot(cut_ParticipantSlots + i * 0x35c, result);
+		slot = *src;
+		slot.id = *(int*) (result + 4);
+		slot.f4 = 5;
+		cm_SendUpdateCutsceneEntitySlot(*(int*) (cut_ParticipantSlots + i * 0x35c + 0x10), &slot);
+	}
+	return result;
+}
+#undef COMBAT_FLAG_OWNER_OFF
+
+/* --- gm_TransferAndSellAssets.c --- */
+/* ADDRESS: GOLD 0x004d3d10 */
+/* ADDRESS: GOLDTL 0x004d5110 */
+/* ADDRESS: GOLDDETL 0x004c2060 */
+/* ADDRESS: GOLDDE 0x004d3d10 */
+int gm_TransferAndSellAssets(char* bld1, char* bld2, char* entity, char* otherEntity)
+{
+	char* p1;
+	OBJECT_INSTANCE* p2;
+	OBJECT_INSTANCE* match;
+	int v;
+	int delay;
+
+	p1 = gm_QueryEntities(*(int*) (bld2 + 0x5d), 2, 6, 0, 0x116);
+	p2 = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (bld1 + 0x5d), 2, 6, 0, 0x2a);
+	v = gm_AccumulateTyped2(otherEntity);
+	v = v < 0 ? 0 : v;
+	if (v >= 0x9c400) {
+		v = 0x9c400;
+	}
+	v = (((double) cut_RandMod(0x32) * 0.001 + 0.07) * v);
+	cm_RequestMoveCredits(*(int*) (entity + 4), *(int*) (otherEntity + 4), gm_ActiveTownIndex, v);
+	if (p2 != 0 && p1 != 0) {
+		match = (OBJECT_INSTANCE*) gm_QueryEntities(p2->children, 1, 5);
+		while (match != 0) {
+			delay = (((double) (cut_RandMod(0x14) + 0x50) * 0.01) * match->quantity);
+			if (delay < 1) {
+				delay = 1;
+			}
+			cm_SendSellObjekt(
+				*(int*) (p1 + 2),
+				p2->entity_id.s32,
+				(unsigned int) (unsigned short) match->type.s16,
+				delay,
+				gm_ActiveTownIndex,
+				0
+			);
+			v = (gm_GetSeasonPrice(match->type.u16, gm_ActiveTownIndex) * delay + v);
+			match = gm_NextEntityQueryMatch();
+		}
+	}
+	p1 = (char*) gm_GetEntityTableEntry(entity);
+	if (p1 != 0) {
+		*(int*) (p1 + 0x1c) += v;
+	}
+	return v;
+}
+
+/* --- cut_PlunderBuildingCarts.c --- */
+/* Sums the price of the entities resolved from a building's three linked
+ * entries and books the result on the player's record. */
+/* ADDRESS: GOLD 0x004d3ea0 */
+/* ADDRESS: GOLDTL 0x004d52a0 */
+/* ADDRESS: GOLDDETL 0x004c21f0 */
+/* ADDRESS: GOLDDE 0x004d3ea0 */
+int cut_PlunderBuildingCarts(int* cutscene, char* building, int* attacker, int unusedDefender, float scale)
+{
+	int total;
+	int i;
+	int soldQty;
+	float v;
+	char* rec;
+	char* ent;
+	int* p;
+
+	total = 0;
+	if (cut_CombatDefenderEntity == 0 || cut_CombatAttackerEntity == 0) {
+		return 0;
+	}
+	rec = gm_QueryEntities(*(int*) (building + 0x5d), 2, 6, 0, 0x116);
+	p = (int*) ((char*) cutscene + 0x100);
+	for (i = 3; i != 0; i--) {
+		if (*p != -1) {
+			ent = gm_QueryEntities(0, 2, 7, 1, *p);
+			ent = gm_QueryEntities(*(int*) (ent + 0x14), 1, 0, 0x1dd);
+			ent = gm_QueryEntities(*(int*) (ent + 0x14), 1, 5);
+			while (ent != 0) {
+				gm_ResolveParentEntity((short*) ent);
+				v = (float) *(int*) (ent + 0xe) * scale;
+				if (1.0f > v) {
+					v = 1.0f;
+				}
+				soldQty = v;
+				if (rec != 0) {
+					cm_SendSellObjekt(
+						((OBJECT_INSTANCE*) rec)->entity_id.s32,
+						*(int*) (ent + 6),
+						*(unsigned short*) ent,
+						soldQty,
+						gm_ActiveTownIndex,
+						0
+					);
+				}
+				else {
+					cm_SendSellObjekt(-1, *(int*) (ent + 6), *(unsigned short*) ent, soldQty, gm_ActiveTownIndex, 0);
+				}
+				total =
+					(gm_GetSeasonPrice(*(unsigned short*) ent, gm_ActiveTownIndex) * (float) soldQty + (float) total);
+				ent = (char*) gm_NextEntityQueryMatch();
+			}
+			if (rec == 0) {
+				total = ((double) total * 0.5);
+				cm_RequestMoveCredits(attacker[1], -1, gm_ActiveTownIndex, total);
+			}
+			ent = (char*) gm_GetEntityTableEntry((char*) cut_CombatDefenderEntity);
+			if (ent != 0) {
+				*(int*) (ent + 0x1c) += total;
+			}
+		}
+		p++;
+	}
+	return total;
+}
+
+/* --- cut_GetBuildingCombatType.c --- */
+typedef struct {
+	char type;
+	char pad[0x24c];
+} Tile;
+/* SIZE 0x24d */
+
+/* ADDRESS: GOLDDETL 0x004c23a0 */
+/* ADDRESS: GOLDDE 0x004d4050 */
+int cut_GetBuildingCombatType(unsigned char* building)
+{
+	BUILDING_PROTOTYPE* tile;
+
+	tile = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[building[0]];
+	if (((char) tile->category) == 0x13) {
+		return 0;
+	}
+	if (((char) tile->category) == 0x10) {
+		return 1;
+	}
+	return ((char) tile->category) == 4 ? 2 : 0;
 }

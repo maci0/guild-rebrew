@@ -192960,12 +192960,13 @@ kind = "FUNCTION"
 size = 59
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:00:56+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetEntityControlMask.c"
+updated_at = "2026-12-26T01:16:26+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_metrics.c"
 symbol = "_gm_GetEntityControlMask"
 kind = "FUNCTION"
 name = "gm_GetEntityControlMask"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetEntityControlMask.c"
 
 ["GOLD.0x004ce170".verification]
 source_hash = "aaefbc621d44fc34ce6f49d105d789140ad6d02ac6a81d5e9d1329c3c25ceeef"
@@ -192993,13 +192994,13 @@ measured_at = "2026-12-24T22:14:51+00:00"
 size = 70
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:56:43+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_CalcEntityFlatDistance.c"
+updated_at = "2026-12-26T01:16:33+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_metrics.c"
 name = "gm_CalcEntityFlatDistance"
 symbol = "_gm_CalcEntityFlatDistance"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/game/gm_GetCharacterDistFromTarget.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_CalcEntityFlatDistance.c"
 
 ["GOLD.0x004ce1b0".verification]
 source_hash = "b25baac0140ae678eb316e9dd51a714509ce12e65667c0481f4742a3de846769"
@@ -193099,12 +193100,13 @@ kind = "FUNCTION"
 size = 102
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:23+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetEntityGridDistance.c"
+updated_at = "2026-12-26T01:16:39+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_metrics.c"
 name = "gm_GetEntityGridDistance"
 symbol = "_gm_GetEntityGridDistance"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetEntityGridDistance.c"
 
 ["GOLD.0x004ce200".verification]
 source_hash = "31b729206cbf1bfa42c2796a63695b55d0d69dfa6ecdfba661bfa4a7b9b5925d"
@@ -193297,12 +193299,13 @@ kind = "FUNCTION"
 size = 110
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d3/d3_SpawnBombObject.c"
+updated_at = "2026-12-26T01:16:51+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_bombs.c"
 symbol = "_d3_SpawnBombObject"
 kind = "FUNCTION"
 name = "d3_SpawnBombObject"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_SpawnBombObject.c"
 
 ["GOLD.0x004ce290".verification]
 source_hash = "4956b821a6fe1b215c2f3b07503882bd68ead1808e92f7863ca4e43bdb10a260"
@@ -193330,13 +193333,13 @@ measured_at = "2026-12-24T20:27:35+00:00"
 size = 710
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:15:26+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_UpdateActiveBombs.c"
+updated_at = "2026-12-26T01:16:57+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_bombs.c"
 name = "cut_UpdateActiveBombs"
 symbol = "_cut_UpdateActiveBombs"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/cut_UpdateActiveBombs.c"
+moved_from = "src/Develop/DieGildeAddOn/game/cut_UpdateActiveBombs.c"
 
 ["GOLD.0x004ce300".verification]
 source_hash = "633e0a431181f21309abfdd67d0c4071f3bf1f51095f5ba383406e321b428339"
@@ -193441,13 +193444,14 @@ updated_by = "test"
 ["GOLD.0x004ce5d0"]
 size = 599
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T07:01:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_SpawnBombThrow.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:17:05+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_bombs.c"
 name = "cut_SpawnBombThrow"
 symbol = "_cut_SpawnBombThrow"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_SpawnBombThrow.c"
 
 ["GOLD.0x004ce5d0".verification]
 source_hash = "446fc84ba0691c4888aca831c7fda1ac0d79b3239765c9ea8b87e1c9f4d6d90f"
@@ -193622,13 +193626,14 @@ updated_by = "test"
 ["GOLD.0x004ce830"]
 size = 827
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T20:26:36+00:00"
-file = "src/Develop/Units/d3/d3_UpdateMineExplosions.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:17:14+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_bombs.c"
 name = "d3_UpdateMineExplosions"
 symbol = "_d3_UpdateMineExplosions"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_UpdateMineExplosions.c"
 
 ["GOLD.0x004ce830".verification]
 source_hash = "e93cbb0c42089d4af9506d99cabaf66fda1c1df611e558554e895df528f2e320"
@@ -198474,13 +198479,14 @@ kind = "FUNCTION"
 ["GOLD.0x004d3b30"]
 size = 478
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-02T22:36:04+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_ResolveCombatWinner.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:17:22+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "cut_ResolveCombatWinner"
 symbol = "_cut_ResolveCombatWinner"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_ResolveCombatWinner.c"
 
 ["GOLD.0x004d3b30".verification]
 source_hash = "1b3048428f54ca1a423795caffb8a62c9476f10c98156a7b6fef3ab3edc00f30"
@@ -198579,13 +198585,14 @@ updated_by = "test"
 ["GOLD.0x004d3d10"]
 size = 393
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T20:59:12+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_TransferAndSellAssets.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:17:28+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "gm_TransferAndSellAssets"
 symbol = "_gm_TransferAndSellAssets"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_TransferAndSellAssets.c"
 
 ["GOLD.0x004d3d10".verification]
 source_hash = "1f9f97e4e2ee0a1b6fd3eae0efaa532f7b3ae8309e003aa2f5fe1e4b8a51dba9"
@@ -198678,13 +198685,14 @@ kind = "FUNCTION"
 ["GOLD.0x004d3ea0"]
 size = 418
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T20:34:25+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_PlunderBuildingCarts.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:17:33+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "cut_PlunderBuildingCarts"
 symbol = "_cut_PlunderBuildingCarts"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_PlunderBuildingCarts.c"
 
 ["GOLD.0x004d3ea0".verification]
 source_hash = "c7220b1a1aae56ef965eb7f7be425865d257cc090d442febfcb813426e8f3408"
@@ -198778,12 +198786,13 @@ kind = "FUNCTION"
 size = 62
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_GetBuildingCombatType.c"
+updated_at = "2026-12-26T01:17:39+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 symbol = "_cut_GetBuildingCombatType"
 kind = "FUNCTION"
 name = "cut_GetBuildingCombatType"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_GetBuildingCombatType.c"
 
 ["GOLD.0x004d4050".verification]
 source_hash = "c2434dae18ce81b7a427f9f7d2b4432f7a78bd3e34a5ce2cf81c6583fe3c078f"
@@ -452929,13 +452938,14 @@ measured_at = "2026-12-24T22:16:24+00:00"
 ["GOLDDE.0x004ce170"]
 size = 59
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetEntityControlMask.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:16:26+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_metrics.c"
 name = "gm_GetEntityControlMask"
 kind = "FUNCTION"
 symbol = "_gm_GetEntityControlMask"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetEntityControlMask.c"
 
 ["GOLDDE.0x004ce170".verification]
 source_hash = "aaefbc621d44fc34ce6f49d105d789140ad6d02ac6a81d5e9d1329c3c25ceeef"
@@ -452963,13 +452973,13 @@ measured_at = "2026-12-24T22:16:24+00:00"
 size = 70
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:56:48+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_CalcEntityFlatDistance.c"
+updated_at = "2026-12-26T01:16:33+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_metrics.c"
 name = "gm_CalcEntityFlatDistance"
 kind = "FUNCTION"
 symbol = "_gm_CalcEntityFlatDistance"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/game/gm_GetCharacterDistFromTarget.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_CalcEntityFlatDistance.c"
 
 ["GOLDDE.0x004ce1b0".verification]
 source_hash = "b25baac0140ae678eb316e9dd51a714509ce12e65667c0481f4742a3de846769"
@@ -452996,13 +453006,14 @@ measured_at = "2026-12-24T20:29:33+00:00"
 ["GOLDDE.0x004ce200"]
 size = 102
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetEntityGridDistance.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:16:39+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_metrics.c"
 name = "gm_GetEntityGridDistance"
 kind = "FUNCTION"
 symbol = "_gm_GetEntityGridDistance"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetEntityGridDistance.c"
 
 ["GOLDDE.0x004ce200".verification]
 source_hash = "31b729206cbf1bfa42c2796a63695b55d0d69dfa6ecdfba661bfa4a7b9b5925d"
@@ -453063,13 +453074,14 @@ measured_at = "2026-12-24T22:16:24+00:00"
 ["GOLDDE.0x004ce290"]
 size = 110
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d3/d3_SpawnBombObject.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:16:51+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_bombs.c"
 name = "d3_SpawnBombObject"
 kind = "FUNCTION"
 symbol = "_d3_SpawnBombObject"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_SpawnBombObject.c"
 
 ["GOLDDE.0x004ce290".verification]
 source_hash = "4956b821a6fe1b215c2f3b07503882bd68ead1808e92f7863ca4e43bdb10a260"
@@ -453097,13 +453109,13 @@ measured_at = "2026-12-24T20:29:33+00:00"
 size = 710
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:54:27+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_UpdateActiveBombs.c"
+updated_at = "2026-12-26T01:16:57+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_bombs.c"
 name = "cut_UpdateActiveBombs"
 kind = "FUNCTION"
 symbol = "_cut_UpdateActiveBombs"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/cut_UpdateActiveBombs.c"
+moved_from = "src/Develop/DieGildeAddOn/game/cut_UpdateActiveBombs.c"
 
 ["GOLDDE.0x004ce300".verification]
 source_hash = "633e0a431181f21309abfdd67d0c4071f3bf1f51095f5ba383406e321b428339"
@@ -453130,13 +453142,14 @@ measured_at = "2026-12-24T20:29:33+00:00"
 ["GOLDDE.0x004ce5d0"]
 size = 599
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T07:01:34+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_SpawnBombThrow.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:17:05+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_bombs.c"
 name = "cut_SpawnBombThrow"
 kind = "FUNCTION"
 symbol = "_cut_SpawnBombThrow"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_SpawnBombThrow.c"
 
 ["GOLDDE.0x004ce5d0".verification]
 source_hash = "446fc84ba0691c4888aca831c7fda1ac0d79b3239765c9ea8b87e1c9f4d6d90f"
@@ -453169,13 +453182,14 @@ updated_by = "test"
 ["GOLDDE.0x004ce830"]
 size = 827
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T22:17:10+00:00"
-file = "src/Develop/Units/d3/d3_UpdateMineExplosions.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:17:14+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_bombs.c"
 name = "d3_UpdateMineExplosions"
 kind = "FUNCTION"
 symbol = "_d3_UpdateMineExplosions"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_UpdateMineExplosions.c"
 
 ["GOLDDE.0x004ce830".verification]
 source_hash = "e93cbb0c42089d4af9506d99cabaf66fda1c1df611e558554e895df528f2e320"
@@ -455301,13 +455315,14 @@ measured_at = "2026-12-24T22:16:24+00:00"
 ["GOLDDE.0x004d3b30"]
 size = 478
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_ResolveCombatWinner.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:17:22+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "cut_ResolveCombatWinner"
 kind = "FUNCTION"
 symbol = "_cut_ResolveCombatWinner"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_ResolveCombatWinner.c"
 
 ["GOLDDE.0x004d3b30".verification]
 source_hash = "1b3048428f54ca1a423795caffb8a62c9476f10c98156a7b6fef3ab3edc00f30"
@@ -455334,13 +455349,14 @@ measured_at = "2026-12-24T22:16:24+00:00"
 ["GOLDDE.0x004d3d10"]
 size = 393
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_TransferAndSellAssets.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:17:28+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "gm_TransferAndSellAssets"
 kind = "FUNCTION"
 symbol = "_gm_TransferAndSellAssets"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_TransferAndSellAssets.c"
 
 ["GOLDDE.0x004d3d10".verification]
 source_hash = "1f9f97e4e2ee0a1b6fd3eae0efaa532f7b3ae8309e003aa2f5fe1e4b8a51dba9"
@@ -455367,13 +455383,14 @@ measured_at = "2026-12-24T22:16:24+00:00"
 ["GOLDDE.0x004d3ea0"]
 size = 418
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_PlunderBuildingCarts.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:17:33+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "cut_PlunderBuildingCarts"
 kind = "FUNCTION"
 symbol = "_cut_PlunderBuildingCarts"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_PlunderBuildingCarts.c"
 
 ["GOLDDE.0x004d3ea0".verification]
 source_hash = "c7220b1a1aae56ef965eb7f7be425865d257cc090d442febfcb813426e8f3408"
@@ -455400,13 +455417,14 @@ measured_at = "2026-12-24T20:29:33+00:00"
 ["GOLDDE.0x004d4050"]
 size = 62
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_GetBuildingCombatType.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:17:39+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "cut_GetBuildingCombatType"
 kind = "FUNCTION"
 symbol = "_cut_GetBuildingCombatType"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_GetBuildingCombatType.c"
 
 ["GOLDDE.0x004d4050".verification]
 source_hash = "c2434dae18ce81b7a427f9f7d2b4432f7a78bd3e34a5ce2cf81c6583fe3c078f"
@@ -617552,13 +617570,14 @@ updated_by = "verify"
 ["GOLDDETL.0x004bc4d0"]
 size = 59
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetEntityControlMask.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:16:26+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_metrics.c"
 name = "gm_GetEntityControlMask"
 kind = "FUNCTION"
 symbol = "_gm_GetEntityControlMask"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetEntityControlMask.c"
 
 ["GOLDDETL.0x004bc4d0".verification]
 source_hash = "aaefbc621d44fc34ce6f49d105d789140ad6d02ac6a81d5e9d1329c3c25ceeef"
@@ -617585,13 +617604,14 @@ measured_at = "2026-12-24T22:16:41+00:00"
 ["GOLDDETL.0x004bc510"]
 size = 70
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_CalcEntityFlatDistance.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:16:33+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_metrics.c"
 name = "gm_CalcEntityFlatDistance"
 kind = "FUNCTION"
 symbol = "_gm_CalcEntityFlatDistance"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_CalcEntityFlatDistance.c"
 
 ["GOLDDETL.0x004bc510".verification]
 source_hash = "b25baac0140ae678eb316e9dd51a714509ce12e65667c0481f4742a3de846769"
@@ -617618,13 +617638,14 @@ measured_at = "2026-12-24T20:29:54+00:00"
 ["GOLDDETL.0x004bc560"]
 size = 102
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetEntityGridDistance.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:16:39+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_metrics.c"
 name = "gm_GetEntityGridDistance"
 kind = "FUNCTION"
 symbol = "_gm_GetEntityGridDistance"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetEntityGridDistance.c"
 
 ["GOLDDETL.0x004bc560".verification]
 source_hash = "31b729206cbf1bfa42c2796a63695b55d0d69dfa6ecdfba661bfa4a7b9b5925d"
@@ -617685,13 +617706,14 @@ measured_at = "2026-12-24T22:16:41+00:00"
 ["GOLDDETL.0x004bc5f0"]
 size = 110
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/Units/d3/d3_SpawnBombObject.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:16:51+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_bombs.c"
 name = "d3_SpawnBombObject"
 kind = "FUNCTION"
 symbol = "_d3_SpawnBombObject"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_SpawnBombObject.c"
 
 ["GOLDDETL.0x004bc5f0".verification]
 source_hash = "4956b821a6fe1b215c2f3b07503882bd68ead1808e92f7863ca4e43bdb10a260"
@@ -617719,13 +617741,13 @@ measured_at = "2026-12-24T20:29:54+00:00"
 size = 710
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:15:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_UpdateActiveBombs.c"
+updated_at = "2026-12-26T01:16:57+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_bombs.c"
 name = "cut_UpdateActiveBombs"
 kind = "FUNCTION"
 symbol = "_cut_UpdateActiveBombs"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/cut_UpdateActiveBombs.c"
+moved_from = "src/Develop/DieGildeAddOn/game/cut_UpdateActiveBombs.c"
 
 ["GOLDDETL.0x004bc660".verification]
 source_hash = "633e0a431181f21309abfdd67d0c4071f3bf1f51095f5ba383406e321b428339"
@@ -617765,13 +617787,14 @@ updated_by = "test"
 size = 599
 status = "RELOC"
 blocker = "Shared definition; GOLDTL blocker of the same definition applies: inline-asm block-fill prelude (codegen-walls 6b): no msvc6 C spelling emits it"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_SpawnBombThrow.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:17:05+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_bombs.c"
 name = "cut_SpawnBombThrow"
 kind = "FUNCTION"
 symbol = "_cut_SpawnBombThrow"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_SpawnBombThrow.c"
 
 ["GOLDDETL.0x004bc930".verification]
 source_hash = "446fc84ba0691c4888aca831c7fda1ac0d79b3239765c9ea8b87e1c9f4d6d90f"
@@ -617798,13 +617821,14 @@ measured_at = "2026-12-24T22:16:41+00:00"
 ["GOLDDETL.0x004bcb90"]
 size = 827
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T22:17:33+00:00"
-file = "src/Develop/Units/d3/d3_UpdateMineExplosions.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:17:14+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_bombs.c"
 name = "d3_UpdateMineExplosions"
 kind = "FUNCTION"
 symbol = "_d3_UpdateMineExplosions"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_UpdateMineExplosions.c"
 
 ["GOLDDETL.0x004bcb90".verification]
 source_hash = "e93cbb0c42089d4af9506d99cabaf66fda1c1df611e558554e895df528f2e320"
@@ -620069,13 +620093,14 @@ measured_at = "2026-12-24T22:16:41+00:00"
 ["GOLDDETL.0x004c1e80"]
 size = 478
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_ResolveCombatWinner.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:17:22+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "cut_ResolveCombatWinner"
 kind = "FUNCTION"
 symbol = "_cut_ResolveCombatWinner"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_ResolveCombatWinner.c"
 
 ["GOLDDETL.0x004c1e80".verification]
 source_hash = "1b3048428f54ca1a423795caffb8a62c9476f10c98156a7b6fef3ab3edc00f30"
@@ -620102,13 +620127,14 @@ measured_at = "2026-12-24T22:16:41+00:00"
 ["GOLDDETL.0x004c2060"]
 size = 393
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_TransferAndSellAssets.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:17:28+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "gm_TransferAndSellAssets"
 kind = "FUNCTION"
 symbol = "_gm_TransferAndSellAssets"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_TransferAndSellAssets.c"
 
 ["GOLDDETL.0x004c2060".verification]
 source_hash = "1f9f97e4e2ee0a1b6fd3eae0efaa532f7b3ae8309e003aa2f5fe1e4b8a51dba9"
@@ -620135,13 +620161,14 @@ measured_at = "2026-12-24T22:16:41+00:00"
 ["GOLDDETL.0x004c21f0"]
 size = 418
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_PlunderBuildingCarts.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:17:33+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "cut_PlunderBuildingCarts"
 kind = "FUNCTION"
 symbol = "_cut_PlunderBuildingCarts"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_PlunderBuildingCarts.c"
 
 ["GOLDDETL.0x004c21f0".verification]
 source_hash = "c7220b1a1aae56ef965eb7f7be425865d257cc090d442febfcb813426e8f3408"
@@ -620168,13 +620195,14 @@ measured_at = "2026-12-24T20:29:54+00:00"
 ["GOLDDETL.0x004c23a0"]
 size = 62
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_GetBuildingCombatType.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:17:39+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "cut_GetBuildingCombatType"
 kind = "FUNCTION"
 symbol = "_cut_GetBuildingCombatType"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_GetBuildingCombatType.c"
 
 ["GOLDDETL.0x004c23a0".verification]
 source_hash = "c2434dae18ce81b7a427f9f7d2b4432f7a78bd3e34a5ce2cf81c6583fe3c078f"
@@ -856718,12 +856746,13 @@ updated_by = "verify"
 size = 59
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:00:56+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetEntityControlMask.c"
+updated_at = "2026-12-26T01:16:26+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_metrics.c"
 symbol = "_gm_GetEntityControlMask"
 kind = "FUNCTION"
 name = "gm_GetEntityControlMask"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetEntityControlMask.c"
 
 ["GOLDTL.0x004cef70".verification]
 source_hash = "aaefbc621d44fc34ce6f49d105d789140ad6d02ac6a81d5e9d1329c3c25ceeef"
@@ -856751,12 +856780,13 @@ measured_at = "2026-12-24T22:15:08+00:00"
 size = 70
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_CalcEntityFlatDistance.c"
+updated_at = "2026-12-26T01:16:33+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_metrics.c"
 symbol = "_gm_CalcEntityFlatDistance"
 name = "gm_CalcEntityFlatDistance"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_CalcEntityFlatDistance.c"
 
 ["GOLDTL.0x004cefb0".verification]
 source_hash = "b25baac0140ae678eb316e9dd51a714509ce12e65667c0481f4742a3de846769"
@@ -856802,12 +856832,13 @@ updated_by = "test"
 size = 102
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetEntityGridDistance.c"
+updated_at = "2026-12-26T01:16:39+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_metrics.c"
 symbol = "_gm_GetEntityGridDistance"
 name = "gm_GetEntityGridDistance"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetEntityGridDistance.c"
 
 ["GOLDTL.0x004cf000".verification]
 source_hash = "31b729206cbf1bfa42c2796a63695b55d0d69dfa6ecdfba661bfa4a7b9b5925d"
@@ -856853,12 +856884,13 @@ updated_by = "test"
 size = 113
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d3/d3_CalcGridPointDistance.c"
+updated_at = "2026-12-26T01:16:45+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_metrics.c"
 symbol = "_d3_CalcGridPointDistance"
 kind = "FUNCTION"
 name = "d3_CalcGridPointDistance"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CalcGridPointDistance.c"
 
 ["GOLDTL.0x004cf070".verification]
 source_hash = "fac143ffe6fdc891bd80a55e6f4e19def59698d065c686133f953beba2644041"
@@ -856920,12 +856952,13 @@ measured_at = "2026-12-24T22:15:08+00:00"
 size = 110
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d3/d3_SpawnBombObject.c"
+updated_at = "2026-12-26T01:16:51+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_bombs.c"
 symbol = "_d3_SpawnBombObject"
 kind = "FUNCTION"
 name = "d3_SpawnBombObject"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_SpawnBombObject.c"
 
 ["GOLDTL.0x004cf110".verification]
 source_hash = "4956b821a6fe1b215c2f3b07503882bd68ead1808e92f7863ca4e43bdb10a260"
@@ -856953,13 +856986,13 @@ measured_at = "2026-12-24T20:27:53+00:00"
 size = 710
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:15:22+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_UpdateActiveBombs.c"
+updated_at = "2026-12-26T01:16:57+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_bombs.c"
 symbol = "_cut_UpdateActiveBombs"
 name = "cut_UpdateActiveBombs"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/cut_UpdateActiveBombs.c"
+moved_from = "src/Develop/DieGildeAddOn/game/cut_UpdateActiveBombs.c"
 
 ["GOLDTL.0x004cf180".verification]
 source_hash = "633e0a431181f21309abfdd67d0c4071f3bf1f51095f5ba383406e321b428339"
@@ -857000,12 +857033,13 @@ size = 599
 status = "RELOC"
 blocker = "inline-asm block-fill prelude (codegen-walls 6b): no msvc6 C spelling emits it"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_SpawnBombThrow.c"
+updated_at = "2026-12-26T01:17:05+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_bombs.c"
 symbol = "_cut_SpawnBombThrow"
 kind = "FUNCTION"
 name = "cut_SpawnBombThrow"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_SpawnBombThrow.c"
 
 ["GOLDTL.0x004cf450".verification]
 source_hash = "446fc84ba0691c4888aca831c7fda1ac0d79b3239765c9ea8b87e1c9f4d6d90f"
@@ -857032,13 +857066,14 @@ measured_at = "2026-12-24T22:15:08+00:00"
 ["GOLDTL.0x004cf6b0"]
 size = 827
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T20:35:20+00:00"
-file = "src/Develop/Units/d3/d3_UpdateMineExplosions.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:17:14+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_bombs.c"
 symbol = "_d3_UpdateMineExplosions"
 name = "d3_UpdateMineExplosions"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_UpdateMineExplosions.c"
 
 ["GOLDTL.0x004cf6b0".verification]
 source_hash = "e93cbb0c42089d4af9506d99cabaf66fda1c1df611e558554e895df528f2e320"
@@ -859894,12 +859929,13 @@ measured_at = "2026-12-24T22:15:08+00:00"
 size = 478
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_ResolveCombatWinner.c"
+updated_at = "2026-12-26T01:17:22+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 symbol = "_cut_ResolveCombatWinner"
 name = "cut_ResolveCombatWinner"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_ResolveCombatWinner.c"
 
 ["GOLDTL.0x004d4f30".verification]
 source_hash = "1b3048428f54ca1a423795caffb8a62c9476f10c98156a7b6fef3ab3edc00f30"
@@ -859939,12 +859975,13 @@ updated_by = "test"
 size = 393
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_TransferAndSellAssets.c"
+updated_at = "2026-12-26T01:17:28+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 symbol = "_gm_TransferAndSellAssets"
 name = "gm_TransferAndSellAssets"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_TransferAndSellAssets.c"
 
 ["GOLDTL.0x004d5110".verification]
 source_hash = "1f9f97e4e2ee0a1b6fd3eae0efaa532f7b3ae8309e003aa2f5fe1e4b8a51dba9"
@@ -859984,12 +860021,13 @@ updated_by = "test"
 size = 418
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_PlunderBuildingCarts.c"
+updated_at = "2026-12-26T01:17:33+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 symbol = "_cut_PlunderBuildingCarts"
 name = "cut_PlunderBuildingCarts"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_PlunderBuildingCarts.c"
 
 ["GOLDTL.0x004d52a0".verification]
 source_hash = "c7220b1a1aae56ef965eb7f7be425865d257cc090d442febfcb813426e8f3408"
@@ -860035,12 +860073,13 @@ updated_by = "test"
 size = 62
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_GetBuildingCombatType.c"
+updated_at = "2026-12-26T01:17:39+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 symbol = "_cut_GetBuildingCombatType"
 kind = "FUNCTION"
 name = "cut_GetBuildingCombatType"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_GetBuildingCombatType.c"
 
 ["GOLDTL.0x004d5450".verification]
 source_hash = "c2434dae18ce81b7a427f9f7d2b4432f7a78bd3e34a5ce2cf81c6583fe3c078f"
@@ -1379996,14 +1380035,6 @@ evidence = "Native GOLDDE 0x48d07f is the conditional bare INT3 debug trap (coun
 source_hash = "cf557b2263a869a4be8b29004e0e60237afb57f77054323fd7d090e54834ff24"
 evidence = "The native GOLD body contains the breakpoint instruction int 3 (0xcc) at 0x48d06f, inside the function. No C statement of MSVC 6 emits it."
 
-[source.definitions."src/Develop/DieGildeAddOn/game/cut_SpawnBombThrow.c".cut_SpawnBombThrow.GOLD]
-source_hash = "278e622c9585a771a6f0b6133a27affb078b9891254365b2982d2e88f6d8c66c"
-evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4ce6df, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/DieGildeAddOn/game/cut_SpawnBombThrow.c".cut_SpawnBombThrow.GOLDDE]
-source_hash = "278e622c9585a771a6f0b6133a27affb078b9891254365b2982d2e88f6d8c66c"
-evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4ce6df, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
 [source.definitions."src/Develop/DieGildeAddOn/game/hst_ShowDueTextScroll.c".hst_ShowDueTextScroll.GOLD]
 source_hash = "864ee852219865ebbf4b10ab8ad623d286e1f0c12299934352cd670fde4ce91c"
 evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4b3377, 0x4b33a9, 0x4b34b3, 0x4b34e5, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
@@ -1381415,6 +1381446,14 @@ evidence = "Original fixed-EBX inline copy core at GOLDDETL native 0x004e7891..0
 [source.definitions."src/Develop/Units/d3/d3_debug_object_input.c".d3_HandleDebugCameraHotkeys.GOLDTL]
 source_hash = "372cc2c987fb461fb5bdca9112e01b8599806d7922aded0af8c64b0ebcbfb821"
 evidence = "Original fixed-EBX inline copy core at GOLDTL native 0x00448b39..0x00448b5d: the C locals dst and count are spilled to [ebp-8]/[ebp-4] and reloaded into EDI and EBX around MOV ESI,0x1052bd0, then LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; JLE and REP MOVSB/MOVSD/MOVSB, the same copy macro reviewed in d3_SelectSceneContext. No MSVC 6 memcpy spelling emits this sequence."
+
+[source.definitions."src/Develop/DieGildeAddOn/game/cut_combat_bombs.c".cut_SpawnBombThrow.GOLD]
+source_hash = "278e622c9585a771a6f0b6133a27affb078b9891254365b2982d2e88f6d8c66c"
+evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4ce6df, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/DieGildeAddOn/game/cut_combat_bombs.c".cut_SpawnBombThrow.GOLDDE]
+source_hash = "278e622c9585a771a6f0b6133a27affb078b9891254365b2982d2e88f6d8c66c"
+evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4ce6df, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.files."src/crt_region/data_restore.c".SERVER]
 purpose = "Historical raw .data gap blob for the retired postlink experiment; excluded from the current server build."

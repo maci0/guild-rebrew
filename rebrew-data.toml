@@ -3353,15 +3353,15 @@ built_va = "0x1cf07e0"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x006f2448"]
-file = "src/Develop/DieGildeAddOn/game/gm_GetEntityControlMask.c"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_metrics.c"
 name = "gm_AllEntitiesControllable"
 kind = "GLOBAL"
 type = "int"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:16:28+00:00"
 size = 4
-status = "DISPLACED"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetEntityControlMask.c"
 
 ["GOLD.0x006f2448".verification]
 status = "DISPLACED"
@@ -8012,14 +8012,15 @@ built_va = "0x87ffbc"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x00774800"]
-file = "src/Develop/DieGildeAddOn/game/gm_GetEntityControlMask.c"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_metrics.c"
 name = "gm_AllEntitiesControllable"
 kind = "GLOBAL"
 type = "int"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:16:28+00:00"
 size = 4
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetEntityControlMask.c"
 
 ["GOLDTL.0x00774800".verification]
 status = "DISPLACED"
@@ -26838,11 +26839,12 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "int"
 name = "cut_BombSampleBank"
 section = ".bss"
-file = "src/Develop/Units/d3/d3_UpdateMineExplosions.c"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_bombs.c"
 note = "Type conflict canonicalized: majority .c declaration 'int' (2 of 3 .c files)."
-updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:17:16+00:00"
 size = 4
+moved_from = "src/Develop/Units/d3/d3_UpdateMineExplosions.c"
 
 ["GOLDTL.0x00772ec4".verification]
 status = "DISPLACED"
@@ -26856,12 +26858,12 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "unsigned short *"
 name = "cut_CombatDefenderEntity"
 section = ".bss"
-file = "src/Develop/DieGildeAddOn/game/cut_UpdateActiveBombs.c"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_bombs.c"
 note = "Type conflict canonicalized: majority .c declaration 'unsigned short *' (7 of 12 .c files)."
 updated_by = "rehome"
-updated_at = "2026-12-21T08:15:33+00:00"
+updated_at = "2026-12-26T01:17:00+00:00"
 size = 4
-moved_from = "src/Develop/Units/d3/cut_UpdateActiveBombs.c"
+moved_from = "src/Develop/DieGildeAddOn/game/cut_UpdateActiveBombs.c"
 
 ["GOLDTL.0x00772e9c".verification]
 status = "DISPLACED"
