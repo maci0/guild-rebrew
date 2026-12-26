@@ -35,15 +35,6 @@ char cut_CameraUpdateEnabled = 1;
 int sv_HoverCursorX = -1;
 int sv_HoverCursorY = -1;
 int ch_UpdateCharactersEnabled = 1;
-int main_RenderSceneLayerFlag = 1;
-int main_RenderHudLayerFlag = 1;
-int cut_PendingCutscenesReady = 1;
-int gm_DebugSetupLogFlag = 1;
-int main_MultiplayerSyncGateFlag = 1;
-int ai_TickEnabled = 1;
-int gm_PopulationTickEnabled = 1;
-int he_ActionsTickEnabled = 1;
-int main_AmbientSoundEnabled = 1;
 
 #ifdef REBREW_GOLD
 
