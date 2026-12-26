@@ -29,7 +29,7 @@
 #include "Develop/Units/d3/d3_draw_part.h"
 #include "Develop/Units/d3/d3_object_view_gold.h"
 #include "Develop/Units/d3/d3_object_view_tl.h"
-#include "Develop/Units/d3/d3_gold_scene_visit.h"
+#include "Develop/Units/d3/d3_scene_visit.h"
 #include "Develop/Units/d3/d3_floor_gold.h"
 #include "Develop/Units/d3/d3_floor_tl.h"
 #include "Develop/Units/d3/client_scene_loader.h"

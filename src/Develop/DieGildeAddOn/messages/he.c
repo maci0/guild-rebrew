@@ -21,7 +21,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 #if defined(REBREW_GOLD)
-#include "Develop/Units/d2.v1/gold_window.h"
+#include "Develop/Units/d2.v1/d2_window.h"
 #endif
 #include "Develop/DieGildeAddOn/game/client_actions.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
@@ -29,7 +29,7 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/he_tables.h"
 #include "Develop/Units/d3/d3_object.h"
-#include "Develop/Units/d3/d3_gold_scene_lookup.h"
+#include "Develop/Units/d3/d3_scene_lookup.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/command/command.h"

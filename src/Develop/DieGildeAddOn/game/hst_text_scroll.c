@@ -21,7 +21,7 @@ unsigned char hst_HistoryTextActive = 0;
 extern char* d2_CurrentWindow;
 
 #ifdef REBREW_GOLD
-#include "Develop/Units/d2.v1/gold_window.h"
+#include "Develop/Units/d2.v1/d2_window.h"
 #define SCROLL_TOP(w) (*(int*) ((char*) (w) + 0x248))
 #define SCROLL_KIND(w) (*((char*) (w) + 0x260))
 #define SCROLL_STEP(w) (*(int*) ((char*) (w) + 0x264))

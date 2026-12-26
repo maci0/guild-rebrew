@@ -24,7 +24,7 @@
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 #include "Develop/DieGildeAddOn/command/command_internal.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
-#include "Develop/Units/d3/d3_gold_scene_visit.h"
+#include "Develop/Units/d3/d3_scene_visit.h"
 #include "Develop/Units/d3/d3_object_anim.h"
 #include "Develop/DieGildeAddOn/game/ch_walk_path.h"
 #ifndef REBREW_SERVER

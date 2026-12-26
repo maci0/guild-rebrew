@@ -24,7 +24,7 @@
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
-#include "Develop/Units/d3/d3_gold_scene_lookup.h"
+#include "Develop/Units/d3/d3_scene_lookup.h"
 #include "Develop/Units/d3/client_scene_transform.h"
 #include <stdio.h>
 #include "Develop/DieGildeAddOn/game/he_action.h"
@@ -32,7 +32,7 @@
 #include "Develop/DieGildeAddOn/game/hourly_weather.h"
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
 #include "Develop/DieGildeAddOn/game/sky_presets.h"
-#include "Develop/Units/d3/d3_gold_scene_visit.h"
+#include "Develop/Units/d3/d3_scene_visit.h"
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
 #include "Develop/Units/d3/d3_object_view_tl.h"
@@ -64,8 +64,8 @@
 #include "Develop/Units/d2.v1/d2_book_record.h"
 #include "Develop/Units/d3/d3_object_view_gold.h"
 #ifdef REBREW_GOLD
-#include "Develop/Units/d2.v1/gold_gui.h"
-#include "Develop/Units/d2.v1/gold_window.h"
+#include "Develop/Units/d2.v1/d2_gui_legacy.h"
+#include "Develop/Units/d2.v1/d2_window.h"
 #endif
 /* clang-format on */
 typedef struct H75_D2_CONTROL_TL {

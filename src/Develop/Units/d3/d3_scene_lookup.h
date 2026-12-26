@@ -1,5 +1,5 @@
-#ifndef D3_GOLD_SCENE_LOOKUP_H
-#define D3_GOLD_SCENE_LOOKUP_H
+#ifndef D3_SCENE_LOOKUP_H
+#define D3_SCENE_LOOKUP_H
 
 #ifdef REBREW_GOLD
 #include "Develop/Units/d3/d3_object.h"

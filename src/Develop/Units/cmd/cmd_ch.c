@@ -23,7 +23,7 @@
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 #include "Develop/Units/Error/error_message.h"
 #include "Develop/Units/d3/client_scene_loader.h"
-#include "Develop/Units/d3/d3_gold_scene_lookup.h"
+#include "Develop/Units/d3/d3_scene_lookup.h"
 
 /* clang-format on */
 

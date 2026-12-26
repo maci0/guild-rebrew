@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-#include "Develop/Units/d2.v1/gold_window.h"
+#include "Develop/Units/d2.v1/d2_window.h"
 #include "Develop/Units/vfs/txt_text_ids.h"
 #include "Develop/client_types.h"
 

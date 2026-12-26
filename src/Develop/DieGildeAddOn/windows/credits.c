@@ -1,5 +1,5 @@
 /* clang-format off */
-#include "Develop/Units/d2.v1/gold_window.h"
+#include "Develop/Units/d2.v1/d2_window.h"
 #include "Develop/Units/d2.v1/d2_win.h"
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"

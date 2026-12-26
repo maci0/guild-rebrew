@@ -26,9 +26,9 @@
 #include <stdlib.h>
 
 #if defined(REBREW_GOLD)
-#include "Develop/Units/d3/d3_gold_scene_visit.h"
+#include "Develop/Units/d3/d3_scene_visit.h"
 #endif
-#include "Develop/Units/d3/d3_gold_scene_lookup.h"
+#include "Develop/Units/d3/d3_scene_lookup.h"
 
 #if defined(REBREW_GOLD)
 #undef d3_FindSceneObject

@@ -24,7 +24,7 @@ typedef struct D2_BILD_GROESSE {
 } D2_BILD_GROESSE;
 
 #ifdef REBREW_GOLD
-#include "Develop/Units/d2.v1/gold_gui.h"
+#include "Develop/Units/d2.v1/d2_gui_legacy.h"
 typedef GuiEnt D2_GUI_ITEM;
 extern GuiEnt* d2_Controls;
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"

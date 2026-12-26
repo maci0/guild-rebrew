@@ -14,7 +14,7 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/client_data.h"
-#include "Develop/Units/d3/d3_gold_scene_visit.h"
+#include "Develop/Units/d3/d3_scene_visit.h"
 #include "Develop/DieGildeAddOn/game/hourly_weather.h"
 #include "Develop/Units/d3/client_scene_transform.h"
 #include "Develop/Units/d3/d3_object.h"

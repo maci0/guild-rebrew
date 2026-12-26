@@ -59,7 +59,7 @@ typedef struct player_slot {
 #include "Develop/Units/Error/error_message.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/client_scene_transform.h"
-#include "Develop/Units/d3/d3_gold_scene_lookup.h"
+#include "Develop/Units/d3/d3_scene_lookup.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/net/nt_connection.h"
 #include "Develop/game_common.h"

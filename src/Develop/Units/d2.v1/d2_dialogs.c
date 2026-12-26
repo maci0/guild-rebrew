@@ -16,7 +16,7 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
 #include "Develop/DieGildeAddOn/loadsave/dynamic_entity_save.h"
-#include "Develop/Units/d2.v1/gold_window.h"
+#include "Develop/Units/d2.v1/d2_window.h"
 #include "Develop/Units/vfs/txt_text_ids.h"
 #include "Develop/DieGildeAddOn/game/aemter.h"
 #include "Develop/DieGildeAddOn/game/client_data.h"

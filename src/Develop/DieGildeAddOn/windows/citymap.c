@@ -8,7 +8,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/d2_gui_control.h"
 #include "Develop/Units/d2.v1/d2_surface.h"
-#include "Develop/Units/d2.v1/gold_window.h"
+#include "Develop/Units/d2.v1/d2_window.h"
 #include "Develop/client_types.h"
 #include <math.h>
 #include <stdio.h>

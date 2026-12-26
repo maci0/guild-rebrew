@@ -10,15 +10,15 @@
  * - Kept the overlapping payload as bytes and retained full and low-byte
  *   flag views; value_2e4 is an integer with no asserted GoldTL counterpart.
  */
-#ifndef GOLD_GUI_H
-#define GOLD_GUI_H
+#ifndef D2_GUI_LEGACY_H
+#define D2_GUI_LEGACY_H
 
 /* GOLD GUI tables: g_00f8f080 (GuiEnt pool, 0x300 slots), g_00f8f120
  * (GuiWin array), g_00fb1020 (GuiObj array) and g_006ed964 (GuiEnt* z-order
  * list, 0x300 entries).  Field names come from the functions that use them;
  * padN gaps are unknown. */
 
-#include "Develop/Units/d2.v1/gold_window.h"
+#include "Develop/Units/d2.v1/d2_window.h"
 
 typedef GOLD_GUI_WINDOW GuiWin;
 

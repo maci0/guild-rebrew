@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 #if defined(REBREW_GOLD)
-#include "Develop/Units/d2.v1/gold_window.h"
+#include "Develop/Units/d2.v1/d2_window.h"
 #endif
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/client_types.h"

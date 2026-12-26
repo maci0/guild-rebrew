@@ -5,7 +5,7 @@ typedef D2_ITEM_BUTTON Btn;
 /* SIZE 0x8 */
 
 /* clang-format off */
-#include "Develop/Units/d2.v1/gold_window.h"
+#include "Develop/Units/d2.v1/d2_window.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 /* SIZE 0x3c4 */

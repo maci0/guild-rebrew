@@ -56,7 +56,7 @@ extern unsigned char* gm_FilterCursor;
 #include "Develop/DieGildeAddOn/game/season_slots.h"
 #include "Develop/Units/d2.v1/d2_dependency_node.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-#include "Develop/Units/d3/d3_gold_scene_visit.h"
+#include "Develop/Units/d3/d3_scene_visit.h"
 #include "Develop/Units/net/nt_connection.h"
 #include "Develop/Units/vfs/txt_text_ids.h"
 #include "Develop/client_types.h"

@@ -14,7 +14,7 @@
 #include "Develop/Units/d3/client_scene_loader.h"
 
 #if defined(REBREW_GOLD)
-#include "Develop/Units/d3/d3_gold_scene_visit.h"
+#include "Develop/Units/d3/d3_scene_visit.h"
 #endif
 #include "Develop/Units/vfs/vfs.h"
 #include "Develop/Units/d3/d3_particle_emitter.h"

@@ -4,7 +4,7 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/d3/d3_quadtree_record.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-#include "Develop/Units/d3/d3_gold_scene_visit.h"
+#include "Develop/Units/d3/d3_scene_visit.h"
 #include "Develop/Units/d3/client_scene_loader.h"
 /* clang-format on */
 

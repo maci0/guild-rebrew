@@ -1,5 +1,5 @@
-#ifndef D3_GOLD_SCENE_VISIT_H
-#define D3_GOLD_SCENE_VISIT_H
+#ifndef D3_SCENE_VISIT_H
+#define D3_SCENE_VISIT_H
 
 #ifdef REBREW_GOLD
 char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (*callback)(char*, void*), void* context);

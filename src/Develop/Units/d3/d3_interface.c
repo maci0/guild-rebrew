@@ -19,7 +19,7 @@
 #include "Develop/Units/d3/d3_sorted_triangles.h"
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/Units/d3/d3_float_to_int.h"
-#include "Develop/Units/d3/d3_gold_scene_visit.h"
+#include "Develop/Units/d3/d3_scene_visit.h"
 /* clang-format on */
 
 extern char d3_Universes[];

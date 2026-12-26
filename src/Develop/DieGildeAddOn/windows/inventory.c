@@ -5693,7 +5693,7 @@ struct s_1015f4c {
 };
 
 #ifdef REBREW_GOLD
-#include "Develop/Units/d2.v1/gold_window.h"
+#include "Develop/Units/d2.v1/d2_window.h"
 #endif
 
 int gm_CheckPrivilege(int index, char* a2, int a3);
@@ -7032,7 +7032,7 @@ typedef struct {
 int gm_ModifyHealth(int, int);
 
 #if defined(REBREW_GOLD)
-#include "Develop/Units/d2.v1/gold_gui.h"
+#include "Develop/Units/d2.v1/d2_gui_legacy.h"
 
 #endif
 /* ADDRESS: GOLDTL 0x005c1110 */

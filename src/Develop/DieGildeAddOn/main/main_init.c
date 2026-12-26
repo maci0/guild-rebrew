@@ -27,7 +27,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #if defined(REBREW_GOLD)
-#include "Develop/Units/d2.v1/gold_window.h"
+#include "Develop/Units/d2.v1/d2_window.h"
 #else
 #include "Develop/Units/d2.v1/d2_win.h"
 #endif

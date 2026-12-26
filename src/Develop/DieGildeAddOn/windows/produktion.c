@@ -33,11 +33,11 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-#include "Develop/Units/d2.v1/gold_window.h"
+#include "Develop/Units/d2.v1/d2_window.h"
 #include "Develop/Units/d2.v1/d2_gui_window.h"
 #include "Develop/Units/d2.v1/d2_win.h"
 #include "Develop/Units/vfs/txt_text_ids.h"
-#include "Develop/Units/d3/d3_gold_scene_lookup.h"
+#include "Develop/Units/d3/d3_scene_lookup.h"
 #include "Develop/DieGildeAddOn/game/he_message_23.h"
 #include "Develop/Units/d2.v1/d2_entity_row.h"
 

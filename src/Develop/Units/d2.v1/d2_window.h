@@ -1,5 +1,5 @@
-#ifndef GOLD_WINDOW_H
-#define GOLD_WINDOW_H
+#ifndef D2_WINDOW_H
+#define D2_WINDOW_H
 
 typedef struct GOLD_GUI_WINDOW {
 	int index; /* 0x000 */

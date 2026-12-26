@@ -2,7 +2,7 @@
 #define CreateParticle CreateParticle_in_header
 #include "Develop/client_types.h"
 #include "Develop/Units/d3/client_lighting.h"
-#include "Develop/Units/d3/d3_gold_scene_lookup.h"
+#include "Develop/Units/d3/d3_scene_lookup.h"
 #include <stdio.h>
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
@@ -15,7 +15,7 @@
 #include "Develop/Units/vfs/vfs.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include <stdlib.h>
-#include "Develop/Units/d3/d3_gold_scene_visit.h"
+#include "Develop/Units/d3/d3_scene_visit.h"
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
 
 #if !defined(REBREW_GOLD)

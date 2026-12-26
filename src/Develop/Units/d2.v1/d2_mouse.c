@@ -12,7 +12,7 @@
 #ifdef REBREW_GOLD
 #include "Develop/Units/d2.v1/anim_slot.h"
 #include "Develop/Units/d2.v1/client_cursor.h"
-#include "Develop/Units/d2.v1/gold_window.h"
+#include "Develop/Units/d2.v1/d2_window.h"
 #else
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/Units/d3/d3_object.h"
