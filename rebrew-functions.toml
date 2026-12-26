@@ -123277,13 +123277,14 @@ measured_at = "2026-12-24T22:14:49+00:00"
 ["GOLD.0x0047e980"]
 size = 654
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-29T10:27:52+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_EvaluateMeister.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:01+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_core.c"
 name = "ai_EvaluateMeister"
 symbol = "_ai_EvaluateMeister"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLD.0x0047e980".verification]
 source_hash = "58f414a32e218951b325f015987bf5dc418e63f039eb2a76858e2ad53b24822f"
@@ -123376,13 +123377,14 @@ kind = "FUNCTION"
 ["GOLD.0x0047ec10"]
 size = 315
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T20:12:00+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_PlanResourceRestock.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:01+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_core.c"
 name = "ai_PlanResourceRestock"
 symbol = "_ai_PlanResourceRestock"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLD.0x0047ec10".verification]
 source_hash = "d4ab9d13c272d788e277910d0350d8b1caa6da71338b44b87357a8b3f774d751"
@@ -123475,12 +123477,13 @@ kind = "FUNCTION"
 size = 68
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:23+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_RequestProductionGoods.c"
+updated_at = "2026-12-26T01:54:01+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_core.c"
 name = "ai_RequestProductionGoods"
 symbol = "_ai_RequestProductionGoods"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLD.0x0047ed50".verification]
 source_hash = "e980c163d0e505cf01c089179750f46b2c2abc91fc0e99396770147096e42175"
@@ -123572,13 +123575,14 @@ kind = "FUNCTION"
 ["GOLD.0x0047eda0"]
 size = 2372
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T17:10:06+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_UpdateMeisterBuilding.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:01+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_core.c"
 name = "ai_UpdateMeisterBuilding"
 symbol = "_ai_UpdateMeisterBuilding"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLD.0x0047eda0".verification]
 source_hash = "fc580ea85be15b02131b9e39f488dc3aa1b9c37e8caaf55f19caa32e05d6088e"
@@ -123688,13 +123692,14 @@ updated_by = "test"
 ["GOLD.0x0047f6f0"]
 size = 2788
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T04:35:40+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_StartMeisterProduction.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:01+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_core.c"
 name = "ai_StartMeisterProduction"
 symbol = "_ai_StartMeisterProduction"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLD.0x0047f6f0".verification]
 source_hash = "1db3490fffea4248bf00e58ff9d60aa65e2aab0dbea477a3504e0346039159a3"
@@ -123805,13 +123810,14 @@ updated_by = "test"
 ["GOLD.0x004801e0"]
 size = 3190
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T17:10:15+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_RunResourceMaster.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:01+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_core.c"
 name = "ai_RunResourceMaster"
 symbol = "_ai_RunResourceMaster"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLD.0x004801e0".verification]
 source_hash = "3acbb8a4afd2ae3caab02124a88765e14ca791a9e599ae1dec693d53059133e1"
@@ -123909,13 +123915,14 @@ updated_by = "test"
 ["GOLD.0x00480e60"]
 size = 2340
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T10:51:22+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_CalcMeisterWache.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:01+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_core.c"
 name = "ai_CalcMeisterWache"
 symbol = "_ai_CalcMeisterWache"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLD.0x00480e60".verification]
 source_hash = "91ed0e35e4de43fd6a5574bcce4add3de29a76306c0edfce4adff68276d913ff"
@@ -124013,13 +124020,14 @@ updated_by = "test"
 ["GOLD.0x00481790"]
 size = 1861
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T01:54:36+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_CalcAngriff.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:01+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_core.c"
 name = "ai_CalcAngriff"
 symbol = "_ai_CalcAngriff"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLD.0x00481790".verification]
 source_hash = "bdbaffc410f8d858c66e243e981cc71fab13ac8d5cfe2dc39b6d88564d45aa0b"
@@ -124118,13 +124126,14 @@ updated_by = "test"
 ["GOLD.0x00481ee0"]
 size = 4100
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T16:13:02+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:51:13+00:00"
 file = "src/Develop/DieGildeAddOn/game/ai_CalcMeisterDiebe.c"
 name = "ai_CalcMeisterDiebe"
 symbol = "_ai_CalcMeisterDiebe"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLD.0x00481ee0".verification]
 source_hash = "f5cdce485a3a0fe0a785370ed4f2810aee821e620ee84a92d1e5c922b5b79e6d"
@@ -124222,13 +124231,14 @@ updated_by = "test"
 ["GOLD.0x00482ef0"]
 size = 1937
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-18T22:37:21+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:51:13+00:00"
 file = "src/Develop/DieGildeAddOn/game/ai_CalcMeisterRaeuber.c"
 name = "ai_CalcMeisterRaeuber"
 symbol = "_ai_CalcMeisterRaeuber"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLD.0x00482ef0".verification]
 source_hash = "1eddc77d8f06025fff3df51a802f01771457cc29bf29161e2a831a7f5e06d1a0"
@@ -124333,13 +124343,14 @@ updated_by = "test"
 ["GOLD.0x00483690"]
 size = 948
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-16T06:43:12+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:01+00:00"
 file = "src/Develop/DieGildeAddOn/game/ai_CalcMeisterBank.c"
 name = "ai_CalcMeisterBank"
 symbol = "_ai_CalcMeisterBank"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLD.0x00483690".verification]
 source_hash = "b99492b5fd404c85ef823cd845af87894722211cb968600c4b0b1dcfb2d768f4"
@@ -124438,13 +124449,14 @@ updated_by = "test"
 ["GOLD.0x00483a50"]
 size = 715
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T19:08:12+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:51:13+00:00"
 file = "src/Develop/DieGildeAddOn/game/ai_CalcMeisterLager.c"
 name = "ai_CalcMeisterLager"
 symbol = "_ai_CalcMeisterLager"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLD.0x00483a50".verification]
 source_hash = "243629e486eeb2f517a699d52c63e0f6cc64202f9ddebd69399321056382a373"
@@ -124543,13 +124555,14 @@ updated_by = "test"
 ["GOLD.0x00483d20"]
 size = 426
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-21T12:02:48+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_StartGrabpflege.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_StartGrabpflege"
 symbol = "_ai_StartGrabpflege"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLD.0x00483d20".verification]
 source_hash = "82bff79b39dfb615cec136fc1bcaa82d862bf6099f9ad144a3cc03347bd95631"
@@ -124654,13 +124667,14 @@ updated_by = "test"
 ["GOLD.0x00483ed0"]
 size = 212
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-29T04:38:29+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_UpdateWorkerArrival.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "gm_UpdateWorkerArrival"
 symbol = "_gm_UpdateWorkerArrival"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLD.0x00483ed0".verification]
 source_hash = "aacd4bef24a99bd1f4dcb1df631bab2db4ec3c6a3daa12a9aec701fc789c051e"
@@ -124764,13 +124778,14 @@ kind = "FUNCTION"
 ["GOLD.0x00483fb0"]
 size = 2711
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T06:13:49+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_PlanMasterProduction.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_PlanMasterProduction"
 symbol = "_ai_PlanMasterProduction"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLD.0x00483fb0".verification]
 source_hash = "7e5f957b043addff9ba94b5f6224cde372fd57e23a15e005e0731e1ea6aa7b3b"
@@ -124881,13 +124896,14 @@ updated_by = "test"
 ["GOLD.0x00484a50"]
 size = 2694
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T20:59:18+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_RunWorkshopMaster.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_RunWorkshopMaster"
 symbol = "_ai_RunWorkshopMaster"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLD.0x00484a50".verification]
 source_hash = "579430fa780e6bfd7ca4c263fe5bb8ea2f9bdaf6370a2dba8aa5ae8495f347d9"
@@ -124998,13 +125014,14 @@ updated_by = "test"
 ["GOLD.0x004854e0"]
 size = 3226
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-13T04:22:26+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_CollectBuildingGoodsPlan.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_CollectBuildingGoodsPlan"
 symbol = "_ai_CollectBuildingGoodsPlan"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLD.0x004854e0".verification]
 source_hash = "b89bf5f4e11c406458fc5d267840d1d6874a2e77ef6e7e5e942a18251454515b"
@@ -125103,13 +125120,14 @@ updated_by = "verify"
 ["GOLD.0x00486180"]
 size = 796
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-01T05:39:18+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_CollectGoodsResources.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_CollectGoodsResources"
 symbol = "_ai_CollectGoodsResources"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLD.0x00486180".verification]
 source_hash = "c6c2f90585eeac3951198f116280491c9c01afc35690298f81f2dafe45761e6a"
@@ -125201,13 +125219,14 @@ kind = "FUNCTION"
 ["GOLD.0x004864a0"]
 size = 2953
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T20:26:14+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_CollectThiefGoodsResources.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_CollectThiefGoodsResources"
 symbol = "_ai_CollectThiefGoodsResources"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLD.0x004864a0".verification]
 source_hash = "0067ccf0863460b6a18254b1be26d0c2732afc5a1f5712950c64fbffe500b66f"
@@ -125306,13 +125325,14 @@ updated_by = "test"
 ["GOLD.0x00487030"]
 size = 310
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T20:06:54+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_CalcProductionGoodProfit.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_CalcProductionGoodProfit"
 symbol = "_ai_CalcProductionGoodProfit"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLD.0x00487030".verification]
 source_hash = "1068e69adf2fca8875cc900d65592e8d75b2e3a2c8adcaeabe87f77b6d11c01d"
@@ -125404,13 +125424,14 @@ kind = "FUNCTION"
 ["GOLD.0x00487170"]
 size = 641
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-20T12:59:21+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_CanProduceGood.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_CanProduceGood"
 symbol = "_ai_CanProduceGood"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLD.0x00487170".verification]
 source_hash = "4d5db262eb2c564b2144cc0800bb7d6a2e8dea60b95f56f4752a350e8fb00ee0"
@@ -125509,13 +125530,14 @@ updated_by = "test"
 ["GOLD.0x00487400"]
 size = 870
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T04:36:07+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_PlanGoodIngredients.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_PlanGoodIngredients"
 symbol = "_ai_PlanGoodIngredients"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLD.0x00487400".verification]
 source_hash = "0f1fd5cade71348376cf3301b7a5b903540895e05fb5e09c0bcfdb2532c50254"
@@ -125614,13 +125636,14 @@ updated_by = "test"
 ["GOLD.0x00487770"]
 size = 955
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-29T04:39:01+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_PlanMeisterSupplies.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_PlanMeisterSupplies"
 symbol = "_ai_PlanMeisterSupplies"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLD.0x00487770".verification]
 source_hash = "2609a47c62b0378ed415938c3e42f438b13942bcd4cbbb011604508b4c3c58b8"
@@ -125713,13 +125736,14 @@ kind = "FUNCTION"
 ["GOLD.0x00487b30"]
 size = 861
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-18T00:16:33+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_ManageMeisterWorkers.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_ManageMeisterWorkers"
 symbol = "_ai_ManageMeisterWorkers"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLD.0x00487b30".verification]
 source_hash = "e57ef54c269f38c007ba392ac36e9e65e1b73ecbd0c7ff667d19c13a6331afae"
@@ -125819,12 +125843,13 @@ updated_by = "test"
 size = 265
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:13+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_TryHireWorker.c"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 symbol = "_ai_TryHireWorker"
 kind = "FUNCTION"
 name = "ai_TryHireWorker"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLD.0x00487e90".verification]
 source_hash = "4741581b06b9ab82869d7962b4d8603dc4c3847db528c7663a5052888f959115"
@@ -125851,13 +125876,14 @@ measured_at = "2026-12-24T22:14:49+00:00"
 ["GOLD.0x00487fa0"]
 size = 1266
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-08T17:53:22+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_BuyStallGoods.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_BuyStallGoods"
 symbol = "_ai_BuyStallGoods"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLD.0x00487fa0".verification]
 source_hash = "1293651c5d6c67afb1ba87401dbb974f6dc07318b53b81a4062c25cdeffb40a5"
@@ -125962,13 +125988,14 @@ updated_by = "verify"
 ["GOLD.0x004884a0"]
 size = 649
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-01T05:39:36+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_TryAutoUpgradeBuildingSlots.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "gm_TryAutoUpgradeBuildingSlots"
 symbol = "_gm_TryAutoUpgradeBuildingSlots"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLD.0x004884a0".verification]
 source_hash = "e4536f37365f288e212f94168b91e25ba3f1a00ffc59dc8b264e9f8afa5c519a"
@@ -126060,13 +126087,14 @@ kind = "FUNCTION"
 ["GOLD.0x00488730"]
 size = 378
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T20:13:32+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_RequestAusbauUpgrade.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_RequestAusbauUpgrade"
 symbol = "_ai_RequestAusbauUpgrade"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLD.0x00488730".verification]
 source_hash = "adc9e0a8cc37307f401f93513ebea106a876d60d1c05083f5f1adf35d9646783"
@@ -126160,12 +126188,13 @@ kind = "FUNCTION"
 size = 296
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:13+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_CancelBlockedActions.c"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 symbol = "_ai_CancelBlockedActions"
 kind = "FUNCTION"
 name = "ai_CancelBlockedActions"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLD.0x004888b0".verification]
 source_hash = "7f0d15696b4f5bb673b419f538a4a1cb34ffcb261e1b973ac4793ffdcda22a3e"
@@ -126192,13 +126221,14 @@ measured_at = "2026-12-24T22:14:49+00:00"
 ["GOLD.0x004889e0"]
 size = 2309
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T10:14:41+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_DispatchMeisterAction.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_DispatchMeisterAction"
 symbol = "_ai_DispatchMeisterAction"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLD.0x004889e0".verification]
 source_hash = "2f8bdfcbdc7896cd9d0236f6e3654c1ae899718adac1866399c5b26b73d915da"
@@ -126296,13 +126326,14 @@ updated_by = "test"
 ["GOLD.0x004892f0"]
 size = 378
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T23:04:44+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_FlagIdleWorkersForRecovery.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_FlagIdleWorkersForRecovery"
 symbol = "_ai_FlagIdleWorkersForRecovery"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLD.0x004892f0".verification]
 source_hash = "203884028f13281b6b4d1dd1b0846f016e3f2cc3425515fc9f7958bde51d1384"
@@ -126406,13 +126437,14 @@ kind = "FUNCTION"
 ["GOLD.0x00489470"]
 size = 471
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-29T04:40:02+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_FlagWorkerTrainingNeeded.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_FlagWorkerTrainingNeeded"
 symbol = "_ai_FlagWorkerTrainingNeeded"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLD.0x00489470".verification]
 source_hash = "d4c7fc8d692c6afd8eac8cb603afd69c84eedbf37dd743fdfe845a3676741d39"
@@ -126517,12 +126549,13 @@ kind = "FUNCTION"
 size = 522
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:13+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_DispatchWorkerRecovery.c"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 symbol = "_ai_DispatchWorkerRecovery"
 kind = "FUNCTION"
 name = "ai_DispatchWorkerRecovery"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLD.0x00489650".verification]
 source_hash = "17c574761ff73d818bb62f436bed4a43b482d5a479390e7f1b3fd9d880ec2d77"
@@ -126549,13 +126582,14 @@ measured_at = "2026-12-24T22:14:49+00:00"
 ["GOLD.0x00489860"]
 size = 503
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T04:36:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_SendAction0x8f.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_SendAction0x8f"
 symbol = "_ai_SendAction0x8f"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLD.0x00489860".verification]
 source_hash = "0c08f065473f275159f3b74157160b1b5873431e3f542cdf9f4e361818e823f9"
@@ -126660,13 +126694,14 @@ updated_by = "test"
 ["GOLD.0x00489a60"]
 size = 562
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-29T04:40:35+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_ArmMeisterWorkers.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_ArmMeisterWorkers"
 symbol = "_ai_ArmMeisterWorkers"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLD.0x00489a60".verification]
 source_hash = "a0cd173a8a67bf0bf6cf7b0c063b92f4cd92e9e30cef20c971dbb4ff7e245c67"
@@ -126759,13 +126794,14 @@ kind = "FUNCTION"
 ["GOLD.0x00489ca0"]
 size = 1731
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-06T16:43:51+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_MeisterCollectTrans.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_MeisterCollectTrans"
 symbol = "_ai_MeisterCollectTrans"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLD.0x00489ca0".verification]
 source_hash = "a9c56b604dbc6c422d925d24c0a4296ae81a177a06bfbb10ab8161d3ae1721e3"
@@ -126864,13 +126900,14 @@ updated_by = "test"
 ["GOLD.0x0048a370"]
 size = 322
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T20:13:17+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_RepairMeisterObjects.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_RepairMeisterObjects"
 symbol = "_ai_RepairMeisterObjects"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLD.0x0048a370".verification]
 source_hash = "211cbc15b5a6cddc2e72ba0bee8d5ddbf7f496c967626c4dfb9afa83e99c8d50"
@@ -126964,13 +127001,14 @@ kind = "FUNCTION"
 size = 6055
 status = "RELOC"
 note = "Goal63 native role counterpart of GOLDTL.0x00489a70. Master-worker inventory trading. Native/Kuna and diagnostic/resource anchors support this pairing; structural score 100.0 alone does not establish it. Original source/provider/operand proof remains open. See docs/naming_conventions.md (Goal63). No source binding or verification status is claimed; SIZE preserves the native inventory span."
-updated_by = "test"
-updated_at = "2026-12-24T16:42:42+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_MeisterTrade.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_MeisterTrade"
 symbol = "_ai_MeisterTrade"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLD.0x0048a4c0".verification]
 source_hash = "a3ebe67875c9de02a5eb4bc8b274c3d10e0695a6325678eb9cea1de9ce6d1a05"
@@ -420260,13 +420298,14 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x0047e990"]
 size = 654
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_EvaluateMeister.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:07+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_core.c"
 name = "ai_EvaluateMeister"
 kind = "FUNCTION"
 symbol = "_ai_EvaluateMeister"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDE.0x0047e990".verification]
 source_hash = "58f414a32e218951b325f015987bf5dc418e63f039eb2a76858e2ad53b24822f"
@@ -420293,13 +420332,14 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x0047ec20"]
 size = 315
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_PlanResourceRestock.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:07+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_core.c"
 name = "ai_PlanResourceRestock"
 kind = "FUNCTION"
 symbol = "_ai_PlanResourceRestock"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDE.0x0047ec20".verification]
 source_hash = "d4ab9d13c272d788e277910d0350d8b1caa6da71338b44b87357a8b3f774d751"
@@ -420326,13 +420366,14 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x0047ed60"]
 size = 68
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_RequestProductionGoods.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:07+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_core.c"
 name = "ai_RequestProductionGoods"
 kind = "FUNCTION"
 symbol = "_ai_RequestProductionGoods"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDE.0x0047ed60".verification]
 source_hash = "e980c163d0e505cf01c089179750f46b2c2abc91fc0e99396770147096e42175"
@@ -420359,13 +420400,14 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x0047edb0"]
 size = 2372
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T17:10:24+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_UpdateMeisterBuilding.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:07+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_core.c"
 name = "ai_UpdateMeisterBuilding"
 kind = "FUNCTION"
 symbol = "_ai_UpdateMeisterBuilding"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDE.0x0047edb0".verification]
 source_hash = "fc580ea85be15b02131b9e39f488dc3aa1b9c37e8caaf55f19caa32e05d6088e"
@@ -420397,13 +420439,14 @@ updated_by = "test"
 ["GOLDDE.0x0047f700"]
 size = 2788
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T07:44:29+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_StartMeisterProduction.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:07+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_core.c"
 name = "ai_StartMeisterProduction"
 kind = "FUNCTION"
 symbol = "_ai_StartMeisterProduction"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDE.0x0047f700".verification]
 source_hash = "1db3490fffea4248bf00e58ff9d60aa65e2aab0dbea477a3504e0346039159a3"
@@ -420436,13 +420479,14 @@ updated_by = "test"
 ["GOLDDE.0x004801f0"]
 size = 3190
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T17:10:34+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_RunResourceMaster.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:07+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_core.c"
 name = "ai_RunResourceMaster"
 kind = "FUNCTION"
 symbol = "_ai_RunResourceMaster"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDE.0x004801f0".verification]
 source_hash = "3acbb8a4afd2ae3caab02124a88765e14ca791a9e599ae1dec693d53059133e1"
@@ -420474,13 +420518,14 @@ updated_by = "test"
 ["GOLDDE.0x00480e70"]
 size = 2340
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T11:37:05+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_CalcMeisterWache.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:07+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_core.c"
 name = "ai_CalcMeisterWache"
 kind = "FUNCTION"
 symbol = "_ai_CalcMeisterWache"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDE.0x00480e70".verification]
 source_hash = "91ed0e35e4de43fd6a5574bcce4add3de29a76306c0edfce4adff68276d913ff"
@@ -420512,13 +420557,14 @@ updated_by = "test"
 ["GOLDDE.0x004817a0"]
 size = 1861
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T04:18:03+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_CalcAngriff.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:07+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_core.c"
 name = "ai_CalcAngriff"
 kind = "FUNCTION"
 symbol = "_ai_CalcAngriff"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDE.0x004817a0".verification]
 source_hash = "bdbaffc410f8d858c66e243e981cc71fab13ac8d5cfe2dc39b6d88564d45aa0b"
@@ -420551,13 +420597,14 @@ updated_by = "test"
 ["GOLDDE.0x00481ef0"]
 size = 4100
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T16:13:08+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:51:18+00:00"
 file = "src/Develop/DieGildeAddOn/game/ai_CalcMeisterDiebe.c"
 name = "ai_CalcMeisterDiebe"
 kind = "FUNCTION"
 symbol = "_ai_CalcMeisterDiebe"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDE.0x00481ef0".verification]
 source_hash = "f5cdce485a3a0fe0a785370ed4f2810aee821e620ee84a92d1e5c922b5b79e6d"
@@ -420589,13 +420636,14 @@ updated_by = "test"
 ["GOLDDE.0x00482f00"]
 size = 1937
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:51:18+00:00"
 file = "src/Develop/DieGildeAddOn/game/ai_CalcMeisterRaeuber.c"
 name = "ai_CalcMeisterRaeuber"
 kind = "FUNCTION"
 symbol = "_ai_CalcMeisterRaeuber"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDE.0x00482f00".verification]
 source_hash = "1eddc77d8f06025fff3df51a802f01771457cc29bf29161e2a831a7f5e06d1a0"
@@ -420622,13 +420670,14 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x004836a0"]
 size = 948
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:07+00:00"
 file = "src/Develop/DieGildeAddOn/game/ai_CalcMeisterBank.c"
 name = "ai_CalcMeisterBank"
 kind = "FUNCTION"
 symbol = "_ai_CalcMeisterBank"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDE.0x004836a0".verification]
 source_hash = "b99492b5fd404c85ef823cd845af87894722211cb968600c4b0b1dcfb2d768f4"
@@ -420655,13 +420704,14 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x00483a60"]
 size = 715
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:51:18+00:00"
 file = "src/Develop/DieGildeAddOn/game/ai_CalcMeisterLager.c"
 name = "ai_CalcMeisterLager"
 kind = "FUNCTION"
 symbol = "_ai_CalcMeisterLager"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDE.0x00483a60".verification]
 source_hash = "243629e486eeb2f517a699d52c63e0f6cc64202f9ddebd69399321056382a373"
@@ -420688,13 +420738,14 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x00483d30"]
 size = 426
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T09:47:42+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_StartGrabpflege.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_StartGrabpflege"
 kind = "FUNCTION"
 symbol = "_ai_StartGrabpflege"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDE.0x00483d30".verification]
 source_hash = "82bff79b39dfb615cec136fc1bcaa82d862bf6099f9ad144a3cc03347bd95631"
@@ -420727,13 +420778,14 @@ updated_by = "test"
 ["GOLDDE.0x00483ee0"]
 size = 212
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_UpdateWorkerArrival.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "gm_UpdateWorkerArrival"
 kind = "FUNCTION"
 symbol = "_gm_UpdateWorkerArrival"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDE.0x00483ee0".verification]
 source_hash = "aacd4bef24a99bd1f4dcb1df631bab2db4ec3c6a3daa12a9aec701fc789c051e"
@@ -420760,13 +420812,14 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x00483fc0"]
 size = 2711
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T09:47:39+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_PlanMasterProduction.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_PlanMasterProduction"
 kind = "FUNCTION"
 symbol = "_ai_PlanMasterProduction"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDE.0x00483fc0".verification]
 source_hash = "7e5f957b043addff9ba94b5f6224cde372fd57e23a15e005e0731e1ea6aa7b3b"
@@ -420799,13 +420852,14 @@ updated_by = "test"
 ["GOLDDE.0x00484a60"]
 size = 2694
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T01:43:51+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_RunWorkshopMaster.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_RunWorkshopMaster"
 kind = "FUNCTION"
 symbol = "_ai_RunWorkshopMaster"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDE.0x00484a60".verification]
 source_hash = "579430fa780e6bfd7ca4c263fe5bb8ea2f9bdaf6370a2dba8aa5ae8495f347d9"
@@ -420838,13 +420892,14 @@ updated_by = "test"
 ["GOLDDE.0x004854f0"]
 size = 3226
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_CollectBuildingGoodsPlan.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_CollectBuildingGoodsPlan"
 kind = "FUNCTION"
 symbol = "_ai_CollectBuildingGoodsPlan"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDE.0x004854f0".verification]
 source_hash = "b89bf5f4e11c406458fc5d267840d1d6874a2e77ef6e7e5e942a18251454515b"
@@ -420871,13 +420926,14 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x00486190"]
 size = 796
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_CollectGoodsResources.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_CollectGoodsResources"
 kind = "FUNCTION"
 symbol = "_ai_CollectGoodsResources"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDE.0x00486190".verification]
 source_hash = "c6c2f90585eeac3951198f116280491c9c01afc35690298f81f2dafe45761e6a"
@@ -420904,13 +420960,14 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x004864b0"]
 size = 2953
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T22:17:22+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_CollectThiefGoodsResources.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_CollectThiefGoodsResources"
 kind = "FUNCTION"
 symbol = "_ai_CollectThiefGoodsResources"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDE.0x004864b0".verification]
 source_hash = "0067ccf0863460b6a18254b1be26d0c2732afc5a1f5712950c64fbffe500b66f"
@@ -420943,13 +421000,14 @@ updated_by = "test"
 ["GOLDDE.0x00487040"]
 size = 310
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_CalcProductionGoodProfit.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_CalcProductionGoodProfit"
 kind = "FUNCTION"
 symbol = "_ai_CalcProductionGoodProfit"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDE.0x00487040".verification]
 source_hash = "1068e69adf2fca8875cc900d65592e8d75b2e3a2c8adcaeabe87f77b6d11c01d"
@@ -420976,13 +421034,14 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x00487180"]
 size = 641
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_CanProduceGood.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_CanProduceGood"
 kind = "FUNCTION"
 symbol = "_ai_CanProduceGood"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDE.0x00487180".verification]
 source_hash = "4d5db262eb2c564b2144cc0800bb7d6a2e8dea60b95f56f4752a350e8fb00ee0"
@@ -421009,13 +421068,14 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x00487410"]
 size = 870
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T07:45:08+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_PlanGoodIngredients.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_PlanGoodIngredients"
 kind = "FUNCTION"
 symbol = "_ai_PlanGoodIngredients"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDE.0x00487410".verification]
 source_hash = "0f1fd5cade71348376cf3301b7a5b903540895e05fb5e09c0bcfdb2532c50254"
@@ -421048,13 +421108,14 @@ updated_by = "test"
 ["GOLDDE.0x00487780"]
 size = 955
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_PlanMeisterSupplies.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_PlanMeisterSupplies"
 kind = "FUNCTION"
 symbol = "_ai_PlanMeisterSupplies"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDE.0x00487780".verification]
 source_hash = "2609a47c62b0378ed415938c3e42f438b13942bcd4cbbb011604508b4c3c58b8"
@@ -421081,13 +421142,14 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x00487b40"]
 size = 861
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_ManageMeisterWorkers.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_ManageMeisterWorkers"
 kind = "FUNCTION"
 symbol = "_ai_ManageMeisterWorkers"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDE.0x00487b40".verification]
 source_hash = "e57ef54c269f38c007ba392ac36e9e65e1b73ecbd0c7ff667d19c13a6331afae"
@@ -421114,13 +421176,14 @@ measured_at = "2026-12-24T20:29:32+00:00"
 ["GOLDDE.0x00487ea0"]
 size = 265
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_TryHireWorker.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_TryHireWorker"
 kind = "FUNCTION"
 symbol = "_ai_TryHireWorker"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDE.0x00487ea0".verification]
 source_hash = "4741581b06b9ab82869d7962b4d8603dc4c3847db528c7663a5052888f959115"
@@ -421147,13 +421210,14 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x00487fb0"]
 size = 1266
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_BuyStallGoods.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_BuyStallGoods"
 kind = "FUNCTION"
 symbol = "_ai_BuyStallGoods"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDE.0x00487fb0".verification]
 source_hash = "1293651c5d6c67afb1ba87401dbb974f6dc07318b53b81a4062c25cdeffb40a5"
@@ -421180,13 +421244,14 @@ measured_at = "2026-12-24T20:29:32+00:00"
 ["GOLDDE.0x004884b0"]
 size = 649
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_TryAutoUpgradeBuildingSlots.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "gm_TryAutoUpgradeBuildingSlots"
 kind = "FUNCTION"
 symbol = "_gm_TryAutoUpgradeBuildingSlots"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDE.0x004884b0".verification]
 source_hash = "e4536f37365f288e212f94168b91e25ba3f1a00ffc59dc8b264e9f8afa5c519a"
@@ -421213,13 +421278,14 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x00488740"]
 size = 378
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_RequestAusbauUpgrade.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_RequestAusbauUpgrade"
 kind = "FUNCTION"
 symbol = "_ai_RequestAusbauUpgrade"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDE.0x00488740".verification]
 source_hash = "adc9e0a8cc37307f401f93513ebea106a876d60d1c05083f5f1adf35d9646783"
@@ -421246,13 +421312,14 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x004888c0"]
 size = 296
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_CancelBlockedActions.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_CancelBlockedActions"
 kind = "FUNCTION"
 symbol = "_ai_CancelBlockedActions"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDE.0x004888c0".verification]
 source_hash = "7f0d15696b4f5bb673b419f538a4a1cb34ffcb261e1b973ac4793ffdcda22a3e"
@@ -421279,13 +421346,14 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x004889f0"]
 size = 2309
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T10:14:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_DispatchMeisterAction.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_DispatchMeisterAction"
 kind = "FUNCTION"
 symbol = "_ai_DispatchMeisterAction"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDE.0x004889f0".verification]
 source_hash = "2f8bdfcbdc7896cd9d0236f6e3654c1ae899718adac1866399c5b26b73d915da"
@@ -421317,13 +421385,14 @@ updated_by = "test"
 ["GOLDDE.0x00489300"]
 size = 378
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_FlagIdleWorkersForRecovery.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_FlagIdleWorkersForRecovery"
 kind = "FUNCTION"
 symbol = "_ai_FlagIdleWorkersForRecovery"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDE.0x00489300".verification]
 source_hash = "203884028f13281b6b4d1dd1b0846f016e3f2cc3425515fc9f7958bde51d1384"
@@ -421350,13 +421419,14 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x00489480"]
 size = 471
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_FlagWorkerTrainingNeeded.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_FlagWorkerTrainingNeeded"
 kind = "FUNCTION"
 symbol = "_ai_FlagWorkerTrainingNeeded"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDE.0x00489480".verification]
 source_hash = "d4c7fc8d692c6afd8eac8cb603afd69c84eedbf37dd743fdfe845a3676741d39"
@@ -421383,13 +421453,14 @@ measured_at = "2026-12-24T22:16:23+00:00"
 ["GOLDDE.0x00489660"]
 size = 522
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_DispatchWorkerRecovery.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_DispatchWorkerRecovery"
 kind = "FUNCTION"
 symbol = "_ai_DispatchWorkerRecovery"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDE.0x00489660".verification]
 source_hash = "17c574761ff73d818bb62f436bed4a43b482d5a479390e7f1b3fd9d880ec2d77"
@@ -421416,13 +421487,14 @@ measured_at = "2026-12-24T22:16:23+00:00"
 ["GOLDDE.0x00489870"]
 size = 503
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T07:44:37+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_SendAction0x8f.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_SendAction0x8f"
 kind = "FUNCTION"
 symbol = "_ai_SendAction0x8f"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDE.0x00489870".verification]
 source_hash = "0c08f065473f275159f3b74157160b1b5873431e3f542cdf9f4e361818e823f9"
@@ -421455,13 +421527,14 @@ updated_by = "test"
 ["GOLDDE.0x00489a70"]
 size = 562
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_ArmMeisterWorkers.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_ArmMeisterWorkers"
 kind = "FUNCTION"
 symbol = "_ai_ArmMeisterWorkers"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDE.0x00489a70".verification]
 source_hash = "a0cd173a8a67bf0bf6cf7b0c063b92f4cd92e9e30cef20c971dbb4ff7e245c67"
@@ -421488,13 +421561,14 @@ measured_at = "2026-12-24T22:16:23+00:00"
 ["GOLDDE.0x00489cb0"]
 size = 1731
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_MeisterCollectTrans.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_MeisterCollectTrans"
 kind = "FUNCTION"
 symbol = "_ai_MeisterCollectTrans"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDE.0x00489cb0".verification]
 source_hash = "a9c56b604dbc6c422d925d24c0a4296ae81a177a06bfbb10ab8161d3ae1721e3"
@@ -421521,13 +421595,14 @@ measured_at = "2026-12-24T20:29:32+00:00"
 ["GOLDDE.0x0048a380"]
 size = 322
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_RepairMeisterObjects.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_RepairMeisterObjects"
 kind = "FUNCTION"
 symbol = "_ai_RepairMeisterObjects"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDE.0x0048a380".verification]
 source_hash = "211cbc15b5a6cddc2e72ba0bee8d5ddbf7f496c967626c4dfb9afa83e99c8d50"
@@ -421554,13 +421629,14 @@ measured_at = "2026-12-24T20:29:32+00:00"
 ["GOLDDE.0x0048a4d0"]
 size = 6055
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T16:43:00+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_MeisterTrade.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_MeisterTrade"
 kind = "FUNCTION"
 symbol = "_ai_MeisterTrade"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDE.0x0048a4d0".verification]
 source_hash = "a3ebe67875c9de02a5eb4bc8b274c3d10e0695a6325678eb9cea1de9ce6d1a05"
@@ -583926,13 +584002,14 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x0046ce00"]
 size = 654
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_EvaluateMeister.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:12+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_core.c"
 name = "ai_EvaluateMeister"
 kind = "FUNCTION"
 symbol = "_ai_EvaluateMeister"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDETL.0x0046ce00".verification]
 source_hash = "58f414a32e218951b325f015987bf5dc418e63f039eb2a76858e2ad53b24822f"
@@ -583959,13 +584036,14 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x0046d090"]
 size = 315
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_PlanResourceRestock.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:12+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_core.c"
 name = "ai_PlanResourceRestock"
 kind = "FUNCTION"
 symbol = "_ai_PlanResourceRestock"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDETL.0x0046d090".verification]
 source_hash = "d4ab9d13c272d788e277910d0350d8b1caa6da71338b44b87357a8b3f774d751"
@@ -583992,13 +584070,14 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x0046d1d0"]
 size = 68
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_RequestProductionGoods.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:12+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_core.c"
 name = "ai_RequestProductionGoods"
 kind = "FUNCTION"
 symbol = "_ai_RequestProductionGoods"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDETL.0x0046d1d0".verification]
 source_hash = "e980c163d0e505cf01c089179750f46b2c2abc91fc0e99396770147096e42175"
@@ -584025,13 +584104,14 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x0046d220"]
 size = 2372
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T17:10:43+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_UpdateMeisterBuilding.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:12+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_core.c"
 name = "ai_UpdateMeisterBuilding"
 kind = "FUNCTION"
 symbol = "_ai_UpdateMeisterBuilding"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDETL.0x0046d220".verification]
 source_hash = "fc580ea85be15b02131b9e39f488dc3aa1b9c37e8caaf55f19caa32e05d6088e"
@@ -584063,13 +584143,14 @@ updated_by = "test"
 ["GOLDDETL.0x0046db70"]
 size = 2788
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T07:44:51+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_StartMeisterProduction.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:12+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_core.c"
 name = "ai_StartMeisterProduction"
 kind = "FUNCTION"
 symbol = "_ai_StartMeisterProduction"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDETL.0x0046db70".verification]
 source_hash = "1db3490fffea4248bf00e58ff9d60aa65e2aab0dbea477a3504e0346039159a3"
@@ -584102,13 +584183,14 @@ updated_by = "test"
 ["GOLDDETL.0x0046e660"]
 size = 3193
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T17:10:53+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_RunResourceMaster.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:12+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_core.c"
 name = "ai_RunResourceMaster"
 kind = "FUNCTION"
 symbol = "_ai_RunResourceMaster"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDETL.0x0046e660".verification]
 source_hash = "3acbb8a4afd2ae3caab02124a88765e14ca791a9e599ae1dec693d53059133e1"
@@ -584140,13 +584222,14 @@ updated_by = "test"
 ["GOLDDETL.0x0046f2e0"]
 size = 2340
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T11:37:10+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_CalcMeisterWache.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:12+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_core.c"
 name = "ai_CalcMeisterWache"
 kind = "FUNCTION"
 symbol = "_ai_CalcMeisterWache"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDETL.0x0046f2e0".verification]
 source_hash = "91ed0e35e4de43fd6a5574bcce4add3de29a76306c0edfce4adff68276d913ff"
@@ -584178,13 +584261,14 @@ updated_by = "test"
 ["GOLDDETL.0x0046fc10"]
 size = 1861
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T04:18:28+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_CalcAngriff.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:12+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_core.c"
 name = "ai_CalcAngriff"
 kind = "FUNCTION"
 symbol = "_ai_CalcAngriff"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDETL.0x0046fc10".verification]
 source_hash = "bdbaffc410f8d858c66e243e981cc71fab13ac8d5cfe2dc39b6d88564d45aa0b"
@@ -584217,13 +584301,14 @@ updated_by = "test"
 ["GOLDDETL.0x00470360"]
 size = 4100
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T16:13:15+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:51:23+00:00"
 file = "src/Develop/DieGildeAddOn/game/ai_CalcMeisterDiebe.c"
 name = "ai_CalcMeisterDiebe"
 kind = "FUNCTION"
 symbol = "_ai_CalcMeisterDiebe"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDETL.0x00470360".verification]
 source_hash = "f5cdce485a3a0fe0a785370ed4f2810aee821e620ee84a92d1e5c922b5b79e6d"
@@ -584255,13 +584340,14 @@ updated_by = "test"
 ["GOLDDETL.0x00471370"]
 size = 1937
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-17T14:33:35+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:51:23+00:00"
 file = "src/Develop/DieGildeAddOn/game/ai_CalcMeisterRaeuber.c"
 name = "ai_CalcMeisterRaeuber"
 kind = "FUNCTION"
 symbol = "_ai_CalcMeisterRaeuber"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDETL.0x00471370".verification]
 source_hash = "1eddc77d8f06025fff3df51a802f01771457cc29bf29161e2a831a7f5e06d1a0"
@@ -584300,13 +584386,14 @@ updated_by = "test"
 ["GOLDDETL.0x00471b10"]
 size = 948
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-16T09:02:09+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/ai_CalcMeisterBank.c"
 name = "ai_CalcMeisterBank"
 kind = "FUNCTION"
 symbol = "_ai_CalcMeisterBank"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDETL.0x00471b10".verification]
 source_hash = "b99492b5fd404c85ef823cd845af87894722211cb968600c4b0b1dcfb2d768f4"
@@ -584339,13 +584426,14 @@ updated_by = "test"
 ["GOLDDETL.0x00471ed0"]
 size = 715
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:51:23+00:00"
 file = "src/Develop/DieGildeAddOn/game/ai_CalcMeisterLager.c"
 name = "ai_CalcMeisterLager"
 kind = "FUNCTION"
 symbol = "_ai_CalcMeisterLager"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDETL.0x00471ed0".verification]
 source_hash = "243629e486eeb2f517a699d52c63e0f6cc64202f9ddebd69399321056382a373"
@@ -584372,13 +584460,14 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x004721a0"]
 size = 426
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T09:47:52+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_StartGrabpflege.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_StartGrabpflege"
 kind = "FUNCTION"
 symbol = "_ai_StartGrabpflege"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDETL.0x004721a0".verification]
 source_hash = "82bff79b39dfb615cec136fc1bcaa82d862bf6099f9ad144a3cc03347bd95631"
@@ -584417,13 +584506,14 @@ updated_by = "test"
 ["GOLDDETL.0x00472350"]
 size = 212
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_UpdateWorkerArrival.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "gm_UpdateWorkerArrival"
 kind = "FUNCTION"
 symbol = "_gm_UpdateWorkerArrival"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDETL.0x00472350".verification]
 source_hash = "aacd4bef24a99bd1f4dcb1df631bab2db4ec3c6a3daa12a9aec701fc789c051e"
@@ -584450,13 +584540,14 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x00472430"]
 size = 2711
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T09:47:47+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_PlanMasterProduction.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_PlanMasterProduction"
 kind = "FUNCTION"
 symbol = "_ai_PlanMasterProduction"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDETL.0x00472430".verification]
 source_hash = "7e5f957b043addff9ba94b5f6224cde372fd57e23a15e005e0731e1ea6aa7b3b"
@@ -584489,13 +584580,14 @@ updated_by = "test"
 ["GOLDDETL.0x00472ed0"]
 size = 2694
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T01:52:28+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_RunWorkshopMaster.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_RunWorkshopMaster"
 kind = "FUNCTION"
 symbol = "_ai_RunWorkshopMaster"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDETL.0x00472ed0".verification]
 source_hash = "579430fa780e6bfd7ca4c263fe5bb8ea2f9bdaf6370a2dba8aa5ae8495f347d9"
@@ -584528,13 +584620,14 @@ updated_by = "test"
 ["GOLDDETL.0x00473960"]
 size = 3226
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-13T04:22:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_CollectBuildingGoodsPlan.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_CollectBuildingGoodsPlan"
 kind = "FUNCTION"
 symbol = "_ai_CollectBuildingGoodsPlan"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDETL.0x00473960".verification]
 source_hash = "b89bf5f4e11c406458fc5d267840d1d6874a2e77ef6e7e5e942a18251454515b"
@@ -584567,13 +584660,14 @@ updated_by = "verify"
 ["GOLDDETL.0x00474600"]
 size = 796
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_CollectGoodsResources.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_CollectGoodsResources"
 kind = "FUNCTION"
 symbol = "_ai_CollectGoodsResources"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDETL.0x00474600".verification]
 source_hash = "c6c2f90585eeac3951198f116280491c9c01afc35690298f81f2dafe45761e6a"
@@ -584600,13 +584694,14 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x00474920"]
 size = 2953
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T22:17:33+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_CollectThiefGoodsResources.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_CollectThiefGoodsResources"
 kind = "FUNCTION"
 symbol = "_ai_CollectThiefGoodsResources"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDETL.0x00474920".verification]
 source_hash = "0067ccf0863460b6a18254b1be26d0c2732afc5a1f5712950c64fbffe500b66f"
@@ -584639,13 +584734,14 @@ updated_by = "test"
 ["GOLDDETL.0x004754b0"]
 size = 310
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_CalcProductionGoodProfit.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_CalcProductionGoodProfit"
 kind = "FUNCTION"
 symbol = "_ai_CalcProductionGoodProfit"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDETL.0x004754b0".verification]
 source_hash = "1068e69adf2fca8875cc900d65592e8d75b2e3a2c8adcaeabe87f77b6d11c01d"
@@ -584672,13 +584768,14 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x004755f0"]
 size = 641
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T09:47:53+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_CanProduceGood.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_CanProduceGood"
 kind = "FUNCTION"
 symbol = "_ai_CanProduceGood"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDETL.0x004755f0".verification]
 source_hash = "4d5db262eb2c564b2144cc0800bb7d6a2e8dea60b95f56f4752a350e8fb00ee0"
@@ -584711,13 +584808,14 @@ updated_by = "test"
 ["GOLDDETL.0x00475880"]
 size = 870
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T07:45:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_PlanGoodIngredients.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_PlanGoodIngredients"
 kind = "FUNCTION"
 symbol = "_ai_PlanGoodIngredients"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDETL.0x00475880".verification]
 source_hash = "0f1fd5cade71348376cf3301b7a5b903540895e05fb5e09c0bcfdb2532c50254"
@@ -584750,13 +584848,14 @@ updated_by = "test"
 ["GOLDDETL.0x00475bf0"]
 size = 955
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_PlanMeisterSupplies.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_PlanMeisterSupplies"
 kind = "FUNCTION"
 symbol = "_ai_PlanMeisterSupplies"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDETL.0x00475bf0".verification]
 source_hash = "2609a47c62b0378ed415938c3e42f438b13942bcd4cbbb011604508b4c3c58b8"
@@ -584783,13 +584882,14 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x00475fb0"]
 size = 861
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-16T09:02:33+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_ManageMeisterWorkers.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_ManageMeisterWorkers"
 kind = "FUNCTION"
 symbol = "_ai_ManageMeisterWorkers"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDETL.0x00475fb0".verification]
 source_hash = "e57ef54c269f38c007ba392ac36e9e65e1b73ecbd0c7ff667d19c13a6331afae"
@@ -584822,13 +584922,14 @@ updated_by = "test"
 ["GOLDDETL.0x00476310"]
 size = 265
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_TryHireWorker.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_TryHireWorker"
 kind = "FUNCTION"
 symbol = "_ai_TryHireWorker"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDETL.0x00476310".verification]
 source_hash = "4741581b06b9ab82869d7962b4d8603dc4c3847db528c7663a5052888f959115"
@@ -584855,13 +584956,14 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x00476420"]
 size = 1266
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-10T11:37:01+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_BuyStallGoods.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_BuyStallGoods"
 kind = "FUNCTION"
 symbol = "_ai_BuyStallGoods"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDETL.0x00476420".verification]
 source_hash = "1293651c5d6c67afb1ba87401dbb974f6dc07318b53b81a4062c25cdeffb40a5"
@@ -584900,13 +585002,14 @@ updated_by = "test"
 ["GOLDDETL.0x00476920"]
 size = 649
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_TryAutoUpgradeBuildingSlots.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "gm_TryAutoUpgradeBuildingSlots"
 kind = "FUNCTION"
 symbol = "_gm_TryAutoUpgradeBuildingSlots"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDETL.0x00476920".verification]
 source_hash = "e4536f37365f288e212f94168b91e25ba3f1a00ffc59dc8b264e9f8afa5c519a"
@@ -584933,13 +585036,14 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x00476bb0"]
 size = 378
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_RequestAusbauUpgrade.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_RequestAusbauUpgrade"
 kind = "FUNCTION"
 symbol = "_ai_RequestAusbauUpgrade"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDETL.0x00476bb0".verification]
 source_hash = "adc9e0a8cc37307f401f93513ebea106a876d60d1c05083f5f1adf35d9646783"
@@ -584966,13 +585070,14 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x00476d30"]
 size = 296
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_CancelBlockedActions.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_CancelBlockedActions"
 kind = "FUNCTION"
 symbol = "_ai_CancelBlockedActions"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDETL.0x00476d30".verification]
 source_hash = "7f0d15696b4f5bb673b419f538a4a1cb34ffcb261e1b973ac4793ffdcda22a3e"
@@ -584999,13 +585104,14 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x00476e60"]
 size = 2309
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T10:14:49+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_DispatchMeisterAction.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_DispatchMeisterAction"
 kind = "FUNCTION"
 symbol = "_ai_DispatchMeisterAction"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDETL.0x00476e60".verification]
 source_hash = "2f8bdfcbdc7896cd9d0236f6e3654c1ae899718adac1866399c5b26b73d915da"
@@ -585037,13 +585143,14 @@ updated_by = "test"
 ["GOLDDETL.0x00477770"]
 size = 378
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_FlagIdleWorkersForRecovery.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_FlagIdleWorkersForRecovery"
 kind = "FUNCTION"
 symbol = "_ai_FlagIdleWorkersForRecovery"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDETL.0x00477770".verification]
 source_hash = "203884028f13281b6b4d1dd1b0846f016e3f2cc3425515fc9f7958bde51d1384"
@@ -585070,13 +585177,14 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x004778f0"]
 size = 471
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_FlagWorkerTrainingNeeded.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_FlagWorkerTrainingNeeded"
 kind = "FUNCTION"
 symbol = "_ai_FlagWorkerTrainingNeeded"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDETL.0x004778f0".verification]
 source_hash = "d4c7fc8d692c6afd8eac8cb603afd69c84eedbf37dd743fdfe845a3676741d39"
@@ -585103,13 +585211,14 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x00477ad0"]
 size = 522
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_DispatchWorkerRecovery.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_DispatchWorkerRecovery"
 kind = "FUNCTION"
 symbol = "_ai_DispatchWorkerRecovery"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDETL.0x00477ad0".verification]
 source_hash = "17c574761ff73d818bb62f436bed4a43b482d5a479390e7f1b3fd9d880ec2d77"
@@ -585136,13 +585245,14 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x00477ce0"]
 size = 503
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T07:45:00+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_SendAction0x8f.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_SendAction0x8f"
 kind = "FUNCTION"
 symbol = "_ai_SendAction0x8f"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDETL.0x00477ce0".verification]
 source_hash = "0c08f065473f275159f3b74157160b1b5873431e3f542cdf9f4e361818e823f9"
@@ -585181,13 +585291,14 @@ updated_by = "test"
 ["GOLDDETL.0x00477ee0"]
 size = 562
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_ArmMeisterWorkers.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_ArmMeisterWorkers"
 kind = "FUNCTION"
 symbol = "_ai_ArmMeisterWorkers"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDETL.0x00477ee0".verification]
 source_hash = "a0cd173a8a67bf0bf6cf7b0c063b92f4cd92e9e30cef20c971dbb4ff7e245c67"
@@ -585214,13 +585325,14 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x00478120"]
 size = 1731
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-07T20:57:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_MeisterCollectTrans.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_MeisterCollectTrans"
 kind = "FUNCTION"
 symbol = "_ai_MeisterCollectTrans"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDETL.0x00478120".verification]
 source_hash = "a9c56b604dbc6c422d925d24c0a4296ae81a177a06bfbb10ab8161d3ae1721e3"
@@ -585253,13 +585365,14 @@ updated_by = "test"
 ["GOLDDETL.0x004787f0"]
 size = 322
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_RepairMeisterObjects.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_RepairMeisterObjects"
 kind = "FUNCTION"
 symbol = "_ai_RepairMeisterObjects"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDETL.0x004787f0".verification]
 source_hash = "211cbc15b5a6cddc2e72ba0bee8d5ddbf7f496c967626c4dfb9afa83e99c8d50"
@@ -585286,13 +585399,14 @@ measured_at = "2026-12-24T20:29:52+00:00"
 ["GOLDDETL.0x00478940"]
 size = 6055
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T16:43:12+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_MeisterTrade.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 name = "ai_MeisterTrade"
 kind = "FUNCTION"
 symbol = "_ai_MeisterTrade"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDDETL.0x00478940".verification]
 source_hash = "a3ebe67875c9de02a5eb4bc8b274c3d10e0695a6325678eb9cea1de9ce6d1a05"
@@ -814936,12 +815050,13 @@ measured_at = "2026-12-24T20:27:51+00:00"
 size = 654
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:56:07+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_EvaluateMeister.c"
+updated_at = "2026-12-26T01:54:17+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_core.c"
 symbol = "_ai_EvaluateMeister"
 kind = "FUNCTION"
 name = "ai_EvaluateMeister"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDTL.0x0047de50".verification]
 source_hash = "58f414a32e218951b325f015987bf5dc418e63f039eb2a76858e2ad53b24822f"
@@ -814981,12 +815096,13 @@ updated_by = "verify"
 size = 315
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:56:10+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_PlanResourceRestock.c"
+updated_at = "2026-12-26T01:54:17+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_core.c"
 symbol = "_ai_PlanResourceRestock"
 kind = "FUNCTION"
 name = "ai_PlanResourceRestock"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDTL.0x0047e0e0".verification]
 source_hash = "d4ab9d13c272d788e277910d0350d8b1caa6da71338b44b87357a8b3f774d751"
@@ -815014,12 +815130,13 @@ measured_at = "2026-12-24T22:15:06+00:00"
 size = 68
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_RequestProductionGoods.c"
+updated_at = "2026-12-26T01:54:17+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_core.c"
 symbol = "_ai_RequestProductionGoods"
 kind = "FUNCTION"
 name = "ai_RequestProductionGoods"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDTL.0x0047e220".verification]
 source_hash = "e980c163d0e505cf01c089179750f46b2c2abc91fc0e99396770147096e42175"
@@ -815046,13 +815163,14 @@ measured_at = "2026-12-24T22:15:06+00:00"
 ["GOLDTL.0x0047e270"]
 size = 2372
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T17:09:42+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_UpdateMeisterBuilding.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:17+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_core.c"
 symbol = "_ai_UpdateMeisterBuilding"
 name = "ai_UpdateMeisterBuilding"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDTL.0x0047e270".verification]
 source_hash = "fc580ea85be15b02131b9e39f488dc3aa1b9c37e8caaf55f19caa32e05d6088e"
@@ -815090,13 +815208,14 @@ updated_by = "test"
 ["GOLDTL.0x0047ebc0"]
 size = 2788
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T05:00:32+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_StartMeisterProduction.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:17+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_core.c"
 symbol = "_ai_StartMeisterProduction"
 name = "ai_StartMeisterProduction"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDTL.0x0047ebc0".verification]
 source_hash = "1db3490fffea4248bf00e58ff9d60aa65e2aab0dbea477a3504e0346039159a3"
@@ -815135,13 +815254,14 @@ updated_by = "test"
 ["GOLDTL.0x0047f6b0"]
 size = 3193
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T17:09:55+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_RunResourceMaster.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:17+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_core.c"
 symbol = "_ai_RunResourceMaster"
 name = "ai_RunResourceMaster"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDTL.0x0047f6b0".verification]
 source_hash = "3acbb8a4afd2ae3caab02124a88765e14ca791a9e599ae1dec693d53059133e1"
@@ -815180,13 +815300,14 @@ updated_by = "test"
 size = 2340
 status = "RELOC"
 note = "Goal63 native mapping. Attested diagnostic identifier; role confirmed against native/Kuna. Updates guard-master patrol and subordinate actions. Evidence: 0x480ad0 -> 0x67dd1c: ai_CalcMeisterWache(): Meister %s patroulliert im Umland; 0x480a08 -> 0x67dd58: ai_CalcMeisterWache() : gm_GetGebaeudeHauptraum() failed !!!. Gold diagnostic candidates 0x00480e60,0x00482ef0; shared-body/provider proof remains open. See docs/naming_conventions.md (Goal63). No source provider, compilation verdict, storage owner or executable extent is claimed; SIZE retains the native inventory span."
-updated_by = "test"
-updated_at = "2026-12-24T10:56:35+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:17+00:00"
 name = "ai_CalcMeisterWache"
-file = "src/Develop/DieGildeAddOn/game/ai_CalcMeisterWache.c"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_core.c"
 symbol = "_ai_CalcMeisterWache"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDTL.0x00480330".verification]
 source_hash = "91ed0e35e4de43fd6a5574bcce4add3de29a76306c0edfce4adff68276d913ff"
@@ -815225,13 +815346,14 @@ updated_by = "test"
 size = 1861
 status = "RELOC"
 note = "Goal63 native mapping. Attested diagnostic identifier; role confirmed against native/Kuna. Selects and schedules attack or espionage actions. Evidence: 0x481380 -> 0x67dec0: ai_CalcAngriff(): Meister %s hat schon eine Spionage bei '%s' laufen; 0x481370 -> 0x67df08: ai_CalcAngriff(): Meister %s hat aber noch eine Spionage bei '%s' nicht beendet. Gold diagnostic candidates 0x00481790; shared-body/provider proof remains open. See docs/naming_conventions.md (Goal63). No source provider, compilation verdict, storage owner or executable extent is claimed; SIZE retains the native inventory span."
-updated_by = "test"
-updated_at = "2026-12-23T02:03:38+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:17+00:00"
 name = "ai_CalcAngriff"
-file = "src/Develop/DieGildeAddOn/game/ai_CalcAngriff.c"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_core.c"
 symbol = "_ai_CalcAngriff"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDTL.0x00480c60".verification]
 source_hash = "bdbaffc410f8d858c66e243e981cc71fab13ac8d5cfe2dc39b6d88564d45aa0b"
@@ -815271,13 +815393,14 @@ updated_by = "test"
 size = 4100
 status = "RELOC"
 note = "Goal63 native mapping. Attested diagnostic identifier; role confirmed against native/Kuna. Updates thief-master burglary and espionage actions. Evidence: 0x482272 -> 0x67dfe8: ai_CalcMeisterDiebe(): Meister %s m; 0x4820ea -> 0x67e020: ai_CalcMeisterDiebe(): Meister %s entf. Gold diagnostic candidates 0x00481ee0; shared-body/provider proof remains open. See docs/naming_conventions.md (Goal63). No source provider, compilation verdict, storage owner or executable extent is claimed; SIZE retains the native inventory span."
-updated_by = "test"
-updated_at = "2026-12-24T16:12:55+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:51:29+00:00"
 name = "ai_CalcMeisterDiebe"
 file = "src/Develop/DieGildeAddOn/game/ai_CalcMeisterDiebe.c"
 symbol = "_ai_CalcMeisterDiebe"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDTL.0x004813b0".verification]
 source_hash = "f5cdce485a3a0fe0a785370ed4f2810aee821e620ee84a92d1e5c922b5b79e6d"
@@ -815316,13 +815439,14 @@ updated_by = "test"
 size = 1937
 status = "RELOC"
 note = "Goal63 native mapping. Role mapping only; original identifier unresolved. AI action routine reuses an ai_CalcMeisterWache failure diagnostic. That copied string does not establish its own name. Evidence: 0x48293b -> 0x67dd58: ai_CalcMeisterWache() : gm_GetGebaeudeHauptraum() failed !!!. See docs/naming_conventions.md (Goal63). No source provider, compilation verdict, storage owner or executable extent is claimed; SIZE retains the native inventory span."
-updated_by = "test"
-updated_at = "2026-12-17T14:01:41+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:51:29+00:00"
 name = "ai_CalcMeisterRaeuber"
 file = "src/Develop/DieGildeAddOn/game/ai_CalcMeisterRaeuber.c"
 symbol = "_ai_CalcMeisterRaeuber"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDTL.0x004823c0".verification]
 source_hash = "1eddc77d8f06025fff3df51a802f01771457cc29bf29161e2a831a7f5e06d1a0"
@@ -815367,13 +815491,14 @@ updated_by = "test"
 ["GOLDTL.0x00482b60"]
 size = 948
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-16T06:50:43+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:17+00:00"
 file = "src/Develop/DieGildeAddOn/game/ai_CalcMeisterBank.c"
 symbol = "_ai_CalcMeisterBank"
 name = "ai_CalcMeisterBank"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDTL.0x00482b60".verification]
 source_hash = "b99492b5fd404c85ef823cd845af87894722211cb968600c4b0b1dcfb2d768f4"
@@ -815413,12 +815538,13 @@ updated_by = "test"
 size = 715
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
+updated_at = "2026-12-26T01:51:29+00:00"
 file = "src/Develop/DieGildeAddOn/game/ai_CalcMeisterLager.c"
 symbol = "_ai_CalcMeisterLager"
 kind = "FUNCTION"
 name = "ai_CalcMeisterLager"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDTL.0x00482f20".verification]
 source_hash = "243629e486eeb2f517a699d52c63e0f6cc64202f9ddebd69399321056382a373"
@@ -815445,13 +815571,14 @@ measured_at = "2026-12-24T22:15:06+00:00"
 ["GOLDTL.0x004831f0"]
 size = 426
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-21T12:04:05+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_StartGrabpflege.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 symbol = "_ai_StartGrabpflege"
 name = "ai_StartGrabpflege"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDTL.0x004831f0".verification]
 source_hash = "82bff79b39dfb615cec136fc1bcaa82d862bf6099f9ad144a3cc03347bd95631"
@@ -815497,12 +815624,13 @@ updated_by = "test"
 size = 212
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_UpdateWorkerArrival.c"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 symbol = "_gm_UpdateWorkerArrival"
 kind = "FUNCTION"
 name = "gm_UpdateWorkerArrival"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDTL.0x004833a0".verification]
 source_hash = "aacd4bef24a99bd1f4dcb1df631bab2db4ec3c6a3daa12a9aec701fc789c051e"
@@ -815529,13 +815657,14 @@ measured_at = "2026-12-24T22:15:06+00:00"
 ["GOLDTL.0x00483480"]
 size = 2711
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T06:18:52+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_PlanMasterProduction.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 symbol = "_ai_PlanMasterProduction"
 name = "ai_PlanMasterProduction"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDTL.0x00483480".verification]
 source_hash = "7e5f957b043addff9ba94b5f6224cde372fd57e23a15e005e0731e1ea6aa7b3b"
@@ -815574,13 +815703,14 @@ updated_by = "test"
 ["GOLDTL.0x00483f20"]
 size = 2694
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T21:12:56+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_RunWorkshopMaster.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 symbol = "_ai_RunWorkshopMaster"
 name = "ai_RunWorkshopMaster"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDTL.0x00483f20".verification]
 source_hash = "579430fa780e6bfd7ca4c263fe5bb8ea2f9bdaf6370a2dba8aa5ae8495f347d9"
@@ -815619,13 +815749,14 @@ updated_by = "test"
 ["GOLDTL.0x004849b0"]
 size = 3226
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-13T04:22:21+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_CollectBuildingGoodsPlan.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 symbol = "_ai_CollectBuildingGoodsPlan"
 name = "ai_CollectBuildingGoodsPlan"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDTL.0x004849b0".verification]
 source_hash = "b89bf5f4e11c406458fc5d267840d1d6874a2e77ef6e7e5e942a18251454515b"
@@ -815677,12 +815808,13 @@ updated_by = "verify"
 size = 796
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:56:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_CollectGoodsResources.c"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 symbol = "_ai_CollectGoodsResources"
 kind = "FUNCTION"
 name = "ai_CollectGoodsResources"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDTL.0x00485650".verification]
 source_hash = "c6c2f90585eeac3951198f116280491c9c01afc35690298f81f2dafe45761e6a"
@@ -815709,13 +815841,14 @@ measured_at = "2026-12-24T22:15:06+00:00"
 ["GOLDTL.0x00485970"]
 size = 2953
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T20:34:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_CollectThiefGoodsResources.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 symbol = "_ai_CollectThiefGoodsResources"
 name = "ai_CollectThiefGoodsResources"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDTL.0x00485970".verification]
 source_hash = "0067ccf0863460b6a18254b1be26d0c2732afc5a1f5712950c64fbffe500b66f"
@@ -815755,12 +815888,13 @@ updated_by = "test"
 size = 310
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_CalcProductionGoodProfit.c"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 symbol = "_ai_CalcProductionGoodProfit"
 kind = "FUNCTION"
 name = "ai_CalcProductionGoodProfit"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDTL.0x00486500".verification]
 source_hash = "1068e69adf2fca8875cc900d65592e8d75b2e3a2c8adcaeabe87f77b6d11c01d"
@@ -815787,13 +815921,14 @@ measured_at = "2026-12-24T22:15:06+00:00"
 ["GOLDTL.0x00486640"]
 size = 641
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-20T13:02:23+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_CanProduceGood.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 symbol = "_ai_CanProduceGood"
 name = "ai_CanProduceGood"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDTL.0x00486640".verification]
 source_hash = "4d5db262eb2c564b2144cc0800bb7d6a2e8dea60b95f56f4752a350e8fb00ee0"
@@ -815832,13 +815967,14 @@ updated_by = "test"
 ["GOLDTL.0x004868d0"]
 size = 870
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T05:01:01+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_PlanGoodIngredients.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 symbol = "_ai_PlanGoodIngredients"
 name = "ai_PlanGoodIngredients"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDTL.0x004868d0".verification]
 source_hash = "0f1fd5cade71348376cf3301b7a5b903540895e05fb5e09c0bcfdb2532c50254"
@@ -815878,12 +816014,13 @@ updated_by = "test"
 size = 955
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_PlanMeisterSupplies.c"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 symbol = "_ai_PlanMeisterSupplies"
 name = "ai_PlanMeisterSupplies"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDTL.0x00486c40".verification]
 source_hash = "2609a47c62b0378ed415938c3e42f438b13942bcd4cbbb011604508b4c3c58b8"
@@ -815922,13 +816059,14 @@ updated_by = "test"
 ["GOLDTL.0x00487000"]
 size = 861
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-16T06:41:16+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_ManageMeisterWorkers.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 symbol = "_ai_ManageMeisterWorkers"
 name = "ai_ManageMeisterWorkers"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDTL.0x00487000".verification]
 source_hash = "e57ef54c269f38c007ba392ac36e9e65e1b73ecbd0c7ff667d19c13a6331afae"
@@ -815974,12 +816112,13 @@ updated_by = "test"
 size = 265
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_TryHireWorker.c"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 symbol = "_ai_TryHireWorker"
 kind = "FUNCTION"
 name = "ai_TryHireWorker"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDTL.0x00487360".verification]
 source_hash = "4741581b06b9ab82869d7962b4d8603dc4c3847db528c7663a5052888f959115"
@@ -816006,13 +816145,14 @@ measured_at = "2026-12-24T22:15:06+00:00"
 ["GOLDTL.0x00487470"]
 size = 1266
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-07T21:12:04+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_BuyStallGoods.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 symbol = "_ai_BuyStallGoods"
 name = "ai_BuyStallGoods"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDTL.0x00487470".verification]
 source_hash = "1293651c5d6c67afb1ba87401dbb974f6dc07318b53b81a4062c25cdeffb40a5"
@@ -816058,12 +816198,13 @@ updated_by = "test"
 size = 649
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_TryAutoUpgradeBuildingSlots.c"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 symbol = "_gm_TryAutoUpgradeBuildingSlots"
 kind = "FUNCTION"
 name = "gm_TryAutoUpgradeBuildingSlots"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDTL.0x00487970".verification]
 source_hash = "e4536f37365f288e212f94168b91e25ba3f1a00ffc59dc8b264e9f8afa5c519a"
@@ -816091,12 +816232,13 @@ measured_at = "2026-12-24T22:15:06+00:00"
 size = 378
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_RequestAusbauUpgrade.c"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 symbol = "_ai_RequestAusbauUpgrade"
 name = "ai_RequestAusbauUpgrade"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDTL.0x00487c00".verification]
 source_hash = "adc9e0a8cc37307f401f93513ebea106a876d60d1c05083f5f1adf35d9646783"
@@ -816136,12 +816278,13 @@ updated_by = "test"
 size = 220
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_CountProductionGoodsKinds.c"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 symbol = "_ai_CountProductionGoodsKinds"
 kind = "FUNCTION"
 name = "ai_CountProductionGoodsKinds"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDTL.0x00487d80".verification]
 source_hash = "b9463a5f665261b7f3480eb4c2147d538c7be347b88e4274020b9ce5ea8d40cc"
@@ -816169,12 +816312,13 @@ measured_at = "2026-12-24T22:15:06+00:00"
 size = 296
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_CancelBlockedActions.c"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 symbol = "_ai_CancelBlockedActions"
 kind = "FUNCTION"
 name = "ai_CancelBlockedActions"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDTL.0x00487e60".verification]
 source_hash = "7f0d15696b4f5bb673b419f538a4a1cb34ffcb261e1b973ac4793ffdcda22a3e"
@@ -816201,13 +816345,14 @@ measured_at = "2026-12-24T22:15:06+00:00"
 ["GOLDTL.0x00487f90"]
 size = 2309
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T10:14:37+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_DispatchMeisterAction.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 symbol = "_ai_DispatchMeisterAction"
 name = "ai_DispatchMeisterAction"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDTL.0x00487f90".verification]
 source_hash = "2f8bdfcbdc7896cd9d0236f6e3654c1ae899718adac1866399c5b26b73d915da"
@@ -816246,12 +816391,13 @@ updated_by = "test"
 size = 378
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_FlagIdleWorkersForRecovery.c"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 symbol = "_ai_FlagIdleWorkersForRecovery"
 kind = "FUNCTION"
 name = "ai_FlagIdleWorkersForRecovery"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDTL.0x004888a0".verification]
 source_hash = "203884028f13281b6b4d1dd1b0846f016e3f2cc3425515fc9f7958bde51d1384"
@@ -816279,12 +816425,13 @@ measured_at = "2026-12-24T22:15:06+00:00"
 size = 471
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_FlagWorkerTrainingNeeded.c"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 symbol = "_ai_FlagWorkerTrainingNeeded"
 kind = "FUNCTION"
 name = "ai_FlagWorkerTrainingNeeded"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDTL.0x00488a20".verification]
 source_hash = "d4c7fc8d692c6afd8eac8cb603afd69c84eedbf37dd743fdfe845a3676741d39"
@@ -816312,12 +816459,13 @@ measured_at = "2026-12-24T22:15:06+00:00"
 size = 522
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_DispatchWorkerRecovery.c"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 symbol = "_ai_DispatchWorkerRecovery"
 kind = "FUNCTION"
 name = "ai_DispatchWorkerRecovery"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDTL.0x00488c00".verification]
 source_hash = "17c574761ff73d818bb62f436bed4a43b482d5a479390e7f1b3fd9d880ec2d77"
@@ -816344,13 +816492,14 @@ measured_at = "2026-12-24T22:15:06+00:00"
 ["GOLDTL.0x00488e10"]
 size = 503
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T05:01:37+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_SendAction0x8f.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 symbol = "_ai_SendAction0x8f"
 name = "ai_SendAction0x8f"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDTL.0x00488e10".verification]
 source_hash = "0c08f065473f275159f3b74157160b1b5873431e3f542cdf9f4e361818e823f9"
@@ -816396,12 +816545,13 @@ updated_by = "test"
 size = 562
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_ArmMeisterWorkers.c"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 symbol = "_ai_ArmMeisterWorkers"
 name = "ai_ArmMeisterWorkers"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDTL.0x00489010".verification]
 source_hash = "a0cd173a8a67bf0bf6cf7b0c063b92f4cd92e9e30cef20c971dbb4ff7e245c67"
@@ -816441,13 +816591,14 @@ updated_by = "test"
 size = 1731
 status = "RELOC"
 note = "Goal63 native mapping. Attested diagnostic identifier; role confirmed against native/Kuna. Collects and redirects transporters, with once-per-check state. Evidence: 0x489661 -> 0x67e3a8: ai_MeisterCollectTrans(): Um %li:%li Uhr zus; 0x489762 -> 0x67e3a8: ai_MeisterCollectTrans(): Um %li:%li Uhr zus. Gold diagnostic candidates 0x00489ca0; shared-body/provider proof remains open. See docs/naming_conventions.md (Goal63). No source provider, compilation verdict, storage owner or executable extent is claimed; SIZE retains the native inventory span."
-updated_by = "test"
-updated_at = "2026-12-07T21:12:28+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
 name = "ai_MeisterCollectTrans"
-file = "src/Develop/DieGildeAddOn/game/ai_MeisterCollectTrans.c"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 symbol = "_ai_MeisterCollectTrans"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDTL.0x00489250".verification]
 source_hash = "a9c56b604dbc6c422d925d24c0a4296ae81a177a06bfbb10ab8161d3ae1721e3"
@@ -816499,12 +816650,13 @@ updated_by = "test"
 size = 322
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_RepairMeisterObjects.c"
+updated_at = "2026-12-26T01:54:23+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 symbol = "_ai_RepairMeisterObjects"
 name = "ai_RepairMeisterObjects"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDTL.0x00489920".verification]
 source_hash = "211cbc15b5a6cddc2e72ba0bee8d5ddbf7f496c967626c4dfb9afa83e99c8d50"
@@ -816550,13 +816702,14 @@ updated_by = "test"
 size = 6055
 status = "RELOC"
 note = "Goal63 native mapping. Master-worker inventory trading. Evaluates inventory/transport stock, capacity and prices; transfers or sells goods and logs auto/warehouse/fake-sale cases. Special type0x116 delegates to TL48b220. That helper also reuses ai_MeisterTrade diagnostics, so preserve its separately attested ai_MeisterTradeAllgemein name. Evidence: 0x48a24f -> ai_MeisterTrade(): Von Auto in \"%s\" %li Einheiten %s entladen. native diagnostic; see shared-diagnostic caveat. Gold counterpart GOLD.0x0048a4c0, supported by native/Kuna role comparison and diagnostic/resource anchors; structural score 100.0 is supporting evidence, not bound-operand proof. See docs/naming_conventions.md (Goal63). No source provider, compilation verdict, storage owner or executable extent is claimed; SIZE retains the native inventory span."
-updated_by = "test"
-updated_at = "2026-12-24T16:42:24+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:54:23+00:00"
 name = "ai_MeisterTrade"
-file = "src/Develop/DieGildeAddOn/game/ai_MeisterTrade.c"
+file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
 symbol = "_ai_MeisterTrade"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
 
 ["GOLDTL.0x00489a70".verification]
 source_hash = "a3ebe67875c9de02a5eb4bc8b274c3d10e0695a6325678eb9cea1de9ce6d1a05"
