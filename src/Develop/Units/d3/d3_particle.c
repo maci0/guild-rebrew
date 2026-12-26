@@ -792,8 +792,6 @@ char* d3_CreateParticleSystem(
 
 #endif
 /* ADDRESS: GOLD 0x005fc6b4 */
-/* ADDRESS: GOLDTL 0x0067b624 */
-char str_d3_io_a_AGIPointBuffer[] = "d3_io_a:AGIPointBuffer";
 
 /* ADDRESS: GOLD 0x00455a10 */
 /* ADDRESS: GOLDTL 0x004526d0 */

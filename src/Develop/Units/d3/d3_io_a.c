@@ -110,7 +110,6 @@ char* d3_ResolveTexturePath(int tex);
 int vfs_ReadDwordTL(void* stream, void* dst);
 #endif
 void d3_SetNodePosition(char*, float*);
-extern char str_d3_io_a_AGIPointBuffer[];
 
 void* d3_ParseMatDone(void* stream, void* context);
 void d3_InitMeshFaces(void);
@@ -665,7 +664,7 @@ void d3_InitAGIPointBuffer(int unused, char* s)
 	if (n > 0 && *(void**) (s + 0x30) == 0) {
 		*(int*) (s + 0x28) = 0;
 		*(int*) (s + 0x2c) = 0;
-		*(void**) (s + 0x30) = m_alloc(0x60000, str_d3_io_a_AGIPointBuffer);
+		*(void**) (s + 0x30) = m_alloc(0x60000, "d3_io_a:AGIPointBuffer");
 	}
 }
 
