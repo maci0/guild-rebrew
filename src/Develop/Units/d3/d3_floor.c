@@ -26,10 +26,9 @@
 #include "Develop/Units/d3/d3_triangle_neighbors.h"
 #include "Develop/Units/d3/object_kinds.h"
 #include "Develop/Units/d3/d3_camera.h"
-#include "Develop/Units/d3/d3_draw_part_gold.h"
+#include "Develop/Units/d3/d3_draw_part.h"
 #include "Develop/Units/d3/d3_object_view_gold.h"
 #include "Develop/Units/d3/d3_object_view_tl.h"
-#include "Develop/Units/d3/d3_draw_part_tl.h"
 #include "Develop/Units/d3/d3_gold_scene_visit.h"
 #include "Develop/Units/d3/d3_floor_gold.h"
 #include "Develop/Units/d3/d3_floor_tl.h"
@@ -152,7 +151,7 @@ typedef struct ColorKey {
 #else
 #include "Develop/DieGildeAddOn/command/command_status_queue.h"
 #include "Develop/Units/d3/d3_floor_cell.h"
-#include "Develop/Units/d3/d3_texture_tl.h"
+#include "Develop/Units/d3/d3_texture.h"
 
 #define TILE_BOUNDS_AT 0x28c
 #define TILE_SIZE 0x1f4

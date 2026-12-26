@@ -798,8 +798,8 @@ skip_files = [
 
 [records.d2_win]
 struct_name = "D2_WIN_VIEW_TL"
-header = "src/Develop/Units/d2.v1/d2_win_view_tl.h"
-include = "Develop/Units/d2.v1/d2_win_view_tl.h"
+header = "src/Develop/Units/d2.v1/d2_win_view.h"
+include = "Develop/Units/d2.v1/d2_win_view.h"
 stride = 0x3cc
 access_views = true
 seed_locals = ["d2_DrawWindow:b"]
@@ -1879,8 +1879,8 @@ seed_locals = []
 existing_header = true
 access_views = true
 struct_name = "D3_TEXTURE_TL"
-header = "src/Develop/Units/d3/d3_texture_tl.h"
-include = "Develop/Units/d3/d3_texture_tl.h"
+header = "src/Develop/Units/d3/d3_texture.h"
+include = "Develop/Units/d3/d3_texture.h"
 stride = 0x70
 producer_functions = ["d3_FindTextureByName"]
 tables = ["d3_TextureBank"]
@@ -2093,8 +2093,8 @@ seed_locals = ["ch_Create:p"]
 [records.d3_draw_part_tl]
 access_views = true
 struct_name = "D3_DRAW_PART_TL"
-header = "src/Develop/Units/d3/d3_draw_part_tl.h"
-include = "Develop/Units/d3/d3_draw_part_tl.h"
+header = "src/Develop/Units/d3/d3_draw_part.h"
+include = "Develop/Units/d3/d3_draw_part.h"
 stride = 0x4a4
 producer_functions = ["d3_SelectObjectLod"]
 seed_locals = []
@@ -2105,8 +2105,8 @@ type_id = "d3.draw_part"
 [records.d3_draw_part_gold]
 access_views = true
 struct_name = "D3_DRAW_PART_GOLD"
-header = "src/Develop/Units/d3/d3_draw_part_gold.h"
-include = "Develop/Units/d3/d3_draw_part_gold.h"
+header = "src/Develop/Units/d3/d3_draw_part.h"
+include = "Develop/Units/d3/d3_draw_part.h"
 stride = 0x198
 producer_functions = ["d3_SelectObjectLod"]
 seed_locals = []

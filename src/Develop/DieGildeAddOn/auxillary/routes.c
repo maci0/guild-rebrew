@@ -1,7 +1,7 @@
 /* clang-format off */
 
 #if defined(REBREW_GOLD)
-#include "Develop/Units/d2.v1/d2_gold_gauge_calls.h"
+#include "Develop/Units/d2.v1/d2_gauge_calls.h"
 #endif
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include "Develop/DieGildeAddOn/command/command.h"

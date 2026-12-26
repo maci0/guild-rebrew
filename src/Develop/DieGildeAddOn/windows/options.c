@@ -1,7 +1,7 @@
 /* clang-format off */
 #if defined(REBREW_GOLD)
 #define d2_OpenFileSelector d2_OpenFileSelector_in_header
-#include "Develop/Units/d2.v1/d2_gold_gauge_calls.h"
+#include "Develop/Units/d2.v1/d2_gauge_calls.h"
 #else
 #include "Develop/DieGildeAddOn/game/client_game_tables.h"
 #endif

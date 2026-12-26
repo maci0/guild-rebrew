@@ -35,7 +35,7 @@
 #include <stdio.h>
 #include <math.h>
 #include "Develop/DieGildeAddOn/game/client_actions.h"
-#include "Develop/Units/d2.v1/d2_win_view_tl.h"
+#include "Develop/Units/d2.v1/d2_win_view.h"
 #include <stdarg.h>
 #include "Develop/Units/d2.v1/crime_description.h"
 #include "Develop/DieGildeAddOn/game/game_law.h"

@@ -47,7 +47,7 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
 #include "Develop/Units/vfs/vfs.h"
-#include "Develop/Units/d2.v1/d2_win_view_tl.h"
+#include "Develop/Units/d2.v1/d2_win_view.h"
 #include <stdarg.h>
 #include "Develop/Units/d2.v1/d2_capacity.h"
 #include "Develop/Units/dd_vesa/dd_vesa.h"

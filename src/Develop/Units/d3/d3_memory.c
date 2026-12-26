@@ -4,7 +4,7 @@
 #include "Develop/Units/d3/client_scene_resources.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/d3/d3_object_view_tl.h"
-#include "Develop/Units/d3/d3_texture_tl.h"
+#include "Develop/Units/d3/d3_texture.h"
 /* clang-format on */
 
 /* SIZE 0x70 */

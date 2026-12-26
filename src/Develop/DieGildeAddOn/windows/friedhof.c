@@ -29,7 +29,7 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 
 #if defined(REBREW_GOLD)
-#include "Develop/Units/d2.v1/d2_gold_gauge_calls.h"
+#include "Develop/Units/d2.v1/d2_gauge_calls.h"
 #endif
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"

@@ -14,7 +14,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 #if defined(REBREW_GOLD)
-#include "Develop/Units/d2.v1/d2_gold_gauge_calls.h"
+#include "Develop/Units/d2.v1/d2_gauge_calls.h"
 #include "Develop/Units/d2.v1/gold_window.h"
 #endif
 #include "Develop/Units/vfs/txt_text_entries.h"
