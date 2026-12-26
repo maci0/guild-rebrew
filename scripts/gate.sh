@@ -1,6 +1,6 @@
 #!/bin/bash
-# gate.sh - server acceptance checks (prereqs/scope: docs/build.md#run-the-server-gate).
-# Writes server verdicts to metadata; run only on stable sources.
+# gate.sh - server and GOLDTL acceptance checks (prereqs/scope: docs/build.md#run-the-server-gate).
+# Writes server and GOLDTL verdicts to metadata; run only on stable sources.
 # Usage: uv run --frozen bash scripts/gate.sh  (exit 0 if all enabled checks pass, 1 otherwise)
 
 set -uo pipefail
@@ -90,7 +90,7 @@ echo "== reference inputs"
 if [ ! -f original/Server/server.dll ]; then
     echo "REGRESSION: reference binary missing: original/Server/server.dll"
     echo "  supply your own game files per docs/build.md#reference-inputs (Server/server.dll, 286720 bytes), then re-run the gate"
-    step_skip "build-tree integrity/rebrew lint/python lint/build/toolchain/verify/wine/lib-match" "reference binary missing, gate aborted"
+    step_skip "build-tree integrity/rebrew lint/python lint/build/toolchain/verify/wine/lib-match/goldtl-gate" "reference binary missing, gate aborted"
     rc=1
     echo "GATE: FAIL (${s_skipped} skipped)"
     echo "[timing] total: $((SECONDS - gate_started))s mode=Release-parallel" | tee -a .scratch/gate-timings.log
@@ -240,7 +240,7 @@ if ! rebrew toolchain status msvc-6.0-sp5 --unshare --json |
     echo "  import: make setup-toolchains"
     echo "  Every function will report COMPILE_ERROR until then; that is not a"
     echo "  source break.  Not running verify, because its result would be noise."
-    step_skip "verify/wine/lib-match/toolchain alignment/pins/deliverable/objective" "toolchain image missing, gate aborted"
+    step_skip "verify/wine/lib-match/toolchain alignment/pins/deliverable/objective/goldtl-gate" "toolchain image missing, gate aborted"
     rc=1
     echo "GATE: FAIL (${s_skipped} skipped)"
     echo "[timing] total: $((SECONDS - gate_started))s mode=Release-parallel" | tee -a .scratch/gate-timings.log
@@ -498,6 +498,145 @@ then
 fi
 
 step_done "objective PE geometry"
+
+echo "== Europa1400Gold_TL.exe raw-link gate"
+step_started=${SECONDS:-0}
+goldtl_ref=original/Europa1400Gold_TL.exe
+goldtl_build_dir="${GOLDTL_BUILD_DIR:-build/consolidation-baseline-pp}"
+goldtl_built="$goldtl_build_dir/Europa1400Gold_TL.exe"
+goldtl_map="$goldtl_build_dir/Europa1400Gold_TL.map"
+if [ ! -f "$goldtl_ref" ]; then
+    step_skip "Europa1400Gold_TL.exe gate" "$goldtl_ref absent (gitignored reference binary; see docs/build.md#reference-inputs)"
+elif [ ! -f references/dxsdk8/lib/d3dx8.lib ]; then
+    step_skip "Europa1400Gold_TL.exe gate" "references/dxsdk8/lib/d3dx8.lib absent (ignored SDK inputs; see docs/directx-inputs.md)"
+elif [ ! -f "$goldtl_build_dir/CMakeFiles/europa1400gold_tl.dir/flags.make" ]; then
+    echo "REGRESSION: GOLDTL build tree not configured ($goldtl_build_dir/CMakeFiles/europa1400gold_tl.dir/flags.make missing)"
+    echo "  configure: cmake -G \"Unix Makefiles\" -S . -B $goldtl_build_dir -DCMAKE_TOOLCHAIN_FILE=\$PWD/cmake/toolchain-msvc-6.0-sp5-pp-docker.cmake -DCMAKE_BUILD_TYPE=Release -DREBREW_BUILD_SERVER=OFF -DREBREW_BUILD_GOLD=ON -DREBREW_BUILD_GOLDTL=ON -DREBREW_DEBUG_INFO=OFF"
+    rc=1
+elif ! rebrew toolchain status msvc-6.0-sp5-pp --unshare --json |
+    "${PYTHON3:-python3}" -c 'import json, sys; sys.exit(not json.load(sys.stdin).get("image_pulled"))'; then
+    echo "REGRESSION: toolchain image missing: rebrew/msvc:6.0-sp5-pp-win32"
+    echo "  import: make setup-toolchains EDITION=goldtl"
+    rc=1
+else
+    sub_started=${SECONDS:-0}
+    rm -f "$goldtl_built"
+    goldtl_build_rc=0
+    jobs_count=$(nproc) || jobs_count=1
+    cmake --build "$goldtl_build_dir" --config Release --target europa1400gold_tl --parallel "$jobs_count" > .scratch/gate-goldtl-build.log 2>&1 || goldtl_build_rc=$?
+    errs=$(grep -cE "^[^:]*\([0-9]+\) ?: (fatal )?error (C[0-9]+|LNK[0-9]+)|^(fatal )?error (C[0-9]+|LNK[0-9]+)" .scratch/gate-goldtl-build.log || true)
+    echo "GOLDTL compile/link errors: $errs   cmake exit: $goldtl_build_rc  (full log: .scratch/gate-goldtl-build.log)"
+    if [ "$goldtl_build_rc" -ne 0 ]; then
+        echo "REGRESSION: GOLDTL cmake --build failed (exit $goldtl_build_rc) with $errs compiler/linker error line(s)"
+        grep -iE "error" .scratch/gate-goldtl-build.log | head -3 || true
+        rc=1
+    elif [ "$errs" != "0" ]; then
+        echo "REGRESSION: GOLDTL build log holds $errs compiler/linker error line(s) despite exit 0"
+        grep -iE "error" .scratch/gate-goldtl-build.log | head -3 || true
+        rc=1
+    fi
+    step_sub "Europa1400Gold_TL.exe gate/build" "$sub_started"; sub_started=${SECONDS:-0}
+
+    if cmp -s "$goldtl_ref" "$goldtl_built"; then
+        built_size=$(stat -c %s "$goldtl_built") || built_size=unknown
+        echo "GOLDTL raw link is byte-identical to the reference ($built_size bytes)"
+    elif [ ! -f "$goldtl_built" ]; then
+        echo "REGRESSION: missing GOLDTL deliverable for byte comparison: $goldtl_built"
+        rc=1
+    else
+        echo "REGRESSION: GOLDTL deliverable differs from the reference"
+        cmp "$goldtl_ref" "$goldtl_built" | head -3
+        ref_size=$(stat -c %s "$goldtl_ref") || ref_size=unknown
+        built_size=$(stat -c %s "$goldtl_built") || built_size=unknown
+        echo "  size: reference $ref_size, built $built_size"
+        rc=1
+    fi
+    step_sub "Europa1400Gold_TL.exe gate/byte-compare" "$sub_started"; sub_started=${SECONDS:-0}
+
+    if [ ! -f "$goldtl_map" ]; then
+        echo "REGRESSION: missing GOLDTL link map: $goldtl_map"
+        rc=1
+    else
+        tu_rc=0
+        rebrew build check-tu-data --target Europa1400Gold_TL.exe --link-map "$goldtl_map" --json > .scratch/gate-goldtl-tu-data.json 2>&1 || tu_rc=$?
+        tu_summary=$("${PYTHON3:-python3}" -c '
+import json, sys
+try:
+    with open(sys.argv[1]) as handle:
+        d = json.load(handle)
+    print("%d|%d" % (d["checked"], d["flagged"]))
+except Exception:
+    print("ERR")
+' .scratch/gate-goldtl-tu-data.json 2>/dev/null) || tu_summary=ERR
+        if [ "$tu_summary" = "ERR" ] || [ -z "$tu_summary" ]; then
+            echo "REGRESSION: rebrew build check-tu-data failed on GOLDTL (rc=$tu_rc)"
+            head -20 .scratch/gate-goldtl-tu-data.json
+            rc=1
+        else
+            tu_checked="${tu_summary%%|*}"
+            tu_flagged="${tu_summary##*|}"
+            echo "GOLDTL check-tu-data: checked $tu_checked object section(s), $tu_flagged flagged"
+            if [ "$tu_rc" -ne 0 ] || [ "$tu_flagged" != "0" ]; then
+                echo "REGRESSION: GOLDTL TU data check flagged $tu_flagged object section(s) (see .scratch/gate-goldtl-tu-data.json)"
+                rc=1
+            fi
+        fi
+        step_sub "Europa1400Gold_TL.exe gate/check-tu-data" "$sub_started"; sub_started=${SECONDS:-0}
+
+        if [ -f stubs/goldtl/data-layout.s ]; then
+            if "${PYTHON3:-python3}" scripts/client_data_layout.py check goldtl --map "$goldtl_map" > .scratch/gate-goldtl-data-layout.log 2>&1; then
+                cat .scratch/gate-goldtl-data-layout.log
+            else
+                echo "REGRESSION: GOLDTL client_data_layout check failed (see .scratch/gate-goldtl-data-layout.log)"
+                cat .scratch/gate-goldtl-data-layout.log
+                rc=1
+            fi
+        else
+            echo "goldtl: stubs/goldtl/data-layout.s absent (pure-C COMMON layout)"
+        fi
+        step_sub "Europa1400Gold_TL.exe gate/data-layout" "$sub_started"; sub_started=${SECONDS:-0}
+    fi
+
+    if [ -f "$goldtl_built" ]; then
+        if ! rebrew verify --target Europa1400Gold_TL.exe --jobs "$jobs_count" --text --raw-link \
+                --built "$goldtl_built" --json > .scratch/gate-goldtl-verify.json; then
+            echo "REGRESSION: GOLDTL verify --text failed (see .scratch/gate-goldtl-verify.json)"
+            rc=1
+        fi
+        if ! "${PYTHON3:-python3}" -c '
+import json, sys
+try:
+    with open(sys.argv[1]) as handle:
+        report = json.load(handle)
+    summary = report["summary"]
+    text = report["text"]
+    print(
+        "GOLDTL verify: %d/%d passed, text: %d/%d correct-VA (misplaced=%d, missing=%d)"
+        % (
+            summary["passed"],
+            summary["total"],
+            text["correct"],
+            text["functions"],
+            text["misplaced"],
+            text["missing"],
+        )
+    )
+    ok = summary["failed"] == 0 and text["misplaced"] == 0 and text["missing"] == 0
+except (OSError, ValueError, KeyError, TypeError) as exc:
+    print("GOLDTL verification report unreadable/incomplete: %r" % (exc,))
+    raise SystemExit(1)
+raise SystemExit(not ok)
+' .scratch/gate-goldtl-verify.json; then
+            echo "REGRESSION: GOLDTL verification report does not meet project criteria"
+            rc=1
+        fi
+    else
+        echo "REGRESSION: GOLDTL verify --text skipped because $goldtl_built was not produced"
+        rc=1
+    fi
+    step_sub "Europa1400Gold_TL.exe gate/verify-text" "$sub_started"
+fi
+step_done_if_ran "Europa1400Gold_TL.exe gate"
 echo "[timing] total: $((SECONDS - gate_started))s mode=Release-parallel" | tee -a .scratch/gate-timings.log
 gate_done=1
 if [ "$s_skipped" -ne 0 ]; then echo "SKIPPED: $s_skipped check(s) -- see SKIPPED lines above"; fi

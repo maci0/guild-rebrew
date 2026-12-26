@@ -98,7 +98,7 @@ download, extraction and hash steps.
 | GoldTL, German GoldTL | Miles 6.1c; `references/dxsdk8/lib/d3dx8.lib`; the Windows and DirectX libraries in `references/vs2003-psdk/lib/` | [Miles 6.1c](../references/mss-6.1c/README.md), [DirectX inputs](directx-inputs.md), [Platform SDK inputs](platform-sdk-inputs.md) |
 
 `scripts/gate.sh` screens GoldTL and GoldDETL against
-`references/dxsdk8/lib/d3dx8.lib` and skips that check when the file is missing.
+`references/dxsdk8/lib/d3dx8.lib` and runs the `Europa1400Gold_TL.exe` raw-link gate when both `original/Europa1400Gold_TL.exe` and `references/dxsdk8/lib/d3dx8.lib` exist (skipping those checks when absent).
 
 ## Prepare compiler images
 
@@ -135,7 +135,7 @@ there, so `rebrew status` and the commands in these recipes read the same file.
 | --- | --- | --- | --- |
 | `build/` | `server.dll` | [server recipe](#build-the-server) | `scripts/gate.sh` |
 | `build-serverde/` | German `server.dll` | [German recipe](#build-the-german-server) | |
-| `build/consolidation-baseline-pp/` | English clients | [client recipe](../stubs/README.md#build) | |
+| `build/consolidation-baseline-pp/` | English clients | [client recipe](../stubs/README.md#build) | `scripts/gate.sh` |
 | `build/golddetl/` | German T&L client | [German client recipe](#link-the-german-client) | |
 | `build/goldde/` | German Gold client | [German Gold recipe](#link-the-german-gold-client) | |
 
@@ -209,13 +209,17 @@ differences. Name the target explicitly because the project defaults to GoldTL.
 
 Requires `wine` and `i686-w64-mingw32-gcc` (`sudo apt-get install wine gcc-mingw-w64-i686`) for `rebrew build wine-load` (loading `build/server.dll` and resolving `Init`/`Exit`).
 
-[scripts/gate.sh](../scripts/gate.sh) rebuilds `build/server.dll` and checks: build-tree integrity, functions, lint (Rebrew, Python, shell, C89 hygiene), toolchain alignment/pins, Wine load/exports, raw `cmp` equality, PE geometry (`.text` VirtualSize `0x22846`, 100 imports via `verify --whole-binary` and `rebrew binary pe`), and `d3dx8.lib` screening for GoldTL/GoldDETL when `references/dxsdk8/lib/d3dx8.lib` exists (skipped if absent). It writes server verdicts to metadata; run only on stable sources:
+[scripts/gate.sh](../scripts/gate.sh) rebuilds `build/server.dll` and checks: build-tree integrity, functions, lint (Rebrew, Python, shell, C89 hygiene), toolchain alignment/pins, Wine load/exports, raw `cmp` equality, PE geometry (`.text` VirtualSize `0x22846`, 100 imports via `verify --whole-binary` and `rebrew binary pe`), and `d3dx8.lib` screening for GoldTL/GoldDETL when `references/dxsdk8/lib/d3dx8.lib` exists (skipped if absent).
+
+When both `original/Europa1400Gold_TL.exe` and `references/dxsdk8/lib/d3dx8.lib` exist, `scripts/gate.sh` also runs the `Europa1400Gold_TL.exe` raw-link gate in `build/consolidation-baseline-pp/` (override with `GOLDTL_BUILD_DIR`): rebuilds `europa1400gold_tl` in `Release`, requires full-file `cmp` byte identity against `original/Europa1400Gold_TL.exe` (2,850,888 bytes), checks `rebrew build check-tu-data` (0 flagged), checks `scripts/client_data_layout.py check goldtl` while `stubs/goldtl/data-layout.s` exists, and verifies `.text` placement and linked bytes with `rebrew verify --target Europa1400Gold_TL.exe --text --raw-link`. Skipped when either input is absent.
+
+The gate writes server and GoldTL verdicts to metadata; run only on stable sources:
 
 ```sh
 uv run --frozen bash scripts/gate.sh
 ```
 
-A matching DLL does not prove every gate check passed; report results separately ([measure-traps.md](measure-traps.md)).
+A matching binary does not prove every gate check passed; report results separately ([measure-traps.md](measure-traps.md)).
 
 ## Build the German server
 
