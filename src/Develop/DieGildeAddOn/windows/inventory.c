@@ -6148,9 +6148,15 @@ int d2_RunSpionageDialog(char* rec)
 					((HE_MESSAGE_HEADER*) pkt)->f_c.s32 = -1;
 					pkt[0x36] = 2;
 					*(int*) (pkt + 0x70) = *(int*) (p + 4);
+#if defined(REBREW_GOLD)
 					ea = *(int*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].ptr_170;
 					*(int*) (pkt + 0x58) = ea != 0 ? *(int*) (ea + 1) : -1;
 					*(int*) (pkt + 0x90) = n;
+#else
+					*(int*) (pkt + 0x90) = n;
+					ea = *(int*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].ptr_170;
+					*(int*) (pkt + 0x58) = ea != 0 ? *(int*) (ea + 1) : -1;
+#endif
 					cm_SendLogAction((int) "spionage");
 					*(int*) (pkt + 0x94) = d2_GetControlValue(row2);
 					cm_SendCopyEntityData(pkt);
