@@ -127,6 +127,137 @@ static char bookmark_form_name[] = "special\\geb_hotkeys";
 #define BOOKMARK_CLEAR_TEXT_SLOT ((int) txt_TextEntries + 0x81a8)
 #define BOOKMARK_EMPTY_TEXT_SLOT ((int) txt_TextEntries + 0x8174)
 #endif
+/* --- d2_PruneBookmarkSlots.c --- */
+/* SIZE 0xc */
+typedef Slot_779d00 Slot;
+
+int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
+
+/* ADDRESS: GOLDDETL 0x00577930 */
+/* ADDRESS: GOLDDE 0x00589450 */
+void d2_PruneBookmarkSlots(void)
+{
+	int i;
+	int x;
+	int r;
+
+	for (i = 0; i < 11; i++) {
+		if (main_CameraBookmarks[i].b != -1) {
+			x = (int) gm_SearchTable67(main_CameraBookmarks[i].b);
+			if (x == 0) {
+				d2_ClearBookmarkSlot((char*) &main_CameraBookmarks[i]);
+			}
+			else {
+				r = (int) gm_FindRecordById(main_CameraBookmarks[i].c);
+				/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
+				if (r == 0 && main_CameraBookmarks[i].c != -1) {
+					d2_ClearBookmarkSlot((char*) &main_CameraBookmarks[i]);
+				}
+				else if (!(((char (*)(int, int, int, int)) gm_GetEntityUiFlags)(gm_LocalPlayerSlot, x, r, 0) & 1)) {
+					d2_ClearBookmarkSlot((char*) &main_CameraBookmarks[i]);
+				}
+			}
+		}
+	}
+}
+
+/* --- d2_FocusBookmarkSlot.c --- */
+/* SIZE 0xc */
+typedef Slot_779d00 Slot;
+
+extern char io_LastKeyScancode;
+extern char io_ShiftKeyDown[];
+extern char str_empty[];
+
+void d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* entryText);
+
+/* ADDRESS: GOLDDETL 0x005779b0 */
+/* ADDRESS: GOLDDE 0x005894d0 */
+void d2_FocusBookmarkSlot(void)
+{
+	int i;
+	int x;
+	OBJECT_INSTANCE* r;
+
+	if (io_LastKeyScancode != 0 && (*io_ShiftKeyDown) == 0) {
+		for (i = 0; i < 11; i++) {
+			if ((char) main_CameraBookmarks[i].a == io_LastKeyScancode && (*io_ShiftKeyDown) == 0) {
+				d2_PruneBookmarkSlots();
+				if (main_CameraBookmarks[i].b != -1) {
+					x = (int) gm_SearchTable67(main_CameraBookmarks[i].b);
+					r = gm_FindRecordById(main_CameraBookmarks[i].c);
+					if (r != 0) {
+						d2_EnterBuildingObjekt((char*) x, r->entity_id.s32, str_empty);
+						return;
+					}
+					d2_EnterBuildingObjekt((char*) x, -1, str_empty);
+					return;
+				}
+			}
+		}
+	}
+}
+
+/* --- d2_SaveBookmarkSlot.c --- */
+typedef struct {
+	int x0;
+	int x4;
+	int x8;
+} Tip;
+/* SIZE 0xc */
+
+extern char* d2_SelectedBuilding;
+
+char* gm_QueryEntities(int, int, int, int, int);
+void d2_ShowStatusBanner(char*);
+
+/* ADDRESS: GOLDDETL 0x00577a50 */
+/* ADDRESS: GOLDDE 0x00589570 */
+void d2_SaveBookmarkSlot(int index)
+{
+	char buf[0x100];
+	char* e;
+	char* t;
+
+	t = 0;
+	e = d2_VisitedBuilding;
+	if (e != 0) {
+		if (sv_SelectedBuilding != 0) {
+			t = sv_SelectedBuilding;
+		}
+	}
+	else {
+		e = ((char*) d2_InteriorBuilding);
+		if (e != 0) {
+			t = sv_SelectedBuilding;
+			if (t == 0) {
+				t = gm_QueryEntities(*(int*) (e + 0x5d), 2, 6, 0, 0xfd);
+			}
+		}
+		else {
+			e = d2_SelectedBuilding;
+			if (e == 0) {
+				e = gm_MarketEntity;
+			}
+		}
+	}
+	if (t != 0) {
+		((Tip*) main_CameraBookmarks)[index].x4 = *(int*) (e + 1);
+		((Tip*) main_CameraBookmarks)[index].x8 = *(int*) (t + 2);
+	}
+	else {
+		((Tip*) main_CameraBookmarks)[index].x4 = *(int*) (e + 1);
+		((Tip*) main_CameraBookmarks)[index].x8 = -1;
+	}
+	if (t != 0 && *(unsigned short*) t != 0xfd) {
+		io_FormatTextBuffer(buf, (int) "%s = %G, %s", index + 0x205e, e, *(unsigned short*) t * 2 + 0x9a8);
+	}
+	else {
+		io_FormatTextBuffer(buf, (int) "%s = %G", index + 0x205e, e);
+	}
+	d2_ShowStatusBanner(buf);
+}
+
 /* ADDRESS: GOLDTL 0x00591ea0 */
 /* ADDRESS: GOLDDETL 0x00577b50 */
 /* ADDRESS: GOLDDE 0x00589670 */
@@ -278,137 +409,6 @@ void d2_RunGebHotkeysDialog(void)
 	} while (main_RunFrameLoop((int) d2_RunGebHotkeysDialog, 0x657c7));
 	d2_ClearRadioGroup(radio_group_id);
 	d2_DestroyForm(form_id);
-}
-
-/* --- d2_PruneBookmarkSlots.c --- */
-/* SIZE 0xc */
-typedef Slot_779d00 Slot;
-
-int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
-
-/* ADDRESS: GOLDDETL 0x00577930 */
-/* ADDRESS: GOLDDE 0x00589450 */
-void d2_PruneBookmarkSlots(void)
-{
-	int i;
-	int x;
-	int r;
-
-	for (i = 0; i < 11; i++) {
-		if (main_CameraBookmarks[i].b != -1) {
-			x = (int) gm_SearchTable67(main_CameraBookmarks[i].b);
-			if (x == 0) {
-				d2_ClearBookmarkSlot((char*) &main_CameraBookmarks[i]);
-			}
-			else {
-				r = (int) gm_FindRecordById(main_CameraBookmarks[i].c);
-				/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
-				if (r == 0 && main_CameraBookmarks[i].c != -1) {
-					d2_ClearBookmarkSlot((char*) &main_CameraBookmarks[i]);
-				}
-				else if (!(((char (*)(int, int, int, int)) gm_GetEntityUiFlags)(gm_LocalPlayerSlot, x, r, 0) & 1)) {
-					d2_ClearBookmarkSlot((char*) &main_CameraBookmarks[i]);
-				}
-			}
-		}
-	}
-}
-
-/* --- d2_FocusBookmarkSlot.c --- */
-/* SIZE 0xc */
-typedef Slot_779d00 Slot;
-
-extern char io_LastKeyScancode;
-extern char io_ShiftKeyDown[];
-extern char str_empty[];
-
-void d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* entryText);
-
-/* ADDRESS: GOLDDETL 0x005779b0 */
-/* ADDRESS: GOLDDE 0x005894d0 */
-void d2_FocusBookmarkSlot(void)
-{
-	int i;
-	int x;
-	OBJECT_INSTANCE* r;
-
-	if (io_LastKeyScancode != 0 && (*io_ShiftKeyDown) == 0) {
-		for (i = 0; i < 11; i++) {
-			if ((char) main_CameraBookmarks[i].a == io_LastKeyScancode && (*io_ShiftKeyDown) == 0) {
-				d2_PruneBookmarkSlots();
-				if (main_CameraBookmarks[i].b != -1) {
-					x = (int) gm_SearchTable67(main_CameraBookmarks[i].b);
-					r = gm_FindRecordById(main_CameraBookmarks[i].c);
-					if (r != 0) {
-						d2_EnterBuildingObjekt((char*) x, r->entity_id.s32, str_empty);
-						return;
-					}
-					d2_EnterBuildingObjekt((char*) x, -1, str_empty);
-					return;
-				}
-			}
-		}
-	}
-}
-
-/* --- d2_SaveBookmarkSlot.c --- */
-typedef struct {
-	int x0;
-	int x4;
-	int x8;
-} Tip;
-/* SIZE 0xc */
-
-extern char* d2_SelectedBuilding;
-
-char* gm_QueryEntities(int, int, int, int, int);
-void d2_ShowStatusBanner(char*);
-
-/* ADDRESS: GOLDDETL 0x00577a50 */
-/* ADDRESS: GOLDDE 0x00589570 */
-void d2_SaveBookmarkSlot(int index)
-{
-	char buf[0x100];
-	char* e;
-	char* t;
-
-	t = 0;
-	e = d2_VisitedBuilding;
-	if (e != 0) {
-		if (sv_SelectedBuilding != 0) {
-			t = sv_SelectedBuilding;
-		}
-	}
-	else {
-		e = ((char*) d2_InteriorBuilding);
-		if (e != 0) {
-			t = sv_SelectedBuilding;
-			if (t == 0) {
-				t = gm_QueryEntities(*(int*) (e + 0x5d), 2, 6, 0, 0xfd);
-			}
-		}
-		else {
-			e = d2_SelectedBuilding;
-			if (e == 0) {
-				e = gm_MarketEntity;
-			}
-		}
-	}
-	if (t != 0) {
-		((Tip*) main_CameraBookmarks)[index].x4 = *(int*) (e + 1);
-		((Tip*) main_CameraBookmarks)[index].x8 = *(int*) (t + 2);
-	}
-	else {
-		((Tip*) main_CameraBookmarks)[index].x4 = *(int*) (e + 1);
-		((Tip*) main_CameraBookmarks)[index].x8 = -1;
-	}
-	if (t != 0 && *(unsigned short*) t != 0xfd) {
-		io_FormatTextBuffer(buf, (int) "%s = %G, %s", index + 0x205e, e, *(unsigned short*) t * 2 + 0x9a8);
-	}
-	else {
-		io_FormatTextBuffer(buf, (int) "%s = %G", index + 0x205e, e);
-	}
-	d2_ShowStatusBanner(buf);
 }
 
 /* --- ls_SaveCameraBookmarks.c --- */

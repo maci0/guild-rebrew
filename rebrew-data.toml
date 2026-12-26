@@ -42061,9 +42061,10 @@ type = "char[3][5]"
 name = "hst_ContextSelectors"
 size = 15
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-24T21:30:34+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_ParseContext.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:36:49+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hst_ParseContext.c"
 
 ["GOLDTL.0x00681140"]
 type = "char[10]"
@@ -62484,9 +62485,10 @@ type = "char[3][5]"
 name = "hst_ContextSelectors"
 size = 15
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-24T21:30:36+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_ParseContext.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:36:49+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hst_ParseContext.c"
 
 ["GOLDDETL.0x0062b790"]
 type = "char[10]"
@@ -75609,9 +75611,10 @@ type = "pagefn[5]"
 name = "d2_TutorialChapterInitFns"
 size = 20
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-24T20:59:33+00:00"
-file = "src/Develop/Units/d2.v1/d2_StartTutorial.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:36:42+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial.c"
+moved_from = "src/Develop/Units/d2.v1/d2_StartTutorial.c"
 
 ["GOLD.0x006291a0".verification]
 status = "DISPLACED"
@@ -93880,9 +93883,10 @@ type = "pagefn[5]"
 name = "d2_TutorialChapterInitFns"
 size = 20
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-24T20:59:28+00:00"
-file = "src/Develop/Units/d2.v1/d2_StartTutorial.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:36:42+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial.c"
+moved_from = "src/Develop/Units/d2.v1/d2_StartTutorial.c"
 
 ["GOLDTL.0x006a8204"]
 type = "char *[13]"
@@ -107002,9 +107006,10 @@ type = "pagefn[5]"
 name = "d2_TutorialChapterInitFns"
 size = 20
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-24T20:59:31+00:00"
-file = "src/Develop/Units/d2.v1/d2_StartTutorial.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:36:42+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial.c"
+moved_from = "src/Develop/Units/d2.v1/d2_StartTutorial.c"
 
 ["GOLDDETL.0x006525c4"]
 type = "char[14]"
@@ -153649,9 +153654,10 @@ name = "d2_TutorialChapterInitFns"
 type = "pagefn[5]"
 size = 20
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-24T20:59:35+00:00"
-file = "src/Develop/Units/d2.v1/d2_StartTutorial.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:36:42+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial.c"
+moved_from = "src/Develop/Units/d2.v1/d2_StartTutorial.c"
 
 ["GOLDDE.0x00629304"]
 name = "str_tutorial_main"
@@ -165269,9 +165275,10 @@ name = "hst_ContextSelectors"
 size = 15
 section = ".data"
 kind = "DATA"
-updated_by = "data"
-updated_at = "2026-12-24T21:30:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_ParseContext.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:36:49+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hst_ParseContext.c"
 
 ["GOLD.0x005fb5b4"]
 type = "int"
@@ -165401,9 +165408,10 @@ name = "hst_ContextSelectors"
 size = 15
 section = ".data"
 kind = "DATA"
-updated_by = "data"
-updated_at = "2026-12-24T21:30:40+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_ParseContext.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:36:49+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hst_ParseContext.c"
 
 ["GOLDDE.0x005fb5b4"]
 type = "int"
@@ -192820,36 +192828,40 @@ type = "HST_HANDLER[15]"
 name = "hst_ContextHandlers"
 size = 60
 section = ".data"
-file = "src/Develop/DieGildeAddOn/game/hst_ParseContext.c"
-updated_by = "data"
-updated_at = "2026-12-24T21:30:34+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:36:49+00:00"
+moved_from = "src/Develop/DieGildeAddOn/game/hst_ParseContext.c"
 
 ["GOLDDETL.0x0062ada8"]
 type = "HST_HANDLER[15]"
 name = "hst_ContextHandlers"
 size = 60
 section = ".data"
-file = "src/Develop/DieGildeAddOn/game/hst_ParseContext.c"
-updated_by = "data"
-updated_at = "2026-12-24T21:30:36+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:36:49+00:00"
+moved_from = "src/Develop/DieGildeAddOn/game/hst_ParseContext.c"
 
 ["GOLD.0x00601af0"]
 type = "HST_HANDLER[15]"
 name = "hst_ContextHandlers"
 size = 60
 section = ".data"
-file = "src/Develop/DieGildeAddOn/game/hst_ParseContext.c"
-updated_by = "data"
-updated_at = "2026-12-24T21:30:38+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:36:49+00:00"
+moved_from = "src/Develop/DieGildeAddOn/game/hst_ParseContext.c"
 
 ["GOLDDE.0x00601b10"]
 type = "HST_HANDLER[15]"
 name = "hst_ContextHandlers"
 size = 60
 section = ".data"
-file = "src/Develop/DieGildeAddOn/game/hst_ParseContext.c"
-updated_by = "data"
-updated_at = "2026-12-24T21:30:40+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:36:49+00:00"
+moved_from = "src/Develop/DieGildeAddOn/game/hst_ParseContext.c"
 
 ["GOLDTL.0x00662eac"]
 name = "d3_TextureFramePeriods"

@@ -160533,13 +160533,14 @@ updated_by = "test"
 size = 435
 status = "RELOC"
 blocker = "inline __asm block-fill prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
-updated_by = "blocker"
-updated_at = "2026-12-24T18:52:04+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_ParseContext.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:36:47+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c"
 name = "hst_ParseContext"
 symbol = "_hst_ParseContext"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_ParseContext.c"
 
 ["GOLD.0x004b21c0".verification]
 source_hash = "7765b2e5b13e8fad5baeb24821fb164f8a608522f1ff4ed135959b3e31b8f2da"
@@ -300434,13 +300435,14 @@ kind = "FUNCTION"
 ["GOLD.0x00577e50"]
 size = 203
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T23:24:42+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowTutorialStepMessage.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:35:58+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial.c"
 name = "d2_ShowTutorialStepMessage"
 symbol = "_d2_ShowTutorialStepMessage"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ShowTutorialStepMessage.c"
 
 ["GOLD.0x00577e50".verification]
 source_hash = "1b8845acba1f94624e0792b923aafded94d8e4f599c7c9d1c34d3855d9eb2b69"
@@ -300598,12 +300600,13 @@ kind = "FUNCTION"
 size = 106
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:14+00:00"
-file = "src/Develop/Units/d2.v1/d2_HideTutorialPrompt.c"
+updated_at = "2026-12-26T00:36:04+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial.c"
 symbol = "_d2_HideTutorialPrompt"
 kind = "FUNCTION"
 name = "d2_HideTutorialPrompt"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_HideTutorialPrompt.c"
 
 ["GOLD.0x00577f20".verification]
 source_hash = "80c22ce8ac2cb133e8712846a5263122a19489c580f80de19474de72489f9364"
@@ -300630,13 +300633,14 @@ measured_at = "2026-12-24T22:14:56+00:00"
 ["GOLD.0x00577f90"]
 size = 129
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T07:40:02+00:00"
-file = "src/Develop/Units/d2.v1/d2_OpenTutorialProgress.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:36:10+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial.c"
 name = "d2_OpenTutorialProgress"
 symbol = "_d2_OpenTutorialProgress"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_OpenTutorialProgress.c"
 
 ["GOLD.0x00577f90".verification]
 source_hash = "d003be6b322b041760c81421ca35f6386cf6a99f71b36d493b75e3ad5edf0424"
@@ -300817,12 +300821,13 @@ kind = "FUNCTION"
 size = 179
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:14+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateTutorialProgress.c"
+updated_at = "2026-12-26T00:36:16+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial.c"
 symbol = "_d2_UpdateTutorialProgress"
 kind = "FUNCTION"
 name = "d2_UpdateTutorialProgress"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateTutorialProgress.c"
 
 ["GOLD.0x00578050".verification]
 source_hash = "ec96714cffcdbb944c6cc8e2a24d3ebfd77ccdd6b591eff56b90715c33b7cd44"
@@ -300861,13 +300866,14 @@ updated_by = "test"
 ["GOLD.0x00578110"]
 size = 648
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T22:22:45+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowTutorialStep.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:36:22+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial.c"
 symbol = "_d2_ShowTutorialStep"
 kind = "FUNCTION"
 name = "d2_ShowTutorialStep"
 similarity = 97.07317
+moved_from = "src/Develop/Units/d2.v1/d2_ShowTutorialStep.c"
 
 ["GOLD.0x00578110".verification]
 source_hash = "f71e97e35a592ae6fb8eb5149ebf37ac42509b7398c14b6ecc94cfa5baac166b"
@@ -300907,12 +300913,13 @@ updated_by = "test"
 size = 49
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutorialCueClicked.c"
+updated_at = "2026-12-26T00:36:28+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial.c"
 symbol = "_d2_CheckTutorialCueClicked"
 kind = "FUNCTION"
 name = "d2_CheckTutorialCueClicked"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutorialCueClicked.c"
 
 ["GOLD.0x005783a0".verification]
 source_hash = "394b112051e93a64201f574307ba20ec8561f37e90378a71bfe5681aea430d2a"
@@ -300940,12 +300947,13 @@ measured_at = "2026-12-24T22:14:56+00:00"
 size = 43
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_BindTutorialAction.c"
+updated_at = "2026-12-26T00:36:33+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial.c"
 symbol = "_d2_BindTutorialAction"
 kind = "FUNCTION"
 name = "d2_BindTutorialAction"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_BindTutorialAction.c"
 
 ["GOLD.0x005783e0".verification]
 source_hash = "43edf7fe0824ce8a4b2b364c64e0a0320c1706131b283c24f3df35dd2808f001"
@@ -301214,12 +301222,13 @@ kind = "FUNCTION"
 size = 493
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_StartTutorial.c"
+updated_at = "2026-12-26T00:36:39+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial.c"
 symbol = "_d2_StartTutorial"
 kind = "FUNCTION"
 name = "d2_StartTutorial"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_StartTutorial.c"
 
 ["GOLD.0x00578440".verification]
 source_hash = "5a7048903815091e56698d9553b2d2cad11ed0209fbb3f868d05d2a4d732b259"
@@ -435635,13 +435644,14 @@ measured_at = "2026-12-24T22:16:23+00:00"
 ["GOLDDE.0x004b21c0"]
 size = 435
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T07:44:43+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_ParseContext.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:36:47+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c"
 name = "hst_ParseContext"
 kind = "FUNCTION"
 symbol = "_hst_ParseContext"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_ParseContext.c"
 
 ["GOLDDE.0x004b21c0".verification]
 source_hash = "7765b2e5b13e8fad5baeb24821fb164f8a608522f1ff4ed135959b3e31b8f2da"
@@ -507664,13 +507674,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x00577b90"]
 size = 203
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowTutorialStepMessage.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:35:58+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial.c"
 name = "d2_ShowTutorialStepMessage"
 kind = "FUNCTION"
 symbol = "_d2_ShowTutorialStepMessage"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ShowTutorialStepMessage.c"
 
 ["GOLDDE.0x00577b90".verification]
 source_hash = "1b8845acba1f94624e0792b923aafded94d8e4f599c7c9d1c34d3855d9eb2b69"
@@ -507697,13 +507708,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x00577c60"]
 size = 106
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_HideTutorialPrompt.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:36:04+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial.c"
 name = "d2_HideTutorialPrompt"
 kind = "FUNCTION"
 symbol = "_d2_HideTutorialPrompt"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_HideTutorialPrompt.c"
 
 ["GOLDDE.0x00577c60".verification]
 source_hash = "80c22ce8ac2cb133e8712846a5263122a19489c580f80de19474de72489f9364"
@@ -507730,13 +507742,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x00577cd0"]
 size = 129
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_OpenTutorialProgress.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:36:10+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial.c"
 name = "d2_OpenTutorialProgress"
 kind = "FUNCTION"
 symbol = "_d2_OpenTutorialProgress"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_OpenTutorialProgress.c"
 
 ["GOLDDE.0x00577cd0".verification]
 source_hash = "d003be6b322b041760c81421ca35f6386cf6a99f71b36d493b75e3ad5edf0424"
@@ -507796,13 +507809,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x00577d90"]
 size = 179
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateTutorialProgress.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:36:16+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial.c"
 name = "d2_UpdateTutorialProgress"
 kind = "FUNCTION"
 symbol = "_d2_UpdateTutorialProgress"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateTutorialProgress.c"
 
 ["GOLDDE.0x00577d90".verification]
 source_hash = "ec96714cffcdbb944c6cc8e2a24d3ebfd77ccdd6b591eff56b90715c33b7cd44"
@@ -507829,13 +507843,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x00577e50"]
 size = 648
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowTutorialStep.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:36:22+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial.c"
 name = "d2_ShowTutorialStep"
 kind = "FUNCTION"
 symbol = "_d2_ShowTutorialStep"
 similarity = 97.07317
+moved_from = "src/Develop/Units/d2.v1/d2_ShowTutorialStep.c"
 
 ["GOLDDE.0x00577e50".verification]
 source_hash = "f71e97e35a592ae6fb8eb5149ebf37ac42509b7398c14b6ecc94cfa5baac166b"
@@ -507862,13 +507877,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x005780e0"]
 size = 49
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutorialCueClicked.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:36:28+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial.c"
 name = "d2_CheckTutorialCueClicked"
 kind = "FUNCTION"
 symbol = "_d2_CheckTutorialCueClicked"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutorialCueClicked.c"
 
 ["GOLDDE.0x005780e0".verification]
 source_hash = "394b112051e93a64201f574307ba20ec8561f37e90378a71bfe5681aea430d2a"
@@ -507895,13 +507911,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x00578120"]
 size = 43
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_BindTutorialAction.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:36:33+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial.c"
 name = "d2_BindTutorialAction"
 kind = "FUNCTION"
 symbol = "_d2_BindTutorialAction"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_BindTutorialAction.c"
 
 ["GOLDDE.0x00578120".verification]
 source_hash = "43edf7fe0824ce8a4b2b364c64e0a0320c1706131b283c24f3df35dd2808f001"
@@ -508000,13 +508017,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x00578180"]
 size = 493
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_StartTutorial.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:36:39+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial.c"
 name = "d2_StartTutorial"
 kind = "FUNCTION"
 symbol = "_d2_StartTutorial"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_StartTutorial.c"
 
 ["GOLDDE.0x00578180".verification]
 source_hash = "5a7048903815091e56698d9553b2d2cad11ed0209fbb3f868d05d2a4d732b259"
@@ -599772,13 +599790,14 @@ updated_by = "test"
 size = 435
 status = "RELOC"
 blocker = "inline __asm block-fill prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
-updated_by = "blocker"
-updated_at = "2026-12-24T18:52:04+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_ParseContext.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:36:47+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c"
 name = "hst_ParseContext"
 kind = "FUNCTION"
 symbol = "_hst_ParseContext"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_ParseContext.c"
 
 ["GOLDDETL.0x004a0620".verification]
 source_hash = "7765b2e5b13e8fad5baeb24821fb164f8a608522f1ff4ed135959b3e31b8f2da"
@@ -674373,13 +674392,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x005661c0"]
 size = 203
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:01+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowTutorialStepMessage.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:35:58+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial.c"
 name = "d2_ShowTutorialStepMessage"
 kind = "FUNCTION"
 symbol = "_d2_ShowTutorialStepMessage"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ShowTutorialStepMessage.c"
 
 ["GOLDDETL.0x005661c0".verification]
 source_hash = "1b8845acba1f94624e0792b923aafded94d8e4f599c7c9d1c34d3855d9eb2b69"
@@ -674406,13 +674426,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x00566290"]
 size = 106
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:01+00:00"
-file = "src/Develop/Units/d2.v1/d2_HideTutorialPrompt.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:36:04+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial.c"
 name = "d2_HideTutorialPrompt"
 kind = "FUNCTION"
 symbol = "_d2_HideTutorialPrompt"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_HideTutorialPrompt.c"
 
 ["GOLDDETL.0x00566290".verification]
 source_hash = "80c22ce8ac2cb133e8712846a5263122a19489c580f80de19474de72489f9364"
@@ -674439,13 +674460,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x00566300"]
 size = 126
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:01+00:00"
-file = "src/Develop/Units/d2.v1/d2_OpenTutorialProgress.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:36:10+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial.c"
 name = "d2_OpenTutorialProgress"
 kind = "FUNCTION"
 symbol = "_d2_OpenTutorialProgress"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_OpenTutorialProgress.c"
 
 ["GOLDDETL.0x00566300".verification]
 source_hash = "d003be6b322b041760c81421ca35f6386cf6a99f71b36d493b75e3ad5edf0424"
@@ -674505,13 +674527,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x005663b0"]
 size = 179
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:01+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateTutorialProgress.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:36:16+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial.c"
 name = "d2_UpdateTutorialProgress"
 kind = "FUNCTION"
 symbol = "_d2_UpdateTutorialProgress"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateTutorialProgress.c"
 
 ["GOLDDETL.0x005663b0".verification]
 source_hash = "ec96714cffcdbb944c6cc8e2a24d3ebfd77ccdd6b591eff56b90715c33b7cd44"
@@ -674538,13 +674561,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x00566470"]
 size = 648
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:01+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowTutorialStep.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:36:22+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial.c"
 name = "d2_ShowTutorialStep"
 kind = "FUNCTION"
 symbol = "_d2_ShowTutorialStep"
 similarity = 97.310513
+moved_from = "src/Develop/Units/d2.v1/d2_ShowTutorialStep.c"
 
 ["GOLDDETL.0x00566470".verification]
 source_hash = "f71e97e35a592ae6fb8eb5149ebf37ac42509b7398c14b6ecc94cfa5baac166b"
@@ -674571,13 +674595,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x00566700"]
 size = 49
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:01+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutorialCueClicked.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:36:28+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial.c"
 name = "d2_CheckTutorialCueClicked"
 kind = "FUNCTION"
 symbol = "_d2_CheckTutorialCueClicked"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutorialCueClicked.c"
 
 ["GOLDDETL.0x00566700".verification]
 source_hash = "394b112051e93a64201f574307ba20ec8561f37e90378a71bfe5681aea430d2a"
@@ -674604,13 +674629,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x00566740"]
 size = 43
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:01+00:00"
-file = "src/Develop/Units/d2.v1/d2_BindTutorialAction.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:36:33+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial.c"
 name = "d2_BindTutorialAction"
 kind = "FUNCTION"
 symbol = "_d2_BindTutorialAction"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_BindTutorialAction.c"
 
 ["GOLDDETL.0x00566740".verification]
 source_hash = "43edf7fe0824ce8a4b2b364c64e0a0320c1706131b283c24f3df35dd2808f001"
@@ -674715,13 +674741,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x005667a0"]
 size = 493
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:01+00:00"
-file = "src/Develop/Units/d2.v1/d2_StartTutorial.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:36:39+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial.c"
 name = "d2_StartTutorial"
 kind = "FUNCTION"
 symbol = "_d2_StartTutorial"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_StartTutorial.c"
 
 ["GOLDDETL.0x005667a0".verification]
 source_hash = "5a7048903815091e56698d9553b2d2cad11ed0209fbb3f868d05d2a4d732b259"
@@ -834642,13 +834669,14 @@ updated_by = "test"
 ["GOLDTL.0x004b2300"]
 size = 435
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T05:03:37+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_ParseContext.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:36:47+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c"
 symbol = "_hst_ParseContext"
 name = "hst_ParseContext"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_ParseContext.c"
 
 ["GOLDTL.0x004b2300".verification]
 source_hash = "7765b2e5b13e8fad5baeb24821fb164f8a608522f1ff4ed135959b3e31b8f2da"
@@ -932340,12 +932368,13 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 203
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowTutorialStepMessage.c"
+updated_at = "2026-12-26T00:35:58+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial.c"
 symbol = "_d2_ShowTutorialStepMessage"
 kind = "FUNCTION"
 name = "d2_ShowTutorialStepMessage"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ShowTutorialStepMessage.c"
 
 ["GOLDTL.0x00580420".verification]
 source_hash = "1b8845acba1f94624e0792b923aafded94d8e4f599c7c9d1c34d3855d9eb2b69"
@@ -932373,12 +932402,13 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 106
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
-file = "src/Develop/Units/d2.v1/d2_HideTutorialPrompt.c"
+updated_at = "2026-12-26T00:36:04+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial.c"
 symbol = "_d2_HideTutorialPrompt"
 kind = "FUNCTION"
 name = "d2_HideTutorialPrompt"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_HideTutorialPrompt.c"
 
 ["GOLDTL.0x005804f0".verification]
 source_hash = "80c22ce8ac2cb133e8712846a5263122a19489c580f80de19474de72489f9364"
@@ -932406,12 +932436,13 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 126
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
-file = "src/Develop/Units/d2.v1/d2_OpenTutorialProgress.c"
+updated_at = "2026-12-26T00:36:10+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial.c"
 symbol = "_d2_OpenTutorialProgress"
 kind = "FUNCTION"
 name = "d2_OpenTutorialProgress"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_OpenTutorialProgress.c"
 
 ["GOLDTL.0x00580560".verification]
 source_hash = "d003be6b322b041760c81421ca35f6386cf6a99f71b36d493b75e3ad5edf0424"
@@ -932505,12 +932536,13 @@ symbol = "_fcn_005805e0"
 size = 179
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateTutorialProgress.c"
+updated_at = "2026-12-26T00:36:16+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial.c"
 symbol = "_d2_UpdateTutorialProgress"
 kind = "FUNCTION"
 name = "d2_UpdateTutorialProgress"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateTutorialProgress.c"
 
 ["GOLDTL.0x00580610".verification]
 source_hash = "ec96714cffcdbb944c6cc8e2a24d3ebfd77ccdd6b591eff56b90715c33b7cd44"
@@ -932550,12 +932582,13 @@ updated_by = "test"
 size = 648
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowTutorialStep.c"
+updated_at = "2026-12-26T00:36:22+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial.c"
 symbol = "_d2_ShowTutorialStep"
 kind = "FUNCTION"
 name = "d2_ShowTutorialStep"
 similarity = 96.135265
+moved_from = "src/Develop/Units/d2.v1/d2_ShowTutorialStep.c"
 
 ["GOLDTL.0x005806d0".verification]
 source_hash = "f71e97e35a592ae6fb8eb5149ebf37ac42509b7398c14b6ecc94cfa5baac166b"
@@ -932595,12 +932628,13 @@ updated_by = "verify"
 size = 49
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutorialCueClicked.c"
+updated_at = "2026-12-26T00:36:28+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial.c"
 symbol = "_d2_CheckTutorialCueClicked"
 kind = "FUNCTION"
 name = "d2_CheckTutorialCueClicked"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutorialCueClicked.c"
 
 ["GOLDTL.0x00580960".verification]
 source_hash = "394b112051e93a64201f574307ba20ec8561f37e90378a71bfe5681aea430d2a"
@@ -932628,12 +932662,13 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 43
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_BindTutorialAction.c"
+updated_at = "2026-12-26T00:36:33+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial.c"
 symbol = "_d2_BindTutorialAction"
 kind = "FUNCTION"
 name = "d2_BindTutorialAction"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_BindTutorialAction.c"
 
 ["GOLDTL.0x005809a0".verification]
 source_hash = "43edf7fe0824ce8a4b2b364c64e0a0320c1706131b283c24f3df35dd2808f001"
@@ -932931,12 +932966,13 @@ kind = "FUNCTION"
 size = 493
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_StartTutorial.c"
+updated_at = "2026-12-26T00:36:39+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial.c"
 symbol = "_d2_StartTutorial"
 kind = "FUNCTION"
 name = "d2_StartTutorial"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_StartTutorial.c"
 
 ["GOLDTL.0x00580a30".verification]
 source_hash = "5a7048903815091e56698d9553b2d2cad11ed0209fbb3f868d05d2a4d732b259"
@@ -1379485,14 +1379521,6 @@ evidence = "Inference: very likely original inline assembly at the reviewed nati
 source_hash = "443b329cd88d9918b0bd2646e9e5d685be8a5eac6e0b227549059cf3f064aa38"
 evidence = "The German GildeGold.exe body at 0x004b1a20 equals Gold 0x004b1a20 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX copy/fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x4b1a6a, 0x4b1aa7, 0x4b1ad6. The reviewed GOLD evidence for this definition applies."
 
-[source.definitions."src/Develop/DieGildeAddOn/game/hst_ParseContext.c".hst_ParseContext.GOLDTL]
-source_hash = "47f38e9ff54fdb59c2596e07a939cb436d087b642a43bd1d58a7541499a15b54"
-evidence = "GOLDTL 0x430776..0x43079a homes the count in EBX and uses LEA ECX,[EDI+EDI*2], AND ECX,3 and REP MOVS. This is the reviewed fixed-EBX copy core documented with copy_43fa10 (r3-02). The named context table changes only C operands outside that core. The later formatting change leaves the reviewed instruction block intact. The slice07 restructure (block order, text copy, goto found) changes only C outside the __asm fill block; its instructions are unchanged. The xf-headers change passes the named string externs to the three sprintf calls outside the __asm fill block; its instructions are unchanged."
-
-[source.definitions."src/Develop/DieGildeAddOn/game/hst_ParseContext.c".hst_ParseContext.GOLDDE]
-source_hash = "47f38e9ff54fdb59c2596e07a939cb436d087b642a43bd1d58a7541499a15b54"
-evidence = "The German GildeGold.exe body at 0x004b21c0 equals Gold 0x004b21c0 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x4b2226. The reviewed GOLDTL evidence for this definition applies. The xf-headers change passes the named string externs to the three sprintf calls outside the __asm fill block; its instructions are unchanged."
-
 [source.definitions."src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c".hst_ParseCommandline_1st_Pass.GOLD]
 source_hash = "303009dd57bda630344cf99602ac6d1396ea8f1644817520f4f6a0ea605a5daf"
 evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x4b23b7, 0x4b23e9. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md. The later formatting change leaves the reviewed instruction block intact."
@@ -1379524,6 +1379552,14 @@ evidence = "Native Gold 0x4b1fa0 has the fixed-EBX inline fill core (operands ho
 [source.definitions."src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c".hst_ParseText_Fake_1st_Pass.GOLDDE]
 source_hash = "36e1d23dbaa778b50dd62cca7f3ac547e98eab6ce73d7c9281e7188bb14e18ee"
 evidence = "The German GildeGold.exe body at 0x004b1fa0 equals Gold 0x004b1fa0 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x4b1fda. The reviewed GOLD evidence for this definition applies. Rehashed 2026-12-21 after a formatting-only change."
+
+[source.definitions."src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c".hst_ParseContext.GOLDTL]
+source_hash = "47f38e9ff54fdb59c2596e07a939cb436d087b642a43bd1d58a7541499a15b54"
+evidence = "GOLDTL 0x430776..0x43079a homes the count in EBX and uses LEA ECX,[EDI+EDI*2], AND ECX,3 and REP MOVS. This is the reviewed fixed-EBX copy core documented with copy_43fa10 (r3-02). The named context table changes only C operands outside that core. The later formatting change leaves the reviewed instruction block intact. The slice07 restructure (block order, text copy, goto found) changes only C outside the __asm fill block; its instructions are unchanged. The xf-headers change passes the named string externs to the three sprintf calls outside the __asm fill block; its instructions are unchanged."
+
+[source.definitions."src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c".hst_ParseContext.GOLDDE]
+source_hash = "47f38e9ff54fdb59c2596e07a939cb436d087b642a43bd1d58a7541499a15b54"
+evidence = "The German GildeGold.exe body at 0x004b21c0 equals Gold 0x004b21c0 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x4b2226. The reviewed GOLDTL evidence for this definition applies. The xf-headers change passes the named string externs to the three sprintf calls outside the __asm fill block; its instructions are unchanged."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/hst_LoadHistoryText.c".hst_LoadHistoryText.GOLD]
 source_hash = "24235eb6d0ddff4fd8bf5ef84a3c790669a0252002f1541c99efa879c2e83217"
