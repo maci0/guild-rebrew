@@ -6574,9 +6574,7 @@ void d2_ShowSpielerInfoDialog(void* raw_person, int read_only)
 	r3 = -1;
 	r1 = -1;
 #else
-	r1 = -1;
-	r3 = -1;
-	r5 = -1;
+	r1 = r3 = r5 = -1;
 #endif
 	r4 = -1;
 	ok = 0;
