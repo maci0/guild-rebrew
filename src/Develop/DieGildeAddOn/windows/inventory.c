@@ -6054,7 +6054,6 @@ int gm_CalcPersonWealth(unsigned short);
 /* ADDRESS: GOLDDETL 0x005a19c0 */
 int d2_RunSpionageDialog(char* rec)
 {
-	char* p;
 	HE_ACTION_RECORD* q;
 	int ret;
 	int tries;
@@ -6075,11 +6074,10 @@ int d2_RunSpionageDialog(char* rec)
 	ret = 0;
 	tries = 0;
 	q = (HE_ACTION_RECORD*) he_StartHandlungSearch(2, 2, gm_LocalPlayerSlot, 0, 0x18);
-	p = rec;
 	if (q != 0) {
 		while (q != 0) {
-			if (q->f_c4.s32 == *(int*) (p + 4)) {
-				io_FormatTextBuffer(buf, 0x42c1, *(unsigned short*) p);
+			if (q->f_c4.s32 == *(int*) (rec + 4)) {
+				io_FormatTextBuffer(buf, 0x42c1, *(unsigned short*) rec);
 				if (d2_ShowModalMessageBox((int) buf, 0x101) != 0) {
 					*(pos14_7f4c00*) (((char*) q) + 0x52) = *(pos14_7f4c00*) &gm_GameTime;
 					q->pending_command_id = cm_SendSetHE(-1, (unsigned char*) q);
@@ -6122,7 +6120,7 @@ int d2_RunSpionageDialog(char* rec)
 	d2_SetForm((int) h, 3);
 	d2_CreateButtonRow(d2_CurrentWindowId, 0, sel, 2, (int) txt_TextEntries[0x42b9], (int) txt_TextEntries[0x42ba]);
 	while (main_RunFrameLoop((void*) d2_RunSpionageDialog, 0x677c7) != 0) {
-		if (io_RightButtonReleased != 0 || *(unsigned short*) p == 0xffff) {
+		if (io_RightButtonReleased != 0 || *(unsigned short*) rec == 0xffff) {
 			d2_DialogCloseRequested = 1;
 		}
 		else {
@@ -6132,14 +6130,16 @@ int d2_RunSpionageDialog(char* rec)
 				*(unsigned short*) (((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot]))
 			);
 			f2 = (float) w1 * 0.005f;
-			w2 = gm_CalcPersonWealth(*(unsigned short*) p);
+			w2 = gm_CalcPersonWealth(*(unsigned short*) rec);
 			n = ((float) w2 * 0.005f + f2);
 			n = ((float) n * f);
 			d2_SetForm((int) h, 1);
 			io_AppendText(str_dollar_C);
-			io_AppendText((char*) (0x42b8), n, *(unsigned short*) p);
-			if (d2_DialogButtonAction != -1) {
-				if (d2_CurrentElementId == sel[0] &&
+			io_AppendText((char*) (0x42b8), n, *(unsigned short*) rec);
+			{
+				int action = d2_DialogButtonAction;
+
+				if (action != -1 && d2_CurrentElementId == sel[0] &&
 					gm_CheckEntityStock(
 						((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot]),
 						n,
@@ -6150,26 +6150,20 @@ int d2_RunSpionageDialog(char* rec)
 						*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
 					((HE_MESSAGE_HEADER*) pkt)->f_c.s32 = -1;
 					pkt[0x36] = 2;
-					*(int*) (pkt + 0x70) = *(int*) (p + 4);
-#if defined(REBREW_GOLD)
+					*(int*) (pkt + 0x70) = *(int*) (rec + 4);
 					ea = *(int*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].ptr_170;
 					*(int*) (pkt + 0x58) = ea != 0 ? *(int*) (ea + 1) : -1;
 					*(int*) (pkt + 0x90) = n;
-#else
-					*(int*) (pkt + 0x90) = n;
-					ea = *(int*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].ptr_170;
-					*(int*) (pkt + 0x58) = ea != 0 ? *(int*) (ea + 1) : -1;
-#endif
 					cm_SendLogAction((int) "spionage");
 					*(int*) (pkt + 0x94) = d2_GetControlValue(row2);
 					cm_SendCopyEntityData(pkt);
 					cm_SendTraceEnd((int) "spionage");
-					io_FormatTextBuffer(buf, 0x42bf, *(unsigned short*) p);
+					io_FormatTextBuffer(buf, 0x42bf, *(unsigned short*) rec);
 					d2_ShowModalMessageBox((int) buf, 0x100);
 					d2_DialogCloseRequested = 1;
 					ret = 1;
 				}
-				else if (d2_CurrentElementId == sel[1]) {
+				else if (action != -1 && d2_CurrentElementId == sel[1]) {
 					d2_DialogCloseRequested = 1;
 				}
 			}

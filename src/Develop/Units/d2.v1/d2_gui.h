@@ -432,7 +432,11 @@ void d2_DrawNetLobbyPlayerInfo(void);
 int d2_DrawOrMeasureSpriteFrame(int x, int y, char* context, char* h, unsigned char idx, char scale, int alt);
 int d2_DrawPartyStoreItems(int x, int y, int mode);
 int d2_DrawPricedItemSlot(int x, int y, int layer, int itemId, int a5);
+#if defined(REBREW_GOLD)
+void d2_DrawResource(short x, short y, int idx, int surface);
+#else
 int d2_DrawResource(int x, int y, int idx, int surface);
+#endif
 int d2_DrawScaledSpriteQuad(int x, int y, int surf, void* shapeBank, int idx, float scale, int tint);
 void d2_DrawSegmentedBar(int x0, int y, int len, int t);
 int d2_DrawShapeFrameDispatch(int x, int y, void* surf, void* bank, unsigned int frameIdx);

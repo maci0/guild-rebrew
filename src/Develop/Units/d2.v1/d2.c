@@ -1596,12 +1596,8 @@ void d2_DrawField(int idx, int surf)
 		if (f->w < 0x30) {
 			f->w = 0x30;
 		}
-		v = *(int*) ((char*) f + 0x15c);
-		if (v > 0) {
-			if (f->w < v) {
-				v = f->w;
-			}
-			f->w = v;
+		if (*(int*) ((char*) f + 0x15c) > 0) {
+			f->w = min(f->w, *(int*) ((char*) f + 0x15c));
 		}
 		d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);
 		((D2_CONTROL_TL*) (d2_Controls))[f->ent].width = f->w;
@@ -1614,16 +1610,11 @@ void d2_DrawField(int idx, int surf)
 	}
 	else if (flags & 2) {
 		v = f->max;
-		n = 0;
-		while (1) {
+		for (n = 0; n < 10; n++) {
 			if (v <= 0) {
 				break;
 			}
 			v /= 10;
-			n++;
-			if (n >= 10) {
-				break;
-			}
 		}
 		f->digits = n;
 		if (flags & 4) {
@@ -5065,11 +5056,6 @@ typedef struct {
 	short height;
 } D2_54_Rec;
 
-typedef struct {
-	int x;
-	int y;
-} DrawPosition;
-
 extern int g_6ed91c;
 extern signed char g_6ed934;
 
@@ -5078,7 +5064,7 @@ extern int d2_LockSurface(void*);
 extern int d2_UnlockSurface(void*);
 extern int d2_DrawSpriteFromSet(int, int, int, void*, int);
 extern void d2_AddDirtyRect(int, int, int, int);
-extern void d2_NoOp(int, int, int, char*);
+extern void d2_NoOp(short, short, int, char*);
 
 typedef int DrawResourceResult;
 #else
@@ -5101,20 +5087,15 @@ void* d2_GetResourceData(int);
 typedef int DrawResourceResult;
 #endif
 
-/* ADDRESS: GOLDTL 0x00469ea0 */
+#if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0046d030 */
 /* ADDRESS: GOLDDE 0x0046d040 */
-int d2_DrawResource(int x, int y, int idx, int surface)
+void d2_DrawResource(short x, short y, int idx, int surface)
 {
-#if defined(REBREW_GOLD)
 	char* data;
 	int base;
 	int type;
-	short sy;
-	short sx;
 
-	sy = (short) y;
-	sx = (short) x;
 	data = 0;
 	if (idx <= g_6ed91c) {
 		base = -1;
@@ -5140,7 +5121,7 @@ int d2_DrawResource(int x, int y, int idx, int surface)
 			switch (type) {
 			case 1:
 			case 4:
-				d2_DrawSpriteFromSet(sx, sy, surface, data, 0);
+				d2_DrawSpriteFromSet(x, y, surface, data, 0);
 				break;
 			case 17:
 				d2_NoOp(x, y, surface, data);
@@ -5149,23 +5130,27 @@ int d2_DrawResource(int x, int y, int idx, int surface)
 			case 8:
 				if (base != -1) {
 					((int (*)(int, int, int, void*, unsigned char))
-						 d2_DrawSpriteFromSet)(sx, sy, surface, data, base - idx);
+						 d2_DrawSpriteFromSet)(x, y, surface, data, base - idx);
 				}
 				else {
-					d2_DrawSpriteFromSet(sx, sy, surface, data, 0);
+					d2_DrawSpriteFromSet(x, y, surface, data, 0);
 				}
 				break;
 			}
 			d2_AddDirtyRect(
-				sx,
-				sy,
+				x,
+				y,
 				((D2_54_Rec*) d2_FileObjTable)[idx].width,
 				((D2_54_Rec*) d2_FileObjTable)[idx].height
 			);
 			d2_UnlockSurface((void*) surface);
 		}
 	}
+}
 #else
+/* ADDRESS: GOLDTL 0x00469ea0 */
+int d2_DrawResource(int x, int y, int idx, int surface)
+{
 	int result;
 	int base;
 	result = 0;
@@ -5207,8 +5192,8 @@ int d2_DrawResource(int x, int y, int idx, int surface)
 		}
 	}
 	return result;
-#endif
 }
+#endif
 
 /* --- d2_DrawElementTooltip.c --- */
 #if defined(REBREW_GOLD)
@@ -5429,7 +5414,6 @@ void d2_DrawWindow(int a0, int a1);
 int d2_GetElementResourceSize(int a, int* w, int* h);
 #endif
 
-extern void d2_NoOp();
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0046d3c0 */
 /* ADDRESS: GOLDDE 0x0046d3d0 */

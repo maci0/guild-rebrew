@@ -7,6 +7,10 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/ai_supply_candidate.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#if defined(REBREW_GOLD)
+#include "Develop/DieGildeAddOn/command/command_ids.h"
+#endif
+
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/DieGildeAddOn/game/client_table_names.h"
@@ -2064,14 +2068,9 @@ int ai_CalcAngriff(ENTITY_SLOT* attackerRec, int free_hits)
 	if (attackerRec->ai_target_entity_id == -1) {
 		fmax = 0.0f;
 		n = 8;
-#if defined(REBREW_GOLD)
-		b = a = n;
-		row = (unsigned short*) ((int) gm_CrimeGrid + 0x2);
-#else
 		a = n;
 		row = (unsigned short*) ((int) gm_CrimeGrid + 0x2);
 		b = n;
-#endif
 		for (; (int) row < ((int) gm_CrimeGrid + 0xc2); row += 12) {
 			for (n = 8, pc = row; n != 0; n--, pc += 96) {
 				/* pc walks the supply words; demand is pc[-1] */
