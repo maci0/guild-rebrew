@@ -660,6 +660,7 @@ int hst_HandleRndSpieler(int, int*, int, char*, void*);
 /* ADDRESS: GOLD 0x00601ad0 */
 /* ADDRESS: GOLDDE 0x00601af0 */
 char hst_ContextSelectors[3][5] = {"_NEW", "_USE", "_REL"};
+char hst_ContextModeSelectors[2][5] = {"_SET", "_USE"}; /* unreferenced, present in all 4 clients */
 
 /* In the order of hst_ContextNames. */
 /* ADDRESS: GOLDTL 0x00680758 */
