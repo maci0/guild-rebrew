@@ -804,21 +804,19 @@ float d3_FogDistanceScale = 1.0f;
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 Ctx_d3_FindObjectsAtScreenPoint d3_ScreenPickContext = {0};
 #endif
+/* 264 bytes no function names in any client; type, number and names are unknown. */
+char d3_InterfaceUnused1[0x108] = {0};
 char* d3_TopViewCamera = 0;
 char* d3_FrontViewCamera = 0;
 char* d3_SideViewCamera = 0;
 char* d3_MegaCamera = 0;
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 char d3_RenderSubViewFlag = 0;
-#endif
+/* 274 bytes (7B align + 0x10b) no function names in any client; type, number and names are unknown. */
+char d3_InterfaceUnused2[0x10b] = {0};
 char d3_SceneContextSwitched = 0;
-#ifdef REBREW_GOLD
 unsigned int d3_EvictManagedTexturesCounter = 0;
-#endif
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 char d3_QuadViewEnabled = 0;
 char d3_RenderSceneCamerasBusy = 0;
-#endif
 int d3_DebugSelectedNode;
 Pal_1041d20 d3_ActiveFogPalette[6];
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
@@ -1268,7 +1266,7 @@ char d3_InitializeSceneLevel(D3_UNIVERSE_VIEW_GOLD* level)
 	camera = d3_SpawnObject(3, "MegaCam");
 	*(char**) (((char*) level) + 0x8c) = 0;
 	*(char**) (((char*) level) + 0x90) = 0;
-	*(char**) (((char*) level) + 0x94) = (char*) 0xc3800000;
+	*(float*) (((char*) level) + 0x94) = -256.0f;
 	d3_SetNodePosition(camera, (float*) (((char*) level) + 0x8c));
 	*(char**) (((char*) level) + 0x9c) = 0;
 	*(char**) (((char*) level) + 0x98) = 0;

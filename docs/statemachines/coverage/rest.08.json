@@ -410,7 +410,7 @@
     "reason": "Variant of the building balance detail with the building name as heading and a different form; lists the nonzero round balance lines until a right click. No caller is in the source."
   },
   {
-    "functions": ["d2_ShowCabinetSpyDialog", "d2_ShowCabinetSpyDialog_2"],
+    "functions": ["d2_ShowCabinetSpyDialog"],
     "verdict": "part-of",
     "machine": "ui-d2-spy-cabinet-dialog",
     "reason": "Domizil cabinet spy dialog on a given building: offers three price tiers of 1, 1.5 and 2 percent of the player's wealth, and on confirm pays, sends the 0x99 spy command and waits for its status; native 0x00589930 has the same call sequence and the 0x99 kind."

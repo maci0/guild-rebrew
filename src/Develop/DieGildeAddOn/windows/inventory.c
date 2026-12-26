@@ -2702,7 +2702,7 @@ int ob_TransportFromLager(
 							io_FormatTextBuffer(
 								price_message,
 								0xec,
-								(base_total_price * production_bonus_factor - base_total_price)
+								(int) (base_total_price * production_bonus_factor - base_total_price)
 							);
 							d2_ShowStatusBanner(price_message);
 							sb_PlayVoice(0, "RollenKurz_s_01", 1, 0x3f, 0x7f, 0, 0);
@@ -2797,7 +2797,7 @@ int ob_TransportFromLager(
 							io_FormatTextBuffer(
 								price_message,
 								0xec,
-								(base_total_price * production_bonus_factor - base_total_price)
+								(int) (base_total_price * production_bonus_factor - base_total_price)
 							);
 							d2_ShowStatusBanner(price_message);
 							sb_PlayVoice(0, "RollenKurz_s_01", 1, 0x3f, 0x7f, 0, 0);

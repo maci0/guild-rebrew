@@ -282,6 +282,9 @@ int io_SavedMouseBottomBound = 0;
 int io_SavedMouseTopBound = 0;
 int io_SavedMouseLeftBound = 0;
 #endif
+/* 8 bytes no function names in any client; type, number and names are unknown. */
+int io_Unused1 = 0;
+int io_Unused2 = 0;
 
 #if !defined(REBREW_GOLD)
 int io_MouseLeftBound = 0;

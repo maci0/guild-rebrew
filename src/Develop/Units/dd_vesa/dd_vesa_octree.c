@@ -5,8 +5,6 @@
 #include "Develop/Units/d3/d3_object.h"
 /* clang-format on */
 
-extern char d3_OctreePaletteGreen[];
-extern char d3_OctreePaletteBlue[];
 extern COLOR_OCTREE_NODE* d3_OctreeLevels[6];
 extern OctRef* d3_OctreeHeap;
 void d3_SiftDownOctreeHeap();
@@ -14,10 +12,11 @@ unsigned int d3_QuantizeImagePixels(unsigned char* input, char* output, int widt
 
 unsigned short d3_OctreeMortonG[256] = {0};
 unsigned char d3_OctreePalette[3][0x100] = {0};
-char d3_OctreePaletteGreen[256] = {0};
-char d3_OctreePaletteBlue[256] = {0};
 int d3_OctreePaletteCount = 0;
-int d3_OctreeSqDistCenter[256] = {0};
+/* 8 bytes no function names in any client; type, number and names are unknown. */
+int d3_OctreeUnused1 = 0;
+int d3_OctreeUnused2 = 0;
+int d3_OctreeSqDist[511] = {0};
 unsigned short d3_OctreeMortonB[256] = {0};
 unsigned int* d3_OctreeSqDiffTable = 0;
 unsigned short d3_OctreeMortonR[256] = {0};
@@ -63,9 +62,9 @@ void d3_CopyOctreePalette(char* out_palette)
 	int i;
 
 	for (i = 0; i < 0x100; i++) {
-		out_palette[i] = *((char*) d3_OctreePalette + i);
-		out_palette[i + 0x100] = *(d3_OctreePaletteGreen + i);
-		out_palette[i + 0x200] = *(d3_OctreePaletteBlue + i);
+		out_palette[i] = (char) d3_OctreePalette[0][i];
+		out_palette[i + 0x100] = (char) d3_OctreePalette[1][i];
+		out_palette[i + 0x200] = (char) d3_OctreePalette[2][i];
 	}
 }
 
@@ -85,9 +84,9 @@ void d3_InitOctreeTables(void)
 			(((i >> 3) & 1) | (((((i & 0x80) << 2) | (i & 0x40)) << 2) | (i & 0x20)) * 2 | ((i >> 1) & 8));
 	}
 	for (i = -0xff; i <= 0xff; i++) {
-		d3_OctreeSqDistCenter[i] = i * i;
+		(d3_OctreeSqDist + 0xff)[i] = i * i;
 	}
-	(*(int**) &d3_OctreeSqDiffTable) = d3_OctreeSqDistCenter;
+	(*(int**) &d3_OctreeSqDiffTable) = d3_OctreeSqDist + 0xff;
 }
 
 /* ADDRESS: GOLDDETL 0x00419b10 */

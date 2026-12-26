@@ -1770,7 +1770,11 @@ void d2_UpdateHudVisibility(int show)
 		d2_SetSlotVisibility(d2_HudTreasuryLabelId, show);
 	}
 	if (d2_HudTopBarWindowId != -1) {
+#if defined(REBREW_GOLD)
+		d2_SetSlotVisibility(((GOLD_GUI_WINDOW*) d2_Windows)[d2_HudTopBarWindowId].id, show);
+#else
 		d2_SetSlotVisibility(((HUD_WINDOW*) d2_Windows)[d2_HudTopBarWindowId].id, show);
+#endif
 	}
 	for (i = 0; i < 15; i++) {
 		if (d2_GroundplanElements[i] != -1) {

@@ -332,6 +332,7 @@ D3_SCENE_VECTOR4 d3_LightAttenScale = {0.0f, 0.0f, 1.0f, 0.0f};
 float d3_DirLightPowerScale = 3.921569e-06f;
 float d3_PointLightPowerScale = 0.039215688f;
 char d3_DynamicLightSortEnabled = 1;
+D3_VECTOR4 d3_SceneLightingVec = {0};
 #else
 int d3_SineTableReady = 0;
 int LightingUpdateCount = 0;

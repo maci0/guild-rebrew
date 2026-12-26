@@ -558,9 +558,13 @@ void* d3_SnowVertexBuffer = 0;
 int d3_CameraAnimating = 0;
 int d3_ActiveCameraAnimation = 0;
 int d3_FoundSceneObject = 0;
+/* 48 bytes no function names in any client; type, number and names are unknown. */
+int d3_ToolsUnused1[12] = {0};
 char* SonnenstrahlenObjekt = 0;
 int SonnenstrahlenAktiv = 0;
 int SonnenstrahlenPhase = 0;
+/* 4 bytes no function names in any client; type and name are unknown. */
+int d3_ToolsUnused2 = 0;
 #if defined(REBREW_GOLD)
 /* Mip levels 1x1 to 256x256, one table per pixel format. */
 SNOW_SURFACE_DESC d3_SnowMips8[9];

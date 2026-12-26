@@ -663,12 +663,12 @@ float d3_FloorCellProjectedCorners[8][20] = {0};
 int d3_CurrentFloor = 0;
 
 unsigned char d3_FloorMipmapEnabled = 0;
-float d3_FloorLightScale = 0;
-#if defined(REBREW_GOLD)
 unsigned char d3_FloorRenderModeFlags = 0;
+float d3_FloorLightScale = 0;
 unsigned int d3_FloorCacheCapacity = 0;
 int d3_FloorTileTexResolution = 0;
 int d3_FloorCacheSlots = 0;
+#if defined(REBREW_GOLD)
 unsigned char d3_FloorTileShift = 0;
 unsigned char d3_FloorTextureMipLevel = 0;
 

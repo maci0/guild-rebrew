@@ -110,6 +110,52 @@ enum {
 
 int d3_SceneFogMode = 4;
 int d3_SceneFogFlags = 15;
+char d3_EditorModeEnabled = 0;
+int d3_CurrentTick = 0;
+/* 4 bytes no function names in any client; type and name are unknown. */
+int d3_ObjectsUnused1 = 0;
+int d3_CurrentContextIndex = 0;
+#if !defined(REBREW_GOLD)
+char* d3_ActiveCamera = 0;
+#endif
+char d3_Initialized = 0;
+#if !defined(REBREW_GOLD)
+unsigned char d3_NoTextures = 0;
+#endif
+unsigned int d3_ClipOutputCount = 0;
+unsigned int d3_ClipInputCount = 0;
+char d3_HardwareAvailable = 0;
+unsigned char d3_TexturingDisabled = 0;
+int d3_ClippedTriangleCount = 0;
+int d3_LastRenderedFaceCount = 0;
+int d3_LastFrameFaceCount = 0;
+#if !defined(REBREW_GOLD)
+int d3_AuxiliaryFrameStat = 0;
+int d3_LastSceneAuxStat = 0;
+int d3_LastSceneStat = 0;
+#endif
+int d3_LastFramePolyCount = 0;
+#if !defined(REBREW_GOLD)
+int d3_LastRenderedVertexCount = 0;
+#endif
+unsigned int d3_SceneFrameRate = 0;
+unsigned int d3_SceneShortFrameRate = 0;
+#if !defined(REBREW_GOLD)
+int d3_FrameUpdatedObjectCount = 0;
+int d3_RenderedRootObjectCount = 0;
+#endif
+int d3_UniverseStateFlags = 0;
+int d3_FogColor = 0;
+char d3_FogEnabled = 0;
+char d3_FloorFogClampEnabled = 0;
+#if !defined(REBREW_GOLD)
+void* d3_RenderNodePool = 0;
+void* d3_AlphaRenderListHead = 0;
+#endif
+unsigned int d3_SceneLastFrameTick = 0;
+unsigned int d3_SceneFrameCount = 0;
+unsigned int d3_SceneLastShortTick = 0;
+unsigned int d3_SceneShortFrameCount = 0;
 
 /* --- d3_each.c --- */
 

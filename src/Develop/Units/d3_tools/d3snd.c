@@ -26,11 +26,12 @@ enum {
 	d3snd_OBJEKT_SCENE_OFFSET = 0x20c
 };
 #endif
-/* Native Gold ambient slots, handles, sample names and direct callees. */
-#define D3_AMBIENT_SLOT_A ((int) d3snd_AmbientVoiceNameA)
-#define D3_AMBIENT_SLOT_B ((int) d3snd_AmbientVoiceNameB)
-/* Layout filler only (0x90), not reconstruction: shifts the next source object to its reference VA. */
-#define AMBIENT_SLOTS ((Slot_419990*) &d3snd_AmbientVoiceSlotA)
+/* Native ambient voice slots (two 0x54-byte SOUND_SOURCE records). */
+#define D3_AMBIENT_SLOT_A ((int) d3snd_AmbientVoiceSlots[0].name)
+#define D3_AMBIENT_SLOT_B ((int) d3snd_AmbientVoiceSlots[1].name)
+#define d3snd_AmbientVoiceSlotA (*(int*) &d3snd_AmbientVoiceSlots[0].voice)
+#define d3snd_AmbientVoiceSlotB (*(int*) &d3snd_AmbientVoiceSlots[1].voice)
+#define AMBIENT_SLOTS ((Slot_419990*) &d3snd_AmbientVoiceSlots[0].voice)
 #define SLOT_COUNT ((unsigned short) *(int*) &d3sndw_SlotCount)
 /* Water-flow sound marker ring. Samples world points around the camera,
  * projects them into the grid, and turns the covered water cells into the
@@ -112,10 +113,7 @@ float* d3snd_ProbeSinTable = 0;
 char* d3sndw_SlotWaterIds = 0;
 char* d3sndw_SlotStates = 0;
 unsigned short d3sndw_SlotCount = 0;
-char d3snd_AmbientVoiceNameA[52] = {0};
-int d3snd_AmbientVoiceSlotA = 0;
-char d3snd_AmbientVoiceNameB[52] = {0};
-int d3snd_AmbientVoiceSlotB = 0;
+SOUND_SOURCE d3snd_AmbientVoiceSlots[2] = {0};
 int d3snd_AmbientLastUpdateTick = 0;
 int d3snd_AmbientLastScene = 0;
 

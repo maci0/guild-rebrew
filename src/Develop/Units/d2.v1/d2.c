@@ -42,7 +42,7 @@ float d2_UiCenterScale = 1.0f;
 #ifdef REBREW_GOLD
 unsigned int d2_ResourceCacheLimit = 0x7a1200;
 #else
-unsigned int d2_ResourceCacheLimit = 0x989680;
+int d2_ResourceCacheLimit = 0x989680;
 #endif
 int d2_CurrentElementId = -1;
 int d2_HitControlId = -1;
@@ -70,6 +70,71 @@ float d2_SpriteQuadScaleTable[3] = {1.0f, 1.0f, 1.5f};
 int d2_BackdropResourceId = -1;
 #endif
 int d2_RadioGroupCursorInit = 1;
+int d2_RadioGroupLastMouseX = 0;
+int d2_RadioGroupLastMouseY = 0;
+char d2_FormRecordsV1[96][3796] = {0};
+char d2_FormRecordsV2[96][4124] = {0};
+char* d2_FileObjTable = 0;
+int d2_ResourceCount = 0;
+int d2_ResourceCacheBytes = 0;
+int d2_ScreenSurface = 0;
+#ifdef REBREW_GOLD
+void* g_6ed928 = 0;
+char* d2_GoldUiDrawingSurface = 0;
+D2_SURFACE* d2_WhiteSurface = 0;
+#endif
+signed char d2_ResourceResolutionTier = 0;
+int d2_CurrentWindowId = 0;
+static int d2_BssPad_18 = 0;
+int d2_RenderedFrameCounter = 0;
+int d2_PreviousFrameCounter = 0;
+char* d2_CurrentFontBank = 0;
+int d2_MaxAllocatedElementId = 0;
+static int d2_BssPad_2c = 0;
+int d2_MarkupRunCount = 0;
+int d2_CurrentFormIndex = 0;
+static int d2_BssPad_38 = 0;
+char* d2_BlackTexture = 0;
+void** d2_ZOrderStack = 0;
+int d2_LastTextWidth = 0;
+int d2_LastTextHeight = 0;
+int d2_LastTextMinX = 0;
+int d2_LastTextMinY = 0;
+int d2_SuppressTextOutput = 0;
+int d2_PlotRadius = 0;
+char* d2_CurrentWindow = 0;
+int d2_LoadFormDirectFlag = 0;
+FILE* d2_ResourceFile = 0;
+int d2_ResourceOffset = 0;
+#ifndef REBREW_GOLD
+D2_SURFACE* d2_WhiteSurface = 0;
+int d2_CursorHotspotOffsetX = 0;
+int d2_CursorHotspotOffsetY = 0;
+#endif
+int d2_MouseSoundBank = 0;
+#ifdef REBREW_GOLD
+void* g_6ed994 = 0;
+void* g_6ed998 = 0;
+#else
+char* d2_DirtyRectBuffers = 0;
+char* d2_RedrawInfo1 = 0;
+#endif
+char* d2_RedrawInfo2 = 0;
+struct DirtyRect* d2_DirtyRects = 0;
+#ifdef REBREW_GOLD
+int g_6ed9a4[4] = {0};
+#else
+int d2_DirtyRectCounts[4] = {0};
+#endif
+int d2_OpenWindowCount = 0;
+int d2_TooltipTargetElemId = 0;
+int d2_TooltipTargetElement = 0;
+#ifndef REBREW_GOLD
+void* d2_BackdropSurface = 0;
+char* d2_ExcludedShapeNames = 0;
+int d2_ExcludedShapeCount = 0;
+#endif
+int d2_MarkupTextColor = 0;
 
 /* --- vfs_ShutdownResources.c --- */
 
@@ -999,8 +1064,6 @@ typedef struct ClipRect {
 } ClipRect;
 /* SIZE 0x10 */
 
-extern int d2_DirtyRectCounts[2];
-
 /* ADDRESS: GOLDTL 0x004660f0 */
 void d2_AddClippedDirtyRect(int x, int y, int w, int h)
 {
@@ -1448,7 +1511,8 @@ void d2_DrawField(int idx, int surf)
 			if (((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent].shadow != 0) {
 				shp_ShowShapeFromBankMode2(f->x + 8, f->y + 8, d2_ScreenSurface, font, d2_ResourceOffset);
 			}
-			d2_DrawSpriteFromSet(f->x, f->y, surf, font, d2_ResourceOffset);
+			((void (*)(int, int, int, void*, unsigned char))
+				 d2_DrawSpriteFromSet)(f->x, f->y, surf, font, (unsigned char) d2_ResourceOffset);
 			if (((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent].dimmed != 0 &&
 				((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent].progress == flt_0_0) {
 				shp_ShowShapeFromBankMode2(f->x, f->y, surf, font, d2_ResourceOffset);
@@ -4511,8 +4575,6 @@ typedef D2_CONTROL_TL RADIO_CONTROL;
 #define RADIO_HALF 0.5
 #endif
 
-extern int d2_RadioGroupLastMouseX, d2_RadioGroupLastMouseY;
-
 /* ADDRESS: GOLD 0x0046c6b0 */
 /* ADDRESS: GOLDTL 0x00469630 */
 /* ADDRESS: GOLDDETL 0x0045cf50 */
@@ -4755,8 +4817,8 @@ int d2_CreateElementCore(unsigned int x, int y, int resourceId)
 	}
 	d2_ResolveResourceEntry(resourceId, (void**) &resolvedResourceData, &resourceKindIndex);
 	tp = (char*) resolvedResourceData;
-	slot->value_008 = resourceKindIndex;
 	slot->data = tp;
+	slot->value_008 = resourceKindIndex;
 	*&slot->kind = *(int*) (d2_FileObjTable + slot->value_008 * 0x54 + 0x3c);
 	*&slot->x = x;
 	*&slot->y = y;
@@ -12039,8 +12101,6 @@ void d2_BringFormToFront(int k)
 
 /* --- d2_LoadForm.c --- */
 #pragma intrinsic(memset)
-extern char d2_FormRecordsV1[96][3796];
-extern char d2_FormRecordsV2[96][4124];
 
 extern char str_empty[];
 extern int d2_LoadFormDirectFlag;
@@ -12311,8 +12371,14 @@ int d2_LoadForm(D2_COORD x, D2_COORD y, char* name)
 				);
 			}
 			else {
+#if defined(REBREW_GOLD)
+				((D2_102_FORM_SLOT*) d2_Forms)[slot].windows[i] = ((
+					int (*)(int, int, int, int, int)
+				) d2_CreateWindow)(record->x, record->y, record->width, record->height, record->flags);
+#else
 				((D2_102_FORM_SLOT*) d2_Forms)[slot].windows[i] =
 					d2_CreateWindow(record->x, record->y, record->width, record->height, record->flags);
+#endif
 			}
 			if (record->texture[0]) {
 				d2_SetBackgroundTexture(record->texture, d2_CurrentWindowId);
@@ -12336,8 +12402,14 @@ int d2_LoadForm(D2_COORD x, D2_COORD y, char* name)
 				);
 			}
 			else {
+#if defined(REBREW_GOLD)
+				((D2_102_FORM_SLOT*) d2_Forms)[slot].windows[i] = ((
+					int (*)(int, int, int, int, int)
+				) d2_CreateWindow)(record->x, record->y, record->width, record->height, record->flags);
+#else
 				((D2_102_FORM_SLOT*) d2_Forms)[slot].windows[i] =
 					d2_CreateWindow(record->x, record->y, record->width, record->height, record->flags);
+#endif
 			}
 		}
 		window = &((D2_102_FORM_WINDOW*) d2_Windows)[((D2_102_FORM_SLOT*) d2_Forms)[slot].windows[i]];
@@ -12955,7 +13027,8 @@ void d2_RenderFormToTextures(int slot)
 							(unsigned char) obj->value_078
 						);
 					}
-					d2_DrawSpriteFromSet(x, y, surf, (char*) obj->data, (unsigned char) obj->value_078);
+					((void (*)(int, int, int, char*, unsigned char))
+						 d2_DrawSpriteFromSet)(x, y, surf, (char*) obj->data, (unsigned char) obj->value_078);
 					if (obj->value_02c != 0) {
 						d2_DrawShapeFrameHighlighted(x, y, surf, (char*) obj->data, (unsigned char) obj->value_078);
 					}

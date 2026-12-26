@@ -2315,3 +2315,12 @@ int d3_LoadObjectFile(char* path, void* stream, char* parent)
 	}
 	return (int) result;
 }
+
+unsigned char d3_MissingLodFlag = 0;
+char d3_DebugHotkeyLastScancode = 0;
+int d3_FreeCamLastMouseX = 0;
+int d3_FreeCamLastMouseY = 0;
+int d3_DebugObjLastMouseX = 0;
+int d3_DebugObjLastMouseY = 0;
+int d3_DebugObjLeftDragActive = 0;
+int d3_DebugObjRightDragActive = 0;

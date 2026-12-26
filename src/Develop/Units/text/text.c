@@ -2063,3 +2063,8 @@ int txt_FindEntryIndex(const char* name)
 	return -1;
 }
 #endif
+
+int txt_EntryCount = 0;
+int txt_LabelCount = 0;
+char* txt_TextBuffer = 0;
+int txt_TextBufferSize = 0;
