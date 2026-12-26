@@ -36,6 +36,9 @@
 #include "Develop/Units/net/net.h"
 #include "Develop/Units/net/nt_connection.h"
 #include "Develop/Units/vfs/txt_text_ids.h"
+#if defined(REBREW_GOLD)
+#include "Develop/DieGildeAddOn/command/command_status_queue.h"
+#endif
 /* clang-format on */
 
 /* Shared externs not declared by the included headers. */

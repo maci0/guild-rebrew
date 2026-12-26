@@ -7,6 +7,9 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/client_types.h"
+#if defined(REBREW_GOLD)
+#include "Develop/DieGildeAddOn/game/aemter.h"
+#endif
 
 #include <stdio.h>
 #include <string.h>
