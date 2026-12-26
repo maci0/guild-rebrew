@@ -321,7 +321,7 @@ void d2_ShowLagerInventoryDebug(void)
 						object_id = stock_slot->objekt_id;
 						prototype = (char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[object_id];
 						third_stat = ((SEASON_SLOT*) stock_slot)->market_bought_count;
-						fourth_stat = ((SEASON_SLOT*) stock_slot)->unk_18;
+						fourth_stat = ((SEASON_SLOT*) stock_slot)->market_sold_count;
 
 						io_AppendText(
 							"%s:$3T %i $5T %2f$7T %T$9T %T  %i %i %i %i$A",

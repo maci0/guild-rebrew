@@ -36,6 +36,9 @@
 /* clang-format on */
 
 const int d2_DialogsRdataConst = 8;
+unsigned short d2_CityStatsSeriesMask = 0;
+unsigned int d2_SelectionDialogActiveTab = 0;
+int d2_ProdSettingsFocusMode = 0;
 
 /* --- d2_ClampAmountToRange.c --- */
 #define MIN(a, b) ((a) < (b) ? (a) : (b))

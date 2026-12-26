@@ -4,7 +4,7 @@
 typedef struct D3D_DEVICE_VIEW D3D_DEVICE_VIEW;
 
 typedef struct D3D_DEVICE_VTABLE_VIEW {
-	void* unk_00[37];
+	void* vtable_slots[37];
 	long(__stdcall* SetTransform)(D3D_DEVICE_VIEW*, int, const float*);
 	void* before_render_state[12];
 	long(__stdcall* SetRenderState)(D3D_DEVICE_VIEW*, int, int);

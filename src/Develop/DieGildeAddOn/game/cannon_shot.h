@@ -5,10 +5,14 @@ typedef struct {
 	float values[5];
 } CannonMassEntry;
 
-/* The computed cannon shot. The vectors in the middle are written one by one, through the gm_Cannon* names. */
+/* The computed cannon shot cached for the active actor and building. */
 typedef struct {
+	int actor_id;
 	int building_id;
-	char vectors[0x40];
+	float origin[4];
+	float velocity[4];
+	float spread_axis[4];
+	float direction[4];
 	int trajectory;
 	int ammo_kind;
 	int power;

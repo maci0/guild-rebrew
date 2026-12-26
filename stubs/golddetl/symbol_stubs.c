@@ -16,7 +16,6 @@
 
 char g_gap_10035410[28] = {0};
 int gm_DefaultBuildingItems[1] = {0};
-int gm_ShapeBankIndex = 0;
 int plt_NextDynamicMapEntryId = 0;
 unsigned char srv_ConnectionSlots[22566276] = {0};
 

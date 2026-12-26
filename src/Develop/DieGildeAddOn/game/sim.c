@@ -40,6 +40,14 @@ extern unsigned char g_slot_table[];
 unsigned short* gm_QueryEntities(int, int, ...);
 
 #if !defined(REBREW_SERVER)
+int gm_ShapeBankIndex = 0;
+int gm_HeadIconCount = 0;
+char* gm_HeadIconEntries = 0;
+int gm_QueuedCommandCount = 0;
+float gm_CityPopulation = 0.0f;
+float gm_TargetCityPopulation = 0.0f;
+float gm_PrevCityPopulation = 0.0f;
+float gm_ReferenceCityPopulation = 0.0f;
 /* ADDRESS: GOLDTL 0x006905b8 */
 /* ADDRESS: GOLD 0x00611888 */
 /* ADDRESS: GOLDDETL 0x0063ab38 */
@@ -2635,7 +2643,7 @@ void gm_AdvanceRoundCounters(int flag)
 /* --- gm_FindRichestEntity.c --- */
 static int gm_RichestEntityYear = -1;
 static int gm_RichestEntityWealth = -1000000;
-static int* gm_RichestEntity;
+static int* gm_RichestEntity = 0;
 
 /* ADDRESS: GOLDTL 0x004fd400 */
 /* ADDRESS: GOLDDETL 0x004e8f30 */
@@ -2925,7 +2933,8 @@ HEAD_SET* gm_FindOrAllocHeadSet(int which, int key)
 /* Next gm_PortraitHeadSets slot to overwrite. */
 /* ADDRESS: GOLDTL 0x00773d60 */
 /* ADDRESS: GOLDDETL 0x0071d080 */
-int gm_HeadSetRotationIdx;
+int gm_HeadSetRotationIdx = 0;
+int gm_HeadIconAllocCursor = 0;
 
 /* Head sets built from an entity's own model name and portrait. */
 /* ADDRESS: GOLDTL 0x0099ed60 */

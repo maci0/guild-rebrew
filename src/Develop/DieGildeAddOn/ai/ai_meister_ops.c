@@ -1032,7 +1032,7 @@ void ai_CollectBuildingGoodsPlan(ENTITY_SLOT* entity, OBJECT_INSTANCE* prod, cha
 			ai_ProductionGoodsPlans[ai_ProductionGoodsCount].amount = 0;
 			ai_ProductionGoodsPlans[ai_ProductionGoodsCount].stock = 0;
 			ai_ProductionGoodsPlans[ai_ProductionGoodsCount].capacity = 0;
-			ai_ProductionGoodsPlans[ai_ProductionGoodsCount].unk_44 = 0;
+			((PRODUCTION_GOODS_RECORD*) ai_ProductionGoodsPlans)[ai_ProductionGoodsCount].sell_quantity = 0;
 			ai_ProductionGoodsPlans[ai_ProductionGoodsCount].plan_index = 0x21;
 			ai_ProductionGoodsPlans[ai_ProductionGoodsCount].flags = 0;
 			ai_ProductionGoodsCount++;
@@ -1059,9 +1059,9 @@ void ai_CollectBuildingGoodsPlan(ENTITY_SLOT* entity, OBJECT_INSTANCE* prod, cha
 						((OBJECT_PROTOTYPE*) lpObjektePROT)[ai_ProductionGoodsPlans[i].goods_id].ingredient_ids[j];
 					ai_ResourceRequests[ai_ResourceRequestCount].parent_index = -1;
 					ai_ResourceRequests[ai_ResourceRequestCount].supplier = 0;
-					ai_ResourceRequests[ai_ResourceRequestCount].unk_10 = 0;
+					((GOODS_PLAN_ENTRY*) ai_ResourceRequests)[ai_ResourceRequestCount].unk_10 = 0;
 					ai_ResourceRequests[ai_ResourceRequestCount].requested = 0;
-					ai_ResourceRequests[ai_ResourceRequestCount].unk_18 = 0;
+					((GOODS_PLAN_ENTRY*) ai_ResourceRequests)[ai_ResourceRequestCount].sell_quantity = 0;
 					ai_ResourceRequests[ai_ResourceRequestCount].price = -1.0e10f;
 					ai_ResourceRequests[ai_ResourceRequestCount].allocated = 0;
 					ai_ResourceRequests[ai_ResourceRequestCount].stock = 0;
@@ -1101,7 +1101,7 @@ void ai_CollectBuildingGoodsPlan(ENTITY_SLOT* entity, OBJECT_INSTANCE* prod, cha
 					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].amount = 0;
 					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].stock = 0;
 					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].capacity = 0;
-					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].unk_44 = 0;
+					((PRODUCTION_GOODS_RECORD*) ai_ProductionGoodsPlans)[ai_ProductionGoodsCount].sell_quantity = 0;
 					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].plan_index = 0x21;
 					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].flags = 0x24;
 					ai_ProductionGoodsCount = ai_ProductionGoodsCount + 1;
@@ -1128,7 +1128,7 @@ void ai_CollectBuildingGoodsPlan(ENTITY_SLOT* entity, OBJECT_INSTANCE* prod, cha
 					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].amount = 0;
 					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].stock = 0;
 					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].capacity = 0;
-					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].unk_44 = 0;
+					((PRODUCTION_GOODS_RECORD*) ai_ProductionGoodsPlans)[ai_ProductionGoodsCount].sell_quantity = 0;
 					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].plan_index = 0x21;
 					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].flags = 0x204;
 					ai_ProductionGoodsCount = ai_ProductionGoodsCount + 1;
@@ -1162,7 +1162,7 @@ void ai_CollectBuildingGoodsPlan(ENTITY_SLOT* entity, OBJECT_INSTANCE* prod, cha
 					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].amount = 0;
 					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].stock = 0;
 					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].capacity = 0;
-					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].unk_44 = 0;
+					((PRODUCTION_GOODS_RECORD*) ai_ProductionGoodsPlans)[ai_ProductionGoodsCount].sell_quantity = 0;
 					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].plan_index = 0x21;
 					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].flags = 0x404;
 					ai_ProductionGoodsCount = ai_ProductionGoodsCount + 1;
@@ -1365,9 +1365,9 @@ void ai_CollectGoodsResources(ENTITY_SLOT* a, char* b)
 			ai_ResourceRequests[ai_ResourceRequestCount].goods_id = ai_WeaponGoodsIds[j];
 			ai_ResourceRequests[ai_ResourceRequestCount].parent_index = -1;
 			ai_ResourceRequests[ai_ResourceRequestCount].supplier = 0;
-			ai_ResourceRequests[ai_ResourceRequestCount].unk_10 = 0;
+			((GOODS_PLAN_ENTRY*) ai_ResourceRequests)[ai_ResourceRequestCount].unk_10 = 0;
 			ai_ResourceRequests[ai_ResourceRequestCount].requested = 0;
-			ai_ResourceRequests[ai_ResourceRequestCount].unk_18 = 0;
+			((GOODS_PLAN_ENTRY*) ai_ResourceRequests)[ai_ResourceRequestCount].sell_quantity = 0;
 			ai_ResourceRequests[ai_ResourceRequestCount].price =
 				gm_GetSeasonPrice(ai_WeaponGoodsIds[j], gm_ActiveTownIndex);
 			ai_ResourceRequests[ai_ResourceRequestCount].allocated = 0;
@@ -1389,9 +1389,9 @@ void ai_CollectGoodsResources(ENTITY_SLOT* a, char* b)
 			ai_ResourceRequests[ai_ResourceRequestCount].goods_id = ai_ArmorGoodsIds[j];
 			ai_ResourceRequests[ai_ResourceRequestCount].parent_index = -1;
 			ai_ResourceRequests[ai_ResourceRequestCount].supplier = 0;
-			ai_ResourceRequests[ai_ResourceRequestCount].unk_10 = 0;
+			((GOODS_PLAN_ENTRY*) ai_ResourceRequests)[ai_ResourceRequestCount].unk_10 = 0;
 			ai_ResourceRequests[ai_ResourceRequestCount].requested = 0;
-			ai_ResourceRequests[ai_ResourceRequestCount].unk_18 = 0;
+			((GOODS_PLAN_ENTRY*) ai_ResourceRequests)[ai_ResourceRequestCount].sell_quantity = 0;
 			ai_ResourceRequests[ai_ResourceRequestCount].price =
 				gm_GetSeasonPrice(ai_WeaponGoodsIds[j], gm_ActiveTownIndex);
 			ai_ResourceRequests[ai_ResourceRequestCount].allocated = 0;
@@ -1539,9 +1539,9 @@ void ai_BuildFernTradeLists(void* actorArg, char* buildingPtr, int skipSell)
 						ai_ResourceRequests[idx].parent_index = -1;
 						ai_ResourceRequests[idx].supplier = (char*) ent;
 						ai_ResourceRequests[idx].container = cont;
-						ai_ResourceRequests[idx].unk_10 = 0;
+						((GOODS_PLAN_ENTRY*) ai_ResourceRequests)[idx].unk_10 = 0;
 						ai_ResourceRequests[idx].requested = 0;
-						ai_ResourceRequests[idx].unk_18 = 0;
+						((GOODS_PLAN_ENTRY*) ai_ResourceRequests)[idx].sell_quantity = 0;
 						ai_ResourceRequests[idx].price = season_price_or_sell_margin;
 						ai_ResourceRequests[idx].margin = base_price_or_buy_margin;
 						ai_ResourceRequests[idx].allocated = 0;
@@ -1551,8 +1551,8 @@ void ai_BuildFernTradeLists(void* actorArg, char* buildingPtr, int skipSell)
 							gm_GetMsgObjektField((void*) building, ((OBJECT_INSTANCE*) slot)->type.u16);
 						ai_ResourceRequests[idx].capacity =
 							gm_eval_SlotVoll((void*) building, ((OBJECT_INSTANCE*) slot)->type.u16, 1000000);
-						ai_ResourceRequests[idx].unk_34 = 0;
-						ai_ResourceRequests[idx].unk_38 =
+						ai_ResourceRequests[idx].planned_quantity = 0;
+						ai_ResourceRequests[idx].container_quantity =
 							gm_GetMsgObjektField((void*) (int) cont, ((OBJECT_INSTANCE*) slot)->type.u16);
 						if (idx == ai_ResourceRequestCount) {
 							ai_ResourceRequestCount++;
@@ -1649,9 +1649,9 @@ void ai_BuildFernTradeLists(void* actorArg, char* buildingPtr, int skipSell)
 				ai_ResourceRequests[idx].parent_index = -1;
 				ai_ResourceRequests[idx].supplier = (char*) ent;
 				ai_ResourceRequests[idx].container = cont;
-				ai_ResourceRequests[idx].unk_10 = 0;
+				((GOODS_PLAN_ENTRY*) ai_ResourceRequests)[idx].unk_10 = 0;
 				ai_ResourceRequests[idx].requested = 0;
-				ai_ResourceRequests[idx].unk_18 = 0;
+				((GOODS_PLAN_ENTRY*) ai_ResourceRequests)[idx].sell_quantity = 0;
 				ai_ResourceRequests[idx].price = season_price_or_sell_margin;
 				ai_ResourceRequests[idx].margin = base_price_or_buy_margin;
 				ai_ResourceRequests[idx].allocated = 0;
@@ -1661,8 +1661,8 @@ void ai_BuildFernTradeLists(void* actorArg, char* buildingPtr, int skipSell)
 					gm_GetMsgObjektField((void*) building, ((OBJECT_INSTANCE*) slot)->type.u16);
 				ai_ResourceRequests[idx].capacity =
 					gm_eval_SlotVoll((void*) building, ((OBJECT_INSTANCE*) slot)->type.u16, 1000000);
-				ai_ResourceRequests[idx].unk_34 = 0;
-				ai_ResourceRequests[idx].unk_38 =
+				ai_ResourceRequests[idx].planned_quantity = 0;
+				ai_ResourceRequests[idx].container_quantity =
 					gm_GetMsgObjektField((void*) (int) cont, ((OBJECT_INSTANCE*) slot)->type.u16);
 				if (idx == ai_ResourceRequestCount) {
 					ai_ResourceRequestCount++;
@@ -1763,13 +1763,14 @@ void ai_BuildFernTradeLists(void* actorArg, char* buildingPtr, int skipSell)
 	for (i = 0; i < ai_ResourceRequestCount; i++) {
 		for (j = 0; j < ai_ProductionGoodsCount; j++) {
 			if (ai_ResourceRequests[i].goods_id == ai_ThiefSellEntries[j].goods_id) {
-				ai_ResourceRequests[i].unk_34 =
+				ai_ResourceRequests[i].planned_quantity =
 					ai_ResourceRequests[i].capacity < ai_ThiefSellEntries[j].container_quantity
 						? ai_ResourceRequests[i].capacity
 						: ai_ThiefSellEntries[j].container_quantity;
-				ai_ResourceRequests[i].unk_34 =
-					ai_ResourceRequests[i].unk_34 < actor->ai_spending_budget / 4 / ai_ResourceRequests[i].price
-						? ai_ResourceRequests[i].unk_34
+				ai_ResourceRequests[i].planned_quantity =
+					ai_ResourceRequests[i].planned_quantity <
+							actor->ai_spending_budget / 4 / ai_ResourceRequests[i].price
+						? ai_ResourceRequests[i].planned_quantity
 						: actor->ai_spending_budget / 4 / ai_ResourceRequests[i].price;
 			}
 		}
@@ -1782,8 +1783,8 @@ void ai_BuildFernTradeLists(void* actorArg, char* buildingPtr, int skipSell)
 	}
 	for (i = 0; i < ai_ResourceRequestCount; i++) {
 		for (j = i; j < ai_ResourceRequestCount; j++) {
-			if (ai_ResourceRequests[i].unk_34 * ai_ResourceRequests[i].margin <
-				ai_ResourceRequests[j].unk_34 * ai_ResourceRequests[j].margin) {
+			if (ai_ResourceRequests[i].planned_quantity * ai_ResourceRequests[i].margin <
+				ai_ResourceRequests[j].planned_quantity * ai_ResourceRequests[j].margin) {
 				ta = ai_ResourceRequests[i];
 				ai_ResourceRequests[i] = ai_ResourceRequests[j];
 				ai_ResourceRequests[j] = ta;

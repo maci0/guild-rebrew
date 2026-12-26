@@ -19,8 +19,9 @@ extern char gm_EntitySlotTable[];
 extern char ai_ProductionGoodsPlans[];
 extern char ai_ResourceRequests[];
 extern int ai_MeisterTradeAbortFlag;
-extern int gm_GameTime, gm_GameTimeHour, gm_GameTimeSliceDword, ai_DispatchedTradeCount;
+extern int gm_GameTime, gm_GameTimeHour, gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
+int ai_DispatchedTradeCount = 0;
 /* Request message, 0xf8 bytes. */
 typedef struct {
 	int f00;            /* +0x00 */

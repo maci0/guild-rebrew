@@ -927,8 +927,16 @@ char* gm_RichterKatholisch = 0;
 char* gm_RichterEvangelisch = 0;
 char* gm_DuelistEquippedItems[8] = {0};
 
+#if defined(REBREW_GOLD)
+char d3_CurrentSeason = 0;
+#else
+unsigned char d3_CurrentSeason = 0;
+#endif
 int d3_SceneCellTree = 0;
 int d3_FloorGeometryDirty = 0;
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+int d3_FackelSlotCount = 0;
+#endif
 int d3snd_ActiveAmbientVoiceCount = 0;
 signed char d3_BuildingCategorySceneIndices[36];
 char* scn_ActiveEntity;
@@ -936,15 +944,12 @@ int d3snd_ActiveAmbientVoices[16];
 char* d3_ViewedBuildingRecord;
 
 #if defined(REBREW_GOLD)
-char d3_CurrentSeason = 0;
 signed char scn_ObjectContextCache[736];
 #else
-unsigned char d3_CurrentSeason = 0;
 char init_SceneContextIndices[736];
 #endif
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-int d3_FackelSlotCount = 0;
 char* d3_FackelSlots[32];
 #endif
 

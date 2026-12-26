@@ -14,7 +14,6 @@
 /* Global variable stubs */
 #include <time.h>
 
-int cut_DuelTurnPhase = 0;
 int g_6333fc = 0;
 int g_entity_ref_table = 0;
 char g_gap_10035410[28] = {0};

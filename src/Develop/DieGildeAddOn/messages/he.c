@@ -1469,7 +1469,7 @@ HE_ACTION* he_CreateEventFromRequest(struct spawn* t)
 	}
 	u->kind = t->kind;
 	u->serial = he_NextEventSerial++;
-	u->unk_10 = t->value;
+	u->target_entity_id = t->value;
 	for (k = 0; k < 12; k++) {
 		u->request_params[k] = t->params[k];
 	}

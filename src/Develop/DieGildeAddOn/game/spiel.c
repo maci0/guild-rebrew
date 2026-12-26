@@ -76,6 +76,31 @@ extern unsigned char gm_QueryFilterFlag3;
 extern int gm_QueryMatchCount;
 extern int gm_QueryResultCount;
 extern GM_RECIPE_ENTRY gm_RecipeTable[37];
+#if !defined(REBREW_SERVER)
+int gm_NextNonHumanFamilyId = 0;
+int gm_CurrentHumanFamilyCount = 0;
+int gm_ActiveCharacterCount = 0;
+/* No code names this byte of .bss in any client (matches g_gap_10035438 in server). */
+char gm_SpielUnused1 = 0;
+unsigned char gm_ActiveTownIndex = 0;
+char* gm_MarketEntity = 0;
+int g_6f1bcc = 0;
+int gm_FilterTextDest = 0;
+char gm_FilterAllowAny = 0;
+char gm_FilterAtStart = 0;
+int gm_FilterSearchCount = 0;
+int gm_ActiveObjectCount = 0;
+char gm_QueryActive = 0;
+int gm_ObjectQueryVisitedCount = 0;
+char gm_ObjectQueryScanArray = 0;
+char gm_ObjectQueryIncludeChildren = 0;
+char gm_ObjectQueryAllowUnfilteredMatch = 0;
+/* No code names these 4 bytes of .bss in any client (matches g_gap_10035460 in server). */
+int gm_SpielUnused2 = 0;
+unsigned char* gm_FilterCursor = 0;
+unsigned short* gm_QueryCursor = 0;
+char* gm_CityEntity = 0;
+#endif
 int amt_GetRoleTemplate(int idx, Rec18_68da68* out);
 void amt_InitRulerEntity(int type, int a, int b, char* rec);
 void ch_AssignHeadIcon(char* rec);
@@ -2427,11 +2452,11 @@ void gm_UpdateTownSeasonPrices(int town_index, char* time_source)
 		}
 	}
 	if (year_index >= last_curve_index - 1) {
-		gm_SeasonTable[town_index].unk_00 = ((CurveRow*) gm_TownTable)[town_index].a[last_curve_index - 1].val;
+		gm_SeasonTable[town_index].population = ((CurveRow*) gm_TownTable)[town_index].a[last_curve_index - 1].val;
 	}
 	else if (year == ((CurveRow*) gm_TownTable)[town_index].a[year_index].key) {
-		gm_SeasonTable[town_index].unk_00 = ((CurveRow*) gm_TownTable)[town_index].a[year_index].val;
-		gm_SeasonTable[town_index].unk_00 +=
+		gm_SeasonTable[town_index].population = ((CurveRow*) gm_TownTable)[town_index].a[year_index].val;
+		gm_SeasonTable[town_index].population +=
 			(stamp.month + (year - ((CurveRow*) gm_TownTable)[town_index].a[year_index].key) * 12) *
 			(((CurveRow*) gm_TownTable)[town_index].a[year_index + 1].val -
 			 ((CurveRow*) gm_TownTable)[town_index].a[year_index].val) /
@@ -2440,8 +2465,8 @@ void gm_UpdateTownSeasonPrices(int town_index, char* time_source)
 			 12);
 	}
 	else if (year_index > 0) {
-		gm_SeasonTable[town_index].unk_00 = ((CurveRow*) gm_TownTable)[town_index].a[year_index - 1].val;
-		gm_SeasonTable[town_index].unk_00 +=
+		gm_SeasonTable[town_index].population = ((CurveRow*) gm_TownTable)[town_index].a[year_index - 1].val;
+		gm_SeasonTable[town_index].population +=
 			(stamp.month + (year - ((CurveRow*) gm_TownTable)[town_index].a[year_index - 1].key) * 12) *
 			(((CurveRow*) gm_TownTable)[town_index].a[year_index].val -
 			 ((CurveRow*) gm_TownTable)[town_index].a[year_index - 1].val) /
@@ -2450,10 +2475,10 @@ void gm_UpdateTownSeasonPrices(int town_index, char* time_source)
 			 12);
 	}
 	else {
-		gm_SeasonTable[town_index].unk_00 = ((CurveRow*) gm_TownTable)[town_index].a[0].val;
+		gm_SeasonTable[town_index].population = ((CurveRow*) gm_TownTable)[town_index].a[0].val;
 	}
-	unscaled_curve_value = gm_SeasonTable[town_index].unk_00;
-	gm_SeasonTable[town_index].unk_00 = gm_SeasonTable[town_index].population_scale * unscaled_curve_value / 1000;
+	unscaled_curve_value = gm_SeasonTable[town_index].population;
+	gm_SeasonTable[town_index].population = gm_SeasonTable[town_index].population_scale * unscaled_curve_value / 1000;
 
 	for (last_curve_index = 0; last_curve_index < 9; last_curve_index++) {
 		if (((CurveRow*) gm_TownTable)[town_index].b[last_curve_index].key >=
@@ -2520,10 +2545,10 @@ void gm_UpdateTownSeasonPrices(int town_index, char* time_source)
 			gm_SeasonTable[town_index].slots[slot_index].basis_stock =
 				gm_SeasonTable[town_index].slots[slot_index].production_supply;
 		}
-		gm_SeasonTable[town_index].slots[slot_index].unk_10 = 0;
+		gm_SeasonTable[town_index].slots[slot_index].produced_count = 0;
 		gm_SeasonTable[town_index].slots[slot_index].consumed_count = 0;
 		gm_SeasonTable[town_index].slots[slot_index].market_bought_count = 0;
-		gm_SeasonTable[town_index].slots[slot_index].unk_18 = 0;
+		gm_SeasonTable[town_index].slots[slot_index].market_sold_count = 0;
 	}
 	if (nt_ClientSocket == -1) {
 		gm_UpdateMarketStockSlots(town_index);
@@ -2546,7 +2571,7 @@ int gm_CalcTownSlotTargetStock(int a, int b)
 	if (a == 0) {
 		return (gm_CityPopulation * gm_SeasonTable[0].slots[b].demand_factor * 0.0025 + 0.5);
 	}
-	return (gm_SeasonTable[a].unk_00 * gm_SeasonTable[a].slots[b].demand_factor * 0.0005);
+	return (gm_SeasonTable[a].population * gm_SeasonTable[a].slots[b].demand_factor * 0.0005);
 }
 
 /* ADDRESS: GOLDTL 0x005024e0 */
@@ -4303,12 +4328,12 @@ int gm_CollectItemSuppliers(int itemId)
 			direct = 0;
 			ai_SupplyCandidates[gm_ItemSupplierCount].entity = 0;
 			ai_SupplyCandidates[gm_ItemSupplierCount].holder_slot = 0;
-			ai_SupplyCandidates[gm_ItemSupplierCount].unk_14 = 0;
+			ai_SupplyCandidates[gm_ItemSupplierCount].has_lager_stock = 0;
 			if ((char*) p == gm_MarketEntity) {
 				holder = gm_FindCityItemHolder(itemId);
 				if (holder != 0 && (slot = (char*) gm_QueryEntities(*(int*) (holder + 0x14), 1, 0, itemId)) != 0) {
 					ai_SupplyCandidates[gm_ItemSupplierCount].entity = (char*) p;
-					ai_SupplyCandidates[gm_ItemSupplierCount].unk_04 = (int) holder;
+					ai_SupplyCandidates[gm_ItemSupplierCount].holder = (int) holder;
 					ai_SupplyCandidates[gm_ItemSupplierCount].holder_slot = (int) slot;
 					limit = gm_GetMsgField(holder, slot) -
 							((unsigned int) (gm_GetStorageSlotCapacity(holder, *(unsigned short*) slot) *
@@ -4326,13 +4351,13 @@ int gm_CollectItemSuppliers(int itemId)
 				building = (char*) gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0xff);
 				if (building != 0 && gm_QueryEntities(*(int*) (building + 0x14), 1, 0, itemId) != 0) {
 					ai_SupplyCandidates[gm_ItemSupplierCount].entity = (char*) p;
-					ai_SupplyCandidates[gm_ItemSupplierCount].unk_14 = 1;
+					ai_SupplyCandidates[gm_ItemSupplierCount].has_lager_stock = 1;
 					direct = 1;
 				}
 				holder = (char*) gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x2a);
 				if (holder != 0 && (slot = (char*) gm_QueryEntities(*(int*) (holder + 0x14), 1, 0, itemId)) != 0) {
 					ai_SupplyCandidates[gm_ItemSupplierCount].entity = (char*) p;
-					ai_SupplyCandidates[gm_ItemSupplierCount].unk_04 = (int) holder;
+					ai_SupplyCandidates[gm_ItemSupplierCount].holder = (int) holder;
 					ai_SupplyCandidates[gm_ItemSupplierCount].holder_slot = (int) slot;
 					limit = gm_GetMsgField(holder, slot) -
 							((unsigned int) (gm_GetStorageSlotCapacity(holder, *(unsigned short*) slot) *

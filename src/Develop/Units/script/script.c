@@ -53,7 +53,7 @@ typedef struct {
 } EVT_TOKEN;
 
 /* Script variable: global, member of a script or local of a call. SIZE 0x30 */
-typedef struct var_428d50 {
+typedef struct EVT_VARIABLE {
 	signed int type : 4;
 	unsigned int unknown_bits : 28;
 	char name[0x20];

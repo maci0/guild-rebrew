@@ -37,6 +37,8 @@ int ls_FileVersion = 0x1005a;
 
 #if defined(REBREW_SERVER)
 char ls_LegacyTitle[] = "Savegame";
+#else
+char ls_SaveSlotIndex = 0;
 #endif
 
 extern int g_active_player_count; /* 0x1003543c */
@@ -2161,7 +2163,7 @@ int he_SaveEvents(void* stream)
 			if (vfs_fwrite(&action->owner, 4, 1, stream) <= 0) {
 				return 0;
 			}
-			if (vfs_fwrite(&action->unk_10, 4, 1, stream) <= 0) {
+			if (vfs_fwrite(&action->target_entity_id, 4, 1, stream) <= 0) {
 				return 0;
 			}
 			if (vfs_fwrite(action->request_params, 0x30, 1, stream) <= 0) {
@@ -5312,7 +5314,7 @@ int ls_LoadActionsAndEvents(void* S)
 		if (!ls_ReadVfsDataChecked(&action->owner, 4, 1, S)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&action->unk_10, 4, 1, S)) {
+		if (!ls_ReadVfsDataChecked(&action->target_entity_id, 4, 1, S)) {
 			return 0;
 		}
 		if (!ls_ReadVfsDataChecked(action->request_params, 0x30, 1, S)) {
@@ -6028,7 +6030,7 @@ unsigned int gm_RebuildLoadedReferences(void)
 				}
 			}
 			else if (action->kind == 0xf) {
-				record = gm_FindRecordById(action->unk_10);
+				record = gm_FindRecordById(action->target_entity_id);
 				if (record) {
 					*(int*) (record + 0x24) = (int) action;
 				}

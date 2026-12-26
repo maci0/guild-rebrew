@@ -46,7 +46,7 @@ extern int d2_GroundplanDirtyFlag;
 extern char* d2_SelectedBuilding;
 extern int str_empty;
 extern int cut_SkipMode;
-extern int gm_BookSceneModelId;
+int gm_BookSceneModelId = 0;
 extern int d3snd_RainSampleBank;
 extern int d3snd_ThunderSampleBank;
 extern int d3snd_BookSampleBank;

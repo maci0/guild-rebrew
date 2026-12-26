@@ -438,12 +438,16 @@ char* d2_CursorShapeBank = 0;
 #endif
 short d2_CursorStateId = 0;
 int d2_SuppressOverlay = 0;
+/* No code names these 4 bytes of .bss in any client. */
+int d2_MouseUnused1 = 0;
 
 #ifdef REBREW_GOLD
 int tp_d2_GoldSelectedControl = 0;
 #else
 int tp_d2_SelectedControl = 0;
 #endif
+/* No code names these 4 bytes of .bss in any client. */
+int d2_MouseUnused2 = 0;
 int d2_HoverPendingFlag = 0;
 int d2_SliderDragStartMouseX = 0;
 int d2_SliderDragStartMouseY = 0;

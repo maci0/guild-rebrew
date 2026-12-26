@@ -142,7 +142,7 @@ extern int d2_HistorySelectedMission;
 extern int d2_HistorySpeedMode;
 extern int d2_PlayerHeadIcon;
 extern int d2_RadioGroupItems[1];
-extern int d2_SceneLoadProgressLastPct;
+int d2_SceneLoadProgressLastPct = 0;
 extern char d2_WindowMetricsView[];
 extern Page_1038144 d2_FormPageWindows[];
 extern Win_1015f40 d2_Windows[0x60];

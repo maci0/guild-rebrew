@@ -9,7 +9,10 @@ extern char str_empty[];
 extern int d2_TutorialStateData[32];
 int* const d2_TutorialState = d2_TutorialStateData;
 const int d2_TutorialChapterCount = 5;
-extern char* d2_TutorialNodeList;
+int d2_TutorialSampleBanks[6] = {0};
+char* d2_TutorialNodeList = 0;
+int d2_TutorialActive = 0;
+int d2_TutorialPaused = 0;
 
 int* d2_CreateTutorialChapter1(void);
 int* d2_CreateTutorialChapter2(void);

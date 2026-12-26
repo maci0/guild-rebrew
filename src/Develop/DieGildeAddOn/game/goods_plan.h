@@ -8,15 +8,15 @@ typedef struct GOODS_PLAN_ENTRY {
 	char* container;
 	int unk_10;
 	int requested;
-	int unk_18;
+	int sell_quantity;
 	float price;
 	float margin;
 	int allocated;
 	int stock;
 	int capacity;
 	int state_30;
-	int unk_34;
-	int unk_38;
+	int planned_quantity;
+	int container_quantity;
 	int flags;
 } GOODS_PLAN_ENTRY;
 /* SIZE 0x40 */

@@ -21,7 +21,7 @@ typedef struct {
 	unsigned char active[4];
 	float demand_factor;
 	unsigned char unk_0c[4];
-	int unk_10, consumed_count, unk_18, market_bought_count;
+	int produced_count, consumed_count, market_sold_count, market_bought_count;
 	float basis_stock, price_factor;
 	unsigned char unk_28[4], remainder[4];
 	int supply_stock, production_supply;
@@ -33,7 +33,7 @@ typedef struct {
 /* SIZE 0x80 */
 
 typedef struct {
-	int unk_00, population_scale, unk_08, unk_0c;
+	int population, population_scale, unk_08, unk_0c;
 	SEASON_SLOT slots[85];
 } SEASON_TABLE;
 /* SIZE 0x2a90 */

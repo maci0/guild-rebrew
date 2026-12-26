@@ -518,6 +518,42 @@ void d2_UpdateCombatFrame(char* rec);
 void gm_UpdateTaskProgress(char* kontext);
 void cut_RunTacticalCombat(int arg);
 
+void* cut_HoveredCombatObject = 0;
+int cut_TacticalCombatPaused = 0;
+unsigned short* cut_CombatAttackerEntity = 0;
+unsigned short* cut_CombatDefenderEntity = 0;
+char cut_CombatMoveMarkerObject[4] = {0};
+int cut_CombatCancelledEntity = 0;
+int cut_CombatResolved = 0;
+int cut_PlunderedAmount = 0;
+/* No code names these 4 bytes of .bss in any client. */
+int cut_CombatUnused1 = 0;
+void* cut_ActiveBattleContext = 0;
+int cut_CombatSelectedUnitCount = 0;
+char cut_CombatSampleBank[4] = {0};
+char cut_CrossbowSampleBank[4] = {0};
+int cut_BombSampleBank = 0;
+char cut_DaggerSampleBank[4] = {0};
+char cut_PistolSampleBank[4] = {0};
+char cut_SwordSampleBank[4] = {0};
+int cut_AttackerClickSampleBank = 0;
+int cut_DefenderClickSampleBank = 0;
+int cut_AttackerAttackSampleBank = 0;
+int cut_DefenderAttackSampleBank = 0;
+int cut_AttackerOrderSampleBank = 0;
+int cut_DefenderOrderSampleBank = 0;
+char cut_AttackerTauntSampleBank[4] = {0};
+char cut_DefenderTauntSampleBank[4] = {0};
+int cut_AttackerPainSampleBank = 0;
+int cut_DefenderPainSampleBank = 0;
+Chan_14cc460* tp_cut_CombatAmbientTrack = 0;
+char cut_AttackerCombatType[4] = {0};
+char cut_DefenderCombatType[4] = {0};
+int cut_CombatUnitCount = 0;
+int cut_BootMarkerModel = 0;
+int d3_CollectedNodeCount = 0;
+char d2_CombatUnitCardFormId[4] = {0};
+
 /* ========================================================================
  * 0x4ceba0 gm_IsMapTileWalkable
  * ======================================================================== */

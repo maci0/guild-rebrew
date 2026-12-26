@@ -1090,7 +1090,7 @@ int d3_ApplyGammaRamp(void)
 	}
 
 	obj = d3_Direct3DDevice8;
-	return ((int(__stdcall*)(void*, int, void*)) obj->vtbl->unk_00[0x12])(obj, 0, table);
+	return ((int(__stdcall*)(void*, int, void*)) obj->vtbl->vtable_slots[0x12])(obj, 0, table);
 }
 
 /* ADDRESS: GOLDTL 0x0041ba40 */

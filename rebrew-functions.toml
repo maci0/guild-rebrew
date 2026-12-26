@@ -1390507,15 +1390507,6 @@ purpose = "Inferred canonical declaration home for the existing opaque video-lis
 [source.files."src/Develop/Units/d2.v1/d2_CloseWindow.c".GOLDTL]
 purpose = "shared body: the TL client links this definition while only the GOLD row carries its VA"
 
-[source.files."src/Develop/DieGildeAddOn/game/client_town.h".GOLD]
-purpose = "Canonical existing client town record declarations; no storage definition"
-
-[source.files."src/Develop/DieGildeAddOn/game/client_town.h".GOLDTL]
-purpose = "Canonical existing client town record declarations; no storage definition"
-
-[source.files."src/Develop/DieGildeAddOn/game/client_town.h".SERVER]
-purpose = "Canonical existing client town record declarations; no storage definition"
-
 [source.files."src/Develop/Units/d3/client_scene_resources.h".GOLD]
 purpose = "Inferred Gold scene resource record and worker contract; native stride 0x80, no storage definitions"
 

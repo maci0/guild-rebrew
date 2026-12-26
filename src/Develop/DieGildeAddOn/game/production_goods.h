@@ -16,7 +16,7 @@ typedef struct {
 	int amount;
 	int stock;
 	int capacity;
-	int unk_44;
+	int sell_quantity;
 	int plan_index;
 	int unk_4c;
 	int unk_50;

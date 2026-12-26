@@ -201,10 +201,6 @@ int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
 ENTITY_CANDIDATE* gm_StepEntityCandidateRing(void);
 extern char g_7f4e06[];
 extern unsigned char* g_entity_ptr;
-extern float gm_CannonShotVelocityY;
-extern float gm_CannonShotVelocityZ;
-extern float gm_CannonShotDirectionY;
-extern float gm_CannonShotDirectionZ;
 int __ftol(void);
 int gm_CanFireCannonShot(char* obj, int a1, int a2, int a3, int* out1, int* out2);
 int gm_SumQueryEntryValues(int, unsigned char);
@@ -240,25 +236,25 @@ const int ai_SlotSearchStepTable[16] = {1, 5, 7, 11, 13, 17, 19, 23, 745, 749, 7
 const int ai_SmallCellSearchSteps[16] = {1, 3, 5, 7, 11, 13, 17, 19, 237, 239, 243, 245, 249, 251, 253, 255};
 const int ai_SmallPrimeSteps[12] = {1, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 11};
 ENTITY_CANDIDATE_RING* const ai_CandidateRingPtr = &ai_CandidateRing;
-int gm_CachedCannonActorId = 0;
 GM_CANNON_SHOT gm_CannonShot = {0};
-float gm_CannonOriginX = 0;
-float gm_CannonOriginY = 0;
-float gm_CannonOriginZ = 0;
-float gm_CannonShotVelocity[3] = {0};
-float gm_CannonShotVelocityY = 0;
-float gm_CannonShotVelocityZ = 0;
-float gm_CannonSpreadAxisX = 0;
-float gm_CannonSpreadAxisY = 0;
-float gm_CannonSpreadAxisZ = 0;
-float gm_CannonShotDirection[3] = {0};
-float gm_CannonShotDirectionY = 0;
-float gm_CannonShotDirectionZ = 0;
-int gm_CannonAmmoKind = 0;
-int gm_CannonShotPower = 0;
-int gm_CannonFxIndex = 0;
-int gm_CannonShotCost = 0;
-int gm_CannonShotDamage = 0;
+#define gm_CachedCannonActorId gm_CannonShot.actor_id
+#define gm_CannonOriginX gm_CannonShot.origin[0]
+#define gm_CannonOriginY gm_CannonShot.origin[1]
+#define gm_CannonOriginZ gm_CannonShot.origin[2]
+#define gm_CannonShotVelocity gm_CannonShot.velocity
+#define gm_CannonShotVelocityY gm_CannonShot.velocity[1]
+#define gm_CannonShotVelocityZ gm_CannonShot.velocity[2]
+#define gm_CannonSpreadAxisX gm_CannonShot.spread_axis[0]
+#define gm_CannonSpreadAxisY gm_CannonShot.spread_axis[1]
+#define gm_CannonSpreadAxisZ gm_CannonShot.spread_axis[2]
+#define gm_CannonShotDirection gm_CannonShot.direction
+#define gm_CannonShotDirectionY gm_CannonShot.direction[1]
+#define gm_CannonShotDirectionZ gm_CannonShot.direction[2]
+#define gm_CannonAmmoKind gm_CannonShot.ammo_kind
+#define gm_CannonShotPower gm_CannonShot.power
+#define gm_CannonFxIndex gm_CannonShot.fx_index
+#define gm_CannonShotCost gm_CannonShot.cost
+#define gm_CannonShotDamage gm_CannonShot.damage
 unsigned int gm_EntityCandidateCount = 0;
 ENTITY_CANDIDATE ai_ActionCandidates[16];
 

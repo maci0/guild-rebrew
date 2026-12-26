@@ -22,6 +22,8 @@
 
 #pragma intrinsic(memset)
 
+int d2_ScreenshotIndex = 0;
+
 /* ADDRESS: GOLDTL 0x00591c30 */
 /* ADDRESS: GOLDDETL 0x005778e0 */
 /* ADDRESS: GOLDDE 0x00589400 */

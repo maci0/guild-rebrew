@@ -55,6 +55,8 @@ extern char gm_InWorldHud;
 extern unsigned char* lpGebaeudeINST;
 #endif
 
+void* he_TradeCartSearchList = 0;
+
 /* Unified declarations for consolidated he_*.c sections */
 int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 void* cut_FindCutsceneById(int);

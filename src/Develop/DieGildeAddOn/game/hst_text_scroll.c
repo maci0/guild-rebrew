@@ -17,7 +17,7 @@
 /* Inline assembly takes the address of a complete type only. */
 extern char hst_EventHistoryFlags[16];
 extern char gm_CityDisplayNames[];
-extern unsigned char hst_HistoryTextActive;
+unsigned char hst_HistoryTextActive = 0;
 extern char* d2_CurrentWindow;
 
 #ifdef REBREW_GOLD

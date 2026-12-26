@@ -233,7 +233,6 @@ extern unsigned short d2_MarkedDialogControlIds[];
 extern char d2_ModalMsgBoxActiveLock;
 extern void d2_OpenPlayerStats();
 extern int d2_OverlayAnimSlotId;
-extern int d2_PagedPanelParityToggle;
 extern void d2_PauseGameLoop();
 extern int d2_PendingTradeCartCostDelta;
 extern int d2_PersonPanelPortraitId;
@@ -298,7 +297,6 @@ extern void d3_DrawDragSelectionBox(void);
 extern void d3_DrawSelectionBox();
 extern float d3_LastCameraPanVelX;
 extern float d3_LastCameraPanVelY;
-extern float d3_LastCameraPos[3];
 extern float d3_MouseDragRotation[3];
 extern float d3_ProjectionMatrix[16];
 extern void d3_RenderDefaultFrame();
@@ -405,6 +403,134 @@ extern int d2_CurrentValueBar;
 extern int d2_InfoPanelTopButtonId;
 extern int d2_EventBarToggleButtonId;
 extern int d2_GroundplanCachedContextIdx;
+
+typedef struct {
+	float x;
+	float y;
+	float z;
+	float w;
+} DragVector4;
+
+int d3_CamDragSavedMouseBottom = 0;
+float d3_LastCameraPanVelY = 0.0f;
+int d3_CamDragLastMouseY = 0;
+char* sv_PrevHoveredSceneObject = 0;
+int d3_CamDragSavedMouseRight = 0;
+DragVector4 d3_CamDragLastPos = {0};
+float d3_CamLastTrackedPosX = 0.0f;
+float d3_CamLastTrackedPosY = 0.0f;
+float d3_CamLastTrackedPosZ = 0.0f;
+float d3_CamLastTrackedPosW = 0.0f;
+float d3_LastCameraPos[4] = {0};
+int d3_CamDragSavedMouseLeft = 0;
+int d3_CamDragLastMouseX = 0;
+int d3_CamOrbitAnchorY = 0;
+#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
+unsigned short d2_MarkedDialogControlIds[0x300] = {0};
+#else
+unsigned short d2_MarkedDialogControlIds[0x400] = {0};
+/* No code names these 4 bytes of .bss in GOLDTL. */
+int d2_MarkedDialogUnused1 = 0;
+#endif
+int d3_CamOrbitAnchorX = 0;
+char* d2_LastFocusedEntityObject = 0;
+int d3_CamDragSavedMouseTop = 0;
+int main_FrameLoopDepth = 0;
+int d2_DialogCloseRequested = 0;
+int main_BaseFrameLoopDepth = 0;
+int d2_CameraUiFrameLoopDepth = 0;
+char main_AdvanceDialogActive = 0;
+int gm_DebugCheatSlotIndex = 0;
+int d3_CameraPanActive = 0;
+/* No code names these 4 bytes of .bss in any client. */
+int hud_Unused1 = 0;
+int d2_SceneOverlayModalCount = 0;
+int d2_HudRightBarSurface = 0;
+#if !defined(REBREW_GOLD)
+int d2_HudBottomRightSurface = 0;
+int d2_HudTopBarSurface = 0;
+#endif
+char* d2_GroundplanMaskSurface = 0;
+char* tp_d2_GroundplanSurface = 0;
+int d3_CameraHorizontalIndex = 0;
+int d3_CameraVerticalStep = 0;
+float d3_CameraHeightFraction = 0.0f;
+float d3_CameraPitchFraction = 0.0f;
+int d2_PendingTradeCartCostDelta = 0;
+/* No code names these 4 bytes of .bss in any client. */
+int hud_Unused2 = 0;
+char* sv_ClickedObjekt = 0;
+char* d2_HoveredSceneObject = 0;
+char* d2_ActiveCameraSceneObject = 0;
+char* sv_HoveredObjekt = 0;
+char* sv_HoveredBuilding = 0;
+char* sv_HoveredCharacter = 0;
+int sv_SelectedInteriorItem = 0;
+unsigned short* sv_HoveredInteriorItem = 0;
+char* d3_FocusedEntityObject = 0;
+char* d2_VisitedBuilding = 0;
+unsigned char* d2_InteriorBuilding = 0;
+char* sv_SelectedBuilding = 0;
+int gm_VisitMessage = 0;
+int d2_BuildingUiRefreshNeeded = 0;
+int d2_SelectedEntityUiFlags = 0;
+int d2_ScratchEntityUiFlags = 0;
+int sv_HoverCategoryFlag = 0;
+int sv_HoverBuildingSubstate = 0;
+int sv_HoverCharacterSubstate = 0;
+/* No code names these 4 bytes of .bss in any client. */
+int hud_Unused3 = 0;
+int sv_SelectedPersonCount = 0;
+char sv_SelectionGuardFlag = 0;
+int d2_HudTreasuryCitySlot = 0;
+char d3_DaylightLampStage = 0;
+/* No code names these 8 bytes of .bss in any client. */
+int hud_Unused4[2] = {0};
+int main_FrameLoopArg0 = 0;
+char d2_ModalMsgBoxActiveLock = 0;
+char d2_GreenMsgBoxActiveLock = 0;
+char d2_RunMsgBoxActiveLock = 0;
+int d2_ProgressOverlayStepCounter = 0;
+int d2_GroundplanDirtyFlag = 0;
+char* d2_GroundplanCachedVisitedBldg = 0;
+char* d2_GroundplanCachedSelectedBldg = 0;
+int d2_EventBarExpanded = 0;
+char d2_PlayerBarEntityFilterMode = 0;
+int d3_DaylightPhaseIndex = 0;
+int d3_DaylightLightingFrozen = 0;
+float d3_CameraHeightStep = 0.0f;
+int d3_CameraEdgeScrollCooldown = 0;
+int d3_CameraDragLastX = 0;
+int d3_CameraDragLastY = 0;
+int d3_CameraDragActive = 0;
+float d3_CameraPanVelX = 0.0f;
+float d3_LastCameraPanVelX = 0.0f;
+float d3_CameraPanVelY = 0.0f;
+int d3_CameraPanLastTick = 0;
+int d3_CamDragRestoreCursorX = 0;
+int d3_CamDragRestoreCursorY = 0;
+int d3_CamOrbitDragActive = 0;
+int d3_CamMovedThisFrame = 0;
+float d3_CamOrbitStartHeightFrac = 0.0f;
+float d3_CamOrbitStartPitchFrac = 0.0f;
+float d3_CamOrbitStartYaw = 0.0f;
+float d3_CamOrbitBaseY = 0.0f;
+int d3_CamPanDragActive = 0;
+void* d2_PrevVisitedBuilding = 0;
+void* d2_PrevInteriorBuilding = 0;
+char* d2_LastSelectedBuilding = 0;
+void* d2_PrevSelectedBuilding = 0;
+unsigned short* d2_LastSelectedItem = 0;
+int d2_PrevSelectedPerson = 0;
+int d2_PrevSelectionGuardFlag = 0;
+int d2_PrevSelectedCount = 0;
+int sv_SceneHoverTimer = 0;
+char* sv_SelectedCharacter = 0;
+char* d2_BldgUiCachedTargetEntity = 0;
+char* d2_BldgUiCachedSelectedBldg = 0;
+int d2_MarkedDialogControlCount = 0;
+unsigned char d2_PagedPanelParityToggle = 0;
+char main_HudOverlayTriggered = 0;
 
 /* --- main_SampleFrameCounter.c --- */
 
@@ -1414,8 +1540,8 @@ void d2_UpdateProgressOverlay(int phase, int cur, int max)
 		d2_SuppressOverlay = 1;
 		d2_UpdateHudVisibility(0);
 		d2_MarkDialogFormControls(1);
-		((ClearFn) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)
-			 ->vtbl->unk_00[36])((d3_Direct3DDevice8), 0, 0, 1, 0, 1.0f, 0);
+		((ClearFn) ((void**) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)
+						->vtbl)[36])((d3_Direct3DDevice8), 0, 0, 1, 0, 1.0f, 0);
 		d2_ProgressOverlayStepCounter = 0;
 		d2_ProgressOverlayGaugeId =
 			d2_CreateValueGauge(d2_ViewportWidth / 2 - 0xcd, d2_ScreenHeight - 0x40, 0x190, 0, 0x190, 0x83, 0x42);
@@ -4971,15 +5097,6 @@ void d3_UpdateCameraAtScreenEdges(void)
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 
 /* Scene camera; inferred owner in d3_camera.h. */
-
-typedef struct {
-	float x;
-	float y;
-	float z;
-	float w;
-} DragVector4;
-
-extern DragVector4 d3_CamDragLastPos;
 
 float* __stdcall D3DXMatrixTranspose(float*, const float*);
 /* removed dup: void d3_SetObjectRotation(char*, float*); */

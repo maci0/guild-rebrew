@@ -91,7 +91,7 @@
 #define D2_CTL_V05C(i) (((D2_CONTROL_GOLD*) d2_Controls)[(i)].value_04c)
 #define D2_CTL_V060(i) (*(int*) &((D2_CONTROL_GOLD*) d2_Controls)[(i)].unk_050[0])
 #define D2_CTL_V06C(id) (((D2_CONTROL_GOLD*) d2_Controls)[(id)].value_05c)
-#define D2_CTL_V070(i) (*(int*) &((D2_CONTROL_GOLD*) (d2_Controls))[(i)].unk_060[0])
+#define D2_CTL_V070(i) (*(int*) &((D2_CONTROL_GOLD*) d2_Controls)[(i)].unk_060[0])
 #define D2_CTL_V1CC(id) (*(int*) ((char*) &((D2_CONTROL_GOLD*) d2_Controls)[(id)] + 0x1bc))
 #define D2_CTL_V1DC(i) (((D2_CONTROL_GOLD*) d2_Controls)[(i)].value_1cc)
 #define D2_CTL_V1E0(i) (((D2_CONTROL_GOLD*) d2_Controls)[(i)].value_1d0)
@@ -152,7 +152,7 @@
 #define WECHSEL_BUTTON1 (*(int*) ((char*) txt_TextEntries + 0x6418))
 #define WECHSEL_BUTTON2 (*(int*) ((char*) txt_TextEntries + 0xff58))
 #define WINDOW_INSETS 0x398
-#define WINDOW_STYLE(w) (*(short*) d2_Windows[w].unk_010)
+#define WINDOW_STYLE(w) (*(short*) ((GOLD_GUI_WINDOW*) d2_Windows)[w].unk_010)
 #define WINDOW_X (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->x)
 #define WINDOW_Y (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->y)
 #define WIRT_ENTITY_BASE ((int) g_slot_table)
@@ -11962,7 +11962,7 @@ void d2_ShowCityTradeInfoDialog(char* building)
 				io_AppendText(
 					(char*) 0x1a14,
 					*(int*) (building + 0x65) * 0x2f4 + gm_TownTable,
-					gm_SeasonTable[*(int*) (building + 0x65)].unk_00
+					gm_SeasonTable[*(int*) (building + 0x65)].population
 				);
 				windowData =
 					((char*) d2_Windows) + *(int*) (idx * D2_FORM_SIZE + (int) &TRADE_FORM_WINDOW) * D2_WINDOW_SIZE;

@@ -459,7 +459,7 @@ void d3_InitRenderVertexBuffer(void)
 	d3_SceneRenderListHeadPrev = 0;
 	d3_SceneRenderListTail = d3_SceneRenderListHeadSentinel;
 	d3_RenderVertexStride = stride;
-	((CreateVertexBufferFn) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->unk_00[23])(
+	((CreateVertexBufferFn) ((void**) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl)[23])(
 		(d3_Direct3DDevice8),
 		d3_RenderVertexBufferCapacity * stride,
 		0x248,
@@ -496,7 +496,7 @@ void d3_ReleaseVertexBufferPtr(void)
 /* ADDRESS: GOLDDETL 0x00447c10 */
 void d3_AllocRenderVertexBuffer(void)
 {
-	((D3_VB_CREATE_FN) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->unk_00[23])(
+	((D3_VB_CREATE_FN) ((void**) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl)[23])(
 		((void**) d3_Direct3DDevice8),
 		d3_RenderVertexBufferCapacity * (*(int*) &d3_RenderVertexStride),
 		0x248,

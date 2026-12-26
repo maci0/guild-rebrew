@@ -12,7 +12,7 @@ typedef struct HE_ACTION {
 	unsigned short house;
 	char unk_0a[2];
 	int owner;
-	int unk_10;
+	int target_entity_id;
 	int request_params[12];
 	char position[0x0e];
 	char due_time[0x0e];

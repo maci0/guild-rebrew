@@ -48,6 +48,34 @@ int cut_DuelHudFormId = -1;
 int cut_SceneScriptId = -1;
 char cut_ShufflePoolLimit[4] = {0x01, 0x00, 0x00, 0x00};
 int d2_ProgressBarTotalDuration = 1;
+int d2_VoteRow1Count = 0;
+int d2_VoteRow0Count = 0;
+int d2_VoteRow2Count = 0;
+unsigned short* cut_ActivePlayerEntity = 0;
+int cut_DuelTurnPhase = 0;
+int cut_DuelTurnCounter = 0;
+int cut_CurrentTick = 0;
+int cut_ClockDeadline = 0;
+int cut_ClockExpired = 0;
+int cut_SkipMode = 0;
+int* cut_ActiveCutscene = 0;
+int cut_DuelFinishedFlag = 0;
+int he_SalonSceneFlags = 0;
+int cut_SceneCutsceneDepth = 0;
+unsigned char* cut_BlackFadeOverlay = 0;
+int cut_StartTick = 0;
+unsigned char cut_DuelHitPointsDeltaB = 0;
+unsigned char cut_DuelHitPointsDeltaA = 0;
+char cut_DuelAccuracyBoostA = 0;
+char cut_DuelAccuracyBoostB = 0;
+char cut_DuelDamageReductionA = 0;
+char cut_DuelDamageReductionB = 0;
+int cut_ShufflePoolPos = 0;
+int d3_CutsceneSkyLayer = 0;
+int d3_CutsceneSkyDome = 0;
+int d3_ActiveRain = 0;
+unsigned int d2_ProgressBarStartTick = 0;
+char d2_MessageBoxActiveLock = 0;
 extern char str_empty[];
 void d2_CenterForm(int, int);
 void d2_SetFormVisibility(int, int);
@@ -3003,7 +3031,6 @@ int gm_CheckDuelKnockout(char* e)
 
 /* --- cut_InitShufflePool.c --- */
 extern int gm_ShuffledIndices[128];
-extern char cut_ShufflePoolPos[];
 
 /* Fills the shuffle table with count shuffled indices and restarts the cycle. */
 /* ADDRESS: GOLDTL 0x004dfef0 */
@@ -3014,7 +3041,7 @@ void cut_InitShufflePool(int count)
 {
 	gm_GenerateShuffledIndices(count, gm_ShuffledIndices);
 	*(int*) cut_ShufflePoolLimit = count;
-	*(int*) cut_ShufflePoolPos = 0;
+	cut_ShufflePoolPos = 0;
 }
 
 /* --- gm_NextCyclicShuffledIndex.c --- */
@@ -3027,8 +3054,8 @@ int gm_NextCyclicShuffledIndex(int a)
 {
 	int out;
 
-	out = gm_ShuffledIndices[(*(int*) cut_ShufflePoolPos) % (*(int*) cut_ShufflePoolLimit)] % a;
-	(*(int*) cut_ShufflePoolPos)++;
+	out = gm_ShuffledIndices[cut_ShufflePoolPos % (*(int*) cut_ShufflePoolLimit)] % a;
+	cut_ShufflePoolPos++;
 	return out;
 }
 

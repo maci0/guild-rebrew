@@ -261,8 +261,8 @@ IdGroup msx_LocationTrackGroups[26] = {
 };
 int msx_PauseStartTime = 1;
 char msx_OutdoorTrackLogBuf[256] = {0};
-char msx_SeasonTrackLogBuf[512] = {0};
-char gm_AmbientLogBuf = 0;
+char msx_SeasonTrackLogBuf[256] = {0};
+char gm_AmbientLogBuf[256] = {0};
 char msx_LocationTrackLogBuf[256] = {0};
 unsigned char d3snd_AmbientEnabled = 0;
 int msx_SavedTrackState = 0;
@@ -290,6 +290,8 @@ int msx_LastLocationCheckTick = 0;
 int d3snd_WorkerOrderSampleBank = 0;
 int d3snd_ObjectClickSampleBank = 0;
 int d3snd_WorkerClickNoiseBank = 0;
+/* No code names these 4 bytes of .bss in any client. */
+int d3snd_UnusedSampleBank = 0;
 int d3snd_ShopGreetingSampleBank = 0;
 int d3snd_RainLastUpdateTime;
 int d3snd_RainLastUpdateHour;
@@ -991,7 +993,7 @@ void gm_UpdateAmbientAudio(void)
 			if (metric > 0x64 || gm_AmbientLastSeason == 3) {
 				if (gm_AmbientSecondaryVoice != 0) {
 					sprintf(
-						&gm_AmbientLogBuf,
+						gm_AmbientLogBuf,
 						"hpLocustsPerm stopped, reason: numDropsModifier > 100 || s_season == GM_WINTER ! Handlevalue "
 						"is %x",
 						gm_AmbientSecondaryVoice
@@ -1002,7 +1004,7 @@ void gm_UpdateAmbientAudio(void)
 				}
 				if (gm_AmbientPrimaryVoice != 0) {
 					sprintf(
-						&gm_AmbientLogBuf,
+						gm_AmbientLogBuf,
 						"hpLocusts stopped, reason: numDropsModifier > 100 || s_season == GM_WINTER ! Handlevalue is "
 						"%x",
 						gm_AmbientPrimaryVoice
@@ -1014,7 +1016,7 @@ void gm_UpdateAmbientAudio(void)
 			}
 			else {
 				sprintf(
-					&gm_AmbientLogBuf,
+					gm_AmbientLogBuf,
 					"Adjusting Volume for hpLocusts (%x) and hpLocustsPerm (%x) !",
 					gm_AmbientPrimaryVoice,
 					gm_AmbientSecondaryVoice
@@ -1049,7 +1051,7 @@ void gm_UpdateAmbientAudio(void)
 					i = 0;
 				}
 				sprintf(
-					&gm_AmbientLogBuf,
+					gm_AmbientLogBuf,
 					"About to trigger hpLocusts ! Handlevalue before triggering is %x, loopCount is %d.",
 					gm_AmbientPrimaryVoice,
 					i
@@ -1063,7 +1065,7 @@ void gm_UpdateAmbientAudio(void)
 					0,
 					0
 				);
-				sprintf(&gm_AmbientLogBuf, "hpLocusts triggered ! Handlevalue is %x", gm_AmbientPrimaryVoice);
+				sprintf(gm_AmbientLogBuf, "hpLocusts triggered ! Handlevalue is %x", gm_AmbientPrimaryVoice);
 			}
 		join:
 			if (gm_AmbientLastSeason == 1) {
@@ -1078,7 +1080,7 @@ void gm_UpdateAmbientAudio(void)
 						0,
 						0
 					);
-					sprintf(&gm_AmbientLogBuf, "hpLocustsPerm triggered ! Handlevalue is %x", gm_AmbientSecondaryVoice);
+					sprintf(gm_AmbientLogBuf, "hpLocustsPerm triggered ! Handlevalue is %x", gm_AmbientSecondaryVoice);
 				}
 				else {
 					sb_SetVoiceVolume(
@@ -1087,7 +1089,7 @@ void gm_UpdateAmbientAudio(void)
 							1
 					);
 					sprintf(
-						&gm_AmbientLogBuf,
+						gm_AmbientLogBuf,
 						"hpLocustsPerm volume adjusted ! Handlevalue is %x",
 						gm_AmbientSecondaryVoice
 					);
@@ -1095,7 +1097,7 @@ void gm_UpdateAmbientAudio(void)
 			}
 			else if (gm_AmbientSecondaryVoice != 0) {
 				sprintf(
-					&gm_AmbientLogBuf,
+					gm_AmbientLogBuf,
 					"hpLocustsPerm stopped, reason: s_season != GM_SUMMER ! Handlevalue is %x",
 					gm_AmbientSecondaryVoice
 				);
@@ -1174,7 +1176,7 @@ void gm_UpdateAmbientAudio(void)
 		}
 		if (gm_AmbientSecondaryVoice != 0) {
 			sprintf(
-				&gm_AmbientLogBuf,
+				gm_AmbientLogBuf,
 				"hpLocustsPerm stopped, reason: !(boden && snd_AmbientActive) ! Handlevalue is %x",
 				gm_AmbientSecondaryVoice
 			);
@@ -1184,7 +1186,7 @@ void gm_UpdateAmbientAudio(void)
 		}
 		if (gm_AmbientPrimaryVoice != 0) {
 			sprintf(
-				&gm_AmbientLogBuf,
+				gm_AmbientLogBuf,
 				"hpLocusts stopped, reason: !(boden && snd_AmbientActive) ! Handlevalue is %x",
 				gm_AmbientPrimaryVoice
 			);

@@ -195,6 +195,8 @@ int d2_RouteRadioGroupId = -1;
 /* ADDRESS: GOLDDE 0x006f074c */
 int* d2_RouteMapBackup = 0;
 #endif
+/* No code names these 4 bytes of .bss in any client. */
+int d2_RoutesUnused1 = 0;
 /* ADDRESS: GOLD 0x006f0750 */
 /* ADDRESS: GOLDTL 0x00772900 */
 /* ADDRESS: GOLDDETL 0x0071bc20 */

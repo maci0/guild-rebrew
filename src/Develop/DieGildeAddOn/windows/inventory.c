@@ -82,6 +82,18 @@
 #endif
 char* gm_LookupSpecialObject(int id);
 
+OFFICE_SLOT amt_CollectedSlots[6] = {0};
+char* d2_InventoryPanelEntity = 0;
+unsigned char cm_LastCartEscortCount = 0;
+int g_6f2f68 = 0;
+int g_6f2f6c = 0;
+int g_6f2f70 = 0;
+unsigned short g_6f2f74 = 0;
+int g_6f2f78 = 0;
+int d2_TrainingRowCount = 0;
+int d2_PlayerStatsBuildingCount = 0;
+int d2_PlayerStatsActiveTab = 0;
+
 /* --- gm_PickUniqueOfferId.c --- */
 
 unsigned short gm_RandomMod(unsigned short);
@@ -12163,7 +12175,7 @@ int d2_RunGeldInfoDialog(void)
 		);
 		lines[i].e = list[i];
 		d2_Windows[lines[i].bar].font = 0x56;
-		*(short*) &d2_Windows[lines[i].bar].unk_010[0] = 0x10;
+		*(short*) &((GOLD_GUI_WINDOW*) d2_Windows)[lines[i].bar].unk_010[0] = 0x10;
 		r = gm_SearchTable67(*(int*) (lines[i].e + 0xac));
 		if (r != 0) {
 			io_AppendText(

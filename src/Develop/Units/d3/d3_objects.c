@@ -6108,8 +6108,8 @@ void d3_SetHighlightMode(unsigned char a)
 #if defined(REBREW_GOLD)
 typedef struct ResetState {
 	unsigned char padding[0xfc];
-	unsigned int field_fc;
-	unsigned int field_100;
+	unsigned int vert_count;
+	unsigned int face_count;
 } ResetState;
 
 typedef struct ResetOwner {
@@ -6129,8 +6129,8 @@ void d3_ResetSceneState(char increment)
 		++d3_CurrentTick;
 	}
 	g_633b14 = 0;
-	((ResetOwner*) g_633448)->state->field_100 = 0;
-	((ResetOwner*) g_633448)->state->field_fc = 0;
+	((ResetOwner*) g_633448)->state->face_count = 0;
+	((ResetOwner*) g_633448)->state->vert_count = 0;
 	g_fb925c = 0;
 	g_fb9220 = 0;
 }
