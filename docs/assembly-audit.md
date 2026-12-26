@@ -37,5 +37,3 @@ selected contributions but does not establish original linker behavior.
 
 Acceptance requires complete native bodies, operands, literals and the relevant
 raw-image checks.
-
-Older write-ups are in the [archive](goal-history.md#full-notebooks) under this filename.

@@ -47,5 +47,3 @@ For clients, substitute their state dir and target. Use a dedicated `REBREW_USER
 ## Decompiler connections
 
 State exports do not update Ghidra until its BinSync plugin pulls. Pseudocode is advisory (past pseudocode omitted x87 work); verify native instructions. Match binary hashes and tool versions, start read-only, preserve attested names, preview types before import, and never bulk-import partial layouts or conflicting private names.
-
-Older write-ups: [archive](goal-history.md#full-notebooks).

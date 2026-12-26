@@ -61,5 +61,3 @@ split-link, copied-CRT and replacement-import emitters are not build alternative
 ## Open gaps
 
 Log missing capabilities in upstream `docs/IDEAS-GUILD.md` (problem, capability, replay evidence); fix tooling bugs upstream with regression tests and passing suite before resuming reconstruction ([AGENTS.md](../AGENTS.md#upstream-rebrew)). Preview `data layout fill` and review target paths/ownership before applying. All five `src/crt_region/` files are historical experiments excluded from builds by CMake and documented in metadata support purposes.
-
-Older write-ups: [archive](goal-history.md#full-notebooks).

@@ -57,5 +57,3 @@ An unchanged byte result does not validate a changed native identity or provider
 
 Write corrections as new provenance entries. Do not overwrite a failed receipt or
 restore a verdict merely to recover an aggregate count.
-
-Older write-ups are in the [archive](goal-history.md#full-notebooks) under this filename.

@@ -173,9 +173,6 @@ def test_gate_builds_shipped_mode_explicitly() -> None:
 
 _HISTORICAL_PREFIXES = (
     "docs/provenance.md",
-    "docs/releases/",
-    "docs/archive/",
-    "docs/goal-history.md",
     "references/",
 )
 _BUILD_TEXT_SUFFIXES = {

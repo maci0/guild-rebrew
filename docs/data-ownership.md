@@ -50,5 +50,3 @@ assignment itself does not promote a verdict.
 The [ownership audit](data-ownership-evidence.json) retains CRT/overlap evidence.
 [Link layout](msvc6-link-layout.md) covers physical placement; [AGENTS.md](../AGENTS.md)
 owns the full storage rules.
-
-Older write-ups are in the [archive](goal-history.md#full-notebooks) under this filename.

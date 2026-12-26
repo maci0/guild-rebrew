@@ -33,12 +33,4 @@ The saved snapshot header identified 6.1c. The `link-probe.json` receipt recorde
 probes do not establish a complete client image. The [6.0 candidate](../mss-6.0/README.md)
 supplied the names but failed every hint check.
 
-The receipts were in
-`../guild-rebrew-archive/2026-11-05/scratch/goal83-miles-candidates/`, which was
-deleted on 2026-11-14: `source-pin.json` (commit and blob above), `downloads.json`
-(archive hash and size) and `area51-mss.h` (version label). The pin and hash above
-remain checkable. See [local receipts](../../docs/goal-history.md#local-receipts).
-
-Historical analysis is preserved as `references/mss-6.1c/README.md` in the
-[documentation archive](../../docs/goal-history.md#full-notebooks). Reference game
-hashes belong in the [build guide](../../docs/build.md#reference-inputs).
+Reference game hashes belong in the [build guide](../../docs/build.md#reference-inputs).

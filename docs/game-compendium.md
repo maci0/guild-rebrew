@@ -55,6 +55,3 @@ and verified server and BGF anchors.
 | [networkfix](https://github.com/maci0/europa1400-networkfix) | Separate runtime and network work |
 | [Lua tools](https://github.com/maci0/europa1400-lua) | In-process analysis |
 | [OpenMiles](https://github.com/maci0/openmiles) | Separate audio implementation |
-
-The [archived write-up](goal-history.md#full-notebooks) under this filename
-keeps older native paths, packet cases and surveys.

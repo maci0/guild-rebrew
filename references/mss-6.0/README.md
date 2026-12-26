@@ -13,6 +13,3 @@ The local copy matches that source. The receipt
 `text-accounting-20261016/all-miles-library-fingerprints.json` recorded all 51
 GoldTL import names present and zero matching import hints for this hash.
 The directory label alone does not establish the SDK version.
-
-That receipt was in `../guild-rebrew-archive/2026-11-05/`, which was deleted on
-2026-11-14. See [local receipts](../../docs/goal-history.md#local-receipts).

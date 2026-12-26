@@ -145,5 +145,3 @@ show whether a harness detects the claimed fault.
 Check the license of the exact material before copying source or harnesses.
 A dependency's license does not establish the surrounding repository's license.
 The pinned research reviews remain in the archive.
-
-Older write-ups are in the [archive](goal-history.md#full-notebooks) under this filename.

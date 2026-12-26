@@ -7,8 +7,7 @@ separate acceptance rule.
 
 ## Before reopening a probe
 
-Check the [archived experiments](goal-history.md#full-notebooks), current source,
-native body and original TU context.
+Check current source, native body, provenance, and original TU context.
 A new attempt needs a specific new fact: corrected call/field/stack evidence,
 a different original compilation context, a missing definition, or a controlled
 compiler result. Renaming locals or repeating exhausted permutations is not one.
@@ -23,5 +22,3 @@ describes an effect, not its cause.
 Use [C shapes](msvc6-c-shapes.md) for expression hypotheses and
 [register allocation](msvc6-allocator.md) for value/slot analysis. Preserve canonical
 whole-TU game flags; diagnostic overrides do not become production policy.
-
-Older write-ups are in the [archive](goal-history.md#full-notebooks) under this filename.

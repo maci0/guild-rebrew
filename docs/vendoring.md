@@ -55,5 +55,3 @@ runtime witnesses. Client configuration and pre-link checks enforce that pin.
 GoldTL links local SDK archives and supplementary objects. The
 [DirectX input guide](directx-inputs.md) records paths, hashes, extraction and
 verification limits. These inputs stay unpatched.
-
-Older write-ups are in the [archive](goal-history.md#full-notebooks) under this filename.

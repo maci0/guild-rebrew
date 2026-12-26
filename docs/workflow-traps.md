@@ -36,5 +36,3 @@ For shared-source, declaration, name or provider changes, relink every target th
 compiles the affected files and require zero new LNK2001, LNK2019 and LNK2005 errors.
 Use [measurement limits](measure-traps.md) to distinguish object, link, data, load
 and source-recovery claims.
-
-Older write-ups are in the [archive](goal-history.md#full-notebooks) under this filename.

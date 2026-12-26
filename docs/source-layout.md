@@ -249,5 +249,3 @@ moved by prefix.
 Use `rebrew source organize review` (all-target providers, native order, compiler context, storage) before edits; preserve baselines, includes, declaration order, and flags. Update metadata via Rebrew writers, verify complete objects and operand bindings, and compare preserved vs rebuilt raw images with `rebrew source organize check`.
 
 Do not split a native sequence solely because definitions live in different files; shared files may hold target-specific definitions, and identical symbol names can represent distinct functions. See [data-ownership.md](data-ownership.md) for storage/declarations; keep types in owning headers (`Units/d3/d3_object.h` for D3) and bind stable IDs via `rebrew types bind`. Use `rebrew source units --json` for path witnesses; record merge receipts in [provenance.md](provenance.md).
-
-Older write-ups: [archive](goal-history.md#full-notebooks).

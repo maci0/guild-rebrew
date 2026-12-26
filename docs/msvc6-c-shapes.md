@@ -36,13 +36,8 @@ FP rounding or observable reloads.
 - Unused declarations and definition order can affect code generation. Preserve
   the original TU context during probes.
 - A `return` inside a loop can trigger epilogue merging. Check return placement
-  before treating shared epilogues as a compiler limit. In the
-  [November 5 archive](goal-history.md#full-notebooks), read the epilogue
-  discussion of `docs/codegen-walls.md` with section 200 of
-  `docs/msvc6-c-shapes.md`.
+  before treating shared epilogues as a compiler limit.
 - Keep logging literals, argument order and even native API-format mismatches
   faithful. Correcting the game is a separate task.
 
 Check [negative results](codegen-walls.md) before reopening an exhausted probe family.
-
-Older write-ups are in the [archive](goal-history.md#full-notebooks) under this filename.

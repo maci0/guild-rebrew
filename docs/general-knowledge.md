@@ -189,5 +189,3 @@ DirectDraw clients select floor blitters at runtime: `d3_InitFloorTileCache` (Go
 Verify reference bytes, native calls, fields, and literals before sharing a body (equal names or score 100 do not prove identical layouts/providers). Gold uses DirectInput 7, GoldTL uses DirectInput 8 (`src/Develop/DieGildeAddOn/game/client_input.h` shares observed ABI prefixes; factories/versions differ). Client data can be absent from servers despite adjacent shared code; library bands can mix generators; neither adjacency nor constant VA shifts prove counterparts.
 
 Use `uv run --frozen rebrew source import-related --help` for reviewed imports; always compile and verify full operands on the destination target.
-
-Older write-ups: [archive](goal-history.md#full-notebooks).

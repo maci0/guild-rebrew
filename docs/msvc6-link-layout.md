@@ -258,5 +258,3 @@ to locate shifts.
 
 Do not insert bytes or duplicate storage to improve same-offset agreement.
 Alignment requires evidence at the exact site; a gap or short C body is insufficient.
-
-Older write-ups are in the [archive](goal-history.md#full-notebooks) under this filename.

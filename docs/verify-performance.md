@@ -45,5 +45,3 @@ confirm the process/lock state before retrying.
 
 Clear disposable compiled objects with `uv run --frozen rebrew cache clear --force`. Preserve
 verification baselines and research receipts when cleaning local state.
-
-Older write-ups are in the [archive](goal-history.md#full-notebooks) under this filename.

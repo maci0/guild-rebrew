@@ -37,5 +37,3 @@ production source.
 
 Compare all affected compiled functions after a type or context change. Keep rejected variants
 bounded and consult [negative results](codegen-walls.md) before repeating them.
-
-Older write-ups are in the [archive](goal-history.md#full-notebooks) under this filename.
