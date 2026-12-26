@@ -5107,13 +5107,14 @@ typedef int DrawResourceResult;
 int d2_DrawResource(int x, int y, int idx, int surface)
 {
 #if defined(REBREW_GOLD)
-	DrawPosition pos;
 	char* data;
 	int base;
 	int type;
+	short sy;
+	short sx;
 
-	pos.x = x;
-	pos.y = y;
+	sy = (short) y;
+	sx = (short) x;
 	data = 0;
 	if (idx <= g_6ed91c) {
 		base = -1;
@@ -5139,24 +5140,25 @@ int d2_DrawResource(int x, int y, int idx, int surface)
 			switch (type) {
 			case 1:
 			case 4:
-				d2_DrawSpriteFromSet((short) pos.x, (short) pos.y, surface, data, 0);
+				d2_DrawSpriteFromSet(sx, sy, surface, data, 0);
 				break;
 			case 17:
-				d2_NoOp(pos.x, pos.y, surface, data);
+				d2_NoOp(x, y, surface, data);
 				break;
 			case 5:
 			case 8:
 				if (base != -1) {
-					d2_DrawSpriteFromSet((short) pos.x, (short) pos.y, surface, data, base - idx);
+					((int (*)(int, int, int, void*, unsigned char))
+						 d2_DrawSpriteFromSet)(sx, sy, surface, data, base - idx);
 				}
 				else {
-					d2_DrawSpriteFromSet((short) pos.x, (short) pos.y, surface, data, 0);
+					d2_DrawSpriteFromSet(sx, sy, surface, data, 0);
 				}
 				break;
 			}
 			d2_AddDirtyRect(
-				(short) pos.x,
-				(short) pos.y,
+				sx,
+				sy,
 				((D2_54_Rec*) d2_FileObjTable)[idx].width,
 				((D2_54_Rec*) d2_FileObjTable)[idx].height
 			);
