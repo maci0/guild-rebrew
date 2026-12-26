@@ -6,12 +6,6 @@
 #include "Develop/Units/vfs/vfs.h"
 /* clang-format on */
 
-int hst_HistoryTextSize = -1;
-int hst_HistoryTextCursor = -1;
-int hst_DueEventStartOffset = -1;
-int hst_DueEventEndOffset = -1;
-int hst_DueEventReadOffset = -1;
-
 extern char hst_HistoryTextActive;
 
 typedef struct Pair {

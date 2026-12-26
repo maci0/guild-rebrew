@@ -742,10 +742,12 @@ int amt_GetDesireByName(char* name)
 /* ADDRESS: GOLDTL 0x004a43e0 */
 char* am_GetMethodName(int index)
 {
+	static char none[] = "Keine Methode";
+
 	if (index != 0 && index < 0x49) {
 		return (char*) (((int) am_Methods + 0x1) + index * 148);
 	}
-	return "Keine Methode";
+	return none;
 }
 
 #endif

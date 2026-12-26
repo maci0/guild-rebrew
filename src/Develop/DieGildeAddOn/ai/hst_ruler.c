@@ -194,10 +194,12 @@ int gm_GetBardEventEntry(int a);
 int hmt_WriteHistoricalDfn(struct hist_4ac9c0* h);
 int ai_LoadHistoricalDfn(Table* t);
 
+#pragma data_seg(".data")
 int hst_HistoricalEntryCount = -1;
 int hst_HistoricalRulerEntryCount = -1;
 HST_HISTORICAL_ENTRY* hst_HistoricalOfficeEntries = 0;
 HST_HISTORICAL_ENTRY* hst_HistoricalRulerEntries = 0;
+#pragma data_seg()
 const BARD_EVENT gm_BardEventEntries[51] = {
 	{0, 1, {0}, 1, 7776, "HANDWERKSKUNST"},
 	{0, 2, {0}, 0, 7779, "NACHTUNDNEBEL"},

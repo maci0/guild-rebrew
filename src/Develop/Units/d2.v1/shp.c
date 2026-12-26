@@ -259,13 +259,13 @@ int shp_LoadedPalettePointer;
 #if !defined(REBREW_GOLDDETL)
 unsigned int shp_KeyColorRedMask = 0xff0000;
 unsigned char shp_KeyColorBlue[3] = {255};
-int d2_RenderSurfaceWidth = 800;
+int d2_RenderSurfaceWidth = 640;
 short d2_LastDrawnShapeWidth = 0;
 short d2_LastDrawnShapeHeight = 0;
 #endif
 
-int d2_ClipRight = 640;
-int d2_ClipBottom = 480;
+int d2_ClipRight = 480;
+int d2_ClipBottom = 800;
 int shp_RenderStateReady = 0;
 int d2_ClipLeft = 0;
 int d2_ClipTop = 0;

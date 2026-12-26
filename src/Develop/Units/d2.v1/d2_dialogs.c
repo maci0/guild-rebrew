@@ -8355,7 +8355,7 @@ void d2_ShowPrivilegien(void)
 		((int*) &q)[i] = 0;
 	}
 	q.kind = 1;
-	dlg = (char*) d2_LoadForm(0, 0, "panel\privilegien");
+	dlg = (char*) d2_LoadForm(0, 0, "panel\\privilegien");
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows((int) dlg);
 	changed = 1;

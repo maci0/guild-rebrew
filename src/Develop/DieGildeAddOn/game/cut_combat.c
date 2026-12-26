@@ -6205,7 +6205,7 @@ void d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
 							0
 						);
 					}
-					mode = gm_GetSeasonPrice(*(unsigned short*) item, gm_ActiveTownIndex) * menge + mode;
+					mode += gm_GetSeasonPrice(*(unsigned short*) item, gm_ActiveTownIndex) * menge;
 					item = (char*) gm_NextEntityQueryMatch();
 				}
 			}

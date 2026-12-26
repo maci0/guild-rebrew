@@ -6555,17 +6555,17 @@ int d2_RunPaymentTargetDialog(char* entity)
 						gm_ActiveTownIndex,
 						amount
 					);
-					duration =
+					*(volatile float*) &duration =
 						amount *
 						((*(int*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].flags_1cc & 0x800)
 							 ? 6.0f
 							 : 4.0f) *
-						5.0e2f;
+						500.0f;
 					command = gm_CalcPersonWealth(gm_LocalPlayerSlot);
 					command += gm_CalcPersonWealth(*(unsigned short*) entity);
-					do {
-						command = (duration / command);
-					} while (0);
+					if (entity != 0) {
+						command = (int) (duration / command);
+					}
 					command = cm_RequestCopyEntityData(
 						*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id,
 						*(int*) (entity + 4),
@@ -11668,7 +11668,7 @@ void d2_RunWorkerTrainingDialog(unsigned char* obj)
 	else {
 		d2_SetBackgroundTexture("Training_SOLDAT", *(int*) d2_CurrentWindow);
 	}
-	*(int*) (d2_CurrentWindow + WINDOW_FADE_OFFSET) = 0;
+	*(int*) ((char*) d2_CurrentWindow + WINDOW_FADE_OFFSET) = 0;
 	start = gm_GameTicks;
 	if (gm_QueryEntities(*(int*) (obj + 0x5d), 2, 6, 0, 0x35) != 0) {
 		btnA = 1;
@@ -11709,12 +11709,12 @@ void d2_RunWorkerTrainingDialog(unsigned char* obj)
 	}
 	for (;;) {
 		d2_SetForm(dlg, 1);
-		i = gm_GameTicks - start;
+		i = *(int*) &gm_GameTicks - start;
 		alpha = (double) (unsigned int) i * 0.0013333333333333333;
 		if (!(alpha < 0.4)) {
 			alpha = 0.4;
 		}
-		*(float*) (d2_CurrentWindow + WINDOW_FADE_OFFSET) = alpha;
+		*(float*) ((char*) d2_CurrentWindow + WINDOW_FADE_OFFSET) = alpha;
 
 		if (io_RightButtonReleased != 0) {
 			if (CountDisplayCounters() == 0) {

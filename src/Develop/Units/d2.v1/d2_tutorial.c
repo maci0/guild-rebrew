@@ -16,38 +16,10 @@ void* d2_CreateTutorialChapter3(void);
 int* d2_CreateTutorialChapter4(void);
 int* d2_CreateTutorialChapter5(void);
 
-int d2_CompletedTutorialFlags[5] = {1, 1, 1, 1, 1};
-
-/* ADDRESS: GOLDTL 0x006a81f0 */
-/* ADDRESS: GOLDDETL 0x00652460 */
-/* ADDRESS: GOLD 0x006291a0 */
-/* ADDRESS: GOLDDE 0x006291a0 */
-pagefn d2_TutorialChapterInitFns[5] = {
-	(pagefn) d2_CreateTutorialChapter1,
-	(pagefn) d2_CreateTutorialChapter2,
-	(pagefn) d2_CreateTutorialChapter3,
-	(pagefn) d2_CreateTutorialChapter4,
-	(pagefn) d2_CreateTutorialChapter5,
-};
-
-char* d2_TutorialExecStateNames[13] = {
-	"FTDisabled",
-	"FTStart",
-	"FTViewing",
-	"FTReviewing",
-	"FTIdle",
-	"FTBeginScript",
-	"FTIdleScript",
-	"FTEndScript",
-	"FTRemind",
-	"FTPartialSuccsess",
-	"FTBeginSuccsess",
-	"FTSuccsess",
-	"FTEndSuccsess"
-};
-
-char* d2_TutorialAnimStateNames[5] =
-	{"FTNoBezierAnim", "FTBezierAnimOff", "FTBezierStartDelay", "FTBezierAnimating", "FTBezierEndDelay"};
+extern int d2_CompletedTutorialFlags[5];
+extern pagefn d2_TutorialChapterInitFns[5];
+extern char* d2_TutorialExecStateNames[13];
+extern char* d2_TutorialAnimStateNames[5];
 
 void d2_SetForm(int, int);
 int io_AppendText(char*, ...);
