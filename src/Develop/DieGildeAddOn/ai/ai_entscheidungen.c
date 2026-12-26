@@ -1393,8 +1393,6 @@ GM_TORTURE_MULTIPLIER* gm_LookupTortureRecord(int key)
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* SIZE 0xf8 */
-static const float flt_0_015 = 0.015f;
-
 #pragma optimize("y", off)
 /* ADDRESS: GOLDTL 0x00493f80 */
 void ai_ScheduleLevelTraining(void)
@@ -1495,9 +1493,9 @@ void ai_ScheduleLevelTraining(void)
 				AI_LEVEL_TRAINING_MSG msg;
 
 				parent_range_stat_id = gm_MapEntityStatRange(parent->occupation_code.u8);
-				parent_wealth_score = gm_CalcPersonWealth(parent->entity_index.u16) * flt_0_015;
+				parent_wealth_score = gm_CalcPersonWealth(parent->entity_index.u16) * 0.015f;
 				related_range_stat_id = gm_MapEntityStatRange(related_entity->occupation_code.u8);
-				related_wealth_score = gm_CalcPersonWealth(related_entity->entity_index.u16) * flt_0_015;
+				related_wealth_score = gm_CalcPersonWealth(related_entity->entity_index.u16) * 0.015f;
 				/* NOLINTBEGIN(bugprone-branch-clone): the native code keeps one branch per condition. */
 				if (parent_range_stat_id && !related_range_stat_id) {
 					selected_range_stat_id = parent_range_stat_id;
