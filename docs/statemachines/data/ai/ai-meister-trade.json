@@ -691,7 +691,7 @@
     {
       "from": "stall-goods",
       "to": "idle",
-      "src": "ai_UpgradeMasterBuilding:175",
+      "src": "ai_UpgradeMasterBuilding:176",
       "doc": "The building has been repaired and completed as far as the master's budget and the goods on sale permit. The master returns to other work."
     }
   ],

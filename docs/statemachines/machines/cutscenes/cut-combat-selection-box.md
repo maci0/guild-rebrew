@@ -73,7 +73,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_UpdateCombatSelectionBox` | C source | RELOC | GOLDTL `0x004d1790` | [`cut_UpdateCombatSelectionBox.c`](../../../../src/Develop/DieGildeAddOn/game/cut_UpdateCombatSelectionBox.c) |
+| `cut_UpdateCombatSelectionBox` | C source | RELOC | GOLDTL `0x004d1790` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
 
 ## Notes
 

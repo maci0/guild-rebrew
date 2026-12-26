@@ -87,8 +87,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_UpdateCombatTeamAI` | native disassembly | RELOC | GOLDTL `0x004d7fa0` | [`cut_UpdateCombatTeamAI.c`](../../../../src/Develop/DieGildeAddOn/game/cut_UpdateCombatTeamAI.c) |
-| `cut_UpdateCombatTeamOrders` | native disassembly | RELOC | GOLDTL `0x004d4430` | [`cut_UpdateCombatTeamOrders.c`](../../../../src/Develop/DieGildeAddOn/game/cut_UpdateCombatTeamOrders.c) |
+| `cut_UpdateCombatTeamAI` | native disassembly | RELOC | GOLDTL `0x004d7fa0` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
+| `cut_UpdateCombatTeamOrders` | native disassembly | RELOC | GOLDTL `0x004d4430` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
 
 ## Notes
 

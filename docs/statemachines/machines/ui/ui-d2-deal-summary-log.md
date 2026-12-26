@@ -64,11 +64,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_UpdateDealSummaryLog` | C source | RELOC | GOLDTL `0x00588000` | [`d2_UpdateDealSummaryLog.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateDealSummaryLog.c) |
+| `d2_UpdateDealSummaryLog` | C source | RELOC | GOLDTL `0x00588000` | [`d2_kanone.c`](../../../../src/Develop/Units/d2.v1/d2_kanone.c) |
 
 ## Notes
 
 - The table name d2_KanoneHitTable and the function name disagree on what is listed (hits or deals). Wording follows the table name and the text selection by a float threshold of 25.0, which fits damage. Treat the game meaning as likely, not proven.
 - Wording: entry kind 1 with value above 25.0 uses 0x4073, kind 1 otherwise 0x4072, other kinds 0x4071.
 - d2_DealSummaryDirty is set while a pending row is processed and cleared before every return.
-- Other writers of the row state: d2_OnKanoneSlotUpdate copies a received record into row record->index (d2_OnKanoneSlotUpdate:9), which makes the row pending when its state field equals that index; d2_RunKanoneUI sets all three rows to -1 when the screen opens and again after every shot (d2_RunKanoneUI:196-198,227-229), so results not yet shown are dropped when the player fires again.
+- Other writers of the row state: d2_OnKanoneSlotUpdate copies a received record into row record->index (d2_OnKanoneSlotUpdate:9), which makes the row pending when its state field equals that index; d2_RunKanoneUI sets all three rows to -1 when the screen opens and again after every shot (d2_RunKanoneUI:208-210,239-241), so results not yet shown are dropped when the player fires again.

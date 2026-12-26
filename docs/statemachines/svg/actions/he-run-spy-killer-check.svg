@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 813 410" width="813" height="410" role="img" aria-labelledby="t d" data-machine="he-run-spy-killer-check" data-key="6722bb7d97fc" data-body="0 74 813 336">
-<title id="t">Assassin spy hunt check</title><desc id="d">Helper of the assassin action state 7 (he_RunAssassinAction:224). Each call counts one attempt in f_c4 of the assassin action, up to 0x14. Within 1850 units of the spy the two skill sums are compared and a win cancels the Spionage action; farther away the assassin is redirected to the spy's current target building.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 813 410" width="813" height="410" role="img" aria-labelledby="t d" data-machine="he-run-spy-killer-check" data-key="b96ac546b790" data-body="0 74 813 336">
+<title id="t">Assassin spy hunt check</title><desc id="d">Helper of the assassin action state 7 (he_RunAssassinAction:218). Each call counts one attempt in f_c4 of the assassin action, up to 0x14. Within 1850 units of the spy the two skill sums are compared and a win cancels the Spionage action; farther away the assassin is redirected to the spy's current target building.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

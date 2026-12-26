@@ -85,7 +85,7 @@
         "count++",
         "ret = count"
       ],
-      "src": "d2_AllocHudRectSlot:6",
+      "src": "d2_AllocHudRectSlot:10",
       "doc": "The rectangle goes into slot 1 with its used flag set, and the slot number is returned. The count is also copied into sv_ActiveSceneDialogId."
     },
     {
@@ -97,7 +97,7 @@
         "count++",
         "ret = 0"
       ],
-      "src": "d2_AllocHudRectSlot:9",
+      "src": "d2_AllocHudRectSlot:13",
       "doc": "The table is full. The count still grows and is copied into sv_ActiveSceneDialogId, but no rectangle is stored."
     },
     {
@@ -108,7 +108,7 @@
         "count++",
         "ret = count"
       ],
-      "src": "d2_AllocHudRectSlot:12",
+      "src": "d2_AllocHudRectSlot:16",
       "doc": "The rectangle goes into the next numbered slot, which may still hold a live rectangle if an earlier slot was freed out of order."
     },
     {
@@ -119,7 +119,7 @@
         "count++",
         "ret = 0"
       ],
-      "src": "d2_AllocHudRectSlot:9",
+      "src": "d2_AllocHudRectSlot:13",
       "doc": "Still full; only the count grows."
     },
     {
@@ -176,7 +176,7 @@
   ],
   "notes": [
     "Slot 0 is never handed out: the first allocation returns 1.",
-    "d2_ProcessMouseInput:107 hit-tests only slots 0..31, so slots 32..0x40 accepted by the allocator are never reported as hovered or pressed.",
-    "The allocator writes the new count into sv_ActiveSceneDialogId (d2_AllocHudRectSlot:8). What that global means here is not established."
+    "d2_ProcessMouseInput:116 hit-tests only slots 0..31, so slots 32..0x40 accepted by the allocator are never reported as hovered or pressed.",
+    "The allocator writes the new count into sv_ActiveSceneDialogId (d2_AllocHudRectSlot:12). What that global means here is not established."
   ]
 }

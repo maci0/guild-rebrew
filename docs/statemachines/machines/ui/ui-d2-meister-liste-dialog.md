@@ -65,7 +65,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunMeisterListeDialog` | C source | RELOC | GOLDTL `0x005c89a0` | [`d2_RunMeisterListeDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunMeisterListeDialog.c) |
+| `d2_RunMeisterListeDialog` | C source | RELOC | GOLDTL `0x005c89a0` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Notes
 

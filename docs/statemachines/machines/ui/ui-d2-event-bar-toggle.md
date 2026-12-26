@@ -66,10 +66,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RefreshTownView` | native disassembly | RELOC | GOLDTL `0x00527f60` | [`d2_RefreshTownView.c`](../../../../src/Develop/Units/d2.v1/d2_RefreshTownView.c) |
+| `d2_RefreshTownView` | native disassembly | RELOC | GOLDTL `0x00527f60` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Notes
 
-- When selected < 0 the function returns before the event bar block (0x00528de2, d2_RefreshTownView:314), so neither the flag nor last_count changes.
+- When selected < 0 the function returns before the event bar block (0x00528de2, d2_RefreshTownView:335), so neither the flag nor last_count changes.
 - No other function reads or writes d2_EventBarExpanded or d2_EventBarLastCount.
-- d2_RefreshTownView was SIZE_MISMATCH when this was read, so the transitions were read from native GOLDTL 0x00528ddb-0x00528fb8 (count limit 3 in edi from 0x0052802f). The C at d2_RefreshTownView:314-353 has the same logic; native stores last_count only on the relayout path (0x00528f41), where the C stores it on both paths, which gives the same value because the skip path requires an unchanged count.
+- d2_RefreshTownView was SIZE_MISMATCH when this was read, so the transitions were read from native GOLDTL 0x00528ddb-0x00528fb8 (count limit 3 in edi from 0x0052802f). The C at d2_RefreshTownView:335-374 has the same logic; native stores last_count only on the relayout path (0x00528f41), where the C stores it on both paths, which gives the same value because the skip path requires an unchanged count.

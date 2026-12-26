@@ -131,7 +131,7 @@
       "to": "done",
       "guard": "found < 3 || candidates == 0",
       "doc": "Fewer than three such buildings or no fitting owner: the seats are left as they are.",
-      "src": "amt_FillOffice0x1c0x1dFromRichest:81"
+      "src": "amt_FillOffice0x1c0x1dFromRichest:89"
     },
     {
       "from": "gate",
@@ -140,14 +140,14 @@
         "gm_CalcPersonWealth"
       ],
       "doc": "Enough candidates exist. Their wealth is compared.",
-      "src": "amt_FillOffice0x1c0x1dFromRichest:115"
+      "src": "amt_FillOffice0x1c0x1dFromRichest:123"
     },
     {
       "from": "pick",
       "to": "done",
       "guard": "!richer",
       "doc": "Nobody is richer than the current holder, so nothing changes.",
-      "src": "amt_FillOffice0x1c0x1dFromRichest:123"
+      "src": "amt_FillOffice0x1c0x1dFromRichest:131"
     },
     {
       "from": "pick",
@@ -162,7 +162,7 @@
         "amt_SendOfficeCommand"
       ],
       "doc": "Same class: the candidate gets the office of his class. The messages name the old holder's office byte.",
-      "src": "amt_FillOffice0x1c0x1dFromRichest:127"
+      "src": "amt_FillOffice0x1c0x1dFromRichest:135"
     },
     {
       "from": "pick",
@@ -178,7 +178,7 @@
         "amt_NotifyOfficeAppointed"
       ],
       "doc": "Other class: the candidate gets the office of his class and the other office is emptied.",
-      "src": "amt_FillOffice0x1c0x1dFromRichest:139"
+      "src": "amt_FillOffice0x1c0x1dFromRichest:147"
     },
     {
       "from": "pick",
@@ -191,11 +191,11 @@
         "amt_NotifyOfficeAppointed"
       ],
       "doc": "Both seats were empty. The richest candidate takes the seat of his class and players are told.",
-      "src": "amt_FillOffice0x1c0x1dFromRichest:154"
+      "src": "amt_FillOffice0x1c0x1dFromRichest:162"
     }
   ],
   "notes": [
-    "The current holder is that of 0x1c when that slot is held, otherwise that of 0x1d (amt_FillOffice0x1c0x1dFromRichest:106). When the chosen id has no record the seats count as empty.",
+    "The current holder is that of 0x1c when that slot is held, otherwise that of 0x1d (amt_FillOffice0x1c0x1dFromRichest:114). When the chosen id has no record the seats count as empty.",
     "The commands are status 1 system commands and are not waited for.",
     "In the same class branch the candidate's profession chooses his office slot, while the notification texts use the old holder's +0x169 byte."
   ]

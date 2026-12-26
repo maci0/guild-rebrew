@@ -39,7 +39,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not registered | open |  | Sampling | The engine registers the callback with period argument 0x47. The same function also clears the per-entity tint flags and the active bomb table. |  | `tb_OpenFunction` | `main_InitFrameProfile:3` |
-| 1 | Sampling | frame |  | Sampling | One more frame was drawn and counts towards the frame rate. | `frames++` |  | `main_RunFrameLoop:487` |
+| 1 | Sampling | frame |  | Sampling | One more frame was drawn and counts towards the frame rate. | `frames++` |  | `main_RunFrameLoop:488` |
 | 2 | Sampling | sample |  | Sampling | The count since the last sample becomes the current frame rate. | `rate = frames`<br>`frames = 0` |  | `main_SampleFrameCounter:5` |
 | 3 | Sampling | close |  | Not registered | The callback is removed during shutdown (called from main_ShutdownGameModules). |  | `tb_CloseFunction` | `main_CloseFrameRateTimer:3` |
 
@@ -63,11 +63,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `main_InitFrameProfile` | C source | RELOC | GOLDTL `0x00525eb0` | [`main_InitFrameProfile.c`](../../../../src/Develop/DieGildeAddOn/game/main_InitFrameProfile.c) |
-| `main_CloseFrameRateTimer` | C source | RELOC | GOLDTL `0x00525ee0` | [`main_CloseFrameRateTimer.c`](../../../../src/Develop/DieGildeAddOn/game/main_CloseFrameRateTimer.c) |
-| `main_SampleFrameCounter` | C source | RELOC | GOLDTL `0x00525e90` | [`main_SampleFrameCounter.c`](../../../../src/Develop/DieGildeAddOn/game/main_SampleFrameCounter.c) |
+| `main_InitFrameProfile` | C source | RELOC | GOLDTL `0x00525eb0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `main_CloseFrameRateTimer` | C source | RELOC | GOLDTL `0x00525ee0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `main_SampleFrameCounter` | C source | RELOC | GOLDTL `0x00525e90` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 | `main_InitFrameRateTimer` | C source | RELOC | GOLD `0x00520f10` | [`main_InitFrameRateTimer.c`](../../../../src/Develop/DieGildeAddOn/game/main_InitFrameRateTimer.c) |
-| `main_RunFrameLoop` | C source | RELOC | GOLDTL `0x005373e0` | [`main_RunFrameLoop.c`](../../../../src/Develop/DieGildeAddOn/game/main_RunFrameLoop.c) |
+| `main_RunFrameLoop` | C source | RELOC | GOLDTL `0x005373e0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Notes
 

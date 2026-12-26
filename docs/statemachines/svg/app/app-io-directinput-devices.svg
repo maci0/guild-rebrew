@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 788 1250" width="788" height="1250" role="img" aria-labelledby="t d" data-machine="app-io-directinput-devices" data-key="14539b3d374a" data-body="0 74 788 1176">
-<title id="t">DirectInput device setup and acquisition</title><desc id="d">io_InitDirectInputMouse creates the DirectInput object and the mouse and keyboard devices in a fixed order. Any failing step ends the setup with return value 0. Afterwards the devices are released and taken back whenever the game window loses and regains the focus.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 788 1250" width="788" height="1250" role="img" aria-labelledby="t d" data-machine="app-io-directinput-devices" data-key="2e44224a46b3" data-body="0 74 788 1176">
+<title id="t">DirectInput device setup and acquisition</title><desc id="d">io_InitDirectInput creates the DirectInput object and the mouse and keyboard devices in a fixed order. Any failing step ends the setup with return value 0. Afterwards the devices are released and taken back whenever the game window loses and regains the focus.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

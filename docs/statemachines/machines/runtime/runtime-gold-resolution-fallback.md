@@ -92,7 +92,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `main_CreateGameWindowAndDevice` | native disassembly | RELOC | GOLD `0x00531cb0` | [`main_CreateGameWindowAndDevice.c`](../../../../src/Develop/DieGildeAddOn/game/main_CreateGameWindowAndDevice.c) |
+| `main_CreateGameWindowAndDevice` | native disassembly | RELOC | GOLD `0x00531cb0` | [`main_init.c`](../../../../src/Develop/DieGildeAddOn/main/main_init.c) |
 
 ## Sub-machines
 

@@ -41,7 +41,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | invalidate-chunks |  | Rebuild pending | Sets the bit and the previous LOD step of all 64 chunks to 0xff (TL floor+0x28f, GOLD floor+0x13f). | `lod_reset = 1` |  | `d3_InvalidateFloorChunks:7` |
-| 1 | any state | geometry-changed |  | Rebuild pending | The floor data changed, so the bit is set and the chunk LOD steps are kept. | `lod_reset = 0` |  | `d3_BuildFloorGeometry:78` |
+| 1 | any state | geometry-changed |  | Rebuild pending | The floor data changed, so the bit is set and the chunk LOD steps are kept. | `lod_reset = 0` |  | `d3_BuildFloorGeometry:84` |
 | 2 | Rebuild pending | render | `!can_draw` | Rebuild pending | GOLD: without floor textures (byte 0x633450) or without an active camera the draw returns at once and the bit stays set. |  |  | `0x004439f0` |
 | 3 | Rebuild pending | render |  | Geometry current | GOLD: the draw rebuilds every chunk's LOD geometry and clears the bit at the end of the pass. | `lod_reset = 0` | `d3_UpdateFloorChunkLods` | `0x00445f79` |
 | 4 | Geometry current | render |  | Geometry current | GOLD: the chunk rebuild is skipped. |  |  | `0x00443d2b` |
@@ -71,12 +71,12 @@ stateDiagram-v2
 | `d3_MarkFloorUniformBlocks` | C source | RELOC | GOLDTL `0x0043c1d0` | [`d3_floor.c`](../../../../src/Develop/Units/d3/d3_floor.c) |
 | `d3_InitializeFloorGrid` | C source | RELOC | GOLD `0x00441f50` | [`d3_floor.c`](../../../../src/Develop/Units/d3/d3_floor.c) |
 | `d3_InitFloorGeometryBuffers` | C source | RELOC | GOLD `0x00441ea0` | [`d3_floor.c`](../../../../src/Develop/Units/d3/d3_floor.c) |
-| `d3_InvalidateSceneRenderCache` | C source | RELOC | GOLDTL `0x00438af0` | [`d3_InvalidateSceneRenderCache.c`](../../../../src/Develop/Units/d3/d3_InvalidateSceneRenderCache.c) |
+| `d3_InvalidateSceneRenderCache` | C source | RELOC | GOLDTL `0x00438af0` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
 | `PrepareFloorWater` | C source | RELOC | GOLD `0x00440360` | [`d3_floor.c`](../../../../src/Develop/Units/d3/d3_floor.c) |
 | `d3_ReloadFloorTextureSlot` | C source | RELOC | GOLDDETL `0x00438540` | [`d3_floor.c`](../../../../src/Develop/Units/d3/d3_floor.c) |
 
 ## Notes
 
-- Setters: GOLD.d3_InvalidateFloorChunks:7, d3_InvalidateFloorChunks:7, d3_BuildFloorGeometry:78,81 (d3_BuildFloorGeometry), d3_MarkFloorUniformBlocks:27, d3_InitializeFloorGrid:70, d3_InitFloorGeometryBuffers:29, GOLD.d3_InvalidateSceneRenderCache:14, d3_InvalidateSceneRenderCache:8, PrepareFloorWater:485. d3_CreateFloor:56 and d3_LoadFloorPatch:139 mask renderFlags with 0xe1, which keeps bit 0.
-- The consumer, d3_RenderFloor, was read from GOLD native 0x004439e0 (test at 0x00443d2b, clear and byte [eax+0x1c70],0xfe at 0x00445f79). The recovered lines d3_RenderFloor:105,602 show the same.
+- Setters: GOLD.d3_InvalidateFloorChunks:7, d3_InvalidateFloorChunks:7, d3_BuildFloorGeometry:84,87 (d3_BuildFloorGeometry), d3_MarkFloorUniformBlocks:27, d3_InitializeFloorGrid:72, d3_InitFloorGeometryBuffers:25, GOLD.d3_InvalidateSceneRenderCache:14, d3_InvalidateSceneRenderCache:14, PrepareFloorWater:523. d3_CreateFloor:62 and d3_LoadFloorPatch:141 mask renderFlags with 0xe1, which keeps bit 0.
+- The consumer, d3_RenderFloor, was read from GOLD native 0x004439e0 (test at 0x00443d2b, clear and byte [eax+0x1c70],0xfe at 0x00445f79). The recovered lines d3_RenderFloor:134,635 show the same.
 - GOLDTL keeps renderFlags at floor+0x8036. A scan of every GOLDTL function for that displacement finds only setters (or 1 in d3_InvalidateSceneRenderCache 0x00438b32, d3_InvalidateFloorChunks 0x0043bf32, d3_MarkFloorUniformBlocks 0x0043c2af, d3_BuildFloorGeometry 0x0043c62c, PrepareFloorWater 0x0043ecfa, d3_InitFloorGrid 0x0043f7cc), masks that keep bit 0 (and 0xe1 in d3_LoadFloorPatch 0x0043ffe0 and d3_CreateFloor; and 0xeb or 0xe7 in the cutscene, interior and profession-selection code), and readers of bits 1 to 4 only (d3_SelectFloorChunkLod 0x0043bc3a reads bits 2 to 4, d3_UpdateFloorLighting 0x0043ef2a tests bit 1). No GOLDTL instruction tests or clears bit 0, so in the TL builds the bit is set and never consumed; the render and clean transitions hold for GOLD only. GOLDDETL shows the same set of accessing functions.

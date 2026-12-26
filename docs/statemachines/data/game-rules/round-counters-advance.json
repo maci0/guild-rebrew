@@ -22,7 +22,7 @@
       "init": 3,
       "min": 0,
       "max": 3,
-      "doc": "Argument. gm_RunRoundUpdate passes 3 (gm_RunRoundUpdate:127) and 2 (gm_RunRoundUpdate:165). Mask 1 enables the faith law step, so 3 runs it and 2 skips it."
+      "doc": "Argument. gm_RunRoundUpdate passes 3 (gm_RunRoundUpdate:120) and 2 (gm_RunRoundUpdate:158). Mask 1 enables the faith law step, so 3 runs it and 2 skips it."
     },
     {
       "name": "batch",
@@ -143,7 +143,7 @@
     }
   ],
   "notes": [
-    "The five history arrays (GoldTL 0x0099f6a0, 0x0099f6e4, 0x0099f728, 0x0099f76c, 0x0099f7b0; the C names g_91b580 and so on are placeholders) hold 17 yearly tax totals each, the newest at the end. During the year the tax functions add to the newest entry when bit 2 of their flag is set: law 9 gm_CollectCityTaxOffers (0x004fc6ea), law 0x0a gm_ApplySteuerLaw0aToSlots (0x004fc7ea), law 0x0d gm_CalcLaw0x0dTaxSlot (0x004fc92d), law 0x0c gm_CalcLaw0x0cTaxSlot (0x004fca51), law 0x0b gm_ApplyLaw0x0bTaxSlot (0x004fcb3d). d2_ShowTaxStatistics (0x004fc490) lists the first array by round, and ls_SaveCityStatsAndCrimeGrid and ls_LoadStatsAndCrimeGrid store them. Building field +0x4d sums the money taken by crimes and fights credited to that building: ransom (gm_HandleLoesegeld:100), robbery (he_RunAngriff:165), burglary (he_RunEinbruch:356), pickpocketing (he_RunTaschendieb:230) and combat loot (d2_ShowCombatEndCutscene:213,421,539).",
+    "The five history arrays (GoldTL 0x0099f6a0, 0x0099f6e4, 0x0099f728, 0x0099f76c, 0x0099f7b0; the C names g_91b580 and so on are placeholders) hold 17 yearly tax totals each, the newest at the end. During the year the tax functions add to the newest entry when bit 2 of their flag is set: law 9 gm_CollectCityTaxOffers (0x004fc6ea), law 0x0a gm_ApplySteuerLaw0aToSlots (0x004fc7ea), law 0x0d gm_CalcLaw0x0dTaxSlot (0x004fc92d), law 0x0c gm_CalcLaw0x0cTaxSlot (0x004fca51), law 0x0b gm_ApplyLaw0x0bTaxSlot (0x004fcb3d). d2_ShowTaxStatistics (0x004fc490) lists the first array by round, and ls_SaveCityStatsAndCrimeGrid and ls_LoadStatsAndCrimeGrid store them. Building field +0x4d sums the money taken by crimes and fights credited to that building: ransom (gm_HandleLoesegeld:100), robbery (he_RunAngriff:151), burglary (he_RunEinbruch:362), pickpocketing (he_RunTaschendieb:237) and combat loot (d2_ShowCombatEndCutscene:213,415,533).",
     "The building scan at gm_AdvanceRoundCounters:42-57 fills two local arrays that are never read."
   ]
 }

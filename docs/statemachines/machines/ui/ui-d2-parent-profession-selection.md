@@ -118,7 +118,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunParentProfessionSelection` | native disassembly | RELOC | GOLDTL `0x0053c560` | [`d2_RunParentProfessionSelection.c`](../../../../src/Develop/Units/d2.v1/d2_RunParentProfessionSelection.c) |
+| `d2_RunParentProfessionSelection` | native disassembly | RELOC | GOLDTL `0x0053c560` | [`main_chargen.c`](../../../../src/Develop/DieGildeAddOn/main/main_chargen.c) |
 
 ## Notes
 
@@ -126,5 +126,5 @@ stateDiagram-v2
 - Mode values per figure: Nacht und Nebel 2, Handwerkskunst 1, Kampf 3, Verhandeln 0, Rhetorik 4. There is no female Kampf figure.
 - The slot index is found by scanning slots 4 and 5 for -1 whenever the redraw flag is set (0x0053c8b0). A female figure is checked only while i is 5, a male figure whenever i is even, so with both slots filled (i = 6) a click on a free male figure replaces the father's profession (0x0053ca36-0x0053ca87). The mother's pick cannot be changed.
 - In chain-retry no slot is free, so every frame runs the dialog chain again until it succeeds or the talent dialog is cancelled.
-- Exit condition, from main_RunFrameLoop (GOLDTL 0x005373e0, RELOC; main_RunFrameLoop:66-98): when d2_DialogCloseRequested is nonzero and the handler passed in is the one on top of the handler stack, the call decrements d2_DialogCloseRequested, pops the handler and returns 0. So the call after the close request ends the loop. A death cutscene of the local player can also set d2_DialogCloseRequested to the number of nested loops (main_RunFrameLoop:38), which closes this dialog without a button.
+- Exit condition, from main_RunFrameLoop (GOLDTL 0x005373e0, RELOC; main_RunFrameLoop:62-94): when d2_DialogCloseRequested is nonzero and the handler passed in is the one on top of the handler stack, the call decrements d2_DialogCloseRequested, pops the handler and returns 0. So the call after the close request ends the loop. A death cutscene of the local player can also set d2_DialogCloseRequested to the number of nested loops (main_RunFrameLoop:34), which closes this dialog without a button.
 - This function never uses the four grandparent dummy names in the local table (slots 0 to 3).

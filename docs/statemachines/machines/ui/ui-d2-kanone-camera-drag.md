@@ -70,11 +70,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_UpdateKanoneCamera` | C source | RELOC | GOLDTL `0x005875c0` | [`d2_UpdateKanoneCamera.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateKanoneCamera.c) |
+| `d2_UpdateKanoneCamera` | C source | RELOC | GOLDTL `0x005875c0` | [`d2_kanone.c`](../../../../src/Develop/Units/d2.v1/d2_kanone.c) |
 
 ## Notes
 
 - The latch logic was read from the GOLDTL bytes at 0x0058765b to 0x0058772c and agrees with the C.
 - A latch value other than 0 or 1 falls through to key and edge steering (0x005876d6). No such value is written here.
 - After every unlocked frame the pitch is clamped to -pi/12 .. pi/4 (floats at 0x665f18 and 0x665f14, values read from the binary) and the pitch speed is zeroed when the clamp applied. Yaw is wrapped with fmod 2 pi.
-- Field +0x7c is the shot flag: d2_CheckKanoneFireInput (RELOC in all editions) sets it to 1 and stamps +0x78 with the frame tick +0x6c when a shot is released, and d3_UpdateCannonAimCamera clears both at 0x00587db4 and 0x00587db7 once +0x78 + 0x54 <= +0x6c. +0x6c is gm_GameTicks copied each frame (d2_RunKanoneUI:201), so steering and the view ramp stay frozen for 0x54 game ticks (14 ms each, about 1.2 s) after each shot.
+- Field +0x7c is the shot flag: d2_CheckKanoneFireInput (RELOC in all editions) sets it to 1 and stamps +0x78 with the frame tick +0x6c when a shot is released, and d3_UpdateCannonAimCamera clears both at 0x00587db4 and 0x00587db7 once +0x78 + 0x54 <= +0x6c. +0x6c is gm_GameTicks copied each frame (d2_RunKanoneUI:213), so steering and the view ramp stay frozen for 0x54 game ticks (14 ms each, about 1.2 s) after each shot.

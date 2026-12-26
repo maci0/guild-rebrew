@@ -59,7 +59,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_UpdateHudVisibility` | C source | RELOC | GOLDTL `0x005270c0` | [`d2_UpdateHudVisibility.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateHudVisibility.c) |
+| `d2_UpdateHudVisibility` | C source | RELOC | GOLDTL `0x005270c0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Notes
 

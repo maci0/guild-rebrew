@@ -64,7 +64,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_StepTutorialStateMachine` | native disassembly | RELOC | GOLDTL `0x0057e0a0` | [`d2_StepTutorialStateMachine.c`](../../../../src/Develop/Units/d2.v1/d2_StepTutorialStateMachine.c) |
+| `d2_StepTutorialStateMachine` | native disassembly | RELOC | GOLDTL `0x0057e0a0` | [`d2_tutorial_sm.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial_sm.c) |
 
 ## Notes
 

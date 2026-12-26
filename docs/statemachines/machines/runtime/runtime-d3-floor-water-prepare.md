@@ -79,7 +79,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `prepare` | PrepareFloorWater(floor) | The terrain code rebuilds a tile, called from the function in d3_BuildFloorGeometry:45. |
+| `prepare` | PrepareFloorWater(floor) | The terrain code rebuilds a tile, called from the function in d3_BuildFloorGeometry:51. |
 
 ## Variables
 

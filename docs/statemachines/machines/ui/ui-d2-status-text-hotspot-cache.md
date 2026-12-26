@@ -66,10 +66,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `RegisterStatusText` | C source | RELOC | GOLDTL `0x005338d0` | [`RegisterStatusText.c`](../../../../src/Develop/DieGildeAddOn/game/RegisterStatusText.c) |
-| `d2_ClearStatusTextSlots` | C source | RELOC | GOLDTL `0x005338a0` | [`d2_ClearStatusTextSlots.c`](../../../../src/Develop/Units/d2.v1/d2_ClearStatusTextSlots.c) |
-| `d3_ClearSceneObjectCache` | C source | RELOC | GOLDTL `0x00533880` | [`d3_ClearSceneObjectCache.c`](../../../../src/Develop/Units/d3/d3_ClearSceneObjectCache.c) |
-| `d2_DrawBuildingUpgradeLabels` | C source | RELOC | GOLDTL `0x00532900` | [`d2_DrawBuildingUpgradeLabels.c`](../../../../src/Develop/Units/d2.v1/d2_DrawBuildingUpgradeLabels.c) |
+| `RegisterStatusText` | C source | RELOC | GOLDTL `0x005338d0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d2_ClearStatusTextSlots` | C source | RELOC | GOLDTL `0x005338a0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d3_ClearSceneObjectCache` | C source | RELOC | GOLDTL `0x00533880` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d2_DrawBuildingUpgradeLabels` | C source | RELOC | GOLDTL `0x00532900` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Notes
 

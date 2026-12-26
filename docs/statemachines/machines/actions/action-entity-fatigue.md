@@ -73,8 +73,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunEntityFatigue` | C source | RELOC | GOLDTL `0x0056fcb0` | [`he_RunEntityFatigue.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunEntityFatigue.c) |
-| `he_InitAction0x7c` | C source | RELOC | GOLDTL `0x0056fc70` | [`he_InitAction0x7c.c`](../../../../src/Develop/DieGildeAddOn/game/he_InitAction0x7c.c) |
+| `he_RunEntityFatigue` | C source | RELOC | GOLDTL `0x0056fcb0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_InitAction0x7c` | C source | RELOC | GOLDTL `0x0056fc70` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Notes
 

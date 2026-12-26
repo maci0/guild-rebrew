@@ -142,7 +142,7 @@
         "used_id = packet_id",
         "local_next = packet_id"
       ],
-      "doc": "The command arrives at a client that is connected to a server. Also cm_ExAllocCutscene:16 (cutscene), cm_ExAllocThemaPredigt:7 (sermon topic object), cm_ExCreateGeb:33 (building).",
+      "doc": "The command arrives at a client that is connected to a server. Also cm_ExAllocCutscene:13 (cutscene), cm_ExAllocThemaPredigt:7 (sermon topic object), cm_ExCreateGeb:33 (building).",
       "src": "cm_ExAddStraftat:15"
     },
     {

@@ -147,62 +147,62 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | enter-room |  | Switch on room type | The visit loop reaches a room of this range. |  |  | `gm_RunGebaeudeVisit:122` |
-| 1 | Menu returned | enter-room |  | Switch on room type | The visit loop reaches the next room of this range. |  |  | `gm_RunGebaeudeVisit:122` |
-| 2 | Switch on room type | automatic | `room == 0x13` | 0x13 CharacterActionsHud | Room type 0x13 is character actions of the residence. |  | `d2_RunCharacterActionsHud` | `gm_RunGebaeudeVisit:123` |
-| 3 | 0x13 CharacterActionsHud | leave-room |  | Menu returned | The player leaves character actions of the residence for another room or the exit. |  |  | `gm_RunGebaeudeVisit:124` |
-| 4 | Switch on room type | automatic | `room == 0x14` | 0x14 SabotageActionsHud | Room type 0x14 is sabotage actions. |  | `d2_RunSabotageActionsHud` | `gm_RunGebaeudeVisit:126` |
-| 5 | 0x14 SabotageActionsHud | leave-room |  | Menu returned | The player leaves sabotage actions for another room or the exit. |  |  | `gm_RunGebaeudeVisit:127` |
-| 6 | Switch on room type | automatic | `room == 0x16` | 0x16 WeinschrankMenu | Room type 0x16 is the Weinschrank (wine cabinet). |  | `d2_RunWeinschrankMenu` | `gm_RunGebaeudeVisit:129` |
-| 7 | 0x16 WeinschrankMenu | leave-room |  | Menu returned | The player leaves the Weinschrank (wine cabinet) for another room or the exit. |  |  | `gm_RunGebaeudeVisit:130` |
-| 8 | Switch on room type | automatic | `room == 0x15` | 0x15 RhetoricActionsHud | Room type 0x15 is rhetoric actions. |  | `d2_RunRhetoricActionsHud` | `gm_RunGebaeudeVisit:132` |
-| 9 | 0x15 RhetoricActionsHud | leave-room |  | Menu returned | The player leaves rhetoric actions for another room or the exit. |  |  | `gm_RunGebaeudeVisit:133` |
-| 10 | Switch on room type | automatic | `room == 0x17` | 0x17 SocialActionsHud | Room type 0x17 is social actions. |  | `d2_RunSocialActionsHud` | `gm_RunGebaeudeVisit:135` |
-| 11 | 0x17 SocialActionsHud | leave-room |  | Menu returned | The player leaves social actions for another room or the exit. |  |  | `gm_RunGebaeudeVisit:136` |
-| 12 | Switch on room type | automatic | `room == 0x18` | 0x18 GeliebteHud | Room type 0x18 is the Geliebte (lover). |  | `d2_RunGeliebteHud` | `gm_RunGebaeudeVisit:138` |
-| 13 | 0x18 GeliebteHud | leave-room |  | Menu returned | The player leaves the Geliebte (lover) for another room or the exit. |  |  | `gm_RunGebaeudeVisit:139` |
-| 14 | Switch on room type | automatic | `room == 0x1f` | 0x1f WirtshausTableMenu | Room type 0x1f is a Wirtshaus (tavern) table. |  | `d2_RunWirtshausTableMenu` | `gm_RunGebaeudeVisit:141` |
-| 15 | 0x1f WirtshausTableMenu | leave-room |  | Menu returned | The player leaves a Wirtshaus (tavern) table for another room or the exit. |  |  | `gm_RunGebaeudeVisit:142` |
-| 16 | Switch on room type | automatic | `room == 0x74` | 0x74 TutorialSchmiedeHud | Room type 0x74 is the tutorial Schmiede (smithy). |  | `d2_RunTutorialSchmiedeHud` | `gm_RunGebaeudeVisit:144` |
-| 17 | 0x74 TutorialSchmiedeHud | leave-room |  | Menu returned | The player leaves the tutorial Schmiede (smithy) for another room or the exit. |  |  | `gm_RunGebaeudeVisit:145` |
-| 18 | Switch on room type | automatic | `room == 0x85` | 0x85 TischlereiInteriorHud | Room type 0x85 is the Tischlerei (joinery). |  | `d2_RunTischlereiInteriorHud` | `gm_RunGebaeudeVisit:147` |
-| 19 | 0x85 TischlereiInteriorHud | leave-room |  | Menu returned | The player leaves the Tischlerei (joinery) for another room or the exit. |  |  | `gm_RunGebaeudeVisit:148` |
-| 20 | Switch on room type | automatic | `room == 0xcf` | 0xcf MixingProductionMenu | Room type 0xcf is a mixing production room. |  | `d2_RunMixingProductionMenu` | `gm_RunGebaeudeVisit:150` |
-| 21 | 0xcf MixingProductionMenu | leave-room |  | Menu returned | The player leaves a mixing production room for another room or the exit. |  |  | `gm_RunGebaeudeVisit:151` |
-| 22 | Switch on room type | automatic | `room == 0xd6` | 0xd6 IdleBuildingInterior0xd6 | Room type 0xd6 is a room without actions (type 0xd6). |  | `d2_RunIdleBuildingInterior0xd6` | `gm_RunGebaeudeVisit:153` |
-| 23 | 0xd6 IdleBuildingInterior0xd6 | leave-room |  | Menu returned | The player leaves a room without actions (type 0xd6) for another room or the exit. |  |  | `gm_RunGebaeudeVisit:154` |
-| 24 | Switch on room type | automatic | `room == 0xdd` | 0xdd AlchemistCreatureHud | Room type 0xdd is the alchemist creature room. |  | `d2_RunAlchemistCreatureHud` | `gm_RunGebaeudeVisit:156` |
-| 25 | 0xdd AlchemistCreatureHud | leave-room |  | Menu returned | The player leaves the alchemist creature room for another room or the exit. |  |  | `gm_RunGebaeudeVisit:157` |
-| 26 | Switch on room type | automatic | `room == 0x9b` | 0x9b SteinmetzMenu | Room type 0x9b is the Steinmetz (stonemason). |  | `d2_RunSteinmetzMenu` | `gm_RunGebaeudeVisit:159` |
-| 27 | 0x9b SteinmetzMenu | leave-room |  | Menu returned | The player leaves the Steinmetz (stonemason) for another room or the exit. |  |  | `gm_RunGebaeudeVisit:160` |
-| 28 | Switch on room type | automatic | `room == 0xa5` | 0xa5 BankContactMenu | Room type 0xa5 is the bank counter. |  | `d2_RunBankContactMenu` | `gm_RunGebaeudeVisit:162` |
-| 29 | 0xa5 BankContactMenu | leave-room |  | Menu returned | The player leaves the bank counter for another room or the exit. |  |  | `gm_RunGebaeudeVisit:163` |
-| 30 | Switch on room type | automatic | `room == 0xe5 \|\| room == 0xe6` | 0xe5 / 0xe6 KircheMenu | Room type 0xe5 or 0xe6 is the Kirche (church) nave. |  | `d2_RunKircheMenu` | `gm_RunGebaeudeVisit:165` |
-| 31 | 0xe5 / 0xe6 KircheMenu | leave-room |  | Menu returned | The player leaves the Kirche (church) nave for another room or the exit. |  |  | `gm_RunGebaeudeVisit:167` |
-| 32 | Switch on room type | automatic | `room == 0xf0` | 0xf0 KircheAltarMenu | Room type 0xf0 is the church altar. |  | `d2_RunKircheAltarMenu` | `gm_RunGebaeudeVisit:169` |
-| 33 | 0xf0 KircheAltarMenu | leave-room |  | Menu returned | The player leaves the church altar for another room or the exit. |  |  | `gm_RunGebaeudeVisit:170` |
-| 34 | Switch on room type | automatic | `room == 0xb7` | 0xb7 KerkerplanHotspot | Room type 0xb7 is the Kerker (dungeon) plan. |  | `d2_RunKerkerplanHotspot` | `gm_RunGebaeudeVisit:172` |
-| 35 | 0xb7 KerkerplanHotspot | leave-room |  | Menu returned | The player leaves the Kerker (dungeon) plan for another room or the exit. |  |  | `gm_RunGebaeudeVisit:173` |
-| 36 | Switch on room type | automatic | `room == 0xba` | 0xba KerkermeisterMenu | Room type 0xba is the Kerkermeister (jailer). |  | `d2_RunKerkermeisterMenu` | `gm_RunGebaeudeVisit:175` |
-| 37 | 0xba KerkermeisterMenu | leave-room |  | Menu returned | The player leaves the Kerkermeister (jailer) for another room or the exit. |  |  | `gm_RunGebaeudeVisit:176` |
-| 38 | Switch on room type | automatic | `room == 0xbb` | 0xbb IdleBuildingInterior0xbb | Room type 0xbb is a room without actions (type 0xbb). |  | `d2_RunIdleBuildingInterior0xbb` | `gm_RunGebaeudeVisit:178` |
-| 39 | 0xbb IdleBuildingInterior0xbb | leave-room |  | Menu returned | The player leaves a room without actions (type 0xbb) for another room or the exit. |  |  | `gm_RunGebaeudeVisit:179` |
-| 40 | Switch on room type | automatic | `room == 0x54` | 0x54 RaeuberlagerMenu | Room type 0x54 is the Raeuberlager (robber camp). |  | `d2_RunRaeuberlagerMenu` | `gm_RunGebaeudeVisit:181` |
-| 41 | 0x54 RaeuberlagerMenu | leave-room |  | Menu returned | The player leaves the Raeuberlager (robber camp) for another room or the exit. |  |  | `gm_RunGebaeudeVisit:182` |
-| 42 | Switch on room type | automatic | `room == 0x4d` | 0x4d IdleBuildingInterior0x4d | Room type 0x4d is a room without actions (type 0x4d). |  | `d2_RunIdleBuildingInterior0x4d` | `gm_RunGebaeudeVisit:184` |
-| 43 | 0x4d IdleBuildingInterior0x4d | leave-room |  | Menu returned | The player leaves a room without actions (type 0x4d) for another room or the exit. |  |  | `gm_RunGebaeudeVisit:185` |
-| 44 | Switch on room type | automatic | `room == 0x5c` | 0x5c WachstubeMenu | Room type 0x5c is the Wachstube (guard room). |  | `d2_RunWachstubeMenu` | `gm_RunGebaeudeVisit:187` |
-| 45 | 0x5c WachstubeMenu | leave-room |  | Menu returned | The player leaves the Wachstube (guard room) for another room or the exit. |  |  | `gm_RunGebaeudeVisit:188` |
-| 46 | Switch on room type | automatic | `room == 0x60` | 0x60 WachstubeRegenMenu | Room type 0x60 is the guard room recovery spot. |  | `d2_RunWachstubeRegenMenu` | `gm_RunGebaeudeVisit:190` |
-| 47 | 0x60 WachstubeRegenMenu | leave-room |  | Menu returned | The player leaves the guard room recovery spot for another room or the exit. |  |  | `gm_RunGebaeudeVisit:191` |
-| 48 | Switch on room type | automatic | `room == 0x65` | 0x65 KerkerZelleMenu | Room type 0x65 is a dungeon cell. |  | `d2_RunKerkerZelleMenu` | `gm_RunGebaeudeVisit:193` |
-| 49 | 0x65 KerkerZelleMenu | leave-room |  | Menu returned | The player leaves a dungeon cell for another room or the exit. |  |  | `gm_RunGebaeudeVisit:194` |
-| 50 | Switch on room type | automatic | `room == 0xf2` | 0xf2 BeichtstuhlMenu | Room type 0xf2 is the Beichtstuhl (confessional). |  | `d2_RunBeichtstuhlMenu` | `gm_RunGebaeudeVisit:196` |
-| 51 | 0xf2 BeichtstuhlMenu | leave-room |  | Menu returned | The player leaves the Beichtstuhl (confessional) for another room or the exit. |  |  | `gm_RunGebaeudeVisit:197` |
-| 52 | Switch on room type | automatic | `room == 0xf7` | 0xf7 SchreibstubeMenu | Room type 0xf7 is the Schreibstube (scriptorium). |  | `d2_RunSchreibstubeMenu` | `gm_RunGebaeudeVisit:220` |
-| 53 | 0xf7 SchreibstubeMenu | leave-room |  | Menu returned | The player leaves the Schreibstube (scriptorium) for another room or the exit. |  |  | `gm_RunGebaeudeVisit:221` |
-| 54 | Switch on room type | automatic |  | Not in this range | No case of this range matches the room type. |  |  | `gm_RunGebaeudeVisit:250` |
-| 55 | Not in this range | automatic |  | Menu returned | The room is handled by the sibling machine or by the default interior. |  |  | `gm_RunGebaeudeVisit:250` |
+| 0 | Idle | enter-room |  | Switch on room type | The visit loop reaches a room of this range. |  |  | `gm_RunGebaeudeVisit:123` |
+| 1 | Menu returned | enter-room |  | Switch on room type | The visit loop reaches the next room of this range. |  |  | `gm_RunGebaeudeVisit:123` |
+| 2 | Switch on room type | automatic | `room == 0x13` | 0x13 CharacterActionsHud | Room type 0x13 is character actions of the residence. |  | `d2_RunCharacterActionsHud` | `gm_RunGebaeudeVisit:124` |
+| 3 | 0x13 CharacterActionsHud | leave-room |  | Menu returned | The player leaves character actions of the residence for another room or the exit. |  |  | `gm_RunGebaeudeVisit:125` |
+| 4 | Switch on room type | automatic | `room == 0x14` | 0x14 SabotageActionsHud | Room type 0x14 is sabotage actions. |  | `d2_RunSabotageActionsHud` | `gm_RunGebaeudeVisit:127` |
+| 5 | 0x14 SabotageActionsHud | leave-room |  | Menu returned | The player leaves sabotage actions for another room or the exit. |  |  | `gm_RunGebaeudeVisit:128` |
+| 6 | Switch on room type | automatic | `room == 0x16` | 0x16 WeinschrankMenu | Room type 0x16 is the Weinschrank (wine cabinet). |  | `d2_RunWeinschrankMenu` | `gm_RunGebaeudeVisit:130` |
+| 7 | 0x16 WeinschrankMenu | leave-room |  | Menu returned | The player leaves the Weinschrank (wine cabinet) for another room or the exit. |  |  | `gm_RunGebaeudeVisit:131` |
+| 8 | Switch on room type | automatic | `room == 0x15` | 0x15 RhetoricActionsHud | Room type 0x15 is rhetoric actions. |  | `d2_RunRhetoricActionsHud` | `gm_RunGebaeudeVisit:133` |
+| 9 | 0x15 RhetoricActionsHud | leave-room |  | Menu returned | The player leaves rhetoric actions for another room or the exit. |  |  | `gm_RunGebaeudeVisit:134` |
+| 10 | Switch on room type | automatic | `room == 0x17` | 0x17 SocialActionsHud | Room type 0x17 is social actions. |  | `d2_RunSocialActionsHud` | `gm_RunGebaeudeVisit:136` |
+| 11 | 0x17 SocialActionsHud | leave-room |  | Menu returned | The player leaves social actions for another room or the exit. |  |  | `gm_RunGebaeudeVisit:137` |
+| 12 | Switch on room type | automatic | `room == 0x18` | 0x18 GeliebteHud | Room type 0x18 is the Geliebte (lover). |  | `d2_RunGeliebteHud` | `gm_RunGebaeudeVisit:139` |
+| 13 | 0x18 GeliebteHud | leave-room |  | Menu returned | The player leaves the Geliebte (lover) for another room or the exit. |  |  | `gm_RunGebaeudeVisit:140` |
+| 14 | Switch on room type | automatic | `room == 0x1f` | 0x1f WirtshausTableMenu | Room type 0x1f is a Wirtshaus (tavern) table. |  | `d2_RunWirtshausTableMenu` | `gm_RunGebaeudeVisit:142` |
+| 15 | 0x1f WirtshausTableMenu | leave-room |  | Menu returned | The player leaves a Wirtshaus (tavern) table for another room or the exit. |  |  | `gm_RunGebaeudeVisit:143` |
+| 16 | Switch on room type | automatic | `room == 0x74` | 0x74 TutorialSchmiedeHud | Room type 0x74 is the tutorial Schmiede (smithy). |  | `d2_RunTutorialSchmiedeHud` | `gm_RunGebaeudeVisit:145` |
+| 17 | 0x74 TutorialSchmiedeHud | leave-room |  | Menu returned | The player leaves the tutorial Schmiede (smithy) for another room or the exit. |  |  | `gm_RunGebaeudeVisit:146` |
+| 18 | Switch on room type | automatic | `room == 0x85` | 0x85 TischlereiInteriorHud | Room type 0x85 is the Tischlerei (joinery). |  | `d2_RunTischlereiInteriorHud` | `gm_RunGebaeudeVisit:148` |
+| 19 | 0x85 TischlereiInteriorHud | leave-room |  | Menu returned | The player leaves the Tischlerei (joinery) for another room or the exit. |  |  | `gm_RunGebaeudeVisit:149` |
+| 20 | Switch on room type | automatic | `room == 0xcf` | 0xcf MixingProductionMenu | Room type 0xcf is a mixing production room. |  | `d2_RunMixingProductionMenu` | `gm_RunGebaeudeVisit:151` |
+| 21 | 0xcf MixingProductionMenu | leave-room |  | Menu returned | The player leaves a mixing production room for another room or the exit. |  |  | `gm_RunGebaeudeVisit:152` |
+| 22 | Switch on room type | automatic | `room == 0xd6` | 0xd6 IdleBuildingInterior0xd6 | Room type 0xd6 is a room without actions (type 0xd6). |  | `d2_RunIdleBuildingInterior0xd6` | `gm_RunGebaeudeVisit:154` |
+| 23 | 0xd6 IdleBuildingInterior0xd6 | leave-room |  | Menu returned | The player leaves a room without actions (type 0xd6) for another room or the exit. |  |  | `gm_RunGebaeudeVisit:155` |
+| 24 | Switch on room type | automatic | `room == 0xdd` | 0xdd AlchemistCreatureHud | Room type 0xdd is the alchemist creature room. |  | `d2_RunAlchemistCreatureHud` | `gm_RunGebaeudeVisit:157` |
+| 25 | 0xdd AlchemistCreatureHud | leave-room |  | Menu returned | The player leaves the alchemist creature room for another room or the exit. |  |  | `gm_RunGebaeudeVisit:158` |
+| 26 | Switch on room type | automatic | `room == 0x9b` | 0x9b SteinmetzMenu | Room type 0x9b is the Steinmetz (stonemason). |  | `d2_RunSteinmetzMenu` | `gm_RunGebaeudeVisit:160` |
+| 27 | 0x9b SteinmetzMenu | leave-room |  | Menu returned | The player leaves the Steinmetz (stonemason) for another room or the exit. |  |  | `gm_RunGebaeudeVisit:161` |
+| 28 | Switch on room type | automatic | `room == 0xa5` | 0xa5 BankContactMenu | Room type 0xa5 is the bank counter. |  | `d2_RunBankContactMenu` | `gm_RunGebaeudeVisit:163` |
+| 29 | 0xa5 BankContactMenu | leave-room |  | Menu returned | The player leaves the bank counter for another room or the exit. |  |  | `gm_RunGebaeudeVisit:164` |
+| 30 | Switch on room type | automatic | `room == 0xe5 \|\| room == 0xe6` | 0xe5 / 0xe6 KircheMenu | Room type 0xe5 or 0xe6 is the Kirche (church) nave. |  | `d2_RunKircheMenu` | `gm_RunGebaeudeVisit:166` |
+| 31 | 0xe5 / 0xe6 KircheMenu | leave-room |  | Menu returned | The player leaves the Kirche (church) nave for another room or the exit. |  |  | `gm_RunGebaeudeVisit:168` |
+| 32 | Switch on room type | automatic | `room == 0xf0` | 0xf0 KircheAltarMenu | Room type 0xf0 is the church altar. |  | `d2_RunKircheAltarMenu` | `gm_RunGebaeudeVisit:170` |
+| 33 | 0xf0 KircheAltarMenu | leave-room |  | Menu returned | The player leaves the church altar for another room or the exit. |  |  | `gm_RunGebaeudeVisit:171` |
+| 34 | Switch on room type | automatic | `room == 0xb7` | 0xb7 KerkerplanHotspot | Room type 0xb7 is the Kerker (dungeon) plan. |  | `d2_RunKerkerplanHotspot` | `gm_RunGebaeudeVisit:173` |
+| 35 | 0xb7 KerkerplanHotspot | leave-room |  | Menu returned | The player leaves the Kerker (dungeon) plan for another room or the exit. |  |  | `gm_RunGebaeudeVisit:174` |
+| 36 | Switch on room type | automatic | `room == 0xba` | 0xba KerkermeisterMenu | Room type 0xba is the Kerkermeister (jailer). |  | `d2_RunKerkermeisterMenu` | `gm_RunGebaeudeVisit:176` |
+| 37 | 0xba KerkermeisterMenu | leave-room |  | Menu returned | The player leaves the Kerkermeister (jailer) for another room or the exit. |  |  | `gm_RunGebaeudeVisit:177` |
+| 38 | Switch on room type | automatic | `room == 0xbb` | 0xbb IdleBuildingInterior0xbb | Room type 0xbb is a room without actions (type 0xbb). |  | `d2_RunIdleBuildingInterior0xbb` | `gm_RunGebaeudeVisit:179` |
+| 39 | 0xbb IdleBuildingInterior0xbb | leave-room |  | Menu returned | The player leaves a room without actions (type 0xbb) for another room or the exit. |  |  | `gm_RunGebaeudeVisit:180` |
+| 40 | Switch on room type | automatic | `room == 0x54` | 0x54 RaeuberlagerMenu | Room type 0x54 is the Raeuberlager (robber camp). |  | `d2_RunRaeuberlagerMenu` | `gm_RunGebaeudeVisit:182` |
+| 41 | 0x54 RaeuberlagerMenu | leave-room |  | Menu returned | The player leaves the Raeuberlager (robber camp) for another room or the exit. |  |  | `gm_RunGebaeudeVisit:183` |
+| 42 | Switch on room type | automatic | `room == 0x4d` | 0x4d IdleBuildingInterior0x4d | Room type 0x4d is a room without actions (type 0x4d). |  | `d2_RunIdleBuildingInterior0x4d` | `gm_RunGebaeudeVisit:185` |
+| 43 | 0x4d IdleBuildingInterior0x4d | leave-room |  | Menu returned | The player leaves a room without actions (type 0x4d) for another room or the exit. |  |  | `gm_RunGebaeudeVisit:186` |
+| 44 | Switch on room type | automatic | `room == 0x5c` | 0x5c WachstubeMenu | Room type 0x5c is the Wachstube (guard room). |  | `d2_RunWachstubeMenu` | `gm_RunGebaeudeVisit:188` |
+| 45 | 0x5c WachstubeMenu | leave-room |  | Menu returned | The player leaves the Wachstube (guard room) for another room or the exit. |  |  | `gm_RunGebaeudeVisit:189` |
+| 46 | Switch on room type | automatic | `room == 0x60` | 0x60 WachstubeRegenMenu | Room type 0x60 is the guard room recovery spot. |  | `d2_RunWachstubeRegenMenu` | `gm_RunGebaeudeVisit:191` |
+| 47 | 0x60 WachstubeRegenMenu | leave-room |  | Menu returned | The player leaves the guard room recovery spot for another room or the exit. |  |  | `gm_RunGebaeudeVisit:192` |
+| 48 | Switch on room type | automatic | `room == 0x65` | 0x65 KerkerZelleMenu | Room type 0x65 is a dungeon cell. |  | `d2_RunKerkerZelleMenu` | `gm_RunGebaeudeVisit:194` |
+| 49 | 0x65 KerkerZelleMenu | leave-room |  | Menu returned | The player leaves a dungeon cell for another room or the exit. |  |  | `gm_RunGebaeudeVisit:195` |
+| 50 | Switch on room type | automatic | `room == 0xf2` | 0xf2 BeichtstuhlMenu | Room type 0xf2 is the Beichtstuhl (confessional). |  | `d2_RunBeichtstuhlMenu` | `gm_RunGebaeudeVisit:197` |
+| 51 | 0xf2 BeichtstuhlMenu | leave-room |  | Menu returned | The player leaves the Beichtstuhl (confessional) for another room or the exit. |  |  | `gm_RunGebaeudeVisit:198` |
+| 52 | Switch on room type | automatic | `room == 0xf7` | 0xf7 SchreibstubeMenu | Room type 0xf7 is the Schreibstube (scriptorium). |  | `d2_RunSchreibstubeMenu` | `gm_RunGebaeudeVisit:221` |
+| 53 | 0xf7 SchreibstubeMenu | leave-room |  | Menu returned | The player leaves the Schreibstube (scriptorium) for another room or the exit. |  |  | `gm_RunGebaeudeVisit:222` |
+| 54 | Switch on room type | automatic |  | Not in this range | No case of this range matches the room type. |  |  | `gm_RunGebaeudeVisit:251` |
+| 55 | Not in this range | automatic |  | Menu returned | The room is handled by the sibling machine or by the default interior. |  |  | `gm_RunGebaeudeVisit:251` |
 
 ## Events
 

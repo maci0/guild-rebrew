@@ -34,7 +34,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Marker clear | `0` | initial | Byte +0x166 of the local player's slot is 0, so the player holds no public office. The D debug key always skips the local player's own slot (0x00535f54), so this byte does not change what D picks. |  |
-| Marker set | `15` | normal | Byte +0x166 of the local player's slot is 0x0f. The game reads this byte as the public office held (gs_StartCourtTrial:37,58 test it for offices 13 and 0x11), so the key gives the player office 0x0f; which office that is was not checked against the office names. |  |
+| Marker set | `15` | normal | Byte +0x166 of the local player's slot is 0x0f. The game reads this byte as the public office held (gs_StartCourtTrial:37,60 test it for offices 13 and 0x11), so the key gives the player office 0x0f; which office that is was not checked against the office names. |  |
 
 ## Transitions
 
@@ -66,7 +66,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_DispatchDebugHotkey` | native disassembly | RELOC | GOLDTL `0x00535ec0` | [`d2_DispatchDebugHotkey.c`](../../../../src/Develop/Units/d2.v1/d2_DispatchDebugHotkey.c) |
+| `d2_DispatchDebugHotkey` | native disassembly | RELOC | GOLDTL `0x00535ec0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Notes
 

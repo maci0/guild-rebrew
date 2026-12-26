@@ -62,8 +62,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_SetHighlightMode` | C source | RELOC | GOLDTL `0x0043ace0` | [`d3_SetHighlightMode.c`](../../../../src/Develop/Units/d3/d3_SetHighlightMode.c) |
-| `d3_ToggleObjectHighlightCallback` | C source | RELOC | GOLDTL `0x0043ac80` | [`d3_ToggleObjectHighlightCallback.c`](../../../../src/Develop/Units/d3/d3_ToggleObjectHighlightCallback.c) |
+| `d3_SetHighlightMode` | C source | RELOC | GOLDTL `0x0043ace0` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
+| `d3_ToggleObjectHighlightCallback` | C source | RELOC | GOLDTL `0x0043ac80` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
 
 ## Notes
 

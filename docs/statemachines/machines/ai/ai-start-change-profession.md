@@ -88,14 +88,14 @@ stateDiagram-v2
 | 10 | Treasury / 32 >= 5000? | automatic |  | No pending action 0x24? | This test is passed and the evaluation moves on to the next question. |  | `gm_GetSeasonTreasury` | `ai_StartChangeProfession:26` |
 | 11 | No pending action 0x24? | automatic | `action_pending` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `he_StartHandlungSearch` `he_fn_Handlung` | `ai_StartChangeProfession:31` |
 | 12 | No pending action 0x24? | automatic |  | Free profession slot? | This test is passed and the evaluation moves on to the next question. |  | `he_StartHandlungSearch` `he_fn_Handlung` | `ai_StartChangeProfession:31` |
-| 13 | Free profession slot? | automatic | `!slot_found` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_GetOppositeStatIndex` `gm_MapBuildingCatToGuildSlot` `gm_RandomMod` | `ai_StartChangeProfession:86` |
-| 14 | Free profession slot? | automatic |  | Building type known? | This test is passed and the evaluation moves on to the next question. |  | `gm_GetOppositeStatIndex` `gm_MapBuildingCatToGuildSlot` `gm_RandomMod` | `ai_StartChangeProfession:86` |
+| 13 | Free profession slot? | automatic | `!slot_found` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_GetOppositeStatIndex` `gm_MapBuildingCatToGuildSlot` `gm_RandomMod` | `ai_StartChangeProfession:87` |
+| 14 | Free profession slot? | automatic |  | Building type known? | This test is passed and the evaluation moves on to the next question. |  | `gm_GetOppositeStatIndex` `gm_MapBuildingCatToGuildSlot` `gm_RandomMod` | `ai_StartChangeProfession:87` |
 | 15 | Building type known? | automatic | `building_type == 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_GetRangeStatId` `gm_JobToBuildingType` | `ai_StartChangeProfession:62` |
 | 16 | Building type known? | automatic |  | Build site prepared? | This test is passed and the evaluation moves on to the next question. |  | `gm_GetRangeStatId` `gm_JobToBuildingType` | `ai_StartChangeProfession:62` |
-| 17 | Build site prepared? | automatic | `!site_ok` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `ai_PrepareBuildSite` | `ai_StartChangeProfession:72` |
-| 18 | Build site prepared? | automatic |  | Treasury covers the price? | This test is passed and the evaluation moves on to the next question. |  | `ai_PrepareBuildSite` | `ai_StartChangeProfession:72` |
-| 19 | Treasury covers the price? | automatic | `treasury < price` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_GetTypeProductValue` | `ai_StartChangeProfession:75` |
-| 20 | Treasury covers the price? | automatic |  | Selected (returns 0x34) | The dynasty will start a new trade by building its first workshop. a3 = {type 5, building type, 1, +0x10 stat id}, a4 = site record. | `ret = 0x34` | `gm_GetTypeProductValue` | `ai_StartChangeProfession:78` |
+| 17 | Build site prepared? | automatic | `!site_ok` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `ai_PrepareBuildSite` | `ai_StartChangeProfession:73` |
+| 18 | Build site prepared? | automatic |  | Treasury covers the price? | This test is passed and the evaluation moves on to the next question. |  | `ai_PrepareBuildSite` | `ai_StartChangeProfession:73` |
+| 19 | Treasury covers the price? | automatic | `treasury < price` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_GetTypeProductValue` | `ai_StartChangeProfession:76` |
+| 20 | Treasury covers the price? | automatic |  | Selected (returns 0x34) | The dynasty will start a new trade by building its first workshop. a3 = {type 5, building type, 1, +0x10 stat id}, a4 = site record. | `ret = 0x34` | `gm_GetTypeProductValue` | `ai_StartChangeProfession:79` |
 
 ## Events
 

@@ -42,7 +42,7 @@ stateDiagram-v2
 | 0 | Armed (+0x85 differs from the started byte) | execute | `has_callback && cur_anim && !pending_anim && frame_reached` | Latched (+0x85 equals the started byte) | The animation reached the frame the action asked for, so the game calls the action's completion callback once. | `fired = 1` |  | `ch_ExecuteAction:17` |
 | 1 | Armed (+0x85 differs from the started byte) | execute |  | Armed (+0x85 differs from the started byte) | The animation has not reached the callback frame yet, or there is nothing to call, so nothing fires. | `fired = 0` |  | `ch_ExecuteAction:13` |
 | 2 | Latched (+0x85 equals the started byte) | execute |  | Latched (+0x85 equals the started byte) | The callback already ran for this animation, so the frame check is skipped. | `fired = 0` |  | `ch_ExecuteAction:15` |
-| 3 | Latched (+0x85 equals the started byte) | attach |  | Armed (+0x85 differs from the started byte) | A new animation was attached, so the callback may fire again for it. | `fired = 0` |  | `ch_AttachAni:48` |
+| 3 | Latched (+0x85 equals the started byte) | attach |  | Armed (+0x85 differs from the started byte) | A new animation was attached, so the callback may fire again for it. | `fired = 0` |  | `ch_AttachAni:44` |
 | 4 | Armed (+0x85 differs from the started byte) | attach |  | Armed (+0x85 differs from the started byte) | A new animation replaced one whose callback never fired. The latch stays open. | `fired = 0` |  | `ch_CheckAniMorph:119` |
 
 ## Events
@@ -66,9 +66,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_ExecuteAction` | C source | EXACT | GOLDTL `0x004054b0` | [`character.c`](../../../../src/Develop/DieGildeAddOn/game/character.c) |
-| `ch_AttachAni` | C source | RELOC | GOLDTL `0x00404dc0` | [`ch_AttachAni.c`](../../../../src/Develop/DieGildeAddOn/game/ch_AttachAni.c) |
-| `ch_CheckAniMorph` | C source | RELOC | GOLDDETL `0x00403af0` | [`ch_CheckAniMorph.c`](../../../../src/Develop/DieGildeAddOn/game/ch_CheckAniMorph.c) |
+| `ch_ExecuteAction` | C source | EXACT | GOLDTL `0x004054b0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_AttachAni` | C source | RELOC | GOLDTL `0x00404dc0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_CheckAniMorph` | C source | RELOC | GOLDDETL `0x00403af0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
 
 ## Notes
 

@@ -82,7 +82,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_HandleAbbitte` | C source | RELOC | GOLDTL `0x005d8e30` | [`gm_HandleAbbitte.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleAbbitte.c) |
+| `gm_HandleAbbitte` | C source | RELOC | GOLDTL `0x005d8e30` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 
 ## Notes
 

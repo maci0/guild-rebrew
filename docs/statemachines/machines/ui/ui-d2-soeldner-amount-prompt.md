@@ -48,11 +48,11 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Stock check | The player asks to hire mercenaries from the Soeldnerbuch (d2_RunSoeldnerbuchDialog:165) or the Personalbuch (d2_ShowPersonalbuch:277). |  |  | `d2_PromptSoeldnerAmountDialog:11` |
 | 1 | Stock check | automatic | `!stock_ok` | Returned | The store holds too little: gm_CheckEntityStock shows message 0x75 with the goods id in a message box, no prompt appears and 0 is returned. | `ret = 0` | `gm_CheckEntityStock` `gm_QueryEntitySum` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `d2_PromptSoeldnerAmountDialog:11` |
-| 2 | Stock check | automatic |  | Prompt open | The stock suffices. The prompt appears; the control's maximum is the stock of the town's goods type, capped at 0x12c0 (4800), divided by 32. |  | `gm_CheckEntityStock` `d2_LoadForm` `io_AppendText` `d2_GetWindowListItem` `gm_AccumulateTyped2` `d2_SetElementValue` `d2_CenterDialogWindows` `main_RunFrameLoop` | `d2_PromptSoeldnerAmountDialog:14` |
-| 3 | Prompt open | accept |  | Prompt open | The player accepts. A message box confirms the hiring and the chosen amount is returned to the roster book. | `ret = amount`<br>`close_requested = 1` | `d2_ShowModalMessageBox` `d2_GetControlValue` | `d2_PromptSoeldnerAmountDialog:31` |
-| 4 | Prompt open | cancel |  | Prompt open | The player presses cancel or Escape. Nothing is spent and 0 is returned. | `ret = 0`<br>`close_requested = 1` |  | `d2_PromptSoeldnerAmountDialog:25` |
-| 5 | Prompt open | right-click |  | Prompt open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_PromptSoeldnerAmountDialog:35` |
-| 6 | Prompt open | automatic | `close_requested` | Returned | The frame loop sees the close request. The dialog is removed and control returns to the caller. |  | `d2_DestroyForm` | `d2_PromptSoeldnerAmountDialog:38` |
+| 2 | Stock check | automatic |  | Prompt open | The stock suffices. The prompt appears; the control's maximum is the stock of the town's goods type, capped at 0x12c0 (4800), divided by 32. |  | `gm_CheckEntityStock` `d2_LoadForm` `io_AppendText` `d2_GetWindowListItem` `gm_AccumulateTyped2` `d2_SetElementValue` `d2_CenterDialogWindows` `main_RunFrameLoop` | `d2_PromptSoeldnerAmountDialog:18` |
+| 3 | Prompt open | accept |  | Prompt open | The player accepts. A message box confirms the hiring and the chosen amount is returned to the roster book. | `ret = amount`<br>`close_requested = 1` | `d2_ShowModalMessageBox` `d2_GetControlValue` | `d2_PromptSoeldnerAmountDialog:35` |
+| 4 | Prompt open | cancel |  | Prompt open | The player presses cancel or Escape. Nothing is spent and 0 is returned. | `ret = 0`<br>`close_requested = 1` |  | `d2_PromptSoeldnerAmountDialog:29` |
+| 5 | Prompt open | right-click |  | Prompt open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_PromptSoeldnerAmountDialog:39` |
+| 6 | Prompt open | automatic | `close_requested` | Returned | The frame loop sees the close request. The dialog is removed and control returns to the caller. |  | `d2_DestroyForm` | `d2_PromptSoeldnerAmountDialog:42` |
 
 ## Events
 
@@ -76,9 +76,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_PromptSoeldnerAmountDialog` | C source | RELOC | GOLDTL `0x005b5750` | [`d2_PromptSoeldnerAmountDialog.c`](../../../../src/Develop/Units/d2.v1/d2_PromptSoeldnerAmountDialog.c) |
+| `d2_PromptSoeldnerAmountDialog` | C source | RELOC | GOLDTL `0x005b5750` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Notes
 
-- A right click after an accept in the same frame keeps the accepted value: d2_PromptSoeldnerAmountDialog:35 only sets the close flag.
-- GOLD is at 0x005aa0d0 and compares the button action with 0 instead of 2 (d2_PromptSoeldnerAmountDialog:24).
+- A right click after an accept in the same frame keeps the accepted value: d2_PromptSoeldnerAmountDialog:39 only sets the close flag.
+- GOLD is at 0x005aa0d0 and compares the button action with 0 instead of 2 (d2_PromptSoeldnerAmountDialog:28).

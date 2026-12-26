@@ -74,4 +74,4 @@ stateDiagram-v2
 
 - GOLDTL 0x00558220, GOLDDETL 0x0053e580. The control flow was read from GOLDTL native code and agrees with the C body.
 - Values below -2 and above 0 return without effect.
-- Allocated by he_AllocUnkendunk (he_RegisterEventHandlers:167), which is not covered by this machine.
+- Allocated by he_AllocUnkendunk (he_RegisterEventHandlers:235), which is not covered by this machine.

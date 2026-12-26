@@ -56,7 +56,7 @@ stateDiagram-v2
 | 1 | Opcode | automatic | `op == 0 \|\| op == 1` | Capacity check | The entry changes the number of flakes. |  |  | `d3_SetSnowEffectOptions:18` |
 | 2 | Opcode | automatic | `op == 2` | Between entries | The entry sets new wind targets that are reached after the given time (the only caller passes wind components). Three operands: +0x4c = a / 1000, +0x50 = b / 1000, the current values +0x44 and +0x48 become the start values +0x3c and +0x40, start tick +0x68 = +0x5c, end tick +0x6c = +0x5c + c. |  |  | `d3_SetSnowEffectOptions:55` |
 | 3 | Opcode | automatic | `op == 3` | Between entries | The entry raises a limit value. It never lowers it. What the limit bounds is unknown. | `limit = max(limit, value * 2500)` |  | `d3_SetSnowEffectOptions:63` |
-| 4 | Opcode | automatic |  | Between entries | Unknown opcodes are ignored. Any other opcode consumes no operand. |  |  | `d3_SetSnowEffectOptions:70` |
+| 4 | Opcode | automatic |  | Between entries | Unknown opcodes are ignored. Any other opcode consumes no operand. |  |  | `d3_SetSnowEffectOptions:71` |
 | 5 | Capacity check | automatic | `value >= cap && !alloc_ok` | Aborted | More flakes are wanted than fit and no memory is available, so the whole call gives up. |  |  | `d3_SetSnowEffectOptions:25` |
 | 6 | Capacity check | automatic | `value >= cap` | Apply count | More flakes are wanted than fit, so the list is enlarged with 100 spare places. Old flakes are copied. Slots from the active count upward get new random flakes. | `cap = value + 100` | `m_alloc` `m_FreeTracked` `rand` | `d3_SetSnowEffectOptions:23` |
 | 7 | Capacity check | automatic |  | Apply count | The requested number fits into the existing list. |  |  | `d3_SetSnowEffectOptions:47` |
@@ -94,4 +94,4 @@ stateDiagram-v2
 - Addresses: GOLD 0x00414c60, GOLDDE 0x00414c60, GOLDTL 0x00416300 and GOLDDETL 0x00414700.
 - The GoldTL and Gold bodies were used.
 - The code that steps the count and wind transitions between their start and end ticks is not covered by this machine.
-- Callers: d3_UpdateWeatherAndSkyBlend:12 (opcode 1) and d3_UpdateWeatherAndSkyBlend:37 (opcode 2 with the two wind components -c[hour] * lim * 2.0 and -d[hour] * lim * 2.0, then 1000), so +0x4c and +0x50, which the C file names size4c and size50, receive wind values; gm_UpdateWeatherAndSky:90-91 sends opcode 0 with count 0 plus opcode 3 with 0xff, and a count transition to 0.
+- Callers: d3_UpdateWeatherAndSkyBlend:12 (opcode 1) and d3_UpdateWeatherAndSkyBlend:64 (opcode 2 with the two wind components -c[hour] * lim * 2.0 and -d[hour] * lim * 2.0, then 1000), so +0x4c and +0x50, which the C file names size4c and size50, receive wind values; gm_UpdateWeatherAndSky:90-91 sends opcode 0 with count 0 plus opcode 3 with 0xff, and a count transition to 0.

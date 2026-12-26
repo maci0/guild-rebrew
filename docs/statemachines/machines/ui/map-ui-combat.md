@@ -105,14 +105,14 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_ShowCombatCommandForm` | C source | RELOC | GOLDTL `0x004cffe0` | [`d2_ShowCombatCommandForm.c`](../../../../src/Develop/Units/d2.v1/d2_ShowCombatCommandForm.c) |
-| `d2_ShowCombatEndCutscene` | native disassembly | RELOC | GOLDTL `0x004d6170` | [`d2_ShowCombatEndCutscene.c`](../../../../src/Develop/Units/d2.v1/d2_ShowCombatEndCutscene.c) |
-| `d2_ShowCombatSlotStatus` | C source | RELOC | GOLDTL `0x004cfe60` | [`d2_ShowCombatSlotStatus.c`](../../../../src/Develop/Units/d2.v1/d2_ShowCombatSlotStatus.c) |
-| `d2_UpdateCombatFrame` | C source | RELOC | GOLDTL `0x004d7d70` | [`d2_UpdateCombatFrame.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateCombatFrame.c) |
-| `d2_UpdateCombatUnitHud` | C source | RELOC | GOLDTL `0x004d0a20` | [`d2_UpdateCombatUnitHud.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateCombatUnitHud.c) |
-| `d2_UpdateDealSummaryLog` | C source | RELOC | GOLDTL `0x00588000` | [`d2_UpdateDealSummaryLog.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateDealSummaryLog.c) |
-| `d2_RunKanoneUI` | C source | RELOC | GOLDTL `0x00586c10` | [`d2_RunKanoneUI.c`](../../../../src/Develop/Units/d2.v1/d2_RunKanoneUI.c) |
-| `d2_CheckKanoneFireInput` | C source | RELOC | GOLDTL `0x00587f90` | [`d2_CheckKanoneFireInput.c`](../../../../src/Develop/Units/d2.v1/d2_CheckKanoneFireInput.c) |
+| `d2_ShowCombatCommandForm` | C source | RELOC | GOLDTL `0x004cffe0` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
+| `d2_ShowCombatEndCutscene` | native disassembly | RELOC | GOLDTL `0x004d6170` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
+| `d2_ShowCombatSlotStatus` | C source | RELOC | GOLDTL `0x004cfe60` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
+| `d2_UpdateCombatFrame` | C source | RELOC | GOLDTL `0x004d7d70` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
+| `d2_UpdateCombatUnitHud` | C source | RELOC | GOLDTL `0x004d0a20` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
+| `d2_UpdateDealSummaryLog` | C source | RELOC | GOLDTL `0x00588000` | [`d2_kanone.c`](../../../../src/Develop/Units/d2.v1/d2_kanone.c) |
+| `d2_RunKanoneUI` | C source | RELOC | GOLDTL `0x00586c10` | [`d2_kanone.c`](../../../../src/Develop/Units/d2.v1/d2_kanone.c) |
+| `d2_CheckKanoneFireInput` | C source | RELOC | GOLDTL `0x00587f90` | [`d2_kanone.c`](../../../../src/Develop/Units/d2.v1/d2_kanone.c) |
 
 ## Sub-machines
 

@@ -49,8 +49,8 @@ stateDiagram-v2
 | 1 | No object | spawn |  | Node created | The scene node exists and hangs under its parent when one was given. |  | `d3_SpawnObject` `d3_AttachSceneNode` | `d3_CreateSceneModelObject:14` |
 | 2 | Node created | step | `model_cached` | Mesh assigned | The model file is already in memory from an earlier object, so only the mesh is attached. |  | `d3_AttachCachedModelParts` | `d3_CreateSceneModelObject:19` |
 | 3 | Node created | step |  | Mesh assigned | First object of this model: the model file is loaded from disk before the mesh is attached. |  | `d3_LoadModel` `d3_AttachCachedModelParts` | `d3_CreateSceneModelObject:17` |
-| 4 | Mesh assigned | step | `!mesh_ok` | No object | The model has no usable mesh (missing or broken file): the node is thrown away and the caller gets null. | `ret = 0` | `d3_DisposeObject` | `d3_CreateSceneModelObject:42` |
-| 5 | Mesh assigned | step |  | Textured and placed | The object receives its textures for all detail levels and appears at the requested place. | `ret = 1` | `d3_LoadTextureSurface` `d3_SetNodePosition` `d3_SetObjectRotation` `d3_RegisterSceneObject` | `d3_CreateSceneModelObject:38` |
+| 4 | Mesh assigned | step | `!mesh_ok` | No object | The model has no usable mesh (missing or broken file): the node is thrown away and the caller gets null. | `ret = 0` | `d3_DisposeObject` | `d3_CreateSceneModelObject:46` |
+| 5 | Mesh assigned | step |  | Textured and placed | The object receives its textures for all detail levels and appears at the requested place. | `ret = 1` | `d3_LoadTextureSurface` `d3_SetNodePosition` `d3_SetObjectRotation` `d3_RegisterSceneObject` | `d3_CreateSceneModelObject:42` |
 | 6 | Textured and placed | spawn | `alloc_ok` | Node created | A further call creates another object. |  | `d3_SpawnObject` `d3_AttachSceneNode` | `d3_CreateSceneModelObject:14` |
 
 ## Events

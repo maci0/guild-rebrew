@@ -76,8 +76,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunEntfuehrungHostage` | native disassembly | RELOC | GOLDTL `0x00569760` | [`he_RunEntfuehrungHostage.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunEntfuehrungHostage.c) |
-| `he_InitAction0x3d` | C source | RELOC | GOLDTL `0x00569700` | [`he_InitAction0x3d.c`](../../../../src/Develop/DieGildeAddOn/game/he_InitAction0x3d.c) |
+| `he_RunEntfuehrungHostage` | native disassembly | RELOC | GOLDTL `0x00569760` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_InitAction0x3d` | C source | RELOC | GOLDTL `0x00569700` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Notes
 

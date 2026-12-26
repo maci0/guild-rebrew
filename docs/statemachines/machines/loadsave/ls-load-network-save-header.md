@@ -79,7 +79,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ls_LoadNetworkSaveHeader` | C source | RELOC | GOLDTL `0x00539600` | [`ls_LoadNetworkSaveHeader.c`](../../../../src/Develop/DieGildeAddOn/loadsave/ls_LoadNetworkSaveHeader.c) |
+| `ls_LoadNetworkSaveHeader` | C source | RELOC | GOLDTL `0x00539600` | [`main_init.c`](../../../../src/Develop/DieGildeAddOn/main/main_init.c) |
 
 ## Notes
 

@@ -83,8 +83,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunFireEvent` | native disassembly | RELOC | GOLDTL `0x0056caf0` | [`he_RunFireEvent.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunFireEvent.c) |
-| `he_StartFireEvent` | C source | RELOC | GOLDTL `0x0056c8f0` | [`he_StartFireEvent.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartFireEvent.c) |
+| `he_RunFireEvent` | native disassembly | RELOC | GOLDTL `0x0056caf0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_StartFireEvent` | C source | RELOC | GOLDTL `0x0056c8f0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Notes
 

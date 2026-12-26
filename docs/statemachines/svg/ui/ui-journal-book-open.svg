@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 831 720" width="831" height="720" role="img" aria-labelledby="t d" data-machine="ui-journal-book-open" data-key="8ccf77876136" data-body="0 74 831 646">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 831 720" width="831" height="720" role="img" aria-labelledby="t d" data-machine="ui-journal-book-open" data-key="1e6cac266a09" data-body="0 74 831 646">
 <title id="t">3D book open sequence</title><desc id="d">Creates the state record for a 3D book whose pages are GUI forms rendered to textures. The function finds the book scene object, optionally swaps it for a model instance, then for each page form creates a renderable form, binds its two textures to the book materials named Buch_Seite_&lt;n&gt;_oben and Buch_Seite_&lt;n&gt;_unten, and renders it. It ends by switching fog off when the W buffer is active and playing the opening sound.</desc>
 <style>
 .fa-bg{fill:#0a1130}

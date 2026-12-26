@@ -83,12 +83,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_InsertAction` | C source | RELOC | GOLDTL `0x004051d0` | [`character.c`](../../../../src/Develop/DieGildeAddOn/game/character.c) |
-| `ch_GetFreeQueueEntry` | C source | RELOC | GOLDTL `0x00405080` | [`character.c`](../../../../src/Develop/DieGildeAddOn/game/character.c) |
-| `ch_ExecuteAction` | C source | EXACT | GOLDTL `0x004054b0` | [`character.c`](../../../../src/Develop/DieGildeAddOn/game/character.c) |
-| `ch_RemoveQueueEntry` | C source | EXACT | GOLDTL `0x004050c0` | [`character.c`](../../../../src/Develop/DieGildeAddOn/game/character.c) |
-| `ch_ClearActionQueue` | C source | RELOC | GOLDTL `0x00405130` | [`character.c`](../../../../src/Develop/DieGildeAddOn/game/character.c) |
-| `ch_CancelActionQueue` | C source | RELOC | GOLDTL `0x00406120` | [`character.c`](../../../../src/Develop/DieGildeAddOn/game/character.c) |
+| `ch_InsertAction` | C source | RELOC | GOLDTL `0x004051d0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_GetFreeQueueEntry` | C source | RELOC | GOLDTL `0x00405080` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_ExecuteAction` | C source | EXACT | GOLDTL `0x004054b0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_RemoveQueueEntry` | C source | EXACT | GOLDTL `0x004050c0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_ClearActionQueue` | C source | RELOC | GOLDTL `0x00405130` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_CancelActionQueue` | C source | RELOC | GOLDTL `0x00406120` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
 
 ## Notes
 

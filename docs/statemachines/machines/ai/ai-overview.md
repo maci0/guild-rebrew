@@ -112,7 +112,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_MeisterTrade` | native disassembly | RELOC | GOLDTL `0x00489a70` | [`ai_MeisterTrade.c`](../../../../src/Develop/DieGildeAddOn/game/ai_MeisterTrade.c) |
+| `ai_MeisterTrade` | native disassembly | RELOC | GOLDTL `0x00489a70` | [`ai_meister_ops.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister_ops.c) |
 | `ai_PlayCardGameTurn` | C source | RELOC | GOLDTL `0x004a7900` | [`ai_kartenspiel.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_kartenspiel.c) |
 | `ai_UpdateEntityTurn` | C source | RELOC | GOLDTL `0x0047d810` | [`ai.c`](../../../../src/Develop/DieGildeAddOn/ai/ai.c) |
 | `ai_RollWirtshausDice` | C source | RELOC | GOLDTL `0x004929e0` | [`ai_entscheidungen.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c) |
@@ -120,8 +120,8 @@ stateDiagram-v2
 | `ai_StepEntityTurns` | C source | RELOC | GOLDTL `0x0047da10` | [`ai.c`](../../../../src/Develop/DieGildeAddOn/ai/ai.c) |
 | `ai_EvalBlackjackAction` | C source | RELOC | GOLDTL `0x00492e50` | [`ai_entscheidungen.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c) |
 | `ai_EvaluateLaw0x09` | C source | RELOC | GOLDTL `0x00490c90` | [`ai_gesetze.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_gesetze.c) |
-| `ai_EvaluateMeister` | C source | RELOC | GOLDTL `0x0047de50` | [`ai_EvaluateMeister.c`](../../../../src/Develop/DieGildeAddOn/game/ai_EvaluateMeister.c) |
-| `ai_CalcMeisterWache` | native disassembly | RELOC | GOLDTL `0x00480330` | [`ai_CalcMeisterWache.c`](../../../../src/Develop/DieGildeAddOn/game/ai_CalcMeisterWache.c) |
+| `ai_EvaluateMeister` | C source | RELOC | GOLDTL `0x0047de50` | [`ai_meister_core.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister_core.c) |
+| `ai_CalcMeisterWache` | native disassembly | RELOC | GOLDTL `0x00480330` | [`ai_meister_core.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister_core.c) |
 
 ## Sub-machines
 
@@ -130,7 +130,7 @@ stateDiagram-v2
 - [AI dice roll in the Wirtshaus dice game](ai-wirtshaus-dice.md): ai_RollWirtshausDice produces the dice of a computer player in the tavern dice game. The opening call rolls three dice from a table chosen by the player's skill 2 (five tiers) and may improve them by a bonus of 1 to 3 points. Each later call adds one die and nudges it up or down by one, depending on the sum so far and the player's skill 0.
 - [AI entity drive selection](ai-entity-drives.md): Each entity has 13 drives (desires) with a score that grows by its increment and decays by its damping every tick, limited to 0..1000. The current drive keeps the focus until another drive scores at least as high as the current one weighted by a factor that falls from 2.0 towards 0 while the focus lasts.
 - [AI entity turn scheduler](ai-entity-turn-scheduler.md): Spreads the computer players' decision turns over game time. Each game tick it converts the elapsed game minutes into a number of entity slots to visit (12.8 per minute, so all 768 slots in one hour) and continues round robin from the saved cursor. It runs between hour 6 and hour 22 only.
-- [AI Meister trade pass](ai-meister-trade.md): Trade logic of the AI Meister (workshop master) of one building. ai_MeisterTrade stages surplus goods for sale, runs a pricing pass once per odd game hour, then walks the building's trade carts: it empties each cart, loads goods to sell, lists up to three purchases and sends a kind 0x0b trade message. The Lager (warehouse) master uses ai_MeisterTradeFernEinkauf or ai_RebalanceCityStock instead, and ai_BuyStallGoods handles building upkeep purchases.
+- [AI Meister trade pass](ai-meister-trade.md): Trade logic of the AI Meister (workshop master) of one building. ai_MeisterTrade stages surplus goods for sale, runs a pricing pass once per odd game hour, then walks the building's trade carts: it empties each cart, loads goods to sell, lists up to three purchases and sends a kind 0x0b trade message. The Lager (warehouse) master uses ai_MeisterTradeFernEinkauf or ai_MeisterTradeFernEinkaufByRecipe instead, and ai_UpgradeMasterBuilding handles building upkeep purchases.
 - [AI move in the Wirtshaus dice game (ai_EvalBlackjackAction)](ai-blackjack-action.md): Chooses the next stage for an NPC opponent (entity kind 0x0a) in the Wirtshaus (tavern) dice game, where the dice sum should come close to 17. Its current stage selects the rule: before the start it opens, after a roll it rolls again while far from 17 and otherwise gambles or stands, and once standing it stays in. The give-up answer of the standing stage cannot occur in play (see notes).
 - [AI proposal for the tax rate laws 9 and 10](ai-law-rate-proposal.md): ai_EvaluateLaw0x09 and ai_EvaluateLaw0x0a let an AI office holder decide whether a tax rate should be changed. A target value is placed at 22, 44 or 66 percent of the law's allowed range depending on how developed the town's buildings are, shifted by the character's class and raised when the town treasury is short of the office salaries. A new value is proposed only when the current one is more than 3 away from the target.
 - [Meister production planning pass](ai-master-production.md): One production planning pass of an AI Meister (workshop master), run from ai_EvaluateMeister. The pass rebuilds the goods plan table, chooses a product, plans its ingredients, removes marks that cannot run, counts workers and tasks, dispatches worker actions and ends with the trade pass. Graveyards use ai_PlanMasterProduction, raw material buildings use ai_RunResourceMaster; the other workshops run one of three functions with their own machines.

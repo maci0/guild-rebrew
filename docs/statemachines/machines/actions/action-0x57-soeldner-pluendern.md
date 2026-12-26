@@ -59,7 +59,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | he_AllocSellObjekt() | Create handler of kind 0x57, run when the record made by he_ScheduleSellObjektForPersons arrives. |
+| `create` | he_AllocSellObjekt() | Create handler of kind 0x57, run when the record made by hst_HandleMercenaryPlunder arrives. |
 | `tick` | cm_RequestSellObjekt() | Run handler of kind 0x57, called by he_RunDueActions when the due time at +0x52 has passed. |
 | `cancel` | action_state = -2 | The action framework marks the record cancelled, for example because its owner no longer exists. |
 
@@ -80,11 +80,11 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `cm_RequestSellObjekt` | C source | RELOC | GOLDTL `0x00550de0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 | `he_AllocSellObjekt` | C source | RELOC | GOLDTL `0x00550da0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
-| `he_ScheduleSellObjektForPersons` | C source | RELOC | GOLDTL `0x004b1740` | [`he_ScheduleSellObjektForPersons.c`](../../../../src/Develop/DieGildeAddOn/game/he_ScheduleSellObjektForPersons.c) |
+| `hst_HandleMercenaryPlunder` | C source | RELOC | GOLDTL `0x004b1740` | [`hst_event_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_event_handlers.c) |
 
 ## Notes
 
-- The C name cm_RequestSellObjekt is misleading: it is the run handler registered for kind 87 (0x57) in he_RegisterEventHandlers:85 and removes wares through cm_SendSellObjekt with target -1 and price 0 (see cm-sell-objekt).
+- The C name cm_RequestSellObjekt is misleading: it is the run handler registered for kind 87 (0x57) in he_RegisterEventHandlers:138 and removes wares through cm_SendSellObjekt with target -1 and price 0 (see cm-sell-objekt).
 - Any action_state other than 0 and -2 makes the run handler return at once and keep the record (cm_RequestSellObjekt:18). No code path that sets such a state for kind 0x57 was found, so it is not modeled.
 - value_lost is the season price sum used only for the message text; no money is moved.
 - The building filter mixes gm_GetBuildingTypeCategory(type) == 1, the workshop group (classes 0x08, 0x0E, 0x12 smiths, 0x14 masons, 0x15 carpenters, 0x16 taverns, 0x1D, 0x1F, 0x20; gm_GetBuildingTypeCategory:1), with the prototype's own class byte == 9, the long-distance trader's warehouse (building types 0x1A..0x1C).

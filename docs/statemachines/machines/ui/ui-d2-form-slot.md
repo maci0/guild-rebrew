@@ -42,7 +42,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Free | load | `file_ok && slot_free` | In use | The file (version 2 with 0x101c byte records, or the older 0xed4 byte layout) is read, one window per record is created and counted, the slot is marked used, d2_CurrentFormIndex is set to it and the form is moved back inside the viewport when it sticks out on the right. | `used = 1`<br>`windows = file_windows`<br>`direct = 0` | `vfs_Tfopen` `vfs_ReadData` `CloseVfsStream` `d2_PositionControl` | `d2_LoadForm:244` |
+| 0 | Free | load | `file_ok && slot_free` | In use | The file (version 2 with 0x101c byte records, or the older 0xed4 byte layout) is read, one window per record is created and counted, the slot is marked used, d2_CurrentFormIndex is set to it and the form is moved back inside the viewport when it sticks out on the right. | `used = 1`<br>`windows = file_windows`<br>`direct = 0` | `vfs_Tfopen` `vfs_ReadData` `CloseVfsStream` `d2_PositionControl` | `d2_LoadForm:245` |
 | 1 | Free | load-direct | `file_ok && slot_free` | In use | The flag is set, the load opens the name as a path and clears the flag again. | `direct = 1`<br>`used = 1`<br>`windows = file_windows`<br>`direct = 0` |  | `d2_LoadFormDirect:3` |
 | 2 | Free | load | `!file_ok` | Free | The file is missing: an error text is formatted into a local buffer and -1 is returned. The direct flag stays as it was. |  |  | `d2_LoadForm:37` |
 | 3 | Free | load | `file_ok && !slot_free` | Free | All slots up to 0x2f have windows: -1 is returned after the file was already read into the record buffer. |  |  | `d2_LoadForm:57` |
@@ -74,10 +74,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_LoadForm` | native disassembly | RELOC | GOLDTL `0x00470820` | [`d2_LoadForm.c`](../../../../src/Develop/Units/d2.v1/d2_LoadForm.c) |
-| `d2_LoadFormDirect` | C source | RELOC | GOLDTL `0x00471160` | [`d2_LoadFormDirect.c`](../../../../src/Develop/Units/d2.v1/d2_LoadFormDirect.c) |
-| `d2_DestroyForm` | C source | RELOC | GOLDTL `0x00471e30` | [`d2_DestroyForm.c`](../../../../src/Develop/Units/d2.v1/d2_DestroyForm.c) |
-| `d2_DestroyForm` | C source | RELOC | GOLD `0x004758e0` | [`d2_DestroyForm.c`](../../../../src/Develop/Units/d2.v1/d2_DestroyForm.c) |
+| `d2_LoadForm` | native disassembly | RELOC | GOLDTL `0x00470820` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
+| `d2_LoadFormDirect` | C source | RELOC | GOLDTL `0x00471160` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
+| `d2_DestroyForm` | C source | RELOC | GOLDTL `0x00471e30` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
+| `d2_DestroyForm` | C source | RELOC | GOLD `0x004758e0` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
 
 ## Notes
 

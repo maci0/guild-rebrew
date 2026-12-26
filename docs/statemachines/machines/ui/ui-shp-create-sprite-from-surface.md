@@ -48,13 +48,13 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Idle | create |  | Pick grabber | A part of a picture is to be cut out as a sprite. The result starts as null. | `grabber = 0`<br>`kind = -1`<br>`shapeMode = -1`<br>`ret = 0` |  | `shp_CreateSpriteFromSurface:6` |
 | 1 | Pick grabber | automatic | `alpha && bpp == 0x18` | Stamp result | Alpha, 24 bit: shp_GrabBit24, kind 2. | `grabber = 1`<br>`kind = 2` | `shp_GrabBit24` | `shp_CreateSpriteFromSurface:9` |
-| 2 | Pick grabber | automatic | `alpha && bpp == 0x10` | Stamp result | Alpha, 16 bit: shp_EncodeSpriteBlock, kind 1. | `grabber = 2`<br>`kind = 1` | `shp_EncodeSpriteBlock` | `shp_CreateSpriteFromSurface:15` |
-| 3 | Pick grabber | automatic | `alpha && bpp == 8` | Stamp result | Alpha, 8 bit: d2_GrabBit8, kind 0. | `grabber = 3`<br>`kind = 0` | `d2_GrabBit8` | `shp_CreateSpriteFromSurface:27` |
-| 4 | Pick grabber | automatic | `!alpha && bpp == 0x18` | Stamp result | No alpha, 24 bit: shp_GrabBit24NoRS, kind 2. | `grabber = 4`<br>`kind = 2` | `shp_GrabBit24NoRS` | `shp_CreateSpriteFromSurface:39` |
-| 5 | Pick grabber | automatic | `!alpha && bpp == 0x10` | Stamp result | No alpha, 16 bit: shp_GrabBit16, kind 1. | `grabber = 5`<br>`kind = 1` | `shp_GrabBit16` | `shp_CreateSpriteFromSurface:45` |
-| 6 | Pick grabber | automatic |  | Idle | Unsupported depth (15 and 32 always, 8 without alpha): returns null. | `kind = -1`<br>`ret = 0` |  | `shp_CreateSpriteFromSurface:51` |
-| 7 | Stamp result | automatic | `grabOk` | Idle | Shape +0x0c = kind, shape +0x0d = mode. | `shapeMode = mode`<br>`ret = 1` |  | `shp_CreateSpriteFromSurface:55` |
-| 8 | Stamp result | automatic |  | Idle | The grabber failed: null is returned and nothing is stamped. | `kind = -1`<br>`ret = 0` |  | `shp_CreateSpriteFromSurface:59` |
+| 2 | Pick grabber | automatic | `alpha && bpp == 0x10` | Stamp result | Alpha, 16 bit: shp_EncodeSpriteBlock, kind 1. | `grabber = 2`<br>`kind = 1` | `shp_EncodeSpriteBlock` | `shp_CreateSpriteFromSurface:14` |
+| 3 | Pick grabber | automatic | `alpha && bpp == 8` | Stamp result | Alpha, 8 bit: d2_GrabBit8, kind 0. | `grabber = 3`<br>`kind = 0` | `d2_GrabBit8` | `shp_CreateSpriteFromSurface:26` |
+| 4 | Pick grabber | automatic | `!alpha && bpp == 0x18` | Stamp result | No alpha, 24 bit: shp_GrabBit24NoRS, kind 2. | `grabber = 4`<br>`kind = 2` | `shp_GrabBit24NoRS` | `shp_CreateSpriteFromSurface:37` |
+| 5 | Pick grabber | automatic | `!alpha && bpp == 0x10` | Stamp result | No alpha, 16 bit: shp_GrabBit16, kind 1. | `grabber = 5`<br>`kind = 1` | `shp_GrabBit16` | `shp_CreateSpriteFromSurface:49` |
+| 6 | Pick grabber | automatic |  | Idle | Unsupported depth (15 and 32 always, 8 without alpha): returns null. | `kind = -1`<br>`ret = 0` |  | `shp_CreateSpriteFromSurface:54` |
+| 7 | Stamp result | automatic | `grabOk` | Idle | Shape +0x0c = kind, shape +0x0d = mode. | `shapeMode = mode`<br>`ret = 1` |  | `shp_CreateSpriteFromSurface:58` |
+| 8 | Stamp result | automatic |  | Idle | The grabber failed: null is returned and nothing is stamped. | `kind = -1`<br>`ret = 0` |  | `shp_CreateSpriteFromSurface:62` |
 
 ## Events
 

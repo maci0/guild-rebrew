@@ -42,8 +42,8 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Menu loop | The player walks up to the jailer and the hotspot list is cleared. | `opened = 0` | `d2_ClearStatusTextSlots` | `d2_RunKerkermeisterMenu:7` |
-| 1 | Menu loop | click-bribe | `flag_1b1 && has_owner` | Menu loop | The imprisoned player clicks the bribe hotspot and the bribe dialog opens. It only works while the local player's field +0x1b1 (rounds still held) is above 0 and word +0x27 of the building (its owner slot) is not 0xffff. | `opened = 1` | `d2_RunKerkermeisterBribeDialog` | `d2_RunKerkermeisterMenu:18` |
-| 2 | Menu loop | loop-end |  | Closed | The player leaves the room or the frame loop is ended from outside. The menu function returns to its caller. |  |  | `d2_RunKerkermeisterMenu:21` |
+| 1 | Menu loop | click-bribe | `flag_1b1 && has_owner` | Menu loop | The imprisoned player clicks the bribe hotspot and the bribe dialog opens. It only works while the local player's field +0x1b1 (rounds still held) is above 0 and word +0x27 of the building (its owner slot) is not 0xffff. | `opened = 1` | `d2_RunKerkermeisterBribeDialog` | `d2_RunKerkermeisterMenu:19` |
+| 2 | Menu loop | loop-end |  | Closed | The player leaves the room or the frame loop is ended from outside. The menu function returns to its caller. |  |  | `d2_RunKerkermeisterMenu:22` |
 
 ## Events
 

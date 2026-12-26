@@ -66,7 +66,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_FindRichestEntity` | native disassembly | RELOC | GOLDTL `0x004fd400` | [`gm_FindRichestEntity.c`](../../../../src/Develop/DieGildeAddOn/game/gm_FindRichestEntity.c) |
+| `gm_FindRichestEntity` | native disassembly | RELOC | GOLDTL `0x004fd400` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
 
 ## Notes
 

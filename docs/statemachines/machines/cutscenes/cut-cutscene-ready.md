@@ -55,14 +55,14 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not asked yet | check |  | Looking at the guest list | The check starts with the guest list. |  | `gm_LookupEntityRecordById` | `cut_CutsceneReady:9` |
-| 1 | Looking at the guest list | automatic | `locked && busy_human` | Answered | An essential player is still in another scene, so this event has to wait. | `result = 0` |  | `cut_CutsceneReady:35` |
-| 2 | Looking at the guest list | automatic | `locked == 0 && (missing \|\| busy_human)` | Striking off | The event can do without this person, who is missing or busy elsewhere. |  | `cm_RequestRemoveCutsceneParticipant` | `cut_CutsceneReady:16` |
-| 3 | Looking at the guest list | automatic |  | Checking the host | Everybody on the list is available. |  |  | `cut_CutsceneReady:40` |
-| 4 | Striking off | reply |  | Checking the host | The shortened guest list is valid on all machines. |  |  | `cut_CutsceneReady:22` |
+| 1 | Looking at the guest list | automatic | `locked && busy_human` | Answered | An essential player is still in another scene, so this event has to wait. | `result = 0` |  | `cut_CutsceneReady:37` |
+| 2 | Looking at the guest list | automatic | `locked == 0 && (missing \|\| busy_human)` | Striking off | The event can do without this person, who is missing or busy elsewhere. |  | `cm_RequestRemoveCutsceneParticipant` | `cut_CutsceneReady:18` |
+| 3 | Looking at the guest list | automatic |  | Checking the host | Everybody on the list is available. |  |  | `cut_CutsceneReady:42` |
+| 4 | Striking off | reply |  | Checking the host | The shortened guest list is valid on all machines. |  |  | `cut_CutsceneReady:24` |
 | 5 | Checking the host | automatic | `host_present == 0 && substitute` | Appointing a new host | The host is not part of the event any more and somebody else can lead it. |  | `cm_RequestSetCutsceneMaster` | `cut_CheckMaster:24` |
-| 6 | Checking the host | automatic |  | Waiting for confirmation | The host is fine, or nobody better was found, and the final confirmation goes out. |  | `cm_RequestCutsceneReady` | `cut_CutsceneReady:46` |
+| 6 | Checking the host | automatic |  | Waiting for confirmation | The host is fine, or nobody better was found, and the final confirmation goes out. |  | `cm_RequestCutsceneReady` | `cut_CutsceneReady:48` |
 | 7 | Appointing a new host | reply |  | Answered | The new host is known everywhere. The scheduler has to ask again later. | `result = -1` |  | `cut_CheckMaster:30` |
-| 8 | Waiting for confirmation | reply |  | Answered | The session has replied and the scheduler learns whether the event may start. | `result = status != 2 ? 1 : 0` |  | `cut_CutsceneReady:51` |
+| 8 | Waiting for confirmation | reply |  | Answered | The session has replied and the scheduler learns whether the event may start. | `result = status != 2 ? 1 : 0` |  | `cut_CutsceneReady:53` |
 
 ## Events
 
@@ -87,5 +87,5 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_CutsceneReady` | C source | RELOC | GOLDTL `0x004e64e0` | [`cut_CutsceneReady.c`](../../../../src/Develop/DieGildeAddOn/game/cut_CutsceneReady.c) |
-| `cut_CheckMaster` | C source | RELOC | GOLDTL `0x004e63e0` | [`cut_CheckMaster.c`](../../../../src/Develop/DieGildeAddOn/game/cut_CheckMaster.c) |
+| `cut_CutsceneReady` | C source | RELOC | GOLDTL `0x004e64e0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `cut_CheckMaster` | C source | RELOC | GOLDTL `0x004e63e0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |

@@ -69,7 +69,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_RunAnimationEvent` | C source | RELOC | GOLDTL `0x00406410` | [`ch_RunAnimationEvent.c`](../../../../src/Develop/DieGildeAddOn/game/ch_RunAnimationEvent.c) |
+| `ch_RunAnimationEvent` | C source | RELOC | GOLDTL `0x00406410` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
 
 ## Sub-machines
 

@@ -362,7 +362,7 @@
     "functions": ["he_StartFriedhofStealAction"],
     "verdict": "part-of",
     "machine": "action-friedhof-steal",
-    "reason": "Create handler of kind 0x94, called once by he_CreateEventFromRequest. due = created stamp. action_state stays 0. Registered for kind 0x94 in he_RegisterFriedhofHandlers:23."
+    "reason": "Create handler of kind 0x94, called once by he_CreateEventFromRequest. due = created stamp. action_state stays 0. Registered for kind 0x94 in he_RegisterFriedhofHandlers:35."
   },
   {
     "functions": ["he_StartGebAbreissen"],

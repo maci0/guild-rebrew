@@ -127,8 +127,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunRaubzug` | native disassembly | RELOC | GOLDTL `0x0056ee80` | [`he_RunRaubzug.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunRaubzug.c) |
-| `he_InitRaubzug` | C source | RELOC | GOLDTL `0x0056ee40` | [`he_InitRaubzug.c`](../../../../src/Develop/DieGildeAddOn/game/he_InitRaubzug.c) |
+| `he_RunRaubzug` | native disassembly | RELOC | GOLDTL `0x0056ee80` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_InitRaubzug` | C source | RELOC | GOLDTL `0x0056ee40` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 | `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 
 ## Notes

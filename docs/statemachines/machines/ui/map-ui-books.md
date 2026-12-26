@@ -77,11 +77,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_OpenJournalBook` | C source | RELOC | GOLD `0x0052f390` | [`d2_OpenJournalBook.c`](../../../../src/Develop/Units/d2.v1/d2_OpenJournalBook.c) |
-| `d2_OpenJournalBook` | C source | RELOC | GOLDTL `0x00534c40` | [`d2_OpenJournalBook.c`](../../../../src/Develop/Units/d2.v1/d2_OpenJournalBook.c) |
-| `d2_UpdatePagedPanel` | C source | RELOC | GOLDTL `0x005350d0` | [`d2_UpdatePagedPanel.c`](../../../../src/Develop/Units/d2.v1/d2_UpdatePagedPanel.c) |
+| `d2_OpenJournalBook` | C source | RELOC | GOLD `0x0052f390` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d2_OpenJournalBook` | C source | RELOC | GOLDTL `0x00534c40` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d2_UpdatePagedPanel` | C source | RELOC | GOLDTL `0x005350d0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 | `d2_UpdateDependencyDiagram` | native disassembly | RELOC | GOLDTL `0x0050ee80` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `d2_RunMeisterListeDialog` | C source | RELOC | GOLDTL `0x005c89a0` | [`d2_RunMeisterListeDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunMeisterListeDialog.c) |
+| `d2_RunMeisterListeDialog` | C source | RELOC | GOLDTL `0x005c89a0` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Sub-machines
 

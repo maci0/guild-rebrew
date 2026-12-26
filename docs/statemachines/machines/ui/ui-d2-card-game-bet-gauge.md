@@ -32,7 +32,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | No gauge |  | initial | d2_CardGameBetGaugeId is -1. |  |
-| Gauge exists |  | normal | The gauge element exists in window part 5 of the card game form. Its range runs from the minimum bet (g_776644) to the maximum (g_776648), both converted to the town's currency units. |  |
+| Gauge exists |  | normal | The gauge element exists in window part 5 of the card game form. Its range runs from the minimum bet (d2_CardGameAnte) to the maximum (d2_CardGameMaxBet), both converted to the town's currency units. |  |
 
 ## Transitions
 

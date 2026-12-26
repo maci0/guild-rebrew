@@ -86,7 +86,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunSellGebaeudeDialog` | native disassembly | RELOC | GOLDTL `0x005c35d0` | [`d2_RunSellGebaeudeDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunSellGebaeudeDialog.c) |
+| `d2_RunSellGebaeudeDialog` | native disassembly | RELOC | GOLDTL `0x005c35d0` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Notes
 

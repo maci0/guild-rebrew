@@ -175,7 +175,7 @@
         "gm_SolveBallisticTrajectory"
       ],
       "doc": "No ballistic arc between -15 and +45 degrees reaches the target within the cannon's muzzle speed range. Any older solution is discarded.",
-      "src": "gm_ComputeCannonShot:74"
+      "src": "gm_ComputeCannonShot:78"
     },
     {
       "from": "*",
@@ -186,7 +186,7 @@
         "gm_CalcArtilleryVolleyCost"
       ],
       "doc": "The volley needs more ammunition of the chosen kind than the building has in stock. Any older solution is discarded.",
-      "src": "gm_ComputeCannonShot:79"
+      "src": "gm_ComputeCannonShot:83"
     },
     {
       "from": "*",
@@ -197,7 +197,7 @@
         "gm_CanFireCannonShot"
       ],
       "doc": "The gunner cannot pay for the shot. gm_CanFireCannonShot needs 2 to 6 action points (+0x194), depending on the cannon type, and enough money for the calculated price. Any older solution is discarded.",
-      "src": "gm_ComputeCannonShot:82"
+      "src": "gm_ComputeCannonShot:86"
     },
     {
       "from": "*",
@@ -208,14 +208,14 @@
         "gm_SumQueryEntryValues"
       ],
       "doc": "The shot costs more than a quarter of the gunner's available money. Any older solution is discarded.",
-      "src": "gm_ComputeCannonShot:86"
+      "src": "gm_ComputeCannonShot:90"
     },
     {
       "from": "*",
       "to": "ready",
       "event": "compute",
       "doc": "A valid shot is found. Origin, velocity, direction, spread axis, damage, cost, power, ammunition kind and effect index are stored together with the gunner and building ids.",
-      "src": "gm_ComputeCannonShot:100"
+      "src": "gm_ComputeCannonShot:104"
     },
     {
       "from": "ready",
@@ -308,9 +308,9 @@
   ],
   "notes": [
     "gm_ComputeCannonShot:34,35 reset both ids before any check.",
-    "ai_FireCannonVolley was read from GoldTL 0x004a6550 to 0x004a6bac. It returns 0 unless 0x00772848 equals the gunner id (0x004a6569) and 0x0077284c the building id (0x004a657e). It then branches on the ammunition kind 0x00772894 (1 at 0x004a65e4, 2 at 0x004a66cb, 3 at 0x004a68af, else exit at 0x004a6ba0), spawns that many particles, perturbs each with the spread, and calls gm_CalcArtilleryVolleyCost with the ball count and gm_SendCannonVolleys(cannon, gunner, up to three particles, cost, 0x007728b8, 0x007728b4), returning 1. It never writes the stored ids. The call order and arguments match ai_FireCannonVolley:15-153; the x87 offset arithmetic was not compared instruction by instruction.",
+    "ai_FireCannonVolley was read from GoldTL 0x004a6550 to 0x004a6bac. It returns 0 unless 0x00772848 equals the gunner id (0x004a6569) and 0x0077284c the building id (0x004a657e). It then branches on the ammunition kind 0x00772894 (1 at 0x004a65e4, 2 at 0x004a66cb, 3 at 0x004a68af, else exit at 0x004a6ba0), spawns that many particles, perturbs each with the spread, and calls gm_CalcArtilleryVolleyCost with the ball count and gm_SendCannonVolleys(cannon, gunner, up to three particles, cost, 0x007728b8, 0x007728b4), returning 1. It never writes the stored ids. The call order and arguments match ai_FireCannonVolley:15-195; the x87 offset arithmetic was not compared instruction by instruction.",
     "The cannon type and the ammunition kind are rolled with gm_RandomMod within the limits from gm_GetArtilleryLimits (gm_ComputeCannonShot:44,50).",
-    "The shot power is the solved speed as a percentage of the allowed speed range (gm_ComputeCannonShot:76).",
-    "GoldDETL stores the results in separate globals, GoldTL and Gold in the struct gm_CannonShot (ai_FireCannonVolley:82-100)."
+    "The shot power is the solved speed as a percentage of the allowed speed range (gm_ComputeCannonShot:80).",
+    "GoldDETL stores the results in separate globals, GoldTL and Gold in the struct gm_CannonShot (ai_FireCannonVolley:103-121)."
   ]
 }

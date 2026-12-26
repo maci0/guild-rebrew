@@ -126,12 +126,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_BeginPlayerTurn` | native disassembly | RELOC | GOLDTL `0x00540020` | [`gm_BeginPlayerTurn.c`](../../../../src/Develop/DieGildeAddOn/game/gm_BeginPlayerTurn.c) |
+| `gm_BeginPlayerTurn` | native disassembly | RELOC | GOLDTL `0x00540020` | [`main_loop.c`](../../../../src/Develop/DieGildeAddOn/main/main_loop.c) |
 
 ## Notes
 
 - Read from GoldTL 0x00540020 (4393 bytes). The call order above follows the listing.
 - Standing actions: one action each of type 0x66 (HE_SIM_UNFALL), 0x70 (HE_SIM_KRANKHEITEN) and 0x68 (HE_SIM_WIRTSHAUS) unless flag80 is set, 0x85 when ev85 is set, 0x7c, 0x93, and 0x84 when hints is set. Each is created with cm_SendCopyEntityData only if he_StartHandlungSearch(1, 0, type) finds none (0x0054021e to 0x005405c9). The other types lie beyond the end of he_ActionNames and have no name there.
 - With flag8 set the turn also sets visibility of the characters in building category 0x44 (0x00540a6e) and kills kind 0x0d entities without field +0x17c (0x005410e6).
-- The upkeep loops (0x00540b2c to 0x005410e6) were checked against the GoldTL listing: level weights 2, 4, 8 by prototype byte +0x247 classes 1, 2, 3 (0x00540bdf to 0x00540bf1), the mood roll gm_RandomMod(0x5a) (0x00540c30), the factor 0.005 at 0x00664138 with floor 32.0 at 0x00664154, the factor 0.75 at 0x00662a6c (0x00540c91), the budget split +0x39 = budget*2, *4, *8 divided by the weight sum and clamped to 0 (0x00540e37, 0x00540e87, 0x00540ecd), the caps 0xfa00, 0x1f400, 0x3e800 and for type 5 0x2ee00, 0x4e200, 0x9c400 (0x00540e59 to 0x00540f08), and the clear of bits 0x1800 of +0x1c8 in a separate pass over all 0x300 slots (0x00540f36 to 0x00540f65). All match gm_BeginPlayerTurn:296-424.
+- The upkeep loops (0x00540b2c to 0x005410e6) were checked against the GoldTL listing: level weights 2, 4, 8 by prototype byte +0x247 classes 1, 2, 3 (0x00540bdf to 0x00540bf1), the mood roll gm_RandomMod(0x5a) (0x00540c30), the factor 0.005 at 0x00664138 with floor 32.0 at 0x00664154, the factor 0.75 at 0x00662a6c (0x00540c91), the budget split +0x39 = budget*2, *4, *8 divided by the weight sum and clamped to 0 (0x00540e37, 0x00540e87, 0x00540ecd), the caps 0xfa00, 0x1f400, 0x3e800 and for type 5 0x2ee00, 0x4e200, 0x9c400 (0x00540e59 to 0x00540f08), and the clear of bits 0x1800 of +0x1c8 in a separate pass over all 0x300 slots (0x00540f36 to 0x00540f65). All match gm_BeginPlayerTurn:301-429.
 - Gold 0x00538740 was compared with GoldTL 0x00540020 instruction by instruction. Only three places differ: the screen size globals are read as 16-bit words, another lea sequence computes the d2 window stride (GoldTL 0x00540641), and the scroll dialog close test takes button value 0 (Gold test eax,eax at 0x00538f53) where GoldTL compares with 2 (0x0054082c). The turn logic is the same.

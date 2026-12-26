@@ -154,22 +154,22 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_ReleaseAnim` | C source | RELOC | GOLDTL `0x00434760` | [`d3_ReleaseAnim.c`](../../../../src/Develop/Units/d3/d3_ReleaseAnim.c) |
+| `d3_ReleaseAnim` | C source | RELOC | GOLDTL `0x00434760` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
 | `PreloadAnim` | C source | RELOC | GOLDTL `0x0040eed0` | [`cmd_d3.c`](../../../../src/Develop/Units/cmd/cmd_d3.c) |
-| `d3_UpdateConquerFlag` | native disassembly | RELOC | GOLDTL `0x004d87f0` | [`d3_UpdateConquerFlag.c`](../../../../src/Develop/Units/d3/d3_UpdateConquerFlag.c) |
-| `d3_GetObjectMesh` | native disassembly | RELOC | GOLDTL `0x00436930` | [`d3_GetObjectMesh.c`](../../../../src/Develop/Units/d3/d3_GetObjectMesh.c) |
+| `d3_UpdateConquerFlag` | native disassembly | RELOC | GOLDTL `0x004d87f0` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
+| `d3_GetObjectMesh` | native disassembly | RELOC | GOLDTL `0x00436930` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
 | `d3_UpdateBuildStageMeshes` | C source | RELOC | GOLDTL `0x00573e10` | [`he_core.c`](../../../../src/Develop/DieGildeAddOn/messages/he_core.c) |
 | `d3_HandleDebugObjectInput` | native disassembly | RELOC | GOLDTL `0x00449630` | [`d3_debug_object_input.c`](../../../../src/Develop/Units/d3/d3_debug_object_input.c) |
-| `d3_UpdateSceneObjectLodAndBounds` | native disassembly | RELOC | GOLDTL `0x00438450` | [`d3_UpdateSceneObjectLodAndBounds.c`](../../../../src/Develop/Units/d3/d3_UpdateSceneObjectLodAndBounds.c) |
-| `d3_ChangeObjectTransparency` | C source | RELOC | GOLDTL `0x0043a3f0` | [`d3_ChangeObjectTransparency.c`](../../../../src/Develop/Units/d3/d3_ChangeObjectTransparency.c) |
+| `d3_UpdateSceneObjectLodAndBounds` | native disassembly | RELOC | GOLDTL `0x00438450` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
+| `d3_ChangeObjectTransparency` | C source | RELOC | GOLDTL `0x0043a3f0` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
 | `anm_QueueAnimalModel` | C source | RELOC | GOLDTL `0x004bcab0` | [`animals.c`](../../../../src/Develop/DieGildeAddOn/auxillary/animals.c) |
 | `d3e_RegisterSceneEvent` | C source | RELOC | GOLDTL `0x0043b660` | [`d3_event.c`](../../../../src/Develop/Units/d3/d3_event.c) |
 | `d3_BindEntitySceneObject` | C source | RELOC | GOLDTL `0x00510820` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
-| `d3_DisposeObject` | C source | RELOC | GOLDTL `0x004398d0` | [`d3_DisposeObject.c`](../../../../src/Develop/Units/d3/d3_DisposeObject.c) |
+| `d3_DisposeObject` | C source | RELOC | GOLDTL `0x004398d0` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
 | `d3_SetObjectVisible` | C source | RELOC | GOLDDETL `0x0043b050` | [`d3_interface.c`](../../../../src/Develop/Units/d3/d3_interface.c) |
-| `d3_SpawnObject` | C source | RELOC | GOLDTL `0x00439750` | [`d3_SpawnObject.c`](../../../../src/Develop/Units/d3/d3_SpawnObject.c) |
+| `d3_SpawnObject` | C source | RELOC | GOLDTL `0x00439750` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
 | `ecmd_SetTransient` | C source | RELOC | GOLD `0x0040ef40` | [`cmd_d3.c`](../../../../src/Develop/Units/cmd/cmd_d3.c) |
-| `d3_UnlinkObject` | C source | EXACT | GOLDTL `0x0043a0a0` | [`d3_object.c`](../../../../src/Develop/Units/d3/d3_object.c) |
+| `d3_UnlinkObject` | C source | EXACT | GOLDTL `0x0043a0a0` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
 
 ## Sub-machines
 

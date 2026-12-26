@@ -75,7 +75,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunGesetzbuchDialog` | C source | RELOC | GOLDTL `0x005ce460` | [`d2_RunGesetzbuchDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunGesetzbuchDialog.c) |
+| `d2_RunGesetzbuchDialog` | C source | RELOC | GOLDTL `0x005ce460` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 
 ## Sub-machines
 

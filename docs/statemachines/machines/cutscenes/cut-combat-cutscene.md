@@ -74,21 +74,21 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Validate participants | automatic | `!participants_ok` | Rejected | A cart is gone or empty, the building is gone or the aggressor has no fighter left. | `outcome = 1` | `gm_LookupEntityRecordById` `gm_FindRecordById` `gm_CalcEntityInventoryStats` `gm_StartFilteredEntitySearch` | `cut_RunCombatCutscene:45` |
-| 1 | Validate participants | automatic | `skip_mode` | Auto resolve | The cutscene is not shown, so the fight is rolled. |  |  | `cut_RunCombatCutscene:48` |
-| 2 | Validate participants | automatic |  | Load arena | The fight is shown. The arena timer is set to 200 and the fight is marked active. |  | `cut_SetupBattleArena` `cut_RefreshCombatContextCharacters` | `cut_RunCombatCutscene:49` |
-| 3 | Auto resolve | advance |  | Auto resolved | Rolls the winner and hands out the spoils if party one won. | `outcome = 2` | `gm_LookupEntityRecordById` `gm_CalcCombatStrength` `gm_RandomMod` `gm_ApplyEntityHealthDelta` `gm_CheckCombatGearWear` `gm_StartFilteredEntitySearch` `gm_TransferAndSellAssets` `cut_PlunderBuildingCarts` | `cut_RunCombatCutscene:129` |
-| 4 | Load arena | advance |  | Intro flight | Both teams are placed on their start markers and the intro begins. |  | `cut_PlaceCombatTeamAtDummies` `cut_RunGfxCutscene` | `cut_RunCombatCutscene:53` |
-| 5 | Intro flight | advance |  | Start dialog | Lighting is set (preset 2 when the night flag is set, else current daylight), the result flags are cleared and the start dialog opens. |  | `d3_BlendSceneLightingPreset` `d3_UpdateDaylightPhase` `cut_RunCombatStartDialog` | `cut_RunCombatCutscene:56` |
-| 6 | Start dialog | advance |  | Turn round 1 (handshake) | The random seed saved at entry is restored so all machines roll alike. |  | `cut_SetRandSeed` `cut_RefreshCombatContextCharacters` `cut_RunTurnRound` | `cut_RunCombatCutscene:66` |
-| 7 | Turn round 1 (handshake) | advance | `!cancelled && !resolved` | Turn round 2 (battle) | Nobody gave up and the dialog did not end the fight, so the battle round runs. |  | `cut_RunTurnRound` | `cut_RunCombatCutscene:70` |
-| 8 | Turn round 1 (handshake) | advance |  | Pick ending | The fight was already ended; the battle round is skipped. |  |  | `cut_RunCombatCutscene:70` |
-| 9 | Turn round 2 (battle) | advance |  | Pick ending | The battle is over. |  |  | `cut_RunCombatCutscene:73` |
-| 10 | Pick ending | automatic | `!resolved` | End cutscene and outro | A battle was fought to the end. |  | `d2_DestroyElement` `d2_ShowCombatEndCutscene` `cut_RunCombatFlightOutro` | `cut_RunCombatCutscene:73` |
-| 11 | Pick ending | automatic | `plundered != 0 && raider_is_human` | Plunder message | The raided carts dropped goods and escaped. Text 0x1144 "The transport has escaped!" says the robbers sold the dropped goods at the market for 50% of their value, because the robbers' home building (cutscene +0x10c, named in the start dialog as where they come from) has no Storage Area (object 0x116); 0x1145 says the goods went to the storeroom. Both show the amount. A negative amount shows 0x1146 "The transport is yours!", which says the drivers failed to escape and a fight follows. |  | `gm_StartFilteredEntitySearch` `gm_QueryEntities` `io_FormatTextBuffer` `d2_ShowMessageBox` | `cut_RunCombatCutscene:85` |
-| 12 | Pick ending | automatic |  | Clean up | Ended in the dialog with nothing to report. | `outcome = 4` | `cut_CleanupCombatScene` | `cut_RunCombatCutscene:104` |
+| 0 | Validate participants | automatic | `!participants_ok` | Rejected | A cart is gone or empty, the building is gone or the aggressor has no fighter left. | `outcome = 1` | `gm_LookupEntityRecordById` `gm_FindRecordById` `gm_CalcEntityInventoryStats` `gm_StartFilteredEntitySearch` | `cut_RunCombatCutscene:46` |
+| 1 | Validate participants | automatic | `skip_mode` | Auto resolve | The cutscene is not shown, so the fight is rolled. |  |  | `cut_RunCombatCutscene:49` |
+| 2 | Validate participants | automatic |  | Load arena | The fight is shown. The arena timer is set to 200 and the fight is marked active. |  | `cut_SetupBattleArena` `cut_RefreshCombatContextCharacters` | `cut_RunCombatCutscene:50` |
+| 3 | Auto resolve | advance |  | Auto resolved | Rolls the winner and hands out the spoils if party one won. | `outcome = 2` | `gm_LookupEntityRecordById` `gm_CalcCombatStrength` `gm_RandomMod` `gm_ApplyEntityHealthDelta` `gm_CheckCombatGearWear` `gm_StartFilteredEntitySearch` `gm_TransferAndSellAssets` `cut_PlunderBuildingCarts` | `cut_RunCombatCutscene:131` |
+| 4 | Load arena | advance |  | Intro flight | Both teams are placed on their start markers and the intro begins. |  | `cut_PlaceCombatTeamAtDummies` `cut_RunGfxCutscene` | `cut_RunCombatCutscene:54` |
+| 5 | Intro flight | advance |  | Start dialog | Lighting is set (preset 2 when the night flag is set, else current daylight), the result flags are cleared and the start dialog opens. |  | `d3_BlendSceneLightingPreset` `d3_UpdateDaylightPhase` `cut_RunCombatStartDialog` | `cut_RunCombatCutscene:57` |
+| 6 | Start dialog | advance |  | Turn round 1 (handshake) | The random seed saved at entry is restored so all machines roll alike. |  | `cut_SetRandSeed` `cut_RefreshCombatContextCharacters` `cut_RunTurnRound` | `cut_RunCombatCutscene:67` |
+| 7 | Turn round 1 (handshake) | advance | `!cancelled && !resolved` | Turn round 2 (battle) | Nobody gave up and the dialog did not end the fight, so the battle round runs. |  | `cut_RunTurnRound` | `cut_RunCombatCutscene:71` |
+| 8 | Turn round 1 (handshake) | advance |  | Pick ending | The fight was already ended; the battle round is skipped. |  |  | `cut_RunCombatCutscene:71` |
+| 9 | Turn round 2 (battle) | advance |  | Pick ending | The battle is over. |  |  | `cut_RunCombatCutscene:74` |
+| 10 | Pick ending | automatic | `!resolved` | End cutscene and outro | A battle was fought to the end. |  | `d2_DestroyElement` `d2_ShowCombatEndCutscene` `cut_RunCombatFlightOutro` | `cut_RunCombatCutscene:74` |
+| 11 | Pick ending | automatic | `plundered != 0 && raider_is_human` | Plunder message | The raided carts dropped goods and escaped. Text 0x1144 "The transport has escaped!" says the robbers sold the dropped goods at the market for 50% of their value, because the robbers' home building (cutscene +0x10c, named in the start dialog as where they come from) has no Storage Area (object 0x116); 0x1145 says the goods went to the storeroom. Both show the amount. A negative amount shows 0x1146 "The transport is yours!", which says the drivers failed to escape and a fight follows. |  | `gm_StartFilteredEntitySearch` `gm_QueryEntities` `io_FormatTextBuffer` `d2_ShowMessageBox` | `cut_RunCombatCutscene:86` |
+| 12 | Pick ending | automatic |  | Clean up | Ended in the dialog with nothing to report. | `outcome = 4` | `cut_CleanupCombatScene` | `cut_RunCombatCutscene:106` |
 | 13 | End cutscene and outro | advance |  | Clean up | The ambient battle track is stopped, the outro script cutscenes\kampf\Kampf_outro_flug.esc is played and the scene is torn down. | `outcome = 3` | `msx_StopAmbientTrack` `evt_LoadGfxScript` `evt_RunScript` `evt_WaitAndCancelScript` `cut_CleanupCombatScene` | `cut_RunCombatFlightOutro:5` |
-| 14 | Plunder message | advance |  | Clean up | The message box is closed. | `outcome = 4` | `cut_CleanupCombatScene` | `cut_RunCombatCutscene:104` |
+| 14 | Plunder message | advance |  | Clean up | The message box is closed. | `outcome = 4` | `cut_CleanupCombatScene` | `cut_RunCombatCutscene:106` |
 
 ## Events
 
@@ -115,8 +115,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_RunCombatCutscene` | C source | RELOC | GOLDTL `0x004d77e0` | [`cut_RunCombatCutscene.c`](../../../../src/Develop/DieGildeAddOn/game/cut_RunCombatCutscene.c) |
-| `cut_RunCombatFlightOutro` | C source | RELOC | GOLDTL `0x004d2f10` | [`cut_RunCombatFlightOutro.c`](../../../../src/Develop/DieGildeAddOn/game/cut_RunCombatFlightOutro.c) |
+| `cut_RunCombatCutscene` | C source | RELOC | GOLDTL `0x004d77e0` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
+| `cut_RunCombatFlightOutro` | C source | RELOC | GOLDTL `0x004d2f10` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
 
 ## Sub-machines
 
@@ -132,6 +132,6 @@ stateDiagram-v2
 
 - Symbol names and roles disagree: cut_CombatDefenderEntity is the party at cutscene +0x34 whose team list is +0xc0, spawns at dummy_OFFENSE_ENTRY and receives the plunder, so it acts as the aggressor. cut_CombatAttackerEntity (+0x38, team list +0x80, dummy_DEFENSE_ENTRY) is the party under attack. The machines call them party one (aggressor) and party two (attacked).
 - GOLDTL is the documented edition. GOLD and GOLDDETL use other offsets for the arena timer, team dummy tables and the night flag (CUT_*_OFS macros) but the same sequence.
-- In skip mode the second gear wear loop looks up list_a[i] while testing list_b[i] (cut_RunCombatCutscene:143). The function is RELOC in GOLDTL, so this is the shipped behavior.
+- In skip mode the second gear wear loop looks up list_a[i] while testing list_b[i] (cut_RunCombatCutscene:145). The function is RELOC in GOLDTL, so this is the shipped behavior.
 - The outro script name cutscenes\kampf\Kampf_outro_flug.esc is the string at 0x68bd78 pushed by cut_RunCombatFlightOutro (0x004d2f23). Texts 0x1144 to 0x1146 were read from the game's text data (Text_K_Kampf keys _K_B2A_EVENT_ANGREIFER_FLUCHT_GELINGT and _MISSLINGT); object 0x116 is the Storage Area (Lagerflaeche_Allgemein) in the object prototype data. The message box is reached only with cut_CombatResolved set and a negative cut_PlunderedAmount for 0x1146; the only negative write in the C (-1, cut_RunCombatStartDialog:288) leaves cut_CombatResolved clear, so no path to 0x1146 was found.
 - cut_NotifyCombatCutscene (the type 3 check callback that mails both parties) is not modelled here.

@@ -100,14 +100,14 @@
         "d3_TraverseSceneObjects"
       ],
       "doc": "d3sm_CreateMap(0, -d3_ShadowSupermapDepth, 1), then every object matching mask 0xc0 gets d3_ClearAuxSlotState.",
-      "src": "d3_SelectSceneContext:255"
+      "src": "d3_SelectSceneContext:270"
     },
     {
       "from": "absent",
       "to": "absent",
       "event": "context-switch",
       "doc": "The new scene has terrain and there was no interior shadow map, so nothing is needed.",
-      "src": "d3_SelectSceneContext:259"
+      "src": "d3_SelectSceneContext:274"
     },
     {
       "from": "present",
@@ -118,7 +118,7 @@
         "d3sm_Rebuild"
       ],
       "doc": "Another indoor scene became visible; the existing shadow map is rebuilt for its objects.",
-      "src": "d3_SelectSceneContext:252"
+      "src": "d3_SelectSceneContext:267"
     },
     {
       "from": "present",
@@ -128,7 +128,7 @@
         "d3sm_Destroy"
       ],
       "doc": "The new scene has terrain, which carries its own shadow data, so the interior shadow map is freed.",
-      "src": "d3_SelectSceneContext:260"
+      "src": "d3_SelectSceneContext:275"
     },
     {
       "from": "present",

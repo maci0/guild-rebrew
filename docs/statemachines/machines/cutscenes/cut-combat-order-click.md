@@ -75,7 +75,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_DispatchTacticalOrder` | C source | RELOC | GOLDTL `0x004d15c0` | [`cut_DispatchTacticalOrder.c`](../../../../src/Develop/DieGildeAddOn/game/cut_DispatchTacticalOrder.c) |
+| `cut_DispatchTacticalOrder` | C source | RELOC | GOLDTL `0x004d15c0` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
 
 ## Notes
 

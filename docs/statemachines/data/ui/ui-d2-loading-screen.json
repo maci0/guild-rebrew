@@ -137,7 +137,7 @@
         "tb_OpenFunction"
       ],
       "doc": "The screen is cleared, one of two loading pictures (0x78e or 0x791, chosen at random) becomes the backdrop, the network or single player loading form is placed near the bottom with an empty bar, and the loading timer starts.",
-      "src": "d2_ShowLoadingScreen:22",
+      "src": "d2_ShowLoadingScreen:30",
       "guard": "load_ok"
     },
     {
@@ -159,7 +159,7 @@
         "tb_OpenFunction"
       ],
       "doc": "The loading form could not be loaded; the handle becomes -1 and later progress reports do nothing. The rest of the setup still runs with handle -1: the gauge is added, a frame is presented and the loading timer starts.",
-      "src": "d2_ShowLoadingScreen:22"
+      "src": "d2_ShowLoadingScreen:30"
     },
     {
       "from": "destroyed",
@@ -179,7 +179,7 @@
         "tb_OpenFunction"
       ],
       "doc": "The next session load builds a fresh loading screen and overwrites the stale handle.",
-      "src": "d2_ShowLoadingScreen:22",
+      "src": "d2_ShowLoadingScreen:30",
       "guard": "load_ok"
     },
     {
@@ -201,7 +201,7 @@
         "tb_OpenFunction"
       ],
       "doc": "The loading form could not be loaded; the handle becomes -1 and later progress reports do nothing. The rest of the setup still runs with handle -1: the gauge is added, a frame is presented and the loading timer starts.",
-      "src": "d2_ShowLoadingScreen:22"
+      "src": "d2_ShowLoadingScreen:30"
     },
     {
       "from": "shown",

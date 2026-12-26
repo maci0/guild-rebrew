@@ -62,7 +62,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_CreateCharacterAtSceneObject` | C source | RELOC | GOLDTL `0x0053b090` | [`ch_CreateCharacterAtSceneObject.c`](../../../../src/Develop/DieGildeAddOn/game/ch_CreateCharacterAtSceneObject.c) |
+| `ch_CreateCharacterAtSceneObject` | C source | RELOC | GOLDTL `0x0053b090` | [`main_chargen.c`](../../../../src/Develop/DieGildeAddOn/main/main_chargen.c) |
 
 ## Notes
 

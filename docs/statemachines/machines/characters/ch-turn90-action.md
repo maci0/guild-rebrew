@@ -80,7 +80,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_ExecuteTurn90` | native disassembly | RELOC | GOLDTL `0x004079f0` | [`ch_ExecuteTurn90.c`](../../../../src/Develop/DieGildeAddOn/game/ch_ExecuteTurn90.c) |
+| `ch_ExecuteTurn90` | native disassembly | RELOC | GOLDTL `0x004079f0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
 
 ## Notes
 

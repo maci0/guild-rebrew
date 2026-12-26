@@ -130,14 +130,14 @@
       "event": "affair-gone",
       "guard": "!affair_exists",
       "doc": "The lover died or the affair ended elsewhere, so nothing is shown.",
-      "src": "d2_RunGeliebteDetailDialog:106"
+      "src": "d2_RunGeliebteDetailDialog:111"
     },
     {
       "from": "shown",
       "to": "closed",
       "event": "right-click",
       "doc": "The player right clicks, which dismisses the dialog.",
-      "src": "d2_RunGeliebteDetailDialog:106"
+      "src": "d2_RunGeliebteDetailDialog:111"
     },
     {
       "from": "shown",
@@ -148,7 +148,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The player wants to end the affair.",
-      "src": "d2_RunGeliebteDetailDialog:55"
+      "src": "d2_RunGeliebteDetailDialog:60"
     },
     {
       "from": "c-end",
@@ -159,13 +159,13 @@
         "cm_GetCommandStatus"
       ],
       "doc": "The affair Handlung is updated with command mode 1 and the dialog waits for the command before closing.",
-      "src": "d2_RunGeliebteDetailDialog:63"
+      "src": "d2_RunGeliebteDetailDialog:68"
     },
     {
       "from": "c-end",
       "to": "shown",
       "doc": "The player answers no and keeps the lover. The card stays open.",
-      "src": "d2_RunGeliebteDetailDialog:62"
+      "src": "d2_RunGeliebteDetailDialog:67"
     },
     {
       "from": "shown",
@@ -177,7 +177,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The player picks the person the lover should fall out with. Picker texts 0x1a53 and 0x1a54.",
-      "src": "d2_RunGeliebteDetailDialog:73"
+      "src": "d2_RunGeliebteDetailDialog:78"
     },
     {
       "from": "c-send",
@@ -189,18 +189,18 @@
         "cm_RequestCopyEntityData"
       ],
       "doc": "The order costs 2 action points; the Handlung is sent with mode 3 and gm_ModifyHealth is called with -2 for the player. The target's favour toward the lover drops by 33.",
-      "src": "d2_RunGeliebteDetailDialog:90"
+      "src": "d2_RunGeliebteDetailDialog:95"
     },
     {
       "from": "c-send",
       "to": "shown",
       "doc": "No target, no confirmation or too few action points.",
-      "src": "d2_RunGeliebteDetailDialog:82"
+      "src": "d2_RunGeliebteDetailDialog:87"
     }
   ],
   "notes": [
     "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
-    "The second button is disabled while the action record's f_bc is not in the past (d2_RunGeliebteDetailDialog:47-52). d2_SetElementEnabled(id, 0) sets control field +0x4c, and d2_HitTestGui (GOLDTL 0x0046aee0, RELOC) sets d2_CurrentElementId to -1 for a control with +0x4c set, so a click on the disabled button never matches id_b.",
+    "The second button is disabled while the action record's f_bc is not in the past (d2_RunGeliebteDetailDialog:52-57). d2_SetElementEnabled(id, 0) sets control field +0x4c, and d2_HitTestGui (GOLDTL 0x0046aee0, RELOC) sets d2_CurrentElementId to -1 for a control with +0x4c set, so a click on the disabled button never matches id_b.",
     "gm_ModifyHealth(-2) sends cmdt_MODIFY_HEALTH; cm_ExModifyHealth (GOLDTL 0x004cd620, RELOC) adds the delta to entity field +0x194 clamped to 0..50, the field d2_CheckActionBlocker(player, 2) tests. cm_RequestCopyEntityData(target, lover, -33, 1) sends command 0x1b; the server handler cm_ExCopyEntityData (SERVER 0x1000ec00, EXACT), mode 1, adds -33 to g_relationship_matrix_primary[target slot * 0x300 + lover slot] clamped to -127..127, then adds that result to the same entry of g_relationship_matrix_secondary, clamped the same way.",
     "Loop flags 0x677c7."
   ]

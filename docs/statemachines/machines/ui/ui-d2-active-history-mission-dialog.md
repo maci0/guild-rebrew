@@ -41,7 +41,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The dialog is not on screen. The game waits for the caller to open it. |  |
-| Mission briefing dialog |  | choice | d2_RunMissionBriefingDialog(spec, (mode & ~9) \| 0x100) runs first. |  |
+| Mission briefing dialog |  | choice | d2_ShowMissionSuccessCongrats(spec, (mode & ~9) \| 0x100) runs first. |  |
 | Choice dialog open |  | normal | The player sees three choices after a finished history mission: take a new random mission, play on without one, or leave the game. |  |
 | Tear down and continue |  | choice | The choice dialog is gone. What happens next depends on the choice the player made. |  |
 | Returned |  | final | The voice bank d2_HistoryMissionVoiceBank is released. |  |
@@ -50,7 +50,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Mission briefing dialog | A history mission ended. All pending mission jobs are cleared and the mission's closing briefing is shown first. |  | `gm_LookupMissionSpec` `d2_RunMissionBriefingDialog` | `d2_RunActiveHistoryMissionDialog:23` |
+| 0 | Not running | enter |  | Mission briefing dialog | A history mission ended. All pending mission jobs are cleared and the mission's closing briefing is shown first. |  | `gm_LookupMissionSpec` `d2_ShowMissionSuccessCongrats` | `d2_RunActiveHistoryMissionDialog:23` |
 | 1 | Mission briefing dialog | automatic |  | Choice dialog open | The briefing text was read and closed. The three choice dialog appears. |  | `d2_LoadForm` `d2_GetWindowListItem` | `d2_RunActiveHistoryMissionDialog:29` |
 | 2 | Choice dialog open | choice-1 |  | Choice dialog open | The player takes a follow up mission. A random mission job is created, the server is told and the game waits for the reply. | `changed = 1`<br>`close_requested = 1` | `gm_AllocRandomMissionJob` `cm_RequestSysMessage` `cm_GetCommandStatus` `cm_StepCommandQueue` | `d2_RunActiveHistoryMissionDialog:40` |
 | 3 | Choice dialog open | choice-2 |  | Choice dialog open | The player continues without a mission. The selected mission is cleared, the server is told and the game waits for the reply. | `close_requested = 1` | `cm_RequestSysMessage` `cm_GetCommandStatus` `cm_StepCommandQueue` | `d2_RunActiveHistoryMissionDialog:52` |

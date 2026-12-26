@@ -78,8 +78,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunHeilen` | C source | RELOC | GOLDTL `0x0056dc30` | [`he_RunHeilen.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunHeilen.c) |
-| `he_StartHeilen` | C source | RELOC | GOLDTL `0x0056db10` | [`he_StartHeilen.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartHeilen.c) |
+| `he_RunHeilen` | C source | RELOC | GOLDTL `0x0056dc30` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_StartHeilen` | C source | RELOC | GOLDTL `0x0056db10` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Notes
 

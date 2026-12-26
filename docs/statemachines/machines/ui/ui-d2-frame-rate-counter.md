@@ -61,8 +61,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_FrameTimerCallback` | C source | RELOC | GOLDTL `0x00470080` | [`d2_FrameTimerCallback.c`](../../../../src/Develop/Units/d2.v1/d2_FrameTimerCallback.c) |
-| `d2_RenderAllElements` | C source | RELOC | GOLDTL `0x0046a110` | [`d2_RenderAllElements.c`](../../../../src/Develop/Units/d2.v1/d2_RenderAllElements.c) |
+| `d2_FrameTimerCallback` | C source | RELOC | GOLDTL `0x00470080` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
+| `d2_RenderAllElements` | C source | RELOC | GOLDTL `0x0046a110` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
 
 ## Notes
 

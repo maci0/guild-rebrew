@@ -50,7 +50,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `attack` | Fighter attacks | cut_ExecuteCombatAttack or the combat task step in gm_UpdateTaskProgress issues an attack for the fighter. |
-| `combat-end` | gm_CheckCombatGearWear(fighter) | Run when a combat ends. After a shown fight d2_ShowCombatEndCutscene checks both teams (+0x80, then +0xc0), but only on the machine that owns the cutscene (0x004d6203, calls 0x004d6231 and 0x004d625f). After an auto-resolved fight cut_RunCombatCutscene checks party two and then looks up party two's fighter again for each used slot of party one, so party one's gear is not checked there (cut_RunCombatCutscene:137-146). |
+| `combat-end` | gm_CheckCombatGearWear(fighter) | Run when a combat ends. After a shown fight d2_ShowCombatEndCutscene checks both teams (+0x80, then +0xc0), but only on the machine that owns the cutscene (0x004d6203, calls 0x004d6231 and 0x004d625f). After an auto-resolved fight cut_RunCombatCutscene checks party two and then looks up party two's fighter again for each used slot of party one, so party one's gear is not checked there (cut_RunCombatCutscene:139-148). |
 
 ## Variables
 
@@ -64,9 +64,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_CheckCombatGearWear` | C source | RELOC | GOLDTL `0x004ce740` | [`gm_CheckCombatGearWear.c`](../../../../src/Develop/DieGildeAddOn/game/gm_CheckCombatGearWear.c) |
-| `cut_ExecuteCombatAttack` | native disassembly | RELOC | GOLDTL `0x004d89c0` | [`cut_ExecuteCombatAttack.c`](../../../../src/Develop/DieGildeAddOn/game/cut_ExecuteCombatAttack.c) |
-| `gm_UpdateTaskProgress` | native disassembly | RELOC | GOLDTL `0x004d8d00` | [`gm_UpdateTaskProgress.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateTaskProgress.c) |
+| `gm_CheckCombatGearWear` | C source | RELOC | GOLDTL `0x004ce740` | [`gm_entity_lookup.c`](../../../../src/Develop/DieGildeAddOn/game/gm_entity_lookup.c) |
+| `cut_ExecuteCombatAttack` | native disassembly | RELOC | GOLDTL `0x004d89c0` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
+| `gm_UpdateTaskProgress` | native disassembly | RELOC | GOLDTL `0x004d8d00` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
 
 ## Notes
 

@@ -194,7 +194,7 @@
       "to": "s0",
       "guard": "!prepared",
       "doc": "No Predigt (sermon) is prepared yet, so the dialog offers to prepare one.",
-      "src": "d2_RunChurchSermonDialog:63"
+      "src": "d2_RunChurchSermonDialog:64"
     },
     {
       "from": "c-state",
@@ -204,13 +204,13 @@
         "gm_LookupEntityRecordById"
       ],
       "doc": "A sermon against a person is already planned.",
-      "src": "d2_RunChurchSermonDialog:66"
+      "src": "d2_RunChurchSermonDialog:67"
     },
     {
       "from": "c-state",
       "to": "s1",
       "doc": "A sermon is prepared but has no target.",
-      "src": "d2_RunChurchSermonDialog:70"
+      "src": "d2_RunChurchSermonDialog:71"
     },
     {
       "from": "s0",
@@ -225,7 +225,7 @@
         "cm_RequestChangeAttribute"
       ],
       "doc": "Costs 1 action point and writes 1 to object byte +0x22. Waits for the command with main_RunFrameLoop(0, 0x677c7).",
-      "src": "d2_RunChurchSermonDialog:178"
+      "src": "d2_RunChurchSermonDialog:179"
     },
     {
       "from": "s1",
@@ -238,7 +238,7 @@
         "cm_RequestChangeAttribute"
       ],
       "doc": "Picker filter type 0x400 with prompt 0x19a2. Writes the target id to +0x1e and two random values below 8 to +0x1c and +0x1d.",
-      "src": "d2_RunChurchSermonDialog:200"
+      "src": "d2_RunChurchSermonDialog:201"
     },
     {
       "from": "s2",
@@ -249,7 +249,7 @@
         "cm_RequestChangeAttribute"
       ],
       "doc": "The player withdraws the target, so the sermon stays prepared but is aimed at nobody. Writes -1 to +0x1e, +0x1c and +0x1d.",
-      "src": "d2_RunChurchSermonDialog:232"
+      "src": "d2_RunChurchSermonDialog:233"
     },
     {
       "from": "s0",
@@ -257,7 +257,7 @@
       "event": "tick",
       "guard": "!object_ok",
       "doc": "The sermon or the church was lost while the dialog was open.",
-      "src": "d2_RunChurchSermonDialog:85"
+      "src": "d2_RunChurchSermonDialog:86"
     },
     {
       "from": "s1",
@@ -265,7 +265,7 @@
       "event": "tick",
       "guard": "!object_ok",
       "doc": "The sermon or the church was lost while the dialog was open.",
-      "src": "d2_RunChurchSermonDialog:85"
+      "src": "d2_RunChurchSermonDialog:86"
     },
     {
       "from": "s2",
@@ -273,7 +273,7 @@
       "event": "tick",
       "guard": "!object_ok",
       "doc": "The sermon or the church was lost while the dialog was open.",
-      "src": "d2_RunChurchSermonDialog:85"
+      "src": "d2_RunChurchSermonDialog:86"
     },
     {
       "from": "s1",
@@ -281,7 +281,7 @@
       "event": "tick",
       "guard": "!prepared",
       "doc": "The sermon was held or reset elsewhere.",
-      "src": "d2_RunChurchSermonDialog:90"
+      "src": "d2_RunChurchSermonDialog:91"
     },
     {
       "from": "s2",
@@ -289,7 +289,7 @@
       "event": "tick",
       "guard": "!prepared",
       "doc": "The sermon was held or reset elsewhere.",
-      "src": "d2_RunChurchSermonDialog:90"
+      "src": "d2_RunChurchSermonDialog:91"
     },
     {
       "from": "s0",
@@ -297,7 +297,7 @@
       "event": "tick",
       "guard": "prepared && has_target",
       "doc": "The object now shows a prepared sermon with a target.",
-      "src": "d2_RunChurchSermonDialog:96"
+      "src": "d2_RunChurchSermonDialog:97"
     },
     {
       "from": "s1",
@@ -305,40 +305,40 @@
       "event": "tick",
       "guard": "has_target",
       "doc": "The object now shows a target.",
-      "src": "d2_RunChurchSermonDialog:96"
+      "src": "d2_RunChurchSermonDialog:97"
     },
     {
       "from": "s0",
       "to": "s1",
       "event": "tick",
       "guard": "prepared",
-      "doc": "d2_RunChurchSermonDialog:99 applies when the target id is set but does not resolve. With an unset target the refresh leaves the state unchanged.",
-      "src": "d2_RunChurchSermonDialog:99"
+      "doc": "d2_RunChurchSermonDialog:100 applies when the target id is set but does not resolve. With an unset target the refresh leaves the state unchanged.",
+      "src": "d2_RunChurchSermonDialog:100"
     },
     {
       "from": "s3",
       "to": "closed",
       "doc": "The dialog closes itself because there is nothing left to plan.",
-      "src": "d2_RunChurchSermonDialog:173"
+      "src": "d2_RunChurchSermonDialog:174"
     },
     {
       "from": "*",
       "to": "closed",
       "event": "click-cancel",
       "doc": "The player presses the cancel button.",
-      "src": "d2_RunChurchSermonDialog:247"
+      "src": "d2_RunChurchSermonDialog:248"
     },
     {
       "from": "*",
       "to": "closed",
       "event": "right-click",
       "doc": "The player right clicks, which dismisses the dialog.",
-      "src": "d2_RunChurchSermonDialog:173"
+      "src": "d2_RunChurchSermonDialog:174"
     }
   ],
   "notes": [
     "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
-    "The refresh has no branch for a prepared object without a target (d2_RunChurchSermonDialog:90-101), so state 2 is not left by the refresh when the target fields are cleared elsewhere; the withdraw click sets state 1 itself.",
+    "The refresh has no branch for a prepared object without a target (d2_RunChurchSermonDialog:91-102), so state 2 is not left by the refresh when the target fields are cleared elsewhere; the withdraw click sets state 1 itself.",
     "A redraw flag rebuilds the two text windows after each state change or refresh.",
     "GOLD uses an absolute form address and other helper names. Loop flags 0x677c7."
   ]

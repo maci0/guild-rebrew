@@ -53,9 +53,9 @@ stateDiagram-v2
 | 1 | Prechecks | automatic | `count == 0` | Rejected | There is no player to rank, so the screen does not open. |  |  | `d2_RunPlayerRankingDialog:22` |
 | 2 | Prechecks | automatic | `!tutorial_allows` | Rejected | The tutorial does not allow the ranking at this point. |  |  | `d2_RunPlayerRankingDialog:25` |
 | 3 | Prechecks | automatic |  | Dialog loop | The ranking opens. The tutorial is told that screen 10 opened, a form sized for the player count is loaded and one row per player is drawn. | `big_form = count > 6`<br>`row_step = count <= 4 ? 0x50 : 0x3a` | `d2_DispatchTutorialInput` `d2_LoadForm` `d2_SetOverlayAnimation` `d2_CenterDialogWindows` `d2_AddElementToWindow` `d2_ShowCenteredText` `d2_AddWindowValueGauge` `d2_SetElementValue` | `d2_RunPlayerRankingDialog:28` |
-| 4 | Dialog loop | right-click |  | Dialog loop | The player dismisses the ranking with the right mouse button. | `close_requested = 1` |  | `d2_RunPlayerRankingDialog:70` |
-| 5 | Dialog loop | frame | `close_requested` | Closed | The ranking disappears and the tutorial is notified. |  | `d2_DestroyForm` `d2_DispatchTutorialInput` | `d2_RunPlayerRankingDialog:74` |
-| 6 | Dialog loop | frame |  | Dialog loop | An idle frame: the ranking stays on screen unchanged. |  |  | `d2_RunPlayerRankingDialog:73` |
+| 4 | Dialog loop | right-click |  | Dialog loop | The player dismisses the ranking with the right mouse button. | `close_requested = 1` |  | `d2_RunPlayerRankingDialog:77` |
+| 5 | Dialog loop | frame | `close_requested` | Closed | The ranking disappears and the tutorial is notified. |  | `d2_DestroyForm` `d2_DispatchTutorialInput` | `d2_RunPlayerRankingDialog:81` |
+| 6 | Dialog loop | frame |  | Dialog loop | An idle frame: the ranking stays on screen unchanged. |  |  | `d2_RunPlayerRankingDialog:80` |
 
 ## Events
 
@@ -79,7 +79,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunPlayerRankingDialog` | C source | RELOC | GOLDTL `0x005d46d0` | [`d2_RunPlayerRankingDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunPlayerRankingDialog.c) |
+| `d2_RunPlayerRankingDialog` | C source | RELOC | GOLDTL `0x005d46d0` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 
 ## Notes
 

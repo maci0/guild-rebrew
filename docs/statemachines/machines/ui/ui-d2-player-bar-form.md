@@ -65,8 +65,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_InitPlayerBar` | C source | RELOC | GOLDTL `0x0052a0c0` | [`d2_InitPlayerBar.c`](../../../../src/Develop/Units/d2.v1/d2_InitPlayerBar.c) |
-| `d2_RestoreHudAfterDialog` | C source | RELOC | GOLDTL `0x0052a2d0` | [`d2_RestoreHudAfterDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RestoreHudAfterDialog.c) |
+| `d2_InitPlayerBar` | C source | RELOC | GOLDTL `0x0052a0c0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d2_RestoreHudAfterDialog` | C source | RELOC | GOLDTL `0x0052a2d0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Notes
 

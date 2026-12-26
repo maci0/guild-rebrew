@@ -100,7 +100,7 @@
         "queued = 1"
       ],
       "doc": "The player holds the first scroll arrow.",
-      "src": "d2_UpdateMouseHoverAndScroll:54"
+      "src": "d2_UpdateMouseHoverAndScroll:55"
     },
     {
       "from": "ready",
@@ -110,7 +110,7 @@
         "queued = -1"
       ],
       "doc": "The player holds the second scroll arrow.",
-      "src": "d2_UpdateMouseHoverAndScroll:61"
+      "src": "d2_UpdateMouseHoverAndScroll:62"
     },
     {
       "from": "ready",
@@ -120,7 +120,7 @@
         "queued = 1"
       ],
       "doc": "The player turns the wheel one way.",
-      "src": "d2_UpdateMouseHoverAndScroll:74"
+      "src": "d2_UpdateMouseHoverAndScroll:75"
     },
     {
       "from": "ready",
@@ -130,7 +130,7 @@
         "queued = -1"
       ],
       "doc": "The player turns the wheel the other way.",
-      "src": "d2_UpdateMouseHoverAndScroll:71"
+      "src": "d2_UpdateMouseHoverAndScroll:72"
     },
     {
       "from": "arrow",
@@ -140,7 +140,7 @@
         "d2_ScrollWindow"
       ],
       "doc": "The list moves by one step. Holding the button repeats this, which scrolls at a steady pace.",
-      "src": "d2_UpdateMouseHoverAndScroll:56"
+      "src": "d2_UpdateMouseHoverAndScroll:57"
     },
     {
       "from": "arrow",
@@ -149,7 +149,7 @@
         "queued = 0"
       ],
       "doc": "The last step is still moving or an input field has the mouse, so nothing is added.",
-      "src": "d2_UpdateMouseHoverAndScroll:56"
+      "src": "d2_UpdateMouseHoverAndScroll:57"
     },
     {
       "from": "wheel",
@@ -159,7 +159,7 @@
         "d2_ScrollWindow"
       ],
       "doc": "The list under the cursor moves by one step.",
-      "src": "d2_UpdateMouseHoverAndScroll:69"
+      "src": "d2_UpdateMouseHoverAndScroll:70"
     },
     {
       "from": "wheel",
@@ -168,7 +168,7 @@
         "queued = 0"
       ],
       "doc": "No scrollable window is under the cursor or an input field has the mouse.",
-      "src": "d2_UpdateMouseHoverAndScroll:69"
+      "src": "d2_UpdateMouseHoverAndScroll:70"
     }
   ],
   "notes": [

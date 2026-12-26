@@ -82,7 +82,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunChooseMissionWarning` | C source | RELOC | GOLDTL `0x0053cf30` | [`d2_RunChooseMissionWarning.c`](../../../../src/Develop/Units/d2.v1/d2_RunChooseMissionWarning.c) |
+| `d2_RunChooseMissionWarning` | C source | RELOC | GOLDTL `0x0053cf30` | [`main_chargen.c`](../../../../src/Develop/DieGildeAddOn/main/main_chargen.c) |
 
 ## Notes
 

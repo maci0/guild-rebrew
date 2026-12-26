@@ -59,7 +59,7 @@ stateDiagram-v2
 | Restore saved tab |  | choice | The panel reopens on the tab the player used last time. |  |
 | 0 Geld (money) form visible | `0` | normal | The player sees the money overview of the dynasty. |  |
 | 1 Gebaeude (buildings) list visible | `1` | normal | The player sees the list of owned buildings. Each row is a button that opens the building's detail view. |  |
-| 2 Meister (masters) list visible | `2` | normal | Each frame the wage gauges are compared with their cached values and changes are sent with cm_RequestChangeAttribute (d2_OpenPlayerStats:109-132). |  |
+| 2 Meister (masters) list visible | `2` | normal | Each frame the wage gauges are compared with their cached values and changes are sent with cm_RequestChangeAttribute (d2_OpenPlayerStats:110-130). |  |
 | Building detail dialog |  | normal | The panel group is hidden while d2_ShowBuildingStatsDetail runs. |  |
 
 ## Transitions
@@ -78,16 +78,16 @@ stateDiagram-v2
 | 9 | 2 Meister (masters) list visible | tab-gebaeude |  | 1 Gebaeude (buildings) list visible | The player clicks the buildings tab. The masters list is hidden and the buildings list appears. |  | `d2_SetFormVisibility` | `d2_OpenPlayerStats:57` |
 | 10 | 0 Geld (money) form visible | tab-meister | `meister_ok` | 2 Meister (masters) list visible | The player clicks the masters tab. The money page is hidden and the masters list with wage gauges appears. |  | `d2_SetFormVisibility` | `d2_OpenPlayerStats:62` |
 | 11 | 1 Gebaeude (buildings) list visible | tab-meister | `meister_ok` | 2 Meister (masters) list visible | The player clicks the masters tab. The buildings list is hidden and the masters list with wage gauges appears. |  | `d2_SetFormVisibility` | `d2_OpenPlayerStats:62` |
-| 12 | 1 Gebaeude (buildings) list visible | building-row |  | Building detail dialog | The player clicks a building row. The panel is hidden and that building's detail statistics open on top. |  | `d2_SetGroupVisibility` `d2_ShowBuildingStatsDetail` | `d2_OpenPlayerStats:77` |
-| 13 | Building detail dialog | detail-closed |  | 1 Gebaeude (buildings) list visible | The player closed the building detail view. The statistics panel becomes visible again on the buildings tab. |  | `d2_SetGroupVisibility` | `d2_OpenPlayerStats:90` |
-| 14 | 2 Meister (masters) list visible | scroll-down |  | 2 Meister (masters) list visible | The player presses the scrollbar down arrow. The masters list moves one step down. |  | `d2_ScrollWindow` | `d2_OpenPlayerStats:100` |
-| 15 | 2 Meister (masters) list visible | scroll-up |  | 2 Meister (masters) list visible | The player presses the scrollbar up arrow. The masters list moves one step up. |  | `d2_ScrollWindow` | `d2_OpenPlayerStats:104` |
+| 12 | 1 Gebaeude (buildings) list visible | building-row |  | Building detail dialog | The player clicks a building row. The panel is hidden and that building's detail statistics open on top. |  | `d2_SetFormControlsEnabled` `d2_ShowBuildingStatsDetail` | `d2_OpenPlayerStats:77` |
+| 13 | Building detail dialog | detail-closed |  | 1 Gebaeude (buildings) list visible | The player closed the building detail view. The statistics panel becomes visible again on the buildings tab. |  | `d2_SetFormControlsEnabled` | `d2_OpenPlayerStats:91` |
+| 14 | 2 Meister (masters) list visible | scroll-down |  | 2 Meister (masters) list visible | The player presses the scrollbar down arrow. The masters list moves one step down. |  | `d2_ScrollWindow` | `d2_OpenPlayerStats:101` |
+| 15 | 2 Meister (masters) list visible | scroll-up |  | 2 Meister (masters) list visible | The player presses the scrollbar up arrow. The masters list moves one step up. |  | `d2_ScrollWindow` | `d2_OpenPlayerStats:105` |
 | 16 | 0 Geld (money) form visible | right-click |  | 0 Geld (money) form visible | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenPlayerStats:48` |
 | 17 | 1 Gebaeude (buildings) list visible | right-click |  | 1 Gebaeude (buildings) list visible | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenPlayerStats:48` |
 | 18 | 2 Meister (masters) list visible | right-click |  | 2 Meister (masters) list visible | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenPlayerStats:48` |
-| 19 | 0 Geld (money) form visible | automatic | `close_requested` | Not running | The panel closes while the money tab is shown. That tab is remembered for the next opening and the tutorial is told. | `saved_tab = 0`<br>`close_requested = 0` | `d2_ClearRadioGroup` `d2_DestroyForm` `d2_DispatchTutorialInput` | `d2_OpenPlayerStats:134` |
-| 20 | 1 Gebaeude (buildings) list visible | automatic | `close_requested` | Not running | The panel closes while the buildings tab is shown. That tab is remembered for the next opening and the tutorial is told. | `saved_tab = 1`<br>`close_requested = 0` | `d2_ClearRadioGroup` `d2_DestroyForm` `d2_DispatchTutorialInput` | `d2_OpenPlayerStats:134` |
-| 21 | 2 Meister (masters) list visible | automatic | `close_requested` | Not running | The panel closes while the masters tab is shown. That tab is remembered for the next opening and the tutorial is told. | `saved_tab = 2`<br>`close_requested = 0` | `d2_ClearRadioGroup` `d2_DestroyForm` `d2_DispatchTutorialInput` | `d2_OpenPlayerStats:134` |
+| 19 | 0 Geld (money) form visible | automatic | `close_requested` | Not running | The panel closes while the money tab is shown. That tab is remembered for the next opening and the tutorial is told. | `saved_tab = 0`<br>`close_requested = 0` | `d2_ClearRadioGroup` `d2_DestroyForm` `d2_DispatchTutorialInput` | `d2_OpenPlayerStats:132` |
+| 20 | 1 Gebaeude (buildings) list visible | automatic | `close_requested` | Not running | The panel closes while the buildings tab is shown. That tab is remembered for the next opening and the tutorial is told. | `saved_tab = 1`<br>`close_requested = 0` | `d2_ClearRadioGroup` `d2_DestroyForm` `d2_DispatchTutorialInput` | `d2_OpenPlayerStats:132` |
+| 21 | 2 Meister (masters) list visible | automatic | `close_requested` | Not running | The panel closes while the masters tab is shown. That tab is remembered for the next opening and the tutorial is told. | `saved_tab = 2`<br>`close_requested = 0` | `d2_ClearRadioGroup` `d2_DestroyForm` `d2_DispatchTutorialInput` | `d2_OpenPlayerStats:132` |
 
 ## Events
 
@@ -116,11 +116,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_OpenPlayerStats` | C source | RELOC | GOLDTL `0x005c8c40` | [`d2_OpenPlayerStats.c`](../../../../src/Develop/Units/d2.v1/d2_OpenPlayerStats.c) |
+| `d2_OpenPlayerStats` | C source | RELOC | GOLDTL `0x005c8c40` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Notes
 
 - The row and scroll buttons are tested in every tab while their form exists, but modeled only in the tab where it is visible.
 - When the masters list form is -1 but the saved tab is 2, tab 2 is still preselected and no sub form is visible (d2_SetFormVisibility is called with -1). The masters button is disabled at d2_OpenPlayerStats:45.
-- While the money form exists d2_PopulateInventoryGrid:84-93 refills it every frame, whatever tab is shown. Closing also destroys the three sub forms (d2_OpenPlayerStats:138-146).
+- While the money form exists d2_PopulateInventoryGrid:84-93 refills it every frame, whatever tab is shown. Closing also destroys the three sub forms (d2_OpenPlayerStats:136-144).
 - The file header comment describes a scripted scene driver. The code is the statistics panel described here.

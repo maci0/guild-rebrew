@@ -100,7 +100,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_ShowGesetzDialog` | C source | RELOC | GOLDTL `0x005d6540` | [`d2_ShowGesetzDialog.c`](../../../../src/Develop/Units/d2.v1/d2_ShowGesetzDialog.c) |
+| `d2_ShowGesetzDialog` | C source | RELOC | GOLDTL `0x005d6540` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 
 ## Notes
 

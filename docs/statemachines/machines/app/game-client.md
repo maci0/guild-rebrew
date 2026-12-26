@@ -101,7 +101,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `WinMain` | native disassembly | RELOC | GOLDTL `0x00544c50` | [`WinMain.c`](../../../../src/Develop/DieGildeAddOn/game/WinMain.c) |
-| `main_RunGameLoop` | native disassembly | RELOC | GOLDTL `0x005438c0` | [`main_RunGameLoop.c`](../../../../src/Develop/DieGildeAddOn/game/main_RunGameLoop.c) |
+| `main_RunGameLoop` | native disassembly | RELOC | GOLDTL `0x005438c0` | [`main_loop.c`](../../../../src/Develop/DieGildeAddOn/main/main_loop.c) |
 
 ## Notes
 

@@ -50,11 +50,11 @@ stateDiagram-v2
 | 0 | Idle | start |  | NPC or player | An office holder starts Gegenspionage (counter espionage) to uncover spies. |  |  | `gm_HandleGegenspionage:1` |
 | 1 | NPC or player | automatic | `!is_player && ap < 4` | Returned | The AI person has fewer than the 4 action points needed and cannot afford the action. Code 0x20 reports that to the AI caller; the exact meaning of the bit was not established. | `ret = 0x20` |  | `gm_HandleGegenspionage:16` |
 | 2 | NPC or player | automatic | `!is_player` | Returned | The AI person spends 4 points and every spying action against it is ended early. The result tells the AI whether a spy was found (0x12) or not (2). | `ap -= 4`<br>`ret = spy_found ? 0x12 : 2` | `cm_RequestModifyHealth` `he_StartHandlungSearch` `he_fn_Handlung` `cm_SendSetHE` `cm_SendCopyEntityData` | `gm_HandleGegenspionage:25` |
-| 3 | NPC or player | automatic |  | Modal dialog open | The human player is asked to confirm the counter espionage. |  | `d2_LoadForm` `io_AppendText` `d2_GetWindowListItem` | `gm_HandleGegenspionage:38` |
-| 4 | Modal dialog open | ok | `blocker_ok` | Returned | The player confirms: 4 points are spent, spying actions against the player end, and a box lists each spy (text 0x1db9) or says none was found (text 0x1dba). | `ap -= 4`<br>`ret = 2` | `d2_CheckActionBlocker` `io_FormatTextBuffer` `cm_RequestModifyHealth` `he_StartHandlungSearch` `he_fn_Handlung` `cm_SendSetHE` `cm_SendCopyEntityData` `d2_ShowModalMessageBox` | `gm_HandleGegenspionage:48` |
-| 5 | Modal dialog open | ok | `!blocker_ok` | Modal dialog open | The player confirms with fewer than 4 action points: message 0x74 says so, nothing is spent and the form stays open. |  | `d2_CheckActionBlocker` `d2_ShowModalMessageBox` | `gm_HandleGegenspionage:49` |
-| 6 | Modal dialog open | cancel |  | Returned | The player cancels. Nothing is spent. | `ret = 2` |  | `gm_HandleGegenspionage:78` |
-| 7 | Modal dialog open | right-click |  | Returned | A right click closes the form like cancel. | `ret = 2` |  | `gm_HandleGegenspionage:82` |
+| 3 | NPC or player | automatic |  | Modal dialog open | The human player is asked to confirm the counter espionage. |  | `d2_LoadForm` `io_AppendText` `d2_GetWindowListItem` | `gm_HandleGegenspionage:39` |
+| 4 | Modal dialog open | ok | `blocker_ok` | Returned | The player confirms: 4 points are spent, spying actions against the player end, and a box lists each spy (text 0x1db9) or says none was found (text 0x1dba). | `ap -= 4`<br>`ret = 2` | `d2_CheckActionBlocker` `io_FormatTextBuffer` `cm_RequestModifyHealth` `he_StartHandlungSearch` `he_fn_Handlung` `cm_SendSetHE` `cm_SendCopyEntityData` `d2_ShowModalMessageBox` | `gm_HandleGegenspionage:49` |
+| 5 | Modal dialog open | ok | `!blocker_ok` | Modal dialog open | The player confirms with fewer than 4 action points: message 0x74 says so, nothing is spent and the form stays open. |  | `d2_CheckActionBlocker` `d2_ShowModalMessageBox` | `gm_HandleGegenspionage:50` |
+| 6 | Modal dialog open | cancel |  | Returned | The player cancels. Nothing is spent. | `ret = 2` |  | `gm_HandleGegenspionage:80` |
+| 7 | Modal dialog open | right-click |  | Returned | A right click closes the form like cancel. | `ret = 2` |  | `gm_HandleGegenspionage:84` |
 
 ## Events
 
@@ -79,9 +79,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_HandleGegenspionage` | C source | RELOC | GOLDTL `0x005d71f0` | [`gm_HandleGegenspionage.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleGegenspionage.c) |
+| `gm_HandleGegenspionage` | C source | RELOC | GOLDTL `0x005d71f0` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 
 ## Notes
 
-- The player path always returns 2 (gm_HandleGegenspionage:87).
-- The two paths end a spying action differently. The AI path sets both time fields +0x52 and +0xc8 of the action to the current game time and sends it with cm_SendSetHE(action +0x70, action) (gm_HandleGegenspionage:29-31); the player path sets only +0x52 and sends cm_SendSetHE(0, action) (gm_HandleGegenspionage:62-64).
+- The player path always returns 2 (gm_HandleGegenspionage:89).
+- The two paths end a spying action differently. The AI path sets both time fields +0x52 and +0xc8 of the action to the current game time and sends it with cm_SendSetHE(action +0x70, action) (gm_HandleGegenspionage:30-32); the player path sets only +0x52 and sends cm_SendSetHE(0, action) (gm_HandleGegenspionage:64-66).

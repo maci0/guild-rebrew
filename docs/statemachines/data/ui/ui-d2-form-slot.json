@@ -129,7 +129,7 @@
         "CloseVfsStream",
         "d2_PositionControl"
       ],
-      "src": "d2_LoadForm:244",
+      "src": "d2_LoadForm:245",
       "doc": "The file (version 2 with 0x101c byte records, or the older 0xed4 byte layout) is read, one window per record is created and counted, the slot is marked used, d2_CurrentFormIndex is set to it and the form is moved back inside the viewport when it sticks out on the right."
     },
     {

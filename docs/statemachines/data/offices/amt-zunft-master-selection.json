@@ -216,7 +216,7 @@
       "to": "done",
       "guard": "total < 3 || candidates == 0",
       "doc": "Fewer than three workshops or no owner of the right profession: the guild is too small for a master.",
-      "src": "amt_calc_zuenfte:93"
+      "src": "amt_calc_zuenfte:97"
     },
     {
       "from": "count",
@@ -225,21 +225,21 @@
         "gm_StartFilteredEntitySearch"
       ],
       "doc": "The guild is large enough. Its guild house is looked for.",
-      "src": "amt_calc_zuenfte:94"
+      "src": "amt_calc_zuenfte:98"
     },
     {
       "from": "house",
       "to": "build",
       "guard": "guild_house == 0",
       "doc": "No guild house stands yet, so one is ordered before a master can be named.",
-      "src": "amt_calc_zuenfte:95"
+      "src": "amt_calc_zuenfte:99"
     },
     {
       "from": "house",
       "to": "done",
       "guard": "guild_house == 2",
       "doc": "The guild house exists but is still under construction, so no master is named.",
-      "src": "amt_calc_zuenfte:141"
+      "src": "amt_calc_zuenfte:153"
     },
     {
       "from": "house",
@@ -248,7 +248,7 @@
         "gm_CalcPersonWealth"
       ],
       "doc": "The guild house stands. The master is chosen by wealth.",
-      "src": "amt_calc_zuenfte:143"
+      "src": "amt_calc_zuenfte:155"
     },
     {
       "from": "build",
@@ -263,7 +263,7 @@
         "cm_SendCopyEntityData"
       ],
       "doc": "A random unused plot is taken, falling back to the first nonzero entry. A message of type 0xd asks to build the prototype for the city character at the plot position and yaw.",
-      "src": "amt_calc_zuenfte:134"
+      "src": "amt_calc_zuenfte:146"
     },
     {
       "from": "build",
@@ -275,7 +275,7 @@
         "ReportMessage"
       ],
       "doc": "Text: amt_calc_zuenfte(): could not find a free place...",
-      "src": "amt_calc_zuenfte:137"
+      "src": "amt_calc_zuenfte:149"
     },
     {
       "from": "select",
@@ -290,7 +290,7 @@
         "amt_NotifyOfficeAppointed"
       ],
       "doc": "A richer member replaces the current guild master. Players are told who lost and who got the office.",
-      "src": "amt_calc_zuenfte:173"
+      "src": "amt_calc_zuenfte:185"
     },
     {
       "from": "select",
@@ -304,19 +304,19 @@
         "amt_NotifyOfficeAppointed"
       ],
       "doc": "The seat was empty and the richest member becomes guild master. Players are told.",
-      "src": "amt_calc_zuenfte:178"
+      "src": "amt_calc_zuenfte:190"
     },
     {
       "from": "select",
       "to": "done",
       "doc": "The current guild master is still the richest member, so nothing changes.",
-      "src": "amt_calc_zuenfte:171"
+      "src": "amt_calc_zuenfte:183"
     }
   ],
   "notes": [
     "The candidate list holds at most 16 owners. The building scan stops once 16 candidates are collected, so total can undercount in large towns.",
     "The appointment is a status 1 system command for the council slot of the role. The function does not wait for it.",
     "The slot of the role is found by scanning slots 36 down to 0.",
-    "Bit 1 (value 1) of building word +0x5a marks a building under construction. gm_HandleHausbau clears it when the construction finishes (gm_HandleHausbau:461, cm_RequestChangeBits(id, 0x5a, 2, 0, 1)); the building is created with the flag word taken from the allocation packet (cm_ExAllocRaum:38). Buildings still under construction are ignored as members, and a guild house still under construction blocks the selection."
+    "Bit 1 (value 1) of building word +0x5a marks a building under construction. gm_HandleHausbau clears it when the construction finishes (gm_HandleHausbau:474, cm_RequestChangeBits(id, 0x5a, 2, 0, 1)); the building is created with the flag word taken from the allocation packet (cm_ExAllocRaum:38). Buildings still under construction are ignored as members, and a guild house still under construction blocks the selection."
   ]
 }

@@ -161,7 +161,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_UpdateOwnerBuildings` | native disassembly | RELOC | GOLDTL `0x005422c0` | [`gm_UpdateOwnerBuildings.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateOwnerBuildings.c) |
+| `gm_UpdateOwnerBuildings` | native disassembly | RELOC | GOLDTL `0x005422c0` | [`main_loop.c`](../../../../src/Develop/DieGildeAddOn/main/main_loop.c) |
 
 ## Notes
 

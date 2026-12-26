@@ -2553,7 +2553,6 @@ int gm_CanTradeWithObject(BUILDING_RECORD* building, OBJECT_INSTANCE* target)
 
 /* --- ob_TransportFromLager.c --- */
 
-static const double dbl_1_1 = 1.1;
 extern Slot_778da0 d2_StockUiSlots[16];
 extern Slot_778da0 d2_TradeCartUiSlots[8];
 /*
@@ -2636,7 +2635,7 @@ int ob_TransportFromLager(
 				if (transfer_quantity > 0) {
 					if (charge_for_goods) {
 						if (*market_building_prototype == '\n') {
-							unit_price = gm_GetSeasonPrice(*trade_ui_slot, market_index) * *&dbl_1_1;
+							unit_price = gm_GetSeasonPrice(*trade_ui_slot, market_index) * 1.1;
 						}
 						else {
 							unit_price =
@@ -3036,7 +3035,6 @@ typedef struct {
 extern char* d2_InventoryPanelEntity;
 extern int d2_SelectedEntityUiFlags;
 extern D2_FORM_RECORD d2_Forms[];
-static const float flt_0_008 = 0.008f;
 extern D2_ITEM_BUTTON d2_InventoryItemButtons[6];
 extern int d2_ScrollbarDownButtonId;
 extern int d2_ScrollbarUpButtonId;
@@ -3051,17 +3049,12 @@ extern char* d2_SelectedBuilding;
 #define lpObjektePROT g_item_def_table
 #define gm_GameTime gm_CurrentYear
 #define d2_ClearSelectedControl d2_ResetSelectedControl
-#define str_Handel_Handel_Transport "Handel\\Handel_Transport"
-#define str_panel_infopanel_marktstand "panel\\infopanel_marktstand"
 #define PANEL_FORM_ID s1.panel_form_id
 #define TRADE_TOWN_INDEX trade_town_index
 #define s2 s1
 #define s4 s3
 #else
 
-static char str_panel_infopanel_marktstand[] = "panel\\infopanel_marktstand";
-
-extern char str_Handel_Handel_Transport[];
 #define PANEL_FORM_ID panel_form_id
 #define TRADE_TOWN_INDEX s1.trade_town_index
 #define cart_slot v24
@@ -3199,7 +3192,7 @@ int d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)
 			trade_building = buildingArg;
 			s4.market_stall_mode = modeFlags & 8;
 			if (s4.market_stall_mode != 0) {
-				vA4 = d2_LoadForm(d2_ViewportWidth - 0x68, 0x106, str_panel_infopanel_marktstand);
+				vA4 = d2_LoadForm(d2_ViewportWidth - 0x68, 0x106, "panel\\infopanel_marktstand");
 				for (i = 0; i < 7; i++) {
 					int d;
 
@@ -3306,7 +3299,7 @@ int d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)
 
 			/* 0x5bacd6: open the panel window and select its fourth page */
 			d2_DispatchTutorialInput(0x23, buildingArg, 0, 0);
-			PANEL_FORM_ID = d2_LoadForm(0, 0, str_Handel_Handel_Transport);
+			PANEL_FORM_ID = d2_LoadForm(0, 0, (char*) "Handel\\Handel_Transport");
 			d2_CenterDialogWindows(PANEL_FORM_ID);
 			d2_SetForm(PANEL_FORM_ID, 4);
 
@@ -4719,8 +4712,7 @@ int d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)
 						do {
 							int ent = e->entity_ptr;
 							if (ent != 0 && e->is_selected != 0) {
-								repair_price = eval_ObjektPreis2Credits(*(unsigned short*) ent, 0x64) *
-											   *(float*) ((int) &flt_0_008);
+								repair_price = eval_ObjektPreis2Credits(*(unsigned short*) ent, 0x64) * 0.008f;
 								s4.v98 = 0x64 - *(unsigned char*) (ent + 0x12);
 								if (s4.v98 > max_loss) {
 									max_loss = s4.v98;
@@ -9926,9 +9918,6 @@ typedef struct {
 
 extern int g_10161cc[];
 
-/* ADDRESS: GOLDTL 0x006abb00 */
-int d2_InventoryPanelWindowId = 0xffffffff;
-
 /* ADDRESS: GOLD 0x005ba080 */
 /* ADDRESS: GOLDTL 0x005c5b10 */
 /* ADDRESS: GOLDDETL 0x005a7d90 */
@@ -12748,3 +12737,247 @@ void d2_OpenPlayerStats(void)
 	}
 	d2_DispatchTutorialInput(0x13, 0, 1, 0);
 }
+
+/* ADDRESS: GOLDTL 0x006abb00 */
+int d2_InventoryPanelWindowId = 0xffffffff;
+
+struct Ent;
+struct Cmd;
+
+unsigned int gm_LowerTargetStandingWithPeers(ENTITY_RECORD_VIEW* actor, unsigned int* request);
+int gm_ObjBefriendThreeRivals(struct Ent* ent, int* arg);
+int gm_ObjBoostEntityHealth(struct Ent* ent, struct Cmd* cmd);
+int gm_ObjDisruptTargetRivals(ENTITY_RECORD* obj, int* arg);
+
+#if defined(REBREW_GOLD)
+int ai_PrivilegeAction33AlwaysAllowed(void);
+#define OFFER_017C_CALLBACK ai_PrivilegeAction33AlwaysAllowed
+#elif defined(REBREW_GOLDDETL)
+int CheckGameDisc(void);
+#define OFFER_017C_CALLBACK CheckGameDisc
+#else
+#define OFFER_017C_CALLBACK gm_AlwaysAllowSpecialObjectUse
+#endif
+
+/*
+ * Special-object offer table (65 items + zero sentinel).
+ *
+ * Fields (Offer in offer.h):
+ *   id         - A_Obj.dat object ID
+ *   reuseDelay - active duration in game minutes (gm_TickStampedItems); 0 consumes on use
+ *   crimeKind  - gm_LawEntries index for gm_TryRecordCrime (-1 = legal)
+ *   aiWeight   - AI desire multiplier (ai_RunUseObject*)
+ *   flags      - entity +0x1ec bit blocking repeat use (bits 15 and 25 unused)
+ *   run        - effect callback (0 = passive/timed effect only)
+ *   textId     - use-prompt text ID (d2_ConfirmUseObjekt; result text is textId + 1)
+ *   level      - item tier (1..6)
+ */
+#define ONCE 0
+#define MINS(m) (m)
+#define HRS(h) ((h) * 60)
+#define DAYS(d) ((d) * 24 * 60)
+
+#define CRIME_NONE (-1)
+#define CRIME_PAMPHLET 3    /* law 3: HE_PAMPHLET (he_events.c) */
+#define CRIME_PARFUEM 17    /* law 0x11: perfumes (ai_ScoreUseParfuem) */
+#define CRIME_TRANK 18      /* law 0x12: potions (ai_ScoreUseTrank) */
+#define CRIME_SABOTAGE 24   /* law 0x18: HE_SABOTAGE (he_actions.c) */
+#define CRIME_VERFLUCHEN 28 /* law 0x1c: Verfluchen / action 0x9d (he_zigeuner.c) */
+
+#define NO_FLAG 0u
+#define FLAG(bit) (1u << (bit))
+#define NO_EFFECT 0
+
+/* ADDRESS: GOLDTL 0x006abb08 */
+/* ADDRESS: GOLD 0x0062c420 */
+/* ADDRESS: GOLDDETL 0x006556d8 */
+/* ADDRESS: GOLDDE 0x0062c420 */
+Offer gm_SpecialObjectOffers[66] = {
+	/* Building line 0x29..0x2b (spiel_data.c). */
+	/* Ansehen: office lvl 1..3 favor +10. */
+	{0x0155, DAYS(3), CRIME_NONE, 2.0f, NO_FLAG, NO_EFFECT, 0x101a, 1},
+	/* Ansehen: office lvl 4..7 favor +10. */
+	{0x0157, DAYS(3), CRIME_NONE, 3.0f, NO_FLAG, NO_EFFECT, 0x101e, 2},
+	/* Ansehen: office lvl 8..9 favor +7. */
+	{0x0159, DAYS(3), CRIME_NONE, 4.0f, NO_FLAG, NO_EFFECT, 0x1022, 3},
+	/* Sicherheit: skill 3 +1/6. */
+	{0x015a, DAYS(3), CRIME_NONE, 4.0f, NO_FLAG, NO_EFFECT, 0x1024, 3},
+
+	/* Building line 0x32..0x34 (spiel_data.c). */
+	/* APS: +1 AP/round. */
+	{0x015b, DAYS(4), CRIME_NONE, 3.0f, NO_FLAG, NO_EFFECT, 0x1026, 1},
+	/* Sicherheit: cancels and blocks HE_PAMPHLET. */
+	{0x015c, DAYS(3), CRIME_NONE, 2.5f, NO_FLAG, gm_ObjTriggerAction0x35, 0x1028, 1},
+	/* Ansehen: office lvl 1..3 favor +10. */
+	{0x015d, DAYS(5), CRIME_NONE, 2.5f, NO_FLAG, NO_EFFECT, 0x102a, 2},
+	/* Ansehen: office lvl 4..7 favor +8. */
+	{0x015f, DAYS(4), CRIME_NONE, 2.5f, NO_FLAG, NO_EFFECT, 0x102e, 3},
+
+	/* Building line 0x2f..0x31 (spiel_data.c). */
+	/* Military: halves worker level in target own building. */
+	{0x0161, ONCE, CRIME_NONE, 2.0f, FLAG(0), gm_ObjHalveWorkerLevel, 0x1032, 1},
+	/* Dynastie: Spinning Top (child skill 1). */
+	{0x0162, ONCE, CRIME_NONE, 1.0f, FLAG(1), gm_BoostEntitySkill1, 0x1034, 1},
+	/* Dynastie: Stone Soldier (child skill 3). */
+	{0x0163, ONCE, CRIME_NONE, 1.0f, FLAG(2), gm_BoostEntitySkill3, 0x1036, 2},
+	/* Dynastie: Slate Board (child skill 4). */
+	{0x0164, ONCE, CRIME_NONE, 1.0f, FLAG(3), gm_BoostEntitySkill4, 0x1038, 2},
+	/* Ansehen: office lvl 8..9 favor +7. */
+	{0x0165, DAYS(3), CRIME_NONE, 5.0f, NO_FLAG, NO_EFFECT, 0x103a, 3},
+	/* Ansehen: office lvl 8..9 favor +15. */
+	{0x0166, DAYS(1), CRIME_NONE, 1.0f, NO_FLAG, NO_EFFECT, 0x103c, 3},
+
+	/* Building line 0x14..0x16 (spiel_data.c). */
+	/* Dynastie/Ansehen: Poem (+25 opposite-gender favor). */
+	{0x0167, ONCE, CRIME_NONE, 2.0f, FLAG(4), gm_ObjGrantAffinity25, 0x103e, 1},
+	/* Gemeinheit: Hasstirade / Tirade of Hatred (-40 mutual favor). */
+	{0x0169, ONCE, CRIME_PAMPHLET, 6.0f, FLAG(5), (OfferEffect) gm_ObjLowerMutualAffinity, 0x1042, 2},
+	/* Bildung: +1 random skill. */
+	{0x0168, ONCE, CRIME_NONE, 2.5f, FLAG(6), gm_ObjBoostOneSkill, 0x1040, 1},
+	/* Gemeinheit: Brief_aus_Rom / Letter from Rome (-20 favor with 3 office holders). */
+	{0x016a, ONCE, CRIME_PAMPHLET, 3.5f, FLAG(7), (OfferEffect) gm_LowerTargetStandingWithPeers, 0x1044, 2},
+	/* Ansehen: +7 favor from own workers. */
+	{0x016b, DAYS(3), CRIME_NONE, 3.0f, NO_FLAG, NO_EFFECT, 0x1046, 3},
+	/* Bildung: +2 random skills. */
+	{0x016c, ONCE, CRIME_NONE, 3.8f, FLAG(8), gm_ObjBoostTwoSkills, 0x1048, 3},
+
+	/* Building line 0x21..0x23 (spiel_data.c; law 0x11 Parfuem). */
+	/* Sicherheit: 1.5x duel hit chance. */
+	{0x016f, DAYS(1), CRIME_PARFUEM, 1.5f, NO_FLAG, NO_EFFECT, 0x104e, 2},
+	/* Gemeinheit: Blume_der_Zwietracht / Bloom of Discord (-25 mutual favor). */
+	{0x016d, ONCE, CRIME_PARFUEM, 2.0f, FLAG(18), gm_ObjCreateMutualRivalry, 0x104a, 1},
+	/* Dynastie/Ansehen: Musk Scent (+20 favor with 3 opposite-gender). */
+	{0x0170, ONCE, CRIME_PARFUEM, 1.5f, FLAG(9), gm_ObjBefriendThreeRivals, 0x1050, 2},
+	/* Sicherheit (ai_StartUseObjectSicherheit). */
+	{0x0171, DAYS(1), CRIME_PARFUEM, 1.5f, NO_FLAG, NO_EFFECT, 0x1052, 3},
+
+	/* Building line 0x17..0x19 (spiel_data.c). */
+	/* APS: +2 AP. */
+	{0x0173, ONCE, CRIME_TRANK, 1.0f, FLAG(10), gm_ObjGrant2ActionPoints, 0x1056, 1},
+	/* Unversehrtheit: Lebenselexir (+10% health on >= 0.66 roll). */
+	{0x0175, ONCE, CRIME_TRANK, 4.0f, FLAG(11), gm_ObjBoostEntityHealth, 0x105a, 2},
+	/* Gemeinheit: Kroetenschleim / Toad Slime (action 0x76 smoke, target affliction). */
+	{0x0177, HRS(3), CRIME_SABOTAGE, 1.2f, FLAG(12), gm_ObjInflictTargetAffliction, 0x105e, 3},
+	/* Gemeinheit: Unkendunk / Stink Bomb (halves target building output). */
+	{0x0178, HRS(3), CRIME_SABOTAGE, 1.9f, FLAG(13), gm_UseSmokeOrUnkendunkEffect, 0x1060, 3},
+
+	/* Building line 0x35..0x37 (spiel_data.c; law 0x12 Trank). */
+	/* Gemeinheit: Starkbier / Strong Beer (skills 3, 2 -1/6 for 24h). */
+	{0x017b, DAYS(1), CRIME_TRANK, 1.5f, FLAG(14), gm_UseSkillModifier82Stats3And2, 0x1066, 2},
+	/* Sicherheit: blocks attack/robbery events (23h 20m, literally 1400 min). */
+	{0x017c, MINS(1400), CRIME_TRANK, 1.5f, NO_FLAG, OFFER_017C_CALLBACK, 0x1068, 2},
+	/* Gemeinheit: Schaedelbrand / Skullfire (skill 0 -1/6, skill 4 -1/3 for 24h). */
+	{0x017d, DAYS(1), CRIME_TRANK, 1.5f, FLAG(16), gm_UseSkillModifier82Stats0And4, 0x106a, 3},
+	/* Unversehrtheit: reduces first affliction bitfield at entity +0x2c. */
+	{0x017e, ONCE, CRIME_TRANK, 1.5f, FLAG(17), gm_ObjCureFirstAffliction, 0x106c, 3},
+
+	/* Graveyard line 0x48..0x4a (spiel_data.c). */
+	/* Ansehen: +25 same-gender favor. */
+	{0x0229, ONCE, CRIME_NONE, 1.5f, FLAG(19), gm_ObjBefriendSameGender, 0x106e, 1},
+	/* Sicherheit: halves crime-report chance (gesetz.c). */
+	{0x022a, DAYS(2), CRIME_NONE, 1.5f, NO_FLAG, NO_EFFECT, 0x1070, 1},
+	/* Gemeinheit: Dunkler_Verfall / Powder of Dark Decline (skill 3 -0.35 for 48h). */
+	{0x022c, DAYS(2), CRIME_NONE, 1.5f, NO_FLAG, gm_UseSkillModifier82Stats3And5, 0x1074, 2},
+	/* Sicherheit: Nekromantenrobe / Necromancer's Robe (trial acquittal/sentence bonus). */
+	{0x022e, DAYS(1), CRIME_NONE, 1.5f, NO_FLAG, NO_EFFECT, 0x1078, 3},
+	/* Gemeinheit: Hexerdokument_I / Sorcerer's Document I (1 random crime on target). */
+	{0x022b, ONCE, CRIME_NONE, 1.5f, FLAG(20), gm_ObjTriggerRandomCrime, 0x1072, 2},
+	/* Gemeinheit: Hexerdokument_II / Sorcerer's Document II (2 random crimes on target). */
+	{0x022d, ONCE, CRIME_NONE, 1.5f, FLAG(21), gm_ObjTriggerMultiCrimes, 0x1076, 3},
+
+	/* Building line 0x4e..0x50 (spiel_data.c). */
+	/* Bildung: skills 0, 4 +1/6 and skills 3, 2 -1/6 for 24h. */
+	{0x0297, DAYS(1), CRIME_NONE, 1.5f, NO_FLAG, gm_ObjAdjustSkills, 0x107a, 1},
+	/* Sets building +0x5a bit 0x1000. */
+	{0x0298, ONCE, CRIME_NONE, 1.5f, FLAG(22), gm_ObjSetBuildingFlag0x1000, 0x107c, 1},
+	/* Grants trade delivery to any building (inventory.c; 1.5h). */
+	{0x0299, MINS(90), CRIME_NONE, 1.5f, NO_FLAG, NO_EFFECT, 0x107e, 2},
+	/* Gemeinheit: Dornroeschenspindel / Sleeping Beauty Spindle (target +0x1cc bit 0x400000). */
+	{0x029a, DAYS(1), CRIME_NONE, 1.5f, NO_FLAG, gm_ObjSetEntityFlag0x400000, 0x1080, 2},
+	/* Timed passive item (3d). */
+	{0x029b, DAYS(3), CRIME_NONE, 1.5f, NO_FLAG, NO_EFFECT, 0x1082, 3},
+	/* Gemeinheit: Voodoopuppe / Voodoo Doll (action 0xa3: 4x AP drain). */
+	{0x029c, DAYS(1), CRIME_VERFLUCHEN, 1.5f, NO_FLAG, gm_ObjSendTargetMsg0xa3, 0x1084, 3},
+
+	/* Building line 0x51..0x53 (spiel_data.c). */
+	/* Sets building +0x5a bit 0x2000. */
+	{0x02b2, ONCE, CRIME_NONE, 1.5f, FLAG(24), gm_ObjSetBuildingFlag0x2000, 0x1086, 1},
+	/* Sicherheit: -25% illness chance (he_events.c). */
+	{0x02b3, DAYS(2), CRIME_NONE, 1.5f, NO_FLAG, NO_EFFECT, 0x1088, 1},
+	/* Sicherheit: halves AP loss on failed action (he_actions.c). */
+	{0x02b4, DAYS(5), CRIME_NONE, 1.5f, NO_FLAG, NO_EFFECT, 0x108a, 2},
+	/* Sicherheit: -25% duel damage taken (cutscene.c). */
+	{0x02b5, DAYS(6), CRIME_NONE, 1.5f, NO_FLAG, NO_EFFECT, 0x108c, 2},
+	/* Ansehen: +5 favor with office/guild holders (spiel.c). */
+	{0x02b6, DAYS(3), CRIME_NONE, 1.5f, NO_FLAG, NO_EFFECT, 0x108e, 3},
+	/* Bildung: action 0xa4 random item/skill/gold reward. */
+	{0x02b7, DAYS(3), CRIME_NONE, 1.5f, NO_FLAG, gm_ObjSendMsg0xa4, 0x1090, 3},
+
+	/* Alchemy / seance items (ai_StartAlchemistryItems, d2_RunSeance; levels 4..6). */
+	/* Sets target +0x1cc bit 0x100000 (-3 AP next round). */
+	{0x02b8, ONCE, CRIME_NONE, 1.5f, FLAG(23), gm_ObjSetEntityFlag0x100000, 0x1092, 4},
+	/* +25% combat damage (cut_combat.c). */
+	{0x02b9, DAYS(1), CRIME_NONE, 1.5f, NO_FLAG, NO_EFFECT, 0x1094, 4},
+	/* +25% worker productivity (he_core.c). */
+	{0x02ba, DAYS(1), CRIME_TRANK, 1.5f, NO_FLAG, NO_EFFECT, 0x1096, 4},
+	/* Drains target random skill by 21. */
+	{0x02bb, ONCE, CRIME_NONE, 1.5f, FLAG(26), gm_ObjDrainRandomSkill, 0x1098, 4},
+	/* Damages workers and owner favor at target building. */
+	{0x02bc, ONCE, CRIME_NONE, 1.5f, FLAG(27), gm_ObjSabotageBuildingHealth, 0x109a, 4},
+	/* Force-sells 10..30% of target building stock. */
+	{0x02bd, ONCE, CRIME_NONE, 1.5f, FLAG(28), gm_ObjForceSellBuildingStock, 0x109c, 5},
+	/* +0.2 office-vote favor bonus (ai_privilegien.c). */
+	{0x02be, DAYS(1), CRIME_PARFUEM, 1.5f, NO_FLAG, NO_EFFECT, 0x109e, 5},
+	/* Hurts target health and shifts favor with 3 office holders. */
+	{0x02bf, ONCE, CRIME_PARFUEM, 1.5f, FLAG(29), gm_ObjDisruptTargetRivals, 0x10a0, 5},
+	/* Blocks sabotage and attack, costs attacker 1 AP (he_actions.c). */
+	{0x02c0, DAYS(2), CRIME_PARFUEM, 1.5f, NO_FLAG, NO_EFFECT, 0x10a2, 5},
+	/* Spends 3 AP now for +6 AP next round (main_loop.c). */
+	{0x02c1, DAYS(1), CRIME_TRANK, 1.5f, NO_FLAG, gm_ObjSpendThreeActionPoints, 0x10a4, 5},
+	/* Sets target +0x1cc bit 0x200000. */
+	{0x02c2, ONCE, CRIME_NONE, 1.5f, FLAG(30), gm_ObjSetEntityFlag0x200000, 0x10a6, 6},
+	/* Blocks target character via cm_SendBlockCharacter. */
+	{0x02c3, ONCE, CRIME_NONE, 1.5f, FLAG(31), gm_ObjApplyAction0x5b, 0x10a8, 6},
+	/* Antidote: halves skill debuffs, mitigates 0x177/0x2c3 and +0x1cc bit 0x100000. */
+	{0x02c4, DAYS(2), CRIME_NONE, 1.5f, NO_FLAG, NO_EFFECT, 0x10aa, 6},
+	/* Doubles social/pamphlet/crime-document effects (he_events.c, useobject.c). */
+	{0x02c5, DAYS(2), CRIME_NONE, 1.5f, NO_FLAG, NO_EFFECT, 0x10ac, 6},
+	/* Halves indulgence (Ablass) cost (produktion.c, ai_methoden.c). */
+	{0x02c6, DAYS(1), CRIME_TRANK, 1.5f, NO_FLAG, NO_EFFECT, 0x10ae, 6},
+
+	/* Zero sentinel terminating gm_LookupSpecialObject scans. */
+	{0x0000, ONCE, CRIME_NONE, 0.0f, NO_FLAG, NO_EFFECT, 0x0000, 0},
+};
+#undef NO_EFFECT
+#undef FLAG
+#undef NO_FLAG
+#undef CRIME_VERFLUCHEN
+#undef CRIME_SABOTAGE
+#undef CRIME_TRANK
+#undef CRIME_PARFUEM
+#undef CRIME_PAMPHLET
+#undef CRIME_NONE
+#undef DAYS
+#undef HRS
+#undef MINS
+#undef ONCE
+#undef OFFER_017C_CALLBACK
+
+/* ADDRESS: GOLDTL 0x006ac240 */
+/* ADDRESS: GOLD 0x0062cb58 */
+/* ADDRESS: GOLDDETL 0x00655e10 */
+/* ADDRESS: GOLDDE 0x0062cb58 */
+int gm_SpecialObjectOfferCount = sizeof(gm_SpecialObjectOffers) / sizeof(gm_SpecialObjectOffers[0]);
+
+/* Unreferenced 9x9 modifier table present in all 4 client originals. */
+signed char gm_SpecialObjectModifierTable[9][9] = {
+	{0, 0, -1, 0, 1, 1, -1, 1, -1},
+	{-1, 0, 0, 1, 2, 0, -1, 1, -1},
+	{-1, 1, -1, 0, 3, 1, 0, 0, -1},
+	{-1, 1, -1, 1, 4, 0, -1, 0, 0},
+	{-1, 1, 0, 1, 5, 0, 0, 0, 0},
+	{0, 1, -1, 0, 6, 1, 0, 0, 0},
+	{0, 0, 0, -1, 7, 0, 1, 1, 0},
+	{0, 0, 0, 0, 8, 1, 0, 1, -1},
+	{0, 0, 0, 0, 8, 1, 1, 1, 1},
+};

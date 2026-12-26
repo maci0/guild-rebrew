@@ -39,10 +39,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Form open with slider | rmb |  | Form destroyed | The player right clicks to back out. The dialog closes and nothing is sent or changed. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunWeinkellerDialog:30` |
-| 1 | Form open with slider | btn1 |  | Form destroyed | The player declines. The dialog closes without doing anything. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunWeinkellerDialog:30` |
-| 2 | Form open with slider | btn2 | `stock < slider` | Form destroyed | The player raised the amount above what is stored, so the difference is paid in from the player's money. | `deposit = slider - stock` | `cm_RequestMoveCredits` `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunWeinkellerDialog:35` |
-| 3 | Form open with slider | btn2 |  | Form destroyed | Also taken when the slider equals the stock; the request then carries amount 0. | `withdraw = stock - slider` | `cm_RequestMoveCredits` `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunWeinkellerDialog:44` |
+| 0 | Form open with slider | rmb |  | Form destroyed | The player right clicks to back out. The dialog closes and nothing is sent or changed. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunWeinkellerDialog:28` |
+| 1 | Form open with slider | btn1 |  | Form destroyed | The player declines. The dialog closes without doing anything. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunWeinkellerDialog:28` |
+| 2 | Form open with slider | btn2 | `stock < slider` | Form destroyed | The player raised the amount above what is stored, so the difference is paid in from the player's money. | `deposit = slider - stock` | `cm_RequestMoveCredits` `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunWeinkellerDialog:33` |
+| 3 | Form open with slider | btn2 |  | Form destroyed | Also taken when the slider equals the stock; the request then carries amount 0. | `withdraw = stock - slider` | `cm_RequestMoveCredits` `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunWeinkellerDialog:42` |
 
 ## Events
 

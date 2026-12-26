@@ -218,22 +218,22 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `d2_RunBrauenMenu` | C source | RELOC | GOLDTL `0x005a2f70` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
-| `d2_UpdateBuildingWorkerSlots` | native disassembly | RELOC | GOLDTL `0x00529890` | [`d2_UpdateBuildingWorkerSlots.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateBuildingWorkerSlots.c) |
-| `d2_HandleErnten` | C source | RELOC | GOLDTL `0x005c5990` | [`d2_HandleErnten.c`](../../../../src/Develop/Units/d2.v1/d2_HandleErnten.c) |
+| `d2_UpdateBuildingWorkerSlots` | native disassembly | RELOC | GOLDTL `0x00529890` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d2_HandleErnten` | C source | RELOC | GOLDTL `0x005c5990` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 | `d2_RunFriedhofActions` | C source | RELOC | GOLDTL `0x0058f0a0` | [`friedhof.c`](../../../../src/Develop/DieGildeAddOn/windows/friedhof.c) |
 | `d2_RunFriedhofInteriorHud` | C source | RELOC | GOLDTL `0x00590330` | [`friedhof.c`](../../../../src/Develop/DieGildeAddOn/windows/friedhof.c) |
 | `d2_RunFriedhofSeanceMenu` | C source | RELOC | GOLDTL `0x0058ff00` | [`friedhof.c`](../../../../src/Develop/DieGildeAddOn/windows/friedhof.c) |
 | `d2_RunFriedhofKapelleMenu` | C source | RELOC | GOLDTL `0x0058fdc0` | [`friedhof.c`](../../../../src/Develop/DieGildeAddOn/windows/friedhof.c) |
 | `d2_RunGraveyardDialog` | C source | RELOC | GOLDTL `0x0058fa40` | [`friedhof.c`](../../../../src/Develop/DieGildeAddOn/windows/friedhof.c) |
 | `d2_RunHolzfaellerInteriorHud` | C source | RELOC | GOLDTL `0x0059c9a0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
-| `d2_UpdateWorkerOverlaySlots` | C source | RELOC | GOLDTL `0x005b6130` | [`d2_gauge_controls.c`](../../../../src/Develop/Units/d2.v1/d2_gauge_controls.c) |
+| `d2_UpdateWorkerOverlaySlots` | C source | RELOC | GOLDTL `0x005b6130` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 | `d2_UpdateProduktionPanels` | native disassembly | RELOC | GOLDTL `0x00594de0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 | `d2_UpdateProduktionSlotTile` | C source | RELOC | GOLDTL `0x00596d70` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 | `d2_UpdateProduktionSlotGrid` | C source | RELOC | GOLDTL `0x00597bb0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 | `d2_RunSteinbruchInteriorHud` | C source | RELOC | GOLDTL `0x0059cb40` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 | `d2_RunSteinmetzMenu` | C source | RELOC | GOLDTL `0x0059f570` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 | `d2_RunTischlereiInteriorHud` | C source | RELOC | GOLDTL `0x0059e5f0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
-| `d2_UpdateTrainingRows` | C source | RELOC | GOLDTL `0x005c6a10` | [`d2_UpdateTrainingRows.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateTrainingRows.c) |
+| `d2_UpdateTrainingRows` | C source | RELOC | GOLDTL `0x005c6a10` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 | `d2_RunTutorialSchmiedeHud` | C source | RELOC | GOLDTL `0x0059e430` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 | `d2_RunUpgradeTechTreeHud` | C source | RELOC | GOLDTL `0x0059b050` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 | `d2_RunWacheInteriorHud` | C source | RELOC | GOLDTL `0x0059b140` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |

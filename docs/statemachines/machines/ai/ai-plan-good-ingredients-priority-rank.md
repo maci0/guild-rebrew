@@ -63,9 +63,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_PlanGoodIngredients` | native disassembly | RELOC | GOLDTL `0x004868d0` | [`ai_PlanGoodIngredients.c`](../../../../src/Develop/DieGildeAddOn/game/ai_PlanGoodIngredients.c) |
-| `ai_CollectBuildingGoodsPlan` | C source | RELOC | GOLDTL `0x004849b0` | [`ai_CollectBuildingGoodsPlan.c`](../../../../src/Develop/DieGildeAddOn/game/ai_CollectBuildingGoodsPlan.c) |
-| `ai_CollectGoodsResources` | C source | RELOC | GOLDTL `0x00485650` | [`ai_CollectGoodsResources.c`](../../../../src/Develop/DieGildeAddOn/game/ai_CollectGoodsResources.c) |
+| `ai_PlanGoodIngredients` | native disassembly | RELOC | GOLDTL `0x004868d0` | [`ai_meister_ops.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister_ops.c) |
+| `ai_CollectBuildingGoodsPlan` | C source | RELOC | GOLDTL `0x004849b0` | [`ai_meister_ops.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister_ops.c) |
+| `ai_CollectGoodsResources` | C source | RELOC | GOLDTL `0x00485650` | [`ai_meister_ops.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister_ops.c) |
 
 ## Notes
 

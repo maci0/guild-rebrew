@@ -67,10 +67,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_UpdateCityStats` | C source | RELOC | GOLDTL `0x004fb2c0` | [`gm_UpdateCityStats.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateCityStats.c) |
-| `gm_StepCityPopulation` | C source | RELOC | GOLDTL `0x004fc180` | [`gm_StepCityPopulation.c`](../../../../src/Develop/DieGildeAddOn/game/gm_StepCityPopulation.c) |
-| `gm_UpdateEconomyStats` | C source | RELOC | GOLDTL `0x004fb390` | [`gm_UpdateEconomyStats.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateEconomyStats.c) |
-| `gm_UpdateCityEconomyStats` | native disassembly | RELOC | GOLDTL `0x004fb4e0` | [`gm_UpdateCityEconomyStats.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateCityEconomyStats.c) |
+| `gm_UpdateCityStats` | C source | RELOC | GOLDTL `0x004fb2c0` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
+| `gm_StepCityPopulation` | C source | RELOC | GOLDTL `0x004fc180` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
+| `gm_UpdateEconomyStats` | C source | RELOC | GOLDTL `0x004fb390` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
+| `gm_UpdateCityEconomyStats` | native disassembly | RELOC | GOLDTL `0x004fb4e0` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
 
 ## Notes
 

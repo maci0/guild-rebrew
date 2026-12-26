@@ -61,7 +61,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_RunWalkToRandomDummy` | C source | RELOC | GOLDTL `0x0040b7f0` | [`ch_RunWalkToRandomDummy.c`](../../../../src/Develop/DieGildeAddOn/game/ch_RunWalkToRandomDummy.c) |
+| `ch_RunWalkToRandomDummy` | C source | RELOC | GOLDTL `0x0040b7f0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
 
 ## Notes
 

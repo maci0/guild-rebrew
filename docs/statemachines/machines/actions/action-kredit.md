@@ -85,12 +85,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunKredit` | C source | RELOC | GOLDTL `0x00564b90` | [`he_RunKredit.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunKredit.c) |
-| `he_AllocKredit` | C source | RELOC | GOLDTL `0x005649d0` | [`he_AllocKredit.c`](../../../../src/Develop/DieGildeAddOn/game/he_AllocKredit.c) |
+| `he_RunKredit` | C source | RELOC | GOLDTL `0x00564b90` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_AllocKredit` | C source | RELOC | GOLDTL `0x005649d0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Notes
 
-- he_RunKredit does not reschedule +0x52 and does not need to: both creators, d2_ChooseNewLoan:58 and ai_RunKreditNehmen:24, set the request flags to 0x12, which he_CreateEventFromRequest:61 copies to +0x78. Bit 0x10 keeps the record out of he_RunDueActions (flags & 0x18) and makes he_DispatchFlaggedEvents call it once per round from gm_RunRoundUpdate:29 (main_RunGameLoop:525); bit 8 is clear, so he_RunQueuedActions never sees it. The term at +0xbc therefore counts rounds.
+- he_RunKredit does not reschedule +0x52 and does not need to: both creators, d2_ChooseNewLoan:58 and ai_RunKreditNehmen:24, set the request flags to 0x12, which he_CreateEventFromRequest:61 copies to +0x78. Bit 0x10 keeps the record out of he_RunDueActions (flags & 0x18) and makes he_DispatchFlaggedEvents call it once per round from gm_RunRoundUpdate:29 (main_RunGameLoop:529); bit 8 is clear, so he_RunQueuedActions never sees it. The term at +0xbc therefore counts rounds.
 - At the end of the term the lender building is searched again (he_RunKredit:72). If missing, the record is freed without collecting; the machine folds this into lender_found, checked once per call.
 - The interest is computed in float and truncated; the simulator uses integer division.
 - Readers of the same records outside this slice file set: he_GetActiveKrediteByBorrower and he_GetActiveKrediteByLender (spiel.c) and the d2 Kredit dialogs list active loans; they were not modeled.

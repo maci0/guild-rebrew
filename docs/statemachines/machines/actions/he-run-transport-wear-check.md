@@ -55,9 +55,9 @@ stateDiagram-v2
 | 3 | 0 Not rolled | tick |  | 0 Not rolled | Too early in the journey for any roll; only the tick counter advances. | `ticks++` |  | `0x0055ed14` |
 | 4 | 1 Roll passed | tick |  | 1 Roll passed | The wear test is already passed; only the tick counter advances. | `ticks++` |  | `0x0055ed06` |
 | 5 | 2 Damaged | tick |  | 2 Damaged | The damage is already applied; only the tick counter advances. | `ticks++` |  | `0x0055ed06` |
-| 6 | 0 Not rolled | repath |  | 0 Not rolled | The walk into a building was restarted, so the tick count starts over. | `ticks = 0` |  | `he_StepTransportEntry:154` |
-| 7 | 1 Roll passed | repath |  | 1 Roll passed | The walk into a building was restarted, so the tick count starts over. | `ticks = 0` |  | `he_StepTransportEntry:154` |
-| 8 | 2 Damaged | repath |  | 2 Damaged | The walk into a building was restarted, so the tick count starts over. | `ticks = 0` |  | `he_StepTransportEntry:154` |
+| 6 | 0 Not rolled | repath |  | 0 Not rolled | The walk into a building was restarted, so the tick count starts over. | `ticks = 0` |  | `he_StepTransportEntry:161` |
+| 7 | 1 Roll passed | repath |  | 1 Roll passed | The walk into a building was restarted, so the tick count starts over. | `ticks = 0` |  | `he_StepTransportEntry:161` |
+| 8 | 2 Damaged | repath |  | 2 Damaged | The walk into a building was restarted, so the tick count starts over. | `ticks = 0` |  | `he_StepTransportEntry:161` |
 
 ## Events
 
@@ -79,8 +79,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunTransport` | native disassembly | RELOC | GOLDTL `0x0055ea30` | [`he_RunTransport.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunTransport.c) |
-| `he_StepTransportEntry` | C source | RELOC | GOLDTL `0x0055e4a0` | [`he_StepTransportEntry.c`](../../../../src/Develop/DieGildeAddOn/game/he_StepTransportEntry.c) |
+| `he_RunTransport` | native disassembly | RELOC | GOLDTL `0x0055ea30` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_StepTransportEntry` | C source | RELOC | GOLDTL `0x0055e4a0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Notes
 

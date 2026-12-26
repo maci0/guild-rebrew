@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 489 410" width="489" height="410" role="img" aria-labelledby="t d" data-machine="d3-wbuffer-mode" data-key="a64d728f9551" data-body="0 74 489 336">
-<title id="t">W-buffer depth mode switch</title><desc id="d">Remembers whether render state 7 (depth buffering) is set to W-buffer (2) or plain Z-buffer (1). The setter only talks to the device when one exists, the rasteriser reports W-buffer support and the requested value differs from the remembered one. In TL the setter is d3_SetFogEnabled (a misleading name; it writes render state 7) and the flag is d3_WBufferEnabled; in Gold it is d3_SetZEnable with the flag byte at 0x0063342d.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 489 410" width="489" height="410" role="img" aria-labelledby="t d" data-machine="d3-wbuffer-mode" data-key="570f03ea0bad" data-body="0 74 489 336">
+<title id="t">W-buffer depth mode switch</title><desc id="d">Remembers whether render state 7 (depth buffering) is set to W-buffer (2) or plain Z-buffer (1). The setter only talks to the device when one exists, the rasteriser reports W-buffer support and the requested value differs from the remembered one. In TL the setter is d3_SetZEnableMode (a misleading name; it writes render state 7) and the flag is d3_WBufferEnabled; in Gold it is d3_SetZEnable with the flag byte at 0x0063342d.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

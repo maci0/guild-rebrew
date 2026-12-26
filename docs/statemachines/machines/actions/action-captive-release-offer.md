@@ -108,9 +108,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunCaptiveReleaseOffer` | C source | RELOC | GOLDTL `0x00566d00` | [`he_RunCaptiveReleaseOffer.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunCaptiveReleaseOffer.c) |
-| `he_StartCaptiveReleaseOffer` | C source | RELOC | GOLDTL `0x00566cb0` | [`he_StartCaptiveReleaseOffer.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartCaptiveReleaseOffer.c) |
-| `he_RunCaptiveReleaseOffer` | C source | RELOC | GOLD `0x0055ea20` | [`he_RunCaptiveReleaseOffer.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunCaptiveReleaseOffer.c) |
+| `he_RunCaptiveReleaseOffer` | C source | RELOC | GOLDTL `0x00566d00` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_StartCaptiveReleaseOffer` | C source | RELOC | GOLDTL `0x00566cb0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_RunCaptiveReleaseOffer` | C source | RELOC | GOLD `0x0055ea20` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 | `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 | `cm_ExSetHE` | C source | RELOC | GOLDTL `0x004c9340` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 

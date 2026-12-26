@@ -4,7 +4,7 @@ Generated from [`data/app/app-advance-game-dialog.json`](../../data/app/app-adva
 
 [Atlas](../../README.md) / [app](README.md) / [All systems of the game](game-systems.md) / [Client program overview](app-overview.md) / [Frame loop body (main_RunFrameLoop)](app-frame-loop.md) / [Frame loop key dispatch](app-frame-hotkeys.md)
 
-In a local game in the world HUD, the End key (0xcf) or a click on the HUD clock opens a small dialog (main_RunFrameLoop:401; when gm_AllEntitiesControllable is set the same input requests the round end instead) that runs the game at speed 0x2ee until any key or mouse button is pressed or a cutscene starts. main_AdvanceDialogActive marks the mode; the previous game speed is restored on close.
+In a local game in the world HUD, the End key (0xcf) or a click on the HUD clock opens a small dialog (main_RunFrameLoop:402; when gm_AllEntitiesControllable is set the same input requests the round end instead) that runs the game at speed 0x2ee until any key or mouse button is pressed or a cutscene starts. main_AdvanceDialogActive marks the mode; the previous game speed is restored on close.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/app-advance-game-dialog)
 
@@ -44,7 +44,7 @@ stateDiagram-v2
 | 0 | Closed | open | `tutorial_allows` | Fast-forward running | The player pressed End: time now runs at top speed and a small notice is shown. | `saved = user_speed`<br>`active = 1`<br>`speed = 0x2ee`<br>`close_req = 0` | `d2_DispatchTutorialInput` `d2_LoadForm` `d2_CenterDialogWindows` `io_AppendText` | `main_RunAdvanceGameDialog:9` |
 | 1 | Closed | open |  | Closed | The tutorial forbids the dialog. |  |  | `main_RunAdvanceGameDialog:9` |
 | 2 | Fast-forward running | user-input |  | Closing | Any key or mouse button stops the fast-forward. | `close_req = 1` |  | `main_RunAdvanceGameDialog:19` |
-| 3 | Fast-forward running | cutscene |  | Closing | Only in the world HUD, outside buildings, without flag 0x10000. | `close_req = 1` |  | `main_RunFrameLoop:115` |
+| 3 | Fast-forward running | cutscene |  | Closing | Only in the world HUD, outside buildings, without flag 0x10000. | `close_req = 1` |  | `main_RunFrameLoop:111` |
 | 4 | Closing | frame |  | Closed | The game runs again at the speed the player had before the fast-forward. ch_GameWalkSpeedScale = saved * 0.00625 + 0.25. | `speed = saved`<br>`active = 0`<br>`close_req = 0` | `d2_DestroyForm` `d2_DispatchTutorialInput` | `main_RunAdvanceGameDialog:23` |
 
 ## Events
@@ -71,8 +71,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `main_RunAdvanceGameDialog` | C source | RELOC | GOLDTL `0x00537210` | [`main_RunAdvanceGameDialog.c`](../../../../src/Develop/DieGildeAddOn/game/main_RunAdvanceGameDialog.c) |
-| `main_RunFrameLoop` | C source | RELOC | GOLDTL `0x005373e0` | [`main_RunFrameLoop.c`](../../../../src/Develop/DieGildeAddOn/game/main_RunFrameLoop.c) |
+| `main_RunAdvanceGameDialog` | C source | RELOC | GOLDTL `0x00537210` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `main_RunFrameLoop` | C source | RELOC | GOLDTL `0x005373e0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Notes
 

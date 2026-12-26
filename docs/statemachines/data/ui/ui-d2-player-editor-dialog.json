@@ -216,7 +216,7 @@
       "actions": [
         "ini_written = 1"
       ],
-      "src": "d2_RunPlayerEditorDialog:235",
+      "src": "d2_RunPlayerEditorDialog:238",
       "calls": [
         "d2_ClearRadioGroup",
         "D2_DESTROY_FORM",

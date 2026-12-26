@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 428 506" width="428" height="506" role="img" aria-labelledby="t d" data-machine="ai-buy-stall-goods-hour-latch" data-key="c206c5590ca0" data-body="0 74 428 432">
-<title id="t">Upkeep purchase hour latch (f_1b4 bit 0x400)</title><desc id="d">Bit 0x400 of the Meister entity field +0x1b4 lets ai_BuyStallGoods run its purchase logic once in each of the game hours 7, 12 and 18. The bit is set on the first call in such an hour and cleared by a call in another hour while the done bit 8 of +0x1c8 is clear.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 428 506" width="428" height="506" role="img" aria-labelledby="t d" data-machine="ai-buy-stall-goods-hour-latch" data-key="524d97d03f9f" data-body="0 74 428 432">
+<title id="t">Upkeep purchase hour latch (f_1b4 bit 0x400)</title><desc id="d">Bit 0x400 of the Meister entity field +0x1b4 lets ai_UpgradeMasterBuilding run its purchase logic once in each of the game hours 7, 12 and 18. The bit is set on the first call in such an hour and cleared by a call in another hour while the done bit 8 of +0x1c8 is clear.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

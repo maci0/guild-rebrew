@@ -61,13 +61,13 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not called | open |  | Player or computer? | A married character asks for a divorce. |  |  | `d2_RunDivorceAction:13` |
 | 1 | Player or computer? | automatic | `!is_player` | Computer decision | The character is computer controlled. |  |  | `d2_RunDivorceAction:13` |
-| 2 | Player or computer? | automatic |  | Confirmation shown | The character is a player, so the confirmation dialog opens. |  | `gm_CalcPersonWealth` `gm_LookupEntityRecordById` `d2_LoadForm` | `d2_RunDivorceAction:38` |
+| 2 | Player or computer? | automatic |  | Confirmation shown | The character is a player, so the confirmation dialog opens. |  | `gm_CalcPersonWealth` `gm_LookupEntityRecordById` `d2_LoadForm` | `d2_RunDivorceAction:39` |
 | 3 | Computer decision | automatic | `!ai_willing` | Returned 0x22 | Too few action points (+0x194) or too little cash. | `ret = 0x22` |  | `d2_RunDivorceAction:14` |
 | 4 | Computer decision | automatic |  | Returned 0x11 | The spouse links of both partners are cleared, 8 points are deducted and the settlement is paid. | `ret = 0x11` | `cm_RequestModifyHealth` `cm_RequestChangeAttribute` `cm_RequestMoveCredits` `cm_StepCommandQueue` | `d2_RunDivorceAction:23` |
-| 5 | Confirmation shown | click-accept | `can_do` | Returned 0x81 | The player confirms. 8 points are deducted (not awaited), then the spouse links of both partners are cleared and 8 percent of the wealth goes to the spouse; each of these three requests is awaited before the next. | `ret = 0x81` | `d2_CheckActionBlocker` `gm_CheckEntityStock` `cm_RequestModifyHealth` `cm_BeginPacketFieldDelta` `cm_AppendCommandSyncField` `cm_SendSetAttribute` `cm_RequestMoveCredits` `cm_GetCommandStatus` `cm_StepCommandQueue` | `d2_RunDivorceAction:63` |
-| 6 | Confirmation shown | click-accept |  | Confirmation shown | The player lacks the action points or the money, so nothing happens and the dialog stays. |  |  | `d2_RunDivorceAction:60` |
-| 7 | Confirmation shown | click-cancel |  | Returned 2 | The player presses the cancel button. | `ret = 2` |  | `d2_RunDivorceAction:91` |
-| 8 | Confirmation shown | right-click |  | Returned 2 | The player right clicks, which dismisses the dialog. | `ret = 2` |  | `d2_RunDivorceAction:97` |
+| 5 | Confirmation shown | click-accept | `can_do` | Returned 0x81 | The player confirms. 8 points are deducted (not awaited), then the spouse links of both partners are cleared and 8 percent of the wealth goes to the spouse; each of these three requests is awaited before the next. | `ret = 0x81` | `d2_CheckActionBlocker` `gm_CheckEntityStock` `cm_RequestModifyHealth` `cm_BeginPacketFieldDelta` `cm_AppendCommandSyncField` `cm_SendSetAttribute` `cm_RequestMoveCredits` `cm_GetCommandStatus` `cm_StepCommandQueue` | `d2_RunDivorceAction:65` |
+| 6 | Confirmation shown | click-accept |  | Confirmation shown | The player lacks the action points or the money, so nothing happens and the dialog stays. |  |  | `d2_RunDivorceAction:61` |
+| 7 | Confirmation shown | click-cancel |  | Returned 2 | The player presses the cancel button. | `ret = 2` |  | `d2_RunDivorceAction:93` |
+| 8 | Confirmation shown | right-click |  | Returned 2 | The player right clicks, which dismisses the dialog. | `ret = 2` |  | `d2_RunDivorceAction:99` |
 
 ## Events
 
@@ -91,7 +91,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunDivorceAction` | C source | RELOC | GOLDTL `0x005d52d0` | [`d2_RunDivorceAction.c`](../../../../src/Develop/Units/d2.v1/d2_RunDivorceAction.c) |
+| `d2_RunDivorceAction` | C source | RELOC | GOLDTL `0x005d52d0` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 
 ## Notes
 

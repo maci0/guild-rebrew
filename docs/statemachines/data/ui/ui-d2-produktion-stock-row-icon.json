@@ -266,8 +266,8 @@
   ],
   "notes": [
     "GOLDTL native code agrees with the C body: the two action searches at 0x005957a6 to 0x00595810, the amount test at 0x005958e2, the opening hours test at 0x005958f4 to 0x00595933 (open hour <= hour < close hour), icon 0x4fc at 0x00595945, 0x50b at 0x00595954, 0x50c at 0x0059595f, the compare of the existing icon's resource id and its removal at 0x0059597d to 0x0059598c, the add at 0x005959ac, the progress writes at 0x005959c8 to 0x00595a2b and the no icon path at 0x00595812 to 0x00595856. Row layout, slot icons and texts of the function belong to other machines.",
-    "An action of another kind than 3 or 4 would add an icon with resource id 0 (d2_RenderProduktionStockRows:140). The two searches only return types 4 and 3, so this is not modeled.",
-    "Progress: type 4 uses 1 - f_b4 / f_b8, type 3 uses 1 - f_b0 / f_b4 (d2_RenderProduktionStockRows:163-169).",
+    "An action of another kind than 3 or 4 would add an icon with resource id 0 (d2_RenderProduktionStockRows:156). The two searches only return types 4 and 3, so this is not modeled.",
+    "Progress: type 4 uses 1 - f_b4 / f_b8, type 3 uses 1 - f_b0 / f_b4 (d2_RenderProduktionStockRows:179-185).",
     "The slot states of the same list are documented by another machine (ui-d2-produktion-stock-slot)."
   ]
 }

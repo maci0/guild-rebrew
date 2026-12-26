@@ -102,7 +102,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_ShowPrivilegien` | C source | RELOC | GOLDTL `0x005d4a20` | [`d2_ShowPrivilegien.c`](../../../../src/Develop/Units/d2.v1/d2_ShowPrivilegien.c) |
+| `d2_ShowPrivilegien` | C source | RELOC | GOLDTL `0x005d4a20` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 
 ## Notes
 

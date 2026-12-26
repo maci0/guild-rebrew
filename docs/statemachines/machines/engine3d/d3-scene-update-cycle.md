@@ -91,7 +91,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateScene` | C source | RELOC | GOLDTL `0x0043b170` | [`d3_UpdateScene.c`](../../../../src/Develop/Units/d3/d3_UpdateScene.c) |
+| `d3_UpdateScene` | C source | RELOC | GOLDTL `0x0043b170` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
 
 ## Sub-machines
 

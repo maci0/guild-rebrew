@@ -96,7 +96,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_EnterBuildingObjekt` | native disassembly | RELOC | GOLDTL `0x00526920` | [`d2_EnterBuildingObjekt.c`](../../../../src/Develop/Units/d2.v1/d2_EnterBuildingObjekt.c) |
+| `d2_EnterBuildingObjekt` | native disassembly | RELOC | GOLDTL `0x00526920` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 | `d2_RunWorldHudLoop` | C source | RELOC | GOLDTL `0x0059a340` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Notes

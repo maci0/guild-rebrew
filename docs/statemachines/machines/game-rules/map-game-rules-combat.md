@@ -70,10 +70,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_HandleCannonAimInput` | C source | RELOC | GOLDTL `0x00536740` | [`gm_HandleCannonAimInput.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleCannonAimInput.c) |
+| `gm_HandleCannonAimInput` | C source | RELOC | GOLDTL `0x00536740` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 | `gm_ComputeCannonShot` | C source | RELOC | GOLDTL `0x004a6210` | [`ai_objekte.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_objekte.c) |
 | `RunBidirectionalPathSearch` | C source | RELOC | GOLDTL `0x004214c0` | [`path.c`](../../../../src/Develop/Units/path/path.c) |
-| `gm_UpdateTaskProgress` | native disassembly | RELOC | GOLDTL `0x004d8d00` | [`gm_UpdateTaskProgress.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateTaskProgress.c) |
+| `gm_UpdateTaskProgress` | native disassembly | RELOC | GOLDTL `0x004d8d00` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
 
 ## Sub-machines
 

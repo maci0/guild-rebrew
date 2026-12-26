@@ -129,13 +129,13 @@ stateDiagram-v2
 | `gm_HandleAllianceCommand` | C source | RELOC | GOLDTL `0x00549c50` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 | `gm_AllocClientSpieler` | native disassembly | RELOC | GOLD `0x00507690` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `he_SetEntityScriptFlag` | C source | RELOC | GOLDTL `0x005904a0` | [`friedhof.c`](../../../../src/Develop/DieGildeAddOn/windows/friedhof.c) |
-| `gm_UpdateActiveEntities` | native disassembly | RELOC | GOLDTL `0x004ff0f0` | [`gm_UpdateActiveEntities.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateActiveEntities.c) |
+| `gm_UpdateActiveEntities` | native disassembly | RELOC | GOLDTL `0x004ff0f0` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
 | `gm_ApplyRandomEntityDefect` | C source | RELOC | GOLDTL `0x00508540` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `gm_AdvanceHistoricalEntry` | C source | RELOC | GOLDTL `0x004adfe0` | [`hst_ruler.c`](../../../../src/Develop/DieGildeAddOn/ai/hst_ruler.c) |
-| `gm_RunDuelChallengeAction` | C source | RELOC | GOLDTL `0x005d6030` | [`gm_RunDuelChallengeAction.c`](../../../../src/Develop/DieGildeAddOn/game/gm_RunDuelChallengeAction.c) |
-| `gm_RunIntimidationAction` | C source | RELOC | GOLDTL `0x005d63e0` | [`gm_RunIntimidationAction.c`](../../../../src/Develop/DieGildeAddOn/game/gm_RunIntimidationAction.c) |
-| `gm_UpdateEntityAgingAndTraining` | C source | RELOC | GOLDTL `0x00541ff0` | [`gm_UpdateEntityAgingAndTraining.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateEntityAgingAndTraining.c) |
-| `gm_FindRichestEntity` | native disassembly | RELOC | GOLDTL `0x004fd400` | [`gm_FindRichestEntity.c`](../../../../src/Develop/DieGildeAddOn/game/gm_FindRichestEntity.c) |
+| `gm_RunDuelChallengeAction` | C source | RELOC | GOLDTL `0x005d6030` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
+| `gm_RunIntimidationAction` | C source | RELOC | GOLDTL `0x005d63e0` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
+| `gm_UpdateEntityAgingAndTraining` | C source | RELOC | GOLDTL `0x00541ff0` | [`main_loop.c`](../../../../src/Develop/DieGildeAddOn/main/main_loop.c) |
+| `gm_FindRichestEntity` | native disassembly | RELOC | GOLDTL `0x004fd400` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
 | `gm_UseSpecialObject` | C source | RELOC | GOLDTL `0x005dbf10` | [`useobject.c`](../../../../src/Develop/DieGildeAddOn/windows/useobject.c) |
 | `gm_AdvanceTitle` | C source | RELOC | GOLDTL `0x004f6d60` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
 

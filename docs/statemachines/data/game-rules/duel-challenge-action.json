@@ -191,6 +191,6 @@
   ],
   "notes": [
     "The GoldTL body is the evidence.",
-    "The challenge dialog d2_ShowDuelChallengeDialog (GoldTL 0x005d5d70, RELOC) does not set flag 0x400; it only tests it and refuses (d2_ShowDuelChallengeDialog, the test before the form is loaded). The flag is set on both duellists by he_AcceptDuell:5-6 and he_StartDuellCutscene:48-49,120-121, and cleared by he_DeclineDuell:19-20 and he_RunDuellCutscene:38-72."
+    "The challenge dialog d2_ShowDuelChallengeDialog (GoldTL 0x005d5d70, RELOC) does not set flag 0x400; it only tests it and refuses (d2_ShowDuelChallengeDialog, the test before the form is loaded). The flag is set on both duellists by he_AcceptDuell:5-6 and he_StartDuellCutscene:48-49,120-121, and cleared by he_DeclineDuell:19-20 and he_RunDuellCutscene:34-68."
   ]
 }

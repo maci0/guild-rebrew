@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 515 346" width="515" height="346" role="img" aria-labelledby="t d" data-machine="d3-gold-hardware-rendering" data-key="21f0c3671242" data-body="0 74 515 272">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 515 346" width="515" height="346" role="img" aria-labelledby="t d" data-machine="d3-gold-hardware-rendering" data-key="b4fa041bc68d" data-body="0 74 515 272">
 <title id="t">Gold hardware rendering switch</title><desc id="d">Gold only. The byte at 0x00633450 says whether the scene is drawn through the Direct3D device (1) or by the software path (0). d3_SetHardwareRendering turns it on only when a render device exists (d3_HardwareAvailable) and the caller asks for it. When the value changes after engine init, the scene render cache is dropped, all textures are reloaded and the scene is relit.</desc>
 <style>
 .fa-bg{fill:#0a1130}

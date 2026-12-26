@@ -65,8 +65,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_ShowCombatCommandForm` | C source | RELOC | GOLDTL `0x004cffe0` | [`d2_ShowCombatCommandForm.c`](../../../../src/Develop/Units/d2.v1/d2_ShowCombatCommandForm.c) |
-| `d2_DestroyHudForm` | C source | RELOC | GOLDTL `0x004d0050` | [`d2_DestroyHudForm.c`](../../../../src/Develop/Units/d2.v1/d2_DestroyHudForm.c) |
+| `d2_ShowCombatCommandForm` | C source | RELOC | GOLDTL `0x004cffe0` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
+| `d2_DestroyHudForm` | C source | RELOC | GOLDTL `0x004d0050` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
 
 ## Notes
 

@@ -81,8 +81,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_SetElementValue` | C source | RELOC | GOLDTL `0x00472380` | [`d2_SetElementValue.c`](../../../../src/Develop/Units/d2.v1/d2_SetElementValue.c) |
-| `d2_SetElementFont` | C source | RELOC | GOLDTL `0x00472900` | [`d2_SetElementFont.c`](../../../../src/Develop/Units/d2.v1/d2_SetElementFont.c) |
+| `d2_SetElementValue` | C source | RELOC | GOLDTL `0x00472380` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
+| `d2_SetElementFont` | C source | RELOC | GOLDTL `0x00472900` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
 
 ## Notes
 

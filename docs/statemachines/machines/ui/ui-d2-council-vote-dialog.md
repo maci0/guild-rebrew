@@ -43,10 +43,10 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not open | open |  | Countdown running | The player is asked to vote between two candidates and the time starts. The computer's comparison of the two is stored as the vote in case it runs out. *out is cleared. | `ret = ai_vote` | `d2_LoadForm` `d2_AddWindowValueGauge` `d2_UpdateProgressBar` `ai_CompareOfficeCandidates` | `d2_RunCouncilVoteDialog:12` |
-| 1 | Countdown running | timeout |  | Vote returned | The time ran out, so the computed preference is used as the vote. |  |  | `d2_RunCouncilVoteDialog:24` |
-| 2 | Countdown running | click-first |  | Vote returned | The player votes with the first answer. | `ret = 0` |  | `d2_RunCouncilVoteDialog:28` |
-| 3 | Countdown running | click-second |  | Vote returned | The player votes with the second answer. | `ret = 2` |  | `d2_RunCouncilVoteDialog:31` |
-| 4 | Countdown running | click-third |  | Vote returned | The player votes with the third answer. | `ret = 1` |  | `d2_RunCouncilVoteDialog:31` |
+| 1 | Countdown running | timeout |  | Vote returned | The time ran out, so the computed preference is used as the vote. |  |  | `d2_RunCouncilVoteDialog:29` |
+| 2 | Countdown running | click-first |  | Vote returned | The player votes with the first answer. | `ret = 0` |  | `d2_RunCouncilVoteDialog:33` |
+| 3 | Countdown running | click-second |  | Vote returned | The player votes with the second answer. | `ret = 2` |  | `d2_RunCouncilVoteDialog:36` |
+| 4 | Countdown running | click-third |  | Vote returned | The player votes with the third answer. | `ret = 1` |  | `d2_RunCouncilVoteDialog:36` |
 
 ## Events
 
@@ -69,7 +69,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunCouncilVoteDialog` | C source | RELOC | GOLDTL `0x004dc230` | [`d2_RunCouncilVoteDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunCouncilVoteDialog.c) |
+| `d2_RunCouncilVoteDialog` | C source | RELOC | GOLDTL `0x004dc230` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
 
 ## Sub-machines
 

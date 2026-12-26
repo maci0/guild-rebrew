@@ -47,7 +47,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Player control | start-anim |  | Animation playing | A timed move to a target pose begins. Mask 8 of the animation byte +0x2d is set on the new record (d3_StartCameraAnimation:45); its meaning was not traced. | `animating = 1` | `d3_CreateObjectAnimation` | `d3_StartCameraAnimation:43` |
 | 1 | Animation playing | start-anim |  | Animation playing | A new move replaces the one that was playing. | `animating = 1` | `d3_CreateObjectAnimation` | `d3_StartCameraAnimation:43` |
-| 2 | Player control | start-flight | `waypoints_found` | Animation playing | A script starts a camera flight through a variable number of named waypoints (one key each), used for cutscenes and establishing shots. | `animating = 1`<br>`ret = 1` | `d3_FindSceneObject` `d3_CreateObjectAnimation` | `d3_StartCameraFlight:176` |
+| 2 | Player control | start-flight | `waypoints_found` | Animation playing | A script starts a camera flight through a variable number of named waypoints (one key each), used for cutscenes and establishing shots. | `animating = 1`<br>`ret = 1` | `d3_FindSceneObject` `d3_CreateObjectAnimation` | `d3_StartCameraFlight:180` |
 | 3 | Player control | start-flight |  | Player control | A waypoint name does not exist in this scene, so the flight is refused and the script is told. | `ret = 0`<br>returns `0` |  | `d3_StartCameraFlight:133` |
 | 4 | Animation playing | start-flight |  | Animation playing | A flight is refused while another camera animation is still playing. | `ret = 0`<br>returns `0` |  | `d3_StartCameraFlight:34` |
 | 5 | Animation playing | frame | `finished` | Player control | The animation reached its last key. It is freed and the player gets the camera back. | `animating = 0` | `d3_FreeObjectAnimation` | `d3_UpdateCameraAnimAndSunRays:5` |
@@ -84,10 +84,10 @@ stateDiagram-v2
 | `d3_UpdateCameraAnimAndSunRays` | C source | RELOC | GOLDTL `0x00413380` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
 | `d3_StopCameraFlight` | C source | RELOC | GOLD `0x0040eea0` | [`cmd_d3.c`](../../../../src/Develop/Units/cmd/cmd_d3.c) |
 | `d3_RemoveCameraAnim` | C source | RELOC | GOLDTL `0x0040fdb0` | [`cmd_d3.c`](../../../../src/Develop/Units/cmd/cmd_d3.c) |
-| `d3_UpdateCameraAtScreenEdges` | native disassembly | RELOC | GOLDTL `0x0052ae80` | [`d3_UpdateCameraAtScreenEdges.c`](../../../../src/Develop/Units/d3/d3_UpdateCameraAtScreenEdges.c) |
+| `d3_UpdateCameraAtScreenEdges` | native disassembly | RELOC | GOLDTL `0x0052ae80` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Notes
 
 - d3_StartCameraFlight (GOLDTL 0x00414d20 is now RELOC; GOLDDETL twin 0x004132d0). The GOLDTL bytes 0x00414d20 to 0x00414faa were read in full and agree with d3_StartCameraFlight: return 0 when already animating (0x00414d41), return 0 when a non-empty waypoint name is not found (0x00414e38), flags byte 1 |= 0x1c and byte 8 |= 0x02, one key per found waypoint whose object has bit 0x40 of +0x214, holding its position (+0x5c) and rotation (+0x90) minus those of the camera (+0x4c, +0x84), each key lasting duration / waypoint count, a terminating key of length 0, then the registration at 0x00414f86 and the flag at 0x00414f93. With no non-empty waypoint name the division at 0x00414e59 divides by 0.
 - d3_StopCameraFlight is the GOLD name (0x0040eea0) and d3_RemoveCameraAnim the GOLDTL and GOLDDETL name (0x0040fdb0, 0x0040ebb0) of the same 27 byte function.
-- d3_UpdateCameraAnimAndSunRays also updates the sun ray object (SonnenstrahlenObjekt) when it belongs to the active scene (d3_UpdateCameraAnimAndSunRays:11); see d3-sun-rays-window.
+- d3_UpdateCameraAnimAndSunRays also updates the sun ray object (SonnenstrahlenObjekt) when it belongs to the active scene (d3_UpdateCameraAnimAndSunRays:14); see d3-sun-rays-window.

@@ -133,7 +133,7 @@
       "event": "click-effort",
       "guard": "!can_act",
       "doc": "Not enough action points for this effort.",
-      "src": "d2_RunFireExtinguishDialog:49"
+      "src": "d2_RunFireExtinguishDialog:52"
     },
     {
       "from": "ask",
@@ -152,7 +152,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The attempt succeeds: the fire Handlung (type 0x4f) of this building is ended and a success box is shown. If no type 0x4f Handlung of this building is found, nothing is ended and no box appears, but the points are spent and the dialog still closes.",
-      "src": "d2_RunFireExtinguishDialog:52"
+      "src": "d2_RunFireExtinguishDialog:56"
     },
     {
       "from": "ask",
@@ -166,14 +166,14 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The attempt fails; text 0x17f8 says so and the player may try again.",
-      "src": "d2_RunFireExtinguishDialog:68"
+      "src": "d2_RunFireExtinguishDialog:72"
     },
     {
       "from": "ask",
       "to": "closed",
       "event": "click-cancel",
       "doc": "The player presses the cancel button.",
-      "src": "d2_RunFireExtinguishDialog:73"
+      "src": "d2_RunFireExtinguishDialog:77"
     },
     {
       "from": "ask",
@@ -195,7 +195,7 @@
   ],
   "notes": [
     "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
-    "The scan listed this file for a state write; it is the Handlung field pending_command_id (d2_RunFireExtinguishDialog:58), not dialog state.",
+    "The scan listed this file for a state write; it is the Handlung field pending_command_id (d2_RunFireExtinguishDialog:62), not dialog state.",
     "One frame is pumped with main_RunFrameLoop(0, 0x677c7) before the loop starts (d2_RunFireExtinguishDialog:24). GoldTL and GoldDETL only."
   ]
 }

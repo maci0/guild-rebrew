@@ -51,14 +51,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | enter-room |  | Switch on room type | The player stands in a room; the tutorial is told (hook 0x19) and the menu is chosen. |  | `d2_DispatchTutorialInput` | `gm_RunGebaeudeVisit:121` |
-| 1 | Menu returned | enter-room |  | Switch on room type | The player enters the next room. |  | `d2_DispatchTutorialInput` | `gm_RunGebaeudeVisit:121` |
-| 2 | Switch on room type | automatic | `room < 0x100 && known_low` | Menu for a room type below 0x100 | A special room with a type below 0x100 gets its own menu. |  |  | `gm_RunGebaeudeVisit:123` |
-| 3 | Switch on room type | automatic | `room >= 0x100 && known_high` | Menu for a room type from 0x100 | A special room with a type from 0x100 gets its own menu. |  |  | `gm_RunGebaeudeVisit:199` |
-| 4 | Switch on room type | automatic |  | Default interior | Every other room uses the default interior. |  | `d2_RunDefaultBuildingInterior` | `gm_RunGebaeudeVisit:251` |
-| 5 | Menu for a room type below 0x100 | leave-room |  | Menu returned | The player is done in this room, because its menu has closed. The tutorial is told (hook 0x1a). |  | `d2_DispatchTutorialInput` | `gm_RunGebaeudeVisit:254` |
-| 6 | Menu for a room type from 0x100 | leave-room |  | Menu returned | The player is done in this room, because its menu has closed. The tutorial is told (hook 0x1a). |  | `d2_DispatchTutorialInput` | `gm_RunGebaeudeVisit:254` |
-| 7 | Default interior | leave-room |  | Menu returned | The player left the plain room. |  | `d2_DispatchTutorialInput` | `gm_RunGebaeudeVisit:254` |
+| 0 | Idle | enter-room |  | Switch on room type | The player stands in a room; the tutorial is told (hook 0x19) and the menu is chosen. |  | `d2_DispatchTutorialInput` | `gm_RunGebaeudeVisit:122` |
+| 1 | Menu returned | enter-room |  | Switch on room type | The player enters the next room. |  | `d2_DispatchTutorialInput` | `gm_RunGebaeudeVisit:122` |
+| 2 | Switch on room type | automatic | `room < 0x100 && known_low` | Menu for a room type below 0x100 | A special room with a type below 0x100 gets its own menu. |  |  | `gm_RunGebaeudeVisit:124` |
+| 3 | Switch on room type | automatic | `room >= 0x100 && known_high` | Menu for a room type from 0x100 | A special room with a type from 0x100 gets its own menu. |  |  | `gm_RunGebaeudeVisit:200` |
+| 4 | Switch on room type | automatic |  | Default interior | Every other room uses the default interior. |  | `d2_RunDefaultBuildingInterior` | `gm_RunGebaeudeVisit:252` |
+| 5 | Menu for a room type below 0x100 | leave-room |  | Menu returned | The player is done in this room, because its menu has closed. The tutorial is told (hook 0x1a). |  | `d2_DispatchTutorialInput` | `gm_RunGebaeudeVisit:255` |
+| 6 | Menu for a room type from 0x100 | leave-room |  | Menu returned | The player is done in this room, because its menu has closed. The tutorial is told (hook 0x1a). |  | `d2_DispatchTutorialInput` | `gm_RunGebaeudeVisit:255` |
+| 7 | Default interior | leave-room |  | Menu returned | The player left the plain room. |  | `d2_DispatchTutorialInput` | `gm_RunGebaeudeVisit:255` |
 
 ## Events
 

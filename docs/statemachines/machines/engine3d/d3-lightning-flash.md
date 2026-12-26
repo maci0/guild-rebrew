@@ -73,9 +73,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateLightningAndThunder` | C source | RELOC | GOLDTL `0x00537080` | [`d3_UpdateLightningAndThunder.c`](../../../../src/Develop/Units/d3/d3_UpdateLightningAndThunder.c) |
-| `d3_UpdateDaylightPhase` | C source | RELOC | GOLDTL `0x0052a960` | [`d3_UpdateDaylightPhase.c`](../../../../src/Develop/Units/d3/d3_UpdateDaylightPhase.c) |
-| `gm_UpdateWeatherAndSky` | C source | RELOC | GOLDTL `0x0052a3a0` | [`gm_UpdateWeatherAndSky.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateWeatherAndSky.c) |
+| `d3_UpdateLightningAndThunder` | C source | RELOC | GOLDTL `0x00537080` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d3_UpdateDaylightPhase` | C source | RELOC | GOLDTL `0x0052a960` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `gm_UpdateWeatherAndSky` | C source | RELOC | GOLDTL `0x0052a3a0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Notes
 

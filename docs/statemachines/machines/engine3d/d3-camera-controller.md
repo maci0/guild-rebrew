@@ -68,8 +68,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateCameraController` | C source | RELOC | GOLDTL `0x0052c9b0` | [`d3_UpdateCameraController.c`](../../../../src/Develop/Units/d3/d3_UpdateCameraController.c) |
-| `d3_UpdateCameraController` | C source | RELOC | GOLD `0x00527680` | [`d3_UpdateCameraController.c`](../../../../src/Develop/Units/d3/d3_UpdateCameraController.c) |
+| `d3_UpdateCameraController` | C source | RELOC | GOLDTL `0x0052c9b0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d3_UpdateCameraController` | C source | RELOC | GOLD `0x00527680` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Sub-machines
 

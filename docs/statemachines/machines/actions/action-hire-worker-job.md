@@ -109,9 +109,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunHireWorkerJob` | C source | RELOC | GOLDTL `0x0055c740` | [`he_RunHireWorkerJob.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunHireWorkerJob.c) |
-| `he_StartHireWorkerJob` | C source | RELOC | GOLDTL `0x0055c700` | [`he_StartHireWorkerJob.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartHireWorkerJob.c) |
-| `he_RunHireWorkerJob` | C source | RELOC | GOLD `0x00554570` | [`he_RunHireWorkerJob.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunHireWorkerJob.c) |
+| `he_RunHireWorkerJob` | C source | RELOC | GOLDTL `0x0055c740` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_StartHireWorkerJob` | C source | RELOC | GOLDTL `0x0055c700` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_RunHireWorkerJob` | C source | RELOC | GOLD `0x00554570` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Notes
 

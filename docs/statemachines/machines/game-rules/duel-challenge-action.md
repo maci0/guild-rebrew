@@ -73,10 +73,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_RunDuelChallengeAction` | C source | RELOC | GOLDTL `0x005d6030` | [`gm_RunDuelChallengeAction.c`](../../../../src/Develop/DieGildeAddOn/game/gm_RunDuelChallengeAction.c) |
-| `d2_ShowDuelChallengeDialog` | C source | RELOC | GOLDTL `0x005d5d70` | [`d2_ShowDuelChallengeDialog.c`](../../../../src/Develop/Units/d2.v1/d2_ShowDuelChallengeDialog.c) |
+| `gm_RunDuelChallengeAction` | C source | RELOC | GOLDTL `0x005d6030` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
+| `d2_ShowDuelChallengeDialog` | C source | RELOC | GOLDTL `0x005d5d70` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 
 ## Notes
 
 - The GoldTL body is the evidence.
-- The challenge dialog d2_ShowDuelChallengeDialog (GoldTL 0x005d5d70, RELOC) does not set flag 0x400; it only tests it and refuses (d2_ShowDuelChallengeDialog, the test before the form is loaded). The flag is set on both duellists by he_AcceptDuell:5-6 and he_StartDuellCutscene:48-49,120-121, and cleared by he_DeclineDuell:19-20 and he_RunDuellCutscene:38-72.
+- The challenge dialog d2_ShowDuelChallengeDialog (GoldTL 0x005d5d70, RELOC) does not set flag 0x400; it only tests it and refuses (d2_ShowDuelChallengeDialog, the test before the form is loaded). The flag is set on both duellists by he_AcceptDuell:5-6 and he_StartDuellCutscene:48-49,120-121, and cleared by he_DeclineDuell:19-20 and he_RunDuellCutscene:34-68.

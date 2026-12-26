@@ -80,8 +80,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `hst_HandleRndReich` | C source | RELOC | GOLDTL `0x004af800` | [`hst_HandleRndReich.c`](../../../../src/Develop/DieGildeAddOn/game/hst_HandleRndReich.c) |
-| `hst_HandleRndHandelsherr` | C source | RELOC | GOLDTL `0x004afb60` | [`hst_HandleRndHandelsherr.c`](../../../../src/Develop/DieGildeAddOn/game/hst_HandleRndHandelsherr.c) |
+| `hst_HandleRndReich` | C source | RELOC | GOLDTL `0x004af800` | [`hst_person_token_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c) |
+| `hst_HandleRndHandelsherr` | C source | RELOC | GOLDTL `0x004afb60` | [`hst_person_token_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c) |
 
 ## Notes
 

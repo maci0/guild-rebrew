@@ -91,8 +91,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_AssignCombatUnitOrder` | C source | RELOC | GOLDTL `0x004d4250` | [`cut_AssignCombatUnitOrder.c`](../../../../src/Develop/DieGildeAddOn/game/cut_AssignCombatUnitOrder.c) |
-| `cut_AssignGuardOrder` | C source | RELOC | GOLDTL `0x004d14b0` | [`cut_AssignGuardOrder.c`](../../../../src/Develop/DieGildeAddOn/game/cut_AssignGuardOrder.c) |
+| `cut_AssignCombatUnitOrder` | C source | RELOC | GOLDTL `0x004d4250` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
+| `cut_AssignGuardOrder` | C source | RELOC | GOLDTL `0x004d14b0` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
 
 ## Notes
 

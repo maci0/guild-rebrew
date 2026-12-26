@@ -88,7 +88,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `amt_SendSameOfficeCommand` | C source | RELOC | GOLDTL `0x004e8760` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_SwapOfficeOccupants` | C source | RELOC | GOLDTL `0x004e8810` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_SendAndWaitOfficeCommand` | C source | RELOC | GOLDTL `0x005d75d0` | [`amt_SendAndWaitOfficeCommand.c`](../../../../src/Develop/DieGildeAddOn/game/amt_SendAndWaitOfficeCommand.c) |
+| `amt_SendAndWaitOfficeCommand` | C source | RELOC | GOLDTL `0x005d75d0` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 | `amt_NotifyOfficeSwap` | C source | RELOC | GOLDTL `0x005b2900` | [`notify.c`](../../../../src/Develop/DieGildeAddOn/windows/notify.c) |
 | `amt_SwapOfficeHolders` | C source | EXACT | SERVER `0x1000b880` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `cm_ExSimCommand` | C source | RELOC | GOLDTL `0x004cd750` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |

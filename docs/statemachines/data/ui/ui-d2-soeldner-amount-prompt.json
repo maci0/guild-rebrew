@@ -132,7 +132,7 @@
         "main_RunFrameLoop"
       ],
       "doc": "The stock suffices. The prompt appears; the control's maximum is the stock of the town's goods type, capped at 0x12c0 (4800), divided by 32.",
-      "src": "d2_PromptSoeldnerAmountDialog:14"
+      "src": "d2_PromptSoeldnerAmountDialog:18"
     },
     {
       "from": "open",
@@ -147,7 +147,7 @@
         "d2_GetControlValue"
       ],
       "doc": "The player accepts. A message box confirms the hiring and the chosen amount is returned to the roster book.",
-      "src": "d2_PromptSoeldnerAmountDialog:31"
+      "src": "d2_PromptSoeldnerAmountDialog:35"
     },
     {
       "from": "open",
@@ -158,7 +158,7 @@
         "close_requested = 1"
       ],
       "doc": "The player presses cancel or Escape. Nothing is spent and 0 is returned.",
-      "src": "d2_PromptSoeldnerAmountDialog:25"
+      "src": "d2_PromptSoeldnerAmountDialog:29"
     },
     {
       "from": "open",
@@ -168,7 +168,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
-      "src": "d2_PromptSoeldnerAmountDialog:35"
+      "src": "d2_PromptSoeldnerAmountDialog:39"
     },
     {
       "from": "open",
@@ -178,11 +178,11 @@
         "d2_DestroyForm"
       ],
       "doc": "The frame loop sees the close request. The dialog is removed and control returns to the caller.",
-      "src": "d2_PromptSoeldnerAmountDialog:38"
+      "src": "d2_PromptSoeldnerAmountDialog:42"
     }
   ],
   "notes": [
-    "A right click after an accept in the same frame keeps the accepted value: d2_PromptSoeldnerAmountDialog:35 only sets the close flag.",
-    "GOLD is at 0x005aa0d0 and compares the button action with 0 instead of 2 (d2_PromptSoeldnerAmountDialog:24)."
+    "A right click after an accept in the same frame keeps the accepted value: d2_PromptSoeldnerAmountDialog:39 only sets the close flag.",
+    "GOLD is at 0x005aa0d0 and compares the button action with 0 instead of 2 (d2_PromptSoeldnerAmountDialog:28)."
   ]
 }

@@ -82,7 +82,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunTransport` | native disassembly | RELOC | GOLDTL `0x0055ea30` | [`he_RunTransport.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunTransport.c) |
+| `he_RunTransport` | native disassembly | RELOC | GOLDTL `0x0055ea30` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Sub-machines
 

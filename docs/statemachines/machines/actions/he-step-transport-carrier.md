@@ -63,4 +63,4 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_StepTransportCarrier` | C source | RELOC | GOLDTL `0x0055dab0` | [`he_StepTransportCarrier.c`](../../../../src/Develop/DieGildeAddOn/game/he_StepTransportCarrier.c) |
+| `he_StepTransportCarrier` | C source | RELOC | GOLDTL `0x0055dab0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1139 1038" width="1139" height="1038" role="img" aria-labelledby="t d" data-machine="ui-d2-player-stats-tabs" data-key="3e831b53f32d" data-body="0 74 1139 964">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1139 1038" width="1139" height="1038" role="img" aria-labelledby="t d" data-machine="ui-d2-player-stats-tabs" data-key="b7936bb45d07" data-body="0 74 1139 964">
 <title id="t">Player statistics panel tabs</title><desc id="d">Modal player statistics panel with three radio tabs: money, buildings and masters. The selected radio index decides which of three sub forms is visible each frame. The tab is saved in d2_PlayerStatsActiveTab on close and restored on the next open.</desc>
 <style>
 .fa-bg{fill:#0a1130}

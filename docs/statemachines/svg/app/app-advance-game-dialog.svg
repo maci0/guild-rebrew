@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 502" width="420" height="502" role="img" aria-labelledby="t d" data-machine="app-advance-game-dialog" data-key="a901615a8a3c" data-body="0 74 420 428">
-<title id="t">Fast-forward dialog (main_RunAdvanceGameDialog)</title><desc id="d">In a local game in the world HUD, the End key (0xcf) or a click on the HUD clock opens a small dialog (main_RunFrameLoop:401; when gm_AllEntitiesControllable is set the same input requests the round end instead) that runs the game at speed 0x2ee until any key or mouse button is pressed or a cutscene starts. main_AdvanceDialogActive marks the mode; the previous game speed is restored on close.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 502" width="420" height="502" role="img" aria-labelledby="t d" data-machine="app-advance-game-dialog" data-key="4c63389ae93e" data-body="0 74 420 428">
+<title id="t">Fast-forward dialog (main_RunAdvanceGameDialog)</title><desc id="d">In a local game in the world HUD, the End key (0xcf) or a click on the HUD clock opens a small dialog (main_RunFrameLoop:402; when gm_AllEntitiesControllable is set the same input requests the round end instead) that runs the game at speed 0x2ee until any key or mouse button is pressed or a cutscene starts. main_AdvanceDialogActive marks the mode; the previous game speed is restored on close.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

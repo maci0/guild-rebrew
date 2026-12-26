@@ -84,7 +84,7 @@ stateDiagram-v2
 | 7 | Still standing? | automatic | `knockout` | Result | One man is down. | `loser = first_healthier ? 2 : 1` | `gm_GetEntityHealthRatio` | `0x004e0e62` |
 | 8 | Still standing? | automatic | `round >= 3` | Result | Three rounds are over and both still stand. The duel ends without a loser. |  |  | `0x004e0ecc` |
 | 9 | Still standing? | automatic |  | Choose an action | Both still stand and the next round begins. |  | `cut_RunTurnRound` | `0x004e0d20` |
-| 10 | Choose an action | chosen |  | Actions play out | Both have chosen. | `round++` | `cut_PlayDuelIntroMove` | `0x004e0d4e` |
+| 10 | Choose an action | chosen |  | Actions play out | Both have chosen. | `round++` | `cut_RunDuelTurn` | `0x004e0d4e` |
 | 11 | Actions play out | step |  | Still standing? | The smoke clears. If both managed only to taunt or dodge, the doctor comments on it. |  |  | `0x004e0dc4` |
 | 12 | Result | step |  | Consequences | The duel doctor treats the wounds of a fighter who did not cheat and refuses to treat a cheater. |  | `gm_ApplyEntityHealthDelta` | `0x004e10f1` |
 | 13 | Consequences | automatic | `loser != 0 && loser_office && is_host` | Leaving the field | The loser has to give up his office and all players read about it. | `office_lost = 1` | `amt_SendOfficeCommand` `he_PostEntityMessage` | `0x004e1192` |
@@ -119,8 +119,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_MainDuell` | C source | RELOC | GOLDTL `0x004e0620` | [`cut_MainDuell.c`](../../../../src/Develop/DieGildeAddOn/game/cut_MainDuell.c) |
-| `cut_SelectDuellResponse` | C source | RELOC | GOLDTL `0x004e1890` | [`cut_SelectDuellResponse.c`](../../../../src/Develop/DieGildeAddOn/game/cut_SelectDuellResponse.c) |
+| `cut_MainDuell` | C source | RELOC | GOLDTL `0x004e0620` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `cut_SelectDuellResponse` | C source | RELOC | GOLDTL `0x004e1890` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
 
 ## Sub-machines
 

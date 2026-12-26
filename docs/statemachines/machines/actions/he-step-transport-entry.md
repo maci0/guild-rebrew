@@ -42,9 +42,9 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 Not departed | step | `transport_found` | 1 Under way | The transporter sets off toward the destination and is booked out of the origin building. |  | `gm_StartFilteredEntitySearch` `gm_FindRecordById` `he_ApplyTransportSpeedModifiers` `cm_SendCancelCharacterActions` `ch_StartMovement` `cm_RequestMoveObjekt` | `he_StepTransportEntry:29` |
-| 1 | 1 Under way | step | `transport_found && near_door` | Inside, state 3 requested | The transporter reached the door: it is moved into the destination and its character into the building universe, where it optionally walks to a path cell of the interior. Clears bit 0x40 of +0x13, posts the arrival message to the owner (code 0x609; text 0x1c3b, 0x1c3d, 0x1c3f, 0x1c43 or 0x1c44 chosen as in the carrier stepper) unless the trade panel shows the destination, transporter +0x20 bit 1 is set or record byte +0xf2 is nonzero, and calls cm_SendSetHE(3). |  | `gm_StartFilteredEntitySearch` `gm_FindRecordById` `he_ApplyTransportSpeedModifiers` `ch_IsEntityNearBuildingDoor` `cm_RequestMoveObjekt` `cm_RequestChrMoveToUniverse` `init_AllocateGebaeudeSceneSlot` `d3_SelectSceneContext` `he_PickRandomTransporterDummy` `d3sm_3D2SuperMap` `cm_RequestWalkOnPath` `cm_RequestChangeBits` `gm_IsWarehouse` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `cm_SendSetHE` | `he_StepTransportEntry:35` |
-| 2 | 1 Under way | step | `transport_found && stalled` | 1 Under way | The transporter stopped walking without reaching the door, so its walk is restarted and +0xd4 = 0. | `restarts++` | `ch_StartMovement` | `he_StepTransportEntry:150` |
-| 3 | 1 Under way | step | `!(transport_found && (near_door \|\| stalled))` | 1 Under way | The transporter is still walking (or is gone), so nothing changes on this call. |  | `gm_StartFilteredEntitySearch` `gm_FindRecordById` `he_ApplyTransportSpeedModifiers` `ch_IsEntityNearBuildingDoor` | `he_StepTransportEntry:35` |
+| 1 | 1 Under way | step | `transport_found && near_door` | Inside, state 3 requested | The transporter reached the door: it is moved into the destination and its character into the building universe, where it optionally walks to a path cell of the interior. Clears bit 0x40 of +0x13, posts the arrival message to the owner (code 0x609; text 0x1c3b, 0x1c3d, 0x1c3f, 0x1c43 or 0x1c44 chosen as in the carrier stepper) unless the trade panel shows the destination, transporter +0x20 bit 1 is set or record byte +0xf2 is nonzero, and calls cm_SendSetHE(3). |  | `gm_StartFilteredEntitySearch` `gm_FindRecordById` `he_ApplyTransportSpeedModifiers` `ch_IsEntityNearBuildingDoor` `cm_RequestMoveObjekt` `cm_RequestChrMoveToUniverse` `init_AllocateGebaeudeSceneSlot` `d3_SelectSceneContext` `he_PickRandomTransporterDummy` `d3sm_3D2SuperMap` `cm_RequestWalkOnPath` `cm_RequestChangeBits` `gm_IsWarehouse` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `cm_SendSetHE` | `he_StepTransportEntry:36` |
+| 2 | 1 Under way | step | `transport_found && stalled` | 1 Under way | The transporter stopped walking without reaching the door, so its walk is restarted and +0xd4 = 0. | `restarts++` | `ch_StartMovement` | `he_StepTransportEntry:157` |
+| 3 | 1 Under way | step | `!(transport_found && (near_door \|\| stalled))` | 1 Under way | The transporter is still walking (or is gone), so nothing changes on this call. |  | `gm_StartFilteredEntitySearch` `gm_FindRecordById` `he_ApplyTransportSpeedModifiers` `ch_IsEntityNearBuildingDoor` | `he_StepTransportEntry:36` |
 
 ## Events
 
@@ -65,7 +65,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_StepTransportEntry` | C source | RELOC | GOLDTL `0x0055e4a0` | [`he_StepTransportEntry.c`](../../../../src/Develop/DieGildeAddOn/game/he_StepTransportEntry.c) |
+| `he_StepTransportEntry` | C source | RELOC | GOLDTL `0x0055e4a0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Notes
 

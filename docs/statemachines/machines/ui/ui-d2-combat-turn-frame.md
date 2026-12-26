@@ -60,7 +60,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_UpdateCombatFrame` | C source | RELOC | GOLDTL `0x004d7d70` | [`d2_UpdateCombatFrame.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateCombatFrame.c) |
+| `d2_UpdateCombatFrame` | C source | RELOC | GOLDTL `0x004d7d70` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
 
 ## Notes
 

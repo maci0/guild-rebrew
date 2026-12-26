@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1064 1992" width="1064" height="1992" role="img" aria-labelledby="t d" data-machine="ai-run-resource-master" data-key="d008d1214200" data-body="0 74 1064 1918">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1064 1992" width="1064" height="1992" role="img" aria-labelledby="t d" data-machine="ai-run-resource-master" data-key="a0f26994baf4" data-body="0 74 1064 1918">
 <title id="t">Raw material Meister production pass</title><desc id="d">ai_RunResourceMaster is the pass for a Meister in a building of type category 2 (raw material producers). It chooses the most profitable good that can be made, handles crops (object kind 0x17) through the store and through planting in category 0xb buildings, dispatches actions 8, 3, 4 and 0x28 and ends with the trade pass.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -319,4 +319,4 @@ stateDiagram-v2
 - State labels use the names from command_ids.h where one exists, otherwise the client handler name. The names in command_ids.h are inferred, not original.
 - cm_ChainNoop (server) and cm_ExNoop (client) return 0 and change nothing.
 - Oddity: cm_SetCharacterPosition returns 0 (success) after it moved the character, but writes 2, the failure mark, as the command status, so a caller polling the status would see a failed command. Handlers 0x2e, 0x30, 0x31, 0x33, 0x34, 0x36, 0x37 and 0x3e do the same.
-- Client cm_ExAllocCutscene reads byte 8 of the new record even when cut_AllocCutscene returned 0 (cm_ExAllocCutscene:33), and raises cut_NextCutsceneId on failure too.
+- Client cm_ExAllocCutscene reads byte 8 of the new record even when cut_AllocCutscene returned 0 (cm_ExAllocCutscene:30), and raises cut_NextCutsceneId on failure too.

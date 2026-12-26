@@ -48,6 +48,7 @@ int cut_TurnDurationTicks = 10;
 int cut_DuelHudFormId = -1;
 int cut_SceneScriptId = -1;
 char cut_ShufflePoolLimit[4] = {0x01, 0x00, 0x00, 0x00};
+int d2_ProgressBarTotalDuration = 1;
 extern char str_empty[];
 void d2_CenterForm(int, int);
 void d2_SetFormVisibility(int, int);
@@ -2598,9 +2599,8 @@ void d2_SetElementEnabled(int, int);
 /* ADDRESS: GOLDDE 0x004dd960 */
 void cut_PromptProzessChoice(char* participant, int* action)
 {
-	/* Reference allocator order needs two extra register candidates here. */
+	/* Reference allocator order needs extra register candidate here. */
 	register int _dummy_19 = 0;
-	register int _dummy_4 = 0;
 	int buttons[7];
 	unsigned char rates[7] = {8, 10, 12, 15, 18, 21, 24};
 	int available[3];
@@ -3163,7 +3163,7 @@ void cut_RunDuelTurn(char* e, char* foe)
 	if (cut_DuelFinishedFlag == 0) {
 		d = (unsigned char*) gm_FindPlayerById(*(int*) (e + 4));
 		d2_SetForm(cut_DuelHudFormId, 0);
-		io_AppendText((char*) ((int) "$C"));
+		io_AppendText((char*) (str_dollar_C));
 		switch (d[0x94]) {
 		case 4:
 			d2_SetForm(cut_DuelHudFormId, 0);
@@ -3951,7 +3951,7 @@ void cut_SelectDuellResponse(char* state)
 	int r;
 
 	if (cut_DuelTurnCounter == 0) {
-		if (cut_RandMod(10) > 7) {
+		if ((unsigned int) cut_RandMod(10) > 7) {
 			state[0x94] = 1;
 		}
 		else {
@@ -5354,6 +5354,8 @@ void cut_HandleAuctionEvent(char* participant, int* bidCtx)
 	int val;
 	int n;
 	float fv;
+	float f1;
+	float f2;
 	char* o;
 
 	*(int*) (participant + 0x98) = 0;
@@ -5376,10 +5378,8 @@ void cut_HandleAuctionEvent(char* participant, int* bidCtx)
 		return;
 	}
 	fv = (val + bidCtx[0x13] * 32000);
-	n =
-		((cut_RandFloat() / 6.0f + 0.3f) * gm_AccumulateTyped2(o) < fv
-			 ? (cut_RandFloat() / 6.0f + 0.3f) * gm_AccumulateTyped2(o)
-			 : fv);
+	f1 = cut_RandFloat() / 6.0f + 0.3f;
+	n = (f1 * gm_AccumulateTyped2(o) < fv ? (f2 = cut_RandFloat() / 6.0f + 0.3f, f2 * gm_AccumulateTyped2(o)) : fv);
 	if (n < val) {
 		return;
 	}
@@ -6513,7 +6513,7 @@ void cut_RunTurnRound(unsigned char* cutscene, int id)
 				continue;
 			}
 			rec = &((rec35c*) cut_ParticipantSlots)[i];
-			if (*(unsigned char*) (cut_ActivePlayerEntity + 2) == 6) {
+			if (*(unsigned char*) ((char*) cut_ActivePlayerEntity + 2) == 6) {
 				cut_ClockDeadline = cut_CurrentTick + cut_TurnDurationTicks;
 				cut_ClockExpired = 0;
 				((cmd_entry*) (he_EventCallbacks + 4))[cutscene[8]].f0(rec, id);
@@ -6567,7 +6567,7 @@ void cut_RunTurnRound(unsigned char* cutscene, int id)
 			}
 			cut_ActivePlayerEntity = (unsigned short*) (gm_EntitySlotTable + (unsigned int) gm_LocalPlayerSlot * 0x21c);
 			for (i = 0; i < (int) cutscene[0x30]; i++) {
-				if (((int*) (cutscene + 0x34))[i] == *(int*) (cut_ActivePlayerEntity + 4)) {
+				if (((int*) (cutscene + 0x34))[i] == *(int*) ((char*) cut_ActivePlayerEntity + 4)) {
 					rec35c c1;
 
 					c1 = ((rec35c*) cut_ParticipantSlots)[i];
@@ -6577,7 +6577,7 @@ void cut_RunTurnRound(unsigned char* cutscene, int id)
 					c1.f8 = 1;
 					c1.f4 = 0;
 					cm_StageRawPacketPayload(0x35c, &c1);
-					h = cm_RequestSendCutInfo(*(int*) (cut_ActivePlayerEntity + 4), *(int*) cutscene);
+					h = cm_RequestSendCutInfo(*(int*) ((char*) cut_ActivePlayerEntity + 4), *(int*) cutscene);
 					while (cm_GetCommandStatus(h) == 0) {
 						cm_StepCommandQueue();
 					}
@@ -6620,7 +6620,7 @@ void cut_RunTurnRound(unsigned char* cutscene, int id)
 					c1.f8 = 1;
 					c1.f4 = 0;
 					cm_StageRawPacketPayload(0x35c, &c1);
-					h = cm_RequestSendCutInfo(*(int*) (cut_ActivePlayerEntity + 4), *(int*) cutscene);
+					h = cm_RequestSendCutInfo(*(int*) ((char*) cut_ActivePlayerEntity + 4), *(int*) cutscene);
 					while (cm_GetCommandStatus(h) == 0) {
 						cm_StepCommandQueue();
 					}
@@ -7708,7 +7708,6 @@ char d3_ApplyObjectTextureSetCallback(char* obj, int* id)
 
 /* --- d2_group.c --- */
 extern unsigned int d2_ProgressBarStartTick;
-extern int d2_ProgressBarTotalDuration;
 typedef struct {
 	char pad0[0xc];
 	int w;

@@ -69,4 +69,4 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_RunPendingCutscenes` | C source | RELOC | GOLDTL `0x004e6910` | [`cut_RunPendingCutscenes.c`](../../../../src/Develop/DieGildeAddOn/game/cut_RunPendingCutscenes.c) |
+| `cut_RunPendingCutscenes` | C source | RELOC | GOLDTL `0x004e6910` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |

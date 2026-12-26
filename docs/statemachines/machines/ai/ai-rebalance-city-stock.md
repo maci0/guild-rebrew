@@ -4,7 +4,7 @@ Generated from [`data/ai/ai-rebalance-city-stock.json`](../../data/ai/ai-rebalan
 
 [Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md) / [AI Meister trade pass](ai-meister-trade.md)
 
-ai_RebalanceCityStock is the sale led trade routine of the Lager (warehouse) master. For every cart in ai_TradeCartList it sells the cart's load, loads the first goods plan and further matching plans as sale lines, lists purchases from the same trade partner, moves credits between town accounts and sends a kind 0x0b trade message.
+ai_MeisterTradeFernEinkaufByRecipe is the sale led trade routine of the Lager (warehouse) master. For every cart in ai_TradeCartList it sells the cart's load, loads the first goods plan and further matching plans as sale lines, lists purchases from the same trade partner, moves credits between town accounts and sends a kind 0x0b trade message.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-rebalance-city-stock)
 
@@ -89,7 +89,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `call` | ai_RebalanceCityStock(o, req) | Called from ai_CalcMeisterLager. |
+| `call` | ai_MeisterTradeFernEinkaufByRecipe(o, req) | Called from ai_CalcMeisterLager. |
 | `cart` | process next cart | One pass of the cart loop. In the game all passes run inside the same call. |
 
 ## Variables
@@ -113,7 +113,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_RebalanceCityStock` | native disassembly | RELOC | GOLDTL `0x0048cdb0` | [`ai_RebalanceCityStock.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RebalanceCityStock.c) |
+| `ai_MeisterTradeFernEinkaufByRecipe` | native disassembly | RELOC | GOLDTL `0x0048cdb0` | [`ai_RebalanceCityStock.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RebalanceCityStock.c) |
 
 ## Notes
 

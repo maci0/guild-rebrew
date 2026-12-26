@@ -78,7 +78,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_HandleProzessEvent` | C source | RELOC | GOLDTL `0x004dfba0` | [`cut_HandleProzessEvent.c`](../../../../src/Develop/DieGildeAddOn/game/cut_HandleProzessEvent.c) |
+| `cut_HandleProzessEvent` | C source | RELOC | GOLDTL `0x004dfba0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
 | `ai_ShouldConfessTrialTorture` | C source | RELOC | GOLDTL `0x00493640` | [`ai_entscheidungen.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c) |
 | `ai_ShouldSpareTrialTorture` | C source | RELOC | GOLDTL `0x00493800` | [`ai_entscheidungen.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c) |
 | `ai_ShouldAcquitTrial` | C source | RELOC | GOLDTL `0x00493a30` | [`ai_entscheidungen.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c) |

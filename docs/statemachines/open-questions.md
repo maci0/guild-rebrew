@@ -14,7 +14,7 @@ instruction, and edition differences.
 ### [Abbau (mining) action](machines/actions/action-abbau.md)
 
 - The file header comment in he_RunAbbau describes a ball flight machine, not this body. The model follows the code.
-- State -1 is handled like -2 (he_RunAbbau:153) but has no reachable writer for this kind: he_RunAbbau:137 cannot run, and he_AssignActionSlot writes -1 directly only for kind 40 and sends it with cm_SendSetHE only for kinds 20, 21, 72, 73, 117, 140 and 161. It is left out of the state list.
+- State -1 is handled like -2 (he_RunAbbau:148) but has no reachable writer for this kind: he_RunAbbau:132 cannot run, and he_AssignActionSlot writes -1 directly only for kind 40 and sends it with cm_SendSetHE only for kinds 20, 21, 72, 73, 117, 140 and 161. It is left out of the state list.
 - Kind 3 is not in the kind list of he_CancelInvalidBuildingAction, so the cancel event fires only when the owner slot no longer matches or has type 0xf, not on health <= 0.
 - GOLD (0x00568e80) and GOLDDETL (0x005571f0) build from the same file.
 
@@ -36,7 +36,7 @@ instruction, and edition differences.
 
 ### [Action 0x17 (HE_GEHEIM_TREFFEN) dispatch step](machines/actions/action-0x17-geheim-treffen.md)
 
-- The writers of states 3 and 9 and the creator of kind 0x17 records are not in the reconstructed source. Searched: every literal 0x17 or 23 stored as an action kind, every he_StartHandlungSearch call (none asks for 0x17), every cm_SendSetHE outside the he_ files (none sends 3 or 9) and every direct write of 9 to +0x70 (only he_RunPruegel:126, its own record). The values must arrive from a sender whose kind is computed at run time or from the server; finding it needs a native cross-reference search. The handler ignores every value except 3 and 9, including -1 and -2. he_CancelInvalidBuildingAction:41 writes -2 for any kind when the owner entity is gone, so such a kind 0x17 record is never freed by this handler.
+- The writers of states 3 and 9 and the creator of kind 0x17 records are not in the reconstructed source. Searched: every literal 0x17 or 23 stored as an action kind, every he_StartHandlungSearch call (none asks for 0x17), every cm_SendSetHE outside the he_ files (none sends 3 or 9) and every direct write of 9 to +0x70 (only he_RunPruegel:120, its own record). The values must arrive from a sender whose kind is computed at run time or from the server; finding it needs a native cross-reference search. The handler ignores every value except 3 and 9, including -1 and -2. he_CancelInvalidBuildingAction:41 writes -2 for any kind when the owner entity is gone, so such a kind 0x17 record is never freed by this handler.
 
 ### [Action 0x27 (HE_GELDBOTE) money messenger](machines/actions/action-0x27-geldbote.md)
 
@@ -126,7 +126,7 @@ instruction, and edition differences.
 
 ### [Action 0x9b: skills halved for 48 hours](machines/actions/action-0x9b-delayed-notice.md)
 
-- he_RunAction0x9b:19 dereferences p1 when only p2 was found. The handler has no replica check, so every peer posts the messages.
+- he_RunAction0x9b:17 dereferences p1 when only p2 was found. The handler has no replica check, so every peer posts the messages.
 - he_TryTriggerAction0x9b compares skill 2 and skill 3 of the building owner with half of those of the victim plus a random part. On failure nothing is created and texts 0x4032 (to the client: the assassin failed) and 0x4034 (to the victim: the attack was fended off) are posted; on success texts 0x4031 (the victim keeps half the talent values for the next 2 rounds) and 0x4033 (the victim was stabbed with a poisoned dagger). Text 0x4030, used by d2_RunSchleichendeLaehmungDialog, says the target is already paralysed. All read from the game's text data.
 
 ### [Action 0x9d Zigeuner service](machines/actions/action-0x9d-zigeuner-visit.md)
@@ -181,7 +181,7 @@ instruction, and edition differences.
 
 - he_RunAngriff was SIZE_MISMATCH at the time in all three clients. The machine was read from GoldTL 0x0056bfd0: the jump table at 0x0056c8c4 (index = action_state + 2, 8 entries), every write to +0x70 and every call were compared with he_RunAngriff.
 - The fight result itself (who wins the cutscene, loot after a fight) is not decided in this function. After the cutscene the handler only sends the attackers home.
-- Float constants of the roll, read from the GOLDTL image: prob = tech effect * [0x6640e8] (double 0.01) + [0x6629c8] (double 1.0) at 0x0056c21b; value = (byte 0x37 + [0x662c38] (double 100.0)) * 0.01 at 0x0056c279, or 10.0 (0x41200000) when gm_AllEntitiesControllable is set; the test at 0x0056c2b5 to 0x0056c2ce compares gm_RandomMod(0x4b) + value * [0x662cf8] (float 100.0) with prob * [0x665e88] (float 125.0) and takes the repelled branch unless the attack side is greater. This agrees with he_RunAngriff:94-108.
+- Float constants of the roll, read from the GOLDTL image: prob = tech effect * [0x6640e8] (double 0.01) + [0x6629c8] (double 1.0) at 0x0056c21b; value = (byte 0x37 + [0x662c38] (double 100.0)) * 0.01 at 0x0056c279, or 10.0 (0x41200000) when gm_AllEntitiesControllable is set; the test at 0x0056c2b5 to 0x0056c2ce compares gm_RandomMod(0x4b) + value * [0x662cf8] (float 100.0) with prob * [0x665e88] (float 125.0) and takes the repelled branch unless the attack side is greater. This agrees with he_RunAngriff:80-94.
 - GOLD 0x00563c60 and GoldDETL 0x00551fd0 were disassembled and compared with GOLDTL instruction by instruction, ignoring absolute addresses: both are identical. The 8-entry jump tables have the same targets relative to the function start.
 - When an attacker gets another assignment, he_AssignActionSlot does not free this record as its C body says (he_AssignActionSlot:174). The native jump table sends kind 73 to 0x00529424: once no actor is left it sends cm_SendSetHE(-1), so the abort event reaches this handler and state -1 runs the same send-home block as state 5 (0x0056c811). See also action-slot-assignment.
 - All state changes are direct writes; no cm_SendSetHE and no replica check.
@@ -195,15 +195,15 @@ instruction, and edition differences.
 
 - No code path writes state 2.
 - Every state change goes through cm_SendSetHE, so the new state is visible only after the command round-trip. In states 0 (to 1) and the mode branches the command id is not always stored in pending_command_id.
-- Mode 3 in state 3 sends cm_SendSetHE(6) and then cm_SendSetHE(4) in the same call (he_RunAssassinAction:116,123). The machine follows the later packet. In practice mode 3 leaves state 0 directly for state 6 and does not pass state 3.
-- he_RunSpyKillerCheck treats +0xc4 as a check counter: it checks only while +0xc4 < 0x14 and adds 1 to it (he_RunSpyKillerCheck:19-20), but state 6 stores the spy record's serial there (he_RunAssassinAction:189). Serials come from the global he_NextEventSerial, so once a game has created 20 actions every check returns -1 at once and the spy killer never catches a spy. With a lower serial the increment makes the next state 7 lookup search for serial + 1. In state 6, he_FindNearestAction0x18 skips the record whose serial equals +0xc4, so the assassin alternates between spies or roams.
+- Mode 3 in state 3 sends cm_SendSetHE(6) and then cm_SendSetHE(4) in the same call (he_RunAssassinAction:110,117). The machine follows the later packet. In practice mode 3 leaves state 0 directly for state 6 and does not pass state 3.
+- he_RunSpyKillerCheck treats +0xc4 as a check counter: it checks only while +0xc4 < 0x14 and adds 1 to it (he_RunSpyKillerCheck:19-20), but state 6 stores the spy record's serial there (he_RunAssassinAction:183). Serials come from the global he_NextEventSerial, so once a game has created 20 actions every check returns -1 at once and the spy killer never catches a spy. With a lower serial the increment makes the next state 7 lookup search for serial + 1. In state 6, he_FindNearestAction0x18 skips the record whose serial equals +0xc4, so the assassin alternates between spies or roams.
 - On a replica the handler returns before the switch; the state follows the driving peer's packets.
 - All clients pass the movement label "Spy Killer" (ADDR_6A7E3C in the C file).
 
 ### [Assassin spy hunt check](machines/actions/he-run-spy-killer-check.md)
 
 - The caller treats 0 as keep hunting (state 7 again) and both 1 and -1 as go to assassin state 6.
-- The caller passes f_c4 of the assassin action as the house filter of he_StartHandlungSearch and this function increments the same field as its attempt counter (he_RunAssassinAction:223, he_RunSpyKillerCheck:20).
+- The caller passes f_c4 of the assassin action as the house filter of he_StartHandlungSearch and this function increments the same field as its attempt counter (he_RunAssassinAction:217, he_RunSpyKillerCheck:20).
 - After a catch the caller leaves state 7, so the final state stands for the end of the hunt, not for a stored value.
 
 ### [Assassin: create decision (kind 0x99)](machines/actions/he-start-assassin-action.md)
@@ -373,7 +373,7 @@ instruction, and edition differences.
 
 - Verified against the 3772 native bytes at GOLDTL 0x00569ff0: the jump table at 0x0056ae8c (-2 and -1 to 0x0056adc4, 0 to 0x0056a02d, 1 to 0x0056a0f9, 2 to 0x0056a1f0, 3 to 0x0056a31b, 4 to 0x0056a3de, 5 to 0x0056a654), every write to +0x70, the full call sequence and the branch conditions of states 0 to 4 and the entry, success roll and exit of state 5 agree with the C body.
 - State 5 (0x0056a8cb to 0x0056acc7) was checked instruction by instruction. Money: (gm_RandomMod(0x32) * [0x662a2c] (float 0.001) + [0x6629c8] (double 1.0)) * inventory value, truncated, then * (gm_GetBuildingTechEffect(home building, 1, 1) * [0x662a70] (float 0.0025) + 1.0), truncated and floored at 0 (0x0056a92e to 0x0056a983). Per object: max(1, (int)(amount * [0x6629f8] (double 0.1) * gm_GetMsgField(target, object))) (0x0056aac6 to 0x0056aae4); the season price times that quantity is summed and added to home building +0x4d and to +0x14 of its entity table entry. Messages: 0x19e6 (0x19c1, victim, target) plus the loot list to the employer with _NACHRICHTEN_HS_74, 0x19e8 (target, sum) to the victim with _NACHRICHTEN_HS_27. The C body computes the same values; it looks the home building up once more than native code.
-- cm_RequestTransferCurrencyNoKill names the receiver first: cm_ExTransferCurrency (RELOC) subtracts the amount from the second id and adds it to the first. In state 5 the loot goes from the victim to the burglars' employer. In state 4 the native code passes the patrol's owner first (0x0056a54e), so the employer pays the fine, as texts 0x19ea ('You must pay a fine of %T to X') and 0x19eb ('That brings you %T') say and as in Raubzug (he_RunRaubzug:192).
+- cm_RequestTransferCurrencyNoKill names the receiver first: cm_ExTransferCurrency (RELOC) subtracts the amount from the second id and adds it to the first. In state 5 the loot goes from the victim to the burglars' employer. In state 4 the native code passes the patrol's owner first (0x0056a54e), so the employer pays the fine, as texts 0x19ea ('You must pay a fine of %T to X') and 0x19eb ('That brings you %T') say and as in Raubzug (he_RunRaubzug:191).
 - State 5 also writes action_state = -1 at 0x0056a6d6 when the address of the victim's slot record is NULL. A table base plus an offset cannot be NULL, so the transition is omitted.
 - The handler never calls cm_SendSetHE: action_state is written locally. Whether other peers run this record was not determined from these two functions.
 - he_HasNoActiveAction0x62 (RELOC in all three clients) returns 0 when a kind 0x62 Schutzgeld (protection money) record targets this building (+0xb0 = building id) with answer +0xb8 == 1, that is the owner has agreed to pay the collector; otherwise 1 (he_HasNoActiveAction0x62:4-9). So a burglary fails while a paid Schutzgeld demand on the target is still running. It does not test building bit 0x100, which marks the paid protection for 0x30 hours.
@@ -400,7 +400,7 @@ instruction, and edition differences.
 ### [Entfuehren: create decision (kind 0x3c)](machines/actions/he-start-entfuehren.md)
 
 - Create handler registered for action kind 0x3c; the per-step handler is he_RunEntfuehren, which owns the states after this decision.
-- The due time is now + 1 second on every path (he_StartEntfuehren:21,22). Building field +0x65 is the hideout's captive slot: gm_AllocGebaeude:231 sets it to -1 for building kinds 0xb-0xd, he_RunEntfuehren:179 writes the victim's entity id there when the kidnapping succeeds, and gm_HandleLoesegeld:61,152 clear it on release. Entity byte +0x1b1 is the hours-blocked counter: cm_ExBlockCharacter:15 adds the requested delta (kidnapping 5 at he_RunEntfuehren:181, court sentences 1, 2, 3 or 0xff at cut_ExecuteProzessPunishment:72-90), gm_ApplyHourlyEntityUpdates:20 counts it down each hour, and releases send minus its value. A nonzero byte means the victim is already held or jailed.
+- The due time is now + 1 second on every path (he_StartEntfuehren:21,22). Building field +0x65 is the hideout's captive slot: gm_AllocGebaeude:223 sets it to -1 for building kinds 0xb-0xd, he_RunEntfuehren:178 writes the victim's entity id there when the kidnapping succeeds, and gm_HandleLoesegeld:62,155 clear it on release. Entity byte +0x1b1 is the hours-blocked counter: cm_ExBlockCharacter:15 adds the requested delta (kidnapping 5 at he_RunEntfuehren:180, court sentences 1, 2, 3 or 0xff at cut_ExecuteProzessPunishment:72-90), gm_ApplyHourlyEntityUpdates:20 counts it down each hour, and releases send minus its value. A nonzero byte means the victim is already held or jailed.
 
 ### [Entfuehrung hostage (held kidnap victim) action, kind 0x3d](machines/actions/action-entfuehrung-hostage.md)
 
@@ -483,7 +483,7 @@ instruction, and edition differences.
 - he_UpdateFest also has a case 1 (he_UpdateFest:117) that only sends cm_SendSetHE(-1). No code in the two source files sets action_state to 1, so the state is left out.
 - In the branch where the room object is missing (g == 0, he_UpdateFest:92) the C reads g->ids[i]; this matches the recompiled bytes and is kept as is.
 - Addresses: GOLD 0x00543a10, GOLDDE 0x005437c0, GOLDTL 0x0054b940 and GOLDDETL 0x00531de0.
-- Registered in he_RegisterEventHandlers:30 as kind 55.
+- Registered in he_RegisterEventHandlers:58 as kind 55.
 
 ### [Fire event (Brand) spread controller, kind 0x4e](machines/actions/action-fire-event.md)
 
@@ -496,7 +496,7 @@ instruction, and edition differences.
 ### [Friedhof (graveyard) theft action](machines/actions/action-friedhof-steal.md)
 
 - GOLD 0x00573290, GOLDTL 0x0057b7a0 and GOLDDETL 0x00561600 are RELOC with the same size.
-- he_StartFriedhofStealAction copies the 14-byte time at +0x44 to +0x52 (he_StartFriedhofStealAction:3). The handler pair is registered in he_RegisterFriedhofHandlers:26.
+- he_StartFriedhofStealAction copies the 14-byte time at +0x44 to +0x52 (he_StartFriedhofStealAction:3). The handler pair is registered in he_RegisterFriedhofHandlers:38.
 - The writer of -1 / -2 is outside this function.
 
 ### [Furcht einfloessen (instill fear), kind 0x4b (HE_FURCHT_EINFLOESSEN)](machines/actions/action-0x4b.md)
@@ -556,7 +556,7 @@ instruction, and edition differences.
 ### [Geliebte (lover) relationship, kind 0x6f (HE_GELIEBTE)](machines/actions/action-0x6f-geliebte.md)
 
 - State 3 falls through the generic branch at he_RunAction0x6f:70 only; while the record is in state 3 the same dispatch that resets it to 0 does not charge upkeep. Because he_RunAction0x6f:71 sets due_time to now, the upkeep branch then runs on the next tick, so using the lover brings the next daily charge forward.
-- The dialog code after cm_SendSetHE(3) (d2_RunGeliebteDetailDialog:92 onward) was read only as far as the favor transfer call; its exact effect on the target is not modelled.
+- The dialog code after cm_SendSetHE(3) (d2_RunGeliebteDetailDialog:97 onward) was read only as far as the favor transfer call; its exact effect on the target is not modelled.
 - he_ClearEntityActions (RELOC in all three clients) walks kind 0x6f records and ends those whose owner (+0xac) or lover (+0xb0) is the character being cleared, through he_AbortActionIfFlag2. It is called by gm_CleanupPlayerActions (from gm_KillSpieler, gm_KillSpieler:23) and twice by gm_TransferDynastyEstate (gm_TransferDynastyEstate:51-52).
 
 ### [Geliebte: create decision (kind 0x6f)](machines/actions/he-start-alloc-geliebte.md)
@@ -600,7 +600,7 @@ instruction, and edition differences.
 - The order lists are folded into the counters sell_left and buy_left and the inputs sell_here and buy_here. One simulator call executes at most one order per phase; one native call loops over every order of the current stop.
 - The buy retry is taken when any buy order of the stop bought nothing, even if another order succeeded in the same call (flag at 0x00573797).
 - he_CountActiveTradeActions counts kind 0xb records with +0xf1 == 0 (real routes); it is a reader and changes nothing.
-- AI planners only read kind 0xb records of their home building, none writes one: ai_MeisterTrade:207, ai_MeisterTradeAllgemein:136, ai_CalcMeisterLager and ai_MeisterCollectTrans skip a cart whose +0xac already has a route; ai_CollectGoodsResources:61, ai_CollectBuildingGoodsPlan and ai_CollectThiefGoodsResources:240-267 add the cart stock not named at +0xd0 and the buy amounts at +0xd6/+0xdc to their plans.
+- AI planners only read kind 0xb records of their home building, none writes one: ai_MeisterTrade:207, ai_MeisterTradeAllgemein:136, ai_CalcMeisterLager and ai_MeisterCollectTrans skip a cart whose +0xac already has a route; ai_CollectGoodsResources:61, ai_CollectBuildingGoodsPlan and ai_BuildFernTradeLists:242-269 add the cart stock not named at +0xd0 and the buy amounts at +0xd6/+0xdc to their plans.
 - The kind 0xf action that moves the cart is he_RunTransport, outside this file set.
 - GOLD 0x0056ac00 and GOLDDETL 0x00558f70 have the same size (2583 bytes). Both were disassembled: all 851 instructions equal GOLDTL apart from addresses and the CRT helper calls (_ftol, sprintf), and their constants 0.9, 0.8 and 1.1 have the same values.
 - When the stop has no storage object (0x2a, 0x116 or the city item holder), the buy order is kept or cleared by the quantity of the previous order of the same call (0 for the first), the same local the native code tests at 0x0057377b.
@@ -629,7 +629,7 @@ instruction, and edition differences.
 
 ### [Hausbrand (house fire) action](machines/actions/action-hausbrand.md)
 
-- he_RunHausbrand:187 zeroes the local building pointer after the burn step and reloads it only inside the helper loop when a helper id is not -1. The test at he_RunHausbrand:223 (fuel > 0 and building pointer set) therefore fails when no helper is registered, and the fire ends after one burn step. The C body is status RELOC in GOLDTL, so this is the native behavior.
+- he_RunHausbrand:188 zeroes the local building pointer after the burn step and reloads it only inside the helper loop when a helper id is not -1. The test at he_RunHausbrand:224 (fuel > 0 and building pointer set) therefore fails when no helper is registered, and the fire ends after one burn step. The C body is status RELOC in GOLDTL, so this is the native behavior.
 - cm_SendSetHE(-1, action) is a network command; the machine applies the state at once and folds the wait into blocked.
 - When the building is not found in state 0 on the master instance with stage 1, the helper search still runs with a null building pointer (he_RunHausbrand:117-121). gm_FindNearestBuildingByKind (RELOC, GOLDTL 0x00504c90) then returns 0 at once, so the loop is skipped and no helper is stored.
 - he_StartHausbrand resets the 16 helper ids to -1, sets stage 0 and frees the record when the building is not found.
@@ -663,8 +663,8 @@ instruction, and edition differences.
 ### [Hire master (kind 7) action](machines/actions/action-hire-master-job.md)
 
 - The loops over +0xb0 run for one element only (count < 1); the sibling action kind 6 (action-hire-worker-job) uses 12 counters.
-- The move target in state 2 depends on +0xb4: 0 looks up the object with the building id in the building object list, -1 looks up object type 0xfd, any other value is used as the target id (he_RunHireMasterJob:132).
-- In state 2 the retry delay is added to the existing +0x52 value, not to the current game time (he_RunHireMasterJob:164).
+- The move target in state 2 depends on +0xb4: 0 looks up the object with the building id in the building object list, -1 looks up object type 0xfd, any other value is used as the target id (he_RunHireMasterJob:131).
+- In state 2 the retry delay is added to the existing +0x52 value, not to the current game time (he_RunHireMasterJob:163).
 - he_InitAction0x07Kugel is the registered start handler for kind 7 (he_RegisterActionHandlers:9) despite its name.
 - GOLD 0x00554ab0 and GOLDDETL 0x00542e90 are the same function, status RELOC.
 
@@ -707,7 +707,7 @@ instruction, and edition differences.
 
 ### [Kredit (loan) action](machines/actions/action-kredit.md)
 
-- he_RunKredit does not reschedule +0x52 and does not need to: both creators, d2_ChooseNewLoan:58 and ai_RunKreditNehmen:24, set the request flags to 0x12, which he_CreateEventFromRequest:61 copies to +0x78. Bit 0x10 keeps the record out of he_RunDueActions (flags & 0x18) and makes he_DispatchFlaggedEvents call it once per round from gm_RunRoundUpdate:29 (main_RunGameLoop:525); bit 8 is clear, so he_RunQueuedActions never sees it. The term at +0xbc therefore counts rounds.
+- he_RunKredit does not reschedule +0x52 and does not need to: both creators, d2_ChooseNewLoan:58 and ai_RunKreditNehmen:24, set the request flags to 0x12, which he_CreateEventFromRequest:61 copies to +0x78. Bit 0x10 keeps the record out of he_RunDueActions (flags & 0x18) and makes he_DispatchFlaggedEvents call it once per round from gm_RunRoundUpdate:29 (main_RunGameLoop:529); bit 8 is clear, so he_RunQueuedActions never sees it. The term at +0xbc therefore counts rounds.
 - At the end of the term the lender building is searched again (he_RunKredit:72). If missing, the record is freed without collecting; the machine folds this into lender_found, checked once per call.
 - The interest is computed in float and truncated; the simulator uses integer division.
 - Readers of the same records outside this slice file set: he_GetActiveKrediteByBorrower and he_GetActiveKrediteByLender (spiel.c) and the d2 Kredit dialogs list active loans; they were not modeled.
@@ -758,7 +758,7 @@ instruction, and edition differences.
 
 ### [Mercenary plunder action, kind 0x57](machines/actions/action-0x57-soeldner-pluendern.md)
 
-- The C name cm_RequestSellObjekt is misleading: it is the run handler registered for kind 87 (0x57) in he_RegisterEventHandlers:85 and removes wares through cm_SendSellObjekt with target -1 and price 0 (see cm-sell-objekt).
+- The C name cm_RequestSellObjekt is misleading: it is the run handler registered for kind 87 (0x57) in he_RegisterEventHandlers:138 and removes wares through cm_SendSellObjekt with target -1 and price 0 (see cm-sell-objekt).
 - Any action_state other than 0 and -2 makes the run handler return at once and keep the record (cm_RequestSellObjekt:18). No code path that sets such a state for kind 0x57 was found, so it is not modeled.
 - value_lost is the season price sum used only for the message text; no money is moved.
 - The building filter mixes gm_GetBuildingTypeCategory(type) == 1, the workshop group (classes 0x08, 0x0E, 0x12 smiths, 0x14 masons, 0x15 carpenters, 0x16 taverns, 0x1D, 0x1F, 0x20; gm_GetBuildingTypeCategory:1), with the prototype's own class byte == 9, the long-distance trader's warehouse (building types 0x1A..0x1C).
@@ -767,7 +767,7 @@ instruction, and edition differences.
 
 ### [Mission check action (0x4c)](machines/actions/action-mission-check.md)
 
-- job_flag is never reset in this function. Byte +0x20 of the job record returns to 0 when gm_AllocMissionJob:10/35 creates a job, when gm_ResetMissionEntry (RELOC, GOLDTL 0x004b3c00) runs from gm_TransferDynastyEstate for cm_ExChangePlayerIdentity (the player continues as another character), and when the whole job is zeroed by d2_FinishHistoryMissionDialog:18 (single player mission end, through d2_HandleMissionTurnEnd) or by gm_ClearMissionJobs and gm_ClearMissionTable. ls_LoadMissionJobs restores it from a save game.
+- job_flag is never reset in this function. Byte +0x20 of the job record returns to 0 when gm_AllocMissionJob:10/35 creates a job, when gm_ResetMissionEntry (RELOC, GOLDTL 0x004b3c00) runs from gm_TransferDynastyEstate for cm_ExChangePlayerIdentity (the player continues as another character), and when the whole job is zeroed by d2_FinishHistoryMissionDialog:18 (single player mission end, through d2_ShowMissionDoneDialog) or by gm_ClearMissionJobs and gm_ClearMissionTable. ls_LoadMissionJobs restores it from a save game.
 - Nothing in this function writes -1 or -2; the cancel event stands for an outside writer.
 - GOLD 0x0056d0e0 and GOLDDETL 0x0055b440 have the same size (524 bytes).
 
@@ -885,7 +885,7 @@ instruction, and edition differences.
 ### [Produktion (workshop production) action](machines/actions/action-produktion.md)
 
 - he_RunProduktion was NEAR_MATCHING at the time in all three client editions (3816 bytes), so states, state writes and guards were confirmed in the GOLDTL native code: dispatch at 0x5718d3 (action_state + 2, jump table at 0x572744 with 5 entries for -2..2). The C body in he_RunProduktion agrees with the control flow that was checked.
-- The floating point output formula was read instruction by instruction (0x571d9f-0x571e44, 0x572024-0x57206c, 0x5722e6-0x57234e) and agrees with he_RunProduktion:175-184,244-249,333-342: factor = tech effect 1 * 0.01 + 1.0, + house +0x81 * (1/1008) for a player house, * 0.5 with special object 0x178 while building flag 0x20 is set, + 0.1f with building flag +0x5b bit 0x10, then (factor + +0xcc + (work intensity - 2) * 0.1) * +0xd4; progress -= minutes * (+0x14 * 1.3f + +0x18) * factor, and each crossing of 0 adds the recipe value at +0x22 (read as unsigned).
+- The floating point output formula was read instruction by instruction (0x571d9f-0x571e44, 0x572024-0x57206c, 0x5722e6-0x57234e) and agrees with he_RunProduktion:173-182,242-247,333-342: factor = tech effect 1 * 0.01 + 1.0, + house +0x81 * (1/1008) for a player house, * 0.5 with special object 0x178 while building flag 0x20 is set, + 0.1f with building flag +0x5b bit 0x10, then (factor + +0xcc + (work intensity - 2) * 0.1) * +0xd4; progress -= minutes * (+0x14 * 1.3f + +0x18) * factor, and each crossing of 0 adds the recipe value at +0x22 (read as unsigned).
 - he_AllocProduktion is the creation handler for kind 4 (he_RegisterCoreActionHandlers:6).
 - Kind 4 is not on he_CancelInvalidBuildingAction's health list, so only an owner mismatch or house type 0xf cancels it.
 - The header comment in he_RunProduktion says the original event type and its allocation remain unresolved.
@@ -904,7 +904,7 @@ instruction, and edition differences.
 
 ### [Pruegel (hired beating) action](machines/actions/action-pruegel.md)
 
-- Case 3 (he_RunPruegel:147) starts the walk back to +0x10 and advances to 4, but nothing in he_RunPruegel writes 3: states 1 and 7 go straight to 4, so only state 9 starts the walk home. State 3 is unreachable and left out of the machine. State 6 has no case.
+- Case 3 (he_RunPruegel:141) starts the walk back to +0x10 and advances to 4, but nothing in he_RunPruegel writes 3: states 1 and 7 go straight to 4, so only state 9 starts the walk home. State 3 is unreachable and left out of the machine. State 6 has no case.
 - States 2, 5 and 9 have no due-time test; they only move +0x52 forward. he_RunDueActions (he_RunDueActions:9) calls a handler only when gm_GameTime is past the record's due time at +0x52, so those writes set the delay until the next tick. That gate is not modelled here.
 - The pre-switch check treats +0xc8 == 0 as unset but the -1/-2 case only skips cm_RequestKillSpieler for -1, so a 0 id is passed to cm_RequestKillSpieler. fighter_killed approximates this.
 - he_AllocPruegelAction (creation handler for kind 0x1a) sets +0xc8 = -1, queues the thug allocation and picks the destination building +0xd0.
@@ -927,7 +927,7 @@ instruction, and edition differences.
 ### [Raubritter (robber knight) event timer, kind 0x51 (HE_EVT_RAUBRITTER)](machines/actions/he-step-action-timer.md)
 
 - Any other action_state value (including -1) makes the function return that value and do nothing. No code in this file writes such a value.
-- Registered in he_RegisterEventHandlers:67 as the run handler of kind 81 with he_StartRaubritter as start handler.
+- Registered in he_RegisterEventHandlers:102 as the run handler of kind 81 with he_StartRaubritter as start handler.
 - he_RunDueActions (RELOC) dispatches every used record whose due time has passed, on each call; he_StepActionTimer writes no due time, so a due record is stepped on every pass.
 
 ### [Raubzug (robbery raid) action](machines/actions/action-raubzug.md)
@@ -965,7 +965,7 @@ instruction, and edition differences.
 ### [Sabotage action](machines/actions/action-sabotage.md)
 
 - Every transition of he_RunSabotage (GOLDDETL 0x00547550) was read from the GOLDTL disassembly (jump table at 0x00562158, index action_state + 2, range -2 to 8).
-- In the protected case state 4 still advances to state 5, so the explosion step and the kind 0x4f event record follow. This is what the native code does (0x00561b4d). Kind 0x4f is the house fire (he_RegisterActionHandlers:141: he_StartHausbrand, he_RunHausbrand; see action-hausbrand): the request (he_RunSabotage:275-283) names the target building in +0x58 and fuel rand(16) + 20 - 3 * prototype byte +0x247 in +0x5c. he_RunHausbrand stops the fire only for building state_flags bit 0 and never tests special object 0x2c0, so a protected building still burns.
+- In the protected case state 4 still advances to state 5, so the explosion step and the kind 0x4f event record follow. This is what the native code does (0x00561b4d). Kind 0x4f is the house fire (he_RegisterActionHandlers:141: he_StartHausbrand, he_RunHausbrand; see action-hausbrand): the request (he_RunSabotage:278-286) names the target building in +0x58 and fuel rand(16) + 20 - 3 * prototype byte +0x247 in +0x5c. he_RunHausbrand stops the fire only for building state_flags bit 0 and never tests special object 0x2c0, so a protected building still burns.
 - State 5 has a second effect branch for +0xc2 != 0 (random dummy_TUER, dummy_FAHNE or dummy_RAUCH_0 anchor), unreachable because the state is left as soon as +0xc2 >= 1 (0x00561c33).
 - Only state 4 compares +0x52 with the game time. The other waits rely on the scheduler honoring +0x52, which is outside this function.
 - States 3 (to 4), 5 and 6 do not test the saboteur's arrival before acting; state 4 uses the time at +0x52 left by state 2.
@@ -980,15 +980,15 @@ instruction, and edition differences.
 
 - The GOLDDETL function is at 0x00539840. States, state writes and guards were confirmed in the GOLDTL disassembly (jump table at 0x00553c48 for states 1 to 4) and agree with the C body.
 - The run handler never compares +0x52 with the game time. It only sets it, so the waits depend on the scheduler honoring +0x52; that scheduler is outside this slice part.
-- With answer 1 from the dialog, both he_RunSchutzgeldDialog:53 and state 3 (0x00553875) request the currency transfer and the bit change. The second request has an effect: cm_ExTransferCurrency (RELOC, GOLDTL 0x004c7bb0) has no duplicate check and subtracts the amount from the payer (gm_SubObjectNoKill) and adds it to the receiver, so the owner pays the demand twice and the round value of the home building (+0xbc) grows twice (he_RunSchutzgeldDialog:60-62 and state 3 at 0x00553888-0x0055389e). The cm_SendSetHE(3) of the dialog carries f_b8 = 1 to the driving peer, which then runs state 3. Setting bit 0x100 twice changes nothing.
+- With answer 1 from the dialog, both he_RunSchutzgeldDialog:56 and state 3 (0x00553875) request the currency transfer and the bit change. The second request has an effect: cm_ExTransferCurrency (RELOC, GOLDTL 0x004c7bb0) has no duplicate check and subtracts the amount from the payer (gm_SubObjectNoKill) and adds it to the receiver, so the owner pays the demand twice and the round value of the home building (+0xbc) grows twice (he_RunSchutzgeldDialog:63-65 and state 3 at 0x00553888-0x0055389e). The cm_SendSetHE(3) of the dialog carries f_b8 = 1 to the driving peer, which then runs state 3. Setting bit 0x100 twice changes nothing.
 - If the dialog expires unanswered, f_b8 stays 2 and state 3 posts text 0x1a8f.
 - Record flag 4 (+0x78) means the record is held back, so the handlers skip it. The meaning of flag 2 is not settled.
 - he_InitSchutzgeld: GOLD 0x0054b3c0, GOLDDE 0x0054b170, GOLDTL 0x00553420 and GOLDDETL 0x005397d0. he_RunSchutzgeld: GOLD 0x0054b430, GOLDDE 0x0054b1e0, GOLDTL 0x00553490 and GOLDDETL 0x00539840.
 
 ### [Schutzgeld (protection money) answer dialog](machines/actions/he-run-schutzgeld-dialog.md)
 
-- The cancel and missing-demand path at he_RunSchutzgeldDialog:12 calls he_FreeAction and then falls into the switch without a return. With state -1 or -2 the switch default returns. With a missing demand and state 0 or 1 the code would continue on the freed record; the machine models the free only.
-- he_RunSchutzgeldDialog:48,65 write action_state = 3 on the dialog record itself just before it is freed. The value has no handler.
+- The cancel and missing-demand path at he_RunSchutzgeldDialog:15 calls he_FreeAction and then falls into the switch without a return. With state -1 or -2 the switch default returns. With a missing demand and state 0 or 1 the code would continue on the freed record; the machine models the free only.
+- he_RunSchutzgeldDialog:51,68 write action_state = 3 on the dialog record itself just before it is freed. The value has no handler.
 - In single player (nt_ClientSocket == -1) the due time copied to the demand is the current game time with word +4 set to 6 and the dword at +6 cleared.
 - The demanding action is modeled in action-schutzgeld and action-schutzgeld-answer.
 - GOLD (0x0054b0b0) pays when d2_DialogButtonAction is 0 (test at 0x0054b1c3) where GOLDTL pays on 2; the rest of the code matches. The popup buttons are %ia (accept) and %in (decline) text buttons built by d2_RenderMarkupText, which sets flag 0x10 on the %in button. d2_HitTestGui (RELOC in all three editions) returns for such a button (flags & 0x10) >> 4 in GOLD, so 0 for accept and 1 for decline, and 1 for decline or 2 otherwise in GOLDTL and GOLDDETL; d2_ProcessMouseInput copies that into d2_DialogButtonAction (GOLD 0x0047858f). So the GOLD popup does give its accept button the id 0. The texts are 0x1a8b and 0x1a8c.
@@ -1037,7 +1037,7 @@ instruction, and edition differences.
 
 ### [Streife (patrol) action, kind 0x43 (HE_STREIFE)](machines/actions/he-update-robbery-action.md)
 
-- The file and function are named he_UpdateRobberyAction, but the handler is registered for kind 67 together with he_InitStreife (he_RegisterEventHandlers:45) and all its strings say Streife (patrol).
+- The file and function are named he_UpdateRobberyAction, but the handler is registered for kind 67 together with he_InitStreife (he_RegisterEventHandlers:77) and all its strings say Streife (patrol).
 - A -2 abort is handled by running state 1 with a flag that frees the record before the payment. If +0xd4 is set at that moment the abort is lost: the function overwrites action_state with 0x400 first (he_UpdateRobberyAction:45-51).
 - he_InitStreife: GOLD 0x005458c0, GOLDDE 0x00545670, GOLDTL 0x0054d840 and GOLDDETL 0x00533ce0.
 - The sprintf calls that build GOTO_START, GOTO_TARGET and GOTO_NEXT texts have no consumer in the function.
@@ -1070,9 +1070,9 @@ instruction, and edition differences.
 
 ### [Taschendieb (pickpocket) round](machines/actions/he-run-taschendieb.md)
 
-- A cancel request (-1) has no special handling: he_RunTaschendieb:46 overwrites action_state with 0 or 1 on the next call.
-- In state 0 the thief acts only if the field at +0x128 of its character instance is 0 (he_RunTaschendieb:57). A busy thief skips the turn; this is folded into the last transition.
-- The victim search loop at he_RunTaschendieb:83-102 is one compound condition. Since he_RunTaschendieb is RELOC in GOLDTL (0x00552a60) and GOLDDETL, its order is the native one: a random slot of 0x300 is accepted, ending the loop, when it is in use (+0 != 0xffff), +8 > 0, +2 < 10, +0x165 is neither 1 nor 2, it is not the thief's own house and its wealth (gm_AccumulateTyped2) is at least the amount to steal; a slot that passes every test but is too poor is rejected and the victim cleared; any other slot is skipped. At most 0x20 slots are tried per attempt.
+- A cancel request (-1) has no special handling: he_RunTaschendieb:48 overwrites action_state with 0 or 1 on the next call.
+- In state 0 the thief acts only if the field at +0x128 of its character instance is 0 (he_RunTaschendieb:59). A busy thief skips the turn; this is folded into the last transition.
+- The victim search loop at he_RunTaschendieb:82-105 is one compound condition. Since he_RunTaschendieb is RELOC in GOLDTL (0x00552a60) and GOLDDETL, its order is the native one: a random slot of 0x300 is accepted, ending the loop, when it is in use (+0 != 0xffff), +8 > 0, +2 < 10, +0x165 is neither 1 nor 2, it is not the thief's own house and its wealth (gm_AccumulateTyped2) is at least the amount to steal; a slot that passes every test but is too poor is rejected and the victim cleared; any other slot is skipped. At most 0x20 slots are tried per attempt.
 
 ### [Tavern visit simulation (HE_SIM_WIRTSHAUS)](machines/actions/action-sim-wirtshaus.md)
 
@@ -1113,7 +1113,7 @@ instruction, and edition differences.
 
 - The whole control flow was compared with the native code at 0x0055ea30 (jump table at 0x0055f1c4, index action_state + 2) and agrees with the C body; transitions carry native addresses.
 - No code that requests state 2 was found in he_RunTransport, the four steppers or he_AllocTransport. The steppers go from 1 straight to 3.
-- Nothing in GOLDTL sets a transport record to state 2, so s2 is dead code. Checked: the 277 call sites of cm_SendSetHE (0x004c5620) by containing function, every literal `action_state = 2` or `+0x70 = 2` store in src/, and the two calls that pass a variable state (gm_HandleGegenspionage:31 resends the current state of a kind 0x18 record, he_RedirectStreifeSelection:99 that of its own patrol record). The kind 0x0f writers (cm_CompleteAction0x0f, gm_SabotageHandlungShipment, the trade panels, he_RunUeberfall) only write -1, he_RunTransport:51 adds 1 only in case 0, and the steppers request 3. The 'enter-s2' event is kept so the case 2 body (he_RunTransport:150) can still be simulated.
+- Nothing in GOLDTL sets a transport record to state 2, so s2 is dead code. Checked: the 277 call sites of cm_SendSetHE (0x004c5620) by containing function, every literal `action_state = 2` or `+0x70 = 2` store in src/, and the two calls that pass a variable state (gm_HandleGegenspionage:32 resends the current state of a kind 0x18 record, he_RedirectStreifeSelection:127 that of its own patrol record). The kind 0x0f writers (cm_CompleteAction0x0f, gm_SabotageHandlungShipment, the trade panels, he_RunUeberfall) only write -1, he_RunTransport:51 adds 1 only in case 0, and the steppers request 3. The 'enter-s2' event is kept so the case 2 body (he_RunTransport:150) can still be simulated.
 - In state -2 with +0xc4 equal to none of the three ids the function returns without a state change.
 - he_RunTransport: GOLD 0x00556850, GOLDDE 0x00556600, GOLDTL 0x0055ea30 and GOLDDETL 0x00544c40. The GOLD function at 0x00556850 was not used as evidence.
 - he_AllocTransport (handler pair registered for kind 0x0f in he_RegisterActionHandlers:12) frees the record at once when origin, transporter or destination do not resolve. Only its seeding of +0x52, +0xd0, +0xd4 and +0xe8 was used here; its route selection logic is not modeled.
@@ -1145,19 +1145,19 @@ instruction, and edition differences.
 - The handler has no case for -1 or -2; a cancelled tutorial record is not freed here.
 - d2_StepTutorialStateMachine is a UI state machine outside this slice.
 - Addresses: GOLD 0x00552e10, GOLDDE 0x00552bc0, GOLDTL 0x0055af40 and GOLDDETL 0x005411f0.
-- Registered in he_RegisterEventHandlers:206.
+- Registered in he_RegisterEventHandlers:289.
 
 ### [Ueberfall (highway ambush) action (kind 0x48)](machines/actions/he-run-ueberfall.md)
 
 - GOLD 0x005633d0, GOLDTL 0x0056b700, GOLDDETL 0x00551700. The state dispatch (jump table 0x0056bf74, index action_state + 2), all state writes and all exits were read from GOLDTL native code and agree with the C body.
 - The attack roll does not depend on victims being present. Victim selection only fills the packet: when all raiders are within 25000.0 of the point, transport actions (kind 0x0f) of other houses whose cargo value fits a band chosen by +0xe4 * flt_inv_42 (0: 101..499, 1: 201..749, 2: 301..999, 3: 501..1499, 4: 601..1749, 5: above 700), or that are within 1500.0 of the point, are taken, at most 3 and all from the first victim's house. The value bands were compared with the native constants at 0x0056ba20..0x0056ba94.
-- A selected transport action gets byte +0xf0 = 1 so that it is not picked again (he_RunUeberfall:236). No reset of this flag was found in the files read.
+- A selected transport action gets byte +0xf0 = 1 so that it is not picked again (he_RunUeberfall:237). No reset of this flag was found in the files read.
 - Without authority, state 1 skips the attack logic and only runs the deadline test.
 
 ### [Umland (countryside) patrol action (kind 101)](machines/actions/he-run-umland-patrol.md)
 
 - Addresses: GOLD 0x0054c110, GOLDDE 0x0054bec0, GOLDTL 0x00554170 and GOLDDETL 0x0053a520. All transitions were read from GOLDTL native code (jump table 0x0055474c).
-- The rival search (he_StartHandlungSearch(1, 0, 0x48) at 0x005543a1) looks for ambush actions. he_RegisterActionHandlers:130 (kind 0x48, he_RunUeberfall) and he_RegisterEventHandlers:130 (kind 101, this handler) both go through he_RegisterHandler (GOLDTL 0x00545580), which fills the single he_EventCreateHandlers/he_EventDispatchHandlers pair indexed by kind, so the kinds share one number space. 0x005543c9-0x00554409 then requires the same point name at +0xac and a different house at +8, so the patrol fights a raiding band (HE_UEBERFALL) of another house at its point.
+- The rival search (he_StartHandlungSearch(1, 0, 0x48) at 0x005543a1) looks for ambush actions. he_RegisterActionHandlers:130 (kind 0x48, he_RunUeberfall) and he_RegisterEventHandlers:188 (kind 101, this handler) both go through he_RegisterHandler (GOLDTL 0x00545580), which fills the single he_EventCreateHandlers/he_EventDispatchHandlers pair indexed by kind, so the kinds share one number space. 0x005543c9-0x00554409 then requires the same point name at +0xac and a different house at +8, so the patrol fights a raiding band (HE_UEBERFALL) of another house at its point.
 - Every state body first copies gm_GameTime to +0x52, so each gm_AddTime delay is relative to the current time.
 - The record is allocated by he_AllocMultiActorAction, which belongs to another part of the slice.
 
@@ -1165,7 +1165,7 @@ instruction, and edition differences.
 
 - GOLDTL 0x00558220, GOLDDETL 0x0053e580. The control flow was read from GOLDTL native code and agrees with the C body.
 - Values below -2 and above 0 return without effect.
-- Allocated by he_AllocUnkendunk (he_RegisterEventHandlers:167), which is not covered by this machine.
+- Allocated by he_AllocUnkendunk (he_RegisterEventHandlers:235), which is not covered by this machine.
 
 ### [Upgrade dummy action (kind 2): finish a building item upgrade](machines/actions/he-run-upgrade-dummy.md)
 
@@ -1235,7 +1235,7 @@ instruction, and edition differences.
 
 - Addresses: GOLD 0x005754a0, GOLDDE 0x005751e0, GOLDTL 0x0057d9e0 and GOLDDETL 0x00563810.
 - Start handler he_InitEvent0a3 (he_RegisterZigeunerHandlers:8) belongs to another part.
-- In-game this is the Voodoo Doll (object 0x29c, Text_E_Objekte.res 0xee0). gm_SpecialObjectOffers:46 binds the object to gm_ObjSendTargetMsg0xa3 (RELOC, GOLDTL 0x005df6b0), which requests the kind 0xa3 action for the chosen victim. Its description 0x1084 says the doll "remains effective for 1 year. In this period of time, the victim will suffer severe pain up to four times, each time losing 1 to 2 AP", and message 0x1008 reads "You are writhing in pain! All of a sudden, you feel pricks all over your body, as if by huge needles. When the pain finally fades away, you have lost <n> AP...". It is not a Zigeuner curse; only its handlers are registered in he_RegisterZigeunerHandlers:8.
+- In-game this is the Voodoo Doll (object 0x29c, Text_E_Objekte.res 0xee0). gm_SpecialObjectOffers:106 binds the object to gm_ObjSendTargetMsg0xa3 (RELOC, GOLDTL 0x005df6b0), which requests the kind 0xa3 action for the chosen victim. Its description 0x1084 says the doll "remains effective for 1 year. In this period of time, the victim will suffer severe pain up to four times, each time losing 1 to 2 AP", and message 0x1008 reads "You are writhing in pain! All of a sudden, you feel pricks all over your body, as if by huge needles. When the pain finally fades away, you have lost <n> AP...". It is not a Zigeuner curse; only its handlers are registered in he_RegisterZigeunerHandlers:8.
 
 ### [Zigeuner event 0xa4: random reward](machines/actions/he-update-event0a4.md)
 
@@ -1290,7 +1290,7 @@ instruction, and edition differences.
 ### [AI entity turn scheduler](machines/ai/ai-entity-turn-scheduler.md)
 
 - The wrap test at ai_StepEntityTurns:60 (cursor == 0x300) can never be true because the loop reduces the cursor modulo 0x300. The hour increment and carry reset behind it are dead code.
-- After each visit an entity simulated here whose field +0x24 is not 0, or any entity with mask 0x3000 at +0x1cc, gets a change of -x + (int)(0.89 x) on +0x24 (ai_StepEntityTurns:48-54), so the field loses 11% of its value per visit. The C struct calls it gold, but +0x24 is an integer health modifier: gm_AgeAndUpdateEntity (RELOC, gm_AgeAndUpdateEntity:212) adds it to the health value +0x1c and the character dies when the sum reaches 0; combat sets it to -(health) - 20 or 10 - health (cut_HandleUnitDefeat:17,21), revival and the death cutscene reset it to 0, and a miracle halves negative values (gm_ApplyMiracleEffect:60). The step is the slow healing of wounds.
+- After each visit an entity simulated here whose field +0x24 is not 0, or any entity with mask 0x3000 at +0x1cc, gets a change of -x + (int)(0.89 x) on +0x24 (ai_StepEntityTurns:48-54), so the field loses 11% of its value per visit. The C struct calls it gold, but +0x24 is an integer health modifier: gm_AgeAndUpdateEntity (RELOC, gm_AgeAndUpdateEntity:212) adds it to the health value +0x1c and the character dies when the sum reaches 0; combat sets it to -(health) - 20 or 10 - health (cut_HandleUnitDefeat:24,28), revival and the death cutscene reset it to 0, and a miracle halves negative values (gm_ApplyMiracleEffect:60). The step is the slow healing of wounds.
 - The debug strings 'Player count: ...' and 'Next Player: %i' are formatted into a local buffer and not shown.
 - ai_DifficultyFactor = gm_DifficultyLevel and ai_DifficultyRate = gm_DifficultyLevel * 0.0625 + 0.5 are written on every call, also at night.
 - ls_SaveGame writes and ls_WaitAndLoadNetSave reads 0x18 bytes starting at ai_NextTurnEntityIndex (ls_SaveGame:23, ls_WaitAndLoadNetSave:41), so the cursor and the neighbouring scheduler state are restored from a save; which fields the 0x18 bytes cover besides the cursor was not checked.
@@ -1299,8 +1299,8 @@ instruction, and edition differences.
 
 - The function is byte matched (RELOC) in GOLD, GOLDTL and GOLDDETL, so the C body is the evidence. The three editions differ only in the entity table base address.
 - The header comment in the C file describes a trade partner pick for a market stall. The code does not do that; this machine follows the code.
-- The purchase is a building extension (Ausbau). The prototype's component list holds placeholder items (object kind 2 or 6, cand) and the extension items (other kinds, found). The kind 2 message carries the extension id at +0x58 and the instance id of the placeholder the building holds at +0x5c (gm_QueryEntities(list, 1, 0, cand)). Its handler he_RunUpgradeDummy (RELOC, GOLDTL 0x0055c270) waits for the due time and swaps that placeholder for the extension with cm_SendSellObjekt; results 0x1f9 Grave (small), 0x1fd Grave (medium) and 0x201 Vault activate graveyard sections 1 to 3 and 0x12d Regulars' Table sends a kind 0x2a message (he_RunUpgradeDummy:45-82). The names were read from the object prototype data (A_Obj.dat) and the game's text data.
-- The second search pass also returns at ai_BuyStallGoods:109 when the prototype has no components.
+- The purchase is a building extension (Ausbau). The prototype's component list holds placeholder items (object kind 2 or 6, cand) and the extension items (other kinds, found). The kind 2 message carries the extension id at +0x58 and the instance id of the placeholder the building holds at +0x5c (gm_QueryEntities(list, 1, 0, cand)). Its handler he_RunUpgradeDummy (RELOC, GOLDTL 0x0055c270) waits for the due time and swaps that placeholder for the extension with cm_SendSellObjekt; results 0x1f9 Grave (small), 0x1fd Grave (medium) and 0x201 Vault activate graveyard sections 1 to 3 and 0x12d Regulars' Table sends a kind 0x2a message (he_RunUpgradeDummy:45-81). The names were read from the object prototype data (A_Obj.dat) and the game's text data.
+- The second search pass also returns at ai_UpgradeMasterBuilding:111 when the prototype has no components.
 - gm_GetEntityMood (EXACT, GOLDTL 0x0050bfe0) returns the signed byte at +0x5c, which for a building is condition_percent (BUILDING_RECORD:47, set to 100 by gm_AllocGebaeude:51 and raised by half the missing amount by cm_ExGebUpgrade:30). So the repair runs when the condition in percent is below 75 + gm_RandomMod(20), and the repair message asks for the missing 100 - condition points.
 
 ### [AI Meister general trade (request type 0x116)](machines/ai/ai-meister-trade-allgemein.md)
@@ -1314,7 +1314,7 @@ instruction, and edition differences.
 - The control skeleton of ai_MeisterTrade was read from GOLDTL 0x489a70 to 0x48b216: every branch, call target and global reference. The pricing pass's float comparisons were decoded too and agree with the C (see ai-meister-trade-price-pass).
 - ai_MeisterTrade does not call ai_DispatchMeisterAction or ai_CancelBlockedActions and uses no action context array. It sends its results directly with cm_SendSellObjekt, cm_RequestClearLagerslot, cm_RequestChangeAttribute and cm_SendCopyEntityData.
 - Goods tables: ai_ResourceRequests at 0x100b0c0 (0x40 bytes per record, count ai_ResourceCount at 0x100b0a8, flags at +0x3c) and ai_ProductionGoodsPlans at 0x100d0c0 (0x58 bytes per record, count ai_ProductionGoodsCount at 0x100b0ac, flags at +0x54). The trade functions only read the flags: mask 6 (bits 2 and 4) and bit 8 in the staging and pricing steps, bit 2 of a resource request in the cart unload. They write the sell quantity fields (+0x18 and +0x44) and zero requested (+0x14). The flag writers are outside this machine (ai_CollectBuildingGoodsPlan writes 0x24, 0x204, 0x404 and 0x40).
-- Native direct callers of ai_MeisterTrade in GOLDTL, found by scanning for call instructions: ai_UpdateMeisterBuilding (0x47eb2e, 0x47eba1), ai_StartMeisterProduction (0x47f672, 0x47f691), ai_RunResourceMaster (0x4802f0, 0x480316), ai_CalcMeisterWache (0x480395), ai_CalcMeisterDiebe (0x4814cb), ai_CalcMeisterRaeuber (0x48242c), ai_PlanMasterProduction (0x483ee5, 0x483f04), ai_RunWorkshopMaster (0x484974, 0x484993). ai_BuyStallGoods is called from the same eight functions. ai_MeisterTradeFernEinkauf and ai_RebalanceCityStock are called only from ai_CalcMeisterLager (0x483168, 0x483175).
+- Native direct callers of ai_MeisterTrade in GOLDTL, found by scanning for call instructions: ai_UpdateMeisterBuilding (0x47eb2e, 0x47eba1), ai_StartMeisterProduction (0x47f672, 0x47f691), ai_RunResourceMaster (0x4802f0, 0x480316), ai_CalcMeisterWache (0x480395), ai_CalcMeisterDiebe (0x4814cb), ai_CalcMeisterRaeuber (0x48242c), ai_PlanMasterProduction (0x483ee5, 0x483f04), ai_RunWorkshopMaster (0x484974, 0x484993). ai_UpgradeMasterBuilding is called from the same eight functions. ai_MeisterTradeFernEinkauf and ai_MeisterTradeFernEinkaufByRecipe are called only from ai_CalcMeisterLager (0x483168, 0x483175).
 - Message kind 0x10 is HE_REPARATUR. Its handlers are he_StartReparatur (RELOC, he_StartReparatur:24), which sets the target condition to min(object +0x12 + message +0x5c, 100), and he_RunObjektReparatur (RELOC, he_RunObjektReparatur:21), which raises object byte +0x12 step by step up to that target (see actions/action-objekt-reparatur). Cart byte +0x12 is therefore the cart's condition in percent, and a cart below 33 is repaired to 100.
 - GOLD (0x0048a4c0) and GOLDDETL (0x00478940) carry the same function at other addresses. Only the GOLDTL body was read.
 
@@ -1446,7 +1446,7 @@ instruction, and edition differences.
 ### [AI method 0x30 Buergermeister upgrade (pick)](machines/ai/ai-start-buergermeister-upgrade.md)
 
 - In the simulator try_ok is constant during one call, so a failing call runs all four tries. In the game each try calls ai_FindEntityInFavorRange again and can return a different building.
-- The callback is registered as method 0x30 (am_RegisterGameMethods:2495) and never returns its own id.
+- The callback is registered as method 0x30 (am_RegisterGameMethods:2501) and never returns its own id.
 
 ### [AI method 0x31 Buergermeister Rathaus (pick)](machines/ai/ai-start-buergermeister-rathaus.md)
 
@@ -1477,8 +1477,8 @@ instruction, and edition differences.
 
 ### [AI method 0x36 Zunft Preismanipulation](machines/ai/ai-method-zunft-preismanipulation.md)
 
-- ai_StartZunftPreismanipulation was SIZE_MISMATCH at the time in GOLDTL and GOLDDETL. The transitions were read from the GOLDTL decompile at 0x0049f6d0, which agrees with ai_StartZunftPreismanipulation:25-190.
-- When a later trade scores below the current lowest one, the code stores index 1 in k, not the loop index (native 0x0049f6d0, ai_StartZunftPreismanipulation:204). The machine treats k as given.
+- ai_StartZunftPreismanipulation was SIZE_MISMATCH at the time in GOLDTL and GOLDDETL. The transitions were read from the GOLDTL decompile at 0x0049f6d0, which agrees with ai_StartZunftPreismanipulation:26-191.
+- When a later trade scores below the current lowest one, the code stores index 1 in k, not the loop index (native 0x0049f6d0, ai_StartZunftPreismanipulation:205). The machine treats k as given.
 - Score per trade: (total + 1 - own) / total * (16 - own) / 15 * average price ratio, with total and own capped at 15.
 - ai_RunZunftPreismanipulation is in ai_StartZunftAufruhr and has status RELOC.
 
@@ -1521,7 +1521,7 @@ instruction, and edition differences.
 
 ### [AI method 0x42 Cannon Tower (pick)](machines/ai/ai-start-cannon-tower.md)
 
-- The guard reads bit 0x80000000 at +0x1cc but the request sets it at +0x1e8 (ai_StartCannonTower:38,39). The native code has the same offsets (GOLDTL 0x0048e69e reads [edi+0x1cc], 0x0048e6b4 pushes 0x1e8; RELOC), so this is original behaviour. No C source sets bit 31 of +0x1cc (all cm_RequestChangeBits on 0x1cc and direct writes were checked), and gm_RunRoundUpdate:22 clears it every round (mask 0x3d31ffc7). +0x1e8 is the NPC action flags word (ai_RollNpcActionFlags:19, bits 0x100, 0x200, 0x400 from ai_RunPamphlete, ai_RunAnschwaerzen, ai_RunBestechung) and no C source reads its bit 31. flag_31 is therefore always 0: whenever the building has no slot the routine sends the request again.
+- The guard reads bit 0x80000000 at +0x1cc but the request sets it at +0x1e8 (ai_StartCannonTower:39,40). The native code has the same offsets (GOLDTL 0x0048e69e reads [edi+0x1cc], 0x0048e6b4 pushes 0x1e8; RELOC), so this is original behaviour. No C source sets bit 31 of +0x1cc (all cm_RequestChangeBits on 0x1cc and direct writes were checked), and gm_RunRoundUpdate:22 clears it every round (mask 0x3d31ffc7). +0x1e8 is the NPC action flags word (ai_RollNpcActionFlags:19, bits 0x100, 0x200, 0x400 from ai_RunPamphlete, ai_RunAnschwaerzen, ai_RunBestechung) and no C source reads its bit 31. flag_31 is therefore always 0: whenever the building has no slot the routine sends the request again.
 - The third argument is not tested in this callback.
 
 ### [AI method 0x43 Sculpture (pick)](machines/ai/ai-start-sculpture.md)
@@ -1587,7 +1587,7 @@ instruction, and edition differences.
 
 - GOLD 0x00493880, GOLDTL 0x00492e50, GOLDDETL 0x00481d00. Confirmed natively: kind test 0x0a, the two seat tests (+0x0c, +0x30), the field offsets per seat, the jump table at 0x00492ff0 (stage 0, stages 1 and 2 shared, stage 3) and the constants returned.
 - Float formulas checked in GOLDTL: stages 1 and 2 build ((1.0 - c * 0.2) * 0.25 + 1.0) * ((17 - total) * 0.16666667) from the constants at 0x6628a0 (1.0), 0x6629d0 (0.2), 0x6628bc (0.25) and 0x664304 (1/6) (0x00492f1f..0x00492f47), and the test ah,5 / jp at 0x00492f56 returns 3 when the random draw is at least that value, 2 when it is below. Stage 3 compares (sum + seat) * 0x664300 (1/17) with 1.0 (C0 test at 0x00492f83, 3 when not below) and then (sum + seat) / 17 - opposing dice * 0x6642fc (3.5) against 6 - c (test ah,0x41 / jp at 0x00492fc5, 4 when greater, else 3). Seat is 0 for the first and 1 for the second seat. All senses agree with the C body.
-- The reconstruction calls this blackjack, cards and strategy. It is the dice game: the callers GOLD.d2_ShowWirtshausDialog:261,367 pass the answer to gm_ExecuteDiceStage as the next stage, and the 'strategy mode' is the stage field of the seat. See dice-game-player-stage and dice-game-state.
+- The reconstruction calls this blackjack, cards and strategy. It is the dice game: the callers GOLD.d2_ShowWirtshausDialog:265,379 pass the answer to gm_ExecuteDiceStage as the next stage, and the 'strategy mode' is the stage field of the seat. See dice-game-player-stage and dice-game-state.
 - The seat words at +0x14 and +0x38 (read masked to a byte) have no writer in the client. The game record is a local of d2_ShowWirtshausDialog, cleared from +4 to +0x57 at its start (GOLD.d2_ShowWirtshausDialog:23, rep stosd of 0x15 dwords at GOLDTL 0x005a146e). The dialog native code stores only to other fields of it, and none of gm_ExecuteDiceStage, gm_AdvanceDiceStage, ai_RollWirtshausDice (GOLDTL 0x004929e0, native checked), gm_UpdateDiceGameState or d2_ShowWirtshausDiceStep writes +0x14 or +0x38. So c is 0 in every game: the gamble factor is 1.25 and the stage 3 bound is 6. What the original authors meant the field to count is not visible.
 - A negative difference (total above 17) also reaches the gamble branch after a roll.
 - Stage 3 always answers 3 in play: the second comparison (0x00492fc1, 4 only when (sum + seat) / 17 - 3.5 * opposing dice > 6 - c) is reached only with (sum + seat) / 17 below 1, so with c = 0 its left side never exceeds 6.
@@ -1655,11 +1655,11 @@ instruction, and edition differences.
 ### [Duty choice of the guard master (Wache)](machines/ai/ai-wache-duty.md)
 
 - The duty block 0x004803d3 to 0x00480c53 was read natively in full and its decisions agree with the C body.
-- The inspection almost never happens. Before the worker search the code returns unless the stack slot tested at 0x00480a21 and 0x00480a38 is zero; that slot holds the last relation value stored at 0x00480924 (or the master's name pointer when none was stored). The C expresses this as 'name != 0' (ai_CalcMeisterWache:308). This is original behaviour, not a reconstruction error.
+- The inspection almost never happens. Before the worker search the code returns unless the stack slot tested at 0x00480a21 and 0x00480a38 is zero; that slot holds the last relation value stored at 0x00480924 (or the master's name pointer when none was stored). The C expresses this as 'name != 0' (ai_CalcMeisterWache:315). This is original behaviour, not a reconstruction error.
 - A test for draw 4 exists natively too (0x00480572). gm_RandomMod(3) never yields 4, so it is dead.
-- The patrol message (kind 0x43, HE_STREIFE) carries gm_RandomMod(4) + 2 in byte +0x89 (ai_CalcMeisterWache:188), which lands in action record byte +0xdd. The value has no effect: no C source names that byte, and the native kind 0x43 handlers he_InitStreife (GOLDTL 0x0054d840), he_UpdateRobberyAction (0x0054da10) and he_RedirectStreifeSelection (0x00531320) only touch the neighbouring waypoint counter byte +0xdc.
+- The patrol message (kind 0x43, HE_STREIFE) carries gm_RandomMod(4) + 2 in byte +0x89 (ai_CalcMeisterWache:194), which lands in action record byte +0xdd. The value has no effect: no C source names that byte, and the native kind 0x43 handlers he_InitStreife (GOLDTL 0x0054d840), he_UpdateRobberyAction (0x0054da10) and he_RedirectStreifeSelection (0x00531320) only touch the neighbouring waypoint counter byte +0xdc.
 - Patrol and inspection share the send call at 0x00480aa2, the Umland patrol sends at 0x00480c28.
-- Not modelled: when gm_SetupEntityQuery finds no main room for the guard house, the inspection and the Umland patrol return without a message ('gm_GetGebaeudeHauptraum() failed', ai_CalcMeisterWache:342).
+- Not modelled: when gm_SetupEntityQuery finds no main room for the guard house, the inspection and the Umland patrol return without a message ('gm_GetGebaeudeHauptraum() failed', ai_CalcMeisterWache:350).
 
 ### [Execute the stored method and book its effects](machines/ai/ai-run-selected-method.md)
 
@@ -1675,7 +1675,7 @@ instruction, and edition differences.
 ### [Goods plan class flags](machines/ai/ai-collect-building-goods-plan-class-flags.md)
 
 - ai_ResourceRequests[i].flags (+0x3c) uses the same bit values for the same goods. The build sets them side by side (ai_CollectBuildingGoodsPlan:77,107,141,313).
-- Readers checked natively: ai_StartMeisterProduction (GOLDTL 0x0047ebc0) skips plan rows with bit 0x20 or 0x200 in each of its product scans (test al,0x20 / test ah,2 on 0x0100d114 + row * 0x58 at 0x0047efdd/0x0047efe5, 0x0047f153/0x0047f15b, 0x0047f323/0x0047f327, 0x0047f34e/0x0047f352 and 0x0047f56f/0x0047f5c0), as ai_StartMeisterProduction:122 says. ai_RunWorkshopMaster (GOLDTL 0x00483f20) skips rows with bit 0x400 (test ah,4 at 0x0048433d, 0x004844b0, 0x00484620, 0x00484647, 0x004848a9).
+- Readers checked natively: ai_StartMeisterProduction (GOLDTL 0x0047ebc0) skips plan rows with bit 0x20 or 0x200 in each of its product scans (test al,0x20 / test ah,2 on 0x0100d114 + row * 0x58 at 0x0047efdd/0x0047efe5, 0x0047f153/0x0047f15b, 0x0047f323/0x0047f327, 0x0047f34e/0x0047f352 and 0x0047f56f/0x0047f5c0), as ai_StartMeisterProduction:128 says. ai_RunWorkshopMaster (GOLDTL 0x00483f20) skips rows with bit 0x400 (test ah,4 at 0x0048433d, 0x004844b0, 0x00484620, 0x00484647, 0x004848a9).
 - ai_MeisterTrade:248 tests bit 2 of an ai_ResourceRequests record (GOLDTL 0x0100b0c0, stride 0x40, flags at +0x3c), not of a plan row: the search loop at 0x0048a263..0x0048a281 walks that table and 0x0048a295 tests byte +0x3c with 2. On requests the bit is set by ai_PlanGoodIngredients (0x00486919, an ingredient a chosen product needs) and by ai_PlanMeisterSupplies (ai_PlanMeisterSupplies:20,37,55, RELOC: weapons and armour for the building's workers). Goods without it are not unloaded into the building.
 
 ### [Goods plan flag 0x10: fetch job](machines/ai/ai-run-resource-master-flag-fetch.md)
@@ -1688,7 +1688,7 @@ instruction, and edition differences.
 
 - The prune loops test all four ingredient slots through the stock field of ai_ResourceRequests (0x100b0e8) indexed by the slot value, without skipping unused slots that hold -1 (0x00483ba4, 0x0047fe16). The C source does the same.
 - In a category 0xb building a chosen crop keeps flag 8 and also gets flag 0x10 (0x0047fdb9).
-- Reader outside the two passes: ai_RequestProductionGoods tests flag 8 before clearing an empty storage slot. Other Meister functions (ai_StartMeisterProduction, ai_RunWorkshopMaster, ai_UpdateMeisterBuilding) are outside this assignment.
+- Reader outside the two passes: ai_ClearUnusedPlannedStorage tests flag 8 before clearing an empty storage slot. Other Meister functions (ai_StartMeisterProduction, ai_RunWorkshopMaster, ai_UpdateMeisterBuilding) are outside this assignment.
 
 ### [Goods plan sell quantity (+0x44)](machines/ai/ai-meister-trade-sell-quantity.md)
 
@@ -1828,17 +1828,17 @@ instruction, and edition differences.
 
 ### [Meister sends workers to training](machines/ai/ai-worker-training.md)
 
-- That the bytes are talents follows from the handler of kind 0x16 (actions/he-run-trainieren-skill): it raises the byte at +0x80 plus the requested index, capped at 252. Talent i is byte +0x80+i with name text 0x16b7+i (gm_ObjBoostOneSkill:15-24, ShowPersonTooltip:80; Text_M00_Talente.res _TALENTE): 0 Negotiation, 1 Handicraft, 2 Stealth, 3 Combat, 4 Rhetoric. ai_FlagIdleWorkersForRecovery therefore tests Stealth and Combat, ai_FlagWorkerTrainingNeeded Handicraft, Stealth and Rhetoric.
-- When no weak worker was found the code tests the talent bytes of table index 768, one past the last slot (ai_FlagIdleWorkersForRecovery:23, ai_FlagWorkerTrainingNeeded:26), and may return 0 after a random test. Both functions are RELOC matched, so the out of range read is original. The model leaves this branch out.
-- ai_FlagIdleWorkersForRecovery tests +0x82 and +0x83; ai_FlagWorkerTrainingNeeded tests +0x81, +0x82 and +0x84. Workers chosen by the second routine are sent by ai_SendAction0x8f with action 0x8f, not by ai_DispatchWorkerRecovery.
+- That the bytes are talents follows from the handler of kind 0x16 (actions/he-run-trainieren-skill): it raises the byte at +0x80 plus the requested index, capped at 252. Talent i is byte +0x80+i with name text 0x16b7+i (gm_ObjBoostOneSkill:15-24, ShowPersonTooltip:80; Text_M00_Talente.res _TALENTE): 0 Negotiation, 1 Handicraft, 2 Stealth, 3 Combat, 4 Rhetoric. ai_PickWorkersForTraining therefore tests Stealth and Combat, ai_FlagWorkerTrainingNeeded Handicraft, Stealth and Rhetoric.
+- When no weak worker was found the code tests the talent bytes of table index 768, one past the last slot (ai_PickWorkersForTraining:26, ai_FlagWorkerTrainingNeeded:27), and may return 0 after a random test. Both functions are RELOC matched, so the out of range read is original. The model leaves this branch out.
+- ai_PickWorkersForTraining tests +0x82 and +0x83; ai_FlagWorkerTrainingNeeded tests +0x81, +0x82 and +0x84. Workers chosen by the second routine are sent by ai_SendAction0x8f with action 0x8f, not by ai_PostWorkerTraining.
 - The mark is removed when the worker is next seen with a running action 0x16. The model removes it when the request is sent, and treats one marked worker as if two had been sent.
-- ai_DispatchWorkerRecovery also sets bit 4 of f_1c8 on each worker it sends (ai_DispatchWorkerRecovery:76), which prevents choosing the worker again in the same round.
-- The thief master calls ai_FlagIdleWorkersForRecovery only when its building holds object 0x60 (ai_CalcMeisterDiebe:53).
+- ai_PostWorkerTraining also sets bit 4 of f_1c8 on each worker it sends (ai_PostWorkerTraining:76), which prevents choosing the worker again in the same round.
+- The thief master calls ai_PickWorkersForTraining only when its building holds object 0x60 (ai_CalcMeisterDiebe:53).
 
 ### [Meister trade pricing latch (f_1b4 bit 0x200)](machines/ai/ai-meister-trade-price-latch.md)
 
 - ai_MeisterTradeAllgemein has the same logic: hour test at 0x48b2a8, bit test at 0x48b2b7, set at 0x48b5d2, clear at 0x48b5e6.
-- The reconstructed sources show no other reader or writer of bit 0x200 of +0x1b4. ai_BuyStallGoods uses bit 0x400 of the same field, see ai-buy-stall-goods-hour-latch.
+- The reconstructed sources show no other reader or writer of bit 0x200 of +0x1b4. ai_UpgradeMasterBuilding uses bit 0x400 of the same field, see ai-buy-stall-goods-hour-latch.
 
 ### [Meister trade pricing pass](machines/ai/ai-meister-trade-price-pass.md)
 
@@ -1907,7 +1907,7 @@ instruction, and edition differences.
 ### [Run: Ablass kaufen (buy indulgence, confess)](machines/ai/ai-run-ablass-kaufen.md)
 
 - Order record kinds seen in this slice (first byte of the 0x18 byte record): 1 special object owned, 2 goods type and amount, 4 building id, 7 person id, 8 pending action, 0x0a office application, 0x0e study choice, 0x10 privilege or office action, 0x12 money amount, 0x13 goods offer, 0x14 credit terms, 0x17 training choice. The names are inferred from how the run routines use the fields.
-- Before the transfer the paid amount is added to field +0x1ac of the buyer's entity record (ai_RunAblassKaufen:25): cm_ExChangeAttribute (cm_ExChangeAttribute:1) adds every 4 byte packet value to the field (cm_ExChangeAttribute:67). +0x1ac is ENTITY_RECORD.wealth (ENTITY_RECORD_VIEW:64), the value gm_GetWealthRank (gm_GetWealthRank:1) ranks characters by; gm_InitCityOfficialsAndCitizens:19 and amt_InitOfficeHolders:163 seed it the same way.
+- Before the transfer the paid amount is added to field +0x1ac of the buyer's entity record (ai_RunAblassKaufen:25): cm_ExChangeAttribute (cm_ExChangeAttribute:1) adds every 4 byte packet value to the field (cm_ExChangeAttribute:67). +0x1ac is ENTITY_RECORD.wealth (ENTITY_RECORD_VIEW:64), the value gm_GetWealthRank (gm_GetWealthRank:1) ranks characters by; gm_InitCityOfficialsAndCitizens:19 and amt_InitOfficeHolders:160 seed it the same way.
 - Addresses: GOLD 0x0049cb50, GOLDDE 0x0049cb60, GOLDTL 0x0049c590 and GOLDDETL 0x0048afd0.
 
 ### [Run: alchemy items (buy or use)](machines/ai/ai-run-alchemistry-items.md)
@@ -1985,7 +1985,7 @@ instruction, and edition differences.
 
 - Order record kinds seen in this slice (first byte of the 0x18 byte record): 1 special object owned, 2 goods type and amount, 4 building id, 7 person id, 8 pending action, 0x0a office application, 0x0e study choice, 0x10 privilege or office action, 0x12 money amount, 0x13 goods offer, 0x14 credit terms, 0x17 training choice. The names are inferred from how the run routines use the fields.
 - Returning 0 on success is in the matched code (RELOC in all three editions; GOLD 0x0049f370, GOLDDETL 0x0048d7e0).
-- Field +0x39 of the second building is BUILDING_RECORD.ai_budget_allowance (BUILDING_RECORD:29); the principal is added to it (ai_RunKreditNehmen:41, the attribute packet adds its value, cm_ExChangeAttribute:67). gm_BeginPlayerTurn:373-412 sets this budget each turn from the owner's money by building class, and the Meister routines pass it to ai_PlanMeisterSupplies as the spending limit for supplies (ai_CalcMeisterDiebe:38, ai_CalcMeisterWache:18, ai_CalcMeisterRaeuber:41). The loan therefore raises the building's purchase budget until gm_BeginPlayerTurn sets it again.
+- Field +0x39 of the second building is BUILDING_RECORD.ai_budget_allowance (BUILDING_RECORD:29); the principal is added to it (ai_RunKreditNehmen:41, the attribute packet adds its value, cm_ExChangeAttribute:67). gm_BeginPlayerTurn:378-417 sets this budget each turn from the owner's money by building class, and the Meister routines pass it to ai_PlanMeisterSupplies as the spending limit for supplies (ai_CalcMeisterDiebe:38, ai_CalcMeisterWache:21, ai_CalcMeisterRaeuber:41). The loan therefore raises the building's purchase budget until gm_BeginPlayerTurn sets it again.
 
 ### [Run: Objekt kaufen (buy an item for someone)](machines/ai/ai-run-buy-object.md)
 
@@ -2050,8 +2050,8 @@ instruction, and edition differences.
 
 ### [Search for eligible target persons](machines/ai/ai-target-search.md)
 
-- The favor window is only applied when it is narrower than 0..100 and min < max (ai_CollectEligibleEntities:37).
-- Only the most recently found person and the searcher are written into the exclusion slots as coded (ai_CollectEligibleEntities:44-49); earlier entries stay from previous iterations. When the feud target was taken, have starts at 1 and the searcher is never written into slot 0.
+- The favor window is only applied when it is narrower than 0..100 and min < max (ai_CollectEligibleEntities:36).
+- Only the most recently found person and the searcher are written into the exclusion slots as coded (ai_CollectEligibleEntities:43-48); earlier entries stay from previous iterations. When the feud target was taken, have starts at 1 and the searcher is never written into slot 0.
 - ai_CollectEligibleEntities: GOLD 0x004a61d0, GOLDDE 0x004a61d0, GOLDTL 0x004a5c40 and GOLDDETL 0x00494640.
 
 ### [Secret room mode setup (modes 1 to 3)](machines/ai/ai-secret-room-mode-setup.md)
@@ -2063,7 +2063,7 @@ instruction, and edition differences.
 ### [Social deed cooldown bits (+0x1e8)](machines/ai/ai-social-cooldown-flags.md)
 
 - No code that clears these bits was found. The round change (gm_RunRoundUpdate) resets the words at +0x1c8 and +0x1cc but not +0x1e8, and no cm_RequestChangeBits call clears bits there, so the bits appear to last for the rest of the character's life. A write through another view of the record was not ruled out.
-- ai_StartCannonTower sets bit 0x80000000 of the same word (ai_StartCannonTower:39).
+- ai_StartCannonTower sets bit 0x80000000 of the same word (ai_StartCannonTower:40).
 
 ### [Task and worker count for dispatch](machines/ai/ai-master-production-task-count.md)
 
@@ -2073,26 +2073,26 @@ instruction, and edition differences.
 
 ### [Trade message gate and per tick counter](machines/ai/ai-meister-trade-dispatch-counter.md)
 
-- Gate and increment sites in GOLDTL: ai_MeisterTrade 0x48b190 and 0x48b1b1, ai_MeisterTradeAllgemein 0x48c51a and 0x48c53b, ai_MeisterTradeFernEinkauf 0x48cd49 and 0x48cd74, ai_RebalanceCityStock 0x48d59e and 0x48d5c9. The skip byte is written at 0x48a17b, 0x48b75f, 0x48c707 and 0x48ceff, before the cart is unloaded.
+- Gate and increment sites in GOLDTL: ai_MeisterTrade 0x48b190 and 0x48b1b1, ai_MeisterTradeAllgemein 0x48c51a and 0x48c53b, ai_MeisterTradeFernEinkauf 0x48cd49 and 0x48cd74, ai_MeisterTradeFernEinkaufByRecipe 0x48d59e and 0x48d5c9. The skip byte is written at 0x48a17b, 0x48b75f, 0x48c707 and 0x48ceff, before the cart is unloaded.
 - A byte scan of the GOLDTL image for the address 0x100b0a4 finds only these four reads. No instruction writes ai_MeisterTradeAbortFlag through an absolute address, and the address lies in the zero filled part of .data, so the flag starts at 0. A write through a computed pointer cannot be ruled out and was not searched for.
 - The other absolute references to ai_DispatchedTradeCount are the read in he_CountActiveTradeActions (0x47d212) and the reset in cm_ExAdvanceGameTick (0x4c94dd).
 - The skip formula comes from he_CountActiveTradeActions:12 and ai_GetMaxActiveTradeActions, both byte matched. The simulator uses integer arithmetic for the float product population * 0.006.
-- Receiver of byte +0x9d: message fields land in the action record 0x54 bytes further on (message +0x58 and +0x5c are read as record f_ac and f_b0, see he_RunUpgradeDummy), so the byte is record +0xf1 of the HE_AI_WATCH_TRANSPORT action (kind 0x0b, handlers he_StartHandelsrouteTrade and he_RunHandelsrouteTrade, he_RegisterCoreActionHandlers:25). While it is set, he_CountActiveTradeActions does not count the action (he_CountActiveTradeActions:8), he_StartHandelsrouteTrade (RELOC, he_StartHandelsrouteTrade:36) does not send the kind 0x0f transport message and calls gm_AddTime(record +0x52, 1, 0x1e, 0) instead, and he_RunHandelsrouteTrade skips its gm_CanTradeWithObject test (GOLDTL 0x0057311c) and postpones the same way (0x005738d1..0x005738e4). The only direct writes of +0xf1 in GoldTL are 2 at 0x0055ee68 and 1 at 0x0055ee7a, both in the transport handler he_RunTransport; no write clears it. Writes through a copied record are not ruled out, so whether a parked trade is ever carried out is open.
+- Receiver of byte +0x9d: message fields land in the action record 0x54 bytes further on (message +0x58 and +0x5c are read as record f_ac and f_b0, see he_RunUpgradeDummy), so the byte is record +0xf1 of the HE_AI_WATCH_TRANSPORT action (kind 0x0b, handlers he_StartHandelsrouteTrade and he_RunHandelsrouteTrade, he_RegisterCoreActionHandlers:41). While it is set, he_CountActiveTradeActions does not count the action (he_CountActiveTradeActions:8), he_StartHandelsrouteTrade (RELOC, he_StartHandelsrouteTrade:36) does not send the kind 0x0f transport message and calls gm_AddTime(record +0x52, 1, 0x1e, 0) instead, and he_RunHandelsrouteTrade skips its gm_CanTradeWithObject test (GOLDTL 0x0057311c) and postpones the same way (0x005738d1..0x005738e4). The only direct writes of +0xf1 in GoldTL are 2 at 0x0055ee68 and 1 at 0x0055ee7a, both in the transport handler he_RunTransport; no write clears it. Writes through a copied record are not ruled out, so whether a parked trade is ever carried out is open.
 
 ### [Upkeep pass of a service master (Wache, Diebe, Raeuber)](machines/ai/ai-meister-upkeep.md)
 
 - ai_CalcMeisterWache: GOLDTL 0x00480330. The call order 0x00480354 to 0x004803c5 was confirmed in the disassembly.
-- ai_CalcMeisterDiebe (GOLDTL 0x004813b0, RELOC) and ai_CalcMeisterRaeuber (0x004823c0) show the same chain in their C bodies (ai_CalcMeisterDiebe:37-56, ai_CalcMeisterRaeuber:40-49). Their native bodies were only checked for the ai_CollectGoodsResources call site (see ai-collect-goods-resources). The thief master calls ai_FlagIdleWorkersForRecovery only when its building holds object 0x60 (ai_CalcMeisterDiebe:53).
+- ai_CalcMeisterDiebe (GOLDTL 0x004813b0, RELOC) and ai_CalcMeisterRaeuber (0x004823c0) show the same chain in their C bodies (ai_CalcMeisterDiebe:37-56, ai_CalcMeisterRaeuber:40-49). Their native bodies were only checked for the ai_CollectGoodsResources call site (see ai-collect-goods-resources). The thief master calls ai_PickWorkersForTraining only when its building holds object 0x60 (ai_CalcMeisterDiebe:53).
 - Workshop masters of producing trades use ai-master-production instead; the warehouse master (Lager) uses the choice described in ai-meister-trade.
 
 ### [Upkeep purchase done bit (f_1c8 bit 8)](machines/ai/ai-buy-stall-goods-done-flag.md)
 
-- The same bit is set by ai_CalcMeisterBank:144, ai_MeisterCollectTrans:142,175,231, ai_RequestAusbauUpgrade:43 and gm_TryAutoUpgradeBuildingSlots:94, and tested by ai_CalcMeisterBank:14, ai_MeisterCollectTrans:114,146,203, ai_RequestAusbauUpgrade:8 and gm_TryAutoUpgradeBuildingSlots:17. ai_ManageMeisterWorkers:93 and ai_TryHireWorker:36 also test it, so once it is set the Meister hires no further workers this round. Those functions are not sources of this machine.
+- The same bit is set by ai_CalcMeisterBank:144, ai_MeisterCollectTrans:147,180,236, ai_RequestAusbauUpgrade:43 and gm_TryAutoUpgradeBuildingSlots:95, and tested by ai_CalcMeisterBank:14, ai_MeisterCollectTrans:119,151,208, ai_RequestAusbauUpgrade:8 and gm_TryAutoUpgradeBuildingSlots:17. ai_ManageMeisterWorkers:93 and ai_TryHireWorker:36 also test it, so once it is set the Meister hires no further workers this round. Those functions are not sources of this machine.
 - gm_RunRoundUpdate clears bit 8 of +0x1c8 at each round change (see round-entity-flag-reset), so the purchase happens at most once per round.
 
 ### [Upkeep purchase hour latch (f_1b4 bit 0x400)](machines/ai/ai-buy-stall-goods-hour-latch.md)
 
-- The bit is set before the owner state and bit 8 checks at ai_BuyStallGoods:37,40, so a call that fails those checks still uses up the hour.
+- The bit is set before the owner state and bit 8 checks at ai_UpgradeMasterBuilding:38,41, so a call that fails those checks still uses up the hour.
 
 ### [Weapon and armor request list](machines/ai/ai-collect-goods-resources.md)
 
@@ -2134,7 +2134,7 @@ instruction, and edition differences.
 
 ### [DirectInput device setup and acquisition](machines/app/app-io-directinput-devices.md)
 
-- io_InitDirectInputMouse: GOLD 0x00410770, GOLDDE 0x00410770, GOLDTL 0x00411820 and GOLDDETL 0x00410480, 733 bytes in GOLD and GOLDDE, 738 bytes in GOLDTL and GOLDDETL.
+- io_InitDirectInput: GOLD 0x00410770, GOLDDE 0x00410770, GOLDTL 0x00411820 and GOLDDETL 0x00410480, 733 bytes in GOLD and GOLDDE, 738 bytes in GOLDTL and GOLDDETL.
 - In the reconstructed helpers the names are crossed: io_AcquireKeyboard acquires or unacquires the object stored in io_MouseDevice and io_AcquireMouse the one in io_KeyboardDevice. Both are always called as a pair, so the effect is the same.
 - No release of the DirectInput objects is part of these files; shutdown is outside this slice.
 - The cooperative level constants are passed as numbers. In the DirectInput headers 5 is exclusive foreground, 0xa is non-exclusive background and 0x15 adds the no-Windows-key bit to exclusive foreground.
@@ -2159,15 +2159,15 @@ instruction, and edition differences.
 ### [Frame handler stack and loop unwinding](machines/app/app-frame-handler-stack.md)
 
 - The stack has room for 0x400 bytes, 128 entries of 8 bytes. Only the first 4 bytes of an entry (the handler address) are used in these functions.
-- main_RunFrameLoop sets d2_DialogCloseRequested itself in three places: main_RunFrameLoop:38 (dead local player during a kind 8 cutscene, value depth - base depth), main_RunFrameLoop:117 (a cutscene started while the fast-forward dialog is open) and main_RunFrameLoop:506 (round end requested while d2_RunWorldHudLoop is on top).
+- main_RunFrameLoop sets d2_DialogCloseRequested itself in three places: main_RunFrameLoop:34 (dead local player during a kind 8 cutscene, value depth - base depth), main_RunFrameLoop:113 (a cutscene started while the fast-forward dialog is open) and main_RunFrameLoop:507 (round end requested while d2_RunWorldHudLoop is on top).
 - WinMain zeroes both the depth and the close request after every session (0x545349).
 - main_ExitToFrameHandler (GOLDTL 0x005356b0, RELOC) searches the stack from the top for main_RunGameLoop and sets d2_DialogCloseRequested to the depth minus that level; when the handler is not on the stack nothing changes. main_RunFrameLoop refuses a handler that is already on the stack (MASTER Function already registrated), so main_RunGameLoop holds at most one level. Its only direct caller is WinMain (0x00545318), which does not call main_RunFrameLoop itself and zeroes the depth and the close request after every session (0x00545349, 0x00545350). main_RunGameLoop registers itself through main_RunFrameLoop (0x0054405a), so with the empty stack it takes level 1, which the guard depth > 1 and close_req = depth - 1 encode.
 
 ### [Frame loop body (main_RunFrameLoop)](machines/app/app-frame-loop.md)
 
 - Addresses: GOLD 0x005309d0, GOLDDE 0x005309a0, GOLDTL 0x005373e0 and GOLDDETL 0x0051ed60. main_RunFrameLoop holds one body with small REBREW_GOLD branches.
-- hotkeys_ran also needs d2_HudThemeResourceId != -1 and main_FrameLoopDepth == main_BaseFrameLoopDepth (main_RunFrameLoop:424); the simulator output shows the flag part only.
-- The mission overlay check at main_RunFrameLoop:508 runs d2_HandleMissionTurnEnd(0x65fff) once per frame while gm_ActiveMissionEntityId != -1 in the world HUD, guarded against re-entry by main_HudOverlayTriggered.
+- hotkeys_ran also needs d2_HudThemeResourceId != -1 and main_FrameLoopDepth == main_BaseFrameLoopDepth (main_RunFrameLoop:425); the simulator output shows the flag part only.
+- The mission overlay check at main_RunFrameLoop:509 runs d2_ShowMissionDoneDialog(0x65fff) once per frame while gm_ActiveMissionEntityId != -1 in the world HUD, guarded against re-entry by main_HudOverlayTriggered.
 
 ### [Frame loop key dispatch](machines/app/app-frame-hotkeys.md)
 
@@ -2319,7 +2319,7 @@ instruction, and edition differences.
 
 - A minimized window sets the counter to 1 at the start of every frame, so nothing is drawn while minimized.
 - init_LoadGebaeudeScene and init_LoadObjektScene read the counter to decide whether to fade the screen.
-- Other writers, not modelled as events: gm_RunGebaeudeVisit:277 and d2_UpdateProgressOverlay:42,85 set 1, d2_RestoreHudAfterPause:12 sets 3 (German clients) or 6 (English clients), and d2_EnterBuildingObjekt:53-60 saves the count, sets it to 0 for a load and restores it.
+- Other writers, not modelled as events: gm_RunGebaeudeVisit:278 and d2_UpdateProgressOverlay:42,85 set 1, d2_RestoreHudAfterPause:13,15 sets 3 (German clients) or 6 (English clients), and d2_EnterBuildingObjekt:53-60 saves the count, sets it to 0 for a load and restores it.
 
 ### [Selected people, selection box and move orders](machines/app/app-sv-person-selection.md)
 
@@ -2351,7 +2351,7 @@ instruction, and edition differences.
 
 ### [World HUD button dispatch](machines/app/app-hud-button-dispatch.md)
 
-- The block runs only with flag 0x2000, without flag 0x100000, with a HUD theme loaded and at the base frame loop depth (main_RunFrameLoop:424).
+- The block runs only with flag 0x2000, without flag 0x100000, with a HUD theme loaded and at the base frame loop depth (main_RunFrameLoop:425).
 
 ### [Background music scheduler](machines/audio/music-scheduler.md)
 
@@ -2523,7 +2523,7 @@ instruction, and edition differences.
 ### [Bepflanzung (planting) placement loop](machines/characters/ob-bepflanzung-dialog.md)
 
 - Native evidence: GOLDTL 0x005c5310, 1664 bytes, decompiler output and call list. The C body agrees on every branch.
-- The loop only ends when main_RunFrameLoop returns 0. main_RunFrameLoop (GOLDTL 0x005373e0, RELOC) called with this handler returns 1 while the handler is on top of its stack; when d2_DialogCloseRequested is nonzero it decrements the flag, pops the handler and returns 0 (main_RunFrameLoop:91-98). It returns 0 at once only if the handler is already registered lower on the stack (main_RunFrameLoop:78-83). The flag is also set by the frame loop itself when the local player is in a cutscene of type 8 (main_RunFrameLoop:38) or at a round end on the world HUD (main_RunFrameLoop:506). The frame-end guard !loop_alive || close_requested models this.
+- The loop only ends when main_RunFrameLoop returns 0. main_RunFrameLoop (GOLDTL 0x005373e0, RELOC) called with this handler returns 1 while the handler is on top of its stack; when d2_DialogCloseRequested is nonzero it decrements the flag, pops the handler and returns 0 (main_RunFrameLoop:87-94). It returns 0 at once only if the handler is already registered lower on the stack (main_RunFrameLoop:74-79). The flag is also set by the frame loop itself when the local player is in a cutscene of type 8 (main_RunFrameLoop:34) or at a round end on the world HUD (main_RunFrameLoop:507). The frame-end guard !loop_alive || close_requested models this.
 - A failed preview load reports "ob_HandleBepflanzung(): Could not load 3D-Objekt-roup" and requests the close (0x005c58e3).
 - The preview path is <groups>vegetation/*pfl_<name>_04.ogr.
 - Before the first preview is loaded at the end of the first pass, a left click over the ground sends the plant command with a null plant info pointer (0x005c5697 reads its type through [esp+0x24], still 0); the model does not cover this first-frame case.
@@ -2542,9 +2542,9 @@ instruction, and edition differences.
 
 - Bit 0x0200 forces the low poly model (ch_Updatelowpoly:18) and bit 0x8000 blocks the idle avoidance walk (ch_Update:48). cut_SpawnCombatActor:34 sets 0x8000. The script command SetLowPoly sets 0x0200 (SetLowPoly:11) and clears it (SetLowPoly:14).
 - Mask 0x0400 is set by d3_UpdateConquerFlag:19 on the character of the entity that conquered a flag; the reconstructed C contains no reader, so its effect is unknown.
-- Other writers outside this slice's candidate list: d2_DispatchDebugHotkey:114 sets 0x1000 on a debug-spawned character, d2_ChooseCharacterModel:170 sets 0x0008 on the model shown in the character choice screen, and ch_WalkOnPath58:47 clears 0x0008 when that walk starts.
+- Other writers outside this slice's candidate list: d2_DispatchDebugHotkey:121 sets 0x1000 on a debug-spawned character, d2_ChooseCharacterModel:182 sets 0x0008 on the model shown in the character choice screen, and ch_WalkOnPath58:47 clears 0x0008 when that walk starts.
 - Bit 0x0002 is also set and cleared by ch_ExecPlayAnimation:12,18 and set by ch_ExecuteAttachAnimation:11, bit 0x0004 by ch_SetAnimationPaused:17. Those files are outside this slice's candidate list.
-- Bit 0x0008 is set at every walk removal path while ch_SceneDebugSwitch is nonzero: ch_WalkOnPath:40,109,138, ch_UpdateWalkOnPath:88,168, ch_StartWalkAnimation:29, ch_BuildWalkPath:48,115, ch_WalkOnPath58:124,166,177,257.
+- Bit 0x0008 is set at every walk removal path while ch_SceneDebugSwitch is nonzero: ch_WalkOnPath:35,104,133, ch_UpdateWalkOnPath:88,168, ch_StartWalkAnimation:29, ch_BuildWalkPath:48,115, ch_WalkOnPath58:122,164,175,256.
 - In ch_ApplyCharacterSeparation the set (0x00402f62) and clear (0x00402fcd) of bit 0x0001 were read from the disassembly.
 - GOLD ch_SetVisible also refreshes object lighting when showing.
 - ch_ApplyCharacterSeparation (0x00402d00), the only setter of bit 0x0001 listed here, has no call, jump or data reference in GoldTL (byte scan; a computed pointer is not ruled out), so it is probably unused in the shipped game.
@@ -2602,7 +2602,7 @@ instruction, and edition differences.
 ### [Fade action (kind 56)](machines/characters/ch-fade-action.md)
 
 - Alpha is progress for a fade in and 1 - progress for a fade out, clamped to 0..1 and scaled to 255.
-- The end test is alpha == 0 or alpha == 255, so a fade in whose computed alpha is exactly 0 would also end and hide the character (ch_UpdateFade:76). The start offset of one tick avoids that on the first call.
+- The end test is alpha == 0 or alpha == 255, so a fade in whose computed alpha is exactly 0 would also end and hide the character (ch_UpdateFade:112). The start offset of one tick avoids that on the first call.
 
 ### [Finish animation helper](machines/characters/ch-finish-animation.md)
 
@@ -2722,7 +2722,7 @@ instruction, and edition differences.
 ### [Walk on path action (kind 45)](machines/characters/ch-walk-on-path.md)
 
 - No reconstructed C file sets flags 0x20 or 0x40 of +0x160. They are modeled as external events.
-- ch_WalkOnPath:106-143 handle +0x104 == 0 after the start attempt: without an animation the entry is removed, with a foreign animation the call returns. ch_BuildWalkPath zeroes +0x70, so this was not reached in the paths traced here.
+- ch_WalkOnPath:101-138 handle +0x104 == 0 after the start attempt: without an animation the entry is removed, with a foreign animation the call returns. ch_BuildWalkPath zeroes +0x70, so this was not reached in the paths traced here.
 - Walk animation speed (+0x60) per call: speed_scale * +0x1a0 * +0x1a4 * factor, factor 1.7 or 1.9 for slow walkers (flag 0x8 at +4) and 2.2 or 2.5 otherwise; the larger factor applies on cell types 6 and 0xb. Cell types 0 and 0xd leave the speed unchanged.
 - The speed ramp +0x1a4 grows by 0.01 per call up to 1.0. ch_ReplanBlockedPath lowers it near blockers.
 - ch_SceneDebugSwitch makes every removal path set flag 0x8 on the character.
@@ -2750,7 +2750,7 @@ instruction, and edition differences.
 
 ### [Waypoint advance (ch_UpdateWalkOnPath)](machines/characters/ch-walk-waypoint-advance.md)
 
-- With flag 0x8 of +0x160 (follow a named character) the path is rebuilt every fourth waypoint when the followed character moved more than 70 units (ch_UpdateWalkOnPath:102). The native code of ch_BuildWalkPathBuffer (GOLDTL 0x004090d0..0x004092ce) was read: it returns 0 and changes nothing when either position does not project onto the supermap (0x00409113, 0x00409145) or FindPath returns -1 (0x0040921f); otherwise it replaces the buffer at +0xf4 (0x0040925e), writes the ch_DownsamplePath count to +0xf0 (0x0040927c), sets +0xf8 to 0 and +0xfc to -1 (0x00409288, 0x00409292) and stores the followed character's position at +0x134..+0x13c. This matches ch_BuildWalkPathBuffer:66-93. The caller then advances the index to 1. The model leaves out a rebuilt or replanned path of 1 waypoint, which ends the walk in the same step.
+- With flag 0x8 of +0x160 (follow a named character) the path is rebuilt every fourth waypoint when the followed character moved more than 70 units (ch_UpdateWalkOnPath:102). The native code of ch_BuildWalkPathBuffer (GOLDTL 0x004090d0..0x004092ce) was read: it returns 0 and changes nothing when either position does not project onto the supermap (0x00409113, 0x00409145) or FindPath returns -1 (0x0040921f); otherwise it replaces the buffer at +0xf4 (0x0040925e), writes the ch_DownsamplePath count to +0xf0 (0x0040927c), sets +0xf8 to 0 and +0xfc to -1 (0x00409288, 0x00409292) and stores the followed character's position at +0x134..+0x13c. This matches ch_BuildWalkPathBuffer:66-91. The caller then advances the index to 1. The model leaves out a rebuilt or replanned path of 1 waypoint, which ends the walk in the same step.
 - When the cooldown byte reaches 0 the blocker cache (+0x90, 0x80 bytes) is cleared (ch_UpdateWalkOnPath:116).
 - In the city (scene d3_Universes) more than 4 retargets clear flag 0x10 (ch_UpdateWalkOnPath:126).
 - Target speed (+0x5c) per waypoint: 45 or 75 or 15 by walker class, and for the last waypoint 24 or 64 or 8; tripled when the scene has a floor object (+0xac).
@@ -2787,7 +2787,7 @@ instruction, and edition differences.
 
 - The scan returns 0 at the first pending slot, so a failed slot before a pending one is not reported until everything has finished.
 - Replies can also arrive while the window is still open. The simulator only counts them after the seal.
-- Status 2 is also what several character command handlers write on success (see cm-command-status-slot), so a batch containing such a command ends as -1 although it worked. The callers read here (gm_CreateSetupFamily:30, GOLD.cut_SetupBattleArena:229) only wait for a nonzero result and do not test for -1.
+- Status 2 is also what several character command handlers write on success (see cm-command-status-slot), so a batch containing such a command ends as -1 although it worked. The callers read here (gm_CreateSetupFamily:30, cut_SetupBattleArena:230) only wait for a nonzero result and do not test for -1.
 - Calling cm_BeginCommandSync again at any time moves the start; an empty window (start equal to end) or a start above the end makes the scan return 1 at once, since the ticks are compared unsigned.
 
 ### [Building upgrade step (command 0x3a)](machines/commands/cm-building-upgrade-level.md)
@@ -2840,7 +2840,7 @@ instruction, and edition differences.
 - State labels use the names from command_ids.h where one exists, otherwise the client handler name. The names in command_ids.h are inferred, not original.
 - cm_ChainNoop (server) and cm_ExNoop (client) return 0 and change nothing.
 - Oddity: cm_SetCharacterPosition returns 0 (success) after it moved the character, but writes 2, the failure mark, as the command status, so a caller polling the status would see a failed command. Handlers 0x2e, 0x30, 0x31, 0x33, 0x34, 0x36, 0x37 and 0x3e do the same.
-- Client cm_ExAllocCutscene reads byte 8 of the new record even when cut_AllocCutscene returned 0 (cm_ExAllocCutscene:33), and raises cut_NextCutsceneId on failure too.
+- Client cm_ExAllocCutscene reads byte 8 of the new record even when cut_AllocCutscene returned 0 (cm_ExAllocCutscene:30), and raises cut_NextCutsceneId on failure too.
 
 ### [Command ids 0x40 to 0x5f](machines/commands/cm-command-dispatch-40-5f.md)
 
@@ -2953,7 +2953,7 @@ instruction, and edition differences.
 
 ### [Object sale and transfer (command 0x11)](machines/commands/cm-sell-objekt.md)
 
-- The transitions follow the server body, which is EXACT in SERVER. The GOLDTL body of the client twin (0x004c7c50) was compared with the C by call sequence, log strings, the storage type tests (0x2a, 0x1db, 0x1dc, 0x116, 0x1dd at 0x004c7d1c and 0x004c7ee7) and the statistics fields, and agrees apart from block order: the same tests as the server without log calls, plus, for the local seller from a storage of type 0x2a or 0x116, a status banner with text 0x7c and the voice line RollenKurz_s_01 (0x004c83ae to 0x004c8424, cm_ExSellObjekt:718-722). Register level details of the client twin were not compared.
+- The transitions follow the server body, which is EXACT in SERVER. The GOLDTL body of the client twin (0x004c7c50) was compared with the C by call sequence, log strings, the storage type tests (0x2a, 0x1db, 0x1dc, 0x116, 0x1dd at 0x004c7d1c and 0x004c7ee7) and the statistics fields, and agrees apart from block order: the same tests as the server without log calls, plus, for the local seller from a storage of type 0x2a or 0x116, a status banner with text 0x7c and the voice line RollenKurz_s_01 (0x004c83ae to 0x004c8424, cm_ExSellObjekt:714-718). Register level details of the client twin were not compared.
 - With a price, the seller is credited through gm_AddObjekt on source_owner_entity + 2 without a null test (cm_ExSellObjekt:276-278), although a building source with no owner (+0x27 = 0xffff) leaves that pointer 0.
 - Rejections 10 to 13 happen after the source was already decremented or credited. The command is not atomic at that point.
 - Storage types are object prototypes 0x2a, 0x1db, 0x1dc, 0x116 and 0x1dd. For a source in a storage (cm_ExSellObjekt:200-219) the sale is rejected when stock - reserve < amount, compared unsigned. Stock is the object's count at +0xe, minus 1 for storage types 0x2a, 0x116, 0x1db and 0x1dc (gm_GetMsgField). Reserve is (slot capacity * object field +0x1c) >> 2, so +0x1c holds the kept share in quarters of a slot; it is only tested when nonzero. Slot capacity comes from gm_GetStorageSlotCapacity (GOLDTL 0x0050dfd0) on the storage's level at +0xe: (level + 2) * 5 for type 0x1dd, 80 for level 3, otherwise level * 20. A new stack of item category 0x17 or 0x25 that a human puts into storage 0x2a or 0x116 gets +0x1c = 4, a full slot kept (client body, cm_ExSellObjekt:343-351). A reserve above the stock makes the difference wrap to a large unsigned value, so the test then passes.
@@ -3022,7 +3022,7 @@ instruction, and edition differences.
 
 - cm_ExRemoveStraftat passes results 1, 2 and 3 of gs_RemoveStraftat through unchanged and writes status 1 only for result 0 (cm_ExRemoveStraftat:3-14).
 - cm_ExUpdateStraftatState reports status 1 when at least one record changed, else 2 (cm_ExUpdateStraftatState:5-7).
-- gs_RemoveStraftat decrements count first when it is positive, so the simulator's 'count > 1' guard stands for 'count is still nonzero after the decrement'. The initial count comes from the law table: gm_TryRecordCrime (GOLDTL 0x004f4f60, RELOC; GOLD twin gm_TryRecordCrime) copies initial_count of the law entry (gm_GetLawEntry, static table gm_LawEntries at GOLDTL 0x68ff68, 0x1d entries of 0x24 bytes, only .value is written at run time) into the record before cm_SendAddStraftat. The values are 12 for laws 0x10 to 0x1c, 10 for laws 4 and 0xe, 6 for laws 2 and 3 and 0 for the others; the simulator starts at 12. gm_RunRoundUpdate:108 calls cm_PruneCompletedStraftaten once per round on the synchronising machine, so an open crime expires after that many rounds, and one with count 0 at the first prune.
+- gs_RemoveStraftat decrements count first when it is positive, so the simulator's 'count > 1' guard stands for 'count is still nonzero after the decrement'. The initial count comes from the law table: gm_TryRecordCrime (GOLDTL 0x004f4f60, RELOC; GOLD twin gm_TryRecordCrime) copies initial_count of the law entry (gm_GetLawEntry, static table gm_LawEntries at GOLDTL 0x68ff68, 0x1d entries of 0x24 bytes, only .value is written at run time) into the record before cm_SendAddStraftat. The values are 12 for laws 0x10 to 0x1c, 10 for laws 4 and 0xe, 6 for laws 2 and 3 and 0 for the others; the simulator starts at 12. gm_RunRoundUpdate:101 calls cm_PruneCompletedStraftaten once per round on the synchronising machine, so an open crime expires after that many rounds, and one with count 0 at the first prune.
 - cm_PruneCompletedStraftaten requests removal of every open record without force and of every claimed record whose action no longer exists with force. After 0x20 requests it steps the command queue until the last one has a status.
 - On an offline client cm_ExAddStraftat numbers the record with its own counter. Online it takes the id the server wrote into the packet (cm_ExAddStraftat:14-18).
 - When all 512 records are in use cm_FindFreeCrimeSlot returns -1 and cm_ExAddStraftat records nothing and returns -1 (cm_ExAddStraftat:20-21, cm_ExAddStraftat:91); the crime id counter has already advanced.
@@ -3150,7 +3150,7 @@ instruction, and edition differences.
 ### [Battle arena setup](machines/cutscenes/cut-battle-arena-setup.md)
 
 - Symbol names and roles disagree: cut_CombatDefenderEntity is the party at cutscene +0x34 whose team list is +0xc0, spawns at dummy_OFFENSE_ENTRY and receives the plunder, so it acts as the aggressor. cut_CombatAttackerEntity (+0x38, team list +0x80, dummy_DEFENSE_ENTRY) is the party under attack. The machines call them party one (aggressor) and party two (attacked).
-- Every branch, call and string reference of 0x004d1ff0 was compared with the C body and agrees. The table resets (0x4d2170 to 0x4d21f0: start and end addresses, counts 0x20, 0x400, 0x40, 0x80, 0x10e0, strides 0x14, 0x21c and 0x20), the float constants (1.1 at 0x664ef8 for the arena scale, 1.2 at 0x6629d8, 1.4f at 0x662998 for the damage factor) and the four index formulas of the border loop (0x4d2988 to 0x4d2a1a) were also compared and agree with cut_SetupBattleArena:99-124,213,247,361,350-359.
+- Every branch, call and string reference of 0x004d1ff0 was compared with the C body and agrees. The table resets (0x4d2170 to 0x4d21f0: start and end addresses, counts 0x20, 0x400, 0x40, 0x80, 0x10e0, strides 0x14, 0x21c and 0x20), the float constants (1.1 at 0x664ef8 for the arena scale, 1.2 at 0x6629d8, 1.4f at 0x662998 for the damage factor) and the four index formulas of the border loop (0x4d2988 to 0x4d2a1a) were also compared and agree with cut_SetupBattleArena:99-125,214,248,363,352-361.
 - Cart entity types 0x134, 0x135 and 0x136 select the small, medium and large cart model.
 - The sample bank globals are named Attacker* for the building at +0x10c and Defender* for the building at +0x14.
 
@@ -3163,7 +3163,7 @@ instruction, and edition differences.
 ### [Bid of a computer character](machines/cutscenes/cut-auction-ai-bid.md)
 
 - The result is raised by its remainder modulo 32 (cut_HandleAuctionEvent:45); the model leaves this out.
-- The wealth share is rolled twice (cut_HandleAuctionEvent:30,31), once for the comparison and once for the value, so the final limit can differ a little from the compared one.
+- The wealth share is rolled twice (cut_HandleAuctionEvent:31-32), once for the comparison and once for the value, so the final limit can differ a little from the compared one.
 
 ### [Birth event and cutscene (Geburt)](machines/cutscenes/cut-birth-cutscene.md)
 
@@ -3181,7 +3181,7 @@ instruction, and edition differences.
 
 - Symbol names and roles disagree: cut_CombatDefenderEntity is the party at cutscene +0x34 whose team list is +0xc0, spawns at dummy_OFFENSE_ENTRY and receives the plunder, so it acts as the aggressor. cut_CombatAttackerEntity (+0x38, team list +0x80, dummy_DEFENSE_ENTRY) is the party under attack. The machines call them party one (aggressor) and party two (attacked).
 - GOLDTL is the documented edition. GOLD and GOLDDETL use other offsets for the arena timer, team dummy tables and the night flag (CUT_*_OFS macros) but the same sequence.
-- In skip mode the second gear wear loop looks up list_a[i] while testing list_b[i] (cut_RunCombatCutscene:143). The function is RELOC in GOLDTL, so this is the shipped behavior.
+- In skip mode the second gear wear loop looks up list_a[i] while testing list_b[i] (cut_RunCombatCutscene:145). The function is RELOC in GOLDTL, so this is the shipped behavior.
 - The outro script name cutscenes\kampf\Kampf_outro_flug.esc is the string at 0x68bd78 pushed by cut_RunCombatFlightOutro (0x004d2f23). Texts 0x1144 to 0x1146 were read from the game's text data (Text_K_Kampf keys _K_B2A_EVENT_ANGREIFER_FLUCHT_GELINGT and _MISSLINGT); object 0x116 is the Storage Area (Lagerflaeche_Allgemein) in the object prototype data. The message box is reached only with cut_CombatResolved set and a negative cut_PlunderedAmount for 0x1146; the only negative write in the C (-1, cut_RunCombatStartDialog:288) leaves cut_CombatResolved clear, so no path to 0x1146 was found.
 - cut_NotifyCombatCutscene (the type 3 check callback that mails both parties) is not modelled here.
 
@@ -3212,17 +3212,17 @@ instruction, and edition differences.
 - When a human accuser gets an office holder sentenced to level 4 or more, his mission counter 0x13 goes up (0x004debf1). Sentences 4, 6 and 8 (the three blocking terms) against an office holder also raise field +0x6c of the accuser's per dynasty record (table 0x85a0a0, 0xac bytes per entry, reached through gm_GetEntityTableEntry; 0x004ded07). Nothing in GOLDTL reads that field except the save and load code (ls_SaveDynamicEntities 0x51f398, loader 0x522cf6): a scan of every .text reference into the table and of the code after all 56 calls of gm_GetEntityTableEntry found no other access, so it is a saved statistic without effect on play.
 - If the defendant carries special object 0x22e, the relation between him and each of the three judges drops by 26 points, while that between the accuser and each judge rises by 26 (0x004df01b to 0x004df093), and the base sentence is one level lower (gm_CalcProzessBasePenalty:58). Object 0x22e is the Necromancer's Robe (Nekromantenrobe), read from the object prototype data and the game's text data; its help text promises a better standing with judge and assessors and a worse one with the prosecutor during a trial, reversed after it. It is the last product of building type 0x4a Churchyard, the top level of the line 0x48 Graveyard, 0x49 God's Acre, 0x4a Churchyard (gm_ProducerInitDataTable:72, gm_DefaultBuildingItems:28), it is one of the ten protective objects the AI buys (ai_StartUseObjectSicherheit:19), and an AI assessor deciding a vote shifts 0.1 of favour from the accuser to a defendant who carries it (ai_ShouldAcquitTrial:24). gm_HasActiveSpecialObject counts it only while its use counter at +0x21 is nonzero.
 - The votes of the assessors are read from the two answer slots directly after the judge (0x004de998, 0x004dea60), so the parties must stay in their usual order.
-- The final cleanup releases one sample bank twice and another one never (0x004df19a, cut_RunProzess:907). Native code and C agree.
+- The final cleanup releases one sample bank twice and another one never (0x004df19a, cut_RunProzess:909). Native code and C agree.
 
 ### [Cutscene queue scheduler](machines/cutscenes/cut-cutscene-scheduler.md)
 
 - The model shows one entry. The real function handles all 96 entries in one call.
-- An entry with field +4 (done) already set starts 60 minutes early, because cut_UpdateCutscenes:66 compares with the shifted time. This field can also be set over the network; that path is not modelled.
+- An entry with field +4 (done) already set starts 60 minutes early, because cut_UpdateCutscenes:68 compares with the shifted time. This field can also be set over the network; that path is not modelled.
 - Field +0x28 is set only by cm_ExCutsceneReady (cm_ExCutsceneReady:18, RELOC in GOLDTL 0x004cd590), the handler of the ready command that cut_CutsceneReady sends and waits for. That handler also writes the event id into each participant's cutscene_id. The model sets the field at the end of the successful check, which is when cut_CutsceneReady returns 1. If the server rejects the command (cm_ChkCutsceneReady finds a participant bound to another event) the handler leaves +0x28 at 0, cut_CutsceneReady returns 0 and the event is postponed by 30 minutes.
 
 ### [Cutscene random seed](machines/cutscenes/cut-random-seed.md)
 
-- Callers that seed: cut_ExecuteCutscene:228 (from cutscene record +0x78); cut_RunTurnRound:193 and cut_RunCombatCutscene:66 restore a saved seed.
+- Callers that seed: cut_ExecuteCutscene:226 (from cutscene record +0x78); cut_RunTurnRound:193 and cut_RunCombatCutscene:67 restore a saved seed.
 - Every draw and the seed calls format a debug string with sprintf into a local buffer that is never shown.
 - cut_SetRandSeed: GOLD 0x004e52a0, GOLDDE 0x004e52a0, GOLDTL 0x004e6c60 and GOLDDETL 0x004d3480.
 
@@ -3233,7 +3233,7 @@ instruction, and edition differences.
 ### [Death of a family head (Tod)](machines/cutscenes/cut-death-cutscene.md)
 
 - Calls and branches of the native code agree with the C body. The constants were also compared and agree: time thresholds 8 to 0x14 (0x004e2b9d), loop flags 0x702c6, waits 0xbb8, 0x2af8 and 0x2cec, the six _TOD_HS sound slots and delays, the fog ramp of 0x339 ticks with factor 1/825 (0x664f28), text ids 0x40fb, 0x40fc, 0x40f5, 0x1ab3 and 0x1ab4, the field offsets 0x1c, 0x24 and 0x1cc, health 100 (0x004e2ea1, 0x004e2f4c) and the Stammbaum dialog argument 0xa.
-- The second chance is the Pakt mit dem Tod (pact with death): he_AcceptDeathPactPayment (he_AcceptDeathPactPayment:11, RELOC in GOLDTL 0x00579390) sets bit value 1 of the entity flags at +0x1cc when a character pays the demand of the graveyard character, through the prompt of a human player (he_HandleDeathPactPrompt) or the coin flip of an AI character (he_RunDeathPact:81). This cutscene sets bit value 2 when the pact is used, so it works once.
+- The second chance is the Pakt mit dem Tod (pact with death): he_AcceptDeathPactPayment (he_AcceptDeathPactPayment:11, RELOC in GOLDTL 0x00579390) sets bit value 1 of the entity flags at +0x1cc when a character pays the demand of the graveyard character, through the prompt of a human player (he_HandleDeathPactPrompt) or the coin flip of an AI character (he_RunDeathPact:82). This cutscene sets bit value 2 when the pact is used, so it works once.
 - In a network game the player does not leave the session. After gm_LiquidateEntityAssets (GOLDTL 0x00509fc0; its native calls were listed and contain only command requests, no network or lobby call) the cutscene ends normally at 0x004e2fdc and the game goes on. With reset flag 1 that function hands buildings and treasury to the city, gives the character a fixed sum (0x5dc units through gm_ConvertUnitsToAmount) and resets his health to 100 and his other attributes, so the player continues with the same character. Only the single player branch sets main_ExitGameLoopFlag and leaves through main_ExitToFrameHandler(main_RunGameLoop).
 
 ### [Deciding a battle](machines/cutscenes/cut-combat-winner.md)
@@ -3249,12 +3249,12 @@ instruction, and edition differences.
 ### [Duel shuffled index pool](machines/cutscenes/gm-cyclic-shuffled-index.md)
 
 - The GOLD edition names the initializer cut_InitShufflePool and uses the globals 0x92bcc0 (table), 0x60d350 (size) and 0x6f0db0 (cursor); GOLDDETL uses 0x957e80, 0x636600 and 0x71c280.
-- Callers of the draw: cut_PlayDuelIntroMove (ranges 7 and 8), cut_MainDuell (6) and cut_ResolveDuelShot (6 and 9).
+- Callers of the draw: cut_RunDuelTurn (ranges 7 and 8), cut_MainDuell (6) and cut_ResolveDuelShot (6 and 9).
 
 ### [Execution (Hinrichtung)](machines/cutscenes/cut-hinrichtung.md)
 
 - The order of the actors comes from the trial code, which puts the Catholic and the Protestant judge (gm_RichterKatholisch, gm_RichterEvangelisch) at places two and three. Their parts in this scene are inferred from the script arguments.
-- Rain is created only for weather 1 but removed for weather 1 and 2 (cut_PlayHinrichtung:96).
+- Rain is created only for weather 1 but removed for weather 1 and 2 (cut_PlayHinrichtung:98).
 
 ### [Give up, attack or flee (turn-based party AI)](machines/cutscenes/cut-combat-team-ai.md)
 
@@ -3269,18 +3269,18 @@ instruction, and edition differences.
 ### [Lingering damage of a fighter](machines/cutscenes/cut-combat-poison-countdown.md)
 
 - Damage can kill the fighter at any time; that end is handled in duel-hit-resolution and the battle winner check.
-- Each damaging interval passes (min + cut_RandMod(max - min)) * unit field +0x1c * 0.01 to cm_RequestReduceLifespan, with min and max the bytes +5 and +6 of weapon 0x16e's record; the host test compares cut_ActivePlayerEntity's id with the cutscene owner (0x004d0070-0x004d011c). All 32 context characters are processed in one pass.
+- Each damaging interval passes (min + cut_RandMod(max - min)) * unit field +0x1c * 0.01 to cm_RequestFightPoisonDamage, with min and max the bytes +5 and +6 of weapon 0x16e's record; the host test compares cut_ActivePlayerEntity's id with the cutscene owner (0x004d0070-0x004d011c). All 32 context characters are processed in one pass.
 
 ### [Mouse pointer on the battle map](machines/cutscenes/cut-combat-hover-cursor.md)
 
 - Weapon names are from the object prototype data (A_Obj.dat, English name text id * 2 + 0x9a8, read from the game's text data).
-- cut_UpdateCombatHoverTarget:107 would show the weapon pointer over own men with the right shift key, but cut_UpdateCombatHoverTarget:51 counts no selected fighter while the key is held, so that case cannot occur.
+- cut_UpdateCombatHoverTarget:108 would show the weapon pointer over own men with the right shift key, but cut_UpdateCombatHoverTarget:51 counts no selected fighter while the key is held, so that case cannot occur.
 - The GOLDTL build of this function was used here.
 
 ### [One attack of a fighter](machines/cutscenes/cut-combat-attack.md)
 
-- cut_StartCombatAttack:90 reads the weapon record without the null check of cut_StartCombatAttack:29. That cannot crash: gm_GetEquippedCombatGear falls back to gm_LookupWeaponSpec(0), and the static weapon table gm_WeaponSpecs (GOLDTL 0x68b400, ten 0x5c byte entries, written by no code) holds id 0 as its last entry (0x68b734, animation kampf/schlagen1, bare fists). The null branches at cut_StartCombatAttack:29,59 are therefore dead code.
-- Before the weapon is looked at, the target's shown health (+0x24) is set to the host's value p[10] for every attack report, also for a miss or a skipped attack (cut_StartCombatAttack:25-28). Only the host clears the order of a bomb thrower (cut_StartCombatAttack:104).
+- cut_StartCombatAttack:94 reads the weapon record without the null check of cut_StartCombatAttack:29. That cannot crash: gm_GetEquippedCombatGear falls back to gm_LookupWeaponSpec(0), and the static weapon table gm_WeaponSpecs (GOLDTL 0x68b400, ten 0x5c byte entries, written by no code) holds id 0 as its last entry (0x68b734, animation kampf/schlagen1, bare fists). The null branches at cut_StartCombatAttack:29,59 are therefore dead code.
+- Before the weapon is looked at, the target's shown health (+0x24) is set to the host's value p[10] for every attack report, also for a miss or a skipped attack (cut_StartCombatAttack:25-28). Only the host clears the order of a bomb thrower (cut_StartCombatAttack:109).
 
 ### [Order by mouse click](machines/cutscenes/cut-combat-order-click.md)
 
@@ -3295,15 +3295,15 @@ instruction, and edition differences.
 
 ### [Playing one cutscene](machines/cutscenes/cut-execute-cutscene.md)
 
-- The shipped code at 0x004e5b86 (cut_ExecuteCutscene:128) tests (flags == 0) & 2, which is never true, so the early return for events without a human player cannot happen. Such an event without flag 2 is therefore shown.
+- The shipped code at 0x004e5b86 (cut_ExecuteCutscene:126) tests (flags == 0) & 2, which is never true, so the early return for events without a human player cannot happen. Such an event without flag 2 is therefore shown.
 - The handler table is filled in cut_InitCutsceneRegistry:9-49.
 - cut_SkipMode and the turn counter are reset at 0x004e5a84 to 0x004e5abc, before the decision.
 
 ### [Questions to a human in court](machines/cutscenes/cut-prozess-prompt.md)
 
-- In the GOLD edition the second button has the number 0 instead of 2 (GOLD.cut_SECOND_CHOICE:1).
+- In the GOLD edition the second button has the number 0 instead of 2 (GOLD.CUT_OK_ACTION:1).
 - The offered instruments are a shuffled list; the model continues from the first one instead.
-- The plea also stores the health of the defendant for the torture that may follow (cut_PromptProzessChoice:29).
+- The plea also stores the health of the defendant for the torture that may follow (cut_PromptProzessChoice:28).
 
 ### [Selecting fighters with the mouse](machines/cutscenes/cut-combat-selection-box.md)
 
@@ -3365,8 +3365,8 @@ instruction, and edition differences.
 ### [3D engine initialized flag](machines/engine3d/d3-engine-init.md)
 
 - d3_Shutdown (GOLDTL, d3_Shutdown:1-68) was read in full; d3_ShutdownNoop and d3_ShutdownFinalNoop do nothing.
-- GOLD reads the flag under the name d3_GoldInitialized (d3_Initialized:1).
-- GOLD 0x0043bc20 (1564 bytes) is the GOLD engine start; its C body is d3_Init. main_CreateGameWindowAndDevice calls it at 0x00532042 with the graphics config, the game window and the instance handle and calls d3_CreateSceneCameras when it returns nonzero, as GOLDTL main_CreateGameWindowAndDevice does with d3_Init at 0x00538b5b. It sets the byte at 0x00633451 to 1, the flag that GOLD d3_Shutdown (0x0043c240, the next function) tests and clears, and returns 1. Besides the calls d3_Init also makes (d3_InitSceneObject twice, InitColorTable, texture and viewport setup) it selects the DirectDraw driver and render device, allocates d3:PolyList1 and d3:PolyList2, builds the sine table, the floor tile renderer, the shadow system and the shadow_fake object. Just before it sets d3_Initialized it calls d3_SetHardwareRendering with the byte at 0x0063345c, which holds the result of d3d_SelectRenderDevice when a Direct3D device was chosen and 0 otherwise (d3_Init:70-71,154).
+- GOLD reads the flag under the name d3_GoldInitialized (GOLD.d3_Shutdown:8).
+- GOLD 0x0043bc20 (1564 bytes) is the GOLD engine start; its C body is d3_Init. main_CreateGameWindowAndDevice calls it at 0x00532042 with the graphics config, the game window and the instance handle and calls d3_CreateSceneCameras when it returns nonzero, as GOLDTL main_CreateGameWindowAndDevice does with d3_Init at 0x00538b5b. It sets the byte at 0x00633451 to 1, the flag that GOLD d3_Shutdown (0x0043c240, the next function) tests and clears, and returns 1. Besides the calls d3_Init also makes (d3_InitSceneObject twice, InitColorTable, texture and viewport setup) it selects the DirectDraw driver and render device, allocates d3:PolyList1 and d3:PolyList2, builds the sine table, the floor tile renderer, the shadow system and the shadow_fake object. Just before it sets d3_Initialized it calls d3_SetHardwareRendering with the byte at 0x0063345c, which holds the result of d3d_SelectRenderDevice when a Direct3D device was chosen and 0 otherwise (d3_Init:68-69,152).
 
 ### [3D engine overview](machines/engine3d/engine3d-overview.md)
 
@@ -3394,7 +3394,7 @@ instruction, and edition differences.
 - d3_ReleaseUnusedAnimations receives d3_AnimCacheBudget minus the size of the released animation; a negative value makes it return 0 at once, which forces the free.
 - A release without force while refs is already 0 decrements to -1 and runs the budget check again. The initial reference count after loading comes from the new record; that it starts at 0 is assumed and not checked in d3_LoadBinaryAnimStream.
 - GOLD (0x00434b70, 0x00434af0) has the same logic with the list head at 0xfc26e0 and sentinel 0xfe7440.
-- Callers that release without force: d3_RemoveObjectAnimation, d3_ReleaseObjectResources. With force: d3_ReleaseUnusedAnimations, d3_ResetScene:58, GOLD.d3_Shutdown:74, and for per-character morph animations ch_ReleaseMorphAnimation:10, ch_CheckAniMorph:35, ch_StartWalkAnimation:14, ch_WalkOnPath58:39,108, ch_BuildWalkPath:15.
+- Callers that release without force: d3_RemoveObjectAnimation, d3_ReleaseObjectResources. With force: d3_ReleaseUnusedAnimations, d3_ResetScene:58, GOLD.d3_Shutdown:74, and for per-character morph animations ch_ReleaseMorphAnimation:10, ch_CheckAniMorph:35, ch_StartWalkAnimation:14, ch_WalkOnPath58:39,106, ch_BuildWalkPath:15.
 - d3_ReleaseAnim passes d3_ReleaseUnusedAnimations a sum that includes the released animation (reference count already 0), and the eviction loop (d3_ReleaseUnusedAnimations:10-19) does not skip it. If it is the oldest it is freed inside that call; when the call then returns 0, d3_ReleaseAnim:7 decrements the count in the freed record and continues with it (use after free).
 
 ### [Animation slot blend weight fade](machines/engine3d/d3-anim-slot-weight-fade.md)
@@ -3421,7 +3421,7 @@ instruction, and edition differences.
 
 - d3_UpdateObjectAnimPose is RELOC in the four clients (1697 bytes). The GOLDTL bytes 0x004316c0 to 0x00431d60 were compared with d3_UpdateObjectAnimPose instruction by instruction and agree: early exits on a missing object, model data or attach list (+0x40c), the test of byte +0x594, three track slots of 0x7c bytes from +0x41c with their block at +0x68, four lanes each with 0xff as empty, up to four attach point records of 0xa4 bytes, the rest position lookup in the attach list (count byte +0x2a0, entries of 0x58 bytes), the blend factor weight / frame length, the lerped and weighted target, the lerped rotation matrices summed per record and divided by the record count (1.0 at 0x006628a0) before d3_MatrixToEulerAngles, and the two child loops over +0x200 / +0x1f4.
 - GOLD d3_UpdateObjectAnimPose (0x00431ae0, also GOLDDE) shares the file: its 1697 bytes have the same instruction sequence as GOLDTL 0x004316c0, differing only in the offsets (attach list +0x104, track flag byte +0x288, track slots from +0x110 with block at +0x178, attach count byte +0x208, child list +0x1fc / +0x1f0) and the address of the 1.0 constant (0x005eb780). It is listed as a native source without transitions of its own.
-- GOLD 0x0043d6c0 and GOLDDETL 0x004334e0 are RELOC twins of d3_StartChildAnimByName. The attach list holds 4 entries in GOLD and 6 in GOLDTL.
+- GOLD 0x0043d6c0 and GOLDDETL 0x004334e0 are RELOC twins of d3_AttachChildToParentPoint. The attach list holds 4 entries in GOLD and 6 in GOLDTL.
 
 ### [Battle flag point marker](machines/engine3d/d3-conquer-flag.md)
 
@@ -3446,21 +3446,21 @@ instruction, and edition differences.
 ### [Blood spray burst](machines/engine3d/d3-blood-spray-particles.md)
 
 - GOLDDETL twin at 0x00415670. No GOLD address is listed for this callback, although its spawner d3_SpawnBlutEffect has one (GOLD 0x00415e90).
-- A drop is killed when its next y is below -10.0 (d3_UpdateBloodSprayParticles:31).
-- No writer of the request bit other than d3_SpawnBlutEffect was found by grep, so each effect sprays one burst; a new wound creates a new effect (callers cut_ResolveDuelShot:51, cut_TriggerUnitCollapse:6, cut_HandleUnitDefeat:9).
+- A drop is killed when its next y is below -10.0 (d3_UpdateBloodSprayParticles:33).
+- No writer of the request bit other than d3_SpawnBlutEffect was found by grep, so each effect sprays one burst; a new wound creates a new effect (callers cut_ResolveDuelShot:52, cut_TriggerUnitCollapse:7, cut_HandleUnitDefeat:9).
 
 ### [Bouncing particle system](machines/engine3d/d3-bounce-particle-system.md)
 
-- GOLD 0x004156a0, GOLDDETL 0x00415150. Read from GOLDTL bytes: mask 2 cleared at 0x00416d7c, mask 1 test at 0x00416d99 (taken: reseed without the cap), spawn cap compare at 0x00416dae against the spawned counter, live counter raised at 0x00416ff6 and 0x0041700c, mask 1 cleared and mask 2 set when the live counter is 0 in the tail at 0x00417159 to 0x0041716e. The C body (d3_UpdateParticleSystem:20-21,135-138) has the same logic.
-- The bounce arithmetic from 0x00416e00 to 0x00417130 was compared with d3_UpdateParticleSystem:26-87 instruction by instruction and agrees: distance test against +0x0c at 0x00416e49, speed test against +0x14 at 0x00416e5b, kill when normal y is below 0.0 at 0x00416e93, reflection factor -2.0 (0x00662aa8), damping +0x18 at 0x00416f24, gravity +0x1c at 0x00416f43, brightness min(1.0, 0.2 + max(0, y / +0x04)) * 255 at 0x00416f4c to 0x00416faf, respawn jitter rand() * (1/32767) * 10 - 5 at 0x00417015.
+- GOLD 0x004156a0, GOLDDETL 0x00415150. Read from GOLDTL bytes: mask 2 cleared at 0x00416d7c, mask 1 test at 0x00416d99 (taken: reseed without the cap), spawn cap compare at 0x00416dae against the spawned counter, live counter raised at 0x00416ff6 and 0x0041700c, mask 1 cleared and mask 2 set when the live counter is 0 in the tail at 0x00417159 to 0x0041716e. The C body (d3_UpdateParticleSystem:24-25,150-153) has the same logic.
+- The bounce arithmetic from 0x00416e00 to 0x00417130 was compared with d3_UpdateParticleSystem:30-91 instruction by instruction and agrees: distance test against +0x0c at 0x00416e49, speed test against +0x14 at 0x00416e5b, kill when normal y is below 0.0 at 0x00416e93, reflection factor -2.0 (0x00662aa8), damping +0x18 at 0x00416f24, gravity +0x1c at 0x00416f43, brightness min(1.0, 0.2 + max(0, y / +0x04)) * 255 at 0x00416f4c to 0x00416faf, respawn jitter rand() * (1/32767) * 10 - 5 at 0x00417015.
 - The function returns 1 on every path (0x00417172), so this callback never ends its effect by itself. Its only installer is d3_CreateObjectParticleEffect (0x00417180, RELOC; pointer pushed at 0x004171bf), called only by he_SpawnTimedRauchEffect (0x00557f00, building smoke "Rauch") and he_SpawnTimedPunkteEffect (0x00557f70, "punkte_nm_2"), both RELOC. The creator sets the radius +0x0c to 0.75 times the height of the object's model and raises the start position by that height.
 - d3_CreateObjectParticleEffect sets the cap +0x24 to 2 (s->tickOrColor.s32 = 2), so smoke and score effects emit up to two new particles per call for as long as they exist.
 
 ### [Building furniture slot visibility](machines/engine3d/d3-building-slot-visibility.md)
 
-- After the slot decision, an item whose flag byte f_13 has bit 0x80 or 0x20 plays the effect script Effekte/upgrade2.esc around its bounding sphere once and the bits are cleared (d3_UpdateBuildingSlotVisibility:171-200). This is the sparkle the player sees on newly bought or upgraded equipment.
+- After the slot decision, an item whose flag byte f_13 has bit 0x80 or 0x20 plays the effect script Effekte/upgrade2.esc around its bounding sphere once and the bits are cleared (d3_UpdateBuildingSlotVisibility:171-195). This is the sparkle the player sees on newly bought or upgraded equipment.
 - The name rules run for tagged nodes as well, after the slot rules; the simulator shows them only for untagged nodes.
-- The no_ rule is the inverse of ownership: d3_UpdateBuildingSlotVisibility:205-220 hide the placeholder when the item is found.
+- The no_ rule is the inverse of ownership: d3_UpdateBuildingSlotVisibility:200-215 hide the placeholder when the item is found.
 - Not modelled: the parent and child stacking rules for raw items in d3_UpdateBuildingSlotVisibility:42-119 (which of several goods stacks is visible, compared through recipe components).
 - GOLDDETL twin at 0x00500110. No GOLD address is listed.
 
@@ -3481,9 +3481,9 @@ instruction, and edition differences.
 
 ### [Camera animation ownership](machines/engine3d/d3-camera-control.md)
 
-- d3_AnimateObjectTransform and d3_AnimateCameraToStoredTransform both forward to d3_AnimateObjectToTransform (GOLDTL 0x00412b10, RELOC). It does not call StartObjectTransformAnimation but has the same steps: it returns 0 when d3_CameraAnimating is set and the object is the active camera (d3_AnimateObjectToTransform:22), turns the object at once to the wrapped target rotation when flag 8 is given (d3_AnimateObjectToTransform:75), records the camera target in d3_CameraTargetPos and g_14ce890, creates the two keyframe track, and for the active camera sets d3_CameraAnimating, d3_ActiveCameraAnimation and bit 0x08 of byte +0x2d of the track (d3_AnimateObjectToTransform:105-107).
+- d3_AnimateObjectTransform and d3_AnimateCameraToStoredTransform both forward to d3_AnimateObjectToTransform (GOLDTL 0x00412b10, RELOC). It does not call StartObjectTransformAnimation but has the same steps: it returns 0 when d3_CameraAnimating is set and the object is the active camera (d3_AnimateObjectToTransform:22), turns the object at once to the wrapped target rotation when flag 8 is given (d3_AnimateObjectToTransform:75), records the camera target in d3_CameraTargetPos and d3_SavedCameraRotation, creates the two keyframe track, and for the active camera sets d3_CameraAnimating, d3_ActiveCameraAnimation and bit 0x08 of byte +0x2d of the track (d3_AnimateObjectToTransform:105-107).
 - The normal end of a flight is in d3_UpdateCameraAnimAndSunRays (frees the track and clears both flags once track byte +0x2d has mask 0x20), modelled in d3-camera-animation together with d3_StartCameraFlight, d3_StopCameraFlight and d3_RemoveCameraAnim. Other code also clears both flags and is not modelled here: d3_FocusCameraOnEntity, d3_SnapCameraToEntity, d3_AnimateCameraToObject, d3_UpdateCameraAtScreenEdges, d2_UpdateBuildingCameraAndUi, cut_CleanupCutscene, ch_AnimateCameraView, gm_ShutdownGameRuntime and d2_RunParentProfessionSelection (found by grep).
-- main_RunFrameLoop:328,361 also test d3_ActiveCameraAnimation before handling world clicks (seen by grep only).
+- main_RunFrameLoop:326,359 also test d3_ActiveCameraAnimation before handling world clicks (seen by grep only).
 
 ### [Camera edge scrolling and scroll cursor](machines/engine3d/d3-camera-edge-pan.md)
 
@@ -3500,9 +3500,9 @@ instruction, and edition differences.
 ### [Cannon tower volley slots](machines/engine3d/d3-cannon-projectile-slots.md)
 
 - Slots with id -1 are unused and skipped (d3_UpdateCannonProjectiles:22). The update runs in scene context 0 (the town map); the previous context is restored after.
-- The three floats x, y, z of a slot rise by elapsed minutes / 60 * 0.1 per call and are capped at 1.0 (d3_UpdateCannonProjectiles:24-29). Their reader is not covered by this machine, so the reload reading is an inference.
-- GOLD 0x004edf80 and GOLDDETL 0x004dc150 are RELOC twins. GOLD sets different object flag bytes on the ball model (d3_UpdateCannonProjectiles:62-70).
-- The state 3 branch writes data[i * 4 + 2] = -1 and the state 2 branch writes *data = -1 without checking data for null (d3_UpdateCannonProjectiles:82,109).
+- The three floats x, y, z of a slot rise by elapsed minutes / 60 * 0.1 per call and are capped at 1.0 (d3_UpdateCannonProjectiles:24-32). Their reader is not covered by this machine, so the reload reading is an inference.
+- GOLD 0x004edf80 and GOLDDETL 0x004dc150 are RELOC twins. GOLD sets different object flag bytes on the ball model (d3_UpdateCannonProjectiles:67-81).
+- The state 3 branch writes data[i * 4 + 2] = -1 and the state 2 branch writes *data = -1 without checking data for null (d3_UpdateCannonProjectiles:96,127).
 - d3_AcquireSlot170 tests free >= -1, which is always true, so with all eight slots taken it writes the id to gm_CannonTowers[-1] (d3_AcquireSlot170:20).
 
 ### [Cannonball flight state](machines/engine3d/d3-projectile-flight.md)
@@ -3555,7 +3555,7 @@ instruction, and edition differences.
 
 - Read from GoldTL 0x00449630 in full: the four flag writes, both UpdateSceneLighting(1) calls and the transform math agree with d3_HandleDebugObjectInput: rotation delta = cursor delta / screen size * pi (0x006628fc), move scale = min(3.0, (|delta| + 1) * 30 / screen size) times 256 horizontally and -256 vertically (0x00662d00, 0x00662cfc), and the same axis selection by Shift (0x014cf72a) and Control (0x014cf71d). GOLDTL never calls this function (no reference or stored pointer to 0x00449630 in the image).
 - Only the release event of its button clears a drag flag, not the button no longer being held.
-- Modifier keys choose the axes: for most nodes Shift maps horizontal rotation to the Y axis and Control to the X axis, both with the vertical move on Z. The camera d3_MegaCamera uses its own mapping (d3_HandleDebugObjectInput:113-128).
+- Modifier keys choose the axes: for most nodes Shift maps horizontal rotation to the Y axis and Control to the X axis, both with the vertical move on Z. The camera d3_MegaCamera uses its own mapping (d3_HandleDebugObjectInput:115-130).
 - d3_DebugMouseAxisXEnabled and d3_DebugMouseAxisYEnabled can lock one cursor axis.
 - d3_SelectDebugLightAxis maps mode 1, 2, 3 to the top, front and side view cameras and anything else to d3_MegaCamera.
 - Without a selected node the function returns 0 before any of this and also skips the camera hotkeys.
@@ -3612,7 +3612,7 @@ instruction, and edition differences.
 - After all modes of an adapter are filtered the list is sorted with d3_CompareDisplayModes.
 - Adapter removal (0x0041a895): windowed play wanted and caps bit 0x80000 at +0x438 clear (D3DCAPS2_CANRENDERWINDOWED), or no modes left.
 - The function creates the Direct3D 8 object on first use and returns the adapter count, 0 when creation fails.
-- GOLDDETL 0x004180c0 (1360 bytes) was read: it has the same instruction sequence as GOLDTL 0x0041a380 apart from global and string addresses and one trailing alignment byte, so it shares the 0x50 branch modelled above (re-read at 0x0041a712 to 0x0041a75a; the C text, d3_EnumerateDisplayAdapters:62-74, has the same inverted logic, so there is no finding). Gold uses DirectDraw, see dd-select-device-dialog.
+- GOLDDETL 0x004180c0 (1360 bytes) was read: it has the same instruction sequence as GOLDTL 0x0041a380 apart from global and string addresses and one trailing alignment byte, so it shares the 0x50 branch modelled above (re-read at 0x0041a712 to 0x0041a75a; the C text, d3_EnumerateDisplayAdapters:68-82, has the same inverted logic, so there is no finding). Gold uses DirectDraw, see dd-select-device-dialog.
 
 ### [Display mode setup (GOLD)](machines/engine3d/dd-gold-display-mode-setup.md)
 
@@ -3694,8 +3694,8 @@ instruction, and edition differences.
 
 ### [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md)
 
-- Setters: GOLD.d3_InvalidateFloorChunks:7, d3_InvalidateFloorChunks:7, d3_BuildFloorGeometry:78,81 (d3_BuildFloorGeometry), d3_MarkFloorUniformBlocks:27, d3_InitializeFloorGrid:70, d3_InitFloorGeometryBuffers:29, GOLD.d3_InvalidateSceneRenderCache:14, d3_InvalidateSceneRenderCache:8, PrepareFloorWater:485. d3_CreateFloor:56 and d3_LoadFloorPatch:139 mask renderFlags with 0xe1, which keeps bit 0.
-- The consumer, d3_RenderFloor, was read from GOLD native 0x004439e0 (test at 0x00443d2b, clear and byte [eax+0x1c70],0xfe at 0x00445f79). The recovered lines d3_RenderFloor:105,602 show the same.
+- Setters: GOLD.d3_InvalidateFloorChunks:7, d3_InvalidateFloorChunks:7, d3_BuildFloorGeometry:84,87 (d3_BuildFloorGeometry), d3_MarkFloorUniformBlocks:27, d3_InitializeFloorGrid:72, d3_InitFloorGeometryBuffers:25, GOLD.d3_InvalidateSceneRenderCache:14, d3_InvalidateSceneRenderCache:14, PrepareFloorWater:523. d3_CreateFloor:62 and d3_LoadFloorPatch:141 mask renderFlags with 0xe1, which keeps bit 0.
+- The consumer, d3_RenderFloor, was read from GOLD native 0x004439e0 (test at 0x00443d2b, clear and byte [eax+0x1c70],0xfe at 0x00445f79). The recovered lines d3_RenderFloor:134,635 show the same.
 - GOLDTL keeps renderFlags at floor+0x8036. A scan of every GOLDTL function for that displacement finds only setters (or 1 in d3_InvalidateSceneRenderCache 0x00438b32, d3_InvalidateFloorChunks 0x0043bf32, d3_MarkFloorUniformBlocks 0x0043c2af, d3_BuildFloorGeometry 0x0043c62c, PrepareFloorWater 0x0043ecfa, d3_InitFloorGrid 0x0043f7cc), masks that keep bit 0 (and 0xe1 in d3_LoadFloorPatch 0x0043ffe0 and d3_CreateFloor; and 0xeb or 0xe7 in the cutscene, interior and profession-selection code), and readers of bits 1 to 4 only (d3_SelectFloorChunkLod 0x0043bc3a reads bits 2 to 4, d3_UpdateFloorLighting 0x0043ef2a tests bit 1). No GOLDTL instruction tests or clears bit 0, so in the TL builds the bit is set and never consumed; the render and clean transitions hold for GOLD only. GOLDDETL shows the same set of accessing functions.
 
 ### [Floor tile texture build (GOLD)](machines/engine3d/d3-gold-floor-tile-texture-build.md)
@@ -3768,7 +3768,7 @@ instruction, and edition differences.
 
 ### [Gold render option cache](machines/engine3d/d3d-gold-render-options.md)
 
-- In d3d_ApplyRenderOptions the read of 0x00633433 at 0x00436564, the store of 1 at 0x00436d9b and the 12 byte copy to 0x00fe7670 at 0x0043689d were checked in native; the per-option order of the C body (d3d_ApplyRenderOptions:5-364) was compared with native: the 38 device calls appear in the same order with the same method (SetRenderState +0x58, SetTextureStageState +0xa0, the one +0x60 call with 4, 0), the same state ids and values, and the same logged line numbers 0x203 to 0x269.
+- In d3d_ApplyRenderOptions the read of 0x00633433 at 0x00436564, the store of 1 at 0x00436d9b and the 12 byte copy to 0x00fe7670 at 0x0043689d were checked in native; the per-option order of the C body (d3d_ApplyRenderOptions:5-360) was compared with native: the 38 device calls appear in the same order with the same method (SetRenderState +0x58, SetTextureStageState +0xa0, the one +0x60 call with 4, 0), the same state ids and values, and the same logged line numbers 0x203 to 0x269.
 - The same file holds d3d_SetViewportProjection (GOLD 0x00436de0), which keeps its own cache of the viewport rectangle at 0x005f9430 and of the near and far clip at 0x005f9440; d3d_CreateRenderDevice resets both to -1 (d3d_CreateRenderDevice:19,21) so the next call always reaches the device.
 - d3d_DrawTriangleList (GOLD 0x00436510) in the same file draws an indexed triangle list and keeps no state.
 - d3_Init passes d3_DefaultRenderStateFlags (GOLD and GOLDDE 0x005fb5b4) as the first block: option bits 350 (0x15e), fill mode 3, largest mip filter 2. main_CreateGameWindowAndDevice first sets bit 0 and clears bits 1 and 2 of the second byte, which leaves 0x15e unchanged.
@@ -3811,7 +3811,7 @@ instruction, and edition differences.
 ### [Low poly character mode](machines/engine3d/ch-low-poly-mode.md)
 
 - The function loops over all 0x300 character slots, quietly selects each character's scene context and finally restores the previous one.
-- ch_LowPolyMode (0x006b5c34) lies in the initialized part of .data with the value 0, so before the first call characters have no stand-ins. Besides ch_SetLowPolyMode only cut_ExecuteCutscene writes it: 0 at 0x004e5cbf (cut_ExecuteCutscene:150) and the value read at entry back at 0x004e5ee3 (cut_ExecuteCutscene:238), skipped when the cutscene leaves through the jump at 0x004e5ed5.
+- ch_LowPolyMode (0x006b5c34) lies in the initialized part of .data with the value 0, so before the first call characters have no stand-ins. Besides ch_SetLowPolyMode only cut_ExecuteCutscene writes it: 0 at 0x004e5cbf (cut_ExecuteCutscene:148) and the value read at entry back at 0x004e5ee3 (cut_ExecuteCutscene:236), skipped when the cutscene leaves through the jump at 0x004e5ed5.
 - For an argument above 2 no stand-in work is done but 2 - mode is still stored.
 
 ### [Model animation slot playback](machines/engine3d/d3-anim-slot-playback.md)
@@ -3848,7 +3848,7 @@ instruction, and edition differences.
 ### [Object LOD page selection](machines/engine3d/d3-object-lod-select.md)
 
 - The simulator fires select and update-mesh separately; in GOLD d3_UpdateObjectLodMesh calls d3_SelectObjectLod itself.
-- GOLD (0x0043a000) has no shortcut for a single LOD and also raises the flag when d3_LightingUpdatePending is set, even for an unchanged page (GOLD.d3_SelectObjectLod:53). GOLD LOD records are 0x198 bytes, GOLDTL 0x4a4.
+- GOLD (0x0043a000) has no shortcut for a single LOD and also raises the flag when d3_LightingUpdatePending is set, even for an unchanged page (GOLD.d3_SelectObjectLod:55). GOLD LOD records are 0x198 bytes, GOLDTL 0x4a4.
 - GOLD d3_UpdateObjectLodAndLighting and d3_UpdateObjectLighting store the selected page only when none is stored yet.
 - GOLDTL stores the page at object +0x1cc in the two callers of d3_SelectObjectLod: d3_UpdateSceneObjectLodAndBounds (0x00438450, store at 0x004384b9 whenever a page is returned, read natively) and d3_AttachModelPart (0x00449ba0, RELOC, store at 0x00449d45 when a part is attached).
 
@@ -3957,7 +3957,7 @@ instruction, and edition differences.
 
 - Addresses: GOLD 0x00413d30, GOLDDE 0x00413d30, GOLDTL 0x00415510 and GOLDDETL 0x00413910.
 - Field names in the Rain struct of the C file are inferred. Offsets are given where the names could mislead.
-- Opcode 2 has one caller, d3_UpdateWeatherAndSkyBlend:47, which passes the two wind components (-c[hour] * lim * 0.5 and -d[hour] * lim * 0.5) and 1000. So the fields the C file names size_start and size_end (+0x24, +0x28) receive wind values, not a drop size; how the rain update reads them was not checked. Opcodes 0 and 1 are also sent by gm_UpdateWeatherAndSky:101 (count transition to 0).
+- Opcode 2 has one caller, d3_UpdateWeatherAndSkyBlend:74, which passes the two wind components (-c[hour] * lim * 0.5 and -d[hour] * lim * 0.5) and 1000. So the fields the C file names size_start and size_end (+0x24, +0x28) receive wind values, not a drop size; how the rain update reads them was not checked. Opcodes 0 and 1 are also sent by gm_UpdateWeatherAndSky:101 (count transition to 0).
 
 ### [Rain sound intensity tiers](machines/engine3d/d3snd-rain-sound-tier.md)
 
@@ -3977,7 +3977,7 @@ instruction, and edition differences.
 
 ### [Resource visit marks for memory count and precache](machines/engine3d/d3-resource-visit-marks.md)
 
-- TL shares one texture bit (0x40 at +0x54) between memory counting and precache: d3_ResetMemoryCountFlags and d3_PrecacheAllSceneTextures:6 both clear it, so the two passes must not interleave. GOLD precache uses bit 0x80 at +0x68 (GOLD.d3_PrecacheAllSceneTextures:8, GOLD.d3_FLAG_BIT:1).
+- TL shares one texture bit (0x40 at +0x54) between memory counting and precache: d3_ResetMemoryCountFlags and d3_PrecacheAllSceneTextures:6 both clear it, so the two passes must not interleave. GOLD precache uses bit 0x80 at +0x68 (GOLD.d3_PrecacheAllSceneTextures:8, d3_PrecacheObjectTextures:21).
 - d3_GetTextureMemorySize also marks the alias target of an alias slot (d3_GetTextureMemorySize:9-16) and returns the record size sizeof(D3_TEXTURE_TL), not the pixel data size.
 - d3_GetSceneMemorySize clears all marks unless keep is passed (d3_GetSceneMemorySize:7) and walks objects with mask flags | 0x114.
 
@@ -3997,7 +3997,7 @@ instruction, and edition differences.
 
 ### [Rock debris particles](machines/engine3d/d3-rock-debris-particles.md)
 
-- The function returns 0 when every particle is inactive and bit 0x02 of emitter+0x20 is clear, otherwise 1 (d3_UpdateRockDebrisParticles:115).
+- The function returns 0 when every particle is inactive and bit 0x02 of emitter+0x20 is clear, otherwise 1 (d3_UpdateRockDebrisParticles:125).
 - dt is (now - particle+0x30) / 3.
 - Gold reads the particle capacity at emitter+0xd0 and the texture info at +0xd4. GoldTL and GOLDDETL use +0xd8 and +0xdc. Same logic.
 
@@ -4011,7 +4011,7 @@ instruction, and edition differences.
 
 - d3_SetObjectEvent (+0x1d4) and d3e_RegisterSceneEvent (+0x3c8) have identical logic; the src lines refer to the scene version.
 - The loaders d3e_ReadSceneEvents and d3_ReadObjectEvents read a count and then name/value string pairs; d3_WriteEventTable writes the count of set slots followed by d3_FindEventName(i) and the stored name for each.
-- Slot 4 (+0x210) is fired on entering a building view in gm_RunGebaeudeVisit:85, slot 5 (+0x294) when the visit ends (gm_RunGebaeudeVisit:268) and in cut_CleanupCutscene:21, slot 6 (+0x318) every 500 ticks in d3_UpdateBuildingSceneScripts:39.
+- Slot 4 (+0x210) is fired on entering a building view in gm_RunGebaeudeVisit:86, slot 5 (+0x294) when the visit ends (gm_RunGebaeudeVisit:269) and in cut_CleanupCutscene:21, slot 6 (+0x318) every 500 ticks in d3_UpdateBuildingSceneScripts:39.
 - d3e_EventHandlerResolver is set to evt_GetLoadAndRunGfxScriptFunc in main_OpenEngine.
 - The object table is freed in d3_DisposeObject, see d3-object-dispose.
 
@@ -4106,7 +4106,7 @@ instruction, and edition differences.
 
 - d3sm_GetObjectSuperMap is the same logic for the scene at obj+0x88 (d3sm_GetObjectSuperMap:1-35).
 - gm_LoadCityMap writes scene+0xb0 directly after loading a city, with resolution 0x100 (0x80 for a floor of kind 0x40), so the city map does not go through this lazy path.
-- Other writers of scene+0xb0 for the active scene: cut_CleanupCutscene:38-40 and d2_RunParentProfessionSelection:233-235 free the map with d3sm_Destroy and zero it (ready to none outside the clear event); init_LoadGebaeudeScene:95-98 and init_LoadObjektScene:63-66 free it and rebuild it at once through d3sm_GetSceneSuperMap and d3sm_Rebuild; cut_SetupBattleArena:208-210 builds it directly with d3sm_CreateMap when it is 0.
+- Other writers of scene+0xb0 for the active scene: cut_CleanupCutscene:38-40 and d2_RunParentProfessionSelection:233-235 free the map with d3sm_Destroy and zero it (ready to none outside the clear event); init_LoadGebaeudeScene:97-100 and init_LoadObjektScene:63-66 free it and rebuild it at once through d3sm_GetSceneSuperMap and d3sm_Rebuild; cut_SetupBattleArena:209-211 builds it directly with d3sm_CreateMap when it is 0.
 - When the universe flags are exactly 2, flags & ~2 is 0: the scene context is selected and d3_InitUniverse(0) runs, but the release and the reselection of the previous context are skipped (d3sm_GetSceneSuperMap:16-29), so that context stays selected. Whether flags 2 occur was not checked.
 - The free in Gold d3_ClearAllSceneContexts (0x0050d490) was read from native code only: it walks 0x00fd7c50 in steps of 0x3e0 up to 0x00fe7450, which is scene+0xb0 of every context since d3_Universes is at 0x00fd7ba0, and calls d3sm_Destroy at 0x0050d527.
 
@@ -4147,13 +4147,13 @@ instruction, and edition differences.
 - A horizontal step clears the vertical step and a vertical step clears the horizontal index, so only the five states shown exist.
 - When the cursor y equals exactly the top or bottom limit the vertical branch leaves the step unchanged, zeroes the horizontal index and replays the glide to the current vertical view, so a left or right view falls back to the main view (d3_UpdateCameraAtScreenEdges:56-68, native 0x0052afed to 0x0052b002). Not modelled.
 - d2_DrawCameraPanArrows and d2_DrawCameraScrollArrows read both indices to draw the edge arrows.
-- d2_EnterObjektInterior saves both indices, sets them to 0 for the visit and restores them afterwards (d2_EnterObjektInterior:48-136).
+- d2_EnterObjektInterior saves both indices, sets them to 0 for the visit and restores them afterwards (d2_EnterObjektInterior:49-137).
 
 ### [Scripted camera animation](machines/engine3d/d3-camera-animation.md)
 
 - d3_StartCameraFlight (GOLDTL 0x00414d20 is now RELOC; GOLDDETL twin 0x004132d0). The GOLDTL bytes 0x00414d20 to 0x00414faa were read in full and agree with d3_StartCameraFlight: return 0 when already animating (0x00414d41), return 0 when a non-empty waypoint name is not found (0x00414e38), flags byte 1 |= 0x1c and byte 8 |= 0x02, one key per found waypoint whose object has bit 0x40 of +0x214, holding its position (+0x5c) and rotation (+0x90) minus those of the camera (+0x4c, +0x84), each key lasting duration / waypoint count, a terminating key of length 0, then the registration at 0x00414f86 and the flag at 0x00414f93. With no non-empty waypoint name the division at 0x00414e59 divides by 0.
 - d3_StopCameraFlight is the GOLD name (0x0040eea0) and d3_RemoveCameraAnim the GOLDTL and GOLDDETL name (0x0040fdb0, 0x0040ebb0) of the same 27 byte function.
-- d3_UpdateCameraAnimAndSunRays also updates the sun ray object (SonnenstrahlenObjekt) when it belongs to the active scene (d3_UpdateCameraAnimAndSunRays:11); see d3-sun-rays-window.
+- d3_UpdateCameraAnimAndSunRays also updates the sun ray object (SonnenstrahlenObjekt) when it belongs to the active scene (d3_UpdateCameraAnimAndSunRays:14); see d3-sun-rays-window.
 
 ### [Selection box character flag](machines/engine3d/d3-selection-box-character-flag.md)
 
@@ -4191,13 +4191,13 @@ instruction, and edition differences.
 - If nothing can be taken the function returns 0 and the shadow gets no texture in this frame (d3_AcquireCachedShadowTexture:35).
 - The owner field index differs: owner[3] in the TL builds, owner[2] in Gold.
 - The texture is recreated only when size or flag differ (d3_BindShadowMapTexture:15). Gold calls d3_CreateSceneTexture and d3_ReleaseTexture.
-- The parent machine d3-shadow-map-slot belongs to another part. It has no state link to this machine. The caller is d3_UpdateNodeShadowMap:93.
+- The parent machine d3-shadow-map-slot belongs to another part. It has no state link to this machine. The caller is d3_UpdateNodeShadowMap:81.
 - max_age has a placeholder initial value. The real one is set by d3s_CreateCache.
 
 ### [Sky dome update and draw](machines/engine3d/d3-sky-dome-update.md)
 
 - GOLD d3_UpdateAndRenderSky (0x0045d4f0, RELOC) has the same stages but also requires the device (0x00633418) and hardware flag (0x00633450), wraps the layers in d3d_BeginScene and d3d_EndScene and increments d3_SceneRenderLock while drawing.
-- The invalidate event was read from GOLD bytes (d3_ResetSkyDomeNormals): it writes -1 to the vertex count at +0xaa8 and, when its flag argument is nonzero, refills the 6 by 8 grid of screen positions and yaw angles. No GOLDTL address is listed for that function; the GOLDTL dome keeps its count at +0xc.
+- The invalidate event was read from GOLD bytes (d3_InvalidateSkyGrid): it writes -1 to the vertex count at +0xaa8 and, when its flag argument is nonzero, refills the 6 by 8 grid of screen positions and yaw angles. No GOLDTL address is listed for that function; the GOLDTL dome keeps its count at +0xc.
 - d3_RenderSkyLayer was read in the GOLDTL bytes up to the vertex loop: the argument checks at entry, the return of 1 for a layer with alpha 0 at 0x00458e4b, the texture and d3_SetRenderMaterialState calls, and the colour choice at 0x00458e8e. Flag bit 0 of layer+0x26 scales the dome colour bytes +8 to +0xa by the shade byte +0xb (shift right 8); otherwise the vertex colour is the layer alpha (+0x2a) over the dome colour. The vertex fill loop and the draw call were not compared instruction by instruction; they change no state of this machine.
 - d3_RebuildSkyDomeMesh is not covered by this machine.
 
@@ -4223,7 +4223,7 @@ instruction, and edition differences.
 - Addresses: GOLD 0x00414c60, GOLDDE 0x00414c60, GOLDTL 0x00416300 and GOLDDETL 0x00414700.
 - The GoldTL and Gold bodies were used.
 - The code that steps the count and wind transitions between their start and end ticks is not covered by this machine.
-- Callers: d3_UpdateWeatherAndSkyBlend:12 (opcode 1) and d3_UpdateWeatherAndSkyBlend:37 (opcode 2 with the two wind components -c[hour] * lim * 2.0 and -d[hour] * lim * 2.0, then 1000), so +0x4c and +0x50, which the C file names size4c and size50, receive wind values; gm_UpdateWeatherAndSky:90-91 sends opcode 0 with count 0 plus opcode 3 with 0xff, and a count transition to 0.
+- Callers: d3_UpdateWeatherAndSkyBlend:12 (opcode 1) and d3_UpdateWeatherAndSkyBlend:64 (opcode 2 with the two wind components -c[hour] * lim * 2.0 and -d[hour] * lim * 2.0, then 1000), so +0x4c and +0x50, which the C file names size4c and size50, receive wind values; gm_UpdateWeatherAndSky:90-91 sends opcode 0 with count 0 plus opcode 3 with 0xff, and a count transition to 0.
 
 ### [Software height viewport: mesh and triangle gates](machines/engine3d/d3sm-mesh-draw-gate.md)
 
@@ -4245,14 +4245,14 @@ instruction, and edition differences.
 ### [Sun rays after rain](machines/engine3d/d3-sun-rays-window.md)
 
 - The strength table is read here for any season, so the ended weather can be rain or snow.
-- While the object exists and belongs to the active scene, d3_UpdateCameraAnimAndSunRays calls d3_UpdateSunRays for it every frame (d3_UpdateCameraAnimAndSunRays:11).
+- While the object exists and belongs to the active scene, d3_UpdateCameraAnimAndSunRays calls d3_UpdateSunRays for it every frame (d3_UpdateCameraAnimAndSunRays:14).
 - StopSonnenstrahlen sets SonnenstrahlenAktiv to -1 with a start tick and phase 1 and does not destroy the object (StopSonnenstrahlen:1-6); d3-sun-rays-fade covers the fade and the release.
 
 ### [Sun rays fade in and out](machines/engine3d/d3-sun-rays-fade.md)
 
 - Read from GoldTL 0x00418860 (626 bytes). The three way test on SonnenstrahlenAktiv, both fade limits, the destroy call and the alpha product were checked and agree with the C text.
 - Final alpha byte = fade * smoothstep(-1.178, 0, camera pitch) * smoothstep(1.0996, pi, angle between rays and camera heading) * 128. The rays are invisible when the camera looks along them or down.
-- CreateSonnenstrahlen and StopSonnenstrahlen are called from d3_UpdateLightningAndThunder (GOLDTL 0x00537080, RELOC) d3_UpdateLightningAndThunder:26,33. The trigger condition is in the create and stop event docs; d3_LastStormHour remembers the hour of the last start condition.
+- CreateSonnenstrahlen and StopSonnenstrahlen are called from d3_UpdateLightningAndThunder (GOLDTL 0x00537080, RELOC) d3_UpdateLightningAndThunder:34,41. The trigger condition is in the create and stop event docs; d3_LastStormHour remembers the hour of the last start condition.
 - StopSonnenstrahlen itself does not check for a ray object, but its only caller (d3_UpdateLightningAndThunder) calls it only while SonnenstrahlenObjekt is nonzero.
 - SonnenstrahlenPhase is written by start (0) and stop (the argument) and has no reader in the files of this part.
 - Gold d3_UpdateSunRays (0x004172e0) and GOLDDETL 0x00416660 were read natively and have the GOLDTL instruction sequence with relocated addresses. GOLD calls d3_FindSceneObject and d3_DestroySunRayObject and compares the fade out limit with a float 0.0 (0x005eb788) where GOLDTL uses a double 0.0; the fade step is 0.002 per tick in both (500 ticks).
@@ -4294,7 +4294,7 @@ instruction, and edition differences.
 
 ### [Text model block parser](machines/engine3d/d3-text-block-parser.md)
 
-- The skip loop does not test for the end of the file: a null line is dereferenced at d3_ParseTextBlock:40. A truncated file inside an unknown block therefore crashes instead of ending the parse.
+- The skip loop does not test for the end of the file: a null line is dereferenced at d3_ParseTextBlock:41. A truncated file inside an unknown block therefore crashes instead of ending the parse.
 - d3_FinalizeMeshSection (0x0044d550) has the same body as d3_FinalizeBinMeshSection. It is the *DONE* handler (entry 1) of the 7 entry text mesh table at 0x0067b370 (*INIT* with no handler, *DONE*, TIME_INDEX, NUM_VERTICES and the others), which the MESH keyword entry at 0x0067b3f4 names as its sub table. The parser calls it when the MESH block's closing brace is read.
 - d3_ParseTextBlock has only a GOLDTL address.
 
@@ -4332,7 +4332,7 @@ instruction, and edition differences.
 
 ### [Universe state flags (released scene buffers)](machines/engine3d/d3-universe-state-flags.md)
 
-- The value is saved per context at slot +0x3d8 and restored by d3_SelectSceneContext (d3_SelectSceneContext:31,146).
+- The value is saved per context at slot +0x3d8 and restored by d3_SelectSceneContext (d3_SelectSceneContext:34,161).
 - Both calls format a debug line ('du ...' and 'iu ...') into a local buffer that is never printed.
 - d3_InflateObject (GOLD 0x0043dbc0) is only referenced as a callee. Its body was not used as evidence.
 
@@ -4346,8 +4346,8 @@ instruction, and edition differences.
 
 - Gold d3_SetZEnable also stores the render state value at 0x00fe79a0 (d3_SetZEnable:6) and logs a device error at line 0x2bb of d3d.c when the call fails.
 - Gold d3d_CreateRenderDevice clears 0x0063342d at its start (d3d_CreateRenderDevice:7; the store was checked in native at 0x00436174).
-- TL d2_OpenJournalBook (d2_OpenJournalBook:89) and Gold d2_OpenJournalBook (GOLD.d2_OpenJournalBook:62) save the flag in book byte +0x272, switch W-buffering off while the book is open and turn it on again on close when it was on.
-- The TL setter is named d3_SetFogEnabled in source, but it writes render state 7 (D3DRS_ZENABLE) and the flag it compares is d3_WBufferEnabled.
+- TL d2_OpenJournalBook (d2_OpenJournalBook:94) and Gold d2_OpenJournalBook (GOLD.d2_OpenJournalBook:62) save the flag in book byte +0x272, switch W-buffering off while the book is open and turn it on again on close when it was on.
+- The TL setter is named d3_SetZEnableMode in source, but it writes render state 7 (D3DRS_ZENABLE) and the flag it compares is d3_WBufferEnabled.
 
 ### [Water probe direction state](machines/engine3d/d3snd-water-probe-slot.md)
 
@@ -4388,7 +4388,7 @@ instruction, and edition differences.
 
 - The handler table (GOLDTL 0x00680798, 27 pointers) was read from the binary and matched to function names.
 - Names are compared by prefix in table order. VERMOEGEN_STEUER stands before VERMOEGEN, so it is found. GESETZ stands before GESETZ_REL, so the word GESETZ_REL-... matches GESETZ first, whose handler rejects it because the next character is not a dash. STRAFE_KERKER and AMTSTRAEGER_INVENTAR_PLUS are not affected.
-- The event kinds 0x7d, 0x7f, 0x80 and 0x81 have no entry in the 115 entry name table he_ActionNames. he_RegisterEventHandlers:183-198 (GOLDTL 0x0055b3e0, RELOC) registers them as kind 125 he_InitOfficeAudit/he_RunOfficeAudit (machine action-office-audit, the variant byte +0x36 is the audit kind), kind 127 he_AllocAction0x7f/he_RunAction0x7f (action-0x7f-offer), kind 128 he_StartCountdownAction/he_RunCountdownAction (action-countdown) and kind 129 he_StartSideChange/he_RunSideChange (he-run-side-change). cm_ExCreateEvent (0x004c9160) passes the request to he_CreateEventFromRequest (0x00545fe0), which indexes these tables with byte +4.
+- The event kinds 0x7d, 0x7f, 0x80 and 0x81 have no entry in the 115 entry name table he_ActionNames. he_RegisterEventHandlers:256-281 (GOLDTL 0x0055b3e0, RELOC) registers them as kind 125 he_InitOfficeAudit/he_RunOfficeAudit (machine action-office-audit, the variant byte +0x36 is the audit kind), kind 127 he_AllocAction0x7f/he_RunAction0x7f (action-0x7f-offer), kind 128 he_StartCountdownAction/he_RunCountdownAction (action-countdown) and kind 129 he_StartSideChange/he_RunSideChange (he-run-side-change). cm_ExCreateEvent (0x004c9160) passes the request to he_CreateEventFromRequest (0x00545fe0), which indexes these tables with byte +4.
 - hst_HandleStadtkasse is not this command: it fills the STADTKASSE placeholder in texts (see history-context-dispatch).
 - This machine has 30 states because the table has 27 handlers.
 - A word without the _USE tag at characters 1 to 4 is compared from its third character on (start = buf + 2) and gets slot 8; a tagged word is compared from its ninth character (hst_ParseCommandline_1st_Pass:132).
@@ -4570,7 +4570,7 @@ instruction, and edition differences.
 
 ### [Component walk room flag](machines/game-core/gm-alloc-gebaeude-room-mode.md)
 
-- Client lines: gm_AllocGebaeude:133-165 (room_mode). Native GOLDTL: the loop is at 0x005046db..0x00504735.
+- Client lines: gm_AllocGebaeude:125-157 (room_mode). Native GOLDTL: the loop is at 0x005046db..0x00504735.
 
 ### [Fallback public building cursor](machines/game-core/sim-service-building-cursor.md)
 
@@ -4588,7 +4588,7 @@ instruction, and edition differences.
 - Seconds and minutes are assumed non-negative by the code: the C remainder of a negative sum stays negative.
 - spiel.c compiles gm_GetSeason and gm_PackGameTime for all targets, but only the clients have rows for them, all EXACT. gm_GetSeason (year % 4): GOLD 0x004fe350, GOLDDE 0x004fe350, GOLDTL 0x00500e20 and GOLDDETL 0x004ec530. gm_PackGameTime (year + 0x578 with month season * 3 + 1): GOLD 0x004fe2c0, GOLDDE 0x004fe2c0, GOLDTL 0x00500d60 and GOLDDETL 0x004ec4a0.
 - gm_DaytimeMinutesBetween (gm_DaytimeMinutesBetween:1) counts only the minutes between 06:00 and 23:00 of each round: 360 and 1380 are the clamps and 1020 is one full day. This is the working day used for durations.
-- Buildings of prototype 4 to 7 store a copy of the clock block when they are created (gm_AllocGebaeude:440).
+- Buildings of prototype 4 to 7 store a copy of the clock block when they are created (gm_AllocGebaeude:421).
 
 ### [Game world tables lifecycle](machines/game-core/gm-world-tables-lifecycle.md)
 
@@ -4755,7 +4755,7 @@ instruction, and edition differences.
 
 ### [Bekehren action](machines/game-rules/bekehren-action.md)
 
-- The player path does not exclude kinds 6 and 7 from conversion (gm_HandleBekehren:72), the NPC path does (gm_HandleBekehren:23).
+- The player path does not exclude kinds 6 and 7 from conversion (gm_HandleBekehren:75), the NPC path does (gm_HandleBekehren:24).
 - Both paths loop over all 768 entity slots and only touch kinds below 10.
 
 ### [Buildings, goods and the market](machines/game-rules/map-game-rules-economy.md)
@@ -4770,10 +4770,10 @@ instruction, and edition differences.
 ### [Cannon shot solution cache](machines/game-rules/cannon-shot-solution.md)
 
 - gm_ComputeCannonShot:34,35 reset both ids before any check.
-- ai_FireCannonVolley was read from GoldTL 0x004a6550 to 0x004a6bac. It returns 0 unless 0x00772848 equals the gunner id (0x004a6569) and 0x0077284c the building id (0x004a657e). It then branches on the ammunition kind 0x00772894 (1 at 0x004a65e4, 2 at 0x004a66cb, 3 at 0x004a68af, else exit at 0x004a6ba0), spawns that many particles, perturbs each with the spread, and calls gm_CalcArtilleryVolleyCost with the ball count and gm_SendCannonVolleys(cannon, gunner, up to three particles, cost, 0x007728b8, 0x007728b4), returning 1. It never writes the stored ids. The call order and arguments match ai_FireCannonVolley:15-153; the x87 offset arithmetic was not compared instruction by instruction.
+- ai_FireCannonVolley was read from GoldTL 0x004a6550 to 0x004a6bac. It returns 0 unless 0x00772848 equals the gunner id (0x004a6569) and 0x0077284c the building id (0x004a657e). It then branches on the ammunition kind 0x00772894 (1 at 0x004a65e4, 2 at 0x004a66cb, 3 at 0x004a68af, else exit at 0x004a6ba0), spawns that many particles, perturbs each with the spread, and calls gm_CalcArtilleryVolleyCost with the ball count and gm_SendCannonVolleys(cannon, gunner, up to three particles, cost, 0x007728b8, 0x007728b4), returning 1. It never writes the stored ids. The call order and arguments match ai_FireCannonVolley:15-195; the x87 offset arithmetic was not compared instruction by instruction.
 - The cannon type and the ammunition kind are rolled with gm_RandomMod within the limits from gm_GetArtilleryLimits (gm_ComputeCannonShot:44,50).
-- The shot power is the solved speed as a percentage of the allowed speed range (gm_ComputeCannonShot:76).
-- GoldDETL stores the results in separate globals, GoldTL and Gold in the struct gm_CannonShot (ai_FireCannonVolley:82-100).
+- The shot power is the solved speed as a percentage of the allowed speed range (gm_ComputeCannonShot:80).
+- GoldDETL stores the results in separate globals, GoldTL and Gold in the struct gm_CannonShot (ai_FireCannonVolley:103-121).
 
 ### [Card deck slot owner](machines/game-rules/card-deck-slot.md)
 
@@ -4810,7 +4810,7 @@ instruction, and edition differences.
 
 ### [Character flag +0x1b4 bit 0: master active, assistant idling](machines/game-rules/character-script-flag.md)
 
-- Readers, all of the bit on the character: as master test through gm_FindBuildingOwner, d2_CheckOwnerBlocked (blocks d2_OpenFriedhofGehilfenDialog, d2_RunProductionTradeDialog, d2_RunRohstoffsuchenDialog, d2_ShowLagerOptions, d2_RunFriedhofUpgradeWorkerDialog, d2_OpenRazziaDialog with text 0x78), ai_EvaluateMeister and ai_RepairMeisterObjects (the AI master only works while the bit is set), he_RunHireWorkerJob, he_RunEntfuehrungHostage, he_RunTrainierenSkill, he_RunUpgradeDummy, he_RunSellGebaeudeObjekt, he_RunProduktion:62,124,378, he_RunGebSpionage, he_RunTaschendieb, he_RunUpgraden, he_RunGetier, he_RunBuildingExpansion, he_RunGrabpflege:78, he_RunLagerErweitern, he_RunSetGebUpgrade, he_RunKraeuter, he_RunGebaeudeReparieren, he_RunRohstoffsuchen:151,177, he_RunAction0x93 state 1. As assistant test on the character itself: d3_UpdateBuildingSceneScripts (faulenzen), sv_UpdateSceneHover (text 0x414c 'Clout X one...', cursor 0x2e), sv_HandleObjects (an idling role 0x1c character cannot be selected), he_DispatchEntityInteractReturn, he_RunProduktion:206 (work rate 0.01), he_RunGrabpflege:45 (grave care at a quarter), he_RunRohstoffsuchen:46 (not counted as a contributor), gm_UpdateWorkerArrival.
+- Readers, all of the bit on the character: as master test through gm_FindBuildingOwner, d2_CheckOwnerBlocked (blocks d2_OpenFriedhofGehilfenDialog, d2_RunProductionTradeDialog, d2_RunRohstoffsuchenDialog, d2_ShowLagerOptions, d2_RunFriedhofUpgradeWorkerDialog, d2_OpenRazziaDialog with text 0x78), ai_EvaluateMeister and ai_RepairMeisterObjects (the AI master only works while the bit is set), he_RunHireWorkerJob, he_RunEntfuehrungHostage, he_RunTrainierenSkill, he_RunUpgradeDummy, he_RunSellGebaeudeObjekt, he_RunProduktion:62,124,378, he_RunGebSpionage, he_RunTaschendieb, he_RunUpgraden, he_RunGetier, he_RunBuildingExpansion, he_RunGrabpflege:78, he_RunLagerErweitern, he_RunSetGebUpgrade, he_RunKraeuter, he_RunGebaeudeReparieren, he_RunRohstoffsuchen:151,177, he_RunAction0x93 state 1. As assistant test on the character itself: d3_UpdateBuildingSceneScripts (faulenzen), sv_UpdateSceneHover (text 0x414c 'Clout X one...', cursor 0x2e), sv_HandleObjects (an idling role 0x1c character cannot be selected), he_DispatchEntityInteractReturn, he_RunProduktion:204 (work rate 0.01), he_RunGrabpflege:45 (grave care at a quarter), he_RunRohstoffsuchen:46 (not counted as a contributor), ai_ClearWorkerAiFlag.
 - The C of he_RunEntfuehrungHostage, he_RunRohstoffsuchen, he_RunProduktion, he_RunGebSpionage, sv_HandleObjects, sv_UpdateSceneHover, gm_UpdateOwnerBuildings, he_RunAction0x93 and he_RunKraeuter is not proven equal to the program. Each of their bit 0 tests was checked in GOLDTL native code (test byte ptr [reg + 0x1b4], 1 with the branch sense of the C), so the reader list holds.
 - The two meanings share one bit because gm_FindBuildingOwner only returns kind 1, 2, 6 or 7 characters while the assistant tests look at role 0x1b or 0x1c characters. Whether one character can be both was not checked.
 - ls_SaveEntities writes the 16 bytes at +0x1b4; its native code was not read.
@@ -4855,7 +4855,7 @@ instruction, and edition differences.
 - Hourly strength: each hour has the weather chance (in percent) to get rand(chance * 10); values above 700 become 999 or 1000, above 500 become 499 or 500, above 250 become 149 or 150, the rest 0. The effect objects are created with the maximum of the 24 values.
 - Every call also rebuilds the sky: layers Sky_Schoen_01, Sky_Schoen_02 and sky_dunkel_01, lightning timers cleared, daylight phase recomputed.
 - gm_InitWeatherWave fills a 24 hour table of wind like parameters (amplitude, frequency, shift) with ranges per season, and gm_UpdateWeatherWave reads the row of the current hour each frame into three particle globals. Both are table fills and reads without a state variable, so they are covered here.
-- The day change system message (cm_ExSysMessage case 0, cm_ExSysMessage:28-32) carries the day and a random seed: each machine calls srv_SeedRandom with that seed and then rolls the day itself, so all machines of a network game get the same weather without the roll being sent.
+- The day change system message (cm_ExSysMessage case 0, cm_ExSysMessage:21-25) carries the day and a random seed: each machine calls srv_SeedRandom with that seed and then rolls the day itself, so all machines of a network game get the same weather without the roll being sent.
 
 ### [Debug action test keys](machines/game-rules/debug-action-keys.md)
 
@@ -4876,23 +4876,23 @@ instruction, and edition differences.
 
 - The edge table was read from GoldTL 0x006641a0 as nine pairs of dwords: (0,1) (1,2) (1,3) (1,4) (2,2) (2,3) (2,4) (3,3) (3,4). gm_ValidDiceStages is declared 4 bytes into it.
 - When the player's kind byte +2 is 6 the stake is transferred with cm_RequestTransferCurrencyNoKill(-1, player id, 0, stake).
-- Stage 3 means standing and stage 4 giving up, as gm_UpdateDiceGameState (GoldTL 0x00493000, EXACT) uses them: a side at stage 4 loses to the other side, a side whose dice sum exceeds 17 loses, and when both sides are at stage 3 the higher sum wins, a tie going to the second player (gm_UpdateDiceGameState:46-67). The dialog texts confirm this (game's text data, keys _WS_*): the game is called '17' (0x1876), and d2_ShowWirtshausDialog offers stage 2, 3 and 4 with buttons 0x1880 'Raise by %T and throw again', 0x1881 'My dice are good - raise by %T' and 0x1882 'I quit...' (GOLD.d2_ShowWirtshausDialog:123-142). The stake choice offers 0x187a 'Play for little money', 0x187b 'Risk something' and 0x187c 'Bet the house'; d2_ShowWirtshausRoundResult shows 0x1887 (the player wins the pot) or 0x1888 (the player loses).
+- Stage 3 means standing and stage 4 giving up, as gm_UpdateDiceGameState (GoldTL 0x00493000, EXACT) uses them: a side at stage 4 loses to the other side, a side whose dice sum exceeds 17 loses, and when both sides are at stage 3 the higher sum wins, a tie going to the second player (gm_UpdateDiceGameState:46-67). The dialog texts confirm this (game's text data, keys _WS_*): the game is called '17' (0x1876), and d2_ShowWirtshausDialog offers stage 2, 3 and 4 with buttons 0x1880 'Raise by %T and throw again', 0x1881 'My dice are good - raise by %T' and 0x1882 'I quit...' (GOLD.d2_ShowWirtshausDialog:128-147). The stake choice offers 0x187a 'Play for little money', 0x187b 'Risk something' and 0x187c 'Bet the house'; d2_ShowWirtshausRoundResult shows 0x1887 (the player wins the pot) or 0x1888 (the player loses).
 - gm_AdvanceDiceStage and gm_ExecuteDiceStage return 0 when the entity is neither of the two players.
 
 ### [Entity defect levels](machines/game-rules/entity-defect-flags.md)
 
 - The kind is chosen with gm_RandomMod(4) and then the next free one in the order 2, 3, 4, 5 with wrap around (gm_ApplyRandomEntityDefect:34-45).
 - Names: the person info dialog shows one text per nonzero field of +0x2c (d2_ShowSpielerInfoDialog:196-254, GoldTL RELOC), read from the game's text data (keys _GESUNDHEIT_KRANKHEITEN_*): bits 0..3 0x161e Plague, 4..7 0x161f Dysentery, 8..11 0x1620 Pneumonia, 12..13 0x1621 Cough, 14..16 0x1622 Hair Loss, 17..19 0x1623 Fear of the Dark, 20..22 0x1624 Forgetfulness, 23..24 0x1625 Laughing Fits, 25..28 0x1626 Bone Fracture. The modes index gm_SeasonKindRecords (kind, health factor, maximum level; gm_SeasonKindRecords:1). gm_GetEntitySkill subtracts per level 1/30 for bits 4..7, 8..11 and 25..28, 1/6 for bits 12..13 and 0.0555 for bits 17..19 and 20..22, each from particular skills (gm_GetEntitySkill:34-54); Hair Loss (bits 14..16) costs no skill. Bits 20..22 belong to the second group of four fields at +0x2c (bits 17 to 28), which gm_ApplyRandomAffliction fills.
-- Healing: gm_ConsumeRandomEntitySlotBit (GoldTL 0x00508a20, RELOC) clears one random nonzero field of these four and returns its mode (gm_ConsumeRandomEntitySlotBit:41-60); gm_CureRandomAffliction (GoldTL 0x00508890) does the same over all eight fields for the Medicus dialog (d2_ShowMedicusDialog:26,49); gm_ObjCureFirstAffliction (object 0x17e, gm_SpecialObjectOffers:34) clears the high bits of the first nonzero field; gm_AgeAndUpdateEntity halves every field (gm_AgeAndUpdateEntity:62-144). The trigger of gm_AgeAndUpdateEntity was not traced here, so the age event is modelled without its period.
+- Healing: gm_ConsumeRandomEntitySlotBit (GoldTL 0x00508a20, RELOC) clears one random nonzero field of these four and returns its mode (gm_ConsumeRandomEntitySlotBit:41-60); gm_CureRandomAffliction (GoldTL 0x00508890) does the same over all eight fields for the Medicus dialog (d2_ShowMedicusDialog:26,49); gm_ObjCureFirstAffliction (object 0x17e, gm_SpecialObjectOffers:78) clears the high bits of the first nonzero field; gm_AgeAndUpdateEntity halves every field (gm_AgeAndUpdateEntity:62-144). The trigger of gm_AgeAndUpdateEntity was not traced here, so the age event is modelled without its period.
 - gm_ApplyRandomEntityDefect: GOLD 0x005054f0, GOLDDE 0x005054f0, GOLDTL 0x00508540 and GOLDDETL 0x004f36c0.
 
 ### [Faith law tick](machines/game-rules/faith-law-tick.md)
 
 - Human players (kinds 6 and 7) and kind 8 are never touched by either branch.
 - All four clients record the crime through gm_TryRecordCrime.
-- The command queue is flushed whenever more than 64 commands are queued (gm_ApplyFaithLaw:30,66).
+- The command queue is flushed whenever more than 64 commands are queued (gm_ApplyFaithLaw:38,75).
 - The comment above the function in the C file describes an object animation tick and does not match the code.
-- Faith byte +0xc value 0 is Catholic and 1 Protestant: gm_CreateReligiousJudges (GoldTL 0x005117e0, RELOC) writes 0 into +0xc of gm_RichterKatholisch and 1 into gm_RichterEvangelisch (gm_CreateReligiousJudges:19-25). The church debug command agrees: -KATHOLISCH counts the people of faith 1 as the ones to convert (cm_ParseChurchDebugArgument:4-23).
+- Faith byte +0xc value 0 is Catholic and 1 Protestant: gm_CreateReligiousJudges (GoldTL 0x005117e0, RELOC) writes 0 into +0xc of gm_RichterKatholisch and 1 into gm_RichterEvangelisch (gm_CreateReligiousJudges:19-25). The church debug command agrees: -KATHOLISCH counts the people of faith 1 as the ones to convert (hst_HandleFaithChange:4-23).
 
 ### [Fights and movement](machines/game-rules/map-game-rules-combat.md)
 
@@ -4915,7 +4915,7 @@ instruction, and edition differences.
 
 - The function has no state of its own. The two states are the two outcomes of its test on the hour globals.
 - Addresses: GOLD 0x005315f0, GOLDDE 0x005315c0, GOLDTL 0x00538060 and GOLDDETL 0x0051f960.
-- gm_LastGameTimeHour has three writers in GoldTL (rebrew binary xrefs): cm_ExSysMessage case 3, the host's set-time message, which pauses this callback, overwrites gm_GameTime from the packet and copies it into the snapshot at 0x007e1f70 (0x004c966d, cm_ExSysMessage:46-53); ls_LoadSavegame (0x00521aa6) and ls_WaitAndLoadNetSave (0x00525cc9). The local clock therefore stops at hour 23 until the host sends a time from a new day.
+- gm_LastGameTimeHour has three writers in GoldTL (rebrew binary xrefs): cm_ExSysMessage case 3, the host's set-time message, which pauses this callback, overwrites gm_GameTime from the packet and copies it into the snapshot at 0x007e1f70 (0x004c966d, cm_ExSysMessage:39-46); ls_LoadSavegame (0x00521aa6) and ls_WaitAndLoadNetSave (0x00525cc9). The local clock therefore stops at hour 23 until the host sends a time from a new day.
 
 ### [Game rules overview](machines/game-rules/game-rules-overview.md)
 
@@ -4930,8 +4930,8 @@ instruction, and edition differences.
 
 ### [Gegenspionage action](machines/game-rules/gegenspionage-action.md)
 
-- The player path always returns 2 (gm_HandleGegenspionage:87).
-- The two paths end a spying action differently. The AI path sets both time fields +0x52 and +0xc8 of the action to the current game time and sends it with cm_SendSetHE(action +0x70, action) (gm_HandleGegenspionage:29-31); the player path sets only +0x52 and sends cm_SendSetHE(0, action) (gm_HandleGegenspionage:62-64).
+- The player path always returns 2 (gm_HandleGegenspionage:89).
+- The two paths end a spying action differently. The AI path sets both time fields +0x52 and +0xc8 of the action to the current game time and sends it with cm_SendSetHE(action +0x70, action) (gm_HandleGegenspionage:30-32); the player path sets only +0x52 and sends cm_SendSetHE(0, action) (gm_HandleGegenspionage:64-66).
 
 ### [Grid path search](machines/game-rules/grid-path-search.md)
 
@@ -4967,7 +4967,7 @@ instruction, and edition differences.
 ### [Insult action (Beleidigung, may lead to a duel)](machines/game-rules/duel-challenge-action.md)
 
 - The GoldTL body is the evidence.
-- The challenge dialog d2_ShowDuelChallengeDialog (GoldTL 0x005d5d70, RELOC) does not set flag 0x400; it only tests it and refuses (d2_ShowDuelChallengeDialog, the test before the form is loaded). The flag is set on both duellists by he_AcceptDuell:5-6 and he_StartDuellCutscene:48-49,120-121, and cleared by he_DeclineDuell:19-20 and he_RunDuellCutscene:38-72.
+- The challenge dialog d2_ShowDuelChallengeDialog (GoldTL 0x005d5d70, RELOC) does not set flag 0x400; it only tests it and refuses (d2_ShowDuelChallengeDialog, the test before the form is loaded). The flag is set on both duellists by he_AcceptDuell:5-6 and he_StartDuellCutscene:48-49,120-121, and cleared by he_DeclineDuell:19-20 and he_RunDuellCutscene:34-68.
 
 ### [Interior ambience track](machines/game-rules/interior-ambient-track.md)
 
@@ -4985,7 +4985,7 @@ instruction, and edition differences.
 - For an NPC victim in state 0 or 2 the call returns without change until the due time (gm_HandleLoesegeld:15).
 - The C names the +0xac entity hostage and the +0xb0 entity ransom_payer. cm_RequestTransferCurrencyNoKill takes the destination first, so the +0xac entity pays and the +0xb0 entity receives.
 - Gold (0x00561760) was compared with the GoldTL listing after masking absolute addresses: the only difference inside the function is the pay test, test eax, eax at 0x00561855 (button value 0, LOESEGELD_PAY_ACTION) where GoldTL compares with 2 at 0x00569b85. The recorded size of 1376 bytes runs past the function's ret into the code that follows at 0x00561c40.
-- A state outside -2..3 returns without freeing (gm_HandleLoesegeld:212).
+- A state outside -2..3 returns without freeing (gm_HandleLoesegeld:215).
 
 ### [Loot carry phases](machines/game-rules/loot-carry-phase.md)
 
@@ -5005,7 +5005,7 @@ instruction, and edition differences.
 - All test functions are RELOC in GoldTL and were read; the docs give what each one compares. The dynasty record fields are money totals: +0x2c crime, +0x30 fights, +0x34 ransom, +0x38 production, +0x3c trade. The game names of the building classes and of the town summary entries are not established.
 - gm_MissionCheckTriggerFlag is only read and cleared here (gm_CheckMissionCondition:10-12). No C file in the repository sets it.
 - Condition numbers without a case (0, 42 and above 49) return 0. Cases 8, 12, 27, 31, 33, 38, 39 and 41 to 49 are written with the names of mission_ids.h.
-- gm_HasMissionOfficeWithinLimit and ai_FilterRankCandidateLimit are declared void, but native GOLDTL 0x004b4830 and 0x004b4730 (both RELOC) end right after ai_FilterCandidateLimit, so the callers (gm_CheckMissionCondition:31,49, gm_HasThreeType7Entities) receive that call's result in eax; pred is that result.
+- gm_HasMissionOfficeWithinLimit and ai_FilterRankCandidateLimit are declared void, but native GOLDTL 0x004b4830 and 0x004b4730 (both RELOC) end right after gm_CheckMissionHoldDuration, so the callers (gm_CheckMissionCondition:31,49, gm_HasThreeType7Entities) receive that call's result in eax; pred is that result.
 
 ### [Mission deed counter](machines/game-rules/mission-action-counter.md)
 
@@ -5045,7 +5045,7 @@ instruction, and edition differences.
 - Per handler: 19 gm_HandlePrimaryLawPrivilege needs office class +0x166 nonzero and gm_FindLawByKindAndSub(entity, 1); use flag 0x80000 of +0x1c8; stores the law id in request[1], sets request + 0x214 to 1 and runs d2_ShowGesetzDialog (Gesetz: law). 20 gm_HandleSecondaryLawPrivilege is the same with law kind 2, use flag 0x100000 and request + 0x214 set to 2. 33 gm_HandleUnterschlagungPrivilege needs +0x166 equal to 0x0e; use flag 0x400000 of +0x1c8; runs d2_RunUnterschlagungDialog. 36 gm_HandleSeniorGegenspionagePrivilege needs +0x166 in 0x0f, 0x15, 0x1b; no use flag; runs d2_RunGegenspionageDialog; fixed answers 2 and 10. 45 gm_HandleWunderPrivilege needs +0x166 equal to 0x1a; no use flag; runs gm_HandleWunder; fixed answers. 49 gm_HandleOfficeSupportPrivilege needs flag 0x800 of +0x1cc; use flag 0x80000 of +0x1cc; runs amt_HandleOfficeSupport.
 - 53 gm_HandleVerhoerPrivilege and 55 gm_HandleVerhoerMode2Privilege accept only modes 1 and 3. They return 1 when flag 0x100 of +0x1c8 is set, need flag 0x200 (53) or 0x400 (55) of +0x1cc, use flag 0x40000 of +0x1c8, and run d2_OpenVerhoerDialog (53) or gm_HandleVerhoerMode2 (55).
 - The order of the label write and the requirement test differs: the two law handlers, gm_HandleOfficeSupportPrivilege and both Verhoer handlers write the label after the requirement test, gm_HandleUnterschlagungPrivilege, gm_HandleSeniorGegenspionagePrivilege and gm_HandleWunderPrivilege before it, so for the local player those three also fill the label when they return 1 for a missing office. The law handlers write the law name with gm_FormatLawName. The machine writes the label on entry to the own office branch.
-- The use flags 0x80000, 0x100000 and 0x400000 of +0x1c8 and 0x80000 of +0x1cc are cleared for every entity by gm_RunRoundUpdate (see round-entity-flag-reset). They are set on the privilege holder when the privilege is used: 0x80000 (law kind 1) or 0x100000 (law kind 2) by d2_ShowGesetzDialog after a law change (d2_ShowGesetzDialog:35-61,136; GoldTL 0x005d658c, 0x005d659f, 0x005d6638, 0x005d68e6), 0x400000 by d2_RunUnterschlagungDialog (d2_RunUnterschlagungDialog:34,48; GoldTL 0x005d6d27, 0x005d6ddb), and 0x80000 of +0x1cc by amt_ApplyOfficeSupportEffect:34 (GoldTL 0x005dab30, RELOC).
+- The use flags 0x80000, 0x100000 and 0x400000 of +0x1c8 and 0x80000 of +0x1cc are cleared for every entity by gm_RunRoundUpdate (see round-entity-flag-reset). They are set on the privilege holder when the privilege is used: 0x80000 (law kind 1) or 0x100000 (law kind 2) by d2_ShowGesetzDialog after a law change (d2_ShowGesetzDialog:30-56,131; GoldTL 0x005d658c, 0x005d659f, 0x005d6638, 0x005d68e6), 0x400000 by d2_RunUnterschlagungDialog (d2_RunUnterschlagungDialog:34,48; GoldTL 0x005d6d27, 0x005d6ddb), and 0x80000 of +0x1cc by amt_ApplyOfficeSupportEffect:34 (GoldTL 0x005dab30, RELOC).
 - privilege-request documents the generic flow of the other office privilege handlers; the meaning of flag 0x200 and of the proxy is taken from there.
 
 ### [Outdoor ambient sound](machines/game-rules/ambient-audio.md)
@@ -5072,14 +5072,14 @@ instruction, and edition differences.
 - Read from GoldTL 0x00540020 (4393 bytes). The call order above follows the listing.
 - Standing actions: one action each of type 0x66 (HE_SIM_UNFALL), 0x70 (HE_SIM_KRANKHEITEN) and 0x68 (HE_SIM_WIRTSHAUS) unless flag80 is set, 0x85 when ev85 is set, 0x7c, 0x93, and 0x84 when hints is set. Each is created with cm_SendCopyEntityData only if he_StartHandlungSearch(1, 0, type) finds none (0x0054021e to 0x005405c9). The other types lie beyond the end of he_ActionNames and have no name there.
 - With flag8 set the turn also sets visibility of the characters in building category 0x44 (0x00540a6e) and kills kind 0x0d entities without field +0x17c (0x005410e6).
-- The upkeep loops (0x00540b2c to 0x005410e6) were checked against the GoldTL listing: level weights 2, 4, 8 by prototype byte +0x247 classes 1, 2, 3 (0x00540bdf to 0x00540bf1), the mood roll gm_RandomMod(0x5a) (0x00540c30), the factor 0.005 at 0x00664138 with floor 32.0 at 0x00664154, the factor 0.75 at 0x00662a6c (0x00540c91), the budget split +0x39 = budget*2, *4, *8 divided by the weight sum and clamped to 0 (0x00540e37, 0x00540e87, 0x00540ecd), the caps 0xfa00, 0x1f400, 0x3e800 and for type 5 0x2ee00, 0x4e200, 0x9c400 (0x00540e59 to 0x00540f08), and the clear of bits 0x1800 of +0x1c8 in a separate pass over all 0x300 slots (0x00540f36 to 0x00540f65). All match gm_BeginPlayerTurn:296-424.
+- The upkeep loops (0x00540b2c to 0x005410e6) were checked against the GoldTL listing: level weights 2, 4, 8 by prototype byte +0x247 classes 1, 2, 3 (0x00540bdf to 0x00540bf1), the mood roll gm_RandomMod(0x5a) (0x00540c30), the factor 0.005 at 0x00664138 with floor 32.0 at 0x00664154, the factor 0.75 at 0x00662a6c (0x00540c91), the budget split +0x39 = budget*2, *4, *8 divided by the weight sum and clamped to 0 (0x00540e37, 0x00540e87, 0x00540ecd), the caps 0xfa00, 0x1f400, 0x3e800 and for type 5 0x2ee00, 0x4e200, 0x9c400 (0x00540e59 to 0x00540f08), and the clear of bits 0x1800 of +0x1c8 in a separate pass over all 0x300 slots (0x00540f36 to 0x00540f65). All match gm_BeginPlayerTurn:301-429.
 - Gold 0x00538740 was compared with GoldTL 0x00540020 instruction by instruction. Only three places differ: the screen size globals are read as 16-bit words, another lea sequence computes the d2 window stride (GoldTL 0x00540641), and the scroll dialog close test takes button value 0 (Gold test eax,eax at 0x00538f53) where GoldTL compares with 2 (0x0054082c). The turn logic is the same.
 
 ### [Pregnancy and birth](machines/game-rules/pregnancy-cycle.md)
 
 - The table is named "age weights" but indexed by the number of living children (0 to 4).
 - When the husband is of kind 6 or 7 the limit is checked again on his family slots 3 to 7, with a limit of five.
-- Byte +0x1b1 is the block counter changed by cm_SendBlockCharacter (command cmdt_MODIFY_STAMINA, applied by cm_ExModifyStamina cm_ExModifyStamina:1): a court sentence sets it to 1, 2, 3 or 0xff (cut_ExecuteProzessPunishment:72-90), kidnapping to 5 (he_RunEntfuehren:181), ransom or release subtracts it back to 0 (gm_HandleLoesegeld:66). Flag 0x40000 of +0x1c8 marks an engaged person: set on both partners by he_RunCourtship:153-154, cleared at the wedding (cut_PlayHochzeitCutscene:27-28) or when the courtship breaks (he_RunCourtship:306,314).
+- Byte +0x1b1 is the block counter changed by cm_SendBlockCharacter (command cmdt_MODIFY_STAMINA, applied by cm_ExModifyStamina cm_ExModifyStamina:1): a court sentence sets it to 1, 2, 3 or 0xff (cut_ExecuteProzessPunishment:72-90), kidnapping to 5 (he_RunEntfuehren:180), ransom or release subtracts it back to 0 (gm_HandleLoesegeld:67). Flag 0x40000 of +0x1c8 marks an engaged person: set on both partners by he_RunCourtship:151-152, cleared at the wedding (cut_PlayHochzeitCutscene:29-30) or when the courtship breaks (he_RunCourtship:304,312).
 - The last argument of cm_RequestAllocSpieler is the gender of the child: 2 lets gm_AllocSpieler roll it with gm_RandomMod(2), any other value is written to byte +9 (server gm_AllocSpieler, gm_AllocSpieler:241-245, SERVER 0x10018850 EXACT). The first child of a player family therefore gets the gender of the player parent.
 - Kind of the new record: see entity-kind-lifecycle.
 - fertility = -25 stands for the random result rand01 * -0.5 (between -0.5 and 0).
@@ -5189,8 +5189,8 @@ instruction, and edition differences.
 
 ### [Round counters advance](machines/game-rules/round-counters-advance.md)
 
-- The five history arrays (GoldTL 0x0099f6a0, 0x0099f6e4, 0x0099f728, 0x0099f76c, 0x0099f7b0; the C names g_91b580 and so on are placeholders) hold 17 yearly tax totals each, the newest at the end. During the year the tax functions add to the newest entry when bit 2 of their flag is set: law 9 gm_CollectCityTaxOffers (0x004fc6ea), law 0x0a gm_ApplySteuerLaw0aToSlots (0x004fc7ea), law 0x0d gm_CalcLaw0x0dTaxSlot (0x004fc92d), law 0x0c gm_CalcLaw0x0cTaxSlot (0x004fca51), law 0x0b gm_ApplyLaw0x0bTaxSlot (0x004fcb3d). d2_ShowTaxStatistics (0x004fc490) lists the first array by round, and ls_SaveCityStatsAndCrimeGrid and ls_LoadStatsAndCrimeGrid store them. Building field +0x4d sums the money taken by crimes and fights credited to that building: ransom (gm_HandleLoesegeld:99), robbery (he_RunAngriff:165), burglary (he_RunEinbruch:356), pickpocketing (he_RunTaschendieb:237) and combat loot (d2_ShowCombatEndCutscene:196,388,501).
-- The building scan at gm_AdvanceRoundCounters:43-59 fills two local arrays that are never read.
+- The five history arrays (GoldTL 0x0099f6a0, 0x0099f6e4, 0x0099f728, 0x0099f76c, 0x0099f7b0; the C names g_91b580 and so on are placeholders) hold 17 yearly tax totals each, the newest at the end. During the year the tax functions add to the newest entry when bit 2 of their flag is set: law 9 gm_CollectCityTaxOffers (0x004fc6ea), law 0x0a gm_ApplySteuerLaw0aToSlots (0x004fc7ea), law 0x0d gm_CalcLaw0x0dTaxSlot (0x004fc92d), law 0x0c gm_CalcLaw0x0cTaxSlot (0x004fca51), law 0x0b gm_ApplyLaw0x0bTaxSlot (0x004fcb3d). d2_ShowTaxStatistics (0x004fc490) lists the first array by round, and ls_SaveCityStatsAndCrimeGrid and ls_LoadStatsAndCrimeGrid store them. Building field +0x4d sums the money taken by crimes and fights credited to that building: ransom (gm_HandleLoesegeld:100), robbery (he_RunAngriff:151), burglary (he_RunEinbruch:362), pickpocketing (he_RunTaschendieb:237) and combat loot (d2_ShowCombatEndCutscene:213,415,533).
+- The building scan at gm_AdvanceRoundCounters:42-57 fills two local arrays that are never read.
 
 ### [Round pass over the buildings of one owner](machines/game-rules/owner-building-round-pass.md)
 
@@ -5244,7 +5244,7 @@ instruction, and edition differences.
 
 ### [Tavern deal direction bias](machines/game-rules/wirtshaus-offer-direction.md)
 
-- The real step is 0.2 plus a random 0 to 0.11 in both directions (gm_ResolveWirtshausOffer:35,42).
+- The real step is 0.2 plus a random 0 to 0.11 in both directions (gm_SetupDiceGame:35,42).
 
 ### [Tavern dice game state](machines/game-rules/dice-game-state.md)
 
@@ -5260,13 +5260,13 @@ instruction, and edition differences.
 
 - The sweep visits 32 slots per call and then sets the cursor g_6f2f78 to (last + 1) mod 768, so it advances by 33 and skips one slot per call; when the window reaches slot 768 it stops there and the cursor becomes 1, skipping slot 0. The skipped slots shift from pass to pass, so every character is still reached, roughly every 23 calls but not at a fixed interval.
 - The whole function is skipped while the word at g_6f25b8 is 0x300 or more.
-- An object is timed when its entry in gm_SpecialObjectOffers (gm_SpecialObjectOffers:1,41 entries, looked up by gm_LookupSpecialObject) has a positive second field. 39 entries do, with 90 to 8640 minutes: 0x155, 0x157, 0x159 to 0x15d, 0x15f, 0x165, 0x166, 0x16b, 0x16f, 0x171, 0x177 (180), 0x178 (180), 0x17b to 0x17d, 0x22a, 0x22c, 0x22e, 0x297, 0x299 (90), 0x29a to 0x29c, 0x2b3 to 0x2b7, 0x2b9, 0x2ba, 0x2be, 0x2c0, 0x2c1, 0x2c4 to 0x2c6. The other 26 have 0 and are never timed.
-- Object 0x178 (table entry gm_SpecialObjectOffers:30: 180 minutes, crime kind 24, text 0x1060, effect gm_UseSmokeOrUnkendunkEffect) sets mask 0x20 of the 2-byte field +0x5a on a building the user picks on the city map (gm_UseSmokeOrUnkendunkEffect:74, GoldTL 0x005dc8f7) and clears it here on expiry. Object 0x178 is the Stink Bomb (Unkendunk), read from the object prototype data and the game's text data; text 0x1060 is its use explanation, which says a bomb placed at a competitor's business has a 33 percent chance to drive all employees out. Flag 0x20 therefore marks the stinking building. The reader is he_RunProduktion (test at GoldTL 0x00571e16): while the flag is set and object 0x178 is still active on the building (gm_HasActiveSpecialObjectOnEntity), production runs at half rate (factor 0.5 at 0x00571e3a). The same use also sends actions 0x76 and 0x77 for the building (gm_UseSmokeOrUnkendunkEffect:74): 0x76 is the smoke effect and 0x77 sends home the staff who are inside, each on a random draw above 0.5 (maintainer's reading, not traced here).
+- An object is timed when its entry in gm_SpecialObjectOffers (gm_SpecialObjectOffers:1,96 entries, looked up by gm_LookupSpecialObject) has a positive second field. 39 entries do, with 90 to 8640 minutes: 0x155, 0x157, 0x159 to 0x15d, 0x15f, 0x165, 0x166, 0x16b, 0x16f, 0x171, 0x177 (180), 0x178 (180), 0x17b to 0x17d, 0x22a, 0x22c, 0x22e, 0x297, 0x299 (90), 0x29a to 0x29c, 0x2b3 to 0x2b7, 0x2b9, 0x2ba, 0x2be, 0x2c0, 0x2c1, 0x2c4 to 0x2c6. The other 26 have 0 and are never timed.
+- Object 0x178 (table entry gm_SpecialObjectOffers:68: 180 minutes, crime kind 24, text 0x1060, effect gm_UseSmokeOrUnkendunkEffect) sets mask 0x20 of the 2-byte field +0x5a on a building the user picks on the city map (gm_UseSmokeOrUnkendunkEffect:74, GoldTL 0x005dc8f7) and clears it here on expiry. Object 0x178 is the Stink Bomb (Unkendunk), read from the object prototype data and the game's text data; text 0x1060 is its use explanation, which says a bomb placed at a competitor's business has a 33 percent chance to drive all employees out. Flag 0x20 therefore marks the stinking building. The reader is he_RunProduktion (test at GoldTL 0x00571e16): while the flag is set and object 0x178 is still active on the building (gm_HasActiveSpecialObjectOnEntity), production runs at half rate (factor 0.5 at 0x00571e3a). The same use also sends actions 0x76 and 0x77 for the building (gm_UseSmokeOrUnkendunkEffect:74): 0x76 is the smoke effect and 0x77 sends home the staff who are inside, each on a random draw above 0.5 (maintainer's reading, not traced here).
 
 ### [Title rank advance](machines/game-rules/title-rank-advance.md)
 
-- After a promotion of a dynasty member (kinds 5, 6, 7) the other human players (kinds 6 and 7) also get an action 0x69 naming the promoted person (gm_AdvanceTitle:122-197); the loop stops after gm_PlayerCount notices or at the end of the slot table. When the promoted person is of kind 5 each notice is delayed by gm_RandomMod(4) hours and gm_RandomMod(8) * 7 minutes (gm_AdvanceTitle:184). The model does not track these notices.
-- Title 1 becomes title 2 through the Buergerrecht (citizenship) purchase, which needs bit 0x4000 (PrepareBuergerrecht:17). An AI person runs ai_RunBuergerrecht (GoldTL 0x00499ad0, RELOC): it pays 0x3e80 (16000) to the object of kind 0x115 in the category 0x0f building, writes title 2 to +0x0d and clears bit 0x4000 (ai_RunBuergerrecht:19-24). A human player accepts in d2_RunBuergerrechtDialog (GoldTL 0x005a92c0, RELOC), which pays the same amount, clears bit 0x4000 and sends action 0x69 with title 2 to the other players (d2_RunBuergerrechtDialog:141-158).
+- After a promotion of a dynasty member (kinds 5, 6, 7) the other human players (kinds 6 and 7) also get an action 0x69 naming the promoted person (gm_AdvanceTitle:121-196); the loop stops after gm_PlayerCount notices or at the end of the slot table. When the promoted person is of kind 5 each notice is delayed by gm_RandomMod(4) hours and gm_RandomMod(8) * 7 minutes (gm_AdvanceTitle:183). The model does not track these notices.
+- Title 1 becomes title 2 through the Buergerrecht (citizenship) purchase, which needs bit 0x4000 (PrepareBuergerrecht:17). An AI person runs ai_RunBuergerrecht (GoldTL 0x00499ad0, RELOC): it pays 0x3e80 (16000) to the object of kind 0x115 in the category 0x0f building, writes title 2 to +0x0d and clears bit 0x4000 (ai_RunBuergerrecht:19-24). A human player accepts in d2_RunBuergerrechtDialog (GoldTL 0x005a92c0, RELOC), which pays the same amount, clears bit 0x4000 and sends action 0x69 with title 2 to the other players (d2_RunBuergerrechtDialog:140-157).
 - gm_TitleWealthThresholds (GoldTL 0x006653a0, read from the executable; gm_TitleWealthThresholds:1) holds 10 entries, 0, 160000, 320000, 640000, 1600000, 3200000, 6400000, 8000000, 16000000, 32000000, indexed by title 0 to 9. The check reads index title + 1 capped at 10, so a title 1 person needs more than 320000 and a title 8 person more than 32000000. At title 9 index 10 lies past the table, but title 9 cannot rise anyway.
 - The comment above the function in the C file (theft counter) does not match the code.
 - The caller gm_UpdateAllTitles lives in gm_UpdateAllTitles.
@@ -5284,7 +5284,7 @@ instruction, and edition differences.
 - Buildings of category 7 and buildings without a scene object (+0x61 is null) are skipped.
 - The same field +0x95 gates the workshop ambience track in interior-ambient-track.
 - The opening hours are only checked when starting. Smoke that is running at closing time stops when the worker leaves work state 4.
-- +0x95 is also set to -1 when a building record is initialised (gm_AllocGebaeude:325) and after loading a save (ls_LoadBuildingEntityState:220), so smoke always restarts from off.
+- +0x95 is also set to -1 when a building record is initialised (gm_AllocGebaeude:317) and after loading a save (ls_LoadBuildingEntityState:220), so smoke always restarts from off.
 
 ### [Wunder (miracle) action](machines/game-rules/wunder-action.md)
 
@@ -5303,7 +5303,7 @@ instruction, and edition differences.
 
 ### [Client network sync flags (nt_NetSyncFlags)](machines/loadsave/ls-net-sync-flags.md)
 
-- Bit 8 marks the client that runs the shared world simulation for the whole session; a single player game (nt_ClientSocket == -1) takes the same paths. A scan of every GOLDTL reference to nt_NetSyncFlags (0x77494c) finds these duties: the round end world update in gm_RunRoundUpdate (0x543313; crime pruning, owner buildings, taxes, offices, daily actions, titles, economy, disasters, immigrants; other clients only call gm_AdvanceRoundCounters(2), gm_RunRoundUpdate:107-163), office elections and the office session cutscene in main_RunGameLoop (0x005445b9), the day start actions he_PostSimPersonal, he_RestartMarktSupervisor and he_RestartAction0xa6 (0x00544200), taking over cutscenes that have no host yet (cut_UpdateCutscenes 0x004e66b6) and sending system message 5 with its tick count before a history scroll (hst_ShowDueHistoryScroll 0x004b3aa0). The bit is set and cleared by cm_OrCommandFlags and by the round end system message (cm_ExSysMessage 0x004c95dc to 0x004c95ff).
+- Bit 8 marks the client that runs the shared world simulation for the whole session; a single player game (nt_ClientSocket == -1) takes the same paths. A scan of every GOLDTL reference to nt_NetSyncFlags (0x77494c) finds these duties: the round end world update in gm_RunRoundUpdate (0x543313; crime pruning, owner buildings, taxes, offices, daily actions, titles, economy, disasters, immigrants; other clients only call gm_AdvanceRoundCounters(2), gm_RunRoundUpdate:100-156), office elections and the office session cutscene in main_RunGameLoop (0x005445b9), the day start actions he_PostSimPersonal, he_RestartMarktSupervisor and he_RestartAction0xa6 (0x00544200), taking over cutscenes that have no host yet (cut_UpdateCutscenes 0x004e66b6) and sending system message 5 with its tick count before a history scroll (hst_ShowDueHistoryScroll 0x004b3aa0). The bit is set and cleared by cm_OrCommandFlags and by the round end system message (cm_ExSysMessage 0x004c95dc to 0x004c95ff).
 - The server's type 4 command reaches cm_OrCommandFlags: cm_ExecCommand dispatches through the table at GOLDTL 0x68a9e0 indexed by the command type byte (0x004c4d01 to 0x004c4d04), and entry 4 (0x68a9f0) holds 0x004c7600, cm_OrCommandFlags.
 - The round end message is sent by the server at hour 23 (ServerMainThread:527). See server-game-loop-tick.
 
@@ -5320,7 +5320,7 @@ instruction, and edition differences.
 
 ### [ls_LoadSavegame read sequence](machines/loadsave/ls-load-savegame.md)
 
-- ls_FileVersion is the save format version in every gate, in ls_WaitAndLoadNetSave too. The source of ls_LoadSavegame keeps two address names: g_76f920 is the header buffer and g_76f924 its flag byte.
+- ls_FileVersion is the save format version in every gate, in ls_WaitAndLoadNetSave too. The source of ls_LoadSavegame keeps two address names: ls_LoadedHeaderVersion is the header buffer and ls_LoadedHeaderFlags its flag byte.
 - The loaders are opaque steps here. ls_LoadCharacter and ls_LoadActionsAndEvents, ls_LoadCommandQueue and ls_LoadRenderSlots (reached through ls_LoadTabAndWeatherState) were not used as evidence beyond their call sites.
 - On the short save path the file is closed twice when gm_RebuildLoadedReferences fails (ls_LoadSavegame:80, ls_LoadSavegame:84).
 - ls_LoadNetworkGame passes a second argument 5 through a cast (ls_LoadNetworkGame:31). The function takes one parameter.
@@ -5341,7 +5341,7 @@ instruction, and edition differences.
 
 ### [ls_SaveNetworkGame: saving a network game](machines/loadsave/ls-save-network-game.md)
 
-- Every client of the network game runs this function: system message 15 (cm_ExSysMessage:128) stores the save slot and title on all machines, and each main loop then calls ls_SaveNetworkGame (main_RunFrameLoop:531). Each client sends system message 0x10 with its own entity id and header CRC and waits for one per player. The handler of message 0x10 (cm_ExSysMessage:142, GOLDTL 0x004c9830 to 0x004c985f) only stores the pair in the first free slot of ls_NetSavePeerChecksums and writes no file. Each client then writes its own .SRV and .SAV files, and ls_WriteSaveHeader stores the eight collected CRCs in the header (ls_WriteSaveHeader:160).
+- Every client of the network game runs this function: system message 15 (cm_ExSysMessage:117) stores the save slot and title on all machines, and each main loop then calls ls_SaveNetworkGame (main_RunFrameLoop:532). Each client sends system message 0x10 with its own entity id and header CRC and waits for one per player. The handler of message 0x10 (cm_ExSysMessage:131, GOLDTL 0x004c9830 to 0x004c985f) only stores the pair in the first free slot of ls_NetSavePeerChecksums and writes no file. Each client then writes its own .SRV and .SAV files, and ls_WriteSaveHeader stores the eight collected CRCs in the header (ls_WriteSaveHeader:160).
 - The results of both ls_SaveGame calls and of ls_WriteSaveHeader in the header probe are not checked. When the probe file cannot be opened for writing or reading, that step is skipped and the CRC sent stays 0 (ls_SaveNetworkGame:31,36).
 - The answer wait loop has no timeout and does not pump window messages (ls_SaveNetworkGame:46).
 - GOLD 0x005d7680 and GOLDDETL 0x005c55c0 build the same body, status RELOC.
@@ -5356,7 +5356,7 @@ instruction, and edition differences.
 
 - Evidence: the C body is byte verified for GOLD (0x00510e80, RELOC). GOLDTL (0x005145a0) and GOLDDETL (0x004ff040), both 1149 bytes long, were disassembled and compared with GOLD instruction by instruction: all 335 instructions agree in opcode and every non-address operand, including call arguments and branch conditions; only absolute addresses differ, and GOLDDETL adds 3 bytes of trailing nop padding.
 - The server side of these waits: command 4 with payload 9 or 2 (ServerMainThread:184) sets the role bits, command 4 with payload 4 (ServerMainThread:412) sets the go bit. See server-main-thread-phases.
-- System message meanings read in the client handler: 6 stores one byte in a global (cm_ExSysMessage:79), 9 stores the mission index byte and a dword (cm_ExSysMessage:67). That the byte of message 6 is the player count follows from the sender (ls_StartNetworkGame:56).
+- System message meanings read in the client handler: 6 stores one byte in a global (cm_ExSysMessage:72), 9 stores the mission index byte and a dword (cm_ExSysMessage:60). That the byte of message 6 is the player count follows from the sender (ls_StartNetworkGame:56).
 - Status text ids 7348 to 7352 index txt_TextEntries. Their wording was read from the game's text data (keys _OPTIONEN_NETZWERK_STATUS_SEND, _RECIEVE, _INIT, _INIT_LOCAL and _WAIT_CLIENTS). The English 7352 has no format field, so the player count passed by sprintf is not shown.
 
 ### [Preset character slot state on load](machines/loadsave/ls-avatar-slot-restore.md)
@@ -5564,7 +5564,7 @@ instruction, and edition differences.
 
 ### [Council offices 0x1c and 0x1d by wealth](machines/offices/amt-council-richest-fill.md)
 
-- The current holder is that of 0x1c when that slot is held, otherwise that of 0x1d (amt_FillOffice0x1c0x1dFromRichest:106). When the chosen id has no record the seats count as empty.
+- The current holder is that of 0x1c when that slot is held, otherwise that of 0x1d (amt_FillOffice0x1c0x1dFromRichest:114). When the chosen id has no record the seats count as empty.
 - The commands are status 1 system commands and are not waited for.
 - In the same class branch the candidate's profession chooses his office slot, while the notification texts use the old holder's +0x169 byte.
 
@@ -5583,7 +5583,7 @@ instruction, and edition differences.
 ### [Daily office election round](machines/offices/amt-office-election-round.md)
 
 - Groups are processed in the fixed order 6, 5, 4, 3, 2, 1. Once one group needs a session, AI no longer resolves lower groups in this call, even if they involve no human.
-- The applicant scan walks the character table from its type byte (+2), so the tested byte is +0x168 (applied office) and the blocking byte is +0x1b1. Byte +0x1b1 is the block counter of a jailed or kidnapped character, changed by cm_SendBlockCharacter and applied by cm_ExModifyStamina (cm_ExModifyStamina:1; set by cut_ExecuteProzessPunishment:72-90 and he_RunEntfuehren:181). A nonzero value excludes the character from voting and from the human test.
+- The applicant scan walks the character table from its type byte (+2), so the tested byte is +0x168 (applied office) and the blocking byte is +0x1b1. Byte +0x1b1 is the block counter of a jailed or kidnapped character, changed by cm_SendBlockCharacter and applied by cm_ExModifyStamina (cm_ExModifyStamina:1; set by cut_ExecuteProzessPunishment:72-90 and he_RunEntfuehren:180). A nonzero value excludes the character from voting and from the human test.
 - amt_GetOfficeGroupHumanFlags (GoldTL 0x004ea130, verified in the native code) computes the same two bits for one group and returns bit 2. It is stricter for motions: the setter must be alive with +0x1b1 zero, the holder alive, and the setter must hold a slot of the same group. cut_RunOfficeSessions uses it to skip groups without humans. The source also has a server-only twin amt_GetGroupVacancyFlags (amt_GetGroupVacancyFlags:1) without an address. Neither server.dll nor the German server.dll contains it: a byte search for the displacement 0x1b1 finds only cm_ExModifyStamina, ls_LoadEntities and srv_RecvGame (SERVER 0x10010030, 0x10013888, 0x100143bc), and 0x1af occurs only in ls_LoadGraveyardData. No transition here cites it.
 - amt_IsCandidateInOffice(group, slot) applies that motion test to a single slot.
 - amt_ProcessOfficeElections: GOLD 0x004e8160, GOLDDE 0x004e8160, GOLDTL 0x004e9ee0 and GOLDDETL 0x004d6330.
@@ -5605,7 +5605,7 @@ instruction, and edition differences.
 - The candidate list holds at most 16 owners. The building scan stops once 16 candidates are collected, so total can undercount in large towns.
 - The appointment is a status 1 system command for the council slot of the role. The function does not wait for it.
 - The slot of the role is found by scanning slots 36 down to 0.
-- Bit 1 (value 1) of building word +0x5a marks a building under construction. gm_HandleHausbau clears it when the construction finishes (gm_HandleHausbau:468, cm_RequestChangeBits(id, 0x5a, 2, 0, 1)); the building is created with the flag word taken from the allocation packet (cm_ExAllocRaum:38). Buildings still under construction are ignored as members, and a guild house still under construction blocks the selection.
+- Bit 1 (value 1) of building word +0x5a marks a building under construction. gm_HandleHausbau clears it when the construction finishes (gm_HandleHausbau:474, cm_RequestChangeBits(id, 0x5a, 2, 0, 1)); the building is created with the flag word taken from the allocation packet (cm_ExAllocRaum:38). Buildings still under construction are ignored as members, and a guild house still under construction blocks the selection.
 
 ### [Guild office intrigue (tier 3)](machines/offices/amt-zunft-office-action.md)
 
@@ -5647,7 +5647,7 @@ instruction, and edition differences.
 
 - Bit map of +0x1cc as used in this slice: 0x40, 0x80, 0x100 top city office of groups 4, 5, 6 (roles 0xf, 0x15, 0x1b). 0x200, 0x400, 0x800 titles 0x23, 0x24, 0x25. 0x1000, 0x2000 rulers 0x26, 0x27. 0x4000, 0x8000, 0x10000 nominated for title 0x23, 0x24, 0x25. 0x80000 office support privilege used.
 - amt_InitOfficeHolders sets 0x80 for roles 0x18, 0x1a, 0x1b and 0x40 for roles 0x16, 0x17, 0x19 at game start (GoldTL 0x005121cb). This differs from the role to bit mapping in amt_ApplyOfficeAssignment.
-- amt_InitOfficeHolders also writes +0x167 by attribute change for the extra characters it spawns at game start (amt_InitOfficeHolders:330,358): a random role 1 to 9 for each of the 16 extra citizens. Not modelled.
+- amt_InitOfficeHolders also writes +0x167 by attribute change for the extra characters it spawns at game start (amt_InitOfficeHolders:313,338): a random role 1 to 9 for each of the 16 extra citizens. Not modelled.
 - Bits 0x40, 0x80 and 0x100 are never cleared in this slice. A character keeps them after losing the office.
 - No code in this slice clears 0x80000. ai_CheckAction031Predicate reads it.
 - amt_ProcessPrivilegeIncome decodes the title with priority 0x1000, 0x2000, 0x800, 0x400, 0x200. amt_CalcOfficeFavor uses the same order.
@@ -5714,13 +5714,13 @@ instruction, and edition differences.
 
 - Callers: d2_RunBeweiseSichtenDialog and d2_RunBeweiseDetailsTrialDialog with mode 0, d2_RunBeweiseSichtenAltDialog and d2_RunBeweiseDetailsAltTrialDialog with mode 1.
 - Office 0x11 is the jailer (Kerkermeister, 'Dungeon Master' in the English text): d2_RunKerkermeisterBribeDialog looks up the holder of office 0x11 and sends action 0x39, HE_KERKER_MEISTER_BESTECHEN (bribe the jailer) in he_ActionNames (d2_RunKerkermeisterBribeDialog:13-43), and gm_HandleKerkermeisterPrivilege requires office 0x11 (gm_HandleKerkermeisterPrivilege:8). Office 13 presides as judge here, and gm_RichterKatholisch or gm_RichterEvangelisch replaces it when vacant. The displayed office names come from the game text through amt_OfficeNames (text 0x253 + office): 13 is 'Judge' and 0x11 'Dungeon Master', read from the game's text data; what the jailer does during the trial is decided in cut_RunProzess (cutscenes slice).
-- The second participant search always excludes the first result: it goes to exclusion list entry 2 when no holder of office 0x11 was entered there, otherwise to entry 3 (gs_StartCourtTrial:72-77).
+- The second participant search always excludes the first result: it goes to exclusion list entry 2 when no holder of office 0x11 was entered there, otherwise to entry 3 (gs_StartCourtTrial:74-79).
 - The trial itself is cut_RunProzess in the cutscenes slice and he-start-court-trial in the actions slice.
 
 ### [Starting office holders of a new game](machines/offices/amt-office-holders-init.md)
 
 - GoldTL 0x00511c60 has 2577 bytes. The phase order, loop bounds, call sequence, the role tests at 0x005121cb to 0x00512283, the age test at 0x005122cb and the money table at 0x00511f80 to 0x00511fdd were read from the native code and agree with the C body.
-- The holder setup at 0x00512028 to 0x00512180 was read instruction by instruction and agrees with amt_InitOfficeHolders:133-163: byte 0x84 gets gm_RandomMod(42) + (level / 3 + 1) * 21.0 (21.0 at 0x0066536c), the money is gm_ConvertUnitsToAmount(m - (int)(rand01 * m * -0.5)) for the level amount m (-0.5 at 0x00664158), and for type 3 holders with a 1 in 2 chance dword 0x1ac gets (gm_RandomMod(8) + 1) * (rand01 + 1.0) * money * 0.01 (0.01 at 0x00662910). All five cm_RequestAllocSpieler calls (0x00511eb3, 0x00511ed3, 0x005123b4, 0x005124fe, 0x005125cb) push the arguments in the order of the C body; in the extra citizen pairs the first is created with gender 0 and the second with gender 1.
+- The holder setup at 0x00512028 to 0x00512180 was read instruction by instruction and agrees with amt_InitOfficeHolders:131-160: byte 0x84 gets gm_RandomMod(42) + (level / 3 + 1) * 21.0 (21.0 at 0x0066536c), the money is gm_ConvertUnitsToAmount(m - (int)(rand01 * m * -0.5)) for the level amount m (-0.5 at 0x00664158), and for type 3 holders with a 1 in 2 chance dword 0x1ac gets (gm_RandomMod(8) + 1) * (rand01 + 1.0) * money * 0.01 (0.01 at 0x00662910). All five cm_RequestAllocSpieler calls (0x00511eb3, 0x00511ed3, 0x005123b4, 0x005124fe, 0x005125cb) push the arguments in the order of the C body; in the extra citizen pairs the first is created with gender 0 and the second with gender 1.
 - The reuse scan stops at 12 characters, so at least 18 holders are always spawned.
 - The title appointments for roles 0x19, 0x1a, 0x1b are not waited for.
 - The flag bits set here (0x80 for 0x18, 0x1a, 0x1b and 0x40 for 0x16, 0x17, 0x19) do not follow the mapping used by amt_ApplyOfficeAssignment (0xf, 0x15, 0x1b). The title nomination later requires 0x40, 0x80 or 0x100.
@@ -5728,7 +5728,7 @@ instruction, and edition differences.
 ### [Title offices 0x23 to 0x25: nominate, vacate, assign](machines/offices/amt-title-office-cycle.md)
 
 - Tables read from the GoldTL data at 0x00664e0c: title by year modulo 4 is 0x23, 0x24, 0x25 for 1, 2, 3. Required bits are 0x40, 0x80, 0x100 (top city office of groups 4, 5, 6). The excluded mask is 0x3e00 for all three. Nomination bits are 0x4000, 0x8000, 0x10000.
-- The index is not written directly. amt_SendSpecialOfficeSlot sends system message 0x14 and the command handler (cm_ExSysMessage:172) calls amt_SetSpecialOfficeIndex on every machine.
+- The index is not written directly. amt_SendSpecialOfficeSlot sends system message 0x14 and the command handler (cm_ExSysMessage:161) calls amt_SetSpecialOfficeIndex on every machine.
 - he_RunSpecialOffices (actions slice) drives the cycle: its steps 0 and 1 handle the historical rulers, steps 2, 3, 4 call the three functions modelled here, with timed waits between them.
 - amt_VacateSpecialOffice derives the title from the year again and does not read the selected index.
 - amt_ScoreOfficeCandidate adds relation to the ruler times 0.01 (doubled in the assign step), 0.2 times (byte +0xd + 1), and for the held and the highest city office the average relation to the other holders of that group weighted by the office level divided by the level of role 0x1b.
@@ -5755,7 +5755,7 @@ instruction, and edition differences.
 
 - The owner field is modelled as a variable, not as states, because it is independent of the growth stage.
 - plt_ExecutePlantSlotCommand is the only caller of plt_SetPlantMapSlot. With mode 0 and a known plant type it calls it only when plt_CheckZoneAvailability returns 1, which needs the cell unused (plt_CheckZoneAvailability:15), so the set-plant transitions from growing and grown are not reached through the command; they describe plt_SetPlantMapSlot alone.
-- Two more writers set the stage outside these transitions: building creation for type 0x1e (gm_AllocGebaeude:210, gm_AllocGebaeude) allocates the 64 slots and marks them all free (0xff), and ls_LoadClientBuildingEntityState:163 reads the stage of every slot from the save game and clears +0x14, so d3_ShowPflanzenMapEntries reloads the objects.
+- Two more writers set the stage outside these transitions: building creation for type 0x1e (gm_AllocGebaeude:202, gm_AllocGebaeude) allocates the 64 slots and marks them all free (0xff), and ls_LoadClientBuildingEntityState:163 reads the stage of every slot from the save game and clears +0x14, so d3_ShowPflanzenMapEntries reloads the objects.
 - has_object assumes d3_LoadObjectFile succeeds. On failure init_SetPflanzenMap leaves +0x14 at 0 (see plant-model-select).
 - d2_HandleErnten (harvest click, GOLDDETL 0x005a7c10) only offers the harvest order when stage > 1 or gm_AllEntitiesControllable is set. It reads the slot and does not write it.
 - GOLD has the same plt_SetPlantMapSlot body at 0x004bc7c0. SERVER and SERVERDE have no 3D object: plt_SetPlantMap performs the same slot search and stage writes (1 or 0xff) with the separate counter plt_NextDynamicMapEntryId and skips the stage write when its last argument is nonzero.
@@ -5987,8 +5987,8 @@ instruction, and edition differences.
 
 ### [Stream seek dispatch](machines/runtime/runtime-vfs-seek-dispatch.md)
 
-- The absolute forward seek reads off minus pos bytes (vfs_fseek:23). The backward seek reads off bytes from the reopened start (vfs_fseek:34).
-- gzseek and fseek results are mapped to 0 or -1 (vfs_fseek:65, vfs_fseek:69; vfs_fseek is RELOC in all three editions). The lib_ok input covers the failing library seek.
+- The absolute forward seek reads off minus pos bytes (vfs_fseek:21). The backward seek reads off bytes from the reopened start (vfs_fseek:32).
+- gzseek and fseek results are mapped to 0 or -1 (vfs_fseek:63, vfs_fseek:67; vfs_fseek is RELOC in all three editions). The lib_ok input covers the failing library seek.
 
 ### [Stream write dispatch](machines/runtime/runtime-vfs-write-dispatch.md)
 
@@ -6025,7 +6025,7 @@ instruction, and edition differences.
 ### [Time base timer lifecycle](machines/runtime/runtime-tb-timer-lifecycle.md)
 
 - tb_StartTimer has no guard against a second start. It would arm another event and overwrite the id.
-- In one-shot mode tb_TimerCallback arms the next event itself and stores the new id in tb_TimerId (tb_TimerCallback:43). If timeSetEvent fails there the id becomes 0 and the clock stops; the client starts the timer periodic (main_InitRuntime:16), so this path is not used.
+- In one-shot mode tb_TimerCallback arms the next event itself and stores the new id in tb_TimerId (tb_TimerCallback:38). If timeSetEvent fails there the id becomes 0 and the clock stops; the client starts the timer periodic (main_InitRuntime:16), so this path is not used.
 - tb_StartTimer: GOLD 0x0042e8c0, GOLDDE 0x0042e8c0, GOLDTL 0x0042dde0 and GOLDDETL 0x00427bb0.
 
 ### [Tracked allocator lifecycle](machines/runtime/runtime-m-alloc-heap-lifecycle.md)
@@ -6115,7 +6115,7 @@ instruction, and edition differences.
 - Flag 0x20 is set by system message sub command 1 and flag 0x40 by sub command 0xe (SERVER.cm_ExSysMessage:5, SERVER.cm_ExSysMessage:9).
 - The tick time comparison is unsigned in the code. The simulator compares signed 32 bit values.
 - After a round end srv_AllPlayersSynced is 0 again, so the next round starts only when every slot sent system message 1 again.
-- The client reads the dword of command 0x20 sub 2 to set bit 8 or bit 0x10 of nt_NetSyncFlags (cm_ExSysMessage:40). See ls-net-sync-flags in the loadsave slice.
+- The client reads the dword of command 0x20 sub 2 to set bit 8 or bit 0x10 of nt_NetSyncFlags (cm_ExSysMessage:33). See ls-net-sync-flags in the loadsave slice.
 - SERVERDE sleeps 15 ms per pass.
 
 ### [Server incoming command queue of a slot](machines/server/server-incoming-queue.md)
@@ -6200,7 +6200,7 @@ instruction, and edition differences.
 - GOLD (0x0047cb80) holds a per frame duration table: a frame is shown until the slot tick exceeds that frame's duration, and the shown picture id comes from the table. The loop and free rules are the same; a forward stop shows the last picture there (frames[count * 8 - 8]) where GOLDTL shows frame 0.
 - An odd no-op in GOLDTL (frame == 0x19 assigns 0x19) is kept in the C and has no effect.
 - How slots are bound and restarted is in d2_SetControlAnimationState and related functions (see ui-d2-control-animation-state).
-- The flag that lets a slot copy its new frame index to the shown frame is cleared for the rest of the call once any slot reaches the end of its strip (d2_UpdateAnimations:122,138). Slots later in the 48 slot scan then advance their index but keep their old picture until the next call.
+- The flag that lets a slot copy its new frame index to the shown frame is cleared for the rest of the call once any slot reaches the end of its strip (d2_UpdateAnimations:123,139). Slots later in the 48 slot scan then advance their index but keep their old picture until the next call.
 
 ### [2D resource cache entry](machines/ui/ui-d2-resource-cache.md)
 
@@ -6210,7 +6210,7 @@ instruction, and edition differences.
 - GOLD vfs_EvictOldestCacheEntry (0x00468790) frees every candidate with m_FreeTracked, without the shape bank branch, and its shutdown loop does the same.
 - Entry layout (VfsEntry, checked against GOLDTL vfs_EvictOldestCacheEntry 0x00465850): +0x30 file offset, +0x34 data, +0x38 size, +0x3c kind, +0x40 reference count, +0x44 flags, +0x48 stamp, +0x4c linked entry. Only d2_AddRefcount (0x00469942, 0x00469957) and d2_SubRefcount (0x004699a3) write the count, and only d2_AddRefcount writes the stamp (scan of the 158 GOLDTL functions that load d2_FileObjTable). Pin bit 0 of +0x44 is set, and bit 1 cleared, by d2_LoadResourceFile for every entry it registers (0x0047351f, 0x0047352f); d2_Open loads every pinned entry with a size at startup (0x00470516). Bit 1 of +0x44 is the resolution tier flag that d2_GetResourceData tests.
 - d2_ReleaseSurfaceGroup, called by d2_FreeAnimTrackList for each surface group, lowers the reference count at +0x48 of every surface of the group and releases a surface at 0, updating d2_TextureMemoryBytes and d2_TextureSurfaceCount.
-- Hazard: eviction and shutdown choose d2_FreeAnimTrackList by kind < 0x10 alone (vfs_EvictOldestCacheEntry:53-54, vfs_ShutdownResources:116-117), not by whether d2_Show converted the buffer. A shape kind entry left in allocated-unread (file could not be opened, d2_Show:31-32) holds raw unread bytes that d2_FreeAnimTrackList then walks as a surface bank.
+- Hazard: eviction and shutdown choose d2_FreeAnimTrackList by kind < 0x10 alone (vfs_EvictOldestCacheEntry:51-52, vfs_ShutdownResources:116-117), not by whether d2_Show converted the buffer. A shape kind entry left in allocated-unread (file could not be opened, d2_Show:31-32) holds raw unread bytes that d2_FreeAnimTrackList then walks as a surface bank.
 
 ### [2D resource reference count](machines/ui/ui-d2-resource-refcount.md)
 
@@ -6231,7 +6231,7 @@ instruction, and edition differences.
 ### [3D book open and close (GOLD body)](machines/ui/ui-d2-book-lifecycle.md)
 
 - This machine follows the body that GOLD and GOLDDE compile: d2_OpenJournalBook (0x0052f390 and 0x0052f360, 452 bytes) and d3_CloseBookPagerDialog (0x0052f560 and 0x0052f530, 208 bytes). GOLDTL and GOLDDETL compile a longer body of both functions; ui-journal-book-open models their d2_OpenJournalBook.
-- When the byte at 0x63342d is nonzero the Z buffer is switched off while the book is open and on again in d3_CloseBookPagerDialog (d2_OpenJournalBook:89-92, d3_CloseBookPagerDialog:35-37).
+- When the byte at 0x63342d is nonzero the Z buffer is switched off while the book is open and on again in d3_CloseBookPagerDialog (d2_OpenJournalBook:94-97, d3_CloseBookPagerDialog:35-37).
 - A failed page leaves the page forms created so far allocated (GOLD.d2_OpenJournalBook:47 frees only the record). With a parent the room's own book was already hidden and a copy spawned (GOLD.d2_OpenJournalBook:21-31); a failed page leaves the room book hidden and the copy in the scene.
 
 ### [3D book open sequence](machines/ui/ui-journal-book-open.md)
@@ -6248,7 +6248,7 @@ instruction, and edition differences.
 ### [Ablass (indulgence) dialog](machines/ui/ui-d2-ablass-dialog.md)
 
 - foreign_owner only changes which credit moves are sent. It is listed for the reader and has no guard.
-- Price: severity * factor * wealth * 0.005, then a tenth of that clamped to 3200..320000. factor is 1.5 in the player's own church, else (200 - favor) * 0.01 (d2_RunAblassDialog:20-34).
+- Price: severity * factor * wealth * 0.005, then a tenth of that clamped to 3200..320000. factor is 1.5 in the player's own church, else (200 - favor) * 0.01 (d2_RunAblassDialog:20-37).
 
 ### [Action popup focus](machines/ui/ui-d2-action-popup-focus.md)
 
@@ -6264,7 +6264,7 @@ instruction, and edition differences.
 ### [Alchemist bonus payment dialog](machines/ui/ui-d2-domizil-skill-dialog.md)
 
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
-- The ahm_ functions belong to the alchemist hired in a Domizil workshop: ahm_GetWorkshopOwner returns that alchemist, ahm_GetEssenceValue(p, 3) is his byte [0xb] of the info block at building +0x65 divided by 252, and the dialog is opened from d2_RunAlchemistryWorkshopDialog:262. ahm_SendSetFloatValue sends command ahm_ACCUMULATE_CLAMPED_VALUE; on receipt ahm_AccumulateClampedValue (RELOC) adds the value to the float at +4 of that info block and clamps the sum to 0..1. That float starts at (byte / 252 + 1) / 2 when the alchemist is set up (ahm_ExAllocAlchemist:286). The game's text data names the dialog: 0x403a "Pay bonus" (key _MN_ALCHIMISTENVERTRAG_PRAEMIE) and the feedback 0x403c says the alchemist "is happy about the bonus and will henceforth be better disposed towards you", so the float is his disposition towards the player. 0x403c is not formatted by this dialog. No reader of the float was found in the client sources, so which game rule uses the disposition stays open.
+- The ahm_ functions belong to the alchemist hired in a Domizil workshop: ahm_GetWorkshopOwner returns that alchemist, ahm_GetEssenceValue(p, 3) is his byte [0xb] of the info block at building +0x65 divided by 252, and the dialog is opened from d2_RunAlchemistryWorkshopDialog:262. ahm_SendSetFloatValue sends command ahm_ACCUMULATE_CLAMPED_VALUE; on receipt ahm_AccumulateClampedValue (RELOC) adds the value to the float at +4 of that info block and clamps the sum to 0..1. That float starts at (byte / 252 + 1) / 2 when the alchemist is set up (ahm_ExAllocAlchemist:278). The game's text data names the dialog: 0x403a "Pay bonus" (key _MN_ALCHIMISTENVERTRAG_PRAEMIE) and the feedback 0x403c says the alchemist "is happy about the bonus and will henceforth be better disposed towards you", so the float is his disposition towards the player. 0x403c is not formatted by this dialog. No reader of the float was found in the client sources, so which game rule uses the disposition stays open.
 - Loop flags 0x677c7.
 
 ### [Alchemist building hotspot menu](machines/ui/ui-d2-alchemist-menu.md)
@@ -6296,8 +6296,8 @@ instruction, and edition differences.
 
 ### [Amt (office) candidates dialog](machines/ui/ui-d2-amt-candidates-dialog.md)
 
-- Status texts per candidate: 0x6c9/0x6ca from byte +0xc, 0x6cc for a type 0x6f action (HE_GELIEBTE, lover) with the player, 0x6cd/0x6ce for crimes or a type 0x18 action (HE_SPIONAGE, espionage), 0x6cb for a type 0x45 action (HE_ERPRESSUNG, blackmail), else a health band 0x6d2, 0x6d1, 0x6d0, 0x6cf at 100, 350 and 650 (d2_RunAmtCandidatesDialog:74-130).
-- A right button hold on a card whose record has slot 0xffff still forces a rebuild but sets no focus person (d2_RunAmtCandidatesDialog:186-191).
+- Status texts per candidate: 0x6c9/0x6ca from byte +0xc, 0x6cc for a type 0x6f action (HE_GELIEBTE, lover) with the player, 0x6cd/0x6ce for crimes or a type 0x18 action (HE_SPIONAGE, espionage), 0x6cb for a type 0x45 action (HE_ERPRESSUNG, blackmail), else a health band 0x6d2, 0x6d1, 0x6d0, 0x6cf at 100, 350 and 650 (d2_RunAmtCandidatesDialog:72-128).
+- A right button hold on a card whose record has slot 0xffff still forces a rebuild but sets no focus person (d2_RunAmtCandidatesDialog:183-188).
 - GOLD (0x005c1650) centers with d2_CenterDialogWindows and frees the form with d2_DestroyForm.
 - The two early returns in the rebuild step leave the loaded form alive.
 
@@ -6353,7 +6353,7 @@ instruction, and edition differences.
 
 ### [Beweise sichten (review evidence) dialog](machines/ui/ui-d2-beweise-sichten-dialog.md)
 
-- d2_RunBeweiseSichtenAltDialog (0x005da820, d2_RunBeweiseSichtenAltDialog:96-170) is the same flow. Its AI path starts the trial with last argument 1 instead of 0 (d2_RunBeweiseSichtenAltDialog:115), and its loop also registers d2_RunBeweiseSichtenDialog as the frame loop identity (d2_RunBeweiseSichtenAltDialog:168).
+- d2_RunBeweiseSichtenAltDialog (0x005da820, d2_RunBeweiseSichtenAltDialog:102-182) is the same flow. Its AI path starts the trial with last argument 1 instead of 0 (d2_RunBeweiseSichtenAltDialog:121), and its loop also registers d2_RunBeweiseSichtenDialog as the frame loop identity (d2_RunBeweiseSichtenAltDialog:180).
 - The details dialog sets d2_DialogCloseRequested to 3 when a trial starts, which also ends this loop on the next frame loop call.
 - GOLD body of the Alt variant: 0x005ce2f0.
 
@@ -6382,7 +6382,7 @@ instruction, and edition differences.
 
 - The page turn clicks are handled inside the same update call and do not change the render toggle.
 - The toggle is one global byte shared by all paged panels.
-- An unfinished forward animation blocks a turn in either direction (d2_TurnBookPages:25-28,34-35,40-43). An unfinished backward animation blocks only a forward turn: for a backward turn it is removed (d2_TurnBookPages:33-37) and the new turn starts. Finished animations are removed first. While turning, up to five neighbouring pages keep their textures bound.
+- An unfinished forward animation blocks a turn in either direction (d2_TurnBookPages:26-29,35-36,41-44). An unfinished backward animation blocks only a forward turn: for a backward turn it is removed (d2_TurnBookPages:34-38) and the new turn starts. Finished animations are removed first. While turning, up to five neighbouring pages keep their textures bound.
 
 ### [Books and lists](machines/ui/map-ui-books.md)
 
@@ -6407,7 +6407,7 @@ instruction, and edition differences.
 ### [Buergerrecht purchase dialog](machines/ui/ui-d2-buergerrecht-dialog.md)
 
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
-- The message time is game time plus 5 minutes while the tutorial is active, otherwise plus 1 to 3 hours (gm_AddTime(time, hours, minutes, seconds), d2_RunBuergerrechtDialog:88-93).
+- The message time is game time plus 5 minutes while the tutorial is active, otherwise plus 1 to 3 hours (gm_AddTime(time, hours, minutes, seconds), d2_RunBuergerrechtDialog:87-92).
 - The loop is a do/while, so the button test runs once before the first main_RunFrameLoop call.
 
 ### [Building action target pickers](machines/ui/ui-d2-target-select-launch.md)
@@ -6431,7 +6431,7 @@ instruction, and edition differences.
 
 ### [Building interior idle loops](machines/ui/ui-d2-building-interior-idle-loop.md)
 
-- All three editions have the three copies. gm_RunGebaeudeVisit switches on the first word of the record that gm_QueryEntities returns for the building (gm_RunGebaeudeVisit:49,122). In GOLD the jump table at 0x0059ee08 with index bytes at 0x0059ee50 sends 0xd6 to 0x00596140, 0xbb to 0x005a4040 and 0x4d to 0x005a50a0, so the GOLD name d2_RunIdleBuildingInterior0xbb belongs to the 0xbb copy. GOLDTL: 0x0059f320 (0xd6), 0x005ad360 (0xbb), 0x005ae3c0 (0x4d); GOLDDETL: 0x005841a0, 0x00591e70, 0x00592ed0. The switch value is the object id of the room being visited. In the object prototype data (A_Obj.dat, names read from the game's text data) 0xd6 is Kraeuterladen_Labor 'Laboratory' (herb shop), 0xbb Gefaengnis_Folterkammer 'Torture Chamber' (prison) and 0x4d Diebesgilde_Gangsystem 'Passage System of the Thieves' Guild', all of class 2.
+- All three editions have the three copies. gm_RunGebaeudeVisit switches on the first word of the record that gm_QueryEntities returns for the building (gm_RunGebaeudeVisit:49,123). In GOLD the jump table at 0x0059ee08 with index bytes at 0x0059ee50 sends 0xd6 to 0x00596140, 0xbb to 0x005a4040 and 0x4d to 0x005a50a0, so the GOLD name d2_RunIdleBuildingInterior0xbb belongs to the 0xbb copy. GOLDTL: 0x0059f320 (0xd6), 0x005ad360 (0xbb), 0x005ae3c0 (0x4d); GOLDDETL: 0x005841a0, 0x00591e70, 0x00592ed0. The switch value is the object id of the room being visited. In the object prototype data (A_Obj.dat, names read from the game's text data) 0xd6 is Kraeuterladen_Labor 'Laboratory' (herb shop), 0xbb Gefaengnis_Folterkammer 'Torture Chamber' (prison) and 0x4d Diebesgilde_Gangsystem 'Passage System of the Thieves' Guild', all of class 2.
 
 ### [Building interior visit](machines/ui/ui-d2-enter-gebaeude-interior.md)
 
@@ -6463,7 +6463,7 @@ instruction, and edition differences.
 
 - GOLDTL 0x00529890 has 2095 bytes. Verified from the native body: the row table bounds (0x7e35d0 with stride 0x28, 32 rows), the 0xffff free marker, the filter mode test and category slots 0xa, 0xb, 0xc, building kinds 0x10, 0x13 and 4, the toggle read at control +0x38, the selected byte at entity +0x188, the row spacing 0x4e, the 0x51d action and the call order.
 - Gear icons, read from 0x00529db5 to 0x00529fe2: each refresh first destroys both icon elements of a bound row and sets them to -1, then asks d2_GetEntityGearIcons for up to two picture ids and creates the icons again (ids 0xdf to 0x3bb as image elements with d2_AddWindowImage, others with d2_AddElementToWindow). The keep-if-unchanged branches at 0x00529ee6 and 0x00529f8e match the C body's pattern but cannot run, because the elements were just reset to -1.
-- List filter (native 0x005299b7 to 0x00529a17, same as d2_UpdateBuildingWorkerSlots:88-99): mode 0 shows workers whose job byte (entity +0x165) equals building prototype byte +0x22f or +0x230 and whose byte +0x164 (profession and its level in one byte) is zero; mode 1 (set only by d2_ShowTrainingDialog through d2_InitPlayerBar(obj, 1)) shows workers whose job byte maps through gm_MapEntityToCategorySlot to slot 0xa (job 19 Mercenary or 20 Town Bailiff), 0xb (job 1 Journeyman Thief or 2 Apprentice Thief) or 0xc (job 15 Companion or 16 Apprentice Robber), the fighting staff that can be trained. Job names were read from the game's text data: job n is text 0x20d + n (male) or 0x230 + n (female), the formula used in gm_HandleMsg1eDamageWorker:63. Byte +0x164 holds the person's own profession and its level, 0 for none, so mode 0 lists only workers without a profession of their own.
+- List filter (native 0x005299b7 to 0x00529a17, same as d2_UpdateBuildingWorkerSlots:83-95): mode 0 shows workers whose job byte (entity +0x165) equals building prototype byte +0x22f or +0x230 and whose byte +0x164 (profession and its level in one byte) is zero; mode 1 (set only by d2_ShowTrainingDialog through d2_InitPlayerBar(obj, 1)) shows workers whose job byte maps through gm_MapEntityToCategorySlot to slot 0xa (job 19 Mercenary or 20 Town Bailiff), 0xb (job 1 Journeyman Thief or 2 Apprentice Thief) or 0xc (job 15 Companion or 16 Apprentice Robber), the fighting staff that can be trained. Job names were read from the game's text data: job n is text 0x20d + n (male) or 0x230 + n (female), the formula used in gm_HandleMsg1eDamageWorker:63. Byte +0x164 holds the person's own profession and its level, 0 for none, so mode 0 lists only workers without a profession of their own.
 - d2_SelectedPerson is cleared at the end when the selected person is no longer marked (0x0052a0ad).
 - Byte +0x188 has other writers (the world selection and sv_ClearObjectSelection). The refresh loop at 0x00529d57 copies it into the toggle on every update, so a worker selected or deselected elsewhere moves its row between listed and picked on the next update; the model shows only the panel's own writers.
 - The free-row search (0x00529a38 to 0x00529a55) gives up only when its index is above 0x20. With all 32 rows bound the index is exactly 0x20, so a 33rd new worker is written to row 32, past the end of the table at 0x7e35c0.
@@ -6530,15 +6530,15 @@ instruction, and edition differences.
 ### [Chat console](machines/ui/ui-d2-chat-console.md)
 
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
-- The text is prefixed with a colour code built from the sender's field +0x54 minus 0x59a (d2_RunChatConsole:54).
+- The text is prefixed with a colour code built from the sender's field +0x54 minus 0x59a (d2_RunChatConsole:58).
 - Loop flags 0x657c7.
-- The receiver array chat.names[8] is a stack local never cleared: only entries of ticked checkboxes are written (d2_RunChatConsole:49-53), the others keep the stack's content. How the server treats them was not traced.
-- The checkbox loop scans all 768 entity slots and has no limit of 8 on n, so more than eight slots of kind 7 would write past ids[8] (d2_RunChatConsole:24-32).
+- The receiver array chat.names[8] is a stack local never cleared: only entries of ticked checkboxes are written (d2_RunChatConsole:53-57), the others keep the stack's content. How the server treats them was not traced.
+- The checkbox loop scans all 768 entity slots and has no limit of 8 on n, so more than eight slots of kind 7 would write past ids[8] (d2_RunChatConsole:24-36).
 
 ### [Church sermon dialog](machines/ui/ui-d2-church-sermon-dialog.md)
 
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
-- The refresh has no branch for a prepared object without a target (d2_RunChurchSermonDialog:90-101), so state 2 is not left by the refresh when the target fields are cleared elsewhere; the withdraw click sets state 1 itself.
+- The refresh has no branch for a prepared object without a target (d2_RunChurchSermonDialog:91-102), so state 2 is not left by the refresh when the target fields are cleared elsewhere; the withdraw click sets state 1 itself.
 - A redraw flag rebuilds the two text windows after each state change or refresh.
 - GOLD uses an absolute form address and other helper names. Loop flags 0x677c7.
 
@@ -6550,7 +6550,7 @@ instruction, and edition differences.
 ### [City map order launchers (Razzia, Ueberfall, Friedhof Gehilfen)](machines/ui/ui-d2-city-map-order-launcher.md)
 
 - d2_OpenRazziaDialog:5-17: map mode 1 with callback d2_RunStadtwacheDispatchDialog.
-- d2_OpenUeberfallDialog (d2_OpenUeberfallDialog:3-13): map mode 4 without a query, callback d2_ConfirmUeberfall.
+- d2_OpenUeberfallDialog (d2_OpenUeberfallDialog:3-8): map mode 4 without a query, callback d2_ConfirmUeberfall.
 - d2_OpenFriedhofGehilfenDialog (d2_OpenFriedhofGehilfenDialog:3-12): runs d2_RunGraveyardPickerDialog with callback d2_ShowFriedhofGehilfenDialog, does not open the player bar and ends with d3_EndCameraAndUiMode instead of restoring the HUD.
 - Exits differ per launcher: only d2_OpenRazziaDialog tests the building pointer (d2_OpenRazziaDialog:10); d2_OpenUeberfallDialog:3 and d2_OpenFriedhofGehilfenDialog:3-12 test only the owner, and the graveyard helper launcher calls d3_EndCameraAndUiMode on every exit, blocked or not. The check->closed transition lists that call for the graveyard variant.
 
@@ -6614,7 +6614,7 @@ instruction, and edition differences.
 - GOLD 0x004d8e20 has 7089 bytes, GOLDTL 0x004da690 has 7057; GOLDDETL is at 0x004c7160. In the GOLDTL listing the order of all 224 calls matches the C body.
 - Read from the GOLDTL listing: the vote compare (0x004db33a, signed, yes > no), the candidate scan (0x004db87e to 0x004db91b), the voter count (0x004db7dc to 0x004db833), the route on candidates == 1 (0x004dbb07) and voters == 0 (0x004dbbe5), the per voter texts (0x004db0e0 to 0x004db32c and 0x004dbd3a to 0x004dbea5), the maximum and tie search (0x004dbeab to 0x004dbed9) and every amt_SendOfficeCommand call. Still unknown: what the voter record field +4 (values 1 and 2, written by cut_RunTurnRound, which was not read) stands for.
 - Slot status 2 is a pending dismissal motion (amt_IsCandidateInOffice accepts only status 2) and status 3 an office open for applications. Office command x1 is the new slot status written by amt_ApplyOfficeAssignment (aemter.c, SERVER EXACT): 3 vacates the office (amt_VacateOfficeSlot sends the same 3 with no entity), 1 sets the holder (amt_AssignOfficeHolder sends 1 with the entity as the second argument), 4 is the empty status that function also writes when an office loses its holder or its last applicant.
-- cut_WaitSeconds takes milliseconds: it waits until gm_GameTicks reaches start + value / 14 (cut_WaitSeconds:13), and gm_GameTicks advances once per call of the 14 ms periodic timer (tb_StartTimer(0xe, 0) in main_InitRuntime:16, tb_TimerCallback:39). 0x3e8, 0x9c4 and 0xfa0 are 1 s, 2.5 s and 4 s. The wait is skipped when cut_SkipMode is set, and slow motion stretches it 20 times.
+- cut_WaitMilliseconds takes milliseconds: it waits until gm_GameTicks reaches start + value / 14 (cut_WaitMilliseconds:13), and gm_GameTicks advances once per call of the 14 ms periodic timer (tb_StartTimer(0xe, 0) in main_InitRuntime:16, tb_TimerCallback:34). 0x3e8, 0x9c4 and 0xfa0 are 1 s, 2.5 s and 4 s. The wait is skipped when cut_SkipMode is set, and slow motion stretches it 20 times.
 
 ### [Council vote dialog](machines/ui/ui-d2-council-vote-dialog.md)
 
@@ -6643,7 +6643,7 @@ instruction, and edition differences.
 - d2_DrawCursorAndCounters draws up to 6 held slots in rows of 3 beside the cursor, skipping it all while d2_SuppressOverlay is set.
 - Which callers own which keys (goods ids, worker ids) is not modelled here; see the dialog machines that test CountDisplayCounters, such as ui-d2-equipment-dialog.
 - ResetDisplayCounters: GOLD 0x00476c60, GOLDDE 0x00476c70, GOLDTL 0x004737c0 and GOLDDETL 0x004664c0.
-- d2_InitOverlayState:30 also clears all slots at overlay start.
+- d2_InitOverlayState:44 also clears all slots at overlay start.
 
 ### [Dependency diagram node state](machines/ui/ui-d2-dependency-node-state.md)
 
@@ -6660,13 +6660,13 @@ instruction, and edition differences.
 
 - States and transitions were read from the GOLDTL listing at 0x00474e80.
 - d2_UpdateRadioGroup also writes d2_DialogButtonAction when Enter presses the selected radio control. That path belongs to ui-radio-group-update.
-- Other writers: about 130 dialog bodies write -1 directly before their loop or after handling a click (for example d2_RunAmtChamberMenu:66), d2_ShowPokerHandsDialog:136 writes 1, and d2_ShowOfficeApplicationDialog:39 writes a saved previous value.
+- Other writers: about 130 dialog bodies write -1 directly before their loop or after handling a click (for example d2_RunAmtChamberMenu:66), d2_ShowPokerHandsDialog:144 writes 1, and d2_ShowOfficeApplicationDialog:39 writes a saved previous value.
 - GOLD (d2_ProcessMouseInput 0x004784b0) was read: it uses 0x2ec byte controls, takes the hit code from d2_HitTestGui, treats a control as clickable when +0x48 or +0x4c is nonzero and the kind at +0x18 is not 0x45 (0x0047856e to 0x00478584), then stores the code in d2_DialogButtonAction (0xf8a668) and sets io_MessageBoxClickPending (0x6310bc) to 1. A toggle (+0x48) flips +0x28, copies it to +0x2c and plays MausclickLinks_s_01; otherwise code 1 plays MausclickRechts_s_01 and other codes MausclickLinks_s_01. The 8 radio groups (stride 0x8c) are updated as in GOLDTL, and without a press the global is set to -1 (0x0047871a). The same transitions hold.
 
 ### [Diebesgilde info list](machines/ui/ui-d2-diebesgilde-info-dialog.md)
 
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
-- The 0xca objects are entries the guild holds on target buildings: each links to a target building (+0x2a) and holds a percent value (+0x37). he_RunEinbruch looks up the entry for the burgled building (GOLDTL native 0x0056a794 to 0x0056a7f7), uses value * 0.01 (at least 0.001) in its success roll and removes the entry afterwards with cm_SendRemoveLinkedObject (0x0056ad02); he_RunAngriff:96-100 uses (value + 100) / 100 and also removes it (he_RunAngriff:199). No client code that creates them was found; they come from the server.
+- The 0xca objects are entries the guild holds on target buildings: each links to a target building (+0x2a) and holds a percent value (+0x37). he_RunEinbruch looks up the entry for the burgled building (GOLDTL native 0x0056a794 to 0x0056a7f7), uses value * 0.01 (at least 0.001) in its success roll and removes the entry afterwards with cm_SendRemoveLinkedObject (0x0056ad02); he_RunAngriff:82-86 uses (value + 100) / 100 and also removes it (he_RunAngriff:185). No client code that creates them was found; they come from the server.
 - GOLD uses other control field offsets through the GUILD_ macros. Loop flags 0x677c7.
 
 ### [Diebesgilde training dialog](machines/ui/ui-d2-diebesgilde-training-dialog.md)
@@ -6738,13 +6738,13 @@ instruction, and edition differences.
 ### [Erpressung (blackmail) dialog](machines/ui/ui-d2-erpressung-dialog.md)
 
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
-- Mask 0x200 at +0x1c8 marks a person who is already being blackmailed (set on the victim by he_StartDuellChallenge, the start handler registered for action 0x45 at he_RegisterEventHandlers:52). GOLD differs by 3 bytes in size and uses ERPRESSUNG_ macros for form and message. Loop flags 0x657c7.
+- Mask 0x200 at +0x1c8 marks a person who is already being blackmailed (set on the victim by he_StartDuellChallenge, the start handler registered for action 0x45 at he_RegisterEventHandlers:84). GOLD differs by 3 bytes in size and uses ERPRESSUNG_ macros for form and message. Loop flags 0x657c7.
 
 ### [Event bar expand toggle](machines/ui/ui-d2-event-bar-toggle.md)
 
-- When selected < 0 the function returns before the event bar block (0x00528de2, d2_RefreshTownView:314), so neither the flag nor last_count changes.
+- When selected < 0 the function returns before the event bar block (0x00528de2, d2_RefreshTownView:335), so neither the flag nor last_count changes.
 - No other function reads or writes d2_EventBarExpanded or d2_EventBarLastCount.
-- d2_RefreshTownView was SIZE_MISMATCH when this was read, so the transitions were read from native GOLDTL 0x00528ddb-0x00528fb8 (count limit 3 in edi from 0x0052802f). The C at d2_RefreshTownView:314-353 has the same logic; native stores last_count only on the relayout path (0x00528f41), where the C stores it on both paths, which gives the same value because the skip path requires an unchanged count.
+- d2_RefreshTownView was SIZE_MISMATCH when this was read, so the transitions were read from native GOLDTL 0x00528ddb-0x00528fb8 (count limit 3 in edi from 0x0052802f). The C at d2_RefreshTownView:335-374 has the same logic; native stores last_count only on the relayout path (0x00528f41), where the C stores it on both paths, which gives the same value because the skip path requires an unchanged count.
 
 ### [Fest (feast at the residence) invitation](machines/ui/ui-d2-fest-invitation.md)
 
@@ -6765,7 +6765,7 @@ instruction, and edition differences.
 ### [Fire extinguish dialog](machines/ui/ui-d2-fire-extinguish-dialog.md)
 
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
-- The scan listed this file for a state write; it is the Handlung field pending_command_id (d2_RunFireExtinguishDialog:58), not dialog state.
+- The scan listed this file for a state write; it is the Handlung field pending_command_id (d2_RunFireExtinguishDialog:62), not dialog state.
 - One frame is pumped with main_RunFrameLoop(0, 0x677c7) before the loop starts (d2_RunFireExtinguishDialog:24). GoldTL and GoldDETL only.
 
 ### [Floating stat text over a character](machines/ui/ui-floating-stat-text.md)
@@ -6849,7 +6849,7 @@ instruction, and edition differences.
 
 - d2_TickFadeOverlays is the GOLD build of d2_SweepFadeOverlays. GOLD passes 1 instead of 0 as the second texture load argument.
 - With neither flag 1 nor 2 set d2_UpdateScreenFade never assigns the opacity; no such caller was looked for.
-- main_RunFrameLoop:372 calls the sweep only when the render branch was skipped and d2_InsideBuildingActive is set.
+- main_RunFrameLoop:373 calls the sweep only when the render branch was skipped and d2_InsideBuildingActive is set.
 
 ### [Game options screen](machines/ui/ui-d2-game-options.md)
 
@@ -6885,14 +6885,14 @@ instruction, and edition differences.
 ### [Geldleihe Wechsel dialog](machines/ui/ui-d2-geldleihe-wechsel-dialog.md)
 
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
-- Scroll arrows (button actions 3 and 4) move the town and store lists by 0x4c pixels; they appear only with more than four rows (d2_RunGeldleiheWechselDialog:139-181).
+- Scroll arrows (button actions 3 and 4) move the town and store lists by 0x4c pixels; they appear only with more than four rows (d2_RunGeldleiheWechselDialog:150-192).
 - GOLD 0x0059d730 was read: the dialog ends at 0x0059dd44 (tail jump to d3_EndCameraAndUiMode); the 2339 byte inventory extent also covers the next function at 0x0059dd50 (the geldleihe_info dialog). Up to 0x0059dd44 the call order matches GOLDTL 0x005a6880. The differences are the control record layout (32 byte stride, word fields) and the accept test: GOLD tests button action 0 (0x0059dcd3, global 0xf8a668), GOLDTL compares with 2 (0x005a6e18, global 0x100f1dc), as the WECHSEL_ACCEPT macro says.
 - Loop flags 0x677c7.
 
 ### [Geliebte (lover) detail dialog](machines/ui/ui-d2-geliebte-detail-dialog.md)
 
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
-- The second button is disabled while the action record's f_bc is not in the past (d2_RunGeliebteDetailDialog:47-52). d2_SetElementEnabled(id, 0) sets control field +0x4c, and d2_HitTestGui (GOLDTL 0x0046aee0, RELOC) sets d2_CurrentElementId to -1 for a control with +0x4c set, so a click on the disabled button never matches id_b.
+- The second button is disabled while the action record's f_bc is not in the past (d2_RunGeliebteDetailDialog:52-57). d2_SetElementEnabled(id, 0) sets control field +0x4c, and d2_HitTestGui (GOLDTL 0x0046aee0, RELOC) sets d2_CurrentElementId to -1 for a control with +0x4c set, so a click on the disabled button never matches id_b.
 - gm_ModifyHealth(-2) sends cmdt_MODIFY_HEALTH; cm_ExModifyHealth (GOLDTL 0x004cd620, RELOC) adds the delta to entity field +0x194 clamped to 0..50, the field d2_CheckActionBlocker(player, 2) tests. cm_RequestCopyEntityData(target, lover, -33, 1) sends command 0x1b; the server handler cm_ExCopyEntityData (SERVER 0x1000ec00, EXACT), mode 1, adds -33 to g_relationship_matrix_primary[target slot * 0x300 + lover slot] clamped to -127..127, then adds that result to the same entry of g_relationship_matrix_secondary, clamped the same way.
 - Loop flags 0x677c7.
 
@@ -7007,9 +7007,9 @@ instruction, and edition differences.
 
 - Addresses: GOLD 0x00585030, GOLDDE 0x00584d70, GOLDTL 0x0058d5f0 and GOLDDETL 0x005732b0.
 - Prototype category 0x1f offers goods 0x293, 0x294, 0x295, every other category 0x225, 0x226, 0x227 (d2_RunRohstoffsuchenDialog:22-39).
-- The right button is only read in frames without a button action (else-if at d2_RunRohstoffsuchenDialog:195).
-- When cm_SendCopyEntityData returns -1 the wait is skipped (d2_RunRohstoffsuchenDialog:178).
-- The unused worker ids of the packet are filled with a step of 2 (d2_RunRohstoffsuchenDialog:173: for i = j; i < 4; i += 2), so with one or three workers one unused entry keeps the value 0 from the memset instead of -1.
+- The right button is only read in frames without a button action (else-if at d2_RunRohstoffsuchenDialog:194).
+- When cm_SendCopyEntityData returns -1 the wait is skipped (d2_RunRohstoffsuchenDialog:177).
+- The unused worker ids of the packet are filled with a step of 2 (d2_RunRohstoffsuchenDialog:172: for i = j; i < 4; i += 2), so with one or three workers one unused entry keeps the value 0 from the memset instead of -1.
 
 ### [Handel suchen (search for trade) dialog](machines/ui/ui-d2-handel-suchen-dialog.md)
 
@@ -7023,7 +7023,7 @@ instruction, and edition differences.
 
 - Reversed from the native GOLDTL code; src references are native addresses. The C body in the repository mirrors the native control flow and was used as a reading aid.
 - GOLDDETL (0x0059d110) has the same size, 11948 bytes. GOLD carries the same panel as d2_RunTradeInventoryPanel (0x005af320, 11961 bytes); neither was compared instruction by instruction.
-- The per frame cart list rebuild (0x005bb30b to 0x005bbdd5) was compared with d2_RunTradeInventoryPanel:464-837 statement by statement: release loop, fill loop, action rebinding, per slot refresh (escort cycle, route editor, selection frame, item removal, item value and text update, new item fields) agree. The button logic (0x005bbeb7 to 0x005bc052) was checked against the native code: it counts selected carts and notes whether one has byte +0x12 below 100; with a selection it writes 0 to control fields +0x4c and +0x60 of the destination and sell buttons, and in cart mode to the repair button if a damaged cart is selected, else 1. Without a selection it writes 1 to destination, and in cart mode to sell and repair. Native writes through row -1 when the repair button id is -1 (0x005bbfb8), as the C mirror does. d2_ShowNewCartDialog returns to 0x005bd574.
+- The per frame cart list rebuild (0x005bb30b to 0x005bbdd5) was compared with d2_RunTradeInventoryPanel:464-840 statement by statement: release loop, fill loop, action rebinding, per slot refresh (escort cycle, route editor, selection frame, item removal, item value and text update, new item fields) agree. The button logic (0x005bbeb7 to 0x005bc052) was checked against the native code: it counts selected carts and notes whether one has byte +0x12 below 100; with a selection it writes 0 to control fields +0x4c and +0x60 of the destination and sell buttons, and in cart mode to the repair button if a damaged cart is selected, else 1. Without a selection it writes 1 to destination, and in cart mode to sell and repair. Native writes through row -1 when the repair button id is -1 (0x005bbfb8), as the C mirror does. d2_ShowNewCartDialog returns to 0x005bd574.
 - The destination button is the only button of the row outside cart management mode. For a foreign building the repair, new cart and sell buttons are hidden again every frame (0x005bd632).
 - Two dispatch loops exist for the destination (0x005bd0a1 and 0x005bd177), chosen by gm_CheckEntityType of the target and of the current building; their bodies are the same in the C mirror.
 
@@ -7058,7 +7058,7 @@ instruction, and edition differences.
 - The table name d2_KanoneHitTable and the function name disagree on what is listed (hits or deals). Wording follows the table name and the text selection by a float threshold of 25.0, which fits damage. Treat the game meaning as likely, not proven.
 - Wording: entry kind 1 with value above 25.0 uses 0x4073, kind 1 otherwise 0x4072, other kinds 0x4071.
 - d2_DealSummaryDirty is set while a pending row is processed and cleared before every return.
-- Other writers of the row state: d2_OnKanoneSlotUpdate copies a received record into row record->index (d2_OnKanoneSlotUpdate:9), which makes the row pending when its state field equals that index; d2_RunKanoneUI sets all three rows to -1 when the screen opens and again after every shot (d2_RunKanoneUI:196-198,227-229), so results not yet shown are dropped when the player fires again.
+- Other writers of the row state: d2_OnKanoneSlotUpdate copies a received record into row record->index (d2_OnKanoneSlotUpdate:9), which makes the row pending when its state field equals that index; d2_RunKanoneUI sets all three rows to -1 when the screen opens and again after every shot (d2_RunKanoneUI:208-210,239-241), so results not yet shown are dropped when the player fires again.
 
 ### [Holzfaeller interior HUD](machines/ui/ui-d2-holzfaeller-interior-hud.md)
 
@@ -7073,15 +7073,15 @@ instruction, and edition differences.
 
 ### [HUD city coat of arms button](machines/ui/ui-d2-hud-city-arms-button.md)
 
-- The click is handled in main_RunFrameLoop (main_RunFrameLoop:464), see app-hud-button-dispatch.
+- The click is handled in main_RunFrameLoop (main_RunFrameLoop:465), see app-hud-button-dispatch.
 - d2_UpdateHudVisibility enables or hides the existing button without changing its id.
-- d2_RefreshTownView was SIZE_MISMATCH when this was read, so the refresh transitions cite native GOLDTL code: rebuild destroy at 0x0052806c (refreshFlags mask 1 tested at 0x00528034), building test at 0x00528a66, create at 0x00528a80-0x00528b6e, help text from 0x00528b74, destroy at 0x00528c3f. The C (d2_RefreshTownView:43,234-270) has the same logic.
+- d2_RefreshTownView was SIZE_MISMATCH when this was read, so the refresh transitions cite native GOLDTL code: rebuild destroy at 0x0052806c (refreshFlags mask 1 tested at 0x00528034), building test at 0x00528a66, create at 0x00528a80-0x00528b6e, help text from 0x00528b74, destroy at 0x00528c3f. The C (d2_RefreshTownView:43,247-283) has the same logic.
 
 ### [HUD click rectangle slots](machines/ui/ui-d2-hud-rect-slots.md)
 
 - Slot 0 is never handed out: the first allocation returns 1.
-- d2_ProcessMouseInput:107 hit-tests only slots 0..31, so slots 32..0x40 accepted by the allocator are never reported as hovered or pressed.
-- The allocator writes the new count into sv_ActiveSceneDialogId (d2_AllocHudRectSlot:8). What that global means here is not established.
+- d2_ProcessMouseInput:116 hit-tests only slots 0..31, so slots 32..0x40 accepted by the allocator are never reported as hovered or pressed.
+- The allocator writes the new count into sv_ActiveSceneDialogId (d2_AllocHudRectSlot:12). What that global means here is not established.
 
 ### [HUD visibility switch](machines/ui/ui-d2-hud-visible-flag.md)
 
@@ -7138,7 +7138,7 @@ instruction, and edition differences.
 - Status RELOC in GOLD, GoldTL and GoldDETL. The GOLD body is 25 bytes longer (2501 against 2476); the references follow the GoldTL body and the GOLD difference was not examined.
 - Per frame details are separate machines by another author: ui-d2-kanone-camera-drag, ui-d2-kanone-shift-ramp and ui-d2-kanone-dialog-controls.
 - The three buttons select barrel models, not ammunition. d2_RunKanoneUI creates the scene objects +0x98 KANONE_UNTERBAU, +0x8c KANONE_ROHR, +0x90 KANONE_DOPPEL_ROHR, +0x94 KANONE_DREIFACH_ROHR and +0x9c AO_KANONE_WIMPEL (name strings at GOLDTL 0x6a946c, 0x6a945c, 0x6a9444, 0x6a942c, 0x6a9418). d2_SwitchKanoneMode (GOLDTL 0x00588710, read natively) returns when the index equals +0xa0 or exceeds +0xdc (0x00588723, 0x0058872f), runs a pull-back animation, hides the three barrel objects and shows +0x8c + index * 4 (0x005888bf..0x005888ea), stores the index in +0xa0 (0x005888f3) and runs the return animation.
-- d2_ActiveCannonUiState remembers aim rotation and barrel choice per cannon id and is reset when another cannon is opened (d2_RunKanoneUI:128-136). The selected barrel is clamped to the control maximum f_dc (d2_RunKanoneUI:185).
+- d2_ActiveCannonUiState remembers aim rotation and barrel choice per cannon id and is reset when another cannon is opened (d2_RunKanoneUI:128-136). The selected barrel is clamped to the control maximum f_dc (d2_RunKanoneUI:197).
 - Main loop flags 0x2656c7. The loop can also end through any other close request; that path is not modelled as an extra event.
 
 ### [Kanone (cannon) fire trigger](machines/ui/ui-d2-kanone-fire-input.md)
@@ -7146,14 +7146,14 @@ instruction, and edition differences.
 - d2_CheckKanoneFireInput is RELOC in GOLD (0x0057f8e0), GOLDDETL (0x0056dc50) and GOLDTL.
 - d3_UpdateCannonAimCamera (GOLDTL 0x00587a50) resets field +0x7c: flag test at 0x00587d87, compare of +0x78 plus 0x54 with +0x6c at 0x00587da4, flag and shot time cleared at 0x00587db4 and 0x00587db7. In the whole GOLDTL listing the only other accesses to +0x78 and +0x7c are reads of +0x7c at 0x00587b2c, 0x00587d81 and 0x00587d91; the remaining code places the aim camera and does not touch the shot state.
 - d2_KanoneFireKeyPending (GOLDTL 0x14cf732) is entry 0x32 of the key down array at 0x14cf700, which io_PollKeyboardInput (GOLDTL 0x004124b0, RELOC) indexes with the DirectInput scan code: set to 1 on key down (0x00412508), 0 on key up (0x00412518). Scan code 0x32 is DIK_M, the M key position. GOLDDETL uses 0x1474632 = 0x1474600 + 0x32. The only other references are in d2_CheckKanoneFireInput (0x00587fc9, 0x00587fde, 0x00587fe6), which clears it when it fires, so a held key fires once per press.
-- The cannon clock +0x6c is gm_GameTicks, copied at the start of each frame (d2_RunKanoneUI:201, RELOC); gm_GameTicks advances once per 14 ms timer callback, so the 0x54 tick lock lasts about 1.2 s.
+- The cannon clock +0x6c is gm_GameTicks, copied at the start of each frame (d2_RunKanoneUI:213, RELOC); gm_GameTicks advances once per 14 ms timer callback, so the 0x54 tick lock lasts about 1.2 s.
 
 ### [Kanone camera mouse drag latch](machines/ui/ui-d2-kanone-camera-drag.md)
 
 - The latch logic was read from the GOLDTL bytes at 0x0058765b to 0x0058772c and agrees with the C.
 - A latch value other than 0 or 1 falls through to key and edge steering (0x005876d6). No such value is written here.
 - After every unlocked frame the pitch is clamped to -pi/12 .. pi/4 (floats at 0x665f18 and 0x665f14, values read from the binary) and the pitch speed is zeroed when the clamp applied. Yaw is wrapped with fmod 2 pi.
-- Field +0x7c is the shot flag: d2_CheckKanoneFireInput (RELOC in all editions) sets it to 1 and stamps +0x78 with the frame tick +0x6c when a shot is released, and d3_UpdateCannonAimCamera clears both at 0x00587db4 and 0x00587db7 once +0x78 + 0x54 <= +0x6c. +0x6c is gm_GameTicks copied each frame (d2_RunKanoneUI:201), so steering and the view ramp stay frozen for 0x54 game ticks (14 ms each, about 1.2 s) after each shot.
+- Field +0x7c is the shot flag: d2_CheckKanoneFireInput (RELOC in all editions) sets it to 1 and stamps +0x78 with the frame tick +0x6c when a shot is released, and d3_UpdateCannonAimCamera clears both at 0x00587db4 and 0x00587db7 once +0x78 + 0x54 <= +0x6c. +0x6c is gm_GameTicks copied each frame (d2_RunKanoneUI:213), so steering and the view ramp stay frozen for 0x54 game ticks (14 ms each, about 1.2 s) after each shot.
 
 ### [Kanone dialog control gates](machines/ui/ui-d2-kanone-dialog-controls.md)
 
@@ -7161,7 +7161,7 @@ instruction, and edition differences.
 - The level slider (element f_b0) is clamped to f_e0 from gm_GetArtilleryLimits (d2_UpdateKanoneDialog:17-21).
 - The refresh also fills three gauges (weather strength, d2_CalcKanoneProgress, the mode's charge value at a2+8+4*mode, also tested against the shot cost for the fire button) and saves the slider level, percent, barrel mode and the three fields +0x10, +0x14, +0x18 to the globals g_9a9214, g_9a9218, g_9a921c, g_9a9208, g_9a920c, g_9a9210 (d2_UpdateKanoneDialog:87-92).
 - The barrel switch itself (f_a0 writes) is in d2_SwitchKanoneMode and d2_RunKanoneUI and is not modelled here.
-- The radio buttons choose the cannon model, not ammunition: d2_SwitchKanoneMode (d2_SwitchKanoneMode:45-48, native 0x005888ce and 0x005888ea) hides the three scene objects at state+0x8c, +0x90 and +0x94, named KANONE_ROHR_Aa, KANONE_DOPPEL_ROHR_Aa and KANONE_DREIFACH_ROHR_Aa (created at d2_RunKanoneUI:152-156 from GOLDTL strings 0x006a945c, 0x006a9444, 0x006a942c), and shows the selected one, sliding the cannon out and back in around the swap.
+- The radio buttons choose the cannon model, not ammunition: d2_SwitchKanoneMode (d2_SwitchKanoneMode:45-48, native 0x005888ce and 0x005888ea) hides the three scene objects at state+0x8c, +0x90 and +0x94, named KANONE_ROHR_Aa, KANONE_DOPPEL_ROHR_Aa and KANONE_DREIFACH_ROHR_Aa (created at d2_RunKanoneUI:151-168 from GOLDTL strings 0x006a945c, 0x006a9444, 0x006a942c), and shows the selected one, sliding the cannon out and back in around the swap.
 
 ### [Kanone view pull-back key ramp](machines/ui/ui-d2-kanone-shift-ramp.md)
 
@@ -7342,12 +7342,12 @@ instruction, and edition differences.
 ### [Mission choice dialog (GOLD)](machines/ui/ui-d2-choose-mission-dialog-gold.md)
 
 - GOLD only (0x004b4040, RELOC). The add-on editions use d2_RunChooseMissionDialog (machine ui-d2-choose-mission-dialog).
-- The back entry is text 0x7e "%in[Back]", read from the game's text data, so its action comes from the text markup and not from the form: the form Menu\CHOOSEHISTORY in the game's form data holds only a background picture and a font. The markup letter n sets flag 0x10 on the inline text button (d2_RenderMarkupText:304-306), and in GOLD d2_UpdateRadioGroup turns that flag into action 1 for such a button (d2_UpdateRadioGroup:2), while the a entries of 0x1ac5/0x1ac6 give action 0. So the back entry cancels, as the machine models. This rests on the C bodies of both functions; it agrees with the combat start dialog, where the %ia answer is action 0 in GOLD and 2 in the add-on editions and %in is action 1.
+- The back entry is text 0x7e "%in[Back]", read from the game's text data, so its action comes from the text markup and not from the form: the form Menu\CHOOSEHISTORY in the game's form data holds only a background picture and a font. The markup letter n sets flag 0x10 on the inline text button (d2_RenderMarkupText:318-320), and in GOLD d2_UpdateRadioGroup turns that flag into action 1 for such a button (d2_UpdateRadioGroup:2), while the a entries of 0x1ac5/0x1ac6 give action 0. So the back entry cancels, as the machine models. This rests on the C bodies of both functions; it agrees with the combat start dialog, where the %ia answer is action 0 in GOLD and 2 in the add-on editions and %in is action 1.
 - If button action 0 arrives on a control that matches none of the seven ids, the else branch at d2_RunChooseMissionDialogGold:56 still calls d2_ChooseMission with the previous gm_SelectedMissionIndex.
 
 ### [Mission end dialog](machines/ui/ui-d2-mission-dialog.md)
 
-- When no job is found the code still calls d2_RunMissionBriefingDialog with a null spec.
+- When no job is found the code still calls d2_ShowMissionSuccessCongrats with a null spec.
 - b_ok starts at -1 and is only assigned when level is 0 to 3, so the next mission button cannot match otherwise.
 - Addresses: GOLD 0x004b5c20, GOLDDE 0x004b5c20, GOLDTL 0x004b5df0 and GOLDDETL 0x004a4080, 711 bytes each.
 - The exit condition of main_RunFrameLoop is modeled as d2_DialogCloseRequested being set. The loop can also end for reasons inside main_RunFrameLoop that this file does not show.
@@ -7363,12 +7363,12 @@ instruction, and edition differences.
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
 - Only GoldTL has this function (0x0053e020).
 - The unsigned byte 0xff stored for the default item reads back as -1 through the signed gm_SelectedMissionIndex (d2_RunChooseHistoryMenu:73).
-- Quirk kept from the code: when d2_RunParentProfessionSelection fails, accepted_selection stays nonzero and the menu still closes as accepted (d2_RunChooseHistoryMenu:96-125).
+- Quirk kept from the code: when d2_RunParentProfessionSelection fails, accepted_selection stays nonzero and the menu still closes as accepted (d2_RunChooseHistoryMenu:96-126).
 - Loop flags 0xc6.
 
 ### [Mission turn end dialog routing](machines/ui/ui-d2-mission-turn-end-dialogs.md)
 
-- The frame loop condition is main_RunFrameLoop:508: gm_ActiveMissionEntityId != -1, gm_InWorldHud set and main_HudOverlayTriggered clear; it passes 0x65fff as flags.
+- The frame loop condition is main_RunFrameLoop:509: gm_ActiveMissionEntityId != -1, gm_InWorldHud set and main_HudOverlayTriggered clear; it passes 0x65fff as flags.
 - d2_WaitHistoryMissionDialog clears masks 1 and 8 of the flags and sets 0x100 for the briefing and follow up dialogs (d2_WaitHistoryMissionDialog:15), and adds 0x80 for its own frame loop (d2_WaitHistoryMissionDialog:30).
 - For mission index 5 d2_DispatchMissionBriefing calls d2_WaitHistoryMissionDialog in every client (GOLD 0x004b5f10, GOLDDE 0x004b5f10, GOLDTL 0x004b60e0 and GOLDDETL 0x004a4370).
 
@@ -7378,7 +7378,7 @@ instruction, and edition differences.
 - d2_ProcessMouseInput was SIZE_MISMATCH when read. Its write of d2_DialogButtonAction in GOLDTL 0x00474f2a..0x004750fc matches the C body.
 - d2_ChoosePlayerCount stands in for the dialog side of the protocol. Every d2_Run* dialog repeats d2_ChoosePlayerCount:9-38 with its own form and buttons.
 - Button action codes used by the dialogs: 1 is cancel in all editions, the accept code is 2 in GOLDTL and GOLDDETL and 0 in GOLD (see the *_ACCEPT macros in the dialog files).
-- A call with handler 0 never touches the stack and always returns 1 (main_RunFrameLoop:101). Fade loops and command waits use it.
+- A call with handler 0 never touches the stack and always returns 1 (main_RunFrameLoop:97). Fade loops and command waits use it.
 - The frame mask (flags) selects what a frame does: 1 game actions, 4 mouse, 0x40 3D scene, 0x80 2D render and present, 0x100 building camera, 0x2000 hotkeys and pause menu, 0x10000 no cutscenes and no round end. Common masks are 0x677c7 (dialog over the world) and 0x24087 (menu).
 
 ### [Modal message box](machines/ui/ui-d2-message-box.md)
@@ -7575,7 +7575,7 @@ instruction, and edition differences.
 ### [Paintbox plot brush](machines/ui/ui-d2-plot-brush.md)
 
 - References are for the GOLDTL body.
-- Other code sets d2_PlotRadius; this function only reads it. d2_DrawCityHistoryCharts sets its low byte to 1 or 0 while drawing the city history charts and restores it afterwards (d2_DrawCityHistoryCharts:18-103).
+- Other code sets d2_PlotRadius; this function only reads it. d2_DrawCityHistoryCharts sets its low byte to 1 or 0 while drawing the city history charts and restores it afterwards (d2_DrawCityHistoryCharts:18-105).
 - The result of d2_LockSurface is not checked; the pixels are written even when the lock fails.
 
 ### [Pamphlet (smear campaign) order dialog, action 0x35](machines/ui/ui-d2-action-0x35-dialog.md)
@@ -7588,12 +7588,12 @@ instruction, and edition differences.
 - Mode values per figure: Nacht und Nebel 2, Handwerkskunst 1, Kampf 3, Verhandeln 0, Rhetorik 4. There is no female Kampf figure.
 - The slot index is found by scanning slots 4 and 5 for -1 whenever the redraw flag is set (0x0053c8b0). A female figure is checked only while i is 5, a male figure whenever i is even, so with both slots filled (i = 6) a click on a free male figure replaces the father's profession (0x0053ca36-0x0053ca87). The mother's pick cannot be changed.
 - In chain-retry no slot is free, so every frame runs the dialog chain again until it succeeds or the talent dialog is cancelled.
-- Exit condition, from main_RunFrameLoop (GOLDTL 0x005373e0, RELOC; main_RunFrameLoop:66-98): when d2_DialogCloseRequested is nonzero and the handler passed in is the one on top of the handler stack, the call decrements d2_DialogCloseRequested, pops the handler and returns 0. So the call after the close request ends the loop. A death cutscene of the local player can also set d2_DialogCloseRequested to the number of nested loops (main_RunFrameLoop:38), which closes this dialog without a button.
+- Exit condition, from main_RunFrameLoop (GOLDTL 0x005373e0, RELOC; main_RunFrameLoop:62-94): when d2_DialogCloseRequested is nonzero and the handler passed in is the one on top of the handler stack, the call decrements d2_DialogCloseRequested, pops the handler and returns 0. So the call after the close request ends the loop. A death cutscene of the local player can also set d2_DialogCloseRequested to the number of nested loops (main_RunFrameLoop:34), which closes this dialog without a button.
 - This function never uses the four grandparent dummy names in the local table (slots 0 to 3).
 
 ### [Pause options menu](machines/ui/ui-d2-pause-options-menu.md)
 
-- main_ExitToFrameHandler (GOLDTL 0x005356b0, RELOC) returns to this function: it only sets d2_DialogCloseRequested to the number of frame loops above main_RunGameLoop on the handler stack. The next main_RunFrameLoop call of this menu then returns 0, so the cleanup (d2_RunPauseOptionsMenu:125-136) always runs, here with main_ExitGameLoopFlag set; the final test then skips d2_ResumeTutorialUpdates.
+- main_ExitToFrameHandler (GOLDTL 0x005356b0, RELOC) returns to this function: it only sets d2_DialogCloseRequested to the number of frame loops above main_RunGameLoop on the handler stack. The next main_RunFrameLoop call of this menu then returns 0, so the cleanup (d2_RunPauseOptionsMenu:129-144) always runs, here with main_ExitGameLoopFlag set; the final test then skips d2_ResumeTutorialUpdates.
 - GOLDTL and GOLDDETL share one body. The file holds a second body for GOLD and GOLDDE with the same control flow, buttons, flag tests and exits. Addresses: GOLD 0x005d78c0, GOLDDE 0x005d7770, GOLDTL 0x005e43f0 and GOLDDETL 0x005c5800.
 - Button index 6 is not used: the buttons are created with indexes 0 to 5 and 7.
 - Bit 0x10 of gm_ClientModeFlags marks the hosting side. Only d2_StartLocalSessionSetup, which sets the host name to 127.0.0.1 and publishes the local session, and ls_LoadNetworkSaveHeader (0x50), when a network save is loaded for hosting, set it. With bit 4 (network game) set, the save button stays enabled only for the host.
@@ -7606,7 +7606,7 @@ instruction, and edition differences.
 ### [Per frame mouse click dispatch](machines/ui/ui-d2-mouse-click-dispatch.md)
 
 - Matches the C body; read from GOLDTL native code to the end at 0x00475214. Transitions without a known instruction address cite the C line.
-- After the click handling the function also scans 32 hot rectangles for hover and press (d2_ProcessMouseInput:105-117) and moves the scrollbar thumb of a window with flag 0x20 while the left button is held (d2_ProcessMouseInput:118-131). Both were read natively: rectangle loop up to 0x100f504 with the click test of 0x14ce8d8 (0x00475133..0x00475170), held button 0x14ce8d0 and window flag 0x20 at 0x00475188..0x004751a2, thumb position and line stores at 0x004751d0..0x004751f9, d2_WindowScrollChangedNoop at 0x00475207 when the position changed. They match the C body.
+- After the click handling the function also scans 32 hot rectangles for hover and press (d2_ProcessMouseInput:114-126) and moves the scrollbar thumb of a window with flag 0x20 while the left button is held (d2_ProcessMouseInput:127-141). Both were read natively: rectangle loop up to 0x100f504 with the click test of 0x14ce8d8 (0x00475133..0x00475170), held button 0x14ce8d0 and window flag 0x20 at 0x00475188..0x004751a2, thumb position and line stores at 0x004751d0..0x004751f9, d2_WindowScrollChangedNoop at 0x00475207 when the position changed. They match the C body.
 - The control offsets given are the GOLDTL ones (+0x58, +0x5c, +0x38, +0x3c). GOLD uses +0x48, +0x4c, +0x28.
 
 ### [Person marker on the city map](machines/ui/ui-d2-city-map-person-marker.md)
@@ -7698,7 +7698,7 @@ instruction, and edition differences.
 
 - The row and scroll buttons are tested in every tab while their form exists, but modeled only in the tab where it is visible.
 - When the masters list form is -1 but the saved tab is 2, tab 2 is still preselected and no sub form is visible (d2_SetFormVisibility is called with -1). The masters button is disabled at d2_OpenPlayerStats:45.
-- While the money form exists d2_PopulateInventoryGrid:84-93 refills it every frame, whatever tab is shown. Closing also destroys the three sub forms (d2_OpenPlayerStats:138-146).
+- While the money form exists d2_PopulateInventoryGrid:84-93 refills it every frame, whatever tab is shown. Closing also destroys the three sub forms (d2_OpenPlayerStats:136-144).
 - The file header comment describes a scripted scene driver. The code is the statistics panel described here.
 
 ### [Poker dialog form slot](machines/ui/ui-d2-poker-dialog-open.md)
@@ -7762,14 +7762,14 @@ instruction, and edition differences.
 
 - d2_UpdateProduktionSlotGrid never frees a slot. A slot whose type left the storage keeps its id and its last x30 and x34 until d2_SyncWareProduktionSlotGrid or the reset clears it.
 - A new type is dropped silently when all 16 slots are claimed (d2_UpdateProduktionSlotGrid:32).
-- The function also fills the four lane kinds g_778d4c[i].kind, a pure lookup in a constant 17 by 4 table indexed by the byte ep+0x1c (d2_UpdateProduktionSlotGrid:13).
+- The function also fills the four lane kinds d2_WareInputLaneKinds[i].kind, a pure lookup in a constant 17 by 4 table indexed by the byte ep+0x1c (d2_UpdateProduktionSlotGrid:13).
 - Only GOLDTL has a row for d2_UpdateProduktionSlotGrid (RELOC). d2_BuildProduktionSlotGrid claims slots in the same way and was not modelled.
 
 ### [Produktion stock row status icon](machines/ui/ui-d2-produktion-stock-row-icon.md)
 
 - GOLDTL native code agrees with the C body: the two action searches at 0x005957a6 to 0x00595810, the amount test at 0x005958e2, the opening hours test at 0x005958f4 to 0x00595933 (open hour <= hour < close hour), icon 0x4fc at 0x00595945, 0x50b at 0x00595954, 0x50c at 0x0059595f, the compare of the existing icon's resource id and its removal at 0x0059597d to 0x0059598c, the add at 0x005959ac, the progress writes at 0x005959c8 to 0x00595a2b and the no icon path at 0x00595812 to 0x00595856. Row layout, slot icons and texts of the function belong to other machines.
-- An action of another kind than 3 or 4 would add an icon with resource id 0 (d2_RenderProduktionStockRows:140). The two searches only return types 4 and 3, so this is not modeled.
-- Progress: type 4 uses 1 - f_b4 / f_b8, type 3 uses 1 - f_b0 / f_b4 (d2_RenderProduktionStockRows:163-169).
+- An action of another kind than 3 or 4 would add an icon with resource id 0 (d2_RenderProduktionStockRows:156). The two searches only return types 4 and 3, so this is not modeled.
+- Progress: type 4 uses 1 - f_b4 / f_b8, type 3 uses 1 - f_b0 / f_b4 (d2_RenderProduktionStockRows:179-185).
 - The slot states of the same list are documented by another machine (ui-d2-produktion-stock-slot).
 
 ### [Profession select dialog](machines/ui/ui-d2-profession-select-dialog.md)
@@ -7921,7 +7921,7 @@ instruction, and edition differences.
 
 ### [Savegame slot list fill](machines/ui/ui-d2-save-slot-list.md)
 
-- Preview pictures are only drawn when ls_FileVersion is 0x10028 or newer (d2_PopulateSaveSlotList:45).
+- Preview pictures are only drawn when ls_FileVersion is 0x10028 or newer (d2_PopulateSaveSlotList:48).
 - GOLD (0x005d3c00) has the same control flow and constants; only the window and control table layouts differ.
 - The savegame dialog that uses this list is documented by another machine (ui-d2-save-game-dialog).
 
@@ -8032,7 +8032,7 @@ instruction, and edition differences.
 - flag10 stands for one value per branch. Natively the top button path computes the flags for the visited building, the interior building (or its Objekt record when sv_SelectedBuilding is set) or the selected building, and recomputes them for the selected building before the category test at 0x0052f97d.
 - With no visited, interior or selected building the top button does nothing (0x0052f8d5).
 - The inventory handler stores gm_GetEntityUiFlags of the selected building in d2_SelectedEntityUiFlags (0x7746d8) before opening the panel.
-- The query options are 6 (search child containers too) and 0 with an object type id (spiel.c). 0x2a and 0x116 are the two kinds of goods store object in a building: gm_CollectBuildingStock (0x0050cce0, RELOC) reads the stock from the 0x2a object, else from the 0x116 object, and for 0x116 lists every good. he_RunRaubzug:254,336 show the text "Leider besitzt Ihr keinen Lagerraum" (no storage room) when the raider's home has no 0x116 object. So the inventory button is enabled only for a building with a goods store.
+- The query options are 6 (search child containers too) and 0 with an object type id (spiel.c). 0x2a and 0x116 are the two kinds of goods store object in a building: gm_CollectBuildingStock (0x0050cce0, RELOC) reads the stock from the 0x2a object, else from the 0x116 object, and for 0x116 lists every good. he_RunRaubzug:252,334 show the text "Leider besitzt Ihr keinen Lagerraum" (no storage room) when the raider's home has no 0x116 object. So the inventory button is enabled only for a building with a goods store.
 - After any handler the function continues with d2_UpdateSelectionPanel and the snapshot compare of ui-d2-selection-info-panel.
 
 ### [Selection info panel content refresh](machines/ui/ui-d2-selection-panel-refresh.md)
@@ -8074,7 +8074,7 @@ instruction, and edition differences.
 
 - RELOC in GOLDTL and GOLDDETL (694 bytes). The GOLD binary (0x00477b90, 807 bytes) has the tests, clamps and arrow steps of the GOLD branch of the C body: the capture global 0x5febcc (0x00477ba0 to 0x00477bb9, set at 0x00477cb9), the drag tests for flags 2 and 1, the clamp to min, limit (flag 0x10) and max, and the reversed arrow direction for horizontal sliders (0x00477e46 to 0x00477e6d). The vertical drag position (0x00477d62) does not subtract the bar height.
 - A drag and an arrow step can both run in the same call. The model takes the drag first.
-- The arrow step clamps with the flags word and the limit that only the drag block loads (d2_HandleSliderInput:53,57; native stack slots esp+8 and esp+0x20 read at 0x004742b4 and 0x004742bb). In a call where the button counts as pressed or double clicked but not held, the flag 0x10 limit test reads whatever those stack slots hold. Whether io_LeftButtonPressed can be set without io_LeftButtonHeld was not checked.
+- The arrow step clamps with the flags word and the limit that only the drag block loads (d2_HandleSliderInput:65,69; native stack slots esp+8 and esp+0x20 read at 0x004742b4 and 0x004742bb). In a call where the button counts as pressed or double clicked but not held, the flag 0x10 limit test reads whatever those stack slots hold. Whether io_LeftButtonPressed can be set without io_LeftButtonHeld was not checked.
 - Per the GOLD branch of the C body, GOLD keeps the dragged slider captured in a global at 0x5febcc while the button is held and reverses the arrow direction for horizontal sliders. The add-on editions have no capture.
 - When the slider's window is itself being dragged (owner +0x198), the stored capture coordinates replace the live mouse position.
 
@@ -8084,8 +8084,8 @@ instruction, and edition differences.
 
 ### [Soeldner (mercenary) amount prompt](machines/ui/ui-d2-soeldner-amount-prompt.md)
 
-- A right click after an accept in the same frame keeps the accepted value: d2_PromptSoeldnerAmountDialog:35 only sets the close flag.
-- GOLD is at 0x005aa0d0 and compares the button action with 0 instead of 2 (d2_PromptSoeldnerAmountDialog:24).
+- A right click after an accept in the same frame keeps the accepted value: d2_PromptSoeldnerAmountDialog:39 only sets the close flag.
+- GOLD is at 0x005aa0d0 and compares the button action with 0 instead of 2 (d2_PromptSoeldnerAmountDialog:28).
 
 ### [Soeldnerbuch dialog](machines/ui/ui-d2-soeldnerbuch-dialog.md)
 
@@ -8161,7 +8161,7 @@ instruction, and edition differences.
 
 - Read from the GOLDTL listing and decompile of 0x005d0660 to 0x005d1785; the C body was used for names only.
 - The person shown never changes inside this function. A click on a relative opens d2_ShowSpielerInfoDialog for that relative; it does not move the tree.
-- In mode 0xa (bit 8) the dialog ends only through d2_DialogCloseRequested. main_RunFrameLoop (RELOC, main_RunFrameLoop:91) treats it as a count of nested dialog loops to end: each loop call with a nonzero value decrements it and returns 0. d2_ShowSpielerInfoDialog (0x005d1790, RELOC) sets 1 on a right click, which ends only the sheet, and 2 after the player confirms text 0x1f51 and cm_SendChangePlayerIdentity is sent (d2_ShowSpielerInfoDialog:334-341), which ends the sheet and then the tree.
+- In mode 0xa (bit 8) the dialog ends only through d2_DialogCloseRequested. main_RunFrameLoop (RELOC, main_RunFrameLoop:87) treats it as a count of nested dialog loops to end: each loop call with a nonzero value decrements it and returns 0. d2_ShowSpielerInfoDialog (0x005d1790, RELOC) sets 1 on a right click, which ends only the sheet, and 2 after the player confirms text 0x1f51 and cm_SendChangePlayerIdentity is sent (d2_ShowSpielerInfoDialog:334-341), which ends the sheet and then the tree.
 - Callers: main_RunFrameLoop passes mode 0x11 and frame mask 0x657c7 for the HUD button, cut_PlayDeathCutscene passes mode 0xa.
 - The tree layout code 0x005d0730 to 0x005d15f1 was read from the decompile only. Its coordinates are not modeled. Which relatives the lists hold (parents, siblings, children) is inferred from the row layout and is not named in the code.
 - The partner at +0x5c is drawn only when neither record has bit 0x40000 in the flags at +0x1c8. Bottom row records need byte +2 at most 9 (compare at 0x005d08a1).
@@ -8296,7 +8296,7 @@ instruction, and edition differences.
 
 - Read from GOLDTL native code. The command switch uses the byte table at 0x0046dd04 and the jump table at 0x0046dcb0 with base character 0x25; all case targets were decoded from them. The handlers of A, N, Y, M, %, the default and the command test agree with the C body; the $i variants are described only as far as marked.
 - Handler addresses: A 0x0046c785, N 0x0046c80f, Y 0x0046c88d, i 0x0046c8e5, C 0x0046cd56, m 0x0046cd99, l 0x0046cf4c, M 0x0046cff3, t 0x0046d066, T 0x0046d17b, > 0x0046d240, < 0x0046d2a2, [ 0x0046d308, ] 0x0046d379, Z 0x0046d3a8, R 0x0046d3bb, B 0x0046d3fa, L 0x0046d40d, F 0x0046d429, % 0x0046d50a, default 0x0046d516.
-- The plain text path was read natively and matches d2_RenderMarkupText:549-642: command test at 0x0046c700 ('%' or '$' starts a command; an optional digit after it becomes the numeric argument, 0x0046c736..0x0046c760), end of string at 0x0046c6d8 and 0x0046d546, plain text from 0x0046d53e: runs of spaces are skipped (0x0046d54c..0x0046d55c), the word ends at the next space, at a single '%' unless the $% flag [ebp-0x60] is set (0x0046d587..0x0046d5a0), or at the next '$' (0x0046d5a2..0x0046d5bc); it is measured with d2_MeasureTextWidth (0x0046d613). When it overflows the line, a window with flag 0x2000 is resized with d2_ResizeWindow (0x0046d632..0x0046d676), otherwise the word is split after a '~' or '-' and the line is drawn and advanced (from 0x0046d6de).
+- The plain text path was read natively and matches d2_RenderMarkupText:580-696: command test at 0x0046c700 ('%' or '$' starts a command; an optional digit after it becomes the numeric argument, 0x0046c736..0x0046c760), end of string at 0x0046c6d8 and 0x0046d546, plain text from 0x0046d53e: runs of spaces are skipped (0x0046d54c..0x0046d55c), the word ends at the next space, at a single '%' unless the $% flag [ebp-0x60] is set (0x0046d587..0x0046d5a0), or at the next '$' (0x0046d5a2..0x0046d5bc); it is measured with d2_MeasureTextWidth (0x0046d613). When it overflows the line, a window with flag 0x2000 is resized with d2_ResizeWindow (0x0046d632..0x0046d676), otherwise the word is split after a '~' or '-' and the line is drawn and advanced (from 0x0046d6de).
 
 ### [Text placeholder expansion](machines/ui/ui-d2-placeholder-markup-dispatch.md)
 
@@ -8439,7 +8439,7 @@ instruction, and edition differences.
 - State 8 has no handler: jump table entry 0x0057e844 points at the common return 0x0057e822, and no code that was read assigns 8. The state list omits it.
 - d2_StepTutorialStateMachine: GOLD 0x00575b20, GOLDDE 0x00575860, GOLDTL 0x0057e0a0 and GOLDDETL 0x00563e90.
 - The lesson event filter at lesson +0x3c is called by d2_DispatchTutorialEvent without any state test (only the clock pause blocks it), and the three filters write state 11 to state[0] and state[1] directly. So the completing event ends the lesson from any state while a lesson exists, not only from state 4 as modelled.
-- A lesson with an input callback at lesson +0x38 hands every d2_DispatchTutorialInput call to that callback instead of the key, timer and release tests (d2_DispatchTutorialInput:16,46); the input transitions here model lessons without it.
+- A lesson with an input callback at lesson +0x38 hands every d2_DispatchTutorialInput call to that callback instead of the key, timer and release tests (d2_DispatchTutorialInput:16,47); the input transitions here model lessons without it.
 - The refocus test at 0x0057e0dd precedes the d2_TutorialPaused test, so with the page popup focused and no camera flight or building transition the state becomes 3 even while d2_TutorialPaused is 0; that transition's can_run guard is stricter than the code.
 
 ### [Tutorial lesson sub-step counter](machines/ui/ui-d2-tutorial-substep.md)
@@ -8517,7 +8517,7 @@ instruction, and edition differences.
 - The input lane pass in d2_DrawProduktionSlotGrid and d2_LayoutProduktionSlotGrid uses a row pitch of resource height + 0x23 and + 0x16; d2_RefreshWorkshopInventoryGrids uses + 0x16 and places the output lanes 0xb6 pixels lower.
 - d2_ResetBuildingUiSlots sets the shown count of output lanes to 0 and of input lanes to -1, so a new output header with a wanted count of 0 keeps image 0x743 while an input header is re-imaged to 0x741.
 - The reset only overwrites the header id; destroying the old element is left to the form teardown. That the form teardown destroys it was not traced.
-- The tile placement after the lane pass walks the 16 stock tiles lane by lane, skipping lanes with fewer than one slot (d2_DrawProduktionSlotGrid:64).
+- The tile placement after the lane pass walks the 16 stock tiles lane by lane, skipping lanes with fewer than one slot (d2_DrawProduktionSlotGrid:65).
 
 ### [Wechselgebuehren (exchange fee) dialog](machines/ui/ui-d2-wechsel-gebuehren-dialog.md)
 
@@ -8591,8 +8591,8 @@ instruction, and edition differences.
 
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
 - The worker rows and display counters are shared with the Diebesgilde training dialog (d2_TrainingRows, d2_UpdateTrainingRows).
-- The trade cart slots are scanned after the store slots with the same rules, except that the armed check is skipped (d2_RunEquipmentDialog:112-144).
-- Whether the store grid or the ware grid is drawn depends on the container type and the item definition class 0x11 or 0x05 (d2_RunEquipmentDialog:56-65).
+- The trade cart slots are scanned after the store slots with the same rules, except that the armed check is skipped (d2_RunEquipmentDialog:113-145).
+- Whether the store grid or the ware grid is drawn depends on the container type and the item definition class 0x11 or 0x05 (d2_RunEquipmentDialog:57-66).
 - Loop flags are 0x7d6c6 when mask 0x10000 of main_LoopFlags is set, otherwise 0x677c7. GoldTL and GoldDETL only.
 
 ### [Worker roster book](machines/ui/ui-d2-worker-roster-book.md)

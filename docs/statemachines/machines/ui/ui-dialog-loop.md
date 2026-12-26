@@ -56,16 +56,16 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Dialog not running | open |  | Form loaded, handler not registered | The dialog builds its windows from a form file and fills in texts and buttons. The player sees the dialog appear. | `button_action = -1`<br>`ret = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `d2_GetWindowListItem` `d2_SetForm` `io_AppendText` | `d2_ChoosePlayerCount:9` |
-| 1 | Form loaded, handler not registered | frame |  | First call: register handler | The handler differs from the stack top, so io_ClearInputState runs first (main_RunFrameLoop:28). | `button_action = mouse_flag ? ((left_click && hit_action != -1 && clickable) ? hit_action : (left_click ? button_action : -1)) : button_action` | `main_PumpWindowMessages` `io_PopQueuedInputState` `io_ClearInputState` `d2_ProcessMouseInput` | `main_RunFrameLoop:55` |
-| 2 | First call: register handler | automatic | `close_requested != 0` | main_RunFrameLoop returned 0 | A pending close request refuses the registration. The handler is not pushed and the counter is not decremented. | `ret = 0` |  | `main_RunFrameLoop:72` |
-| 3 | First call: register handler | automatic | `on_stack_elsewhere` | main_RunFrameLoop returned 0 | Message MASTER: Function already registrated. | `ret = 0` | `ReportMessage` | `main_RunFrameLoop:80` |
-| 4 | First call: register handler | automatic |  | Handler on top of the stack | The dialog becomes the active modal layer: it is pushed on the handler stack and its loop body starts. | `depth++`<br>`ret = 1` |  | `main_RunFrameLoop:87` |
-| 5 | Handler on top of the stack | frame | `close_requested != 0` | main_RunFrameLoop returned 0 | The stack slot is cleared and main_FrameLoopDepth decremented. A counter above 1 stays nonzero and also ends the enclosing loops. | `close_requested--`<br>`depth--`<br>`ret = 0` |  | `main_RunFrameLoop:91` |
-| 6 | Handler on top of the stack | frame |  | Handler on top of the stack | A normal frame while the dialog is open: input is polled, the game and the screen are updated, and the body may react to a button. | `button_action = mouse_flag ? ((left_click && hit_action != -1 && clickable) ? hit_action : (left_click ? button_action : -1)) : button_action`<br>`ret = 1` | `d2_ProcessMouseInput` `he_RunQueuedActions` `d2_RenderAllElements` `io_PollMouseInput` `d3_PresentFrame` | `main_RunFrameLoop:69` |
+| 1 | Form loaded, handler not registered | frame |  | First call: register handler | The handler differs from the stack top, so io_ClearInputState runs first (main_RunFrameLoop:24). | `button_action = mouse_flag ? ((left_click && hit_action != -1 && clickable) ? hit_action : (left_click ? button_action : -1)) : button_action` | `main_PumpWindowMessages` `io_PopQueuedInputState` `io_ClearInputState` `d2_ProcessMouseInput` | `main_RunFrameLoop:51` |
+| 2 | First call: register handler | automatic | `close_requested != 0` | main_RunFrameLoop returned 0 | A pending close request refuses the registration. The handler is not pushed and the counter is not decremented. | `ret = 0` |  | `main_RunFrameLoop:68` |
+| 3 | First call: register handler | automatic | `on_stack_elsewhere` | main_RunFrameLoop returned 0 | Message MASTER: Function already registrated. | `ret = 0` | `ReportMessage` | `main_RunFrameLoop:76` |
+| 4 | First call: register handler | automatic |  | Handler on top of the stack | The dialog becomes the active modal layer: it is pushed on the handler stack and its loop body starts. | `depth++`<br>`ret = 1` |  | `main_RunFrameLoop:83` |
+| 5 | Handler on top of the stack | frame | `close_requested != 0` | main_RunFrameLoop returned 0 | The stack slot is cleared and main_FrameLoopDepth decremented. A counter above 1 stays nonzero and also ends the enclosing loops. | `close_requested--`<br>`depth--`<br>`ret = 0` |  | `main_RunFrameLoop:87` |
+| 6 | Handler on top of the stack | frame |  | Handler on top of the stack | A normal frame while the dialog is open: input is polled, the game and the screen are updated, and the body may react to a button. | `button_action = mouse_flag ? ((left_click && hit_action != -1 && clickable) ? hit_action : (left_click ? button_action : -1)) : button_action`<br>`ret = 1` | `d2_ProcessMouseInput` `he_RunQueuedActions` `d2_RenderAllElements` `io_PollMouseInput` `d3_PresentFrame` | `main_RunFrameLoop:65` |
 | 7 | Handler on top of the stack | request-close |  | Handler on top of the stack | The dialog decides to close, for example after a right click, Escape or a pressed button. The close takes effect at the next frame call. | `close_requested = 1` |  | `d2_ChoosePlayerCount:25` |
-| 8 | Dialog not running | request-unwind |  | Dialog not running | Outside code asks for open dialogs to close while this one is not running. The pending request blocks the next dialog from starting. | `close_requested = unwind_levels` |  | `main_RunFrameLoop:38` |
-| 9 | Form loaded, handler not registered | request-unwind |  | Form loaded, handler not registered | A close request arrives after the form was built but before the first frame call. The dialog will not register and ends at once. | `close_requested = unwind_levels` |  | `main_RunFrameLoop:38` |
-| 10 | Handler on top of the stack | request-unwind |  | Handler on top of the stack | main_RunFrameLoop:38: local player in entity state 6 or 7 with a kind 8 cutscene. main_RunFrameLoop:117: cut_UpdateCutscenes with main_AdvanceDialogActive. main_RunFrameLoop:506: round end while d2_RunWorldHudLoop is on top. | `close_requested = unwind_levels` | `cut_FindCutsceneById` `d2_ShowStatusBanner` | `main_RunFrameLoop:38` |
+| 8 | Dialog not running | request-unwind |  | Dialog not running | Outside code asks for open dialogs to close while this one is not running. The pending request blocks the next dialog from starting. | `close_requested = unwind_levels` |  | `main_RunFrameLoop:34` |
+| 9 | Form loaded, handler not registered | request-unwind |  | Form loaded, handler not registered | A close request arrives after the form was built but before the first frame call. The dialog will not register and ends at once. | `close_requested = unwind_levels` |  | `main_RunFrameLoop:34` |
+| 10 | Handler on top of the stack | request-unwind |  | Handler on top of the stack | main_RunFrameLoop:34: local player in entity state 6 or 7 with a kind 8 cutscene. main_RunFrameLoop:113: cut_UpdateCutscenes with main_AdvanceDialogActive. main_RunFrameLoop:507: round end while d2_RunWorldHudLoop is on top. | `close_requested = unwind_levels` | `cut_FindCutsceneById` `d2_ShowStatusBanner` | `main_RunFrameLoop:34` |
 | 11 | main_RunFrameLoop returned 0 | destroy |  | Form destroyed | The dialog removes its windows from the screen and returns. |  | `d2_DestroyForm` `d2_DestroyForm` | `d2_ChoosePlayerCount:38` |
 
 ## Events
@@ -97,9 +97,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `main_RunFrameLoop` | C source | RELOC | GOLDTL `0x005373e0` | [`main_RunFrameLoop.c`](../../../../src/Develop/DieGildeAddOn/game/main_RunFrameLoop.c) |
+| `main_RunFrameLoop` | C source | RELOC | GOLDTL `0x005373e0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 | `d2_ProcessMouseInput` | C source | RELOC | GOLDTL `0x00474e80` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
-| `d2_ChoosePlayerCount` | C source | RELOC | GOLDTL `0x00539380` | [`d2_ChoosePlayerCount.c`](../../../../src/Develop/Units/d2.v1/d2_ChoosePlayerCount.c) |
+| `d2_ChoosePlayerCount` | C source | RELOC | GOLDTL `0x00539380` | [`main_init.c`](../../../../src/Develop/DieGildeAddOn/main/main_init.c) |
 
 ## Sub-machines
 
@@ -299,5 +299,5 @@ stateDiagram-v2
 - d2_ProcessMouseInput was SIZE_MISMATCH when read. Its write of d2_DialogButtonAction in GOLDTL 0x00474f2a..0x004750fc matches the C body.
 - d2_ChoosePlayerCount stands in for the dialog side of the protocol. Every d2_Run* dialog repeats d2_ChoosePlayerCount:9-38 with its own form and buttons.
 - Button action codes used by the dialogs: 1 is cancel in all editions, the accept code is 2 in GOLDTL and GOLDDETL and 0 in GOLD (see the *_ACCEPT macros in the dialog files).
-- A call with handler 0 never touches the stack and always returns 1 (main_RunFrameLoop:101). Fade loops and command waits use it.
+- A call with handler 0 never touches the stack and always returns 1 (main_RunFrameLoop:97). Fade loops and command waits use it.
 - The frame mask (flags) selects what a frame does: 1 game actions, 4 mouse, 0x40 3D scene, 0x80 2D render and present, 0x100 building camera, 0x2000 hotkeys and pause menu, 0x10000 no cutscenes and no round end. Common masks are 0x677c7 (dialog over the world) and 0x24087 (menu).

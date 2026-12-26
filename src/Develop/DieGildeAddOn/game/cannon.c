@@ -821,9 +821,6 @@ void d3_UpdateCannonProjectiles(void)
 	d3_SelectSceneContext(save, 1);
 }
 
-/* A named constant: the native code loads it from memory for each use. */
-static const float one = 1.0f;
-
 /* ADDRESS: GOLD 0x004ee360 */
 /* ADDRESS: GOLDTL 0x004f01c0 */
 /* ADDRESS: GOLDDETL 0x004dc530 */
@@ -834,7 +831,6 @@ void gm_ApplyCannonImpact(int applyDamage, int impactId, char* projectilePtr, in
 	float va[4];
 	CANNON_HIT_RESULT out;
 	float lo[4];
-	float s1;
 	float pv[4];
 	float vb[4];
 	float hi[4];
@@ -898,7 +894,7 @@ void gm_ApplyCannonImpact(int applyDamage, int impactId, char* projectilePtr, in
 			bestdist = dist;
 			best = rec;
 		}
-		s1 = one / (dist * 0.005f + one);
+		scale = 1.0f / (dist * 0.005f + 1.0f);
 		s2 = 1.0f / ((dist * 0.0002f + 0.005f) * dist + 1.0f);
 		d3_CalcObjectWorldBounds(va, vb, (char*) *(int*) (rec + 0x61));
 		vb[0] -= va[0];
@@ -915,7 +911,6 @@ void gm_ApplyCannonImpact(int applyDamage, int impactId, char* projectilePtr, in
 		hi[2] = pv[2] + vb[2];
 		if (cp[0] >= lo[0] && cp[0] <= hi[0] && cp[1] >= lo[1] && cp[1] <= hi[1] && cp[2] >= lo[2] && cp[2] <= hi[2]) {
 			type = 1;
-			scale = s1;
 		}
 		else {
 			rr += rr;

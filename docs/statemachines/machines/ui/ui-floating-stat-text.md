@@ -81,10 +81,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_UpdateFloatingStatTexts` | C source | RELOC | GOLDTL `0x004cfca0` | [`d2_UpdateFloatingStatTexts.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateFloatingStatTexts.c) |
-| `d3_ScheduleActionTimer` | C source | RELOC | GOLDTL `0x004cfc40` | [`d3_ScheduleActionTimer.c`](../../../../src/Develop/Units/d3/d3_ScheduleActionTimer.c) |
-| `d3_ClearActionTimers` | C source | RELOC | GOLDTL `0x004cfe20` | [`d3_ClearActionTimers.c`](../../../../src/Develop/Units/d3/d3_ClearActionTimers.c) |
-| `d2_UpdateFloatingStatTexts` | C source | RELOC | GOLD `0x004cee20` | [`d2_UpdateFloatingStatTexts.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateFloatingStatTexts.c) |
+| `d2_UpdateFloatingStatTexts` | C source | RELOC | GOLDTL `0x004cfca0` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
+| `d3_ScheduleActionTimer` | C source | RELOC | GOLDTL `0x004cfc40` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
+| `d3_ClearActionTimers` | C source | RELOC | GOLDTL `0x004cfe20` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
+| `d2_UpdateFloatingStatTexts` | C source | RELOC | GOLD `0x004cee20` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
 
 ## Notes
 

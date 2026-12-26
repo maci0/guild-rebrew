@@ -91,13 +91,13 @@ stateDiagram-v2
 | 12 | Byte +0x168 clear? | automatic |  | At least 3 years to live? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartAmtsbewerbung:74` |
 | 13 | At least 3 years to live? | automatic | `years_left < 3` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_EstimateEntityDeathAge` | `ai_StartAmtsbewerbung:77` |
 | 14 | At least 3 years to live? | automatic |  | Office candidates? | This test is passed and the evaluation moves on to the next question. |  | `amt_SelectOfficeCandidates` | `ai_StartAmtsbewerbung:80` |
-| 15 | Office candidates? | automatic | `candidates != 0` | Office type in 1..0x1b? | At least one office is open to the actor. |  | `gm_RandomMod` | `ai_StartAmtsbewerbung:96` |
+| 15 | Office candidates? | automatic | `candidates != 0` | Office type in 1..0x1b? | At least one office is open to the actor. |  | `gm_RandomMod` | `ai_StartAmtsbewerbung:95` |
 | 16 | Office candidates? | automatic | `rnd4 != 0` | Rejected (returns 0) | No office is open and the one in four roll for the privilege fallback failed. | returns `0` | `gm_RandomMod` | `ai_StartAmtsbewerbung:83` |
 | 17 | Office candidates? | automatic |  | Privilege action 0x12 | No office is open and the roll allows the privilege fallback. |  |  | `ai_StartAmtsbewerbung:85` |
 | 18 | Privilege action 0x12 | automatic | `priv_ok` | Selected (returns 0xa, 0x27 or sub-method id) | The privilege action is possible. The actor will run method 0x27 (UseAmt) with it. | `ret = 0x27`<br>returns `0x27` | `ai_SelectPrivilegeAction` | `ai_StartAmtsbewerbung:91` |
-| 19 | Privilege action 0x12 | automatic |  | Rejected (returns 0) | The privilege action is not possible either. | returns `0` |  | `ai_StartAmtsbewerbung:103` |
-| 20 | Office type in 1..0x1b? | automatic | `office_type != 0 && office_type <= 0x1b` | Selected (returns 0xa, 0x27 or sub-method id) | The character will apply for the office that was drawn. out1 = {type 10, a office type}. | `ret = 10`<br>returns `10` |  | `ai_StartAmtsbewerbung:100` |
-| 21 | Office type in 1..0x1b? | automatic |  | Rejected (returns 0) | The drawn candidate is not a regular office. | returns `0` |  | `ai_StartAmtsbewerbung:103` |
+| 19 | Privilege action 0x12 | automatic |  | Rejected (returns 0) | The privilege action is not possible either. | returns `0` |  | `ai_StartAmtsbewerbung:102` |
+| 20 | Office type in 1..0x1b? | automatic | `office_type != 0 && office_type <= 0x1b` | Selected (returns 0xa, 0x27 or sub-method id) | The character will apply for the office that was drawn. out1 = {type 10, a office type}. | `ret = 10`<br>returns `10` |  | `ai_StartAmtsbewerbung:99` |
+| 21 | Office type in 1..0x1b? | automatic |  | Rejected (returns 0) | The drawn candidate is not a regular office. | returns `0` |  | `ai_StartAmtsbewerbung:102` |
 
 ## Events
 

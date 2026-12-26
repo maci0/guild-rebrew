@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 683 844" width="683" height="844" role="img" aria-labelledby="t d" data-machine="ch-context-counter-e8" data-key="d2767dfcccd8" data-body="0 74 683 770">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 683 844" width="683" height="844" role="img" aria-labelledby="t d" data-machine="ch-context-counter-e8" data-key="09ded1e4128b" data-body="0 74 683 770">
 <title id="t">Context character counter (+8)</title><desc id="d">Byte +8 of a context character counts down from 4 once per 350 game ticks while the local player is the active one. Each step except the last requests a lifespan reduction; at 1 the byte is replaced by 100, which stops the countdown.</desc>
 <style>
 .fa-bg{fill:#0a1130}

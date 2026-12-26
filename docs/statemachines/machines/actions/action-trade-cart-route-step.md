@@ -93,7 +93,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_ProcessTradeCartRoute` | native disassembly | RELOC | GOLDTL `0x005705a0` | [`he_ProcessTradeCartRoute.c`](../../../../src/Develop/DieGildeAddOn/game/he_ProcessTradeCartRoute.c) |
+| `he_ProcessTradeCartRoute` | native disassembly | RELOC | GOLDTL `0x005705a0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Notes
 

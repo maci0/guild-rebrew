@@ -94,7 +94,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_ShowNewCartDialog` | C source | RELOC | GOLDTL `0x005b9980` | [`d2_ShowNewCartDialog.c`](../../../../src/Develop/Units/d2.v1/d2_ShowNewCartDialog.c) |
+| `d2_ShowNewCartDialog` | C source | RELOC | GOLDTL `0x005b9980` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Notes
 

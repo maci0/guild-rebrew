@@ -137,7 +137,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_UpdateSelectionPanel` | native disassembly | RELOC | GOLDTL `0x0052ea30` | [`d2_UpdateSelectionPanel.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateSelectionPanel.c) |
+| `d2_UpdateSelectionPanel` | native disassembly | RELOC | GOLDTL `0x0052ea30` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Sub-machines
 

@@ -79,8 +79,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunGetier` | C source | RELOC | GOLDTL `0x005609c0` | [`he_RunGetier.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunGetier.c) |
-| `he_StartGetier` | C source | RELOC | GOLDTL `0x00560940` | [`he_StartGetier.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartGetier.c) |
+| `he_RunGetier` | C source | RELOC | GOLDTL `0x005609c0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_StartGetier` | C source | RELOC | GOLDTL `0x00560940` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Notes
 

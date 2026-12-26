@@ -79,7 +79,7 @@ stateDiagram-v2
 | 0 | Not in a pass | pass |  | Production list and craft store present? | A new pass starts for this Meister. | `choice = 0`<br>`dispatched = 0`<br>`marked = 0` | `gm_QueryEntities` | `0x0047ebc0` |
 | 1 | Production list and craft store present? | automatic | `!has_stores` | Not in a pass | The building has no production list or no craft store, so the pass ends at once. |  |  | `0x0047ebc0` |
 | 2 | Production list and craft store present? | automatic |  | Plan table and routine jobs | Both records exist and the pass goes on. |  |  | `0x0047ebc0` |
-| 3 | Plan table and routine jobs | automatic |  | Reconsider the product? | With the plan table built, the Meister turns to the product choice. |  | `ai_CollectBuildingGoodsPlan` `ai_ManageMeisterWorkers` `gm_TryAutoUpgradeBuildingSlots` `ai_RequestAusbauUpgrade` `ai_BuyStallGoods` | `0x0047ebc0` |
+| 3 | Plan table and routine jobs | automatic |  | Reconsider the product? | With the plan table built, the Meister turns to the product choice. |  | `ai_CollectBuildingGoodsPlan` `ai_ManageMeisterWorkers` `gm_TryAutoUpgradeBuildingSlots` `ai_RequestAusbauUpgrade` `ai_UpgradeMasterBuilding` | `0x0047ebc0` |
 | 4 | Reconsider the product? | automatic | `(hour == 8 \|\| hour == 0xd) && !latch` | Human owner's wish? | First pass in hour 8 or 13: the remembered product is dropped and the latch is set so that this happens once per hour. | `latch = 1`<br>`remembered = 0` |  | `0x0047ebc0` |
 | 5 | Reconsider the product? | automatic | `hour == 8 \|\| hour == 0xd` | Remembered product still producible? | A later pass in the same hour: the product chosen earlier in this hour is tried again. |  |  | `0x0047ebc0` |
 | 6 | Reconsider the product? | automatic |  | Remembered product still producible? | Any other hour: the latch is cleared and the Meister tries to keep his product. | `latch = 0` |  | `0x0047ebc0` |
@@ -91,7 +91,7 @@ stateDiagram-v2
 | 12 | Random producible good? | automatic | `scan_full` | Product chosen, order materials | A good that sells and can be made right now is found and marked for production. | `marked = 1`<br>`remembered = 1`<br>`choice = 4` | `gm_FindCityItemHolder` `gm_eval_SlotVoll` `ai_CanProduceGood` `ai_PlanGoodIngredients` | `0x0047ebc0` |
 | 13 | Random producible good? | automatic | `scan_short` | Product chosen, order materials | Only a good with missing ingredients is found ('obwohl Rohstoffe fehlen', although raw materials are missing). It becomes the product and its ingredients are ordered. | `remembered = 1`<br>`choice = 5` | `ai_CanProduceGood` `ai_PlanGoodIngredients` | `0x0047ebc0` |
 | 14 | Random producible good? | automatic |  | Product chosen, order materials | Nothing can be produced. The remembered product is cleared. | `remembered = 0`<br>`choice = 0` |  | `0x0047ebc0` |
-| 15 | Product chosen, order materials | automatic |  | Ingredients really in store? | Purchases for the missing ingredients are requested and restocking is planned. |  | `ai_RequestProductionGoods` `ai_PlanResourceRestock` | `0x0047f29c` |
+| 15 | Product chosen, order materials | automatic |  | Ingredients really in store? | Purchases for the missing ingredients are requested and restocking is planned. |  | `ai_ClearUnusedPlannedStorage` `ai_PlanResourceRestock` | `0x0047f29c` |
 | 16 | Ingredients really in store? | automatic | `marked == 1 && !stock_ok` | Workers and tasks? | An ingredient is short in the store, so the produce mark is removed and this row produces nothing in this pass. | `marked = 0` |  | `0x0047f29c` |
 | 17 | Ingredients really in store? | automatic |  | Workers and tasks? | The marks stand as they are. |  |  | `0x0047f29c` |
 | 18 | Workers and tasks? | automatic | `workers == 0 \|\| (marked == 0 && other_rows == 0)` | Trade pass | No free worker or no task: nothing is dispatched and only the trade pass runs. |  | `ai_CancelBlockedActions` `he_AssignActionSlot` | `0x0047f29c` |
@@ -131,7 +131,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartMeisterProduction` | native disassembly | RELOC | GOLDTL `0x0047ebc0` | [`ai_StartMeisterProduction.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartMeisterProduction.c) |
+| `ai_StartMeisterProduction` | native disassembly | RELOC | GOLDTL `0x0047ebc0` | [`ai_meister_core.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister_core.c) |
 
 ## Notes
 

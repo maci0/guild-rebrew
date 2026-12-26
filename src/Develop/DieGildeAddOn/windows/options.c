@@ -44,6 +44,25 @@ typedef struct screen_size {
 	int height;
 } ScreenSize;
 
+/* SIZE 0x3c */
+typedef struct gfx_quality_preset {
+	unsigned char details;
+	unsigned char texture_scale;
+	unsigned char lod_handling;
+	unsigned char shadow_detail;
+	unsigned char floor_mipmapping;
+	unsigned char camera_limits;
+	char terrain_detail;
+	unsigned char character_detail;
+	int fog_density;
+	float offset_channels[3];
+	float offset_master;
+	float scale_channels[3];
+	float scale_master;
+	float gamma_channels[3];
+	float gamma_master;
+} GfxQualityPreset;
+
 /* SIZE 0x18 */
 typedef struct {
 	char* name;
@@ -416,6 +435,14 @@ void cm_SaveGameAndWait(int, char*);
 void main_RunGameLoop(int skipBuildingInit);
 void main_ExitToFrameHandler(int);
 int cm_SendQuitGameCommand(void);
+
+/* Unreferenced graphics quality presets table present in all 4 client originals. */
+GfxQualityPreset io_OptGfxPresets[4] = {
+	{0, 0, 0, 0, 0, 0, 0, 0, 50, {0.0f, 0.0f, 0.0f}, 0.0f, {0.0f, 0.0f, 0.0f}, 0.0f, {0.0f, 0.0f, 0.0f}, 0.0f},
+	{1, 1, 0, 1, 0, 1, 1, 1, 20, {0.0f, 0.0f, 0.0f}, 0.0f, {0.0f, 0.0f, 0.0f}, 0.0f, {0.0f, 0.0f, 0.0f}, 0.0f},
+	{1, 2, 0, 2, 0, 2, 2, 3, 0, {0.0f, 0.0f, 0.0f}, 0.0f, {0.0f, 0.0f, 0.0f}, 0.0f, {0.0f, 0.0f, 0.0f}, 0.0f},
+	{1, 1, 0, 1, 0, 1, 1, 2, 0, {0.0f, 0.0f, 0.0f}, 0.0f, {0.0f, 0.0f, 0.0f}, 0.0f, {0.0f, 0.0f, 0.0f}, 0.0f},
+};
 
 /* The display modes that main_ResolutionIndex selects. */
 ScreenSize main_ScreenSizes[3] = {{800, 600}, {1024, 768}, {1152, 864}};

@@ -153,7 +153,7 @@
         "blocked = 0"
       ],
       "doc": "Object set-up keeps only bits 0x01, 0x40 and 0x80 of the byte, clearing layer and blocked bit.",
-      "src": "d3_InitSceneObject:33"
+      "src": "d3_InitSceneObject:31"
     },
     {
       "from": "solid",

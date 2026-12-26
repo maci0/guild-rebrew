@@ -88,7 +88,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_CalcAngriff` | native disassembly | RELOC | GOLDTL `0x00480c60` | [`ai_CalcAngriff.c`](../../../../src/Develop/DieGildeAddOn/game/ai_CalcAngriff.c) |
+| `ai_CalcAngriff` | native disassembly | RELOC | GOLDTL `0x00480c60` | [`ai_meister_core.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister_core.c) |
 
 ## Notes
 

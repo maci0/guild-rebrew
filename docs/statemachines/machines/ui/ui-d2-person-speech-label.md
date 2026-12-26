@@ -73,9 +73,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_SetHoverTooltip` | C source | RELOC | GOLDTL `0x00531c40` | [`d2_SetHoverTooltip.c`](../../../../src/Develop/Units/d2.v1/d2_SetHoverTooltip.c) |
-| `d2_RenderHoverTooltips` | native disassembly | RELOC | GOLDTL `0x00532650` | [`d2_RenderHoverTooltips.c`](../../../../src/Develop/Units/d2.v1/d2_RenderHoverTooltips.c) |
-| `d2_ClearHoverTooltipSlot` | C source | RELOC | GOLDTL `0x00531c00` | [`d2_ClearHoverTooltipSlot.c`](../../../../src/Develop/Units/d2.v1/d2_ClearHoverTooltipSlot.c) |
+| `d2_SetHoverTooltip` | C source | RELOC | GOLDTL `0x00531c40` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d2_RenderHoverTooltips` | native disassembly | RELOC | GOLDTL `0x00532650` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d2_ClearHoverTooltipSlot` | C source | RELOC | GOLDTL `0x00531c00` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Notes
 

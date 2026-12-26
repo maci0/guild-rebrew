@@ -232,7 +232,7 @@ unsigned int gm_FindEntityCandidatesInRange(
 	unsigned short* outIds
 );
 #endif
-static const float flt_7874_0 = 7874.0f;
+extern const float flt_7874_0;
 
 /* SIZE 0x18 */
 /* Read through the pointer only. */

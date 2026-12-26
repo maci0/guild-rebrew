@@ -75,8 +75,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunWeatherStorm` | C source | RELOC | GOLDTL `0x0056da20` | [`he_RunWeatherStorm.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunWeatherStorm.c) |
-| `he_StartWeatherStorm` | C source | RELOC | GOLDTL `0x0056d8c0` | [`he_StartWeatherStorm.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartWeatherStorm.c) |
+| `he_RunWeatherStorm` | C source | RELOC | GOLDTL `0x0056da20` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_StartWeatherStorm` | C source | RELOC | GOLDTL `0x0056d8c0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Notes
 

@@ -110,8 +110,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_HandleVerhoer` | C source | RELOC | GOLDTL `0x005dafd0` | [`gm_HandleVerhoer.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleVerhoer.c) |
-| `gm_RunRoundUpdate` | C source | RELOC | GOLDTL `0x00543080` | [`gm_RunRoundUpdate.c`](../../../../src/Develop/DieGildeAddOn/game/gm_RunRoundUpdate.c) |
+| `gm_HandleVerhoer` | C source | RELOC | GOLDTL `0x005dafd0` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
+| `gm_RunRoundUpdate` | C source | RELOC | GOLDTL `0x00543080` | [`main_loop.c`](../../../../src/Develop/DieGildeAddOn/main/main_loop.c) |
 
 ## Notes
 

@@ -104,9 +104,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_WalkOnPath58` | native disassembly | RELOC | GOLDTL `0x0040aa00` | [`ch_WalkOnPath58.c`](../../../../src/Develop/DieGildeAddOn/game/ch_WalkOnPath58.c) |
-| `ch_WalkOnPath58` | native disassembly | RELOC | GOLD `0x00409bd0` | [`ch_WalkOnPath58.c`](../../../../src/Develop/DieGildeAddOn/game/ch_WalkOnPath58.c) |
-| `ch_WalkOnPath58` | native disassembly | RELOC | GOLDDETL `0x00409900` | [`ch_WalkOnPath58.c`](../../../../src/Develop/DieGildeAddOn/game/ch_WalkOnPath58.c) |
+| `ch_WalkOnPath58` | native disassembly | RELOC | GOLDTL `0x0040aa00` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_WalkOnPath58` | native disassembly | RELOC | GOLD `0x00409bd0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_WalkOnPath58` | native disassembly | RELOC | GOLDDETL `0x00409900` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
 
 ## Notes
 

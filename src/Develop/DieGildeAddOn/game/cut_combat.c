@@ -6844,8 +6844,6 @@ void cut_UpdateCombatTeamAI(int ctx, int teamPtr)
 
 /* --- cut_StartCombatAttack.c --- */
 
-char ch_PickupAnimName[36] = "spezial/einhaendig_vom_boden_nehmen";
-
 /* Dispatches the message task of one order record: looks up the order and its
    entity, picks the dialog page by order kind and entity state, and creates the
    message task. */
@@ -6959,7 +6957,7 @@ block_174:
 	task->f_184 = p[5];
 	task->f_188 = p[6];
 	q = ((char*) task) + 0xf0;
-	*(blk24*) q = *(blk24*) ch_PickupAnimName;
+	*(blk24*) q = *(blk24*) "spezial/einhaendig_vom_boden_nehmen";
 	if (*(int*) (((char*) cut_ActivePlayerEntity) + 4) == cut_CombatActive) {
 		unsigned int tileX;
 		int tileY;
@@ -7079,7 +7077,7 @@ void gm_StartGroundCollectAction(int* args)
 		ch_CreateQueuedAction((char*) e->character_instance.s32, (int (*)(void)) cut_CollectGroundItem, 5, 0x2e, 1);
 	((CH_ACTION_RECORD*) o)->f_17c.p = (char*) e;
 	((CH_ACTION_RECORD*) o)->f_180.p = p;
-	*(blk24*) (o + 0xf0) = *(blk24*) ch_PickupAnimName;
+	*(blk24*) (o + 0xf0) = *(blk24*) "spezial/einhaendig_vom_boden_nehmen";
 }
 
 /* --- gm_StartGroundPickupAnimation.c --- */
@@ -7107,7 +7105,7 @@ void gm_StartGroundPickupAnimation(int* a)
 		e->f_1ac = 0;
 	}
 	o = ch_CreateAction((char*) e->character_instance.s32, 0x2e, 1);
-	*(blk24*) (o + 0xf0) = *(blk24*) ch_PickupAnimName;
+	*(blk24*) (o + 0xf0) = *(blk24*) "spezial/einhaendig_vom_boden_nehmen";
 }
 
 /* --- cut_CancelActorActions.c --- */

@@ -66,7 +66,7 @@
         "d2_SetElementValue"
       ],
       "doc": "The gauge value shrinks with the elapsed time.",
-      "src": "d2_UpdateTutorialProgress:12"
+      "src": "d2_UpdateTutorialProgress:19"
     },
     {
       "from": "open",
@@ -76,7 +76,7 @@
         "d2_CloseTutorialProgress"
       ],
       "doc": "The lesson left the countdown, the gauge is closed.",
-      "src": "d2_UpdateTutorialProgress:15"
+      "src": "d2_UpdateTutorialProgress:22"
     },
     {
       "from": "closed",
@@ -86,7 +86,7 @@
         "d2_CloseTutorialProgress"
       ],
       "doc": "No countdown is running. The close helper is called and finds nothing to close.",
-      "src": "d2_UpdateTutorialProgress:15"
+      "src": "d2_UpdateTutorialProgress:22"
     }
   ],
   "notes": [

@@ -71,31 +71,31 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Arrived, waiting for the stop morph | tick | `morph_running` | Arrived, waiting for the stop morph | The blend back to standing is still running. |  |  | `ch_WalkOnPath:20` |
-| 1 | Arrived, waiting for the stop morph | tick |  | Entry removed | The blend to standing ended, so the walk action is finished and removed. |  | `ch_RemoveQueueEntry` | `ch_WalkOnPath:24` |
-| 2 | any state | tick | `cancel` | Entry removed | The walk animation is removed without a morph and the waypoint buffer is freed. |  | `d3_RemoveObjectAnimation` `ch_AdjustHeightToGround` `m_FreeTracked` `ch_RemoveQueueEntry` | `ch_WalkOnPath:27` |
-| 3 | Blocked, waiting 225 ticks | tick | `!block_elapsed` | Blocked, waiting 225 ticks | The wait after a blocked step is not over yet. |  |  | `ch_WalkOnPath:51` |
-| 4 | Blocked, waiting 225 ticks | tick |  | Walking along waypoints | Animation speed (+0x60) is reset to 1.0 and the time stamp to -1. The call continues with the walking step. |  |  | `ch_WalkOnPath:58` |
-| 5 | New entry (call counter 0) | tick | `scene_locked` | Entry removed | The scene's path grid is locked, so the walk is given up before it starts. |  | `ch_RemoveQueueEntry` | `ch_WalkOnPath:65` |
+| 0 | Arrived, waiting for the stop morph | tick | `morph_running` | Arrived, waiting for the stop morph | The blend back to standing is still running. |  |  | `ch_WalkOnPath:15` |
+| 1 | Arrived, waiting for the stop morph | tick |  | Entry removed | The blend to standing ended, so the walk action is finished and removed. |  | `ch_RemoveQueueEntry` | `ch_WalkOnPath:19` |
+| 2 | any state | tick | `cancel` | Entry removed | The walk animation is removed without a morph and the waypoint buffer is freed. |  | `d3_RemoveObjectAnimation` `ch_AdjustHeightToGround` `m_FreeTracked` `ch_RemoveQueueEntry` | `ch_WalkOnPath:22` |
+| 3 | Blocked, waiting 225 ticks | tick | `!block_elapsed` | Blocked, waiting 225 ticks | The wait after a blocked step is not over yet. |  |  | `ch_WalkOnPath:46` |
+| 4 | Blocked, waiting 225 ticks | tick |  | Walking along waypoints | Animation speed (+0x60) is reset to 1.0 and the time stamp to -1. The call continues with the walking step. |  |  | `ch_WalkOnPath:53` |
+| 5 | New entry (call counter 0) | tick | `scene_locked` | Entry removed | The scene's path grid is locked, so the walk is given up before it starts. |  | `ch_RemoveQueueEntry` | `ch_WalkOnPath:60` |
 | 6 | New entry (call counter 0) | tick | `!path_ok` | Entry removed | No grid cell under the character, wrong context index or FindPath returned -1. The optional failure callback at +0x15c runs on the FindPath failure. |  | `ch_BuildWalkPath` `ch_RemoveQueueEntry` | `ch_BuildWalkPath:125` |
 | 7 | New entry (call counter 0) | tick | `!attach_ok` | Entry removed | The walk animation could not be started, so the walk is given up. |  | `ch_StartWalkAnimation` `ch_RemoveQueueEntry` | `ch_StartWalkAnimation:35` |
-| 8 | New entry (call counter 0) | tick |  | Walking along waypoints | Path build and animation start happen in the same call, then the first walking step runs. | `started = 1`<br>`rebuild_flag = 0` | `ch_BuildWalkPath` `ch_StartWalkAnimation` | `ch_WalkOnPath:101` |
-| 9 | Waiting for the turn animation | tick | `turn_anim == 1` | Waiting for the turn animation | The turn animation is still playing. |  |  | `ch_WalkOnPath:83` |
-| 10 | Waiting for the turn animation | tick | `turn_anim == 2` | Walking along waypoints | The finished turn clip and the turn transform animation (+0x78) are released. |  | `d3_RemoveObjectAnimation` `d3_FreeObjectAnimation` | `ch_WalkOnPath:76` |
-| 11 | Waiting for the turn animation | tick |  | Walking along waypoints | The turn animation ended and the character walks on. |  |  | `ch_WalkOnPath:85` |
-| 12 | Walking along waypoints | tick | `rebuild_flag && scene_locked` | Entry removed | A new path was requested while the path grid is locked, so the walk is given up. |  | `ch_RemoveQueueEntry` | `ch_WalkOnPath:65` |
+| 8 | New entry (call counter 0) | tick |  | Walking along waypoints | Path build and animation start happen in the same call, then the first walking step runs. | `started = 1`<br>`rebuild_flag = 0` | `ch_BuildWalkPath` `ch_StartWalkAnimation` | `ch_WalkOnPath:96` |
+| 9 | Waiting for the turn animation | tick | `turn_anim == 1` | Waiting for the turn animation | The turn animation is still playing. |  |  | `ch_WalkOnPath:78` |
+| 10 | Waiting for the turn animation | tick | `turn_anim == 2` | Walking along waypoints | The finished turn clip and the turn transform animation (+0x78) are released. |  | `d3_RemoveObjectAnimation` `d3_FreeObjectAnimation` | `ch_WalkOnPath:71` |
+| 11 | Waiting for the turn animation | tick |  | Walking along waypoints | The turn animation ended and the character walks on. |  |  | `ch_WalkOnPath:80` |
+| 12 | Walking along waypoints | tick | `rebuild_flag && scene_locked` | Entry removed | A new path was requested while the path grid is locked, so the walk is given up. |  | `ch_RemoveQueueEntry` | `ch_WalkOnPath:60` |
 | 13 | Walking along waypoints | tick | `rebuild_flag && !path_ok` | Entry removed | A new path was requested but none was found, so the walk ends. |  | `ch_BuildWalkPath` | `ch_BuildWalkPath:125` |
 | 14 | Walking along waypoints | tick | `rebuild_flag && !attach_ok` | Entry removed | A new path was found but the walk animation could not be restarted, so the walk ends. |  | `ch_StartWalkAnimation` | `ch_StartWalkAnimation:35` |
-| 15 | Walking along waypoints | tick | `rebuild_flag` | Walking along waypoints | Flag 0x20 resets the call counter to 0, which rebuilds the path. | `rebuild_flag = 0` | `ch_BuildWalkPath` `ch_StartWalkAnimation` | `ch_WalkOnPath:61` |
+| 15 | Walking along waypoints | tick | `rebuild_flag` | Walking along waypoints | Flag 0x20 resets the call counter to 0, which rebuilds the path. | `rebuild_flag = 0` | `ch_BuildWalkPath` `ch_StartWalkAnimation` | `ch_WalkOnPath:56` |
 | 16 | Walking along waypoints | tick | `step_result == 1` | Blocked, waiting 225 ticks | Animation speed drops to 0.01 and +0x154 takes ch_UpdateTime. |  | `ch_ReplanBlockedPath` | `ch_UpdateWalkOnPath:82` |
 | 17 | Walking along waypoints | tick | `step_result == 2` | Entry removed | The waypoint step reported that the path is finished, so the animation is ended and the action removed. |  | `ch_FinishAni` `ch_RemoveQueueEntry` | `ch_UpdateWalkOnPath:170` |
 | 18 | Walking along waypoints | tick | `step_result == 4` | Entry removed | The waypoint step reported a dead end, so the path buffer is freed and the action removed. |  | `ch_FinishAni` `m_FreeTracked` `ch_RemoveQueueEntry` | `ch_UpdateWalkOnPath:94` |
 | 19 | Walking along waypoints | tick | `step_result == 3` | Path used up, walking to the exact end position | The waypoint buffer is freed and the animation is aimed at the exact end position (+0x144). |  |  | `ch_UpdateWalkOnPath:161` |
-| 20 | Walking along waypoints | tick |  | Walking along waypoints | A normal walk frame: the character follows the ground, footsteps sound, the waypoint advances and the character turns toward it. |  | `ch_AdjustHeightToGround` `ch_PlayFootstepSound` `ch_UpdateWalkOnPath` `ch_WalkOnPathRotation` | `ch_WalkOnPath:124` |
-| 21 | Walking along waypoints | rebuild-request |  | Walking along waypoints | Something changed on the map, so the walker is told to compute its path again. | `rebuild_flag = 1` |  | `ch_WalkOnPath:60` |
-| 22 | Walking along waypoints | turn-request |  | Waiting for the turn animation | The next waypoint lies at a sharp angle, so the character turns on the spot first. |  |  | `ch_WalkOnPath:73` |
-| 23 | Path used up, walking to the exact end position | tick | `anim_arrived && exact_flag` | Arrived, waiting for the stop morph | The character has reached its target and stops walking. Flag 0x80 is set and the character is placed exactly on the end position. |  | `ch_FinishAni` `d3_SetNodePosition` `ch_PlaceOnGround` | `ch_WalkOnPath:136` |
-| 24 | Path used up, walking to the exact end position | tick |  | Path used up, walking to the exact end position | The character keeps turning and walking toward the exact end position. With flag 0x10 cleared this repeats until the walk is cancelled or rebuilt, because the freed buffer keeps ch_UpdateWalkOnPath from running and nothing else ends the walk. |  | `ch_WalkOnPathRotation` | `ch_WalkOnPath:146` |
+| 20 | Walking along waypoints | tick |  | Walking along waypoints | A normal walk frame: the character follows the ground, footsteps sound, the waypoint advances and the character turns toward it. |  | `ch_AdjustHeightToGround` `ch_PlayFootstepSound` `ch_UpdateWalkOnPath` `ch_WalkOnPathRotation` | `ch_WalkOnPath:119` |
+| 21 | Walking along waypoints | rebuild-request |  | Walking along waypoints | Something changed on the map, so the walker is told to compute its path again. | `rebuild_flag = 1` |  | `ch_WalkOnPath:55` |
+| 22 | Walking along waypoints | turn-request |  | Waiting for the turn animation | The next waypoint lies at a sharp angle, so the character turns on the spot first. |  |  | `ch_WalkOnPath:68` |
+| 23 | Path used up, walking to the exact end position | tick | `anim_arrived && exact_flag` | Arrived, waiting for the stop morph | The character has reached its target and stops walking. Flag 0x80 is set and the character is placed exactly on the end position. |  | `ch_FinishAni` `d3_SetNodePosition` `ch_PlaceOnGround` | `ch_WalkOnPath:131` |
+| 24 | Path used up, walking to the exact end position | tick |  | Path used up, walking to the exact end position | The character keeps turning and walking toward the exact end position. With flag 0x10 cleared this repeats until the walk is cancelled or rebuilt, because the freed buffer keeps ch_UpdateWalkOnPath from running and nothing else ends the walk. |  | `ch_WalkOnPathRotation` | `ch_WalkOnPath:141` |
 
 ## Events
 
@@ -126,11 +126,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_WalkOnPath` | C source | RELOC | GOLDTL `0x0040a600` | [`ch_WalkOnPath.c`](../../../../src/Develop/DieGildeAddOn/game/ch_WalkOnPath.c) |
-| `ch_BuildWalkPath` | C source | RELOC | GOLDTL `0x004094c0` | [`ch_BuildWalkPath.c`](../../../../src/Develop/DieGildeAddOn/game/ch_BuildWalkPath.c) |
-| `ch_StartWalkAnimation` | C source | RELOC | GOLDTL `0x00409ae0` | [`ch_StartWalkAnimation.c`](../../../../src/Develop/DieGildeAddOn/game/ch_StartWalkAnimation.c) |
-| `ch_UpdateWalkOnPath` | C source | RELOC | GOLDTL `0x00409c90` | [`ch_UpdateWalkOnPath.c`](../../../../src/Develop/DieGildeAddOn/game/ch_UpdateWalkOnPath.c) |
-| `ch_AdjustHeightToGround` | C source | RELOC | GOLDTL `0x00407610` | [`ch_walk_ground.c`](../../../../src/Develop/DieGildeAddOn/game/ch_walk_ground.c) |
+| `ch_WalkOnPath` | C source | RELOC | GOLDTL `0x0040a600` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_BuildWalkPath` | C source | RELOC | GOLDTL `0x004094c0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_StartWalkAnimation` | C source | RELOC | GOLDTL `0x00409ae0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_UpdateWalkOnPath` | C source | RELOC | GOLDTL `0x00409c90` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_AdjustHeightToGround` | C source | RELOC | GOLDTL `0x00407610` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
 
 ## Sub-machines
 
@@ -141,7 +141,7 @@ stateDiagram-v2
 ## Notes
 
 - No reconstructed C file sets flags 0x20 or 0x40 of +0x160. They are modeled as external events.
-- ch_WalkOnPath:106-143 handle +0x104 == 0 after the start attempt: without an animation the entry is removed, with a foreign animation the call returns. ch_BuildWalkPath zeroes +0x70, so this was not reached in the paths traced here.
+- ch_WalkOnPath:101-138 handle +0x104 == 0 after the start attempt: without an animation the entry is removed, with a foreign animation the call returns. ch_BuildWalkPath zeroes +0x70, so this was not reached in the paths traced here.
 - Walk animation speed (+0x60) per call: speed_scale * +0x1a0 * +0x1a4 * factor, factor 1.7 or 1.9 for slow walkers (flag 0x8 at +4) and 2.2 or 2.5 otherwise; the larger factor applies on cell types 6 and 0xb. Cell types 0 and 0xd leave the speed unchanged.
 - The speed ramp +0x1a4 grows by 0.01 per call up to 1.0. ch_ReplanBlockedPath lowers it near blockers.
 - ch_SceneDebugSwitch makes every removal path set flag 0x8 on the character.

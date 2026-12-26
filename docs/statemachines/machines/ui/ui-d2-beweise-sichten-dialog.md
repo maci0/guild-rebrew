@@ -91,8 +91,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunBeweiseSichtenDialog` | C source | RELOC | GOLDTL `0x005da250` | [`d2_RunBeweiseSichtenDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunBeweiseSichtenDialog.c) |
-| `d2_RunBeweiseSichtenAltDialog` | C source | RELOC | GOLDTL `0x005da820` | [`d2_RunBeweiseSichtenAltDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunBeweiseSichtenAltDialog.c) |
+| `d2_RunBeweiseSichtenDialog` | C source | RELOC | GOLDTL `0x005da250` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
+| `d2_RunBeweiseSichtenAltDialog` | C source | RELOC | GOLDTL `0x005da820` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 
 ## Sub-machines
 
@@ -100,6 +100,6 @@ stateDiagram-v2
 
 ## Notes
 
-- d2_RunBeweiseSichtenAltDialog (0x005da820, d2_RunBeweiseSichtenAltDialog:96-170) is the same flow. Its AI path starts the trial with last argument 1 instead of 0 (d2_RunBeweiseSichtenAltDialog:115), and its loop also registers d2_RunBeweiseSichtenDialog as the frame loop identity (d2_RunBeweiseSichtenAltDialog:168).
+- d2_RunBeweiseSichtenAltDialog (0x005da820, d2_RunBeweiseSichtenAltDialog:102-182) is the same flow. Its AI path starts the trial with last argument 1 instead of 0 (d2_RunBeweiseSichtenAltDialog:121), and its loop also registers d2_RunBeweiseSichtenDialog as the frame loop identity (d2_RunBeweiseSichtenAltDialog:180).
 - The details dialog sets d2_DialogCloseRequested to 3 when a trial starts, which also ends this loop on the next frame loop call.
 - GOLD body of the Alt variant: 0x005ce2f0.

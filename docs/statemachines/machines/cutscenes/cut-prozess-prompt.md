@@ -76,30 +76,30 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not asked | ask |  | Is it my decision? | The court waits for an answer. | `answer = -1` |  | `cut_PromptProzessChoice:24` |
-| 1 | Is it my decision? | automatic | `phase == 0 && role == 0` | Guilty or not guilty | The player is the defendant. |  | `d2_LoadForm` | `cut_PromptProzessChoice:30` |
-| 2 | Is it my decision? | automatic | `phase == 1 && role == 1` | Pay for torture? | The player is the accuser. |  | `d2_LoadForm` | `cut_PromptProzessChoice:59` |
-| 3 | Is it my decision? | automatic | `phase == 2 && role == 1` | Which instrument? | The player is the accuser and has paid. |  | `gm_GenerateShuffledIndices` `gm_CalcPersonWealth` | `cut_PromptProzessChoice:90` |
-| 4 | Is it my decision? | automatic | `phase == 3 && role == 4` | Go easy? | The player is the torturer. |  | `d2_LoadForm` | `cut_PromptProzessChoice:127` |
-| 5 | Is it my decision? | automatic | `phase == 4 && (role == 2 \|\| role == 3)` | Guilty or not? | The player sits on the bench. |  | `d2_LoadForm` | `cut_PromptProzessChoice:187` |
-| 6 | Is it my decision? | automatic | `phase == 5 && role == 2` | Which sentence? | The player is the judge. |  | `gm_CalcProzessBasePenalty` `gm_ValidateProzessCharge` | `cut_PromptProzessChoice:222` |
-| 7 | Is it my decision? | automatic | `phase == 6 && role == 0` | Unknown question | The player is the defendant. |  |  | `cut_PromptProzessChoice:157` |
-| 8 | Is it my decision? | automatic |  | Answer given | Somebody else has to decide. |  |  | `cut_PromptProzessChoice:26` |
-| 9 | Guilty or not guilty | click |  | Answer given | Button 1 denies, button 2 confesses. | `answer = pick == 2 ? 1 : 0` |  | `cut_PromptProzessChoice:45` |
-| 10 | Pay for torture? | click |  | Answer given | Button 1 refuses, button 2 pays. | `answer = pick == 2 ? 1 : 0` |  | `cut_PromptProzessChoice:74` |
-| 11 | Which instrument? | click |  | Answer given | The player picks one of the three instruments. | `answer = (drawn + pick - 1) % 7` |  | `cut_PromptProzessChoice:114` |
-| 12 | Go easy? | click | `pick == 2` | Answer given | Button 2 spares the defendant. The relation between the two improves by 35 points. | `answer = 1` | `cm_RequestCopyEntityData` | `cut_PromptProzessChoice:145` |
-| 13 | Go easy? | click |  | Answer given | Button 1 shows no mercy. | `answer = 0` |  | `cut_PromptProzessChoice:142` |
-| 14 | Guilty or not? | click |  | Answer given | Button 1 says not guilty, button 2 guilty. | `answer = pick == 2 ? 0 : 1` |  | `cut_PromptProzessChoice:204` |
-| 15 | Which sentence? | click |  | Answer given | The judge picks the mild, middle or hard sentence. | `answer = base + pick - 1` |  | `cut_PromptProzessChoice:256` |
-| 16 | Unknown question | click |  | Answer given | Button 1 means yes, button 2 no. | `answer = pick == 1 ? 1 : 0` |  | `cut_PromptProzessChoice:172` |
-| 17 | Guilty or not guilty | timeout |  | Answer given | The player took too long and the default answer counts. |  |  | `cut_PromptProzessChoice:40` |
-| 18 | Pay for torture? | timeout |  | Answer given | The player took too long and the default answer counts. |  |  | `cut_PromptProzessChoice:69` |
-| 19 | Which instrument? | timeout |  | Answer given | The player took too long and the default answer counts. |  |  | `cut_PromptProzessChoice:108` |
-| 20 | Go easy? | timeout |  | Answer given | The player took too long and the default answer counts. |  |  | `cut_PromptProzessChoice:137` |
-| 21 | Guilty or not? | timeout |  | Answer given | The player took too long and the default answer counts. |  |  | `cut_PromptProzessChoice:199` |
-| 22 | Which sentence? | timeout |  | Answer given | The player took too long and the default answer counts. |  |  | `cut_PromptProzessChoice:251` |
-| 23 | Unknown question | timeout |  | Answer given | The player took too long and the default answer counts. |  |  | `cut_PromptProzessChoice:167` |
+| 0 | Not asked | ask |  | Is it my decision? | The court waits for an answer. | `answer = -1` |  | `cut_PromptProzessChoice:23` |
+| 1 | Is it my decision? | automatic | `phase == 0 && role == 0` | Guilty or not guilty | The player is the defendant. |  | `d2_LoadForm` | `cut_PromptProzessChoice:29` |
+| 2 | Is it my decision? | automatic | `phase == 1 && role == 1` | Pay for torture? | The player is the accuser. |  | `d2_LoadForm` | `cut_PromptProzessChoice:57` |
+| 3 | Is it my decision? | automatic | `phase == 2 && role == 1` | Which instrument? | The player is the accuser and has paid. |  | `gm_GenerateShuffledIndices` `gm_CalcPersonWealth` | `cut_PromptProzessChoice:87` |
+| 4 | Is it my decision? | automatic | `phase == 3 && role == 4` | Go easy? | The player is the torturer. |  | `d2_LoadForm` | `cut_PromptProzessChoice:123` |
+| 5 | Is it my decision? | automatic | `phase == 4 && (role == 2 \|\| role == 3)` | Guilty or not? | The player sits on the bench. |  | `d2_LoadForm` | `cut_PromptProzessChoice:181` |
+| 6 | Is it my decision? | automatic | `phase == 5 && role == 2` | Which sentence? | The player is the judge. |  | `gm_CalcProzessBasePenalty` `gm_ValidateProzessCharge` | `cut_PromptProzessChoice:215` |
+| 7 | Is it my decision? | automatic | `phase == 6 && role == 0` | Unknown question | The player is the defendant. |  |  | `cut_PromptProzessChoice:152` |
+| 8 | Is it my decision? | automatic |  | Answer given | Somebody else has to decide. |  |  | `cut_PromptProzessChoice:25` |
+| 9 | Guilty or not guilty | click |  | Answer given | Button 1 denies, button 2 confesses. | `answer = pick == 2 ? 1 : 0` |  | `cut_PromptProzessChoice:43` |
+| 10 | Pay for torture? | click |  | Answer given | Button 1 refuses, button 2 pays. | `answer = pick == 2 ? 1 : 0` |  | `cut_PromptProzessChoice:71` |
+| 11 | Which instrument? | click |  | Answer given | The player picks one of the three instruments. | `answer = (drawn + pick - 1) % 7` |  | `cut_PromptProzessChoice:110` |
+| 12 | Go easy? | click | `pick == 2` | Answer given | Button 2 spares the defendant. The relation between the two improves by 35 points. | `answer = 1` | `cm_RequestCopyEntityData` | `cut_PromptProzessChoice:140` |
+| 13 | Go easy? | click |  | Answer given | Button 1 shows no mercy. | `answer = 0` |  | `cut_PromptProzessChoice:137` |
+| 14 | Guilty or not? | click |  | Answer given | Button 1 says not guilty, button 2 guilty. | `answer = pick == 2 ? 0 : 1` |  | `cut_PromptProzessChoice:197` |
+| 15 | Which sentence? | click |  | Answer given | The judge picks the mild, middle or hard sentence. | `answer = base + pick - 1` |  | `cut_PromptProzessChoice:248` |
+| 16 | Unknown question | click |  | Answer given | Button 1 means yes, button 2 no. | `answer = pick == 1 ? 1 : 0` |  | `cut_PromptProzessChoice:166` |
+| 17 | Guilty or not guilty | timeout |  | Answer given | The player took too long and the default answer counts. |  |  | `cut_PromptProzessChoice:38` |
+| 18 | Pay for torture? | timeout |  | Answer given | The player took too long and the default answer counts. |  |  | `cut_PromptProzessChoice:66` |
+| 19 | Which instrument? | timeout |  | Answer given | The player took too long and the default answer counts. |  |  | `cut_PromptProzessChoice:104` |
+| 20 | Go easy? | timeout |  | Answer given | The player took too long and the default answer counts. |  |  | `cut_PromptProzessChoice:132` |
+| 21 | Guilty or not? | timeout |  | Answer given | The player took too long and the default answer counts. |  |  | `cut_PromptProzessChoice:192` |
+| 22 | Which sentence? | timeout |  | Answer given | The player took too long and the default answer counts. |  |  | `cut_PromptProzessChoice:243` |
+| 23 | Unknown question | timeout |  | Answer given | The player took too long and the default answer counts. |  |  | `cut_PromptProzessChoice:161` |
 
 ## Events
 
@@ -124,10 +124,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_PromptProzessChoice` | C source | RELOC | GOLDTL `0x004df1b0` | [`cut_PromptProzessChoice.c`](../../../../src/Develop/DieGildeAddOn/game/cut_PromptProzessChoice.c) |
+| `cut_PromptProzessChoice` | C source | RELOC | GOLDTL `0x004df1b0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
 
 ## Notes
 
-- In the GOLD edition the second button has the number 0 instead of 2 (GOLD.cut_SECOND_CHOICE:1).
+- In the GOLD edition the second button has the number 0 instead of 2 (GOLD.CUT_OK_ACTION:1).
 - The offered instruments are a shuffled list; the model continues from the first one instead.
-- The plea also stores the health of the defendant for the torture that may follow (cut_PromptProzessChoice:29).
+- The plea also stores the health of the defendant for the torture that may follow (cut_PromptProzessChoice:28).

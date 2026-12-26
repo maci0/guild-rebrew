@@ -101,7 +101,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunSabotageDialog` | C source | RELOC | GOLDTL `0x005bf0d0` | [`d2_RunSabotageDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunSabotageDialog.c) |
+| `d2_RunSabotageDialog` | C source | RELOC | GOLDTL `0x005bf0d0` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Notes
 

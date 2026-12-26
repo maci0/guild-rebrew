@@ -84,30 +84,30 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Before switch | dispatch | `type >= 4 && type <= 7` | 4..7 timestamp and owner id | Prototypes 4 to 7 remember when they were founded and for whom: the current game time and the owner's entity id. | `f65 = owner_valid ? owner_id : -1` |  | `gm_AllocGebaeude:436` |
-| 1 | Before switch | dispatch | `type >= 0xb && type <= 0xd` | 0xb..0xd | Prototypes 0xb to 0xd start with an empty assignment. | `f65 = -1` |  | `gm_AllocGebaeude:494` |
-| 2 | Before switch | dispatch | `type >= 0xe && type <= 0x10` | 0xe..0x10 | Prototypes 0xe to 0x10 get their three start values. | `f65 = 0xa`<br>`f69 = 3`<br>`f6d = 5` |  | `gm_AllocGebaeude:499` |
-| 3 | Before switch | dispatch | `type >= 0x14 && type <= 0x16` | 0x14..0x16 object 0x1b5 | Prototypes 0x14 to 0x16 get an extra object 0x1b5 with all its selections empty. |  | `gm_AllocObjekt` | `gm_AllocGebaeude:448` |
-| 4 | Before switch | dispatch | `type == 0x1e` | 0x1e PlantMap | Prototype 0x1e gets a plant map of 64 plots, each without an owner and with value 0. |  | `m_alloc` | `gm_AllocGebaeude:466` |
-| 5 | Before switch | dispatch | `type == 0x1f \|\| type == 0x20` | 0x1f, 0x20 | Prototypes 0x1f and 0x20 start with the lowered price multiplier. | `f30 = 0x64`<br>`f49 = 0x3f4ccccd` |  | `gm_AllocGebaeude:481` |
-| 6 | Before switch | dispatch | `type >= 0x35 && type <= 0x37` | 0x35..0x37 | Prototypes 0x35 to 0x37 start with cleared type data; its use is unknown. +0x69 and +0x6b are written as two words. | `f65 = 0`<br>`f69 = 0`<br>`f6d = 0` |  | `gm_AllocGebaeude:486` |
-| 7 | Before switch | dispatch | `type == 0x47` | 0x47 | Prototype 0x47 gets its large start value. | `f30 = 0x13880` |  | `gm_AllocGebaeude:463` |
-| 8 | Before switch | dispatch | `type >= 0x48 && type <= 0x4a` | 0x48..0x4a graveyard | Graveyard prototypes get their grave field, and up to three free graves are filled with invented dead people at once. gv_SpawnEntities does it on the servers, gm_AssignBuildingResidents on the clients. |  | `gv_AllocGraveyardField` `gv_SpawnEntities` | `gm_AllocGebaeude:506` |
-| 9 | Before switch | dispatch | `type >= 0x4b && type <= 0x4d` | 0x4b..0x4d AHM_INFO | Prototypes 0x4b to 0x4d get an AHM_INFO block, the alchemist workshop data, marked as empty. |  | `m_alloc` | `gm_AllocGebaeude:512` |
-| 10 | Before switch | dispatch |  | default | Nothing kind specific to do. |  |  | `gm_AllocGebaeude:519` |
-| 11 | 0x1e PlantMap | automatic |  | 0x1f, 0x20 | The building with the plant map also gets the start values of prototypes 0x1f and 0x20, because the case falls through. | `f30 = 0x64`<br>`f49 = 0x3f4ccccd` |  | `gm_AllocGebaeude:483` |
-| 12 | 4..7 timestamp and owner id | automatic |  | Prototype 0x26 patch | The case is finished and control leaves the switch. |  |  | `gm_AllocGebaeude:447` |
-| 13 | 0xb..0xd | automatic |  | Prototype 0x26 patch | The case is finished and control leaves the switch. |  |  | `gm_AllocGebaeude:498` |
-| 14 | 0xe..0x10 | automatic |  | Prototype 0x26 patch | The case is finished and control leaves the switch. |  |  | `gm_AllocGebaeude:505` |
-| 15 | 0x14..0x16 object 0x1b5 | automatic |  | Prototype 0x26 patch | The case is finished and control leaves the switch. |  |  | `gm_AllocGebaeude:462` |
-| 16 | 0x1f, 0x20 | automatic |  | Prototype 0x26 patch | The case is finished and control leaves the switch. |  |  | `gm_AllocGebaeude:485` |
-| 17 | 0x35..0x37 | automatic |  | Prototype 0x26 patch | The case is finished and control leaves the switch. |  |  | `gm_AllocGebaeude:493` |
-| 18 | 0x47 | automatic |  | Prototype 0x26 patch | The case is finished and control leaves the switch. |  |  | `gm_AllocGebaeude:465` |
-| 19 | 0x48..0x4a graveyard | automatic |  | Prototype 0x26 patch | The case is finished and control leaves the switch. |  |  | `gm_AllocGebaeude:511` |
-| 20 | 0x4b..0x4d AHM_INFO | automatic |  | Prototype 0x26 patch | The case is finished and control leaves the switch. |  |  | `gm_AllocGebaeude:518` |
-| 21 | default | automatic |  | Prototype 0x26 patch | The case is finished and control leaves the switch. |  |  | `gm_AllocGebaeude:519` |
-| 22 | Prototype 0x26 patch | automatic | `type == 0x26` | After switch | Prototype 0x26 always uses object 0x10e as its interior object, whatever the component walk found. | `f29 = 0x10e` |  | `gm_AllocGebaeude:520` |
-| 23 | Prototype 0x26 patch | automatic |  | After switch | The building is not prototype 0x26, so the interior object found earlier stays. |  |  | `gm_AllocGebaeude:523` |
+| 0 | Before switch | dispatch | `type >= 4 && type <= 7` | 4..7 timestamp and owner id | Prototypes 4 to 7 remember when they were founded and for whom: the current game time and the owner's entity id. | `f65 = owner_valid ? owner_id : -1` |  | `gm_AllocGebaeude:417` |
+| 1 | Before switch | dispatch | `type >= 0xb && type <= 0xd` | 0xb..0xd | Prototypes 0xb to 0xd start with an empty assignment. | `f65 = -1` |  | `gm_AllocGebaeude:475` |
+| 2 | Before switch | dispatch | `type >= 0xe && type <= 0x10` | 0xe..0x10 | Prototypes 0xe to 0x10 get their three start values. | `f65 = 0xa`<br>`f69 = 3`<br>`f6d = 5` |  | `gm_AllocGebaeude:480` |
+| 3 | Before switch | dispatch | `type >= 0x14 && type <= 0x16` | 0x14..0x16 object 0x1b5 | Prototypes 0x14 to 0x16 get an extra object 0x1b5 with all its selections empty. |  | `gm_AllocObjekt` | `gm_AllocGebaeude:429` |
+| 4 | Before switch | dispatch | `type == 0x1e` | 0x1e PlantMap | Prototype 0x1e gets a plant map of 64 plots, each without an owner and with value 0. |  | `m_alloc` | `gm_AllocGebaeude:447` |
+| 5 | Before switch | dispatch | `type == 0x1f \|\| type == 0x20` | 0x1f, 0x20 | Prototypes 0x1f and 0x20 start with the lowered price multiplier. | `f30 = 0x64`<br>`f49 = 0x3f4ccccd` |  | `gm_AllocGebaeude:462` |
+| 6 | Before switch | dispatch | `type >= 0x35 && type <= 0x37` | 0x35..0x37 | Prototypes 0x35 to 0x37 start with cleared type data; its use is unknown. +0x69 and +0x6b are written as two words. | `f65 = 0`<br>`f69 = 0`<br>`f6d = 0` |  | `gm_AllocGebaeude:467` |
+| 7 | Before switch | dispatch | `type == 0x47` | 0x47 | Prototype 0x47 gets its large start value. | `f30 = 0x13880` |  | `gm_AllocGebaeude:444` |
+| 8 | Before switch | dispatch | `type >= 0x48 && type <= 0x4a` | 0x48..0x4a graveyard | Graveyard prototypes get their grave field, and up to three free graves are filled with invented dead people at once. gv_SpawnEntities does it on the servers, gm_AssignBuildingResidents on the clients. |  | `gv_AllocGraveyardField` `gv_SpawnEntities` | `gm_AllocGebaeude:487` |
+| 9 | Before switch | dispatch | `type >= 0x4b && type <= 0x4d` | 0x4b..0x4d AHM_INFO | Prototypes 0x4b to 0x4d get an AHM_INFO block, the alchemist workshop data, marked as empty. |  | `m_alloc` | `gm_AllocGebaeude:493` |
+| 10 | Before switch | dispatch |  | default | Nothing kind specific to do. |  |  | `gm_AllocGebaeude:500` |
+| 11 | 0x1e PlantMap | automatic |  | 0x1f, 0x20 | The building with the plant map also gets the start values of prototypes 0x1f and 0x20, because the case falls through. | `f30 = 0x64`<br>`f49 = 0x3f4ccccd` |  | `gm_AllocGebaeude:464` |
+| 12 | 4..7 timestamp and owner id | automatic |  | Prototype 0x26 patch | The case is finished and control leaves the switch. |  |  | `gm_AllocGebaeude:428` |
+| 13 | 0xb..0xd | automatic |  | Prototype 0x26 patch | The case is finished and control leaves the switch. |  |  | `gm_AllocGebaeude:479` |
+| 14 | 0xe..0x10 | automatic |  | Prototype 0x26 patch | The case is finished and control leaves the switch. |  |  | `gm_AllocGebaeude:486` |
+| 15 | 0x14..0x16 object 0x1b5 | automatic |  | Prototype 0x26 patch | The case is finished and control leaves the switch. |  |  | `gm_AllocGebaeude:443` |
+| 16 | 0x1f, 0x20 | automatic |  | Prototype 0x26 patch | The case is finished and control leaves the switch. |  |  | `gm_AllocGebaeude:466` |
+| 17 | 0x35..0x37 | automatic |  | Prototype 0x26 patch | The case is finished and control leaves the switch. |  |  | `gm_AllocGebaeude:474` |
+| 18 | 0x47 | automatic |  | Prototype 0x26 patch | The case is finished and control leaves the switch. |  |  | `gm_AllocGebaeude:446` |
+| 19 | 0x48..0x4a graveyard | automatic |  | Prototype 0x26 patch | The case is finished and control leaves the switch. |  |  | `gm_AllocGebaeude:492` |
+| 20 | 0x4b..0x4d AHM_INFO | automatic |  | Prototype 0x26 patch | The case is finished and control leaves the switch. |  |  | `gm_AllocGebaeude:499` |
+| 21 | default | automatic |  | Prototype 0x26 patch | The case is finished and control leaves the switch. |  |  | `gm_AllocGebaeude:500` |
+| 22 | Prototype 0x26 patch | automatic | `type == 0x26` | After switch | Prototype 0x26 always uses object 0x10e as its interior object, whatever the component walk found. | `f29 = 0x10e` |  | `gm_AllocGebaeude:501` |
+| 23 | Prototype 0x26 patch | automatic |  | After switch | The building is not prototype 0x26, so the interior object found earlier stays. |  |  | `gm_AllocGebaeude:504` |
 
 ## Events
 

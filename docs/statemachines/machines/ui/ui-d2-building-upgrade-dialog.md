@@ -113,7 +113,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunBuildingUpgradeDialog` | native disassembly | RELOC | GOLDTL `0x005c30e0` | [`d2_RunBuildingUpgradeDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunBuildingUpgradeDialog.c) |
+| `d2_RunBuildingUpgradeDialog` | native disassembly | RELOC | GOLDTL `0x005c30e0` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Notes
 

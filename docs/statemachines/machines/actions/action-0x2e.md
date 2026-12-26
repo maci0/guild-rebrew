@@ -57,13 +57,13 @@ stateDiagram-v2
 | 1 | Not created | create | `a_found && b_found` | 0 Waiting for notice time | The threat takes effect at creation: the victim (+0xac) likes the threatener (+0xb0) 20 points less, crime 0x13 is put on record and the follow-up notice is scheduled 48 hours ahead. Posts message 0x175a to the victim when its entity_state is 6 or 7. | `relation_delta = -20`<br>`crime_recorded = 1` | `gm_AddTime` `cm_SendSetHE` `cm_RequestCopyEntityData` `he_PostEntityMessage` `gm_TryRecordCrime` | `he_StartAction0x2e:19` |
 | 2 | Not created | create | `!(a_found && b_found)` | -1 Cancelled | One of the two characters no longer exists, so the action is called off at once (due_time = now, cm_SendSetHE(-1)). The code does not return here and continues into the normal path with a null entity pointer; see notes. |  | `cm_SendSetHE` | `he_StartAction0x2e:15` |
 | 3 | any state | cancel |  | -2 Owner invalid | The owner of the threat is gone or dead, so the threatener gets no notice. |  |  | `he_CancelInvalidBuildingAction:41` |
-| 4 | -1 Cancelled | tick |  | Freed | The ended action is removed: its data is released and the slot is cleared. |  | `he_FreeAction` | `he_HandleAction0x2e:36` |
-| 5 | -2 Owner invalid | tick |  | Freed | The ended action is removed: its data is released and the slot is cleared. |  | `he_FreeAction` | `he_HandleAction0x2e:36` |
+| 4 | -1 Cancelled | tick |  | Freed | The ended action is removed: its data is released and the slot is cleared. |  | `he_FreeAction` | `he_HandleAction0x2e:35` |
+| 5 | -2 Owner invalid | tick |  | Freed | The ended action is removed: its data is released and the slot is cleared. |  | `he_FreeAction` | `he_HandleAction0x2e:35` |
 | 6 | 0 Waiting for notice time | tick | `replica` | 0 Waiting for notice time | This peer only holds a copy of the threat. It posts no notice and waits for the driving peer to end it. |  |  | `he_HandleAction0x2e:8` |
 | 7 | 0 Waiting for notice time | tick | `!cmd_done` | 0 Waiting for notice time | Waits for the pending command. |  |  | `he_HandleAction0x2e:11` |
 | 8 | 0 Waiting for notice time | tick | `!(a_found && b_found)` | -1 Cancelled | One of the two characters has vanished since creation, so the action is called off without the notice. |  | `cm_SendSetHE` | `he_HandleAction0x2e:18` |
 | 9 | 0 Waiting for notice time | tick | `flag2` | -1 Cancelled | The waiting time is over. The threatener gets the notice, text 0x175d (icon 0x5fa), and the action ends; due_time = now + 1 minute, cm_SendSetHE(-1). | `notice_posted = 1` | `io_FormatTextBuffer` `he_PostEntityMessage` `gm_AddTime` `cm_SendSetHE` | `he_HandleAction0x2e:26` |
-| 10 | 0 Waiting for notice time | tick |  | -1 Cancelled | The waiting time is over and the action ends. This peer does not post the notice because flags & 2 is clear. |  | `gm_AddTime` `cm_SendSetHE` | `he_HandleAction0x2e:31` |
+| 10 | 0 Waiting for notice time | tick |  | -1 Cancelled | The waiting time is over and the action ends. This peer does not post the notice because flags & 2 is clear. |  | `gm_AddTime` `cm_SendSetHE` | `he_HandleAction0x2e:30` |
 
 ## Events
 

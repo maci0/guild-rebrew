@@ -94,7 +94,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunSpionageDialog` | native disassembly | RELOC | GOLDTL `0x005bf580` | [`d2_RunSpionageDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunSpionageDialog.c) |
+| `d2_RunSpionageDialog` | native disassembly | RELOC | GOLDTL `0x005bf580` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Notes
 

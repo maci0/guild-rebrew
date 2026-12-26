@@ -52,14 +52,14 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not open | open |  | Lover card shown | The player clicks a lover in the lover list. |  | `d2_LoadForm` `d2_CreateButtonRow` `d2_BuildPersonStatusDesc` `d2_DrawPersonCard` | `d2_RunGeliebteDetailDialog:25` |
-| 1 | Lover card shown | affair-gone | `!affair_exists` | Closed | The lover died or the affair ended elsewhere, so nothing is shown. |  |  | `d2_RunGeliebteDetailDialog:106` |
-| 2 | Lover card shown | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  |  | `d2_RunGeliebteDetailDialog:106` |
-| 3 | Lover card shown | click-end |  | End affair confirmed? | The player wants to end the affair. |  | `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `d2_RunGeliebteDetailDialog:55` |
-| 4 | End affair confirmed? | automatic | `confirmed` | Closed | The affair Handlung is updated with command mode 1 and the dialog waits for the command before closing. |  | `cm_SendSetHE` `cm_GetCommandStatus` | `d2_RunGeliebteDetailDialog:63` |
-| 5 | End affair confirmed? | automatic |  | Lover card shown | The player answers no and keeps the lover. The card stays open. |  |  | `d2_RunGeliebteDetailDialog:62` |
-| 6 | Lover card shown | click-send | `cooldown_over` | Target and confirmation? | The player picks the person the lover should fall out with. Picker texts 0x1a53 and 0x1a54. |  | `d2_OpenTargetPicker` `d2_ShowModalMessageBox` | `d2_RunGeliebteDetailDialog:73` |
-| 7 | Target and confirmation? | automatic | `target_picked && confirmed && can_act` | Closed | The order costs 2 action points; the Handlung is sent with mode 3 and gm_ModifyHealth is called with -2 for the player. The target's favour toward the lover drops by 33. |  | `cm_SendSetHE` `gm_ModifyHealth` `cm_RequestCopyEntityData` | `d2_RunGeliebteDetailDialog:90` |
-| 8 | Target and confirmation? | automatic |  | Lover card shown | No target, no confirmation or too few action points. |  |  | `d2_RunGeliebteDetailDialog:82` |
+| 1 | Lover card shown | affair-gone | `!affair_exists` | Closed | The lover died or the affair ended elsewhere, so nothing is shown. |  |  | `d2_RunGeliebteDetailDialog:111` |
+| 2 | Lover card shown | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  |  | `d2_RunGeliebteDetailDialog:111` |
+| 3 | Lover card shown | click-end |  | End affair confirmed? | The player wants to end the affair. |  | `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `d2_RunGeliebteDetailDialog:60` |
+| 4 | End affair confirmed? | automatic | `confirmed` | Closed | The affair Handlung is updated with command mode 1 and the dialog waits for the command before closing. |  | `cm_SendSetHE` `cm_GetCommandStatus` | `d2_RunGeliebteDetailDialog:68` |
+| 5 | End affair confirmed? | automatic |  | Lover card shown | The player answers no and keeps the lover. The card stays open. |  |  | `d2_RunGeliebteDetailDialog:67` |
+| 6 | Lover card shown | click-send | `cooldown_over` | Target and confirmation? | The player picks the person the lover should fall out with. Picker texts 0x1a53 and 0x1a54. |  | `d2_OpenTargetPicker` `d2_ShowModalMessageBox` | `d2_RunGeliebteDetailDialog:78` |
+| 7 | Target and confirmation? | automatic | `target_picked && confirmed && can_act` | Closed | The order costs 2 action points; the Handlung is sent with mode 3 and gm_ModifyHealth is called with -2 for the player. The target's favour toward the lover drops by 33. |  | `cm_SendSetHE` `gm_ModifyHealth` `cm_RequestCopyEntityData` | `d2_RunGeliebteDetailDialog:95` |
+| 8 | Target and confirmation? | automatic |  | Lover card shown | No target, no confirmation or too few action points. |  |  | `d2_RunGeliebteDetailDialog:87` |
 
 ## Events
 
@@ -90,6 +90,6 @@ stateDiagram-v2
 ## Notes
 
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
-- The second button is disabled while the action record's f_bc is not in the past (d2_RunGeliebteDetailDialog:47-52). d2_SetElementEnabled(id, 0) sets control field +0x4c, and d2_HitTestGui (GOLDTL 0x0046aee0, RELOC) sets d2_CurrentElementId to -1 for a control with +0x4c set, so a click on the disabled button never matches id_b.
+- The second button is disabled while the action record's f_bc is not in the past (d2_RunGeliebteDetailDialog:52-57). d2_SetElementEnabled(id, 0) sets control field +0x4c, and d2_HitTestGui (GOLDTL 0x0046aee0, RELOC) sets d2_CurrentElementId to -1 for a control with +0x4c set, so a click on the disabled button never matches id_b.
 - gm_ModifyHealth(-2) sends cmdt_MODIFY_HEALTH; cm_ExModifyHealth (GOLDTL 0x004cd620, RELOC) adds the delta to entity field +0x194 clamped to 0..50, the field d2_CheckActionBlocker(player, 2) tests. cm_RequestCopyEntityData(target, lover, -33, 1) sends command 0x1b; the server handler cm_ExCopyEntityData (SERVER 0x1000ec00, EXACT), mode 1, adds -33 to g_relationship_matrix_primary[target slot * 0x300 + lover slot] clamped to -127..127, then adds that result to the same entry of g_relationship_matrix_secondary, clamped the same way.
 - Loop flags 0x677c7.

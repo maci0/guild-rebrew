@@ -50,13 +50,13 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | tick | `path_invalid` | 1 No arrow | The lesson's path callback returns a negative index on any call, so the call is handled as a hide: the arrow element is destroyed. |  | `d2_DestroyElement` | `d2_UpdateTutorialArrow:27` |
 | 1 | any state | show | `path_invalid` | 1 No arrow | A show call whose path callback returns a negative index becomes a hide: no arrow is created and an existing one is destroyed. |  | `d2_DestroyElement` | `d2_UpdateTutorialArrow:27` |
-| 2 | any state | hide |  | 1 No arrow | The arrow element is destroyed. |  | `d2_DestroyElement` | `d2_UpdateTutorialArrow:126` |
+| 2 | any state | hide |  | 1 No arrow | The arrow element is destroyed. |  | `d2_DestroyElement` | `d2_UpdateTutorialArrow:128` |
 | 3 | any state | show |  | 2 Resting at start | The arrow element (image 0x1d) is created if needed and placed at the path's start point. It is only visible in the frame loop depth it was shown in. |  | `d2_CreateElement` `d2_PositionControl` | `d2_UpdateTutorialArrow:55` |
 | 4 | any state | tick | `path_changed` | 2 Resting at start | The lesson switched to another path: the arrow restarts its cycle on the new path. |  |  | `d2_UpdateTutorialArrow:33` |
 | 5 | 2 Resting at start | tick | `rest_elapsed` | 3 Gliding | The rest at the start is over, the glide begins. |  |  | `d2_UpdateTutorialArrow:78` |
 | 6 | 3 Gliding | tick | `glide_elapsed` | 4 Resting at target | The glide time is over. The arrow is put exactly on the end point. |  | `d2_PositionControl` | `d2_UpdateTutorialArrow:99` |
 | 7 | 3 Gliding | tick |  | 3 Gliding | The arrow is moved to the curve point for the elapsed fraction of the glide time. |  | `d2_EvalCubicBezier2D` `d2_PositionControl` | `d2_UpdateTutorialArrow:87` |
-| 8 | 4 Resting at target | tick | `rest_elapsed` | 2 Resting at start | The rest at the target is over. The arrow jumps back to the start and the cycle repeats. |  | `d2_PositionControl` | `d2_UpdateTutorialArrow:115` |
+| 8 | 4 Resting at target | tick | `rest_elapsed` | 2 Resting at start | The rest at the target is over. The arrow jumps back to the start and the cycle repeats. |  | `d2_PositionControl` | `d2_UpdateTutorialArrow:116` |
 
 ## Events
 
@@ -79,7 +79,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_UpdateTutorialArrow` | C source | RELOC | GOLDTL `0x00584160` | [`d2_UpdateTutorialArrow.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateTutorialArrow.c) |
+| `d2_UpdateTutorialArrow` | C source | RELOC | GOLDTL `0x00584160` | [`d2_tutorial_ch4_5.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial_ch4_5.c) |
 
 ## Notes
 

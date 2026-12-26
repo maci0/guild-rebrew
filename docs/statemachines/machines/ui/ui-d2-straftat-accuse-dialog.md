@@ -95,7 +95,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunStraftatAccuseDialog` | C source | RELOC | GOLDTL `0x005c06e0` | [`d2_RunStraftatAccuseDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunStraftatAccuseDialog.c) |
+| `d2_RunStraftatAccuseDialog` | C source | RELOC | GOLDTL `0x005c06e0` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Notes
 

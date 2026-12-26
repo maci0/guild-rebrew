@@ -67,7 +67,7 @@ stateDiagram-v2
 | `gm_ExecZunftAufruhr` | C source | RELOC | GOLDTL `0x004eb780` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_HandleOfficeAction` | C source | RELOC | GOLDTL `0x004eba60` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `gm_CheckZunftPreismanipulation` | C source | EXACT | GOLDTL `0x004eb220` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `gm_RunRoundUpdate` | C source | RELOC | GOLDTL `0x00543080` | [`gm_RunRoundUpdate.c`](../../../../src/Develop/DieGildeAddOn/game/gm_RunRoundUpdate.c) |
+| `gm_RunRoundUpdate` | C source | RELOC | GOLDTL `0x00543080` | [`main_loop.c`](../../../../src/Develop/DieGildeAddOn/main/main_loop.c) |
 
 ## Notes
 

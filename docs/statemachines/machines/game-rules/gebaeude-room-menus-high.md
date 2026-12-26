@@ -107,42 +107,42 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | enter-room |  | Switch on room type | The visit loop reaches a room of this range. |  |  | `gm_RunGebaeudeVisit:122` |
-| 1 | Menu returned | enter-room |  | Switch on room type | The visit loop reaches the next room of this range. |  |  | `gm_RunGebaeudeVisit:122` |
-| 2 | Switch on room type | automatic | `room == 0x118` | 0x118 ParfumerieProductionMenu | Room type 0x118 is the perfumery production room. |  | `d2_RunParfumerieProductionMenu` | `gm_RunGebaeudeVisit:199` |
-| 3 | 0x118 ParfumerieProductionMenu | leave-room |  | Menu returned | The player leaves the perfumery production room for another room or the exit. |  |  | `gm_RunGebaeudeVisit:200` |
-| 4 | Switch on room type | automatic | `room == 0x120` | 0x120 WirtshausContactMenu | Room type 0x120 is the tavern host. |  | `d2_RunWirtshausContactMenu` | `gm_RunGebaeudeVisit:202` |
-| 5 | 0x120 WirtshausContactMenu | leave-room |  | Menu returned | The player leaves the tavern host for another room or the exit. |  |  | `gm_RunGebaeudeVisit:203` |
-| 6 | Switch on room type | automatic | `room == 0x12e` | 0x12e BrauenMenu | Room type 0x12e is the brewing room. |  | `d2_RunBrauenMenu` | `gm_RunGebaeudeVisit:205` |
-| 7 | 0x12e BrauenMenu | leave-room |  | Menu returned | The player leaves the brewing room for another room or the exit. |  |  | `gm_RunGebaeudeVisit:206` |
-| 8 | Switch on room type | automatic | `room == 0x10e` | 0x10e RathausMenu | Room type 0x10e is the Rathaus (town hall) hall. |  | `d2_RunRathausMenu` | `gm_RunGebaeudeVisit:208` |
-| 9 | 0x10e RathausMenu | leave-room |  | Menu returned | The player leaves the Rathaus (town hall) hall for another room or the exit. |  |  | `gm_RunGebaeudeVisit:209` |
-| 10 | Switch on room type | automatic | `room == 0x110` | 0x110 RathausCouncilMenu | Room type 0x110 is the town hall council chamber. |  | `d2_RunRathausCouncilMenu` | `gm_RunGebaeudeVisit:211` |
-| 11 | 0x110 RathausCouncilMenu | leave-room |  | Menu returned | The player leaves the town hall council chamber for another room or the exit. |  |  | `gm_RunGebaeudeVisit:212` |
-| 12 | Switch on room type | automatic | `room == 0x114` | 0x114 StadtkasseMenu | Room type 0x114 is the Stadtkasse (town treasury). |  | `d2_RunStadtkasseMenu` | `gm_RunGebaeudeVisit:214` |
-| 13 | 0x114 StadtkasseMenu | leave-room |  | Menu returned | The player leaves the Stadtkasse (town treasury) for another room or the exit. |  |  | `gm_RunGebaeudeVisit:215` |
-| 14 | Switch on room type | automatic | `room == 0x137` | 0x137 ZunftLevel2Menu | Room type 0x137 is the Zunft (guild) hall, second level. |  | `d2_RunZunftLevel2Menu` | `gm_RunGebaeudeVisit:217` |
-| 15 | 0x137 ZunftLevel2Menu | leave-room |  | Menu returned | The player leaves the Zunft (guild) hall, second level for another room or the exit. |  |  | `gm_RunGebaeudeVisit:218` |
-| 16 | Switch on room type | automatic | `room == 0x138` | 0x138 ZunftPreismanipMenu | Room type 0x138 is guild price manipulation. |  | `d2_RunZunftPreismanipMenu` | `gm_RunGebaeudeVisit:223` |
-| 17 | 0x138 ZunftPreismanipMenu | leave-room |  | Menu returned | The player leaves guild price manipulation for another room or the exit. |  |  | `gm_RunGebaeudeVisit:224` |
-| 18 | Switch on room type | automatic | `room == 0x139` | 0x139 ZunftMenu | Room type 0x139 is the guild hall. |  | `d2_RunZunftMenu` | `gm_RunGebaeudeVisit:226` |
-| 19 | 0x139 ZunftMenu | leave-room |  | Menu returned | The player leaves the guild hall for another room or the exit. |  |  | `gm_RunGebaeudeVisit:227` |
-| 20 | Switch on room type | automatic | `room == 0x145` | 0x145 WachhofRegenMenu | Room type 0x145 is the Wachhof (guard yard) recovery spot. |  | `d2_RunWachhofRegenMenu` | `gm_RunGebaeudeVisit:229` |
-| 21 | 0x145 WachhofRegenMenu | leave-room |  | Menu returned | The player leaves the Wachhof (guard yard) recovery spot for another room or the exit. |  |  | `gm_RunGebaeudeVisit:230` |
-| 22 | Switch on room type | automatic | `room == 0x146` | 0x146 ZollamtMenu | Room type 0x146 is the Zollamt (customs office). |  | `d2_RunZollamtMenu` | `gm_RunGebaeudeVisit:232` |
-| 23 | 0x146 ZollamtMenu | leave-room |  | Menu returned | The player leaves the Zollamt (customs office) for another room or the exit. |  |  | `gm_RunGebaeudeVisit:233` |
-| 24 | Switch on room type | automatic | `room == 0x14c` | 0x14c RazziaWacheMenu | Room type 0x14c is the Razzia (raid) guard. |  | `d2_RunRazziaWacheMenu` | `gm_RunGebaeudeVisit:235` |
-| 25 | 0x14c RazziaWacheMenu | leave-room |  | Menu returned | The player leaves the Razzia (raid) guard for another room or the exit. |  |  | `gm_RunGebaeudeVisit:236` |
-| 26 | Switch on room type | automatic | `room == 0x24b` | 0x24b AlchemistMenu | Room type 0x24b is the alchemist. |  | `d2_RunAlchemistMenu` | `gm_RunGebaeudeVisit:238` |
-| 27 | 0x24b AlchemistMenu | leave-room |  | Menu returned | The player leaves the alchemist for another room or the exit. |  |  | `gm_RunGebaeudeVisit:239` |
-| 28 | Switch on room type | automatic | `room == 0x29e` | 0x29e SchneiderMenu | Room type 0x29e is the Schneider (tailor). |  | `d2_RunSchneiderMenu` | `gm_RunGebaeudeVisit:241` |
-| 29 | 0x29e SchneiderMenu | leave-room |  | Menu returned | The player leaves the Schneider (tailor) for another room or the exit. |  |  | `gm_RunGebaeudeVisit:242` |
-| 30 | Switch on room type | automatic | `room == 0x266` | 0x266 DomizilKabinettMenu | Room type 0x266 is the Domizil (residence) cabinet. |  | `d2_RunDomizilKabinettMenu` | `gm_RunGebaeudeVisit:244` |
-| 31 | 0x266 DomizilKabinettMenu | leave-room |  | Menu returned | The player leaves the Domizil (residence) cabinet for another room or the exit. |  |  | `gm_RunGebaeudeVisit:245` |
-| 32 | Switch on room type | automatic | `room == 0x256` | 0x256 DomizilKanoneMenu | Room type 0x256 is the residence cannon. |  | `d2_RunDomizilKanoneMenu` | `gm_RunGebaeudeVisit:247` |
-| 33 | 0x256 DomizilKanoneMenu | leave-room |  | Menu returned | The player leaves the residence cannon for another room or the exit. |  |  | `gm_RunGebaeudeVisit:248` |
-| 34 | Switch on room type | automatic |  | Not in this range | No case of this range matches the room type. |  |  | `gm_RunGebaeudeVisit:250` |
-| 35 | Not in this range | automatic |  | Menu returned | The room is handled by the sibling machine or by the default interior. |  |  | `gm_RunGebaeudeVisit:250` |
+| 0 | Idle | enter-room |  | Switch on room type | The visit loop reaches a room of this range. |  |  | `gm_RunGebaeudeVisit:123` |
+| 1 | Menu returned | enter-room |  | Switch on room type | The visit loop reaches the next room of this range. |  |  | `gm_RunGebaeudeVisit:123` |
+| 2 | Switch on room type | automatic | `room == 0x118` | 0x118 ParfumerieProductionMenu | Room type 0x118 is the perfumery production room. |  | `d2_RunParfumerieProductionMenu` | `gm_RunGebaeudeVisit:200` |
+| 3 | 0x118 ParfumerieProductionMenu | leave-room |  | Menu returned | The player leaves the perfumery production room for another room or the exit. |  |  | `gm_RunGebaeudeVisit:201` |
+| 4 | Switch on room type | automatic | `room == 0x120` | 0x120 WirtshausContactMenu | Room type 0x120 is the tavern host. |  | `d2_RunWirtshausContactMenu` | `gm_RunGebaeudeVisit:203` |
+| 5 | 0x120 WirtshausContactMenu | leave-room |  | Menu returned | The player leaves the tavern host for another room or the exit. |  |  | `gm_RunGebaeudeVisit:204` |
+| 6 | Switch on room type | automatic | `room == 0x12e` | 0x12e BrauenMenu | Room type 0x12e is the brewing room. |  | `d2_RunBrauenMenu` | `gm_RunGebaeudeVisit:206` |
+| 7 | 0x12e BrauenMenu | leave-room |  | Menu returned | The player leaves the brewing room for another room or the exit. |  |  | `gm_RunGebaeudeVisit:207` |
+| 8 | Switch on room type | automatic | `room == 0x10e` | 0x10e RathausMenu | Room type 0x10e is the Rathaus (town hall) hall. |  | `d2_RunRathausMenu` | `gm_RunGebaeudeVisit:209` |
+| 9 | 0x10e RathausMenu | leave-room |  | Menu returned | The player leaves the Rathaus (town hall) hall for another room or the exit. |  |  | `gm_RunGebaeudeVisit:210` |
+| 10 | Switch on room type | automatic | `room == 0x110` | 0x110 RathausCouncilMenu | Room type 0x110 is the town hall council chamber. |  | `d2_RunRathausCouncilMenu` | `gm_RunGebaeudeVisit:212` |
+| 11 | 0x110 RathausCouncilMenu | leave-room |  | Menu returned | The player leaves the town hall council chamber for another room or the exit. |  |  | `gm_RunGebaeudeVisit:213` |
+| 12 | Switch on room type | automatic | `room == 0x114` | 0x114 StadtkasseMenu | Room type 0x114 is the Stadtkasse (town treasury). |  | `d2_RunStadtkasseMenu` | `gm_RunGebaeudeVisit:215` |
+| 13 | 0x114 StadtkasseMenu | leave-room |  | Menu returned | The player leaves the Stadtkasse (town treasury) for another room or the exit. |  |  | `gm_RunGebaeudeVisit:216` |
+| 14 | Switch on room type | automatic | `room == 0x137` | 0x137 ZunftLevel2Menu | Room type 0x137 is the Zunft (guild) hall, second level. |  | `d2_RunZunftLevel2Menu` | `gm_RunGebaeudeVisit:218` |
+| 15 | 0x137 ZunftLevel2Menu | leave-room |  | Menu returned | The player leaves the Zunft (guild) hall, second level for another room or the exit. |  |  | `gm_RunGebaeudeVisit:219` |
+| 16 | Switch on room type | automatic | `room == 0x138` | 0x138 ZunftPreismanipMenu | Room type 0x138 is guild price manipulation. |  | `d2_RunZunftPreismanipMenu` | `gm_RunGebaeudeVisit:224` |
+| 17 | 0x138 ZunftPreismanipMenu | leave-room |  | Menu returned | The player leaves guild price manipulation for another room or the exit. |  |  | `gm_RunGebaeudeVisit:225` |
+| 18 | Switch on room type | automatic | `room == 0x139` | 0x139 ZunftMenu | Room type 0x139 is the guild hall. |  | `d2_RunZunftMenu` | `gm_RunGebaeudeVisit:227` |
+| 19 | 0x139 ZunftMenu | leave-room |  | Menu returned | The player leaves the guild hall for another room or the exit. |  |  | `gm_RunGebaeudeVisit:228` |
+| 20 | Switch on room type | automatic | `room == 0x145` | 0x145 WachhofRegenMenu | Room type 0x145 is the Wachhof (guard yard) recovery spot. |  | `d2_RunWachhofRegenMenu` | `gm_RunGebaeudeVisit:230` |
+| 21 | 0x145 WachhofRegenMenu | leave-room |  | Menu returned | The player leaves the Wachhof (guard yard) recovery spot for another room or the exit. |  |  | `gm_RunGebaeudeVisit:231` |
+| 22 | Switch on room type | automatic | `room == 0x146` | 0x146 ZollamtMenu | Room type 0x146 is the Zollamt (customs office). |  | `d2_RunZollamtMenu` | `gm_RunGebaeudeVisit:233` |
+| 23 | 0x146 ZollamtMenu | leave-room |  | Menu returned | The player leaves the Zollamt (customs office) for another room or the exit. |  |  | `gm_RunGebaeudeVisit:234` |
+| 24 | Switch on room type | automatic | `room == 0x14c` | 0x14c RazziaWacheMenu | Room type 0x14c is the Razzia (raid) guard. |  | `d2_RunRazziaWacheMenu` | `gm_RunGebaeudeVisit:236` |
+| 25 | 0x14c RazziaWacheMenu | leave-room |  | Menu returned | The player leaves the Razzia (raid) guard for another room or the exit. |  |  | `gm_RunGebaeudeVisit:237` |
+| 26 | Switch on room type | automatic | `room == 0x24b` | 0x24b AlchemistMenu | Room type 0x24b is the alchemist. |  | `d2_RunAlchemistMenu` | `gm_RunGebaeudeVisit:239` |
+| 27 | 0x24b AlchemistMenu | leave-room |  | Menu returned | The player leaves the alchemist for another room or the exit. |  |  | `gm_RunGebaeudeVisit:240` |
+| 28 | Switch on room type | automatic | `room == 0x29e` | 0x29e SchneiderMenu | Room type 0x29e is the Schneider (tailor). |  | `d2_RunSchneiderMenu` | `gm_RunGebaeudeVisit:242` |
+| 29 | 0x29e SchneiderMenu | leave-room |  | Menu returned | The player leaves the Schneider (tailor) for another room or the exit. |  |  | `gm_RunGebaeudeVisit:243` |
+| 30 | Switch on room type | automatic | `room == 0x266` | 0x266 DomizilKabinettMenu | Room type 0x266 is the Domizil (residence) cabinet. |  | `d2_RunDomizilKabinettMenu` | `gm_RunGebaeudeVisit:245` |
+| 31 | 0x266 DomizilKabinettMenu | leave-room |  | Menu returned | The player leaves the Domizil (residence) cabinet for another room or the exit. |  |  | `gm_RunGebaeudeVisit:246` |
+| 32 | Switch on room type | automatic | `room == 0x256` | 0x256 DomizilKanoneMenu | Room type 0x256 is the residence cannon. |  | `d2_RunDomizilKanoneMenu` | `gm_RunGebaeudeVisit:248` |
+| 33 | 0x256 DomizilKanoneMenu | leave-room |  | Menu returned | The player leaves the residence cannon for another room or the exit. |  |  | `gm_RunGebaeudeVisit:249` |
+| 34 | Switch on room type | automatic |  | Not in this range | No case of this range matches the room type. |  |  | `gm_RunGebaeudeVisit:251` |
+| 35 | Not in this range | automatic |  | Menu returned | The room is handled by the sibling machine or by the default interior. |  |  | `gm_RunGebaeudeVisit:251` |
 
 ## Events
 

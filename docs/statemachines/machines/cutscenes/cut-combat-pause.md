@@ -56,4 +56,4 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_RunTacticalCombat` | C source | RELOC | GOLDTL `0x004d9f20` | [`cut_RunTacticalCombat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_RunTacticalCombat.c) |
+| `cut_RunTacticalCombat` | C source | RELOC | GOLDTL `0x004d9f20` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |

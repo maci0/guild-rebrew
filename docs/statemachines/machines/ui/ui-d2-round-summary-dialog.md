@@ -101,7 +101,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunRoundSummaryDialog` | native disassembly | RELOC | GOLDTL `0x00541620` | [`d2_RunRoundSummaryDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunRoundSummaryDialog.c) |
+| `d2_RunRoundSummaryDialog` | native disassembly | RELOC | GOLDTL `0x00541620` | [`main_loop.c`](../../../../src/Develop/DieGildeAddOn/main/main_loop.c) |
 
 ## Notes
 

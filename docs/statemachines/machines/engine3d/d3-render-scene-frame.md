@@ -87,7 +87,7 @@ stateDiagram-v2
 | Clear viewport |  | normal | lock = 1, IDirect3DDevice8::Clear on d3_ViewportRect, frame depth range reset. |  |
 | Floor present? |  | choice | Checks whether the scene has terrain. Interiors and menu scenes have no floor, so they skip the cell visibility test. |  |
 | Floor cell visibility |  | normal | d3_UpdateFloorVisibility tests the 8x8 floor cells against the frustum and stores the visible flag and view distance per cell. |  |
-| Collect lights |  | normal | Planar reflection target cleared, d3_CollectSceneLights. Light flickers are updated when the first argument is set. |  |
+| Collect lights |  | normal | Planar reflection target cleared, d3_CollectSceneRenderLists. Light flickers are updated when the first argument is set. |  |
 | Shadows enabled? |  | choice | Checks the shadow bits of the graphics quality setting. With shadows switched off in the options no shadow textures are built this frame. |  |
 | Build shadows |  | normal | d3_BuildSceneShadows. |  |
 | Floor fog? |  | choice | Decides how the fog range is set for this frame. Only outdoor scenes with terrain get distance fog tied to the visible floor. |  |
@@ -115,8 +115,8 @@ stateDiagram-v2
 | 1 | Idle | render |  | Idle | Engine not initialised, lock held or no camera: return without drawing. |  |  | `0x0043ad44` |
 | 2 | Clear viewport | step |  | Floor present? | The cleared viewport is ready, so the frame goes on to work out which parts of the map the camera can see. |  |  | `0x0043ad85` |
 | 3 | Floor present? | automatic | `has_floor` | Floor cell visibility | An outdoor scene: mark which 8x8 floor chunks lie inside the camera view so later stages skip the rest. |  | `d3_UpdateFloorVisibility` | `0x0043ada9` |
-| 4 | Floor present? | automatic |  | Collect lights | No terrain in this scene: go straight to gathering the lights. |  | `d3_CollectSceneLights` | `0x0043adc9` |
-| 5 | Floor cell visibility | step |  | Collect lights | Floor chunks are marked; next gather the lights that shine on the visible scene. |  | `d3_CollectSceneLights` | `0x0043adc9` |
+| 4 | Floor present? | automatic |  | Collect lights | No terrain in this scene: go straight to gathering the lights. |  | `d3_CollectSceneRenderLists` | `0x0043adc9` |
+| 5 | Floor cell visibility | step |  | Collect lights | Floor chunks are marked; next gather the lights that shine on the visible scene. |  | `d3_CollectSceneRenderLists` | `0x0043adc9` |
 | 6 | Collect lights | step | `flickers` | Shadows enabled? | The caller asked for animated lights, so torches and fires change brightness before shadows are built. |  | `d3_UpdateSceneLightFlickers` | `0x0043add9` |
 | 7 | Collect lights | step |  | Shadows enabled? | The caller did not ask for flicker, for example in a paused or secondary view, so lights keep their brightness. |  |  | `0x0043add7` |
 | 8 | Shadows enabled? | automatic | `shadows` | Build shadows | Shadows are enabled in the options: build the shadow textures for the visible objects. |  | `d3_BuildSceneShadows` | `0x0043ade7` |
@@ -172,8 +172,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_RenderScene` | native disassembly | RELOC | GOLDTL `0x0043ad20` | [`d3_RenderScene.c`](../../../../src/Develop/Units/d3/d3_RenderScene.c) |
-| `d3_RenderScene` | C source | RELOC | GOLD `0x0043e200` | [`d3_RenderScene.c`](../../../../src/Develop/Units/d3/d3_RenderScene.c) |
+| `d3_RenderScene` | native disassembly | RELOC | GOLDTL `0x0043ad20` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
+| `d3_RenderScene` | C source | RELOC | GOLD `0x0043e200` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
 | `d3_RenderFloor` | native disassembly | RELOC | GOLD `0x004439e0` | [`d3_floor.c`](../../../../src/Develop/Units/d3/d3_floor.c) |
 | `d3_UpdateFloorVisibility` | native disassembly | RELOC | GOLDTL `0x00441050` | [`d3_floor.c`](../../../../src/Develop/Units/d3/d3_floor.c) |
 | `d3_UpdateAnimatedFloorMaterials` | C source | RELOC | GOLDTL `0x00440670` | [`d3_floor.c`](../../../../src/Develop/Units/d3/d3_floor.c) |

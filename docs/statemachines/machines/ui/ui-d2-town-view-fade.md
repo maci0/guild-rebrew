@@ -50,7 +50,7 @@ stateDiagram-v2
 | 1 | Fading to black (to town view) | fade-done |  | Options menu backdrop shown | The dirty rectangle is set to the whole screen. | `loop_flags = 0x24087`<br>`hud_visible = 0` | `d2_MarkDialogFormControls` `d2_ClearScreen` `d2_SetBackdropResource` `d2_ReleaseOverlaySprite` `d2_UpdateHudVisibility` `d2_StartScreenFade` | `d2_EnterMenuScreen:11` |
 | 2 | Options menu backdrop shown | to-hud |  | Fading to black (to world HUD) | The options menu loop has ended. The screen fades to black again. |  | `d2_StartScreenFade` `main_RunFrameLoop` | `d2_RestoreHudAfterPause:5` |
 | 3 | Fading to black (to world HUD) | fade-done | `exit_game` | Game is exiting | The game is shutting down during the fade, so the HUD is not restored and six frames skip rendering. | `modal_count = 6` | `d2_ClearScreen` `d2_ReleaseOverlaySprite` | `d2_RestoreHudAfterPause:9` |
-| 4 | Fading to black (to world HUD) | fade-done |  | World HUD shown | The dirty rectangle is set to the 3D viewport. | `hud_visible = 1` | `d2_ClearScreen` `d2_UpdateHudVisibility` `d2_RestoreHudPanels` `d2_MarkDialogFormControls` `d2_ReleaseOverlaySprite` `d2_StartScreenFade` | `d2_RestoreHudAfterPause:15` |
+| 4 | Fading to black (to world HUD) | fade-done |  | World HUD shown | The dirty rectangle is set to the 3D viewport. | `hud_visible = 1` | `d2_ClearScreen` `d2_UpdateHudVisibility` `d2_RestoreHudPanels` `d2_MarkDialogFormControls` `d2_ReleaseOverlaySprite` `d2_StartScreenFade` | `d2_RestoreHudAfterPause:19` |
 
 ## Events
 

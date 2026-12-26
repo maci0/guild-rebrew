@@ -91,8 +91,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_HandleBecircen` | C source | RELOC | GOLDTL `0x005d70c0` | [`gm_HandleBecircen.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleBecircen.c) |
-| `d2_ShowBecircenDialog` | C source | RELOC | GOLDTL `0x005d6ea0` | [`d2_ShowBecircenDialog.c`](../../../../src/Develop/Units/d2.v1/d2_ShowBecircenDialog.c) |
+| `gm_HandleBecircen` | C source | RELOC | GOLDTL `0x005d70c0` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
+| `d2_ShowBecircenDialog` | C source | RELOC | GOLDTL `0x005d6ea0` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 
 ## Notes
 

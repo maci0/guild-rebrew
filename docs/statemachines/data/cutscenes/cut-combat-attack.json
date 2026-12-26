@@ -164,7 +164,7 @@
         "gm_FindBestBalancedTile",
         "cm_RequestChTalkAction"
       ],
-      "src": "cut_StartCombatAttack:94",
+      "src": "cut_StartCombatAttack:98",
       "doc": "The bomb is thrown only if the host allowed it. The hosting machine at once sends the fighter to a nearby balanced tile and clears his order; if his position is off the walk map the function returns before that."
     },
     {
@@ -180,7 +180,7 @@
         "cut_RandMod",
         "sb_PlayVoice"
       ],
-      "src": "cut_StartCombatAttack:125",
+      "src": "cut_StartCombatAttack:130",
       "doc": "The target place is near enough for a throw."
     },
     {
@@ -212,7 +212,7 @@
         "ch_CreateAction",
         "cut_RandMod"
       ],
-      "src": "cut_StartCombatAttack:68",
+      "src": "cut_StartCombatAttack:70",
       "doc": "The blow misses."
     },
     {
@@ -228,7 +228,7 @@
       "calls": [
         "gm_ResolveDuelHit"
       ],
-      "src": "cut_StartCombatAttack:88",
+      "src": "cut_StartCombatAttack:92",
       "doc": "The target reacts with blood, a dodge or a fall."
     },
     {
@@ -241,14 +241,14 @@
       "calls": [
         "cut_FinishBombThrow"
       ],
-      "src": "cut_StartCombatAttack:97",
+      "src": "cut_StartCombatAttack:102",
       "doc": "The bomb leaves the hand; the fighter waits for a new order."
     },
     {
       "from": "pot",
       "to": "recover",
       "event": "impact",
-      "src": "cut_StartCombatAttack:134",
+      "src": "cut_StartCombatAttack:140",
       "doc": "The pot grenade flies.",
       "calls": [
         "cut_FinishPotThrow"
@@ -258,12 +258,12 @@
       "from": "recover",
       "to": "ready",
       "event": "recovered",
-      "src": "cut_StartCombatAttack:88",
+      "src": "cut_StartCombatAttack:92",
       "doc": "The fighter can strike again."
     }
   ],
   "notes": [
-    "cut_StartCombatAttack:90 reads the weapon record without the null check of cut_StartCombatAttack:29. That cannot crash: gm_GetEquippedCombatGear falls back to gm_LookupWeaponSpec(0), and the static weapon table gm_WeaponSpecs (GOLDTL 0x68b400, ten 0x5c byte entries, written by no code) holds id 0 as its last entry (0x68b734, animation kampf/schlagen1, bare fists). The null branches at cut_StartCombatAttack:29,59 are therefore dead code.",
-    "Before the weapon is looked at, the target's shown health (+0x24) is set to the host's value p[10] for every attack report, also for a miss or a skipped attack (cut_StartCombatAttack:25-28). Only the host clears the order of a bomb thrower (cut_StartCombatAttack:104)."
+    "cut_StartCombatAttack:94 reads the weapon record without the null check of cut_StartCombatAttack:29. That cannot crash: gm_GetEquippedCombatGear falls back to gm_LookupWeaponSpec(0), and the static weapon table gm_WeaponSpecs (GOLDTL 0x68b400, ten 0x5c byte entries, written by no code) holds id 0 as its last entry (0x68b734, animation kampf/schlagen1, bare fists). The null branches at cut_StartCombatAttack:29,59 are therefore dead code.",
+    "Before the weapon is looked at, the target's shown health (+0x24) is set to the host's value p[10] for every attack report, also for a miss or a skipped attack (cut_StartCombatAttack:25-28). Only the host clears the order of a bomb thrower (cut_StartCombatAttack:109)."
   ]
 }

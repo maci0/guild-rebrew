@@ -70,7 +70,6 @@ extern char* lpObjektePROT;
 extern int d2_BuildingUiRefreshNeeded;
 extern int gm_AllEntitiesControllable;
 extern unsigned short gm_GameTimeHour;
-extern const float gm_InitialTraitRanges[17][28];
 extern unsigned char gm_QueryFilterFlag1;
 extern unsigned char gm_QueryFilterFlag2;
 extern unsigned char gm_QueryFilterFlag3;
@@ -115,6 +114,14 @@ HE_ACTION_RECORD* he_fn_Handlung(void);
 void hp_AddProdSetting(char* building);
 void hp_RemoveProdEntry(int building_key);
 void io_FormatTextBuffer(char*, int, ...);
+void* ahm_GetWorkshopOwner(unsigned char* e);
+int gm_CheckPrivilege(int, unsigned short*, unsigned int*);
+int gm_CollectPaymentOrLiquidate(int receiverId, char* ownerEntity, int requestedAmount, char* outLog);
+float amt_CalcOfficeFavor(void*, void*, int, unsigned int);
+void cm_RequestCopyEntityData(int targetId, int sourceId, int value, int mode);
+void gm_FormatEntityTitleAndName(int id, int a, int b, char* out);
+int gm_SumQueryEntryValues(int list, unsigned char town);
+void he_PostEntityMessage(int, int, int, int, int, char*);
 
 /* The servers link these constants by name; the clients hold them as literals. */
 #define g_const_42_0 42.0f
@@ -1390,14 +1397,292 @@ int gm_InitGameData(char* dir)
 #include "Develop/DieGildeAddOn/game/event_deal.h"
 #include "Develop/DieGildeAddOn/game/game_law.h"
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
-void* ahm_GetWorkshopOwner(unsigned char* e);
-int gm_CheckPrivilege(int, unsigned short*, unsigned int*);
-int gm_CollectPaymentOrLiquidate(int receiverId, char* ownerEntity, int requestedAmount, char* outLog);
-float amt_CalcOfficeFavor(void*, void*, int, unsigned int);
-void cm_RequestCopyEntityData(int targetId, int sourceId, int value, int mode);
-void gm_FormatEntityTitleAndName(int id, int a, int b, char* out);
-int gm_SumQueryEntryValues(int list, unsigned char town);
-void he_PostEntityMessage(int, int, int, int, int, char*);
+
+typedef struct {
+	float min;
+	float max;
+} TraitRange;
+
+/* The 14 desires in amt_GetDesireByName (ai_objekte.c), matching the 14-step
+ * loop in gm_AllocSpieler writing slot + 0x88 (stride 0xc: increment, damping,
+ * score). traegheit (+0x124) has its increment and damping overwritten right
+ * after the loop. */
+typedef struct {
+	TraitRange aps;               /* 0: slot +0x088 */
+	TraitRange unversehrtheit;    /* 1: slot +0x094 */
+	TraitRange wohnung;           /* 2: slot +0x0a0 */
+	TraitRange geld;              /* 3: slot +0x0ac */
+	TraitRange beruf;             /* 4: slot +0x0b8 */
+	TraitRange vergnuegen;        /* 5: slot +0x0c4 */
+	TraitRange ansehen;           /* 6: slot +0x0d0 */
+	TraitRange amt;               /* 7: slot +0x0dc */
+	TraitRange bildung;           /* 8: slot +0x0e8 */
+	TraitRange rechtschaffenheit; /* 9: slot +0x0f4 */
+	TraitRange gemeinheit;        /* 10: slot +0x100 */
+	TraitRange sicherheit;        /* 11: slot +0x10c */
+	TraitRange fortpflanzung;     /* 12: slot +0x118 */
+	TraitRange traegheit;         /* 13: slot +0x124 */
+} InitialTraitProfile;
+
+/* Initial drive increment {min, max} ranges for the 17 occupation classes
+ * returned by gm_MapEntityStatRange (0..16). */
+const InitialTraitProfile gm_InitialTraitRanges[17] = {
+	/* Class 0: default (occupation 0, 0x52, or unmapped) */
+	{{2.0f, 3.0f},
+	 {2.0f, 3.0f},
+	 {2.0f, 3.0f},
+	 {2.0f, 3.0f},
+	 {2.0f, 3.0f},
+	 {2.0f, 3.0f},
+	 {2.0f, 3.0f},
+	 {2.0f, 3.0f},
+	 {2.0f, 3.0f},
+	 {2.0f, 3.0f},
+	 {2.0f, 3.0f},
+	 {2.0f, 3.0f},
+	 {2.0f, 3.0f},
+	 {16.0f, 24.0f}},
+	/* Class 1: occupation 0x2e..0x33 */
+	{{2.2f, 2.8f},
+	 {2.4f, 3.0f},
+	 {2.0f, 3.0f},
+	 {2.3f, 2.9f},
+	 {2.4f, 3.0f},
+	 {2.0f, 2.7f},
+	 {2.3f, 2.9f},
+	 {2.5f, 3.0f},
+	 {2.1f, 2.7f},
+	 {2.5f, 3.0f},
+	 {2.0f, 2.6f},
+	 {2.4f, 3.0f},
+	 {2.4f, 3.0f},
+	 {16.0f, 24.0f}},
+	/* Class 2: occupation 0x3a..0x3f */
+	{{2.2f, 2.8f},
+	 {2.4f, 3.0f},
+	 {2.0f, 3.0f},
+	 {2.3f, 2.9f},
+	 {2.4f, 3.0f},
+	 {2.0f, 2.7f},
+	 {2.3f, 2.9f},
+	 {2.5f, 3.0f},
+	 {2.1f, 2.7f},
+	 {2.5f, 3.0f},
+	 {2.0f, 2.6f},
+	 {2.4f, 3.0f},
+	 {2.4f, 3.0f},
+	 {16.0f, 24.0f}},
+	/* Class 3: occupation 0x40..0x45 */
+	{{2.2f, 2.8f},
+	 {2.4f, 3.0f},
+	 {2.0f, 3.0f},
+	 {2.3f, 2.9f},
+	 {2.4f, 3.0f},
+	 {2.0f, 2.7f},
+	 {2.3f, 2.9f},
+	 {2.5f, 3.0f},
+	 {2.1f, 2.7f},
+	 {2.5f, 3.0f},
+	 {2.0f, 2.6f},
+	 {2.4f, 3.0f},
+	 {2.4f, 3.0f},
+	 {16.0f, 24.0f}},
+	/* Class 4: occupation 0x46..0x4b */
+	{{2.3f, 2.8f},
+	 {2.3f, 2.8f},
+	 {2.0f, 3.0f},
+	 {2.3f, 2.8f},
+	 {2.4f, 3.0f},
+	 {2.2f, 2.9f},
+	 {2.3f, 2.9f},
+	 {2.5f, 3.0f},
+	 {2.0f, 2.6f},
+	 {2.4f, 2.8f},
+	 {2.2f, 2.8f},
+	 {2.4f, 3.0f},
+	 {2.2f, 3.0f},
+	 {16.0f, 24.0f}},
+	/* Class 5: occupation 0x22..0x27 */
+	{{2.3f, 2.8f},
+	 {2.3f, 2.8f},
+	 {2.0f, 3.0f},
+	 {2.3f, 2.8f},
+	 {2.4f, 3.0f},
+	 {2.2f, 2.9f},
+	 {2.3f, 2.9f},
+	 {2.5f, 3.0f},
+	 {2.3f, 2.8f},
+	 {2.4f, 2.8f},
+	 {2.2f, 2.8f},
+	 {2.3f, 2.8f},
+	 {2.4f, 3.0f},
+	 {16.0f, 24.0f}},
+	/* Class 6: occupation 0x13..0x18 */
+	{{2.3f, 2.8f},
+	 {2.3f, 2.8f},
+	 {2.0f, 3.0f},
+	 {2.3f, 2.8f},
+	 {2.4f, 3.0f},
+	 {2.2f, 2.9f},
+	 {2.2f, 2.7f},
+	 {2.5f, 3.0f},
+	 {2.5f, 3.0f},
+	 {2.4f, 2.7f},
+	 {2.3f, 2.9f},
+	 {2.2f, 2.8f},
+	 {2.0f, 3.0f},
+	 {16.0f, 24.0f}},
+	/* Class 7: occupation 0x0d..0x12 */
+	{{2.4f, 3.0f},
+	 {2.5f, 3.0f},
+	 {2.0f, 3.0f},
+	 {2.1f, 2.9f},
+	 {2.5f, 3.0f},
+	 {2.0f, 2.5f},
+	 {2.5f, 3.0f},
+	 {2.5f, 3.0f},
+	 {2.5f, 3.0f},
+	 {2.2f, 3.0f},
+	 {2.0f, 2.6f},
+	 {2.4f, 3.0f},
+	 {2.2f, 3.0f},
+	 {16.0f, 24.0f}},
+	/* Class 8: occupation 0x19..0x1e */
+	{{2.3f, 2.8f},
+	 {2.3f, 2.9f},
+	 {2.0f, 3.0f},
+	 {2.1f, 2.9f},
+	 {2.2f, 2.7f},
+	 {2.0f, 2.8f},
+	 {2.1f, 2.6f},
+	 {2.2f, 2.7f},
+	 {2.2f, 2.7f},
+	 {2.2f, 2.7f},
+	 {2.3f, 2.8f},
+	 {2.5f, 3.0f},
+	 {2.3f, 2.8f},
+	 {16.0f, 24.0f}},
+	/* Class 9: occupation 0x07..0x0c */
+	{{2.5f, 2.9f},
+	 {2.4f, 2.9f},
+	 {2.0f, 3.0f},
+	 {2.1f, 2.9f},
+	 {2.0f, 2.9f},
+	 {2.0f, 2.6f},
+	 {2.6f, 2.9f},
+	 {2.3f, 2.8f},
+	 {2.4f, 2.8f},
+	 {2.2f, 2.8f},
+	 {2.3f, 2.8f},
+	 {2.5f, 3.0f},
+	 {2.3f, 2.8f},
+	 {16.0f, 24.0f}},
+	/* Class 10: occupation 0x34..0x39 */
+	{{2.5f, 2.9f},
+	 {2.3f, 2.8f},
+	 {2.0f, 3.0f},
+	 {2.4f, 2.9f},
+	 {2.5f, 2.9f},
+	 {2.1f, 2.9f},
+	 {2.1f, 2.8f},
+	 {2.1f, 2.9f},
+	 {2.5f, 2.8f},
+	 {2.6f, 2.9f},
+	 {2.5f, 3.0f},
+	 {2.3f, 2.8f},
+	 {2.3f, 2.7f},
+	 {16.0f, 24.0f}},
+	/* Class 11: occupation 0x01..0x06 */
+	{{2.3f, 2.9f},
+	 {2.3f, 3.0f},
+	 {2.0f, 3.0f},
+	 {2.4f, 2.9f},
+	 {2.5f, 3.0f},
+	 {2.1f, 3.0f},
+	 {2.0f, 2.7f},
+	 {2.0f, 2.9f},
+	 {2.3f, 2.8f},
+	 {2.0f, 2.3f},
+	 {2.6f, 3.0f},
+	 {2.0f, 2.4f},
+	 {2.3f, 2.7f},
+	 {16.0f, 24.0f}},
+	/* Class 12: occupation 0x28..0x2d */
+	{{2.3f, 2.9f},
+	 {2.1f, 2.7f},
+	 {2.0f, 3.0f},
+	 {2.4f, 2.9f},
+	 {2.5f, 3.0f},
+	 {2.1f, 3.0f},
+	 {2.0f, 2.7f},
+	 {2.3f, 2.9f},
+	 {2.0f, 2.8f},
+	 {2.1f, 2.3f},
+	 {2.6f, 3.0f},
+	 {2.0f, 2.4f},
+	 {2.3f, 2.7f},
+	 {16.0f, 24.0f}},
+	/* Class 13: occupation 0x4c..0x51 */
+	{{2.3f, 2.9f},
+	 {2.1f, 2.7f},
+	 {2.0f, 3.0f},
+	 {2.4f, 2.9f},
+	 {2.5f, 3.0f},
+	 {2.1f, 3.0f},
+	 {2.0f, 2.7f},
+	 {2.3f, 2.9f},
+	 {2.0f, 2.8f},
+	 {2.1f, 2.3f},
+	 {2.6f, 3.0f},
+	 {2.0f, 2.4f},
+	 {2.3f, 2.7f},
+	 {16.0f, 24.0f}},
+	/* Class 14: occupation 0x53..0x58 */
+	{{2.0f, 3.0f},
+	 {2.0f, 3.0f},
+	 {2.0f, 3.0f},
+	 {2.0f, 3.0f},
+	 {2.0f, 3.0f},
+	 {2.0f, 3.0f},
+	 {2.0f, 3.0f},
+	 {2.0f, 3.0f},
+	 {2.0f, 3.0f},
+	 {2.0f, 3.0f},
+	 {2.0f, 3.0f},
+	 {2.0f, 3.0f},
+	 {2.0f, 3.0f},
+	 {16.0f, 24.0f}},
+	/* Class 15: occupation 0x59..0x5e */
+	{{0.0f, 0.0f},
+	 {0.0f, 0.0f},
+	 {0.0f, 0.0f},
+	 {0.0f, 0.0f},
+	 {0.0f, 0.0f},
+	 {0.0f, 0.0f},
+	 {0.0f, 0.0f},
+	 {0.0f, 0.0f},
+	 {0.0f, 0.0f},
+	 {0.0f, 0.0f},
+	 {0.0f, 0.0f},
+	 {0.0f, 0.0f},
+	 {0.0f, 0.0f},
+	 {0.0f, 0.0f}},
+	/* Class 16: occupation 0x1f..0x21 */
+	{{0.0f, 0.0f},
+	 {0.0f, 0.0f},
+	 {0.0f, 0.0f},
+	 {0.0f, 0.0f},
+	 {0.0f, 0.0f},
+	 {0.0f, 0.0f},
+	 {0.0f, 0.0f},
+	 {0.0f, 0.0f},
+	 {0.0f, 0.0f},
+	 {0.0f, 0.0f},
+	 {0.0f, 0.0f},
+	 {0.0f, 0.0f},
+	 {0.0f, 0.0f},
+	 {0.0f, 0.0f}},
+};
 #endif
 #include "spiel.h"
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
@@ -2294,7 +2579,6 @@ int gm_CalcTownSlotProductionSupply(int a, int b)
 	return sum;
 }
 
-static const float flt_1 = 1.0f;
 static const double max_price_ratio = 5.0;
 /* Slot price of one season slot: stock against the slot's base rate, clamped
  * to 0.25..5 and moved 0.4 of the way from the slot's last price. */
@@ -2331,8 +2615,9 @@ float gm_CalcMarketSlotPrice(int season, int slot)
 				((MARKET_STOCK_TABLE*) gm_SeasonTable)[season].slots[slot].basis;
 		scale *=
 			((stock > ((MARKET_STOCK_TABLE*) gm_SeasonTable)[season].slots[slot].basis && *def != 0x17)
-				 ? ((MARKET_STOCK_TABLE*) gm_SeasonTable)[season].slots[slot].basis / (stock < 1.0 ? 1.0 : stock)
-				 : flt_1);
+				 ? (float) (((MARKET_STOCK_TABLE*) gm_SeasonTable)[season].slots[slot].basis /
+							(stock < 1.0 ? 1.0 : stock))
+				 : 1.0f);
 		scale = scale > 0.25 ? scale : 0.25;
 		stock = (scale < max_price_ratio ? scale : 5.0);
 		price = (eval_ObjektPreis2Credits(id, 100) * stock - last) * 0.4f +
@@ -12706,8 +12991,6 @@ int gm_GetEntityMood(char* entity)
 
 #if !defined(REBREW_SERVER)
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-static const float flt_100_0 = 100.0f;
-
 /* Scores an entity's slot chain: matching slot types 2 and 6, plus links of the
  * queried chain that repeat with the same type, as a percentage. */
 /* ADDRESS: GOLDTL 0x0050bff0 */
@@ -12729,7 +13012,7 @@ int gm_ScoreBuildingSlotChain(unsigned char* building)
 	unsigned int id2;
 	unsigned char* def;
 	unsigned char* def2;
-	double ratio, numerator;
+	float ratio, numerator;
 	chain_count = 0;
 	match_count = 0;
 	seen = 0;
@@ -12782,7 +13065,7 @@ int gm_ScoreBuildingSlotChain(unsigned char* building)
 	ratio = chain_count;
 	numerator = match_count;
 	ratio = numerator / ratio;
-	return (ratio * flt_100_0);
+	return (ratio * 100.0f);
 }
 #endif
 
@@ -16619,7 +16902,7 @@ float gm_CalcBuildingProductivity(unsigned char* buildingData, int countArg, int
 	avg = 0.0f;
 	i = 0;
 	count = 0;
-	sum = 0.0f;
+	sum = g_const_0_0;
 	bonus = 0.0f;
 	typePrototype = (char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(int) *buildingData];
 	a = gm_GetBuildingTechEffect(buildingData, 1, 1) * 0.01 + 1.0;

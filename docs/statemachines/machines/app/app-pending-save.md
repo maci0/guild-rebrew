@@ -45,22 +45,22 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Nothing pending | request-save |  | Save title pending | A command asked for a named save; it will be written at the end of a frame. |  |  | `main_RunFrameLoop:516` |
-| 1 | Countdown running | request-save |  | Save title pending | A named save is requested while a countdown already runs. |  |  | `main_RunFrameLoop:516` |
-| 2 | Nothing pending | request-wait |  | Countdown running | Another player asked for a save-and-wait; it runs at the next frame end that allows saving. | `countdown++` |  | `cm_ExSysMessage:159` |
-| 3 | Countdown running | request-wait |  | Countdown running | A further request while the countdown runs adds one more save-and-wait frame. | `countdown++` |  | `cm_ExSysMessage:159` |
-| 4 | Save title pending | request-wait |  | Save title pending | A save-and-wait request arrives while a named save is still waiting. | `countdown++` |  | `cm_ExSysMessage:159` |
-| 5 | Save title pending | frame | `!hold && countdown > 1` | Countdown running | Saving is allowed: the named save is written and the countdown continues. | `name_kind = slot == 1 ? 1 : (slot == 0 ? 0 : 2)`<br>`countdown--`<br>`waits++` | `ls_SaveNetworkGame` `cm_SaveGameAndWait` | `main_RunFrameLoop:517` |
-| 6 | Save title pending | frame | `!hold` | Nothing pending | The title is copied and g_774988[0] is zeroed before the save. | `name_kind = slot == 1 ? 1 : (slot == 0 ? 0 : 2)`<br>`waits += countdown > 0 ? 1 : 0`<br>`countdown = 0` | `ls_SaveNetworkGame` `cm_SaveGameAndWait` | `main_RunFrameLoop:517` |
-| 7 | Countdown running | frame | `!hold && countdown > 1` | Countdown running | One more save-and-wait frame; more remain. | `countdown--`<br>`waits++` | `cm_SaveGameAndWait` | `main_RunFrameLoop:534` |
-| 8 | Countdown running | frame | `!hold` | Nothing pending | The last save-and-wait frame ran. | `countdown = 0`<br>`waits++` | `cm_SaveGameAndWait` | `main_RunFrameLoop:534` |
+| 0 | Nothing pending | request-save |  | Save title pending | A command asked for a named save; it will be written at the end of a frame. |  |  | `main_RunFrameLoop:517` |
+| 1 | Countdown running | request-save |  | Save title pending | A named save is requested while a countdown already runs. |  |  | `main_RunFrameLoop:517` |
+| 2 | Nothing pending | request-wait |  | Countdown running | Another player asked for a save-and-wait; it runs at the next frame end that allows saving. | `countdown++` |  | `cm_ExSysMessage:148` |
+| 3 | Countdown running | request-wait |  | Countdown running | A further request while the countdown runs adds one more save-and-wait frame. | `countdown++` |  | `cm_ExSysMessage:148` |
+| 4 | Save title pending | request-wait |  | Save title pending | A save-and-wait request arrives while a named save is still waiting. | `countdown++` |  | `cm_ExSysMessage:148` |
+| 5 | Save title pending | frame | `!hold && countdown > 1` | Countdown running | Saving is allowed: the named save is written and the countdown continues. | `name_kind = slot == 1 ? 1 : (slot == 0 ? 0 : 2)`<br>`countdown--`<br>`waits++` | `ls_SaveNetworkGame` `cm_SaveGameAndWait` | `main_RunFrameLoop:518` |
+| 6 | Save title pending | frame | `!hold` | Nothing pending | The title is copied and g_774988[0] is zeroed before the save. | `name_kind = slot == 1 ? 1 : (slot == 0 ? 0 : 2)`<br>`waits += countdown > 0 ? 1 : 0`<br>`countdown = 0` | `ls_SaveNetworkGame` `cm_SaveGameAndWait` | `main_RunFrameLoop:518` |
+| 7 | Countdown running | frame | `!hold && countdown > 1` | Countdown running | One more save-and-wait frame; more remain. | `countdown--`<br>`waits++` | `cm_SaveGameAndWait` | `main_RunFrameLoop:535` |
+| 8 | Countdown running | frame | `!hold` | Nothing pending | The last save-and-wait frame ran. | `countdown = 0`<br>`waits++` | `cm_SaveGameAndWait` | `main_RunFrameLoop:535` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `request-save` | Title stored in g_774988 | System message 15 (cm_ExSysMessage:128) stored the save slot in cm_SaveRequestSlot and a save title in g_774988; the frame loop saves at the end of a frame. |
-| `request-wait` | main_FrameCountdownTicks + 1 | System message 17 (cm_ExSysMessage:159) names a player other than the local one, or -1, and adds one to the frame countdown; the save-and-wait routine runs once more at a frame end. |
+| `request-save` | Title stored in g_774988 | System message 15 (cm_ExSysMessage:117) stored the save slot in cm_SaveRequestSlot and a save title in g_774988; the frame loop saves at the end of a frame. |
+| `request-wait` | main_FrameCountdownTicks + 1 | System message 17 (cm_ExSysMessage:148) names a player other than the local one, or -1, and adds one to the frame countdown; the save-and-wait routine runs once more at a frame end. |
 | `frame` | End of a frame | A frame ends and the frame loop checks whether a save is waiting. |
 
 ## Variables
@@ -77,7 +77,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `main_RunFrameLoop` | C source | RELOC | GOLDTL `0x005373e0` | [`main_RunFrameLoop.c`](../../../../src/Develop/DieGildeAddOn/game/main_RunFrameLoop.c) |
+| `main_RunFrameLoop` | C source | RELOC | GOLDTL `0x005373e0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 | `cm_ExSysMessage` | C source | RELOC | GOLDTL `0x004c9550` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes

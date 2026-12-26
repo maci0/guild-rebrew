@@ -83,7 +83,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_ShowSessionDialog` | C source | RELOC | GOLD `0x004dab50` | [`cut_ShowSessionDialog.c`](../../../../src/Develop/DieGildeAddOn/game/cut_ShowSessionDialog.c) |
+| `cut_ShowSessionDialog` | C source | RELOC | GOLD `0x004dab50` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
 
 ## Notes
 

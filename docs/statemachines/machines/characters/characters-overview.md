@@ -133,18 +133,18 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ob_HandleBepflanzung` | C source | RELOC | GOLDTL `0x005c5310` | [`ob_HandleBepflanzung.c`](../../../../src/Develop/DieGildeAddOn/game/ob_HandleBepflanzung.c) |
-| `ch_ExecuteAction` | C source | EXACT | GOLDTL `0x004054b0` | [`character.c`](../../../../src/Develop/DieGildeAddOn/game/character.c) |
-| `ch_Update` | C source | RELOC | GOLDTL `0x00405e20` | [`ch_Update.c`](../../../../src/Develop/DieGildeAddOn/game/ch_Update.c) |
-| `ch_Create` | C source | RELOC | GOLDTL `0x00403200` | [`ch_Create.c`](../../../../src/Develop/DieGildeAddOn/game/ch_Create.c) |
+| `ob_HandleBepflanzung` | C source | RELOC | GOLDTL `0x005c5310` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
+| `ch_ExecuteAction` | C source | EXACT | GOLDTL `0x004054b0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_Update` | C source | RELOC | GOLDTL `0x00405e20` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_Create` | C source | RELOC | GOLDTL `0x00403200` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
 | `rd_ConnectBuildingToSupermap` | native disassembly | RELOC | GOLDTL `0x004bd4e0` | [`plant.c`](../../../../src/Develop/DieGildeAddOn/auxillary/plant.c) |
-| `cut_UpdateCombatEffects` | native disassembly | RELOC | GOLD `0x004cf000` | [`cut_UpdateCombatEffects.c`](../../../../src/Develop/DieGildeAddOn/game/cut_UpdateCombatEffects.c) |
-| `ch_CreateCharacterAtSceneObject` | C source | RELOC | GOLDTL `0x0053b090` | [`ch_CreateCharacterAtSceneObject.c`](../../../../src/Develop/DieGildeAddOn/game/ch_CreateCharacterAtSceneObject.c) |
-| `gm_SelectEntityHeadSet` | native disassembly | RELOC | GOLDTL `0x004fda30` | [`gm_SelectEntityHeadSet.c`](../../../../src/Develop/DieGildeAddOn/game/gm_SelectEntityHeadSet.c) |
-| `ch_UpdateHeldObjectAttachment` | C source | RELOC | GOLDTL `0x004ce9e0` | [`ch_UpdateHeldObjectAttachment.c`](../../../../src/Develop/DieGildeAddOn/game/ch_UpdateHeldObjectAttachment.c) |
-| `rd_object` | C source | RELOC | GOLDTL `0x00447110` | [`rd_object.c`](../../../../src/Develop/Units/d3/rd_object.c) |
+| `cut_UpdateCombatEffects` | native disassembly | RELOC | GOLD `0x004cf000` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
+| `ch_CreateCharacterAtSceneObject` | C source | RELOC | GOLDTL `0x0053b090` | [`main_chargen.c`](../../../../src/Develop/DieGildeAddOn/main/main_chargen.c) |
+| `gm_SelectEntityHeadSet` | native disassembly | RELOC | GOLDTL `0x004fda30` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
+| `ch_UpdateHeldObjectAttachment` | C source | RELOC | GOLDTL `0x004ce9e0` | [`gm_entity_lookup.c`](../../../../src/Develop/DieGildeAddOn/game/gm_entity_lookup.c) |
+| `rd_object` | C source | RELOC | GOLDTL `0x00447110` | [`d3_interface_io.c`](../../../../src/Develop/Units/d3/d3_interface_io.c) |
 | `ch_StartMovement` | C source | RELOC | GOLDTL `0x004c5da0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `ch_StepToTargetPosition` | C source | RELOC | GOLDTL `0x00405760` | [`ch_StepToTargetPosition.c`](../../../../src/Develop/DieGildeAddOn/game/ch_StepToTargetPosition.c) |
+| `ch_StepToTargetPosition` | C source | RELOC | GOLDTL `0x00405760` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
 
 ## Sub-machines
 

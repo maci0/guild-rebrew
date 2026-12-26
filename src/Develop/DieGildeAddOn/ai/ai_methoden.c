@@ -3067,13 +3067,14 @@ int ai_StartBetriebUpgraden(int actionKind, char* actor, int busy, Blk24* out1, 
 		b2.kind = one;
 		b2.a = upgrade_container_id;
 		b2.b = one;
+		b2.f = 0.44f;
 	}
 	else {
 		b2.kind = 4;
 		b2.a = ((BUILDING_RECORD*) building)->entity_id.s32;
 		b2.b = one;
+		b2.f = 0.44f;
 	}
-	b2.f = b1.f;
 	found = ai_SelectBestMethod(0x15, *(unsigned short*) actor, one, &b1, &b2);
 	if (found == 0) {
 		return 0;

@@ -64,7 +64,7 @@ stateDiagram-v2
 | Player turn begin sequence |  | normal | gm_BeginPlayerTurn runs once when a new round starts for the local player. It fades out, syncs with the host, makes sure the standing round actions exist, shows the round scroll, settles event costs, queues random events and resets per round NPC data. | [Player turn begin sequence](player-turn-begin.md) |
 | Random turn event dispatcher |  | normal | Routes one random turn event (Zufallsereignis) for an entity to one of 69 handlers. gm_SendRandomTurnEvents queues the events as action 0x42 packets and gm_DispatchEntityMessage runs the handler when the action fires. | [Random turn event dispatcher](entity-turn-event-dispatch.md) |
 | Round change update |  | normal | gm_RunRoundUpdate runs once when a round (game year turn) ends: it clears the per round flags of all 768 characters, shows the round start form, and on the host runs the yearly passes (buildings, ageing, taxes, offices, titles, economy, disasters, immigrants) before the next round begins. | [Round change update](round-update.md) |
-| Shift hour latch |  | normal | gm_UpdateWorkerArrival acts once per character at 7:00, 12:00 and 18:00. Bit 0x1000 of the character flags at +0x1b4 remembers that the hour was handled; any other hour clears it. | [Shift hour latch](worker-hour-latch.md) |
+| Shift hour latch |  | normal | ai_ClearWorkerAiFlag acts once per character at 7:00, 12:00 and 18:00. Bit 0x1000 of the character flags at +0x1b4 remembers that the hour was handled; any other hour clears it. | [Shift hour latch](worker-hour-latch.md) |
 | Timed special object expiry |  | normal | Special objects with a duration (potions, scents, protective items in use) carry a minute counter. gm_TickStampedItems visits 32 character slots per call, subtracts the elapsed game minutes and, when the time is up, switches the object off, tells the player and removes it. | [Timed special object expiry](timed-object-expiry.md) |
 
 ## Transitions
@@ -113,14 +113,14 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `gm_UpdateAmbientAnimals` | C source | RELOC | GOLDTL `0x004bbd70` | [`animals.c`](../../../../src/Develop/DieGildeAddOn/auxillary/animals.c) |
-| `gm_UpdateWeatherAndSky` | C source | RELOC | GOLDTL `0x0052a3a0` | [`gm_UpdateWeatherAndSky.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateWeatherAndSky.c) |
-| `gm_AdvanceGameClock` | C source | RELOC | GOLDTL `0x00538060` | [`gm_AdvanceGameClock.c`](../../../../src/Develop/DieGildeAddOn/game/gm_AdvanceGameClock.c) |
+| `gm_UpdateWeatherAndSky` | C source | RELOC | GOLDTL `0x0052a3a0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `gm_AdvanceGameClock` | C source | RELOC | GOLDTL `0x00538060` | [`main_init.c`](../../../../src/Develop/DieGildeAddOn/main/main_init.c) |
 | `gm_UpdateAmbientAudio` | C source | RELOC | GOLDTL `0x004c16c0` | [`sound_control.c`](../../../../src/Develop/DieGildeAddOn/game/sound_control.c) |
-| `gm_BeginPlayerTurn` | native disassembly | RELOC | GOLDTL `0x00540020` | [`gm_BeginPlayerTurn.c`](../../../../src/Develop/DieGildeAddOn/game/gm_BeginPlayerTurn.c) |
+| `gm_BeginPlayerTurn` | native disassembly | RELOC | GOLDTL `0x00540020` | [`main_loop.c`](../../../../src/Develop/DieGildeAddOn/main/main_loop.c) |
 | `gm_DispatchEntityMessage` | C source | RELOC | GOLDTL `0x004bbbd0` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_RunRoundUpdate` | C source | RELOC | GOLDTL `0x00543080` | [`gm_RunRoundUpdate.c`](../../../../src/Develop/DieGildeAddOn/game/gm_RunRoundUpdate.c) |
-| `gm_UpdateWorkerArrival` | C source | RELOC | GOLDTL `0x004833a0` | [`gm_UpdateWorkerArrival.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateWorkerArrival.c) |
-| `gm_TickStampedItems` | C source | RELOC | GOLDTL `0x005c6310` | [`gm_TickStampedItems.c`](../../../../src/Develop/DieGildeAddOn/game/gm_TickStampedItems.c) |
+| `gm_RunRoundUpdate` | C source | RELOC | GOLDTL `0x00543080` | [`main_loop.c`](../../../../src/Develop/DieGildeAddOn/main/main_loop.c) |
+| `ai_ClearWorkerAiFlag` | C source | RELOC | GOLDTL `0x004833a0` | [`ai_meister_ops.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister_ops.c) |
+| `gm_TickStampedItems` | C source | RELOC | GOLDTL `0x005c6310` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Sub-machines
 
@@ -132,7 +132,7 @@ stateDiagram-v2
 - [Player turn begin sequence](player-turn-begin.md): gm_BeginPlayerTurn runs once when a new round starts for the local player. It fades out, syncs with the host, makes sure the standing round actions exist, shows the round scroll, settles event costs, queues random events and resets per round NPC data.
 - [Random turn event dispatcher](entity-turn-event-dispatch.md): Routes one random turn event (Zufallsereignis) for an entity to one of 69 handlers. gm_SendRandomTurnEvents queues the events as action 0x42 packets and gm_DispatchEntityMessage runs the handler when the action fires.
 - [Round change update](round-update.md): gm_RunRoundUpdate runs once when a round (game year turn) ends: it clears the per round flags of all 768 characters, shows the round start form, and on the host runs the yearly passes (buildings, ageing, taxes, offices, titles, economy, disasters, immigrants) before the next round begins.
-- [Shift hour latch](worker-hour-latch.md): gm_UpdateWorkerArrival acts once per character at 7:00, 12:00 and 18:00. Bit 0x1000 of the character flags at +0x1b4 remembers that the hour was handled; any other hour clears it.
+- [Shift hour latch](worker-hour-latch.md): ai_ClearWorkerAiFlag acts once per character at 7:00, 12:00 and 18:00. Bit 0x1000 of the character flags at +0x1b4 remembers that the hour was handled; any other hour clears it.
 - [Timed special object expiry](timed-object-expiry.md): Special objects with a duration (potions, scents, protective items in use) carry a minute counter. gm_TickStampedItems visits 32 character slots per call, subtracts the elapsed game minutes and, when the time is up, switches the object off, tells the player and removes it.
 
 ## Notes

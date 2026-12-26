@@ -92,10 +92,10 @@ stateDiagram-v2
 | 16 | Stop | automatic |  | Free slot | The finished animation is removed from the model and the slot becomes free. slot+0x74 &= ~0x02. d3_ApplyAnimDelta runs when anim+0x169 is 0. |  | `d3_ApplyAnimDelta` `d3_RemoveObjectAnimation` | `0x00432c67` |
 | 17 | Attached, not playing | set-frame |  | Attached, not playing | Code pins a waiting animation to a chosen frame, for example to show a specific pose. Index is clamped to frame_count - 1. The clock is 0, or the frame duration minus 1 on the last frame. |  | `d3_StepAnimFrame` `d3_InvalidateSubTreeFlags` | `d3_SetAnimFrame:20` |
 | 18 | Finished, kept | set-frame |  | Finished, kept | Code pins a finished animation to a chosen frame, for example to show a specific pose. |  | `d3_StepAnimFrame` `d3_InvalidateSubTreeFlags` | `d3_SetAnimFrame:20` |
-| 19 | Attached, not playing | release |  | Free slot | The model is torn down, so its waiting animation is given back. |  | `d3_ReleaseAnim` | `d3_ReleaseObjectResources:46` |
-| 20 | Finished, kept | release |  | Free slot | The model is torn down, so its frozen animation is given back. |  | `d3_ReleaseAnim` | `d3_ReleaseObjectResources:46` |
-| 21 | Playing forward | release |  | Free slot | The model is torn down while the animation plays. The slot is emptied. |  | `d3_ReleaseAnim` | `d3_ReleaseObjectResources:46` |
-| 22 | Playing backward | release |  | Free slot | The model is torn down while the animation plays backward. The slot is emptied. |  | `d3_ReleaseAnim` | `d3_ReleaseObjectResources:46` |
+| 19 | Attached, not playing | release |  | Free slot | The model is torn down, so its waiting animation is given back. |  | `d3_ReleaseAnim` | `d3_ReleaseObjectResources:50` |
+| 20 | Finished, kept | release |  | Free slot | The model is torn down, so its frozen animation is given back. |  | `d3_ReleaseAnim` | `d3_ReleaseObjectResources:50` |
+| 21 | Playing forward | release |  | Free slot | The model is torn down while the animation plays. The slot is emptied. |  | `d3_ReleaseAnim` | `d3_ReleaseObjectResources:50` |
+| 22 | Playing backward | release |  | Free slot | The model is torn down while the animation plays backward. The slot is emptied. |  | `d3_ReleaseAnim` | `d3_ReleaseObjectResources:50` |
 | 23 | Attached, not playing | walk-resume | `opt_reverse` | Playing backward | A walking character starts moving again and its walk animation plays backward from where it stood. |  |  | `0x0040ad32` |
 | 24 | Attached, not playing | walk-resume |  | Playing forward | A walking character starts moving again and its walk animation plays on from where it stood. |  |  | `0x0040b227` |
 | 25 | Finished, kept | walk-resume | `opt_reverse` | Playing backward | A walking character starts moving again and its walk animation plays backward from where it stood. |  |  | `0x0040ad32` |
@@ -139,12 +139,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateSceneObjectAnimCallback` | native disassembly | RELOC | GOLDTL `0x00432480` | [`d3_anim_frames.c`](../../../../src/Develop/Units/d3/d3_anim_frames.c) |
-| `d3_AttachAnimationToContext` | C source | RELOC | GOLDTL `0x00434970` | [`d3_anim_frames.c`](../../../../src/Develop/Units/d3/d3_anim_frames.c) |
-| `d3_StepAnimFrame` | C source | EXACT | GOLDTL `0x004321a0` | [`d3_anim_frames.c`](../../../../src/Develop/Units/d3/d3_anim_frames.c) |
-| `d3_SetAnimFrame` | C source | RELOC | GOLDTL `0x00436a00` | [`d3_anim_frames.c`](../../../../src/Develop/Units/d3/d3_anim_frames.c) |
-| `d3_ReleaseObjectResources` | C source | RELOC | GOLDTL `0x00439c90` | [`d3_object.c`](../../../../src/Develop/Units/d3/d3_object.c) |
-| `ch_WalkOnPath58` | native disassembly | RELOC | GOLDTL `0x0040aa00` | [`ch_WalkOnPath58.c`](../../../../src/Develop/DieGildeAddOn/game/ch_WalkOnPath58.c) |
+| `d3_UpdateSceneObjectAnimCallback` | native disassembly | RELOC | GOLDTL `0x00432480` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
+| `d3_AttachAnimationToContext` | C source | RELOC | GOLDTL `0x00434970` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
+| `d3_StepAnimFrame` | C source | EXACT | GOLDTL `0x004321a0` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
+| `d3_SetAnimFrame` | C source | RELOC | GOLDTL `0x00436a00` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
+| `d3_ReleaseObjectResources` | C source | RELOC | GOLDTL `0x00439c90` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
+| `ch_WalkOnPath58` | native disassembly | RELOC | GOLDTL `0x0040aa00` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
 
 ## Sub-machines
 

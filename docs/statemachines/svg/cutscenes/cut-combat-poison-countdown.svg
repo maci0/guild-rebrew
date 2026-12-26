@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 487 512" width="487" height="512" role="img" aria-labelledby="t d" data-machine="cut-combat-poison-countdown" data-key="6ad7f8e8fdc4" data-body="0 74 487 438">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 487 512" width="487" height="512" role="img" aria-labelledby="t d" data-machine="cut-combat-poison-countdown" data-key="6477c732d275" data-body="0 74 487 438">
 <title id="t">Lingering damage of a fighter</title><desc id="d">A fighter hit by weapon 0x16e keeps losing health for a few intervals. The hosting machine counts them down every 350 ticks. That the weapon is poison is inferred from this effect.</desc>
 <style>
 .fa-bg{fill:#0a1130}

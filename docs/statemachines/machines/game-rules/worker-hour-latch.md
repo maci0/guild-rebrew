@@ -4,7 +4,7 @@ Generated from [`data/game-rules/worker-hour-latch.json`](../../data/game-rules/
 
 [Atlas](../../README.md) / [game-rules](README.md) / [All systems of the game](../app/game-systems.md) / [Game rules overview](game-rules-overview.md) / [Rounds, time and weather](map-game-rules-time.md)
 
-gm_UpdateWorkerArrival acts once per character at 7:00, 12:00 and 18:00. Bit 0x1000 of the character flags at +0x1b4 remembers that the hour was handled; any other hour clears it.
+ai_ClearWorkerAiFlag acts once per character at 7:00, 12:00 and 18:00. Bit 0x1000 of the character flags at +0x1b4 remembers that the hour was handled; any other hour clears it.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/worker-hour-latch)
 
@@ -39,17 +39,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Armed | update | `(hour == 7 \|\| hour == 12 \|\| hour == 18) && servant_found && lucky` | Handled this hour | At a shift hour the first churchyard helper of the same building is picked and, one time in four, its script flag is set to 0. Its script, not read here, decides what it then does. | `latched = 1`<br>`triggers++` | `he_SetEntityScriptFlag` | `gm_UpdateWorkerArrival:25` |
-| 1 | Armed | update | `hour == 7 \|\| hour == 12 \|\| hour == 18` | Handled this hour | A shift hour without an idle helper or without luck still sets the latch. | `latched = 1` |  | `gm_UpdateWorkerArrival:15` |
-| 2 | Armed | update |  | Armed | No shift begins at this hour, so nobody is called. Shift hours are 7:00, 12:00 and 18:00. |  |  | `gm_UpdateWorkerArrival:9` |
-| 3 | Handled this hour | update | `hour == 7 \|\| hour == 12 \|\| hour == 18` | Handled this hour | Same hour again: nothing happens. |  |  | `gm_UpdateWorkerArrival:12` |
-| 4 | Handled this hour | update |  | Armed | The hour has passed and the latch is cleared for the next shift hour. | `latched = 0` |  | `gm_UpdateWorkerArrival:9` |
+| 0 | Armed | update | `(hour == 7 \|\| hour == 12 \|\| hour == 18) && servant_found && lucky` | Handled this hour | At a shift hour the first churchyard helper of the same building is picked and, one time in four, its script flag is set to 0. Its script, not read here, decides what it then does. | `latched = 1`<br>`triggers++` | `he_SetEntityScriptFlag` | `ai_ClearWorkerAiFlag:27` |
+| 1 | Armed | update | `hour == 7 \|\| hour == 12 \|\| hour == 18` | Handled this hour | A shift hour without an idle helper or without luck still sets the latch. | `latched = 1` |  | `ai_ClearWorkerAiFlag:15` |
+| 2 | Armed | update |  | Armed | No shift begins at this hour, so nobody is called. Shift hours are 7:00, 12:00 and 18:00. |  |  | `ai_ClearWorkerAiFlag:9` |
+| 3 | Handled this hour | update | `hour == 7 \|\| hour == 12 \|\| hour == 18` | Handled this hour | Same hour again: nothing happens. |  |  | `ai_ClearWorkerAiFlag:12` |
+| 4 | Handled this hour | update |  | Armed | The hour has passed and the latch is cleared for the next shift hour. | `latched = 0` |  | `ai_ClearWorkerAiFlag:9` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `update` | gm_UpdateWorkerArrival(entity) | Per character update. |
+| `update` | ai_ClearWorkerAiFlag(entity) | Per character update. |
 
 ## Variables
 
@@ -65,7 +65,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_UpdateWorkerArrival` | C source | RELOC | GOLDTL `0x004833a0` | [`gm_UpdateWorkerArrival.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateWorkerArrival.c) |
+| `ai_ClearWorkerAiFlag` | C source | RELOC | GOLDTL `0x004833a0` | [`ai_meister_ops.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister_ops.c) |
 
 ## Notes
 

@@ -159,7 +159,7 @@
         "d2_CloseWindow"
       ],
       "doc": "The slot lost its item type: destroy every element and close the extra window.",
-      "src": "d2_UpdateProduktionSlotTile:169"
+      "src": "d2_UpdateProduktionSlotTile:201"
     }
   ],
   "notes": [

@@ -128,7 +128,7 @@
       "actions": [
         "fired = 0"
       ],
-      "src": "ch_AttachAni:48",
+      "src": "ch_AttachAni:44",
       "doc": "A new animation was attached, so the callback may fire again for it."
     },
     {

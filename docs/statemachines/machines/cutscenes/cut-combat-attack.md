@@ -55,15 +55,15 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Ready | attack | `valid` | Choosing the attack | The fighter carries out his attack order. |  |  | `cut_StartCombatAttack:16` |
 | 1 | Ready | attack |  | Ready | The order is already gone. |  |  | `cut_StartCombatAttack:19` |
-| 2 | Choosing the attack | automatic | `weapon == 3 && hit` | Throwing a bomb | The bomb is thrown only if the host allowed it. The hosting machine at once sends the fighter to a nearby balanced tile and clears his order; if his position is off the walk map the function returns before that. |  | `ch_CreateQueuedAction` `d3sm_3D2SuperMap` `gm_FindBestBalancedTile` `cm_RequestChTalkAction` | `cut_StartCombatAttack:94` |
-| 3 | Choosing the attack | automatic | `weapon == 4 && in_range` | Throwing a pot grenade | The target place is near enough for a throw. | `order_kept = 0` | `ch_CreateQueuedAction` `ch_CreateAction` `cut_RandMod` `sb_PlayVoice` | `cut_StartCombatAttack:125` |
+| 2 | Choosing the attack | automatic | `weapon == 3 && hit` | Throwing a bomb | The bomb is thrown only if the host allowed it. The hosting machine at once sends the fighter to a nearby balanced tile and clears his order; if his position is off the walk map the function returns before that. |  | `ch_CreateQueuedAction` `d3sm_3D2SuperMap` `gm_FindBestBalancedTile` `cm_RequestChTalkAction` | `cut_StartCombatAttack:98` |
+| 3 | Choosing the attack | automatic | `weapon == 4 && in_range` | Throwing a pot grenade | The target place is near enough for a throw. | `order_kept = 0` | `ch_CreateQueuedAction` `ch_CreateAction` `cut_RandMod` `sb_PlayVoice` | `cut_StartCombatAttack:130` |
 | 4 | Choosing the attack | automatic | `weapon < 3 && in_range && idle && hit` | Striking | The blow hits. The health bar of the target drops at once. | `target_health = target_health - damage`<br>`order_kept = weapon == 2 ? 0 : 1` | `gm_RandomMod` `d3snd_QueueSound` `ch_CreateQueuedAction` `ch_CreateAction` `cut_RandMod` | `cut_StartCombatAttack:56` |
-| 5 | Choosing the attack | automatic | `weapon < 3 && in_range && idle` | Striking | The blow misses. |  | `gm_RandomMod` `d3snd_QueueSound` `ch_CreateQueuedAction` `ch_CreateAction` `cut_RandMod` | `cut_StartCombatAttack:68` |
+| 5 | Choosing the attack | automatic | `weapon < 3 && in_range && idle` | Striking | The blow misses. |  | `gm_RandomMod` `d3snd_QueueSound` `ch_CreateQueuedAction` `ch_CreateAction` `cut_RandMod` | `cut_StartCombatAttack:70` |
 | 6 | Choosing the attack | automatic |  | Ready | The fighter is too far away or still busy, so nothing is shown. |  |  | `cut_StartCombatAttack:44` |
-| 7 | Striking | impact |  | Catching breath | The target reacts with blood, a dodge or a fall. |  | `gm_ResolveDuelHit` | `cut_StartCombatAttack:88` |
-| 8 | Throwing a bomb | impact |  | Ready | The bomb leaves the hand; the fighter waits for a new order. | `order_kept = 0` | `cut_FinishBombThrow` | `cut_StartCombatAttack:97` |
-| 9 | Throwing a pot grenade | impact |  | Catching breath | The pot grenade flies. |  | `cut_FinishPotThrow` | `cut_StartCombatAttack:134` |
-| 10 | Catching breath | recovered |  | Ready | The fighter can strike again. |  |  | `cut_StartCombatAttack:88` |
+| 7 | Striking | impact |  | Catching breath | The target reacts with blood, a dodge or a fall. |  | `gm_ResolveDuelHit` | `cut_StartCombatAttack:92` |
+| 8 | Throwing a bomb | impact |  | Ready | The bomb leaves the hand; the fighter waits for a new order. | `order_kept = 0` | `cut_FinishBombThrow` | `cut_StartCombatAttack:102` |
+| 9 | Throwing a pot grenade | impact |  | Catching breath | The pot grenade flies. |  | `cut_FinishPotThrow` | `cut_StartCombatAttack:140` |
+| 10 | Catching breath | recovered |  | Ready | The fighter can strike again. |  |  | `cut_StartCombatAttack:92` |
 
 ## Events
 
@@ -90,7 +90,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_StartCombatAttack` | C source | RELOC | GOLDTL `0x004d8200` | [`cut_StartCombatAttack.c`](../../../../src/Develop/DieGildeAddOn/game/cut_StartCombatAttack.c) |
+| `cut_StartCombatAttack` | C source | RELOC | GOLDTL `0x004d8200` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
 
 ## Sub-machines
 
@@ -98,5 +98,5 @@ stateDiagram-v2
 
 ## Notes
 
-- cut_StartCombatAttack:90 reads the weapon record without the null check of cut_StartCombatAttack:29. That cannot crash: gm_GetEquippedCombatGear falls back to gm_LookupWeaponSpec(0), and the static weapon table gm_WeaponSpecs (GOLDTL 0x68b400, ten 0x5c byte entries, written by no code) holds id 0 as its last entry (0x68b734, animation kampf/schlagen1, bare fists). The null branches at cut_StartCombatAttack:29,59 are therefore dead code.
-- Before the weapon is looked at, the target's shown health (+0x24) is set to the host's value p[10] for every attack report, also for a miss or a skipped attack (cut_StartCombatAttack:25-28). Only the host clears the order of a bomb thrower (cut_StartCombatAttack:104).
+- cut_StartCombatAttack:94 reads the weapon record without the null check of cut_StartCombatAttack:29. That cannot crash: gm_GetEquippedCombatGear falls back to gm_LookupWeaponSpec(0), and the static weapon table gm_WeaponSpecs (GOLDTL 0x68b400, ten 0x5c byte entries, written by no code) holds id 0 as its last entry (0x68b734, animation kampf/schlagen1, bare fists). The null branches at cut_StartCombatAttack:29,59 are therefore dead code.
+- Before the weapon is looked at, the target's shown health (+0x24) is set to the host's value p[10] for every attack report, also for a miss or a skipped attack (cut_StartCombatAttack:25-28). Only the host clears the order of a bomb thrower (cut_StartCombatAttack:109).

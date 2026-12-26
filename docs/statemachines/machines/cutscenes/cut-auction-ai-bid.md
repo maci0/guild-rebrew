@@ -48,9 +48,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Listening | ask |  | Still in the race? | A new round begins. | `bid = 0` |  | `cut_HandleAuctionEvent:10` |
-| 1 | Still in the race? | automatic | `listed == 0 \|\| dropped_out \|\| !record_found` | No bid | He is not a bidder, has already given up, or his record cannot be found. |  |  | `cut_HandleAuctionEvent:15` |
-| 2 | Still in the race? | automatic |  | Can he afford it? | He works out his limit. | `budget = min(wealth / 100 * share, price + counter * 32000)` | `gm_AccumulateTyped2` | `cut_HandleAuctionEvent:28` |
+| 0 | Listening | ask |  | Still in the race? | A new round begins. | `bid = 0` |  | `cut_HandleAuctionEvent:12` |
+| 1 | Still in the race? | automatic | `listed == 0 \|\| dropped_out \|\| !record_found` | No bid | He is not a bidder, has already given up, or his record cannot be found. |  |  | `cut_HandleAuctionEvent:17` |
+| 2 | Still in the race? | automatic |  | Can he afford it? | He works out his limit. | `budget = min(wealth / 100 * share, price + counter * 32000)` | `gm_AccumulateTyped2` | `cut_HandleAuctionEvent:30` |
 | 3 | Can he afford it? | automatic | `budget < price` | No bid | The price is above his limit. |  |  | `cut_HandleAuctionEvent:33` |
 | 4 | Can he afford it? | automatic | `roll <= price / max(1, budget / 100)` | No bid | The price is close to his limit and he loses interest. |  |  | `cut_HandleAuctionEvent:36` |
 | 5 | Can he afford it? | automatic |  | Bid made | He raises the price, but never to more than about double. | `bid = price + (min(budget, price * 2) - price) / 100 * spread * counter / 10` |  | `cut_HandleAuctionEvent:44` |
@@ -81,9 +81,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_HandleAuctionEvent` | C source | RELOC | GOLDTL `0x004e3ff0` | [`cut_HandleAuctionEvent.c`](../../../../src/Develop/DieGildeAddOn/game/cut_HandleAuctionEvent.c) |
+| `cut_HandleAuctionEvent` | C source | RELOC | GOLDTL `0x004e3ff0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
 
 ## Notes
 
 - The result is raised by its remainder modulo 32 (cut_HandleAuctionEvent:45); the model leaves this out.
-- The wealth share is rolled twice (cut_HandleAuctionEvent:30,31), once for the comparison and once for the value, so the final limit can differ a little from the compared one.
+- The wealth share is rolled twice (cut_HandleAuctionEvent:31-32), once for the comparison and once for the value, so the final limit can differ a little from the compared one.

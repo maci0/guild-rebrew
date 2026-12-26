@@ -55,7 +55,7 @@ stateDiagram-v2
 | 6 | Offset pending | apply | `in_active_scene` | No offset pending | A walking character drops the offset. | `applied = 0` |  | `ch_UpdatePendingPositions:28` |
 | 7 | Offset pending | apply |  | Offset pending | The character is not in the visible scene, so the push keeps waiting. |  |  | `ch_UpdatePendingPositions:12` |
 | 8 | No offset pending | apply |  | No offset pending | No push is stored, so the character stays where it is. |  |  | `ch_UpdatePendingPositions:12` |
-| 9 | Offset pending | sync | `in_active_scene` | Offset pending | The character is drawn a little aside while the push still waits. The offset is written as the node's local offset and is not cleared. |  | `d3_SetObjectPosition` | `ch_UpdateCharacterObjectPositions:10` |
+| 9 | Offset pending | sync | `in_active_scene` | Offset pending | The character is drawn a little aside while the push still waits. The offset is written as the node's local offset and is not cleared. |  | `d3_SetObjectOffset` | `ch_UpdateCharacterObjectPositions:10` |
 | 10 | Offset pending | sync |  | Offset pending | The position copy does not touch the stored push. |  |  | `ch_UpdateCharacterObjectPositions:9` |
 | 11 | No offset pending | sync |  | No offset pending | The position copy runs with no push stored. |  |  | `ch_UpdateCharacterObjectPositions:9` |
 
@@ -81,9 +81,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_ApplyCharacterSeparation` | native disassembly | RELOC | GOLDTL `0x00402d00` | [`ch_ApplyCharacterSeparation.c`](../../../../src/Develop/DieGildeAddOn/game/ch_ApplyCharacterSeparation.c) |
-| `ch_UpdatePendingPositions` | C source | RELOC | GOLDTL `0x00403040` | [`ch_UpdatePendingPositions.c`](../../../../src/Develop/DieGildeAddOn/game/ch_UpdatePendingPositions.c) |
-| `ch_UpdateCharacterObjectPositions` | C source | RELOC | GOLDTL `0x00402ff0` | [`ch_UpdateCharacterObjectPositions.c`](../../../../src/Develop/DieGildeAddOn/game/ch_UpdateCharacterObjectPositions.c) |
+| `ch_ApplyCharacterSeparation` | native disassembly | RELOC | GOLDTL `0x00402d00` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_UpdatePendingPositions` | C source | RELOC | GOLDTL `0x00403040` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_UpdateCharacterObjectPositions` | C source | RELOC | GOLDTL `0x00402ff0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
 
 ## Notes
 

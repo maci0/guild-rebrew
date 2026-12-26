@@ -88,4 +88,4 @@ stateDiagram-v2
 - Seconds and minutes are assumed non-negative by the code: the C remainder of a negative sum stays negative.
 - spiel.c compiles gm_GetSeason and gm_PackGameTime for all targets, but only the clients have rows for them, all EXACT. gm_GetSeason (year % 4): GOLD 0x004fe350, GOLDDE 0x004fe350, GOLDTL 0x00500e20 and GOLDDETL 0x004ec530. gm_PackGameTime (year + 0x578 with month season * 3 + 1): GOLD 0x004fe2c0, GOLDDE 0x004fe2c0, GOLDTL 0x00500d60 and GOLDDETL 0x004ec4a0.
 - gm_DaytimeMinutesBetween (gm_DaytimeMinutesBetween:1) counts only the minutes between 06:00 and 23:00 of each round: 360 and 1380 are the clamps and 1020 is one full day. This is the working day used for durations.
-- Buildings of prototype 4 to 7 store a copy of the clock block when they are created (gm_AllocGebaeude:440).
+- Buildings of prototype 4 to 7 store a copy of the clock block when they are created (gm_AllocGebaeude:421).

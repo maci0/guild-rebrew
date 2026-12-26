@@ -44,12 +44,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | launch |  | Flying | A cannon shot starts. The setter is not covered by this machine; d3_UpdateCannonProjectiles:47 is where the update loop tests for state 1. | `steps = 0`<br>`has_energy = 0` |  | `d3_UpdateCannonProjectiles:47` |
+| 0 | Idle | launch |  | Flying | A cannon shot starts. The setter is not covered by this machine; d3_UpdateCannonProjectiles:50 is where the update loop tests for state 1. | `steps = 0`<br>`has_energy = 0` |  | `d3_UpdateCannonProjectiles:50` |
 | 1 | Flying | step | `!on_map` | Left the map | The ball position at the start of the call is no longer over the map. The shot is written off with zero energy. The map test runs once per call, before the substep loop. | `has_energy = 0`<br>returns `0` |  | `0x005e98ea` |
 | 2 | Flying | step | `terrain_hit && steps > 50` | Hit terrain | A substep's flight path crossed the terrain (height plus clearance above the point). The first 50 steps are exempt so the ball cannot hit the ground right at the muzzle. | `has_energy = 1`<br>returns `0` |  | `0x005e9d64` |
-| 3 | Flying | step |  | Flying | The ball catches up with the game clock: the step function runs one integration substep under gravity and drag for every tick from +0x60 to gm_GameTicks (0x006b7fac), stopping early at a terrain hit, so one call can move the ball many steps or none. The model is then placed at the new position. | `steps++`<br>returns `1` | `d3_TraceTerrainSegment` `d3_CreateSceneModelObject` `d3_SetNodePosition` | `d3_UpdateCannonProjectiles:72` |
-| 4 | Left the map | collect |  | Idle | The ball model is removed and the owner's shot record is marked -1 (no target reached) before its callback runs. |  | `d3_DestroyObject` | `d3_UpdateCannonProjectiles:86` |
-| 5 | Hit terrain | collect |  | Idle | The ball model is removed and gm_ApplyCannonImpact deals the damage at the impact point; then the owner's callback is told which ball landed. |  | `d3_DestroyObject` `gm_ApplyCannonImpact` | `d3_UpdateCannonProjectiles:107` |
+| 3 | Flying | step |  | Flying | The ball catches up with the game clock: the step function runs one integration substep under gravity and drag for every tick from +0x60 to gm_GameTicks (0x006b7fac), stopping early at a terrain hit, so one call can move the ball many steps or none. The model is then placed at the new position. | `steps++`<br>returns `1` | `d3_TraceTerrainSegment` `d3_CreateSceneModelObject` `d3_SetNodePosition` | `d3_UpdateCannonProjectiles:83` |
+| 4 | Left the map | collect |  | Idle | The ball model is removed and the owner's shot record is marked -1 (no target reached) before its callback runs. |  | `d3_DestroyObject` | `d3_UpdateCannonProjectiles:102` |
+| 5 | Hit terrain | collect |  | Idle | The ball model is removed and gm_ApplyCannonImpact deals the damage at the impact point; then the owner's callback is told which ball landed. |  | `d3_DestroyObject` `gm_ApplyCannonImpact` | `d3_UpdateCannonProjectiles:125` |
 
 ## Events
 

@@ -75,8 +75,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunInitBetrieb` | C source | RELOC | GOLDTL `0x0056df50` | [`he_RunInitBetrieb.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunInitBetrieb.c) |
-| `he_StartInitBetrieb` | C source | RELOC | GOLDTL `0x0056de60` | [`he_StartInitBetrieb.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartInitBetrieb.c) |
+| `he_RunInitBetrieb` | C source | RELOC | GOLDTL `0x0056df50` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_StartInitBetrieb` | C source | RELOC | GOLDTL `0x0056de60` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Notes
 

@@ -75,7 +75,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunPersonalbuchDialog` | native disassembly | RELOC | GOLDTL `0x005b88b0` | [`d2_gauge_controls.c`](../../../../src/Develop/Units/d2.v1/d2_gauge_controls.c) |
+| `d2_RunPersonalbuchDialog` | native disassembly | RELOC | GOLDTL `0x005b88b0` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Notes
 

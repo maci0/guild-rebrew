@@ -70,7 +70,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateSceneObjectLodAndBounds` | native disassembly | RELOC | GOLDTL `0x00438450` | [`d3_UpdateSceneObjectLodAndBounds.c`](../../../../src/Develop/Units/d3/d3_UpdateSceneObjectLodAndBounds.c) |
+| `d3_UpdateSceneObjectLodAndBounds` | native disassembly | RELOC | GOLDTL `0x00438450` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
 
 ## Notes
 

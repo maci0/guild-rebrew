@@ -94,20 +94,20 @@ stateDiagram-v2
 | 4 | Insert disc prompt | box-closed | `!retry` | Game loop ends | The player cancelled the prompt and the game quits to the menu. | `exit_game = 1` | `main_ExitToFrameHandler` | `gm_RunRoundUpdate:37` |
 | 5 | Insert disc prompt | box-closed | `disc_ok` | Pending cutscenes and round form | The disc was found on the retry. |  |  | `gm_RunRoundUpdate:43` |
 | 6 | Insert disc prompt | box-closed |  | Insert disc prompt | Still no disc: wait one second and ask again. |  |  | `gm_RunRoundUpdate:42` |
-| 7 | Town prices and plants | automatic |  | Host or client? | A sample of the city figures is stored for the history charts. |  | `gm_PushCityHistorySample` | `gm_RunRoundUpdate:106` |
-| 8 | Pending cutscenes and round form | automatic |  | Town prices and plants | The year turns on the farms and in the markets. Fields of every farm (building type 0x1e) grow one stage, category 7 buildings get their field +0x69 cleared, and town prices follow the season. |  | `gm_StartFilteredEntitySearch` `init_AllocateGebaeudeSceneSlot` `d3_SelectSceneContext` `d3_InitUniverse` `plt_UpdatePlantStages` `d3_DeinitUniverse` `gm_FindNextFilteredEntity` `gm_UpdateAllTownSeasonPrices` | `gm_RunRoundUpdate:81` |
-| 9 | Building pass for every owner | automatic |  | Ageing and kinship | All owners are settled; now the characters themselves are updated. |  | `gm_UpdateActiveEntities` `gm_RefreshEntityChainStats` | `gm_RunRoundUpdate:121` |
-| 10 | Ageing and kinship | automatic |  | Advance round counters | The yearly statistics are closed after ageing is done. |  | `gm_AdvanceRoundCounters` | `gm_RunRoundUpdate:127` |
-| 11 | Advance round counters | automatic |  | Remaining yearly passes on the host | With the counters advanced, money, offices and titles are settled. |  | `gm_UpdateBuildingSubsidies` `gm_CollectAllTaxes` `amt_UpdateAllOffices` `he_RunDailyActionMaintenance` `gm_UpdateAllTitles` `ai_RollNpcActionFlags` `gm_UpdateEconomyStats` | `gm_RunRoundUpdate:128` |
-| 12 | Host or client? | automatic | `is_host` | Building pass for every owner | The host starts the yearly passes. Settled Straftaten (crimes) are pruned first. |  | `cm_PruneCompletedStraftaten` `gm_UpdateOwnerBuildings` | `gm_RunRoundUpdate:108` |
-| 13 | Host or client? | automatic |  | Advance round counters on a client | A client only advances its round counters (mode 2) and waits for the data of the host. |  | `gm_AdvanceRoundCounters` | `gm_RunRoundUpdate:165` |
-| 14 | Advance round counters on a client | automatic |  | Wrap up | The client has nothing more to compute. |  |  | `gm_RunRoundUpdate:165` |
-| 15 | Remaining yearly passes on the host | automatic |  | Disaster scheduler | After the economy pass the disaster scheduler gets its turn. |  | `gm_GetDisasterState` | `gm_RunRoundUpdate:146` |
-| 16 | Disaster scheduler | automatic |  | Immigrants and sync | Immigrants are spawned and the full character table is sent to the clients (copy mode 3 per slot, mode 4 as end marker). |  | `ai_SpawnRoundImmigrants` `cm_RequestCopyEntityData` `gm_ReplenishOfficeCandidates` | `gm_RunRoundUpdate:153` |
-| 17 | Immigrants and sync | automatic |  | Wrap up | The host has finished the yearly changes for buildings, people and offices, and everybody has the new state. The round is wrapped up. |  |  | `gm_RunRoundUpdate:162` |
-| 18 | Wrap up | automatic | `show_ui && game_won && !multiplayer` | End of game scroll | The single player game is over: the final scroll opens with the fanfare FanfarePositivHeldenhaftLang. |  | `d2_CreateScrollPerga` `d3snd_QueueSound` | `gm_RunRoundUpdate:179` |
-| 19 | Wrap up | automatic |  | Round running | When the round forms may be shown, any history scroll due this year is shown (argument 1 on the host, 0 on a client); the host applies the hourly character updates, and the next round starts. |  | `hst_ShowDueHistoryScroll` `gm_ApplyHourlyEntityUpdates` | `gm_RunRoundUpdate:197` |
-| 20 | End of game scroll | scroll-closed |  | Game loop ends | The outro movie plays and the game loop is told to exit. No history scroll follows, but the host still applies the hourly character updates before returning. | `exit_game = 1` | `d2_DestroyForm` `main_PlayOutroMovie` `gm_ApplyHourlyEntityUpdates` | `gm_RunRoundUpdate:194` |
+| 7 | Town prices and plants | automatic |  | Host or client? | A sample of the city figures is stored for the history charts. |  | `gm_PushCityHistorySample` | `gm_RunRoundUpdate:99` |
+| 8 | Pending cutscenes and round form | automatic |  | Town prices and plants | The year turns on the farms and in the markets. Fields of every farm (building type 0x1e) grow one stage, category 7 buildings get their field +0x69 cleared, and town prices follow the season. |  | `gm_StartFilteredEntitySearch` `init_AllocateGebaeudeSceneSlot` `d3_SelectSceneContext` `d3_InitUniverse` `plt_UpdatePlantStages` `d3_DeinitUniverse` `gm_FindNextFilteredEntity` `gm_UpdateAllTownSeasonPrices` | `gm_RunRoundUpdate:74` |
+| 9 | Building pass for every owner | automatic |  | Ageing and kinship | All owners are settled; now the characters themselves are updated. |  | `gm_UpdateActiveEntities` `gm_RefreshEntityChainStats` | `gm_RunRoundUpdate:114` |
+| 10 | Ageing and kinship | automatic |  | Advance round counters | The yearly statistics are closed after ageing is done. |  | `gm_AdvanceRoundCounters` | `gm_RunRoundUpdate:120` |
+| 11 | Advance round counters | automatic |  | Remaining yearly passes on the host | With the counters advanced, money, offices and titles are settled. |  | `gm_UpdateBuildingSubsidies` `gm_CollectAllTaxes` `amt_UpdateAllOffices` `he_RunDailyActionMaintenance` `gm_UpdateAllTitles` `ai_RollNpcActionFlags` `gm_UpdateEconomyStats` | `gm_RunRoundUpdate:121` |
+| 12 | Host or client? | automatic | `is_host` | Building pass for every owner | The host starts the yearly passes. Settled Straftaten (crimes) are pruned first. |  | `cm_PruneCompletedStraftaten` `gm_UpdateOwnerBuildings` | `gm_RunRoundUpdate:101` |
+| 13 | Host or client? | automatic |  | Advance round counters on a client | A client only advances its round counters (mode 2) and waits for the data of the host. |  | `gm_AdvanceRoundCounters` | `gm_RunRoundUpdate:158` |
+| 14 | Advance round counters on a client | automatic |  | Wrap up | The client has nothing more to compute. |  |  | `gm_RunRoundUpdate:158` |
+| 15 | Remaining yearly passes on the host | automatic |  | Disaster scheduler | After the economy pass the disaster scheduler gets its turn. |  | `gm_GetDisasterState` | `gm_RunRoundUpdate:139` |
+| 16 | Disaster scheduler | automatic |  | Immigrants and sync | Immigrants are spawned and the full character table is sent to the clients (copy mode 3 per slot, mode 4 as end marker). |  | `ai_SpawnRoundImmigrants` `cm_RequestCopyEntityData` `gm_ReplenishOfficeCandidates` | `gm_RunRoundUpdate:146` |
+| 17 | Immigrants and sync | automatic |  | Wrap up | The host has finished the yearly changes for buildings, people and offices, and everybody has the new state. The round is wrapped up. |  |  | `gm_RunRoundUpdate:155` |
+| 18 | Wrap up | automatic | `show_ui && game_won && !multiplayer` | End of game scroll | The single player game is over: the final scroll opens with the fanfare FanfarePositivHeldenhaftLang. |  | `d2_CreateScrollPerga` `d3snd_QueueSound` | `gm_RunRoundUpdate:172` |
+| 19 | Wrap up | automatic |  | Round running | When the round forms may be shown, any history scroll due this year is shown (argument 1 on the host, 0 on a client); the host applies the hourly character updates, and the next round starts. |  | `hst_ShowDueHistoryScroll` `gm_ApplyHourlyEntityUpdates` | `gm_RunRoundUpdate:190` |
+| 20 | End of game scroll | scroll-closed |  | Game loop ends | The outro movie plays and the game loop is told to exit. No history scroll follows, but the host still applies the hourly character updates before returning. | `exit_game = 1` | `d2_DestroyForm` `main_PlayOutroMovie` `gm_ApplyHourlyEntityUpdates` | `gm_RunRoundUpdate:187` |
 
 ## Events
 
@@ -135,12 +135,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_RunRoundUpdate` | C source | RELOC | GOLDTL `0x00543080` | [`gm_RunRoundUpdate.c`](../../../../src/Develop/DieGildeAddOn/game/gm_RunRoundUpdate.c) |
-| `gm_UpdateOwnerBuildings` | native disassembly | RELOC | GOLDTL `0x005422c0` | [`gm_UpdateOwnerBuildings.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateOwnerBuildings.c) |
-| `gm_UpdateActiveEntities` | native disassembly | RELOC | GOLDTL `0x004ff0f0` | [`gm_UpdateActiveEntities.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateActiveEntities.c) |
-| `gm_UpdateEconomyStats` | C source | RELOC | GOLDTL `0x004fb390` | [`gm_UpdateEconomyStats.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateEconomyStats.c) |
-| `gm_UpdateBuildingSubsidies` | C source | RELOC | GOLDTL `0x004fcc20` | [`gm_UpdateBuildingSubsidies.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateBuildingSubsidies.c) |
-| `gm_UpdateBuildingGridStats` | C source | RELOC | GOLDTL `0x004fa750` | [`gm_UpdateBuildingGridStats.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateBuildingGridStats.c) |
+| `gm_RunRoundUpdate` | C source | RELOC | GOLDTL `0x00543080` | [`main_loop.c`](../../../../src/Develop/DieGildeAddOn/main/main_loop.c) |
+| `gm_UpdateOwnerBuildings` | native disassembly | RELOC | GOLDTL `0x005422c0` | [`main_loop.c`](../../../../src/Develop/DieGildeAddOn/main/main_loop.c) |
+| `gm_UpdateActiveEntities` | native disassembly | RELOC | GOLDTL `0x004ff0f0` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
+| `gm_UpdateEconomyStats` | C source | RELOC | GOLDTL `0x004fb390` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
+| `gm_UpdateBuildingSubsidies` | C source | RELOC | GOLDTL `0x004fcc20` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
+| `gm_UpdateBuildingGridStats` | C source | RELOC | GOLDTL `0x004fa750` | [`gm_city_stats.c`](../../../../src/Develop/DieGildeAddOn/game/gm_city_stats.c) |
 | `gm_UpdateAllTownSeasonPrices` | C source | RELOC | GOLDTL `0x005016c0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 
 ## Sub-machines

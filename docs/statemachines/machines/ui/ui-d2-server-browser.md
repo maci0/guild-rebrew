@@ -88,7 +88,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_ShowServerBrowser` | native disassembly | RELOC | GOLDTL `0x00539930` | [`d2_ShowServerBrowser.c`](../../../../src/Develop/Units/d2.v1/d2_ShowServerBrowser.c) |
+| `d2_ShowServerBrowser` | native disassembly | RELOC | GOLDTL `0x00539930` | [`main_init.c`](../../../../src/Develop/DieGildeAddOn/main/main_init.c) |
 
 ## Notes
 

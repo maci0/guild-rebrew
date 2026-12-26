@@ -47,15 +47,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | tick | `busy` | Idle | Dropped: a tick is still running. |  |  | `tb_TimerCallback:12` |
-| 1 | Idle | tick |  | In callback | A clock tick arrives and is counted, whether the game is paused or not. | `timer_ticks++`<br>`rearmed = 0` |  | `tb_TimerCallback:17` |
-| 2 | In callback | automatic | `paused` | Rearm | The game is paused (pause menu, modal message box, lost window focus): no callbacks run and game time stands still. |  |  | `tb_TimerCallback:18` |
-| 3 | In callback | automatic |  | Advance game tick | Everything timed in the game is called: every slot of tb_TimerCallbacks whose function is set, whose period divides gm_GameTicks and that is not paused. Then the animation tick is counted on every third game tick and the half rate tick on odd game ticks. | `anim_ticks += (game_ticks % 3) == 0`<br>`half_ticks += game_ticks & 1` |  | `tb_TimerCallback:19` |
-| 4 | Advance game tick | automatic | `slow_motion && ((sub_ticks + 1) % 20) == 0` | Rearm | Slow motion: game time moves one step on every 20th clock tick, so the game runs at one twentieth of normal speed. | `sub_ticks++`<br>`game_ticks++` |  | `tb_TimerCallback:35` |
-| 5 | Advance game tick | automatic | `slow_motion` | Rearm | Slow motion between two steps: the clock tick is counted but game time does not move. | `sub_ticks++` |  | `tb_TimerCallback:33` |
-| 6 | Advance game tick | automatic |  | Rearm | Normal speed: game time moves one step per clock tick. | `game_ticks++` |  | `tb_TimerCallback:39` |
-| 7 | Rearm | automatic | `oneshot` | Idle | One-shot clock: the callback requests the next tick itself. | `rearmed = 1` | `timeSetEvent` | `tb_TimerCallback:43` |
-| 8 | Rearm | automatic |  | Idle | Periodic clock: Windows delivers the next tick on its own. |  |  | `tb_TimerCallback:45` |
+| 0 | Idle | tick | `busy` | Idle | Dropped: a tick is still running. |  |  | `tb_TimerCallback:7` |
+| 1 | Idle | tick |  | In callback | A clock tick arrives and is counted, whether the game is paused or not. | `timer_ticks++`<br>`rearmed = 0` |  | `tb_TimerCallback:12` |
+| 2 | In callback | automatic | `paused` | Rearm | The game is paused (pause menu, modal message box, lost window focus): no callbacks run and game time stands still. |  |  | `tb_TimerCallback:13` |
+| 3 | In callback | automatic |  | Advance game tick | Everything timed in the game is called: every slot of tb_TimerCallbacks whose function is set, whose period divides gm_GameTicks and that is not paused. Then the animation tick is counted on every third game tick and the half rate tick on odd game ticks. | `anim_ticks += (game_ticks % 3) == 0`<br>`half_ticks += game_ticks & 1` |  | `tb_TimerCallback:14` |
+| 4 | Advance game tick | automatic | `slow_motion && ((sub_ticks + 1) % 20) == 0` | Rearm | Slow motion: game time moves one step on every 20th clock tick, so the game runs at one twentieth of normal speed. | `sub_ticks++`<br>`game_ticks++` |  | `tb_TimerCallback:30` |
+| 5 | Advance game tick | automatic | `slow_motion` | Rearm | Slow motion between two steps: the clock tick is counted but game time does not move. | `sub_ticks++` |  | `tb_TimerCallback:28` |
+| 6 | Advance game tick | automatic |  | Rearm | Normal speed: game time moves one step per clock tick. | `game_ticks++` |  | `tb_TimerCallback:34` |
+| 7 | Rearm | automatic | `oneshot` | Idle | One-shot clock: the callback requests the next tick itself. | `rearmed = 1` | `timeSetEvent` | `tb_TimerCallback:38` |
+| 8 | Rearm | automatic |  | Idle | Periodic clock: Windows delivers the next tick on its own. |  |  | `tb_TimerCallback:40` |
 
 ## Events
 

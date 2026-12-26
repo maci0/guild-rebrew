@@ -53,16 +53,16 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Rebuild the grid | The player picked an office building in the chamber overview. The card grid frame is loaded and centered. |  | `d2_LoadForm` `d2_CenterDialogWindows` | `d2_RunAmtCandidatesDialog:21` |
-| 1 | Rebuild the grid | automatic | `!((office > 0 && office < 7) \|\| office == 8 \|\| office == 7)` | Returned | The office group number is not one the game knows (1 to 8). Nothing is shown. |  |  | `d2_RunAmtCandidatesDialog:62` |
-| 2 | Rebuild the grid | automatic | `candidate_count == 0` | Returned | Nobody holds or applies for an office in this group. Nothing is shown. |  |  | `d2_RunAmtCandidatesDialog:65` |
-| 3 | Rebuild the grid | automatic |  | Grid shown | The cards are filled with the current holders and candidates and their status lines. | `refresh = 0` | `d2_ClearWindowChildren` `amt_FindOfficeSlotsByKind` `amt_CollectOfficeGroup7` `he_StartHandlungSearch` `gm_GetEntityHealth` `d2_DrawOfficeCandidateGrid` `d2_DrawPersonCardGrid` | `d2_RunAmtCandidatesDialog:167` |
-| 4 | Grid shown | right-hold | `!has_selection && candidate_valid` | Rebuild the grid | The player holds the right button on a card. The grid is redrawn to show how that person stands towards the others. | `has_selection = 1`<br>`refresh = 1` |  | `d2_RunAmtCandidatesDialog:183` |
-| 5 | Grid shown | right-release | `has_selection` | Rebuild the grid | The player lets go of the right button. The grid switches back to the player's own point of view. | `has_selection = 0`<br>`refresh = 1` |  | `d2_RunAmtCandidatesDialog:197` |
-| 6 | Grid shown | info-click |  | Office info dialog | The player clicks a card's info element. The grid is hidden and the office info dialog for that seat opens. |  | `d2_SetFormVisibility` `d2_ShowAmtInfo` | `d2_RunAmtCandidatesDialog:211` |
-| 7 | Office info dialog | info-closed |  | Rebuild the grid | The office info dialog closed. The grid is shown again and refreshed. | `refresh = 1` | `d2_SetFormVisibility` | `d2_RunAmtCandidatesDialog:222` |
-| 8 | Grid shown | other-click |  | Rebuild the grid | The player clicked something else in the grid. The grid is refreshed. | `refresh = 1` |  | `d2_RunAmtCandidatesDialog:222` |
-| 9 | Grid shown | right-click |  | Grid shown | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_RunAmtCandidatesDialog:169` |
-| 10 | Grid shown | automatic | `close_requested` | Returned | The card grid is removed and the chamber overview comes back. |  | `d2_DestroyForm` | `d2_RunAmtCandidatesDialog:226` |
+| 1 | Rebuild the grid | automatic | `!((office > 0 && office < 7) \|\| office == 8 \|\| office == 7)` | Returned | The office group number is not one the game knows (1 to 8). Nothing is shown. |  |  | `d2_RunAmtCandidatesDialog:60` |
+| 2 | Rebuild the grid | automatic | `candidate_count == 0` | Returned | Nobody holds or applies for an office in this group. Nothing is shown. |  |  | `d2_RunAmtCandidatesDialog:63` |
+| 3 | Rebuild the grid | automatic |  | Grid shown | The cards are filled with the current holders and candidates and their status lines. | `refresh = 0` | `d2_ClearWindowChildren` `amt_FindOfficeSlotsByKind` `amt_CollectOfficeGroup7` `he_StartHandlungSearch` `gm_GetEntityHealth` `d2_DrawOfficeCandidateGrid` `d2_DrawPersonCardGrid` | `d2_RunAmtCandidatesDialog:164` |
+| 4 | Grid shown | right-hold | `!has_selection && candidate_valid` | Rebuild the grid | The player holds the right button on a card. The grid is redrawn to show how that person stands towards the others. | `has_selection = 1`<br>`refresh = 1` |  | `d2_RunAmtCandidatesDialog:180` |
+| 5 | Grid shown | right-release | `has_selection` | Rebuild the grid | The player lets go of the right button. The grid switches back to the player's own point of view. | `has_selection = 0`<br>`refresh = 1` |  | `d2_RunAmtCandidatesDialog:194` |
+| 6 | Grid shown | info-click |  | Office info dialog | The player clicks a card's info element. The grid is hidden and the office info dialog for that seat opens. |  | `d2_SetFormVisibility` `d2_ShowAmtInfo` | `d2_RunAmtCandidatesDialog:208` |
+| 7 | Office info dialog | info-closed |  | Rebuild the grid | The office info dialog closed. The grid is shown again and refreshed. | `refresh = 1` | `d2_SetFormVisibility` | `d2_RunAmtCandidatesDialog:219` |
+| 8 | Grid shown | other-click |  | Rebuild the grid | The player clicked something else in the grid. The grid is refreshed. | `refresh = 1` |  | `d2_RunAmtCandidatesDialog:219` |
+| 9 | Grid shown | right-click |  | Grid shown | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_RunAmtCandidatesDialog:166` |
+| 10 | Grid shown | automatic | `close_requested` | Returned | The card grid is removed and the chamber overview comes back. |  | `d2_DestroyForm` | `d2_RunAmtCandidatesDialog:223` |
 
 ## Events
 
@@ -91,11 +91,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunAmtCandidatesDialog` | C source | RELOC | GOLDTL `0x005cd810` | [`d2_RunAmtCandidatesDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunAmtCandidatesDialog.c) |
+| `d2_RunAmtCandidatesDialog` | C source | RELOC | GOLDTL `0x005cd810` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 
 ## Notes
 
-- Status texts per candidate: 0x6c9/0x6ca from byte +0xc, 0x6cc for a type 0x6f action (HE_GELIEBTE, lover) with the player, 0x6cd/0x6ce for crimes or a type 0x18 action (HE_SPIONAGE, espionage), 0x6cb for a type 0x45 action (HE_ERPRESSUNG, blackmail), else a health band 0x6d2, 0x6d1, 0x6d0, 0x6cf at 100, 350 and 650 (d2_RunAmtCandidatesDialog:74-130).
-- A right button hold on a card whose record has slot 0xffff still forces a rebuild but sets no focus person (d2_RunAmtCandidatesDialog:186-191).
+- Status texts per candidate: 0x6c9/0x6ca from byte +0xc, 0x6cc for a type 0x6f action (HE_GELIEBTE, lover) with the player, 0x6cd/0x6ce for crimes or a type 0x18 action (HE_SPIONAGE, espionage), 0x6cb for a type 0x45 action (HE_ERPRESSUNG, blackmail), else a health band 0x6d2, 0x6d1, 0x6d0, 0x6cf at 100, 350 and 650 (d2_RunAmtCandidatesDialog:72-128).
+- A right button hold on a card whose record has slot 0xffff still forces a rebuild but sets no focus person (d2_RunAmtCandidatesDialog:183-188).
 - GOLD (0x005c1650) centers with d2_CenterDialogWindows and frees the form with d2_DestroyForm.
 - The two early returns in the rebuild step leave the loaded form alive.

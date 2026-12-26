@@ -83,9 +83,9 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `StartObjectTransformAnimation` | C source | RELOC | GOLDTL `0x00412d30` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
-| `d3_EndCameraAndUiMode` | C source | RELOC | GOLDTL `0x00532ef0` | [`d3_EndCameraAndUiMode.c`](../../../../src/Develop/Units/d3/d3_EndCameraAndUiMode.c) |
+| `d3_EndCameraAndUiMode` | C source | RELOC | GOLDTL `0x00532ef0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 | `d3_HandleCameraLevelKey` | C source | RELOC | GOLDTL `0x0059a2a0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
-| `d3_AnimateCameraToStoredTransform` | C source | RELOC | GOLDTL `0x0052d820` | [`d3_AnimateCameraToStoredTransform.c`](../../../../src/Develop/Units/d3/d3_AnimateCameraToStoredTransform.c) |
+| `d3_AnimateCameraToStoredTransform` | C source | RELOC | GOLDTL `0x0052d820` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 | `d3_AnimateObjectTransform` | C source | RELOC | GOLDTL `0x00412cf0` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
 | `d3_AnimateObjectToTransform` | C source | RELOC | GOLDTL `0x00412b10` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
 
@@ -95,6 +95,6 @@ stateDiagram-v2
 
 ## Notes
 
-- d3_AnimateObjectTransform and d3_AnimateCameraToStoredTransform both forward to d3_AnimateObjectToTransform (GOLDTL 0x00412b10, RELOC). It does not call StartObjectTransformAnimation but has the same steps: it returns 0 when d3_CameraAnimating is set and the object is the active camera (d3_AnimateObjectToTransform:22), turns the object at once to the wrapped target rotation when flag 8 is given (d3_AnimateObjectToTransform:75), records the camera target in d3_CameraTargetPos and g_14ce890, creates the two keyframe track, and for the active camera sets d3_CameraAnimating, d3_ActiveCameraAnimation and bit 0x08 of byte +0x2d of the track (d3_AnimateObjectToTransform:105-107).
+- d3_AnimateObjectTransform and d3_AnimateCameraToStoredTransform both forward to d3_AnimateObjectToTransform (GOLDTL 0x00412b10, RELOC). It does not call StartObjectTransformAnimation but has the same steps: it returns 0 when d3_CameraAnimating is set and the object is the active camera (d3_AnimateObjectToTransform:22), turns the object at once to the wrapped target rotation when flag 8 is given (d3_AnimateObjectToTransform:75), records the camera target in d3_CameraTargetPos and d3_SavedCameraRotation, creates the two keyframe track, and for the active camera sets d3_CameraAnimating, d3_ActiveCameraAnimation and bit 0x08 of byte +0x2d of the track (d3_AnimateObjectToTransform:105-107).
 - The normal end of a flight is in d3_UpdateCameraAnimAndSunRays (frees the track and clears both flags once track byte +0x2d has mask 0x20), modelled in d3-camera-animation together with d3_StartCameraFlight, d3_StopCameraFlight and d3_RemoveCameraAnim. Other code also clears both flags and is not modelled here: d3_FocusCameraOnEntity, d3_SnapCameraToEntity, d3_AnimateCameraToObject, d3_UpdateCameraAtScreenEdges, d2_UpdateBuildingCameraAndUi, cut_CleanupCutscene, ch_AnimateCameraView, gm_ShutdownGameRuntime and d2_RunParentProfessionSelection (found by grep).
-- main_RunFrameLoop:328,361 also test d3_ActiveCameraAnimation before handling world clicks (seen by grep only).
+- main_RunFrameLoop:326,359 also test d3_ActiveCameraAnimation before handling world clicks (seen by grep only).

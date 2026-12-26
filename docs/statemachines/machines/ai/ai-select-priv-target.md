@@ -83,11 +83,11 @@ stateDiagram-v2
 | 12 | Check preset id | automatic | `preset_mode1_ok` | switch (id) | The named id is usable by the actor alone. | `mode = 1`<br>`sel = 3` | `gm_CheckPrivilege` | `ai_SelectPrivTarget:84` |
 | 13 | Check preset id | automatic | `preset_mode2_ok` | switch (id) | The named id is usable only through the blackmailed person. | `mode = 2`<br>`sel = 4` | `gm_CheckPrivilege` | `ai_SelectPrivTarget:91` |
 | 14 | Check preset id | automatic |  | Returned | The named id is not usable in either mode. | returns `0` |  | `ai_SelectPrivTarget:89` |
-| 15 | switch (id) | automatic | `id == 0x0` | Returned | Privilege id 0, Beleidigung (insult): its handler picks the target and fills the request. | `ret = handler_ret` | `ai_PreparePrivBeleidigung` | `ai_SelectPrivTarget:99` |
+| 15 | switch (id) | automatic | `id == 0x0` | Returned | Privilege id 0, Beleidigung (insult): its handler picks the target and fills the request. | `ret = handler_ret` | `ai_PreparePrivBeleidigung` | `ai_SelectPrivTarget:111` |
 | 16 | switch (id) | automatic | `id == 0x3` | Returned | Privilege id 3, privilege 3 (name not established): its handler picks the target and fills the request. | `ret = handler_ret` | `ai_PreparePriv0x03` | `ai_SelectPrivTarget:102` |
 | 17 | switch (id) | automatic | `id == 0x4` | Returned | Privilege id 4, Erpressung (blackmail): its handler picks the target and fills the request. | `ret = handler_ret` | `ai_PreparePrivErpressung` | `ai_SelectPrivTarget:105` |
 | 18 | switch (id) | automatic | `id == 0x7` | Returned | Privilege id 7, Furcht einfloessen (intimidate): its handler picks the target and fills the request. | `ret = handler_ret` | `ai_PreparePrivFurchtEinfloessen` | `ai_SelectPrivTarget:108` |
-| 19 | switch (id) | automatic | `id == 0x8` | Returned | Privilege id 8, Werbung (court or advertise, exact meaning not established): its handler picks the target and fills the request. | `ret = handler_ret` | `ai_PreparePrivWerbung` | `ai_SelectPrivTarget:111` |
+| 19 | switch (id) | automatic | `id == 0x8` | Returned | Privilege id 8, Werbung (court or advertise, exact meaning not established): its handler picks the target and fills the request. | `ret = handler_ret` | `ai_PreparePrivWerbung` | `ai_SelectPrivTarget:99` |
 | 20 | switch (id) | automatic |  | Returned | No case for this id: returns 0. | `ret = 0` |  | `ai_SelectPrivTarget:114` |
 
 ## Events

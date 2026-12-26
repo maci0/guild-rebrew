@@ -140,7 +140,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunSoeldnerbuchDialog` | native disassembly | RELOC | GOLDTL `0x005b7880` | [`d2_gauge_controls.c`](../../../../src/Develop/Units/d2.v1/d2_gauge_controls.c) |
+| `d2_RunSoeldnerbuchDialog` | native disassembly | RELOC | GOLDTL `0x005b7880` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Sub-machines
 

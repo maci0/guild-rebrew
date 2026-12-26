@@ -414,7 +414,7 @@
     "category": "odd",
     "machine": "ui-d2-kanone-ui",
     "text": "The GoldTL cannon window's exit check listens for a right-button release or its exit button while the cannon is idle. Esc alone does not satisfy the check.",
-    "evidence": ["GOLDTL 0x00586c10", "d2_RunKanoneUI:204"],
+    "evidence": ["GOLDTL 0x00586c10", "d2_RunKanoneUI:216"],
     "basis": "source"
   },
   {
@@ -566,7 +566,7 @@
     "category": "bug",
     "machine": "d3-cannon-projectile-slots",
     "text": "A cannonball that leaves the map clears just its own hit ID before passing the shared hit buffer to the cannon window. The window copies the full record, including other fields left over from earlier updates.",
-    "evidence": ["GOLDTL 0x004efde0", "GOLDTL 0x00586bd0", "d3_UpdateCannonProjectiles:74", "d2_OnKanoneSlotUpdate:9"],
+    "evidence": ["GOLDTL 0x004efde0", "GOLDTL 0x00586bd0", "d3_UpdateCannonProjectiles:88", "d2_OnKanoneSlotUpdate:9"],
     "basis": "source"
   },
   {
@@ -586,7 +586,7 @@
       "GOLDTL 0x0059c000",
       "d2_ResetBuildingUiSlots:33",
       "d2_RunMetalProduktionDialog:115",
-      "d2_RunMetalProduktionDialog:143"
+      "d2_RunMetalProduktionDialog:144"
     ],
     "basis": "source"
   },
@@ -833,7 +833,7 @@
     "category": "odd",
     "machine": "he-run-taschendieb",
     "text": "Successful theft debits the victim. The return phase rolls a fresh take for each remaining thief and pays the action's owner from that total, independently of the amounts debited earlier.",
-    "evidence": ["GOLDTL 0x00552a60", "he_RunTaschendieb:118", "he_RunTaschendieb:193", "he_RunTaschendieb:224"],
+    "evidence": ["GOLDTL 0x00552a60", "he_RunTaschendieb:125", "he_RunTaschendieb:200", "he_RunTaschendieb:231"],
     "basis": "source"
   },
   {
@@ -853,7 +853,7 @@
       "GOLDTL 0x00501490",
       "GOLDTL 0x005156a0",
       "gm_FindObjektPrototypeByName:10",
-      "d3_UpdateBuildingSlotVisibility:202"
+      "d3_UpdateBuildingSlotVisibility:197"
     ],
     "basis": "source"
   },
@@ -862,7 +862,7 @@
     "category": "odd",
     "machine": "gebaeude-visit",
     "text": "The visitor camera for someone else's category 1 or 8 building uses the sixth position and rotation pair only if each vector has a component more than 0.1 from zero. A position alone leaves the original camera in place.",
-    "evidence": ["GOLDTL 0x005a76b0", "GOLDTL 0x00451840", "gm_RunGebaeudeVisit:90", "CompareVector3WithinTolerance:3"],
+    "evidence": ["GOLDTL 0x005a76b0", "GOLDTL 0x00451840", "gm_RunGebaeudeVisit:91", "CompareVector3WithinTolerance:3"],
     "basis": "source"
   },
   {
@@ -875,7 +875,7 @@
       "GOLDTL 0x0050e670",
       "gm_GetKircheRank:13",
       "gm_GetKircheTop5:12",
-      "d2_RunAblassDialog:90"
+      "d2_RunAblassDialog:98"
     ],
     "basis": "source"
   },
@@ -892,7 +892,7 @@
     "category": "odd",
     "machine": "ui-d2-ablass-dialog",
     "text": "The dialog calculates the price using the church owner at opening. It keeps that price and crime count while open, then reads the current owner again to decide who receives the proceeds.",
-    "evidence": ["GOLDTL 0x005ab3e0", "d2_RunAblassDialog:23", "d2_RunAblassDialog:64"],
+    "evidence": ["GOLDTL 0x005ab3e0", "d2_RunAblassDialog:23", "d2_RunAblassDialog:67"],
     "basis": "source"
   },
   {
@@ -976,7 +976,7 @@
     "category": "odd",
     "machine": "cannon-shot-solution",
     "text": "After the shot passes the normal cost check, the planner rejects it if a quarter of the actor's cash cannot cover the shot cost.",
-    "evidence": ["GOLDTL 0x004a6210", "gm_ComputeCannonShot:81", "gm_ComputeCannonShot:85"],
+    "evidence": ["GOLDTL 0x004a6210", "gm_ComputeCannonShot:85", "gm_ComputeCannonShot:89"],
     "basis": "source"
   },
   {
@@ -1084,7 +1084,7 @@
     "category": "bug",
     "machine": "round-update",
     "text": "The round update initializes the mask once before visiting type-3 NPCs. Each NPC can add flags to the mask, and the next NPC starts with all the flags already set.",
-    "evidence": ["GOLDTL 0x00495890", "ai_RollNpcActionFlags:6", "ai_RollNpcActionFlags:11", "gm_RunRoundUpdate:142"],
+    "evidence": ["GOLDTL 0x00495890", "ai_RollNpcActionFlags:6", "ai_RollNpcActionFlags:11", "gm_RunRoundUpdate:135"],
     "basis": "source"
   },
   {
@@ -1225,7 +1225,7 @@
     "category": "odd",
     "machine": "map-engine3d-terrain",
     "text": "The floor lookup adds 0.5 before truncating to a grid index. In fine-grid mode, the chosen cell can start beyond the sample point, so its height plane is evaluated with a negative fractional coordinate.",
-    "evidence": ["GOLDTL 0x00441720", "GOLD.d3_GetFloorHeight:35", "GOLD.d3_GetFloorHeight:55"],
+    "evidence": ["GOLDTL 0x00441720", "d3_GetFloorHeight:35", "d3_GetFloorHeight:56"],
     "basis": "source"
   },
   {
@@ -1294,7 +1294,7 @@
     "category": "bug",
     "machine": "ui-d2-pause-options-menu",
     "text": "The standard audio apply routine multiplies the effects volume by the master volume scale before applying it to ambient sound. The pause-menu exit sends the raw effects byte instead.",
-    "evidence": ["GOLDTL 0x005e2590", "GOLDTL 0x005e43f0", "msx_ApplyAudioSettings:5", "d2_RunPauseOptionsMenu:130"],
+    "evidence": ["GOLDTL 0x005e2590", "GOLDTL 0x005e43f0", "msx_ApplyAudioSettings:5", "d2_RunPauseOptionsMenu:137"],
     "basis": "source"
   },
   {
@@ -1334,7 +1334,7 @@
     "category": "bug",
     "machine": "ui-d2-animation-slot",
     "text": "The animation updater uses one flag for its entire scan. When an earlier slot wraps or ends, a later slot can advance its frame counter without updating the sprite it displays on that pass.",
-    "evidence": ["GOLDTL 0x0047a090", "d2_UpdateAnimations:83", "d2_UpdateAnimations:108", "d2_UpdateAnimations:140"],
+    "evidence": ["GOLDTL 0x0047a090", "d2_UpdateAnimations:83", "d2_UpdateAnimations:108", "d2_UpdateAnimations:141"],
     "basis": "source"
   },
   {
@@ -1350,7 +1350,7 @@
     "category": "bug",
     "machine": "ui-d2-quick-chat-overlay",
     "text": "The overlay compares the last message tick with the current tick minus 570 using unsigned arithmetic. Before tick 570 the cutoff wraps to a large value and ordinary chat timestamps fail the display test.",
-    "evidence": ["GOLDTL 0x00536b10", "d2_UpdateQuickChatOverlay:5"],
+    "evidence": ["GOLDTL 0x00536b10", "d2_UpdateQuickChatOverlay:6"],
     "basis": "source"
   },
   {
@@ -1560,7 +1560,7 @@
     "category": "odd",
     "machine": "d3-building-slot-visibility",
     "text": "After the visibility update binds an equipment slot, it clears two bits in the item's flags directly. That mask update is local to the binding routine and is not sent as a command.",
-    "evidence": ["GOLDTL 0x005156a0", "d3_UpdateBuildingSlotVisibility:199"],
+    "evidence": ["GOLDTL 0x005156a0", "d3_UpdateBuildingSlotVisibility:194"],
     "basis": "source"
   },
   {
@@ -1716,7 +1716,7 @@
     "category": "dead",
     "machine": "round-update",
     "text": "The round host has a scroll and fanfare behind a one-byte flag. The shipped executable directly references the flag only to clear it at session initialization and to read it before showing the scroll.",
-    "evidence": ["GOLDTL 0x0053f959", "GOLDTL 0x005434ae", "GOLDTL 0x00774965", "gm_RunRoundUpdate:173"],
+    "evidence": ["GOLDTL 0x0053f959", "GOLDTL 0x005434ae", "GOLDTL 0x00774965", "gm_RunRoundUpdate:166"],
     "basis": "native"
   },
   {
@@ -1729,7 +1729,7 @@
       "GOLDTL 0x0040c400",
       "GOLDTL 0x0040c410",
       "GOLDTL 0x0040c420",
-      "evt_RegisterCoreCommands:4"
+      "evt_RegisterCoreCommands:16"
     ],
     "basis": "source"
   },
@@ -1855,7 +1855,7 @@
     "category": "bug",
     "machine": "hausbau-action",
     "text": "When a construction reaches exactly stage 2, the authoritative side requests system message 0xc, which rebuilds the outdoor scene map on every client. GoldTL makes that request only while the main scene context is active. If the host is looking into a room on that tick, the request is skipped and is not retried. The next rebuild comes from the completion message.",
-    "evidence": ["GOLDTL 0x00574e7b", "GOLDTL 0x00574ec9", "GOLDTL 0x005752ee", "cm_ExSysMessage:118-124"],
+    "evidence": ["GOLDTL 0x00574e7b", "GOLDTL 0x00574ec9", "GOLDTL 0x005752ee", "cm_ExSysMessage:107-113"],
     "basis": "native"
   },
   {
@@ -1868,7 +1868,7 @@
       "GOLDTL 0x00413bb4",
       "GOLDTL 0x00413bd6",
       "d3_ComputeQuadHeightRange:10-11",
-      "d3_AlignObjectToTerrain:63-89"
+      "d3_AlignObjectToTerrain:84-114"
     ],
     "basis": "native"
   },

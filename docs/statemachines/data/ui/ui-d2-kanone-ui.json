@@ -289,14 +289,14 @@
       "to": "locked",
       "event": "busy-start",
       "doc": "The cannon is marked busy, so the player can look around but not fire, change barrels or leave. The mark is the dword at +4 of its slot record; what sets it is unknown here.",
-      "src": "d2_RunKanoneUI:204"
+      "src": "d2_RunKanoneUI:216"
     },
     {
       "from": "locked",
       "to": "aiming",
       "event": "busy-end",
       "doc": "The cannon is free again, so the player can fire, change barrels and leave.",
-      "src": "d2_RunKanoneUI:213"
+      "src": "d2_RunKanoneUI:225"
     },
     {
       "from": "aiming",
@@ -309,7 +309,7 @@
         "d2_SwitchKanoneMode"
       ],
       "doc": "The single barrel is shown and selected.",
-      "src": "d2_RunKanoneUI:216"
+      "src": "d2_RunKanoneUI:228"
     },
     {
       "from": "aiming",
@@ -322,7 +322,7 @@
         "d2_SwitchKanoneMode"
       ],
       "doc": "The double barrel is shown and selected.",
-      "src": "d2_RunKanoneUI:219"
+      "src": "d2_RunKanoneUI:231"
     },
     {
       "from": "aiming",
@@ -335,7 +335,7 @@
         "d2_SwitchKanoneMode"
       ],
       "doc": "The triple barrel is shown and selected.",
-      "src": "d2_RunKanoneUI:222"
+      "src": "d2_RunKanoneUI:234"
     },
     {
       "from": "aiming",
@@ -349,7 +349,7 @@
         "d2_FireKanone"
       ],
       "doc": "The cannon fires and the three hit table entries are reset to -1.",
-      "src": "d2_RunKanoneUI:226"
+      "src": "d2_RunKanoneUI:238"
     },
     {
       "from": "aiming",
@@ -360,7 +360,7 @@
         "d2_StartScreenFade"
       ],
       "doc": "The player leaves with the exit button.",
-      "src": "d2_RunKanoneUI:206"
+      "src": "d2_RunKanoneUI:218"
     },
     {
       "from": "aiming",
@@ -371,7 +371,7 @@
         "d2_StartScreenFade"
       ],
       "doc": "The player right clicks, which dismisses the dialog.",
-      "src": "d2_RunKanoneUI:206"
+      "src": "d2_RunKanoneUI:218"
     },
     {
       "from": "fade-back",
@@ -386,14 +386,14 @@
         "gm_SetSlotCallback"
       ],
       "doc": "Everything created for the cannon view is removed and the town view returns with a fade in.",
-      "src": "d2_RunKanoneUI:241"
+      "src": "d2_RunKanoneUI:253"
     }
   ],
   "notes": [
     "Status RELOC in GOLD, GoldTL and GoldDETL. The GOLD body is 25 bytes longer (2501 against 2476); the references follow the GoldTL body and the GOLD difference was not examined.",
     "Per frame details are separate machines by another author: ui-d2-kanone-camera-drag, ui-d2-kanone-shift-ramp and ui-d2-kanone-dialog-controls.",
     "The three buttons select barrel models, not ammunition. d2_RunKanoneUI creates the scene objects +0x98 KANONE_UNTERBAU, +0x8c KANONE_ROHR, +0x90 KANONE_DOPPEL_ROHR, +0x94 KANONE_DREIFACH_ROHR and +0x9c AO_KANONE_WIMPEL (name strings at GOLDTL 0x6a946c, 0x6a945c, 0x6a9444, 0x6a942c, 0x6a9418). d2_SwitchKanoneMode (GOLDTL 0x00588710, read natively) returns when the index equals +0xa0 or exceeds +0xdc (0x00588723, 0x0058872f), runs a pull-back animation, hides the three barrel objects and shows +0x8c + index * 4 (0x005888bf..0x005888ea), stores the index in +0xa0 (0x005888f3) and runs the return animation.",
-    "d2_ActiveCannonUiState remembers aim rotation and barrel choice per cannon id and is reset when another cannon is opened (d2_RunKanoneUI:128-136). The selected barrel is clamped to the control maximum f_dc (d2_RunKanoneUI:185).",
+    "d2_ActiveCannonUiState remembers aim rotation and barrel choice per cannon id and is reset when another cannon is opened (d2_RunKanoneUI:128-136). The selected barrel is clamped to the control maximum f_dc (d2_RunKanoneUI:197).",
     "Main loop flags 0x2656c7. The loop can also end through any other close request; that path is not modelled as an extra event."
   ]
 }

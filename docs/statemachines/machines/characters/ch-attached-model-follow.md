@@ -73,7 +73,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_UpdateAttachedModelPosition` | C source | RELOC | GOLDTL `0x00403e20` | [`ch_UpdateAttachedModelPosition.c`](../../../../src/Develop/DieGildeAddOn/game/ch_UpdateAttachedModelPosition.c) |
+| `ch_UpdateAttachedModelPosition` | C source | RELOC | GOLDTL `0x00403e20` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
 
 ## Notes
 

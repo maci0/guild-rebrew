@@ -135,7 +135,7 @@
         "sb_StopVoice"
       ],
       "doc": "No outdoor map, ambience off, or the season just changed: every rain voice is stopped and the new season is remembered. The wind gust check is skipped too.",
-      "src": "d3snd_UpdateRainSoundTier:366"
+      "src": "d3snd_UpdateRainSoundTier:368"
     },
     {
       "from": "classify",

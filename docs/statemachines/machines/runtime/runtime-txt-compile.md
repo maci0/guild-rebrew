@@ -108,8 +108,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `txt_OpenText` | native disassembly | RELOC | GOLDTL `0x0042bf20` | [`txt_OpenText.c`](../../../../src/Develop/Units/vfs/txt_OpenText.c) |
-| `txt_CompileTextResources` | native disassembly | RELOC | GOLD `0x0042cbc0` | [`txt_CompileTextResources.c`](../../../../src/Develop/Units/vfs/txt_CompileTextResources.c) |
+| `txt_OpenText` | native disassembly | RELOC | GOLDTL `0x0042bf20` | [`text.c`](../../../../src/Develop/Units/text/text.c) |
+| `txt_CompileTextResources` | native disassembly | RELOC | GOLD `0x0042cbc0` | [`text.c`](../../../../src/Develop/Units/text/text.c) |
 
 ## Sub-machines
 

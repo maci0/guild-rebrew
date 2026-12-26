@@ -44,9 +44,9 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Read the argument | automatic | `relative` | Law unchanged | GESETZ_REL never works in the shipped game. After PLUS or MINUS the handler skips the length of a law name, not of the sign word, does not find the underscore there and gives up. | returns `0` |  | `hst_HandleGesetzRel:31` |
-| 1 | Read the argument | automatic | `!syntax_ok \|\| !law_known` | Law unchanged | The command word is written wrongly or the law does not exist. | returns `0` | `gm_GetLawEntry` | `hst_HandleGesetz:34` |
-| 2 | Read the argument | automatic | `strict && (n < lo \|\| n > hi)` | Law unchanged | The law does not accept values outside its range. | returns `0` |  | `hst_HandleGesetz:37` |
-| 3 | Read the argument | automatic |  | Law changed | The town gets the new law value, adjusted to the allowed range if needed. | `law = max(min(hi, n), lo)`<br>returns `1` | `gm_SetLawValue` | `hst_HandleGesetz:42` |
+| 1 | Read the argument | automatic | `!syntax_ok \|\| !law_known` | Law unchanged | The command word is written wrongly or the law does not exist. | returns `0` | `gm_GetLawEntry` | `hst_HandleGesetz:37` |
+| 2 | Read the argument | automatic | `strict && (n < lo \|\| n > hi)` | Law unchanged | The law does not accept values outside its range. | returns `0` |  | `hst_HandleGesetz:40` |
+| 3 | Read the argument | automatic |  | Law changed | The town gets the new law value, adjusted to the allowed range if needed. | `law = max(min(hi, n), lo)`<br>returns `1` | `gm_SetLawValue` | `hst_HandleGesetz:45` |
 
 ## Variables
 
@@ -65,8 +65,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `hst_HandleGesetz` | C source | RELOC | GOLDTL `0x004b0b30` | [`hst_HandleGesetz.c`](../../../../src/Develop/DieGildeAddOn/game/hst_HandleGesetz.c) |
-| `hst_HandleGesetzRel` | C source | RELOC | GOLDTL `0x004b0c90` | [`hst_HandleGesetzRel.c`](../../../../src/Develop/DieGildeAddOn/game/hst_HandleGesetzRel.c) |
+| `hst_HandleGesetz` | C source | RELOC | GOLDTL `0x004b0b30` | [`hst_event_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_event_handlers.c) |
+| `hst_HandleGesetzRel` | C source | RELOC | GOLDTL `0x004b0c90` | [`hst_event_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_event_handlers.c) |
 
 ## Notes
 

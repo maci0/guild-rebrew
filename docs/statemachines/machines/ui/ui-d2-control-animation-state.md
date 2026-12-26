@@ -59,7 +59,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_SetControlAnimationState` | C source | RELOC | GOLDTL `0x00473030` | [`d2_SetControlAnimationState.c`](../../../../src/Develop/Units/d2.v1/d2_SetControlAnimationState.c) |
+| `d2_SetControlAnimationState` | C source | RELOC | GOLDTL `0x00473030` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
 
 ## Notes
 

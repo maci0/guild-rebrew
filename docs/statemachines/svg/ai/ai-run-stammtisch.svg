@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 483 452" width="483" height="452" role="img" aria-labelledby="t d" data-machine="ai-run-stammtisch" data-key="f7b7c00d1ce2" data-body="0 74 483 378">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 483 452" width="483" height="452" role="img" aria-labelledby="t d" data-machine="ai-run-stammtisch" data-key="4089679de378" data-body="0 74 483 378">
 <title id="t">Run: Stammtisch (regulars' table)</title><desc id="d">Executes method 0x35: the character joins or leaves a Stammtisch (a tavern circle that votes together), or stays as it is. The operation is a four character code in the order. In every case bit 0x2000000 of f_1c8 marks the decision as made.</desc>
 <style>
 .fa-bg{fill:#0a1130}

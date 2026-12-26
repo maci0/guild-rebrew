@@ -75,8 +75,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_UpdateGebAbreissen` | C source | RELOC | GOLDTL `0x00564210` | [`he_UpdateGebAbreissen.c`](../../../../src/Develop/DieGildeAddOn/game/he_UpdateGebAbreissen.c) |
-| `he_StartGebAbreissen` | C source | RELOC | GOLDTL `0x005641b0` | [`he_StartGebAbreissen.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartGebAbreissen.c) |
+| `he_UpdateGebAbreissen` | C source | RELOC | GOLDTL `0x00564210` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_StartGebAbreissen` | C source | RELOC | GOLDTL `0x005641b0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Notes
 

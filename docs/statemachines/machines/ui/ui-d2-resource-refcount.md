@@ -49,7 +49,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `add` | d2_AddRefcount(i) | A control or backdrop that shows this resource is created (d2_CreateElementCore, d2_CreateGuiElement, d2_CreateField, d2_CreateTextButton, d2_LoadForm, d2_SetBackdropResource and d2_SetElementImage:32). |
+| `add` | d2_AddRefcount(i) | A control or backdrop that shows this resource is created (d2_CreateElementCore, d2_CreateGuiElement, d2_CreateField, d2_CreateTextButton, d2_LoadForm, d2_SetBackdropResource and d2_SetElementImage:26). |
 | `sub` | d2_SubRefcount(i) | A control that showed this resource goes away. |
 
 ## Variables
@@ -64,9 +64,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_AddRefcount` | C source | RELOC | GOLDTL `0x00469900` | [`d2_AddRefcount.c`](../../../../src/Develop/Units/d2.v1/d2_AddRefcount.c) |
-| `d2_SubRefcount` | C source | RELOC | GOLD `0x0046cab0` | [`d2_SubRefcount.c`](../../../../src/Develop/Units/d2.v1/d2_SubRefcount.c) |
-| `d2_SubRefcount` | C source | RELOC | GOLDTL `0x00469960` | [`d2_SubRefcount.c`](../../../../src/Develop/Units/d2.v1/d2_SubRefcount.c) |
+| `d2_AddRefcount` | C source | RELOC | GOLDTL `0x00469900` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
+| `d2_SubRefcount` | C source | RELOC | GOLD `0x0046cab0` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
+| `d2_SubRefcount` | C source | RELOC | GOLDTL `0x00469960` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
 
 ## Notes
 

@@ -54,8 +54,8 @@ stateDiagram-v2
 | 3 | -1 Unset | demand-npc | `coin == 1` | 1 Pays | A computer owner who did not give in outright still pays when the coin flip comes up 1. |  |  | `0x00553729` |
 | 4 | -1 Unset | demand-npc |  | 0 Refused | The coin flip comes up 0 and the computer owner refuses to pay. |  |  | `0x00553729` |
 | 5 | -1 Unset | demand-player |  | 2 No answer / already protected | Default while the dialog is open. |  |  | `0x005537f8` |
-| 6 | 2 No answer / already protected | dialog-pay |  | 1 Pays | The human owner pressed the pay button in the Schutzgeld dialog. The dialog itself already sets building bit 0x100 and transfers the demand, and state 3 then transfers it a second time (see action-schutzgeld). |  |  | `he_RunSchutzgeldDialog:50` |
-| 7 | 2 No answer / already protected | dialog-refuse |  | 0 Refused | The human owner pressed the refuse button in the Schutzgeld dialog. |  |  | `he_RunSchutzgeldDialog:67` |
+| 6 | 2 No answer / already protected | dialog-pay |  | 1 Pays | The human owner pressed the pay button in the Schutzgeld dialog. The dialog itself already sets building bit 0x100 and transfers the demand, and state 3 then transfers it a second time (see action-schutzgeld). |  |  | `he_RunSchutzgeldDialog:53` |
+| 7 | 2 No answer / already protected | dialog-refuse |  | 0 Refused | The human owner pressed the refuse button in the Schutzgeld dialog. |  |  | `he_RunSchutzgeldDialog:70` |
 
 ## Events
 

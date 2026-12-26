@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1390 946" width="1390" height="946" role="img" aria-labelledby="t d" data-machine="app-frame-loop" data-key="25085a6506ae" data-body="0 74 1390 872">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1390 946" width="1390" height="946" role="img" aria-labelledby="t d" data-machine="app-frame-loop" data-key="2ba951d140ec" data-body="0 74 1390 872">
 <title id="t">Frame loop body (main_RunFrameLoop)</title><desc id="d">One call of main_RunFrameLoop(handler, flags) is one frame of the client. Every modal loop in the game (world HUD, dialogs, fades, loading) calls it with its own flag word. The phases always run in the same order; the flag bits and the modal overlay counter decide which ones do work. The return value tells the caller whether its loop may continue.</desc>
 <style>
 .fa-bg{fill:#0a1130}

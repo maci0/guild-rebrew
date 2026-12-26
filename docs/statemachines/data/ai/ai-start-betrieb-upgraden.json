@@ -258,7 +258,7 @@
       "actions": [
         "target_type = 4"
       ],
-      "src": "ai_StartBetriebUpgraden:43",
+      "src": "ai_StartBetriebUpgraden:44",
       "doc": "The missing item has no container, so the request names the building itself (type 4, building id)."
     },
     {
@@ -271,7 +271,7 @@
       "calls": [
         "ai_SelectBestMethod"
       ],
-      "src": "ai_StartBetriebUpgraden:52",
+      "src": "ai_StartBetriebUpgraden:53",
       "doc": "Another method can provide the prerequisite. That method and its request records are returned in place of this one."
     },
     {
@@ -281,7 +281,7 @@
         "ai_SelectBestMethod"
       ],
       "returns": "0",
-      "src": "ai_StartBetriebUpgraden:50",
+      "src": "ai_StartBetriebUpgraden:51",
       "doc": "No method can provide the prerequisite right now, so the plan is dropped for this turn."
     }
   ],

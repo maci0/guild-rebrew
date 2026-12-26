@@ -45,12 +45,12 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Dialog loop | The lender opens the credit release settings. The money display starts previewing the change. | `moved = 0`<br>`close_requested = 0`<br>`pending_shown = 1` | `d2_LoadForm` `d2_CenterDialogWindows` `gm_QueryEntitySum` `gm_AccumulateTyped2` `d2_SetElementValue` | `d2_RunKreditFreigabeDialog:13` |
-| 1 | Dialog loop | right-click |  | Dialog loop | The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame. | `close_requested = 1` |  | `d2_RunKreditFreigabeDialog:32` |
-| 2 | Dialog loop | cancel |  | Dialog loop | The lender presses cancel and keeps the old settings. | `close_requested = 1` |  | `d2_RunKreditFreigabeDialog:32` |
-| 3 | Dialog loop | accept | `wants_more` | Dialog loop | The lender raises the lending capital. The extra money moves from the owner to the building and the new interest value is stored. | `moved = 1`<br>`close_requested = 1` | `cm_RequestMoveCredits` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` | `d2_RunKreditFreigabeDialog:41` |
-| 4 | Dialog loop | accept |  | Dialog loop | The lender lowers the lending capital. The surplus moves from the building back to the owner and the new interest value is stored. Also taken when the amount is unchanged, with a difference of 0. | `moved = 2`<br>`close_requested = 1` | `cm_RequestMoveCredits` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` | `d2_RunKreditFreigabeDialog:50` |
-| 5 | Dialog loop | frame | `close_requested` | Closed | The dialog closes and the pending cost preview in the money display is cleared. | `pending_shown = 0` | `d2_DestroyForm` | `d2_RunKreditFreigabeDialog:64` |
-| 6 | Dialog loop | frame |  | Dialog loop | A frame passes with no close request. The dialog stays on screen. |  |  | `d2_RunKreditFreigabeDialog:31` |
+| 1 | Dialog loop | right-click |  | Dialog loop | The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame. | `close_requested = 1` |  | `d2_RunKreditFreigabeDialog:27` |
+| 2 | Dialog loop | cancel |  | Dialog loop | The lender presses cancel and keeps the old settings. | `close_requested = 1` |  | `d2_RunKreditFreigabeDialog:27` |
+| 3 | Dialog loop | accept | `wants_more` | Dialog loop | The lender raises the lending capital. The extra money moves from the owner to the building and the new interest value is stored. | `moved = 1`<br>`close_requested = 1` | `cm_RequestMoveCredits` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` | `d2_RunKreditFreigabeDialog:36` |
+| 4 | Dialog loop | accept |  | Dialog loop | The lender lowers the lending capital. The surplus moves from the building back to the owner and the new interest value is stored. Also taken when the amount is unchanged, with a difference of 0. | `moved = 2`<br>`close_requested = 1` | `cm_RequestMoveCredits` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` | `d2_RunKreditFreigabeDialog:45` |
+| 5 | Dialog loop | frame | `close_requested` | Closed | The dialog closes and the pending cost preview in the money display is cleared. | `pending_shown = 0` | `d2_DestroyForm` | `d2_RunKreditFreigabeDialog:59` |
+| 6 | Dialog loop | frame |  | Dialog loop | A frame passes with no close request. The dialog stays on screen. |  |  | `d2_RunKreditFreigabeDialog:26` |
 
 ## Events
 

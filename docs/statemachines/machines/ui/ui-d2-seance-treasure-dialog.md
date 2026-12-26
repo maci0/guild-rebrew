@@ -52,9 +52,9 @@ stateDiagram-v2
 | 1 | Formula playback | ritual-done |  | Outcome roll | The game rolls for the spirit's appearance. This ritual has the hardest roll of the three. |  | `gv_CalcSeanceBonus` `gm_RandomFloat01` | `d2_RunSeanceTreasureDialog:14` |
 | 2 | Outcome roll | automatic | `roll_fail` | Result shown | The spirit does not come. The player gets nothing. | `outcome = 2` | `d2_LoadForm` `d3snd_QueueSound` `io_AppendText` | `d2_RunSeanceTreasureDialog:16` |
 | 3 | Outcome roll | automatic |  | Result shown | The spirit reveals a treasure worth a quarter of the player's wealth within fixed limits. The purpose of the 0x8e event message is not established here. gm_IncreaseEntityStat(local slot, 3). The money and the message are sent before the form is loaded. | `outcome = 0` | `gm_CalcPersonWealth` `cm_RequestMoveCredits` `cm_SendCopyEntityData` `gm_IncreaseEntityStat` `d2_LoadForm` `d3snd_QueueSound` `io_AppendText` | `d2_RunSeanceTreasureDialog:21` |
-| 4 | Result shown | right-click |  | Result shown | The player dismisses the result with the right mouse button. | `close_requested = 1` |  | `d2_RunSeanceTreasureDialog:58` |
-| 5 | Result shown | frame | `close_requested` | Closed | The close request takes effect: the form is removed and the caller continues. |  | `d2_DestroyForm` `evt_RequestScriptExit` | `d2_RunSeanceTreasureDialog:62` |
-| 6 | Result shown | frame |  | Result shown | Nothing was decided in this frame, so the dialog stays open. |  |  | `d2_RunSeanceTreasureDialog:61` |
+| 4 | Result shown | right-click |  | Result shown | The player dismisses the result with the right mouse button. | `close_requested = 1` |  | `d2_RunSeanceTreasureDialog:67` |
+| 5 | Result shown | frame | `close_requested` | Closed | The close request takes effect: the form is removed and the caller continues. |  | `d2_DestroyForm` `evt_RequestScriptExit` | `d2_RunSeanceTreasureDialog:71` |
+| 6 | Result shown | frame |  | Result shown | Nothing was decided in this frame, so the dialog stays open. |  |  | `d2_RunSeanceTreasureDialog:70` |
 
 ## Events
 

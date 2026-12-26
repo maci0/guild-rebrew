@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1294 654" width="1294" height="654" role="img" aria-labelledby="t d" data-machine="action-election-campaign" data-key="a785a923e98e" data-body="0 74 1294 580">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1294 654" width="1294" height="654" role="img" aria-labelledby="t d" data-machine="action-election-campaign" data-key="41e567124b0c" data-body="0 74 1294 580">
 <title id="t">Stammtisch (regulars' table) campaign meeting, kind 42</title><desc id="d">Keeps a Stammtisch (regulars' table, the campaign meeting) session alive for the building named by +0xac. The phase is the int at +0xc0: 1 means a new session must be opened, 0 means a session is running. Each call waits for the pending network command, checks the building, its room object 0x12d and the owning dynasty, then sends the alliance command 'new ', 'exec' or the leave request 'cler' and reschedules itself. action_state is only tested for -1 and -2. Kind 0x2a is HE_STAMMTISCH (regulars' table) in he_ActionNames.</desc>
 <style>
 .fa-bg{fill:#0a1130}

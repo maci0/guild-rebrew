@@ -188,7 +188,7 @@
       "actions": [
         "alpha = max(0, min(255, opacity))"
       ],
-      "src": "d3_UpdateDirectedEmitter:164",
+      "src": "d3_UpdateDirectedEmitter:162",
       "doc": "Between fade-in and fade-out: the particle shows at its wave opacity."
     },
     {
@@ -198,7 +198,7 @@
       "actions": [
         "alpha = max(0, min(255, (life_end - age) * opacity / (life_end - fade_out_start)))"
       ],
-      "src": "d3_UpdateDirectedEmitter:167",
+      "src": "d3_UpdateDirectedEmitter:165",
       "doc": "In the fade-out time: visibility shrinks as the end of life approaches."
     },
     {
@@ -207,7 +207,7 @@
       "actions": [
         "expired++"
       ],
-      "src": "d3_UpdateDirectedEmitter:172",
+      "src": "d3_UpdateDirectedEmitter:170",
       "doc": "The lifetime is over. The particle disappears and its slot can be reused."
     }
   ],

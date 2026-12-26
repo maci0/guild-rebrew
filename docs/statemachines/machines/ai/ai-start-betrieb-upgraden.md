@@ -75,9 +75,9 @@ stateDiagram-v2
 | 9 | Missing upgrade? | automatic | `!upgrade_found` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_ResolveEntityById` `ai_FindMissingBuildingUpgrade` | `ai_StartBetriebUpgraden:30` |
 | 10 | Missing upgrade? | automatic |  | Build request | An upgrade is missing. A purchase request for it is built. |  | `gm_ResolveEntityById` `ai_FindMissingBuildingUpgrade` | `ai_StartBetriebUpgraden:33` |
 | 11 | Build request | automatic | `container != -1` | Delegate purchase | The item belongs into a known container of the building, so the request names that container. | `target_type = 1` |  | `ai_StartBetriebUpgraden:38` |
-| 12 | Build request | automatic |  | Delegate purchase | The missing item has no container, so the request names the building itself (type 4, building id). | `target_type = 4` |  | `ai_StartBetriebUpgraden:43` |
-| 13 | Delegate purchase | automatic | `sub_ret != 0` | Selected (returns sub-method id) | Another method can provide the prerequisite. That method and its request records are returned in place of this one. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartBetriebUpgraden:52` |
-| 14 | Delegate purchase | automatic |  | Rejected (returns 0) | No method can provide the prerequisite right now, so the plan is dropped for this turn. | returns `0` | `ai_SelectBestMethod` | `ai_StartBetriebUpgraden:50` |
+| 12 | Build request | automatic |  | Delegate purchase | The missing item has no container, so the request names the building itself (type 4, building id). | `target_type = 4` |  | `ai_StartBetriebUpgraden:44` |
+| 13 | Delegate purchase | automatic | `sub_ret != 0` | Selected (returns sub-method id) | Another method can provide the prerequisite. That method and its request records are returned in place of this one. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartBetriebUpgraden:53` |
+| 14 | Delegate purchase | automatic |  | Rejected (returns 0) | No method can provide the prerequisite right now, so the plan is dropped for this turn. | returns `0` | `ai_SelectBestMethod` | `ai_StartBetriebUpgraden:51` |
 
 ## Events
 

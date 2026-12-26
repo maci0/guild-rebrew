@@ -77,7 +77,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_AddDirtyRect` | C source | RELOC | GOLD `0x00468ea0` | [`d2_AddDirtyRect.c`](../../../../src/Develop/Units/d2.v1/d2_AddDirtyRect.c) |
+| `d2_AddDirtyRect` | C source | RELOC | GOLD `0x00468ea0` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
 | `d2_FlushDirtyRects` | C source | RELOC | GOLD `0x00468e20` | [`d2_FlushDirtyRects.c`](../../../../src/Develop/Units/d2.v1/d2_FlushDirtyRects.c) |
 | `dd_PresentDrawingBuffer` | native disassembly | RELOC | GOLD `0x0041e390` | [`Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/Dd_vesa.c) |
 

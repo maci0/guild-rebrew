@@ -53,7 +53,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `mark` | d2_MarkDialogFormControls(1) | Called from d2_UpdateProgressOverlay:58 and d2_EnterMenuScreen:16. |
-| `restore` | d2_MarkDialogFormControls(0) | Called from d2_UpdateProgressOverlay:81, d2_RestoreHudAfterPause:23 and d2_RestoreHudAfterPause:22. |
+| `restore` | d2_MarkDialogFormControls(0) | Called from d2_UpdateProgressOverlay:81, d2_RestoreHudAfterPause:27 and d2_RestoreHudAfterPause:26. |
 
 ## Variables
 
@@ -66,7 +66,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_MarkDialogFormControls` | C source | RELOC | GOLDTL `0x00533cf0` | [`d2_MarkDialogFormControls.c`](../../../../src/Develop/Units/d2.v1/d2_MarkDialogFormControls.c) |
+| `d2_MarkDialogFormControls` | C source | RELOC | GOLDTL `0x00533cf0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Notes
 

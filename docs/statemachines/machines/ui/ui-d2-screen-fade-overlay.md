@@ -81,15 +81,15 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_StartScreenFade` | C source | RELOC | GOLDTL `0x004730c0` | [`d2_StartScreenFade.c`](../../../../src/Develop/Units/d2.v1/d2_StartScreenFade.c) |
-| `d2_UpdateScreenFade` | C source | RELOC | GOLDTL `0x00473190` | [`d2_screen_fades.c`](../../../../src/Develop/Units/d2.v1/d2_screen_fades.c) |
-| `d2_SweepFadeOverlays` | C source | RELOC | GOLDTL `0x00473320` | [`d2_SweepFadeOverlays.c`](../../../../src/Develop/Units/d2.v1/d2_SweepFadeOverlays.c) |
-| `d2_ReleaseOverlaySprite` | C source | RELOC | GOLDTL `0x00473150` | [`d2_ReleaseOverlaySprite.c`](../../../../src/Develop/Units/d2.v1/d2_ReleaseOverlaySprite.c) |
+| `d2_StartScreenFade` | C source | RELOC | GOLDTL `0x004730c0` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
+| `d2_UpdateScreenFade` | C source | RELOC | GOLDTL `0x00473190` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
+| `d2_SweepFadeOverlays` | C source | RELOC | GOLDTL `0x00473320` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
+| `d2_ReleaseOverlaySprite` | C source | RELOC | GOLDTL `0x00473150` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
 | `d2_TickFadeOverlays` | C source | RELOC | GOLD `0x00472a50` | [`d2_TickFadeOverlays.c`](../../../../src/Develop/Units/d2.v1/d2_TickFadeOverlays.c) |
-| `d2_StartScreenFade` | C source | RELOC | GOLD `0x004767c0` | [`d2_StartScreenFade.c`](../../../../src/Develop/Units/d2.v1/d2_StartScreenFade.c) |
+| `d2_StartScreenFade` | C source | RELOC | GOLD `0x004767c0` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
 
 ## Notes
 
 - d2_TickFadeOverlays is the GOLD build of d2_SweepFadeOverlays. GOLD passes 1 instead of 0 as the second texture load argument.
 - With neither flag 1 nor 2 set d2_UpdateScreenFade never assigns the opacity; no such caller was looked for.
-- main_RunFrameLoop:372 calls the sweep only when the render branch was skipped and d2_InsideBuildingActive is set.
+- main_RunFrameLoop:373 calls the sweep only when the render branch was skipped and d2_InsideBuildingActive is set.

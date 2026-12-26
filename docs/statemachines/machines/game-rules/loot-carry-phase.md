@@ -80,9 +80,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_UpdateTaskProgress` | native disassembly | RELOC | GOLDTL `0x004d8d00` | [`gm_UpdateTaskProgress.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateTaskProgress.c) |
-| `gm_StartGroundCollectAction` | C source | RELOC | GOLDTL `0x004d8660` | [`gm_StartGroundCollectAction.c`](../../../../src/Develop/DieGildeAddOn/game/gm_StartGroundCollectAction.c) |
-| `gm_StartGroundPickupAnimation` | C source | RELOC | GOLDTL `0x004d8700` | [`gm_StartGroundPickupAnimation.c`](../../../../src/Develop/DieGildeAddOn/game/gm_StartGroundPickupAnimation.c) |
+| `gm_UpdateTaskProgress` | native disassembly | RELOC | GOLDTL `0x004d8d00` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
+| `gm_StartGroundCollectAction` | C source | RELOC | GOLDTL `0x004d8660` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
+| `gm_StartGroundPickupAnimation` | C source | RELOC | GOLDTL `0x004d8700` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
 
 ## Notes
 

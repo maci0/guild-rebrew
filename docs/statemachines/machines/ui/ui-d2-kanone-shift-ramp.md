@@ -68,8 +68,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_UpdateKanoneCamera` | C source | RELOC | GOLDTL `0x005875c0` | [`d2_UpdateKanoneCamera.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateKanoneCamera.c) |
-| `d2_UpdateKanoneDialog` | C source | RELOC | GOLDTL `0x00588200` | [`d2_UpdateKanoneDialog.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateKanoneDialog.c) |
+| `d2_UpdateKanoneCamera` | C source | RELOC | GOLDTL `0x005875c0` | [`d2_kanone.c`](../../../../src/Develop/Units/d2.v1/d2_kanone.c) |
+| `d2_UpdateKanoneDialog` | C source | RELOC | GOLDTL `0x00588200` | [`d2_kanone.c`](../../../../src/Develop/Units/d2.v1/d2_kanone.c) |
 
 ## Notes
 

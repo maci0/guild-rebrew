@@ -88,7 +88,7 @@
         "d2_GetResourceData",
         "d2_DrawCursorAndCounters"
       ],
-      "src": "d2_DrawMouseCursor:12",
+      "src": "d2_DrawMouseCursor:19",
       "doc": "First draw after a reset: the bank is looked up by its resource name, loaded on demand by the resource cache and kept, then the cursor is drawn: frames 6/6, or 7/5 shifted one pixel when the left button is already held. If the lookup yields 0 the pointer stays 0 and the next draw tries again."
     },
     {
@@ -99,7 +99,7 @@
       "calls": [
         "d2_DrawCursorAndCounters"
       ],
-      "src": "d2_DrawMouseCursor:21",
+      "src": "d2_DrawMouseCursor:32",
       "doc": "The cursor is drawn at the mouse position plus the offsets with frames 6/6."
     },
     {
@@ -110,7 +110,7 @@
       "calls": [
         "d2_DrawCursorAndCounters"
       ],
-      "src": "d2_DrawMouseCursor:15",
+      "src": "d2_DrawMouseCursor:23",
       "doc": "While the left button is held the cursor moves one pixel left and one down and uses frames 7/5, which gives a pressed look."
     },
     {

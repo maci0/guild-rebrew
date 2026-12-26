@@ -218,29 +218,29 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `d2_UpdateAnimations` | C source | RELOC | GOLDTL `0x0047a090` | [`shp.c`](../../../../src/Develop/Units/d2.v1/shp.c) |
-| `d2_SetControlAnimationState` | C source | RELOC | GOLDTL `0x00473030` | [`d2_SetControlAnimationState.c`](../../../../src/Develop/Units/d2.v1/d2_SetControlAnimationState.c) |
-| `d2_PositionControl` | C source | RELOC | GOLDTL `0x00469c40` | [`d2_PositionControl.c`](../../../../src/Develop/Units/d2.v1/d2_PositionControl.c) |
-| `d2_UpdateProgressBar` | C source | RELOC | GOLDTL `0x004e6e20` | [`d2_group.c`](../../../../src/Develop/Units/d2.v1/d2_group.c) |
-| `d2_LoadForm` | native disassembly | RELOC | GOLDTL `0x00470820` | [`d2_LoadForm.c`](../../../../src/Develop/Units/d2.v1/d2_LoadForm.c) |
-| `d2_DestroyElement` | C source | RELOC | GOLDTL `0x0046b2b0` | [`d2_DestroyElement.c`](../../../../src/Develop/Units/d2.v1/d2_DestroyElement.c) |
-| `d2_CreateWindow` | native disassembly | RELOC | GOLDTL `0x0046e940` | [`d2_CreateWindow.c`](../../../../src/Develop/Units/d2.v1/d2_CreateWindow.c) |
+| `d2_SetControlAnimationState` | C source | RELOC | GOLDTL `0x00473030` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
+| `d2_PositionControl` | C source | RELOC | GOLDTL `0x00469c40` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
+| `d2_UpdateProgressBar` | C source | RELOC | GOLDTL `0x004e6e20` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `d2_LoadForm` | native disassembly | RELOC | GOLDTL `0x00470820` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
+| `d2_DestroyElement` | C source | RELOC | GOLDTL `0x0046b2b0` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
+| `d2_CreateWindow` | native disassembly | RELOC | GOLDTL `0x0046e940` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
 | `d2_UpdateMouseHoverAndScroll` | C source | RELOC | GOLDTL `0x00473b10` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
-| `d2_MarkDialogFormControls` | C source | RELOC | GOLDTL `0x00533cf0` | [`d2_MarkDialogFormControls.c`](../../../../src/Develop/Units/d2.v1/d2_MarkDialogFormControls.c) |
-| `d2_OpenInputIcon` | C source | RELOC | GOLDTL `0x00467240` | [`d2_OpenInputIcon.c`](../../../../src/Develop/Units/d2.v1/d2_OpenInputIcon.c) |
+| `d2_MarkDialogFormControls` | C source | RELOC | GOLDTL `0x00533cf0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d2_OpenInputIcon` | C source | RELOC | GOLDTL `0x00467240` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
 | `d2_ToggleMessageFilterFlag` | C source | RELOC | GOLDTL `0x0057df50` | [`message_filter.c`](../../../../src/Develop/DieGildeAddOn/messages/message_filter.c) |
-| `main_RunFrameLoop` | C source | RELOC | GOLDTL `0x005373e0` | [`main_RunFrameLoop.c`](../../../../src/Develop/DieGildeAddOn/game/main_RunFrameLoop.c) |
+| `main_RunFrameLoop` | C source | RELOC | GOLDTL `0x005373e0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 | `d2_SetOverlayAnimation` | C source | RELOC | GOLDTL `0x00473a90` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
 | `d2_ProcessMouseInput` | C source | RELOC | GOLDTL `0x00474e80` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
-| `d2_CreateGauge` | C source | RELOC | GOLDTL `0x005b58a0` | [`d2_gauge_controls.c`](../../../../src/Develop/Units/d2.v1/d2_gauge_controls.c) |
-| `d2_UpdateRadioGroup` | C source | RELOC | GOLDTL `0x00469630` | [`d2_UpdateRadioGroup.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateRadioGroup.c) |
+| `d2_CreateGauge` | C source | RELOC | GOLDTL `0x005b58a0` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
+| `d2_UpdateRadioGroup` | C source | RELOC | GOLDTL `0x00469630` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
 | `d2_UpdateSelectedControl` | C source | RELOC | GOLDTL `0x004748b0` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
-| `d2_SetElementValue` | C source | RELOC | GOLDTL `0x00472380` | [`d2_SetElementValue.c`](../../../../src/Develop/Units/d2.v1/d2_SetElementValue.c) |
+| `d2_SetElementValue` | C source | RELOC | GOLDTL `0x00472380` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
 | `d2_AppendShapeNode` | C source | EXACT | GOLDTL `0x0047ac20` | [`shp_surface.c`](../../../../src/Develop/Units/d2.v1/shp_surface.c) |
 | `d2_HandleSliderInput` | C source | RELOC | GOLDTL `0x00474040` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
-| `d2_RenderMarkupText` | native disassembly | RELOC | GOLDTL `0x0046c5a0` | [`d2_RenderMarkupText.c`](../../../../src/Develop/Units/d2.v1/d2_RenderMarkupText.c) |
+| `d2_RenderMarkupText` | native disassembly | RELOC | GOLDTL `0x0046c5a0` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
 | `d2_AppendPlaceholderMarkup` | native disassembly | RELOC | GOLDTL `0x0051c840` | [`text_format.c`](../../../../src/Develop/DieGildeAddOn/game/text_format.c) |
 | `d2_UpdateWindowDrag` | C source | RELOC | GOLDTL `0x005b0f00` | [`citymap.c`](../../../../src/Develop/DieGildeAddOn/windows/citymap.c) |
-| `d2_UpdateWindowScroll` | native disassembly | RELOC | GOLDTL `0x0046c310` | [`d2_UpdateWindowScroll.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateWindowScroll.c) |
+| `d2_UpdateWindowScroll` | native disassembly | RELOC | GOLDTL `0x0046c310` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
 
 ## Sub-machines
 

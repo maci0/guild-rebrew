@@ -165,14 +165,14 @@
       "to": "route",
       "event": "enter-room",
       "doc": "The visit loop reaches a room of this range.",
-      "src": "gm_RunGebaeudeVisit:122"
+      "src": "gm_RunGebaeudeVisit:123"
     },
     {
       "from": "closed",
       "to": "route",
       "event": "enter-room",
       "doc": "The visit loop reaches the next room of this range.",
-      "src": "gm_RunGebaeudeVisit:122"
+      "src": "gm_RunGebaeudeVisit:123"
     },
     {
       "from": "route",
@@ -182,14 +182,14 @@
         "d2_RunParfumerieProductionMenu"
       ],
       "doc": "Room type 0x118 is the perfumery production room.",
-      "src": "gm_RunGebaeudeVisit:199"
+      "src": "gm_RunGebaeudeVisit:200"
     },
     {
       "from": "r-118",
       "to": "closed",
       "event": "leave-room",
       "doc": "The player leaves the perfumery production room for another room or the exit.",
-      "src": "gm_RunGebaeudeVisit:200"
+      "src": "gm_RunGebaeudeVisit:201"
     },
     {
       "from": "route",
@@ -199,14 +199,14 @@
         "d2_RunWirtshausContactMenu"
       ],
       "doc": "Room type 0x120 is the tavern host.",
-      "src": "gm_RunGebaeudeVisit:202"
+      "src": "gm_RunGebaeudeVisit:203"
     },
     {
       "from": "r-120",
       "to": "closed",
       "event": "leave-room",
       "doc": "The player leaves the tavern host for another room or the exit.",
-      "src": "gm_RunGebaeudeVisit:203"
+      "src": "gm_RunGebaeudeVisit:204"
     },
     {
       "from": "route",
@@ -216,14 +216,14 @@
         "d2_RunBrauenMenu"
       ],
       "doc": "Room type 0x12e is the brewing room.",
-      "src": "gm_RunGebaeudeVisit:205"
+      "src": "gm_RunGebaeudeVisit:206"
     },
     {
       "from": "r-12e",
       "to": "closed",
       "event": "leave-room",
       "doc": "The player leaves the brewing room for another room or the exit.",
-      "src": "gm_RunGebaeudeVisit:206"
+      "src": "gm_RunGebaeudeVisit:207"
     },
     {
       "from": "route",
@@ -233,14 +233,14 @@
         "d2_RunRathausMenu"
       ],
       "doc": "Room type 0x10e is the Rathaus (town hall) hall.",
-      "src": "gm_RunGebaeudeVisit:208"
+      "src": "gm_RunGebaeudeVisit:209"
     },
     {
       "from": "r-10e",
       "to": "closed",
       "event": "leave-room",
       "doc": "The player leaves the Rathaus (town hall) hall for another room or the exit.",
-      "src": "gm_RunGebaeudeVisit:209"
+      "src": "gm_RunGebaeudeVisit:210"
     },
     {
       "from": "route",
@@ -250,14 +250,14 @@
         "d2_RunRathausCouncilMenu"
       ],
       "doc": "Room type 0x110 is the town hall council chamber.",
-      "src": "gm_RunGebaeudeVisit:211"
+      "src": "gm_RunGebaeudeVisit:212"
     },
     {
       "from": "r-110",
       "to": "closed",
       "event": "leave-room",
       "doc": "The player leaves the town hall council chamber for another room or the exit.",
-      "src": "gm_RunGebaeudeVisit:212"
+      "src": "gm_RunGebaeudeVisit:213"
     },
     {
       "from": "route",
@@ -267,14 +267,14 @@
         "d2_RunStadtkasseMenu"
       ],
       "doc": "Room type 0x114 is the Stadtkasse (town treasury).",
-      "src": "gm_RunGebaeudeVisit:214"
+      "src": "gm_RunGebaeudeVisit:215"
     },
     {
       "from": "r-114",
       "to": "closed",
       "event": "leave-room",
       "doc": "The player leaves the Stadtkasse (town treasury) for another room or the exit.",
-      "src": "gm_RunGebaeudeVisit:215"
+      "src": "gm_RunGebaeudeVisit:216"
     },
     {
       "from": "route",
@@ -284,14 +284,14 @@
         "d2_RunZunftLevel2Menu"
       ],
       "doc": "Room type 0x137 is the Zunft (guild) hall, second level.",
-      "src": "gm_RunGebaeudeVisit:217"
+      "src": "gm_RunGebaeudeVisit:218"
     },
     {
       "from": "r-137",
       "to": "closed",
       "event": "leave-room",
       "doc": "The player leaves the Zunft (guild) hall, second level for another room or the exit.",
-      "src": "gm_RunGebaeudeVisit:218"
+      "src": "gm_RunGebaeudeVisit:219"
     },
     {
       "from": "route",
@@ -301,14 +301,14 @@
         "d2_RunZunftPreismanipMenu"
       ],
       "doc": "Room type 0x138 is guild price manipulation.",
-      "src": "gm_RunGebaeudeVisit:223"
+      "src": "gm_RunGebaeudeVisit:224"
     },
     {
       "from": "r-138",
       "to": "closed",
       "event": "leave-room",
       "doc": "The player leaves guild price manipulation for another room or the exit.",
-      "src": "gm_RunGebaeudeVisit:224"
+      "src": "gm_RunGebaeudeVisit:225"
     },
     {
       "from": "route",
@@ -318,14 +318,14 @@
         "d2_RunZunftMenu"
       ],
       "doc": "Room type 0x139 is the guild hall.",
-      "src": "gm_RunGebaeudeVisit:226"
+      "src": "gm_RunGebaeudeVisit:227"
     },
     {
       "from": "r-139",
       "to": "closed",
       "event": "leave-room",
       "doc": "The player leaves the guild hall for another room or the exit.",
-      "src": "gm_RunGebaeudeVisit:227"
+      "src": "gm_RunGebaeudeVisit:228"
     },
     {
       "from": "route",
@@ -335,14 +335,14 @@
         "d2_RunWachhofRegenMenu"
       ],
       "doc": "Room type 0x145 is the Wachhof (guard yard) recovery spot.",
-      "src": "gm_RunGebaeudeVisit:229"
+      "src": "gm_RunGebaeudeVisit:230"
     },
     {
       "from": "r-145",
       "to": "closed",
       "event": "leave-room",
       "doc": "The player leaves the Wachhof (guard yard) recovery spot for another room or the exit.",
-      "src": "gm_RunGebaeudeVisit:230"
+      "src": "gm_RunGebaeudeVisit:231"
     },
     {
       "from": "route",
@@ -352,14 +352,14 @@
         "d2_RunZollamtMenu"
       ],
       "doc": "Room type 0x146 is the Zollamt (customs office).",
-      "src": "gm_RunGebaeudeVisit:232"
+      "src": "gm_RunGebaeudeVisit:233"
     },
     {
       "from": "r-146",
       "to": "closed",
       "event": "leave-room",
       "doc": "The player leaves the Zollamt (customs office) for another room or the exit.",
-      "src": "gm_RunGebaeudeVisit:233"
+      "src": "gm_RunGebaeudeVisit:234"
     },
     {
       "from": "route",
@@ -369,14 +369,14 @@
         "d2_RunRazziaWacheMenu"
       ],
       "doc": "Room type 0x14c is the Razzia (raid) guard.",
-      "src": "gm_RunGebaeudeVisit:235"
+      "src": "gm_RunGebaeudeVisit:236"
     },
     {
       "from": "r-14c",
       "to": "closed",
       "event": "leave-room",
       "doc": "The player leaves the Razzia (raid) guard for another room or the exit.",
-      "src": "gm_RunGebaeudeVisit:236"
+      "src": "gm_RunGebaeudeVisit:237"
     },
     {
       "from": "route",
@@ -386,14 +386,14 @@
         "d2_RunAlchemistMenu"
       ],
       "doc": "Room type 0x24b is the alchemist.",
-      "src": "gm_RunGebaeudeVisit:238"
+      "src": "gm_RunGebaeudeVisit:239"
     },
     {
       "from": "r-24b",
       "to": "closed",
       "event": "leave-room",
       "doc": "The player leaves the alchemist for another room or the exit.",
-      "src": "gm_RunGebaeudeVisit:239"
+      "src": "gm_RunGebaeudeVisit:240"
     },
     {
       "from": "route",
@@ -403,14 +403,14 @@
         "d2_RunSchneiderMenu"
       ],
       "doc": "Room type 0x29e is the Schneider (tailor).",
-      "src": "gm_RunGebaeudeVisit:241"
+      "src": "gm_RunGebaeudeVisit:242"
     },
     {
       "from": "r-29e",
       "to": "closed",
       "event": "leave-room",
       "doc": "The player leaves the Schneider (tailor) for another room or the exit.",
-      "src": "gm_RunGebaeudeVisit:242"
+      "src": "gm_RunGebaeudeVisit:243"
     },
     {
       "from": "route",
@@ -420,14 +420,14 @@
         "d2_RunDomizilKabinettMenu"
       ],
       "doc": "Room type 0x266 is the Domizil (residence) cabinet.",
-      "src": "gm_RunGebaeudeVisit:244"
+      "src": "gm_RunGebaeudeVisit:245"
     },
     {
       "from": "r-266",
       "to": "closed",
       "event": "leave-room",
       "doc": "The player leaves the Domizil (residence) cabinet for another room or the exit.",
-      "src": "gm_RunGebaeudeVisit:245"
+      "src": "gm_RunGebaeudeVisit:246"
     },
     {
       "from": "route",
@@ -437,26 +437,26 @@
         "d2_RunDomizilKanoneMenu"
       ],
       "doc": "Room type 0x256 is the residence cannon.",
-      "src": "gm_RunGebaeudeVisit:247"
+      "src": "gm_RunGebaeudeVisit:248"
     },
     {
       "from": "r-256",
       "to": "closed",
       "event": "leave-room",
       "doc": "The player leaves the residence cannon for another room or the exit.",
-      "src": "gm_RunGebaeudeVisit:248"
+      "src": "gm_RunGebaeudeVisit:249"
     },
     {
       "from": "route",
       "to": "outside-range",
       "doc": "No case of this range matches the room type.",
-      "src": "gm_RunGebaeudeVisit:250"
+      "src": "gm_RunGebaeudeVisit:251"
     },
     {
       "from": "outside-range",
       "to": "closed",
       "doc": "The room is handled by the sibling machine or by the default interior.",
-      "src": "gm_RunGebaeudeVisit:250"
+      "src": "gm_RunGebaeudeVisit:251"
     }
   ],
   "notes": [

@@ -82,10 +82,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_Plot` | C source | RELOC | GOLDTL `0x00472960` | [`d2_Plot.c`](../../../../src/Develop/Units/d2.v1/d2_Plot.c) |
+| `d2_Plot` | C source | RELOC | GOLDTL `0x00472960` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
 
 ## Notes
 
 - References are for the GOLDTL body.
-- Other code sets d2_PlotRadius; this function only reads it. d2_DrawCityHistoryCharts sets its low byte to 1 or 0 while drawing the city history charts and restores it afterwards (d2_DrawCityHistoryCharts:18-103).
+- Other code sets d2_PlotRadius; this function only reads it. d2_DrawCityHistoryCharts sets its low byte to 1 or 0 while drawing the city history charts and restores it afterwards (d2_DrawCityHistoryCharts:18-105).
 - The result of d2_LockSurface is not checked; the pixels are written even when the lock fails.

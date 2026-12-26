@@ -74,7 +74,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_StartSceneCutscene` | C source | RELOC | GOLDTL `0x004e4730` | [`cut_StartSceneCutscene.c`](../../../../src/Develop/DieGildeAddOn/game/cut_StartSceneCutscene.c) |
+| `cut_StartSceneCutscene` | C source | RELOC | GOLDTL `0x004e4730` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
 
 ## Notes
 

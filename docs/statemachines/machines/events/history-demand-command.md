@@ -90,7 +90,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `hst_AdjustMarketCategoryPrices` | C source | RELOC | GOLDTL `0x004b1320` | [`hst_AdjustMarketCategoryPrices.c`](../../../../src/Develop/DieGildeAddOn/game/hst_AdjustMarketCategoryPrices.c) |
+| `hst_AdjustMarketCategoryPrices` | C source | RELOC | GOLDTL `0x004b1320` | [`hst_event_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_event_handlers.c) |
 
 ## Notes
 

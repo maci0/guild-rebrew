@@ -152,7 +152,7 @@
         "ret = 0"
       ],
       "doc": "The building cannot be created because the tables are missing or the building table is full.",
-      "src": "gm_AllocGebaeude:276"
+      "src": "gm_AllocGebaeude:268"
     },
     {
       "from": "find-slot",
@@ -162,7 +162,7 @@
         "gm_SearchStruct"
       ],
       "doc": "A free record was found and becomes the new building.",
-      "src": "gm_AllocGebaeude:280"
+      "src": "gm_AllocGebaeude:272"
     },
     {
       "from": "base-defaults",
@@ -181,7 +181,7 @@
       "event": "step",
       "guard": "!is_client",
       "doc": "Servers have no display names, so they go straight to creating the building's contents.",
-      "src": "gm_AllocGebaeude:309"
+      "src": "gm_AllocGebaeude:301"
     },
     {
       "from": "pick-name",
@@ -191,7 +191,7 @@
         "gm_RandomMod"
       ],
       "doc": "The building has its display name: a random unused one from the prototype's list if any.",
-      "src": "gm_AllocGebaeude:131"
+      "src": "gm_AllocGebaeude:123"
     },
     {
       "from": "components",
@@ -202,7 +202,7 @@
         "gm_AllocObjekt"
       ],
       "doc": "All rooms and loose objects exist. Next the game records which object represents the building's interior.",
-      "src": "gm_AllocGebaeude:383"
+      "src": "gm_AllocGebaeude:364"
     },
     {
       "from": "interior-object",
@@ -218,14 +218,14 @@
         "gm_CheckEntityType"
       ],
       "doc": "The interior object is recorded. Buildings of an indoor category also get a start value of 5000 in field +0x30, whose game meaning is not visible here.",
-      "src": "gm_AllocGebaeude:418"
+      "src": "gm_AllocGebaeude:399"
     },
     {
       "from": "type-init",
       "to": "limits-and-goods",
       "event": "step",
       "doc": "The kind specific fields are set.",
-      "src": "gm_AllocGebaeude:435"
+      "src": "gm_AllocGebaeude:416"
     },
     {
       "from": "limits-and-goods",
@@ -241,7 +241,7 @@
         "gm_InitBuildingStartingGoods"
       ],
       "doc": "Worker and storage limits are copied from the prototype and the building receives its starting goods.",
-      "src": "gm_AllocGebaeude:520"
+      "src": "gm_AllocGebaeude:501"
     }
   ],
   "notes": [

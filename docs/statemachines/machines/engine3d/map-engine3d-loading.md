@@ -101,8 +101,8 @@ stateDiagram-v2
 | `d3_DispatchBinaryChunks` | C source | RELOC | GOLDTL `0x0044d7e0` | [`d3_io_b.c`](../../../../src/Develop/Units/d3/d3_io_b.c) |
 | `d3_AcquireModel` | C source | RELOC | GOLDTL `0x0044c310` | [`d3_io.c`](../../../../src/Develop/Units/d3/d3_io.c) |
 | `d3_QuantizeImageOctree` | C source | RELOC | GOLDTL `0x0041bcd0` | [`dd_vesa_octree.c`](../../../../src/Develop/Units/dd_vesa/dd_vesa_octree.c) |
-| `d3_ResetMemoryCountFlags` | C source | RELOC | GOLDTL `0x00459be0` | [`d3_ResetMemoryCountFlags.c`](../../../../src/Develop/Units/d3/d3_ResetMemoryCountFlags.c) |
-| `d3_WriteSceneNodeTree` | C source | RELOC | GOLDTL `0x00446540` | [`d3_WriteSceneNodeTree.c`](../../../../src/Develop/Units/d3/d3_WriteSceneNodeTree.c) |
+| `d3_ResetMemoryCountFlags` | C source | RELOC | GOLDTL `0x00459be0` | [`d3_memory.c`](../../../../src/Develop/Units/d3/d3_memory.c) |
+| `d3_WriteSceneNodeTree` | C source | RELOC | GOLDTL `0x00446540` | [`d3_interface_io.c`](../../../../src/Develop/Units/d3/d3_interface_io.c) |
 | `d3_ParseTextBlock` | C source | RELOC | GOLDTL `0x0044cdb0` | [`d3_io_a.c`](../../../../src/Develop/Units/d3/d3_io_a.c) |
 | `d3_ReloadAllTextures` | C source | RELOC | GOLDTL `0x0045cfa0` | [`ts_texture.c`](../../../../src/Develop/Units/d3/ts_texture.c) |
 | `d3_BuildTextureMipMaps` | native disassembly | RELOC | GOLD `0x004371d0` | [`d3_d3d.c`](../../../../src/Develop/Units/d3/d3_d3d.c) |

@@ -67,7 +67,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunStudiumOfferDialog` | C source | RELOC | GOLDTL `0x005dbb60` | [`d2_RunStudiumOfferDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunStudiumOfferDialog.c) |
+| `d2_RunStudiumOfferDialog` | C source | RELOC | GOLDTL `0x005dbb60` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 | `d2_RunStudiumDialog` | C source | RELOC | GOLD `0x005cf640` | [`d2_RunStudiumDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunStudiumDialog.c) |
 
 ## Notes

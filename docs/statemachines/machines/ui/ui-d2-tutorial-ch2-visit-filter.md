@@ -60,8 +60,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_UpdateTutCh2Cat0dStep` | C source | RELOC | GOLDTL `0x0057f220` | [`d2_UpdateTutCh2Cat0dStep.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateTutCh2Cat0dStep.c) |
-| `d2_UpdateTutCh2Node13Step` | C source | RELOC | GOLDTL `0x0057f310` | [`d2_UpdateTutCh2Node13Step.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateTutCh2Node13Step.c) |
+| `d2_UpdateTutCh2Cat0dStep` | C source | RELOC | GOLDTL `0x0057f220` | [`d2_tutorial_sm.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial_sm.c) |
+| `d2_UpdateTutCh2Node13Step` | C source | RELOC | GOLDTL `0x0057f310` | [`d2_tutorial_sm.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial_sm.c) |
 
 ## Notes
 

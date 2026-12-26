@@ -67,8 +67,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_RequestAusbauUpgrade` | C source | RELOC | GOLDTL `0x00487c00` | [`ai_RequestAusbauUpgrade.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RequestAusbauUpgrade.c) |
-| `gm_RunRoundUpdate` | C source | RELOC | GOLDTL `0x00543080` | [`gm_RunRoundUpdate.c`](../../../../src/Develop/DieGildeAddOn/game/gm_RunRoundUpdate.c) |
+| `ai_RequestAusbauUpgrade` | C source | RELOC | GOLDTL `0x00487c00` | [`ai_meister_ops.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister_ops.c) |
+| `gm_RunRoundUpdate` | C source | RELOC | GOLDTL `0x00543080` | [`main_loop.c`](../../../../src/Develop/DieGildeAddOn/main/main_loop.c) |
 
 ## Notes
 

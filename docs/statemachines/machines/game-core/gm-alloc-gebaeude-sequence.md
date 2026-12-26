@@ -59,15 +59,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Find free record | step | `!has_tables \|\| !slot_free` | Null returned | The building cannot be created because the tables are missing or the building table is full. | `ret = 0` |  | `gm_AllocGebaeude:276` |
-| 1 | Find free record | step |  | Common defaults | A free record was found and becomes the new building. |  | `gm_SearchStruct` | `gm_AllocGebaeude:280` |
+| 0 | Find free record | step | `!has_tables \|\| !slot_free` | Null returned | The building cannot be created because the tables are missing or the building table is full. | `ret = 0` |  | `gm_AllocGebaeude:268` |
+| 1 | Find free record | step |  | Common defaults | A free record was found and becomes the new building. |  | `gm_SearchStruct` | `gm_AllocGebaeude:272` |
 | 2 | Common defaults | step | `is_client` | Pick building name | The client calls hp_AddProdSetting here when the owner slot's state byte is 6 (0x005044c6). |  | `hp_AddProdSetting` | `gm_AllocGebaeude:55` |
-| 3 | Common defaults | step | `!is_client` | Walk component list | Servers have no display names, so they go straight to creating the building's contents. |  |  | `gm_AllocGebaeude:309` |
-| 4 | Pick building name | step |  | Walk component list | The building has its display name: a random unused one from the prototype's list if any. |  | `gm_RandomMod` | `gm_AllocGebaeude:131` |
-| 5 | Walk component list | step |  | Set interior object id | All rooms and loose objects exist. Next the game records which object represents the building's interior. |  | `gm_AllocRaum` `gm_AllocObjekt` | `gm_AllocGebaeude:383` |
-| 6 | Set interior object id | step |  | Per type init | The interior object is recorded. Buildings of an indoor category also get a start value of 5000 in field +0x30, whose game meaning is not visible here. | `f30 = indoor_type ? 0x1388 : 0` | `gm_QueryEntities` `gm_NextEntityQueryMatch` `gm_SetupEntityQuery` `gm_CheckEntityType` | `gm_AllocGebaeude:418` |
-| 7 | Per type init | step |  | Worker limits and starting goods | The kind specific fields are set. |  |  | `gm_AllocGebaeude:435` |
-| 8 | Worker limits and starting goods | step |  | Record returned | Worker and storage limits are copied from the prototype and the building receives its starting goods. | `ret = 1` | `gm_SetBuildingWorkerLimits` `gm_GetBuildingTypeCategory` `gm_AllocBuildingDefaults` `gm_InitBuildingStartingGoods` | `gm_AllocGebaeude:520` |
+| 3 | Common defaults | step | `!is_client` | Walk component list | Servers have no display names, so they go straight to creating the building's contents. |  |  | `gm_AllocGebaeude:301` |
+| 4 | Pick building name | step |  | Walk component list | The building has its display name: a random unused one from the prototype's list if any. |  | `gm_RandomMod` | `gm_AllocGebaeude:123` |
+| 5 | Walk component list | step |  | Set interior object id | All rooms and loose objects exist. Next the game records which object represents the building's interior. |  | `gm_AllocRaum` `gm_AllocObjekt` | `gm_AllocGebaeude:364` |
+| 6 | Set interior object id | step |  | Per type init | The interior object is recorded. Buildings of an indoor category also get a start value of 5000 in field +0x30, whose game meaning is not visible here. | `f30 = indoor_type ? 0x1388 : 0` | `gm_QueryEntities` `gm_NextEntityQueryMatch` `gm_SetupEntityQuery` `gm_CheckEntityType` | `gm_AllocGebaeude:399` |
+| 7 | Per type init | step |  | Worker limits and starting goods | The kind specific fields are set. |  |  | `gm_AllocGebaeude:416` |
+| 8 | Worker limits and starting goods | step |  | Record returned | Worker and storage limits are copied from the prototype and the building receives its starting goods. | `ret = 1` | `gm_SetBuildingWorkerLimits` `gm_GetBuildingTypeCategory` `gm_AllocBuildingDefaults` `gm_InitBuildingStartingGoods` | `gm_AllocGebaeude:501` |
 
 ## Events
 

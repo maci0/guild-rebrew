@@ -72,7 +72,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cm_StepCommandQueue` | C source | RELOC | GOLDTL `0x00535960` | [`cm_StepCommandQueue.c`](../../../../src/Develop/DieGildeAddOn/command/cm_StepCommandQueue.c) |
+| `cm_StepCommandQueue` | C source | RELOC | GOLDTL `0x00535960` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 | `cm_EnqueueClientPacket` | C source | RELOC | GOLDTL `0x004c4330` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 | `cm_ResetCommandQueue` | C source | RELOC | GOLDTL `0x004c3d50` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 

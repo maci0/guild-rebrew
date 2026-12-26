@@ -10,7 +10,7 @@ GOLD only. A pool of 20-byte slots keeps the Direct3D surfaces of released * ren
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| lifecycle | 3 (Component) | 4 | 14 | `g_fb907c (slots in use) against g_fb9080 (capacity)` |
+| lifecycle | 3 (Component) | 4 | 14 | `d3_SurfaceCacheUsed (slots in use) against d3_SurfaceCacheCapacity (capacity)` |
 
 Reviewed: a second reader compared every transition with the code.
 
@@ -80,8 +80,8 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `used` | internal | int | 0 | 0.. | Slots holding a cached surface (g_fb907c). |
-| `capacity` | input | int | 4 | 0.. | Number of slots, the mode argument passed by d3_InitTextures (g_fb9080). |
+| `used` | internal | int | 0 | 0.. | Slots holding a cached surface (d3_SurfaceCacheUsed). |
+| `capacity` | input | int | 4 | 0.. | Number of slots, the mode argument passed by d3_InitTextures (d3_SurfaceCacheCapacity). |
 | `older_slot` | input | bool | 1 |  | A filled slot was stored before the current tick, so it can be replaced. |
 | `match` | input | bool | 0 |  | A filled slot has the requested width and the same format bits (bit 2 of texture+0x68, or byte 0xfe7a0d says formats are compatible) and the same bit 3. |
 

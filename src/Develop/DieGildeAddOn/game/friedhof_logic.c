@@ -5,9 +5,6 @@
 #include "Develop/DieGildeAddOn/command/command_internal.h"
 #include "Develop/rebrew_globals.h"
 #include "Develop/rebrew_types.h"
-#if !defined(REBREW_SERVER)
-#define flt_inv_255 flt_inv_255_in_header
-#endif
 #include "Develop/DieGildeAddOn/game/entity.h"
 #include "Develop/DieGildeAddOn/game/gv_slot_entry.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
@@ -41,9 +38,6 @@
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 #endif
 #include "Develop/DieGildeAddOn/game/game_data.h"
-#if !defined(REBREW_SERVER)
-#undef flt_inv_255
-#endif
 /* clang-format on */
 
 #define gv_SlotWorkerCount(worktype, index) (g_field_worker_count_wt##worktype[(index)])
@@ -3528,14 +3522,6 @@ int gv_CanHireGraveyardWorker(unsigned char* building, int* count)
 	return workerCount < cap;
 }
 
-static const float flt_1 = 1.0f;
-
-static const float flt_0_5 = 0.5f;
-
-static const float flt_inv_255 = 0.003921569f;
-
-static const float flt_0_66 = 0.66f;
-
 /* ADDRESS: GOLD 0x004f1de0 */
 /* ADDRESS: GOLDTL 0x004f3ef0 */
 /* ADDRESS: GOLDDETL 0x004dffb0 */
@@ -3591,11 +3577,11 @@ void gv_UpdateGraveyardPlots(char* entity)
 				found = 0;
 				for (i = 0; i < gm_PowerOfTwoMasks[result]; i++) {
 					if (((int*) entry[4])[i * 0x11] != -1) {
-						a = (gm_RandomFloat01() + flt_1) * flt_0_5;
+						a = (gm_RandomFloat01() + 1.0f) * 0.5f;
 						do {
 							i = entry[0];
 						} while (0);
-						value = ((float) *(unsigned char*) ((char*) entry + 0xc) * flt_inv_255) *
+						value = ((float) *(unsigned char*) ((char*) entry + 0xc) * 0.003921569f) *
 								gv_GravePlotProgressDecayByType[i] * a;
 						found = 1;
 						break;
@@ -3625,9 +3611,9 @@ void gv_UpdateGraveyardPlots(char* entity)
 				}
 				continue;
 			}
-			a = (gm_RandomFloat01() + flt_1) * flt_0_5;
+			a = (gm_RandomFloat01() + 1.0f) * 0.5f;
 			result = entry[0];
-			value = ((float) *(unsigned char*) ((char*) entry + 0xc) * flt_inv_255) *
+			value = ((float) *(unsigned char*) ((char*) entry + 0xc) * 0.003921569f) *
 					gv_GravePlotProgressDecayByType[entry[0]] * a;
 			if (value > 0) {
 				list = (char*) *(int*) (entity + 0x65);
@@ -3645,7 +3631,7 @@ void gv_UpdateGraveyardPlots(char* entity)
 				continue;
 			}
 			if (slot != home && (*(int*) &gm_GameTime) % 4 == slot->entity_id.u32 % 4 &&
-				(float) *(unsigned char*) ((char*) entry + 0xc) * flt_inv_255 < flt_0_66) {
+				(float) *(unsigned char*) ((char*) entry + 0xc) * 0.003921569f < 0.66f) {
 				handle = cm_RequestCopyEntityData(
 					home->entity_id.u32,
 					slot->entity_id.u32,

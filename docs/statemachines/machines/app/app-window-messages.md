@@ -101,7 +101,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `main_WindowProc` | C source | RELOC | GOLDTL `0x00538250` | [`main_WindowProc.c`](../../../../src/Develop/DieGildeAddOn/game/main_WindowProc.c) |
+| `main_WindowProc` | C source | RELOC | GOLDTL `0x00538250` | [`main_init.c`](../../../../src/Develop/DieGildeAddOn/main/main_init.c) |
 
 ## Sub-machines
 

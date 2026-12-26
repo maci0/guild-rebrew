@@ -5423,8 +5423,6 @@ void he_RunApTraitAction(char* t)
 	}
 }
 
-static const float flt_252_0 = 252.0f;
-
 #if defined(REBREW_GOLD)
 #define he_StartHandlungSearch ((HE_ACTION_he_AllocTalentBoost * (*)(int, ...)) he_StartHandlungSearch)
 #define he_fn_Handlung ((HE_ACTION_he_AllocTalentBoost * (*)(void) ) he_fn_Handlung)
@@ -5499,7 +5497,7 @@ void he_AllocTalentBoost(char* obj)
 	idx = ((HE_ACTION_RECORD*) obj)->house;
 	type = ((HE_ACTION_RECORD*) obj)->f_ac.u8[2];
 	shade = *(unsigned char*) (type + idx * 0x21c + ((int) gm_EntitySlotTable + 0x80));
-	if (*(float*) ((int) &flt_252_0) <= (float) shade) {
+	if (252.0f <= (float) shade) {
 		he_FreeAction(obj);
 		return;
 	}

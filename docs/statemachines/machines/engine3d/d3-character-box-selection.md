@@ -60,7 +60,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateCharacterBoxSelection` | C source | RELOC | GOLDTL `0x005345b0` | [`d3_UpdateCharacterBoxSelection.c`](../../../../src/Develop/Units/d3/d3_UpdateCharacterBoxSelection.c) |
+| `d3_UpdateCharacterBoxSelection` | C source | RELOC | GOLDTL `0x005345b0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Notes
 

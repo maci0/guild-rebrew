@@ -86,7 +86,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_HandleVerhoerMode2` | C source | RELOC | GOLDTL `0x005db6a0` | [`gm_HandleVerhoerMode2.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleVerhoerMode2.c) |
+| `gm_HandleVerhoerMode2` | C source | RELOC | GOLDTL `0x005db6a0` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 
 ## Notes
 

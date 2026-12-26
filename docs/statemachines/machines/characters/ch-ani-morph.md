@@ -85,12 +85,12 @@ stateDiagram-v2
 | 14 | No clip | queue-anim |  | Pending stream waits for attach | An animation is queued for a character that plays nothing. |  |  | `ch_LoadCharacterMotion:21` |
 | 15 | Clip playing | queue-anim |  | Clip playing, next stream pending | An animation is queued while another clip still plays. |  |  | `ch_LoadCharacterMotion:21` |
 | 16 | Morph to standing pose | queue-anim |  | Morph running toward the pending stream | An animation is queued while the character blends back to standing. |  |  | `ch_LoadCharacterMotion:21` |
-| 17 | No clip | attach | `attach_ok` | Clip playing | Game code attaches a clip directly and the character starts playing it. |  | `d3_LoadAnimStream` `d3_AttachAnimationToContext` | `ch_AttachAni:47` |
+| 17 | No clip | attach | `attach_ok` | Clip playing | Game code attaches a clip directly and the character starts playing it. |  | `d3_LoadAnimStream` `d3_AttachAnimationToContext` | `ch_AttachAni:43` |
 | 18 | No clip | attach |  | No clip | The clip could not be loaded or attached, so the character stays without animation. |  |  | `ch_AttachAni:33` |
 | 19 | Clip playing | finish-ani | `morph_ok` | Morph to standing pose | A morph of length 4 from the current frame to the model's rest stream. |  | `d3_CreateMorphAnimation` `d3_AttachAnimationToContext` `d3_RemoveObjectAnimation` | `ch_FinishAni:39` |
-| 20 | Clip playing | finish-ani |  | No clip | The clip is ended early. The character keeps the position it reached and the clip is removed. |  | `d3_ApplyAnimDelta` `d3_RemoveObjectAnimation` | `ch_FinishAni:59` |
+| 20 | Clip playing | finish-ani |  | No clip | The clip is ended early. The character keeps the position it reached and the clip is removed. |  | `d3_ApplyAnimDelta` `d3_RemoveObjectAnimation` | `ch_FinishAni:55` |
 | 21 | Clip playing, next stream pending | finish-ani | `morph_ok` | Morph running toward the pending stream | The clip is ended while a motion waits: the morph to the rest pose starts and the waiting motion is attached when that morph finishes. |  | `d3_CreateMorphAnimation` `d3_AttachAnimationToContext` `d3_ApplyAnimDelta` `d3_RemoveObjectAnimation` | `ch_FinishAni:39` |
-| 22 | Clip playing, next stream pending | finish-ani |  | Pending stream waits for attach | The clip is ended while a motion waits and no morph could be made, so the waiting motion is attached on the next check. |  | `d3_ApplyAnimDelta` `d3_RemoveObjectAnimation` | `ch_FinishAni:59` |
+| 22 | Clip playing, next stream pending | finish-ani |  | Pending stream waits for attach | The clip is ended while a motion waits and no morph could be made, so the waiting motion is attached on the next check. |  | `d3_ApplyAnimDelta` `d3_RemoveObjectAnimation` | `ch_FinishAni:55` |
 | 23 | any state | walk-start | `attach_ok` | Clip playing | Pending stream and morph are dropped before the walk clip is attached. |  | `d3_RemoveObjectAnimation` `d3_ReleaseAnim` `d3_RemoveObjectAnim` `ch_AttachAni` | `ch_StartWalkAnimation:9` |
 | 24 | any state | walk-start |  | No clip | The walk clip could not be attached. The slots were already cleared, the walk event loses its path buffer and is removed from the queue, and with ch_SceneDebugSwitch set the character gets flag 0x8. |  |  | `ch_StartWalkAnimation:27` |
 
@@ -118,12 +118,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_CheckAniMorph` | C source | RELOC | GOLDDETL `0x00403af0` | [`ch_CheckAniMorph.c`](../../../../src/Develop/DieGildeAddOn/game/ch_CheckAniMorph.c) |
-| `ch_FinishAni` | C source | RELOC | GOLDTL `0x00404410` | [`ch_character_motions.c`](../../../../src/Develop/DieGildeAddOn/game/ch_character_motions.c) |
-| `ch_LoadCharacterMotion` | C source | RELOC | GOLDTL `0x00404300` | [`ch_LoadCharacterMotion.c`](../../../../src/Develop/DieGildeAddOn/game/ch_LoadCharacterMotion.c) |
-| `ch_AttachAni` | C source | RELOC | GOLDTL `0x00404dc0` | [`ch_AttachAni.c`](../../../../src/Develop/DieGildeAddOn/game/ch_AttachAni.c) |
-| `ch_StartWalkAnimation` | C source | RELOC | GOLDTL `0x00409ae0` | [`ch_StartWalkAnimation.c`](../../../../src/Develop/DieGildeAddOn/game/ch_StartWalkAnimation.c) |
-| `ch_StartLoopingAnimation` | C source | RELOC | GOLDTL `0x0040c360` | [`ch_StartLoopingAnimation.c`](../../../../src/Develop/DieGildeAddOn/game/ch_StartLoopingAnimation.c) |
+| `ch_CheckAniMorph` | C source | RELOC | GOLDDETL `0x00403af0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_FinishAni` | C source | RELOC | GOLDTL `0x00404410` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_LoadCharacterMotion` | C source | RELOC | GOLDTL `0x00404300` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_AttachAni` | C source | RELOC | GOLDTL `0x00404dc0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_StartWalkAnimation` | C source | RELOC | GOLDTL `0x00409ae0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_StartLoopingAnimation` | C source | RELOC | GOLDTL `0x0040c360` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
 
 ## Notes
 

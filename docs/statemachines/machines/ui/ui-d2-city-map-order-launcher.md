@@ -73,6 +73,6 @@ stateDiagram-v2
 ## Notes
 
 - d2_OpenRazziaDialog:5-17: map mode 1 with callback d2_RunStadtwacheDispatchDialog.
-- d2_OpenUeberfallDialog (d2_OpenUeberfallDialog:3-13): map mode 4 without a query, callback d2_ConfirmUeberfall.
+- d2_OpenUeberfallDialog (d2_OpenUeberfallDialog:3-8): map mode 4 without a query, callback d2_ConfirmUeberfall.
 - d2_OpenFriedhofGehilfenDialog (d2_OpenFriedhofGehilfenDialog:3-12): runs d2_RunGraveyardPickerDialog with callback d2_ShowFriedhofGehilfenDialog, does not open the player bar and ends with d3_EndCameraAndUiMode instead of restoring the HUD.
 - Exits differ per launcher: only d2_OpenRazziaDialog tests the building pointer (d2_OpenRazziaDialog:10); d2_OpenUeberfallDialog:3 and d2_OpenFriedhofGehilfenDialog:3-12 test only the owner, and the graveyard helper launcher calls d3_EndCameraAndUiMode on every exit, blocked or not. The check->closed transition lists that call for the graveyard variant.

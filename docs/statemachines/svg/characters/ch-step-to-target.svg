@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 595 374" width="595" height="374" role="img" aria-labelledby="t d" data-machine="ch-step-to-target" data-key="7fecb6013054" data-body="0 74 595 300">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 595 374" width="595" height="374" role="img" aria-labelledby="t d" data-machine="ch-step-to-target" data-key="43a6aae3b1e0" data-body="0 74 595 300">
 <title id="t">Step to target position counter</title><desc id="d">Byte +0x110 of a character counts the remaining steps of a short glide to the target position at +0x114. Each ch_StepToTargetPosition call moves the node offset 0.4 units toward the target and decrements the counter.</desc>
 <style>
 .fa-bg{fill:#0a1130}

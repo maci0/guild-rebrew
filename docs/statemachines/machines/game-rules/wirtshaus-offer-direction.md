@@ -4,7 +4,7 @@ Generated from [`data/game-rules/wirtshaus-offer-direction.json`](../../data/gam
 
 [Atlas](../../README.md) / [game-rules](README.md) / [All systems of the game](../app/game-systems.md) / [Game rules overview](game-rules-overview.md) / [Buildings, goods and the market](map-game-rules-economy.md)
 
-When the player asks a tavern guest for a deal (d2_ShowWirtshausDialog), gm_ResolveWirtshausOffer prices it from the player's wealth and decides whether the player is the seller or the buyer. A per-player float at entity table +0x58 biases the choice: after the player sells it rises by 0.2 to 0.31, after the player buys it falls by the same amount, so deals tend to alternate.
+When the player asks a tavern guest for a deal (d2_ShowWirtshausDialog), gm_SetupDiceGame prices it from the player's wealth and decides whether the player is the seller or the buyer. A per-player float at entity table +0x58 biases the choice: after the player sells it rises by 0.2 to 0.31, after the player buys it falls by the same amount, so deals tend to alternate.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/wirtshaus-offer-direction)
 
@@ -38,16 +38,16 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No deal | offer | `!valid` | No deal | The request is not a player's deal of a known kind and nothing is offered. |  | `gm_GetEntityTableEntry` | `gm_ResolveWirtshausOffer:10` |
-| 1 | No deal | offer |  | Decide direction | A guest is picked and the price is set from the player's wealth (at least 10000 units, damped by log10) times a quarter of the deal kind, with 10 percent tax. |  | `gm_GetEntityTableEntry` `gm_PickWirtshausGuest` `gm_CalcPersonWealth` `gm_AmountToUnits` `gm_ConvertUnitsToAmount` | `gm_ResolveWirtshausOffer:15` |
-| 2 | Decide direction | automatic | `roll > bias` | No deal | The player sells to the guest. The bias rises, so the next deal is more likely to be a purchase. | `player_sells = 1`<br>`bias = bias + 20` | `gm_RandomFloat01` | `gm_ResolveWirtshausOffer:30` |
-| 3 | Decide direction | automatic |  | No deal | The player buys from the guest. The bias falls, so the next deal is more likely to be a sale. | `player_sells = 0`<br>`bias = bias - 20` | `gm_RandomFloat01` | `gm_ResolveWirtshausOffer:37` |
+| 0 | No deal | offer | `!valid` | No deal | The request is not a player's deal of a known kind and nothing is offered. |  | `gm_GetEntityTableEntry` | `gm_SetupDiceGame:10` |
+| 1 | No deal | offer |  | Decide direction | A guest is picked and the price is set from the player's wealth (at least 10000 units, damped by log10) times a quarter of the deal kind, with 10 percent tax. |  | `gm_GetEntityTableEntry` `gm_PickWirtshausGuest` `gm_CalcPersonWealth` `gm_AmountToUnits` `gm_ConvertUnitsToAmount` | `gm_SetupDiceGame:15` |
+| 2 | Decide direction | automatic | `roll > bias` | No deal | The player sells to the guest. The bias rises, so the next deal is more likely to be a purchase. | `player_sells = 1`<br>`bias = bias + 20` | `gm_RandomFloat01` | `gm_SetupDiceGame:30` |
+| 3 | Decide direction | automatic |  | No deal | The player buys from the guest. The bias falls, so the next deal is more likely to be a sale. | `player_sells = 0`<br>`bias = bias - 20` | `gm_RandomFloat01` | `gm_SetupDiceGame:37` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `offer` | gm_ResolveWirtshausOffer(player, deal, kind) | The player picks one of the deal offers in the tavern dialog. |
+| `offer` | gm_SetupDiceGame(player, deal, kind) | The player picks one of the deal offers in the tavern dialog. |
 
 ## Variables
 
@@ -62,8 +62,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_ResolveWirtshausOffer` | C source | RELOC | GOLDTL `0x004927c0` | [`ai_entscheidungen.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c) |
+| `gm_SetupDiceGame` | C source | RELOC | GOLDTL `0x004927c0` | [`ai_entscheidungen.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c) |
 
 ## Notes
 
-- The real step is 0.2 plus a random 0 to 0.11 in both directions (gm_ResolveWirtshausOffer:35,42).
+- The real step is 0.2 plus a random 0 to 0.11 in both directions (gm_SetupDiceGame:35,42).

@@ -8,8 +8,6 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
 
-float gm_PregnancyAgeWeights[6] = {0.2400154f, 0.2222f, 0.125f, 0.05555f, 0.01385f};
-
 int main_LanguageId = 65535;
 float main_FrameRate = 30.0f;
 int main_FrameCounter = 30;

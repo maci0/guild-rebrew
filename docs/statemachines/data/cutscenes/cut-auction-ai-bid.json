@@ -156,14 +156,14 @@
       "actions": [
         "bid = 0"
       ],
-      "src": "cut_HandleAuctionEvent:10",
+      "src": "cut_HandleAuctionEvent:12",
       "doc": "A new round begins."
     },
     {
       "from": "may-bid",
       "to": "passes",
       "guard": "listed == 0 || dropped_out || !record_found",
-      "src": "cut_HandleAuctionEvent:15",
+      "src": "cut_HandleAuctionEvent:17",
       "doc": "He is not a bidder, has already given up, or his record cannot be found."
     },
     {
@@ -175,7 +175,7 @@
       "calls": [
         "gm_AccumulateTyped2"
       ],
-      "src": "cut_HandleAuctionEvent:28",
+      "src": "cut_HandleAuctionEvent:30",
       "doc": "He works out his limit."
     },
     {
@@ -204,6 +204,6 @@
   ],
   "notes": [
     "The result is raised by its remainder modulo 32 (cut_HandleAuctionEvent:45); the model leaves this out.",
-    "The wealth share is rolled twice (cut_HandleAuctionEvent:30,31), once for the comparison and once for the value, so the final limit can differ a little from the compared one."
+    "The wealth share is rolled twice (cut_HandleAuctionEvent:31-32), once for the comparison and once for the value, so the final limit can differ a little from the compared one."
   ]
 }

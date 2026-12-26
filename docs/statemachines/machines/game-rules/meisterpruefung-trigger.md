@@ -69,7 +69,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_UpdateEntityAgingAndTraining` | C source | RELOC | GOLDTL `0x00541ff0` | [`gm_UpdateEntityAgingAndTraining.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateEntityAgingAndTraining.c) |
+| `gm_UpdateEntityAgingAndTraining` | C source | RELOC | GOLDTL `0x00541ff0` | [`main_loop.c`](../../../../src/Develop/DieGildeAddOn/main/main_loop.c) |
 
 ## Notes
 

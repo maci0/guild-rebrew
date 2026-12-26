@@ -76,8 +76,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_PlayFootstepSound` | C source | RELOC | GOLDTL `0x004098e0` | [`ch_PlayFootstepSound.c`](../../../../src/Develop/DieGildeAddOn/game/ch_PlayFootstepSound.c) |
-| `ch_Update` | C source | RELOC | GOLDTL `0x00405e20` | [`ch_Update.c`](../../../../src/Develop/DieGildeAddOn/game/ch_Update.c) |
+| `ch_PlayFootstepSound` | C source | RELOC | GOLDTL `0x004098e0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_Update` | C source | RELOC | GOLDTL `0x00405e20` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
 
 ## Notes
 

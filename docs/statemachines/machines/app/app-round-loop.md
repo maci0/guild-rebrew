@@ -132,8 +132,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `main_RunGameLoop` | native disassembly | RELOC | GOLDTL `0x005438c0` | [`main_RunGameLoop.c`](../../../../src/Develop/DieGildeAddOn/game/main_RunGameLoop.c) |
-| `main_RundenBeginn` | C source | RELOC | GOLDTL `0x0053fc80` | [`main_RundenBeginn.c`](../../../../src/Develop/DieGildeAddOn/game/main_RundenBeginn.c) |
+| `main_RunGameLoop` | native disassembly | RELOC | GOLDTL `0x005438c0` | [`main_loop.c`](../../../../src/Develop/DieGildeAddOn/main/main_loop.c) |
+| `main_RundenBeginn` | C source | RELOC | GOLDTL `0x0053fc80` | [`main_loop.c`](../../../../src/Develop/DieGildeAddOn/main/main_loop.c) |
 
 ## Notes
 

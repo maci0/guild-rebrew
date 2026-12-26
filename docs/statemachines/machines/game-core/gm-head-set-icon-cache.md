@@ -70,8 +70,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_AssignHeadIcon` | C source | RELOC | GOLDTL `0x004fdfe0` | [`ch_AssignHeadIcon.c`](../../../../src/Develop/DieGildeAddOn/game/ch_AssignHeadIcon.c) |
-| `gm_ResolveHeadSetIcons` | C source | RELOC | GOLDTL `0x004fdd70` | [`gm_ResolveHeadSetIcons.c`](../../../../src/Develop/DieGildeAddOn/game/gm_ResolveHeadSetIcons.c) |
+| `ch_AssignHeadIcon` | C source | RELOC | GOLDTL `0x004fdfe0` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
+| `gm_ResolveHeadSetIcons` | C source | RELOC | GOLDTL `0x004fdd70` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
 
 ## Notes
 

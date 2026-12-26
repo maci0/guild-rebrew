@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 554 512" width="554" height="512" role="img" aria-labelledby="t d" data-machine="ui-d2-book-lifecycle" data-key="2ff546f6bd7d" data-body="0 74 554 438">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 554 512" width="554" height="512" role="img" aria-labelledby="t d" data-machine="ui-d2-book-lifecycle" data-key="86dba554fdc9" data-body="0 74 554 438">
 <title id="t">3D book open and close (GOLD body)</title><desc id="d">GOLD: a book is a 3D model in a room whose pages are UI forms rendered to textures. d2_OpenJournalBook builds the book record and its pages and plays the opening sound. d3_CloseBookPagerDialog restores the room object, frees the pages and plays the closing sound.</desc>
 <style>
 .fa-bg{fill:#0a1130}

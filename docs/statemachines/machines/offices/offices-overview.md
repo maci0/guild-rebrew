@@ -154,12 +154,12 @@ stateDiagram-v2
 | `amt_ApplyForOffice` | C source | RELOC | GOLDTL `0x004e7d40` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_ApplyOfficeAssignment` | C source | RELOC | GOLDTL `0x004e8360` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_SendOfficeCommand` | C source | RELOC | GOLDTL `0x004e8240` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_HandleOfficeSupport` | C source | RELOC | GOLDTL `0x005dac90` | [`amt_HandleOfficeSupport.c`](../../../../src/Develop/DieGildeAddOn/game/amt_HandleOfficeSupport.c) |
+| `amt_HandleOfficeSupport` | C source | RELOC | GOLDTL `0x005dac90` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 | `amt_SendSameOfficeCommand` | C source | RELOC | GOLDTL `0x004e8760` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_fio_LoadAemter` | C source | RELOC | GOLDTL `0x004ec520` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_FindOfficeWantingApplicants` | C source | RELOC | GOLDTL `0x004e9530` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_UpdateAllOffices` | C source | RELOC | GOLDTL `0x004eafe0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `gs_StartCourtTrial` | C source | RELOC | GOLDTL `0x005d9ca0` | [`gs_StartCourtTrial.c`](../../../../src/Develop/DieGildeAddOn/game/gs_StartCourtTrial.c) |
+| `gs_StartCourtTrial` | C source | RELOC | GOLDTL `0x005d9ca0` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 | `amt_NominateSpecialOfficeCandidates` | C source | RELOC | GOLDTL `0x004ad2e0` | [`hst_ruler.c`](../../../../src/Develop/DieGildeAddOn/ai/hst_ruler.c) |
 
 ## Sub-machines

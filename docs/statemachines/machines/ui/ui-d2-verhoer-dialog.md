@@ -104,4 +104,4 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_OpenVerhoerDialog` | C source | RELOC | GOLDTL `0x005db460` | [`d2_OpenVerhoerDialog.c`](../../../../src/Develop/Units/d2.v1/d2_OpenVerhoerDialog.c) |
+| `d2_OpenVerhoerDialog` | C source | RELOC | GOLDTL `0x005db460` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |

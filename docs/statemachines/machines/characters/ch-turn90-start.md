@@ -71,7 +71,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_StartTurn90Animation` | native disassembly | RELOC | GOLDTL `0x004092d0` | [`ch_StartTurn90Animation.c`](../../../../src/Develop/DieGildeAddOn/game/ch_StartTurn90Animation.c) |
+| `ch_StartTurn90Animation` | native disassembly | RELOC | GOLDTL `0x004092d0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
 
 ## Notes
 

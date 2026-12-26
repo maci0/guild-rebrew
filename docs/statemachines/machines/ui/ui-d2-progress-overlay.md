@@ -61,8 +61,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_UpdateProgressOverlay` | C source | RELOC | GOLDTL `0x00526bf0` | [`d2_UpdateProgressOverlay.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateProgressOverlay.c) |
-| `d2_UpdateSceneLoadProgress` | C source | RELOC | GOLDTL `0x0053f6a0` | [`d2_UpdateSceneLoadProgress.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateSceneLoadProgress.c) |
+| `d2_UpdateProgressOverlay` | C source | RELOC | GOLDTL `0x00526bf0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d2_UpdateSceneLoadProgress` | C source | RELOC | GOLDTL `0x0053f6a0` | [`main_chargen.c`](../../../../src/Develop/DieGildeAddOn/main/main_chargen.c) |
 
 ## Notes
 

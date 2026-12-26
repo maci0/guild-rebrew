@@ -129,8 +129,8 @@
         "steps = 0",
         "has_energy = 0"
       ],
-      "doc": "A cannon shot starts. The setter is not covered by this machine; d3_UpdateCannonProjectiles:47 is where the update loop tests for state 1.",
-      "src": "d3_UpdateCannonProjectiles:47"
+      "doc": "A cannon shot starts. The setter is not covered by this machine; d3_UpdateCannonProjectiles:50 is where the update loop tests for state 1.",
+      "src": "d3_UpdateCannonProjectiles:50"
     },
     {
       "from": "flying",
@@ -170,7 +170,7 @@
       ],
       "returns": "1",
       "doc": "The ball catches up with the game clock: the step function runs one integration substep under gravity and drag for every tick from +0x60 to gm_GameTicks (0x006b7fac), stopping early at a terrain hit, so one call can move the ball many steps or none. The model is then placed at the new position.",
-      "src": "d3_UpdateCannonProjectiles:72"
+      "src": "d3_UpdateCannonProjectiles:83"
     },
     {
       "from": "lost",
@@ -180,7 +180,7 @@
         "d3_DestroyObject"
       ],
       "doc": "The ball model is removed and the owner's shot record is marked -1 (no target reached) before its callback runs.",
-      "src": "d3_UpdateCannonProjectiles:86"
+      "src": "d3_UpdateCannonProjectiles:102"
     },
     {
       "from": "impact",
@@ -191,7 +191,7 @@
         "gm_ApplyCannonImpact"
       ],
       "doc": "The ball model is removed and gm_ApplyCannonImpact deals the damage at the impact point; then the owner's callback is told which ball landed.",
-      "src": "d3_UpdateCannonProjectiles:107"
+      "src": "d3_UpdateCannonProjectiles:125"
     }
   ],
   "notes": [

@@ -51,12 +51,12 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Idle | start |  | Batch 1 queued: figures and credits | The new game setup creates the starting characters. |  | `cm_BeginCommandSync` `cm_RequestAllocSpieler` `cm_RequestMoveCredits` `cm_EndCommandSync` | `cm_DistributeStartingWares:29` |
-| 1 | Batch 1 queued: figures and credits | tick |  | Waiting for batch 1 | The first batch is out. Wait for it. |  |  | `cm_DistributeStartingWares:59` |
-| 2 | Waiting for batch 1 | tick | `!done` | Waiting for batch 1 | Not all characters have been confirmed yet. Keep pumping the network. |  | `cm_FlushCommandQueue` `cm_PollCommandQueue` `cm_ExecCommand` | `cm_DistributeStartingWares:60` |
-| 3 | Waiting for batch 1 | tick |  | Batch 2 queued: skill adjustments | All characters exist, so their records can be read and the skill changes sent. |  | `cm_BeginCommandSync` `cm_GetCommandResult` `cm_BeginPacketFieldDelta` `cm_AppendCommandSyncField` `cm_SendSetAttribute` `cm_EndCommandSync` | `cm_DistributeStartingWares:64` |
-| 4 | Batch 2 queued: skill adjustments | tick |  | Waiting for batch 2 | The second batch is out. Wait for it. |  |  | `cm_DistributeStartingWares:81` |
-| 5 | Waiting for batch 2 | tick | `!done` | Waiting for batch 2 | Not all skill changes have been confirmed yet. |  | `cm_FlushCommandQueue` `cm_PollCommandQueue` `cm_ExecCommand` | `cm_DistributeStartingWares:82` |
-| 6 | Waiting for batch 2 | tick |  | Done | Everything is confirmed. Game start continues. |  |  | `cm_DistributeStartingWares:86` |
+| 1 | Batch 1 queued: figures and credits | tick |  | Waiting for batch 1 | The first batch is out. Wait for it. |  |  | `cm_DistributeStartingWares:58` |
+| 2 | Waiting for batch 1 | tick | `!done` | Waiting for batch 1 | Not all characters have been confirmed yet. Keep pumping the network. |  | `cm_FlushCommandQueue` `cm_PollCommandQueue` `cm_ExecCommand` | `cm_DistributeStartingWares:59` |
+| 3 | Waiting for batch 1 | tick |  | Batch 2 queued: skill adjustments | All characters exist, so their records can be read and the skill changes sent. |  | `cm_BeginCommandSync` `cm_GetCommandResult` `cm_BeginPacketFieldDelta` `cm_AppendCommandSyncField` `cm_SendSetAttribute` `cm_EndCommandSync` | `cm_DistributeStartingWares:63` |
+| 4 | Batch 2 queued: skill adjustments | tick |  | Waiting for batch 2 | The second batch is out. Wait for it. |  |  | `cm_DistributeStartingWares:80` |
+| 5 | Waiting for batch 2 | tick | `!done` | Waiting for batch 2 | Not all skill changes have been confirmed yet. |  | `cm_FlushCommandQueue` `cm_PollCommandQueue` `cm_ExecCommand` | `cm_DistributeStartingWares:81` |
+| 6 | Waiting for batch 2 | tick |  | Done | Everything is confirmed. Game start continues. |  |  | `cm_DistributeStartingWares:85` |
 
 ## Events
 

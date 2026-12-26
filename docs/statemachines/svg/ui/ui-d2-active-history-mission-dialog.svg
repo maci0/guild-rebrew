@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 784" width="750" height="784" role="img" aria-labelledby="t d" data-machine="ui-d2-active-history-mission-dialog" data-key="32d19b16cbd6" data-body="0 74 750 710">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 784" width="750" height="784" role="img" aria-labelledby="t d" data-machine="ui-d2-active-history-mission-dialog" data-key="8495a7d267f6" data-body="0 74 750 710">
 <title id="t">History mission end dialog</title><desc id="d">Shown after a history mission briefing. Three list entries: take a random follow up mission, continue without one, or end the game (main_ExitToGameLoop sets main_ExitGameLoopFlag and returns to the frame handler of main_RunGameLoop). Each choice sends system message 10 and waits for the command.</desc>
 <style>
 .fa-bg{fill:#0a1130}

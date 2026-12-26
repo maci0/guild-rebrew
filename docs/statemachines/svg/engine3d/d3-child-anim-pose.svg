@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 924 336" width="924" height="336" role="img" aria-labelledby="t d" data-machine="d3-child-anim-pose" data-key="04e2669f595a" data-body="0 74 924 262">
-<title id="t">Attach point binding and child pose</title><desc id="d">A child object can follow a named attach point of its parent model (for example d3_LeftHand, d3_RightHand, d3_Head). d3_StartChildAnimByName binds the name, and d3_UpdateObjectAnimPose places every bound child from the blended animation tracks or from the rest pose.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 924 336" width="924" height="336" role="img" aria-labelledby="t d" data-machine="d3-child-anim-pose" data-key="a74f4ef48644" data-body="0 74 924 262">
+<title id="t">Attach point binding and child pose</title><desc id="d">A child object can follow a named attach point of its parent model (for example d3_LeftHand, d3_RightHand, d3_Head). d3_AttachChildToParentPoint binds the name, and d3_UpdateObjectAnimPose places every bound child from the blended animation tracks or from the rest pose.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

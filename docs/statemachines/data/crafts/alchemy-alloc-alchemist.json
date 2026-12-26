@@ -194,7 +194,7 @@
         "gm_RandomQuadratic"
       ],
       "doc": "The laboratory already had a record from an earlier alchemist. It is cleared and reused.",
-      "src": "ahm_ExAllocAlchemist:276"
+      "src": "ahm_ExAllocAlchemist:268"
     },
     {
       "from": "character",
@@ -208,7 +208,7 @@
         "gm_RandomQuadratic"
       ],
       "doc": "The laboratory never had an alchemist. A record is allocated for it.",
-      "src": "ahm_ExAllocAlchemist:272"
+      "src": "ahm_ExAllocAlchemist:264"
     },
     {
       "from": "record",
@@ -223,7 +223,7 @@
         "gm_ObjectsAvailble"
       ],
       "doc": "Every product the laboratory offered before is removed and the product of the new alchemist's first recipe is added.",
-      "src": "ahm_ExAllocAlchemist:313"
+      "src": "ahm_ExAllocAlchemist:305"
     },
     {
       "from": "record",
@@ -235,7 +235,7 @@
         "gm_ObjectsAvailble"
       ],
       "doc": "The building has no product store, so only the record is set up.",
-      "src": "ahm_ExAllocAlchemist:319"
+      "src": "ahm_ExAllocAlchemist:311"
     }
   ],
   "notes": [

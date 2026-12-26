@@ -191,7 +191,7 @@
         "d3_SetSubtreeVisible"
       ],
       "doc": "A no_ node is the stand-in for a missing item, for example bare floor where a machine could stand. It is shown only while the building lacks that item.",
-      "src": "d3_UpdateBuildingSlotVisibility:202"
+      "src": "d3_UpdateBuildingSlotVisibility:197"
     },
     {
       "from": "classify",
@@ -204,19 +204,19 @@
         "SelectTextureSet"
       ],
       "doc": "Plants and vegetation inside the scene take the texture variant of the current season.",
-      "src": "d3_UpdateBuildingSlotVisibility:223"
+      "src": "d3_UpdateBuildingSlotVisibility:218"
     },
     {
       "from": "classify",
       "to": "idle",
       "doc": "Any other node is plain scenery and is not touched.",
-      "src": "d3_UpdateBuildingSlotVisibility:230"
+      "src": "d3_UpdateBuildingSlotVisibility:225"
     }
   ],
   "notes": [
-    "After the slot decision, an item whose flag byte f_13 has bit 0x80 or 0x20 plays the effect script Effekte/upgrade2.esc around its bounding sphere once and the bits are cleared (d3_UpdateBuildingSlotVisibility:171-200). This is the sparkle the player sees on newly bought or upgraded equipment.",
+    "After the slot decision, an item whose flag byte f_13 has bit 0x80 or 0x20 plays the effect script Effekte/upgrade2.esc around its bounding sphere once and the bits are cleared (d3_UpdateBuildingSlotVisibility:171-195). This is the sparkle the player sees on newly bought or upgraded equipment.",
     "The name rules run for tagged nodes as well, after the slot rules; the simulator shows them only for untagged nodes.",
-    "The no_ rule is the inverse of ownership: d3_UpdateBuildingSlotVisibility:205-220 hide the placeholder when the item is found.",
+    "The no_ rule is the inverse of ownership: d3_UpdateBuildingSlotVisibility:200-215 hide the placeholder when the item is found.",
     "Not modelled: the parent and child stacking rules for raw items in d3_UpdateBuildingSlotVisibility:42-119 (which of several goods stacks is visible, compared through recipe components).",
     "GOLDDETL twin at 0x00500110. No GOLD address is listed."
   ]

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1030 1998" width="1030" height="1998" role="img" aria-labelledby="t d" data-machine="ai-plan-master-production" data-key="8e0363384452" data-body="0 74 1030 1924">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1030 1998" width="1030" height="1998" role="img" aria-labelledby="t d" data-machine="ai-plan-master-production" data-key="ce394396f6a4" data-body="0 74 1030 1924">
 <title id="t">Graveyard Meister production pass</title><desc id="d">ai_PlanMasterProduction is the pass for a Meister in a building of category 0x1d (graveyard). It keeps producing the good remembered in f_1bc while that works, otherwise follows the human owner's wish or picks a random producible good, then dispatches production (action 4) and the fetching of special goods (action 0x8c) and ends with the trade pass.</desc>
 <style>
 .fa-bg{fill:#0a1130}

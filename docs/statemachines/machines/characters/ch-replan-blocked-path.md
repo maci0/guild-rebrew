@@ -101,9 +101,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_ReplanBlockedPath` | native disassembly | RELOC | GOLDTL `0x00408540` | [`ch_ReplanBlockedPath.c`](../../../../src/Develop/DieGildeAddOn/game/ch_ReplanBlockedPath.c) |
-| `ch_ReplanBlockedPath` | native disassembly | RELOC | GOLD `0x004079b0` | [`ch_ReplanBlockedPath.c`](../../../../src/Develop/DieGildeAddOn/game/ch_ReplanBlockedPath.c) |
-| `ch_ReplanBlockedPath` | native disassembly | RELOC | GOLDDETL `0x004076e0` | [`ch_ReplanBlockedPath.c`](../../../../src/Develop/DieGildeAddOn/game/ch_ReplanBlockedPath.c) |
+| `ch_ReplanBlockedPath` | native disassembly | RELOC | GOLDTL `0x00408540` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_ReplanBlockedPath` | native disassembly | RELOC | GOLD `0x004079b0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_ReplanBlockedPath` | native disassembly | RELOC | GOLDDETL `0x004076e0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
 
 ## Notes
 

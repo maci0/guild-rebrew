@@ -45,10 +45,10 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not open | open |  | Efforts offered | The player clicks a burning building. | `spent = 0`<br>`out = 0` | `d2_LoadForm` `d2_SetOverlayAnimation` `main_RunFrameLoop` | `d2_RunFireExtinguishDialog:14` |
-| 1 | Efforts offered | click-effort | `!can_act` | Efforts offered | Not enough action points for this effort. |  |  | `d2_RunFireExtinguishDialog:49` |
-| 2 | Efforts offered | click-effort | `roll_ok` | Closed | The attempt succeeds: the fire Handlung (type 0x4f) of this building is ended and a success box is shown. If no type 0x4f Handlung of this building is found, nothing is ended and no box appears, but the points are spent and the dialog still closes. | `spent += effort`<br>`out = 1` | `gm_ModifyHealth` `gm_RandomFloat01` `he_StartHandlungSearch` `cm_SendSetHE` `d2_ShowModalMessageBox` | `d2_RunFireExtinguishDialog:52` |
-| 3 | Efforts offered | click-effort |  | Efforts offered | The attempt fails; text 0x17f8 says so and the player may try again. | `spent += effort` | `gm_ModifyHealth` `d2_ShowModalMessageBox` | `d2_RunFireExtinguishDialog:68` |
-| 4 | Efforts offered | click-cancel |  | Closed | The player presses the cancel button. |  |  | `d2_RunFireExtinguishDialog:73` |
+| 1 | Efforts offered | click-effort | `!can_act` | Efforts offered | Not enough action points for this effort. |  |  | `d2_RunFireExtinguishDialog:52` |
+| 2 | Efforts offered | click-effort | `roll_ok` | Closed | The attempt succeeds: the fire Handlung (type 0x4f) of this building is ended and a success box is shown. If no type 0x4f Handlung of this building is found, nothing is ended and no box appears, but the points are spent and the dialog still closes. | `spent += effort`<br>`out = 1` | `gm_ModifyHealth` `gm_RandomFloat01` `he_StartHandlungSearch` `cm_SendSetHE` `d2_ShowModalMessageBox` | `d2_RunFireExtinguishDialog:56` |
+| 3 | Efforts offered | click-effort |  | Efforts offered | The attempt fails; text 0x17f8 says so and the player may try again. | `spent += effort` | `gm_ModifyHealth` `d2_ShowModalMessageBox` | `d2_RunFireExtinguishDialog:72` |
+| 4 | Efforts offered | click-cancel |  | Closed | The player presses the cancel button. |  |  | `d2_RunFireExtinguishDialog:77` |
 | 5 | Efforts offered | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  |  | `d2_RunFireExtinguishDialog:31` |
 | 6 | Efforts offered | fire-gone |  | Closed | The fire has ended or the building is gone, so there is nothing left to put out. The dialog closes itself. |  | `gm_SearchTable67` | `d2_RunFireExtinguishDialog:27` |
 
@@ -76,11 +76,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunFireExtinguishDialog` | C source | RELOC | GOLDTL `0x005c3cc0` | [`d2_RunFireExtinguishDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunFireExtinguishDialog.c) |
-| `d2_RunFireExtinguishDialog` | C source | RELOC | GOLD `0x005b83f0` | [`d2_RunFireExtinguishDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunFireExtinguishDialog.c) |
+| `d2_RunFireExtinguishDialog` | C source | RELOC | GOLDTL `0x005c3cc0` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
+| `d2_RunFireExtinguishDialog` | C source | RELOC | GOLD `0x005b83f0` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Notes
 
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
-- The scan listed this file for a state write; it is the Handlung field pending_command_id (d2_RunFireExtinguishDialog:58), not dialog state.
+- The scan listed this file for a state write; it is the Handlung field pending_command_id (d2_RunFireExtinguishDialog:62), not dialog state.
 - One frame is pumped with main_RunFrameLoop(0, 0x677c7) before the loop starts (d2_RunFireExtinguishDialog:24). GoldTL and GoldDETL only.

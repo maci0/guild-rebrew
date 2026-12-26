@@ -106,13 +106,13 @@
         "d3_SetSkyLayerTransition"
       ],
       "doc": "A cloud picture matching the weather strength is put on the hidden weather layer, which fades in. Three ints of the table entry (+0x40, +0x44, +0x48) are copied to layer fields 0, 6 and 5.",
-      "src": "d3_UpdateWeatherAndSkyBlend:61"
+      "src": "d3_UpdateWeatherAndSkyBlend:88"
     },
     {
       "from": "fading-in",
       "to": "weather-shown",
       "event": "fade-done",
-      "src": "d3_UpdateWeatherAndSkyBlend:89",
+      "src": "d3_UpdateWeatherAndSkyBlend:116",
       "doc": "The fade is complete. The weather layer hides the base layer, which is now free for the next picture."
     },
     {
@@ -131,13 +131,13 @@
         "d3_SetSkyLayerTransition"
       ],
       "doc": "A cloud picture matching the weather strength is put on the hidden base layer d3_SkyLayers and the weather layer is faded away.",
-      "src": "d3_UpdateWeatherAndSkyBlend:89"
+      "src": "d3_UpdateWeatherAndSkyBlend:116"
     },
     {
       "from": "fading-out",
       "to": "base-shown",
       "event": "fade-done",
-      "src": "d3_UpdateWeatherAndSkyBlend:61",
+      "src": "d3_UpdateWeatherAndSkyBlend:88",
       "doc": "The fade is complete. Only the base layer is visible and the weather layer is free for the next picture."
     }
   ],

@@ -66,7 +66,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunTutorialOfficeStep` | C source | RELOC | GOLDTL `0x0057fea0` | [`d2_RunTutorialOfficeStep.c`](../../../../src/Develop/Units/d2.v1/d2_RunTutorialOfficeStep.c) |
+| `d2_RunTutorialOfficeStep` | C source | RELOC | GOLDTL `0x0057fea0` | [`d2_tutorial_sm.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial_sm.c) |
 
 ## Notes
 

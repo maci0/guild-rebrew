@@ -56,21 +56,21 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Start | tick |  | 1 Wait and request | The first call only moves the action into its waiting state. |  |  | `he_RunHireMasterJob:69` |
-| 1 | 1 Wait and request | tick | `!due` | 1 Wait and request | The hiring delay has not passed yet. |  |  | `he_RunHireMasterJob:17` |
-| 2 | 1 Wait and request | tick | `due && !building_found` | Freed | The building no longer exists, so the hire is dropped. |  | `gm_StartFilteredEntitySearch` `he_FreeAction` | `he_RunHireMasterJob:22` |
-| 3 | 1 Wait and request | tick | `due && building_found && !can_pay` | Freed | Quickjump message 0x5f2 with text 0x1a41 to the building slot entity. | `error = 1` | `gm_GetHireWage` `gm_AccumulateTyped2` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `he_FreeAction` | `he_RunHireMasterJob:42` |
-| 4 | 1 Wait and request | tick | `due && building_found && can_pay && to_hire <= 0` | Freed | The building has all the staff it ordered (+0xb0 is 0 or less), so the hire action ends. |  | `he_FreeAction` | `he_RunHireMasterJob:63` |
-| 5 | 1 Wait and request | tick | `due && building_found && can_pay && to_hire > 0` | 2 Wait for worker | The building asks for one new employee for the job at +0xac. cm_RequestAssignWorker(building, 1, 0, prototype byte 0x223 + job) is sent and its command id stored in +0xb8. The code falls through into case 0, which increments the state. |  | `cm_RequestAssignWorker` | `he_RunHireMasterJob:69` |
-| 6 | 2 Wait for worker | tick | `!cmd_done` | 2 Wait for worker | The new character has not been created yet; keep waiting. |  | `cm_GetCommandStatus` | `he_RunHireMasterJob:72` |
-| 7 | 2 Wait for worker | tick | `cmd_done && !worker_created` | Freed | Message 0x5f8 "Einwohnerlimit erreicht!" to the house. | `error = 2` | `cm_GetCommandResult` `he_PostEntityMessage` `he_FreeAction` | `he_RunHireMasterJob:85` |
-| 8 | 2 Wait for worker | tick | `cmd_done && worker_created && !building_found` | Freed | The new employee exists but the building is gone, so nobody is given the job or paid. d2_BuildingUiRefreshNeeded = 1 and +0xbc = new character id were already written. |  | `gm_StartFilteredEntitySearch` `he_FreeAction` | `he_RunHireMasterJob:92` |
-| 9 | 2 Wait for worker | tick | `cmd_done && worker_created && building_found && to_hire > 1` | 1 Wait and request | The new employee starts work and the building wants at least one more. The job goes into the character (+0x164, with +0x165 = 0), the house pays the wage and the character moves into the building. The next hire is due gm_RandomMod(10) + 10 minutes later. | `wage_notice = house_is_player && to_hire > 0`<br>`to_hire--`<br>`hired++` | `gm_GetHireWage` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `cm_RequestTransferCurrencyNoKill` `gm_QueryEntities` `cm_RequestChrMoveToUniverse` `gm_RandomMod` `gm_AddTime` | `he_RunHireMasterJob:165` |
-| 10 | 2 Wait for worker | tick | `cmd_done && worker_created && building_found && to_hire <= 1` | Freed | Same as above for the last hire, then free. | `wage_notice = house_is_player && to_hire > 0`<br>`hired += to_hire > 0`<br>`to_hire = max(to_hire - 1, 0)` | `gm_GetHireWage` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `cm_RequestTransferCurrencyNoKill` `gm_QueryEntities` `cm_RequestChrMoveToUniverse` `he_FreeAction` | `he_RunHireMasterJob:161` |
-| 11 | -1 / -2 Cancelled | tick |  | Freed | The hire was cancelled from outside; the record is freed. |  | `he_FreeAction` | `he_RunHireMasterJob:169` |
-| 12 | 0 Start | cancel |  | -1 / -2 Cancelled | The hire is called off before it starts. Outside code writes -1 or -2; the scheduler writes -2 when the acting house is gone. |  |  | `he_RunHireMasterJob:167` |
-| 13 | 1 Wait and request | cancel |  | -1 / -2 Cancelled | The hire is called off while the building waits to request the next employee. Outside code writes -1 or -2; the scheduler writes -2 when the acting house is gone. |  |  | `he_RunHireMasterJob:167` |
-| 14 | 2 Wait for worker | cancel |  | -1 / -2 Cancelled | The hire is called off while the requested employee is being created, so no job is given and no wage paid. Outside code writes -1 or -2; the scheduler writes -2 when the acting house is gone. |  |  | `he_RunHireMasterJob:167` |
+| 0 | 0 Start | tick |  | 1 Wait and request | The first call only moves the action into its waiting state. |  |  | `he_RunHireMasterJob:68` |
+| 1 | 1 Wait and request | tick | `!due` | 1 Wait and request | The hiring delay has not passed yet. |  |  | `he_RunHireMasterJob:16` |
+| 2 | 1 Wait and request | tick | `due && !building_found` | Freed | The building no longer exists, so the hire is dropped. |  | `gm_StartFilteredEntitySearch` `he_FreeAction` | `he_RunHireMasterJob:21` |
+| 3 | 1 Wait and request | tick | `due && building_found && !can_pay` | Freed | Quickjump message 0x5f2 with text 0x1a41 to the building slot entity. | `error = 1` | `gm_GetHireWage` `gm_AccumulateTyped2` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `he_FreeAction` | `he_RunHireMasterJob:41` |
+| 4 | 1 Wait and request | tick | `due && building_found && can_pay && to_hire <= 0` | Freed | The building has all the staff it ordered (+0xb0 is 0 or less), so the hire action ends. |  | `he_FreeAction` | `he_RunHireMasterJob:62` |
+| 5 | 1 Wait and request | tick | `due && building_found && can_pay && to_hire > 0` | 2 Wait for worker | The building asks for one new employee for the job at +0xac. cm_RequestAssignWorker(building, 1, 0, prototype byte 0x223 + job) is sent and its command id stored in +0xb8. The code falls through into case 0, which increments the state. |  | `cm_RequestAssignWorker` | `he_RunHireMasterJob:68` |
+| 6 | 2 Wait for worker | tick | `!cmd_done` | 2 Wait for worker | The new character has not been created yet; keep waiting. |  | `cm_GetCommandStatus` | `he_RunHireMasterJob:71` |
+| 7 | 2 Wait for worker | tick | `cmd_done && !worker_created` | Freed | Message 0x5f8 "Einwohnerlimit erreicht!" to the house. | `error = 2` | `cm_GetCommandResult` `he_PostEntityMessage` `he_FreeAction` | `he_RunHireMasterJob:84` |
+| 8 | 2 Wait for worker | tick | `cmd_done && worker_created && !building_found` | Freed | The new employee exists but the building is gone, so nobody is given the job or paid. d2_BuildingUiRefreshNeeded = 1 and +0xbc = new character id were already written. |  | `gm_StartFilteredEntitySearch` `he_FreeAction` | `he_RunHireMasterJob:91` |
+| 9 | 2 Wait for worker | tick | `cmd_done && worker_created && building_found && to_hire > 1` | 1 Wait and request | The new employee starts work and the building wants at least one more. The job goes into the character (+0x164, with +0x165 = 0), the house pays the wage and the character moves into the building. The next hire is due gm_RandomMod(10) + 10 minutes later. | `wage_notice = house_is_player && to_hire > 0`<br>`to_hire--`<br>`hired++` | `gm_GetHireWage` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `cm_RequestTransferCurrencyNoKill` `gm_QueryEntities` `cm_RequestChrMoveToUniverse` `gm_RandomMod` `gm_AddTime` | `he_RunHireMasterJob:164` |
+| 10 | 2 Wait for worker | tick | `cmd_done && worker_created && building_found && to_hire <= 1` | Freed | Same as above for the last hire, then free. | `wage_notice = house_is_player && to_hire > 0`<br>`hired += to_hire > 0`<br>`to_hire = max(to_hire - 1, 0)` | `gm_GetHireWage` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `cm_RequestTransferCurrencyNoKill` `gm_QueryEntities` `cm_RequestChrMoveToUniverse` `he_FreeAction` | `he_RunHireMasterJob:160` |
+| 11 | -1 / -2 Cancelled | tick |  | Freed | The hire was cancelled from outside; the record is freed. |  | `he_FreeAction` | `he_RunHireMasterJob:168` |
+| 12 | 0 Start | cancel |  | -1 / -2 Cancelled | The hire is called off before it starts. Outside code writes -1 or -2; the scheduler writes -2 when the acting house is gone. |  |  | `he_RunHireMasterJob:166` |
+| 13 | 1 Wait and request | cancel |  | -1 / -2 Cancelled | The hire is called off while the building waits to request the next employee. Outside code writes -1 or -2; the scheduler writes -2 when the acting house is gone. |  |  | `he_RunHireMasterJob:166` |
+| 14 | 2 Wait for worker | cancel |  | -1 / -2 Cancelled | The hire is called off while the requested employee is being created, so no job is given and no wage paid. Outside code writes -1 or -2; the scheduler writes -2 when the acting house is gone. |  |  | `he_RunHireMasterJob:166` |
 
 ## Events
 
@@ -98,13 +98,13 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunHireMasterJob` | C source | RELOC | GOLDTL `0x0055cc80` | [`he_RunHireMasterJob.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunHireMasterJob.c) |
-| `he_InitAction0x07Kugel` | C source | RELOC | GOLDTL `0x0055cc40` | [`he_InitAction0x07Kugel.c`](../../../../src/Develop/DieGildeAddOn/game/he_InitAction0x07Kugel.c) |
+| `he_RunHireMasterJob` | C source | RELOC | GOLDTL `0x0055cc80` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_InitAction0x07Kugel` | C source | RELOC | GOLDTL `0x0055cc40` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Notes
 
 - The loops over +0xb0 run for one element only (count < 1); the sibling action kind 6 (action-hire-worker-job) uses 12 counters.
-- The move target in state 2 depends on +0xb4: 0 looks up the object with the building id in the building object list, -1 looks up object type 0xfd, any other value is used as the target id (he_RunHireMasterJob:132).
-- In state 2 the retry delay is added to the existing +0x52 value, not to the current game time (he_RunHireMasterJob:164).
+- The move target in state 2 depends on +0xb4: 0 looks up the object with the building id in the building object list, -1 looks up object type 0xfd, any other value is used as the target id (he_RunHireMasterJob:131).
+- In state 2 the retry delay is added to the existing +0x52 value, not to the current game time (he_RunHireMasterJob:163).
 - he_InitAction0x07Kugel is the registered start handler for kind 7 (he_RegisterActionHandlers:9) despite its name.
 - GOLD 0x00554ab0 and GOLDDETL 0x00542e90 are the same function, status RELOC.

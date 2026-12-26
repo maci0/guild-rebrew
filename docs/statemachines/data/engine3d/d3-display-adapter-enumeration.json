@@ -237,6 +237,6 @@
     "After all modes of an adapter are filtered the list is sorted with d3_CompareDisplayModes.",
     "Adapter removal (0x0041a895): windowed play wanted and caps bit 0x80000 at +0x438 clear (D3DCAPS2_CANRENDERWINDOWED), or no modes left.",
     "The function creates the Direct3D 8 object on first use and returns the adapter count, 0 when creation fails.",
-    "GOLDDETL 0x004180c0 (1360 bytes) was read: it has the same instruction sequence as GOLDTL 0x0041a380 apart from global and string addresses and one trailing alignment byte, so it shares the 0x50 branch modelled above (re-read at 0x0041a712 to 0x0041a75a; the C text, d3_EnumerateDisplayAdapters:62-74, has the same inverted logic, so there is no finding). Gold uses DirectDraw, see dd-select-device-dialog."
+    "GOLDDETL 0x004180c0 (1360 bytes) was read: it has the same instruction sequence as GOLDTL 0x0041a380 apart from global and string addresses and one trailing alignment byte, so it shares the 0x50 branch modelled above (re-read at 0x0041a712 to 0x0041a75a; the C text, d3_EnumerateDisplayAdapters:68-82, has the same inverted logic, so there is no finding). Gold uses DirectDraw, see dd-select-device-dialog."
   ]
 }

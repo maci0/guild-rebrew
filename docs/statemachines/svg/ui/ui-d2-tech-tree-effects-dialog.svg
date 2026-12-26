@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 562 346" width="562" height="346" role="img" aria-labelledby="t d" data-machine="ui-d2-tech-tree-effects-dialog" data-key="fb7ea5268c48" data-body="0 74 562 272">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 562 346" width="562" height="346" role="img" aria-labelledby="t d" data-machine="ui-d2-tech-tree-effects-dialog" data-key="f23d0aaac63f" data-body="0 74 562 272">
 <title id="t">Building upgrade effects dialog</title><desc id="d">Dialog techtree\auswirkungen (effects). It lists every effect class a building has upgrades for, each with a gauge of the current and possible level, refreshed every frame. Clicking a label opens a text box that explains the effect.</desc>
 <style>
 .fa-bg{fill:#0a1130}

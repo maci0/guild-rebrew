@@ -38,7 +38,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Armed (0x1000 set, 0x2000 clear) | `0x1000` | initial | The character may play an idle animation when it has nothing to do, but none is attached now. |  |
 | Idle animation attached (0x2000 set) | `0x3000` | normal | The character is playing its looping idle animation. |  |
-| Disabled (0x1000 clear) | `0` | normal | The character stands or sits still when idle. ch_Update never sets 0x1000 again; only ch_CreateMesh and the debug hotkey handler (d2_DispatchDebugHotkey:114) set it. Coming from the attached state, flag 0x2000 stays set. |  |
+| Disabled (0x1000 clear) | `0` | normal | The character stands or sits still when idle. ch_Update never sets 0x1000 again; only ch_CreateMesh and the debug hotkey handler (d2_DispatchDebugHotkey:121) set it. Coming from the attached state, flag 0x2000 stays set. |  |
 
 ## Transitions
 
@@ -76,8 +76,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_Update` | C source | RELOC | GOLDTL `0x00405e20` | [`ch_Update.c`](../../../../src/Develop/DieGildeAddOn/game/ch_Update.c) |
-| `ch_CheckAniMorph` | C source | RELOC | GOLDTL `0x004045c0` | [`ch_CheckAniMorph.c`](../../../../src/Develop/DieGildeAddOn/game/ch_CheckAniMorph.c) |
+| `ch_Update` | C source | RELOC | GOLDTL `0x00405e20` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_CheckAniMorph` | C source | RELOC | GOLDTL `0x004045c0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
 
 ## Notes
 

@@ -46,13 +46,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | collect | `feud_ok && count > 1` | Probing entity slots | The rival of the current feud is always the first choice. | `have = 1` | `gm_MatchesTargetFilter` `amt_GetRoleLevel` | `ai_CollectEligibleEntities:29` |
-| 1 | any state | collect | `feud_ok && count <= 1` | All found | At most one person was wanted and the feud target fits. It is returned even when count is 0, because have is set before the count test. | `have = 1`<br>returns `have` |  | `ai_CollectEligibleEntities:41` |
-| 2 | any state | collect | `!feud_ok && count == 0` | All found | The caller wants no persons, so nobody is looked for. The function returns 0. | `have = 0`<br>returns `have` |  | `ai_CollectEligibleEntities:41` |
-| 3 | any state | collect |  | Probing entity slots | No feud target applies; the random probing starts. | `have = 0` | `gm_RandomMod` | `ai_CollectEligibleEntities:41` |
-| 4 | Probing entity slots | probe | `!hit` | Ran out of candidates | 768 probes found no further person. | returns `have` |  | `ai_CollectEligibleEntities:71` |
-| 5 | Probing entity slots | probe | `have + 1 >= count` | All found | The last wanted person was found. | `have++`<br>returns `have` | `gm_MatchesTargetFilter` `gm_CalcEntityFavor` `amt_GetRoleLevel` | `ai_CollectEligibleEntities:74` |
-| 6 | Probing entity slots | probe |  | Probing entity slots | A person was found and more are wanted. | `have++` | `gm_MatchesTargetFilter` `gm_CalcEntityFavor` `amt_GetRoleLevel` | `ai_CollectEligibleEntities:74` |
+| 0 | any state | collect | `feud_ok && count > 1` | Probing entity slots | The rival of the current feud is always the first choice. | `have = 1` | `gm_MatchesTargetFilter` `amt_GetRoleLevel` | `ai_CollectEligibleEntities:28` |
+| 1 | any state | collect | `feud_ok && count <= 1` | All found | At most one person was wanted and the feud target fits. It is returned even when count is 0, because have is set before the count test. | `have = 1`<br>returns `have` |  | `ai_CollectEligibleEntities:40` |
+| 2 | any state | collect | `!feud_ok && count == 0` | All found | The caller wants no persons, so nobody is looked for. The function returns 0. | `have = 0`<br>returns `have` |  | `ai_CollectEligibleEntities:40` |
+| 3 | any state | collect |  | Probing entity slots | No feud target applies; the random probing starts. | `have = 0` | `gm_RandomMod` | `ai_CollectEligibleEntities:40` |
+| 4 | Probing entity slots | probe | `!hit` | Ran out of candidates | 768 probes found no further person. | returns `have` |  | `ai_CollectEligibleEntities:70` |
+| 5 | Probing entity slots | probe | `have + 1 >= count` | All found | The last wanted person was found. | `have++`<br>returns `have` | `gm_MatchesTargetFilter` `gm_CalcEntityFavor` `amt_GetRoleLevel` | `ai_CollectEligibleEntities:73` |
+| 6 | Probing entity slots | probe |  | Probing entity slots | A person was found and more are wanted. | `have++` | `gm_MatchesTargetFilter` `gm_CalcEntityFavor` `amt_GetRoleLevel` | `ai_CollectEligibleEntities:73` |
 
 ## Events
 
@@ -78,6 +78,6 @@ stateDiagram-v2
 
 ## Notes
 
-- The favor window is only applied when it is narrower than 0..100 and min < max (ai_CollectEligibleEntities:37).
-- Only the most recently found person and the searcher are written into the exclusion slots as coded (ai_CollectEligibleEntities:44-49); earlier entries stay from previous iterations. When the feud target was taken, have starts at 1 and the searcher is never written into slot 0.
+- The favor window is only applied when it is narrower than 0..100 and min < max (ai_CollectEligibleEntities:36).
+- Only the most recently found person and the searcher are written into the exclusion slots as coded (ai_CollectEligibleEntities:43-48); earlier entries stay from previous iterations. When the feud target was taken, have starts at 1 and the searcher is never written into slot 0.
 - ai_CollectEligibleEntities: GOLD 0x004a61d0, GOLDDE 0x004a61d0, GOLDTL 0x004a5c40 and GOLDDETL 0x00494640.

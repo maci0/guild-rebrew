@@ -82,8 +82,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunSellGebaeudeObjekt` | C source | RELOC | GOLDTL `0x00563f60` | [`he_RunSellGebaeudeObjekt.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunSellGebaeudeObjekt.c) |
-| `he_StartSellGebaeudeObjekt` | C source | RELOC | GOLDTL `0x00563e90` | [`he_StartSellGebaeudeObjekt.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartSellGebaeudeObjekt.c) |
+| `he_RunSellGebaeudeObjekt` | C source | RELOC | GOLDTL `0x00563f60` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_StartSellGebaeudeObjekt` | C source | RELOC | GOLDTL `0x00563e90` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Notes
 

@@ -59,7 +59,7 @@ stateDiagram-v2
 | 6 | Prechecks | automatic |  | Scroll dialog open | All checks pass. The scroll appears with the target's status and the price. |  | `d2_LoadForm` `d2_GetWindowListItem` `d2_DrawLawCandidateStatus` | `d2_RunBeatupDialog:58` |
 | 7 | Scroll dialog open | right-click |  | Scroll dialog open | The player right-clicks to dismiss the scroll without ordering. | `close_requested = 1` |  | `d2_RunBeatupDialog:77` |
 | 8 | Scroll dialog open | decline |  | Scroll dialog open | The player declines. Nothing is ordered and the scroll closes. | `close_requested = 1` |  | `d2_RunBeatupDialog:77` |
-| 9 | Scroll dialog open | confirm |  | Scroll dialog open | The player orders the beating. gm_SelectRandomEntityCandidate picks one building at random from the target's home building, the building the target is in, and up to 16 randomly found buildings of 20 building types; its id goes into the action at +0x58. The action (type 0x1a, player, visited building, target at +0x60, price at +0x84) is sent and message 0x1709 confirms it. | `res = 1`<br>`msgbox = 5`<br>`close_requested = 1` | `gm_SelectRandomEntityCandidate` `cm_SendLogAction` `cm_SendCopyEntityData` `cm_SendTraceEnd` `d2_ShowModalMessageBox` | `d2_RunBeatupDialog:85` |
+| 9 | Scroll dialog open | confirm |  | Scroll dialog open | The player orders the beating. gm_SelectRandomEntityCandidate picks one building at random from the target's home building, the building the target is in, and up to 16 randomly found buildings of 20 building types; its id goes into the action at +0x58. The action (type 0x1a, player, visited building, target at +0x60, price at +0x84) is sent and message 0x1709 confirms it. | `res = 1`<br>`msgbox = 5`<br>`close_requested = 1` | `gm_SelectRandomEntityCandidate` `cm_SendLogAction` `cm_SendCopyEntityData` `cm_SendTraceEnd` `d2_ShowModalMessageBox` | `d2_RunBeatupDialog:80` |
 | 10 | Scroll dialog open | automatic | `close_requested` | Returned | The scroll is removed. The caller learns from the result whether a beating was ordered. |  | `d2_DestroyForm` | `d2_RunBeatupDialog:76` |
 
 ## Events
@@ -88,4 +88,4 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunBeatupDialog` | C source | RELOC | GOLDTL `0x005bf9e0` | [`d2_RunBeatupDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunBeatupDialog.c) |
+| `d2_RunBeatupDialog` | C source | RELOC | GOLDTL `0x005bf9e0` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |

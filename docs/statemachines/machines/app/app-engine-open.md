@@ -100,7 +100,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `main_OpenEngine` | C source | RELOC | GOLDTL `0x00538d00` | [`main_OpenEngine.c`](../../../../src/Develop/DieGildeAddOn/game/main_OpenEngine.c) |
+| `main_OpenEngine` | C source | RELOC | GOLDTL `0x00538d00` | [`main_init.c`](../../../../src/Develop/DieGildeAddOn/main/main_init.c) |
 
 ## Sub-machines
 

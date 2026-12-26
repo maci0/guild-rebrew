@@ -86,7 +86,7 @@
         "cm_RequestChangeAttribute",
         "cut_SpawnBombThrow"
       ],
-      "src": "cut_FinishPotThrow:17",
+      "src": "cut_FinishPotThrow:18",
       "doc": "The pot grenade leaves the hand and the host counts one less."
     },
     {
@@ -97,7 +97,7 @@
       "calls": [
         "cut_SpawnBombThrow"
       ],
-      "src": "cut_FinishPotThrow:17",
+      "src": "cut_FinishPotThrow:18",
       "doc": "The pot grenade leaves the hand."
     },
     {
@@ -114,7 +114,7 @@
         "gm_FindEntityActiveItem",
         "cm_RequestChangeAttribute"
       ],
-      "src": "cut_FinishBombThrow:16",
+      "src": "cut_FinishBombThrow:9",
       "doc": "The bomb is thrown and the host counts one less."
     },
     {
@@ -125,7 +125,7 @@
         "d3_SpawnBombObject",
         "sb_PlayVoice"
       ],
-      "src": "cut_FinishBombThrow:16",
+      "src": "cut_FinishBombThrow:9",
       "doc": "The bomb is thrown."
     }
   ],

@@ -141,17 +141,17 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `dd_BeginLines` | C source | RELOC | GOLDTL `0x0041b5b0` | [`d8_vesa.c`](../../../../src/Develop/Units/d8_vesa/d8_vesa.c) |
-| `d2_DispatchDebugHotkey` | native disassembly | RELOC | GOLDTL `0x00535ec0` | [`d2_DispatchDebugHotkey.c`](../../../../src/Develop/Units/d2.v1/d2_DispatchDebugHotkey.c) |
-| `main_InitRuntime` | C source | RELOC | GOLDTL `0x00538710` | [`main_InitRuntime.c`](../../../../src/Develop/DieGildeAddOn/game/main_InitRuntime.c) |
+| `d2_DispatchDebugHotkey` | native disassembly | RELOC | GOLDTL `0x00535ec0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `main_InitRuntime` | C source | RELOC | GOLDTL `0x00538710` | [`main_init.c`](../../../../src/Develop/DieGildeAddOn/main/main_init.c) |
 | `PrepareFloorWater` | native disassembly | RELOC | GOLDTL `0x0043db70` | [`d3_floor.c`](../../../../src/Develop/Units/d3/d3_floor.c) |
 | `dd_EnumDevicesCallback` | native disassembly | RELOC | GOLD `0x0041c460` | [`Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/Dd_vesa.c) |
 | `dd_LockPrimarySurface` | C source | RELOC | GOLD `0x0041ddb0` | [`Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/Dd_vesa.c) |
-| `txt_OpenText` | native disassembly | RELOC | GOLDTL `0x0042bf20` | [`txt_OpenText.c`](../../../../src/Develop/Units/vfs/txt_OpenText.c) |
-| `main_CreateGameWindowAndDevice` | C source | RELOC | GOLDTL `0x00538850` | [`main_CreateGameWindowAndDevice.c`](../../../../src/Develop/DieGildeAddOn/game/main_CreateGameWindowAndDevice.c) |
+| `txt_OpenText` | native disassembly | RELOC | GOLDTL `0x0042bf20` | [`text.c`](../../../../src/Develop/Units/text/text.c) |
+| `main_CreateGameWindowAndDevice` | C source | RELOC | GOLDTL `0x00538850` | [`main_init.c`](../../../../src/Develop/DieGildeAddOn/main/main_init.c) |
 | `ls_WaitAndLoadNetSave` | C source | RELOC | GOLDTL `0x00525b40` | [`loadsave.c`](../../../../src/Develop/DieGildeAddOn/loadsave/loadsave.c) |
 | `SetEmitterFlags` | C source | RELOC | GOLDTL `0x004104e0` | [`cmd_d3.c`](../../../../src/Develop/Units/cmd/cmd_d3.c) |
 | `sbs_Compile` | native disassembly | RELOC | GOLDTL `0x004248a0` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
-| `txt_loadTextFile` | C source | RELOC | GOLDTL `0x0042d880` | [`txt_loadTextFile.c`](../../../../src/Develop/Units/vfs/txt_loadTextFile.c) |
+| `txt_loadTextFile` | C source | RELOC | GOLDTL `0x0042d880` | [`text.c`](../../../../src/Develop/Units/text/text.c) |
 | `d3sndw_Init` | C source | RELOC | GOLDTL `0x00419480` | [`d3snd.c`](../../../../src/Develop/Units/d3_tools/d3snd.c) |
 | `hp_UpdateProdSetting` | C source | RELOC | GOLDTL `0x005b1980` | [`hp.c`](../../../../src/Develop/DieGildeAddOn/windows/hp.c) |
 

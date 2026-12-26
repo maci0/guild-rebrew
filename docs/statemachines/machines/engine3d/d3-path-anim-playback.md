@@ -87,8 +87,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateSceneObjectAnimCallback` | native disassembly | RELOC | GOLDTL `0x00432480` | [`d3_anim_frames.c`](../../../../src/Develop/Units/d3/d3_anim_frames.c) |
-| `d3_StepAnimFrame` | C source | EXACT | GOLDTL `0x004321a0` | [`d3_anim_frames.c`](../../../../src/Develop/Units/d3/d3_anim_frames.c) |
+| `d3_UpdateSceneObjectAnimCallback` | native disassembly | RELOC | GOLDTL `0x00432480` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
+| `d3_StepAnimFrame` | C source | EXACT | GOLDTL `0x004321a0` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
 
 ## Notes
 

@@ -41,12 +41,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Render left page next | update |  | 1 Render right page next | The left page is rendered to its texture and the toggle flips. |  | `d2_SetGroupVisibility` `d2_RenderFormToTextures` | `d2_UpdatePagedPanel:23` |
-| 1 | 1 Render right page next | update |  | 0 Render left page next | The right page is rendered, if it exists, and the toggle flips. |  | `d2_SetGroupVisibility` `d2_RenderFormToTextures` | `d2_UpdatePagedPanel:23` |
-| 2 | any state | click-back | `first - 2 >= 0 && !turning_forward` | same state | The player leafs back: finished turn animations and a backward turn that is still playing are removed, then the page turns with its sound and the previous pair is shown. A quick second click back therefore cuts the running back turn short. | `first -= 2` | `d3_RemoveObjectAnimation` `d2_SetFormTextures` `d3_ApplyObjectAnimation` `d2_HandleBookPageButton` `sb_PlayVoice` | `d2_TurnBookPages:33` |
-| 3 | any state | click-back |  | same state | The book is at its first pair or a forward turn is still playing, so the click does nothing. |  |  | `d2_TurnBookPages:18` |
-| 4 | any state | click-forward | `first + 2 < count && !turning_forward && !turning_back` | same state | The player leafs forward: the page turns with its sound and the next pair is shown. | `first += 2` | `d3_RemoveObjectAnimation` `d2_SetFormTextures` `d3_ApplyObjectAnimation` `d2_HandleBookPageButton` `sb_PlayVoice` | `d2_TurnBookPages:63` |
-| 5 | any state | click-forward |  | same state | The book is at its last pair or a turn in either direction is still playing, so the click does nothing. |  |  | `d2_TurnBookPages:14` |
+| 0 | 0 Render left page next | update |  | 1 Render right page next | The left page is rendered to its texture and the toggle flips. |  | `d2_SetFormControlsEnabled` `d2_RenderFormToTextures` | `d2_UpdatePagedPanel:23` |
+| 1 | 1 Render right page next | update |  | 0 Render left page next | The right page is rendered, if it exists, and the toggle flips. |  | `d2_SetFormControlsEnabled` `d2_RenderFormToTextures` | `d2_UpdatePagedPanel:23` |
+| 2 | any state | click-back | `first - 2 >= 0 && !turning_forward` | same state | The player leafs back: finished turn animations and a backward turn that is still playing are removed, then the page turns with its sound and the previous pair is shown. A quick second click back therefore cuts the running back turn short. | `first -= 2` | `d3_RemoveObjectAnimation` `d2_SetFormTextures` `d3_ApplyObjectAnimation` `d2_HandleBookPageButton` `sb_PlayVoice` | `d2_TurnBookPages:34` |
+| 3 | any state | click-back |  | same state | The book is at its first pair or a forward turn is still playing, so the click does nothing. |  |  | `d2_TurnBookPages:19` |
+| 4 | any state | click-forward | `first + 2 < count && !turning_forward && !turning_back` | same state | The player leafs forward: the page turns with its sound and the next pair is shown. | `first += 2` | `d3_RemoveObjectAnimation` `d2_SetFormTextures` `d3_ApplyObjectAnimation` `d2_HandleBookPageButton` `sb_PlayVoice` | `d2_TurnBookPages:64` |
+| 5 | any state | click-forward |  | same state | The book is at its last pair or a turn in either direction is still playing, so the click does nothing. |  |  | `d2_TurnBookPages:15` |
 
 ## Events
 
@@ -69,11 +69,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_UpdatePagedPanel` | C source | RELOC | GOLDTL `0x005350d0` | [`d2_UpdatePagedPanel.c`](../../../../src/Develop/Units/d2.v1/d2_UpdatePagedPanel.c) |
-| `d2_TurnBookPages` | C source | RELOC | GOLDTL `0x00535270` | [`d2_TurnBookPages.c`](../../../../src/Develop/Units/d2.v1/d2_TurnBookPages.c) |
+| `d2_UpdatePagedPanel` | C source | RELOC | GOLDTL `0x005350d0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d2_TurnBookPages` | C source | RELOC | GOLDTL `0x00535270` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Notes
 
 - The page turn clicks are handled inside the same update call and do not change the render toggle.
 - The toggle is one global byte shared by all paged panels.
-- An unfinished forward animation blocks a turn in either direction (d2_TurnBookPages:25-28,34-35,40-43). An unfinished backward animation blocks only a forward turn: for a backward turn it is removed (d2_TurnBookPages:33-37) and the new turn starts. Finished animations are removed first. While turning, up to five neighbouring pages keep their textures bound.
+- An unfinished forward animation blocks a turn in either direction (d2_TurnBookPages:26-29,35-36,41-44). An unfinished backward animation blocks only a forward turn: for a backward turn it is removed (d2_TurnBookPages:34-38) and the new turn starts. Finished animations are removed first. While turning, up to five neighbouring pages keep their textures bound.

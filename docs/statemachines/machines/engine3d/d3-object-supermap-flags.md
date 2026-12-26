@@ -54,7 +54,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | init |  | Layer 0 | Object set-up keeps only bits 0x01, 0x40 and 0x80 of the byte, clearing layer and blocked bit. | `layer = 0`<br>`blocked = 0` |  | `d3_InitSceneObject:33` |
+| 0 | any state | init |  | Layer 0 | Object set-up keeps only bits 0x01, 0x40 and 0x80 of the byte, clearing layer and blocked bit. | `layer = 0`<br>`blocked = 0` |  | `d3_InitSceneObject:31` |
 | 1 | Layer 0 | set-transient | `(tag & 3) != 0` | Transient layer | A script puts the object on a transient layer. | `layer = tag & 3` |  | `ecmd_SetTransient:16` |
 | 2 | Transient layer | set-transient | `(tag & 3) != 0` | Transient layer | A script moves the object to another transient layer. | `layer = tag & 3` |  | `ecmd_SetTransient:16` |
 | 3 | Transient layer | set-transient | `(tag & 3) == 0` | Layer 0 | A script makes the object part of every supermap again. | `layer = 0` |  | `ecmd_SetTransient:16` |
@@ -99,7 +99,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `ecmd_SetTransient` | C source | RELOC | GOLD `0x0040ef40` | [`cmd_d3.c`](../../../../src/Develop/Units/cmd/cmd_d3.c) |
 | `ecmd_SetBlocked` | C source | RELOC | GOLD `0x0040eef0` | [`cmd_d3.c`](../../../../src/Develop/Units/cmd/cmd_d3.c) |
-| `d3_InitSceneObject` | C source | RELOC | GOLD `0x0043ce60` | [`d3_InitSceneObject.c`](../../../../src/Develop/Units/d3/d3_InitSceneObject.c) |
+| `d3_InitSceneObject` | C source | RELOC | GOLD `0x0043ce60` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
 | `d3_ClassifyBuildingSceneObject` | C source | RELOC | GOLD `0x00511730` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
 | `d3_ExpandObjectBounds` | C source | EXACT | GOLD `0x0045e170` | [`d3_supermap.c`](../../../../src/Develop/Units/d3/d3_supermap.c) |
 | `d3_ProjectObjectToSupermap` | native disassembly | RELOC | GOLD `0x0045e200` | [`d3_supermap.c`](../../../../src/Develop/Units/d3/d3_supermap.c) |

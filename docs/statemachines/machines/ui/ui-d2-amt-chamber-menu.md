@@ -73,9 +73,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunAmtChamberMenu` | C source | RELOC | GOLDTL `0x005cde50` | [`d2_RunAmtChamberMenu.c`](../../../../src/Develop/Units/d2.v1/d2_RunAmtChamberMenu.c) |
-| `d2_RunAmtCandidatesMenu` | C source | RELOC | GOLDTL `0x005cde30` | [`d2_RunAmtCandidatesMenu.c`](../../../../src/Develop/Units/d2.v1/d2_RunAmtCandidatesMenu.c) |
-| `d2_OpenTagesordnungDialog` | C source | RELOC | GOLDTL `0x005ce0f0` | [`d2_OpenTagesordnungDialog.c`](../../../../src/Develop/Units/d2.v1/d2_OpenTagesordnungDialog.c) |
+| `d2_RunAmtChamberMenu` | C source | RELOC | GOLDTL `0x005cde50` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
+| `d2_RunAmtCandidatesMenu` | C source | RELOC | GOLDTL `0x005cde30` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
+| `d2_OpenTagesordnungDialog` | C source | RELOC | GOLDTL `0x005ce0f0` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 
 ## Sub-machines
 

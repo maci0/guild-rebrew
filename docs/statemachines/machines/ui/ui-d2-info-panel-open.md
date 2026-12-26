@@ -107,10 +107,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_OpenBuildingInfoPanel` | C source | RELOC | GOLDTL `0x0052e5a0` | [`d2_OpenBuildingInfoPanel.c`](../../../../src/Develop/Units/d2.v1/d2_OpenBuildingInfoPanel.c) |
-| `d2_OpenPersonInfoPanel` | C source | RELOC | GOLDTL `0x0052e7b0` | [`d2_OpenPersonInfoPanel.c`](../../../../src/Develop/Units/d2.v1/d2_OpenPersonInfoPanel.c) |
-| `d2_OpenTransporterInfoPanel` | C source | RELOC | GOLDTL `0x0052e450` | [`d2_OpenTransporterInfoPanel.c`](../../../../src/Develop/Units/d2.v1/d2_OpenTransporterInfoPanel.c) |
-| `d2_DestroySelectionPanel` | C source | RELOC | GOLDTL `0x0052f710` | [`d2_DestroySelectionPanel.c`](../../../../src/Develop/Units/d2.v1/d2_DestroySelectionPanel.c) |
+| `d2_OpenBuildingInfoPanel` | C source | RELOC | GOLDTL `0x0052e5a0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d2_OpenPersonInfoPanel` | C source | RELOC | GOLDTL `0x0052e7b0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d2_OpenTransporterInfoPanel` | C source | RELOC | GOLDTL `0x0052e450` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d2_DestroySelectionPanel` | C source | RELOC | GOLDTL `0x0052f710` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Notes
 

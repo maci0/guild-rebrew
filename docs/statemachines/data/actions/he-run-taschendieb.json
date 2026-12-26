@@ -153,7 +153,7 @@
       "to": "s1",
       "event": "step",
       "guard": "abort || !owner_ok",
-      "src": "he_RunTaschendieb:52",
+      "src": "he_RunTaschendieb:54",
       "doc": "The order was aborted or the building's owner no longer exists: the round ends at once."
     },
     {
@@ -162,7 +162,7 @@
       "event": "step",
       "guard": "!thief_found",
       "doc": "Cursor reached 6 without a thief: it is reset to 0 and the call returns before the time check and without moving the due time. If none of the six actor ids resolves any more, every call ends here, so the round never reaches state 1; only an abort (-2) or a missing owner ends it.",
-      "src": "he_RunTaschendieb:36"
+      "src": "he_RunTaschendieb:38"
     },
     {
       "from": "s0",
@@ -172,7 +172,7 @@
       "calls": [
         "gm_AddTime"
       ],
-      "src": "he_RunTaschendieb:46",
+      "src": "he_RunTaschendieb:48",
       "doc": "Eight game hours (0x1e0 minutes) of roaming are over: time to go home and count the loot."
     },
     {
@@ -196,7 +196,7 @@
         "gm_AddTime"
       ],
       "doc": "If the thief is idle and has a previous target: up to 0x20 random slots are tried for a victim. A victim whose skill byte +0x82 exceeds the thief's by more than a roll below 0x7e notices the attempt (text 0x19f3), otherwise the amount is taken from it and goes to nobody (cm_RequestTransferCurrencyNoKill with destination -1; text 0x19f2). Only a victim of slot kind 6 or 7 gets the text. The attempt counter drops even when no victim was found in the 0x20 tries. The thief then walks to a random building of type 10, 5, 7, 0x16 or 0xf.",
-      "src": "he_RunTaschendieb:99"
+      "src": "he_RunTaschendieb:106"
     },
     {
       "from": "s0",
@@ -210,7 +210,7 @@
         "gm_AddTime"
       ],
       "doc": "No attempts left, or first walk of this thief: only the walk to the next building.",
-      "src": "he_RunTaschendieb:167"
+      "src": "he_RunTaschendieb:174"
     },
     {
       "from": "s1",
@@ -235,7 +235,7 @@
         "he_FreeAction"
       ],
       "doc": "Each thief rolls 3 to 6 takes, walks home and is released. The sum, raised by building tech effect 1, goes to the owner and is added to the building field +0x4d. For a human owner (state 6) it is also added to field +0x18 of his entity table entry, and he gets text 0x19f4 unless gm_FindBuildingOwner returns a record with bit 0x01 at +0x1b4 set.",
-      "src": "he_RunTaschendieb:253"
+      "src": "he_RunTaschendieb:260"
     },
     {
       "from": "s1",
@@ -243,13 +243,13 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunTaschendieb:253",
+      "src": "he_RunTaschendieb:260",
       "doc": "Building or owner is gone: the record is released without paying anything out."
     }
   ],
   "notes": [
-    "A cancel request (-1) has no special handling: he_RunTaschendieb:46 overwrites action_state with 0 or 1 on the next call.",
-    "In state 0 the thief acts only if the field at +0x128 of its character instance is 0 (he_RunTaschendieb:57). A busy thief skips the turn; this is folded into the last transition.",
-    "The victim search loop at he_RunTaschendieb:80-98 is one compound condition. Since he_RunTaschendieb is RELOC in GOLDTL (0x00552a60) and GOLDDETL, its order is the native one: a random slot of 0x300 is accepted, ending the loop, when it is in use (+0 != 0xffff), +8 > 0, +2 < 10, +0x165 is neither 1 nor 2, it is not the thief's own house and its wealth (gm_AccumulateTyped2) is at least the amount to steal; a slot that passes every test but is too poor is rejected and the victim cleared; any other slot is skipped. At most 0x20 slots are tried per attempt."
+    "A cancel request (-1) has no special handling: he_RunTaschendieb:48 overwrites action_state with 0 or 1 on the next call.",
+    "In state 0 the thief acts only if the field at +0x128 of its character instance is 0 (he_RunTaschendieb:59). A busy thief skips the turn; this is folded into the last transition.",
+    "The victim search loop at he_RunTaschendieb:82-105 is one compound condition. Since he_RunTaschendieb is RELOC in GOLDTL (0x00552a60) and GOLDDETL, its order is the native one: a random slot of 0x300 is accepted, ending the loop, when it is in use (+0 != 0xffff), +8 > 0, +2 < 10, +0x165 is neither 1 nor 2, it is not the thief's own house and its wealth (gm_AccumulateTyped2) is at least the amount to steal; a slot that passes every test but is too poor is rejected and the victim cleared; any other slot is skipped. At most 0x20 slots are tried per attempt."
   ]
 }

@@ -63,10 +63,10 @@ stateDiagram-v2
 | 4 | Find character entry | automatic | `free_entry` | Create character | An unused character entry is taken. |  |  | `ahm_ExAllocAlchemist:81` |
 | 5 | Find character entry | automatic | `dead_entry` | Create character | All entries were used once, so the entry of a dead character is recycled. The live character count is corrected first. | `reused = 1` |  | `ahm_ExAllocAlchemist:78` |
 | 6 | Find character entry | automatic |  | 0xffff Hire failed | All 0x300 character entries hold living characters. The hire is refused. |  |  | `ahm_ExAllocAlchemist:68` |
-| 7 | Create character | automatic | `has_record` | Reset laboratory record | The laboratory already had a record from an earlier alchemist. It is cleared and reused. |  | `gm_RandomMod` `gm_RandomQuadratic` | `ahm_ExAllocAlchemist:276` |
-| 8 | Create character | automatic |  | Reset laboratory record | The laboratory never had an alchemist. A record is allocated for it. | `record_alloc = 1` | `m_alloc` `gm_RandomMod` `gm_RandomQuadratic` | `ahm_ExAllocAlchemist:272` |
-| 9 | Reset laboratory record | automatic | `store` | Alchemist hired | Every product the laboratory offered before is removed and the product of the new alchemist's first recipe is added. | `ok = 1` | `gm_RemoveObjectByType` `gm_AddObjekt` `gm_ObjectsAvailble` | `ahm_ExAllocAlchemist:313` |
-| 10 | Reset laboratory record | automatic |  | Alchemist hired | The building has no product store, so only the record is set up. | `ok = 1` | `gm_ObjectsAvailble` | `ahm_ExAllocAlchemist:319` |
+| 7 | Create character | automatic | `has_record` | Reset laboratory record | The laboratory already had a record from an earlier alchemist. It is cleared and reused. |  | `gm_RandomMod` `gm_RandomQuadratic` | `ahm_ExAllocAlchemist:268` |
+| 8 | Create character | automatic |  | Reset laboratory record | The laboratory never had an alchemist. A record is allocated for it. | `record_alloc = 1` | `m_alloc` `gm_RandomMod` `gm_RandomQuadratic` | `ahm_ExAllocAlchemist:264` |
+| 9 | Reset laboratory record | automatic | `store` | Alchemist hired | Every product the laboratory offered before is removed and the product of the new alchemist's first recipe is added. | `ok = 1` | `gm_RemoveObjectByType` `gm_AddObjekt` `gm_ObjectsAvailble` | `ahm_ExAllocAlchemist:305` |
+| 10 | Reset laboratory record | automatic |  | Alchemist hired | The building has no product store, so only the record is set up. | `ok = 1` | `gm_ObjectsAvailble` | `ahm_ExAllocAlchemist:311` |
 
 ## Events
 

@@ -97,20 +97,20 @@
         "d2_PositionControl"
       ],
       "doc": "The control is a window frame. All controls inside it keep their place relative to the frame.",
-      "src": "d2_PositionControl:46"
+      "src": "d2_PositionControl:48"
     },
     {
       "from": "dispatch",
       "to": "field",
       "guard": "kind == 0x41",
       "doc": "The control is an edit field. Its field record is moved so text entry and drawing agree.",
-      "src": "d2_PositionControl:67"
+      "src": "d2_PositionControl:69"
     },
     {
       "from": "dispatch",
       "to": "plain",
       "doc": "A simple control such as a picture or label. Nothing else needs to move.",
-      "src": "d2_PositionControl:71"
+      "src": "d2_PositionControl:73"
     }
   ],
   "notes": [

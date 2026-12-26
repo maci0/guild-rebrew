@@ -154,7 +154,7 @@
         "gm_ObjectsAvailble"
       ],
       "doc": "A new alchemist character is created and moves into the laboratory. The record is cleared, takes the four essence values from the command and gets the alchemist's first recipe in slot 0. See alchemy-alloc-alchemist.",
-      "src": "ahm_ExAllocAlchemist:283"
+      "src": "ahm_ExAllocAlchemist:275"
     },
     {
       "from": "staffed",
@@ -166,7 +166,7 @@
         "ret = 1"
       ],
       "doc": "Hiring into a staffed laboratory overwrites the record with the new alchemist and removes every recipe product from the building before adding the new first recipe. The code does not dismiss the old character here.",
-      "src": "ahm_ExAllocAlchemist:276"
+      "src": "ahm_ExAllocAlchemist:268"
     },
     {
       "from": "staffed",

@@ -109,7 +109,7 @@
         "sprintf"
       ],
       "doc": "An error text with the bank name is formatted and dropped.",
-      "src": "shp_ShowShapeFromBankMode2:10"
+      "src": "shp_ShowShapeFromBankMode2:11"
     },
     {
       "from": "idle",
@@ -123,7 +123,7 @@
         "d2_BlitShape"
       ],
       "doc": "The shape is found through the offset table at bank +0x45 + idx * 4.",
-      "src": "shp_ShowShapeFromBankMode2:24"
+      "src": "shp_ShowShapeFromBankMode2:28"
     },
     {
       "from": "forced",
@@ -132,7 +132,7 @@
         "mode = saved",
         "ret = 1"
       ],
-      "src": "shp_ShowShapeFromBankMode2:28",
+      "src": "shp_ShowShapeFromBankMode2:37",
       "doc": "The shape is drawn and its saved mode byte written back, so later draws look normal. The call returns 1."
     }
   ],

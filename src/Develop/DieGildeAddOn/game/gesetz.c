@@ -234,7 +234,6 @@ extern void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, cha
 /* gm_UpdateAllTitles -- for(i=0;i<0x300;i++) gm_AdvanceTitle(i). */
 void gm_AdvanceTitle(unsigned int);
 int gm_FormatLawName(void* buf, int a2);
-char str_Hm_das_ist_doch_nicht_verboten[] = "Hm, das ist doch nicht verboten";
 #if !defined(REBREW_SERVER)
 const int gm_TitleWealthThresholds[10] =
 	{0, 160000, 320000, 640000, 1600000, 3200000, 6400000, 8000000, 16000000, 32000000};
@@ -801,7 +800,7 @@ int gs_FormatStraftatTextLow(void* dst, GS_STRAFTAT_REC rec, int count)
 		io_FormatTextBuffer(dst, fmtOffset + 0x1428, (char*) &rec + 4);
 		break;
 	default:
-		memcpy(dst, str_Hm_das_ist_doch_nicht_verboten, 0x20);
+		memcpy(dst, "Hm, das ist doch nicht verboten", 0x20);
 		result = 0;
 		break;
 	}
@@ -832,7 +831,7 @@ int gs_FormatStraftatTextMid(void* output, STRAFTAT_TEXT_REQ s, int b)
 		io_FormatTextBuffer(output, v + 0x1450, w, (char*) &s + 4);
 		break;
 	default:
-		memcpy(output, str_Hm_das_ist_doch_nicht_verboten, 0x20);
+		memcpy(output, "Hm, das ist doch nicht verboten", 0x20);
 		r = 0;
 		break;
 	}

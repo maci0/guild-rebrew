@@ -135,7 +135,7 @@
         "result = 1",
         "close_requested = 1"
       ],
-      "src": "d2_RunLoadNetworkGameDialog:49",
+      "src": "d2_RunLoadNetworkGameDialog:56",
       "calls": [
         "d2_ConfirmTextIdMessageBox",
         "strcpy"
@@ -145,7 +145,7 @@
     {
       "from": "confirm",
       "to": "open",
-      "src": "d2_RunLoadNetworkGameDialog:49",
+      "src": "d2_RunLoadNetworkGameDialog:56",
       "doc": "The player declined to abandon the running game. Confirmation declined. The list stays open."
     },
     {
@@ -153,7 +153,7 @@
       "to": "closed",
       "event": "frame",
       "guard": "close_requested",
-      "src": "d2_RunLoadNetworkGameDialog:56",
+      "src": "d2_RunLoadNetworkGameDialog:63",
       "calls": [
         "d2_DestroyForm"
       ],

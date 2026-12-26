@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 484 1582" width="484" height="1582" role="img" aria-labelledby="t d" data-machine="ai-meister-upkeep" data-key="89a93d60471a" data-body="0 74 484 1508">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 484 1582" width="484" height="1582" role="img" aria-labelledby="t d" data-machine="ai-meister-upkeep" data-key="59fece442088" data-body="0 74 484 1508">
 <title id="t">Upkeep pass of a service master (Wache, Diebe, Raeuber)</title><desc id="d">The fixed order of housekeeping a workshop master (Meister) of the guard house, thieves' den or robber camp runs each time ai_EvaluateMeister visits its building: stock taking, supply planning, trade, staff, upgrades, upkeep purchases, worker training, and finally the trade's specific duty. It was read from the native call sequence of ai_CalcMeisterWache.</desc>
 <style>
 .fa-bg{fill:#0a1130}

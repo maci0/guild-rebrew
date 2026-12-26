@@ -790,7 +790,7 @@
       ],
       "returns": "0",
       "doc": "The event happens. The entity loses (rand(3) + 1) percent of its wealth (destination -1). The entity is told by a message.",
-      "src": "gm_HandleEntityMsg0c:24"
+      "src": "gm_HandleEntityMsg0c:28"
     },
     {
       "from": "route",

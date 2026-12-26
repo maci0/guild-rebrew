@@ -64,20 +64,20 @@ stateDiagram-v2
 | 5 | Character exists | anim-event-end |  | Character exists | The animation event released the character. | `anim_event = 0` |  | `ch_RunAnimationEvent:33` |
 | 6 | Character exists | pause |  | Character exists | The character is frozen and skipped by the per frame update. | `paused = 1` |  | `ch_SetAnimationPaused:17` |
 | 7 | Character exists | resume |  | Character exists | The character animates again. | `paused = 0` |  | `ch_SetAnimationPaused:25` |
-| 8 | Character exists | walk-end-debug |  | Character exists | A debug marker records that a walk ended on this character. | `walk_debug = 1` |  | `ch_WalkOnPath:40` |
+| 8 | Character exists | walk-end-debug |  | Character exists | A debug marker records that a walk ended on this character. | `walk_debug = 1` |  | `ch_WalkOnPath:35` |
 | 9 | Character exists | walk-start |  | Character exists | A new walk clears the debug marker. | `walk_debug = 0` |  | `ch_BuildWalkPath:23` |
 | 10 | Character exists | idle-pass |  | Character exists | Only when the idle avoidance branch does not apply. | `walk_debug = 0` |  | `ch_Update:59` |
 | 11 | Character exists | stand-up-done |  | Character exists | The character no longer counts as sitting. | `sitting = 0` |  | `ch_ClearSitting:19` |
 | 12 | Character exists | hide |  | Character exists | The character disappears from the player's view, because it is not drawn while the bit is set. | `hidden = 1` |  | `ch_SetVisible:18` |
 | 13 | Character exists | show |  | Character exists | The character is drawn again. | `hidden = 0` |  | `ch_SetVisible:15` |
-| 14 | Character exists | fade-start |  | Character exists | Also ch_UpdateFade:36, which clears flag 0x4000 in the same statement. | `fading = 1` |  | `ch_StartFade:28` |
-| 15 | Character exists | fade-end |  | Character exists | The character is now fully visible or fully gone, so the fade bit is cleared, also in ch_UpdateFade:66. | `fading = 0` |  | `ch_UpdateFades:37` |
+| 14 | Character exists | fade-start |  | Character exists | Also ch_UpdateFade:48, which clears flag 0x4000 in the same statement. | `fading = 1` |  | `ch_StartFade:28` |
+| 15 | Character exists | fade-end |  | Character exists | The character is now fully visible or fully gone, so the fade bit is cleared, also in ch_UpdateFade:90. | `fading = 0` |  | `ch_UpdateFades:37` |
 | 16 | Character exists | lowpoly-attach-fail |  | Character exists | The simple model gets no walk clip for the rest of this character's life. | `lowpoly_failed = 1` |  | `ch_Updatelowpoly:103` |
 | 17 | Character exists | noise-attach |  | Character exists | The character plays its idle animation. | `noise_attached = 1` |  | `ch_Update:77` |
 | 18 | Character exists | noise-detach |  | Character exists | The idle animation made room for an action. | `noise_attached = 0` |  | `ch_Update:42` |
 | 19 | Character exists | noise-disable |  | Character exists | The character will not get idle animations any more. | `noise_enabled = 0` |  | `ch_Update:80` |
-| 20 | Character exists | crowd-mark |  | Character exists | Somebody waits to fade in at this character's place. | `crowd_marked = 1` |  | `ch_UpdateFade:48` |
-| 21 | Character exists | crowd-unmark |  | Character exists | The waiting mark is cleared. | `crowd_marked = 0` |  | `ch_UpdateFade:36` |
+| 20 | Character exists | crowd-mark |  | Character exists | Somebody waits to fade in at this character's place. | `crowd_marked = 1` |  | `ch_UpdateFade:60` |
+| 21 | Character exists | crowd-unmark |  | Character exists | The waiting mark is cleared. | `crowd_marked = 0` |  | `ch_UpdateFade:48` |
 
 ## Events
 
@@ -126,20 +126,20 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_Update` | C source | RELOC | GOLDTL `0x00405e20` | [`ch_Update.c`](../../../../src/Develop/DieGildeAddOn/game/ch_Update.c) |
-| `ch_RunAnimationEvent` | C source | RELOC | GOLDTL `0x00406410` | [`ch_RunAnimationEvent.c`](../../../../src/Develop/DieGildeAddOn/game/ch_RunAnimationEvent.c) |
-| `ch_SetAnimationPaused` | C source | RELOC | GOLDTL `0x00405540` | [`ch_animation_camera.c`](../../../../src/Develop/DieGildeAddOn/game/ch_animation_camera.c) |
-| `ch_WalkOnPath` | C source | RELOC | GOLDTL `0x0040a600` | [`ch_WalkOnPath.c`](../../../../src/Develop/DieGildeAddOn/game/ch_WalkOnPath.c) |
-| `ch_BuildWalkPath` | C source | RELOC | GOLDTL `0x004094c0` | [`ch_BuildWalkPath.c`](../../../../src/Develop/DieGildeAddOn/game/ch_BuildWalkPath.c) |
-| `ch_ClearSitting` | C source | RELOC | GOLDTL `0x00406560` | [`ch_ClearSitting.c`](../../../../src/Develop/DieGildeAddOn/game/ch_ClearSitting.c) |
-| `ch_SetVisible` | C source | RELOC | GOLDTL `0x00402a00` | [`ch_SetVisible.c`](../../../../src/Develop/DieGildeAddOn/game/ch_SetVisible.c) |
-| `ch_StartFade` | C source | RELOC | GOLDTL `0x00402950` | [`ch_StartFade.c`](../../../../src/Develop/DieGildeAddOn/game/ch_StartFade.c) |
-| `ch_UpdateFades` | C source | RELOC | GOLDTL `0x004027b0` | [`ch_UpdateFades.c`](../../../../src/Develop/DieGildeAddOn/game/ch_UpdateFades.c) |
-| `ch_UpdateFade` | C source | RELOC | GOLDTL `0x0040ba30` | [`ch_UpdateFade.c`](../../../../src/Develop/DieGildeAddOn/game/ch_UpdateFade.c) |
-| `ch_Updatelowpoly` | C source | RELOC | GOLDTL `0x004033e0` | [`ch_Updatelowpoly.c`](../../../../src/Develop/DieGildeAddOn/game/ch_Updatelowpoly.c) |
-| `ch_UpdatePendingPositions` | C source | RELOC | GOLDTL `0x00403040` | [`ch_UpdatePendingPositions.c`](../../../../src/Develop/DieGildeAddOn/game/ch_UpdatePendingPositions.c) |
-| `ch_CreateMesh` | C source | RELOC | GOLDTL `0x00403880` | [`ch_CreateMesh.c`](../../../../src/Develop/DieGildeAddOn/game/ch_CreateMesh.c) |
-| `ch_ApplyCharacterSeparation` | native disassembly | RELOC | GOLDTL `0x00402d00` | [`ch_ApplyCharacterSeparation.c`](../../../../src/Develop/DieGildeAddOn/game/ch_ApplyCharacterSeparation.c) |
+| `ch_Update` | C source | RELOC | GOLDTL `0x00405e20` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_RunAnimationEvent` | C source | RELOC | GOLDTL `0x00406410` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_SetAnimationPaused` | C source | RELOC | GOLDTL `0x00405540` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_WalkOnPath` | C source | RELOC | GOLDTL `0x0040a600` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_BuildWalkPath` | C source | RELOC | GOLDTL `0x004094c0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_ClearSitting` | C source | RELOC | GOLDTL `0x00406560` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_SetVisible` | C source | RELOC | GOLDTL `0x00402a00` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_StartFade` | C source | RELOC | GOLDTL `0x00402950` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_UpdateFades` | C source | RELOC | GOLDTL `0x004027b0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_UpdateFade` | C source | RELOC | GOLDTL `0x0040ba30` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_Updatelowpoly` | C source | RELOC | GOLDTL `0x004033e0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_UpdatePendingPositions` | C source | RELOC | GOLDTL `0x00403040` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_CreateMesh` | C source | RELOC | GOLDTL `0x00403880` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_ApplyCharacterSeparation` | native disassembly | RELOC | GOLDTL `0x00402d00` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
 
 ## Sub-machines
 
@@ -150,9 +150,9 @@ stateDiagram-v2
 
 - Bit 0x0200 forces the low poly model (ch_Updatelowpoly:18) and bit 0x8000 blocks the idle avoidance walk (ch_Update:48). cut_SpawnCombatActor:34 sets 0x8000. The script command SetLowPoly sets 0x0200 (SetLowPoly:11) and clears it (SetLowPoly:14).
 - Mask 0x0400 is set by d3_UpdateConquerFlag:19 on the character of the entity that conquered a flag; the reconstructed C contains no reader, so its effect is unknown.
-- Other writers outside this slice's candidate list: d2_DispatchDebugHotkey:114 sets 0x1000 on a debug-spawned character, d2_ChooseCharacterModel:170 sets 0x0008 on the model shown in the character choice screen, and ch_WalkOnPath58:47 clears 0x0008 when that walk starts.
+- Other writers outside this slice's candidate list: d2_DispatchDebugHotkey:121 sets 0x1000 on a debug-spawned character, d2_ChooseCharacterModel:182 sets 0x0008 on the model shown in the character choice screen, and ch_WalkOnPath58:47 clears 0x0008 when that walk starts.
 - Bit 0x0002 is also set and cleared by ch_ExecPlayAnimation:12,18 and set by ch_ExecuteAttachAnimation:11, bit 0x0004 by ch_SetAnimationPaused:17. Those files are outside this slice's candidate list.
-- Bit 0x0008 is set at every walk removal path while ch_SceneDebugSwitch is nonzero: ch_WalkOnPath:40,109,138, ch_UpdateWalkOnPath:88,168, ch_StartWalkAnimation:29, ch_BuildWalkPath:48,115, ch_WalkOnPath58:124,166,177,257.
+- Bit 0x0008 is set at every walk removal path while ch_SceneDebugSwitch is nonzero: ch_WalkOnPath:35,104,133, ch_UpdateWalkOnPath:88,168, ch_StartWalkAnimation:29, ch_BuildWalkPath:48,115, ch_WalkOnPath58:122,164,175,256.
 - In ch_ApplyCharacterSeparation the set (0x00402f62) and clear (0x00402fcd) of bit 0x0001 were read from the disassembly.
 - GOLD ch_SetVisible also refreshes object lighting when showing.
 - ch_ApplyCharacterSeparation (0x00402d00), the only setter of bit 0x0001 listed here, has no call, jump or data reference in GoldTL (byte scan; a computed pointer is not ruled out), so it is probably unused in the shipped game.

@@ -114,17 +114,17 @@ stateDiagram-v2
 | `amt_SwapOfficeOccupants` | C source | RELOC | GOLDTL `0x004e8810` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_ValidateOfficeApplication` | native disassembly | RELOC | GOLDTL `0x004e7ff0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_SyncAllOfficeSlots` | native disassembly | RELOC | GOLDTL `0x004ea350` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_ProcessPrivilegeIncome` | C source | RELOC | GOLDTL `0x004fcda0` | [`amt_ProcessPrivilegeIncome.c`](../../../../src/Develop/DieGildeAddOn/game/amt_ProcessPrivilegeIncome.c) |
+| `amt_ProcessPrivilegeIncome` | C source | RELOC | GOLDTL `0x004fcda0` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
 | `amt_InitRulerEntity` | C source | RELOC | GOLDTL `0x004adcd0` | [`hst_ruler.c`](../../../../src/Develop/DieGildeAddOn/ai/hst_ruler.c) |
 | `amt_NominateSpecialOfficeCandidates` | C source | RELOC | GOLDTL `0x004ad2e0` | [`hst_ruler.c`](../../../../src/Develop/DieGildeAddOn/ai/hst_ruler.c) |
-| `amt_ApplyOfficeSupportEffect` | C source | RELOC | GOLDTL `0x005dab30` | [`amt_ApplyOfficeSupportEffect.c`](../../../../src/Develop/DieGildeAddOn/game/amt_ApplyOfficeSupportEffect.c) |
+| `amt_ApplyOfficeSupportEffect` | C source | RELOC | GOLDTL `0x005dab30` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 | `amt_CalcOfficeFavor` | C source | RELOC | GOLD `0x004e5e50` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 
 ## Notes
 
 - Bit map of +0x1cc as used in this slice: 0x40, 0x80, 0x100 top city office of groups 4, 5, 6 (roles 0xf, 0x15, 0x1b). 0x200, 0x400, 0x800 titles 0x23, 0x24, 0x25. 0x1000, 0x2000 rulers 0x26, 0x27. 0x4000, 0x8000, 0x10000 nominated for title 0x23, 0x24, 0x25. 0x80000 office support privilege used.
 - amt_InitOfficeHolders sets 0x80 for roles 0x18, 0x1a, 0x1b and 0x40 for roles 0x16, 0x17, 0x19 at game start (GoldTL 0x005121cb). This differs from the role to bit mapping in amt_ApplyOfficeAssignment.
-- amt_InitOfficeHolders also writes +0x167 by attribute change for the extra characters it spawns at game start (amt_InitOfficeHolders:330,358): a random role 1 to 9 for each of the 16 extra citizens. Not modelled.
+- amt_InitOfficeHolders also writes +0x167 by attribute change for the extra characters it spawns at game start (amt_InitOfficeHolders:313,338): a random role 1 to 9 for each of the 16 extra citizens. Not modelled.
 - Bits 0x40, 0x80 and 0x100 are never cleared in this slice. A character keeps them after losing the office.
 - No code in this slice clears 0x80000. ai_CheckAction031Predicate reads it.
 - amt_ProcessPrivilegeIncome decodes the title with priority 0x1000, 0x2000, 0x800, 0x400, 0x200. amt_CalcOfficeFavor uses the same order.

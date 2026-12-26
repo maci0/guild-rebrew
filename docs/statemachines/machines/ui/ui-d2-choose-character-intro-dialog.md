@@ -77,7 +77,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunChooseCharacterIntroDialog` | C source | RELOC | GOLDTL `0x0053e8a0` | [`d2_RunChooseCharacterIntroDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunChooseCharacterIntroDialog.c) |
+| `d2_RunChooseCharacterIntroDialog` | C source | RELOC | GOLDTL `0x0053e8a0` | [`main_chargen.c`](../../../../src/Develop/DieGildeAddOn/main/main_chargen.c) |
 
 ## Notes
 

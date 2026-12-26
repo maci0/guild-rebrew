@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 346" width="472" height="346" role="img" aria-labelledby="t d" data-machine="wirtshaus-offer-direction" data-key="00e4dd88390f" data-body="0 74 472 272">
-<title id="t">Tavern deal direction bias</title><desc id="d">When the player asks a tavern guest for a deal (d2_ShowWirtshausDialog), gm_ResolveWirtshausOffer prices it from the player's wealth and decides whether the player is the seller or the buyer. A per-player float at entity table +0x58 biases the choice: after the player sells it rises by 0.2 to 0.31, after the player buys it falls by the same amount, so deals tend to alternate.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 346" width="472" height="346" role="img" aria-labelledby="t d" data-machine="wirtshaus-offer-direction" data-key="81af0265c9df" data-body="0 74 472 272">
+<title id="t">Tavern deal direction bias</title><desc id="d">When the player asks a tavern guest for a deal (d2_ShowWirtshausDialog), gm_SetupDiceGame prices it from the player's wealth and decides whether the player is the seller or the buyer. A per-player float at entity table +0x58 biases the choice: after the player sells it rises by 0.2 to 0.31, after the player buys it falls by the same amount, so deals tend to alternate.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

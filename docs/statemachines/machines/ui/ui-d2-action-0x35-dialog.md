@@ -88,7 +88,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunAction0x35Dialog` | C source | RELOC | GOLDTL `0x005c0d90` | [`d2_RunAction0x35Dialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunAction0x35Dialog.c) |
+| `d2_RunAction0x35Dialog` | C source | RELOC | GOLDTL `0x005c0d90` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Notes
 

@@ -57,17 +57,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Between polls | frame-start |  | Take queued mouse snapshot | A new frame begins and fixes the mouse state it will work with. |  | `main_PumpWindowMessages` `io_PopQueuedInputState` | `main_RunFrameLoop:25` |
+| 0 | Between polls | frame-start |  | Take queued mouse snapshot | A new frame begins and fixes the mouse state it will work with. |  | `main_PumpWindowMessages` `io_PopQueuedInputState` | `main_RunFrameLoop:21` |
 | 1 | Take queued mouse snapshot | step |  | Drain keyboard buffer | The keys pressed since the last frame are read next. io_PopQueuedInputState always ends by polling the keyboard, whether or not a mouse snapshot was found. |  | `io_PollKeyboardInput` | `io_PopQueuedInputState:28` |
-| 2 | Drain keyboard buffer | step |  | Frame runs | Input for this frame is complete. |  |  | `main_RunFrameLoop:26` |
-| 3 | Frame runs | step |  | Drain mouse buffer | After drawing, the mouse device is read so the next frame has fresh data. |  | `io_PollMouseInput` | `main_RunFrameLoop:374` |
+| 2 | Drain keyboard buffer | step |  | Frame runs | Input for this frame is complete. |  |  | `main_RunFrameLoop:22` |
+| 3 | Frame runs | step |  | Drain mouse buffer | After drawing, the mouse device is read so the next frame has fresh data. |  | `io_PollMouseInput` | `main_RunFrameLoop:375` |
 | 4 | Drain mouse buffer | step | `!mouse_device` | Between polls | Without a DirectInput mouse the poll only clears the movement deltas and returns: no clamping, no Windows cursor and no click update. | `frames++` |  | `io_PollMouseInput:11` |
 | 5 | Drain mouse buffer | step | `more_events` | Drain mouse buffer | Another buffered event is applied. Button and wheel events run the click detectors at once, so each event can produce its own snapshot. |  | `io_SwapMouseButtons` `io_UpdateMouseClickState` | `io_PollMouseInput:24` |
 | 6 | Drain mouse buffer | step |  | Clamp and follow the Windows cursor | All mouse events since the last frame have been applied; the device buffer is empty. |  |  | `io_PollMouseInput:106` |
 | 7 | Clamp and follow the Windows cursor | step | `acquire_flags4 && !os_cursor` | Update click detectors | Relative mode: the Windows cursor's movement is added to the game cursor and the Windows cursor is put back where the game cursor was. |  | `GetCursorPos` `ScreenToClient` `ClientToScreen` `SetCursorPos` `io_UpdateMouseClickState` | `io_PollMouseInput:122` |
 | 8 | Clamp and follow the Windows cursor | step | `acquire_flags4` | Update click detectors | Absolute mode: the game cursor takes the clamped Windows cursor position. |  | `GetCursorPos` `ScreenToClient` `io_UpdateMouseClickState` | `io_PollMouseInput:132` |
 | 9 | Clamp and follow the Windows cursor | step |  | Update click detectors | The Windows cursor is not followed: the cursor keeps the clamped DirectInput position. |  | `io_UpdateMouseClickState` | `io_PollMouseInput:135` |
-| 10 | Update click detectors | step |  | Between polls | The poll is finished. main_RunFrameLoop then copies the menu mouse position d2_MouseX/Y from the polled state when the Windows cursor is used. | `frames++` |  | `main_RunFrameLoop:375` |
+| 10 | Update click detectors | step |  | Between polls | The poll is finished. main_RunFrameLoop then copies the menu mouse position d2_MouseX/Y from the polled state when the Windows cursor is used. | `frames++` |  | `main_RunFrameLoop:376` |
 | 11 | Between polls | reset |  | Between polls | A caller wants input to start clean: mouse and keyboard are polled once and the published cursor is overwritten with the polled one, skipping the queue. |  | `io_PollMouseInput` `io_PollKeyboardInput` | `io_ResetInputToCursor:1` |
 | 12 | Between polls | immediate-poll |  | Between polls | Alternative poll that reads the instantaneous mouse state (GetDeviceState) instead of buffered events, writes cursor position and the left button held flag straight into the published state, sets CursorOsBypass and moves the Windows cursor there. The reconstructed sources contain no caller. |  | `io_FormatInputError` `ClientToScreen` `SetCursorPos` | `io_PollDirectInputMouse:11` |
 
@@ -101,11 +101,11 @@ stateDiagram-v2
 | `io_ResetInputToCursor` | C source | RELOC | GOLDTL `0x00412610` | [`control.c`](../../../../src/Develop/Units/control/control.c) |
 | `io_SetMouseCursorPos` | C source | RELOC | GOLDTL `0x004125c0` | [`control.c`](../../../../src/Develop/Units/control/control.c) |
 | `io_PollDirectInputMouse` | C source | RELOC | GOLDTL `0x004123a0` | [`control.c`](../../../../src/Develop/Units/control/control.c) |
-| `main_RunFrameLoop` | C source | RELOC | GOLDTL `0x005373e0` | [`main_RunFrameLoop.c`](../../../../src/Develop/DieGildeAddOn/game/main_RunFrameLoop.c) |
+| `main_RunFrameLoop` | C source | RELOC | GOLDTL `0x005373e0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Sub-machines
 
-- [DirectInput device setup and acquisition](app-io-directinput-devices.md): io_InitDirectInputMouse creates the DirectInput object and the mouse and keyboard devices in a fixed order. Any failing step ends the setup with return value 0. Afterwards the devices are released and taken back whenever the game window loses and regains the focus.
+- [DirectInput device setup and acquisition](app-io-directinput-devices.md): io_InitDirectInput creates the DirectInput object and the mouse and keyboard devices in a fixed order. Any failing step ends the setup with return value 0. Afterwards the devices are released and taken back whenever the game window loses and regains the focus.
 - [DirectInput mouse event dispatch](app-io-mouse-event-dispatch.md): io_PollMouseInput reads buffered DirectInput mouse events one at a time and switches on the data offset: 0 and 4 are X and Y movement, 8 is the wheel, 12, 13 and 14 are the three buttons. Before each event the one-shot edge fields of the device-side state are cleared, so every event stands alone.
 - [Keyboard poll and key repeat](app-io-keyboard-repeat.md): io_PollKeyboardInput drains the buffered DirectInput keyboard events, keeps a key-down table, and reports at most one key per frame in io_LastKeyScancode. The game's own repeat timer reports a held key again: first after 15 timer ticks, then every 6 ticks, measured with tb_TimerTicks.
 - [Left button click, double click and drag detector](app-io-mouse-left-click.md): Turns the raw left button state into what the game reacts to. A release counts as a click only if the button was down for at most 15 ticks and the cursor stayed within 3 pixels of the press point; otherwise the press becomes a drag and its release is swallowed. A second click within 0x28 (40) ticks of the first becomes a double click.

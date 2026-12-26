@@ -64,8 +64,8 @@ stateDiagram-v2
 | 3 | Plan supplies and arm workers | next |  | Trade pass | The pass moves on: trade pass. |  | `ai_MeisterTrade` | `0x00480395` |
 | 4 | Trade pass | next |  | Promote and hire | The pass moves on: promote and hire. |  | `ai_ManageMeisterWorkers` | `0x0048039e` |
 | 5 | Promote and hire | next |  | Capacity upgrade | The pass moves on: capacity upgrade. |  | `gm_TryAutoUpgradeBuildingSlots` `ai_RequestAusbauUpgrade` | `0x004803ab` |
-| 6 | Capacity upgrade | next |  | Buy stall goods | The pass moves on: buy stall goods. |  | `ai_BuyStallGoods` | `0x004803b9` |
-| 7 | Buy stall goods | next |  | Train workers | The pass moves on: train workers. |  | `ai_FlagIdleWorkersForRecovery` `ai_DispatchWorkerRecovery` | `0x004803bf` |
+| 6 | Capacity upgrade | next |  | Buy stall goods | The pass moves on: buy stall goods. |  | `ai_UpgradeMasterBuilding` | `0x004803b9` |
+| 7 | Buy stall goods | next |  | Train workers | The pass moves on: train workers. |  | `ai_PickWorkersForTraining` `ai_PostWorkerTraining` | `0x004803bf` |
 | 8 | Train workers | next |  | Trade specific duty | The pass moves on: trade specific duty. |  |  | `0x004803f9` |
 | 9 | Trade specific duty | next |  | Waiting for the next pass | The pass is over until the Meister evaluation visits the building again. |  |  | `0x00480c53` |
 
@@ -86,7 +86,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_CalcMeisterWache` | native disassembly | RELOC | GOLDTL `0x00480330` | [`ai_CalcMeisterWache.c`](../../../../src/Develop/DieGildeAddOn/game/ai_CalcMeisterWache.c) |
+| `ai_CalcMeisterWache` | native disassembly | RELOC | GOLDTL `0x00480330` | [`ai_meister_core.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister_core.c) |
 
 ## Sub-machines
 
@@ -94,10 +94,10 @@ stateDiagram-v2
 - [Meister cart check latch (f_1b4 bit 0x80)](ai-meister-collect-trans-latch.md): Bit 0x80 of the Meister entity field +0x1b4 limits ai_MeisterCollectTrans to one cart check per odd game hour. In an odd hour with the bit clear the routine sets the bit, reports carts of the building that stand at a foreign building and may buy a new cart. In an even hour it only clears the bit.
 - [Meister promotes and hires workers](ai-meister-worker-hiring.md): ai_ManageMeisterWorkers runs once at 07:00, 12:00 and 18:00 for each workshop master. It promotes (Befoerdern, action 0x32) employees of the workshop's worker role whose field +0x174 has reached 4, counts staff and open hiring actions, and posts a hiring action (kind 6) when the building has room, the budget covers the wage and a random test passes.
 - [Meister requests a capacity upgrade (Ausbau)](ai-ausbau-upgrade-request.md): ai_RequestAusbauUpgrade lets a workshop master buy a capacity upgrade (log tag AI_kapazitaet) for a store of its building. It costs 12800 (0x3200) from the owner and from the master's AI budget and is allowed once per round: bit 8 of f_1c8 blocks further spending.
-- [Meister sends workers to training](ai-worker-training.md): A workshop master decides once per round whether its idle workers should train. Two flagging routines mark them (bit 0x10 of the worker's f_1b4) when talents are weak, and ai_DispatchWorkerRecovery turns the marks of guards, thieves and robbers into training actions (Trainieren, kind 0x16), at most two at a time. Despite the 'recovery', 'food' and 'rest' names in the reconstruction, the bytes tested are talent levels that the action raises up to 252.
+- [Meister sends workers to training](ai-worker-training.md): A workshop master decides once per round whether its idle workers should train. Two flagging routines mark them (bit 0x10 of the worker's f_1b4) when talents are weak, and ai_PostWorkerTraining turns the marks of guards, thieves and robbers into training actions (Trainieren, kind 0x16), at most two at a time. Despite the 'recovery', 'food' and 'rest' names in the reconstruction, the bytes tested are talent levels that the action raises up to 252.
 
 ## Notes
 
 - ai_CalcMeisterWache: GOLDTL 0x00480330. The call order 0x00480354 to 0x004803c5 was confirmed in the disassembly.
-- ai_CalcMeisterDiebe (GOLDTL 0x004813b0, RELOC) and ai_CalcMeisterRaeuber (0x004823c0) show the same chain in their C bodies (ai_CalcMeisterDiebe:37-56, ai_CalcMeisterRaeuber:40-49). Their native bodies were only checked for the ai_CollectGoodsResources call site (see ai-collect-goods-resources). The thief master calls ai_FlagIdleWorkersForRecovery only when its building holds object 0x60 (ai_CalcMeisterDiebe:53).
+- ai_CalcMeisterDiebe (GOLDTL 0x004813b0, RELOC) and ai_CalcMeisterRaeuber (0x004823c0) show the same chain in their C bodies (ai_CalcMeisterDiebe:37-56, ai_CalcMeisterRaeuber:40-49). Their native bodies were only checked for the ai_CollectGoodsResources call site (see ai-collect-goods-resources). The thief master calls ai_PickWorkersForTraining only when its building holds object 0x60 (ai_CalcMeisterDiebe:53).
 - Workshop masters of producing trades use ai-master-production instead; the warehouse master (Lager) uses the choice described in ai-meister-trade.

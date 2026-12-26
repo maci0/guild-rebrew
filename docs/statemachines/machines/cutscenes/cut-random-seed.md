@@ -71,14 +71,14 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_SetRandSeed` | C source | RELOC | GOLDTL `0x004e6c60` | [`cut_SetRandSeed.c`](../../../../src/Develop/DieGildeAddOn/game/cut_SetRandSeed.c) |
-| `cut_RandMod` | C source | RELOC | GOLDTL `0x004e6cb0` | [`cut_RandMod.c`](../../../../src/Develop/DieGildeAddOn/game/cut_RandMod.c) |
-| `cut_RandFloat` | C source | RELOC | GOLDTL `0x004e6d20` | [`cut_RandFloat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_RandFloat.c) |
-| `cut_GetRandSeed` | C source | RELOC | GOLDTL `0x004e6c80` | [`cut_GetRandSeed.c`](../../../../src/Develop/DieGildeAddOn/game/cut_GetRandSeed.c) |
-| `cut_SetRandSeed` | C source | RELOC | GOLD `0x004e52a0` | [`cut_SetRandSeed.c`](../../../../src/Develop/DieGildeAddOn/game/cut_SetRandSeed.c) |
+| `cut_SetRandSeed` | C source | RELOC | GOLDTL `0x004e6c60` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `cut_RandMod` | C source | RELOC | GOLDTL `0x004e6cb0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `cut_RandFloat` | C source | RELOC | GOLDTL `0x004e6d20` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `cut_GetRandSeed` | C source | RELOC | GOLDTL `0x004e6c80` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `cut_SetRandSeed` | C source | RELOC | GOLD `0x004e52a0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
 
 ## Notes
 
-- Callers that seed: cut_ExecuteCutscene:228 (from cutscene record +0x78); cut_RunTurnRound:193 and cut_RunCombatCutscene:66 restore a saved seed.
+- Callers that seed: cut_ExecuteCutscene:226 (from cutscene record +0x78); cut_RunTurnRound:193 and cut_RunCombatCutscene:67 restore a saved seed.
 - Every draw and the seed calls format a debug string with sprintf into a local buffer that is never shown.
 - cut_SetRandSeed: GOLD 0x004e52a0, GOLDDE 0x004e52a0, GOLDTL 0x004e6c60 and GOLDDETL 0x004d3480.

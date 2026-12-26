@@ -115,7 +115,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunOfficeListDialog` | native disassembly | RELOC | GOLDTL `0x005cadc0` | [`d2_RunOfficeListDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunOfficeListDialog.c) |
+| `d2_RunOfficeListDialog` | native disassembly | RELOC | GOLDTL `0x005cadc0` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 
 ## Sub-machines
 

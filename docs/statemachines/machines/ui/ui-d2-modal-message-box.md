@@ -73,7 +73,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_ShowModalMessageBox` | C source | RELOC | GOLDTL `0x00526120` | [`d2_ShowModalMessageBox.c`](../../../../src/Develop/Units/d2.v1/d2_ShowModalMessageBox.c) |
+| `d2_ShowModalMessageBox` | C source | RELOC | GOLDTL `0x00526120` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Notes
 

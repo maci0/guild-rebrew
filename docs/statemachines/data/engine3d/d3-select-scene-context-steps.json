@@ -146,14 +146,14 @@
         "switched = quiet ? switched : 1"
       ],
       "doc": "The requested scene is already current, so only the scene-changed flag is raised (unless the caller asked for a quiet switch).",
-      "src": "d3_SelectSceneContext:270"
+      "src": "d3_SelectSceneContext:291"
     },
     {
       "from": "idle",
       "to": "save-outgoing",
       "event": "call",
       "doc": "A real switch starts: the scene being left is written back to its slot so it can be resumed later.",
-      "src": "d3_SelectSceneContext:15"
+      "src": "d3_SelectSceneContext:17"
     },
     {
       "from": "save-outgoing",
@@ -164,21 +164,21 @@
         "d3_InitSceneLevel"
       ],
       "doc": "The target slot was never used, so it first gets a camera and default lighting.",
-      "src": "d3_SelectSceneContext:135"
+      "src": "d3_SelectSceneContext:142"
     },
     {
       "from": "save-outgoing",
       "to": "restore",
       "event": "step",
       "doc": "The target slot already holds a scene; its saved state is loaded into the engine globals.",
-      "src": "d3_SelectSceneContext:138"
+      "src": "d3_SelectSceneContext:152"
     },
     {
       "from": "init-target",
       "to": "restore",
       "event": "step",
       "doc": "The freshly initialized scene is loaded into the engine globals like any other.",
-      "src": "d3_SelectSceneContext:138"
+      "src": "d3_SelectSceneContext:152"
     },
     {
       "from": "restore",
@@ -191,7 +191,7 @@
         "d3_SetActiveCamera"
       ],
       "doc": "The target scene has a main camera, so its saved position and rotation are reapplied and it becomes the active camera.",
-      "src": "d3_SelectSceneContext:244"
+      "src": "d3_SelectSceneContext:259"
     },
     {
       "from": "restore",
@@ -202,14 +202,14 @@
         "ret = 1"
       ],
       "doc": "Quiet switches (used for background work on another scene) stop here: no shadow map, fog or changed flag.",
-      "src": "d3_SelectSceneContext:249"
+      "src": "d3_SelectSceneContext:264"
     },
     {
       "from": "restore",
       "to": "supermap",
       "event": "step",
       "doc": "A visible switch without a main camera goes straight to the shadow map handling.",
-      "src": "d3_SelectSceneContext:249"
+      "src": "d3_SelectSceneContext:264"
     },
     {
       "from": "camera",
@@ -220,21 +220,21 @@
         "ret = 1"
       ],
       "doc": "Quiet switches stop after the camera is restored.",
-      "src": "d3_SelectSceneContext:249"
+      "src": "d3_SelectSceneContext:264"
     },
     {
       "from": "camera",
       "to": "supermap",
       "event": "step",
       "doc": "A visible switch continues with the shadow map handling.",
-      "src": "d3_SelectSceneContext:249"
+      "src": "d3_SelectSceneContext:264"
     },
     {
       "from": "supermap",
       "to": "fog",
       "event": "step",
       "doc": "d3_RenderedFaceCount is reset to 0.",
-      "src": "d3_SelectSceneContext:266"
+      "src": "d3_SelectSceneContext:282"
     },
     {
       "from": "fog",
@@ -248,7 +248,7 @@
         "d3_SetFog"
       ],
       "doc": "d3_SetFog takes fog start, fog end and the saved flag word from the target slot (+0xd8, +0xdc, +0xd4).",
-      "src": "d3_SelectSceneContext:267"
+      "src": "d3_SelectSceneContext:284"
     }
   ],
   "notes": [

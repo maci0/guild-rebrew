@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1632 2178" width="1632" height="2178" role="img" aria-labelledby="t d" data-machine="ai-master-production" data-key="0f0644b604ca" data-body="0 74 1632 2104">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1632 2178" width="1632" height="2178" role="img" aria-labelledby="t d" data-machine="ai-master-production" data-key="abb43f7e1cd9" data-body="0 74 1632 2104">
 <title id="t">Meister production planning pass</title><desc id="d">One production planning pass of an AI Meister (workshop master), run from ai_EvaluateMeister. The pass rebuilds the goods plan table, chooses a product, plans its ingredients, removes marks that cannot run, counts workers and tasks, dispatches worker actions and ends with the trade pass. Graveyards use ai_PlanMasterProduction, raw material buildings use ai_RunResourceMaster; the other workshops run one of three functions with their own machines.</desc>
 <style>
 .fa-bg{fill:#0a1130}

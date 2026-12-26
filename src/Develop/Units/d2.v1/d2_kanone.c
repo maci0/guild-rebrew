@@ -267,14 +267,13 @@ void d2_FireKanone(Emitter* emitter, char* building);
 void d2_ResetKanoneHitTable(void);
 void d2_CreateCannonControls(D2_CANNON_STATE* w, int cannon);
 
-static const float flt_half_pi = 1.5707964f;
 static const float flt_neg_twelfth_pi = -0.2617994f;
 static const float flt_quarter_pi = 0.7853982f;
 /* Limits of the barrel pitch, in radians. */
 static const float d3_CannonPitchMin = -0.61086524f;
 static const float d3_CannonPitchMax = 0.78539819f;
 static const float d3_CannonPitchRest = 0.0f;
-static const float flt_7874_0 = 7874.0f;
+extern const float flt_7874_0;
 
 #define KANONE_TBL_START ((int) d2_Forms + 0x1a0)
 #define KANONE_TBL_END (KANONE_TBL_START + 48 * KANONE_TBL_STRIDE)
@@ -837,7 +836,7 @@ void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 
 		c = d3_GetDefaultParticleColor();
 		TRANSPOSE_MATRIX(m, ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix);
-		rot[1] = d3_WrapYawDelta((int) d3_UnitAxisVectors, (int) c) - flt_half_pi - o->f_14.f32;
+		rot[1] = d3_WrapYawDelta((int) d3_UnitAxisVectors, (int) c) - 1.5707964f - o->f_14.f32;
 		rot[0] = rot[2] = 0.0f;
 		d3_SetObjectRotation(o->f_9c, rot);
 	}

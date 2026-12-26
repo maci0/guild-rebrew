@@ -145,7 +145,7 @@
       "calls": [
         "d3_DisposeObject"
       ],
-      "src": "d3_CreateSceneModelObject:42",
+      "src": "d3_CreateSceneModelObject:46",
       "doc": "The model has no usable mesh (missing or broken file): the node is thrown away and the caller gets null."
     },
     {
@@ -161,7 +161,7 @@
         "d3_SetObjectRotation",
         "d3_RegisterSceneObject"
       ],
-      "src": "d3_CreateSceneModelObject:38",
+      "src": "d3_CreateSceneModelObject:42",
       "doc": "The object receives its textures for all detail levels and appears at the requested place."
     },
     {

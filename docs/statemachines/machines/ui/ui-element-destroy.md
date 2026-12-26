@@ -84,7 +84,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_DestroyElement` | C source | RELOC | GOLDTL `0x0046b2b0` | [`d2_DestroyElement.c`](../../../../src/Develop/Units/d2.v1/d2_DestroyElement.c) |
+| `d2_DestroyElement` | C source | RELOC | GOLDTL `0x0046b2b0` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
 
 ## Notes
 

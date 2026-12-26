@@ -190,7 +190,7 @@
         "f65 = owner_valid ? owner_id : -1"
       ],
       "doc": "Prototypes 4 to 7 remember when they were founded and for whom: the current game time and the owner's entity id.",
-      "src": "gm_AllocGebaeude:436"
+      "src": "gm_AllocGebaeude:417"
     },
     {
       "from": "entry",
@@ -201,7 +201,7 @@
         "f65 = -1"
       ],
       "doc": "Prototypes 0xb to 0xd start with an empty assignment.",
-      "src": "gm_AllocGebaeude:494"
+      "src": "gm_AllocGebaeude:475"
     },
     {
       "from": "entry",
@@ -214,7 +214,7 @@
         "f6d = 5"
       ],
       "doc": "Prototypes 0xe to 0x10 get their three start values.",
-      "src": "gm_AllocGebaeude:499"
+      "src": "gm_AllocGebaeude:480"
     },
     {
       "from": "entry",
@@ -225,7 +225,7 @@
         "gm_AllocObjekt"
       ],
       "doc": "Prototypes 0x14 to 0x16 get an extra object 0x1b5 with all its selections empty.",
-      "src": "gm_AllocGebaeude:448"
+      "src": "gm_AllocGebaeude:429"
     },
     {
       "from": "entry",
@@ -236,7 +236,7 @@
         "m_alloc"
       ],
       "doc": "Prototype 0x1e gets a plant map of 64 plots, each without an owner and with value 0.",
-      "src": "gm_AllocGebaeude:466"
+      "src": "gm_AllocGebaeude:447"
     },
     {
       "from": "entry",
@@ -248,7 +248,7 @@
         "f49 = 0x3f4ccccd"
       ],
       "doc": "Prototypes 0x1f and 0x20 start with the lowered price multiplier.",
-      "src": "gm_AllocGebaeude:481"
+      "src": "gm_AllocGebaeude:462"
     },
     {
       "from": "entry",
@@ -261,7 +261,7 @@
         "f6d = 0"
       ],
       "doc": "Prototypes 0x35 to 0x37 start with cleared type data; its use is unknown. +0x69 and +0x6b are written as two words.",
-      "src": "gm_AllocGebaeude:486"
+      "src": "gm_AllocGebaeude:467"
     },
     {
       "from": "entry",
@@ -272,7 +272,7 @@
         "f30 = 0x13880"
       ],
       "doc": "Prototype 0x47 gets its large start value.",
-      "src": "gm_AllocGebaeude:463"
+      "src": "gm_AllocGebaeude:444"
     },
     {
       "from": "entry",
@@ -284,7 +284,7 @@
         "gv_SpawnEntities"
       ],
       "doc": "Graveyard prototypes get their grave field, and up to three free graves are filled with invented dead people at once. gv_SpawnEntities does it on the servers, gm_AssignBuildingResidents on the clients.",
-      "src": "gm_AllocGebaeude:506"
+      "src": "gm_AllocGebaeude:487"
     },
     {
       "from": "entry",
@@ -295,14 +295,14 @@
         "m_alloc"
       ],
       "doc": "Prototypes 0x4b to 0x4d get an AHM_INFO block, the alchemist workshop data, marked as empty.",
-      "src": "gm_AllocGebaeude:512"
+      "src": "gm_AllocGebaeude:493"
     },
     {
       "from": "entry",
       "to": "c-default",
       "event": "dispatch",
       "doc": "Nothing kind specific to do.",
-      "src": "gm_AllocGebaeude:519"
+      "src": "gm_AllocGebaeude:500"
     },
     {
       "from": "c-1e",
@@ -312,67 +312,67 @@
         "f49 = 0x3f4ccccd"
       ],
       "doc": "The building with the plant map also gets the start values of prototypes 0x1f and 0x20, because the case falls through.",
-      "src": "gm_AllocGebaeude:483"
+      "src": "gm_AllocGebaeude:464"
     },
     {
       "from": "c-04",
       "to": "post",
       "doc": "The case is finished and control leaves the switch.",
-      "src": "gm_AllocGebaeude:447"
+      "src": "gm_AllocGebaeude:428"
     },
     {
       "from": "c-0b",
       "to": "post",
       "doc": "The case is finished and control leaves the switch.",
-      "src": "gm_AllocGebaeude:498"
+      "src": "gm_AllocGebaeude:479"
     },
     {
       "from": "c-0e",
       "to": "post",
       "doc": "The case is finished and control leaves the switch.",
-      "src": "gm_AllocGebaeude:505"
+      "src": "gm_AllocGebaeude:486"
     },
     {
       "from": "c-14",
       "to": "post",
       "doc": "The case is finished and control leaves the switch.",
-      "src": "gm_AllocGebaeude:462"
+      "src": "gm_AllocGebaeude:443"
     },
     {
       "from": "c-1f",
       "to": "post",
       "doc": "The case is finished and control leaves the switch.",
-      "src": "gm_AllocGebaeude:485"
+      "src": "gm_AllocGebaeude:466"
     },
     {
       "from": "c-35",
       "to": "post",
       "doc": "The case is finished and control leaves the switch.",
-      "src": "gm_AllocGebaeude:493"
+      "src": "gm_AllocGebaeude:474"
     },
     {
       "from": "c-47",
       "to": "post",
       "doc": "The case is finished and control leaves the switch.",
-      "src": "gm_AllocGebaeude:465"
+      "src": "gm_AllocGebaeude:446"
     },
     {
       "from": "c-48",
       "to": "post",
       "doc": "The case is finished and control leaves the switch.",
-      "src": "gm_AllocGebaeude:511"
+      "src": "gm_AllocGebaeude:492"
     },
     {
       "from": "c-4b",
       "to": "post",
       "doc": "The case is finished and control leaves the switch.",
-      "src": "gm_AllocGebaeude:518"
+      "src": "gm_AllocGebaeude:499"
     },
     {
       "from": "c-default",
       "to": "post",
       "doc": "The case is finished and control leaves the switch.",
-      "src": "gm_AllocGebaeude:519"
+      "src": "gm_AllocGebaeude:500"
     },
     {
       "from": "post",
@@ -382,13 +382,13 @@
         "f29 = 0x10e"
       ],
       "doc": "Prototype 0x26 always uses object 0x10e as its interior object, whatever the component walk found.",
-      "src": "gm_AllocGebaeude:520"
+      "src": "gm_AllocGebaeude:501"
     },
     {
       "from": "post",
       "to": "done",
       "doc": "The building is not prototype 0x26, so the interior object found earlier stays.",
-      "src": "gm_AllocGebaeude:523"
+      "src": "gm_AllocGebaeude:504"
     }
   ],
   "notes": [

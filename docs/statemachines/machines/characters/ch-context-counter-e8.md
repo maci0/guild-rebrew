@@ -55,10 +55,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 4 | period |  | 3 | A period passed, so the character loses lifespan and the countdown steps down. | `damage = 1` | `gm_LookupWeaponSpec` `cut_RandMod` `cm_RequestReduceLifespan` | `0x004cf0a7` |
-| 1 | 3 | period |  | 2 | A period passed, so the character loses lifespan again and the countdown steps down. | `damage = 1` | `gm_LookupWeaponSpec` `cut_RandMod` `cm_RequestReduceLifespan` | `0x004cf0a7` |
+| 0 | 4 | period |  | 3 | A period passed, so the character loses lifespan and the countdown steps down. | `damage = 1` | `gm_LookupWeaponSpec` `cut_RandMod` `cm_RequestFightPoisonDamage` | `0x004cf0a7` |
+| 1 | 3 | period |  | 2 | A period passed, so the character loses lifespan again and the countdown steps down. | `damage = 1` | `gm_LookupWeaponSpec` `cut_RandMod` `cm_RequestFightPoisonDamage` | `0x004cf0a7` |
 | 2 | 2 | period |  | 100 (countdown off) | The decremented value 1 is overwritten with 100 and no request is sent. | `damage = 0` |  | `0x004cf054` |
-| 3 | 1 | period |  | 0 | Follows from the code for a start value of 1: stored as 0 and a request with stage 0 is sent. | `damage = 1` | `cm_RequestReduceLifespan` | `0x004cf04f` |
+| 3 | 1 | period |  | 0 | Follows from the code for a start value of 1: stored as 0 and a request with stage 0 is sent. | `damage = 1` | `cm_RequestFightPoisonDamage` | `0x004cf04f` |
 | 4 | 100 (countdown off) | period |  | 100 (countdown off) | The countdown is switched off, so the period passes without effect. | `damage = 0` |  | `0x004cf023` |
 | 5 | 0 | period |  | 0 | The byte is 0, which the countdown skips, so the period passes without effect. | `damage = 0` |  | `0x004cf023` |
 | 6 | any state | set | `set_value == 4` | 4 | External write. The source address is the gate that reads the byte. |  |  | `0x004cf023` |
@@ -79,15 +79,15 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `damage` | output | int | 0 |  | 1 when cm_RequestReduceLifespan was sent in this step. |
+| `damage` | output | int | 0 |  | 1 when cm_RequestFightPoisonDamage was sent in this step. |
 | `set_value` | input | int | 4 | 0..255 | Value written by code outside this function: 4 when a Poison Dagger hit lands (GOLD 0x004d38d9). |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_UpdateCombatEffects` | native disassembly | RELOC | GOLD `0x004cf000` | [`cut_UpdateCombatEffects.c`](../../../../src/Develop/DieGildeAddOn/game/cut_UpdateCombatEffects.c) |
-| `cut_UpdateCombatEffects` | C source | RELOC | GOLDTL `0x004d0070` | [`cut_UpdateCombatEffects.c`](../../../../src/Develop/DieGildeAddOn/game/cut_UpdateCombatEffects.c) |
+| `cut_UpdateCombatEffects` | native disassembly | RELOC | GOLD `0x004cf000` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
+| `cut_UpdateCombatEffects` | C source | RELOC | GOLDTL `0x004d0070` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
 
 ## Notes
 

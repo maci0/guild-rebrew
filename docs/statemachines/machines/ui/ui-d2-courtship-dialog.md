@@ -108,7 +108,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunCourtshipDialog` | native disassembly | RELOC | GOLDTL `0x005d3120` | [`d2_RunCourtshipDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunCourtshipDialog.c) |
+| `d2_RunCourtshipDialog` | native disassembly | RELOC | GOLDTL `0x005d3120` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 
 ## Notes
 

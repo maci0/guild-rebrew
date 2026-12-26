@@ -88,7 +88,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunMessageBox` | C source | RELOC | GOLDTL `0x00526660` | [`d2_RunMessageBox.c`](../../../../src/Develop/Units/d2.v1/d2_RunMessageBox.c) |
+| `d2_RunMessageBox` | C source | RELOC | GOLDTL `0x00526660` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Sub-machines
 

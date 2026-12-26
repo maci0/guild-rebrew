@@ -296,7 +296,7 @@
   ],
   "notes": [
     "Tables read from the GoldTL data at 0x00664e0c: title by year modulo 4 is 0x23, 0x24, 0x25 for 1, 2, 3. Required bits are 0x40, 0x80, 0x100 (top city office of groups 4, 5, 6). The excluded mask is 0x3e00 for all three. Nomination bits are 0x4000, 0x8000, 0x10000.",
-    "The index is not written directly. amt_SendSpecialOfficeSlot sends system message 0x14 and the command handler (cm_ExSysMessage:172) calls amt_SetSpecialOfficeIndex on every machine.",
+    "The index is not written directly. amt_SendSpecialOfficeSlot sends system message 0x14 and the command handler (cm_ExSysMessage:161) calls amt_SetSpecialOfficeIndex on every machine.",
     "he_RunSpecialOffices (actions slice) drives the cycle: its steps 0 and 1 handle the historical rulers, steps 2, 3, 4 call the three functions modelled here, with timed waits between them.",
     "amt_VacateSpecialOffice derives the title from the year again and does not read the selected index.",
     "amt_ScoreOfficeCandidate adds relation to the ruler times 0.01 (doubled in the assign step), 0.2 times (byte +0xd + 1), and for the held and the highest city office the average relation to the other holders of that group weighted by the office level divided by the level of role 0x1b.",

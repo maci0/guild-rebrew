@@ -5864,9 +5864,6 @@ typedef struct {
 } MAP_TABLE_MARKER;
 /* SIZE 0x2f4 */
 
-static const float flt_inv_700 = 0.0014285714f;
-static const float flt_inv_750 = 0.0013333333f;
-
 char* d3_CreateSceneModelObject(int, float*, char*, char*);
 void d3_ApplyObjectAnimation(char*, char*, int);
 
@@ -5901,8 +5898,14 @@ void d3_ShowMapTableTowerMarkers(void)
 		pos[0] = a->positionX.f32;
 		pos[1] = a->positionY.f32;
 		z = a->positionZ.f32;
-		pos[0] += ((MAP_TABLE_MARKER*) gm_TownTable)[i].a * flt_inv_700 * dx;
-		pos[2] = ((MAP_TABLE_MARKER*) gm_TownTable)[i].b * flt_inv_750 * dz + z;
+		{
+			float tx;
+			float tz;
+			tx = ((MAP_TABLE_MARKER*) gm_TownTable)[i].a * 0.0014285714f;
+			pos[0] += tx * dx;
+			tz = ((MAP_TABLE_MARKER*) gm_TownTable)[i].b * 0.0013333333f;
+			pos[2] = tz * dz + z;
+		}
 		o = d3_CreateSceneModelObject(0, pos, ((char*) a) + 0x84, "sp_STADTTURM");
 		o[0x215] |= 1;
 		o[0x216] = (o[0x216] & ~2) | 1;
@@ -7754,9 +7757,6 @@ void d2_DrawRedHistoryGraph(GRAPH_VALUE cur, int w, int h)
 
 /* --- d2_DrawCityHistoryCharts.c --- */
 /* Native chart code updates only the low byte of the plot radius. */
-static const float flt_0_25 = 0.25f;
-static const float flt_8_0 = 8.0f;
-static const float d2_flt_30_0 = 3.0e1f;
 
 typedef struct {
 	int f[10];
@@ -7822,14 +7822,16 @@ void d2_DrawCityHistoryCharts(unsigned short flags, DLG_66_Gfx g, int win)
 	(*(unsigned char*) &d2_PlotRadius) = 0;
 	d2_DrawLine(0x2d, 8, 0x2d, h - 0x13, 0x10, 0x10, 0x10);
 	d2_DrawLine(0x2d, h - 0x13, w - 0x3b, h - 0x13, 0x10, 0x10, 0x10);
-	y = (float) h - d2_flt_30_0;
+	y = (float) h - 30.0f;
 	for (i = 0; i < 4; i++) {
-		n = ((float) i * flt_0_25 * y + flt_8_0);
+		float t = (float) i * 0.25f;
+		n = (t * y + 8.0f);
 		d2_DrawLine(0x28, n, 0x2d, n, 0x10, 0x10, 0x10);
 	}
 	for (i = 0, n = 0x64; n > 0; i++, n -= 0x19) {
+		float t = (float) i * 0.25f;
 		io_FormatTextBuffer(loc.buf, (int) "%i%", n);
-		id = d2_ShowTxt(3, ((float) i * flt_0_25 * y + 5.0f), loc.buf, d2_CurrentWindowId);
+		id = d2_ShowTxt(3, (t * y + 5.0f), loc.buf, d2_CurrentWindowId);
 		(((D2_GUI_CONTROL*) d2_Controls)[id].width) = 0x23;
 		(((D2_GUI_CONTROL*) d2_Controls)[id].value_070) = 1;
 	}
@@ -9813,8 +9815,6 @@ int d2_ShowAbsetzenDialog(unsigned char* e, int* o)
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-static const float flt_0_005 = 0.005f;
-
 int cm_RequestChangeBits(int entityId, int offset, int size, int setMask, int clearMask);
 int d2_ShowModalMessageBox(char* text, int a);
 
@@ -9860,7 +9860,7 @@ int d2_RunUnterschlagungDialog(char* entity, int* request)
 		return 0x60;
 	}
 	amt_ProcessPrivilegeIncome(p->id, 0, &out);
-	amount = (double) ((gm_RandomMod(0xb0) & 0xffff) + 0x19) * flt_0_005 * out.total;
+	amount = out.total * (((gm_RandomMod(0xb0) & 0xffff) + 0x19) * 0.005f);
 	if (en->kind != 6) {
 		if (*(int*) ((char*) en + 0x194) < 4) {
 			return 0x20;

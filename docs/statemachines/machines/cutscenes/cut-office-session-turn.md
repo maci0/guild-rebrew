@@ -65,13 +65,13 @@ stateDiagram-v2
 | 3 | Entitled to vote? | automatic | `request == 1 && human` | Removal dialog | The player decides about the office holder. |  | `d2_RunCouncilVoteDialog` | `cut_HandleOfficeSessionStep:24` |
 | 4 | Entitled to vote? | automatic | `request == 1` | Computer votes on a removal | The computer character decides about the office holder. |  | `ai_CompareOfficeCandidates` | `cut_HandleOfficeSessionEvent:30` |
 | 5 | Entitled to vote? | automatic | `request == 2 && may_vote == 0` | Vote stored | The own office does not entitle to vote on this one. |  | `amt_IsNextOfficeStep` | `cut_HandleOfficeSessionStep:30` |
-| 6 | Entitled to vote? | automatic | `request == 2 && human` | Election dialog | The player elects. |  | `cut_ShowSessionDialog` | `cut_HandleOfficeSessionStep:33` |
-| 7 | Entitled to vote? | automatic | `request == 2` | Computer elects | The computer character elects. |  | `ai_SelectOfficeCandidate` | `cut_HandleOfficeSessionEvent:47` |
-| 8 | Entitled to vote? | automatic |  | Vote stored | Nothing to vote on. |  |  | `cut_HandleOfficeSessionStep:38` |
+| 6 | Entitled to vote? | automatic | `request == 2 && human` | Election dialog | The player elects. |  | `cut_ShowSessionDialog` | `cut_HandleOfficeSessionStep:34` |
+| 7 | Entitled to vote? | automatic | `request == 2` | Computer elects | The computer character elects. |  | `ai_SelectOfficeCandidate` | `cut_HandleOfficeSessionEvent:48` |
+| 8 | Entitled to vote? | automatic |  | Vote stored | Nothing to vote on. |  |  | `cut_HandleOfficeSessionStep:39` |
 | 9 | Removal dialog | voted |  | Vote stored | The vote is stored and will be read out. | `vote = choice` |  | `cut_HandleOfficeSessionStep:25` |
 | 10 | Computer votes on a removal | voted |  | Vote stored | The vote is stored and will be read out. | `vote = choice` |  | `cut_HandleOfficeSessionEvent:36` |
-| 11 | Election dialog | voted |  | Vote stored | The vote is stored and will be read out. | `vote = choice` |  | `cut_HandleOfficeSessionStep:34` |
-| 12 | Computer elects | voted |  | Vote stored | The vote is stored and will be read out. | `vote = choice` |  | `cut_HandleOfficeSessionEvent:48` |
+| 11 | Election dialog | voted |  | Vote stored | The vote is stored and will be read out. | `vote = choice` |  | `cut_HandleOfficeSessionStep:35` |
+| 12 | Computer elects | voted |  | Vote stored | The vote is stored and will be read out. | `vote = choice` |  | `cut_HandleOfficeSessionEvent:49` |
 
 ## Events
 
@@ -98,8 +98,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_HandleOfficeSessionStep` | C source | RELOC | GOLDTL `0x004dc5f0` | [`cut_HandleOfficeSessionStep.c`](../../../../src/Develop/DieGildeAddOn/game/cut_HandleOfficeSessionStep.c) |
-| `cut_HandleOfficeSessionEvent` | C source | RELOC | GOLDTL `0x004dc6e0` | [`cut_HandleOfficeSessionEvent.c`](../../../../src/Develop/DieGildeAddOn/game/cut_HandleOfficeSessionEvent.c) |
+| `cut_HandleOfficeSessionStep` | C source | RELOC | GOLDTL `0x004dc5f0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `cut_HandleOfficeSessionEvent` | C source | RELOC | GOLDTL `0x004dc6e0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
 
 ## Notes
 

@@ -91,8 +91,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `amt_HandleOfficeSupport` | C source | RELOC | GOLDTL `0x005dac90` | [`amt_HandleOfficeSupport.c`](../../../../src/Develop/DieGildeAddOn/game/amt_HandleOfficeSupport.c) |
-| `amt_ApplyOfficeSupportEffect` | C source | RELOC | GOLDTL `0x005dab30` | [`amt_ApplyOfficeSupportEffect.c`](../../../../src/Develop/DieGildeAddOn/game/amt_ApplyOfficeSupportEffect.c) |
+| `amt_HandleOfficeSupport` | C source | RELOC | GOLDTL `0x005dac90` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
+| `amt_ApplyOfficeSupportEffect` | C source | RELOC | GOLDTL `0x005dab30` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 
 ## Notes
 

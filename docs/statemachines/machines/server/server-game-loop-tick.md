@@ -127,5 +127,5 @@ stateDiagram-v2
 - Flag 0x20 is set by system message sub command 1 and flag 0x40 by sub command 0xe (SERVER.cm_ExSysMessage:5, SERVER.cm_ExSysMessage:9).
 - The tick time comparison is unsigned in the code. The simulator compares signed 32 bit values.
 - After a round end srv_AllPlayersSynced is 0 again, so the next round starts only when every slot sent system message 1 again.
-- The client reads the dword of command 0x20 sub 2 to set bit 8 or bit 0x10 of nt_NetSyncFlags (cm_ExSysMessage:40). See ls-net-sync-flags in the loadsave slice.
+- The client reads the dword of command 0x20 sub 2 to set bit 8 or bit 0x10 of nt_NetSyncFlags (cm_ExSysMessage:33). See ls-net-sync-flags in the loadsave slice.
 - SERVERDE sleeps 15 ms per pass.

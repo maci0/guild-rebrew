@@ -85,8 +85,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_OpenTutorialMainDialog` | C source | RELOC | GOLDTL `0x0057ffd0` | [`d2_OpenTutorialMainDialog.c`](../../../../src/Develop/Units/d2.v1/d2_OpenTutorialMainDialog.c) |
-| `d2_PollTutorialVoiceDone` | C source | RELOC | GOLDTL `0x00580290` | [`d2_PollTutorialVoiceDone.c`](../../../../src/Develop/Units/d2.v1/d2_PollTutorialVoiceDone.c) |
+| `d2_OpenTutorialMainDialog` | C source | RELOC | GOLDTL `0x0057ffd0` | [`d2_tutorial_inline.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial_inline.c) |
+| `d2_PollTutorialVoiceDone` | C source | RELOC | GOLDTL `0x00580290` | [`d2_tutorial_inline.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial_inline.c) |
 
 ## Notes
 

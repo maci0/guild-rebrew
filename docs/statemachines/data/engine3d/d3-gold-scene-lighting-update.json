@@ -55,7 +55,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d3_CurrentFloor is set. Every update calls d3_UpdateFloorLighting only when it is; with no floor that call listed in calls is skipped (GOLD.UpdateSceneLighting:20)."
+      "doc": "d3_CurrentFloor is set. Every update calls d3_UpdateFloorLighting only when it is; with no floor that call listed in calls is skipped (GOLD.UpdateSceneLighting:26)."
     },
     {
       "name": "updates",
@@ -106,7 +106,7 @@
         "d3_UpdateFloorLighting"
       ],
       "doc": "A light was added, moved or removed: the cached light node lists of all objects (visit mask 2) are freed and the pending flag is set, spreading the relight over the next drawn frames.",
-      "src": "GOLD.UpdateSceneLighting:17"
+      "src": "GOLD.UpdateSceneLighting:23"
     },
     {
       "from": "clean",

@@ -143,7 +143,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `main_Menue` | C source | RELOC | GOLDTL `0x0053a400` | [`d2_AddStatusTextButton.c`](../../../../src/Develop/Units/d2.v1/d2_AddStatusTextButton.c) |
+| `main_Menue` | C source | RELOC | GOLDTL `0x0053a400` | [`main_init.c`](../../../../src/Develop/DieGildeAddOn/main/main_init.c) |
 
 ## Notes
 

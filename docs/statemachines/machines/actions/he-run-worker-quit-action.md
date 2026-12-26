@@ -73,8 +73,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunWorkerQuitAction` | C source | RELOC | GOLDTL `0x00566700` | [`he_RunWorkerQuitAction.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunWorkerQuitAction.c) |
-| `he_StartWorkerQuitAction` | C source | RELOC | GOLDTL `0x005666b0` | [`he_RunWorkerQuitAction.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunWorkerQuitAction.c) |
+| `he_RunWorkerQuitAction` | C source | RELOC | GOLDTL `0x00566700` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_StartWorkerQuitAction` | C source | RELOC | GOLDTL `0x005666b0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Notes
 

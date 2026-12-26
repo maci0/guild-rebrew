@@ -59,7 +59,7 @@
     {
       "id": "scan",
       "label": "Scanning",
-      "doc": "Loop at he_RunTaschendieb:33-45."
+      "doc": "Loop at he_RunTaschendieb:35-47."
     },
     {
       "id": "found",
@@ -69,7 +69,7 @@
     {
       "id": "wrapped",
       "label": "No thief, cursor reset",
-      "doc": "The call returned at he_RunTaschendieb:37."
+      "doc": "The call returned at he_RunTaschendieb:39."
     }
   ],
   "transitions": [
@@ -82,7 +82,7 @@
         "cursor = 0",
         "picked = -1"
       ],
-      "src": "he_RunTaschendieb:36",
+      "src": "he_RunTaschendieb:38",
       "doc": "All six places were looked at without finding a living thief: start again from the first place next time, nobody acts now."
     },
     {
@@ -94,7 +94,7 @@
         "picked = cursor",
         "cursor = (cursor + 1) % 6"
       ],
-      "src": "he_RunTaschendieb:49",
+      "src": "he_RunTaschendieb:51",
       "doc": "A living thief sits at this place: it is this call's actor, and the next call starts with the place after it."
     },
     {
@@ -104,21 +104,21 @@
       "actions": [
         "cursor++"
       ],
-      "src": "he_RunTaschendieb:44",
+      "src": "he_RunTaschendieb:46",
       "doc": "This place is empty or the thief is gone: look at the next place."
     },
     {
       "from": "found",
       "to": "scan",
       "event": "next-call",
-      "src": "he_RunTaschendieb:33",
+      "src": "he_RunTaschendieb:35",
       "doc": "Six minutes later the next call picks the next thief."
     },
     {
       "from": "wrapped",
       "to": "scan",
       "event": "next-call",
-      "src": "he_RunTaschendieb:33",
+      "src": "he_RunTaschendieb:35",
       "doc": "The next call scans again from the first place."
     }
   ]

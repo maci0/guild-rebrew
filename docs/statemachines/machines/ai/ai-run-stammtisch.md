@@ -46,8 +46,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | run | `op == 0x6a6f696e` | Joined | The character takes a seat at the table. | `ret = 0x35`<br>`decided = 1`<br>`request = 1`<br>returns `0x35` | `cm_RequestJoinLeaveElection` `cm_RequestChangeBits` | `ai_RunStammtisch:5` |
-| 1 | any state | run | `op == 0x6c656176` | Left | The character leaves the table. | `ret = 0x35`<br>`decided = 1`<br>`request = 2`<br>returns `0x35` | `cm_RequestJoinLeaveElection` `cm_RequestChangeBits` | `ai_RunStammtisch:15` |
+| 0 | any state | run | `op == 0x6a6f696e` | Joined | The character takes a seat at the table. | `ret = 0x35`<br>`decided = 1`<br>`request = 1`<br>returns `0x35` | `cm_RequestRegularsTableAction` `cm_RequestChangeBits` | `ai_RunStammtisch:5` |
+| 1 | any state | run | `op == 0x6c656176` | Left | The character leaves the table. | `ret = 0x35`<br>`decided = 1`<br>`request = 2`<br>returns `0x35` | `cm_RequestRegularsTableAction` `cm_RequestChangeBits` | `ai_RunStammtisch:15` |
 | 2 | any state | run | `op == 0x6e6f6f70` | No change | The character considered the Stammtisch and keeps its current seat. | `ret = 0x35`<br>`decided = 1`<br>`request = 0`<br>returns `0x35` | `cm_RequestChangeBits` | `ai_RunStammtisch:25` |
 | 3 | any state | run |  | Rejected | The character does nothing about the regulars' table, because the order holds an operation code other than join, leave or stay. | `ret = 0`<br>`request = 0`<br>returns `0` |  | `ai_RunStammtisch:29` |
 

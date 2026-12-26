@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 332" width="420" height="332" role="img" aria-labelledby="t d" data-machine="d3-engine-init" data-key="b55a4490313b" data-body="0 74 420 258">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 332" width="420" height="332" role="img" aria-labelledby="t d" data-machine="d3-engine-init" data-key="a76518f3854f" data-body="0 74 420 258">
 <title id="t">3D engine initialized flag</title><desc id="d">d3_Init brings up the 3D engine once the device exists and sets d3_Initialized; d3_Shutdown clears it. Rendering and scene update entry points test it before any work.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -209,7 +209,7 @@
         "he_FreeAction"
       ],
       "doc": "A computer decider gets no popup and the dice favor the denigrator, so the denigrated loses 20 favor points with the decider. State is forced to 2 and resolved in the same call.",
-      "src": "he_RunSkillDuelEvent:113"
+      "src": "he_RunSkillDuelEvent:103"
     },
     {
       "from": "s0",
@@ -226,7 +226,7 @@
         "cm_RequestCopyEntityData",
         "he_FreeAction"
       ],
-      "src": "he_RunSkillDuelEvent:113",
+      "src": "he_RunSkillDuelEvent:103",
       "doc": "A computer decider gets no popup. The dice went against the denigrator: denigrator and decider lose 15 favor points toward each other."
     },
     {
@@ -270,7 +270,7 @@
         "cm_RequestCopyEntityData",
         "he_FreeAction"
       ],
-      "src": "he_RunSkillDuelEvent:113",
+      "src": "he_RunSkillDuelEvent:103",
       "doc": "The decider stopped being a human player while the popup was open; the dice decide for the denigrator."
     },
     {
@@ -288,7 +288,7 @@
         "cm_RequestCopyEntityData",
         "he_FreeAction"
       ],
-      "src": "he_RunSkillDuelEvent:113",
+      "src": "he_RunSkillDuelEvent:103",
       "doc": "The decider stopped being a human player while the popup was open; the dice decide against the denigrator."
     },
     {
@@ -387,7 +387,7 @@
         "cm_RequestCopyEntityData",
         "he_FreeAction"
       ],
-      "src": "he_RunSkillDuelEvent:102",
+      "src": "he_RunSkillDuelEvent:97",
       "doc": "The roll falls short: decided against the denigrator, same effects as the player's button 1."
     }
   ],

@@ -468,7 +468,7 @@
       "calls": [
         "cm_SendSetHE"
       ],
-      "src": "d2_RunGeliebteDetailDialog:66",
+      "src": "d2_RunGeliebteDetailDialog:71",
       "doc": "The player confirmed in the lover dialog that the affair is over."
     },
     {
@@ -480,7 +480,7 @@
         "gm_ModifyHealth",
         "cm_RequestCopyEntityData"
       ],
-      "src": "d2_RunGeliebteDetailDialog:91",
+      "src": "d2_RunGeliebteDetailDialog:96",
       "doc": "The player sent the lover to work on another person's opinion. It costs the player 2 action points and can be done once per day."
     },
     {
@@ -490,7 +490,7 @@
       "calls": [
         "cm_SendSetHE"
       ],
-      "src": "d2_RunGeliebteDetailDialog:66",
+      "src": "d2_RunGeliebteDetailDialog:71",
       "doc": "The dismiss button does not depend on the state, so the player can also end the affair on the day the lover was used. State 1 replaces state 3."
     },
     {
@@ -500,7 +500,7 @@
       "calls": [
         "cm_SendSetHE"
       ],
-      "src": "d2_RunGeliebteDetailDialog:66",
+      "src": "d2_RunGeliebteDetailDialog:71",
       "doc": "The player ends the affair before its start command has completed. State 1 replaces state 2, so the next dispatch handles the dismissal without waiting for that command."
     },
     {
@@ -512,7 +512,7 @@
         "gm_ModifyHealth",
         "cm_RequestCopyEntityData"
       ],
-      "src": "d2_RunGeliebteDetailDialog:91",
+      "src": "d2_RunGeliebteDetailDialog:96",
       "doc": "The lover can be used at once because f_bc starts at -1. State 3 replaces state 2, so the next dispatch sets state 0 without waiting for the start command."
     },
     {
@@ -547,7 +547,7 @@
   ],
   "notes": [
     "State 3 falls through the generic branch at he_RunAction0x6f:70 only; while the record is in state 3 the same dispatch that resets it to 0 does not charge upkeep. Because he_RunAction0x6f:71 sets due_time to now, the upkeep branch then runs on the next tick, so using the lover brings the next daily charge forward.",
-    "The dialog code after cm_SendSetHE(3) (d2_RunGeliebteDetailDialog:92 onward) was read only as far as the favor transfer call; its exact effect on the target is not modelled.",
+    "The dialog code after cm_SendSetHE(3) (d2_RunGeliebteDetailDialog:97 onward) was read only as far as the favor transfer call; its exact effect on the target is not modelled.",
     "he_ClearEntityActions (RELOC in all three clients) walks kind 0x6f records and ends those whose owner (+0xac) or lover (+0xb0) is the character being cleared, through he_AbortActionIfFlag2. It is called by gm_CleanupPlayerActions (from gm_KillSpieler, gm_KillSpieler:23) and twice by gm_TransferDynastyEstate (gm_TransferDynastyEstate:51-52)."
   ]
 }

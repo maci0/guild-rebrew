@@ -39,8 +39,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | init | `suppressArg` | 1 Drawing suppressed | Also writes the 16 bit mask 0xbdef to 0x100eb6c (GOLDDETL 0xfb66a0). Returns 1. | `blendMode = blendArg`<br>`initialized = 1` |  | `shp_InitRenderState:30` |
-| 1 | any state | init |  | 0 Drawing enabled | suppressDraw argument 0: drawing is enabled. | `blendMode = blendArg`<br>`initialized = 1` |  | `shp_InitRenderState:30` |
+| 0 | any state | init | `suppressArg` | 1 Drawing suppressed | Also writes the 16 bit mask 0xbdef to 0x100eb6c (GOLDDETL 0xfb66a0). Returns 1. | `blendMode = blendArg`<br>`initialized = 1` |  | `shp_InitRenderState:25` |
+| 1 | any state | init |  | 0 Drawing enabled | suppressDraw argument 0: drawing is enabled. | `blendMode = blendArg`<br>`initialized = 1` |  | `shp_InitRenderState:25` |
 | 2 | 0 Drawing enabled | draw |  | 0 Drawing enabled | The draw call goes on to the type switch. | `blits++` |  | `shp_ShowScaledShapeFromBank:18` |
 | 3 | 1 Drawing suppressed | draw |  | 1 Drawing suppressed | The blit is skipped. Only d2_LastDrawnShapeWidth and Height are written. |  |  | `shp_ShowScaledShapeFromBank:39` |
 

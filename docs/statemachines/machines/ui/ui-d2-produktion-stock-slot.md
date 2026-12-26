@@ -76,5 +76,5 @@ stateDiagram-v2
 
 - d2_UpdateProduktionSlotGrid never frees a slot. A slot whose type left the storage keeps its id and its last x30 and x34 until d2_SyncWareProduktionSlotGrid or the reset clears it.
 - A new type is dropped silently when all 16 slots are claimed (d2_UpdateProduktionSlotGrid:32).
-- The function also fills the four lane kinds g_778d4c[i].kind, a pure lookup in a constant 17 by 4 table indexed by the byte ep+0x1c (d2_UpdateProduktionSlotGrid:13).
+- The function also fills the four lane kinds d2_WareInputLaneKinds[i].kind, a pure lookup in a constant 17 by 4 table indexed by the byte ep+0x1c (d2_UpdateProduktionSlotGrid:13).
 - Only GOLDTL has a row for d2_UpdateProduktionSlotGrid (RELOC). d2_BuildProduktionSlotGrid claims slots in the same way and was not modelled.

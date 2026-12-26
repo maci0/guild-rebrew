@@ -55,11 +55,11 @@ stateDiagram-v2
 | 2 | No drag | frame | `selected && right_held` | Release check | The right button went down. The cursor position is recorded as the drag origin. | `right = 1` |  | `0x004497ea` |
 | 3 | Left drag: rotate | frame | `selected` | Release check | While the left button is still held, the cursor delta, scaled to pi per screen width or height, rotates the node; a frame with the flag set but the button up applies nothing. The three fixed view cameras and nodes without the field +0x218 cannot be rotated. | `right = right_held ? 1 : right` | `d3_StepObjectBasisTransform` `d3_SetObjectRotation` | `d3_HandleDebugObjectInput:51` |
 | 4 | Right drag: move | frame | `selected` | Release check | While the right button is still held, the cursor delta moves the node; a frame with the flag set but the button up applies nothing. Faster mouse movement is amplified up to three times. | `left = left_held ? 1 : left` | `d3_StepObjectBasisTransform` `d3_SetNodePosition` | `d3_HandleDebugObjectInput:81` |
-| 5 | Both drags | frame | `selected` | Release check | Rotation and movement are applied in one transform step. |  | `d3_StepObjectBasisTransform` `d3_SetNodePosition` `d3_SetObjectRotation` | `d3_HandleDebugObjectInput:166` |
+| 5 | Both drags | frame | `selected` | Release check | Rotation and movement are applied in one transform step. |  | `d3_StepObjectBasisTransform` `d3_SetNodePosition` `d3_SetObjectRotation` | `d3_HandleDebugObjectInput:168` |
 | 6 | Release check | automatic | `(!left \|\| left_up) && (!right \|\| right_up)` | No drag | Every active drag ended. The lighting is recomputed once per released button so the moved node is lit correctly. | `left = 0`<br>`right = 0` | `UpdateSceneLighting` `d3_HandleDebugCameraHotkeys` | `0x00449a3b` |
 | 7 | Release check | automatic | `right && (!left \|\| left_up)` | Right drag: move | Only the right drag continues. If the left button was released the lighting is recomputed. | `left = 0` | `UpdateSceneLighting` `d3_HandleDebugCameraHotkeys` | `0x00449a3b` |
 | 8 | Release check | automatic | `left && (!right \|\| right_up)` | Left drag: rotate | Only the left drag continues. If the right button was released the lighting is recomputed. | `right = 0` | `UpdateSceneLighting` `d3_HandleDebugCameraHotkeys` | `0x00449a63` |
-| 9 | Release check | automatic |  | Both drags | Both buttons are still down. |  | `d3_HandleDebugCameraHotkeys` | `d3_HandleDebugObjectInput:187` |
+| 9 | Release check | automatic |  | Both drags | Both buttons are still down. |  | `d3_HandleDebugCameraHotkeys` | `d3_HandleDebugObjectInput:189` |
 
 ## Events
 
@@ -90,7 +90,7 @@ stateDiagram-v2
 
 - Read from GoldTL 0x00449630 in full: the four flag writes, both UpdateSceneLighting(1) calls and the transform math agree with d3_HandleDebugObjectInput: rotation delta = cursor delta / screen size * pi (0x006628fc), move scale = min(3.0, (|delta| + 1) * 30 / screen size) times 256 horizontally and -256 vertically (0x00662d00, 0x00662cfc), and the same axis selection by Shift (0x014cf72a) and Control (0x014cf71d). GOLDTL never calls this function (no reference or stored pointer to 0x00449630 in the image).
 - Only the release event of its button clears a drag flag, not the button no longer being held.
-- Modifier keys choose the axes: for most nodes Shift maps horizontal rotation to the Y axis and Control to the X axis, both with the vertical move on Z. The camera d3_MegaCamera uses its own mapping (d3_HandleDebugObjectInput:113-128).
+- Modifier keys choose the axes: for most nodes Shift maps horizontal rotation to the Y axis and Control to the X axis, both with the vertical move on Z. The camera d3_MegaCamera uses its own mapping (d3_HandleDebugObjectInput:115-130).
 - d3_DebugMouseAxisXEnabled and d3_DebugMouseAxisYEnabled can lock one cursor axis.
 - d3_SelectDebugLightAxis maps mode 1, 2, 3 to the top, front and side view cameras and anything else to d3_MegaCamera.
 - Without a selected node the function returns 0 before any of this and also skips the camera hotkeys.

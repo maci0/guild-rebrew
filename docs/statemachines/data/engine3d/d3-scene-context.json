@@ -163,7 +163,7 @@
         "d3_InitSceneLevel"
       ],
       "doc": "The target has no object list, so d3_InitSceneLevel spawns its MegaCam and default lighting before the globals are loaded from the slot.",
-      "src": "d3_SelectSceneContext:135"
+      "src": "d3_SelectSceneContext:142"
     },
     {
       "from": "parked",
@@ -174,7 +174,7 @@
         "switched = quiet ? switched : 1"
       ],
       "doc": "Globals are loaded from the slot and d3_CurrentContextIndex and d3_ActiveScene are updated.",
-      "src": "d3_SelectSceneContext:138"
+      "src": "d3_SelectSceneContext:152"
     },
     {
       "from": "current",
@@ -185,14 +185,14 @@
         "switched = quiet ? switched : 1"
       ],
       "doc": "Selecting the current index does no work apart from the switched flag.",
-      "src": "d3_SelectSceneContext:270"
+      "src": "d3_SelectSceneContext:291"
     },
     {
       "from": "current",
       "to": "parked",
       "event": "select-other",
       "doc": "The outgoing context saves list heads, floor, sky, universe state flags, ambient and light vectors, lighting preset (0x2a0 bytes), fog palette (0x48 bytes) and the MegaCam position and rotation. Empty lists are stored as 0.",
-      "src": "d3_SelectSceneContext:15"
+      "src": "d3_SelectSceneContext:17"
     },
     {
       "from": "parked",
@@ -247,7 +247,7 @@
         "d3_ClearSceneState"
       ],
       "doc": "Disposing the current index clears the scene in place: all objects, floor and sky are freed, lighting, fog and universe flags reset, the four scene cameras recreated and the slot bytes +0, +0x3d4 and +0x3d5 zeroed. The slot stays current.",
-      "src": "d3_DisposeSceneContext:38"
+      "src": "d3_DisposeSceneContext:52"
     },
     {
       "from": "free",

@@ -87,4 +87,4 @@ stateDiagram-v2
 - d2_DrawCursorAndCounters draws up to 6 held slots in rows of 3 beside the cursor, skipping it all while d2_SuppressOverlay is set.
 - Which callers own which keys (goods ids, worker ids) is not modelled here; see the dialog machines that test CountDisplayCounters, such as ui-d2-equipment-dialog.
 - ResetDisplayCounters: GOLD 0x00476c60, GOLDDE 0x00476c70, GOLDTL 0x004737c0 and GOLDDETL 0x004664c0.
-- d2_InitOverlayState:30 also clears all slots at overlay start.
+- d2_InitOverlayState:44 also clears all slots at overlay start.

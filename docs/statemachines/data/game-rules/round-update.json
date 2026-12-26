@@ -319,7 +319,7 @@
         "gm_PushCityHistorySample"
       ],
       "doc": "A sample of the city figures is stored for the history charts.",
-      "src": "gm_RunRoundUpdate:106"
+      "src": "gm_RunRoundUpdate:99"
     },
     {
       "from": "cutscenes",
@@ -335,7 +335,7 @@
         "gm_UpdateAllTownSeasonPrices"
       ],
       "doc": "The year turns on the farms and in the markets. Fields of every farm (building type 0x1e) grow one stage, category 7 buildings get their field +0x69 cleared, and town prices follow the season.",
-      "src": "gm_RunRoundUpdate:81"
+      "src": "gm_RunRoundUpdate:74"
     },
     {
       "from": "owner-pass",
@@ -345,7 +345,7 @@
         "gm_RefreshEntityChainStats"
       ],
       "doc": "All owners are settled; now the characters themselves are updated.",
-      "src": "gm_RunRoundUpdate:121"
+      "src": "gm_RunRoundUpdate:114"
     },
     {
       "from": "people-pass",
@@ -354,7 +354,7 @@
         "gm_AdvanceRoundCounters"
       ],
       "doc": "The yearly statistics are closed after ageing is done.",
-      "src": "gm_RunRoundUpdate:127"
+      "src": "gm_RunRoundUpdate:120"
     },
     {
       "from": "counters",
@@ -369,7 +369,7 @@
         "gm_UpdateEconomyStats"
       ],
       "doc": "With the counters advanced, money, offices and titles are settled.",
-      "src": "gm_RunRoundUpdate:128"
+      "src": "gm_RunRoundUpdate:121"
     },
     {
       "from": "host-check",
@@ -380,7 +380,7 @@
         "gm_UpdateOwnerBuildings"
       ],
       "doc": "The host starts the yearly passes. Settled Straftaten (crimes) are pruned first.",
-      "src": "gm_RunRoundUpdate:108"
+      "src": "gm_RunRoundUpdate:101"
     },
     {
       "from": "host-check",
@@ -389,13 +389,13 @@
         "gm_AdvanceRoundCounters"
       ],
       "doc": "A client only advances its round counters (mode 2) and waits for the data of the host.",
-      "src": "gm_RunRoundUpdate:165"
+      "src": "gm_RunRoundUpdate:158"
     },
     {
       "from": "client-counters",
       "to": "wrapup",
       "doc": "The client has nothing more to compute.",
-      "src": "gm_RunRoundUpdate:165"
+      "src": "gm_RunRoundUpdate:158"
     },
     {
       "from": "host-passes",
@@ -404,7 +404,7 @@
         "gm_GetDisasterState"
       ],
       "doc": "After the economy pass the disaster scheduler gets its turn.",
-      "src": "gm_RunRoundUpdate:146"
+      "src": "gm_RunRoundUpdate:139"
     },
     {
       "from": "disaster",
@@ -415,13 +415,13 @@
         "gm_ReplenishOfficeCandidates"
       ],
       "doc": "Immigrants are spawned and the full character table is sent to the clients (copy mode 3 per slot, mode 4 as end marker).",
-      "src": "gm_RunRoundUpdate:153"
+      "src": "gm_RunRoundUpdate:146"
     },
     {
       "from": "sync",
       "to": "wrapup",
       "doc": "The host has finished the yearly changes for buildings, people and offices, and everybody has the new state. The round is wrapped up.",
-      "src": "gm_RunRoundUpdate:162"
+      "src": "gm_RunRoundUpdate:155"
     },
     {
       "from": "wrapup",
@@ -432,7 +432,7 @@
         "d3snd_QueueSound"
       ],
       "doc": "The single player game is over: the final scroll opens with the fanfare FanfarePositivHeldenhaftLang.",
-      "src": "gm_RunRoundUpdate:179"
+      "src": "gm_RunRoundUpdate:172"
     },
     {
       "from": "wrapup",
@@ -442,7 +442,7 @@
         "gm_ApplyHourlyEntityUpdates"
       ],
       "doc": "When the round forms may be shown, any history scroll due this year is shown (argument 1 on the host, 0 on a client); the host applies the hourly character updates, and the next round starts.",
-      "src": "gm_RunRoundUpdate:197"
+      "src": "gm_RunRoundUpdate:190"
     },
     {
       "from": "final-scroll",
@@ -457,7 +457,7 @@
         "gm_ApplyHourlyEntityUpdates"
       ],
       "doc": "The outro movie plays and the game loop is told to exit. No history scroll follows, but the host still applies the hourly character updates before returning.",
-      "src": "gm_RunRoundUpdate:194"
+      "src": "gm_RunRoundUpdate:187"
     }
   ],
   "notes": [

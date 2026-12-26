@@ -2079,13 +2079,13 @@ built_va = "0x623eda"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x0061a638"]
-file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
+file = "src/Develop/Units/d2.v1/d2_initial_state.c"
 name = "cut_NextCutsceneId"
 kind = "GLOBAL"
 type = "int"
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:38:14+00:00"
+updated_by = "data"
+updated_at = "2026-12-26T08:53:54+00:00"
 size = 4
 moved_from = "src/Develop/DieGildeAddOn/game/cut_AllocCutscene.c"
 
@@ -2118,17 +2118,16 @@ built_va = "0x5e9420"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x0062c420"]
-file = "src/Develop/DieGildeAddOn/game/offer_tables.c"
+file = "src/Develop/DieGildeAddOn/windows/inventory.c"
 name = "gm_SpecialObjectOffers"
 kind = "DATA"
 type = "Offer[66]"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "data"
+updated_at = "2026-12-26T09:10:26+00:00"
 size = 1848
 storage_kind = "object"
 note = "65 item records and a zero-ID terminator. Offset 0x14 holds the native effect callback."
-status = "DISPLACED"
 
 ["GOLD.0x0062c420".verification]
 status = "DISPLACED"
@@ -6646,13 +6645,13 @@ built_va = "0x6fb650"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x00699368"]
-file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
+file = "src/Develop/Units/d2.v1/d2_initial_state.c"
 name = "cut_NextCutsceneId"
 kind = "GLOBAL"
 type = "int"
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:38:14+00:00"
+updated_by = "data"
+updated_at = "2026-12-26T08:53:52+00:00"
 size = 4
 moved_from = "src/Develop/DieGildeAddOn/game/cut_AllocCutscene.c"
 
@@ -12055,15 +12054,14 @@ placement_method = "link-symbol"
 measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x10025718"]
-file = "src/Develop/DieGildeAddOn/command/command.c"
+file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
 name = "cm_GameSpeedTickMs"
 kind = "GLOBAL"
 type = "const int[5]"
 size = 20
 section = ".rdata"
-updated_by = "verify"
-updated_at = "2026-12-15T10:21:16+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-26T08:54:00+00:00"
 
 ["SERVER.0x10025718".verification]
 status = "EXACT"
@@ -12180,15 +12178,14 @@ placement_method = "link-symbol"
 measured_at = "2026-12-15T10:45:02+00:00"
 
 ["SERVER.0x1002577c"]
-file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
+file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
 name = "g_field_worker_count_wt0"
 kind = "GLOBAL"
 type = "const int[4]"
 size = 16
 section = ".rdata"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-06T01:18:03+00:00"
+updated_by = "data"
+updated_at = "2026-12-26T08:54:00+00:00"
 
 ["SERVER.0x1002577c".verification]
 status = "EXACT"
@@ -12200,15 +12197,14 @@ placement_method = "link-symbol"
 measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x1002578c"]
-file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
+file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
 name = "g_field_worker_count_wt1"
 kind = "GLOBAL"
 type = "const int[4]"
 size = 16
 section = ".rdata"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-06T01:18:03+00:00"
+updated_by = "data"
+updated_at = "2026-12-26T08:54:00+00:00"
 
 ["SERVER.0x1002578c".verification]
 status = "EXACT"
@@ -12220,15 +12216,14 @@ placement_method = "link-symbol"
 measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x1002579c"]
-file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
+file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
 name = "g_field_worker_count_wt2"
 kind = "GLOBAL"
 type = "const int[4]"
 size = 16
 section = ".rdata"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-06T01:18:03+00:00"
+updated_by = "data"
+updated_at = "2026-12-26T08:54:00+00:00"
 
 ["SERVER.0x1002579c".verification]
 status = "EXACT"
@@ -12240,15 +12235,14 @@ placement_method = "link-symbol"
 measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x100257ac"]
-file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
+file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
 name = "g_field_worker_count_wt3"
 kind = "GLOBAL"
 type = "const int[4]"
 size = 16
 section = ".rdata"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-06T01:18:03+00:00"
+updated_by = "data"
+updated_at = "2026-12-26T08:54:00+00:00"
 
 ["SERVER.0x100257ac".verification]
 status = "EXACT"
@@ -27819,10 +27813,10 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "int"
 name = "d2_InventoryPanelWindowId"
 section = ".data"
-file = "src/Develop/Units/d2.v1/d2_quick_slots_gelage.c"
+file = "src/Develop/DieGildeAddOn/windows/inventory.c"
 note = "Type conflict canonicalized: majority .c declaration 'int' (2 of 3 .c files)."
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-26T09:10:24+00:00"
 size = 4
 kind = "DATA"
 
@@ -28908,11 +28902,11 @@ type = "int"
 section = ".data"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-24T20:02:04+00:00"
+updated_at = "2026-12-26T09:10:26+00:00"
 note = "Gold d2_CreateInfoPanelChild at 0x5ba310 tests -1 then stores the ID returned by d2_CreateChildWindow. The original reconstructed provider uses g_62c418."
 link_symbol = "_d2_InventoryPanelWindowId"
 storage_kind = "object"
-file = "src/Develop/Units/d2.v1/d2_quick_slots_gelage.c"
+file = "src/Develop/DieGildeAddOn/windows/inventory.c"
 
 ["GOLD.0x0062c418".verification]
 status = "DISPLACED"
@@ -31146,10 +31140,10 @@ size = 1848
 kind = "DATA"
 storage_kind = "object"
 section = ".data"
-file = "src/Develop/DieGildeAddOn/game/offer_tables.c"
+file = "src/Develop/DieGildeAddOn/windows/inventory.c"
 note = "65 item records and a zero-ID terminator. Offset 0x14 holds the native effect callback."
 updated_by = "data"
-updated_at = "2026-11-30T06:30:54+00:00"
+updated_at = "2026-12-26T09:10:24+00:00"
 
 ["GOLDTL.0x006ac240"]
 name = "gm_SpecialObjectOfferCount"
@@ -31158,10 +31152,10 @@ size = 4
 kind = "DATA"
 storage_kind = "object"
 section = ".data"
-file = "src/Develop/DieGildeAddOn/game/offer_tables.c"
+file = "src/Develop/DieGildeAddOn/windows/inventory.c"
 note = "Native row count includes the zero-ID terminator."
 updated_by = "data"
-updated_at = "2026-11-30T06:30:54+00:00"
+updated_at = "2026-12-26T09:10:24+00:00"
 
 ["GOLD.0x0062cb58"]
 name = "gm_SpecialObjectOfferCount"
@@ -31170,11 +31164,10 @@ size = 4
 kind = "DATA"
 storage_kind = "object"
 section = ".data"
-file = "src/Develop/DieGildeAddOn/game/offer_tables.c"
+file = "src/Develop/DieGildeAddOn/windows/inventory.c"
 note = "Native row count includes the zero-ID terminator."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-26T09:10:26+00:00"
 
 ["GOLD.0x0062cb58".verification]
 status = "DISPLACED"
@@ -31191,10 +31184,10 @@ size = 1848
 kind = "DATA"
 storage_kind = "object"
 section = ".data"
-file = "src/Develop/DieGildeAddOn/game/offer_tables.c"
+file = "src/Develop/DieGildeAddOn/windows/inventory.c"
 note = "65 item records and a zero-ID terminator. Offset 0x14 holds the native effect callback."
 updated_by = "data"
-updated_at = "2026-11-30T06:30:54+00:00"
+updated_at = "2026-12-26T09:10:29+00:00"
 
 ["GOLDDETL.0x00655e10"]
 name = "gm_SpecialObjectOfferCount"
@@ -31203,10 +31196,10 @@ size = 4
 kind = "DATA"
 storage_kind = "object"
 section = ".data"
-file = "src/Develop/DieGildeAddOn/game/offer_tables.c"
+file = "src/Develop/DieGildeAddOn/windows/inventory.c"
 note = "Native row count includes the zero-ID terminator."
 updated_by = "data"
-updated_at = "2026-11-30T06:30:54+00:00"
+updated_at = "2026-12-26T09:10:29+00:00"
 
 ["GOLD.0x006333fc"]
 kind = "GLOBAL"
@@ -36161,7 +36154,8 @@ type = "int"
 section = ".data"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_at = "2026-12-26T08:53:56+00:00"
+file = "src/Develop/Units/d2.v1/d2_initial_state.c"
 
 ["GOLDDETL.0x009586a0"]
 kind = "GLOBAL"
@@ -37076,7 +37070,8 @@ type = "int"
 section = ".data"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_at = "2026-12-26T09:10:29+00:00"
+file = "src/Develop/DieGildeAddOn/windows/inventory.c"
 
 ["GOLDDETL.0x00618ee8"]
 kind = "GLOBAL"
@@ -37716,8 +37711,8 @@ name = "cut_CombatDamageScale"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-26T08:53:52+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLDTL.0x006a2570"]
 type = "float"
@@ -40147,8 +40142,8 @@ name = "d2_CombatCommandFormId"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/Units/d2.v1/d2_initial_state.c"
+updated_at = "2026-12-26T08:53:52+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLDTL.0x006b6f50"]
 type = "unsigned int"
@@ -41217,10 +41212,10 @@ name = "gv_GravePlotProgressDecayByType"
 size = 16
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
+updated_at = "2026-12-26T08:53:52+00:00"
 storage_kind = "object"
 note = "Four factors indexed by plot type in the native progress decay calculation. All 16 bytes match across editions."
-file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 
 ["GOLDTL.0x00665e98"]
 type = "float"
@@ -46589,8 +46584,8 @@ name = "cut_CombatActive"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-26T08:53:52+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLDTL.0x006b5cb8"]
 type = "void *"
@@ -47135,8 +47130,8 @@ name = "cut_CombatDamageScale"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:03+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-26T08:53:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLD.0x0060cb38".verification]
 status = "DRIFT"
@@ -49983,8 +49978,8 @@ name = "d2_CombatCommandFormId"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:03+00:00"
-file = "src/Develop/Units/d2.v1/d2_initial_state.c"
+updated_at = "2026-12-26T08:53:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLD.0x0060cb40".verification]
 status = "DRIFT"
@@ -51146,10 +51141,10 @@ name = "gv_GravePlotProgressDecayByType"
 size = 16
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:03+00:00"
+updated_at = "2026-12-26T08:53:54+00:00"
 storage_kind = "object"
 note = "Four factors indexed by plot type in the native progress decay calculation. All 16 bytes match across editions."
-file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 
 ["GOLD.0x005ee044".verification]
 status = "DRIFT"
@@ -57868,8 +57863,8 @@ name = "cut_CombatActive"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:03+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-26T08:53:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLD.0x0060cb3c".verification]
 status = "DISPLACED"
@@ -58590,8 +58585,8 @@ name = "cut_CombatDamageScale"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-26T08:53:56+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLDDETL.0x0064caa8"]
 type = "float"
@@ -60714,8 +60709,8 @@ name = "d2_CombatCommandFormId"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/Units/d2.v1/d2_initial_state.c"
+updated_at = "2026-12-26T08:53:56+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLDDETL.0x00660270"]
 type = "unsigned int"
@@ -61780,10 +61775,10 @@ name = "gv_GravePlotProgressDecayByType"
 size = 16
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
+updated_at = "2026-12-26T08:53:56+00:00"
 storage_kind = "object"
 note = "Four factors indexed by plot type in the native progress decay calculation. All 16 bytes match across editions."
-file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 
 ["GOLDDETL.0x00618d70"]
 type = "float"
@@ -66616,8 +66611,8 @@ name = "cut_CombatActive"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-26T08:53:56+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLDDETL.0x0065efd8"]
 type = "void *"
@@ -68534,9 +68529,9 @@ name = "gv_GraveOwnerShare"
 size = 16
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:03+00:00"
+updated_at = "2026-12-26T08:53:54+00:00"
 note = "Fraction of grave price returned to its owner, indexed by tier. Native full-price return is separate."
-file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 
 ["GOLD.0x005ee034".verification]
 status = "DISPLACED"
@@ -68552,8 +68547,8 @@ name = "gm_PowerOfTwoMasks"
 size = 16
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:03+00:00"
-file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+updated_at = "2026-12-26T08:53:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 
 ["GOLD.0x005ee054".verification]
 status = "DISPLACED"
@@ -71965,8 +71960,8 @@ name = "d2_CombatTurnTimerGaugeId"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:03+00:00"
-file = "src/Develop/Units/d2.v1/d2_initial_state.c"
+updated_at = "2026-12-26T08:53:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLD.0x0060cb44".verification]
 status = "DISPLACED"
@@ -71982,8 +71977,8 @@ name = "d2_CombatSpecialActionBtnId"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:03+00:00"
-file = "src/Develop/Units/d2.v1/d2_initial_state.c"
+updated_at = "2026-12-26T08:53:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLD.0x0060cb48".verification]
 status = "DISPLACED"
@@ -72287,9 +72282,9 @@ type = "int"
 name = "cut_ShufflePoolLimit"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DRIFT"
+updated_by = "data"
+updated_at = "2026-12-26T08:53:54+00:00"
+file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
 
 ["GOLD.0x0060d350".verification]
 status = "DRIFT"
@@ -89341,9 +89336,9 @@ name = "gv_GraveOwnerShare"
 size = 16
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
+updated_at = "2026-12-26T08:53:52+00:00"
 note = "Fraction of grave price returned to its owner, indexed by tier. Native full-price return is separate."
-file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 
 ["GOLDTL.0x006652f8"]
 type = "const int[4]"
@@ -89351,8 +89346,8 @@ name = "gm_PowerOfTwoMasks"
 size = 16
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+updated_at = "2026-12-26T08:53:52+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 
 ["GOLDTL.0x00665328"]
 type = "const int[4]"
@@ -89360,8 +89355,8 @@ name = "g_field_worker_count_wt0"
 size = 16
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+updated_at = "2026-12-26T08:53:52+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 
 ["GOLDTL.0x00665368"]
 type = "const float"
@@ -89385,8 +89380,8 @@ name = "gm_TitleWealthThresholds"
 size = 40
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+updated_at = "2026-12-26T08:53:52+00:00"
+file = "src/Develop/DieGildeAddOn/game/gesetz.c"
 
 ["GOLDTL.0x006653f0"]
 type = "double"
@@ -91728,8 +91723,8 @@ name = "d2_CombatTurnTimerGaugeId"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/Units/d2.v1/d2_initial_state.c"
+updated_at = "2026-12-26T08:53:52+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLDTL.0x0068b7a8"]
 type = "int"
@@ -91737,8 +91732,8 @@ name = "d2_CombatSpecialActionBtnId"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/Units/d2.v1/d2_initial_state.c"
+updated_at = "2026-12-26T08:53:52+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLDTL.0x0068b7ac"]
 type = "char[6]"
@@ -91901,7 +91896,8 @@ name = "cut_ShufflePoolLimit"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-26T08:53:52+00:00"
+file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
 
 ["GOLDTL.0x0068bfcc"]
 type = "int"
@@ -102532,9 +102528,9 @@ name = "gv_GraveOwnerShare"
 size = 16
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
+updated_at = "2026-12-26T08:53:56+00:00"
 note = "Fraction of grave price returned to its owner, indexed by tier. Native full-price return is separate."
-file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 
 ["GOLDDETL.0x006181e0"]
 type = "const int[4]"
@@ -102542,8 +102538,8 @@ name = "gm_PowerOfTwoMasks"
 size = 16
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+updated_at = "2026-12-26T08:53:56+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 
 ["GOLDDETL.0x00618210"]
 type = "const int[4]"
@@ -102551,8 +102547,8 @@ name = "g_field_worker_count_wt0"
 size = 16
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+updated_at = "2026-12-26T08:53:56+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 
 ["GOLDDETL.0x00618250"]
 type = "const float"
@@ -102576,8 +102572,8 @@ name = "gm_TitleWealthThresholds"
 size = 40
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+updated_at = "2026-12-26T08:53:56+00:00"
+file = "src/Develop/DieGildeAddOn/game/gesetz.c"
 
 ["GOLDDETL.0x006182d8"]
 type = "double"
@@ -104869,8 +104865,8 @@ name = "d2_CombatTurnTimerGaugeId"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/Units/d2.v1/d2_initial_state.c"
+updated_at = "2026-12-26T08:53:56+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLDDETL.0x00635df8"]
 type = "int"
@@ -104878,8 +104874,8 @@ name = "d2_CombatSpecialActionBtnId"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/Units/d2.v1/d2_initial_state.c"
+updated_at = "2026-12-26T08:53:56+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLDDETL.0x00635dfc"]
 type = "char[6]"
@@ -105042,7 +105038,8 @@ name = "cut_ShufflePoolLimit"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-26T08:53:56+00:00"
+file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
 
 ["GOLDDETL.0x00636604"]
 type = "int"
@@ -140380,8 +140377,8 @@ section = ".rdata"
 storage_kind = "object"
 note = "Five cannon shot rows with two launch speed inputs and sphere radius. The 60 native bytes match all five editions."
 updated_by = "data"
-updated_at = "2026-12-24T21:54:03+00:00"
-file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+updated_at = "2026-12-26T08:53:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/cannon.c"
 
 ["GOLD.0x005edfe0".verification]
 status = "DRIFT"
@@ -140398,8 +140395,8 @@ section = ".rdata"
 storage_kind = "object"
 note = "Five cannon shot rows with two launch speed inputs and sphere radius. The 60 native bytes match all five editions."
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+updated_at = "2026-12-26T08:53:52+00:00"
+file = "src/Develop/DieGildeAddOn/game/cannon.c"
 
 ["GOLDDETL.0x00618170"]
 name = "gm_CannonShotParameters"
@@ -140410,8 +140407,8 @@ section = ".rdata"
 storage_kind = "object"
 note = "Five cannon shot rows with two launch speed inputs and sphere radius. The 60 native bytes match all five editions."
 updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+updated_at = "2026-12-26T08:53:56+00:00"
+file = "src/Develop/DieGildeAddOn/game/cannon.c"
 
 ["GOLD.0x005ee0f8"]
 name = "gm_TitleWealthThresholds"
@@ -140422,8 +140419,8 @@ section = ".rdata"
 storage_kind = "object"
 note = "Wealth thresholds by title rank. Servers emit ten entries; the client table also includes a trailing zero."
 updated_by = "data"
-updated_at = "2026-12-24T21:54:03+00:00"
-file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+updated_at = "2026-12-26T08:53:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/gesetz.c"
 
 ["GOLD.0x005ee0f8".verification]
 status = "DISPLACED"
@@ -145426,8 +145423,8 @@ section = ".rdata"
 kind = "DATA"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:16+00:00"
-file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+updated_at = "2026-12-26T08:53:58+00:00"
+file = "src/Develop/DieGildeAddOn/game/cannon.c"
 
 ["GOLDDE.0x005ee01c"]
 name = "flt_inv_60"
@@ -145476,8 +145473,8 @@ type = "const float[4]"
 size = 16
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:16+00:00"
-file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+updated_at = "2026-12-26T08:53:58+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 
 ["GOLDDE.0x005ee044"]
 name = "gv_GravePlotProgressDecayByType"
@@ -145486,8 +145483,8 @@ size = 16
 section = ".rdata"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:16+00:00"
-file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+updated_at = "2026-12-26T08:53:58+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 
 ["GOLDDE.0x005ee054"]
 name = "gm_PowerOfTwoMasks"
@@ -145495,8 +145492,8 @@ type = "const int[4]"
 size = 16
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:16+00:00"
-file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+updated_at = "2026-12-26T08:53:58+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 
 ["GOLDDE.0x005ee0c4"]
 name = "flt_42_0"
@@ -145522,8 +145519,8 @@ section = ".rdata"
 kind = "DATA"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:16+00:00"
-file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+updated_at = "2026-12-26T08:53:58+00:00"
+file = "src/Develop/DieGildeAddOn/game/gesetz.c"
 
 ["GOLDDE.0x005ee148"]
 name = "dbl_0_6"
@@ -150210,8 +150207,8 @@ type = "float"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:16+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-26T08:53:58+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLDDE.0x0060cb5c"]
 name = "cut_CombatActive"
@@ -150219,8 +150216,8 @@ type = "int"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:16+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-26T08:53:58+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLDDE.0x0060cb60"]
 name = "d2_CombatCommandFormId"
@@ -150228,8 +150225,8 @@ type = "int"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:16+00:00"
-file = "src/Develop/Units/d2.v1/d2_initial_state.c"
+updated_at = "2026-12-26T08:53:58+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLDDE.0x0060cb64"]
 name = "d2_CombatTurnTimerGaugeId"
@@ -150237,8 +150234,8 @@ type = "int"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:16+00:00"
-file = "src/Develop/Units/d2.v1/d2_initial_state.c"
+updated_at = "2026-12-26T08:53:58+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLDDE.0x0060cb68"]
 name = "d2_CombatSpecialActionBtnId"
@@ -150246,8 +150243,8 @@ type = "int"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:16+00:00"
-file = "src/Develop/Units/d2.v1/d2_initial_state.c"
+updated_at = "2026-12-26T08:53:58+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_entity_lookup.c"
 
 ["GOLDDE.0x0060cb6c"]
 name = "str_ob_s"
@@ -150502,7 +150499,8 @@ type = "int"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-26T08:53:58+00:00"
+file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
 
 ["GOLDDE.0x0060d374"]
 name = "d2_ProgressBarTotalDuration"
@@ -151281,7 +151279,8 @@ size = 4
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-26T08:53:58+00:00"
+file = "src/Develop/Units/d2.v1/d2_initial_state.c"
 
 ["GOLDDE.0x0061a67c"]
 name = "gm_ObjectQueryIdFilter"
@@ -155523,9 +155522,9 @@ section = ".data"
 kind = "GLOBAL"
 link_symbol = "_d2_InventoryPanelWindowId"
 updated_by = "data"
-updated_at = "2026-12-24T20:02:07+00:00"
+updated_at = "2026-12-26T09:10:32+00:00"
 storage_kind = "object"
-file = "src/Develop/Units/d2.v1/d2_quick_slots_gelage.c"
+file = "src/Develop/DieGildeAddOn/windows/inventory.c"
 
 ["GOLDDE.0x0062c420"]
 name = "gm_SpecialObjectOffers"
@@ -155535,8 +155534,8 @@ section = ".data"
 kind = "DATA"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-24T19:58:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/offer_tables.c"
+updated_at = "2026-12-26T09:10:32+00:00"
+file = "src/Develop/DieGildeAddOn/windows/inventory.c"
 
 ["GOLDDE.0x0062cb58"]
 name = "gm_SpecialObjectOfferCount"
@@ -155546,8 +155545,8 @@ section = ".data"
 kind = "DATA"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-24T19:58:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/offer_tables.c"
+updated_at = "2026-12-26T09:10:32+00:00"
+file = "src/Develop/DieGildeAddOn/windows/inventory.c"
 
 ["GOLDDE.0x0062cce8"]
 name = "str_fmt_s_bmp_maps_s_bmp"
@@ -167079,9 +167078,9 @@ name = "cm_GameSpeedTickMs"
 type = "const int[5]"
 size = 20
 section = ".rdata"
-file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:03+00:00"
+updated_at = "2026-12-26T08:53:54+00:00"
 
 ["GOLD.0x005edfe4"]
 name = "g_66528c"
@@ -167100,18 +167099,18 @@ name = "gv_FieldWorkerCapacity"
 type = "const int[4]"
 size = 16
 section = ".rdata"
-file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:03+00:00"
+updated_at = "2026-12-26T08:53:54+00:00"
 
 ["GOLD.0x005ee074"]
 name = "gv_FieldEntryCapacity"
 type = "const int[4]"
 size = 16
 section = ".rdata"
-file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:03+00:00"
+updated_at = "2026-12-26T08:53:54+00:00"
 
 ["GOLD.0x005ee114"]
 name = "g_6653bc"
@@ -173624,9 +173623,9 @@ name = "cm_GameSpeedTickMs"
 type = "const int[5]"
 size = 20
 section = ".rdata"
-file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
+updated_at = "2026-12-26T08:53:52+00:00"
 
 ["GOLDTL.0x0066528c"]
 name = "g_66528c"
@@ -173645,18 +173644,18 @@ name = "gv_FieldWorkerCapacity"
 type = "const int[4]"
 size = 16
 section = ".rdata"
-file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
+updated_at = "2026-12-26T08:53:52+00:00"
 
 ["GOLDTL.0x00665318"]
 name = "gv_FieldEntryCapacity"
 type = "const int[4]"
 size = 16
 section = ".rdata"
-file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
+updated_at = "2026-12-26T08:53:52+00:00"
 
 ["GOLDTL.0x006653bc"]
 name = "g_6653bc"
@@ -178802,9 +178801,9 @@ name = "cm_GameSpeedTickMs"
 type = "const int[5]"
 size = 20
 section = ".rdata"
-file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:16+00:00"
+updated_at = "2026-12-26T08:53:58+00:00"
 
 ["GOLDDE.0x005edfe4"]
 name = "g_66528c"
@@ -178823,18 +178822,18 @@ name = "gv_FieldWorkerCapacity"
 type = "const int[4]"
 size = 16
 section = ".rdata"
-file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:16+00:00"
+updated_at = "2026-12-26T08:53:58+00:00"
 
 ["GOLDDE.0x005ee074"]
 name = "gv_FieldEntryCapacity"
 type = "const int[4]"
 size = 16
 section = ".rdata"
-file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:16+00:00"
+updated_at = "2026-12-26T08:53:58+00:00"
 
 ["GOLDDE.0x005ee114"]
 name = "g_6653bc"
@@ -185307,27 +185306,27 @@ name = "cm_GameSpeedTickMs"
 type = "const int[5]"
 size = 20
 section = ".rdata"
-file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
+updated_at = "2026-12-26T08:53:56+00:00"
 
 ["GOLDDETL.0x006181f0"]
 name = "gv_FieldWorkerCapacity"
 type = "const int[4]"
 size = 16
 section = ".rdata"
-file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
+updated_at = "2026-12-26T08:53:56+00:00"
 
 ["GOLDDETL.0x00618200"]
 name = "gv_FieldEntryCapacity"
 type = "const int[4]"
 size = 16
 section = ".rdata"
-file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
+updated_at = "2026-12-26T08:53:56+00:00"
 
 ["GOLDDETL.0x006182a4"]
 name = "g_6653bc"
@@ -190711,8 +190710,8 @@ name = "gm_InitialTraitRanges"
 size = 1904
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+updated_at = "2026-12-26T09:00:23+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 
 ["GOLDTL.0x00665f28"]
 type = "const float[3]"
@@ -191073,8 +191072,8 @@ name = "g_field_worker_count_wt0"
 size = 16
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:03+00:00"
-file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+updated_at = "2026-12-26T08:53:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 
 ["GOLD.0x005ee160"]
 type = "const float[17][28]"
@@ -191082,8 +191081,8 @@ name = "gm_InitialTraitRanges"
 size = 1904
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:03+00:00"
-file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+updated_at = "2026-12-26T09:00:25+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 
 ["GOLD.0x005eeeb0"]
 type = "const GUID"
@@ -191768,8 +191767,8 @@ name = "gm_InitialTraitRanges"
 size = 1904
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+updated_at = "2026-12-26T09:00:28+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 
 ["GOLDDETL.0x0062a2f0"]
 type = "int"
@@ -192037,8 +192036,8 @@ name = "g_field_worker_count_wt0"
 size = 16
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:16+00:00"
-file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+updated_at = "2026-12-26T08:53:58+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 
 ["GOLDDE.0x005ee160"]
 type = "const float[17][28]"
@@ -192046,8 +192045,8 @@ name = "gm_InitialTraitRanges"
 size = 1904
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:16+00:00"
-file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+updated_at = "2026-12-26T09:00:30+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 
 ["GOLDDE.0x005eeeb0"]
 type = "const GUID"
@@ -193368,27 +193367,27 @@ type = "const int[4]"
 name = "g_field_worker_count_wt1"
 size = 16
 section = ".rdata"
-file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
+updated_at = "2026-12-26T08:53:52+00:00"
 
 ["GOLDTL.0x00665348"]
 type = "const int[4]"
 name = "g_field_worker_count_wt2"
 size = 16
 section = ".rdata"
-file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
+updated_at = "2026-12-26T08:53:52+00:00"
 
 ["GOLDTL.0x00665358"]
 type = "const int[4]"
 name = "g_field_worker_count_wt3"
 size = 16
 section = ".rdata"
-file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
+updated_at = "2026-12-26T08:53:52+00:00"
 
 ["GOLD.0x00602b88"]
 name = "d3snd_WindSeasons"
@@ -193474,27 +193473,27 @@ type = "const int[4]"
 name = "g_field_worker_count_wt1"
 size = 16
 section = ".rdata"
-file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:03+00:00"
+updated_at = "2026-12-26T08:53:54+00:00"
 
 ["GOLD.0x005ee0a4"]
 type = "const int[4]"
 name = "g_field_worker_count_wt2"
 size = 16
 section = ".rdata"
-file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:03+00:00"
+updated_at = "2026-12-26T08:53:54+00:00"
 
 ["GOLD.0x005ee0b4"]
 type = "const int[4]"
 name = "g_field_worker_count_wt3"
 size = 16
 section = ".rdata"
-file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:03+00:00"
+updated_at = "2026-12-26T08:53:54+00:00"
 
 ["GOLDDETL.0x00615dac"]
 name = "d3_TextureFramePeriods"
@@ -193593,27 +193592,27 @@ type = "const int[4]"
 name = "g_field_worker_count_wt1"
 size = 16
 section = ".rdata"
-file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
+updated_at = "2026-12-26T08:53:56+00:00"
 
 ["GOLDDETL.0x00618230"]
 type = "const int[4]"
 name = "g_field_worker_count_wt2"
 size = 16
 section = ".rdata"
-file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
+updated_at = "2026-12-26T08:53:56+00:00"
 
 ["GOLDDETL.0x00618240"]
 type = "const int[4]"
 name = "g_field_worker_count_wt3"
 size = 16
 section = ".rdata"
-file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
+updated_at = "2026-12-26T08:53:56+00:00"
 
 ["GOLDDE.0x00602ba8"]
 name = "d3snd_WindSeasons"
@@ -193690,27 +193689,27 @@ type = "const int[4]"
 name = "g_field_worker_count_wt1"
 size = 16
 section = ".rdata"
-file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:16+00:00"
+updated_at = "2026-12-26T08:53:58+00:00"
 
 ["GOLDDE.0x005ee0a4"]
 type = "const int[4]"
 name = "g_field_worker_count_wt2"
 size = 16
 section = ".rdata"
-file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:16+00:00"
+updated_at = "2026-12-26T08:53:58+00:00"
 
 ["GOLDDE.0x005ee0b4"]
 type = "const int[4]"
 name = "g_field_worker_count_wt3"
 size = 16
 section = ".rdata"
-file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:16+00:00"
+updated_at = "2026-12-26T08:53:58+00:00"
 
 ["GOLD.0x00633f04"]
 storage_kind = "object"

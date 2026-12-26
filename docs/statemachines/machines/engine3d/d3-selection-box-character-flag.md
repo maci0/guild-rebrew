@@ -37,7 +37,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | update | `box_active && alive && controllable && in_scene && inside` | In box | The player's rectangle covers this character, so it is marked. |  | `gm_GetEntityControlMask` `d3_UpdateObjectCameraTransform` `D3DXVec3Project` | `d3_UpdateSelectionBoxCharacters:71` |
+| 0 | any state | update | `box_active && alive && controllable && in_scene && inside` | In box | The player's rectangle covers this character, so it is marked. |  | `gm_GetEntityControlMask` `d3_UpdateObjectCameraTransform` `D3DXVec3Project` | `d3_UpdateSelectionBoxCharacters:78` |
 | 1 | any state | update | `box_active && alive` | Not in box | Every pass first clears the mark. It stays cleared for characters of other players, in other scenes or outside the rectangle. |  | `gm_GetEntityControlMask` | `d3_UpdateSelectionBoxCharacters:32` |
 
 ## Events
@@ -60,7 +60,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateSelectionBoxCharacters` | C source | RELOC | GOLDTL `0x005348a0` | [`d3_UpdateSelectionBoxCharacters.c`](../../../../src/Develop/Units/d3/d3_UpdateSelectionBoxCharacters.c) |
+| `d3_UpdateSelectionBoxCharacters` | C source | RELOC | GOLDTL `0x005348a0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Notes
 

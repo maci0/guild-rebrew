@@ -148,20 +148,20 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `d3_BeginScenePass` | C source | RELOC | GOLDTL `0x00437160` | [`d3_d3d.c`](../../../../src/Develop/Units/d3/d3_d3d.c) |
-| `d3_BeginSelectionBox` | C source | RELOC | GOLDTL `0x00534520` | [`d3_BeginSelectionBox.c`](../../../../src/Develop/Units/d3/d3_BeginSelectionBox.c) |
+| `d3_BeginSelectionBox` | C source | RELOC | GOLDTL `0x00534520` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 | `dd_LockDrawingBuffer` | C source | RELOC | GOLD `0x0041dec0` | [`Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/Dd_vesa.c) |
 | `d3_ClearSoftwareViewport` | native disassembly | RELOC | GOLD `0x0041e100` | [`Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/Dd_vesa.c) |
 | `d3d_BeginScene` | C source | RELOC | GOLD `0x004385a0` | [`d3_d3d.c`](../../../../src/Develop/Units/d3/d3_d3d.c) |
 | `d3_PrepareObjectMaterialClipPlane` | C source | RELOC | GOLD `0x004554a0` | [`d3_PrepareObjectMaterialClipPlane.c`](../../../../src/Develop/Units/d3/d3_PrepareObjectMaterialClipPlane.c) |
-| `d3_SetFog` | C source | RELOC | GOLDTL `0x00438920` | [`d3_fog.c`](../../../../src/Develop/Units/d3/d3_fog.c) |
-| `d3_RenderScene` | native disassembly | RELOC | GOLDTL `0x0043ad20` | [`d3_RenderScene.c`](../../../../src/Develop/Units/d3/d3_RenderScene.c) |
+| `d3_SetFog` | C source | RELOC | GOLDTL `0x00438920` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
+| `d3_RenderScene` | native disassembly | RELOC | GOLDTL `0x0043ad20` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
 | `UpdateSceneLighting` | C source | RELOC | GOLD `0x00453890` | [`d3_light.c`](../../../../src/Develop/Units/d3/d3_light.c) |
 | `d3_HasAnySceneObjectSlot` | C source | RELOC | GOLDTL `0x004463b0` | [`d3_interface.c`](../../../../src/Develop/Units/d3/d3_interface.c) |
-| `d3_UpdateScene` | C source | RELOC | GOLDTL `0x0043b170` | [`d3_UpdateScene.c`](../../../../src/Develop/Units/d3/d3_UpdateScene.c) |
-| `d3_UpdateSelectionBoxCharacters` | C source | RELOC | GOLDTL `0x005348a0` | [`d3_UpdateSelectionBoxCharacters.c`](../../../../src/Develop/Units/d3/d3_UpdateSelectionBoxCharacters.c) |
+| `d3_UpdateScene` | C source | RELOC | GOLDTL `0x0043b170` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
+| `d3_UpdateSelectionBoxCharacters` | C source | RELOC | GOLDTL `0x005348a0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 | `d3_InitShadowSystem` | native disassembly | RELOC | GOLD `0x0045ad70` | [`d3_shadow.c`](../../../../src/Develop/Units/d3/d3_shadow.c) |
 | `d3sm_DrawMeshTriangles` | native disassembly | RELOC | GOLDTL `0x0045a9d0` | [`d3_supermap.c`](../../../../src/Develop/Units/d3/d3_supermap.c) |
-| `d3_RenderSortedTrianglesHW` | native disassembly | RELOC | GOLD `0x0043a7d0` | [`d3_RenderSortedTrianglesHW.c`](../../../../src/Develop/Units/d3/d3_RenderSortedTrianglesHW.c) |
+| `d3_RenderSortedTrianglesHW` | native disassembly | RELOC | GOLD `0x0043a7d0` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
 
 ## Sub-machines
 

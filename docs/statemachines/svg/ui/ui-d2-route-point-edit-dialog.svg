@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 667 710" width="667" height="710" role="img" aria-labelledby="t d" data-machine="ui-d2-route-point-edit-dialog" data-key="264f08a67ff1" data-body="0 74 667 636">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 667 710" width="667" height="710" role="img" aria-labelledby="t d" data-machine="ui-d2-route-point-edit-dialog" data-key="1b96508fc7a0" data-body="0 74 667 636">
 <title id="t">Trade route stop editor</title><desc id="d">Modal form misc/routing_edit_point for one stop of a trade route. It shows up to three upper and three lower ware slots, creates the slot widgets each frame for any slot whose ware is set, lets the player pick another ware by clicking a slot icon, and offers Close and Remove. Remove is disabled while the route has one stop or fewer; it unlinks the stop, rebuilds the stop markers and closes. On a normal close the slider values are written back as slot quantities.</desc>
 <style>
 .fa-bg{fill:#0a1130}

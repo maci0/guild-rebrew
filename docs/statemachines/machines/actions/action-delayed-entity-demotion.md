@@ -74,8 +74,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunMeisterpruefungFinish` | C source | RELOC | GOLDTL `0x00564fc0` | [`he_RunMeisterpruefungFinish.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunMeisterpruefungFinish.c) |
-| `he_ResetActionEndTime` | C source | EXACT | GOLDTL `0x00564f90` | [`he_ResetActionEndTime.c`](../../../../src/Develop/DieGildeAddOn/game/he_ResetActionEndTime.c) |
+| `he_RunMeisterpruefungFinish` | C source | RELOC | GOLDTL `0x00564fc0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_ResetActionEndTime` | C source | EXACT | GOLDTL `0x00564f90` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 | `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 
 ## Notes

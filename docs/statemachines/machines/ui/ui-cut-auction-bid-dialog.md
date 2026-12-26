@@ -91,7 +91,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_RunAuctionBidDialog` | C source | RELOC | GOLDTL `0x004e3de0` | [`cut_RunAuctionBidDialog.c`](../../../../src/Develop/DieGildeAddOn/game/cut_RunAuctionBidDialog.c) |
+| `cut_RunAuctionBidDialog` | C source | RELOC | GOLDTL `0x004e3de0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
 
 ## Notes
 

@@ -99,7 +99,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_ResolveDuelHit` | C source | RELOC | GOLDTL `0x004d4950` | [`gm_ResolveDuelHit.c`](../../../../src/Develop/DieGildeAddOn/game/gm_ResolveDuelHit.c) |
+| `gm_ResolveDuelHit` | C source | RELOC | GOLDTL `0x004d4950` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
 
 ## Notes
 

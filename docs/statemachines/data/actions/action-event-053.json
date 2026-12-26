@@ -82,7 +82,7 @@
         "cm_RequestTransferCurrencyNoKill",
         "he_FreeAction"
       ],
-      "src": "he_RunEvent053:53"
+      "src": "he_RunEvent053:52"
     },
     {
       "from": "cancelled",
@@ -91,7 +91,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunEvent053:18",
+      "src": "he_RunEvent053:17",
       "doc": "The cancelled event is released without paying anyone."
     },
     {
@@ -99,7 +99,7 @@
       "to": "cancelled",
       "event": "cancel",
       "doc": "The town festival (kind 0x53 is HE_EVT_STADTFEST in he_ActionNames) is called off before any money moves. Other code writes -2.",
-      "src": "he_RunEvent053:17"
+      "src": "he_RunEvent053:16"
     }
   ],
   "notes": [

@@ -51,9 +51,9 @@ stateDiagram-v2
 | 1 | New entry (call counter 0) | tick | `!rendered && !detached` | Entry removed | The character is not on screen and still belongs to the scene, so it is hidden at once without a fade. | `visible = 0` | `ch_SetVisible` `ch_RemoveQueueEntry` | `ch_UpdateFade:16` |
 | 2 | New entry (call counter 0) | tick | `!rendered` | Entry removed | The character is not on screen, so it is shown or hidden at once without a fade. | `visible = fade_in` | `ch_SetVisible` `ch_RemoveQueueEntry` | `ch_UpdateFade:19` |
 | 3 | New entry (call counter 0) | tick |  | Fading | Start time is ch_UpdateTime - 1. Flag 0x4000 is cleared. The first alpha step follows in the same call. | `visible = 1`<br>`fading_flag = 1` | `ch_SetVisible` `d3_ChangeObjectTransparency` | `ch_UpdateFade:24` |
-| 4 | Fading | tick | `fade_in && progress < 10 && crowd_near` | Postponed by a wait action | The start time is reset, the found character gets flag 0x4000 and a wait action (kind 0x3b, 0x4b ticks) is inserted in front of this entry. |  | `ch_FindNearbyCharacters` `ch_InsertAction` | `ch_UpdateFade:49` |
-| 5 | Fading | tick | `progress >= 100` | Entry removed | Alpha is reset to 0xff on all three models before the final visibility is set. | `fading_flag = 0`<br>`visible = fade_in` | `d3_ChangeObjectTransparency` `ch_SetVisible` `ch_RemoveQueueEntry` | `ch_UpdateFade:65` |
-| 6 | Fading | tick |  | Fading | One fade step: the transparency moves toward the target. |  | `d3_ChangeObjectTransparency` | `ch_UpdateFade:57` |
+| 4 | Fading | tick | `fade_in && progress < 10 && crowd_near` | Postponed by a wait action | The start time is reset, the found character gets flag 0x4000 and a wait action (kind 0x3b, 0x4b ticks) is inserted in front of this entry. |  | `ch_FindNearbyCharacters` `ch_InsertAction` | `ch_UpdateFade:61` |
+| 5 | Fading | tick | `progress >= 100` | Entry removed | Alpha is reset to 0xff on all three models before the final visibility is set. | `fading_flag = 0`<br>`visible = fade_in` | `d3_ChangeObjectTransparency` `ch_SetVisible` `ch_RemoveQueueEntry` | `ch_UpdateFade:89` |
+| 6 | Fading | tick |  | Fading | One fade step: the transparency moves toward the target. |  | `d3_ChangeObjectTransparency` | `ch_UpdateFade:71` |
 | 7 | Postponed by a wait action | wait-done |  | Fading | The place is free again and the fade in starts. |  |  | `ch_UpdateWait:8` |
 
 ## Events
@@ -80,9 +80,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_UpdateFade` | C source | RELOC | GOLDTL `0x0040ba30` | [`ch_UpdateFade.c`](../../../../src/Develop/DieGildeAddOn/game/ch_UpdateFade.c) |
+| `ch_UpdateFade` | C source | RELOC | GOLDTL `0x0040ba30` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
 
 ## Notes
 
 - Alpha is progress for a fade in and 1 - progress for a fade out, clamped to 0..1 and scaled to 255.
-- The end test is alpha == 0 or alpha == 255, so a fade in whose computed alpha is exactly 0 would also end and hide the character (ch_UpdateFade:76). The start offset of one tick avoids that on the first call.
+- The end test is alpha == 0 or alpha == 255, so a fade in whose computed alpha is exactly 0 would also end and hide the character (ch_UpdateFade:112). The start offset of one tick avoids that on the first call.

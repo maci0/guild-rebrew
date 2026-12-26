@@ -85,7 +85,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunRoomSlotDialog` | C source | RELOC | GOLDTL `0x005bdfc0` | [`d2_RunRoomSlotDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunRoomSlotDialog.c) |
+| `d2_RunRoomSlotDialog` | C source | RELOC | GOLDTL `0x005bdfc0` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Notes
 

@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 878 992" width="878" height="992" role="img" aria-labelledby="t d" data-machine="ai-buy-stall-goods" data-key="1ed43ab12f85" data-body="0 74 878 918">
-<title id="t">AI Meister building upkeep purchases</title><desc id="d">ai_BuyStallGoods lets the AI Meister spend on the home building at game hours 7, 12 and 18, once per hour. It may pay for a repair (message kind 0x1c, HE_GEB_RENOVIEREN) when the building's condition value is low, then looks for a building component the prototype lists but the building lacks and buys it with a kind 2 message (HE_UPGRADE_DUMMY). A completed pass sets bit 8 of +0x1c8, which blocks later calls.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 878 992" width="878" height="992" role="img" aria-labelledby="t d" data-machine="ai-buy-stall-goods" data-key="3dbc7c100323" data-body="0 74 878 918">
+<title id="t">AI Meister building upkeep purchases</title><desc id="d">ai_UpgradeMasterBuilding lets the AI Meister spend on the home building at game hours 7, 12 and 18, once per hour. It may pay for a repair (message kind 0x1c, HE_GEB_RENOVIEREN) when the building's condition value is low, then looks for a building component the prototype lists but the building lacks and buys it with a kind 2 message (HE_UPGRADE_DUMMY). A completed pass sets bit 8 of +0x1c8, which blocks later calls.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

@@ -92,7 +92,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `ls_LoadNetworkGame` | C source | RELOC | GOLDTL `0x00514a20` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
-| `ls_LoadNetworkSaveHeader` | C source | RELOC | GOLDTL `0x00539600` | [`ls_LoadNetworkSaveHeader.c`](../../../../src/Develop/DieGildeAddOn/loadsave/ls_LoadNetworkSaveHeader.c) |
+| `ls_LoadNetworkSaveHeader` | C source | RELOC | GOLDTL `0x00539600` | [`main_init.c`](../../../../src/Develop/DieGildeAddOn/main/main_init.c) |
 | `ls_LoadSavegame` | C source | RELOC | GOLDTL `0x00521920` | [`loadsave.c`](../../../../src/Develop/DieGildeAddOn/loadsave/loadsave.c) |
 | `ls_SaveGame` | C source | RELOC | GOLDTL `0x0051e080` | [`loadsave.c`](../../../../src/Develop/DieGildeAddOn/loadsave/loadsave.c) |
 | `ls_SaveNetworkGame` | C source | RELOC | GOLDTL `0x005e41b0` | [`options.c`](../../../../src/Develop/DieGildeAddOn/windows/options.c) |

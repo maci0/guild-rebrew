@@ -60,7 +60,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not set up | init |  | 0 Meter charging | The state is created: base step 1.0, random part 0.5, and a threshold of 10 - 2.5 * (4 - gm_DifficultyLevel), so lower levels (which also give more starting money) get disasters more often. | `enabled = 1`<br>`meter = 0`<br>`last = 0`<br>`count = 0`<br>`threshold = 1000 - (4 - difficulty) * 250` | `cm_SendRandomEventState` | `gm_RunRoundUpdate:148` |
+| 0 | Not set up | init |  | 0 Meter charging | The state is created: base step 1.0, random part 0.5, and a threshold of 10 - 2.5 * (4 - gm_DifficultyLevel), so lower levels (which also give more starting money) get disasters more often. | `enabled = 1`<br>`meter = 0`<br>`last = 0`<br>`count = 0`<br>`threshold = 1000 - (4 - difficulty) * 250` | `cm_SendRandomEventState` | `gm_RunRoundUpdate:141` |
 | 1 | 0 Meter charging | round | `meter + gain > threshold` | Choose the disaster | The meter passed the threshold, so a disaster starts this round. | `meter += gain`<br>`count++` |  | `0x004fb82a` |
 | 2 | 0 Meter charging | round |  | 0 Meter charging | Not yet: the higher meter is broadcast (tag "set ") and nothing else happens. | `meter += gain` | `cm_SendRandomEventState` | `0x004fb80f` |
 | 3 | Choose the disaster | automatic | `last == 0 \|\| last >= 4` | 3 Storm running | The first disaster of a game is always a storm. It starts within 0 to 3 hours and 0 or 30 minutes (7 more hours if it is 23:00 or later). | `last = 3` | `gm_AddTime` `cm_SendCopyEntityData` `cm_SendRandomEventState` | `0x004fb86a` |
@@ -104,12 +104,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_UpdateDisasterState` | native disassembly | RELOC | GOLDTL `0x004fb7a0` | [`gm_UpdateDisasterState.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateDisasterState.c) |
-| `gm_InitDisasterState` | C source | RELOC | GOLDTL `0x004fb650` | [`gm_disaster_state.c`](../../../../src/Develop/DieGildeAddOn/game/gm_disaster_state.c) |
-| `gm_EnableDisasterState` | C source | RELOC | GOLDTL `0x004fb6e0` | [`gm_disaster_state.c`](../../../../src/Develop/DieGildeAddOn/game/gm_disaster_state.c) |
-| `gm_DisableDisasterState` | C source | RELOC | GOLDTL `0x004fb740` | [`gm_disaster_state.c`](../../../../src/Develop/DieGildeAddOn/game/gm_disaster_state.c) |
-| `gm_DispatchDisasterCommand` | C source | RELOC | GOLDTL `0x004fbc90` | [`gm_disaster_state.c`](../../../../src/Develop/DieGildeAddOn/game/gm_disaster_state.c) |
-| `gm_RunRoundUpdate` | C source | RELOC | GOLDTL `0x00543080` | [`gm_RunRoundUpdate.c`](../../../../src/Develop/DieGildeAddOn/game/gm_RunRoundUpdate.c) |
+| `gm_UpdateDisasterState` | native disassembly | RELOC | GOLDTL `0x004fb7a0` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
+| `gm_InitDisasterState` | C source | RELOC | GOLDTL `0x004fb650` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
+| `gm_EnableDisasterState` | C source | RELOC | GOLDTL `0x004fb6e0` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
+| `gm_DisableDisasterState` | C source | RELOC | GOLDTL `0x004fb740` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
+| `gm_DispatchDisasterCommand` | C source | RELOC | GOLDTL `0x004fbc90` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
+| `gm_RunRoundUpdate` | C source | RELOC | GOLDTL `0x00543080` | [`main_loop.c`](../../../../src/Develop/DieGildeAddOn/main/main_loop.c) |
 
 ## Notes
 

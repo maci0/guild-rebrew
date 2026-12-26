@@ -169,7 +169,7 @@
         "d2_StartScreenFade"
       ],
       "doc": "The dirty rectangle is set to the 3D viewport.",
-      "src": "d2_RestoreHudAfterPause:15"
+      "src": "d2_RestoreHudAfterPause:19"
     }
   ],
   "notes": [

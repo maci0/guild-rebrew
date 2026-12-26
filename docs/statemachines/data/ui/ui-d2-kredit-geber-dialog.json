@@ -133,7 +133,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunKreditGeberDialog:47",
+      "src": "d2_RunKreditGeberDialog:56",
       "doc": "The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame."
     },
     {
@@ -141,7 +141,7 @@
       "to": "closed",
       "event": "frame",
       "guard": "close_requested",
-      "src": "d2_RunKreditGeberDialog:46",
+      "src": "d2_RunKreditGeberDialog:55",
       "calls": [
         "d2_DestroyForm",
         "d3_EndCameraAndUiMode"
@@ -155,7 +155,7 @@
       "actions": [
         "rows = borrowers"
       ],
-      "src": "d2_RunKreditGeberDialog:50",
+      "src": "d2_RunKreditGeberDialog:59",
       "calls": [
         "he_GetActiveKrediteByLender",
         "gm_LookupEntityRecordById",
@@ -171,7 +171,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunKreditGeberDialog:47",
+      "src": "d2_RunKreditGeberDialog:56",
       "doc": "The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame."
     },
     {
@@ -181,7 +181,7 @@
       "actions": [
         "opened = 1"
       ],
-      "src": "d2_RunKreditGeberDialog:103",
+      "src": "d2_RunKreditGeberDialog:112",
       "calls": [
         "d2_RunKreditFreigabeDialog"
       ],
@@ -195,7 +195,7 @@
       "actions": [
         "opened = 2"
       ],
-      "src": "d2_RunKreditGeberDialog:108",
+      "src": "d2_RunKreditGeberDialog:117",
       "calls": [
         "d2_RunBorrowerKrediteDialog"
       ],
@@ -206,7 +206,7 @@
       "to": "closed",
       "event": "frame",
       "guard": "close_requested",
-      "src": "d2_RunKreditGeberDialog:46",
+      "src": "d2_RunKreditGeberDialog:55",
       "calls": [
         "d2_DestroyForm",
         "d3_EndCameraAndUiMode"
@@ -217,7 +217,7 @@
       "from": "listed",
       "to": "listed",
       "event": "frame",
-      "src": "d2_RunKreditGeberDialog:46",
+      "src": "d2_RunKreditGeberDialog:55",
       "doc": "A frame passes with no close request. The dialog stays on screen."
     }
   ],

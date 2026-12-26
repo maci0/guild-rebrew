@@ -216,7 +216,7 @@
         "trigger = 0",
         "ret = 1"
       ],
-      "src": "d3_UpdateDirectedEmitter:177",
+      "src": "d3_UpdateDirectedEmitter:175",
       "doc": "A frame passes: dead particles are replaced and live ones move and fade."
     },
     {
@@ -226,7 +226,7 @@
       "actions": [
         "expired++"
       ],
-      "src": "d3_UpdateDirectedEmitter:173",
+      "src": "d3_UpdateDirectedEmitter:171",
       "doc": "A particle of a lasting effect ended. It only raises a counter that nothing checks in this mode."
     },
     {
@@ -239,7 +239,7 @@
         "ret = expired >= limit ? 0 : 1"
       ],
       "doc": "The burst is released: the particles appear. Up to limit dead slots are spawned in this update.",
-      "src": "d3_UpdateDirectedEmitter:180"
+      "src": "d3_UpdateDirectedEmitter:178"
     },
     {
       "from": "draining",
@@ -248,7 +248,7 @@
       "actions": [
         "expired++"
       ],
-      "src": "d3_UpdateDirectedEmitter:173",
+      "src": "d3_UpdateDirectedEmitter:171",
       "doc": "One particle of the burst has faded away."
     },
     {
@@ -259,7 +259,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "d3_UpdateDirectedEmitter:184",
+      "src": "d3_UpdateDirectedEmitter:182",
       "doc": "All particles of the burst are gone. The effect reports that it is finished so its owner can remove it."
     },
     {
@@ -270,7 +270,7 @@
         "ret = 1"
       ],
       "doc": "A frame passes while particles of the burst are still visible. With the gate bit clear, dead slots are respawned here as well.",
-      "src": "d3_UpdateDirectedEmitter:184"
+      "src": "d3_UpdateDirectedEmitter:182"
     },
     {
       "from": "draining",

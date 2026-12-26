@@ -67,7 +67,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunWorkerStealAction` | C source | RELOC | GOLDTL `0x00566950` | [`he_RunWorkerStealAction.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunWorkerStealAction.c) |
+| `he_RunWorkerStealAction` | C source | RELOC | GOLDTL `0x00566950` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Notes
 

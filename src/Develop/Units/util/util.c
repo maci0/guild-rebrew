@@ -58,7 +58,7 @@ float gm_RandomQuadratic(void)
 #if defined(REBREW_SERVER)
 	return (rand_val < g_const_0_0 ? g_const_neg_1_0 : 1.0f) * rand_val * rand_val;
 #else
-	return (rand_val < g_const_0_0 ? (-1.0f) : 1.0f) * rand_val * rand_val;
+	return (rand_val < 0.0f ? (-1.0f) : 1.0f) * rand_val * rand_val;
 #endif
 }
 

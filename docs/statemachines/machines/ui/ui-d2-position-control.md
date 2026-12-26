@@ -54,9 +54,9 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | At rest | move |  | Position and clip set | The control gets its new position and its clip rectangle is recomputed from its kind and its parent rectangle. |  |  | `d2_PositionControl:41` |
 | 1 | Position and clip set | automatic | `kind == 4` | Animation follows | The control shows an animation, so the animation slot is told where to draw. |  |  | `d2_PositionControl:42` |
-| 2 | Position and clip set | automatic | `kind == 0x40` | Window and children moved | The control is a window frame. All controls inside it keep their place relative to the frame. |  | `d2_PositionControl` | `d2_PositionControl:46` |
-| 3 | Position and clip set | automatic | `kind == 0x41` | Input field follows | The control is an edit field. Its field record is moved so text entry and drawing agree. |  |  | `d2_PositionControl:67` |
-| 4 | Position and clip set | automatic |  | Only the control moved | A simple control such as a picture or label. Nothing else needs to move. |  |  | `d2_PositionControl:71` |
+| 2 | Position and clip set | automatic | `kind == 0x40` | Window and children moved | The control is a window frame. All controls inside it keep their place relative to the frame. |  | `d2_PositionControl` | `d2_PositionControl:48` |
+| 3 | Position and clip set | automatic | `kind == 0x41` | Input field follows | The control is an edit field. Its field record is moved so text entry and drawing agree. |  |  | `d2_PositionControl:69` |
+| 4 | Position and clip set | automatic |  | Only the control moved | A simple control such as a picture or label. Nothing else needs to move. |  |  | `d2_PositionControl:73` |
 
 ## Events
 
@@ -74,7 +74,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_PositionControl` | C source | RELOC | GOLDTL `0x00469c40` | [`d2_PositionControl.c`](../../../../src/Develop/Units/d2.v1/d2_PositionControl.c) |
+| `d2_PositionControl` | C source | RELOC | GOLDTL `0x00469c40` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
 
 ## Notes
 

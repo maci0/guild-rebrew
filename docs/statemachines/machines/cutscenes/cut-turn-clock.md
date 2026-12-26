@@ -64,8 +64,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_UpdateClock` | C source | RELOC | GOLDTL `0x004e4a60` | [`cut_UpdateClock.c`](../../../../src/Develop/DieGildeAddOn/game/cut_UpdateClock.c) |
-| `cut_RunTurnRound` | native disassembly | RELOC | GOLDTL `0x004e51d0` | [`cut_RunTurnRound.c`](../../../../src/Develop/DieGildeAddOn/game/cut_RunTurnRound.c) |
+| `cut_UpdateClock` | C source | RELOC | GOLDTL `0x004e4a60` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `cut_RunTurnRound` | native disassembly | RELOC | GOLDTL `0x004e51d0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
 
 ## Notes
 

@@ -134,8 +134,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunBefoerdern` | C source | RELOC | GOLDTL `0x00566360` | [`he_RunBefoerdern.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunBefoerdern.c) |
-| `he_StartBefoerdern` | C source | RELOC | GOLDTL `0x005662a0` | [`he_StartBefoerdern.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartBefoerdern.c) |
+| `he_RunBefoerdern` | C source | RELOC | GOLDTL `0x00566360` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_StartBefoerdern` | C source | RELOC | GOLDTL `0x005662a0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 | `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 | `cm_ExSetHE` | C source | RELOC | GOLDTL `0x004c9340` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 

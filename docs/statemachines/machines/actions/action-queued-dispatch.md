@@ -52,7 +52,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `frame` | he_RunQueuedActions() | Call from main_RunFrameLoop (main_RunFrameLoop:111), made only when the frame flags have bit 0 set and main_ExitGameLoopFlag is 0. |
+| `frame` | he_RunQueuedActions() | Call from main_RunFrameLoop (main_RunFrameLoop:107), made only when the frame flags have bit 0 set and main_ExitGameLoopFlag is 0. |
 | `next` | next list entry | One loop iteration. |
 
 ## Variables

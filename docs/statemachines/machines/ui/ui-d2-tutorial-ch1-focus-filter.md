@@ -66,7 +66,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_UpdateTutCh1FocusStep` | C source | RELOC | GOLDTL `0x0057ef30` | [`d2_UpdateTutCh1FocusStep.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateTutCh1FocusStep.c) |
+| `d2_UpdateTutCh1FocusStep` | C source | RELOC | GOLDTL `0x0057ef30` | [`d2_tutorial_sm.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial_sm.c) |
 
 ## Notes
 

@@ -78,8 +78,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_StartLocalSessionSetup` | C source | RELOC | GOLDTL `0x00539490` | [`d2_StartLocalSessionSetup.c`](../../../../src/Develop/Units/d2.v1/d2_StartLocalSessionSetup.c) |
-| `d2_StartSinglePlayerChooseCity` | C source | RELOC | GOLDTL `0x0053f460` | [`d2_StartSinglePlayerChooseCity.c`](../../../../src/Develop/Units/d2.v1/d2_StartSinglePlayerChooseCity.c) |
+| `d2_StartLocalSessionSetup` | C source | RELOC | GOLDTL `0x00539490` | [`main_init.c`](../../../../src/Develop/DieGildeAddOn/main/main_init.c) |
+| `d2_StartSinglePlayerChooseCity` | C source | RELOC | GOLDTL `0x0053f460` | [`main_chargen.c`](../../../../src/Develop/DieGildeAddOn/main/main_chargen.c) |
 
 ## Notes
 

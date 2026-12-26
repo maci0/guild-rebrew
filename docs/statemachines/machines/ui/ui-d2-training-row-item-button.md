@@ -61,7 +61,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_UpdateTrainingRows` | C source | RELOC | GOLDTL `0x005c6a10` | [`d2_UpdateTrainingRows.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateTrainingRows.c) |
+| `d2_UpdateTrainingRows` | C source | RELOC | GOLDTL `0x005c6a10` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Notes
 

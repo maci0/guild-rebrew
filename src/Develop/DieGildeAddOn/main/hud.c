@@ -210,10 +210,8 @@ extern int d2_HoverTextEnabled;
 extern char d2_HoverTooltipSlots[];
 extern int d2_HudBottomRightSurface;
 extern int d2_HudClockRectSlot;
-extern int d2_HudMsgFilterBtnId;
 extern int d2_HudRightBarSurface;
 extern int d2_HudTopBarSurface;
-extern int d2_HudTopBarXOffsets[3];
 extern int d2_HudTreasuryLabelId;
 extern int d2_HudUnusedBtnId;
 extern int d2_HudVisibleFlag;
@@ -270,7 +268,6 @@ extern char* d2_SelectFont(int);
 extern char* d2_SelectedBuilding;
 extern int d2_SelectedEntityUiFlags;
 extern int* d2_SelectedItem;
-extern int d2_SelectionPanelDirty;
 extern void d2_SetClipRect(int left, int top, int right, int bottom);
 extern void d2_SetMouseTooltip();
 extern void d2_SetOverlayAnimation(int, int);
@@ -280,7 +277,6 @@ extern void d2_ShowMissionDoneDialog();
 extern void d2_ShowPrivilegien();
 extern void d2_ShowStatusBanner(char*);
 extern void d2_ShowTutorialOptionsDialog(void);
-extern int d2_StatusBannerStartTick;
 extern char d2_StatusBannerText[];
 extern s_7e46c0 d2_StatusTextObjectCache[32];
 extern void d2_SweepFadeOverlays();
@@ -391,6 +387,20 @@ extern char* tp_d2_GroundplanSurface;
 /* removed dup: extern int d2_GetControlValue(int, ...); */
 
 /* removed conflicting: extern void d2_SetForm(int, int); */
+
+#ifndef REBREW_GOLD
+int d2_HudTopBarXOffsets[3] = {10, 124, 190};
+#endif
+int d2_StatusBannerStartTick = -1;
+int d2_SelectionPanelDirty = 1;
+int d2_HudFamilyTreeButtonId = -1;
+int d2_HudRankingButtonId = -1;
+int d2_HudCityStatsButtonId = -1;
+int d2_HudInventoryButtonId = -1;
+int d2_HudPlayerStatsButtonId = -1;
+int d2_HudMsgFilterBtnId = -1;
+int d2_HudCityMapButtonId = -1;
+int d2_HudCompassButtonId = -1;
 
 /* --- main_SampleFrameCounter.c --- */
 
@@ -1866,6 +1876,25 @@ void d2_DestroyHudOverlay(void)
 /* --- d2_DestroyAllHudPanels.c --- */
 /* removed dup: extern int tp_d2_GroundplanSurface; */
 int d2_HudTopBarWindowId = 0xffffffff;
+int d2_HudUnusedBtnId = -1;
+int d2_HudPlayerTitleButtonId = -1;
+int d2_HudTreasuryLabelId = -1;
+int d2_HudClockRectSlot = -1;
+int d2_HudThemeResourceId = -1;
+int d2_PlayerBarFormId = -1;
+int d2_InfoPanelFormId = -1;
+int d2_InfoPanelBuildingIconId = -1;
+int d2_CurrentValueBar = -1;
+int d2_InfoPanelSlotIconIds[4] = {-1, -1, -1, -1};
+int d2_TransporterPanelWinId = -1;
+int d2_PersonPanelPortraitId = -1;
+int d2_InfoPanelBuildBtnId = -1;
+int d2_InfoPanelPickerBtnId = -1;
+int d2_InfoPanelInventoryBtnId = -1;
+int d2_InfoPanelTradeRouteBtnId = -1;
+int d2_InfoPanelTopButtonId = -1;
+int d2_InfoPanelPlantingBtnId = -1;
+int d2_EventBarToggleButtonId = -1;
 
 /* removed dup: void d2_ReleaseSurface(int h); */
 void d2_CloseWindow(int h);
@@ -4485,6 +4514,10 @@ float d3_WinterAmbientColorPresets[7][4] = {
 	{17.0f, 15.0f, 71.0f}
 };
 int d3_LastDaylightPhaseIndex = -1;
+int d2_ProgressOverlayGaugeId = -1;
+int d2_HudVisibleFlag = 1;
+int d2_GroundplanCachedContextIdx = -1;
+int d2_EventBarLastCount = -1;
 float d3_DaylightPhaseFraction = 0.5f;
 int d3_LastStormHour = -1;
 
@@ -5472,9 +5505,6 @@ typedef struct {
 /* removed conflicting: extern short (*(short*) &io_PolledCursorState); */
 /* removed dup: extern int io_OptScrollSpeed; */
 /* removed conflicting extern float d3_UnitAxisVectors[3]; */
-static const double dbl_2_div_33 = 2.0 / 33.0;
-static const float flt_0_0035 = 0.0035f;
-static const float flt_0_0015 = 0.0015f;
 static const float flt_neg_2000_div_3 = -2000.0f / 3.0f;
 
 void io_SetMouseCursorPos(int, int);
@@ -5594,7 +5624,7 @@ int d3_UpdateCameraFromMouse(void)
 	f = (float) dt * 5.0f;
 	f = f + s902;
 	f = f - d3_CamOrbitAnchorY;
-	f = f * flt_0_0015;
+	f = f * 0.0015f;
 	t = d3_CamOrbitStartHeightFrac + f;
 	d3_CameraHeightFraction = t;
 	pos.x = cam->position.x;
@@ -5608,7 +5638,7 @@ int d3_UpdateCameraFromMouse(void)
 	rotation.z = cam->rotation.z;
 	t = (d3_CameraMaxPitch - d3_CameraMinPitch) * t2 + d3_CameraMinPitch;
 	rotation.x = t;
-	rotation.y = d3_CamOrbitStartYaw - ((int) (*(short*) &io_PolledCursorState) - n) * flt_0_0035;
+	rotation.y = d3_CamOrbitStartYaw - ((int) (*(short*) &io_PolledCursorState) - n) * 0.0035f;
 	if (CompareVector3WithinTolerance((float*) &cam->position, (float*) &pos, 0.1f) == 0 ||
 		CompareVector3WithinTolerance(
 			(float*) &((D3_CAMERA_VIEW*) d3_ActiveCamera)->rotation,
@@ -5666,7 +5696,7 @@ predict:
 		goto tail;
 	}
 	TRANSPOSE_MATRIX(transformMatrix, cam->transformMatrix);
-	sc = (float) (int) io_OptScrollSpeed * dbl_2_div_33;
+	sc = (float) (int) io_OptScrollSpeed * (2.0 / 33.0);
 	d.x = (float) ((int) (*(short*) &io_PolledCursorState) - d3_CamDragLastMouseX) * sc;
 	d.y = (-((float) ((int) io_PolledCursorY - d3_CamDragLastMouseY))) * sc;
 	q.x = d3_UnitAxisVectors[0] * transformMatrix[0] + d3_UnitAxisVectors[1] * transformMatrix[4] +
@@ -13681,7 +13711,9 @@ typedef struct Handler {
 
 /* removed dup extern Handler main_FrameHandlerStack[]; */
 /* removed conflicting: extern volatile unsigned int gm_GameTicks; */
+unsigned char d2_ChatFilterChannelFlags[8] = {1, 1, 1, 1, 1, 1, 1, 1};
 int d2_QuickChatLastTick = 0xffffffff;
+int d2_QuickChatFormId = -1;
 
 /* removed conflicting: int d2_LoadForm(int, int, char*); */
 void d2_CenterForm(int, int);

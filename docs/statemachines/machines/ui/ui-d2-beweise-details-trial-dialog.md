@@ -81,8 +81,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunBeweiseDetailsTrialDialog` | C source | RELOC | GOLDTL `0x005d9f70` | [`d2_RunBeweiseDetailsTrialDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunBeweiseDetailsTrialDialog.c) |
-| `d2_RunBeweiseDetailsAltTrialDialog` | C source | RELOC | GOLDTL `0x005da560` | [`d2_RunBeweiseDetailsAltTrialDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunBeweiseDetailsAltTrialDialog.c) |
+| `d2_RunBeweiseDetailsTrialDialog` | C source | RELOC | GOLDTL `0x005d9f70` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
+| `d2_RunBeweiseDetailsAltTrialDialog` | C source | RELOC | GOLDTL `0x005da560` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 
 ## Notes
 

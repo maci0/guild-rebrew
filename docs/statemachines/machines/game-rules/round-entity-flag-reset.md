@@ -42,8 +42,8 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Latches clear | use-verhoer |  | Some latch set | The interrogation privilege is marked as used for this round. | `flags_1cc \|= 0x40000` | `cm_RequestChangeBits` | `gm_HandleVerhoer:33` |
 | 1 | Some latch set | use-verhoer |  | Some latch set | Another latch was already set; the Verhoer bit is added. | `flags_1cc \|= 0x40000` | `cm_RequestChangeBits` | `gm_HandleVerhoer:33` |
-| 2 | Latches clear | use-slot-upgrade |  | Some latch set | An AI dynasty bought building slots and may not do so again this round. | `flags_1c8 \|= 8` |  | `gm_TryAutoUpgradeBuildingSlots:94` |
-| 3 | Some latch set | use-slot-upgrade |  | Some latch set | Another latch was already set; the slot upgrade bit is added. | `flags_1c8 \|= 8` |  | `gm_TryAutoUpgradeBuildingSlots:94` |
+| 2 | Latches clear | use-slot-upgrade |  | Some latch set | An AI dynasty bought building slots and may not do so again this round. | `flags_1c8 \|= 8` |  | `gm_TryAutoUpgradeBuildingSlots:95` |
+| 3 | Some latch set | use-slot-upgrade |  | Some latch set | Another latch was already set; the slot upgrade bit is added. | `flags_1c8 \|= 8` |  | `gm_TryAutoUpgradeBuildingSlots:95` |
 | 4 | Some latch set | round-change |  | Latches clear | The round change clears every per round bit and keeps the permanent ones. | `flags_1c8 &= 0xe0874703`<br>`flags_1cc &= 0x3d31ffc7` |  | `gm_RunRoundUpdate:21` |
 | 5 | Latches clear | round-change |  | Latches clear | Nothing was latched; the masks still run. | `flags_1c8 &= 0xe0874703`<br>`flags_1cc &= 0x3d31ffc7` |  | `gm_RunRoundUpdate:22` |
 
@@ -66,9 +66,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_RunRoundUpdate` | C source | RELOC | GOLDTL `0x00543080` | [`gm_RunRoundUpdate.c`](../../../../src/Develop/DieGildeAddOn/game/gm_RunRoundUpdate.c) |
-| `gm_HandleVerhoer` | C source | RELOC | GOLDTL `0x005dafd0` | [`gm_HandleVerhoer.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleVerhoer.c) |
-| `gm_TryAutoUpgradeBuildingSlots` | C source | RELOC | GOLDTL `0x00487970` | [`gm_TryAutoUpgradeBuildingSlots.c`](../../../../src/Develop/DieGildeAddOn/game/gm_TryAutoUpgradeBuildingSlots.c) |
+| `gm_RunRoundUpdate` | C source | RELOC | GOLDTL `0x00543080` | [`main_loop.c`](../../../../src/Develop/DieGildeAddOn/main/main_loop.c) |
+| `gm_HandleVerhoer` | C source | RELOC | GOLDTL `0x005dafd0` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
+| `gm_TryAutoUpgradeBuildingSlots` | C source | RELOC | GOLDTL `0x00487970` | [`ai_meister_ops.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister_ops.c) |
 
 ## Notes
 

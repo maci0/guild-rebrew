@@ -53,7 +53,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunGesetzbuchInfoDialog` | C source | RELOC | GOLDTL `0x005ce710` | [`d2_RunGesetzbuchInfoDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunGesetzbuchInfoDialog.c) |
+| `d2_RunGesetzbuchInfoDialog` | C source | RELOC | GOLDTL `0x005ce710` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 
 ## Notes
 

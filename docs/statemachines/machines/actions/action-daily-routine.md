@@ -95,8 +95,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunDailyRoutine` | native disassembly | RELOC | GOLDTL `0x00567590` | [`he_GetEntityReturnTarget.c`](../../../../src/Develop/DieGildeAddOn/game/he_GetEntityReturnTarget.c) |
-| `he_StartSimPersonal` | C source | RELOC | GOLDTL `0x00566fa0` | [`he_GetEntityReturnTarget.c`](../../../../src/Develop/DieGildeAddOn/game/he_GetEntityReturnTarget.c) |
+| `he_RunDailyRoutine` | native disassembly | RELOC | GOLDTL `0x00567590` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_StartSimPersonal` | C source | RELOC | GOLDTL `0x00566fa0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 | `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 
 ## Sub-machines

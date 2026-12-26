@@ -125,7 +125,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_ShowPersonalbuch` | native disassembly | RELOC | GOLD `0x005aacd0` | [`d2_gauge_controls.c`](../../../../src/Develop/Units/d2.v1/d2_gauge_controls.c) |
+| `d2_ShowPersonalbuch` | native disassembly | RELOC | GOLD `0x005aacd0` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Sub-machines
 

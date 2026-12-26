@@ -47,16 +47,16 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Reading lines of this block | line | `eof` | Block closed | The file ended inside the block; the block end handler is not called in this case. |  |  | `d3_ParseTextBlock:14` |
-| 1 | Reading lines of this block | line | `closes` | Block closed | A line starting with '}' ends the block and the table's second entry (index 1) runs as the block end handler. |  |  | `d3_ParseTextBlock:17` |
-| 2 | Reading lines of this block | line | `known && leaf` | Reading lines of this block | A value line: its handler takes the rest of the line with strtok. d3_ParseMatBlendMode is one such handler: it stores material blend mode 0 by default, 1 for MIX and 2 for ADD. |  |  | `d3_ParseTextBlock:27` |
-| 3 | Reading lines of this block | line | `known` | Reading lines of this block | A nested block keyword: a recursive call parses it with the entry's sub table, or with the same table when the entry has none. |  | `d3_ParseTextBlock` | `d3_ParseTextBlock:30` |
-| 4 | Reading lines of this block | line | `opens` | Skipping an unknown block | An unknown keyword that opens a block: skipping starts at depth 1. | `skip_depth = 1` |  | `d3_ParseTextBlock:37` |
-| 5 | Reading lines of this block | line |  | Reading lines of this block | An unknown single line is ignored. |  |  | `d3_ParseTextBlock:50` |
-| 6 | Skipping an unknown block | line | `closes && skip_depth == 1` | Reading lines of this block | The unknown block is closed; normal parsing resumes. | `skip_depth = 0` |  | `d3_ParseTextBlock:48` |
-| 7 | Skipping an unknown block | line | `closes` | Skipping an unknown block | A nested block inside the skipped block closes. | `skip_depth -= 1` |  | `d3_ParseTextBlock:45` |
-| 8 | Skipping an unknown block | line | `opens` | Skipping an unknown block | A nested block inside the skipped block opens. | `skip_depth += 1` |  | `d3_ParseTextBlock:42` |
-| 9 | Skipping an unknown block | line |  | Skipping an unknown block | Any other line of the skipped block is discarded. |  |  | `d3_ParseTextBlock:39` |
+| 0 | Reading lines of this block | line | `eof` | Block closed | The file ended inside the block; the block end handler is not called in this case. |  |  | `d3_ParseTextBlock:15` |
+| 1 | Reading lines of this block | line | `closes` | Block closed | A line starting with '}' ends the block and the table's second entry (index 1) runs as the block end handler. |  |  | `d3_ParseTextBlock:18` |
+| 2 | Reading lines of this block | line | `known && leaf` | Reading lines of this block | A value line: its handler takes the rest of the line with strtok. d3_ParseMatBlendMode is one such handler: it stores material blend mode 0 by default, 1 for MIX and 2 for ADD. |  |  | `d3_ParseTextBlock:28` |
+| 3 | Reading lines of this block | line | `known` | Reading lines of this block | A nested block keyword: a recursive call parses it with the entry's sub table, or with the same table when the entry has none. |  | `d3_ParseTextBlock` | `d3_ParseTextBlock:31` |
+| 4 | Reading lines of this block | line | `opens` | Skipping an unknown block | An unknown keyword that opens a block: skipping starts at depth 1. | `skip_depth = 1` |  | `d3_ParseTextBlock:38` |
+| 5 | Reading lines of this block | line |  | Reading lines of this block | An unknown single line is ignored. |  |  | `d3_ParseTextBlock:51` |
+| 6 | Skipping an unknown block | line | `closes && skip_depth == 1` | Reading lines of this block | The unknown block is closed; normal parsing resumes. | `skip_depth = 0` |  | `d3_ParseTextBlock:49` |
+| 7 | Skipping an unknown block | line | `closes` | Skipping an unknown block | A nested block inside the skipped block closes. | `skip_depth -= 1` |  | `d3_ParseTextBlock:46` |
+| 8 | Skipping an unknown block | line | `opens` | Skipping an unknown block | A nested block inside the skipped block opens. | `skip_depth += 1` |  | `d3_ParseTextBlock:43` |
+| 9 | Skipping an unknown block | line |  | Skipping an unknown block | Any other line of the skipped block is discarded. |  |  | `d3_ParseTextBlock:40` |
 
 ## Events
 
@@ -85,6 +85,6 @@ stateDiagram-v2
 
 ## Notes
 
-- The skip loop does not test for the end of the file: a null line is dereferenced at d3_ParseTextBlock:40. A truncated file inside an unknown block therefore crashes instead of ending the parse.
+- The skip loop does not test for the end of the file: a null line is dereferenced at d3_ParseTextBlock:41. A truncated file inside an unknown block therefore crashes instead of ending the parse.
 - d3_FinalizeMeshSection (0x0044d550) has the same body as d3_FinalizeBinMeshSection. It is the *DONE* handler (entry 1) of the 7 entry text mesh table at 0x0067b370 (*INIT* with no handler, *DONE*, TIME_INDEX, NUM_VERTICES and the others), which the MESH keyword entry at 0x0067b3f4 names as its sub table. The parser calls it when the MESH block's closing brace is read.
 - d3_ParseTextBlock has only a GOLDTL address.

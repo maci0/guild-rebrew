@@ -207,7 +207,7 @@
         "cm_SendRandomEventState"
       ],
       "doc": "The state is created: base step 1.0, random part 0.5, and a threshold of 10 - 2.5 * (4 - gm_DifficultyLevel), so lower levels (which also give more starting money) get disasters more often.",
-      "src": "gm_RunRoundUpdate:148"
+      "src": "gm_RunRoundUpdate:141"
     },
     {
       "from": "charging",

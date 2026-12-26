@@ -323,7 +323,7 @@
         "d3_LoadAnimStream",
         "d3_AttachAnimationToContext"
       ],
-      "src": "ch_AttachAni:47",
+      "src": "ch_AttachAni:43",
       "doc": "Game code attaches a clip directly and the character starts playing it."
     },
     {

@@ -40,8 +40,8 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Bit clear | call | `hour % 2 == 1` | Bit set | Odd hour and bit clear: the bit is set. Every object of prototype kind 0x1d owned by the building that is on no trade action (0x0b) or action 0x0f of the owner and resolves to a foreign building is sent as a kind 0x0f message with the object, that building and the home building. | `checked = 1` |  | `ai_MeisterCollectTrans:26` |
 | 1 | Bit set | call | `hour % 2 == 1` | Bit set | Odd hour and bit set: the routine returns at once. | `checked = 0` |  | `ai_MeisterCollectTrans:23` |
-| 2 | Bit clear | call |  | Bit clear | Even hour: the bit is cleared. | `checked = 0` |  | `ai_MeisterCollectTrans:234` |
-| 3 | Bit set | call |  | Bit clear | Even hour: the latch is released so that the next odd hour checks again. | `checked = 0` |  | `ai_MeisterCollectTrans:234` |
+| 2 | Bit clear | call |  | Bit clear | Even hour: the bit is cleared. | `checked = 0` |  | `ai_MeisterCollectTrans:239` |
+| 3 | Bit set | call |  | Bit clear | Even hour: the latch is released so that the next odd hour checks again. | `checked = 0` |  | `ai_MeisterCollectTrans:239` |
 
 ## Events
 
@@ -60,7 +60,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_MeisterCollectTrans` | C source | RELOC | GOLDTL `0x00489250` | [`ai_MeisterCollectTrans.c`](../../../../src/Develop/DieGildeAddOn/game/ai_MeisterCollectTrans.c) |
+| `ai_MeisterCollectTrans` | C source | RELOC | GOLDTL `0x00489250` | [`ai_meister_ops.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister_ops.c) |
 
 ## Notes
 

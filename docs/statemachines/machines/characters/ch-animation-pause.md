@@ -65,7 +65,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_SetAnimationPaused` | C source | RELOC | GOLDTL `0x00405540` | [`ch_animation_camera.c`](../../../../src/Develop/DieGildeAddOn/game/ch_animation_camera.c) |
+| `ch_SetAnimationPaused` | C source | RELOC | GOLDTL `0x00405540` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
 
 ## Notes
 

@@ -76,4 +76,4 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_HandleDuellOfficeLoss` | C source | RELOC | GOLDTL `0x004e04f0` | [`cut_HandleDuellOfficeLoss.c`](../../../../src/Develop/DieGildeAddOn/game/cut_HandleDuellOfficeLoss.c) |
+| `cut_HandleDuellOfficeLoss` | C source | RELOC | GOLDTL `0x004e04f0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |

@@ -90,7 +90,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunLawTargetSelectDialog` | C source | RELOC | GOLDTL `0x005cff20` | [`d2_RunLawTargetSelectDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunLawTargetSelectDialog.c) |
+| `d2_RunLawTargetSelectDialog` | C source | RELOC | GOLDTL `0x005cff20` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 
 ## Notes
 

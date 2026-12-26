@@ -121,7 +121,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_RunCombatStartDialog` | C source | RELOC | GOLDTL `0x004d5940` | [`cut_RunCombatStartDialog.c`](../../../../src/Develop/DieGildeAddOn/game/cut_RunCombatStartDialog.c) |
+| `cut_RunCombatStartDialog` | C source | RELOC | GOLDTL `0x004d5940` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
 
 ## Notes
 

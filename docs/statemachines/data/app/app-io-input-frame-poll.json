@@ -175,7 +175,7 @@
         "io_PopQueuedInputState"
       ],
       "doc": "A new frame begins and fixes the mouse state it will work with.",
-      "src": "main_RunFrameLoop:25"
+      "src": "main_RunFrameLoop:21"
     },
     {
       "from": "pop-snapshot",
@@ -192,7 +192,7 @@
       "to": "frame-body",
       "event": "step",
       "doc": "Input for this frame is complete.",
-      "src": "main_RunFrameLoop:26"
+      "src": "main_RunFrameLoop:22"
     },
     {
       "from": "frame-body",
@@ -202,7 +202,7 @@
         "io_PollMouseInput"
       ],
       "doc": "After drawing, the mouse device is read so the next frame has fresh data.",
-      "src": "main_RunFrameLoop:379"
+      "src": "main_RunFrameLoop:375"
     },
     {
       "from": "mouse-events",
@@ -280,7 +280,7 @@
         "frames++"
       ],
       "doc": "The poll is finished. main_RunFrameLoop then copies the menu mouse position d2_MouseX/Y from the polled state when the Windows cursor is used.",
-      "src": "main_RunFrameLoop:380"
+      "src": "main_RunFrameLoop:376"
     },
     {
       "from": "idle",

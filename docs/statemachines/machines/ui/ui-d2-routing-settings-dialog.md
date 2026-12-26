@@ -55,8 +55,8 @@ stateDiagram-v2
 | 4 | Dialog loop | press-toggle |  | Dialog loop | The route mode flips between its two values and the change is sent to the server at once. The code does not name the two modes. | `mode33 = !mode33`<br>`toggle_sent++` | `cm_BeginPacketFieldDelta` `cm_AppendCommandSyncField` `cm_SendSetAttribute` | `d2_RunRoutingSettingsDialog:68` |
 | 5 | Dialog loop | frame | `close_requested != 0` | Commit gauge | The dialog was asked to close and goes on to commit the slider. |  |  | `d2_RunRoutingSettingsDialog:43` |
 | 6 | Dialog loop | frame |  | Dialog loop | Nothing asked for a close, so the dialog stays on screen for another frame. |  |  | `d2_RunRoutingSettingsDialog:43` |
-| 7 | Commit gauge | automatic | `gauge_changed` | Closed | The player moved the slider, so the new step is sent to the server before the form is destroyed. | `gauge_sent = 1` | `d2_GetControlValue` `cm_BeginPacketFieldDelta` `cm_AppendCommandSyncField` `cm_SendSetAttribute` `d2_DestroyForm` `io_ClearInputState` | `d2_RunRoutingSettingsDialog:78` |
-| 8 | Commit gauge | automatic |  | Closed | The slider is unchanged, so nothing is sent and the form is destroyed. |  | `d2_DestroyForm` `io_ClearInputState` | `d2_RunRoutingSettingsDialog:87` |
+| 7 | Commit gauge | automatic | `gauge_changed` | Closed | The player moved the slider, so the new step is sent to the server before the form is destroyed. | `gauge_sent = 1` | `d2_GetControlValue` `cm_BeginPacketFieldDelta` `cm_AppendCommandSyncField` `cm_SendSetAttribute` `d2_DestroyForm` `io_ClearInputState` | `d2_RunRoutingSettingsDialog:77` |
+| 8 | Commit gauge | automatic |  | Closed | The slider is unchanged, so nothing is sent and the form is destroyed. |  | `d2_DestroyForm` `io_ClearInputState` | `d2_RunRoutingSettingsDialog:85` |
 
 ## Events
 

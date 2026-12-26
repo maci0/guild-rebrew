@@ -70,10 +70,10 @@ stateDiagram-v2
 | 6 | Player data wizard | player-ok |  | Creation mode dialog | The player data is complete. |  | `d2_RunChooseCharacterIntroDialog` | `d2_RunChooseHistoryMenu:92` |
 | 7 | Creation mode dialog | intro-parents |  | Parent profession selection | The player wants to choose parents. |  | `d2_OpenMessageBox` `d2_RunParentProfessionSelection` | `d2_RunChooseHistoryMenu:93` |
 | 8 | Creation mode dialog | intro-profession |  | Profession dialog | The player wants to pick a profession directly. |  | `d2_ShowChooseProfessionDialog` | `d2_RunChooseHistoryMenu:101` |
-| 9 | Creation mode dialog | intro-back |  | Player data wizard | The player backed out of the creation mode, so the player data wizard reopens. retry_selection makes the next frame rerun the accept path. |  | `cut_PlayEventScript` `d2_RunChoosePlayerDialog` | `d2_RunChooseHistoryMenu:113` |
-| 10 | Parent profession selection | parents-done |  | Returned 1 | Both results end here: a failed selection only sets retry_selection and leaves accepted_selection nonzero. | `mode_flag8 = players >= 1`<br>`ret = 1` |  | `d2_RunChooseHistoryMenu:119` |
+| 9 | Creation mode dialog | intro-back |  | Player data wizard | The player backed out of the creation mode, so the player data wizard reopens. retry_selection makes the next frame rerun the accept path. |  | `cut_PlayEventScript` `d2_RunChoosePlayerDialog` | `d2_RunChooseHistoryMenu:114` |
+| 10 | Parent profession selection | parents-done |  | Returned 1 | Both results end here: a failed selection only sets retry_selection and leaves accepted_selection nonzero. | `mode_flag8 = players >= 1`<br>`ret = 1` |  | `d2_RunChooseHistoryMenu:120` |
 | 11 | Profession dialog | profession-ok |  | Returned 1 | A profession was picked; the setup is complete. | `mode_flag8 = players >= 1`<br>`ret = 1` | `gm_GetStatRecord` `gm_FindHeadIconIndex` | `d2_RunChooseHistoryMenu:102` |
-| 12 | Profession dialog | profession-back |  | Player data wizard | The player backed out of the profession choice. |  | `d3_SelectSceneContext` `cut_PlayEventScript` `d2_RunChoosePlayerDialog` | `d2_RunChooseHistoryMenu:108` |
+| 12 | Profession dialog | profession-back |  | Player data wizard | The player backed out of the profession choice. |  | `d3_SelectSceneContext` `cut_PlayEventScript` `d2_RunChoosePlayerDialog` | `d2_RunChooseHistoryMenu:109` |
 
 ## Events
 
@@ -107,12 +107,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunChooseHistoryMenu` | C source | RELOC | GOLDTL `0x0053e020` | [`d2_RunChooseHistoryMenu.c`](../../../../src/Develop/Units/d2.v1/d2_RunChooseHistoryMenu.c) |
+| `d2_RunChooseHistoryMenu` | C source | RELOC | GOLDTL `0x0053e020` | [`main_chargen.c`](../../../../src/Develop/DieGildeAddOn/main/main_chargen.c) |
 
 ## Notes
 
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
 - Only GoldTL has this function (0x0053e020).
 - The unsigned byte 0xff stored for the default item reads back as -1 through the signed gm_SelectedMissionIndex (d2_RunChooseHistoryMenu:73).
-- Quirk kept from the code: when d2_RunParentProfessionSelection fails, accepted_selection stays nonzero and the menu still closes as accepted (d2_RunChooseHistoryMenu:96-125).
+- Quirk kept from the code: when d2_RunParentProfessionSelection fails, accepted_selection stays nonzero and the menu still closes as accepted (d2_RunChooseHistoryMenu:96-126).
 - Loop flags 0xc6.

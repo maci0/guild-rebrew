@@ -53,9 +53,9 @@ stateDiagram-v2
 | 2 | Full opacity wave | update |  | Classify by age | A frame passes for a fully visible particle: it moves and its age is checked. |  |  | `d3_UpdateDirectedEmitter:115` |
 | 3 | Fading out | update |  | Classify by age | A frame passes for a fading particle: it moves and its age is checked. |  |  | `d3_UpdateDirectedEmitter:115` |
 | 4 | Classify by age | automatic | `age < fade_in_end` | Fading in | Still in the fade-in time: visibility grows with age. | `alpha = max(0, min(255, (fade_in_end - (fade_in_end - age)) * opacity / fade_in_end))` |  | `d3_UpdateDirectedEmitter:155` |
-| 5 | Classify by age | automatic | `age < fade_out_start` | Full opacity wave | Between fade-in and fade-out: the particle shows at its wave opacity. | `alpha = max(0, min(255, opacity))` |  | `d3_UpdateDirectedEmitter:164` |
-| 6 | Classify by age | automatic | `age < life_end` | Fading out | In the fade-out time: visibility shrinks as the end of life approaches. | `alpha = max(0, min(255, (life_end - age) * opacity / (life_end - fade_out_start)))` |  | `d3_UpdateDirectedEmitter:167` |
-| 7 | Classify by age | automatic |  | Dead slot | The lifetime is over. The particle disappears and its slot can be reused. | `expired++` |  | `d3_UpdateDirectedEmitter:172` |
+| 5 | Classify by age | automatic | `age < fade_out_start` | Full opacity wave | Between fade-in and fade-out: the particle shows at its wave opacity. | `alpha = max(0, min(255, opacity))` |  | `d3_UpdateDirectedEmitter:162` |
+| 6 | Classify by age | automatic | `age < life_end` | Fading out | In the fade-out time: visibility shrinks as the end of life approaches. | `alpha = max(0, min(255, (life_end - age) * opacity / (life_end - fade_out_start)))` |  | `d3_UpdateDirectedEmitter:165` |
+| 7 | Classify by age | automatic |  | Dead slot | The lifetime is over. The particle disappears and its slot can be reused. | `expired++` |  | `d3_UpdateDirectedEmitter:170` |
 
 ## Events
 

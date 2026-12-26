@@ -117,7 +117,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `rd_object` | C source | RELOC | GOLDTL `0x00447110` | [`rd_object.c`](../../../../src/Develop/Units/d3/rd_object.c) |
+| `rd_object` | C source | RELOC | GOLDTL `0x00447110` | [`d3_interface_io.c`](../../../../src/Develop/Units/d3/d3_interface_io.c) |
 
 ## Notes
 

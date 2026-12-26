@@ -75,10 +75,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_CreateWindow` | native disassembly | RELOC | GOLDTL `0x0046e940` | [`d2_CreateWindow.c`](../../../../src/Develop/Units/d2.v1/d2_CreateWindow.c) |
-| `d2_CloseWindow` | C source | RELOC | GOLDTL `0x0046f280` | [`d2_CloseWindow.c`](../../../../src/Develop/Units/d2.v1/d2_CloseWindow.c) |
-| `d2_CloseAllWindows` | C source | RELOC | GOLDTL `0x0046f490` | [`d2_CloseAllWindows.c`](../../../../src/Develop/Units/d2.v1/d2_CloseAllWindows.c) |
-| `d2_DestroyElement` | C source | RELOC | GOLD `0x0046e700` | [`d2_DestroyElement.c`](../../../../src/Develop/Units/d2.v1/d2_DestroyElement.c) |
+| `d2_CreateWindow` | native disassembly | RELOC | GOLDTL `0x0046e940` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
+| `d2_CloseWindow` | C source | RELOC | GOLDTL `0x0046f280` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
+| `d2_CloseAllWindows` | C source | RELOC | GOLDTL `0x0046f490` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
+| `d2_DestroyElement` | C source | RELOC | GOLD `0x0046e700` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
 
 ## Sub-machines
 

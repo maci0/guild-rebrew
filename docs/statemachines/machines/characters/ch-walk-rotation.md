@@ -88,8 +88,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_WalkOnPathRotation` | C source | RELOC | GOLDTL `0x0040a200` | [`ch_WalkOnPathRotation.c`](../../../../src/Develop/DieGildeAddOn/game/ch_WalkOnPathRotation.c) |
-| `ch_UpdateWalkOnPath` | C source | RELOC | GOLDTL `0x00409c90` | [`ch_UpdateWalkOnPath.c`](../../../../src/Develop/DieGildeAddOn/game/ch_UpdateWalkOnPath.c) |
+| `ch_WalkOnPathRotation` | C source | RELOC | GOLDTL `0x0040a200` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_UpdateWalkOnPath` | C source | RELOC | GOLDTL `0x00409c90` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
 
 ## Notes
 

@@ -127,16 +127,16 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `d2_RunAlternLassenDialog` | native disassembly | RELOC | GOLDTL `0x0058f6a0` | [`friedhof.c`](../../../../src/Develop/DieGildeAddOn/windows/friedhof.c) |
-| `d2_RunBeatupDialog` | C source | RELOC | GOLDTL `0x005bf9e0` | [`d2_RunBeatupDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunBeatupDialog.c) |
+| `d2_RunBeatupDialog` | C source | RELOC | GOLDTL `0x005bf9e0` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 | `d2_RunBeweiseFaelschenDialog` | C source | RELOC | GOLDTL `0x00589d00` | [`domizil.c`](../../../../src/Develop/DieGildeAddOn/windows/domizil.c) |
-| `d2_RunBeweiseSichtenDialog` | C source | RELOC | GOLDTL `0x005da250` | [`d2_RunBeweiseSichtenDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunBeweiseSichtenDialog.c) |
+| `d2_RunBeweiseSichtenDialog` | C source | RELOC | GOLDTL `0x005da250` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 | `d2_StartEinbruchTargetSelect` | C source | RELOC | GOLDTL `0x005ad5a0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
-| `d2_RunDivorceAction` | C source | RELOC | GOLDTL `0x005d52d0` | [`d2_RunDivorceAction.c`](../../../../src/Develop/Units/d2.v1/d2_RunDivorceAction.c) |
-| `d2_RunErpressungDialog` | C source | RELOC | GOLDTL `0x005d5930` | [`d2_RunErpressungDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunErpressungDialog.c) |
+| `d2_RunDivorceAction` | C source | RELOC | GOLDTL `0x005d52d0` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
+| `d2_RunErpressungDialog` | C source | RELOC | GOLDTL `0x005d5930` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 | `d2_StartEntfuehrungDialog` | C source | RELOC | GOLDTL `0x005ae960` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
-| `d2_RunAction0x35Dialog` | C source | RELOC | GOLDTL `0x005c0d90` | [`d2_RunAction0x35Dialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunAction0x35Dialog.c) |
-| `d2_RunGegenspionageDialog` | C source | RELOC | GOLDTL `0x005d7640` | [`d2_RunGegenspionageDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunGegenspionageDialog.c) |
-| `d2_OpenVerhoerDialog` | C source | RELOC | GOLDTL `0x005db460` | [`d2_OpenVerhoerDialog.c`](../../../../src/Develop/Units/d2.v1/d2_OpenVerhoerDialog.c) |
+| `d2_RunAction0x35Dialog` | C source | RELOC | GOLDTL `0x005c0d90` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
+| `d2_RunGegenspionageDialog` | C source | RELOC | GOLDTL `0x005d7640` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
+| `d2_OpenVerhoerDialog` | C source | RELOC | GOLDTL `0x005db460` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 | `d2_RunBlutracheDialog` | C source | RELOC | GOLDTL `0x005e5a50` | [`zigeuner.c`](../../../../src/Develop/DieGildeAddOn/windows/zigeuner.c) |
 
 ## Sub-machines

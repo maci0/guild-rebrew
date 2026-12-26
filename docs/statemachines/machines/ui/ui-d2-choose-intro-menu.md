@@ -76,7 +76,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunChooseIntroMenu` | C source | RELOC | GOLDTL `0x0053e9a0` | [`d2_RunChooseIntroMenu.c`](../../../../src/Develop/Units/d2.v1/d2_RunChooseIntroMenu.c) |
+| `d2_RunChooseIntroMenu` | C source | RELOC | GOLDTL `0x0053e9a0` | [`main_chargen.c`](../../../../src/Develop/DieGildeAddOn/main/main_chargen.c) |
 
 ## Notes
 

@@ -1259,8 +1259,6 @@ void he_GrantSmallSkillOrFavor0a4(ENTITY_SLOT* entry)
 	gm_ModifyHealth(entry->entity_id.s32, (gm_RandomMod(4) & 0xffff) + 3);
 }
 
-static const float flt_1_0 = 1.0f;
-
 /* ADDRESS: GOLDDETL 0x00563ba0 */
 /* ADDRESS: GOLDDE 0x00575570 */
 void he_GrantScaledGold0a4(ENTITY_SLOT* e)
@@ -1272,6 +1270,6 @@ void he_GrantScaledGold0a4(ENTITY_SLOT* e)
 		e->entity_id.s32,
 		-1,
 		(*(char*) &gm_ActiveTownIndex),
-		((gm_RandomFloat01() * 2.0 + flt_1_0) * v)
+		((gm_RandomFloat01() * 2.0f + 1.0f) * v)
 	);
 }

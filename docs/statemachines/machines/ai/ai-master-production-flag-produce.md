@@ -41,7 +41,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| Not in production | `0` | initial | The good is not marked. ai_RequestProductionGoods clears its storage slot if the stock is 0. |  |
+| Not in production | `0` | initial | The good is not marked. ai_ClearUnusedPlannedStorage clears its storage slot if the stock is 0. |  |
 | Produce now | `8` | normal | The good is marked for production in this pass and counts as one task. |  |
 
 ## Transitions
@@ -89,13 +89,13 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_PlanMasterProduction` | native disassembly | RELOC | GOLDTL `0x00483480` | [`ai_PlanMasterProduction.c`](../../../../src/Develop/DieGildeAddOn/game/ai_PlanMasterProduction.c) |
-| `ai_RunResourceMaster` | native disassembly | RELOC | GOLDTL `0x0047f6b0` | [`ai_RunResourceMaster.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RunResourceMaster.c) |
-| `ai_PlanGoodIngredients` | native disassembly | RELOC | GOLDTL `0x004868d0` | [`ai_PlanGoodIngredients.c`](../../../../src/Develop/DieGildeAddOn/game/ai_PlanGoodIngredients.c) |
-| `ai_CollectBuildingGoodsPlan` | C source | RELOC | GOLDTL `0x004849b0` | [`ai_CollectBuildingGoodsPlan.c`](../../../../src/Develop/DieGildeAddOn/game/ai_CollectBuildingGoodsPlan.c) |
+| `ai_PlanMasterProduction` | native disassembly | RELOC | GOLDTL `0x00483480` | [`ai_meister_ops.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister_ops.c) |
+| `ai_RunResourceMaster` | native disassembly | RELOC | GOLDTL `0x0047f6b0` | [`ai_meister_core.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister_core.c) |
+| `ai_PlanGoodIngredients` | native disassembly | RELOC | GOLDTL `0x004868d0` | [`ai_meister_ops.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister_ops.c) |
+| `ai_CollectBuildingGoodsPlan` | C source | RELOC | GOLDTL `0x004849b0` | [`ai_meister_ops.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister_ops.c) |
 
 ## Notes
 
 - The prune loops test all four ingredient slots through the stock field of ai_ResourceRequests (0x100b0e8) indexed by the slot value, without skipping unused slots that hold -1 (0x00483ba4, 0x0047fe16). The C source does the same.
 - In a category 0xb building a chosen crop keeps flag 8 and also gets flag 0x10 (0x0047fdb9).
-- Reader outside the two passes: ai_RequestProductionGoods tests flag 8 before clearing an empty storage slot. Other Meister functions (ai_StartMeisterProduction, ai_RunWorkshopMaster, ai_UpdateMeisterBuilding) are outside this assignment.
+- Reader outside the two passes: ai_ClearUnusedPlannedStorage tests flag 8 before clearing an empty storage slot. Other Meister functions (ai_StartMeisterProduction, ai_RunWorkshopMaster, ai_UpdateMeisterBuilding) are outside this assignment.

@@ -79,7 +79,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cm_DispatchCartTransfer` | C source | RELOC | GOLDTL `0x005b9df0` | [`cm_DispatchCartTransfer.c`](../../../../src/Develop/DieGildeAddOn/command/cm_DispatchCartTransfer.c) |
+| `cm_DispatchCartTransfer` | C source | RELOC | GOLDTL `0x005b9df0` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Notes
 

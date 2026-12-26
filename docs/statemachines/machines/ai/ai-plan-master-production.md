@@ -85,7 +85,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | call |  | Find stores | The pass starts for one graveyard Meister. | `flag8 = 0`<br>`flag10 = 0`<br>`log = 0`<br>`ctx_want = 0`<br>`action_4 = 0`<br>`action_8c = 0`<br>`trade_ran = 0` | `gm_QueryEntities` | `0x00483480` |
 | 1 | Find stores | automatic | `!stores_found` | Not running | The production list or the craft store is missing. The function returns without doing anything. |  |  | `0x004834b3` |
-| 2 | Find stores | automatic |  | Upkeep done | Both stores exist, so the plan table is built and upkeep runs. |  | `ai_CollectBuildingGoodsPlan` `ai_TryHireWorker` `gm_TryAutoUpgradeBuildingSlots` `ai_RequestAusbauUpgrade` `ai_BuyStallGoods` `ai_FlagWorkerTrainingNeeded` `ai_SendAction0x8f` `gm_UpdateWorkerArrival` | `0x004834e3` |
+| 2 | Find stores | automatic |  | Upkeep done | Both stores exist, so the plan table is built and upkeep runs. |  | `ai_CollectBuildingGoodsPlan` `ai_TryHireWorker` `gm_TryAutoUpgradeBuildingSlots` `ai_RequestAusbauUpgrade` `ai_UpgradeMasterBuilding` `ai_FlagWorkerTrainingNeeded` `ai_SendAction0x8f` `ai_ClearWorkerAiFlag` | `0x004834e3` |
 | 3 | Upkeep done | step |  | Check the hour | The game hour is read to decide whether the product is kept. |  |  | `0x00483518` |
 | 4 | Check the hour | automatic | `hour != 8 && hour != 13` | Try remembered product | Any hour other than 8 and 13: the hour latch is cleared and the remembered product is tried first. | `latch_100 = 0` |  | `0x00483535` |
 | 5 | Check the hour | automatic | `!latch_100` | Human owner | First pass in hour 8 or 13: the remembered product is forgotten and the latch is set, so a fresh choice is made. | `f_1bc = 0`<br>`latch_100 = 1` |  | `0x00483642` |
@@ -102,7 +102,7 @@ stateDiagram-v2
 | 16 | Random scan, ingredients in stock | automatic |  | Random scan, ingredients missing | No good can be produced from the current stock. |  |  | `0x00483994` |
 | 17 | Random scan, ingredients missing | automatic | `scan_result == 2` | Product decided | A good passes the checks when missing ingredients are ignored. Its ingredients are planned for purchase and the good is remembered, without flag 8. | `f_1bc = candidate_good`<br>`log = 4` | `ai_CanProduceGood` `ai_PlanGoodIngredients` | `0x00483af8` |
 | 18 | Random scan, ingredients missing | automatic |  | Product decided | Nothing can be produced at all. The remembered product is cleared. | `f_1bc = 0` |  | `0x00483b49` |
-| 19 | Product decided | step |  | Marks checked against stock | Empty slots of goods not in production are cleared and cheap ingredients restocked. Flag 8 is removed where an ingredient request holds less than the recipe amount and from rows with class flag 0x400. A special request with flags 0x400 and 0x10 puts flag 0x10 on its plan row. | `flag8 = flag8 && ingredients_in_store`<br>`flag10 = special_short` | `ai_RequestProductionGoods` `ai_PlanResourceRestock` | `0x00483b79` |
+| 19 | Product decided | step |  | Marks checked against stock | Empty slots of goods not in production are cleared and cheap ingredients restocked. Flag 8 is removed where an ingredient request holds less than the recipe amount and from rows with class flag 0x400. A special request with flags 0x400 and 0x10 puts flag 0x10 on its plan row. | `flag8 = flag8 && ingredients_in_store`<br>`flag10 = special_short` | `ai_ClearUnusedPlannedStorage` `ai_PlanResourceRestock` | `0x00483b79` |
 | 20 | Marks checked against stock | step |  | Workers and tasks | Blocked kind 4 actions are cancelled. Every worker of the building who is idle or on a kind 4 action is released with he_AssignActionSlot and counted. Grave care (Grabpflege) is started. Rows with flag 8 and rows with flag 0x10 are counted and clamped to the worker count. | `ctx_want = min(flag8 + flag10, free_workers)` | `ai_CancelBlockedActions` `he_AssignActionSlot` `ai_StartGrabpflege` | `0x00483cf1` |
 | 21 | Workers and tasks | automatic | `free_workers == 0 \|\| ctx_want == 0` | Trade pass | No free worker or no marked row: only the trade pass runs. |  |  | `0x00483ddc` |
 | 22 | Workers and tasks | automatic |  | Dispatch actions | The action context is filled in: Meister, craft store, task count, worker count, counters at 0. |  |  | `0x00483dea` |
@@ -144,7 +144,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_PlanMasterProduction` | native disassembly | RELOC | GOLDTL `0x00483480` | [`ai_PlanMasterProduction.c`](../../../../src/Develop/DieGildeAddOn/game/ai_PlanMasterProduction.c) |
+| `ai_PlanMasterProduction` | native disassembly | RELOC | GOLDTL `0x00483480` | [`ai_meister_ops.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister_ops.c) |
 
 ## Sub-machines
 

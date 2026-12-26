@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 781 406" width="781" height="406" role="img" aria-labelledby="t d" data-machine="worker-hour-latch" data-key="7a2e7f18f3a0" data-body="0 74 781 332">
-<title id="t">Shift hour latch</title><desc id="d">gm_UpdateWorkerArrival acts once per character at 7:00, 12:00 and 18:00. Bit 0x1000 of the character flags at +0x1b4 remembers that the hour was handled; any other hour clears it.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 781 406" width="781" height="406" role="img" aria-labelledby="t d" data-machine="worker-hour-latch" data-key="9cf4f1f9ad36" data-body="0 74 781 332">
+<title id="t">Shift hour latch</title><desc id="d">ai_ClearWorkerAiFlag acts once per character at 7:00, 12:00 and 18:00. Bit 0x1000 of the character flags at +0x1b4 remembers that the hour was handled; any other hour clears it.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

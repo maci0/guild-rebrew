@@ -69,7 +69,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_UpdateProgressBar` | C source | RELOC | GOLDTL `0x004e6e20` | [`d2_group.c`](../../../../src/Develop/Units/d2.v1/d2_group.c) |
+| `d2_UpdateProgressBar` | C source | RELOC | GOLDTL `0x004e6e20` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
 
 ## Notes
 

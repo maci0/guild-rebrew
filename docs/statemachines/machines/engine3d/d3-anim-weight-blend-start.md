@@ -65,7 +65,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_StartAnimWeightBlend` | C source | RELOC | GOLDTL `0x00435710` | [`d3_StartAnimWeightBlend.c`](../../../../src/Develop/Units/d3/d3_StartAnimWeightBlend.c) |
+| `d3_StartAnimWeightBlend` | C source | RELOC | GOLDTL `0x00435710` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
 
 ## Notes
 

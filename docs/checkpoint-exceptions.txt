@@ -82,7 +82,6 @@ GOLD 0x00459aa0 Matching edit 2026-12-22 (round 11): d3_TransformMorphBoundsCorn
 GOLD 0x0047ba50 Matching edit 2026-12-22 (round 11): d2_BlitRawShape16 NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not
 GOLD 0x005206e0 Matching edit 2026-12-22 (round 11): gm_RebuildLoadedReferences NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not
 GOLD 0x005d00c0 Matching edit 2026-12-22 (round 11): gm_UseSmokeOrUnkendunkEffect NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not
-GOLD 0x00472380 Matching edit 2026-12-22 (round 11): d2_CreateGuiWindow NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not
 GOLD 0x004f8ae0 Matching edit 2026-12-22 (round 11): gm_CollectOccupancyStats NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not
 GOLD 0x004156a0 Matching edit 2026-12-22 (round 11): d3_UpdateParticleSystem NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not
 GOLD 0x00452930 Matching edit 2026-12-22 (round 11): d3_CollectObjectPointLighting NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not
@@ -108,7 +107,6 @@ GOLDDE 0x005206b0 Matching edit 2026-12-22 (round 11): gm_RebuildLoadedReference
 GOLDDE 0x005cff70 Matching edit 2026-12-22 (round 11): gm_UseSmokeOrUnkendunkEffect NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not
 GOLDDE 0x00569210 Matching edit 2026-12-22 (round 11): he_RunProduktion NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not
 GOLDDE 0x0047ba60 Matching edit 2026-12-22 (round 11): d2_BlitRawShape16 NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not
-GOLDDE 0x00472390 Matching edit 2026-12-22 (round 11): d2_CreateGuiWindow NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not
 GOLDDE 0x00477ba0 Matching edit 2026-12-22 (round 11): d2_HandleSliderInput NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not
 GOLDDE 0x00452940 Matching edit 2026-12-22 (round 11): d3_CollectObjectPointLighting NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not
 GOLDDE 0x00434d60 Matching edit 2026-12-22 (round 11): d3_BuildMorphFrameNormals NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not
@@ -230,8 +228,6 @@ GOLDTL 0x00538110 Behaviour fix 2026-12-24: main_ToggleSiblingWindowCallback EXA
 GOLDTL 0x00590650 Behaviour fix 2026-12-24: main_ClearStartupBuffer EXACT to RELOC; a fixed native address became the variable, all bytes still match.
 GOLDTL 0x005bebc0 Behaviour fix 2026-12-24: d2_ResetAuxiliaryDialogSlots EXACT to RELOC; a fixed native address became the variable, all bytes still match.
 GOLDTL 0x005ccbe0 Behaviour fix 2026-12-24: d2_ClearTabGroups EXACT to RELOC; a fixed native address became the variable, all bytes still match.
-GOLD 0x0046bf50 Behaviour fix 2026-12-24: d2_DrawTextButton RELOC to NEAR_MATCHING; two fixed native addresses became the variables, graded similarity falls from 100 to 98.04 (16 instructions).
-GOLDDE 0x0046bf60 Behaviour fix 2026-12-24: d2_DrawTextButton RELOC to NEAR_MATCHING; two fixed native addresses became the variables, graded similarity falls from 100 to 98.04 (16 instructions).
 GOLD 0x005deaf3 Provider correction 2026-12-25: _initterm loses SIZE_MISMATCH; the row is a stock library member (LIBC crt0dat.obj), the verdict came from a retired C copy.
 GOLD 0x005e3a71 Provider correction 2026-12-25: _un_inc loses SIZE_MISMATCH; the row is a stock library member (LIBC input.obj), the verdict came from a retired C copy.
 

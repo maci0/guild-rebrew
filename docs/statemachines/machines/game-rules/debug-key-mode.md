@@ -66,7 +66,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_DispatchDebugMode` | C source | RELOC | GOLDTL `0x005365d0` | [`gm_DispatchDebugMode.c`](../../../../src/Develop/DieGildeAddOn/game/gm_DispatchDebugMode.c) |
+| `gm_DispatchDebugMode` | C source | RELOC | GOLDTL `0x005365d0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Sub-machines
 

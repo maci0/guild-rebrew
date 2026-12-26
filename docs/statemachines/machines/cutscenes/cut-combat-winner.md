@@ -75,7 +75,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_ResolveCombatWinner` | C source | RELOC | GOLDTL `0x004d4f30` | [`cut_ResolveCombatWinner.c`](../../../../src/Develop/DieGildeAddOn/game/cut_ResolveCombatWinner.c) |
+| `cut_ResolveCombatWinner` | C source | RELOC | GOLDTL `0x004d4f30` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
 
 ## Notes
 

@@ -84,11 +84,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_CheckTutCh3Cat0aBuildGate` | C source | RELOC | GOLDTL `0x0057fa40` | [`d2_CheckTutCh3Cat0aBuildGate.c`](../../../../src/Develop/Units/d2.v1/d2_CheckTutCh3Cat0aBuildGate.c) |
-| `d2_CheckTutCh3Cat12BuyGate` | C source | RELOC | GOLDTL `0x0057fbc0` | [`d2_CheckTutCh3Cat12BuyGate.c`](../../../../src/Develop/Units/d2.v1/d2_CheckTutCh3Cat12BuyGate.c) |
-| `d2_CheckTutCh3Msg26Node1d0Gate` | C source | RELOC | GOLDTL `0x0057fce0` | [`d2_CheckTutCh3Msg26Node1d0Gate.c`](../../../../src/Develop/Units/d2.v1/d2_CheckTutCh3Msg26Node1d0Gate.c) |
-| `d2_GetTutSubStepIndex` | C source | RELOC | GOLDTL `0x0057fbb0` | [`d2_GetTutSubStepIndex.c`](../../../../src/Develop/Units/d2.v1/d2_GetTutSubStepIndex.c) |
-| `d2_StepTutorialStateMachine` | native disassembly | RELOC | GOLDTL `0x0057e0a0` | [`d2_StepTutorialStateMachine.c`](../../../../src/Develop/Units/d2.v1/d2_StepTutorialStateMachine.c) |
+| `d2_CheckTutCh3Cat0aBuildGate` | C source | RELOC | GOLDTL `0x0057fa40` | [`d2_tutorial_sm.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial_sm.c) |
+| `d2_CheckTutCh3Cat12BuyGate` | C source | RELOC | GOLDTL `0x0057fbc0` | [`d2_tutorial_sm.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial_sm.c) |
+| `d2_CheckTutCh3Msg26Node1d0Gate` | C source | RELOC | GOLDTL `0x0057fce0` | [`d2_tutorial_sm.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial_sm.c) |
+| `d2_GetTutSubStepIndex` | C source | RELOC | GOLDTL `0x0057fbb0` | [`d2_tutorial_sm.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial_sm.c) |
+| `d2_StepTutorialStateMachine` | native disassembly | RELOC | GOLDTL `0x0057e0a0` | [`d2_tutorial_sm.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial_sm.c) |
 
 ## Notes
 

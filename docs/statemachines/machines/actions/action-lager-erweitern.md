@@ -81,7 +81,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunLagerErweitern` | C source | RELOC | GOLDTL `0x0055ffe0` | [`he_RunLagerErweitern.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunLagerErweitern.c) |
+| `he_RunLagerErweitern` | C source | RELOC | GOLDTL `0x0055ffe0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Notes
 

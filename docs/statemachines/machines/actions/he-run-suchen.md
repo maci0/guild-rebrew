@@ -48,7 +48,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | cancel |  | -1/-2 Cancel requested | Code outside the handler requests a stop: the game cancels it (-1) or the entity's actions are cleared (-2). |  |  | `he_RunSuchen:57` |
-| 1 | -1/-2 Cancel requested | step |  | Freed | Search cancelled: the workers go back to being free and nothing is credited. |  | `he_AssignActionSlot` `he_FreeAction` | `he_RunSuchen:69` |
+| 1 | -1/-2 Cancel requested | step |  | Freed | Search cancelled: the workers go back to being free and nothing is credited. |  | `he_AssignActionSlot` `he_FreeAction` | `he_RunSuchen:68` |
 | 2 | 0 Started | step |  | 1 Searching | First call after creation: the search begins. |  |  | `he_RunSuchen:11` |
 | 3 | 1 Searching | step | `workers == 0` | Freed | No workers: freed without releasing slots. |  | `he_FreeAction` | `he_RunSuchen:14` |
 | 4 | 1 Searching | step | `!due` | 1 Searching | The workers are still searching; the due time has not come. |  |  | `he_RunSuchen:17` |

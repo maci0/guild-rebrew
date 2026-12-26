@@ -79,7 +79,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_NotifyProzess` | C source | RELOC | GOLDTL `0x004dc7d0` | [`cut_NotifyProzess.c`](../../../../src/Develop/DieGildeAddOn/game/cut_NotifyProzess.c) |
+| `cut_NotifyProzess` | C source | RELOC | GOLDTL `0x004dc7d0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
 
 ## Notes
 

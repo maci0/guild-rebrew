@@ -115,7 +115,7 @@
         "d3_LoadOrReuseTexture",
         "d3_LoadTextureSurface"
       ],
-      "src": "d3_UpdateNodeShadowMap:59",
+      "src": "d3_UpdateNodeShadowMap:52",
       "doc": "A simple object (character or small prop) gets the shared round blob shadow texture named Schatten instead of its own rendered shadow. The stored light direction starts at zero, so when the texture is ready the shadow is rendered and submitted in the same update."
     },
     {
@@ -127,7 +127,7 @@
         "d3_AcquireCachedShadowTexture"
       ],
       "doc": "Texture size starts at d3_ShadowTextureSize and doubles for each of two d3_ShadowSizeThresholds the model size passes, capped at d3_ShadowMaxTextureSize. The stored light direction starts at zero, so when the texture is ready the shadow is rendered and submitted in the same update.",
-      "src": "d3_UpdateNodeShadowMap:89"
+      "src": "d3_UpdateNodeShadowMap:81"
     },
     {
       "from": "unbound",
@@ -148,7 +148,7 @@
         "d3_RenderProjectedShadow",
         "d3_SubmitShadowPatch"
       ],
-      "src": "d3_UpdateNodeShadowMap:177",
+      "src": "d3_UpdateNodeShadowMap:161",
       "doc": "The sun or lamp moved relative to the object, or the object is animated, so its shadow outline is drawn again and laid on the ground."
     },
     {
@@ -163,7 +163,7 @@
         "d3_RenderProjectedShadow",
         "d3_SubmitShadowPatch"
       ],
-      "src": "d3_UpdateNodeShadowMap:159",
+      "src": "d3_UpdateNodeShadowMap:150",
       "doc": "The ground under the shadow switched to another terrain detail level, so the shadow patch is rebuilt to fit the new ground mesh."
     },
     {
@@ -171,7 +171,7 @@
       "to": "bound",
       "event": "update",
       "doc": "Nothing changed or texture not ready: keep the existing shadow.",
-      "src": "d3_UpdateNodeShadowMap:165"
+      "src": "d3_UpdateNodeShadowMap:156"
     }
   ],
   "notes": [

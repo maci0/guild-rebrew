@@ -73,7 +73,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartGrabpflege` | native disassembly | RELOC | GOLDTL `0x004831f0` | [`ai_StartGrabpflege.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartGrabpflege.c) |
+| `ai_StartGrabpflege` | native disassembly | RELOC | GOLDTL `0x004831f0` | [`ai_meister_ops.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister_ops.c) |
 
 ## Notes
 

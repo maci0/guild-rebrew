@@ -80,7 +80,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `hst_ParseDate` | C source | RELOC | GOLDTL `0x004b3010` | [`hst_ParseDate.c`](../../../../src/Develop/DieGildeAddOn/game/hst_ParseDate.c) |
+| `hst_ParseDate` | C source | RELOC | GOLDTL `0x004b3010` | [`hst_text_scroll.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text_scroll.c) |
 
 ## Notes
 

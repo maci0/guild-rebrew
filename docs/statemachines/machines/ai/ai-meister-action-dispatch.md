@@ -92,8 +92,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_DispatchMeisterAction` | native disassembly | RELOC | GOLDTL `0x00487f90` | [`ai_DispatchMeisterAction.c`](../../../../src/Develop/DieGildeAddOn/game/ai_DispatchMeisterAction.c) |
-| `ai_CancelBlockedActions` | C source | RELOC | GOLDTL `0x00487e60` | [`ai_CancelBlockedActions.c`](../../../../src/Develop/DieGildeAddOn/game/ai_CancelBlockedActions.c) |
+| `ai_DispatchMeisterAction` | native disassembly | RELOC | GOLDTL `0x00487f90` | [`ai_meister_ops.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister_ops.c) |
+| `ai_CancelBlockedActions` | C source | RELOC | GOLDTL `0x00487e60` | [`ai_meister_ops.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister_ops.c) |
 
 ## Notes
 

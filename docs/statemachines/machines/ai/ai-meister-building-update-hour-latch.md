@@ -60,9 +60,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_UpdateMeisterBuilding` | native disassembly | RELOC | GOLDTL `0x0047e270` | [`ai_UpdateMeisterBuilding.c`](../../../../src/Develop/DieGildeAddOn/game/ai_UpdateMeisterBuilding.c) |
-| `ai_StartMeisterProduction` | native disassembly | RELOC | GOLDTL `0x0047ebc0` | [`ai_StartMeisterProduction.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartMeisterProduction.c) |
-| `ai_RunWorkshopMaster` | native disassembly | RELOC | GOLDTL `0x00483f20` | [`ai_RunWorkshopMaster.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RunWorkshopMaster.c) |
+| `ai_UpdateMeisterBuilding` | native disassembly | RELOC | GOLDTL `0x0047e270` | [`ai_meister_core.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister_core.c) |
+| `ai_StartMeisterProduction` | native disassembly | RELOC | GOLDTL `0x0047ebc0` | [`ai_meister_core.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister_core.c) |
+| `ai_RunWorkshopMaster` | native disassembly | RELOC | GOLDTL `0x00483f20` | [`ai_meister_ops.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister_ops.c) |
 
 ## Notes
 

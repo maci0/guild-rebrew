@@ -104,7 +104,7 @@
         "d3_TraverseSceneObjects"
       ],
       "doc": "The screen fades to black if the player would see the load, a free context is taken and the scene file is loaded, with progress callback 0x526bf0 when the screen was faded. The scene objects are then passed through the callbacks at 0x5105a0 and 0x510bd0, whose work is outside this slice.",
-      "src": "init_LoadGebaeudeScene:57"
+      "src": "init_LoadGebaeudeScene:58"
     },
     {
       "from": "unloaded",
@@ -122,21 +122,21 @@
         "d3_LoadScene"
       ],
       "doc": "The scene file could not be loaded and the table entry stays empty. init_LoadGebaeudeScene selects the previous context again; init_LoadObjektScene leaves the new context selected.",
-      "src": "init_LoadGebaeudeScene:43"
+      "src": "init_LoadGebaeudeScene:44"
     },
     {
       "from": "loaded",
       "to": "loaded",
       "event": "request",
       "doc": "Already loaded and the reload byte (universe + 0x3d5) is 0: nothing to do.",
-      "src": "init_LoadGebaeudeScene:64"
+      "src": "init_LoadGebaeudeScene:65"
     },
     {
       "from": "loaded",
       "to": "stale",
       "event": "mark-dirty",
       "doc": "Something asked for a rebuild of this interior. The writer of the reload byte is outside this slice; the cited line reads it.",
-      "src": "init_LoadGebaeudeScene:64"
+      "src": "init_LoadGebaeudeScene:65"
     },
     {
       "from": "stale",
@@ -163,7 +163,7 @@
         "ch_SetPosition"
       ],
       "doc": "The scene is reloaded into the same context and its walk map rebuilt. Characters in that context keep their position; those still at the origin are placed at dummy_TRANSPORTER, a random dummy, dummy_EINGANG (entrance) or dummy_TRANSPORTER_ENTRY.",
-      "src": "init_LoadGebaeudeScene:121"
+      "src": "init_LoadGebaeudeScene:123"
     },
     {
       "from": "stale",
@@ -177,7 +177,7 @@
         "d3_LoadScene"
       ],
       "doc": "The reload failed; the context stays marked. init_LoadGebaeudeScene selects the previous context again; init_LoadObjektScene leaves the reloaded context selected.",
-      "src": "init_LoadGebaeudeScene:84"
+      "src": "init_LoadGebaeudeScene:86"
     }
   ],
   "notes": [

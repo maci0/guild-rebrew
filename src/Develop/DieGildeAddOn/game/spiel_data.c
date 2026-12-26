@@ -281,6 +281,8 @@ unsigned char g_spiel_byte_table[16] = {
 	0x00,
 	0x00,
 };
+#else
+int cut_NextCutsceneId = 1;
 #endif
 
 /* Entity query filter defaults (gm_QueryEntities, gm_StartFilteredEntitySearch,

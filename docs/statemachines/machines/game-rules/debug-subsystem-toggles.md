@@ -89,7 +89,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_DispatchDebugSubsystemKeys` | C source | RELOC | GOLDTL `0x00535bd0` | [`gm_DispatchDebugSubsystemKeys.c`](../../../../src/Develop/DieGildeAddOn/game/gm_DispatchDebugSubsystemKeys.c) |
+| `gm_DispatchDebugSubsystemKeys` | C source | RELOC | GOLDTL `0x00535bd0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Notes
 

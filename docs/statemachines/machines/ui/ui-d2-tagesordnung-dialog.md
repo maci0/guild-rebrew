@@ -68,7 +68,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunTagesordnungDialog` | C source | RELOC | GOLDTL `0x005ce110` | [`d2_RunTagesordnungDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunTagesordnungDialog.c) |
+| `d2_RunTagesordnungDialog` | C source | RELOC | GOLDTL `0x005ce110` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 
 ## Notes
 

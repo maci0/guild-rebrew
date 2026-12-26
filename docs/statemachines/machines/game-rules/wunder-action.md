@@ -83,7 +83,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_HandleWunder` | C source | RELOC | GOLDTL `0x005d96d0` | [`gm_HandleWunder.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleWunder.c) |
+| `gm_HandleWunder` | C source | RELOC | GOLDTL `0x005d96d0` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 
 ## Notes
 

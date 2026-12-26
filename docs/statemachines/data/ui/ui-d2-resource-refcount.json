@@ -55,7 +55,7 @@
     {
       "id": "add",
       "label": "d2_AddRefcount(i)",
-      "doc": "A control or backdrop that shows this resource is created (d2_CreateElementCore, d2_CreateGuiElement, d2_CreateField, d2_CreateTextButton, d2_LoadForm, d2_SetBackdropResource and d2_SetElementImage:32)."
+      "doc": "A control or backdrop that shows this resource is created (d2_CreateElementCore, d2_CreateGuiElement, d2_CreateField, d2_CreateTextButton, d2_LoadForm, d2_SetBackdropResource and d2_SetElementImage:26)."
     },
     {
       "id": "sub",

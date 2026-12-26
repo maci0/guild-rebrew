@@ -42,10 +42,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Swinging | release | `pot && is_host` | Pot grenade flies | The pot grenade leaves the hand and the host counts one less. | `stock = stock - 1` | `gm_FindEntityActiveItem` `cm_RequestChangeAttribute` `cut_SpawnBombThrow` | `cut_FinishPotThrow:17` |
-| 1 | Swinging | release | `pot` | Pot grenade flies | The pot grenade leaves the hand. |  | `cut_SpawnBombThrow` | `cut_FinishPotThrow:17` |
-| 2 | Swinging | release | `is_host` | Bomb lit | The bomb is thrown and the host counts one less. | `stock = stock - 1` | `d3_SpawnBombObject` `sb_PlayVoice` `gm_FindEntityActiveItem` `cm_RequestChangeAttribute` | `cut_FinishBombThrow:16` |
-| 3 | Swinging | release |  | Bomb lit | The bomb is thrown. |  | `d3_SpawnBombObject` `sb_PlayVoice` | `cut_FinishBombThrow:16` |
+| 0 | Swinging | release | `pot && is_host` | Pot grenade flies | The pot grenade leaves the hand and the host counts one less. | `stock = stock - 1` | `gm_FindEntityActiveItem` `cm_RequestChangeAttribute` `cut_SpawnBombThrow` | `cut_FinishPotThrow:18` |
+| 1 | Swinging | release | `pot` | Pot grenade flies | The pot grenade leaves the hand. |  | `cut_SpawnBombThrow` | `cut_FinishPotThrow:18` |
+| 2 | Swinging | release | `is_host` | Bomb lit | The bomb is thrown and the host counts one less. | `stock = stock - 1` | `d3_SpawnBombObject` `sb_PlayVoice` `gm_FindEntityActiveItem` `cm_RequestChangeAttribute` | `cut_FinishBombThrow:9` |
+| 3 | Swinging | release |  | Bomb lit | The bomb is thrown. |  | `d3_SpawnBombObject` `sb_PlayVoice` | `cut_FinishBombThrow:9` |
 
 ## Events
 
@@ -65,8 +65,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_FinishBombThrow` | C source | RELOC | GOLDTL `0x004d4d80` | [`cut_FinishBombThrow.c`](../../../../src/Develop/DieGildeAddOn/game/cut_FinishBombThrow.c) |
-| `cut_FinishPotThrow` | C source | RELOC | GOLDTL `0x004d4e30` | [`cut_FinishPotThrow.c`](../../../../src/Develop/DieGildeAddOn/game/cut_FinishPotThrow.c) |
+| `cut_FinishBombThrow` | C source | RELOC | GOLDTL `0x004d4d80` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
+| `cut_FinishPotThrow` | C source | RELOC | GOLDTL `0x004d4e30` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
 
 ## Notes
 

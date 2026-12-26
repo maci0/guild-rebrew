@@ -74,7 +74,7 @@ stateDiagram-v2
 | `d3_SetObjectVisible` | C source | RELOC | GOLDDETL `0x0043b050` | [`d3_interface.c`](../../../../src/Develop/Units/d3/d3_interface.c) |
 | `d3_SetSubObjectVisibleCallback` | C source | RELOC | GOLDDETL `0x0043b100` | [`d3_interface.c`](../../../../src/Develop/Units/d3/d3_interface.c) |
 | `d3_SetSubtreeVisible` | C source | RELOC | GOLDDETL `0x0043b1a0` | [`d3_interface.c`](../../../../src/Develop/Units/d3/d3_interface.c) |
-| `d3_ToggleObjectHighlightCallback` | C source | RELOC | GOLD `0x0043e110` | [`d3_ToggleObjectHighlightCallback.c`](../../../../src/Develop/Units/d3/d3_ToggleObjectHighlightCallback.c) |
+| `d3_ToggleObjectHighlightCallback` | C source | RELOC | GOLD `0x0043e110` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
 
 ## Notes
 

@@ -64,10 +64,10 @@ stateDiagram-v2
 | 9 | Registered | resume |  | Registered | Resuming a routine not paused stores the flag again and reports success. | `ret = 1` |  | `tb_SetCallbackPaused:9` |
 | 10 | Empty | pause |  | Empty | The routine is not registered, so nothing is paused and the call returns 0. | `ret = 0` |  | `tb_SetCallbackPaused:13` |
 | 11 | Empty | resume |  | Empty | The routine is not registered, so nothing is resumed and the call returns 0. | `ret = 0` |  | `tb_SetCallbackPaused:13` |
-| 12 | Registered | tick | `(game_ticks % period) == 0` | Registered | The game tick is a multiple of the routine's period, so the routine runs now. | `called = 1` |  | `tb_TimerCallback:22` |
-| 13 | Registered | tick |  | Registered | Not this routine's turn: the game tick is not a multiple of its period. | `called = 0` |  | `tb_TimerCallback:20` |
-| 14 | Registered, paused | tick |  | Registered, paused | A paused routine is skipped on every tick. | `called = 0` |  | `tb_TimerCallback:21` |
-| 15 | Empty | tick |  | Empty | An unused entry is skipped on every tick. | `called = 0` |  | `tb_TimerCallback:20` |
+| 12 | Registered | tick | `(game_ticks % period) == 0` | Registered | The game tick is a multiple of the routine's period, so the routine runs now. | `called = 1` |  | `tb_TimerCallback:17` |
+| 13 | Registered | tick |  | Registered | Not this routine's turn: the game tick is not a multiple of its period. | `called = 0` |  | `tb_TimerCallback:15` |
+| 14 | Registered, paused | tick |  | Registered, paused | A paused routine is skipped on every tick. | `called = 0` |  | `tb_TimerCallback:16` |
+| 15 | Empty | tick |  | Empty | An unused entry is skipped on every tick. | `called = 0` |  | `tb_TimerCallback:15` |
 
 ## Events
 

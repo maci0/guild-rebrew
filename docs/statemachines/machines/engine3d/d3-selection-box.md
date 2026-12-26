@@ -62,9 +62,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_BeginSelectionBox` | C source | RELOC | GOLDTL `0x00534520` | [`d3_BeginSelectionBox.c`](../../../../src/Develop/Units/d3/d3_BeginSelectionBox.c) |
-| `d3_ClearSelectionBox` | C source | RELOC | GOLDTL `0x005345a0` | [`d3_ClearSelectionBox.c`](../../../../src/Develop/Units/d3/d3_ClearSelectionBox.c) |
-| `d3_ClearSelectionBox` | C source | RELOC | GOLD `0x0052ef00` | [`d3_ClearSelectionBox.c`](../../../../src/Develop/Units/d3/d3_ClearSelectionBox.c) |
+| `d3_BeginSelectionBox` | C source | RELOC | GOLDTL `0x00534520` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d3_ClearSelectionBox` | C source | RELOC | GOLDTL `0x005345a0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d3_ClearSelectionBox` | C source | RELOC | GOLD `0x0052ef00` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 | `d3_UpdateSelectionBoxHighlights` | native disassembly | RELOC | GOLD `0x0052ef10` | [`d3_ResetSelectionBox.c`](../../../../src/Develop/Units/d3/d3_ResetSelectionBox.c) |
 | `d3_DrawDragSelectionBox` | C source | RELOC | GOLD `0x0052f2f0` | [`d3_ResetSelectionBox.c`](../../../../src/Develop/Units/d3/d3_ResetSelectionBox.c) |
 

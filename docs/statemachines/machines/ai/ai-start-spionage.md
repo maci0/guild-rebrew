@@ -60,12 +60,12 @@ stateDiagram-v2
 | 2 | Selected (returns 0x25) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartSpionage:1` |
 | 3 | Top-level call? | automatic | `zero != 0` | Rejected (returns 0) | The callback was asked on behalf of another method (non-zero request code), which it does not serve. | returns `0` | `gm_RandomMod` `gm_GetSeasonTreasury` | `ai_StartSpionage:14` |
 | 4 | Top-level call? | automatic |  | Target found? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartSpionage:14` |
-| 5 | Target found? | automatic | `!target_found` | Rejected (returns 0) | No suitable target exists among the entities the actor knows, so the plan is dropped. | returns `0` | `ai_SelectRankedCandidates` `gm_RandomMod` | `ai_StartSpionage:17` |
-| 6 | Target found? | automatic |  | Price within 22% of treasury? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartSpionage:17` |
-| 7 | Price within 22% of treasury? | automatic | `treasury * 22 / 100 < price` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_CalcPersonWealth` | `ai_StartSpionage:32` |
-| 8 | Price within 22% of treasury? | automatic |  | No spying action active? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartSpionage:32` |
-| 9 | No spying action active? | automatic | `active` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `he_StartHandlungSearch` | `ai_StartSpionage:35` |
-| 10 | No spying action active? | automatic |  | Selected (returns 0x25) | The character will have the rival spied on. out1 = {type 7, target id, 1, +0x10 price}, out2 is zeroed. | `ret = 0x25` |  | `ai_StartSpionage:38` |
+| 5 | Target found? | automatic | `!target_found` | Rejected (returns 0) | No suitable target exists among the entities the actor knows, so the plan is dropped. | returns `0` | `ai_SelectRankedCandidates` `gm_RandomMod` | `ai_StartSpionage:18` |
+| 6 | Target found? | automatic |  | Price within 22% of treasury? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartSpionage:18` |
+| 7 | Price within 22% of treasury? | automatic | `treasury * 22 / 100 < price` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_CalcPersonWealth` | `ai_StartSpionage:27` |
+| 8 | Price within 22% of treasury? | automatic |  | No spying action active? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartSpionage:27` |
+| 9 | No spying action active? | automatic | `active` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `he_StartHandlungSearch` | `ai_StartSpionage:30` |
+| 10 | No spying action active? | automatic |  | Selected (returns 0x25) | The character will have the rival spied on. out1 = {type 7, target id, 1, +0x10 price}, out2 is zeroed. | `ret = 0x25` |  | `ai_StartSpionage:33` |
 
 ## Events
 

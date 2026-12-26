@@ -112,6 +112,6 @@
   "notes": [
     "The function has no state of its own. The two states are the two outcomes of its test on the hour globals.",
     "Addresses: GOLD 0x005315f0, GOLDDE 0x005315c0, GOLDTL 0x00538060 and GOLDDETL 0x0051f960.",
-    "gm_LastGameTimeHour has three writers in GoldTL (rebrew binary xrefs): cm_ExSysMessage case 3, the host's set-time message, which pauses this callback, overwrites gm_GameTime from the packet and copies it into the snapshot at 0x007e1f70 (0x004c966d, cm_ExSysMessage:46-53); ls_LoadSavegame (0x00521aa6) and ls_WaitAndLoadNetSave (0x00525cc9). The local clock therefore stops at hour 23 until the host sends a time from a new day."
+    "gm_LastGameTimeHour has three writers in GoldTL (rebrew binary xrefs): cm_ExSysMessage case 3, the host's set-time message, which pauses this callback, overwrites gm_GameTime from the packet and copies it into the snapshot at 0x007e1f70 (0x004c966d, cm_ExSysMessage:39-46); ls_LoadSavegame (0x00521aa6) and ls_WaitAndLoadNetSave (0x00525cc9). The local clock therefore stops at hour 23 until the host sends a time from a new day."
   ]
 }

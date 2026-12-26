@@ -163,9 +163,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_ExecuteAction` | C source | EXACT | GOLDTL `0x004054b0` | [`character.c`](../../../../src/Develop/DieGildeAddOn/game/character.c) |
-| `ch_InitActionQueue` | C source | RELOC | GOLDTL `0x0040bde0` | [`ch_InitActionQueue.c`](../../../../src/Develop/DieGildeAddOn/game/ch_InitActionQueue.c) |
-| `ch_DeclareAction` | C source | RELOC | GOLDTL `0x00406210` | [`ch_DeclareAction.c`](../../../../src/Develop/DieGildeAddOn/game/ch_DeclareAction.c) |
+| `ch_ExecuteAction` | C source | EXACT | GOLDTL `0x004054b0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_InitActionQueue` | C source | RELOC | GOLDTL `0x0040bde0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_DeclareAction` | C source | RELOC | GOLDTL `0x00406210` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
 
 ## Sub-machines
 

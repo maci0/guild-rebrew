@@ -171,6 +171,6 @@
     "he_UpdateFest also has a case 1 (he_UpdateFest:117) that only sends cm_SendSetHE(-1). No code in the two source files sets action_state to 1, so the state is left out.",
     "In the branch where the room object is missing (g == 0, he_UpdateFest:92) the C reads g->ids[i]; this matches the recompiled bytes and is kept as is.",
     "Addresses: GOLD 0x00543a10, GOLDDE 0x005437c0, GOLDTL 0x0054b940 and GOLDDETL 0x00531de0.",
-    "Registered in he_RegisterEventHandlers:30 as kind 55."
+    "Registered in he_RegisterEventHandlers:58 as kind 55."
   ]
 }

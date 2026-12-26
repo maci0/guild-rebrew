@@ -352,7 +352,7 @@
       ],
       "returns": "0",
       "doc": "Offers whose principal does not exceed the shortfall score -1.",
-      "src": "ai_StartKreditNehmen:145"
+      "src": "ai_StartKreditNehmen:142"
     },
     {
       "from": "c-lender2",
@@ -362,7 +362,7 @@
         "ret = 0x33"
       ],
       "returns": "0x33",
-      "src": "ai_StartKreditNehmen:147",
+      "src": "ai_StartKreditNehmen:144",
       "doc": "An offer covers the shortfall. The loan is requested without a target building."
     }
   ],

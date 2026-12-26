@@ -5,9 +5,9 @@ typedef char* (*pagefn)(void);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/client_types.h"
 
-extern int d2_CompletedTutorialFlags[5];
 extern char str_empty[];
-extern int* const d2_TutorialState;
+extern int d2_TutorialStateData[32];
+int* const d2_TutorialState = d2_TutorialStateData;
 extern char* d2_TutorialNodeList;
 
 int* d2_CreateTutorialChapter1(void);
@@ -15,6 +15,8 @@ int* d2_CreateTutorialChapter2(void);
 void* d2_CreateTutorialChapter3(void);
 int* d2_CreateTutorialChapter4(void);
 int* d2_CreateTutorialChapter5(void);
+
+int d2_CompletedTutorialFlags[5] = {1, 1, 1, 1, 1};
 
 /* ADDRESS: GOLDTL 0x006a81f0 */
 /* ADDRESS: GOLDDETL 0x00652460 */

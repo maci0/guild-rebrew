@@ -43,9 +43,9 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Normal | poisoned |  | Just hit | The weapon wounds the fighter and its effect begins. A message tells the player. | `status = 4` | `d2_ShowStatusBanner` | `gm_ResolveDuelHit:117` |
-| 1 | Just hit | interval |  | Losing health | The fighter loses health and counts as fit again. | `status = 3`<br>`hits++` | `gm_LookupWeaponSpec` `cm_RequestReduceLifespan` | `0x004d0117` |
+| 1 | Just hit | interval |  | Losing health | The fighter loses health and counts as fit again. | `status = 3`<br>`hits++` | `gm_LookupWeaponSpec` `cm_RequestFightPoisonDamage` | `0x004d0117` |
 | 2 | Losing health | interval | `status == 2` | Normal | The effect wears off without further damage. | `status = 100` |  | `0x004d00c2` |
-| 3 | Losing health | interval |  | Losing health | The fighter loses health once more. | `status = status - 1`<br>`hits++` | `gm_LookupWeaponSpec` `cm_RequestReduceLifespan` | `0x004d0117` |
+| 3 | Losing health | interval |  | Losing health | The fighter loses health once more. | `status = status - 1`<br>`hits++` | `gm_LookupWeaponSpec` `cm_RequestFightPoisonDamage` | `0x004d0117` |
 | 4 | Just hit | poisoned |  | Just hit | A second hit changes nothing while the first is fresh. | `status = 4` |  | `gm_ResolveDuelHit:117` |
 | 5 | Losing health | poisoned |  | Just hit | A second hit starts the effect again. | `status = 4` |  | `gm_ResolveDuelHit:117` |
 
@@ -67,10 +67,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_UpdateCombatEffects` | C source | RELOC | GOLDTL `0x004d0070` | [`cut_UpdateCombatEffects.c`](../../../../src/Develop/DieGildeAddOn/game/cut_UpdateCombatEffects.c) |
-| `gm_ResolveDuelHit` | C source | RELOC | GOLDTL `0x004d4950` | [`gm_ResolveDuelHit.c`](../../../../src/Develop/DieGildeAddOn/game/gm_ResolveDuelHit.c) |
+| `cut_UpdateCombatEffects` | C source | RELOC | GOLDTL `0x004d0070` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
+| `gm_ResolveDuelHit` | C source | RELOC | GOLDTL `0x004d4950` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
 
 ## Notes
 
 - Damage can kill the fighter at any time; that end is handled in duel-hit-resolution and the battle winner check.
-- Each damaging interval passes (min + cut_RandMod(max - min)) * unit field +0x1c * 0.01 to cm_RequestReduceLifespan, with min and max the bytes +5 and +6 of weapon 0x16e's record; the host test compares cut_ActivePlayerEntity's id with the cutscene owner (0x004d0070-0x004d011c). All 32 context characters are processed in one pass.
+- Each damaging interval passes (min + cut_RandMod(max - min)) * unit field +0x1c * 0.01 to cm_RequestFightPoisonDamage, with min and max the bytes +5 and +6 of weapon 0x16e's record; the host test compares cut_ActivePlayerEntity's id with the cutscene owner (0x004d0070-0x004d011c). All 32 context characters are processed in one pass.

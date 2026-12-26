@@ -86,7 +86,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunSchwarzesBrettDialog` | native disassembly | RELOC | GOLDTL `0x005c1110` | [`d2_RunSchwarzesBrettDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunSchwarzesBrettDialog.c) |
+| `d2_RunSchwarzesBrettDialog` | native disassembly | RELOC | GOLDTL `0x005c1110` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Notes
 

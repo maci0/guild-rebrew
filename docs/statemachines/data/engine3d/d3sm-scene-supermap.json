@@ -148,7 +148,7 @@
   "notes": [
     "d3sm_GetObjectSuperMap is the same logic for the scene at obj+0x88 (d3sm_GetObjectSuperMap:1-35).",
     "gm_LoadCityMap writes scene+0xb0 directly after loading a city, with resolution 0x100 (0x80 for a floor of kind 0x40), so the city map does not go through this lazy path.",
-    "Other writers of scene+0xb0 for the active scene: cut_CleanupCutscene:38-40 and d2_RunParentProfessionSelection:233-235 free the map with d3sm_Destroy and zero it (ready to none outside the clear event); init_LoadGebaeudeScene:95-98 and init_LoadObjektScene:63-66 free it and rebuild it at once through d3sm_GetSceneSuperMap and d3sm_Rebuild; cut_SetupBattleArena:208-210 builds it directly with d3sm_CreateMap when it is 0.",
+    "Other writers of scene+0xb0 for the active scene: cut_CleanupCutscene:38-40 and d2_RunParentProfessionSelection:233-235 free the map with d3sm_Destroy and zero it (ready to none outside the clear event); init_LoadGebaeudeScene:97-100 and init_LoadObjektScene:63-66 free it and rebuild it at once through d3sm_GetSceneSuperMap and d3sm_Rebuild; cut_SetupBattleArena:209-211 builds it directly with d3sm_CreateMap when it is 0.",
     "When the universe flags are exactly 2, flags & ~2 is 0: the scene context is selected and d3_InitUniverse(0) runs, but the release and the reselection of the previous context are skipped (d3sm_GetSceneSuperMap:16-29), so that context stays selected. Whether flags 2 occur was not checked.",
     "The free in Gold d3_ClearAllSceneContexts (0x0050d490) was read from native code only: it walks 0x00fd7c50 in steps of 0x3e0 up to 0x00fe7450, which is scene+0xb0 of every context since d3_Universes is at 0x00fd7ba0, and calls d3sm_Destroy at 0x0050d527."
   ],

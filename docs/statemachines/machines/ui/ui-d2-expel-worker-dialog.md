@@ -126,7 +126,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_ShowExpelWorkerDialog` | C source | RELOC | GOLDTL `0x005d81f0` | [`d2_ShowExpelWorkerDialog.c`](../../../../src/Develop/Units/d2.v1/d2_ShowExpelWorkerDialog.c) |
+| `d2_ShowExpelWorkerDialog` | C source | RELOC | GOLDTL `0x005d81f0` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 
 ## Notes
 

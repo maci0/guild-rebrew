@@ -47,12 +47,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Awaiting the day | start | `exists == 0` | Over | The condemned person died before the day came. |  |  | `cut_PlayHinrichtung:21` |
-| 1 | Awaiting the day | start |  | Place of execution | The crowd gathers. In one of three cases it rains. |  | `cut_StartSceneCutscene` `evt_StartGfxScript` `d3_CreateSceneRain` | `cut_PlayHinrichtung:29` |
-| 2 | Place of execution | step | `is_host` | Execution | The host takes all health from the condemned person and the method is shown. | `alive = 0`<br>`wait_ms = method == 0 ? 14000 : method == 3 ? 15000 : method == 4 ? 10000 : 12000` | `gm_ApplyEntityHealthDelta` `evt_StartGfxScript` | `cut_PlayHinrichtung:76` |
-| 3 | Place of execution | step |  | Execution | Other machines only show the scene. | `wait_ms = method == 0 ? 14000 : method == 3 ? 15000 : method == 4 ? 10000 : 12000` | `evt_StartGfxScript` | `cut_PlayHinrichtung:78` |
-| 4 | Execution | step |  | End of the scene | The player has seen enough. |  | `cut_FadeToBlack` | `cut_PlayHinrichtung:94` |
-| 5 | End of the scene | step |  | Over | Music and weather return to normal. |  | `cut_CleanupCutscene` `msx_RestoreMusicIfAllowed` | `cut_PlayHinrichtung:101` |
+| 0 | Awaiting the day | start | `exists == 0` | Over | The condemned person died before the day came. |  |  | `cut_PlayHinrichtung:23` |
+| 1 | Awaiting the day | start |  | Place of execution | The crowd gathers. In one of three cases it rains. |  | `cut_StartSceneCutscene` `evt_StartGfxScript` `d3_CreateSceneRain` | `cut_PlayHinrichtung:31` |
+| 2 | Place of execution | step | `is_host` | Execution | The host takes all health from the condemned person and the method is shown. | `alive = 0`<br>`wait_ms = method == 0 ? 14000 : method == 3 ? 15000 : method == 4 ? 10000 : 12000` | `gm_ApplyEntityHealthDelta` `evt_StartGfxScript` | `cut_PlayHinrichtung:78` |
+| 3 | Place of execution | step |  | Execution | Other machines only show the scene. | `wait_ms = method == 0 ? 14000 : method == 3 ? 15000 : method == 4 ? 10000 : 12000` | `evt_StartGfxScript` | `cut_PlayHinrichtung:80` |
+| 4 | Execution | step |  | End of the scene | The player has seen enough. |  | `cut_FadeToBlack` | `cut_PlayHinrichtung:96` |
+| 5 | End of the scene | step |  | Over | Music and weather return to normal. |  | `cut_CleanupCutscene` `msx_RestoreMusicIfAllowed` | `cut_PlayHinrichtung:103` |
 
 ## Events
 
@@ -76,9 +76,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_PlayHinrichtung` | C source | RELOC | GOLDTL `0x004e1b00` | [`cut_PlayHinrichtung.c`](../../../../src/Develop/DieGildeAddOn/game/cut_PlayHinrichtung.c) |
+| `cut_PlayHinrichtung` | C source | RELOC | GOLDTL `0x004e1b00` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
 
 ## Notes
 
 - The order of the actors comes from the trial code, which puts the Catholic and the Protestant judge (gm_RichterKatholisch, gm_RichterEvangelisch) at places two and three. Their parts in this scene are inferred from the script arguments.
-- Rain is created only for weather 1 but removed for weather 1 and 2 (cut_PlayHinrichtung:96).
+- Rain is created only for weather 1 but removed for weather 1 and 2 (cut_PlayHinrichtung:98).

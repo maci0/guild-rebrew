@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 528 332" width="528" height="332" role="img" aria-labelledby="t d" data-machine="ai-buy-stall-goods-done-flag" data-key="9dd929504b60" data-body="0 74 528 258">
-<title id="t">Upkeep purchase done bit (f_1c8 bit 8)</title><desc id="d">Bit 8 of the Meister entity field +0x1c8 is tested at the top of ai_BuyStallGoods and set when a pass reaches the component purchase step. While it is set every call returns at once.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 528 332" width="528" height="332" role="img" aria-labelledby="t d" data-machine="ai-buy-stall-goods-done-flag" data-key="8c415ef3c1a6" data-body="0 74 528 258">
+<title id="t">Upkeep purchase done bit (f_1c8 bit 8)</title><desc id="d">Bit 8 of the Meister entity field +0x1c8 is tested at the top of ai_UpgradeMasterBuilding and set when a pass reaches the component purchase step. While it is set every call returns at once.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

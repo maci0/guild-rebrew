@@ -80,7 +80,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunStadtStatistikDialog` | C source | RELOC | GOLDTL `0x005d42e0` | [`d2_RunStadtStatistikDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunStadtStatistikDialog.c) |
+| `d2_RunStadtStatistikDialog` | C source | RELOC | GOLDTL `0x005d42e0` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 
 ## Notes
 

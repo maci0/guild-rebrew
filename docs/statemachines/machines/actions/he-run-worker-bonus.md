@@ -66,7 +66,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunWorkerBonus` | C source | RELOC | GOLDTL `0x00566b80` | [`he_RunWorkerBonus.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunWorkerBonus.c) |
+| `he_RunWorkerBonus` | C source | RELOC | GOLDTL `0x00566b80` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Notes
 

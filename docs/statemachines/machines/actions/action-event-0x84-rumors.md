@@ -71,8 +71,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunEvent0x84Rumors` | C source | RELOC | GOLDTL `0x00570250` | [`he_RunEvent0x84Rumors.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunEvent0x84Rumors.c) |
-| `he_InitEvent0x84Rumors` | C source | RELOC | GOLDTL `0x005701d0` | [`he_InitEvent0x84Rumors.c`](../../../../src/Develop/DieGildeAddOn/game/he_InitEvent0x84Rumors.c) |
+| `he_RunEvent0x84Rumors` | C source | RELOC | GOLDTL `0x00570250` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_InitEvent0x84Rumors` | C source | RELOC | GOLDTL `0x005701d0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Notes
 

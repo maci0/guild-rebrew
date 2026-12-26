@@ -110,8 +110,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RenderAllElements` | native disassembly | RELOC | GOLDTL `0x0046a110` | [`d2_RenderAllElements.c`](../../../../src/Develop/Units/d2.v1/d2_RenderAllElements.c) |
-| `d2_RenderFormToTextures` | native disassembly | RELOC | GOLDTL `0x00471490` | [`d2_RenderFormToTextures.c`](../../../../src/Develop/Units/d2.v1/d2_RenderFormToTextures.c) |
+| `d2_RenderAllElements` | native disassembly | RELOC | GOLDTL `0x0046a110` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
+| `d2_RenderFormToTextures` | native disassembly | RELOC | GOLDTL `0x00471490` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
 
 ## Sub-machines
 

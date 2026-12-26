@@ -42,9 +42,9 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | No glide | arm |  | Gliding | External write; the source line is the gate that reads it. | `steps = arm_steps`<br>`snapped = 0` |  | `ch_StepToTargetPosition:10` |
 | 1 | No glide | step |  | No glide | No glide is active, so the step does nothing. |  |  | `ch_StepToTargetPosition:10` |
-| 2 | Gliding | step | `reached` | No glide | The target vector is reset to d3_ZeroVec4. | `steps = 0`<br>`snapped = 1` | `d3_SetObjectPosition` `d3_SetNodePosition` | `ch_StepToTargetPosition:42` |
-| 3 | Gliding | step | `steps <= 1` | No glide | The budget ran out before the target was reached. The offset stays as it is. | `steps = 0`<br>`snapped = 0` | `d3_SetObjectPosition` | `ch_StepToTargetPosition:37` |
-| 4 | Gliding | step |  | Gliding | The character slides one step closer and one step of its budget is used up. | `steps--` | `d3_NormalizeVector` `d3_SetObjectPosition` | `ch_StepToTargetPosition:37` |
+| 2 | Gliding | step | `reached` | No glide | The target vector is reset to d3_ZeroVec4. | `steps = 0`<br>`snapped = 1` | `d3_SetObjectOffset` `d3_SetNodePosition` | `ch_StepToTargetPosition:42` |
+| 3 | Gliding | step | `steps <= 1` | No glide | The budget ran out before the target was reached. The offset stays as it is. | `steps = 0`<br>`snapped = 0` | `d3_SetObjectOffset` | `ch_StepToTargetPosition:37` |
+| 4 | Gliding | step |  | Gliding | The character slides one step closer and one step of its budget is used up. | `steps--` | `d3_NormalizeVector` `d3_SetObjectOffset` | `ch_StepToTargetPosition:37` |
 | 5 | Gliding | path-fail |  | No glide | When a walk finds no route the glide is cancelled at once. Offset and target position stay unchanged. | `steps = 0`<br>`snapped = 0` | `FindPath` | `ch_BuildWalkPath:113` |
 
 ## Events
@@ -68,8 +68,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_StepToTargetPosition` | C source | RELOC | GOLDTL `0x00405760` | [`ch_StepToTargetPosition.c`](../../../../src/Develop/DieGildeAddOn/game/ch_StepToTargetPosition.c) |
-| `ch_BuildWalkPath` | C source | RELOC | GOLDTL `0x004094c0` | [`ch_BuildWalkPath.c`](../../../../src/Develop/DieGildeAddOn/game/ch_BuildWalkPath.c) |
+| `ch_StepToTargetPosition` | C source | RELOC | GOLDTL `0x00405760` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_BuildWalkPath` | C source | RELOC | GOLDTL `0x004094c0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
 
 ## Notes
 

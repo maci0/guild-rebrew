@@ -43,10 +43,10 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | frame | `!on_slider` | Not touching a slider | No enabled slider is under the mouse, so nothing happens. |  |  | `d2_HandleSliderInput:27` |
-| 1 | any state | frame | `held && on_bar` | Dragging the bar | The value is computed from the mouse position along the bar (horizontal with flag 2, vertical with flag 1) and clamped. | `x = mouse_value`<br>`value = x < lo ? lo : ((has_limit && x > limit) ? limit : (x > hi ? hi : x))` |  | `d2_HandleSliderInput:62` |
-| 2 | any state | frame | `pressed && arrow == 1` | Stepped by an arrow | A click on the first arrow lowers the value by one. | `x = value - 1`<br>`value = x < lo ? lo : ((has_limit && x > limit) ? limit : (x > hi ? hi : x))` |  | `d2_HandleSliderInput:127` |
-| 3 | any state | frame | `pressed && arrow == 2` | Stepped by an arrow | A click on the second arrow raises the value by one. | `x = value + 1`<br>`value = x < lo ? lo : ((has_limit && x > limit) ? limit : (x > hi ? hi : x))` |  | `d2_HandleSliderInput:130` |
-| 4 | any state | frame |  | Not touching a slider | The mouse is on the slider but neither drags nor clicks an arrow. |  |  | `d2_HandleSliderInput:103` |
+| 1 | any state | frame | `held && on_bar` | Dragging the bar | The value is computed from the mouse position along the bar (horizontal with flag 2, vertical with flag 1) and clamped. | `x = mouse_value`<br>`value = x < lo ? lo : ((has_limit && x > limit) ? limit : (x > hi ? hi : x))` |  | `d2_HandleSliderInput:75` |
+| 2 | any state | frame | `pressed && arrow == 1` | Stepped by an arrow | A click on the first arrow lowers the value by one. | `x = value - 1`<br>`value = x < lo ? lo : ((has_limit && x > limit) ? limit : (x > hi ? hi : x))` |  | `d2_HandleSliderInput:144` |
+| 3 | any state | frame | `pressed && arrow == 2` | Stepped by an arrow | A click on the second arrow raises the value by one. | `x = value + 1`<br>`value = x < lo ? lo : ((has_limit && x > limit) ? limit : (x > hi ? hi : x))` |  | `d2_HandleSliderInput:147` |
+| 4 | any state | frame |  | Not touching a slider | The mouse is on the slider but neither drags nor clicks an arrow. |  |  | `d2_HandleSliderInput:119` |
 
 ## Events
 
@@ -81,6 +81,6 @@ stateDiagram-v2
 
 - RELOC in GOLDTL and GOLDDETL (694 bytes). The GOLD binary (0x00477b90, 807 bytes) has the tests, clamps and arrow steps of the GOLD branch of the C body: the capture global 0x5febcc (0x00477ba0 to 0x00477bb9, set at 0x00477cb9), the drag tests for flags 2 and 1, the clamp to min, limit (flag 0x10) and max, and the reversed arrow direction for horizontal sliders (0x00477e46 to 0x00477e6d). The vertical drag position (0x00477d62) does not subtract the bar height.
 - A drag and an arrow step can both run in the same call. The model takes the drag first.
-- The arrow step clamps with the flags word and the limit that only the drag block loads (d2_HandleSliderInput:53,57; native stack slots esp+8 and esp+0x20 read at 0x004742b4 and 0x004742bb). In a call where the button counts as pressed or double clicked but not held, the flag 0x10 limit test reads whatever those stack slots hold. Whether io_LeftButtonPressed can be set without io_LeftButtonHeld was not checked.
+- The arrow step clamps with the flags word and the limit that only the drag block loads (d2_HandleSliderInput:65,69; native stack slots esp+8 and esp+0x20 read at 0x004742b4 and 0x004742bb). In a call where the button counts as pressed or double clicked but not held, the flag 0x10 limit test reads whatever those stack slots hold. Whether io_LeftButtonPressed can be set without io_LeftButtonHeld was not checked.
 - Per the GOLD branch of the C body, GOLD keeps the dragged slider captured in a global at 0x5febcc while the button is held and reverses the arrow direction for horizontal sliders. The add-on editions have no capture.
 - When the slider's window is itself being dragged (owner +0x198), the stored capture coordinates replace the live mouse position.

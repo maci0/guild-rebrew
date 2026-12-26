@@ -45,7 +45,7 @@ stateDiagram-v2
 | 1 | Extension ordered | try |  | May it upgrade? | The AI asks again, for the same or another building. |  |  | `gm_TryAutoUpgradeBuildingSlots:1` |
 | 2 | May it upgrade? | automatic | `!has_building \|\| used \|\| roll < chance` | Idle | No building, already upgraded this round, or the roll failed. |  | `gm_RandomMod` | `gm_TryAutoUpgradeBuildingSlots:20` |
 | 3 | May it upgrade? | automatic | `(room_x <= 0 && room_y <= 0) \|\| budget < 24000` | Idle | The home is at its size limit, counting extensions already under way, or the dynasty cannot afford it. |  | `he_StartHandlungSearch` `he_fn_Handlung` | `gm_TryAutoUpgradeBuildingSlots:37` |
-| 4 | May it upgrade? | automatic |  | Extension ordered | The extension is ordered in each direction that has room. 0x1f40 (8000) is moved from the home owner, the budget drops by 8000 per direction and the round latch is set. | `bought = (room_x != 0) + (room_y != 0)`<br>`budget -= bought * 8000`<br>`used = 1` | `cm_SendLogAction` `cm_SendCopyEntityData` `cm_RequestMoveCredits` `main_GetLanguage` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `cm_SendTraceEnd` | `gm_TryAutoUpgradeBuildingSlots:94` |
+| 4 | May it upgrade? | automatic |  | Extension ordered | The extension is ordered in each direction that has room. 0x1f40 (8000) is moved from the home owner, the budget drops by 8000 per direction and the round latch is set. | `bought = (room_x != 0) + (room_y != 0)`<br>`budget -= bought * 8000`<br>`used = 1` | `cm_SendLogAction` `cm_SendCopyEntityData` `cm_RequestMoveCredits` `main_GetLanguage` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `cm_SendTraceEnd` | `gm_TryAutoUpgradeBuildingSlots:95` |
 
 ## Events
 
@@ -70,7 +70,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_TryAutoUpgradeBuildingSlots` | C source | RELOC | GOLDTL `0x00487970` | [`gm_TryAutoUpgradeBuildingSlots.c`](../../../../src/Develop/DieGildeAddOn/game/gm_TryAutoUpgradeBuildingSlots.c) |
+| `gm_TryAutoUpgradeBuildingSlots` | C source | RELOC | GOLDTL `0x00487970` | [`ai_meister_ops.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister_ops.c) |
 
 ## Notes
 

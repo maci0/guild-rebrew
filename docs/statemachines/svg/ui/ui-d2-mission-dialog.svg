@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 989 982" width="989" height="982" role="img" aria-labelledby="t d" data-machine="ui-d2-mission-dialog" data-key="0eb5cb416813" data-body="0 74 989 908">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 989 982" width="989" height="982" role="img" aria-labelledby="t d" data-machine="ui-d2-mission-dialog" data-key="fa054a3ce615" data-body="0 74 989 908">
 <title id="t">Mission end dialog</title><desc id="d">Modal dialog shown when the local player's mission job is found in gm_MissionJobs. It clears the job, replays the briefing, then offers up to three buttons: next mission (only for level 0 to 3), back to the game, and quit. After the loop it either allocates the next mission and shows its spec, exits to the game loop, or just returns.</desc>
 <style>
 .fa-bg{fill:#0a1130}

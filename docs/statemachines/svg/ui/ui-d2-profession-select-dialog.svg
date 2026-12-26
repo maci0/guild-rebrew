@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 948 708" width="948" height="708" role="img" aria-labelledby="t d" data-machine="ui-d2-profession-select-dialog" data-key="512b1644287a" data-body="0 74 948 634">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 948 708" width="948" height="708" role="img" aria-labelledby="t d" data-machine="ui-d2-profession-select-dialog" data-key="056fc733b37d" data-body="0 74 948 634">
 <title id="t">Profession select dialog</title><desc id="d">Modal dialog that lets a character of type 6 pick one of 15 profession buttons (ids 0x5a2 to 0x5b0). A left click on a button is refused while a type 0x26 action of the local player runs. Otherwise the choice is checked against the action point cost (4 for an available profession, 8 for a locked slot), confirmed in a message box and sent as a level change plus an action point charge. It returns 0x10 after a confirmed change, else 0.</desc>
 <style>
 .fa-bg{fill:#0a1130}

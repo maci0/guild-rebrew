@@ -63,7 +63,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunRoomUpgradeDialog` | C source | RELOC | GOLDTL `0x005c2a40` | [`d2_RunRoomUpgradeDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunRoomUpgradeDialog.c) |
+| `d2_RunRoomUpgradeDialog` | C source | RELOC | GOLDTL `0x005c2a40` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Notes
 

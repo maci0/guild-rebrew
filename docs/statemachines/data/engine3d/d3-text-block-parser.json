@@ -108,7 +108,7 @@
       "event": "line",
       "guard": "eof",
       "doc": "The file ended inside the block; the block end handler is not called in this case.",
-      "src": "d3_ParseTextBlock:14"
+      "src": "d3_ParseTextBlock:15"
     },
     {
       "from": "reading",
@@ -116,7 +116,7 @@
       "event": "line",
       "guard": "closes",
       "doc": "A line starting with '}' ends the block and the table's second entry (index 1) runs as the block end handler.",
-      "src": "d3_ParseTextBlock:17"
+      "src": "d3_ParseTextBlock:18"
     },
     {
       "from": "reading",
@@ -124,7 +124,7 @@
       "event": "line",
       "guard": "known && leaf",
       "doc": "A value line: its handler takes the rest of the line with strtok. d3_ParseMatBlendMode is one such handler: it stores material blend mode 0 by default, 1 for MIX and 2 for ADD.",
-      "src": "d3_ParseTextBlock:27"
+      "src": "d3_ParseTextBlock:28"
     },
     {
       "from": "reading",
@@ -135,7 +135,7 @@
         "d3_ParseTextBlock"
       ],
       "doc": "A nested block keyword: a recursive call parses it with the entry's sub table, or with the same table when the entry has none.",
-      "src": "d3_ParseTextBlock:30"
+      "src": "d3_ParseTextBlock:31"
     },
     {
       "from": "reading",
@@ -146,14 +146,14 @@
         "skip_depth = 1"
       ],
       "doc": "An unknown keyword that opens a block: skipping starts at depth 1.",
-      "src": "d3_ParseTextBlock:37"
+      "src": "d3_ParseTextBlock:38"
     },
     {
       "from": "reading",
       "to": "reading",
       "event": "line",
       "doc": "An unknown single line is ignored.",
-      "src": "d3_ParseTextBlock:50"
+      "src": "d3_ParseTextBlock:51"
     },
     {
       "from": "skipping",
@@ -164,7 +164,7 @@
         "skip_depth = 0"
       ],
       "doc": "The unknown block is closed; normal parsing resumes.",
-      "src": "d3_ParseTextBlock:48"
+      "src": "d3_ParseTextBlock:49"
     },
     {
       "from": "skipping",
@@ -175,7 +175,7 @@
         "skip_depth -= 1"
       ],
       "doc": "A nested block inside the skipped block closes.",
-      "src": "d3_ParseTextBlock:45"
+      "src": "d3_ParseTextBlock:46"
     },
     {
       "from": "skipping",
@@ -186,18 +186,18 @@
         "skip_depth += 1"
       ],
       "doc": "A nested block inside the skipped block opens.",
-      "src": "d3_ParseTextBlock:42"
+      "src": "d3_ParseTextBlock:43"
     },
     {
       "from": "skipping",
       "to": "skipping",
       "event": "line",
       "doc": "Any other line of the skipped block is discarded.",
-      "src": "d3_ParseTextBlock:39"
+      "src": "d3_ParseTextBlock:40"
     }
   ],
   "notes": [
-    "The skip loop does not test for the end of the file: a null line is dereferenced at d3_ParseTextBlock:40. A truncated file inside an unknown block therefore crashes instead of ending the parse.",
+    "The skip loop does not test for the end of the file: a null line is dereferenced at d3_ParseTextBlock:41. A truncated file inside an unknown block therefore crashes instead of ending the parse.",
     "d3_FinalizeMeshSection (0x0044d550) has the same body as d3_FinalizeBinMeshSection. It is the *DONE* handler (entry 1) of the 7 entry text mesh table at 0x0067b370 (*INIT* with no handler, *DONE*, TIME_INDEX, NUM_VERTICES and the others), which the MESH keyword entry at 0x0067b3f4 names as its sub table. The parser calls it when the MESH block's closing brace is read.",
     "d3_ParseTextBlock has only a GOLDTL address."
   ]

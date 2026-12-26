@@ -60,7 +60,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_HandleDebugCameraHotkeys` | native disassembly | RELOC | GOLDTL `0x00448b10` | [`d3_HandleDebugCameraHotkeys.c`](../../../../src/Develop/Units/d3/d3_HandleDebugCameraHotkeys.c) |
+| `d3_HandleDebugCameraHotkeys` | native disassembly | RELOC | GOLDTL `0x00448b10` | [`d3_debug_object_input.c`](../../../../src/Develop/Units/d3/d3_debug_object_input.c) |
 
 ## Notes
 

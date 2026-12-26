@@ -81,13 +81,13 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_SpawnObject` | C source | RELOC | GOLDTL `0x00439750` | [`d3_SpawnObject.c`](../../../../src/Develop/Units/d3/d3_SpawnObject.c) |
+| `d3_SpawnObject` | C source | RELOC | GOLDTL `0x00439750` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
 | `d3_CreateSceneModelObject` | C source | RELOC | GOLD `0x00446e10` | [`d3_interface.c`](../../../../src/Develop/Units/d3/d3_interface.c) |
 
 ## Sub-machines
 
 - [Animation weight blend start](d3-anim-weight-blend-start.md): d3_StartAnimWeightBlend stores a weight ramp (from, to, start tick, end tick) on an animation record and sets the current weight for the present tick: the start weight before the ramp, a linear mix inside it, the end weight after it.
-- [Attach point binding and child pose](d3-child-anim-pose.md): A child object can follow a named attach point of its parent model (for example d3_LeftHand, d3_RightHand, d3_Head). d3_StartChildAnimByName binds the name, and d3_UpdateObjectAnimPose places every bound child from the blended animation tracks or from the rest pose.
+- [Attach point binding and child pose](d3-child-anim-pose.md): A child object can follow a named attach point of its parent model (for example d3_LeftHand, d3_RightHand, d3_Head). d3_AttachChildToParentPoint binds the name, and d3_UpdateObjectAnimPose places every bound child from the blended animation tracks or from the rest pose.
 - [GOLD model object creation](d3-spawn-model-object.md): GOLD d3_CreateSceneModelObject creates a kind 4 node, loads the model of the same name on demand, assigns the mesh, loads all LOD textures and places the object. A model without a first LOD mesh disposes the node again.
 - [Node kind 5 and 6 switch](d3-object-highlight-mode.md): d3_SetHighlightMode visits every scene node with mask 6 and switches r named nodes between kind 5 and kind 6, then relights the scene. The graphics options call it with 0 or 1.
 - [Object LOD page selection](d3-object-lod-select.md): d3_SelectObjectLod picks one LOD page of a model: a forced index from two flag bits, otherwise the camera distance scaled to the LOD count. When the pick differs from the page stored on the object it raises a changed flag, and the mesh update stores the new page.

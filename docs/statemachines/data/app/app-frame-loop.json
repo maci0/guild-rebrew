@@ -209,7 +209,7 @@
         "result = handler_ok"
       ],
       "doc": "The handler stack decided whether the calling loop may continue.",
-      "src": "main_RunFrameLoop:68"
+      "src": "main_RunFrameLoop:64"
     },
     {
       "from": "simulate",
@@ -225,7 +225,7 @@
         "cm_ExecCommand"
       ],
       "doc": "Game logic that must run every frame has run: queued character actions, cutscenes and network commands.",
-      "src": "main_RunFrameLoop:103"
+      "src": "main_RunFrameLoop:99"
     },
     {
       "from": "overlay-count",
@@ -239,7 +239,7 @@
         "ProcessActiveContexts"
       ],
       "doc": "The draw permission for this frame is fixed.",
-      "src": "main_RunFrameLoop:128"
+      "src": "main_RunFrameLoop:124"
     },
     {
       "from": "scene",
@@ -255,7 +255,7 @@
         "d3_RenderDefaultFrame"
       ],
       "doc": "The town or interior was rendered, unless drawing is blocked.",
-      "src": "main_RunFrameLoop:134"
+      "src": "main_RunFrameLoop:130"
     },
     {
       "from": "world",
@@ -285,7 +285,7 @@
         "sb_UpdateVoices"
       ],
       "doc": "Characters moved, weather and sound were updated.",
-      "src": "main_RunFrameLoop:153"
+      "src": "main_RunFrameLoop:149"
     },
     {
       "from": "picking",
@@ -304,7 +304,7 @@
         "d2_UpdateSceneTooltip"
       ],
       "doc": "The object under the mouse was determined and clicks on the scene were handled.",
-      "src": "main_RunFrameLoop:236"
+      "src": "main_RunFrameLoop:232"
     },
     {
       "from": "draw",
@@ -327,7 +327,7 @@
         "d2_SweepFadeOverlays"
       ],
       "doc": "With a positive modal count or without bit 0x80 nothing is drawn; d2_SweepFadeOverlays runs instead when inside a building.",
-      "src": "main_RunFrameLoop:327"
+      "src": "main_RunFrameLoop:323"
     },
     {
       "from": "mouse",
@@ -338,7 +338,7 @@
         "d2_UpdateViewportCenter"
       ],
       "doc": "New mouse movement and button events were read from DirectInput for the next frame.",
-      "src": "main_RunFrameLoop:379"
+      "src": "main_RunFrameLoop:375"
     },
     {
       "from": "present",
@@ -351,7 +351,7 @@
         "d3_PresentFrame"
       ],
       "doc": "The frame is complete and is shown to the player.",
-      "src": "main_RunFrameLoop:386"
+      "src": "main_RunFrameLoop:382"
     },
     {
       "from": "present",
@@ -360,7 +360,7 @@
         "presented = 0"
       ],
       "doc": "Drawing was blocked or not requested, so the screen keeps its old picture.",
-      "src": "main_RunFrameLoop:385"
+      "src": "main_RunFrameLoop:381"
     },
     {
       "from": "hotkeys",
@@ -379,7 +379,7 @@
         "main_ProcessGameHotkeys"
       ],
       "doc": "Keyboard shortcuts and HUD button clicks were handled.",
-      "src": "main_RunFrameLoop:389"
+      "src": "main_RunFrameLoop:385"
     },
     {
       "from": "round-end",
@@ -392,7 +392,7 @@
         "d2_ShowMissionDoneDialog"
       ],
       "doc": "The frame counter went up and the checks for round end and mission end ran.",
-      "src": "main_RunFrameLoop:492"
+      "src": "main_RunFrameLoop:488"
     },
     {
       "from": "saves",
@@ -406,12 +406,12 @@
         "cm_SaveGameAndWait"
       ],
       "doc": "Pending saves were written and the caller learns whether its loop goes on.",
-      "src": "main_RunFrameLoop:521"
+      "src": "main_RunFrameLoop:517"
     }
   ],
   "notes": [
     "Addresses: GOLD 0x005309d0, GOLDDE 0x005309a0, GOLDTL 0x005373e0 and GOLDDETL 0x0051ed60. main_RunFrameLoop holds one body with small REBREW_GOLD branches.",
-    "hotkeys_ran also needs d2_HudThemeResourceId != -1 and main_FrameLoopDepth == main_BaseFrameLoopDepth (main_RunFrameLoop:429); the simulator output shows the flag part only.",
-    "The mission overlay check at main_RunFrameLoop:513 runs d2_ShowMissionDoneDialog(0x65fff) once per frame while gm_ActiveMissionEntityId != -1 in the world HUD, guarded against re-entry by main_HudOverlayTriggered."
+    "hotkeys_ran also needs d2_HudThemeResourceId != -1 and main_FrameLoopDepth == main_BaseFrameLoopDepth (main_RunFrameLoop:425); the simulator output shows the flag part only.",
+    "The mission overlay check at main_RunFrameLoop:509 runs d2_ShowMissionDoneDialog(0x65fff) once per frame while gm_ActiveMissionEntityId != -1 in the world HUD, guarded against re-entry by main_HudOverlayTriggered."
   ]
 }

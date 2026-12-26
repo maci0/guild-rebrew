@@ -164,7 +164,7 @@
         "main_ExitToFrameHandler"
       ],
       "doc": "The day is over: the player sees message box txt_TextEntries[0x81] (flags 0xc4) and all windows close so that the round can end. Sets main_LoopFlags |= 0x100000 and unwinds to main_RunGameLoop.",
-      "src": "main_RunFrameLoop:497"
+      "src": "main_RunFrameLoop:493"
     },
     {
       "from": "idle",
@@ -175,7 +175,7 @@
         "main_ExitToFrameHandler"
       ],
       "doc": "The player ends the round by hand while controlling all characters; no message box is shown.",
-      "src": "main_RunFrameLoop:413"
+      "src": "main_RunFrameLoop:409"
     },
     {
       "from": "idle",
@@ -186,7 +186,7 @@
         "main_RunAdvanceGameDialog"
       ],
       "doc": "Without gm_AllEntitiesControllable the key opens the fast-forward dialog instead.",
-      "src": "main_RunFrameLoop:410"
+      "src": "main_RunFrameLoop:406"
     },
     {
       "from": "requested",
@@ -197,7 +197,7 @@
         "close_world_hud = 1"
       ],
       "doc": "The world HUD loop is told to close so the round can end.",
-      "src": "main_RunFrameLoop:509"
+      "src": "main_RunFrameLoop:505"
     },
     {
       "from": "requested",

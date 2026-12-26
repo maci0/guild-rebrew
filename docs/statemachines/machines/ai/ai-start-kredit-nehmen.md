@@ -90,8 +90,8 @@ stateDiagram-v2
 | 16 | Lender and offers? | automatic |  | Selected (returns 0x33) | Score per offer: (law 0xe value - 2) / rate * (days * scale) * principal. The bounds check at ai_StartKreditNehmen:90-94 never rejects. | `loan_target = 1`<br>`ret = 0x33`<br>returns `0x33` | `gm_GetLawEntry` | `ai_StartKreditNehmen:95` |
 | 17 | Lender and offers? | automatic | `!lender_found` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartKreditNehmen:118` |
 | 18 | Lender and offers? | automatic | `offers <= 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_GenerateLoanOffers` | `ai_StartKreditNehmen:123` |
-| 19 | Lender and offers? | automatic | `best_offer < 0 \|\| best_offer > 2` | Rejected (returns 0) | Offers whose principal does not exceed the shortfall score -1. | returns `0` | `gm_GetLawEntry` | `ai_StartKreditNehmen:145` |
-| 20 | Lender and offers? | automatic |  | Selected (returns 0x33) | An offer covers the shortfall. The loan is requested without a target building. | `loan_target = 0`<br>`ret = 0x33`<br>returns `0x33` |  | `ai_StartKreditNehmen:147` |
+| 19 | Lender and offers? | automatic | `best_offer < 0 \|\| best_offer > 2` | Rejected (returns 0) | Offers whose principal does not exceed the shortfall score -1. | returns `0` | `gm_GetLawEntry` | `ai_StartKreditNehmen:142` |
+| 20 | Lender and offers? | automatic |  | Selected (returns 0x33) | An offer covers the shortfall. The loan is requested without a target building. | `loan_target = 0`<br>`ret = 0x33`<br>returns `0x33` |  | `ai_StartKreditNehmen:144` |
 
 ## Events
 

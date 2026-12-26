@@ -247,7 +247,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The player orders the beating. gm_SelectRandomEntityCandidate picks one building at random from the target's home building, the building the target is in, and up to 16 randomly found buildings of 20 building types; its id goes into the action at +0x58. The action (type 0x1a, player, visited building, target at +0x60, price at +0x84) is sent and message 0x1709 confirms it.",
-      "src": "d2_RunBeatupDialog:85"
+      "src": "d2_RunBeatupDialog:80"
     },
     {
       "from": "open",

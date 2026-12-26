@@ -140,8 +140,8 @@ stateDiagram-v2
 | 23 | 4 Wait for the player's action | step | `can_run && !popup_focused && node_kind != 2 && input_is_timer && timer_elapsed` | Lesson defined next state | A lesson of input type 3 completes by time alone: after lesson +0x44 ticks it moves to the state it names. The completion flag state[0xb] is set at the same time, so no completion banner or voice line follows. | `banner_shown = 1` | `d2_DispatchTutorialInput` | `d2_DispatchTutorialInput:23` |
 | 24 | 4 Wait for the player's action | step | `can_run && !popup_focused && input_is_timer` | 4 Wait for the player's action | Timer type lesson whose wait has not run out: nothing is shown, the step only polls the timer. |  | `d2_DispatchTutorialInput` | `0x0057e31c` |
 | 25 | 4 Wait for the player's action | step | `can_run && !popup_focused` | 4 Wait for the player's action | Still waiting for the player. The hint box is shown or hidden on its timers and kept in front. |  | `d2_ShowTutorialInlineForm` `d2_HideTutorialHint` `d2_BringFormToFront` | `0x0057e31c` |
-| 26 | 4 Wait for the player's action | input-press | `node_kind == 2 && mode == 1` | 5 Start cue boxes | Kind 2 lesson before its cues: the expected input arrived, so the cue chain starts on the next step. | `resume = 5` |  | `d2_DispatchTutorialInput:53` |
-| 27 | 4 Wait for the player's action | input-press | `node_kind == 2 && mode == 3` | 9 Action in progress | Kind 2 lesson after its cues: the player began the taught action, the prompt and arrow appear. | `resume = 9` |  | `d2_DispatchTutorialInput:106` |
+| 26 | 4 Wait for the player's action | input-press | `node_kind == 2 && mode == 1` | 5 Start cue boxes | Kind 2 lesson before its cues: the expected input arrived, so the cue chain starts on the next step. | `resume = 5` |  | `d2_DispatchTutorialInput:54` |
+| 27 | 4 Wait for the player's action | input-press | `node_kind == 2 && mode == 3` | 9 Action in progress | Kind 2 lesson after its cues: the player began the taught action, the prompt and arrow appear. | `resume = 9` |  | `d2_DispatchTutorialInput:107` |
 | 28 | 4 Wait for the player's action | input-press | `node_kind != 2` | Lesson defined next state | Simple lesson: the expected input arrived, the lesson moves to the state it names. |  |  | `d2_DispatchTutorialInput:34` |
 | 29 | 4 Wait for the player's action | input-release | `node_kind != 2` | 11 Linger | Simple lesson: the expected input arrived with the release flag, the lesson goes straight to linger. | `resume = 11` |  | `d2_DispatchTutorialInput:37` |
 | 30 | 4 Wait for the player's action | lesson-event-done |  | 11 Linger | A lesson filter saw its completing event (a building of category 0xa selected, action 0x110 started, or room 0x74 entered) and ends the lesson. | `resume = 11` |  | `d2_UpdateTutCh1Cat0aStep:4` |
@@ -153,12 +153,12 @@ stateDiagram-v2
 | 36 | 7 Cue boxes finished | step | `can_run && !popup_focused && has_alt_input` | 9 Action in progress | The cue form is closed and the clock resumes. The lesson has a second input, so the player now acts with prompt and arrow. | `mode = 3`<br>`resume = 9`<br>`ret = 0` | `d2_ShowTutorialStep` | `0x0057e4b4` |
 | 37 | 7 Cue boxes finished | step | `can_run && !popup_focused` | 10 Completion countdown | The cue form is closed and the clock resumes. With no second input the lesson counts as done and the countdown starts. | `mode = 3`<br>`resume = 10`<br>`banner_shown = !has_banner`<br>`ret = 0` | `d2_ShowTutorialStep` | `0x0057e4b4` |
 | 38 | 9 Action in progress | step | `can_run && !popup_focused` | 9 Action in progress | The step message is shown once, kept in front, and the arrow animation advances. |  | `d2_ShowTutorialStepMessage` `d2_UpdateTutorialArrow` `d2_BringFormToFront` | `0x0057e52c` |
-| 39 | 9 Action in progress | alt-input | `node_kind == 2 && mode == 3` | 10 Completion countdown | The player used the control the arrow pointed at. The lesson goal is reached. | `resume = 10` |  | `d2_DispatchTutorialInput:76` |
-| 40 | 9 Action in progress | input-release | `node_kind == 2` | 4 Wait for the player's action | The player left the action without finishing it. Prompt and arrow are removed and the lesson waits again. | `resume = 4` | `d2_HideTutorialPrompt` `d2_UpdateTutorialArrow` | `d2_DispatchTutorialInput:85` |
+| 39 | 9 Action in progress | alt-input | `node_kind == 2 && mode == 3` | 10 Completion countdown | The player used the control the arrow pointed at. The lesson goal is reached. | `resume = 10` |  | `d2_DispatchTutorialInput:77` |
+| 40 | 9 Action in progress | input-release | `node_kind == 2` | 4 Wait for the player's action | The player left the action without finishing it. Prompt and arrow are removed and the lesson waits again. | `resume = 4` | `d2_HideTutorialPrompt` `d2_UpdateTutorialArrow` | `d2_DispatchTutorialInput:86` |
 | 41 | 10 Completion countdown | step | `can_run && !popup_focused && timer_elapsed` | 11 Linger | The countdown ran out. Camera and UI modes end, open dialogs are asked to close and the lesson lingers. | `resume = 11` | `d3_EndCameraAndUiMode` | `0x0057e597` |
 | 42 | 10 Completion countdown | step | `can_run && !popup_focused && !banner_shown && has_banner` | 10 Completion countdown | First pass with a banner text: the status banner shows the completion text, its voice line plays and the page is rebuilt. | `banner_shown = 1`<br>`ret = 0` | `d2_ShowStatusBanner` `d3snd_PlaySoundEffect` `d2_ShowTutorialPage` | `0x0057e597` |
 | 43 | 10 Completion countdown | step | `can_run && !popup_focused` | 10 Completion countdown | The countdown keeps running. |  |  | `0x0057e597` |
-| 44 | 10 Completion countdown | input-release | `node_kind == 2 && mode == 3` | 11 Linger | The player closed the taught action during the countdown, which ends it early. | `resume = 11` |  | `d2_DispatchTutorialInput:98` |
+| 44 | 10 Completion countdown | input-release | `node_kind == 2 && mode == 3` | 11 Linger | The player closed the taught action during the countdown, which ends it early. | `resume = 11` |  | `d2_DispatchTutorialInput:99` |
 | 45 | 10 Completion countdown | input-release | `node_kind != 2` | 11 Linger | Simple lesson in its countdown: the expected input arrives with the release flag, which sends the lesson straight to linger. | `resume = 11` |  | `d2_DispatchTutorialInput:37` |
 | 46 | 10 Completion countdown | input-press | `node_kind != 2` | Lesson defined next state | Simple lesson in its countdown: the expected input arrives again and the lesson moves to the state it names. |  |  | `d2_DispatchTutorialInput:34` |
 | 47 | 11 Linger | step | `can_run && !popup_focused && timer_elapsed` | 12 Advance to next lesson | The linger time ran out. Camera and UI modes end and open dialogs are asked to close. | `resume = 12` | `d3_EndCameraAndUiMode` | `0x0057e6a8` |
@@ -205,16 +205,16 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_StepTutorialStateMachine` | native disassembly | RELOC | GOLDTL `0x0057e0a0` | [`d2_StepTutorialStateMachine.c`](../../../../src/Develop/Units/d2.v1/d2_StepTutorialStateMachine.c) |
-| `d2_StartTutorial` | C source | RELOC | GOLDTL `0x00580a30` | [`d2_StartTutorial.c`](../../../../src/Develop/Units/d2.v1/d2_StartTutorial.c) |
-| `d2_DispatchTutorialInput` | C source | RELOC | GOLDTL `0x0057e880` | [`d2_DispatchTutorialInput.c`](../../../../src/Develop/Units/d2.v1/d2_DispatchTutorialInput.c) |
-| `d2_DispatchTutorialEvent` | C source | RELOC | GOLDTL `0x0057eba0` | [`d2_DispatchTutorialEvent.c`](../../../../src/Develop/Units/d2.v1/d2_DispatchTutorialEvent.c) |
-| `d2_PollTutorialVoiceDone` | C source | RELOC | GOLDTL `0x00580290` | [`d2_PollTutorialVoiceDone.c`](../../../../src/Develop/Units/d2.v1/d2_PollTutorialVoiceDone.c) |
-| `d2_CheckTutorialCueClicked` | C source | RELOC | GOLDTL `0x00580960` | [`d2_CheckTutorialCueClicked.c`](../../../../src/Develop/Units/d2.v1/d2_CheckTutorialCueClicked.c) |
-| `d2_UpdateTutCh1Cat0aStep` | C source | RELOC | GOLDTL `0x0057f030` | [`d2_UpdateTutCh1Cat0aStep.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateTutCh1Cat0aStep.c) |
-| `d2_UpdateTutCh2Action110Step` | C source | RELOC | GOLDTL `0x0057f1d0` | [`d2_UpdateTutCh2Action110Step.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateTutCh2Action110Step.c) |
-| `d2_UpdateTutCh2Node74Step` | C source | RELOC | GOLDTL `0x0057f3e0` | [`d2_UpdateTutCh2Node74Step.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateTutCh2Node74Step.c) |
-| `d2_ShutdownTutorial` | C source | RELOC | GOLDTL `0x00580c20` | [`d2_ShutdownTutorial.c`](../../../../src/Develop/Units/d2.v1/d2_ShutdownTutorial.c) |
+| `d2_StepTutorialStateMachine` | native disassembly | RELOC | GOLDTL `0x0057e0a0` | [`d2_tutorial_sm.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial_sm.c) |
+| `d2_StartTutorial` | C source | RELOC | GOLDTL `0x00580a30` | [`d2_tutorial.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial.c) |
+| `d2_DispatchTutorialInput` | C source | RELOC | GOLDTL `0x0057e880` | [`d2_tutorial_sm.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial_sm.c) |
+| `d2_DispatchTutorialEvent` | C source | RELOC | GOLDTL `0x0057eba0` | [`d2_tutorial_sm.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial_sm.c) |
+| `d2_PollTutorialVoiceDone` | C source | RELOC | GOLDTL `0x00580290` | [`d2_tutorial_inline.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial_inline.c) |
+| `d2_CheckTutorialCueClicked` | C source | RELOC | GOLDTL `0x00580960` | [`d2_tutorial.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial.c) |
+| `d2_UpdateTutCh1Cat0aStep` | C source | RELOC | GOLDTL `0x0057f030` | [`d2_tutorial_sm.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial_sm.c) |
+| `d2_UpdateTutCh2Action110Step` | C source | RELOC | GOLDTL `0x0057f1d0` | [`d2_tutorial_sm.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial_sm.c) |
+| `d2_UpdateTutCh2Node74Step` | C source | RELOC | GOLDTL `0x0057f3e0` | [`d2_tutorial_sm.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial_sm.c) |
+| `d2_ShutdownTutorial` | C source | RELOC | GOLDTL `0x00580c20` | [`d2_tutorial_ch1_2.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial_ch1_2.c) |
 
 ## Sub-machines
 
@@ -239,5 +239,5 @@ stateDiagram-v2
 - State 8 has no handler: jump table entry 0x0057e844 points at the common return 0x0057e822, and no code that was read assigns 8. The state list omits it.
 - d2_StepTutorialStateMachine: GOLD 0x00575b20, GOLDDE 0x00575860, GOLDTL 0x0057e0a0 and GOLDDETL 0x00563e90.
 - The lesson event filter at lesson +0x3c is called by d2_DispatchTutorialEvent without any state test (only the clock pause blocks it), and the three filters write state 11 to state[0] and state[1] directly. So the completing event ends the lesson from any state while a lesson exists, not only from state 4 as modelled.
-- A lesson with an input callback at lesson +0x38 hands every d2_DispatchTutorialInput call to that callback instead of the key, timer and release tests (d2_DispatchTutorialInput:16,46); the input transitions here model lessons without it.
+- A lesson with an input callback at lesson +0x38 hands every d2_DispatchTutorialInput call to that callback instead of the key, timer and release tests (d2_DispatchTutorialInput:16,47); the input transitions here model lessons without it.
 - The refocus test at 0x0057e0dd precedes the d2_TutorialPaused test, so with the page popup focused and no camera flight or building transition the state becomes 3 even while d2_TutorialPaused is 0; that transition's can_run guard is stricter than the code.

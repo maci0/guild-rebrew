@@ -70,7 +70,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_DispatchDebugMode` | C source | RELOC | GOLDTL `0x005365d0` | [`gm_DispatchDebugMode.c`](../../../../src/Develop/DieGildeAddOn/game/gm_DispatchDebugMode.c) |
+| `gm_DispatchDebugMode` | C source | RELOC | GOLDTL `0x005365d0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 | `gm_CheckMissionCondition` | C source | RELOC | GOLDTL `0x004b5070` | [`gm_mission.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_mission.c) |
 | `gm_IncrementMissionActionCount` | C source | RELOC | GOLDTL `0x004b4650` | [`gm_mission.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_mission.c) |
 | `AttachAnim` | C source | RELOC | GOLDTL `0x0040ed40` | [`cmd_d3.c`](../../../../src/Develop/Units/cmd/cmd_d3.c) |

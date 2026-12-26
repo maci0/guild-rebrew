@@ -74,7 +74,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateBuildingSceneScripts` | C source | RELOC | GOLDTL `0x00530c60` | [`d3_UpdateBuildingSceneScripts.c`](../../../../src/Develop/Units/d3/d3_UpdateBuildingSceneScripts.c) |
+| `d3_UpdateBuildingSceneScripts` | C source | RELOC | GOLDTL `0x00530c60` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Notes
 

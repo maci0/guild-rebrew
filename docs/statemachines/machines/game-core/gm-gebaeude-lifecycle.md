@@ -54,10 +54,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Free | alloc | `!has_tables \|\| !slot_free` | Free | With no free record the servers log 'gm_AllocGebaeude(): geb overflow HELP !!!!!!'. | `ret = 0` |  | `gm_AllocGebaeude:276` |
-| 1 | Free | alloc |  | Being set up | A new building is placed and claims a free record. +0x25 and +0x27 both take the owner argument. | `slot = owner`<br>`ret = 1` | `gm_SearchStruct` | `gm_AllocGebaeude:311` |
-| 2 | Being set up | automatic | `slot != 0xffff` | Bound to a character slot | The building was created for a character and belongs to that character's slot from the start. |  |  | `gm_AllocGebaeude:312` |
-| 3 | Being set up | automatic |  | Allocated, no slot | The building was created without an owner, for example a public building. |  |  | `gm_AllocGebaeude:312` |
+| 0 | Free | alloc | `!has_tables \|\| !slot_free` | Free | With no free record the servers log 'gm_AllocGebaeude(): geb overflow HELP !!!!!!'. | `ret = 0` |  | `gm_AllocGebaeude:268` |
+| 1 | Free | alloc |  | Being set up | A new building is placed and claims a free record. +0x25 and +0x27 both take the owner argument. | `slot = owner`<br>`ret = 1` | `gm_SearchStruct` | `gm_AllocGebaeude:303` |
+| 2 | Being set up | automatic | `slot != 0xffff` | Bound to a character slot | The building was created for a character and belongs to that character's slot from the start. |  |  | `gm_AllocGebaeude:304` |
+| 3 | Being set up | automatic |  | Allocated, no slot | The building was created without an owner, for example a public building. |  |  | `gm_AllocGebaeude:304` |
 | 4 | Allocated, no slot | assign-owner | `new_slot != 0xffff` | Bound to a character slot | A previously ownerless building gets a character slot. | `slot = new_slot` |  | `gm_AssignBuildingOwner:28` |
 | 5 | Allocated, no slot | assign-owner |  | Allocated, no slot | The building gets an owner value but is still bound to no character. Only +0x25 is written. |  |  | `gm_AssignBuildingOwner:14` |
 | 6 | Bound to a character slot | assign-owner | `new_slot != 0xffff` | Bound to a character slot | The building moves from one character slot to another. | `slot = new_slot` |  | `gm_AssignBuildingOwner:28` |

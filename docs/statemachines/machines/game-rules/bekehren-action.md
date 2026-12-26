@@ -55,12 +55,12 @@ stateDiagram-v2
 | 1 | NPC or player | automatic | `!is_local && ap < 6` | Returned | The AI person has fewer than the 6 action points needed and cannot afford the action. Code 0x20 reports that to the AI caller; the exact meaning of the bit was not established. | `ret = 0x20` |  | `gm_HandleBekehren:12` |
 | 2 | NPC or player | automatic | `!is_local && !funds_ok` | Returned | The AI person cannot pay 6 percent of its wealth. The AI person cannot afford the action. Code 0x20 reports that to the AI caller; the exact meaning of the bit was not established. | `ret = 0x20` |  | `gm_HandleBekehren:16` |
 | 3 | NPC or player | automatic | `!is_local` | Returned | The AI person pays and preaches: every AI character of another faith whose resistance roll fails takes the actor's faith. Human players are skipped. Code 0x10 tells the AI caller the action was carried out. | `ap -= 6`<br>`ret = 0x10` | `gm_CalcPersonWealth` `gm_AccumulateTyped2` `cm_RequestMoveCredits` `cm_RequestModifyHealth` `gm_RandomMod` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` | `gm_HandleBekehren:19` |
-| 4 | NPC or player | automatic |  | Modal dialog open | The player sees a confirmation form whose text 0x1de1 names the price. |  | `gm_CalcPersonWealth` `d2_LoadForm` `io_AppendText` `d2_GetWindowListItem` | `gm_HandleBekehren:52` |
-| 5 | Modal dialog open | ok | `blocker_ok && funds_ok` | Dialog closing | The player confirms and can pay: money and 6 action points are spent, characters who fail the roll take the player's faith and message 0x1de2 reports how many converted. | `ap -= 6`<br>`result = 1` | `d2_CheckActionBlocker` `gm_CheckEntityStock` `cm_RequestMoveCredits` `cm_RequestModifyHealth` `gm_RandomMod` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `gm_HandleBekehren:62` |
-| 6 | Modal dialog open | ok | `!(blocker_ok && funds_ok)` | Modal dialog open | The player confirms but has fewer than 6 action points or not enough money: a message box says so (text 0x74 or 0x75), nothing is spent and the form stays open. |  | `d2_CheckActionBlocker` `gm_CheckEntityStock` `d2_ShowModalMessageBox` | `gm_HandleBekehren:66` |
-| 7 | Modal dialog open | cancel |  | Dialog closing | The player backs out with the cancel button. Nothing is spent. |  |  | `gm_HandleBekehren:87` |
-| 8 | Modal dialog open | right-click |  | Dialog closing | A right click closes the dialog like cancel. Nothing is spent. |  |  | `gm_HandleBekehren:91` |
-| 9 | Dialog closing | automatic |  | Returned | The form is removed and the privilege handler learns whether the action was carried out. | `ret = result` | `d2_DestroyForm` | `gm_HandleBekehren:95` |
+| 4 | NPC or player | automatic |  | Modal dialog open | The player sees a confirmation form whose text 0x1de1 names the price. |  | `gm_CalcPersonWealth` `d2_LoadForm` `io_AppendText` `d2_GetWindowListItem` | `gm_HandleBekehren:54` |
+| 5 | Modal dialog open | ok | `blocker_ok && funds_ok` | Dialog closing | The player confirms and can pay: money and 6 action points are spent, characters who fail the roll take the player's faith and message 0x1de2 reports how many converted. | `ap -= 6`<br>`result = 1` | `d2_CheckActionBlocker` `gm_CheckEntityStock` `cm_RequestMoveCredits` `cm_RequestModifyHealth` `gm_RandomMod` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `gm_HandleBekehren:64` |
+| 6 | Modal dialog open | ok | `!(blocker_ok && funds_ok)` | Modal dialog open | The player confirms but has fewer than 6 action points or not enough money: a message box says so (text 0x74 or 0x75), nothing is spent and the form stays open. |  | `d2_CheckActionBlocker` `gm_CheckEntityStock` `d2_ShowModalMessageBox` | `gm_HandleBekehren:68` |
+| 7 | Modal dialog open | cancel |  | Dialog closing | The player backs out with the cancel button. Nothing is spent. |  |  | `gm_HandleBekehren:90` |
+| 8 | Modal dialog open | right-click |  | Dialog closing | A right click closes the dialog like cancel. Nothing is spent. |  |  | `gm_HandleBekehren:94` |
+| 9 | Dialog closing | automatic |  | Returned | The form is removed and the privilege handler learns whether the action was carried out. | `ret = result` | `d2_DestroyForm` | `gm_HandleBekehren:98` |
 
 ## Events
 
@@ -86,9 +86,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_HandleBekehren` | C source | RELOC | GOLDTL `0x005d8af0` | [`gm_HandleBekehren.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleBekehren.c) |
+| `gm_HandleBekehren` | C source | RELOC | GOLDTL `0x005d8af0` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 
 ## Notes
 
-- The player path does not exclude kinds 6 and 7 from conversion (gm_HandleBekehren:72), the NPC path does (gm_HandleBekehren:23).
+- The player path does not exclude kinds 6 and 7 from conversion (gm_HandleBekehren:75), the NPC path does (gm_HandleBekehren:24).
 - Both paths loop over all 768 entity slots and only touch kinds below 10.

@@ -66,7 +66,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunChooseOpponentsDialog` | C source | RELOC | GOLDTL `0x0053eb60` | [`d2_RunChooseOpponentsDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunChooseOpponentsDialog.c) |
+| `d2_RunChooseOpponentsDialog` | C source | RELOC | GOLDTL `0x0053eb60` | [`main_chargen.c`](../../../../src/Develop/DieGildeAddOn/main/main_chargen.c) |
 
 ## Notes
 

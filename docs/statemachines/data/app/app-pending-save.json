@@ -68,12 +68,12 @@
     {
       "id": "request-save",
       "label": "Title stored in g_774988",
-      "doc": "System message 15 (cm_ExSysMessage:128) stored the save slot in cm_SaveRequestSlot and a save title in g_774988; the frame loop saves at the end of a frame."
+      "doc": "System message 15 (cm_ExSysMessage:117) stored the save slot in cm_SaveRequestSlot and a save title in g_774988; the frame loop saves at the end of a frame."
     },
     {
       "id": "request-wait",
       "label": "main_FrameCountdownTicks + 1",
-      "doc": "System message 17 (cm_ExSysMessage:159) names a player other than the local one, or -1, and adds one to the frame countdown; the save-and-wait routine runs once more at a frame end."
+      "doc": "System message 17 (cm_ExSysMessage:148) names a player other than the local one, or -1, and adds one to the frame countdown; the save-and-wait routine runs once more at a frame end."
     },
     {
       "id": "frame",
@@ -105,14 +105,14 @@
       "to": "save-pending",
       "event": "request-save",
       "doc": "A command asked for a named save; it will be written at the end of a frame.",
-      "src": "main_RunFrameLoop:521"
+      "src": "main_RunFrameLoop:517"
     },
     {
       "from": "counting",
       "to": "save-pending",
       "event": "request-save",
       "doc": "A named save is requested while a countdown already runs.",
-      "src": "main_RunFrameLoop:521"
+      "src": "main_RunFrameLoop:517"
     },
     {
       "from": "idle",
@@ -122,7 +122,7 @@
         "countdown++"
       ],
       "doc": "Another player asked for a save-and-wait; it runs at the next frame end that allows saving.",
-      "src": "cm_ExSysMessage:159"
+      "src": "cm_ExSysMessage:148"
     },
     {
       "from": "counting",
@@ -132,7 +132,7 @@
         "countdown++"
       ],
       "doc": "A further request while the countdown runs adds one more save-and-wait frame.",
-      "src": "cm_ExSysMessage:159"
+      "src": "cm_ExSysMessage:148"
     },
     {
       "from": "save-pending",
@@ -142,7 +142,7 @@
         "countdown++"
       ],
       "doc": "A save-and-wait request arrives while a named save is still waiting.",
-      "src": "cm_ExSysMessage:159"
+      "src": "cm_ExSysMessage:148"
     },
     {
       "from": "save-pending",
@@ -159,7 +159,7 @@
         "cm_SaveGameAndWait"
       ],
       "doc": "Saving is allowed: the named save is written and the countdown continues.",
-      "src": "main_RunFrameLoop:522"
+      "src": "main_RunFrameLoop:518"
     },
     {
       "from": "save-pending",
@@ -176,7 +176,7 @@
         "cm_SaveGameAndWait"
       ],
       "doc": "The title is copied and g_774988[0] is zeroed before the save.",
-      "src": "main_RunFrameLoop:522"
+      "src": "main_RunFrameLoop:518"
     },
     {
       "from": "counting",
@@ -191,7 +191,7 @@
         "cm_SaveGameAndWait"
       ],
       "doc": "One more save-and-wait frame; more remain.",
-      "src": "main_RunFrameLoop:539"
+      "src": "main_RunFrameLoop:535"
     },
     {
       "from": "counting",
@@ -206,7 +206,7 @@
         "cm_SaveGameAndWait"
       ],
       "doc": "The last save-and-wait frame ran.",
-      "src": "main_RunFrameLoop:539"
+      "src": "main_RunFrameLoop:535"
     }
   ],
   "notes": [

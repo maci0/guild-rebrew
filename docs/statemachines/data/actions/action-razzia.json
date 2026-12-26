@@ -240,7 +240,7 @@
         "cm_SendSetHE"
       ],
       "doc": "The raid was cancelled but the men have no home building to return to. The state is forced to 1; +0x52 = now + 1 minute, SetHE(-1).",
-      "src": "he_RunRazzia:367"
+      "src": "he_RunRazzia:368"
     },
     {
       "from": "s0",
@@ -426,7 +426,7 @@
         "gm_AddTime"
       ],
       "doc": "The men get in and meet defenders, so a fight is arranged. A staged packet (type 3, code 0xa2) with up to 6 attackers and up to 6 defenders is due in 30 minutes. Its command id goes to +0xb4, +0x52 = now + 1 second and action_state = 4 is written directly.",
-      "src": "he_RunRazzia:234"
+      "src": "he_RunRazzia:235"
     },
     {
       "from": "s3",
@@ -442,7 +442,7 @@
         "he_PostEntityMessage"
       ],
       "doc": "Nobody to fight: gm_TransferAndSellAssets moves the target's goods, text 0x1c54 goes to the target's owner and 0x1c55 to the raiding house (player types 6 and 7 only). Direct write of state 1, +0x52 = now + 1 second.",
-      "src": "he_RunRazzia:274"
+      "src": "he_RunRazzia:275"
     },
     {
       "from": "s3",
@@ -458,7 +458,7 @@
         "he_MessageBoxQuickjump"
       ],
       "doc": "Raid fails: text 0x114b to the raiding house, 0x1c56 to the target's owner. Direct write of state -1.",
-      "src": "he_RunRazzia:303"
+      "src": "he_RunRazzia:304"
     },
     {
       "from": "s4",
@@ -466,7 +466,7 @@
       "event": "tick",
       "guard": "!fight_cmd_done",
       "doc": "The fight has not been created yet; the action keeps waiting.",
-      "src": "he_RunRazzia:313"
+      "src": "he_RunRazzia:314"
     },
     {
       "from": "s4",
@@ -479,7 +479,7 @@
         "gm_AddTime"
       ],
       "doc": "The fight at the target building has been created and is now watched until it ends. The command result (cutscene id) goes to +0xb8, +0x52 = now + 1 minute.",
-      "src": "he_RunRazzia:311"
+      "src": "he_RunRazzia:312"
     },
     {
       "from": "s5",
@@ -491,7 +491,7 @@
         "gm_AddTime"
       ],
       "doc": "Raiders and defenders are still fighting. The next check is 5 minutes from now (+0x52).",
-      "src": "he_RunRazzia:318"
+      "src": "he_RunRazzia:319"
     },
     {
       "from": "s5",
@@ -499,7 +499,7 @@
       "event": "tick",
       "guard": "!cutscene_alive",
       "doc": "Fight over: +0x52 = now + 1 second, direct write of state 1.",
-      "src": "he_RunRazzia:322"
+      "src": "he_RunRazzia:323"
     },
     {
       "from": "sm1",
@@ -510,7 +510,7 @@
         "he_FreeAction"
       ],
       "doc": "The raid has ended on an instance that does not drive it, so the record is released without moving anyone.",
-      "src": "he_RunRazzia:362"
+      "src": "he_RunRazzia:363"
     },
     {
       "from": "sm1",
@@ -525,7 +525,7 @@
         "he_FreeAction"
       ],
       "doc": "Every listed actor that still exists is sent to the home building and unbound from the action slot, then the record is freed.",
-      "src": "he_RunRazzia:362"
+      "src": "he_RunRazzia:363"
     },
     {
       "from": "s0",

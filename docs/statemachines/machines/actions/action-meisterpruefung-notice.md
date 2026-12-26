@@ -87,9 +87,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunMeisterpruefungNotice` | C source | RELOC | GOLDTL `0x00565100` | [`he_RunMeisterpruefungNotice.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunMeisterpruefungNotice.c) |
-| `he_InitMeisterpruefungNotice` | C source | RELOC | GOLDTL `0x005650d0` | [`he_InitMeisterpruefungNotice.c`](../../../../src/Develop/DieGildeAddOn/game/he_InitMeisterpruefungNotice.c) |
-| `he_InitMeisterpruefungPassed` | C source | RELOC | GOLDTL `0x005652f0` | [`he_InitMeisterpruefungPassed.c`](../../../../src/Develop/DieGildeAddOn/game/he_InitMeisterpruefungPassed.c) |
+| `he_RunMeisterpruefungNotice` | C source | RELOC | GOLDTL `0x00565100` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_InitMeisterpruefungNotice` | C source | RELOC | GOLDTL `0x005650d0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_InitMeisterpruefungPassed` | C source | RELOC | GOLDTL `0x005652f0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Notes
 

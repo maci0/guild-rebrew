@@ -1912,9 +1912,6 @@ BuildingHours gm_BuildingHoursTable[19] = {
 	{26, 7, 22, 0}, {32, 9, 20, 0}, {31, 9, 20, 0}, {29, 9, 20, 0},  {0, 0, 0, 0},
 };
 
-#if !defined(REBREW_GOLD)
-char str_Handel_Handel_Transport[] = "Handel\\Handel_Transport";
-#endif
 int d3_PrefixObjectCount = 0;
 Pair d2_WareInputLanes[4];
 Pair d2_WareInputLanePairs[4];
@@ -2004,8 +2001,6 @@ void d2_ResetBuildingUiSlots(void)
 	}
 }
 
-static char str_Handel_Handel_PRODUKTION[] = "Handel\\Handel_PRODUKTION";
-
 /* ADDRESS: GOLDTL 0x005944d0 */
 /* ADDRESS: GOLD 0x0058be40 */
 /* ADDRESS: GOLDDE 0x0058bd60 */
@@ -2035,7 +2030,7 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 		return 0;
 	}
 	d2_DispatchTutorialInput(0x1f, 0, 0, 0);
-	window = d2_LoadForm(0, 0, str_Handel_Handel_PRODUKTION);
+	window = d2_LoadForm(0, 0, "Handel\\Handel_PRODUKTION");
 	d2_CenterDialogWindows(window);
 	if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*building].category == 0x1e) {
 		d2_InitPlayerBar(building, 2);

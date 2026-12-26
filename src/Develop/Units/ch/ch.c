@@ -292,19 +292,13 @@ void ch_EnsureCharacterMeshes(char* character)
 }
 #elif !defined(REBREW_GOLDDETL)
 /* Prevent MSVC 6 from eliminating calls to this empty stub in later callers. */
-#pragma optimize("g", off)
-#ifdef NOASM
+/* ADDRESS: GOLDTL 0x00402aa0 */
 void ch_EnsureCharacterMeshes(char* character)
 {
-}
-#else
-/* ADDRESS: GOLDTL 0x00402aa0 */
-__declspec(naked) void ch_EnsureCharacterMeshes(char* character)
-{
-	__asm ret
-}
+#ifndef NOASM
+	__asm { L_noop: }
 #endif
-#pragma optimize("", on)
+}
 #endif
 
 /* --- ch_SetPosition.c --- */
@@ -2829,7 +2823,7 @@ int ch_MarkGridDiamondAtPos(int key, unsigned char id, int x, int y)
 
 	rec = ((int*) tp_ch_PathGrid)[id * 247];
 	if (rec != 0 && d3sm_3D2SuperMap((void*) rec, (void*) key, &a, &b, (float*) &c)) {
-		return ch_MarkGridDiamond(a, b, (unsigned char) id, x, y);
+		return ((int (*)(int, int, unsigned char, int, int)) ch_MarkGridDiamond)(a, b, id, x, y);
 	}
 	return -1;
 }
@@ -4514,22 +4508,22 @@ char ch_FindWalkableCell(
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00407690 */
 /* ADDRESS: GOLDDE 0x00407690 */
-int ch_AllocMap(int mapValue)
+int ch_AllocMap(float mapValue)
 {
 	char* e;
 	e = m_alloc(0x14, (void*) "ch_map");
-	*(int*) (e + 0x10) = mapValue;
+	*(float*) (e + 0x10) = mapValue;
 	return (int) e;
 }
 #else
 /* ADDRESS: GOLDTL 0x00408220 */
 /* ADDRESS: GOLDDETL 0x004073c0 */
-int ch_AllocMap(int mapValue)
+int ch_AllocMap(float mapValue)
 {
 	void* p;
 
 	p = m_alloc(0x14, "ch_map");
-	*(int*) ((char*) p + 0x10) = mapValue;
+	*(float*) ((char*) p + 0x10) = mapValue;
 	return (int) p;
 }
 #endif

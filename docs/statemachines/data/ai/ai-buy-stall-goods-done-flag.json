@@ -81,7 +81,7 @@
       "actions": [
         "skipped = 0"
       ],
-      "src": "ai_UpgradeMasterBuilding:175",
+      "src": "ai_UpgradeMasterBuilding:176",
       "doc": "The master bought a component, or decided it could not."
     },
     {

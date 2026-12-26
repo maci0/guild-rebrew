@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 386" width="880" height="386" role="img" aria-labelledby="t d" data-machine="ui-d2-paged-panel" data-key="5a1a7736a4f5" data-body="0 74 880 312">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 386" width="880" height="386" role="img" aria-labelledby="t d" data-machine="ui-d2-paged-panel" data-key="1fc1fdf34ed2" data-body="0 74 880 312">
 <title id="t">Book style paged panel</title><desc id="d">A panel that shows two pages of a book at a time. Pages outside the open pair are hidden, clicks on the two corner elements turn pages, and to save time only one of the two visible pages is rendered to its texture per call, alternating.</desc>
 <style>
 .fa-bg{fill:#0a1130}

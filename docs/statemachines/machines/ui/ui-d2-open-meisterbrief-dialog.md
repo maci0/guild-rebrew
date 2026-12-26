@@ -114,7 +114,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_OpenMeisterbriefDialog` | C source | RELOC | GOLDTL `0x005cf560` | [`d2_OpenMeisterbriefDialog.c`](../../../../src/Develop/Units/d2.v1/d2_OpenMeisterbriefDialog.c) |
+| `d2_OpenMeisterbriefDialog` | C source | RELOC | GOLDTL `0x005cf560` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 
 ## Sub-machines
 

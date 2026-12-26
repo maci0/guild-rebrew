@@ -98,13 +98,13 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_Create` | C source | RELOC | GOLDTL `0x00403200` | [`ch_Create.c`](../../../../src/Develop/DieGildeAddOn/game/ch_Create.c) |
-| `ch_AllocateCharacterSlot` | C source | RELOC | GOLDTL `0x00403270` | [`ch_AllocateCharacterSlot.c`](../../../../src/Develop/DieGildeAddOn/game/ch_AllocateCharacterSlot.c) |
-| `ch_DestroyCharacter` | C source | RELOC | GOLDTL `0x004030e0` | [`ch_DestroyCharacter.c`](../../../../src/Develop/DieGildeAddOn/game/ch_DestroyCharacter.c) |
-| `ch_CreateAtPosition` | C source | RELOC | GOLDTL `0x00403b90` | [`ch_CreateAtPosition.c`](../../../../src/Develop/DieGildeAddOn/game/ch_CreateAtPosition.c) |
-| `ch_SpawnEntityCharacter` | C source | RELOC | GOLDTL `0x004fe2e0` | [`ch_SpawnEntityCharacter.c`](../../../../src/Develop/DieGildeAddOn/game/ch_SpawnEntityCharacter.c) |
-| `ch_ClearCharacters` | C source | RELOC | GOLDTL `0x0040c070` | [`ch_ClearCharacters.c`](../../../../src/Develop/DieGildeAddOn/game/ch_ClearCharacters.c) |
-| `ch_ShutdownCharacters` | C source | RELOC | GOLDTL `0x0040bfd0` | [`ch_ShutdownCharacters.c`](../../../../src/Develop/DieGildeAddOn/game/ch_ShutdownCharacters.c) |
+| `ch_Create` | C source | RELOC | GOLDTL `0x00403200` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_AllocateCharacterSlot` | C source | RELOC | GOLDTL `0x00403270` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_DestroyCharacter` | C source | RELOC | GOLDTL `0x004030e0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_CreateAtPosition` | C source | RELOC | GOLDTL `0x00403b90` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_SpawnEntityCharacter` | C source | RELOC | GOLDTL `0x004fe2e0` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
+| `ch_ClearCharacters` | C source | RELOC | GOLDTL `0x0040c070` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_ShutdownCharacters` | C source | RELOC | GOLDTL `0x0040bfd0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
 
 ## Notes
 

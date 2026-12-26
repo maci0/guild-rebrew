@@ -51,17 +51,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | cancel |  | -1/-2 Cancel requested | Code outside the handler requests a stop: the game cancels it (-1) or the entity's actions are cleared (-2). |  |  | `he_RunSchutzgeldDialog:12` |
-| 1 | -1/-2 Cancel requested | step |  | Freed | The demand was withdrawn while the owner had not answered: the message box disappears and the dialog action ends. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunSchutzgeldDialog:12` |
-| 2 | 0 Open popup | step | `!demand_ok` | Freed | The demanding action or its building is gone. |  | `he_FreeAction` | `he_RunSchutzgeldDialog:12` |
-| 3 | 0 Open popup | step | `!popup_ok` | Freed | No popup slot could be created. |  | `d2_CreateActionPopupSlot` `he_FreeAction` | `he_RunSchutzgeldDialog:76` |
-| 4 | 0 Open popup | step |  | 1 Wait for answer | Text 0x1a8c names the collector's house, the amount (f_b4 of the demand) and the building. Sound _NACHRICHTEN_HS_34. |  | `d2_CreateActionPopupSlot` `d2_SetForm` `io_AppendText` `gm_AddTime` `d3snd_QueueSound` | `he_RunSchutzgeldDialog:93` |
-| 5 | 1 Wait for answer | step | `!demand_ok` | Freed | The collector's demand or the building vanished while the player was reading: the box closes without an answer. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunSchutzgeldDialog:12` |
-| 6 | 1 Wait for answer | step | `deadline_passed` | Freed | No answer within three hours. Nothing is written to the demand. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunSchutzgeldDialog:31` |
-| 7 | 1 Wait for answer | step | `!prompt_active \|\| button == -1` | 1 Wait for answer | The owner has not answered the demand yet, or another popup has the input. |  |  | `he_RunSchutzgeldDialog:36` |
-| 8 | 1 Wait for answer | step | `button == 2` | Freed | The owner pays and the building is protected. The demand gets f_b8 = 1 and state 3, the protection bit 0x100 is set and the amount goes from the building owner to the collector's house. If the demand has a home building (f_bc, where the collector returns) its round activity value grows by the amount. | `answer = 1`<br>`demand_state_sent = 3` | `cm_SendSetHE` `cm_RequestChangeBits` `cm_RequestTransferCurrencyNoKill` `d2_CloseActionPopup` `he_FreeAction` | `he_RunSchutzgeldDialog:47` |
-| 9 | 1 Wait for answer | step | `button == 1` | Freed | The owner refuses to pay and no money moves. The demand gets f_b8 = 0 and state 3. | `answer = 0`<br>`demand_state_sent = 3` | `cm_SendSetHE` `d2_CloseActionPopup` `he_FreeAction` | `he_RunSchutzgeldDialog:64` |
-| 10 | 1 Wait for answer | step |  | Freed | Any other button value closes the popup without an answer. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunSchutzgeldDialog:70` |
+| 0 | any state | cancel |  | -1/-2 Cancel requested | Code outside the handler requests a stop: the game cancels it (-1) or the entity's actions are cleared (-2). |  |  | `he_RunSchutzgeldDialog:15` |
+| 1 | -1/-2 Cancel requested | step |  | Freed | The demand was withdrawn while the owner had not answered: the message box disappears and the dialog action ends. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunSchutzgeldDialog:15` |
+| 2 | 0 Open popup | step | `!demand_ok` | Freed | The demanding action or its building is gone. |  | `he_FreeAction` | `he_RunSchutzgeldDialog:15` |
+| 3 | 0 Open popup | step | `!popup_ok` | Freed | No popup slot could be created. |  | `d2_CreateActionPopupSlot` `he_FreeAction` | `he_RunSchutzgeldDialog:79` |
+| 4 | 0 Open popup | step |  | 1 Wait for answer | Text 0x1a8c names the collector's house, the amount (f_b4 of the demand) and the building. Sound _NACHRICHTEN_HS_34. |  | `d2_CreateActionPopupSlot` `d2_SetForm` `io_AppendText` `gm_AddTime` `d3snd_QueueSound` | `he_RunSchutzgeldDialog:96` |
+| 5 | 1 Wait for answer | step | `!demand_ok` | Freed | The collector's demand or the building vanished while the player was reading: the box closes without an answer. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunSchutzgeldDialog:15` |
+| 6 | 1 Wait for answer | step | `deadline_passed` | Freed | No answer within three hours. Nothing is written to the demand. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunSchutzgeldDialog:34` |
+| 7 | 1 Wait for answer | step | `!prompt_active \|\| button == -1` | 1 Wait for answer | The owner has not answered the demand yet, or another popup has the input. |  |  | `he_RunSchutzgeldDialog:39` |
+| 8 | 1 Wait for answer | step | `button == 2` | Freed | The owner pays and the building is protected. The demand gets f_b8 = 1 and state 3, the protection bit 0x100 is set and the amount goes from the building owner to the collector's house. If the demand has a home building (f_bc, where the collector returns) its round activity value grows by the amount. | `answer = 1`<br>`demand_state_sent = 3` | `cm_SendSetHE` `cm_RequestChangeBits` `cm_RequestTransferCurrencyNoKill` `d2_CloseActionPopup` `he_FreeAction` | `he_RunSchutzgeldDialog:50` |
+| 9 | 1 Wait for answer | step | `button == 1` | Freed | The owner refuses to pay and no money moves. The demand gets f_b8 = 0 and state 3. | `answer = 0`<br>`demand_state_sent = 3` | `cm_SendSetHE` `d2_CloseActionPopup` `he_FreeAction` | `he_RunSchutzgeldDialog:67` |
+| 10 | 1 Wait for answer | step |  | Freed | Any other button value closes the popup without an answer. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunSchutzgeldDialog:73` |
 
 ## Events
 
@@ -91,8 +91,8 @@ stateDiagram-v2
 
 ## Notes
 
-- The cancel and missing-demand path at he_RunSchutzgeldDialog:12 calls he_FreeAction and then falls into the switch without a return. With state -1 or -2 the switch default returns. With a missing demand and state 0 or 1 the code would continue on the freed record; the machine models the free only.
-- he_RunSchutzgeldDialog:48,65 write action_state = 3 on the dialog record itself just before it is freed. The value has no handler.
+- The cancel and missing-demand path at he_RunSchutzgeldDialog:15 calls he_FreeAction and then falls into the switch without a return. With state -1 or -2 the switch default returns. With a missing demand and state 0 or 1 the code would continue on the freed record; the machine models the free only.
+- he_RunSchutzgeldDialog:51,68 write action_state = 3 on the dialog record itself just before it is freed. The value has no handler.
 - In single player (nt_ClientSocket == -1) the due time copied to the demand is the current game time with word +4 set to 6 and the dword at +6 cleared.
 - The demanding action is modeled in action-schutzgeld and action-schutzgeld-answer.
 - GOLD (0x0054b0b0) pays when d2_DialogButtonAction is 0 (test at 0x0054b1c3) where GOLDTL pays on 2; the rest of the code matches. The popup buttons are %ia (accept) and %in (decline) text buttons built by d2_RenderMarkupText, which sets flag 0x10 on the %in button. d2_HitTestGui (RELOC in all three editions) returns for such a button (flags & 0x10) >> 4 in GOLD, so 0 for accept and 1 for decline, and 1 for decline or 2 otherwise in GOLDTL and GOLDDETL; d2_ProcessMouseInput copies that into d2_DialogButtonAction (GOLD 0x0047858f). So the GOLD popup does give its accept button the id 0. The texts are 0x1a8b and 0x1a8c.

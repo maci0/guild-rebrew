@@ -83,7 +83,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_HandleCannonAimInput` | C source | RELOC | GOLDTL `0x00536740` | [`gm_HandleCannonAimInput.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleCannonAimInput.c) |
+| `gm_HandleCannonAimInput` | C source | RELOC | GOLDTL `0x00536740` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Notes
 

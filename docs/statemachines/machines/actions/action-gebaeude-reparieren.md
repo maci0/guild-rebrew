@@ -72,8 +72,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunGebaeudeReparieren` | C source | RELOC | GOLDTL `0x005639a0` | [`he_RunGebaeudeReparieren.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunGebaeudeReparieren.c) |
-| `he_StartGebaeudeReparieren` | C source | RELOC | GOLDTL `0x00563850` | [`he_StartGebaeudeReparieren.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartGebaeudeReparieren.c) |
+| `he_RunGebaeudeReparieren` | C source | RELOC | GOLDTL `0x005639a0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_StartGebaeudeReparieren` | C source | RELOC | GOLDTL `0x00563850` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Notes
 

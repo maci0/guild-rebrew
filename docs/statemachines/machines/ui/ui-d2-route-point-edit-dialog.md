@@ -55,14 +55,14 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Editing | frame | `clicked == 0` | Editing | Remove is disabled while the route has at most one stop. A slot whose widget id is -1 and whose ware is set gets its widgets with the stored quantity, at least 1. | `remove_enabled = !(has_head && points <= 1)` | `rt_CountRoutePoints` `d2_SetElementEnabled` `d2_CreateRouteWareSlot` `d2_SetElementValue` `d2_GetControlValue` | `d2_EditRoutePointDialog:95` |
 | 1 | Editing | frame | `clicked == 1` | Close requested | Close button or right click. | `write_back = 1` |  | `d2_EditRoutePointDialog:92` |
-| 2 | Editing | frame | `clicked == 3` | Choosing upper slot ware | An upper slot icon was clicked. |  | `d2_SetGroupVisibility` | `d2_EditRoutePointDialog:169` |
-| 3 | Choosing upper slot ware | automatic | `ware_changed` | Editing | The new ware is stored and the slot's three widgets are destroyed, so the next frame recreates them for the new ware. |  | `d2_DestroyElementTriple` `d2_SetGroupVisibility` | `d2_EditRoutePointDialog:178` |
-| 4 | Choosing upper slot ware | automatic | `!ware_changed` | Editing | The same ware was picked; the slot is left as it was. |  | `d2_SetGroupVisibility` | `d2_EditRoutePointDialog:177` |
-| 5 | Editing | frame | `clicked == 4` | Choosing lower slot ware | A lower slot icon was clicked. |  | `d2_SetGroupVisibility` | `d2_EditRoutePointDialog:168` |
-| 6 | Choosing lower slot ware | automatic |  | Editing | The chosen ware is stored in the lower slot. The slot widgets are not destroyed, so a slot that already had widgets keeps them for the old ware until the dialog is reopened. |  | `d2_SetGroupVisibility` | `d2_EditRoutePointDialog:183` |
+| 2 | Editing | frame | `clicked == 3` | Choosing upper slot ware | An upper slot icon was clicked. |  | `d2_SetFormControlsEnabled` | `d2_EditRoutePointDialog:169` |
+| 3 | Choosing upper slot ware | automatic | `ware_changed` | Editing | The new ware is stored and the slot's three widgets are destroyed, so the next frame recreates them for the new ware. |  | `d2_DestroyElementTriple` `d2_SetFormControlsEnabled` | `d2_EditRoutePointDialog:178` |
+| 4 | Choosing upper slot ware | automatic | `!ware_changed` | Editing | The same ware was picked; the slot is left as it was. |  | `d2_SetFormControlsEnabled` | `d2_EditRoutePointDialog:177` |
+| 5 | Editing | frame | `clicked == 4` | Choosing lower slot ware | A lower slot icon was clicked. |  | `d2_SetFormControlsEnabled` | `d2_EditRoutePointDialog:168` |
+| 6 | Choosing lower slot ware | automatic |  | Editing | The chosen ware is stored in the lower slot. The slot widgets are not destroyed, so a slot that already had widgets keeps them for the old ware until the dialog is reopened. |  | `d2_SetFormControlsEnabled` | `d2_EditRoutePointDialog:183` |
 | 7 | Editing | frame | `clicked == 2` | Stop removed | The stop's radio slot is cleared, the list head moves on when the stop was the head, the node is freed, all radio slots are cleared and the markers are rebuilt for the remaining stops; the first one is selected. | `write_back = 0` | `d2_FindRadioSlotByValue` `d2_ClearRoutePointSlot` `d2_ResetRouteRadioGroup` `d2_BuildRadioGroupFromSlots` `m_UnlinkAndFreeNode` `d2_AddRoutePointMarker` `d2_SelectRadioGroup` | `d2_EditRoutePointDialog:188` |
-| 8 | Close requested | closed | `write_back` | Closed | Every slot with widgets copies its slider value into the stop's quantity, then the form is destroyed. |  | `d2_GetControlValue` `d2_DestroyForm` `d2_SetGroupVisibility` | `d2_EditRoutePointDialog:217` |
-| 9 | Stop removed | closed |  | Closed | The freed stop is not written to because route_point is 0 after the marker rebuild loop. |  | `d2_DestroyForm` `d2_SetGroupVisibility` | `d2_EditRoutePointDialog:229` |
+| 8 | Close requested | closed | `write_back` | Closed | Every slot with widgets copies its slider value into the stop's quantity, then the form is destroyed. |  | `d2_GetControlValue` `d2_DestroyForm` `d2_SetFormControlsEnabled` | `d2_EditRoutePointDialog:217` |
+| 9 | Stop removed | closed |  | Closed | The freed stop is not written to because route_point is 0 after the marker rebuild loop. |  | `d2_DestroyForm` `d2_SetFormControlsEnabled` | `d2_EditRoutePointDialog:229` |
 
 ## Events
 

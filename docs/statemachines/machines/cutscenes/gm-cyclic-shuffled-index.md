@@ -60,11 +60,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_InitShufflePool` | C source | RELOC | GOLDTL `0x004dfef0` | [`cut_InitShufflePool.c`](../../../../src/Develop/DieGildeAddOn/game/cut_InitShufflePool.c) |
-| `gm_NextCyclicShuffledIndex` | C source | RELOC | GOLDTL `0x004dff20` | [`gm_NextCyclicShuffledIndex.c`](../../../../src/Develop/DieGildeAddOn/game/gm_NextCyclicShuffledIndex.c) |
-| `cut_InitShufflePool` | C source | RELOC | GOLD `0x004de5e0` | [`cut_InitShufflePool.c`](../../../../src/Develop/DieGildeAddOn/game/cut_InitShufflePool.c) |
+| `cut_InitShufflePool` | C source | RELOC | GOLDTL `0x004dfef0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `gm_NextCyclicShuffledIndex` | C source | RELOC | GOLDTL `0x004dff20` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `cut_InitShufflePool` | C source | RELOC | GOLD `0x004de5e0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
 
 ## Notes
 
 - The GOLD edition names the initializer cut_InitShufflePool and uses the globals 0x92bcc0 (table), 0x60d350 (size) and 0x6f0db0 (cursor); GOLDDETL uses 0x957e80, 0x636600 and 0x71c280.
-- Callers of the draw: cut_PlayDuelIntroMove (ranges 7 and 8), cut_MainDuell (6) and cut_ResolveDuelShot (6 and 9).
+- Callers of the draw: cut_RunDuelTurn (ranges 7 and 8), cut_MainDuell (6) and cut_ResolveDuelShot (6 and 9).

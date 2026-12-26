@@ -49,12 +49,12 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Build list | The player opens the list of evidence they have collected against others. | `close_requested = 0`<br>`empty_text = 0`<br>`details_for = -1` | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `io_AppendText` `d2_AddWindowScrollButtons` `gm_CollectEntityCrimesByGroup` `gm_LookupEntityRecordById` `d2_BuildPersonStatusDesc` | `d2_RunOwnBeweiseSichtenDialog:20` |
 | 1 | Build list | automatic | `count != 0` | Dialog loop | At least one accused person exists. Each gets a card with two counters and a singular or plural word (text 0x1748 or 0x1749). |  | `d2_DrawPersonCard` `d2_CreateRightAlignedText` `d2_SetOverlayAnimation` | `d2_RunOwnBeweiseSichtenDialog:43` |
-| 2 | Build list | automatic |  | Dialog loop | The player holds no evidence, so the dialog only shows a text saying so. | `empty_text = 1` | `io_AppendText` `d2_SetOverlayAnimation` | `d2_RunOwnBeweiseSichtenDialog:62` |
-| 3 | Dialog loop | right-click |  | Dialog loop | The player closes the list with the right mouse button. | `close_requested = 1` |  | `d2_RunOwnBeweiseSichtenDialog:67` |
-| 4 | Dialog loop | press | `card > -1 && card < count` | Dialog loop | The player presses a person card and the detailed evidence against that person opens. | `details_for = card` | `d2_ShowBeweiseDetails` | `d2_RunOwnBeweiseSichtenDialog:79` |
-| 5 | Dialog loop | press |  | Dialog loop | The player pressed something other than a person card, for example a scroll button; no details open. The pressed element is not a card. |  |  | `d2_RunOwnBeweiseSichtenDialog:72` |
-| 6 | Dialog loop | frame | `close_requested` | Closed | The player asked to close, so the list window is removed. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunOwnBeweiseSichtenDialog:85` |
-| 7 | Dialog loop | frame |  | Dialog loop | Nothing closed the list this frame; it stays on screen. |  |  | `d2_RunOwnBeweiseSichtenDialog:85` |
+| 2 | Build list | automatic |  | Dialog loop | The player holds no evidence, so the dialog only shows a text saying so. | `empty_text = 1` | `io_AppendText` `d2_SetOverlayAnimation` | `d2_RunOwnBeweiseSichtenDialog:66` |
+| 3 | Dialog loop | right-click |  | Dialog loop | The player closes the list with the right mouse button. | `close_requested = 1` |  | `d2_RunOwnBeweiseSichtenDialog:71` |
+| 4 | Dialog loop | press | `card > -1 && card < count` | Dialog loop | The player presses a person card and the detailed evidence against that person opens. | `details_for = card` | `d2_ShowBeweiseDetails` | `d2_RunOwnBeweiseSichtenDialog:83` |
+| 5 | Dialog loop | press |  | Dialog loop | The player pressed something other than a person card, for example a scroll button; no details open. The pressed element is not a card. |  |  | `d2_RunOwnBeweiseSichtenDialog:76` |
+| 6 | Dialog loop | frame | `close_requested` | Closed | The player asked to close, so the list window is removed. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunOwnBeweiseSichtenDialog:89` |
+| 7 | Dialog loop | frame |  | Dialog loop | Nothing closed the list this frame; it stays on screen. |  |  | `d2_RunOwnBeweiseSichtenDialog:89` |
 
 ## Events
 
@@ -79,7 +79,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunOwnBeweiseSichtenDialog` | C source | RELOC | GOLDTL `0x005c0020` | [`d2_RunOwnBeweiseSichtenDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunOwnBeweiseSichtenDialog.c) |
+| `d2_RunOwnBeweiseSichtenDialog` | C source | RELOC | GOLDTL `0x005c0020` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Notes
 

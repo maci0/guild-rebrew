@@ -75,8 +75,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_StartTradeCartRoutes` | C source | RELOC | GOLDTL `0x00570550` | [`he_StartTradeCartRoutes.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartTradeCartRoutes.c) |
-| `he_RunRouteSupervisor` | C source | RELOC | GOLDTL `0x00570870` | [`he_ProcessTradeCartRoute.c`](../../../../src/Develop/DieGildeAddOn/game/he_ProcessTradeCartRoute.c) |
+| `he_StartTradeCartRoutes` | C source | RELOC | GOLDTL `0x00570550` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_RunRouteSupervisor` | C source | RELOC | GOLDTL `0x00570870` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 | `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 
 ## Sub-machines

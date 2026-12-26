@@ -91,8 +91,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_RenderSortedTrianglesHW` | C source | RELOC | GOLD `0x0043a7d0` | [`d3_RenderSortedTrianglesHW.c`](../../../../src/Develop/Units/d3/d3_RenderSortedTrianglesHW.c) |
-| `d3_FlushRenderQueues` | C source | RELOC | GOLD `0x0043b600` | [`d3_FlushRenderQueues.c`](../../../../src/Develop/Units/d3/d3_FlushRenderQueues.c) |
+| `d3_RenderSortedTrianglesHW` | C source | RELOC | GOLD `0x0043a7d0` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
+| `d3_FlushRenderQueues` | C source | RELOC | GOLD `0x0043b600` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
 
 ## Notes
 

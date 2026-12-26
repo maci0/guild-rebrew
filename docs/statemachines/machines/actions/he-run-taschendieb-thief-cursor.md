@@ -33,19 +33,19 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| Scanning |  | initial | Loop at he_RunTaschendieb:33-45. |  |
+| Scanning |  | initial | Loop at he_RunTaschendieb:35-47. |  |
 | Thief chosen |  | normal | Cursor already points behind the chosen thief, modulo 6. |  |
-| No thief, cursor reset |  | normal | The call returned at he_RunTaschendieb:37. |  |
+| No thief, cursor reset |  | normal | The call returned at he_RunTaschendieb:39. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Scanning | probe | `cursor >= 6` | No thief, cursor reset | All six places were looked at without finding a living thief: start again from the first place next time, nobody acts now. | `cursor = 0`<br>`picked = -1` |  | `he_RunTaschendieb:36` |
-| 1 | Scanning | probe | `slot_live` | Thief chosen | A living thief sits at this place: it is this call's actor, and the next call starts with the place after it. | `picked = cursor`<br>`cursor = (cursor + 1) % 6` |  | `he_RunTaschendieb:49` |
-| 2 | Scanning | probe |  | Scanning | This place is empty or the thief is gone: look at the next place. | `cursor++` |  | `he_RunTaschendieb:44` |
-| 3 | Thief chosen | next-call |  | Scanning | Six minutes later the next call picks the next thief. |  |  | `he_RunTaschendieb:33` |
-| 4 | No thief, cursor reset | next-call |  | Scanning | The next call scans again from the first place. |  |  | `he_RunTaschendieb:33` |
+| 0 | Scanning | probe | `cursor >= 6` | No thief, cursor reset | All six places were looked at without finding a living thief: start again from the first place next time, nobody acts now. | `cursor = 0`<br>`picked = -1` |  | `he_RunTaschendieb:38` |
+| 1 | Scanning | probe | `slot_live` | Thief chosen | A living thief sits at this place: it is this call's actor, and the next call starts with the place after it. | `picked = cursor`<br>`cursor = (cursor + 1) % 6` |  | `he_RunTaschendieb:51` |
+| 2 | Scanning | probe |  | Scanning | This place is empty or the thief is gone: look at the next place. | `cursor++` |  | `he_RunTaschendieb:46` |
+| 3 | Thief chosen | next-call |  | Scanning | Six minutes later the next call picks the next thief. |  |  | `he_RunTaschendieb:35` |
+| 4 | No thief, cursor reset | next-call |  | Scanning | The next call scans again from the first place. |  |  | `he_RunTaschendieb:35` |
 
 ## Events
 

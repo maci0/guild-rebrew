@@ -98,7 +98,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_ShowTutorialStep` | C source | RELOC | GOLDTL `0x005806d0` | [`d2_ShowTutorialStep.c`](../../../../src/Develop/Units/d2.v1/d2_ShowTutorialStep.c) |
+| `d2_ShowTutorialStep` | C source | RELOC | GOLDTL `0x005806d0` | [`d2_tutorial.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial.c) |
 
 ## Notes
 

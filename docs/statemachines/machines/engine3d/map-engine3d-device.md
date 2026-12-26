@@ -119,17 +119,17 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_Init` | C source | RELOC | GOLDTL `0x00439020` | [`d3_Init.c`](../../../../src/Develop/Units/d3/d3_Init.c) |
+| `d3_Init` | C source | RELOC | GOLDTL `0x00439020` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
 | `d3_ApplyGraphicsOptions` | C source | RELOC | GOLDTL `0x005e22a0` | [`options.c`](../../../../src/Develop/DieGildeAddOn/windows/options.c) |
 | `d3_CreateGraphicsDevice` | native disassembly | RELOC | GOLDTL `0x0041a970` | [`d8_vesa.c`](../../../../src/Develop/Units/d8_vesa/d8_vesa.c) |
 | `dd_SelectDeviceDialogProc` | C source | RELOC | GOLD `0x0041c830` | [`Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/Dd_vesa.c) |
 | `d3_EnumerateDisplayAdapters` | native disassembly | RELOC | GOLDTL `0x0041a380` | [`d8_vesa.c`](../../../../src/Develop/Units/d8_vesa/d8_vesa.c) |
 | `dd_InitDisplayMode` | native disassembly | RELOC | GOLD `0x0041d2e0` | [`Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/Dd_vesa.c) |
 | `dd_ReleaseDisplayResources` | C source | RELOC | GOLD `0x0041be00` | [`Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/Dd_vesa.c) |
-| `d3_SetHardwareRendering` | C source | RELOC | GOLD `0x0043bb70` | [`d3_SetHardwareRendering.c`](../../../../src/Develop/Units/d3/d3_SetHardwareRendering.c) |
+| `d3_SetHardwareRendering` | C source | RELOC | GOLD `0x0043bb70` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
 | `d3d_ApplyRenderOptions` | native disassembly | RELOC | GOLD `0x00436560` | [`d3_d3d.c`](../../../../src/Develop/Units/d3/d3_d3d.c) |
 | `lb_ExLobbyClientCommand` | C source | RELOC | GOLDTL `0x004ce430` | [`lobbycommands.c`](../../../../src/Develop/DieGildeAddOn/command/lobbycommands.c) |
-| `d3_SetFogEnabled` | C source | RELOC | GOLDTL `0x00436f70` | [`d3_d3d.c`](../../../../src/Develop/Units/d3/d3_d3d.c) |
+| `d3_SetZEnableMode` | C source | RELOC | GOLDTL `0x00436f70` | [`d3_d3d.c`](../../../../src/Develop/Units/d3/d3_d3d.c) |
 
 ## Sub-machines
 
@@ -143,7 +143,7 @@ stateDiagram-v2
 - [Gold hardware rendering switch](d3-gold-hardware-rendering.md): Gold only. The byte at 0x00633450 says whether the scene is drawn through the Direct3D device (1) or by the software path (0). d3_SetHardwareRendering turns it on only when a render device exists (d3_HardwareAvailable) and the caller asks for it. When the value changes after engine init, the scene render cache is dropped, all textures are reloaded and the scene is relit.
 - [Gold render option cache](d3d-gold-render-options.md): Gold only. d3d_ApplyRenderOptions sends a 12 byte render option block (option bits, fill mode at +4, largest mip filter at +8) to the Direct3D device. The byte at 0x00633433 says whether the device already holds a full set: the first call after device creation sets every render and texture stage state and marks the byte, later calls only send options that differ from the copy cached at 0x00fe7670. Both paths then cache the new block.
 - [Lobby scene table updates](d3-lobby-scene-update.md): Multiplayer lobby state: lb_ExLobbyClientCommand applies one network record to the lobby tables (player id table, 0x57 byte player records, chat log) and marks them dirty for redraw. lb_InitLobby clears the tables.
-- [W-buffer depth mode switch](d3-wbuffer-mode.md): Remembers whether render state 7 (depth buffering) is set to W-buffer (2) or plain Z-buffer (1). The setter only talks to the device when one exists, the rasteriser reports W-buffer support and the requested value differs from the remembered one. In TL the setter is d3_SetFogEnabled (a misleading name; it writes render state 7) and the flag is d3_WBufferEnabled; in Gold it is d3_SetZEnable with the flag byte at 0x0063342d.
+- [W-buffer depth mode switch](d3-wbuffer-mode.md): Remembers whether render state 7 (depth buffering) is set to W-buffer (2) or plain Z-buffer (1). The setter only talks to the device when one exists, the rasteriser reports W-buffer support and the requested value differs from the remembered one. In TL the setter is d3_SetZEnableMode (a misleading name; it writes render state 7) and the flag is d3_WBufferEnabled; in Gold it is d3_SetZEnable with the flag byte at 0x0063342d.
 
 ## Notes
 

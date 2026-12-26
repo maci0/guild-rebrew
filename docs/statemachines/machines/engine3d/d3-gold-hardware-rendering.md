@@ -38,8 +38,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Software | set | `device && enabled` | 1 Hardware | Hardware rendering is switched on. Object aux slots are cleaned when the engine is up, the floor tile cache and the active sky's dome vertices are reset, and because the value changed the scene cache, textures and lighting are rebuilt when the engine is initialised. | `hw = 1` | `d3_TraverseSceneObjects(d3_CleanupObjectAuxSlots)` `d3_ResetFloorTileCache` `d3_ResetSkyDomeNormals` `d3_InvalidateSceneRenderCache` `d3_ReloadAllTextures` `UpdateSceneLighting` | `d3_SetHardwareRendering:9` |
-| 1 | 1 Hardware | set | `device && enabled` | 1 Hardware | A repeated request still cleans the aux slots and resets the floor tile and sky dome caches, but textures are not reloaded because the value did not change. |  | `d3_TraverseSceneObjects(d3_CleanupObjectAuxSlots)` `d3_ResetFloorTileCache` `d3_ResetSkyDomeNormals` | `d3_SetHardwareRendering:7` |
+| 0 | 0 Software | set | `device && enabled` | 1 Hardware | Hardware rendering is switched on. Object aux slots are cleaned when the engine is up, the floor tile cache and the active sky's dome vertices are reset, and because the value changed the scene cache, textures and lighting are rebuilt when the engine is initialised. | `hw = 1` | `d3_TraverseSceneObjects(d3_CleanupObjectAuxSlots)` `d3_ResetFloorTileCache` `d3_InvalidateSkyGrid` `d3_InvalidateSceneRenderCache` `d3_ReloadAllTextures` `UpdateSceneLighting` | `d3_SetHardwareRendering:9` |
+| 1 | 1 Hardware | set | `device && enabled` | 1 Hardware | A repeated request still cleans the aux slots and resets the floor tile and sky dome caches, but textures are not reloaded because the value did not change. |  | `d3_TraverseSceneObjects(d3_CleanupObjectAuxSlots)` `d3_ResetFloorTileCache` `d3_InvalidateSkyGrid` | `d3_SetHardwareRendering:7` |
 | 2 | 1 Hardware | set | `!(device && enabled)` | 0 Software | Hardware rendering is switched off, or no device exists. When the engine is initialised the scene cache, textures and lighting are rebuilt for the software path. | `hw = 0` | `d3_InvalidateSceneRenderCache` `d3_ReloadAllTextures` `UpdateSceneLighting` | `d3_SetHardwareRendering:19` |
 | 3 | 0 Software | set | `!(device && enabled)` | 0 Software | Software rendering stays on; nothing is rebuilt. |  |  | `d3_SetHardwareRendering:21` |
 
@@ -62,7 +62,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_SetHardwareRendering` | C source | RELOC | GOLD `0x0043bb70` | [`d3_SetHardwareRendering.c`](../../../../src/Develop/Units/d3/d3_SetHardwareRendering.c) |
+| `d3_SetHardwareRendering` | C source | RELOC | GOLD `0x0043bb70` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
 
 ## Notes
 

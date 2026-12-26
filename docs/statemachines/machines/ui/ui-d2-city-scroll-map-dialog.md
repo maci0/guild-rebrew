@@ -82,7 +82,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunCityScrollMapDialog` | C source | RELOC | GOLDTL `0x005bdc30` | [`d2_RunCityScrollMapDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunCityScrollMapDialog.c) |
+| `d2_RunCityScrollMapDialog` | C source | RELOC | GOLDTL `0x005bdc30` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Sub-machines
 

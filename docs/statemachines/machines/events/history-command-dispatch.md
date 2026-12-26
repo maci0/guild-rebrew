@@ -171,11 +171,11 @@ stateDiagram-v2
 | 17 | Find the command | automatic | `cmd == 12` | AMTSTRAEGER_INVENTAR_PLUS | The word AMTSTRAEGER_INVENTAR_PLUS calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_CmdAmtstraegerInventarPlus` | `hst_CmdAmtstraegerInventarPlus:1` |
 | 18 | Find the command | automatic | `cmd == 13` | GESETZ | The word GESETZ calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_HandleGesetz` | `hst_HandleGesetz:1` |
 | 19 | Find the command | automatic | `cmd == 14` | GESETZ_REL | The word GESETZ_REL calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_HandleGesetzRel` | `hst_HandleGesetzRel:1` |
-| 20 | Find the command | automatic | `cmd == 15` | GLAUBENSWECHSEL | The word GLAUBENSWECHSEL calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `cm_ParseChurchDebugArgument` | `cm_ParseChurchDebugArgument:1` |
+| 20 | Find the command | automatic | `cmd == 15` | GLAUBENSWECHSEL | The word GLAUBENSWECHSEL calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_HandleFaithChange` | `hst_HandleFaithChange:1` |
 | 21 | Find the command | automatic | `cmd == 16` | AUFRUHR | The word AUFRUHR calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_HandleAufruhr` | `hst_HandleAufruhr:1` |
 | 22 | Find the command | automatic | `cmd == 17` | GILDENSITZE_BRACH | The word GILDENSITZE_BRACH calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_HandleGildensitzeBrach` | `hst_HandleGildensitzeBrach:1` |
 | 23 | Find the command | automatic | `cmd == 18` | NACHFRAGE | The word NACHFRAGE calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_AdjustMarketCategoryPrices` | `hst_AdjustMarketCategoryPrices:1` |
-| 24 | Find the command | automatic | `cmd == 19` | SOELDNER_PLUENDERN | The word SOELDNER_PLUENDERN calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `he_ScheduleSellObjektForPersons` | `he_ScheduleSellObjektForPersons:1` |
+| 24 | Find the command | automatic | `cmd == 19` | SOELDNER_PLUENDERN | The word SOELDNER_PLUENDERN calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_HandleMercenaryPlunder` | `hst_HandleMercenaryPlunder:1` |
 | 25 | Find the command | automatic | `cmd == 20` | SOELDNER_MARODIEREN | The word SOELDNER_MARODIEREN calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_CmdSoeldnerMarodieren` | `hst_CmdSoeldnerMarodieren:1` |
 | 26 | Find the command | automatic | `cmd == 21` | FERNHANDEL_RAUBRITTER | The word FERNHANDEL_RAUBRITTER calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_CmdFernhandelRaubritter` | `hst_CmdFernhandelRaubritter:1` |
 | 27 | Find the command | automatic | `cmd == 22` | SPENDE_ANSEHEN | The word SPENDE_ANSEHEN calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_SendPlayerRoundNotice` | `hst_SendPlayerRoundNotice:1` |
@@ -236,33 +236,33 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `hst_ParseCommandline_2nd_Pass` | C source | RELOC | GOLDTL `0x004b2670` | [`hst_ParseCommandline_1st_Pass.c`](../../../../src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c) |
 | `hst_ParseCommandline_1st_Pass` | C source | RELOC | GOLDTL `0x004b24c0` | [`hst_ParseCommandline_1st_Pass.c`](../../../../src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c) |
-| `hst_HandleFest` | C source | RELOC | GOLDTL `0x004aff10` | [`hst_HandleFest.c`](../../../../src/Develop/DieGildeAddOn/game/hst_HandleFest.c) |
-| `hst_HandleBelagerungStart` | C source | RELOC | GOLDTL `0x004affc0` | [`hst_HandleBelagerungStart.c`](../../../../src/Develop/DieGildeAddOn/game/hst_HandleBelagerungStart.c) |
-| `hst_HandleAufstand` | C source | RELOC | GOLDTL `0x004b0070` | [`hst_HandleAufstand.c`](../../../../src/Develop/DieGildeAddOn/game/hst_HandleAufstand.c) |
-| `hst_CmdBrand` | C source | RELOC | GOLDTL `0x004b0100` | [`hst_CmdBrand.c`](../../../../src/Develop/DieGildeAddOn/game/hst_CmdBrand.c) |
-| `hst_HandleWirbelsturm` | C source | RELOC | GOLDTL `0x004b0190` | [`hst_HandleWirbelsturm.c`](../../../../src/Develop/DieGildeAddOn/game/hst_HandleWirbelsturm.c) |
-| `hst_CmdStadtkasse` | C source | RELOC | GOLDTL `0x004b0220` | [`hst_CmdStadtkasse.c`](../../../../src/Develop/DieGildeAddOn/game/hst_CmdStadtkasse.c) |
-| `hst_HandleVermoegenSteuer` | C source | RELOC | GOLDTL `0x004b03e0` | [`hst_HandleVermoegenSteuer.c`](../../../../src/Develop/DieGildeAddOn/game/hst_HandleVermoegenSteuer.c) |
-| `hst_HandleVermoegen` | C source | RELOC | GOLDTL `0x004b04a0` | [`hst_HandleVermoegen.c`](../../../../src/Develop/DieGildeAddOn/game/hst_HandleVermoegen.c) |
-| `hst_HandleAnsehenBeiAmtstraegern` | C source | RELOC | GOLDTL `0x004b05e0` | [`hst_HandleAnsehenBeiAmtstraegern.c`](../../../../src/Develop/DieGildeAddOn/game/hst_HandleAnsehenBeiAmtstraegern.c) |
-| `hst_HandleKillPlayer` | C source | RELOC | GOLDTL `0x004b0720` | [`hst_HandleKillPlayer.c`](../../../../src/Develop/DieGildeAddOn/game/hst_HandleKillPlayer.c) |
+| `hst_HandleFest` | C source | RELOC | GOLDTL `0x004aff10` | [`hst_person_token_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c) |
+| `hst_HandleBelagerungStart` | C source | RELOC | GOLDTL `0x004affc0` | [`hst_person_token_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c) |
+| `hst_HandleAufstand` | C source | RELOC | GOLDTL `0x004b0070` | [`hst_person_token_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c) |
+| `hst_CmdBrand` | C source | RELOC | GOLDTL `0x004b0100` | [`hst_person_token_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c) |
+| `hst_HandleWirbelsturm` | C source | RELOC | GOLDTL `0x004b0190` | [`hst_person_token_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c) |
+| `hst_CmdStadtkasse` | C source | RELOC | GOLDTL `0x004b0220` | [`hst_person_token_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c) |
+| `hst_HandleVermoegenSteuer` | C source | RELOC | GOLDTL `0x004b03e0` | [`hst_person_token_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c) |
+| `hst_HandleVermoegen` | C source | RELOC | GOLDTL `0x004b04a0` | [`hst_person_token_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c) |
+| `hst_HandleAnsehenBeiAmtstraegern` | C source | RELOC | GOLDTL `0x004b05e0` | [`hst_person_token_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c) |
+| `hst_HandleKillPlayer` | C source | RELOC | GOLDTL `0x004b0720` | [`hst_person_token_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c) |
 | `hst_HandleStrafeHinrichtung` | C source | RELOC | GOLDTL `0x004b0780` | [`hst_person_token_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c) |
-| `hst_HandleStrafeKerker` | C source | RELOC | GOLDTL `0x004b0a20` | [`hst_HandleStrafeKerker.c`](../../../../src/Develop/DieGildeAddOn/game/hst_HandleStrafeKerker.c) |
+| `hst_HandleStrafeKerker` | C source | RELOC | GOLDTL `0x004b0a20` | [`hst_person_token_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c) |
 | `hst_CmdAmtstraegerInventarPlus` | C source | RELOC | GOLDTL `0x004b0a90` | [`hst_CmdAmtstraegerInventarPlus.c`](../../../../src/Develop/DieGildeAddOn/game/hst_CmdAmtstraegerInventarPlus.c) |
-| `hst_HandleGesetz` | C source | RELOC | GOLDTL `0x004b0b30` | [`hst_HandleGesetz.c`](../../../../src/Develop/DieGildeAddOn/game/hst_HandleGesetz.c) |
-| `hst_HandleGesetzRel` | C source | RELOC | GOLDTL `0x004b0c90` | [`hst_HandleGesetzRel.c`](../../../../src/Develop/DieGildeAddOn/game/hst_HandleGesetzRel.c) |
-| `cm_ParseChurchDebugArgument` | C source | RELOC | GOLDTL `0x004b0e80` | [`cm_ParseChurchDebugArgument.c`](../../../../src/Develop/DieGildeAddOn/game/cm_ParseChurchDebugArgument.c) |
-| `hst_HandleAufruhr` | C source | RELOC | GOLDTL `0x004b1110` | [`hst_HandleAufruhr.c`](../../../../src/Develop/DieGildeAddOn/game/hst_HandleAufruhr.c) |
-| `hst_HandleGildensitzeBrach` | C source | RELOC | GOLDTL `0x004b11a0` | [`hst_HandleGildensitzeBrach.c`](../../../../src/Develop/DieGildeAddOn/game/hst_HandleGildensitzeBrach.c) |
-| `hst_AdjustMarketCategoryPrices` | C source | RELOC | GOLDTL `0x004b1320` | [`hst_AdjustMarketCategoryPrices.c`](../../../../src/Develop/DieGildeAddOn/game/hst_AdjustMarketCategoryPrices.c) |
-| `he_ScheduleSellObjektForPersons` | C source | RELOC | GOLDTL `0x004b1740` | [`he_ScheduleSellObjektForPersons.c`](../../../../src/Develop/DieGildeAddOn/game/he_ScheduleSellObjektForPersons.c) |
-| `hst_CmdSoeldnerMarodieren` | C source | RELOC | GOLDTL `0x004b1820` | [`hst_CmdSoeldnerMarodieren.c`](../../../../src/Develop/DieGildeAddOn/game/hst_CmdSoeldnerMarodieren.c) |
-| `hst_CmdFernhandelRaubritter` | C source | RELOC | GOLDTL `0x004b1900` | [`hst_CmdFernhandelRaubritter.c`](../../../../src/Develop/DieGildeAddOn/game/hst_CmdFernhandelRaubritter.c) |
-| `hst_SendPlayerRoundNotice` | C source | RELOC | GOLDTL `0x004b19c0` | [`hst_SendPlayerRoundNotice.c`](../../../../src/Develop/DieGildeAddOn/game/hst_SendPlayerRoundNotice.c) |
-| `gm_SendPlayerMorningEvents` | C source | RELOC | GOLDTL `0x004b1a90` | [`gm_SendPlayerMorningEvents.c`](../../../../src/Develop/DieGildeAddOn/game/gm_SendPlayerMorningEvents.c) |
-| `hst_TriggerDueEvent` | C source | RELOC | GOLDTL `0x004b1b60` | [`hst_TriggerDueEvent.c`](../../../../src/Develop/DieGildeAddOn/game/hst_TriggerDueEvent.c) |
-| `gm_ParsePlagueCommand` | native disassembly | RELOC | GOLDTL `0x004b1d10` | [`gm_ParsePlagueCommand.c`](../../../../src/Develop/DieGildeAddOn/game/gm_ParsePlagueCommand.c) |
-| `hst_CmdInventarPlus` | C source | RELOC | GOLDTL `0x004b1dd0` | [`hst_CmdInventarPlus.c`](../../../../src/Develop/DieGildeAddOn/game/hst_CmdInventarPlus.c) |
+| `hst_HandleGesetz` | C source | RELOC | GOLDTL `0x004b0b30` | [`hst_event_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_event_handlers.c) |
+| `hst_HandleGesetzRel` | C source | RELOC | GOLDTL `0x004b0c90` | [`hst_event_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_event_handlers.c) |
+| `hst_HandleFaithChange` | C source | RELOC | GOLDTL `0x004b0e80` | [`hst_event_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_event_handlers.c) |
+| `hst_HandleAufruhr` | C source | RELOC | GOLDTL `0x004b1110` | [`hst_event_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_event_handlers.c) |
+| `hst_HandleGildensitzeBrach` | C source | RELOC | GOLDTL `0x004b11a0` | [`hst_event_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_event_handlers.c) |
+| `hst_AdjustMarketCategoryPrices` | C source | RELOC | GOLDTL `0x004b1320` | [`hst_event_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_event_handlers.c) |
+| `hst_HandleMercenaryPlunder` | C source | RELOC | GOLDTL `0x004b1740` | [`hst_event_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_event_handlers.c) |
+| `hst_CmdSoeldnerMarodieren` | C source | RELOC | GOLDTL `0x004b1820` | [`hst_event_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_event_handlers.c) |
+| `hst_CmdFernhandelRaubritter` | C source | RELOC | GOLDTL `0x004b1900` | [`hst_event_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_event_handlers.c) |
+| `hst_SendPlayerRoundNotice` | C source | RELOC | GOLDTL `0x004b19c0` | [`hst_event_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_event_handlers.c) |
+| `gm_SendPlayerMorningEvents` | C source | RELOC | GOLDTL `0x004b1a90` | [`hst_event_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_event_handlers.c) |
+| `hst_TriggerDueEvent` | C source | RELOC | GOLDTL `0x004b1b60` | [`hst_event_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_event_handlers.c) |
+| `gm_ParsePlagueCommand` | native disassembly | RELOC | GOLDTL `0x004b1d10` | [`hst_event_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_event_handlers.c) |
+| `hst_CmdInventarPlus` | C source | RELOC | GOLDTL `0x004b1dd0` | [`hst_scroll_cmds.c`](../../../../src/Develop/DieGildeAddOn/game/hst_scroll_cmds.c) |
 
 ## Sub-machines
 
@@ -275,7 +275,7 @@ stateDiagram-v2
 
 - The handler table (GOLDTL 0x00680798, 27 pointers) was read from the binary and matched to function names.
 - Names are compared by prefix in table order. VERMOEGEN_STEUER stands before VERMOEGEN, so it is found. GESETZ stands before GESETZ_REL, so the word GESETZ_REL-... matches GESETZ first, whose handler rejects it because the next character is not a dash. STRAFE_KERKER and AMTSTRAEGER_INVENTAR_PLUS are not affected.
-- The event kinds 0x7d, 0x7f, 0x80 and 0x81 have no entry in the 115 entry name table he_ActionNames. he_RegisterEventHandlers:183-198 (GOLDTL 0x0055b3e0, RELOC) registers them as kind 125 he_InitOfficeAudit/he_RunOfficeAudit (machine action-office-audit, the variant byte +0x36 is the audit kind), kind 127 he_AllocAction0x7f/he_RunAction0x7f (action-0x7f-offer), kind 128 he_StartCountdownAction/he_RunCountdownAction (action-countdown) and kind 129 he_StartSideChange/he_RunSideChange (he-run-side-change). cm_ExCreateEvent (0x004c9160) passes the request to he_CreateEventFromRequest (0x00545fe0), which indexes these tables with byte +4.
+- The event kinds 0x7d, 0x7f, 0x80 and 0x81 have no entry in the 115 entry name table he_ActionNames. he_RegisterEventHandlers:256-281 (GOLDTL 0x0055b3e0, RELOC) registers them as kind 125 he_InitOfficeAudit/he_RunOfficeAudit (machine action-office-audit, the variant byte +0x36 is the audit kind), kind 127 he_AllocAction0x7f/he_RunAction0x7f (action-0x7f-offer), kind 128 he_StartCountdownAction/he_RunCountdownAction (action-countdown) and kind 129 he_StartSideChange/he_RunSideChange (he-run-side-change). cm_ExCreateEvent (0x004c9160) passes the request to he_CreateEventFromRequest (0x00545fe0), which indexes these tables with byte +4.
 - hst_HandleStadtkasse is not this command: it fills the STADTKASSE placeholder in texts (see history-context-dispatch).
 - This machine has 30 states because the table has 27 handlers.
 - A word without the _USE tag at characters 1 to 4 is compared from its third character on (start = buf + 2) and gets slot 8; a tagged word is compared from its ninth character (hst_ParseCommandline_1st_Pass:132).

@@ -64,8 +64,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_StartFade` | C source | RELOC | GOLDTL `0x00402950` | [`ch_StartFade.c`](../../../../src/Develop/DieGildeAddOn/game/ch_StartFade.c) |
-| `ch_UpdateFades` | C source | RELOC | GOLDTL `0x004027b0` | [`ch_UpdateFades.c`](../../../../src/Develop/DieGildeAddOn/game/ch_UpdateFades.c) |
+| `ch_StartFade` | C source | RELOC | GOLDTL `0x00402950` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_UpdateFades` | C source | RELOC | GOLDTL `0x004027b0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
 
 ## Notes
 

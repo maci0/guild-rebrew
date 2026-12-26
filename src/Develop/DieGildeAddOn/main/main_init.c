@@ -81,6 +81,7 @@ int d3_ViewportRight_2 = 694;
 int d3_ViewportBottom_2 = 600;
 int gm_BaseGameSpeedStep = 100;
 char main_CitiesDataPath[128] = "gamedata/cities";
+int d2_HistoryMessageBoxForm = -1;
 extern char main_GameVersionText[256];
 extern int main_MenuSaveToolMode;
 extern int main_FrameLoopDepth;

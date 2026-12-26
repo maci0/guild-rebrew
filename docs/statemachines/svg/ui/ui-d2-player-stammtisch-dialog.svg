@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1782 834" width="1782" height="834" role="img" aria-labelledby="t d" data-machine="ui-d2-player-stammtisch-dialog" data-key="4c9d01296ee0" data-body="0 74 1782 760">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1782 834" width="1782" height="834" role="img" aria-labelledby="t d" data-machine="ui-d2-player-stammtisch-dialog" data-key="fe4d86f165e0" data-body="0 74 1782 760">
 <title id="t">Player Stammtisch dialog</title><desc id="d">Modal dialog of a Stammtisch (regulars' table in the Wirtshaus) with up to four seats. Every frame it re-reads the four seat entity ids and classifies the local player's relation to the table in the local variable state. Only relation 3 (free seat, not seated anywhere) reacts to the button: it sends a join request, waits for the command and shows the result text. A right click closes the dialog.</desc>
 <style>
 .fa-bg{fill:#0a1130}

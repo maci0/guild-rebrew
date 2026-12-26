@@ -45,8 +45,8 @@ stateDiagram-v2
 | 0 | Dialog closed | open |  | Effects list shown | The form is loaded, the rows are spread evenly over the window height and the button action is reset. |  | `d2_LoadForm` `d2_CenterDialogWindows` `io_AppendText` `d2_GetWindowListItem` `gm_SumBuildingComponentValues` `d2_AddElementToWindow` `io_FormatTextBuffer` `d2_SetControlText` `d2_AddWindowValueGauge` `d2_SetElementValue` | `0x005c3903` |
 | 1 | Effects list shown | frame | `building_gone` | Dialog closed | The building was removed or its owner record is flagged, so the dialog closes by itself. |  | `gm_SearchTable67` `d2_DestroyForm` | `0x005c3b28` |
 | 2 | Effects list shown | frame |  | Effects list shown | Each gauge is set to the building's current effect value and the value reachable with upgrades. |  | `gm_SearchTable67` `gm_SumBuildingComponentValues` `gm_GetBuildingTechEffect` `d2_SetElementValue` | `0x005c3c99` |
-| 3 | Effects list shown | label-click |  | Explanation box | The dialog is hidden and the explanation for the clicked effect is shown. |  | `io_FormatTextBuffer` `d2_SetGroupVisibility` `d2_ShowModalMessageBox` | `0x005c3bc4` |
-| 4 | Explanation box | message-closed |  | Effects list shown | The effects list becomes visible again. |  | `d2_SetGroupVisibility` | `0x005c3bc4` |
+| 3 | Effects list shown | label-click |  | Explanation box | The dialog is hidden and the explanation for the clicked effect is shown. |  | `io_FormatTextBuffer` `d2_SetFormControlsEnabled` `d2_ShowModalMessageBox` | `0x005c3bc4` |
+| 4 | Explanation box | message-closed |  | Effects list shown | The effects list becomes visible again. |  | `d2_SetFormControlsEnabled` | `0x005c3bc4` |
 | 5 | Effects list shown | close |  | Dialog closed | The dialog closes on the player's request. |  | `d2_DestroyForm` | `0x005c3b61` |
 
 ## Events
@@ -69,7 +69,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_ShowTechTreeEffects` | native disassembly | RELOC | GOLDTL `0x005c3820` | [`d2_ShowTechTreeEffects.c`](../../../../src/Develop/Units/d2.v1/d2_ShowTechTreeEffects.c) |
+| `d2_ShowTechTreeEffects` | native disassembly | RELOC | GOLDTL `0x005c3820` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Notes
 

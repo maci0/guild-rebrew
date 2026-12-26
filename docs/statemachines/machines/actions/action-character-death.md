@@ -120,10 +120,10 @@ stateDiagram-v2
 | 27 | 5 No heir | tick |  | Record freed | No heir: buildings go to gm_CityEntity. | `killed = 1`<br>`heir = 2` | `gm_TransferEntityBuildings` `cm_RequestKillSpieler` `gm_CanDeleteEntity` `he_FreeAction` | `he_RunCharacterDeath:139` |
 | 28 | 6 Wait for cutscene command | tick | `cmd_status == 0` | 6 Wait for cutscene command | The cutscene request has not been answered yet. |  |  | `he_RunCharacterDeath:144` |
 | 29 | 6 Wait for cutscene command | tick | `cmd_status == 2` | 4 Inheritance | Command failed: due time = now. |  |  | `he_RunCharacterDeath:148` |
-| 30 | 6 Wait for cutscene command | tick |  | 7 Cutscene running | The death cutscene has been created and the estate waits until it has been shown. +0xb0 = cutscene id from the command result. Due time = now + 2 hours. |  | `cm_GetCommandResult` `gm_AddTime` | `he_RunCharacterDeath:154` |
-| 31 | 7 Cutscene running | tick | `alive` | Record freed | entity+8 (health) > 0: the record is dropped without a kill. |  | `he_FreeAction` | `he_RunCharacterDeath:159` |
-| 32 | 7 Cutscene running | tick | `!cutscene_running` | 4 Inheritance | The death cutscene is over and the estate can be settled. +0xb4 = -1, +0xb0 = -1, due time = now. |  |  | `he_RunCharacterDeath:165` |
-| 33 | 7 Cutscene running | tick |  | 7 Cutscene running | Cutscene still exists: due time = now + 2 hours. |  | `gm_AddTime` | `he_RunCharacterDeath:169` |
+| 30 | 6 Wait for cutscene command | tick |  | 7 Cutscene running | The death cutscene has been created and the estate waits until it has been shown. +0xb0 = cutscene id from the command result. Due time = now + 2 hours. |  | `cm_GetCommandResult` `gm_AddTime` | `he_RunCharacterDeath:155` |
+| 31 | 7 Cutscene running | tick | `alive` | Record freed | entity+8 (health) > 0: the record is dropped without a kill. |  | `he_FreeAction` | `he_RunCharacterDeath:160` |
+| 32 | 7 Cutscene running | tick | `!cutscene_running` | 4 Inheritance | The death cutscene is over and the estate can be settled. +0xb4 = -1, +0xb0 = -1, due time = now. |  |  | `he_RunCharacterDeath:166` |
+| 33 | 7 Cutscene running | tick |  | 7 Cutscene running | Cutscene still exists: due time = now + 2 hours. |  | `gm_AddTime` | `he_RunCharacterDeath:170` |
 
 ## Events
 
@@ -157,8 +157,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunCharacterDeath` | C source | RELOC | GOLDTL `0x0056e3c0` | [`he_RunCharacterDeath.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunCharacterDeath.c) |
-| `he_AllocKillPlayer` | C source | RELOC | GOLDTL `0x0056e320` | [`he_AllocKillPlayer.c`](../../../../src/Develop/DieGildeAddOn/game/he_AllocKillPlayer.c) |
+| `he_RunCharacterDeath` | C source | RELOC | GOLDTL `0x0056e3c0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_AllocKillPlayer` | C source | RELOC | GOLDTL `0x0056e320` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 | `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 | `cm_ExSetHE` | C source | RELOC | GOLDTL `0x004c9340` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 

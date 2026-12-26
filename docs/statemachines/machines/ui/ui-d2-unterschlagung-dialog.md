@@ -99,7 +99,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunUnterschlagungDialog` | native disassembly | RELOC | GOLDTL `0x005d6c50` | [`d2_RunUnterschlagungDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunUnterschlagungDialog.c) |
+| `d2_RunUnterschlagungDialog` | native disassembly | RELOC | GOLDTL `0x005d6c50` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 
 ## Notes
 

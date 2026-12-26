@@ -57,7 +57,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `invalidate` | GOLD d3_ResetSkyDomeNormals() | Marks the dome mesh for a rebuild. |
+| `invalidate` | GOLD d3_InvalidateSkyGrid() | Marks the dome mesh for a rebuild. |
 | `frame` | d3_UpdateAndRenderSky(dome) | The scene pass reaches its sky stage. |
 | `step` | Next stage | Advance to the next stage inside the same call. |
 
@@ -80,7 +80,7 @@ stateDiagram-v2
 | `d3_UpdateAndRenderSky` | C source | RELOC | GOLDTL `0x00459530` | [`d3_sky.c`](../../../../src/Develop/Units/d3/d3_sky.c) |
 | `d3_UpdateAndRenderSky` | C source | RELOC | GOLD `0x0045d4f0` | [`d3_sky.c`](../../../../src/Develop/Units/d3/d3_sky.c) |
 | `d3_RenderSkyLayer` | native disassembly | RELOC | GOLDTL `0x00458e00` | [`d3_sky.c`](../../../../src/Develop/Units/d3/d3_sky.c) |
-| `d3_ResetSkyDomeNormals` | native disassembly | RELOC | GOLD `0x0045d680` | [`d3_sky.c`](../../../../src/Develop/Units/d3/d3_sky.c) |
+| `d3_InvalidateSkyGrid` | native disassembly | NO_SOURCE | GOLD `0x0045d680` | [`d3_sky.c`](../../../../src/Develop/Units/d3/d3_sky.c) |
 
 ## Sub-machines
 
@@ -89,6 +89,6 @@ stateDiagram-v2
 ## Notes
 
 - GOLD d3_UpdateAndRenderSky (0x0045d4f0, RELOC) has the same stages but also requires the device (0x00633418) and hardware flag (0x00633450), wraps the layers in d3d_BeginScene and d3d_EndScene and increments d3_SceneRenderLock while drawing.
-- The invalidate event was read from GOLD bytes (d3_ResetSkyDomeNormals): it writes -1 to the vertex count at +0xaa8 and, when its flag argument is nonzero, refills the 6 by 8 grid of screen positions and yaw angles. No GOLDTL address is listed for that function; the GOLDTL dome keeps its count at +0xc.
+- The invalidate event was read from GOLD bytes (d3_InvalidateSkyGrid): it writes -1 to the vertex count at +0xaa8 and, when its flag argument is nonzero, refills the 6 by 8 grid of screen positions and yaw angles. No GOLDTL address is listed for that function; the GOLDTL dome keeps its count at +0xc.
 - d3_RenderSkyLayer was read in the GOLDTL bytes up to the vertex loop: the argument checks at entry, the return of 1 for a layer with alpha 0 at 0x00458e4b, the texture and d3_SetRenderMaterialState calls, and the colour choice at 0x00458e8e. Flag bit 0 of layer+0x26 scales the dome colour bytes +8 to +0xa by the shade byte +0xb (shift right 8); otherwise the vertex colour is the layer alpha (+0x2a) over the dome colour. The vertex fill loop and the draw call were not compared instruction by instruction; they change no state of this machine.
 - d3_RebuildSkyDomeMesh is not covered by this machine.

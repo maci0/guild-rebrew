@@ -102,11 +102,11 @@ stateDiagram-v2
 | 20 | 1 Dismissed | tick |  | -1 Finished or cancelled | Dismissed: clear the lover bit, apply the favor penalty, end 2 minutes later. | `favor_penalty = (-2 - days) * 5` | `cm_RequestChangeBits` `cm_RequestCopyEntityData` `gm_AddTime` `cm_SendSetHE` | `he_RunAction0x6f:67` |
 | 21 | 3 Lover used today | tick |  | 0 Ongoing | Back to ongoing with due_time = now, so the daily branch runs on the next dispatch. |  | `cm_SendSetHE` | `he_RunAction0x6f:72` |
 | 22 | 0 Ongoing | tick |  | 0 Ongoing | Text 0xb4 or 0xb5 by the lover's gender, he_RegisterApEvent books a loss of f_b8 action points, next due in 24 hours. | `days++`<br>`upkeep_days++` | `io_FormatTextBuffer` `he_RegisterApEvent` `gm_AddTime` `cm_SendSetHE` | `he_RunAction0x6f:84` |
-| 23 | 0 Ongoing | dismiss |  | 1 Dismissed | The player confirmed in the lover dialog that the affair is over. |  | `cm_SendSetHE` | `d2_RunGeliebteDetailDialog:66` |
-| 24 | 0 Ongoing | use-lover |  | 3 Lover used today | The player sent the lover to work on another person's opinion. It costs the player 2 action points and can be done once per day. |  | `cm_SendSetHE` `gm_ModifyHealth` `cm_RequestCopyEntityData` | `d2_RunGeliebteDetailDialog:91` |
-| 25 | 3 Lover used today | dismiss |  | 1 Dismissed | The dismiss button does not depend on the state, so the player can also end the affair on the day the lover was used. State 1 replaces state 3. |  | `cm_SendSetHE` | `d2_RunGeliebteDetailDialog:66` |
-| 26 | 2 Starting | dismiss |  | 1 Dismissed | The player ends the affair before its start command has completed. State 1 replaces state 2, so the next dispatch handles the dismissal without waiting for that command. |  | `cm_SendSetHE` | `d2_RunGeliebteDetailDialog:66` |
-| 27 | 2 Starting | use-lover |  | 3 Lover used today | The lover can be used at once because f_bc starts at -1. State 3 replaces state 2, so the next dispatch sets state 0 without waiting for the start command. |  | `cm_SendSetHE` `gm_ModifyHealth` `cm_RequestCopyEntityData` | `d2_RunGeliebteDetailDialog:91` |
+| 23 | 0 Ongoing | dismiss |  | 1 Dismissed | The player confirmed in the lover dialog that the affair is over. |  | `cm_SendSetHE` | `d2_RunGeliebteDetailDialog:71` |
+| 24 | 0 Ongoing | use-lover |  | 3 Lover used today | The player sent the lover to work on another person's opinion. It costs the player 2 action points and can be done once per day. |  | `cm_SendSetHE` `gm_ModifyHealth` `cm_RequestCopyEntityData` | `d2_RunGeliebteDetailDialog:96` |
+| 25 | 3 Lover used today | dismiss |  | 1 Dismissed | The dismiss button does not depend on the state, so the player can also end the affair on the day the lover was used. State 1 replaces state 3. |  | `cm_SendSetHE` | `d2_RunGeliebteDetailDialog:71` |
+| 26 | 2 Starting | dismiss |  | 1 Dismissed | The player ends the affair before its start command has completed. State 1 replaces state 2, so the next dispatch handles the dismissal without waiting for that command. |  | `cm_SendSetHE` | `d2_RunGeliebteDetailDialog:71` |
+| 27 | 2 Starting | use-lover |  | 3 Lover used today | The lover can be used at once because f_bc starts at -1. State 3 replaces state 2, so the next dispatch sets state 0 without waiting for the start command. |  | `cm_SendSetHE` `gm_ModifyHealth` `cm_RequestCopyEntityData` | `d2_RunGeliebteDetailDialog:96` |
 | 28 | any state | clear-entity | `creator` | -1 Finished or cancelled | The owner or the lover dies or his estate passes to an heir, so the affair ends at once: due_time = now and cm_SendSetHE(-1). The lover bit 0x800000 is not cleared and no favor penalty is applied on this path, because state -1 only frees the record. |  | `he_AbortActionIfFlag2` `cm_SendSetHE` | `he_ClearEntityActions:20` |
 | 29 | any state | clear-entity |  | same state | Same clearing on a peer that did not create the affair: only due_time is set to now; the end arrives from the creating peer through cm_ExSetHE. |  | `he_AbortActionIfFlag2` | `he_AbortActionIfFlag2:3` |
 | 30 | any state | cancel |  | -2 Owner invalid | The owner of the affair is gone or dead. Kind 0x6f is in the list of kinds that are also cancelled when the owner's health is <= 0. |  |  | `he_CancelInvalidBuildingAction:41` |
@@ -143,7 +143,7 @@ stateDiagram-v2
 | `he_RunAction0x6f` | C source | RELOC | GOLDTL `0x00556b40` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 | `he_StartAllocGeliebte` | C source | RELOC | GOLDTL `0x00556a20` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 | `d2_RunGeliebteDetailDialog` | C source | RELOC | GOLDTL `0x0059fa80` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
-| `he_ClearEntityActions` | C source | RELOC | GOLDTL `0x0055bc40` | [`he_ClearEntityActions.c`](../../../../src/Develop/DieGildeAddOn/game/he_ClearEntityActions.c) |
+| `he_ClearEntityActions` | C source | RELOC | GOLDTL `0x0055bc40` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 | `he_AbortActionIfFlag2` | C source | RELOC | GOLDTL `0x005492e0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 | `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 
@@ -154,5 +154,5 @@ stateDiagram-v2
 ## Notes
 
 - State 3 falls through the generic branch at he_RunAction0x6f:70 only; while the record is in state 3 the same dispatch that resets it to 0 does not charge upkeep. Because he_RunAction0x6f:71 sets due_time to now, the upkeep branch then runs on the next tick, so using the lover brings the next daily charge forward.
-- The dialog code after cm_SendSetHE(3) (d2_RunGeliebteDetailDialog:92 onward) was read only as far as the favor transfer call; its exact effect on the target is not modelled.
+- The dialog code after cm_SendSetHE(3) (d2_RunGeliebteDetailDialog:97 onward) was read only as far as the favor transfer call; its exact effect on the target is not modelled.
 - he_ClearEntityActions (RELOC in all three clients) walks kind 0x6f records and ends those whose owner (+0xac) or lover (+0xb0) is the character being cleared, through he_AbortActionIfFlag2. It is called by gm_CleanupPlayerActions (from gm_KillSpieler, gm_KillSpieler:23) and twice by gm_TransferDynastyEstate (gm_TransferDynastyEstate:51-52).

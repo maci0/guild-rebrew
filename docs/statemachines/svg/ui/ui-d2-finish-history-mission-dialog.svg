@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 511 880" width="511" height="880" role="img" aria-labelledby="t d" data-machine="ui-d2-finish-history-mission-dialog" data-key="83a47055bdc0" data-body="0 74 511 806">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 511 880" width="511" height="880" role="img" aria-labelledby="t d" data-machine="ui-d2-finish-history-mission-dialog" data-key="278acba8c641" data-body="0 74 511 806">
 <title id="t">History mission wrap up</title><desc id="d">Runs when the local player's history mission job ends. It shows the mission debriefing and the outro movie, then lets the player play on without a mission, quit to the main loop, or take the next mission level. System message 10 reports the choice to the game.</desc>
 <style>
 .fa-bg{fill:#0a1130}

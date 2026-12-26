@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1143 1366" width="1143" height="1366" role="img" aria-labelledby="t d" data-machine="ai-meister-building-update" data-key="6bb2b10a21a3" data-body="0 74 1143 1292">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1143 1366" width="1143" height="1366" role="img" aria-labelledby="t d" data-machine="ai-meister-building-update" data-key="4d4863f29c98" data-body="0 74 1143 1292">
 <title id="t">Meister production pass, ordinary workshop (ai_UpdateMeisterBuilding)</title><desc id="d">ai_UpdateMeisterBuilding is the production pass of an AI Meister (workshop master) for a building of building class 1 or 4 whose category is none of 0xe, 8, 0x20, 0x1d and 0x1f (the ordinary workshops), called from ai_EvaluateMeister. The Meister keeps the product remembered at +0x1bc while it can still be made, otherwise follows the human owner's wish or picks a random producible good, then orders ingredients, hands tasks to free workers and ends with the trade pass.</desc>
 <style>
 .fa-bg{fill:#0a1130}

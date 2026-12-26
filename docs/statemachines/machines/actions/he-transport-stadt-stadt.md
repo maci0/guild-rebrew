@@ -67,7 +67,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_TransportStadtStadt` | native disassembly | RELOC | GOLDTL `0x0055df80` | [`he_TransportStadtStadt.c`](../../../../src/Develop/DieGildeAddOn/game/he_TransportStadtStadt.c) |
+| `he_TransportStadtStadt` | native disassembly | RELOC | GOLDTL `0x0055df80` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Notes
 

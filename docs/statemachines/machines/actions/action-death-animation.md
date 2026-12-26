@@ -100,8 +100,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunDeathAnimation` | C source | RELOC | GOLDTL `0x0056e170` | [`he_RunDeathAnimation.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunDeathAnimation.c) |
-| `he_AllocDiePlayer` | C source | RELOC | GOLDTL `0x0056e110` | [`he_AllocDiePlayer.c`](../../../../src/Develop/DieGildeAddOn/game/he_AllocDiePlayer.c) |
+| `he_RunDeathAnimation` | C source | RELOC | GOLDTL `0x0056e170` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_AllocDiePlayer` | C source | RELOC | GOLDTL `0x0056e110` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 | `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 
 ## Notes

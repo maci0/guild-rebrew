@@ -49,16 +49,16 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Waiting for key | key |  | Key dispatch | A key arrives while the action test set is selected. |  |  | `gm_DispatchDebugActionKeys:8` |
 | 1 | Key dispatch | automatic | `scancode == 0x1e` | Waiting for key | Key A opens the tavern card game dialog. |  | `d2_RunCardGameDialog` | `gm_DispatchDebugActionKeys:10` |
-| 2 | Key dispatch | automatic | `scancode == 0x30 && building` | Waiting for key | Key B opens the Zigeuner (fortune teller) curse dialog for the selected building (d2_RunBlutracheDialog, action 0x9d). |  | `d2_RunBlutracheDialog` | `gm_DispatchDebugActionKeys:14` |
-| 3 | Key dispatch | automatic | `scancode == 0x2e && building` | Waiting for key | Key C opens the theatre performance dialog for the selected building (d2_ShowBlutracheDialog, action 0xa0). |  | `d2_ShowBlutracheDialog` | `gm_DispatchDebugActionKeys:20` |
-| 4 | Key dispatch | automatic | `scancode == 0x20 && building` | Waiting for key | Key D opens the Ehrerbietung (paying respect) dialog for the selected building. |  | `d2_RunEhrerbietungDialog` | `gm_DispatchDebugActionKeys:26` |
-| 5 | Key dispatch | automatic | `scancode == 0x12 && building` | Waiting for key | Key E opens the begging tour dialog for the selected building (d2_OpenBlutracheDialog, action 0xa1). |  | `d2_OpenBlutracheDialog` | `gm_DispatchDebugActionKeys:32` |
-| 6 | Key dispatch | automatic | `scancode == 0x25 && related` | Waiting for key | Key K takes 1000 health from the person whose id is in field +0x60 of the local player's record. gm_AllocClientSpieler writes a parent's id there (+0x60 and +0x64 hold the two parents), so the key kills one parent of the player character. |  | `gm_LookupEntityRecordById` `gm_ApplyEntityHealthDelta` | `gm_DispatchDebugActionKeys:39` |
-| 7 | Key dispatch | automatic | `scancode == 0x14 && building` | Waiting for key | Key T starts the graveyard owner AI routine for the local player. |  | `ai_StartGraveyardOwner` | `gm_DispatchDebugActionKeys:53` |
-| 8 | Key dispatch | automatic | `scancode == 0x16 && building && cannon_ok` | Waiting for key | Key U fires a cannon volley from the selected building at the first building of category 0x0f, if a shot solution exists. |  | `gm_StartFilteredEntitySearch` `gm_ComputeCannonShot` `ai_FireCannonVolley` | `gm_DispatchDebugActionKeys:67` |
-| 9 | Key dispatch | automatic | `scancode == 0x16 && building` | Waiting for key | Key U finds no shot. If a category 0x0f building exists, gm_ComputeCannonShot still ran and discarded any stored firing solution; nothing is fired. |  | `gm_StartFilteredEntitySearch` `gm_ComputeCannonShot` | `gm_DispatchDebugActionKeys:64` |
-| 10 | Key dispatch | automatic | `scancode == 0x2f && building` | Waiting for key | Key V opens the Kanone (cannon) interface for the selected building. |  | `d2_RunKanoneUI` | `gm_DispatchDebugActionKeys:72` |
-| 11 | Key dispatch | automatic |  | Waiting for key | Other keys, or a key whose selection is missing, do nothing. |  |  | `gm_DispatchDebugActionKeys:76` |
+| 2 | Key dispatch | automatic | `scancode == 0x30 && building` | Waiting for key | Key B opens the Zigeuner (fortune teller) curse dialog for the selected building (d2_RunBlutracheDialog, action 0x9d). |  | `d2_RunBlutracheDialog` | `gm_DispatchDebugActionKeys:15` |
+| 3 | Key dispatch | automatic | `scancode == 0x2e && building` | Waiting for key | Key C opens the theatre performance dialog for the selected building (d2_ShowBlutracheDialog, action 0xa0). |  | `d2_ShowBlutracheDialog` | `gm_DispatchDebugActionKeys:21` |
+| 4 | Key dispatch | automatic | `scancode == 0x20 && building` | Waiting for key | Key D opens the Ehrerbietung (paying respect) dialog for the selected building. |  | `d2_RunEhrerbietungDialog` | `gm_DispatchDebugActionKeys:27` |
+| 5 | Key dispatch | automatic | `scancode == 0x12 && building` | Waiting for key | Key E opens the begging tour dialog for the selected building (d2_OpenBlutracheDialog, action 0xa1). |  | `d2_OpenBlutracheDialog` | `gm_DispatchDebugActionKeys:33` |
+| 6 | Key dispatch | automatic | `scancode == 0x25 && related` | Waiting for key | Key K takes 1000 health from the person whose id is in field +0x60 of the local player's record. gm_AllocClientSpieler writes a parent's id there (+0x60 and +0x64 hold the two parents), so the key kills one parent of the player character. |  | `gm_LookupEntityRecordById` `gm_ApplyEntityHealthDelta` | `gm_DispatchDebugActionKeys:41` |
+| 7 | Key dispatch | automatic | `scancode == 0x14 && building` | Waiting for key | Key T starts the graveyard owner AI routine for the local player. |  | `ai_StartGraveyardOwner` | `gm_DispatchDebugActionKeys:56` |
+| 8 | Key dispatch | automatic | `scancode == 0x16 && building && cannon_ok` | Waiting for key | Key U fires a cannon volley from the selected building at the first building of category 0x0f, if a shot solution exists. |  | `gm_StartFilteredEntitySearch` `gm_ComputeCannonShot` `ai_FireCannonVolley` | `gm_DispatchDebugActionKeys:70` |
+| 9 | Key dispatch | automatic | `scancode == 0x16 && building` | Waiting for key | Key U finds no shot. If a category 0x0f building exists, gm_ComputeCannonShot still ran and discarded any stored firing solution; nothing is fired. |  | `gm_StartFilteredEntitySearch` `gm_ComputeCannonShot` | `gm_DispatchDebugActionKeys:67` |
+| 10 | Key dispatch | automatic | `scancode == 0x2f && building` | Waiting for key | Key V opens the Kanone (cannon) interface for the selected building. |  | `d2_RunKanoneUI` | `gm_DispatchDebugActionKeys:75` |
+| 11 | Key dispatch | automatic |  | Waiting for key | Other keys, or a key whose selection is missing, do nothing. |  |  | `gm_DispatchDebugActionKeys:79` |
 
 ## Events
 
@@ -79,7 +79,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_DispatchDebugActionKeys` | C source | RELOC | GOLDTL `0x005359c0` | [`gm_DispatchDebugActionKeys.c`](../../../../src/Develop/DieGildeAddOn/game/gm_DispatchDebugActionKeys.c) |
+| `gm_DispatchDebugActionKeys` | C source | RELOC | GOLDTL `0x005359c0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Notes
 

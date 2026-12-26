@@ -94,7 +94,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RedirectStreifeSelection` | native disassembly | RELOC | GOLDTL `0x00531320` | [`he_RedirectStreifeSelection.c`](../../../../src/Develop/DieGildeAddOn/game/he_RedirectStreifeSelection.c) |
+| `he_RedirectStreifeSelection` | native disassembly | RELOC | GOLDTL `0x00531320` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Notes
 

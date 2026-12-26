@@ -150,7 +150,7 @@
       "from": "rain-count",
       "to": "sky-check",
       "guard": "!rain",
-      "src": "d3_UpdateWeatherAndSkyBlend:14",
+      "src": "d3_UpdateWeatherAndSkyBlend:20",
       "doc": "There is no rain effect in this scene."
     },
     {
@@ -163,7 +163,7 @@
       "calls": [
         "d3_SetRainEffectOptions"
       ],
-      "src": "d3_UpdateWeatherAndSkyBlend:17",
+      "src": "d3_UpdateWeatherAndSkyBlend:25",
       "doc": "Snow season with an odd weather value: a light rain of one fifth of the value falls with the snow (sleet)."
     },
     {
@@ -176,7 +176,7 @@
       "calls": [
         "d3_SetRainEffectOptions"
       ],
-      "src": "d3_UpdateWeatherAndSkyBlend:20",
+      "src": "d3_UpdateWeatherAndSkyBlend:36",
       "doc": "Snow season with an even weather value: it only snows, rain is faded to nothing."
     },
     {
@@ -188,7 +188,7 @@
       "calls": [
         "d3_SetRainEffectOptions"
       ],
-      "src": "d3_UpdateWeatherAndSkyBlend:24",
+      "src": "d3_UpdateWeatherAndSkyBlend:40",
       "doc": "No snow effect: the weather value of the hour becomes the rain strength."
     },
     {
@@ -200,7 +200,7 @@
         "d3_SetRainEffectOptions"
       ],
       "doc": "Indoors there is no sky, so only rain and snow were updated. Before this test each existing effect gets opcode 2 with wind = -c[hour] * lim and -d[hour] * lim, times 2.0 for snow and 0.5 for rain; both exits of this choice share those calls.",
-      "src": "d3_UpdateWeatherAndSkyBlend:56"
+      "src": "d3_UpdateWeatherAndSkyBlend:83"
     },
     {
       "from": "sky-check",
@@ -209,7 +209,7 @@
         "d3_SetSnowEffectOptions",
         "d3_SetRainEffectOptions"
       ],
-      "src": "d3_UpdateWeatherAndSkyBlend:59",
+      "src": "d3_UpdateWeatherAndSkyBlend:86",
       "doc": "A sky exists, so clouds are updated."
     },
     {
@@ -224,7 +224,7 @@
         "d3_SetSkyLayerScrollSpeed",
         "d3_SetSkyLayerTransition"
       ],
-      "src": "d3_UpdateWeatherAndSkyBlend:120",
+      "src": "d3_UpdateWeatherAndSkyBlend:147",
       "doc": "Clear weather: the dark cloud layer is faded away slowly."
     },
     {
@@ -238,7 +238,7 @@
         "d3_SetSkyLayerScrollSpeed",
         "d3_SetSkyLayerTransition"
       ],
-      "src": "d3_UpdateWeatherAndSkyBlend:123",
+      "src": "d3_UpdateWeatherAndSkyBlend:150",
       "doc": "Bad weather: the dark cloud layer becomes more opaque the stronger the weather is."
     }
   ],

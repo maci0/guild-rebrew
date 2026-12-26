@@ -73,4 +73,4 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_RunIntimidationAction` | C source | RELOC | GOLDTL `0x005d63e0` | [`gm_RunIntimidationAction.c`](../../../../src/Develop/DieGildeAddOn/game/gm_RunIntimidationAction.c) |
+| `gm_RunIntimidationAction` | C source | RELOC | GOLDTL `0x005d63e0` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |

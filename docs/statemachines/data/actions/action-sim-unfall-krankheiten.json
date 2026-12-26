@@ -167,7 +167,7 @@
         "gm_ApplyEntityHealthDelta",
         "he_HandleAccidentOutcome"
       ],
-      "src": "RunSimUnfall:75",
+      "src": "RunSimUnfall:78",
       "doc": "The last 12 slots of the sweep are rolled. The cursor is cleared and the next sweep starts the next day at 10:00 with a new stride and start slot."
     },
     {
@@ -190,7 +190,7 @@
         "he_HandleAccidentOutcome",
         "gm_AddTime"
       ],
-      "src": "RunSimUnfall:85",
+      "src": "RunSimUnfall:88",
       "doc": "The 17:30 run rolls 12 slots. Adding 30 minutes reaches 18:00, so the next run is moved to 10:00 of the next day."
     },
     {
@@ -211,7 +211,7 @@
         "he_HandleAccidentOutcome",
         "gm_AddTime"
       ],
-      "src": "RunSimUnfall:84",
+      "src": "RunSimUnfall:87",
       "doc": "Twelve slots are rolled, a new stride being chosen first when none is set, and the next run is due 30 minutes later."
     }
   ],

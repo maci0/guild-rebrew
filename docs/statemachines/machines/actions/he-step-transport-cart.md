@@ -65,7 +65,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_StepTransportCart` | C source | RELOC | GOLDTL `0x0055d770` | [`he_StepTransportCart.c`](../../../../src/Develop/DieGildeAddOn/game/he_StepTransportCart.c) |
+| `he_StepTransportCart` | C source | RELOC | GOLDTL `0x0055d770` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Notes
 

@@ -100,7 +100,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_HandleDrainTargetAP` | C source | RELOC | GOLDTL `0x005d7e80` | [`gm_HandleDrainTargetAP.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleDrainTargetAP.c) |
+| `gm_HandleDrainTargetAP` | C source | RELOC | GOLDTL `0x005d7e80` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 
 ## Notes
 

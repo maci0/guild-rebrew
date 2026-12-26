@@ -97,7 +97,7 @@
         "rand"
       ],
       "doc": "A rock debris burst is requested: the chip is thrown out with random colour, direction and speed. Which game event asks for it is not covered by this machine. Random colour around the emitter colour, random offset and velocity. A launch speed outside 0.4..1.0 of emitter+0x10 in the xz plane is rescaled.",
-      "src": "d3_UpdateRockDebrisParticles:30"
+      "src": "d3_UpdateRockDebrisParticles:36"
     },
     {
       "from": "flying",
@@ -107,7 +107,7 @@
       "actions": [
         "alpha = alpha - fade"
       ],
-      "src": "d3_UpdateRockDebrisParticles:108",
+      "src": "d3_UpdateRockDebrisParticles:118",
       "doc": "The chip has faded out completely while still moving and is removed."
     },
     {
@@ -118,7 +118,7 @@
       "actions": [
         "alpha = alpha - fade"
       ],
-      "src": "d3_UpdateRockDebrisParticles:91",
+      "src": "d3_UpdateRockDebrisParticles:101",
       "doc": "The chip hit the ground with too little bounce left and stays where it landed."
     },
     {
@@ -130,7 +130,7 @@
         "alpha = alpha - fade"
       ],
       "doc": "The chip hits the ground and bounces back up, losing most of its speed. y is clamped to the floor, vx *= 0.71, vy *= -0.34, vz *= 0.69.",
-      "src": "d3_UpdateRockDebrisParticles:85"
+      "src": "d3_UpdateRockDebrisParticles:95"
     },
     {
       "from": "flying",
@@ -140,7 +140,7 @@
         "alpha = alpha - fade"
       ],
       "doc": "The chip flies on and gravity pulls it down. vy -= dt * emitter+0x04 while vy is not exactly 0.",
-      "src": "d3_UpdateRockDebrisParticles:98"
+      "src": "d3_UpdateRockDebrisParticles:108"
     },
     {
       "from": "resting",
@@ -150,7 +150,7 @@
       "actions": [
         "alpha = alpha - fade"
       ],
-      "src": "d3_UpdateRockDebrisParticles:108",
+      "src": "d3_UpdateRockDebrisParticles:118",
       "doc": "The lying chip has faded out completely and is removed."
     },
     {
@@ -160,12 +160,12 @@
       "actions": [
         "alpha = alpha - fade"
       ],
-      "src": "d3_UpdateRockDebrisParticles:103",
+      "src": "d3_UpdateRockDebrisParticles:113",
       "doc": "The chip lies still and keeps getting fainter."
     }
   ],
   "notes": [
-    "The function returns 0 when every particle is inactive and bit 0x02 of emitter+0x20 is clear, otherwise 1 (d3_UpdateRockDebrisParticles:115).",
+    "The function returns 0 when every particle is inactive and bit 0x02 of emitter+0x20 is clear, otherwise 1 (d3_UpdateRockDebrisParticles:125).",
     "dt is (now - particle+0x30) / 3.",
     "Gold reads the particle capacity at emitter+0xd0 and the texture info at +0xd4. GoldTL and GOLDDETL use +0xd8 and +0xdc. Same logic."
   ]

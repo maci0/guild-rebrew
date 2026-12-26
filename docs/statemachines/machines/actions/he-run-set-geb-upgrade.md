@@ -69,7 +69,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunSetGebUpgrade` | C source | RELOC | GOLDTL `0x00563cc0` | [`he_RunSetGebUpgrade.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunSetGebUpgrade.c) |
+| `he_RunSetGebUpgrade` | C source | RELOC | GOLDTL `0x00563cc0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Notes
 

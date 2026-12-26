@@ -173,7 +173,7 @@
       "from": "precheck",
       "to": "rejected",
       "guard": "!type_is_6",
-      "src": "d2_RunProfessionSelectDialog:147",
+      "src": "d2_RunProfessionSelectDialog:146",
       "doc": "The character is not of the required type, so no dialog appears."
     },
     {
@@ -220,7 +220,7 @@
       "from": "open",
       "to": "click",
       "event": "left-click",
-      "src": "d2_RunProfessionSelectDialog:108",
+      "src": "d2_RunProfessionSelectDialog:107",
       "calls": [
         "d2_SetFormControlsEnabled"
       ],
@@ -230,7 +230,7 @@
       "from": "click",
       "to": "open",
       "guard": "!is_button",
-      "src": "d2_RunProfessionSelectDialog:114",
+      "src": "d2_RunProfessionSelectDialog:113",
       "calls": [
         "d2_SetFormControlsEnabled"
       ],
@@ -240,7 +240,7 @@
       "from": "click",
       "to": "open",
       "guard": "is_current || !can_pay",
-      "src": "d2_RunProfessionSelectDialog:118",
+      "src": "d2_RunProfessionSelectDialog:117",
       "calls": [
         "gm_CheckStatLevel",
         "d2_CheckActionBlocker",
@@ -251,7 +251,7 @@
     {
       "from": "click",
       "to": "confirm",
-      "src": "d2_RunProfessionSelectDialog:127",
+      "src": "d2_RunProfessionSelectDialog:126",
       "calls": [
         "gm_CheckStatLevel",
         "gm_GetRangeStatId",
@@ -269,7 +269,7 @@
         "result = 0x10",
         "close_requested = 1"
       ],
-      "src": "d2_RunProfessionSelectDialog:129",
+      "src": "d2_RunProfessionSelectDialog:128",
       "calls": [
         "cm_RequestSetEntityLevel",
         "cm_RequestModifyHealth",
@@ -280,7 +280,7 @@
     {
       "from": "confirm",
       "to": "open",
-      "src": "d2_RunProfessionSelectDialog:134",
+      "src": "d2_RunProfessionSelectDialog:133",
       "calls": [
         "d2_SetFormControlsEnabled"
       ],

@@ -78,7 +78,7 @@ stateDiagram-v2
 | 14 | Feud active | method-run | `counter + run_inc >= length` | Feud running out | The character carried out a method (or failed to) while the feud was active. The counter rises by 1, 2 or 3 and reaches the feud length, so from the next turn the feud cools down. | `counter = counter + run_inc` | `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` | `ai_RunSelectedMethod:30-58` |
 | 15 | Feud active | method-run |  | Feud active | The character carried out a method (or failed to) while the feud was active. The counter rises by 1, 2 or 3 and the feud stays active. | `counter = counter + run_inc` | `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` | `ai_RunSelectedMethod:30-58` |
 | 16 | Feud declared, building up | turn |  | Build-up finished? | The feud builds up by one or two steps this turn. | `counter = counter + roll` | `gm_RandomMod` | `0x0047d2a0` |
-| 17 | Build-up finished? | automatic | `counter > 3` | Feud active | The build-up is over. The feud escalates, the parties are notified, and the enemy is returned for the first time. Byte +0x217 is copied to +0x218. | `ret = 1` | `he_NotifyFeudEscalated` | `0x0047d2a0` |
+| 17 | Build-up finished? | automatic | `counter > 3` | Feud active | The build-up is over. The feud escalates, the parties are notified, and the enemy is returned for the first time. Byte +0x217 is copied to +0x218. | `ret = 1` | `he_NotifyFeudDeclared` | `0x0047d2a0` |
 | 18 | Build-up finished? | automatic |  | Feud declared, building up | Still building up. Nothing hostile happens this turn. | `ret = 0` |  | `0x0047d2a0` |
 
 ## Events

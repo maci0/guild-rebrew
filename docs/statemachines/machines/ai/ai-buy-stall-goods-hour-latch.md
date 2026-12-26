@@ -4,7 +4,7 @@ Generated from [`data/ai/ai-buy-stall-goods-hour-latch.json`](../../data/ai/ai-b
 
 [Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md) / [AI Meister trade pass](ai-meister-trade.md) / [AI Meister building upkeep purchases](ai-buy-stall-goods.md)
 
-Bit 0x400 of the Meister entity field +0x1b4 lets ai_BuyStallGoods run its purchase logic once in each of the game hours 7, 12 and 18. The bit is set on the first call in such an hour and cleared by a call in another hour while the done bit 8 of +0x1c8 is clear.
+Bit 0x400 of the Meister entity field +0x1b4 lets ai_UpgradeMasterBuilding run its purchase logic once in each of the game hours 7, 12 and 18. The bit is set on the first call in such an hour and cleared by a call in another hour while the done bit 8 of +0x1c8 is clear.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-buy-stall-goods-hour-latch)
 
@@ -40,17 +40,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Bit clear | call | `done` | Bit clear | The master is done for this round; the latch is not touched. | `ran = 0` |  | `ai_BuyStallGoods:24` |
-| 1 | Bit set | call | `done` | Bit set | The master is done for this round; the latch is not touched. | `ran = 0` |  | `ai_BuyStallGoods:24` |
-| 2 | any state | call | `hour != 7 && hour != 0xc && hour != 0x12` | Bit clear | Outside 07:00, 12:00 and 18:00 the latch is released. | `ran = 0` |  | `ai_BuyStallGoods:28` |
-| 3 | Bit set | call |  | Bit set | The check already ran in this hour. | `ran = 0` |  | `ai_BuyStallGoods:31` |
-| 4 | Bit clear | call |  | Bit set | The first call in a purchase hour runs the check and sets the latch. | `ran = 1` |  | `ai_BuyStallGoods:35` |
+| 0 | Bit clear | call | `done` | Bit clear | The master is done for this round; the latch is not touched. | `ran = 0` |  | `ai_UpgradeMasterBuilding:24` |
+| 1 | Bit set | call | `done` | Bit set | The master is done for this round; the latch is not touched. | `ran = 0` |  | `ai_UpgradeMasterBuilding:24` |
+| 2 | any state | call | `hour != 7 && hour != 0xc && hour != 0x12` | Bit clear | Outside 07:00, 12:00 and 18:00 the latch is released. | `ran = 0` |  | `ai_UpgradeMasterBuilding:29` |
+| 3 | Bit set | call |  | Bit set | The check already ran in this hour. | `ran = 0` |  | `ai_UpgradeMasterBuilding:32` |
+| 4 | Bit clear | call |  | Bit set | The first call in a purchase hour runs the check and sets the latch. | `ran = 1` |  | `ai_UpgradeMasterBuilding:36` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `call` | ai_BuyStallGoods(actor) | A Meister routine (workshop, Diebe, Wache and other masters) calls ai_BuyStallGoods to check building repair and extension purchases. |
+| `call` | ai_UpgradeMasterBuilding(actor) | A Meister routine (workshop, Diebe, Wache and other masters) calls ai_UpgradeMasterBuilding to check building repair and extension purchases. |
 
 ## Variables
 
@@ -64,8 +64,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_BuyStallGoods` | C source | RELOC | GOLDTL `0x00487470` | [`ai_BuyStallGoods.c`](../../../../src/Develop/DieGildeAddOn/game/ai_BuyStallGoods.c) |
+| `ai_UpgradeMasterBuilding` | C source | RELOC | GOLDTL `0x00487470` | [`ai_meister_ops.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister_ops.c) |
 
 ## Notes
 
-- The bit is set before the owner state and bit 8 checks at ai_BuyStallGoods:37,40, so a call that fails those checks still uses up the hour.
+- The bit is set before the owner state and bit 8 checks at ai_UpgradeMasterBuilding:38,41, so a call that fails those checks still uses up the hour.

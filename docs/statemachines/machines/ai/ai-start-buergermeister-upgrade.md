@@ -92,4 +92,4 @@ stateDiagram-v2
 ## Notes
 
 - In the simulator try_ok is constant during one call, so a failing call runs all four tries. In the game each try calls ai_FindEntityInFavorRange again and can return a different building.
-- The callback is registered as method 0x30 (am_RegisterGameMethods:2495) and never returns its own id.
+- The callback is registered as method 0x30 (am_RegisterGameMethods:2501) and never returns its own id.

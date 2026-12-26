@@ -70,7 +70,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_HandleErnten` | C source | RELOC | GOLDTL `0x005c5990` | [`d2_HandleErnten.c`](../../../../src/Develop/Units/d2.v1/d2_HandleErnten.c) |
+| `d2_HandleErnten` | C source | RELOC | GOLDTL `0x005c5990` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Notes
 

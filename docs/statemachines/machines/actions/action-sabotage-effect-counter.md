@@ -62,7 +62,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunSabotage` | native disassembly | RELOC | GOLDTL `0x00561380` | [`he_RunSabotage.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunSabotage.c) |
+| `he_RunSabotage` | native disassembly | RELOC | GOLDTL `0x00561380` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Notes
 

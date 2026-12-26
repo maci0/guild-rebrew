@@ -63,7 +63,7 @@
     {
       "id": "prepare",
       "label": "PrepareFloorWater(floor)",
-      "doc": "The terrain code rebuilds a tile, called from the function in d3_BuildFloorGeometry:45."
+      "doc": "The terrain code rebuilds a tile, called from the function in d3_BuildFloorGeometry:51."
     }
   ],
   "initial": "idle",

@@ -102,8 +102,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `sv_HandleObjects` | native disassembly | RELOC | GOLDTL `0x005305d0` | [`sv_HandleObjects.c`](../../../../src/Develop/DieGildeAddOn/game/sv_HandleObjects.c) |
-| `sv_ClearObjectSelection` | C source | RELOC | GOLDTL `0x005305a0` | [`sv_HandleObjects.c`](../../../../src/Develop/DieGildeAddOn/game/sv_HandleObjects.c) |
+| `sv_HandleObjects` | native disassembly | RELOC | GOLDTL `0x005305d0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `sv_ClearObjectSelection` | C source | RELOC | GOLDTL `0x005305a0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Notes
 

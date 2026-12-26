@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 743 884" width="743" height="884" role="img" aria-labelledby="t d" data-machine="ch-context-characters-update" data-key="a8d0d93a1789" data-body="0 74 743 810">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 743 884" width="743" height="884" role="img" aria-labelledby="t d" data-machine="ch-context-characters-update" data-key="ae49c0cc5f1e" data-body="0 74 743 810">
 <title id="t">Context character update (Gold combat scene)</title><desc id="d">cut_UpdateCombatEffects (GOLD; cut_UpdateCombatEffects in GOLDTL and GOLDDETL) runs once per frame over the 32 entries of ch_ContextCharacters. Every 350 game ticks it steps a per character counter, then for each character it updates the visibility of a special gear effect and turns the character toward its current target, and it ends with the floating damage popups. Read from the native body.</desc>
 <style>
 .fa-bg{fill:#0a1130}

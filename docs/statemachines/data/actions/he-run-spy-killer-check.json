@@ -173,7 +173,7 @@
         "ch_StartMovement"
       ],
       "doc": "Too far: if the spy's target (Spionage f_b4) differs from the assassin's f_ac, the assassin is sent there.",
-      "src": "he_RunSpyKillerCheck:52"
+      "src": "he_RunSpyKillerCheck:66"
     }
   ],
   "notes": [

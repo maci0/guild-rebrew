@@ -3413,21 +3413,10 @@ char d3_GetDefaultRenderResult(void)
 }
 
 #if !defined(REBREW_GOLDDETL)
-#pragma optimize("g", off)
-#ifdef NOASM
 /* ADDRESS: GOLDTL 0x00436fc0 */
 void d3_ShutdownFinalNoop(void)
 {
 }
-#else
-/* ADDRESS: GOLDTL 0x00436fc0 */
-__declspec(naked) void d3_ShutdownFinalNoop(void)
-{
-	__asm { ret }
-}
-#endif
-#pragma optimize("", on)
-
 #endif
 
 /* ADDRESS: GOLDTL 0x00436fd0 */

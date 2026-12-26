@@ -59,12 +59,12 @@ stateDiagram-v2
 | 1 | Select update callback | automatic | `mode > 2 \|\| !alloc_ok` | No emitter | The behaviour number is unknown or memory ran out, so no effect appears. Returns 0. |  |  | `d3_CreateParticleEmitter:46` |
 | 2 | Select update callback | automatic | `finite` | Burst armed | A one-time effect is created and primed for a single burst. 0xa4 bytes of settings are copied to system+0x34 first. | `expired = 0`<br>`trigger = 1`<br>`ret = 1` | `d3_CreateParticleSystem` `d3_SetEffectPosition` `d3_SetEffectDirection` | `d3_CreateParticleEmitter:89` |
 | 3 | Select update callback | automatic |  | Endless emission | A lasting effect starts and will run until something else removes it. | `ret = 1` | `d3_CreateParticleSystem` `d3_SetEffectPosition` `d3_SetEffectDirection` | `d3_CreateParticleEmitter:47` |
-| 4 | Endless emission | update |  | Endless emission | A frame passes: dead particles are replaced and live ones move and fade. | `prewarm = 0`<br>`trigger = 0`<br>`ret = 1` |  | `d3_UpdateDirectedEmitter:177` |
-| 5 | Endless emission | particle-expired |  | Endless emission | A particle of a lasting effect ended. It only raises a counter that nothing checks in this mode. | `expired++` |  | `d3_UpdateDirectedEmitter:173` |
-| 6 | Burst armed | update |  | Burst draining | The burst is released: the particles appear. Up to limit dead slots are spawned in this update. | `prewarm = 0`<br>`trigger = 0`<br>`ret = expired >= limit ? 0 : 1` |  | `d3_UpdateDirectedEmitter:180` |
-| 7 | Burst draining | particle-expired |  | Burst draining | One particle of the burst has faded away. | `expired++` |  | `d3_UpdateDirectedEmitter:173` |
-| 8 | Burst draining | update | `expired >= limit` | Finished | All particles of the burst are gone. The effect reports that it is finished so its owner can remove it. | `ret = 0` |  | `d3_UpdateDirectedEmitter:184` |
-| 9 | Burst draining | update |  | Burst draining | A frame passes while particles of the burst are still visible. With the gate bit clear, dead slots are respawned here as well. | `ret = 1` |  | `d3_UpdateDirectedEmitter:184` |
+| 4 | Endless emission | update |  | Endless emission | A frame passes: dead particles are replaced and live ones move and fade. | `prewarm = 0`<br>`trigger = 0`<br>`ret = 1` |  | `d3_UpdateDirectedEmitter:175` |
+| 5 | Endless emission | particle-expired |  | Endless emission | A particle of a lasting effect ended. It only raises a counter that nothing checks in this mode. | `expired++` |  | `d3_UpdateDirectedEmitter:171` |
+| 6 | Burst armed | update |  | Burst draining | The burst is released: the particles appear. Up to limit dead slots are spawned in this update. | `prewarm = 0`<br>`trigger = 0`<br>`ret = expired >= limit ? 0 : 1` |  | `d3_UpdateDirectedEmitter:178` |
+| 7 | Burst draining | particle-expired |  | Burst draining | One particle of the burst has faded away. | `expired++` |  | `d3_UpdateDirectedEmitter:171` |
+| 8 | Burst draining | update | `expired >= limit` | Finished | All particles of the burst are gone. The effect reports that it is finished so its owner can remove it. | `ret = 0` |  | `d3_UpdateDirectedEmitter:182` |
+| 9 | Burst draining | update |  | Burst draining | A frame passes while particles of the burst are still visible. With the gate bit clear, dead slots are respawned here as well. | `ret = 1` |  | `d3_UpdateDirectedEmitter:182` |
 | 10 | Burst draining | retrigger |  | Burst armed | The effect is asked for another burst. | `trigger = 1` |  | `d3_UpdateDirectedEmitter:46` |
 | 11 | Endless emission | retrigger |  | Endless emission | A trigger on a lasting effect lets a gated emitter spawn on the next frame. | `trigger = 1` |  | `d3_UpdateDirectedEmitter:46` |
 

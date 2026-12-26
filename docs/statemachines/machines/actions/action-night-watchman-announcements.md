@@ -88,8 +88,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunNightWatchmanAnnouncements` | C source | RELOC | GOLDTL `0x0056e980` | [`he_RunNightWatchmanAnnouncements.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunNightWatchmanAnnouncements.c) |
-| `he_StartNightWatchmanAnnouncements` | C source | RELOC | GOLDTL `0x0056e8e0` | [`he_RunNightWatchmanAnnouncements.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunNightWatchmanAnnouncements.c) |
+| `he_RunNightWatchmanAnnouncements` | C source | RELOC | GOLDTL `0x0056e980` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_StartNightWatchmanAnnouncements` | C source | RELOC | GOLDTL `0x0056e8e0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Notes
 

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1871 1574" width="1871" height="1574" role="img" aria-labelledby="t d" data-machine="ui-cut-office-sessions" data-key="ea89e79782b8" data-body="0 74 1871 1500">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1871 1574" width="1871" height="1574" role="img" aria-labelledby="t d" data-machine="ui-cut-office-sessions" data-key="3676ceb3f590" data-body="0 74 1871 1500">
 <title id="t">Council session cutscene sequence</title><desc id="d">Plays the yearly council sessions (Sitzungen) for the six office groups in the fixed order 6, 5, 4, 3, 2, 1 with the scenes Wohnsitz, Kirche, Rat, Diebe, Wache and Zunft. A group without human office holders is resolved silently. Otherwise the scene is flown in, every open dismissal motion (slot kind 2) is presented and voted on, then every vacant office (slot kind 3) is filled by acclamation, by lot or by vote. Results are sent as office commands by the machine that hosts the event.</desc>
 <style>
 .fa-bg{fill:#0a1130}

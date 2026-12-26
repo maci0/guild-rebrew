@@ -44,10 +44,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No supermap | context-switch | `!has_floor` | Supermap allocated | d3sm_CreateMap(0, -d3_ShadowSupermapDepth, 1), then every object matching mask 0xc0 gets d3_ClearAuxSlotState. |  | `d3sm_CreateMap` `d3_TraverseSceneObjects` | `d3_SelectSceneContext:255` |
-| 1 | No supermap | context-switch |  | No supermap | The new scene has terrain and there was no interior shadow map, so nothing is needed. |  |  | `d3_SelectSceneContext:259` |
-| 2 | Supermap allocated | context-switch | `!has_floor` | Supermap allocated | Another indoor scene became visible; the existing shadow map is rebuilt for its objects. |  | `d3sm_Rebuild` | `d3_SelectSceneContext:252` |
-| 3 | Supermap allocated | context-switch |  | No supermap | The new scene has terrain, which carries its own shadow data, so the interior shadow map is freed. |  | `d3sm_Destroy` | `d3_SelectSceneContext:260` |
+| 0 | No supermap | context-switch | `!has_floor` | Supermap allocated | d3sm_CreateMap(0, -d3_ShadowSupermapDepth, 1), then every object matching mask 0xc0 gets d3_ClearAuxSlotState. |  | `d3sm_CreateMap` `d3_TraverseSceneObjects` | `d3_SelectSceneContext:270` |
+| 1 | No supermap | context-switch |  | No supermap | The new scene has terrain and there was no interior shadow map, so nothing is needed. |  |  | `d3_SelectSceneContext:274` |
+| 2 | Supermap allocated | context-switch | `!has_floor` | Supermap allocated | Another indoor scene became visible; the existing shadow map is rebuilt for its objects. |  | `d3sm_Rebuild` | `d3_SelectSceneContext:267` |
+| 3 | Supermap allocated | context-switch |  | No supermap | The new scene has terrain, which carries its own shadow data, so the interior shadow map is freed. |  | `d3sm_Destroy` | `d3_SelectSceneContext:275` |
 | 4 | Supermap allocated | init-universe | `flags_clear && !has_floor` | Supermap allocated | A background scene was made live again and it is an indoor scene, so its shadow map is recomputed. |  | `d3sm_Rebuild` | `d3_InitUniverse:30` |
 | 5 | No supermap | scene-load | `!has_floor` | Supermap allocated | The loaded scene has no floor. d3sm_CreateMap(0, -d3_ShadowSupermapDepth, 1); no d3_ClearAuxSlotState pass here. |  | `d3sm_CreateMap` | `d3_LoadScene:170` |
 | 6 | No supermap | scene-load |  | No supermap | The loaded scene has a floor and no map exists. |  |  | `d3_LoadScene:173` |
@@ -76,8 +76,8 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `d3_SelectSceneContext` | C source | RELOC | GOLDTL `0x004432d0` | [`d3_interface.c`](../../../../src/Develop/Units/d3/d3_interface.c) |
-| `d3_InitUniverse` | C source | RELOC | GOLDTL `0x0043aa30` | [`d3_InitUniverse.c`](../../../../src/Develop/Units/d3/d3_InitUniverse.c) |
-| `d3_LoadScene` | C source | RELOC | GOLDTL `0x00448360` | [`d3_LoadScene.c`](../../../../src/Develop/Units/d3/d3_LoadScene.c) |
+| `d3_InitUniverse` | C source | RELOC | GOLDTL `0x0043aa30` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
+| `d3_LoadScene` | C source | RELOC | GOLDTL `0x00448360` | [`d3_interface_io.c`](../../../../src/Develop/Units/d3/d3_interface_io.c) |
 | `d3s_ReleaseCache` | C source | RELOC | GOLDTL `0x00456cf0` | [`d3_shadow.c`](../../../../src/Develop/Units/d3/d3_shadow.c) |
 
 ## Notes

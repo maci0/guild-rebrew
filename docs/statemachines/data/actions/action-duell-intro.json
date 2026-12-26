@@ -164,7 +164,7 @@
         "cm_SendSetHE",
         "he_FreeAction"
       ],
-      "src": "he_RunDuellIntro:76"
+      "src": "he_RunDuellIntro:80"
     },
     {
       "from": "s0",
@@ -181,7 +181,7 @@
         "d2_DrawPersonTile",
         "gm_AddTime"
       ],
-      "src": "he_RunDuellIntro:68"
+      "src": "he_RunDuellIntro:72"
     },
     {
       "from": "s0",
@@ -193,7 +193,7 @@
         "d2_CreateActionPopupSlot",
         "he_FreeAction"
       ],
-      "src": "he_RunDuellIntro:85"
+      "src": "he_RunDuellIntro:89"
     },
     {
       "from": "s1",
@@ -208,7 +208,7 @@
         "cm_SendSetHE",
         "he_FreeAction"
       ],
-      "src": "he_RunDuellIntro:76",
+      "src": "he_RunDuellIntro:80",
       "doc": "The duel request or one of the duelists vanished while the popup was open. The popup closes and the request, if it still exists, is ended."
     },
     {
@@ -299,7 +299,7 @@
         "cm_SendSetHE",
         "he_FreeAction"
       ],
-      "src": "he_RunDuellIntro:76"
+      "src": "he_RunDuellIntro:80"
     }
   ],
   "notes": [

@@ -79,9 +79,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_GetObjectMesh` | native disassembly | RELOC | GOLDTL `0x00436930` | [`d3_GetObjectMesh.c`](../../../../src/Develop/Units/d3/d3_GetObjectMesh.c) |
-| `d3_AttachAnimationToContext` | C source | RELOC | GOLDTL `0x00434970` | [`d3_anim_frames.c`](../../../../src/Develop/Units/d3/d3_anim_frames.c) |
-| `d3_ResetDeviceObjects` | C source | RELOC | GOLDTL `0x0043b360` | [`d3_ResetDeviceObjects.c`](../../../../src/Develop/Units/d3/d3_ResetDeviceObjects.c) |
+| `d3_GetObjectMesh` | native disassembly | RELOC | GOLDTL `0x00436930` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
+| `d3_AttachAnimationToContext` | C source | RELOC | GOLDTL `0x00434970` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
+| `d3_ResetDeviceObjects` | C source | RELOC | GOLDTL `0x0043b360` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
 | `d3_ReleaseAGFMesh` | C source | RELOC | GOLDTL `0x0044a120` | [`d3_io.c`](../../../../src/Develop/Units/d3/d3_io.c) |
 
 ## Notes

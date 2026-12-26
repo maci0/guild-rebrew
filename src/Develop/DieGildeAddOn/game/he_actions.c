@@ -3909,7 +3909,7 @@ void he_RunSabotage(HE_ACTION_RECORD* action)
 			*((pos14_7f4c00*) &(action)->f_52) = gm_GameTime;
 			break;
 		}
-		cm_RequestPlayAnimation(action->f_c4.s32, (int) ch_PickupAnimName, 1);
+		cm_RequestPlayAnimation(action->f_c4.s32, (int) "spezial/einhaendig_vom_boden_nehmen", 1);
 		ch_StartMovement(action->f_c4.s32, action->f_10, -1, 0, 1, "Sabotage");
 		action->action_state++;
 		break;

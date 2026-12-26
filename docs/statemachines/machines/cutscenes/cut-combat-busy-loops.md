@@ -75,8 +75,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_RunBattleFrameLoop` | C source | RELOC | GOLDTL `0x004d4640` | [`cut_RunBattleFrameLoop.c`](../../../../src/Develop/DieGildeAddOn/game/cut_RunBattleFrameLoop.c) |
-| `cut_RunCombatTickLoop` | C source | RELOC | GOLDTL `0x004d45c0` | [`cut_RunCombatTickLoop.c`](../../../../src/Develop/DieGildeAddOn/game/cut_RunCombatTickLoop.c) |
+| `cut_RunBattleFrameLoop` | C source | RELOC | GOLDTL `0x004d4640` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
+| `cut_RunCombatTickLoop` | C source | RELOC | GOLDTL `0x004d45c0` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
 
 ## Notes
 

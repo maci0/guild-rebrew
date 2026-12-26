@@ -61,8 +61,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_UpdateActiveBombs` | C source | RELOC | GOLDTL `0x004cf180` | [`cut_UpdateActiveBombs.c`](../../../../src/Develop/DieGildeAddOn/game/cut_UpdateActiveBombs.c) |
-| `d3_SpawnBombObject` | C source | RELOC | GOLDTL `0x004cf110` | [`d3_SpawnBombObject.c`](../../../../src/Develop/Units/d3/d3_SpawnBombObject.c) |
+| `cut_UpdateActiveBombs` | C source | RELOC | GOLDTL `0x004cf180` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
+| `d3_SpawnBombObject` | C source | RELOC | GOLDTL `0x004cf110` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
 
 ## Notes
 

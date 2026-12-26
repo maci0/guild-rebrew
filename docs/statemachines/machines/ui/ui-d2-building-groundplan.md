@@ -69,7 +69,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_UpdateBuildingGroundplan` | native disassembly | RELOC | GOLDTL `0x005279f0` | [`d2_UpdateBuildingGroundplan.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateBuildingGroundplan.c) |
+| `d2_UpdateBuildingGroundplan` | native disassembly | RELOC | GOLDTL `0x005279f0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Notes
 

@@ -71,8 +71,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunEvent0x83TextQueue` | C source | RELOC | GOLDTL `0x005700d0` | [`he_RunEvent0x83TextQueue.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunEvent0x83TextQueue.c) |
-| `he_OpenProfessionHelpEvents` | C source | RELOC | GOLDTL `0x00570000` | [`he_OpenProfessionHelpEvents.c`](../../../../src/Develop/DieGildeAddOn/game/he_OpenProfessionHelpEvents.c) |
+| `he_RunEvent0x83TextQueue` | C source | RELOC | GOLDTL `0x005700d0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_OpenProfessionHelpEvents` | C source | RELOC | GOLDTL `0x00570000` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Notes
 

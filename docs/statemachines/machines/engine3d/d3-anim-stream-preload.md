@@ -76,7 +76,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `PreloadAnim` | C source | RELOC | GOLDTL `0x0040eed0` | [`cmd_d3.c`](../../../../src/Develop/Units/cmd/cmd_d3.c) |
 | `d3_AttachMatchingAnimation` | C source | RELOC | GOLDTL `0x0040f1c0` | [`cmd_d3.c`](../../../../src/Develop/Units/cmd/cmd_d3.c) |
-| `d3_PreloadLowPolyAnims` | C source | RELOC | GOLDTL `0x00404b60` | [`d3_PreloadLowPolyAnims.c`](../../../../src/Develop/Units/d3/d3_PreloadLowPolyAnims.c) |
+| `d3_PreloadLowPolyAnims` | C source | RELOC | GOLDTL `0x00404b60` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
 
 ## Notes
 

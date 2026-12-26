@@ -60,7 +60,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateMouseDragCamera` | native disassembly | RELOC | GOLDTL `0x0052b230` | [`d3_UpdateMouseDragCamera.c`](../../../../src/Develop/Units/d3/d3_UpdateMouseDragCamera.c) |
+| `d3_UpdateMouseDragCamera` | native disassembly | RELOC | GOLDTL `0x0052b230` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Notes
 

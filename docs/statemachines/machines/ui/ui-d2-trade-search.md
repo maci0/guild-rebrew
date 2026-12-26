@@ -41,7 +41,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The dialog is not on screen. The game waits for the caller to open it. |  |
 | Owner check |  | choice | The building's owner may be blocked from acting (d2_CheckOwnerBlocked). In that case the search dialog is not offered. |  |
-| Dialog open |  | normal | Per frame: sync the production slot grid, recount searches, relabel buttons (d2_RunRohstoffsuchenDialog:94-141). |  |
+| Dialog open |  | normal | Per frame: sync the production slot grid, recount searches, relabel buttons (d2_RunRohstoffsuchenDialog:93-140). |  |
 | Wait for the command |  | normal | Runs main_RunFrameLoop(0, 0x20007) until the command status is nonzero. |  |
 | Closed |  | final | The dialog is gone and control is back with the caller. |  |
 
@@ -52,11 +52,11 @@ stateDiagram-v2
 | 0 | Not running | enter |  | Owner check | The player opens the raw material search in a trade building. A building of level 2 or higher offers three goods, lower levels two. | `good_count = level >= 2 ? 3 : 2` |  | `d2_RunRohstoffsuchenDialog:20` |
 | 1 | Owner check | automatic | `owner_blocked` | Closed | The owner is blocked from giving orders in this building, so no dialog appears. |  |  | `d2_RunRohstoffsuchenDialog:40` |
 | 2 | Owner check | automatic |  | Dialog open | The dialog appears with one button per raw good, and the HUD switches to the player bar so workers can be selected. |  | `d2_LoadForm` `d2_InitPlayerBar` `d2_ResetBuildingUiSlots` `d2_AddElementToWindow` | `d2_RunRohstoffsuchenDialog:62` |
-| 3 | Dialog open | pick-good | `workers_selected != 0` | Wait for the command | The player picks a good with workers selected. The search order is sent and the dialog waits for the server to accept it. | `sent = 1` | `cm_SendCopyEntityData` | `d2_RunRohstoffsuchenDialog:176` |
-| 4 | Dialog open | pick-good |  | Dialog open | The player picks a good without any worker selected. A message box says so and the dialog stays open. | `msgbox = 1` | `d2_ShowModalMessageBox` `sv_ClearObjectSelection` | `d2_RunRohstoffsuchenDialog:189` |
-| 5 | Wait for the command | command-done |  | Dialog open | The server processed the search order. The worker selection is cleared and the dialog takes input again. |  | `sv_ClearObjectSelection` | `d2_RunRohstoffsuchenDialog:180` |
-| 6 | Dialog open | right-click |  | Dialog open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_RunRohstoffsuchenDialog:195` |
-| 7 | Dialog open | automatic | `close_requested` | Closed | The dialog is removed, the worker selection is cleared and the normal HUD and camera come back. |  | `sv_ClearObjectSelection` `d2_RestoreHudAfterDialog` `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunRohstoffsuchenDialog:93` |
+| 3 | Dialog open | pick-good | `workers_selected != 0` | Wait for the command | The player picks a good with workers selected. The search order is sent and the dialog waits for the server to accept it. | `sent = 1` | `cm_SendCopyEntityData` | `d2_RunRohstoffsuchenDialog:175` |
+| 4 | Dialog open | pick-good |  | Dialog open | The player picks a good without any worker selected. A message box says so and the dialog stays open. | `msgbox = 1` | `d2_ShowModalMessageBox` `sv_ClearObjectSelection` | `d2_RunRohstoffsuchenDialog:188` |
+| 5 | Wait for the command | command-done |  | Dialog open | The server processed the search order. The worker selection is cleared and the dialog takes input again. |  | `sv_ClearObjectSelection` | `d2_RunRohstoffsuchenDialog:179` |
+| 6 | Dialog open | right-click |  | Dialog open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_RunRohstoffsuchenDialog:194` |
+| 7 | Dialog open | automatic | `close_requested` | Closed | The dialog is removed, the worker selection is cleared and the normal HUD and camera come back. |  | `sv_ClearObjectSelection` `d2_RestoreHudAfterDialog` `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunRohstoffsuchenDialog:92` |
 
 ## Events
 
@@ -89,6 +89,6 @@ stateDiagram-v2
 
 - Addresses: GOLD 0x00585030, GOLDDE 0x00584d70, GOLDTL 0x0058d5f0 and GOLDDETL 0x005732b0.
 - Prototype category 0x1f offers goods 0x293, 0x294, 0x295, every other category 0x225, 0x226, 0x227 (d2_RunRohstoffsuchenDialog:22-39).
-- The right button is only read in frames without a button action (else-if at d2_RunRohstoffsuchenDialog:195).
-- When cm_SendCopyEntityData returns -1 the wait is skipped (d2_RunRohstoffsuchenDialog:178).
-- The unused worker ids of the packet are filled with a step of 2 (d2_RunRohstoffsuchenDialog:173: for i = j; i < 4; i += 2), so with one or three workers one unused entry keeps the value 0 from the memset instead of -1.
+- The right button is only read in frames without a button action (else-if at d2_RunRohstoffsuchenDialog:194).
+- When cm_SendCopyEntityData returns -1 the wait is skipped (d2_RunRohstoffsuchenDialog:177).
+- The unused worker ids of the packet are filled with a step of 2 (d2_RunRohstoffsuchenDialog:172: for i = j; i < 4; i += 2), so with one or three workers one unused entry keeps the value 0 from the memset instead of -1.

@@ -68,7 +68,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunWerbungDialog` | C source | RELOC | GOLDTL `0x005d2d30` | [`d2_RunWerbungDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunWerbungDialog.c) |
+| `d2_RunWerbungDialog` | C source | RELOC | GOLDTL `0x005d2d30` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 
 ## Notes
 

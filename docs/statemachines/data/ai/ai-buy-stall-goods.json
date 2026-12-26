@@ -274,12 +274,12 @@
         "gm_RandomMod",
         "gm_CalculateGebaeudeValue"
       ],
-      "src": "ai_UpgradeMasterBuilding:49"
+      "src": "ai_UpgradeMasterBuilding:50"
     },
     {
       "from": "repair-check",
       "to": "find-component",
-      "src": "ai_UpgradeMasterBuilding:77",
+      "src": "ai_UpgradeMasterBuilding:78",
       "doc": "The building is in order or the repair is too expensive."
     },
     {
@@ -292,7 +292,7 @@
         "cm_SendTraceEnd",
         "gm_GetEntityTableEntry"
       ],
-      "src": "ai_UpgradeMasterBuilding:74",
+      "src": "ai_UpgradeMasterBuilding:75",
       "doc": "The repair (Gebaeude reparieren) is ordered and paid."
     },
     {
@@ -300,7 +300,7 @@
       "to": "idle",
       "guard": "!missing_component",
       "doc": "The building has all its components. The done bit is not set, so the next purchase hour checks again.",
-      "src": "ai_UpgradeMasterBuilding:135"
+      "src": "ai_UpgradeMasterBuilding:136"
     },
     {
       "from": "find-component",
@@ -308,7 +308,7 @@
       "calls": [
         "gm_QueryEntities"
       ],
-      "src": "ai_UpgradeMasterBuilding:139",
+      "src": "ai_UpgradeMasterBuilding:140",
       "doc": "A component the building type should have is missing."
     },
     {
@@ -318,7 +318,7 @@
       "calls": [
         "eval_ObjektPreis2Credits"
       ],
-      "src": "ai_UpgradeMasterBuilding:142",
+      "src": "ai_UpgradeMasterBuilding:143",
       "doc": "The building holds the placeholder and the extension is affordable."
     },
     {
@@ -327,7 +327,7 @@
       "calls": [
         "eval_ObjektPreis2Credits"
       ],
-      "src": "ai_UpgradeMasterBuilding:175",
+      "src": "ai_UpgradeMasterBuilding:176",
       "doc": "The building holds no placeholder for the extension, or the extension costs a third of the budget or more; the master does not try again this round. The price is looked up whenever the placeholder exists."
     },
     {
@@ -340,13 +340,13 @@
         "cm_SendCopyEntityData",
         "cm_SendTraceEnd"
       ],
-      "src": "ai_UpgradeMasterBuilding:172",
+      "src": "ai_UpgradeMasterBuilding:173",
       "doc": "The component is ordered and paid."
     },
     {
       "from": "mark-done",
       "to": "idle",
-      "src": "ai_UpgradeMasterBuilding:175",
+      "src": "ai_UpgradeMasterBuilding:176",
       "doc": "The master has dealt with the repair and the missing component of its building and goes back to other work. The done bit keeps it from spending again this round."
     }
   ],
@@ -354,7 +354,7 @@
     "The function is byte matched (RELOC) in GOLD, GOLDTL and GOLDDETL, so the C body is the evidence. The three editions differ only in the entity table base address.",
     "The header comment in the C file describes a trade partner pick for a market stall. The code does not do that; this machine follows the code.",
     "The purchase is a building extension (Ausbau). The prototype's component list holds placeholder items (object kind 2 or 6, cand) and the extension items (other kinds, found). The kind 2 message carries the extension id at +0x58 and the instance id of the placeholder the building holds at +0x5c (gm_QueryEntities(list, 1, 0, cand)). Its handler he_RunUpgradeDummy (RELOC, GOLDTL 0x0055c270) waits for the due time and swaps that placeholder for the extension with cm_SendSellObjekt; results 0x1f9 Grave (small), 0x1fd Grave (medium) and 0x201 Vault activate graveyard sections 1 to 3 and 0x12d Regulars' Table sends a kind 0x2a message (he_RunUpgradeDummy:45-81). The names were read from the object prototype data (A_Obj.dat) and the game's text data.",
-    "The second search pass also returns at ai_UpgradeMasterBuilding:110 when the prototype has no components.",
+    "The second search pass also returns at ai_UpgradeMasterBuilding:111 when the prototype has no components.",
     "gm_GetEntityMood (EXACT, GOLDTL 0x0050bfe0) returns the signed byte at +0x5c, which for a building is condition_percent (BUILDING_RECORD:47, set to 100 by gm_AllocGebaeude:51 and raised by half the missing amount by cm_ExGebUpgrade:30). So the repair runs when the condition in percent is below 75 + gm_RandomMod(20), and the repair message asks for the missing 100 - condition points."
   ]
 }

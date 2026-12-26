@@ -37,7 +37,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Waiting to respawn | update |  | Glowing | A burned out particle gets a new random position, velocity, colour and a brightness of 0 to 63 (rand() & 0x3f) so the effect never thins out. It is not moved in this call; at brightness 0 it dies again on the next. |  |  | `d3_UpdateParticleEmitter:52` |
+| 0 | Waiting to respawn | update |  | Glowing | A burned out particle gets a new random position, velocity, colour and a brightness of 0 to 63 (rand() & 0x3f) so the effect never thins out. It is not moved in this call; at brightness 0 it dies again on the next. |  |  | `d3_UpdateParticleEmitter:51` |
 | 1 | Glowing | update | `bright` | Glowing | The particle still glows: it moves on and loses some brightness. |  |  | `d3_UpdateParticleEmitter:23` |
 | 2 | Glowing | update |  | Waiting to respawn | The brightness reached 0. The particle disappears for one frame before it is reseeded. |  |  | `d3_UpdateParticleEmitter:27` |
 

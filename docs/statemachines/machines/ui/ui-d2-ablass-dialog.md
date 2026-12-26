@@ -51,15 +51,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter | `cost > 0` | Open with buy button | The player asks for an Ablass (indulgence) and has crimes on record. The church shows the price and a buy button. |  | `d2_LoadForm` `d2_GetWindowListItem` | `d2_RunAblassDialog:42` |
-| 1 | Not running | enter |  | Open, nothing to absolve | The player has no crimes on record. The church dialog only shows a text, there is nothing to buy. |  | `d2_LoadForm` | `d2_RunAblassDialog:47` |
-| 2 | Open with buy button | buy | `stock_ok` | Open with buy button | The player buys the indulgence and can pay. The price is added to the player's field +0x1ac, the counted crimes are wiped, the price is paid, and a message box (text 0x1964 with the new +0x1ac value and the church rank) confirms it. In a foreign church the owner receives cost / log10(cost) of the price. | `bought = 1`<br>`close_requested = 1` | `gm_CheckEntityStock` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` `gs_ClearTargetStraftaten` `cm_RequestMoveCredits` `he_NotifyAblassPurchase` `cm_GetCommandStatus` `cm_StepCommandQueue` `io_FormatTextBuffer` `gm_GetKircheRank` `d2_ShowModalMessageBox` | `d2_RunAblassDialog:56` |
-| 3 | Open with buy button | buy | `!stock_ok` | Open with buy button | The player cannot pay: gm_CheckEntityStock shows message 0x75 in a message box and the dialog stays open. |  | `gm_CheckEntityStock` `gm_QueryEntitySum` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `d2_RunAblassDialog:59` |
-| 4 | Open with buy button | right-click |  | Open with buy button | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_RunAblassDialog:53` |
-| 5 | Open, nothing to absolve | right-click |  | Open, nothing to absolve | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_RunAblassDialog:53` |
-| 6 | Open with buy button | automatic | `close_requested && bought` | Kirche top five screen | The indulgence was bought. The dialog is replaced by the church's top five donor screen. |  | `d2_DestroyForm` `d2_ShowKircheTop5` | `d2_RunAblassDialog:98` |
-| 7 | Open with buy button | automatic | `close_requested` | Closed | The player left without buying. The dialog disappears and the camera returns to the church interior. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunAblassDialog:102` |
-| 8 | Open, nothing to absolve | automatic | `close_requested` | Closed | The player dismissed the text. The dialog disappears and the camera returns to the church interior. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunAblassDialog:102` |
+| 0 | Not running | enter | `cost > 0` | Open with buy button | The player asks for an Ablass (indulgence) and has crimes on record. The church shows the price and a buy button. |  | `d2_LoadForm` `d2_GetWindowListItem` | `d2_RunAblassDialog:45` |
+| 1 | Not running | enter |  | Open, nothing to absolve | The player has no crimes on record. The church dialog only shows a text, there is nothing to buy. |  | `d2_LoadForm` | `d2_RunAblassDialog:50` |
+| 2 | Open with buy button | buy | `stock_ok` | Open with buy button | The player buys the indulgence and can pay. The price is added to the player's field +0x1ac, the counted crimes are wiped, the price is paid, and a message box (text 0x1964 with the new +0x1ac value and the church rank) confirms it. In a foreign church the owner receives cost / log10(cost) of the price. | `bought = 1`<br>`close_requested = 1` | `gm_CheckEntityStock` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` `gs_ClearTargetStraftaten` `cm_RequestMoveCredits` `he_NotifyAblassPurchase` `cm_GetCommandStatus` `cm_StepCommandQueue` `io_FormatTextBuffer` `gm_GetKircheRank` `d2_ShowModalMessageBox` | `d2_RunAblassDialog:59` |
+| 3 | Open with buy button | buy | `!stock_ok` | Open with buy button | The player cannot pay: gm_CheckEntityStock shows message 0x75 in a message box and the dialog stays open. |  | `gm_CheckEntityStock` `gm_QueryEntitySum` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `d2_RunAblassDialog:61` |
+| 4 | Open with buy button | right-click |  | Open with buy button | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_RunAblassDialog:56` |
+| 5 | Open, nothing to absolve | right-click |  | Open, nothing to absolve | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_RunAblassDialog:56` |
+| 6 | Open with buy button | automatic | `close_requested && bought` | Kirche top five screen | The indulgence was bought. The dialog is replaced by the church's top five donor screen. |  | `d2_DestroyForm` `d2_ShowKircheTop5` | `d2_RunAblassDialog:105` |
+| 7 | Open with buy button | automatic | `close_requested` | Closed | The player left without buying. The dialog disappears and the camera returns to the church interior. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunAblassDialog:109` |
+| 8 | Open, nothing to absolve | automatic | `close_requested` | Closed | The player dismissed the text. The dialog disappears and the camera returns to the church interior. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunAblassDialog:109` |
 
 ## Events
 
@@ -88,4 +88,4 @@ stateDiagram-v2
 ## Notes
 
 - foreign_owner only changes which credit moves are sent. It is listed for the reader and has no guard.
-- Price: severity * factor * wealth * 0.005, then a tenth of that clamped to 3200..320000. factor is 1.5 in the player's own church, else (200 - favor) * 0.01 (d2_RunAblassDialog:20-34).
+- Price: severity * factor * wealth * 0.005, then a tenth of that clamped to 3200..320000. factor is 1.5 in the player's own church, else (200 - favor) * 0.01 (d2_RunAblassDialog:20-37).

@@ -42,7 +42,7 @@
     {
       "id": "restore",
       "label": "d2_MarkDialogFormControls(0)",
-      "doc": "Called from d2_UpdateProgressOverlay:81, d2_RestoreHudAfterPause:23 and d2_RestoreHudAfterPause:22."
+      "doc": "Called from d2_UpdateProgressOverlay:81, d2_RestoreHudAfterPause:27 and d2_RestoreHudAfterPause:26."
     }
   ],
   "initial": "none",

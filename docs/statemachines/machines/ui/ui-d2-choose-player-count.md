@@ -76,7 +76,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_ChoosePlayerCount` | C source | RELOC | GOLDTL `0x00539380` | [`d2_ChoosePlayerCount.c`](../../../../src/Develop/Units/d2.v1/d2_ChoosePlayerCount.c) |
+| `d2_ChoosePlayerCount` | C source | RELOC | GOLDTL `0x00539380` | [`main_init.c`](../../../../src/Develop/DieGildeAddOn/main/main_init.c) |
 
 ## Notes
 

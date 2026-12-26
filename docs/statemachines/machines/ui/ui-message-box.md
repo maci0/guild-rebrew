@@ -106,7 +106,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_ShowMessageBox` | C source | RELOC | GOLDTL `0x004e6eb0` | [`d2_group.c`](../../../../src/Develop/Units/d2.v1/d2_group.c) |
+| `d2_ShowMessageBox` | C source | RELOC | GOLDTL `0x004e6eb0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
 
 ## Notes
 

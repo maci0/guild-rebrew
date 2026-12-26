@@ -68,7 +68,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_OpenInputIcon` | C source | RELOC | GOLDTL `0x00467240` | [`d2_OpenInputIcon.c`](../../../../src/Develop/Units/d2.v1/d2_OpenInputIcon.c) |
+| `d2_OpenInputIcon` | C source | RELOC | GOLDTL `0x00467240` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
 
 ## Notes
 

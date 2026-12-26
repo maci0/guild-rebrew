@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1321 2455" width="1321" height="2455" role="img" aria-labelledby="t d" data-machine="history-command-dispatch" data-key="94d894472058" data-body="0 74 1321 2381">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1321 2455" width="1321" height="2455" role="img" aria-labelledby="t d" data-machine="history-command-dispatch" data-key="5bec7df9ffd7" data-body="0 74 1321 2381">
 <title id="t">Chronicle command line</title><desc id="d">The third label of a chronicle entry is a command line with space separated words. hst_ParseCommandline_2nd_Pass looks each word up in a table of 27 command names and calls the handler, which changes the town: fires, sieges, taxes, laws, punishments. Commands may name a person slot of the group that the entry text filled before.</desc>
 <style>
 .fa-bg{fill:#0a1130}

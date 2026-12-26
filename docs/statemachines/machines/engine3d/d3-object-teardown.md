@@ -71,11 +71,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UnlinkObject` | C source | EXACT | GOLDTL `0x0043a0a0` | [`d3_object.c`](../../../../src/Develop/Units/d3/d3_object.c) |
+| `d3_UnlinkObject` | C source | EXACT | GOLDTL `0x0043a0a0` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
 | `d3_DestroyObject` | C source | RELOC | GOLDTL `0x00442be0` | [`d3_interface.c`](../../../../src/Develop/Units/d3/d3_interface.c) |
-| `d3_RemoveObjectFromList` | C source | RELOC | GOLDTL `0x00439b30` | [`d3_object.c`](../../../../src/Develop/Units/d3/d3_object.c) |
-| `d3_CleanupObjectDrawData` | C source | RELOC | GOLDTL `0x00439d80` | [`d3_object.c`](../../../../src/Develop/Units/d3/d3_object.c) |
-| `d3_ReleaseObjectResources` | C source | RELOC | GOLDTL `0x00439c90` | [`d3_object.c`](../../../../src/Develop/Units/d3/d3_object.c) |
+| `d3_RemoveObjectFromList` | C source | RELOC | GOLDTL `0x00439b30` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
+| `d3_CleanupObjectDrawData` | C source | RELOC | GOLDTL `0x00439d80` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
+| `d3_ReleaseObjectResources` | C source | RELOC | GOLDTL `0x00439c90` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
 | `d3_CleanupObjectAuxSlots` | C source | RELOC | GOLDTL `0x00456b80` | [`d3_shadow.c`](../../../../src/Develop/Units/d3/d3_shadow.c) |
 
 ## Notes

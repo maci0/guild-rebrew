@@ -38,9 +38,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not cached | update |  | Cached | The object moved or was never transformed: the missing matrices are computed and marked valid. The world matrix is rebuilt only when mask 0x20 is clear; the camera matrix is always rebuilt on this path. | `builds++` | `d3_ComposeObserverMatrix` `D3DXMatrixMultiply` | `d3_UpdateObjectCameraTransform:112` |
+| 0 | Not cached | update |  | Cached | The object moved or was never transformed: the missing matrices are computed and marked valid. The world matrix is rebuilt only when mask 0x20 is clear; the camera matrix is always rebuilt on this path. | `builds++` | `d3_ComposeObserverMatrix` `D3DXMatrixMultiply` | `d3_UpdateObjectCameraTransform:108` |
 | 1 | Cached | update | `!force && same_camera` | Cached | The object's place relative to this camera is already known, so nothing is calculated. |  |  | `d3_UpdateObjectCameraTransform:16` |
-| 2 | Cached | update |  | Cached | Forced, or asked for another camera: when forced the world matrix is rebuilt too (d3_ComposeObserverMatrix), and the camera matrix is recomputed for the new camera. Without a camera, or for objects with mask 0x20 of +0x214, the world matrix is copied unchanged. | `builds++` | `d3_ComposeObserverMatrix` `D3DXMatrixMultiply` | `d3_UpdateObjectCameraTransform:66` |
+| 2 | Cached | update |  | Cached | Forced, or asked for another camera: when forced the world matrix is rebuilt too (d3_ComposeObserverMatrix), and the camera matrix is recomputed for the new camera. Without a camera, or for objects with mask 0x20 of +0x214, the world matrix is copied unchanged. | `builds++` | `d3_ComposeObserverMatrix` `D3DXMatrixMultiply` | `d3_UpdateObjectCameraTransform:64` |
 | 3 | Cached | invalidate |  | Not cached | Mask 0x40 (camera matrix) is always cleared and mask 4 of +0x214 set. Mask 0x20 (world matrix) is cleared only when the second argument is nonzero, as d3_InvalidateSubTreeFlags passes it for a moved or rotated object. |  |  | `d3_InvalidateNodeRenderCacheCallback:7` |
 
 ## Events
@@ -62,8 +62,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateObjectCameraTransform` | C source | RELOC | GOLDTL `0x00438100` | [`d3_UpdateObjectCameraTransform.c`](../../../../src/Develop/Units/d3/d3_UpdateObjectCameraTransform.c) |
-| `d3_InvalidateNodeRenderCacheCallback` | C source | EXACT | GOLDTL `0x00438a80` | [`d3_InvalidateNodeRenderCacheCallback.c`](../../../../src/Develop/Units/d3/d3_InvalidateNodeRenderCacheCallback.c) |
+| `d3_UpdateObjectCameraTransform` | C source | RELOC | GOLDTL `0x00438100` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
+| `d3_InvalidateNodeRenderCacheCallback` | C source | EXACT | GOLDTL `0x00438a80` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
 
 ## Notes
 

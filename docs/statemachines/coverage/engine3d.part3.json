@@ -160,5 +160,10 @@
     "functions": ["d3_WriteSceneNodeTree"],
     "verdict": "machine",
     "machine": "d3-scene-node-tree-writer"
+  },
+  {
+    "functions": ["_mm_empty"],
+    "verdict": "stateless",
+    "reason": "Clang inline stub for the MMX emms intrinsic in d3_floor.c; emits a single emms instruction after floor tile blitting."
   }
 ]

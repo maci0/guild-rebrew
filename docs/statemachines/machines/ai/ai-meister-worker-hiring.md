@@ -78,7 +78,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_ManageMeisterWorkers` | C source | RELOC | GOLDTL `0x00487000` | [`ai_ManageMeisterWorkers.c`](../../../../src/Develop/DieGildeAddOn/game/ai_ManageMeisterWorkers.c) |
+| `ai_ManageMeisterWorkers` | C source | RELOC | GOLDTL `0x00487000` | [`ai_meister_ops.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister_ops.c) |
 
 ## Notes
 

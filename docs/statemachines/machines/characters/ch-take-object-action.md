@@ -88,8 +88,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_TakingObject` | C source | RELOC | GOLDTL `0x004068e0` | [`character_object.c`](../../../../src/Develop/DieGildeAddOn/game/character_object.c) |
-| `ch_DroppingObject` | C source | RELOC | GOLDTL `0x00406b50` | [`character_object.c`](../../../../src/Develop/DieGildeAddOn/game/character_object.c) |
+| `ch_TakingObject` | C source | RELOC | GOLDTL `0x004068e0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_DroppingObject` | C source | RELOC | GOLDTL `0x00406b50` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
 
 ## Notes
 

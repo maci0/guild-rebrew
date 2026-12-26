@@ -90,7 +90,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_PanCameraFromInput` | native disassembly | RELOC | GOLDTL `0x0052b720` | [`d3_PanCameraFromInput.c`](../../../../src/Develop/Units/d3/d3_PanCameraFromInput.c) |
+| `d3_PanCameraFromInput` | native disassembly | RELOC | GOLDTL `0x0052b720` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Notes
 
