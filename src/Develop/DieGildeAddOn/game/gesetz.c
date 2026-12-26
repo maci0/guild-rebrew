@@ -1,7 +1,7 @@
 /* clang-format off */
 #define gm_LawEntries gm_LawEntries_in_header
 #include <stdio.h>
-#include "Develop/DieGildeAddOn/command/cm_set_law_body.h"
+#include "Develop/DieGildeAddOn/command/command_packets.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"

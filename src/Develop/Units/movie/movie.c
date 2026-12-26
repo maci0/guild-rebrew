@@ -26,7 +26,9 @@
 #include "Develop/Units/d2.v1/video_list_node.h"
 #include <windows.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
-#include "client_video_list.h"
+/* Canonical video-list head (4B ptr: GOLD 0x6323a4, GOLDTL 0x6b6f84, GOLDDETL 0x6602a4). */
+struct Node;
+extern struct Node* tp_VideoListHead;
 #undef BringWindowToTop
 #undef CoCreateInstance
 #undef CoInitialize

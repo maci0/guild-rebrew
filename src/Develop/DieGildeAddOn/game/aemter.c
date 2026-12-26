@@ -6,8 +6,7 @@
 #include <stdio.h>
 
 #if !defined(REBREW_SERVER)
-#include "Develop/DieGildeAddOn/command/cm_assign_office_body.h"
-#include "Develop/DieGildeAddOn/command/cm_swap_office_body.h"
+#include "Develop/DieGildeAddOn/command/command_packets.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #endif
 #include "Develop/DieGildeAddOn/game/client_data.h"
@@ -26,7 +25,29 @@
 
 #if defined(REBREW_GOLD)
 #include "Develop/DieGildeAddOn/game/client_actions.h"
-#include "Develop/DieGildeAddOn/game/gold_rec.h"
+/* GOLD spawn/list bookkeeping tables: 24-byte-stride pool with 42 entries. */
+typedef struct {
+	char pad00[4];
+	int f04;
+	char pad08[0x166 - 0x08];
+	unsigned char b166;
+	char pad167;
+	unsigned char b168;
+	unsigned char b169;
+} GOLDUser;
+
+typedef struct {
+	int id;
+	int f04;
+	int f08;
+	unsigned char flag;
+	char pad0d[3];
+	int val;
+	int pad14;
+} GOLDRec;
+
+extern GOLDRec GOLD_rec[42];
+extern unsigned short GOLD_limit;
 #endif
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
 /* clang-format on */

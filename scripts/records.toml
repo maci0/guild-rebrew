@@ -384,7 +384,6 @@ seed_params = [
 skip_files = [
     "src/Develop/DieGildeAddOn/game/ai_CalcMeisterLager.c",
     "src/Develop/DieGildeAddOn/game/spiel.c",
-    "src/Develop/DieGildeAddOn/game/gm_ChangePlayerIdentityImpl.c",
     "src/Develop/DieGildeAddOn/loadsave/loadsave.c",
     "src/Develop/Units/d2.v1/d2_ShowSpielerInfoDialog.c",
 ]
@@ -791,39 +790,6 @@ skip_files = [
 ]
 
 [records.entity_table_entry.field_records]
-
-[records.d2_control]
-struct_name = "D2_CONTROL_VIEW_TL"
-header = "src/Develop/Units/d2.v1/d2_control_view_tl.h"
-include = "Develop/Units/d2.v1/d2_control_view_tl.h"
-stride = 0x2f4
-access_views = true
-seed_locals = ["d2_DrawValueGauge:e"]
-targets = ["GOLDTL", "GOLDDETL"]
-tables = [
-    "d2_Controls",
-    "CARDGAME_CONTROLS",
-    "ADDR_1015EA0",
-]
-table_addrs = []
-table_struct_types = [
-    "D2_CONTROL_TL",
-    "D2_TEXT_ENTRY",
-]
-producer_functions = []
-
-[[records.d2_control.name_sources]]
-header = "src/Develop/Units/d2.v1/d2_gui.h"
-struct = "D2_CONTROL_TL"
-
-[records.d2_control.field_records]
-
-[records.d2_control.field_names]
-"0x1e4" = "overlay_sprite_resource_id"
-"0x1e8" = "overlay_sprite_offset_x"
-"0x1ec" = "overlay_sprite_offset_y"
-"0x0" = "id"
-"0x1d0" = "flags"
 
 [records.d2_win]
 struct_name = "D2_WIN_VIEW_TL"
@@ -1417,25 +1383,6 @@ seed_params = [
 "0x168" = "normals_calculated"
 "0x169" = "loop"
 
-[records.d3_anim_frame]
-struct_name = "D3_ANIM_FRAME"
-header = "src/Develop/Units/d3/d3_anim_frame.h"
-include = "Develop/Units/d3/d3_anim_frame.h"
-stride = 0xc0
-tables = []
-table_addrs = []
-table_struct_types = []
-producer_functions = []
-seed_params = [
-    "d3_CreateMorphAnimation:2",
-    "d3_CreateMorphTransition:2",
-]
-skip_files = [
-    "src/Develop/Units/d3/d3_CreateMorphAnimation.c",
-]
-
-[records.d3_anim_frame.field_records]
-
 [records.d3_universe_gold]
 struct_name = "D3_UNIVERSE_VIEW_GOLD"
 header = "src/Develop/Units/d3/d3_universe_view_gold.h"
@@ -1475,8 +1422,9 @@ skip_files = [
 
 [records.cm_sell_objekt_cmd]
 struct_name = "CM_SELL_OBJEKT_CMD"
-header = "src/Develop/DieGildeAddOn/command/cm_sell_objekt_cmd.h"
-include = "Develop/DieGildeAddOn/command/cm_sell_objekt_cmd.h"
+header = "src/Develop/DieGildeAddOn/command/command_packets.h"
+include = "Develop/DieGildeAddOn/command/command_packets.h"
+existing_header = true
 stride = 0x27
 tables = []
 table_addrs = []
@@ -1503,8 +1451,9 @@ seed_params = [
 [records.cm_employ_worker_cmd]
 seed_locals = ["cm_RequestAssignWorker:buf"]
 struct_name = "CM_EMPLOY_WORKER_CMD"
-header = "src/Develop/DieGildeAddOn/command/cm_employ_worker_cmd.h"
-include = "Develop/DieGildeAddOn/command/cm_employ_worker_cmd.h"
+header = "src/Develop/DieGildeAddOn/command/command_packets.h"
+include = "Develop/DieGildeAddOn/command/command_packets.h"
+existing_header = true
 stride = 0x27
 tables = []
 table_addrs = []
@@ -1532,8 +1481,9 @@ seed_params = [
 [records.cm_alloc_spieler_cmd]
 seed_locals = ["cm_RequestAllocSpieler:buf"]
 struct_name = "CM_ALLOC_SPIELER_CMD"
-header = "src/Develop/DieGildeAddOn/command/cm_alloc_spieler_cmd.h"
-include = "Develop/DieGildeAddOn/command/cm_alloc_spieler_cmd.h"
+header = "src/Develop/DieGildeAddOn/command/command_packets.h"
+include = "Develop/DieGildeAddOn/command/command_packets.h"
+existing_header = true
 stride = 0x2a
 tables = []
 table_addrs = []
@@ -1564,8 +1514,9 @@ seed_params = [
 [records.cm_modify_health_cmd]
 seed_locals = ["cm_RequestModifyHealth:buf"]
 struct_name = "CM_MODIFY_HEALTH_CMD"
-header = "src/Develop/DieGildeAddOn/command/cm_modify_health_cmd.h"
-include = "Develop/DieGildeAddOn/command/cm_modify_health_cmd.h"
+header = "src/Develop/DieGildeAddOn/command/command_packets.h"
+include = "Develop/DieGildeAddOn/command/command_packets.h"
+existing_header = true
 stride = 0x9c
 tables = []
 table_addrs = []
@@ -1586,8 +1537,9 @@ seed_params = ["cm_ExModifyHealth:0"]
 [records.cm_set_entity_level_cmd]
 seed_locals = ["cm_RequestSetEntityLevel:buf"]
 struct_name = "CM_SET_ENTITY_LEVEL_CMD"
-header = "src/Develop/DieGildeAddOn/command/cm_set_entity_level_cmd.h"
-include = "Develop/DieGildeAddOn/command/cm_set_entity_level_cmd.h"
+header = "src/Develop/DieGildeAddOn/command/command_packets.h"
+include = "Develop/DieGildeAddOn/command/command_packets.h"
+existing_header = true
 stride = 0x9c
 tables = []
 table_addrs = []
@@ -1608,8 +1560,9 @@ seed_params = ["cm_ExSetEntityLevel:0"]
 [records.cm_modify_entity_level_cmd]
 seed_locals = ["cm_RequestModifyEntityLevel:buf"]
 struct_name = "CM_MODIFY_ENTITY_LEVEL_CMD"
-header = "src/Develop/DieGildeAddOn/command/cm_modify_entity_level_cmd.h"
-include = "Develop/DieGildeAddOn/command/cm_modify_entity_level_cmd.h"
+header = "src/Develop/DieGildeAddOn/command/command_packets.h"
+include = "Develop/DieGildeAddOn/command/command_packets.h"
+existing_header = true
 stride = 0x9c
 tables = []
 table_addrs = []
@@ -1630,8 +1583,9 @@ seed_params = ["cm_ExModifyEntityLevel:0"]
 # The sender reserves 0x9c bytes; unnamed offsets stay offset-labelled.
 [records.cm_reduce_lifespan_cmd]
 struct_name = "CM_REDUCE_LIFESPAN_CMD"
-header = "src/Develop/DieGildeAddOn/command/cm_reduce_lifespan_cmd.h"
-include = "Develop/DieGildeAddOn/command/cm_reduce_lifespan_cmd.h"
+header = "src/Develop/DieGildeAddOn/command/command_packets.h"
+include = "Develop/DieGildeAddOn/command/command_packets.h"
+existing_header = true
 stride = 0x9c
 tables = []
 table_addrs = []
@@ -1651,8 +1605,9 @@ seed_params = ["cm_ExReduceLifespan:0"]
 # The sender reserves 0x9c bytes; unnamed offsets stay offset-labelled.
 [records.cm_update_residence_decor_cmd]
 struct_name = "CM_UPDATE_RESIDENCE_DECOR_CMD"
-header = "src/Develop/DieGildeAddOn/command/cm_update_residence_decor_cmd.h"
-include = "Develop/DieGildeAddOn/command/cm_update_residence_decor_cmd.h"
+header = "src/Develop/DieGildeAddOn/command/command_packets.h"
+include = "Develop/DieGildeAddOn/command/command_packets.h"
+existing_header = true
 stride = 0x9c
 tables = []
 table_addrs = []
@@ -1671,8 +1626,9 @@ seed_params = ["cm_ExUpdateResidenceDecor:0"]
 [records.cm_assign_residence_cmd]
 seed_locals = ["cm_RequestSetWohnsitz:buf"]
 struct_name = "CM_ASSIGN_RESIDENCE_CMD"
-header = "src/Develop/DieGildeAddOn/command/cm_assign_residence_cmd.h"
-include = "Develop/DieGildeAddOn/command/cm_assign_residence_cmd.h"
+header = "src/Develop/DieGildeAddOn/command/command_packets.h"
+include = "Develop/DieGildeAddOn/command/command_packets.h"
+existing_header = true
 stride = 0x9c
 tables = []
 table_addrs = []
@@ -1692,8 +1648,9 @@ seed_params = ["cm_ExAssignResidence:0"]
 # The sender reserves 0x9c bytes; unnamed offsets stay offset-labelled.
 [records.cm_clear_storage_slot_cmd]
 struct_name = "CM_CLEAR_STORAGE_SLOT_CMD"
-header = "src/Develop/DieGildeAddOn/command/cm_clear_storage_slot_cmd.h"
-include = "Develop/DieGildeAddOn/command/cm_clear_storage_slot_cmd.h"
+header = "src/Develop/DieGildeAddOn/command/command_packets.h"
+include = "Develop/DieGildeAddOn/command/command_packets.h"
+existing_header = true
 stride = 0x9c
 tables = []
 table_addrs = []
@@ -1712,8 +1669,9 @@ seed_params = ["cm_ExClearStorageSlot:0"]
 # The sender reserves 0x9c bytes; unnamed offsets stay offset-labelled.
 [records.cm_change_player_he_cmd]
 struct_name = "CM_CHANGE_PLAYER_HE_CMD"
-header = "src/Develop/DieGildeAddOn/command/cm_change_player_he_cmd.h"
-include = "Develop/DieGildeAddOn/command/cm_change_player_he_cmd.h"
+header = "src/Develop/DieGildeAddOn/command/command_packets.h"
+include = "Develop/DieGildeAddOn/command/command_packets.h"
+existing_header = true
 stride = 0x9c
 tables = []
 table_addrs = []
@@ -1732,8 +1690,9 @@ seed_params = ["cm_ExChangePlayerHe:0"]
 # The sender reserves 0x9c bytes; unnamed offsets stay offset-labelled.
 [records.cm_clear_evidence_link_cmd]
 struct_name = "CM_CLEAR_EVIDENCE_LINK_CMD"
-header = "src/Develop/DieGildeAddOn/command/cm_clear_evidence_link_cmd.h"
-include = "Develop/DieGildeAddOn/command/cm_clear_evidence_link_cmd.h"
+header = "src/Develop/DieGildeAddOn/command/command_packets.h"
+include = "Develop/DieGildeAddOn/command/command_packets.h"
+existing_header = true
 stride = 0x9c
 tables = []
 table_addrs = []
@@ -1753,8 +1712,9 @@ seed_params = ["cm_ExClearEvidenceLink:0"]
 [records.cm_link_evidence_cmd]
 seed_locals = ["cm_RequestLinkEvidence:buf"]
 struct_name = "CM_LINK_EVIDENCE_CMD"
-header = "src/Develop/DieGildeAddOn/command/cm_link_evidence_cmd.h"
-include = "Develop/DieGildeAddOn/command/cm_link_evidence_cmd.h"
+header = "src/Develop/DieGildeAddOn/command/command_packets.h"
+include = "Develop/DieGildeAddOn/command/command_packets.h"
+existing_header = true
 stride = 0x9c
 tables = []
 table_addrs = []
@@ -1774,8 +1734,9 @@ seed_params = ["cm_ExLinkEvidence:0"]
 # The sender reserves 0x9c bytes; unnamed offsets stay offset-labelled.
 [records.cm_block_character_cmd]
 struct_name = "CM_BLOCK_CHARACTER_CMD"
-header = "src/Develop/DieGildeAddOn/command/cm_block_character_cmd.h"
-include = "Develop/DieGildeAddOn/command/cm_block_character_cmd.h"
+header = "src/Develop/DieGildeAddOn/command/command_packets.h"
+include = "Develop/DieGildeAddOn/command/command_packets.h"
+existing_header = true
 stride = 0x9c
 tables = []
 table_addrs = []
@@ -1795,8 +1756,9 @@ seed_params = ["cm_ExBlockCharacter:0"]
 # The sender reserves 0x9c bytes; unnamed offsets stay offset-labelled.
 [records.cm_cancel_character_actions_cmd]
 struct_name = "CM_CANCEL_CHARACTER_ACTIONS_CMD"
-header = "src/Develop/DieGildeAddOn/command/cm_cancel_character_actions_cmd.h"
-include = "Develop/DieGildeAddOn/command/cm_cancel_character_actions_cmd.h"
+header = "src/Develop/DieGildeAddOn/command/command_packets.h"
+include = "Develop/DieGildeAddOn/command/command_packets.h"
+existing_header = true
 stride = 0x9c
 tables = []
 table_addrs = []
@@ -1936,27 +1898,6 @@ producer_functions = [
 tables = []
 seed_locals = ["d3_AdvanceSceneObjectAnimation:st", "d3_UpdateSceneObjectAnimCallback:st", "d3_LoadObjectAnim:r", "d3_CreateObjectAnimation:animation", "d3_CreateObjectKeyframeAnimation:animation"]
 
-[records.d2_bmp_info_header]
-stack_storage = true
-struct_name = "D2_BMP_INFO_HEADER"
-header = "src/Develop/Units/d2.v1/d2_bmp_info_header.h"
-include = "Develop/Units/d2.v1/d2_bmp_info_header.h"
-stride = 0x28
-seed_locals = ["d2_ReadBmp24Pixels:hdr"]
-
-[records.d2_bmp_info_header.field_names]
-"0x4" = "width"
-"0x8" = "height"
-"0xc" = "planes"
-"0xe" = "bits_per_pixel"
-"0x10" = "compression"
-"0x20" = "colors_used"
-
-[records.d2_bmp_info_header.byte_span_names]
-"0x0" = "header_size_bytes"
-"0x14" = "image_size_and_resolution_bytes"
-"0x24" = "important_colors_bytes"
-
 [records.cm_cutscene_header]
 struct_name = "CM_CUTSCENE_HEADER"
 header = "src/Develop/DieGildeAddOn/command/cm_cutscene_header.h"
@@ -1966,8 +1907,9 @@ seed_locals = ["he_RunCourtship:msg", "d2_RunTheatreCutscenePicker:m"]
 
 [records.cm_cut_command55]
 struct_name = "CM_CUT_COMMAND55"
-header = "src/Develop/DieGildeAddOn/command/cm_cut_command55.h"
-include = "Develop/DieGildeAddOn/command/cm_cut_command55.h"
+header = "src/Develop/DieGildeAddOn/command/command_packets.h"
+include = "Develop/DieGildeAddOn/command/command_packets.h"
+existing_header = true
 stride = 0x9c
 seed_locals = ["cm_SendCutCommand55:buf"]
 
@@ -2034,15 +1976,6 @@ producer_functions = ["shp_GrabBit16", "shp_GrabBit24", "shp_GrabBit24NoRS", "sh
 seed_locals = ["shp_EncodeSpriteBlock:b", "shp_GrabBit16:shapeBuf", "shp_GrabBit24:buf", "shp_GrabBit24NoRS:v6", "d2_GrabBit8:v7", "shp_Convert24To16:res", "shp_Convert8To16:res", "shp_Convert8To16:src"]
 
 # Allocation extent/header evidenced at the listed constructor sites.
-[records.gv_field_record]
-struct_name = "GV_FIELD_RECORD"
-header = "src/Develop/DieGildeAddOn/game/gv_field_record.h"
-include = "Develop/DieGildeAddOn/game/gv_field_record.h"
-stride = 0x24
-producer_functions = ["gv_AllocGraveyardField"]
-seed_locals = ["gv_AllocGraveyardField:slot"]
-
-# Allocation extent/header evidenced at the listed constructor sites.
 [records.d3_particle_system]
 struct_name = "D3_PARTICLE_SYSTEM"
 header = "src/Develop/Units/d3/d3_particle_system.h"
@@ -2050,16 +1983,6 @@ include = "Develop/Units/d3/d3_particle_system.h"
 stride = 0x31c
 producer_functions = ["d3_CreateParticleSystem"]
 seed_locals = ["d3_CreateParticleSystem:s"]
-
-# Allocation extent/header evidenced at the listed constructor sites.
-[records.d2_ply_bank]
-access_views = true
-struct_name = "D2_PLY_BANK"
-header = "src/Develop/Units/d2.v1/d2_ply_bank.h"
-include = "Develop/Units/d2.v1/d2_ply_bank.h"
-stride = 0x20
-producer_functions = []
-seed_locals = ["d2_BuildShapeBank:bank"]
 
 # Allocation extent/header evidenced at the listed constructor sites.
 [records.d2_book_record]
@@ -2194,41 +2117,6 @@ seed_locals = ["d3_AdvanceSceneObjectAnimation:slot", "d3_UpdateSceneObjectAnimC
 function = "ch_DestroyCharacter"
 param_index = 0
 
-[records.vfs_stream_record]
-struct_name = "VFS_STREAM_RECORD"
-header = "src/Develop/Units/vfs/vfs_stream_record.h"
-include = "Develop/Units/vfs/vfs_stream_record.h"
-stride = 0x140
-access_views = true
-producer_functions = ["vfs_OpenStream", "vfs_Tfopen"]
-seed_locals = ["vfs_OpenStream:stream", "vfs_Tfopen:stream"]
-[[records.vfs_stream_record.consumer_params]]
-function = "CloseVfsStream"
-param_index = 0
-[[records.vfs_stream_record.consumer_params]]
-function = "vfs_ReadData"
-param_index = 3
-[[records.vfs_stream_record.consumer_params]]
-function = "vfs_fgets"
-param_index = 2
-
-[records.vfs_stream_record.field_names]
-"0x100" = "source_cursor_or_handle"
-"0x104" = "input_remaining"
-"0x108" = "input_consumed"
-"0x10c" = "output_cursor"
-"0x110" = "output_remaining"
-"0x114" = "output_written"
-"0x120" = "zlib_allocator"
-"0x124" = "zlib_deallocator"
-"0x138" = "running_crc32"
-"0x13c" = "mode_flags"
-
-[records.vfs_stream_record.byte_span_names]
-"0x0" = "stream_label"
-"0x118" = "zlib_message_and_state_bytes"
-"0x128" = "zlib_opaque_and_status_bytes"
-
 [records.d3sm_map_record]
 struct_name = "D3SM_MAP_RECORD"
 header = "src/Develop/Units/d3/d3sm_map_record.h"
@@ -2304,17 +2192,6 @@ table_struct_types = ["D2_CONTROL_TL"]
 "0x70" = "scale"
 "0x74" = "font"
 "0x1c0" = "flags"
-
-[records.d2_window_gold]
-struct_name = "D2_WINDOW_GOLD"
-header = "src/Develop/Units/d2.v1/d2_window_gold.h"
-include = "Develop/Units/d2.v1/d2_window_gold.h"
-stride = 0x3c4
-targets = ["GOLD"]
-access_views = true
-tables = ["d2_Windows"]
-seed_locals = []
-table_struct_types = []
 
 [[records.d2_control_gold.consumer_params]]
 function = "d2_DrawElementTooltip"
@@ -2487,8 +2364,9 @@ seed_params = ["gm_DaytimeMinutesBetween:0", "gm_DaytimeMinutesBetween:1", "gm_C
 
 [records.cm_move_credits_cmd]
 struct_name = "CM_MOVE_CREDITS_CMD"
-header = "src/Develop/DieGildeAddOn/command/cm_move_credits_cmd.h"
-include = "Develop/DieGildeAddOn/command/cm_move_credits_cmd.h"
+header = "src/Develop/DieGildeAddOn/command/command_packets.h"
+include = "Develop/DieGildeAddOn/command/command_packets.h"
+existing_header = true
 stride = 0x9c
 tables = []
 table_addrs = []
@@ -2524,8 +2402,9 @@ seed_locals = ["cm_SendChangePlayerIdentity:buf"]
 
 [records.cm_set_geb_besitzer_cmd]
 struct_name = "CM_SET_GEB_BESITZER_CMD"
-header = "src/Develop/DieGildeAddOn/command/cm_set_geb_besitzer_cmd.h"
-include = "Develop/DieGildeAddOn/command/cm_set_geb_besitzer_cmd.h"
+header = "src/Develop/DieGildeAddOn/command/command_packets.h"
+include = "Develop/DieGildeAddOn/command/command_packets.h"
+existing_header = true
 stride = 0x9c
 tables = []
 table_addrs = []
@@ -2544,8 +2423,9 @@ seed_locals = ["cm_SendSetGebBesitzer:buf"]
 # Inferred packet view: request and handler agree on cutscene and participant IDs.
 [records.cm_cutscene_participant_cmd]
 struct_name = "CM_CUTSCENE_PARTICIPANT_CMD"
-header = "src/Develop/DieGildeAddOn/command/cm_cutscene_participant_cmd.h"
-include = "Develop/DieGildeAddOn/command/cm_cutscene_participant_cmd.h"
+header = "src/Develop/DieGildeAddOn/command/command_packets.h"
+include = "Develop/DieGildeAddOn/command/command_packets.h"
+existing_header = true
 stride = 0x9c
 tables = []
 table_addrs = []
@@ -2565,8 +2445,9 @@ seed_params = ["cm_ExRemoveCutsceneParticipant:0"]
 # Inferred packet view: command ID 0x13 dispatches to cm_ExMoveObjekt.
 [records.cm_move_object_cmd]
 struct_name = "CM_MOVE_OBJECT_CMD"
-header = "src/Develop/DieGildeAddOn/command/cm_move_object_cmd.h"
-include = "Develop/DieGildeAddOn/command/cm_move_object_cmd.h"
+header = "src/Develop/DieGildeAddOn/command/command_packets.h"
+include = "Develop/DieGildeAddOn/command/command_packets.h"
+existing_header = true
 stride = 0x9c
 tables = []
 table_addrs = []
@@ -2586,8 +2467,9 @@ seed_params = ["cm_ExMoveObjekt:0"]
 # Inferred packet view: command ID 0x12 dispatches to cm_ExProdObjekt.
 [records.cm_production_order_cmd]
 struct_name = "CM_PRODUCTION_ORDER_CMD"
-header = "src/Develop/DieGildeAddOn/command/cm_production_order_cmd.h"
-include = "Develop/DieGildeAddOn/command/cm_production_order_cmd.h"
+header = "src/Develop/DieGildeAddOn/command/command_packets.h"
+include = "Develop/DieGildeAddOn/command/command_packets.h"
+existing_header = true
 stride = 0x9c
 tables = []
 table_addrs = []

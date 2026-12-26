@@ -1390501,9 +1390501,6 @@ purpose = "Canonical opaque stream contracts for loadsave callers across server 
 [source.files."src/Develop/DieGildeAddOn/loadsave/loadsave.h".GOLD]
 purpose = "Canonical opaque stream contracts for loadsave callers across server and clients"
 
-[source.files."src/client_video_list.h".GOLDTL]
-purpose = "Inferred canonical declaration home for the existing opaque video-list head. No original source path, complete node definition or native storage owner claimed."
-
 [source.files."src/Develop/Units/d2.v1/d2_CloseWindow.c".GOLDTL]
 purpose = "shared body: the TL client links this definition while only the GOLD row carries its VA"
 
@@ -1390536,9 +1390533,6 @@ purpose = "Historical raw .rdata blob for the retired postlink experiment; exclu
 
 [source.files."src/crt_region/section_spans.c".SERVER]
 purpose = "Historical span declarations, excluded from current builds; extern only, no storage owner."
-
-[source.files."src/Develop/DieGildeAddOn/game/gm_ChangePlayerIdentityImpl.c".GOLDTL]
-purpose = "retired mis-bound claim: native at 0x513d40 is a name/registration function (group-152 evidence)"
 
 [source.files."src/Develop/DieGildeAddOn/windows/cardgame.c".GOLDTL]
 purpose = "client helper body; kept out of the server build, which references none of its own"

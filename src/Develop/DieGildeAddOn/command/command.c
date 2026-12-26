@@ -11,7 +11,16 @@
 #endif
 #include "Develop/rebrew_globals.h"
 #include "Develop/rebrew_types.h"
-#include "Develop/DieGildeAddOn/command/player_slot.h"
+/* Connection/player table row (SIZE 0x264264): `flags` at offset 0 and
+ * `data` at 0x264204.  Do not merge with game_structs.h PlayerSlot
+ * (data at offset 8). */
+/* SIZE 0x264264 */
+typedef struct player_slot {
+	int flags;
+	char gap_0004[0x264200];
+	int data;
+	char gap_264208[0x5c];
+} player_slot;
 #include "Develop/DieGildeAddOn/game/entity.h"
 
 #if defined(REBREW_SERVERDE)
@@ -19,35 +28,8 @@
 #endif
 
 #if !defined(REBREW_SERVER)
-#include "Develop/DieGildeAddOn/command/cm_alloc_client_spieler_cmd.h"
-#include "Develop/DieGildeAddOn/command/cm_alloc_spieler_cmd.h"
-#include "Develop/DieGildeAddOn/command/cm_assign_office_body.h"
-#include "Develop/DieGildeAddOn/command/cm_assign_residence_cmd.h"
-#include "Develop/DieGildeAddOn/command/cm_block_character_cmd.h"
-#include "Develop/DieGildeAddOn/command/cm_cancel_character_actions_cmd.h"
-#include "Develop/DieGildeAddOn/command/cm_change_player_he_cmd.h"
 #include "Develop/DieGildeAddOn/command/cm_change_player_identity_cmd.h"
-#include "Develop/DieGildeAddOn/command/cm_clear_evidence_link_cmd.h"
-#include "Develop/DieGildeAddOn/command/cm_clear_storage_slot_cmd.h"
-#include "Develop/DieGildeAddOn/command/cm_cut_command55.h"
-#include "Develop/DieGildeAddOn/command/cm_cutscene_participant_cmd.h"
-#include "Develop/DieGildeAddOn/command/cm_employ_worker_cmd.h"
-#include "Develop/DieGildeAddOn/command/cm_ex_update_straftat_state_cmd.h"
-#include "Develop/DieGildeAddOn/command/cm_execute_office_body.h"
-#include "Develop/DieGildeAddOn/command/cm_link_evidence_cmd.h"
-#include "Develop/DieGildeAddOn/command/cm_modify_entity_level_cmd.h"
-#include "Develop/DieGildeAddOn/command/cm_modify_health_cmd.h"
-#include "Develop/DieGildeAddOn/command/cm_move_credits_cmd.h"
-#include "Develop/DieGildeAddOn/command/cm_move_object_cmd.h"
-#include "Develop/DieGildeAddOn/command/cm_production_order_cmd.h"
-#include "Develop/DieGildeAddOn/command/cm_recv_scene_init_cmd.h"
-#include "Develop/DieGildeAddOn/command/cm_reduce_lifespan_cmd.h"
-#include "Develop/DieGildeAddOn/command/cm_sell_objekt_cmd.h"
-#include "Develop/DieGildeAddOn/command/cm_set_entity_level_cmd.h"
-#include "Develop/DieGildeAddOn/command/cm_set_geb_besitzer_cmd.h"
-#include "Develop/DieGildeAddOn/command/cm_set_law_body.h"
-#include "Develop/DieGildeAddOn/command/cm_update_residence_decor_cmd.h"
-#include "Develop/DieGildeAddOn/command/cutscene_action_ids.h"
+#include "Develop/DieGildeAddOn/command/command_packets.h"
 #endif
 #include "Develop/DieGildeAddOn/game/alchemistry_logic.h"
 
@@ -87,7 +69,7 @@
 #if !defined(REBREW_LEGACY_SERVER_LAYOUT)
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include "Develop/DieGildeAddOn/command/client_queued_packet.h"
-#include "Develop/DieGildeAddOn/command/cm_market_slot_delta.h"
+#include "Develop/DieGildeAddOn/command/command_packets.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/command/command_ids.h"
 #include "Develop/DieGildeAddOn/command/command_status_queue.h"
