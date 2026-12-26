@@ -197400,13 +197400,14 @@ updated_by = "test"
 ["GOLD.0x004d27a0"]
 size = 1115
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-29T09:26:05+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_InitCombatActionWeights.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:44:30+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "cut_InitCombatActionWeights"
 symbol = "_cut_InitCombatActionWeights"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_InitCombatActionWeights.c"
 
 ["GOLD.0x004d27a0".verification]
 source_hash = "ab9eb4d2365a25531a532d8c297d637001ae581d724ac7667e3f9dc2484ebd4b"
@@ -197654,13 +197655,14 @@ updated_by = "test"
 ["GOLD.0x004d2e30"]
 size = 324
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T00:12:41+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_ScoreCombatUnitMode.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:44:36+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "cut_ScoreCombatUnitMode"
 symbol = "_cut_ScoreCombatUnitMode"
 kind = "FUNCTION"
 similarity = 87.804878
+moved_from = "src/Develop/DieGildeAddOn/game/cut_ScoreCombatUnitMode.c"
 
 ["GOLD.0x004d2e30".verification]
 source_hash = "85e58b9ee9ae35bf199a4b3457fd47edcf5fe7a1c00b9818b9e4c65eb404e8ba"
@@ -197759,13 +197761,14 @@ updated_by = "test"
 ["GOLD.0x004d2f80"]
 size = 407
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-29T05:21:08+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_AssignCombatTeamOrders.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:44:42+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "cut_AssignCombatTeamOrders"
 symbol = "_cut_AssignCombatTeamOrders"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_AssignCombatTeamOrders.c"
 
 ["GOLD.0x004d2f80".verification]
 source_hash = "b39bbf682b96c0f9830c12618b50188345a9cb2ba7f158311f92dddda4e50e34"
@@ -197858,13 +197861,14 @@ kind = "FUNCTION"
 ["GOLD.0x004d3120"]
 size = 480
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-17T15:42:17+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_AssignCombatUnitOrder.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:44:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "cut_AssignCombatUnitOrder"
 symbol = "_cut_AssignCombatUnitOrder"
 kind = "FUNCTION"
 similarity = 94.318181
+moved_from = "src/Develop/DieGildeAddOn/game/cut_AssignCombatUnitOrder.c"
 
 ["GOLD.0x004d3120".verification]
 source_hash = "51c560cd2be7c39eb7c6762239ac909d96f682139f40ebf13f6c8c789e7c063d"
@@ -197963,13 +197967,14 @@ updated_by = "test"
 ["GOLD.0x004d3300"]
 size = 139
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T15:59:05+00:00"
-file = "src/Develop/DieGildeAddOn/game/ch_RunDeathFallAction.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:45:17+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "ch_RunDeathFallAction"
 kind = "FUNCTION"
 symbol = "_ch_RunDeathFallAction"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ch_RunDeathFallAction.c"
 
 ["GOLD.0x004d3300".verification]
 source_hash = "2bc81f58486bbdb71532937b0334f83044f2b7606d87dc058471aedd354ffb10"
@@ -198094,13 +198099,14 @@ kind = "FUNCTION"
 ["GOLD.0x004d3550"]
 size = 1070
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T15:58:59+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_ResolveDuelHit.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:45:23+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "gm_ResolveDuelHit"
 kind = "FUNCTION"
 symbol = "_gm_ResolveDuelHit"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_ResolveDuelHit.c"
 
 ["GOLD.0x004d3550".verification]
 source_hash = "734c478b51860053e9119643af7312b467ea4fe65371156180565bc75e329b4b"
@@ -198127,13 +198133,14 @@ measured_at = "2026-12-24T22:14:51+00:00"
 ["GOLD.0x004d3980"]
 size = 170
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T20:26:47+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_FinishBombThrow.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:45:29+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "cut_FinishBombThrow"
 kind = "FUNCTION"
 symbol = "_cut_FinishBombThrow"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_FinishBombThrow.c"
 
 ["GOLD.0x004d3980".verification]
 source_hash = "7e4e5da5ebdc13d1a0c39a8e38bf7c1355c6ec3cb3285199a769e58caddd2fc6"
@@ -198166,13 +198173,14 @@ updated_by = "test"
 ["GOLD.0x004d3a30"]
 size = 136
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T20:33:39+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_FinishPotThrow.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:45:35+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "cut_FinishPotThrow"
 symbol = "_cut_FinishPotThrow"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_FinishPotThrow.c"
 
 ["GOLD.0x004d3a30".verification]
 source_hash = "c28b8c1c0c50e49afadebf09d2b8cbff6a34c9f837bcaa120a46a190dd421acb"
@@ -198265,12 +198273,13 @@ kind = "FUNCTION"
 size = 28
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:14+00:00"
-file = "src/Develop/DieGildeAddOn/game/ch_HideAttachedCharacter.c"
+updated_at = "2026-12-26T00:45:41+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "ch_HideAttachedCharacter"
 symbol = "_ch_HideAttachedCharacter"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ch_HideAttachedCharacter.c"
 
 ["GOLD.0x004d3ac0".verification]
 source_hash = "389d57b782e84c0520032c38b99eb4c4b3135965d5ea85cce5dad064fcf07286"
@@ -454815,13 +454824,14 @@ updated_by = "test"
 ["GOLDDE.0x004d27a0"]
 size = 1115
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_InitCombatActionWeights.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:44:30+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "cut_InitCombatActionWeights"
 kind = "FUNCTION"
 symbol = "_cut_InitCombatActionWeights"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_InitCombatActionWeights.c"
 
 ["GOLDDE.0x004d27a0".verification]
 source_hash = "ab9eb4d2365a25531a532d8c297d637001ae581d724ac7667e3f9dc2484ebd4b"
@@ -454881,13 +454891,14 @@ measured_at = "2026-12-24T22:16:24+00:00"
 ["GOLDDE.0x004d2e30"]
 size = 324
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_ScoreCombatUnitMode.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:44:36+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "cut_ScoreCombatUnitMode"
 kind = "FUNCTION"
 symbol = "_cut_ScoreCombatUnitMode"
 similarity = 87.804878
+moved_from = "src/Develop/DieGildeAddOn/game/cut_ScoreCombatUnitMode.c"
 
 ["GOLDDE.0x004d2e30".verification]
 source_hash = "85e58b9ee9ae35bf199a4b3457fd47edcf5fe7a1c00b9818b9e4c65eb404e8ba"
@@ -454914,13 +454925,14 @@ measured_at = "2026-12-24T22:16:24+00:00"
 ["GOLDDE.0x004d2f80"]
 size = 407
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_AssignCombatTeamOrders.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:44:42+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "cut_AssignCombatTeamOrders"
 kind = "FUNCTION"
 symbol = "_cut_AssignCombatTeamOrders"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_AssignCombatTeamOrders.c"
 
 ["GOLDDE.0x004d2f80".verification]
 source_hash = "b39bbf682b96c0f9830c12618b50188345a9cb2ba7f158311f92dddda4e50e34"
@@ -454947,13 +454959,14 @@ measured_at = "2026-12-24T22:16:24+00:00"
 ["GOLDDE.0x004d3120"]
 size = 480
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_AssignCombatUnitOrder.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:44:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "cut_AssignCombatUnitOrder"
 kind = "FUNCTION"
 symbol = "_cut_AssignCombatUnitOrder"
 similarity = 94.318181
+moved_from = "src/Develop/DieGildeAddOn/game/cut_AssignCombatUnitOrder.c"
 
 ["GOLDDE.0x004d3120".verification]
 source_hash = "51c560cd2be7c39eb7c6762239ac909d96f682139f40ebf13f6c8c789e7c063d"
@@ -454980,13 +454993,14 @@ measured_at = "2026-12-24T22:16:24+00:00"
 ["GOLDDE.0x004d3300"]
 size = 139
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T15:59:26+00:00"
-file = "src/Develop/DieGildeAddOn/game/ch_RunDeathFallAction.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:45:17+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "ch_RunDeathFallAction"
 kind = "FUNCTION"
 symbol = "_ch_RunDeathFallAction"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ch_RunDeathFallAction.c"
 
 ["GOLDDE.0x004d3300".verification]
 source_hash = "2bc81f58486bbdb71532937b0334f83044f2b7606d87dc058471aedd354ffb10"
@@ -455046,13 +455060,14 @@ measured_at = "2026-12-24T22:16:24+00:00"
 ["GOLDDE.0x004d3550"]
 size = 1070
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T15:59:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_ResolveDuelHit.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:45:23+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "gm_ResolveDuelHit"
 kind = "FUNCTION"
 symbol = "_gm_ResolveDuelHit"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_ResolveDuelHit.c"
 
 ["GOLDDE.0x004d3550".verification]
 source_hash = "734c478b51860053e9119643af7312b467ea4fe65371156180565bc75e329b4b"
@@ -455079,13 +455094,14 @@ measured_at = "2026-12-24T22:16:24+00:00"
 ["GOLDDE.0x004d3980"]
 size = 170
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T22:16:53+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_FinishBombThrow.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:45:29+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "cut_FinishBombThrow"
 kind = "FUNCTION"
 symbol = "_cut_FinishBombThrow"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_FinishBombThrow.c"
 
 ["GOLDDE.0x004d3980".verification]
 source_hash = "7e4e5da5ebdc13d1a0c39a8e38bf7c1355c6ec3cb3285199a769e58caddd2fc6"
@@ -455118,13 +455134,14 @@ updated_by = "test"
 ["GOLDDE.0x004d3a30"]
 size = 136
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_FinishPotThrow.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:45:35+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "cut_FinishPotThrow"
 kind = "FUNCTION"
 symbol = "_cut_FinishPotThrow"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_FinishPotThrow.c"
 
 ["GOLDDE.0x004d3a30".verification]
 source_hash = "c28b8c1c0c50e49afadebf09d2b8cbff6a34c9f837bcaa120a46a190dd421acb"
@@ -455151,13 +455168,14 @@ measured_at = "2026-12-24T22:16:24+00:00"
 ["GOLDDE.0x004d3ac0"]
 size = 28
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/ch_HideAttachedCharacter.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:45:41+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "ch_HideAttachedCharacter"
 kind = "FUNCTION"
 symbol = "_ch_HideAttachedCharacter"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ch_HideAttachedCharacter.c"
 
 ["GOLDDE.0x004d3ac0".verification]
 source_hash = "389d57b782e84c0520032c38b99eb4c4b3135965d5ea85cce5dad064fcf07286"
@@ -619514,13 +619532,14 @@ updated_by = "test"
 ["GOLDDETL.0x004c0af0"]
 size = 1115
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_InitCombatActionWeights.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:44:30+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "cut_InitCombatActionWeights"
 kind = "FUNCTION"
 symbol = "_cut_InitCombatActionWeights"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_InitCombatActionWeights.c"
 
 ["GOLDDETL.0x004c0af0".verification]
 source_hash = "ab9eb4d2365a25531a532d8c297d637001ae581d724ac7667e3f9dc2484ebd4b"
@@ -619598,13 +619617,14 @@ updated_by = "test"
 ["GOLDDETL.0x004c1180"]
 size = 324
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T22:25:25+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_ScoreCombatUnitMode.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:44:36+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "cut_ScoreCombatUnitMode"
 kind = "FUNCTION"
 symbol = "_cut_ScoreCombatUnitMode"
 similarity = 90.90909
+moved_from = "src/Develop/DieGildeAddOn/game/cut_ScoreCombatUnitMode.c"
 
 ["GOLDDETL.0x004c1180".verification]
 source_hash = "85e58b9ee9ae35bf199a4b3457fd47edcf5fe7a1c00b9818b9e4c65eb404e8ba"
@@ -619637,13 +619657,14 @@ updated_by = "test"
 ["GOLDDETL.0x004c12d0"]
 size = 407
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_AssignCombatTeamOrders.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:44:42+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "cut_AssignCombatTeamOrders"
 kind = "FUNCTION"
 symbol = "_cut_AssignCombatTeamOrders"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_AssignCombatTeamOrders.c"
 
 ["GOLDDETL.0x004c12d0".verification]
 source_hash = "b39bbf682b96c0f9830c12618b50188345a9cb2ba7f158311f92dddda4e50e34"
@@ -619670,13 +619691,14 @@ measured_at = "2026-12-24T22:16:41+00:00"
 ["GOLDDETL.0x004c1470"]
 size = 480
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_AssignCombatUnitOrder.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:44:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "cut_AssignCombatUnitOrder"
 kind = "FUNCTION"
 symbol = "_cut_AssignCombatUnitOrder"
 similarity = 94.586894
+moved_from = "src/Develop/DieGildeAddOn/game/cut_AssignCombatUnitOrder.c"
 
 ["GOLDDETL.0x004c1470".verification]
 source_hash = "51c560cd2be7c39eb7c6762239ac909d96f682139f40ebf13f6c8c789e7c063d"
@@ -619704,12 +619726,13 @@ measured_at = "2026-12-24T22:16:41+00:00"
 size = 139
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:44:41+00:00"
-file = "src/Develop/DieGildeAddOn/game/ch_RunDeathFallAction.c"
+updated_at = "2026-12-26T00:45:17+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "ch_RunDeathFallAction"
 kind = "FUNCTION"
 symbol = "_ch_RunDeathFallAction"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ch_RunDeathFallAction.c"
 
 ["GOLDDETL.0x004c1650".verification]
 source_hash = "2bc81f58486bbdb71532937b0334f83044f2b7606d87dc058471aedd354ffb10"
@@ -619769,13 +619792,14 @@ measured_at = "2026-12-24T22:16:41+00:00"
 ["GOLDDETL.0x004c18a0"]
 size = 1070
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-16T11:51:25+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_ResolveDuelHit.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:45:23+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "gm_ResolveDuelHit"
 kind = "FUNCTION"
 symbol = "_gm_ResolveDuelHit"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_ResolveDuelHit.c"
 
 ["GOLDDETL.0x004c18a0".verification]
 source_hash = "734c478b51860053e9119643af7312b467ea4fe65371156180565bc75e329b4b"
@@ -619808,13 +619832,14 @@ updated_by = "test"
 ["GOLDDETL.0x004c1cd0"]
 size = 170
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-01T10:01:35+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_FinishBombThrow.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:45:29+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 symbol = "_cut_FinishBombThrow"
 name = "cut_FinishBombThrow"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_FinishBombThrow.c"
 
 ["GOLDDETL.0x004c1cd0".verification]
 source_hash = "7e4e5da5ebdc13d1a0c39a8e38bf7c1355c6ec3cb3285199a769e58caddd2fc6"
@@ -619841,13 +619866,14 @@ measured_at = "2026-12-24T22:16:41+00:00"
 ["GOLDDETL.0x004c1d80"]
 size = 136
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_FinishPotThrow.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:45:35+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "cut_FinishPotThrow"
 kind = "FUNCTION"
 symbol = "_cut_FinishPotThrow"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_FinishPotThrow.c"
 
 ["GOLDDETL.0x004c1d80".verification]
 source_hash = "c28b8c1c0c50e49afadebf09d2b8cbff6a34c9f837bcaa120a46a190dd421acb"
@@ -619874,13 +619900,14 @@ measured_at = "2026-12-24T22:16:41+00:00"
 ["GOLDDETL.0x004c1e10"]
 size = 28
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/ch_HideAttachedCharacter.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:45:41+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "ch_HideAttachedCharacter"
 kind = "FUNCTION"
 symbol = "_ch_HideAttachedCharacter"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ch_HideAttachedCharacter.c"
 
 ["GOLDDETL.0x004c1e10".verification]
 source_hash = "389d57b782e84c0520032c38b99eb4c4b3135965d5ea85cce5dad064fcf07286"
@@ -859025,12 +859052,13 @@ updated_by = "test"
 size = 1115
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_InitCombatActionWeights.c"
+updated_at = "2026-12-26T00:44:30+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 symbol = "_cut_InitCombatActionWeights"
 name = "cut_InitCombatActionWeights"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_InitCombatActionWeights.c"
 
 ["GOLDTL.0x004d3800".verification]
 source_hash = "ab9eb4d2365a25531a532d8c297d637001ae581d724ac7667e3f9dc2484ebd4b"
@@ -859150,13 +859178,14 @@ updated_by = "test"
 ["GOLDTL.0x004d3e90"]
 size = 324
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T22:25:17+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_ScoreCombatUnitMode.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:44:36+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 symbol = "_cut_ScoreCombatUnitMode"
 name = "cut_ScoreCombatUnitMode"
 kind = "FUNCTION"
 similarity = 89.10891
+moved_from = "src/Develop/DieGildeAddOn/game/cut_ScoreCombatUnitMode.c"
 
 ["GOLDTL.0x004d3e90".verification]
 source_hash = "85e58b9ee9ae35bf199a4b3457fd47edcf5fe7a1c00b9818b9e4c65eb404e8ba"
@@ -859202,12 +859231,13 @@ updated_by = "test"
 size = 407
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_AssignCombatTeamOrders.c"
+updated_at = "2026-12-26T00:44:42+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 symbol = "_cut_AssignCombatTeamOrders"
 name = "cut_AssignCombatTeamOrders"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_AssignCombatTeamOrders.c"
 
 ["GOLDTL.0x004d3fe0".verification]
 source_hash = "b39bbf682b96c0f9830c12618b50188345a9cb2ba7f158311f92dddda4e50e34"
@@ -859247,12 +859277,13 @@ updated_by = "test"
 size = 206
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_AssignIdleCombatOrders.c"
+updated_at = "2026-12-26T00:44:48+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 symbol = "_cut_AssignIdleCombatOrders"
 kind = "FUNCTION"
 name = "cut_AssignIdleCombatOrders"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_AssignIdleCombatOrders.c"
 
 ["GOLDTL.0x004d4180".verification]
 source_hash = "57d8004fae1a81ee0dcaf1087d221c2b3b70e19735ffa85a89a1db6bdd74c639"
@@ -859280,12 +859311,13 @@ measured_at = "2026-12-24T22:15:08+00:00"
 size = 480
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_AssignCombatUnitOrder.c"
+updated_at = "2026-12-26T00:44:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 symbol = "_cut_AssignCombatUnitOrder"
 name = "cut_AssignCombatUnitOrder"
 kind = "FUNCTION"
 similarity = 93.78531
+moved_from = "src/Develop/DieGildeAddOn/game/cut_AssignCombatUnitOrder.c"
 
 ["GOLDTL.0x004d4250".verification]
 source_hash = "51c560cd2be7c39eb7c6762239ac909d96f682139f40ebf13f6c8c789e7c063d"
@@ -859330,13 +859362,14 @@ updated_by = "test"
 ["GOLDTL.0x004d4430"]
 size = 391
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T16:50:24+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_UpdateCombatTeamOrders.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:45:00+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "cut_UpdateCombatTeamOrders"
 kind = "FUNCTION"
 symbol = "_cut_UpdateCombatTeamOrders"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_UpdateCombatTeamOrders.c"
 
 ["GOLDTL.0x004d4430".verification]
 source_hash = "fc3f70b6b9b9c98bffb5e2516e4c5d6f37df1d0e633639f964eb21644903963e"
@@ -859369,12 +859402,13 @@ updated_by = "test"
 size = 116
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:45:17+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_RunCombatTickLoop.c"
+updated_at = "2026-12-26T00:45:05+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 symbol = "_cut_RunCombatTickLoop"
 kind = "FUNCTION"
 name = "cut_RunCombatTickLoop"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_RunCombatTickLoop.c"
 
 ["GOLDTL.0x004d45c0".verification]
 source_hash = "1ee5d62b6dce9acc6d77d7c1ce7c888a701ff8c76cf8ae0f805d927e84451676"
@@ -859402,12 +859436,13 @@ measured_at = "2026-12-24T22:15:08+00:00"
 size = 190
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_RunBattleFrameLoop.c"
+updated_at = "2026-12-26T00:45:11+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 symbol = "_cut_RunBattleFrameLoop"
 kind = "FUNCTION"
 name = "cut_RunBattleFrameLoop"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_RunBattleFrameLoop.c"
 
 ["GOLDTL.0x004d4640".verification]
 source_hash = "4ef1b4b5b07557519c285048a518b7ba9460e386913553446178fec9fe7aa821"
@@ -859435,12 +859470,13 @@ measured_at = "2026-12-24T22:15:08+00:00"
 size = 139
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:44:41+00:00"
-file = "src/Develop/DieGildeAddOn/game/ch_RunDeathFallAction.c"
+updated_at = "2026-12-26T00:45:17+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "ch_RunDeathFallAction"
 symbol = "_ch_RunDeathFallAction"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ch_RunDeathFallAction.c"
 
 ["GOLDTL.0x004d4700".verification]
 source_hash = "2bc81f58486bbdb71532937b0334f83044f2b7606d87dc058471aedd354ffb10"
@@ -859512,13 +859548,14 @@ measured_at = "2026-12-24T22:15:08+00:00"
 ["GOLDTL.0x004d4950"]
 size = 1070
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-16T11:50:59+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_ResolveDuelHit.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:45:23+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "gm_ResolveDuelHit"
 symbol = "_gm_ResolveDuelHit"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_ResolveDuelHit.c"
 
 ["GOLDTL.0x004d4950".verification]
 source_hash = "734c478b51860053e9119643af7312b467ea4fe65371156180565bc75e329b4b"
@@ -859563,13 +859600,14 @@ updated_by = "test"
 ["GOLDTL.0x004d4d80"]
 size = 170
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-29T14:36:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_FinishBombThrow.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:45:29+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "cut_FinishBombThrow"
 kind = "FUNCTION"
 symbol = "_cut_FinishBombThrow"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_FinishBombThrow.c"
 
 ["GOLDTL.0x004d4d80".verification]
 source_hash = "7e4e5da5ebdc13d1a0c39a8e38bf7c1355c6ec3cb3285199a769e58caddd2fc6"
@@ -859615,12 +859653,13 @@ updated_by = "test"
 size = 136
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_FinishPotThrow.c"
+updated_at = "2026-12-26T00:45:35+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 symbol = "_cut_FinishPotThrow"
 kind = "FUNCTION"
 name = "cut_FinishPotThrow"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_FinishPotThrow.c"
 
 ["GOLDTL.0x004d4e30".verification]
 source_hash = "c28b8c1c0c50e49afadebf09d2b8cbff6a34c9f837bcaa120a46a190dd421acb"
@@ -859648,12 +859687,13 @@ measured_at = "2026-12-24T22:15:08+00:00"
 size = 28
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/ch_HideAttachedCharacter.c"
+updated_at = "2026-12-26T00:45:41+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 symbol = "_ch_HideAttachedCharacter"
 kind = "FUNCTION"
 name = "ch_HideAttachedCharacter"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ch_HideAttachedCharacter.c"
 
 ["GOLDTL.0x004d4ec0".verification]
 source_hash = "389d57b782e84c0520032c38b99eb4c4b3135965d5ea85cce5dad064fcf07286"
