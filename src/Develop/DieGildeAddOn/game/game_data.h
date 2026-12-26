@@ -1285,7 +1285,6 @@ extern float flt_0_2;
 extern float flt_0_33;
 extern float flt_30_0;
 extern float flt_4_0;
-extern float flt_neg_1_0;
 extern float g_alchemy_half;
 extern float g_alchemy_one;
 extern int gm_PowerOfTwoMasks[];
