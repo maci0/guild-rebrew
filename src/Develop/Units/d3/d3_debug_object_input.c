@@ -1,25 +1,28 @@
-/* clang-format off */
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/Units/d3/d3_d3d_device.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/d3/d3_object_view_tl.h"
-#include "Develop/DieGildeAddOn/game/game_data.h"
-/* clang-format on */
+#include "Develop/Units/vfs/vfs.h"
 
 #include <math.h>
 
+typedef struct {
+	char pad_000[0x1fc];
+	void* kinder;
+} ITEM_448a00;
 typedef unsigned char u8;
-
-#define FreeCamScaleStep 30.0f
-#define FreeCamScaleMax 3.0f
-#define DebugScaleBias 1.0f
-#define DebugScaleMax 3.0f
-#define DebugScaleStep 30.0f
+typedef struct STEP_VEC4 {
+	float x;
+	float y;
+	float z;
+	float w;
+} STEP_VEC4;
 
 extern unsigned char d3_NoTextures;
 extern char d3_DebugHotkeyLastScancode;
-extern unsigned char io_KeyDownTable[256]; /* key-down table, indexed by DirectInput scan code */
+extern unsigned char io_KeyDownTable[256];
 extern char io_ShiftKeyDown;
 extern char io_LeftControlKeyDown;
 extern char io_TabKeyDown;
@@ -27,6 +30,20 @@ extern int d3_TopViewCamera;
 extern int d3_FrontViewCamera;
 extern int d3_SideViewCamera;
 extern int d3_MegaCamera;
+extern const float d3_UnitAxisVectors[3];
+
+struct VFS_DIR;
+
+void vfs_WriteInt(int, int);
+void ReportMessage(const char*);
+void d3_AttachSceneNode(ITEM_448a00*, ITEM_448a00*);
+void d3_UnlinkObject(ITEM_448a00*);
+
+#define FreeCamScaleStep 30.0f
+#define FreeCamScaleMax 3.0f
+#define DebugScaleBias 1.0f
+#define DebugScaleMax 3.0f
+#define DebugScaleStep 30.0f
 
 void d3_SetZEnableMode(char on);
 void d3_TraverseSceneObjects(int list, char* p, int mask, void (*fn)(char*));
@@ -38,6 +55,60 @@ void d3_SetObjectRotation(int h, void* p);
 void UpdateSceneLighting(int a);
 int d3_SelectDebugLightAxis(int a);
 char d3_HandleDebugCameraHotkeys(void);
+
+int CompareVector3WithinTolerance(float*, float*, float);
+void d3_ComposeObserverMatrix(void*, void*, int, float*);
+float* __stdcall D3DXMatrixTranspose(float*, const float*);
+void d3_BuildEulerRotationMatrix(float*, float*);
+float* __stdcall D3DXMatrixMultiply(float*, const float*, const float*);
+void d3_MatrixToEulerAngles(float*, float*);
+
+/* ADDRESS: GOLDTL 0x00448a00 */
+void SaveGroup(void* name, int count, ITEM_448a00** list)
+{
+	void* cont;
+	ITEM_448a00* p;
+	int i;
+	char found;
+	void* kinder;
+
+	if (count <= 0) {
+		return;
+	}
+	found = 0;
+	for (i = 0; i < count; i++) {
+		p = list[i];
+		if (found != 0) {
+			if (kinder != p->kinder) {
+				ReportMessage("SaveGroup is not possible, because root-objects have different parents!");
+				return;
+			}
+		}
+		else {
+			kinder = p->kinder;
+			found = 1;
+		}
+	}
+	if (kinder == 0) {
+		cont = vfs_Tfopen(name, "wb", vfs_RootDir);
+		vfs_WriteInt((int) cont, 0x3a6c00bb);
+		vfs_WriteInt((int) cont, count);
+		for (i = 0; i < count; i++) {
+			d3_WriteSceneNodeTree((int) cont, (struct Node*) list[i]);
+		}
+		CloseVfsStream(cont);
+		return;
+	}
+	for (i = 0; i < count; i++) {
+		d3_UnlinkObject(list[i]);
+		d3_AttachSceneNode(kinder, list[i]);
+	}
+	cont = vfs_Tfopen(name, "wb", vfs_RootDir);
+	vfs_WriteInt((int) cont, 0x3a6c00bb);
+	vfs_WriteInt((int) cont, 1);
+	d3_WriteSceneNodeTree((int) cont, (struct Node*) list[0]);
+	CloseVfsStream(cont);
+}
 
 /* --- d3_HandleDebugCameraHotkeys.c --- */
 /* ADDRESS: GOLDTL 0x00448b10 */
@@ -141,22 +212,6 @@ char d3_HandleDebugCameraHotkeys(void)
 	}
 	return 0;
 }
-
-/* --- d3_StepObjectBasisTransform.c --- */
-int CompareVector3WithinTolerance(float*, float*, float);
-void d3_ComposeObserverMatrix(void*, void*, int, float*);
-float* __stdcall D3DXMatrixTranspose(float*, const float*);
-void d3_BuildEulerRotationMatrix(float*, float*);
-float* __stdcall D3DXMatrixMultiply(float*, const float*, const float*);
-void d3_MatrixToEulerAngles(float*, float*);
-extern const float d3_UnitAxisVectors[3];
-
-typedef struct STEP_VEC4 {
-	float x;
-	float y;
-	float z;
-	float w;
-} STEP_VEC4;
 
 /* Project one entity point through the active camera basis. The view matrix is built from the
  * entity's own view object (or the pass-through view when it has none), the direction vector is

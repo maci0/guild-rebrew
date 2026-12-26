@@ -3,6 +3,7 @@
 #include "Develop/DieGildeAddOn/game/client_actions.h"
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_law.h"
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
@@ -10,49 +11,32 @@
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/season_slots.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/weapon_spec.h"
+#include "Develop/Units/vfs/txt_text_entries.h"
+#include "Develop/Units/vfs/vfs.h"
 #include "Develop/client_types.h"
+#include "client_table_names.h"
 
+#include <ctype.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
-struct HST_LAW_BOUNDS {
-	char kind;
-	char strict;
-	short pad2;
-	int lo;
-	int hi;
-};
-/* SIZE 0xc */
-
-struct HST_LAW_RANGE {
-	char kind;
-	char strict;
-	short pad2;
-	int lo;
-	int hi;
-	int pad0c[3];
-	int cur;
-};
-/* SIZE 0x1c */
-
-/* HE_MESSAGE_HEADER (0x58) plus the church-debug tail written below. */
-#pragma pack(push, 1)
+typedef struct {
+	int entity_id;
+	int context_index;
+} HST_GROUP_SLOT_PAIR;
+typedef struct {
+	int enabled;
+	HST_GROUP_SLOT_PAIR e[8];
+} HST_GROUP_SLOT_DESC;
 typedef struct {
 	HE_MESSAGE_HEADER header;
 	int count;
 	int batch;
 	int faith;
 } CHURCH_DEBUG_MSG;
-#pragma pack(pop)
-
-struct slot_4b11a0 {
-	int kind;
-	int id;
-	int pad[4];
-};
-/* SIZE 0x18 */
-
 typedef struct {
 	unsigned short id;
 	char pad2[2];
@@ -64,20 +48,98 @@ typedef struct {
 	float value;
 	char pad3c[0x80 - 0x3c];
 } Ent80;
-
 typedef struct Val {
 	int x0;
 	int x4;
 	int x8;
 	int xc;
 } Val;
-/* SIZE 0x10 */
+typedef struct Pair {
+	int entity_id;
+	int context_index;
+} Pair;
+typedef struct Slot {
+	int enabled;
+	Pair p[4];
+	char pad24[0x20];
+} Slot;
+typedef struct Text {
+	char name[0x60];
+	int x60;
+	int x64;
+	int x68;
+	char pad6c[8];
+} Text;
+typedef struct {
+	int entity_id;
+	int context_index;
+} pair8;
+typedef struct {
+	int enabled;
+	pair8 slot[8];
+} rec44;
+typedef struct {
+	int entity_id;
+	int context_index;
+} HST_GROUP_PAIR;
+typedef struct {
+	int enabled;
+	HST_GROUP_PAIR e[8];
+} HST_GROUP_SLOT;
+typedef struct {
+	int entity_id;
+	int context_index;
+} HISTORY_BANK_ENTRY;
+typedef struct {
+	int enabled;
+	HISTORY_BANK_ENTRY e[8];
+} HISTORY_BANK_SLOT;
+typedef struct {
+	char name[0x74];
+} TXT_BANK_HEADER;
+typedef int (*HST_HANDLER)();
 
+extern char g_7f4e09[];
 extern char hst_EventHistoryFlags[16];
+extern unsigned char g_entity_base[];
+extern char hst_HistoryTextActive;
+extern char hst_HistoryGroups[272];
+extern char* txt_TextEntries[];
+extern void* hst_CommandCallbacks[27];
+extern char hst_ContextSelectors[3][5];
+extern char hst_ContextModeSelectors[3][5];
+extern HST_HANDLER hst_ContextHandlers[15];
+extern int hst_HistoryTextBase;
+
+int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
+
+struct HST_LAW_BOUNDS {
+	char kind;
+	char strict;
+	short pad2;
+	int lo;
+	int hi;
+};
+
+struct HST_LAW_RANGE {
+	char kind;
+	char strict;
+	short pad2;
+	int lo;
+	int hi;
+	int pad0c[3];
+	int cur;
+};
+
+struct slot_4b11a0 {
+	int kind;
+	int id;
+	int pad[4];
+};
+
 #if defined(REBREW_GOLD)
 extern char* lpObjektePROT;
 #endif
-extern unsigned char g_entity_base[];
 
 int amt_FindOfficeSlotByType(int, void*);
 void cm_SendCopyEntityData(void*);
@@ -89,9 +151,70 @@ int hst_ParseDate(int key, int flags, int* out, char* text);
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
+int sprintf(char* buf, const char* fmt, ...);
+
+Slot* hst_ParseCommandline_1st_Pass(int id);
+int hst_ParseContext(char* label, char* out, Slot* slot);
+
+/* ADDRESS: GOLDTL 0x004ae0f0 */
+/* ADDRESS: GOLDDETL 0x0049c410 */
+/* ADDRESS: GOLDDE 0x004adfb0 */
+/* ADDRESS: GOLD 0x004adfb0 */
+int hst_IsCandidateUnlisted(int id)
+{
+	int j;
+	int i;
+
+	for (j = 0; j < 4; j++) {
+		for (i = 0; i < 8; i++) {
+			if (((HST_GROUP_SLOT_DESC*) hst_HistoryGroups)[j].e[i].entity_id == id) {
+				return 0;
+			}
+		}
+	}
+	return 1;
+}
+
+/* ADDRESS: GOLDTL 0x004b0a90 */
+/* ADDRESS: GOLDDETL 0x0049edb0 */
+/* ADDRESS: GOLDDE 0x004b0950 */
+/* ADDRESS: GOLD 0x004b0950 */
+int hst_CmdAmtstraegerInventarPlus(int unused0, int unused1, char* arg)
+{
+	char* s;
+	int objId;
+	int i;
+	char* slot;
+
+	if (*arg != '-') {
+		return 0;
+	}
+	s = arg + 1;
+	if (strlen(s) < 4) {
+		return 0;
+	}
+	s += 3;
+	tolower(s + 1);
+	objId = gm_FindObjektPrototypeByName(s);
+	if (objId == 0) {
+		return 0;
+	}
+	for (i = 0, slot = (char*) &g_7f4e09; (int) slot < ((int) &g_7f4e09 + 0x65400); slot += 0x21c, i++) {
+		if (gm_IsSlotActivePerson(i) != 0) {
+			if (*(slot - 3) != 0 || *slot != 0) {
+				cm_SendSellObjekt(*(int*) (slot - 0x165), -1, objId, 1, gm_ActiveTownIndex, 0);
+			}
+		}
+	}
+	return 1;
+}
+
 /* ADDRESS: GOLDTL 0x004b0b30 */
 /* ADDRESS: GOLDDETL 0x0049ee50 */
 /* ADDRESS: GOLDDE 0x004b09f0 */
+/* ADDRESS: GOLD 0x004b09f0 */
 int hst_HandleGesetz(int unused1, int unused2, char* arg)
 {
 	int ids[2];
@@ -143,6 +266,7 @@ int hst_HandleGesetz(int unused1, int unused2, char* arg)
 /* ADDRESS: GOLDTL 0x004b0c90 */
 /* ADDRESS: GOLDDETL 0x0049efb0 */
 /* ADDRESS: GOLDDE 0x004b0b50 */
+/* ADDRESS: GOLD 0x004b0b50 */
 int hst_HandleGesetzRel(int unused1, int unused2, char* text)
 {
 	int ids[2];
@@ -306,6 +430,8 @@ int hst_HandleFaithChange(int unused_arg1, int unused_arg2, char* argumentText)
 
 /* ADDRESS: GOLDDETL 0x0049f430 */
 /* ADDRESS: GOLDDE 0x004b0fd0 */
+/* ADDRESS: GOLD 0x004b0fd0 */
+/* ADDRESS: GOLDTL 0x004b1110 */
 int hst_HandleAufruhr(void)
 {
 	char msg[0xf8];
@@ -528,6 +654,8 @@ int hst_HandleMercenaryPlunder(void)
 
 /* ADDRESS: GOLDDETL 0x0049fb40 */
 /* ADDRESS: GOLDDE 0x004b16e0 */
+/* ADDRESS: GOLD 0x004b16e0 */
+/* ADDRESS: GOLDTL 0x004b1820 */
 int hst_CmdSoeldnerMarodieren(void)
 {
 	GAME_TIMESTAMP st;
@@ -868,4 +996,1049 @@ int gm_ParsePlagueCommand(int unused1, int unused2, char* s)
 	((HE_MESSAGE_HEADER*) buf)->game_time_hour.s16 = 0xb;
 	cm_SendCopyEntityData(buf);
 	return 1;
+}
+
+/* ADDRESS: GOLDDETL 0x004a00f0 */
+/* ADDRESS: GOLDDE 0x004b1c90 */
+/* ADDRESS: GOLD 0x004b1c90 */
+/* ADDRESS: GOLDTL 0x004b1dd0 */
+int hst_CmdInventarPlus(char* tbl, int idx, char* arg)
+{
+	ENTITY_SLOT* e;
+	char* s;
+	int r;
+
+	e = gm_LookupEntityRecordById(*(int*) (tbl + idx * 8 + 4));
+	if (e != 0 && gm_IsSlotActivePerson(e->entity_index.u16) != 0 && *arg == '-') {
+		s = arg + 1;
+		if (strlen(s) >= 4) {
+			s += 3;
+			tolower((int) (s + 1));
+			r = gm_FindObjektPrototypeByName(s);
+			if (r != 0) {
+				cm_SendSellObjekt(e->entity_id.s32, -1, r, 1, gm_ActiveTownIndex, 0);
+				return 1;
+			}
+		}
+	}
+	return 0;
+}
+
+/* ADDRESS: GOLD 0x004b1d20 */
+/* ADDRESS: GOLDTL 0x004b1e60 */
+/* ADDRESS: GOLDDETL 0x004a0180 */
+/* ADDRESS: GOLDDE 0x004b1d20 */
+void hst_LoadHistoryText(void)
+{
+	char buf[0x40];
+	int n;
+	int i;
+	int j;
+
+	for (i = 0; i < 4; i++) {
+		((Slot*) hst_HistoryGroups)[i].enabled = 0;
+		for (j = 0; j < 4; j++) {
+			((Slot*) hst_HistoryGroups)[i].p[j].entity_id = -1;
+			((Slot*) hst_HistoryGroups)[i].p[j].context_index = 0xffff;
+		}
+	}
+	hst_HistoryTextBase = -1;
+	hst_HistoryTextSize = -1;
+	sprintf(buf, "historie\\text_H_%s", ((char (*)[0x2f4]) gm_TownTable)[gm_ActiveTownIndex]);
+	if (((Text*) txt_TextBanks)[txt_FindTextBank(buf)].x68 == 0 && txt_ReloadTextFile(buf) == 0) {
+		hst_HistoryTextActive = 0;
+		return;
+	}
+	i = txt_FindTextBank(buf);
+	n = 0x10;
+	hst_HistoryTextBase = ((Text*) txt_TextBanks)[i].x60;
+	hst_HistoryTextSize = ((Text*) txt_TextBanks)[i].x64;
+	hst_HistoryTextCursor = ((Text*) txt_TextBanks)[i].x60;
+	/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
+#ifdef NOASM
+	{
+		char* fill_dst_ = (char*) (&hst_EventHistoryFlags);
+		int fill_len_ = (int) (n);
+
+		while (fill_len_-- > 0) {
+			*fill_dst_++ = 0;
+		}
+	}
+#else
+	/* Block fill: sets the ebx bytes at edi to zero (value variant: to the low byte of eax),
+	 * bytewise up to a 4-byte boundary, then dwords, then the tail. Clobbers eax, ebx, ecx and edi;
+	 * the compiler saves the ebx and edi it sees used. Asm because the original likely used an
+	 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+	 * (docs/handwritten-asm.md). */
+	/* clang-format off */
+	__asm {
+		mov edi, offset hst_EventHistoryFlags ; edi = destination
+		mov ebx, n                            ; ebx = byte count
+		xor eax, eax                          ; fill value 0
+		lea ecx, [edi+edi*2]                  ; ecx = 3 * destination
+		and ecx, 3                            ; low 2 bits: bytes up to the next 4-byte boundary
+		sub ebx, ecx                          ; bytes left after the head
+		jle short L1                          ; too short for the aligned path: do it all bytewise
+		rep stosb                             ; fill one byte at a time
+		mov ecx, ebx                          ; ecx = bytes after the head
+		and ebx, 3                            ; ebx = tail bytes
+		shr ecx, 2                            ; ecx = whole dwords
+		rep stosd                             ; fill four bytes at a time
+	L1:
+		add ecx, ebx                          ; ecx = remaining bytes
+		rep stosb                             ; fill one byte at a time
+	}
+	/* clang-format on */
+#endif
+	hst_DueEventStartOffset = -1;
+	hst_DueEventEndOffset = -1;
+}
+
+/* ADDRESS: GOLDDETL 0x004a02a0 */
+/* ADDRESS: GOLDDE 0x004b1e40 */
+/* ADDRESS: GOLD 0x004b1e40 */
+/* ADDRESS: GOLDTL 0x004b1f80 */
+void hst_ResetHistoryState(void)
+{
+	char buf[0x40];
+	int i;
+	int j;
+
+	for (i = 0; i < 4; i++) {
+		((rec44*) hst_HistoryGroups)[i].enabled = 1;
+		for (j = 0; j < 4; j++) {
+			((rec44*) hst_HistoryGroups)[i].slot[j].entity_id = -1;
+			((rec44*) hst_HistoryGroups)[i].slot[j].context_index = 0xffff;
+		}
+	}
+	sprintf(buf, "historie\\text_H_%s", gm_TownTable + gm_ActiveTownIndex * 0x2f4);
+	txt_ReleaseTextBank((int) buf);
+	hst_HistoryTextBase = -1;
+	hst_HistoryTextSize = -1;
+	hst_HistoryTextCursor = -1;
+	hst_DueEventStartOffset = -1;
+	hst_DueEventEndOffset = -1;
+	hst_DueEventReadOffset = -1;
+}
+
+/* ADDRESS: GOLDTL 0x004b2020 */
+/* ADDRESS: GOLDDETL 0x004a0340 */
+/* ADDRESS: GOLDDE 0x004b1ee0 */
+/* ADDRESS: GOLD 0x004b1ee0 */
+int hst_ResetHistoryGroup(unsigned short g)
+{
+	int i;
+
+	if (g >= 4) {
+		return 0;
+	}
+	((HST_GROUP_SLOT*) hst_HistoryGroups)[g].enabled = 1;
+	for (i = 0; i < 4; i++) {
+		((HST_GROUP_SLOT*) hst_HistoryGroups)[g].e[i].entity_id = -1;
+		((HST_GROUP_SLOT*) hst_HistoryGroups)[g].e[i].context_index = 0xffff;
+	}
+	return 1;
+}
+
+/* ADDRESS: GOLDTL 0x004b2070 */
+/* ADDRESS: GOLDDETL 0x004a0390 */
+/* ADDRESS: GOLDDE 0x004b1f30 */
+/* ADDRESS: GOLD 0x004b1f30 */
+void txt_ResetHistoryTextBanks(void)
+{
+	int j;
+	int i;
+
+	for (j = 0; j < 4; j++) {
+		((HISTORY_BANK_SLOT*) hst_HistoryGroups)[j].enabled = 1;
+		for (i = 0; i < 4; i++) {
+			((HISTORY_BANK_SLOT*) hst_HistoryGroups)[j].e[i].entity_id = -1;
+			((HISTORY_BANK_SLOT*) hst_HistoryGroups)[j].e[i].context_index = 0xffff;
+		}
+	}
+	for (i = 0; i < 128; i++) {
+		if (strnicmp(((TXT_BANK_HEADER*) txt_TextBanks)[i].name, "historie\\", 9) == 0) {
+			txt_ReleaseTextBank((int) &((TXT_BANK_HEADER*) txt_TextBanks)[i]);
+		}
+	}
+}
+
+/* ADDRESS: GOLDTL 0x004b20d0 */
+/* ADDRESS: GOLDDETL 0x004a03f0 */
+/* ADDRESS: GOLD 0x004b1f90 */
+/* ADDRESS: GOLDDE 0x004b1f90 */
+void hst_SetHistoryScrollModeFlag(unsigned char v)
+{
+	*(unsigned char*) &hst_HistoryTextActive = v;
+}
+
+/* ADDRESS: GOLD 0x004b1fa0 */
+/* ADDRESS: GOLDTL 0x004b20e0 */
+/* ADDRESS: GOLDDETL 0x004a0400 */
+/* ADDRESS: GOLDDE 0x004b1fa0 */
+int hst_ParseText_Fake_1st_Pass(char* out, int id)
+{
+	char buf[0x17d0];
+	char msg[0x100];
+	char* open;
+	char* hash;
+	char* p;
+	int fill_len;
+	void* fill_dst;
+
+	open = 0;
+	hash = 0;
+	if (hst_CommandlineErrorFlag == 0) {
+		return 0;
+	}
+	fill_len = sizeof(buf);
+	fill_dst = buf;
+#ifdef NOASM
+	{
+		char* fill_dst_ = (char*) (fill_dst);
+		int fill_len_ = (int) (fill_len);
+
+		while (fill_len_-- > 0) {
+			*fill_dst_++ = 0;
+		}
+	}
+#else
+	/* Block fill: sets the ebx bytes at edi to zero (value variant: to the low byte of eax),
+	 * bytewise up to a 4-byte boundary, then dwords, then the tail. Clobbers eax, ebx, ecx and edi;
+	 * the compiler saves the ebx and edi it sees used. Asm because the original likely used an
+	 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+	 * (docs/handwritten-asm.md). */
+	/* clang-format off */
+	__asm {
+		mov edi, fill_dst        ; edi = destination
+		mov ebx, fill_len        ; ebx = byte count
+		xor eax, eax             ; fill value 0
+		lea ecx, [edi+edi*2]     ; ecx = 3 * destination
+		and ecx, 3               ; low 2 bits: bytes up to the next 4-byte boundary
+		sub ebx, ecx             ; bytes left after the head
+		jle short text_fill_done ; too short for the aligned path: do it all bytewise
+		rep stosb                ; fill one byte at a time
+		mov ecx, ebx             ; ecx = bytes after the head
+		and ebx, 3               ; ebx = tail bytes
+		shr ecx, 2               ; ecx = whole dwords
+		rep stosd                ; fill four bytes at a time
+	text_fill_done:
+		add ecx, ebx             ; ecx = remaining bytes
+		rep stosb                ; fill one byte at a time
+	}
+	/* clang-format on */
+#endif
+	if (id < 0x4800) {
+		p = txt_TextEntries[id];
+		if (p == 0) {
+			return 0;
+		}
+		if (strlen(p) > 0x17c0) {
+			sprintf(msg, "hst_ParseText_Fake_1st_Pass() failed: Label %i is too long", id);
+			return 0;
+		}
+		strncpy(buf, p, 0x17c0);
+	}
+	else {
+		strcpy(buf, (char*) id);
+	}
+	p = buf;
+	while (*p != 0) {
+		if (*p == '[') {
+			if (open != 0) {
+				sprintf(
+					msg,
+					"hst_ParseText_Fake_1st_Pass() failed: Syntax Error in Label %i",
+					id - hst_HistoryTextBase
+				);
+				return 0;
+			}
+			open = p;
+			p++;
+		}
+		else if (*p == '#') {
+			if (open == 0 || hash != 0) {
+				sprintf(
+					msg,
+					"hst_ParseText_Fake_1st_Pass() failed: Syntax Error in Label %i",
+					id - hst_HistoryTextBase
+				);
+				return 0;
+			}
+			hash = p;
+			p++;
+		}
+		else if (*p == ']') {
+			if (open == 0 || hash == 0) {
+				sprintf(
+					msg,
+					"hst_ParseText_Fake_1st_Pass() failed: Syntax Error in Label %i",
+					id - hst_HistoryTextBase
+				);
+				return 0;
+			}
+			memmove(p, p + 1, strlen(p + 1) + 1);
+			memmove(open, hash + 1, strlen(hash + 1) + 1);
+			p += (open - hash) - 1;
+			hash = 0;
+			open = 0;
+		}
+		else {
+			p++;
+		}
+	}
+	if (open != 0 || hash != 0) {
+		sprintf(msg, "hst_ParseText_Fake_1st_Pass() failed: Syntax Error in Label %i", id - hst_HistoryTextBase);
+		return 0;
+	}
+	sprintf(out, "%s", buf);
+	return 1;
+}
+
+/* --- hst_ParseContext.c --- */
+
+/* Attested name: hst_ParseContext (its log strings) */
+
+/* ADDRESS: GOLDTL 0x004b2300 */
+/* ADDRESS: GOLD 0x004b21c0 */
+/* ADDRESS: GOLDDETL 0x004a0620 */
+/* ADDRESS: GOLDDE 0x004b21c0 */
+int hst_ParseContext(char* line, int* arg, int* out)
+{
+	int id;
+	int sel;
+	int n;
+	char* p;
+	char buf[0x100];
+	int i;
+	int index;
+	char* text;
+
+	text = line;
+	id = -1;
+	sel = 4;
+	if (text == 0 || arg == 0) {
+		return 0;
+	}
+	for (i = 0; i < 3; i++) {
+		if (*(int*) text == *(int*) hst_ContextSelectors[i]) {
+			sel = i;
+		}
+	}
+	n = 0x100;
+	p = buf;
+#ifdef NOASM
+	{
+		char* fill_dst_ = (char*) (p);
+		int fill_len_ = (int) (n);
+
+		while (fill_len_-- > 0) {
+			*fill_dst_++ = 0;
+		}
+	}
+#else
+	/* Block fill: sets the ebx bytes at edi to zero (value variant: to the low byte of eax),
+	 * bytewise up to a 4-byte boundary, then dwords, then the tail. Clobbers eax, ebx, ecx and edi;
+	 * the compiler saves the ebx and edi it sees used. Asm because the original likely used an
+	 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+	 * (docs/handwritten-asm.md). */
+	/* clang-format off */
+	__asm {
+		mov edi, p           ; edi = destination
+		mov ebx, n           ; ebx = byte count
+		xor eax, eax         ; fill value 0
+		lea ecx, [edi+edi*2] ; ecx = 3 * destination
+		and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+		sub ebx, ecx         ; bytes left after the head
+		jle short FillBuf    ; too short for the aligned path: do it all bytewise
+		rep stosb            ; fill one byte at a time
+		mov ecx, ebx         ; ecx = bytes after the head
+		and ebx, 3           ; ebx = tail bytes
+		shr ecx, 2           ; ecx = whole dwords
+		rep stosd            ; fill four bytes at a time
+	FillBuf:
+		add ecx, ebx         ; ecx = remaining bytes
+		rep stosb            ; fill one byte at a time
+	}
+	/* clang-format on */
+#endif
+	if (sel != 4) {
+		if (out == 0 || *out == 0) {
+			sprintf(buf, "hst_ParseContext() failed: Wrong group reference");
+			return 0;
+		}
+		buf[0] = text[5];
+		id = atoi(buf);
+		text += 6;
+		if (id < 0 || id >= 8) {
+			sprintf(buf, "hst_ParseContext() failed: Wrong slot reference %i", id);
+			return 0;
+		}
+	}
+	if (sel == 1) {
+		index = out[id * 2 + 2];
+	}
+	else {
+		text += 1;
+		for (index = 0; index < 15; index++) {
+			if (memcmp(text, hst_ContextNames[index], strlen(hst_ContextNames[index])) == 0) {
+				text += strlen(hst_ContextNames[index]);
+				if (sel == 0) {
+					out[id * 2 + 2] = index;
+				}
+				break;
+			}
+		}
+	}
+	if (index >= 15) {
+		sprintf(buf, "hst_ParseContext() failed: Unknown Replacement");
+		return 0;
+	}
+	index = hst_ContextHandlers[index](sel, out, id, text, arg);
+	if (index == 0 && out != 0) {
+		*out = index;
+	}
+	return index;
+}
+
+/* ADDRESS: GOLD 0x004b2380 */
+/* ADDRESS: GOLDTL 0x004b24c0 */
+/* ADDRESS: GOLDDETL 0x004a07e0 */
+/* ADDRESS: GOLDDE 0x004b2380 */
+Slot* hst_ParseCommandline_1st_Pass(int id)
+{
+	char buf[0x17d0];
+	char msg[0x100];
+	char* s;
+	int set;
+	int n;
+	Slot* slot;
+
+	set = 0;
+	if (hst_CommandlineErrorFlag == 0) {
+		return 0;
+	}
+	{
+		char* p;
+		int len;
+
+		len = sizeof(buf);
+		p = buf;
+		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
+		}
+#else
+		/* Block fill: sets the ebx bytes at edi to zero (value variant: to the low byte of eax),
+		 * bytewise up to a 4-byte boundary, then dwords, then the tail. Clobbers eax, ebx, ecx and
+		 * edi; the compiler saves the ebx and edi it sees used. Asm because the original likely
+		 * used an inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L1         ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L1:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
+	}
+	{
+		char* p;
+		int len;
+
+		len = sizeof(msg);
+		p = msg;
+		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
+		}
+#else
+		/* Block fill: sets the ebx bytes at edi to zero (value variant: to the low byte of eax),
+		 * bytewise up to a 4-byte boundary, then dwords, then the tail. Clobbers eax, ebx, ecx and
+		 * edi; the compiler saves the ebx and edi it sees used. Asm because the original likely
+		 * used an inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L2         ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L2:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
+	}
+	if (id < 0x4800) {
+		s = txt_TextEntries[id];
+		if (s == 0) {
+			return 0;
+		}
+		if (strlen(s) > 0x17c0) {
+			sprintf(msg, "hst_ParseCommandline_1st_Pass() failed: Label %i is too long", id);
+			return 0;
+		}
+		strncpy(buf, s, 0x17c0);
+	}
+	else {
+		strcpy(buf, (char*) id);
+	}
+	if (*(int*) (buf + 1) == *(int*) hst_ContextModeSelectors[0]) {
+		msg[0] = buf[6];
+		n = atoi(msg);
+		set = 1;
+	}
+	else if (*(int*) (buf + 1) == *(int*) hst_ContextModeSelectors[1]) {
+		msg[0] = buf[6];
+		n = atoi(msg);
+	}
+	else {
+		return 0;
+	}
+	if (n > -1 && n < 4) {
+		slot = &((Slot*) hst_HistoryGroups)[n];
+		if (set) {
+			hst_ResetHistoryGroup(n);
+		}
+		return slot;
+	}
+	if (n >= 4) {
+		sprintf(msg, "hst_ParseCommandline_1st_Pass() failed: Wrong group index in Label %i", id - hst_HistoryTextBase);
+	}
+	return 0;
+}
+
+/* Inferred helper name; the operand-homed fill is the reviewed original
+ * inline assembly (see .scratch/sol/RULES.md, inline fill/copy block). */
+__inline static void fill0(char* dst, int size)
+{
+	char* d;
+	int n;
+
+	n = size;
+	d = dst;
+#ifdef NOASM
+	{
+		char* fill_dst_ = (char*) (d);
+		int fill_len_ = (int) (n);
+
+		while (fill_len_-- > 0) {
+			*fill_dst_++ = 0;
+		}
+	}
+#else
+	/* Block fill: sets the ebx bytes at edi to zero (value variant: to the low byte of eax),
+	 * bytewise up to a 4-byte boundary, then dwords, then the tail. Clobbers eax, ebx, ecx and edi;
+	 * the compiler saves the ebx and edi it sees used. Asm because the original likely used an
+	 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+	 * (docs/handwritten-asm.md). */
+	/* clang-format off */
+	__asm {
+		mov edi, d           ; edi = destination
+		mov ebx, n           ; ebx = byte count
+		xor eax, eax         ; fill value 0
+		lea ecx, [edi+edi*2] ; ecx = 3 * destination
+		and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+		sub ebx, ecx         ; bytes left after the head
+		jle short L1         ; too short for the aligned path: do it all bytewise
+		rep stosb            ; fill one byte at a time
+		mov ecx, ebx         ; ecx = bytes after the head
+		and ebx, 3           ; ebx = tail bytes
+		shr ecx, 2           ; ecx = whole dwords
+		rep stosd            ; fill four bytes at a time
+	L1:
+		add ecx, ebx         ; ecx = remaining bytes
+		rep stosb            ; fill one byte at a time
+	}
+	/* clang-format on */
+#endif
+}
+
+/* ADDRESS: GOLD 0x004b2530 */
+/* ADDRESS: GOLDTL 0x004b2670 */
+/* ADDRESS: GOLDDETL 0x004a0990 */
+/* ADDRESS: GOLDDE 0x004b2530 */
+int hst_ParseCommandline_2nd_Pass(int textRef)
+{
+	char label[0x17d0];
+	char buf[0x100];
+	int rec;
+	int len;
+	char* p;
+	char* start;
+	char* wp;
+	char* end;
+	char c;
+	int inToken;
+	int i;
+
+	rec = 0;
+	wp = buf;
+
+	if (hst_CommandlineErrorFlag == 0) {
+		return 0;
+	}
+	fill0(label, 0x17d0);
+	fill0(buf, 0x100);
+
+	if (textRef < 0x4800) {
+		if (txt_TextEntries[textRef] == 0) {
+			return 0;
+		}
+		len = strlen((char*) txt_TextEntries[textRef]);
+		if ((unsigned int) len > 0x17c0) {
+			sprintf(buf, "hst_ParseCommandline_2nd_Pass() failed: Label %i is too long", textRef);
+			return 0;
+		}
+		strncpy(label, (char*) txt_TextEntries[textRef], 0x17c0);
+	}
+	else {
+		strcpy(label, (char*) textRef);
+	}
+
+	if (*(int*) (label + 1) != *(int*) hst_ContextModeSelectors[0] &&
+		*(int*) (label + 1) != *(int*) hst_ContextModeSelectors[1]) {
+		p = label;
+	}
+	else {
+		buf[0] = label[6];
+		i = atoi(buf);
+		if (i <= -1 || i >= 4) {
+			sprintf(
+				buf,
+				"hst_ParseCommandline_2nd_Pass() failed: Invalid GROUP reference in Label %i",
+				textRef - hst_HistoryTextBase
+			);
+			return 0;
+		}
+		rec = i * 0x44 + (int) hst_HistoryGroups;
+		if (*(int*) rec == 0) {
+			return 0;
+		}
+		p = label + 7;
+	}
+
+	inToken = 0;
+	fill0(buf, 0x100);
+	wp = buf;
+
+	while (*p != 0) {
+		c = *p;
+		if (c == ' ') {
+			if (inToken) {
+				len = 8;
+				if (*(int*) (buf + 1) == *(int*) hst_ContextModeSelectors[1]) {
+					len = atoi(buf);
+					start = buf + 8;
+				}
+				else {
+					start = buf + 2;
+				}
+				for (i = 0; i < 27; i++) {
+					if (memcmp(start, hst_CommandNames[i], strlen(hst_CommandNames[i])) == 0) {
+						break;
+					}
+				}
+				if (i < 27) {
+					end = start + strlen(hst_CommandNames[i]);
+					(*(void (**)(int, int, char*))((int) hst_CommandCallbacks + i * 4))(rec, len, end);
+				}
+				inToken = 0;
+				fill0(buf, 0x100);
+				wp = buf;
+				continue;
+			}
+		}
+		else {
+			if (!inToken) {
+				inToken = 1;
+			}
+			*wp = c;
+			wp++;
+		}
+		p++;
+	}
+
+	if (inToken) {
+		textRef = 8;
+		if (*(int*) (buf + 1) == *(int*) hst_ContextModeSelectors[1]) {
+			textRef = atoi(buf);
+			start = buf + 8;
+		}
+		else {
+			start = buf + 2;
+		}
+		for (i = 0; i < 27; i++) {
+			if (memcmp(start, hst_CommandNames[i], strlen(hst_CommandNames[i])) == 0) {
+				break;
+			}
+		}
+		if (i < 27) {
+			end = start + strlen(hst_CommandNames[i]);
+			(*(void (**)(int, int, char*))((int) hst_CommandCallbacks + i * 4))(rec, textRef, end);
+		}
+	}
+	return 1;
+}
+
+/* Second pass over a fake text line: every "_name--<n>" label is closed by
+ * expanding its context through hst_ParseContext, everything else is copied. */
+/* ADDRESS: GOLDTL 0x004b2a10 */
+/* ADDRESS: GOLDDETL 0x004a0d30 */
+/* ADDRESS: GOLD 0x004b28d0 */
+/* ADDRESS: GOLDDE 0x004b28d0 */
+int hst_ParseText_Fake_2nd_Pass(char* out, int id)
+{
+	char buf[0x17d0];
+	char msg[0x400];
+	struct {
+		char slotname[0x100];
+		char label[0x100];
+	} work;
+	Slot* slot;
+	int in_label;
+	int dashes;
+	char* d;
+	char* p;
+	char* s;
+	char c;
+	char* q;
+
+	in_label = 0;
+	dashes = 0;
+	{
+		int n = sizeof(buf);
+		char* fp = buf;
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (fp);
+			int fill_len_ = (int) (n);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
+		}
+#else
+		/* Block fill: sets the ebx bytes at edi to zero (value variant: to the low byte of eax),
+		 * bytewise up to a 4-byte boundary, then dwords, then the tail. Clobbers eax, ebx, ecx and
+		 * edi; the compiler saves the ebx and edi it sees used. Asm because the original likely
+		 * used an inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, fp          ; edi = destination
+			mov ebx, n           ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short fill_end1  ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		fill_end1:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
+	}
+	{
+		int n = strlen(out);
+		char* fp = buf;
+#ifdef NOASM
+		{
+			char* copy_dst_ = (char*) (fp);
+			const char* copy_src_ = (const char*) (out);
+			int copy_len_ = (int) (n);
+
+			while (copy_len_-- > 0) {
+				*copy_dst_++ = *copy_src_++;
+			}
+		}
+#else
+		/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+		 * destination boundary, then dwords, then the tail. Inputs: edi
+		 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+		 * edi; the compiler saves the ebx, esi and edi it sees used. Asm
+		 * because the original likely used an inline asm copy macro, and no
+		 * MSVC 6 memcpy spelling emits this sequence (docs/handwritten-
+		 * asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, fp          ; edi = destination
+			mov esi, out         ; esi = source
+			mov ebx, n           ; ebx = byte count
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short fill_end2  ; too short for the aligned path: do it all bytewise
+			rep movsb            ; copy one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep movsd            ; copy four bytes at a time
+		fill_end2:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep movsb            ; copy one byte at a time
+		}
+		/* clang-format on */
+#endif
+	}
+	slot = hst_ParseCommandline_1st_Pass(id);
+	s = buf;
+	d = out;
+	{
+		while (*s != 0) {
+			if (in_label == 0) {
+				c = *s;
+				if (c == '_') {
+					{
+						int n = sizeof(work.label);
+						char* fp = work.label;
+#ifdef NOASM
+						{
+							char* fill_dst_ = (char*) (fp);
+							int fill_len_ = (int) (n);
+
+							while (fill_len_-- > 0) {
+								*fill_dst_++ = 0;
+							}
+						}
+#else
+						/* Block fill: sets the ebx bytes at edi to zero (value variant: to the low
+						 * byte of eax), bytewise up to a 4-byte boundary, then dwords, then the
+						 * tail. Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+						 * it sees used. Asm because the original likely used an inline asm fill
+						 * macro, and no MSVC 6 memset spelling emits this sequence
+						 * (docs/handwritten-asm.md). */
+						/* clang-format off */
+						__asm {
+							mov edi, fp          ; edi = destination
+							mov ebx, n           ; ebx = byte count
+							xor eax, eax         ; fill value 0
+							lea ecx, [edi+edi*2] ; ecx = 3 * destination
+							and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+							sub ebx, ecx         ; bytes left after the head
+							jle short fill_end3  ; too short for the aligned path: do it all bytewise
+							rep stosb            ; fill one byte at a time
+							mov ecx, ebx         ; ecx = bytes after the head
+							and ebx, 3           ; ebx = tail bytes
+							shr ecx, 2           ; ecx = whole dwords
+							rep stosd            ; fill four bytes at a time
+						fill_end3:
+							add ecx, ebx         ; ecx = remaining bytes
+							rep stosb            ; fill one byte at a time
+						}
+						/* clang-format on */
+#endif
+					}
+					p = work.label;
+					*p++ = *s;
+					in_label = 1;
+					dashes = 0;
+				}
+				else {
+					*d++ = c;
+				}
+				s++;
+				continue;
+			}
+			c = *s;
+			if (c == ' ') {
+				sprintf(
+					msg,
+					"hst_ParseText_Fake_2nd_Pass() failed: Syntax Error in Label %i < %s >",
+					id - hst_HistoryTextBase - 1,
+					work.label
+				);
+				return 0;
+			}
+			if (c == '-') {
+				dashes++;
+				*p++ = c;
+				s++;
+				if (dashes > 2) {
+					sprintf(
+						msg,
+						"hst_ParseText_Fake_2nd_Pass() failed: Syntax Error in Label %i < %s >",
+						id - hst_HistoryTextBase - 1,
+						work.label
+					);
+					return 0;
+				}
+			}
+			else if (dashes < 2) {
+				*p++ = c;
+				s++;
+			}
+			else if (dashes == 2) {
+				if (isdigit(c) == 0) {
+					sprintf(
+						msg,
+						"hst_ParseText_Fake_2nd_Pass() failed: Syntax Error in Label %i < %s >",
+						id - hst_HistoryTextBase - 1,
+						work.label
+					);
+					return 0;
+				}
+				while (isdigit(*s) && *s != 0) {
+					*p++ = *s++;
+				}
+				{
+					int n = sizeof(work.slotname);
+					char* fp = work.slotname;
+#ifdef NOASM
+					{
+						char* fill_dst_ = (char*) (fp);
+						int fill_len_ = (int) (n);
+
+						while (fill_len_-- > 0) {
+							*fill_dst_++ = 0;
+						}
+					}
+#else
+					/* Block fill: sets the ebx bytes at edi to zero (value variant: to the low byte
+					 * of eax), bytewise up to a 4-byte boundary, then dwords, then the tail.
+					 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi it sees
+					 * used. Asm because the original likely used an inline asm fill macro, and no
+					 * MSVC 6 memset spelling emits this sequence (docs/handwritten-asm.md). */
+					/* clang-format off */
+					__asm {
+						mov edi, fp          ; edi = destination
+						mov ebx, n           ; ebx = byte count
+						xor eax, eax         ; fill value 0
+						lea ecx, [edi+edi*2] ; ecx = 3 * destination
+						and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+						sub ebx, ecx         ; bytes left after the head
+						jle short fill_end4  ; too short for the aligned path: do it all bytewise
+						rep stosb            ; fill one byte at a time
+						mov ecx, ebx         ; ecx = bytes after the head
+						and ebx, 3           ; ebx = tail bytes
+						shr ecx, 2           ; ecx = whole dwords
+						rep stosd            ; fill four bytes at a time
+					fill_end4:
+						add ecx, ebx         ; ecx = remaining bytes
+						rep stosb            ; fill one byte at a time
+					}
+					/* clang-format on */
+#endif
+				}
+				*p = 0;
+				if (hst_ParseContext(work.label, work.slotname, slot) == 0) {
+					goto parse_fail;
+				}
+				q = work.slotname;
+				while (*q != 0) {
+					*d++ = *q++;
+				}
+				*d++ = *s;
+				in_label = 0;
+				dashes = 0;
+				s++;
+			}
+		}
+	}
+	if (in_label != 0 && dashes < 2) {
+		sprintf(
+			msg,
+			"hst_ParseText_Fake_2nd_Pass() failed: Syntax Error in Label %i < %s >",
+			id - hst_HistoryTextBase - 1,
+			work.label
+		);
+		return 0;
+	}
+	if (in_label == 1 && dashes == 2) {
+		{
+			int n = sizeof(work.slotname);
+			char* fp = work.slotname;
+#ifdef NOASM
+			{
+				char* fill_dst_ = (char*) (fp);
+				int fill_len_ = (int) (n);
+
+				while (fill_len_-- > 0) {
+					*fill_dst_++ = 0;
+				}
+			}
+#else
+			/* Block fill: sets the ebx bytes at edi to zero (value variant: to the low byte of
+			 * eax), bytewise up to a 4-byte boundary, then dwords, then the tail. Clobbers eax,
+			 * ebx, ecx and edi; the compiler saves the ebx and edi it sees used. Asm because the
+			 * original likely used an inline asm fill macro, and no MSVC 6 memset spelling emits
+			 * this sequence (docs/handwritten-asm.md). */
+			/* clang-format off */
+			__asm {
+				mov edi, fp          ; edi = destination
+				mov ebx, n           ; ebx = byte count
+				xor eax, eax         ; fill value 0
+				lea ecx, [edi+edi*2] ; ecx = 3 * destination
+				and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+				sub ebx, ecx         ; bytes left after the head
+				jle short fill_end5  ; too short for the aligned path: do it all bytewise
+				rep stosb            ; fill one byte at a time
+				mov ecx, ebx         ; ecx = bytes after the head
+				and ebx, 3           ; ebx = tail bytes
+				shr ecx, 2           ; ecx = whole dwords
+				rep stosd            ; fill four bytes at a time
+			fill_end5:
+				add ecx, ebx         ; ecx = remaining bytes
+				rep stosb            ; fill one byte at a time
+			}
+			/* clang-format on */
+#endif
+		}
+		*p = 0;
+		if (hst_ParseContext(work.label, work.slotname, slot) == 0) {
+			goto parse_fail;
+		}
+		q = work.slotname;
+		while (*q != 0) {
+			*d++ = *q++;
+		}
+	}
+	*d = 0;
+	return 1;
+parse_fail:
+	if (slot != 0) {
+		slot->enabled = 0;
+	}
+	return 0;
 }

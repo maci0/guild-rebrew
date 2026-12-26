@@ -1,5 +1,5 @@
-/* clang-format off */
 #include "Develop/Units/dd_vesa/dd_vesa.h"
+
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Error/error_message.h"
 #include "Develop/Units/d3/client_d3_dialog.h"
@@ -8,39 +8,14 @@
 #include "Develop/Units/dd_vesa/dd_device.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/vfs/txt_text_ids.h"
+
 #include <d3d.h>
 #include <ddraw.h>
 #include <stdio.h>
 #include <string.h>
-#include <windows.h>
 #include <time.h>
-/* clang-format on */
+#include <windows.h>
 
-/* Direct3D 8 codes, as in d3d8.h. */
-#define D3DERR_WRONGTEXTUREFORMAT MAKE_DDHRESULT(2072)
-#define D3DERR_UNSUPPORTEDCOLOROPERATION MAKE_DDHRESULT(2073)
-#define D3DERR_UNSUPPORTEDCOLORARG MAKE_DDHRESULT(2074)
-#define D3DERR_UNSUPPORTEDALPHAOPERATION MAKE_DDHRESULT(2075)
-#define D3DERR_UNSUPPORTEDALPHAARG MAKE_DDHRESULT(2076)
-#define D3DERR_TOOMANYOPERATIONS MAKE_DDHRESULT(2077)
-#define D3DERR_CONFLICTINGTEXTUREFILTER MAKE_DDHRESULT(2078)
-#define D3DERR_UNSUPPORTEDFACTORVALUE MAKE_DDHRESULT(2079)
-#define D3DERR_CONFLICTINGRENDERSTATE MAKE_DDHRESULT(2081)
-#define D3DERR_UNSUPPORTEDTEXTUREFILTER MAKE_DDHRESULT(2082)
-#define D3DERR_CONFLICTINGTEXTUREPALETTE MAKE_DDHRESULT(2086)
-#define D3DERR_DRIVERINTERNALERROR MAKE_DDHRESULT(2087)
-#define D3DERR_NOTFOUND MAKE_DDHRESULT(2150)
-#define D3DERR_MOREDATA MAKE_DDHRESULT(2151)
-#define D3DERR_DEVICELOST MAKE_DDHRESULT(2152)
-#define D3DERR_DEVICENOTRESET MAKE_DDHRESULT(2153)
-#define D3DERR_NOTAVAILABLE MAKE_DDHRESULT(2154)
-#define D3DERR_INVALIDDEVICE MAKE_DDHRESULT(2155)
-#define D3DERR_INVALIDCALL MAKE_DDHRESULT(2156)
-#define D3DERR_DRIVERINVALIDCALL MAKE_DDHRESULT(2157)
-#define DD_METHOD(type, object, offset) ((type) (*(void***) (object))[(offset) / 4])
-#define DD_SOURCE "D:\\develop\\Units\\dd_vesa\\Dd_vesa.c"
-
-/* SIZE 0x20 */
 typedef struct DD_PIXEL_FORMAT {
 	unsigned int size;
 	unsigned int flags;
@@ -51,8 +26,6 @@ typedef struct DD_PIXEL_FORMAT {
 	unsigned int blue_mask;
 	unsigned int alpha_mask;
 } DD_PIXEL_FORMAT;
-
-/* DDSURFACEDESC2, SIZE 0x7c */
 typedef struct DD_SURFACE_DESC {
 	unsigned int size;
 	unsigned int flags;
@@ -64,83 +37,49 @@ typedef struct DD_SURFACE_DESC {
 	unsigned int caps;
 	char pad6c[0x10];
 } DD_SURFACE_DESC;
-
 typedef struct DD_CAPS {
 	unsigned int caps;
 	unsigned int more[3];
 } DD_CAPS;
-
 typedef int(__stdcall* DD_CREATE_CLIPPER)(void*, unsigned int, void**, void*);
-
 typedef int(__stdcall* DD_CREATE_SURFACE)(void*, DD_SURFACE_DESC*, void**, void*);
-
 typedef int(__stdcall* DD_ENUM_DISPLAY_MODES)(void*, unsigned int, void*, int, int(__stdcall*)(int, int));
-
 typedef int(__stdcall* DD_SET_COOPERATIVE_LEVEL)(void*, HWND, unsigned int);
-
 typedef int(__stdcall* DD_SET_DISPLAY_MODE)(void*, unsigned int, unsigned int, int, unsigned int, unsigned int);
-
 typedef int(__stdcall* DD_GET_ATTACHED_SURFACE)(void*, DD_CAPS*, void**);
-
 typedef int(__stdcall* DD_GET_PIXEL_FORMAT)(void*, DD_PIXEL_FORMAT*);
-
 typedef int(__stdcall* DD_SET_CLIPPER)(void*, void*);
-
 typedef int(__stdcall* DD_SET_HWND)(void*, unsigned int, HWND);
-
 typedef struct IDirectDraw4 IDirectDraw4;
-
 typedef struct IDirect3D3 IDirect3D3;
-
 typedef int(__stdcall* DD_ENUMDEVICES_CB)(void*, char*, char*, DD_CAPS_DESC*, DD_CAPS_DESC*, int);
-
 typedef struct DD_VTABLE {
 	int(__stdcall* QueryInterface)(void* self, const GUID* iid, void** out);
 	unsigned long(__stdcall* AddRef)(void* self);
 	unsigned long(__stdcall* Release)(void* self);
 } DD_VTABLE;
-
 typedef struct D3D_VTABLE {
 	int(__stdcall* QueryInterface)(void* self, const GUID* iid, void** out);
 	unsigned long(__stdcall* AddRef)(void* self);
 	unsigned long(__stdcall* Release)(void* self);
 	int(__stdcall* EnumDevices)(void* self, DD_ENUMDEVICES_CB cb, void* ctx);
 } D3D_VTABLE;
-
-struct IDirectDraw4 {
-	DD_VTABLE* lpVtbl;
-};
-
-struct IDirect3D3 {
-	D3D_VTABLE* lpVtbl;
-};
-
-/* Driver record, stride 0x214. Stored GUID pointer at +0, description at
- * +0x14, name at +0x114.
- */
 typedef struct DD_DRIVER {
 	GUID* guid;
 	char gap[16];
 	char description[256];
 	char name[256];
 } DD_DRIVER;
-
 typedef char dd_driver_size_ok[(sizeof(DD_DRIVER) == 0x214) ? 1 : -1];
-
-/* SIZE 0x10 */
 typedef struct {
 	unsigned long d1;
 	unsigned short d2;
 	unsigned short d3;
 	unsigned char d4[8];
 } Guid;
-
 typedef int(__stdcall* SurfLock)(void*, void*, unsigned int*, unsigned int, void*);
-
 typedef int(__stdcall* SurfRestore)(void*);
-
 typedef int(__stdcall* DD_PRESENT_BLT)(void*, RECT*, void*, RECT*, unsigned int, void*);
-
 typedef int(__stdcall* DD_PRESENT_FLIP)(void*, void*, unsigned int);
 
 extern char dd_SoftwareClipRect[];
@@ -161,7 +100,6 @@ extern void* dd_WindowClipper;
 extern HWND dd_DriverCombo;
 extern HWND dd_DeviceCombo;
 extern DD_DRIVER dd_Drivers[];
-/* bits per pixel */
 extern unsigned int dd_PixelFormatCode;
 extern void* g_631208;
 extern void* g_631210;
@@ -194,6 +132,38 @@ extern int g_1463598;
 extern unsigned char g_1464fc4;
 extern unsigned char g_1463581;
 extern unsigned char g_14650e4;
+
+#define D3DERR_WRONGTEXTUREFORMAT MAKE_DDHRESULT(2072)
+#define D3DERR_UNSUPPORTEDCOLOROPERATION MAKE_DDHRESULT(2073)
+#define D3DERR_UNSUPPORTEDCOLORARG MAKE_DDHRESULT(2074)
+#define D3DERR_UNSUPPORTEDALPHAOPERATION MAKE_DDHRESULT(2075)
+#define D3DERR_UNSUPPORTEDALPHAARG MAKE_DDHRESULT(2076)
+#define D3DERR_TOOMANYOPERATIONS MAKE_DDHRESULT(2077)
+#define D3DERR_CONFLICTINGTEXTUREFILTER MAKE_DDHRESULT(2078)
+#define D3DERR_UNSUPPORTEDFACTORVALUE MAKE_DDHRESULT(2079)
+#define D3DERR_CONFLICTINGRENDERSTATE MAKE_DDHRESULT(2081)
+#define D3DERR_UNSUPPORTEDTEXTUREFILTER MAKE_DDHRESULT(2082)
+#define D3DERR_CONFLICTINGTEXTUREPALETTE MAKE_DDHRESULT(2086)
+#define D3DERR_DRIVERINTERNALERROR MAKE_DDHRESULT(2087)
+#define D3DERR_NOTFOUND MAKE_DDHRESULT(2150)
+#define D3DERR_MOREDATA MAKE_DDHRESULT(2151)
+#define D3DERR_DEVICELOST MAKE_DDHRESULT(2152)
+#define D3DERR_DEVICENOTRESET MAKE_DDHRESULT(2153)
+#define D3DERR_NOTAVAILABLE MAKE_DDHRESULT(2154)
+#define D3DERR_INVALIDDEVICE MAKE_DDHRESULT(2155)
+#define D3DERR_INVALIDCALL MAKE_DDHRESULT(2156)
+#define D3DERR_DRIVERINVALIDCALL MAKE_DDHRESULT(2157)
+#define DD_METHOD(type, object, offset) ((type) (*(void***) (object))[(offset) / 4])
+#define DD_SOURCE "D:\\develop\\Units\\dd_vesa\\Dd_vesa.c"
+
+struct IDirectDraw4 {
+	DD_VTABLE* lpVtbl;
+};
+
+struct IDirect3D3 {
+	D3D_VTABLE* lpVtbl;
+};
+
 int io_ReadRegistryString(HKEY key, const char* name, char* out);
 int __stdcall DirectDrawEnumerateExA(
 	int(__stdcall* callback)(GUID*, char*, char*, void*, void*),
@@ -232,63 +202,6 @@ void dd_GetPixelMaskShifts(
 	unsigned char* blueShift
 );
 
-int dd_LastDriver = -1;
-HWND dd_DeviceCombo = 0;
-HWND dd_DriverCombo = 0;
-void* dd_DDBase = 0;
-void* dd_DD = 0;
-void* dd_BackBuffer = 0;
-int dd_FlipParity = 0;
-void* dd_FrontBuffer = 0;
-void* dd_WindowClipper = 0;
-int DialogArgument5 = 0;
-int DialogArgument1 = 0;
-unsigned char dd_CpuHasMmx = 0;
-unsigned char dd_WaitForVsync = 0;
-unsigned char dd_BackBufferCleared = 0;
-unsigned char dd_BackBufferPresented = 0;
-char DialogArgument4 = 0;
-unsigned char dd_HasMode800x600 = 0;
-unsigned char dd_HasMode1024x768 = 0;
-unsigned char dd_HasMode1152x864 = 0;
-unsigned int dd_BytesPerPixel;
-int dd_ComResult;
-unsigned char dd_RedBits;
-HWND dd_Window;
-unsigned char dd_GreenShift;
-unsigned char dd_RedShift;
-unsigned int dd_SurfacePitchBytes;
-unsigned char dd_GreenBits;
-unsigned char dd_GreenLoss;
-void* dd_SoftwareBuffer;
-int dd_SurfacePitch;
-int dd_SoftwareBufferSize;
-void* dd_LockedPixels;
-unsigned int dd_BlueMask;
-void* dd_BackbufferBottomRow;
-unsigned int dd_PixelFormatCode;
-unsigned int dd_HalfMaskHigh;
-int dd_DisplayMode;
-int dd_DriverCount;
-char dd_SoftwareClipRect[16];
-DD_DEVICE dd_Devices[8];
-unsigned int dd_ActiveBytesPerPixel;
-unsigned int dd_RedMask;
-int dd_DeviceCount;
-int dd_SoftwarePitchBytes;
-unsigned int dd_GreenMask;
-unsigned int dd_SurfaceBitDepth;
-unsigned int dd_HalfMaskPair;
-unsigned char dd_BlueShift;
-unsigned char dd_BlueBits;
-int dd_SoftwareInitFlag;
-unsigned char dd_BlueLoss;
-unsigned char dd_GlyphIndexTable[256];
-HBITMAP dd_DibSection;
-unsigned char dd_RedLoss;
-int dd_SurfacePitchPixels;
-int d3d_LastResult;
-
 #ifndef DDERR_EXPIRED
 #define DDERR_EXPIRED MAKE_DDHRESULT(691)
 #endif
@@ -302,6 +215,149 @@ int d3d_LastResult;
 #endif
 
 #pragma optimize("y", off)
+#pragma optimize("", on)
+
+#pragma optimize("y", off)
+#pragma optimize("", on)
+void d3_ScaleSurface8(unsigned int* destination, unsigned int* source);
+void d3_DownsampleSurface16(unsigned int* destination, unsigned int* source);
+void d3_DownsampleSurface24(unsigned int* destination, unsigned int* source);
+void d3_DownsampleSurface32(unsigned int* destination, unsigned int* source);
+void d3_ScatterSurface8(unsigned int* destination, unsigned int* source);
+void d3_UpsampleSurface16(unsigned int* destination, unsigned int* source);
+void d3_UpsampleSurface24(unsigned int* destination, unsigned int* source);
+void d3_UpsampleSurface32(unsigned int* destination, unsigned int* source);
+void d3_ScaleSurface8(unsigned int* destination, unsigned int* source);
+void d3_DownsampleSurface16(unsigned int* destination, unsigned int* source);
+void d3_DownsampleSurface24(unsigned int* destination, unsigned int* source);
+void d3_DownsampleSurface32(unsigned int* destination, unsigned int* source);
+void d3_ScatterSurface8(unsigned int* destination, unsigned int* source);
+void d3_UpsampleSurface16(unsigned int* destination, unsigned int* source);
+void d3_UpsampleSurface24(unsigned int* destination, unsigned int* source);
+void d3_UpsampleSurface32(unsigned int* destination, unsigned int* source);
+void d3_ExpandIndexedSurface16(unsigned int* destination, unsigned int* source, unsigned char* palette);
+void d3_ConvertSurface24To16(unsigned int* destination, unsigned int* source);
+
+/* ADDRESS: GOLD 0x005f3c48 */
+/* ADDRESS: GOLDDE 0x005f3c48 */
+int dd_LastDriver = -1;
+
+/* ADDRESS: GOLD 0x006311f8 */
+HWND dd_DeviceCombo = 0;
+
+/* ADDRESS: GOLD 0x006311fc */
+HWND dd_DriverCombo = 0;
+
+void* dd_DDBase = 0;
+
+void* dd_DD = 0;
+
+void* dd_BackBuffer = 0;
+
+int dd_FlipParity = 0;
+
+void* dd_FrontBuffer = 0;
+
+void* dd_WindowClipper = 0;
+
+int DialogArgument5 = 0;
+
+int DialogArgument1 = 0;
+
+unsigned char dd_CpuHasMmx = 0;
+
+unsigned char dd_WaitForVsync = 0;
+
+unsigned char dd_BackBufferCleared = 0;
+
+unsigned char dd_BackBufferPresented = 0;
+
+char DialogArgument4 = 0;
+
+unsigned char dd_HasMode800x600 = 0;
+
+unsigned char dd_HasMode1024x768 = 0;
+
+unsigned char dd_HasMode1152x864 = 0;
+
+unsigned int dd_BytesPerPixel;
+
+/* ADDRESS: GOLD 0x0146356c */
+int dd_ComResult;
+
+unsigned char dd_RedBits;
+
+HWND dd_Window;
+
+unsigned char dd_GreenShift;
+
+unsigned char dd_RedShift;
+
+unsigned int dd_SurfacePitchBytes;
+
+unsigned char dd_GreenBits;
+
+unsigned char dd_GreenLoss;
+
+void* dd_SoftwareBuffer;
+
+int dd_SurfacePitch;
+
+int dd_SoftwareBufferSize;
+
+void* dd_LockedPixels;
+
+unsigned int dd_BlueMask;
+
+void* dd_BackbufferBottomRow;
+
+unsigned int dd_PixelFormatCode;
+
+unsigned int dd_HalfMaskHigh;
+
+int dd_DisplayMode;
+
+/* ADDRESS: GOLD 0x014635b0 */
+int dd_DriverCount;
+
+char dd_SoftwareClipRect[16];
+
+/* ADDRESS: GOLD 0x014635e0 */
+DD_DEVICE dd_Devices[8];
+
+unsigned int dd_ActiveBytesPerPixel;
+
+unsigned int dd_RedMask;
+
+/* ADDRESS: GOLD 0x01464fa8 */
+int dd_DeviceCount;
+
+int dd_SoftwarePitchBytes;
+
+unsigned int dd_GreenMask;
+
+unsigned int dd_SurfaceBitDepth;
+
+unsigned int dd_HalfMaskPair;
+
+unsigned char dd_BlueShift;
+
+unsigned char dd_BlueBits;
+
+int dd_SoftwareInitFlag;
+
+unsigned char dd_BlueLoss;
+
+unsigned char dd_GlyphIndexTable[256];
+
+HBITMAP dd_DibSection;
+
+unsigned char dd_RedLoss;
+
+int dd_SurfacePitchPixels;
+
+int d3d_LastResult;
+
 /* ADDRESS: GOLD 0x00418ce0 */
 /* ADDRESS: GOLDDE 0x00418ce0 */
 void dd_BuildGlyphIndexTable(unsigned char* table)
@@ -436,7 +492,6 @@ void dd_BuildGlyphIndexTable(unsigned char* table)
 	table['9'] = 0x59;
 	table['~'] = 0x5a;
 }
-#pragma optimize("", on)
 
 /* Builds the DirectDraw message of the last result; the text is not written anywhere. */
 /* ADDRESS: GOLD 0x00418e90 */
@@ -1596,7 +1651,6 @@ int dd_GetBitDepthFlag(int bits_per_pixel)
 	return bits_per_pixel == 0x20 ? 0x100 : 0;
 }
 
-#pragma optimize("y", off)
 /* ADDRESS: GOLD 0x0041c460 */
 /* ADDRESS: GOLDDE 0x0041c460 */
 int __stdcall dd_EnumDevicesCallback(
@@ -1805,7 +1859,6 @@ int __stdcall dd_EnumDevicesCallback(
 	}
 	return dd_DeviceCount != 8;
 }
-#pragma optimize("", on)
 
 /* ADDRESS: GOLD 0x0041c6f0 */
 /* ADDRESS: GOLDDE 0x0041c6f0 */
@@ -3742,4 +3795,799 @@ char dd_SetSurfaceStringTag(void* surface, char* text, unsigned char tag)
 		);
 	}
 	return d3d_LastResult == 0;
+}
+
+/* Inferred: nearest-neighbor scaling of an 8-bit surface. */
+/* ADDRESS: GOLD 0x0041ebc0 */
+/* ADDRESS: GOLDDE 0x0041ebc0 */
+void d3_ScaleSurface8(unsigned int* destination, unsigned int* source)
+{
+	unsigned int row;
+	unsigned int column;
+	unsigned char* output;
+	unsigned char* input;
+	for (row = 0; row < destination[2]; row++) {
+		output = (unsigned char*) (destination[9] + destination[4] * row);
+		input = (unsigned char*) (source[9] + source[4] * (source[2] * row / destination[2]));
+		for (column = 0; column < destination[3]; column++) {
+			output[column] = input[source[3] * column / destination[3]];
+		}
+	}
+}
+
+/* ADDRESS: GOLD 0x0041ec50 */
+/* ADDRESS: GOLDDE 0x0041ec50 */
+void d3_DownsampleSurface16(unsigned int* destination, unsigned int* source)
+{
+	unsigned int mask;
+	unsigned int rshift;
+	unsigned int gshift;
+	unsigned int bshift;
+	unsigned int row;
+	unsigned int column;
+	unsigned int first_row;
+	unsigned int end_row;
+	unsigned int first_column;
+	unsigned int end_column;
+	unsigned int y;
+	unsigned int x;
+	unsigned int cols;
+	unsigned int red;
+	unsigned int green;
+	unsigned int blue;
+	unsigned int samples;
+	unsigned short* input;
+	unsigned short* output;
+	rshift = 0;
+	mask = source[0x16];
+	while (!(mask & 1)) {
+		rshift++;
+		mask >>= 1;
+	}
+	while (mask) {
+		mask >>= 1;
+	}
+	gshift = 0;
+	mask = source[0x17];
+	while (!(mask & 1)) {
+		gshift++;
+		mask >>= 1;
+	}
+	while (mask) {
+		mask >>= 1;
+	}
+	bshift = 0;
+	mask = source[0x18];
+	while (!(mask & 1)) {
+		bshift++;
+		mask >>= 1;
+	}
+	while (mask) {
+		mask >>= 1;
+	}
+	end_row = 0;
+	for (row = 0; row < destination[2]; row++) {
+		output = (unsigned short*) (destination[9] + destination[4] * row);
+		first_row = end_row;
+		end_row = source[2] * (row + 1) / destination[2];
+		end_column = 0;
+		for (column = 0; column < destination[3]; column++) {
+			first_column = end_column;
+			end_column = source[3] * (column + 1) / destination[3];
+			red = 0;
+			green = 0;
+			blue = 0;
+			cols = end_column - first_column;
+			samples = 0;
+			for (y = 0; y < end_row - first_row; y++) {
+				input = (unsigned short*) (source[9] + source[4] * (first_row + y));
+				for (x = 0; x < cols; x++) {
+					red += (input[first_column + x] & source[0x16]) >> rshift;
+					green += (input[first_column + x] & source[0x17]) >> gshift;
+					blue += (input[first_column + x] & source[0x18]) >> bshift;
+					samples++;
+				}
+			}
+			output[column] = (unsigned short) (((blue / samples) << bshift) | ((green / samples) << gshift) |
+											   ((red / samples) << rshift));
+		}
+	}
+}
+
+/* Inferred: box-filter downsampling of 24-bit surface channels. */
+/* ADDRESS: GOLD 0x0041ee70 */
+/* ADDRESS: GOLDDE 0x0041ee70 */
+void d3_DownsampleSurface24(unsigned int* destination, unsigned int* source)
+{
+	unsigned int row;
+	unsigned int column;
+	unsigned int first_row;
+	unsigned int end_row;
+	unsigned int first_column;
+	unsigned int end_column;
+	unsigned int y;
+	unsigned int x;
+	unsigned int cols;
+	unsigned int red;
+	unsigned int green;
+	unsigned int blue;
+	unsigned int samples;
+	unsigned char* input;
+	unsigned char* output;
+	end_row = 0;
+	for (row = 0; row < destination[2]; row++) {
+		output = (unsigned char*) (destination[9] + destination[4] * row);
+		first_row = end_row;
+		end_row = source[2] * (row + 1) / destination[2];
+		end_column = 0;
+		for (column = 0; column < destination[3]; column++) {
+			first_column = end_column;
+			end_column = source[3] * (column + 1) / destination[3];
+			red = 0;
+			green = 0;
+			blue = 0;
+			samples = 0;
+			cols = end_column - first_column;
+			for (y = 0; y < end_row - first_row; y++) {
+				input = (unsigned char*) (source[9] + source[4] * (first_row + y));
+				for (x = 0; x < cols; x++) {
+					red += input[3 * (first_column + x)];
+					green += input[3 * (first_column + x) + 1];
+					blue += input[3 * (first_column + x) + 2];
+					samples++;
+				}
+			}
+			output[3 * column] = (unsigned char) (red / samples);
+			output[3 * column + 1] = (unsigned char) (green / samples);
+			output[3 * column + 2] = (unsigned char) (blue / samples);
+		}
+	}
+}
+
+/* Inferred: box-filter downsampling of masked 32-bit pixels. */
+/* ADDRESS: GOLD 0x0041f000 */
+/* ADDRESS: GOLDDE 0x0041f000 */
+void d3_DownsampleSurface32(unsigned int* destination, unsigned int* source)
+{
+	unsigned int mask;
+	unsigned int rshift;
+	unsigned int gshift;
+	unsigned int bshift;
+	unsigned int row;
+	unsigned int column;
+	unsigned int first_row;
+	unsigned int end_row;
+	unsigned int first_column;
+	unsigned int end_column;
+	unsigned int y;
+	unsigned int x;
+	unsigned int cols;
+	unsigned int red;
+	unsigned int green;
+	unsigned int blue;
+	unsigned int samples;
+	unsigned int* input;
+	unsigned int* output;
+	rshift = 0;
+	mask = source[0x16];
+	while (!(mask & 1)) {
+		rshift++;
+		mask >>= 1;
+	}
+	while (mask) {
+		mask >>= 1;
+	}
+	gshift = 0;
+	mask = source[0x17];
+	while (!(mask & 1)) {
+		gshift++;
+		mask >>= 1;
+	}
+	while (mask) {
+		mask >>= 1;
+	}
+	bshift = 0;
+	mask = source[0x18];
+	while (!(mask & 1)) {
+		bshift++;
+		mask >>= 1;
+	}
+	while (mask) {
+		mask >>= 1;
+	}
+	end_row = 0;
+	for (row = 0; row < destination[2]; row++) {
+		output = (unsigned int*) (destination[9] + destination[4] * row);
+		first_row = end_row;
+		end_row = source[2] * (row + 1) / destination[2];
+		end_column = 0;
+		for (column = 0; column < destination[3]; column++) {
+			first_column = end_column;
+			end_column = source[3] * (column + 1) / destination[3];
+			red = 0;
+			green = 0;
+			blue = 0;
+			cols = end_column - first_column;
+			samples = 0;
+			for (y = 0; y < end_row - first_row; y++) {
+				input = (unsigned int*) (source[9] + source[4] * (first_row + y));
+				for (x = 0; x < cols; x++) {
+					red += (input[first_column + x] & source[0x16]) >> rshift;
+					green += (input[first_column + x] & source[0x17]) >> gshift;
+					blue += (input[first_column + x] & source[0x18]) >> bshift;
+					samples++;
+				}
+			}
+			output[column] = ((blue / samples << bshift) | (green / samples << gshift) | (red / samples << rshift));
+		}
+	}
+}
+
+/* Inferred: scatter source bytes to proportionally scaled coordinates. */
+/* ADDRESS: GOLD 0x0041f220 */
+/* ADDRESS: GOLDDE 0x0041f220 */
+void d3_ScatterSurface8(unsigned int* destination, unsigned int* source)
+{
+	unsigned int row;
+	unsigned int column;
+	unsigned char* input;
+	unsigned char* output;
+	for (row = 0; row < source[2]; row++) {
+		input = (unsigned char*) (source[9] + source[4] * row);
+		output = (unsigned char*) (destination[9] + destination[4] * (destination[2] * row / source[2]));
+		for (column = 0; column < source[3]; column++) {
+			output[destination[3] * column / source[3]] = input[column];
+		}
+	}
+}
+
+/* Bilinear enlargement of a surface: every source pixel spreads over its block of destination pixels.
+ * next_row is half the pitch in all three formats; only for 16-bit pixels is that one row. */
+/* ADDRESS: GOLD 0x0041f2b0 */
+/* ADDRESS: GOLDDE 0x0041f2b0 */
+void d3_UpsampleSurface16(unsigned int* destination, unsigned int* source)
+{
+	unsigned int mask;
+	unsigned int rs, gs, bs;
+	unsigned int row;
+	unsigned int column;
+	unsigned int first_y;
+	unsigned int end_y;
+	unsigned int first_x;
+	unsigned int end_x;
+	unsigned int width;
+	unsigned int height;
+	unsigned int next_row;
+	unsigned int next_column;
+	unsigned int r[4], g[4], b[4];
+	unsigned int left_r, left_g, left_b, right_r, right_g, right_b;
+	unsigned int x;
+	unsigned int y;
+	unsigned short* input;
+	unsigned short* output;
+
+	mask = source[0x16];
+	for (rs = 0; !(mask & 1); rs++) {
+		mask >>= 1;
+	}
+	while (mask) {
+		mask >>= 1;
+	}
+	mask = source[0x17];
+	for (gs = 0; !(mask & 1); gs++) {
+		mask >>= 1;
+	}
+	while (mask) {
+		mask >>= 1;
+	}
+	mask = source[0x18];
+	for (bs = 0; !(mask & 1); bs++) {
+		mask >>= 1;
+	}
+	while (mask) {
+		mask >>= 1;
+	}
+
+	end_y = 0;
+	for (row = 0; row < source[2]; row++) {
+		first_y = end_y;
+		end_y = destination[2] * (row + 1) / source[2];
+		input = (unsigned short*) (source[9] + source[4] * row);
+		end_x = 0;
+		for (column = 0; column < source[3]; column++) {
+			first_x = end_x;
+			end_x = destination[3] * (column + 1) / source[3];
+			width = end_x - first_x;
+			height = end_y - first_y;
+			next_column = column + 1 < source[3] ? 1 : 0;
+			next_row = row + 1 < source[2] ? (int) source[4] >> 1 : 0;
+			r[0] = (input[column] & source[0x16]) >> rs;
+			g[0] = (input[column] & source[0x17]) >> gs;
+			b[0] = (input[column] & source[0x18]) >> bs;
+			r[1] = (input[column + next_column] & source[0x16]) >> rs;
+			g[1] = (input[column + next_column] & source[0x17]) >> gs;
+			b[1] = (input[column + next_column] & source[0x18]) >> bs;
+			r[2] = (input[column + next_row] & source[0x16]) >> rs;
+			g[2] = (input[column + next_row] & source[0x17]) >> gs;
+			b[2] = (input[column + next_row] & source[0x18]) >> bs;
+			r[3] = (input[column + next_row + next_column] & source[0x16]) >> rs;
+			g[3] = (input[column + next_row + next_column] & source[0x17]) >> gs;
+			b[3] = (input[column + next_row + next_column] & source[0x18]) >> bs;
+			for (y = 0; y < height; y++) {
+				left_r = r[0] + (r[2] - r[0]) * y / height;
+				left_g = g[0] + (g[2] - g[0]) * y / height;
+				left_b = b[0] + (b[2] - b[0]) * y / height;
+				right_r = r[1] + (r[3] - r[1]) * y / height;
+				right_g = g[1] + (g[3] - g[1]) * y / height;
+				right_b = b[1] + (b[3] - b[1]) * y / height;
+				output = (unsigned short*) (destination[9] + destination[4] * (first_y + y));
+				for (x = 0; x < width; x++) {
+					output[first_x + x] = (unsigned short) (((left_b + (right_b - left_b) * x / width) << bs) |
+															((left_g + (right_g - left_g) * x / width) << gs) |
+															((left_r + (right_r - left_r) * x / width) << rs));
+				}
+			}
+		}
+	}
+}
+
+/* Inferred: interpolation of 24-bit surface pixels. */
+/* ADDRESS: GOLD 0x0041f800 */
+/* ADDRESS: GOLDDE 0x0041f800 */
+void d3_UpsampleSurface24(unsigned int* destination, unsigned int* source)
+{
+	unsigned int row;
+	unsigned int column;
+	unsigned int first_y;
+	unsigned int end_y;
+	unsigned int first_x;
+	unsigned int end_x;
+	unsigned int width;
+	unsigned int height;
+	unsigned int next_row;
+	unsigned int next_column;
+	unsigned int r[4], g[4], b[4];
+	unsigned int left_r, left_g, left_b, right_r, right_g, right_b;
+	unsigned int x;
+	unsigned int y;
+	unsigned char* input;
+	unsigned char* output;
+
+	end_y = 0;
+	for (row = 0; row < source[2]; row++) {
+		first_y = end_y;
+		end_y = destination[2] * (row + 1) / source[2];
+		input = (unsigned char*) (source[9] + source[4] * row);
+		end_x = 0;
+		for (column = 0; column < source[3]; column++) {
+			first_x = end_x;
+			end_x = destination[3] * (column + 1) / source[3];
+			width = end_x - first_x;
+			height = end_y - first_y;
+			next_column = column + 1 < source[3] ? 1 : 0;
+			next_row = row + 1 < source[2] ? (int) source[4] >> 1 : 0;
+			r[0] = input[3 * column + 0];
+			g[0] = input[3 * column + 1];
+			b[0] = input[3 * column + 2];
+			r[1] = input[3 * (column + next_column) + 0];
+			g[1] = input[3 * (column + next_column) + 1];
+			b[1] = input[3 * (column + next_column) + 2];
+			r[2] = input[next_row + 3 * column + 0];
+			g[2] = input[next_row + 3 * column + 1];
+			b[2] = input[next_row + 3 * column + 2];
+			r[3] = input[next_row + 3 * (column + next_column) + 0];
+			g[3] = input[next_row + 3 * (column + next_column) + 1];
+			b[3] = input[next_row + 3 * (column + next_column) + 2];
+			for (y = 0; y < height; y++) {
+				left_r = r[0] + (r[2] - r[0]) * y / height;
+				left_g = g[0] + (g[2] - g[0]) * y / height;
+				left_b = b[0] + (b[2] - b[0]) * y / height;
+				right_r = r[1] + (r[3] - r[1]) * y / height;
+				right_g = g[1] + (g[3] - g[1]) * y / height;
+				right_b = b[1] + (b[3] - b[1]) * y / height;
+				output = (unsigned char*) (destination[9] + destination[4] * (first_y + y));
+				for (x = 0; x < width; x++) {
+					output[3 * (first_x + x) + 0] = (unsigned char) (left_r + (right_r - left_r) * x / width);
+					output[3 * (first_x + x) + 1] = (unsigned char) (left_g + (right_g - left_g) * x / width);
+					output[3 * (first_x + x) + 2] = (unsigned char) (left_b + (right_b - left_b) * x / width);
+				}
+			}
+		}
+	}
+}
+
+/* Inferred: interpolation of masked 32-bit surface pixels. */
+/* ADDRESS: GOLD 0x0041fc00 */
+/* ADDRESS: GOLDDE 0x0041fc00 */
+void d3_UpsampleSurface32(unsigned int* destination, unsigned int* source)
+{
+	unsigned int mask;
+	unsigned int rs, gs, bs;
+	unsigned int row;
+	unsigned int column;
+	unsigned int first_y;
+	unsigned int end_y;
+	unsigned int first_x;
+	unsigned int end_x;
+	unsigned int width;
+	unsigned int height;
+	unsigned int next_row;
+	unsigned int next_column;
+	unsigned int r[4], g[4], b[4];
+	unsigned int left_r, left_g, left_b, right_r, right_g, right_b;
+	unsigned int x;
+	unsigned int y;
+	unsigned int* input;
+	unsigned int* output;
+
+	mask = source[0x16];
+	for (rs = 0; !(mask & 1); rs++) {
+		mask >>= 1;
+	}
+	while (mask) {
+		mask >>= 1;
+	}
+	mask = source[0x17];
+	for (gs = 0; !(mask & 1); gs++) {
+		mask >>= 1;
+	}
+	while (mask) {
+		mask >>= 1;
+	}
+	mask = source[0x18];
+	for (bs = 0; !(mask & 1); bs++) {
+		mask >>= 1;
+	}
+	while (mask) {
+		mask >>= 1;
+	}
+
+	end_y = 0;
+	for (row = 0; row < source[2]; row++) {
+		first_y = end_y;
+		end_y = destination[2] * (row + 1) / source[2];
+		input = (unsigned int*) (source[9] + source[4] * row);
+		end_x = 0;
+		for (column = 0; column < source[3]; column++) {
+			first_x = end_x;
+			end_x = destination[3] * (column + 1) / source[3];
+			width = end_x - first_x;
+			height = end_y - first_y;
+			next_column = column + 1 < source[3] ? 1 : 0;
+			next_row = row + 1 < source[2] ? (int) source[4] >> 1 : 0;
+			r[0] = (input[column] & source[0x16]) >> rs;
+			g[0] = (input[column] & source[0x17]) >> gs;
+			b[0] = (input[column] & source[0x18]) >> bs;
+			r[1] = (input[column + next_column] & source[0x16]) >> rs;
+			g[1] = (input[column + next_column] & source[0x17]) >> gs;
+			b[1] = (input[column + next_column] & source[0x18]) >> bs;
+			r[2] = (input[column + next_row] & source[0x16]) >> rs;
+			g[2] = (input[column + next_row] & source[0x17]) >> gs;
+			b[2] = (input[column + next_row] & source[0x18]) >> bs;
+			r[3] = (input[column + next_row + next_column] & source[0x16]) >> rs;
+			g[3] = (input[column + next_row + next_column] & source[0x17]) >> gs;
+			b[3] = (input[column + next_row + next_column] & source[0x18]) >> bs;
+			for (y = 0; y < height; y++) {
+				left_r = r[0] + (r[2] - r[0]) * y / height;
+				left_g = g[0] + (g[2] - g[0]) * y / height;
+				left_b = b[0] + (b[2] - b[0]) * y / height;
+				right_r = r[1] + (r[3] - r[1]) * y / height;
+				right_g = g[1] + (g[3] - g[1]) * y / height;
+				right_b = b[1] + (b[3] - b[1]) * y / height;
+				output = (unsigned int*) (destination[9] + destination[4] * (first_y + y));
+				for (x = 0; x < width; x++) {
+					output[first_x + x] =
+						(((left_b + (right_b - left_b) * x / width) << bs) |
+						 ((left_g + (right_g - left_g) * x / width) << gs) |
+						 ((left_r + (right_r - left_r) * x / width) << rs));
+				}
+			}
+		}
+	}
+}
+
+/* Copies or rescales source into destination when both surfaces have the same
+ * pixel format: smaller destinations are downsampled, larger ones upsampled
+ * and equal sizes copied row by row. Only 8-bit indexed, 16, 24 and 32 bit
+ * formats are handled. */
+/* ADDRESS: GOLD 0x00420140 */
+/* ADDRESS: GOLDDE 0x00420140 */
+void d3_ScaleSurface(unsigned int* destination, unsigned int* source)
+{
+	unsigned int bpp;
+	unsigned int srcWidth;
+	unsigned int dstWidth;
+	unsigned int indexed;
+	unsigned int y;
+	char* s;
+	char* d;
+	int n;
+
+	bpp = source[0x15];
+	if (bpp != destination[0x15]) {
+		return;
+	}
+	if (!(source[0x13] & 0x20) && bpp != 16 && bpp != 24 && bpp != 32) {
+		return;
+	}
+	if (destination[3] < source[3]) {
+		if (source[0x13] & 0x20) {
+			d3_ScaleSurface8(destination, source);
+		}
+		else if (bpp == 16) {
+			d3_DownsampleSurface16(destination, source);
+		}
+		else if (bpp == 24) {
+			d3_DownsampleSurface24(destination, source);
+		}
+		else if (bpp == 32) {
+			d3_DownsampleSurface32(destination, source);
+		}
+		return;
+	}
+	if (destination[3] == source[3]) {
+		if (source[0x13] & 0x20) {
+			n = source[3];
+		}
+		else if (bpp == 16) {
+			n = source[3] * 2;
+		}
+		else if (bpp == 24) {
+			n = source[3] * 3;
+		}
+		else if (bpp == 32) {
+			n = source[3] * 4;
+		}
+		for (y = 0; y < destination[3]; y++) {
+			s = (char*) source[9] + source[4] * y;
+			d = (char*) destination[9] + destination[4] * y;
+			/* clang-format off */
+			__asm {
+				mov edi, d
+				mov esi, s
+				mov ebx, n
+				lea ecx, [edi+edi*2]
+				and ecx, 3
+				sub ebx, ecx
+				jle short tail
+				rep movsb
+				mov ecx, ebx
+				and ebx, 3
+				shr ecx, 2
+				rep movsd
+			tail:
+				add ecx, ebx
+				rep movsb
+			}
+			/* clang-format on */
+		}
+		return;
+	}
+	if (source[0x13] & 0x20) {
+		d3_ScatterSurface8(destination, source);
+	}
+	else if (bpp == 16) {
+		d3_UpsampleSurface16(destination, source);
+	}
+	else if (bpp == 24) {
+		d3_UpsampleSurface24(destination, source);
+	}
+	else if (bpp == 32) {
+		d3_UpsampleSurface32(destination, source);
+	}
+}
+
+/* Inferred: expand indexed RGB palette entries to a masked 16-bit surface. */
+/* ADDRESS: GOLD 0x004202d0 */
+/* ADDRESS: GOLDDE 0x004202d0 */
+void d3_ExpandIndexedSurface16(unsigned int* destination, unsigned int* source, unsigned char* palette)
+{
+	unsigned int mask;
+	unsigned int row;
+	unsigned int rs;
+	unsigned int bs;
+	unsigned int gs;
+	unsigned int rb;
+	unsigned int gb;
+	unsigned int bb;
+	unsigned int column;
+	unsigned char* input;
+	unsigned short* output;
+
+	mask = destination[0x16];
+	rs = 0;
+	while (!(mask & 1)) {
+		mask >>= 1;
+		rs++;
+	}
+	rb = 0;
+	while (mask) {
+		mask >>= 1;
+		rb++;
+	}
+	mask = destination[0x17];
+	gs = 0;
+	while (!(mask & 1)) {
+		mask >>= 1;
+		gs++;
+	}
+	gb = 0;
+	while (mask) {
+		mask >>= 1;
+		gb++;
+	}
+	mask = destination[0x18];
+	bs = 0;
+	while (!(mask & 1)) {
+		mask >>= 1;
+		bs++;
+	}
+	bb = 0;
+	while (mask) {
+		mask >>= 1;
+		bb++;
+	}
+
+	for (row = 0; row < source[2]; row++) {
+		input = (unsigned char*) (source[9] + source[4] * row);
+		output = (unsigned short*) (destination[9] + destination[4] * row);
+		for (column = 0; column < source[3]; column++) {
+			output[column] = (unsigned short) ((((unsigned int) palette[input[column] * 4 + 2] >>
+												 (unsigned char) (8 - (unsigned char) bb))
+												<< bs) |
+											   (((unsigned int) palette[input[column] * 4 + 1] >>
+												 (unsigned char) (8 - (unsigned char) gb))
+												<< gs) |
+											   (((unsigned int) palette[input[column] * 4 + 0] >>
+												 (unsigned char) (8 - (unsigned char) rb))
+												<< rs));
+		}
+	}
+}
+
+/* Inferred: convert packed RGB24 pixels to a masked 16-bit surface. */
+/* ADDRESS: GOLD 0x00420450 */
+/* ADDRESS: GOLDDE 0x00420450 */
+void d3_ConvertSurface24To16(unsigned int* destination, unsigned int* source)
+{
+	unsigned int mask;
+	unsigned int rs, gs, bs;
+	unsigned int rb, gb, bb;
+	unsigned int row;
+	unsigned int column;
+	unsigned char* input;
+	unsigned short* output;
+	unsigned char* color;
+	unsigned char shift_r, shift_g, shift_b;
+
+	rs = 0;
+	mask = destination[0x16];
+	while (!(mask & 1)) {
+		mask >>= 1;
+		rs++;
+	}
+	rb = 0;
+	while (mask) {
+		mask >>= 1;
+		rb++;
+	}
+	gs = 0;
+	mask = destination[0x17];
+	while (!(mask & 1)) {
+		mask >>= 1;
+		gs++;
+	}
+	gb = 0;
+	while (mask) {
+		mask >>= 1;
+		gb++;
+	}
+	bs = 0;
+	mask = destination[0x18];
+	while (!(mask & 1)) {
+		mask >>= 1;
+		bs++;
+	}
+	bb = 0;
+	while (mask) {
+		mask >>= 1;
+		bb++;
+	}
+
+	for (row = 0; row < source[2]; row++) {
+		input = (unsigned char*) (source[9] + source[4] * row);
+		output = (unsigned short*) (destination[9] + destination[4] * row);
+		for (column = 0; column < source[3]; column++) {
+			color = input + 3 * column;
+			shift_r = (unsigned char) (8 - rb);
+			shift_g = (unsigned char) (8 - gb);
+			shift_b = (unsigned char) (8 - bb);
+			output[column] = (unsigned short) (((unsigned int) color[1] >> shift_g << gs) |
+											   ((unsigned int) color[2] >> shift_b << bs) |
+											   ((unsigned int) color[0] >> shift_r << rs));
+		}
+	}
+}
+
+/* Copies source rows into destination when both surfaces have the same size,
+ * converting 8-bit indexed or 24-bit source pixels to 16-bit when the formats
+ * differ. Other format pairs are left unchanged. */
+/* ADDRESS: GOLD 0x004205c0 */
+/* ADDRESS: GOLDDE 0x004205c0 */
+void d3_ConvertSurfaceFormat(
+	unsigned int* destination,
+	void* dstPalette,
+	unsigned int* source,
+	unsigned char* srcPalette
+)
+{
+	unsigned int width;
+	unsigned int srcBpp;
+	unsigned int dstBpp;
+
+	unsigned int y;
+	char* d;
+	char* s;
+	int n;
+
+	width = source[3];
+	if (width != destination[3]) {
+		return;
+	}
+	if (source[2] != destination[2]) {
+		return;
+	}
+	srcBpp = source[0x15];
+	dstBpp = destination[0x15];
+	if (srcBpp != dstBpp) {
+
+		if (!(source[0x13] & 0x20) || !(((unsigned char*) destination)[0x4c] & 0x20)) {
+			if ((source[0x13] & 0x20) && dstBpp == 16) {
+				d3_ExpandIndexedSurface16(destination, source, srcPalette);
+				return;
+			}
+			if (srcBpp == 24 && dstBpp == 16) {
+				d3_ConvertSurface24To16(destination, source);
+			}
+			return;
+		}
+	}
+	if (((unsigned char*) source)[0x4c] & 0x20) {
+		n = width;
+	}
+	else if (srcBpp == 16) {
+		n = width * 2;
+	}
+	else if (srcBpp == 24) {
+		n = width * 3;
+	}
+	else if (srcBpp == 32) {
+		n = width * 4;
+	}
+	else {
+		return;
+	}
+	for (y = 0; y < source[2]; y++) {
+		s = (char*) source[9] + source[4] * y;
+		d = (char*) destination[9] + destination[4] * y;
+		/* clang-format off */
+		__asm {
+			mov edi, d
+			mov esi, s
+			mov ebx, n
+			lea ecx, [edi+edi*2]
+			and ecx, 3
+			sub ebx, ecx
+			jle short tail
+			rep movsb
+			mov ecx, ebx
+			and ebx, 3
+			shr ecx, 2
+			rep movsd
+		tail:
+			add ecx, ebx
+			rep movsb
+		}
+		/* clang-format on */
+	}
 }

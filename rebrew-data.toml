@@ -26589,7 +26589,7 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "int"
 name = "hst_HistoryTextBase"
 section = ".data"
-file = "src/Develop/DieGildeAddOn/game/hst_scroll_cmds.c"
+file = "src/Develop/DieGildeAddOn/game/hst_event_handlers.c"
 note = "Type conflict canonicalized: majority .c declaration 'int' (9 of 10 .c files)."
 updated_by = "rehome"
 updated_at = "2026-12-26T03:29:50+00:00"
@@ -26608,7 +26608,7 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "char"
 name = "hst_HistoryTextActive"
 section = ".bss"
-file = "src/Develop/DieGildeAddOn/game/hst_scroll_cmds.c"
+file = "src/Develop/DieGildeAddOn/game/hst_event_handlers.c"
 note = "Type conflict canonicalized: majority .c declaration 'char' (4 of 5 .c files)."
 updated_by = "rehome"
 updated_at = "2026-12-26T03:29:50+00:00"
@@ -42116,7 +42116,7 @@ size = 15
 section = ".data"
 updated_by = "rehome"
 updated_at = "2026-12-26T00:36:49+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c"
+file = "src/Develop/DieGildeAddOn/game/hst_event_handlers.c"
 moved_from = "src/Develop/DieGildeAddOn/game/hst_ParseContext.c"
 
 ["GOLDTL.0x00681140"]
@@ -62540,7 +62540,7 @@ size = 15
 section = ".data"
 updated_by = "rehome"
 updated_at = "2026-12-26T00:36:49+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c"
+file = "src/Develop/DieGildeAddOn/game/hst_event_handlers.c"
 moved_from = "src/Develop/DieGildeAddOn/game/hst_ParseContext.c"
 
 ["GOLDDETL.0x0062b790"]
@@ -165353,7 +165353,7 @@ section = ".data"
 kind = "DATA"
 updated_by = "rehome"
 updated_at = "2026-12-26T00:36:49+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c"
+file = "src/Develop/DieGildeAddOn/game/hst_event_handlers.c"
 moved_from = "src/Develop/DieGildeAddOn/game/hst_ParseContext.c"
 
 ["GOLD.0x005fb5b4"]
@@ -165486,7 +165486,7 @@ section = ".data"
 kind = "DATA"
 updated_by = "rehome"
 updated_at = "2026-12-26T00:36:49+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c"
+file = "src/Develop/DieGildeAddOn/game/hst_event_handlers.c"
 moved_from = "src/Develop/DieGildeAddOn/game/hst_ParseContext.c"
 
 ["GOLDDE.0x005fb5b4"]
@@ -190809,7 +190809,7 @@ size = 108
 section = ".data"
 updated_by = "data"
 updated_at = "2026-12-24T20:59:28+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c"
+file = "src/Develop/DieGildeAddOn/game/hst_event_handlers.c"
 
 ["GOLDTL.0x006a2938"]
 type = "float[56]"
@@ -191308,7 +191308,7 @@ size = 108
 section = ".data"
 updated_by = "data"
 updated_at = "2026-12-24T20:59:33+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c"
+file = "src/Develop/DieGildeAddOn/game/hst_event_handlers.c"
 
 ["GOLD.0x00631148"]
 type = "char[52]"
@@ -191856,7 +191856,7 @@ size = 108
 section = ".data"
 updated_by = "data"
 updated_at = "2026-12-24T20:59:31+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c"
+file = "src/Develop/DieGildeAddOn/game/hst_event_handlers.c"
 
 ["GOLDDETL.0x0064ce70"]
 type = "float[56]"
@@ -192272,7 +192272,7 @@ size = 108
 section = ".data"
 updated_by = "data"
 updated_at = "2026-12-24T20:59:35+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c"
+file = "src/Develop/DieGildeAddOn/game/hst_event_handlers.c"
 
 ["GOLDDE.0x00623be0"]
 type = "float[56]"
@@ -193326,7 +193326,7 @@ type = "HST_HANDLER[15]"
 name = "hst_ContextHandlers"
 size = 60
 section = ".data"
-file = "src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c"
+file = "src/Develop/DieGildeAddOn/game/hst_event_handlers.c"
 updated_by = "rehome"
 updated_at = "2026-12-26T00:36:49+00:00"
 moved_from = "src/Develop/DieGildeAddOn/game/hst_ParseContext.c"
@@ -193336,7 +193336,7 @@ type = "HST_HANDLER[15]"
 name = "hst_ContextHandlers"
 size = 60
 section = ".data"
-file = "src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c"
+file = "src/Develop/DieGildeAddOn/game/hst_event_handlers.c"
 updated_by = "rehome"
 updated_at = "2026-12-26T00:36:49+00:00"
 moved_from = "src/Develop/DieGildeAddOn/game/hst_ParseContext.c"
@@ -193346,7 +193346,7 @@ type = "HST_HANDLER[15]"
 name = "hst_ContextHandlers"
 size = 60
 section = ".data"
-file = "src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c"
+file = "src/Develop/DieGildeAddOn/game/hst_event_handlers.c"
 updated_by = "rehome"
 updated_at = "2026-12-26T00:36:49+00:00"
 moved_from = "src/Develop/DieGildeAddOn/game/hst_ParseContext.c"
@@ -193356,7 +193356,7 @@ type = "HST_HANDLER[15]"
 name = "hst_ContextHandlers"
 size = 60
 section = ".data"
-file = "src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c"
+file = "src/Develop/DieGildeAddOn/game/hst_event_handlers.c"
 updated_by = "rehome"
 updated_at = "2026-12-26T00:36:49+00:00"
 moved_from = "src/Develop/DieGildeAddOn/game/hst_ParseContext.c"
