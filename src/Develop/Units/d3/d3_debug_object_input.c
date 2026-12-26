@@ -1,38 +1,494 @@
+/* clang-format off */
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_camera.h"
+#include "Develop/Units/d3/d3_d3d_device.h"
+#include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/d3/d3_object_view_tl.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
+
 #include <math.h>
 
 typedef unsigned char u8;
 
-extern int d3_DebugSelectedNode;
-extern int d3_DebugLightAxisMode;
-#include "Develop/DieGildeAddOn/game/game_data.h"
+static const float FreeCamScaleStep = 30.0f;
+static const float FreeCamScaleMax = 3.0f;
 static const float DebugScaleBias = 1.0f;
 static const float DebugScaleMax = 3.0f;
 static const float DebugScaleStep = 30.0f;
-extern int d3_ScreenWidth;
-extern int d3_ScreenHeight;
+
+extern unsigned char d3_NoTextures;
+extern char d3_DebugHotkeyLastScancode;
+extern char d3_QuadViewEnabled;
+extern char io_KeyDownTable[]; /* key-down table, indexed by DirectInput scan code */
 extern char io_ShiftKeyDown;
 extern char io_LeftControlKeyDown;
-extern char d3_DebugMouseAxisXEnabled;
-extern char d3_DebugMouseAxisYEnabled;
-extern int d3_DebugObjLastMouseX;
-extern int d3_DebugObjLastMouseY;
-extern int d3_DebugObjLeftDragActive;
-extern int d3_DebugObjRightDragActive;
+extern char io_TabKeyDown;
 extern int d3_TopViewCamera;
 extern int d3_FrontViewCamera;
 extern int d3_SideViewCamera;
 extern int d3_MegaCamera;
+extern int d3_DebugObjLastMouseX;
+extern int d3_DebugObjLastMouseY;
+extern int d3_DebugObjLeftDragActive;
+extern int d3_DebugObjRightDragActive;
 
-int d3_SelectDebugLightAxis(int a);
-int d3_StepObjectBasisTransform(int self, float* dir, float* view, int pos, float* outA, float* outB);
-void d3_SetNodePosition(int h, float* p);
-void d3_SetObjectRotation(int h, float* p);
+void d3_SetFogEnabled(char on);
+void d3_TraverseSceneObjects(int list, char* p, int mask, void (*fn)(char*));
+void d3_InvalidateSceneRenderCache(unsigned char a);
+void io_SetMouseCursorPos(int x, int y);
+char d3_StepObjectBasisTransform(void* selfArg, float* dir, float* pos, void* view, float* outA, float* outB);
+void d3_SetNodePosition(int h, void* p);
+void d3_SetObjectRotation(int h, void* p);
 void UpdateSceneLighting(int a);
-int d3_HandleDebugCameraHotkeys(void);
+int d3_SelectDebugLightAxis(int a);
+char d3_HandleDebugCameraHotkeys(void);
 
-extern char io_KeyDownTable[]; /* key-down table, indexed by DirectInput scan code */
-extern char d3_QuadViewEnabled;
+#define FREE_CAMERA_MIN(a, b) (((a) < (b)) ? (a) : (b))
 #define DEBUG_INPUT_MIN(a, b) (((a) < (b)) ? (a) : (b))
+
+/* --- d3_HandleDebugCameraHotkeys.c --- */
+/* ADDRESS: GOLDTL 0x00448b10 */
+char d3_HandleDebugCameraHotkeys(void)
+{
+	unsigned char flags[8];
+	char* node;
+	void* dst;
+	int count;
+	int redraw;
+
+	if (io_LastKeyScancode != d3_DebugHotkeyLastScancode) {
+		count = 8;
+		dst = flags;
+#ifdef NOASM
+		{
+			char* copy_dst_ = (char*) (dst);
+			const char* copy_src_ = (const char*) (&d3_RenderQualityFlags);
+			int copy_len_ = (int) (count);
+
+			while (copy_len_-- > 0) {
+				*copy_dst_++ = *copy_src_++;
+			}
+		}
+#else
+		/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+		 * destination boundary, then dwords, then the tail. Inputs: edi
+		 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+		 * edi; the compiler saves the ebx, esi and edi it sees used. Asm
+		 * because the original likely used an inline asm copy macro, and no
+		 * MSVC 6 memcpy spelling emits this sequence (docs/handwritten-
+		 * asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, dst                          ; edi = destination
+			mov esi, offset d3_RenderQualityFlags ; esi = source
+			mov ebx, count                        ; ebx = byte count
+			lea ecx, [edi+edi*2]                  ; ecx = 3 * destination
+			and ecx, 3                            ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx                          ; bytes left after the head
+			jle short L_copy_tail                 ; too short for the aligned path: do it all bytewise
+			rep movsb                             ; copy one byte at a time
+			mov ecx, ebx                          ; ecx = bytes after the head
+			and ebx, 3                            ; ebx = tail bytes
+			shr ecx, 2                            ; ecx = whole dwords
+			rep movsd                             ; copy four bytes at a time
+		L_copy_tail:
+			add ecx, ebx                          ; ecx = remaining bytes
+			rep movsb                             ; copy one byte at a time
+		}
+		/* clang-format on */
+#endif
+		d3_DebugHotkeyLastScancode = io_LastKeyScancode;
+		redraw = 0;
+		switch ((unsigned char) io_LastKeyScancode) {
+		case 0x30:
+			flags[0] ^= ((unsigned char) (~(flags[0] >> 1) << 1) ^ flags[0]) & 2;
+			redraw = 1;
+			break;
+		case 0x2e:
+			node = d3_ActiveCamera;
+			if (d3_DebugSelectedNode == (int) node) {
+				for (node = d3_ObjectListHead; *(int*) (node + 0x218) != 4; node = d3_GetNextSceneNode(node)) {
+					if (node == d3_SceneRootSentinel) {
+						return 0;
+					}
+				}
+				if (node == d3_SceneRootSentinel) {
+					return 0;
+				}
+			}
+			d3_DebugSelectedNode = (int) node;
+			return 0;
+		case 0x1f:
+			if (flags[0] & 0x1c) {
+				if (d3_ShadowRenderEnabled) {
+					flags[0] &= 0xe3;
+				}
+				else {
+					d3_ShadowRenderEnabled = 1;
+				}
+			}
+			else {
+				d3_ShadowRenderEnabled = 0;
+				flags[0] = (flags[0] & 0xe7) | 4;
+			}
+			d3_TraverseSceneObjects(d3_ActiveScene, 0, 0x1ff, d3_ClearAuxSlotState);
+			redraw = 1;
+			break;
+		case 0x14:
+			d3_NoTextures = !d3_NoTextures;
+			break;
+		case 0x15:
+			d3_SetFogEnabled(!d3_WBufferEnabled);
+			break;
+		}
+		if (redraw) {
+			d3_InvalidateSceneRenderCache(0);
+			d3_ResetRenderStates(flags);
+		}
+	}
+	return 0;
+}
+
+/* --- d3_StepObjectBasisTransform.c --- */
+extern int CompareVector3WithinTolerance(float*, float*, float);
+extern void d3_ComposeObserverMatrix(void*, void*, int, float*);
+extern float* __stdcall D3DXMatrixTranspose(float*, const float*);
+extern void d3_BuildEulerRotationMatrix(float*, float*);
+extern float* __stdcall D3DXMatrixMultiply(float*, const float*, const float*);
+extern void d3_MatrixToEulerAngles(float*, float*);
+extern const float d3_UnitAxisVectors[3];
+
+typedef struct STEP_VEC4 {
+	float x;
+	float y;
+	float z;
+	float w;
+} STEP_VEC4;
+
+/* Project one entity point through the active camera basis. The view matrix is built from the
+ * entity's own view object (or the pass-through view when it has none), the direction vector is
+ * rotated into that basis and both out-points receive the tracker and the position marker. */
+/* ADDRESS: GOLDTL 0x00448cc0 */
+char d3_StepObjectBasisTransform(void* selfArg, float* dir, float* pos, void* view, float* outA, float* outB)
+{
+	D3_OBJECT_VIEW_TL* self = (D3_OBJECT_VIEW_TL*) selfArg;
+	STEP_VEC4 t;
+	STEP_VEC4 v;
+	float m[4][4];
+	float p[16];
+	float q[16];
+	float r[16];
+	float x;
+	float y;
+	float z;
+	float len;
+	float s;
+	float c;
+	float ang;
+	unsigned char same;
+	unsigned char valid;
+	unsigned char written;
+	unsigned char flag;
+
+	v.x = 0.0f;
+	v.y = 0.0f;
+	v.z = 0.0f;
+	v.w = 0.0f;
+	same = (CompareVector3WithinTolerance(dir, &v.x, 0.001f) == 0);
+	written = 0;
+	valid = (CompareVector3WithinTolerance(pos, &v.x, 0.001f) == 0 && self->flags2.s32 != 0);
+	flag = 0;
+	if (self->eltern.s32 != 0) {
+		d3_ComposeObserverMatrix(self->eltern.vp, ((self->flags0.u8 & 0x20) ? 0 : view), 1, p);
+		D3DXMatrixTranspose(m[0], p);
+	}
+	else {
+		D3DXMatrixTranspose(m[0], (float*) ((unsigned char*) view + 0x18c));
+	}
+	if (self->flags2.s32 == 3) {
+		if (valid) {
+			outB[0] = self->rotationX.f32 + pos[0];
+			outB[1] = self->rotationY.f32 + pos[1];
+			outB[2] = self->rotationZ.f32 + pos[2];
+			flag = 1;
+		}
+		if (same) {
+			if (((unsigned char*) self) == *(unsigned char**) &d3_MegaCamera && d3_QuadViewEnabled == 0) {
+				t.x =
+					m[0][0] * d3_UnitAxisVectors[0] + m[1][0] * d3_UnitAxisVectors[1] + m[2][0] * d3_UnitAxisVectors[2];
+				z = m[2][2];
+				t.z = m[0][2] * d3_UnitAxisVectors[0] + m[1][2] * d3_UnitAxisVectors[1] + z * d3_UnitAxisVectors[2];
+				t.y = 0.0f;
+				len = sqrt(t.x * t.x + t.z * t.z);
+				if (len < 0.1f) {
+					y = dir[1];
+					t.x = dir[0];
+					t.y = y;
+					x = t.x * m[0][0] + t.y * m[1][0] + 0.0f * m[2][0];
+					c = t.x;
+					z = t.y * m[1][2];
+					z += c * m[0][2];
+					z += 0.0f * m[2][2];
+				}
+				else {
+					ang = -d3_WrapYawDelta((int) d3_UnitAxisVectors, (int) &t.x);
+					y = dir[1];
+					t.x = dir[0];
+					t.z = y;
+					s = (float) sin(ang);
+					c = (float) cos(ang);
+					x = c * t.x;
+					x += s * t.z;
+					z = c * t.z - s * t.x;
+				}
+				outA[0] = x + self->positionX.f32;
+				outA[1] = self->positionY.f32;
+				outA[2] = z + self->positionZ.f32;
+				t.x = 0.0f;
+				t.y = dir[2];
+				t.z = 0.0f;
+				outA[0] = t.x + outA[0];
+				outA[1] = t.y + outA[1];
+				outA[2] = t.z + outA[2];
+			}
+			else {
+				x = m[2][0] * dir[2];
+				x += m[0][0] * dir[0];
+				x += m[1][0] * dir[1];
+				t.x = x;
+				y = m[2][1] * dir[2];
+				y += m[0][1] * dir[0];
+				y += m[1][1] * dir[1];
+				t.y = y;
+				z = m[2][2] * dir[2];
+				z += m[0][2] * dir[0];
+				z += m[1][2] * dir[1];
+				t.z = z;
+				outA[0] = t.x + self->positionX.f32;
+				outA[1] = t.y + self->positionY.f32;
+				outA[2] = t.z + self->positionZ.f32;
+			}
+			written = 1;
+		}
+	}
+	else {
+		if (same) {
+			x = m[2][0] * dir[2];
+			x += m[0][0] * dir[0];
+			x += m[1][0] * dir[1];
+			t.x = x;
+			y = m[2][1] * dir[2];
+			y += m[0][1] * dir[0];
+			y += m[1][1] * dir[1];
+			t.y = y;
+			z = m[2][2] * dir[2];
+			z += m[0][2] * dir[0];
+			z += m[1][2] * dir[1];
+			t.z = z;
+			written = 1;
+			outA[0] = t.x + self->positionX.f32;
+			outA[1] = t.y + self->positionY.f32;
+			outA[2] = t.z + self->positionZ.f32;
+		}
+		if (valid) {
+			d3_ComposeObserverMatrix(self, ((self->flags0.u8 & 0x20) ? 0 : view), 1, p);
+			d3_BuildEulerRotationMatrix(pos, r);
+			D3DXMatrixMultiply(q, p, r);
+			if (!(self->flags0.u8 & 0x20)) {
+				D3DXMatrixMultiply(p, q, m[0]);
+				d3_MatrixToEulerAngles(p, outB);
+			}
+			else {
+				d3_MatrixToEulerAngles(q, outB);
+			}
+			flag = 1;
+		}
+	}
+	return (flag << 1) | written;
+}
+
+/* --- d3_GetDefaultCameraInputResult.c --- */
+/* ADDRESS: GOLDTL 0x00449120 */
+char d3_GetDefaultCameraInputResult(void)
+{
+	return 0;
+}
+
+/* --- d3_UpdateFreeCameraInput.c --- */
+/* ADDRESS: GOLDTL 0x00449130 */
+char d3_UpdateFreeCameraInput(void)
+{
+	char position_or_input_changed;
+	char rotation_changed;
+	char alternate_axis_modifier;
+	char shift_down;
+	int mouse_delta_y;
+	int mouse_delta_x;
+	float horizontal_drag_delta;
+	float vertical_orbit_delta;
+	float vertical_drag_delta;
+	float horizontal_orbit_delta;
+	float horizontal_ratio;
+	float vertical_ratio;
+	float horizontal_drag_scale;
+	float vertical_drag_scale;
+	float motion[3];
+	char new_rotation[12];
+	float rotate[4];
+	char new_position[16];
+
+	position_or_input_changed = 0;
+	rotation_changed = 0;
+	if (d3_DebugSelectedNode == 0) {
+		return 0;
+	}
+	shift_down = io_ShiftKeyDown;
+	motion[0] = 0.0f;
+	motion[1] = 0.0f;
+	motion[2] = 0.0f;
+	rotate[0] = 0.0f;
+	rotate[1] = 0.0f;
+	rotate[2] = 0.0f;
+	alternate_axis_modifier = io_LeftControlKeyDown;
+	vertical_drag_delta = 0.0f;
+	horizontal_drag_delta = 0.0f;
+	vertical_orbit_delta = 0.0f;
+	horizontal_orbit_delta = 0.0f;
+	if (io_LeftButtonPressed != 0) {
+		d3_FreeCamLastMouseX = io_ActiveCursorX;
+		d3_FreeCamLastMouseY = io_ActiveCursorY;
+	}
+	else if (
+		io_LeftButtonHeld != 0 && *(int*) (d3_DebugSelectedNode + 0x218) != 0 &&
+		*(int*) (d3_DebugSelectedNode + 0x218) < 5 && d3_DebugSelectedNode != d3_TopViewCamera &&
+		d3_DebugSelectedNode != d3_FrontViewCamera && d3_DebugSelectedNode != d3_SideViewCamera
+	) {
+		if (CursorOsBypass != 0) {
+			CursorOsBypass = 0;
+			d2_ToggleMouseClipBounds(0);
+		}
+		if (d3_DebugMouseAxisXEnabled != 0) {
+			rotation_changed = 1;
+			mouse_delta_x = (int) ((short*) io_PolledCursorState)[0] - d3_FreeCamLastMouseX;
+		}
+		else {
+			mouse_delta_x = 0;
+		}
+		if (d3_DebugMouseAxisYEnabled != 0) {
+			rotation_changed = 1;
+			mouse_delta_y = (int) ((short*) io_PolledCursorState)[1] - d3_FreeCamLastMouseY;
+		}
+		else {
+			mouse_delta_y = 0;
+		}
+		d3_FreeCamLastMouseX = ((short*) io_PolledCursorState)[0];
+		d3_FreeCamLastMouseY = ((short*) io_PolledCursorState)[1];
+		horizontal_orbit_delta = (float) mouse_delta_x / (unsigned int) d3_ScreenWidth * 3.1415927f;
+		vertical_orbit_delta = (float) mouse_delta_y / (unsigned int) d3_ScreenHeight * 3.1415927f;
+	}
+	if (io_RightButtonPressed != 0) {
+		d3_FreeCamLastMouseX = ((short*) io_PolledCursorState)[0];
+		d3_FreeCamLastMouseY = ((short*) io_PolledCursorState)[1];
+	}
+	else if (io_RightButtonHeld != 0) {
+		if (CursorOsBypass != 0) {
+			CursorOsBypass = 0;
+			d2_ToggleMouseClipBounds(0);
+		}
+		if (d3_DebugMouseAxisXEnabled != 0) {
+			position_or_input_changed = 1;
+			mouse_delta_x = (int) ((short*) io_PolledCursorState)[0] - d3_FreeCamLastMouseX;
+		}
+		else {
+			mouse_delta_x = 0;
+		}
+		if (d3_DebugMouseAxisYEnabled != 0) {
+			position_or_input_changed = 1;
+			mouse_delta_y = (int) ((short*) io_PolledCursorState)[1] - d3_FreeCamLastMouseY;
+		}
+		else {
+			mouse_delta_y = 0;
+		}
+		d3_FreeCamLastMouseX = ((short*) io_PolledCursorState)[0];
+		d3_FreeCamLastMouseY = ((short*) io_PolledCursorState)[1];
+		horizontal_ratio = (float) mouse_delta_x / (float) (unsigned int) d3_ScreenWidth;
+		vertical_ratio = (float) mouse_delta_y / (float) (unsigned int) d3_ScreenHeight;
+		horizontal_drag_scale = FREE_CAMERA_MIN(
+			FreeCamScaleMax,
+			(fabs((double) mouse_delta_x) + 1.0) * FreeCamScaleStep / (float) (unsigned int) d3_ScreenWidth
+		);
+		vertical_drag_scale = FREE_CAMERA_MIN(
+			FreeCamScaleMax,
+			(fabs((double) mouse_delta_y) + 1.0) * FreeCamScaleStep / (float) (unsigned int) d3_ScreenHeight
+		);
+		horizontal_drag_delta = horizontal_drag_scale * horizontal_ratio * 256.0f;
+		vertical_drag_delta = vertical_drag_scale * vertical_ratio * -256.0f;
+	}
+	if (io_RightButtonHeld == 0 && io_LeftButtonHeld == 0 && CursorOsBypass == 0) {
+		CursorOsBypass = 1;
+		d2_ToggleMouseClipBounds(1);
+		io_SetMouseCursorPos(io_ActiveCursorX, io_ActiveCursorY);
+	}
+	if (io_MouseWheelDown != 0) {
+		rotate[2] = rotate[2] + 100.0f;
+		position_or_input_changed = 1;
+	}
+	else if (io_MouseWheelUp != 0) {
+		rotate[2] = rotate[2] - 100.0f;
+		position_or_input_changed = 1;
+	}
+	if (io_TabKeyDown != 0) {
+		position_or_input_changed = 1;
+	}
+	else if (position_or_input_changed == 0 && rotation_changed == 0) {
+		goto check_lighting_and_hotkeys;
+	}
+	if (shift_down != 0 || alternate_axis_modifier != 0) {
+		motion[2] = horizontal_orbit_delta;
+	}
+	else {
+		motion[0] = vertical_orbit_delta;
+		motion[1] = horizontal_orbit_delta;
+	}
+	if (shift_down != 0 || alternate_axis_modifier != 0) {
+		rotate[2] = vertical_drag_delta;
+	}
+	else {
+		rotate[0] = horizontal_drag_delta;
+		rotate[1] = (float) ((unsigned char) io_TabKeyDown * 0x28) + vertical_drag_delta;
+	}
+	if (position_or_input_changed != 0 || rotation_changed != 0) {
+		char transform_change_flags = d3_StepObjectBasisTransform(
+			(void*) d3_DebugSelectedNode,
+			rotate,
+			motion,
+			d3_ActiveCamera,
+			(float*) new_position,
+			(float*) new_rotation
+		);
+		rotation_changed = ((unsigned char) transform_change_flags >> 1);
+		position_or_input_changed = transform_change_flags & 1;
+		if (position_or_input_changed != 0) {
+			d3_SetNodePosition(d3_DebugSelectedNode, new_position);
+		}
+		if (rotation_changed != 0) {
+			d3_SetObjectRotation(d3_DebugSelectedNode, new_rotation);
+		}
+	}
+check_lighting_and_hotkeys:
+	if (io_LeftButtonClicked != 0) {
+		UpdateSceneLighting(0);
+		position_or_input_changed = 1;
+	}
+	if (io_RightButtonReleased != 0) {
+		UpdateSceneLighting(0);
+		position_or_input_changed = 1;
+	}
+	return (d3_HandleDebugCameraHotkeys() | position_or_input_changed) || rotation_changed;
+}
+
+/* --- d3_debug_object_input.c --- */
 /* ADDRESS: GOLDTL 0x00449600 */
 int d3_SelectDebugLightAxis(int a1)
 {
@@ -213,7 +669,7 @@ char d3_HandleDebugObjectInput(void)
 				p34[1] = f04;
 			}
 		}
-		dirty = d3_StepObjectBasisTransform(d3_DebugSelectedNode, p34, p28, handle, p44, a18);
+		dirty = d3_StepObjectBasisTransform((void*) d3_DebugSelectedNode, p34, p28, (void*) handle, p44, a18);
 		changed = (u8) dirty >> 1;
 		dirty &= 1;
 		if (dirty != 0) {

@@ -194049,12 +194049,13 @@ measured_at = "2026-12-24T21:43:19+00:00"
 size = 91
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d3/d3_ScheduleActionTimer.c"
+updated_at = "2026-12-26T00:22:53+00:00"
+file = "src/Develop/Units/d3/d3_action_timers.c"
 symbol = "_d3_ScheduleActionTimer"
 kind = "FUNCTION"
 name = "d3_ScheduleActionTimer"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ScheduleActionTimer.c"
 
 ["GOLD.0x004cedc0".verification]
 source_hash = "60dbeeb45a9e0cc44ac08a105be2070dd59d985786bff6e44af94ae76e6db973"
@@ -194199,13 +194200,14 @@ updated_by = "test"
 ["GOLD.0x004cef80"]
 size = 29
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-24T20:27:35+00:00"
-file = "src/Develop/Units/d3/d3_ResetActionTimers.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:22:59+00:00"
+file = "src/Develop/Units/d3/d3_action_timers.c"
 name = "d3_ResetActionTimers"
 symbol = "_d3_ResetActionTimers"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ResetActionTimers.c"
 
 ["GOLD.0x004cef80".verification]
 source_hash = "8fa896d83b612b0710a5e8f54100e9a05bf77fe86adf9358c7d96e116bb30f18"
@@ -194309,12 +194311,13 @@ kind = "FUNCTION"
 size = 51
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d3/d3_ClearActionTimers.c"
+updated_at = "2026-12-26T00:23:04+00:00"
+file = "src/Develop/Units/d3/d3_action_timers.c"
 symbol = "_d3_ClearActionTimers"
 kind = "FUNCTION"
 name = "d3_ClearActionTimers"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ClearActionTimers.c"
 
 ["GOLD.0x004cefa0".verification]
 source_hash = "550c981a8194de98f49c85294298c341ea72b7933d596b00adcaa0f1aaf78747"
@@ -196973,12 +196976,13 @@ updated_by = "test"
 size = 50
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d3/d3_CollectEscapePointsCallback.c"
+updated_at = "2026-12-26T00:23:10+00:00"
+file = "src/Develop/Units/d3/d3_node_queries.c"
 symbol = "_d3_CollectEscapePointsCallback"
 kind = "FUNCTION"
 name = "d3_CollectEscapePointsCallback"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CollectEscapePointsCallback.c"
 
 ["GOLD.0x004d2450".verification]
 source_hash = "cd73fd5e0ce3921618687cbea86874ec0320e9822fbcf172cd9dd53109a55835"
@@ -197006,12 +197010,13 @@ measured_at = "2026-12-24T22:14:51+00:00"
 size = 184
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d3/d3_FindNearestEscapeNode.c"
+updated_at = "2026-12-26T00:23:16+00:00"
+file = "src/Develop/Units/d3/d3_node_queries.c"
 symbol = "_d3_FindNearestEscapeNode"
 kind = "FUNCTION"
 name = "d3_FindNearestEscapeNode"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_FindNearestEscapeNode.c"
 
 ["GOLD.0x004d2490".verification]
 source_hash = "c0f48270708fcf1bedda5b5b94d29303c37931bd51a1addcdc6582931f999695"
@@ -197039,13 +197044,13 @@ measured_at = "2026-12-24T22:14:51+00:00"
 size = 75
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:15:05+00:00"
-file = "src/Develop/Units/d3/d3_CollectEnemyWareNode.c"
+updated_at = "2026-12-26T00:23:22+00:00"
+file = "src/Develop/Units/d3/d3_node_queries.c"
 name = "d3_CollectEnemyWareNode"
 symbol = "_d3_CollectEnemyWareNode"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_CollectMismatchedWareObjects.c"
+moved_from = "src/Develop/Units/d3/d3_CollectEnemyWareNode.c"
 
 ["GOLD.0x004d2550".verification]
 source_hash = "d86630154a332f8c33e69b9c61686cc4764900e69a78ddb756fbc9750180d8df"
@@ -197138,12 +197143,13 @@ kind = "FUNCTION"
 size = 170
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d3/d3_FindNearestEnemyWare.c"
+updated_at = "2026-12-26T00:23:28+00:00"
+file = "src/Develop/Units/d3/d3_node_queries.c"
 symbol = "_d3_FindNearestEnemyWare"
 kind = "FUNCTION"
 name = "d3_FindNearestEnemyWare"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_FindNearestEnemyWare.c"
 
 ["GOLD.0x004d25a0".verification]
 source_hash = "563832e8ea8b23e11e8a3de46973cf787552d0f5c2fae59505d49a424d9932a3"
@@ -197170,13 +197176,14 @@ measured_at = "2026-12-24T22:14:51+00:00"
 ["GOLD.0x004d2650"]
 size = 47
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T22:23:30+00:00"
-file = "src/Develop/Units/d3/d3_CollectConquerNode.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:23:33+00:00"
+file = "src/Develop/Units/d3/d3_node_queries.c"
 name = "d3_CollectConquerNode"
 symbol = "_d3_CollectConquerNode"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CollectConquerNode.c"
 
 ["GOLD.0x004d2650".verification]
 source_hash = "1d34c946a037b086e9bece28bce93b40cb14f8ef92f96fe29c9368a48dad68ca"
@@ -197286,13 +197293,14 @@ kind = "FUNCTION"
 ["GOLD.0x004d2680"]
 size = 285
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T16:03:21+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:25:36+00:00"
 file = "src/Develop/Units/d3/d3_FindNearestConquerNode.c"
 name = "d3_FindNearestConquerNode"
 symbol = "_d3_FindNearestConquerNode"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_node_queries.c"
 
 ["GOLD.0x004d2680".verification]
 source_hash = "ecfb0ae2751b6c3b97e6b660e0ad5fc2f9dbfde39375d924d920ce6587017c49"
@@ -453326,13 +453334,14 @@ measured_at = "2026-12-24T21:44:57+00:00"
 ["GOLDDE.0x004cedc0"]
 size = 91
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d3/d3_ScheduleActionTimer.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:22:53+00:00"
+file = "src/Develop/Units/d3/d3_action_timers.c"
 name = "d3_ScheduleActionTimer"
 kind = "FUNCTION"
 symbol = "_d3_ScheduleActionTimer"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ScheduleActionTimer.c"
 
 ["GOLDDE.0x004cedc0".verification]
 source_hash = "60dbeeb45a9e0cc44ac08a105be2070dd59d985786bff6e44af94ae76e6db973"
@@ -453393,13 +453402,14 @@ measured_at = "2026-12-24T22:16:24+00:00"
 ["GOLDDE.0x004cef80"]
 size = 29
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-24T20:29:33+00:00"
-file = "src/Develop/Units/d3/d3_ResetActionTimers.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:22:59+00:00"
+file = "src/Develop/Units/d3/d3_action_timers.c"
 name = "d3_ResetActionTimers"
 kind = "FUNCTION"
 symbol = "_d3_ResetActionTimers"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ResetActionTimers.c"
 
 ["GOLDDE.0x004cef80".verification]
 source_hash = "8fa896d83b612b0710a5e8f54100e9a05bf77fe86adf9358c7d96e116bb30f18"
@@ -453431,13 +453441,14 @@ updated_by = "verify"
 ["GOLDDE.0x004cefa0"]
 size = 51
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d3/d3_ClearActionTimers.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:23:04+00:00"
+file = "src/Develop/Units/d3/d3_action_timers.c"
 name = "d3_ClearActionTimers"
 kind = "FUNCTION"
 symbol = "_d3_ClearActionTimers"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ClearActionTimers.c"
 
 ["GOLDDE.0x004cefa0".verification]
 source_hash = "550c981a8194de98f49c85294298c341ea72b7933d596b00adcaa0f1aaf78747"
@@ -454584,13 +454595,14 @@ measured_at = "2026-12-24T22:16:24+00:00"
 ["GOLDDE.0x004d2450"]
 size = 50
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d3/d3_CollectEscapePointsCallback.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:23:10+00:00"
+file = "src/Develop/Units/d3/d3_node_queries.c"
 name = "d3_CollectEscapePointsCallback"
 kind = "FUNCTION"
 symbol = "_d3_CollectEscapePointsCallback"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CollectEscapePointsCallback.c"
 
 ["GOLDDE.0x004d2450".verification]
 source_hash = "cd73fd5e0ce3921618687cbea86874ec0320e9822fbcf172cd9dd53109a55835"
@@ -454617,13 +454629,14 @@ measured_at = "2026-12-24T22:16:24+00:00"
 ["GOLDDE.0x004d2490"]
 size = 184
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d3/d3_FindNearestEscapeNode.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:23:16+00:00"
+file = "src/Develop/Units/d3/d3_node_queries.c"
 name = "d3_FindNearestEscapeNode"
 kind = "FUNCTION"
 symbol = "_d3_FindNearestEscapeNode"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_FindNearestEscapeNode.c"
 
 ["GOLDDE.0x004d2490".verification]
 source_hash = "c0f48270708fcf1bedda5b5b94d29303c37931bd51a1addcdc6582931f999695"
@@ -454651,13 +454664,13 @@ measured_at = "2026-12-24T22:16:24+00:00"
 size = 75
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:15:11+00:00"
-file = "src/Develop/Units/d3/d3_CollectEnemyWareNode.c"
+updated_at = "2026-12-26T00:23:22+00:00"
+file = "src/Develop/Units/d3/d3_node_queries.c"
 name = "d3_CollectEnemyWareNode"
 kind = "FUNCTION"
 symbol = "_d3_CollectEnemyWareNode"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_CollectMismatchedWareObjects.c"
+moved_from = "src/Develop/Units/d3/d3_CollectEnemyWareNode.c"
 
 ["GOLDDE.0x004d2550".verification]
 source_hash = "d86630154a332f8c33e69b9c61686cc4764900e69a78ddb756fbc9750180d8df"
@@ -454684,13 +454697,14 @@ measured_at = "2026-12-24T22:16:24+00:00"
 ["GOLDDE.0x004d25a0"]
 size = 170
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d3/d3_FindNearestEnemyWare.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:23:28+00:00"
+file = "src/Develop/Units/d3/d3_node_queries.c"
 name = "d3_FindNearestEnemyWare"
 kind = "FUNCTION"
 symbol = "_d3_FindNearestEnemyWare"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_FindNearestEnemyWare.c"
 
 ["GOLDDE.0x004d25a0".verification]
 source_hash = "563832e8ea8b23e11e8a3de46973cf787552d0f5c2fae59505d49a424d9932a3"
@@ -454717,13 +454731,14 @@ measured_at = "2026-12-24T22:16:24+00:00"
 ["GOLDDE.0x004d2650"]
 size = 47
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d3/d3_CollectConquerNode.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:23:33+00:00"
+file = "src/Develop/Units/d3/d3_node_queries.c"
 name = "d3_CollectConquerNode"
 kind = "FUNCTION"
 symbol = "_d3_CollectConquerNode"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CollectConquerNode.c"
 
 ["GOLDDE.0x004d2650".verification]
 source_hash = "1d34c946a037b086e9bece28bce93b40cb14f8ef92f96fe29c9368a48dad68ca"
@@ -454750,13 +454765,14 @@ measured_at = "2026-12-24T22:16:24+00:00"
 ["GOLDDE.0x004d2680"]
 size = 285
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T16:03:37+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:25:41+00:00"
 file = "src/Develop/Units/d3/d3_FindNearestConquerNode.c"
 name = "d3_FindNearestConquerNode"
 kind = "FUNCTION"
 symbol = "_d3_FindNearestConquerNode"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_node_queries.c"
 
 ["GOLDDE.0x004d2680".verification]
 source_hash = "ecfb0ae2751b6c3b97e6b660e0ad5fc2f9dbfde39375d924d920ce6587017c49"
@@ -617895,13 +617911,14 @@ measured_at = "2026-12-24T21:45:10+00:00"
 ["GOLDDETL.0x004bd120"]
 size = 91
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/Units/d3/d3_ScheduleActionTimer.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:22:53+00:00"
+file = "src/Develop/Units/d3/d3_action_timers.c"
 name = "d3_ScheduleActionTimer"
 kind = "FUNCTION"
 symbol = "_d3_ScheduleActionTimer"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ScheduleActionTimer.c"
 
 ["GOLDDETL.0x004bd120".verification]
 source_hash = "60dbeeb45a9e0cc44ac08a105be2070dd59d985786bff6e44af94ae76e6db973"
@@ -617962,13 +617979,14 @@ measured_at = "2026-12-24T22:16:41+00:00"
 ["GOLDDETL.0x004bd2e0"]
 size = 29
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-24T20:29:54+00:00"
-file = "src/Develop/Units/d3/d3_ResetActionTimers.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:22:59+00:00"
+file = "src/Develop/Units/d3/d3_action_timers.c"
 name = "d3_ResetActionTimers"
 kind = "FUNCTION"
 symbol = "_d3_ResetActionTimers"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ResetActionTimers.c"
 
 ["GOLDDETL.0x004bd2e0".verification]
 source_hash = "8fa896d83b612b0710a5e8f54100e9a05bf77fe86adf9358c7d96e116bb30f18"
@@ -618006,13 +618024,14 @@ updated_by = "verify"
 ["GOLDDETL.0x004bd300"]
 size = 51
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/Units/d3/d3_ClearActionTimers.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:23:04+00:00"
+file = "src/Develop/Units/d3/d3_action_timers.c"
 name = "d3_ClearActionTimers"
 kind = "FUNCTION"
 symbol = "_d3_ClearActionTimers"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ClearActionTimers.c"
 
 ["GOLDDETL.0x004bd300".verification]
 source_hash = "550c981a8194de98f49c85294298c341ea72b7933d596b00adcaa0f1aaf78747"
@@ -619266,13 +619285,14 @@ updated_by = "test"
 ["GOLDDETL.0x004c07a0"]
 size = 50
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/Units/d3/d3_CollectEscapePointsCallback.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:23:10+00:00"
+file = "src/Develop/Units/d3/d3_node_queries.c"
 name = "d3_CollectEscapePointsCallback"
 kind = "FUNCTION"
 symbol = "_d3_CollectEscapePointsCallback"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CollectEscapePointsCallback.c"
 
 ["GOLDDETL.0x004c07a0".verification]
 source_hash = "cd73fd5e0ce3921618687cbea86874ec0320e9822fbcf172cd9dd53109a55835"
@@ -619299,13 +619319,14 @@ measured_at = "2026-12-24T22:16:41+00:00"
 ["GOLDDETL.0x004c07e0"]
 size = 184
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/Units/d3/d3_FindNearestEscapeNode.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:23:16+00:00"
+file = "src/Develop/Units/d3/d3_node_queries.c"
 name = "d3_FindNearestEscapeNode"
 kind = "FUNCTION"
 symbol = "_d3_FindNearestEscapeNode"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_FindNearestEscapeNode.c"
 
 ["GOLDDETL.0x004c07e0".verification]
 source_hash = "c0f48270708fcf1bedda5b5b94d29303c37931bd51a1addcdc6582931f999695"
@@ -619332,13 +619353,14 @@ measured_at = "2026-12-24T22:16:41+00:00"
 ["GOLDDETL.0x004c08a0"]
 size = 75
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/Units/d3/d3_CollectEnemyWareNode.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:23:22+00:00"
+file = "src/Develop/Units/d3/d3_node_queries.c"
 name = "d3_CollectEnemyWareNode"
 kind = "FUNCTION"
 symbol = "_d3_CollectEnemyWareNode"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CollectEnemyWareNode.c"
 
 ["GOLDDETL.0x004c08a0".verification]
 source_hash = "d86630154a332f8c33e69b9c61686cc4764900e69a78ddb756fbc9750180d8df"
@@ -619365,13 +619387,14 @@ measured_at = "2026-12-24T22:16:41+00:00"
 ["GOLDDETL.0x004c08f0"]
 size = 170
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/Units/d3/d3_FindNearestEnemyWare.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:23:28+00:00"
+file = "src/Develop/Units/d3/d3_node_queries.c"
 name = "d3_FindNearestEnemyWare"
 kind = "FUNCTION"
 symbol = "_d3_FindNearestEnemyWare"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_FindNearestEnemyWare.c"
 
 ["GOLDDETL.0x004c08f0".verification]
 source_hash = "563832e8ea8b23e11e8a3de46973cf787552d0f5c2fae59505d49a424d9932a3"
@@ -619398,13 +619421,14 @@ measured_at = "2026-12-24T22:16:41+00:00"
 ["GOLDDETL.0x004c09a0"]
 size = 47
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/Units/d3/d3_CollectConquerNode.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:23:33+00:00"
+file = "src/Develop/Units/d3/d3_node_queries.c"
 name = "d3_CollectConquerNode"
 kind = "FUNCTION"
 symbol = "_d3_CollectConquerNode"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CollectConquerNode.c"
 
 ["GOLDDETL.0x004c09a0".verification]
 source_hash = "1d34c946a037b086e9bece28bce93b40cb14f8ef92f96fe29c9368a48dad68ca"
@@ -619431,13 +619455,14 @@ measured_at = "2026-12-24T22:16:41+00:00"
 ["GOLDDETL.0x004c09d0"]
 size = 285
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T16:03:58+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:25:46+00:00"
 file = "src/Develop/Units/d3/d3_FindNearestConquerNode.c"
 name = "d3_FindNearestConquerNode"
 kind = "FUNCTION"
 symbol = "_d3_FindNearestConquerNode"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_node_queries.c"
 
 ["GOLDDETL.0x004c09d0".verification]
 source_hash = "ecfb0ae2751b6c3b97e6b660e0ad5fc2f9dbfde39375d924d920ce6587017c49"
@@ -769699,13 +769724,14 @@ updated_by = "test"
 ["GOLDTL.0x00448b10"]
 size = 425
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-21T10:58:41+00:00"
-file = "src/Develop/Units/d3/d3_HandleDebugCameraHotkeys.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:22:30+00:00"
+file = "src/Develop/Units/d3/d3_debug_object_input.c"
 symbol = "_d3_HandleDebugCameraHotkeys"
 name = "d3_HandleDebugCameraHotkeys"
 kind = "FUNCTION"
 similarity = 92.253521
+moved_from = "src/Develop/Units/d3/d3_HandleDebugCameraHotkeys.c"
 
 ["GOLDTL.0x00448b10".verification]
 source_hash = "17ad9e219d1e1b29880246d4c3d0cf07829ded6496d9ff1cd918205d03c85668"
@@ -769756,13 +769782,14 @@ updated_by = "test"
 ["GOLDTL.0x00448cc0"]
 size = 1111
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T21:12:40+00:00"
-file = "src/Develop/Units/d3/d3_StepObjectBasisTransform.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:31:26+00:00"
+file = "src/Develop/Units/d3/d3_debug_object_input.c"
 symbol = "_d3_StepObjectBasisTransform"
 name = "d3_StepObjectBasisTransform"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_StepObjectBasisTransform.c"
 
 ["GOLDTL.0x00448cc0".verification]
 source_hash = "d4a8eae532185fbc2ea444c68b1e0091854c14cc479289a5ab6e0faf10de9b6a"
@@ -769802,12 +769829,13 @@ updated_by = "test"
 size = 3
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-12-01T08:07:01+00:00"
-file = "src/Develop/Units/d3/d3_GetDefaultCameraInputResult.c"
+updated_at = "2026-12-26T00:22:39+00:00"
+file = "src/Develop/Units/d3/d3_debug_object_input.c"
 symbol = "_d3_GetDefaultCameraInputResult"
 name = "d3_GetDefaultCameraInputResult"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_GetDefaultCameraInputResult.c"
 
 ["GOLDTL.0x00449120".verification]
 source_hash = "3dc966d1095ddface2b187470dc8dd53cd06bc7d573e3aaaeb6ef23a3257a908"
@@ -769834,13 +769862,14 @@ measured_at = "2026-12-24T20:27:50+00:00"
 ["GOLDTL.0x00449130"]
 size = 1219
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T02:02:57+00:00"
-file = "src/Develop/Units/d3/d3_UpdateFreeCameraInput.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:22:45+00:00"
+file = "src/Develop/Units/d3/d3_debug_object_input.c"
 symbol = "_d3_UpdateFreeCameraInput"
 name = "d3_UpdateFreeCameraInput"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_UpdateFreeCameraInput.c"
 
 ["GOLDTL.0x00449130".verification]
 source_hash = "73ec38a9497eea8a1013e649813f2fb3ec4b772005a9c78e783c14ee863b2ab3"
@@ -857075,12 +857104,13 @@ measured_at = "2026-12-24T21:43:36+00:00"
 size = 91
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d3/d3_ScheduleActionTimer.c"
+updated_at = "2026-12-26T00:22:53+00:00"
+file = "src/Develop/Units/d3/d3_action_timers.c"
 symbol = "_d3_ScheduleActionTimer"
 kind = "FUNCTION"
 name = "d3_ScheduleActionTimer"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ScheduleActionTimer.c"
 
 ["GOLDTL.0x004cfc40".verification]
 source_hash = "60dbeeb45a9e0cc44ac08a105be2070dd59d985786bff6e44af94ae76e6db973"
@@ -857159,13 +857189,14 @@ updated_by = "test"
 ["GOLDTL.0x004cfe00"]
 size = 29
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-24T20:27:53+00:00"
-file = "src/Develop/Units/d3/d3_ResetActionTimers.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:22:59+00:00"
+file = "src/Develop/Units/d3/d3_action_timers.c"
 symbol = "_d3_ResetActionTimers"
 kind = "FUNCTION"
 name = "d3_ResetActionTimers"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ResetActionTimers.c"
 
 ["GOLDTL.0x004cfe00".verification]
 source_hash = "8fa896d83b612b0710a5e8f54100e9a05bf77fe86adf9358c7d96e116bb30f18"
@@ -857198,12 +857229,13 @@ updated_by = "verify"
 size = 51
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d3/d3_ClearActionTimers.c"
+updated_at = "2026-12-26T00:23:04+00:00"
+file = "src/Develop/Units/d3/d3_action_timers.c"
 symbol = "_d3_ClearActionTimers"
 kind = "FUNCTION"
 name = "d3_ClearActionTimers"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ClearActionTimers.c"
 
 ["GOLDTL.0x004cfe20".verification]
 source_hash = "550c981a8194de98f49c85294298c341ea72b7933d596b00adcaa0f1aaf78747"
@@ -858749,12 +858781,13 @@ updated_by = "test"
 size = 50
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d3/d3_CollectEscapePointsCallback.c"
+updated_at = "2026-12-26T00:23:10+00:00"
+file = "src/Develop/Units/d3/d3_node_queries.c"
 symbol = "_d3_CollectEscapePointsCallback"
 kind = "FUNCTION"
 name = "d3_CollectEscapePointsCallback"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CollectEscapePointsCallback.c"
 
 ["GOLDTL.0x004d34b0".verification]
 source_hash = "cd73fd5e0ce3921618687cbea86874ec0320e9822fbcf172cd9dd53109a55835"
@@ -858782,12 +858815,13 @@ measured_at = "2026-12-24T22:15:08+00:00"
 size = 184
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d3/d3_FindNearestEscapeNode.c"
+updated_at = "2026-12-26T00:23:16+00:00"
+file = "src/Develop/Units/d3/d3_node_queries.c"
 symbol = "_d3_FindNearestEscapeNode"
 kind = "FUNCTION"
 name = "d3_FindNearestEscapeNode"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_FindNearestEscapeNode.c"
 
 ["GOLDTL.0x004d34f0".verification]
 source_hash = "c0f48270708fcf1bedda5b5b94d29303c37931bd51a1addcdc6582931f999695"
@@ -858815,12 +858849,13 @@ measured_at = "2026-12-24T22:15:08+00:00"
 size = 75
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d3/d3_CollectEnemyWareNode.c"
+updated_at = "2026-12-26T00:23:22+00:00"
+file = "src/Develop/Units/d3/d3_node_queries.c"
 symbol = "_d3_CollectEnemyWareNode"
 kind = "FUNCTION"
 name = "d3_CollectEnemyWareNode"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CollectEnemyWareNode.c"
 
 ["GOLDTL.0x004d35b0".verification]
 source_hash = "d86630154a332f8c33e69b9c61686cc4764900e69a78ddb756fbc9750180d8df"
@@ -858848,12 +858883,13 @@ measured_at = "2026-12-24T22:15:08+00:00"
 size = 170
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d3/d3_FindNearestEnemyWare.c"
+updated_at = "2026-12-26T00:23:28+00:00"
+file = "src/Develop/Units/d3/d3_node_queries.c"
 symbol = "_d3_FindNearestEnemyWare"
 kind = "FUNCTION"
 name = "d3_FindNearestEnemyWare"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_FindNearestEnemyWare.c"
 
 ["GOLDTL.0x004d3600".verification]
 source_hash = "563832e8ea8b23e11e8a3de46973cf787552d0f5c2fae59505d49a424d9932a3"
@@ -858881,12 +858917,13 @@ measured_at = "2026-12-24T22:15:08+00:00"
 size = 47
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d3/d3_CollectConquerNode.c"
+updated_at = "2026-12-26T00:23:33+00:00"
+file = "src/Develop/Units/d3/d3_node_queries.c"
 symbol = "_d3_CollectConquerNode"
 kind = "FUNCTION"
 name = "d3_CollectConquerNode"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CollectConquerNode.c"
 
 ["GOLDTL.0x004d36b0".verification]
 source_hash = "1d34c946a037b086e9bece28bce93b40cb14f8ef92f96fe29c9368a48dad68ca"
@@ -858913,13 +858950,14 @@ measured_at = "2026-12-24T22:15:08+00:00"
 ["GOLDTL.0x004d36e0"]
 size = 285
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T16:02:59+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-26T00:25:51+00:00"
 file = "src/Develop/Units/d3/d3_FindNearestConquerNode.c"
 symbol = "_d3_FindNearestConquerNode"
 name = "d3_FindNearestConquerNode"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_node_queries.c"
 
 ["GOLDTL.0x004d36e0".verification]
 source_hash = "ecfb0ae2751b6c3b97e6b660e0ad5fc2f9dbfde39375d924d920ce6587017c49"
@@ -1379734,10 +1379772,6 @@ evidence = "Inference: very likely original inline assembly at the reviewed nati
 source_hash = "cd9a4e98ec7412621e327b965e81b9097f4bc9491c5d1264d0568472cf67034d"
 evidence = "The German GildeGold.exe body at 0x0057b750 equals Gold 0x0057ba10 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x57b792. The reviewed GOLD evidence for this definition applies."
 
-[source.definitions."src/Develop/Units/d3/d3_HandleDebugCameraHotkeys.c".d3_HandleDebugCameraHotkeys.GOLDTL]
-source_hash = "372cc2c987fb461fb5bdca9112e01b8599806d7922aded0af8c64b0ebcbfb821"
-evidence = "Original fixed-EBX inline copy core at GOLDTL native 0x00448b39..0x00448b5d: the C locals dst and count are spilled to [ebp-8]/[ebp-4] and reloaded into EDI and EBX around MOV ESI,0x1052bd0, then LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; JLE and REP MOVSB/MOVSD/MOVSB, the same copy macro reviewed in d3_SelectSceneContext. No MSVC 6 memcpy spelling emits this sequence."
-
 [source.definitions."src/Develop/DieGildeAddOn/game/ai_MeisterTradeFernEinkauf.c".ai_MeisterTradeFernEinkauf.GOLDDE]
 source_hash = "cf557b2263a869a4be8b29004e0e60237afb57f77054323fd7d090e54834ff24"
 evidence = "Native GOLDDE 0x48d07f is the conditional bare INT3 debug trap (count above 3) that the source's assertion branch emits; VC6 needs __asm { int 3 } for it. No other assembly in the body."
@@ -1381161,6 +1381195,10 @@ evidence = "Original fixed-EBX inline copy core at GOLDDE native 0x004f96c1..0x0
 [source.definitions."src/Develop/DieGildeAddOn/game/sim.c".gm_UpdateDisasterState.GOLDDETL]
 source_hash = "504d7f1f5841248aa8fdf5ac4de21299389bbc437a901db8b818f26962770f5c"
 evidence = "Original fixed-EBX inline copy core at GOLDDETL native 0x004e7891..0x004e78b2: the C locals copyInfo[1], copyInfo[0] and copyInfo[2] are homed to [ebp-0x6c], [ebp-0x70] and [ebp-0x68] and reloaded into EDI, ESI and EBX, then LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; JLE and REP MOVSB/MOVSD/MOVSB, the block-copy prelude of docs/handwritten-asm.md. No MSVC 6 memcpy spelling emits this sequence. Rechecked 2026-12-22 after rebrew-sr sweep round 7 statement edits in this file: no __asm instruction changed."
+
+[source.definitions."src/Develop/Units/d3/d3_debug_object_input.c".d3_HandleDebugCameraHotkeys.GOLDTL]
+source_hash = "372cc2c987fb461fb5bdca9112e01b8599806d7922aded0af8c64b0ebcbfb821"
+evidence = "Original fixed-EBX inline copy core at GOLDTL native 0x00448b39..0x00448b5d: the C locals dst and count are spilled to [ebp-8]/[ebp-4] and reloaded into EDI and EBX around MOV ESI,0x1052bd0, then LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; JLE and REP MOVSB/MOVSD/MOVSB, the same copy macro reviewed in d3_SelectSceneContext. No MSVC 6 memcpy spelling emits this sequence."
 
 [source.files."src/crt_region/data_restore.c".SERVER]
 purpose = "Historical raw .data gap blob for the retired postlink experiment; excluded from the current server build."
