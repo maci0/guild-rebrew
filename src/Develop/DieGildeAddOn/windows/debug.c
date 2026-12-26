@@ -271,7 +271,7 @@ void d2_ShowMemoryStats(void)
 		io_AppendText("Animations total:$4T%i Bytes$A", n);
 		io_AppendText("Total:$4T%i Bytes$2A", total);
 		io_AppendText("Charactercount:$4T%i$A", ch_CountCharacters(-1, 1));
-		io_AppendText("Playercount:$4T%i$A", gm_EntityCount);
+		io_AppendText("Playercount:$4T%i$A", gm_ActiveCharacterCount);
 		io_AppendText("Objectcount:$4T%i$A", gm_ActiveObjectCount);
 		d2_UpdateWindowDrag((char*) w);
 	}

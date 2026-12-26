@@ -11,7 +11,7 @@
 #include "rebrew_types.h"
 /* clang-format on */
 #if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
-#include "download_state.h"
+#include "spiel.h"
 #endif
 #include "rebrew_globals.h"
 /* English MSVC6 uses this declaration order for gm_AllocSpieler reloads. */
@@ -70,13 +70,17 @@ extern char* lpObjektePROT;
 extern int d2_BuildingUiRefreshNeeded;
 extern int gm_AllEntitiesControllable;
 extern unsigned short gm_GameTimeHour;
-extern unsigned char gm_QueryFilterFlag1;
-extern unsigned char gm_QueryFilterFlag2;
-extern unsigned char gm_QueryFilterFlag3;
 extern int gm_QueryMatchCount;
-extern int gm_QueryResultCount;
 extern GM_RECIPE_ENTRY gm_RecipeTable[37];
-#if !defined(REBREW_SERVER)
+#if defined(REBREW_SERVER)
+extern int gm_NextNonHumanFamilyId;
+extern int gm_ActiveCharacterCount;
+extern char* gm_MarketEntity;
+extern int gm_ObjectQueryVisitedCount;
+extern char gm_ObjectQueryScanArray;
+extern char gm_ObjectQueryIncludeChildren;
+extern char gm_ObjectQueryAllowUnfilteredMatch;
+#else
 int gm_NextNonHumanFamilyId = 0;
 int gm_CurrentHumanFamilyCount = 0;
 int gm_ActiveCharacterCount = 0;
@@ -181,7 +185,7 @@ unsigned short* gm_QueryEntities(int container_id, int arg_count, int first_arg,
 unsigned short* gm_QueryEntities(int container_id, int arg_count, ...);
 #endif
 
-extern int g_active_player_count;
+extern char* gm_MarketEntity;
 
 void* gm_NextEntityQueryMatch(void);
 
@@ -2224,8 +2228,8 @@ void gm_ObjectsAvailble(int season)
 	counted_item_ids[6] = 0x2db;
 	counted_item_ids[7] = 0;
 
-	g_active_player_count = (int) gm_StartFilteredEntitySearch(1, 5, 0xa);
-	if (g_active_player_count == 0) {
+	gm_MarketEntity = (char*) gm_StartFilteredEntitySearch(1, 5, 0xa);
+	if (gm_MarketEntity == 0) {
 #if defined(REBREW_SERVER)
 		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 0x7cf, "gm_ObjectsAvailble(): Kein Markt", 1);
 #endif
@@ -2270,7 +2274,7 @@ void gm_ObjectsAvailble(int season)
 
 	for (item_index = 0; item_index < 0x55; item_index++) {
 		result = (unsigned short*) gm_QueryEntities(
-			*(int*) ((char*) g_active_player_count + 0x5d),
+			*(int*) (gm_MarketEntity + 0x5d),
 			1,
 			0,
 			*(unsigned short*) (market_slots + item_index * 0x80 + 0x3c)
@@ -2296,8 +2300,8 @@ void gm_ObjectsAvailble(int season)
 
 	for (item_index = 0; counted_item_ids[item_index] != 0; item_index++) {
 		match_count = 0;
-		result = (unsigned short*)
-			gm_QueryEntities(*(int*) ((char*) g_active_player_count + 0x5d), 1, 0, counted_item_ids[item_index]);
+		result =
+			(unsigned short*) gm_QueryEntities(*(int*) (gm_MarketEntity + 0x5d), 1, 0, counted_item_ids[item_index]);
 		if (result != 0) {
 			child_match = (unsigned short*) gm_QueryEntities(*(int*) ((char*) result + 0x14), 1, 0, 0xff);
 			if (child_match != 0) {
@@ -3047,21 +3051,21 @@ int* gm_FindNextQueryItem(void)
 	}
 	if (gm_QueryActive) {
 		gm_QueryActive = 0;
-		if (gm_QueryFilterFlag2 && *(int*) ((char*) gm_QueryCursor + 0x14)) {
+		if (gm_ObjectQueryIncludeChildren && *(int*) ((char*) gm_QueryCursor + 0x14)) {
 			g_8f9500[gm_QueryMatchCount] = *(int*) ((char*) gm_QueryCursor + 0x14);
 			gm_QueryMatchCount++;
 		}
 		if (*gm_QueryCursor) {
-			gm_QueryResultCount = 1;
+			gm_ObjectQueryVisitedCount = 1;
 		}
 		goto match;
 	}
-	if (gm_QueryFilterFlag1) {
+	if (gm_ObjectQueryScanArray) {
 		gm_QueryCursor = (unsigned short*) ((char*) gm_QueryCursor + 0x43);
 		if (*gm_QueryCursor) {
-			(gm_QueryResultCount)++;
+			(gm_ObjectQueryVisitedCount)++;
 		}
-		if (gm_QueryResultCount < gm_ActiveObjectCount) {
+		if (gm_ObjectQueryVisitedCount < gm_ActiveObjectCount) {
 			while (1) {
 				if (*gm_QueryCursor) {
 					break;
@@ -3070,20 +3074,20 @@ int* gm_FindNextQueryItem(void)
 			}
 		}
 	}
-	if (gm_QueryResultCount >= gm_ActiveObjectCount) {
+	if (gm_ObjectQueryVisitedCount >= gm_ActiveObjectCount) {
 		return 0;
 	}
-	if (!gm_QueryFilterFlag1) {
+	if (!gm_ObjectQueryScanArray) {
 		gm_QueryCursor = *(unsigned short**) ((char*) gm_QueryCursor + 0x3f);
 		if (gm_QueryCursor) {
-			if (gm_QueryFilterFlag2 && *(int*) ((char*) gm_QueryCursor + 0x14)) {
+			if (gm_ObjectQueryIncludeChildren && *(int*) ((char*) gm_QueryCursor + 0x14)) {
 				g_8f9500[gm_QueryMatchCount] = *(int*) ((char*) gm_QueryCursor + 0x14);
 				gm_QueryMatchCount++;
 				goto match;
 			}
 		}
 		else {
-			if (!gm_QueryFilterFlag2 || !gm_QueryMatchCount) {
+			if (!gm_ObjectQueryIncludeChildren || !gm_QueryMatchCount) {
 				return 0;
 			}
 			next = (unsigned short*) g_8f94fc[gm_QueryMatchCount];
@@ -3097,12 +3101,12 @@ int* gm_FindNextQueryItem(void)
 		}
 	}
 match:
-	if (gm_QueryResultCount >= gm_ActiveObjectCount) {
+	if (gm_ObjectQueryVisitedCount >= gm_ActiveObjectCount) {
 		return 0;
 	}
 	while (1) {
 	matchloop:
-		if (gm_QueryFilterFlag3) {
+		if (gm_ObjectQueryAllowUnfilteredMatch) {
 			hit = 1;
 		}
 		if (gm_ObjectQueryIdFilter != 0x7fff) {
@@ -3137,12 +3141,12 @@ match:
 		if (hit) {
 			goto decide;
 		}
-		if (gm_QueryFilterFlag1) {
+		if (gm_ObjectQueryScanArray) {
 			gm_QueryCursor = (unsigned short*) ((char*) gm_QueryCursor + 0x43);
 			if (*gm_QueryCursor) {
-				(gm_QueryResultCount)++;
+				(gm_ObjectQueryVisitedCount)++;
 			}
-			if (gm_QueryResultCount < gm_ActiveObjectCount) {
+			if (gm_ObjectQueryVisitedCount < gm_ActiveObjectCount) {
 				while (1) {
 					if (*gm_QueryCursor) {
 						break;
@@ -3156,7 +3160,7 @@ match:
 		if (!gm_QueryCursor) {
 			goto unlink;
 		}
-		if (gm_QueryFilterFlag2 && *(int*) ((char*) gm_QueryCursor + 0x14)) {
+		if (gm_ObjectQueryIncludeChildren && *(int*) ((char*) gm_QueryCursor + 0x14)) {
 			g_8f9500[gm_QueryMatchCount++] = *(int*) ((char*) gm_QueryCursor + 0x14);
 		}
 	decide:
@@ -3164,7 +3168,7 @@ match:
 			goto checkhit;
 		}
 	unlink:
-		if (!gm_QueryFilterFlag2) {
+		if (!gm_ObjectQueryIncludeChildren) {
 			return 0;
 		}
 		if (!gm_QueryMatchCount) {
@@ -3180,7 +3184,7 @@ match:
 		if (hit) {
 			break;
 		}
-		if (gm_QueryResultCount > gm_ActiveObjectCount) {
+		if (gm_ObjectQueryVisitedCount > gm_ActiveObjectCount) {
 			goto out;
 		}
 		if ((unsigned int) gm_QueryCursor < (unsigned int) ((char*) lpObjekteINST + 0x14f218)) {
@@ -3212,14 +3216,14 @@ unsigned short* gm_QueryEntities(int container_id, int arg_count, ...)
 	gm_ObjectQueryOwnerFilter = 0xffffffff;
 	gm_ObjectQueryTypeFilter = 0xffff;
 	gm_QueryFilterState = 0xff;
-	gm_QueryFilterFlag3 = 0;
+	gm_ObjectQueryAllowUnfilteredMatch = 0;
 
 	flag1 = 0;
-	gm_QueryFilterFlag1 = flag1;
+	gm_ObjectQueryScanArray = flag1;
 	flag2 = 0;
-	gm_QueryFilterFlag2 = flag2;
+	gm_ObjectQueryIncludeChildren = flag2;
 	gm_QueryActive = 1;
-	gm_QueryResultCount = 0;
+	gm_ObjectQueryVisitedCount = 0;
 	gm_QueryMatchCount = 0;
 
 	if (arg_count > 0) {
@@ -3248,7 +3252,7 @@ unsigned short* gm_QueryEntities(int container_id, int arg_count, ...)
 				arg_ptr++;
 				break;
 			case 5:
-				gm_QueryFilterFlag3 = 1;
+				gm_ObjectQueryAllowUnfilteredMatch = 1;
 				break;
 			case 6:
 				flag2 = 1;
@@ -3260,8 +3264,8 @@ unsigned short* gm_QueryEntities(int container_id, int arg_count, ...)
 			i--;
 		} while (i != 0);
 
-		gm_QueryFilterFlag1 = flag1;
-		gm_QueryFilterFlag2 = flag2;
+		gm_ObjectQueryScanArray = flag1;
+		gm_ObjectQueryIncludeChildren = flag2;
 
 		if (flag1 != 0) {
 			if (flag2 != 0) {
@@ -4426,16 +4430,16 @@ char* gm_FindTavernServing(int item)
 	char* list[8];
 	int i;
 
-	if (g_active_player_count == 0) {
+	if (gm_MarketEntity == 0) {
 		return 0;
 	}
-	list[0] = (char*) gm_QueryEntities(*(int*) ((char*) g_active_player_count + 0x5d), 1, 0, 0x92);
-	list[1] = (char*) gm_QueryEntities(*(int*) ((char*) g_active_player_count + 0x5d), 1, 0, 0x93);
-	list[2] = (char*) gm_QueryEntities(*(int*) ((char*) g_active_player_count + 0x5d), 1, 0, 0x94);
-	list[3] = (char*) gm_QueryEntities(*(int*) ((char*) g_active_player_count + 0x5d), 1, 0, 0x95);
-	list[4] = (char*) gm_QueryEntities(*(int*) ((char*) g_active_player_count + 0x5d), 1, 0, 0x96);
-	list[5] = (char*) gm_QueryEntities(*(int*) ((char*) g_active_player_count + 0x5d), 1, 0, 0x97);
-	list[6] = (char*) gm_QueryEntities(*(int*) ((char*) g_active_player_count + 0x5d), 1, 0, 0x2db);
+	list[0] = (char*) gm_QueryEntities(*(int*) (gm_MarketEntity + 0x5d), 1, 0, 0x92);
+	list[1] = (char*) gm_QueryEntities(*(int*) (gm_MarketEntity + 0x5d), 1, 0, 0x93);
+	list[2] = (char*) gm_QueryEntities(*(int*) (gm_MarketEntity + 0x5d), 1, 0, 0x94);
+	list[3] = (char*) gm_QueryEntities(*(int*) (gm_MarketEntity + 0x5d), 1, 0, 0x95);
+	list[4] = (char*) gm_QueryEntities(*(int*) (gm_MarketEntity + 0x5d), 1, 0, 0x96);
+	list[5] = (char*) gm_QueryEntities(*(int*) (gm_MarketEntity + 0x5d), 1, 0, 0x97);
+	list[6] = (char*) gm_QueryEntities(*(int*) (gm_MarketEntity + 0x5d), 1, 0, 0x2db);
 	list[7] = 0;
 	for (i = 0; list[i] != 0; i++) {
 		if (gm_QueryEntities(*(int*) (list[i] + 0x14), 2, 6, 0, item) != 0) {
@@ -7185,7 +7189,7 @@ void gm_KillSpieler(int slotIndex, int removeMode)
 	*(int*) (ent + 0x16c) = 0;
 	if (removeMode != 0) {
 		if (*(unsigned short*) ent != 0xffff) {
-			gm_EntityCount -= 1;
+			gm_ActiveCharacterCount -= 1;
 		}
 		cursor = (int*) (gm_EntitySlotTable + 0x5c);
 		do {
@@ -7248,13 +7252,13 @@ void gm_KillAllSpieler(void)
 /* ADDRESS: GOLDTL 0x00506d30 */
 int gm_GetEntityCount(void)
 {
-	return gm_EntityCount;
+	return gm_ActiveCharacterCount;
 }
 
 /* ADDRESS: GOLDTL 0x00506d40 */
 int gm_GetDynastyCounter(void)
 {
-	return gm_DynastySequenceCounter;
+	return gm_NextNonHumanFamilyId;
 }
 #endif
 
@@ -10835,7 +10839,7 @@ int gm_CanDeleteEntity(unsigned char* p)
 			}
 		}
 	}
-	if (0x300 - gm_EntityCount < 0x20) {
+	if (0x300 - gm_ActiveCharacterCount < 0x20) {
 		return 1;
 	}
 	for (i = 0; i < 512; i++) {
@@ -11796,8 +11800,8 @@ unsigned short gm_AllocClientSpieler(
 			F(slot, 0x1d0) = (float) gm_RandomFloat01() * 0.5f + 0.25f;
 			D(slot, 0x18c) = gm_FindHeadIconIndex(ent + 0xd7) + 0x639;
 			D(slot, 0x1c) = 0x447a0000;
-			W(slot, 0x50) = (unsigned short) gm_DynastySequenceCounter;
-			gm_DynastySequenceCounter++;
+			W(slot, 0x50) = (unsigned short) gm_NextNonHumanFamilyId;
+			gm_NextNonHumanFamilyId++;
 			F(slot, 0x14) = gm_RandomQuadratic() * 7.0f + 30.0f;
 			D(slot, 0x20) = 0x41400000;
 			F(slot, 0x10) =
@@ -12089,8 +12093,8 @@ unsigned short gm_AllocClientSpieler(
 				W(slot, 0x50) = 0x7fff;
 			}
 			else {
-				W(slot, 0x50) = (unsigned short) gm_DynastySequenceCounter;
-				gm_DynastySequenceCounter++;
+				W(slot, 0x50) = (unsigned short) gm_NextNonHumanFamilyId;
+				gm_NextNonHumanFamilyId++;
 			}
 		}
 		else {

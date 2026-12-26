@@ -55,7 +55,7 @@
     {
       "id": "find-market",
       "label": "Find market building",
-      "doc": "Result is stored in g_active_player_count (a misnamed global that holds the market building pointer)."
+      "doc": "Result is stored in gm_MarketEntity (a misnamed global that holds the market building pointer)."
     },
     {
       "id": "check-town",

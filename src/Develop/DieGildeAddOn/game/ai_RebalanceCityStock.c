@@ -24,9 +24,9 @@ extern int g_7f4c00;
 extern int g_7f4c04;
 extern int g_7f4c08;
 extern short g_7f4c0c;
-extern unsigned char g_773d75;
+extern unsigned char gm_ActiveTownIndex;
 extern int g_99ec10;
-extern int g_772620;
+extern int ai_DispatchedTradeCount;
 
 typedef struct {
 	int slot_limit;
@@ -184,19 +184,19 @@ int ai_MeisterTradeFernEinkaufByRecipe(void* oArg, void* reqArg)
 							q->entity_id.s32,
 							(int) *sp,
 							st.quantities[j],
-							g_773d75,
-							(double) (int) gm_GetSeasonPrice((unsigned short) *sp, g_773d75)
+							gm_ActiveTownIndex,
+							(double) (int) gm_GetSeasonPrice((unsigned short) *sp, gm_ActiveTownIndex)
 						);
 						cm_SendSellObjekt(
 							-1,
 							q->entity_id.s32,
 							(int) *sp,
 							st.quantities[j],
-							g_773d75,
-							gm_GetSeasonPrice((unsigned short) *sp, g_773d75)
+							gm_ActiveTownIndex,
+							gm_GetSeasonPrice((unsigned short) *sp, gm_ActiveTownIndex)
 						);
 						o->ai_spending_budget =
-							(gm_GetSeasonPrice((unsigned short) *sp, g_773d75) + o->ai_spending_budget);
+							(gm_GetSeasonPrice((unsigned short) *sp, gm_ActiveTownIndex) + o->ai_spending_budget);
 						*sp = 0;
 						st.quantities[j] = 0;
 					L_skip_sell:;
@@ -216,7 +216,7 @@ int ai_MeisterTradeFernEinkaufByRecipe(void* oArg, void* reqArg)
 					req->entity_id.s32,
 					g_100d0c0,
 					lim,
-					g_773d75,
+					gm_ActiveTownIndex,
 					0
 				);
 				if (amt < g_100d10c) {
@@ -225,7 +225,7 @@ int ai_MeisterTradeFernEinkaufByRecipe(void* oArg, void* reqArg)
 					amt = g_100d10c;
 				}
 				sum = g_100d0c0;
-				cm_SendSellObjekt(q->entity_id.s32, req->entity_id.s32, sum, amt, g_773d75, 0);
+				cm_SendSellObjekt(q->entity_id.s32, req->entity_id.s32, sum, amt, gm_ActiveTownIndex, 0);
 				amt = g_100d0c0;
 				m.ids[n] = amt;
 				m.slots[n] = *(int*) (g_100d0d4 + 1);
@@ -256,7 +256,7 @@ int ai_MeisterTradeFernEinkaufByRecipe(void* oArg, void* reqArg)
 								req->entity_id.s32,
 								*(int*) e,
 								want,
-								g_773d75,
+								gm_ActiveTownIndex,
 								0
 							);
 							want = *(int*) (e + 0x4c);
@@ -264,7 +264,7 @@ int ai_MeisterTradeFernEinkaufByRecipe(void* oArg, void* reqArg)
 								want = lim;
 							}
 							sum = *(int*) e;
-							cm_SendSellObjekt(q->entity_id.s32, req->entity_id.s32, sum, want, g_773d75, 0);
+							cm_SendSellObjekt(q->entity_id.s32, req->entity_id.s32, sum, want, gm_ActiveTownIndex, 0);
 							m.ids[n] = *(unsigned short*) e;
 							m.slots[n] = *(int*) (*(int*) (e + 0x14) + 1);
 							n++;
@@ -320,7 +320,7 @@ int ai_MeisterTradeFernEinkaufByRecipe(void* oArg, void* reqArg)
 						cm_RequestMoveCredits(
 							-1,
 							*(int*) (g_7f4ca4 + *(unsigned short*) (o->home_building.s32 + 0x27) * 0x21c),
-							g_773d75,
+							gm_ActiveTownIndex,
 							((double) want * 1.03)
 						);
 						cm_SendTraceEnd((int) "Fernh\xe4ndler");
@@ -331,7 +331,7 @@ int ai_MeisterTradeFernEinkaufByRecipe(void* oArg, void* reqArg)
 						cm_RequestMoveCredits(
 							*(int*) (g_7f4ca4 + *(unsigned short*) (o->home_building.s32 + 0x27) * 0x21c),
 							-1,
-							g_773d75,
+							gm_ActiveTownIndex,
 							want
 						);
 						cm_RequestMoveCredits(
@@ -360,7 +360,7 @@ int ai_MeisterTradeFernEinkaufByRecipe(void* oArg, void* reqArg)
 				m.f60 = o->entity_id.s32;
 				if (g_100b0a4 == 0) {
 					cm_SendCopyEntityData((void*) &m);
-					g_772620++;
+					ai_DispatchedTradeCount++;
 				}
 			}
 		}

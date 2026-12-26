@@ -166,7 +166,7 @@ void cm_SendCopyEntityData(void*);
 char* gm_FindBuildingPrimarySlot(unsigned char*);
 int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, int);
-extern unsigned char g_773d75;
+extern unsigned char gm_ActiveTownIndex;
 int gm_DeductRandomBuildingGood(unsigned short*, int*, float);
 void gm_PackGameTime(pos14_7f4c00*, void*);
 int gm_ApplyRandomEntityDefect(int*);
@@ -2695,7 +2695,7 @@ int gm_DamageRandomBuilding(int* noticeRequest)
 		if (chosen == 0 || found == 0) {
 			return 0x400;
 		}
-		cm_SendSellObjekt(*(int*) (chosen + 1), -1, gm_RandomMod(2) + 0x134, 1, g_773d75, 0);
+		cm_SendSellObjekt(*(int*) (chosen + 1), -1, gm_RandomMod(2) + 0x134, 1, gm_ActiveTownIndex, 0);
 		io_FormatTextBuffer(buf, *(unsigned short*) (noticeRequest + 1) + 0x12e7, *(unsigned short*) found);
 		he_MessageBoxQuickjump(
 			entity->entity_id.s32,

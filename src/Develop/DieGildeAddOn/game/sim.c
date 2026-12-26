@@ -2392,7 +2392,7 @@ void gm_CollectAllTaxes(void)
 }
 
 /* --- gm_RefreshEntityChainStats.c --- */
-extern int g_6f1b98;
+extern int gm_QueuedCommandCount;
 extern char* cm_PacketDeltaBase;
 #if defined(REBREW_GOLD)
 extern unsigned char g_770b80[];
@@ -2422,11 +2422,11 @@ void gm_RefreshEntityChainStats(void)
 	int* p;
 
 	gm_FindRichestEntity(&flag, &n);
-	g_6f1b98 = 0;
+	gm_QueuedCommandCount = 0;
 	for (e = (char*) g_770b80; (int) e < (int) (g_770b80 + 0x65400); e += 0x21c) {
-		if (g_6f1b98 > 0x40) {
+		if (gm_QueuedCommandCount > 0x40) {
 			cm_StepCommandQueue();
-			g_6f1b98 = 0;
+			gm_QueuedCommandCount = 0;
 		}
 		if (*(unsigned short*) e == 0xffff) {
 			continue;
@@ -2457,15 +2457,15 @@ void gm_RefreshEntityChainStats(void)
 		x = *(double*) dmem;
 		x += inv;
 		x *= 0.5;
-		g_6f1b98++;
+		gm_QueuedCommandCount++;
 		cm_RequestChangeFloat(*(int*) (e + 4), 0x1e4, -(*(float*) (e + 0x1e4) - x));
 		inv = -(*(float*) (e + 0xb4) - 0.95 * *(float*) (e + 0xb4));
 		cm_BeginSecondaryPacketDelta((int*) e);
 		cm_AppendDesireDelta(3, *(int*) &inv);
 		cm_SendChangeDesire();
-		g_6f1b98++;
+		gm_QueuedCommandCount++;
 	}
-	g_6f1b98 = 0;
+	gm_QueuedCommandCount = 0;
 }
 #else
 /* Per-tick refresh of the visible entity rows: sends the three slot amounts
@@ -2593,7 +2593,7 @@ void gm_AdvanceRoundCounters(int flag)
 	g_91b648 = 0;
 	g_91b68c = 0;
 	g_91b6d0 = 0;
-	g_6f1b98 = 0;
+	gm_QueuedCommandCount = 0;
 	i = 0;
 	p = g_770d18;
 	do {
@@ -2602,12 +2602,12 @@ void gm_AdvanceRoundCounters(int flag)
 			memmove(out, out, 0);
 		}
 		gm_CalcEntityTaxSlots(i, out, flag);
-		count = g_6f1b98;
+		count = gm_QueuedCommandCount;
 		*(int*) (p + 4) = 0;
 		*(int*) p = 0;
 		if (count > 0x40) {
 			cm_StepCommandQueue();
-			g_6f1b98 = 0;
+			gm_QueuedCommandCount = 0;
 		}
 		p += 0x21c;
 		i++;
@@ -4637,7 +4637,7 @@ int gm_IsEntityOrphaned(unsigned char* p)
 extern unsigned char g_7f4ca0[];
 extern unsigned char g_85a0a0[];
 extern unsigned char g_85a0a2[];
-extern unsigned char g_773d75;
+extern unsigned char gm_ActiveTownIndex;
 
 int gm_GetRangeStatId(int, int);
 int gm_IsNpcEntityState(char*);
@@ -4730,7 +4730,7 @@ void gm_MaintainNpcPopulation(void)
 			cm_RequestTransferCurrencyNoKill(
 				*(int*) (e + 4),
 				-1,
-				g_773d75,
+				gm_ActiveTownIndex,
 				((gm_RandomMod(0x800) & 0xffff) + 0x800) * pair[0] * 0x20
 			);
 			count++;
@@ -4754,7 +4754,7 @@ void gm_MaintainNpcPopulation(void)
 			count++;
 			handle = cm_GetCommandResult(handle);
 			val = ((gm_RandomMod(0x2000) & 0xffff) + 10000) * 0x40;
-			cm_RequestTransferCurrencyNoKill(*(int*) (handle + 4), -1, g_773d75, val);
+			cm_RequestTransferCurrencyNoKill(*(int*) (handle + 4), -1, gm_ActiveTownIndex, val);
 		}
 	}
 	if (!((float) active > 0x300 * 0.85f)) {
@@ -4788,7 +4788,7 @@ void gm_MaintainNpcPopulation(void)
 				cm_RequestTransferCurrencyNoKill(
 					*(int*) (handle + 4),
 					-1,
-					g_773d75,
+					gm_ActiveTownIndex,
 					((passes & 0xffff) + 0x400) * 0x40
 				);
 				cm_BeginPacketFieldDelta((char*) handle, *(int*) (handle + 4));

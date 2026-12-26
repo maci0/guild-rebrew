@@ -298,7 +298,7 @@ extern int gm_eval_SlotVoll(int a, int b, int c);
 extern void cm_SendSellObjekt(int targetId, int buildingId, int itemId, int amount, char marketId, int flags);
 char* gm_SearchTable67(int);
 GV_SLOT_ENTRY* gv_GetSlotEntry(int a, int b, unsigned char c);
-extern unsigned char g_773d75;
+extern unsigned char gm_ActiveTownIndex;
 void cm_RequestMoveCredits(int destination_entity_id, int source_entity_id, char slot_kind, int amount);
 extern char str_empty[];
 int gm_CalcElapsedWorkMinutes(Time* start, Time* end, char* building);
@@ -1469,9 +1469,9 @@ void he_RunDeathPactCollection(char* action)
 		char* entity;
 		entity = gm_LookupEntityRecordById(*(int*) (action + 0xc));
 		if (entity != 0) {
-			count = gm_GetSeasonTreasury(entity, g_773d75);
+			count = gm_GetSeasonTreasury((short*) entity, gm_ActiveTownIndex);
 			if (count > *(int*) (action + 0xac)) {
-				cm_RequestMoveCredits(-1, *(int*) (entity + 4), g_773d75, *(int*) (action + 0xac));
+				cm_RequestMoveCredits(-1, *(int*) (entity + 4), gm_ActiveTownIndex, *(int*) (action + 0xac));
 			}
 			else {
 				found = 0;

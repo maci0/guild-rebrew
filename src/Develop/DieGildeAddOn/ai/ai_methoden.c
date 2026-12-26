@@ -672,8 +672,7 @@ extern int g_7f4c00;
 extern int g_7f4c04;
 extern int g_7f4c08;
 extern short g_7f4c0c;
-extern unsigned char g_773d75;
-extern int g_773da8;
+extern unsigned char gm_ActiveTownIndex;
 extern int gm_GenerateLoanOffers(char*, short*, int, int*);
 int gm_GetRangeStatId(int, int);
 void cm_RequestRegularsTableAction(Small3i* actor);
@@ -6043,7 +6042,7 @@ int RunBuergermeister(char* objekt, char* ziel, char* aktion)
 		cm_RequestMoveCredits(
 			-1,
 			((OBJECT_INSTANCE*) spieler)->entity_id.s32,
-			g_773d75,
+			gm_ActiveTownIndex,
 			(gm_GetTypeProductValue(*(int*) (ziel + 4)) * 0.3f)
 		);
 		cm_SendCopyEntityData(paket);
@@ -6052,11 +6051,11 @@ int RunBuergermeister(char* objekt, char* ziel, char* aktion)
 	}
 	else {
 		cm_SendLogAction("bau_arbeiter_unterk");
-		if (amt_ExecGebaeudeBauen(g_773da8, ziel, aktion)) {
+		if (amt_ExecGebaeudeBauen((int) gm_CityEntity, ziel, aktion)) {
 			cm_RequestMoveCredits(
 				-1,
 				((OBJECT_INSTANCE*) spieler)->entity_id.s32,
-				g_773d75,
+				gm_ActiveTownIndex,
 				gm_GetTypeProductValue(*(int*) (ziel + 4))
 			);
 			cm_SendTraceEnd("bau_arbeiter_unterk");

@@ -310,8 +310,6 @@ extern GUI_ENTRY g_9b4840[6];
 #endif
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-extern int g_772e9c;
-extern char* g_772eb4;
 #endif
 
 extern Slot4cf450 cut_BombThrowSlots[32];
@@ -6779,8 +6777,8 @@ void cut_UpdateCombatTeamAI(int ctx, int teamPtr)
 	if (level < 1) {
 		return;
 	}
-	list = g_772eb4;
-	if (teamPtr == g_772e9c) {
+	list = (char*) cut_ActiveBattleContext;
+	if (teamPtr == (int) cut_CombatDefenderEntity) {
 		base = list + 0xc0;
 	}
 	else {
@@ -6806,7 +6804,7 @@ void cut_UpdateCombatTeamAI(int ctx, int teamPtr)
 			}
 		}
 	}
-	if (teamPtr == g_772e9c) {
+	if (teamPtr == (int) cut_CombatDefenderEntity) {
 		ratio = (double) countC0 / (double) count80;
 	}
 	else {

@@ -181,7 +181,6 @@ extern char g_770b82[];
 extern char g_7d5f82[];
 extern int g_770ae4;
 extern int g_770ae6;
-extern int g_6f0468;
 extern AM_METHOD am_Methods[];
 int cm_RequestAssignWorker(int player, char assignment_flag, int role_id, int worker_kind);
 void ai_BuildActionCandidates(AI_TURN_ENTITY* subjectArg);
@@ -701,7 +700,7 @@ void ai_UpdateEntityTurn(AI_TURN_ENTITY* entity)
 	if (*(unsigned char*) ((char*) entity + 8) <= 0) {
 		return;
 	}
-	g_6f0468 = (int) ai_UpdateEntityFeud(entity);
+	ai_FeudTargetEntity = (char*) ai_UpdateEntityFeud(entity);
 	ai_BuildActionCandidates(entity);
 	state = *(unsigned char*) ((char*) entity + 0x132);
 	if (!*(unsigned char*) ((char*) entity + 0x1b1) && ai_SelectEntityMethod(*(unsigned short*) ((char*) entity))) {
@@ -710,7 +709,7 @@ void ai_UpdateEntityTurn(AI_TURN_ENTITY* entity)
 			ai_RunSelectedMethod(*(unsigned short*) ((char*) entity));
 		}
 	}
-	g_6f0468 = 0;
+	ai_FeudTargetEntity = 0;
 }
 
 /* ADDRESS: GOLD 0x0047e550 */

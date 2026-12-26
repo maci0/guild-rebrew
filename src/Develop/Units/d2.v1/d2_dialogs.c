@@ -7916,7 +7916,7 @@ typedef struct CityEntry {
 typedef short D2_TEXT_COORD;
 
 extern unsigned short g_6f2f88;
-extern unsigned char g_6f1bc5;
+extern unsigned char gm_ActiveTownIndex;
 extern struct CityEntry g_7e3f60[1];
 extern int g_770ae0;
 extern float g_6f1b9c;
@@ -7978,7 +7978,7 @@ void d2_RunStadtStatistikDialog(void)
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows((int) dlg);
 	d2_SetForm((int) dlg, 1);
-	io_AppendText((char*) 0x1f0e, (char*) &g_7e3f60[g_6f1bc5], &g_770ae0);
+	io_AppendText((char*) 0x1f0e, (char*) &g_7e3f60[gm_ActiveTownIndex], &g_770ae0);
 	gm_GetCityStatsSummary((char*) gfx.f);
 	d2_SetForm((int) dlg, 2);
 	io_AppendText((char*) 0x1f14, (int) g_6f1b9c);
@@ -9023,7 +9023,7 @@ typedef struct {
 	char pad64[0x94];
 } Msg;
 
-extern unsigned short g_6f25b8;
+extern unsigned short gm_LocalPlayerSlot;
 extern int g_770ae4;
 extern int g_770ae8;
 extern short g_770aec;
@@ -9073,13 +9073,13 @@ int d2_ShowDuelChallengeDialog(unsigned char* e)
 	do {
 		if (d2_DialogButtonAction != -1) {
 			if (d2_DialogButtonAction == 0) {
-				if (d2_CheckActionBlocker((g_770b80 + (g_6f25b8) * 0x21c), 2)) {
+				if (d2_CheckActionBlocker((g_770b80 + (gm_LocalPlayerSlot) * 0x21c), 2)) {
 					Msg m;
 
 					a = gm_RandomMod(9) + 0x1d76;
 					b = gm_RandomMod(9) + 0x1d6d;
 					memset(&m, 0, sizeof(m));
-					m.f8 = *(int*) ((g_770b80 + (g_6f25b8) * 0x21c) + 4);
+					m.f8 = *(int*) ((g_770b80 + (gm_LocalPlayerSlot) * 0x21c) + 4);
 					m.p28 = g_770ae0;
 					m.p2c = g_770ae4;
 					m.p30 = g_770ae8;
@@ -9089,13 +9089,13 @@ int d2_ShowDuelChallengeDialog(unsigned char* e)
 					m.w60 = b;
 					m.w62 = a;
 					m.f5c = *(int*) (e + 4);
-					m.fc = *(int*) ((g_770b80 + (g_6f25b8) * 0x21c) + 4);
-					m.f58 = *(int*) ((g_770b80 + (g_6f25b8) * 0x21c) + 4);
+					m.fc = *(int*) ((g_770b80 + (gm_LocalPlayerSlot) * 0x21c) + 4);
+					m.f58 = *(int*) ((g_770b80 + (gm_LocalPlayerSlot) * 0x21c) + 4);
 					h = ((int (*)(char*)) cm_SendCopyEntityData)((char*) &m);
 					while (cm_GetCommandStatus(h) == 0) {
 						cm_StepCommandQueue();
 					}
-					cm_RequestModifyHealth(*(int*) ((g_770b80 + (g_6f25b8) * 0x21c) + 4), -2);
+					cm_RequestModifyHealth(*(int*) ((g_770b80 + (gm_LocalPlayerSlot) * 0x21c) + 4), -2);
 					io_FormatTextBuffer(text, 0x1d6a, b, *(unsigned short*) e, a);
 					d2_ShowModalMessageBox(text, 0);
 					d2_DialogCloseRequested = 3;
@@ -12296,7 +12296,7 @@ int d2_RunBeweiseSichtenAltDialog(char* e, char* request)
 		}
 	}
 	else {
-		io_AppendText((char*) (0x1741), g_6f25b8);
+		io_AppendText((char*) (0x1741), gm_LocalPlayerSlot);
 	}
 	d2_SetOverlayAnimation(0, 0);
 	d2_DialogButtonAction = -1;

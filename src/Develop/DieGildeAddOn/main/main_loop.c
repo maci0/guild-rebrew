@@ -1411,9 +1411,9 @@ void gm_ResetDynastySlot(int idx)
 		else {
 			strcpy(h->name, txt_TextEntries[TXT_FEMALE_NAMES + gm_RandomMod(0x70)]);
 		}
-		h->serial = gm_DynastySequenceCounter;
+		h->serial = gm_NextNonHumanFamilyId;
 		memset(h->slots, 0xff, sizeof(h->slots));
-		gm_DynastySequenceCounter++;
+		gm_NextNonHumanFamilyId++;
 		for (j = 0; j < 96; j++) {
 			if (((struct building*) cut_Cutscenes)[j].used != 0 &&
 				cut_IsParticipant(h->owner, (unsigned char*) &((struct building*) cut_Cutscenes)[j]) != 0) {

@@ -327,7 +327,7 @@ extern char* evt_FindScriptById(int);
 extern char* evt_LoadGfxScript(const char*);
 extern void evt_RequestScriptExit(void*, ...);
 extern int ch_SelectedCharacter;
-extern int g_6b8010;
+extern int d3_CurrentContextIndex;
 extern char cm_SaveRequestTitle[];
 extern int g_7f4c00;
 extern int g_7f4c04;
@@ -6611,7 +6611,7 @@ create:
 	if (!(ft < gm_BuildingCloseHours[season])) {
 		return;
 	}
-	ctx = g_6b8010;
+	ctx = d3_CurrentContextIndex;
 	d3_SelectSceneContext(0, 1);
 	pScene = d3_FindSceneObject((char*) *(int*) (b + 0x61), 0x100, 0, "dummy_RAUCH_0");
 	if (pScene != 0) {

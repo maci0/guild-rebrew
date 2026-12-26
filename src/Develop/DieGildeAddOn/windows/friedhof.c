@@ -526,11 +526,11 @@ int ai_FindEntityInFavorRange(
 extern unsigned char g_entity_base[];
 extern int dword_100f1dc;
 extern int io_RightButtonReleased;
-extern unsigned short word_774970;
+extern unsigned short gm_LocalPlayerSlot;
 extern unsigned char byte_7f4e28[];
 extern unsigned int dword_7e46ac;
-extern int dword_774654;
-extern int dword_772514;
+extern int d2_DialogCloseRequested;
+extern int d2_CurrentWindowId;
 int gv_FindEntityGraveSlot(int a, unsigned char** out1, void** out2);
 int d2_ShowFriedhofGehilfenDialog();
 extern void d2_RunFriedhofKapelleMenu(char* e);
@@ -3014,7 +3014,7 @@ void d2_RunAlternLassenDialog(const unsigned char* entity)
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 0);
-	d2_InitWindowBounds(dword_772514);
+	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm(dlg, 1);
 	io_AppendText((char*) 0x40a4, 0x40a3, *(unsigned short*) hdl, 4);
 	d2_SetForm(dlg, 2);
@@ -3024,13 +3024,13 @@ void d2_RunAlternLassenDialog(const unsigned char* entity)
 	dword_100f1dc = -1;
 	do {
 		if (io_RightButtonReleased != 0) {
-			dword_774654 = 1;
+			d2_DialogCloseRequested = 1;
 		}
 		else if (dword_100f1dc != -1) {
 			if (d2_CurrentElementId == ok) {
 				denied = 0;
 				found = 0;
-				r = d2_CheckActionBlocker((int) gm_EntitySlotTable + word_774970 * 0x21c, 4);
+				r = d2_CheckActionBlocker((int) gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c, 4);
 				if (r == 0) {
 					denied = 1;
 				}
@@ -3072,7 +3072,7 @@ void d2_RunAlternLassenDialog(const unsigned char* entity)
 							f.mask = 0x7b4c4a0;
 							f.b = 0;
 							((int (*)(unsigned short*, int, struct f8_s, int, float, int*)) ai_FindEntityInFavorRange)(
-								(unsigned short*) ((int) gm_EntitySlotTable + word_774970 * 0x21c),
+								(unsigned short*) ((int) gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c),
 								0,
 								f,
 								0,
@@ -3088,12 +3088,12 @@ void d2_RunAlternLassenDialog(const unsigned char* entity)
 						dword_7e46ac = 0x677c7;
 						io_FormatTextBuffer(text, 0x40a7, *(unsigned short*) found->data);
 						d2_ShowModalMessageBox(text, 0);
-						dword_774654 = 1;
+						d2_DialogCloseRequested = 1;
 					}
 				}
 			}
 			else if (d2_CurrentElementId == cancel) {
-				dword_774654 = 1;
+				d2_DialogCloseRequested = 1;
 			}
 		}
 	} while (main_RunFrameLoop((int) d2_RunAlternLassenDialog, 0x677c7) != 0);

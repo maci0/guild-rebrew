@@ -19122,15 +19122,14 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x1003543c"]
 file = "src/bss_layout/bss_head2.c"
-name = "g_active_player_count"
+name = "gm_MarketEntity"
 kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-updated_by = "verify"
-updated_at = "2026-12-15T10:53:25+00:00"
+updated_by = "data"
+updated_at = "2026-12-26T17:57:20+00:00"
 storage_kind = "object"
-status = "EXACT"
 
 ["SERVER.0x1003543c".verification]
 writer = "verify"
@@ -25165,10 +25164,10 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "char *"
 name = "gm_MarketEntity"
 section = ".bss"
-file = "src/Develop/DieGildeAddOn/ai/ai_meister_ops.c"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 note = "Type conflict canonicalized: majority .c declaration 'char *' (16 of 18 .c files)."
-updated_by = "rehome"
-updated_at = "2026-12-26T01:54:25+00:00"
+updated_by = "data"
+updated_at = "2026-12-26T17:57:31+00:00"
 size = 4
 storage_kind = "object"
 moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
@@ -46407,11 +46406,11 @@ updated_at = "2026-12-03T15:56:32+00:00"
 
 ["GOLDTL.0x00773d68"]
 type = "int"
-name = "gm_DynastySequenceCounter"
+name = "gm_NextNonHumanFamilyId"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:32+00:00"
+updated_at = "2026-12-26T17:57:31+00:00"
 
 ["GOLDTL.0x007e1f60"]
 type = "unsigned int"
@@ -57657,12 +57656,11 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x006f1bb8"]
 type = "int"
-name = "gm_DynastySequenceCounter"
+name = "gm_NextNonHumanFamilyId"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-26T17:57:35+00:00"
 
 ["GOLD.0x006f1bb8".verification]
 status = "DISPLACED"
@@ -66444,11 +66442,11 @@ updated_at = "2026-12-03T15:56:52+00:00"
 
 ["GOLDDETL.0x0071d088"]
 type = "int"
-name = "gm_DynastySequenceCounter"
+name = "gm_NextNonHumanFamilyId"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:52+00:00"
+updated_at = "2026-12-26T17:57:41+00:00"
 
 ["GOLDDETL.0x0078a2e0"]
 type = "unsigned int"
@@ -82235,12 +82233,11 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x006f1be4"]
 type = "int"
-name = "gm_QueryResultCount"
+name = "gm_ObjectQueryVisitedCount"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-26T17:57:35+00:00"
 
 ["GOLD.0x006f1be4".verification]
 status = "DISPLACED"
@@ -82252,12 +82249,11 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x006f1be8"]
 type = "unsigned char"
-name = "gm_QueryFilterFlag1"
+name = "gm_ObjectQueryScanArray"
 size = 1
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-26T17:57:35+00:00"
 
 ["GOLD.0x006f1be8".verification]
 status = "DISPLACED"
@@ -82269,12 +82265,11 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x006f1be9"]
 type = "unsigned char"
-name = "gm_QueryFilterFlag2"
+name = "gm_ObjectQueryIncludeChildren"
 size = 1
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-26T17:57:35+00:00"
 
 ["GOLD.0x006f1be9".verification]
 status = "DISPLACED"
@@ -82286,12 +82281,11 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x006f1bea"]
 type = "unsigned char"
-name = "gm_QueryFilterFlag3"
+name = "gm_ObjectQueryAllowUnfilteredMatch"
 size = 1
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-26T17:57:35+00:00"
 
 ["GOLD.0x006f1bea".verification]
 status = "DISPLACED"
@@ -97908,35 +97902,35 @@ placement_method = "link-symbol"
 measured_at = "2026-12-05T15:47:11+00:00"
 ["GOLDTL.0x00773d94"]
 type = "int"
-name = "gm_QueryResultCount"
+name = "gm_ObjectQueryVisitedCount"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:00+00:00"
+updated_at = "2026-12-26T17:57:31+00:00"
 
 ["GOLDTL.0x00773d98"]
 type = "unsigned char"
-name = "gm_QueryFilterFlag1"
+name = "gm_ObjectQueryScanArray"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:00+00:00"
+updated_at = "2026-12-26T17:57:31+00:00"
 
 ["GOLDTL.0x00773d99"]
 type = "unsigned char"
-name = "gm_QueryFilterFlag2"
+name = "gm_ObjectQueryIncludeChildren"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:00+00:00"
+updated_at = "2026-12-26T17:57:31+00:00"
 
 ["GOLDTL.0x00773d9a"]
 type = "unsigned char"
-name = "gm_QueryFilterFlag3"
+name = "gm_ObjectQueryAllowUnfilteredMatch"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:00+00:00"
+updated_at = "2026-12-26T17:57:31+00:00"
 
 ["GOLDTL.0x00773da4"]
 type = "unsigned short *"
@@ -110732,35 +110726,35 @@ updated_at = "2026-12-05T15:45:09+00:00"
 
 ["GOLDDETL.0x0071d0b4"]
 type = "int"
-name = "gm_QueryResultCount"
+name = "gm_ObjectQueryVisitedCount"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:21+00:00"
+updated_at = "2026-12-26T17:57:41+00:00"
 
 ["GOLDDETL.0x0071d0b8"]
 type = "unsigned char"
-name = "gm_QueryFilterFlag1"
+name = "gm_ObjectQueryScanArray"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:21+00:00"
+updated_at = "2026-12-26T17:57:41+00:00"
 
 ["GOLDDETL.0x0071d0b9"]
 type = "unsigned char"
-name = "gm_QueryFilterFlag2"
+name = "gm_ObjectQueryIncludeChildren"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:21+00:00"
+updated_at = "2026-12-26T17:57:41+00:00"
 
 ["GOLDDETL.0x0071d0ba"]
 type = "unsigned char"
-name = "gm_QueryFilterFlag3"
+name = "gm_ObjectQueryAllowUnfilteredMatch"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:21+00:00"
+updated_at = "2026-12-26T17:57:41+00:00"
 
 ["GOLDDETL.0x0071d0c4"]
 type = "unsigned short *"
@@ -115428,17 +115422,16 @@ placement_method = "link-symbol"
 measured_at = "2026-12-05T06:27:04+00:00"
 ["SERVERDE.0x10032048"]
 type = "int"
-name = "gm_QueryResultCount"
+name = "gm_ObjectQueryVisitedCount"
 size = 4
 section = ".bss"
-updated_by = "verify"
-updated_at = "2026-12-05T06:27:04+00:00"
+updated_by = "data"
+updated_at = "2026-12-26T17:57:24+00:00"
 storage_kind = "object"
 link_symbol = "_g_query_count"
 file = "src/bss_layout/bss_head2.c"
 kind = "GLOBAL"
 note = "Evidenced game .bss global placed at 0x10032048 (_g_query_count in src/bss_layout/bss_head2.c)."
-status = "EXACT"
 
 ["SERVERDE.0x10032048".verification]
 status = "EXACT"
@@ -159090,12 +159083,12 @@ updated_by = "data"
 updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x006f1bb8"]
-name = "gm_DynastySequenceCounter"
+name = "gm_NextNonHumanFamilyId"
 type = "int"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-26T17:57:38+00:00"
 
 ["GOLDDE.0x006f1bbc"]
 name = "gm_CurrentHumanFamilyCount"
@@ -159152,36 +159145,36 @@ updated_by = "data"
 updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x006f1be4"]
-name = "gm_QueryResultCount"
+name = "gm_ObjectQueryVisitedCount"
 type = "int"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-26T17:57:38+00:00"
 
 ["GOLDDE.0x006f1be8"]
-name = "gm_QueryFilterFlag1"
+name = "gm_ObjectQueryScanArray"
 type = "unsigned char"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-26T17:57:38+00:00"
 
 ["GOLDDE.0x006f1be9"]
-name = "gm_QueryFilterFlag2"
+name = "gm_ObjectQueryIncludeChildren"
 type = "unsigned char"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-26T17:57:38+00:00"
 
 ["GOLDDE.0x006f1bea"]
-name = "gm_QueryFilterFlag3"
+name = "gm_ObjectQueryAllowUnfilteredMatch"
 type = "unsigned char"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-26T17:57:38+00:00"
 
 ["GOLDDE.0x006f1bf4"]
 name = "gm_QueryCursor"

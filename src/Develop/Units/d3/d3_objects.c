@@ -3727,7 +3727,6 @@ void d3_ResetScene(void)
 void d3_ShutdownShadowSystem(void);
 extern char d3_GoldInitialized;
 extern unsigned int g_633dc4;
-extern int g_633444;
 extern char g_fd7c20;
 extern char g_fe7420;
 extern char g_fc2700;
@@ -3768,7 +3767,7 @@ void d3_Shutdown(void)
 		return;
 	}
 	d3_GoldInitialized = 0;
-	saved = g_633444;
+	saved = d3_CurrentContextIndex;
 	(*(int**) ((char*) g_633448 + 0x1ec))[0x3f] = (g_633dc4 >> 4) * 25;
 	(*(int**) ((char*) g_633448 + 0x1ec))[0x40] = g_633dc4 * 2;
 	d3_DisposeObject((D3_OBJECT_VIEW_GOLD*) g_633448);
@@ -3804,7 +3803,7 @@ void d3_Shutdown(void)
 		context += 0x3e0;
 		i++;
 	} while ((int) context < (int) &g_fe7420);
-	if (saved != g_633444) {
+	if (saved != d3_CurrentContextIndex) {
 		d3_SelectSceneContext(saved, 1);
 	}
 	while ((temp = d3_ObjectListHead) != &g_fc2700) {

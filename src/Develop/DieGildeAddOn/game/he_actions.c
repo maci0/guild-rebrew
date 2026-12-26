@@ -9754,9 +9754,9 @@ typedef union {
 
 extern pos14_7f4c00 g_770ae0;
 extern char g_770b84[];
-extern unsigned short g_6f25b8;
-extern int g_6f2448;
-extern int g_633444;
+extern unsigned short gm_LocalPlayerSlot;
+extern int gm_AllEntitiesControllable;
+extern int d3_CurrentContextIndex;
 
 extern void* cut_FindCutscene(int, int);
 extern int CompareVector3WithinTolerance(float*, float*, float);
@@ -9895,7 +9895,7 @@ check_raid_proximity:
 		list[2] = 0;
 		count = 0;
 		prev = -1;
-		saved = g_633444;
+		saved = d3_CurrentContextIndex;
 		d3_SelectSceneContext(0, 1);
 		door = d3_FindSceneObject(0, 0x100, 0, obj + 0xac);
 		if (door != 0) {
@@ -10008,7 +10008,7 @@ check_raid_proximity:
 			}
 		}
 		limit = list[3] != 0 ? 0x1e : 0x50;
-		if (g_6f2448) {
+		if (gm_AllEntitiesControllable) {
 			limit = 0;
 		}
 		d3_SelectSceneContext(saved, 1);
@@ -10019,7 +10019,8 @@ check_raid_proximity:
 				buf.msg[8] = 3;
 				buf.msg[0x26] = 0xa2;
 				*(int*) (buf.msg + 0x14) = -1;
-				*(int*) (buf.msg + 0xc) = *(int*) ((unsigned int) g_6f25b8 * 0x21c + (unsigned long) &g_770b84[0]);
+				*(int*) (buf.msg + 0xc) =
+					*(int*) ((unsigned int) gm_LocalPlayerSlot * 0x21c + (unsigned long) &g_770b84[0]);
 				buf.msg[0x30] = 2;
 				*(int*) (buf.msg + 0x34) =
 					*(int*) ((unsigned int) slot->slot_index.u16 * 0x21c + (unsigned long) &g_770b84[0]);

@@ -44,7 +44,7 @@ char ls_LegacyTitle[] = "Savegame";
 char ls_SaveSlotIndex = 0;
 #endif
 
-extern int g_active_player_count; /* 0x1003543c */
+extern char* gm_MarketEntity; /* 0x1003543c */
 
 #if defined(REBREW_SERVER)
 /* MSVC's legacy save unit accesses the first equipment dword as a scalar. */
@@ -156,7 +156,7 @@ void InitNewDynastyEntity(int a, void* unused, unsigned short word_arg, void* en
 
 extern unsigned char* lpGebaeudeINST;
 extern int cut_NextCutsceneId;
-extern int gm_DynastySequenceCounter;
+extern int gm_NextNonHumanFamilyId;
 extern int g_6f1bcc;
 int ls_SaveFiguresAndAnimQueue(void* stream);
 int ls_SaveMarketsAndSeasons(void* stream);
@@ -190,7 +190,7 @@ int ls_SaveGame(char* name, char* slot, int flags)
 	vfs_fwrite((void*) &gm_GameTime, 0xe, 1, stream);
 	vfs_fwrite((void*) &gm_ActiveTownIndex, 1, 1, stream);
 	vfs_fwrite(gm_CityEntity + 4, 4, 1, stream);
-	vfs_fwrite((void*) &gm_DynastySequenceCounter, 4, 1, stream);
+	vfs_fwrite((void*) &gm_NextNonHumanFamilyId, 4, 1, stream);
 	vfs_fwrite((void*) &gm_CurrentHumanFamilyCount, 4, 1, stream);
 	vfs_fwrite((void*) &gm_ActiveCharacterCount, 4, 1, stream);
 	vfs_fwrite((void*) &g_6f1bcc, 4, 1, stream);
@@ -2607,7 +2607,7 @@ int ls_LoadSavegame(char* savegamePath)
 		ls_ReadVfsDataChecked(&gm_GameTime, 0xe, 1, stream) == 0 ||
 		ls_ReadVfsDataChecked(&gm_ActiveTownIndex, 1, 1, stream) == 0 ||
 		ls_ReadVfsDataChecked(&gm_CityEntity, 4, 1, stream) == 0 ||
-		ls_ReadVfsDataChecked(&gm_DynastySequenceCounter, 4, 1, stream) == 0 ||
+		ls_ReadVfsDataChecked(&gm_NextNonHumanFamilyId, 4, 1, stream) == 0 ||
 		ls_ReadVfsDataChecked(&gm_CurrentHumanFamilyCount, 4, 1, stream) == 0 ||
 		ls_ReadVfsDataChecked(&gm_ActiveCharacterCount, 4, 1, stream) == 0) {
 		CloseVfsStream(stream);
@@ -5776,7 +5776,7 @@ unsigned int ls_ID2Ptr(void)
 #endif
 		return 0;
 	}
-	g_active_player_count = (int) gm_StartFilteredEntitySearch(1, 5, 0xa);
+	gm_MarketEntity = (char*) gm_StartFilteredEntitySearch(1, 5, 0xa);
 	if (ls_FileVersion >= 0x10017) {
 		for (id_cursor = (int*) &gm_DuelistEquippedItems;
 			 (int) id_cursor < (int) ((char*) &gm_DuelistEquippedItems + 0x20);
@@ -6377,9 +6377,9 @@ int ls_WaitAndLoadNetSave(void)
 		ls_ReadVfsDataChecked(&gm_GameTime, 0xe, 1, f) == 0 ||
 		ls_ReadVfsDataChecked(&gm_ActiveTownIndex, 1, 1, f) == 0 ||
 		ls_ReadVfsDataChecked(&gm_CityEntity, 4, 1, f) == 0 ||
-		ls_ReadVfsDataChecked(&gm_DynastySequenceCounter, 4, 1, f) == 0 ||
+		ls_ReadVfsDataChecked(&gm_NextNonHumanFamilyId, 4, 1, f) == 0 ||
 		ls_ReadVfsDataChecked(&gm_CurrentHumanFamilyCount, 4, 1, f) == 0 ||
-		ls_ReadVfsDataChecked(&gm_EntityCount, 4, 1, f) == 0) {
+		ls_ReadVfsDataChecked(&gm_ActiveCharacterCount, 4, 1, f) == 0) {
 		CloseVfsStream(f);
 		m_FreeTracked(cm_LoadBuf);
 		cm_LoadBuf = 0;

@@ -599,7 +599,7 @@ extern unsigned char d3_GfxDetails;
 
 #if defined(REBREW_GOLD)
 extern struct GOLD_SCENE_CONTEXT_SLOT g_fd7c50[64];
-extern int g_633444;
+extern int d3_CurrentContextIndex;
 extern char* g_91aaf0;
 extern char g_6f25ac;
 extern int g_6f22bc;
@@ -1279,7 +1279,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 	char* placementNode;
 	void** characterSlot;
 
-	savedContext = g_633444;
+	savedContext = d3_CurrentContextIndex;
 	name = (char*) &((ObjektPrototype65*) g_91aaf0)[objectTypeIndex];
 	progressCallback = 0;
 	clockPausedHere = 0;
@@ -1309,7 +1309,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 		sprintf(path, "scenes/*ob_%s.ed3", name + 1);
 		strupr(path);
 		if (((char (*)(char*, int, int)) d3_LoadScene)(path, 0, progressCallback)) {
-			d3_SelectSceneContext(g_633444, 0);
+			d3_SelectSceneContext(d3_CurrentContextIndex, 0);
 			d3_TraverseSceneObjects((int) (*(char**) &d3_ActiveScene), 0, 0x1e0, (void*) d3_ResolveSceneObjectProtoId);
 			d3_TraverseSceneObjects((int) (*(char**) &d3_ActiveScene), 0, 6, (void*) d3_InitBuildingSceneAnimRates);
 			scn_ObjectContextCache[objectTypeIndex] = (signed char) contextIndex;
@@ -1327,7 +1327,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 			sprintf(path, "scenes/*ob_%s.ed3", name + 1);
 			strupr(path);
 			if (((char (*)(char*, int, int)) d3_LoadScene)(path, 0, progressCallback)) {
-				d3_SelectSceneContext(g_633444, 0);
+				d3_SelectSceneContext(d3_CurrentContextIndex, 0);
 				d3sm_Destroy(*(char**) ((*(char**) &d3_ActiveScene) + 0xb0));
 				*(int*) ((*(char**) &d3_ActiveScene) + 0xb0) = 0;
 				d3sm_GetSceneSuperMap((*(char**) &d3_ActiveScene));

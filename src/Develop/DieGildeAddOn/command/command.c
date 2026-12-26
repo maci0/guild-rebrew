@@ -555,7 +555,7 @@ extern const float g_const_0_0;
 extern int gm_NextEntityId;
 extern int cut_ServerNextCutsceneId;
 unsigned short* gm_QueryEntities(int, int, int, ...);
-extern int ls_NetworkSaveRequest;
+extern int cm_SaveRequestSlot;
 extern char* txt_TextEntries[];
 ushort gm_AllocSpieler(uint, int, int, ushort, int, uint, uint, uint);
 char* gm_AllocGebaeude(uchar, unsigned short);
@@ -667,7 +667,7 @@ int d2_IsPrivilegeMessageEnabled(int);
 void* evt_FindScriptById(int);
 int evt_RequestScriptExit(char*);
 CUTSCENE_RECORD* cut_FindCutsceneById(int id);
-extern int g_633444;
+extern int d3_CurrentContextIndex;
 extern unsigned char* g_7e3f30;
 extern signed char g_76fa60[];
 void d3_SelectSceneContext(int a, int b);
@@ -10517,7 +10517,7 @@ int cm_ExSysMessage(char* pkt, char* out)
 			d3_UpdateBuildingWimpelTextures(*(int*) ((char*) &packet + 0x11));
 			break;
 		case 15:
-			*(int*) &ls_NetworkSaveRequest = *(int*) ((char*) &packet + 0x11);
+			*(int*) &cm_SaveRequestSlot = *(int*) ((char*) &packet + 0x11);
 			{
 				int n;
 				char c;
@@ -11056,7 +11056,7 @@ int plt_ExecutePlantSlotCommand(int cmd, char* result)
 	int needs_create;
 	int saved;
 
-	saved = g_633444;
+	saved = d3_CurrentContextIndex;
 	status = '\x02';
 	found = (char*) 0x0;
 	needs_create = 0;

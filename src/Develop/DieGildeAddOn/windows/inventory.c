@@ -10397,7 +10397,7 @@ int gm_HasActiveSpecialObjectOnEntity(BUILDING_RECORD* entity, int objekt_id)
 }
 
 /* --- gm_TickStampedItems.c --- */
-extern unsigned short g_6f25b8;
+extern unsigned short gm_LocalPlayerSlot;
 extern int g_6f2f68;
 extern int g_6f2f6c;
 extern int g_6f2f70;
@@ -10411,7 +10411,7 @@ extern unsigned short g_770b80;
 extern unsigned char g_770b82;
 extern int g_770b84;
 extern int g_770cf8;
-extern unsigned char g_6f1bc5;
+extern unsigned char gm_ActiveTownIndex;
 
 /* ADDRESS: GOLDTL 0x005c6310 */
 /* ADDRESS: GOLDDETL 0x005a8590 */
@@ -10427,7 +10427,7 @@ void gm_TickStampedItems(void)
 	int left;
 	char* stamp;
 
-	if (g_6f25b8 >= 0x300) {
+	if (gm_LocalPlayerSlot >= 0x300) {
 		return;
 	}
 	gm_GetElapsedMinutes(&g_6f2f68, &g_770ae0);
@@ -10483,7 +10483,7 @@ void gm_TickStampedItems(void)
 											*(int*) ((char*) item + 6),
 											*(unsigned short*) item,
 											1,
-											g_6f1bc5,
+											gm_ActiveTownIndex,
 											0
 										);
 									}
@@ -12496,7 +12496,9 @@ void d2_OpenPlayerStats(void)
 	int h;
 	int t2;
 	int meister_list_form;
-	int vars[3];
+	int form_id;
+	int radio_off;
+	int radio_grp;
 	int obj;
 	int firstWindow;
 
@@ -12504,12 +12506,12 @@ void d2_OpenPlayerStats(void)
 		return;
 	}
 	d2_DispatchTutorialInput(0x13, 0, 0, 0);
-	vars[1] = 0;
-	vars[0] = d2_LoadForm(0, 0, "Panel\\player_stats");
-	d2_CenterDialogWindows(vars[0]);
-	d2_SetForm(vars[0], 0);
+	radio_off = 0;
+	form_id = d2_LoadForm(0, 0, "Panel\\player_stats");
+	d2_CenterDialogWindows(form_id);
+	d2_SetForm(form_id, 0);
 	d2_InitWindowBounds(*&d2_CurrentWindowId);
-	d2_SetForm(vars[0], 3);
+	d2_SetForm(form_id, 3);
 	d2_CreateButtonRow(
 		*&d2_CurrentWindowId,
 		0,
@@ -12522,10 +12524,10 @@ void d2_OpenPlayerStats(void)
 	firstWindow = d2_RunGeldInfoDialog();
 	gebaeude_list_panel = d2_CreateGebaeudeListPanel();
 	meister_list_form = d2_RunMeisterListeDialog();
-	vars[2] = d2_CreateRadioGroup(3, out[0], out[1], out[2]);
-	vars[1] = vars[2] * 0x8c;
-	*(int*) (vars[1] + (unsigned long) &d2_RadioGroups) = *(int*) (vars[1] + (unsigned long) &d2_RadioGroups) | 1;
-	d2_SelectRadioGroup(vars[2], d2_PlayerStatsActiveTab);
+	radio_grp = d2_CreateRadioGroup(3, out[0], out[1], out[2]);
+	radio_off = radio_grp * 0x8c;
+	*(int*) (radio_off + (unsigned long) &d2_RadioGroups) = *(int*) (radio_off + (unsigned long) &d2_RadioGroups) | 1;
+	d2_SelectRadioGroup(radio_grp, d2_PlayerStatsActiveTab);
 	if (meister_list_form == -1) {
 		d2_SetElementEnabled(out[2], 0);
 	}
@@ -12533,7 +12535,7 @@ void d2_OpenPlayerStats(void)
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-		state = *(int*) (vars[1] + (unsigned long) &d2_RadioGroupItems);
+		state = *(int*) (radio_off + (unsigned long) &d2_RadioGroupItems);
 		if (state == 0) {
 			d2_SetFormVisibility(firstWindow, 1);
 			d2_SetFormVisibility(gebaeude_list_panel, 0);
@@ -12562,7 +12564,7 @@ void d2_OpenPlayerStats(void)
 		if (gebaeude_list_panel != -1 && *&d2_DialogButtonAction != -1) {
 			for (i = 0; i < d2_PlayerStatsBuildingCount; i++) {
 				if (d2_CurrentElementId == *(int*) (((int) d2_GebaeudeListControlIds) + i * 4)) {
-					d2_SetFormControlsEnabled(vars[0], 0);
+					d2_SetFormControlsEnabled(form_id, 0);
 #if defined(REBREW_GOLD)
 					d2_ShowBuildingStatsDetail(
 						(unsigned char*) ((D2_CONTROL_GOLD*) d2_Controls)[d2_CurrentElementId].associated_object
@@ -12573,7 +12575,7 @@ void d2_OpenPlayerStats(void)
 														.associated_object))
 					);
 #endif
-					d2_SetFormControlsEnabled(vars[0], 1);
+					d2_SetFormControlsEnabled(form_id, 1);
 					break;
 				}
 			}
@@ -12615,9 +12617,9 @@ void d2_OpenPlayerStats(void)
 			}
 		}
 	} while (main_RunFrameLoop((void*) d2_OpenPlayerStats, 0x657c7) != 0);
-	d2_PlayerStatsActiveTab = *(int*) (vars[1] + (unsigned long) &d2_RadioGroupItems);
-	d2_ClearRadioGroup(vars[2]);
-	d2_DestroyForm(vars[0]);
+	d2_PlayerStatsActiveTab = *(int*) (radio_off + (unsigned long) &d2_RadioGroupItems);
+	d2_ClearRadioGroup(radio_grp);
+	d2_DestroyForm(form_id);
 	if (firstWindow != -1) {
 		d2_DestroyForm(firstWindow);
 	}
