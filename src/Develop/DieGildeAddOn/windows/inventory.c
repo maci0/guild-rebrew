@@ -8241,7 +8241,7 @@ void d2_RunRoomUpgradeDialog(unsigned char* productionBuilding)
 
 /* Message object handed to cm_SendCopyEntityData: 0xf8 bytes, same field layout the
  * other packet builders in this unit store into. */
-typedef struct GOLDTL_Msg5c30 {
+typedef struct D2_LOOT_ACTION_MSG {
 	int f0;           /* 0x00 */
 	unsigned char f4; /* 0x04 */
 	char pad5[3];
@@ -8256,15 +8256,15 @@ typedef struct GOLDTL_Msg5c30 {
 	char pad37[0x21];
 	int building_entity_id_copy; /* 0x58 */
 	char pad5c[0x9c];
-} GOLDTL_Msg5c30; /* SIZE 0xf8 */
+} D2_LOOT_ACTION_MSG; /* SIZE 0xf8 */
 
 /* Entity type record, stride 0x24d. */
-typedef struct GOLDTL_EntType5c30 {
+typedef struct D2_LOOT_ENTITY_TYPE {
 	char pad[0x247];
 	unsigned char f247;
 	unsigned char f248;
 	char pad249[4];
-} GOLDTL_EntType5c30;
+} D2_LOOT_ENTITY_TYPE;
 
 /* One player/house slot, stride 0x21c. */
 
@@ -8279,7 +8279,7 @@ void* gm_GetGuildHall(int);
 void d2_RunBuildingUpgradeDialog(BUILDING_RECORD* buildingEntry)
 {
 	int quotedCost;
-	GOLDTL_Msg5c30 msg;
+	D2_LOOT_ACTION_MSG msg;
 	LC_GEBAEUDE_BAUPLATZ bp;
 	char buf[0x200];
 	char text[0x400];

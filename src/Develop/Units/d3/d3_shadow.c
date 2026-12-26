@@ -493,51 +493,51 @@ struct D3_SHADOW_MAP_NODE {
 	int f218;
 };
 
-typedef int(__stdcall* GOLDTL_BufferLock)(void*, int, int, void**, int);
+typedef int(__stdcall* D3_BufferLock)(void*, int, int, void**, int);
 
-typedef void(__stdcall* GOLDTL_BufferUnlock)(void*);
+typedef void(__stdcall* D3_BufferUnlock)(void*);
 
-typedef unsigned long(__stdcall* GOLDTL_BufferRelease)(void*);
+typedef unsigned long(__stdcall* D3_BufferRelease)(void*);
 
-typedef unsigned long(__stdcall* GOLDTL_CreateBuffer)(void*, unsigned long, unsigned long, unsigned long, int, void**);
+typedef unsigned long(__stdcall* D3_CreateBuffer)(void*, unsigned long, unsigned long, unsigned long, int, void**);
 
 /* The buffer and device interfaces share this view; only the slots the
  * patch touches are named. */
-typedef struct GOLDTL_BufferVtbl {
+typedef struct D3_BufferVtbl {
 	char pad_00[0x08];
-	GOLDTL_BufferRelease Release; /* 0x08 */
+	D3_BufferRelease Release; /* 0x08 */
 	char pad_0c[0x20];
-	GOLDTL_BufferLock Lock;     /* 0x2c */
-	GOLDTL_BufferUnlock Unlock; /* 0x30 */
-} GOLDTL_BufferVtbl;
+	D3_BufferLock Lock;     /* 0x2c */
+	D3_BufferUnlock Unlock; /* 0x30 */
+} D3_BufferVtbl;
 
-typedef struct GOLDTL_DeviceVtbl {
+typedef struct D3_DeviceVtbl {
 	char pad_00[0x5c];
-	GOLDTL_CreateBuffer CreateVertexBuffer; /* 0x5c */
-	GOLDTL_CreateBuffer CreateIndexBuffer;  /* 0x60 */
-} GOLDTL_DeviceVtbl;
+	D3_CreateBuffer CreateVertexBuffer; /* 0x5c */
+	D3_CreateBuffer CreateIndexBuffer;  /* 0x60 */
+} D3_DeviceVtbl;
 
-typedef struct GOLDTL_TerrainVertex {
+typedef struct D3_TerrainVertex {
 	float x;               /* 0x00 */
 	float y;               /* 0x04 */
 	float z;               /* 0x08 */
 	unsigned long diffuse; /* 0x0c */
 	float u;               /* 0x10 */
 	float v;               /* 0x14 */
-} GOLDTL_TerrainVertex;
+} D3_TerrainVertex;
 
-typedef struct GOLDTL_TileUv {
+typedef struct D3_TileUv {
 	float u;  /* 0x00 */
 	float du; /* 0x04 */
 	float v;  /* 0x08 */
 	float dv; /* 0x0c */
-} GOLDTL_TileUv;
+} D3_TileUv;
 
-typedef struct GOLDTL_BufferVtbl_d3_BuildShadowPatchFromMap {
+typedef struct D3_ShadowMapBufferVtbl {
 	char pad_00[0x2c];
-	GOLDTL_BufferLock Lock;     /* 0x2c */
-	GOLDTL_BufferUnlock Unlock; /* 0x30 */
-} GOLDTL_BufferVtbl_d3_BuildShadowPatchFromMap;
+	D3_BufferLock Lock;     /* 0x2c */
+	D3_BufferUnlock Unlock; /* 0x30 */
+} D3_ShadowMapBufferVtbl;
 
 typedef struct D3_TILE_MAP {
 	int stride; /* 0x00, bytes per cell row */
@@ -556,11 +556,11 @@ typedef struct D3_TILE_MAP {
 	float height_scale; /* 0x84 */
 } D3_TILE_MAP;
 
-typedef struct GOLDTL_BufferVtbl_d3_BuildShadowPatchFromHeightGrid {
+typedef struct D3_ShadowGridBufferVtbl {
 	char pad_00[0x2c];
-	GOLDTL_BufferLock Lock;     /* 0x2c */
-	GOLDTL_BufferUnlock Unlock; /* 0x30 */
-} GOLDTL_BufferVtbl_d3_BuildShadowPatchFromHeightGrid;
+	D3_BufferLock Lock;     /* 0x2c */
+	D3_BufferUnlock Unlock; /* 0x30 */
+} D3_ShadowGridBufferVtbl;
 
 typedef struct {
 	float m[4][4];
@@ -688,7 +688,7 @@ int d3_BuildShadowPatchFromHeightGrid(
 	int base,
 	float* offset,
 	float* scale,
-	GOLDTL_TileUv* uv,
+	D3_TileUv* uv,
 	unsigned long diffuse
 );
 void* d3_GetObjectMesh(char* o, float* r);
@@ -2723,11 +2723,11 @@ char d3_SubmitShadowPatch(void* obj, void* map)
 	int w;
 	int h;
 	int rect[4];
-	GOLDTL_TileUv uv;
+	D3_TileUv uv;
 	unsigned char c[4];
 	unsigned long color;
-	GOLDTL_BufferVtbl* ops;
-	GOLDTL_DeviceVtbl* device;
+	D3_BufferVtbl* ops;
+	D3_DeviceVtbl* device;
 	unsigned char* entity;
 	int count;
 
@@ -2799,17 +2799,17 @@ char d3_SubmitShadowPatch(void* obj, void* map)
 		ib = ((D3_SHADOW_PATCH*) s)->index_buffer;
 		if (ib != 0 && (((D3_SHADOW_PATCH*) s)->vertex_capacity < (h + 1) * (w + 1) ||
 						((D3_SHADOW_PATCH*) s)->triangle_capacity < h * w * 2)) {
-			d3_LastReleaseRefCount = (*(GOLDTL_BufferVtbl**) ib)->Release(ib);
+			d3_LastReleaseRefCount = (*(D3_BufferVtbl**) ib)->Release(ib);
 			((D3_SHADOW_PATCH*) s)->index_buffer = 0;
 			vb = ((D3_SHADOW_PATCH*) s)->vertex_buffer;
-			d3_LastReleaseRefCount = (*(GOLDTL_BufferVtbl**) vb)->Release(vb);
+			d3_LastReleaseRefCount = (*(D3_BufferVtbl**) vb)->Release(vb);
 			((D3_SHADOW_PATCH*) s)->vertex_buffer = 0;
 		}
 		if (((D3_SHADOW_PATCH*) s)->index_buffer == 0) {
 			count = (h + 1) * (w + 1);
 			((D3_SHADOW_PATCH*) s)->vertex_capacity = count;
 			((D3_SHADOW_PATCH*) s)->triangle_capacity = h * w * 2;
-			device = *(GOLDTL_DeviceVtbl**) d3_Direct3DDevice8;
+			device = *(D3_DeviceVtbl**) d3_Direct3DDevice8;
 			device->CreateVertexBuffer(
 				d3_Direct3DDevice8,
 				(unsigned long) count * 0x18,
@@ -2818,7 +2818,7 @@ char d3_SubmitShadowPatch(void* obj, void* map)
 				0,
 				(void**) (s + 0x80)
 			);
-			device = *(GOLDTL_DeviceVtbl**) d3_Direct3DDevice8;
+			device = *(D3_DeviceVtbl**) d3_Direct3DDevice8;
 			device->CreateIndexBuffer(
 				d3_Direct3DDevice8,
 				(unsigned long) ((D3_SHADOW_PATCH*) s)->triangle_capacity * 6,
@@ -2869,18 +2869,18 @@ char d3_SubmitShadowPatch(void* obj, void* map)
 
 	ib = ((D3_SHADOW_PATCH*) s)->index_buffer;
 	if (ib != 0 && (((D3_SHADOW_PATCH*) s)->vertex_capacity < 4 || ((D3_SHADOW_PATCH*) s)->triangle_capacity < 2)) {
-		d3_LastReleaseRefCount = (*(GOLDTL_BufferVtbl**) ib)->Release(ib);
+		d3_LastReleaseRefCount = (*(D3_BufferVtbl**) ib)->Release(ib);
 		((D3_SHADOW_PATCH*) s)->index_buffer = 0;
 		vb = ((D3_SHADOW_PATCH*) s)->vertex_buffer;
-		d3_LastReleaseRefCount = (*(GOLDTL_BufferVtbl**) vb)->Release(vb);
+		d3_LastReleaseRefCount = (*(D3_BufferVtbl**) vb)->Release(vb);
 		((D3_SHADOW_PATCH*) s)->vertex_buffer = 0;
 	}
 	if (((D3_SHADOW_PATCH*) s)->index_buffer == 0) {
 		((D3_SHADOW_PATCH*) s)->vertex_capacity = 4;
 		((D3_SHADOW_PATCH*) s)->triangle_capacity = 2;
-		device = *(GOLDTL_DeviceVtbl**) d3_Direct3DDevice8;
+		device = *(D3_DeviceVtbl**) d3_Direct3DDevice8;
 		device->CreateVertexBuffer(d3_Direct3DDevice8, 0x60, 0x208, 0x142, 0, (void**) (s + 0x80));
-		device = *(GOLDTL_DeviceVtbl**) d3_Direct3DDevice8;
+		device = *(D3_DeviceVtbl**) d3_Direct3DDevice8;
 		device->CreateIndexBuffer(
 			d3_Direct3DDevice8,
 			(unsigned long) ((D3_SHADOW_PATCH*) s)->triangle_capacity * 6,
@@ -2893,36 +2893,36 @@ char d3_SubmitShadowPatch(void* obj, void* map)
 	vb = ((D3_SHADOW_PATCH*) s)->vertex_buffer;
 	((D3_SHADOW_PATCH*) s)->vertex_count.s32 = 4;
 	((D3_SHADOW_PATCH*) s)->triangle_count.s32 = 2;
-	ops = *(GOLDTL_BufferVtbl**) vb;
+	ops = *(D3_BufferVtbl**) vb;
 	ops->Lock(vb, 0, 0x60, &verts, 0x2000);
 	ib = ((D3_SHADOW_PATCH*) s)->index_buffer;
-	ops = *(GOLDTL_BufferVtbl**) ib;
+	ops = *(D3_BufferVtbl**) ib;
 	ops->Lock(ib, 0, ((D3_SHADOW_PATCH*) s)->triangle_count.s32 * 6, &idxs, 0x2000);
 
-	((GOLDTL_TerrainVertex*) verts)[0].x = ((D3_SHADOW_PATCH*) s)->quad_x0;
-	((GOLDTL_TerrainVertex*) verts)[0].y = ((D3_SHADOW_PATCH*) s)->quad_y;
-	((GOLDTL_TerrainVertex*) verts)[0].z = ((D3_SHADOW_PATCH*) s)->quad_z0;
-	((GOLDTL_TerrainVertex*) verts)[0].diffuse = color;
-	((GOLDTL_TerrainVertex*) verts)[0].u = 0.0f;
-	((GOLDTL_TerrainVertex*) verts)[0].v = 1.0f;
-	((GOLDTL_TerrainVertex*) verts)[1].x = ((D3_SHADOW_PATCH*) s)->quad_x1;
-	((GOLDTL_TerrainVertex*) verts)[1].y = ((D3_SHADOW_PATCH*) s)->quad_y;
-	((GOLDTL_TerrainVertex*) verts)[1].z = ((D3_SHADOW_PATCH*) s)->quad_z0;
-	((GOLDTL_TerrainVertex*) verts)[1].diffuse = color;
-	((GOLDTL_TerrainVertex*) verts)[1].u = 1.0f;
-	((GOLDTL_TerrainVertex*) verts)[1].v = 1.0f;
-	((GOLDTL_TerrainVertex*) verts)[2].x = ((D3_SHADOW_PATCH*) s)->quad_x0;
-	((GOLDTL_TerrainVertex*) verts)[2].y = ((D3_SHADOW_PATCH*) s)->quad_y;
-	((GOLDTL_TerrainVertex*) verts)[2].z = ((D3_SHADOW_PATCH*) s)->quad_z1;
-	((GOLDTL_TerrainVertex*) verts)[2].diffuse = color;
-	((GOLDTL_TerrainVertex*) verts)[2].u = 0.0f;
-	((GOLDTL_TerrainVertex*) verts)[2].v = 0.0f;
-	((GOLDTL_TerrainVertex*) verts)[3].x = ((D3_SHADOW_PATCH*) s)->quad_x1;
-	((GOLDTL_TerrainVertex*) verts)[3].y = ((D3_SHADOW_PATCH*) s)->quad_y;
-	((GOLDTL_TerrainVertex*) verts)[3].z = ((D3_SHADOW_PATCH*) s)->quad_z1;
-	((GOLDTL_TerrainVertex*) verts)[3].diffuse = color;
-	((GOLDTL_TerrainVertex*) verts)[3].u = 1.0f;
-	((GOLDTL_TerrainVertex*) verts)[3].v = 0.0f;
+	((D3_TerrainVertex*) verts)[0].x = ((D3_SHADOW_PATCH*) s)->quad_x0;
+	((D3_TerrainVertex*) verts)[0].y = ((D3_SHADOW_PATCH*) s)->quad_y;
+	((D3_TerrainVertex*) verts)[0].z = ((D3_SHADOW_PATCH*) s)->quad_z0;
+	((D3_TerrainVertex*) verts)[0].diffuse = color;
+	((D3_TerrainVertex*) verts)[0].u = 0.0f;
+	((D3_TerrainVertex*) verts)[0].v = 1.0f;
+	((D3_TerrainVertex*) verts)[1].x = ((D3_SHADOW_PATCH*) s)->quad_x1;
+	((D3_TerrainVertex*) verts)[1].y = ((D3_SHADOW_PATCH*) s)->quad_y;
+	((D3_TerrainVertex*) verts)[1].z = ((D3_SHADOW_PATCH*) s)->quad_z0;
+	((D3_TerrainVertex*) verts)[1].diffuse = color;
+	((D3_TerrainVertex*) verts)[1].u = 1.0f;
+	((D3_TerrainVertex*) verts)[1].v = 1.0f;
+	((D3_TerrainVertex*) verts)[2].x = ((D3_SHADOW_PATCH*) s)->quad_x0;
+	((D3_TerrainVertex*) verts)[2].y = ((D3_SHADOW_PATCH*) s)->quad_y;
+	((D3_TerrainVertex*) verts)[2].z = ((D3_SHADOW_PATCH*) s)->quad_z1;
+	((D3_TerrainVertex*) verts)[2].diffuse = color;
+	((D3_TerrainVertex*) verts)[2].u = 0.0f;
+	((D3_TerrainVertex*) verts)[2].v = 0.0f;
+	((D3_TerrainVertex*) verts)[3].x = ((D3_SHADOW_PATCH*) s)->quad_x1;
+	((D3_TerrainVertex*) verts)[3].y = ((D3_SHADOW_PATCH*) s)->quad_y;
+	((D3_TerrainVertex*) verts)[3].z = ((D3_SHADOW_PATCH*) s)->quad_z1;
+	((D3_TerrainVertex*) verts)[3].diffuse = color;
+	((D3_TerrainVertex*) verts)[3].u = 1.0f;
+	((D3_TerrainVertex*) verts)[3].v = 0.0f;
 
 	((unsigned short*) idxs)[0] = 0;
 	((unsigned short*) idxs)[1] = 1;
@@ -2933,12 +2933,12 @@ char d3_SubmitShadowPatch(void* obj, void* map)
 
 	if (verts != 0) {
 		vb = ((D3_SHADOW_PATCH*) s)->vertex_buffer;
-		ops = *(GOLDTL_BufferVtbl**) vb;
+		ops = *(D3_BufferVtbl**) vb;
 		ops->Unlock(vb);
 	}
 	if (idxs != 0) {
 		ib = ((D3_SHADOW_PATCH*) s)->index_buffer;
-		ops = *(GOLDTL_BufferVtbl**) ib;
+		ops = *(D3_BufferVtbl**) ib;
 		ops->Unlock(ib);
 	}
 	return ((D3_SHADOW_PATCH*) s)->triangle_count.s32 > 0;
@@ -2957,7 +2957,7 @@ int d3_BuildShadowPatchFromMap(
 )
 {
 	D3_TILE_MAP* map = (D3_TILE_MAP*) mapArg;
-	GOLDTL_TileUv* uv = (GOLDTL_TileUv*) uvArg;
+	D3_TileUv* uv = (D3_TileUv*) uvArg;
 	float hf;
 	float u2;
 	float u;
@@ -2975,8 +2975,8 @@ int d3_BuildShadowPatchFromMap(
 	int w;
 	int count;
 	void* idxs;
-	GOLDTL_TerrainVertex* verts;
-	GOLDTL_BufferVtbl_d3_BuildShadowPatchFromMap* ops;
+	D3_TerrainVertex* verts;
+	D3_ShadowMapBufferVtbl* ops;
 
 	w = (rect[1] - rect[0]) / step;
 	h = (rect[3] - rect[2]) / step;
@@ -2984,9 +2984,9 @@ int d3_BuildShadowPatchFromMap(
 	idxs = 0;
 	count = 0;
 	wp = w + 1;
-	ops = *(GOLDTL_BufferVtbl_d3_BuildShadowPatchFromMap**) vb;
+	ops = *(D3_ShadowMapBufferVtbl**) vb;
 	ops->Lock(vb, 0, (h + 1) * wp * 0x18, (void**) &verts, 0x2000);
-	ops = *(GOLDTL_BufferVtbl_d3_BuildShadowPatchFromMap**) ib;
+	ops = *(D3_ShadowMapBufferVtbl**) ib;
 	ops->Lock(ib, 0, h * w * 0xc, &idxs, 0x2000);
 	if (verts != 0 && idxs != 0) {
 		fs = step;
@@ -3021,7 +3021,7 @@ int d3_BuildShadowPatchFromMap(
 			u2 += uv->dv;
 			y += step;
 		}
-		ops = *(GOLDTL_BufferVtbl_d3_BuildShadowPatchFromMap**) vb;
+		ops = *(D3_ShadowMapBufferVtbl**) vb;
 		ops->Unlock(vb);
 		verts = 0;
 		tile = map->rows[step >> 1] + (rect[2] / step * map->stride) / step;
@@ -3056,16 +3056,16 @@ int d3_BuildShadowPatchFromMap(
 			tile += map->stride / step;
 			i++;
 		}
-		ops = *(GOLDTL_BufferVtbl_d3_BuildShadowPatchFromMap**) ib;
+		ops = *(D3_ShadowMapBufferVtbl**) ib;
 		ops->Unlock(ib);
 		idxs = 0;
 	}
 	if (verts != 0) {
-		ops = *(GOLDTL_BufferVtbl_d3_BuildShadowPatchFromMap**) vb;
+		ops = *(D3_ShadowMapBufferVtbl**) vb;
 		ops->Unlock(vb);
 	}
 	if (idxs != 0) {
-		ops = *(GOLDTL_BufferVtbl_d3_BuildShadowPatchFromMap**) ib;
+		ops = *(D3_ShadowMapBufferVtbl**) ib;
 		ops->Unlock(ib);
 	}
 	return count;
@@ -3081,11 +3081,11 @@ int d3_BuildShadowPatchFromHeightGrid(
 	int base,
 	float* offset,
 	float* scale,
-	GOLDTL_TileUv* uv,
+	D3_TileUv* uv,
 	unsigned long diffuse
 )
 {
-	GOLDTL_BufferVtbl_d3_BuildShadowPatchFromHeightGrid* ops;
+	D3_ShadowGridBufferVtbl* ops;
 
 	void* verts;
 	void* idxs;
@@ -3124,9 +3124,9 @@ int d3_BuildShadowPatchFromHeightGrid(
 	hp = h + 1;
 	vbytes = hp * wp * 0x18;
 	ibytes = h * w * 0xc;
-	ops = *(GOLDTL_BufferVtbl_d3_BuildShadowPatchFromHeightGrid**) vb;
+	ops = *(D3_ShadowGridBufferVtbl**) vb;
 	ops->Lock(vb, 0, vbytes, &verts, 0x2000);
-	ops = *(GOLDTL_BufferVtbl_d3_BuildShadowPatchFromHeightGrid**) ib;
+	ops = *(D3_ShadowGridBufferVtbl**) ib;
 	ops->Lock(ib, 0, ibytes, &idxs, 0x2000);
 	if (verts == 0) {
 		goto cleanup;
@@ -3150,13 +3150,13 @@ int d3_BuildShadowPatchFromHeightGrid(
 		while (x <= rect[1]) {
 			height = *(unsigned char*) (base + y * stride + x);
 			hf = (float) height;
-			((GOLDTL_TerrainVertex*) verts)->x = sx;
-			((GOLDTL_TerrainVertex*) verts)->y = hf * scale[1] + p[1];
-			((GOLDTL_TerrainVertex*) verts)->z = sz;
-			((GOLDTL_TerrainVertex*) verts)->diffuse = diffuse;
-			((GOLDTL_TerrainVertex*) verts)->u = su;
-			((GOLDTL_TerrainVertex*) verts)->v = sv;
-			verts = (GOLDTL_TerrainVertex*) verts + 1;
+			((D3_TerrainVertex*) verts)->x = sx;
+			((D3_TerrainVertex*) verts)->y = hf * scale[1] + p[1];
+			((D3_TerrainVertex*) verts)->z = sz;
+			((D3_TerrainVertex*) verts)->diffuse = diffuse;
+			((D3_TerrainVertex*) verts)->u = su;
+			((D3_TerrainVertex*) verts)->v = sv;
+			verts = (D3_TerrainVertex*) verts + 1;
 			sx += scale[0];
 			su += uv->du;
 			x++;
@@ -3168,7 +3168,7 @@ int d3_BuildShadowPatchFromHeightGrid(
 		y++;
 	}
 
-	ops = *(GOLDTL_BufferVtbl_d3_BuildShadowPatchFromHeightGrid**) vb;
+	ops = *(D3_ShadowGridBufferVtbl**) vb;
 	ops->Unlock(vb);
 	verts = 0;
 	th = (25.0f / scale[1]);
@@ -3202,16 +3202,16 @@ int d3_BuildShadowPatchFromHeightGrid(
 		i++;
 	}
 
-	ops = *(GOLDTL_BufferVtbl_d3_BuildShadowPatchFromHeightGrid**) ib;
+	ops = *(D3_ShadowGridBufferVtbl**) ib;
 	ops->Unlock(ib);
 	idxs = 0;
 cleanup:
 	if (verts != 0) {
-		ops = *(GOLDTL_BufferVtbl_d3_BuildShadowPatchFromHeightGrid**) vb;
+		ops = *(D3_ShadowGridBufferVtbl**) vb;
 		ops->Unlock(vb);
 	}
 	if (idxs != 0) {
-		ops = *(GOLDTL_BufferVtbl_d3_BuildShadowPatchFromHeightGrid**) ib;
+		ops = *(D3_ShadowGridBufferVtbl**) ib;
 		ops->Unlock(ib);
 	}
 done:

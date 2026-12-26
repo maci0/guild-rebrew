@@ -10,7 +10,7 @@
 
 #include <stdio.h>
 #include <string.h>
-typedef struct GOLDTL_Msg481 {
+typedef struct AI_THIEF_ACTION_MSG {
 	int f0;                     /* 0x00 */
 	unsigned char message_type; /* 0x04 */
 	char pad5[3];
@@ -30,7 +30,7 @@ typedef struct GOLDTL_Msg481 {
 	char pad64[0x1c];
 	int f80; /* 0x80 */
 	char pad84[0x74];
-} GOLDTL_Msg481; /* SIZE 0xf8 */
+} AI_THIEF_ACTION_MSG; /* SIZE 0xf8 */
 extern pos14_7f4c00 gm_GameTime;
 extern char* lpObjektePROT;
 extern unsigned char* lpGebaeudeINST;
@@ -61,7 +61,7 @@ int gm_AccumulateTyped2(ENTITY_SLOT*);
 int gm_CheckEntityType(BUILDING_RECORD*);
 int gm_GetBuildingTypeCategory(unsigned int);
 int he_HasNoActiveAction0x62(BUILDING_RECORD*);
-void cm_SendCopyEntityData(GOLDTL_Msg481*);
+void cm_SendCopyEntityData(AI_THIEF_ACTION_MSG*);
 HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int, int, int);
 HE_ACTION_RECORD* he_fn_Handlung(void);
 unsigned short gm_RandomMod(int);
@@ -84,7 +84,7 @@ void ai_CalcMeisterDiebe(ENTITY_SLOT* meister)
 	BUILDING_RECORD* ziel;
 	BUILDING_PROTOTYPE* prototyp;
 	HE_ACTION_RECORD* handlung;
-	GOLDTL_Msg481 nachricht;
+	AI_THIEF_ACTION_MSG nachricht;
 	char text_buf[0x400];
 	float faktor;
 	float max_faktor;
