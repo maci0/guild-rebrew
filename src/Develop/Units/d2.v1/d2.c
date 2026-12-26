@@ -22,7 +22,7 @@
 #include "Develop/Units/d2.v1/d2_gui_window.h"
 #include "Develop/Units/d2.v1/d2_shape_entry.h"
 #include "Develop/Units/d2.v1/shp_shape_header.h"
-#include "Develop/Units/d2.v1/d2_control_view_gold.h"
+#include "Develop/Units/d2.v1/d2_control_view.h"
 #include <stdarg.h>
 #include "Develop/Units/d2.v1/control_kinds.h"
 #include "Develop/DieGildeAddOn/game/client_data.h"

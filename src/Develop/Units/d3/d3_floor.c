@@ -53,16 +53,40 @@ long __stdcall D3DXCreateMeshFVF(int nfaces, int nverts, int opts, int fvf, void
 float* __stdcall D3DXMatrixMultiply(float* out, const float* a, const float* b);
 
 #if !defined(REBREW_GOLDDETL)
-#include "Develop/Units/d3/d3_floor_chunk_gold.h"
+#include "Develop/Units/d3/d3_floor_chunk.h"
 #endif
 
 #if defined(REBREW_GOLD)
 #ifdef __clang__
-__inline static void _mm_empty(void){__asm emms}
+__inline static void _mm_empty(void)
+{
+	__asm emms
+}
 #else
 #include <mmintrin.h>
 #endif
-#include "Develop/Units/d3/d3_gold_cache_views.h"
+
+extern int d3_CurrentTick;
+extern unsigned int d3_FloorCacheCapacity;
+extern int d3_FloorCacheSlots;
+
+#define GOLD_D3_TICK_ADDRESS ((int) &d3_CurrentTick)
+#define GOLD_FLOOR_CACHE_CAPACITY (*(unsigned int*) ((int) &d3_FloorCacheCapacity))
+#define GOLD_FLOOR_CACHE_SLOTS_ADDRESS ((int) &d3_FloorCacheSlots)
+#define GOLD_FLOOR_CACHE_SLOTS (*(FLOOR_TILE_SLOT**) GOLD_FLOOR_CACHE_SLOTS_ADDRESS)
+
+/* SIZE 0x44 */
+typedef struct {
+	void* texture;
+	unsigned int last_used_tick;
+	unsigned int extent;
+	unsigned int checksum;
+	char pad10[0x14];
+	char patches[25];
+	char pad3d[3];
+	unsigned char f40;
+	char pad41[3];
+} FLOOR_TILE_SLOT;
 
 /* Sets up a water face over the grid corners a, b and c. */
 #define WATER_FACE(face, xa, ya, xb, yb, xc, yc, coords)                                                               \

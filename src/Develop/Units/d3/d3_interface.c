@@ -10,7 +10,7 @@
 #include "Develop/Units/d3/object_kinds.h"
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/Units/d3/d3_universe_view_gold.h"
+#include "Develop/Units/d3/d3_universe_view.h"
 #include "Develop/Units/d3/d3_d3d.h"
 #include "Develop/Units/d3/d3_d3d_device.h"
 #include "Develop/Units/dd_vesa/dd_device.h"

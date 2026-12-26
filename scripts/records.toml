@@ -1232,8 +1232,8 @@ seed_params = [
 access_views = true
 existing_header = true
 struct_name = "D3_FLOOR_CHUNK_GOLD"
-header = "src/Develop/Units/d3/d3_floor_chunk_gold.h"
-include = "Develop/Units/d3/d3_floor_chunk_gold.h"
+header = "src/Develop/Units/d3/d3_floor_chunk.h"
+include = "Develop/Units/d3/d3_floor_chunk.h"
 stride = 0x64
 targets = ["GOLD"]
 tables = []
@@ -1390,8 +1390,8 @@ seed_params = [
 
 [records.d3_universe_gold]
 struct_name = "D3_UNIVERSE_VIEW_GOLD"
-header = "src/Develop/Units/d3/d3_universe_view_gold.h"
-include = "Develop/Units/d3/d3_universe_view_gold.h"
+header = "src/Develop/Units/d3/d3_universe_view.h"
+include = "Develop/Units/d3/d3_universe_view.h"
 stride = 0x3e0
 targets = ["GOLD"]
 tables = []
@@ -2171,8 +2171,8 @@ param_index = 1
 
 [records.d2_control_gold]
 struct_name = "D2_CONTROL_VIEW_GOLD"
-header = "src/Develop/Units/d2.v1/d2_control_view_gold.h"
-include = "Develop/Units/d2.v1/d2_control_view_gold.h"
+header = "src/Develop/Units/d2.v1/d2_control_view.h"
+include = "Develop/Units/d2.v1/d2_control_view.h"
 stride = 0x2ec
 targets = ["GOLD"]
 access_views = true
