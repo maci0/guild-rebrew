@@ -115,7 +115,7 @@
    "to": "c-pick",
    "event": "click-accept",
    "doc": "The player confirms the highlighted entry.",
-   "src": "d2_RunChooseHistoryLevelDialog:61"
+   "src": "d2_RunChooseHistoryLevelDialog:57"
   },
   {
    "from": "c-pick",
@@ -126,7 +126,7 @@
     "ret = 0xff"
    ],
    "doc": "The player chose to go back.",
-   "src": "d2_RunChooseHistoryLevelDialog:63"
+   "src": "d2_RunChooseHistoryLevelDialog:59"
   },
   {
    "from": "c-pick",
@@ -137,7 +137,7 @@
     "ret = 0"
    ],
    "doc": "The player continues as a free game.",
-   "src": "d2_RunChooseHistoryLevelDialog:68"
+   "src": "d2_RunChooseHistoryLevelDialog:64"
   },
   {
    "from": "c-pick",
@@ -152,7 +152,7 @@
     "d2_ChooseMission"
    ],
    "doc": "The player chose a mission level and confirmed it.",
-   "src": "d2_RunChooseHistoryLevelDialog:90"
+   "src": "d2_RunChooseHistoryLevelDialog:86"
   },
   {
    "from": "c-pick",
@@ -166,14 +166,14 @@
     "d2_ChooseMission"
    ],
    "doc": "The mission was not confirmed, so the list stays, now with the free game item selected (d2_SelectRadioGroup(list, 0) runs before d2_ChooseMission).",
-   "src": "d2_RunChooseHistoryLevelDialog:91"
+   "src": "d2_RunChooseHistoryLevelDialog:87"
   }
  ],
  "notes": [
   "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
   "No right click, Esc or cancel handling exists in this loop.",
-  "The frame loop key is the address of d2_RunChooseMissionDialog, not of this function (d2_RunChooseHistoryLevelDialog:54,99).",
+  "The frame loop key is the address of d2_RunChooseMissionDialog, not of this function (d2_RunChooseHistoryLevelDialog:51,92).",
   "The simulator does not block disabled items; the game disables their controls with d2_SetElementEnabled.",
-  "Addresses: GOLD 0x004b4280, GOLDDE 0x004b4280, GOLDTL 0x004b43f0 and GOLDDETL 0x004a26e0. The GOLD body has the same flow, with accept action 0 (test eax, eax at 0x004b43f4) and the loop key 0x4b4040 (d2_RunChooseMissionDialogGold)."
+  "Addresses: GOLD 0x004b4280, GOLDDE 0x004b4280, GOLDTL 0x004b43f0 and GOLDDETL 0x004a26e0. The GOLD body has the same flow, with accept action 0 (test eax, eax at 0x004b43f4) and the loop key 0x4b4040 (d2_RunChooseMissionDialog)."
  ]
 }

@@ -6,12 +6,6 @@
     "reason": "Primary source of ui-d2-open-meisterbrief-dialog."
   },
   {
-    "functions": ["d2_RunChooseMissionDialogGold"],
-    "verdict": "machine",
-    "machine": "ui-d2-choose-mission-dialog-gold",
-    "reason": "Primary source of ui-d2-choose-mission-dialog-gold."
-  },
-  {
     "functions": ["d2_EnterMenuScreen"],
     "verdict": "machine",
     "machine": "ui-d2-town-view-fade",

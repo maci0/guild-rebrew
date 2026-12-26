@@ -158,7 +158,7 @@
         "d2_BlitSurfaceToSurface"
       ],
       "doc": "Every noted rectangle is copied from the clean interface picture to the screen and the list starts empty.",
-      "src": "d2_FlushDirtyRects:10"
+      "src": "d2_FlushDirtyRects:?"
     },
     {
       "from": "page-b",
@@ -172,7 +172,7 @@
         "d2_BlitSurfaceToSurface"
       ],
       "doc": "The second page is repaired from the same clean picture and its list starts empty.",
-      "src": "d2_FlushDirtyRects:10"
+      "src": "d2_FlushDirtyRects:?"
     },
     {
       "from": "page-a",

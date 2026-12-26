@@ -4,5 +4,17 @@
     "was": "86",
     "ref": "d2_RunSabotageDialog:?",
     "text": "io_AppendText((char*) (0x1700), 0x1711, value, *(unsigned short*) (record + 0x27), *record * 0xe + 0x48e)"
+  },
+  {
+    "page": "data/ui/ui-d2-gold-dirty-rect-pages.json",
+    "was": "10",
+    "ref": "d2_FlushDirtyRects:?",
+    "text": "d2_BlitSurfaceToSurface(r->x, r->y, r->w, r->h, d2_GoldUiDrawingSurface, r->x, r->y, (void*) d2_ScreenSurface);"
+  },
+  {
+    "page": "data/ui/ui-d2-gold-dirty-rect-pages.json",
+    "was": "10",
+    "ref": "d2_FlushDirtyRects:?",
+    "text": "d2_BlitSurfaceToSurface(r->x, r->y, r->w, r->h, d2_GoldUiDrawingSurface, r->x, r->y, (void*) d2_ScreenSurface);"
   }
 ]
