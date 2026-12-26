@@ -333,12 +333,12 @@ void he_StartAhmAction0x98(char* o)
 	}
 	p = (pos14_7f4c00*) (o + 0x52);
 	*p = gm_GameTime;
-	if (((HE_ACTION_RECORD*) o)->f_56.u16 > 0x13) {
+	if (((HE_ACTION_RECORD*) o)->due_hour.u16 > 0x13) {
 		((pos14_7f4c00*) (o + 0x52))->a++;
-		((HE_ACTION_RECORD*) o)->f_56.s16 = 0xd;
+		((HE_ACTION_RECORD*) o)->due_hour.s16 = 0xd;
 	}
-	else if (((HE_ACTION_RECORD*) o)->f_56.u16 < 9) {
-		((HE_ACTION_RECORD*) o)->f_56.s16 = gm_RandomMod(8) + 9;
+	else if (((HE_ACTION_RECORD*) o)->due_hour.u16 < 9) {
+		((HE_ACTION_RECORD*) o)->due_hour.s16 = gm_RandomMod(8) + 9;
 	}
 	((HE_ACTION_RECORD*) o)->f_ac.s32 = 0;
 	((HE_ACTION_RECORD*) o)->f_b0 = -1;
@@ -390,9 +390,9 @@ void he_RunAhmAction0x98(char* e)
 	sp = *(char**) (((ENTITY_SLOT*) o)->home_building.p + 0x65);
 	*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 	((pos14_7f4c00*) (e + 0x52))->a++;
-	((HE_ACTION_RECORD*) e)->f_56.s16 =
+	((HE_ACTION_RECORD*) e)->due_hour.s16 =
 		gm_RandomMod((gm_BuildingCloseHours[k] - gm_BuildingOpenHours[k])) + (int) gm_BuildingOpenHours[k];
-	((HE_ACTION_RECORD*) e)->f_58 = gm_RandomMod(4) * 15;
+	((HE_ACTION_RECORD*) e)->due_minute = gm_RandomMod(4) * 15;
 	if (((HE_ACTION_RECORD*) e)->f_ac.s32 != 0) {
 		ahm_SendSetFloatValue(o, (gm_RandomFloat01() + 1.0f) * 0.25f);
 		((HE_ACTION_RECORD*) e)->f_ac.s32 = 0;

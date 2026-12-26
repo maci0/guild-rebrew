@@ -257,7 +257,7 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* besitzer, OBJECT_INSTANCE* anfrage)
 	objekt_b = gm_QueryEntities(HOME->object_list_head.s32, 3, 6, 4, 0x1d, 3, HOME->slot_index.u16);
 	while (objekt_b) {
 		if (objekt_b->f_1c.s32 == HOME->entity_id.s32) {
-			if (objekt_b->f_12.u8 < 0x21) {
+			if (objekt_b->condition_percent.u8 < 0x21) {
 				/* repair the cart */
 				memset(&m, 0, sizeof(m));
 				m.type = 0x10;
@@ -272,7 +272,7 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* besitzer, OBJECT_INSTANCE* anfrage)
 				m.f58 = objekt_b->entity_id.s32;
 				m.slots[0] = 5;
 				*(int*) ((char*) &m + 0x84) = 0;
-				m.f5c = 0x64 - objekt_b->f_12.u8;
+				m.f5c = 0x64 - objekt_b->condition_percent.u8;
 				cm_SendCopyEntityData((int) &m);
 				objekt_b = (OBJECT_INSTANCE*) gm_NextEntityQueryMatch();
 				continue;

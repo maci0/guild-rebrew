@@ -258,8 +258,8 @@ void he_RunAction0x9d(char* u)
 		case 0:
 			he_DispatchZigeunerEvent(h, h2, ((HE_ACTION_RECORD*) u)->f_ac.s32);
 			gm_AddTime((pos14_7f4c00*) (u + 0x52), 0x18, 0, 0);
-			((HE_ACTION_RECORD*) u)->f_56.s16 = 6;
-			((HE_ACTION_RECORD*) u)->f_58 = gm_RandomMod(4) * 15 + 5;
+			((HE_ACTION_RECORD*) u)->due_hour.s16 = 6;
+			((HE_ACTION_RECORD*) u)->due_minute = gm_RandomMod(4) * 15 + 5;
 			((HE_ACTION_RECORD*) u)->pending_command_id = cm_SendSetHE(1, u);
 			break;
 		case 1:
@@ -649,9 +649,9 @@ void he_InitEvent0a0(char* o)
 	}
 	else {
 		gm_AddTime((pos14_7f4c00*) (o + 0x52), 0x18, 0, 0);
-		((HE_ACTION_RECORD*) o)->f_56.s16 = gm_RandomMod(2) + 0x13;
+		((HE_ACTION_RECORD*) o)->due_hour.s16 = gm_RandomMod(2) + 0x13;
 	}
-	((HE_ACTION_RECORD*) o)->f_58 = 0;
+	((HE_ACTION_RECORD*) o)->due_minute = 0;
 	((HE_ACTION_RECORD*) o)->pending_command_id = cm_SendSetHE(0, o);
 }
 
@@ -796,7 +796,7 @@ void he_UpdateEvent0a0(char* p)
 			}
 			d3_SelectSceneContext(gfx, 1);
 		}
-		((HE_ACTION_RECORD*) p)->f_58 = 0;
+		((HE_ACTION_RECORD*) p)->due_minute = 0;
 		((HE_ACTION_RECORD*) p)->action_state = 1;
 		return;
 	}

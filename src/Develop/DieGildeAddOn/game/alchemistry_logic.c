@@ -607,7 +607,7 @@ void he_CancelErforschenActions(char* object)
 
 	for (p = he_StartHandlungSearch(1, 3, *(int*) (object + 1)); p != 0; p = he_fn_Handlung()) {
 		if (p->kind.u8 >= 0x95 && p->kind.u8 <= 0x97) {
-			*(pos14_7f4c00*) &p->f_52 = gm_GameTime;
+			*(pos14_7f4c00*) &p->due_year = gm_GameTime;
 			cm_SendSetHE(-2, (unsigned char*) p);
 		}
 	}

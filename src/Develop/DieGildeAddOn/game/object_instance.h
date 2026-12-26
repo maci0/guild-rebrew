@@ -22,7 +22,7 @@ typedef struct OBJECT_INSTANCE {
 	union {       /* +0x012 */
 		char c;
 		unsigned char u8;
-	} f_12;
+	} condition_percent;
 	union { /* +0x013 */
 		char c;
 		unsigned char u8;

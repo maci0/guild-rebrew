@@ -20,12 +20,12 @@ typedef struct HE_ACTION_RECORD {
 	unsigned char request_params_tail[0x28]; /* +0x01c */
 	int f_44;                                /* +0x044 */
 	unsigned char pad_48[0xa];               /* +0x048 */
-	int f_52;                                /* +0x052 */
+	int due_year;                            /* +0x052 */
 	union {                                  /* +0x056 */
 		short s16;
 		unsigned short u16;
-	} f_56;
-	int f_58;                                 /* +0x058 */
+	} due_hour;
+	int due_minute;                           /* +0x058 */
 	unsigned char due_time_seconds_high[0x2]; /* +0x05c */
 	union {                                   /* +0x05e */
 		short s16;

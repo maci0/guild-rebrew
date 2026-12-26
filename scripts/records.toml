@@ -607,6 +607,7 @@ param_index = 1
 [records.object_instance.field_names]
 "0x6" = "parent_entity_id"
 "0xe" = "quantity"
+"0x12" = "condition_percent"
 "0x29" = "route_points"
 "0x2d" = "transport_route_index"
 "0x31" = "transport_step_pattern_index"
@@ -650,6 +651,9 @@ skip_files = [
 [records.he_action.field_records]
 
 [records.he_action.field_names]
+"0x52" = "due_year"
+"0x56" = "due_hour"
+"0x58" = "due_minute"
 "0x70" = "action_state"
 "0x84" = "pending_command_id"
 "0x88" = "event_gfx_slot"

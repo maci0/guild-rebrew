@@ -4052,7 +4052,7 @@ void ai_RepairMeisterObjects(ENTITY_SLOT* e)
 		return;
 	}
 	do {
-		if ((unsigned char) q->f_12.c < (gm_RandomMod(0x20) & 0xffff) + 0x28) {
+		if ((unsigned char) q->condition_percent.c < (gm_RandomMod(0x20) & 0xffff) + 0x28) {
 			char s[0xf8];
 			memset(s, 0, sizeof(s));
 			o = (BUILDING_RECORD*) e->home_building.p;
@@ -4066,7 +4066,7 @@ void ai_RepairMeisterObjects(ENTITY_SLOT* e)
 			*(int*) (s + 0x58) = q->entity_id.s32;
 			*(int*) (s + 0x64) = 5;
 			*(int*) (s + 0x84) = 0;
-			*(int*) (s + 0x5c) = 100 - q->f_12.u8;
+			*(int*) (s + 0x5c) = 100 - q->condition_percent.u8;
 			cm_SendCopyEntityData((int) s);
 		}
 		q = gm_NextEntityQueryMatch();
@@ -4369,7 +4369,7 @@ int ai_MeisterTrade(ENTITY_SLOT* besitzer, OBJECT_INSTANCE* anfrage)
 	objekt_b = gm_QueryEntities(HOME->object_list_head.s32, 3, 6, 4, 0x1d, 3, HOME->slot_index.u16);
 	while (objekt_b) {
 		if (objekt_b->f_1c.s32 == HOME->entity_id.s32) {
-			if (objekt_b->f_12.u8 < 0x21) {
+			if (objekt_b->condition_percent.u8 < 0x21) {
 				/* 0x0602-0x06b5: repair the cart */
 				memset(&m, 0, sizeof(m));
 				m.type = 0x10;
@@ -4384,7 +4384,7 @@ int ai_MeisterTrade(ENTITY_SLOT* besitzer, OBJECT_INSTANCE* anfrage)
 				m.f58 = objekt_b->entity_id.s32;
 				m.slots[0] = 5;
 				*(int*) ((char*) &m + 0x84) = 0;
-				m.f5c = 0x64 - objekt_b->f_12.u8;
+				m.f5c = 0x64 - objekt_b->condition_percent.u8;
 				cm_SendCopyEntityData((int) &m);
 				objekt_b = (OBJECT_INSTANCE*) gm_NextEntityQueryMatch();
 				continue;

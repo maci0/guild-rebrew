@@ -1623,8 +1623,8 @@ void he_AllocPredigt(char* u)
 	}
 	*(pos14_7f4c00*) (u + 0x52) = gm_GameTime;
 	gm_AddTime((pos14_7f4c00*) (u + 0x52), 0x18, 0, 0);
-	((HE_ACTION_RECORD*) u)->f_56.s16 = 7;
-	((HE_ACTION_RECORD*) u)->f_58 = 0;
+	((HE_ACTION_RECORD*) u)->due_hour.s16 = 7;
+	((HE_ACTION_RECORD*) u)->due_minute = 0;
 	gm_ResolveEntityById((void**) (&found), 0, 0, ((HE_ACTION_RECORD*) u)->f_10);
 	if (found == 0) {
 		cm_SendSetHE(-1, u);
@@ -1676,7 +1676,7 @@ void he_RunPredigt(int action)
 	}
 	if (((BUILDING_RECORD*) building_record)->slot_index.u16 == 0xffff) {
 		gm_AddTime(action_id + 0x52, 0x18, 0, 0);
-		((HE_ACTION_RECORD*) action_id)->f_56.u16 = 7;
+		((HE_ACTION_RECORD*) action_id)->due_hour.u16 = 7;
 		((int (*)(int, int)) cm_SendSetHE)(0, action_id);
 		return;
 	}
@@ -1742,7 +1742,7 @@ void he_RunPredigt(int action)
 			}
 		}
 		gm_AddTime(action_id + 0x52, 0x18, 0, 0);
-		((HE_ACTION_RECORD*) action_id)->f_56.u16 = 7;
+		((HE_ACTION_RECORD*) action_id)->due_hour.u16 = 7;
 		((HE_ACTION_RECORD*) action_id)->pending_command_id = ((int (*)(int, int)) cm_SendSetHE)(0, action_id);
 		break;
 	}
@@ -1760,7 +1760,7 @@ void he_RunPredigt(int action)
 			}
 			else {
 				gm_AddTime(action_id + 0x52, 0x18, 0, 0);
-				((HE_ACTION_RECORD*) action_id)->f_56.u16 = 7;
+				((HE_ACTION_RECORD*) action_id)->due_hour.u16 = 7;
 				((HE_ACTION_RECORD*) action_id)->pending_command_id = ((int (*)(int, int)) cm_SendSetHE)(0, action_id);
 			}
 		}
@@ -1775,13 +1775,13 @@ void he_RunPredigt(int action)
 			}
 			else {
 				gm_AddTime(action_id + 0x52, 0x18, 0, 0);
-				((HE_ACTION_RECORD*) action_id)->f_56.u16 = 7;
+				((HE_ACTION_RECORD*) action_id)->due_hour.u16 = 7;
 				((HE_ACTION_RECORD*) action_id)->pending_command_id = ((int (*)(int, int)) cm_SendSetHE)(0, action_id);
 			}
 		}
 		else {
 			gm_AddTime(action_id + 0x52, 0x18, 0, 0);
-			((HE_ACTION_RECORD*) action_id)->f_56.u16 = 7;
+			((HE_ACTION_RECORD*) action_id)->due_hour.u16 = 7;
 			((HE_ACTION_RECORD*) action_id)->pending_command_id = ((int (*)(int, int)) cm_SendSetHE)(0, action_id);
 		}
 		break;
@@ -1892,7 +1892,7 @@ void he_RunAction0x2c(char* action)
 					0x1bc0,
 					b->entity_index.u16,
 					action + 0x52,
-					((HE_ACTION_RECORD*) action)->f_56.u16,
+					((HE_ACTION_RECORD*) action)->due_hour.u16,
 					c->entity_index.u16,
 					d->entity_index.u16,
 					f->entity_index.u16
@@ -1905,7 +1905,7 @@ void he_RunAction0x2c(char* action)
 					0x1bbf,
 					a->entity_index.u16,
 					action + 0x52,
-					((HE_ACTION_RECORD*) action)->f_56.u16,
+					((HE_ACTION_RECORD*) action)->due_hour.u16,
 					c->entity_index.u16,
 					d->entity_index.u16,
 					f->entity_index.u16
@@ -1918,7 +1918,7 @@ void he_RunAction0x2c(char* action)
 				b->entity_index.u16,
 				a->entity_index.u16,
 				action + 0x52,
-				((HE_ACTION_RECORD*) action)->f_56.u16
+				((HE_ACTION_RECORD*) action)->due_hour.u16
 			);
 			if (d->entity_state.u8 == 6 || d->entity_state.u8 == 7) {
 				he_PostEntityMessage(d->entity_id.s32, d->entity_id.s32, text, 0, 0x5f5, "_NACHRICHTEN_HS_11");
@@ -1932,7 +1932,7 @@ void he_RunAction0x2c(char* action)
 				b->entity_index.u16,
 				a->entity_index.u16,
 				action + 0x52,
-				((HE_ACTION_RECORD*) action)->f_56.u16
+				((HE_ACTION_RECORD*) action)->due_hour.u16
 			);
 			if (c->entity_state.u8 == 6 || c->entity_state.u8 == 7) {
 				he_PostEntityMessage(c->entity_id.s32, c->entity_id.s32, text, 0, 0x5f5, "_NACHRICHTEN_HS_12");
@@ -1951,7 +1951,7 @@ void he_RunAction0x2c(char* action)
 			he_PostEntityMessage(b->entity_id.s32, b->entity_id.s32, text, 0, 0x5f5, 0);
 		}
 		*(pos14_7f4c00*) (action + 0x52) = *(pos14_7f4c00*) &gm_GameTime;
-		((HE_ACTION_RECORD*) action)->f_58 = ((HE_ACTION_RECORD*) action)->f_58 + 2;
+		((HE_ACTION_RECORD*) action)->due_minute = ((HE_ACTION_RECORD*) action)->due_minute + 2;
 		cm_SendSetHE(-1, action);
 		return;
 	case 1:
@@ -2235,8 +2235,8 @@ void he_StartFest(char* e)
 	}
 	*(FEST_CLOCK*) (e + 0x52) = (*(FEST_CLOCK*) &gm_GameTime);
 	gm_AddTime((FEST_CLOCK*) (e + 0x52), 0x18, 0, 0);
-	((HE_ACTION_RECORD*) e)->f_56.s16 = 0x14;
-	((HE_ACTION_RECORD*) e)->f_58 = 0;
+	((HE_ACTION_RECORD*) e)->due_hour.s16 = 0x14;
+	((HE_ACTION_RECORD*) e)->due_minute = 0;
 	if (((HE_ACTION_RECORD*) e)->f_c0 == 1) {
 		for (i = 0; i < 4; i++) {
 			found = gm_LookupEntityRecordById(*(int*) (e + 0xac + i * 4));
@@ -2838,10 +2838,10 @@ void he_StartCourtship(char* e)
 	}
 	*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 	gm_AddTime((pos14_7f4c00*) (e + 0x52), 0x18, 0, 0);
-	((HE_ACTION_RECORD*) e)->f_58 = 0;
+	((HE_ACTION_RECORD*) e)->due_minute = 0;
 	((HE_ACTION_RECORD*) e)->action_state = 0;
 	e[0xb8] = 0;
-	((HE_ACTION_RECORD*) e)->f_56.s16 = 8;
+	((HE_ACTION_RECORD*) e)->due_hour.s16 = 8;
 	e[0xb9] = gm_CalcWerbungSteps(((HE_ACTION_RECORD*) e)->f_ac.s32, ((HE_ACTION_RECORD*) e)->f_b0);
 	e[0xba] = 0;
 	he_RollTripletEventScores(e, (unsigned short*) a, (unsigned short*) b);
@@ -2987,7 +2987,7 @@ void he_RunCourtship(char* action_record)
 		}
 		*(pos14_7f4c00*) (action_record + 0x52) = gm_GameTime;
 		gm_AddTime((pos14_7f4c00*) (action_record + 0x52), 0x18, 0, 0);
-		((HE_ACTION_RECORD*) action_record)->f_56.u16 = 8;
+		((HE_ACTION_RECORD*) action_record)->due_hour.u16 = 8;
 		action_record[0xba] = 1;
 		he_RollTripletEventScores(action_record, (unsigned char*) werber, (unsigned char*) zielperson);
 		((HE_ACTION_RECORD*) action_record)->pending_command_id = -1;
@@ -3930,7 +3930,7 @@ void he_StartDuellChallenge(char* t)
 	}
 	if (((HE_ACTION_RECORD*) t)->f_b4.s32 != 0) {
 		gm_AddTime((pos14_7f4c00*) (t + 0x52), 0x18, 0, 0);
-		((HE_ACTION_RECORD*) t)->f_58 = 0;
+		((HE_ACTION_RECORD*) t)->due_minute = 0;
 		if (secondEntity->entity_state.c == 6 || secondEntity->entity_state.c == 7) {
 			io_FormatTextBuffer(buf, 0x1e18, firstEntity->entity_index.u16);
 			he_PostEntityMessage(secondEntity->entity_id.s32, -1, buf, 0, 0x5fb, "_NACHRICHTEN_NEU_04");
@@ -3939,7 +3939,7 @@ void he_StartDuellChallenge(char* t)
 	}
 	else {
 		gm_AddTime((pos14_7f4c00*) (t + 0x52), 0x60, 0, 0);
-		((HE_ACTION_RECORD*) t)->f_58 = 0;
+		((HE_ACTION_RECORD*) t)->due_minute = 0;
 		impactValue = -2;
 		if (secondEntity->entity_state.c == 6 || secondEntity->entity_state.c == 7) {
 			io_FormatTextBuffer(buf, 0x1d5b, firstEntity->entity_index.u16, firstEntity->entity_index.u16);
@@ -4223,8 +4223,8 @@ void he_StartDuellCutscene(char* action)
 
 	gm_AddTime(action + 0x52, 0x18, 0, 0);
 	flags = ((HE_ACTION_RECORD*) action)->flags.u8;
-	((HE_ACTION_RECORD*) action)->f_56.s16 = 6;
-	((HE_ACTION_RECORD*) action)->f_58 = 0x1e;
+	((HE_ACTION_RECORD*) action)->due_hour.s16 = 6;
+	((HE_ACTION_RECORD*) action)->due_minute = 0x1e;
 	if ((flags & 2) == 0) {
 		return;
 	}
@@ -4258,8 +4258,8 @@ void he_StartDuellCutscene(char* action)
 		*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
 
 		gm_AddTime(action + 0x52, 0x18, 0, 0);
-		((HE_ACTION_RECORD*) action)->f_56.s16 = 6;
-		((HE_ACTION_RECORD*) action)->f_58 = 0x1e;
+		((HE_ACTION_RECORD*) action)->due_hour.s16 = 6;
+		((HE_ACTION_RECORD*) action)->due_minute = 0x1e;
 		if (challenger->entity_state.u8 == 6 || challenger->entity_state.u8 == 7) {
 			char text[0x100];
 			io_FormatTextBuffer(text, 0x1d83, target->entity_index.u16, action + 0x52, target->entity_index.u16);
@@ -4322,8 +4322,8 @@ big:
 		*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
 
 		gm_AddTime(action + 0x52, 0x18, 0, 0);
-		((HE_ACTION_RECORD*) action)->f_56.s16 = 6;
-		((HE_ACTION_RECORD*) action)->f_58 = 0x1e;
+		((HE_ACTION_RECORD*) action)->due_hour.s16 = 6;
+		((HE_ACTION_RECORD*) action)->due_minute = 0x1e;
 		((HE_ACTION_RECORD*) action)->pending_command_id = cm_SendSetHE(1, action);
 		cm_RequestChangeBits(challenger->entity_id.s32, 0x1c8, 4, 0x400, 0);
 		cm_RequestChangeBits(target->entity_id.s32, 0x1c8, 4, 0x400, 0);
@@ -5228,10 +5228,10 @@ void he_RunChildBirth(char* action)
 				cm_RequestAllocSpieler(8, rec->entity_id.s32, entry->entity_id.s32, 0, birth_location_id, 0, 0, 2);
 			}
 			((HE_ACTION_RECORD*) action)->action_state = 0;
-			((HE_ACTION_RECORD*) action)->f_52 += (gm_RandomMod(8) & 0xffff) + 1;
+			((HE_ACTION_RECORD*) action)->due_year += (gm_RandomMod(8) & 0xffff) + 1;
 			return;
 		}
-		((HE_ACTION_RECORD*) action)->f_52 += 1;
+		((HE_ACTION_RECORD*) action)->due_year += 1;
 		*(float*) (action + 0xac) = *(float*) (action + 0xac) + 1.0;
 		return;
 	}
@@ -5248,7 +5248,7 @@ void he_RunChildBirth(char* action)
 		threshold = (f * *(float*) (action + 0xac));
 		if ((1.0f - f) + gm_RandomFloat01() < threshold) {
 			((HE_ACTION_RECORD*) action)->action_state = 1;
-			((HE_ACTION_RECORD*) action)->f_52 += 1;
+			((HE_ACTION_RECORD*) action)->due_year += 1;
 			*(float*) (action + 0xac) = 0;
 			return;
 		}
@@ -5341,7 +5341,7 @@ void he_RunLevelTraining(char* t)
 		}
 		io_FormatTextBuffer(buf, 0x1a9b, e->entity_index);
 		t[0xb8]++;
-		((HE_ACTION_RECORD*) t)->f_56.s16 += 0x18;
+		((HE_ACTION_RECORD*) t)->due_hour.s16 += 0x18;
 		((int (*)(int, char*)) cm_SendSetHE)((unsigned char) t[0xb8] >= 3, t);
 		he_RegisterApEvent(p->entity_index.u16, buf, 0, -((HE_ACTION_RECORD*) t)->f_b4.s32);
 		return;
@@ -5403,7 +5403,7 @@ void he_RunApTraitAction(char* t)
 		gm_IncreaseEntitySkill(e, *(unsigned char*) (t + 0xb9));
 		io_FormatTextBuffer(buf, 0x1a9e, e->entity_index);
 		((HE_ACTION_RECORD*) t)->action_state = (unsigned char) (++t[0xba]) >= 5;
-		((HE_ACTION_RECORD*) t)->f_56.s16 += 0x18;
+		((HE_ACTION_RECORD*) t)->due_hour.s16 += 0x18;
 		he_RegisterApEvent(p->entity_index.u16, buf, 0, -((HE_ACTION_RECORD*) t)->f_b4.s32);
 		return;
 	case 1:
@@ -6656,7 +6656,7 @@ void he_RunBetriebsPruefung(char* event)
 		f = (100.0f - (float) gm_GetEntityMood((char*) e)) * 0.01f;
 		found = 0;
 		for (q = gm_QueryEntities(0, 2, 7, 4, 0x1d); q != 0; q = gm_NextEntityQueryMatch()) {
-			if (q->f_1c.s32 == e->entity_id.s32 && q->f_12.u8 < 0x50) {
+			if (q->f_1c.s32 == e->entity_id.s32 && q->condition_percent.u8 < 0x50) {
 				found = 1;
 				break;
 			}
@@ -7100,8 +7100,8 @@ void he_StartPacht(char* e)
 	if ((e[0x78] & 4) == 0) {
 		*(pos14_7f4c00*) (e + 0x52) = (*&gm_GameTime);
 		gm_AddTime(e + 0x52, 0x18, 0, 0);
-		((HE_ACTION_RECORD*) e)->f_56.s16 = 9;
-		((HE_ACTION_RECORD*) e)->f_58 = 0;
+		((HE_ACTION_RECORD*) e)->due_hour.s16 = 9;
+		((HE_ACTION_RECORD*) e)->due_minute = 0;
 		((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(0, e);
 	}
 }
@@ -7155,9 +7155,9 @@ void he_RunPacht(char* e)
 				he_PostEntityMessage(h->handle, h->handle, buf, 0, 0x601, 0);
 			}
 		}
-		(((HE_ACTION_RECORD*) e)->f_52)++;
-		((HE_ACTION_RECORD*) e)->f_56.s16 = 0xd;
-		((HE_ACTION_RECORD*) e)->f_58 = 0x1e;
+		(((HE_ACTION_RECORD*) e)->due_year)++;
+		((HE_ACTION_RECORD*) e)->due_hour.s16 = 0xd;
+		((HE_ACTION_RECORD*) e)->due_minute = 0x1e;
 		((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(1, e);
 		return;
 	case 1:
@@ -7741,9 +7741,9 @@ void gm_SimulateWirtshaus(char* action)
 	if (we.b >= 0x300) {
 		((HE_ACTION_RECORD*) action)->f_ac.s32 = 0;
 		((HE_ACTION_RECORD*) action)->f_b0 = 0;
-		((HE_ACTION_RECORD*) action)->f_52 = ((HE_ACTION_RECORD*) action)->f_52 + 1;
-		((HE_ACTION_RECORD*) action)->f_56.u16 = 0x16;
-		((HE_ACTION_RECORD*) action)->f_58 = 0x1e;
+		((HE_ACTION_RECORD*) action)->due_year = ((HE_ACTION_RECORD*) action)->due_year + 1;
+		((HE_ACTION_RECORD*) action)->due_hour.u16 = 0x16;
+		((HE_ACTION_RECORD*) action)->due_minute = 0x1e;
 		return;
 	}
 	gm_AddTime((int*) (action + 0x52), 0, 0xf, 0);
@@ -7896,8 +7896,8 @@ void he_RunBardeEvent(char* obj)
 		base = (int*) (obj + 0x52);
 		*(pos14_7f4c00*) base = gm_GameTime;
 		base[0] += gm_RandomMod(4) + 3;
-		((HE_ACTION_RECORD*) obj)->f_56.u16 = 10;
-		((HE_ACTION_RECORD*) obj)->f_58 = 0;
+		((HE_ACTION_RECORD*) obj)->due_hour.u16 = 10;
+		((HE_ACTION_RECORD*) obj)->due_minute = 0;
 		cm_SendSetHE(1, obj);
 		((HE_ACTION_RECORD*) obj)->pending_command_id = -1;
 		return;
@@ -7923,7 +7923,7 @@ void he_RunBardeEvent(char* obj)
 		*(pos14_7f4c00*) base = gm_GameTime;
 		gm_AddTime((char*) base, 0, 5, 0);
 		e = evt_FindScriptById(((HE_ACTION_RECORD*) obj)->f_b4.s32);
-		if (((HE_ACTION_RECORD*) obj)->f_56.u16 < 0x14) {
+		if (((HE_ACTION_RECORD*) obj)->due_hour.u16 < 0x14) {
 			if (e == 0 || e->f_0 != 0x68427244) {
 				((HE_ACTION_RECORD*) obj)->f_b4.s32 = -1;
 				x = gm_GetBardEventEntry(((HE_ACTION_RECORD*) obj)->f_ac.u16);
@@ -7968,10 +7968,10 @@ void he_RunBardeEvent(char* obj)
 			}
 		}
 		*(pos14_7f4c00*) (obj + 0x52) = gm_GameTime;
-		id = ((HE_ACTION_RECORD*) obj)->f_52 + 1;
-		((HE_ACTION_RECORD*) obj)->f_56.u16 = 6;
-		((HE_ACTION_RECORD*) obj)->f_52 = id;
-		((HE_ACTION_RECORD*) obj)->f_58 = 0;
+		id = ((HE_ACTION_RECORD*) obj)->due_year + 1;
+		((HE_ACTION_RECORD*) obj)->due_hour.u16 = 6;
+		((HE_ACTION_RECORD*) obj)->due_year = id;
+		((HE_ACTION_RECORD*) obj)->due_minute = 0;
 		if (((HE_ACTION_RECORD*) obj)->event_gfx_slot.s32 != 0) {
 			d3_FreeEventGfxSlot(((HE_ACTION_RECORD*) obj)->event_gfx_slot.s32);
 			((HE_ACTION_RECORD*) obj)->event_gfx_slot.s32 = 0;
@@ -8045,13 +8045,13 @@ void he_RunCityPopulationEvent(char* p)
 			return;
 		}
 		COPY_UI(p);
-		((HE_ACTION_RECORD*) p)->f_56.s16 = 0xf;
+		((HE_ACTION_RECORD*) p)->due_hour.s16 = 0xf;
 		((HE_ACTION_RECORD*) p)->pending_command_id = cm_SendSetHE(7, p);
 		break;
 	case 2:
 		if (*(unsigned short*) (gm_GameTime + 4) >= 0x14) {
 			COPY_UI(p);
-			((HE_ACTION_RECORD*) p)->f_58 += 1;
+			((HE_ACTION_RECORD*) p)->due_minute += 1;
 			((HE_ACTION_RECORD*) p)->pending_command_id = cm_SendSetHE(7, p);
 			return;
 		}
@@ -8134,7 +8134,7 @@ void he_RunCityPopulationEvent(char* p)
 		int key;
 		if (*(unsigned short*) (gm_GameTime + 4) >= 0x14) {
 			COPY_UI(p);
-			((HE_ACTION_RECORD*) p)->f_58 += 1;
+			((HE_ACTION_RECORD*) p)->due_minute += 1;
 			((HE_ACTION_RECORD*) p)->pending_command_id = cm_SendSetHE(7, p);
 			return;
 		}
@@ -8209,17 +8209,17 @@ void he_RunCityPopulationEvent(char* p)
 			v = (v + 1) % 0x300;
 		} while (n != 0);
 		gm_AddTime(p + 0x52, 0, 10, 0);
-		if (((HE_ACTION_RECORD*) p)->f_56.u16 >= 0x16) {
+		if (((HE_ACTION_RECORD*) p)->due_hour.u16 >= 0x16) {
 			COPY_UI(p);
-			((HE_ACTION_RECORD*) p)->f_58 = 0;
-			((HE_ACTION_RECORD*) p)->f_52 += 1;
-			((HE_ACTION_RECORD*) p)->f_56.s16 = 6;
+			((HE_ACTION_RECORD*) p)->due_minute = 0;
+			((HE_ACTION_RECORD*) p)->due_year += 1;
+			((HE_ACTION_RECORD*) p)->due_hour.s16 = 6;
 			((HE_ACTION_RECORD*) p)->pending_command_id = cm_SendSetHE(0, p);
 			return;
 		}
-		if (((HE_ACTION_RECORD*) p)->f_56.u16 < 0xf) {
+		if (((HE_ACTION_RECORD*) p)->due_hour.u16 < 0xf) {
 			COPY_UI(p);
-			((HE_ACTION_RECORD*) p)->f_58 += 1;
+			((HE_ACTION_RECORD*) p)->due_minute += 1;
 			((HE_ACTION_RECORD*) p)->pending_command_id = cm_SendSetHE(0, p);
 			return;
 		}
@@ -8509,18 +8509,18 @@ void RunSimKrankheiten(char* s)
 	} while (--count != 0);
 	((HE_ACTION_RECORD*) s)->f_ac.s32 = idx;
 	if (((HE_ACTION_RECORD*) s)->f_b4.s32 >= 0x300) {
-		((HE_ACTION_RECORD*) s)->f_56.u16 = 10;
+		((HE_ACTION_RECORD*) s)->due_hour.u16 = 10;
 		((HE_ACTION_RECORD*) s)->f_ac.s32 = 0;
 		((HE_ACTION_RECORD*) s)->f_b0 = 0;
 		((HE_ACTION_RECORD*) s)->f_b4.s32 = 0;
-		((HE_ACTION_RECORD*) s)->f_52 = ((HE_ACTION_RECORD*) s)->f_52 + 1;
+		((HE_ACTION_RECORD*) s)->due_year = ((HE_ACTION_RECORD*) s)->due_year + 1;
 		return;
 	}
 	gm_AddTime((pos14_7f4c00*) (s + 0x52), 0, 0x1e, 0);
-	if (((HE_ACTION_RECORD*) s)->f_56.u16 >= 0x12) {
-		((HE_ACTION_RECORD*) s)->f_58 = 0;
-		((HE_ACTION_RECORD*) s)->f_56.u16 = 10;
-		((HE_ACTION_RECORD*) s)->f_52 = ((HE_ACTION_RECORD*) s)->f_52 + 1;
+	if (((HE_ACTION_RECORD*) s)->due_hour.u16 >= 0x12) {
+		((HE_ACTION_RECORD*) s)->due_minute = 0;
+		((HE_ACTION_RECORD*) s)->due_hour.u16 = 10;
+		((HE_ACTION_RECORD*) s)->due_year = ((HE_ACTION_RECORD*) s)->due_year + 1;
 	}
 }
 
@@ -9727,8 +9727,8 @@ void he_InitPoliticians(char* o)
 			((struct POLITICIANS_SLOT*) (o + 0xac))[i].c[3] = 0;
 		}
 		*(pos14_7f4c00*) (o + 0x52) = gm_GameTime;
-		((HE_ACTION_RECORD*) o)->f_56.s16 = 0xb;
-		((HE_ACTION_RECORD*) o)->f_58 = 0;
+		((HE_ACTION_RECORD*) o)->due_hour.s16 = 0xb;
+		((HE_ACTION_RECORD*) o)->due_minute = 0;
 		((HE_ACTION_RECORD*) o)->pending_command_id = cm_SendSetHE(0, o);
 	}
 }
@@ -10049,15 +10049,15 @@ void he_RunPoliticians(char* u)
 		gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 5, 0);
 		n = 0;
 		((HE_ACTION_RECORD*) u)->pending_command_id = -1;
-		if (((HE_ACTION_RECORD*) u)->f_56.u16 >= 0x11) {
+		if (((HE_ACTION_RECORD*) u)->due_hour.u16 >= 0x11) {
 			for (i = 0; i < 10; i++) {
 				if (he_ReturnPoliticianFromJob(&((struct job*) (u + 0xac))[i]) == 2) {
 					n++;
 				}
 			}
 			if (n == 0) {
-				((HE_ACTION_RECORD*) u)->f_56.u16 = n;
-				(((HE_ACTION_RECORD*) u)->f_52)++;
+				((HE_ACTION_RECORD*) u)->due_hour.u16 = n;
+				(((HE_ACTION_RECORD*) u)->due_year)++;
 			}
 			cm_SendSetHE(0, u);
 			return;
@@ -10513,11 +10513,11 @@ void he_AllocDailyCouncilEvent(char* e)
 		return;
 	}
 	*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
-	if (((HE_ACTION_RECORD*) e)->f_56.u16 >= 0x11) {
+	if (((HE_ACTION_RECORD*) e)->due_hour.u16 >= 0x11) {
 		gm_AddTime((pos14_7f4c00*) (e + 0x52), 0x18, 0, 0);
 	}
-	((HE_ACTION_RECORD*) e)->f_56.u16 = 0x11;
-	((HE_ACTION_RECORD*) e)->f_58 = 0;
+	((HE_ACTION_RECORD*) e)->due_hour.u16 = 0x11;
+	((HE_ACTION_RECORD*) e)->due_minute = 0;
 	((HE_ACTION_RECORD*) e)->f_ac.s32 = 0;
 	((HE_ACTION_RECORD*) e)->f_b0 = 0x1b;
 	((HE_ACTION_RECORD*) e)->f_b4.s32 = -1;

@@ -1198,7 +1198,7 @@ void he_AllocTransport(char* action)
 
 	if (query != 0) {
 		rec = gm_SearchTable67(query->f_1c.s32);
-		idx = query->f_12.u8;
+		idx = query->condition_percent.u8;
 		node = query->scene_object;
 		f = ((float) idx * 0.01f * 0.5 + 0.9);
 		*(float*) (node + 0x1a0) = f;
@@ -2396,8 +2396,8 @@ void he_StartReparatur(char* action)
 		cm_RequestChangeBits(subentity->entity_id.s32, 0x13, 1, 0x20, 0);
 	}
 	*(pos14_7f4c00*) (action + 0x60) = gm_GameTime;
-	((HE_ACTION_RECORD*) action)->f_b4.s32 = subentity->f_12.u8 + ((HE_ACTION_RECORD*) action)->f_b0 < 100
-												 ? subentity->f_12.u8 + ((HE_ACTION_RECORD*) action)->f_b0
+	((HE_ACTION_RECORD*) action)->f_b4.s32 = subentity->condition_percent.u8 + ((HE_ACTION_RECORD*) action)->f_b0 < 100
+												 ? subentity->condition_percent.u8 + ((HE_ACTION_RECORD*) action)->f_b0
 												 : 100;
 }
 
@@ -2623,7 +2623,7 @@ void he_RunEventMessagebox(char* e)
 		}
 		else {
 			gm_AddTime(e + 0x52, 8, 0, 0);
-			if (((HE_ACTION_RECORD*) e)->f_56.u16 < 6) {
+			if (((HE_ACTION_RECORD*) e)->due_hour.u16 < 6) {
 				gm_AddTime(e + 0x52, 8, 0, 0);
 			}
 		}
@@ -3540,7 +3540,7 @@ void he_InitTrainieren(char* u)
 			gm_AddTime((pos14_7f4c00*) (u + 0xb8), 6, 0, 0);
 			if (*(unsigned short*) (u + 0xbc) < 6) {
 				*(unsigned short*) (u + 0xbc) =
-					*(unsigned short*) (u + 0xbc) - ((HE_ACTION_RECORD*) u)->f_56.u16 + 0x1d;
+					*(unsigned short*) (u + 0xbc) - ((HE_ACTION_RECORD*) u)->due_hour.u16 + 0x1d;
 			}
 			return;
 		}
@@ -3879,8 +3879,8 @@ void he_RunSabotage(HE_ACTION_RECORD* action)
 			break;
 		}
 		if (*(int*) (saboteur->character_instance.p + 0x128) != 0) {
-			*((pos14_7f4c00*) &(action)->f_52) = gm_GameTime;
-			gm_AddTime(((pos14_7f4c00*) &(action)->f_52), 0, 4, 0);
+			*((pos14_7f4c00*) &(action)->due_year) = gm_GameTime;
+			gm_AddTime(((pos14_7f4c00*) &(action)->due_year), 0, 4, 0);
 			action->action_state = 2;
 			break;
 		}
@@ -3908,7 +3908,7 @@ void he_RunSabotage(HE_ACTION_RECORD* action)
 			);
 			action->f_cc.s32 = search.found->serial;
 			action->action_state = 7;
-			*((pos14_7f4c00*) &(action)->f_52) = gm_GameTime;
+			*((pos14_7f4c00*) &(action)->due_year) = gm_GameTime;
 			break;
 		}
 		cm_RequestPlayAnimation(action->f_c4.s32, (int) "spezial/einhaendig_vom_boden_nehmen", 1);
@@ -3934,7 +3934,7 @@ void he_RunSabotage(HE_ACTION_RECORD* action)
 			cm_RequestLinkEvidence(*result, saboteur->entity_id.s32);
 		}
 		action->action_state = 8;
-		gm_AddTime(((pos14_7f4c00*) &(action)->f_52), 0, 10, 0);
+		gm_AddTime(((pos14_7f4c00*) &(action)->due_year), 0, 10, 0);
 		break;
 	}
 	case 8:
@@ -3944,12 +3944,12 @@ void he_RunSabotage(HE_ACTION_RECORD* action)
 			break;
 		}
 		if (patrol->f_d4 == action->serial) {
-			gm_AddTime(((pos14_7f4c00*) &(action)->f_52), 0, 6, 0);
+			gm_AddTime(((pos14_7f4c00*) &(action)->due_year), 0, 6, 0);
 			break;
 		}
 		ch_StartMovement(action->f_c4.s32, action->f_10, -1, 0, 1, "Sabotage");
-		*((pos14_7f4c00*) &(action)->f_52) = gm_GameTime;
-		gm_AddTime(((pos14_7f4c00*) &(action)->f_52), 0, 4, 0);
+		*((pos14_7f4c00*) &(action)->due_year) = gm_GameTime;
+		gm_AddTime(((pos14_7f4c00*) &(action)->due_year), 0, 4, 0);
 		action->action_state = 6;
 		break;
 	case 4: {
@@ -3957,7 +3957,7 @@ void he_RunSabotage(HE_ACTION_RECORD* action)
 		float score;
 		int worked;
 
-		time = ((pos14_7f4c00*) &(action)->f_52);
+		time = ((pos14_7f4c00*) &(action)->due_year);
 		if (gm_CompareGameTime(time, &gm_GameTime) >= 0) {
 			break;
 		}
@@ -4163,8 +4163,8 @@ void he_RunSabotage(HE_ACTION_RECORD* action)
 					);
 				}
 			}
-			*((pos14_7f4c00*) &(action)->f_52) = gm_GameTime;
-			gm_AddTime(((pos14_7f4c00*) &(action)->f_52), 0, gm_RandomMod(2), 0);
+			*((pos14_7f4c00*) &(action)->due_year) = gm_GameTime;
+			gm_AddTime(((pos14_7f4c00*) &(action)->due_year), 0, gm_RandomMod(2), 0);
 			(((unsigned char*) &(action)->f_c0)[2])++;
 			d3_SelectSceneContext(context, 1);
 			break;
@@ -4178,8 +4178,8 @@ void he_RunSabotage(HE_ACTION_RECORD* action)
 			break;
 		}
 		if (*(int*) (saboteur->character_instance.p + 0x128) != 0) {
-			*((pos14_7f4c00*) &(action)->f_52) = gm_GameTime;
-			gm_AddTime(((pos14_7f4c00*) &(action)->f_52), 0, 4, 0);
+			*((pos14_7f4c00*) &(action)->due_year) = gm_GameTime;
+			gm_AddTime(((pos14_7f4c00*) &(action)->due_year), 0, 4, 0);
 			action->action_state = 6;
 			break;
 		}
@@ -6237,7 +6237,7 @@ void he_StartAction0x27(char* o)
 		gm_GetBuildingTechEffect(e, 0x10, 1);
 		*(pos14_7f4c00*) (o + 0x52) = gm_GameTime;
 		gm_AddTime((pos14_7f4c00*) (o + 0x52), 0x18, 0, 0);
-		((HE_ACTION_RECORD*) o)->f_58 = 0;
+		((HE_ACTION_RECORD*) o)->due_minute = 0;
 		return;
 	}
 	he_FreeAction(o);
@@ -10987,8 +10987,8 @@ void he_RunWeatherStorm(char* p)
 			gm_HourlyWeatherSlots.samples.weather_effect_strength_by_hour[i] = 1000;
 			gm_HourlyWeatherSlots.samples.weather_variant_by_hour[i] = 3;
 		}
-		((HE_ACTION_RECORD*) p)->f_56.s16 = ((*(int*) &gm_GameTimeHour) + 2);
-		((HE_ACTION_RECORD*) p)->f_58 = 0;
+		((HE_ACTION_RECORD*) p)->due_hour.s16 = ((*(int*) &gm_GameTimeHour) + 2);
+		((HE_ACTION_RECORD*) p)->due_minute = 0;
 		((HE_ACTION_RECORD*) p)->action_state += 1;
 		return;
 	case 1:
@@ -11586,8 +11586,8 @@ void he_RunNightWatchmanAnnouncements(char* action)
 			}
 		}
 		*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
-		((HE_ACTION_RECORD*) action)->f_56.u16 = (int) *(float*) (idx * 4 + (int) gm_BuildingCloseHours);
-		((HE_ACTION_RECORD*) action)->f_58 = 0;
+		((HE_ACTION_RECORD*) action)->due_hour.u16 = (int) *(float*) (idx * 4 + (int) gm_BuildingCloseHours);
+		((HE_ACTION_RECORD*) action)->due_minute = 0;
 		((HE_ACTION_RECORD*) action)->action_state += 1;
 		return;
 	case 1:
@@ -11641,8 +11641,8 @@ void he_RunNightWatchmanAnnouncements(char* action)
 			}
 		}
 		*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
-		((HE_ACTION_RECORD*) action)->f_56.u16 = 0x16;
-		((HE_ACTION_RECORD*) action)->f_58 = 0x1e;
+		((HE_ACTION_RECORD*) action)->due_hour.u16 = 0x16;
+		((HE_ACTION_RECORD*) action)->due_minute = 0x1e;
 		((HE_ACTION_RECORD*) action)->action_state += 1;
 		return;
 	case 2:
@@ -12347,9 +12347,9 @@ void he_RunEvent0x83TextQueue(char* u)
 			return;
 		}
 		*(pos14_7f4c00*) (u + 0x52) = gm_GameTime;
-		((HE_ACTION_RECORD*) u)->f_52 = ((struct step*) he_HelpEvents)[((HE_ACTION_RECORD*) u)->f_ac.s32].when;
-		((HE_ACTION_RECORD*) u)->f_56.s16 = ((struct step*) he_HelpEvents)[((HE_ACTION_RECORD*) u)->f_ac.s32].dur;
-		((HE_ACTION_RECORD*) u)->f_58 = ((struct step*) he_HelpEvents)[((HE_ACTION_RECORD*) u)->f_ac.s32].arg;
+		((HE_ACTION_RECORD*) u)->due_year = ((struct step*) he_HelpEvents)[((HE_ACTION_RECORD*) u)->f_ac.s32].when;
+		((HE_ACTION_RECORD*) u)->due_hour.s16 = ((struct step*) he_HelpEvents)[((HE_ACTION_RECORD*) u)->f_ac.s32].dur;
+		((HE_ACTION_RECORD*) u)->due_minute = ((struct step*) he_HelpEvents)[((HE_ACTION_RECORD*) u)->f_ac.s32].arg;
 		break;
 	}
 }
@@ -12473,8 +12473,8 @@ void he_RunEvent0x85(char* action)
 			}
 		}
 		*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
-		((HE_ACTION_RECORD*) action)->f_56.s16 += gm_RandomMod(2);
-		((HE_ACTION_RECORD*) action)->f_58 = gm_RandomMod(0x3c);
+		((HE_ACTION_RECORD*) action)->due_hour.s16 += gm_RandomMod(2);
+		((HE_ACTION_RECORD*) action)->due_minute = gm_RandomMod(0x3c);
 		break;
 	case 2:
 		((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) action)->house].entity_type = 6;
@@ -12549,7 +12549,7 @@ void he_ProcessTradeCartRoute(int action, OBJECT_INSTANCE* rec)
 	}
 	entity = (char*) gm_ResolveParentEntity((short*) rec);
 	threshold = (gm_RandomMod(0x20) & 0xffff) + 0x28;
-	age = (unsigned char) rec->f_12.c;
+	age = (unsigned char) rec->condition_percent.c;
 	if (age < threshold) {
 		TIME_JOB job;
 		unsigned int eid;
@@ -12564,9 +12564,9 @@ void he_ProcessTradeCartRoute(int action, OBJECT_INSTANCE* rec)
 		job.f58 = rec->entity_id.u32;
 		job.f64 = 5;
 		job.f84 = 0;
-		job.f5c = 100 - (unsigned char) rec->f_12.c;
+		job.f5c = 100 - (unsigned char) rec->condition_percent.c;
 		price = eval_ObjektPreis2Credits(rec->type.u16, 100) * 0.008f;
-		value = (price * (float) (100 - (unsigned char) rec->f_12.c));
+		value = (price * (float) (100 - (unsigned char) rec->condition_percent.c));
 		cm_RequestMoveCredits(-1, ((ENTITY_SLOT*) entity)->entity_id.u32, gm_ActiveTownIndex, value);
 		cm_SendCopyEntityData((char*) &job);
 		return;

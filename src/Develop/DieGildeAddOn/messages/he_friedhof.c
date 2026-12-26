@@ -563,7 +563,7 @@ void he_RunHeimsuchung(char* obj)
 		if (h < 1) {
 			h = 1;
 		}
-		((HE_ACTION_RECORD*) obj)->f_52 = ((HE_ACTION_RECORD*) obj)->f_52 + h + 1;
+		((HE_ACTION_RECORD*) obj)->due_year = ((HE_ACTION_RECORD*) obj)->due_year + h + 1;
 		return;
 	case 5:
 		((HE_ACTION_RECORD*) obj)->pending_command_id = cm_SendSetHE(-1, obj);
