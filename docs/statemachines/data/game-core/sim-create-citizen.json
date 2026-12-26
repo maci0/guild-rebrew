@@ -245,7 +245,7 @@
   ],
   "notes": [
     "The server version ignores its workplace argument and bit 2 (SERVER.sim_CreateCitizen:12).",
-    "sim_FindAndMatchParents returns 0 when it finds no mother or no father (SERVER.sim_FindAndMatchParents:47, SERVER.sim_FindAndMatchParents:76, sim_FindAndMatchParents:49, sim_FindAndMatchParents:80), and the callers test only for 0xffff. The record of slot 0 is then returned as the new citizen, and with bit 1 set its worker role and occupation are overwritten.",
+    "sim_FindAndMatchParents returns 0 when it finds no mother or no father (SERVER.sim_FindAndMatchParents:47, SERVER.sim_FindAndMatchParents:76, sim_FindAndMatchParents:47, sim_FindAndMatchParents:77), and the callers test only for 0xffff. The record of slot 0 is then returned as the new citizen, and with bit 1 set its worker role and occupation are overwritten.",
     "The clients allocate through gm_AllocClientSpieler. The flag handling is the same in all three bodies.",
     "GoldTL reachability: the only direct caller of sim_CreateCitizen passes flags 6 at 0x004cbe8f. The parent branch requires bit 0 (0x00500585), so GoldTL employment bypasses it."
   ]
