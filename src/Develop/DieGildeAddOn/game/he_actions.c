@@ -561,7 +561,7 @@ void he_RunUpgradeDummy(char* o)
 				strcpy(tmp, (char*) src + 1);
 				strupr(tmp);
 				sprintf(name, "ob_%s", tmp);
-				io_FormatTextBuffer(buf, 0x1c2b, e, ((HE_ACTION_RECORD*) o)->f_ac.u16 * 2 + 0x9a8);
+				io_FormatTextBuffer(buf, 0x1c2b, e, ((HE_ACTION_RECORD*) o)->f_ac.u16 * 2 + TXT_OBJEKT_NAMES);
 				he_MessageBoxQuickjump(
 					*&((ENTITY_RECORD*) &gm_EntitySlotTable)[e->slot_index.u16].entity_id,
 					((HE_ACTION_RECORD*) o)->f_10,
@@ -582,7 +582,7 @@ void he_RunUpgradeDummy(char* o)
 						kind = 0x60b;
 					}
 				}
-				io_FormatTextBuffer(buf, 0x1c2d, e, ((HE_ACTION_RECORD*) o)->f_ac.u16 * 2 + 0x9a8);
+				io_FormatTextBuffer(buf, 0x1c2d, e, ((HE_ACTION_RECORD*) o)->f_ac.u16 * 2 + TXT_OBJEKT_NAMES);
 				he_MessageBoxQuickjump(
 					*&((ENTITY_RECORD*) &gm_EntitySlotTable)[e->slot_index.u16].entity_id,
 					((HE_ACTION_RECORD*) o)->f_10,
@@ -1879,7 +1879,7 @@ void he_TransportStadtStadt(char* transportEvent)
 			sprintf(
 				diagnostic_message,
 				"he_TransportStadtStadt(): character-action not attached but target should be reached : %s",
-				txt_TextEntries[1166 + destination_building->type.u8 * 14]
+				txt_TextEntries[TXT_BUILDING_NAMES + destination_building->type.u8 * 14]
 			);
 		}
 	}
@@ -2204,7 +2204,7 @@ void he_RunTransport(char* action)
 		if (((HE_ACTION_RECORD*) action)->f_d4 == 5) {
 			gm_ResolveEntityById(0, (void**) &q, 0, ((HE_ACTION_RECORD*) action)->f_ac.s32);
 			if (gm_RandomMod(0x1e) > *(unsigned char*) (q + 0x12)) {
-				io_FormatTextBuffer(message_buffer + 0x68, 0x1c46, *(unsigned short*) q * 2 + 0x9a8);
+				io_FormatTextBuffer(message_buffer + 0x68, 0x1c46, *(unsigned short*) q * 2 + TXT_OBJEKT_NAMES);
 				he_PostEntityMessage(
 					((HE_22_Slot21c*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) action)->house].id,
 					-1,
@@ -2445,7 +2445,7 @@ void he_RunObjektReparatur(char* e)
 	case 1:
 		gm_ResolveEntityById(0, &item, 0, ((HE_ACTION_RECORD*) e)->f_ac.s32);
 		if (((HE_ACTION_RECORD*) e)->f_d8 != 0) {
-			io_FormatTextBuffer(buf, 0x1c49, (((OBJECT_INSTANCE*) item)->type.u16) * 2 + 0x9a8);
+			io_FormatTextBuffer(buf, 0x1c49, (((OBJECT_INSTANCE*) item)->type.u16) * 2 + TXT_OBJEKT_NAMES);
 			p = (int*) gm_FindBuildingPrimarySlot((unsigned char*) gm_SearchTable67(((HE_ACTION_RECORD*) e)->f_10));
 			if (p != 0) {
 				he_MessageBoxQuickjump(
@@ -3267,7 +3267,12 @@ void he_RunKraeuter(char* action)
 						0
 					);
 					io_FormatTextBuffer(HE_31_buf.text, 0x1802, 0x17fd, target_building);
-					io_FormatTextBuffer(HE_31_buf.name, 0x1803, rec, *(unsigned short*) (action + 0xae) * 2 + 0x9a8);
+					io_FormatTextBuffer(
+						HE_31_buf.name,
+						0x1803,
+						rec,
+						*(unsigned short*) (action + 0xae) * 2 + TXT_OBJEKT_NAMES
+					);
 					strcat(HE_31_buf.text, HE_31_buf.name);
 					if ((((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) action)->house].entity_state == 6 ||
 						 ((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) action)->house].entity_state ==
@@ -3464,7 +3469,7 @@ void he_RunGetier(char* jobState)
 			0
 		);
 		io_FormatTextBuffer(text, 0x1809, 0x1805, rec);
-		io_FormatTextBuffer(name, 0x180a, len, *(unsigned short*) (jobState + 0xae) * 2 + 0x9a8);
+		io_FormatTextBuffer(name, 0x180a, len, *(unsigned short*) (jobState + 0xae) * 2 + TXT_OBJEKT_NAMES);
 		strcat(text, name);
 		slot = ((HE_ACTION_RECORD*) jobState)->house * 0x21c;
 		if ((*(unsigned char*) (slot + ((int) &gm_GameTime + 0xa2)) == 6 ||
@@ -5090,7 +5095,7 @@ void he_RunGebaeudeReparieren(int a)
 		if (q != 0 && q[2] == 1 && (((ENTITY_SLOT*) q)->f_1b4.u8 & 1)) {
 			id = 0x60b;
 		}
-		io_FormatTextBuffer(buf, 0x17cb, (int) (unsigned char) r->type.c * 0xe + 0x48e);
+		io_FormatTextBuffer(buf, 0x17cb, (int) (unsigned char) r->type.c * 0xe + TXT_BUILDING_NAMES);
 		if (((HE_ACTION_RECORD*) a)->house != 0xffff) {
 			ofs = ((HE_ACTION_RECORD*) a)->house * 0x21c;
 			if (*(gm_EntitySlotTable + ofs + 2) == 6 || *(gm_EntitySlotTable + ofs + 2) == 7) {
@@ -5343,7 +5348,7 @@ void he_RunSellGebaeudeObjekt(char* o)
 			p = gm_QueryEntities(e->object_list_head.s32, 1, 0, *(unsigned short*) (o + 0xb0));
 			if (p != 0) {
 				race = (unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[e->type.u8];
-				io_FormatTextBuffer(buf, 0x1c2b, e, *(unsigned short*) (o + 0xb0) * 2 + 0x9a8);
+				io_FormatTextBuffer(buf, 0x1c2b, e, *(unsigned short*) (o + 0xb0) * 2 + TXT_OBJEKT_NAMES);
 				if ((((BUILDING_PROTOTYPE*) race)->category) != 6) {
 					q = gm_FindBuildingOwner((int) e);
 					if (q != 0 && q[2] == 1 && (q[0x1b4] & 1)) {
@@ -7014,7 +7019,13 @@ void he_RunWorkerStealAction(char* e)
 					gm_ActiveTownIndex,
 					0
 				);
-				io_FormatTextBuffer(buf, 0x1bb9, o->home_building.s32, *(unsigned short*) sel * 2 + 0x9a8, amt);
+				io_FormatTextBuffer(
+					buf,
+					0x1bb9,
+					o->home_building.s32,
+					*(unsigned short*) sel * 2 + TXT_OBJEKT_NAMES,
+					amt
+				);
 				he_MessageBoxQuickjump(
 					((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) e)->house].entity_id,
 					-1,

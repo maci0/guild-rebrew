@@ -57,7 +57,7 @@
 /* clang-format on */
 #if defined(REBREW_GOLD)
 #define ACCEPT_ACTION 0
-#define SOELDNER_MESSAGE ((int) txt_TextEntries[6709])
+#define SOELDNER_MESSAGE ((int) txt_TextEntries[TXT_SOELDNER_MESSAGE])
 #define TALENTE_WINDOW_WIDTH d2_Windows[d2_CurrentWindowId].width
 #define BARD_WINDOW_STRIDE 0x3c4
 #define FEST_PLAYER_TABLE ((int) g_slot_table)
@@ -2405,7 +2405,7 @@ void d2_SellObjectsDialog(int n, char** items)
 			io_FormatTextBuffer(buf, 0xdc, price, n, 0xc10);
 		}
 		else {
-			io_FormatTextBuffer(buf, 0xdc, price, n, *(unsigned short*) items[0] * 2 + 0x9a8);
+			io_FormatTextBuffer(buf, 0xdc, price, n, *(unsigned short*) items[0] * 2 + TXT_OBJEKT_NAMES);
 		}
 		break;
 	case 1:
@@ -2413,7 +2413,7 @@ void d2_SellObjectsDialog(int n, char** items)
 			io_FormatTextBuffer(buf, 0xdc, n, 0xc10, price);
 		}
 		else {
-			io_FormatTextBuffer(buf, 0xdc, n, *(unsigned short*) items[0] * 2 + 0x9a8, price);
+			io_FormatTextBuffer(buf, 0xdc, n, *(unsigned short*) items[0] * 2 + TXT_OBJEKT_NAMES, price);
 		}
 		break;
 	}
@@ -3442,7 +3442,8 @@ int d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)
 				*(int*) ((int) &sv_SelectedBuilding) != 0 && *(int*) ((int) &d2_VisitedBuilding) == 0 &&
 				*(int*) ((int) &d2_InteriorBuilding) == 0
 			) {
-				io_AppendText((char*) (0x9a8 + *(unsigned short*) (*(int*) ((int) &sv_SelectedBuilding)) * 2));
+				io_AppendText((char*) (TXT_OBJEKT_NAMES +
+									   *(unsigned short*) (*(int*) ((int) &sv_SelectedBuilding)) * 2));
 			}
 			else {
 				if (s1.v3c == 0) {
@@ -4408,7 +4409,7 @@ int d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)
 							io_FormatTextBuffer(
 								(char*) (dialog_workspace + 0x248),
 								0xeb,
-								slot_value + slot_value + 0x9a8
+								slot_value + slot_value + TXT_OBJEKT_NAMES
 							);
 							d2_ShowModalMessageBox((int) (int) (dialog_workspace + 0x248), 0x100);
 						}
@@ -5820,7 +5821,7 @@ void d2_RunTalenteDialog(int unused1, int unused2, int broadcastSlot)
 					(char*) (0x16b0),
 					(*(unsigned char*) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot]) + 9) != 0
 						 ? 0x27b
-						 : 0x253) +
+						 : TXT_OFFICE_NAMES) +
 						*(unsigned char*) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot]) +
 										   0x169),
 					color,
@@ -5832,7 +5833,7 @@ void d2_RunTalenteDialog(int unused1, int unused2, int broadcastSlot)
 					(char*) (0x16b0),
 					(*(unsigned char*) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot]) + 9) != 0
 						 ? 0x27b
-						 : 0x253) +
+						 : TXT_OFFICE_NAMES) +
 						*(unsigned char*) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot]) +
 										   0x169),
 					broadcastSlot + 0x16b7,
@@ -5991,7 +5992,13 @@ int d2_RunSabotageDialog(unsigned short* obj, unsigned char* record)
 	evid = d2_GetWindowListItem(
 		dlg,
 		1,
-		io_AppendText((char*) (0x1700), 0x1711, value, *(unsigned short*) (record + 0x27), *record * 0xe + 0x48e)
+		io_AppendText(
+			(char*) (0x1700),
+			0x1711,
+			value,
+			*(unsigned short*) (record + 0x27),
+			*record * 0xe + TXT_BUILDING_NAMES
+		)
 	);
 	/* The native 0x1705 text and later packet share ev. */
 	memset(ids, 0xff, 6 * sizeof(unsigned int));
@@ -6016,7 +6023,7 @@ int d2_RunSabotageDialog(unsigned short* obj, unsigned char* record)
 			cm_SendLogAction((int) "sabotage");
 			cm_SendCopyEntityData(ev);
 			cm_SendTraceEnd((int) "sabotage");
-			io_FormatTextBuffer(text2, 0x1701, *(unsigned short*) (record + 0x25), *record * 0xe + 0x48e);
+			io_FormatTextBuffer(text2, 0x1701, *(unsigned short*) (record + 0x25), *record * 0xe + TXT_BUILDING_NAMES);
 			d2_ShowModalMessageBox((int) text2, 0);
 			d2_DialogCloseRequested = 1;
 			count = 1;
@@ -7703,7 +7710,7 @@ void d2_ShowSellGebaeudeDialog(BUILDING_RECORD* e)
 		io_AppendText(
 			(char*) 0x17c5,
 			e,
-			*(unsigned short*) ((char*) &g_7e3f94 + gm_ActiveTownIndex * 0x2f4) * 2 + 0x9a8
+			*(unsigned short*) ((char*) &g_7e3f94 + gm_ActiveTownIndex * 0x2f4) * 2 + TXT_OBJEKT_NAMES
 		)
 	);
 	d2_SetElementValue(h, (int) (v * 0.5), (int) (v * 1.5), v);
@@ -7726,7 +7733,7 @@ void d2_ShowSellGebaeudeDialog(BUILDING_RECORD* e)
 			m.other = e->entity_id.s32;
 			m.extra = gm_ConvertUnitsToAmount(d2_GetControlValue(h), gm_ActiveTownIndex);
 			cm_SendCopyEntityData((char*) &m);
-			d2_ShowModalMessageBox((int) (int) txt_TextEntries[6086], 0);
+			d2_ShowModalMessageBox((int) (int) txt_TextEntries[TXT_SELL_BUILDING_CONFIRM], 0);
 			d2_DialogCloseRequested = 1;
 		}
 		else if (d2_DialogButtonAction == 1) {
@@ -7787,7 +7794,11 @@ void d2_ShowSellGebaeudeDialog(BUILDING_RECORD* e)
 	h = d2_GetWindowListItem(
 		win,
 		2,
-		io_AppendText((char*) (0x17c5), e, *(unsigned short*) (gm_ActiveTownIndex * 0x2f4 + ADDR_8680B4) * 2 + 0x9a8)
+		io_AppendText(
+			(char*) (0x17c5),
+			e,
+			*(unsigned short*) (gm_ActiveTownIndex * 0x2f4 + ADDR_8680B4) * 2 + TXT_OBJEKT_NAMES
+		)
 	);
 	d2_SetElementValue(h, (int) (v * 0.5), (int) (v * 1.5), v);
 	d2_SetOverlayAnimation(0, 0);
@@ -7809,7 +7820,7 @@ void d2_ShowSellGebaeudeDialog(BUILDING_RECORD* e)
 			m.other = e->entity_id.s32;
 			m.extra = gm_ConvertUnitsToAmount(d2_GetControlValue(h), gm_ActiveTownIndex);
 			cm_SendCopyEntityData(&m);
-			d2_ShowModalMessageBox((int) (int) txt_TextEntries[6086], 0);
+			d2_ShowModalMessageBox((int) (int) txt_TextEntries[TXT_SELL_BUILDING_CONFIRM], 0);
 			d2_DialogCloseRequested = 1;
 		}
 		else if (d2_DialogButtonAction == 1) {
@@ -10442,7 +10453,11 @@ void gm_TickStampedItems(void)
 								if (left < 0) {
 									*(int*) ((char*) item + 0x21) = 0;
 									if (*(unsigned char*) ((char*) &g_770b82 + off) == 6) {
-										io_FormatTextBuffer(text, 0x1bc9, *(unsigned short*) item * 2 + 0x9a8);
+										io_FormatTextBuffer(
+											text,
+											0x1bc9,
+											*(unsigned short*) item * 2 + TXT_OBJEKT_NAMES
+										);
 										he_PostEntityMessage(
 											*(int*) ((char*) &g_770b84 + off),
 											-1,
@@ -10552,10 +10567,10 @@ int d2_ConfirmUseObjekt(unsigned short* item)
 		d2_SetForm(dlg, 1);
 		if ((rec->mask & ((Ent*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot])->mask) == 0 &&
 			gm_LookupSpecialObject(id = *item) != 0) {
-			io_AppendText((char*) (0xfe3), id * 2 + 0x9a8, rec->price, id * 2 + 0x9a8);
+			io_AppendText((char*) (0xfe3), id * 2 + TXT_OBJEKT_NAMES, rec->price, id * 2 + TXT_OBJEKT_NAMES);
 		}
 		else {
-			io_AppendText((char*) (0xfe4), *item * 2 + 0x9a8);
+			io_AppendText((char*) (0xfe4), *item * 2 + TXT_OBJEKT_NAMES);
 		}
 		d2_SetOverlayAnimation(0, 0);
 		d2_ResetUiInputAndBounds();
@@ -10571,7 +10586,7 @@ int d2_ConfirmUseObjekt(unsigned short* item)
 					d2_DialogCloseRequested = 1;
 				}
 				else if (d2_DialogButtonAction == 1 && ((*(char*) &gm_ClientModeFlags) & 0x80) == 0) {
-					io_FormatTextBuffer(text, 0xfe6, *item * 2 + 0x9a8, *item * 2 + 0x9a8);
+					io_FormatTextBuffer(text, 0xfe6, *item * 2 + TXT_OBJEKT_NAMES, *item * 2 + TXT_OBJEKT_NAMES);
 					d2_SetFormVisibility(dlg, 0);
 					if (d2_ShowModalMessageBox((int) text, 1) != 0) {
 						for (i = 0; i < 6; i++) {
@@ -12537,7 +12552,7 @@ int d2_RunMeisterListeDialog(void)
 			if (m != 0 && ((ENTITY_SLOT*) m)->entity_index.u16 != gm_LocalPlayerSlot) {
 				d2_SetForm(h, 2);
 				d2_MeisterListeRows[n].btn = d2_AddElementToWindow(0, n * 0x3e, *e + 0x427, d2_CurrentWindowId);
-				io_FormatTextBuffer(buf, (int) "%s~ %s", *e * 14 + 0x48e, e + 5);
+				io_FormatTextBuffer(buf, (int) "%s~ %s", *e * 14 + TXT_BUILDING_NAMES, e + 5);
 				d2_MeisterListeRows[n].name_text = d2_ShowTxt(0x40, n * 0x3e + 8, buf, d2_CurrentWindowId);
 				(*&((D2_CONTROL_TL*) d2_Controls)[d2_MeisterListeRows[n].name_text].width) = 0xa0;
 				d2_SetElementFont(d2_MeisterListeRows[n].name_text, 0x54);
