@@ -47,7 +47,6 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
-#include "Develop/DieGildeAddOn/game/game_player.h" /* NOLINT(readability-duplicate-include): Native compilation needs gm_LocalPlayerSlot. */
 #include "Develop/Units/vfs/vfs.h"
 #include "Develop/Units/d2.v1/d2_win_view_tl.h"
 #include <stdarg.h>
@@ -63,6 +62,12 @@
 #include "Develop/Units/net/net.h"
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 #include "Develop/Units/Msx/msx.h"
+#include "Develop/Units/d2.v1/d2_book_record.h"
+#include "Develop/Units/d3/d3_object_view_gold.h"
+#ifdef REBREW_GOLD
+#include "Develop/Units/d2.v1/gold_gui.h"
+#include "Develop/Units/d2.v1/gold_window.h"
+#endif
 /* clang-format on */
 typedef struct H75_D2_CONTROL_TL {
 	char pad00[0x1d0];
@@ -85,21 +90,20 @@ typedef struct H105_D2_WIN {
 	short width;
 	char pad0a[0x3c4 - 0x0a];
 } H105_D2_WIN;
+
+typedef struct H105_D2_CONTROL_TL {
+	char pad00[0x74];
+	short font;
+	char pad76[0x2ec - 0x76];
+} H105_D2_CONTROL_TL;
+void d2_AddDirtyRect(int x, int y, int w, int h);
 #else
 typedef struct H105_D2_WIN {
 	char pad00[0x0c];
 	int width;
 	char pad10[0x3cc - 0x10];
 } H105_D2_WIN;
-#endif
 
-#if defined(REBREW_GOLD)
-typedef struct H105_D2_CONTROL_TL {
-	char pad00[0x74];
-	short font;
-	char pad76[0x2ec - 0x76];
-} H105_D2_CONTROL_TL;
-#else
 typedef struct H105_D2_CONTROL_TL {
 	char pad00[0x84];
 	int font;
@@ -128,34 +132,265 @@ typedef struct {
 } HUD_WINDOW;
 
 /* hud.c unified forward declarations */
-extern void d2_SetElementValue(int, ...);
-extern void* gm_StartFilteredEntitySearch(int, ...);
-extern void evt_RequestScriptExit(void*, ...);
-/* removed dup: extern int d2_GetControlValue(int, ...); */
-extern float gm_RandomFloat01(void);
-extern char* sv_HoveredCharacter;
-extern char* d2_SelectFont(int);
-extern void d2_DrawWordWrappedText(int, ...);
-extern unsigned char* d2_InteriorBuilding;
-extern char* sv_SelectedBuilding;
-extern char* sv_HoveredObjekt;
-extern char* d2_VisitedBuilding;
-extern int main_LoopFlags;
-extern char* d2_CurrentWindow;
-extern int main_FrameHandlerStack[];
-extern char* tp_d2_GroundplanSurface;
-extern void* sb_PlayVoice(void*, const char*, int, int, int, int, int);
+int gm_SumQueryEntryValues(int);
+int d2_DrawMouseCursor(int, int);
+int d2_BlitSurface(int, int, int, int, char*, int, int, int, int);
+#ifndef REBREW_GOLD
+struct popup_slot {
+	char* p;
+	int h;
+	int x8;
+};
+extern struct popup_slot d2_ActionPopupSlots[16];
+void d3_VisitSceneObjects(char*, int, int, void*, void*);
+int d2_LoadForm(int, int, char*);
+#endif
+extern D2_FORM_RECORD d2_Forms[];
+extern void ProcessActiveContexts();
+extern void ReportMessage(const char*);
+extern char* ch_CreateAction(char*, int, ...);
+extern void ch_Update();
+extern void ch_UpdateCharacterObjectPositions();
+extern void ch_UpdatePendingPositions();
+extern int cm_AppendCommandSyncField(unsigned char, unsigned char, short, void*);
+extern int cm_ExecCommand();
+extern unsigned int cm_NextLocalTickDeadline;
 extern int cm_RequestSysMessage(int, ...);
-extern unsigned short gm_RandomMod(int);
-
-/* removed conflicting: extern void d2_SetForm(int, int); */
-extern void* gm_QueryEntities(int, ...);
-extern void* gm_NextEntityQueryMatch(void);
-extern char* he_StartHandlungSearch(int, ...);
+extern void cm_RequestUpdateGameTime(void*);
+extern void cm_SaveGameAndWait(int, char*);
+extern char cut_CameraUpdateEnabled[4];
+extern int cut_CombatCutsceneLightingActive;
+extern char* cut_FindCutsceneById(int);
+extern int cut_UpdateCutscenes();
+extern int d2_ActionPopupCount;
+extern int d2_ActionPopupSelectedIndex;
+extern char* d2_ActiveCameraSceneObject;
+extern char* d2_BldgUiCachedSelectedBldg;
+extern char* d2_BldgUiCachedTargetEntity;
+extern int d2_BuildingUiRefreshNeeded;
+extern int d2_CameraUiFrameLoopDepth;
+extern unsigned char d2_ChatFilterChannelFlags[8];
+extern int d2_CreateRenderableForm(int x, int y, int formName);
+extern char* d2_CurrentWindow;
+extern int d2_CursorHotspotOffsetX;
+extern int d2_CursorHotspotOffsetY;
+extern void d2_DrawBuildingItemLabels();
+extern void d2_DrawBuildingUpgradeLabels();
+extern void d2_DrawCameraPanArrows();
+extern void d2_DrawCameraScrollArrows();
+extern void d2_DrawElapsedTimer();
+extern void d2_DrawHoverTooltip(void);
+extern void d2_DrawMouseTooltip();
+extern void d2_DrawStatusBannerText();
+extern void d2_DrawWordWrappedText(int, ...);
+extern int d2_EventBarExpanded;
+extern int d2_EventBarLastCount;
+extern void d2_FlushDirtyRects(void);
+extern void d2_FlushQueuedQuads(int, void*, char*);
+extern int* d2_GoldControlTable;
+extern int d2_GoldDirtyMaxX;
+extern int d2_GoldDirtyMaxY;
+extern int d2_GoldDirtyMinX;
+extern int d2_GoldDirtyMinY;
+extern int d2_GoldGroundplanElements[15];
+extern char* d2_GoldHudAuxSurface;
+extern void* d2_GoldHudRightBarShape;
+extern short d2_GoldScreenHeight;
+extern char* d2_GoldUiDrawingSurface;
+extern short d2_GoldViewportWidth;
+extern char d2_GreenMsgBoxActiveLock;
+extern int d2_GroundplanCachedContextIdx;
+extern char* d2_GroundplanCachedSelectedBldg;
+extern char* d2_GroundplanCachedVisitedBldg;
+extern int d2_GroundplanDirtyFlag;
+extern int d2_GroundplanElements[15];
+extern unsigned char d2_GroundplanMarkerColors[15][3];
+extern char* d2_GroundplanMaskSurface;
+extern int d2_HoverTextEnabled;
+extern char d2_HoverTooltipSlots[];
+extern int d2_HudBottomRightSurface;
+extern int d2_HudClockRectSlot;
+extern int d2_HudMsgFilterBtnId;
+extern int d2_HudRightBarSurface;
+extern int d2_HudTopBarSurface;
+extern int d2_HudTopBarXOffsets[3];
+extern int d2_HudTreasuryLabelId;
+extern int d2_HudUnusedBtnId;
+extern int d2_HudVisibleFlag;
+extern int d2_InfoPanelBuildBtnId;
+extern int d2_InfoPanelBuildingIconId;
+extern int d2_InfoPanelInventoryBtnId;
+extern int d2_InfoPanelPickerBtnId;
+extern int d2_InfoPanelPlantingBtnId;
+extern int d2_InfoPanelSlotIconIds[4];
+extern int d2_InfoPanelTradeRouteBtnId;
+extern short d2_LastDrawnShapeHeight;
+extern short d2_LastDrawnShapeWidth;
+extern char* d2_LastFocusedEntityObject;
+extern char* d2_LastSelectedBuilding;
+extern unsigned short* d2_LastSelectedItem;
+extern int d2_LastTextHeight;
+extern int d2_LastTextWidth;
+extern int d2_MarkedDialogControlCount;
+extern unsigned short d2_MarkedDialogControlIds[];
+extern char d2_ModalMsgBoxActiveLock;
+extern void d2_OpenPlayerStats();
+extern int d2_OverlayAnimSlotId;
+extern int d2_PagedPanelParityToggle;
+extern void d2_PauseGameLoop();
+extern int d2_PendingTradeCartCostDelta;
+extern int d2_PersonPanelPortraitId;
+extern char d2_PlayerBarEntityFilterMode;
+extern int d2_PlayerBarFormId;
+extern void* d2_PrevInteriorBuilding;
+extern void* d2_PrevSelectedBuilding;
+extern int d2_PrevSelectedCount;
+extern int d2_PrevSelectedPerson;
+extern int d2_PrevSelectionGuardFlag;
+extern void* d2_PrevVisitedBuilding;
+extern void d2_ProcessMouseInput();
+extern int d2_ProgressOverlayGaugeId;
+extern int d2_ProgressOverlayStepCounter;
+extern int d2_QuickChatFormId;
+extern void d2_RenderFloatingMessages(void);
+extern void d2_RenderHoverTooltips();
+extern void d2_ResetDrawState();
+extern char d2_ResourceBaseDir[256];
+extern void d2_RunCompareDialog(void);
+extern int d2_RunMessageBox(int parent, int flags);
+extern void d2_RunMessageFilterDialog();
+extern char d2_RunMsgBoxActiveLock;
+extern void d2_RunPauseOptionsMenu();
+extern void d2_RunPlayerRankingDialog();
+extern void d2_RunStadtStatistikDialog();
+extern int d2_SceneTooltipFormId;
+extern int d2_ScratchEntityUiFlags;
+extern int d2_ScrollPergaForm;
+extern char* d2_SelectFont(int);
+extern char* d2_SelectedBuilding;
+extern int d2_SelectedEntityUiFlags;
+extern int* d2_SelectedItem;
+extern int d2_SelectionPanelDirty;
+extern void d2_SetClipRect(int left, int top, int right, int bottom);
+extern void d2_SetMouseTooltip();
+extern void d2_SetOverlayAnimation(int, int);
+extern void d2_ShowInventoryDialog();
+extern void d2_ShowInventoryPanel(void);
+extern void d2_ShowMissionDoneDialog();
+extern void d2_ShowPrivilegien();
+extern void d2_ShowStatusBanner(char*);
+extern void d2_ShowTutorialOptionsDialog(void);
+extern int d2_StatusBannerStartTick;
+extern char d2_StatusBannerText[];
+extern s_7e46c0 d2_StatusTextObjectCache[32];
+extern void d2_SweepFadeOverlays();
+extern void d2_TickFadeOverlays(void);
+extern int d2_TransporterPanelWinId;
+extern char d2_UiActionModalActive;
+extern void d2_UpdateActionPopupFocus();
+extern void d2_UpdateBuildingCameraAndUi(unsigned int);
+extern void d2_UpdateHoverSlotDialogs(void);
+extern void d2_UpdateHoverTooltip();
+extern void d2_UpdateQuickChatOverlay();
+extern void d2_UpdateSceneTooltip();
+extern int d3_CameraDragActive;
+extern int d3_CameraDragLastX;
+extern int d3_CameraDragLastY;
+extern int d3_CameraPanLastTick;
+extern float d3_CameraPanVelX;
+extern float d3_CameraPanVelY;
+extern void d3_DrawDragSelectionBox(void);
+extern void d3_DrawSelectionBox();
+extern float d3_LastCameraPanVelX;
+extern float d3_LastCameraPanVelY;
+extern float d3_LastCameraPos[3];
+extern float d3_MouseDragRotation[3];
+extern float d3_ProjectionMatrix[16];
+extern void d3_RenderDefaultFrame();
+extern void d3_RenderRainLines();
+extern D3_SCENE_CONTEXT_SLOT d3_SceneContextSlots[64];
+extern void d3_SetZEnableMode(int on);
+extern void d3_TransformPoint(char*, char*, float*);
+extern const float d3_UnitAxisVectors[3];
+extern char d3_Universes[];
+extern void d3_UpdateCameraAnimAndSunRays();
+extern void d3_UpdateCannonProjectiles();
+extern void d3_UpdateCharacterBoxSelection();
+extern void d3_UpdateControllableBoxHighlights(void);
+extern void d3_UpdateFrustumCellVisibility(void*, char*, int);
+extern void d3_UpdateLightningAndThunder();
+extern void d3_UpdateSelectionBoxCharacters();
+extern void d3_UpdateSelectionBoxHighlights(void);
+extern void d3snd_PlayObjectClickSound(char*);
+extern void d3snd_UpdateAmbientSources();
+extern void d3snd_UpdateRainSoundTier();
+extern void d3snd_UpdateSoundSources();
+extern void d3snd_UpdateVoiceQueue();
+extern int evt_CallScriptFunction(void*, ...);
 extern char* evt_FindScriptById(int);
 extern char* evt_LoadGfxScript(const char*);
-extern int evt_CallScriptFunction(void*, ...);
-extern void* vfs_RootDir;
+extern void evt_RequestScriptExit(void*, ...);
+extern int g_6b5c48;
+extern int g_6b8010;
+extern char g_774988[];
+extern int g_7f4c00;
+extern int g_7f4c04;
+extern char g_7f4cf4[];
+extern void* g_7f4e1c[];
+extern short g_f8a674;
+extern short g_f8a676;
+extern unsigned char g_slot_table[];
+extern int gm_AllEntitiesControllable;
+extern char* gm_CityEntity;
+extern int gm_DebugCheatSlotIndex;
+extern int gm_GetSeason(int*);
+extern char gm_InWorldHud;
+extern void* gm_NextEntityQueryMatch(void);
+extern void* gm_QueryEntities(int, ...);
+extern float gm_RandomFloat01(void);
+extern unsigned short gm_RandomMod(int);
+extern void* gm_StartFilteredEntitySearch(int, ...);
+extern char gm_SyncGameTime[];
+extern void gm_UpdateAmbientAudio();
+extern void gm_UpdateWeatherWave();
+extern s_7e2ac0 he_ActionJobNames[48];
+extern void he_FreeAction(char*);
+extern void he_RunQueuedActions();
+extern char* he_StartHandlungSearch(int, ...);
+extern int init_AllocateGebaeudeSceneSlot(unsigned char*);
+extern char io_LeftControlKeyDown;
+extern char io_TabKeyDown;
+extern char lb_QuickChatBuffer[];
+extern void ls_SaveNetworkGame(char*, char*);
+extern int main_D2TickEnabled;
+extern void main_FrameLoopNoop();
+extern HWND main_GameWindow;
+extern void main_HandleHotkeyAction();
+extern void main_ProcessGameHotkeys();
+extern int main_PumpWindowMessages(void);
+extern void main_RunAdvanceGameDialog();
+extern void main_RunGameLoop(int skipBuildingInit);
+extern int main_ScriptTickEnabled;
+extern void* memcpy(void*, const void*, unsigned int);
+extern int msx_AudioVolumeSettings;
+extern void msx_StopOutdoorTrackOnSeason();
+extern void* sb_PlayVoice(void*, const char*, int, int, int, int, int);
+extern void sb_UpdateVoices();
+extern unsigned char shp_GoldKeyColorBlue;
+extern unsigned char shp_GoldKeyColorGreen;
+extern unsigned char shp_GoldKeyColorRed;
+extern int sprintf(char* buf, const char* fmt, ...);
+extern char str_empty[];
+extern char* sv_ClickedObjekt;
+extern void sv_HandleObjects();
+extern char* sv_HoveredObjekt;
+extern void sv_UpdateObjectSelection();
+extern void sv_UpdateSceneHover();
+extern unsigned char** tp_d2_ActiveHudSlot;
+extern char* tp_d2_GroundplanSurface;
+/* removed dup: extern int d2_GetControlValue(int, ...); */
+
+/* removed conflicting: extern void d2_SetForm(int, int); */
 
 /* --- main_SampleFrameCounter.c --- */
 
@@ -197,8 +432,6 @@ void main_CloseFrameRateTimer(void)
 }
 
 /* --- d2_ResetUiInputAndBounds.c --- */
-
-extern char str_empty[];
 
 void d2_SetOverlayAnimation(int a, int b);
 void d2_ShowStatusBanner(char* text);
@@ -311,7 +544,6 @@ typedef struct H8_Ctl {
 
 /* SIZE 0x30 */
 
-extern char d2_ModalMsgBoxActiveLock;
 /* removed dup: extern char* d2_CurrentWindow; */
 
 /* removed conflicting: int d2_LoadForm(D2_COORD, D2_COORD, char*); */
@@ -457,9 +689,7 @@ typedef struct {
 typedef List8c_102cbc8 List8c;
 /* SIZE 0x8c */
 
-extern char d2_GreenMsgBoxActiveLock;
 /* removed dup: extern char* d2_CurrentWindow; */
-extern List8c_102cbc8 d2_RadioGroupItems[];
 
 /* removed conflicting: int d2_LoadForm(D2_COORD, D2_COORD, char*); */
 /* removed conflicting void d2_SetForm(int, int); */
@@ -643,11 +873,8 @@ typedef struct H09_GuiEnt {
 	char pad1e4[0x2ec - 0x1e4];
 } H09_GuiEnt;
 
-extern char d2_RunMsgBoxActiveLock;
 /* removed dup: extern char* d2_CurrentWindow; */
 /* removed dup: extern H09_GuiEnt* d2_Controls; */
-#include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/Units/d2.v1/client_dialog_state.h"
 
 int d2_LoadForm(short x, short y, char* name);
 int io_AppendText(char* format_selector, ...);
@@ -784,11 +1011,8 @@ typedef struct Screen {
 } Screen;
 /* SIZE 0x30 */
 
-extern char d2_RunMsgBoxActiveLock;
 /* Screen* d2_CurrentWindow */
 /* removed dup extern char* d2_Controls; */
-#include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/Units/d2.v1/client_dialog_state.h"
 
 /* removed conflicting: int d2_LoadForm(int, int, char*); */
 /* removed conflicting void d2_SetForm(int, int); */
@@ -950,7 +1174,6 @@ typedef struct {
 	char unk_3dc[4];
 #endif
 } SCENE_CONTEXT_VIEW;
-extern char d3_Universes[];
 
 /* removed conflicting char* gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2); */
 int gm_CheckEntityType(void* p);
@@ -960,7 +1183,6 @@ void init_LoadObjektScene(int objectTypeIndex);
 void main_ExitToFrameHandler(void* p);
 
 void d2_RunWorldHudLoop(void);
-#define ENTER_BUILDING_HUD ((void*) d2_RunWorldHudLoop)
 
 /* ADDRESS: GOLDTL 0x00526920 */
 /* ADDRESS: GOLD 0x00521990 */
@@ -1032,7 +1254,7 @@ void d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* entryText)
 				d2_InsideBuildingActive = 1;
 				d2_SceneOverlayModalCount = saved;
 			}
-			main_ExitToFrameHandler(ENTER_BUILDING_HUD);
+			main_ExitToFrameHandler(((void*) d2_RunWorldHudLoop));
 			return;
 		}
 		if (main_FrameLoopDepth > main_BaseFrameLoopDepth) {
@@ -1046,17 +1268,11 @@ void d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* entryText)
 		d2_InsideBuildingActive = 0;
 		return;
 	}
-	main_ExitToFrameHandler(ENTER_BUILDING_HUD);
+	main_ExitToFrameHandler(((void*) d2_RunWorldHudLoop));
 }
 D2_ENTERED_BUILDING d2_EnteredBuilding;
 
 /* --- d2_UpdateMouseCursorOffset.c --- */
-extern int d2_CursorHotspotOffsetX;
-extern int d2_CursorHotspotOffsetY;
-
-#if defined(REBREW_GOLD)
-int d2_DrawMouseCursor(int, int);
-#endif
 
 /* ADDRESS: GOLDTL 0x00526b70 */
 /* ADDRESS: GOLDDETL 0x0050fe20 */
@@ -1095,22 +1311,9 @@ void d2_UpdateMouseCursorOffset(void)
 /* --- d2_UpdateProgressOverlay.c --- */
 typedef void(__stdcall* ClearFn)(D3D_DEVICE_VIEW*, int, int, int, int, float, int);
 
-extern int d2_ProgressOverlayGaugeId;
-
-extern int d2_ProgressOverlayStepCounter;
-#ifndef REBREW_GOLD
-#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
-#endif
-#ifndef REBREW_GOLD
-#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
-#endif
-
 void d2_UpdateHudVisibility(int show);
 void d2_MarkDialogFormControls(int v);
 int d2_CreateValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags);
-extern char* d2_GoldUiDrawingSurface;
-extern float d3_ViewportWidthF;
-extern float d3_ViewportX;
 #ifdef REBREW_GOLD
 typedef struct D2_PROGRESS_SURF {
 	int pad0;
@@ -1236,28 +1439,6 @@ void d2_UpdateProgressOverlay(int phase, int cur, int max)
 
 /* --- d2_InitHudPanels.c --- */
 #ifdef REBREW_GOLD
-extern short d2_GoldScreenHeight;
-extern short d2_GoldViewportWidth;
-extern int d2_HudClockRectSlot;
-extern int d2_HudTopBarWindowId;
-extern void* d2_GoldHudRightBarShape;
-extern char* d2_GoldUiDrawingSurface;
-extern int d3_ViewportLeft_2;
-extern int d3_ViewportTop_2;
-extern int d3_ViewportRight_2;
-extern int d3_ViewportBottom_2;
-extern int d2_GoldDirtyMaxX;
-extern int d2_GoldDirtyMaxY;
-extern int d2_GoldDirtyMinX;
-extern int d2_GoldDirtyMinY;
-extern unsigned char shp_GoldKeyColorRed;
-extern unsigned char shp_GoldKeyColorGreen;
-extern unsigned char shp_GoldKeyColorBlue;
-extern int d2_GoldGroundplanElements[15];
-extern int d2_HudThemeResourceId;
-extern int d2_EventBarToggleButtonId;
-extern int* d2_GoldControlTable;
-extern char* d2_GoldHudAuxSurface;
 
 void d2_SetClipRect(int left, int top, int right, int bottom);
 int d2_AllocHudRectSlot(int x, int y, int w, int h, int flag);
@@ -1336,7 +1517,6 @@ void d2_InitHudPanels(int resource_id)
 	d2_SetSlotVisibility(d2_EventBarToggleButtonId, 0);
 }
 #else
-#include <string.h>
 
 /* SIZE 0x5c */
 typedef struct {
@@ -1363,18 +1543,7 @@ typedef struct {
 	int bottom;
 } D2_RECT_HUD;
 
-#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
-#include "Develop/Units/d3/d3_object.h"
-extern int d2_HudClockRectSlot;
-extern int d2_HudRightBarSurface;
-extern int d2_HudBottomRightSurface;
-extern int d2_HudTopBarSurface;
-extern int d2_HudTopBarXOffsets[3];
-extern int d2_GroundplanElements[15];
-#include "Develop/DieGildeAddOn/game/game_data.h"
 /* removed dup: extern int tp_d2_GroundplanSurface; */
-#include "Develop/Units/d2.v1/d2_gui.h"
-#include "Develop/Units/m_alloc/m_alloc.h"
 
 void d2_SetClipRect(int, int, int, int);
 /* removed dup: int d2_CreateWindow(int, int, int, int, int); */
@@ -1482,8 +1651,6 @@ void d2_InitHudPanels(char* name)
 
 /* removed dup: extern char io_OptPanelMode; */
 
-extern GM_SLOT_TABLE_KIND gm_SlotTableKindView[768];
-
 /* ADDRESS: GOLDDETL 0x005102b0 */
 /* ADDRESS: GOLDDE 0x00522040 */
 int d2_GetHudThemeResourceId(void)
@@ -1529,19 +1696,10 @@ int d2_GetHudThemeResourceId(void)
 }
 
 /* --- d2_UpdateHudVisibility.c --- */
-#ifdef REBREW_GOLD
-#include "Develop/Units/d2.v1/gold_window.h"
-#endif
 
 /* Window record of the T&L clients. */
 /* SIZE 0x3cc */
 /* removed dup extern HUD_WINDOW d2_Windows[0x60]; */
-
-extern int d2_HudVisibleFlag;
-extern int d2_GroundplanElements[15];
-extern int d2_HudMsgFilterBtnId;
-extern int d2_HudUnusedBtnId;
-extern int d2_HudTreasuryLabelId;
 
 void d2_SetFormVisibility(int h, int v);
 void d2_SetSlotVisibility(int h, int v);
@@ -1608,8 +1766,6 @@ void d2_UpdateHudVisibility(int show)
 
 /* --- d2_IsHudOverlayControl.c --- */
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-extern int d2_HudUnusedBtnId;
-extern int d2_HudTreasuryLabelId;
 
 /* ADDRESS: GOLDTL 0x00527240 */
 int d2_IsHudOverlayControl(int x)
@@ -1646,9 +1802,6 @@ int d2_IsHudOverlayControl(int x)
 #endif
 
 /* --- d2_DestroyHudOverlay.c --- */
-extern int d2_HudUnusedBtnId;
-extern int d2_HudMsgFilterBtnId;
-extern int d2_HudTreasuryLabelId;
 
 void d2_SetFormVisibility(int h, int v);
 void d2_DestroyElement(int h);
@@ -1711,15 +1864,8 @@ void d2_DestroyHudOverlay(void)
 }
 
 /* --- d2_DestroyAllHudPanels.c --- */
-extern int d2_GroundplanElements[15];
-extern char* d2_GroundplanMaskSurface;
 /* removed dup: extern int tp_d2_GroundplanSurface; */
-extern int d2_HudRightBarSurface;
-extern int d2_HudBottomRightSurface;
-extern int d2_HudTopBarSurface;
-extern int d2_HudClockRectSlot;
 int d2_HudTopBarWindowId = 0xffffffff;
-extern int d2_SelectionPanelDirty;
 
 /* removed dup: void d2_ReleaseSurface(int h); */
 void d2_CloseWindow(int h);
@@ -1784,14 +1930,8 @@ void d2_DestroyAllHudPanels(void)
 
 /* --- d2_LoadBuildingGroundplan.c --- */
 #if defined(REBREW_GOLD)
-#include "Develop/DieGildeAddOn/game/object_instance.h"
-#include "Develop/DieGildeAddOn/game/object_prototype.h"
 
-#include <string.h>
 /* removed dup: extern char* lpGebaeudePROT; */
-extern char* lpObjektePROT;
-#include "Develop/DieGildeAddOn/game/building_prototype.h"
-#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 /* removed dup: void d2_ReleaseSurface(int); */
 /* removed conflicting: void d2_LockSurface(int); */
 /* removed conflicting: void d2_UnlockSurface(int); */
@@ -1804,27 +1944,13 @@ void d2_ReadSurfacePixel(int, int, int, void*);
 int d2_WriteSurfacePixel(int, int, unsigned char, unsigned char, unsigned char, int);
 int gm_GetWareIconId(void*);
 /* removed dup: int d2_CreateElement(short, short, int); */
-int sprintf(char*, const char*, ...);
-char* strrchr(const char*, int);
 
 /* removed conflicting: extern char* d2_VisitedBuilding; */
 /* removed conflicting: extern unsigned char* d2_InteriorBuilding; */
-extern int d2_GroundplanElements[15];
-extern char d2_ResourceBaseDir[256];
-extern unsigned char d2_GroundplanMarkerColors[15][3];
-extern char* d2_GroundplanMaskSurface;
-extern char* d2_GoldHudAuxSurface;
 /* ADDRESS: GOLD 0x005224e0 */
 /* ADDRESS: GOLDDE 0x005224a0 */
 void d2_LoadBuildingGroundplan(void)
 {
-#define GROUNDPLAN_VISITED_BUILDING ((int) &d2_VisitedBuilding)
-#define GROUNDPLAN_INTERIOR_BUILDING ((int) &d2_InteriorBuilding)
-#define GROUNDPLAN_ELEMENT_IDS ((int) d2_GroundplanElements)
-#define GROUNDPLAN_RESOURCE_DIR ((int) d2_ResourceBaseDir)
-#define GROUNDPLAN_VIEWPORT_WIDTH ((int) &d2_ViewportWidth)
-#define GROUNDPLAN_MASK_SURFACE ((int) &d2_GroundplanMaskSurface)
-#define GROUNDPLAN_DISPLAY_SURFACE ((int) &d2_GoldHudAuxSurface)
 	char bitmap_path[256];
 	char pixel_rgb[3];
 	unsigned char white[3] = {0xff, 0xff, 0xff};
@@ -1848,23 +1974,23 @@ void d2_LoadBuildingGroundplan(void)
 
 	surface_or_category_or_y = 0;
 
-	resource_root = (char*) GROUNDPLAN_RESOURCE_DIR;
+	resource_root = (char*) ((int) d2_ResourceBaseDir);
 	groundplan_element_count = 0;
 	matching_item_index = 0;
 	ware_icon_id = 0;
-	building_record = *(int*) GROUNDPLAN_VISITED_BUILDING ? (unsigned char*) *(int*) GROUNDPLAN_VISITED_BUILDING
-														  : (unsigned char*) *(int*) GROUNDPLAN_INTERIOR_BUILDING;
-	surface_or_category_or_y = *(int*) GROUNDPLAN_MASK_SURFACE;
+	building_record = *(int*) ((int) &d2_VisitedBuilding) ? (unsigned char*) *(int*) ((int) &d2_VisitedBuilding)
+														  : (unsigned char*) *(int*) ((int) &d2_InteriorBuilding);
+	surface_or_category_or_y = *(int*) ((int) &d2_GroundplanMaskSurface);
 	if (surface_or_category_or_y) {
 		d2_ReleaseSurface(surface_or_category_or_y);
-		*(int*) GROUNDPLAN_MASK_SURFACE = 0;
+		*(int*) ((int) &d2_GroundplanMaskSurface) = 0;
 	}
 	building_prototype = (((char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(unsigned int) *building_record]));
 	category_or_path_or_palette_cursor = building_prototype;
 	prototype_name = category_or_path_or_palette_cursor + 1;
 	sprintf(bitmap_path, "%sbmp\\groundplans\\riss_%s.bmp", resource_root, prototype_name);
 	surface_or_category_or_y = d2_LoadBmp24Surface(bitmap_path);
-	*(int*) GROUNDPLAN_MASK_SURFACE = surface_or_category_or_y;
+	*(int*) ((int) &d2_GroundplanMaskSurface) = surface_or_category_or_y;
 	if (surface_or_category_or_y) {
 		goto have_surface;
 	}
@@ -1882,7 +2008,7 @@ void d2_LoadBuildingGroundplan(void)
 		else {
 			sprintf(bitmap_path, "%sbmp\\groundplans\\riss_%s.bmp", resource_root, prototype_name);
 			surface_or_category_or_y = d2_LoadBmp24Surface(bitmap_path);
-			*(int*) GROUNDPLAN_MASK_SURFACE = surface_or_category_or_y;
+			*(int*) ((int) &d2_GroundplanMaskSurface) = surface_or_category_or_y;
 			if (surface_or_category_or_y) {
 				goto have_surface;
 			}
@@ -1918,7 +2044,7 @@ void d2_LoadBuildingGroundplan(void)
 		else {
 			sprintf(bitmap_path, "%sbmp\\groundplans\\riss_%s.bmp", resource_root, prototype_name);
 			surface_or_category_or_y = d2_LoadBmp24Surface(bitmap_path);
-			*(int*) GROUNDPLAN_MASK_SURFACE = surface_or_category_or_y;
+			*(int*) ((int) &d2_GroundplanMaskSurface) = surface_or_category_or_y;
 			if (surface_or_category_or_y) {
 				goto have_surface;
 			}
@@ -1926,18 +2052,18 @@ void d2_LoadBuildingGroundplan(void)
 		}
 	}
 have_image:
-	surface_or_category_or_y = *(int*) GROUNDPLAN_MASK_SURFACE;
+	surface_or_category_or_y = *(int*) ((int) &d2_GroundplanMaskSurface);
 	if (!surface_or_category_or_y) {
 		surface_or_category_or_y = d2_LoadBmp24Surface(bitmap_path);
-		*(int*) GROUNDPLAN_MASK_SURFACE = surface_or_category_or_y;
+		*(int*) ((int) &d2_GroundplanMaskSurface) = surface_or_category_or_y;
 		if (!surface_or_category_or_y) {
 			return;
 		}
 	}
 have_surface:
 	d2_LockSurface(surface_or_category_or_y);
-	d2_LockSurface(*(int*) GROUNDPLAN_DISPLAY_SURFACE);
-	surface_or_category_or_y = *(int*) GROUNDPLAN_MASK_SURFACE;
+	d2_LockSurface(*(int*) ((int) &d2_GoldHudAuxSurface));
+	surface_or_category_or_y = *(int*) ((int) &d2_GroundplanMaskSurface);
 	for (pixel_coordinate = 0; pixel_coordinate < *(int*) (surface_or_category_or_y + 8); pixel_coordinate++) {
 		for (pixel_or_color_index = 0; pixel_or_color_index < *(int*) (surface_or_category_or_y + 4);
 			 pixel_or_color_index++) {
@@ -1948,24 +2074,24 @@ have_surface:
 				pixel_rgb[0],
 				pixel_rgb[1],
 				pixel_rgb[2],
-				*(int*) GROUNDPLAN_DISPLAY_SURFACE
+				*(int*) ((int) &d2_GoldHudAuxSurface)
 			);
-			surface_or_category_or_y = *(int*) GROUNDPLAN_MASK_SURFACE;
+			surface_or_category_or_y = *(int*) ((int) &d2_GroundplanMaskSurface);
 		}
 	}
-	d2_UnlockSurface((void*) *(int*) GROUNDPLAN_DISPLAY_SURFACE);
-	surface_or_category_or_y = *(int*) GROUNDPLAN_MASK_SURFACE;
+	d2_UnlockSurface((void*) *(int*) ((int) &d2_GoldHudAuxSurface));
+	surface_or_category_or_y = *(int*) ((int) &d2_GroundplanMaskSurface);
 	if (surface_or_category_or_y) {
 		d2_ReleaseSurface(surface_or_category_or_y);
-		*(int*) GROUNDPLAN_MASK_SURFACE = 0;
+		*(int*) ((int) &d2_GroundplanMaskSurface) = 0;
 	}
 	category_or_path_or_palette_cursor = strrchr(bitmap_path, '.');
 	*category_or_path_or_palette_cursor = 0;
 	strcat(bitmap_path, "_C.bmp");
-	*(int*) GROUNDPLAN_MASK_SURFACE = d2_LoadBmp24Surface(bitmap_path);
+	*(int*) ((int) &d2_GroundplanMaskSurface) = d2_LoadBmp24Surface(bitmap_path);
 	groundplan_element_count = 0;
-	d2_LockSurface(*(int*) GROUNDPLAN_MASK_SURFACE);
-	mask_surface = *(int*) GROUNDPLAN_MASK_SURFACE;
+	d2_LockSurface(*(int*) ((int) &d2_GroundplanMaskSurface));
+	mask_surface = *(int*) ((int) &d2_GroundplanMaskSurface);
 	surface_or_category_or_y = 0;
 	if (mask_surface) {
 		while (1) {
@@ -1980,7 +2106,7 @@ have_surface:
 				d2_ReadSurfacePixel(
 					pixel_coordinate + 1,
 					surface_or_category_or_y,
-					*(int*) GROUNDPLAN_MASK_SURFACE,
+					*(int*) ((int) &d2_GroundplanMaskSurface),
 					pixel_rgb
 				);
 				pixel_or_color_index = 0;
@@ -2037,45 +2163,32 @@ have_surface:
 					ware_icon_id = gm_GetWareIconId(ware_instance);
 					if (ware_icon_id != -1) {
 						created_element_id = d2_CreateElement(
-							(short) (*(short*) GROUNDPLAN_VIEWPORT_WIDTH + (short) pixel_coordinate - 0x7e),
+							(short) (*(short*) ((int) &d2_ViewportWidth) + (short) pixel_coordinate - 0x7e),
 							(surface_or_category_or_y + 0x4c),
 							ware_icon_id
 						);
-						*(int*) (groundplan_element_count * 4 + GROUNDPLAN_ELEMENT_IDS) = created_element_id;
+						*(int*) (groundplan_element_count * 4 + ((int) d2_GroundplanElements)) = created_element_id;
 						groundplan_element_count++;
 					}
 				}
 			next_pixel:
-				mask_surface = *(int*) GROUNDPLAN_MASK_SURFACE;
+				mask_surface = *(int*) ((int) &d2_GroundplanMaskSurface);
 			}
 			surface_or_category_or_y++;
 		}
 	}
-	surface_or_category_or_y = *(int*) GROUNDPLAN_DISPLAY_SURFACE;
+	surface_or_category_or_y = *(int*) ((int) &d2_GoldHudAuxSurface);
 	if (surface_or_category_or_y) {
 		d2_UnlockSurface((void*) surface_or_category_or_y);
-		mask_surface = *(int*) GROUNDPLAN_MASK_SURFACE;
+		mask_surface = *(int*) ((int) &d2_GroundplanMaskSurface);
 	}
 	if (mask_surface) {
 		d2_UnlockSurface((void*) mask_surface);
 	}
-#undef GROUNDPLAN_MASK_SURFACE
-#undef GROUNDPLAN_DISPLAY_SURFACE
-#undef GROUNDPLAN_VISITED_BUILDING
-#undef GROUNDPLAN_INTERIOR_BUILDING
-#undef GROUNDPLAN_ELEMENT_IDS
-#undef GROUNDPLAN_RESOURCE_DIR
-#undef GROUNDPLAN_VIEWPORT_WIDTH
 }
 #else
-#include "Develop/DieGildeAddOn/game/object_instance.h"
-#include "Develop/DieGildeAddOn/game/object_prototype.h"
 
-#include <string.h>
 /* removed dup: extern char* lpGebaeudePROT; */
-extern char* lpObjektePROT;
-#include "Develop/DieGildeAddOn/game/building_prototype.h"
-#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 /* removed dup: void d2_ReleaseSurface(int); */
 /* removed conflicting: void d2_LockSurface(int); */
 /* removed conflicting: void d2_UnlockSurface(int); */
@@ -2087,27 +2200,14 @@ int gm_GetBuildingTypeCategory(int);
 void d2_ReadSurfacePixel(int, int, int, void*);
 int gm_GetWareIconId(void*);
 int d2_CreateElement(int, int, int);
-int sprintf(char*, const char*, ...);
-char* strrchr(const char*, int);
 
 /* removed conflicting: extern char* d2_VisitedBuilding; */
 /* removed conflicting: extern unsigned char* d2_InteriorBuilding; */
-extern int d2_GroundplanElements[15];
-extern char d2_ResourceBaseDir[256];
-extern unsigned char d2_GroundplanMarkerColors[15][3];
-extern char* d2_GroundplanMaskSurface;
 /* removed dup: extern int tp_d2_GroundplanSurface; */
 /* ADDRESS: GOLDTL 0x00527540 */
 /* ADDRESS: GOLDDETL 0x00510750 */
 void d2_LoadBuildingGroundplan(void)
 {
-#define GROUNDPLAN_VISITED_BUILDING ((int) &d2_VisitedBuilding)
-#define GROUNDPLAN_INTERIOR_BUILDING ((int) &d2_InteriorBuilding)
-#define GROUNDPLAN_ELEMENT_IDS ((int) d2_GroundplanElements)
-#define GROUNDPLAN_RESOURCE_DIR ((int) d2_ResourceBaseDir)
-#define GROUNDPLAN_VIEWPORT_WIDTH ((int) &d2_ViewportWidth)
-#define GROUNDPLAN_MASK_SURFACE ((int) &d2_GroundplanMaskSurface)
-#define GROUNDPLAN_DISPLAY_SURFACE ((int) &tp_d2_GroundplanSurface)
 	char bitmap_path[256];
 	char pixel_rgb[3];
 	unsigned char white[3] = {0xff, 0xff, 0xff};
@@ -2129,30 +2229,30 @@ void d2_LoadBuildingGroundplan(void)
 	int created_element_id;
 	int pixel_or_color_index;
 
-	resource_root = (char*) GROUNDPLAN_RESOURCE_DIR;
+	resource_root = (char*) ((int) d2_ResourceBaseDir);
 	surface_or_category_or_y = 0;
 
 	groundplan_element_count = 0;
 	matching_item_index = 0;
 	ware_icon_id = 0;
-	building_record = *(int*) GROUNDPLAN_VISITED_BUILDING ? (unsigned char*) *(int*) GROUNDPLAN_VISITED_BUILDING
-														  : (unsigned char*) *(int*) GROUNDPLAN_INTERIOR_BUILDING;
-	surface_or_category_or_y = *(int*) GROUNDPLAN_MASK_SURFACE;
+	building_record = *(int*) ((int) &d2_VisitedBuilding) ? (unsigned char*) *(int*) ((int) &d2_VisitedBuilding)
+														  : (unsigned char*) *(int*) ((int) &d2_InteriorBuilding);
+	surface_or_category_or_y = *(int*) ((int) &d2_GroundplanMaskSurface);
 	if (surface_or_category_or_y) {
 		d2_ReleaseSurface((void*) surface_or_category_or_y);
-		*(int*) GROUNDPLAN_MASK_SURFACE = 0;
+		*(int*) ((int) &d2_GroundplanMaskSurface) = 0;
 	}
-	surface_or_category_or_y = *(int*) GROUNDPLAN_DISPLAY_SURFACE;
+	surface_or_category_or_y = *(int*) ((int) &tp_d2_GroundplanSurface);
 	if (surface_or_category_or_y) {
 		d2_ReleaseSurface((void*) surface_or_category_or_y);
-		*(int*) GROUNDPLAN_DISPLAY_SURFACE = 0;
+		*(int*) ((int) &tp_d2_GroundplanSurface) = 0;
 	}
 	building_prototype = (((char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(unsigned int) *building_record]));
 	category_or_path_or_palette_cursor = building_prototype;
 	prototype_name = category_or_path_or_palette_cursor + 1;
 	sprintf(bitmap_path, "%sbmp\\groundplans\\riss_%s.bmp", resource_root, prototype_name);
 	surface_or_category_or_y = d2_LoadBmp24Surface(bitmap_path);
-	*(int*) GROUNDPLAN_MASK_SURFACE = surface_or_category_or_y;
+	*(int*) ((int) &d2_GroundplanMaskSurface) = surface_or_category_or_y;
 	if (surface_or_category_or_y) {
 		goto have_surface;
 	}
@@ -2170,7 +2270,7 @@ void d2_LoadBuildingGroundplan(void)
 		else {
 			sprintf(bitmap_path, "%sbmp\\groundplans\\riss_%s.bmp", resource_root, prototype_name);
 			surface_or_category_or_y = d2_LoadBmp24Surface(bitmap_path);
-			*(int*) GROUNDPLAN_MASK_SURFACE = surface_or_category_or_y;
+			*(int*) ((int) &d2_GroundplanMaskSurface) = surface_or_category_or_y;
 			if (surface_or_category_or_y) {
 				goto have_surface;
 			}
@@ -2206,7 +2306,7 @@ void d2_LoadBuildingGroundplan(void)
 		else {
 			sprintf(bitmap_path, "%sbmp\\groundplans\\riss_%s.bmp", resource_root, prototype_name);
 			surface_or_category_or_y = d2_LoadBmp24Surface(bitmap_path);
-			*(int*) GROUNDPLAN_MASK_SURFACE = surface_or_category_or_y;
+			*(int*) ((int) &d2_GroundplanMaskSurface) = surface_or_category_or_y;
 			if (surface_or_category_or_y) {
 				goto have_surface;
 			}
@@ -2214,29 +2314,29 @@ void d2_LoadBuildingGroundplan(void)
 		}
 	}
 have_image:
-	surface_or_category_or_y = *(int*) GROUNDPLAN_MASK_SURFACE;
+	surface_or_category_or_y = *(int*) ((int) &d2_GroundplanMaskSurface);
 	if (!surface_or_category_or_y) {
 		surface_or_category_or_y = d2_LoadBmp24Surface(bitmap_path);
-		*(int*) GROUNDPLAN_MASK_SURFACE = surface_or_category_or_y;
+		*(int*) ((int) &d2_GroundplanMaskSurface) = surface_or_category_or_y;
 		if (!surface_or_category_or_y) {
 			return;
 		}
 	}
 have_surface:
 	d2_LockSurface(surface_or_category_or_y);
-	*(int*) GROUNDPLAN_DISPLAY_SURFACE = d2_LoadBmp24Surface(bitmap_path);
-	surface_or_category_or_y = *(int*) GROUNDPLAN_MASK_SURFACE;
+	*(int*) ((int) &tp_d2_GroundplanSurface) = d2_LoadBmp24Surface(bitmap_path);
+	surface_or_category_or_y = *(int*) ((int) &d2_GroundplanMaskSurface);
 	if (surface_or_category_or_y) {
 		d2_ReleaseSurface((void*) surface_or_category_or_y);
-		*(int*) GROUNDPLAN_MASK_SURFACE = 0;
+		*(int*) ((int) &d2_GroundplanMaskSurface) = 0;
 	}
 	category_or_path_or_palette_cursor = strrchr(bitmap_path, '.');
 	*category_or_path_or_palette_cursor = 0;
 	strcat(bitmap_path, "_C.bmp");
-	*(int*) GROUNDPLAN_MASK_SURFACE = d2_LoadBmp24Surface(bitmap_path);
+	*(int*) ((int) &d2_GroundplanMaskSurface) = d2_LoadBmp24Surface(bitmap_path);
 	groundplan_element_count = 0;
-	d2_LockSurface(*(int*) GROUNDPLAN_MASK_SURFACE);
-	mask_surface = *(int*) GROUNDPLAN_MASK_SURFACE;
+	d2_LockSurface(*(int*) ((int) &d2_GroundplanMaskSurface));
+	mask_surface = *(int*) ((int) &d2_GroundplanMaskSurface);
 	surface_or_category_or_y = 0;
 	if (!mask_surface) {
 		return;
@@ -2254,7 +2354,7 @@ have_surface:
 				d2_ReadSurfacePixel(
 					pixel_coordinate + 1,
 					surface_or_category_or_y,
-					*(int*) GROUNDPLAN_MASK_SURFACE,
+					*(int*) ((int) &d2_GroundplanMaskSurface),
 					pixel_rgb
 				);
 				pixel_or_color_index = 0;
@@ -2311,28 +2411,21 @@ have_surface:
 					ware_icon_id = gm_GetWareIconId(ware_instance);
 					if (ware_icon_id != -1) {
 						created_element_id = d2_CreateElement(
-							(short) (*(int*) GROUNDPLAN_VIEWPORT_WIDTH + pixel_coordinate - 0x7e),
+							(short) (*(int*) ((int) &d2_ViewportWidth) + pixel_coordinate - 0x7e),
 							(short) (surface_or_category_or_y + 0x4c),
 							ware_icon_id
 						);
-						*(int*) (groundplan_element_count * 4 + GROUNDPLAN_ELEMENT_IDS) = created_element_id;
+						*(int*) (groundplan_element_count * 4 + ((int) d2_GroundplanElements)) = created_element_id;
 						groundplan_element_count++;
 					}
 				}
 			next_pixel:
-				mask_surface = *(int*) GROUNDPLAN_MASK_SURFACE;
+				mask_surface = *(int*) ((int) &d2_GroundplanMaskSurface);
 			}
 			surface_or_category_or_y++;
 		}
 	}
 	d2_UnlockSurface((void*) mask_surface);
-#undef GROUNDPLAN_MASK_SURFACE
-#undef GROUNDPLAN_DISPLAY_SURFACE
-#undef GROUNDPLAN_VISITED_BUILDING
-#undef GROUNDPLAN_INTERIOR_BUILDING
-#undef GROUNDPLAN_ELEMENT_IDS
-#undef GROUNDPLAN_RESOURCE_DIR
-#undef GROUNDPLAN_VIEWPORT_WIDTH
 }
 #endif
 
@@ -2357,22 +2450,10 @@ typedef struct {
 	int* items;
 } D2_SPRITE_SET;
 
-extern int d3_CurrentContextIndex;
-extern int d2_GroundplanCachedContextIdx;
 /* removed dup: extern char* lpGebaeudePROT; */
-extern char* lpObjektePROT;
-extern unsigned char gm_ActiveTownIndex;
-extern char gm_TownTable[];
 /* removed conflicting: extern char* sv_SelectedBuilding; */
 /* removed conflicting: extern char* d2_VisitedBuilding; */
 /* removed conflicting: extern char* d2_InteriorBuilding; */
-extern char* d2_GroundplanCachedVisitedBldg;
-extern char* d2_GroundplanCachedSelectedBldg;
-extern int d2_GroundplanDirtyFlag;
-extern char* d2_GroundplanMaskSurface;
-extern int io_LeftButtonPressed;
-extern short io_ActiveCursorX;
-extern int d2_GroundplanElements[15];
 /* Mask colour of each groundplan position. */
 unsigned char d2_GroundplanMarkerColors[15][3] = {
 	{0xff, 0xfe, 0x05},
@@ -2391,7 +2472,6 @@ unsigned char d2_GroundplanMarkerColors[15][3] = {
 	{0xef, 0x9c, 0x99},
 	{0x05, 0x08, 0x72},
 };
-extern char str_empty[];
 
 int d2_FindResourceByName(const char* name);
 #if !defined(REBREW_GOLD)
@@ -2407,13 +2487,8 @@ int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short
 void gm_ChangeBuildingRoom(int n, int v);
 void d2_SetMouseTooltip(char* a);
 void d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* entryText);
-int sprintf(char*, const char*, ...);
 char* strupr(char*);
 
-#if defined(REBREW_GOLD)
-/* removed dup: int d2_DrawSpriteFromSet(...); */
-int d2_BlitSurface(int x, int y, int w, int h, char* src, int sx, int sy, int dst, int flags);
-#endif
 /* ADDRESS: GOLDTL 0x005279f0 */
 /* ADDRESS: GOLDDETL 0x00510c00 */
 /* ADDRESS: GOLDDE 0x005229b0 */
@@ -2671,44 +2746,9 @@ void gm_CollectGebaeudeUpgrades(unsigned char* e)
 /* Town view refresh (runs only when 0x007f4ca0 slot +0xa2 == 6): refreshFlags bit 0 rebuilds
  * 0x2f4B (Gold 0x2ecB) element cache at 0x01015ea0 (ids in g_6a25xx), else refreshes label text. */
 
-extern unsigned char g_slot_table[];
-
-extern unsigned short gm_LocalPlayerSlot;
-extern int d2_HudRightBarSurface;
-extern int d2_HudBottomRightSurface;
-extern int d2_HudTopBarSurface;
 /* d2_ScreenSurface: declared in d2_gui.h, included below before use. */
-extern int d3_ScreenWidth;
-extern int d3_ScreenHeight;
-extern unsigned char main_ResolutionIndex;
-extern unsigned char io_OptPanelHelp;
-extern unsigned char gm_ActiveTownIndex;
-extern char str_empty[];
-extern int d2_HudFamilyTreeButtonId;
-extern int d2_HudRankingButtonId;
-extern int d2_HudCityStatsButtonId;
-extern int d2_HudInventoryButtonId;
-extern int d2_HudPlayerStatsButtonId;
-extern int d2_HudMsgFilterBtnId;
-extern int d2_HudCityMapButtonId;
-extern int d2_HudCompassButtonId;
-extern int d2_HudPlayerTitleButtonId;
-extern int d2_HudTreasuryLabelId;
-extern int d2_HudClockRectSlot;
-extern int d2_HudThemeResourceId;
-extern int d2_EventBarToggleButtonId;
-extern int d2_EventBarLastCount;
-extern int d2_ActionPopupCount;
-extern int d2_ActionPopupSelectedIndex;
 /* removed conflicting: extern unsigned char* d2_InteriorBuilding; */
 /* removed conflicting: extern int d2_VisitedBuilding; */
-extern int d2_HudTreasuryCitySlot;
-extern int d2_PendingTradeCartCostDelta;
-extern int d2_EventBarExpanded;
-extern int sv_ActiveSceneDialogId;
-extern int d2_LastTextWidth;
-extern int d2_ActionPopupFormId;
-extern char* d3_ActiveCamera;
 
 void d2_SetClipRect(int, int, int, int);
 int d2_DrawSprite(int, int, int, int);
@@ -2732,10 +2772,6 @@ int gm_AmountToUnits(int, int);
 int d2_FindResourceByName(const char*);
 /* removed conflicting int d2_SetForm(int, int); */
 
-#define ELEM(i) ((char*) &HUD_CONTROL(i))
-
-extern char gm_TownTable[];
-
 /* Town record: resource name, display name, rest of the 0x2f4-byte row. */
 typedef struct {
 	char name[0x20];
@@ -2743,33 +2779,20 @@ typedef struct {
 	char pad_40[0x2f4 - 0x40];
 } TOWN_NAME_ROW;
 #ifdef REBREW_GOLD
-#include "Develop/Units/d2.v1/gold_gui.h"
-#include "Develop/Units/d2.v1/gold_window.h"
 
 int d2_AddElementToWindow(short, short, int, int);
 int d2_ShowTxt(short, short, char*, int);
 /* removed dup: int d2_CreateElement(short, short, int); */
 void d2_PositionControl(short, short, int);
 int d2_BlitShape(int, int, int, int);
-int gm_SumQueryEntryValues(int);
-
-extern int d3_ViewportLeft_2;
-extern int d3_ViewportTop_2;
-extern short d2_LastDrawnShapeWidth;
-extern short d2_LastDrawnShapeHeight;
-extern int d2_LastTextHeight;
 
 #define HUD_CONTROL(i) (((D2_CONTROL_GOLD*) d2_Controls)[(i)])
 #define HUD_VISIBLE value_04c
 #define HUD_FLAGS flags_1c0
-#define HUD_CENTERED value_05c
-#define HUD_FRAME value_078
-#define HUD_RESOURCE resource_id
 #define HUD_TOOLTIP 0xbc
 #define HUD_WINDOW GOLD_GUI_WINDOW
 #define HUD_WINDOW_Y(w) ((w)->y)
 #define HUD_WINDOW_ID(w) ((w)->id)
-#define gm_SumContainerCredits gm_SumQueryEntryValues
 #else
 /* removed conflicting: int d2_AddElementToWindow(int, int, int, int); */
 int d2_ShowTxt(int, int, char*, int);
@@ -2779,21 +2802,16 @@ void d2_PositionControl(int, int, int);
 #define HUD_CONTROL(i) (((D2_CONTROL_TL*) d2_Controls)[(i)])
 #define HUD_VISIBLE value_05c
 #define HUD_FLAGS flags_1d0
-#define HUD_CENTERED value_06c
-#define HUD_FRAME value_088
-#define HUD_RESOURCE value_008
 #define HUD_TOOLTIP 0xcc
 #define HUD_WINDOW int
 #define HUD_WINDOW_Y(w) ((w)[2])
 #define HUD_WINDOW_ID(w) ((w)[0x9f])
 #endif
 /* removed conflicting: extern int gm_GameTime; */
-extern int d2_HudTopBarXOffsets[];
 static const float flt_0_1591549 = 0.15915494f;
 
 /* removed dup: extern const double dbl_4_0; */
 /* removed dup: extern Win_1015f40 d2_Windows[0x60]; */
-extern char* txt_TextEntries[];
 
 #ifdef REBREW_GOLD
 #define WINDOW_X(i) (d2_Windows[(i)].x)
@@ -2802,12 +2820,6 @@ extern char* txt_TextEntries[];
 #define WINDOW_X(i) (*(int*) ((char*) &d2_Windows[(i)] + 4))
 #endif
 /* Packed clock record at gm_GameTime: hour (short) at +4, minute at +6. */
-#define CLOCK_HOUR (*(int*) ((char*) &gm_GameTime + 4) & 0xffff)
-#define CLOCK_MINUTE (*(int*) ((char*) &gm_GameTime + 6))
-#if defined(REBREW_GOLDDETL)
-int gm_SumQueryEntryValues(int containerId);
-#define gm_SumContainerCredits gm_SumQueryEntryValues
-#endif
 
 /* ADDRESS: GOLDTL 0x00527f60 */
 /* ADDRESS: GOLD 0x00522f50 */
@@ -2932,7 +2944,11 @@ void d2_RefreshTownView(unsigned char refreshFlags, int groundplanId)
 
 		d2_HudTreasuryLabelId =
 			d2_CreateShowTxtElement((short) (d2_ViewportWidth - 0x6a), (short) (d2_ScreenHeight - 0x7e), str_empty);
-		HUD_CONTROL(d2_HudTreasuryLabelId).HUD_CENTERED = 1;
+#ifdef REBREW_GOLD
+		HUD_CONTROL(d2_HudTreasuryLabelId).value_05c = 1;
+#else
+		HUD_CONTROL(d2_HudTreasuryLabelId).value_06c = 1;
+#endif
 		HUD_CONTROL(d2_HudTreasuryLabelId).font = 0x54;
 		HUD_CONTROL(d2_HudTreasuryLabelId).width = 0x6b;
 		HUD_CONTROL(d2_HudTreasuryLabelId).height = 0x20;
@@ -2940,42 +2956,42 @@ void d2_RefreshTownView(unsigned char refreshFlags, int groundplanId)
 	else {
 		if (io_OptPanelHelp) {
 			if (d2_HudFamilyTreeButtonId != -1) {
-				strcpy(ELEM(d2_HudFamilyTreeButtonId) + HUD_TOOLTIP, txt_TextEntries[0x1f45]);
+				strcpy(((char*) &HUD_CONTROL(d2_HudFamilyTreeButtonId)) + HUD_TOOLTIP, txt_TextEntries[0x1f45]);
 			}
 			if (d2_HudRankingButtonId != -1) {
-				strcpy(ELEM(d2_HudRankingButtonId) + HUD_TOOLTIP, txt_TextEntries[0x1f48]);
+				strcpy(((char*) &HUD_CONTROL(d2_HudRankingButtonId)) + HUD_TOOLTIP, txt_TextEntries[0x1f48]);
 			}
 			if (d2_HudPlayerTitleButtonId != -1) {
-				strcpy(ELEM(d2_HudPlayerTitleButtonId) + HUD_TOOLTIP, txt_TextEntries[0x1f44]);
+				strcpy(((char*) &HUD_CONTROL(d2_HudPlayerTitleButtonId)) + HUD_TOOLTIP, txt_TextEntries[0x1f44]);
 			}
 			if (d2_HudPlayerStatsButtonId != -1) {
-				strcpy(ELEM(d2_HudPlayerStatsButtonId) + HUD_TOOLTIP, txt_TextEntries[0x1f43]);
+				strcpy(((char*) &HUD_CONTROL(d2_HudPlayerStatsButtonId)) + HUD_TOOLTIP, txt_TextEntries[0x1f43]);
 			}
 			if (d2_HudInventoryButtonId != -1) {
-				strcpy(ELEM(d2_HudInventoryButtonId) + HUD_TOOLTIP, txt_TextEntries[0x1f42]);
+				strcpy(((char*) &HUD_CONTROL(d2_HudInventoryButtonId)) + HUD_TOOLTIP, txt_TextEntries[0x1f42]);
 			}
 			if (d2_HudCompassButtonId != -1) {
-				strcpy(ELEM(d2_HudCompassButtonId) + HUD_TOOLTIP, txt_TextEntries[0x1f46]);
+				strcpy(((char*) &HUD_CONTROL(d2_HudCompassButtonId)) + HUD_TOOLTIP, txt_TextEntries[0x1f46]);
 			}
 		}
 		else {
 			if (d2_HudFamilyTreeButtonId != -1) {
-				*(ELEM(d2_HudFamilyTreeButtonId) + HUD_TOOLTIP) = *str_empty;
+				*(((char*) &HUD_CONTROL(d2_HudFamilyTreeButtonId)) + HUD_TOOLTIP) = *str_empty;
 			}
 			if (d2_HudRankingButtonId != -1) {
-				*(ELEM(d2_HudRankingButtonId) + HUD_TOOLTIP) = *str_empty;
+				*(((char*) &HUD_CONTROL(d2_HudRankingButtonId)) + HUD_TOOLTIP) = *str_empty;
 			}
 			if (d2_HudPlayerTitleButtonId != -1) {
-				*(ELEM(d2_HudPlayerTitleButtonId) + HUD_TOOLTIP) = *str_empty;
+				*(((char*) &HUD_CONTROL(d2_HudPlayerTitleButtonId)) + HUD_TOOLTIP) = *str_empty;
 			}
 			if (d2_HudPlayerStatsButtonId != -1) {
-				*(ELEM(d2_HudPlayerStatsButtonId) + HUD_TOOLTIP) = *str_empty;
+				*(((char*) &HUD_CONTROL(d2_HudPlayerStatsButtonId)) + HUD_TOOLTIP) = *str_empty;
 			}
 			if (d2_HudInventoryButtonId != -1) {
-				*(ELEM(d2_HudInventoryButtonId) + HUD_TOOLTIP) = *str_empty;
+				*(((char*) &HUD_CONTROL(d2_HudInventoryButtonId)) + HUD_TOOLTIP) = *str_empty;
 			}
 			if (d2_HudCompassButtonId != -1) {
-				*(ELEM(d2_HudCompassButtonId) + HUD_TOOLTIP) = *str_empty;
+				*(((char*) &HUD_CONTROL(d2_HudCompassButtonId)) + HUD_TOOLTIP) = *str_empty;
 			}
 		}
 
@@ -2991,7 +3007,7 @@ void d2_RefreshTownView(unsigned char refreshFlags, int groundplanId)
 			d2_DrawDefaultFontText(WINDOW_X(d2_HudTopBarWindowId) + 0x195, 0x17, d2_ScreenSurface, text, 0);
 		}
 
-		tmp = CLOCK_MINUTE % 0x3c;
+		tmp = (*(int*) ((char*) &gm_GameTime + 6)) % 0x3c;
 		val = (int) (tmp * 0.8);
 		res = d2_GetResourceData(0x581);
 		d2_DrawSpriteFromSet(d2_ViewportWidth - 0x50, 0x11, d2_ScreenSurface, (D2_SPRITE_SET*) res, val);
@@ -2999,7 +3015,7 @@ void d2_RefreshTownView(unsigned char refreshFlags, int groundplanId)
 		d2_AddDirtyRect(d2_ViewportWidth - 0x50, 0x11, d2_LastDrawnShapeWidth, d2_LastDrawnShapeHeight);
 #endif
 
-		tmp = CLOCK_HOUR * 0x3c + CLOCK_MINUTE;
+		tmp = (*(int*) ((char*) &gm_GameTime + 4) & 0xffff) * 0x3c + (*(int*) ((char*) &gm_GameTime + 6));
 		val = (int) (((double) tmp * 4.0) * (1.0 / 60.0)) % 0x30;
 		res = d2_GetResourceData(0x582);
 		d2_DrawSpriteFromSet(d2_ViewportWidth - 0x50, 0x11, d2_ScreenSurface, (D2_SPRITE_SET*) res, val);
@@ -3008,7 +3024,12 @@ void d2_RefreshTownView(unsigned char refreshFlags, int groundplanId)
 #endif
 
 		if (sv_ActiveSceneDialogId == d2_HudClockRectSlot) {
-			sprintf(text, "%02i:%02i", CLOCK_HOUR, CLOCK_MINUTE);
+			sprintf(
+				text,
+				"%02i:%02i",
+				(*(int*) ((char*) &gm_GameTime + 4) & 0xffff),
+				(*(int*) ((char*) &gm_GameTime + 6))
+			);
 			d2_SelectFont(0x54);
 			d2_DrawWordWrappedText(d2_ViewportWidth - 0x50, 2, 0x2e, 0x14, d2_ScreenSurface, text, 0x28);
 #ifdef REBREW_GOLD
@@ -3021,7 +3042,11 @@ void d2_RefreshTownView(unsigned char refreshFlags, int groundplanId)
 			if (d2_HudCityMapButtonId != -1) {
 				d2_SetSlotVisibility(d2_HudCityMapButtonId, 0);
 				d2_SetSlotVisibility(d2_HudCompassButtonId, 1);
-				HUD_CONTROL(d2_HudCompassButtonId).HUD_FRAME =
+#ifdef REBREW_GOLD
+				HUD_CONTROL(d2_HudCompassButtonId).value_078 =
+#else
+				HUD_CONTROL(d2_HudCompassButtonId).value_088 =
+#endif
 					(int) (fmod(*(float*) (d3_ActiveCamera + 0x88), 6.2831855f) * flt_0_1591549 * 48.0 + 48.5) % 0x30;
 				goto hidden;
 			}
@@ -3069,11 +3094,11 @@ void d2_RefreshTownView(unsigned char refreshFlags, int groundplanId)
 			}
 			if (io_OptPanelHelp) {
 				if (d2_HudCityStatsButtonId != -1) {
-					strcpy(ELEM(d2_HudCityStatsButtonId) + HUD_TOOLTIP, txt_TextEntries[0x1f47]);
+					strcpy(((char*) &HUD_CONTROL(d2_HudCityStatsButtonId)) + HUD_TOOLTIP, txt_TextEntries[0x1f47]);
 				}
 			}
 			else if (d2_HudCityStatsButtonId != -1) {
-				*(ELEM(d2_HudCityStatsButtonId) + HUD_TOOLTIP) = *str_empty;
+				*(((char*) &HUD_CONTROL(d2_HudCityStatsButtonId)) + HUD_TOOLTIP) = *str_empty;
 			}
 			d2_SelectFont(0x56);
 			strcpy(name, ((TOWN_NAME_ROW*) gm_TownTable)[gm_ActiveTownIndex].title);
@@ -3095,7 +3120,11 @@ void d2_RefreshTownView(unsigned char refreshFlags, int groundplanId)
 				  d2_PendingTradeCartCostDelta;
 		}
 		else {
+#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
+			val = gm_SumQueryEntryValues(*(int*) (gm_FindPublicTreasury(d2_HudTreasuryCitySlot) + 0x14)) +
+#else
 			val = gm_SumContainerCredits(*(int*) (gm_FindPublicTreasury(d2_HudTreasuryCitySlot) + 0x14)) +
+#endif
 				  d2_PendingTradeCartCostDelta;
 			si = gm_ActiveTownIndex;
 		}
@@ -3112,7 +3141,11 @@ void d2_RefreshTownView(unsigned char refreshFlags, int groundplanId)
 	}
 
 	if (d2_HudFamilyTreeButtonId != -1) {
-		if (HUD_CONTROL(d2_HudFamilyTreeButtonId).HUD_RESOURCE !=
+#ifdef REBREW_GOLD
+		if (HUD_CONTROL(d2_HudFamilyTreeButtonId).resource_id !=
+#else
+		if (HUD_CONTROL(d2_HudFamilyTreeButtonId).value_008 !=
+#endif
 			*(int*) (g_slot_table + 0x54 + gm_LocalPlayerSlot * 0x21c)) {
 			d2_DestroyElement(d2_HudFamilyTreeButtonId);
 			d2_HudFamilyTreeButtonId = -1;
@@ -3175,10 +3208,6 @@ void d2_RefreshTownView(unsigned char refreshFlags, int groundplanId)
 
 /* --- d2_RestoreHudPanels.c --- */
 #ifdef REBREW_GOLD
-#include "Develop/Units/d2.v1/d2_gui.h"
-extern char* d2_GoldUiDrawingSurface;
-extern int d2_HudThemeResourceId;
-extern int d2_HudTopBarWindowId;
 
 typedef struct D2_SURFACE_DIM {
 	int pad0;
@@ -3224,11 +3253,8 @@ void d2_RestoreHudPanels(void)
 	);
 }
 #else
-#include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/Units/m_alloc/m_alloc.h"
 
 /* removed dup: void d2_ClearSurface(int); */
-#include "Develop/Units/d2.v1/d2_gui.h"
 void d2_PositionWindow(int, int);
 
 /* ADDRESS: GOLDDETL 0x005121e0 */
@@ -3304,7 +3330,6 @@ int he_CountActionActors(char* action)
 }
 
 /* --- gm_CountBuildingWorkers.c --- */
-extern unsigned char* lpGebaeudePROT;
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 /* removed dup: int ahm_CheckFlag(unsigned char*); */
@@ -3345,29 +3370,11 @@ void gm_CountBuildingWorkers(char* o)
 #else
 #define ch_UNIVERSE_STRIDE 0x3e0
 #endif
-#if defined(REBREW_GOLD)
-extern unsigned short gm_GameTimeHour;
-#endif
-extern pos14_7f4c00 gm_GameTime;
-extern char d3_Universes[];
-extern float gm_BuildingOpenHours[];
-extern float gm_BuildingCloseHours[];
 
-extern void he_FreeAction(char*);
 /* removed dup: extern int cm_SendSetHE(char, char*); */
-extern void cm_BeginPacketFieldDelta(char*, int);
-extern int cm_AppendCommandSyncField(unsigned char, unsigned char, short, void*);
-extern void cm_SendSetAttribute(void);
-extern char* ch_CreateAction(char*, int, ...);
-extern int gm_GetSeason(int*);
 /* removed dup: extern int init_EnsureObjektSceneContext(char*); */
-extern int init_AllocateGebaeudeSceneSlot(unsigned char*);
 /* removed conflicting: extern void* evt_FindScriptById(int); */
 /* removed conflicting: extern void evt_RequestScriptExit(char*); */
-extern int he_CountActionActors(char*);
-extern void he_RemoveActionActor(int, char*);
-extern void he_AddActionActor(int, char*);
-extern void gm_CountBuildingWorkers(char*);
 
 /* SIZE 0x21c */
 typedef struct {
@@ -3608,7 +3615,6 @@ int gm_IsEntityAtBuilding(char* a, char* b)
 }
 
 /* --- ch_IsEntityNearBuildingDoor.c --- */
-extern char d3_Universes[];
 
 /* removed dup: char* d3_FindSceneObject(char* rootObj, int flags, int matchPtr, char* matchName); */
 void d3_TransformPoint(char*, char*, float*);
@@ -3653,10 +3659,6 @@ int ch_IsEntityNearBuildingDoor(OBJECT_INSTANCE* actor, unsigned char* building)
 
 /* --- d2_UpdateBuildingWorkerSlots.c --- */
 
-extern char str_empty[];
-extern int d2_PlayerBarFormId;
-extern char d2_PlayerBarEntityFilterMode;
-
 int d2_CreateChildWindow(D2_COORD x, D2_COORD y, D2_COORD cx, D2_COORD cy, int a5, int win);
 void d2_CloseWindow(int id);
 int d2_AddElementToWindow(D2_COORD x, D2_COORD y, int id, int win);
@@ -3670,9 +3672,6 @@ int gm_MapEntityToCategorySlot(int key);
 
 #if defined(REBREW_GOLD)
 extern char d2_PlayerBarWorkerSlots[];
-#define WORKER_ENTITY_BASE ((int) gm_EntitySlotTable)
-#define WORKER_ACTION_ADDRESS ((int) &d2_DialogButtonAction)
-#define WORKER_SELECTION_ADDRESS ((int) &d2_SelectedPerson)
 #else
 typedef struct {
 	int a;
@@ -3686,12 +3685,8 @@ typedef struct {
 	char pad20[8];
 } WorkerRow;
 extern WorkerRow d2_PlayerBarWorkerSlots[32];
-#define WORKER_ENTITY_BASE ((int) gm_EntitySlotTable)
-#define WORKER_ACTION_ADDRESS ((int) &d2_DialogButtonAction)
-#define WORKER_SELECTION_ADDRESS ((int) &d2_SelectedPerson)
 #endif
 int* gm_GetEquippedCombatGear(char*);
-extern s_7e2ac0 he_ActionJobNames[48];
 
 /* ADDRESS: GOLD 0x00524940 */
 /* ADDRESS: GOLDTL 0x00529800 */
@@ -3764,9 +3759,6 @@ void d2_UpdateBuildingWorkerSlots(char* building)
 		int flags; /* 0x1c8 */
 		char pad1cc[0x21c - 0x1cc];
 	} WorkerEntity;
-#define WORKER_ROWS ((PlayerBarRow*) d2_PlayerBarWorkerSlots)
-#define WORKER_ENTITIES ((WorkerEntity*) gm_EntitySlotTable)
-#define WORKER_CONTROLS ((D2_GUI_CONTROL*) d2_Controls)
 	int i;
 	int j;
 	int n;
@@ -3784,46 +3776,50 @@ void d2_UpdateBuildingWorkerSlots(char* building)
 		d2_SetForm(d2_PlayerBarFormId, 1);
 		ResetDisplayCounters();
 		for (i = 0; i < 32; i++) {
-			if (WORKER_ROWS[i].entity != 0xffff && (WORKER_ENTITIES[WORKER_ROWS[i].entity].home == 0 ||
-													WORKER_ENTITIES[WORKER_ROWS[i].entity].active == 0)) {
-				if (WORKER_ROWS[i].gear1 != -1) {
-					d2_DestroyElement(WORKER_ROWS[i].gear1);
-					WORKER_ROWS[i].gear1 = -1;
+			if (((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].entity != 0xffff &&
+				(((WorkerEntity*) gm_EntitySlotTable)[((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].entity].home == 0 ||
+				 ((WorkerEntity*) gm_EntitySlotTable)[((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].entity].active ==
+					 0)) {
+				if (((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].gear1 != -1) {
+					d2_DestroyElement(((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].gear1);
+					((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].gear1 = -1;
 				}
-				if (WORKER_ROWS[i].gear2 != -1) {
-					d2_DestroyElement(WORKER_ROWS[i].gear2);
-					WORKER_ROWS[i].gear2 = -1;
+				if (((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].gear2 != -1) {
+					d2_DestroyElement(((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].gear2);
+					((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].gear2 = -1;
 				}
-				d2_DestroyElement(WORKER_ROWS[i].item);
-				WORKER_ROWS[i].item = -1;
-				d2_DestroyElement(WORKER_ROWS[i].label);
-				WORKER_ROWS[i].label = -1;
-				d2_DestroyElement(WORKER_ROWS[i].frame);
-				WORKER_ROWS[i].frame = -1;
-				if (WORKER_ROWS[i].window != -1) {
-					d2_CloseWindow(WORKER_ROWS[i].window);
+				d2_DestroyElement(((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].item);
+				((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].item = -1;
+				d2_DestroyElement(((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].label);
+				((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].label = -1;
+				d2_DestroyElement(((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].frame);
+				((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].frame = -1;
+				if (((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].window != -1) {
+					d2_CloseWindow(((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].window);
 				}
-				WORKER_ROWS[i].window = -1;
-				WORKER_ROWS[i].entity = 0xffff;
+				((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].window = -1;
+				((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].entity = 0xffff;
 			}
 		}
 		for (i = 0; i < 768; i++) {
-			if (WORKER_ENTITIES[i].building == building && WORKER_ENTITIES[i].home != 0 &&
-				WORKER_ENTITIES[i].active != 0) {
+			if (((WorkerEntity*) gm_EntitySlotTable)[i].building == building &&
+				((WorkerEntity*) gm_EntitySlotTable)[i].home != 0 &&
+				((WorkerEntity*) gm_EntitySlotTable)[i].active != 0) {
 				if (d2_PlayerBarEntityFilterMode == 0) {
-					if ((WORKER_ENTITIES[i].job != prototype[0x22f] && WORKER_ENTITIES[i].job != prototype[0x230]) ||
-						WORKER_ENTITIES[i].busy != 0) {
+					if ((((WorkerEntity*) gm_EntitySlotTable)[i].job != prototype[0x22f] &&
+						 ((WorkerEntity*) gm_EntitySlotTable)[i].job != prototype[0x230]) ||
+						((WorkerEntity*) gm_EntitySlotTable)[i].busy != 0) {
 						continue;
 					}
 				}
 				else if (d2_PlayerBarEntityFilterMode == 1) {
-					n = gm_MapEntityToCategorySlot(WORKER_ENTITIES[i].job);
-					if (WORKER_ENTITIES[i].busy != 0 || (n != 10 && n != 11 && n != 12)) {
+					n = gm_MapEntityToCategorySlot(((WorkerEntity*) gm_EntitySlotTable)[i].job);
+					if (((WorkerEntity*) gm_EntitySlotTable)[i].busy != 0 || (n != 10 && n != 11 && n != 12)) {
 						continue;
 					}
 				}
 				for (j = 0; j < 32; j++) {
-					if (WORKER_ROWS[j].entity == i) {
+					if (((PlayerBarRow*) d2_PlayerBarWorkerSlots)[j].entity == i) {
 						break;
 					}
 				}
@@ -3831,7 +3827,7 @@ void d2_UpdateBuildingWorkerSlots(char* building)
 					continue;
 				}
 				for (j = 0; j < 32; j++) {
-					if (WORKER_ROWS[j].entity == 0xffff) {
+					if (((PlayerBarRow*) d2_PlayerBarWorkerSlots)[j].entity == 0xffff) {
 						break;
 					}
 				}
@@ -3840,132 +3836,186 @@ void d2_UpdateBuildingWorkerSlots(char* building)
 				}
 				gm_FormatEntityTitleAndName(i, 1, 1, worker_title_and_name);
 				d2_SetForm(d2_PlayerBarFormId, 1);
-				WORKER_ROWS[j].frame = d2_AddElementToWindow(6, j * 0x4e, 0x5dc, d2_CurrentWindowId);
-				WORKER_ROWS[j].item =
-					d2_AddElementToWindow(8, j * 0x4e + 0x11, WORKER_ENTITIES[i].image, d2_CurrentWindowId);
-				WORKER_ROWS[j].label = d2_ShowTxt(0, j * 0x4e + 4, str_empty, d2_CurrentWindowId);
-				WORKER_CONTROLS[WORKER_ROWS[j].label].value_06c = 1;
-				WORKER_CONTROLS[WORKER_ROWS[j].label].width = 0x5f;
-				WORKER_CONTROLS[WORKER_ROWS[j].item].value_058 = 1;
-				WORKER_CONTROLS[WORKER_ROWS[j].item].associated_object = &WORKER_ENTITIES[i];
-				if (WORKER_ROWS[j].window != -1) {
-					d2_CloseWindow(WORKER_ROWS[j].window);
-					WORKER_ROWS[j].window = -1;
+				((PlayerBarRow*) d2_PlayerBarWorkerSlots)[j].frame =
+					d2_AddElementToWindow(6, j * 0x4e, 0x5dc, d2_CurrentWindowId);
+				((PlayerBarRow*) d2_PlayerBarWorkerSlots)[j].item = d2_AddElementToWindow(
+					8,
+					j * 0x4e + 0x11,
+					((WorkerEntity*) gm_EntitySlotTable)[i].image,
+					d2_CurrentWindowId
+				);
+				((PlayerBarRow*) d2_PlayerBarWorkerSlots)[j].label =
+					d2_ShowTxt(0, j * 0x4e + 4, str_empty, d2_CurrentWindowId);
+				((D2_GUI_CONTROL*) d2_Controls)[((PlayerBarRow*) d2_PlayerBarWorkerSlots)[j].label].value_06c = 1;
+				((D2_GUI_CONTROL*) d2_Controls)[((PlayerBarRow*) d2_PlayerBarWorkerSlots)[j].label].width = 0x5f;
+				((D2_GUI_CONTROL*) d2_Controls)[((PlayerBarRow*) d2_PlayerBarWorkerSlots)[j].item].value_058 = 1;
+				((D2_GUI_CONTROL*) d2_Controls)[((PlayerBarRow*) d2_PlayerBarWorkerSlots)[j].item].associated_object =
+					&((WorkerEntity*) gm_EntitySlotTable)[i];
+				if (((PlayerBarRow*) d2_PlayerBarWorkerSlots)[j].window != -1) {
+					d2_CloseWindow(((PlayerBarRow*) d2_PlayerBarWorkerSlots)[j].window);
+					((PlayerBarRow*) d2_PlayerBarWorkerSlots)[j].window = -1;
 				}
-				WORKER_ROWS[j].entity = i;
-				WORKER_ROWS[j].value = 0;
+				((PlayerBarRow*) d2_PlayerBarWorkerSlots)[j].entity = i;
+				((PlayerBarRow*) d2_PlayerBarWorkerSlots)[j].value = 0;
 				if (*prototype == 0x10 || *prototype == 0x13 || *prototype == 4) {
 					d2_SetForm(d2_PlayerBarFormId, 1);
-					WORKER_ROWS[j].window = d2_CreateChildWindow(6, j * 0x4e + 0x3f, 0x50, 0xf, 0, d2_CurrentWindowId);
+					((PlayerBarRow*) d2_PlayerBarWorkerSlots)[j].window =
+						d2_CreateChildWindow(6, j * 0x4e + 0x3f, 0x50, 0xf, 0, d2_CurrentWindowId);
 					d2_AddElementToWindow(4, 1, 0x5df, d2_CurrentWindowId);
-					d2_DrawSkillBar(0x10, 4, (char*) &WORKER_ENTITIES[WORKER_ROWS[j].entity], 2, 0x4f1);
+					d2_DrawSkillBar(
+						0x10,
+						4,
+						(char*) &(
+							(WorkerEntity*) gm_EntitySlotTable
+						)[((PlayerBarRow*) d2_PlayerBarWorkerSlots)[j].entity],
+						2,
+						0x4f1
+					);
 					d2_AddElementToWindow(0x28, 1, 0x5e0, d2_CurrentWindowId);
-					d2_DrawSkillBar(0x34, 4, (char*) &WORKER_ENTITIES[WORKER_ROWS[j].entity], 3, 0x4f1);
+					d2_DrawSkillBar(
+						0x34,
+						4,
+						(char*) &(
+							(WorkerEntity*) gm_EntitySlotTable
+						)[((PlayerBarRow*) d2_PlayerBarWorkerSlots)[j].entity],
+						3,
+						0x4f1
+					);
 				}
-				if (WORKER_ENTITIES[i].selected != 0) {
-					d2_SetElementValue(WORKER_ROWS[j].item, 1);
+				if (((WorkerEntity*) gm_EntitySlotTable)[i].selected != 0) {
+					d2_SetElementValue(((PlayerBarRow*) d2_PlayerBarWorkerSlots)[j].item, 1);
 				}
 				else {
-					d2_SetElementValue(WORKER_ROWS[j].item, 0);
+					d2_SetElementValue(((PlayerBarRow*) d2_PlayerBarWorkerSlots)[j].item, 0);
 				}
 			}
 		}
 		for (i = 0; i < 32; i++) {
-			if (d2_DialogButtonAction != -1 && WORKER_ROWS[i].entity != 0xffff &&
-				d2_CurrentElementId == WORKER_ROWS[i].item) {
-				if (WORKER_CONTROLS[WORKER_ROWS[i].item].value_038 != 0) {
-					WORKER_ENTITIES[WORKER_ROWS[i].entity].selected = 1;
-					d3snd_PlayObjectClickSound((char*) &WORKER_ENTITIES[WORKER_ROWS[i].entity]);
+			if (d2_DialogButtonAction != -1 && ((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].entity != 0xffff &&
+				d2_CurrentElementId == ((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].item) {
+				if (((D2_GUI_CONTROL*) d2_Controls)[((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].item].value_038 != 0) {
+					((WorkerEntity*) gm_EntitySlotTable)[((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].entity].selected =
+						1;
+					d3snd_PlayObjectClickSound((char*) &(
+						(WorkerEntity*) gm_EntitySlotTable
+					)[((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].entity]);
 				}
 				else {
-					WORKER_ENTITIES[WORKER_ROWS[i].entity].selected = 0;
+					((WorkerEntity*) gm_EntitySlotTable)[((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].entity].selected =
+						0;
 				}
 			}
-			if (WORKER_ROWS[i].entity != 0xffff &&
-				*(int*) (WORKER_ENTITIES[WORKER_ROWS[i].entity].home + 0x2c) == *(int*) (building + 1) &&
-				!(WORKER_ENTITIES[WORKER_ROWS[i].entity].flags & 0x800) &&
-				WORKER_ENTITIES[WORKER_ROWS[i].entity].state != 0x14) {
-				d2_SetElementEnabled(WORKER_ROWS[i].item, 1);
+			if (((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].entity != 0xffff &&
+				*(int*) (((WorkerEntity*) gm_EntitySlotTable)[((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].entity]
+							 .home +
+						 0x2c) == *(int*) (building + 1) &&
+				!(((WorkerEntity*) gm_EntitySlotTable)[((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].entity].flags &
+				  0x800) &&
+				((WorkerEntity*) gm_EntitySlotTable)[((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].entity].state !=
+					0x14) {
+				d2_SetElementEnabled(((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].item, 1);
 			}
 			else {
-				d2_SetElementEnabled(WORKER_ROWS[i].item, 0);
+				d2_SetElementEnabled(((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].item, 0);
 			}
 		}
 		for (i = 0; i < 32; i++) {
-			if (WORKER_ROWS[i].entity != 0xffff) {
-				if (WORKER_ENTITIES[WORKER_ROWS[i].entity].selected != 0) {
-					d2_AddDisplayCounter(WORKER_CONTROLS[WORKER_ROWS[i].item].value_008, 1);
-					d2_SetElementValue(WORKER_ROWS[i].item, 1);
+			if (((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].entity != 0xffff) {
+				if (((WorkerEntity*) gm_EntitySlotTable)[((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].entity]
+						.selected != 0) {
+					d2_AddDisplayCounter(
+						((D2_GUI_CONTROL*) d2_Controls)[((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].item].value_008,
+						1
+					);
+					d2_SetElementValue(((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].item, 1);
 				}
 				else {
-					d2_SetElementValue(WORKER_ROWS[i].item, 0);
+					d2_SetElementValue(((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].item, 0);
 				}
 				second = -1;
-				if (WORKER_ROWS[i].gear1 != -1) {
-					d2_DestroyElement(WORKER_ROWS[i].gear1);
-					WORKER_ROWS[i].gear1 = -1;
+				if (((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].gear1 != -1) {
+					d2_DestroyElement(((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].gear1);
+					((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].gear1 = -1;
 				}
-				if (WORKER_ROWS[i].gear2 != -1) {
-					d2_DestroyElement(WORKER_ROWS[i].gear2);
-					WORKER_ROWS[i].gear2 = -1;
+				if (((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].gear2 != -1) {
+					d2_DestroyElement(((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].gear2);
+					((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].gear2 = -1;
 				}
 				d2_SetForm(d2_PlayerBarFormId, 1);
-				if (WORKER_ROWS[i].label != -1) {
-					pct = gm_GetEntityHealthRatio((char*) &WORKER_ENTITIES[WORKER_ROWS[i].entity]) * 100.0;
-					sprintf(worker_health_text, "%s %i%%", WORKER_ENTITIES[WORKER_ROWS[i].entity].name, pct);
-					d2_SetLabelText(WORKER_ROWS[i].label, worker_health_text);
-					WORKER_CONTROLS[WORKER_ROWS[i].label].width = 0x5f;
+				if (((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].label != -1) {
+					pct = gm_GetEntityHealthRatio((char*) &(
+							  (WorkerEntity*) gm_EntitySlotTable
+						  )[((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].entity]) *
+						  100.0;
+					sprintf(
+						worker_health_text,
+						"%s %i%%",
+						((WorkerEntity*) gm_EntitySlotTable)[((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].entity].name,
+						pct
+					);
+					d2_SetLabelText(((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].label, worker_health_text);
+					((D2_GUI_CONTROL*) d2_Controls)[((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].label].width = 0x5f;
 				}
-				n = d2_GetEntityGearIcons((char*) &WORKER_ENTITIES[WORKER_ROWS[i].entity], gear_icons);
+				n = d2_GetEntityGearIcons(
+					(char*) &((WorkerEntity*) gm_EntitySlotTable)[((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].entity],
+					gear_icons
+				);
 				if (n != 0) {
 					if (n > 1) {
 						second = gear_icons[1];
 					}
 					first = gear_icons[0];
 					if (first != -1) {
-						if (WORKER_ROWS[i].gear1 == -1) {
+						if (((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].gear1 == -1) {
 							if (first >= 0xdf && first <= 0x3bb) {
-								WORKER_ROWS[i].gear1 =
+								((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].gear1 =
 									d2_AddWindowImage(0x38, i * 0x4e + 0x10, first, d2_CurrentWindowId, -2);
 							}
 							else {
-								WORKER_ROWS[i].gear1 =
+								((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].gear1 =
 									d2_AddElementToWindow(0x38, i * 0x4e + 0x10, first, d2_CurrentWindowId);
 							}
 						}
-						else if (first != WORKER_CONTROLS[WORKER_ROWS[i].gear1].value_008) {
-							d2_DestroyElement(WORKER_ROWS[i].gear1);
-							WORKER_ROWS[i].gear1 = -1;
+						else if (
+							first != ((D2_GUI_CONTROL*) d2_Controls)[((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].gear1]
+										 .value_008
+						) {
+							d2_DestroyElement(((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].gear1);
+							((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].gear1 = -1;
 							if (first >= 0xdf && first <= 0x3bb) {
-								WORKER_ROWS[i].gear1 =
+								((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].gear1 =
 									d2_AddWindowImage(0x38, i * 0x4e + 0x10, first, d2_CurrentWindowId, -2);
 							}
 							else {
-								WORKER_ROWS[i].gear1 =
+								((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].gear1 =
 									d2_AddElementToWindow(0x38, i * 0x4e + 0x10, first, d2_CurrentWindowId);
 							}
 						}
 					}
 					if (second != -1) {
-						if (WORKER_ROWS[i].gear2 == -1) {
+						if (((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].gear2 == -1) {
 							if (second >= 0xdf && second <= 0x3bb) {
-								WORKER_ROWS[i].gear2 =
+								((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].gear2 =
 									d2_AddWindowImage(0x38, i * 0x4e + 0x28, second, d2_CurrentWindowId, -2);
 							}
 							else {
-								WORKER_ROWS[i].gear2 =
+								((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].gear2 =
 									d2_AddElementToWindow(0x38, i * 0x4e + 0x28, second, d2_CurrentWindowId);
 							}
 						}
-						else if (second != WORKER_CONTROLS[WORKER_ROWS[i].gear2].value_008) {
-							d2_DestroyElement(WORKER_ROWS[i].gear2);
-							WORKER_ROWS[i].gear2 = -1;
+						else if (
+							second !=
+							((D2_GUI_CONTROL*) d2_Controls)[((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].gear2]
+								.value_008
+						) {
+							d2_DestroyElement(((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].gear2);
+							((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].gear2 = -1;
 							if (second != 0) {
-								WORKER_ROWS[i].gear2 =
+								((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].gear2 =
 									d2_AddWindowImage(0x38, i * 0x4e + 0x28, second, d2_CurrentWindowId, -2);
 							}
 							else {
-								WORKER_ROWS[i].gear2 =
+								((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].gear2 =
 									d2_AddElementToWindow(0x38, i * 0x4e + 0x28, second, d2_CurrentWindowId);
 							}
 						}
@@ -3974,17 +4024,25 @@ void d2_UpdateBuildingWorkerSlots(char* building)
 			}
 		}
 		for (i = 0; i < 32; i++) {
-			if (WORKER_ROWS[i].entity != 0xffff) {
-				is_selected = WORKER_ENTITIES[WORKER_ROWS[i].entity].selected != 0;
-				WORKER_ROWS[i].selected = is_selected;
-				WORKER_CONTROLS[WORKER_ROWS[i].item].value_038 = is_selected;
-				WORKER_CONTROLS[WORKER_ROWS[i].item].value_03c = is_selected;
+			if (((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].entity != 0xffff) {
+				is_selected = ((WorkerEntity*) gm_EntitySlotTable)[((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].entity]
+								  .selected != 0;
+				((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].selected = is_selected;
+				((D2_GUI_CONTROL*) d2_Controls)[((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].item].value_038 =
+					is_selected;
+				((D2_GUI_CONTROL*) d2_Controls)[((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].item].value_03c =
+					is_selected;
 			}
 		}
 		if (d2_DialogButtonAction == 0x51d) {
 			for (i = 0; i < 32; i++) {
-				if (WORKER_ROWS[i].selected != 0) {
-					he_AssignActionSlot((struct BUILDING_RECORD*) building, 0, WORKER_ROWS[i].entity, 0);
+				if (((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].selected != 0) {
+					he_AssignActionSlot(
+						(struct BUILDING_RECORD*) building,
+						0,
+						((PlayerBarRow*) d2_PlayerBarWorkerSlots)[i].entity,
+						0
+					);
 				}
 			}
 			sv_ClearObjectSelection();
@@ -4022,8 +4080,6 @@ typedef struct WORKER_SLOT {
 	char pad20[8];
 } WORKER_SLOT;
 
-extern int d2_PlayerBarFormId;
-extern char d2_PlayerBarEntityFilterMode;
 /* removed dup WORKER_SLOT d2_PlayerBarWorkerSlots */
 
 /* removed dup: int d2_LoadForm(D2_COORD x, int y, char* name); */
@@ -4088,7 +4144,6 @@ void d2_InitPlayerBar(int unused, char arg)
 }
 
 /* --- d2_RestoreHudAfterDialog.c --- */
-extern int d2_PlayerBarFormId;
 
 void d2_DestroyForm(int);
 
@@ -4122,15 +4177,11 @@ int gm_QuerySeason(int* clock)
 /* --- d3_ApplyLightingVectorsToObject.c --- */
 /* Each existing block holds two 0x70-byte lighting presets. */
 #if defined(REBREW_GOLD)
-#define LIGHT_DAY_ALT ((int) d3_DayLightVectors + 0x70)
-#define LIGHT_NIGHT_ALT ((int) d3_NightLightVectors + 0x70)
 #define OBJECT_LIGHT_FLAGS 0x211
 #define OBJECT_LIGHT_ALT 0x10
 #else
 #define OBJECT_LIGHT_FLAGS 0x215
 #define OBJECT_LIGHT_ALT 4
-#define LIGHT_DAY_ALT ((int) d3_DayLightVectors + 0x70)
-#define LIGHT_NIGHT_ALT ((int) d3_NightLightVectors + 0x70)
 #endif
 /* ADDRESS: GOLDTL 0x0052a320 */
 /* ADDRESS: GOLDDETL 0x00513530 */
@@ -4145,14 +4196,14 @@ char d3_ApplyLightingVectorsToObject(char* e)
 
 	if (gm_HourlyWeatherSlots.snow_mode == 0) {
 		if (e[OBJECT_LIGHT_FLAGS] & OBJECT_LIGHT_ALT) {
-			base = (char*) LIGHT_DAY_ALT;
+			base = (char*) ((int) d3_DayLightVectors + 0x70);
 		}
 		else {
 			base = (char*) d3_DayLightVectors;
 		}
 	}
 	else {
-		base = (char*) LIGHT_NIGHT_ALT;
+		base = (char*) ((int) d3_NightLightVectors + 0x70);
 		if ((e[OBJECT_LIGHT_FLAGS] & OBJECT_LIGHT_ALT) == 0) {
 			base = (char*) d3_NightLightVectors;
 		}
@@ -4204,8 +4255,6 @@ typedef struct {
 	int f2c;
 	char pad30[D3_CONTEXT_SLOT_SIZE - 0x30];
 } D3_CONTEXT_SLOT;
-
-extern D3_SCENE_CONTEXT_SLOT d3_SceneContextSlots[64];
 
 void gm_PackGameTime(int*, char*);
 /* removed conflicting: unsigned short gm_RandomMod(int); */
@@ -4446,10 +4495,6 @@ struct s_1041d80 {
 	char pad[0x54];
 };
 
-#if !defined(REBREW_GOLD)
-void d3_VisitSceneObjects(char* scene, int node, int flags, void* callback, void* context);
-#endif
-
 /* ADDRESS: GOLDDETL 0x005139e0 */
 /* ADDRESS: GOLDDE 0x00525940 */
 void d3_ApplySceneLightingPreset(void)
@@ -4578,17 +4623,12 @@ typedef struct {
 /* SIZE 0xa */
 /* removed dup struct hm_6a2900 */
 #pragma pack()
-extern struct hm_6a2900 gm_DaylightPhaseSchedule[6];
-extern D3_SCENE_CONTEXT_SLOT d3_SceneContextSlots[64];
 
 double fabs(double);
 int abs(int);
 #pragma intrinsic(fabs, abs)
 
 /* removed dup: void d3_VisitSceneObjects(int scene, int node, int mask, char (*fn)(char*, int), int arg); */
-#ifdef REBREW_GOLD
-#include "Develop/Units/d3/d3_gold_scene_visit.h"
-#endif
 void d3_BlendSceneLightingPreset(int idx, float frac, float w, int changed);
 
 /* Day-light phase from the clock. v is reused for the truncated phase so it
@@ -4809,20 +4849,12 @@ void d3_AdjustCameraHeight(void)
 }
 
 /* --- d3_UpdateCameraAtScreenEdges.c --- */
-extern int io_MouseLeftBound;
-extern int d3_CameraHorizontalIndex;
-extern int d3_CameraVerticalStep;
-extern int d3_CameraEdgeScrollCooldown;
-extern short io_ActiveCursorX;
-extern short io_ActiveCursorY;
-extern char* d3_ActiveCamera;
 /* removed conflicting: extern int d3_SavedCameraPos; */
 /* removed dup: extern int d3_SavedCameraPosY; */
 /* removed dup: extern int d3_SavedCameraPosZ; */
 /* removed conflicting: extern int d3_CameraTargetRotation; */
 /* removed dup: extern int d3_CameraTargetRotY; */
 /* removed dup: extern int d3_CameraTargetRotZ; */
-extern int d3_CameraAnimating;
 
 int CompareVector3WithinTolerance(float*, float*, float);
 void d3_FreeObjectAnimation(char*);
@@ -4970,14 +5002,8 @@ void d3_UpdateCameraAtScreenEdges(void)
 
 /* --- d3_UpdateMouseDragCamera.c --- */
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-extern int d3_CameraDragLastX;
-extern int d3_CameraDragLastY;
-extern int d3_CameraDragActive;
 
-extern float d3_MouseDragRotation[3];
 /* Scene camera; inferred owner in d3_camera.h. */
-
-extern char io_TabKeyDown;
 
 typedef struct {
 	float x;
@@ -5137,18 +5163,9 @@ int d3_UpdateMouseDragCamera(void)
 #endif
 
 /* --- d3_PanCameraFromInput.c --- */
-extern const float d3_UnitAxisVectors[3];
 /* removed dup: extern unsigned short d2_CursorStateId; */
-extern short io_ActiveCursorX;
 /* removed conflicting: extern int d2_InteriorBuilding; */
 /* removed conflicting: extern int d2_VisitedBuilding; */
-extern volatile int gm_GameTicks;
-extern int io_MouseLeftBound;
-extern int d3_ActiveScene;
-extern char io_DownKeyDown;
-extern char io_RightKeyDown;
-extern char io_LeftKeyDown;
-extern char io_UpKeyDown;
 
 #if defined(REBREW_GOLD)
 void d3_TransposeMatrix4x4(int* src, int* dst);
@@ -5160,12 +5177,6 @@ float* __stdcall D3DXMatrixTranspose(float* out, const float* in);
 #endif
 /* removed dup: void d3_SetNodePosition(char* p, int* v); */
 
-extern int d3_CameraPanLastTick;
-extern float d3_CameraPanVelY;
-extern float d3_CameraPanVelX;
-extern float d3_LastCameraPos[3];
-extern float d3_LastCameraPanVelX;
-extern float d3_LastCameraPanVelY;
 /* ADDRESS: GOLDTL 0x0052b720 */
 /* ADDRESS: GOLDDETL 0x00514440 */
 /* ADDRESS: GOLD 0x005263e0 */
@@ -5458,47 +5469,13 @@ typedef struct {
 	char pad0[0x21c];
 } Entity;
 
-extern int d3_CameraAnimating;
-extern int io_MiddleButtonHeld;
-extern int d3_CamPanDragActive;
-extern short io_ActiveCursorX;
-extern short io_ActiveCursorY;
-extern int io_MouseLeftBound;
-extern int d3_CamDragRestoreCursorX;
-extern int d3_CamDragLastMouseX;
-extern int d3_CamDragRestoreCursorY;
-extern int d3_CamDragLastMouseY;
-extern int d3_CamDragSavedMouseRight;
-extern int d3_CamDragSavedMouseBottom;
-extern int d3_CamDragSavedMouseLeft;
-extern int d3_CamDragSavedMouseTop;
-extern char* d3_ActiveCamera;
 /* removed conflicting: extern short (*(short*) &io_PolledCursorState); */
-extern short io_PolledCursorY;
-extern int io_LeftButtonHeld;
-extern int io_MouseWheelUp;
-extern int io_MouseWheelDown;
-extern int d3_CamOrbitDragActive;
-extern int d3_CamMovedThisFrame;
-extern int d3_CamOrbitAnchorX;
-extern int d3_CamOrbitAnchorY;
 /* removed dup: extern int io_OptScrollSpeed; */
-extern float d3_CameraHeightFraction;
-extern float d3_CamOrbitStartHeightFrac;
-extern float d3_CameraPitchFraction;
-extern float d3_CamOrbitBaseY;
-extern float d3_CamOrbitStartPitchFrac;
-extern float d3_CamOrbitStartYaw;
 /* removed conflicting extern float d3_UnitAxisVectors[3]; */
 static const double dbl_2_div_33 = 2.0 / 33.0;
 static const float flt_0_0035 = 0.0035f;
 static const float flt_0_0015 = 0.0015f;
 static const float flt_neg_2000_div_3 = -2000.0f / 3.0f;
-extern int d3_ActiveScene;
-extern unsigned short gm_LocalPlayerSlot;
-extern float d3_CamLastTrackedPosX;
-extern float d3_CamLastTrackedPosY;
-extern float d3_CamLastTrackedPosZ;
 
 void io_SetMouseCursorPos(int, int);
 int CompareVector3WithinTolerance(float*, float*, float);
@@ -5508,12 +5485,8 @@ int CompareVector3WithinTolerance(float*, float*, float);
 void d3_SetCameraHeightFraction(float);
 #if defined(REBREW_GOLD)
 void d3_TransposeMatrix4x4(int* src, int* dst);
-#undef TRANSPOSE_MATRIX
-#define TRANSPOSE_MATRIX(out, in) d3_TransposeMatrix4x4((int*) (in), (int*) (out))
 #else
 float* __stdcall D3DXMatrixTranspose(float*, const float*);
-#undef TRANSPOSE_MATRIX
-#define TRANSPOSE_MATRIX D3DXMatrixTranspose
 #endif
 /* removed dup: float d3_WrapYawDelta(float*, float*); */
 
@@ -5785,13 +5758,7 @@ typedef struct {
 	char pad0[0x21c];
 } H49_Rec;
 
-extern int d2_SceneTooltipFormId;
-extern char cut_CameraUpdateEnabled[4];
-extern char io_TabKeyDown;
 void io_SetMouseCursorPos(int a, int b);
-
-extern short d2_GoldViewportWidth;
-extern short d2_GoldScreenHeight;
 
 /* ADDRESS: GOLDDETL 0x005156d0 */
 /* ADDRESS: GOLD 0x00527680 */
@@ -5865,10 +5832,9 @@ int d3_UpdateCameraController(void)
 /* --- d3_FocusCameraOnEntity.c --- */
 
 #define MAXV(a, b) ((a) > (b) ? (a) : (b))
-#define MINV(a, b) ((b) < (a) ? (b) : (a))
+#define MINV(a, b) ((a) < (b) ? (a) : (b))
 
 /* removed conflicting extern float d3_UnitAxisVectors[3]; */
-extern char* d2_SelectedBuilding;
 
 typedef struct {
 	char pad0[0x8c];
@@ -5962,7 +5928,7 @@ void d3_FocusCameraOnEntity(H50_Ent* entity)
 		cam,
 		(int*) q,
 		(int*) rot,
-		(int) MINV(MAXV(n, len), (float) (d3_CameraAnimDuration * 3)),
+		(int) MINV((float) (d3_CameraAnimDuration * 3), MAXV(n, len)),
 		0x68
 	);
 	d3_CameraTargetRotation[0] = rot[0];
@@ -6032,7 +5998,6 @@ typedef struct H51_House {
 /* SIZE 0x21c */
 
 /* removed conflicting extern float d3_UnitAxisVectors[3]; */
-extern char* d2_SelectedBuilding;
 
 /* removed dup: float* __stdcall D3DXMatrixTranspose(float* out, float* in); */
 /* removed dup: void d3_TransformPoint(char* src, char* pos, H51_Vec3* out); */
@@ -6118,11 +6083,7 @@ void d3_SnapCameraToEntity(H51_Ent* entity)
 
 /* --- d3_EmitOrientedNodeEffect.c --- */
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-extern const float d3_UnitAxisVectors[3];
-extern void d3_TransformPoint(char*, char*, float*);
 /* removed conflicting: extern void d3_AnimateObjectTransform(int, float*, float*, int, int); */
-extern float flt_0_0;
-extern char* d3_ActiveCamera;
 
 /* Emit one oriented effect for a node. d3_TransformPoint resolves the node's anchor offset, which
  * is shifted by 600 units of the anchor span plus the 900 unit height offset. Two arccosines derive
@@ -6187,11 +6148,6 @@ void d3_EmitOrientedNodeEffect(char* effectNode)
 #endif
 
 /* --- d3_AnimateCameraToObject.c --- */
-
-#undef MAXV
-#define MAXV(a, b) ((a) > (b) ? (a) : (b))
-#undef MINV
-#define MINV(a, b) ((b) < (a) ? (b) : (a))
 
 /* removed conflicting extern float d3_UnitAxisVectors[3]; */
 
@@ -6261,7 +6217,7 @@ void d3_AnimateCameraToObject(char* entity)
 	dz = w[2] - *(float*) (cam + 0x54);
 	n = d3_CameraAnimDuration;
 	len = (float) sqrt(dz * dz + dy * dy + dx * dx) * n * 0.0005f;
-	d3_AnimateObjectTransform(cam, w, t, (int) MINV(MAXV(n, len), (float) (d3_CameraAnimDuration * 3)), 0x68);
+	d3_AnimateObjectTransform(cam, w, t, (int) MINV((float) (d3_CameraAnimDuration * 3), MAXV(n, len)), 0x68);
 }
 
 /* --- d3_CopyActiveCameraFields.c --- */
@@ -6280,10 +6236,8 @@ void d3_CopyActiveCameraFields(char* out)
 	*(int*) (out + 0x14) = *(int*) (d3_ActiveCamera + 0x88);
 	*(int*) (out + 0x18) = *(int*) (d3_ActiveCamera + 0x8c);
 }
-#endif
 
 /* --- d3_SetActiveCameraTransform.c --- */
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 
 /* ADDRESS: GOLDTL 0x0052d7c0 */
 void d3_SetActiveCameraTransform(int* src)
@@ -6320,7 +6274,6 @@ void d3_AnimateCameraToStoredTransform(void)
 }
 
 /* --- d3_CreatePennantAtFlagDummy.c --- */
-extern char g_7f4cf4[];
 int strcmpi(const char*, const char*);
 /* removed conflicting: void d3_TransformPoint(char*, float*, float*); */
 int d3_CreateSceneModelObject(void*, void*, void*, const char*);
@@ -6513,11 +6466,7 @@ typedef struct {
 	unsigned char pad[0x24c];
 } H63_BUILDING_PROTOTYPE;
 
-extern int g_7f4c00;
-extern int g_7f4c04;
 extern H63_BUILDING_PROTOTYPE* g_868050;
-extern void* g_7f4e1c[];
-extern int g_6b8010;
 
 int gm_GetSeason(int*);
 /* removed conflicting char d3_SelectSceneContext(int, int); */
@@ -6623,14 +6572,6 @@ struct D3_WIMPEL_NODE_LIST {
 /* removed conflicting: char d3_CollectWimpelNodes(char*, struct D3_WIMPEL_NODE_LIST*); */
 void d3_RemoveSubTreeFromCellTree(char*, int);
 
-#ifdef REBREW_GOLD
-#define OBJ_SND_STATE_OFF 0x1f0
-#define OBJ_SND_FLAG_OFF 0x210
-#else
-#define OBJ_SND_STATE_OFF 0x1f4
-#define OBJ_SND_FLAG_OFF 0x214
-#endif
-
 /* ADDRESS: GOLD 0x005286e0 */
 /* ADDRESS: GOLDDETL 0x00516710 */
 /* ADDRESS: GOLDDE 0x005286a0 */
@@ -6644,9 +6585,9 @@ void d3_DestroyEntityWimpelNodes(char* e)
 	o = *(char**) (e + 0x61);
 	if (o != 0) {
 		memset(&l, 0, sizeof(l));
-		if ((o[OBJ_SND_FLAG_OFF] & 1) == 0) {
-			saved = *(int*) (o + OBJ_SND_STATE_OFF);
-			*(int*) (o + OBJ_SND_STATE_OFF) = 0;
+		if ((o[OBJECT_LIST_FLAGS] & 1) == 0) {
+			saved = *(int*) (o + OBJECT_NEXT);
+			*(int*) (o + OBJECT_NEXT) = 0;
 			d3_VisitSceneObjects(
 				(char*) d3_ActiveScene,
 				(int) *(char**) (e + 0x61),
@@ -6654,7 +6595,7 @@ void d3_DestroyEntityWimpelNodes(char* e)
 				(void*) d3_CollectWimpelNodes,
 				&l
 			);
-			*(int*) (*(char**) (e + 0x61) + OBJ_SND_STATE_OFF) = saved;
+			*(int*) (*(char**) (e + 0x61) + OBJECT_NEXT) = saved;
 		}
 		else {
 			d3_VisitSceneObjects((char*) d3_ActiveScene, (int) o, 0x40, (void*) d3_CollectWimpelNodes, &l);
@@ -6675,8 +6616,6 @@ struct s_7f4ca0_3 {
 	char kind;
 	char pad2[0x219];
 };
-
-extern char* gm_CityEntity;
 
 void d3_SelectSceneContext(int, int);
 /* removed conflicting: char* gm_StartFilteredEntitySearch(int, int); */
@@ -6714,12 +6653,6 @@ void d3_RefreshBuildingPennants(void)
 
 int d2_AddWindowTextButton(char* offsetX, int offsetY, int resourceId, int text, int windowId);
 void d2_SetElementFont(int, int);
-
-#ifdef REBREW_GOLD
-#include "Develop/Units/d2.v1/gold_gui.h"
-#else
-#include "Develop/Units/d2.v1/d2_gui.h"
-#endif
 
 /* ADDRESS: GOLD 0x00528840 */
 /* ADDRESS: GOLDDETL 0x00516870 */
@@ -6770,26 +6703,12 @@ typedef struct {
 	char pad0[0x2f4];
 } DYNASTY_REC_VIEW;
 
-extern int d2_InfoPanelFormId;
-extern int d2_InfoPanelBuildingIconId;
-extern int d2_InfoPanelSlotIconIds[4];
-extern int d2_InfoPanelInventoryBtnId;
-extern int d2_InfoPanelTopButtonId;
-#ifndef REBREW_GOLD
-#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
-#endif
-
 /* removed conflicting extern ENTITY_REC_VIEW gm_EntitySlotTable[]; */
 /* removed conflicting extern DYNASTY_REC_VIEW gm_TownTable[]; */
-extern char* gm_CityEntity;
-extern unsigned char* lpGebaeudePROT;
 /* removed conflicting: extern unsigned char* d2_InteriorBuilding; */
 
 /* removed conflicting: int gm_GetEntityMood(unsigned char* s); */
 /* removed conflicting: int d2_LoadForm(short a, int b, char* s); */
-#ifndef REBREW_GOLD
-int d2_LoadForm(int a, int b, char* s);
-#endif
 /* removed conflicting void d2_SetForm(int h, int mode); */
 void io_FormatEntityNameMarkup(int entityIndex, int name_variant, int format, char* out);
 int io_AppendText(char*, ...);
@@ -6808,9 +6727,6 @@ typedef struct H66_D2_WIN {
 	char pad10[0x3cc - 0x10];
 } H66_D2_WIN;
 #endif
-#define INFOPANEL_SCREEN_W d2_ViewportWidth
-#define INFOPANEL_WINDOWS d2_Windows
-#define INFOPANEL_CONTROLS d2_Controls
 int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
 
 /* ADDRESS: GOLDTL 0x0052df40 */
@@ -6828,7 +6744,7 @@ void d2_ShowBuildingInfoPanel(unsigned char* building)
 
 	pct = gm_GetEntityMood(building);
 	if (d2_InfoPanelFormId == -1) {
-		d2_InfoPanelFormId = d2_LoadForm(INFOPANEL_SCREEN_W - 0x68, 0x106, "panel\\infopanel_gebaeude");
+		d2_InfoPanelFormId = d2_LoadForm(d2_ViewportWidth - 0x68, 0x106, "panel\\infopanel_gebaeude");
 		d2_SetForm(d2_InfoPanelFormId, 1);
 		if (*building != 0x47) {
 			io_FormatEntityNameMarkup(*(unsigned short*) (building + 0x27), 2, 1, name);
@@ -6845,15 +6761,15 @@ void d2_ShowBuildingInfoPanel(unsigned char* building)
 		}
 		d2_SetForm(d2_InfoPanelFormId, 0);
 		d2_InfoPanelBuildingIconId = d2_AddElementToWindow(
-			(((H66_D2_WIN*) INFOPANEL_WINDOWS)[d2_CurrentWindowId].width - 0x30) >> 1,
+			(((H66_D2_WIN*) d2_Windows)[d2_CurrentWindowId].width - 0x30) >> 1,
 			0x48,
 			*building + 0x427,
 			d2_CurrentWindowId
 		);
-		((D2_CTRL_VIEW*) INFOPANEL_CONTROLS)[d2_InfoPanelBuildingIconId].shown = 1;
+		((D2_CTRL_VIEW*) d2_Controls)[d2_InfoPanelBuildingIconId].shown = 1;
 		if (*(unsigned short*) (0x27 + building) != 0xffff &&
 			*(unsigned short*) (building + 0x27) != *(unsigned short*) gm_CityEntity) {
-			((D2_CTRL_VIEW*) INFOPANEL_CONTROLS)[d2_InfoPanelBuildingIconId].link =
+			((D2_CTRL_VIEW*) d2_Controls)[d2_InfoPanelBuildingIconId].link =
 				&((ENTITY_REC_VIEW*) gm_EntitySlotTable)[*(unsigned short*) (building + 0x27)];
 		}
 		if (*building == 0x47 || *building == 0x1d || *building == 0x57) {
@@ -6905,15 +6821,8 @@ typedef struct {
 	char pad60[0x2f4 - 0x60];
 } H67_Ent;
 
-extern int d2_InfoPanelFormId;
-#ifndef REBREW_GOLD
-#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
-#endif
 /* removed conflicting: extern char* d2_VisitedBuilding; */
 /* removed conflicting: extern unsigned char* d2_InteriorBuilding; */
-
-extern int d2_InfoPanelPickerBtnId;
-extern int d2_InfoPanelTopButtonId;
 
 /* removed conflicting: int d2_LoadForm(short a, short b, char* s); */
 /* removed conflicting void d2_SetForm(int h, int mode); */
@@ -6923,12 +6832,9 @@ int io_AppendText(char*, ...);
 int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
 
 #if defined(REBREW_GOLD)
-#include "Develop/Units/d2.v1/gold_window.h"
-#define ITEM_INFO_SCREEN_WIDTH d2_ViewportWidth
 #define ITEM_INFO_WINDOW_WIDTH (((GOLD_GUI_WINDOW*) d2_Windows)[d2_CurrentWindowId].width)
 #define ITEM_INFO_CONTROL_VALUE(id) (((D2_CONTROL_GOLD*) d2_Controls)[id].value_04c)
 #else
-#define ITEM_INFO_SCREEN_WIDTH d2_ViewportWidth
 #define ITEM_INFO_WINDOW_WIDTH (((D2_WIN*) d2_Windows)[d2_CurrentWindowId].width)
 #define ITEM_INFO_CONTROL_VALUE(id) (((D2_CONTROL_TL*) d2_Controls)[id].value_05c)
 #endif
@@ -6953,7 +6859,7 @@ void d2_ShowGebaeudeItemInfoPanel(unsigned short* item)
 	if (*item == 0x2db) {
 		return;
 	}
-	d2_InfoPanelFormId = d2_LoadForm(ITEM_INFO_SCREEN_WIDTH - 0x68, 0x106, "panel\\infopanel_gebaeude");
+	d2_InfoPanelFormId = d2_LoadForm(d2_ViewportWidth - 0x68, 0x106, "panel\\infopanel_gebaeude");
 	d2_SetForm(d2_InfoPanelFormId, 1);
 	if (((unsigned char*) d2_VisitedBuilding) != 0 || d2_InteriorBuilding != 0) {
 		store =
@@ -6999,19 +6905,8 @@ typedef struct {
 	char pad60[0x2f4 - 0x60];
 } H68_Ent;
 
-extern int d2_InfoPanelFormId;
-#ifndef REBREW_GOLD
-#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
-#endif
-extern int d2_InfoPanelTradeRouteBtnId;
-extern int d2_TransporterPanelWinId;
-extern int g_6b5c48;
-
 /* removed conflicting: unsigned short* gm_ResolveParentEntity(unsigned short* e); */
 /* removed conflicting: int d2_LoadForm(short a, int b, char* s); */
-#ifndef REBREW_GOLD
-int d2_LoadForm(int a, int b, char* s);
-#endif
 /* removed conflicting void d2_SetForm(int h, int mode); */
 int io_AppendText(char*, ...);
 /* removed conflicting: int d2_AddElementToWindow(int x, int y, int kind, int owner); */
@@ -7023,31 +6918,22 @@ typedef struct H68_D2_WIN {
 	short width;
 	char pad0a[0x3c4 - 0x0a];
 } H68_D2_WIN;
-#else
-typedef struct H68_D2_WIN {
-	char pad00[0x0c];
-	int width;
-	char pad10[0x3cc - 0x10];
-} H68_D2_WIN;
-#endif
-#if defined(REBREW_GOLD)
 typedef struct H68_D2_CONTROL_TL {
 	char pad00[0x4c];
 	int value_05c;
 	char pad50[0x2ec - 0x50];
 } H68_D2_CONTROL_TL;
 #else
+typedef struct H68_D2_WIN {
+	char pad00[0x0c];
+	int width;
+	char pad10[0x3cc - 0x10];
+} H68_D2_WIN;
 typedef struct H68_D2_CONTROL_TL {
 	char pad00[0x5c];
 	int value_05c;
 	char pad60[0x2f4 - 0x60];
 } H68_D2_CONTROL_TL;
-#endif
-#ifdef REBREW_GOLD
-#define FORM_BASE_X d2_ViewportWidth
-#else
-#undef FORM_BASE_X
-#define FORM_BASE_X d2_ViewportWidth
 #endif
 
 /* ADDRESS: GOLDDETL 0x00516de0 */
@@ -7061,7 +6947,7 @@ void d2_OpenTransporterInfoPanel(unsigned short* e)
 	if (d2_InfoPanelFormId == -1) {
 		parent = gm_ResolveParentEntity(e);
 		if (parent != 0) {
-			d2_InfoPanelFormId = d2_LoadForm(FORM_BASE_X - 0x68, 0x106, "panel\\infopanel_transporter");
+			d2_InfoPanelFormId = d2_LoadForm(d2_ViewportWidth - 0x68, 0x106, "panel\\infopanel_transporter");
 			d2_SetForm(d2_InfoPanelFormId, 1);
 			io_AppendText("$Z%2N1$A%s", *parent, *e * 2 + 0x9a8);
 			d2_SetForm(d2_InfoPanelFormId, 0);
@@ -7083,21 +6969,9 @@ void d2_OpenTransporterInfoPanel(unsigned short* e)
 /* --- d2_OpenBuildingInfoPanel.c --- */
 /* SIZE 0x3cc */
 
-#ifndef REBREW_GOLD
-#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
-#endif
-extern int d2_InfoPanelBuildBtnId;
-extern int d2_InfoPanelPickerBtnId;
-extern int d2_InfoPanelPlantingBtnId;
-
 #ifdef REBREW_GOLD
 /* removed conflicting: int d2_LoadForm(short a, int b, char* s); */
-#undef FORM_BASE_X
-#define FORM_BASE_X d2_ViewportWidth
 #else
-int d2_LoadForm(int a, int b, char* s);
-#undef FORM_BASE_X
-#define FORM_BASE_X d2_ViewportWidth
 #endif
 /* removed conflicting void d2_SetForm(int h, int mode); */
 int d2_CreateWindowTextButton(int x, int y, int z);
@@ -7134,7 +7008,7 @@ void d2_OpenBuildingInfoPanel(void)
 		if (((unsigned char*) d2_VisitedBuilding) != 0) {
 			return;
 		}
-		d2_InfoPanelFormId = d2_LoadForm(FORM_BASE_X - 0x68, 0x106, "panel\\infopanel_standard");
+		d2_InfoPanelFormId = d2_LoadForm(d2_ViewportWidth - 0x68, 0x106, "panel\\infopanel_standard");
 		d2_SetForm(d2_InfoPanelFormId, 0);
 		d2_InfoPanelBuildBtnId = d2_CreateWindowTextButton(0, 0x8c, (int) txt_TextEntries[8042]);
 		d2_InfoPanelPickerBtnId = d2_CreateWindowTextButton(0, 0xa6, (int) txt_TextEntries[8047]);
@@ -7144,7 +7018,7 @@ void d2_OpenBuildingInfoPanel(void)
 		return;
 	}
 	pct = gm_GetEntityMood(d2_InteriorBuilding);
-	d2_InfoPanelFormId = d2_LoadForm(FORM_BASE_X - 0x68, 0x106, "panel\\infopanel_gebaeude");
+	d2_InfoPanelFormId = d2_LoadForm(d2_ViewportWidth - 0x68, 0x106, "panel\\infopanel_gebaeude");
 	d2_SetForm(d2_InfoPanelFormId, 0);
 	d2_SetForm(d2_InfoPanelFormId, 1);
 	io_FormatEntityNameMarkup(*(unsigned short*) (d2_InteriorBuilding + 0x27), 2, 1, name);
@@ -7179,15 +7053,7 @@ typedef struct {
 	char* owner;
 } H70_Ctl;
 
-extern int d2_PersonPanelPortraitId;
-#ifndef REBREW_GOLD
-#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
-#endif
-
 /* removed conflicting: int d2_LoadForm(short a, int b, char* s); */ /* Gold computes the x position in 16 bits */
-#if !defined(REBREW_GOLD)
-int d2_LoadForm(int a, int b, char* s);
-#endif
 /* removed conflicting void d2_SetForm(int h, int mode); */
 int gm_GetEntityRelation(int a, int b);
 int gm_MapEntityToCategorySlot(int k);
@@ -7231,7 +7097,6 @@ typedef struct {
 } D2_INFOPANEL_CTL_GOLD;
 
 extern D2_INFOPANEL_WIN_GOLD g_f8f128[];
-extern int d2_CurrentValueBar; /* GOLD 0x00623870: the panel's value gauge */
 #endif
 
 /* ADDRESS: GOLDDETL 0x00517140 */
@@ -7338,38 +7203,19 @@ void d2_OpenPersonInfoPanel(char* e)
 }
 
 /* --- d2_UpdateSelectionPanel.c --- */
-extern char* lpObjektePROT;
 #ifdef REBREW_GOLD
-/* Gold passes window coordinates as words; the shared header has the TL view. */
-#define d2_AddWindowImage d2_AddWindowImage_header_view
-#endif
-#ifdef REBREW_GOLD
-#undef d2_AddWindowImage
 int d2_AddWindowImage(short x, short y, int image, int window_id, int context);
-#endif
-#ifdef REBREW_GOLD
 typedef GuiWin D2_WIN;
 typedef D2_CONTROL_GOLD D2_CONTROL_TL;
-#include "Develop/Units/d2.v1/gold_window.h"
-#define SELECTION_WINDOWS d2_Windows
-#define SELECTION_CONTROLS d2_Controls
 #define SELECTION_PROGRESS value_1e4
 #define SELECTION_VALUE_A value_04c
 #define SELECTION_VALUE_B value_05c
 #else
-#define SELECTION_WINDOWS d2_Windows
-#define SELECTION_CONTROLS d2_Controls
 #define SELECTION_PROGRESS value_1f4
 #define SELECTION_VALUE_A value_05c
 #define SELECTION_VALUE_B value_06c
 #endif
-extern int d2_InfoPanelBuildingIconId;
-extern int d2_InfoPanelSlotIconIds[4];
-extern int d2_TransporterPanelWinId;
-extern int d2_PersonPanelPortraitId;
-extern int d2_InfoPanelTradeRouteBtnId;
 /* removed conflicting: extern unsigned char* d2_SelectedBuilding; */
-extern int* d2_SelectedItem;
 
 /* removed conflicting: int gm_GetEntityMood(char* a); */
 /* removed conflicting void d2_SetForm(int h, int mode); */
@@ -7385,13 +7231,6 @@ void d2_RunTradeRouteEditor(char* e);
 /* removed conflicting char* gm_QueryEntities(int container_id, int arg_count, int filter_kind, ...); */
 /* removed conflicting char* gm_NextEntityQueryMatch(void); */
 int gm_GetMsgField(int a, int b);
-int sprintf(char* buf, const char* fmt, ...);
-extern char str_dollar_C[];
-extern int d2_CurrentElementId;
-extern int d2_InfoPanelFormId;
-extern int d2_CurrentValueBar;
-extern int sv_SelectedPersonCount;
-extern char gm_TownTable[];
 
 static const double dbl_0_01 = 0.01;
 static const double dbl_100_0 = 100.0;
@@ -7457,11 +7296,11 @@ void d2_UpdateSelectionPanel(void)
 			}
 			elapsed = (float) gm_GetElapsedMinutes(e + 0x44, e + 0xb8);
 			ratio = (float) gm_GetElapsedMinutes(e + 0x44, (char*) &gm_GameTime) / elapsed;
-			((D2_CONTROL_TL*) (SELECTION_CONTROLS))[d2_InfoPanelBuildingIconId].SELECTION_PROGRESS.real = ratio;
+			((D2_CONTROL_TL*) (d2_Controls))[d2_InfoPanelBuildingIconId].SELECTION_PROGRESS.real = ratio;
 			if (d2_InfoPanelSlotIconIds[0] == -1) {
 				d2_SetForm(d2_InfoPanelFormId, 0);
 				d2_InfoPanelSlotIconIds[0] = d2_AddElementToWindow(
-					((((D2_WIN*) SELECTION_WINDOWS)[d2_CurrentWindowId].width - 0x30) >> 1) + 0x2f,
+					((((D2_WIN*) d2_Windows)[d2_CurrentWindowId].width - 0x30) >> 1) + 0x2f,
 					0x4c,
 					0x4ff,
 					d2_CurrentWindowId
@@ -7477,14 +7316,14 @@ void d2_UpdateSelectionPanel(void)
 				if (d2_InfoPanelSlotIconIds[0] == -1) {
 					d2_SetForm(d2_InfoPanelFormId, 0);
 					d2_InfoPanelSlotIconIds[0] = d2_AddElementToWindow(
-						((((D2_WIN*) SELECTION_WINDOWS)[d2_CurrentWindowId].width - 0x30) >> 1) + 0x2f,
+						((((D2_WIN*) d2_Windows)[d2_CurrentWindowId].width - 0x30) >> 1) + 0x2f,
 						0x4c,
 						0x4ff,
 						d2_CurrentWindowId
 					);
 				}
 			}
-			((D2_CONTROL_TL*) (SELECTION_CONTROLS))[d2_InfoPanelBuildingIconId].SELECTION_PROGRESS.real = ratio;
+			((D2_CONTROL_TL*) (d2_Controls))[d2_InfoPanelBuildingIconId].SELECTION_PROGRESS.real = ratio;
 		}
 		else if (flags & 0x40) {
 			e = he_StartHandlungSearch(2, 0, 0x1e, 3, *(int*) (d2_SelectedBuilding + 1));
@@ -7493,11 +7332,11 @@ void d2_UpdateSelectionPanel(void)
 			}
 			elapsed = (float) gm_GetElapsedMinutes(e + 0x44, e + 0x52);
 			ratio = (float) gm_GetElapsedMinutes(e + 0x44, (char*) &gm_GameTime) / elapsed;
-			((D2_CONTROL_TL*) (SELECTION_CONTROLS))[d2_InfoPanelBuildingIconId].SELECTION_PROGRESS.real = ratio;
+			((D2_CONTROL_TL*) (d2_Controls))[d2_InfoPanelBuildingIconId].SELECTION_PROGRESS.real = ratio;
 			if (d2_InfoPanelSlotIconIds[0] == -1) {
 				d2_SetForm(d2_InfoPanelFormId, 0);
 				d2_InfoPanelSlotIconIds[0] = d2_AddElementToWindow(
-					((((D2_WIN*) SELECTION_WINDOWS)[d2_CurrentWindowId].width - 0x30) >> 1) + 0x2f,
+					((((D2_WIN*) d2_Windows)[d2_CurrentWindowId].width - 0x30) >> 1) + 0x2f,
 					0x4c,
 					0x4ff,
 					d2_CurrentWindowId
@@ -7511,11 +7350,11 @@ void d2_UpdateSelectionPanel(void)
 			}
 			elapsed = (float) gm_GetElapsedMinutes(e + 0x44, e + 0x52);
 			ratio = (float) gm_GetElapsedMinutes(e + 0x44, (char*) &gm_GameTime) / elapsed;
-			((D2_CONTROL_TL*) (SELECTION_CONTROLS))[d2_InfoPanelBuildingIconId].SELECTION_PROGRESS.real = ratio;
+			((D2_CONTROL_TL*) (d2_Controls))[d2_InfoPanelBuildingIconId].SELECTION_PROGRESS.real = ratio;
 			if (d2_InfoPanelSlotIconIds[0] == -1) {
 				d2_SetForm(d2_InfoPanelFormId, 0);
 				d2_InfoPanelSlotIconIds[0] = d2_AddElementToWindow(
-					((((D2_WIN*) SELECTION_WINDOWS)[d2_CurrentWindowId].width - 0x30) >> 1) + 0x2f,
+					((((D2_WIN*) d2_Windows)[d2_CurrentWindowId].width - 0x30) >> 1) + 0x2f,
 					0x4c,
 					0x4ff,
 					d2_CurrentWindowId
@@ -7544,7 +7383,7 @@ void d2_UpdateSelectionPanel(void)
 				}
 			}
 			d2_SetForm(d2_InfoPanelFormId, 0);
-			x = ((((D2_WIN*) SELECTION_WINDOWS)[d2_CurrentWindowId].width - 0x30) >> 1);
+			x = ((((D2_WIN*) d2_Windows)[d2_CurrentWindowId].width - 0x30) >> 1);
 			n = d2_GetEntityGearIcons((char*) d2_SelectedPerson, kinds);
 			for (k = 0; k < n; k++) {
 				if (kinds[k] >= 0xdf && kinds[k] < 0x3bb) {
@@ -7645,10 +7484,10 @@ void d2_UpdateSelectionPanel(void)
 						ratio = (float) gm_GetElapsedMinutes(p + 0x44, (char*) &gm_GameTime) / elapsed;
 					}
 				}
-				((D2_CONTROL_TL*) (SELECTION_CONTROLS))[d2_PersonPanelPortraitId].SELECTION_PROGRESS.real = ratio;
+				((D2_CONTROL_TL*) (d2_Controls))[d2_PersonPanelPortraitId].SELECTION_PROGRESS.real = ratio;
 			}
 			else if (d2_PersonPanelPortraitId != -1) {
-				((D2_CONTROL_TL*) (SELECTION_CONTROLS))[d2_PersonPanelPortraitId].SELECTION_PROGRESS.bits = 0;
+				((D2_CONTROL_TL*) (d2_Controls))[d2_PersonPanelPortraitId].SELECTION_PROGRESS.bits = 0;
 			}
 		}
 		else {
@@ -7712,9 +7551,9 @@ void d2_UpdateSelectionPanel(void)
 			*(int*) p = d2_AddWindowImage(i, 0x28, *(unsigned short*) s + 0xdf, d2_CurrentWindowId, -2);
 			sprintf(buf, "%i", gm_GetMsgField((int) e, (int) s));
 			n = d2_ShowTxt(i - 2, 0x1c, buf, d2_CurrentWindowId);
-			((D2_CONTROL_TL*) (SELECTION_CONTROLS))[n].SELECTION_VALUE_A = 1;
-			((D2_CONTROL_TL*) (SELECTION_CONTROLS))[n].SELECTION_VALUE_B = 1;
-			((D2_CONTROL_TL*) (SELECTION_CONTROLS))[n].width = 0x20;
+			((D2_CONTROL_TL*) (d2_Controls))[n].SELECTION_VALUE_A = 1;
+			((D2_CONTROL_TL*) (d2_Controls))[n].SELECTION_VALUE_B = 1;
+			((D2_CONTROL_TL*) (d2_Controls))[n].width = 0x20;
 			s = gm_NextEntityQueryMatch();
 			i += 0x20;
 			p += 4;
@@ -7731,15 +7570,6 @@ void d2_UpdateSelectionPanel(void)
 }
 
 /* --- d2_DestroySelectionPanel.c --- */
-extern int d2_InfoPanelBuildingIconId;
-extern int d2_InfoPanelSlotIconIds[4];
-extern int d2_TransporterPanelWinId;
-extern int d2_PersonPanelPortraitId;
-extern int d2_InfoPanelBuildBtnId;
-extern int d2_InfoPanelPickerBtnId;
-extern int d2_InfoPanelInventoryBtnId;
-extern int d2_InfoPanelTradeRouteBtnId;
-extern int d2_InfoPanelPlantingBtnId;
 
 void d2_DestroyForm(int);
 /* ADDRESS: GOLD 0x529ff0 */
@@ -7785,26 +7615,10 @@ int d2_NoopTargetPickerCallback(void)
 /* --- d2_UpdateSelectionPanels.c --- */
 typedef unsigned char u8;
 
-#if defined(REBREW_GOLD)
-extern char gm_InWorldHud;
-#endif
 typedef struct SelectProto {
 	unsigned char kind;
 	unsigned char rest[0x24c];
 } SelectProto;
-#ifdef REBREW_GOLD
-extern char* lpObjektePROT;
-#endif
-extern int d2_PlayerBarFormId;
-extern int d2_InfoPanelPickerBtnId;
-extern int d2_InfoPanelInventoryBtnId;
-extern int d2_SelectionPanelDirty;
-extern char* d2_SelectedBuilding;
-extern int* d2_SelectedItem;
-extern char* d3_FocusedEntityObject;
-extern int d2_SelectedEntityUiFlags;
-extern int d2_ScratchEntityUiFlags;
-extern char str_empty[];
 /* removed conflicting void* gm_QueryEntities(int, int, int, ...); */
 int gm_GetBuildingTypeCategory(int);
 int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
@@ -7816,15 +7630,6 @@ void d2_ShowGebaeudeOptions(char*);
 
 /* Dispatch selection actions, then refresh changed panel state. */
 /* Selection snapshot globals; each has a GOLDTL, GOLD and GOLDDETL data row. */
-extern char* d2_LastFocusedEntityObject;
-extern void* d2_PrevVisitedBuilding;
-extern void* d2_PrevInteriorBuilding;
-extern char* d2_LastSelectedBuilding;
-extern void* d2_PrevSelectedBuilding;
-extern unsigned short* d2_LastSelectedItem;
-extern int d2_PrevSelectedPerson;
-extern int d2_PrevSelectedCount;
-extern int d2_PrevSelectionGuardFlag;
 
 #if defined(REBREW_GOLD)
 /* The Gold linker folded equal functions. */
@@ -8036,19 +7841,10 @@ refresh:
 }
 
 /* --- sv_UpdateSceneHover.c --- */
-extern s_7e46c0 d2_StatusTextObjectCache[32];
 #if defined(REBREW_GOLD)
-#include "Develop/Units/d2.v1/d2_gui.h"
-#include "Develop/Units/d3/d3_object.h"
 
-#include <string.h>
-extern int d2_OverlayAnimSlotId;
 /* removed conflicting: extern char* sv_HoveredObjekt; */
 /* removed conflicting: extern char* d2_InteriorBuilding; */
-extern char* d2_SelectedBuilding;
-extern int d2_ScratchEntityUiFlags;
-#include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/DieGildeAddOn/game/game_player.h"
 int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
 /* removed conflicting char* gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2); */
 /* removed conflicting: unsigned short* gm_NextEntityQueryMatch(void); */
@@ -8345,17 +8141,8 @@ done:
 	return;
 }
 #else
-#include "Develop/Units/d2.v1/d2_gui.h"
-#include "Develop/Units/d3/d3_object.h"
 
-#include <string.h>
-
-extern int d2_OverlayAnimSlotId;
 /* removed conflicting: extern char* d2_InteriorBuilding; */
-extern char* d2_SelectedBuilding;
-extern int d2_ScratchEntityUiFlags;
-#include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/DieGildeAddOn/game/game_player.h"
 int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
 /* removed conflicting char* gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2); */
 /* removed conflicting: unsigned short* gm_NextEntityQueryMatch(void); */
@@ -8660,9 +8447,6 @@ done:
 /* removed conflicting: unsigned short* gm_StartFilteredEntitySearch(int, ...); */
 /* removed conflicting: unsigned short* gm_NextEntityQueryMatch(void); */
 /* removed conflicting void* gm_QueryEntities(int, int, ...); */
-extern int* d2_SelectedItem;
-extern char* d2_SelectedBuilding;
-extern char* d3_FocusedEntityObject;
 /* ADDRESS: GOLDTL 0x00530510 */
 /* ADDRESS: GOLD 0x0052ade0 */
 /* ADDRESS: GOLDDETL 0x00518e90 */
@@ -8708,43 +8492,14 @@ void sv_ResetSelectionState(void)
 
 /* --- sv_HandleObjects.c --- */
 /* removed conflicting extern char* d2_SelectedPerson; */
-extern char* sv_ClickedObjekt;
-extern char* d2_HoveredSceneObject;
-extern char* d2_ActiveCameraSceneObject;
 /* removed conflicting: extern char* sv_HoveredObjekt; */
-extern char* sv_HoveredBuilding;
 /* removed conflicting: extern char* sv_HoveredCharacter; */
-extern int sv_SelectedInteriorItem;
-extern unsigned short* sv_HoveredInteriorItem;
 /* removed conflicting: extern char* d2_VisitedBuilding; */
 /* removed conflicting: extern char* d2_InteriorBuilding; */
 /* removed conflicting: extern char* sv_SelectedBuilding; */
-extern int sv_SelectedPersonCount;
-extern char sv_SelectionGuardFlag;
-extern unsigned short* sv_SelectedObjekt;
-extern char* sv_ActiveSceneCharacter;
-extern int he_StreifeTargetGroup;
-extern int d2_InsideBuildingActive;
 /* removed conflicting: extern char* d2_SelectedItem; */
-extern char* d2_SelectedBuilding;
-extern int io_LeftButtonClicked;
-extern short io_ActiveCursorX;
-extern int sv_ActiveSceneDialogId;
-extern char* lpObjektePROT;
-extern char* sv_SelectedCharacter;
-extern int main_FrameLoopDepth;
-extern int d2_CameraUiFrameLoopDepth;
-extern int g_6b5c48;
 /* removed dup: extern char* d3_FindSceneObject(int, int, int, char*); */
 int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
-extern void d3snd_PlayObjectClickSound(char*);
-extern void sv_ResetSelectionState(void);
-
-#define ENTITY_RESET_STATE_1 ((int) &d2_SelectedPerson)
-#define ENTITY_RESET_STATE_2 ((int) &d3_FocusedEntityObject)
-#define ENTITY_RESET_FIRST ((int) gm_EntitySlotTable + 0x188)
-#define ENTITY_RESET_END ((int) &gm_EntitySlotTable + 0x65588)
-#define ENTITY_RESET_STATE_3 ((int) &sv_SelectedPersonCount)
 
 /* ADDRESS: GOLDTL 0x005305a0 */
 /* ADDRESS: GOLD 0x0052ae70 */
@@ -8753,12 +8508,12 @@ extern void sv_ResetSelectionState(void);
 void sv_ClearObjectSelection(void)
 {
 	int p;
-	*(int*) ENTITY_RESET_STATE_1 = 0;
-	*(int*) ENTITY_RESET_STATE_2 = 0;
-	for (p = ENTITY_RESET_FIRST; p < ENTITY_RESET_END; p += 0x21c) {
+	*(int*) ((int) &d2_SelectedPerson) = 0;
+	*(int*) ((int) &d3_FocusedEntityObject) = 0;
+	for (p = ((int) gm_EntitySlotTable + 0x188); p < ((int) &gm_EntitySlotTable + 0x65588); p += 0x21c) {
 		*(char*) p = 0;
 	}
-	*(int*) ENTITY_RESET_STATE_3 = 0;
+	*(int*) ((int) &sv_SelectedPersonCount) = 0;
 }
 
 typedef int (*Fn_5305d0)(char*, int, char*, int);
@@ -8967,8 +8722,6 @@ struct s_7e2ac0 {
 	int w;
 };
 
-extern s_7e2ac0 he_ActionJobNames[48];
-
 /* ADDRESS: GOLDDETL 0x00519430 */
 /* ADDRESS: GOLDDE 0x0052b350 */
 int he_RegisterActionMeta(int key, char* name, int a, int v, int w)
@@ -8999,12 +8752,6 @@ typedef struct {
 	int timed;
 	char pad18[8];
 } Job;
-
-extern pos14_7f4c00 gm_GameTime;
-extern unsigned short gm_GameTimeHour;
-extern s_7e2ac0 he_ActionJobNames[48];
-extern float gm_BuildingOpenHours[];
-extern float gm_BuildingCloseHours[];
 
 int gm_GetSeason(int* stamp);
 
@@ -9042,7 +8789,6 @@ int he_FindActionMetaName(char* ent, int owner, char* out)
 }
 
 /* --- ch_AttachEntityGfxScript.c --- */
-int sprintf(char*, const char*, ...);
 /* removed dup */
 /* removed conflicting: void evt_CallScriptFunction(char*, int, char*); */
 
@@ -9064,19 +8810,12 @@ char* ch_AttachEntityGfxScript(char* ent, int script_id)
 }
 
 /* --- d3_UpdateBuildingSceneScripts.c --- */
-#ifdef REBREW_GOLD
-extern char* lpObjektePROT;
-#endif
 typedef struct JobProto {
 	unsigned char kind;
 	unsigned char rest[0x24c];
 } JobProto;
 
-extern float gm_BuildingCloseHours[];
 /* removed conflicting: extern int vfs_RootDir; */
-
-extern pos14_7f4c00 gm_GameTime;
-extern s_7e2ac0 he_ActionJobNames[48];
 
 int gm_GetSeason(int*);
 /* removed conflicting: int cm_GetCommandStatus(unsigned int); */
@@ -9365,12 +9104,6 @@ typedef struct {
 	char p189[0x93];
 } STREIFE_ENTITY;
 
-#define ROW_INDEX(n) (((STREIFE_ENTITY*) gm_EntitySlotTable)[n].entity_index)
-#define ROW_ID(n) (((STREIFE_ENTITY*) gm_EntitySlotTable)[n].entity_id)
-#define ROW_HOME(n) (((STREIFE_ENTITY*) gm_EntitySlotTable)[n].home_building)
-#define ROW_ACTION(n) (((STREIFE_ENTITY*) gm_EntitySlotTable)[n].action)
-#define ROW_SELECTED(n) (((STREIFE_ENTITY*) gm_EntitySlotTable)[n].selected)
-
 /* ADDRESS: GOLD 0x0052bbf0 */
 /* ADDRESS: GOLDTL 0x00531320 */
 /* ADDRESS: GOLDDETL 0x00519ca0 */
@@ -9399,26 +9132,28 @@ void he_RedirectStreifeSelection(void)
 		if (done) {
 			break;
 		}
-		if (ROW_SELECTED(n) != 0) {
+		if ((((STREIFE_ENTITY*) gm_EntitySlotTable)[n].selected) != 0) {
 			if (state == 0) {
-				if (ROW_ACTION(n) != 0 && ROW_HOME(n) != 0) {
+				if ((((STREIFE_ENTITY*) gm_EntitySlotTable)[n].action) != 0 &&
+					(((STREIFE_ENTITY*) gm_EntitySlotTable)[n].home_building) != 0) {
 					state = 0x43;
-					hit = ROW_ACTION(n);
-					if (*ROW_ACTION(n) == 'C') {
-						if (ROW_HOME(n) != he_StreifeTargetGroup) {
+					hit = (((STREIFE_ENTITY*) gm_EntitySlotTable)[n].action);
+					if (*(((STREIFE_ENTITY*) gm_EntitySlotTable)[n].action) == 'C') {
+						if ((((STREIFE_ENTITY*) gm_EntitySlotTable)[n].home_building) != he_StreifeTargetGroup) {
 							msg.kind = 'C';
 							msg.flag36 = 2;
-							first = ROW_HOME(n);
+							first = (((STREIFE_ENTITY*) gm_EntitySlotTable)[n].home_building);
 							msg.owner = *(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c);
 							msg.v58 = *(int*) (he_StreifeTargetGroup + 1);
-							msg.v5c = *(int*) (ROW_HOME(n) + 1);
-							*cursor++ = ROW_ID(n);
+							msg.v5c = *(int*) ((((STREIFE_ENTITY*) gm_EntitySlotTable)[n].home_building) + 1);
+							*cursor++ = (((STREIFE_ENTITY*) gm_EntitySlotTable)[n].entity_id);
 							count++;
 							for (i = count; i < 4; i++) {
 								cursor[i - count] = -1;
 							}
 							for (i = 0; i < 4; i++) {
-								if (*(int*) (hit + 0xc4 + i * 4) == ROW_ID(n)) {
+								if (*(int*) (hit + 0xc4 + i * 4) ==
+									(((STREIFE_ENTITY*) gm_EntitySlotTable)[n].entity_id)) {
 									*(int*) (hit + 0xc4 + i * 4) = -1;
 									break;
 								}
@@ -9427,26 +9162,41 @@ void he_RedirectStreifeSelection(void)
 						else {
 							r = gm_QueryEntities(*(int*) (he_StreifeTargetGroup + 0x5d), 1, 0, 0x146);
 							for (i = 0; i < 4; i++) {
-								if (*(int*) (hit + 0xc4 + i * 4) == ROW_ID(n)) {
+								if (*(int*) (hit + 0xc4 + i * 4) ==
+									(((STREIFE_ENTITY*) gm_EntitySlotTable)[n].entity_id)) {
 									*(int*) (hit + 0xc4 + i * 4) = -1;
 									break;
 								}
 							}
-							((void (*)(char*, int, int, int))
-								 he_AssignActionSlot)((char*) he_StreifeTargetGroup, 0, ROW_INDEX(n), 0);
-							cm_SendCancelCharacterActions(ROW_ID(n));
-							ch_StartMovement(ROW_ID(n), *(int*) (he_StreifeTargetGroup + 1), r->entity_id.s32, 0, 0, 0);
+							((void (*)(char*, int, int, int)) he_AssignActionSlot)(
+								(char*) he_StreifeTargetGroup,
+								0,
+								(((STREIFE_ENTITY*) gm_EntitySlotTable)[n].entity_index),
+								0
+							);
+							cm_SendCancelCharacterActions((((STREIFE_ENTITY*) gm_EntitySlotTable)[n].entity_id));
+							ch_StartMovement(
+								(((STREIFE_ENTITY*) gm_EntitySlotTable)[n].entity_id),
+								*(int*) (he_StreifeTargetGroup + 1),
+								r->entity_id.s32,
+								0,
+								0,
+								0
+							);
 						}
 					}
 				}
 			}
-			else if (state == 0x43 && ROW_HOME(n) == first && ROW_ACTION(n) == hit) {
-				if (ROW_HOME(n) != he_StreifeTargetGroup) {
-					*cursor = ROW_ID(n);
+			else if (
+				state == 0x43 && (((STREIFE_ENTITY*) gm_EntitySlotTable)[n].home_building) == first &&
+				(((STREIFE_ENTITY*) gm_EntitySlotTable)[n].action) == hit
+			) {
+				if ((((STREIFE_ENTITY*) gm_EntitySlotTable)[n].home_building) != he_StreifeTargetGroup) {
+					*cursor = (((STREIFE_ENTITY*) gm_EntitySlotTable)[n].entity_id);
 					count++;
 					cursor++;
 					for (i = 0; i < 4; i++) {
-						if (*(int*) (hit + 0xc4 + i * 4) == ROW_ID(n)) {
+						if (*(int*) (hit + 0xc4 + i * 4) == (((STREIFE_ENTITY*) gm_EntitySlotTable)[n].entity_id)) {
 							*(int*) (hit + 0xc4 + i * 4) = -1;
 							break;
 						}
@@ -9458,18 +9208,29 @@ void he_RedirectStreifeSelection(void)
 				else {
 					r = gm_QueryEntities(*(int*) (he_StreifeTargetGroup + 0x5d), 1, 0, 0x146);
 					for (i = 0; i < 4; i++) {
-						if (*(int*) (hit + 0xc4 + i * 4) == ROW_ID(n)) {
+						if (*(int*) (hit + 0xc4 + i * 4) == (((STREIFE_ENTITY*) gm_EntitySlotTable)[n].entity_id)) {
 							*(int*) (hit + 0xc4 + i * 4) = -1;
 							break;
 						}
 					}
-					((void (*)(char*, int, int, int))
-						 he_AssignActionSlot)((char*) he_StreifeTargetGroup, 0, ROW_INDEX(n), 0);
-					cm_SendCancelCharacterActions(ROW_ID(n));
-					ch_StartMovement(ROW_ID(n), *(int*) (he_StreifeTargetGroup + 1), r->entity_id.s32, 0, 0, 0);
+					((void (*)(char*, int, int, int)) he_AssignActionSlot)(
+						(char*) he_StreifeTargetGroup,
+						0,
+						(((STREIFE_ENTITY*) gm_EntitySlotTable)[n].entity_index),
+						0
+					);
+					cm_SendCancelCharacterActions((((STREIFE_ENTITY*) gm_EntitySlotTable)[n].entity_id));
+					ch_StartMovement(
+						(((STREIFE_ENTITY*) gm_EntitySlotTable)[n].entity_id),
+						*(int*) (he_StreifeTargetGroup + 1),
+						r->entity_id.s32,
+						0,
+						0,
+						0
+					);
 				}
 			}
-			ROW_SELECTED(n) = 0;
+			(((STREIFE_ENTITY*) gm_EntitySlotTable)[n].selected) = 0;
 		}
 	}
 	if (hit != 0) {
@@ -9814,7 +9575,6 @@ void gm_UpdateGraveyardFlags(void)
 }
 
 /* --- d2_ClearHoverTooltipSlot.c --- */
-extern char d2_HoverTooltipSlots[];
 
 /* ADDRESS: GOLD 0x0052c4d0 */
 /* ADDRESS: GOLDTL 0x00531c00 */
@@ -9901,11 +9661,9 @@ void d2_SetHoverTooltip(char* obj, int text_id, char* name)
 
 /* --- d2_UpdateHoverTooltip.c --- */
 #if defined(REBREW_GOLD)
-#include "Develop/Units/d3/d3_object_view_gold.h"
-typedef D3_OBJECT_VIEW_GOLD SCENE_OBJECT_VIEW;
+typedef D3_OBJECT_VIEW_GOLD STATUS_TEXT_VIEW;
 #else
-#include "Develop/Units/d3/d3_object_view_tl.h"
-typedef D3_OBJECT_VIEW_TL SCENE_OBJECT_VIEW;
+typedef D3_OBJECT_VIEW_TL STATUS_TEXT_VIEW;
 #endif
 
 /* Selects the hovered object from the cursor selection and sends its action code as text to the tooltip channel. */
@@ -9916,10 +9674,6 @@ typedef D3_OBJECT_VIEW_TL SCENE_OBJECT_VIEW;
 /* removed conflicting: extern int d2_InteriorBuilding; */
 /* removed conflicting: extern short* sv_SelectedBuilding; */
 /* removed conflicting: extern int sv_HoveredObjekt; */
-extern int io_LeftButtonClicked;
-extern int hst_DueEventReadOffset;
-extern char* txt_TextEntries[];
-extern char str_empty[];
 
 /* removed conflicting: unsigned short gm_RandomMod(int a); */
 /* removed dup */
@@ -9961,7 +9715,7 @@ void d2_UpdateHoverTooltip(void)
 		if (d2_HoveredSceneObject == 0) {
 			return;
 		}
-		if (((SCENE_OBJECT_VIEW*) d2_HoveredSceneObject)->scene_kind != 2) {
+		if (((STATUS_TEXT_VIEW*) d2_HoveredSceneObject)->scene_kind != 2) {
 			return;
 		}
 		if (sv_HoveredObjekt != 0) {
@@ -10259,11 +10013,8 @@ void d2_UpdateHoverTooltip(void)
 /* SIZE 0x10c */
 /* removed dup struct s_7e6060 */
 
-extern /* removed dup d2_HoverTooltipEntries */
-
-	/* removed conflicting: void d2_SelectFont(int); */
-	char
-	d3_GetObjectScreenRect(void*, int*);
+/* removed conflicting: void d2_SelectFont(int); */
+char d3_GetObjectScreenRect(void*, int*);
 /* removed conflicting: void d2_DrawWordWrappedText(int, int, int, int, int, char*, int); */
 
 /* ADDRESS: GOLDTL 0x00532650 */
@@ -10335,24 +10086,6 @@ void d2_RenderHoverTooltips(void)
 char d3_GetObjectScreenRect(void*, int*);
 /* removed conflicting: void d2_DrawWordWrappedText(int, int, int, int, int, char*, int); */
 
-#if defined(REBREW_GOLD)
-extern char* lpObjektePROT;
-extern int d2_LastTextWidth;
-extern int d2_LastTextHeight;
-void d2_AddDirtyRect(int x, int y, int w, int h);
-#define UPGRADE_14A5530 ((int) txt_TextEntries + 0x210)
-#define UPGRADE_TYPE_NAMES ((int) txt_TextEntries + 0x26a0)
-#define UPGRADE_BUILDING_NAMES ((char*) &txt_TextEntries[TXT_OBJEKT_NAMES] - 0x1468)
-#elif defined(REBREW_GOLDDETL)
-#define UPGRADE_14A5530 ((int) txt_TextEntries + 0x210)
-#define UPGRADE_TYPE_NAMES ((int) txt_TextEntries + 0x26a0)
-#define UPGRADE_BUILDING_NAMES ((int) txt_TextEntries + 0x1238)
-#else
-#define UPGRADE_14A5530 ((int) txt_TextEntries + 0x210)
-#define UPGRADE_TYPE_NAMES ((int) txt_TextEntries + 0x26a0)
-#define UPGRADE_BUILDING_NAMES ((int) txt_TextEntries + 0x1238)
-#endif
-
 typedef struct UpgradeWareRecord {
 	unsigned char kind;
 	char name[0x40];
@@ -10410,16 +10143,16 @@ found:
 			sprintf(
 				value,
 				"%s %s",
-				*(char**) ((int) *(unsigned short*) (int) sv_SelectedBuilding * 8 + UPGRADE_TYPE_NAMES),
-				*(char**) UPGRADE_14A5530
+				*(char**) ((int) *(unsigned short*) (int) sv_SelectedBuilding * 8 + ((int) txt_TextEntries + 0x26a0)),
+				*(char**) ((int) txt_TextEntries + 0x210)
 			);
 		}
 		else {
 			sprintf(
 				value,
 				"%s %s",
-				*(char**) (UPGRADE_BUILDING_NAMES + *(unsigned char*) ownerRec * 0x38),
-				*(char**) UPGRADE_14A5530
+				*(char**) (((int) txt_TextEntries + 0x1238) + *(unsigned char*) ownerRec * 0x38),
+				*(char**) ((int) txt_TextEntries + 0x210)
 			);
 		}
 	}
@@ -10427,7 +10160,7 @@ found:
 		sprintf(
 			value,
 			"%s %s",
-			*(char**) ((int) *hit * 8 + UPGRADE_TYPE_NAMES),
+			*(char**) ((int) *hit * 8 + ((int) txt_TextEntries + 0x26a0)),
 			txt_TextEntries[TXT_HOVER_ENTER_BUILDING_HINT]
 		);
 	}
@@ -10447,18 +10180,11 @@ found:
 
 /* SIZE 0xc8 */
 
-extern s_7e46c0 d2_StatusTextObjectCache[32];
-
 /* removed conflicting: void d2_SelectFont(int); */
 /* removed conflicting: char d3_GetObjectScreenRect(char*, int*); */
 /* removed conflicting: void d2_DrawWordWrappedText(int, int, int, int, int, char*, int); */
 void d3_TraverseSceneObjects(int, int, int, void*);
 /* removed conflicting: void d3_DrawBuildingUpgradeLabel(void); */
-#if defined(REBREW_GOLD)
-extern int d2_LastTextWidth;
-extern int d2_LastTextHeight;
-void d2_AddDirtyRect(int x, int y, int w, int h);
-#endif
 
 /* ADDRESS: GOLDDETL 0x0051b280 */
 /* ADDRESS: GOLD 0x0052d210 */
@@ -10530,17 +10256,10 @@ typedef struct {
 	int pad4;
 } WareName;
 
-extern char* lpObjektePROT;
-extern int d2_LastTextHeight;
-extern int d2_LastTextWidth;
-
 /* removed conflicting void* gm_QueryEntities(int, int, int, ...); */
 /* removed conflicting: void d2_SelectFont(int); */
 char d3_GetObjectScreenRect(void*, int*);
 /* removed conflicting: void d2_DrawWordWrappedText(int, int, int, int, int, char*, int); */
-#ifdef REBREW_GOLD
-void d2_AddDirtyRect(int, int, int, int);
-#endif
 /* removed dup H93_Unit* gm_NextEntityQueryMatch */
 
 /* ADDRESS: GOLDDETL 0x0051b320 */
@@ -10684,19 +10403,9 @@ void d2_DrawActiveFormLabels(void)
 /* removed conflicting: extern int d2_VisitedBuilding; */
 /* removed conflicting: extern int d2_InteriorBuilding; */
 /* removed conflicting: extern int sv_SelectedBuilding; */
-extern int d2_SelectedEntityUiFlags;
-extern int d2_ScratchEntityUiFlags;
-extern char* d3_ActiveCamera;
-extern int d2_ScreenSurface;
-extern int d2_CenterX;
-extern int d2_DialogCenterY;
-#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 
-#define SCREEN_H d2_ScreenHeight
-#define SCREEN_W d2_ViewportWidth
 int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
 /* removed conflicting: extern int d2_GetResourceData(int resource_id); */
-extern void d2_SetClipRect(int left, int top, int right, int bottom);
 /* removed conflicting: extern void d2_DrawSpriteFromSet(int x, int y, int surface, int sprite_set, int sprite_index); */
 
 /* ADDRESS: GOLDTL 0x00532bd0 */
@@ -10773,12 +10482,12 @@ void d2_DrawCameraScrollArrows(void)
 	}
 	d2_SetClipRect(0, 0, *(int*) (d2_ScreenSurface + 4), *(int*) (d2_ScreenSurface + 8));
 	if (bottomState == 2) {
-		d2_DrawSpriteFromSet(d2_CenterX - 0x10, SCREEN_H - 0x20, d2_ScreenSurface, (D2_SPRITE_SET*) resource, 0);
+		d2_DrawSpriteFromSet(d2_CenterX - 0x10, d2_ScreenHeight - 0x20, d2_ScreenSurface, (D2_SPRITE_SET*) resource, 0);
 	}
 	else if (bottomState == 1) {
 		d2_DrawSpriteFromSet(
 			d2_CenterX - 0x10,
-			SCREEN_H - 0x20,
+			d2_ScreenHeight - 0x20,
 			d2_ScreenSurface,
 			(D2_SPRITE_SET*) resource,
 			bottomState
@@ -10791,10 +10500,10 @@ void d2_DrawCameraScrollArrows(void)
 		d2_DrawSpriteFromSet(4, d2_DialogCenterY, d2_ScreenSurface, (D2_SPRITE_SET*) resource, 3);
 	}
 	if (rightState == 2) {
-		d2_DrawSpriteFromSet(SCREEN_W - 0x96, d2_DialogCenterY, d2_ScreenSurface, (D2_SPRITE_SET*) resource, 4);
+		d2_DrawSpriteFromSet(d2_ViewportWidth - 0x96, d2_DialogCenterY, d2_ScreenSurface, (D2_SPRITE_SET*) resource, 4);
 	}
 	else if (rightState == 1) {
-		d2_DrawSpriteFromSet(SCREEN_W - 0x96, d2_DialogCenterY, d2_ScreenSurface, (D2_SPRITE_SET*) resource, 5);
+		d2_DrawSpriteFromSet(d2_ViewportWidth - 0x96, d2_DialogCenterY, d2_ScreenSurface, (D2_SPRITE_SET*) resource, 5);
 	}
 	if (topState == 2) {
 		d2_DrawSpriteFromSet(d2_CenterX - 0x10, 0x38, d2_ScreenSurface, (D2_SPRITE_SET*) resource, 6);
@@ -10813,8 +10522,6 @@ typedef struct {
 	float rot[3];
 } H96_View;
 
-extern int d2_CameraUiFrameLoopDepth;
-extern char* d2_ActiveCameraSceneObject;
 /* removed conflicting: extern int d2_SelectedItem; */
 
 /* removed conflicting: void d3_FreeObjectAnimation(H96_View* v); */
@@ -10881,38 +10588,15 @@ void d3_EndCameraAndUiMode(void)
 
 /* --- d2_UpdateBuildingCameraAndUi.c --- */
 #if defined(REBREW_GOLD)
-#include "Develop/Units/d3/d3_object.h"
-extern int io_RightButtonReleased;
 /* removed conflicting: extern char io_LastKeyScancode; */
 /* removed conflicting: extern float d3_CameraTargetPos; */
 
-extern char* d3_ActiveCamera;
 /* removed conflicting: extern float d3_SavedCameraPos; */
 /* removed conflicting: extern float d3_CameraTargetRotation; */
-extern int* d2_SelectedItem;
-extern char* d2_SelectedBuilding;
 /* removed conflicting: extern int d2_SelectedPerson; */
-extern char* g_item_def_table;
-#include "Develop/DieGildeAddOn/game/game_player.h"
-extern int main_FrameLoopDepth;
-#include "Develop/Units/d2.v1/client_dialog_state.h"
-extern int main_BaseFrameLoopDepth;
-extern int d2_CameraUiFrameLoopDepth;
-extern char* d2_ActiveCameraSceneObject;
-extern int sv_SelectedInteriorItem;
 /* removed conflicting: extern char* d2_VisitedBuilding; */
 /* removed conflicting: extern unsigned char* d2_InteriorBuilding; */
 /* removed conflicting: extern char* sv_SelectedBuilding; */
-extern int d2_BuildingUiRefreshNeeded;
-extern int d2_SelectedEntityUiFlags;
-extern int d2_ScratchEntityUiFlags;
-extern int sv_SelectedPersonCount;
-extern char sv_SelectionGuardFlag;
-extern char* d2_BldgUiCachedTargetEntity;
-extern char* d2_BldgUiCachedSelectedBldg;
-extern unsigned char** tp_d2_ActiveHudSlot;
-extern char d2_UiActionModalActive;
-#include "Develop/Units/d2.v1/d2_gui.h"
 /* removed dup: extern int main_FrameHandlerStack[]; */
 struct popup_slot {
 	char* p;
@@ -10935,7 +10619,6 @@ void d2_HighlightSelectedControl(int);
 void d2_StepTutorialStateMachine(void);
 void gm_ChangeBuildingRoom(int n, int v);
 
-#define D2_BUILDING_FRAME_HANDLER ((int) d2_RunWorldHudLoop)
 /* ADDRESS: GOLD 0x0052d970 */
 void d2_UpdateBuildingCameraAndUi(unsigned int flags)
 {
@@ -10950,7 +10633,7 @@ void d2_UpdateBuildingCameraAndUi(unsigned int flags)
 
 	active_building = 0;
 	if (io_RightButtonReleased &&
-		(main_FrameHandlerStack[main_FrameLoopDepth * 2] != D2_BUILDING_FRAME_HANDLER || sv_SelectedPersonCount ||
+		(main_FrameHandlerStack[main_FrameLoopDepth * 2] != ((int) d2_RunWorldHudLoop) || sv_SelectedPersonCount ||
 		 d2_SelectedItem || d2_SelectedPerson || d2_SelectedBuilding)) {
 		sb_PlayVoice(d3snd_SystemSampleBank, "MausclickRechts_s_01", 1, 0x3f, 0x7f, 0, 0);
 	}
@@ -11002,7 +10685,7 @@ void d2_UpdateBuildingCameraAndUi(unsigned int flags)
 		d2_HandleEntityChooser();
 		gm_UpdateAmbientAnimals();
 		if (io_RightButtonReleased && d2_SelectedBuilding &&
-			main_FrameHandlerStack[main_FrameLoopDepth * 2] == D2_BUILDING_FRAME_HANDLER) {
+			main_FrameHandlerStack[main_FrameLoopDepth * 2] == ((int) d2_RunWorldHudLoop)) {
 			sv_ResetSelectionState();
 		}
 		else {
@@ -11189,45 +10872,16 @@ done:
 	d2_BuildingUiRefreshNeeded = 0;
 }
 #else
-#include "Develop/Units/d3/d3_object.h"
-extern int io_RightButtonReleased;
 /* removed conflicting: extern char io_LastKeyScancode; */
 /* removed conflicting: extern float d3_CameraTargetPos; */
 
-extern char* d3_ActiveCamera;
 /* removed conflicting: extern float d3_SavedCameraPos; */
 /* removed conflicting: extern float d3_CameraTargetRotation; */
-extern int* d2_SelectedItem;
-extern char* d2_SelectedBuilding;
 /* removed conflicting: extern int d2_SelectedPerson; */
-extern char* g_item_def_table;
-#include "Develop/DieGildeAddOn/game/game_player.h"
-extern int main_FrameLoopDepth;
-#include "Develop/Units/d2.v1/client_dialog_state.h"
-extern int main_BaseFrameLoopDepth;
-extern int d2_CameraUiFrameLoopDepth;
-extern char* d2_ActiveCameraSceneObject;
-extern int sv_SelectedInteriorItem;
 /* removed conflicting: extern char* d2_VisitedBuilding; */
 /* removed conflicting: extern unsigned char* d2_InteriorBuilding; */
 /* removed conflicting: extern char* sv_SelectedBuilding; */
-extern int d2_BuildingUiRefreshNeeded;
-extern int d2_SelectedEntityUiFlags;
-extern int d2_ScratchEntityUiFlags;
-extern int sv_SelectedPersonCount;
-extern char sv_SelectionGuardFlag;
-extern char* d2_BldgUiCachedTargetEntity;
-extern char* d2_BldgUiCachedSelectedBldg;
-extern unsigned char** tp_d2_ActiveHudSlot;
-extern char d2_UiActionModalActive;
-#include "Develop/Units/d2.v1/d2_gui.h"
 /* removed dup: extern int main_FrameHandlerStack[]; */
-struct popup_slot {
-	char* p;
-	int h;
-	int x8;
-};
-extern struct popup_slot d2_ActionPopupSlots[16];
 #ifdef REBREW_GOLD
 typedef struct H97_D2_CONTROL_TL {
 	int value_000;
@@ -11249,7 +10903,6 @@ void d2_HighlightSelectedControl(int);
 void d2_StepTutorialStateMachine(void);
 void gm_ChangeBuildingRoom(int n, int v);
 
-#define D2_BUILDING_FRAME_HANDLER ((int) d2_RunWorldHudLoop)
 /* ADDRESS: GOLDTL 0x00533090 */
 /* ADDRESS: GOLDDETL 0x0051b980 */
 /* ADDRESS: GOLDDE 0x0052d940 */
@@ -11266,7 +10919,7 @@ void d2_UpdateBuildingCameraAndUi(unsigned int flags)
 
 	active_building = 0;
 	if (io_RightButtonReleased &&
-		(main_FrameHandlerStack[main_FrameLoopDepth * 2] != D2_BUILDING_FRAME_HANDLER || sv_SelectedPersonCount ||
+		(main_FrameHandlerStack[main_FrameLoopDepth * 2] != ((int) d2_RunWorldHudLoop) || sv_SelectedPersonCount ||
 		 d2_SelectedItem || d2_SelectedPerson || d2_SelectedBuilding)) {
 		sb_PlayVoice(d3snd_SystemSampleBank, "MausclickRechts_s_01", 1, 0x3f, 0x7f, 0, 0);
 	}
@@ -11318,7 +10971,7 @@ void d2_UpdateBuildingCameraAndUi(unsigned int flags)
 		d2_HandleEntityChooser();
 		gm_UpdateAmbientAnimals();
 		if (io_RightButtonReleased && d2_SelectedBuilding &&
-			main_FrameHandlerStack[main_FrameLoopDepth * 2] == D2_BUILDING_FRAME_HANDLER) {
+			main_FrameHandlerStack[main_FrameLoopDepth * 2] == ((int) d2_RunWorldHudLoop)) {
 			sv_ResetSelectionState();
 		}
 		else {
@@ -11528,18 +11181,8 @@ void d2_DrawMouseTooltip(void)
 		);
 	}
 }
-#endif
-
-/* --- d2_DrawStatusBannerText.c --- */
-extern char d2_StatusBannerText[];
-extern int d2_StatusBannerStartTick;
-
-/* removed conflicting: void d2_SelectFont(int); */
-/* removed conflicting: void d2_DrawWordWrappedText(int, int, int, int, int, char*, int); */
-#ifdef REBREW_GOLD
+#else
 void d2_AddDirtyRect(int, int, int, int);
-extern int d2_LastTextWidth;
-extern int d2_LastTextHeight;
 #endif
 
 /* ADDRESS: GOLDDETL 0x0051c0e0 */
@@ -11570,17 +11213,6 @@ void d2_DrawStatusBannerText(void)
 }
 
 /* --- d3_ClearSceneObjectCache.c --- */
-extern s_7e46c0 d2_StatusTextObjectCache[32];
-#define VA_7E46C0 ((int) d2_StatusTextObjectCache)
-#define VA_7E5FC0 ((int) &d2_StatusTextObjectCache + 0x1900)
-
-#if defined(REBREW_GOLDDETL)
-#define SCENE_OBJECT_CACHE ((int) d2_StatusTextObjectCache)
-#define SCENE_OBJECT_CACHE_END ((int) &d2_StatusTextObjectCache + 0x1900)
-#else
-#define SCENE_OBJECT_CACHE VA_7E46C0
-#define SCENE_OBJECT_CACHE_END VA_7E5FC0
-#endif
 
 /* ADDRESS: GOLD 0x0052e1a0 */
 /* ADDRESS: GOLDTL 0x00533880 */
@@ -11590,29 +11222,18 @@ void d3_ClearSceneObjectCache(void)
 {
 	int a;
 
-	for (a = SCENE_OBJECT_CACHE; a < SCENE_OBJECT_CACHE_END; a += 0xc8) {
+	for (a = ((int) d2_StatusTextObjectCache); a < ((int) &d2_StatusTextObjectCache + 0x1900); a += 0xc8) {
 		*(int*) a = 0;
 	}
 }
 
 /* --- d2_ClearStatusTextSlots.c --- */
-extern s_7e46c0 d2_StatusTextObjectCache[32];
 #if defined(REBREW_GOLD)
-#include "Develop/Units/d3/d3_object_view_gold.h"
 typedef D3_OBJECT_VIEW_GOLD STATUS_TEXT_VIEW;
 #define STATUS_TEXT_PICK_MASK pick_mask
 #else
-#include "Develop/Units/d3/d3_object_view_tl.h"
 typedef D3_OBJECT_VIEW_TL STATUS_TEXT_VIEW;
 #define STATUS_TEXT_PICK_MASK pick_mask.s32
-#endif
-
-#if defined(REBREW_GOLDDETL)
-#define STATUS_TEXT_TABLE_VA ((int) d2_StatusTextObjectCache)
-#elif defined(REBREW_GOLD)
-#define STATUS_TEXT_TABLE_VA ((int) d2_StatusTextObjectCache)
-#else
-#define STATUS_TEXT_TABLE_VA ((int) d2_StatusTextObjectCache)
 #endif
 
 /* ADDRESS: GOLDTL 0x005338a0 */
@@ -11622,7 +11243,7 @@ void d2_ClearStatusTextSlots(void)
 {
 	int a;
 
-	for (a = STATUS_TEXT_TABLE_VA; a < STATUS_TEXT_TABLE_VA + 0x1900; a += 0xc8) {
+	for (a = ((int) d2_StatusTextObjectCache); a < ((int) d2_StatusTextObjectCache) + 0x1900; a += 0xc8) {
 		if (*(int*) a != 0) {
 			(*(STATUS_TEXT_VIEW**) a)->STATUS_TEXT_PICK_MASK = 0;
 		}
@@ -11631,15 +11252,6 @@ void d2_ClearStatusTextSlots(void)
 }
 
 /* --- RegisterStatusText.c --- */
-#if defined(REBREW_GOLD)
-#include "Develop/Units/d3/d3_object_view_gold.h"
-typedef D3_OBJECT_VIEW_GOLD SCENE_OBJECT_VIEW;
-#define SCENE_PICK_MASK pick_mask
-#else
-#include "Develop/Units/d3/d3_object_view_tl.h"
-typedef D3_OBJECT_VIEW_TL SCENE_OBJECT_VIEW;
-#define SCENE_PICK_MASK pick_mask.s32
-#endif
 
 /* SIZE 0xc8 */
 typedef struct {
@@ -11648,8 +11260,6 @@ typedef struct {
 	int arg;
 	char path[0x80];
 } Cache;
-
-extern s_7e46c0 d2_StatusTextObjectCache[32];
 
 /* removed conflicting: char* d3_FindSceneObjectByName(char* name, int mode); */
 
@@ -11663,7 +11273,7 @@ char* RegisterStatusText(char* name, char* path, int arg)
 	for (i = 0; i < 32; i++) {
 		if (((Cache*) d2_StatusTextObjectCache)[i].obj != 0 &&
 			strcmp(((Cache*) d2_StatusTextObjectCache)[i].name, name) == 0) {
-			((SCENE_OBJECT_VIEW*) ((Cache*) d2_StatusTextObjectCache)[i].obj)->SCENE_PICK_MASK = 1;
+			((STATUS_TEXT_VIEW*) ((Cache*) d2_StatusTextObjectCache)[i].obj)->STATUS_TEXT_PICK_MASK = 1;
 			return ((Cache*) d2_StatusTextObjectCache)[i].obj;
 		}
 	}
@@ -11686,34 +11296,19 @@ char* RegisterStatusText(char* name, char* path, int arg)
 	strncpy(((Cache*) d2_StatusTextObjectCache)[i].name, name, 0x40);
 	((Cache*) d2_StatusTextObjectCache)[i].path[0x7f] = 0;
 	((Cache*) d2_StatusTextObjectCache)[i].name[0x3f] = 0;
-	((SCENE_OBJECT_VIEW*) ((Cache*) d2_StatusTextObjectCache)[i].obj)->SCENE_PICK_MASK = 1;
+	((STATUS_TEXT_VIEW*) ((Cache*) d2_StatusTextObjectCache)[i].obj)->STATUS_TEXT_PICK_MASK = 1;
 	return ((Cache*) d2_StatusTextObjectCache)[i].obj;
 }
 
 /* --- d2_ShowStatusBanner.c --- */
-extern char d2_StatusBannerText[];
-extern int d2_StatusBannerStartTick;
-extern volatile int gm_GameTicks;
-
-#define VA_6A251C ((int) &d2_StatusBannerStartTick)
-#undef VA_7E5FC0
-#define VA_7E5FC0 ((int) d2_StatusBannerText)
-
-#if defined(REBREW_GOLDDETL)
-#define STATUS_BANNER_TEXT ((int) d2_StatusBannerText)
-#define STATUS_BANNER_TIME ((int) &d2_StatusBannerStartTick)
-#else
-#define STATUS_BANNER_TEXT VA_7E5FC0
-#define STATUS_BANNER_TIME VA_6A251C
-#endif
 
 /* ADDRESS: GOLDDETL 0x0051c330 */
 /* ADDRESS: GOLD 0x0052e360 */
 /* ADDRESS: GOLDDE 0x0052e330 */
 void d2_ShowStatusBanner(char* a)
 {
-	strcpy((char*) STATUS_BANNER_TEXT, a);
-	*(int*) STATUS_BANNER_TIME = gm_GameTicks;
+	strcpy((char*) ((int) d2_StatusBannerText), a);
+	*(int*) ((int) &d2_StatusBannerStartTick) = gm_GameTicks;
 }
 
 /* --- d2_CreateButtonRow.c --- */
@@ -11923,9 +11518,6 @@ typedef struct D2_FORM_GOLD {
 	char pad1a4[0x108];
 } D2_FORM_GOLD;
 #endif
-extern int d2_MarkedDialogControlCount;
-extern unsigned short d2_MarkedDialogControlIds[];
-extern D2_FORM_RECORD d2_Forms[];
 
 /* ADDRESS: GOLDDETL 0x0051c5e0 */
 /* ADDRESS: GOLD 0x0052e630 */
@@ -12049,19 +11641,9 @@ void d2_DrawPanelFrame(int wnd, int page, int icon)
 /* Offsets of the scroll position, scroll step and scroll controls of a window. */
 #ifdef REBREW_GOLD
 #define WINDOW_SCROLL 0x248
-#undef WINDOW_SCROLL_STEP
-#define WINDOW_SCROLL_STEP 0x264
-#undef WINDOW_SCROLL_CONTROLS
-#define WINDOW_SCROLL_CONTROLS 0x3a8
 #else
 #define WINDOW_SCROLL 0x258
-#undef WINDOW_SCROLL_STEP
-#define WINDOW_SCROLL_STEP 0x274
-#undef WINDOW_SCROLL_CONTROLS
-#define WINDOW_SCROLL_CONTROLS 0x3b8
 #endif
-
-extern char str_empty[];
 
 /* removed conflicting: int d2_AddElementToWindow(int x, int y, int kind, int owner); */
 
@@ -12268,9 +11850,6 @@ void d2_DrawSkillBar(int x, int y, char* entity, int skillIndex, int bar)
 
 /* --- d3_BeginSelectionBox.c --- */
 
-#define MAX_(a, b) ((a) > (b) ? (a) : (b))
-#define MIN_(a, b) ((a) < (b) ? (a) : (b))
-
 /* ADDRESS: GOLDDETL 0x0051ce10 */
 /* ADDRESS: GOLDDE 0x0052ee50 */
 void d3_BeginSelectionBox(void)
@@ -12278,8 +11857,8 @@ void d3_BeginSelectionBox(void)
 	int a;
 	int b;
 
-	a = MIN_(MAX_(d3_ViewportLeft, io_ActiveCursorX), d3_ViewportRight - 1);
-	b = MIN_(MAX_(d3_ViewportTop, io_ActiveCursorY), d3_ViewportBottom - 1);
+	a = MINV(MAXV(d3_ViewportLeft, io_ActiveCursorX), d3_ViewportRight - 1);
+	b = MINV(MAXV(d3_ViewportTop, io_ActiveCursorY), d3_ViewportBottom - 1);
 	d3_SelectionBoxStartX = a;
 	d3_SelectionBoxEndX = a;
 	d3_SelectionBoxActive = 1;
@@ -12322,14 +11901,6 @@ typedef struct {
 
 typedef float* (*BoundsFn)(char*, char*, int);
 
-#define MAX(a, b) ((a) > (b) ? (a) : (b))
-#define MIN(a, b) ((a) < (b) ? (a) : (b))
-
-extern int d3_SelectionBoxStartX;
-extern int d3_SelectionBoxStartY;
-extern int d3_SelectionBoxEndX;
-extern int d3_SelectionBoxEndY;
-extern float d3_ProjectionMatrix[16];
 int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
 void d3_UpdateObjectCameraTransform(char*, char*, int);
 H114_Vec3* __stdcall D3DXVec3Project(H114_Vec3*, H114_Vec3*, char*, Mat4*, Mat4*, Mat4*);
@@ -12353,12 +11924,12 @@ void d3_UpdateCharacterBoxSelection(void)
 	int i;
 
 	if (d3_SelectionBoxActive != 0) {
-		d3_SelectionBoxEndX = MIN(MAX(d3_ViewportLeft, io_ActiveCursorX), d3_ViewportRight - 1);
-		d3_SelectionBoxEndY = MIN(MAX(d3_ViewportTop, io_ActiveCursorY), d3_ViewportBottom - 1);
-		x0 = MIN(d3_SelectionBoxStartX, d3_SelectionBoxEndX);
-		y0 = MIN(d3_SelectionBoxStartY, d3_SelectionBoxEndY);
-		x1 = MAX(d3_SelectionBoxStartX, d3_SelectionBoxEndX);
-		y1 = MAX(d3_SelectionBoxStartY, d3_SelectionBoxEndY);
+		d3_SelectionBoxEndX = MINV(MAXV(d3_ViewportLeft, io_ActiveCursorX), d3_ViewportRight - 1);
+		d3_SelectionBoxEndY = MINV(MAXV(d3_ViewportTop, io_ActiveCursorY), d3_ViewportBottom - 1);
+		x0 = MINV(d3_SelectionBoxStartX, d3_SelectionBoxEndX);
+		y0 = MINV(d3_SelectionBoxStartY, d3_SelectionBoxEndY);
+		x1 = MAXV(d3_SelectionBoxStartX, d3_SelectionBoxEndX);
+		y1 = MAXV(d3_SelectionBoxStartY, d3_SelectionBoxEndY);
 		for (k = 0; k < 32; k++) {
 			e = ch_ContextCharacters[k];
 			if (e == 0 || e[8] == 0) {
@@ -12409,14 +11980,8 @@ void d3_UpdateCharacterBoxSelection(void)
 		}
 	}
 }
-#endif
 
 /* --- d3_UpdateSelectionBoxCharacters.c --- */
-#if !defined(REBREW_GOLD)
-#undef MAXV
-#define MAXV(a, b) (((a) > (b)) ? (a) : (b))
-#undef MINV
-#define MINV(a, b) (((a) < (b)) ? (a) : (b))
 
 typedef struct {
 	float x;
@@ -12437,12 +12002,6 @@ typedef struct {
 	float m[16];
 } H115_Mat4;
 /* SIZE 0x40 */
-
-extern int d3_SelectionBoxStartX;
-extern int d3_SelectionBoxStartY;
-extern int d3_SelectionBoxEndX;
-extern int d3_SelectionBoxEndY;
-extern float d3_ProjectionMatrix[16];
 
 int gm_GetEntityControlMask(int who, char* obj);
 void d3_UpdateObjectCameraTransform(char* obj, char* cam, int flag);
@@ -12535,14 +12094,8 @@ void d3_UpdateSelectionBoxCharacters(void)
 		}
 	}
 }
-#endif
 
 /* --- d3_DrawSelectionBox.c --- */
-#if !defined(REBREW_GOLD)
-extern int d3_SelectionBoxStartX;
-extern int d3_SelectionBoxStartY;
-extern int d3_SelectionBoxEndX;
-extern int d3_SelectionBoxEndY;
 
 /* ADDRESS: GOLDDETL 0x0051d480 */
 void d3_DrawSelectionBox(void)
@@ -12580,13 +12133,7 @@ void d2_HandleBookPageButton(void* obj)
 
 /* --- d2_OpenJournalBook.c --- */
 #ifdef REBREW_GOLD
-#include "Develop/Units/d2.v1/d2_book_record.h"
-#include "Develop/Units/m_alloc/m_alloc.h"
-#include "Develop/client_types.h"
 
-#include <stdarg.h>
-#include <stdio.h>
-extern unsigned char d3_WBufferEnabled;
 /* removed conflicting: int d3_FindSceneObjectByName(int, int); */
 char d3_SetObjectVisible(char*, char);
 /* removed dup: char* d3_CreateSceneModelObject(char*, float*, float*, char*); */
@@ -12597,7 +12144,6 @@ void d2_RenderFormToTextures(int);
 void d2_SetFormControlsEnabled(int, int);
 void d3_SetZEnable(int);
 /* removed dup: SOUND_VOICE* sb_PlayVoice(char*, const char*, int, int, int, int, int); */
-extern int d3snd_BookSampleBank;
 
 /* ADDRESS: GOLD 0x0052f390 */
 /* ADDRESS: GOLDDE 0x0052f360 */
@@ -12671,27 +12217,62 @@ char* d2_OpenJournalBook(int model, char* parent, signed char count, ...)
 	sb_PlayVoice((char*) d3snd_BookSampleBank, "Aufklappen_s", 1, 0x3f, 0x7f, 0, 0);
 	return (char*) book;
 }
-#else
-#include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/Units/d2.v1/d2_gui.h"
-#include "Develop/Units/d3/d3_object.h"
-#include "Develop/Units/m_alloc/m_alloc.h"
-#include "Develop/client_types.h"
 
-#include <stdio.h>
-#include <string.h>
-extern D2_FORM_RECORD d2_Forms[];
+/* --- d3_CloseBookPagerDialog.c --- */
+
+/* removed conflicting: int d3_FindSceneObjectByName(int, int); */
+char d3_SetObjectVisible(char*, char);
+/* removed dup: char* d3_CreateSceneModelObject(char*, float*, float*, char*); */
+void d3_UpdateObjectLighting(char*);
+int d2_CreateRenderableForm(int, int, int);
+/* removed conflicting: void d2_CaptureFormPageTextures(int, void*, void*); */
+void d2_RenderFormToTextures(int);
+void d2_SetFormControlsEnabled(int, int);
+void d3_SetZEnable(int);
+/* removed dup: SOUND_VOICE* sb_PlayVoice(char*, const char*, int, int, int, int, int); */
+
+int d3_RemoveObjectAnim(char*);
+void d2_RestoreFormPageTextures(int);
+void d2_DestroyForm(int);
+void d2_DestroyElement(int);
+
+/* Inferred: close a book and release its temporary object and page resources. */
+
+/* ADDRESS: GOLD 0x0052f560 */
+/* ADDRESS: GOLDDE 0x0052f530 */
+void d3_CloseBookPagerDialog(char* book)
+{
+	int i;
+	if (book != 0) {
+		d3_RemoveObjectAnim(*(char**) book);
+		if (*(char**) (book + 4) != 0) {
+			d3_SetObjectVisible(*(char**) (book + 4), 1);
+			d3_DestroyObject(*(D3_OBJECT**) book);
+			*(char**) book = *(char**) (book + 4);
+		}
+		for (i = 0; i < *(signed char*) (book + 0x271); ++i) {
+			d2_RestoreFormPageTextures(((int*) (book + 0x228))[i]);
+			d2_DestroyForm(((int*) (book + 0x228))[i]);
+		}
+		if (*(int*) (book + 0x268) != -1) {
+			d2_DestroyElement(*(int*) (book + 0x268));
+		}
+		if (*(int*) (book + 0x26c) != -1) {
+			d2_DestroyElement(*(int*) (book + 0x26c));
+		}
+		if (book[0x272] != 0) {
+			d3_SetZEnable(1);
+		}
+		m_FreeTracked(book);
+		sb_PlayVoice((char*) d3snd_BookSampleBank, "Zuklappen_s", 1, 0x3f, 0x7f, 0, 0);
+	}
+}
+#else
+
 /* removed conflicting: extern void d3_SetObjectVisible(int object, int on); */
 /* removed conflicting: extern int d3_CreateSceneModelObject(int parent, int position, int rotation, int id); */
-extern int d2_CreateRenderableForm(int x, int y, int formName);
-extern void d3_SetZEnableMode(int on);
 /* removed conflicting: extern void sb_PlayVoice(int bank, char* name, int loop, int pan, int vol, int fade_in, int repeat_interval); */
 
-#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x51d530: addresses read from its body (D18) */
-#define D2_BOOK_FORM_TABLE_BASE ((int) d2_Forms + 0x1a4)
-#else
-#define D2_BOOK_FORM_TABLE_BASE ((int) &d2_Forms + 0x1a4)
-#endif
 /* ADDRESS: GOLDTL 0x00534c40 */
 /* ADDRESS: GOLDDETL 0x0051d530 */
 int* d2_OpenJournalBook(unsigned int sceneObjectName, int createModelInstance, char pageCount, ...)
@@ -12758,11 +12339,11 @@ int* d2_OpenJournalBook(unsigned int sceneObjectName, int createModelInstance, c
 							*(char**) (*(int*) (*(int*) (*journalBook + 0x1cc) + 0x31c) + i * 4),
 							topPageTextureName
 						) == 0) {
-						*(unsigned int*) (*formHandleSlot * 700 + (D2_BOOK_FORM_TABLE_BASE + 0x110)) =
+						*(unsigned int*) (*formHandleSlot * 700 + (((int) d2_Forms + 0x1a4) + 0x110)) =
 							*(unsigned int*) (*(int*) (*(int*) (*(int*) (*journalBook + 0x1cc) + 0x31c) + i * 4) +
 											  0x50);
 						*(unsigned int*) (*(int*) (*(int*) (*(int*) (*journalBook + 0x1cc) + 0x31c) + i * 4) + 0x50) =
-							*(unsigned int*) (*(int*) (*formHandleSlot * 700 + D2_BOOK_FORM_TABLE_BASE) + 0x20);
+							*(unsigned int*) (*(int*) (*formHandleSlot * 700 + ((int) d2_Forms + 0x1a4)) + 0x20);
 					}
 					else if (
 						strcmpi(
@@ -12770,11 +12351,11 @@ int* d2_OpenJournalBook(unsigned int sceneObjectName, int createModelInstance, c
 							bottomPageTextureName
 						) == 0
 					) {
-						*(unsigned int*) (*formHandleSlot * 700 + (D2_BOOK_FORM_TABLE_BASE + 0x114)) =
+						*(unsigned int*) (*formHandleSlot * 700 + (((int) d2_Forms + 0x1a4) + 0x114)) =
 							*(unsigned int*) (*(int*) (*(int*) (*(int*) (*journalBook + 0x1cc) + 0x31c) + i * 4) +
 											  0x50);
 						*(unsigned int*) (*(int*) (*(int*) (*(int*) (*journalBook + 0x1cc) + 0x31c) + i * 4) + 0x50) =
-							*(unsigned int*) (*(int*) (*formHandleSlot * 700 + (D2_BOOK_FORM_TABLE_BASE + 4)) + 0x20);
+							*(unsigned int*) (*(int*) (*formHandleSlot * 700 + (((int) d2_Forms + 0x1a4) + 4)) + 0x20);
 					}
 				}
 			}
@@ -12794,69 +12375,8 @@ finish:
 	sb_PlayVoice((void*) d3snd_BookSampleBank, "Aufklappen_s", 1, 0x3f, 0x7f, 0, 0);
 	return journalBook;
 }
-#endif
 
 /* --- d3_CloseBookPagerDialog.c --- */
-#ifdef REBREW_GOLD
-#include "Develop/Units/d2.v1/d2_book_record.h"
-#include "Develop/Units/m_alloc/m_alloc.h"
-#include "Develop/client_types.h"
-
-#include <stdarg.h>
-#include <stdio.h>
-/* removed conflicting: int d3_FindSceneObjectByName(int, int); */
-char d3_SetObjectVisible(char*, char);
-/* removed dup: char* d3_CreateSceneModelObject(char*, float*, float*, char*); */
-void d3_UpdateObjectLighting(char*);
-int d2_CreateRenderableForm(int, int, int);
-/* removed conflicting: void d2_CaptureFormPageTextures(int, void*, void*); */
-void d2_RenderFormToTextures(int);
-void d2_SetFormControlsEnabled(int, int);
-void d3_SetZEnable(int);
-/* removed dup: SOUND_VOICE* sb_PlayVoice(char*, const char*, int, int, int, int, int); */
-extern int d3snd_BookSampleBank;
-
-#include "Develop/Units/d3/d3_object.h"
-int d3_RemoveObjectAnim(char*);
-void d2_RestoreFormPageTextures(int);
-void d2_DestroyForm(int);
-void d2_DestroyElement(int);
-
-/* Inferred: close a book and release its temporary object and page resources. */
-
-/* ADDRESS: GOLD 0x0052f560 */
-/* ADDRESS: GOLDDE 0x0052f530 */
-void d3_CloseBookPagerDialog(char* book)
-{
-	int i;
-	if (book != 0) {
-		d3_RemoveObjectAnim(*(char**) book);
-		if (*(char**) (book + 4) != 0) {
-			d3_SetObjectVisible(*(char**) (book + 4), 1);
-			d3_DestroyObject(*(D3_OBJECT**) book);
-			*(char**) book = *(char**) (book + 4);
-		}
-		for (i = 0; i < *(signed char*) (book + 0x271); ++i) {
-			d2_RestoreFormPageTextures(((int*) (book + 0x228))[i]);
-			d2_DestroyForm(((int*) (book + 0x228))[i]);
-		}
-		if (*(int*) (book + 0x268) != -1) {
-			d2_DestroyElement(*(int*) (book + 0x268));
-		}
-		if (*(int*) (book + 0x26c) != -1) {
-			d2_DestroyElement(*(int*) (book + 0x26c));
-		}
-		if (book[0x272] != 0) {
-			d3_SetZEnable(1);
-		}
-		m_FreeTracked(book);
-		sb_PlayVoice((char*) d3snd_BookSampleBank, "Zuklappen_s", 1, 0x3f, 0x7f, 0, 0);
-	}
-}
-#else
-#include "Develop/Units/d2.v1/d2_gui.h"
-#include "Develop/Units/d3/d3_object.h"
-#include "Develop/Units/m_alloc/m_alloc.h"
 
 /* SIZE 0x274 */
 typedef struct {
@@ -12884,7 +12404,6 @@ typedef struct {
 } H119_Item;
 
 extern H119_Item g_10382e0[];
-#include "Develop/DieGildeAddOn/game/game_data.h"
 
 void d3_RemoveObjectAnim(char* o);
 /* removed conflicting: void d3_SetObjectVisible(char* o, int v); */
@@ -12948,8 +12467,6 @@ typedef struct {
 	signed char count;
 } Panel;
 
-extern int d2_PagedPanelParityToggle;
-
 /* removed conflicting: void d2_TurnBookPagesBack(Panel*); */
 /* removed conflicting: void d2_TurnBookPagesForward(Panel*); */
 
@@ -12984,7 +12501,6 @@ void d2_UpdatePagedPanel(Panel* panel)
 
 /* --- d2_SetBookPageTextures.c --- */
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-extern char str_empty[];
 
 void d2_SetFormTextures(int, char*, char*);
 
@@ -13046,8 +12562,6 @@ typedef struct {
 	signed char page;
 	signed char count;
 } Book;
-
-extern char str_empty[];
 
 void d2_SetFormTextures(int, char*, char*);
 /* removed conflicting: void d3_ApplyObjectAnimation(Model*, char*, int); */
@@ -13224,7 +12738,6 @@ void d2_TurnBookPagesBack(void* obj)
 void d2_CenterDialogWindows(int);
 /* removed conflicting void d2_SetForm(int, int); */
 /* removed conflicting: int d2_AddElementToWindow(int, int, int, int); */
-extern int d2_ScrollPergaForm;
 /* removed dup: extern char* d2_CurrentWindow; */
 
 int d2_ScrollPergaForm = 0xffffffff;
@@ -13258,36 +12771,30 @@ unsigned char d3_NightLightVectors[224] = {
 	0xa8, 0x43, 0x00, 0x00, 0x1a, 0x43, 0x00, 0x00, 0x40, 0x43, 0x00, 0x00, 0x4e, 0x43, 0x00, 0x80, 0x9b, 0x43, 0x00,
 	0x00, 0x05, 0x43, 0x00, 0x00, 0xe0, 0x42, 0x00, 0x00, 0x7f, 0x43, 0x00, 0x00, 0x9e, 0x43
 };
-#define SCROLL_CREATE_FORM d2_ScrollPergaForm
-#define SCROLL_CREATE_TOP d2_ScrollPergaTopElem
-#define SCROLL_CREATE_BOTTOM d2_ScrollPergaBottomElem
-#define SCROLL_CREATE_NAME "misc\\scroll_perga"
-#define SCROLL_CREATE_CENTER d2_CenterDialogWindows
 /* ADDRESS: GOLDTL 0x00535570 */
 /* ADDRESS: GOLDDETL 0x0051ddd0 */
 /* ADDRESS: GOLD 0x0052fa40 */
 /* ADDRESS: GOLDDE 0x0052fa10 */
 int d2_CreateScrollPerga(void)
 {
-	if (SCROLL_CREATE_FORM != -1) {
+	if (d2_ScrollPergaForm != -1) {
 		return -1;
 	}
-	SCROLL_CREATE_FORM = d2_LoadForm(0, 0, SCROLL_CREATE_NAME);
-	SCROLL_CREATE_CENTER(SCROLL_CREATE_FORM);
-	if (SCROLL_CREATE_FORM == -1) {
-		return SCROLL_CREATE_FORM;
+	d2_ScrollPergaForm = d2_LoadForm(0, 0, "misc\\scroll_perga");
+	d2_CenterDialogWindows(d2_ScrollPergaForm);
+	if (d2_ScrollPergaForm == -1) {
+		return d2_ScrollPergaForm;
 	}
-	d2_SetForm(SCROLL_CREATE_FORM, 0);
+	d2_SetForm(d2_ScrollPergaForm, 0);
 	{
 		int top = d2_AddElementToWindow(0, 0, 0x6e0, d2_CurrentWindowId);
 		int window = d2_CurrentWindowId;
-		SCROLL_CREATE_TOP = top;
-		SCROLL_CREATE_BOTTOM = d2_AddElementToWindow(0, 0x1d1, 0x6e0, window);
+		d2_ScrollPergaTopElem = top;
+		d2_ScrollPergaBottomElem = d2_AddElementToWindow(0, 0x1d1, 0x6e0, window);
 	}
-	return SCROLL_CREATE_FORM;
+	return d2_ScrollPergaForm;
 }
 /* --- d2_DestroyScrollPerga.c --- */
-extern int d2_ScrollPergaForm;
 int d2_ScrollPergaTopElem = 0xffffffff;
 int d2_ScrollPergaBottomElem = 0xffffffff;
 
@@ -13313,8 +12820,8 @@ void d2_UpdateScrollPerga(void)
 {
 	int v;
 
-	if (SCROLL_CREATE_FORM != -1) {
-		d2_SetForm(SCROLL_CREATE_FORM, 1);
+	if (d2_ScrollPergaForm != -1) {
+		d2_SetForm(d2_ScrollPergaForm, 1);
 #if defined(REBREW_GOLD)
 		v = *(int*) (d2_CurrentWindow + 0x248) / 6 % 12;
 #else
@@ -13324,19 +12831,14 @@ void d2_UpdateScrollPerga(void)
 			v = 0;
 		}
 #if defined(REBREW_GOLD)
-		((D2_CONTROL_GOLD*) d2_Controls)[SCROLL_CREATE_TOP].value_078 = v;
-		((D2_CONTROL_GOLD*) d2_Controls)[SCROLL_CREATE_BOTTOM].value_078 = v;
+		((D2_CONTROL_GOLD*) d2_Controls)[d2_ScrollPergaTopElem].value_078 = v;
+		((D2_CONTROL_GOLD*) d2_Controls)[d2_ScrollPergaBottomElem].value_078 = v;
 #else
-		((D2_CONTROL_TL*) (d2_Controls))[SCROLL_CREATE_TOP].value_088 = v;
-		((D2_CONTROL_TL*) (d2_Controls))[SCROLL_CREATE_BOTTOM].value_088 = v;
+		((D2_CONTROL_TL*) (d2_Controls))[d2_ScrollPergaTopElem].value_088 = v;
+		((D2_CONTROL_TL*) (d2_Controls))[d2_ScrollPergaBottomElem].value_088 = v;
 #endif
 	}
 }
-#undef SCROLL_CREATE_FORM
-#undef SCROLL_CREATE_TOP
-#undef SCROLL_CREATE_BOTTOM
-#undef SCROLL_CREATE_NAME
-#undef SCROLL_CREATE_CENTER
 
 /* --- main_ExitToFrameHandler.c --- */
 
@@ -13356,11 +12858,7 @@ void main_ExitToFrameHandler(void* handler_fn)
 }
 
 /* --- main_PumpWindowMessages.c --- */
-extern char main_WindowMsg[];
 /* removed conflicting: typedef void* HWND; */
-
-extern HWND main_GameWindow;
-extern int main_QuitRequested;
 
 /* removed conflicting: __declspec(dllimport) int __stdcall PeekMessageA(void*, HWND, unsigned int, unsigned int, unsigned int); */
 /* removed conflicting: __declspec(dllimport) int __stdcall GetMessageA(void*, HWND, unsigned int, unsigned int); */
@@ -13422,7 +12920,6 @@ void sv_WaitForNetworkSync(int flags)
 }
 
 /* --- cm_SaveGameAndWait.c --- */
-extern char str_empty[];
 
 #pragma intrinsic(memset, strcpy)
 
@@ -13512,11 +13009,8 @@ void d3_AnimateObjectRotationOffset(char* e)
 	v.z = *(int*) (e + 0x8c);
 	d3_AnimateObjectTransform(e, e + 0x4c, &v, 0x46, 0x20);
 }
-#endif
 
 /* --- gm_DispatchDebugActionKeys.c --- */
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-extern char* d2_SelectedBuilding;
 
 typedef struct {
 	unsigned char kind;
@@ -13618,18 +13112,13 @@ void gm_DispatchDebugActionKeys(void)
 	}
 	return;
 }
-#endif
 
 /* --- gm_DispatchDebugSubsystemKeys.c --- */
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-extern int main_D2TickEnabled;
-extern int main_ScriptTickEnabled;
 void d2_ShowStatusBanner(char*);
 void d2_RunTradeRouteEditor(char*);
 /* removed dup unsigned short* gm_QueryEntities */
 /* removed conflicting: void cm_RequestSysMessage(char, char*); */
 
-extern int* d2_SelectedItem;
 /* ADDRESS: GOLDTL 0x00535bd0 */
 void gm_DispatchDebugSubsystemKeys(void)
 {
@@ -13733,23 +13222,14 @@ void gm_DispatchDebugSubsystemKeys(void)
 		break;
 	}
 }
-#endif
 
 /* --- d2_DispatchDebugHotkey.c --- */
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 
 /* removed conflicting: extern unsigned char io_LastKeyScancode; */
-extern char str_empty[];
-extern char* d2_SelectedBuilding;
 /* removed conflicting extern char* d2_SelectedPerson; */
-extern char gm_EntitySlotTable[];
-extern pos14_7f4c00 gm_GameTime;
-extern int gm_DebugCheatSlotIndex;
 /* removed conflicting: extern char* d2_VisitedBuilding; */
 /* removed conflicting: extern unsigned char* d2_InteriorBuilding; */
 /* removed conflicting: extern char* sv_SelectedBuilding; */
-extern unsigned char gm_ClientModeFlags;
-extern int cut_CombatCutsceneLightingActive;
 
 void ch_QueuePlayAnimation(char*, char*, int);
 char* CreateAnimationEvent(char*, char*);
@@ -13786,8 +13266,6 @@ typedef struct HOTKEY_SLOT {
 	char pad_1b2[0x6a];  /* +0x1b2 */
 } HOTKEY_SLOT;
 
-#define SLOTS ((HOTKEY_SLOT*) gm_EntitySlotTable)
-
 /* ADDRESS: GOLDTL 0x00535ec0 */
 void d2_DispatchDebugHotkey(void)
 {
@@ -13807,12 +13285,15 @@ void d2_DispatchDebugHotkey(void)
 		slot_buf[0x26] = 0x22;
 		((CM_CUTSCENE_PACKET_04*) slot_buf)->f_14 = -1;
 		slot_buf[0x30] = 2;
-		((CM_CUTSCENE_PACKET_04*) slot_buf)->sender_entity_id = SLOTS[gm_LocalPlayerSlot].entity_id;
+		((CM_CUTSCENE_PACKET_04*) slot_buf)->sender_entity_id =
+			((HOTKEY_SLOT*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
 		((CM_CUTSCENE_PACKET_04*) slot_buf)->actor_entity_id = ((CM_CUTSCENE_PACKET_04*) slot_buf)->sender_entity_id;
 		n = 1;
 		for (i = 0; i < 768 && n < 2; i++) {
-			if (SLOTS[i].id != 0xffff && SLOTS[i].f_166 != 0 && gm_LocalPlayerSlot != SLOTS[i].id) {
-				((int*) (slot_buf + 0x34))[n] = SLOTS[i].entity_id;
+			if (((HOTKEY_SLOT*) gm_EntitySlotTable)[i].id != 0xffff &&
+				((HOTKEY_SLOT*) gm_EntitySlotTable)[i].f_166 != 0 &&
+				gm_LocalPlayerSlot != ((HOTKEY_SLOT*) gm_EntitySlotTable)[i].id) {
+				((int*) (slot_buf + 0x34))[n] = ((HOTKEY_SLOT*) gm_EntitySlotTable)[i].entity_id;
 				n++;
 			}
 		}
@@ -13823,7 +13304,7 @@ void d2_DispatchDebugHotkey(void)
 		return;
 	}
 	case 0x19:
-		cm_RequestSetEntityLevel(SLOTS[gm_LocalPlayerSlot].entity_id, 1);
+		cm_RequestSetEntityLevel(((HOTKEY_SLOT*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id, 1);
 		return;
 	case 0x22: {
 
@@ -13835,10 +13316,11 @@ void d2_DispatchDebugHotkey(void)
 		return;
 	}
 	case 0x24:
-		SLOTS[gm_LocalPlayerSlot].f_1b1 = 2;
+		((HOTKEY_SLOT*) gm_EntitySlotTable)[gm_LocalPlayerSlot].f_1b1 = 2;
 		return;
 	case 0x16:
-		SLOTS[gm_DebugCheatSlotIndex].f_24 += ((int (*)(int)) gm_RandomMod)(0x80) & 0xffff;
+		((HOTKEY_SLOT*) gm_EntitySlotTable)[gm_DebugCheatSlotIndex].f_24 +=
+			((int (*)(int)) gm_RandomMod)(0x80) & 0xffff;
 		return;
 	case 0x30: {
 		if (d2_SelectedBuilding == 0) {
@@ -13847,9 +13329,10 @@ void d2_DispatchDebugHotkey(void)
 		act_buf[4] = 0x47;
 		((HE_MESSAGE_HEADER*) act_buf)->f_c.s32 = -1;
 		act_buf[0x36] = 2;
-		((HE_MESSAGE_HEADER*) act_buf)->f_8.s32 = SLOTS[gm_LocalPlayerSlot].entity_id;
+		((HE_MESSAGE_HEADER*) act_buf)->f_8.s32 = ((HOTKEY_SLOT*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
 		*(pos14_7f4c00*) (act_buf + 0x28) = gm_GameTime;
-		*(int*) (act_buf + 0x58) = SLOTS[*(unsigned short*) (d2_SelectedBuilding + 0x27)].entity_id;
+		*(int*) (act_buf + 0x58) =
+			((HOTKEY_SLOT*) gm_EntitySlotTable)[*(unsigned short*) (d2_SelectedBuilding + 0x27)].entity_id;
 		*(int*) (act_buf + 0x5c) = ((HE_MESSAGE_HEADER*) act_buf)->f_8.s32;
 		*(unsigned short*) (act_buf + 0x62) = 0x1d76;
 		*(unsigned short*) (act_buf + 0x60) = 0x1d6d;
@@ -13861,16 +13344,18 @@ void d2_DispatchDebugHotkey(void)
 		int n;
 
 		me = gm_LocalPlayerSlot;
-		if (SLOTS[me].f_5c != -1) {
+		if (((HOTKEY_SLOT*) gm_EntitySlotTable)[me].f_5c != -1) {
 			return;
 		}
 		for (n = me + 1; n < 0xff; n++) {
-			if (SLOTS[n].f_9 == 1 && SLOTS[n].kind != 0x0a && SLOTS[n].f_5c == -1) {
-				SLOTS[n].kind = 8;
-				SLOTS[n].f_5c = SLOTS[me].entity_id;
-				SLOTS[n].f_50 = SLOTS[me].f_50;
-				SLOTS[me].f_5c = SLOTS[n].entity_id;
-				SLOTS[me].f_8 = 0;
+			if (((HOTKEY_SLOT*) gm_EntitySlotTable)[n].f_9 == 1 &&
+				((HOTKEY_SLOT*) gm_EntitySlotTable)[n].kind != 0x0a &&
+				((HOTKEY_SLOT*) gm_EntitySlotTable)[n].f_5c == -1) {
+				((HOTKEY_SLOT*) gm_EntitySlotTable)[n].kind = 8;
+				((HOTKEY_SLOT*) gm_EntitySlotTable)[n].f_5c = ((HOTKEY_SLOT*) gm_EntitySlotTable)[me].entity_id;
+				((HOTKEY_SLOT*) gm_EntitySlotTable)[n].f_50 = ((HOTKEY_SLOT*) gm_EntitySlotTable)[me].f_50;
+				((HOTKEY_SLOT*) gm_EntitySlotTable)[me].f_5c = ((HOTKEY_SLOT*) gm_EntitySlotTable)[n].entity_id;
+				((HOTKEY_SLOT*) gm_EntitySlotTable)[me].f_8 = 0;
 				return;
 			}
 		}
@@ -13917,7 +13402,7 @@ void d2_DispatchDebugHotkey(void)
 		seat_buf[4] = 0x72;
 		((HE_MESSAGE_HEADER*) seat_buf)->f_c.s32 = -1;
 		seat_buf[0x36] = 2;
-		((HE_MESSAGE_HEADER*) seat_buf)->f_8.s32 = SLOTS[gm_LocalPlayerSlot].entity_id;
+		((HE_MESSAGE_HEADER*) seat_buf)->f_8.s32 = ((HOTKEY_SLOT*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
 		*(pos14_7f4c00*) (seat_buf + 0x28) = gm_GameTime;
 		*(int*) (seat_buf + 0x58) = *(int*) (d2_SelectedPerson + 4);
 		cm_SendCopyEntityData(seat_buf);
@@ -13937,17 +13422,18 @@ void d2_DispatchDebugHotkey(void)
 		}
 		memset(slot_buf, 0, sizeof(slot_buf));
 		for (n = 1; n < 768; n++) {
-			if (SLOTS[n].f_9 != SLOTS[gm_LocalPlayerSlot].f_9) {
+			if (((HOTKEY_SLOT*) gm_EntitySlotTable)[n].f_9 !=
+				((HOTKEY_SLOT*) gm_EntitySlotTable)[gm_LocalPlayerSlot].f_9) {
 				break;
 			}
 		}
-		((CM_CUTSCENE_PACKET_06*) slot_buf)->f_c = SLOTS[gm_LocalPlayerSlot].entity_id;
+		((CM_CUTSCENE_PACKET_06*) slot_buf)->f_c = ((HOTKEY_SLOT*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
 		((CM_CUTSCENE_PACKET_06*) slot_buf)->f_34 = ((CM_CUTSCENE_PACKET_06*) slot_buf)->f_c;
 		slot_buf[8] = 6;
 		slot_buf[0x26] = 0x20;
 		((CM_CUTSCENE_PACKET_06*) slot_buf)->f_14 = -1;
 		slot_buf[0x30] = 2;
-		((CM_CUTSCENE_PACKET_06*) slot_buf)->f_38 = SLOTS[n].entity_id;
+		((CM_CUTSCENE_PACKET_06*) slot_buf)->f_38 = ((HOTKEY_SLOT*) gm_EntitySlotTable)[n].entity_id;
 		*(pos14_7f4c00*) (slot_buf + 0x18) = gm_GameTime;
 		gm_AddTime((pos14_7f4c00*) (slot_buf + 0x18), 0, 0x1e, 0);
 		cm_EnqueueStagedPacket(slot_buf);
@@ -13956,7 +13442,8 @@ void d2_DispatchDebugHotkey(void)
 	case 0x1e: {
 		char* m;
 
-		SLOTS[gm_LocalPlayerSlot].f_166 = SLOTS[gm_LocalPlayerSlot].f_166 ? 0 : 0xf;
+		((HOTKEY_SLOT*) gm_EntitySlotTable)[gm_LocalPlayerSlot].f_166 =
+			((HOTKEY_SLOT*) gm_EntitySlotTable)[gm_LocalPlayerSlot].f_166 ? 0 : 0xf;
 		if (d2_SelectedPerson == 0) {
 			return;
 		}
@@ -13983,14 +13470,9 @@ void d2_DispatchDebugHotkey(void)
 		return;
 	}
 }
-#endif
 
 /* --- gm_DispatchDebugMode.c --- */
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* removed conflicting: extern unsigned char io_LastKeyScancode; */
-extern int gm_CachedDebugMode;
-
-extern void gm_DispatchDebugSubsystemKeys(void);
 
 /* Mode byte g_14cf950 selects O/P/R; every other value re-dispatches the
  * cached mode in g_77480c. */
@@ -14018,10 +13500,8 @@ void gm_DispatchDebugMode(void)
 		d2_DispatchDebugHotkey();
 	}
 }
-#endif
 
 /* --- cut_PlayHitReaction.c --- */
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* removed conflicting: unsigned short gm_RandomMod(int n); */
 void d3_ScheduleActionTimer(char* o, int a, int b);
 /* removed conflicting: void d3_SpawnBlutEffect(int h, int n, float a, float b, float c, float d); */
@@ -14042,10 +13522,8 @@ void cut_PlayHitReaction(char* o)
 		}
 	}
 }
-#endif
 
 /* --- gm_HandleCannonAimInput.c --- */
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 
 int cut_UpdateActiveBombs(void);
 /* removed conflicting: void sb_PlayVoice(int, char*, int, int, int, int, int); */
@@ -14103,10 +13581,6 @@ typedef struct Chat {
 	int names[8];
 	char text[0x60];
 } Chat;
-
-extern unsigned char d2_ChatFilterChannelFlags[8];
-extern char str_empty[];
-extern char lb_QuickChatBuffer[];
 
 /* removed conflicting: int d2_LoadForm(D2_COORD, D2_COORD, char*); */
 void d2_CenterForm(int, int);
@@ -14206,11 +13680,8 @@ typedef struct Handler {
 /* SIZE 8 */
 
 /* removed dup extern Handler main_FrameHandlerStack[]; */
-extern int main_FrameLoopDepth;
 /* removed conflicting: extern volatile unsigned int gm_GameTicks; */
 int d2_QuickChatLastTick = 0xffffffff;
-extern int d2_QuickChatFormId;
-extern char lb_QuickChatBuffer[];
 
 /* removed conflicting: int d2_LoadForm(int, int, char*); */
 void d2_CenterForm(int, int);
@@ -14218,14 +13689,6 @@ void d2_DestroyForm(int);
 /* removed conflicting void d2_SetForm(int, int); */
 int io_AppendText(char*, ...);
 
-#define QUICK_DESTROY d2_DestroyForm
-#define QUICK_IN_CONSOLE (((Handler*) main_FrameHandlerStack)[main_FrameLoopDepth].fn == d2_RunChatConsole)
-#define QUICK_LAST_TICK d2_QuickChatLastTick
-#define QUICK_FORM d2_QuickChatFormId
-#define QUICK_NAME "misc\\quickchat"
-#define QUICK_CENTER d2_CenterForm
-#define QUICK_PREFIX str_dollar_C
-#define QUICK_BUFFER lb_QuickChatBuffer
 /* ADDRESS: GOLDTL 0x00536b10 */
 /* ADDRESS: GOLDDETL 0x0051e4d0 */
 /* ADDRESS: GOLD 0x00530130 */
@@ -14234,34 +13697,27 @@ void d2_UpdateQuickChatOverlay(void)
 {
 	/* A single pass shares the failed load and missing form return at +0x7d. */
 	do {
-		if (!QUICK_IN_CONSOLE && (unsigned int) QUICK_LAST_TICK > gm_GameTicks - 0x23a && QUICK_LAST_TICK != -1) {
-			if (QUICK_FORM == -1) {
-				QUICK_FORM = d2_LoadForm(0, 0, QUICK_NAME);
-				QUICK_CENTER(QUICK_FORM, 3);
-				if (QUICK_FORM == -1) {
+		if (!(((Handler*) main_FrameHandlerStack)[main_FrameLoopDepth].fn == d2_RunChatConsole) &&
+			(unsigned int) d2_QuickChatLastTick > gm_GameTicks - 0x23a && d2_QuickChatLastTick != -1) {
+			if (d2_QuickChatFormId == -1) {
+				d2_QuickChatFormId = d2_LoadForm(0, 0, "misc\\quickchat");
+				d2_CenterForm(d2_QuickChatFormId, 3);
+				if (d2_QuickChatFormId == -1) {
 					continue;
 				}
 			}
-			d2_SetForm(QUICK_FORM, 0);
-			io_AppendText((char*) ((int) QUICK_PREFIX));
-			io_AppendText((char*) ((int) QUICK_BUFFER));
+			d2_SetForm(d2_QuickChatFormId, 0);
+			io_AppendText((char*) ((int) str_dollar_C));
+			io_AppendText((char*) ((int) lb_QuickChatBuffer));
 			return;
 		}
-		if (QUICK_FORM == -1) {
+		if (d2_QuickChatFormId == -1) {
 			return;
 		}
-		QUICK_DESTROY(QUICK_FORM);
-		QUICK_FORM = -1;
+		d2_DestroyForm(d2_QuickChatFormId);
+		d2_QuickChatFormId = -1;
 	} while (0);
 }
-#undef QUICK_IN_CONSOLE
-#undef QUICK_LAST_TICK
-#undef QUICK_FORM
-#undef QUICK_NAME
-#undef QUICK_CENTER
-#undef QUICK_DESTROY
-#undef QUICK_PREFIX
-#undef QUICK_BUFFER
 
 /* --- d3_UpdateWeatherAndSkyBlend.c --- */
 
@@ -14271,14 +13727,6 @@ void d2_UpdateQuickChatOverlay(void)
 
 /* removed dup: extern int gm_GameTimeHour; */
 /* removed dup extern unsigned char* d3_SkyLayers; */
-extern unsigned char* d3_WeatherSkyLayer;
-extern unsigned char* d3_CloudSkyLayer;
-extern int d3_ActiveSky;
-
-#define W_HOUR gm_HourlyWeatherSlots.applied_weather_hour
-#define W_RAIN gm_HourlyWeatherSlots.rain_effect
-#define W_SNOW gm_HourlyWeatherSlots.snow_effect
-#define W_SLOTS gm_HourlyWeatherSlots.samples.weather_effect_strength_by_hour
 
 /* removed conflicting: unsigned short gm_RandomMod(int); */
 /* removed conflicting: void d3_SetSnowEffectOptions(int, ...); */
@@ -14304,35 +13752,62 @@ void d3_UpdateWeatherAndSkyBlend(void)
 	int i;
 	char* name;
 
-	W_HOUR = (*(int*) &gm_GameTimeHour) & 0xffff;
-	if (W_SNOW != 0) {
-		d3_SetSnowEffectOptions((int*) W_SNOW, 1, 1, W_SLOTS[W_HOUR], 1000);
+	gm_HourlyWeatherSlots.applied_weather_hour = (*(int*) &gm_GameTimeHour) & 0xffff;
+	if (gm_HourlyWeatherSlots.snow_effect != 0) {
+		d3_SetSnowEffectOptions(
+			(int*) gm_HourlyWeatherSlots.snow_effect,
+			1,
+			1,
+			gm_HourlyWeatherSlots.samples.weather_effect_strength_by_hour[gm_HourlyWeatherSlots.applied_weather_hour],
+			1000
+		);
 	}
-	if (W_RAIN != 0) {
-		if (W_SNOW != 0) {
-			if (W_SLOTS[W_HOUR] & 1) {
-				d3_SetRainEffectOptions((int*) W_RAIN, 1, 1, W_SLOTS[W_HOUR] / 5, 1000);
+	if (gm_HourlyWeatherSlots.rain_effect != 0) {
+		if (gm_HourlyWeatherSlots.snow_effect != 0) {
+			if (gm_HourlyWeatherSlots.samples
+					.weather_effect_strength_by_hour[gm_HourlyWeatherSlots.applied_weather_hour] &
+				1) {
+				d3_SetRainEffectOptions(
+					(int*) gm_HourlyWeatherSlots.rain_effect,
+					1,
+					1,
+					gm_HourlyWeatherSlots.samples
+							.weather_effect_strength_by_hour[gm_HourlyWeatherSlots.applied_weather_hour] /
+						5,
+					1000
+				);
 			}
 			else {
-				d3_SetRainEffectOptions((int*) W_RAIN, 1, 1, 0, 1000);
+				d3_SetRainEffectOptions((int*) gm_HourlyWeatherSlots.rain_effect, 1, 1, 0, 1000);
 			}
 		}
 		else {
-			d3_SetRainEffectOptions((int*) W_RAIN, 1, 1, W_SLOTS[W_HOUR], 1000);
+			d3_SetRainEffectOptions(
+				(int*) gm_HourlyWeatherSlots.rain_effect,
+				1,
+				1,
+				gm_HourlyWeatherSlots.samples
+					.weather_effect_strength_by_hour[gm_HourlyWeatherSlots.applied_weather_hour],
+				1000
+			);
 		}
 	}
-	f1 = ((float*) gm_HourlyWeatherSlots.samples.wave_sine_samples)[W_HOUR];
-	f2 = ((float*) gm_HourlyWeatherSlots.samples.wave_cosine_samples)[W_HOUR];
-	lim = W_SLOTS[(W_HOUR + 0x17) % 0x18];
-	if (lim <= W_SLOTS[W_HOUR]) {
-		lim = W_SLOTS[W_HOUR];
+	f1 = ((float*) gm_HourlyWeatherSlots.samples.wave_sine_samples)[gm_HourlyWeatherSlots.applied_weather_hour];
+	f2 = ((float*) gm_HourlyWeatherSlots.samples.wave_cosine_samples)[gm_HourlyWeatherSlots.applied_weather_hour];
+	lim = gm_HourlyWeatherSlots.samples
+			  .weather_effect_strength_by_hour[(gm_HourlyWeatherSlots.applied_weather_hour + 0x17) % 0x18];
+	if (lim <=
+		gm_HourlyWeatherSlots.samples.weather_effect_strength_by_hour[gm_HourlyWeatherSlots.applied_weather_hour]) {
+		lim = gm_HourlyWeatherSlots.samples.weather_effect_strength_by_hour[gm_HourlyWeatherSlots.applied_weather_hour];
 	}
-	if (lim <= W_SLOTS[(W_HOUR + 1) % 0x18]) {
-		lim = W_SLOTS[(W_HOUR + 1) % 0x18];
+	if (lim <= gm_HourlyWeatherSlots.samples
+				   .weather_effect_strength_by_hour[(gm_HourlyWeatherSlots.applied_weather_hour + 1) % 0x18]) {
+		lim = gm_HourlyWeatherSlots.samples
+				  .weather_effect_strength_by_hour[(gm_HourlyWeatherSlots.applied_weather_hour + 1) % 0x18];
 	}
-	if (W_SNOW != 0) {
+	if (gm_HourlyWeatherSlots.snow_effect != 0) {
 		d3_SetSnowEffectOptions(
-			(int*) W_SNOW,
+			(int*) gm_HourlyWeatherSlots.snow_effect,
 			1,
 			2,
 			(int) ((double) -f1 * (double) lim * 2.0),
@@ -14340,9 +13815,9 @@ void d3_UpdateWeatherAndSkyBlend(void)
 			1000
 		);
 	}
-	if (W_RAIN != 0) {
+	if (gm_HourlyWeatherSlots.rain_effect != 0) {
 		d3_SetRainEffectOptions(
-			(int*) W_RAIN,
+			(int*) gm_HourlyWeatherSlots.rain_effect,
 			1,
 			2,
 			(int) ((double) -f1 * (double) lim * 0.5),
@@ -14423,9 +13898,6 @@ void d3_UpdateWeatherAndSkyBlend(void)
 }
 
 /* --- d3_UpdateLightningAndThunder.c --- */
-extern unsigned short gm_GameTimeHour;
-extern int d3snd_ThunderSampleBank;
-extern float d3snd_AmbientVolumeScale;
 
 void d3_RenderRainLines();
 void d3_UpdateAndRenderSnow();
@@ -14534,11 +14006,6 @@ void main_RunAdvanceGameDialog(void)
 }
 
 /* --- d2_UpdateViewportCenter.c --- */
-extern float d3_ViewportWidthF;
-extern float d3_ViewportX;
-extern float d3_ViewportHeightF;
-extern float d3_ViewportY;
-#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 
 /* ADDRESS: GOLDTL 0x00537320 */
 /* ADDRESS: GOLDDETL 0x0051ecd0 */
@@ -14581,206 +14048,31 @@ void main_PopFrameLoopsToBase(void)
 #endif
 
 /* --- main_RunFrameLoop.c --- */
-extern int main_FrameLoopDepth;
-extern int main_BaseFrameLoopDepth;
-extern int d2_SceneOverlayModalCount;
-extern int main_WindowMinimized;
-extern int main_FrameLoopArg0;
-extern int main_ExitGameLoopFlag;
-extern int main_FrameSkipRenderFlag;
-extern int d3snd_SoundEnabled;
 /* removed dup: extern int main_FrameHandlerStack[]; */
 /* removed conflicting: extern int main_LoopFlags; */
-extern int d2_InsideBuildingActive;
-extern int d3_SelectionBoxActive;
-extern unsigned short gm_GameTimeHour;
-extern char gm_EntitySlotTable[];
-extern unsigned int cm_NextLocalTickDeadline;
-extern volatile int gm_GameTicks;
-extern char gm_InWorldHud;
-extern char main_AdvanceDialogActive;
-extern int main_RenderSceneLayerFlag;
-extern pos14_7f4c00 gm_GameTime;
-extern int d3_CurrentContextIndex;
-extern char* d3_ActiveCamera;
-extern int d3_CurrentTick;
-extern int d3_SceneCellTree;
 /* removed conflicting: extern int d2_VisitedBuilding; */
 /* removed conflicting: extern int d2_InteriorBuilding; */
-extern int ch_RenderSceneId;
-extern int ch_UpdateCharactersEnabled;
-extern int d3_CurrentFloor;
-extern int d3_ActiveRain;
-extern int io_MiddleButtonHeld;
-extern int d2_CurrentElementId;
 /* removed dup extern char* d2_Controls; */
 /* removed conflicting: extern int d2_HoveredSceneObject; */
 /* removed conflicting: extern int sv_HoveredObjekt; */
-extern int d3_CameraPanActive;
-extern int d3_ActiveCameraAnimation;
-extern int d2_SuppressOverlay;
 /* removed dup extern int tp_d2_ActiveHudSlot; */
-extern int d2_HoverTextEnabled;
-extern int d2_SceneTooltipFormId;
-extern int d2_HudThemeResourceId;
-extern int main_RenderHudLayerFlag;
-extern int cut_StartTick;
-extern char io_LeftControlKeyDown;
-extern char main_DemoRecordTriggerFlag;
 /* removed conflicting: extern int sv_SelectedBuilding; */
 /* removed dup extern int d3_Direct3DDevice8; */
-extern char d3_D3DViewport[];
 /* removed conflicting: extern char gm_ClientModeFlags; */
 /* removed conflicting: extern unsigned char io_LastKeyScancode; */
 /* removed conflicting: extern short io_PolledCursorState[]; */
-extern short io_PolledCursorY;
-extern int d2_MouseX;
-extern int d2_MouseY;
-extern int tp_d2_SelectedControl;
-extern int io_LeftButtonClicked;
-extern int sv_ActiveSceneDialogId;
-extern int d2_HudClockRectSlot;
-extern int gm_AllEntitiesControllable;
-extern int main_RoundEndRequested;
-extern char main_PauseMenuOpen;
-extern int d2_HudPlayerTitleButtonId;
-extern int d2_HudRankingButtonId;
-extern int d2_HudInventoryButtonId;
-extern int d2_HudPlayerStatsButtonId;
-extern int d2_HudMsgFilterBtnId;
-extern int d2_HudCityStatsButtonId;
-extern int d2_HudFamilyTreeButtonId;
-extern int d2_DialogButtonAction;
-extern int main_FrameCounter;
-extern int ai_SysMessageRoundFlag;
-extern int gm_ActiveMissionEntityId;
-extern char main_HudOverlayTriggered;
-extern char g_774988[];
-extern unsigned int main_FrameCountdownTicks;
-extern void gm_AdvanceGameClock(void);
-extern void main_RunGameLoop(int skipBuildingInit);
-extern char gm_SyncGameTime[];
-extern char str_empty[];
-extern int CursorOsBypass;
-extern int msx_AudioVolumeSettings;
-
-extern void* memcpy(void*, const void*, unsigned int);
 
 /* removed dup extern void main_PumpWindowMessages(); */
-extern void io_PopQueuedInputState();
-extern void io_ClearInputState();
-extern char* cut_FindCutsceneById(int);
-extern void d2_ShowStatusBanner(char*);
-extern void d2_ProcessMouseInput();
-extern void d2_UpdateBuildingCameraAndUi(unsigned int);
-extern void ReportMessage(const char*);
-extern void d2_UpdateActionPopupFocus();
-extern void he_RunQueuedActions();
 /* takes Quad4* stamp; void* keeps this header-free view; caller passes gm_SyncGameTime */
-extern void cm_RequestUpdateGameTime(void*);
-extern int cut_UpdateCutscenes();
 /* removed dup extern void cm_PollCommandQueue(); */
-extern int cm_ExecCommand();
-extern void ProcessActiveContexts();
-extern void main_FrameLoopNoop();
-extern void d3_UpdateDaylightPhase(char*);
 /* takes (Cell*, char*, int); void* keeps this header-free view; caller passes d3_SceneCellTree */
-extern void d3_UpdateFrustumCellVisibility(void*, char*, int);
-extern void d3_UpdateCameraAnimAndSunRays();
-extern void d3_RenderDefaultFrame();
-extern void d3_UpdateBuildingSceneScripts(unsigned char*);
-extern void d2_UpdateBuildingWorkerSlots(char*);
-extern void ch_UpdatePendingPositions();
-extern void ch_Update();
-extern void ch_UpdateCharacterObjectPositions();
-extern void gm_UpdateWeatherWave();
-extern void d3_UpdateCannonProjectiles();
-extern void d3_UpdateWeatherAndSkyBlend(void);
-extern void d3snd_UpdateRainSoundTier();
-extern void gm_UpdateAmbientAudio();
-extern void d3snd_UpdateVoiceQueue();
-extern void msx_StopOutdoorTrackOnSeason();
-extern void d3_UpdateLightningAndThunder();
 /* takes Lines*; void* keeps this header-free view; caller passes d3_ActiveRain */
-extern void d3_RenderRainLines();
-extern void d3_UpdateSelectionBoxCharacters();
-extern void d3_UpdateCharacterBoxSelection();
-extern void d3_DrawSelectionBox();
-extern void d3snd_UpdateSoundSources();
-extern void d3snd_UpdateAmbientSources();
-extern void sb_UpdateVoices();
-extern void sv_UpdateSceneHover();
-extern void d2_SetMouseTooltip();
-extern void d2_SetOverlayAnimation(int, int);
-extern void sv_HandleObjects();
-extern void sv_UpdateObjectSelection();
-extern void d2_UpdateHoverTooltip();
-extern void d2_UpdateSceneTooltip();
-extern void d2_RefreshTownView(unsigned char, int);
 /* removed conflicting: extern void d2_RenderAllElements(void); */
 #if !defined(REBREW_GOLD)
 extern void d2_RenderAllElements(int);
-#endif
-extern void d2_DrawElapsedTimer();
-extern void d2_RenderHoverTooltips();
-extern void d2_DrawBuildingUpgradeLabels();
-extern void d2_DrawBuildingItemLabels();
-extern void d2_DrawCameraPanArrows();
-extern void d2_DrawCameraScrollArrows();
-extern void d2_DrawMouseTooltip();
-extern void d2_DrawStatusBannerText();
-extern void d2_UpdateMouseCursorOffset();
-/* takes (int, Snd*, char*); void* keeps this header-free view; caller passes 0, 0, 0 */
-extern void d2_FlushQueuedQuads(int, void*, char*);
-extern void d2_ResetDrawState();
-extern void d2_SweepFadeOverlays();
-extern void io_PollMouseInput();
-extern void d2_UpdateViewportCenter(int);
-extern void d3_PresentFrame();
-extern void d2_RunPauseOptionsMenu();
-extern void d2_UpdateQuickChatOverlay();
-extern void d2_RunChatConsole();
-extern void main_RunAdvanceGameDialog();
-extern void d2_RunWorldHudLoop(void);
-/* removed conflicting: extern void main_ExitToFrameHandler(int); */
-extern void d2_PauseGameLoop();
-extern void main_HandleHotkeyAction();
-extern void main_ProcessGameHotkeys();
-extern void d2_ShowPrivilegien();
-extern void d2_RunPlayerRankingDialog();
-extern void d2_ShowInventoryDialog();
-extern void d2_OpenPlayerStats();
-extern void d2_RunMessageFilterDialog();
-extern void d2_RunStadtStatistikDialog();
-extern void d2_RunStammbaumDialog(int, int, int, int);
-/* takes TIMER_CALLBACK; void* keeps this header-free view; callers pass gm_AdvanceGameClock */
-/* removed dup extern void tb_SetCallbackPaused(void*, int); */
-extern int d2_RunMessageBox(int parent, int flags);
-extern void d2_ShowMissionDoneDialog();
-extern int sprintf(char* buf, const char* fmt, ...);
-extern void ls_SaveNetworkGame(char*, char*);
-extern void cm_SaveGameAndWait(int, char*);
-#if defined(REBREW_GOLD)
-extern int d2_ScreenSurface;
-extern int main_RenderElementsEnabled;
-extern short g_f8a674;
-extern short g_f8a676;
-extern int main_PumpWindowMessages(void);
-extern void d2_UpdateHoverSlotDialogs(void);
-extern void d2_FlushDirtyRects(void);
-extern void d3_UpdateControllableBoxHighlights(void);
-extern void d3_UpdateSelectionBoxHighlights(void);
-extern void d3_DrawDragSelectionBox(void);
+#else
 /* removed conflicting: extern int d2_LockSurface(char*); */
 /* removed conflicting: extern int d2_UnlockSurface(void*); */
-extern void d2_DrawAllSprites(void);
-extern void d2_TickFadeOverlays(void);
-extern void d2_RenderFloatingMessages(void);
-extern void d2_DrawHoverTooltip(void);
-extern void dd_PresentDrawingBuffer(void);
-extern void d2_RunCompareDialog(void);
-extern void d2_ShowInventoryPanel(void);
-extern void d2_ShowTutorialOptionsDialog(void);
 #endif
 
 /* ADDRESS: GOLD 0x005309d0 */

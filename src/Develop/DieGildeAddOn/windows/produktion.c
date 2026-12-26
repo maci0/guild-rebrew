@@ -11,6 +11,7 @@
 #include "Develop/Units/d2.v1/d2_training_rows.h"
 #endif
 #include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
@@ -27,6 +28,7 @@
 #include "Develop/DieGildeAddOn/game/client_actions.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/gold_client_globals.h"
 #include "Develop/Units/d2.v1/d2_win_view_tl.h"
 #include "Develop/DieGildeAddOn/game/season_slots.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
@@ -40,17 +42,13 @@
 #include "Develop/DieGildeAddOn/game/he_message_23.h"
 #include "Develop/Units/d2.v1/d2_entity_row.h"
 
-#if defined(REBREW_GOLD)
 #include "Develop/DieGildeAddOn/game/entity.h"
-#endif
 #include "Develop/DieGildeAddOn/game/client_placement.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d3/d3_object_view_gold.h"
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 #include "Develop/Units/d3/d3_object_view_tl.h"
 #endif
 #include "Develop/Units/d3/client_scene_transform.h"
@@ -70,830 +68,205 @@
 #undef d3_FindSceneObject
 #endif
 /* clang-format on */
-
-#define FRAME_TOKEN ((int) d2_RunMetalProduktionDialog)
-#define PROD_ENTITY_ID_BASE ((int) gm_EntitySlotTable + 0x4)
-#define PROD_ENTITY_SELECTED_BASE ((int) gm_EntitySlotTable + 0x188)
-#define PROD_MESSAGE_FULL ((int) txt_TextEntries + 0x2fc)
-#define PROD_MESSAGE_TYPE ((int) txt_TextEntries + 0x2f8)
-#define PROD_MESSAGE_MATERIALS ((int) txt_TextEntries + 0x300)
-#define PROD_WINDOW_OFFSET ((int) d2_Windows + 0x258)
-#define PROD_WINDOW_SCROLL ((int) d2_Windows + 0x260)
-#define PROD_WINDOW_LIMIT ((int) d2_Windows + 0x274)
-#define PROD_ENTITY_INSTANCE ((int) (gm_EntitySlotTable + 0x17c))
-#define PROD_ENTITY_FLAGS ((int) (gm_EntitySlotTable + 0x1c8))
-#define PROD_ENTITY_UPDATE ((int) (gm_EntitySlotTable + 0x188))
-#define PROD_ENTITY_ID ((int) (gm_EntitySlotTable + 4))
-#define PROD_CLOCK_0 ((int) &gm_GameTime)
-#define PROD_CLOCK_4 ((int) &gm_GameTimeHour)
-#define PROD_CLOCK_8 ((int) &gm_GameTimeSliceDword)
-#define PROD_CLOCK_12 ((int) &gm_GameTimeTailWord)
-#define PROD_PLAYER_SELECTION ((int) &sv_SelectedBuilding)
-#define PROD_WINDOW(window) (((PRODUCTION_WINDOW*) d2_Windows)[(window)])
-
 #if defined(REBREW_GOLD)
-#define D2_CTL_V1F4_BITS(i) (((D2_CONTROL_GOLD*) (d2_Controls))[(i)].value_1e4.bits)
-#endif
-#define D2_DESTROY_ELEM d2_DestroyElement
-
-#if !defined(REBREW_GOLD)
-#define D2_CTL_V1F4_BITS(i) (((D2_CONTROL_TL*) (d2_Controls))[(i)].value_1f4.bits)
-#endif
-
-#if defined(REBREW_GOLDDETL)
-#define STOCK_ADDR(tl, de) (de)
-#endif
-
-#if !defined(REBREW_GOLDDETL)
-#define STOCK_ADDR(tl, de) (tl)
-#endif
-
-#if defined(REBREW_GOLD)
-#define D2_CTL_V008(i) (*&((D2_CONTROL_GOLD*) d2_Controls)[(i)].resource_id)
+#define ABLASS_ENTITY(n) (&((ENTITY_SLOT*) gm_EntitySlotTable)[n])
+#define ABLASS_ID(n) (ABLASS_ENTITY(n)->entity_id.s32)
 #define ADDR_6AA164 "$C %i %ii %s zu$A %1S"
 #define ADDR_6AA17C "$C %i %ii %1s$A %1S ab"
 #define ADDR_6AA194 "$C %i %ii %1s$A %1S"
-#endif
-
-#if !defined(REBREW_GOLD)
-#define D2_CTL_V008(i) (*&((D2_CONTROL_TL*) d2_Controls)[(i)].value_008)
+#define AMT_BUTTON1 ((int) txt_TextEntries[6664])
+#define AMT_BUTTON2 ((int) txt_TextEntries[6665])
+#define AMT_BUTTON3 ((int) txt_TextEntries[6666])
+#define CAM_VIS_OFF 0x211
+#define CONFIRM_OWNER_ID (((ENTITY_SLOT*) g_slot_table)[((BUILDING_RECORD*) who)->slot_index.u16].entity_id.s32)
+#define CURRENT_WINDOW_WIDTH (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->width)
+#define D2_CTL_DISABLED(id) (((D2_CONTROL_GOLD*) d2_Controls)[(id)].hidden)
+#define D2_CTL_FLAGS1D0(i) (((D2_CONTROL_GOLD*) d2_Controls)[(i)].flags_1c0)
+#define D2_CTL_HIDE_OFF 0x38
+#define D2_CTL_NAME(i) ((char*) &((D2_CONTROL_GOLD*) d2_Controls)[(i)] + 0xbc)
+#define D2_CTL_STRIDE 0x2ec
+#define D2_CTL_V008(i) (*&((D2_CONTROL_GOLD*) d2_Controls)[(i)].resource_id)
+#define D2_CTL_V038(id) (((D2_CONTROL_GOLD*) d2_Controls)[(id)].value_028)
+#define D2_CTL_V03C(i) (((D2_CONTROL_GOLD*) d2_Controls)[(i)].value_02c)
+#define D2_CTL_V058(id) (((D2_CONTROL_GOLD*) d2_Controls)[(id)].value_048)
+#define D2_CTL_V05C(i) (((D2_CONTROL_GOLD*) d2_Controls)[(i)].value_04c)
+#define D2_CTL_V060(i) (*(int*) &((D2_CONTROL_GOLD*) d2_Controls)[(i)].unk_050[0])
+#define D2_CTL_V06C(id) (((D2_CONTROL_GOLD*) d2_Controls)[(id)].value_05c)
+#define D2_CTL_V070(i) (*(int*) &((D2_CONTROL_GOLD*) (d2_Controls))[(i)].unk_060[0])
+#define D2_CTL_V1CC(id) (*(int*) ((char*) &((D2_CONTROL_GOLD*) d2_Controls)[(id)] + 0x1bc))
+#define D2_CTL_V1DC(i) (((D2_CONTROL_GOLD*) d2_Controls)[(i)].value_1cc)
+#define D2_CTL_V1E0(i) (((D2_CONTROL_GOLD*) d2_Controls)[(i)].value_1d0)
+#define D2_CTL_V1F4_BITS(i) (((D2_CONTROL_GOLD*) (d2_Controls))[(i)].value_1e4.bits)
+#define D2_CTL_V1F4_REAL(i) (((D2_CONTROL_GOLD*) (d2_Controls))[(i)].value_1e4.real)
+#define D2_FORM_PAGE_IDX(d, f) ((d) * 171 + (f))
+#define D2_FORM_PAGE_STRIDE 0xab
+#define D2_MOVE_SLOT(r, p)                                                                                             \
+	d2_PositionControl((short) ((p)[-4] + ((short*) (r))[2]), (short) (((short*) (r))[3] + (p)[-3]), *(p))
+#define D2_SYNC_CTL D2_CONTROL_GOLD
+#define D2_WIN_FONT(w) (d2_Windows[(w)].font)
+#define D2_WIN_LEFT(w) ((w)->x)
+#define D2_WIN_MARGIN(win, side) (d2_Windows[(win)].margin[(side)])
+#define D2_WIN_SLOT_ID(obj) (*(int*) ((char*) d2_Windows + (obj) * 0x3c4 + 0x26c))
+#define D2_WIN_STRIDE 0x3c4
+#define D2_WIN_TOP(w) ((w)->y)
+#define D2_WIN_TYPE GuiWin
+#define DIALOG_BUTTON_OK 0
+#define ENTITY_RECORD_TABLE ((ENTITY_RECORD*) g_slot_table)
+#define ENTITY_SLOT_TABLE ((ENTITY_SLOT*) g_slot_table)
+#define ENTITY_TABLE g_slot_table
+#define EXCH_EMPTY ""
+#define EXCH_HOVER (*(char*) d2_HoverTextBuffer)
+#define EXCH_MARGIN(offset) (((GOLD_GUI_WINDOW*) ((char*) d2_Windows + offset_or_control_id))->margin[(offset) / 4])
+#define EXCH_PLAYER_ID (((ENTITY_SLOT*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id.s32)
+#define EXCH_PLAYER_LIST (((ENTITY_SLOT*) gm_EntitySlotTable)[gm_LocalPlayerSlot].linked_list_head)
+#define EXCH_VALUE54(id) (*(int*) &(*(D2_CONTROL_GOLD**) &d2_Controls)[id].unk_044[0])
+#define FLOOR_FLAGS_OFFSET 0x1c70
+#define FREIGABE_ENTITIES ((int) gm_EntitySlotTable)
+#define FREIGABE_REGIONS ((int) gm_TownTable + 0x54)
+#define GUILD_CONTROL(i) (((D2_CONTROL_GOLD*) d2_Controls)[i])
+#define GUILD_OBJECT(i) (*(unsigned char**) GUILD_CONTROL(i).unknown_2e8)
+#define GUILD_SELECTION(i) (((D2_RADIO_GROUP*) ((char*) d2_RadioGroups + 0x4))[i].sel)
+#define KERKERPLAN_FORM ((char*) "locations\\kerker\\kerkerplan")
+#define KREDIT_BUTTON (*(int*) ((char*) txt_TextEntries + 0x6374))
+#define KREDIT_ENTITIES ((char*) gm_EntitySlotTable)
+#define KREDIT_MARGIN(offset) (*(int*) (((int) d2_Windows + 0x398) + v + (offset)))
+#define KREDIT_REGIONS ((char*) ((char*) gm_TownTable + 0x54))
+#define LAYOUT_WINDOWS ((int) d2_Windows)
+#define MEISTER_WINDOW_HEIGHT (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->height)
+#define NEXT_OBJECT(object) (((D3_OBJECT_VIEW_GOLD*) (object))->f_1f0.p)
+#define NODE_FLAG_BIT 0x02
+#define OBJECT_ENTITY_OFF 0x200
+#define OBJECT_PARENT_OFF 0x1f8
+#define OFFICE_EXECUTE(e, r) amt_HandleOfficeAction(e, (unsigned int*) (r))
+#define RANSOM_ENTITY_ID(i) (((ENTITY_SLOT*) g_slot_table)[i].entity_id.s32)
+#define RESET_SELECTED_CONTROL d2_ResetSelectedControl
+#define SCENE_CONTEXT_STRIDE 0x3e0
+#define SEARCH_ROW_Y (i * 0x50 + 0x19)
+#define SELBOX_TINT_OFF 0x212
+#define SERMON_PLAYER ((char*) &((ENTITY_SLOT*) gm_EntitySlotTable)[gm_LocalPlayerSlot])
+#define SPEND_ENTITY(n) ((char*) &ENTITY_SLOT_TABLE[n])
+#define SPEND_ID(n) (ENTITY_SLOT_TABLE[n].entity_id.s32)
+#define SPEND_REGIONS g_7e3f94
+#define SPEND_SIDE(n) (ENTITY_SLOT_TABLE[n].side.u8)
+#define TRADE_FORM_WINDOW d2_Forms[0xc]
+#define TRADE_WINDOW_ALPHA 0x394
+#define WECHSEL_BUTTON1 (*(int*) ((char*) txt_TextEntries + 0x6418))
+#define WECHSEL_BUTTON2 (*(int*) ((char*) txt_TextEntries + 0xff58))
+#define WINDOW_INSETS 0x398
+#define WINDOW_STYLE(w) (*(short*) d2_Windows[w].unk_010)
+#define WINDOW_X (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->x)
+#define WINDOW_Y (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->y)
+#define WIRT_ENTITY_BASE ((int) g_slot_table)
+#define ZUNFT_CURRENT d2_CurrentElementId
+#define ZUNFT_ERROR ((int) txt_TextEntries[5766])
+#define ZUNFT_GENDER(n) (((ENTITY_SLOT*) gm_EntitySlotTable)[n].gender.u8)
+#define ZUNFT_GRADE(n) (((ENTITY_SLOT*) gm_EntitySlotTable)[n].grade.u8)
+#define d2_NoopTargetPickerCallback am_RunBuergermeisterUpgrade
+#define lpObjektePROT g_item_def_table
+#else
+#define ABLASS_ENTITY(n) (&((ENTITY_RECORD*) gm_EntitySlotTable)[n])
+#define ABLASS_ID(n) (*(int*) ((char*) ABLASS_ENTITY(n) + 4))
 #define ADDR_6AA164 ((int) "$C %i %ii %s zu$A %1S")
 #define ADDR_6AA17C ((int) "$C %i %ii %1s$A %1S ab")
 #define ADDR_6AA194 ((int) "$C %i %ii %1s$A %1S")
-#endif
-
-#if defined(REBREW_GOLD)
-#define GRID_PAGE_WINDOWS ((int*) (d2_Forms + 4))
-#endif
-
-#if !defined(REBREW_GOLD)
-#define GRID_PAGE_WINDOWS d2_FormPageWindows
-#endif
-#define ADDR_778D40 ((int) d2_WareInputLanes)
-#define ADDR_778D44 ((int) ((char*) d2_WareInputLanes + 0x04))
-/* A raw address here lets MSVC fold k * 0x14 into a scaled lea; native keeps the relocated operand. */
-#define ADDR_778D48 ((int) ((char*) d2_WareInputLanes + 0x08))
-#define ADDR_778D4C ((int) ((char*) d2_WareInputLanes + 0x0c))
-#define ADDR_778D50 ((int) ((char*) d2_WareInputLanes + 0x10))
-#define ADDR_778D9C ((int) ((char*) d2_WareInputLanes + 0x5c))
-#define ADDR_778DA0 ((int) d2_StockUiSlots)
-#define ADDR_778DAC ((int) ((char*) d2_StockUiSlots + 0x0c))
-#define ADDR_778DB0 ((int) ((char*) d2_StockUiSlots + 0x10))
-#define ADDR_779120 ((int) ((char*) d2_WareInputLanes + 0x3e0))
-#define ADDR_779124 ((int) ((char*) d2_WareInputLanes + 0x3e4))
-#define ADDR_779128 ((int) d2_WareOutputLanes)
-#define ADDR_77912C ((int) ((char*) d2_WareOutputLanes + 0x04))
-#define ADDR_779130 ((int) ((char*) d2_WareOutputLanes + 0x08))
-#define ADDR_779154 ((int) ((char*) d2_WareOutputLanes + 0x2c))
-#define ADDR_779158 ((int) ((char*) d2_WareOutputLanes + 0x30))
-#define ADDR_7796EC ((int) d2_TradeCartUiSlots + 0xc)
-#define ADDR_7796F0 ((int) d2_TradeCartUiSlots + 0x10)
-#define ADDR_7798AC ((int) d2_TradeCartUiSlots + 0x1cc)
-#define ADDR_7798B0 ((int) d2_TradeCartUiSlots + 0x1d0)
-
-#if defined(REBREW_GOLD)
-#define LAYOUT_PAGE_WINDOWS (d2_Forms + 4)
-#endif
-
-#if !defined(REBREW_GOLD)
-#define LAYOUT_PAGE_WINDOWS (&d2_FormPageWindows)
-#endif
-
-#if defined(REBREW_GOLD)
-#define LAYOUT_WINDOWS ((int) d2_Windows)
-#endif
-
-#if !defined(REBREW_GOLD)
-#define LAYOUT_WINDOWS ((int) &d2_Controls + 0xa0)
-#endif
-
-#if defined(REBREW_GOLD)
-#define D2_WIN_TYPE GuiWin
-#define D2_WIN_LEFT(w) ((w)->x)
-#define D2_WIN_TOP(w) ((w)->y)
-#define D2_FORM_PAGE_IDX(d, f) ((d) * 171 + (f))
-#define D2_WIN_SLOT_ID(obj) (*(int*) (d2_Windows + (obj) * 0x3c4 + 0x26c))
-#endif
-#define D2_ADD_VALUE_GAUGE d2_AddWindowValueGauge
-#define D2_SET_ELEM_FONT d2_SetElementFont
-#define D2_POS_CONTROL d2_PositionControl
-
-#if defined(REBREW_GOLD)
-#define D2_CTL_V070(i) (*(int*) &((D2_CONTROL_GOLD*) (d2_Controls))[(i)].unk_060[0])
-#define D2_CTL_V1F4_REAL(i) (((D2_CONTROL_GOLD*) (d2_Controls))[(i)].value_1e4.real)
-#endif
-
-#if !defined(REBREW_GOLD)
-#define D2_WIN_TYPE D2_WIN
-#define D2_WIN_LEFT(w) ((w)->left)
-#define D2_WIN_TOP(w) ((w)->top)
-#define D2_FORM_PAGE_IDX(d, f) ((d) * 175 + (f))
-#define D2_WIN_SLOT_ID(obj) (*(int*) (d2_Windows + (obj) * 0x3cc + 0x27c))
-#define D2_CTL_V070(i) (((D2_CONTROL_TL*) (d2_Controls))[(i)].value_070)
-#define D2_CTL_V1F4_REAL(i) (((D2_CONTROL_TL*) (d2_Controls))[(i)].value_1f4.real)
-#endif
-
-#if defined(REBREW_GOLD)
-#define D2_FORM_PAGE_STRIDE 0xab
-#define D2_WIN_STRIDE 0x3c4
-#define D2_CTL_STRIDE 0x2ec
-#define D2_CTL_HIDE_OFF 0x38
-#define D2_MOVE_SLOT(r, p)                                                                                             \
-	d2_PositionControl((short) ((p)[-4] + ((short*) (r))[2]), (short) (((short*) (r))[3] + (p)[-3]), *(p))
-#endif
-
-#if !defined(REBREW_GOLD)
-#define D2_FORM_PAGE_STRIDE 0xaf
-#define D2_WIN_STRIDE 0x3cc
-#define D2_CTL_STRIDE 0x2f4
-#define D2_CTL_HIDE_OFF 0x48
-#define D2_MOVE_SLOT(r, p) d2_PositionControl((r)[1] + (p)[-4], (r)[2] + (p)[-3], *(p))
-#endif
-#define lc_Collect lc_CollectVegetationObjects
-#define lc_WalkScene d3_VisitSceneObjects
-
-#if defined(REBREW_GOLD)
-#define FIRST_CHILD 0x1f8
-#define NEXT_OBJECT(object) (((D3_OBJECT_VIEW_GOLD*) (object))->f_1f0.p)
-#endif
-
-#if !defined(REBREW_GOLD)
-#define FIRST_CHILD 0x1fc
-#define NEXT_OBJECT(object) (((D3_OBJECT_VIEW_TL*) (object))->naechstes.p)
-#endif
-#define lc_RenderState d3_SelectSceneContext
-#define lc_ScenePoint d3_TransformPoint
-#define lc_SavedRender d3_CurrentContextIndex
-
-#if defined(REBREW_GOLD)
-#define CAM_VIS_OFF 0x211
-#define SELBOX_TINT_OFF 0x212
-#define NODE_FLAG_BIT 0x02
-#endif
-
-#if !defined(REBREW_GOLD)
+#define AMT_BUTTON1 ((int) txt_TextEntries[TXT_AMT_BUTTON1])
+#define AMT_BUTTON2 ((int) txt_TextEntries[TXT_AMT_BUTTON2])
+#define AMT_BUTTON3 ((int) txt_TextEntries[TXT_AMT_BUTTON3])
 #define CAM_VIS_OFF 0x214
-#define SELBOX_TINT_OFF 0x215
-#define NODE_FLAG_BIT 0x80
-#endif
-#define ADDR_67F0C0 ((int) "%sgebaeude/*%s_%c.ogr")
-#define ADDR_6AA298 "BAUEN\\GEB_BAUEN"
-#define ADDR_7F4E06 ((int) gm_EntitySlotTable + 0x166)
-#define BUILD_MENU_NAMES ((int) txt_TextEntries + 0x1238)
-#define D2_GET_FORM_WIN d2_GetFormWindow
-#define D2_CREATE_SCROLLBAR d2_CreateWindowScrollbar
-#define GM_CAN_BUILD gm_CanBuildBuildingType
-
-#if defined(REBREW_GOLD)
-#define D2_CTL_V038(id) (((D2_CONTROL_GOLD*) d2_Controls)[(id)].value_028)
-#define D2_CTL_DISABLED(id) (((D2_CONTROL_GOLD*) d2_Controls)[(id)].hidden)
-#define D2_CTL_V058(id) (((D2_CONTROL_GOLD*) d2_Controls)[(id)].value_048)
-#define D2_CTL_V06C(id) (((D2_CONTROL_GOLD*) d2_Controls)[(id)].value_05c)
-#define D2_CTL_V1CC(id) (*(int*) ((char*) &((D2_CONTROL_GOLD*) d2_Controls)[(id)] + 0x1bc))
-#endif
-
-#if !defined(REBREW_GOLD)
-#define D2_CENTER_DLG d2_CenterDialogWindows
-#define D2_DESTROY_FORM d2_DestroyForm
-#define D2_CTL_V038(id) (*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[(id)].value_038)))
+#define CONFIRM_OWNER_ID (((ENTITY_RECORD*) gm_EntitySlotTable)[((BUILDING_RECORD*) who)->slot_index.u16].entity_id)
+#define CURRENT_WINDOW_WIDTH (*(int*) (d2_CurrentWindow + 0xc))
 #define D2_CTL_DISABLED(id) (*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[(id)].disabled)))
+#define D2_CTL_FLAGS1D0(i) (((D2_CONTROL_TL*) d2_Controls)[(i)].flags_1d0)
+#define D2_CTL_HIDE_OFF 0x48
+#define D2_CTL_NAME(i) ((char*) &((D2_CONTROL_TL*) d2_Controls)[(i)] + 0xcc)
+#define D2_CTL_STRIDE 0x2f4
+#define D2_CTL_V008(i) (*&((D2_CONTROL_TL*) d2_Controls)[(i)].value_008)
+#define D2_CTL_V038(id) (*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[(id)].value_038)))
+#define D2_CTL_V03C(i) (((D2_CONTROL_TL*) d2_Controls)[(i)].value_03c)
 #define D2_CTL_V058(id) (*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[(id)].value_058)))
+#define D2_CTL_V05C(i) (((D2_CONTROL_TL*) d2_Controls)[(i)].value_05c)
+#define D2_CTL_V060(i) (((D2_CONTROL_TL*) d2_Controls)[(i)].value_060)
 #define D2_CTL_V06C(id) (*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[(id)].value_06c)))
+#define D2_CTL_V070(i) (((D2_CONTROL_TL*) (d2_Controls))[(i)].value_070)
 #define D2_CTL_V1CC(id) (*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[(id)].value_1cc)))
-#endif
-#define PRODUCTION_FORM_PATH "Handel\\Handel_PRODUKTION"
-
-#if defined(REBREW_GOLD)
-#define D2_WIN_MARGIN(win, side) (d2_Windows[(win)].margin[(side)])
-#endif
-
-#if !defined(REBREW_GOLD)
+#define D2_CTL_V1DC(i) (((D2_CONTROL_TL*) d2_Controls)[(i)].value_1dc)
+#define D2_CTL_V1E0(i) (((D2_CONTROL_TL*) d2_Controls)[(i)].value_1e0)
+#define D2_CTL_V1F4_BITS(i) (((D2_CONTROL_TL*) (d2_Controls))[(i)].value_1f4.bits)
+#define D2_CTL_V1F4_REAL(i) (((D2_CONTROL_TL*) (d2_Controls))[(i)].value_1f4.real)
+#define D2_FORM_PAGE_IDX(d, f) ((d) * 175 + (f))
+#define D2_FORM_PAGE_STRIDE 0xaf
+#define D2_MOVE_SLOT(r, p) d2_PositionControl((r)[1] + (p)[-4], (r)[2] + (p)[-3], *(p))
+#define D2_SYNC_CTL D2_CONTROL_TL
+#define D2_WIN_FONT(w) (*(int*) (((int) d2_Windows + 0x28c) + (w) * 0x3cc))
+#define D2_WIN_LEFT(w) ((w)->left)
 #define D2_WIN_MARGIN(win, side) (((int (*)[243])((char*) d2_Windows + 0x3a0))[(win)][(side) + 2])
-#define D2_INIT_PBAR d2_InitPlayerBar
-#define D2_DRAW_FRAME d2_DrawPanelFrame
-#endif
-#define PROD_ENTITY_BASE ((int) gm_EntitySlotTable)
-
-#if defined(REBREW_GOLDDETL)
-#define BRIBERY_VA(tl, de) (de)
-#endif
-
-#if !defined(REBREW_GOLDDETL)
-#define BRIBERY_VA(tl, de) (tl)
-#endif
-
-#if defined(REBREW_GOLD)
-#define BRIBERY_ENTITY_BEGIN ((int) gm_EntitySlotTable + 0x4)
-#define BRIBERY_ENTITY_END ((int) &gm_EntitySlotTable + 0x65404)
-#endif
-
-#if !defined(REBREW_GOLD)
-#define BRIBERY_ENTITY_BEGIN BRIBERY_VA(((int) gm_EntitySlotTable + 0x4), ((int) gm_EntitySlotTable + 0x4))
-#define BRIBERY_ENTITY_END BRIBERY_VA(((int) &gm_EntitySlotTable + 0x65404), ((int) &gm_EntitySlotTable + 0x65404))
-#endif
-
-#if defined(REBREW_GOLD)
-#define SEARCH_ROW_Y (i * 0x50 + 0x19)
-#endif
-
-#if !defined(REBREW_GOLD)
-#define SEARCH_ROW_Y dlg
-#endif
-#define ADDR_679060 ((int) str_fmt_s)
-#define ADDR_14A79C0 ((int) txt_TextEntries + 0x26a0)
-#define ADDR_7F4CA0 ((int) gm_EntitySlotTable)
-#define ADDR_85A0A4 ((int) g_entity_base + 0x4)
-#define ADDR_14AB324 ((int) txt_TextEntries + 0x6004)
-#define ADDR_774654 ((int) &d2_DialogCloseRequested)
-
-#if !defined(REBREW_GOLD)
-#define HE_ACTION_d2_RunHandelSuchenDialog HE_ACTION
-#define ADDR_6A9750 "HANDEL\\HANDEL_SUCHEN"
-#define D2_SET_ENABLED d2_SetElementEnabled
-#endif
-
-#if defined(REBREW_GOLD)
-#define RESIDENCE_WINDOW_WIDTH (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->width)
-#endif
-
-#if !defined(REBREW_GOLD)
-#define RESIDENCE_WINDOW_WIDTH (*(int*) (d2_CurrentWindow + 0xc))
-#endif
-
-#if defined(REBREW_GOLD)
-#define MEISTER_WINDOW_WIDTH (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->width)
-#define MEISTER_WINDOW_HEIGHT (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->height)
-#endif
-#define MEISTER_ADD_GAUGE d2_AddWindowValueGauge
-
-#if defined(REBREW_GOLD)
-#define MEISTER_CONFIRM_ACTION 0
-#endif
-
-#if !defined(REBREW_GOLD)
-#define MEISTER_WINDOW_WIDTH (*(int*) (d2_CurrentWindow + 0xc))
+#define D2_WIN_SLOT_ID(obj) (*(int*) ((char*) d2_Windows + (obj) * 0x3cc + 0x27c))
+#define D2_WIN_STRIDE 0x3cc
+#define D2_WIN_TOP(w) ((w)->top)
+#define D2_WIN_TYPE D2_WIN
+#define DIALOG_BUTTON_OK 2
+#define ENTITY_RECORD_TABLE ((ENTITY_RECORD*) gm_EntitySlotTable)
+#define ENTITY_SLOT_TABLE ((ENTITY_SLOT*) gm_EntitySlotTable)
+#define ENTITY_TABLE gm_EntitySlotTable
+#define EXCH_EMPTY (*(char (*)[1]) & str_empty)
+#define EXCH_HOVER (d2_HoverTextBuffer[0])
+#define EXCH_MARGIN(offset) (*(int*) &((D2_WIN*) d2_Windows)[d2_CurrentWindowId].pad3a8[offset])
+#define EXCH_PLAYER_ID (*(int*) (gm_LocalPlayerSlot * 0x21c + gm_EntityIdField))
+#define EXCH_PLAYER_LIST (*(int*) (gm_LocalPlayerSlot * 0x21c + ((int) (gm_EntitySlotTable + 0x178))))
+#define EXCH_VALUE54(id) (((D2_CONTROL_TL*) d2_Controls)[id].value_054)
+#define FLOOR_FLAGS_OFFSET 0x8036
+#define FREIGABE_ENTITIES ((int) &gm_EntitySlotTable)
+#define FREIGABE_REGIONS ((int) &gm_TownRegionTable)
+#define GUILD_OBJECT(i) (*(unsigned char**) &((D2_CONTROL_TL*) d2_Controls)[i].associated_object)
+#define GUILD_SELECTION(i) (g_102cbc4[i].sel)
+#define KERKERPLAN_FORM "locations\\kerker\\kerkerplan"
+#define KREDIT_BUTTON ((int) txt_TextEntries[TXT_KREDIT_BUTTON])
+#define KREDIT_ENTITIES gm_EntitySlotTable
+#define KREDIT_MARGIN(offset) (*(int*) &((D2_WIN*) d2_Windows)[d2_CurrentWindowId].pad3a8[offset])
+#define KREDIT_REGIONS gm_TownRegionTable
+#define LAYOUT_WINDOWS ((int) &d2_Controls + 0xa0)
 #define MEISTER_WINDOW_HEIGHT (*(int*) (d2_CurrentWindow + 0x10))
-#define MEISTER_CONFIRM_ACTION 2
-#endif
-
-#if defined(REBREW_GOLD)
-#define WEINKELLER_OK_ACTION 0
-#endif
-
-#if !defined(REBREW_GOLD)
-#define WEINKELLER_OK_ACTION 2
-#endif
-
-#if defined(REBREW_GOLD)
-#define WIRT_ENTITY_BASE ((int) g_slot_table)
-#endif
-#define WIRT_ENTITY_ACTIVE (WIRT_ENTITY_BASE + 8)
-#define WIRT_INTRO_FORM ((int) "locations\\wirtshaus\\WSIntro")
-#define WIRT_GAME_FORM ((int) "locations\\wirtshaus\\WS")
-#define WIRT_FRAME_CALLBACK ((int) d2_ShowWirtshausDialog)
-#define WIRT_CHOICE_ID ((int) &d2_CurrentElementId)
-#define WIRT_EMPTY_TEXT ((int) str_dollar_C)
-
-#if defined(REBREW_GOLD)
-#define offer_fields_after_price ((int*) (frame + 0x04))
-#define offer_price (*(unsigned int*) (frame + 0x00))
-#define first_dice_option_text (*(char*) (dice_frame + 0x0c))
-#define second_dice_option_text (*(char*) (dice_frame + 0x118))
-#define third_dice_option_text (*(char*) (dice_frame + 0x224))
-#define buyer_dice_player ((int*) (frame + 0x30))
-#define dice_options ((int*) (dice_frame))
-#define local_dice_player ((int*) decline_offer_item_id)
-#define seller_dice_action (*(unsigned int*) (frame + 0x28))
-#define buyer_dice_action (*(unsigned int*) (frame + 0x4c))
-#define round_payout (*(unsigned int*) (frame + 0x54))
-#define second_dice_option_item_id (*(unsigned int*) (dice_frame + 0x10c))
-#define second_dice_option_action (*(unsigned int*) (dice_frame + 0x110))
-#define second_dice_option_aux (*(unsigned int*) (dice_frame + 0x114))
-#define third_dice_option_item_id (*(unsigned int*) (dice_frame + 0x218))
-#define third_dice_option_action (*(unsigned int*) (dice_frame + 0x21c))
-#define third_dice_option_aux (*(unsigned int*) (dice_frame + 0x220))
-#endif
-
-#if !defined(REBREW_GOLD)
-#define WIRT_ENTITY_BASE ((int) gm_EntitySlotTable)
-#define WIRT_LOCAL_ACTIVE (*(char*) ((unsigned int) (*&gm_LocalPlayerSlot) * 0x21c + WIRT_ENTITY_ACTIVE))
-#endif
-#define EVIDENCE_FORM "locations\\Wirtshaus\\DUNKLEECKE"
-
-#if defined(REBREW_GOLD)
-#define EVIDENCE_WINDOW_WIDTH (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->width)
-#endif
-#define EVIDENCE_LOG "buy dunkle ecke"
-#define EVIDENCE_GONE_MESSAGE "$Z$NDiese Information steht nicht mehr zum verkauf!"
-
-#if defined(REBREW_GOLD)
-#define EVIDENCE_CALLBACK ((void*) d2_RunDunkleEckeOwnerDialog)
-#endif
-#define EVIDENCE_BOUNDS d2_InitWindowBounds
-
-#if !defined(REBREW_GOLD)
-#define EVIDENCE_WINDOW_WIDTH (*(int*) (d2_CurrentWindow + 0xc))
-#define EVIDENCE_CALLBACK d2_RunDunkleEckeOwnerDialog
-#endif
-
-#if defined(REBREW_GOLD)
-#define TRADE_FORM_WINDOW d2_Forms[0xc]
-#define TRADE_WINDOW_ALPHA 0x394
-#define TRADE_WINDOW_MARGINS 0x398
-#endif
-
-#if !defined(REBREW_GOLD)
+#define NEXT_OBJECT(object) (((D3_OBJECT_VIEW_TL*) (object))->naechstes.p)
+#define NODE_FLAG_BIT 0x80
+#define OBJECT_ENTITY_OFF 0x204
+#define OBJECT_PARENT_OFF 0x1fc
+#define OFFICE_EXECUTE(e, r) amt_HandleOfficeAction(e, (Req_d2_RunOfficeDismissalDialog*) (r))
+#define RANSOM_ENTITY_ID(i) (*(int*) (gm_EntityIdField + (i) * 0x21c))
+#define RESET_SELECTED_CONTROL d2_ClearSelectedControl
+#define SCENE_CONTEXT_STRIDE 0x3dc
+#define SEARCH_ROW_Y dlg
+#define SELBOX_TINT_OFF 0x215
+#define SERMON_PLAYER ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot])
+#define SPEND_ENTITY(n) ((char*) ((n) * 0x21c + (int) gm_EntitySlotTable))
+#define SPEND_ID(n) (*(int*) ((n) * 0x21c + (int) gm_EntityIdField))
+#define SPEND_REGIONS gm_TownRegionTable
+#define SPEND_SIDE(n) (*(unsigned char*) (gm_EntityIdField + (n) * 0x21c + 8))
 #define TRADE_FORM_WINDOW g_103814c
 #define TRADE_WINDOW_ALPHA 0x3a4
-#define TRADE_WINDOW_MARGINS 0x3a8
+#define WECHSEL_BUTTON1 ((int) txt_TextEntries[TXT_WECHSEL_BUTTON1])
+#define WECHSEL_BUTTON2 ((int) txt_TextEntries[TXT_WECHSEL_BUTTON2])
+#define WINDOW_INSETS 0x3a8
+#define WINDOW_STYLE(w) (d2_Windows[w].style)
+#define WINDOW_X (*(int*) (d2_CurrentWindow + 4))
+#define WINDOW_Y (*(int*) (d2_CurrentWindow + 8))
+#define WIRT_ENTITY_BASE ((int) gm_EntitySlotTable)
+#define ZUNFT_CURRENT (*(int*) &d2_CurrentElementId)
+#define ZUNFT_ERROR ((int) txt_TextEntries[TXT_ACTION_FAILED_MESSAGE])
+#define ZUNFT_GENDER(n) (((ENTITY_RECORD*) gm_EntitySlotTable)[n].gender)
+#define ZUNFT_GRADE(n) (((ENTITY_RECORD*) gm_EntitySlotTable)[n].role_flags[4])
 #endif
-
 #if !defined(REBREW_GOLDDETL)
 #define MARKER_FORMAT "dummy_%s"
 #define MARKER_MODEL "sp_STADTPUNKT_K"
 #define MARKER_ANIMATION "sonstiges\\STADTPUNKT_ANM_K.baf"
 #endif
-
-#if defined(REBREW_GOLD)
-/* Parent and entity of a scene object. */
-#define OBJECT_PARENT_OFF 0x1f8
-#define OBJECT_ENTITY_OFF 0x200
-#endif
-
-#if !defined(REBREW_GOLD)
-/* Parent and entity of a scene object. */
-#define OBJECT_PARENT_OFF 0x1fc
-#define OBJECT_ENTITY_OFF 0x204
-#endif
-
-#if defined(REBREW_GOLD)
-#define DIALOG_BUTTON_OK 0
-#endif
-
-#if !defined(REBREW_GOLD)
-#define DIALOG_BUTTON_OK 2
-#endif
-
 #if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
 #define gm_SumContainerCredits gm_SumQueryEntryValues
 #endif
-#define VA_5A4030 ((int) d2_RunWeinschrankMenu)
-
-#if defined(REBREW_GOLD)
-#define CURRENT_WINDOW_WIDTH (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->width)
-#endif
-
-#if !defined(REBREW_GOLD)
-#define CURRENT_WINDOW_WIDTH (*(int*) (d2_CurrentWindow + 0xc))
-#endif
-
-#if defined(REBREW_GOLD)
-#define WINDOW_STYLE(w) (*(short*) d2_Windows[w].unk_010)
-#endif
-
-#if !defined(REBREW_GOLD)
-#define WINDOW_STYLE(w) (d2_Windows[w].style)
-#endif
-#define FREIGABE_FORM "locations\\geldleihe\\geldleihe_KreditFreigabe"
-
-#if defined(REBREW_GOLD)
-#define FREIGABE_REGIONS ((int) gm_TownTable + 0x54)
-#endif
-#define FREIGABE_PENDING d2_PendingTradeCartCostDelta
-
-#if defined(REBREW_GOLD)
-#define FREIGABE_ACCEPT 0
-#define FREIGABE_ENTITIES ((int) gm_EntitySlotTable)
-#endif
-
-#if !defined(REBREW_GOLD)
-#define FREIGABE_REGIONS ((int) &gm_TownRegionTable)
-#define FREIGABE_ACCEPT 2
-#define FREIGABE_ENTITIES ((int) &gm_EntitySlotTable)
-#endif
-#define KREDIT_FRAME d2_DrawPanelFrame
-#define KREDIT_WINDOW d2_GetFormWindow
-#define KREDIT_SCROLL d2_CreateWindowScrollbar
-#define KREDIT_FORM "locations\\geldleihe\\geldleihe_KreditGeber"
-
-#if defined(REBREW_GOLD)
-#define KREDIT_MARGIN(offset) (*(int*) (((int) d2_Windows + 0x398) + v + (offset)))
-#define KREDIT_BUTTON (*(int*) ((char*) txt_TextEntries + 0x6374))
-#define KREDIT_ENTITIES ((char*) gm_EntitySlotTable)
-#define KREDIT_REGIONS ((char*) ((char*) gm_TownTable + 0x54))
-#define KREDIT_ACCEPT 0
-#endif
-
-#if !defined(REBREW_GOLD)
-#define KREDIT_MARGIN(offset) (*(int*) &((D2_WIN*) d2_Windows)[d2_CurrentWindowId].pad3a8[offset])
-#define KREDIT_BUTTON ((int) txt_TextEntries[TXT_KREDIT_BUTTON])
-#define KREDIT_ENTITIES gm_EntitySlotTable
-#define KREDIT_REGIONS gm_TownRegionTable
-#define KREDIT_ACCEPT 2
-#endif
-
-#if defined(REBREW_GOLD)
-#define CONTROL_X(id) (d2_Controls[id].x)
-#define WINDOW_Y (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->y)
-#endif
-
-#if !defined(REBREW_GOLD)
-#define CONTROL_X(id) (((D2_CONTROL_TL*) d2_Controls)[id].x)
-#define WINDOW_Y (*(int*) (d2_CurrentWindow + 8))
-#endif
-#define ADDR_7F4E18 ((int) (gm_EntitySlotTable + 0x178))
-#define EXCH_TOOLTIP (*(char**) ((char*) txt_TextEntries + 0x63dc))
-#define EXCH_SAME_CURRENCY (*(char**) ((char*) txt_TextEntries + 0x63f0))
-#define EXCH_SUCCESS (*(char**) ((char*) txt_TextEntries + 0x63f8))
-#define EXCH_FRAME d2_DrawPanelFrame
-#define EXCH_VISIBLE d2_SetSlotVisibility
-
-#if defined(REBREW_GOLD)
-#define EXCH_CLEAR d2_ResetSelectedControl
-#endif
-#define EXCH_FORM "locations\\geldleihe\\geldleihe_Wechsel"
-
-#if defined(REBREW_GOLD)
-#define EXCH_EMPTY ""
-#endif
-#define EXCH_LOG "kredit"
-#define EXCH_REGIONS ((int) (gm_TownTable + 0x54))
-
-#if defined(REBREW_GOLD)
-#define EXCH_PLAYER_ID (((ENTITY_SLOT*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id.s32)
-#define EXCH_PLAYER_LIST (((ENTITY_SLOT*) gm_EntitySlotTable)[gm_LocalPlayerSlot].linked_list_head)
-#define EXCH_HOVER (*(char*) d2_HoverTextBuffer)
-#define EXCH_CONTROLS (*(D2_CONTROL_GOLD**) &d2_Controls)
-#define EXCH_X(id) (EXCH_CONTROLS[id].x)
-#define EXCH_Y(id) (EXCH_CONTROLS[id].y)
-#define EXCH_HEIGHT(id) (EXCH_CONTROLS[id].height)
-#define EXCH_FONT(id) (EXCH_CONTROLS[id].font)
-#define EXCH_VALUE54(id) (*(int*) &EXCH_CONTROLS[id].unk_044[0])
-#define EXCH_WINDOW_X (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->x)
-#define EXCH_WINDOW_Y (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->y)
-#define EXCH_MARGIN(offset) (((GOLD_GUI_WINDOW*) ((char*) d2_Windows + offset_or_control_id))->margin[(offset) / 4])
-#endif
-
-#if !defined(REBREW_GOLD)
-#define EXCH_CLEAR d2_ClearSelectedControl
-#define EXCH_EMPTY str_empty
-#define EXCH_PLAYER_ID (*(int*) (gm_LocalPlayerSlot * 0x21c + gm_EntityIdField))
-#define EXCH_PLAYER_LIST (*(int*) (gm_LocalPlayerSlot * 0x21c + ADDR_7F4E18))
-#define EXCH_HOVER (d2_HoverTextBuffer[0])
-#define EXCH_X(id) (((D2_CONTROL_TL*) d2_Controls)[id].x)
-#define EXCH_Y(id) (((D2_CONTROL_TL*) d2_Controls)[id].y)
-#define EXCH_HEIGHT(id) (((D2_CONTROL_TL*) d2_Controls)[id].height)
-#define EXCH_FONT(id) (((D2_CONTROL_TL*) d2_Controls)[id].font)
-#define EXCH_VALUE54(id) (((D2_CONTROL_TL*) d2_Controls)[id].value_054)
-#define EXCH_WINDOW_X (*(int*) (d2_CurrentWindow + 4))
-#define EXCH_WINDOW_Y (*(int*) (d2_CurrentWindow + 8))
-#define EXCH_MARGIN(offset) (*(int*) &((D2_WIN*) d2_Windows)[d2_CurrentWindowId].pad3a8[offset])
-#endif
-
-#if defined(REBREW_GOLD)
-#define WECHSEL_ACCEPT 0
-#endif
-#define WECHSEL_VALUE d2_SetElementValue
-
-#if !defined(REBREW_GOLD)
-#define WECHSEL_ACCEPT 2
-#endif
-#define CONFIRM_FORM "locations\\geldleihe\\geldleihe_WechselGeldbote"
-#define CONFIRM_FEE 0.03
-
-#if defined(REBREW_GOLD)
-#define CONFIRM_ACCEPT 0
-#define CONFIRM_OWNER_ID (((ENTITY_SLOT*) g_slot_table)[((BUILDING_RECORD*) who)->slot_index.u16].entity_id.s32)
-#endif
-
-#if !defined(REBREW_GOLD)
-#define CONFIRM_ACCEPT 2
-#define CONFIRM_OWNER_ID (((ENTITY_RECORD*) gm_EntitySlotTable)[((BUILDING_RECORD*) who)->slot_index.u16].entity_id)
-#endif
-#define WECHSEL_EMPTY str_empty
-
-#if defined(REBREW_GOLD)
-#define WECHSEL_BUTTON1 (*(int*) ((char*) txt_TextEntries + 0x6418))
-#define WECHSEL_BUTTON2 (*(int*) ((char*) txt_TextEntries + 0xff58))
-#endif
-#define WECHSEL_FRAME d2_DrawPanelFrame
-#define WECHSEL_TEXT d2_ShowTxt
-#define WECHSEL_VISIBLE d2_SetSlotVisibility
-
-#if defined(REBREW_GOLD)
-#define WECHSEL_CLEAR d2_ResetSelectedControl
-#define WECHSEL_X(id) (((D2_CONTROL_GOLD*) d2_Controls)[id].x)
-#define WECHSEL_Y(id) (((D2_CONTROL_GOLD*) d2_Controls)[id].y)
-#define WECHSEL_HEIGHT(id) (((D2_CONTROL_GOLD*) d2_Controls)[id].height)
-#define WECHSEL_FONT(id) (((D2_CONTROL_GOLD*) d2_Controls)[id].font)
-#define WECHSEL_WINDOW_X (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->x)
-#define WECHSEL_WINDOW_Y (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->y)
-#define WECHSEL_MARGIN(n) (((GOLD_GUI_WINDOW*) d2_Windows)[i].margin[n])
-#endif
-
-#if !defined(REBREW_GOLD)
-#define WECHSEL_BUTTON1 ((int) txt_TextEntries[TXT_WECHSEL_BUTTON1])
-#define WECHSEL_BUTTON2 ((int) txt_TextEntries[TXT_WECHSEL_BUTTON2])
-#define WECHSEL_CLEAR d2_ClearSelectedControl
-#define WECHSEL_X(id) (((D2_CONTROL_TL*) d2_Controls)[id].x)
-#define WECHSEL_Y(id) (((D2_CONTROL_TL*) d2_Controls)[id].y)
-#define WECHSEL_HEIGHT(id) (((D2_CONTROL_TL*) d2_Controls)[id].height)
-#define WECHSEL_FONT(id) (((D2_CONTROL_TL*) d2_Controls)[id].font)
-#define WECHSEL_WINDOW_X (*(int*) (d2_CurrentWindow + 4))
-#define WECHSEL_WINDOW_Y (*(int*) (d2_CurrentWindow + 8))
-#define WECHSEL_MARGIN(n) (*(int*) (((int) d2_Windows + 0x3a8) + i * 0x3cc + (n) * 4))
-#endif
-#define WECHSEL_SELF ((void*) d2_RunGeldleiheWechselDialog)
-
-#if defined(REBREW_GOLDDETL)
-#define WEALTH_VA(tl, de) (de)
-#endif
-
-#if !defined(REBREW_GOLDDETL)
-#define WEALTH_VA(tl, de) (tl)
-#endif
-
-#if defined(REBREW_GOLD)
-/* Offset of the four window insets. */
-#define WINDOW_INSETS 0x398
-#endif
-
-#if !defined(REBREW_GOLD)
-/* Offset of the four window insets. */
-#define WINDOW_INSETS 0x3a8
-#endif
-#define VISIT_MSG ((int) &gm_VisitMessage)
-#define VISIT_FLAGS ((int) &d3_Universes + 0x3d5)
-
-#if !defined(REBREW_GOLD)
-#define VISIT_STRIDE 0x3dc
-#endif
-
-#if defined(REBREW_GOLD)
-#define VISIT_STRIDE 0x3e0
-#endif
-#define FLOOR_MODE_ADDRESS ((int) &d3_TerrainDetailSetting)
-#define INTERIOR_RESET_ADDRESS ((int) &d3_LastSceneScriptTick)
-#define ACTIVE_SKY_ADDRESS ((int) &d3_ActiveSky)
-
-#if defined(REBREW_GOLD)
-#define SCENE_CONTEXT_STRIDE 0x3e0
-#define FLOOR_FLAGS_OFFSET 0x1c70
-#endif
-
-#if !defined(REBREW_GOLD)
-#define SCENE_CONTEXT_STRIDE 0x3dc
-#define FLOOR_FLAGS_OFFSET 0x8036
-#endif
-#define CONTEXT_SKY_BASE ((int) &d3_Universes + 0xb8)
-#define CONTEXT_SLOT_FLAG_BASE ((int) &d3_Universes + 0x3d5)
-#define OBJEKT_SCENE_DIRTY_FLAGS (((int) &d3_Universes + 0x3d5))
-
-#if defined(REBREW_GOLD)
-#define OBJEKT_SCENE_STRIDE 0x3e0
-#endif
-
-#if !defined(REBREW_GOLD)
-#define OBJEKT_SCENE_STRIDE 0x3dc
-#endif
-#define HOUSES 768
-
-#if defined(REBREW_GOLD)
-#define AMT_ENTITIES ((ENTITY_RECORD*) g_slot_table)
-#endif
-#define AMT_FORM "locations\\rathaus\\amtsbewerbung2"
-
-#if defined(REBREW_GOLD)
-#define AMT_BUTTON1 ((int) txt_TextEntries[6664])
-#define AMT_BUTTON2 ((int) txt_TextEntries[6665])
-#define AMT_BUTTON3 ((int) txt_TextEntries[6666])
-#define AMT_WINDOW_WIDTH (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->width)
-#endif
-
-#if !defined(REBREW_GOLD)
-#define AMT_ENTITIES ((ENTITY_RECORD*) gm_EntitySlotTable)
-#define AMT_BUTTON1 ((int) txt_TextEntries[TXT_AMT_BUTTON1])
-#define AMT_BUTTON2 ((int) txt_TextEntries[TXT_AMT_BUTTON2])
-#define AMT_BUTTON3 ((int) txt_TextEntries[TXT_AMT_BUTTON3])
-#define AMT_WINDOW_WIDTH (((int*) d2_CurrentWindow)[3])
-#endif
-
-#if defined(REBREW_GOLD)
-/* The Gold linker folded equal functions. */
-#define d2_NoopTargetPickerCallback am_RunBuergermeisterUpgrade
-#endif
-/* SIZE 0x14 */
-#define MAX5AA1(a, b) ((a) > (b) ? (a) : (b))
-
-#if defined(REBREW_GOLD)
-#define ZUNFT_ENTITIES ((ENTITY_RECORD*) g_slot_table)
-#endif
-#define ZUNFT_FORM "LOCATIONS\\ZUNFTHAUS\\LEVEL1"
-
-#if defined(REBREW_GOLD)
-#define ZUNFT_ERROR ((int) txt_TextEntries[5766])
-#endif
-#define ZUNFT_BUTTON1 txt_TextEntries[5701]
-#define ZUNFT_BUTTON2 txt_TextEntries[5702]
-#define ZUNFT_BUTTON3 txt_TextEntries[5703]
-#define ZUNFT_BOUNDS d2_InitWindowBounds
-
-#if defined(REBREW_GOLD)
-#define ZUNFT_CURRENT d2_CurrentElementId
-#define ZUNFT_FLAG(id) ((*(D2_CONTROL_GOLD**) &d2_Controls)[id].value_04c)
-#define ZUNFT_SELECTED(id) ((*(D2_CONTROL_GOLD**) &d2_Controls)[id].value_02c)
-#define ZUNFT_GENDER(n) (((ENTITY_SLOT*) gm_EntitySlotTable)[n].gender.u8)
-#define ZUNFT_GRADE(n) (((ENTITY_SLOT*) gm_EntitySlotTable)[n].grade.u8)
-#endif
-
-#if !defined(REBREW_GOLD)
-#define ZUNFT_ENTITIES ((ENTITY_RECORD*) gm_EntitySlotTable)
-#define ZUNFT_ERROR ((int) txt_TextEntries[TXT_ACTION_FAILED_MESSAGE])
-#define ZUNFT_CURRENT (*(int*) &d2_CurrentElementId)
-#define ZUNFT_FLAG(id) (((D2_CONTROL_TL*) *(void**) &d2_Controls)[id].value_05c)
-#define ZUNFT_SELECTED(id) (((D2_CONTROL_TL*) *(void**) &d2_Controls)[id].value_03c)
-#define ZUNFT_GENDER(n) (((ENTITY_RECORD*) gm_EntitySlotTable)[n].gender)
-#define ZUNFT_GRADE(n) (((ENTITY_RECORD*) gm_EntitySlotTable)[n].role_flags[4])
-#endif
-#define DISMISS_FORM "LOCATIONS\\ZUNFTHAUS\\LEVEL3"
-
-#if defined(REBREW_GOLD)
-#define DISMISS_ACCEPT 0
-#define DISMISS_ENTITIES ((ENTITY_SLOT*) g_slot_table)
-#endif
-#define DISMISS_BOUNDS d2_InitWindowBounds
-
-#if defined(REBREW_GOLD)
-#define DISMISS_EXECUTE(e, r) amt_HandleOfficeAction(e, (unsigned int*) (r))
-#endif
-
-#if !defined(REBREW_GOLD)
-#define DISMISS_ACCEPT 2
-#define DISMISS_ENTITIES ((ENTITY_SLOT*) gm_EntitySlotTable)
-#define DISMISS_EXECUTE(e, r) amt_HandleOfficeAction(e, r)
-#endif
-#define DISCORD_FORM "LOCATIONS\\ZUNFTHAUS\\LEVEL3"
-
-#if defined(REBREW_GOLD)
-#define DISCORD_ACCEPT 0
-#define DISCORD_ENTITIES ((ENTITY_SLOT*) g_slot_table)
-#endif
-#define DISCORD_BOUNDS d2_InitWindowBounds
-
-#if defined(REBREW_GOLD)
-#define DISCORD_EXECUTE(e, r) amt_HandleOfficeAction(e, (unsigned int*) (r))
-#endif
-
-#if !defined(REBREW_GOLD)
-#define DISCORD_ACCEPT 2
-#define DISCORD_ENTITIES ((ENTITY_SLOT*) gm_EntitySlotTable)
-#define DISCORD_EXECUTE(e, r) amt_HandleOfficeAction(e, r)
-#endif
-#define FEUD_FORM "LOCATIONS\\ZUNFTHAUS\\LEVEL3"
-
-#if defined(REBREW_GOLD)
-#define FEUD_ACCEPT 0
-#define FEUD_ENTITIES ((ENTITY_SLOT*) g_slot_table)
-#endif
-#define FEUD_BOUNDS d2_InitWindowBounds
-
-#if defined(REBREW_GOLD)
-#define FEUD_EXECUTE(e, r) amt_HandleOfficeAction(e, (unsigned int*) (r))
-#endif
-
-#if !defined(REBREW_GOLD)
-#define FEUD_ACCEPT 2
-#define FEUD_ENTITIES ((ENTITY_SLOT*) gm_EntitySlotTable)
-#define FEUD_EXECUTE(e, r) amt_HandleOfficeAction(e, r)
-#endif
-#define SPEND_FORM "Locations\\Kirche\\Spenden"
-#define SPEND_FORMAT "%s%s"
-#define SPEND_BOUNDS d2_InitWindowBounds
-#define SPEND_VALUE d2_SetElementValue
-
-#if defined(REBREW_GOLD)
-#define SPEND_ENTITIES ((ENTITY_SLOT*) g_slot_table)
-#define SPEND_ENTITY(n) ((char*) &SPEND_ENTITIES[n])
-#define SPEND_ID(n) (SPEND_ENTITIES[n].entity_id.s32)
-#define SPEND_SIDE(n) (SPEND_ENTITIES[n].side.u8)
-#endif
-#define SPEND_ID_BASE gm_EntityIdField
-
-#if defined(REBREW_GOLD)
-#define SPEND_REGIONS g_7e3f94
-#endif
-
-#if !defined(REBREW_GOLD)
-#define SPEND_ENTITY(n) ((char*) ((n) * 0x21c + (int) gm_EntitySlotTable))
-#define SPEND_ID(n) (*(int*) ((n) * 0x21c + (int) gm_EntityIdField))
-#define SPEND_SIDE(n) (*(unsigned char*) (gm_EntityIdField + (n) * 0x21c + 8))
-#define SPEND_REGIONS gm_TownRegionTable
-#endif
-#define ABLASS_FORM "Locations\\Kirche\\Ablass2"
-
-#if defined(REBREW_GOLD)
-#define ABLASS_ENTITY(n) (&((ENTITY_SLOT*) gm_EntitySlotTable)[n])
-#define ABLASS_ID(n) (ABLASS_ENTITY(n)->entity_id.s32)
-#endif
-#define ABLASS_BOUNDS d2_InitWindowBounds
-
-#if !defined(REBREW_GOLD)
-#define ABLASS_ENTITY(n) (&((ENTITY_RECORD*) gm_EntitySlotTable)[n])
-#define ABLASS_ID(n) (*(int*) ((char*) ABLASS_ENTITY(n) + 4))
-#endif
-#define ABLASS_OWNER (((BUILDING_RECORD*) churchBuilding)->slot_index.u16)
-#define TAUFE_FORM "Locations\\Kirche\\Taufe"
-#define TAUFE_BOUNDS d2_InitWindowBounds
-
-#if defined(REBREW_GOLD)
-#define TAUFE_TABLE g_slot_table
-#define TAUFE_YEAR g_770ae0
-#endif
-
-#if !defined(REBREW_GOLD)
-#define TAUFE_TABLE gm_EntitySlotTable
-#define TAUFE_YEAR gm_GameTime
-#endif
-#define TAUFE_OWNER (((BUILDING_RECORD*) e)->slot_index.u16)
-#define SERMON_FORM "Locations\\Kirche\\Predigt"
-#define SERMON_BOUNDS d2_InitWindowBounds
-#define SERMON_ENABLED d2_SetElementEnabled
-#define SERMON_TIME gm_GameTime
-#define SERMON_CITY_ID (*(int*) (gm_CityEntity + 4))
-#define SERMON_CLEAR str_dollar_C
-/* Preserve the existing volatile clock contract at Gold's native address. */
-#define SERMON_TICKS gm_GameTicks
-
-#if defined(REBREW_GOLD)
-#define SERMON_WIDTH ((*(GOLD_GUI_WINDOW**) &d2_CurrentWindow)->width)
-#endif
-#define SERMON_FILES d2_FileObjTable
-
-#if defined(REBREW_GOLD)
-#define SERMON_PLAYER ((char*) &((ENTITY_SLOT*) gm_EntitySlotTable)[gm_LocalPlayerSlot])
-#endif
-#define SERMON_PLAYER_ID (((ENTITY_RECORD*) (gm_EntityIdField - 4))[gm_LocalPlayerSlot].entity_id)
-#define SERMON_MASK *(int*) &gm_TargetPersonTypeMask
-#define SERMON_FILTER ((int*) &gm_TargetPersonTypeMask)[1]
-
-#if !defined(REBREW_GOLD)
-#define SERMON_WIDTH (*(int*) (d2_CurrentWindow + 0xc))
-#define SERMON_PLAYER ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot])
-#endif
-#define SERMON_BUILDING_ID (((BUILDING_RECORD*) building)->entity_id.s32)
-#define SERMON_OWNER (((BUILDING_RECORD*) building)->slot_index.u16)
-#define SERMON_INVENTORY (((BUILDING_RECORD*) building)->object_list_head.s32)
-#define SERMON_OBJECT_ID (((OBJECT_INSTANCE*) obj)->entity_id.s32)
-#define KERKERPLAN_END ((int) g_entity_base)
-
-#if defined(REBREW_GOLD)
-#define KERKERPLAN_FORM ((char*) "locations\\kerker\\kerkerplan")
-#define KERKERPLAN_TABLE ((char*) g_slot_table)
-#endif
-
-#if !defined(REBREW_GOLD)
-#define KERKERPLAN_FORM "locations\\kerker\\kerkerplan"
-#define KERKERPLAN_TABLE gm_EntitySlotTable
-#endif
-#define SOUND_FLAG (*(unsigned char*) (gm_EntitySlotTable + 0x1b1 + gm_LocalPlayerSlot * 0x21c))
-#define GUILD_FORM "locations\\diebesgilde\\diebesgilde_informationen"
-#define GUILD_CLEAR str_dollar_C
-#define GUILD_WINDOW d2_CurrentWindowId
-#define GUILD_CHILD d2_GetFormWindow
-
-#if defined(REBREW_GOLD)
-#define GUILD_CONTROL(i) (((D2_CONTROL_GOLD*) d2_Controls)[i])
-#define GUILD_OBJECT(i) (*(unsigned char**) GUILD_CONTROL(i).unknown_2e8)
-#define GUILD_SHOWN(i) GUILD_CONTROL(i).value_028
-#define GUILD_ACTIVE(i) GUILD_CONTROL(i).value_02c
-#define GUILD_SELECTION(i) (((D2_RADIO_GROUP*) ((char*) d2_RadioGroups + 0x4))[i].sel)
-#endif
-
-#if !defined(REBREW_GOLD)
-#define GUILD_OBJECT(i) (*(unsigned char**) &((D2_CONTROL_TL*) d2_Controls)[i].associated_object)
-#define GUILD_SHOWN(i) (((D2_CONTROL_TL*) d2_Controls)[i].value_038)
-#define GUILD_ACTIVE(i) (((D2_CONTROL_TL*) d2_Controls)[i].value_03c)
-#define GUILD_SELECTION(i) (g_102cbc4[i].sel)
-#endif
-
-#if defined(REBREW_GOLD)
-#define RANSOM_MISSING txt_TextEntries[6600]
-#define RANSOM_NO_ACTION txt_TextEntries[6602]
-#endif
-#define RANSOM_FORM "locations\\diebesgilde\\diebesgilde_loesegeld"
-#define RANSOM_OFFSET 0.75
-#define RANSOM_LIMIT 1600000.0
-
-#if defined(REBREW_GOLD)
-#define RANSOM_ENTITY_ID(i) (((ENTITY_SLOT*) g_slot_table)[i].entity_id.s32)
-#endif
-#define RANSOM_DELTA_BASE cm_PacketDeltaBase
-
-#if !defined(REBREW_GOLD)
-#define RANSOM_MISSING (txt_TextEntries[6600])
-#define RANSOM_NO_ACTION (txt_TextEntries[6602])
-#define RANSOM_ENTITY_ID(i) (*(int*) (gm_EntityIdField + (i) * 0x21c))
-#endif
+#define D2_CTL_FONT(id) (((D2_SYNC_CTL*) d2_Controls)[(id)].font)
+#define D2_CTL_HEIGHT(id) (((D2_SYNC_CTL*) d2_Controls)[(id)].height)
+#define D2_CTL_X(id) (((D2_SYNC_CTL*) d2_Controls)[(id)].x)
+#define D2_CTL_Y(id) (((D2_SYNC_CTL*) d2_Controls)[(id)].y)
 
 typedef struct {
 	int x0;
@@ -956,9 +329,7 @@ typedef struct {
 	char unknown268[0x15c];
 } PRODUCTION_WINDOW;
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 typedef struct {
 	char unknown000[0x258];
 	int offset;
@@ -1421,7 +792,7 @@ typedef struct {
 	unsigned char f_ac;
 	unsigned char padad;
 	unsigned short f_ae;
-} HE_ACTION_d2_RunHandelSuchenDialog;
+} HE_ACTION_HANDEL_SUCHEN;
 
 typedef struct {
 	unsigned char pad00[0x4c];
@@ -1466,9 +837,7 @@ typedef struct {
 	unsigned char pad64[0x94];
 } D2_HANDEL_SUCHEN_REQ;
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 typedef struct D2_HANDEL_SUCHEN_REQ {
 	int f00;            /* 0x00 */
 	unsigned char kind; /* 0x04 */
@@ -1652,9 +1021,7 @@ typedef struct {
 	char pad3a8[0x3c4 - 0x3a8];
 } LOAN_WIN;
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 typedef struct {
 	char pad0[0x18];
 	int style;
@@ -1733,9 +1100,7 @@ typedef struct {
 	short width;
 } Screen;
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 typedef struct {
 	char pad0[0x18];
 	int x18;
@@ -2180,7 +1545,7 @@ typedef struct {
 	char pad68[0x90];
 } Packet_d2_SelectBetriebsPruefungTarget;
 
-extern int d2_RunMetalProduktionDialog(char* building);
+int d2_RunMetalProduktionDialog(char* building);
 /* SIZE 0x38 */
 extern Pair d2_WareInputLanePairs[4];
 extern Pair d2_WareOutputLanes[2];
@@ -2217,22 +1582,16 @@ int gm_CollectBuildingStock(char* o, void* out, int producers);
 #if defined(REBREW_GOLD)
 int d2_CreateChildWindow(short x, short y, short width, short height, int flags, int parent);
 int d2_AddElementToWindow(short x, short y, int image, int window);
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 int d2_CreateChildWindow(int x, int y, int cx, int cy, int flags, int win);
 int d2_AddElementToWindow(int x, int y, int a3, int win);
 #endif
 int gm_GetElapsedMinutes(void* a, void* b);
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-extern int g_10161cc[];
-#endif
 void d2_SetControlText(int, int);
 void d2_SetElementFont(int, int);
 int gm_GetSeason(int*);
 extern int d2_SelectedEntityUiFlags;
-extern char* cm_PacketDeltaBase;
 int gm_GetStorageSlotCapacity(char*, int);
 int cm_AppendCommandSyncField(int, int, int, int*);
 
@@ -2264,7 +1623,6 @@ void d3_TransformDirection(int, float*, float*);
 void d3_SetNodePosition(char*, float*);
 extern int vfs_RootDir;
 extern char* d2_CityScrollMapObjects;
-extern char io_LastKeyScancode;
 extern char str_empty;
 int gm_RandomMod(int);
 int d3_LoadObjectFile(char* path, void* stream, char* parent);
@@ -2283,7 +1641,6 @@ void* d2_RunCityScrollMapDialog(int, char*, int, void*, int);
 #if defined(REBREW_GOLD)
 char d3_UpdateObjectLighting(char*);
 #endif
-extern unsigned char gm_EntityOccupationCode[1];
 int d2_CheckFundsAndNotify(int, int, int, int);
 int gm_CheckEntityStock(void*, int, int);
 void d2_SetFormVisibility(int, int);
@@ -2327,14 +1684,13 @@ void d2_UpdateProduktionPanels(int, int, int, char*);
 void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId);
 void d2_RunWorkerTrainingDialog(unsigned char* obj);
 extern int d2_InfoPanelPlantingBtnId;
-extern int he_HasNoActiveAction0x62(char*);
+int he_HasNoActiveAction0x62(char*);
 void gm_ModifyHealth(int, int);
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 void d2_CreateButtonRow(int, int, Pick*, int, int, char*, char*);
 #endif
 extern char* g_entity_type_table;
-extern unsigned char g_entity_base[];
 
 #if defined(REBREW_GOLD)
 extern unsigned char g_f8f128[];
@@ -2383,14 +1739,11 @@ int cm_RequestRegularsTableAction(int*);
 void d2_RunPlayerStammtischDialog(int building, int table);
 int gm_GetStraftatEvidenceOffer(int id, short* referenceId, int* a2, short* outEntityId, int* outCode);
 void d2_ShowWrappedText(char* buf, int x, int y, int a, int b);
-extern unsigned char g_slot_table[];
 void cm_RequestElectionOrTrade(void* msg);
 
 #if !defined(REBREW_GOLD)
 extern char g_103814c[];
-#endif
-
-#if defined(REBREW_GOLD)
+#else
 int d2_AddTradeGoodPriceTile(int x, int y, int layer, int itemId, int a5);
 #endif
 
@@ -2405,7 +1758,7 @@ int gm_ConvertUnitsToAmount(int, char);
 #if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
 int gm_SumQueryEntryValues(int containerId);
 #endif
-extern void d2_RunWeinschrankMenu(void);
+void d2_RunWeinschrankMenu(void);
 void gm_GenerateLoanOffers(char*, ENTITY_RECORD*, int, struct want*);
 void he_FreeAction(char*);
 int d2_CreateRadioGroup(int, ...);
@@ -2445,7 +1798,6 @@ extern char s_6b5c60[];
 int gm_SumQueryEntryValues(int, char);
 #endif
 extern trade_868080 gm_CityDisplayNames[];
-extern unsigned char gm_PlayerCount;
 void cm_RequestChangeBits(int, int, int, int, int);
 int amt_FindOfficeSlotByType(int, void*);
 void cm_StepCommandQueue(void);
@@ -2460,9 +1812,7 @@ int amt_CanUpgradeBuildingTier2(ZUNFT_UPGRADE_ENTITY_VIEW* e);
 
 #if !defined(REBREW_GOLD)
 void amt_HandleOfficeAction(char*, Req_d2_RunOfficeDismissalDialog*);
-#endif
-
-#if defined(REBREW_GOLD)
+#else
 unsigned int amt_HandleOfficeAction(char*, unsigned int*);
 #endif
 int amt_CheckHighOfficeEligibility(char*);
@@ -2496,10 +1846,10 @@ int ai_FindEntityInFavorRange(
 	int* resultId
 );
 int ch_StartMovement(int, int, int, char*, int, char*);
-extern int ch_SpawnEntityCharacter(char*, int, int, int, int, char*);
-extern void d2_StartEntfuehrungDialog(char*);
-extern void d2_RunLoesegeldDialog(char*);
-extern void d2_AttemptThiefRescue(char*);
+int ch_SpawnEntityCharacter(char*, int, int, int, int, char*);
+void d2_StartEntfuehrungDialog(char*);
+void d2_RunLoesegeldDialog(char*);
+void d2_AttemptThiefRescue(char*);
 void d2_RefreshWorkshopInventoryGrids(int dialog, int form, int make_icon, unsigned int building_address);
 
 #if !defined(REBREW_GOLD)
@@ -2656,10 +2006,6 @@ void d2_ResetBuildingUiSlots(void)
 
 static char str_Handel_Handel_PRODUKTION[] = "Handel\\Handel_PRODUKTION";
 
-#define PANEL_ROW(row) (((PRODUCTION_PANEL*) d2_ProductionPanels)[(row)])
-#define PANEL_PROTO(row) (((OBJECT_PROTOTYPE*) lpObjektePROT)[PANEL_ROW(row).product_id])
-#define gm_GameTime (*(int*) &gm_GameTime)
-#define d2_Windows (*(char (*)[1]) d2_Windows)
 /* ADDRESS: GOLDTL 0x005944d0 */
 /* ADDRESS: GOLD 0x0058be40 */
 /* ADDRESS: GOLDDE 0x0058bd60 */
@@ -2763,7 +2109,7 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 			} while (!any);
 			{
 				for (panel = 0; panel < count; panel++) {
-					if (d2_CurrentElementId == PANEL_ROW(panel).control_id) {
+					if (d2_CurrentElementId == (((PRODUCTION_PANEL*) d2_ProductionPanels)[(panel)]).control_id) {
 						if (!(any)) {
 							r = (int*) PROD_WORKER_IDS;
 							do {
@@ -2774,11 +2120,12 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 									break;
 								}
 								base = *r * 0x21c;
-								obj = *(unsigned char**) (base + PROD_ENTITY_INSTANCE);
+								obj = *(unsigned char**) (base + ((int) (gm_EntitySlotTable + 0x17c)));
 								if (obj && *obj == 0x04 && *(int*) (obj + 0x10) == *(int*) (building + 1) &&
-									!(*(unsigned int*) (base + PROD_ENTITY_FLAGS) & 0x800) &&
-									*(unsigned short*) (obj + 0xac) == PANEL_ROW(panel).product_id) {
-									*(unsigned char*) (base + PROD_ENTITY_UPDATE) = 1;
+									!(*(unsigned int*) (base + ((int) (gm_EntitySlotTable + 0x1c8))) & 0x800) &&
+									*(unsigned short*) (obj + 0xac) ==
+										(((PRODUCTION_PANEL*) d2_ProductionPanels)[(panel)]).product_id) {
+									*(unsigned char*) (base + ((int) (gm_EntitySlotTable + 0x188))) = 1;
 								}
 								r += 10;
 							} while ((int) r < PROD_WORKER_END);
@@ -2789,7 +2136,7 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 							unsigned char* slot;
 
 							ok = 1;
-							item = PANEL_ROW(panel).product_id;
+							item = (((PRODUCTION_PANEL*) d2_ProductionPanels)[(panel)]).product_id;
 							rec = (int) lpObjektePROT + item * 0x40;
 							slot = (unsigned char*) (item + rec);
 							if (!(gm_eval_SlotVoll(entry, item, *(unsigned short*) (slot + 0x36)))) {
@@ -2797,10 +2144,10 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 
 								kind = *slot;
 								if (kind != '%' && kind != 0x17) {
-									d2_ShowModalMessageBox(*(int*) PROD_MESSAGE_FULL, 0);
+									d2_ShowModalMessageBox(*(int*) ((int) txt_TextEntries + 0x2fc), 0);
 								}
 								else {
-									d2_ShowModalMessageBox(*(int*) PROD_MESSAGE_TYPE, 0);
+									d2_ShowModalMessageBox(*(int*) ((int) txt_TextEntries + 0x2f8), 0);
 								}
 							}
 							else {
@@ -2828,7 +2175,7 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 									q++;
 								} while (k < 4);
 								if (!(ok)) {
-									d2_ShowModalMessageBox(*(int*) PROD_MESSAGE_MATERIALS, 0);
+									d2_ShowModalMessageBox(*(int*) ((int) txt_TextEntries + 0x300), 0);
 								}
 								else {
 									int found;
@@ -2839,7 +2186,8 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 										if (found == ok) {
 											break;
 										}
-										if (*(unsigned short*) (found + 0xac) == PANEL_ROW(panel).product_id) {
+										if (*(unsigned short*) (found + 0xac) ==
+											(((PRODUCTION_PANEL*) d2_ProductionPanels)[(panel)]).product_id) {
 											goto found_row;
 										}
 										found = he_fn_Handlung();
@@ -2848,7 +2196,7 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 											0x20,
 											(int) building,
 											ok,
-											PANEL_ROW(panel).product_id
+											(((PRODUCTION_PANEL*) d2_ProductionPanels)[(panel)]).product_id
 										) == 1) {
 										for (i = 0; i < 0x3e; i++) {
 											*(int*) (tmpl + i * 4) = 0;
@@ -2857,19 +2205,24 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 										if (*(unsigned short*) (building + 0x27) != 0xffff) {
 											((HE_MESSAGE_HEADER*) tmpl)->f_8.u32 =
 												*(unsigned int*) (*(unsigned short*) (building + 0x27) * 0x21c +
-																  PROD_ENTITY_ID);
+																  ((int) (gm_EntitySlotTable + 4)));
 										}
 										else {
 											((HE_MESSAGE_HEADER*) tmpl)->f_8.u32 =
-												*(unsigned int*) (gm_LocalPlayerSlot * 0x21c + PROD_ENTITY_ID);
+												*(unsigned int*) (gm_LocalPlayerSlot * 0x21c +
+																  ((int) (gm_EntitySlotTable + 4)));
 										}
 										buildingId = *(unsigned int*) (building + 1);
-										((HE_MESSAGE_HEADER*) tmpl)->game_time = *(int*) PROD_CLOCK_0;
-										((HE_MESSAGE_HEADER*) tmpl)->game_time_hour.s32 = *(int*) PROD_CLOCK_4;
-										((HE_MESSAGE_HEADER*) tmpl)->game_time_slice = *(int*) PROD_CLOCK_8;
+										((HE_MESSAGE_HEADER*) tmpl)->game_time =
+											*(int*) ((int) &(*(int*) &gm_GameTime));
+										((HE_MESSAGE_HEADER*) tmpl)->game_time_hour.s32 =
+											*(int*) ((int) &gm_GameTimeHour);
+										((HE_MESSAGE_HEADER*) tmpl)->game_time_slice =
+											*(int*) ((int) &gm_GameTimeSliceDword);
 										((HE_MESSAGE_HEADER*) tmpl)->game_time_tail.u16 =
-											*(unsigned short*) PROD_CLOCK_12;
-										*(unsigned short*) (tmpl + 0x58) = PANEL_ROW(panel).product_id;
+											*(unsigned short*) ((int) &gm_GameTimeTailWord);
+										*(unsigned short*) (tmpl + 0x58) =
+											(((PRODUCTION_PANEL*) d2_ProductionPanels)[(panel)]).product_id;
 										((HE_MESSAGE_HEADER*) tmpl)->f_c.s32 = buildingId;
 										((HE_MESSAGE_HEADER*) tmpl)->f_10 = ok;
 										((HE_MESSAGE_HEADER*) tmpl)->f_14 = ok;
@@ -2900,11 +2253,11 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 											slot = (unsigned char*) *r;
 											((void (*)(void*, int, int, int)) he_AssignActionSlot)(
 												building,
-												*(int*) PROD_PLAYER_SELECTION,
+												*(int*) ((int) &sv_SelectedBuilding),
 												(int) slot,
 												found
 											);
-											*(unsigned char*) (*r * 0x21c + PROD_ENTITY_UPDATE) = 0;
+											*(unsigned char*) (*r * 0x21c + ((int) (gm_EntitySlotTable + 0x188))) = 0;
 										}
 										r += 10;
 									} while ((int) r < PROD_WORKER_END);
@@ -2940,7 +2293,7 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 						break;
 					}
 					r += 10;
-					*(unsigned char*) (slot * 0x21c + PROD_ENTITY_UPDATE) = 0;
+					*(unsigned char*) (slot * 0x21c + ((int) (gm_EntitySlotTable + 0x188))) = 0;
 				} while ((int) r < PROD_WORKER_END);
 			}
 			else if (d2_CanCloseWindowDuringTutorial() == 1) {
@@ -2954,7 +2307,7 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 
 			shop = (OBJECT_INSTANCE*) gm_QueryEntities(((OBJECT_INSTANCE*) limit)->children, 1, 5);
 			if (shop) {
-				cell = &PANEL_ROW(count).product_id;
+				cell = &(((PRODUCTION_PANEL*) d2_ProductionPanels)[(count)]).product_id;
 				do {
 					int k;
 
@@ -2963,7 +2316,7 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 
 						dup = 1;
 						for (k = 0; dup && k < count; k++) {
-							if (PANEL_ROW(k).product_id == shop->type.u16) {
+							if ((((PRODUCTION_PANEL*) d2_ProductionPanels)[(k)]).product_id == shop->type.u16) {
 								dup = 0;
 							}
 						}
@@ -2982,37 +2335,63 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 				int got;
 
 				for (p = 0; p < count; p++) {
-					PANEL_ROW(p).producible = 0x7fffffff;
+					(((PRODUCTION_PANEL*) d2_ProductionPanels)[(p)]).producible = 0x7fffffff;
 					for (k = 0; k < 4; k++) {
-						PANEL_ROW(p).ingredient_ids[k] = PANEL_PROTO(p).ingredient_ids[k];
-						PANEL_ROW(p).ingredient_amounts[k] = PANEL_PROTO(p).ingredient_amounts[k];
-						if (PANEL_ROW(p).ingredient_ids[k] != 0) {
+						(((PRODUCTION_PANEL*) d2_ProductionPanels)[(p)]).ingredient_ids[k] =
+							((
+								 (OBJECT_PROTOTYPE*) lpObjektePROT
+							 )[(((PRODUCTION_PANEL*) d2_ProductionPanels)[(p)]).product_id])
+								.ingredient_ids[k];
+						(((PRODUCTION_PANEL*) d2_ProductionPanels)[(p)]).ingredient_amounts[k] =
+							((
+								 (OBJECT_PROTOTYPE*) lpObjektePROT
+							 )[(((PRODUCTION_PANEL*) d2_ProductionPanels)[(p)]).product_id])
+								.ingredient_amounts[k];
+						if ((((PRODUCTION_PANEL*) d2_ProductionPanels)[(p)]).ingredient_ids[k] != 0) {
 							got = gm_QueryEntities(
 								((OBJECT_INSTANCE*) entry)->children,
 								1,
 								0,
-								PANEL_ROW(p).ingredient_ids[k]
+								(((PRODUCTION_PANEL*) d2_ProductionPanels)[(p)]).ingredient_ids[k]
 							);
 							if (got == 0) {
-								PANEL_ROW(p).producible = 0;
+								(((PRODUCTION_PANEL*) d2_ProductionPanels)[(p)]).producible = 0;
 							}
 							else {
-								PANEL_ROW(p).producible =
-									(PANEL_ROW(p).producible <
-									 gm_GetMsgField((void*) entry, (void*) got) / PANEL_PROTO(p).ingredient_amounts[k])
-										? PANEL_ROW(p).producible
+								(((PRODUCTION_PANEL*) d2_ProductionPanels)[(p)]).producible =
+									((((PRODUCTION_PANEL*) d2_ProductionPanels)[(p)]).producible <
+									 gm_GetMsgField((void*) entry, (void*) got) /
+										 ((
+											  (OBJECT_PROTOTYPE*) lpObjektePROT
+										  )[(((PRODUCTION_PANEL*) d2_ProductionPanels)[(p)]).product_id])
+											 .ingredient_amounts[k])
+										? (((PRODUCTION_PANEL*) d2_ProductionPanels)[(p)]).producible
 										: gm_GetMsgField((void*) entry, (void*) got) /
-											  PANEL_PROTO(p).ingredient_amounts[k];
+											  ((
+												   (OBJECT_PROTOTYPE*) lpObjektePROT
+											   )[(((PRODUCTION_PANEL*) d2_ProductionPanels)[(p)]).product_id])
+												  .ingredient_amounts[k];
 							}
 						}
 					}
-					PANEL_ROW(p).producible = PANEL_PROTO(p).value_036 * PANEL_ROW(p).producible;
-					got = gm_QueryEntities(((OBJECT_INSTANCE*) entry)->children, 1, 0, PANEL_ROW(p).product_id);
+					(((PRODUCTION_PANEL*) d2_ProductionPanels)[(p)]).producible =
+						((
+							 (OBJECT_PROTOTYPE*) lpObjektePROT
+						 )[(((PRODUCTION_PANEL*) d2_ProductionPanels)[(p)]).product_id])
+							.value_036 *
+						(((PRODUCTION_PANEL*) d2_ProductionPanels)[(p)]).producible;
+					got = gm_QueryEntities(
+						((OBJECT_INSTANCE*) entry)->children,
+						1,
+						0,
+						(((PRODUCTION_PANEL*) d2_ProductionPanels)[(p)]).product_id
+					);
 					if (got) {
-						PANEL_ROW(p).stock = gm_GetMsgField((void*) entry, (void*) got);
+						(((PRODUCTION_PANEL*) d2_ProductionPanels)[(p)]).stock =
+							gm_GetMsgField((void*) entry, (void*) got);
 					}
 					else {
-						PANEL_ROW(p).stock = 0;
+						(((PRODUCTION_PANEL*) d2_ProductionPanels)[(p)]).stock = 0;
 					}
 				}
 			}
@@ -3023,8 +2402,9 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 			d2_RenderProduktionStockRows(window, 2, count, entry, 0);
 			if (idx) {
 				d2_SetForm(window, 2);
-				PROD_WINDOW(d2_CurrentWindowId).offset =
-					PROD_WINDOW(d2_CurrentWindowId).step * (signed char) building[0x59];
+				(((PRODUCTION_WINDOW*) (*(char (*)[1]) d2_Windows))[(d2_CurrentWindowId)]).offset =
+					(((PRODUCTION_WINDOW*) (*(char (*)[1]) d2_Windows))[(d2_CurrentWindowId)]).step *
+					(signed char) building[0x59];
 				idx = 0;
 			}
 			d2_SyncWareProduktionSlotGrid(building, entry);
@@ -3032,62 +2412,15 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 		}
 	} while (main_RunFrameLoop((void*) d2_RunProduktionDialog, 0x677c7));
 	d2_SetForm(window, 2);
-	building[0x59] = (PROD_WINDOW(d2_CurrentWindowId).scroll + PROD_WINDOW(d2_CurrentWindowId).offset) /
-					 PROD_WINDOW(d2_CurrentWindowId).step;
+	building[0x59] = ((((PRODUCTION_WINDOW*) (*(char (*)[1]) d2_Windows))[(d2_CurrentWindowId)]).scroll +
+					  (((PRODUCTION_WINDOW*) (*(char (*)[1]) d2_Windows))[(d2_CurrentWindowId)]).offset) /
+					 (((PRODUCTION_WINDOW*) (*(char (*)[1]) d2_Windows))[(d2_CurrentWindowId)]).step;
 	d2_DestroyForm(window);
 	d2_RestoreHudAfterDialog();
 	d2_DispatchTutorialInput(0x1f, 0, 1, 0);
 	return 0;
 }
-#undef d2_Windows
-#undef gm_GameTime
-#undef PANEL_PROTO
-#undef PANEL_ROW
 
-#if defined(REBREW_GOLD)
-#define lpObjektePROT g_item_def_table
-#endif
-#if defined(REBREW_GOLD)
-#define D2_WIN_FONT(w) (d2_Windows[(w)].font)
-#endif
-#if defined(REBREW_GOLD)
-#define D2_CTL_V05C(i) (((D2_CONTROL_GOLD*) (d2_Controls))[(i)].value_04c)
-#endif
-#if defined(REBREW_GOLD)
-#define D2_CTL_OVERLAY_SPRITE_RESOURCE_ID(i) (((D2_CONTROL_GOLD*) (d2_Controls))[(i)].overlay_sprite_resource_id)
-#endif
-#if defined(REBREW_GOLD)
-#define D2_CTL_OVERLAY_SPRITE_OFFSET_X(i) (((D2_CONTROL_GOLD*) (d2_Controls))[(i)].overlay_sprite_offset_x)
-#endif
-#if defined(REBREW_GOLD)
-#define D2_CTL_OVERLAY_SPRITE_OFFSET_Y(i) (((D2_CONTROL_GOLD*) (d2_Controls))[(i)].overlay_sprite_offset_y)
-#endif
-#if defined(REBREW_GOLD)
-#define D2_CTL_V1F4(i) (((D2_CONTROL_GOLD*) (d2_Controls))[(i)].value_1e4.real)
-#endif
-#if defined(REBREW_GOLDDETL)
-#define D2_WIN_FONT(w) (*(int*) (((int) d2_Windows + 0x28c) + (w) * 0x3cc))
-#endif
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define D2_WIN_FONT(w) (g_10161cc[(w) * 243])
-#endif
-#if !defined(REBREW_GOLD)
-#define D2_CTL_V05C(i) (((D2_CONTROL_TL*) (d2_Controls))[(i)].value_05c)
-#endif
-#if !defined(REBREW_GOLD)
-#define D2_CTL_OVERLAY_SPRITE_RESOURCE_ID(i) (((D2_CONTROL_TL*) (d2_Controls))[(i)].overlay_sprite_resource_id)
-#endif
-#if !defined(REBREW_GOLD)
-#define D2_CTL_OVERLAY_SPRITE_OFFSET_X(i) (((D2_CONTROL_TL*) (d2_Controls))[(i)].overlay_sprite_offset_x)
-#endif
-#if !defined(REBREW_GOLD)
-#define D2_CTL_OVERLAY_SPRITE_OFFSET_Y(i) (((D2_CONTROL_TL*) (d2_Controls))[(i)].overlay_sprite_offset_y)
-#endif
-#if !defined(REBREW_GOLD)
-#define D2_CTL_V1F4(i) (((D2_CONTROL_TL*) (d2_Controls))[(i)].value_1f4.real)
-#endif
-#define PANEL_PROTO(i) (((OBJECT_PROTOTYPE*) lpObjektePROT)[d2_ProductionPanels[i].product_id])
-#define d2_ProductionPanels (*(Panel_d2_UpdateProduktionPanels(*)[16]) d2_ProductionPanels)
 /* ADDRESS: GOLDTL 0x00594de0 */
 /* ADDRESS: GOLD 0x0058c760 */
 /* ADDRESS: GOLDDE 0x0058c680 */
@@ -3118,77 +2451,124 @@ void d2_UpdateProduktionPanels(int formIdArg, int formTabArg, int panelCountArg,
 	gm_CollectBuildingStock((char*) obj, &stock, 1);
 
 	for (i = 0; i < panelCountArg; i++) {
-		if (d2_ProductionPanels[i].element_ids[1] < 0) {
+		if ((*(Panel_d2_UpdateProduktionPanels(*)[16]) d2_ProductionPanels)[i].element_ids[1] < 0) {
 			w = d2_CreateChildWindow(
-				d2_ProductionPanels[i].window_x,
-				d2_ProductionPanels[i].window_y,
+				(*(Panel_d2_UpdateProduktionPanels(*)[16]) d2_ProductionPanels)[i].window_x,
+				(*(Panel_d2_UpdateProduktionPanels(*)[16]) d2_ProductionPanels)[i].window_y,
 				0xcd,
 				0x57,
 				0x10,
 				d2_CurrentWindowId
 			);
-			d2_ProductionPanels[i].element_ids[1] = w;
+			(*(Panel_d2_UpdateProduktionPanels(*)[16]) d2_ProductionPanels)[i].element_ids[1] = w;
 			font = 0x54;
 			D2_WIN_FONT(w) = font;
 			d2_AddElementToWindow(0, 0, 0x749, w);
 			if (i == 0) {
-				d2_ProductionPanels[0].element_ids[2] =
-					d2_AddElementToWindow(0xd, 5, 0x74a, d2_ProductionPanels[0].element_ids[1]);
+				(*(Panel_d2_UpdateProduktionPanels(*)[16]) d2_ProductionPanels)[0].element_ids[2] =
+					d2_AddElementToWindow(
+						0xd,
+						5,
+						0x74a,
+						(*(Panel_d2_UpdateProduktionPanels(*)[16]) d2_ProductionPanels)[0].element_ids[1]
+					);
 			}
 			else {
-				d2_ProductionPanels[i].element_ids[2] = d2_AddElementToWindow(
-					0xd,
-					5,
-					d2_ProductionPanels[i].product_id + 0xdf,
-					d2_ProductionPanels[i].element_ids[1]
-				);
-			}
-			D2_CTL_V05C(d2_ProductionPanels[i].element_ids[2]) = 1;
-			D2_CTL_OVERLAY_SPRITE_OFFSET_X(d2_ProductionPanels[i].element_ids[2]) = -1;
-			D2_CTL_OVERLAY_SPRITE_OFFSET_Y(d2_ProductionPanels[i].element_ids[2]) = -1;
-			for (j = 0; j < 4; j++) {
-				if (d2_ProductionPanels[i].ingredient_item_ids[j]) {
-					d2_ProductionPanels[i].ingredient_image_ids[j] = d2_AddWindowImage(
-						j * 0x31 + 0x11,
-						0x3a,
-						d2_ProductionPanels[i].ingredient_item_ids[j] + 0xdf,
-						d2_ProductionPanels[i].element_ids[1],
-						-2
+				(*(Panel_d2_UpdateProduktionPanels(*)[16]) d2_ProductionPanels)[i].element_ids[2] =
+					d2_AddElementToWindow(
+						0xd,
+						5,
+						(*(Panel_d2_UpdateProduktionPanels(*)[16]) d2_ProductionPanels)[i].product_id + 0xdf,
+						(*(Panel_d2_UpdateProduktionPanels(*)[16]) d2_ProductionPanels)[i].element_ids[1]
 					);
-					D2_CTL_V05C(d2_ProductionPanels[i].ingredient_image_ids[j]) = 1;
-					D2_CTL_OVERLAY_SPRITE_OFFSET_X(d2_ProductionPanels[i].ingredient_image_ids[j]) = -1;
-					D2_CTL_OVERLAY_SPRITE_OFFSET_Y(d2_ProductionPanels[i].ingredient_image_ids[j]) = -1;
+			}
+			D2_CTL_V05C((*(Panel_d2_UpdateProduktionPanels(*)[16]) d2_ProductionPanels)[i].element_ids[2]) = 1;
+			((
+				 (D2_SYNC_CTL*) d2_Controls
+			)[((*(Panel_d2_UpdateProduktionPanels(*)[16]) d2_ProductionPanels)[i].element_ids[2])]
+				 .overlay_sprite_offset_x) = -1;
+			((
+				 (D2_SYNC_CTL*) d2_Controls
+			)[((*(Panel_d2_UpdateProduktionPanels(*)[16]) d2_ProductionPanels)[i].element_ids[2])]
+				 .overlay_sprite_offset_y) = -1;
+			for (j = 0; j < 4; j++) {
+				if ((*(Panel_d2_UpdateProduktionPanels(*)[16]) d2_ProductionPanels)[i].ingredient_item_ids[j]) {
+					(*(Panel_d2_UpdateProduktionPanels(*)[16]) d2_ProductionPanels)[i].ingredient_image_ids[j] =
+						d2_AddWindowImage(
+							j * 0x31 + 0x11,
+							0x3a,
+							(*(Panel_d2_UpdateProduktionPanels(*)[16]) d2_ProductionPanels)[i].ingredient_item_ids[j] +
+								0xdf,
+							(*(Panel_d2_UpdateProduktionPanels(*)[16]) d2_ProductionPanels)[i].element_ids[1],
+							-2
+						);
+					D2_CTL_V05C(
+						(*(Panel_d2_UpdateProduktionPanels(*)[16]) d2_ProductionPanels)[i].ingredient_image_ids[j]
+					) = 1;
+					((
+						 (D2_SYNC_CTL*) d2_Controls
+					)[((*(Panel_d2_UpdateProduktionPanels(*)[16]) d2_ProductionPanels)[i].ingredient_image_ids[j])]
+						 .overlay_sprite_offset_x) = -1;
+					((
+						 (D2_SYNC_CTL*) d2_Controls
+					)[((*(Panel_d2_UpdateProduktionPanels(*)[16]) d2_ProductionPanels)[i].ingredient_image_ids[j])]
+						 .overlay_sprite_offset_y) = -1;
 				}
 			}
-			w = d2_CreateChildWindow(0x43, 4, 0x88, 0x32, 0x10, d2_ProductionPanels[i].element_ids[1]);
-			d2_ProductionPanels[i].detail_window_id = w;
+			w = d2_CreateChildWindow(
+				0x43,
+				4,
+				0x88,
+				0x32,
+				0x10,
+				(*(Panel_d2_UpdateProduktionPanels(*)[16]) d2_ProductionPanels)[i].element_ids[1]
+			);
+			(*(Panel_d2_UpdateProduktionPanels(*)[16]) d2_ProductionPanels)[i].detail_window_id = w;
 			D2_WIN_FONT(w) = font;
 		}
 
 		status = 0;
 		for (j = 0; j < 4; j++) {
-			if (d2_ProductionPanels[i].ingredient_item_ids[j]) {
+			if ((*(Panel_d2_UpdateProduktionPanels(*)[16]) d2_ProductionPanels)[i].ingredient_item_ids[j]) {
 				for (n = 0; n < stock.n; n++) {
-					if (stock.ids[n] == d2_ProductionPanels[i].ingredient_item_ids[j]) {
+					if (stock.ids[n] ==
+						(*(Panel_d2_UpdateProduktionPanels(*)[16]) d2_ProductionPanels)[i].ingredient_item_ids[j]) {
 						break;
 					}
 				}
 				if (n >= stock.n) {
 					status = 2;
-					D2_CTL_OVERLAY_SPRITE_RESOURCE_ID(d2_ProductionPanels[i].ingredient_image_ids[j]) = 0x74f;
+					((
+						 (D2_SYNC_CTL*) d2_Controls
+					)[((*(Panel_d2_UpdateProduktionPanels(*)[16]) d2_ProductionPanels)[i].ingredient_image_ids[j])]
+						 .overlay_sprite_resource_id) = 0x74f;
 				}
-				else if (stock.vals[n] < PANEL_PROTO(i).ingredient_amounts[j]) {
-					D2_CTL_OVERLAY_SPRITE_RESOURCE_ID(d2_ProductionPanels[i].ingredient_image_ids[j]) = 0x74e;
+				else if (
+					stock.vals[n] < ((
+										 (OBJECT_PROTOTYPE*) lpObjektePROT
+									 )[(*(Panel_d2_UpdateProduktionPanels(*)[16]) d2_ProductionPanels)[i].product_id])
+										.ingredient_amounts[j]
+				) {
+					((
+						 (D2_SYNC_CTL*) d2_Controls
+					)[((*(Panel_d2_UpdateProduktionPanels(*)[16]) d2_ProductionPanels)[i].ingredient_image_ids[j])]
+						 .overlay_sprite_resource_id) = 0x74e;
 					if (status <= 1) {
 						status = 1;
 					}
 				}
 				else {
-					D2_CTL_OVERLAY_SPRITE_RESOURCE_ID(d2_ProductionPanels[i].ingredient_image_ids[j]) = 0x74d;
+					((
+						 (D2_SYNC_CTL*) d2_Controls
+					)[((*(Panel_d2_UpdateProduktionPanels(*)[16]) d2_ProductionPanels)[i].ingredient_image_ids[j])]
+						 .overlay_sprite_resource_id) = 0x74d;
 				}
 			}
 		}
-		D2_CTL_OVERLAY_SPRITE_RESOURCE_ID(d2_ProductionPanels[i].element_ids[2]) = status + 0x750;
+		((
+			 (D2_SYNC_CTL*) d2_Controls
+		)[((*(Panel_d2_UpdateProduktionPanels(*)[16]) d2_ProductionPanels)[i].element_ids[2])]
+			 .overlay_sprite_resource_id) = status + 0x750;
 
 		if (i == 0) {
 			row = he_StartHandlungSearch(2, 0, 9, 3, *(int*) (obj + 1));
@@ -3196,165 +2576,70 @@ void d2_UpdateProduktionPanels(int formIdArg, int formTabArg, int panelCountArg,
 		else {
 			row = he_StartHandlungSearch(2, 0, 8, 3, *(int*) (obj + 1));
 			while (row != 0) {
-				if (row->f_ac.u16 == d2_ProductionPanels[i].product_id) {
+				if (row->f_ac.u16 == (*(Panel_d2_UpdateProduktionPanels(*)[16]) d2_ProductionPanels)[i].product_id) {
 					break;
 				}
 				row = he_fn_Handlung();
 			}
 		}
 		if (row != 0 && (row->f_14 || row->f_18)) {
-			if (d2_ProductionPanels[i].element_ids[3] < 0) {
-				d2_ProductionPanels[i].element_ids[3] =
-					d2_AddElementToWindow(0xd, 5, 0x4fd, d2_ProductionPanels[i].element_ids[1]);
+			if ((*(Panel_d2_UpdateProduktionPanels(*)[16]) d2_ProductionPanels)[i].element_ids[3] < 0) {
+				(*(Panel_d2_UpdateProduktionPanels(*)[16]) d2_ProductionPanels)[i].element_ids[3] =
+					d2_AddElementToWindow(
+						0xd,
+						5,
+						0x4fd,
+						(*(Panel_d2_UpdateProduktionPanels(*)[16]) d2_ProductionPanels)[i].element_ids[1]
+					);
 			}
 			amount = row->f_14 + row->f_18;
 			t1 = gm_GetElapsedMinutes(((char*) row + 0x44), ((char*) row + 0x52));
-			D2_CTL_V1F4(d2_ProductionPanels[i].element_ids[2]) =
+			D2_CTL_V1F4_REAL((*(Panel_d2_UpdateProduktionPanels(*)[16]) d2_ProductionPanels)[i].element_ids[2]) =
 				gm_GetElapsedMinutes(((char*) row + 0x44), ((char*) &gm_GameTime)) / t1;
 		}
 		else {
-			if (d2_ProductionPanels[i].element_ids[3] != -1) {
-				D2_DESTROY_ELEM(d2_ProductionPanels[i].element_ids[3]);
-				d2_ProductionPanels[i].element_ids[3] = -1;
+			if ((*(Panel_d2_UpdateProduktionPanels(*)[16]) d2_ProductionPanels)[i].element_ids[3] != -1) {
+				d2_DestroyElement((*(Panel_d2_UpdateProduktionPanels(*)[16]) d2_ProductionPanels)[i].element_ids[3]);
+				(*(Panel_d2_UpdateProduktionPanels(*)[16]) d2_ProductionPanels)[i].element_ids[3] = -1;
 			}
-			if (d2_ProductionPanels[i].element_ids[2] != -1) {
-				D2_CTL_V1F4_BITS(d2_ProductionPanels[i].element_ids[2]) = 0;
+			if ((*(Panel_d2_UpdateProduktionPanels(*)[16]) d2_ProductionPanels)[i].element_ids[2] != -1) {
+				D2_CTL_V1F4_BITS((*(Panel_d2_UpdateProduktionPanels(*)[16]) d2_ProductionPanels)[i].element_ids[2]) = 0;
 			}
 			amount = 0;
 		}
 
 		if (i == 0) {
-			d2_CurrentWindowId = d2_ProductionPanels[0].detail_window_id;
+			d2_CurrentWindowId = (*(Panel_d2_UpdateProduktionPanels(*)[16]) d2_ProductionPanels)[0].detail_window_id;
 			io_AppendText((char*) (0xc8), amount, 0x51e);
 		}
 		else {
-			d2_CurrentWindowId = d2_ProductionPanels[i].detail_window_id;
-			io_AppendText((char*) (0xc9), amount, 0x51e, d2_ProductionPanels[i].product_id * 2 + 0x9a8);
+			d2_CurrentWindowId = (*(Panel_d2_UpdateProduktionPanels(*)[16]) d2_ProductionPanels)[i].detail_window_id;
+			io_AppendText(
+				(char*) (0xc9),
+				amount,
+				0x51e,
+				(*(Panel_d2_UpdateProduktionPanels(*)[16]) d2_ProductionPanels)[i].product_id * 2 + 0x9a8
+			);
 		}
 		d2_SetForm(formIdArg, formTabArg);
 	}
 
 	/* Tear down the remaining entries. */
 	for (; i < 16; i++) {
-		if (d2_ProductionPanels[i].element_ids[1] >= 0) {
-			d2_ProductionPanels[i].element_ids[0] = -1;
-			D2_DESTROY_ELEM(d2_ProductionPanels[i].element_ids[1]);
-			d2_ProductionPanels[i].element_ids[1] = -1;
-			d2_ProductionPanels[i].element_ids[2] = -1;
-			d2_ProductionPanels[i].element_ids[3] = -1;
+		if ((*(Panel_d2_UpdateProduktionPanels(*)[16]) d2_ProductionPanels)[i].element_ids[1] >= 0) {
+			(*(Panel_d2_UpdateProduktionPanels(*)[16]) d2_ProductionPanels)[i].element_ids[0] = -1;
+			d2_DestroyElement((*(Panel_d2_UpdateProduktionPanels(*)[16]) d2_ProductionPanels)[i].element_ids[1]);
+			(*(Panel_d2_UpdateProduktionPanels(*)[16]) d2_ProductionPanels)[i].element_ids[1] = -1;
+			(*(Panel_d2_UpdateProduktionPanels(*)[16]) d2_ProductionPanels)[i].element_ids[2] = -1;
+			(*(Panel_d2_UpdateProduktionPanels(*)[16]) d2_ProductionPanels)[i].element_ids[3] = -1;
 			for (j = 0; j < 4; j++) {
-				d2_ProductionPanels[i].ingredient_image_ids[j] = -1;
+				(*(Panel_d2_UpdateProduktionPanels(*)[16]) d2_ProductionPanels)[i].ingredient_image_ids[j] = -1;
 			}
-			d2_ProductionPanels[i].detail_window_id = -1;
+			(*(Panel_d2_UpdateProduktionPanels(*)[16]) d2_ProductionPanels)[i].detail_window_id = -1;
 		}
 	}
 }
-#undef d2_ProductionPanels
-#undef PANEL_PROTO
-#if !defined(REBREW_GOLD)
-#undef D2_CTL_V1F4
-#endif
-#if !defined(REBREW_GOLD)
-#undef D2_CTL_OVERLAY_SPRITE_OFFSET_Y
-#endif
-#if !defined(REBREW_GOLD)
-#undef D2_CTL_OVERLAY_SPRITE_OFFSET_X
-#endif
-#if !defined(REBREW_GOLD)
-#undef D2_CTL_OVERLAY_SPRITE_RESOURCE_ID
-#endif
-#if !defined(REBREW_GOLD)
-#undef D2_CTL_V05C
-#endif
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef D2_WIN_FONT
-#endif
-#if defined(REBREW_GOLDDETL)
-#undef D2_WIN_FONT
-#endif
-#if defined(REBREW_GOLD)
-#undef D2_CTL_V1F4
-#endif
-#if defined(REBREW_GOLD)
-#undef D2_CTL_OVERLAY_SPRITE_OFFSET_Y
-#endif
-#if defined(REBREW_GOLD)
-#undef D2_CTL_OVERLAY_SPRITE_OFFSET_X
-#endif
-#if defined(REBREW_GOLD)
-#undef D2_CTL_OVERLAY_SPRITE_RESOURCE_ID
-#endif
-#if defined(REBREW_GOLD)
-#undef D2_CTL_V05C
-#endif
-#if defined(REBREW_GOLD)
-#undef D2_WIN_FONT
-#endif
-#if defined(REBREW_GOLD)
-#undef lpObjektePROT
-#endif
 
-#if defined(REBREW_GOLD)
-#define lpObjektePROT g_item_def_table
-#endif
-#if defined(REBREW_GOLD)
-#define D2_WIN_FONT(idx) (d2_Windows[(idx)].font)
-#endif
-#if defined(REBREW_GOLD)
-#define D2_CTL_V03C(i) (*&((D2_CONTROL_GOLD*) d2_Controls)[(i)].value_02c)
-#endif
-#if defined(REBREW_GOLD)
-#define D2_CTL_V05C(i) (*&((D2_CONTROL_GOLD*) d2_Controls)[(i)].value_04c)
-#endif
-#if defined(REBREW_GOLD)
-#define D2_CTL_V1DC(i) (*&((D2_CONTROL_GOLD*) d2_Controls)[(i)].value_1cc)
-#endif
-#if defined(REBREW_GOLD)
-#define D2_CTL_V1E0(i) (*&((D2_CONTROL_GOLD*) d2_Controls)[(i)].value_1d0)
-#endif
-#if defined(REBREW_GOLD)
-#define D2_CTL_OVERLAY_SPRITE_RESOURCE_ID(i) (*&((D2_CONTROL_GOLD*) d2_Controls)[(i)].overlay_sprite_resource_id)
-#endif
-#if defined(REBREW_GOLD)
-#define D2_CTL_OVERLAY_SPRITE_OFFSET_X(i) (*&((D2_CONTROL_GOLD*) d2_Controls)[(i)].overlay_sprite_offset_x)
-#endif
-#if defined(REBREW_GOLD)
-#define D2_CTL_OVERLAY_SPRITE_OFFSET_Y(i) (*&((D2_CONTROL_GOLD*) d2_Controls)[(i)].overlay_sprite_offset_y)
-#endif
-#if defined(REBREW_GOLD)
-#define D2_CTL_V1F4(i) (*&((D2_CONTROL_GOLD*) d2_Controls)[(i)].value_1e4.real)
-#endif
-#if !defined(REBREW_GOLD)
-#define D2_WIN_FONT(idx) (*(int*) ((idx) * 0x3cc + STOCK_ADDR(((int) d2_Windows + 0x28c), ((int) d2_Windows + 0x28c))))
-#endif
-#if !defined(REBREW_GOLD)
-#define D2_CTL_V03C(i) (*&((D2_CONTROL_TL*) d2_Controls)[(i)].value_03c)
-#endif
-#if !defined(REBREW_GOLD)
-#define D2_CTL_V05C(i) (*&((D2_CONTROL_TL*) d2_Controls)[(i)].value_05c)
-#endif
-#if !defined(REBREW_GOLD)
-#define D2_CTL_V1DC(i) (*&((D2_CONTROL_TL*) d2_Controls)[(i)].value_1dc)
-#endif
-#if !defined(REBREW_GOLD)
-#define D2_CTL_V1E0(i) (*&((D2_CONTROL_TL*) d2_Controls)[(i)].value_1e0)
-#endif
-#if !defined(REBREW_GOLD)
-#define D2_CTL_OVERLAY_SPRITE_RESOURCE_ID(i) (*&((D2_CONTROL_TL*) d2_Controls)[(i)].overlay_sprite_resource_id)
-#endif
-#if !defined(REBREW_GOLD)
-#define D2_CTL_OVERLAY_SPRITE_OFFSET_X(i) (*&((D2_CONTROL_TL*) d2_Controls)[(i)].overlay_sprite_offset_x)
-#endif
-#if !defined(REBREW_GOLD)
-#define D2_CTL_OVERLAY_SPRITE_OFFSET_Y(i) (*&((D2_CONTROL_TL*) d2_Controls)[(i)].overlay_sprite_offset_y)
-#endif
-#if !defined(REBREW_GOLD)
-#define D2_CTL_V1F4(i) (*&((D2_CONTROL_TL*) d2_Controls)[(i)].value_1f4.real)
-#endif
-#define PANEL_PROTO(i) (((OBJECT_PROTOTYPE*) lpObjektePROT)[d2_ProductionPanels[i].product_id])
-#if defined(REBREW_GOLD)
-#define gm_GameTimeHour (*(int*) &gm_GameTimeHour)
-#endif
 /* ADDRESS: GOLDTL 0x00595330 */
 /* ADDRESS: GOLD 0x0058ccf0 */
 /* ADDRESS: GOLDDE 0x0058cc10 */
@@ -3425,8 +2710,8 @@ void d2_RenderProduktionStockRows(int windowId, int formId, int rowCount, int fi
 				d2_ProductionPanels[i].element_ids[1]
 			);
 			D2_CTL_V05C(d2_ProductionPanels[i].element_ids[2]) = 1;
-			D2_CTL_OVERLAY_SPRITE_OFFSET_X(d2_ProductionPanels[i].element_ids[2]) = -1;
-			D2_CTL_OVERLAY_SPRITE_OFFSET_Y(d2_ProductionPanels[i].element_ids[2]) = -1;
+			(((D2_SYNC_CTL*) d2_Controls)[(d2_ProductionPanels[i].element_ids[2])].overlay_sprite_offset_x) = -1;
+			(((D2_SYNC_CTL*) d2_Controls)[(d2_ProductionPanels[i].element_ids[2])].overlay_sprite_offset_y) = -1;
 			for (j = 0; j < 4; j++) {
 				if (d2_ProductionPanels[i].ingredient_item_ids[j]) {
 					d2_ProductionPanels[i].ingredient_image_ids[j] = d2_AddWindowImage(
@@ -3438,12 +2723,18 @@ void d2_RenderProduktionStockRows(int windowId, int formId, int rowCount, int fi
 					);
 					D2_CTL_V05C(d2_ProductionPanels[i].ingredient_image_ids[j]) = 1;
 					d2_SetElementFont(d2_ProductionPanels[i].ingredient_image_ids[j], 0x54);
-					itoa(PANEL_PROTO(i).ingredient_amounts[j], numbuf, 10);
+					itoa(
+						(((OBJECT_PROTOTYPE*) lpObjektePROT)[d2_ProductionPanels[i].product_id]).ingredient_amounts[j],
+						numbuf,
+						10
+					);
 					d2_SetControlText(d2_ProductionPanels[i].ingredient_image_ids[j], (int) numbuf);
 					D2_CTL_V1DC(d2_ProductionPanels[i].ingredient_image_ids[j]) = -8;
 					D2_CTL_V1E0(d2_ProductionPanels[i].ingredient_image_ids[j]) = 6;
-					D2_CTL_OVERLAY_SPRITE_OFFSET_X(d2_ProductionPanels[i].ingredient_image_ids[j]) = -1;
-					D2_CTL_OVERLAY_SPRITE_OFFSET_Y(d2_ProductionPanels[i].ingredient_image_ids[j]) = -1;
+					(((D2_SYNC_CTL*) d2_Controls)[(d2_ProductionPanels[i].ingredient_image_ids[j])]
+						 .overlay_sprite_offset_x) = -1;
+					(((D2_SYNC_CTL*) d2_Controls)[(d2_ProductionPanels[i].ingredient_image_ids[j])]
+						 .overlay_sprite_offset_y) = -1;
 				}
 			}
 			handle = d2_CreateChildWindow(0x43, 4, 0x88, 0x32, 0x10, d2_ProductionPanels[i].element_ids[1]);
@@ -3461,24 +2752,34 @@ void d2_RenderProduktionStockRows(int windowId, int formId, int rowCount, int fi
 				}
 				if (idx >= stock.n) {
 					status = 2;
-					D2_CTL_OVERLAY_SPRITE_RESOURCE_ID(d2_ProductionPanels[i].ingredient_image_ids[j]) = 0x74f;
+					(((D2_SYNC_CTL*) d2_Controls)[(d2_ProductionPanels[i].ingredient_image_ids[j])]
+						 .overlay_sprite_resource_id) = 0x74f;
 					if (d2_ProductionPanels[i].element_ids[0] == j) {
-						delta = PANEL_PROTO(i).ingredient_amounts[j];
+						delta = (((OBJECT_PROTOTYPE*) lpObjektePROT)[d2_ProductionPanels[i].product_id])
+									.ingredient_amounts[j];
 					}
 				}
-				else if (stock.vals[idx] < PANEL_PROTO(i).ingredient_amounts[j]) {
-					D2_CTL_OVERLAY_SPRITE_RESOURCE_ID(d2_ProductionPanels[i].ingredient_image_ids[j]) = 0x74e;
+				else if (
+					stock.vals[idx] <
+					(((OBJECT_PROTOTYPE*) lpObjektePROT)[d2_ProductionPanels[i].product_id]).ingredient_amounts[j]
+				) {
+					(((D2_SYNC_CTL*) d2_Controls)[(d2_ProductionPanels[i].ingredient_image_ids[j])]
+						 .overlay_sprite_resource_id) = 0x74e;
 					if (status <= 1) {
 						status = 1;
 					}
-					delta = PANEL_PROTO(i).ingredient_amounts[j] - stock.vals[idx];
+					delta =
+						(((OBJECT_PROTOTYPE*) lpObjektePROT)[d2_ProductionPanels[i].product_id]).ingredient_amounts[j] -
+						stock.vals[idx];
 				}
 				else {
-					D2_CTL_OVERLAY_SPRITE_RESOURCE_ID(d2_ProductionPanels[i].ingredient_image_ids[j]) = 0x74d;
+					(((D2_SYNC_CTL*) d2_Controls)[(d2_ProductionPanels[i].ingredient_image_ids[j])]
+						 .overlay_sprite_resource_id) = 0x74d;
 				}
 			}
 		}
-		D2_CTL_OVERLAY_SPRITE_RESOURCE_ID(d2_ProductionPanels[i].element_ids[2]) = status + 0x750;
+		(((D2_SYNC_CTL*) d2_Controls)[(d2_ProductionPanels[i].element_ids[2])].overlay_sprite_resource_id) =
+			status + 0x750;
 
 		found = he_StartHandlungSearch(2, 0, 4, 3, *(unsigned int*) (ent + 1));
 		while (found != 0) {
@@ -3513,7 +2814,7 @@ void d2_RenderProduktionStockRows(int windowId, int formId, int rowCount, int fi
 			}
 			if (d2_ProductionPanels[i].element_ids[3] >= 0 &&
 				D2_CTL_V008(d2_ProductionPanels[i].element_ids[3]) != state) {
-				D2_DESTROY_ELEM(d2_ProductionPanels[i].element_ids[3]);
+				d2_DestroyElement(d2_ProductionPanels[i].element_ids[3]);
 				d2_ProductionPanels[i].element_ids[3] = -1;
 			}
 			if (d2_ProductionPanels[i].element_ids[3] < 0) {
@@ -3522,20 +2823,20 @@ void d2_RenderProduktionStockRows(int windowId, int formId, int rowCount, int fi
 			}
 			state = found->f_18 + found->f_14;
 			if (found->kind.c == 4) {
-				D2_CTL_V1F4(d2_ProductionPanels[i].element_ids[2]) =
+				D2_CTL_V1F4_REAL(d2_ProductionPanels[i].element_ids[2]) =
 					1.0 - found->f_b4.f32 / *(float*) (((char*) found) + 0xb8);
 			}
 			else if (found->kind.c == 3) {
-				D2_CTL_V1F4(d2_ProductionPanels[i].element_ids[2]) = 1.0 - found->f_b0 / found->f_b4.f32;
+				D2_CTL_V1F4_REAL(d2_ProductionPanels[i].element_ids[2]) = 1.0 - found->f_b0 / found->f_b4.f32;
 			}
 		}
 		else {
 			if (d2_ProductionPanels[i].element_ids[3] != -1) {
-				D2_DESTROY_ELEM(d2_ProductionPanels[i].element_ids[3]);
+				d2_DestroyElement(d2_ProductionPanels[i].element_ids[3]);
 				d2_ProductionPanels[i].element_ids[3] = -1;
 			}
 			if (d2_ProductionPanels[i].element_ids[2] != -1) {
-				D2_CTL_V1F4(d2_ProductionPanels[i].element_ids[2]) = 0.0f;
+				D2_CTL_V1F4_REAL(d2_ProductionPanels[i].element_ids[2]) = 0.0f;
 			}
 			state = 0;
 		}
@@ -3561,12 +2862,12 @@ void d2_RenderProduktionStockRows(int windowId, int formId, int rowCount, int fi
 		else if (delta != 0) {
 			D2_CTL_V03C(d2_ProductionPanels[i].ingredient_image_ids[d2_ProductionPanels[i].element_ids[0]]) = 1;
 			d2_CurrentWindowId = d2_ProductionPanels[i].detail_window_id;
-			if (PANEL_PROTO(i).value_036 == 1) {
+			if ((((OBJECT_PROTOTYPE*) lpObjektePROT)[d2_ProductionPanels[i].product_id]).value_036 == 1) {
 				switch (main_GetLanguage()) {
 				case 0:
 					io_AppendText(
 						(char*) (0xc1),
-						PANEL_PROTO(i).value_036,
+						(((OBJECT_PROTOTYPE*) lpObjektePROT)[d2_ProductionPanels[i].product_id]).value_036,
 						d2_ProductionPanels[i].product_id * 2 + 0x9a8
 					);
 					break;
@@ -3574,7 +2875,7 @@ void d2_RenderProduktionStockRows(int windowId, int formId, int rowCount, int fi
 					io_AppendText(
 						(char*) (0xc1),
 						d2_ProductionPanels[i].product_id * 2 + 0x9a8,
-						PANEL_PROTO(i).value_036
+						(((OBJECT_PROTOTYPE*) lpObjektePROT)[d2_ProductionPanels[i].product_id]).value_036
 					);
 					break;
 				}
@@ -3584,7 +2885,7 @@ void d2_RenderProduktionStockRows(int windowId, int formId, int rowCount, int fi
 				case 0:
 					io_AppendText(
 						(char*) (0xc2),
-						PANEL_PROTO(i).value_036,
+						(((OBJECT_PROTOTYPE*) lpObjektePROT)[d2_ProductionPanels[i].product_id]).value_036,
 						d2_ProductionPanels[i].product_id * 2 + 0x9a8
 					);
 					break;
@@ -3592,7 +2893,7 @@ void d2_RenderProduktionStockRows(int windowId, int formId, int rowCount, int fi
 					io_AppendText(
 						(char*) (0xc2),
 						d2_ProductionPanels[i].product_id * 2 + 0x9a8,
-						PANEL_PROTO(i).value_036
+						(((OBJECT_PROTOTYPE*) lpObjektePROT)[d2_ProductionPanels[i].product_id]).value_036
 					);
 					break;
 				}
@@ -3621,12 +2922,12 @@ void d2_RenderProduktionStockRows(int windowId, int formId, int rowCount, int fi
 		else {
 			D2_CTL_V03C(d2_ProductionPanels[i].ingredient_image_ids[d2_ProductionPanels[i].element_ids[0]]) = 1;
 			d2_CurrentWindowId = d2_ProductionPanels[i].detail_window_id;
-			if (PANEL_PROTO(i).value_036 == 1) {
+			if ((((OBJECT_PROTOTYPE*) lpObjektePROT)[d2_ProductionPanels[i].product_id]).value_036 == 1) {
 				switch (main_GetLanguage()) {
 				case 0:
 					io_AppendText(
 						(char*) (0xc1),
-						PANEL_PROTO(i).value_036,
+						(((OBJECT_PROTOTYPE*) lpObjektePROT)[d2_ProductionPanels[i].product_id]).value_036,
 						d2_ProductionPanels[i].product_id * 2 + 0x9a8
 					);
 					break;
@@ -3634,7 +2935,7 @@ void d2_RenderProduktionStockRows(int windowId, int formId, int rowCount, int fi
 					io_AppendText(
 						(char*) (0xc1),
 						d2_ProductionPanels[i].product_id * 2 + 0x9a8,
-						PANEL_PROTO(i).value_036
+						(((OBJECT_PROTOTYPE*) lpObjektePROT)[d2_ProductionPanels[i].product_id]).value_036
 					);
 					break;
 				}
@@ -3644,7 +2945,7 @@ void d2_RenderProduktionStockRows(int windowId, int formId, int rowCount, int fi
 				case 0:
 					io_AppendText(
 						(char*) (0xc2),
-						PANEL_PROTO(i).value_036,
+						(((OBJECT_PROTOTYPE*) lpObjektePROT)[d2_ProductionPanels[i].product_id]).value_036,
 						d2_ProductionPanels[i].product_id * 2 + 0x9a8
 					);
 					break;
@@ -3652,7 +2953,7 @@ void d2_RenderProduktionStockRows(int windowId, int formId, int rowCount, int fi
 					io_AppendText(
 						(char*) (0xc2),
 						d2_ProductionPanels[i].product_id * 2 + 0x9a8,
-						PANEL_PROTO(i).value_036
+						(((OBJECT_PROTOTYPE*) lpObjektePROT)[d2_ProductionPanels[i].product_id]).value_036
 					);
 					break;
 				}
@@ -3679,7 +2980,7 @@ void d2_RenderProduktionStockRows(int windowId, int formId, int rowCount, int fi
 	for (; i < 16; i++) {
 		if (d2_ProductionPanels[i].element_ids[1] >= 0) {
 			d2_ProductionPanels[i].element_ids[0] = -1;
-			D2_DESTROY_ELEM(d2_ProductionPanels[i].element_ids[1]);
+			d2_DestroyElement(d2_ProductionPanels[i].element_ids[1]);
 			d2_ProductionPanels[i].element_ids[1] = -1;
 			d2_ProductionPanels[i].element_ids[2] = -1;
 			d2_ProductionPanels[i].element_ids[3] = -1;
@@ -3690,224 +2991,9 @@ void d2_RenderProduktionStockRows(int windowId, int formId, int rowCount, int fi
 		}
 	}
 }
-#if defined(REBREW_GOLD)
-#undef gm_GameTimeHour
-#endif
-#undef PANEL_PROTO
-#if !defined(REBREW_GOLD)
-#undef D2_CTL_V1F4
-#endif
-#if !defined(REBREW_GOLD)
-#undef D2_CTL_OVERLAY_SPRITE_OFFSET_Y
-#endif
-#if !defined(REBREW_GOLD)
-#undef D2_CTL_OVERLAY_SPRITE_OFFSET_X
-#endif
-#if !defined(REBREW_GOLD)
-#undef D2_CTL_OVERLAY_SPRITE_RESOURCE_ID
-#endif
-#if !defined(REBREW_GOLD)
-#undef D2_CTL_V1E0
-#endif
-#if !defined(REBREW_GOLD)
-#undef D2_CTL_V1DC
-#endif
-#if !defined(REBREW_GOLD)
-#undef D2_CTL_V05C
-#endif
-#if !defined(REBREW_GOLD)
-#undef D2_CTL_V03C
-#endif
-#if !defined(REBREW_GOLD)
-#undef D2_WIN_FONT
-#endif
-#if defined(REBREW_GOLD)
-#undef D2_CTL_V1F4
-#endif
-#if defined(REBREW_GOLD)
-#undef D2_CTL_OVERLAY_SPRITE_OFFSET_Y
-#endif
-#if defined(REBREW_GOLD)
-#undef D2_CTL_OVERLAY_SPRITE_OFFSET_X
-#endif
-#if defined(REBREW_GOLD)
-#undef D2_CTL_OVERLAY_SPRITE_RESOURCE_ID
-#endif
-#if defined(REBREW_GOLD)
-#undef D2_CTL_V1E0
-#endif
-#if defined(REBREW_GOLD)
-#undef D2_CTL_V1DC
-#endif
-#if defined(REBREW_GOLD)
-#undef D2_CTL_V05C
-#endif
-#if defined(REBREW_GOLD)
-#undef D2_CTL_V03C
-#endif
-#if defined(REBREW_GOLD)
-#undef D2_WIN_FONT
-#endif
-#if defined(REBREW_GOLD)
-#undef lpObjektePROT
-#endif
 
-#if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0058d800 */
 /* ADDRESS: GOLDDE 0x0058d720 */
-int d2_SyncWareProduktionSlotGrid(char* building, char* productionState)
-{
-	unsigned int tbl1[9][4] = {{2, 0}, {2, 0}, {2, 0}, {3, 0}, {4, 0}, {3, 2}, {4, 2}, {4, 3}, {4, 4}};
-	unsigned int tbl2[9][2] = {{0, 2}, {0, 2}, {0, 2}, {0, 3}, {0, 4}, {2, 3}, {2, 4}, {3, 4}, {4, 4}};
-	int cat;
-	register int found;
-	int i;
-	OBJECT_INSTANCE* ent;
-
-	cat = gm_GetBuildingTypeCategory(*(unsigned char*) building);
-
-	for (i = 0; i < 4; i++) {
-		d2_WareInputLanePairs[i].x4 = tbl1[*(unsigned char*) (productionState + 0x1c)][i];
-	}
-	for (i = 0; i < 2; i++) {
-		d2_WareOutputLanes[i].x4 = tbl2[*(unsigned char*) (productionState + 0x1d)][i];
-	}
-
-	ent = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (productionState + 0x14), 1, 5);
-	while (ent != 0) {
-		if ((cat == 2 && ((OBJECT_PROTOTYPE*) lpObjektePROT)[ent->type.u16].kind == 0x17) ||
-			(cat != 2 && (((OBJECT_PROTOTYPE*) lpObjektePROT)[ent->type.u16].kind == 0x17 ||
-						  ((OBJECT_PROTOTYPE*) lpObjektePROT)[ent->type.u16].kind == 0x25))) {
-			for (i = 0; i < 16; i++) {
-				if (d2_StockUiSlots[i].x0 == ent->type.u16) {
-					break;
-				}
-			}
-			if (i >= 16) {
-				for (i = 0; i < 16; i++) {
-					if (d2_StockUiSlots[i].x0 == 0) {
-						break;
-					}
-				}
-				if (i < 16) {
-					d2_StockUiSlots[i].x0 = ent->type.u16;
-					d2_StockUiSlots[i].x2c =
-						(unsigned int) (gm_GetStorageSlotCapacity(productionState, ent->type.u16) * ent->f_1c.s32) >> 2;
-					d2_StockUiSlots[i].x30 = gm_GetMsgField(productionState, ent);
-					d2_StockUiSlots[i].x34 = gm_GetStorageSlotCapacity(productionState, ent->type.u16);
-				}
-			}
-			else {
-				d2_StockUiSlots[i].x2c =
-					(unsigned int) (gm_GetStorageSlotCapacity(productionState, ent->type.u16) * ent->f_1c.s32) >> 2;
-				d2_StockUiSlots[i].x30 = gm_GetMsgField(productionState, ent);
-				d2_StockUiSlots[i].x34 = gm_GetStorageSlotCapacity(productionState, ent->type.u16);
-			}
-		}
-		else {
-			for (i = 0; i < 8; i++) {
-				if (d2_TradeCartUiSlots[i].x0 == ent->type.u16) {
-					break;
-				}
-			}
-			if (i >= 8) {
-				for (i = 0; i < 8; i++) {
-					if (d2_TradeCartUiSlots[i].x0 == 0) {
-						break;
-					}
-				}
-				if (i < 8) {
-					d2_TradeCartUiSlots[i].x0 = ent->type.u16;
-					d2_TradeCartUiSlots[i].x2c =
-						(unsigned int) (gm_GetStorageSlotCapacity(productionState, ent->type.u16) * ent->f_1c.s32) >> 2;
-					d2_TradeCartUiSlots[i].x30 = gm_GetMsgField(productionState, ent);
-					d2_TradeCartUiSlots[i].x34 = gm_GetStorageSlotCapacity(productionState, ent->type.u16);
-				}
-			}
-			else {
-				d2_TradeCartUiSlots[i].x2c =
-					(unsigned int) (gm_GetStorageSlotCapacity(productionState, ent->type.u16) * ent->f_1c.s32) >> 2;
-				d2_TradeCartUiSlots[i].x30 = gm_GetMsgField(productionState, ent);
-				d2_TradeCartUiSlots[i].x34 = gm_GetStorageSlotCapacity(productionState, ent->type.u16);
-			}
-		}
-		ent = gm_NextEntityQueryMatch();
-	}
-
-	for (i = 0; i < 16; i++) {
-		if (!gm_QueryEntities(*(int*) (productionState + 0x14), 1, 0, d2_StockUiSlots[i].x0)) {
-			d2_StockUiSlots[i].x0 = 0;
-		}
-	}
-	for (i = 0; i < 8; i++) {
-		if (!gm_QueryEntities(*(int*) (productionState + 0x14), 1, 0, d2_TradeCartUiSlots[i].x0)) {
-			d2_TradeCartUiSlots[i].x0 = 0;
-		}
-	}
-
-	found = 0;
-	for (i = 0; !found && i < 16; i++) {
-		if (d2_StockUiSlots[i].x10 != -1 &&
-			*(int*) (((char*) &((D2_CONTROL_GOLD*) d2_Controls)[d2_StockUiSlots[i].x10].kind)) == 0x41 &&
-			d2_GetControlValue(d2_StockUiSlots[i].x10)) {
-			found = 1;
-		}
-	}
-	for (i = 0; !found && i < 8; i++) {
-		if (d2_TradeCartUiSlots[i].x10 != -1 &&
-			*(int*) (((char*) &((D2_CONTROL_GOLD*) d2_Controls)[d2_TradeCartUiSlots[i].x10].kind)) == 0x41 &&
-			d2_GetControlValue(d2_TradeCartUiSlots[i].x10)) {
-			found = 1;
-		}
-	}
-
-	if ((d2_SelectedEntityUiFlags & 0x200) != 0 && io_LeftButtonPressed != 0 && !CountDisplayCounters()) {
-		for (i = 0; i < 16; i++) {
-			if (d2_StockUiSlots[i].x20 == -1 || d2_StockUiSlots[i].x20 != d2_CurrentElementId) {
-				continue;
-			}
-			ent = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (productionState + 0x14), 1, 0, d2_StockUiSlots[i].x0);
-			if (ent == 0) {
-				break;
-			}
-			if (ent->f_1c.u32 >= 4) {
-				cat = 0;
-			}
-			else {
-				cat = ent->f_1c.u32 + 1;
-			}
-			cm_BeginPacketFieldDelta((char*) ent, ent->entity_id.s32);
-			cm_AppendCommandSyncField(4, 1, (((char*) ent) - cm_PacketDeltaBase) + 0x1c, &cat);
-			cm_SendSetAttribute();
-			ent->f_1c.s32 = cat;
-		}
-		for (i = 0; i < 8; i++) {
-			if (d2_TradeCartUiSlots[i].x20 == -1 || d2_TradeCartUiSlots[i].x20 != d2_CurrentElementId) {
-				continue;
-			}
-			ent =
-				(OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (productionState + 0x14), 1, 0, d2_TradeCartUiSlots[i].x0);
-			if (ent == 0) {
-				break;
-			}
-			if (ent->f_1c.u32 >= 4) {
-				cat = 0;
-			}
-			else {
-				cat = ent->f_1c.u32 + 1;
-			}
-			cm_BeginPacketFieldDelta((char*) ent, ent->entity_id.s32);
-			cm_AppendCommandSyncField(4, 1, (((char*) ent) - cm_PacketDeltaBase) + 0x1c, &cat);
-			cm_SendSetAttribute();
-			ent->f_1c.s32 = cat;
-		}
-	}
-	return found;
-}
-
-#endif
-
-#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00595e20 */
 /* ADDRESS: GOLDDETL 0x0057b8e0 */
 int d2_SyncWareProduktionSlotGrid(char* building, char* productionState)
@@ -4003,14 +3089,14 @@ int d2_SyncWareProduktionSlotGrid(char* building, char* productionState)
 	found = 0;
 	for (i = 0; !found && i < 16; i++) {
 		if (d2_StockUiSlots[i].x10 != -1 &&
-			*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[d2_StockUiSlots[i].x10].kind)) == 0x41 &&
+			*(int*) (((char*) &((D2_SYNC_CTL*) d2_Controls)[d2_StockUiSlots[i].x10].kind)) == 0x41 &&
 			d2_GetControlValue(d2_StockUiSlots[i].x10)) {
 			found = 1;
 		}
 	}
 	for (i = 0; !found && i < 8; i++) {
 		if (d2_TradeCartUiSlots[i].x10 != -1 &&
-			*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[d2_TradeCartUiSlots[i].x10].kind)) == 0x41 &&
+			*(int*) (((char*) &((D2_SYNC_CTL*) d2_Controls)[d2_TradeCartUiSlots[i].x10].kind)) == 0x41 &&
 			d2_GetControlValue(d2_TradeCartUiSlots[i].x10)) {
 			found = 1;
 		}
@@ -4059,11 +3145,6 @@ int d2_SyncWareProduktionSlotGrid(char* building, char* productionState)
 	}
 	return found;
 }
-
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_FormPageWindows (*(int (*)[1]) d2_FormPageWindows)
-#endif
 /* ADDRESS: GOLDTL 0x005963f0 */
 /* ADDRESS: GOLD 0x0058dde0 */
 /* ADDRESS: GOLDDE 0x0058dd00 */
@@ -4080,32 +3161,32 @@ void d2_RefreshWorkshopInventoryGrids(int dialog, int form, int make_icon, unsig
 	int value;
 	char* tbl;
 
-	r = (D2_GUI_WINDOW*) (GRID_PAGE_WINDOWS[form + dialog * (D2_FORM_SIZE / 4)] * D2_WINDOW_SIZE +
+	r = (D2_GUI_WINDOW*) ((*(int (*)[1]) d2_FormPageWindows)[form + dialog * (D2_FORM_SIZE / 4)] * D2_WINDOW_SIZE +
 						  (int) ((char*) d2_Windows));
 	width = r->width;
 	d2_SetForm(dialog, form);
 
-	p = (int*) ADDR_778D50;
+	p = (int*) ((int) ((char*) d2_WareInputLanes + 0x10));
 	do {
 		if (*p == -1) {
 			*p = d2_AddElementToWindow(0, 0, 0x743, d2_CurrentWindowId);
 		}
 		p += 5;
-	} while ((int) p < ADDR_778DA0);
+	} while ((int) p < ((int) d2_StockUiSlots));
 
 	d2_SetForm(dialog, form);
 
-	p = (int*) ADDR_779130;
+	p = (int*) ((int) ((char*) d2_WareOutputLanes + 0x08));
 	do {
 		if (*p == -1) {
 			*p = d2_AddElementToWindow(0, 0, 0x743, d2_CurrentWindowId);
 		}
 		p += 5;
-	} while ((int) p < ADDR_779158);
+	} while ((int) p < ((int) ((char*) d2_WareOutputLanes + 0x30)));
 
 	tbl = d2_FileObjTable;
 	i = 0;
-	p = (int*) ADDR_778D4C;
+	p = (int*) ((int) ((char*) d2_WareInputLanes + 0x0c));
 	do {
 		if (p[-1] != *p) {
 			d2_SetElementImage(p[1], *p + 0x741);
@@ -4118,11 +3199,11 @@ void d2_RefreshWorkshopInventoryGrids(int dialog, int form, int make_icon, unsig
 		}
 		p += 5;
 		i++;
-	} while ((int) p < ADDR_778D9C);
+	} while ((int) p < ((int) ((char*) d2_WareInputLanes + 0x5c)));
 
 	tbl = d2_FileObjTable;
 	i = 0;
-	p = (int*) ADDR_77912C;
+	p = (int*) ((int) ((char*) d2_WareOutputLanes + 0x04));
 	do {
 		if (p[-1] != *p) {
 			d2_SetElementImage(p[1], *p + 0x741);
@@ -4135,11 +3216,11 @@ void d2_RefreshWorkshopInventoryGrids(int dialog, int form, int make_icon, unsig
 		}
 		p += 5;
 		i++;
-	} while ((int) p < ADDR_779154);
+	} while ((int) p < ((int) ((char*) d2_WareOutputLanes + 0x2c)));
 
 	d2_SetForm(dialog, form);
 
-	p = (int*) ADDR_778D50;
+	p = (int*) ((int) ((char*) d2_WareInputLanes + 0x10));
 	do {
 		if (p[-2] >= 2) {
 			((D2_GUI_CONTROL*) d2_Controls)[p[0]].value_048 = 0;
@@ -4149,7 +3230,7 @@ void d2_RefreshWorkshopInventoryGrids(int dialog, int form, int make_icon, unsig
 			((D2_GUI_CONTROL*) d2_Controls)[p[0]].value_048 = 1;
 		}
 		p += 5;
-	} while ((int) p < ADDR_778DA0);
+	} while ((int) p < ((int) d2_StockUiSlots));
 
 	col = 0;
 	i = 0;
@@ -4158,23 +3239,23 @@ void d2_RefreshWorkshopInventoryGrids(int dialog, int form, int make_icon, unsig
 	n = (int) (p + 3);
 	do {
 		col += 1;
-		if (col > *(int*) (i * 0x14 + ADDR_778D48)) {
+		if (col > *(int*) (i * 0x14 + ((int) ((char*) d2_WareInputLanes + 0x08)))) {
 			col = 1;
 			do {
 				i += 1;
-			} while (*(int*) (i * 0x14 + ADDR_778D48) < 1);
+			} while (*(int*) (i * 0x14 + ((int) ((char*) d2_WareInputLanes + 0x08))) < 1);
 		}
-		p[2] = *(int*) (i * 0x14 + ADDR_778D40) - 0x44 + col * 0x44;
-		p[3] = *(int*) (i * 0x14 + ADDR_778D44);
+		p[2] = *(int*) (i * 0x14 + ((int) d2_WareInputLanes)) - 0x44 + col * 0x44;
+		p[3] = *(int*) (i * 0x14 + ((int) ((char*) d2_WareInputLanes + 0x04)));
 		((void (*)(int, int, int*, int, int, unsigned int))
 			 d2_UpdateProduktionSlotTile)(dialog, form, p, make_icon, 2, building_address);
 		p += 0xe;
 		n += 0x38;
-	} while (n < ADDR_77912C);
+	} while (n < ((int) ((char*) d2_WareOutputLanes + 0x04)));
 
 	d2_SetForm(dialog, form);
 
-	lane = (Pair*) ADDR_779120;
+	lane = (Pair*) ((int) ((char*) d2_WareInputLanes + 0x3e0));
 	for (i = 0; i < 2; i++) {
 		if (lane[i].x8 != lane[i].xc) {
 			d2_SetElementImage(lane[i].x10, lane[i].xc + 0x741);
@@ -4195,46 +3276,43 @@ void d2_RefreshWorkshopInventoryGrids(int dialog, int form, int make_icon, unsig
 	n = (int) (p + 3);
 	do {
 		col += 1;
-		if (col > *(int*) (i * 0x14 + ADDR_779128)) {
+		if (col > *(int*) (i * 0x14 + ((int) d2_WareOutputLanes))) {
 			col = 1;
 			do {
 				i += 1;
-			} while (*(int*) (i * 0x14 + ADDR_779128) < 1);
+			} while (*(int*) (i * 0x14 + ((int) d2_WareOutputLanes)) < 1);
 		}
-		p[2] = *(int*) (i * 0x14 + ADDR_779120) - 0x44 + col * 0x44;
-		p[3] = *(int*) (i * 0x14 + ADDR_779124);
+		p[2] = *(int*) (i * 0x14 + ((int) ((char*) d2_WareInputLanes + 0x3e0))) - 0x44 + col * 0x44;
+		p[3] = *(int*) (i * 0x14 + ((int) ((char*) d2_WareInputLanes + 0x3e4)));
 		((void (*)(int, int, int*, int, int, unsigned int))
 			 d2_UpdateProduktionSlotTile)(dialog, form, p, make_icon, 2, building_address);
 		p += 0xe;
 		n += 0x38;
-	} while (n < ADDR_7798AC);
+	} while (n < ((int) d2_TradeCartUiSlots + 0x1cc));
 
 	if (!make_icon) {
 		return;
 	}
 	ResetDisplayCounters();
 
-	p = (int*) ADDR_778DB0;
+	p = (int*) ((int) ((char*) d2_StockUiSlots + 0x10));
 	do {
 		if (*p != -1) {
 			value = d2_GetControlValue(*p);
 			d2_SetDisplayCounter(p[-4] + 0xdf, value);
 		}
 		p += 0xe;
-	} while ((int) p < ADDR_779130);
+	} while ((int) p < ((int) ((char*) d2_WareOutputLanes + 0x08)));
 
-	p = (int*) ADDR_7796F0;
+	p = (int*) ((int) d2_TradeCartUiSlots + 0x10);
 	do {
 		if (*p != -1) {
 			value = d2_GetControlValue(*p);
 			d2_SetDisplayCounter(p[-4] + 0xdf, value);
 		}
 		p += 0xe;
-	} while ((int) p < ADDR_7798B0);
+	} while ((int) p < ((int) d2_TradeCartUiSlots + 0x1d0));
 }
-#if !defined(REBREW_GOLD)
-#undef d2_FormPageWindows
-#endif
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0058e210 */
@@ -4315,9 +3393,7 @@ int d2_BuildProduktionSlotGrid(char* arg0, char* arg1)
 	return found;
 }
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 /* ADDRESS: GOLDDETL 0x0057c2d0 */
 int d2_BuildProduktionSlotGrid(char* msg, char* src)
 {
@@ -4443,9 +3519,6 @@ int d2_BuildProduktionSlotGrid(char* msg, char* src)
 }
 
 #endif
-#if !defined(REBREW_GOLD)
-#define d2_FormPageWindows (*(char (*)[1]) d2_FormPageWindows)
-#endif
 /* ADDRESS: GOLDTL 0x00596b10 */
 /* ADDRESS: GOLD 0x0058e520 */
 /* ADDRESS: GOLDDE 0x0058e440 */
@@ -4460,7 +3533,8 @@ void d2_LayoutProduktionSlotGrid(int dialog, int form, int make_icon, unsigned i
 	int col;
 	int value;
 
-	r = (D2_GUI_WINDOW*) (*(int*) ((form + dialog * (D2_FORM_SIZE / 4)) * 4 + (int) LAYOUT_PAGE_WINDOWS) *
+	r = (D2_GUI_WINDOW*) (*(int*) ((form + dialog * (D2_FORM_SIZE / 4)) * 4 +
+								   (int) (&(*(char (*)[1]) d2_FormPageWindows))) *
 							  D2_WINDOW_SIZE +
 						  LAYOUT_WINDOWS);
 	width = r->width;
@@ -4553,68 +3627,7 @@ void d2_LayoutProduktionSlotGrid(int dialog, int form, int make_icon, unsigned i
 		p += 0xe;
 	} while ((int) p < ((int) &d2_WareInputLanes + 0xb70));
 }
-#if !defined(REBREW_GOLD)
-#undef d2_FormPageWindows
-#endif
 
-#if defined(REBREW_GOLD)
-#define D2_CTL_V05C(i) (((D2_CONTROL_GOLD*) (d2_Controls))[(i)].value_04c)
-#endif
-#if defined(REBREW_GOLD)
-#define D2_CTL_WIDTH(i) (((D2_CONTROL_GOLD*) (d2_Controls))[(i)].width)
-#endif
-#if defined(REBREW_GOLD)
-#define D2_CTL_FONT(i) (((D2_CONTROL_GOLD*) (d2_Controls))[(i)].font)
-#endif
-#if defined(REBREW_GOLD)
-#define D2_CTL_V060(i) (*(int*) &((D2_CONTROL_GOLD*) (d2_Controls))[(i)].unk_050[0])
-#endif
-#if defined(REBREW_GOLD)
-#define D2_CTL_FLAGS1D0(i) (((D2_CONTROL_GOLD*) (d2_Controls))[(i)].flags_1c0)
-#endif
-#if defined(REBREW_GOLD)
-#define D2_CTL_V1DC(i) (((D2_CONTROL_GOLD*) (d2_Controls))[(i)].value_1cc)
-#endif
-#if defined(REBREW_GOLD)
-#define D2_CTL_V1E0(i) (((D2_CONTROL_GOLD*) (d2_Controls))[(i)].value_1d0)
-#endif
-#if defined(REBREW_GOLD)
-#define D2_CTL_NAME(i) ((char*) &((D2_CONTROL_GOLD*) d2_Controls)[(i)] + 0xbc)
-#endif
-#if !defined(REBREW_GOLD)
-#define D2_CTL_V05C(i) (((D2_CONTROL_TL*) (d2_Controls))[(i)].value_05c)
-#endif
-#if !defined(REBREW_GOLD)
-#define D2_CTL_WIDTH(i) (((D2_CONTROL_TL*) (d2_Controls))[(i)].width)
-#endif
-#if !defined(REBREW_GOLD)
-#define D2_CTL_FONT(i) (((D2_CONTROL_TL*) (d2_Controls))[(i)].font)
-#endif
-#if !defined(REBREW_GOLD)
-#define D2_CTL_V060(i) (((D2_CONTROL_TL*) (d2_Controls))[(i)].value_060)
-#endif
-#if !defined(REBREW_GOLD)
-#define D2_CTL_FLAGS1D0(i) (((D2_CONTROL_TL*) (d2_Controls))[(i)].flags_1d0)
-#endif
-#if !defined(REBREW_GOLD)
-#define D2_CTL_V1DC(i) (((D2_CONTROL_TL*) (d2_Controls))[(i)].value_1dc)
-#endif
-#if !defined(REBREW_GOLD)
-#define D2_CTL_V1E0(i) (((D2_CONTROL_TL*) (d2_Controls))[(i)].value_1e0)
-#endif
-#if !defined(REBREW_GOLD)
-#define D2_CTL_NAME(i) ((char*) &((D2_CONTROL_TL*) d2_Controls)[(i)] + 0xcc)
-#endif
-#if defined(REBREW_GOLD)
-#define d2_PositionControl ((void (*)(short, short, int)) d2_PositionControl)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_PositionControl ((void (*)(int, int, int)) d2_PositionControl)
-#endif
-#if defined(REBREW_GOLD)
-#define d2_PositionControl ((void (*)(short, short, int)) d2_PositionControl)
-#endif
-#define d2_Windows (*(char (*)[1]) d2_Windows)
 /* ADDRESS: GOLDTL 0x00596d70 */
 /* ADDRESS: GOLDDE 0x0058e6a0 */
 /* ADDRESS: GOLDDETL 0x0057c830 */
@@ -4631,10 +3644,10 @@ void d2_UpdateProduktionSlotTile(int dialog, int form, void* rArg, int makeIcon,
 	char* proto;
 
 	d2_SetForm(dialog, form);
-	w = &((D2_WIN_TYPE*) d2_Windows)[((int*) d2_FormPageWindows)[D2_FORM_PAGE_IDX(dialog, form)]];
+	w = &((D2_WIN_TYPE*) (*(char (*)[1]) d2_Windows))[((int*) d2_FormPageWindows)[D2_FORM_PAGE_IDX(dialog, form)]];
 	if (r->item_type_id != 0) {
 		if (r->title == -1) {
-			r->title = D2_ADD_VALUE_GAUGE(r->x + 6, r->y, 0x30, 0, 100, 0x6a, 0x3d, d2_CurrentWindowId);
+			r->title = d2_AddWindowValueGauge(r->x + 6, r->y, 0x30, 0, 100, 0x6a, 0x3d, d2_CurrentWindowId);
 		}
 		if (r->icon == -1) {
 			if (makeIcon) {
@@ -4643,7 +3656,7 @@ void d2_UpdateProduktionSlotTile(int dialog, int form, void* rArg, int makeIcon,
 					v = 0xca;
 				}
 				r->icon = d2_AddWindowField(r->x + 0xf, r->y + 6, r->item_type_id + 0xdf, v, d2_CurrentWindowId);
-				D2_SET_ELEM_FONT(r->icon, 0x54);
+				d2_SetElementFont(r->icon, 0x54);
 			}
 			else {
 				r->icon = d2_AddElementToWindow(r->x + 0xf, r->y + 6, r->item_type_id + 0xdf, d2_CurrentWindowId);
@@ -4676,7 +3689,7 @@ void d2_UpdateProduktionSlotTile(int dialog, int form, void* rArg, int makeIcon,
 			else {
 				d2_SetLabelText(r->text1, text);
 			}
-			D2_CTL_WIDTH(r->text1) = 0x2d;
+			(((D2_SYNC_CTL*) d2_Controls)[(r->text1)].width) = 0x2d;
 			D2_CTL_FONT(r->text1) = 0x54;
 			D2_CTL_V070(r->text1) = 1;
 		}
@@ -4694,7 +3707,7 @@ void d2_UpdateProduktionSlotTile(int dialog, int form, void* rArg, int makeIcon,
 			else {
 				d2_SetLabelText(r->text2, text);
 			}
-			D2_CTL_WIDTH(r->text2) = 0x2d;
+			(((D2_SYNC_CTL*) d2_Controls)[(r->text2)].width) = 0x2d;
 			D2_CTL_FONT(r->text2) = 0x54;
 			D2_CTL_V070(r->text2) = 1;
 		}
@@ -4766,44 +3779,76 @@ void d2_UpdateProduktionSlotTile(int dialog, int form, void* rArg, int makeIcon,
 			r->item_quantity,
 			txt_TextEntries[16360]
 		);
+#if defined(REBREW_GOLD)
 		if (r->icon >= 0) {
-			D2_POS_CONTROL(D2_WIN_LEFT(w) + r->x + 0xf, D2_WIN_TOP(w) + r->y + 6, r->icon);
+			((void (*)(short, short, int))
+				 d2_PositionControl)(D2_WIN_LEFT(w) + r->x + 0xf, D2_WIN_TOP(w) + r->y + 6, r->icon);
 		}
 		if (r->icon2 >= 0) {
-			D2_POS_CONTROL(D2_WIN_LEFT(w) + r->x + 0xf, D2_WIN_TOP(w) + r->y + 0x3a, r->icon2);
+			((void (*)(short, short, int))
+				 d2_PositionControl)(D2_WIN_LEFT(w) + r->x + 0xf, D2_WIN_TOP(w) + r->y + 0x3a, r->icon2);
 		}
 		if (r->text1 >= 0) {
-			D2_POS_CONTROL(D2_WIN_LEFT(w) + r->x + 0x12, D2_WIN_TOP(w) + r->y + 0x3f, r->text1);
+			((void (*)(short, short, int))
+				 d2_PositionControl)(D2_WIN_LEFT(w) + r->x + 0x12, D2_WIN_TOP(w) + r->y + 0x3f, r->text1);
 		}
 		if (r->text2 >= 0) {
-			D2_POS_CONTROL(D2_WIN_LEFT(w) + r->x + 0x12, D2_WIN_TOP(w) + r->y + 0x49, r->text2);
+			((void (*)(short, short, int))
+				 d2_PositionControl)(D2_WIN_LEFT(w) + r->x + 0x12, D2_WIN_TOP(w) + r->y + 0x49, r->text2);
 		}
 		if (r->title >= 0) {
-			D2_POS_CONTROL(D2_WIN_LEFT(w) + r->x + 6, D2_WIN_TOP(w) + r->y, r->title);
+			((void (*)(short, short, int))
+				 d2_PositionControl)(D2_WIN_LEFT(w) + r->x + 6, D2_WIN_TOP(w) + r->y, r->title);
 		}
 		if (r->obj >= 0) {
-			D2_POS_CONTROL(D2_WIN_LEFT(w) + r->x + 0xf, D2_WIN_TOP(w) + r->y + 6, D2_WIN_SLOT_ID(r->obj));
+			((void (*)(short, short, int))
+				 d2_PositionControl)(D2_WIN_LEFT(w) + r->x + 0xf, D2_WIN_TOP(w) + r->y + 6, D2_WIN_SLOT_ID(r->obj));
 		}
+#else
+		if (r->icon >= 0) {
+			((void (*)(int, int, int))
+				 d2_PositionControl)(D2_WIN_LEFT(w) + r->x + 0xf, D2_WIN_TOP(w) + r->y + 6, r->icon);
+		}
+		if (r->icon2 >= 0) {
+			((void (*)(int, int, int))
+				 d2_PositionControl)(D2_WIN_LEFT(w) + r->x + 0xf, D2_WIN_TOP(w) + r->y + 0x3a, r->icon2);
+		}
+		if (r->text1 >= 0) {
+			((void (*)(int, int, int))
+				 d2_PositionControl)(D2_WIN_LEFT(w) + r->x + 0x12, D2_WIN_TOP(w) + r->y + 0x3f, r->text1);
+		}
+		if (r->text2 >= 0) {
+			((void (*)(int, int, int))
+				 d2_PositionControl)(D2_WIN_LEFT(w) + r->x + 0x12, D2_WIN_TOP(w) + r->y + 0x49, r->text2);
+		}
+		if (r->title >= 0) {
+			((void (*)(int, int, int)) d2_PositionControl)(D2_WIN_LEFT(w) + r->x + 6, D2_WIN_TOP(w) + r->y, r->title);
+		}
+		if (r->obj >= 0) {
+			((void (*)(int, int, int))
+				 d2_PositionControl)(D2_WIN_LEFT(w) + r->x + 0xf, D2_WIN_TOP(w) + r->y + 6, D2_WIN_SLOT_ID(r->obj));
+		}
+#endif
 		return;
 	}
 	if (r->icon != -1) {
-		D2_DESTROY_ELEM(r->icon);
+		d2_DestroyElement(r->icon);
 		r->icon = -1;
 	}
 	if (r->icon2 != -1) {
-		D2_DESTROY_ELEM(r->icon2);
+		d2_DestroyElement(r->icon2);
 		r->icon2 = -1;
 	}
 	if (r->text1 != -1) {
-		D2_DESTROY_ELEM(r->text1);
+		d2_DestroyElement(r->text1);
 		r->text1 = -1;
 	}
 	if (r->text2 != -1) {
-		D2_DESTROY_ELEM(r->text2);
+		d2_DestroyElement(r->text2);
 		r->text2 = -1;
 	}
 	if (r->title != -1) {
-		D2_DESTROY_ELEM(r->title);
+		d2_DestroyElement(r->title);
 		r->title = -1;
 	}
 	if (r->obj != -1) {
@@ -4811,190 +3856,9 @@ void d2_UpdateProduktionSlotTile(int dialog, int form, void* rArg, int makeIcon,
 		r->obj = -1;
 	}
 }
-#undef d2_Windows
-#undef d2_PositionControl
-#if defined(REBREW_GOLD)
-#undef d2_PositionControl
-#endif
-#if !defined(REBREW_GOLD)
-#undef D2_CTL_NAME
-#endif
-#if !defined(REBREW_GOLD)
-#undef D2_CTL_V1E0
-#endif
-#if !defined(REBREW_GOLD)
-#undef D2_CTL_V1DC
-#endif
-#if !defined(REBREW_GOLD)
-#undef D2_CTL_FLAGS1D0
-#endif
-#if !defined(REBREW_GOLD)
-#undef D2_CTL_V060
-#endif
-#if !defined(REBREW_GOLD)
-#undef D2_CTL_FONT
-#endif
-#if !defined(REBREW_GOLD)
-#undef D2_CTL_WIDTH
-#endif
-#if !defined(REBREW_GOLD)
-#undef D2_CTL_V05C
-#endif
-#if defined(REBREW_GOLD)
-#undef D2_CTL_NAME
-#endif
-#if defined(REBREW_GOLD)
-#undef D2_CTL_V1E0
-#endif
-#if defined(REBREW_GOLD)
-#undef D2_CTL_V1DC
-#endif
-#if defined(REBREW_GOLD)
-#undef D2_CTL_FLAGS1D0
-#endif
-#if defined(REBREW_GOLD)
-#undef D2_CTL_V060
-#endif
-#if defined(REBREW_GOLD)
-#undef D2_CTL_FONT
-#endif
-#if defined(REBREW_GOLD)
-#undef D2_CTL_WIDTH
-#endif
-#if defined(REBREW_GOLD)
-#undef D2_CTL_V05C
-#endif
 
-#if defined(REBREW_GOLD)
-#define cm_AppendCommandSyncField ((void (*)(int, int, int, void*)) cm_AppendCommandSyncField)
-#define d2_WareInputLaneKinds (*(SyncLane(*)[4]) d2_WareInputLaneKinds)
-#define d2_StockUiSlots (*(SyncSlot(*)[16]) d2_StockUiSlots)
 /* ADDRESS: GOLD 0x0058ef10 */
 /* ADDRESS: GOLDDE 0x0058ee30 */
-int d2_SyncProduktionSlotGrid(int market_context, char* storage_panel)
-{
-	unsigned int next_slot_fill_level;
-	int layoutValues[68] = {2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0, 3, 0, 0, 0, 4, 0, 0, 0, 3, 2, 0,
-							0, 4, 2, 0, 0, 4, 3, 0, 0, 4, 4, 0, 0, 4, 3, 2, 0, 4, 3, 3, 0, 4, 4,
-							3, 0, 4, 4, 4, 0, 4, 4, 3, 2, 4, 4, 3, 3, 4, 4, 4, 3, 4, 4, 4, 4};
-	unsigned short* slot_object;
-	char* storage_record;
-	int itemType;
-	int controlId;
-	int i, j, emptySlot, existingSlot, layoutIndex, hasActiveControl;
-
-	for (i = 0; i < 4; i++) {
-		layoutIndex = *(unsigned char*) (storage_panel + 0x1c);
-		d2_WareInputLaneKinds[i].kind = layoutValues[i + layoutIndex * 4];
-	}
-
-	slot_object = (unsigned short*) gm_QueryEntities(*(int*) (storage_panel + 0x14), 1, 5);
-	if (slot_object != 0) {
-		do {
-			existingSlot = 0;
-			itemType = *slot_object;
-			for (; existingSlot < 16; existingSlot++) {
-				if (d2_StockUiSlots[existingSlot].itemType == itemType) {
-					break;
-				}
-			}
-			if (existingSlot >= 16) {
-				for (emptySlot = 0; emptySlot < 16; emptySlot++) {
-					if (d2_StockUiSlots[emptySlot].itemType == 0) {
-						break;
-					}
-				}
-				if (emptySlot < 16) {
-					if (*(short*) storage_panel == 0x1db || *(short*) storage_panel == 0x1dc) {
-						storage_record = gm_FindSlotById(*(int*) (market_context + 0x65), itemType);
-						if (storage_record != 0 && *(int*) (storage_record + 4) == 0) {
-							goto next;
-						}
-					}
-					d2_StockUiSlots[emptySlot].itemType = *slot_object;
-					d2_StockUiSlots[emptySlot].scaledCapacity = 0;
-					d2_StockUiSlots[emptySlot].fieldValue = 0;
-					d2_StockUiSlots[emptySlot].capacity = 0;
-				}
-			}
-			else {
-				d2_StockUiSlots[existingSlot].fieldValue = gm_GetMsgField(storage_panel, (char*) slot_object);
-			}
-		next:
-			slot_object = gm_NextEntityQueryMatch();
-		} while (slot_object != 0);
-	}
-
-	for (j = 0; j < 16; j++) {
-		slot_object =
-			(unsigned short*) gm_QueryEntities(*(int*) (storage_panel + 0x14), 1, 0, d2_StockUiSlots[j].itemType);
-		if (slot_object != 0) {
-			if (*(short*) storage_panel == 0x1db || *(short*) storage_panel == 0x1dc) {
-				storage_record = gm_FindSlotById(*(int*) (market_context + 0x65), *slot_object);
-				if (storage_record != 0 && *(int*) (storage_record + 4) != 0) {
-					d2_StockUiSlots[j].fieldValue = gm_GetMsgField(storage_panel, (char*) slot_object);
-					d2_StockUiSlots[j].capacity = gm_GetStorageSlotCapacity(storage_panel, *slot_object);
-				}
-			}
-			else {
-				d2_StockUiSlots[j].scaledCapacity =
-					(unsigned int) (gm_GetStorageSlotCapacity(storage_panel, *slot_object) *
-									*(int*) (slot_object + 0xe)) >>
-					2;
-				d2_StockUiSlots[j].fieldValue = gm_GetMsgField(storage_panel, (char*) slot_object);
-				d2_StockUiSlots[j].capacity = gm_GetStorageSlotCapacity(storage_panel, *slot_object);
-			}
-		}
-		else {
-			d2_StockUiSlots[j].itemType = 0;
-		}
-	}
-
-	if ((d2_SelectedEntityUiFlags & 0x200) && io_LeftButtonPressed && !CountDisplayCounters()) {
-		for (j = 0; j < 16; j++) {
-			if (d2_StockUiSlots[j].fillElementId != -1 && d2_StockUiSlots[j].fillElementId == d2_CurrentElementId) {
-				slot_object = (unsigned short*)
-					gm_QueryEntities(*(int*) (storage_panel + 0x14), 1, 0, d2_StockUiSlots[j].itemType);
-				if (slot_object == 0) {
-					break;
-				}
-				if (*(unsigned int*) (slot_object + 0xe) >= 4) {
-					next_slot_fill_level = 0;
-				}
-				else {
-					next_slot_fill_level = *(unsigned int*) (slot_object + 0xe) + 1;
-				}
-				cm_BeginPacketFieldDelta((char*) slot_object, *(int*) (slot_object + 1));
-				cm_AppendCommandSyncField(4, 1, (char*) slot_object - cm_PacketDeltaBase + 0x1c, &next_slot_fill_level);
-				cm_SendSetAttribute();
-				*(unsigned int*) (slot_object + 0xe) = next_slot_fill_level;
-			}
-		}
-	}
-
-	hasActiveControl = 0;
-	for (j = 0; hasActiveControl == 0 && j < 16; j++) {
-		controlId = d2_StockUiSlots[j].controlId;
-		if (controlId != -1) {
-			if (((D2_CONTROL_GOLD*) d2_Controls)[controlId].kind == 0x41) {
-				if (d2_GetControlValue(controlId)) {
-					hasActiveControl = 1;
-				}
-			}
-		}
-	}
-	return hasActiveControl;
-}
-#undef d2_StockUiSlots
-#undef d2_WareInputLaneKinds
-#undef cm_AppendCommandSyncField
-
-#endif
-
-#if !defined(REBREW_GOLD)
-#define cm_AppendCommandSyncField ((void (*)(int, int, int, void*)) cm_AppendCommandSyncField)
-#define d2_WareInputLaneKinds (*(SyncLane(*)[4]) d2_WareInputLaneKinds)
-#define d2_StockUiSlots (*(SyncSlot(*)[16]) d2_StockUiSlots)
 /* ADDRESS: GOLDTL 0x005974e0 */
 /* ADDRESS: GOLDDETL 0x0057cfa0 */
 int d2_SyncProduktionSlotGrid(int market_context, char* storage_panel)
@@ -5011,7 +3875,7 @@ int d2_SyncProduktionSlotGrid(int market_context, char* storage_panel)
 
 	for (i = 0; i < 4; i++) {
 		layoutIndex = *(unsigned char*) (storage_panel + 0x1c);
-		d2_WareInputLaneKinds[i].kind = layoutValues[i + layoutIndex * 4];
+		(*(SyncLane(*)[4]) d2_WareInputLaneKinds)[i].kind = layoutValues[i + layoutIndex * 4];
 	}
 
 	slot_object = (unsigned short*) gm_QueryEntities(*(int*) (storage_panel + 0x14), 1, 5);
@@ -5020,13 +3884,13 @@ int d2_SyncProduktionSlotGrid(int market_context, char* storage_panel)
 			existingSlot = 0;
 			itemType = *slot_object;
 			for (; existingSlot < 16; existingSlot++) {
-				if (d2_StockUiSlots[existingSlot].itemType == itemType) {
+				if ((*(SyncSlot(*)[16]) d2_StockUiSlots)[existingSlot].itemType == itemType) {
 					break;
 				}
 			}
 			if (existingSlot >= 16) {
 				for (emptySlot = 0; emptySlot < 16; emptySlot++) {
-					if (d2_StockUiSlots[emptySlot].itemType == 0) {
+					if ((*(SyncSlot(*)[16]) d2_StockUiSlots)[emptySlot].itemType == 0) {
 						break;
 					}
 				}
@@ -5037,14 +3901,15 @@ int d2_SyncProduktionSlotGrid(int market_context, char* storage_panel)
 							goto next;
 						}
 					}
-					d2_StockUiSlots[emptySlot].itemType = *slot_object;
-					d2_StockUiSlots[emptySlot].scaledCapacity = 0;
-					d2_StockUiSlots[emptySlot].fieldValue = 0;
-					d2_StockUiSlots[emptySlot].capacity = 0;
+					(*(SyncSlot(*)[16]) d2_StockUiSlots)[emptySlot].itemType = *slot_object;
+					(*(SyncSlot(*)[16]) d2_StockUiSlots)[emptySlot].scaledCapacity = 0;
+					(*(SyncSlot(*)[16]) d2_StockUiSlots)[emptySlot].fieldValue = 0;
+					(*(SyncSlot(*)[16]) d2_StockUiSlots)[emptySlot].capacity = 0;
 				}
 			}
 			else {
-				d2_StockUiSlots[existingSlot].fieldValue = gm_GetMsgField(storage_panel, (char*) slot_object);
+				(*(SyncSlot(*)[16]) d2_StockUiSlots)[existingSlot].fieldValue =
+					gm_GetMsgField(storage_panel, (char*) slot_object);
 			}
 		next:
 			slot_object = gm_NextEntityQueryMatch();
@@ -5052,35 +3917,43 @@ int d2_SyncProduktionSlotGrid(int market_context, char* storage_panel)
 	}
 
 	for (j = 0; j < 16; j++) {
-		slot_object =
-			(unsigned short*) gm_QueryEntities(*(int*) (storage_panel + 0x14), 1, 0, d2_StockUiSlots[j].itemType);
+		slot_object = (unsigned short*)
+			gm_QueryEntities(*(int*) (storage_panel + 0x14), 1, 0, (*(SyncSlot(*)[16]) d2_StockUiSlots)[j].itemType);
 		if (slot_object != 0) {
 			if (*(short*) storage_panel == 0x1db || *(short*) storage_panel == 0x1dc) {
 				storage_record = gm_FindSlotById(*(int*) (market_context + 0x65), *slot_object);
 				if (storage_record != 0 && *(int*) (storage_record + 4) != 0) {
-					d2_StockUiSlots[j].fieldValue = gm_GetMsgField(storage_panel, (char*) slot_object);
-					d2_StockUiSlots[j].capacity = gm_GetStorageSlotCapacity(storage_panel, *slot_object);
+					(*(SyncSlot(*)[16]) d2_StockUiSlots)[j].fieldValue =
+						gm_GetMsgField(storage_panel, (char*) slot_object);
+					(*(SyncSlot(*)[16]) d2_StockUiSlots)[j].capacity =
+						gm_GetStorageSlotCapacity(storage_panel, *slot_object);
 				}
 			}
 			else {
-				d2_StockUiSlots[j].scaledCapacity =
+				(*(SyncSlot(*)[16]) d2_StockUiSlots)[j].scaledCapacity =
 					(unsigned int) (gm_GetStorageSlotCapacity(storage_panel, *slot_object) *
 									*(int*) (slot_object + 0xe)) >>
 					2;
-				d2_StockUiSlots[j].fieldValue = gm_GetMsgField(storage_panel, (char*) slot_object);
-				d2_StockUiSlots[j].capacity = gm_GetStorageSlotCapacity(storage_panel, *slot_object);
+				(*(SyncSlot(*)[16]) d2_StockUiSlots)[j].fieldValue = gm_GetMsgField(storage_panel, (char*) slot_object);
+				(*(SyncSlot(*)[16]) d2_StockUiSlots)[j].capacity =
+					gm_GetStorageSlotCapacity(storage_panel, *slot_object);
 			}
 		}
 		else {
-			d2_StockUiSlots[j].itemType = 0;
+			(*(SyncSlot(*)[16]) d2_StockUiSlots)[j].itemType = 0;
 		}
 	}
 
 	if ((d2_SelectedEntityUiFlags & 0x200) && io_LeftButtonPressed && !CountDisplayCounters()) {
 		for (j = 0; j < 16; j++) {
-			if (d2_StockUiSlots[j].fillElementId != -1 && d2_StockUiSlots[j].fillElementId == d2_CurrentElementId) {
-				slot_object = (unsigned short*)
-					gm_QueryEntities(*(int*) (storage_panel + 0x14), 1, 0, d2_StockUiSlots[j].itemType);
+			if ((*(SyncSlot(*)[16]) d2_StockUiSlots)[j].fillElementId != -1 &&
+				(*(SyncSlot(*)[16]) d2_StockUiSlots)[j].fillElementId == d2_CurrentElementId) {
+				slot_object = (unsigned short*) gm_QueryEntities(
+					*(int*) (storage_panel + 0x14),
+					1,
+					0,
+					(*(SyncSlot(*)[16]) d2_StockUiSlots)[j].itemType
+				);
 				if (slot_object == 0) {
 					break;
 				}
@@ -5091,7 +3964,12 @@ int d2_SyncProduktionSlotGrid(int market_context, char* storage_panel)
 					next_slot_fill_level = *(unsigned int*) (slot_object + 0xe) + 1;
 				}
 				cm_BeginPacketFieldDelta((char*) slot_object, *(int*) (slot_object + 1));
-				cm_AppendCommandSyncField(4, 1, (char*) slot_object - cm_PacketDeltaBase + 0x1c, &next_slot_fill_level);
+				((void (*)(int, int, int, void*)) cm_AppendCommandSyncField)(
+					4,
+					1,
+					(char*) slot_object - cm_PacketDeltaBase + 0x1c,
+					&next_slot_fill_level
+				);
 				cm_SendSetAttribute();
 				*(unsigned int*) (slot_object + 0xe) = next_slot_fill_level;
 			}
@@ -5100,9 +3978,9 @@ int d2_SyncProduktionSlotGrid(int market_context, char* storage_panel)
 
 	hasActiveControl = 0;
 	for (j = 0; hasActiveControl == 0 && j < 16; j++) {
-		controlId = d2_StockUiSlots[j].controlId;
+		controlId = (*(SyncSlot(*)[16]) d2_StockUiSlots)[j].controlId;
 		if (controlId != -1) {
-			if (((D2_CONTROL_TL*) d2_Controls)[controlId].kind == 0x41) {
+			if (((D2_SYNC_CTL*) d2_Controls)[controlId].kind == 0x41) {
 				if (d2_GetControlValue(controlId)) {
 					hasActiveControl = 1;
 				}
@@ -5111,20 +3989,8 @@ int d2_SyncProduktionSlotGrid(int market_context, char* storage_panel)
 	}
 	return hasActiveControl;
 }
-#undef d2_StockUiSlots
-#undef d2_WareInputLaneKinds
-#undef cm_AppendCommandSyncField
-
-#endif
 
 #if defined(REBREW_GOLD)
-#define D2_WIN_WIDTH(r) (((short*) (r))[4])
-#define d2_FormPageWindows (*(char (*)[1]) d2_FormPageWindows)
-#define d2_FileObjTable (*(char (*)[1]) & d2_FileObjTable)
-#define d2_Controls (*(char (*)[1]) & d2_Controls)
-#define d2_AddElementToWindow ((int (*)(int, int, int, int)) d2_AddElementToWindow)
-#define d2_UpdateProduktionSlotTile ((void (*)(int, int, int*, int, int, int)) d2_UpdateProduktionSlotTile)
-#define d2_PositionControl ((void (*)(short, short, int)) d2_PositionControl)
 /* ADDRESS: GOLD 0x0058f370 */
 /* ADDRESS: GOLDDE 0x0058f290 */
 void d2_DrawProduktionSlotGrid(int win, int form, int refreshCounters, int extra, short* modePtr)
@@ -5137,15 +4003,16 @@ void d2_DrawProduktionSlotGrid(int win, int form, int refreshCounters, int extra
 	int col;
 	int value;
 
-	r = (int*) (*(int*) ((form + win * D2_FORM_PAGE_STRIDE) * 4 + (int) &d2_FormPageWindows) * D2_WIN_STRIDE +
-				((int) &d2_Controls + 0xa0));
-	width = D2_WIN_WIDTH(r);
+	r = (int*) (*(int*) ((form + win * D2_FORM_PAGE_STRIDE) * 4 + (int) &(*(char (*)[1]) d2_FormPageWindows)) *
+					D2_WIN_STRIDE +
+				((int) &(*(char (*)[1]) & d2_Controls) + 0xa0));
+	width = (((short*) (r))[4]);
 	d2_SetForm(win, form);
 
 	p = (int*) ((int) &d2_WareInputLanes + 0x10);
 	do {
 		if (*p == -1) {
-			*p = d2_AddElementToWindow(0, 0, 0x743, d2_CurrentWindowId);
+			*p = ((int (*)(int, int, int, int)) d2_AddElementToWindow)(0, 0, 0x743, d2_CurrentWindowId);
 		}
 		p += 5;
 	} while ((int) p < ((int) &d2_StockUiSlots));
@@ -5153,12 +4020,12 @@ void d2_DrawProduktionSlotGrid(int win, int form, int refreshCounters, int extra
 	/* col carries the lane 0x778d4c address for the loop bound only */
 	i = 0;
 	p = (int*) ((int) &d2_WareInputLanes + 0x10);
-	n = *(int*) &d2_FileObjTable;
+	n = *(int*) &(*(char (*)[1]) & d2_FileObjTable);
 	col = (int) (p - 1);
 	do {
 		if (p[-2] != p[-1]) {
 			d2_SetElementImage(p[0], p[-1] + 0x741);
-			n = *(int*) &d2_FileObjTable;
+			n = *(int*) &(*(char (*)[1]) & d2_FileObjTable);
 		}
 		value = p[-1];
 		p[-2] = value;
@@ -5176,11 +4043,11 @@ void d2_DrawProduktionSlotGrid(int win, int form, int refreshCounters, int extra
 	p = (int*) ((int) &d2_WareInputLanes + 0x10);
 	do {
 		if (p[-2] >= 2) {
-			*(int*) (*(int*) &d2_Controls + p[0] * D2_CTL_STRIDE + D2_CTL_HIDE_OFF) = 0;
+			*(int*) (*(int*) &(*(char (*)[1]) & d2_Controls) + p[0] * D2_CTL_STRIDE + D2_CTL_HIDE_OFF) = 0;
 			D2_MOVE_SLOT(r, p);
 		}
 		else {
-			*(int*) (*(int*) &d2_Controls + p[0] * D2_CTL_STRIDE + D2_CTL_HIDE_OFF) = 1;
+			*(int*) (*(int*) &(*(char (*)[1]) & d2_Controls) + p[0] * D2_CTL_STRIDE + D2_CTL_HIDE_OFF) = 1;
 		}
 		p += 5;
 	} while ((int) p < ((int) &d2_StockUiSlots));
@@ -5199,13 +4066,16 @@ void d2_DrawProduktionSlotGrid(int win, int form, int refreshCounters, int extra
 		p[2] = *(int*) (i * 0x14 + (int) &d2_WareInputLanes) - 0x44 + col * 0x44;
 		p[3] = *(int*) (i * 0x14 + ((int) &d2_WareInputLanes + 0x4));
 		if (*modePtr == 0x1db) {
-			d2_UpdateProduktionSlotTile(win, form, p, refreshCounters, 1, extra);
+			((void (*)(int, int, int*, int, int, int))
+				 d2_UpdateProduktionSlotTile)(win, form, p, refreshCounters, 1, extra);
 		}
 		else if (*modePtr == 0x1dc) {
-			d2_UpdateProduktionSlotTile(win, form, p, refreshCounters, 2, extra);
+			((void (*)(int, int, int*, int, int, int))
+				 d2_UpdateProduktionSlotTile)(win, form, p, refreshCounters, 2, extra);
 		}
 		else {
-			d2_UpdateProduktionSlotTile(win, form, p, refreshCounters, 3, extra);
+			((void (*)(int, int, int*, int, int, int))
+				 d2_UpdateProduktionSlotTile)(win, form, p, refreshCounters, 3, extra);
 		}
 		p = (int*) ((char*) p + 0x38);
 	} while ((int) p < ((int) &d2_StockUiSlots + 0x380));
@@ -5233,23 +4103,8 @@ void d2_DrawProduktionSlotGrid(int win, int form, int refreshCounters, int extra
 		p += 0xe;
 	} while ((int) p < ((int) &d2_StockUiSlots + 0xb10));
 }
-#undef d2_PositionControl
-#undef d2_UpdateProduktionSlotTile
-#undef d2_AddElementToWindow
-#undef d2_Controls
-#undef d2_FileObjTable
-#undef d2_FormPageWindows
-#undef D2_WIN_WIDTH
 
-#endif
-
-#if !defined(REBREW_GOLD)
-#define D2_WIN_WIDTH(r) ((r)[3])
-#define d2_FormPageWindows (*(char (*)[1]) d2_FormPageWindows)
-#define d2_FileObjTable (*(char (*)[1]) & d2_FileObjTable)
-#define d2_Controls (*(char (*)[1]) & d2_Controls)
-#define d2_PositionControl ((void (*)(int, int, int)) d2_PositionControl)
-#define d2_UpdateProduktionSlotTile ((void (*)(int, int, int*, int, int, int)) d2_UpdateProduktionSlotTile)
+#else
 /* ADDRESS: GOLDTL 0x00597940 */
 /* ADDRESS: GOLDDETL 0x0057d400 */
 void d2_DrawProduktionSlotGrid(int win, int form, int refreshCounters, int extra, short* modePtr)
@@ -5262,15 +4117,16 @@ void d2_DrawProduktionSlotGrid(int win, int form, int refreshCounters, int extra
 	int col;
 	int value;
 
-	r = (int*) (*(int*) ((form + win * D2_FORM_PAGE_STRIDE) * 4 + (int) &d2_FormPageWindows) * D2_WIN_STRIDE +
-				((int) &d2_Controls + 0xa0));
-	width = D2_WIN_WIDTH(r);
+	r = (int*) (*(int*) ((form + win * D2_FORM_PAGE_STRIDE) * 4 + (int) &(*(char (*)[1]) d2_FormPageWindows)) *
+					D2_WIN_STRIDE +
+				((int) &(*(char (*)[1]) & d2_Controls) + 0xa0));
+	width = ((r)[3]);
 	d2_SetForm(win, form);
 
 	p = (int*) ((int) &d2_WareInputLanes + 0x10);
 	do {
 		if (*p == -1) {
-			*p = d2_AddElementToWindow(0, 0, 0x743, *(int*) ((int) &d2_FileObjTable + 0x14));
+			*p = d2_AddElementToWindow(0, 0, 0x743, *(int*) ((int) &(*(char (*)[1]) & d2_FileObjTable) + 0x14));
 		}
 		p += 5;
 	} while ((int) p < ((int) &d2_StockUiSlots));
@@ -5278,12 +4134,12 @@ void d2_DrawProduktionSlotGrid(int win, int form, int refreshCounters, int extra
 	/* col carries the lane 0x778d4c address for the loop bound only */
 	i = 0;
 	p = (int*) ((int) &d2_WareInputLanes + 0x10);
-	n = *(int*) &d2_FileObjTable;
+	n = *(int*) &(*(char (*)[1]) & d2_FileObjTable);
 	col = (int) (p - 1);
 	do {
 		if (p[-2] != p[-1]) {
 			d2_SetElementImage(p[0], p[-1] + 0x741);
-			n = *(int*) &d2_FileObjTable;
+			n = *(int*) &(*(char (*)[1]) & d2_FileObjTable);
 		}
 		value = p[-1];
 		p[-2] = value;
@@ -5301,11 +4157,11 @@ void d2_DrawProduktionSlotGrid(int win, int form, int refreshCounters, int extra
 	p = (int*) ((int) &d2_WareInputLanes + 0x10);
 	do {
 		if (p[-2] >= 2) {
-			*(int*) (*(int*) &d2_Controls + p[0] * D2_CTL_STRIDE + D2_CTL_HIDE_OFF) = 0;
+			*(int*) (*(int*) &(*(char (*)[1]) & d2_Controls) + p[0] * D2_CTL_STRIDE + D2_CTL_HIDE_OFF) = 0;
 			D2_MOVE_SLOT(r, p);
 		}
 		else {
-			*(int*) (*(int*) &d2_Controls + p[0] * D2_CTL_STRIDE + D2_CTL_HIDE_OFF) = 1;
+			*(int*) (*(int*) &(*(char (*)[1]) & d2_Controls) + p[0] * D2_CTL_STRIDE + D2_CTL_HIDE_OFF) = 1;
 		}
 		p += 5;
 	} while ((int) p < ((int) &d2_StockUiSlots));
@@ -5324,13 +4180,16 @@ void d2_DrawProduktionSlotGrid(int win, int form, int refreshCounters, int extra
 		p[2] = *(int*) (i * 0x14 + (int) &d2_WareInputLanes) - 0x44 + col * 0x44;
 		p[3] = *(int*) (i * 0x14 + ((int) &d2_WareInputLanes + 0x4));
 		if (*modePtr == 0x1db) {
-			d2_UpdateProduktionSlotTile(win, form, p, refreshCounters, 1, extra);
+			((void (*)(int, int, int*, int, int, int))
+				 d2_UpdateProduktionSlotTile)(win, form, p, refreshCounters, 1, extra);
 		}
 		else if (*modePtr == 0x1dc) {
-			d2_UpdateProduktionSlotTile(win, form, p, refreshCounters, 2, extra);
+			((void (*)(int, int, int*, int, int, int))
+				 d2_UpdateProduktionSlotTile)(win, form, p, refreshCounters, 2, extra);
 		}
 		else {
-			d2_UpdateProduktionSlotTile(win, form, p, refreshCounters, 3, extra);
+			((void (*)(int, int, int*, int, int, int))
+				 d2_UpdateProduktionSlotTile)(win, form, p, refreshCounters, 3, extra);
 		}
 		p = (int*) ((char*) p + 0x38);
 	} while ((int) p < ((int) &d2_StockUiSlots + 0x380));
@@ -5358,12 +4217,6 @@ void d2_DrawProduktionSlotGrid(int win, int form, int refreshCounters, int extra
 		p += 0xe;
 	} while ((int) p < ((int) &d2_StockUiSlots + 0xb10));
 }
-#undef d2_UpdateProduktionSlotTile
-#undef d2_PositionControl
-#undef d2_Controls
-#undef d2_FileObjTable
-#undef d2_FormPageWindows
-#undef D2_WIN_WIDTH
 
 #endif
 
@@ -5466,31 +4319,17 @@ void d2_OpenContactEinkaufPanel(char* e)
 	}
 }
 
-#if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0058f700 */
 /* ADDRESS: GOLDDE 0x0058f620 */
-void d2_RunDefaultBuildingInterior(void)
-{
-	int r;
-	do {
-		r = main_RunFrameLoop((void*) d2_RunDefaultBuildingInterior, 0x67fff);
-	} while (r != 0);
-}
-
-#endif
-
-#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00597fd0 */
 /* ADDRESS: GOLDDETL 0x0057d780 */
 void d2_RunDefaultBuildingInterior(void)
 {
 	int r;
 	do {
-		r = main_RunFrameLoop((void*) d2_RunDefaultBuildingInterior, 0x67fff);
+		r = main_RunFrameLoop((int) d2_RunDefaultBuildingInterior, 0x67fff);
 	} while (r != 0);
 }
-
-#endif
 /* ADDRESS: GOLDDETL 0x0057d7a0 */
 /* ADDRESS: GOLDDE 0x0058f640 */
 int lc_GetBauplatzPrefix(int key, char* out)
@@ -5604,9 +4443,7 @@ void d3_CollectUnusedSceneObjects(int name_prefix, char** list)
 	}
 }
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 /* ADDRESS: GOLDTL 0x00598150 */
 /* ADDRESS: GOLDDETL 0x0057d900 */
 void d3_CollectUnusedSceneObjects(int name_prefix, char** list)
@@ -5691,7 +4528,7 @@ void lc_SetVegetationVisible(char* node, int flag)
 	char* object;
 
 	memset(&list, 0, sizeof(list));
-	lc_WalkScene((char*) d3_ActiveScene, node, 0x2c0, lc_Collect, &list);
+	d3_VisitSceneObjects((int) d3_ActiveScene, (int) node, 0x2c0, lc_CollectVegetationObjects, (int) &list);
 	for (i = 0; i < list.count; i++) {
 		object = list.objects[i];
 		if (flag != 0 && (i < (d3_GfxDetails & 0xff) || (char) d3_GfxDetails == 2)) {
@@ -5718,7 +4555,7 @@ void lc_UpdateBuildingVegetation(char* e)
 	char* q;
 
 	ok = 1;
-	o = *(char**) (e + FIRST_CHILD);
+	o = *(char**) (e + OBJECT_PARENT_OFF);
 	if (o != 0) {
 		d3_TransformPoint(o, o + 0x4c, pa);
 		p = gm_StartFilteredEntitySearch(1, 6);
@@ -5734,7 +4571,7 @@ void lc_UpdateBuildingVegetation(char* e)
 			p = gm_FindNextFilteredEntity();
 		}
 	}
-	for (s = *(char**) (e + FIRST_CHILD + 4); s != 0; s = NEXT_OBJECT(s)) {
+	for (s = *(char**) (e + OBJECT_PARENT_OFF + 4); s != 0; s = NEXT_OBJECT(s)) {
 		if (strncmp(s, "bk_", 3) == 0 || strncmp(s, "!bk_", 4) == 0) {
 			d3_TransformPoint(s, s + 0x4c, pa);
 			p = gm_StartFilteredEntitySearch(1, 6);
@@ -5805,14 +4642,14 @@ int lc_GetGebaeudeBauplatz(LC_GEBAEUDE_BAUPLATZ* out, unsigned char* obj)
 	if (((BUILDING_RECORD*) obj)->scene_object.p == 0) {
 		return 0;
 	}
-	old = lc_SavedRender;
-	lc_RenderState(0, 1);
+	old = d3_CurrentContextIndex;
+	d3_SelectSceneContext(0, 1);
 	*(int*) out->name = 0;
 	if (lc_GetBauplatzPrefix(obj[0], out->name) == 0) {
-		lc_RenderState(old, 1);
+		d3_SelectSceneContext(old, 1);
 		return 0;
 	}
-	lc_ScenePoint(
+	d3_TransformPoint(
 		((BUILDING_RECORD*) obj)->scene_object.p,
 		((BUILDING_RECORD*) obj)->scene_object.p + 0x4c,
 		out->position
@@ -5825,12 +4662,12 @@ int lc_GetGebaeudeBauplatz(LC_GEBAEUDE_BAUPLATZ* out, unsigned char* obj)
 		out->position[2]
 	);
 	out->node = 0;
-	lc_WalkScene((int) d3_ActiveScene, 0, 0x180, lc_MatchGebaeudeBauplatzNode, (int) out);
+	d3_VisitSceneObjects((int) d3_ActiveScene, 0, 0x180, lc_MatchGebaeudeBauplatzNode, (int) out);
 	if (out->node == 0) {
-		lc_RenderState(old, 1);
+		d3_SelectSceneContext(old, 1);
 		return 0;
 	}
-	lc_RenderState(old, 1);
+	d3_SelectSceneContext(old, 1);
 	return 1;
 }
 
@@ -6020,7 +4857,13 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 	strupr(cName + 2);
 	for (fPruef = 0.0f; fPruef < 128.0f; fPruef += 1.0f) {
 		if (fPruef != 0.0f) {
-			sprintf(cPfad, (char*) ADDR_67F0C0, d3_GroupsPath, cName, (char) (fPruef + 65.0f - 1.0f));
+			sprintf(
+				cPfad,
+				(char*) ((int) "%sgebaeude/*%s_%c.ogr"),
+				d3_GroupsPath,
+				cName,
+				(char) (fPruef + 65.0f - 1.0f)
+			);
 		}
 		else {
 			sprintf(cPfad, "%sgebaeude/*%s.ogr", d3_GroupsPath, cName);
@@ -6314,73 +5157,6 @@ ret0_5988b0:
 	return 0;
 }
 
-#if defined(REBREW_GOLD)
-#define ADDR_10162E8 ((int) d2_Windows + 0x398)
-#endif
-#if defined(REBREW_GOLD)
-#define ADDR_10162EC ((int) d2_Windows + 0x39c)
-#endif
-#if defined(REBREW_GOLD)
-#define ADDR_10162F0 ((int) d2_Windows + 0x3a0)
-#endif
-#if defined(REBREW_GOLD)
-#define ADDR_10162F4 ((int) d2_Windows + 0x3a4)
-#endif
-#if defined(REBREW_GOLD)
-#define D2_CENTER_DLG d2_CenterDialogWindows
-#endif
-#if defined(REBREW_GOLD)
-#define D2_DESTROY_FORM d2_DestroyForm
-#endif
-#if defined(REBREW_GOLD)
-#define D2_CTL_V03C(id) (((D2_CONTROL_GOLD*) d2_Controls)[(id)].value_02c)
-#endif
-#if defined(REBREW_GOLD)
-#define D2_CTL_V05C(id) (((D2_CONTROL_GOLD*) d2_Controls)[(id)].value_04c)
-#endif
-#if defined(REBREW_GOLD)
-#define D2_CTL_V060(id) (*(int*) &((D2_CONTROL_GOLD*) d2_Controls)[(id)].unk_050[0])
-#endif
-#if defined(REBREW_GOLD)
-#define D2_CTL_WIDTH(id) (((D2_CONTROL_GOLD*) d2_Controls)[(id)].width)
-#endif
-#if defined(REBREW_GOLD)
-#define D2_CTL_NAME(id) ((char*) &((D2_CONTROL_GOLD*) d2_Controls)[(id)] + 0x0bc)
-#endif
-#if defined(REBREW_GOLD)
-#define D2_CTL_FLAGS1D0(id) (((D2_CONTROL_GOLD*) d2_Controls)[(id)].flags_1c0)
-#endif
-#if defined(REBREW_GOLD)
-#define D2_CTL_V1E0(id) (((D2_CONTROL_GOLD*) d2_Controls)[(id)].value_1d0)
-#endif
-#if !defined(REBREW_GOLD)
-#define ADDR_10162E8 ((int) d2_Windows + 0x3a8)
-#define ADDR_10162EC ((int) d2_Windows + 0x3ac)
-#define ADDR_10162F0 ((int) d2_Windows + 0x3b0)
-#define ADDR_10162F4 ((int) d2_Windows + 0x3b4)
-#define D2_CTL_V03C(id) (*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[(id)].value_03c)))
-#endif
-#if !defined(REBREW_GOLD)
-#define D2_CTL_V05C(id) (*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[(id)].value_05c)))
-#endif
-#if !defined(REBREW_GOLD)
-#define D2_CTL_V060(id) (*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[(id)].value_060)))
-#endif
-#if !defined(REBREW_GOLD)
-#define D2_CTL_WIDTH(id) (*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[(id)].width)))
-#endif
-#if !defined(REBREW_GOLD)
-#define D2_CTL_NAME(id) (((char*) &((D2_CONTROL_TL*) d2_Controls)[(id)] + 0x0cc))
-#endif
-#if !defined(REBREW_GOLD)
-#define D2_CTL_FLAGS1D0(id) (*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[(id)].flags_1d0)))
-#endif
-#if !defined(REBREW_GOLD)
-#define D2_CTL_V1E0(id) (*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[(id)].value_1e0)))
-#endif
-#if defined(REBREW_GOLD)
-#define d2_Windows (*(Win_1015f40(*)[0x60]) d2_Windows)
-#endif
 /* ADDRESS: GOLDTL 0x00599350 */
 /* ADDRESS: GOLDDETL 0x0057eb00 */
 /* ADDRESS: GOLDDE 0x005909a0 */
@@ -6420,15 +5196,15 @@ void d2_ShowBuildingMenu(void)
 		return;
 	}
 	d2_DispatchTutorialInput(0xe, 0, 0, 0);
-	hwnd = d2_LoadForm(0, 0, (char*) ADDR_6AA298);
-	D2_CENTER_DLG(hwnd);
+	hwnd = d2_LoadForm(0, 0, (char*) "BAUEN\\GEB_BAUEN");
+	d2_CenterDialogWindows(hwnd);
 	d2_SetForm(hwnd, 0);
 	i = d2_CurrentWindowId * D2_WIN_STRIDE;
-	*(int*) (i + ADDR_10162E8) = 0x18;
-	*(int*) (i + ADDR_10162EC) = 0x18;
-	*(int*) (i + ADDR_10162F0) = 0x18;
-	*(int*) (i + ADDR_10162F4) = 0x18;
-	D2_CREATE_SCROLLBAR(0x20c, 0x168, d2_CurrentWindowId, D2_GET_FORM_WIN(hwnd, 3), 0x5a, &ida, &idc, &idb);
+	*(int*) (i + ((int) (*(Win_1015f40(*)[0x60]) d2_Windows) + WINDOW_INSETS)) = 0x18;
+	*(int*) (i + ((int) (*(Win_1015f40(*)[0x60]) d2_Windows) + WINDOW_INSETS + 4)) = 0x18;
+	*(int*) (i + ((int) (*(Win_1015f40(*)[0x60]) d2_Windows) + WINDOW_INSETS + 8)) = 0x18;
+	*(int*) (i + ((int) (*(Win_1015f40(*)[0x60]) d2_Windows) + WINDOW_INSETS + 12)) = 0x18;
+	d2_CreateWindowScrollbar(0x20c, 0x168, d2_CurrentWindowId, d2_GetFormWindow(hwnd, 3), 0x5a, &ida, &idc, &idb);
 	d2_SetForm(hwnd, 1);
 	io_AppendText((char*) (0x17eb));
 	d2_SetForm(hwnd, 2);
@@ -6443,7 +5219,7 @@ void d2_ShowBuildingMenu(void)
 			continue;
 		}
 		if (i == 3) {
-			v = *(unsigned char*) (gm_LocalPlayerSlot * 0x21c + ADDR_7F4E06);
+			v = *(unsigned char*) (gm_LocalPlayerSlot * 0x21c + ((int) gm_EntitySlotTable + 0x166));
 			if (v != 0x0f && v != 0x0a) {
 				flag = 1;
 			}
@@ -6506,7 +5282,7 @@ void d2_ShowBuildingMenu(void)
 			do {
 				if (gm_GetBuildingTypeCategory(idx) == d2_BuildMenuSelectedCategory) {
 					p = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[off];
-					avail = GM_CAN_BUILD(idx, gm_LocalPlayerSlot);
+					avail = gm_CanBuildBuildingType(idx, gm_LocalPlayerSlot);
 					if (avail == 1) {
 						if (p->category != 0x0f && p->category != 6) {
 							id = d2_AddElementToWindow(
@@ -6516,7 +5292,7 @@ void d2_ShowBuildingMenu(void)
 								d2_CurrentWindowId
 							);
 							D2_CTL_V058(id) = 1;
-							strcpy(D2_CTL_NAME(id), *(char**) (BUILD_MENU_NAMES + off * 0x38));
+							strcpy(D2_CTL_NAME(id), *(char**) (((int) txt_TextEntries + 0x1238) + off * 0x38));
 							D2_CTL_FLAGS1D0(id) = 3;
 							D2_CTL_V1CC(id) = 0x54;
 							d2_FormatCurrencyString(
@@ -6533,9 +5309,9 @@ void d2_ShowBuildingMenu(void)
 								((char*) &str_empty),
 								d2_CurrentWindowId
 							);
-							D2_SET_ELEM_FONT(txt, 0x54);
+							d2_SetElementFont(txt, 0x54);
 							d2_SetLabelText(txt, buf);
-							D2_CTL_WIDTH(txt) = 0x8c;
+							(((D2_SYNC_CTL*) d2_Controls)[(txt)].width) = 0x8c;
 							D2_CTL_V06C(txt) = 1;
 							count++;
 						}
@@ -6631,98 +5407,11 @@ void d2_ShowBuildingMenu(void)
 		}
 	}
 	if (hwnd != -1) {
-		D2_DESTROY_FORM(hwnd);
+		d2_DestroyForm(hwnd);
 	}
 	d2_HudTreasuryCitySlot = flag;
 	d2_DispatchTutorialInput(0xe, flag, i, flag);
 }
-#if defined(REBREW_GOLD)
-#undef d2_Windows
-#endif
-#if !defined(REBREW_GOLD)
-#undef D2_CTL_V1E0
-#endif
-#if !defined(REBREW_GOLD)
-#undef D2_CTL_FLAGS1D0
-#endif
-#if !defined(REBREW_GOLD)
-#undef D2_CTL_NAME
-#endif
-#if !defined(REBREW_GOLD)
-#undef D2_CTL_WIDTH
-#endif
-#if !defined(REBREW_GOLD)
-#undef D2_CTL_V060
-#endif
-#if !defined(REBREW_GOLD)
-#undef D2_CTL_V05C
-#endif
-#if !defined(REBREW_GOLD)
-#undef D2_CTL_V03C
-#endif
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef ADDR_10162F4
-#endif
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef ADDR_10162F0
-#endif
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef ADDR_10162EC
-#endif
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef ADDR_10162E8
-#endif
-#if defined(REBREW_GOLDDETL)
-#undef ADDR_10162F4
-#endif
-#if defined(REBREW_GOLDDETL)
-#undef ADDR_10162F0
-#endif
-#if defined(REBREW_GOLDDETL)
-#undef ADDR_10162EC
-#endif
-#if defined(REBREW_GOLDDETL)
-#undef ADDR_10162E8
-#endif
-#if defined(REBREW_GOLD)
-#undef D2_CTL_V1E0
-#endif
-#if defined(REBREW_GOLD)
-#undef D2_CTL_FLAGS1D0
-#endif
-#if defined(REBREW_GOLD)
-#undef D2_CTL_NAME
-#endif
-#if defined(REBREW_GOLD)
-#undef D2_CTL_WIDTH
-#endif
-#if defined(REBREW_GOLD)
-#undef D2_CTL_V060
-#endif
-#if defined(REBREW_GOLD)
-#undef D2_CTL_V05C
-#endif
-#if defined(REBREW_GOLD)
-#undef D2_CTL_V03C
-#endif
-#if defined(REBREW_GOLD)
-#undef D2_DESTROY_FORM
-#endif
-#if defined(REBREW_GOLD)
-#undef D2_CENTER_DLG
-#endif
-#if defined(REBREW_GOLD)
-#undef ADDR_10162F4
-#endif
-#if defined(REBREW_GOLD)
-#undef ADDR_10162F0
-#endif
-#if defined(REBREW_GOLD)
-#undef ADDR_10162EC
-#endif
-#if defined(REBREW_GOLD)
-#undef ADDR_10162E8
-#endif
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x00599b00 */
@@ -7515,27 +6204,6 @@ void gm_FormatProductionTree(char* node, int depth)
 }
 
 #endif
-#define PANEL_ROW(row) (((PanelRow59b*) d2_ProductionPanels)[(row)])
-#define PANEL_PROTO(row) (((OBJECT_PROTOTYPE*) g_item_def_table)[PANEL_ROW(row).product_id])
-#if defined(REBREW_GOLD)
-#define D2_CTL_FONT(item) (((D2_CONTROL_GOLD*) d2_Controls)[(item)].font)
-#endif
-#if defined(REBREW_GOLD)
-#define D2_CENTER_DLG d2_CenterDialogWindows
-#endif
-#if defined(REBREW_GOLD)
-#define D2_INIT_PBAR d2_InitPlayerBar
-#endif
-#if defined(REBREW_GOLD)
-#define D2_DRAW_FRAME d2_DrawPanelFrame
-#endif
-#if defined(REBREW_GOLD)
-#define D2_DESTROY_FORM d2_DestroyForm
-#endif
-#if !defined(REBREW_GOLD)
-#define D2_CTL_FONT(item) (*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[(item)].font)))
-#endif
-#define d2_InitPlayerBar ((void (*)(int, int)) d2_InitPlayerBar)
 /* ADDRESS: GOLD 0x005924a0 */
 /* ADDRESS: GOLDTL 0x0059b260 */
 /* ADDRESS: GOLDDETL 0x00580500 */
@@ -7564,9 +6232,9 @@ int d2_ShowProductionDialog(char* building)
 	if (d2_CheckOwnerBlocked((int) building) != 0) {
 		return 0;
 	}
-	form_id = d2_LoadForm(0, 0, (char*) PRODUCTION_FORM_PATH);
-	D2_CENTER_DLG(form_id);
-	D2_INIT_PBAR((int) building, 0);
+	form_id = d2_LoadForm(0, 0, (char*) "Handel\\Handel_PRODUKTION");
+	d2_CenterDialogWindows(form_id);
+	d2_InitPlayerBar(building, 0);
 	d2_SetForm(form_id, 3);
 	io_AppendText((char*) (0xc7));
 	d2_ResetBuildingUiSlots();
@@ -7577,7 +6245,7 @@ int d2_ShowProductionDialog(char* building)
 	D2_WIN_MARGIN(d2_CurrentWindowId, 1) = 0xe;
 	D2_WIN_MARGIN(d2_CurrentWindowId, 2) = 0xe;
 	D2_WIN_MARGIN(d2_CurrentWindowId, 3) = 0xe;
-	D2_DRAW_FRAME(d2_CurrentWindowId, 0x70b, 0x742);
+	d2_DrawPanelFrame(d2_CurrentWindowId, 0x70b, 0x742);
 	D2_WINDOW_SCROLLBAR(
 		0x270,
 		0x15e,
@@ -7795,30 +6463,54 @@ int d2_ShowProductionDialog(char* building)
 			} while (e != 0);
 		}
 		for (n = 1; n < panel_count; n++) {
-			PANEL_ROW(n).producible = 0x7fffffff;
+			(((PanelRow59b*) d2_ProductionPanels)[(n)]).producible = 0x7fffffff;
 			for (k = 0; k < 4; k++) {
-				PANEL_ROW(n).ingredient_ids[k] = PANEL_PROTO(n).ingredient_ids[k];
-				PANEL_ROW(n).ingredient_amounts[k] = PANEL_PROTO(n).ingredient_amounts[k];
-				if (PANEL_ROW(n).ingredient_ids[k] != 0) {
-					e = gm_QueryEntities(((OBJECT_INSTANCE*) p2)->children, 1, 0, PANEL_ROW(n).ingredient_ids[k]);
+				(((PanelRow59b*) d2_ProductionPanels)[(n)]).ingredient_ids[k] =
+					(((OBJECT_PROTOTYPE*) g_item_def_table)[(((PanelRow59b*) d2_ProductionPanels)[(n)]).product_id])
+						.ingredient_ids[k];
+				(((PanelRow59b*) d2_ProductionPanels)[(n)]).ingredient_amounts[k] =
+					(((OBJECT_PROTOTYPE*) g_item_def_table)[(((PanelRow59b*) d2_ProductionPanels)[(n)]).product_id])
+						.ingredient_amounts[k];
+				if ((((PanelRow59b*) d2_ProductionPanels)[(n)]).ingredient_ids[k] != 0) {
+					e = (char*) gm_QueryEntities(
+						((OBJECT_INSTANCE*) p2)->children,
+						1,
+						0,
+						(((PanelRow59b*) d2_ProductionPanels)[(n)]).ingredient_ids[k]
+					);
 					if (e == 0) {
-						PANEL_ROW(n).producible = 0;
+						(((PanelRow59b*) d2_ProductionPanels)[(n)]).producible = 0;
 					}
 					else {
-						PANEL_ROW(n).producible =
-							(PANEL_ROW(n).producible < gm_GetMsgField(p2, e) / PANEL_PROTO(n).ingredient_amounts[k])
-								? PANEL_ROW(n).producible
-								: gm_GetMsgField(p2, e) / PANEL_PROTO(n).ingredient_amounts[k];
+						(((PanelRow59b*) d2_ProductionPanels)[(n)]).producible =
+							((((PanelRow59b*) d2_ProductionPanels)[(n)]).producible <
+							 gm_GetMsgField(p2, e) / ((
+														  (OBJECT_PROTOTYPE*) g_item_def_table
+													  )[(((PanelRow59b*) d2_ProductionPanels)[(n)]).product_id])
+														 .ingredient_amounts[k])
+								? (((PanelRow59b*) d2_ProductionPanels)[(n)]).producible
+								: gm_GetMsgField(p2, e) / ((
+															   (OBJECT_PROTOTYPE*) g_item_def_table
+														   )[(((PanelRow59b*) d2_ProductionPanels)[(n)]).product_id])
+															  .ingredient_amounts[k];
 					}
 				}
 			}
-			PANEL_ROW(n).producible = PANEL_PROTO(n).value_036 * PANEL_ROW(n).producible;
-			e = gm_QueryEntities(((OBJECT_INSTANCE*) p2)->children, 1, 0, PANEL_ROW(n).product_id);
+			(((PanelRow59b*) d2_ProductionPanels)[(n)]).producible =
+				(((OBJECT_PROTOTYPE*) g_item_def_table)[(((PanelRow59b*) d2_ProductionPanels)[(n)]).product_id])
+					.value_036 *
+				(((PanelRow59b*) d2_ProductionPanels)[(n)]).producible;
+			e = (char*) gm_QueryEntities(
+				((OBJECT_INSTANCE*) p2)->children,
+				1,
+				0,
+				(((PanelRow59b*) d2_ProductionPanels)[(n)]).product_id
+			);
 			if (e != 0) {
-				PANEL_ROW(n).stock = gm_GetMsgField(p2, e);
+				(((PanelRow59b*) d2_ProductionPanels)[(n)]).stock = gm_GetMsgField(p2, e);
 			}
 			else {
-				PANEL_ROW(n).stock = 0;
+				(((PanelRow59b*) d2_ProductionPanels)[(n)]).stock = 0;
 			}
 		}
 		itoa(panel_count - 1, buf, 10);
@@ -7827,59 +6519,11 @@ int d2_ShowProductionDialog(char* building)
 		d2_SyncWareProduktionSlotGrid(building, p2);
 		d2_RefreshWorkshopInventoryGrids(form_id, 1, 0, (int) building);
 	} while (main_RunFrameLoop(d2_RunProduktionDialog, 0x677c7) != 0);
-	D2_DESTROY_FORM(form_id);
+	d2_DestroyForm(form_id);
 	d2_RestoreHudAfterDialog();
 	return 0;
 }
-#undef d2_InitPlayerBar
-#if !defined(REBREW_GOLD)
-#undef D2_CTL_FONT
-#endif
-#if defined(REBREW_GOLD)
-#undef D2_DESTROY_FORM
-#endif
-#if defined(REBREW_GOLD)
-#undef D2_DRAW_FRAME
-#endif
-#if defined(REBREW_GOLD)
-#undef D2_INIT_PBAR
-#endif
-#if defined(REBREW_GOLD)
-#undef D2_CENTER_DLG
-#endif
-#if defined(REBREW_GOLD)
-#undef D2_CTL_FONT
-#endif
-#undef PANEL_PROTO
-#undef PANEL_ROW
 
-#if defined(REBREW_GOLDDETL)
-#define ADDR_10162E8 ((int) d2_Windows + D2_WINDOW_MARGINS)
-#endif
-#if defined(REBREW_GOLDDETL)
-#define ADDR_10162EC ((int) d2_Windows + D2_WINDOW_MARGINS + 4)
-#endif
-#if defined(REBREW_GOLDDETL)
-#define ADDR_10162F0 ((int) d2_Windows + D2_WINDOW_MARGINS + 8)
-#endif
-#if defined(REBREW_GOLDDETL)
-#define ADDR_10162F4 ((int) d2_Windows + D2_WINDOW_MARGINS + 12)
-#endif
-#if !defined(REBREW_GOLDDETL)
-#define ADDR_10162E8 ((int) d2_Windows + D2_WINDOW_MARGINS)
-#endif
-#if !defined(REBREW_GOLDDETL)
-#define ADDR_10162EC ((int) d2_Windows + D2_WINDOW_MARGINS + 4)
-#endif
-#if !defined(REBREW_GOLDDETL)
-#define ADDR_10162F0 ((int) d2_Windows + D2_WINDOW_MARGINS + 8)
-#endif
-#if !defined(REBREW_GOLDDETL)
-#define ADDR_10162F4 ((int) d2_Windows + D2_WINDOW_MARGINS + 12)
-#endif
-#if defined(REBREW_GOLD)
-#define d2_Windows (*(Win_1015f40(*)[0x60]) d2_Windows)
-#endif
 /* ADDRESS: GOLDTL 0x0059ba40 */
 /* ADDRESS: GOLD 0x00592c70 */
 /* ADDRESS: GOLDDE 0x00592b90 */
@@ -7916,10 +6560,14 @@ int d2_RunProductionTradeDialog(char* building)
 	d2_ResetBuildingUiSlots();
 	panel_count = 0;
 	d2_SetForm(form_id, 0);
-	*(int*) (d2_CurrentWindowId * D2_WINDOW_SIZE + ADDR_10162E8) = 0xe;
-	*(int*) (d2_CurrentWindowId * D2_WINDOW_SIZE + ADDR_10162EC) = 0xe;
-	*(int*) (d2_CurrentWindowId * D2_WINDOW_SIZE + ADDR_10162F0) = 0xe;
-	*(int*) (d2_CurrentWindowId * D2_WINDOW_SIZE + ADDR_10162F4) = 0xe;
+	*(int*) (d2_CurrentWindowId * D2_WINDOW_SIZE + ((int) (*(Win_1015f40(*)[0x60]) d2_Windows) + D2_WINDOW_MARGINS)) =
+		0xe;
+	*(int*) (d2_CurrentWindowId * D2_WINDOW_SIZE +
+			 ((int) (*(Win_1015f40(*)[0x60]) d2_Windows) + D2_WINDOW_MARGINS + 4)) = 0xe;
+	*(int*) (d2_CurrentWindowId * D2_WINDOW_SIZE +
+			 ((int) (*(Win_1015f40(*)[0x60]) d2_Windows) + D2_WINDOW_MARGINS + 8)) = 0xe;
+	*(int*) (d2_CurrentWindowId * D2_WINDOW_SIZE +
+			 ((int) (*(Win_1015f40(*)[0x60]) d2_Windows) + D2_WINDOW_MARGINS + 12)) = 0xe;
 	d2_DrawPanelFrame(d2_CurrentWindowId, 0x70b, 0x742);
 	D2_WINDOW_SCROLLBAR(
 		0x270,
@@ -7970,11 +6618,11 @@ int d2_RunProductionTradeDialog(char* building)
 								if (*p == 0xffff) {
 									break;
 								}
-								row = *(char**) &((ENTITY_RECORD_VIEW*) PROD_ENTITY_BASE)[*p].assigned_action;
+								row = *(char**) &((ENTITY_RECORD_VIEW*) ((int) gm_EntitySlotTable))[*p].assigned_action;
 								if (row && (*row == 3) && (*(int*) (row + 0x10) == *(int*) (building + 1)) &&
 									(*(unsigned short*) (row + 0xac) ==
 									 (unsigned int) d2_ProductionPanels[k].product_id)) {
-									*(char*) &((ENTITY_RECORD_VIEW*) PROD_ENTITY_BASE)[*p].selected = 1;
+									*(char*) &((ENTITY_RECORD_VIEW*) ((int) gm_EntitySlotTable))[*p].selected = 1;
 								}
 								p += 10;
 							} while ((int) p < PROD_WORKER_END);
@@ -7995,7 +6643,7 @@ int d2_RunProductionTradeDialog(char* building)
 							req.f20 = 0;
 							req.flag36 = 1;
 							req.owner_entity_id = *(unsigned int*) &(
-													   (ENTITY_RECORD*) PROD_ENTITY_BASE
+													   (ENTITY_RECORD*) ((int) gm_EntitySlotTable)
 							)[*(unsigned short*) (building + 0x27)]
 													   .entity_id;
 							req.building_entity_id = *(unsigned int*) (building + 1);
@@ -8021,7 +6669,7 @@ int d2_RunProductionTradeDialog(char* building)
 								if (p[4]) {
 									((void (*)(char*, int, int, int))
 										 he_AssignActionSlot)(building, ((int) sv_SelectedBuilding), *p, found);
-									*(char*) &((ENTITY_RECORD_VIEW*) PROD_ENTITY_BASE)[*p].selected = 0;
+									*(char*) &((ENTITY_RECORD_VIEW*) ((int) gm_EntitySlotTable))[*p].selected = 0;
 								}
 								p += 10;
 							} while ((int) p < PROD_WORKER_END);
@@ -8052,7 +6700,7 @@ int d2_RunProductionTradeDialog(char* building)
 					if (*p == 0xffff) {
 						break;
 					}
-					*(char*) &((ENTITY_RECORD_VIEW*) PROD_ENTITY_BASE)[*p].selected = 0;
+					*(char*) &((ENTITY_RECORD_VIEW*) ((int) gm_EntitySlotTable))[*p].selected = 0;
 					p += 10;
 				} while ((int) p < PROD_WORKER_END);
 			}
@@ -8127,33 +6775,6 @@ int d2_RunProductionTradeDialog(char* building)
 	d2_RestoreHudAfterDialog();
 	return 0;
 }
-#if defined(REBREW_GOLD)
-#undef d2_Windows
-#endif
-#if !defined(REBREW_GOLDDETL)
-#undef ADDR_10162F4
-#endif
-#if !defined(REBREW_GOLDDETL)
-#undef ADDR_10162F0
-#endif
-#if !defined(REBREW_GOLDDETL)
-#undef ADDR_10162EC
-#endif
-#if !defined(REBREW_GOLDDETL)
-#undef ADDR_10162E8
-#endif
-#if defined(REBREW_GOLDDETL)
-#undef ADDR_10162F4
-#endif
-#if defined(REBREW_GOLDDETL)
-#undef ADDR_10162F0
-#endif
-#if defined(REBREW_GOLDDETL)
-#undef ADDR_10162EC
-#endif
-#if defined(REBREW_GOLDDETL)
-#undef ADDR_10162E8
-#endif
 
 /* ADDRESS: GOLDTL 0x0059c000 */
 /* ADDRESS: GOLD 0x00593230 */
@@ -8285,11 +6906,12 @@ int d2_RunMetalProduktionDialog(char* building)
 						memset(&req, 0, sizeof(req));
 						req.flag4 = 4;
 						if (*(unsigned short*) (building + 0x27) != 0xffff) {
-							req.f8 =
-								*(unsigned int*) (*(unsigned short*) (building + 0x27) * 0x21c + PROD_ENTITY_ID_BASE);
+							req.f8 = *(unsigned int*) (*(unsigned short*) (building + 0x27) * 0x21c +
+													   ((int) gm_EntitySlotTable + 0x4));
 						}
 						else {
-							req.f8 = *(unsigned int*) ((unsigned int) gm_LocalPlayerSlot * 0x21c + PROD_ENTITY_ID_BASE);
+							req.f8 = *(unsigned int*) ((unsigned int) gm_LocalPlayerSlot * 0x21c +
+													   ((int) gm_EntitySlotTable + 0x4));
 						}
 						m = *(unsigned int*) (building + 1);
 #if defined(REBREW_GOLD)
@@ -8328,7 +6950,7 @@ int d2_RunMetalProduktionDialog(char* building)
 									j = gm_QueryEntities(*(unsigned int*) (building + 0x5d), 1, 0, 0xfd);
 								}
 								((void (*)(char*, int, int, int)) he_AssignActionSlot)(building, j, *p, found);
-								*(char*) (*p * 0x21c + PROD_ENTITY_SELECTED_BASE) = 0;
+								*(char*) (*p * 0x21c + ((int) gm_EntitySlotTable + 0x188)) = 0;
 							}
 							p += 10;
 						} while ((int) p < PROD_WORKER_END);
@@ -8373,7 +6995,7 @@ int d2_RunMetalProduktionDialog(char* building)
 					if (*p == 0xffff) {
 						break;
 					}
-					*(char*) (*p * 0x21c + PROD_ENTITY_SELECTED_BASE) = 0;
+					*(char*) (*p * 0x21c + ((int) gm_EntitySlotTable + 0x188)) = 0;
 					p += 10;
 				} while ((int) p < PROD_WORKER_END);
 			}
@@ -8456,7 +7078,7 @@ int d2_RunMetalProduktionDialog(char* building)
 		d2_RenderProduktionStockRows(form_id, 2, panel_count, q, 2);
 		d2_SyncWareProduktionSlotGrid(building, (char*) q);
 		d2_RefreshWorkshopInventoryGrids(form_id, 1, 0, building);
-	} while (main_RunFrameLoop(FRAME_TOKEN, 0x677c7));
+	} while (main_RunFrameLoop(((int) d2_RunMetalProduktionDialog), 0x677c7));
 	d2_DestroyForm(form_id);
 	d2_RestoreHudAfterDialog();
 	return 0;
@@ -8781,13 +7403,8 @@ int d2_ConfirmUeberfall(char* name)
 void d2_OpenUeberfallDialog(char* a)
 {
 	if (d2_CheckOwnerBlocked(a) == 0) {
-#if defined(REBREW_GOLD)
 		d2_InitPlayerBar(a, 0);
 		d2_RunCityScrollMapDialog(4, 0, (int) txt_TextEntries[6804], (void*) d2_ConfirmUeberfall, 0);
-#else
-		d2_InitPlayerBar(a, 0);
-		d2_RunCityScrollMapDialog(4, 0, (int) txt_TextEntries[6804], (void*) d2_ConfirmUeberfall, 0);
-#endif
 		d2_RestoreHudAfterDialog();
 		sv_ClearObjectSelection();
 	}
@@ -9138,7 +7755,8 @@ void d2_ShowBriberyDialog(unsigned int id, char* obj)
 				*(int*) (packet + 0x58) = *(int*) (obj + 1);
 				*(int*) (packet + 0x5c) = *(int*) (d2_InteriorBuilding + 1);
 				i = 0;
-				for (entity = BRIBERY_ENTITY_BEGIN; entity < BRIBERY_ENTITY_END && i < 8; entity += 0x21c) {
+				for (entity = ((int) gm_EntitySlotTable + 0x4); entity < ((int) &gm_EntitySlotTable + 0x65404) && i < 8;
+					 entity += 0x21c) {
 					if (*(char*) (entity + 0x184) != 0) {
 						((unsigned int*) (packet + 0x38))[i] = *(unsigned int*) entity;
 						i++;
@@ -9150,11 +7768,7 @@ void d2_ShowBriberyDialog(unsigned int id, char* obj)
 					sv_ClearObjectSelection();
 				}
 				else {
-#if defined(REBREW_GOLD)
-					d2_ShowModalMessageBox(txt_TextEntries[6627], 0);
-#else
-					d2_ShowModalMessageBox(txt_TextEntries[6627], 0);
-#endif
+					d2_ShowModalMessageBox((int) txt_TextEntries[6627], 0);
 				}
 				d2_DialogCloseRequested = 1;
 			}
@@ -9659,9 +8273,6 @@ void d2_RunTischlereiInteriorHud(char* e)
 	}
 }
 
-#if defined(REBREW_GOLD)
-#define d2_Windows (*(Win_1015f40(*)[0x60]) d2_Windows)
-#endif
 /* ADDRESS: GOLDTL 0x0059e740 */
 /* ADDRESS: GOLD 0x00595560 */
 /* ADDRESS: GOLDDE 0x00595480 */
@@ -9764,7 +8375,7 @@ void d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* searchMsg
 			((D2_GUI_CONTROL*) d2_Controls)[h].value_1dc = 100;
 			((D2_GUI_CONTROL*) d2_Controls)[h].value_1e0 = 0x10;
 			((D2_GUI_CONTROL*) d2_Controls)[h].font = 0x54;
-			d2_SetControlText(h, (char*) *(int*) (ids[i] * 8 + ADDR_14A79C0));
+			d2_SetControlText(h, *(int*) (ids[i] * 8 + ((int) txt_TextEntries + 0x26a0)));
 			handles[i] = h;
 			if (0) {
 			}
@@ -9806,7 +8417,7 @@ void d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* searchMsg
 					io_FormatTextBuffer(buf, 0x1800, ids[i + 3], ids[i] * 2 + 0x9a8);
 				}
 				else {
-					io_FormatTextBuffer(buf, (int) ADDR_679060, ids[i] * 2 + 0x9a8);
+					io_FormatTextBuffer(buf, (int) ((int) str_fmt_s), ids[i] * 2 + 0x9a8);
 				}
 				d2_SetControlText(handles[i], buf);
 			}
@@ -9817,8 +8428,10 @@ void d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* searchMsg
 							memset(&pkt, 0, sizeof(pkt));
 							pkt.kind = 0x14;
 							pkt.flag = 1;
-							pkt.owner =
-								((ENTITY_RECORD*) ADDR_7F4CA0)[*(unsigned short*) (targetBuilding + 0x27)].entity_id;
+							pkt.owner = ((ENTITY_RECORD*) ((
+								int
+							) gm_EntitySlotTable))[*(unsigned short*) (targetBuilding + 0x27)]
+											.entity_id;
 							pkt.self = *(int*) (targetBuilding + 1);
 							pkt.date0 = (*(int*) &gm_GameTime);
 							pkt.date1 = (*(int*) &gm_GameTimeHour);
@@ -9839,7 +8452,7 @@ void d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* searchMsg
 									}
 									p = p + 0x21c;
 								}
-							} while (p < ADDR_85A0A4);
+							} while (p < ((int) g_entity_base + 0x4));
 							if (j < 6) {
 								k = j;
 								while (k < 6) {
@@ -9858,7 +8471,7 @@ void d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* searchMsg
 								cm_GetCommandResult(h);
 							}
 							else {
-								d2_ShowModalMessageBox((char*) *(int*) ADDR_14AB324, 4);
+								d2_ShowModalMessageBox(*(int*) ((int) txt_TextEntries + 0x6004), 4);
 							}
 						}
 						break;
@@ -9866,7 +8479,7 @@ void d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* searchMsg
 				}
 			}
 			else if (io_RightButtonReleased != 0) {
-				*(int*) ADDR_774654 = 1;
+				*(int*) ((int) &d2_DialogCloseRequested) = 1;
 			}
 		} while (main_RunFrameLoop((void*) d2_ShowHandelSearch, 0x677c7) != 0);
 	}
@@ -9875,19 +8488,8 @@ void d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* searchMsg
 	d2_DestroyForm(dlg);
 	d3_EndCameraAndUiMode();
 }
-#if defined(REBREW_GOLD)
-#undef d2_Windows
-#endif
 
 #if defined(REBREW_GOLD)
-#define d2_Controls (*(D2_CONTROL**) &d2_Controls)
-#define d2_CheckOwnerBlocked ((int (*)(void*)) d2_CheckOwnerBlocked)
-#define he_StartHandlungSearch ((HE_ACTION_d2_RunHandelSuchenDialog * (*)(int, ...)) he_StartHandlungSearch)
-#define he_fn_Handlung ((HE_ACTION_d2_RunHandelSuchenDialog * (*)(void) ) he_fn_Handlung)
-#define d2_InitPlayerBar ((void (*)(int, char)) d2_InitPlayerBar)
-#define d2_SetControlText ((void (*)(int, char*)) d2_SetControlText)
-#define d2_SyncWareProduktionSlotGrid ((void (*)(int, int)) d2_SyncWareProduktionSlotGrid)
-#define d2_RefreshWorkshopInventoryGrids ((void (*)(int, int, int, int)) d2_RefreshWorkshopInventoryGrids)
 /* ADDRESS: GOLD 0x00595ae0 */
 /* ADDRESS: GOLDDE 0x00595a00 */
 void d2_RunHandelSuchenDialog(int gebaeude, int searchMsg)
@@ -9908,13 +8510,13 @@ void d2_RunHandelSuchenDialog(int gebaeude, int searchMsg)
 	ids[1] = 0x1c2;
 	ids[2] = 0x1c3;
 	ids[6] = (unsigned int) gm_QueryEntities(*(int*) (gebaeude + 0x5d), 2, 6, 0, 0x2a);
-	if (d2_CheckOwnerBlocked((void*) gebaeude)) {
+	if (((int (*)(void*)) d2_CheckOwnerBlocked)((void*) gebaeude)) {
 		return;
 	}
 	for (i = 3; i < 6; i++) {
 		ids[i] = 0;
 	}
-	h = (int) he_StartHandlungSearch(2, 0, 0x15, 3, *(int*) (gebaeude + 1));
+	h = (int) ((HE_ACTION_HANDEL_SUCHEN * (*)(int, ...)) he_StartHandlungSearch)(2, 0, 0x15, 3, *(int*) (gebaeude + 1));
 	while (h) {
 		i = 0;
 		do {
@@ -9924,7 +8526,7 @@ void d2_RunHandelSuchenDialog(int gebaeude, int searchMsg)
 			}
 			i++;
 		} while (i < 3);
-		h = (int) he_fn_Handlung();
+		h = (int) ((HE_ACTION_HANDEL_SUCHEN * (*)(void) ) he_fn_Handlung)();
 	}
 	total = d2_LoadForm(0, 0, "HANDEL\\HANDEL_SUCHEN");
 	d2_CenterDialogWindows(total);
@@ -9932,33 +8534,34 @@ void d2_RunHandelSuchenDialog(int gebaeude, int searchMsg)
 	d2_DrawPanelFrame(d2_CurrentWindowId, 0x70f, 0x741);
 	d2_SetForm(total, 3);
 	io_AppendText((char*) 0x1806);
-	d2_InitPlayerBar(gebaeude, 0);
+	((void (*)(int, char)) d2_InitPlayerBar)(gebaeude, 0);
 	d2_ResetBuildingUiSlots();
 	d2_CenterDialogWindows(total);
 	d2_SetForm(total, 2);
 	x = *(short*) (g_f8f128 + d2_CurrentWindowId * 0x3c4) / 2 - 0xa8;
 	for (i = 0; i < 3; i++) {
 		h = d2_AddElementToWindow((short) (x + 0x28), (short) (i * 0x50 + 0x19), ids[i] + 0xdf, d2_CurrentWindowId);
-		d2_Controls[h].f4c = 1;
-		d2_Controls[h].f1c0 = 3;
-		d2_Controls[h].f1cc = 100;
-		d2_Controls[h].f1d0 = 0x10;
-		d2_Controls[h].f74 = 0x54;
-		d2_SetControlText(h, txt_TextEntries[TXT_OBJEKT_NAMES + (int) ids[i] * 2]);
+		(*(D2_CONTROL**) &d2_Controls)[h].f4c = 1;
+		(*(D2_CONTROL**) &d2_Controls)[h].f1c0 = 3;
+		(*(D2_CONTROL**) &d2_Controls)[h].f1cc = 100;
+		(*(D2_CONTROL**) &d2_Controls)[h].f1d0 = 0x10;
+		(*(D2_CONTROL**) &d2_Controls)[h].f74 = 0x54;
+		((void (*)(int, char*)) d2_SetControlText)(h, txt_TextEntries[TXT_OBJEKT_NAMES + (int) ids[i] * 2]);
 		handles[i] = h;
 		d2_SetElementEnabled(h, 1);
 	}
 	d2_SetOverlayAnimation(0, 0);
-	d2_SyncWareProduktionSlotGrid(gebaeude, ids[6]);
-	d2_RefreshWorkshopInventoryGrids(total, 1, 0, gebaeude);
+	((void (*)(int, int)) d2_SyncWareProduktionSlotGrid)(gebaeude, ids[6]);
+	((void (*)(int, int, int, int)) d2_RefreshWorkshopInventoryGrids)(total, 1, 0, gebaeude);
 	sel = main_RunFrameLoop((int) d2_RunHandelSuchenDialog, 0x677c7);
 	while (sel) {
-		d2_SyncWareProduktionSlotGrid(gebaeude, ids[6]);
-		d2_RefreshWorkshopInventoryGrids(total, 1, 0, gebaeude);
+		((void (*)(int, int)) d2_SyncWareProduktionSlotGrid)(gebaeude, ids[6]);
+		((void (*)(int, int, int, int)) d2_RefreshWorkshopInventoryGrids)(total, 1, 0, gebaeude);
 		for (i = 3; i < 6; i++) {
 			ids[i] = 0;
 		}
-		h = (int) he_StartHandlungSearch(2, 0, 0x15, 3, *(int*) (gebaeude + 1));
+		h = (int) ((HE_ACTION_HANDEL_SUCHEN * (*)(int, ...))
+					   he_StartHandlungSearch)(2, 0, 0x15, 3, *(int*) (gebaeude + 1));
 		while (h) {
 			i = 0;
 			do {
@@ -9968,7 +8571,7 @@ void d2_RunHandelSuchenDialog(int gebaeude, int searchMsg)
 				}
 				i++;
 			} while (i < 3);
-			h = (int) he_fn_Handlung();
+			h = (int) ((HE_ACTION_HANDEL_SUCHEN * (*)(void) ) he_fn_Handlung)();
 		}
 		d2_SetForm(total, 2);
 		for (i = 0; i < 3; i++) {
@@ -9982,7 +8585,7 @@ void d2_RunHandelSuchenDialog(int gebaeude, int searchMsg)
 			else {
 				io_FormatTextBuffer(text, (int) ((int) "%s"), (int) ids[i] * 2 + 0x9a8);
 			}
-			d2_SetControlText(handles[i], text);
+			((void (*)(int, char*)) d2_SetControlText)(handles[i], text);
 		}
 		if (d2_DialogButtonAction != -1) {
 			for (sel = 0; sel < 3; sel++) {
@@ -10045,29 +8648,8 @@ void d2_RunHandelSuchenDialog(int gebaeude, int searchMsg)
 	d2_DestroyForm(total);
 	return d3_EndCameraAndUiMode();
 }
-#undef d2_RefreshWorkshopInventoryGrids
-#undef d2_SyncWareProduktionSlotGrid
-#undef d2_SetControlText
-#undef d2_InitPlayerBar
-#undef he_fn_Handlung
-#undef he_StartHandlungSearch
-#undef d2_CheckOwnerBlocked
-#undef d2_Controls
 
-#endif
-
-#if !defined(REBREW_GOLD)
-#define D2_WIN_WIDTH(id) (*(int*) ((char*) d2_WindowMetricsView + (id) * 0x3cc))
-#define D2_CTL_V05C(h) (*(unsigned int*) &((D2_CONTROL_TL*) d2_Controls)[(h)].value_05c)
-#define D2_CTL_FLAGS1D0(h) (*(unsigned int*) &((D2_CONTROL_TL*) d2_Controls)[(h)].flags_1d0)
-#define D2_CTL_V1DC(h) (*(unsigned int*) &((D2_CONTROL_TL*) d2_Controls)[(h)].value_1dc)
-#define D2_CTL_V1E0(h) (*(unsigned int*) &((D2_CONTROL_TL*) d2_Controls)[(h)].value_1e0)
-#define D2_CTL_FONT(h) (*(unsigned int*) &((D2_CONTROL_TL*) d2_Controls)[(h)].font)
-#define d2_CheckOwnerBlocked ((int (*)(void*)) d2_CheckOwnerBlocked)
-#define he_StartHandlungSearch ((int (*)(int, ...)) he_StartHandlungSearch)
-#define d2_InitPlayerBar ((void (*)(int, int)) d2_InitPlayerBar)
-#define d2_RefreshWorkshopInventoryGrids ((void (*)(int, int, int, int)) d2_RefreshWorkshopInventoryGrids)
-#define main_RunFrameLoop ((int (*)(int, int)) main_RunFrameLoop)
+#else
 /* ADDRESS: GOLDTL 0x0059ecc0 */
 /* ADDRESS: GOLDDETL 0x00583b40 */
 void d2_RunHandelSuchenDialog(int gebaeude, int searchMsg)
@@ -10089,13 +8671,13 @@ void d2_RunHandelSuchenDialog(int gebaeude, int searchMsg)
 	ids[1] = 0x1c2;
 	ids[2] = 0x1c3;
 	waren = gm_QueryEntities(*(int*) (gebaeude + 0x5d), 2, 6, 0, 0x2a);
-	if (d2_CheckOwnerBlocked((void*) gebaeude)) {
+	if (((int (*)(void*)) d2_CheckOwnerBlocked)((void*) gebaeude)) {
 		return;
 	}
 	for (i = 3; i < 6; i++) {
 		ids[i] = 0;
 	}
-	h = he_StartHandlungSearch(2, 0, 0x15, 3, *(int*) (gebaeude + 1));
+	h = ((int (*)(int, ...)) he_StartHandlungSearch)(2, 0, 0x15, 3, *(int*) (gebaeude + 1));
 	while (h) {
 		i = 0;
 		do {
@@ -10107,17 +8689,17 @@ void d2_RunHandelSuchenDialog(int gebaeude, int searchMsg)
 		} while (i < 3);
 		h = he_fn_Handlung();
 	}
-	total = d2_LoadForm(0, 0, (char*) ADDR_6A9750);
-	D2_CENTER_DLG(total);
+	total = d2_LoadForm(0, 0, (char*) "HANDEL\\HANDEL_SUCHEN");
+	d2_CenterDialogWindows(total);
 	d2_SetForm(total, 0);
-	D2_DRAW_FRAME(d2_CurrentWindowId, 0x70f, 0x741);
+	d2_DrawPanelFrame(d2_CurrentWindowId, 0x70f, 0x741);
 	d2_SetForm(total, 3);
 	io_AppendText((char*) (0x1806));
-	D2_INIT_PBAR(gebaeude, 0);
+	d2_InitPlayerBar((char*) gebaeude, 0);
 	d2_ResetBuildingUiSlots();
-	D2_CENTER_DLG(total);
+	d2_CenterDialogWindows(total);
 	d2_SetForm(total, 2);
-	x = D2_WIN_WIDTH(d2_CurrentWindowId) / 2 - 0xa8;
+	x = (*(int*) ((char*) d2_WindowMetricsView + (d2_CurrentWindowId) * 0x3cc)) / 2 - 0xa8;
 	for (i = 0; i < 3; i++) {
 		h = d2_AddElementToWindow(x + 0x28, i * 0x50 + 0x19, ids[i] + 0xdf, d2_CurrentWindowId);
 		D2_CTL_V05C(h) = 1;
@@ -10127,19 +8709,19 @@ void d2_RunHandelSuchenDialog(int gebaeude, int searchMsg)
 		D2_CTL_FONT(h) = 0x54;
 		d2_SetControlText(h, (int) txt_TextEntries[TXT_OBJEKT_NAMES + (int) ids[i] * 2]);
 		handles[i] = h;
-		D2_SET_ENABLED(h, 1);
+		d2_SetElementEnabled(h, 1);
 	}
 	d2_SetOverlayAnimation(0, 0);
 	d2_SyncWareProduktionSlotGrid((char*) gebaeude, (char*) waren);
-	d2_RefreshWorkshopInventoryGrids(total, 1, 0, gebaeude);
-	sel = main_RunFrameLoop((int) d2_RunHandelSuchenDialog, 0x677c7);
+	((void (*)(int, int, int, int)) d2_RefreshWorkshopInventoryGrids)(total, 1, 0, gebaeude);
+	sel = ((int (*)(int, int)) main_RunFrameLoop)((int) d2_RunHandelSuchenDialog, 0x677c7);
 	while (sel) {
 		d2_SyncWareProduktionSlotGrid((char*) gebaeude, (char*) waren);
-		d2_RefreshWorkshopInventoryGrids(total, 1, 0, gebaeude);
+		((void (*)(int, int, int, int)) d2_RefreshWorkshopInventoryGrids)(total, 1, 0, gebaeude);
 		for (i = 3; i < 6; i++) {
 			ids[i] = 0;
 		}
-		h = he_StartHandlungSearch(2, 0, 0x15, 3, *(int*) (gebaeude + 1));
+		h = ((int (*)(int, ...)) he_StartHandlungSearch)(2, 0, 0x15, 3, *(int*) (gebaeude + 1));
 		while (h) {
 			i = 0;
 			do {
@@ -10153,7 +8735,7 @@ void d2_RunHandelSuchenDialog(int gebaeude, int searchMsg)
 		}
 		d2_SetForm(total, 2);
 		for (i = 0; i < 3; i++) {
-			D2_SET_ENABLED(handles[i], 1);
+			d2_SetElementEnabled(handles[i], 1);
 			if (ids[i + 3] == 1) {
 				io_FormatTextBuffer(text, 0x1807, ids[i + 3], (int) ids[i] * 2 + 0x9a8);
 			}
@@ -10204,7 +8786,7 @@ void d2_RunHandelSuchenDialog(int gebaeude, int searchMsg)
 					sv_ClearObjectSelection();
 					sel = cm_SendCopyEntityData(&req);
 					while (!cm_GetCommandStatus(sel)) {
-						main_RunFrameLoop(0, 0x20007);
+						((int (*)(int, int)) main_RunFrameLoop)(0, 0x20007);
 					}
 					cm_GetCommandResult(sel);
 				}
@@ -10217,24 +8799,13 @@ void d2_RunHandelSuchenDialog(int gebaeude, int searchMsg)
 		else if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-		sel = main_RunFrameLoop((int) d2_RunHandelSuchenDialog, 0x677c7);
+		sel = ((int (*)(int, int)) main_RunFrameLoop)((int) d2_RunHandelSuchenDialog, 0x677c7);
 	}
 	sv_ClearObjectSelection();
 	d2_RestoreHudAfterDialog();
-	D2_DESTROY_FORM(total);
+	d2_DestroyForm(total);
 	return d3_EndCameraAndUiMode();
 }
-#undef main_RunFrameLoop
-#undef d2_RefreshWorkshopInventoryGrids
-#undef d2_InitPlayerBar
-#undef he_StartHandlungSearch
-#undef d2_CheckOwnerBlocked
-#undef D2_CTL_FONT
-#undef D2_CTL_V1E0
-#undef D2_CTL_V1DC
-#undef D2_CTL_FLAGS1D0
-#undef D2_CTL_V05C
-#undef D2_WIN_WIDTH
 
 #endif
 /* ADDRESS: GOLD 0x00595fb0 */
@@ -10584,9 +9155,6 @@ void d2_RunSocialActionsHud(int entity, int mode)
 	}
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define d2_CreateButtonRow ((void (*)(int, int, int*, int, int, int)) d2_CreateButtonRow)
-#endif
 /* ADDRESS: GOLDTL 0x0059fa80 */
 /* ADDRESS: GOLDDETL 0x00584900 */
 /* ADDRESS: GOLDDE 0x005967c0 */
@@ -10622,11 +9190,16 @@ void d2_RunGeliebteDetailDialog(int local_player_entity, unsigned short* partner
 	d2_SetForm(dialog, 1);
 	io_AppendText("$C$Z$[%1N3$]", *displayed_partner);
 	d2_SetForm(dialog, 3);
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+	((void (*)(int, int, int*, int, int, int))
+		 d2_CreateButtonRow)(d2_CurrentWindowId, 0, pair, 2, (int) txt_TextEntries[6748], (int) txt_TextEntries[6749]);
+#else
 	d2_CreateButtonRow(d2_CurrentWindowId, 0, pair, 2, (int) txt_TextEntries[6748], (int) txt_TextEntries[6749]);
+#endif
 	id_a = pair[0];
 	id_b = pair[1];
 	d2_SetForm(dialog, 2);
-	*(int*) (cmd + 0x10) = (RESIDENCE_WINDOW_WIDTH - (int) *(short*) (d2_FileObjTable + 0x1ebd8)) / 2;
+	*(int*) (cmd + 0x10) = (CURRENT_WINDOW_WIDTH - (int) *(short*) (d2_FileObjTable + 0x1ebd8)) / 2;
 	*(int*) (cmd + 0x14) = 0x19;
 	*(unsigned int*) cmd = (unsigned int) displayed_partner;
 	*(unsigned int*) (cmd + 0x30) = 0;
@@ -10703,11 +9276,7 @@ void d2_RunGeliebteDetailDialog(int local_player_entity, unsigned short* partner
 		}
 	}
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef d2_CreateButtonRow
-#endif
 
-#define gm_EntitySlotTable (*(D2_RESIDENCE_ENTITY(*)[1]) gm_EntitySlotTable)
 /* Residence ("Wohnsitz") dialog: lists the player's lovers' residences as
  * buttons and runs the dialog loop until it closes. */
 /* ADDRESS: GOLDTL 0x0059fe60 */
@@ -10743,7 +9312,7 @@ void d2_ShowGeliebteDialog(char* building)
 	d2_CenterDialogWindows(dlg);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(dlg, 2);
-	if (gm_EntitySlotTable[gm_LocalPlayerSlot].b9 == 0) {
+	if ((*(D2_RESIDENCE_ENTITY(*)[1]) gm_EntitySlotTable)[gm_LocalPlayerSlot].b9 == 0) {
 		item = d2_GetWindowListItem(dlg, 2, io_AppendText((char*) (0x1a50)));
 	}
 	else {
@@ -10756,7 +9325,7 @@ void d2_ShowGeliebteDialog(char* building)
 		memset(acts, 0xff, sizeof(acts));
 		for (ent = ((char* (*)(int, int, int) ) he_StartHandlungSearch)(1, 0, 0x6f); ent != 0 && n < 4;
 			 ent = he_fn_Handlung()) {
-			if (*(int*) (ent + 0xac) == gm_EntitySlotTable[gm_LocalPlayerSlot].f4) {
+			if (*(int*) (ent + 0xac) == (*(D2_RESIDENCE_ENTITY(*)[1]) gm_EntitySlotTable)[gm_LocalPlayerSlot].f4) {
 				acts[n] = *(int*) (ent + 4);
 				if (*(int*) (ent + 0x70) == 0) {
 					avail[n] = 1;
@@ -10793,14 +9362,15 @@ void d2_ShowGeliebteDialog(char* building)
 			if (d2_CurrentElementId == item) {
 				memset(box, 0, sizeof(box));
 				box[4] = 6;
-				box[1] = (gm_EntitySlotTable[gm_LocalPlayerSlot].b9 != 0) ? 0x20409 : 0x2040a;
+				box[1] =
+					((*(D2_RESIDENCE_ENTITY(*)[1]) gm_EntitySlotTable)[gm_LocalPlayerSlot].b9 != 0) ? 0x20409 : 0x2040a;
 				box[2] = *(int*) &gm_TargetPersonTypeMask;
 				box[3] = ((int*) &gm_TargetPersonTypeMask)[1];
 				io_FormatTextBuffer(text_a, 0x1a53);
 				io_FormatTextBuffer(text_b, 0x1a54);
 				sel = d2_OpenTargetPicker(box, text_a, text_b, 0);
 				if (sel != 0) {
-					if (gm_EntitySlotTable[gm_LocalPlayerSlot].b9 == 0) {
+					if ((*(D2_RESIDENCE_ENTITY(*)[1]) gm_EntitySlotTable)[gm_LocalPlayerSlot].b9 == 0) {
 						io_FormatTextBuffer(text_c, 0x1a55, *sel);
 					}
 					else {
@@ -10811,10 +9381,11 @@ void d2_ShowGeliebteDialog(char* building)
 						memset(msg, 0, sizeof(msg));
 						msg[4] = 0x6f;
 						msg[0x36] = 2;
-						((HE_MESSAGE_HEADER*) msg)->f_8.s32 = gm_EntitySlotTable[gm_LocalPlayerSlot].f4;
+						((HE_MESSAGE_HEADER*) msg)->f_8.s32 =
+							(*(D2_RESIDENCE_ENTITY(*)[1]) gm_EntitySlotTable)[gm_LocalPlayerSlot].f4;
 						((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (building + 1);
 						*(int*) (msg + 0x5c) = ((ENTITY_SLOT*) sel)->entity_id.s32;
-						*(int*) (msg + 0x58) = gm_EntitySlotTable[gm_LocalPlayerSlot].f4;
+						*(int*) (msg + 0x58) = (*(D2_RESIDENCE_ENTITY(*)[1]) gm_EntitySlotTable)[gm_LocalPlayerSlot].f4;
 						cm_SendCopyEntityData(msg);
 					}
 				}
@@ -10825,7 +9396,11 @@ void d2_ShowGeliebteDialog(char* building)
 						ent = gm_LookupEntityRecordById(ids[i]);
 						act = ((char* (*)(int, int, int) ) he_StartHandlungSearch)(1, 1, acts[i]);
 						d2_SetFormVisibility(dlg, 0);
-						d2_RunGeliebteDetailDialog(&gm_EntitySlotTable[gm_LocalPlayerSlot], ent, act);
+						d2_RunGeliebteDetailDialog(
+							(int) &(*(D2_RESIDENCE_ENTITY(*)[1]) gm_EntitySlotTable)[gm_LocalPlayerSlot],
+							(unsigned short*) ent,
+							(int) act
+						);
 						d2_SetFormVisibility(dlg, 1);
 						break;
 					}
@@ -10836,7 +9411,6 @@ void d2_ShowGeliebteDialog(char* building)
 	d2_DestroyForm(dlg);
 	d3_EndCameraAndUiMode();
 }
-#undef gm_EntitySlotTable
 
 /* ADDRESS: GOLDTL 0x005a0250 */
 /* ADDRESS: GOLDDETL 0x005850d0 */
@@ -10924,10 +9498,10 @@ void d2_RunMeisterpruefungDialog(void)
 			io_AppendText((char*) (0x15bb));
 			d2_SetForm(h, 2);
 			io_AppendText((char*) (0x15bc), slot->entity_index.u16, info);
-			d = MEISTER_ADD_GAUGE(
+			d = d2_AddWindowValueGauge(
 				0x1c,
 				MEISTER_WINDOW_HEIGHT - 0x3c,
-				MEISTER_WINDOW_WIDTH - 0x40,
+				CURRENT_WINDOW_WIDTH - 0x40,
 				0,
 				0x64,
 				0x83,
@@ -10939,7 +9513,7 @@ void d2_RunMeisterpruefungDialog(void)
 	}
 	while (main_RunFrameLoop((void*) d2_RunMeisterpruefungDialog, 0x677c7) != 0) {
 		if ((mode = d2_DialogButtonAction) != -1 && grade >= 1.0) {
-			if (mode == MEISTER_CONFIRM_ACTION) {
+			if (mode == DIALOG_BUTTON_OK) {
 				if (slot->f_194.s32 < 4) {
 					io_FormatTextBuffer(text, 0x74, 4);
 					d2_ShowModalMessageBox(text, 4);
@@ -11011,7 +9585,7 @@ void d2_ShowWeinkellerDialog(void)
 		else if (*(char*) ((int) &io_RightButtonReleased + 0xe21) != 0) {
 			*&d2_DialogCloseRequested = 1;
 		}
-		else if ((mode = *&d2_DialogButtonAction) == WEINKELLER_OK_ACTION) {
+		else if ((mode = *&d2_DialogButtonAction) == DIALOG_BUTTON_OK) {
 			n = 0;
 			if (gm_CountChildren(slot, &n) != 0) {
 				gm_ApplyEntityHealthDelta(((ENTITY_SLOT*) slot)->entity_index.u16, -2000);
@@ -11340,9 +9914,6 @@ void d2_ShowWirtshausDiceStep(
 	}
 }
 
-#if defined(REBREW_GOLD)
-#define d2_AddElementToWindow ((int (*)()) d2_AddElementToWindow)
-#endif
 /* ADDRESS: GOLD 0x00597f50 */
 /* ADDRESS: GOLDTL 0x005a1130 */
 /* ADDRESS: GOLDDETL 0x00585fb0 */
@@ -11367,7 +9938,8 @@ int d2_ShowWirtshausRoundResult(char* playerEntity, int window)
 		x = 0x1c;
 		y = 0x1d;
 		while (i < *(unsigned char*) (self + 0x10)) {
-			d2_AddElementToWindow(x, y, *(unsigned char*) (self + 0x18 + i) + 0x75a, *&d2_CurrentWindowId);
+			((int (*)())
+				 d2_AddElementToWindow)(x, y, *(unsigned char*) (self + 0x18 + i) + 0x75a, *&d2_CurrentWindowId);
 			i++;
 			if (i % 8 == 0) {
 				x = 0;
@@ -11386,10 +9958,11 @@ int d2_ShowWirtshausRoundResult(char* playerEntity, int window)
 		y = 0x1d;
 		while (i < *(unsigned char*) (self + 0x10)) {
 			if (*(int*) (self + 0x28) == 4) {
-				d2_AddElementToWindow(x, y, 0x761, *&d2_CurrentWindowId);
+				((int (*)()) d2_AddElementToWindow)(x, y, 0x761, *&d2_CurrentWindowId);
 			}
 			else {
-				d2_AddElementToWindow(x, y, *(unsigned char*) (self + 0x18 + i) + 0x75a, *&d2_CurrentWindowId);
+				((int (*)())
+					 d2_AddElementToWindow)(x, y, *(unsigned char*) (self + 0x18 + i) + 0x75a, *&d2_CurrentWindowId);
 			}
 			i++;
 			if (i % 8 == 0) {
@@ -11409,7 +9982,8 @@ int d2_ShowWirtshausRoundResult(char* playerEntity, int window)
 		x = 0x1c;
 		y = 0x1d;
 		while (i < *(unsigned char*) (self + 0x34)) {
-			d2_AddElementToWindow(x, y, *(unsigned char*) (self + 0x3c + i) + 0x75a, *&d2_CurrentWindowId);
+			((int (*)())
+				 d2_AddElementToWindow)(x, y, *(unsigned char*) (self + 0x3c + i) + 0x75a, *&d2_CurrentWindowId);
 			i++;
 			if (i % 8 == 0) {
 				x = 0;
@@ -11428,10 +10002,11 @@ int d2_ShowWirtshausRoundResult(char* playerEntity, int window)
 		y = 0x1d;
 		while (i < *(unsigned char*) (self + 0x34)) {
 			if (*(int*) (self + 0x28) == 4) {
-				d2_AddElementToWindow(x, y, 0x761, *&d2_CurrentWindowId);
+				((int (*)()) d2_AddElementToWindow)(x, y, 0x761, *&d2_CurrentWindowId);
 			}
 			else {
-				d2_AddElementToWindow(x, y, *(unsigned char*) (self + 0x3c + i) + 0x75a, *&d2_CurrentWindowId);
+				((int (*)())
+					 d2_AddElementToWindow)(x, y, *(unsigned char*) (self + 0x3c + i) + 0x75a, *&d2_CurrentWindowId);
 			}
 			i++;
 			if (i % 8 == 0) {
@@ -11452,16 +10027,8 @@ int d2_ShowWirtshausRoundResult(char* playerEntity, int window)
 	}
 	return io_AppendText((char*) (0x1888), *(int*) (self + 0x54) / 2);
 }
-#if defined(REBREW_GOLD)
-#undef d2_AddElementToWindow
-#endif
 
 #if defined(REBREW_GOLD)
-#define d2_SetFormVisibility ((int (*)()) d2_SetFormVisibility)
-#define d2_SetOverlayAnimation ((int (*)()) d2_SetOverlayAnimation)
-#define gm_GetEntityTableEntry ((int (*)()) gm_GetEntityTableEntry)
-#define gm_AmountToUnits ((int (*)(int, unsigned char)) gm_AmountToUnits)
-#define d2_ShowWirtshausRules ((int (*)()) d2_ShowWirtshausRules)
 /* ADDRESS: GOLD 0x00598250 */
 /* ADDRESS: GOLDDE 0x00598170 */
 void d2_ShowWirtshausDialog(void)
@@ -11483,22 +10050,23 @@ void d2_ShowWirtshausDialog(void)
 	int remaining_dice_options;
 	unsigned char dice_frame[0x324];
 	unsigned char frame[0x58];
-	offer_price = 0;
+	(*(unsigned int*) (frame + 0x00)) = 0;
 	offer_declined_or_refresh_needed = 1;
 	local_player_entity = (*&gm_LocalPlayerSlot) * 0x21c + WIRT_ENTITY_BASE;
-	memset(offer_fields_after_price, 0, 0x54);
+	memset(((int*) (frame + 0x04)), 0, 0x54);
 	accept_offer_item_id = -1;
 	decline_offer_item_id = -1;
 	rules_item_id = -1;
-	wealth_offer_item_or_dice_option =
-		gm_AmountToUnits(gm_CalcPersonWealth((unsigned short) (*&gm_LocalPlayerSlot)), (*&gm_ActiveTownIndex));
-	player_profile_or_second_offer_item = gm_GetEntityTableEntry(local_player_entity);
-	windowId = d2_LoadForm(0, 0, (char*) WIRT_INTRO_FORM);
+	wealth_offer_item_or_dice_option = ((
+		int (*)(int, unsigned char)
+	) gm_AmountToUnits)(gm_CalcPersonWealth((unsigned short) (*&gm_LocalPlayerSlot)), (*&gm_ActiveTownIndex));
+	player_profile_or_second_offer_item = ((int (*)()) gm_GetEntityTableEntry)(local_player_entity);
+	windowId = d2_LoadForm(0, 0, (char*) ((int) "locations\\wirtshaus\\WSIntro"));
 	d2_SetForm(windowId, 0);
 	d2_InitWindowBounds((*&d2_CurrentWindowId));
 	d2_CenterDialogWindows(windowId);
 	d2_SetForm(windowId, 1);
-	d2_SetOverlayAnimation(0, 0);
+	((int (*)()) d2_SetOverlayAnimation)(0, 0);
 	io_AppendText((char*) (0x1874));
 	if ((gm_RandomFloat01() < *(float*) (player_profile_or_second_offer_item + 0x5c)) && ((*&gm_GameTimeHour) > 0xb) &&
 		(wealth_offer_item_or_dice_option >= 10000)) {
@@ -11527,7 +10095,7 @@ void d2_ShowWirtshausDialog(void)
 			offer_declined_or_refresh_needed = 1;
 		}
 		else if ((*&d2_DialogButtonAction) != -1) {
-			selected_item_id = (*(int*) WIRT_CHOICE_ID);
+			selected_item_id = (*(int*) ((int) &d2_CurrentElementId));
 			if (selected_item_id == decline_offer_item_id) {
 				d2_DialogCloseRequested = 1;
 				offer_declined_or_refresh_needed = 1;
@@ -11537,16 +10105,16 @@ void d2_ShowWirtshausDialog(void)
 				offer_declined_or_refresh_needed = 0;
 			}
 			else if (selected_item_id == rules_item_id) {
-				d2_SetFormVisibility(windowId, 0);
-				d2_ShowWirtshausRules();
-				d2_SetFormVisibility(windowId, 1);
+				((int (*)()) d2_SetFormVisibility)(windowId, 0);
+				((int (*)()) d2_ShowWirtshausRules)();
+				((int (*)()) d2_SetFormVisibility)(windowId, 1);
 			}
 		}
-	} while (main_RunFrameLoop(WIRT_FRAME_CALLBACK, 0x677c7));
+	} while (main_RunFrameLoop(((int) d2_ShowWirtshausDialog), 0x677c7));
 	if ((!offer_declined_or_refresh_needed) &&
-		(*(char*) ((unsigned int) (*&gm_LocalPlayerSlot) * 0x21c + WIRT_ENTITY_ACTIVE))) {
+		(*(char*) ((unsigned int) (*&gm_LocalPlayerSlot) * 0x21c + (WIRT_ENTITY_BASE + 8)))) {
 		d2_SetForm(windowId, 3);
-		io_AppendText((char*) (WIRT_EMPTY_TEXT));
+		io_AppendText((char*) (((int) str_dollar_C)));
 		wealth_offer_item_or_dice_option = d2_GetWindowListItem(windowId, 3, io_AppendText((char*) (0x187a)));
 		player_profile_or_second_offer_item = d2_GetWindowListItem(windowId, 3, io_AppendText((char*) (0x187b)));
 		third_offer_item_id = d2_GetWindowListItem(windowId, 3, io_AppendText((char*) (0x187c)));
@@ -11563,72 +10131,76 @@ void d2_ShowWirtshausDialog(void)
 				else if (d2_CurrentElementId == third_offer_item_id) {
 					offer_kind_dice_action_or_text_handle = 4;
 				}
-				gm_SetupDiceGame(local_player_entity, &offer_price, offer_kind_dice_action_or_text_handle);
+				gm_SetupDiceGame(
+					local_player_entity,
+					&(*(unsigned int*) (frame + 0x00)),
+					offer_kind_dice_action_or_text_handle
+				);
 				d2_DialogCloseRequested = 1;
 			}
-		} while (main_RunFrameLoop(WIRT_FRAME_CALLBACK, 0x777c7));
-		if (*(char*) ((unsigned int) (*&gm_LocalPlayerSlot) * 0x21c + WIRT_ENTITY_ACTIVE)) {
+		} while (main_RunFrameLoop(((int) d2_ShowWirtshausDialog), 0x777c7));
+		if (*(char*) ((unsigned int) (*&gm_LocalPlayerSlot) * 0x21c + (WIRT_ENTITY_BASE + 8))) {
 			d2_SetForm(windowId, 2);
-			io_AppendText((char*) (WIRT_EMPTY_TEXT));
-			if (offer_fields_after_price[2] == local_player_entity) {
-				io_AppendText((char*) (0x187e), offer_price);
+			io_AppendText((char*) (((int) str_dollar_C)));
+			if (((int*) (frame + 0x04))[2] == local_player_entity) {
+				io_AppendText((char*) (0x187e), (*(unsigned int*) (frame + 0x00)));
 			}
 			else {
-				io_AppendText((char*) (0x187d), offer_price);
+				io_AppendText((char*) (0x187d), (*(unsigned int*) (frame + 0x00)));
 			}
 			d2_SetForm(windowId, 3);
-			io_AppendText((char*) (WIRT_EMPTY_TEXT));
+			io_AppendText((char*) (((int) str_dollar_C)));
 			io_AppendText((char*) (0x187f));
 			(*&d2_DialogButtonAction) = -1;
 			do {
 				if ((*&d2_DialogButtonAction) == 0) {
 					d2_DialogCloseRequested = 1;
 				}
-			} while (main_RunFrameLoop(WIRT_FRAME_CALLBACK, 0x777c7));
-			if (*(char*) ((unsigned int) (*&gm_LocalPlayerSlot) * 0x21c + WIRT_ENTITY_ACTIVE)) {
+			} while (main_RunFrameLoop(((int) d2_ShowWirtshausDialog), 0x777c7));
+			if (*(char*) ((unsigned int) (*&gm_LocalPlayerSlot) * 0x21c + (WIRT_ENTITY_BASE + 8))) {
 				d2_DestroyForm(windowId);
-				dice_options[0] = -1;
-				dice_options[1] = 2;
-				dice_options[2] = 0;
-				first_dice_option_text = 0;
-				memset((char*) dice_options + 0xd, 0, 0xff);
-				second_dice_option_item_id = 0xffffffff;
-				second_dice_option_action = 3;
-				second_dice_option_aux = 0;
-				second_dice_option_text = 0;
+				((int*) (dice_frame))[0] = -1;
+				((int*) (dice_frame))[1] = 2;
+				((int*) (dice_frame))[2] = 0;
+				(*(char*) (dice_frame + 0x0c)) = 0;
+				memset((char*) ((int*) (dice_frame)) + 0xd, 0, 0xff);
+				(*(unsigned int*) (dice_frame + 0x10c)) = 0xffffffff;
+				(*(unsigned int*) (dice_frame + 0x110)) = 3;
+				(*(unsigned int*) (dice_frame + 0x114)) = 0;
+				(*(char*) (dice_frame + 0x118)) = 0;
 				rules_item_id = 1;
-				memset((char*) &second_dice_option_item_id + 0xd, 0, 0xff);
-				third_dice_option_item_id = 0xffffffff;
-				third_dice_option_action = 4;
-				third_dice_option_aux = 0;
-				third_dice_option_text = 0;
-				memset((char*) &third_dice_option_item_id + 0xd, 0, 0xff);
-				io_FormatTextBuffer(&first_dice_option_text, 0x1880, offer_fields_after_price[0]);
-				io_FormatTextBuffer(&second_dice_option_text, 0x1881, offer_fields_after_price[0]);
-				io_FormatTextBuffer(&third_dice_option_text, 0x1882);
-				if (local_player_entity == offer_fields_after_price[2]) {
-					decline_offer_item_id = (int) &offer_fields_after_price[2];
-					guest_dice_player = buyer_dice_player;
+				memset((char*) &(*(unsigned int*) (dice_frame + 0x10c)) + 0xd, 0, 0xff);
+				(*(unsigned int*) (dice_frame + 0x218)) = 0xffffffff;
+				(*(unsigned int*) (dice_frame + 0x21c)) = 4;
+				(*(unsigned int*) (dice_frame + 0x220)) = 0;
+				(*(char*) (dice_frame + 0x224)) = 0;
+				memset((char*) &(*(unsigned int*) (dice_frame + 0x218)) + 0xd, 0, 0xff);
+				io_FormatTextBuffer(&(*(char*) (dice_frame + 0x0c)), 0x1880, ((int*) (frame + 0x04))[0]);
+				io_FormatTextBuffer(&(*(char*) (dice_frame + 0x118)), 0x1881, ((int*) (frame + 0x04))[0]);
+				io_FormatTextBuffer(&(*(char*) (dice_frame + 0x224)), 0x1882);
+				if (local_player_entity == ((int*) (frame + 0x04))[2]) {
+					decline_offer_item_id = (int) &((int*) (frame + 0x04))[2];
+					guest_dice_player = ((int*) (frame + 0x30));
 					local_goes_first_or_action_complete = 1;
 				}
 				else {
-					guest_dice_player = &offer_fields_after_price[2];
-					decline_offer_item_id = (int) buyer_dice_player;
+					guest_dice_player = &((int*) (frame + 0x04))[2];
+					decline_offer_item_id = (int) ((int*) (frame + 0x30));
 					local_goes_first_or_action_complete = 0;
 				}
-				windowId = d2_LoadForm(0, 0, (char*) WIRT_GAME_FORM);
+				windowId = d2_LoadForm(0, 0, (char*) ((int) "locations\\wirtshaus\\WS"));
 				d2_SetForm(windowId, 0);
 				d2_InitWindowBounds((*&d2_CurrentWindowId));
 				d2_CenterDialogWindows(windowId);
 				d2_SetForm(windowId, 1);
-				d2_SetOverlayAnimation(0, 0);
+				((int (*)()) d2_SetOverlayAnimation)(0, 0);
 				io_AppendText((char*) (0x1874));
-				seller_dice_action = 0;
-				buyer_dice_action = 0;
+				(*(unsigned int*) (frame + 0x28)) = 0;
+				(*(unsigned int*) (frame + 0x4c)) = 0;
 				if (local_goes_first_or_action_complete) {
 					d2_ShowWirtshausDiceStep(
-						(unsigned char*) &offer_price,
-						(unsigned char*) local_dice_player,
+						(unsigned char*) &(*(unsigned int*) (frame + 0x00)),
+						(unsigned char*) ((int*) decline_offer_item_id),
 						1,
 						windowId,
 						3,
@@ -11638,7 +10210,7 @@ void d2_ShowWirtshausDialog(void)
 				}
 				else {
 					d2_ShowWirtshausDiceStep(
-						(unsigned char*) &offer_price,
+						(unsigned char*) &(*(unsigned int*) (frame + 0x00)),
 						(unsigned char*) guest_dice_player,
 						1,
 						windowId,
@@ -11647,13 +10219,13 @@ void d2_ShowWirtshausDialog(void)
 						0
 					);
 				}
-				if (*(char*) ((unsigned int) (*&gm_LocalPlayerSlot) * 0x21c + WIRT_ENTITY_ACTIVE)) {
-					gm_ExecuteDiceStage(&offer_price, offer_fields_after_price[2], 1);
-					gm_UpdateDiceGameState(&offer_price);
+				if (*(char*) ((unsigned int) (*&gm_LocalPlayerSlot) * 0x21c + (WIRT_ENTITY_BASE + 8))) {
+					gm_ExecuteDiceStage(&(*(unsigned int*) (frame + 0x00)), ((int*) (frame + 0x04))[2], 1);
+					gm_UpdateDiceGameState(&(*(unsigned int*) (frame + 0x00)));
 					if (local_goes_first_or_action_complete) {
 						d2_ShowWirtshausDiceStep(
-							(unsigned char*) &offer_price,
-							(unsigned char*) local_dice_player,
+							(unsigned char*) &(*(unsigned int*) (frame + 0x00)),
+							(unsigned char*) ((int*) decline_offer_item_id),
 							1,
 							windowId,
 							3,
@@ -11663,7 +10235,7 @@ void d2_ShowWirtshausDialog(void)
 					}
 					else {
 						d2_ShowWirtshausDiceStep(
-							(unsigned char*) &offer_price,
+							(unsigned char*) &(*(unsigned int*) (frame + 0x00)),
 							(unsigned char*) guest_dice_player,
 							1,
 							windowId,
@@ -11672,10 +10244,10 @@ void d2_ShowWirtshausDialog(void)
 							1
 						);
 					}
-					if (*(char*) ((unsigned int) (*&gm_LocalPlayerSlot) * 0x21c + WIRT_ENTITY_ACTIVE)) {
+					if (*(char*) ((unsigned int) (*&gm_LocalPlayerSlot) * 0x21c + (WIRT_ENTITY_BASE + 8))) {
 						if (local_goes_first_or_action_complete) {
 							d2_ShowWirtshausDiceStep(
-								(unsigned char*) &offer_price,
+								(unsigned char*) &(*(unsigned int*) (frame + 0x00)),
 								(unsigned char*) guest_dice_player,
 								1,
 								windowId,
@@ -11686,8 +10258,8 @@ void d2_ShowWirtshausDialog(void)
 						}
 						else {
 							d2_ShowWirtshausDiceStep(
-								(unsigned char*) &offer_price,
-								(unsigned char*) local_dice_player,
+								(unsigned char*) &(*(unsigned int*) (frame + 0x00)),
+								(unsigned char*) ((int*) decline_offer_item_id),
 								1,
 								windowId,
 								3,
@@ -11695,12 +10267,12 @@ void d2_ShowWirtshausDialog(void)
 								0
 							);
 						}
-						if (*(char*) ((unsigned int) (*&gm_LocalPlayerSlot) * 0x21c + WIRT_ENTITY_ACTIVE)) {
-							gm_ExecuteDiceStage(&offer_price, buyer_dice_player[0], 1);
-							gm_UpdateDiceGameState(&offer_price);
+						if (*(char*) ((unsigned int) (*&gm_LocalPlayerSlot) * 0x21c + (WIRT_ENTITY_BASE + 8))) {
+							gm_ExecuteDiceStage(&(*(unsigned int*) (frame + 0x00)), ((int*) (frame + 0x30))[0], 1);
+							gm_UpdateDiceGameState(&(*(unsigned int*) (frame + 0x00)));
 							if (local_goes_first_or_action_complete) {
 								d2_ShowWirtshausDiceStep(
-									(unsigned char*) &offer_price,
+									(unsigned char*) &(*(unsigned int*) (frame + 0x00)),
 									(unsigned char*) guest_dice_player,
 									1,
 									windowId,
@@ -11711,8 +10283,8 @@ void d2_ShowWirtshausDialog(void)
 							}
 							else {
 								d2_ShowWirtshausDiceStep(
-									(unsigned char*) &offer_price,
-									(unsigned char*) local_dice_player,
+									(unsigned char*) &(*(unsigned int*) (frame + 0x00)),
+									(unsigned char*) ((int*) decline_offer_item_id),
 									1,
 									windowId,
 									3,
@@ -11720,13 +10292,15 @@ void d2_ShowWirtshausDialog(void)
 									1
 								);
 							}
-							if (*(char*) ((unsigned int) (*&gm_LocalPlayerSlot) * 0x21c + WIRT_ENTITY_ACTIVE)) {
-								if ((offer_fields_after_price[1] != 5) && (offer_fields_after_price[1] != 6)) {
+							if (*(char*) ((unsigned int) (*&gm_LocalPlayerSlot) * 0x21c + (WIRT_ENTITY_BASE + 8))) {
+								if ((((int*) (frame + 0x04))[1] != 5) && (((int*) (frame + 0x04))[1] != 6)) {
 									if (!local_goes_first_or_action_complete) {
-										offer_kind_dice_action_or_text_handle =
-											ai_EvalBlackjackAction(&offer_price, *guest_dice_player);
+										offer_kind_dice_action_or_text_handle = ai_EvalBlackjackAction(
+											&(*(unsigned int*) (frame + 0x00)),
+											*guest_dice_player
+										);
 										d2_ShowWirtshausDiceStep(
-											(unsigned char*) &offer_price,
+											(unsigned char*) &(*(unsigned int*) (frame + 0x00)),
 											(unsigned char*) guest_dice_player,
 											offer_kind_dice_action_or_text_handle,
 											windowId,
@@ -11735,15 +10309,15 @@ void d2_ShowWirtshausDialog(void)
 											0
 										);
 										if (*(char*) ((unsigned int) (*&gm_LocalPlayerSlot) * 0x21c +
-													  WIRT_ENTITY_ACTIVE)) {
+													  (WIRT_ENTITY_BASE + 8))) {
 											gm_ExecuteDiceStage(
-												&offer_price,
+												&(*(unsigned int*) (frame + 0x00)),
 												*guest_dice_player,
 												offer_kind_dice_action_or_text_handle
 											);
-											gm_UpdateDiceGameState(&offer_price);
+											gm_UpdateDiceGameState(&(*(unsigned int*) (frame + 0x00)));
 											d2_ShowWirtshausDiceStep(
-												(unsigned char*) &offer_price,
+												(unsigned char*) &(*(unsigned int*) (frame + 0x00)),
 												(unsigned char*) guest_dice_player,
 												offer_kind_dice_action_or_text_handle,
 												windowId,
@@ -11752,7 +10326,7 @@ void d2_ShowWirtshausDialog(void)
 												1
 											);
 											if (*(char*) ((unsigned int) (*&gm_LocalPlayerSlot) * 0x21c +
-														  WIRT_ENTITY_ACTIVE)) {
+														  (WIRT_ENTITY_BASE + 8))) {
 												goto reset_turn_input;
 											}
 										}
@@ -11769,12 +10343,12 @@ void d2_ShowWirtshausDialog(void)
 											rules_item_id = 0;
 											d2_SetForm(windowId, 4);
 											d2_ClearWindowChildren((*&d2_CurrentWindowId), 1);
-											io_AppendText((char*) (WIRT_EMPTY_TEXT));
-											dice_option_cursor = dice_options;
+											io_AppendText((char*) (((int) str_dollar_C)));
+											dice_option_cursor = ((int*) (dice_frame));
 											remaining_dice_options = 3;
 											do {
 												if (gm_IsDiceStageValid(
-														&offer_price,
+														&(*(unsigned int*) (frame + 0x00)),
 														local_player_entity,
 														dice_option_cursor[1]
 													)) {
@@ -11794,45 +10368,53 @@ void d2_ShowWirtshausDialog(void)
 											} while (remaining_dice_options);
 										}
 										else if ((*&d2_DialogButtonAction) != -1) {
-											selected_item_id = (*(int*) WIRT_CHOICE_ID);
+											selected_item_id = (*(int*) ((int) &d2_CurrentElementId));
 											wealth_offer_item_or_dice_option = 0;
-											dice_option_cursor = dice_options;
+											dice_option_cursor = ((int*) (dice_frame));
 											do {
 												if (selected_item_id == *dice_option_cursor) {
 													rules_item_id = 1;
 													d2_SetForm(windowId, 4);
-													io_AppendText((char*) (WIRT_EMPTY_TEXT));
+													io_AppendText((char*) (((int) str_dollar_C)));
 													d2_ClearWindowChildren((*&d2_CurrentWindowId), 1);
 													d2_ShowWirtshausDiceStep(
-														(unsigned char*) &offer_price,
-														(unsigned char*) local_dice_player,
-														dice_options[wealth_offer_item_or_dice_option * 0x43 + 1],
+														(unsigned char*) &(*(unsigned int*) (frame + 0x00)),
+														(unsigned char*) ((int*) decline_offer_item_id),
+														(
+															(int*) (dice_frame)
+														)[wealth_offer_item_or_dice_option * 0x43 + 1],
 														windowId,
 														3,
 														0x96,
 														0
 													);
 													gm_ExecuteDiceStage(
-														&offer_price,
+														&(*(unsigned int*) (frame + 0x00)),
 														local_player_entity,
-														dice_options[wealth_offer_item_or_dice_option * 0x43 + 1]
+														(
+															(int*) (dice_frame)
+														)[wealth_offer_item_or_dice_option * 0x43 + 1]
 													);
-													gm_UpdateDiceGameState(&offer_price);
+													gm_UpdateDiceGameState(&(*(unsigned int*) (frame + 0x00)));
 													d2_ShowWirtshausDiceStep(
-														(unsigned char*) &offer_price,
-														(unsigned char*) local_dice_player,
-														dice_options[wealth_offer_item_or_dice_option * 0x43 + 1],
+														(unsigned char*) &(*(unsigned int*) (frame + 0x00)),
+														(unsigned char*) ((int*) decline_offer_item_id),
+														(
+															(int*) (dice_frame)
+														)[wealth_offer_item_or_dice_option * 0x43 + 1],
 														windowId,
 														3,
 														0x14,
 														1
 													);
-													if ((offer_fields_after_price[1] != 5) &&
-														(offer_fields_after_price[1] != 6)) {
-														offer_kind_dice_action_or_text_handle =
-															ai_EvalBlackjackAction(&offer_price, *guest_dice_player);
+													if ((((int*) (frame + 0x04))[1] != 5) &&
+														(((int*) (frame + 0x04))[1] != 6)) {
+														offer_kind_dice_action_or_text_handle = ai_EvalBlackjackAction(
+															&(*(unsigned int*) (frame + 0x00)),
+															*guest_dice_player
+														);
 														d2_ShowWirtshausDiceStep(
-															(unsigned char*) &offer_price,
+															(unsigned char*) &(*(unsigned int*) (frame + 0x00)),
 															(unsigned char*) guest_dice_player,
 															offer_kind_dice_action_or_text_handle,
 															windowId,
@@ -11841,13 +10423,13 @@ void d2_ShowWirtshausDialog(void)
 															0
 														);
 														gm_ExecuteDiceStage(
-															&offer_price,
+															&(*(unsigned int*) (frame + 0x00)),
 															*guest_dice_player,
 															offer_kind_dice_action_or_text_handle
 														);
-														gm_UpdateDiceGameState(&offer_price);
+														gm_UpdateDiceGameState(&(*(unsigned int*) (frame + 0x00)));
 														d2_ShowWirtshausDiceStep(
-															(unsigned char*) &offer_price,
+															(unsigned char*) &(*(unsigned int*) (frame + 0x00)),
 															(unsigned char*) guest_dice_player,
 															offer_kind_dice_action_or_text_handle,
 															windowId,
@@ -11855,8 +10437,8 @@ void d2_ShowWirtshausDialog(void)
 															0x14,
 															1
 														);
-														if ((offer_fields_after_price[1] != 5) &&
-															(offer_fields_after_price[1] != 6)) {
+														if ((((int*) (frame + 0x04))[1] != 5) &&
+															(((int*) (frame + 0x04))[1] != 6)) {
 															break;
 														}
 													}
@@ -11867,26 +10449,26 @@ void d2_ShowWirtshausDialog(void)
 												dice_option_cursor = &dice_option_cursor[0x43];
 											} while (wealth_offer_item_or_dice_option < 3);
 										}
-									} while (main_RunFrameLoop(WIRT_FRAME_CALLBACK, 0x777c7));
+									} while (main_RunFrameLoop(((int) d2_ShowWirtshausDialog), 0x777c7));
 								}
-								if (*(char*) ((unsigned int) (*&gm_LocalPlayerSlot) * 0x21c + WIRT_ENTITY_ACTIVE)) {
-									d2_ShowWirtshausRoundResult(&offer_price, windowId);
-									if (((offer_fields_after_price[1] == 5 &&
-										  local_player_entity == offer_fields_after_price[2]) ||
-										 (offer_fields_after_price[1] == 6 &&
-										  local_player_entity == buyer_dice_player[0]))) {
+								if (*(char*) ((unsigned int) (*&gm_LocalPlayerSlot) * 0x21c + (WIRT_ENTITY_BASE + 8))) {
+									d2_ShowWirtshausRoundResult((char*) &(*(unsigned int*) (frame + 0x00)), windowId);
+									if (((((int*) (frame + 0x04))[1] == 5 &&
+										  local_player_entity == ((int*) (frame + 0x04))[2]) ||
+										 (((int*) (frame + 0x04))[1] == 6 &&
+										  local_player_entity == ((int*) (frame + 0x30))[0]))) {
 										cm_RequestTransferCurrencyNoKill(
 											((ENTITY_SLOT*) local_player_entity)->entity_id.u32,
 											0xffffffff,
 											0,
-											round_payout
+											(*(unsigned int*) (frame + 0x54))
 										);
 									}
 									do {
 										if (io_RightButtonReleased) {
 											d2_DialogCloseRequested = 1;
 										}
-									} while (main_RunFrameLoop(WIRT_FRAME_CALLBACK, 0x777c7));
+									} while (main_RunFrameLoop(((int) d2_ShowWirtshausDialog), 0x777c7));
 								}
 							}
 						}
@@ -11899,20 +10481,8 @@ destroy_tavern_dialog:
 	d2_DestroyForm(windowId);
 	d3_EndCameraAndUiMode();
 }
-#undef d2_ShowWirtshausRules
-#undef gm_AmountToUnits
-#undef gm_GetEntityTableEntry
-#undef d2_SetOverlayAnimation
-#undef d2_SetFormVisibility
 
-#endif
-
-#if !defined(REBREW_GOLD)
-#define d2_SetFormVisibility ((int (*)()) d2_SetFormVisibility)
-#define d2_SetOverlayAnimation ((int (*)()) d2_SetOverlayAnimation)
-#define gm_GetEntityTableEntry ((int (*)()) gm_GetEntityTableEntry)
-#define gm_AmountToUnits ((int (*)(int, unsigned char)) gm_AmountToUnits)
-#define d2_ShowWirtshausRules ((int (*)()) d2_ShowWirtshausRules)
+#else
 /* ADDRESS: GOLDTL 0x005a1430 */
 /* ADDRESS: GOLDDETL 0x005862b0 */
 void d2_ShowWirtshausDialog(void)
@@ -11941,15 +10511,16 @@ void d2_ShowWirtshausDialog(void)
 	accept_offer_item_id = -1;
 	decline_offer_item_id = -1;
 	rules_item_id = -1;
-	wealth_offer_item_or_dice_option =
-		gm_AmountToUnits(gm_CalcPersonWealth((unsigned short) (*&gm_LocalPlayerSlot)), (*&gm_ActiveTownIndex));
-	player_profile_or_second_offer_item = gm_GetEntityTableEntry(local_player_entity);
-	windowId = d2_LoadForm(0, 0, (char*) WIRT_INTRO_FORM);
+	wealth_offer_item_or_dice_option = ((
+		int (*)(int, unsigned char)
+	) gm_AmountToUnits)(gm_CalcPersonWealth((unsigned short) (*&gm_LocalPlayerSlot)), (*&gm_ActiveTownIndex));
+	player_profile_or_second_offer_item = ((int (*)()) gm_GetEntityTableEntry)(local_player_entity);
+	windowId = d2_LoadForm(0, 0, (char*) ((int) "locations\\wirtshaus\\WSIntro"));
 	d2_SetForm(windowId, 0);
 	d2_InitWindowBounds((*&d2_CurrentWindowId));
 	d2_CenterDialogWindows(windowId);
 	d2_SetForm(windowId, 1);
-	d2_SetOverlayAnimation(0, 0);
+	((int (*)()) d2_SetOverlayAnimation)(0, 0);
 	io_AppendText((char*) (0x1874));
 	if ((gm_RandomFloat01() < *(float*) (player_profile_or_second_offer_item + 0x5c)) && ((*&gm_GameTimeHour) > 0xb) &&
 		(wealth_offer_item_or_dice_option >= 10000)) {
@@ -11978,7 +10549,7 @@ void d2_ShowWirtshausDialog(void)
 			offer_declined = 1;
 		}
 		else if ((*&d2_DialogButtonAction) != -1) {
-			selected_item_id = (*(int*) WIRT_CHOICE_ID);
+			selected_item_id = (*(int*) ((int) &d2_CurrentElementId));
 			if (selected_item_id == decline_offer_item_id) {
 				d2_DialogCloseRequested = 1;
 				offer_declined = 1;
@@ -11988,20 +10559,20 @@ void d2_ShowWirtshausDialog(void)
 				offer_declined = 0;
 			}
 			else if (selected_item_id == rules_item_id) {
-				d2_SetFormVisibility(windowId, 0);
-				d2_ShowWirtshausRules();
-				d2_SetFormVisibility(windowId, 1);
+				((int (*)()) d2_SetFormVisibility)(windowId, 0);
+				((int (*)()) d2_ShowWirtshausRules)();
+				((int (*)()) d2_SetFormVisibility)(windowId, 1);
 			}
 		}
-	} while (main_RunFrameLoop(WIRT_FRAME_CALLBACK, 0x677c7));
+	} while (main_RunFrameLoop(((int) d2_ShowWirtshausDialog), 0x677c7));
 	if (offer_declined) {
 		goto destroy_tavern_dialog;
 	}
-	if (!WIRT_LOCAL_ACTIVE) {
+	if (!(*(char*) ((unsigned int) (*&gm_LocalPlayerSlot) * 0x21c + (gm_EntitySlotTable + 8)))) {
 		goto destroy_tavern_dialog;
 	}
 	d2_SetForm(windowId, 3);
-	io_AppendText((char*) (WIRT_EMPTY_TEXT));
+	io_AppendText((char*) (((int) str_dollar_C)));
 	wealth_offer_item_or_dice_option = d2_GetWindowListItem(windowId, 3, io_AppendText((char*) (0x187a)));
 	player_profile_or_second_offer_item = d2_GetWindowListItem(windowId, 3, io_AppendText((char*) (0x187b)));
 	third_offer_item_id = d2_GetWindowListItem(windowId, 3, io_AppendText((char*) (0x187c)));
@@ -12021,12 +10592,12 @@ void d2_ShowWirtshausDialog(void)
 			gm_SetupDiceGame(local_player_entity, &deal, offer_kind_dice_action_or_text_handle);
 			d2_DialogCloseRequested = 1;
 		}
-	} while (main_RunFrameLoop(WIRT_FRAME_CALLBACK, 0x777c7));
-	if (!WIRT_LOCAL_ACTIVE) {
+	} while (main_RunFrameLoop(((int) d2_ShowWirtshausDialog), 0x777c7));
+	if (!(*(char*) ((unsigned int) (*&gm_LocalPlayerSlot) * 0x21c + (gm_EntitySlotTable + 8)))) {
 		goto destroy_tavern_dialog;
 	}
 	d2_SetForm(windowId, 2);
-	io_AppendText((char*) (WIRT_EMPTY_TEXT));
+	io_AppendText((char*) (((int) str_dollar_C)));
 	if (deal.seller.entity == local_player_entity) {
 		io_AppendText((char*) (0x187e), deal.price);
 	}
@@ -12034,15 +10605,15 @@ void d2_ShowWirtshausDialog(void)
 		io_AppendText((char*) (0x187d), deal.price);
 	}
 	d2_SetForm(windowId, 3);
-	io_AppendText((char*) (WIRT_EMPTY_TEXT));
+	io_AppendText((char*) (((int) str_dollar_C)));
 	io_AppendText((char*) (0x187f));
 	(*&d2_DialogButtonAction) = -1;
 	do {
 		if ((*&d2_DialogButtonAction) == 2) {
 			d2_DialogCloseRequested = 1;
 		}
-	} while (main_RunFrameLoop(WIRT_FRAME_CALLBACK, 0x777c7));
-	if (!WIRT_LOCAL_ACTIVE) {
+	} while (main_RunFrameLoop(((int) d2_ShowWirtshausDialog), 0x777c7));
+	if (!(*(char*) ((unsigned int) (*&gm_LocalPlayerSlot) * 0x21c + (gm_EntitySlotTable + 8)))) {
 		goto destroy_tavern_dialog;
 	}
 	d2_DestroyForm(windowId);
@@ -12062,12 +10633,12 @@ void d2_ShowWirtshausDialog(void)
 			local_dice_player = &deal.buyer;
 			local_goes_first_or_action_complete = 0;
 		}
-		windowId = d2_LoadForm(0, 0, (char*) WIRT_GAME_FORM);
+		windowId = d2_LoadForm(0, 0, (char*) ((int) "locations\\wirtshaus\\WS"));
 		d2_SetForm(windowId, 0);
 		d2_InitWindowBounds((*&d2_CurrentWindowId));
 		d2_CenterDialogWindows(windowId);
 		d2_SetForm(windowId, 1);
-		d2_SetOverlayAnimation(0, 0);
+		((int (*)()) d2_SetOverlayAnimation)(0, 0);
 		io_AppendText((char*) (0x1874));
 		deal.seller.action = 0;
 		deal.buyer.action = 0;
@@ -12093,7 +10664,7 @@ void d2_ShowWirtshausDialog(void)
 				0
 			);
 		}
-		if (!WIRT_LOCAL_ACTIVE) {
+		if (!(*(char*) ((unsigned int) (*&gm_LocalPlayerSlot) * 0x21c + (gm_EntitySlotTable + 8)))) {
 			goto destroy_tavern_dialog;
 		}
 		gm_ExecuteDiceStage(&deal, deal.seller.entity, 1);
@@ -12120,7 +10691,7 @@ void d2_ShowWirtshausDialog(void)
 				1
 			);
 		}
-		if (!WIRT_LOCAL_ACTIVE) {
+		if (!(*(char*) ((unsigned int) (*&gm_LocalPlayerSlot) * 0x21c + (gm_EntitySlotTable + 8)))) {
 			goto destroy_tavern_dialog;
 		}
 		if (local_goes_first_or_action_complete) {
@@ -12145,7 +10716,7 @@ void d2_ShowWirtshausDialog(void)
 				0
 			);
 		}
-		if (!WIRT_LOCAL_ACTIVE) {
+		if (!(*(char*) ((unsigned int) (*&gm_LocalPlayerSlot) * 0x21c + (gm_EntitySlotTable + 8)))) {
 			goto destroy_tavern_dialog;
 		}
 		gm_ExecuteDiceStage(&deal, deal.buyer.entity, 1);
@@ -12172,7 +10743,7 @@ void d2_ShowWirtshausDialog(void)
 				1
 			);
 		}
-		if (!WIRT_LOCAL_ACTIVE) {
+		if (!(*(char*) ((unsigned int) (*&gm_LocalPlayerSlot) * 0x21c + (gm_EntitySlotTable + 8)))) {
 			goto destroy_tavern_dialog;
 		}
 		if ((deal.state != 5) && (deal.state != 6)) {
@@ -12187,7 +10758,7 @@ void d2_ShowWirtshausDialog(void)
 					0x96,
 					0
 				);
-				if (!WIRT_LOCAL_ACTIVE) {
+				if (!(*(char*) ((unsigned int) (*&gm_LocalPlayerSlot) * 0x21c + (gm_EntitySlotTable + 8)))) {
 					goto destroy_tavern_dialog;
 				}
 				gm_ExecuteDiceStage(&deal, guest_dice_player->entity, offer_kind_dice_action_or_text_handle);
@@ -12201,7 +10772,7 @@ void d2_ShowWirtshausDialog(void)
 					0x14,
 					1
 				);
-				if (!WIRT_LOCAL_ACTIVE) {
+				if (!(*(char*) ((unsigned int) (*&gm_LocalPlayerSlot) * 0x21c + (gm_EntitySlotTable + 8)))) {
 					goto destroy_tavern_dialog;
 				}
 			}
@@ -12215,7 +10786,7 @@ void d2_ShowWirtshausDialog(void)
 					refresh_needed = 0;
 					d2_SetForm(windowId, 4);
 					d2_ClearWindowChildren((*&d2_CurrentWindowId), 1);
-					io_AppendText((char*) (WIRT_EMPTY_TEXT));
+					io_AppendText((char*) (((int) str_dollar_C)));
 					dice_option_cursor = dice_options;
 					remaining_dice_options = 3;
 					do {
@@ -12232,14 +10803,14 @@ void d2_ShowWirtshausDialog(void)
 					} while (remaining_dice_options);
 				}
 				else if ((*&d2_DialogButtonAction) != -1) {
-					selected_item_id = (*(int*) WIRT_CHOICE_ID);
+					selected_item_id = (*(int*) ((int) &d2_CurrentElementId));
 					wealth_offer_item_or_dice_option = 0;
 					dice_option_cursor = dice_options;
 					do {
 						if (selected_item_id == dice_option_cursor->item_id) {
 							refresh_needed = 1;
 							d2_SetForm(windowId, 4);
-							io_AppendText((char*) (WIRT_EMPTY_TEXT));
+							io_AppendText((char*) (((int) str_dollar_C)));
 							d2_ClearWindowChildren((*&d2_CurrentWindowId), 1);
 							d2_ShowWirtshausDiceStep(
 								(unsigned char*) &deal,
@@ -12303,9 +10874,9 @@ void d2_ShowWirtshausDialog(void)
 						dice_option_cursor++;
 					} while (wealth_offer_item_or_dice_option < 3);
 				}
-			} while (main_RunFrameLoop(WIRT_FRAME_CALLBACK, 0x777c7));
+			} while (main_RunFrameLoop(((int) d2_ShowWirtshausDialog), 0x777c7));
 		}
-		if (WIRT_LOCAL_ACTIVE) {
+		if ((*(char*) ((unsigned int) (*&gm_LocalPlayerSlot) * 0x21c + (gm_EntitySlotTable + 8)))) {
 			d2_ShowWirtshausRoundResult(&deal, windowId);
 			if (((deal.state == 5 && local_player_entity == deal.seller.entity) ||
 				 (deal.state == 6 && local_player_entity == deal.buyer.entity))) {
@@ -12320,25 +10891,17 @@ void d2_ShowWirtshausDialog(void)
 				if (io_RightButtonReleased) {
 					d2_DialogCloseRequested = 1;
 				}
-			} while (main_RunFrameLoop(WIRT_FRAME_CALLBACK, 0x777c7));
+			} while (main_RunFrameLoop(((int) d2_ShowWirtshausDialog), 0x777c7));
 		}
 	}
 destroy_tavern_dialog:
 	d2_DestroyForm(windowId);
 	d3_EndCameraAndUiMode();
 }
-#undef d2_ShowWirtshausRules
-#undef gm_AmountToUnits
-#undef gm_GetEntityTableEntry
-#undef d2_SetOverlayAnimation
-#undef d2_SetFormVisibility
 
 #endif
 
 #if defined(REBREW_GOLD)
-#define d2_SetForm ((int (*)(void*, int)) d2_SetForm)
-#define io_AppendText ((int (*)(int, ...)) io_AppendText)
-#define main_RunFrameLoop ((int (*)(void*, unsigned int)) main_RunFrameLoop)
 /* ADDRESS: GOLD 0x00598c60 */
 /* ADDRESS: GOLDDE 0x00598b80 */
 void d2_RunStammtischDialog(int gebaeude, int* objekt)
@@ -12356,7 +10919,7 @@ void d2_RunStammtischDialog(int gebaeude, int* objekt)
 	memset(sel, 0, sizeof(sel));
 	dlg = (void*) d2_LoadForm(0, 0, "locations\\Wirtshaus\\Stammtisch");
 	d2_CenterDialogWindows((int) dlg);
-	d2_SetForm(dlg, 0);
+	((int (*)(void*, int)) d2_SetForm)(dlg, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetOverlayAnimation(0, 0);
 	src = objekt + 7;
@@ -12387,11 +10950,11 @@ void d2_RunStammtischDialog(int gebaeude, int* objekt)
 			} while (--i);
 		}
 		if (changed) {
-			d2_SetForm(dlg, 1);
+			((int (*)(void*, int)) d2_SetForm)(dlg, 1);
 			d2_ClearWindowChildren(d2_CurrentWindowId, 1);
-			io_AppendText(0x188c, gebaeude);
+			((int (*)(int, ...)) io_AppendText)(0x188c, gebaeude);
 			if (n == 0) {
-				io_AppendText(0x188e);
+				((int (*)(int, ...)) io_AppendText)(0x188e);
 			}
 			else {
 				int width = *(short*) (d2_CurrentWindow + 8) - *(short*) (d2_FileObjTable + 0x1ebd8) * 2;
@@ -12409,29 +10972,20 @@ void d2_RunStammtischDialog(int gebaeude, int* objekt)
 					d2_DrawPersonCard(sel[i].x, sel[i].y, d2_CurrentWindowId, 0x54, &sel[i], 1);
 				}
 			}
-			d2_SetForm(dlg, 2);
+			((int (*)(void*, int)) d2_SetForm)(dlg, 2);
 			d2_ClearWindowChildren(d2_CurrentWindowId, 1);
 			if (n == 4) {
-				io_AppendText(0x1892);
+				((int (*)(int, ...)) io_AppendText)(0x1892);
 			}
 		}
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-	} while (main_RunFrameLoop(d2_RunStammtischDialog, 0x677c7));
-	d2_DestroyForm((int) dlg);
+	} while (((int (*)(void*, unsigned int)) main_RunFrameLoop)(d2_RunStammtischDialog, 0x677c7));
+	((int (*)(int)) d2_DestroyForm)((int) dlg);
 }
-#undef main_RunFrameLoop
-#undef io_AppendText
-#undef d2_SetForm
 
-#endif
-
-#if !defined(REBREW_GOLD)
-#define d2_SetForm ((void (*)(void*, int)) d2_SetForm)
-#define d2_ClearWindowChildren ((void (*)(int, int)) d2_ClearWindowChildren)
-#define io_AppendText ((int (*)(int, ...)) io_AppendText)
-#define main_RunFrameLoop ((int (*)(void*, unsigned int)) main_RunFrameLoop)
+#else
 /* ADDRESS: GOLDDETL 0x00586cc0 */
 /* ADDRESS: GOLDTL 0x005a1e40 */
 void d2_RunStammtischDialog(int gebaeude, int* objekt)
@@ -12449,7 +11003,7 @@ void d2_RunStammtischDialog(int gebaeude, int* objekt)
 	memset(sel, 0, sizeof(sel));
 	dlg = (void*) d2_LoadForm(0, 0, "locations\\Wirtshaus\\Stammtisch");
 	d2_CenterDialogWindows((int) dlg);
-	d2_SetForm(dlg, 0);
+	((void (*)(void*, int)) d2_SetForm)(dlg, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetOverlayAnimation(0, 0);
 	src = objekt + 7;
@@ -12480,11 +11034,11 @@ void d2_RunStammtischDialog(int gebaeude, int* objekt)
 			} while (--i);
 		}
 		if (changed) {
-			d2_SetForm(dlg, 1);
-			d2_ClearWindowChildren(d2_CurrentWindowId, 1);
-			io_AppendText(0x188c, gebaeude);
+			((void (*)(void*, int)) d2_SetForm)(dlg, 1);
+			((void (*)(int, int)) d2_ClearWindowChildren)(d2_CurrentWindowId, 1);
+			((int (*)(int, ...)) io_AppendText)(0x188c, gebaeude);
 			if (n == 0) {
-				io_AppendText(0x188e);
+				((int (*)(int, ...)) io_AppendText)(0x188e);
 			}
 			else {
 				int width = *(int*) (d2_CurrentWindow + 0xc) - *(short*) (d2_FileObjTable + 0x1ebd8) * 2;
@@ -12502,29 +11056,22 @@ void d2_RunStammtischDialog(int gebaeude, int* objekt)
 					d2_DrawPersonCard(sel[i].x, sel[i].y, d2_CurrentWindowId, 0x54, &sel[i], 1);
 				}
 			}
-			d2_SetForm(dlg, 2);
-			d2_ClearWindowChildren(d2_CurrentWindowId, 1);
+			((void (*)(void*, int)) d2_SetForm)(dlg, 2);
+			((void (*)(int, int)) d2_ClearWindowChildren)(d2_CurrentWindowId, 1);
 			if (n == 4) {
-				io_AppendText(0x1892);
+				((int (*)(int, ...)) io_AppendText)(0x1892);
 			}
 		}
 		if (io_RightButtonReleased) {
 			d2_DialogCloseRequested = 1;
 		}
-	} while (main_RunFrameLoop(d2_RunStammtischDialog, 0x677c7));
-	d2_DestroyForm((int) dlg);
+	} while (((int (*)(void*, unsigned int)) main_RunFrameLoop)(d2_RunStammtischDialog, 0x677c7));
+	((int (*)(int)) d2_DestroyForm)((int) dlg);
 }
-#undef main_RunFrameLoop
-#undef io_AppendText
-#undef d2_ClearWindowChildren
-#undef d2_SetForm
 
 #endif
 
 #if defined(REBREW_GOLD)
-#define gm_StartFilteredEntitySearch ((BUILDING_RECORD * (*)(int, int, int) ) gm_StartFilteredEntitySearch)
-#define cm_SendLogAction ((void (*)(char*)) cm_SendLogAction)
-#define cm_SendTraceEnd ((void (*)(char*)) cm_SendTraceEnd)
 /* ADDRESS: GOLD 0x00598ea0 */
 /* ADDRESS: GOLDDE 0x00598dc0 */
 void d2_RunPlayerStammtischDialog(int building, int table)
@@ -12589,7 +11136,7 @@ void d2_RunPlayerStammtischDialog(int building, int table)
 		else if (n < 4) {
 			if (state == 0) {
 				state = 3;
-				next = (int) gm_StartFilteredEntitySearch(1, 0, 0x37);
+				next = (int) ((BUILDING_RECORD * (*)(int, int, int) ) gm_StartFilteredEntitySearch)(1, 0, 0x37);
 				while (next != 0) {
 					next = (int) gm_QueryEntities(*(int*) (next + 0x5d), 2, 6, 0, 0x12d);
 					if (next != 0) {
@@ -12660,9 +11207,9 @@ void d2_RunPlayerStammtischDialog(int building, int table)
 				join[0] = 0x6a6f696e;
 				join[1] = *(int*) ((char*) &gm_EntityIdField + gm_LocalPlayerSlot * 0x21c);
 				join[2] = *(int*) (building + 1);
-				cm_SendLogAction("stammtisch join H-Plr");
+				((void (*)(char*)) cm_SendLogAction)("stammtisch join H-Plr");
 				next = cm_RequestRegularsTableAction(join);
-				cm_SendTraceEnd("stammtisch join H-Plr");
+				((void (*)(char*)) cm_SendTraceEnd)("stammtisch join H-Plr");
 				n = cm_GetCommandStatus(next);
 				while (n == 0) {
 					main_RunFrameLoop(0, 0x20007);
@@ -12685,16 +11232,8 @@ void d2_RunPlayerStammtischDialog(int building, int table)
 		}
 	}
 }
-#undef cm_SendTraceEnd
-#undef cm_SendLogAction
-#undef gm_StartFilteredEntitySearch
 
-#endif
-
-#if !defined(REBREW_GOLD)
-#define gm_StartFilteredEntitySearch ((BUILDING_RECORD * (*)(int, int, int) ) gm_StartFilteredEntitySearch)
-#define cm_SendLogAction ((void (*)(char*)) cm_SendLogAction)
-#define cm_SendTraceEnd ((void (*)(char*)) cm_SendTraceEnd)
+#else
 /* ADDRESS: GOLDTL 0x005a2080 */
 /* ADDRESS: GOLDDETL 0x00586f00 */
 void d2_RunPlayerStammtischDialog(int building, int table)
@@ -12758,7 +11297,7 @@ void d2_RunPlayerStammtischDialog(int building, int table)
 		else if (n < 4) {
 			if (state == 0) {
 				state = 3;
-				next = (int) gm_StartFilteredEntitySearch(1, 0, 0x37);
+				next = (int) ((BUILDING_RECORD * (*)(int, int, int) ) gm_StartFilteredEntitySearch)(1, 0, 0x37);
 				while (next != 0) {
 					next = (int) gm_QueryEntities(*(int*) (next + 0x5d), 2, 6, 0, 0x12d);
 					if (next != 0) {
@@ -12828,9 +11367,9 @@ void d2_RunPlayerStammtischDialog(int building, int table)
 				join[0] = 0x6a6f696e;
 				join[1] = *(int*) ((char*) &gm_EntityIdField + gm_LocalPlayerSlot * 0x21c);
 				join[2] = *(int*) (building + 1);
-				cm_SendLogAction("stammtisch join H-Plr");
+				((void (*)(char*)) cm_SendLogAction)("stammtisch join H-Plr");
 				next = cm_RequestRegularsTableAction(join);
-				cm_SendTraceEnd("stammtisch join H-Plr");
+				((void (*)(char*)) cm_SendTraceEnd)("stammtisch join H-Plr");
 				n = cm_GetCommandStatus(next);
 				while (n == 0) {
 					main_RunFrameLoop(0, 0x20007);
@@ -12853,9 +11392,6 @@ void d2_RunPlayerStammtischDialog(int building, int table)
 		}
 	}
 }
-#undef cm_SendTraceEnd
-#undef cm_SendLogAction
-#undef gm_StartFilteredEntitySearch
 
 #endif
 /* ADDRESS: GOLDDETL 0x00587380 */
@@ -13073,10 +11609,10 @@ void d2_ShowDunkleEcke(char* building, char* state)
 	seen[1] = -1;
 	seen[2] = -1;
 	memset(sel, 0, sizeof(sel));
-	handle = d2_LoadForm(0, 0, EVIDENCE_FORM);
+	handle = d2_LoadForm(0, 0, "locations\\Wirtshaus\\DUNKLEECKE");
 	d2_CenterDialogWindows(handle);
 	d2_SetForm(handle, 0);
-	EVIDENCE_BOUNDS(d2_CurrentWindowId);
+	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetOverlayAnimation(0, 0);
 	memset(sel, 0, sizeof(sel));
 	changed = 1;
@@ -13108,7 +11644,7 @@ void d2_ShowDunkleEcke(char* building, char* state)
 			d2_SetForm(handle, 1);
 			d2_ClearWindowChildren(d2_CurrentWindowId, 1);
 			io_AppendText((char*) (0x18a3));
-			x = EVIDENCE_WINDOW_WIDTH;
+			x = CURRENT_WINDOW_WIDTH;
 			height = x / 2 - *(short*) (d2_FileObjTable + 0x1ebd8) - 0x28;
 			for (line = 0x46, j = 0; line < 0x181; line += 0x69, j++) {
 				sel[j].x14 = line - 0x1e;
@@ -13147,7 +11683,7 @@ void d2_ShowDunkleEcke(char* building, char* state)
 							out2[4] = seen[j];
 							out2[5] = vals[j];
 							out2[2] = *(unsigned int*) &gm_EntityIdField[gm_LocalPlayerSlot * 0x21c];
-							cm_SendLogAction(EVIDENCE_LOG);
+							cm_SendLogAction((int) "buy dunkle ecke");
 							cm_RequestElectionOrTrade(&out2[1]);
 							cm_RequestLinkEvidence(
 								seen[j],
@@ -13160,20 +11696,20 @@ void d2_ShowDunkleEcke(char* building, char* state)
 								0,
 								vals[j]
 							);
-							cm_SendTraceEnd(EVIDENCE_LOG);
+							cm_SendTraceEnd((int) "buy dunkle ecke");
 						}
 						break;
 					}
 				}
 				if (j == 3) {
-					d2_ShowModalMessageBox(EVIDENCE_GONE_MESSAGE, 0);
+					d2_ShowModalMessageBox((int) "$Z$NDiese Information steht nicht mehr zum verkauf!", 0);
 				}
 			}
 		}
 		else if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-	} while (main_RunFrameLoop(EVIDENCE_CALLBACK, 0x677c7) != 0);
+	} while (main_RunFrameLoop((int) d2_RunDunkleEckeOwnerDialog, 0x677c7) != 0);
 	d2_DestroyForm(handle);
 }
 
@@ -13355,9 +11891,7 @@ int d2_AddTradeGoodPriceTile(int x, int y, int layer, int itemId, int priceMode)
 	return r;
 }
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 /* ADDRESS: GOLDDETL 0x00587f40 */
 int d2_DrawPricedItemSlot(int x, int y, int layer, int itemId, int priceMode)
 {
@@ -13379,9 +11913,6 @@ int d2_DrawPricedItemSlot(int x, int y, int layer, int itemId, int priceMode)
 	return r;
 }
 
-#endif
-#if defined(REBREW_GOLD)
-#define d2_DrawPricedItemSlot d2_AddTradeGoodPriceTile
 #endif
 /* ADDRESS: GOLDTL 0x005a31b0 */
 /* ADDRESS: GOLD 0x00599fd0 */
@@ -13428,10 +11959,10 @@ void d2_ShowCityTradeInfoDialog(char* building)
 				d2_CenterDialogWindows(idx);
 				d2_SetForm(idx, 0);
 				win = d2_CurrentWindowId * D2_WINDOW_SIZE;
-				*(int*) (win + ((int) &d2_Windows + TRADE_WINDOW_MARGINS)) = 0x18;
-				*(int*) (win + ((int) &d2_Windows + TRADE_WINDOW_MARGINS + 4)) = 0x18;
-				*(int*) (win + ((int) &d2_Windows + TRADE_WINDOW_MARGINS + 8)) = 0x1c;
-				*(int*) (win + ((int) &d2_Windows + TRADE_WINDOW_MARGINS + 12)) = 0xb;
+				*(int*) (win + ((int) &d2_Windows + WINDOW_INSETS)) = 0x18;
+				*(int*) (win + ((int) &d2_Windows + WINDOW_INSETS + 4)) = 0x18;
+				*(int*) (win + ((int) &d2_Windows + WINDOW_INSETS + 8)) = 0x1c;
+				*(int*) (win + ((int) &d2_Windows + WINDOW_INSETS + 12)) = 0xb;
 				d2_SetForm(idx, 1);
 				io_AppendText((char*) 0x1a11);
 				d2_SetForm(idx, 5);
@@ -13465,7 +11996,11 @@ void d2_ShowCityTradeInfoDialog(char* building)
 				while (it != 0) {
 					p = (int) gm_FindSlotById(*(int*) (building + 0x65), *it);
 					if (p != 0 && *(int*) (p + 4) != 0) {
+#if defined(REBREW_GOLD)
+						d2_AddTradeGoodPriceTile(
+#else
 						d2_DrawPricedItemSlot(
+#endif
 							(n % 4) * 0x3c + 0xe,
 							(n / 4) * 0x50 + 0x1e,
 							d2_CurrentWindowId,
@@ -13483,7 +12018,11 @@ void d2_ShowCityTradeInfoDialog(char* building)
 				while (it != 0) {
 					p = (int) gm_FindSlotById(*(int*) (building + 0x65), *it);
 					if (p != 0 && *(int*) (p + 4) != 0) {
+#if defined(REBREW_GOLD)
+						d2_AddTradeGoodPriceTile(
+#else
 						d2_DrawPricedItemSlot(
+#endif
 							(n % 4) * 0x3c + 0xe,
 							(n / 4) * 0x50 + 0x1e,
 							d2_CurrentWindowId,
@@ -13510,9 +12049,6 @@ void d2_ShowCityTradeInfoDialog(char* building)
 		d3_AnimateCameraToNode(object, d3_CameraAnimDuration);
 	}
 }
-#if defined(REBREW_GOLD)
-#undef d2_DrawPricedItemSlot
-#endif
 
 #if !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLD 0x0059a3a0 */
@@ -13561,9 +12097,6 @@ char* d3_SpawnCityMarkerObject(char* name)
 }
 
 #endif
-#if defined(REBREW_GOLDDETL)
-#define d3_SpawnCityMarkerObject d3_SpawnCityMapMarker
-#endif
 /* ADDRESS: GOLDDETL 0x00588400 */
 /* ADDRESS: GOLDDE 0x0059a3c0 */
 void d3_SelectTavernCardTableCity(void)
@@ -13577,7 +12110,11 @@ void d3_SelectTavernCardTableCity(void)
 	items[2] = 0;
 	items[3] = 0;
 	for (i = 0; i < 3; i++) {
+#if defined(REBREW_GOLDDETL)
+		items[i] = d3_SpawnCityMapMarker(g_868354[i]);
+#else
 		items[i] = d3_SpawnCityMarkerObject(g_868354[i]);
+#endif
 		sprintf(items[i], "stadt_%s", g_868354[i]);
 		RegisterStatusText(items[i], g_868354[i], 0);
 	}
@@ -13618,9 +12155,6 @@ void d3_SelectTavernCardTableCity(void)
 	d3_ClearSceneObjectCache();
 	d3_EndCameraAndUiMode();
 }
-#if defined(REBREW_GOLDDETL)
-#undef d3_SpawnCityMarkerObject
-#endif
 
 /* Object server loop: probes the two card-table object names, picks the
  * localized name, then pumps the frame delay and dispatches the active dialog. */
@@ -13993,9 +12527,7 @@ void d2_ChooseNewLoan(char* p)
 	d2_DestroyForm(h);
 }
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 /* ADDRESS: GOLDDETL 0x00588da0 */
 void d2_ChooseNewLoan(char* p)
 {
@@ -14292,9 +12824,6 @@ void d2_ShowLoanDialog(char* p)
 	return d3_EndCameraAndUiMode();
 }
 
-#if !defined(REBREW_GOLD)
-#define d2_Windows (*(BORROWER_WINDOW(*)[1]) d2_Windows)
-#endif
 /* ADDRESS: GOLDTL 0x005a4960 */
 /* ADDRESS: GOLD 0x0059b780 */
 /* ADDRESS: GOLDDE 0x0059b630 */
@@ -14319,10 +12848,17 @@ void d2_RunBorrowerKrediteDialog(char* owner, int id)
 	form = (int) d2_LoadForm(0, 0, "locations\\geldleihe\\geldleihe_kreditaufnehmen");
 	d2_CenterDialogWindows(form);
 	d2_SetForm(form, 0);
+#if defined(REBREW_GOLD)
 	d2_Windows[d2_CurrentWindowId].margin[0] = 0xe;
 	d2_Windows[d2_CurrentWindowId].margin[1] = 0x18;
 	d2_Windows[d2_CurrentWindowId].margin[2] = 0x18;
 	d2_Windows[d2_CurrentWindowId].margin[3] = 0xe;
+#else
+	((BORROWER_WINDOW*) d2_Windows)[d2_CurrentWindowId].margin[0] = 0xe;
+	((BORROWER_WINDOW*) d2_Windows)[d2_CurrentWindowId].margin[1] = 0x18;
+	((BORROWER_WINDOW*) d2_Windows)[d2_CurrentWindowId].margin[2] = 0x18;
+	((BORROWER_WINDOW*) d2_Windows)[d2_CurrentWindowId].margin[3] = 0xe;
+#endif
 	d2_SetForm(form, 1);
 	io_AppendText((char*) 0x18d9);
 	d2_SetOverlayAnimation(0, 0);
@@ -14345,8 +12881,13 @@ void d2_RunBorrowerKrediteDialog(char* owner, int id)
 				rows[i].element = d2_AddElementToWindow(0, i * (height + 4), 0x75a, d2_CurrentWindowId);
 				rows[i].window = d2_CreateChildWindow(0, i * (height + 4), width, height, 0x110, d2_CurrentWindowId);
 				rows[i].kredit = entries[i];
+#if defined(REBREW_GOLD)
 				d2_Windows[rows[i].window].font = 0x56;
 				WINDOW_STYLE(rows[i].window) = 0x10;
+#else
+				((BORROWER_WINDOW*) d2_Windows)[rows[i].window].font = 0x56;
+				((BORROWER_WINDOW*) d2_Windows)[rows[i].window].style = 0x10;
+#endif
 				io_AppendText((char*) 0x18e0, *(int*) (rows[i].kredit + 0xb4));
 				io_AppendText((char*) 0x18e1, rows[i].kredit + 0xc4);
 				io_AppendText((char*) 0x18e2, *(int*) (rows[i].kredit + 0xc0));
@@ -14360,12 +12901,7 @@ void d2_RunBorrowerKrediteDialog(char* owner, int id)
 	d2_DestroyForm(form);
 	d3_EndCameraAndUiMode();
 }
-#if !defined(REBREW_GOLD)
-#undef d2_Windows
-#endif
 
-#define FREIGABE_CONTROL d2_SetElementValue
-#define d2_CreateWindow ((void (*)(int, ...)) d2_CreateWindow)
 /* ADDRESS: GOLD 0x0059b9d0 */
 /* ADDRESS: GOLDTL 0x005a4bb0 */
 /* ADDRESS: GOLDDETL 0x005898c0 */
@@ -14382,7 +12918,7 @@ void d2_RunKreditFreigabeDialog(char* o)
 	int v;
 	int d;
 
-	dlg = (char*) d2_LoadForm(0, 0, FREIGABE_FORM);
+	dlg = (char*) d2_LoadForm(0, 0, "locations\\geldleihe\\geldleihe_KreditFreigabe");
 	d2_CenterDialogWindows((int) dlg);
 	d2_SetForm((int) dlg, 1);
 	io_AppendText((void*) 0x18e5);
@@ -14391,17 +12927,17 @@ void d2_RunKreditFreigabeDialog(char* o)
 	txt = io_AppendText((void*) 0x18e6, (void*) (2 * *(u16*) (gm_ActiveTownIndex * 0x2f4 + FREIGABE_REGIONS) + 0x9a8));
 	it1 = d2_GetWindowListItem((int) dlg, 2, txt);
 	it2 = d2_GetWindowListItem((int) dlg, 2, txt + 1);
-	FREIGABE_CONTROL(it1, 5, 0x28, *(int*) (o + 0x65));
+	d2_SetElementValue(it1, 5, 0x28, *(int*) (o + 0x65));
 	sval = gm_AccumulateTyped2(*(u16*) (o + 0x27) * 0x21c + FREIGABE_ENTITIES);
-	FREIGABE_CONTROL(it2, 0, gm_AmountToUnits(sval, gm_ActiveTownIndex), gm_AmountToUnits(have, gm_ActiveTownIndex));
+	d2_SetElementValue(it2, 0, gm_AmountToUnits(sval, gm_ActiveTownIndex), gm_AmountToUnits(have, gm_ActiveTownIndex));
 	d2_SetOverlayAnimation(0, 0);
 	while (main_RunFrameLoop((void*) d2_RunKreditFreigabeDialog, 0x677c7) != 0) {
 		if (io_RightButtonReleased != 0 || d2_DialogButtonAction == 1) {
 			d2_DialogCloseRequested = 1;
 		}
 		v = gm_ConvertUnitsToAmount(d2_GetControlValue(it2), gm_ActiveTownIndex);
-		FREIGABE_PENDING = have - v;
-		if (d2_DialogButtonAction == FREIGABE_ACCEPT) {
+		d2_PendingTradeCartCostDelta = have - v;
+		if (d2_DialogButtonAction == DIALOG_BUTTON_OK) {
 			r = gm_ConvertUnitsToAmount(d2_GetControlValue(it2), gm_ActiveTownIndex);
 			if (have < r) {
 				d = r - have;
@@ -14428,16 +12964,9 @@ void d2_RunKreditFreigabeDialog(char* o)
 			d2_DialogCloseRequested = 1;
 		}
 	}
-	d2_DestroyForm((int) dlg);
-	FREIGABE_PENDING = 0;
+	((int (*)(int)) d2_DestroyForm)((int) dlg);
+	d2_PendingTradeCartCostDelta = 0;
 }
-#undef d2_CreateWindow
-#if !defined(REBREW_GOLD)
-#undef FREIGABE_CONTROL
-#endif
-#if defined(REBREW_GOLD)
-#undef FREIGABE_CONTROL
-#endif
 
 /* ADDRESS: GOLD 0x0059bc20 */
 /* ADDRESS: GOLDTL 0x005a4e00 */
@@ -14471,11 +13000,20 @@ void d2_RunKreditGeberDialog(char* building)
 		items[i][2] = 0;
 	}
 	d2_SetOverlayAnimation(0, 0);
-	h = d2_LoadForm(0, 0, KREDIT_FORM);
+	h = d2_LoadForm(0, 0, "locations\\geldleihe\\geldleihe_KreditGeber");
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 0);
-	KREDIT_FRAME(d2_CurrentWindowId, 0x73b, 0x73f);
-	KREDIT_SCROLL(0x206, 0x167, d2_CurrentWindowId, KREDIT_WINDOW(h, 2), 0x78, &scrollOut1, &scrollOut2, &scrollOut3);
+	d2_DrawPanelFrame(d2_CurrentWindowId, 0x73b, 0x73f);
+	d2_CreateWindowScrollbar(
+		0x206,
+		0x167,
+		d2_CurrentWindowId,
+		d2_GetFormWindow(h, 2),
+		0x78,
+		&scrollOut1,
+		&scrollOut2,
+		&scrollOut3
+	);
 #if defined(REBREW_GOLD)
 	v = d2_CurrentWindowId * 964;
 #endif
@@ -14543,7 +13081,7 @@ void d2_RunKreditGeberDialog(char* building)
 			}
 			first = 0;
 		}
-		if (d2_DialogButtonAction == KREDIT_ACCEPT) {
+		if (d2_DialogButtonAction == DIALOG_BUTTON_OK) {
 			if (d2_CurrentElementId == close_btn) {
 				d2_RunKreditFreigabeDialog(building);
 			}
@@ -14615,8 +13153,8 @@ void d2_LayoutEntityList(D2_ENTITY_ROW* rows)
 	y = 0;
 	for (i = 0; i < count; i++) {
 		if (rows[i].icon != -1) {
-			d2_PositionControl(CONTROL_X(rows[i].icon), WINDOW_Y + y * 76, rows[i].icon);
-			d2_PositionControl(CONTROL_X(rows[i].label), WINDOW_Y + y * 76 + 0x30, rows[i].label);
+			d2_PositionControl(D2_CTL_X(rows[i].icon), WINDOW_Y + y * 76, rows[i].icon);
+			d2_PositionControl(D2_CTL_X(rows[i].label), WINDOW_Y + y * 76 + 0x30, rows[i].label);
 			y++;
 		}
 	}
@@ -14780,9 +13318,7 @@ void d2_BuildItemList(Row* rows, int form_id, int sub_form, int mode)
 	}
 }
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 /* ADDRESS: GOLDDETL 0x0058a470 */
 void d2_PopulateGeldleiheRows(Row* rows, int window, int form, int includeHeader)
 {
@@ -14865,7 +13401,6 @@ int d2_CountActiveListRows(char* a)
 	return c;
 }
 
-#define str_empty (*(char (*)[1]) & str_empty)
 /* ADDRESS: GOLD 0x0059c850 */
 /* ADDRESS: GOLDTL 0x005a59d0 */
 /* ADDRESS: GOLDDETL 0x0058a6e0 */
@@ -14896,7 +13431,7 @@ void d2_ShowMoneyExchangeDialog(void* exchange_buildingArg)
 		*(int*) ((char*) player_rows + offset_or_control_id + 0xc) = 0;
 		offset_or_control_id += 0x1c;
 	} while (offset_or_control_id < 0x1c0);
-	dialogId = d2_LoadForm(0, 0, EXCH_FORM);
+	dialogId = d2_LoadForm(0, 0, "locations\\geldleihe\\geldleihe_Wechsel");
 	d2_CenterDialogWindows(dialogId);
 	player_scroll_up = d2_GetWindowListItem(dialogId, 0, 2);
 	player_scroll_down = d2_GetWindowListItem(dialogId, 0, 3);
@@ -14904,22 +13439,22 @@ void d2_ShowMoneyExchangeDialog(void* exchange_buildingArg)
 	bank_scroll_down = d2_GetWindowListItem(dialogId, 0, 0);
 	exchange_image_control = d2_GetWindowListItem(dialogId, 0, 4);
 	d2_SetForm(dialogId, 0);
-	EXCH_FRAME(d2_CurrentWindowId, 0x73b, 0x73f);
+	d2_DrawPanelFrame(d2_CurrentWindowId, 0x73b, 0x73f);
 	d2_SetForm(dialogId, 0);
 	bank_row_count_label = d2_ShowTxt(
-		(EXCH_X(bank_scroll_up) - EXCH_WINDOW_X) + 2,
-		(EXCH_HEIGHT(bank_scroll_up) - EXCH_WINDOW_Y) + 2 + EXCH_Y(bank_scroll_up),
+		(D2_CTL_X(bank_scroll_up) - WINDOW_X) + 2,
+		(D2_CTL_HEIGHT(bank_scroll_up) - WINDOW_Y) + 2 + D2_CTL_Y(bank_scroll_up),
 		EXCH_EMPTY,
 		d2_CurrentWindowId
 	);
 	player_row_count_label = d2_ShowTxt(
-		(EXCH_X(player_scroll_up) - EXCH_WINDOW_X) + 2,
-		(EXCH_HEIGHT(player_scroll_up) - EXCH_WINDOW_Y) + 2 + EXCH_Y(player_scroll_up),
+		(D2_CTL_X(player_scroll_up) - WINDOW_X) + 2,
+		(D2_CTL_HEIGHT(player_scroll_up) - WINDOW_Y) + 2 + D2_CTL_Y(player_scroll_up),
 		EXCH_EMPTY,
 		d2_CurrentWindowId
 	);
-	EXCH_FONT(bank_row_count_label) = 0x54;
-	EXCH_FONT(player_row_count_label) = 0x54;
+	D2_CTL_FONT(bank_row_count_label) = 0x54;
+	D2_CTL_FONT(player_row_count_label) = 0x54;
 	EXCH_VALUE54(exchange_image_control) = 1;
 	d2_SetForm(dialogId, 0);
 
@@ -14936,15 +13471,15 @@ void d2_ShowMoneyExchangeDialog(void* exchange_buildingArg)
 	io_AppendText(
 		(char*) (0x18f6),
 		exchange_building->f_69.s32,
-		*(unsigned short*) (gm_ActiveTownIndex * 0x2f4 + EXCH_REGIONS) * 2 + 0x9a8,
+		*(unsigned short*) (gm_ActiveTownIndex * 0x2f4 + ((int) (gm_TownTable + 0x54))) * 2 + 0x9a8,
 		exchange_building->f_6d
 	);
-	d2_SetMouseTooltip(EXCH_TOOLTIP);
+	d2_SetMouseTooltip((*(char**) ((char*) txt_TextEntries + 0x63dc)));
 	d2_SetOverlayAnimation(0, 0);
 	do {
 		if (io_RightButtonReleased) {
 			if (CountDisplayCounters()) {
-				EXCH_CLEAR();
+				RESET_SELECTED_CONTROL();
 				for (bank_row_count_or_reset_offset = 0; bank_row_count_or_reset_offset < 0x1c0;
 					 bank_row_count_or_reset_offset += 0x1c) {
 					if (*(int*) ((char*) bank_rows + bank_row_count_or_reset_offset) != -1) {
@@ -14994,7 +13529,7 @@ void d2_ShowMoneyExchangeDialog(void* exchange_buildingArg)
 		}
 		else {
 			source_inventory = 0;
-			d2_SetMouseTooltip(EXCH_TOOLTIP);
+			d2_SetMouseTooltip((*(char**) ((char*) txt_TextEntries + 0x63dc)));
 			source_row_index = -1;
 		}
 		if (source_inventory == 0) {
@@ -15009,26 +13544,26 @@ void d2_ShowMoneyExchangeDialog(void* exchange_buildingArg)
 		bank_row_count_or_reset_offset = d2_CountActiveListRows(bank_rows);
 		player_count = d2_CountActiveListRows(player_rows);
 		if (bank_row_count_or_reset_offset <= 4) {
-			EXCH_VISIBLE(bank_scroll_up, 0);
-			EXCH_VISIBLE(bank_scroll_down, 0);
-			EXCH_VISIBLE(bank_row_count_label, 0);
+			d2_SetSlotVisibility(bank_scroll_up, 0);
+			d2_SetSlotVisibility(bank_scroll_down, 0);
+			d2_SetSlotVisibility(bank_row_count_label, 0);
 		}
 		else {
-			EXCH_VISIBLE(bank_scroll_up, 1);
-			EXCH_VISIBLE(bank_scroll_down, 1);
-			EXCH_VISIBLE(bank_row_count_label, 1);
+			d2_SetSlotVisibility(bank_scroll_up, 1);
+			d2_SetSlotVisibility(bank_scroll_down, 1);
+			d2_SetSlotVisibility(bank_row_count_label, 1);
 			itoa(bank_row_count_or_reset_offset, buf, 10);
 			d2_SetLabelText(bank_row_count_label, buf);
 		}
 		if (player_count <= 4) {
-			EXCH_VISIBLE(player_scroll_up, 0);
-			EXCH_VISIBLE(player_scroll_down, 0);
-			EXCH_VISIBLE(player_row_count_label, 0);
+			d2_SetSlotVisibility(player_scroll_up, 0);
+			d2_SetSlotVisibility(player_scroll_down, 0);
+			d2_SetSlotVisibility(player_row_count_label, 0);
 		}
 		else {
-			EXCH_VISIBLE(player_scroll_up, 1);
-			EXCH_VISIBLE(player_scroll_down, 1);
-			EXCH_VISIBLE(player_row_count_label, 1);
+			d2_SetSlotVisibility(player_scroll_up, 1);
+			d2_SetSlotVisibility(player_scroll_down, 1);
+			d2_SetSlotVisibility(player_row_count_label, 1);
 			itoa(player_count, buf, 10);
 			d2_SetLabelText(player_row_count_label, buf);
 		}
@@ -15057,7 +13592,7 @@ void d2_ShowMoneyExchangeDialog(void* exchange_buildingArg)
 				float value, fee;
 				if (player_rows[row_count_or_counterpart_index].currency_id ==
 					bank_rows[source_row_index].currency_id) {
-					d2_SetMouseTooltip(EXCH_SAME_CURRENCY);
+					d2_SetMouseTooltip((*(char**) ((char*) txt_TextEntries + 0x63f0)));
 				}
 				else {
 					counterpart_currency = player_rows[row_count_or_counterpart_index].currency_id;
@@ -15086,7 +13621,7 @@ void d2_ShowMoneyExchangeDialog(void* exchange_buildingArg)
 					else {
 						exchange_amount = value;
 						converted_amount = gm_TradeUnitsToAmount(selected_units, source_currency);
-						cm_SendLogAction(EXCH_LOG);
+						cm_SendLogAction((int) "kredit");
 						cm_SendSellObjekt(
 							-1,
 							EXCH_PLAYER_ID,
@@ -15119,7 +13654,7 @@ void d2_ShowMoneyExchangeDialog(void* exchange_buildingArg)
 							gm_ActiveTownIndex,
 							0
 						);
-						trace_command_id = ((int (*)(char*)) cm_SendTraceEnd)(EXCH_LOG);
+						trace_command_id = ((int (*)(char*)) cm_SendTraceEnd)("kredit");
 						while (!cm_GetCommandStatus(trace_command_id)) {
 							main_RunFrameLoop(0, 0x677c7);
 						}
@@ -15128,8 +13663,8 @@ void d2_ShowMoneyExchangeDialog(void* exchange_buildingArg)
 						((
 							int (*)(int, void*, int, int, int)
 						) d2_PopulateInventoryGrid)(exchange_building->object_list_head.s32, bank_rows, dialogId, 5, 1);
-						d2_ShowStatusBanner(EXCH_SUCCESS);
-						EXCH_CLEAR();
+						d2_ShowStatusBanner((*(char**) ((char*) txt_TextEntries + 0x63f8)));
+						RESET_SELECTED_CONTROL();
 						for (bank_row_count_or_reset_offset = 0; bank_row_count_or_reset_offset < 0x1c0;
 							 bank_row_count_or_reset_offset += 0x1c) {
 							if (*(int*) ((char*) bank_rows + bank_row_count_or_reset_offset) != -1) {
@@ -15158,7 +13693,7 @@ void d2_ShowMoneyExchangeDialog(void* exchange_buildingArg)
 			if (row_count_or_counterpart_index != -1) {
 				if (player_rows[source_row_index].currency_id ==
 					bank_rows[row_count_or_counterpart_index].currency_id) {
-					d2_ShowStatusBanner(EXCH_SAME_CURRENCY);
+					d2_ShowStatusBanner((*(char**) ((char*) txt_TextEntries + 0x63f0)));
 				}
 				else {
 					counterpart_currency = bank_rows[row_count_or_counterpart_index].currency_id;
@@ -15191,7 +13726,7 @@ void d2_ShowMoneyExchangeDialog(void* exchange_buildingArg)
 					}
 					else {
 						gm_TradeUnitsToAmount(exchange_units, source_currency);
-						cm_SendLogAction(EXCH_LOG);
+						cm_SendLogAction((int) "kredit");
 						exchange_amount = value;
 						cm_SendSellObjekt(-1, EXCH_PLAYER_ID, source_currency, exchange_amount, gm_ActiveTownIndex, 0);
 						converted_amount = (value - fee);
@@ -15219,7 +13754,7 @@ void d2_ShowMoneyExchangeDialog(void* exchange_buildingArg)
 							gm_ActiveTownIndex,
 							0
 						);
-						trace_command_id = ((int (*)(char*)) cm_SendTraceEnd)(EXCH_LOG);
+						trace_command_id = ((int (*)(char*)) cm_SendTraceEnd)("kredit");
 						while (!cm_GetCommandStatus(trace_command_id)) {
 							main_RunFrameLoop(0, 0x677c7);
 						}
@@ -15228,8 +13763,8 @@ void d2_ShowMoneyExchangeDialog(void* exchange_buildingArg)
 						((
 							int (*)(int, void*, int, int, int)
 						) d2_PopulateInventoryGrid)(exchange_building->object_list_head.s32, bank_rows, dialogId, 5, 1);
-						d2_ShowStatusBanner(EXCH_SUCCESS);
-						EXCH_CLEAR();
+						d2_ShowStatusBanner((*(char**) ((char*) txt_TextEntries + 0x63f8)));
+						RESET_SELECTED_CONTROL();
 						for (bank_row_count_or_reset_offset = 0; bank_row_count_or_reset_offset < 0x1c0;
 							 bank_row_count_or_reset_offset += 0x1c) {
 							if (*(int*) ((char*) bank_rows + bank_row_count_or_reset_offset) != -1) {
@@ -15258,12 +13793,7 @@ void d2_ShowMoneyExchangeDialog(void* exchange_buildingArg)
 	d2_DestroyForm(dialogId);
 	d3_EndCameraAndUiMode();
 }
-#undef str_empty
 
-#define WECHSEL_FORM "locations\\geldleihe\\geldleihe_WechselGebuehren"
-#if !defined(REBREW_GOLD)
-#define d2_DestroyForm ((int (*)(int)) d2_DestroyForm)
-#endif
 /* ADDRESS: GOLD 0x0059d420 */
 /* ADDRESS: GOLDTL 0x005a6570 */
 /* ADDRESS: GOLDDETL 0x0058b280 */
@@ -15275,7 +13805,7 @@ void d2_RunWechselGebuehrenDialog(char* o)
 	int w1;
 	int w2;
 
-	dlg = (char*) d2_LoadForm(0, 0, WECHSEL_FORM);
+	dlg = (char*) d2_LoadForm(0, 0, "locations\\geldleihe\\geldleihe_WechselGebuehren");
 	d2_CenterDialogWindows((int) dlg);
 	d2_SetForm((int) dlg, 2);
 	io_AppendText((char*) (0x1908));
@@ -15283,14 +13813,14 @@ void d2_RunWechselGebuehrenDialog(char* o)
 	id = io_AppendText((char*) (0x1907));
 	w1 = d2_GetWindowListItem((int) dlg, 1, id);
 	w2 = d2_GetWindowListItem((int) dlg, 1, id + 1);
-	WECHSEL_VALUE(w2, 3, 0xf, ((BUILDING_RECORD*) o)->f_69.s32);
-	WECHSEL_VALUE(w1, 3, 0xf, ((BUILDING_RECORD*) o)->f_6d);
+	d2_SetElementValue(w2, 3, 0xf, ((BUILDING_RECORD*) o)->f_69.s32);
+	d2_SetElementValue(w1, 3, 0xf, ((BUILDING_RECORD*) o)->f_6d);
 
 	while (main_RunFrameLoop((void*) d2_RunWechselGebuehrenDialog, 0x677c7) != 0) {
 		if (io_RightButtonReleased != 0 || d2_DialogButtonAction == 1) {
 			d2_DialogCloseRequested = 1;
 		}
-		if (d2_DialogButtonAction == WECHSEL_ACCEPT) {
+		if (d2_DialogButtonAction == DIALOG_BUTTON_OK) {
 			int a;
 			int b;
 
@@ -15306,17 +13836,8 @@ void d2_RunWechselGebuehrenDialog(char* o)
 			d2_DialogCloseRequested = 1;
 		}
 	}
-	d2_DestroyForm((int) dlg);
+	((int (*)(int)) d2_DestroyForm)((int) dlg);
 }
-#if !defined(REBREW_GOLD)
-#undef d2_DestroyForm
-#endif
-#if !defined(REBREW_GOLD)
-#undef WECHSEL_FORM
-#endif
-#if defined(REBREW_GOLD)
-#undef WECHSEL_FORM
-#endif
 
 /* ADDRESS: GOLD 0x0059d560 */
 /* ADDRESS: GOLDDETL 0x0058b3c0 */
@@ -15331,7 +13852,7 @@ int d2_ConfirmExchangeGoods(char* who, int n, int w, unsigned char k)
 	char msg[0xf8];
 
 	res = 0;
-	h = d2_LoadForm(0, 0, CONFIRM_FORM);
+	h = d2_LoadForm(0, 0, "locations\\geldleihe\\geldleihe_WechselGeldbote");
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 1);
 	io_AppendText((char*) (0x1909), w, n * 2 + 0x9a8, &((D2_GOODS_PROTO_ROW*) gm_TownTable)[k], k);
@@ -15340,9 +13861,9 @@ int d2_ConfirmExchangeGoods(char* who, int n, int w, unsigned char k)
 			if (io_RightButtonReleased != 0 || d2_DialogButtonAction == 1) {
 				d2_DialogCloseRequested = 1;
 			}
-			if (d2_DialogButtonAction == CONFIRM_ACCEPT) {
+			if (d2_DialogButtonAction == DIALOG_BUTTON_OK) {
 				a = gm_TradeUnitsToAmount(w, n);
-				fa = (a * CONFIRM_FEE);
+				fa = (a * 0.03);
 				b = gm_TradeUnitsToAmount(1, n);
 				if (!((float) b < fa)) {
 					b = gm_TradeUnitsToAmount(1, n);
@@ -15370,23 +13891,6 @@ int d2_ConfirmExchangeGoods(char* who, int n, int w, unsigned char k)
 	return res;
 }
 
-#if defined(REBREW_GOLD)
-#define d2_PopulateGeldleiheRows d2_BuildItemList
-#endif
-#define WECHSEL_FORM "locations\\geldleihe\\geldleihe_Wechsel"
-#if defined(REBREW_GOLD)
-#define d2_BuildItemList ((void (*)(void*, int, int, int)) d2_BuildItemList)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_PopulateGeldleiheRows ((void (*)(void*, int, int, int)) d2_PopulateGeldleiheRows)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_Windows (*(GOLD_GUI_WINDOW(*)[1]) d2_Windows)
-#endif
-#if defined(REBREW_GOLD)
-#define d2_BuildItemList ((void (*)(void*, int, int, int)) d2_BuildItemList)
-#endif
-#define str_empty (*(char (*)[1]) & str_empty)
 /* ADDRESS: GOLD 0x0059d730 */
 /* ADDRESS: GOLDTL 0x005a6880 */
 /* ADDRESS: GOLDDETL 0x0058b590 */
@@ -15426,36 +13930,43 @@ void d2_RunGeldleiheWechselDialog(char* obj)
 			*(unsigned char*) &list1[i].idx = i;
 		}
 	}
-	h = d2_LoadForm(0, 0, WECHSEL_FORM);
+	h = d2_LoadForm(0, 0, "locations\\geldleihe\\geldleihe_Wechsel");
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 0);
-	WECHSEL_FRAME(d2_CurrentWindowId, 0x73b, 0x73f);
+	d2_DrawPanelFrame(d2_CurrentWindowId, 0x73b, 0x73f);
 	w2 = d2_GetWindowListItem(h, 0, 2);
 	w3 = d2_GetWindowListItem(h, 0, 3);
 	w1 = d2_GetWindowListItem(h, 0, 1);
 	w0 = d2_GetWindowListItem(h, 0, 0);
 	w4 = d2_GetWindowListItem(h, 0, 4);
 	d2_SetForm(h, 0);
-	cb = WECHSEL_TEXT(
-		WECHSEL_X(w1) - WECHSEL_WINDOW_X + 2,
-		WECHSEL_HEIGHT(w1) - WECHSEL_WINDOW_Y + WECHSEL_Y(w1) + 2,
-		WECHSEL_EMPTY,
+	cb = d2_ShowTxt(
+		D2_CTL_X(w1) - WINDOW_X + 2,
+		D2_CTL_HEIGHT(w1) - WINDOW_Y + D2_CTL_Y(w1) + 2,
+		(*(char (*)[1]) & str_empty),
 		d2_CurrentWindowId
 	);
-	label2 = WECHSEL_TEXT(
-		WECHSEL_X(w2) - WECHSEL_WINDOW_X + 2,
-		WECHSEL_HEIGHT(w2) - WECHSEL_WINDOW_Y + WECHSEL_Y(w2) + 2,
-		WECHSEL_EMPTY,
+	label2 = d2_ShowTxt(
+		D2_CTL_X(w2) - WINDOW_X + 2,
+		D2_CTL_HEIGHT(w2) - WINDOW_Y + D2_CTL_Y(w2) + 2,
+		(*(char (*)[1]) & str_empty),
 		d2_CurrentWindowId
 	);
-	WECHSEL_FONT(cb) = 0x54;
-	WECHSEL_FONT(label2) = 0x54;
+	D2_CTL_FONT(cb) = 0x54;
+	D2_CTL_FONT(label2) = 0x54;
 	d2_SetForm(h, 0);
 	i = d2_CurrentWindowId;
-	WECHSEL_MARGIN(0) = 0xe;
-	WECHSEL_MARGIN(1) = 0x18;
-	WECHSEL_MARGIN(2) = 0xe;
-	WECHSEL_MARGIN(3) = 0xe;
+#if defined(REBREW_GOLD)
+	(((GOLD_GUI_WINDOW*) d2_Windows)[i].margin[0]) = 0xe;
+	(((GOLD_GUI_WINDOW*) d2_Windows)[i].margin[1]) = 0x18;
+	(((GOLD_GUI_WINDOW*) d2_Windows)[i].margin[2]) = 0xe;
+	(((GOLD_GUI_WINDOW*) d2_Windows)[i].margin[3]) = 0xe;
+#else
+	(*(int*) (((int) (*(GOLD_GUI_WINDOW(*)[1]) d2_Windows) + 0x3a8) + i * 0x3cc)) = 0xe;
+	(*(int*) (((int) (*(GOLD_GUI_WINDOW(*)[1]) d2_Windows) + 0x3a8) + i * 0x3cc + 4)) = 0x18;
+	(*(int*) (((int) (*(GOLD_GUI_WINDOW(*)[1]) d2_Windows) + 0x3a8) + i * 0x3cc + 8)) = 0xe;
+	(*(int*) (((int) (*(GOLD_GUI_WINDOW(*)[1]) d2_Windows) + 0x3a8) + i * 0x3cc + 12)) = 0xe;
+#endif
 	d2_SetForm(h, 1);
 	io_AppendText((char*) (0x1900));
 	d2_SetForm(h, 3);
@@ -15468,13 +13979,17 @@ void d2_RunGeldleiheWechselDialog(char* obj)
 		d2_SetForm(h, 5);
 		io_AppendText((char*) (0x190a), obj);
 	}
-	d2_PopulateGeldleiheRows(list1, h, 4, 0);
+#if defined(REBREW_GOLD)
+	((void (*)(void*, int, int, int)) d2_BuildItemList)(list1, h, 4, 0);
+#else
+	((void (*)(void*, int, int, int)) d2_PopulateGeldleiheRows)(list1, h, 4, 0);
+#endif
 	for (i = 0; i < 16; i++) {
 		if (list1[i].sel != -1) {
 			d2_SetElementEnabled(list1[i].sel, 0);
 		}
 	}
-	while (main_RunFrameLoop(WECHSEL_SELF, 0x677c7) != 0) {
+	while (main_RunFrameLoop((int) d2_RunGeldleiheWechselDialog, 0x677c7) != 0) {
 		cur = he_StartHandlungSearch(1, 0, 0x27);
 		if (cur != 0) {
 			do {
@@ -15509,10 +14024,10 @@ void d2_RunGeldleiheWechselDialog(char* obj)
 					list2[selected].ent,
 					*(unsigned char*) &list1[sel2].idx
 				)) {
-				WECHSEL_CLEAR();
+				RESET_SELECTED_CONTROL();
 				for (i = 0; i < 16; i++) {
 					if (list2[i].sel != -1) {
-						WECHSEL_VALUE(list2[i].sel, 0, 0, 0);
+						d2_SetElementValue(list2[i].sel, 0, 0, 0);
 					}
 				}
 			}
@@ -15530,26 +14045,26 @@ void d2_RunGeldleiheWechselDialog(char* obj)
 		sel1 = d2_CountActiveListRows(list2);
 		sel2 = d2_CountActiveListRows(list1);
 		if (sel1 <= 4) {
-			WECHSEL_VISIBLE(w1, 0);
-			WECHSEL_VISIBLE(w0, 0);
-			WECHSEL_VISIBLE(cb, 0);
+			d2_SetSlotVisibility(w1, 0);
+			d2_SetSlotVisibility(w0, 0);
+			d2_SetSlotVisibility(cb, 0);
 		}
 		else {
-			WECHSEL_VISIBLE(w1, 1);
-			WECHSEL_VISIBLE(w0, 1);
-			WECHSEL_VISIBLE(cb, 1);
+			d2_SetSlotVisibility(w1, 1);
+			d2_SetSlotVisibility(w0, 1);
+			d2_SetSlotVisibility(cb, 1);
 			itoa(sel1, text, 0xa);
 			d2_SetLabelText(cb, text);
 		}
 		if (sel2 <= 4) {
-			WECHSEL_VISIBLE(w2, 0);
-			WECHSEL_VISIBLE(w3, 0);
-			WECHSEL_VISIBLE(label2, 0);
+			d2_SetSlotVisibility(w2, 0);
+			d2_SetSlotVisibility(w3, 0);
+			d2_SetSlotVisibility(label2, 0);
 		}
 		else {
-			WECHSEL_VISIBLE(w2, 1);
-			WECHSEL_VISIBLE(w3, 1);
-			WECHSEL_VISIBLE(label2, 1);
+			d2_SetSlotVisibility(w2, 1);
+			d2_SetSlotVisibility(w3, 1);
+			d2_SetSlotVisibility(label2, 1);
 			itoa(sel2, text, 0xa);
 			d2_SetLabelText(label2, text);
 		}
@@ -15572,7 +14087,7 @@ void d2_RunGeldleiheWechselDialog(char* obj)
 				d2_ScrollWindow(0, 0x4c, d2_CurrentWindowId);
 			}
 		}
-		if (d2_DialogButtonAction == WECHSEL_ACCEPT) {
+		if (d2_DialogButtonAction == DIALOG_BUTTON_OK) {
 			cur = d2_CurrentElementId;
 			if (cur == btn0) {
 				d2_RunWechselGebuehrenDialog(obj);
@@ -15586,32 +14101,7 @@ void d2_RunGeldleiheWechselDialog(char* obj)
 	d2_DestroyForm(h);
 	d3_EndCameraAndUiMode();
 }
-#undef str_empty
-#if defined(REBREW_GOLD)
-#undef d2_BuildItemList
-#endif
-#if !defined(REBREW_GOLD)
-#undef d2_Windows
-#endif
-#if !defined(REBREW_GOLD)
-#undef d2_PopulateGeldleiheRows
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_BuildItemList
-#endif
-#if !defined(REBREW_GOLD)
-#undef WECHSEL_FORM
-#endif
-#if defined(REBREW_GOLD)
-#undef WECHSEL_FORM
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_PopulateGeldleiheRows
-#endif
 
-#if defined(REBREW_GOLD)
-#define d2_Windows (*(Win_1015f40(*)[0x60]) d2_Windows)
-#endif
 /* ADDRESS: GOLDTL 0x005a6e90 */
 /* ADDRESS: GOLDDETL 0x0058bba0 */
 /* ADDRESS: GOLD 0x0059dd50 */
@@ -15647,10 +14137,10 @@ int d2_ShowWealthOverviewDialog(unsigned short* subjectRecord)
 
 #ifdef REBREW_GOLD
 	g = d2_CurrentWindowId * 0x3c4;
-	*(int*) ((char*) d2_Windows + WINDOW_INSETS + g) = 0xc;
-	*(int*) ((char*) d2_Windows + WINDOW_INSETS + 4 + g) = 0x14;
-	*(int*) ((char*) d2_Windows + WINDOW_INSETS + 8 + g) = 0xc;
-	*(int*) ((char*) d2_Windows + WINDOW_INSETS + 12 + g) = 0xc;
+	*(int*) ((char*) (*(Win_1015f40(*)[0x60]) d2_Windows) + WINDOW_INSETS + g) = 0xc;
+	*(int*) ((char*) (*(Win_1015f40(*)[0x60]) d2_Windows) + WINDOW_INSETS + 4 + g) = 0x14;
+	*(int*) ((char*) (*(Win_1015f40(*)[0x60]) d2_Windows) + WINDOW_INSETS + 8 + g) = 0xc;
+	*(int*) ((char*) (*(Win_1015f40(*)[0x60]) d2_Windows) + WINDOW_INSETS + 12 + g) = 0xc;
 #else
 	g = d2_CurrentWindowId;
 	*(int*) (((int) d2_Windows + WINDOW_INSETS) + g * 0x3cc) = 0xc;
@@ -15671,18 +14161,6 @@ int d2_ShowWealthOverviewDialog(unsigned short* subjectRecord)
 	q2 = d2_GetWindowListItem(dialogWindow, 5, io_AppendText((char*) (0x18f1)));
 	d2_SetForm(dialogWindow, 0);
 
-#ifdef REBREW_GOLD
-	d2_CreateWindowScrollbar(
-		0x206,
-		0x167,
-		(unsigned int) d2_CurrentWindowId,
-		d2_GetFormWindow(dialogWindow, 2),
-		0x100,
-		&s20,
-		&s24,
-		&s1c
-	);
-#else
 	d2_CreateWindowScrollbar(
 		0x206,
 		0x167,
@@ -15693,7 +14171,6 @@ int d2_ShowWealthOverviewDialog(unsigned short* subjectRecord)
 		&s24,
 		&s1c
 	);
-#endif
 	d2_CenterDialogWindows(dialogWindow);
 
 	d2_DialogButtonAction = -1;
@@ -15777,9 +14254,6 @@ int d2_ShowWealthOverviewDialog(unsigned short* subjectRecord)
 done:
 	return 0;
 }
-#if defined(REBREW_GOLD)
-#undef d2_Windows
-#endif
 
 /* ADDRESS: GOLDDETL 0x0058bea0 */
 /* ADDRESS: GOLDDE 0x0059df10 */
@@ -16009,7 +14483,7 @@ int gm_RunGebaeudeVisit(char* o, int p2)
 	sv_ResetSelectionState();
 	sv_ClearObjectSelection();
 	x = *&d3_CurrentContextIndex;
-	*(int*) VISIT_MSG = 0;
+	*(int*) ((int) &gm_VisitMessage) = 0;
 	*(u16*) (o + 0x29) = p2;
 	*(int*) &saved.pos[0] = *(int*) &d3_SavedCameraPos;
 	*(int*) &saved.pos[1] = *(int*) &d3_SavedCameraPosY;
@@ -16037,7 +14511,8 @@ int gm_RunGebaeudeVisit(char* o, int p2)
 		if (msg != 0) {
 			c = ((u8*) &init_SceneContextIndices)[*(u16*) msg];
 			if (c != 0xfe) {
-				if (c == 0xff || *(signed char*) (VISIT_FLAGS + VISIT_STRIDE * (int) (signed char) c) != 0) {
+				if (c == 0xff || *(signed char*) (((int) &d3_Universes + 0x3d5) +
+												  SCENE_CONTEXT_STRIDE * (int) (signed char) c) != 0) {
 					d2_SuppressOverlay = 1;
 					main_RunFrameLoop((void*) 0, 0x603c7);
 					main_RunFrameLoop((void*) 0, 0x603c7);
@@ -16239,7 +14714,7 @@ int gm_RunGebaeudeVisit(char* o, int p2)
 				break;
 			}
 			d2_DispatchTutorialInput(0x1a, msg, 0, 0);
-			*(int*) VISIT_MSG = (int) msg;
+			*(int*) ((int) &gm_VisitMessage) = (int) msg;
 			if (r != -1) {
 				msg = (char*) evt_FindScriptById(r);
 				if (msg != 0) {
@@ -16324,7 +14799,7 @@ void d2_EnterGebaeudeInterior(unsigned char* building)
 	frame_depth = main_FrameLoopDepth;
 	building = (unsigned char*) *&d3_CurrentContextIndex;
 	main_BaseFrameLoopDepth = frame_depth + 1;
-	*(int*) INTERIOR_RESET_ADDRESS = 0;
+	*(int*) ((int) &d3_LastSceneScriptTick) = 0;
 	sv_ResetSelectionState();
 	sv_ClearObjectSelection();
 	saved.position[0] = *(float*) &d3_SavedCameraPos;
@@ -16336,10 +14811,10 @@ void d2_EnterGebaeudeInterior(unsigned char* building)
 	strcpy(ch_StepSampleName, "normal_s");
 	context_index = init_AllocateGebaeudeSceneSlot(buildingPtr);
 	context_offset = context_index * SCENE_CONTEXT_STRIDE;
-	*(int*) (context_offset + CONTEXT_SKY_BASE) = *(int*) CONTEXT_SKY_BASE;
+	*(int*) (context_offset + ((int) &d3_Universes + 0xb8)) = *(int*) ((int) &d3_Universes + 0xb8);
 	if (context_index != 0) {
 		sb_LoadBuildingVoiceBanks(buildingPtr);
-		if (context_index == -1 || *(char*) (context_offset + CONTEXT_SLOT_FLAG_BASE) != 0) {
+		if (context_index == -1 || *(char*) (context_offset + ((int) &d3_Universes + 0x3d5)) != 0) {
 			d2_SuppressOverlay = 1;
 			main_RunFrameLoop(0, 0x603c7);
 			main_RunFrameLoop(0, 0x603c7);
@@ -16357,7 +14832,7 @@ void d2_EnterGebaeudeInterior(unsigned char* building)
 		d3_SelectSceneContext(context_index, 0);
 		d3_InitUniverse(3);
 		if (*&d3_CurrentFloor != 0) {
-			if (*(unsigned char*) FLOOR_MODE_ADDRESS == 2) {
+			if (*(unsigned char*) ((int) &d3_TerrainDetailSetting) == 2) {
 				*(unsigned char*) (*&d3_CurrentFloor + FLOOR_FLAGS_OFFSET) =
 					(*(unsigned char*) (*&d3_CurrentFloor + FLOOR_FLAGS_OFFSET) & 0xe7) | 4;
 #if defined(REBREW_GOLD)
@@ -16471,8 +14946,8 @@ void d2_EnterGebaeudeInterior(unsigned char* building)
 		break;
 	}
 	if (context_index != -1) {
-		*(int*) (context_offset + CONTEXT_SKY_BASE) = 0;
-		*(int*) ACTIVE_SKY_ADDRESS = 0;
+		*(int*) (context_offset + ((int) &d3_Universes + 0xb8)) = 0;
+		*(int*) ((int) &d3_ActiveSky) = 0;
 	}
 	sv_ResetSelectionState();
 	sv_ClearObjectSelection();
@@ -16545,7 +15020,7 @@ void d2_EnterObjektInterior(void* objMessage)
 	sceneSlot = *(char*) (*(unsigned short*) objMessage + (unsigned long) &init_SceneContextIndices);
 	if (sceneSlot != (char) 0xfe) {
 		if (sceneSlot == (char) 0xff ||
-			*(char*) ((int) sceneSlot * OBJEKT_SCENE_STRIDE + OBJEKT_SCENE_DIRTY_FLAGS) != 0) {
+			*(char*) ((int) sceneSlot * SCENE_CONTEXT_STRIDE + (((int) &d3_Universes + 0x3d5))) != 0) {
 			d2_SuppressOverlay = 1;
 			init_LoadObjektScene(*(unsigned short*) objMessage);
 			d2_SuppressOverlay = 0;
@@ -16715,9 +15190,6 @@ void d3_FocusObjectAndRunInterior(char* object)
 }
 
 #endif
-#if defined(REBREW_GOLD)
-#define d2_Windows (*(Win_1015f40(*)[0x60]) d2_Windows)
-#endif
 /* ADDRESS: GOLDDETL 0x0058d930 */
 /* ADDRESS: GOLDDE 0x0059f9a0 */
 void d2_OpenRathausGebInfo(void)
@@ -16741,7 +15213,7 @@ void d2_OpenRathausGebInfo(void)
 	d2_AddWindowScrollButtons(-1, -1, d2_CurrentWindowId, w, 0x767);
 	d2_SetOverlayAnimation(0, 0);
 #if defined(REBREW_GOLD)
-	*(unsigned int*) (w * 0x3c4 + ((int) d2_Windows + 0x264)) = 0x5a;
+	*(unsigned int*) (w * 0x3c4 + ((int) (*(Win_1015f40(*)[0x60]) d2_Windows) + 0x264)) = 0x5a;
 #else
 	*(int*) &((D2_WIN*) d2_Windows)[w].pad3c[0x238] = 0x5a;
 #endif
@@ -16807,13 +15279,7 @@ void d2_OpenRathausGebInfo(void)
 	} while (main_RunFrameLoop((void*) d2_OpenRathausGebInfo, 0x677c7) != 0);
 	d2_DestroyForm(dlg);
 }
-#if defined(REBREW_GOLD)
-#undef d2_Windows
-#endif
 
-#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
-#define gm_SumQueryEntryValues ((int (*)(int, char)) gm_SumQueryEntryValues)
-#endif
 /* ADDRESS: GOLDDETL 0x0058db80 */
 /* ADDRESS: GOLDDE 0x0059fbf0 */
 void d2_ShowGildenkasseDialog(char* e)
@@ -16823,7 +15289,11 @@ void d2_ShowGildenkasseDialog(char* e)
 	int h;
 
 	r = gm_QueryEntities(*(int*) (e + 0x5d), 2, 6, 0, 0x115);
+#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
+	v = ((int (*)(int, char)) gm_SumQueryEntryValues)(r->children, (*(char*) &gm_ActiveTownIndex));
+#else
 	v = gm_SumQueryEntryValues(r->children, (*(char*) &gm_ActiveTownIndex));
+#endif
 	h = d2_LoadForm(0, 0, "locations\\zunfthaus\\gildenkasse");
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 1);
@@ -16836,9 +15306,6 @@ void d2_ShowGildenkasseDialog(char* e)
 	d3_EndCameraAndUiMode();
 	d2_DestroyForm(h);
 }
-#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
-#undef gm_SumQueryEntryValues
-#endif
 
 /* ADDRESS: GOLDDETL 0x0058dc30 */
 /* ADDRESS: GOLDDE 0x0059fca0 */
@@ -17080,12 +15547,6 @@ void d2_RunBuergerrechtDialog(char* p)
 	}
 }
 
-#if defined(REBREW_GOLD)
-#define am_RunBuergermeisterUpgrade ((void (*)(void)) am_RunBuergermeisterUpgrade)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_NoopTargetPickerCallback ((void (*)(void)) d2_NoopTargetPickerCallback)
-#endif
 /* ADDRESS: GOLD 0x005a0370 */
 /* ADDRESS: GOLDDETL 0x0058e1b0 */
 /* ADDRESS: GOLDDE 0x005a0220 */
@@ -17121,19 +15582,19 @@ int d2_RunAmtsbewerbungDialog(ENTITY_RECORD* who, int id)
 		}
 		else {
 			n = 0;
-			for (j = 0; j < HOUSES; j++) {
+			for (j = 0; j < 768; j++) {
 				if (n >= 4) {
 					break;
 				}
-				if (AMT_ENTITIES[j].entity_index != 0xffff && AMT_ENTITIES[j].role_flags[3] == id) {
-					houses[n] = &AMT_ENTITIES[j];
+				if (ENTITY_RECORD_TABLE[j].entity_index != 0xffff && ENTITY_RECORD_TABLE[j].role_flags[3] == id) {
+					houses[n] = &ENTITY_RECORD_TABLE[j];
 					n++;
 				}
 			}
 			if (prev != n) {
 				prev = n;
 				if (d == -1) {
-					d = d2_LoadForm(0, 0, AMT_FORM);
+					d = d2_LoadForm(0, 0, "locations\\rathaus\\amtsbewerbung2");
 					d2_CenterDialogWindows(d);
 					d2_SetOverlayAnimation(0, 0);
 					d2_SetForm(d, 1);
@@ -17152,8 +15613,8 @@ int d2_RunAmtsbewerbungDialog(ENTITY_RECORD* who, int id)
 					io_AppendText((char*) (0x1a0c));
 				}
 				else {
-					w = (AMT_WINDOW_WIDTH - *(short*) (d2_FileObjTable + 0x1ebd8) * 2) / 3;
-					off = (AMT_WINDOW_WIDTH - *(short*) (d2_FileObjTable + 0x1ebd8) * 2) % 3 / 2;
+					w = (CURRENT_WINDOW_WIDTH - *(short*) (d2_FileObjTable + 0x1ebd8) * 2) / 3;
+					off = (CURRENT_WINDOW_WIDTH - *(short*) (d2_FileObjTable + 0x1ebd8) * 2) % 3 / 2;
 					for (i = 0; i < n; i++) {
 						items[i].x =
 							off + (*(short*) (d2_FileObjTable + 0x1ebd8) + 10) * (i % 2) + (i % 2 + 1) * w - 10;
@@ -17193,7 +15654,7 @@ int d2_RunAmtsbewerbungDialog(ENTITY_RECORD* who, int id)
 			}
 			else if (d2_CurrentElementId == hb) {
 				r = amt_GetOfficeGroup(id);
-				d2_RunOfficeListDialog(r, 0, 0, 0, d2_NoopTargetPickerCallback);
+				d2_RunOfficeListDialog(r, 0, 0, 0, (void (*)(void)) d2_NoopTargetPickerCallback);
 			}
 			else if (d2_CurrentElementId == hc) {
 				d2_ShowAmtInfo(id, 0);
@@ -17209,12 +15670,6 @@ int d2_RunAmtsbewerbungDialog(ENTITY_RECORD* who, int id)
 	}
 	return res;
 }
-#if !defined(REBREW_GOLD)
-#undef d2_NoopTargetPickerCallback
-#endif
-#if defined(REBREW_GOLD)
-#undef am_RunBuergermeisterUpgrade
-#endif
 
 /* ADDRESS: GOLDDETL 0x0058e520 */
 /* ADDRESS: GOLDDE 0x005a0590 */
@@ -17356,9 +15811,6 @@ void d2_RunRathausCouncilMenu(int building)
 	}
 }
 
-#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
-#define gm_SumQueryEntryValues ((int (*)(int, char)) gm_SumQueryEntryValues)
-#endif
 /* ADDRESS: GOLDDETL 0x0058e8e0 */
 /* ADDRESS: GOLDDE 0x005a0950 */
 void d2_RunGildenkasseDialog(unsigned char* p)
@@ -17379,7 +15831,11 @@ void d2_RunGildenkasseDialog(unsigned char* p)
 	b = 0;
 	tbl = (unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[p[0]];
 	obj = gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x142);
+#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
+	n = ((int (*)(int, char)) gm_SumQueryEntryValues)(obj->children, gm_ActiveTownIndex);
+#else
 	n = gm_SumQueryEntryValues(obj->children, gm_ActiveTownIndex);
+#endif
 	acc = gm_AccumulateTyped2(((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot]));
 	if ((((BUILDING_PROTOTYPE*) tbl)->category) == 0x17 &&
 		/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
@@ -17460,9 +15916,6 @@ void d2_RunGildenkasseDialog(unsigned char* p)
 	d3_EndCameraAndUiMode();
 	d2_DestroyForm(d);
 }
-#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
-#undef gm_SumQueryEntryValues
-#endif
 
 /* ADDRESS: GOLDDETL 0x0058ec30 */
 /* ADDRESS: GOLDDE 0x005a0ca0 */
@@ -17476,12 +15929,16 @@ int d2_RunZunftLevel2Dialog(int unused, char* target)
 	int t;
 	int w1;
 
-	cost = (int) MAX5AA1(
-		gm_CalcPersonWealth(
-			(*(unsigned short*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_index)
-		) * 0.01f,
-		160.0f
-	);
+	cost = (int) ((gm_CalcPersonWealth(
+					   (*(unsigned short*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_index)
+				   ) *
+				   0.01f) > (160.0f)
+					  ? (gm_CalcPersonWealth(
+							 (*(unsigned short*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot]
+								   .entity_index)
+						 ) *
+						 0.01f)
+					  : (160.0f));
 	if (gm_CheckEntityStock(
 			((ZUNFT_ENTITY_VIEW*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot]),
 			cost,
@@ -17619,20 +16076,22 @@ void d2_RunZunftPreismanipulationDialog(int menu)
 	int j;
 	int n;
 	int h;
-	n = gm_CheckZunftPreismanipulation((char*) ((unsigned long) &ZUNFT_ENTITIES[(unsigned int) *&gm_LocalPlayerSlot]));
+	n = gm_CheckZunftPreismanipulation(
+		(char*) ((unsigned long) &ENTITY_RECORD_TABLE[(unsigned int) *&gm_LocalPlayerSlot])
+	);
 	if (n != 1) {
 		if (n == -1) {
 			d2_ShowModalMessageBox((void*) ZUNFT_ERROR, 0);
 			return;
 		}
-		d2_CheckActionBlocker((void*) ((unsigned long) &ZUNFT_ENTITIES[(unsigned int) *&gm_LocalPlayerSlot]), 3);
+		d2_CheckActionBlocker((void*) ((unsigned long) &ENTITY_RECORD_TABLE[(unsigned int) *&gm_LocalPlayerSlot]), 3);
 		return;
 	}
-	h = d2_LoadForm(0, 0, ZUNFT_FORM);
+	h = d2_LoadForm(0, 0, "LOCATIONS\\ZUNFTHAUS\\LEVEL1");
 	d2_CenterDialogWindows(h);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(h, 0);
-	ZUNFT_BOUNDS(*&d2_CurrentWindowId);
+	d2_InitWindowBounds(*&d2_CurrentWindowId);
 	d2_SetForm(h, 1);
 	io_AppendText((char*) (0x1643));
 	d2_SetForm(h, 2);
@@ -17641,10 +16100,10 @@ void d2_RunZunftPreismanipulationDialog(int menu)
 		n = d2_AddElementToWindow(pos[i][0] - 0x28, pos[i][1] - 0x46, i + 0x5a2, *&d2_CurrentWindowId);
 		ids[i] = n;
 		i++;
-		ZUNFT_FLAG(n) = 1;
+		D2_CTL_V05C(n) = 1;
 	} while (i < 7);
 	cur = 0;
-	ZUNFT_SELECTED(ids[0]) = 1;
+	D2_CTL_V03C(ids[0]) = 1;
 	d2_SetForm(h, 3);
 	n = (unsigned int) *&gm_LocalPlayerSlot;
 	if (ZUNFT_GENDER(n) == 0) {
@@ -17655,8 +16114,15 @@ void d2_RunZunftPreismanipulationDialog(int menu)
 	}
 	io_AppendText((char*) (0x1644), n, 3, 0x1649);
 	d2_SetForm(h, 4);
-	((int (*)(int, int, int*, int, ...))
-		 d2_CreateButtonRow)(*&d2_CurrentWindowId, 0, sel, 3, ZUNFT_BUTTON1, ZUNFT_BUTTON2, ZUNFT_BUTTON3);
+	((int (*)(int, int, int*, int, ...)) d2_CreateButtonRow)(
+		*&d2_CurrentWindowId,
+		0,
+		sel,
+		3,
+		txt_TextEntries[5701],
+		txt_TextEntries[5702],
+		txt_TextEntries[5703]
+	);
 	*&d2_DialogButtonAction = -1;
 	do {
 		if (*&io_RightButtonReleased != 0) {
@@ -17672,23 +16138,23 @@ void d2_RunZunftPreismanipulationDialog(int menu)
 				pb[0] = 3;
 				pb[1] = cur + 1;
 				pb[2] = 1;
-				gm_ExecZunftPreismanipulation((char*) &ZUNFT_ENTITIES[(unsigned int) n], pb);
+				gm_ExecZunftPreismanipulation((char*) &ENTITY_RECORD_TABLE[(unsigned int) n], pb);
 				*&d2_DialogCloseRequested = 1;
 			}
 			else if (n == sel[1]) {
 				pa[0] = 3;
 				pa[1] = cur + 1;
 				pa[2] = -1;
-				gm_ExecZunftPreismanipulation((char*) &ZUNFT_ENTITIES[(unsigned int) *&gm_LocalPlayerSlot], pa);
+				gm_ExecZunftPreismanipulation((char*) &ENTITY_RECORD_TABLE[(unsigned int) *&gm_LocalPlayerSlot], pa);
 				*&d2_DialogCloseRequested = 1;
 			}
 			else {
 				j = 0;
 				do {
 					if (n == ids[j] && cur != j) {
-						ZUNFT_SELECTED(ids[cur]) = 0;
+						D2_CTL_V03C(ids[cur]) = 0;
 						cur = j;
-						ZUNFT_SELECTED(ids[j]) = 1;
+						D2_CTL_V03C(ids[j]) = 1;
 						d2_SetForm(h, 3);
 						io_AppendText((char*) ((int) &str_dollar_C));
 						n = (unsigned int) *&gm_LocalPlayerSlot;
@@ -17721,29 +16187,29 @@ int d2_RunOfficeDismissalDialog(unsigned short* target)
 	int v;
 
 	r = 0;
-	dlg = d2_LoadForm(0, 0, DISMISS_FORM);
+	dlg = d2_LoadForm(0, 0, "LOCATIONS\\ZUNFTHAUS\\LEVEL3");
 	d2_CenterDialogWindows(dlg);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(dlg, 0);
-	DISMISS_BOUNDS(d2_CurrentWindowId);
+	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm(dlg, 1);
 	io_AppendText((char*) (0x167c));
 	d2_SetForm(dlg, 2);
-	if (DISMISS_ENTITIES[gm_LocalPlayerSlot].gender.u8 == 0) {
-		v = DISMISS_ENTITIES[gm_LocalPlayerSlot].grade.u8 + 0x253;
+	if (ENTITY_SLOT_TABLE[gm_LocalPlayerSlot].gender.u8 == 0) {
+		v = ENTITY_SLOT_TABLE[gm_LocalPlayerSlot].grade.u8 + 0x253;
 	}
 	else {
-		v = DISMISS_ENTITIES[gm_LocalPlayerSlot].grade.u8 + 0x27b;
+		v = ENTITY_SLOT_TABLE[gm_LocalPlayerSlot].grade.u8 + 0x27b;
 	}
 	io_AppendText((char*) (0x167f), v, 8, *target);
 	do {
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-		if (d2_DialogButtonAction == DISMISS_ACCEPT) {
+		if (d2_DialogButtonAction == DIALOG_BUTTON_OK) {
 			s.x4 = *(int*) (target + 2);
 			s.x0 = 1;
-			DISMISS_EXECUTE((char*) &DISMISS_ENTITIES[gm_LocalPlayerSlot], &s);
+			OFFICE_EXECUTE((char*) &ENTITY_SLOT_TABLE[gm_LocalPlayerSlot], &s);
 			d2_DialogCloseRequested = 3;
 			r = 1;
 		}
@@ -17755,9 +16221,6 @@ int d2_RunOfficeDismissalDialog(unsigned short* target)
 	return r;
 }
 
-#if !defined(REBREW_GOLD)
-#define amt_HandleOfficeAction ((void (*)(char*, Req_d2_RunOfficeDiscordDialog*)) amt_HandleOfficeAction)
-#endif
 /* ADDRESS: GOLD 0x005a1680 */
 /* ADDRESS: GOLDDETL 0x0058f4b0 */
 /* ADDRESS: GOLDDE 0x005a1530 */
@@ -17767,29 +16230,29 @@ void d2_RunOfficeDiscordDialog(int officeKind)
 	int dlg;
 	int titleId;
 
-	dlg = d2_LoadForm(0, 0, DISCORD_FORM);
+	dlg = d2_LoadForm(0, 0, "LOCATIONS\\ZUNFTHAUS\\LEVEL3");
 	d2_CenterDialogWindows(dlg);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(dlg, 0);
-	DISCORD_BOUNDS(d2_CurrentWindowId);
+	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm(dlg, 1);
 	io_AppendText((char*) (0x166a));
 	d2_SetForm(dlg, 2);
-	if (DISCORD_ENTITIES[gm_LocalPlayerSlot].gender.u8 == 0) {
-		titleId = DISCORD_ENTITIES[gm_LocalPlayerSlot].grade.u8 + 0x253;
+	if (ENTITY_SLOT_TABLE[gm_LocalPlayerSlot].gender.u8 == 0) {
+		titleId = ENTITY_SLOT_TABLE[gm_LocalPlayerSlot].grade.u8 + 0x253;
 	}
 	else {
-		titleId = DISCORD_ENTITIES[gm_LocalPlayerSlot].grade.u8 + 0x27b;
+		titleId = ENTITY_SLOT_TABLE[gm_LocalPlayerSlot].grade.u8 + 0x27b;
 	}
 	io_AppendText((char*) (0x166d), titleId, 8, officeKind + 0x1663);
 	do {
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-		if (d2_DialogButtonAction == DISCORD_ACCEPT) {
+		if (d2_DialogButtonAction == DIALOG_BUTTON_OK) {
 			s.x0 = 4;
 			s.x4 = officeKind;
-			DISCORD_EXECUTE((char*) &DISCORD_ENTITIES[gm_LocalPlayerSlot], &s);
+			OFFICE_EXECUTE((char*) &ENTITY_SLOT_TABLE[gm_LocalPlayerSlot], &s);
 			d2_DialogCloseRequested = 2;
 		}
 		else if (d2_DialogButtonAction == 1) {
@@ -17798,13 +16261,7 @@ void d2_RunOfficeDiscordDialog(int officeKind)
 	} while (main_RunFrameLoop((void*) d2_RunOfficeDiscordDialog, 0x677c7) != 0);
 	d2_DestroyForm(dlg);
 }
-#if !defined(REBREW_GOLD)
-#undef amt_HandleOfficeAction
-#endif
 
-#if !defined(REBREW_GOLD)
-#define amt_HandleOfficeAction ((void (*)(char*, Req_d2_RunOfficeFeudDialog*)) amt_HandleOfficeAction)
-#endif
 /* ADDRESS: GOLD 0x005a17c0 */
 /* ADDRESS: GOLDDETL 0x0058f5f0 */
 /* ADDRESS: GOLDDE 0x005a1670 */
@@ -17814,29 +16271,29 @@ void d2_RunOfficeFeudDialog(int officeEntity)
 	int dlg;
 	int v;
 
-	dlg = d2_LoadForm(0, 0, FEUD_FORM);
+	dlg = d2_LoadForm(0, 0, "LOCATIONS\\ZUNFTHAUS\\LEVEL3");
 	d2_CenterDialogWindows(dlg);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(dlg, 0);
-	FEUD_BOUNDS(d2_CurrentWindowId);
+	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm(dlg, 1);
 	io_AppendText((char*) (0x1674));
 	d2_SetForm(dlg, 2);
-	if (FEUD_ENTITIES[gm_LocalPlayerSlot].gender.u8 == 0) {
-		v = FEUD_ENTITIES[gm_LocalPlayerSlot].grade.u8 + 0x253;
+	if (ENTITY_SLOT_TABLE[gm_LocalPlayerSlot].gender.u8 == 0) {
+		v = ENTITY_SLOT_TABLE[gm_LocalPlayerSlot].grade.u8 + 0x253;
 	}
 	else {
-		v = FEUD_ENTITIES[gm_LocalPlayerSlot].grade.u8 + 0x27b;
+		v = ENTITY_SLOT_TABLE[gm_LocalPlayerSlot].grade.u8 + 0x27b;
 	}
 	io_AppendText((char*) (0x1677), v, 8, officeEntity + 0x1663);
 	do {
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-		if (d2_DialogButtonAction == FEUD_ACCEPT) {
+		if (d2_DialogButtonAction == DIALOG_BUTTON_OK) {
 			s.x0 = 4;
 			s.x4 = officeEntity;
-			FEUD_EXECUTE((char*) &FEUD_ENTITIES[gm_LocalPlayerSlot], &s);
+			OFFICE_EXECUTE((char*) &ENTITY_SLOT_TABLE[gm_LocalPlayerSlot], &s);
 			d2_DialogCloseRequested = 2;
 		}
 		else if (d2_DialogButtonAction == 1) {
@@ -17845,9 +16302,6 @@ void d2_RunOfficeFeudDialog(int officeEntity)
 	} while (main_RunFrameLoop((void*) d2_RunOfficeFeudDialog, 0x677c7) != 0);
 	d2_DestroyForm(dlg);
 }
-#if !defined(REBREW_GOLD)
-#undef amt_HandleOfficeAction
-#endif
 
 /* ADDRESS: GOLDDETL 0x0058f730 */
 /* ADDRESS: GOLDDE 0x005a17b0 */
@@ -17997,19 +16451,11 @@ void d2_RunKircheSpendenDialog(char* gebaeude)
 	int cnt;
 	int d;
 	int i;
-#define dlg controls.dlg
-#define h controls.h
-#define c controls.c
-#define a controls.a
-#define b donation.b
-#define v donation.work.balance
-#define frac donation.work.fraction
-#define scale donation.work.scale
 
 	ok = 0;
-	c = -1;
-	a = -1;
-	b = -1;
+	controls.c = -1;
+	controls.a = -1;
+	donation.b = -1;
 	if (gebaeude == 0) {
 		return;
 	}
@@ -18019,8 +16465,9 @@ void d2_RunKircheSpendenDialog(char* gebaeude)
 	if (((BUILDING_RECORD*) gebaeude)->slot_index.u16 == gm_LocalPlayerSlot) {
 		return;
 	}
-	h = gm_QueryEntities(((BUILDING_RECORD*) gebaeude)->object_list_head.s32, 2, 6, 0, 0xe8);
-	if (h == 0) {
+	controls.h =
+		(OBJECT_INSTANCE*) gm_QueryEntities(((BUILDING_RECORD*) gebaeude)->object_list_head.s32, 2, 6, 0, 0xe8);
+	if (controls.h == 0) {
 		return;
 	}
 	m = gm_CalcPersonWealth(gm_LocalPlayerSlot) > 1 ? gm_CalcPersonWealth(gm_LocalPlayerSlot) : 1;
@@ -18028,17 +16475,17 @@ void d2_RunKircheSpendenDialog(char* gebaeude)
 			? gm_CalcPersonWealth(((BUILDING_RECORD*) gebaeude)->slot_index.u16)
 			: 1;
 	donation.total.sum[0] = m + n;
-	cnt = (donation.total.amount = (float) donation.total.sum[c + 1]) * 0.01f;
-	v = gm_AccumulateTyped2(SPEND_ENTITY(gm_LocalPlayerSlot));
-	if (v >= cnt) {
+	cnt = (donation.total.amount = (float) donation.total.sum[controls.c + 1]) * 0.01f;
+	donation.work.balance = gm_AccumulateTyped2((ENTITY_RECORD*) SPEND_ENTITY(gm_LocalPlayerSlot));
+	if (donation.work.balance >= cnt) {
 		ok = 1;
 	}
-	dlg = d2_LoadForm(0, 0, SPEND_FORM);
+	controls.dlg = d2_LoadForm(0, 0, "Locations\\Kirche\\Spenden");
 	d2_SetOverlayAnimation(0, 0);
-	d2_CenterDialogWindows(dlg);
-	d2_SetForm(dlg, 0);
-	SPEND_BOUNDS(d2_CurrentWindowId);
-	d2_SetForm(dlg, 1);
+	d2_CenterDialogWindows(controls.dlg);
+	d2_SetForm(controls.dlg, 0);
+	d2_InitWindowBounds(d2_CurrentWindowId);
+	d2_SetForm(controls.dlg, 1);
 	io_AppendText((char*) (0x1986));
 	if (!ok) {
 		io_AppendText(
@@ -18048,25 +16495,25 @@ void d2_RunKircheSpendenDialog(char* gebaeude)
 		);
 	}
 	else {
-		c = io_AppendText(
+		controls.c = io_AppendText(
 			(char*) (0x1988),
 			gm_LocalPlayerSlot,
 			((BUILDING_RECORD*) gebaeude)->slot_index.u16,
 			0x48c,
 			*(unsigned short*) (SPEND_REGIONS + gm_ActiveTownIndex * 0x2f4) * 2 + 0x9a8
 		);
-		d2_ClampAmountToRange(cnt, v, 0x20, &b);
-		c = d2_GetWindowListItem(dlg, 1, c);
-		SPEND_VALUE(
-			c,
+		d2_ClampAmountToRange(cnt, donation.work.balance, 0x20, &donation.b);
+		controls.c = d2_GetWindowListItem(controls.dlg, 1, controls.c);
+		d2_SetElementValue(
+			controls.c,
 			gm_AmountToUnits(cnt, gm_ActiveTownIndex),
-			gm_AmountToUnits(b, gm_ActiveTownIndex),
+			gm_AmountToUnits(donation.b, gm_ActiveTownIndex),
 			gm_AmountToUnits(cnt, gm_ActiveTownIndex)
 		);
-		d2_SetForm(dlg, 2);
+		d2_SetForm(controls.dlg, 2);
 		n = io_AppendText((char*) (0x1989));
-		a = d2_GetWindowListItem(dlg, 2, n);
-		b = d2_GetWindowListItem(dlg, 2, n + 1);
+		controls.a = d2_GetWindowListItem(controls.dlg, 2, n);
+		donation.b = d2_GetWindowListItem(controls.dlg, 2, n + 1);
 	}
 	d2_DialogButtonAction = -1;
 	do {
@@ -18074,26 +16521,31 @@ void d2_RunKircheSpendenDialog(char* gebaeude)
 			d2_DialogCloseRequested = 1;
 		}
 		if (d2_DialogButtonAction != -1) {
-			if (d2_CurrentElementId == a) {
-				d = d2_GetControlValue(c);
+			if (d2_CurrentElementId == controls.a) {
+				d = d2_GetControlValue(controls.c);
 				d = gm_ConvertUnitsToAmount(d, gm_ActiveTownIndex);
 				if (gm_CheckEntityStock(SPEND_ENTITY(gm_LocalPlayerSlot), d, gm_ActiveTownIndex) != 0) {
-					cm_RequestMoveCredits(h->entity_id.s32, SPEND_ID(gm_LocalPlayerSlot), gm_ActiveTownIndex, d);
+					cm_RequestMoveCredits(
+						controls.h->entity_id.s32,
+						SPEND_ID(gm_LocalPlayerSlot),
+						gm_ActiveTownIndex,
+						d
+					);
 					donation.work.product = d * 255;
-					frac = (float) donation.work.product / donation.total.amount;
+					donation.work.fraction = (float) donation.work.product / donation.total.amount;
 					cm_RequestCopyEntityData(
 						SPEND_ID(gm_LocalPlayerSlot),
 						SPEND_ID(((BUILDING_RECORD*) gebaeude)->slot_index.u16),
-						frac,
+						donation.work.fraction,
 						1
 					);
-					scale = frac * 0.2f;
+					donation.work.scale = donation.work.fraction * 0.2f;
 					for (i = 0; i < 0x300; i++) {
 						Entry5aa* ent;
 						if (i == gm_LocalPlayerSlot) {
 							continue;
 						}
-						ent = (Entry5aa*) SPEND_ID_BASE;
+						ent = (Entry5aa*) gm_EntityIdField;
 						d = ent[i].d;
 						if (d == -1) {
 							continue;
@@ -18104,29 +16556,21 @@ void d2_RunKircheSpendenDialog(char* gebaeude)
 						if (SPEND_SIDE(((BUILDING_RECORD*) gebaeude)->slot_index.u16) != ent[i].f8) {
 							continue;
 						}
-						cm_RequestCopyEntityData(SPEND_ID(gm_LocalPlayerSlot), d, scale, 1);
+						cm_RequestCopyEntityData(SPEND_ID(gm_LocalPlayerSlot), d, donation.work.scale, 1);
 					}
-					io_FormatTextBuffer(buf, SPEND_FORMAT, 0x1986, 0x198a);
+					io_FormatTextBuffer(buf, (int) "%s%s", 0x1986, 0x198a);
 					d2_ShowModalMessageBox((int) buf, 0);
 					d2_DialogCloseRequested = 1;
 				}
 			}
-			else if (d2_CurrentElementId == b) {
+			else if (d2_CurrentElementId == donation.b) {
 				d2_DialogCloseRequested = 1;
 			}
 		}
 	} while (main_RunFrameLoop((void*) d2_RunKircheSpendenDialog, 0x677c7) != 0);
-	d2_DestroyForm(dlg);
+	d2_DestroyForm(controls.dlg);
 	d3_EndCameraAndUiMode();
 }
-#undef scale
-#undef frac
-#undef v
-#undef b
-#undef a
-#undef c
-#undef h
-#undef dlg
 
 /* Church indulgence ("Ablass") dialog: offers the indulgence for the current
  * player and, once bought, continues with the results screen. */
@@ -18156,8 +16600,11 @@ void d2_RunAblassDialog(int churchBuilding, int message)
 	if (kind != 0) {
 		scale = (float) gm_CalcPersonWealth(gm_LocalPlayerSlot) * 0.005f;
 		factor = 1.5f;
-		if (ABLASS_OWNER != gm_LocalPlayerSlot) {
-			factor = (200.0f - gm_CalcEntityFavor(gm_LocalPlayerSlot, ABLASS_OWNER, 1)) * 0.01f;
+		if ((((BUILDING_RECORD*) churchBuilding)->slot_index.u16) != gm_LocalPlayerSlot) {
+			factor =
+				(200.0f -
+				 gm_CalcEntityFavor(gm_LocalPlayerSlot, (((BUILDING_RECORD*) churchBuilding)->slot_index.u16), 1)) *
+				0.01f;
 		}
 		cost = ((float) kind * factor * scale);
 		cost =
@@ -18168,11 +16615,11 @@ void d2_RunAblassDialog(int churchBuilding, int message)
 			cost = cost / 2;
 		}
 	}
-	dlg = d2_LoadForm(0, 0, ABLASS_FORM);
+	dlg = d2_LoadForm(0, 0, "Locations\\Kirche\\Ablass2");
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 0);
-	ABLASS_BOUNDS(d2_CurrentWindowId);
+	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm(dlg, 1);
 	io_AppendText((char*) (0x1960));
 	if (cost > 0) {
@@ -18198,14 +16645,19 @@ void d2_RunAblassDialog(int churchBuilding, int message)
 			cm_AppendPacketFieldValue(4, 1, 0x1ac, &cost);
 			cm_RequestChangeAttribute();
 			gs_ClearTargetStraftaten(rec->entity_id.s32, count);
-			if (ABLASS_OWNER != 0xffff && ABLASS_OWNER != gm_LocalPlayerSlot) {
+			if ((((BUILDING_RECORD*) churchBuilding)->slot_index.u16) != 0xffff &&
+				(((BUILDING_RECORD*) churchBuilding)->slot_index.u16) != gm_LocalPlayerSlot) {
 				val = (cost / log10((float) cost));
 				cm_RequestMoveCredits(-1, rec->entity_id.s32, gm_ActiveTownIndex, cost);
-				sel = ((int (*)(int, int, char, int))
-						   cm_RequestMoveCredits)(ABLASS_ID(ABLASS_OWNER), -1, gm_ActiveTownIndex, val);
+				sel = ((int (*)(int, int, char, int)) cm_RequestMoveCredits)(
+					ABLASS_ID((((BUILDING_RECORD*) churchBuilding)->slot_index.u16)),
+					-1,
+					gm_ActiveTownIndex,
+					val
+				);
 				he_NotifyAblassPurchase(
 					(char*) rec,
-					(char*) ABLASS_ENTITY(ABLASS_OWNER),
+					(char*) ABLASS_ENTITY((((BUILDING_RECORD*) churchBuilding)->slot_index.u16)),
 					(char*) churchBuilding,
 					val,
 					cost
@@ -18238,10 +16690,6 @@ void d2_RunAblassDialog(int churchBuilding, int message)
 	}
 }
 
-#if defined(REBREW_GOLD)
-#define g_770ae0 (*(int*) &g_770ae0)
-#endif
-#define gm_GameTime (*(int*) &gm_GameTime)
 /* ADDRESS: GOLDTL 0x005ab810 */
 /* ADDRESS: GOLDDETL 0x00590320 */
 /* ADDRESS: GOLD 0x005a24f0 */
@@ -18261,23 +16709,23 @@ void d2_RunTaufeDialog(char* e, int unused)
 	int secondButton;
 	int i;
 
-	p = &((struct house*) TAUFE_TABLE)[gm_LocalPlayerSlot];
+	p = &((struct house*) ENTITY_TABLE)[gm_LocalPlayerSlot];
 	t = (gm_CalcPersonWealth(gm_LocalPlayerSlot) * 0.01f);
 	if (e == 0) {
 		return;
 	}
-	if (TAUFE_OWNER == 0xffff) {
+	if ((((BUILDING_RECORD*) e)->slot_index.u16) == 0xffff) {
 		return;
 	}
-	if (TAUFE_OWNER == gm_LocalPlayerSlot) {
+	if ((((BUILDING_RECORD*) e)->slot_index.u16) == gm_LocalPlayerSlot) {
 		d = t * 15;
-		dlg = (char*) d2_LoadForm(0, 0, TAUFE_FORM);
+		dlg = (char*) d2_LoadForm(0, 0, "Locations\\Kirche\\Taufe");
 		d2_SetOverlayAnimation(0, 0);
 		d2_CenterDialogWindows((int) dlg);
 		d2_SetForm((int) dlg, 0);
-		TAUFE_BOUNDS(d2_CurrentWindowId);
+		d2_InitWindowBounds(d2_CurrentWindowId);
 		d2_SetForm((int) dlg, 1);
-		io_AppendText((char*) (0x1976), p->id, d, (TAUFE_YEAR >= 0x75 ? 0x197c : 0x197a) + 1 - p->state);
+		io_AppendText((char*) (0x1976), p->id, d, ((*(int*) &gm_GameTime) >= 0x75 ? 0x197c : 0x197a) + 1 - p->state);
 		d2_SetForm((int) dlg, 2);
 		s = io_AppendText((char*) (0x1977));
 		firstButton = d2_GetWindowListItem((int) dlg, 2, s);
@@ -18290,7 +16738,7 @@ void d2_RunTaufeDialog(char* e, int unused)
 			if (d2_DialogButtonAction != -1) {
 				if (d2_CurrentElementId == firstButton) {
 					if (gm_CheckEntityStock(
-							&((struct house*) TAUFE_TABLE)[gm_LocalPlayerSlot],
+							&((struct house*) ENTITY_TABLE)[gm_LocalPlayerSlot],
 							d,
 							gm_ActiveTownIndex
 						) != 0) {
@@ -18302,7 +16750,7 @@ void d2_RunTaufeDialog(char* e, int unused)
 						cm_AppendPacketFieldDelta(1, 1, 0xc, &x);
 						cm_RequestChangeAttribute();
 						for (i = 3; i <= 7; i++) {
-							h = (char*) ((struct house*) TAUFE_TABLE)[gm_LocalPlayerSlot].ref_table[i];
+							h = (char*) ((struct house*) ENTITY_TABLE)[gm_LocalPlayerSlot].ref_table[i];
 							if (h != (char*) -1) {
 								h = (char*) gm_LookupEntityRecordById((int) h);
 								if (h != 0) {
@@ -18312,13 +16760,19 @@ void d2_RunTaufeDialog(char* e, int unused)
 								}
 							}
 						}
-						io_FormatTextBuffer(buf, 0x1978, p->id, e, (TAUFE_YEAR >= 0x75 ? 0x197c : 0x197a) + x);
-						for (i = (int) (TAUFE_TABLE + 4); i < (int) (TAUFE_TABLE + 0x65404); i += 0x21c) {
+						io_FormatTextBuffer(
+							buf,
+							0x1978,
+							p->id,
+							e,
+							((*(int*) &gm_GameTime) >= 0x75 ? 0x197c : 0x197a) + x
+						);
+						for (i = (int) (ENTITY_TABLE + 4); i < (int) (ENTITY_TABLE + 0x65404); i += 0x21c) {
 							if (*(int*) i != p->handle && (*(char*) (i - 2) == 6 || *(char*) (i - 2) == 7)) {
 								he_PostEntityMessage(*(int*) i, -1, buf, 0, 0x5fe, 0);
 							}
 						}
-						io_FormatTextBuffer(buf, 0x1979, (TAUFE_YEAR >= 0x75 ? 0x197c : 0x197a) + x);
+						io_FormatTextBuffer(buf, 0x1979, ((*(int*) &gm_GameTime) >= 0x75 ? 0x197c : 0x197a) + x);
 						d2_ShowModalMessageBox((int) buf, 0);
 						d2_DialogCloseRequested = 1;
 					}
@@ -18328,10 +16782,10 @@ void d2_RunTaufeDialog(char* e, int unused)
 				}
 			}
 		} while (main_RunFrameLoop((void*) d2_RunTaufeDialog, 0x677c7) != 0);
-		d2_DestroyForm((int) dlg);
+		((int (*)(int)) d2_DestroyForm)((int) dlg);
 	}
 	else {
-		q = &((struct house*) TAUFE_TABLE)[TAUFE_OWNER];
+		q = &((struct house*) ENTITY_TABLE)[(((BUILDING_RECORD*) e)->slot_index.u16)];
 		if (q == 0) {
 			return;
 		}
@@ -18340,13 +16794,13 @@ void d2_RunTaufeDialog(char* e, int unused)
 			d2_ShowModalMessageBox(buf, 0);
 			return;
 		}
-		dlg = (char*) d2_LoadForm(0, 0, TAUFE_FORM);
+		dlg = (char*) d2_LoadForm(0, 0, "Locations\\Kirche\\Taufe");
 		d2_SetOverlayAnimation(0, 0);
 		d2_CenterDialogWindows((int) dlg);
 		d2_SetForm((int) dlg, 0);
-		TAUFE_BOUNDS(d2_CurrentWindowId);
+		d2_InitWindowBounds(d2_CurrentWindowId);
 		d2_SetForm((int) dlg, 1);
-		io_AppendText((char*) (0x1971), p->id, t, (TAUFE_YEAR >= 0x75 ? 0x197c : 0x197a) + q->state);
+		io_AppendText((char*) (0x1971), p->id, t, ((*(int*) &gm_GameTime) >= 0x75 ? 0x197c : 0x197a) + q->state);
 		d2_SetForm((int) dlg, 2);
 		s = io_AppendText((char*) (0x1972));
 		firstButton = d2_GetWindowListItem((int) dlg, 2, s);
@@ -18359,7 +16813,7 @@ void d2_RunTaufeDialog(char* e, int unused)
 			if (d2_DialogButtonAction != -1) {
 				if (d2_CurrentElementId == firstButton) {
 					if (gm_CheckEntityStock(
-							&((struct house*) TAUFE_TABLE)[gm_LocalPlayerSlot],
+							&((struct house*) ENTITY_TABLE)[gm_LocalPlayerSlot],
 							t,
 							gm_ActiveTownIndex
 						) != 0) {
@@ -18376,7 +16830,7 @@ void d2_RunTaufeDialog(char* e, int unused)
 							io_FormatTextBuffer(buf, 0x1974, p->id, t);
 							he_PostEntityMessage(q->handle, -1, buf, 0, 0x5ff, 0);
 						}
-						io_FormatTextBuffer(buf, 0x1973, (TAUFE_YEAR >= 0x75 ? 0x197c : 0x197a) + q->state);
+						io_FormatTextBuffer(buf, 0x1973, ((*(int*) &gm_GameTime) >= 0x75 ? 0x197c : 0x197a) + q->state);
 						d2_ShowModalMessageBox((int) buf, 0);
 						d2_DialogCloseRequested = 1;
 					}
@@ -18386,17 +16840,12 @@ void d2_RunTaufeDialog(char* e, int unused)
 				}
 			}
 		} while (main_RunFrameLoop((void*) d2_RunTaufeDialog, 0x677c7) != 0);
-		d2_DestroyForm((int) dlg);
+		((int (*)(int)) d2_DestroyForm)((int) dlg);
 	}
 	d3_EndCameraAndUiMode();
 }
-#undef gm_GameTime
-#if defined(REBREW_GOLD)
-#undef g_770ae0
-#endif
 
 #if defined(REBREW_GOLD)
-#define d2_DrawPersonTile ((int (*)(int, int, int, Item*)) d2_DrawPersonTile)
 /* ADDRESS: GOLD 0x005a2a40 */
 /* ADDRESS: GOLDDE 0x005a28f0 */
 void d2_ShowKircheTop5(void)
@@ -18447,7 +16896,8 @@ void d2_ShowKircheTop5(void)
 				items[i].x30 = items[i].x0 != 0;
 				d2_BuildPersonStatusDesc(&items[i]);
 				items[i].x30 = items[i].x0 != 0;
-				d2_DrawPersonTile(items[i].x10, items[i].x14, d2_CurrentWindowId, &items[i]);
+				((int (*)(int, int, int, Item*))
+					 d2_DrawPersonTile)(items[i].x10, items[i].x14, d2_CurrentWindowId, &items[i]);
 				if (items[i].x0 != 0) {
 					io_FormatTextBuffer(buf, 0x196d, a[i]);
 				}
@@ -18467,12 +16917,8 @@ void d2_ShowKircheTop5(void)
 	d3_EndCameraAndUiMode();
 	d2_DestroyForm(dlg);
 }
-#undef d2_DrawPersonTile
 
-#endif
-
-#if !defined(REBREW_GOLD)
-#define d2_ClearWindowChildren ((void (*)(int, int)) d2_ClearWindowChildren)
+#else
 /* ADDRESS: GOLDDETL 0x00590870 */
 void d2_ShowKircheTop5(void)
 {
@@ -18511,7 +16957,7 @@ void d2_ShowKircheTop5(void)
 		}
 		if (dirty != 0) {
 			d2_SetForm(dlg, 1);
-			d2_ClearWindowChildren(d2_CurrentWindowId, 1);
+			((void (*)(int, int)) d2_ClearWindowChildren)(d2_CurrentWindowId, 1);
 			io_AppendText((char*) (0x196b));
 			half = *(int*) (d2_CurrentWindow + 0xc) / 2;
 			x = half - *(short*) (d2_FileObjTable + 0x1ebd8) - 0x87;
@@ -18542,7 +16988,6 @@ void d2_ShowKircheTop5(void)
 	d3_EndCameraAndUiMode();
 	d2_DestroyForm(dlg);
 }
-#undef d2_ClearWindowChildren
 
 #endif
 /* ADDRESS: GOLDDETL 0x00590ae0 */
@@ -18670,33 +17115,34 @@ void d2_RunChurchSermonDialog(char* building)
 	if (building == 0) {
 		return;
 	}
-	if (SERMON_OWNER == 0xffff) {
+	if ((((BUILDING_RECORD*) building)->slot_index.u16) == 0xffff) {
 		return;
 	}
-	if (SERMON_OWNER != gm_LocalPlayerSlot) {
+	if ((((BUILDING_RECORD*) building)->slot_index.u16) != gm_LocalPlayerSlot) {
 		return;
 	}
-	obj = (char*) gm_QueryEntities(SERMON_INVENTORY, 1, 0, 0x1b5);
+	obj = (char*) gm_QueryEntities((((BUILDING_RECORD*) building)->object_list_head.s32), 1, 0, 0x1b5);
 	if (obj == 0) {
 		tag7 t;
 
 		t.a = -1;
 		t.b = -1;
 		t.id = -1;
-		obj = cm_GetCommandResult(cm_RequestAllocThemaPredigt(SERMON_BUILDING_ID, t));
+		obj =
+			(char*) cm_GetCommandResult(cm_RequestAllocThemaPredigt((((BUILDING_RECORD*) building)->entity_id.s32), t));
 		while (cm_AreQueuedCommandsDone() == 0) {
 			cm_FlushCommandQueue();
 			cm_PollCommandQueue();
 			cm_ExecCommand();
 		}
 	}
-	unit = he_StartHandlungSearch(2, 0, 0x2b, 3, SERMON_BUILDING_ID);
+	unit = (char*) he_StartHandlungSearch(2, 0, 0x2b, 3, (((BUILDING_RECORD*) building)->entity_id.s32));
 	if (unit == 0) {
 		pkt.b4 = 0x2b;
-		pkt.pos = SERMON_TIME;
+		pkt.pos = gm_GameTime;
 		pkt.b36 = 2;
-		pkt.f8 = SERMON_CITY_ID;
-		pkt.fc = SERMON_BUILDING_ID;
+		pkt.f8 = (*(int*) (gm_CityEntity + 4));
+		pkt.fc = (((BUILDING_RECORD*) building)->entity_id.s32);
 		pkt.b5c = 0;
 		rc = cm_SendCopyEntityData(&pkt);
 		while (rc != -1 && cm_GetCommandStatus(rc) == 0) {
@@ -18714,20 +17160,20 @@ void d2_RunChurchSermonDialog(char* building)
 	else {
 		state = 1;
 	}
-	dlg = d2_LoadForm(0, 0, SERMON_FORM);
+	dlg = d2_LoadForm(0, 0, "Locations\\Kirche\\Predigt");
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 0);
-	SERMON_BOUNDS(d2_CurrentWindowId);
+	d2_InitWindowBounds(d2_CurrentWindowId);
 	flag = 1;
 	d2_DialogButtonAction = -1;
-	prev = SERMON_TICKS;
+	prev = gm_GameTicks;
 	do {
-		if ((unsigned int) (SERMON_TICKS - prev) > 0x64 && state != 3) {
+		if ((unsigned int) (gm_GameTicks - prev) > 0x64 && state != 3) {
 			flag = 1;
-			prev = SERMON_TICKS;
-			obj = (char*) gm_QueryEntities(SERMON_INVENTORY, 1, 0, 0x1b5);
-			if (obj == 0 || SERMON_OWNER != gm_LocalPlayerSlot) {
+			prev = gm_GameTicks;
+			obj = (char*) gm_QueryEntities((((BUILDING_RECORD*) building)->object_list_head.s32), 1, 0, 0x1b5);
+			if (obj == 0 || (((BUILDING_RECORD*) building)->slot_index.u16) != gm_LocalPlayerSlot) {
 				state = 3;
 				flag = 0;
 				goto post;
@@ -18757,10 +17203,10 @@ void d2_RunChurchSermonDialog(char* building)
 		btnCancel = -1;
 		if (state == 0) {
 			d2_SetForm(dlg, 1);
-			io_AppendText((char*) ((int) SERMON_CLEAR));
+			io_AppendText((char*) ((int) str_dollar_C));
 			io_AppendText((char*) (0x19a5), 1, unit + 0x52);
 			d2_SetForm(dlg, 2);
-			io_AppendText((char*) ((int) SERMON_CLEAR));
+			io_AppendText((char*) ((int) str_dollar_C));
 			i = io_AppendText((char*) (0x19a6));
 			btnState0 = d2_GetWindowListItem(dlg, 2, i);
 			btnCancel = d2_GetWindowListItem(dlg, 2, i + 1);
@@ -18768,25 +17214,25 @@ void d2_RunChurchSermonDialog(char* building)
 		else if (state == 1) {
 			d2_SetForm(dlg, 1);
 			d2_ClearWindowChildren(d2_CurrentWindowId, 1);
-			io_AppendText((char*) ((int) SERMON_CLEAR));
+			io_AppendText((char*) ((int) str_dollar_C));
 			io_AppendText((char*) (0x19a0), unit + 0x52);
 			d2_SetForm(dlg, 2);
 			d2_ClearWindowChildren(d2_CurrentWindowId, 1);
-			io_AppendText((char*) ((int) SERMON_CLEAR));
+			io_AppendText((char*) ((int) str_dollar_C));
 			i = io_AppendText((char*) (0x19a1));
 			btnState1 = d2_GetWindowListItem(dlg, 2, i);
 			btnCancel = d2_GetWindowListItem(dlg, 2, i + 1);
 			if (*(int*) (unit + 0x70) > 0) {
-				SERMON_ENABLED(btnState1, 0);
+				d2_SetElementEnabled(btnState1, 0);
 			}
 			else {
-				SERMON_ENABLED(btnState1, 1);
+				d2_SetElementEnabled(btnState1, 1);
 			}
 		}
 		else if (state == 2) {
 			d2_SetForm(dlg, 1);
 			d2_ClearWindowChildren(d2_CurrentWindowId, 1);
-			io_AppendText((char*) ((int) SERMON_CLEAR));
+			io_AppendText((char*) ((int) str_dollar_C));
 			io_AppendText(
 				(char*) (0x198e),
 				unit + 0x52,
@@ -18794,7 +17240,7 @@ void d2_RunChurchSermonDialog(char* building)
 				obj[0x1d] + 0x1998,
 				*(unsigned short*) info
 			);
-			sel.x = SERMON_WIDTH / 2 - *(short*) (SERMON_FILES + 0x1ebd8) / 2;
+			sel.x = CURRENT_WINDOW_WIDTH / 2 - *(short*) (d2_FileObjTable + 0x1ebd8) / 2;
 			sel.y = 0xc3;
 			sel.f30 = 1;
 			sel.e = info;
@@ -18802,15 +17248,15 @@ void d2_RunChurchSermonDialog(char* building)
 			d2_DrawPersonCard(sel.x, sel.y, d2_CurrentWindowId, 0x54, &sel, 1);
 			d2_SetForm(dlg, 2);
 			d2_ClearWindowChildren(d2_CurrentWindowId, 1);
-			io_AppendText((char*) ((int) SERMON_CLEAR));
+			io_AppendText((char*) ((int) str_dollar_C));
 			i = io_AppendText((char*) (0x198f));
 			btnState2 = d2_GetWindowListItem(dlg, 2, i);
 			btnCancel = d2_GetWindowListItem(dlg, 2, i + 1);
 			if (*(int*) (unit + 0x70) > 0) {
-				SERMON_ENABLED(btnState2, 0);
+				d2_SetElementEnabled(btnState2, 0);
 			}
 			else {
-				SERMON_ENABLED(btnState2, 1);
+				d2_SetElementEnabled(btnState2, 1);
 			}
 		}
 		flag = 0;
@@ -18824,8 +17270,8 @@ void d2_RunChurchSermonDialog(char* building)
 					char sermonState;
 
 					sermonState = 1;
-					gm_ModifyHealth(SERMON_PLAYER_ID, -1);
-					cm_BeginPacketFieldDelta(obj, SERMON_OBJECT_ID);
+					gm_ModifyHealth((((ENTITY_RECORD*) (gm_EntityIdField - 4))[gm_LocalPlayerSlot].entity_id), -1);
+					cm_BeginPacketFieldDelta(obj, (((OBJECT_INSTANCE*) obj)->entity_id.s32));
 					cm_AppendPacketFieldDelta(1, 1, 0x22, &sermonState);
 					rc = ((int (*)(void)) cm_RequestChangeAttribute)();
 					flag = 1;
@@ -18839,24 +17285,24 @@ void d2_RunChurchSermonDialog(char* building)
 				memset(pkt2, 0, 0x50);
 				*(int*) (pkt2 + 4) = 0x400;
 				*(int*) (pkt2 + 0x10) = 6;
-				*(int*) (pkt2 + 8) = SERMON_MASK;
-				*(int*) (pkt2 + 0xc) = SERMON_FILTER;
+				*(int*) (pkt2 + 8) = *(int*) &gm_TargetPersonTypeMask;
+				*(int*) (pkt2 + 0xc) = ((int*) &gm_TargetPersonTypeMask)[1];
 				io_FormatTextBuffer(text, 0x19a2);
 				info = d2_OpenTargetPicker(pkt2, text, 0, 0);
-				obj = (char*) gm_QueryEntities(SERMON_INVENTORY, 1, 0, 0x1b5);
+				obj = (char*) gm_QueryEntities((((BUILDING_RECORD*) building)->object_list_head.s32), 1, 0, 0x1b5);
 				if (info != 0 && *(int*) (info + 4) != -1 && obj != 0) {
 					char randX;
 					char randY;
 
 					randX = ((int (*)(unsigned short)) gm_RandomMod)(8);
 					randY = ((int (*)(unsigned short)) gm_RandomMod)(8);
-					cm_BeginPacketFieldDelta(obj, SERMON_OBJECT_ID);
+					cm_BeginPacketFieldDelta(obj, (((OBJECT_INSTANCE*) obj)->entity_id.s32));
 					cm_AppendPacketFieldDelta(4, 1, 0x1e, info + 4);
 					cm_RequestChangeAttribute();
-					cm_BeginPacketFieldDelta(obj, SERMON_OBJECT_ID);
+					cm_BeginPacketFieldDelta(obj, (((OBJECT_INSTANCE*) obj)->entity_id.s32));
 					cm_AppendPacketFieldDelta(1, 1, 0x1c, &randX);
 					cm_RequestChangeAttribute();
-					cm_BeginPacketFieldDelta(obj, SERMON_OBJECT_ID);
+					cm_BeginPacketFieldDelta(obj, (((OBJECT_INSTANCE*) obj)->entity_id.s32));
 					cm_AppendPacketFieldDelta(1, 1, 0x1d, &randY);
 					rc = ((int (*)(void)) cm_RequestChangeAttribute)();
 					state = 2;
@@ -18874,13 +17320,13 @@ void d2_RunChurchSermonDialog(char* building)
 				c1 = -1;
 				c2 = -1;
 				id = -1;
-				cm_BeginPacketFieldDelta(obj, SERMON_OBJECT_ID);
+				cm_BeginPacketFieldDelta(obj, (((OBJECT_INSTANCE*) obj)->entity_id.s32));
 				cm_AppendPacketFieldDelta(4, 1, 0x1e, (char*) &id);
 				cm_RequestChangeAttribute();
-				cm_BeginPacketFieldDelta(obj, SERMON_OBJECT_ID);
+				cm_BeginPacketFieldDelta(obj, (((OBJECT_INSTANCE*) obj)->entity_id.s32));
 				cm_AppendPacketFieldDelta(1, 1, 0x1c, &c1);
 				cm_RequestChangeAttribute();
-				cm_BeginPacketFieldDelta(obj, SERMON_OBJECT_ID);
+				cm_BeginPacketFieldDelta(obj, (((OBJECT_INSTANCE*) obj)->entity_id.s32));
 				cm_AppendPacketFieldDelta(1, 1, 0x1d, &c2);
 				rc = ((int (*)(void)) cm_RequestChangeAttribute)();
 				flag = 1;
@@ -19040,13 +17486,13 @@ void d2_RunKerkerplanDialog(int obj)
 	d2_SetForm(h, 1);
 	io_AppendText((char*) (0x19ad));
 	d2_SetForm(h, 1);
-	entry = KERKERPLAN_TABLE;
+	entry = ENTITY_TABLE;
 	do {
 		if (gm_IsActiveWithoutThievesGuild(entry) != 0) {
 			io_AppendText((char*) (0x19ae), count++ + 1, ((ENTITY_SLOT*) entry)->entity_index.u16);
 		}
 		entry += 0x21c;
-	} while ((int) entry < KERKERPLAN_END);
+	} while ((int) entry < ((int) g_entity_base));
 	if (count == 0) {
 		io_AppendText((char*) (0x19af));
 	}
@@ -19141,7 +17587,7 @@ void d2_RunKerkermeisterBribeDialog(char* building)
 			d2_DialogCloseRequested = 1;
 		}
 	} while (main_RunFrameLoop((void*) d2_RunKerkermeisterBribeDialog, 0x677c7) != 0);
-	d2_DestroyForm((int) dlg);
+	((int (*)(int)) d2_DestroyForm)((int) dlg);
 	d3_EndCameraAndUiMode();
 }
 
@@ -19155,19 +17601,20 @@ void d2_RunKerkermeisterMenu(char* obj)
 
 	handle = 0;
 	d2_ClearStatusTextSlots();
-	wait = SOUND_FLAG > 0 ? 0x677ff : 0x67fff;
+	wait = (*(unsigned char*) (gm_EntitySlotTable + 0x1b1 + gm_LocalPlayerSlot * 0x21c)) > 0 ? 0x677ff : 0x67fff;
 	if (main_RunFrameLoop((int) d2_RunKerkermeisterMenu, wait) == 0) {
 		return;
 	}
 	do {
-		if (SOUND_FLAG > 0) {
+		if ((*(unsigned char*) (gm_EntitySlotTable + 0x1b1 + gm_LocalPlayerSlot * 0x21c)) > 0) {
 			handle = RegisterStatusText("contact_BESTECHEN", (int) txt_TextEntries[6576], 0x10);
 		}
-		if (SOUND_FLAG > 0 && *(int*) &sv_ClickedObjekt != 0 && *(unsigned short*) (obj + 0x27) != 0xffff &&
+		if ((*(unsigned char*) (gm_EntitySlotTable + 0x1b1 + gm_LocalPlayerSlot * 0x21c)) > 0 &&
+			*(int*) &sv_ClickedObjekt != 0 && *(unsigned short*) (obj + 0x27) != 0xffff &&
 			*(int*) &sv_ClickedObjekt == handle) {
 			d2_RunKerkermeisterBribeDialog(obj);
 		}
-		wait = SOUND_FLAG > 0 ? 0x677ff : 0x67fff;
+		wait = (*(unsigned char*) (gm_EntitySlotTable + 0x1b1 + gm_LocalPlayerSlot * 0x21c)) > 0 ? 0x677ff : 0x67fff;
 	} while (main_RunFrameLoop((int) d2_RunKerkermeisterMenu, wait) != 0);
 }
 
@@ -19244,7 +17691,7 @@ int d2_ConfirmEinbruch(int unused, char* e)
 					d3snd_PlayWorkerOrderVoice();
 				}
 				else {
-					d2_ShowModalMessageBox(txt_TextEntries[6627], 0);
+					d2_ShowModalMessageBox((int) txt_TextEntries[6627], 0);
 				}
 				sv_ClearObjectSelection();
 				d2_DialogCloseRequested = 1;
@@ -19285,7 +17732,6 @@ void d2_StartEinbruchTargetSelect(char* building)
 	sv_ClearObjectSelection();
 }
 
-#define gm_EntitySlotTable (*(Ent_d2_ShowThievesGuildSpyDialog(*)[1]) gm_EntitySlotTable)
 /* ADDRESS: GOLDTL 0x005ad640 */
 /* ADDRESS: GOLDDETL 0x00592150 */
 /* ADDRESS: GOLDDE 0x005a41d0 */
@@ -19351,7 +17797,7 @@ int d2_ShowThievesGuildSpyDialog(void* sourceEntity, char* obj)
 				d2_ShowModalMessageBox(buf_a, 0);
 			}
 			else {
-				ent = &gm_EntitySlotTable[*(unsigned short*) (obj + 0x27)];
+				ent = &(*(Ent_d2_ShowThievesGuildSpyDialog(*)[1]) gm_EntitySlotTable)[*(unsigned short*) (obj + 0x27)];
 				dlg = (void*) d2_LoadForm(0, 0, "locations\\diebesgilde\\diebesgilde_spionage");
 				d2_CenterDialogWindows((int) dlg);
 				d2_SetOverlayAnimation(0, 0);
@@ -19370,11 +17816,13 @@ int d2_ShowThievesGuildSpyDialog(void* sourceEntity, char* obj)
 								msg.ids[i] = -1;
 							}
 							msg.type = 0x40;
-							msg.value = gm_EntitySlotTable[gm_LocalPlayerSlot].field4;
+							msg.value =
+								(*(Ent_d2_ShowThievesGuildSpyDialog(*)[1]) gm_EntitySlotTable)[gm_LocalPlayerSlot]
+									.field4;
 							msg.flag = 1;
 							msg.owner = *((int*) (obj + 1));
 							msg.owner2 = *((int*) (((unsigned char*) d2_VisitedBuilding) + 1));
-							t = (char*) &gm_EntitySlotTable[0].field4;
+							t = (char*) &(*(Ent_d2_ShowThievesGuildSpyDialog(*)[1]) gm_EntitySlotTable)[0].field4;
 							i = 0;
 							do {
 								if (i >= 8) {
@@ -19385,7 +17833,8 @@ int d2_ShowThievesGuildSpyDialog(void* sourceEntity, char* obj)
 									i = i + 1;
 								}
 								t = t + 0x21c;
-							} while ((int) t < (int) &gm_EntitySlotTable[768].field4);
+							} while ((int) t <
+									 (int) &(*(Ent_d2_ShowThievesGuildSpyDialog(*)[1]) gm_EntitySlotTable)[768].field4);
 							if (i) {
 								cm_SendCopyEntityData(&msg);
 								ret = 1;
@@ -19401,7 +17850,7 @@ int d2_ShowThievesGuildSpyDialog(void* sourceEntity, char* obj)
 						}
 					}
 				} while (main_RunFrameLoop(d2_ShowThievesGuildSpyDialog, 0x677c7));
-				d2_DestroyForm((int) dlg);
+				((int (*)(int)) d2_DestroyForm)((int) dlg);
 				sv_ClearObjectSelection();
 				return ret;
 			}
@@ -19409,7 +17858,6 @@ int d2_ShowThievesGuildSpyDialog(void* sourceEntity, char* obj)
 	}
 	return 0;
 }
-#undef gm_EntitySlotTable
 
 /* ADDRESS: GOLDDETL 0x00592460 */
 /* ADDRESS: GOLDDE 0x005a44e0 */
@@ -19464,7 +17912,7 @@ void d2_RunDiebesgildeInfoDialog(char* p)
 	refresh = 1;
 	n = 0;
 	grp = -1;
-	d = d2_LoadForm(0, 0, GUILD_FORM);
+	d = d2_LoadForm(0, 0, "locations\\diebesgilde\\diebesgilde_informationen");
 	d2_CenterDialogWindows(d);
 	d2_SetForm(d, 1);
 	io_AppendText((char*) (0x19fb));
@@ -19472,7 +17920,7 @@ void d2_RunDiebesgildeInfoDialog(char* p)
 	d2_ResetSelectionAndInput();
 	d2_SetForm(d, 3);
 	back = d2_GetWindowListItem(d, 3, io_AppendText((char*) (0x1ba6)));
-	d2_AddWindowScrollButtons(-1, -1, GUILD_WINDOW, GUILD_CHILD(d, 2), 0x767);
+	d2_AddWindowScrollButtons(-1, -1, d2_CurrentWindowId, d2_GetFormWindow(d, 2), 0x767);
 	do {
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
@@ -19484,7 +17932,7 @@ void d2_RunDiebesgildeInfoDialog(char* p)
 				grp = -1;
 			}
 			d2_SetForm(d, 2);
-			io_AppendText(GUILD_CLEAR);
+			io_AppendText(str_dollar_C);
 			j = 0;
 			for (e = gm_QueryEntities(((BUILDING_RECORD*) p)->object_list_head.s32, 1, 0, 0xca); e != 0 && j < 8;
 				 e = gm_NextEntityQueryMatch()) {
@@ -19522,8 +17970,8 @@ void d2_RunDiebesgildeInfoDialog(char* p)
 						GUILD_OBJECT(b) = q;
 						if (grp == -1) {
 							grp = d2_CreateRadioGroup(1, b);
-							GUILD_SHOWN(b) = 1;
-							GUILD_ACTIVE(b) = 1;
+							D2_CTL_V038(b) = 1;
+							D2_CTL_V03C(b) = 1;
 							GUILD_OBJECT(b) = q;
 							GUILD_SELECTION(grp) = 0;
 							n++;
@@ -20105,9 +18553,6 @@ void d2_StartEntfuehrungDialog(char* building)
 	d3_EndCameraAndUiMode();
 }
 
-#if !defined(REBREW_GOLD)
-#define d2_DestroyForm ((int (*)(int)) d2_DestroyForm)
-#endif
 /* ADDRESS: GOLDTL 0x005aeab0 */
 /* ADDRESS: GOLDDETL 0x005934b0 */
 /* ADDRESS: GOLD 0x005a5680 */
@@ -20137,7 +18582,7 @@ void d2_RunLoesegeldDialog(char* rec)
 	}
 	ent = gm_LookupEntityRecordById(((BUILDING_RECORD*) rec)->f_65.s32);
 	if (ent == 0) {
-		d2_ShowModalMessageBox(RANSOM_MISSING, 0);
+		d2_ShowModalMessageBox((int) txt_TextEntries[6600], 0);
 		return;
 	}
 	act = ((HE_ACTION_RECORD * (*)(int, int, int) ) he_StartHandlungSearch)(1, 0, 0x3e);
@@ -20157,7 +18602,7 @@ void d2_RunLoesegeldDialog(char* rec)
 		act = he_fn_Handlung();
 	}
 	if (act == 0) {
-		d2_ShowModalMessageBox(RANSOM_NO_ACTION, 0);
+		d2_ShowModalMessageBox((int) txt_TextEntries[6602], 0);
 		return;
 	}
 	cls = ent->f_1b1.u8;
@@ -20175,12 +18620,12 @@ void d2_RunLoesegeldDialog(char* rec)
 	}
 	v = gm_CalcPersonWealth(ent->entity_index.u16);
 	prob = (int) (float) v;
-	if ((gm_RandomFloat01() * 0.5 + RANSOM_OFFSET) * RANSOM_LIMIT < prob) {
-		prob = (gm_RandomFloat01() * 0.5 + RANSOM_OFFSET) * RANSOM_LIMIT;
+	if ((gm_RandomFloat01() * 0.5 + 0.75) * 1600000.0 < prob) {
+		prob = (gm_RandomFloat01() * 0.5 + 0.75) * 1600000.0;
 	}
 	cnt = prob;
 	cnt = ((double) cnt * (double) weight);
-	ctx = (char*) d2_LoadForm(0, 0, RANSOM_FORM);
+	ctx = (char*) d2_LoadForm(0, 0, "locations\\diebesgilde\\diebesgilde_loesegeld");
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows((int) ctx);
 	d2_SetForm((int) ctx, 1);
@@ -20220,7 +18665,7 @@ void d2_RunLoesegeldDialog(char* rec)
 			else if (d2_CurrentElementId == b2) {
 				flags = -1;
 				cm_BeginPacketFieldDelta(rec, ((BUILDING_RECORD*) rec)->entity_id.s32);
-				cm_AppendPacketFieldDelta(4, 1, (rec - RANSOM_DELTA_BASE) + 0x65, &flags);
+				cm_AppendPacketFieldDelta(4, 1, (rec - cm_PacketDeltaBase) + 0x65, &flags);
 				cm_RequestChangeAttribute();
 				cm_SendBlockCharacter(ent->entity_id.s32, -(int) ent->f_1b1.u8, 0);
 				io_FormatTextBuffer(line, 0x19c6, ent->entity_index.u16);
@@ -20235,14 +18680,11 @@ void d2_RunLoesegeldDialog(char* rec)
 		}
 		if (main_RunFrameLoop((void*) d2_RunLoesegeldDialog, 0x677c7) == 0) {
 			d3_EndCameraAndUiMode();
-			d2_DestroyForm((int) ctx);
+			((int (*)(int)) d2_DestroyForm)((int) ctx);
 			return;
 		}
 	}
 }
-#if !defined(REBREW_GOLD)
-#undef d2_DestroyForm
-#endif
 
 /* ADDRESS: GOLD 0x005a5a60 */
 /* ADDRESS: GOLDTL 0x005aee90 */

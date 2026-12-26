@@ -54,143 +54,20 @@
 /* clang-format on */
 
 #if defined(REBREW_GOLD)
-#define INVITATION_ACCEPT_ACTION 0
-#endif
-
-#if !defined(REBREW_GOLD)
-#define INVITATION_ACCEPT_ACTION 2
-#endif
-#define MAX(a, b) ((a) > (b) ? (a) : (b))
-#define COURTSHIP_COMPLETED_STEPS_OFFSET 0xb8
-#define COURTSHIP_REQUIRED_STEPS_OFFSET 0xb9
-#define ADDR_6A5AD8 ((int) "Razzia")
-#define ADDR_7F4E0C ((int) gm_EntitySlotTable + 0x16c)
-#define ADDR_85A20C ((int) gm_EntitySlotTable + 0x6556c)
-
-#if defined(REBREW_GOLD)
-#define DUELL_ACCEPT_BUTTON 0
-#define DUELL_WINDOW_WIDTH (*(short*) (d2_CurrentWindow + 8))
-#endif
-
-#if !defined(REBREW_GOLD)
-#define DUELL_ACCEPT_BUTTON 2
-#define DUELL_WINDOW_WIDTH (*(int*) (d2_CurrentWindow + 0xc))
-#endif
-
-#if defined(REBREW_GOLD)
-#define PROMPT_ACCEPT_ACTION 0
-#endif
-
-#if !defined(REBREW_GOLD)
-#define PROMPT_ACCEPT_ACTION 2
-#endif
-
-#if defined(REBREW_GOLD)
-#define EXAM_ACCEPT_BUTTON 0
-#endif
-
-#if !defined(REBREW_GOLD)
-#define EXAM_ACCEPT_BUTTON 2
-#define HE_ACTION_he_AllocTalentBoost HE_ACTION
-#define TB_SHADE_TABLE ((int) gm_EntitySlotTable + 0x80)
-#define TB_SHADE_LIMIT ((int) &flt_252_0)
-#endif
-#define ADDR_7F4C00 ((int) &gm_GameTime)
-#define ADDR_7F4CA0 ((int) gm_EntitySlotTable)
-#define ADDR_7F4CA2 ((int) (gm_EntitySlotTable + 2))
-#define ADDR_7F4CA4 ((int) (gm_EntitySlotTable + 4))
-#define ADDR_7F4CA8 ((int) (gm_EntitySlotTable + 8))
-#define ADDR_7F4E05 ((int) (gm_EntitySlotTable + 0x165))
-
-#if defined(REBREW_GOLD)
-#define SCHUTZGELD_ACCEPT_ACTION 0
-#endif
-
-#if !defined(REBREW_GOLD)
-#define SCHUTZGELD_ACCEPT_ACTION 2
-#endif
-#define SCHUTZGELD_SLOT_KIND ((unsigned long) &gm_SlotTableKindView)
-#define SCHUTZGELD_SLOT_CLASS (SCHUTZGELD_SLOT_KIND + 0x12e)
-#define SCHUTZGELD_SLOT_CHANCE (SCHUTZGELD_SLOT_KIND + 0x112)
-#define SCHUTZGELD_OWNER_FIELD ((unsigned long) &gm_EntityIdField)
-#define ADDR_6A5C7C ((int) "Patrol")
-#define MAXV(a, b) (((a) > (b)) ? (a) : (b))
-#define MINV(a, b) (((a) < (b)) ? (a) : (b))
-
-#if defined(REBREW_GOLD)
-#define TALENT_DLG_CLOSE_ACTION 0
-#endif
-
-#if !defined(REBREW_GOLD)
-#define TALENT_DLG_CLOSE_ACTION 2
-#endif
-#define CITY_EVENT_SLOT_008 ((int) gm_EntitySlotTable + 0x8)
-#define CITY_EVENT_SLOT_16C ((int) gm_EntitySlotTable + 0x16c)
-#define CITY_EVENT_SLOT_170 ((int) gm_EntitySlotTable + 0x170)
-#define COPY_UI(q) *(UIPos*) ((q) + 0x52) = *(UIPos*) ((char*) gm_GameTime)
-#define MIN(a, b) ((a) < (b) ? (a) : (b))
-
-#if defined(REBREW_GOLD)
+#define ACCEPT_ACTION 0
 #define SENS_MODEL_OFS 0x10
-#define SENS_FLAG0_OFS 0x211
-#define SENS_FLAG0_AND 0xfd
-#define SENS_FLAG1_OFS 0x212
-#define SENS_FLAG1_OR 0xc
-#define SENS_FLAG2_OFS 0x213
-#define SENS_FLAG2_AND 0xfb
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
+#define ACCEPT_ACTION 2
 #define SENS_MODEL_OFS 0x318
-#define SENS_FLAG0_OFS 0x214
-#define SENS_FLAG0_AND 0x7f
-#define SENS_FLAG1_OFS 0x216
-#define SENS_FLAG1_OR 3
-#define SENS_FLAG2_OFS 0x217
-#define SENS_FLAG2_AND 0xfe
-#endif
-
-#if defined(REBREW_GOLD)
-#define SENSEN_MODEL_READY_OFF 0x10
-#endif
-
-#if !defined(REBREW_GOLD)
-#define SENSEN_MODEL_READY_OFF 0x318
-#endif
-
-#if defined(REBREW_GOLD)
-#define he_VIEW_RENDER_OFFSET 0x10
-#endif
-
-#if !defined(REBREW_GOLD)
-#define he_VIEW_RENDER_OFFSET 0x318
 #endif
 
 #if defined(REBREW_GOLDDETL)
-#define POLITICIAN_RAIN_EFFECT ((gm_HourlyWeatherSlots.rain_effect))
-#define POLITICIAN_SNOW_EFFECT ((gm_HourlyWeatherSlots.snow_effect))
-#define POLITICIAN_CHANCE ((0.5f))
-#define POLITICIAN_BUILDING_INST ((lpGebaeudeINST))
-#define POLITICIAN_BUILDING_PROT ((lpGebaeudePROT))
 #define POLITICIAN_GAME_HOUR ((*(int*) ((char*) &gm_GameTime + 0x4)))
-#endif
-
-#if !defined(REBREW_GOLDDETL)
-#define POLITICIAN_RAIN_EFFECT (gm_HourlyWeatherSlots.rain_effect)
-#define POLITICIAN_SNOW_EFFECT (gm_HourlyWeatherSlots.snow_effect)
-#define POLITICIAN_CHANCE (0.5f)
-#define POLITICIAN_BUILDING_INST (lpGebaeudeINST)
-#define POLITICIAN_BUILDING_PROT (lpGebaeudePROT)
+#else
 #define POLITICIAN_GAME_HOUR (gm_GameTimeHour)
 #endif
 
-#if defined(REBREW_GOLD)
-#define MEISTER_DLG_ACCEPT_ACTION 0
-#endif
-
-#if !defined(REBREW_GOLD)
-#define MEISTER_DLG_ACCEPT_ACTION 2
-#endif
+#define COPY_UI(q) *(UIPos*) ((q) + 0x52) = *(UIPos*) ((char*) gm_GameTime)
 
 typedef struct ACCIDENT_DEATH_MSG {
 	int f0;           /* 0x00 */
@@ -923,15 +800,9 @@ float gm_RandomFloat01(void);
 int d2_CreateActionPopupSlot(char*, int, int, char*, int);
 int d3snd_PlaySoundEffect(int, int, char*, int);
 
-#if defined(REBREW_GOLD)
-int gm_CompareGameTime(void*, void*);
-#endif
-
-#if !defined(REBREW_GOLD)
 int gm_CompareGameTime(void* first_time, void* second_time);
-#endif
 int gm_ResolveDinnerParty(Party*, int);
-extern int ai_CheckFavorRankAcceptance(unsigned short*, unsigned short*);
+int ai_CheckFavorRankAcceptance(unsigned short*, unsigned short*);
 void he_NotifyObjektMessage(void* noticeEntity);
 void gm_ModifyHealth(int id, int amount);
 int gm_HasActiveSpecialObject(char* entity, int objId);
@@ -948,9 +819,6 @@ void gm_GenerateShuffledIndices(int, int*);
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
 int gm_ConvertUnitsToAmount(int, unsigned char);
 
-#if defined(REBREW_GOLD)
-extern int gm_AllEntitiesControllable;
-#endif
 char* gm_NextEntityQueryMatch(void);
 char* gm_SetupEntityQuery(char*);
 CUTSCENE_RECORD* cut_FindCutsceneById(int);
@@ -961,9 +829,6 @@ int gm_IncrementMissionActionCount(char* entity_id, int kind);
 int srv_GetEntityOfficeSlot(unsigned char*, void*, void*);
 void amt_AdjustOfficeHoldersFavor(unsigned char*, int, int);
 
-#if defined(REBREW_GOLD)
-extern char gm_InWorldHud;
-#endif
 extern char* d2_CurrentWindow;
 void sb_PlayVoice(char*, char*, int, int, int, int, int);
 int d2_BuildPersonStatusDesc(DUELL_PERSON_SLOT*);
@@ -999,7 +864,7 @@ int gm_AccumulateTyped2(int);
 void d3snd_QueueSound(int a, int b, char* name, int c, int d);
 int gm_CalculateGebaeudeValue(char*, int);
 int gm_GetEntityMood(char* e);
-extern void d3_TransformPoint(char*, char*, float*);
+void d3_TransformPoint(char*, char*, float*);
 void he_HandleAccidentOutcome(int action, char* subject, char* owner, char* home, float health, int silent);
 extern char d2_UiActionModalActive;
 extern int tp_d2_ActiveHudSlot;
@@ -1029,8 +894,8 @@ void d3_CreateObjectParticleEffect(
 void* gm_SearchTable67(int id);
 unsigned short* sim_StartEntityQueryByType(unsigned char* arg1);
 extern float d3_UnitAxisVectors[3];
-extern int d3_CreateSceneModelObject(int parent, float* position, float* rotation, char* model_id);
-extern void d3_ApplyObjectAnimation(int object, char* name, int flags);
+int d3_CreateSceneModelObject(int parent, float* position, float* rotation, char* model_id);
+void d3_ApplyObjectAnimation(int object, char* name, int flags);
 extern int tp_ch_PathGrid;
 void d3_SetNodePosition(char*, float*);
 void d3_TransformDirection(void*, void*, float*);
@@ -1059,46 +924,36 @@ void main_RunGameLoop(int skipBuildingInit);
 int d2_StepTutorialStateMachine(void);
 
 #if defined(REBREW_GOLD)
+extern int gm_AllEntitiesControllable;
+extern char gm_InWorldHud;
 void d2_NoOp();
-#endif
-
-#if !defined(REBREW_GOLD)
+void he_InitAction0x56();
+void he_SetActionDeadlineToCurrentTime(void);
+void he_ResetActionEndTime(char* object);
+void he_ScheduleActionFromCurrentTime(char* e);
+#elif defined(REBREW_GOLDDETL)
 void he_EventCreateHandler34Noop();
 void he_EventDispatchHandler34Noop();
+void he_FreeActionHandlerThunk();
+void he_InitAction0x56();
+void gm_HandleAllianceCommand(int cmd, int obj, int arr, int id, int extra);
+void he_StartSkillDuelEvent(char* entry);
+void he_AllocTalentBoost(char* obj);
+#else
+void he_EventCreateHandler34Noop();
+void he_EventDispatchHandler34Noop();
+void he_FinishCourtAction();
+void he_StartRaubritter();
+void he_FreeActionHandler123StepThunk();
+void gm_HandleAllianceCommand(int cmd, int obj, int arr, int id, int extra);
+void he_StartSkillDuelEvent(char* entry);
+void he_AllocTalentBoost(char* obj);
 #endif
 void he_RunAction0x2c();
-
-#if defined(REBREW_GOLDDETL)
-void he_FreeActionHandlerThunk();
-#endif
-
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-void he_FinishCourtAction();
-#endif
 void he_RunAction0x42EntityMsg();
 void he_StartDuellCutscene();
-
-#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
-void he_InitAction0x56();
-#endif
-
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-void he_StartRaubritter();
-#endif
 void he_StartSchutzgeldDialog();
-
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-void he_FreeActionHandler123StepThunk();
-#endif
 int he_RegisterHandler(int, void*, void*);
-
-#if defined(REBREW_GOLD)
-void he_SetActionDeadlineToCurrentTime(void);
-#endif
-
-#if defined(REBREW_GOLDDETL)
-void he_FreeActionHandlerThunk(void);
-#endif
 void he_RunPredigt(int action);
 void he_RunSkillDuelEvent(char* action_record);
 void he_RunDuellCutscene();
@@ -1118,24 +973,7 @@ void he_PickNextSensenmannTarget(char* e);
 void he_RunOfficeAudit(char* action);
 void he_RunDailyCouncilEvent();
 void d2_ShowTitleAward(char* o);
-
-#if defined(REBREW_GOLD)
-void he_ResetActionEndTime(char* object);
-#endif
-
-#if !defined(REBREW_GOLD)
-void gm_HandleAllianceCommand(int cmd, int obj, int arr, int id, int extra);
-void he_StartSkillDuelEvent(char* entry);
-#endif
 void he_InitAction0x56(char* u);
-
-#if !defined(REBREW_GOLD)
-void he_AllocTalentBoost(char* obj);
-#endif
-
-#if defined(REBREW_GOLD)
-void he_ScheduleActionFromCurrentTime(char* e);
-#endif
 
 char d2_UiActionModalActive = 0;
 int he_SensenmannMusicActive = 0;
@@ -1471,215 +1309,9 @@ void he_StartElectionCampaign(char* p)
 	((HE_ACTION_RECORD*) p)->pending_command_id = cm_SendSetHE(0, (unsigned char*) p);
 }
 
-#if defined(REBREW_GOLD)
 #define he_MessageBoxQuickjump ((void (*)(int, int, char*, int, int, int, int, int, char*)) he_MessageBoxQuickjump)
 /* ADDRESS: GOLD 0x00541d80 */
 /* ADDRESS: GOLDDE 0x00541b40 */
-void gm_HandleAllianceCommand(int cmd, int obj, int arr, int id)
-{
-	char text1[0x400];
-	char* found[4];
-	ENTITY_SLOT* slot;
-	int n;
-	int i;
-	int j;
-	int step;
-	int total;
-	float fh;
-	float fy;
-
-	n = 0;
-	slot = ((ENTITY_SLOT*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[*(unsigned short*) (obj + 0x27)]);
-	for (i = 0; i < 4; i++) {
-		char* e;
-
-		e = (char*) gm_LookupEntityRecordById(*(int*) (arr + 0x1c + i * 4));
-		if (e != 0) {
-			found[n] = e;
-			n++;
-		}
-	}
-	switch ((unsigned int) cmd) {
-	case 0x6c656176: {
-		char* e;
-
-		e = (char*) gm_LookupEntityRecordById(id);
-		if (e != 0) {
-			io_FormatTextBuffer(text1, 0x189c, obj, *(unsigned short*) e);
-			for (i = 0; i < n; i++) {
-				if ((found[i][2] == 6 || found[i][2] == 7) && *(int*) (found[i] + 4) != *(int*) (e + 4)) {
-					he_MessageBoxQuickjump(
-						*(int*) (found[i] + 4),
-						-1,
-						text1,
-						0,
-						0x5ec,
-						*(int*) (obj + 1),
-						-1,
-						0,
-						str_empty
-					);
-				}
-			}
-			if (slot->entity_state.c == 6 || slot->entity_state.c == 7) {
-				if (n - 1 == 0) {
-					char b1[0x100];
-					char b2[0x100];
-
-					io_FormatTextBuffer(b1, 0x1895, obj, *(unsigned short*) e);
-					io_FormatTextBuffer(b2, 0x1897);
-					io_FormatTextBuffer(text1, (int) "%s%s", b1, b2);
-				}
-				else {
-					io_FormatTextBuffer(text1, 0x1895, obj, *(unsigned short*) e);
-				}
-				he_MessageBoxQuickjump(slot->entity_id.s32, -1, text1, 0, 0x5ec, *(int*) (obj + 1), -1, 0, str_empty);
-			}
-			if (n == 4) {
-				int* p;
-
-				io_FormatTextBuffer(text1, 0x1899, obj);
-				p = (int*) &gm_EntityIdField;
-				do {
-					if ((*(char*) ((int) p - 2) == 6 || *(char*) ((int) p - 2) == 7) && *p != slot->entity_id.s32) {
-						for (i = 0; i < 4; i++) {
-							if (*p == *(int*) (found[i] + 4)) {
-								if (i < 4) {
-									he_MessageBoxQuickjump(
-										*p,
-										-1,
-										text1,
-										0,
-										0x5ec,
-										*(int*) (obj + 1),
-										-1,
-										0,
-										str_empty
-									);
-								}
-								break;
-							}
-						}
-					}
-					p = (int*) ((int) p + 0x87 * 4);
-				} while ((int) p < (int) &gm_EntityIdField + 0x65400);
-			}
-		}
-		break;
-	}
-	case 0x6a6f696e: {
-		char* e;
-
-		e = (char*) gm_LookupEntityRecordById(id);
-		if (e != 0) {
-			io_FormatTextBuffer(text1, 0x189b, obj, *(unsigned short*) e);
-			for (i = 0; i < n; i++) {
-				if (found[i][2] == 6 || found[i][2] == 7) {
-					he_MessageBoxQuickjump(
-						*(int*) (found[i] + 4),
-						-1,
-						text1,
-						0,
-						0x5ec,
-						*(int*) (obj + 1),
-						-1,
-						0,
-						str_empty
-					);
-				}
-			}
-			if (slot->entity_state.c == 6 || slot->entity_state.c == 7) {
-				if (n + 1 == 4) {
-					char b1[0x100];
-					char b2[0x100];
-
-					io_FormatTextBuffer(b2, 0x1894, obj, *(unsigned short*) e);
-					io_FormatTextBuffer(b1, 0x1896);
-					io_FormatTextBuffer(text1, (int) "%s%s", b2, b1);
-				}
-				else {
-					io_FormatTextBuffer(text1, 0x1894, obj, *(unsigned short*) e);
-				}
-				he_MessageBoxQuickjump(slot->entity_id.s32, -1, text1, 0, 0x5ec, *(int*) (obj + 1), -1, 0, str_empty);
-				return;
-			}
-		}
-		break;
-	}
-	case 0x636c6572: {
-		io_FormatTextBuffer(text1, 0x189d, obj);
-		for (i = 0; i < n; i++) {
-			if (found[i][2] == 6 || found[i][2] == 7) {
-				he_MessageBoxQuickjump(
-					*(int*) (found[i] + 4),
-					-1,
-					text1,
-					0,
-					0x5ec,
-					*(int*) (obj + 1),
-					-1,
-					0,
-					str_empty
-				);
-			}
-		}
-		return;
-		break;
-	}
-	case 0x65786563: {
-		char* e;
-
-		fh = gm_GetSeasonPrice(0x17a, gm_ActiveTownIndex);
-		fy = gm_GetSeasonPrice(0x179, gm_ActiveTownIndex);
-		step = (fh + fy);
-		total = 0;
-		io_FormatTextBuffer(text1, 0x189a, obj, step);
-		for (i = 0; i < n; i++) {
-			e = found[i];
-			cm_RequestTransferCurrencyNoKill(slot->entity_id.s32, *(int*) (e + 4), gm_ActiveTownIndex, step);
-			total += step;
-			if (e[2] == 6 || e[2] == 7) {
-				he_MessageBoxQuickjump(*(int*) (e + 4), -1, text1, 0, 0x5ec, *(int*) (obj + 1), -1, 0, str_empty);
-			}
-			cm_RequestCopyEntityData(slot->entity_id.s32, *(int*) (e + 4), 3, 1);
-			cm_RequestCopyEntityData(*(int*) (e + 4), slot->entity_id.s32, 3, 1);
-		}
-		if (slot->entity_state.c == 6 || slot->entity_state.c == 7) {
-			io_FormatTextBuffer(text1, 0x1893, obj, total);
-			he_MessageBoxQuickjump(slot->entity_id.s32, -1, text1, 0, 0x5ec, *(int*) (obj + 1), -1, 0, str_empty);
-		}
-		for (i = 0; i < n; i++) {
-			for (j = 0; j < n; j++) {
-				if (i != j) {
-					cm_RequestCopyEntityData(*(int*) (found[i] + 4), *(int*) (found[j] + 4), 3, 1);
-					cm_RequestCopyEntityData(*(int*) (found[j] + 4), *(int*) (found[i] + 4), 3, 1);
-				}
-			}
-		}
-		return;
-	}
-	case 0x6e657720: {
-		int* p;
-
-		io_FormatTextBuffer(text1, 0x1898, obj);
-		p = (int*) &gm_EntityIdField;
-		do {
-			if ((*(char*) ((int) p - 2) == 6 || *(char*) ((int) p - 2) == 7) && *p != slot->entity_id.s32) {
-				he_MessageBoxQuickjump(*p, -1, text1, 0, 0x5ec, *(int*) (obj + 1), -1, 0, str_empty);
-			}
-			p = (int*) ((int) p + 0x87 * 4);
-		} while ((int) p < (int) &gm_EntityIdField + 0x65400);
-		return;
-	}
-	}
-	return;
-}
-#undef he_MessageBoxQuickjump
-
-#endif
-
-#if !defined(REBREW_GOLD)
-#define he_MessageBoxQuickjump ((void (*)(int, int, char*, int, int, int, int, int, char*)) he_MessageBoxQuickjump)
 /* ADDRESS: GOLDTL 0x00549c50 */
 /* ADDRESS: GOLDDETL 0x00530130 */
 void gm_HandleAllianceCommand(int cmd, int obj, int arr, int id, int extra)
@@ -1882,11 +1514,6 @@ void gm_HandleAllianceCommand(int cmd, int obj, int arr, int id, int extra)
 	return;
 }
 #undef he_MessageBoxQuickjump
-
-#endif
-#if !defined(REBREW_GOLD)
-#define gm_HandleAllianceCommand ((void (*)(int, int, int, int)) gm_HandleAllianceCommand)
-#endif
 /* ADDRESS: GOLDTL 0x0054a210 */
 /* ADDRESS: GOLDDETL 0x005306f0 */
 /* ADDRESS: GOLDDE 0x00542100 */
@@ -1914,7 +1541,7 @@ void he_RunElectionCampaign(char* o)
 		}
 	}
 	((HE_ACTION_RECORD*) o)->pending_command_id = none;
-	gm_ResolveEntityById(&action, 0, 0, *(int*) (o + 0xac));
+	gm_ResolveEntityById((void**) &action, 0, 0, *(int*) (o + 0xac));
 	if (action == 0) {
 		gm_AddTime((pos14_7f4c00*) (o + 0x52), 0, 5, 0);
 		cm_SendSetHE(none, o);
@@ -1931,7 +1558,7 @@ void he_RunElectionCampaign(char* o)
 		if (rec != 0 && rec != (char*) ((int) gm_CityEntity) && *(char*) &((ENTITY_RECORD_VIEW*) rec)->health != 0 &&
 			*(char*) &((ENTITY_RECORD_VIEW*) rec)->entity_type != 0xf) {
 			if (*(int*) (o + 0xc0) == 1) {
-				gm_HandleAllianceCommand(0x6e657720, action, sel, none);
+				((void (*)(int, int, int, int)) gm_HandleAllianceCommand)(0x6e657720, (int) action, (int) sel, none);
 				*(int*) (o + 0xc0) = *(int*) (o + 0xc0) - 1;
 				*(pos14_7f4c00*) (o + 0x52) = gm_GameTime;
 
@@ -1948,7 +1575,7 @@ void he_RunElectionCampaign(char* o)
 				cm_SendSetHE(0, o);
 				return;
 			}
-			gm_HandleAllianceCommand(0x65786563, action, sel, none);
+			((void (*)(int, int, int, int)) gm_HandleAllianceCommand)(0x65786563, (int) action, (int) sel, none);
 			*(pos14_7f4c00*) (o + 0x52) = gm_GameTime;
 
 			gm_AddTime((pos14_7f4c00*) (o + 0x52), 1, 0, 0);
@@ -1979,9 +1606,6 @@ void he_RunElectionCampaign(char* o)
 	*(short*) (o + 0xb4) = gm_RandomMod(4) + 0x13;
 	cm_SendSetHE(0, o);
 }
-#if !defined(REBREW_GOLD)
-#undef gm_HandleAllianceCommand
-#endif
 
 /* ADDRESS: GOLDDETL 0x00530a80 */
 /* ADDRESS: GOLDDE 0x00542490 */
@@ -2464,9 +2088,10 @@ void he_StartSkillDuelEvent(char* entry)
 
 #endif
 
-#if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00543530 */
 /* ADDRESS: GOLDDE 0x005432f0 */
+/* ADDRESS: GOLDTL 0x0054b450 */
+/* ADDRESS: GOLDDETL 0x00531910 */
 void he_RunSkillDuelEvent(char* action_record)
 {
 	float duel_score;
@@ -2515,7 +2140,7 @@ void he_RunSkillDuelEvent(char* action_record)
 			return;
 		}
 		if (he_ActivePromptActorId == *(int*) (*(int*) (duel_action + 0x74) + 8) && d2_DialogButtonAction != -1) {
-			if (d2_DialogButtonAction == 0) {
+			if (d2_DialogButtonAction == ACCEPT_ACTION) {
 				io_FormatTextBuffer(
 					message,
 					0x1764,
@@ -2572,131 +2197,6 @@ void he_RunSkillDuelEvent(char* action_record)
 		he_FreeAction(duel_action);
 	}
 }
-
-#endif
-
-#if !defined(REBREW_GOLD)
-#define he_PostEntityMessage ((void (*)(int, int, void*, int, int, void*)) he_PostEntityMessage)
-/* ADDRESS: GOLDTL 0x0054b450 */
-/* ADDRESS: GOLDDETL 0x00531910 */
-void he_RunSkillDuelEvent(char* action_record)
-{
-	float duel_score;
-	char message[0x100];
-	ENTITY_SLOT* defender_entity;
-	unsigned short* attacker_entity;
-	int attacker_entity_id;
-	ENTITY_SLOT* affected_entity;
-	char* duel_action;
-
-	duel_action = action_record;
-	defender_entity = (ENTITY_SLOT*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) duel_action)->f_ac.s32);
-	attacker_entity = (unsigned short*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) duel_action)->f_b0);
-	affected_entity = (ENTITY_SLOT*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) duel_action)->f_b4.s32);
-	if (((HE_ACTION_RECORD*) duel_action)->action_state == -2 || defender_entity == 0 || attacker_entity == 0 ||
-		affected_entity == 0) {
-		he_FreeAction(duel_action);
-		if (*(int*) (duel_action + 0x74) != 0) {
-			d2_CloseActionPopup(duel_action);
-		}
-		return;
-	}
-	if (((HE_ACTION_RECORD*) duel_action)->action_state == -1 ||
-		(affected_entity->entity_state.c != 6 && affected_entity->entity_state.c != 7)) {
-		((HE_ACTION_RECORD*) duel_action)->action_state = 2;
-	}
-	switch (((HE_ACTION_RECORD*) duel_action)->action_state) {
-	case 0:
-		d2_CreateActionPopupSlot(duel_action, 0, 0, "Berufe\\Messagebox_Meisterpruefung", 0x5ec);
-		if (*(int*) (duel_action + 0x74) == 0) {
-			he_FreeAction(duel_action);
-			return;
-		}
-		d2_SetForm(*(int*) (*(int*) (duel_action + 0x74) + 8), 0);
-		io_AppendText((char*) (0x1763), *attacker_entity, defender_entity->entity_index.u16);
-		*(pos14_7f4c00*) (duel_action + 0x44) = gm_GameTime;
-		*(pos14_7f4c00*) (duel_action + 0x52) = gm_GameTime;
-		gm_AddTime(duel_action + 0x52, 0x18, 0, 0);
-		d3snd_PlaySoundEffect(-7, 0, "_NACHRICHTEN_HS_20", 0);
-		(((HE_ACTION_RECORD*) duel_action)->action_state)++;
-		return;
-	case 1:
-		if (gm_CompareGameTime((void*) &gm_GameTime, action_record + 0x52) > 0) {
-			d2_CloseActionPopup(duel_action);
-			((HE_ACTION_RECORD*) duel_action)->action_state = 2;
-			return;
-		}
-		if (he_ActivePromptActorId == *(int*) (*(int*) (duel_action + 0x74) + 8) && *&d2_DialogButtonAction != -1) {
-			if (*&d2_DialogButtonAction == 2) {
-				io_FormatTextBuffer(
-					(int) message,
-					0x1764,
-					affected_entity->entity_index.u16,
-					defender_entity->entity_index.u16
-				);
-				he_PostEntityMessage(
-					*(int*) (attacker_entity + 2),
-					*(int*) (attacker_entity + 2),
-					message,
-					0,
-					0x5fa,
-					0
-				);
-				cm_RequestCopyEntityData(defender_entity->entity_id.s32, affected_entity->entity_id.s32, -0x14, 1);
-			}
-			else if (*&d2_DialogButtonAction == 1) {
-				io_FormatTextBuffer(
-					(int) message,
-					0x1765,
-					affected_entity->entity_index.u16,
-					defender_entity->entity_index.u16
-				);
-				he_PostEntityMessage(
-					*(int*) (attacker_entity + 2),
-					*(int*) (attacker_entity + 2),
-					message,
-					0,
-					0x5fa,
-					0
-				);
-				cm_RequestCopyEntityData(*(int*) (attacker_entity + 2), affected_entity->entity_id.s32, -0xf, 1);
-				cm_RequestCopyEntityData(affected_entity->entity_id.s32, *(int*) (attacker_entity + 2), -0xf, 1);
-			}
-			d2_CloseActionPopup(duel_action);
-			he_FreeAction(duel_action);
-			return;
-		}
-		return;
-	case 2:
-		duel_score = gm_CalcSkillDuelScore((char*) attacker_entity, (char*) defender_entity, 4);
-		if (1.0f <= gm_RandomFloat01() + duel_score) {
-			io_FormatTextBuffer(
-				(int) message,
-				0x1764,
-				affected_entity->entity_index.u16,
-				defender_entity->entity_index.u16
-			);
-			attacker_entity_id = *(int*) (attacker_entity + 2);
-			he_PostEntityMessage(attacker_entity_id, attacker_entity_id, message, 0, 0x5fa, 0);
-			cm_RequestCopyEntityData(defender_entity->entity_id.s32, affected_entity->entity_id.s32, -0x14, 1);
-		}
-		else {
-			io_FormatTextBuffer(
-				(int) message,
-				0x1765,
-				affected_entity->entity_index.u16,
-				defender_entity->entity_index.u16
-			);
-			he_PostEntityMessage(*(int*) (attacker_entity + 2), *(int*) (attacker_entity + 2), message, 0, 0x5fa, 0);
-			cm_RequestCopyEntityData(*(int*) (attacker_entity + 2), affected_entity->entity_id.s32, -0xf, 1);
-			cm_RequestCopyEntityData(affected_entity->entity_id.s32, *(int*) (attacker_entity + 2), -0xf, 1);
-		}
-		he_FreeAction(duel_action);
-	}
-}
-#undef he_PostEntityMessage
-
-#endif
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 void he_StartFreeAction(void* u)
@@ -3009,7 +2509,7 @@ void he_RunInvitation(char* action)
 		if (*&d2_DialogButtonAction == -1) {
 			return;
 		}
-		if (*&d2_DialogButtonAction == INVITATION_ACCEPT_ACTION) {
+		if (*&d2_DialogButtonAction == ACCEPT_ACTION) {
 			if (((HE_ACTION_RECORD*) invitation_action)->f_bc == 0) {
 				for (idx = 0; idx < 4; idx++) {
 					if (*(int*) (guest_list_object + 0x1c + idx * 4) == guest_entity->entity_id.s32) {
@@ -3274,8 +2774,8 @@ void he_RollTripletEventScores(char* action, unsigned short* first_ent, unsigned
 	float total_wealth;
 
 	half = amt_GetEffectiveRoleLevel(*first_ent, 0) / 2;
-	wealth_a = MAX(gm_CalcPersonWealth(*first_ent), 32000);
-	wealth_b = MAX(gm_CalcPersonWealth(*second_ent), 32000);
+	wealth_a = ((gm_CalcPersonWealth(*first_ent)) > (32000) ? (gm_CalcPersonWealth(*first_ent)) : (32000));
+	wealth_b = ((gm_CalcPersonWealth(*second_ent)) > (32000) ? (gm_CalcPersonWealth(*second_ent)) : (32000));
 	for (i = 0; i < 12; i++) {
 		arr[i] = i + half;
 	}
@@ -3451,13 +2951,13 @@ void he_RunCourtship(char* action_record)
 			goto Lsend;
 		}
 		if (eignung == 1) {
-			action_record[COURTSHIP_REQUIRED_STEPS_OFFSET] = gm_CalcWerbungSteps(
+			action_record[0xb9] = gm_CalcWerbungSteps(
 				((HE_ACTION_RECORD*) action_record)->f_ac.s32,
 				((HE_ACTION_RECORD*) action_record)->f_b0
 			);
-			action_record[COURTSHIP_COMPLETED_STEPS_OFFSET] = action_record[COURTSHIP_COMPLETED_STEPS_OFFSET] + 1;
+			action_record[0xb8] = action_record[0xb8] + 1;
 		}
-		if (action_record[COURTSHIP_COMPLETED_STEPS_OFFSET] >= action_record[COURTSHIP_REQUIRED_STEPS_OFFSET]) {
+		if (action_record[0xb8] >= action_record[0xb9]) {
 			*(pos14_7f4c00*) (action_record + 0x52) = gm_GameTime;
 			gm_AddTime((pos14_7f4c00*) (action_record + 0x52), 0, 2, 0);
 			((HE_ACTION_RECORD*) action_record)->pending_command_id = cm_SendSetHE(1, action_record);
@@ -3465,8 +2965,7 @@ void he_RunCourtship(char* action_record)
 		}
 		if (werber->entity_state.u8 == 6) {
 			io_FormatTextBuffer(zeile_buf, 0x1cf3);
-			rest_schritte = (int) action_record[COURTSHIP_REQUIRED_STEPS_OFFSET] -
-							(int) action_record[COURTSHIP_COMPLETED_STEPS_OFFSET];
+			rest_schritte = (int) action_record[0xb9] - (int) action_record[0xb8];
 			io_FormatTextBuffer(
 				zeile_buf + strlen(zeile_buf),
 				0x1cf4,
@@ -3478,11 +2977,10 @@ void he_RunCourtship(char* action_record)
 			he_PostEntityMessage(werber->entity_id.s32, werber->entity_id.s32, zeile_buf, 0, 0x5f4, 0);
 		}
 		else if (werber->entity_state.u8 == 5) {
-			action_record[COURTSHIP_COMPLETED_STEPS_OFFSET] =
-				action_record[COURTSHIP_COMPLETED_STEPS_OFFSET] + (char) gm_RandomMod(2) + 1;
+			action_record[0xb8] = action_record[0xb8] + (char) gm_RandomMod(2) + 1;
 		}
 		else if (gm_RandomMod(4) == 0) {
-			action_record[COURTSHIP_COMPLETED_STEPS_OFFSET] = action_record[COURTSHIP_COMPLETED_STEPS_OFFSET] + 1;
+			action_record[0xb8] = action_record[0xb8] + 1;
 		}
 		*(pos14_7f4c00*) (action_record + 0x52) = gm_GameTime;
 		gm_AddTime((pos14_7f4c00*) (action_record + 0x52), 0x18, 0, 0);
@@ -4078,7 +3576,7 @@ void he_RunRazzia(char* e)
 							-1,
 							0,
 							0,
-							(char*) ADDR_6A5AD8
+							(char*) ((int) "Razzia")
 						);
 					}
 					else {
@@ -4122,7 +3620,7 @@ void he_RunRazzia(char* e)
 							*(int*) (slot + 2),
 							0,
 							0,
-							(char*) ADDR_6A5AD8
+							(char*) ((int) "Razzia")
 						);
 						he_AssignActionSlot(own, 0, u->entity_index.u16, e);
 					}
@@ -4228,7 +3726,8 @@ void he_RunRazzia(char* e)
 					i++;
 				} while (i < 16);
 				i = 0;
-				for (p = (char*) ADDR_7F4E0C; (int) p < ADDR_85A20C; p += sizeof(ENTITY_RECORD)) {
+				for (p = (char*) ((int) gm_EntitySlotTable + 0x16c); (int) p < ((int) gm_EntitySlotTable + 0x6556c);
+					 p += sizeof(ENTITY_RECORD)) {
 					if (i >= 0x10 || i >= 6) {
 						break;
 					}
@@ -4375,7 +3874,7 @@ void he_RunRazzia(char* e)
 							*(int*) (slot + 2),
 							0,
 							0,
-							(char*) ADDR_6A5AD8
+							(char*) ((int) "Razzia")
 						);
 						he_AssignActionSlot(own, 0, ((ENTITY_SLOT*) u)->entity_index.u16, 0);
 					}
@@ -4641,7 +4140,7 @@ void he_RunDuellIntro(char* o)
 			if (d2_DialogButtonAction == -1) {
 				return;
 			}
-			if (d2_DialogButtonAction == DUELL_ACCEPT_BUTTON) {
+			if (d2_DialogButtonAction == ACCEPT_ACTION) {
 				he_AcceptDuell(duel_action, first_duelist, second_duelist);
 			}
 			else if (d2_DialogButtonAction == 1) {
@@ -4661,7 +4160,11 @@ void he_RunDuellIntro(char* o)
 				d2_SetForm(*(int*) (*(int*) (o + 0x74) + 8), 2);
 				s.e = first_duelist;
 				if (d2_BuildPersonStatusDesc(&s) != 0) {
-					d2_DrawPersonTile(DUELL_WINDOW_WIDTH / 2 - 0x28, 0, d2_CurrentWindowId, &s);
+#if defined(REBREW_GOLD)
+					d2_DrawPersonTile((*(short*) (d2_CurrentWindow + 8)) / 2 - 0x28, 0, d2_CurrentWindowId, &s);
+#else
+					d2_DrawPersonTile((*(int*) (d2_CurrentWindow + 0xc)) / 2 - 0x28, 0, d2_CurrentWindowId, &s);
+#endif
 					((D2_CONTROL_TL*) d2_Controls)[s.tile].value_05c = 1;
 					((D2_CONTROL_TL*) d2_Controls)[s.tile].flags_1d0 = 3;
 					((D2_CONTROL_TL*) d2_Controls)[s.tile].associated_object = s.e;
@@ -4848,21 +4351,17 @@ void he_RunDuellCutscene(Order_54fd60* o)
 			if (b != 0) {
 				char msg[0x114];
 				memset(msg, 0, sizeof(msg));
-#define PK ((CM_CUTSCENE_PACKET_04*) msg)
-#define A PK->actor_entity_id = a->id;
-#define S PK->sender_entity_id = *(int*) (gm_EntityIdField + (unsigned short) gm_LocalPlayerSlot * 0x21c);
-#define T PK->target_entity_id = b->id;
-#define K msg[8] = 4;
-#define B msg[0x26] = 0xa2;
-#define M PK->f_14 = -1;
-#define E msg[0x30] = 2;
-#define Z msg[0x7c] = 0;
-#define V *(Stamp_54fd60*) (msg + 0x18) = (*(Stamp_54fd60*) &gm_GameTime);
-#define Y PK->f_18 = (*(int*) &gm_GameTime);
-#define H PK->game_time_hour = (*(int*) &gm_GameTimeHour);
-#define L PK->game_time_slice_dword = gm_GameTimeSliceDword;
-#define W PK->game_time_tail_word = gm_GameTimeTailWord;
-				K B M E S A T Z V gm_AddTime((Stamp_54fd60*) (msg + 0x18), 0, 0x1e, 0);
+				msg[8] = 4;
+				msg[0x26] = 0xa2;
+				((CM_CUTSCENE_PACKET_04*) msg)->f_14 = -1;
+				msg[0x30] = 2;
+				((CM_CUTSCENE_PACKET_04*) msg)->sender_entity_id =
+					*(int*) (gm_EntityIdField + (unsigned short) gm_LocalPlayerSlot * 0x21c);
+				((CM_CUTSCENE_PACKET_04*) msg)->actor_entity_id = a->id;
+				((CM_CUTSCENE_PACKET_04*) msg)->target_entity_id = b->id;
+				msg[0x7c] = 0;
+				*(Stamp_54fd60*) (msg + 0x18) = (*(Stamp_54fd60*) &gm_GameTime);
+				gm_AddTime((Stamp_54fd60*) (msg + 0x18), 0, 0x1e, 0);
 				cm_EnqueueStagedPacket(msg);
 			}
 			cm_RequestChangeBits(a->id, 0x1c8, 4, 0, 0x400);
@@ -4913,20 +4412,6 @@ void he_RunDuellCutscene(Order_54fd60* o)
 #undef gm_EntityIdField
 #endif
 }
-#undef W
-#undef L
-#undef H
-#undef Y
-#undef V
-#undef Z
-#undef E
-#undef M
-#undef B
-#undef K
-#undef T
-#undef S
-#undef A
-#undef PK
 
 /* ADDRESS: GOLDDETL 0x00536540 */
 /* ADDRESS: GOLDDE 0x00547ee0 */
@@ -5125,7 +4610,6 @@ void he_RunEvent053(int a)
 {
 #if defined(REBREW_GOLDDETL)
 #define gm_CityDisplayNames ((char*) ((char*) gm_TownTable + 0x20))
-#else
 #endif
 	char buf[0x800];
 	char msg[0x200];
@@ -5218,7 +4702,7 @@ void he_RunMeisterpruefungPrompt(char* u)
 			if (he_ActivePromptActorId != *(int*) (*(char**) (u + 0x74) + 8) || d2_DialogButtonAction == -1) {
 				return;
 			}
-			if (d2_DialogButtonAction == PROMPT_ACCEPT_ACTION) {
+			if (d2_DialogButtonAction == ACCEPT_ACTION) {
 				cm_RequestMoveCredits(
 					*(int*) (gm_CityEntity + 4),
 					((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) u)->house].entity_id,
@@ -5302,7 +4786,7 @@ void he_RunMeisterpruefungExam(char* u)
 		if (he_ActivePromptActorId != *(int*) (*(char**) (u + 0x74) + 8) || d2_DialogButtonAction == -1) {
 			return;
 		}
-		if (d2_DialogButtonAction == EXAM_ACCEPT_BUTTON) {
+		if (d2_DialogButtonAction == ACCEPT_ACTION) {
 			memset(&m, 0, sizeof(m));
 			v = ((HE_ACTION_RECORD*) u)->f_b0;
 			cm_RequestTransferCurrencyNoKill(
@@ -6014,8 +5498,8 @@ void he_AllocTalentBoost(char* obj)
 
 	idx = ((HE_ACTION_RECORD*) obj)->house;
 	type = ((HE_ACTION_RECORD*) obj)->f_ac.u8[2];
-	shade = *(unsigned char*) (type + idx * 0x21c + TB_SHADE_TABLE);
-	if (*(float*) TB_SHADE_LIMIT <= (float) shade) {
+	shade = *(unsigned char*) (type + idx * 0x21c + ((int) gm_EntitySlotTable + 0x80));
+	if (*(float*) ((int) &flt_252_0) <= (float) shade) {
 		he_FreeAction(obj);
 		return;
 	}
@@ -6030,7 +5514,7 @@ void he_AllocTalentBoost(char* obj)
 		}
 		idx = ((HE_ACTION_RECORD*) obj)->house;
 		type = ((HE_ACTION_RECORD*) obj)->f_ac.u8[2];
-		shade = *(unsigned char*) (type + idx * 0x21c + TB_SHADE_TABLE);
+		shade = *(unsigned char*) (type + idx * 0x21c + ((int) gm_EntitySlotTable + 0x80));
 		t = ((float) shade * 0.023809524f + 1.0f);
 		tilt = t;
 		tilt = (tilt + 2);
@@ -6556,7 +6040,8 @@ void he_RunTaschendieb(int event)
 	int source_entity;
 	int i;
 
-	elapsed_minutes_or_credit_amount = gm_GetElapsedMinutes((char*) event + 0xc4, (char*) ADDR_7F4C00);
+	elapsed_minutes_or_credit_amount =
+		gm_GetElapsedMinutes((pos14_7f4c00*) ((char*) event + 0xc4), (pos14_7f4c00*) ((int) &gm_GameTime));
 	victim_entity_or_total_yield = 0;
 	thief_index_or_remaining_count = 0;
 	thief_entity_or_converted_amount = 0;
@@ -6565,7 +6050,8 @@ void he_RunTaschendieb(int event)
 	source_entity = acting_entity;
 	if (building_or_skill_or_search_budget != 0 &&
 		*(unsigned short*) (building_or_skill_or_search_budget + 0x27) != 0xffff) {
-		acting_entity = *(unsigned short*) (building_or_skill_or_search_budget + 0x27) * 0x21c + ADDR_7F4CA0;
+		acting_entity =
+			*(unsigned short*) (building_or_skill_or_search_budget + 0x27) * 0x21c + ((int) gm_EntitySlotTable);
 		source_entity = acting_entity;
 	}
 	if (((HE_ACTION_RECORD*) event)->action_state != -2 && acting_entity != 0) {
@@ -6620,15 +6106,20 @@ void he_RunTaschendieb(int event)
 					do {
 						slot_offset_or_attempts_or_tech_bonus = gm_RandomMod(0x300) & 0xffff;
 						building_or_skill_or_search_budget -= 1;
-						if (*(unsigned short*) (slot_offset_or_attempts_or_tech_bonus * 0x21c + ADDR_7F4CA0) !=
-								0xffff &&
-							*(unsigned char*) (slot_offset_or_attempts_or_tech_bonus * 0x21c + ADDR_7F4CA8) > 0 &&
-							*(unsigned char*) (slot_offset_or_attempts_or_tech_bonus * 0x21c + ADDR_7F4CA2) < 10 &&
-							*(char*) (slot_offset_or_attempts_or_tech_bonus * 0x21c + ADDR_7F4E05) != 2 &&
-							*(char*) (slot_offset_or_attempts_or_tech_bonus * 0x21c + ADDR_7F4E05) != 1 &&
-							*(int*) (slot_offset_or_attempts_or_tech_bonus * 0x21c + ADDR_7F4CA4) !=
-								*(int*) (source_entity + 4) &&
-							(victim_entity_or_total_yield = slot_offset_or_attempts_or_tech_bonus * 0x21c + ADDR_7F4CA0,
+						if (*(unsigned short*) (slot_offset_or_attempts_or_tech_bonus * 0x21c +
+												((int) gm_EntitySlotTable)) != 0xffff &&
+							*(unsigned char*) (slot_offset_or_attempts_or_tech_bonus * 0x21c +
+											   ((int) (gm_EntitySlotTable + 8))) > 0 &&
+							*(unsigned char*) (slot_offset_or_attempts_or_tech_bonus * 0x21c +
+											   ((int) (gm_EntitySlotTable + 2))) < 10 &&
+							*(char*) (slot_offset_or_attempts_or_tech_bonus * 0x21c +
+									  ((int) (gm_EntitySlotTable + 0x165))) != 2 &&
+							*(char*) (slot_offset_or_attempts_or_tech_bonus * 0x21c +
+									  ((int) (gm_EntitySlotTable + 0x165))) != 1 &&
+							*(int*) (slot_offset_or_attempts_or_tech_bonus * 0x21c +
+									 ((int) (gm_EntitySlotTable + 4))) != *(int*) (source_entity + 4) &&
+							(victim_entity_or_total_yield =
+								 slot_offset_or_attempts_or_tech_bonus * 0x21c + ((int) gm_EntitySlotTable),
 							 gm_AccumulateTyped2(victim_entity_or_total_yield) < elapsed_minutes_or_credit_amount)) {
 							victim_entity_or_total_yield = 0;
 						}
@@ -6861,7 +6352,7 @@ void he_RunSchutzgeldDialog(int dlg, int unused1, int unused2)
 			t.b0 = 6;
 			t.b1c0 = 0;
 		}
-		if (d2_DialogButtonAction == SCHUTZGELD_ACCEPT_ACTION) {
+		if (d2_DialogButtonAction == ACCEPT_ACTION) {
 			((HE_ACTION_RECORD*) dlg)->action_state = 3;
 			*(Pos14*) (((int) actor) + 0x52) = t;
 			actor->f_b8 = 1;
@@ -6986,7 +6477,7 @@ void he_RunSchutzgeld(char* self)
 		}
 		((HE_ACTION_RECORD*) self)->f_b4.s32 = (gm_CalculateGebaeudeValue((char*) p, 100) * 0.065f);
 		slotofs = p->slot_index.u16 * 0x21c;
-		kind = *(unsigned char*) (slotofs + SCHUTZGELD_SLOT_KIND);
+		kind = *(unsigned char*) (slotofs + ((unsigned long) &gm_SlotTableKindView));
 		if (kind != 6 && kind != 7) {
 			*(pos14_7f4c00*) (self + 0x52) = (*&gm_GameTime);
 			gm_AddTime((pos14_7f4c00*) (self + 0x52), 0, (gm_RandomMod(0x10) & 0xffff) + 2, 0);
@@ -6996,8 +6487,9 @@ void he_RunSchutzgeld(char* self)
 			}
 			else {
 				slotofs = p->slot_index.u16 * 0x21c;
-				if (*(unsigned char*) (slotofs + SCHUTZGELD_SLOT_CLASS) == 11 ||
-					*(float*) (slotofs + SCHUTZGELD_SLOT_CHANCE) * 0.001f > gm_RandomFloat01()) {
+				if (*(unsigned char*) (slotofs + (((unsigned long) &gm_SlotTableKindView) + 0x12e)) == 11 ||
+					*(float*) (slotofs + (((unsigned long) &gm_SlotTableKindView) + 0x112)) * 0.001f >
+						gm_RandomFloat01()) {
 					((HE_ACTION_RECORD*) self)->f_b8 = 1;
 				}
 				else {
@@ -7011,7 +6503,7 @@ void he_RunSchutzgeld(char* self)
 			Msg553490 msg;
 
 			memset(&msg, 0, sizeof(msg));
-			msg.seed = *(int*) (slotofs + SCHUTZGELD_OWNER_FIELD);
+			msg.seed = *(int*) (slotofs + ((unsigned long) &gm_EntityIdField));
 			msg.id = p->entity_id.s32;
 			msg.type = 0x63;
 			msg.code = 9;
@@ -7029,8 +6521,8 @@ void he_RunSchutzgeld(char* self)
 		if (((HE_ACTION_RECORD*) self)->f_b8 == 1) {
 			cm_RequestChangeBits(p->entity_id.s32, 0x5a, 2, 0x100, 0);
 			cm_RequestTransferCurrencyNoKill(
-				*(int*) (((HE_ACTION_RECORD*) self)->house * 0x21c + SCHUTZGELD_OWNER_FIELD),
-				*(int*) (p->slot_index.u16 * 0x21c + SCHUTZGELD_OWNER_FIELD),
+				*(int*) (((HE_ACTION_RECORD*) self)->house * 0x21c + ((unsigned long) &gm_EntityIdField)),
+				*(int*) (p->slot_index.u16 * 0x21c + ((unsigned long) &gm_EntityIdField)),
 				0,
 				((HE_ACTION_RECORD*) self)->f_b4.s32
 			);
@@ -7044,7 +6536,7 @@ void he_RunSchutzgeld(char* self)
 			((HE_ACTION_RECORD*) self)->action_state = step;
 			((HE_ACTION_RECORD*) self)->pending_command_id = cm_SendSetHE(step, self);
 			io_FormatTextBuffer(buf, 0x1a8d, p->slot_index.u16, p, ((HE_ACTION_RECORD*) self)->f_b4.s32);
-			i = *(int*) (((HE_ACTION_RECORD*) self)->house * 0x21c + SCHUTZGELD_OWNER_FIELD);
+			i = *(int*) (((HE_ACTION_RECORD*) self)->house * 0x21c + ((unsigned long) &gm_EntityIdField));
 			he_PostEntityMessage(i, i, buf, 0, 0x5f3, "_NACHRICHTEN_HS_84");
 			return;
 		}
@@ -7054,7 +6546,7 @@ void he_RunSchutzgeld(char* self)
 			((HE_ACTION_RECORD*) self)->action_state = step;
 			((HE_ACTION_RECORD*) self)->pending_command_id = cm_SendSetHE(step, self);
 			io_FormatTextBuffer(buf, 0x1a8e, p->slot_index.u16, p);
-			i = *(int*) (((HE_ACTION_RECORD*) self)->house * 0x21c + SCHUTZGELD_OWNER_FIELD);
+			i = *(int*) (((HE_ACTION_RECORD*) self)->house * 0x21c + ((unsigned long) &gm_EntityIdField));
 			he_PostEntityMessage(i, i, buf, 0, 0x5f3, "_NACHRICHTEN_HS_85");
 			return;
 		}
@@ -7064,16 +6556,16 @@ void he_RunSchutzgeld(char* self)
 			((HE_ACTION_RECORD*) self)->action_state = step;
 			((HE_ACTION_RECORD*) self)->pending_command_id = cm_SendSetHE(step, self);
 			io_FormatTextBuffer(buf, 0x1a8f, p->slot_index.u16, p);
-			i = *(int*) (((HE_ACTION_RECORD*) self)->house * 0x21c + SCHUTZGELD_OWNER_FIELD);
+			i = *(int*) (((HE_ACTION_RECORD*) self)->house * 0x21c + ((unsigned long) &gm_EntityIdField));
 			he_PostEntityMessage(i, i, buf, 0, 0x5f3, "_NACHRICHTEN_HS_85");
 			return;
 		}
 	case 4:
 		if (((HE_ACTION_RECORD*) self)->f_b8 == 1) {
 			io_FormatTextBuffer(buf, 0x1a90, p);
-			i = *(int*) (((HE_ACTION_RECORD*) self)->house * 0x21c + SCHUTZGELD_OWNER_FIELD);
+			i = *(int*) (((HE_ACTION_RECORD*) self)->house * 0x21c + ((unsigned long) &gm_EntityIdField));
 			he_PostEntityMessage(i, i, buf, 0, 0x5f3, 0);
-			i = *(int*) (p->slot_index.u16 * 0x21c + SCHUTZGELD_OWNER_FIELD);
+			i = *(int*) (p->slot_index.u16 * 0x21c + ((unsigned long) &gm_EntityIdField));
 			he_PostEntityMessage(i, i, buf, 0, 0x5f3, 0);
 		}
 		((void (*)(char*, int, int, int)) he_AssignActionSlot)((char*) p, 0, ent->entity_index.u16, 0);
@@ -7284,7 +6776,7 @@ void he_RunUmlandPatrol(char* obj)
 				if (rec != 0 && *(int*) (rec + 0x184) != 0) {
 					he_AssignActionSlot(0, 0, *(unsigned short*) rec, (unsigned char*) obj);
 					cm_SendCancelCharacterActions(*(int*) (rec + 4));
-					ch_StartMovement(*(int*) (rec + 4), -1, -1, obj + 0xac, 1, (char*) ADDR_6A5C7C);
+					ch_StartMovement(*(int*) (rec + 4), -1, -1, (int) (obj + 0xac), 1, (char*) ((int) "Patrol"));
 				}
 				iter += 4;
 			}
@@ -7429,7 +6921,7 @@ void he_RunUmlandPatrol(char* obj)
 						((HE_ACTION_RECORD*) obj)->f_d0.s32,
 						0,
 						0,
-						(char*) ADDR_6A5C7C
+						(char*) ((int) "Patrol")
 					);
 				}
 				iter += 4;
@@ -7465,9 +6957,7 @@ void he_InitTimedActionState(char* p)
 	*(int*) (p + 0xb4) = z;
 }
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 /* ADDRESS: GOLDDETL 0x0053ab20 */
 void he_StartSimUnfall(char* e)
 {
@@ -7564,7 +7054,10 @@ void RunSimUnfall(char* s)
 			r = gm_GetBuildingTechEffect(((Player_RunSimUnfall*) gm_EntitySlotTable)[idx].home, 2, 1);
 			x = r * 0.0125f;
 			if (25.0f - 20.0f * x > f) {
-				y = MINV(MAXV(2.0f - x, 0.0f), 2.0f);
+				y =
+					(((((2.0f - x) > (0.0f)) ? (2.0f - x) : (0.0f))) < (2.0f)
+						 ? ((((2.0f - x) > (0.0f)) ? (2.0f - x) : (0.0f)))
+						 : (2.0f));
 				f = gm_ApplyEntityHealthDelta(idx, -50 - gm_RandomMod((y * 255.0f + 1.0f)));
 				he_HandleAccidentOutcome(
 					(int) s,
@@ -7971,11 +7464,7 @@ void he_RunTitleGrantEvent(char* obj)
 		if (he_ActivePromptActorId != *(int*) (h + 8) && d2_UiActionModalActive == 0) {
 			return;
 		}
-#if defined(REBREW_GOLD)
-		if (d2_DialogButtonAction == 0) {
-#else
-		if (d2_DialogButtonAction == 2) {
-#endif
+		if (d2_DialogButtonAction == ACCEPT_ACTION) {
 			d2_CloseActionPopup(obj);
 			he_FreeAction(obj);
 			return;
@@ -8040,9 +7529,6 @@ void gm_SimulateWirtshaus(char* action)
 		char* p8;
 	} ent[16];
 	int pr[3];
-#define v pr[2]
-#define x1 pr[1]
-#define y1 pr[0]
 	int count;
 	int dst;
 	int idx;
@@ -8051,8 +7537,6 @@ void gm_SimulateWirtshaus(char* action)
 		int a;
 		int b;
 	} we;
-#define w we.a
-#define end we.b
 	int i;
 	int k;
 	OBJECT_INSTANCE* q;
@@ -8114,17 +7598,17 @@ void gm_SimulateWirtshaus(char* action)
 		return;
 	}
 	i = ((HE_ACTION_RECORD*) action)->f_ac.s32;
-	end = i + 0x180;
-	for (; i < end; i++) {
+	we.b = i + 0x180;
+	for (; i < we.b; i++) {
 		if (gm_FindMatchingSimEntry((short*) ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[i]), (int*) ent, &idx) !=
 			0) {
-			x1 = (gm_GetSeasonPrice(0x179, (*(char*) &gm_ActiveTownIndex)) * 1.5);
-			y1 = (gm_GetSeasonPrice(0x17a, (*(char*) &gm_ActiveTownIndex)) * 1.5);
-			v = ((int (*)(unsigned short)) gm_RandomMod)(4) + 3;
-			w = gm_AccumulateTyped2((int) ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[i]));
-			mx = (x1 > y1) ? x1 : y1;
+			pr[1] = (gm_GetSeasonPrice(0x179, (*(char*) &gm_ActiveTownIndex)) * 1.5);
+			pr[0] = (gm_GetSeasonPrice(0x17a, (*(char*) &gm_ActiveTownIndex)) * 1.5);
+			pr[2] = ((int (*)(unsigned short)) gm_RandomMod)(4) + 3;
+			we.a = gm_AccumulateTyped2((int) ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[i]));
+			mx = (pr[1] > pr[0]) ? pr[1] : pr[0];
 			k = idx;
-			if ((float) w > (float) mx * 0.65f && ent[k].p4 != 0 && ent[k].p8 != 0) {
+			if ((float) we.a > (float) mx * 0.65f && ent[k].p4 != 0 && ent[k].p8 != 0) {
 				if ((unsigned short) gm_RandomMod(2) != 0) {
 					cm_SendLogAction((unsigned int) "SIM_WIRTSHAUS");
 					cm_SendSellObjekt(-1, *(int*) (ent[k].p4 + 6), 0x179, 1, (*(char*) &gm_ActiveTownIndex), 0);
@@ -8132,7 +7616,7 @@ void gm_SimulateWirtshaus(char* action)
 						-1,
 						*(unsigned int*) ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[i] + 4),
 						(*(char*) &gm_ActiveTownIndex),
-						((float) x1 * 0.65f)
+						((float) pr[1] * 0.65f)
 					);
 					cm_RequestTransferCurrencyNoKill(
 						*(unsigned int*) ((char*) &((ENTITY_RECORD*)
@@ -8140,18 +7624,18 @@ void gm_SimulateWirtshaus(char* action)
 										  4),
 						-1,
 						(*(char*) &gm_ActiveTownIndex),
-						x1
+						pr[1]
 					);
 					cm_BeginPacketFieldDelta((int) ent[k].p0, *(int*) (ent[k].p0 + 1));
 					((int (*)(unsigned char, unsigned char, short, void*))
-						 cm_AppendPacketFieldValue)(4, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x65), &x1);
+						 cm_AppendPacketFieldValue)(4, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x65), &pr[1]);
 					((int (*)(unsigned char, unsigned char, short, void*))
-						 cm_AppendPacketFieldValue)(2, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x6b), &v);
+						 cm_AppendPacketFieldValue)(2, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x6b), &pr[2]);
 					cm_RequestChangeAttribute();
 					cm_SendTraceEnd((unsigned int) "SIM_WIRTSHAUS");
 					cm_BeginPacketFieldDelta((int) ent[k].p0, *(int*) (ent[k].p0 + 1));
 					((int (*)(unsigned char, unsigned char, short, void*))
-						 cm_AppendPacketFieldValue)(2, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x69), &v);
+						 cm_AppendPacketFieldValue)(2, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x69), &pr[2]);
 					cm_RequestChangeAttribute();
 				}
 				else {
@@ -8161,7 +7645,7 @@ void gm_SimulateWirtshaus(char* action)
 						-1,
 						*(unsigned int*) ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[i] + 4),
 						(*(char*) &gm_ActiveTownIndex),
-						((float) y1 * 0.65f)
+						((float) pr[0] * 0.65f)
 					);
 					cm_RequestTransferCurrencyNoKill(
 						*(unsigned int*) ((char*) &((ENTITY_RECORD*)
@@ -8169,29 +7653,29 @@ void gm_SimulateWirtshaus(char* action)
 										  4),
 						-1,
 						(*(char*) &gm_ActiveTownIndex),
-						y1
+						pr[0]
 					);
 					cm_BeginPacketFieldDelta((int) ent[k].p0, *(int*) (ent[k].p0 + 1));
 					((int (*)(unsigned char, unsigned char, short, void*))
-						 cm_AppendPacketFieldValue)(4, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x65), &y1);
+						 cm_AppendPacketFieldValue)(4, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x65), &pr[0]);
 					((int (*)(unsigned char, unsigned char, short, void*))
-						 cm_AppendPacketFieldValue)(2, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x6b), &v);
+						 cm_AppendPacketFieldValue)(2, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x6b), &pr[2]);
 					cm_RequestChangeAttribute();
 					cm_SendTraceEnd((unsigned int) "SIM_WIRTSHAUS");
 					cm_BeginPacketFieldDelta((int) ent[k].p0, *(int*) (ent[k].p0 + 1));
 					((int (*)(unsigned char, unsigned char, short, void*))
-						 cm_AppendPacketFieldValue)(2, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x69), &v);
+						 cm_AppendPacketFieldValue)(2, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x69), &pr[2]);
 					cm_RequestChangeAttribute();
 				}
 			}
-			else if (w > x1 && ent[k].p4 != 0) {
+			else if (we.a > pr[1] && ent[k].p4 != 0) {
 				cm_SendLogAction((unsigned int) "SIM_WIRTSHAUS");
 				cm_SendSellObjekt(-1, *(int*) (ent[k].p4 + 6), 0x179, 1, (*(char*) &gm_ActiveTownIndex), 0);
 				cm_RequestTransferCurrencyNoKill(
 					-1,
 					*(unsigned int*) ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[i] + 4),
 					(*(char*) &gm_ActiveTownIndex),
-					((float) x1 * 0.65f)
+					((float) pr[1] * 0.65f)
 				);
 				cm_RequestTransferCurrencyNoKill(
 					*(unsigned int*) ((char*) &((ENTITY_RECORD*)
@@ -8199,21 +7683,21 @@ void gm_SimulateWirtshaus(char* action)
 									  4),
 					-1,
 					(*(char*) &gm_ActiveTownIndex),
-					x1
+					pr[1]
 				);
 				cm_BeginPacketFieldDelta((int) ent[k].p0, *(int*) (ent[k].p0 + 1));
 				((int (*)(unsigned char, unsigned char, short, void*))
-					 cm_AppendPacketFieldValue)(4, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x65), &x1);
+					 cm_AppendPacketFieldValue)(4, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x65), &pr[1]);
 				((int (*)(unsigned char, unsigned char, short, void*))
-					 cm_AppendPacketFieldValue)(2, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x6b), &v);
+					 cm_AppendPacketFieldValue)(2, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x6b), &pr[2]);
 				cm_RequestChangeAttribute();
 				cm_SendTraceEnd((unsigned int) "SIM_WIRTSHAUS");
 				cm_BeginPacketFieldDelta((int) ent[k].p0, *(int*) (ent[k].p0 + 1));
 				((int (*)(unsigned char, unsigned char, short, void*))
-					 cm_AppendPacketFieldValue)(2, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x69), &v);
+					 cm_AppendPacketFieldValue)(2, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x69), &pr[2]);
 				cm_RequestChangeAttribute();
 			}
-			else if (w > y1) {
+			else if (we.a > pr[0]) {
 				if (ent[k].p8 != 0) {
 					cm_SendLogAction((unsigned int) "SIM_WIRTSHAUS");
 					cm_SendSellObjekt(-1, *(int*) (ent[k].p8 + 6), 0x17a, 1, (*(char*) &gm_ActiveTownIndex), 0);
@@ -8221,7 +7705,7 @@ void gm_SimulateWirtshaus(char* action)
 						-1,
 						*(unsigned int*) ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[i] + 4),
 						(*(char*) &gm_ActiveTownIndex),
-						((float) y1 * 0.65f)
+						((float) pr[0] * 0.65f)
 					);
 					cm_RequestTransferCurrencyNoKill(
 						*(unsigned int*) ((char*) &((ENTITY_RECORD*)
@@ -8229,31 +7713,31 @@ void gm_SimulateWirtshaus(char* action)
 										  4),
 						-1,
 						(*(char*) &gm_ActiveTownIndex),
-						y1
+						pr[0]
 					);
 					cm_BeginPacketFieldDelta((int) ent[k].p0, *(int*) (ent[k].p0 + 1));
 					((int (*)(unsigned char, unsigned char, short, void*))
-						 cm_AppendPacketFieldValue)(4, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x65), &y1);
+						 cm_AppendPacketFieldValue)(4, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x65), &pr[0]);
 					((int (*)(unsigned char, unsigned char, short, void*))
-						 cm_AppendPacketFieldValue)(2, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x6b), &v);
+						 cm_AppendPacketFieldValue)(2, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x6b), &pr[2]);
 					cm_RequestChangeAttribute();
 					cm_SendTraceEnd((unsigned int) "SIM_WIRTSHAUS");
 					cm_BeginPacketFieldDelta((int) ent[k].p0, *(int*) (ent[k].p0 + 1));
 					((int (*)(unsigned char, unsigned char, short, void*))
-						 cm_AppendPacketFieldValue)(2, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x69), &v);
+						 cm_AppendPacketFieldValue)(2, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x69), &pr[2]);
 					cm_RequestChangeAttribute();
 				}
-				else if (w > x1) {
+				else if (we.a > pr[1]) {
 					cm_BeginPacketFieldDelta((int) ent[k].p0, *(int*) (ent[k].p0 + 1));
 					((int (*)(unsigned char, unsigned char, short, void*))
-						 cm_AppendPacketFieldValue)(2, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x69), &v);
+						 cm_AppendPacketFieldValue)(2, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x69), &pr[2]);
 					cm_RequestChangeAttribute();
 				}
 			}
 		}
 	}
-	((HE_ACTION_RECORD*) action)->f_ac.s32 = end;
-	if (end >= 0x300) {
+	((HE_ACTION_RECORD*) action)->f_ac.s32 = we.b;
+	if (we.b >= 0x300) {
 		((HE_ACTION_RECORD*) action)->f_ac.s32 = 0;
 		((HE_ACTION_RECORD*) action)->f_b0 = 0;
 		((HE_ACTION_RECORD*) action)->f_52 = ((HE_ACTION_RECORD*) action)->f_52 + 1;
@@ -8263,11 +7747,6 @@ void gm_SimulateWirtshaus(char* action)
 	}
 	gm_AddTime((int*) (action + 0x52), 0, 0xf, 0);
 }
-#undef end
-#undef w
-#undef y1
-#undef x1
-#undef v
 
 /* ADDRESS: GOLDDETL 0x0053bdf0 */
 /* ADDRESS: GOLDDE 0x0054d790 */
@@ -8319,7 +7798,7 @@ void d2_HandleTalentLevelDialog(Panel* p)
 		d2_DialogButtonAction == -1) {
 		return;
 	}
-	if (d2_DialogButtonAction == TALENT_DLG_CLOSE_ACTION) {
+	if (d2_DialogButtonAction == ACCEPT_ACTION) {
 		d2_CloseActionPopup(p);
 		((void (*)(Panel*)) he_FreeAction)(p);
 		return;
@@ -8665,8 +8144,9 @@ void he_RunCityPopulationEvent(char* p)
 			do {
 				key = v * 0x21c;
 				if (*(unsigned short*) (key + gm_EntitySlotTable) != 0xffff &&
-					*(char*) (key + CITY_EVENT_SLOT_008) != 0 && *(key + (char*) ((int*) gm_SlotTableKindView)) == 0 &&
-					*(int*) (key + CITY_EVENT_SLOT_16C) == 0) {
+					*(char*) (key + ((int) gm_EntitySlotTable + 0x8)) != 0 &&
+					*(key + (char*) ((int*) gm_SlotTableKindView)) == 0 &&
+					*(int*) (key + ((int) gm_EntitySlotTable + 0x16c)) == 0) {
 					gm_ApplyEntityHealthDelta(v, -2000);
 					((HE_ACTION_RECORD*) p)->f_ac.s32 += 1;
 					break;
@@ -8700,9 +8180,12 @@ void he_RunCityPopulationEvent(char* p)
 		n = 0x300;
 		do {
 			key = v * 0x21c;
-			if (*(unsigned short*) (key + gm_EntitySlotTable) != 0xffff && *(char*) (key + CITY_EVENT_SLOT_008) != 0 &&
-				((*(key + (char*) ((int*) gm_SlotTableKindView)) == 0 && *(int*) (key + CITY_EVENT_SLOT_170) == 0) ||
-				 (*(key + (char*) ((int*) gm_SlotTableKindView)) == 1 && *(int*) (key + CITY_EVENT_SLOT_170) == 0))) {
+			if (*(unsigned short*) (key + gm_EntitySlotTable) != 0xffff &&
+				*(char*) (key + ((int) gm_EntitySlotTable + 0x8)) != 0 &&
+				((*(key + (char*) ((int*) gm_SlotTableKindView)) == 0 &&
+				  *(int*) (key + ((int) gm_EntitySlotTable + 0x170)) == 0) ||
+				 (*(key + (char*) ((int*) gm_SlotTableKindView)) == 1 &&
+				  *(int*) (key + ((int) gm_EntitySlotTable + 0x170)) == 0))) {
 				found = 0;
 				i = 0x100;
 				idx = gm_RandomMod(0x100);
@@ -9260,7 +8743,10 @@ void he_RunDunkleEcke(char* dlg)
 				((HE_ACTION_RECORD*) dlg_local)->pending_command_id = cm_SendSetHE(3, dlg_local);
 				return;
 			}
-			((HE_ACTION_RECORD*) dlg_local)->f_c0 = MAX(MIN(((HE_ACTION_RECORD*) dlg_local)->f_c0, 3), 0);
+			((HE_ACTION_RECORD*) dlg_local)->f_c0 =
+				(((((HE_ACTION_RECORD*) dlg_local)->f_c0) < (3) ? (((HE_ACTION_RECORD*) dlg_local)->f_c0) : (3)) > (0)
+					 ? ((((HE_ACTION_RECORD*) dlg_local)->f_c0) < (3) ? (((HE_ACTION_RECORD*) dlg_local)->f_c0) : (3))
+					 : (0));
 			if (((HE_ACTION_RECORD*) dlg_local)->f_c0 != 0) {
 				found[0] = -1;
 				found[1] = -1;
@@ -9721,11 +9207,19 @@ int he_SpawnSensenmann(char* action)
 			((HE_ACTION_RECORD*) action_addr)->f_d0.s32 = *(int*) (obj + 0x4c);
 			*(int*) (action_addr + 0xd4) = *(int*) (obj + 0x50);
 			*(int*) (action_addr + 0xd8) = *(int*) (obj + 0x54);
-			*(unsigned char*) (obj + SENS_FLAG0_OFS) = *(unsigned char*) (obj + SENS_FLAG0_OFS) & SENS_FLAG0_AND;
-			*(unsigned char*) (((HE_ACTION_RECORD*) action_addr)->f_c8.s32 + SENS_FLAG1_OFS) =
-				*(unsigned char*) (((HE_ACTION_RECORD*) action_addr)->f_c8.s32 + SENS_FLAG1_OFS) | SENS_FLAG1_OR;
-			*(unsigned char*) (((HE_ACTION_RECORD*) action_addr)->f_c8.s32 + SENS_FLAG2_OFS) =
-				*(unsigned char*) (((HE_ACTION_RECORD*) action_addr)->f_c8.s32 + SENS_FLAG2_OFS) & SENS_FLAG2_AND;
+#if defined(REBREW_GOLD)
+			*(unsigned char*) (obj + 0x211) = *(unsigned char*) (obj + 0x211) & 0xfd;
+			*(unsigned char*) (((HE_ACTION_RECORD*) action_addr)->f_c8.s32 + 0x212) =
+				*(unsigned char*) (((HE_ACTION_RECORD*) action_addr)->f_c8.s32 + 0x212) | 0xc;
+			*(unsigned char*) (((HE_ACTION_RECORD*) action_addr)->f_c8.s32 + 0x213) =
+				*(unsigned char*) (((HE_ACTION_RECORD*) action_addr)->f_c8.s32 + 0x213) & 0xfb;
+#else
+			*(unsigned char*) (obj + 0x214) = *(unsigned char*) (obj + 0x214) & 0x7f;
+			*(unsigned char*) (((HE_ACTION_RECORD*) action_addr)->f_c8.s32 + 0x216) =
+				*(unsigned char*) (((HE_ACTION_RECORD*) action_addr)->f_c8.s32 + 0x216) | 3;
+			*(unsigned char*) (((HE_ACTION_RECORD*) action_addr)->f_c8.s32 + 0x217) =
+				*(unsigned char*) (((HE_ACTION_RECORD*) action_addr)->f_c8.s32 + 0x217) & 0xfe;
+#endif
 			d3_ApplyObjectAnimation(((HE_ACTION_RECORD*) action_addr)->f_c8.s32, "*sensenmann.baf", 1);
 			((HE_ACTION_RECORD*) action_addr)->f_ec = gm_GameTicks;
 			d3_SelectSceneContext(savedContext, 1);
@@ -9754,13 +9248,13 @@ int he_StepSensenmannMove(HE_ACTION_RECORD* action)
 	block = action->f_c8.s32;
 	if (block != 0) {
 		rec = *(int*) (block + 0x1cc);
-		if (rec != 0 && *(int*) (rec + SENSEN_MODEL_READY_OFF) != 0) {
+		if (rec != 0 && *(int*) (rec + SENS_MODEL_OFS) != 0) {
 			gm_ResolveEntityById(&handle, 0, 0, action->f_b4.s32);
 			if (handle != 0) {
 				rec = ((BUILDING_RECORD*) handle)->scene_object.s32;
 				if (rec != 0) {
 					level = *(int*) (rec + 0x1cc);
-					if (level != 0 && *(int*) (level + SENSEN_MODEL_READY_OFF) != 0) {
+					if (level != 0 && *(int*) (level + SENS_MODEL_OFS) != 0) {
 						float pos1[4];
 						float pos2[4];
 						float dir[4];
@@ -9856,14 +9350,13 @@ int he_AimSensenmann(HE_ACTION_RECORD* u)
 	t = d3_CurrentContextIndex;
 	d3_SelectSceneContext(0, 1);
 	c = u->f_c8.p;
-	if (c != 0 && *(char**) (c + 0x1cc) != 0 && *(char**) (*(char**) (c + 0x1cc) + SENSEN_MODEL_READY_OFF) != 0) {
+	if (c != 0 && *(char**) (c + 0x1cc) != 0 && *(char**) (*(char**) (c + 0x1cc) + SENS_MODEL_OFS) != 0) {
 		gm_ResolveEntityById((void**) (&x), 0, 0, u->f_b4.s32);
 		if (x != 0 && x->scene_object.p != 0 && *(char**) (x->scene_object.p + 0x1cc) != 0 &&
-			*(char**) (*(char**) (x->scene_object.p + 0x1cc) + SENSEN_MODEL_READY_OFF) != 0) {
+			*(char**) (*(char**) (x->scene_object.p + 0x1cc) + SENS_MODEL_OFS) != 0) {
 			d3_TransformPoint(x->scene_object.p, x->scene_object.p + 0x4c, &a);
 			a.y =
-				(a.y + *(float*) (*(char**) (*(char**) (x->scene_object.p + 0x1cc) + SENSEN_MODEL_READY_OFF) + 0x1d4)) +
-				80.0f;
+				(a.y + *(float*) (*(char**) (*(char**) (x->scene_object.p + 0x1cc) + SENS_MODEL_OFS) + 0x1d4)) + 80.0f;
 			d3_TransformPoint(u->f_c8.p, u->f_c8.p + 0x4c, &b);
 			d.x = a.x - b.x;
 			d.y = a.y - b.y;
@@ -9912,7 +9405,7 @@ unsigned int he_PlaceSensenmannCamera(HE_ACTION_RECORD* eventRecord)
 	if (view == 0) {
 		goto fail;
 	}
-	if (*(int*) (view + he_VIEW_RENDER_OFFSET) == 0) {
+	if (*(int*) (view + SENS_MODEL_OFS) == 0) {
 		goto fail;
 	}
 	gm_ResolveEntityById((int*) &ent, 0, 0, eventRecord->f_b4.s32);
@@ -9928,13 +9421,13 @@ unsigned int he_PlaceSensenmannCamera(HE_ACTION_RECORD* eventRecord)
 	if (view == 0) {
 		goto fail;
 	}
-	if (*(int*) (view + he_VIEW_RENDER_OFFSET) == 0) {
+	if (*(int*) (view + SENS_MODEL_OFS) == 0) {
 		goto fail;
 	}
 	view = ent->scene_object.p;
 	d3_TransformPoint(view, view + 0x4c, from);
 
-	from[1] = from[1] + *(float*) (*(char**) (*(char**) (ent->scene_object.p + 0x1cc) + he_VIEW_RENDER_OFFSET) + 0x1d4);
+	from[1] = from[1] + *(float*) (*(char**) (*(char**) (ent->scene_object.p + 0x1cc) + SENS_MODEL_OFS) + 0x1d4);
 	from[1] = from[1] + 80.0f;
 
 	d3_TransformPoint(eventRecord->f_c8.p, eventRecord->f_c8.p + 0x4c, to);
@@ -10431,7 +9924,7 @@ void gm_SimulatePoliticians(struct job* job)
 	if (state.record != 0) {
 		int divisor;
 
-		count = (POLITICIAN_RAIN_EFFECT != 0 ? 2 : 0) + (POLITICIAN_SNOW_EFFECT != 0);
+		count = ((gm_HourlyWeatherSlots.rain_effect) != 0 ? 2 : 0) + ((gm_HourlyWeatherSlots.snow_effect) != 0);
 		divisor = (gm_RandomMod(6) & 0xffff) + count + 2;
 		if (gm_IsEntityAtBuilding(entity, state.record) == 0) {
 			return;
@@ -10469,7 +9962,7 @@ void gm_SimulatePoliticians(struct job* job)
 	}
 	job->flags &= 0xef;
 	cm_SendCancelCharacterActions(entity->entity_id.u32);
-	if (POLITICIAN_CHANCE < (float) gm_RandomFloat01()) {
+	if ((0.5f) < (float) gm_RandomFloat01()) {
 		int pick;
 
 		candidate = gm_StartFilteredEntitySearch(1, 5, 0x16);
@@ -10498,10 +9991,10 @@ void gm_SimulatePoliticians(struct job* job)
 		step = (unsigned char) job->pada[0];
 		value = (value + step) % 0x100;
 		do {
-			state.record = (char*) (POLITICIAN_BUILDING_INST + value * 0xa9);
+			state.record = (char*) ((lpGebaeudeINST) + value * 0xa9);
 			if (*(char*) state.record != 0) {
 				bit_lo = 0;
-				prot = (GebProt_559aa0*) POLITICIAN_BUILDING_PROT + (unsigned char) *state.record;
+				prot = (GebProt_559aa0*) (lpGebaeudePROT) + (unsigned char) *state.record;
 				bit_hi = 0;
 				if (prot->type > 0x1f) {
 					bit_hi = 1 << (prot->type - 0x20);
@@ -10527,7 +10020,7 @@ void gm_SimulatePoliticians(struct job* job)
 	job->pada[1] = value;
 	job->item = *(int*) (state.record + 1);
 	job->f8 = (job->f8 + 1);
-	prot = (GebProt_559aa0*) POLITICIAN_BUILDING_PROT + (unsigned char) *state.record;
+	prot = (GebProt_559aa0*) (lpGebaeudePROT) + (unsigned char) *state.record;
 	if (prot->type != 0x16 && prot->type != 7 && prot->type != 0x0f) {
 		ch_StartMovement(job->house, job->item, -1, 0, 1, "Sim Politicians");
 	}
@@ -10784,7 +10277,7 @@ void he_RunMeisterpruefungNoticePrompt(char* u)
 			if (he_ActivePromptActorId != *(int*) (*(char**) (u + 0x74) + 8) || d2_DialogButtonAction == -1) {
 				return;
 			}
-			if (d2_DialogButtonAction == MEISTER_DLG_ACCEPT_ACTION) {
+			if (d2_DialogButtonAction == ACCEPT_ACTION) {
 				o = ((
 					HE_ACTION_RECORD * (*)(int, ...)
 				) he_StartHandlungSearch)(2, 2, ((HE_ACTION_RECORD*) u)->house, 1, ((HE_ACTION_RECORD*) u)->f_b0);
@@ -11176,196 +10669,11 @@ void he_InitTitleAward(char* o)
 	*(int*) (o + 0x70) = 0;
 }
 
-#if defined(REBREW_GOLD)
 #define gm_GameTime (*(int*) &gm_GameTime)
 #define d2_CreateActionPopupSlot ((int (*)(char*, short, short, char*, int)) d2_CreateActionPopupSlot)
 #define d3snd_QueueSound ((int* (*)(int, int, char*, int, int) ) d3snd_QueueSound)
 /* ADDRESS: GOLD 0x00552ef0 */
 /* ADDRESS: GOLDDE 0x00552ca0 */
-void d2_ShowTitleAward(char* o)
-{
-	unsigned short* slot;
-	char* g;
-	char buf[0x200];
-	int state;
-	int st;
-	int code;
-	int kind;
-	int end;
-	int id;
-	char sex;
-
-	slot = (unsigned short*) ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) o)->house]);
-	if (gm_LocalPlayerSlot != ((HE_ACTION_RECORD*) o)->house) {
-		return;
-	}
-	if (gm_InWorldHud == 0) {
-		return;
-	}
-	if (gm_CompareGameTime(o + 0x52, &gm_GameTime) == 1) {
-		return;
-	}
-	g = (char*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) o)->f_bc);
-	state = ((HE_ACTION_RECORD*) o)->action_state;
-	if (state == -2 || state == -1 || *slot == 0xffff || g == 0) {
-		if (*(int*) (o + 0x74)) {
-			d2_CloseActionPopup(o);
-		}
-		he_FreeAction(o);
-		return;
-	}
-	switch (state) {
-	case 0:
-		break;
-	case 1:
-		id = *(int*) (o + 0x74);
-		if (id == 0) {
-			((HE_ACTION_RECORD*) o)->action_state = 0;
-			return;
-		}
-		if (he_ActivePromptActorId != *(int*) (id + 8) && d2_UiActionModalActive == 0) {
-			return;
-		}
-		if (d2_DialogButtonAction == 0) {
-			d2_CloseActionPopup(o);
-			he_FreeAction(o);
-			return;
-		}
-		if (d2_UiActionModalActive == 0) {
-			return;
-		}
-		if (tp_d2_ActiveHudSlot != id) {
-			return;
-		}
-		d2_UiActionModalActive = 0;
-		d2_CloseActionPopup(o);
-		he_FreeAction(o);
-		return;
-	default:
-		return;
-	}
-	if (*(int*) (o + 0x74) == 0) {
-		if (g == (char*) slot) {
-			d2_CreateActionPopupSlot(o, 0, 0, "SPECIAL\\TITEL", 0x5fd);
-		}
-		else {
-			d2_CreateActionPopupSlot(o, 0, 0, "SPECIAL\\TITEL_ANDERE", 0x5fe);
-		}
-	}
-	if (*(int*) (o + 0x74) == 0) {
-		he_FreeAction(o);
-		return;
-	}
-	d2_CenterDialogWindows(*(int*) (*(int*) (o + 0x74) + 8));
-	d2_SetForm(*(int*) (*(int*) (o + 0x74) + 8), 1);
-	if (g == (char*) slot) {
-		kind = 0;
-		if (g[0xd] == 9) {
-			sex = g[9];
-			code = 0x42a9;
-			if (g[9] == 1) {
-				strcpy(buf, "_VERLEIHUNG_REICHSAMT_ANREDE_HS_W_02");
-			}
-			else {
-				strcpy(buf, "_VERLEIHUNG_REICHSAMT_ANREDE_HS_M_02");
-			}
-		}
-		else if (g[0xd] == 8) {
-			sex = g[9];
-			code = 0x42a7;
-			if (g[9] == 1) {
-				strcpy(buf, "_VERLEIHUNG_REICHSAMT_ANREDE_HS_W_01");
-			}
-			else {
-				strcpy(buf, "_VERLEIHUNG_REICHSAMT_ANREDE_HS_M_01");
-			}
-		}
-		else {
-			sex = g[9];
-			code = 0x42a5;
-			if (g[9] == 1) {
-				strcpy(buf, "_VERLEIHUNG_REICHSAMT_ANREDE_HS_W_00");
-			}
-			else {
-				strcpy(buf, "_VERLEIHUNG_REICHSAMT_ANREDE_HS_M_00");
-			}
-		}
-		if (sex == 1) {
-			code += 1;
-		}
-		d3snd_QueueSound(-7, 0, "FanfarePositivHeldenhaftLang", 0, 100);
-		d3snd_QueueSound(-7, 0, buf, 0, 100);
-		if (((HE_ACTION_RECORD*) o)->f_c0 == 0x25) {
-			kind = 0x42ab;
-			if (g[9] == 1) {
-				strcpy(buf, "_VERLEIHUNG_REICHSAMT_WEIBLICH_HS_00");
-			}
-			else {
-				strcpy(buf, "_VERLEIHUNG_REICHSAMT_MAENNLICH_HS_00");
-			}
-		}
-		else if (((HE_ACTION_RECORD*) o)->f_c0 == 0x24) {
-			kind = 0x42af;
-			if (g[9] == 1) {
-				strcpy(buf, "_VERLEIHUNG_REICHSAMT_WEIBLICH_HS_02");
-			}
-			else {
-				strcpy(buf, "_VERLEIHUNG_REICHSAMT_MAENNLICH_HS_02");
-			}
-		}
-		else if (((HE_ACTION_RECORD*) o)->f_c0 == 0x23) {
-			kind = 0x42ad;
-			if (g[9] == 1) {
-				strcpy(buf, "_VERLEIHUNG_REICHSAMT_WEIBLICH_HS_01");
-			}
-			else {
-				strcpy(buf, "_VERLEIHUNG_REICHSAMT_MAENNLICH_HS_01");
-			}
-		}
-		d3snd_QueueSound(-7, 0, buf, 0, 100);
-		d3snd_QueueSound(-7, 0, "MausclickLinks_s_01", -1, 0);
-		if (g[9] == 0) {
-			end = 0x253;
-		}
-		else {
-			end = ((HE_ACTION_RECORD*) o)->f_c0 + 0x27b;
-		}
-		io_AppendText((char*) (kind), code, (int) (o + 0xac), end);
-	}
-	else {
-		st = ((HE_ACTION_RECORD*) o)->f_c0;
-		kind = 0;
-		if (st == 0x25) {
-			kind = 0x42ac;
-		}
-		else if (st == 0x24) {
-			kind = 0x42b0;
-		}
-		else if (st == 0x23) {
-			kind = 0x42ae;
-		}
-		if (g[9] == 0) {
-			end = 0x253;
-		}
-		else {
-			end = st + 0x27b;
-		}
-		io_AppendText((char*) (kind), ((ENTITY_SLOT*) g)->entity_index.u16, end);
-	}
-	d2_SetForm(*(int*) (*(int*) (o + 0x74) + 8), 2);
-	io_AppendText((char*) (0x161c));
-	((HE_ACTION_RECORD*) o)->action_state = 1;
-}
-#undef d3snd_QueueSound
-#undef d2_CreateActionPopupSlot
-#undef gm_GameTime
-
-#endif
-
-#if !defined(REBREW_GOLD)
-#define gm_GameTime (*(int*) &gm_GameTime)
-#define d2_CreateActionPopupSlot ((int (*)(char*, short, short, char*, int)) d2_CreateActionPopupSlot)
-#define d3snd_QueueSound ((int* (*)(int, int, char*, int, int) ) d3snd_QueueSound)
 /* ADDRESS: GOLDTL 0x0055b020 */
 /* ADDRESS: GOLDDETL 0x005412d0 */
 void d2_ShowTitleAward(char* o)
@@ -11412,7 +10720,7 @@ void d2_ShowTitleAward(char* o)
 		if (he_ActivePromptActorId != *(int*) (id + 8) && d2_UiActionModalActive == 0) {
 			return;
 		}
-		if (d2_DialogButtonAction == 2) {
+		if (d2_DialogButtonAction == ACCEPT_ACTION) {
 			d2_CloseActionPopup(o);
 			he_FreeAction(o);
 			return;
@@ -11545,182 +10853,25 @@ void d2_ShowTitleAward(char* o)
 #undef d3snd_QueueSound
 #undef d2_CreateActionPopupSlot
 #undef gm_GameTime
-
-#endif
-#if defined(REBREW_GOLD)
-#define he_EventDispatchHandler34Noop d2_NoOp
-#endif
-#if defined(REBREW_GOLD)
-#define he_EventCreateHandler34Noop d2_NoOp
-#endif
-#if defined(REBREW_GOLD)
-#define he_FreeActionEvent41Thunk he_RunFreeAction
-#endif
-#if defined(REBREW_GOLD)
-#define he_InitializeAction41Time he_SetActionDeadlineToCurrentTime
-#endif
-#if defined(REBREW_GOLD)
-#define he_FinishCourtAction he_RunFreeAction
-#endif
-#if defined(REBREW_GOLD)
-#define he_StartCourtAction he_RunFreeAction
-#endif
-#if defined(REBREW_GOLD)
-#define he_StartSkillDuelEvent he_SetActionDeadlineToCurrentTime
-#endif
-#if defined(REBREW_GOLD)
-#define he_StartFreeAction he_RunFreeAction
-#endif
-#if defined(REBREW_GOLD)
-#define he_InitInvitation he_ScheduleActionFromCurrentTime
-#endif
-#if defined(REBREW_GOLD)
-#define he_StartRaubritter he_InitAction0x56
-#endif
-#if defined(REBREW_GOLD)
-#define he_StartMeisterpruefungPrompt he_ResetActionEndTime
-#endif
-#if defined(REBREW_GOLD)
-#define he_AllocBuildingDamageEvent he_AllocSellObjekt
-#endif
-#if defined(REBREW_GOLD)
-#define he_StartPeriodicApDrain he_StartPeriodicStipend
-#endif
-#if defined(REBREW_GOLD)
-#define he_StartSimUnfall he_InitTimedActionState
-#endif
-#if defined(REBREW_GOLD)
-#define he_InitSimKrankheiten he_InitTimedActionState
-#endif
-#if defined(REBREW_GOLD)
-#define he_FreeActionHandler123StepThunk he_RunFreeAction
-#endif
-#if defined(REBREW_GOLD)
-#define he_FreeActionHandler123InitThunk he_RunFreeAction
-#endif
-#if defined(REBREW_GOLD)
-#define he_StartMeisterpruefungNotice he_ScheduleActionFromCurrentTime
-#endif
-#if defined(REBREW_GOLD)
-#define he_StartSideChange he_StartCountdownAction
-#endif
-#if defined(REBREW_GOLDDETL)
-#define he_FreeActionEvent41Thunk he_FreeActionHandlerThunk
-#endif
-#if defined(REBREW_GOLDDETL)
-#define he_InitializeAction41Time he_StartSkillDuelEvent
-#endif
-#if defined(REBREW_GOLDDETL)
-#define he_FinishCourtAction he_FreeActionHandlerThunk
-#endif
-#if defined(REBREW_GOLDDETL)
-#define he_StartCourtAction he_FreeActionHandlerThunk
-#endif
-#if defined(REBREW_GOLDDETL)
-#define he_RunFreeAction he_FreeActionHandlerThunk
-#endif
-#if defined(REBREW_GOLDDETL)
-#define he_StartFreeAction he_FreeActionHandlerThunk
-#endif
-#if defined(REBREW_GOLDDETL)
-#define he_StartRaubritter he_InitAction0x56
-#endif
-#if defined(REBREW_GOLDDETL)
-#define he_StartMeisterpruefungPrompt he_StartFriedhofStealAction
-#endif
-#if defined(REBREW_GOLDDETL)
-#define he_AllocSellObjekt he_AllocBuildingDamageEvent
-#endif
-#if defined(REBREW_GOLDDETL)
-#define he_StartPeriodicApDrain he_StartPeriodicStipend
-#endif
-#if defined(REBREW_GOLDDETL)
-#define he_InitSimKrankheiten he_StartSimUnfall
-#endif
-#if defined(REBREW_GOLDDETL)
-#define he_FreeActionHandler123StepThunk he_FreeActionHandlerThunk
-#endif
-#if defined(REBREW_GOLDDETL)
-#define he_FreeActionHandler123InitThunk he_FreeActionHandlerThunk
-#endif
-#if defined(REBREW_GOLDDETL)
-#define he_StartMeisterpruefungNotice he_InitInvitation
-#endif
-#if defined(REBREW_GOLDDETL)
-#define he_StartSideChange he_StartCountdownAction
-#endif
-#if defined(REBREW_GOLDDETL)
-#define he_StartSkillDuelEvent ((void (*)(void)) he_StartSkillDuelEvent)
-#endif
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_InitializeAction41Time ((void (*)(void)) he_InitializeAction41Time)
-#endif
-#if defined(REBREW_GOLD)
-#define he_RunFreeAction ((void (*)(void)) he_RunFreeAction)
-#endif
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_StartCourtAction ((void (*)(void)) he_StartCourtAction)
-#endif
-#if !defined(REBREW_GOLD)
-#define he_StartSkillDuelEvent ((void (*)(void)) he_StartSkillDuelEvent)
-#endif
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_StartFreeAction ((void (*)(void)) he_StartFreeAction)
-#endif
-#if defined(REBREW_GOLD)
-#define he_ScheduleActionFromCurrentTime ((void (*)(void)) he_ScheduleActionFromCurrentTime)
-#endif
-#if !defined(REBREW_GOLD)
-#define he_InitInvitation ((void (*)(void)) he_InitInvitation)
-#endif
-#if defined(REBREW_GOLD)
-#define he_InitTimedActionState ((void (*)(void)) he_InitTimedActionState)
-#endif
-#if !defined(REBREW_GOLD)
-#define he_StartSimUnfall ((void (*)(void)) he_StartSimUnfall)
-#endif
-#if defined(REBREW_GOLDDETL)
-#define he_StartSimUnfall ((void (*)(void)) he_StartSimUnfall)
-#endif
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_InitSimKrankheiten ((void (*)(void)) he_InitSimKrankheiten)
-#endif
-#if defined(REBREW_GOLDDETL)
-#define he_InitInvitation ((void (*)(void)) he_InitInvitation)
-#endif
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_StartMeisterpruefungNotice ((void (*)(void)) he_StartMeisterpruefungNotice)
-#endif
-#define he_InitAction0x56 ((void (*)(void)) he_InitAction0x56)
-#define d2_NoOp ((void (*)()) d2_NoOp)
-#if !defined(REBREW_GOLD)
-#define he_EventCreateHandler34Noop ((void (*)()) he_EventCreateHandler34Noop)
-#endif
-#if !defined(REBREW_GOLD)
-#define he_EventDispatchHandler34Noop ((void (*)()) he_EventDispatchHandler34Noop)
-#endif
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_RunFreeAction ((void (*)()) he_RunFreeAction)
-#endif
-#define he_FreeActionHandlerThunk ((void (*)()) he_FreeActionHandlerThunk)
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_FinishCourtAction ((void (*)()) he_FinishCourtAction)
-#endif
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_StartRaubritter ((void (*)()) he_StartRaubritter)
-#endif
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define he_FreeActionHandler123StepThunk ((void (*)()) he_FreeActionHandler123StepThunk)
-#endif
 /* ADDRESS: GOLDTL 0x0055b3e0 */
 /* ADDRESS: GOLDDETL 0x00541690 */
 /* ADDRESS: GOLDDE 0x00553060 */
 int he_RegisterEventHandlers(void)
 {
+#if defined(REBREW_GOLD)
+	if (he_RegisterHandler(34, (void*) d2_NoOp, (void*) d2_NoOp) != 0) {
+#else
 	if (he_RegisterHandler(34, (void*) he_EventCreateHandler34Noop, (void*) he_EventDispatchHandler34Noop) != 0) {
+#endif
 		return 1;
 	}
-	if (he_RegisterHandler(41, (void*) he_InitializeAction41Time, (void*) he_FreeActionEvent41Thunk) != 0) {
+#if defined(REBREW_GOLD)
+	if (he_RegisterHandler(41, (void*) he_SetActionDeadlineToCurrentTime, (void*) he_RunFreeAction) != 0) {
+#elif defined(REBREW_GOLDDETL)
+	if (he_RegisterHandler(41, (void*) he_StartSkillDuelEvent, (void*) he_FreeActionHandlerThunk) != 0) {
+#else
+if (he_RegisterHandler(41, (void*) he_InitializeAction41Time, (void*) he_FreeActionEvent41Thunk) != 0) {
+#endif
 		return 1;
 	}
 	if (he_RegisterHandler(42, (void*) he_StartElectionCampaign, (void*) he_RunElectionCampaign) != 0) {
@@ -11732,22 +10883,44 @@ int he_RegisterEventHandlers(void)
 	if (he_RegisterHandler(44, (void*) he_StartCourtTrial, (void*) he_RunAction0x2c) != 0) {
 		return 1;
 	}
-	if (he_RegisterHandler(45, (void*) he_StartCourtAction, (void*) he_FinishCourtAction) != 0) {
+#if defined(REBREW_GOLD)
+	if (he_RegisterHandler(45, (void*) he_RunFreeAction, (void*) he_RunFreeAction) != 0) {
+#elif defined(REBREW_GOLDDETL)
+	if (he_RegisterHandler(45, (void*) he_FreeActionHandlerThunk, (void*) he_FreeActionHandlerThunk) != 0) {
+#else
+if (he_RegisterHandler(45, (void*) he_StartCourtAction, (void*) he_FinishCourtAction) != 0) {
+#endif
 		return 1;
 	}
 	if (he_RegisterHandler(46, (void*) he_StartAction0x2e, (void*) he_HandleAction0x2e) != 0) {
 		return 1;
 	}
+#if defined(REBREW_GOLD)
+	if (he_RegisterHandler(47, (void*) he_SetActionDeadlineToCurrentTime, (void*) he_RunSkillDuelEvent) != 0) {
+		return 1;
+	}
+	if (he_RegisterHandler(48, (void*) he_RunFreeAction, (void*) he_RunFreeAction) != 0) {
+#elif defined(REBREW_GOLDDETL)
 	if (he_RegisterHandler(47, (void*) he_StartSkillDuelEvent, (void*) he_RunSkillDuelEvent) != 0) {
 		return 1;
 	}
-	if (he_RegisterHandler(48, (void*) he_StartFreeAction, (void*) he_RunFreeAction) != 0) {
+	if (he_RegisterHandler(48, (void*) he_FreeActionHandlerThunk, (void*) he_FreeActionHandlerThunk) != 0) {
+#else
+if (he_RegisterHandler(47, (void*) he_StartSkillDuelEvent, (void*) he_RunSkillDuelEvent) != 0) {
+	return 1;
+}
+if (he_RegisterHandler(48, (void*) he_StartFreeAction, (void*) he_RunFreeAction) != 0) {
+#endif
 		return 1;
 	}
 	if (he_RegisterHandler(55, (void*) he_StartFest, (void*) he_UpdateFest) != 0) {
 		return 1;
 	}
+#if defined(REBREW_GOLD)
+	if (he_RegisterHandler(54, (void*) he_ScheduleActionFromCurrentTime, (void*) he_RunInvitation) != 0) {
+#else
 	if (he_RegisterHandler(54, (void*) he_InitInvitation, (void*) he_RunInvitation) != 0) {
+#endif
 		return 1;
 	}
 	if (he_RegisterHandler(53, (void*) he_StartPamphlet, (void*) he_RunAction53) != 0) {
@@ -11781,7 +10954,11 @@ int he_RegisterEventHandlers(void)
 	if (he_RegisterHandler(75, (void*) he_StartAction0x4b, (void*) he_HandleAction0x4b) != 0) {
 		return 1;
 	}
+#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
+	if (he_RegisterHandler(81, (void*) he_InitAction0x56, (void*) he_StepActionTimer) != 0) {
+#else
 	if (he_RegisterHandler(81, (void*) he_StartRaubritter, (void*) he_StepActionTimer) != 0) {
+#endif
 		return 1;
 	}
 	if (he_RegisterHandler(82, (void*) he_InitAction0x52, (void*) he_RunAction0x52) != 0) {
@@ -11790,7 +10967,13 @@ int he_RegisterEventHandlers(void)
 	if (he_RegisterHandler(83, (void*) he_InitEvent053, (void*) he_RunEvent053) != 0) {
 		return 1;
 	}
-	if (he_RegisterHandler(84, (void*) he_StartMeisterpruefungPrompt, (void*) he_RunMeisterpruefungPrompt) != 0) {
+#if defined(REBREW_GOLD)
+	if (he_RegisterHandler(84, (void*) he_ResetActionEndTime, (void*) he_RunMeisterpruefungPrompt) != 0) {
+#elif defined(REBREW_GOLDDETL)
+	if (he_RegisterHandler(84, (void*) he_StartFriedhofStealAction, (void*) he_RunMeisterpruefungPrompt) != 0) {
+#else
+if (he_RegisterHandler(84, (void*) he_StartMeisterpruefungPrompt, (void*) he_RunMeisterpruefungPrompt) != 0) {
+#endif
 		return 1;
 	}
 	if (he_RegisterHandler(85, (void*) he_InitMeisterpruefDialog, (void*) he_RunMeisterpruefungExam) != 0) {
@@ -11799,10 +10982,22 @@ int he_RegisterEventHandlers(void)
 	if (he_RegisterHandler(86, (void*) he_InitAction0x56, (void*) he_RunGambleBet) != 0) {
 		return 1;
 	}
+#if defined(REBREW_GOLD)
 	if (he_RegisterHandler(87, (void*) he_AllocSellObjekt, (void*) cm_RequestSellObjekt) != 0) {
 		return 1;
 	}
+	if (he_RegisterHandler(88, (void*) he_AllocSellObjekt, (void*) he_RunBuildingDamageEvent) != 0) {
+#elif defined(REBREW_GOLDDETL)
+	if (he_RegisterHandler(87, (void*) he_AllocBuildingDamageEvent, (void*) cm_RequestSellObjekt) != 0) {
+		return 1;
+	}
 	if (he_RegisterHandler(88, (void*) he_AllocBuildingDamageEvent, (void*) he_RunBuildingDamageEvent) != 0) {
+#else
+if (he_RegisterHandler(87, (void*) he_AllocSellObjekt, (void*) cm_RequestSellObjekt) != 0) {
+	return 1;
+}
+if (he_RegisterHandler(88, (void*) he_AllocBuildingDamageEvent, (void*) he_RunBuildingDamageEvent) != 0) {
+#endif
 		return 1;
 	}
 	if (he_RegisterHandler(90, (void*) he_ScheduleDelayedAction, (void*) he_RunAction0x5a) != 0) {
@@ -11811,7 +11006,11 @@ int he_RegisterEventHandlers(void)
 	if (he_RegisterHandler(91, (void*) he_StartPeriodicStipend, (void*) he_RunPeriodicStipend) != 0) {
 		return 1;
 	}
+#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
+	if (he_RegisterHandler(92, (void*) he_StartPeriodicStipend, (void*) he_RunPeriodicApDrain) != 0) {
+#else
 	if (he_RegisterHandler(92, (void*) he_StartPeriodicApDrain, (void*) he_RunPeriodicApDrain) != 0) {
+#endif
 		return 1;
 	}
 	if (he_RegisterHandler(93, (void*) he_InitAction0x5d, (void*) he_RunChildBirth) != 0) {
@@ -11848,7 +11047,11 @@ int he_RegisterEventHandlers(void)
 		return 1;
 	}
 	he_RegisterActionMeta(101, 0, 0, 1287, -1);
+#if defined(REBREW_GOLD)
+	if (he_RegisterHandler(102, (void*) he_InitTimedActionState, (void*) RunSimUnfall) != 0) {
+#else
 	if (he_RegisterHandler(102, (void*) he_StartSimUnfall, (void*) RunSimUnfall) != 0) {
+#endif
 		return 1;
 	}
 	if (he_RegisterHandler(103, (void*) he_StartPacht, (void*) he_RunPacht) != 0) {
@@ -11872,7 +11075,13 @@ int he_RegisterEventHandlers(void)
 	if (he_RegisterHandler(111, (void*) he_StartAllocGeliebte, (void*) he_RunAction0x6f) != 0) {
 		return 1;
 	}
-	if (he_RegisterHandler(112, (void*) he_InitSimKrankheiten, (void*) RunSimKrankheiten) != 0) {
+#if defined(REBREW_GOLD)
+	if (he_RegisterHandler(112, (void*) he_InitTimedActionState, (void*) RunSimKrankheiten) != 0) {
+#elif defined(REBREW_GOLDDETL)
+	if (he_RegisterHandler(112, (void*) he_StartSimUnfall, (void*) RunSimKrankheiten) != 0) {
+#else
+if (he_RegisterHandler(112, (void*) he_InitSimKrankheiten, (void*) RunSimKrankheiten) != 0) {
+#endif
 		return 1;
 	}
 	if (he_RegisterHandler(116, (void*) he_InitDunkleEcke, (void*) he_RunDunkleEcke) != 0) {
@@ -11893,15 +11102,26 @@ int he_RegisterEventHandlers(void)
 	if (he_RegisterHandler(122, (void*) he_InitPoliticians, (void*) he_RunPoliticians) != 0) {
 		return 1;
 	}
-	if (he_RegisterHandler(123, (void*) he_FreeActionHandler123InitThunk, (void*) he_FreeActionHandler123StepThunk) !=
-		0) {
+#if defined(REBREW_GOLD)
+	if (he_RegisterHandler(123, (void*) he_RunFreeAction, (void*) he_RunFreeAction) != 0) {
+#elif defined(REBREW_GOLDDETL)
+	if (he_RegisterHandler(123, (void*) he_FreeActionHandlerThunk, (void*) he_FreeActionHandlerThunk) != 0) {
+#else
+if (he_RegisterHandler(123, (void*) he_FreeActionHandler123InitThunk, (void*) he_FreeActionHandler123StepThunk) != 0) {
+#endif
 		return 1;
 	}
 	if (he_RegisterHandler(125, (void*) he_InitOfficeAudit, (void*) he_RunOfficeAudit) != 0) {
 		return 1;
 	}
-	if (he_RegisterHandler(126, (void*) he_StartMeisterpruefungNotice, (void*) he_RunMeisterpruefungNoticePrompt) !=
+#if defined(REBREW_GOLD)
+	if (he_RegisterHandler(126, (void*) he_ScheduleActionFromCurrentTime, (void*) he_RunMeisterpruefungNoticePrompt) !=
 		0) {
+#elif defined(REBREW_GOLDDETL)
+	if (he_RegisterHandler(126, (void*) he_InitInvitation, (void*) he_RunMeisterpruefungNoticePrompt) != 0) {
+#else
+if (he_RegisterHandler(126, (void*) he_StartMeisterpruefungNotice, (void*) he_RunMeisterpruefungNoticePrompt) != 0) {
+#endif
 		return 1;
 	}
 	if (he_RegisterHandler(127, (void*) he_AllocAction0x7f, (void*) he_RunAction0x7f) != 0) {
@@ -11910,7 +11130,11 @@ int he_RegisterEventHandlers(void)
 	if (he_RegisterHandler(128, (void*) he_StartCountdownAction, (void*) he_RunCountdownAction) != 0) {
 		return 1;
 	}
+#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
+	if (he_RegisterHandler(129, (void*) he_StartCountdownAction, (void*) he_RunSideChange) != 0) {
+#else
 	if (he_RegisterHandler(129, (void*) he_StartSideChange, (void*) he_RunSideChange) != 0) {
+#endif
 		return 1;
 	}
 	if (he_RegisterHandler(130, (void*) he_StartAction0x82SkillModifier, (void*) he_HandleAction0x82SkillModifier) !=
@@ -11925,189 +11149,3 @@ int he_RegisterEventHandlers(void)
 	}
 	return he_RegisterHandler(165, (void*) he_InitTitleAward, (void*) d2_ShowTitleAward) != 0;
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_FreeActionHandler123StepThunk
-#endif
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_StartRaubritter
-#endif
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_FinishCourtAction
-#endif
-#undef he_FreeActionHandlerThunk
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_RunFreeAction
-#endif
-#if !defined(REBREW_GOLD)
-#undef he_EventDispatchHandler34Noop
-#endif
-#if !defined(REBREW_GOLD)
-#undef he_EventCreateHandler34Noop
-#endif
-#undef d2_NoOp
-#undef he_InitAction0x56
-#if defined(REBREW_GOLD)
-#undef he_InitTimedActionState
-#endif
-#if defined(REBREW_GOLD)
-#undef he_ScheduleActionFromCurrentTime
-#endif
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_StartMeisterpruefungNotice
-#endif
-#if defined(REBREW_GOLDDETL)
-#undef he_InitInvitation
-#endif
-#if defined(REBREW_GOLD)
-#undef he_ScheduleActionFromCurrentTime
-#endif
-#if defined(REBREW_GOLD)
-#undef he_RunFreeAction
-#endif
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_InitSimKrankheiten
-#endif
-#if defined(REBREW_GOLDDETL)
-#undef he_StartSimUnfall
-#endif
-#if defined(REBREW_GOLD)
-#undef he_InitTimedActionState
-#endif
-#if !defined(REBREW_GOLD)
-#undef he_StartSimUnfall
-#endif
-#if defined(REBREW_GOLD)
-#undef he_InitTimedActionState
-#endif
-#if !defined(REBREW_GOLD)
-#undef he_InitInvitation
-#endif
-#if defined(REBREW_GOLD)
-#undef he_ScheduleActionFromCurrentTime
-#endif
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_StartFreeAction
-#endif
-#if defined(REBREW_GOLD)
-#undef he_RunFreeAction
-#endif
-#if !defined(REBREW_GOLD)
-#undef he_StartSkillDuelEvent
-#endif
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_StartCourtAction
-#endif
-#if defined(REBREW_GOLD)
-#undef he_RunFreeAction
-#endif
-#if defined(REBREW_GOLD)
-#undef he_RunFreeAction
-#endif
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef he_InitializeAction41Time
-#endif
-#if defined(REBREW_GOLDDETL)
-#undef he_StartSkillDuelEvent
-#endif
-#if defined(REBREW_GOLDDETL)
-#undef he_StartSideChange
-#endif
-#if defined(REBREW_GOLDDETL)
-#undef he_StartMeisterpruefungNotice
-#endif
-#if defined(REBREW_GOLDDETL)
-#undef he_FreeActionHandler123InitThunk
-#endif
-#if defined(REBREW_GOLDDETL)
-#undef he_FreeActionHandler123StepThunk
-#endif
-#if defined(REBREW_GOLDDETL)
-#undef he_InitSimKrankheiten
-#endif
-#if defined(REBREW_GOLDDETL)
-#undef he_StartPeriodicApDrain
-#endif
-#if defined(REBREW_GOLDDETL)
-#undef he_AllocSellObjekt
-#endif
-#if defined(REBREW_GOLDDETL)
-#undef he_StartMeisterpruefungPrompt
-#endif
-#if defined(REBREW_GOLDDETL)
-#undef he_StartRaubritter
-#endif
-#if defined(REBREW_GOLDDETL)
-#undef he_StartFreeAction
-#endif
-#if defined(REBREW_GOLDDETL)
-#undef he_RunFreeAction
-#endif
-#if defined(REBREW_GOLDDETL)
-#undef he_StartCourtAction
-#endif
-#if defined(REBREW_GOLDDETL)
-#undef he_FinishCourtAction
-#endif
-#if defined(REBREW_GOLDDETL)
-#undef he_InitializeAction41Time
-#endif
-#if defined(REBREW_GOLDDETL)
-#undef he_FreeActionEvent41Thunk
-#endif
-#if defined(REBREW_GOLD)
-#undef he_StartSideChange
-#endif
-#if defined(REBREW_GOLD)
-#undef he_StartMeisterpruefungNotice
-#endif
-#if defined(REBREW_GOLD)
-#undef he_FreeActionHandler123InitThunk
-#endif
-#if defined(REBREW_GOLD)
-#undef he_FreeActionHandler123StepThunk
-#endif
-#if defined(REBREW_GOLD)
-#undef he_InitSimKrankheiten
-#endif
-#if defined(REBREW_GOLD)
-#undef he_StartSimUnfall
-#endif
-#if defined(REBREW_GOLD)
-#undef he_StartPeriodicApDrain
-#endif
-#if defined(REBREW_GOLD)
-#undef he_AllocBuildingDamageEvent
-#endif
-#if defined(REBREW_GOLD)
-#undef he_StartMeisterpruefungPrompt
-#endif
-#if defined(REBREW_GOLD)
-#undef he_StartRaubritter
-#endif
-#if defined(REBREW_GOLD)
-#undef he_InitInvitation
-#endif
-#if defined(REBREW_GOLD)
-#undef he_StartFreeAction
-#endif
-#if defined(REBREW_GOLD)
-#undef he_StartSkillDuelEvent
-#endif
-#if defined(REBREW_GOLD)
-#undef he_StartCourtAction
-#endif
-#if defined(REBREW_GOLD)
-#undef he_FinishCourtAction
-#endif
-#if defined(REBREW_GOLD)
-#undef he_InitializeAction41Time
-#endif
-#if defined(REBREW_GOLD)
-#undef he_FreeActionEvent41Thunk
-#endif
-#if defined(REBREW_GOLD)
-#undef he_EventCreateHandler34Noop
-#endif
-#if defined(REBREW_GOLD)
-#undef he_EventDispatchHandler34Noop
-#endif

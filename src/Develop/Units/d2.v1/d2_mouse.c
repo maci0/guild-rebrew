@@ -1,321 +1,25 @@
 /* clang-format off */
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
-#if defined(REBREW_GOLD)
-#include "Develop/Units/d2.v1/anim_slot.h"
-#include "Develop/Units/d2.v1/client_cursor.h"
-#endif
 #include "Develop/Units/d2.v1/d2_gui.h"
-
-#if defined(REBREW_GOLD)
-#include "Develop/Units/d2.v1/gold_window.h"
-#endif
+#include "Develop/Units/d2.v1/d2_gui_control.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/client_types.h"
-
-#if !defined(REBREW_GOLD)
-#include "Develop/DieGildeAddOn/game/client_data.h"
-#endif
 #include "Develop/Units/d2.v1/d2_hud_rect_slot.h"
-#include <string.h>
 #include "Develop/Units/vfs/txt_text_ids.h"
-
-#if !defined(REBREW_GOLD)
+#ifdef REBREW_GOLD
+#include "Develop/Units/d2.v1/anim_slot.h"
+#include "Develop/Units/d2.v1/client_cursor.h"
+#include "Develop/Units/d2.v1/gold_window.h"
+#else
+#include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/d2.v1/d2_win.h"
 #endif
 /* clang-format on */
-
-#if defined(REBREW_GOLD)
-#define ACTIVE_CONTROL(i) (((D2_CONTROL_GOLD*) d2_Controls)[i])
-#define ACTIVE_CONTROL_MARK(i) (ACTIVE_CONTROL(i).value_02c)
-#define ACTIVE_CONTROL_KIND 0x18
-#define ACTIVE_TOOLTIP_FLAG 0x1c0
-#define ACTIVE_TOOLTIP_TEXT 0xbc
-#define ACTIVE_CHILD_COUNT(w) (*(short*) ((w) + 0x1c))
-#define ACTIVE_CHILDREN(w) (*(int**) ((w) + 0x18))
-#define ACTIVE_TOOLTIP_OFFSET d2_TextCursorOffsetY
-#define ACTIVE_TOOLTIP_IMAGE d2_HeadlineGoldBigResourceId
-#define ACTIVE_RESET d2_ResetSelectedControl
-#endif
-#define ACTIVE_DESTROY d2_DestroyElement
-#define ACTIVE_MOVE d2_PositionControl
-#define ACTIVE_CREATE d2_CreateElement
-
-#if defined(REBREW_GOLD)
-#define ACTIVE_SET_FIELD d2_SetFieldEntryText
-#endif
-#define ACTIVE_CLEAR_BUTTON io_ClearInputButtonFlags
-#define ACTIVE_MEASURE d2_MeasureTextWidth
-#define ACTIVE_SELECTION (*(unsigned int**) &tp_d2_SelectedControl)
-#define ACTIVE_ID (d2_CurrentElementId)
-#define ACTIVE_DRAG (d2_ActiveDragState)
-#define ACTIVE_DRAG_LOCK (io_LeftButtonDragLock)
-#define ACTIVE_BUTTON (io_LeftButtonHeld)
-#define ACTIVE_BOTTOM (io_MouseBottomBound)
-#define ACTIVE_TOP (io_MouseTopBound)
-#define ACTIVE_SAVED_BOTTOM (d2_SavedMouseBottomBound)
-#define ACTIVE_SAVED_TOP (d2_SavedMouseTopBound)
-#define ACTIVE_MOUSE_Y ((short) *(short*) &io_ActiveCursorY)
-#define ACTIVE_BUTTON_LATCH (d2_ActiveButtonLatch)
-#define ACTIVE_CURSOR_ID (d2_TextCaretElementId)
-#define ACTIVE_VALUE (d2_ActiveControlMaxLen)
-#define ACTIVE_IDLE (d2_ActiveControlIdleState)
-#define ACTIVE_RELATIVE_Y (d2_ActiveSliderOffsetY)
-#define ACTIVE_CHILD_INDEX (d2_ComboCycleIndex)
-#define ACTIVE_TEXT_X (d2_EditCursorPosX)
-#define ACTIVE_TEXT_Y (d2_EditCursorPosY)
-#define ACTIVE_REPEAT (io_LeftButtonPressed)
-#define ACTIVE_RELEASE (io_RightButtonReleased)
-
-#if !defined(REBREW_GOLD)
-#define ACTIVE_CONTROL(i) (((D2_CONTROL_TL*) *(int*) &d2_Controls)[i])
-#define ACTIVE_CONTROL_MARK(i) (ACTIVE_CONTROL(i).value_03c)
-#define ACTIVE_CONTROL_KIND 0x20
-#define ACTIVE_TOOLTIP_FLAG 0x1d0
-#define ACTIVE_TOOLTIP_TEXT 0xcc
-#define ACTIVE_CHILD_COUNT(w) (*(int*) ((w) + 0x2c))
-#define ACTIVE_CHILDREN(w) (*(int**) ((w) + 0x28))
-#define ACTIVE_TOOLTIP_OFFSET 7
-#define ACTIVE_TOOLTIP_IMAGE (d2_ExtraSymbolsResourceId + 8)
-#define ACTIVE_RESET d2_ClearSelectedControl
-#define ACTIVE_SET_FIELD d2_SetFieldTextId
-#endif
-
-#if defined(REBREW_GOLD)
-#define CURSOR_X (*(short*) &d2_MouseX)
-#define CURSOR_Y (*(short*) ((char*) &d2_MouseX + 0x2))
-#define CURSOR_BANK ((char*) d2_CursorShapeBank)
-#endif
-#define CURSOR_BANK_NAME "_MOUSE_CURSOR"
-#define CURSOR_MODE io_LeftButtonHeld
-#define CURSOR_SURFACE d2_ScreenSurface
-
-#if defined(REBREW_GOLD)
-#define CURSOR_DRAW d2_DrawSpriteGridSlot
-#endif
-
-#if !defined(REBREW_GOLD)
-#define CURSOR_X d2_MouseX
-#define CURSOR_Y d2_MouseY
-#define CURSOR_BANK d2_CursorShapeBank
-#define CURSOR_DRAW d2_DrawCursorAndCounters
-#endif
-
-#if defined(REBREW_GOLD)
-#define Slot_d2_UpdateMouseHoverAndScroll Slot
-#endif
-
-#if !defined(REBREW_GOLD)
-#define HOVER_WINDOW(i) (((Win*) d2_Windows)[i])
-#define HOVER_CLEAR_BUTTON io_ClearInputButtonFlags
-#define HOVER_SELECT_FONT d2_SelectFont
-#define HOVER_WINDOW_STYLE(w) ((w)->style)
-#define HOVER_WINDOW_TIP(w) ((w)->tip)
-#define HOVER_WINDOW_ACTIVE(w) ((w)->tip_on)
-#define HOVER_UP(w) ((w)->up_btn)
-#define HOVER_DOWN(w) ((w)->down_btn)
-#define HOVER_SCROLL(w) ((w)->scroll)
-#define HOVER_SCROLL_LIMIT(w) ((w)->scroll_max)
-#define HOVER_CONTROL_WINDOW(i) (*(int*) &((D2_CONTROL_TL*) d2_Controls)[i].value_1f0)
-#define HOVER_BUTTON btn
-#define HOVER_CURRENT d2_HoveredControlId
-#define HOVER_PREVIOUS d2_HoverPreviousControlId
-#define HOVER_MOUSE_X d2_MouseX
-#define HOVER_MOUSE_Y d2_MouseY
-#define HOVER_ANCHOR_X d2_HoverAnchorX
-#define HOVER_ANCHOR_Y d2_HoverAnchorY
-#define HOVER_MODE io_LeftButtonHeld
-#define HOVER_LATCHED d2_HoverLatchedFlag
-#define HOVER_TIME d2_HoverStartTime
-#define HOVER_TICK (*(int*) &tb_AnimationTicks)
-#define HOVER_PENDING d2_HoverPendingFlag
-#define HOVER_PREVIOUS_X d2_HoverPreviousX
-#define HOVER_PREVIOUS_Y d2_HoverPreviousY
-#define HOVER_FONT d2_CurrentFont
-#define HOVER_ACTIVE_WINDOW d2_HoveredWindow
-#define HOVER_SELECTION tp_d2_SelectedControl
-#define HOVER_ELEMENT d2_CurrentElementId
-#define HOVER_WHEEL_WINDOW d2_HoverWheelWindow
-#define HOVER_WHEEL_DOWN io_MouseWheelDown
-#define HOVER_WHEEL_UP io_MouseWheelUp
-#define HOVER_WINDOW_ID(w) ((w)->id)
-#endif
-#define OVERLAY_BANK (*(void**) &d2_CursorShapeBank)
-
-#if defined(REBREW_GOLD)
-#define OVERLAY_CURSOR_STATE (*(short*) &d2_CursorStateId)
-#endif
-#define OVERLAY_CURSOR_SURFACE d2_OverlayCursorSurface
-#define OVERLAY_SLOTS d2_OverlayTexSlots
-#define OVERLAY_LARGE_SLOT d2_OverlayLargeTexSlot
-
-#if defined(REBREW_GOLD)
-#define OVERLAY_CREATE(desc, fmt) ((void*) d2_CreateSurface((int*) (desc), (fmt)))
-#endif
-
-#if !defined(REBREW_GOLD)
-#define OVERLAY_CURSOR_STATE d2_CursorStateId
-#define OVERLAY_CREATE d2_CreateSurface
-#endif
-
-#if defined(REBREW_GOLD)
-#define Slot_d2_HandleSliderInput Slot
-#endif
-#define SLIDER_CONTROL(i) (((SliderControl*) d2_Controls)[i])
-
-#if defined(REBREW_GOLD)
-#define SLIDER_VALUE(s, offset, member) (*(int*) ((char*) (s) + (offset)))
-#define SLIDER_OWNER(s) ((Owner*) (s)->value_040)
-#define SLIDER_DIRTY(s) (*(int*) ((char*) (s) + 0x64))
-#define SLIDER_UP(s) ((s)->direction_2e0)
-#define SLIDER_DOWN(s) ((s)->direction_2e1)
-#define SLIDER_ENTRY(font, i) ((Glyph*) d2_GetResourceBankEntry((int) (font), (i)))
-#endif
-#define SLIDER_SELECTED d2_CurrentElementId
-#define SLIDER_CAPTURE_X d2_SliderCaptureX
-#define SLIDER_CAPTURE_Y d2_SliderCaptureY
-
-#if defined(REBREW_GOLD)
-#define SLIDER_MOUSE_X io_CursorXGold
-#define SLIDER_MOUSE_Y io_CursorYGold
-#endif
-#define SLIDER_DRAG io_LeftButtonHeld
-#define SLIDER_STEP_ON io_LeftButtonPressed
-#define SLIDER_STEP_LARGE io_LeftButtonDoubleClicked
-
-#if defined(REBREW_GOLD)
-#define SLIDER_DRAG_ALLOWED ((flags & 0x48) == 0)
-#endif
-
-#if !defined(REBREW_GOLD)
-#define SLIDER_VALUE(s, offset, member) ((s)->payload.fields.member)
-#define SLIDER_OWNER(s) (*(Owner**) &(s)->value_050)
-#define SLIDER_DIRTY(s) ((s)->value_074)
-#define SLIDER_UP(s) (*(char*) &(s)->value_2ec)
-#define SLIDER_DOWN(s) (*(char*) &(s)->value_2ed)
-#define SLIDER_ENTRY d2_GetBankEntry
-#define SLIDER_MOUSE_X io_ActiveCursorX
-#define SLIDER_MOUSE_Y io_ActiveCursorY
-#define SLIDER_DRAG_ALLOWED ((flags & 0x48) == 0 && mx > s->x + bar->w && mx < s->width - bar->w + s->x)
-#endif
-#define COMBO_FLAG_TEXT_ENTRY 1
-#define COMBO_FLAG_NUMERIC_ENTRY 2
-#define EXTRA_SYMBOL_CARET_INDEX 8
-
-#if defined(REBREW_GOLD)
-#define D2_CTRL_VIEW D2_CONTROL_GOLD
-#define D2_CTRL_FLAG value_02c
-#define D2_CTRL_HIDDEN value_038
-#endif
-
-#if !defined(REBREW_GOLD)
-#define D2_CTRL_VIEW D2_CONTROL_TL
-#define D2_CTRL_FLAG value_03c
-#define D2_CTRL_HIDDEN value_048
-#define SELECT_SLOTS (*(Slot0474cf0**) &d2_Controls)
-#define SELECT_CURRENT (*(Item0474cf0**) &tp_d2_SelectedControl)
-#define SELECT_ITEM(s) ((s).item)
-#define SELECT_ACTIVE(s) ((s).active)
-#define SELECT_LIST(s) ((s).list)
-#define SELECT_CHILD_INDEX d2_ComboCycleIndex
-#define SELECT_TEXT_X d2_EditCursorPosX
-#define SELECT_TEXT_Y d2_EditCursorPosY
-#define SELECT_CURSOR_SLOT d2_TextCaretElementId
-#define SELECT_CURSOR_OFFSET 7
-#define SELECT_CURSOR_IMAGE (d2_ExtraSymbolsResourceId + 8)
-#define SELECT_MEASURE d2_MeasureTextWidth
-#define SELECT_DESTROY d2_DestroyElement
-#define SELECT_CREATE d2_CreateElement
-#define SELECT_MOVE d2_PositionControl
-#endif
-
-#if defined(REBREW_GOLD)
-#define MOUSE_RECT_TABLE ((MouseRect*) d2_MouseRects)
-#define MOUSE_RADIO g_00fa5aa4
-#define MOUSE_CONTROL(i) (((D2_CONTROL_GOLD*) d2_Controls)[i])
-#define MOUSE_WINDOW(i) (((GOLD_GUI_WINDOW*) d2_Windows)[i])
-#define MOUSE_CHILDREN(w) ((w).list)
-#define MOUSE_CONTROL_TOGGLE(s) ((s).value_028)
-#define MOUSE_CONTROL_STATE(s) ((s).value_02c)
-#define MOUSE_FIELD(v, gold, tl) (*(int*) ((v) + (gold)))
-#define MOUSE_DIMENSION(v, gold, tl) (*(short*) ((v) + (gold)))
-#endif
-#define MOUSE_SET_RADIO d2_SetElementValue
-
-#if defined(REBREW_GOLD)
-#define MOUSE_SCROLL_CHANGED d2_NoOp
-#define MOUSE_X g_f8a674
-#define MOUSE_Y g_f8a676
-#define MOUSE_ACTION d2_HoveredControlId
-#define MOUSE_HIT_WINDOW d2_HitWindowResult
-#define MOUSE_WINDOW_ID d2_HoveredWindow
-#define MOUSE_CHILD_INDEX d2_MouseChildIndex
-#define MOUSE_CONTROL_ID d2_CurrentElementId
-#define MOUSE_CLICK io_LeftButtonPressed
-#define MOUSE_DOWN io_LeftButtonHeld
-#define MOUSE_BUTTON d2_DialogButtonAction
-#define MOUSE_HANDLED io_MessageBoxClickPending
-#define MOUSE_FORM_ID d2_ActiveFormId
-#define MOUSE_SOUND_BANK d2_MouseSoundBank
-#define MOUSE_CLICK_SOUND "MausclickLinks_s_01"
-#endif
-#define MOUSE_ALTERNATE_SOUND "MausclickRechts_s_01"
-
-#if defined(REBREW_GOLD)
-#define MOUSE_PREVIOUS_BUTTON d2_MousePreviousButton
-#define MOUSE_PRESSED_CHILD d2_MousePressedChildId
-#define MOUSE_HOVERED_CONTROL tp_d2_HoveredControl
-#define MOUSE_PRESSED_RECT d2_MousePressedRectId
-#define MOUSE_HOVERED_RECT sv_ActiveSceneDialogId
-#define MOUSE_FONT_HEIGHT d2_FontHeight
-#endif
-
-#if !defined(REBREW_GOLD)
-#define MOUSE_RECT_TABLE d2_HudRectSlots
-#define MOUSE_RADIO g_102cbc4
-#define MOUSE_CONTROL(i) (((D2_CONTROL_TL*) d2_Controls)[i])
-#define MOUSE_WINDOW(i) (((D2_WIN*) d2_Windows)[i])
-#define MOUSE_CHILDREN(w) ((w).children)
-#define MOUSE_CONTROL_TOGGLE(s) ((s).value_038)
-#define MOUSE_CONTROL_STATE(s) ((s).value_03c)
-#define MOUSE_FIELD(v, gold, tl) (*(int*) ((v) + (tl)))
-#define MOUSE_DIMENSION(v, gold, tl) (*(int*) ((v) + (tl)))
-#define MOUSE_SCROLL_CHANGED d2_WindowScrollChangedNoop
-#define MOUSE_X (d2_MouseX)
-#define MOUSE_Y (d2_MouseY)
-#define MOUSE_ACTION (d2_HoveredControlId)
-#define MOUSE_HIT_WINDOW (d2_HitWindowResult)
-#define MOUSE_WINDOW_ID (d2_HoveredWindow)
-#define MOUSE_CHILD_INDEX (d2_MouseChildIndex)
-#define MOUSE_CONTROL_ID (d2_CurrentElementId)
-#define MOUSE_CLICK (io_LeftButtonPressed)
-#define MOUSE_DOWN (io_LeftButtonHeld)
-#define MOUSE_BUTTON (d2_DialogButtonAction)
-#define MOUSE_HANDLED (io_MessageBoxClickPending)
-#define MOUSE_FORM_ID (he_ActivePromptActorId)
-#define MOUSE_SOUND_BANK (d2_MouseSoundBank)
-#define MOUSE_CLICK_SOUND ("MausclickLinks_s_01")
-#define MOUSE_PREVIOUS_BUTTON (d2_MousePreviousButton)
-#define MOUSE_PRESSED_CHILD (d2_MousePressedChildId)
-#define MOUSE_HOVERED_CONTROL (tp_d2_HoveredControl)
-#define MOUSE_PRESSED_RECT (d2_MousePressedRectId)
-#define MOUSE_HOVERED_RECT (sv_ActiveSceneDialogId)
-#define MOUSE_FONT_HEIGHT (d2_FontHeight)
-#endif
-
-#if defined(REBREW_GOLD)
-#define HUD_RECT_SLOT GoldHudRectSlot
-#endif
-#define HUD_RECT_TABLE d2_HudRectSlots
-#define HUD_RECT_COUNT d2_HudRectSlotCount
-#define HUD_RECT_HOVERED sv_ActiveSceneDialogId
-
-#if !defined(REBREW_GOLD)
-#define HUD_RECT_SLOT D2_HUD_RECT_SLOT
-#endif
 
 typedef DISPLAY_COUNTER Pair0c;
 
@@ -365,7 +69,7 @@ typedef struct {
 
 #endif
 
-#if defined(REBREW_GOLD)
+#ifdef REBREW_GOLD
 typedef struct {
 	int id;
 	char pad_004[8];
@@ -392,9 +96,7 @@ typedef struct {
 	char pad_1e4[0x2ec - 0x1e4];
 } Control;
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 typedef struct Win {
 	int id;
 	char pad4[0x14 - 4];
@@ -414,13 +116,6 @@ typedef struct Win {
 	char pad3c0[0x3cc - 0x3c0];
 } Win;
 
-/* SIZE 0x3cc */
-typedef struct Slot_d2_UpdateMouseHoverAndScroll {
-	char pad0[0x1f0];
-	int win;
-	char pad1f4[0x2f4 - 0x1f4];
-} Slot_d2_UpdateMouseHoverAndScroll;
-
 #endif
 typedef struct TexDesc {
 	int pad0;
@@ -438,13 +133,6 @@ typedef struct TexSlot {
 	int b;
 	void* tex;
 } TexSlot;
-
-typedef struct TexDesc_d2_ShutdownOverlayState {
-	int pad0;
-	int w;
-	int h;
-	int rest[0x14];
-} TexDesc_d2_ShutdownOverlayState;
 
 typedef struct Spin {
 	char pad0[0x18];
@@ -473,36 +161,10 @@ typedef struct Owner {
 	int captured;
 } Owner;
 
-#if defined(REBREW_GOLD)
+#ifdef REBREW_GOLD
 typedef D2_CONTROL_GOLD SliderControl;
 
-#endif
-
-#if !defined(REBREW_GOLD)
-typedef struct Slot_d2_HandleSliderInput {
-	char pad0[0xc];
-	char* font;
-	int x;
-	int y;
-	int w;
-	int h;
-	int type;
-	char pad24[0x50 - 0x24];
-	Owner* owner;
-	char pad54[0x74 - 0x54];
-	int dirty;
-	char pad78[0x8c - 0x78];
-	int pos;
-	int min;
-	int max;
-	int flags;
-	int page;
-	int limit;
-	char pada4[0x2ec - 0xa4];
-	char up;
-	char down;
-	char pad2ee[0x2f4 - 0x2ee];
-} Slot_d2_HandleSliderInput;
+#else
 
 typedef D2_CONTROL_TL SliderControl;
 
@@ -527,16 +189,14 @@ typedef struct Combo {
 	int scroll; /* +0x15c */
 } Combo;
 
-#if defined(REBREW_GOLD)
+#ifdef REBREW_GOLD
 typedef struct ComboList {
 	char pad0[0x18];
 	int* items;  /* +0x18 */
 	short count; /* +0x1c */
 } ComboList;
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 typedef struct ComboList {
 	char pad0[0x28];
 	int* items; /* +0x28 */
@@ -545,7 +205,7 @@ typedef struct ComboList {
 
 #endif
 
-#if defined(REBREW_GOLD)
+#ifdef REBREW_GOLD
 typedef struct D2_SLIDER_STATE {
 	char pad0[0x18];
 	int max;
@@ -557,9 +217,7 @@ typedef struct D2_SLIDER_STATE {
 	int value;
 } D2_SLIDER_STATE;
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 typedef struct Spin_d2_UpdateSelectedControlDrag {
 	char pad0[0x18];
 	int max;
@@ -573,7 +231,7 @@ typedef struct Spin_d2_UpdateSelectedControlDrag {
 
 #endif
 
-#if defined(REBREW_GOLD)
+#ifdef REBREW_GOLD
 typedef struct List {
 	char pad0[0x18];
 	int* ids;
@@ -611,19 +269,11 @@ typedef struct Pair {
 	Item* item;
 } Pair;
 
-#endif
-
-#if !defined(REBREW_GOLD)
-typedef struct List0474cf0 {
-#if defined(REBREW_GOLD)
-	char pad0[0x18];
-	int* ids;
-	short count;
 #else
+typedef struct List0474cf0 {
 	char pad0[0x28];
 	int* ids;
 	int count;
-#endif
 } List0474cf0;
 
 typedef struct Item0474cf0 {
@@ -659,7 +309,7 @@ typedef struct Slot0474cf0 {
 
 #endif
 
-#if defined(REBREW_GOLD)
+#ifdef REBREW_GOLD
 typedef struct {
 	short a;
 	short b;
@@ -669,9 +319,7 @@ typedef struct {
 	int used;
 } MouseRect;
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 typedef D2_HUD_RECT_SLOT MouseRect;
 
 #endif
@@ -688,177 +336,70 @@ typedef struct {
 
 #endif
 
-#if defined(REBREW_GOLD)
+void d2_SetMouseTooltip(char* text);
+extern int d2_ExtraSymbolsResourceId;
+extern int d2_MouseCursorResourceId;
+void d2_SetClipRect(int, int, int, int);
+int d2_FindResourceByName(const char* name);
+int d2_AllocAnimationSlot(short x, short y, void* img, int a4);
+extern int d2_HoverWheelWindow;
+void d2_ReleaseSurface(void* p);
+extern int d2_SliderCaptureX;
+extern int d2_SliderCaptureY;
+extern char d2_MouseRects[];
+extern int d2_HitWindowResult;
+#ifdef REBREW_GOLD
 extern char io_LastKeyScancode[];
 void d2_PositionControl(short x, short y, int id);
 int d2_CreateElement(short x, short y, int type);
-#endif
-void d2_SetMouseTooltip(char* text);
-
-#if defined(REBREW_GOLD)
 int d2_MeasureTextWidth(const char* text, int font);
 extern int d2_HeadlineGoldBigResourceId;
-extern int tp_d2_SelectedControl;
-#endif
-extern int d2_ActiveDragState;
-extern int d2_SavedMouseBottomBound;
-extern int d2_SavedMouseTopBound;
-extern int d2_ActiveButtonLatch;
-extern int d2_ActiveControlMaxLen;
-extern int d2_ActiveControlIdleState;
-extern int d2_ActiveSliderOffsetY;
-extern int d2_ComboCycleIndex;
-extern int d2_EditCursorPosX;
-extern int d2_EditCursorPosY;
-
-#if !defined(REBREW_GOLD)
-extern void d2_PositionControl(int x, int y, int slot);
-extern void d2_SetFieldTextId(int a, int b);
-extern int d2_MeasureTextWidth(void* p, int a);
-#endif
-extern int d2_ExtraSymbolsResourceId;
-
-#if defined(REBREW_GOLD)
 extern int g_6ed9d4;
 extern int g_6f045c;
 extern int g_6f0458;
 extern char* g_6ed9cc;
 extern unsigned char g_6ed9d0;
-#endif
-extern int d2_MouseCursorResourceId;
-
-#if defined(REBREW_GOLD)
 extern char* g_6ed918;
-extern int d2_FontHeight;
 extern unsigned char g_6ed98c;
 int d2_LockSurface(char*);
-#endif
-void d2_SetClipRect(int, int, int, int);
-
-#if defined(REBREW_GOLD)
 int d2_DrawSpriteFromSet(int, int, int, char*, unsigned char);
 int d2_UnlockSurface(void*);
 int d2_SelectFont(int);
 int d2_DrawWordWrappedText(int, int, int, int, char*, char*, int);
-#endif
-
-#if !defined(REBREW_GOLD)
-extern char* d2_CursorShapeBank;
-extern Anim_100e7a0 d2_AnimationSlots[0x30];
-void d2_DrawSpriteFromSet(int, int, Ctx*, int, int);
-void d2_SelectFont(int);
-void d2_DrawWordWrappedText(int, int, int, int, Ctx*, char*, int);
-#endif
-int d2_FindResourceByName(const char* name);
-
-#if defined(REBREW_GOLD)
-extern void* d2_CursorShapeBank;
-#endif
-int d2_AllocAnimationSlot(short x, short y, void* img, int a4);
-extern int d2_HoveredControlId;
-extern int d2_HoverPreviousControlId;
-
-#if defined(REBREW_GOLD)
 extern short g_f8a674;
 extern short g_f8a676;
-extern int io_MiddleButtonHeld;
-#endif
-extern int d2_HoverLatchedFlag;
-extern int d2_HoverStartTime;
-
-#if defined(REBREW_GOLD)
 extern int tb_AnimationTicks;
-#endif
-extern int d2_HoverPendingFlag;
-
-#if defined(REBREW_GOLD)
-extern short d2_HoverPreviousX;
-extern short d2_HoverPreviousY;
-extern int tp_d2_GoldSelectedControl;
-#endif
-extern int d2_HoverWheelWindow;
-
-#if defined(REBREW_GOLD)
 extern Control* d2_GoldControlTable;
-#endif
-
-#if !defined(REBREW_GOLD)
-extern volatile int tb_AnimationTicks;
-extern int d2_HoverPreviousX;
-extern int d2_HoverPreviousY;
-#endif
-extern void* d2_OverlayCursorSurface;
-extern TexSlot d2_OverlayTexSlots[3];
-extern TexSlot d2_OverlayLargeTexSlot;
-
-#if defined(REBREW_GOLD)
 int d2_CreateSurface(int* descriptor, int flags);
-#endif
-
-#if !defined(REBREW_GOLD)
-void* d2_CreateSurface(TexDesc* d, int fmt);
-#endif
-void d2_ReleaseSurface(void* p);
-
-#if defined(REBREW_GOLD)
-extern int d2_GoldSavedMouseBottomBound;
-extern int d2_GoldSavedMouseTopBound;
-#endif
-extern int d2_SliderCaptureX;
-extern int d2_SliderCaptureY;
-
-#if defined(REBREW_GOLD)
 int d2_GetResourceBankEntry(int bank, unsigned int index);
-#endif
-
-#if !defined(REBREW_GOLD)
-Glyph* d2_GetBankEntry(char* font, int c);
-#endif
-
-#if defined(REBREW_GOLD)
 extern char io_ShiftKeyDown[];
 extern char g_14681f6;
 extern int g_f8ab68;
-#endif
-
-#if !defined(REBREW_GOLD)
-extern unsigned char io_ShiftKeyDown;
-#endif
-extern int d2_SliderDragStartValue;
-/* 0x006ed9c4 */
-extern int d2_SliderDragStartMouseX;
-/* 0x006ed9e8 */
-extern int d2_SliderDragStartMouseY;
-extern char d2_MouseRects[];
-extern int d2_MouseChildIndex;
-extern int d2_HitWindowResult;
-
-#if defined(REBREW_GOLD)
 extern char* d2_MouseSoundBank;
-#endif
-extern int d2_MousePreviousButton;
-extern int d2_MousePressedChildId;
-extern int tp_d2_HoveredControl;
-
-#if defined(REBREW_GOLD)
-extern int d2_ActiveFormId;
 void d2_NoOp(int);
 int d2_UpdateSelectedControl(void);
 SOUND_VOICE* sb_PlayVoice(char* bank, const char* name, int loop, int pan, int vol, int a, int b);
 extern D2_RADIO_GROUP g_00fa5aa4[8];
-#endif
-
-#if !defined(REBREW_GOLD)
+extern int tp_d2_SelectedControl;
+extern int d2_SavedMouseBottomBound;
+extern int d2_SavedMouseTopBound;
+extern GoldHudRectSlot d2_HudRectSlots[];
+#else
+void d2_PositionControl(int x, int y, int slot);
+void d2_SetFieldTextId(int a, int b);
+int d2_MeasureTextWidth(void* p, int a);
+extern Anim_100e7a0 d2_AnimationSlots[0x30];
+void d2_DrawSpriteFromSet(int, int, Ctx*, int, int);
+void d2_SelectFont(int);
+void d2_DrawWordWrappedText(int, int, int, int, Ctx*, char*, int);
+extern volatile int tb_AnimationTicks;
+void* d2_CreateSurface(TexDesc* d, int fmt);
+Glyph* d2_GetBankEntry(char* font, int c);
+extern unsigned char io_ShiftKeyDown;
 extern D2_RADIO_GROUP g_102cbc4[8];
-extern D2_HUD_RECT_SLOT d2_HudRectSlots[];
 extern int d2_MouseSoundBank;
 void sb_PlayVoice(int handle, char* text, int a, int b, int c, int d, int e);
 void d2_WindowScrollChangedNoop(int index);
-#endif
-extern int d2_HudRectSlotCount;
-
-#if defined(REBREW_GOLD)
-extern GoldHudRectSlot d2_HudRectSlots[];
 #endif
 
 #if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
@@ -873,13 +414,11 @@ int d2_MousePressedRectId = -1;
 int sv_ActiveSceneDialogId = -1;
 int d2_ReservedActiveSceneSlot = -1; /* unreferenced 4-byte slot in all 4 clients */
 
-#if defined(REBREW_GOLD)
+#ifdef REBREW_GOLD
 int d2_GoldHoverAnchorX = -1;
 int d2_GoldHoverAnchorY = -1;
 int d2_GoldSelectionHoverAnchorY = -1;
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 int d2_HoverTextEnabled = 1;
 int d2_HoverAnchorX = -1;
 int d2_HoverAnchorY = -1;
@@ -893,21 +432,17 @@ int d2_DraggedSliderId = -1;
 int d2_SliderDragStartValue = 0;
 int sv_HoverHighlightEnabled = 0;
 
-#if defined(REBREW_GOLD)
+#ifdef REBREW_GOLD
 void* d2_CursorShapeBank = 0;
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 char* d2_CursorShapeBank = 0;
 #endif
 short d2_CursorStateId = 0;
 int d2_SuppressOverlay = 0;
 
-#if defined(REBREW_GOLD)
+#ifdef REBREW_GOLD
 int tp_d2_GoldSelectedControl = 0;
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 int tp_d2_SelectedControl = 0;
 #endif
 int d2_HoverPendingFlag = 0;
@@ -916,19 +451,15 @@ int d2_SliderDragStartMouseY = 0;
 int d2_ActiveButtonLatch = 0;
 int d2_ActiveDragState = 0;
 
-#if defined(REBREW_GOLD)
+#ifdef REBREW_GOLD
 short d2_HoverPreviousX;
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 int d2_HoverPreviousX;
 #endif
 
-#if defined(REBREW_GOLD)
+#ifdef REBREW_GOLD
 short d2_HoverPreviousY;
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 int d2_HoverPreviousY;
 #endif
 int d2_HoverStartTime;
@@ -936,20 +467,16 @@ int d2_ComboCycleIndex;
 int d2_MousePressedChildId;
 int d2_ActiveSliderOffsetY;
 
-#if defined(REBREW_GOLD)
+#ifdef REBREW_GOLD
 int d2_GoldSavedMouseBottomBound;
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 int d2_SavedMouseBottomBound;
 #endif
 int d2_DialogButtonAction;
 
-#if defined(REBREW_GOLD)
+#ifdef REBREW_GOLD
 int d2_GoldSavedMouseTopBound;
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 int d2_SavedMouseTopBound;
 #endif
 int tp_d2_HoveredControl;
@@ -965,11 +492,9 @@ TexSlot d2_OverlayLargeTexSlot;
 int d2_MousePreviousButton;
 TexSlot d2_OverlayTexSlots[3];
 
-#if defined(REBREW_GOLD)
+#ifdef REBREW_GOLD
 int d2_ActiveFormId;
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 int he_ActivePromptActorId;
 #endif
 int d2_HoverLatchedFlag;
@@ -984,7 +509,7 @@ int d2_HoverPreviousControlId;
 int d2_ActiveControlIdleState;
 DISPLAY_COUNTER d2_DisplayCounters[6];
 
-#if defined(REBREW_GOLD)
+#ifdef REBREW_GOLD
 /* ADDRESS: GOLD 0x00476b60 */
 /* ADDRESS: GOLDDE 0x00476b70 */
 void d2_ResetSelectionAndInput(void)
@@ -994,10 +519,7 @@ void d2_ResetSelectionAndInput(void)
 	io_LastKeyScancode[0] = 0;
 }
 
-#endif
-
-#if !defined(REBREW_GOLD)
-#define io_LastKeyScancode (*(char (*)[1]) & io_LastKeyScancode)
+#else
 /* ADDRESS: GOLDTL 0x00473660 */
 /* ADDRESS: GOLDDETL 0x004663c0 */
 void d2_ResetSelectionAndInput(void)
@@ -1006,7 +528,6 @@ void d2_ResetSelectionAndInput(void)
 	io_ClearInputState();
 	*(char*) &io_LastKeyScancode = 0;
 }
-#undef io_LastKeyScancode
 
 #endif
 
@@ -1127,7 +648,7 @@ int CountDisplayCounters(void)
 	return n;
 }
 
-#if defined(REBREW_GOLD)
+#ifdef REBREW_GOLD
 /* ADDRESS: GOLD 0x00476ca0 */
 /* ADDRESS: GOLDDE 0x00476cb0 */
 void d2_DrawSpriteGridSlot(char* obj, int x, int y)
@@ -1216,9 +737,7 @@ void d2_DrawSpriteGridSlot(char* obj, int x, int y)
 	}
 }
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 /* ADDRESS: GOLDTL 0x00473800 */
 /* ADDRESS: GOLDDETL 0x00466500 */
 void d2_DrawCursorAndCounters(Ctx* c, int x, int y)
@@ -1252,7 +771,7 @@ void d2_DrawCursorAndCounters(Ctx* c, int x, int y)
 	else {
 		((Slot*) d2_AnimationSlots)[d2_OverlayAnimSlotId].x = x;
 		((Slot*) d2_AnimationSlots)[d2_OverlayAnimSlotId].y = y;
-		d2_DrawAnimationSlot(d2_OverlayAnimSlotId, c);
+		d2_DrawAnimationSlot(d2_OverlayAnimSlotId, (int) c);
 	}
 	old = d2_CurrentFont;
 	d2_SelectFont(d2_DefaultFontId + 1);
@@ -1262,8 +781,8 @@ void d2_DrawCursorAndCounters(Ctx* c, int x, int y)
 		if (p->id != -1) {
 			px = x + ((Cls*) d2_FileObjTable)[d2_MouseCursorResourceId].x50 + k % 3 * 0x1a;
 			py = (d2_FontHeight + 0x1a) * (k / 3) + y;
-			h = d2_GetResourceData(p->id);
-			if (d2_DrawScaledSpriteQuad(px, py, c, h, d2_ResourceOffset, 0.5f, 0)) {
+			h = (int) d2_GetResourceData(p->id);
+			if (d2_DrawScaledSpriteQuad(px, py, (int) c, (void*) h, d2_ResourceOffset, 0.5f, 0)) {
 				v = p->value;
 				id = p->id;
 				if (id >= 0xdf && id < 0x3bb) {
@@ -1287,18 +806,6 @@ void d2_DrawCursorAndCounters(Ctx* c, int x, int y)
 }
 
 #endif
-#if defined(REBREW_GOLD)
-#define d2_GetResourceData ((int (*)(int)) d2_GetResourceData)
-#endif
-#if defined(REBREW_GOLD)
-#define d2_DrawSpriteGridSlot ((void (*)(int, int, int, int, int)) d2_DrawSpriteGridSlot)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_GetResourceData ((char* (*)(int) ) d2_GetResourceData)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_DrawCursorAndCounters ((void (*)(int, int, int, int, int)) d2_DrawCursorAndCounters)
-#endif
 /* ADDRESS: GOLDTL 0x00473a10 */
 /* ADDRESS: GOLDDETL 0x00466710 */
 /* ADDRESS: GOLDDE 0x00476f00 */
@@ -1311,32 +818,32 @@ int d2_DrawMouseCursor(int x, int y)
 
 	a = 6;
 	b = 6;
-	px = CURSOR_X + x;
-	py = CURSOR_Y + y;
-	if (!CURSOR_BANK) {
-		CURSOR_BANK = (char*) d2_GetResourceData(d2_FindResourceByName(CURSOR_BANK_NAME));
+#ifdef REBREW_GOLD
+	px = (*(short*) &d2_MouseX) + x;
+	py = (*(short*) ((char*) &d2_MouseX + 0x2)) + y;
+	if (!((char*) d2_CursorShapeBank)) {
+		d2_CursorShapeBank = (char*) ((int (*)(int)) d2_GetResourceData)(d2_FindResourceByName("_MOUSE_CURSOR"));
 	}
-	if (CURSOR_MODE) {
+#else
+	px = d2_MouseX + x;
+	py = d2_MouseY + y;
+	if (!d2_CursorShapeBank) {
+		d2_CursorShapeBank = ((char* (*)(int) ) d2_GetResourceData)(d2_FindResourceByName("_MOUSE_CURSOR"));
+	}
+#endif
+	if (io_LeftButtonHeld) {
 		px--;
 		py++;
 		a = 7;
 		b = 5;
 	}
-	CURSOR_DRAW(CURSOR_SURFACE, px, py, a, b);
+#ifdef REBREW_GOLD
+	((void (*)(int, int, int, int, int)) d2_DrawSpriteGridSlot)(d2_ScreenSurface, px, py, a, b);
+#else
+	((void (*)(int, int, int, int, int)) d2_DrawCursorAndCounters)(d2_ScreenSurface, px, py, a, b);
+#endif
 	return 1;
 }
-#if !defined(REBREW_GOLD)
-#undef d2_DrawCursorAndCounters
-#endif
-#if !defined(REBREW_GOLD)
-#undef d2_GetResourceData
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_DrawSpriteGridSlot
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_GetResourceData
-#endif
 
 /* ADDRESS: GOLDTL 0x00473a90 */
 /* ADDRESS: GOLDDETL 0x00466790 */
@@ -1359,8 +866,7 @@ void d2_SetOverlayAnimation(int unused_arg, int resource_id)
 	}
 }
 
-#if defined(REBREW_GOLD)
-#define d2_Windows (*(Win(*)[1]) d2_Windows)
+#ifdef REBREW_GOLD
 /* ADDRESS: GOLD 0x00476ff0 */
 /* ADDRESS: GOLDDE 0x00477000 */
 void d2_UpdateMouseHoverAndScroll(void)
@@ -1409,28 +915,29 @@ done:
 		sel = d2_CurrentFont;
 	}
 	for (i = 0; i < 0x60; i++) {
-		if ((d2_Windows[i].window_flags & 0x200) != 0 && d2_Windows[i].active == 1 && d2_Windows[i].font != 0) {
-			d2_SelectFont(d2_Windows[i].font);
+		if ((((Win*) d2_Windows)[i].window_flags & 0x200) != 0 && ((Win*) d2_Windows)[i].active == 1 &&
+			((Win*) d2_Windows)[i].font != 0) {
+			d2_SelectFont(((Win*) d2_Windows)[i].font);
 		}
 	}
-	if (d2_HoveredWindow != -1 && (w = &d2_Windows[d2_HoveredWindow]) != 0 && io_LeftButtonHeld != 0 &&
+	if (d2_HoveredWindow != -1 && (w = &((Win*) d2_Windows)[d2_HoveredWindow]) != 0 && io_LeftButtonHeld != 0 &&
 		w->up_btn != -1 && w->down_btn != -1 && tp_d2_GoldSelectedControl == 0) {
 		if (d2_CurrentElementId == w->up_btn) {
-			w = &d2_Windows[d2_GoldControlTable[w->up_btn].value_1e0];
+			w = &((Win*) d2_Windows)[d2_GoldControlTable[w->up_btn].value_1e0];
 			if (w->scroll == w->scroll_limit || w->scroll == 0) {
 				d = w->step;
 				d2_ScrollWindow(0, d, w->id);
 			}
 		}
 		else if (d2_CurrentElementId == w->down_btn) {
-			w = &d2_Windows[d2_GoldControlTable[w->down_btn].value_1e0];
+			w = &((Win*) d2_Windows)[d2_GoldControlTable[w->down_btn].value_1e0];
 			if (w->scroll == w->scroll_limit || w->scroll == 0) {
 				d = -w->step;
 				d2_ScrollWindow(0, d, w->id);
 			}
 		}
 	}
-	if (d2_HoverWheelWindow != -1 && (w = &d2_Windows[d2_HoverWheelWindow]) != 0 &&
+	if (d2_HoverWheelWindow != -1 && (w = &((Win*) d2_Windows)[d2_HoverWheelWindow]) != 0 &&
 		io_MouseWheelDown - io_MouseWheelUp != 0 && (d = w->step) != 0 && tp_d2_GoldSelectedControl == 0) {
 		if (io_MouseWheelDown != 0) {
 			d2_ScrollWindow(0, -d, w->id);
@@ -1443,12 +950,8 @@ done:
 		d2_SelectFont(sel);
 	}
 }
-#undef d2_Windows
 
-#endif
-
-#if !defined(REBREW_GOLD)
-#define d2_SelectFont ((char* (*)(int) ) d2_SelectFont)
+#else
 /* ADDRESS: GOLDDETL 0x00466810 */
 void d2_UpdateMouseHoverAndScroll(void)
 {
@@ -1460,82 +963,79 @@ void d2_UpdateMouseHoverAndScroll(void)
 
 	btn = io_MiddleButtonHeld;
 	sel = -1;
-	if (HOVER_CURRENT != HOVER_PREVIOUS || HOVER_MOUSE_X < HOVER_ANCHOR_X - 5 || HOVER_MOUSE_Y < HOVER_ANCHOR_Y - 5 ||
-		HOVER_MOUSE_X > HOVER_ANCHOR_X + 5 || HOVER_MOUSE_Y > HOVER_ANCHOR_Y + 5 || HOVER_MODE != 0) {
-		HOVER_LATCHED = -1;
-		HOVER_TIME = HOVER_TICK;
-		HOVER_ANCHOR_X = HOVER_MOUSE_X;
-		HOVER_ANCHOR_Y = HOVER_MOUSE_Y;
-		HOVER_PENDING = 0;
+	if (d2_HoveredControlId != d2_HoverPreviousControlId || d2_MouseX < d2_HoverAnchorX - 5 ||
+		d2_MouseY < d2_HoverAnchorY - 5 || d2_MouseX > d2_HoverAnchorX + 5 || d2_MouseY > d2_HoverAnchorY + 5 ||
+		io_LeftButtonHeld != 0) {
+		d2_HoverLatchedFlag = -1;
+		d2_HoverStartTime = (*(int*) &tb_AnimationTicks);
+		d2_HoverAnchorX = d2_MouseX;
+		d2_HoverAnchorY = d2_MouseY;
+		d2_HoverPendingFlag = 0;
 	}
-	if (HOVER_LATCHED == -1) {
-		if (HOVER_CURRENT == -1 || HOVER_BUTTON == 0) {
+	if (d2_HoverLatchedFlag == -1) {
+		if (d2_HoveredControlId == -1 || btn == 0) {
 			goto done;
 		}
-		HOVER_LATCHED = HOVER_CURRENT;
-		HOVER_ANCHOR_X = HOVER_MOUSE_X;
-		HOVER_ANCHOR_Y = HOVER_MOUSE_Y;
-		HOVER_PENDING = 1;
+		d2_HoverLatchedFlag = d2_HoveredControlId;
+		d2_HoverAnchorX = d2_MouseX;
+		d2_HoverAnchorY = d2_MouseY;
+		d2_HoverPendingFlag = 1;
 	}
-	else if (HOVER_PENDING == 0) {
+	else if (d2_HoverPendingFlag == 0) {
 		goto done;
 	}
-	if (HOVER_BUTTON == 0) {
-		HOVER_LATCHED = -1;
-		HOVER_TIME = HOVER_TICK;
-		HOVER_ANCHOR_X = HOVER_MOUSE_X;
-		HOVER_ANCHOR_Y = HOVER_MOUSE_Y;
-		HOVER_PENDING = 0;
-		HOVER_CLEAR_BUTTON(0x10);
+	if (btn == 0) {
+		d2_HoverLatchedFlag = -1;
+		d2_HoverStartTime = (*(int*) &tb_AnimationTicks);
+		d2_HoverAnchorX = d2_MouseX;
+		d2_HoverAnchorY = d2_MouseY;
+		d2_HoverPendingFlag = 0;
+		io_ClearInputButtonFlags(0x10);
 	}
 done:
-	HOVER_PREVIOUS_X = HOVER_MOUSE_X;
-	HOVER_PREVIOUS = HOVER_CURRENT;
-	HOVER_PREVIOUS_Y = HOVER_MOUSE_Y;
-	if (HOVER_FONT != -1) {
-		sel = HOVER_FONT;
+	d2_HoverPreviousX = d2_MouseX;
+	d2_HoverPreviousControlId = d2_HoveredControlId;
+	d2_HoverPreviousY = d2_MouseY;
+	if (d2_CurrentFont != -1) {
+		sel = d2_CurrentFont;
 	}
 	for (i = 0; i < 0x60; i++) {
-		if ((HOVER_WINDOW_STYLE(&HOVER_WINDOW(i)) & 0x200) != 0 && HOVER_WINDOW_ACTIVE(&HOVER_WINDOW(i)) == 1 &&
-			HOVER_WINDOW_TIP(&HOVER_WINDOW(i)) != 0) {
-			HOVER_SELECT_FONT(HOVER_WINDOW_TIP(&HOVER_WINDOW(i)));
+		if ((((&(((Win*) d2_Windows)[i]))->style) & 0x200) != 0 && ((&(((Win*) d2_Windows)[i]))->tip_on) == 1 &&
+			((&(((Win*) d2_Windows)[i]))->tip) != 0) {
+			((char* (*)(int) ) d2_SelectFont)(((&(((Win*) d2_Windows)[i]))->tip));
 		}
 	}
-	if (HOVER_ACTIVE_WINDOW != -1 && (w = &HOVER_WINDOW(HOVER_ACTIVE_WINDOW)) != 0 && HOVER_MODE != 0 &&
-		HOVER_UP(w) != -1 && HOVER_DOWN(w) != -1 && HOVER_SELECTION == 0) {
-		if (HOVER_ELEMENT == HOVER_UP(w)) {
-			w = &HOVER_WINDOW(HOVER_CONTROL_WINDOW(HOVER_UP(w)));
-			if (HOVER_SCROLL(w) == HOVER_SCROLL_LIMIT(w) || HOVER_SCROLL(w) == 0) {
+	if (d2_HoveredWindow != -1 && (w = &(((Win*) d2_Windows)[d2_HoveredWindow])) != 0 && io_LeftButtonHeld != 0 &&
+		((w)->up_btn) != -1 && ((w)->down_btn) != -1 && tp_d2_SelectedControl == 0) {
+		if (d2_CurrentElementId == ((w)->up_btn)) {
+			w = &(((Win*) d2_Windows)[(*(int*) &((D2_CONTROL_TL*) d2_Controls)[((w)->up_btn)].value_1f0)]);
+			if (((w)->scroll) == ((w)->scroll_max) || ((w)->scroll) == 0) {
 				d = w->step;
-				d2_ScrollWindow(0, d, HOVER_WINDOW_ID(w));
+				d2_ScrollWindow(0, d, ((w)->id));
 			}
 		}
-		else if (HOVER_ELEMENT == HOVER_DOWN(w)) {
-			w = &HOVER_WINDOW(HOVER_CONTROL_WINDOW(HOVER_DOWN(w)));
-			if (HOVER_SCROLL(w) == HOVER_SCROLL_LIMIT(w) || HOVER_SCROLL(w) == 0) {
+		else if (d2_CurrentElementId == ((w)->down_btn)) {
+			w = &(((Win*) d2_Windows)[(*(int*) &((D2_CONTROL_TL*) d2_Controls)[((w)->down_btn)].value_1f0)]);
+			if (((w)->scroll) == ((w)->scroll_max) || ((w)->scroll) == 0) {
 				d = -w->step;
-				d2_ScrollWindow(0, d, HOVER_WINDOW_ID(w));
+				d2_ScrollWindow(0, d, ((w)->id));
 			}
 		}
 	}
-	if (HOVER_WHEEL_WINDOW != -1 && (w = &HOVER_WINDOW(HOVER_WHEEL_WINDOW)) != 0 &&
-		HOVER_WHEEL_DOWN - HOVER_WHEEL_UP != 0 && (d = w->step) != 0 && HOVER_SELECTION == 0) {
-		if (HOVER_WHEEL_DOWN != 0) {
-			d2_ScrollWindow(0, -d, HOVER_WINDOW_ID(w));
+	if (d2_HoverWheelWindow != -1 && (w = &(((Win*) d2_Windows)[d2_HoverWheelWindow])) != 0 &&
+		io_MouseWheelDown - io_MouseWheelUp != 0 && (d = w->step) != 0 && tp_d2_SelectedControl == 0) {
+		if (io_MouseWheelDown != 0) {
+			d2_ScrollWindow(0, -d, ((w)->id));
 		}
-		else if (HOVER_WHEEL_UP != 0) {
-			d2_ScrollWindow(0, d, HOVER_WINDOW_ID(w));
+		else if (io_MouseWheelUp != 0) {
+			d2_ScrollWindow(0, d, ((w)->id));
 		}
 	}
 	if (sel != -1) {
-		HOVER_SELECT_FONT(sel);
+		((char* (*)(int) ) d2_SelectFont)(sel);
 	}
 }
-#undef d2_SelectFont
 
-#endif
-#if defined(REBREW_GOLD)
-#define d2_CursorShapeBank (*(char**) &d2_CursorShapeBank)
 #endif
 /* ADDRESS: GOLDTL 0x00473df0 */
 /* ADDRESS: GOLDDETL 0x00466af0 */
@@ -1545,37 +1045,48 @@ void d2_InitOverlayState(void)
 	TexDesc d;
 	int i;
 
-	OVERLAY_BANK = 0;
-	OVERLAY_CURSOR_STATE = 0;
-#if defined(REBREW_GOLD)
+	(*(void**) &d2_CursorShapeBank) = 0;
+#ifdef REBREW_GOLD
+	(*(short*) &d2_CursorStateId) = 0;
 	d2_TextCursorOffsetY = (d2_HeadlineGoldBigResourceId == d2_ExtraSymbolsResourceId) ? -7 : 0;
+#else
+	d2_CursorStateId = 0;
 #endif
 	memset(&d, 0, sizeof(d));
 	d.w = 0x40;
 	d.h = 0x40;
-	OVERLAY_CURSOR_SURFACE = OVERLAY_CREATE(&d, 1);
+#ifdef REBREW_GOLD
+	d2_OverlayCursorSurface = (void*) d2_CreateSurface((int*) &d, 1);
+#else
+	d2_OverlayCursorSurface = d2_CreateSurface(&d, 1);
+#endif
 	for (i = 0; i < 3; i++) {
 		memset(&d, 0, sizeof(d));
-		OVERLAY_SLOTS[i].a = -1;
-		OVERLAY_SLOTS[i].b = -1;
+		d2_OverlayTexSlots[i].a = -1;
+		d2_OverlayTexSlots[i].b = -1;
 		d.w = 0x80;
 		d.h = 0x80;
-		OVERLAY_SLOTS[i].tex = OVERLAY_CREATE(&d, 3);
+#ifdef REBREW_GOLD
+		d2_OverlayTexSlots[i].tex = (void*) d2_CreateSurface((int*) &d, 3);
+#else
+		d2_OverlayTexSlots[i].tex = d2_CreateSurface(&d, 3);
+#endif
 	}
 	memset(&d, 0, sizeof(d));
-	OVERLAY_LARGE_SLOT.a = -1;
-	OVERLAY_LARGE_SLOT.b = -1;
+	d2_OverlayLargeTexSlot.a = -1;
+	d2_OverlayLargeTexSlot.b = -1;
 	d.w = 0x100;
 	d.h = 0x100;
-	OVERLAY_LARGE_SLOT.tex = OVERLAY_CREATE(&d, 3);
+#ifdef REBREW_GOLD
+	d2_OverlayLargeTexSlot.tex = (void*) d2_CreateSurface((int*) &d, 3);
+#else
+	d2_OverlayLargeTexSlot.tex = d2_CreateSurface(&d, 3);
+#endif
 	for (i = 0; i < 6; i++) {
 		((Tag*) d2_DisplayCounters)[i].id = -1;
 		((Tag*) d2_DisplayCounters)[i].val = 0;
 	}
 }
-#if defined(REBREW_GOLD)
-#undef d2_CursorShapeBank
-#endif
 
 /* ADDRESS: GOLD 0x00477410 */
 /* ADDRESS: GOLDTL 0x00473ed0 */
@@ -1626,7 +1137,7 @@ void d2_UpdateSpinValue(Spin* p, int start_value, int start_mouse_y, int current
 	itoa(p->value, p->text, 10);
 }
 
-#if defined(REBREW_GOLD)
+#ifdef REBREW_GOLD
 /* ADDRESS: GOLD 0x00477520 */
 /* ADDRESS: GOLDDE 0x00477530 */
 void d2_ResetSelectedControl(void)
@@ -1645,9 +1156,7 @@ void d2_ResetSelectedControl(void)
 	}
 }
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 /* ADDRESS: GOLDTL 0x00473fe0 */
 /* ADDRESS: GOLDDETL 0x00466ce0 */
 void d2_ClearSelectedControl(void)
@@ -1677,7 +1186,7 @@ void d2_HandleSliderInput(void)
 	int min;
 	int limit;
 	int pos;
-	SliderControl* s;
+	D2_GUI_CONTROL* s;
 	char* font;
 	Glyph* bar;
 	int mx;
@@ -1685,60 +1194,76 @@ void d2_HandleSliderInput(void)
 #if defined(REBREW_GOLD)
 	int held;
 
-	held = SLIDER_DRAG;
+	held = io_LeftButtonHeld;
 	if (held && d2_DraggedSliderId != -1) {
-		SLIDER_SELECTED = d2_DraggedSliderId;
+		d2_CurrentElementId = d2_DraggedSliderId;
 	}
 	else {
 		d2_DraggedSliderId = -1;
 	}
 #endif
-	if (SLIDER_SELECTED == -1) {
+	if (d2_CurrentElementId == -1) {
 		return;
 	}
-	s = &SLIDER_CONTROL(SLIDER_SELECTED);
-	if (s->kind != 0x45 || (SLIDER_VALUE(s, 0x88, value_098) & 0x40) != 0) {
+	s = &(((D2_GUI_CONTROL*) d2_Controls)[d2_CurrentElementId]);
+	if (s->kind != 0x45 || (((s)->payload.fields.value_098) & 0x40) != 0) {
 		return;
 	}
-	if (SLIDER_OWNER(s) != 0 && SLIDER_OWNER(s)->captured != 0) {
-		mx = SLIDER_CAPTURE_X;
-		my = SLIDER_CAPTURE_Y;
+	if (((Owner*) (s)->value_050) != 0 && ((Owner*) (s)->value_050)->captured != 0) {
+		mx = d2_SliderCaptureX;
+		my = d2_SliderCaptureY;
 	}
 	else {
-		mx = SLIDER_MOUSE_X;
-		my = SLIDER_MOUSE_Y;
+#ifdef REBREW_GOLD
+		mx = io_CursorXGold;
+		my = io_CursorYGold;
+#else
+		mx = io_ActiveCursorX;
+		my = io_ActiveCursorY;
+#endif
 	}
 #if defined(REBREW_GOLD)
 	if (held != 0) {
 #else
-	if (SLIDER_DRAG != 0) {
+	if (io_LeftButtonHeld != 0) {
 #endif
 		font = (*(char**) &s->data);
-		g = SLIDER_ENTRY(font, 0);
-		SLIDER_ENTRY(font, 1);
-		SLIDER_ENTRY(font, 3);
-		bar = SLIDER_ENTRY(font, 6);
-		s = &SLIDER_CONTROL(SLIDER_SELECTED);
-		flags = SLIDER_VALUE(s, 0x88, value_098);
-		max = SLIDER_VALUE(s, 0x84, value_094);
-		min = SLIDER_VALUE(s, 0x80, value_090);
-		page = SLIDER_VALUE(s, 0x8c, value_09c);
-		limit = SLIDER_VALUE(s, 0x90, value_0a0);
-		range = max - min;
-#if defined(REBREW_GOLD)
-		d2_DraggedSliderId = SLIDER_SELECTED;
+#ifdef REBREW_GOLD
+		g = (Glyph*) d2_GetResourceBankEntry((int) font, 0);
+		d2_GetResourceBankEntry((int) font, 1);
+		d2_GetResourceBankEntry((int) font, 3);
+		bar = (Glyph*) d2_GetResourceBankEntry((int) font, 6);
+#else
+		g = d2_GetBankEntry(font, 0);
+		d2_GetBankEntry(font, 1);
+		d2_GetBankEntry(font, 3);
+		bar = d2_GetBankEntry(font, 6);
 #endif
-		if (SLIDER_DRAG_ALLOWED) {
+		s = &(((D2_GUI_CONTROL*) d2_Controls)[d2_CurrentElementId]);
+		flags = ((s)->payload.fields.value_098);
+		max = ((s)->payload.fields.value_094);
+		min = ((s)->payload.fields.value_090);
+		page = ((s)->payload.fields.value_09c);
+		limit = ((s)->payload.fields.value_0a0);
+		range = max - min;
+#ifdef REBREW_GOLD
+		d2_DraggedSliderId = d2_CurrentElementId;
+		if ((flags & 0x48) == 0) {
+#else
+		if ((flags & 0x48) == 0 && mx > s->x + bar->w && mx < s->width - bar->w + s->x) {
+#endif
 #if defined(REBREW_GOLD)
 			if ((flags & 2) != 0 && mx > s->x + bar->w && mx < s->width - bar->w + s->x) {
 				pos = ((mx - g->w - s->x) * ((double) range / page) + min + 0.5);
 			}
 			else if (
-				(flags & 1) != 0 && my > SLIDER_CONTROL(SLIDER_SELECTED).y + bar->h &&
-				my < SLIDER_CONTROL(SLIDER_SELECTED).y + SLIDER_CONTROL(SLIDER_SELECTED).height - bar->h
+				(flags & 1) != 0 && my > (((D2_GUI_CONTROL*) d2_Controls)[d2_CurrentElementId]).y + bar->h &&
+				my < (((D2_GUI_CONTROL*) d2_Controls)[d2_CurrentElementId]).y +
+						 (((D2_GUI_CONTROL*) d2_Controls)[d2_CurrentElementId]).height - bar->h
 			) {
 				pos =
-					((SLIDER_CONTROL(SLIDER_SELECTED).y + SLIDER_CONTROL(SLIDER_SELECTED).height - g->h - my) *
+					(((((D2_GUI_CONTROL*) d2_Controls)[d2_CurrentElementId]).y +
+					  (((D2_GUI_CONTROL*) d2_Controls)[d2_CurrentElementId]).height - g->h - my) *
 						 ((double) range / page) +
 					 min + 0.5);
 			}
@@ -1762,41 +1287,42 @@ void d2_HandleSliderInput(void)
 			else if (pos > max) {
 				pos = max;
 			}
-			SLIDER_DIRTY(s) = 1;
-			SLIDER_VALUE(&SLIDER_CONTROL(SLIDER_SELECTED), 0x7c, value_08c) = pos;
+			((s)->value_074) = 1;
+			((&(((D2_GUI_CONTROL*) d2_Controls)[d2_CurrentElementId]))->payload.fields.value_08c) = pos;
 		}
 	}
 #if defined(REBREW_GOLD)
 keyboard:;
 #endif
-	if (SLIDER_STEP_ON != 0 ||
-		(SLIDER_STEP_LARGE != 0 && SLIDER_VALUE(&SLIDER_CONTROL(SLIDER_SELECTED), 0x84, value_094) >= 100)) {
-		s = &SLIDER_CONTROL(SLIDER_SELECTED);
-		pos = SLIDER_VALUE(s, 0x7c, value_08c);
-		max = SLIDER_VALUE(s, 0x84, value_094);
-		min = SLIDER_VALUE(s, 0x80, value_090);
+	if (io_LeftButtonPressed != 0 ||
+		(io_LeftButtonDoubleClicked != 0 &&
+		 ((&(((D2_GUI_CONTROL*) d2_Controls)[d2_CurrentElementId]))->payload.fields.value_094) >= 100)) {
+		s = &(((D2_GUI_CONTROL*) d2_Controls)[d2_CurrentElementId]);
+		pos = ((s)->payload.fields.value_08c);
+		max = ((s)->payload.fields.value_094);
+		min = ((s)->payload.fields.value_090);
 #if defined(REBREW_GOLD)
 		if ((flags & 2) != 0) {
-			if (SLIDER_UP(s) != 0) {
+			if ((((D2_CONTROL_GOLD*) (s))->direction_2e0) != 0) {
 				pos--;
 			}
-			else if (SLIDER_DOWN(s) != 0) {
+			else if ((((D2_CONTROL_GOLD*) (s))->direction_2e1) != 0) {
 				pos++;
 			}
 		}
 		else {
-			if (SLIDER_UP(s) != 0) {
+			if ((((D2_CONTROL_GOLD*) (s))->direction_2e0) != 0) {
 				pos++;
 			}
-			else if (SLIDER_DOWN(s) != 0) {
+			else if ((((D2_CONTROL_GOLD*) (s))->direction_2e1) != 0) {
 				pos--;
 			}
 		}
 #else
-		if (SLIDER_UP(s) != 0) {
+		if (s->value_2ec != 0) {
 			pos--;
 		}
-		else if (SLIDER_DOWN(s) != 0) {
+		else if (s->value_2ed != 0) {
 			pos++;
 		}
 #endif
@@ -1809,23 +1335,22 @@ keyboard:;
 		else if (pos > max) {
 			pos = max;
 		}
-		SLIDER_DIRTY(s) = 1;
-		SLIDER_VALUE(&SLIDER_CONTROL(SLIDER_SELECTED), 0x7c, value_08c) = pos;
+		((s)->value_074) = 1;
+		((&(((D2_GUI_CONTROL*) d2_Controls)[d2_CurrentElementId]))->payload.fields.value_08c) = pos;
 	}
 }
 
-#if defined(REBREW_GOLD)
-#define io_LastKeyScancode (*(char*) io_LastKeyScancode)
+#ifdef REBREW_GOLD
 /* ADDRESS: GOLD 0x00477580 */
 void d2_HandleTextInput(void)
 {
 	int saved;
 
 	saved = io_CursorYGold;
-	if (io_LastKeyScancode == 0) {
+	if ((*(char*) io_LastKeyScancode) == 0) {
 		return;
 	}
-	switch ((unsigned char) io_LastKeyScancode) {
+	switch ((unsigned char) (*(char*) io_LastKeyScancode)) {
 	case 14: {
 		int len;
 
@@ -1833,11 +1358,11 @@ void d2_HandleTextInput(void)
 		if (len > 0) {
 			((char*) (*(Combo**) &tp_d2_SelectedControl))[len + 0x2b] = 0;
 		}
-		io_LastKeyScancode = 0;
+		(*(char*) io_LastKeyScancode) = 0;
 		goto common_tail;
 	}
 	case 28:
-		((D2_CTRL_VIEW*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].D2_CTRL_FLAG = 0;
+		((D2_CONTROL_GOLD*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].value_02c = 0;
 		(*(Combo**) &tp_d2_SelectedControl) = 0;
 		d2_ActiveButtonLatch = 0;
 		if (d2_TextCaretElementId != -1) {
@@ -1862,7 +1387,7 @@ void d2_HandleTextInput(void)
 		if ((*(Combo**) &tp_d2_SelectedControl) == 0) {
 			return;
 		}
-		if ((*(Combo**) &tp_d2_SelectedControl)->flags & COMBO_FLAG_NUMERIC_ENTRY) {
+		if ((*(Combo**) &tp_d2_SelectedControl)->flags & 2) {
 			(*(Combo**) &tp_d2_SelectedControl)->text_len = atoi((*(Combo**) &tp_d2_SelectedControl)->text);
 		}
 		d2_EditCursorPosX = d2_MeasureTextWidth(
@@ -1878,19 +1403,20 @@ void d2_HandleTextInput(void)
 		ComboList* list;
 		int i;
 
-		list = (ComboList*) *(int*) (&((D2_CTRL_VIEW*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].parent);
+		list =
+			(ComboList*) *(int*) (&((D2_CONTROL_GOLD*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].parent);
 		if (g_14681f6 == 0 && io_ShiftKeyDown[0] == 0) {
 			if (d2_ComboCycleIndex >= list->count - 1) {
 				d2_ComboCycleIndex = -1;
 			}
 			for (i = d2_ComboCycleIndex + 1; i < list->count; i++) {
-				if (((D2_CTRL_VIEW*) d2_Controls)[list->items[i]].kind == 0x41 &&
-					((D2_CTRL_VIEW*) d2_Controls)[list->items[i]].D2_CTRL_HIDDEN == 0) {
+				if (((D2_CONTROL_GOLD*) d2_Controls)[list->items[i]].kind == 0x41 &&
+					((D2_CONTROL_GOLD*) d2_Controls)[list->items[i]].value_038 == 0) {
 					d2_ComboCycleIndex = i;
-					((D2_CTRL_VIEW*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].D2_CTRL_FLAG = 0;
+					((D2_CONTROL_GOLD*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].value_02c = 0;
 					(*(Combo**) &tp_d2_SelectedControl) =
-						(Combo*) *(int*) (&((D2_CTRL_VIEW*) d2_Controls)[list->items[i]].data);
-					((D2_CTRL_VIEW*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].D2_CTRL_FLAG = 1;
+						(Combo*) *(int*) (&((D2_CONTROL_GOLD*) d2_Controls)[list->items[i]].data);
+					((D2_CONTROL_GOLD*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].value_02c = 1;
 					d2_ActiveSliderOffsetY = io_MouseBottomBound - saved;
 					d2_ActiveControlMaxLen = (*(Combo**) &tp_d2_SelectedControl)->text_len;
 					g_f8ab68 = 0;
@@ -1903,13 +1429,13 @@ void d2_HandleTextInput(void)
 				d2_ComboCycleIndex = list->count;
 			}
 			for (i = d2_ComboCycleIndex - 1; i >= 0; i--) {
-				if (((D2_CTRL_VIEW*) d2_Controls)[list->items[i]].kind == 0x41 &&
-					((D2_CTRL_VIEW*) d2_Controls)[list->items[i]].D2_CTRL_HIDDEN == 0) {
+				if (((D2_CONTROL_GOLD*) d2_Controls)[list->items[i]].kind == 0x41 &&
+					((D2_CONTROL_GOLD*) d2_Controls)[list->items[i]].value_038 == 0) {
 					d2_ComboCycleIndex = i;
-					((D2_CTRL_VIEW*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].D2_CTRL_FLAG = 0;
+					((D2_CONTROL_GOLD*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].value_02c = 0;
 					(*(Combo**) &tp_d2_SelectedControl) =
-						(Combo*) *(int*) (&((D2_CTRL_VIEW*) d2_Controls)[list->items[i]].data);
-					((D2_CTRL_VIEW*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].D2_CTRL_FLAG = 1;
+						(Combo*) *(int*) (&((D2_CONTROL_GOLD*) d2_Controls)[list->items[i]].data);
+					((D2_CONTROL_GOLD*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].value_02c = 1;
 					d2_ActiveSliderOffsetY = io_MouseBottomBound - saved;
 					d2_ActiveControlMaxLen = (*(Combo**) &tp_d2_SelectedControl)->text_len;
 					g_f8ab68 = 0;
@@ -1921,7 +1447,7 @@ void d2_HandleTextInput(void)
 			d2_DestroyElement(d2_TextCaretElementId);
 			d2_TextCaretElementId = -1;
 		}
-		if ((*(Combo**) &tp_d2_SelectedControl)->flags & COMBO_FLAG_TEXT_ENTRY) {
+		if ((*(Combo**) &tp_d2_SelectedControl)->flags & 1) {
 			d2_EditCursorPosX = d2_MeasureTextWidth(
 									(*(Combo**) &tp_d2_SelectedControl)->text,
 									(*(Combo**) &tp_d2_SelectedControl)->text_px
@@ -1929,24 +1455,21 @@ void d2_HandleTextInput(void)
 								(*(Combo**) &tp_d2_SelectedControl)->caret_base_x_offset;
 			d2_EditCursorPosY = (*(Combo**) &tp_d2_SelectedControl)->caret_y;
 			if (d2_TextCaretElementId == -1) {
-				d2_TextCaretElementId = d2_CreateElement(
-					d2_EditCursorPosX,
-					d2_EditCursorPosY - 7,
-					d2_ExtraSymbolsResourceId + EXTRA_SYMBOL_CARET_INDEX
-				);
+				d2_TextCaretElementId =
+					d2_CreateElement(d2_EditCursorPosX, d2_EditCursorPosY - 7, d2_ExtraSymbolsResourceId + 8);
 			}
 			else {
 				d2_PositionControl(d2_EditCursorPosX, d2_EditCursorPosY - 7, d2_TextCaretElementId);
 			}
 		}
-		io_LastKeyScancode = 0;
+		(*(char*) io_LastKeyScancode) = 0;
 	}
 		goto common_tail;
 	default: {
 		int len;
-		if ((*(Combo**) &tp_d2_SelectedControl)->flags & COMBO_FLAG_NUMERIC_ENTRY) {
-			if ((unsigned char) io_LastKeyScancode >= 2 && (unsigned char) io_LastKeyScancode <= 0xb &&
-				g_14681f6 == 0 && io_ShiftKeyDown[0] == 0) {
+		if ((*(Combo**) &tp_d2_SelectedControl)->flags & 2) {
+			if ((unsigned char) (*(char*) io_LastKeyScancode) >= 2 &&
+				(unsigned char) (*(char*) io_LastKeyScancode) <= 0xb && g_14681f6 == 0 && io_ShiftKeyDown[0] == 0) {
 				itoa((*(Combo**) &tp_d2_SelectedControl)->text_len, (*(Combo**) &tp_d2_SelectedControl)->text, 10);
 			}
 			else {
@@ -1954,32 +1477,30 @@ void d2_HandleTextInput(void)
 			}
 		}
 		len = strlen((*(Combo**) &tp_d2_SelectedControl)->text);
-		if (len < (((*(Combo**) &tp_d2_SelectedControl)->flags & COMBO_FLAG_TEXT_ENTRY)
+		if (len < (((*(Combo**) &tp_d2_SelectedControl)->flags & 1)
 					   ? (*(Combo**) &tp_d2_SelectedControl)->max_len
 					   : (unsigned char) (*(Combo**) &tp_d2_SelectedControl)->non_text_max_length)) {
 			if ((*(Combo**) &tp_d2_SelectedControl)->scroll == 0 ||
 				d2_EditCursorPosX <= (*(Combo**) &tp_d2_SelectedControl)->caret_base_x_offset +
 										 (*(Combo**) &tp_d2_SelectedControl)->scroll) {
 				if (g_14681f6 == 0 && io_ShiftKeyDown[0] == 0) {
-					(*(Combo**) &tp_d2_SelectedControl)->text[len] = io_TranslateKeyCode(0, 0, 0, io_LastKeyScancode);
+					(*(Combo**) &tp_d2_SelectedControl)->text[len] =
+						io_TranslateKeyCode(0, 0, 0, (*(char*) io_LastKeyScancode));
 				}
 				else {
-					(*(Combo**) &tp_d2_SelectedControl)->text[len] = io_TranslateKeyCode(1, 0, 0, io_LastKeyScancode);
+					(*(Combo**) &tp_d2_SelectedControl)->text[len] =
+						io_TranslateKeyCode(1, 0, 0, (*(char*) io_LastKeyScancode));
 				}
 				(*(Combo**) &tp_d2_SelectedControl)->text[len + 1] = 0;
 			}
 		}
-		io_LastKeyScancode = 0;
+		(*(char*) io_LastKeyScancode) = 0;
 	}
 		goto common_tail;
 	}
 }
-#undef io_LastKeyScancode
 
-#endif
-
-#if !defined(REBREW_GOLD)
-#define d2_MeasureTextWidth ((int (*)(char*, int)) d2_MeasureTextWidth)
+#else
 /* ADDRESS: GOLDDETL 0x00467000 */
 /* ADDRESS: GOLDTL 0x00474300 */
 /* ADDRESS: GOLDDE 0x00477590 */
@@ -2003,7 +1524,7 @@ void d2_HandleTextInput(void)
 		goto common_tail;
 	}
 	case 28:
-		((D2_CTRL_VIEW*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].D2_CTRL_FLAG = 0;
+		((D2_CONTROL_TL*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].value_03c = 0;
 		(*(Combo**) &tp_d2_SelectedControl) = 0;
 		d2_ActiveButtonLatch = 0;
 		if (d2_TextCaretElementId != -1) {
@@ -2028,10 +1549,10 @@ void d2_HandleTextInput(void)
 		if ((*(Combo**) &tp_d2_SelectedControl) == 0) {
 			return;
 		}
-		if ((*(Combo**) &tp_d2_SelectedControl)->flags & COMBO_FLAG_NUMERIC_ENTRY) {
+		if ((*(Combo**) &tp_d2_SelectedControl)->flags & 2) {
 			(*(Combo**) &tp_d2_SelectedControl)->text_len = atoi((*(Combo**) &tp_d2_SelectedControl)->text);
 		}
-		d2_EditCursorPosX = d2_MeasureTextWidth(
+		d2_EditCursorPosX = ((int (*)(char*, int)) d2_MeasureTextWidth)(
 								(*(Combo**) &tp_d2_SelectedControl)->text,
 								(*(Combo**) &tp_d2_SelectedControl)->text_px
 							) +
@@ -2043,21 +1564,21 @@ void d2_HandleTextInput(void)
 	case 15: {
 		ComboList* list;
 		int i;
-		D2_CTRL_VIEW* controls;
+		D2_CONTROL_TL* controls;
 
-		list = (ComboList*) *(int*) (&((D2_CTRL_VIEW*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].parent);
+		list = (ComboList*) *(int*) (&((D2_CONTROL_TL*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].parent);
 		if (io_RightShiftKeyDown == 0 && io_ShiftKeyDown == 0) {
 			if (d2_ComboCycleIndex >= list->count - 1) {
 				d2_ComboCycleIndex = -1;
 			}
 			for (i = d2_ComboCycleIndex + 1; i < list->count; i++) {
-				if (((D2_CTRL_VIEW*) d2_Controls)[list->items[i]].kind == 0x41 &&
-					((D2_CTRL_VIEW*) d2_Controls)[list->items[i]].D2_CTRL_HIDDEN == 0) {
+				if (((D2_CONTROL_TL*) d2_Controls)[list->items[i]].kind == 0x41 &&
+					((D2_CONTROL_TL*) d2_Controls)[list->items[i]].value_048 == 0) {
 					d2_ComboCycleIndex = i;
-					((D2_CTRL_VIEW*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].D2_CTRL_FLAG = 0;
-					controls = (D2_CTRL_VIEW*) d2_Controls;
+					((D2_CONTROL_TL*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].value_03c = 0;
+					controls = (D2_CONTROL_TL*) d2_Controls;
 					(*(Combo**) &tp_d2_SelectedControl) = (Combo*) *(int*) (&controls[list->items[i]].data);
-					controls[(*(Combo**) &tp_d2_SelectedControl)->sel].D2_CTRL_FLAG = 1;
+					controls[(*(Combo**) &tp_d2_SelectedControl)->sel].value_03c = 1;
 					d2_ActiveSliderOffsetY = io_MouseBottomBound - saved;
 					d2_ActiveControlMaxLen = (*(Combo**) &tp_d2_SelectedControl)->text_len;
 					d2_ActiveControlIdleState = 0;
@@ -2070,13 +1591,13 @@ void d2_HandleTextInput(void)
 				d2_ComboCycleIndex = list->count;
 			}
 			for (i = d2_ComboCycleIndex - 1; i >= 0; i--) {
-				if (((D2_CTRL_VIEW*) d2_Controls)[list->items[i]].kind == 0x41 &&
-					((D2_CTRL_VIEW*) d2_Controls)[list->items[i]].D2_CTRL_HIDDEN == 0) {
+				if (((D2_CONTROL_TL*) d2_Controls)[list->items[i]].kind == 0x41 &&
+					((D2_CONTROL_TL*) d2_Controls)[list->items[i]].value_048 == 0) {
 					d2_ComboCycleIndex = i;
-					((D2_CTRL_VIEW*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].D2_CTRL_FLAG = 0;
-					controls = (D2_CTRL_VIEW*) d2_Controls;
+					((D2_CONTROL_TL*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].value_03c = 0;
+					controls = (D2_CONTROL_TL*) d2_Controls;
 					(*(Combo**) &tp_d2_SelectedControl) = (Combo*) *(int*) (&controls[list->items[i]].data);
-					controls[(*(Combo**) &tp_d2_SelectedControl)->sel].D2_CTRL_FLAG = 1;
+					controls[(*(Combo**) &tp_d2_SelectedControl)->sel].value_03c = 1;
 					d2_ActiveSliderOffsetY = io_MouseBottomBound - saved;
 					d2_ActiveControlMaxLen = (*(Combo**) &tp_d2_SelectedControl)->text_len;
 					d2_ActiveControlIdleState = 0;
@@ -2088,8 +1609,8 @@ void d2_HandleTextInput(void)
 			d2_DestroyElement(d2_TextCaretElementId);
 			d2_TextCaretElementId = -1;
 		}
-		if ((*(Combo**) &tp_d2_SelectedControl)->flags & COMBO_FLAG_TEXT_ENTRY) {
-			d2_EditCursorPosX = d2_MeasureTextWidth(
+		if ((*(Combo**) &tp_d2_SelectedControl)->flags & 1) {
+			d2_EditCursorPosX = ((int (*)(char*, int)) d2_MeasureTextWidth)(
 									(*(Combo**) &tp_d2_SelectedControl)->text,
 									(*(Combo**) &tp_d2_SelectedControl)->text_px
 								) +
@@ -2099,7 +1620,7 @@ void d2_HandleTextInput(void)
 				d2_TextCaretElementId = d2_CreateElement(
 					(short) d2_EditCursorPosX,
 					(short) (d2_EditCursorPosY - 7),
-					d2_ExtraSymbolsResourceId + EXTRA_SYMBOL_CARET_INDEX
+					d2_ExtraSymbolsResourceId + 8
 				);
 			}
 			else {
@@ -2111,7 +1632,7 @@ void d2_HandleTextInput(void)
 		goto common_tail;
 	default: {
 		int len;
-		if ((*(Combo**) &tp_d2_SelectedControl)->flags & COMBO_FLAG_NUMERIC_ENTRY) {
+		if ((*(Combo**) &tp_d2_SelectedControl)->flags & 2) {
 			if ((unsigned char) io_LastKeyScancode >= 2 && (unsigned char) io_LastKeyScancode <= 0xb &&
 				io_RightShiftKeyDown == 0 && io_ShiftKeyDown == 0) {
 				itoa((*(Combo**) &tp_d2_SelectedControl)->text_len, (*(Combo**) &tp_d2_SelectedControl)->text, 10);
@@ -2121,7 +1642,7 @@ void d2_HandleTextInput(void)
 			}
 		}
 		len = strlen((*(Combo**) &tp_d2_SelectedControl)->text);
-		if (len < (((*(Combo**) &tp_d2_SelectedControl)->flags & COMBO_FLAG_TEXT_ENTRY)
+		if (len < (((*(Combo**) &tp_d2_SelectedControl)->flags & 1)
 					   ? (*(Combo**) &tp_d2_SelectedControl)->max_len
 					   : (unsigned char) (*(Combo**) &tp_d2_SelectedControl)->non_text_max_length)) {
 			if ((*(Combo**) &tp_d2_SelectedControl)->scroll == 0 ||
@@ -2141,11 +1662,10 @@ void d2_HandleTextInput(void)
 		goto common_tail;
 	}
 }
-#undef d2_MeasureTextWidth
 
 #endif
 
-#if defined(REBREW_GOLD)
+#ifdef REBREW_GOLD
 /* ADDRESS: GOLDDE 0x00477a70 */
 void d2_HandleSliderDrag(void)
 {
@@ -2178,16 +1698,14 @@ void d2_HandleSliderDrag(void)
 		spin->pos = (d2_SliderDragStartValue - spin->min) * 4 / step + d2_SliderDragStartMouseY;
 	}
 	d2_UpdateSpinValue(
-		((D2_SLIDER_STATE*) tp_d2_SelectedControl),
+		(Spin*) ((D2_SLIDER_STATE*) tp_d2_SelectedControl),
 		d2_SliderDragStartValue,
 		d2_SliderDragStartMouseY,
 		io_CursorYGold
 	);
 }
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 /* ADDRESS: GOLDDETL 0x00467480 */
 int d2_UpdateSelectedControlDrag(void)
 {
@@ -2222,7 +1740,7 @@ int d2_UpdateSelectedControlDrag(void)
 		p->pos = (d2_SliderDragStartValue - p->min) * 4 / step + d2_SliderDragStartMouseY;
 	}
 	d2_UpdateSpinValue(
-		(*(Spin_d2_UpdateSelectedControlDrag**) &tp_d2_SelectedControl),
+		(Spin*) (*(Spin_d2_UpdateSelectedControlDrag**) &tp_d2_SelectedControl),
 		d2_SliderDragStartValue,
 		d2_SliderDragStartMouseY,
 		io_ActiveCursorY
@@ -2230,12 +1748,6 @@ int d2_UpdateSelectedControlDrag(void)
 	return 1;
 }
 
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_SetMouseTooltip ((void (*)(void*)) d2_SetMouseTooltip)
-#endif
-#if !defined(REBREW_GOLD)
-#define io_ClearInputButtonFlags ((void (*)(int)) io_ClearInputButtonFlags)
 #endif
 /* ADDRESS: GOLD 0x00477ec0 */
 /* ADDRESS: GOLDTL 0x004748b0 */
@@ -2251,141 +1763,168 @@ int d2_UpdateSelectedControl(void)
 	int ctrlPtr;
 	unsigned int* candidateControl;
 	zero = 0;
-	if (ACTIVE_DRAG && !ACTIVE_DRAG_LOCK) {
-		if (!ACTIVE_BUTTON) {
+	if (d2_ActiveDragState && !io_LeftButtonDragLock) {
+		if (!io_LeftButtonHeld) {
 			goto resetDrag;
 		}
-		if (ACTIVE_SELECTION == zero) {
+		if ((*(unsigned int**) &tp_d2_SelectedControl) == zero) {
 			goto resetDrag;
 		}
-		if ((*(unsigned char*) ((char*) ACTIVE_SELECTION + 0x28) & 2)) {
+		if ((*(unsigned char*) ((char*) (*(unsigned int**) &tp_d2_SelectedControl) + 0x28) & 2)) {
 			goto haveSelection;
 		}
 	resetDrag:
-		ACTIVE_DRAG = zero;
-		ACTIVE_BOTTOM = ACTIVE_SAVED_BOTTOM;
-		ACTIVE_TOP = ACTIVE_SAVED_TOP;
-		ACTIVE_RESET();
+		d2_ActiveDragState = zero;
+		io_MouseBottomBound = d2_SavedMouseBottomBound;
+		io_MouseTopBound = d2_SavedMouseTopBound;
+#ifdef REBREW_GOLD
+		d2_ResetSelectedControl();
+#else
+		d2_ClearSelectedControl();
+#endif
 	}
 haveSelection:
-	mouseYOrCtrl = ACTIVE_MOUSE_Y;
-	if (!ACTIVE_BUTTON) {
-		ACTIVE_BUTTON_LATCH = zero;
+	mouseYOrCtrl = ((short) *(short*) &io_ActiveCursorY);
+	if (!io_LeftButtonHeld) {
+		d2_ActiveButtonLatch = zero;
 	}
 	minusOne = -1;
-	if (ACTIVE_SELECTION == zero && ACTIVE_CURSOR_ID != minusOne) {
-		ACTIVE_DESTROY(ACTIVE_CURSOR_ID);
-		ACTIVE_CURSOR_ID = minusOne;
+	if ((*(unsigned int**) &tp_d2_SelectedControl) == zero && d2_TextCaretElementId != minusOne) {
+		d2_DestroyElement(d2_TextCaretElementId);
+		d2_TextCaretElementId = minusOne;
 	}
 	one = 1;
-	if (ACTIVE_ID != minusOne) {
-		ctrlPtr = (int) &ACTIVE_CONTROL(ACTIVE_ID);
-		if (*(int*) (ctrlPtr + ACTIVE_CONTROL_KIND) == 0x41) {
+	if (d2_CurrentElementId != minusOne) {
+		ctrlPtr = (int) &(((D2_GUI_CONTROL*) d2_Controls)[d2_CurrentElementId]);
+		if (((D2_GUI_CONTROL*) ctrlPtr)->kind == 0x41) {
 			candidateControl = *(unsigned int**) (ctrlPtr + 0xc);
-			if (ACTIVE_ID == (int) candidateControl[0x4d]) {
-				if (!ACTIVE_BUTTON) {
+			if (d2_CurrentElementId == (int) candidateControl[0x4d]) {
+				if (!io_LeftButtonHeld) {
 					goto update_repeating_selection;
 				}
-				if (ACTIVE_SELECTION == candidateControl || ACTIVE_BUTTON_LATCH) {
+				if ((*(unsigned int**) &tp_d2_SelectedControl) == candidateControl || d2_ActiveButtonLatch) {
 					goto check_button_latch;
 				}
-				if (ACTIVE_SELECTION != zero) {
-					ACTIVE_CONTROL_MARK(ACTIVE_SELECTION[0x4d]) = zero;
+				if ((*(unsigned int**) &tp_d2_SelectedControl) != zero) {
+					(((D2_GUI_CONTROL*) d2_Controls)[(*(unsigned int**) &tp_d2_SelectedControl)[0x4d]].value_03c) =
+						zero;
 				}
-				ACTIVE_SELECTION = candidateControl;
-				ACTIVE_CONTROL_MARK(candidateControl[0x4d]) = one;
-				ACTIVE_RELATIVE_Y = ACTIVE_BOTTOM - mouseYOrCtrl;
-				ACTIVE_VALUE = candidateControl[0x4b];
-				ACTIVE_IDLE = zero;
-				ctrlPtr = *(int*) &ACTIVE_CONTROL(ACTIVE_SELECTION[0x4d]).parent;
+				(*(unsigned int**) &tp_d2_SelectedControl) = candidateControl;
+				(((D2_GUI_CONTROL*) d2_Controls)[candidateControl[0x4d]].value_03c) = one;
+				d2_ActiveSliderOffsetY = io_MouseBottomBound - mouseYOrCtrl;
+				d2_ActiveControlMaxLen = candidateControl[0x4b];
+				d2_ActiveControlIdleState = zero;
+				ctrlPtr =
+					*(int*) &(((D2_GUI_CONTROL*) d2_Controls)[(*(unsigned int**) &tp_d2_SelectedControl)[0x4d]]).parent;
 				i = zero;
 				if (ctrlPtr != zero) {
 					while (1) {
-						if (i >= ACTIVE_CHILD_COUNT(ctrlPtr)) {
+#ifdef REBREW_GOLD
+						if (i >= *(short*) (ctrlPtr + 0x1c)) {
+#else
+						if (i >= *(int*) (ctrlPtr + 0x2c)) {
+#endif
 							break;
 						}
-						if ((int) (one = ACTIVE_CHILDREN(ctrlPtr)[i]) == (int) candidateControl[0x4d]) {
-							ACTIVE_CHILD_INDEX = i;
+#ifdef REBREW_GOLD
+						if ((int) (one = (*(int**) (ctrlPtr + 0x18))[i]) == (int) candidateControl[0x4d]) {
+#else
+						if ((int) (one = (*(int**) (ctrlPtr + 0x28))[i]) == (int) candidateControl[0x4d]) {
+#endif
+							d2_ComboCycleIndex = i;
 						}
 						i++;
 						one = 1;
 					}
 				}
-				if ((*(unsigned char*) ((char*) ACTIVE_SELECTION + 0x28) & 0x40) && !ACTIVE_SELECTION[6] &&
-					!ACTIVE_SELECTION[7] && !CountDisplayCounters() && !ACTIVE_SELECTION[0x4b]) {
-					ACTIVE_SELECTION[0x4b] = minusOne;
+				if ((*(unsigned char*) ((char*) (*(unsigned int**) &tp_d2_SelectedControl) + 0x28) & 0x40) &&
+					!(*(unsigned int**) &tp_d2_SelectedControl)[6] && !(*(unsigned int**) &tp_d2_SelectedControl)[7] &&
+					!CountDisplayCounters() && !(*(unsigned int**) &tp_d2_SelectedControl)[0x4b]) {
+					(*(unsigned int**) &tp_d2_SelectedControl)[0x4b] = minusOne;
 				}
-				if (*(unsigned char*) ((char*) ACTIVE_SELECTION + 0x28) & one) {
-					ctrlPtr = ACTIVE_MEASURE((char*) ACTIVE_SELECTION + 0x2c, ACTIVE_SELECTION[0x4e]);
-					ctrlPtr += ACTIVE_SELECTION[1];
-					ACTIVE_TEXT_X = ctrlPtr;
-					ACTIVE_TEXT_Y = ACTIVE_SELECTION[2];
-					if (ACTIVE_CURSOR_ID == minusOne) {
-#if defined(REBREW_GOLD)
-						ACTIVE_CURSOR_ID =
-							ACTIVE_CREATE(ctrlPtr, ACTIVE_TEXT_Y - ACTIVE_TOOLTIP_OFFSET, ACTIVE_TOOLTIP_IMAGE);
+				if (*(unsigned char*) ((char*) (*(unsigned int**) &tp_d2_SelectedControl) + 0x28) & one) {
+					ctrlPtr = d2_MeasureTextWidth(
+						(char*) (*(unsigned int**) &tp_d2_SelectedControl) + 0x2c,
+						(*(unsigned int**) &tp_d2_SelectedControl)[0x4e]
+					);
+					ctrlPtr += (*(unsigned int**) &tp_d2_SelectedControl)[1];
+					d2_EditCursorPosX = ctrlPtr;
+					d2_EditCursorPosY = (*(unsigned int**) &tp_d2_SelectedControl)[2];
+					if (d2_TextCaretElementId == minusOne) {
+#ifdef REBREW_GOLD
+						d2_TextCaretElementId = d2_CreateElement(
+							ctrlPtr,
+							d2_EditCursorPosY - d2_TextCursorOffsetY,
+							d2_HeadlineGoldBigResourceId
+						);
 #else
-						mouseYOrCtrl = ACTIVE_TEXT_Y - ACTIVE_TOOLTIP_OFFSET;
-						ACTIVE_CURSOR_ID = ACTIVE_CREATE((short) ctrlPtr, (short) mouseYOrCtrl, ACTIVE_TOOLTIP_IMAGE);
+						mouseYOrCtrl = d2_EditCursorPosY - 7;
+						d2_TextCaretElementId =
+							d2_CreateElement((short) ctrlPtr, (short) mouseYOrCtrl, d2_ExtraSymbolsResourceId + 8);
 #endif
 					}
 					else {
-#if defined(REBREW_GOLD)
-						ACTIVE_MOVE(ctrlPtr, ACTIVE_TEXT_Y - ACTIVE_TOOLTIP_OFFSET, ACTIVE_CURSOR_ID);
+#ifdef REBREW_GOLD
+						d2_PositionControl(ctrlPtr, d2_EditCursorPosY - d2_TextCursorOffsetY, d2_TextCaretElementId);
 #else
-						mouseYOrCtrl = ACTIVE_TEXT_Y - ACTIVE_TOOLTIP_OFFSET;
-						ACTIVE_MOVE(ctrlPtr, mouseYOrCtrl, ACTIVE_CURSOR_ID);
+						mouseYOrCtrl = d2_EditCursorPosY - 7;
+						d2_PositionControl(ctrlPtr, mouseYOrCtrl, d2_TextCaretElementId);
 #endif
 					}
 				}
-				else if (ACTIVE_CURSOR_ID != minusOne) {
-					ACTIVE_DESTROY(ACTIVE_CURSOR_ID);
-					ACTIVE_CURSOR_ID = minusOne;
+				else if (d2_TextCaretElementId != minusOne) {
+					d2_DestroyElement(d2_TextCaretElementId);
+					d2_TextCaretElementId = minusOne;
 				}
 			}
 		}
 	}
 check_button_latch:
-	if (!ACTIVE_BUTTON) {
+	if (!io_LeftButtonHeld) {
 		goto update_repeating_selection;
 	}
-	if (ACTIVE_SELECTION == zero) {
+	if ((*(unsigned int**) &tp_d2_SelectedControl) == zero) {
 		goto handle_selection_release;
 	}
-	ACTIVE_BUTTON_LATCH = one;
+	d2_ActiveButtonLatch = one;
 update_repeating_selection:
-	if (ACTIVE_SELECTION != zero && ACTIVE_ID == (int) ACTIVE_SELECTION[0x4d] &&
-		(*(unsigned char*) ((char*) ACTIVE_SELECTION + 0x28) & 2) && ACTIVE_REPEAT) {
-		if ((int) ACTIVE_SELECTION[6] > (int) ACTIVE_SELECTION[0x4b] && ACTIVE_SELECTION[0x4b] != minusOne &&
-			ACTIVE_SELECTION[0x4f] != minusOne) {
-			ACTIVE_SELECTION[0x4b] += d2_GetValueStep((char*) ACTIVE_SELECTION);
+	if ((*(unsigned int**) &tp_d2_SelectedControl) != zero &&
+		d2_CurrentElementId == (int) (*(unsigned int**) &tp_d2_SelectedControl)[0x4d] &&
+		(*(unsigned char*) ((char*) (*(unsigned int**) &tp_d2_SelectedControl) + 0x28) & 2) && io_LeftButtonPressed) {
+		if ((int) (*(unsigned int**) &tp_d2_SelectedControl)[6] >
+				(int) (*(unsigned int**) &tp_d2_SelectedControl)[0x4b] &&
+			(*(unsigned int**) &tp_d2_SelectedControl)[0x4b] != minusOne &&
+			(*(unsigned int**) &tp_d2_SelectedControl)[0x4f] != minusOne) {
+			(*(unsigned int**) &tp_d2_SelectedControl)[0x4b] +=
+				d2_GetValueStep((char*) (*(unsigned int**) &tp_d2_SelectedControl));
 		}
-		if (!ACTIVE_SELECTION[6] && !ACTIVE_SELECTION[7] && !CountDisplayCounters() && !ACTIVE_SELECTION[0x4b] &&
-			(*(unsigned char*) ((char*) ACTIVE_SELECTION + 0x28) & 0x40)) {
-			ACTIVE_SELECTION[0x4b] = minusOne;
+		if (!(*(unsigned int**) &tp_d2_SelectedControl)[6] && !(*(unsigned int**) &tp_d2_SelectedControl)[7] &&
+			!CountDisplayCounters() && !(*(unsigned int**) &tp_d2_SelectedControl)[0x4b] &&
+			(*(unsigned char*) ((char*) (*(unsigned int**) &tp_d2_SelectedControl) + 0x28) & 0x40)) {
+			(*(unsigned int**) &tp_d2_SelectedControl)[0x4b] = minusOne;
 		}
 	}
 handle_selection_release:
-	if (ACTIVE_RELEASE) {
-		if (ACTIVE_SELECTION == zero) {
+	if (io_RightButtonReleased) {
+		if ((*(unsigned int**) &tp_d2_SelectedControl) == zero) {
 			goto handle_slider_and_tooltip;
 		}
-		if (*(unsigned char*) ((char*) ACTIVE_SELECTION + 0x28) & one) {
-			ACTIVE_CLEAR_BUTTON(0x10);
+		if (*(unsigned char*) ((char*) (*(unsigned int**) &tp_d2_SelectedControl) + 0x28) & one) {
+			io_ClearInputButtonFlags(0x10);
 		}
-		ACTIVE_CONTROL_MARK(ACTIVE_SELECTION[0x4d]) = zero;
-		ACTIVE_SELECTION = zero;
-		ACTIVE_BUTTON_LATCH = zero;
-		if (ACTIVE_CURSOR_ID == minusOne) {
+		(((D2_GUI_CONTROL*) d2_Controls)[(*(unsigned int**) &tp_d2_SelectedControl)[0x4d]].value_03c) = zero;
+		(*(unsigned int**) &tp_d2_SelectedControl) = (unsigned int*) zero;
+		d2_ActiveButtonLatch = zero;
+		if (d2_TextCaretElementId == minusOne) {
 			goto handle_slider_and_tooltip;
 		}
-		ACTIVE_DESTROY(ACTIVE_CURSOR_ID);
-		ACTIVE_CURSOR_ID = minusOne;
+		d2_DestroyElement(d2_TextCaretElementId);
+		d2_TextCaretElementId = minusOne;
 	}
-	if (ACTIVE_SELECTION != zero) {
-		if (!ACTIVE_BUTTON) {
-			ACTIVE_IDLE = one;
-			ACTIVE_REPEAT = zero;
+	if ((*(unsigned int**) &tp_d2_SelectedControl) != zero) {
+		if (!io_LeftButtonHeld) {
+			d2_ActiveControlIdleState = one;
+			io_LeftButtonPressed = zero;
 		}
 		d2_HandleTextInput();
 #if defined(REBREW_GOLD)
@@ -2395,39 +1934,47 @@ handle_selection_release:
 			return one;
 		}
 #endif
-		if (ACTIVE_SELECTION != zero && (*(unsigned char*) ((char*) ACTIVE_SELECTION + 0x28) & 0x10) &&
-			ACTIVE_ID == (int) ACTIVE_SELECTION[0x4d] && ACTIVE_REPEAT) {
-			mouseYOrCtrl = ACTIVE_SELECTION[0x53] + 1;
-			ACTIVE_SELECTION[0x53] = mouseYOrCtrl;
-			if ((int) ACTIVE_SELECTION[0x53] > (int) (ACTIVE_SELECTION[0x54] + ACTIVE_SELECTION[0x52] - 1)) {
-				ACTIVE_SELECTION[0x53] = ACTIVE_SELECTION[0x52];
+		if ((*(unsigned int**) &tp_d2_SelectedControl) != zero &&
+			(*(unsigned char*) ((char*) (*(unsigned int**) &tp_d2_SelectedControl) + 0x28) & 0x10) &&
+			d2_CurrentElementId == (int) (*(unsigned int**) &tp_d2_SelectedControl)[0x4d] && io_LeftButtonPressed) {
+			mouseYOrCtrl = (*(unsigned int**) &tp_d2_SelectedControl)[0x53] + 1;
+			(*(unsigned int**) &tp_d2_SelectedControl)[0x53] = mouseYOrCtrl;
+			if ((int) (*(unsigned int**) &tp_d2_SelectedControl)[0x53] >
+				(int) ((*(unsigned int**) &tp_d2_SelectedControl)[0x54] +
+					   (*(unsigned int**) &tp_d2_SelectedControl)[0x52] - 1)) {
+				(*(unsigned int**) &tp_d2_SelectedControl)[0x53] = (*(unsigned int**) &tp_d2_SelectedControl)[0x52];
 			}
-			ACTIVE_SET_FIELD(ACTIVE_SELECTION[0], ACTIVE_SELECTION[0x53]);
+#ifdef REBREW_GOLD
+			d2_SetFieldEntryText(
+				(*(unsigned int**) &tp_d2_SelectedControl)[0],
+				(*(unsigned int**) &tp_d2_SelectedControl)[0x53]
+			);
+#else
+			d2_SetFieldTextId(
+				(*(unsigned int**) &tp_d2_SelectedControl)[0],
+				(*(unsigned int**) &tp_d2_SelectedControl)[0x53]
+			);
+#endif
 		}
 	}
 handle_slider_and_tooltip:
 	d2_HandleSliderInput();
-	if (ACTIVE_ID != minusOne) {
-		mouseYOrCtrl = (int) &ACTIVE_CONTROL(ACTIVE_ID);
-		if (*(unsigned char*) (mouseYOrCtrl + ACTIVE_TOOLTIP_FLAG) & 0x40) {
-			d2_SetMouseTooltip((char*) (mouseYOrCtrl + ACTIVE_TOOLTIP_TEXT));
+	if (d2_CurrentElementId != minusOne) {
+		mouseYOrCtrl = (int) &(((D2_GUI_CONTROL*) d2_Controls)[d2_CurrentElementId]);
+#ifdef REBREW_GOLD
+		if (*(unsigned char*) (mouseYOrCtrl + 0x1c0) & 0x40) {
+			d2_SetMouseTooltip((char*) (mouseYOrCtrl + 0xbc));
 		}
+#else
+		if (*(unsigned char*) (mouseYOrCtrl + 0x1d0) & 0x40) {
+			d2_SetMouseTooltip((char*) (mouseYOrCtrl + 0xcc));
+		}
+#endif
 	}
 	return 0;
 }
-#if !defined(REBREW_GOLD)
-#undef io_ClearInputButtonFlags
-#endif
-#if !defined(REBREW_GOLD)
-#undef d2_SetMouseTooltip
-#endif
 
-#if defined(REBREW_GOLD)
-#define d2_Controls (*(Slot**) &d2_Controls)
-#define tp_d2_SelectedControl (*(Item**) &tp_d2_SelectedControl)
-#define CountDisplayCounters ((Pair (*)(void)) CountDisplayCounters)
-#define d2_CreateElement ((int (*)(int, int, int)) d2_CreateElement)
-#define d2_PositionControl ((void (*)(int, int, int)) d2_PositionControl)
+#ifdef REBREW_GOLD
 /* ADDRESS: GOLD 0x00478310 */
 /* ADDRESS: GOLDDE 0x00478320 */
 void d2_SelectControl(int slot)
@@ -2438,17 +1985,17 @@ void d2_SelectControl(int slot)
 	Pair pair;
 	int i;
 
-	it = d2_Controls[slot].item;
-	if (tp_d2_SelectedControl == it) {
+	it = (*(Slot**) &d2_Controls)[slot].item;
+	if ((*(Item**) &tp_d2_SelectedControl) == it) {
 		return;
 	}
-	if (tp_d2_SelectedControl != 0) {
-		d2_Controls[tp_d2_SelectedControl->slot].active = 0;
+	if ((*(Item**) &tp_d2_SelectedControl) != 0) {
+		(*(Slot**) &d2_Controls)[(*(Item**) &tp_d2_SelectedControl)->slot].active = 0;
 	}
-	tp_d2_SelectedControl = it;
-	d2_Controls[it->slot].active = 1;
-	cur = tp_d2_SelectedControl;
-	list = d2_Controls[cur->slot].parent;
+	(*(Item**) &tp_d2_SelectedControl) = it;
+	(*(Slot**) &d2_Controls)[it->slot].active = 1;
+	cur = (*(Item**) &tp_d2_SelectedControl);
+	list = (*(Slot**) &d2_Controls)[cur->slot].parent;
 	i = 0;
 	if (list != 0) {
 		while (1) {
@@ -2462,29 +2009,30 @@ void d2_SelectControl(int slot)
 		}
 	}
 	if ((cur->flags & 0x40) && cur->f18 == 0 && cur->f1c == 0) {
-		pair = CountDisplayCounters();
+		pair = ((Pair (*)(void)) CountDisplayCounters)();
 		cur = pair.item;
 		if (pair.count == 0 && cur->f12c == 0) {
 			cur->f12c = -1;
-			cur = tp_d2_SelectedControl;
+			cur = (*(Item**) &tp_d2_SelectedControl);
 		}
 	}
 	if ((cur->flags & 2) && cur->f18 != 0) {
 		cur->f12c = 1;
-		cur = tp_d2_SelectedControl;
+		cur = (*(Item**) &tp_d2_SelectedControl);
 	}
 	if (cur->flags & 1) {
-		d2_EditCursorPosX = d2_MeasureTextWidth(cur->text, cur->font) + tp_d2_SelectedControl->x;
-		d2_EditCursorPosY = tp_d2_SelectedControl->y;
+		d2_EditCursorPosX = d2_MeasureTextWidth(cur->text, cur->font) + (*(Item**) &tp_d2_SelectedControl)->x;
+		d2_EditCursorPosY = (*(Item**) &tp_d2_SelectedControl)->y;
 		if (d2_TextCaretElementId == -1) {
-			d2_TextCaretElementId = d2_CreateElement(
+			d2_TextCaretElementId = ((int (*)(int, int, int)) d2_CreateElement)(
 				d2_EditCursorPosX,
 				d2_EditCursorPosY - d2_TextCursorOffsetY,
 				d2_HeadlineGoldBigResourceId
 			);
 			return;
 		}
-		d2_PositionControl(d2_EditCursorPosX, d2_EditCursorPosY - d2_TextCursorOffsetY, d2_TextCaretElementId);
+		((void (*)(int, int, int))
+			 d2_PositionControl)(d2_EditCursorPosX, d2_EditCursorPosY - d2_TextCursorOffsetY, d2_TextCaretElementId);
 		return;
 	}
 	if (d2_TextCaretElementId != -1) {
@@ -2492,17 +2040,8 @@ void d2_SelectControl(int slot)
 		d2_TextCaretElementId = -1;
 	}
 }
-#undef d2_PositionControl
-#undef d2_CreateElement
-#undef CountDisplayCounters
-#undef tp_d2_SelectedControl
-#undef d2_Controls
 
-#endif
-
-#if !defined(REBREW_GOLD)
-#define CountDisplayCounters ((Pair0474cf0 (*)(void)) CountDisplayCounters)
-#define d2_MeasureTextWidth ((int (*)(char*, int)) d2_MeasureTextWidth)
+#else
 /* Selects one GUI pool record */
 /* ADDRESS: GOLDTL 0x00474cf0 */
 /* ADDRESS: GOLDDETL 0x004679f0 */
@@ -2514,64 +2053,78 @@ void d2_SelectControl(int slot)
 	int i;
 	Pair0474cf0 pair;
 
-	it = SELECT_ITEM(SELECT_SLOTS[slot]);
-	if (SELECT_CURRENT == it) {
+	it = (((*(Slot0474cf0**) &d2_Controls)[slot]).item);
+	if ((*(Item0474cf0**) &tp_d2_SelectedControl) == it) {
 		return;
 	}
-	if (SELECT_CURRENT != 0) {
-		SELECT_ACTIVE(SELECT_SLOTS[SELECT_CURRENT->slot]) = 0;
+	if ((*(Item0474cf0**) &tp_d2_SelectedControl) != 0) {
+		(((*(Slot0474cf0**) &d2_Controls)[(*(Item0474cf0**) &tp_d2_SelectedControl)->slot]).active) = 0;
 	}
-	SELECT_CURRENT = it;
-	SELECT_ACTIVE(SELECT_SLOTS[it->slot]) = 1;
-	p = SELECT_CURRENT;
-	list = SELECT_LIST(SELECT_SLOTS[p->slot]);
+	(*(Item0474cf0**) &tp_d2_SelectedControl) = it;
+	(((*(Slot0474cf0**) &d2_Controls)[it->slot]).active) = 1;
+	p = (*(Item0474cf0**) &tp_d2_SelectedControl);
+	list = (((*(Slot0474cf0**) &d2_Controls)[p->slot]).list);
 	i = 0;
 	while (list != 0 && i < list->count) {
 		if (list->ids[i] == it->slot) {
-			SELECT_CHILD_INDEX = i;
+			d2_ComboCycleIndex = i;
 		}
 		i++;
 	}
 	if ((p->flags & 0x40) != 0 && p->x18 == 0 && p->x1c == 0) {
-		pair = CountDisplayCounters();
+		pair = ((Pair0474cf0 (*)(void)) CountDisplayCounters)();
 		p = pair.item;
 		if (pair.count == 0 && p->x12c == 0) {
 			p->x12c = -1;
-			p = SELECT_CURRENT;
+			p = (*(Item0474cf0**) &tp_d2_SelectedControl);
 		}
 	}
 	if ((p->flags & 2) != 0 && p->x18 != 0) {
 		p->x12c = 1;
-		p = SELECT_CURRENT;
+		p = (*(Item0474cf0**) &tp_d2_SelectedControl);
 	}
 	if ((p->flags & 1) != 0) {
-		SELECT_TEXT_X = SELECT_MEASURE(p->text, p->font) + SELECT_CURRENT->x;
-		SELECT_TEXT_Y = SELECT_CURRENT->y;
-		if (SELECT_CURSOR_SLOT == -1) {
-			SELECT_CURSOR_SLOT = SELECT_CREATE(
-				(short) SELECT_TEXT_X,
-				(short) (SELECT_TEXT_Y - SELECT_CURSOR_OFFSET),
-				SELECT_CURSOR_IMAGE
+		d2_EditCursorPosX = ((int (*)(char*, int)) d2_MeasureTextWidth)(p->text, p->font) +
+							(*(Item0474cf0**) &tp_d2_SelectedControl)->x;
+		d2_EditCursorPosY = (*(Item0474cf0**) &tp_d2_SelectedControl)->y;
+		if (d2_TextCaretElementId == -1) {
+			d2_TextCaretElementId = d2_CreateElement(
+				(short) d2_EditCursorPosX,
+				(short) (d2_EditCursorPosY - 7),
+				(d2_ExtraSymbolsResourceId + 8)
 			);
 			return;
 		}
-		SELECT_MOVE(SELECT_TEXT_X, SELECT_TEXT_Y - SELECT_CURSOR_OFFSET, SELECT_CURSOR_SLOT);
+		d2_PositionControl(d2_EditCursorPosX, d2_EditCursorPosY - 7, d2_TextCaretElementId);
 		return;
 	}
-	if (SELECT_CURSOR_SLOT != -1) {
-		SELECT_DESTROY(SELECT_CURSOR_SLOT);
-		SELECT_CURSOR_SLOT = -1;
+	if (d2_TextCaretElementId != -1) {
+		d2_DestroyElement(d2_TextCaretElementId);
+		d2_TextCaretElementId = -1;
 	}
 }
-#undef d2_MeasureTextWidth
-#undef CountDisplayCounters
 
 #endif
-#if defined(REBREW_GOLD)
-#define d2_HitTestGui ((int (*)(short, short)) d2_HitTestGui)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_UpdateSelectedControl ((void (*)(void)) d2_UpdateSelectedControl)
+#ifdef REBREW_GOLD
+#define M_OFF(g, t) (g)
+typedef short M_DIM_T;
+typedef GOLD_GUI_WINDOW M_WIN_T;
+#define M_RECTS ((MouseRect*) d2_MouseRects)
+#define M_RADIO g_00fa5aa4
+#define M_SCROLL_CB d2_NoOp
+#define M_FORM_ID d2_ActiveFormId
+#define M_X g_f8a674
+#define M_Y g_f8a676
+#else
+#define M_OFF(g, t) (t)
+typedef int M_DIM_T;
+typedef D2_WIN M_WIN_T;
+#define M_RECTS d2_HudRectSlots
+#define M_RADIO g_102cbc4
+#define M_SCROLL_CB d2_WindowScrollChangedNoop
+#define M_FORM_ID he_ActivePromptActorId
+#define M_X d2_MouseX
+#define M_Y d2_MouseY
 #endif
 /* ADDRESS: GOLDTL 0x00474e80 */
 /* ADDRESS: GOLDDETL 0x00467b80 */
@@ -2591,159 +2144,159 @@ void d2_ProcessMouseInput(void)
 
 #if !defined(REBREW_GOLD)
 	if (CursorOsBypass != 0) {
-		MOUSE_X = *(short*) io_PolledCursorState;
-		MOUSE_Y = io_PolledCursorY;
+		M_X = *(short*) io_PolledCursorState;
+		M_Y = io_PolledCursorY;
 	}
 #endif
-	MOUSE_ACTION = d2_HitTestGui(MOUSE_X, MOUSE_Y);
+#ifdef REBREW_GOLD
+	d2_HoveredControlId = ((int (*)(short, short)) d2_HitTestGui)(g_f8a674, g_f8a676);
+#else
+	d2_HoveredControlId = d2_HitTestGui(d2_MouseX, d2_MouseY);
+#endif
+#ifdef REBREW_GOLD
 	d2_UpdateSelectedControl();
-	if (MOUSE_HIT_WINDOW != -1) {
-		MOUSE_WINDOW_ID = MOUSE_HIT_WINDOW;
-		MOUSE_CHILD_INDEX = -1;
-		hitWindow = (int*) &MOUSE_WINDOW(MOUSE_HIT_WINDOW);
-		for (idxOrCtrl = 0; idxOrCtrl < MOUSE_DIMENSION((int) hitWindow, 0x1c, 0x2c); idxOrCtrl++) {
-			if (((int*) MOUSE_FIELD((int) hitWindow, 0x18, 0x28))[idxOrCtrl] == MOUSE_CONTROL_ID) {
-				MOUSE_CHILD_INDEX = idxOrCtrl;
+#else
+	((void (*)(void)) d2_UpdateSelectedControl)();
+#endif
+	if (d2_HitWindowResult != -1) {
+		d2_HoveredWindow = d2_HitWindowResult;
+		d2_MouseChildIndex = -1;
+		hitWindow = (int*) &(((M_WIN_T*) d2_Windows)[d2_HitWindowResult]);
+		for (idxOrCtrl = 0; idxOrCtrl < (*(M_DIM_T*) (((int) hitWindow) + (M_OFF(0x1c, 0x2c)))); idxOrCtrl++) {
+			if (((int*) (*(int*) (((int) hitWindow) + (M_OFF(0x18, 0x28)))))[idxOrCtrl] == d2_CurrentElementId) {
+				d2_MouseChildIndex = idxOrCtrl;
 				break;
 			}
 		}
 	}
 	else {
-		MOUSE_WINDOW_ID = -1;
+		d2_HoveredWindow = -1;
 	}
 	d2_UpdateMouseHoverAndScroll();
-	if (MOUSE_CLICK != 0) {
-		ctrlId = MOUSE_CONTROL_ID;
-		if (MOUSE_ACTION != -1) {
-			idxOrCtrl = (int) &MOUSE_CONTROL(MOUSE_CONTROL_ID);
-			if ((MOUSE_FIELD(idxOrCtrl, 0x48, 0x58) != 0 || MOUSE_FIELD(idxOrCtrl, 0x4c, 0x5c) != 0) &&
-				MOUSE_FIELD(idxOrCtrl, 0x18, 0x20) != 0x45) {
-				MOUSE_BUTTON = MOUSE_ACTION;
-				MOUSE_HANDLED = 1;
-				form_record = (unsigned int*) MOUSE_FIELD(idxOrCtrl, 0x40, 0x50);
+	if (io_LeftButtonPressed != 0) {
+		ctrlId = d2_CurrentElementId;
+		if (d2_HoveredControlId != -1) {
+			idxOrCtrl = (int) &(((D2_GUI_CONTROL*) d2_Controls)[d2_CurrentElementId]);
+			if (((*(int*) ((idxOrCtrl) + (M_OFF(0x48, 0x58)))) != 0 ||
+				 (*(int*) ((idxOrCtrl) + (M_OFF(0x4c, 0x5c)))) != 0) &&
+				(*(int*) ((idxOrCtrl) + (M_OFF(0x18, 0x20)))) != 0x45) {
+				d2_DialogButtonAction = d2_HoveredControlId;
+				io_MessageBoxClickPending = 1;
+				form_record = (unsigned int*) (*(int*) ((idxOrCtrl) + (M_OFF(0x40, 0x50))));
 				if (form_record != 0) {
 					if (form_record[0x67] != 0 && form_record[0x66] == 0) {
-						MOUSE_FORM_ID = *form_record;
+						M_FORM_ID = *form_record;
 					}
 				}
 				else {
-					MOUSE_FORM_ID = -1;
+					M_FORM_ID = -1;
 				}
-				if (MOUSE_FIELD(idxOrCtrl, 0x48, 0x58) != 0) {
-					MOUSE_FIELD(idxOrCtrl, 0x28, 0x38) = MOUSE_FIELD(idxOrCtrl, 0x28, 0x38) ^ 1;
-					MOUSE_CONTROL_STATE(MOUSE_CONTROL(MOUSE_CONTROL_ID)) =
-						MOUSE_CONTROL_TOGGLE(MOUSE_CONTROL(MOUSE_CONTROL_ID));
-					sb_PlayVoice(MOUSE_SOUND_BANK, MOUSE_CLICK_SOUND, 1, 0x3f, 0x7f, 0, 0);
+				if ((*(int*) ((idxOrCtrl) + (M_OFF(0x48, 0x58)))) != 0) {
+					(*(int*) ((idxOrCtrl) + (M_OFF(0x28, 0x38)))) = (*(int*) ((idxOrCtrl) + (M_OFF(0x28, 0x38)))) ^ 1;
+					(((((D2_GUI_CONTROL*) d2_Controls)[d2_CurrentElementId])).value_03c) =
+						(((((D2_GUI_CONTROL*) d2_Controls)[d2_CurrentElementId])).value_038);
+					sb_PlayVoice(d2_MouseSoundBank, "MausclickLinks_s_01", 1, 0x3f, 0x7f, 0, 0);
 				}
-				else if (MOUSE_ACTION == 1) {
-					sb_PlayVoice(MOUSE_SOUND_BANK, MOUSE_ALTERNATE_SOUND, 1, 0x3f, 0x7f, 0, 0);
+				else if (d2_HoveredControlId == 1) {
+					sb_PlayVoice(d2_MouseSoundBank, "MausclickRechts_s_01", 1, 0x3f, 0x7f, 0, 0);
 				}
 				else {
-					sb_PlayVoice(MOUSE_SOUND_BANK, MOUSE_CLICK_SOUND, 1, 0x3f, 0x7f, 0, 0);
+					sb_PlayVoice(d2_MouseSoundBank, "MausclickLinks_s_01", 1, 0x3f, 0x7f, 0, 0);
 				}
-				ctrlId = MOUSE_CONTROL_ID;
+				ctrlId = d2_CurrentElementId;
 				radio_group_matched = 0;
 				idxOrCtrl = 0;
 				do {
 					if (radio_group_matched != 0) {
 						break;
 					}
-					for (innerIdxOrSpan = 0; innerIdxOrSpan < MOUSE_RADIO[idxOrCtrl].count; innerIdxOrSpan++) {
-						if (MOUSE_RADIO[idxOrCtrl].ids[innerIdxOrSpan] == ctrlId) {
-							for (radioIdxOrWin = 0; radioIdxOrWin < MOUSE_RADIO[idxOrCtrl].count; radioIdxOrWin++) {
-								radioOrTop = MOUSE_RADIO[idxOrCtrl].ids[radioIdxOrWin];
+					for (innerIdxOrSpan = 0; innerIdxOrSpan < M_RADIO[idxOrCtrl].count; innerIdxOrSpan++) {
+						if (M_RADIO[idxOrCtrl].ids[innerIdxOrSpan] == ctrlId) {
+							for (radioIdxOrWin = 0; radioIdxOrWin < M_RADIO[idxOrCtrl].count; radioIdxOrWin++) {
+								radioOrTop = M_RADIO[idxOrCtrl].ids[radioIdxOrWin];
 								if (radioOrTop != ctrlId) {
-									MOUSE_SET_RADIO(radioOrTop, 0);
+									d2_SetElementValue(radioOrTop, 0);
 								}
 								else {
-									MOUSE_SET_RADIO(radioOrTop, 1);
-									MOUSE_RADIO[idxOrCtrl].sel = radioIdxOrWin;
+									d2_SetElementValue(radioOrTop, 1);
+									M_RADIO[idxOrCtrl].sel = radioIdxOrWin;
 								}
-								ctrlId = MOUSE_CONTROL_ID;
+								ctrlId = d2_CurrentElementId;
 							}
 							radio_group_matched = 1;
 						}
 					}
 					idxOrCtrl += 1;
 				} while (idxOrCtrl < 8);
-				if (MOUSE_BUTTON != MOUSE_PREVIOUS_BUTTON) {
-					MOUSE_PREVIOUS_BUTTON = MOUSE_BUTTON;
+				if (d2_DialogButtonAction != d2_MousePreviousButton) {
+					d2_MousePreviousButton = d2_DialogButtonAction;
 				}
-				MOUSE_PRESSED_CHILD = MOUSE_CHILD_INDEX;
+				d2_MousePressedChildId = d2_MouseChildIndex;
 			}
 		}
 		if (ctrlId != -1) {
-			MOUSE_HOVERED_CONTROL = (int) &MOUSE_CONTROL(ctrlId);
+			tp_d2_HoveredControl = (int) &(((D2_GUI_CONTROL*) d2_Controls)[ctrlId]);
 		}
 	}
 	else {
-		MOUSE_BUTTON = -1;
-		MOUSE_HOVERED_CONTROL = 0;
-		MOUSE_PRESSED_CHILD = -1;
+		d2_DialogButtonAction = -1;
+		tp_d2_HoveredControl = 0;
+		d2_MousePressedChildId = -1;
 	}
-	MOUSE_PRESSED_RECT = -1;
-	MOUSE_HOVERED_RECT = -1;
+	d2_MousePressedRectId = -1;
+	sv_ActiveSceneDialogId = -1;
 	for (ctrlId = 0; ctrlId < 32; ctrlId++) {
-		rect = &MOUSE_RECT_TABLE[ctrlId];
-		if (MOUSE_X >= rect->a && MOUSE_X <= rect->a + rect->c && MOUSE_Y >= rect->b && MOUSE_Y <= rect->b + rect->d &&
+		rect = &M_RECTS[ctrlId];
+		if (M_X >= rect->a && M_X <= rect->a + rect->c && M_Y >= rect->b && M_Y <= rect->b + rect->d &&
 			rect->used != 0) {
-			MOUSE_HOVERED_RECT = ctrlId;
-			if (MOUSE_CLICK != 0) {
-				MOUSE_PRESSED_RECT = ctrlId;
+			sv_ActiveSceneDialogId = ctrlId;
+			if (io_LeftButtonPressed != 0) {
+				d2_MousePressedRectId = ctrlId;
 			}
 			break;
 		}
 	}
-	radioIdxOrWin = MOUSE_WINDOW_ID;
+	radioIdxOrWin = d2_HoveredWindow;
 	if (radioIdxOrWin != -1) {
-		idxOrCtrl = (int) &MOUSE_WINDOW(radioIdxOrWin);
-		if (MOUSE_DOWN != 0 && (((unsigned char) MOUSE_FIELD(idxOrCtrl, 0xc, 0x14)) & 0x20) != 0 &&
-			MOUSE_X > MOUSE_DIMENSION(idxOrCtrl, 8, 0xc) + MOUSE_DIMENSION(idxOrCtrl, 4, 4) - 0xc) {
-			radioOrTop = MOUSE_DIMENSION(idxOrCtrl, 6, 8);
-			if (MOUSE_Y > radioOrTop + 0xa) {
-				if (MOUSE_Y < radioOrTop + MOUSE_DIMENSION(idxOrCtrl, 0xa, 0x10) - 0xa) {
-					innerIdxOrSpan = MOUSE_DIMENSION(idxOrCtrl, 0xa, 0x10) - 0x18;
-					ctrlId = ((MOUSE_Y - radioOrTop - 0xc) * MOUSE_FIELD(idxOrCtrl, 0x244, 0x254)) / innerIdxOrSpan;
-					MOUSE_FIELD(idxOrCtrl, 0x248, 0x258) = ctrlId + 4;
+		idxOrCtrl = (int) &(((M_WIN_T*) d2_Windows)[radioIdxOrWin]);
+		if (io_LeftButtonHeld != 0 && (((unsigned char) (*(int*) ((idxOrCtrl) + (M_OFF(0xc, 0x14))))) & 0x20) != 0 &&
+			M_X > (*(M_DIM_T*) ((idxOrCtrl) + (M_OFF(8, 0xc)))) + (*(M_DIM_T*) ((idxOrCtrl) + (M_OFF(4, 4)))) - 0xc) {
+			radioOrTop = (*(M_DIM_T*) ((idxOrCtrl) + (M_OFF(6, 8))));
+			if (M_Y > radioOrTop + 0xa) {
+				if (M_Y < radioOrTop + (*(M_DIM_T*) ((idxOrCtrl) + (M_OFF(0xa, 0x10)))) - 0xa) {
+					innerIdxOrSpan = (*(M_DIM_T*) ((idxOrCtrl) + (M_OFF(0xa, 0x10)))) - 0x18;
+					ctrlId =
+						((M_Y - radioOrTop - 0xc) * (*(int*) ((idxOrCtrl) + (M_OFF(0x244, 0x254))))) / innerIdxOrSpan;
+					(*(int*) ((idxOrCtrl) + (M_OFF(0x248, 0x258)))) = ctrlId + 4;
 					ctrlId += 4;
-					radioOrTop = ctrlId / MOUSE_FONT_HEIGHT;
-					MOUSE_FIELD(idxOrCtrl, 0x238, 0x248) = radioOrTop;
-					MOUSE_FIELD(idxOrCtrl, 0x34, 0x44) =
-						MOUSE_FIELD(idxOrCtrl, 0x38 + radioOrTop * 4, 0x48 + radioOrTop * 4);
-					if (ctrlId != MOUSE_FIELD(idxOrCtrl, 0x24c, 0x25c)) {
-						MOUSE_SCROLL_CHANGED(radioIdxOrWin);
+					radioOrTop = ctrlId / d2_FontHeight;
+					(*(int*) ((idxOrCtrl) + (M_OFF(0x238, 0x248)))) = radioOrTop;
+					(*(int*) ((idxOrCtrl) + (M_OFF(0x34, 0x44)))) =
+						(*(int*) ((idxOrCtrl) + (M_OFF(0x38 + radioOrTop * 4, 0x48 + radioOrTop * 4))));
+					if (ctrlId != (*(int*) ((idxOrCtrl) + (M_OFF(0x24c, 0x25c))))) {
+						M_SCROLL_CB(radioIdxOrWin);
 					}
 				}
 			}
 		}
 	}
 }
-#if !defined(REBREW_GOLD)
-#undef d2_UpdateSelectedControl
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_HitTestGui
-#endif
 
-#if defined(REBREW_GOLD)
+#undef M_OFF
+#undef M_RECTS
+#undef M_RADIO
+#undef M_SCROLL_CB
+#undef M_FORM_ID
+#undef M_X
+#undef M_Y
 /* ADDRESS: GOLD 0x00478860 */
+/* ADDRESS: GOLDTL 0x00475220 */
+/* ADDRESS: GOLDDETL 0x00467f20 */
 /* ADDRESS: GOLDDE 0x00478870 */
 void d2_SetMouseTooltip(char* text)
 {
 	strcpy(d2_HoverTextBuffer, text);
 }
-
-#endif
-
-#if !defined(REBREW_GOLD)
-/* ADDRESS: GOLDTL 0x00475220 */
-/* ADDRESS: GOLDDETL 0x00467f20 */
-void d2_SetMouseTooltip(char* text)
-{
-	strcpy(d2_HoverTextBuffer, text);
-}
-
-#endif
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x00475240 */
@@ -2756,7 +2309,7 @@ void d2_DrawHoverText(int fontId)
 			d2_MouseY + 0x34,
 			0xa0,
 			0x60,
-			d2_ScreenSurface,
+			(Ctx*) d2_ScreenSurface,
 			d2_HoverTextBuffer,
 			0xa8
 		);
@@ -2771,15 +2324,19 @@ void d2_DrawHoverText(int fontId)
 int d2_AllocHudRectSlot(int a, int b, int c, int d, int e)
 {
 	int n;
-	HUD_RECT_SLOT* p;
+#ifdef REBREW_GOLD
+	GoldHudRectSlot* p;
+#else
+	D2_HUD_RECT_SLOT* p;
+#endif
 
-	n = HUD_RECT_COUNT + 1;
-	HUD_RECT_COUNT = n;
-	HUD_RECT_HOVERED = n;
+	n = d2_HudRectSlotCount + 1;
+	d2_HudRectSlotCount = n;
+	sv_ActiveSceneDialogId = n;
 	if (n > 0x40) {
 		return 0;
 	}
-	p = &HUD_RECT_TABLE[n];
+	p = &d2_HudRectSlots[n];
 	p->a = a;
 	p->b = b;
 	p->c = c;
@@ -2795,8 +2352,8 @@ int d2_AllocHudRectSlot(int a, int b, int c, int d, int e)
 /* ADDRESS: GOLDDE 0x004788f0 */
 void d2_FreeHudRectSlot(int i)
 {
-	if (HUD_RECT_COUNT >= 1 && i >= 0) {
-		memset(&HUD_RECT_TABLE[i], 0, sizeof(HUD_RECT_TABLE[i]));
-		HUD_RECT_COUNT--;
+	if (d2_HudRectSlotCount >= 1 && i >= 0) {
+		memset(&d2_HudRectSlots[i], 0, sizeof(d2_HudRectSlots[i]));
+		d2_HudRectSlotCount--;
 	}
 }
