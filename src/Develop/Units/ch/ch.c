@@ -46,6 +46,19 @@ int ch_AttachFrameValue = 2;
 int ch_SkipUpdateFlag = 1;
 int ch_DirtyGridMinX = 256;
 int ch_DirtyGridMinY = 256;
+char* ch_ActionQueuePool = 0;
+int ch_UpdateTime = 0;
+char ch_SceneDebugSwitch = 0;
+int d3snd_FootstepSampleBank = 0;
+int ch_FootstepVoicesThisFrame = 0;
+int ch_LowPolyMode = 0;
+float ch_WalkPathWorldOffset[4] = {0};
+int g_6b5c48 = 0;
+int ch_DirtyGridMaxX = 0;
+int ch_DirtyGridMaxY = 0;
+char* ch_PathGridSceneCache = 0;
+char* ch_RenderContextSceneCache = 0;
+void* ch_PathGridMap = 0;
 
 /* --- ch_UpdateFades.c --- */
 
@@ -4631,7 +4644,7 @@ typedef struct {
 	int flags;
 } OCCUPIED_CELL;
 
-extern float ch_WalkPathWorldOffset[3];
+extern float ch_WalkPathWorldOffset[4];
 extern void* ch_PathGridMap;
 
 unsigned short FindPath();
@@ -5356,7 +5369,6 @@ int ch_StartTurn90Animation(char* owner, float angle)
 /* --- ch_BuildWalkPath.c --- */
 
 /* Path start offset vector, VA_6B5C38..0x6b5c44. */
-float ch_WalkPathWorldOffset[3];
 extern char ch_SceneDebugSwitch;
 /* Scratch path of the walk orders. */
 struct path_421350 ch_WalkPathState;
@@ -6264,7 +6276,6 @@ void ch_WalkOnPath(char* obj)
 		*(float*) (anim + 0x60) = ((*(float*) (inst + 0x1a0) * *(float*) (inst + 0x1a4)) * speed) * 2.5f;
 	}
 }
-char ch_SceneDebugSwitch;
 
 /* --- ch_WalkOnPath58.c --- */
 
@@ -7093,8 +7104,6 @@ typedef struct {
 	void* data;
 	char padf8[0x194 - 0xf8];
 } Slot;
-
-char* ch_ActionQueuePool;
 
 /* ADDRESS: GOLDDETL 0x0040aed0 */
 /* ADDRESS: GOLDDE 0x0040b1a0 */

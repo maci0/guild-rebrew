@@ -1386,7 +1386,7 @@ extern char ch_SceneBusyTable[];
 extern int ch_SkipUpdateFlag;
 extern int ch_UpdateCharactersEnabled;
 extern char ch_WalkPathCells[];
-extern float ch_WalkPathWorldOffset[3];
+extern float ch_WalkPathWorldOffset[4];
 extern int cut_AttackerAttackSampleBank;
 extern int cut_AttackerClickSampleBank;
 extern char cut_AttackerCombatType[];

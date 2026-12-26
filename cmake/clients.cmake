@@ -135,7 +135,7 @@ if(REBREW_BUILD_GOLDTL)
   rebrew_load_target_inputs("Europa1400Gold_TL.exe" GOLDTL)
   list(FILTER GOLDTL_SOURCES EXCLUDE REGEX "/crt_region/")
   rebrew_append_client_zlib(GOLDTL_SOURCES)
-  rebrew_add_client_scaffolds(GOLDTL_SOURCES goldtl symbol_stubs.c ../hourly_weather.c)
+  rebrew_add_client_scaffolds(GOLDTL_SOURCES goldtl symbol_stubs.c)
 
   # The reference carries zlib's minigzip functions at 0x462500-0x462930
   # (error, gz_uncompress, file_compress, file_uncompress, main), so add the

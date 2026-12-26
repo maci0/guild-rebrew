@@ -173984,6 +173984,9 @@ size = 4
 name = "g_6b5c48"
 type = "int"
 size = 4
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-26T11:50:18+00:00"
 
 ["GOLDTL.0x006b5c64"]
 name = "io_SavedMouseRightBound"

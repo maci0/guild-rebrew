@@ -17,16 +17,6 @@ VAR _g_6628a8, 0x5eb788
 VAR _dbl_0_0, 0x5eb830
 VAR _g_dbl_662950, 0x5eb830
 VAR _g_5ebba4, 0x5ebba4
-VAR _ch_UpdateTime, 0x631054
-VAR _d3snd_FootstepSampleBank, 0x63105c
-VAR _ch_FootstepVoicesThisFrame, 0x631060
-VAR _ch_LowPolyMode, 0x631064
-VAR _g_6b5c48, 0x631078
-VAR _ch_DirtyGridMaxX, 0x63107c
-VAR _ch_DirtyGridMaxY, 0x631080
-VAR _ch_PathGridSceneCache, 0x631084
-VAR _ch_RenderContextSceneCache, 0x631088
-VAR _ch_PathGridMap, 0x63108c
 VAR _s_6b5c60, 0x631090
 VAR _str_empty, 0x631090
 VAR _io_GoldMouseAcquireFlags, 0x6310b8
