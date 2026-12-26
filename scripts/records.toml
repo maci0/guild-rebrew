@@ -386,7 +386,6 @@ skip_files = [
     "src/Develop/DieGildeAddOn/game/spiel.c",
     "src/Develop/DieGildeAddOn/game/gm_ChangePlayerIdentityImpl.c",
     "src/Develop/DieGildeAddOn/loadsave/loadsave.c",
-    "src/Develop/DieGildeAddOn/game/cut_RunOfficeSessions.c",
     "src/Develop/Units/d2.v1/d2_ShowSpielerInfoDialog.c",
 ]
 

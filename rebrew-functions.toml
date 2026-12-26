@@ -203303,13 +203303,13 @@ size = 7089
 status = "RELOC"
 note = "Goal63 native role counterpart of GOLDTL.0x004da690. Council election/removal session cutscene controller. Native/Kuna and diagnostic/resource anchors support this pairing; structural score 99.906471 alone does not establish it. Original source/provider/operand proof remains open. See docs/naming_conventions.md (Goal63). No source binding or verification status is claimed; SIZE preserves the native inventory span."
 updated_by = "rehome"
-updated_at = "2026-12-26T01:09:55+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_RunOfficeSessions.c"
+updated_at = "2026-12-26T06:29:10+00:00"
+file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
 name = "cut_RunOfficeSessions"
 symbol = "_cut_RunOfficeSessions"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
+moved_from = "src/Develop/DieGildeAddOn/game/cut_RunOfficeSessions.c"
 
 ["GOLD.0x004d8e20".verification]
 source_hash = "451038264c494e975641936a9c132ac2130fd102eb7bd43eb7788fdf902c3cf2"
@@ -461183,13 +461183,13 @@ measured_at = "2026-12-24T21:44:58+00:00"
 size = 7089
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-26T01:10:01+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_RunOfficeSessions.c"
+updated_at = "2026-12-26T06:29:10+00:00"
+file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
 name = "cut_RunOfficeSessions"
 kind = "FUNCTION"
 symbol = "_cut_RunOfficeSessions"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
+moved_from = "src/Develop/DieGildeAddOn/game/cut_RunOfficeSessions.c"
 
 ["GOLDDE.0x004d8e20".verification]
 source_hash = "451038264c494e975641936a9c132ac2130fd102eb7bd43eb7788fdf902c3cf2"
@@ -627901,13 +627901,13 @@ measured_at = "2026-12-24T22:16:41+00:00"
 size = 7057
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-26T01:10:06+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_RunOfficeSessions.c"
+updated_at = "2026-12-26T06:29:10+00:00"
+file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
 name = "cut_RunOfficeSessions"
 kind = "FUNCTION"
 symbol = "_cut_RunOfficeSessions"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
+moved_from = "src/Develop/DieGildeAddOn/game/cut_RunOfficeSessions.c"
 
 ["GOLDDETL.0x004c7160".verification]
 source_hash = "451038264c494e975641936a9c132ac2130fd102eb7bd43eb7788fdf902c3cf2"
@@ -870237,13 +870237,13 @@ size = 7057
 status = "RELOC"
 note = "Goal63 native mapping. Council election/removal session cutscene controller. Coordinates Sitzung scene creation, AMTSWAHL/ABSETZUNG script resources, chamber votes and result scenes. The six location-specific Sitzung scenes and create/exit cutscenes provide a specific role. Evidence: 0x4dac50 -> cutscenes\\sitzung_main. retain fcn_004da690; role mapping only. Gold counterpart GOLD.0x004d8e20, supported by native/Kuna role comparison and diagnostic/resource anchors; structural score 99.906471 is supporting evidence, not bound-operand proof. See docs/naming_conventions.md (Goal63). No source provider, compilation verdict, storage owner or executable extent is claimed; SIZE retains the native inventory span."
 updated_by = "rehome"
-updated_at = "2026-12-26T01:09:50+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_RunOfficeSessions.c"
+updated_at = "2026-12-26T06:29:10+00:00"
+file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
 name = "cut_RunOfficeSessions"
 symbol = "_cut_RunOfficeSessions"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
+moved_from = "src/Develop/DieGildeAddOn/game/cut_RunOfficeSessions.c"
 
 ["GOLDTL.0x004da690".verification]
 source_hash = "451038264c494e975641936a9c132ac2130fd102eb7bd43eb7788fdf902c3cf2"
