@@ -1,4 +1,4 @@
-extern int main_LanguageId;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 static const char main_LanguageNames[5][64] = {"GERMAN", "ENGLISH", "FRENCH", "ITALIAN", "SPANISH"};
 
 /* clang-format off */

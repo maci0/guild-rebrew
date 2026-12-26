@@ -1,7 +1,3 @@
-extern int d2_VoteRow0Count;
-extern int d2_VoteRow1Count;
-extern int d2_VoteRow2Count;
-
 void d2_ClearWindowChildren(int, int);
 void io_FormatTextBuffer(void*, int, ...);
 #include "Develop/Units/d2.v1/d2_gui.h"

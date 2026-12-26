@@ -8550,57 +8550,6 @@ notify_local_seller:
 }
 
 #if defined(REBREW_SERVER)
-/*
- * Ghidra decompilation reference:
- * /+
- *    Origin: GAME
- *    Size: 346B
- *    CFlags:
- *    Symbol: _ExMoveObject
- *    Files: DieGildeAddOn/command/command.c * / *
- * int __cdecl cm_ExMoveObjekt(int param_1,char *param_2)
- *
- * {
- *   int iVar1;
- *   int iVar2;
- *   int iVar3;
- *   int *piVar4;
- *   int *piVar5;
- *   uint line;
- *   char *msg;
- *   int iVar6;
- *   void *pvStack_8;
- *   void *pvStack_4;
- *
- *   iVar6 = param_1;
- *   iVar2 = cm_ResolveSpecialEntityId((char *)param_1,*(int *)(param_1 + 0x14));
- *   *(int *)(iVar6 + 0x14) = iVar2;
- *   iVar2 = gm_ResolveEntityById(&pvStack_8,(void **)&param_1,&pvStack_4,iVar2);
- *   if (iVar2 == 0) {
- *     iVar6 = 8;
- *     msg = s_cm_ExMoveObjekt___Invalid__quell_1002d024;
- *     line = 0x30a1;
- *   }
- *   else {
- *     if (pvStack_8 == (void *)0x0) {
- *       if (param_1 == 0) {
- *         piVar4 = (int *)((int)pvStack_4 + 0x178);
- *       }
- *       else {
- *         piVar4 = (int *)(param_1 + 0x14);
- *       }
- *     }
- *     else {
- *       piVar4 = (int *)((int)pvStack_8 + 0x5d);
- *     }
- *     iVar2 = cm_ResolveSpecialEntityId((char *)iVar6,*(int *)(iVar6 + 0x10));
- *     *(int *)(iVar6 + 0x10) = iVar2;
- *     iVar2 = gm_ResolveEntityById(&pvStack_8,(void **)&param_1,&pvStack_4,iVar2);
- *     if (iVar2 == 0) {
- *       iVar6 = 1;
- *       msg = s_cm_ExMoveObjekt___Invalid__ziel__1002cff4;
- *       line = 0x30bd;
- */
 /* Round-534: ascending REF VA decl order (R521/R531/R532 mid-pocket lever). */
 /* Execution handler: moves an object between inventory slots. Validates the source and destination
  * entities, then calls gm_SubObjekt + gm_AddObjekt. */
@@ -8770,57 +8719,6 @@ int cm_ExProdObjekt(int msg, char* result)
 #endif
 
 #if !defined(REBREW_SERVER)
-/*
- * Ghidra decompilation reference:
- * /+
- *    Origin: GAME
- *    Size: 346B
- *    CFlags:
- *    Symbol: _ExMoveObject
- *    Files: DieGildeAddOn/command/command.c * / *
- * int __cdecl cm_ExMoveObjekt(int param_1,char *param_2)
- *
- * {
- *   int iVar1;
- *   int iVar2;
- *   int iVar3;
- *   int *piVar4;
- *   int *piVar5;
- *   uint line;
- *   char *msg;
- *   int iVar6;
- *   void *pvStack_8;
- *   void *pvStack_4;
- *
- *   iVar6 = param_1;
- *   iVar2 = cm_ResolveSpecialEntityId((char *)param_1,*(int *)(param_1 + 0x14));
- *   *(int *)(iVar6 + 0x14) = iVar2;
- *   iVar2 = gm_ResolveEntityById(&pvStack_8,(void **)&param_1,&pvStack_4,iVar2);
- *   if (iVar2 == 0) {
- *     iVar6 = 8;
- *     msg = s_cm_ExMoveObjekt___Invalid__quell_1002d024;
- *     line = 0x30a1;
- *   }
- *   else {
- *     if (pvStack_8 == (void *)0x0) {
- *       if (param_1 == 0) {
- *         piVar4 = (int *)((int)pvStack_4 + 0x178);
- *       }
- *       else {
- *         piVar4 = (int *)(param_1 + 0x14);
- *       }
- *     }
- *     else {
- *       piVar4 = (int *)((int)pvStack_8 + 0x5d);
- *     }
- *     iVar2 = cm_ResolveSpecialEntityId((char *)iVar6,*(int *)(iVar6 + 0x10));
- *     *(int *)(iVar6 + 0x10) = iVar2;
- *     iVar2 = gm_ResolveEntityById(&pvStack_8,(void **)&param_1,&pvStack_4,iVar2);
- *     if (iVar2 == 0) {
- *       iVar6 = 1;
- *       msg = s_cm_ExMoveObjekt___Invalid__ziel__1002cff4;
- *       line = 0x30bd;
- */
 /* Round-534: ascending REF VA decl order (R521/R531/R532 mid-pocket lever). */
 /* Execution handler: moves an object between inventory slots. Validates the source and destination
  * entities, then calls gm_SubObjekt + gm_AddObjekt. */
@@ -9446,7 +9344,7 @@ int cm_ExChangeAttribute(int cmd, char* result)
 /* Command handler: applies attribute updates to a game entity. Resolves the entity by the ID at
  * packet offset 0x10, then iterates over the field descriptors from offset 0x15. Each contains
  * fieldSize (1/2/4 bytes), count, and a 16-bit offset into the entity struct; 'count' elements of
- * that size are copied from the command buffer to that offset. Sets *param_2 = 1 on success (if
+ * that size are copied from the command buffer to that offset. Sets *result = 1 on success (if
  * non-null). Returns 1 on invalid entity ID.
  *
  * Shape follows the byte-matching sibling cm_ExChangeAttribute (0x1000e7d0): a separate `resolved`
@@ -9540,7 +9438,7 @@ int cm_ExSetAttribute(int cmd, char* result)
 /* Command handler: applies attribute updates to a game entity. Resolves the entity by the ID at
  * packet offset 0x10, then iterates over the field descriptors from offset 0x15. Each contains
  * fieldSize (1/2/4 bytes), count, and a 16-bit offset into the entity struct; 'count' elements of
- * that size are copied from the command buffer to that offset. Sets *param_2 = 1 on success (if
+ * that size are copied from the command buffer to that offset. Sets *out = 1 on success (if
  * non-null). Returns 1 on invalid entity ID.
  *
  * Shape follows the byte-matching sibling cm_ExChangeAttribute (0x1000e7d0): a separate `resolved`
@@ -11123,7 +11021,7 @@ int cm_ExRemoveLinkedObject(int cmd, char* status_ptr)
 	int result;
 	void* dynEntity;
 
-	/* The volatile read loads param_2 straight into edi at the top instead of staging it through
+	/* The volatile read loads status_ptr straight into edi at the top instead of staging it through
 	 * eax, which makes the prologue push ecx/esi/edi before any load. */
 	statusOut = *(char* volatile*) &status_ptr;
 	if (statusOut != (char*) 0x0) {
@@ -14496,28 +14394,6 @@ int cm_ExCondWrite(void* obj, char* buf)
 #endif
 
 #endif
-/*
- * Ghidra decompilation reference:
- * /+
- *    Origin: GAME
- *    Size: 25B
- *    CFlags:
- *    Symbol: _InitDefaultResponse
- *    Files: DieGildeAddOn/command/command.c * / *
- * int __cdecl cm_InitDefaultResponse(int param_1,char *param_2)
- *
- * {
- *   if (param_2 != (char *)0x0) {
- *     *param_2 = '\x01';
- *     param_2[1] = '\b';
- *     param_2[6] = '\0';
- *     param_2[7] = '\0';
- *     param_2[8] = '\0';
- *     param_2[9] = '\0';
- *   }
- *   return 0;
- * }
- */
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000ea10 */
 int cm_InitDefaultResponse(int cmd, char* result)
@@ -14743,7 +14619,7 @@ int cm_ExCondWrite2(void* obj, char* buf)
 
 /* Validation handler: looks up an entity by ID from offset 0x10
  * of the command. Returns 1 (fail) if no entity found, 0 on
- * success. Clears param_2[1] if result buffer is non-null. */
+ * success. Clears result[1] if result buffer is non-null. */
 /* ADDRESS: SERVERDE 0x1000ed50 */
 int cm_ChkEntityLookup(int cmd, char* result)
 {

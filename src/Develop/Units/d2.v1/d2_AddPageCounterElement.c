@@ -1,4 +1,4 @@
-extern int d2_CurrentWindowId;
+#include "Develop/Units/d2.v1/d2_gui.h"
 
 void d2_AddElementToWindow(int, unsigned short, int, int);
 
