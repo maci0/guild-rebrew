@@ -27681,11 +27681,12 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "unit_77e980[1024]"
 name = "he_ActionSlots"
 section = ".bss"
-file = "src/Develop/DieGildeAddOn/game/gm_ResetDynastySlot.c"
+file = "src/Develop/DieGildeAddOn/main/main_loop.c"
 note = "Type conflict canonicalized: majority .c declaration 'unit_77e980[1024]' (8 of 9 .c files)."
-updated_by = "data"
-updated_at = "2026-12-08T09:59:23+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:19:37+00:00"
 size = 339968
+moved_from = "src/Develop/DieGildeAddOn/game/gm_ResetDynastySlot.c"
 
 ["GOLDTL.0x0077e980".verification]
 status = "DISPLACED"
