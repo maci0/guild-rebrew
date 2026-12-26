@@ -2579,7 +2579,7 @@ int gm_CalcTownSlotProductionSupply(int a, int b)
 	return sum;
 }
 
-static const double max_price_ratio = 5.0;
+extern const double max_price_ratio;
 /* Slot price of one season slot: stock against the slot's base rate, clamped
  * to 0.25..5 and moved 0.4 of the way from the slot's last price. */
 /* ADDRESS: GOLDTL 0x005025a0 */

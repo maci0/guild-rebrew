@@ -8,6 +8,7 @@ typedef char* (*pagefn)(void);
 extern char str_empty[];
 extern int d2_TutorialStateData[32];
 int* const d2_TutorialState = d2_TutorialStateData;
+const int d2_TutorialChapterCount = 5;
 extern char* d2_TutorialNodeList;
 
 int* d2_CreateTutorialChapter1(void);

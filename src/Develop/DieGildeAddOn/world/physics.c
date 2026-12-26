@@ -60,6 +60,7 @@ static const float flt_inv_74 = 0.0135135138f;
 static const float flt_inv_148 = 0.006756757f;
 const float flt_7874_0 = 7874.0f;
 /* density of air */
+static const float flt_1_2 = 1.2f;
 static const float flt_0_1_2 = 0.1f;
 const float flt_60_0 = 60.0f;
 
@@ -77,9 +78,6 @@ const GUID IID_IMediaEventEx = {0x56a868c0, 0x0ad4, 0x11ce, {0xb0, 0x3a, 0x00, 0
 const GUID IID_IMediaControl = {0x56a868b1, 0x0ad4, 0x11ce, {0xb0, 0x3a, 0x00, 0x20, 0xaf, 0x0b, 0xa7, 0x70}};
 const GUID CLSID_FilterGraph = {0xe436ebb3, 0x524f, 0x11ce, {0x9f, 0x53, 0x00, 0x20, 0xaf, 0x0b, 0xa7, 0x70}};
 #endif
-
-/* density of iron, for the cannon files */
-static const float flt_1_2 = 1.2f;
 
 /* ADDRESS: GOLDTL 0x005e8de0 */
 /* ADDRESS: GOLDDETL 0x005ca090 */

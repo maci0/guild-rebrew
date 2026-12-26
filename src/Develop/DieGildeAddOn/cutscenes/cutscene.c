@@ -1606,7 +1606,6 @@ int cut_NotifyProzess(char* cmd)
 }
 
 /* --- cut_RunProzess.c --- */
-static const float flt_0_002 = 0.002f;
 #ifdef REBREW_GOLD
 #include "Develop/DieGildeAddOn/game/gold_client_globals.h"
 #endif
@@ -1973,7 +1972,7 @@ void cut_RunProzess(char* event_arg)
 			fm = gm_CalcEntityFavor(angeklagter->entity_index.u16, richter->entity_index.u16, 1);
 			msg.i08 = verdict;
 			fm *= anklage_summe;
-			fm *= flt_0_002;
+			fm *= 0.002f;
 			msg.f04 = anklage_summe - fm;
 			skript_hnd = sb_LoadLocalizedSampleBankIfAllowed("PROZESS_3_SCHULDIG.sbf", 0);
 			d3snd_QueueSoundIfAllowed(angeklagter->entity_index.u16, skript_hnd, "_PROZESS_3_SCHULDIG", 0, 0);

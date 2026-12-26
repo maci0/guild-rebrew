@@ -6951,7 +6951,6 @@ int d3_BuildFloorTileTextures(D3_FLOOR_GOLD* floor)
 #endif
 
 #if !defined(REBREW_GOLD)
-static const float flt_255_0 = 255.0f;
 
 /* ADDRESS: GOLDTL 0x00440870 */
 /* ADDRESS: GOLDDETL 0x00439230 */

@@ -1317,7 +1317,6 @@ int d3_ResetGeometryScratchState(void)
 	return zero;
 }
 #else
-static const float d3_LightInv32767 = 3.051851e-5f;
 
 /* ADDRESS: GOLDTL 0x004508a0 */
 /* ADDRESS: GOLDDETL 0x004464c0 */
@@ -1348,13 +1347,15 @@ void d3_UpdateLightFlicker(D3_FLICKER_OBJ* o)
 		}
 		s = (o->base * a->scale / m);
 		if (a->start == 0) {
-			f = rand() * *&d3_LightInv32767 * s;
+			f = (float) rand() * 3.051851e-5f;
+			f *= s;
 			o->prev = f + f - s + 1.0f;
 		}
 		else {
 			o->prev = o->next;
 		}
-		f = rand() * *&d3_LightInv32767 * s;
+		f = (float) rand() * 3.051851e-5f;
+		f *= s;
 		o->next = f + f - s + 1.0f;
 		o->anim->start = now;
 		t = 0;

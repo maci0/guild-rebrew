@@ -161,7 +161,7 @@ extern unsigned char io_KeyDownTable[256];
 extern char d2_KanoneState[64];
 extern const float d2_CannonBarrelBasePos[3];
 extern D2_FORM_RECORD d2_Forms[];
-extern char d3_ZeroRotationVec4[];
+extern const char d3_ZeroRotationVec4[];
 extern float d3_ProjectionDist;
 extern float d3_ViewportZFar;
 extern float d3_ViewportZNear;
@@ -267,8 +267,8 @@ void d2_FireKanone(Emitter* emitter, char* building);
 void d2_ResetKanoneHitTable(void);
 void d2_CreateCannonControls(D2_CANNON_STATE* w, int cannon);
 
-static const float flt_neg_twelfth_pi = -0.2617994f;
 static const float flt_quarter_pi = 0.7853982f;
+static const float flt_neg_twelfth_pi = -0.2617994f;
 /* Limits of the barrel pitch, in radians. */
 static const float d3_CannonPitchMin = -0.61086524f;
 static const float d3_CannonPitchMax = 0.78539819f;
@@ -1244,10 +1244,11 @@ float d2_CalcKanoneProgress(float* a)
 	return (a[4] - flt_neg_twelfth_pi) / (flt_quarter_pi - flt_neg_twelfth_pi);
 }
 
-const float flt_90_0 = 90.0f;
-const float flt_100_0_d2 = 100.0f;
 /* Rest position of the cannon barrel. */
 const float d2_CannonBarrelBasePos[3] = {-70.0f, -50.0f, 120.0f};
+const int d2_CannonRdataConst[2] = {0, 84};
+const float flt_90_0 = 90.0f;
+const float flt_100_0_d2 = 100.0f;
 
 /* Fades the objects of a selected animation slot in or out after a mode switch
    and stores the new current slot. */

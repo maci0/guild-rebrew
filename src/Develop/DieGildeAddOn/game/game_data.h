@@ -383,8 +383,6 @@ extern unsigned int d3_ShadowTextureSize;
 extern unsigned short ls_SavePreviewPixels[];
 extern void* tp_d3_RenderVertexBuffer;
 extern void* ch_CharacterSlots[];
-/* Message key; defined in he_NotifyHauchDesVerfalls.c. */
-extern char str_NACHRICHTEN_FRIEDHOF_00[25];
 /* Float constant read by ch_UpdateWalkOnPath and d2 HUD code (inferred role). */
 extern float flt_75_0;
 
@@ -1079,7 +1077,6 @@ void he_ClearDunkleEcke(void);
 int he_CountActionActors(char* action);
 int he_CountActiveTradeActions(void);
 char* he_CreateAnimatedEntityMarker(char* effectState, char* name, char* entity);
-extern char he_DomizilNotifyKey[];
 void he_EnsureAction0x6b(void);
 void he_EnsureAction0x6d(void);
 void he_EnsureAction0x7a(void);

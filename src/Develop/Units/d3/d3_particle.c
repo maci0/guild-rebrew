@@ -1,5 +1,4 @@
 /* clang-format off */
-#define flt_inv_32767 flt_inv_32767_in_header
 #include "Develop/Units/d3/d3_emitter_particle.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_camera.h"
@@ -11,7 +10,6 @@
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
-#undef flt_inv_32767
 /* clang-format on */
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
@@ -1109,8 +1107,6 @@ void d3_RenderSceneList(void)
 
 #endif
 #pragma data_seg(".text")
-
-static const float flt_inv_32767 = 3.051851e-5f;
 
 __inline static float d3_RandomUnit(void)
 {

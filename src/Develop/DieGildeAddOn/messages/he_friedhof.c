@@ -24,6 +24,9 @@
 #include "Develop/DieGildeAddOn/game/client_actions.h"
 /* clang-format on */
 
+/* Unreferenced 64-bit building category mask kept for .rdata layout parity across clients. */
+const unsigned int he_FriedhofBuildingCategoryMask[2] = {0x807c4116U, 1U};
+
 #if defined(REBREW_GOLD)
 #define BUTTON_ACCEPT_OR_REFUSE 0
 #else

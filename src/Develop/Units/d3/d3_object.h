@@ -977,7 +977,7 @@ extern char* d3_VisibleObjectListHead;
 extern unsigned char d3_WBufferEnabled;
 extern unsigned char* d3_WeatherSkyLayer;
 extern float d3_WinterAmbientColorPresets[7][4];
-extern char d3_ZeroRotationVec4[];
+extern const char d3_ZeroRotationVec4[];
 extern unsigned int d3d_CapsFVFCaps;
 extern unsigned int d3d_CapsMaxActiveLights;
 extern int d3d_CapsMaxAnisotropy;

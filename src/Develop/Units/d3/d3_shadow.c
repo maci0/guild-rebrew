@@ -1834,7 +1834,7 @@ void d3_BuildSceneShadows(void)
 }
 
 #endif
-static const float flt_1_0000ep10 = 1.0e10f;
+extern const float flt_1_0000ep10;
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0045bcc0 */

@@ -17,6 +17,7 @@ const GM_RECIPE_ENTRY hp_SpecialProdEntries[3] = {
 	{32, {464, 465, 466, 467}},
 	{30, {458, 459, 460}},
 };
+const int hp_SpecialProdEntryCount = 3;
 
 HP_PROD_ENTRY* hp_ProdEntryList = 0;
 

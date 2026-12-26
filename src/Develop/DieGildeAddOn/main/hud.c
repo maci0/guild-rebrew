@@ -2804,8 +2804,6 @@ void d2_PositionControl(int, int, int);
 #define HUD_WINDOW_ID(w) ((w)[0x9f])
 #endif
 /* removed conflicting: extern int gm_GameTime; */
-static const float flt_0_1591549 = 0.15915494f;
-
 /* removed dup: extern const double dbl_4_0; */
 /* removed dup: extern Win_1015f40 d2_Windows[0x60]; */
 
@@ -3043,7 +3041,8 @@ void d2_RefreshTownView(unsigned char refreshFlags, int groundplanId)
 #else
 				HUD_CONTROL(d2_HudCompassButtonId).value_088 =
 #endif
-					(int) (fmod(*(float*) (d3_ActiveCamera + 0x88), 6.2831855f) * flt_0_1591549 * 48.0 + 48.5) % 0x30;
+					(int) ((float) fmod(*(float*) (d3_ActiveCamera + 0x88), 6.2831855f) * 0.15915494f * 48.0 + 48.5) %
+					0x30;
 				goto hidden;
 			}
 		}
@@ -5437,7 +5436,6 @@ typedef struct {
 /* removed conflicting: extern short (*(short*) &io_PolledCursorState); */
 /* removed dup: extern int io_OptScrollSpeed; */
 /* removed conflicting extern float d3_UnitAxisVectors[3]; */
-static const float flt_neg_2000_div_3 = -2000.0f / 3.0f;
 
 void io_SetMouseCursorPos(int, int);
 int CompareVector3WithinTolerance(float*, float*, float);
@@ -5508,8 +5506,10 @@ int d3_UpdateCameraFromMouse(void)
 				cam->position.y -
 				((d3_CameraMaxHeight - d3_CameraMinHeight) * d3_CamOrbitStartHeightFrac + d3_CameraMinPitch);
 			*(int*) &d3_CamOrbitStartPitchFrac = *(int*) &d3_CameraPitchFraction;
-			io_MouseBottomBound = d3_CamOrbitAnchorY - (int) ((1.0 - d3_CamOrbitStartPitchFrac) * flt_neg_2000_div_3);
-			io_MouseTopBound = d3_CamOrbitAnchorY - (int) ((0.0 - d3_CamOrbitStartPitchFrac) * flt_neg_2000_div_3);
+			io_MouseBottomBound =
+				d3_CamOrbitAnchorY - (int) ((float) (1.0 - d3_CamOrbitStartPitchFrac) * (-2000.0f / 3.0f));
+			io_MouseTopBound =
+				d3_CamOrbitAnchorY - (int) ((float) (0.0 - d3_CamOrbitStartPitchFrac) * (-2000.0f / 3.0f));
 			d3_CamOrbitStartYaw = cam->rotation.y;
 		}
 	}
@@ -7194,8 +7194,8 @@ void d2_RunTradeRouteEditor(char* e);
 /* removed conflicting char* gm_NextEntityQueryMatch(void); */
 int gm_GetMsgField(int a, int b);
 
-static const double dbl_0_01 = 0.01;
-static const double dbl_100_0 = 100.0;
+extern const double dbl_0_01;
+extern const double dbl_100_0;
 
 /* ADDRESS: GOLD 0x005293c0 */
 /* ADDRESS: GOLDTL 0x0052ea30 */

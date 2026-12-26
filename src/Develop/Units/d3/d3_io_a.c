@@ -201,7 +201,7 @@ D3_TEXT_TOKEN d3_TextSceneTokens[5] = {
 	{"OBJECT", (void*) d3_TextObjectTokens, 5},
 };
 const char str_space[] = " ";
-const char str_dquote[] = "\"";
+__declspec(align(4)) const char str_dquote[] = "\"";
 
 /* d3_IsPowerOfTwo: popcount32(value) == 1. */
 /* ADDRESS: GOLDTL 0x0044cba0 */

@@ -888,3 +888,18 @@ VAR _ch_GridBackupLayerA, 0x1476e40
 VAR _ch_GridBackupLayerB, 0x14b6e60
 VAR _ch_FadeSlots, 0x14f6e60
 VAR _d2_QueuedQuads, 0x14f6f40
+
+.weak _d3_TwoPi
+.set _d3_TwoPi, __real@40c90fdb
+.weak _flt_inv_32767
+.set _flt_inv_32767, __real@38000100
+.weak _flt_1_0000ep10
+.set _flt_1_0000ep10, __real@501502f9
+.weak _max_price_ratio
+.set _max_price_ratio, __real@4014000000000000
+.weak _dbl_0_01
+.set _dbl_0_01, __real@3f847ae147ae147b
+.weak _dbl_100_0
+.set _dbl_100_0, __real@4059000000000000
+.weak _flt_0_02
+.set _flt_0_02, __real@3ca3d70a

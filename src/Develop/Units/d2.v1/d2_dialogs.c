@@ -36,6 +36,8 @@
 #include "Develop/DieGildeAddOn/game/gold_client_globals.h"
 /* clang-format on */
 
+const int d2_DialogsRdataConst = 8;
+
 /* --- d2_ClampAmountToRange.c --- */
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
@@ -10394,7 +10396,7 @@ int gm_CalcPersonWealth(unsigned short id);
 int gm_AccumulateTyped2(char* a);
 int gm_GetEntityRelation(int a, int i);
 
-static const float flt_0_02 = 0.02f;
+extern const float flt_0_02;
 
 /* ADDRESS: GOLDTL 0x005d78e0 */
 /* ADDRESS: GOLDDETL 0x005b9140 */

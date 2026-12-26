@@ -30,9 +30,9 @@ const float d3_UnitAxisVectors[8] = {0.0f, 0.0f, 1.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0
 const float d3_BasisUpX = 0.0f;
 const float d3_BasisUpY = 1.0f;
 const float d3_BasisUpZ = 0.0f;
-const float d3_TwoPi = 6.2831855f;
-float d3_ZeroVec4[4] = {0.0f, 0.0f, 0.0f, 0.0f};
-char d3_ZeroRotationVec4[16] =
+const float d3_BasisUpW = 0.0f;
+const float d3_ZeroVec4[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+const char d3_ZeroRotationVec4[16] =
 	{0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
 
 /* ADDRESS: GOLDTL 0x00451340 */
@@ -138,7 +138,7 @@ float d3_WrapYawDelta(int left, int right)
 
 	value = d3_SignedPlanarAngle(left, right);
 	if (value < -3.1415927f) {
-		value = value + *(float*) ((char*) &d3_TwoPi);
+		value = value + 6.2831855f;
 	}
 	return value;
 }

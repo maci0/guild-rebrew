@@ -23,8 +23,6 @@ void he_PostEntityMessage(int, int, void*, int, int, void*);
 int gm_RandomMod(int);
 extern const char he_GraveSlotTextIds[];
 void he_MessageBoxQuickjump(int, int, void*, int, int, int, int, int, void*);
-char str_NACHRICHTEN_FRIEDHOF_00[] = "_NACHRICHTEN_FRIEDHOF_00";
-char he_DomizilNotifyKey[] = "_NACHRICHTEN_DOMIZIL_04";
 
 char io_MessageFormatBuf[1024] = {0};
 
@@ -253,8 +251,6 @@ void he_NotifyLawChange(ENTITY_SLOT* noticeEntity, int lawName)
 	}
 }
 
-char str_NACHRICHTEN_HS_46[] = "_NACHRICHTEN_HS_46";
-
 /* ADDRESS: GOLDDETL 0x00597140 */
 /* ADDRESS: GOLDDE 0x005a9170 */
 void he_NotifyCrimeRecorded(ENTITY_SLOT* offender, ENTITY_SLOT* recipient)
@@ -264,7 +260,7 @@ void he_NotifyCrimeRecorded(ENTITY_SLOT* offender, ENTITY_SLOT* recipient)
 	t = recipient->entity_state.c;
 	if (t == 6 || t == 7) {
 		io_FormatTextBuffer(io_MessageFormatBuf, 0x20c6, offender->entity_index.u16);
-		he_PostEntityMessage(recipient->entity_id.s32, -1, io_MessageFormatBuf, 0, 0x5fa, str_NACHRICHTEN_HS_46);
+		he_PostEntityMessage(recipient->entity_id.s32, -1, io_MessageFormatBuf, 0, 0x5fa, "_NACHRICHTEN_HS_46");
 	}
 }
 
@@ -611,24 +607,20 @@ void he_NotifyHeimsuchung(void* subject, void* recipient, void* target)
 	);
 }
 
-char str_NACHRICHTEN_FRIEDHOF_12[] = "_NACHRICHTEN_FRIEDHOF_12";
-
 /* ADDRESS: GOLDDETL 0x00597960 */
 /* ADDRESS: GOLDDE 0x005a9990 */
 void he_NotifyFriedhof12(ENTITY_SLOT* recipient)
 {
 	io_FormatTextBuffer(io_MessageFormatBuf, 0x40a8, (gm_RandomMod(3) & 0xffff) + 0x40a9);
-	he_PostEntityMessage(recipient->entity_id.s32, -1, io_MessageFormatBuf, 1, 0x5fb, str_NACHRICHTEN_FRIEDHOF_12);
+	he_PostEntityMessage(recipient->entity_id.s32, -1, io_MessageFormatBuf, 1, 0x5fb, "_NACHRICHTEN_FRIEDHOF_12");
 }
-
-char str_NACHRICHTEN_FRIEDHOF_13[] = "_NACHRICHTEN_FRIEDHOF_13";
 
 /* ADDRESS: GOLDDETL 0x005979b0 */
 /* ADDRESS: GOLDDE 0x005a99e0 */
 void he_NotifyFriedhof13(ENTITY_SLOT* recipient)
 {
 	io_FormatTextBuffer(io_MessageFormatBuf, 0x40ac, (gm_RandomMod(3) & 0xffff) + 0x40a9);
-	he_PostEntityMessage(recipient->entity_id.s32, -1, io_MessageFormatBuf, 1, 0x5fb, str_NACHRICHTEN_FRIEDHOF_13);
+	he_PostEntityMessage(recipient->entity_id.s32, -1, io_MessageFormatBuf, 1, 0x5fb, "_NACHRICHTEN_FRIEDHOF_13");
 }
 
 /* ADDRESS: GOLDDETL 0x00597a00 */
@@ -640,7 +632,7 @@ void he_NotifyHauchDesVerfalls(ENTITY_SLOT* recipient, ENTITY_SLOT* entity, unsi
 		io_FormatTextBuffer(he_NotifyDetailBuf, 0x40ae, (entity->gender.u8 != 0 ? 0x230 : 0x20d) + entity->role_id.u8);
 		strcat(io_MessageFormatBuf, he_NotifyDetailBuf);
 	}
-	he_PostEntityMessage(recipient->entity_id.s32, -1, io_MessageFormatBuf, 0, 0x5fa, str_NACHRICHTEN_FRIEDHOF_00);
+	he_PostEntityMessage(recipient->entity_id.s32, -1, io_MessageFormatBuf, 0, 0x5fa, "_NACHRICHTEN_FRIEDHOF_00");
 }
 
 /* ADDRESS: GOLDDETL 0x00597ac0 */
@@ -655,7 +647,7 @@ void he_ShowFriedhofMessage(ENTITY_SLOT* recipient, ENTITY_SLOT* entity, ENTITY_
 		entity->home_building.s32,
 		other_entity->entity_index.u16
 	);
-	he_PostEntityMessage(recipient->entity_id.s32, -1, io_MessageFormatBuf, 0, 0x5fa, str_NACHRICHTEN_FRIEDHOF_00);
+	he_PostEntityMessage(recipient->entity_id.s32, -1, io_MessageFormatBuf, 0, 0x5fa, "_NACHRICHTEN_FRIEDHOF_00");
 }
 
 /* ADDRESS: GOLDDETL 0x00597b20 */
@@ -767,7 +759,7 @@ void he_NotifyDomizilAccident(ENTITY_SLOT* entity, int actor, BUILDING_RECORD* b
 			building->entity_id.s32,
 			-1,
 			0,
-			he_DomizilNotifyKey
+			"_NACHRICHTEN_DOMIZIL_04"
 		);
 	}
 }
@@ -790,7 +782,7 @@ void he_NotifyDomizilEvent(ENTITY_SLOT* recipient, int subject, BUILDING_RECORD*
 			building->entity_id.s32,
 			-1,
 			0,
-			he_DomizilNotifyKey
+			"_NACHRICHTEN_DOMIZIL_04"
 		);
 	}
 }
@@ -820,7 +812,7 @@ void he_NotifyAlchemistDiscovery(void* entity, void* actor, void* building, void
 			((BUILDING_RECORD*) building)->entity_id.s32,
 			*(int*) ((char*) record + 2),
 			0,
-			he_DomizilNotifyKey
+			"_NACHRICHTEN_DOMIZIL_04"
 		);
 	}
 }
@@ -843,12 +835,10 @@ void he_NotifyDomizilSkillGain(ENTITY_SLOT* entity, void* actor, BUILDING_RECORD
 			building->entity_id.s32,
 			-1,
 			0,
-			he_DomizilNotifyKey
+			"_NACHRICHTEN_DOMIZIL_04"
 		);
 	}
 }
-
-char str_NACHRICHTEN_DOMIZIL_12[] = "_NACHRICHTEN_DOMIZIL_12";
 
 /* ADDRESS: GOLDDETL 0x00597e10 */
 /* ADDRESS: GOLDDE 0x005a9e40 */
@@ -864,6 +854,6 @@ void he_NotifyDomizilStatus(void* recipient, void* subject, int variant)
 		((BUILDING_RECORD*) subject)->entity_id.s32,
 		-1,
 		0,
-		str_NACHRICHTEN_DOMIZIL_12
+		"_NACHRICHTEN_DOMIZIL_12"
 	);
 }

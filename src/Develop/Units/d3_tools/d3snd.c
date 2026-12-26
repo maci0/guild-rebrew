@@ -1029,7 +1029,7 @@ void d3snd_UpdateAmbientSources(void)
 				rel.x = pos[0] - center[0];
 				rel.y = pos[1] - center[1];
 				rel.z = pos[2] - center[2];
-				angle = d3_TwoPi / (float) SLOT_COUNT;
+				angle = 6.2831855f / (float) SLOT_COUNT;
 				rotated.x = rel.x * cos(angle) + rel.z * sin(angle);
 				rotated.y = rel.y;
 				rotated.z = rel.z * cos(angle) - rel.x * sin(angle);

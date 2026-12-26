@@ -53,6 +53,9 @@
 #undef he_StartPamphlet
 /* clang-format on */
 
+/* Unreferenced 64-bit building category mask kept for .rdata layout parity across clients. */
+const unsigned int he_EventBuildingCategoryMask[2] = {0x807c4110U, 1U};
+
 #if defined(REBREW_GOLD)
 #define ACCEPT_ACTION 0
 #define SENS_MODEL_OFS 0x10
