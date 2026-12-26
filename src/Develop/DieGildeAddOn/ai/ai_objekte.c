@@ -236,25 +236,33 @@ const int ai_SlotSearchStepTable[16] = {1, 5, 7, 11, 13, 17, 19, 23, 745, 749, 7
 const int ai_SmallCellSearchSteps[16] = {1, 3, 5, 7, 11, 13, 17, 19, 237, 239, 243, 245, 249, 251, 253, 255};
 const int ai_SmallPrimeSteps[12] = {1, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 11};
 ENTITY_CANDIDATE_RING* const ai_CandidateRingPtr = &ai_CandidateRing;
-GM_CANNON_SHOT gm_CannonShot = {0};
-#define gm_CachedCannonActorId gm_CannonShot.actor_id
-#define gm_CannonOriginX gm_CannonShot.origin[0]
-#define gm_CannonOriginY gm_CannonShot.origin[1]
-#define gm_CannonOriginZ gm_CannonShot.origin[2]
-#define gm_CannonShotVelocity gm_CannonShot.velocity
-#define gm_CannonShotVelocityY gm_CannonShot.velocity[1]
-#define gm_CannonShotVelocityZ gm_CannonShot.velocity[2]
-#define gm_CannonSpreadAxisX gm_CannonShot.spread_axis[0]
-#define gm_CannonSpreadAxisY gm_CannonShot.spread_axis[1]
-#define gm_CannonSpreadAxisZ gm_CannonShot.spread_axis[2]
-#define gm_CannonShotDirection gm_CannonShot.direction
-#define gm_CannonShotDirectionY gm_CannonShot.direction[1]
-#define gm_CannonShotDirectionZ gm_CannonShot.direction[2]
-#define gm_CannonAmmoKind gm_CannonShot.ammo_kind
-#define gm_CannonShotPower gm_CannonShot.power
-#define gm_CannonFxIndex gm_CannonShot.fx_index
-#define gm_CannonShotCost gm_CannonShot.cost
-#define gm_CannonShotDamage gm_CannonShot.damage
+/* 4-byte alignment slot before gm_CachedCannonActorId (0x772848 / 0x71bb68 / 0x6f0698). */
+int ai_ObjekteUnused = 0;
+int gm_CachedCannonActorId = 0;
+int gm_CannonShot = 0;
+float gm_CannonOriginX = 0.0f;
+float gm_CannonOriginY = 0.0f;
+float gm_CannonOriginZ = 0.0f;
+float gm_CannonOriginW = 0.0f;
+float gm_CannonShotVelocity[3] = {0};
+float gm_CannonShotVelocityW = 0.0f;
+float gm_CannonSpreadAxisX = 0.0f;
+float gm_CannonSpreadAxisY = 0.0f;
+float gm_CannonSpreadAxisZ = 0.0f;
+float gm_CannonSpreadAxisW = 0.0f;
+float gm_CannonShotDirection[3] = {0};
+float gm_CannonShotDirectionW = 0.0f;
+int gm_CannonTrajectoryPtr = 0;
+int gm_CannonAmmoKind = 0;
+int gm_CannonShotPower = 0;
+int gm_CannonFxIndex = 0;
+CannonMassEntry gm_CannonMassEntry = {0};
+int gm_CannonShotCost = 0;
+int gm_CannonShotDamage = 0;
+#define gm_CannonShotVelocityY gm_CannonShotVelocity[1]
+#define gm_CannonShotVelocityZ gm_CannonShotVelocity[2]
+#define gm_CannonShotDirectionY gm_CannonShotDirection[1]
+#define gm_CannonShotDirectionZ gm_CannonShotDirection[2]
 unsigned int gm_EntityCandidateCount = 0;
 ENTITY_CANDIDATE ai_ActionCandidates[16];
 
@@ -2048,7 +2056,7 @@ int gm_ComputeCannonShot(char* actor, char* building, int targetEnt)
 	int* p;
 
 	gm_CachedCannonActorId = -1;
-	gm_CannonShot.building_id = -1;
+	((GM_CANNON_SHOT*) &gm_CannonShot)->building_id = -1;
 	p = (int*) gm_LookupSlot170ByKey(*(int*) (building + 1));
 	if (p == 0) {
 		return 0;
@@ -2118,14 +2126,14 @@ int gm_ComputeCannonShot(char* actor, char* building, int targetEnt)
 	gm_CannonSpreadAxisY = shot.normal[1];
 	gm_CannonSpreadAxisZ = shot.normal[2];
 	gm_CachedCannonActorId = *(int*) (actor + 4);
-	gm_CannonShot.building_id = *(int*) (building + 1);
-	gm_CannonShot.damage = shot.res.amount;
-	gm_CannonShot.cost = shot.res.cost;
-	gm_CannonShot.trajectory = *(int*) &shot.trajectory;
-	gm_CannonShot.power = state;
-	gm_CannonShot.ammo_kind = shot.row + 1;
-	gm_CannonShot.fx_index = shot.col;
-	gm_CannonShot.entry = shot.entry;
+	((GM_CANNON_SHOT*) &gm_CannonShot)->building_id = *(int*) (building + 1);
+	((GM_CANNON_SHOT*) &gm_CannonShot)->damage = shot.res.amount;
+	((GM_CANNON_SHOT*) &gm_CannonShot)->cost = shot.res.cost;
+	((GM_CANNON_SHOT*) &gm_CannonShot)->trajectory = *(int*) &shot.trajectory;
+	((GM_CANNON_SHOT*) &gm_CannonShot)->power = state;
+	((GM_CANNON_SHOT*) &gm_CannonShot)->ammo_kind = shot.row + 1;
+	((GM_CANNON_SHOT*) &gm_CannonShot)->fx_index = shot.col;
+	((GM_CANNON_SHOT*) &gm_CannonShot)->entry = shot.entry;
 
 	return 1;
 }
@@ -2148,7 +2156,8 @@ int ai_FireCannonVolley(char* actor, char* cannon)
 	int p2;
 	int p1;
 
-	if (gm_CachedCannonActorId != *(int*) (actor + 4) || gm_CannonShot.building_id != *(int*) (cannon + 1)) {
+	if (gm_CachedCannonActorId != *(int*) (actor + 4) ||
+		((GM_CANNON_SHOT*) &gm_CannonShot)->building_id != *(int*) (cannon + 1)) {
 		return 0;
 	}
 	gm_CalcArtillerySpread(cannon, &spread, &scale);

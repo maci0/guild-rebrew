@@ -2115,12 +2115,9 @@ void d2_LoadBuildingGroundplan(void)
 	int created_element_id;
 	int pixel_or_color_index;
 
-	surface_or_category_or_y = 0;
-
 	resource_root = (char*) ((int) d2_ResourceBaseDir);
 	groundplan_element_count = 0;
 	matching_item_index = 0;
-	ware_icon_id = 0;
 	building_record = *(int*) ((int) &d2_VisitedBuilding) ? (unsigned char*) *(int*) ((int) &d2_VisitedBuilding)
 														  : (unsigned char*) *(int*) ((int) &d2_InteriorBuilding);
 	surface_or_category_or_y = *(int*) ((int) &d2_GroundplanMaskSurface);
@@ -2373,8 +2370,6 @@ void d2_LoadBuildingGroundplan(void)
 	int pixel_or_color_index;
 
 	resource_root = (char*) ((int) d2_ResourceBaseDir);
-	surface_or_category_or_y = 0;
-
 	groundplan_element_count = 0;
 	matching_item_index = 0;
 	ware_icon_id = 0;

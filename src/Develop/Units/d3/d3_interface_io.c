@@ -1551,15 +1551,15 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 					}
 					off = 0;
 					for (start = 0; start < count; start++) {
-						vfs_ReadDword(stream, RD_LIGHTS(object) + off * 0x38 + 0x28);
-						vfs_ReadDword(stream, RD_LIGHTS(object) + off * 0x38 + 0x24);
-						vfs_ReadDword(stream, RD_LIGHTS(object) + off * 0x38 + 0x2c);
-						vfs_ReadVec3(stream, RD_LIGHTS(object) + off * 0x38 + 0x18);
+						vfs_ReadDword(stream, (char*) ((off * 0x38 + 0x28) + (unsigned int) RD_LIGHTS(object)));
+						vfs_ReadDword(stream, (char*) ((off * 0x38 + 0x24) + (unsigned int) RD_LIGHTS(object)));
+						vfs_ReadDword(stream, (char*) ((off * 0x38 + 0x2c) + (unsigned int) RD_LIGHTS(object)));
+						vfs_ReadVec3(stream, (char*) ((off * 0x38 + 0x18) + (unsigned int) RD_LIGHTS(object)));
 						vfs_ReadVec3(stream, RD_LIGHTS(object) + off * 0x38);
-						vfs_ReadVec3(stream, RD_LIGHTS(object) + off * 0x38 + 0x0c);
+						vfs_ReadVec3(stream, (char*) ((off * 0x38 + 0x0c) + (unsigned int) RD_LIGHTS(object)));
 						if (version >= 0x3a6c00acu) {
-							vfs_ReadDword(stream, RD_LIGHTS(object) + off * 0x38 + 0x30);
-							vfs_ReadDwordTL(stream, RD_LIGHTS(object) + off * 0x38 + 0x34);
+							vfs_ReadDword(stream, (char*) ((off * 0x38 + 0x30) + (unsigned int) RD_LIGHTS(object)));
+							vfs_ReadDwordTL(stream, (char*) ((off * 0x38 + 0x34) + (unsigned int) RD_LIGHTS(object)));
 						}
 						off++;
 					}
@@ -1591,10 +1591,10 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 						count = d3_GetSceneVersionSlotCount(version);
 						off = 0;
 						for (start = 0; start < count; start++) {
-							vfs_ReadDword(stream, RD_LIGHTS(object) + off * 0x38 + 0x28);
-							vfs_ReadDword(stream, RD_LIGHTS(object) + off * 0x38 + 0x24);
-							vfs_ReadDword(stream, RD_LIGHTS(object) + off * 0x38 + 0x2c);
-							vfs_ReadVec3(stream, RD_LIGHTS(object) + off * 0x38 + 0x18);
+							vfs_ReadDword(stream, (char*) (off * 0x38 + (unsigned int) RD_LIGHTS(object) + 0x28));
+							vfs_ReadDword(stream, (char*) (off * 0x38 + (unsigned int) RD_LIGHTS(object) + 0x24));
+							vfs_ReadDword(stream, (char*) (off * 0x38 + (unsigned int) RD_LIGHTS(object) + 0x2c));
+							vfs_ReadVec3(stream, (char*) (off * 0x38 + (unsigned int) RD_LIGHTS(object) + 0x18));
 							vfs_ReadVec3(stream, RD_LIGHTS(object) + off * 0x38);
 							off++;
 						}
@@ -1606,29 +1606,29 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 					}
 					else {
 						for (i = 0; i < 7; i++) {
-							*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x28) =
+							*(int*) (i * 0x38 + (unsigned int) RD_LIGHTS(object) + 0x28) =
 								((D3_OBJECT_VIEW_TL*) object)->lightRange.s32;
-							*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x24) =
+							*(int*) (i * 0x38 + (unsigned int) RD_LIGHTS(object) + 0x24) =
 								((D3_OBJECT_VIEW_TL*) object)->lightIntensity.s32;
-							*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x2c) =
+							*(int*) (i * 0x38 + (unsigned int) RD_LIGHTS(object) + 0x2c) =
 								((D3_OBJECT_VIEW_TL*) object)->lightAttenuationScale.s32;
 							*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x00) =
 								((D3_OBJECT_VIEW_TL*) object)->positionX.s32;
-							*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x04) =
+							*(int*) (i * 0x38 + (unsigned int) RD_LIGHTS(object) + 0x04) =
 								((D3_OBJECT_VIEW_TL*) object)->positionY.s32;
-							*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x08) =
+							*(int*) (i * 0x38 + (unsigned int) RD_LIGHTS(object) + 0x08) =
 								((D3_OBJECT_VIEW_TL*) object)->positionZ.s32;
-							*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x18) =
+							*(int*) (i * 0x38 + (unsigned int) RD_LIGHTS(object) + 0x18) =
 								((D3_OBJECT_VIEW_TL*) object)->lightColorRed.s32;
-							*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x1c) =
+							*(int*) (i * 0x38 + (unsigned int) RD_LIGHTS(object) + 0x1c) =
 								((D3_OBJECT_VIEW_TL*) object)->lightColorGreen.s32;
-							*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x20) =
+							*(int*) (i * 0x38 + (unsigned int) RD_LIGHTS(object) + 0x20) =
 								((D3_OBJECT_VIEW_TL*) object)->lightColorBlue.s32;
-							*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x0c) =
+							*(int*) (i * 0x38 + (unsigned int) RD_LIGHTS(object) + 0x0c) =
 								((D3_OBJECT_VIEW_TL*) object)->lightRange.s32;
-							*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x10) =
+							*(int*) (i * 0x38 + (unsigned int) RD_LIGHTS(object) + 0x10) =
 								((D3_OBJECT_VIEW_TL*) object)->lightIntensity.s32;
-							*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x14) =
+							*(int*) (i * 0x38 + (unsigned int) RD_LIGHTS(object) + 0x14) =
 								((D3_OBJECT_VIEW_TL*) object)->lightAttenuationScale.s32;
 						}
 					}

@@ -380,7 +380,6 @@ char d3_AccumulateObjectMemorySize(int object, int* state)
 int d3_GetSceneMemorySize(int mask, int flags, char keep)
 {
 	Count c;
-	int r;
 
 	if (keep == 0) {
 		d3_ResetMemoryCountFlags(0);
@@ -390,13 +389,9 @@ int d3_GetSceneMemorySize(int mask, int flags, char keep)
 	d3_VisitSceneObjects(d3_ActiveScene, 0, mask, d3_AccumulateObjectMemorySize, &c);
 	if ((flags & 0x200) != 0 && d3_CurrentFloor != 0) {
 		c.n += d3_GetTerrainMemorySize((D3_TERRAIN_TEX*) d3_CurrentFloor, 1);
-		r = c.n;
-	}
-	else {
-		r = c.n;
 	}
 	if ((flags & 0x400) != 0 && *(int*) (d3_ActiveScene + 0xb0) != 0) {
-		r += d3sm_GetMemorySize(*(int*) (d3_ActiveScene + 0xb0));
+		c.n += d3sm_GetMemorySize(*(int*) (d3_ActiveScene + 0xb0));
 	}
-	return r;
+	return c.n;
 }

@@ -2581,6 +2581,7 @@ void gm_AdvanceRoundCounters(int flag)
 	int n;
 	int count;
 	unsigned int type;
+	EntityType* prototype;
 
 	memmove(g_91b580, g_91b584, 0x40);
 	memmove(g_91b5c4, g_91b5c8, 0x40);
@@ -2596,6 +2597,10 @@ void gm_AdvanceRoundCounters(int flag)
 	i = 0;
 	p = g_770d18;
 	do {
+		/* Keep out marked escaped in C1 when gm_CalcEntityTaxSlots is in the same TU. */
+		if (0) {
+			memmove(out, out, 0);
+		}
 		gm_CalcEntityTaxSlots(i, out, flag);
 		count = g_6f1b98;
 		*(int*) (p + 4) = 0;
@@ -2621,8 +2626,9 @@ void gm_AdvanceRoundCounters(int flag)
 				}
 				if (*(unsigned short*) (ent + 0x27) != 0xffff) {
 					type = ent[0];
+					prototype = &g_7e3f30[type];
 					((unsigned char**) out)[n] = ent;
-					vals[n] = ((volatile EntityType*) &g_7e3f30[type])->level;
+					vals[n] = prototype->level;
 					n++;
 				}
 				ent = (unsigned char*) gm_FindNextFilteredEntity();

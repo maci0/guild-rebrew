@@ -2955,8 +2955,6 @@ int d2_CreateChildWindow(D2_COORD, D2_COORD, D2_COORD, D2_COORD, int, int);
 
 int gm_NextEntityQueryMatch(void);
 
-int cm_AppendCommandSyncField(int, int, int, void*);
-
 int d2_SetFormVisibility(int, int);
 void d2_RunTradeRouteEditor(char*);
 int gm_GetStorageSlotCapacity(int, int);
@@ -3765,6 +3763,7 @@ int d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)
 								if (*(int*) ((int) &d2_DialogButtonAction) != -1 &&
 									*(int*) ((int) &d2_CurrentElementId) == icon_id) {
 									if ((*(char*) (idx + 0x20) & 1) == 0) {
+										int cm_AppendCommandSyncField(unsigned char, unsigned char, short, void*);
 										*(signed char*) (idx + 0x28) = (((int) (*(signed char*) (idx + 0x28)) + 1) % 3);
 										escort_sync_storage = *(signed char*) (idx + 0x28);
 										cm_BeginPacketFieldDelta((char*) idx, *(int*) (idx + 2));
@@ -4867,6 +4866,8 @@ int d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)
 		}
 	}
 }
+
+int cm_AppendCommandSyncField(unsigned char, unsigned char, short, void*);
 
 /* --- amt_CollectOfficeHolderRecords.c --- */
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)

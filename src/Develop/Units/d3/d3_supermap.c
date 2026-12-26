@@ -632,7 +632,8 @@ void d3sm_BuildFromTerrain(int* floor, int* map)
 
 	width = FLOOR->heightGridSide;
 	count = MAP->f_20;
-	ratio = 1.0f / MAP->f_14;
+	/* Parentheses preserve MSVC 6 expression tie-breaking for byte-exact match. */
+	ratio = (1.0f / MAP->f_14);
 	step = count / width;
 	if (step == 0) {
 		D3SM_MAP_RECORD* target = MAP;

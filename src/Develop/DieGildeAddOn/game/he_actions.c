@@ -9060,7 +9060,7 @@ void he_RunEinbruch(char* aktions_rec)
 			patrol_search.owner = aktion;
 			patrol_search.found = 0;
 			if (he_DetectNearbyPatrolAction((struct search*) &patrol_search) != 0) {
-				patrouille = (HE_ACTION_RECORD*) patrol_search.found;
+				patrouille = *(HE_ACTION_RECORD* volatile*) &patrol_search.found;
 				aktion->f_b4.s32 = gm_TryRecordCrime(
 					0x17,
 					1,
@@ -9068,9 +9068,9 @@ void he_RunEinbruch(char* aktions_rec)
 					besitzer->entity_id.s32,
 					gebaeude->entity_id.s32
 				);
-				aktion->action_state = 3;
 				aktion->f_b8 = patrouille->serial;
 				aktion->f_bc = patrouille->f_b0;
+				aktion->action_state = 3;
 				*(pos14_7f4c00*) (aktions_rec + 0x52) = gm_GameTime;
 				break;
 			}

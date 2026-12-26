@@ -6529,7 +6529,6 @@ float gm_GetEntityAge(unsigned short);
 void gm_GetEntityDate(char*, char*);
 int gm_CalcPersonBirthDate(char*, char*);
 int gm_AccumulateTyped2(char*);
-int gm_CalcPersonWealth(unsigned short);
 int d2_ShowGiftDialog(void*, void*);
 int __ftol(void);
 #if defined(REBREW_GOLD)
