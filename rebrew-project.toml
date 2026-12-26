@@ -200,7 +200,7 @@ compiler = { profile = "msvc-6.0-sp5-pp" }
 # registration and its destructor, mirroring GOLDTL 0x5eaad0/0x5eaae0.
 external_ranges = ["0x5cb000-0x5cb2cf", "0x5cb2f0-0x604fff"]
 binary = "original/de/GildeGold_TL.exe"
-raw_link = "build/golddetl/GildeGold_TL.exe"
+raw_link = "build/goldde/GildeGold_TL.exe"
 format = "pe"
 arch = "x86_32"
 reversed_dir = "src"

@@ -1019,6 +1019,7 @@ int cm_ExKillSpieler(int cmd);
 #if !defined(REBREW_SERVER)
 int cm_GetBuildingStatCount(uchar* cmd);
 #endif
+#if defined(REBREW_SERVER)
 /* Four leading zero bytes, then 32 profiles of 0xf4 bytes each.
  * Per profile: FourCC in little-endian order, two 16-byte names,
  * five stat bytes and three zero bytes,
@@ -2613,6 +2614,9 @@ unsigned char ahm_AvatarTable[0x1e84] = AVATAR_ZERO_4
 	"\x00\x80\x63\x44"
 	"\x33\x00\x00"
 	"buerger3_DICKER" AVATAR_ZERO_8 AVATAR_ZERO_2 "\xff\xff" AVATAR_ZERO_2;
+#endif
+
+#if defined(REBREW_SERVER)
 unsigned char ahm_CombatActionRecords[920] =
 	/* Entity 340 */
 	"\x54\x01\x00\x00\x78\x05\x14\x00\x01\x04\x01\x00\x00\x00\xa0\x42\x02"
@@ -2683,6 +2687,7 @@ unsigned char ahm_CombatActionRecords[920] =
 	"\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"
 	"\x00\x00\x00\x00\x00\x00\x00"
 	"\x63\x11\x00\x00\x00\x00\x00\x00";
+#endif
 float cut_CombatDamageScale = 1.0f;
 int cut_CombatActive = -1;
 
