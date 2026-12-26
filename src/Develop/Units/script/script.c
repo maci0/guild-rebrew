@@ -158,7 +158,6 @@ char evt_ScriptPath[256] = "x:\\engine\\gfx\\scripts\\";
 int evt_ActiveContextId = -1;
 int evt_NextScriptId = 1;
 int evt_LastGfxScriptId = -1;
-char str_minus[] = "-";
 char* evt_ScriptSlots = 0;
 char* evt_CurrentScript = 0;
 void* evt_CommandEntryTable = 0;

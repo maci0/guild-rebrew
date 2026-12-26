@@ -8,8 +8,9 @@
 #include <windows.h>
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/vfs/txt_text_buffer.h"
-#include "Develop/Units/vfs/txt_text_buffer.h"
 /* clang-format on */
+
+char main_IniLanguage[64] = "german";
 
 /* --- io_SelectDelimitedString.c --- */
 /* ADDRESS: GOLDTL 0x0042b2f0 */

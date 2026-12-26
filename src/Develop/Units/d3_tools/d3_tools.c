@@ -748,8 +748,16 @@ void d3_DestroySnowEffect(D3_SNOW* snow);
 int g_677508 = -1;
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-float d3_CameraIntroOffsets[4][4] =
-	{{-200.0f, 200.0f, -200.0f}, {-200.0f, 200.0f, 200.0f}, {200.0f, 200.0f, 200.0f}, {200.0f, 200.0f, -200.0f}};
+typedef struct D3_INTRO_OFFSET {
+	float x;
+	float y;
+	float z;
+	float w;
+} D3_INTRO_OFFSET;
+D3_INTRO_OFFSET d3_CameraIntroOffset0 = {-200.0f, 200.0f, -200.0f, 0.0f};
+D3_INTRO_OFFSET d3_CameraIntroOffset1 = {-200.0f, 200.0f, 200.0f, 0.0f};
+D3_INTRO_OFFSET d3_CameraIntroOffset2 = {200.0f, 200.0f, 200.0f, 0.0f};
+D3_INTRO_OFFSET d3_CameraIntroOffset3 = {200.0f, 200.0f, -200.0f, 0.0f};
 #endif
 int SonnenstrahlenStartZeit = 0xffffffff;
 
@@ -792,30 +800,30 @@ int* d3_StartCameraAnimation(char* obj, float* pos, int id)
 	frames[0].unbekannt_000 = id;
 	frames[1].unbekannt_000 = id;
 	flags.unbekannt_000 = 2;
-	frames[1].position[0] = d3_CameraIntroOffsets[0][0] - *(float*) (d3_ActiveCamera + 0x4c);
-	frames[1].position[1] = d3_CameraIntroOffsets[0][1] - *(float*) (d3_ActiveCamera + 0x50);
-	frames[1].position[2] = d3_CameraIntroOffsets[0][2] - *(float*) (d3_ActiveCamera + 0x54);
+	frames[1].position[0] = d3_CameraIntroOffset0.x - *(float*) (d3_ActiveCamera + 0x4c);
+	frames[1].position[1] = d3_CameraIntroOffset0.y - *(float*) (d3_ActiveCamera + 0x50);
+	frames[1].position[2] = d3_CameraIntroOffset0.z - *(float*) (d3_ActiveCamera + 0x54);
 	frames[1].drehung[0] = pos[0] - *(float*) (d3_ActiveCamera + 0x84);
 	frames[1].drehung[1] = pos[1] - *(float*) (d3_ActiveCamera + 0x88);
 	frames[1].drehung[2] = pos[2] - *(float*) (d3_ActiveCamera + 0x8c);
 	frames[2].unbekannt_000 = id;
-	frames[2].position[0] = d3_CameraIntroOffsets[1][0] - *(float*) (d3_ActiveCamera + 0x4c);
-	frames[2].position[1] = d3_CameraIntroOffsets[1][1] - *(float*) (d3_ActiveCamera + 0x50);
-	frames[2].position[2] = d3_CameraIntroOffsets[1][2] - *(float*) (d3_ActiveCamera + 0x54);
+	frames[2].position[0] = d3_CameraIntroOffset1.x - *(float*) (d3_ActiveCamera + 0x4c);
+	frames[2].position[1] = d3_CameraIntroOffset1.y - *(float*) (d3_ActiveCamera + 0x50);
+	frames[2].position[2] = d3_CameraIntroOffset1.z - *(float*) (d3_ActiveCamera + 0x54);
 	frames[2].drehung[0] = pos[0] - *(float*) (d3_ActiveCamera + 0x84);
 	frames[2].drehung[1] = pos[1] - *(float*) (d3_ActiveCamera + 0x88);
 	frames[2].drehung[2] = pos[2] - *(float*) (d3_ActiveCamera + 0x8c);
 	frames[3].unbekannt_000 = id;
-	frames[3].position[0] = d3_CameraIntroOffsets[2][0] - *(float*) (d3_ActiveCamera + 0x4c);
-	frames[3].position[1] = d3_CameraIntroOffsets[2][1] - *(float*) (d3_ActiveCamera + 0x50);
-	frames[3].position[2] = d3_CameraIntroOffsets[2][2] - *(float*) (d3_ActiveCamera + 0x54);
+	frames[3].position[0] = d3_CameraIntroOffset2.x - *(float*) (d3_ActiveCamera + 0x4c);
+	frames[3].position[1] = d3_CameraIntroOffset2.y - *(float*) (d3_ActiveCamera + 0x50);
+	frames[3].position[2] = d3_CameraIntroOffset2.z - *(float*) (d3_ActiveCamera + 0x54);
 	frames[3].drehung[0] = pos[0] - *(float*) (d3_ActiveCamera + 0x84);
 	frames[3].drehung[1] = pos[1] - *(float*) (d3_ActiveCamera + 0x88);
 	frames[3].drehung[2] = pos[2] - *(float*) (d3_ActiveCamera + 0x8c);
 	frames[4].unbekannt_000 = id;
-	frames[4].position[0] = d3_CameraIntroOffsets[3][0] - *(float*) (d3_ActiveCamera + 0x4c);
-	frames[4].position[1] = d3_CameraIntroOffsets[3][1] - *(float*) (d3_ActiveCamera + 0x50);
-	frames[4].position[2] = d3_CameraIntroOffsets[3][2] - *(float*) (d3_ActiveCamera + 0x54);
+	frames[4].position[0] = d3_CameraIntroOffset3.x - *(float*) (d3_ActiveCamera + 0x4c);
+	frames[4].position[1] = d3_CameraIntroOffset3.y - *(float*) (d3_ActiveCamera + 0x50);
+	frames[4].position[2] = d3_CameraIntroOffset3.z - *(float*) (d3_ActiveCamera + 0x54);
 	frames[4].drehung[0] = pos[0] - *(float*) (d3_ActiveCamera + 0x84);
 	frames[4].drehung[1] = pos[1] - *(float*) (d3_ActiveCamera + 0x88);
 	frames[4].drehung[2] = pos[2] - *(float*) (d3_ActiveCamera + 0x8c);

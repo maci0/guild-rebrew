@@ -15,8 +15,6 @@ const int gm_DaylightScheduleTable[4][6] = {
 	{480, 600, 690, 960, 1020, 1140}
 };
 
-char main_IniLanguage[64] = "german";
-
 int hst_HistoryTextSize = -1;
 int hst_HistoryTextCursor = -1;
 int hst_DueEventStartOffset = -1;

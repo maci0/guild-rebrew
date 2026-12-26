@@ -6646,7 +6646,6 @@ int d2_ShowTxt(short, short, char*, int);
 #define d2_RunStudiumOfferDialog d2_RunStudiumDialog
 #endif
 
-extern char str_minus[];
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"
 #define PLAYER_INFO_FLAG(id) (((D2_CONTROL_GOLD*) d2_Controls)[(id)].value_05c)
@@ -6760,11 +6759,11 @@ void d2_ShowSpielerInfoDialog(void* raw_person, int read_only)
 	}
 	else {
 		gm_CalcPersonWealth(*person);
-		io_AppendText("$5<$R%s$0<$3>$L%s$A$0>", 0x1f58, (int) str_minus);
+		io_AppendText("$5<$R%s$0<$3>$L%s$A$0>", 0x1f58, (int) "-");
 	}
 	p = gm_LookupEntityRecordById(*(int*) ((char*) person + 0x5c));
 	if (ok != 0) {
-		*(unsigned short*) buf12 = *(unsigned short*) str_minus;
+		*(unsigned short*) buf12 = *(unsigned short*) "-";
 		io_AppendText("$5<$R%s$0<$3>$L%s$A$0>", PLAYER_INFO_PARTNER_LABEL, buf12);
 	}
 	else if (p != 0 && *((unsigned char*) p + 8) > 0) {
