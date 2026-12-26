@@ -22,7 +22,7 @@
 | Topic | Reference |
 | --- | --- |
 | Source locations and shared definitions | [Source layout](source-layout.md), [client/server sharing](client-only-sweep.md) |
-| Names and original spellings | [Naming conventions](naming_conventions.md), [name ledger](name-ledger.tsv) |
+| Names and original spellings | [Naming conventions](naming_conventions.md), [name ledger](name-ledger.tsv), [suspected mismatches](name-mismatches.tsv) |
 | Global storage and placement | [Data ownership](data-ownership.md) |
 | Original toolchains, options, SDKs; compiler and runtime evidence | [Build facts](general-knowledge.md#original-toolchains-and-sdks) |
 | MSVC6 code generation | [C shapes](msvc6-c-shapes.md), [register allocation](msvc6-allocator.md), [search results](codegen-walls.md), [hand-written inline asm](handwritten-asm.md) |
