@@ -187,21 +187,14 @@ void main_InitFrameProfile(void)
 void main_SampleFrameCounter();
 /* removed dup: int tb_CloseFunction(void* callback); */
 
-#if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00520f40 */
 /* ADDRESS: GOLDDE 0x00520f10 */
-void main_CloseFrameRateTimer(void)
-{
-	tb_CloseFunction((void*) main_SampleFrameCounter);
-}
-#else
 /* ADDRESS: GOLDTL 0x00525ee0 */
 /* ADDRESS: GOLDDETL 0x0050f1a0 */
 void main_CloseFrameRateTimer(void)
 {
 	tb_CloseFunction((void*) main_SampleFrameCounter);
 }
-#endif
 
 /* --- d2_ResetUiInputAndBounds.c --- */
 
@@ -13352,6 +13345,25 @@ int d2_CreateScrollPerga(void)
 	}
 	return SCROLL_CREATE_FORM;
 }
+/* --- d2_DestroyScrollPerga.c --- */
+extern int d2_ScrollPergaForm;
+int d2_ScrollPergaTopElem = 0xffffffff;
+int d2_ScrollPergaBottomElem = 0xffffffff;
+
+void d2_DestroyForm(int);
+
+/* ADDRESS: GOLDDETL 0x0051de50 */
+/* ADDRESS: GOLDDE 0x0052fa90 */
+void d2_DestroyScrollPerga(void)
+{
+	if (d2_ScrollPergaForm != -1) {
+		d2_DestroyForm(d2_ScrollPergaForm);
+		d2_ScrollPergaForm = -1;
+		d2_ScrollPergaTopElem = -1;
+		d2_ScrollPergaBottomElem = -1;
+	}
+}
+
 /* ADDRESS: GOLDTL 0x00535630 */
 /* ADDRESS: GOLDDETL 0x0051de90 */
 /* ADDRESS: GOLD 0x0052fb00 */
@@ -13384,25 +13396,6 @@ void d2_UpdateScrollPerga(void)
 #undef SCROLL_CREATE_BOTTOM
 #undef SCROLL_CREATE_NAME
 #undef SCROLL_CREATE_CENTER
-
-/* --- d2_DestroyScrollPerga.c --- */
-extern int d2_ScrollPergaForm;
-int d2_ScrollPergaTopElem = 0xffffffff;
-int d2_ScrollPergaBottomElem = 0xffffffff;
-
-void d2_DestroyForm(int);
-
-/* ADDRESS: GOLDDETL 0x0051de50 */
-/* ADDRESS: GOLDDE 0x0052fa90 */
-void d2_DestroyScrollPerga(void)
-{
-	if (d2_ScrollPergaForm != -1) {
-		d2_DestroyForm(d2_ScrollPergaForm);
-		d2_ScrollPergaForm = -1;
-		d2_ScrollPergaTopElem = -1;
-		d2_ScrollPergaBottomElem = -1;
-	}
-}
 
 /* --- main_ExitToFrameHandler.c --- */
 

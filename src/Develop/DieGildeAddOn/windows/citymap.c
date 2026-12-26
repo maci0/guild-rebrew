@@ -275,9 +275,6 @@ void io_SetMouseCursorPos(int x, int y);
 
 #if !defined(REBREW_GOLD)
 extern int io_MiddleButtonHeld;
-extern short io_ActiveCursorX;
-extern short io_ActiveCursorY;
-extern short io_PolledCursorY;
 extern int d2_WindowDragActive;
 extern int d2_WindowDragStartMouseX;
 extern int d2_WindowDragStartMouseY;

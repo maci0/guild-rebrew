@@ -88,9 +88,7 @@ extern int main_BaseFrameLoopDepth;
 extern int main_ExitGameLoopFlag;
 extern int main_PendingGfxApply;
 extern int main_QuitRequested;
-extern int main_LoopFlags;
 extern pos14_7f4c00 gm_SyncGameTime;
-extern pos14_7f4c00 gm_GameTime;
 extern signed char gm_SelectedMissionIndex;
 extern char io_GameIniPath[];
 extern char io_LastKeyScancode;
@@ -104,22 +102,17 @@ extern char d2_RadioGroups[];
 extern int d2_RadioGroupItems[1];
 extern int d2_DirtyMinX;
 extern int d2_DirtyMaxY;
-extern int d2_DialogButtonAction;
 extern int d2_CurrentElementId;
-extern int d2_CurrentWindowId;
 extern int d2_SuppressOverlay;
-extern int d2_DialogCloseRequested;
 #if !defined(REBREW_GOLD)
 extern Win_1015f40 d2_Windows[0x60];
 #endif
 extern struct NT_SESSION_INFO nt_LocalSessionInfo;
 extern short nt_ServerPort;
 extern int d3e_EventHandlerResolver;
-extern char* txt_TextEntries[];
 extern char g_7e25a0[];
 
 #if defined(REBREW_GOLD)
-extern unsigned short gm_GameTimeHour;
 extern unsigned char g_633450;
 extern char* d2_GoldUiDrawingSurface;
 extern char g_75e760[];
@@ -242,7 +235,6 @@ void gm_LoadHistoricalTable(void);
 void gm_LoadCityMap(char*);
 int d2_GetWindowListItem(int, int, int);
 void d2_SetOverlayAnimation(int, int);
-int io_AppendText(char*, ...);
 void d2_SetFormVisibility(int, int);
 void d2_ClearBackdropResource(void);
 void d3_SetViewport(float, float, float, float, int, int, int, int, int);

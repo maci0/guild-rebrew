@@ -233,8 +233,6 @@ typedef struct {
 
 extern Blob14 gm_LastCityPopTime;
 extern pos14_7f4c00 gm_GameTime;
-extern unsigned char gm_ActiveTownIndex;
-extern char gm_EntitySlotTable[];
 extern char d3_Universes[];
 
 void cm_RequestTransferCurrencyNoKill(int destination_entity_id, int source_entity_id, char slot_kind, int amount);
@@ -374,7 +372,6 @@ typedef struct StatsProto {
 	unsigned char field247, field248;
 	char tail[4];
 } StatsProto;
-extern CRIME_GRID_CELL gm_CrimeGrid[9][8];
 extern unsigned char* g_entity_ptr;
 /* plt_PairTable defined above as PLANT_PAIR plt_PairTable[0x58] */
 #if defined(REBREW_GOLD)
@@ -836,7 +833,6 @@ void gm_GetDisasterState(Rec24_99f5a0* p)
 /* --- gm_disaster_state.c --- */
 /* clang-format off */
 /* clang-format on */
-extern Rec24_99f5a0 gm_DisasterState;
 
 void cm_SendRandomEventState(void* msg);
 /* ADDRESS: GOLDTL 0x004fb650 */
@@ -1019,7 +1015,6 @@ void gm_DisableDisasterState(void)
 }
 
 /* --- gm_UpdateDisasterState.c --- */
-extern Rec24_99f5a0 gm_DisasterState;
 extern char* gm_CityEntity;
 
 #pragma pack(push, 2)
@@ -1039,7 +1034,6 @@ extern short gm_GameTimeTailWord;
 
 #define ADDR_99F5BC ((int) ((char*) &gm_DisasterState + 0x1c))
 #if defined(REBREW_GOLD)
-extern int gm_CurrentYear;
 #define ADDR_7F4C00 ((int) &gm_CurrentYear)
 #else
 #define ADDR_7F4C00 ((int) &gm_GameTime)
@@ -1519,7 +1513,6 @@ float gm_GetDefaultPopulationFactor(void)
 }
 
 /* --- gm_GetDefaultPopulationDelta.c --- */
-extern float flt_0_0;
 /* ADDRESS: GOLDTL 0x004fc270 */
 float gm_GetDefaultPopulationDelta(void)
 {
@@ -1746,10 +1739,8 @@ typedef struct {
 	char pad1a0[0x21c - 0x1a0];
 } SteuerLaw0aObj;
 
-extern int gm_QueuedCommandCount;
 extern int g_99f724;
 
-char* gm_GetGuildHall(int n);
 /* ADDRESS: GOLDDETL 0x004e8230 */
 /* ADDRESS: GOLDDE 0x004fa060 */
 int gm_ApplySteuerLaw0aToSlots(unsigned short id, GM_TAX_SLOTS* slots, unsigned char flags)
@@ -1810,7 +1801,6 @@ typedef struct {
 
 extern int g_99f768;
 
-char* gm_GetGuildHall(int n);
 /* ADDRESS: GOLDDETL 0x004e8330 */
 /* ADDRESS: GOLDDE 0x004fa160 */
 int gm_CalcLaw0x0dTaxSlot(unsigned short id, GM_TAX_SLOTS* s, unsigned char flags)
@@ -1876,10 +1866,8 @@ typedef struct {
 	char pad1a8[0x21c - 0x1a8];
 } TaxLaw0x0cObj;
 
-extern int gm_QueuedCommandCount;
 extern int g_99f7ac;
 
-char* gm_GetGuildHall(int n);
 /* ADDRESS: GOLDDETL 0x004e8470 */
 /* ADDRESS: GOLDDE 0x004fa2a0 */
 int gm_CalcLaw0x0cTaxSlot(unsigned short id, GM_TAX_SLOTS* s, unsigned char flags)
@@ -2027,8 +2015,6 @@ extern char g_85a210[];
 #define SLOT_TABLE_END ((int) &g_85a210)
 #endif
 
-extern int gm_QueuedCommandCount;
-extern unsigned char* lpGebaeudePROT;
 char* gm_FindPublicTreasury(int a);
 extern unsigned char g_entity_base[];
 int gm_ConvertUnitsToAmount(int a, unsigned char b);
@@ -2129,10 +2115,8 @@ typedef struct PRIVILEGE_INCOME_INFO {
 /* SIZE 0x10 */
 
 extern const float amt_OfficePayLawMultipliers[];
-extern int gm_QueuedCommandCount;
 
 int amt_GetRoleTemplate(int idx, OFFICE_ROLE_TEMPLATE* out);
-char* gm_GetGuildHall(int n);
 /* ADDRESS: GOLDTL 0x004fcda0 */
 /* ADDRESS: GOLDDETL 0x004e88d0 */
 /* ADDRESS: GOLDDE 0x004fa700 */
@@ -2241,7 +2225,6 @@ int amt_ProcessPrivilegeIncome(unsigned short id, int pay, void* out_ptr)
 }
 
 /* --- gm_CollectAllTaxes.c --- */
-void cm_StepCommandQueue(void);
 
 /* ADDRESS: GOLDDETL 0x004e8b80 */
 /* ADDRESS: GOLDDE 0x004fa9b0 */
@@ -2438,7 +2421,6 @@ extern EntityInstance* g_889f74;
 
 void* memmove(void*, const void*, unsigned int);
 int gm_CalcEntityTaxSlots(unsigned short, int*, int);
-void cm_StepCommandQueue(void);
 void gm_ApplyFaithLaw(void);
 /* ADDRESS: GOLDTL 0x004fd280 */
 /* ADDRESS: GOLDDETL 0x004e8db0 */
@@ -2575,7 +2557,6 @@ int gm_FindRichestEntity(short* out, int* value)
 }
 
 /* --- gm_ApplyPredigtCollection.c --- */
-void cm_RequestCopyEntityData(int targetId, int sourceId, int value, int mode);
 
 /* ADDRESS: GOLDTL 0x004fd4f0 */
 /* ADDRESS: GOLDDETL 0x004e9020 */
@@ -2662,7 +2643,6 @@ int gm_ApplyPredigtCollection(BUILDING_RECORD* building, PREDIGT_RESULT* out)
 
 /* --- gm_ApplyFaithLaw.c --- */
 void cm_RequestChangeAttribute(void);
-void cm_StepCommandQueue(void);
 typedef struct FAITH_SLOT {
 	unsigned short id;
 	unsigned char kind;
@@ -2686,8 +2666,6 @@ int gm_TryRecordCrime(int, int, int, int, int);
 #define GM_RECORD_CRIME gm_TryRecordCrime
 #define FAITH_SCAN_START ((int) gm_EntitySlotTable + 0x2)
 #endif
-
-extern int gm_QueuedCommandCount;
 
 /* Per-frame object tick: on every fourth frame, walks the object table and
  * either advances the animation of the visible objects or updates the state of
@@ -3336,7 +3314,6 @@ void ch_AssignHeadIcon(Figure* f)
 
 /* --- ch_SpawnEntityCharacter.c --- */
 #if defined(REBREW_GOLD)
-extern int d3_CurrentContextIndex;
 char* ch_CreateAtPosition(char*, float*);
 int sprintf(char*, const char*, ...);
 void d3_SetObjectRotation(char*, int*);
@@ -3556,16 +3533,12 @@ char* init_SpawnBuildingCharacter(int id, int type, int sub, int x, int y)
 
 /* --- gm_AgeAndUpdateEntity.c --- */
 static const float k_neg_one_f = -1.0f;
-extern float flt_0_0;
-extern char gm_EntityIdField[];
-extern int gm_QueuedCommandCount;
 extern char* cm_PacketDeltaBase;
 extern char str_empty[];
 
 int gm_CanDeleteEntity(char*);
 int gm_DecayServantHealth(char*);
 int cm_AppendCommandSyncField(unsigned char, unsigned char, short, char*);
-void cm_RequestChangeAttribute(void);
 void cm_RequestChangeBits(int, int, int, int, int);
 void gm_UpdateEntityPregnancy(char*);
 
@@ -3861,9 +3834,6 @@ double gm_AgeAndUpdateEntity(char* entity)
 }
 
 /* --- gm_SetEntityAge.c --- */
-void cm_RequestChangeAttribute(void);
-
-extern int gm_QueuedCommandCount;
 
 /* ADDRESS: GOLD 0x004fc6f0 */
 /* ADDRESS: GOLDTL 0x004fee50 */
@@ -3903,7 +3873,6 @@ void gm_SetEntityAge(char* o, int v)
 }
 
 /* --- gm_EstimateEntityDeathAge.c --- */
-extern float flt_0_0;
 
 /* ADDRESS: GOLDTL 0x004fef00 */
 /* ADDRESS: GOLDDETL 0x004ea980 */

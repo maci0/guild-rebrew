@@ -7454,7 +7454,151 @@ extern char str_empty[];
 extern unsigned char gm_ClientModeFlags;
 
 int ch_CountCharacters(int, int);
-int he_PickNearestWirtshaus(char*, int, char**, int*, int*);
+
+/* --- he_GetEntityHomeTarget.c --- */
+int init_EnsureObjektSceneContext(char*);
+char* sim_StartEntityQueryByType(char*);
+
+/* ADDRESS: GOLDTL 0x00567170 */
+/* ADDRESS: GOLDDETL 0x0054d1b0 */
+/* ADDRESS: GOLDDE 0x0055eba0 */
+int he_GetEntityHomeTarget(char* h, int* out1, int* out2, int* out3)
+{
+	char* q;
+	char* t;
+	char* e;
+	char* r;
+	int id;
+	unsigned char k;
+	unsigned char* ty;
+
+	q = 0;
+	t = 0;
+	id = -1;
+	if (h[2] == 0xd || h[2] == 0xe) {
+		return 0;
+	}
+	if (*(unsigned char**) (h + 0x16c) != 0) {
+		ty = ((unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[**(unsigned char**) (h + 0x16c)]);
+		if (*ty == 4 || *ty == 0x10 || *ty == 0x13 || *ty == 0x1d || *ty == 0x1e) {
+			return 0;
+		}
+		k = h[0x180];
+		if (k == 0x3f || k == 0x40 || k == 0x48 || k == 0x3c || k == 0x49 || k == 0x44 || k == 0x62 || k == 0x61 ||
+			k == 0x65 || k == 0x64 || k == 0x14 || k == 0x75 || k == 0x1a || k == 0x18 || k == 0xa1) {
+			return 0;
+		}
+		if (h[0x1b1] != 0) {
+			return 0;
+		}
+	}
+	if (*(char**) (h + 0x170) == 0) {
+		e = gm_FindFallbackPublicBuilding(h, out1, out2);
+		if (e == 0) {
+			return 0;
+		}
+		if (out3 != 0) {
+			r = gm_FindRecordById(*out2);
+			if (gm_CheckEntityType(e) != 0) {
+				*out3 = init_AllocateGebaeudeSceneSlot(e);
+				return 1;
+			}
+			if (r != 0) {
+				*out3 = init_EnsureObjektSceneContext(r);
+				return 1;
+			}
+			*out3 = 0;
+			return 1;
+		}
+	}
+	else {
+		if (*(char**) (h + 0x16c) != 0 && gm_CheckEntityType(*(char**) (h + 0x16c)) != 0) {
+			q = gm_QueryEntities(*(int*) (*(char**) (h + 0x16c) + 0x5d), 1, 0, 0x2c);
+			if (q == 0) {
+				q = gm_QueryEntities(*(int*) (*(char**) (h + 0x16c) + 0x5d), 1, 0, 0x109);
+				if (q == 0) {
+					return 0;
+				}
+			}
+			t = *(char**) (h + 0x16c);
+		}
+		if (q == 0 && *(char**) (h + 0x170) != 0 &&
+			(*(char**) (h + 0x16c) == 0 || gm_CheckEntityType(*(char**) (h + 0x16c)) == 0)) {
+			q = sim_StartEntityQueryByType(*(char**) (h + 0x170));
+			t = *(char**) (h + 0x170);
+		}
+		if (t == 0) {
+			return 0;
+		}
+		if (q != 0) {
+			id = *(int*) (q + 2);
+		}
+		if (out3 != 0) {
+			if (gm_CheckEntityType(t) != 0) {
+				*out3 = init_AllocateGebaeudeSceneSlot(t);
+			}
+			else if (q != 0) {
+				*out3 = init_EnsureObjektSceneContext(q);
+			}
+			else {
+				*out3 = -1;
+			}
+		}
+		*out1 = *(int*) (t + 1);
+		*out2 = id;
+	}
+	return 1;
+}
+
+/* --- he_PickNearestWirtshaus.c --- */
+
+/* ADDRESS: GOLDDETL 0x0054d450 */
+/* ADDRESS: GOLDDE 0x0055ee40 */
+int he_PickNearestWirtshaus(char* h, int n, char** list, int* out1, int* out2)
+{
+	float dist[0x20];
+	float hi;
+	float best;
+	float inv;
+	float dx;
+	float dy;
+	float dz;
+	char* a;
+	char* b;
+	OBJECT_INSTANCE* q;
+	int i;
+	int bi;
+	int r;
+
+	bi = 0;
+	hi = 0.01f;
+	best = -1.0f;
+	for (i = 0; i < n; i++) {
+		if ((list[i][0x5a] & 1) == 0 && (a = *(char**) (list[i] + 0x61)) != 0 && *(char**) (h + 0x170) != 0 &&
+			(b = *(char**) (*(char**) (h + 0x170) + 0x61)) != 0) {
+			dx = *(float*) (a + 0x4c) - *(float*) (b + 0x4c);
+			dy = *(float*) (a + 0x50) - *(float*) (b + 0x50);
+			dz = *(float*) (a + 0x54) - *(float*) (b + 0x54);
+			dist[i] = sqrt(dz * dz + dy * dy + dx * dx);
+			if (dist[i] > hi) {
+				hi = dist[i];
+			}
+		}
+	}
+	for (i = 0; i < n; i++) {
+		inv = 1.0f / hi;
+		r = gm_GetBuildingTechEffect(list[i], 9, 1);
+		dist[i] = (r * 0.0125 + (1.0f - inv * dist[i]));
+		if (best < dist[i]) {
+			best = dist[i];
+			bi = i;
+		}
+	}
+	q = gm_QueryEntities(*(int*) (list[bi] + 0x5d), 1, 0, 0x120);
+	*out1 = *(int*) (list[bi] + 1);
+	*out2 = q->entity_id.s32;
+	return *(int*) (list[bi] + 0x61) != 0;
+}
 
 /* One 0x21c-byte entity slot, as far as this function reads it. */
 typedef struct DAILY_ENTITY {
@@ -7723,151 +7867,6 @@ void he_RunDailyRoutine(char* action)
 	default:
 		return;
 	}
-}
-
-/* --- he_GetEntityHomeTarget.c --- */
-int init_EnsureObjektSceneContext(char*);
-char* sim_StartEntityQueryByType(char*);
-
-/* ADDRESS: GOLDTL 0x00567170 */
-/* ADDRESS: GOLDDETL 0x0054d1b0 */
-/* ADDRESS: GOLDDE 0x0055eba0 */
-int he_GetEntityHomeTarget(char* h, int* out1, int* out2, int* out3)
-{
-	char* q;
-	char* t;
-	char* e;
-	char* r;
-	int id;
-	unsigned char k;
-	unsigned char* ty;
-
-	q = 0;
-	t = 0;
-	id = -1;
-	if (h[2] == 0xd || h[2] == 0xe) {
-		return 0;
-	}
-	if (*(unsigned char**) (h + 0x16c) != 0) {
-		ty = ((unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[**(unsigned char**) (h + 0x16c)]);
-		if (*ty == 4 || *ty == 0x10 || *ty == 0x13 || *ty == 0x1d || *ty == 0x1e) {
-			return 0;
-		}
-		k = h[0x180];
-		if (k == 0x3f || k == 0x40 || k == 0x48 || k == 0x3c || k == 0x49 || k == 0x44 || k == 0x62 || k == 0x61 ||
-			k == 0x65 || k == 0x64 || k == 0x14 || k == 0x75 || k == 0x1a || k == 0x18 || k == 0xa1) {
-			return 0;
-		}
-		if (h[0x1b1] != 0) {
-			return 0;
-		}
-	}
-	if (*(char**) (h + 0x170) == 0) {
-		e = gm_FindFallbackPublicBuilding(h, out1, out2);
-		if (e == 0) {
-			return 0;
-		}
-		if (out3 != 0) {
-			r = gm_FindRecordById(*out2);
-			if (gm_CheckEntityType(e) != 0) {
-				*out3 = init_AllocateGebaeudeSceneSlot(e);
-				return 1;
-			}
-			if (r != 0) {
-				*out3 = init_EnsureObjektSceneContext(r);
-				return 1;
-			}
-			*out3 = 0;
-			return 1;
-		}
-	}
-	else {
-		if (*(char**) (h + 0x16c) != 0 && gm_CheckEntityType(*(char**) (h + 0x16c)) != 0) {
-			q = gm_QueryEntities(*(int*) (*(char**) (h + 0x16c) + 0x5d), 1, 0, 0x2c);
-			if (q == 0) {
-				q = gm_QueryEntities(*(int*) (*(char**) (h + 0x16c) + 0x5d), 1, 0, 0x109);
-				if (q == 0) {
-					return 0;
-				}
-			}
-			t = *(char**) (h + 0x16c);
-		}
-		if (q == 0 && *(char**) (h + 0x170) != 0 &&
-			(*(char**) (h + 0x16c) == 0 || gm_CheckEntityType(*(char**) (h + 0x16c)) == 0)) {
-			q = sim_StartEntityQueryByType(*(char**) (h + 0x170));
-			t = *(char**) (h + 0x170);
-		}
-		if (t == 0) {
-			return 0;
-		}
-		if (q != 0) {
-			id = *(int*) (q + 2);
-		}
-		if (out3 != 0) {
-			if (gm_CheckEntityType(t) != 0) {
-				*out3 = init_AllocateGebaeudeSceneSlot(t);
-			}
-			else if (q != 0) {
-				*out3 = init_EnsureObjektSceneContext(q);
-			}
-			else {
-				*out3 = -1;
-			}
-		}
-		*out1 = *(int*) (t + 1);
-		*out2 = id;
-	}
-	return 1;
-}
-
-/* --- he_PickNearestWirtshaus.c --- */
-
-/* ADDRESS: GOLDDETL 0x0054d450 */
-/* ADDRESS: GOLDDE 0x0055ee40 */
-int he_PickNearestWirtshaus(char* h, int n, char** list, int* out1, int* out2)
-{
-	float dist[0x20];
-	float hi;
-	float best;
-	float inv;
-	float dx;
-	float dy;
-	float dz;
-	char* a;
-	char* b;
-	OBJECT_INSTANCE* q;
-	int i;
-	int bi;
-	int r;
-
-	bi = 0;
-	hi = 0.01f;
-	best = -1.0f;
-	for (i = 0; i < n; i++) {
-		if ((list[i][0x5a] & 1) == 0 && (a = *(char**) (list[i] + 0x61)) != 0 && *(char**) (h + 0x170) != 0 &&
-			(b = *(char**) (*(char**) (h + 0x170) + 0x61)) != 0) {
-			dx = *(float*) (a + 0x4c) - *(float*) (b + 0x4c);
-			dy = *(float*) (a + 0x50) - *(float*) (b + 0x50);
-			dz = *(float*) (a + 0x54) - *(float*) (b + 0x54);
-			dist[i] = sqrt(dz * dz + dy * dy + dx * dx);
-			if (dist[i] > hi) {
-				hi = dist[i];
-			}
-		}
-	}
-	for (i = 0; i < n; i++) {
-		inv = 1.0f / hi;
-		r = gm_GetBuildingTechEffect(list[i], 9, 1);
-		dist[i] = (r * 0.0125 + (1.0f - inv * dist[i]));
-		if (best < dist[i]) {
-			best = dist[i];
-			bi = i;
-		}
-	}
-	q = gm_QueryEntities(*(int*) (list[bi] + 0x5d), 1, 0, 0x120);
-	*out1 = *(int*) (list[bi] + 1);
-	*out2 = q->entity_id.s32;
-	return *(int*) (list[bi] + 0x61) != 0;
 }
 
 /* --- he_StartMarktSupervisor.c --- */

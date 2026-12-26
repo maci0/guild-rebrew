@@ -37,24 +37,12 @@ extern unsigned short gm_GameTimeHour;
 extern unsigned char* lpGebaeudeINST;
 extern unsigned short* lpObjekteINST;
 #endif
-extern CRIME_GRID_CELL gm_CrimeGrid[9][8];
 extern char* cm_PacketDeltaBase;
-extern char d3_Universes[];
-extern float g_100b0e0;
-extern int g_100b0f4;
 extern char g_100b100[];
-extern float g_100d0f4;
-extern int g_100d10c;
 extern int g_100e724;
 extern int ai_WeaponGoodsId1;
 extern int g_7f4c06;
 extern unsigned char g_entity_base[];
-extern unsigned char* g_entity_ptr;
-extern char* g_entity_type_table;
-extern unsigned char g_slot_table[];
-extern char* gm_CityEntity;
-extern pos14_7f4c00 gm_GameTime;
-extern int* rd_SupermapSceneSource;
 
 /* External function declarations */
 int ai_GetMaxActiveTradeActions(void);
@@ -155,9 +143,6 @@ typedef struct {
 } Master47de;
 
 /* SIZE 0xe */
-
-extern Master47de* ai_EvaluatedMeister;
-extern Ent47de* ai_EvaluatedMeisterOwner;
 
 /* Module forward declarations */
 struct WORKER_RECOVERY_UNIT;

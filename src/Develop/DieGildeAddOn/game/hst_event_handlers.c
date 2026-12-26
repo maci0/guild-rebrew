@@ -73,7 +73,6 @@ typedef struct Val {
 } Val;
 /* SIZE 0x10 */
 
-extern pos14_7f4c00 gm_GameTime;
 extern char hst_EventHistoryFlags[16];
 #if defined(REBREW_GOLD)
 extern char* lpObjektePROT;

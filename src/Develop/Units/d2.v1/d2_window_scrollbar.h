@@ -1,11 +1,7 @@
 #ifndef D2_WINDOW_SCROLLBAR_H
 #define D2_WINDOW_SCROLLBAR_H
 
-#if defined(REBREW_GOLD)
 #define D2_WINDOW_SCROLLBAR d2_CreateWindowScrollbar
-#else
-#define D2_WINDOW_SCROLLBAR d2_CreateWindowScrollbar
-#endif
 
 int D2_WINDOW_SCROLLBAR(
 	int x,

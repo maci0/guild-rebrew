@@ -3402,8 +3402,6 @@ int d2_CollectHighFavorEntities(char*, int, char*, int);
 unsigned int d2_CollectHostilePersonList(char*, int, char*, unsigned char*);
 int d2_CollectDuelOrPruegelCandidates(int*, unsigned, int*, int);
 int d2_CollectPromotionPeers(char*, unsigned int, char*, int);
-#if !defined(REBREW_GOLD)
-#endif
 #if defined(REBREW_GOLD)
 int d2_LayoutAlternatePersonCandidates(int, int, int, unsigned int, void*);
 int d2_PopulateSubformListA(int, int, int, unsigned int, int*);
@@ -8923,14 +8921,9 @@ struct gm_ErpressungMsg {
 	char pad60[0x98];
 };
 
-extern pos14_7f4c00 gm_GameTime;
-
-void d2_SetOverlayAnimation(int, int);
 void d2_CenterDialogWindows(int);
-int io_AppendText(char*, ...);
 unsigned short gm_RandomMod(unsigned short);
 char* cm_GetCommandResult(int);
-void cm_StepCommandQueue(void);
 void io_FormatTextBuffer(char*, int, ...);
 void cm_RequestCopyEntityData(int, int, int, int);
 void d2_DestroyForm(int);
@@ -9061,7 +9054,6 @@ typedef struct {
 } D2_ERPRESSUNG_CRIME_REC;
 
 int gm_CollectEntityCrimesByGroup(int*, int*, int*, unsigned short);
-void cm_RequestCopyEntityData(int, int, int, int);
 
 #if defined(REBREW_GOLD)
 #define ERPRESSUNG_FORM "privillegien\\erpressung"
@@ -10418,8 +10410,6 @@ typedef struct {
 } gm_GegenspionageObj;
 #pragma pack()
 
-void cm_RequestModifyHealth(int, int);
-
 /* ADDRESS: GOLDDETL 0x005b8a50 */
 /* ADDRESS: GOLDDE 0x005cae00 */
 int gm_HandleGegenspionage(unsigned char* e)
@@ -10935,8 +10925,6 @@ extern unsigned int d2_ShowExpelWorkerDialog(char* entity, int* action);
 
 #define VA_5D81F0 ((int) d2_ShowExpelWorkerDialog)
 
-extern const __int64 gm_TargetPersonTypeMask;
-
 extern void gm_TransferEntityBuildings(void* fromEntity, void* toEntity);
 extern char* d2_RunCityScrollMapDialog(int, int*, char*, int, int);
 
@@ -11234,8 +11222,6 @@ typedef struct {
 	unsigned char b84;
 	char pad85[0x197];
 } gm_BekehrenHouse;
-
-void cm_RequestChangeAttribute(void);
 
 /* ADDRESS: GOLDDETL 0x005ba350 */
 /* ADDRESS: GOLDDE 0x005cc700 */
@@ -11761,7 +11747,6 @@ int gm_HandleWunder(char* e)
 #endif
 
 void d2_SetControlText(int, int);
-void d2_SetFormControlsEnabled(int, int);
 int gm_GetRangeStatId(int, int);
 #ifdef REBREW_GOLD
 #include "Develop/Units/d2.v1/gold_window.h"
@@ -13040,8 +13025,6 @@ typedef struct {
 	int f0;
 	char pad4[0x14];
 } gm_VerhoerInfo;
-
-extern unsigned short gm_GameTimeHour;
 
 void gm_ModifyHealth(int, int);
 

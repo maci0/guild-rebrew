@@ -732,9 +732,6 @@ void d3_LoadTextureSurface(void* obj);
 #endif
 void d3_AddRefTexture(void* tex, char all);
 
-#if defined(REBREW_GOLD)
-extern void* d3_Direct3DDevice8;
-#endif
 /* forward decl removed: d3_RebuildFloorMeshes defined above */
 
 #if defined(REBREW_GOLD)
@@ -764,7 +761,6 @@ char* vfs_BuildDirPath(void* directory, void* root, char* path);
 extern D3_CLIP_PLANE_SET d3_FrustumPlaneSets[64];
 extern volatile float g_fc294c;
 extern int* g_fc2dc8;
-extern int g_fc2dcc;
 extern int g_fc2dc4;
 extern int g_fc7b60;
 extern int g_fe75b0;
@@ -821,10 +817,6 @@ char d3_SelectFloorChunkLod(char* floor, char* cell, int unused, int n);
 
 #if defined(REBREW_GOLD)
 void d3_UpdateFloorLighting(D3_FLOOR_GOLD* self);
-#endif
-
-#if !defined(REBREW_GOLD)
-int d3_ReloadFloorTextureSlot(char* floor, int name, int idx);
 #endif
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)

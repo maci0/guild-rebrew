@@ -1,5 +1,5 @@
 extern int main_LanguageId;
-static char main_LanguageNames[5][64] = {"GERMAN", "ENGLISH", "FRENCH", "ITALIAN", "SPANISH"};
+static const char main_LanguageNames[5][64] = {"GERMAN", "ENGLISH", "FRENCH", "ITALIAN", "SPANISH"};
 
 /* clang-format off */
 #include <string.h>

@@ -508,7 +508,6 @@ int ls_LoadCameraBookmarks(void* saveStream)
 }
 
 /* --- d2_SaveScreenshot.c --- */
-extern int d2_ScreenshotIndex;
 extern char main_GfxPath[];
 extern void* dd_LockedPixels;
 

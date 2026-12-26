@@ -899,7 +899,6 @@ extern char* d3_MegaCamera;
 extern char* d3_SideViewCamera;
 extern char* d3_FrontViewCamera;
 extern char* d3_TopViewCamera;
-extern char d3_Universes[];
 
 #if !defined(REBREW_GOLD)
 void d3_ReleaseRenderDeviceContext(char*);

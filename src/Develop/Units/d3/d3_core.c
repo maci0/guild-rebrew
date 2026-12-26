@@ -9976,7 +9976,7 @@ unsigned char d3_UpdateSceneObjectLodAndBounds(char* o)
 				((float*) (transformObject + 0x280))[i * 4] = ((float*) transformObject)[i * 20];
 				((float*) (transformObject + 0x288))[i * 4] = ((float*) (transformObject + 8))[i * 20];
 				((D3_DRAW_PART_TL*) transformObject)->f_300.f32 += ((float*) (transformObject + 0x280))[i * 4];
-				((D3_DRAW_PART_TL*) transformObject)->f_304.f32 += ((float*) (transformObject + 0x284))[i * 4];
+				((D3_DRAW_PART_TL*) transformObject)->f_304.f32 += *(float*) (transformObject + 0x284 + i * 16);
 				((D3_DRAW_PART_TL*) transformObject)->f_308.f32 += ((float*) (transformObject + 0x288))[i * 4];
 			}
 			((D3_DRAW_PART_TL*) transformObject)->f_300.f32 = ((D3_DRAW_PART_TL*) transformObject)->f_300.f32 * 0.125f;
@@ -10065,7 +10065,6 @@ unsigned char d3_RenderRootSceneObjects(int scene_object)
 	int* rec;
 	Particle4385e0* p;
 	unsigned char flag;
-	extern int d3_RenderedRootObjectCount;
 
 	render_object = *(Obj4385e0**) (scene_object + 0x1cc);
 	if (render_object->mesh == 0 || render_object->mesh->f264 == 0 || *(int*) (scene_object + 0x1ec) == 0) {
@@ -10091,9 +10090,9 @@ unsigned char d3_RenderRootSceneObjects(int scene_object)
 			p->f00 = scene_object;
 			p->f04 = *(int*) (scene_object + 0x1ec) + 0x48;
 			p->f08 = drawable_mesh;
-			p->f0c = (int) rec;
 			p->f10 = light_radius;
 			p->f14 = light_scale;
+			p->f0c = (int) rec;
 			p->f18 = slotIndex;
 			p->f1c =
 				(*(unsigned char*) (scene_object + 0x215) & 0x20) ? render_object->f49c : *(int*) ((char*) rec + 0x58);

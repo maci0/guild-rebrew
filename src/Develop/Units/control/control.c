@@ -254,9 +254,6 @@ __declspec(dllimport) int __stdcall SetCursorPos(int, int);
 extern int io_LeftButtonHeld;
 extern int io_LeftButtonPressed;
 extern short io_MouseY;
-extern short io_ActiveCursorX;
-extern short io_ActiveCursorY;
-extern short io_PolledCursorY;
 __declspec(dllimport) BOOL __stdcall ClientToScreen(void*, POINT_io_PollDirectInputMouse*);
 __declspec(dllimport) BOOL __stdcall SetCursorPos(int, int);
 #endif

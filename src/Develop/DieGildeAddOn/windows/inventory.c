@@ -7493,7 +7493,6 @@ int d3_FreeObjectAnimation();
 int d3_SetNodePosition();
 int d3_SetObjectRotation();
 
-int d2_LoadForm(D2_COORD, D2_COORD, char*);
 int d2_GetWindowListItem();
 int d2_SetForm();
 
@@ -8469,8 +8468,6 @@ extern int gm_AllEntitiesControllable;
 
 int gm_GetBuildingTypeCategory(int);
 
-int gm_CheckEntityStock(void*, int, char);
-
 void* gm_GetGuildHall(int);
 
 /* ADDRESS: GOLDTL 0x005c30e0 */
@@ -8631,8 +8628,6 @@ void d2_RunBuildingUpgradeDialog(BUILDING_RECORD* buildingEntry)
 /* Dialog message loop for 0x6ac5d8: validates the click id through
    gm_CanBuildBuildingType, shows the dialog, then forwards the 0x39 packet to
    cm_SendCopyEntityData while main_RunFrameLoop keeps the loop alive. */
-
-int gm_ConvertUnitsToAmount(int, char);
 
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -12341,9 +12336,6 @@ void gm_SessionInitNoop(void)
 #endif
 
 /* --- d2_ClearPreviewTexture.c --- */
-#ifdef REBREW_GOLD
-
-#endif
 
 /* ADDRESS: GOLD 0x005bc240 */
 /* ADDRESS: GOLDDE 0x005bc0f0 */

@@ -178,7 +178,6 @@ extern char g_9a9208[];
 extern char g_9a920c[];
 extern char g_9a9210[];
 extern const float gm_CannonShotParameters[5][3];
-extern char* txt_TextEntries[];
 
 void* memset(void*, int, unsigned int);
 int gm_LookupSlot170ByKey(int);

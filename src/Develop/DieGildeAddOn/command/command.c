@@ -783,7 +783,6 @@ void* evt_FindScriptById(int);
 int evt_RequestScriptExit(char*);
 CUTSCENE_RECORD* cut_FindCutsceneById(int id);
 extern int g_633444;
-extern int plt_NextPlantSlotId;
 extern unsigned char* g_7e3f30;
 extern signed char g_76fa60[];
 void d3_SelectSceneContext(int a, int b);

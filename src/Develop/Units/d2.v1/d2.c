@@ -1224,7 +1224,6 @@ extern int d2_DefaultFontId;
 void* d2_GetResourceData(int id);
 void* d2_GetBankEntry(char* font, int c);
 int d2_DrawSpriteFromSet(int x, int y, int surf, void* font, int c);
-char* d2_SelectFont(int font);
 int d2_DrawWordWrappedText(int x, int y, int w, int h, int surf, void* text, int flags);
 #if !defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
@@ -1358,9 +1357,7 @@ extern int d2_TooltipTargetElement;
 
 int d2_MeasureTextWidth(char* s, int font);
 void d2_DrawDefaultFontText(int x, int y, int surf, char* text, unsigned char flags);
-void* d2_GetBankEntry(char* font, int c);
 #if defined(REBREW_GOLD)
-int d2_DrawSpriteFromSet(int x, int y, int surf, void* font, int c);
 void shp_ShowShapeFromBankMode2(int x, int y, int surf, void* bank, unsigned char c);
 #else
 int d2_DrawSpriteFromSet(int x, int y, int surf, void* font, int c);
@@ -1403,7 +1400,6 @@ typedef struct {
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 
 int d2_MeasureTextWidth(char* s, int font);
-void* d2_GetResourceBankEntry(void* font, unsigned short c);
 #endif
 
 #if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x45a0d0: paired native operands (D18) */
@@ -1970,7 +1966,6 @@ typedef struct {
 } D2_16_D2_WIN_GOLD;
 
 extern D2_WIN_FIELD_TEX g_fa6158[];
-void d2_ReorderControlInWindow(int slot, void* parent);
 #endif
 /* ADDRESS: GOLDTL 0x00466ee0 */
 /* ADDRESS: GOLDDETL 0x0045aa60 */
@@ -2356,7 +2351,6 @@ typedef struct {
 	char pad284[0x3c4 - 0x284];
 } D2_20_D2_WIN_GOLD;
 
-void d2_ReorderControlInWindow(int slot, void* parent);
 #endif
 /* ADDRESS: GOLDTL 0x00467480 */
 /* ADDRESS: GOLDDETL 0x0045aec0 */
@@ -3780,7 +3774,6 @@ typedef struct {
 int d2_AllocGuiElement(void);
 int d2_AllocateElement(void);
 void* d2_GetResourceData(int);
-void d2_SetControlText(int id, char* text);
 void d2_AddRefcount(int);
 
 #if defined(REBREW_GOLD)
@@ -3886,7 +3879,6 @@ typedef struct Glyph {
 	unsigned short height;
 } Glyph;
 
-void* d2_GetBankEntry(char* font, int c);
 #if !defined(REBREW_GOLD)
 int d2_DrawSpriteFromSet(int x, int y, int surf, void* font, int c);
 #endif
@@ -3900,7 +3892,6 @@ typedef struct GlyphGold {
 	unsigned short height;
 } GlyphGold;
 
-void* d2_GetResourceBankEntry(void* font, unsigned short c);
 #endif
 
 /* ADDRESS: GOLDTL 0x00468e40 */
@@ -5222,7 +5213,6 @@ typedef struct {
 } D2_54_Rec;
 
 void* d2_GetResourceData(int);
-int d2_DrawSpriteFromSet(int, int, int, void*, int);
 typedef int DrawResourceResult;
 #endif
 
@@ -5336,10 +5326,8 @@ int d2_DrawResource(int x, int y, int idx, int surface)
 /* --- d2_DrawElementTooltip.c --- */
 #if defined(REBREW_GOLD)
 extern char* d2_BlackTexture;
-char* d2_SelectFont(int font);
 int d2_LockSurface(void* s);
 int d2_UnlockSurface(void* obj);
-int d2_DrawWordWrappedText(int x, int y, int w, int h, int surf, void* text, int flags);
 char d3_DrawRotatedTextureQuad(char* tex, int x, int y, int a4, float sx, float sy, float alpha);
 #else
 extern char* d2_BlackTexture;
@@ -5547,7 +5535,6 @@ extern int d2_RenderedFrameCounter;
 extern int d2_TooltipTargetElemId;
 extern int d2_TooltipTargetElement;
 extern void** d2_ZOrderStack;
-extern char* d2_GoldUiDrawingSurface;
 extern short d2_LastDrawnShapeWidth;
 extern short d2_LastDrawnShapeHeight;
 
@@ -7449,7 +7436,6 @@ void d2_ClearScreen(void)
 	d2_ClearSurface(d2_GoldUiDrawingSurface);
 }
 #else
-extern void* d3_Direct3DDevice8;
 
 typedef void(__stdcall* D2_CLEAR_SCREEN_FN)(void*, int, int, int, int, float, int);
 
@@ -7582,7 +7568,6 @@ typedef struct {
 #if defined(REBREW_GOLD)
 void* d2_GetResourceBankEntry(void*, unsigned short);
 void d2_SetTextColor(unsigned char, unsigned char, unsigned char);
-int d2_DrawSpriteFromSet(int, int, int, void*, int);
 int shp_ShowShapeFromBankWithMode(int, int, int, void*, unsigned char);
 int d2_DrawShapeFrameHighlighted(int, int, int, char*, unsigned char);
 typedef int (*D2_MARKUP_DRAW)(int, int, int, void*, unsigned char);
@@ -7899,9 +7884,6 @@ extern char* d2_CurrentFontBank;
 extern int d2_DefaultFontSpacing;
 extern int d2_DefaultFontSpaceWidth;
 
-void* d2_GetResourceBankEntry(void* obj, unsigned short idx);
-int d2_DrawSpriteFromSet(int x, int y, int surf, void* font, int c);
-
 #define D2_DRAW_DIMMED shp_ShowShapeFromBankMode2
 #define DEFAULT_FONT_BANK d2_CurrentFontBank
 #define DEFAULT_FONT_DATA ((char*) d2_GetResourceData(d2_FindResourceByName("_FONT")))
@@ -7921,9 +7903,7 @@ int d2_DrawSpriteFromSet(int x, int y, int surf, void* font, int c);
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 extern int d2_LastTextWidth;
 
-int d2_FindResourceByName(const char* name);
 void* d2_GetResourceData(int id);
-void* d2_GetBankEntry(char* font, int c);
 
 #define DEFAULT_FONT_BANK d2_CurrentFontBank
 #define DEFAULT_FONT_DATA d2_GetResourceData(d2_FindResourceByName("_FONT"))
@@ -8019,7 +7999,6 @@ extern int d2_LastTextHeight;
 extern int d2_LastTextMinX;
 extern int d2_LastTextMinY;
 
-void* d2_GetBankEntry(char* font, int c);
 int d2_DrawSpriteFromSet(int x, int y, int surface, void* font, int c);
 int d2_DrawDimmedSpriteFrame(int x, int y, int surface, void* font, int c);
 int d2_DrawHighlightSprite(int x, int y, int surface, void* font, int c);
@@ -8040,7 +8019,6 @@ char d3_DrawRotatedTextureQuad(char* texture, int x, int y, int a4, float sx, fl
 void shp_ShowShapeFromBankMode2(int x, int y, int surface, void* bank, unsigned char c);
 int shp_ShowShapeFromBankWithMode(int x, int y, int surface, void* bank, unsigned char c);
 int d2_UnlockSurface(void* surface);
-int d2_LockSurface(void* surface);
 #else
 #define WRAP_FONT_HEIGHT 8
 #define WRAP_FRAME int
@@ -9439,8 +9417,6 @@ void d2_RenderFormRecord(void*, int);
 void d2_SetElementEnabled(int, int);
 void d2_SetLabelText(int, char*);
 void d2_SetClipRect(int, int, int, int);
-int d2_DrawSpriteFromSet(int, int, int, void*, int);
-void* d2_GetResourceData(int);
 char* itoa(int, char*, int);
 /* ADDRESS: GOLD 0x00471a80 */
 void d2_DrawWindow(int windowIndex, int destinationSurface)
@@ -9771,7 +9747,6 @@ void d2_DrawWindowBackground(D2_BG_WINDOW*, int);
 void d2_SetElementEnabled(int, int);
 void d2_SetLabelText(int, char*);
 void d2_FlushQueuedQuads(int, int, int);
-int d2_DrawSpriteFromSet(int, int, int, void*, int);
 char* itoa(int, char*, int);
 
 /* Draw one window slot: sync the item states, size the frame, then blit the
@@ -11482,7 +11457,6 @@ void d2_InsertControlAfterWindow(int slot, void* parent)
 
 /* --- d2_AddElementToWindow.c --- */
 
-void d2_ReorderControlInWindow(int, void*);
 void d2_GetWindowBorderSize(void*, int*, int*);
 
 #if defined(REBREW_GOLD)
@@ -11572,7 +11546,6 @@ typedef struct {
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
 
-void d2_GetWindowBorderSize(void*, int*, int*);
 void d2_InsertControlAfterWindow(int slot, void* parent);
 
 #if defined(REBREW_GOLD)
@@ -11683,7 +11656,6 @@ void d2_SetLabelText(int index, char* text)
 /* --- d2_SetControlText.c --- */
 
 #if defined(REBREW_GOLD)
-void* d2_GetResourceBankEntry(void*, unsigned short);
 int d2_MeasureTextWidth(char*, int);
 #include <string.h>
 
@@ -11730,7 +11702,6 @@ typedef struct {
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void* d2_GetBankEntry(char* p, int i);
 int d2_MeasureTextWidth(char* s, int font);
 int d2_GetElementResourceSize(int slot, int* w, int* h);
 /* ADDRESS: GOLDTL 0x0046f9b0 */
@@ -11787,7 +11758,6 @@ typedef short D2_TEXT_COORD;
 
 #include "Develop/Units/d2.v1/gold_window.h"
 
-int d2_MeasureTextWidth(char* text, int font);
 void d2_ReorderControlInWindow(int id, void* parent);
 
 #define d2_TEXT_WINDOWS ((D2_TEXT_WINDOW*) d2_Windows)
@@ -11836,7 +11806,6 @@ typedef int D2_TEXT_COORD;
 #include "Develop/client_types.h"
 extern Win_1015f40 d2_Windows[0x60];
 
-int d2_MeasureTextWidth(char* text, int font);
 void d2_InsertControlAfterWindow(int slot, void* parent);
 
 #define d2_TEXT_WINDOWS ((D2_TEXT_WINDOW*) d2_Windows)
@@ -12006,8 +11975,6 @@ typedef struct {
 } d2_AddWindowText_Ent;
 /* SIZE 0x2f4 */
 
-void d2_InsertControlAfterWindow(int slot, void* parent);
-
 /* ADDRESS: GOLDTL 0x0046fdf0 */
 /* ADDRESS: GOLDDETL 0x00463350 */
 int d2_AddWindowText(int x, int y, char* text, int win)
@@ -12068,8 +12035,6 @@ typedef struct D2_98_Slot {
 	char padd4[0x2f4 - 0xd4];
 } D2_98_Slot;
 /* SIZE 0x2f4 */
-
-int d2_MeasureTextWidth(char* text, int font);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00473b20 */
@@ -12153,7 +12118,6 @@ char* d2_SelectFont(int id);
 
 #include "Develop/Units/d2.v1/gold_window.h"
 extern int d2_MainHwnd;
-extern GuiObj d2_Forms[];
 extern int d2_PixelFormatCode;
 extern int dd_PixelFormatCode;
 extern FILE* d2_ResourceFile;
@@ -12212,7 +12176,6 @@ extern int d3_ScreenHeight;
 
 int d2_Show(int idx, char* path);
 void d2_InitQuadVertexBuffer(void);
-void d2_SetClipRect(int left, int top, int right, int bottom);
 int shp_InitRenderState(int windowHandle, int screenWidth);
 void* d2_CreateSurface(int* info, int kind);
 void d2_GetSurfaceDesc(int win, char* buf);
@@ -12652,7 +12615,6 @@ int d2_CreateChildWindow(short, short, short, short, unsigned int, int);
 int d2_CreateChildWindow(int x, int y, int width, int height, int flags, int parent);
 #endif
 void d2_SetBackgroundTexture(char* name, int win);
-int d2_FindResourceByName(const char* name);
 #if defined(REBREW_GOLD)
 int d2_AddElementToWindow(short, short, int, int);
 #else
