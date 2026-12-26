@@ -5376,7 +5376,6 @@ void d2_DrawElementTooltip(char* e)
 /* Gold's function has no parameter. The prototype in d2_gui.h stays: other files' register choice depends on it. */
 /* Gold passes the frame index of the shape helpers as a byte. */
 void d2_RenderAllElements(void);
-int d2_DrawShapeFrameDispatch(int x, int y, void* surf, void* bank, unsigned int frameIdx);
 #endif
 
 typedef struct {
@@ -5547,7 +5546,8 @@ void d2_RenderAllElements(void)
 						d2_DrawShapeFrameHighlighted(x, y, d2_ScreenSurface, e->data.p, 0);
 					}
 					else if (e->f_58) {
-						d2_DrawShapeFrameDispatch(x, y, (void*) d2_ScreenSurface, e->data.vp, 0);
+						((int (*)(int, int, void*, void*, unsigned char))
+							 d2_DrawShapeFrameDispatch)(x, y, (void*) d2_ScreenSurface, e->data.vp, 0);
 					}
 					else if (e->f_50) {
 						shp_ShowShapeFromBankMode2(x, y, d2_ScreenSurface, e->data.vp, 0);
@@ -5652,7 +5652,13 @@ void d2_RenderAllElements(void)
 						}
 					}
 					else if (e->f_58) {
-						d2_DrawShapeFrameDispatch(x, y, (void*) d2_ScreenSurface, e->data.vp, e->f_78.s32);
+						((int (*)(int, int, void*, void*, unsigned char)) d2_DrawShapeFrameDispatch)(
+							x,
+							y,
+							(void*) d2_ScreenSurface,
+							e->data.vp,
+							(unsigned char) e->f_78.s32
+						);
 					}
 					else if (e->f_50 && e->f_1e4 == 0.0f) {
 						shp_ShowShapeFromBankMode2(x, y, d2_ScreenSurface, e->data.vp, e->f_78.s32);
