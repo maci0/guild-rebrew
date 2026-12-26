@@ -159,7 +159,6 @@ extern ParentSelection d2_ParentSelection;
 extern int d2_LoadingScreenFormId;
 #if defined(REBREW_GOLD)
 extern signed char gm_SelectedMissionIndex;
-extern char* g_6f22e8;
 extern unsigned char g_75e5a3;
 extern int d2_GoldDirtyMaxX;
 extern int d2_GoldDirtyMinX;
@@ -2797,7 +2796,7 @@ int d2_RunChooseCityDialog(int unused, int network)
 	while (main_RunFrameLoop((int) d2_RunChooseCityDialog, 0x10d6) != 0) {
 		sv_ClickedObjekt = 0;
 		image = d3_FindSceneObjectAtScreenPoint((float) io_CursorXGold, (float) io_CursorYGold, 0x60, 1);
-		g_6f22e8 = image;
+		d2_HoveredSceneObject = image;
 		if (io_LeftButtonClicked != 0) {
 			sv_ClickedObjekt = image;
 		}

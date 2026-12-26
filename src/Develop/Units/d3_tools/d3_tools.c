@@ -397,7 +397,6 @@ typedef struct {
 } SNOW_SURFACE_DESC;
 
 void d3_SetNodePosition(char*, int*);
-extern char* g_fc2dec;
 void d3_UpdateObjectLighting(void*);
 extern unsigned char g_fd7c4c[];
 unsigned char d3_SetTextureColorKey(SCENE_RESOURCE* texture, unsigned char enabled);
@@ -2111,14 +2110,14 @@ void d3_CalcObjectWorldBounds(float* minBounds, float* maxBounds, char* obj)
 	if (*(int*) (obj + 0x1cc) == 0) {
 		return;
 	}
-	savedCameraPosition[0] = *(int*) (g_fc2dec + 0x4c);
-	savedCameraPosition[1] = *(int*) (g_fc2dec + 0x50);
-	savedCameraPosition[2] = *(int*) (g_fc2dec + 0x54);
-	savedCameraRotation[0] = *(int*) (g_fc2dec + 0x84);
-	savedCameraRotation[1] = *(int*) (g_fc2dec + 0x88);
-	savedCameraRotation[2] = *(int*) (g_fc2dec + 0x8c);
-	d3_SetNodePositionXYZ((int) g_fc2dec, 0, 0, 0);
-	d3_SetObjectEulerRotation(g_fc2dec, 0, 0, 0);
+	savedCameraPosition[0] = *(int*) (d3_ActiveCamera + 0x4c);
+	savedCameraPosition[1] = *(int*) (d3_ActiveCamera + 0x50);
+	savedCameraPosition[2] = *(int*) (d3_ActiveCamera + 0x54);
+	savedCameraRotation[0] = *(int*) (d3_ActiveCamera + 0x84);
+	savedCameraRotation[1] = *(int*) (d3_ActiveCamera + 0x88);
+	savedCameraRotation[2] = *(int*) (d3_ActiveCamera + 0x8c);
+	d3_SetNodePositionXYZ((int) d3_ActiveCamera, 0, 0, 0);
+	d3_SetObjectEulerRotation(d3_ActiveCamera, 0, 0, 0);
 	d3_UpdateObjectLodMesh(obj);
 	d3_InvalidateSubTreeFlags((char*) obj, 1);
 	mesh = *(char**) (obj + 0x1cc);
@@ -2139,8 +2138,8 @@ void d3_CalcObjectWorldBounds(float* minBounds, float* maxBounds, char* obj)
 		maxBounds[2] = __max(maxBounds[2], p[2]);
 		p += 0x14;
 	}
-	d3_SetNodePosition(g_fc2dec, savedCameraPosition);
-	((void (*)(char*, int*)) d3_SetObjectRotation)(g_fc2dec, savedCameraRotation);
+	d3_SetNodePosition(d3_ActiveCamera, savedCameraPosition);
+	((void (*)(char*, int*)) d3_SetObjectRotation)(d3_ActiveCamera, savedCameraRotation);
 }
 
 /* ADDRESS: GOLD 0x004134a0 */

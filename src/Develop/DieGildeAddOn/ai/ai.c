@@ -154,10 +154,7 @@ extern GAME_TIMESTAMP ai_LastTurnTimestamp;
 #endif
 
 #if defined(REBREW_GOLD)
-extern int g_f89580;
 extern int g_f89584;
-extern int g_f89594;
-extern int g_f8a0e4;
 extern int g_f8a0e0;
 extern int g_f8a0a0;
 extern int g_f8a0a4;
@@ -236,17 +233,17 @@ int ai_WeaponGoodsEnd;
 /* ADDRESS: GOLDDE 0x0047d9e0 */
 int ai_InitGoodsAndContext(void)
 {
-	g_f89580 = 0;
+	ai_NextTurnEntityIndex = 0;
 	g_f89584 = 0;
 	sim_SetSyncParams(((int) &ai_LastTurnTimestamp), 6, 0, 0);
-	g_f89594 = 0;
+	ai_TurnCarryAccumulator = 0;
 	if (am_InitMethods() == 0) {
 		return 0;
 	}
 
 	ai_WeaponGoodsEnd = 0;
 	ai_ArmorGoodsEnd = 0;
-	g_f8a0e4 = 0x154;
+	ai_WeaponGoodsId1 = 0x154;
 	g_f8a0e0 = 0x156;
 	ai_WeaponGoodsId2 = 0x158;
 	ai_WeaponGoodsId3 = 0x172;

@@ -97,7 +97,6 @@ void d3_TransformPoint(char*, char*, float*);
 int main_RunFrameLoop(void*, int);
 int d2_UpdateWindowDrag(char*);
 void d2_CloseWindow(int);
-extern int g_773d8c;
 int d3sm_GetMemorySize(int);
 float eval_ObjektPreis2Credits(int id, int pct);
 extern pos14_7f4c00 gm_GameTime;
@@ -273,7 +272,7 @@ void d2_ShowMemoryStats(void)
 		io_AppendText("Total:$4T%i Bytes$2A", total);
 		io_AppendText("Charactercount:$4T%i$A", ch_CountCharacters(-1, 1));
 		io_AppendText("Playercount:$4T%i$A", gm_EntityCount);
-		io_AppendText("Objectcount:$4T%i$A", g_773d8c);
+		io_AppendText("Objectcount:$4T%i$A", gm_ActiveObjectCount);
 		d2_UpdateWindowDrag((char*) w);
 	}
 	d2_CloseWindow(h);

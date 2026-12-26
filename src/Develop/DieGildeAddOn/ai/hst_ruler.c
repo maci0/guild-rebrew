@@ -175,7 +175,6 @@ float amt_GetOfficeAffinityScore(unsigned char*, int);
 extern unsigned char g_entity_base[];
 
 #if defined(REBREW_GOLD)
-extern int g_6f0720;
 extern int g_770ae0;
 extern int g_770ae4;
 extern int g_770ae8;
@@ -985,7 +984,7 @@ void amt_VacateSpecialOffice(void)
 }
 
 #if defined(REBREW_GOLD)
-#define amt_SelectedSpecialOfficeIdx g_6f0720
+#define amt_SelectedSpecialOfficeIdx amt_SelectedSpecialOfficeIdx
 #define gm_EntitySlotTable ((char*) g_770b80)
 #define gm_GameTime g_770ae0
 #else

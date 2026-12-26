@@ -546,7 +546,6 @@ extern int g_6334a0;
 extern int d3_PolyListWritePtr;
 extern char d3_GoldInitialized;
 extern unsigned char g_631222;
-extern int g_fc2930[4];
 #else
 /* SIZE 0x40 */
 typedef struct {
@@ -2517,11 +2516,11 @@ void d3_RenderDefaultFrame(void)
 		return;
 	}
 	if (d3_HardwareRendering) {
-		d3_ClearViewport(g_fc2930);
+		d3_ClearViewport(d3_ViewportRect);
 	}
 	else if (!g_631222) {
 		d3_ClearSoftwareViewport(
-			g_fc2930,
+			d3_ViewportRect,
 			(unsigned char) ((*(unsigned int*) &g_6334a0) >> 16),
 			(unsigned char) (((unsigned short) (*(unsigned int*) &g_6334a0)) >> 8),
 			(unsigned char) (*(unsigned int*) &g_6334a0)

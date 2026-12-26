@@ -310,7 +310,6 @@ extern GUI_ENTRY g_9b4840[6];
 #endif
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-extern int g_772f2c;
 extern int g_772e9c;
 extern char* g_772eb4;
 #endif
@@ -6776,7 +6775,7 @@ void cut_UpdateCombatTeamAI(int ctx, int teamPtr)
 	double ratio;
 	double val;
 
-	level = g_772f2c;
+	level = cut_DuelTurnCounter;
 	if (level < 1) {
 		return;
 	}

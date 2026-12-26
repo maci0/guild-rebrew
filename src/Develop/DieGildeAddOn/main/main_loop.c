@@ -77,7 +77,6 @@ extern int d3_ViewportRight_2;
 extern int d3_ViewportBottom_2;
 extern Win_1015f40 d2_Windows[0x60];
 extern char* d2_CurrentWindow;
-extern int g_773d68;
 extern int d2_RoundSummaryPendingFlag;
 extern unsigned short* gm_CityEntity;
 extern char d2_MenuPlayerSetup[];
@@ -1407,9 +1406,9 @@ void gm_ResetDynastySlot(int idx)
 		else {
 			strcpy(h->name, txt_TextEntries[TXT_FEMALE_NAMES + gm_RandomMod(0x70)]);
 		}
-		h->serial = g_773d68;
+		h->serial = gm_DynastySequenceCounter;
 		memset(h->slots, 0xff, sizeof(h->slots));
-		g_773d68++;
+		gm_DynastySequenceCounter++;
 		for (j = 0; j < 96; j++) {
 			if (((struct building*) cut_Cutscenes)[j].used != 0 &&
 				cut_IsParticipant(h->owner, (unsigned char*) &((struct building*) cut_Cutscenes)[j]) != 0) {

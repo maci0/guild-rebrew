@@ -179,7 +179,6 @@ extern char g_7e25a0[];
 #if defined(REBREW_GOLD)
 extern unsigned char d3_HardwareRendering;
 extern char* d2_GoldUiDrawingSurface;
-extern char g_75e760[];
 
 typedef struct {
 	int image;
@@ -1258,7 +1257,7 @@ int main_OpenEngine(void)
 #if defined(REBREW_GOLDDE)
 	io_AppendText("$ADie Gilde - Gold Edition - Version 2.05$X");
 #else
-	io_AppendText((char*) 0x73, g_75e760);
+	io_AppendText((char*) 0x73, main_GameVersionText);
 #endif
 	nt_ConnectTcp(0, 0);
 	cm_ResetCommandQueue();

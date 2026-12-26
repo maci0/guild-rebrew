@@ -136,7 +136,6 @@ extern int* d3_PolyListWritePtr;
 extern int d3_PolyListCount;
 extern int g_fe73f8;
 extern void* d3_MirrorObject;
-extern char* g_fc2dec;
 
 void d3_CalculateTriangleNormal(float* a, float* b, float* c, float* n);
 
@@ -891,7 +890,7 @@ found_material:
 		if (context->flags.active) {
 			selected_face = context->face;
 			direction = (Vec3*) (*(char**) (selected_face + 0x10) + 0x2c);
-			camera = g_fc2dec;
+			camera = d3_ActiveCamera;
 			normal = &context->normal;
 			d3_TransformDirectionToView(object, camera, direction, normal);
 			selected_face = context->face;

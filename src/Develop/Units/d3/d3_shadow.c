@@ -627,7 +627,6 @@ extern int g_633dc4;
 extern int g_633dc8;
 extern void* d3_InteriorSupermap;
 extern int g_fb91dc;
-extern void* g_fb9218;
 extern int g_fb9220;
 extern void* d3s_BuildingPointBuffer;
 extern int g_fb925c;
@@ -958,8 +957,8 @@ void d3_ShutdownShadowSystem(void)
 	g_633dc8 = 0;
 	g_633dc4 = 0;
 	g_fb925c = 0;
-	m_FreeTracked(g_fb9218);
-	g_fb9218 = 0;
+	m_FreeTracked(d3s_BuildingPolyBuffer);
+	d3s_BuildingPolyBuffer = 0;
 	g_fb9220 = 0;
 	m_FreeTracked(d3s_BuildingPointBuffer);
 	d3s_BuildingPointBuffer = 0;

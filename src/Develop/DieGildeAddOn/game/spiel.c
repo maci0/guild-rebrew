@@ -3031,7 +3031,6 @@ have_depth:
 
 #if !defined(REBREW_SERVER)
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-extern int g_773d8c;
 extern int g_8f9500[], g_8f94fc[];
 /* ADDRESS: GOLDTL 0x00502a20 */
 int* gm_FindNextQueryItem(void)
@@ -3062,7 +3061,7 @@ int* gm_FindNextQueryItem(void)
 		if (*gm_QueryCursor) {
 			(gm_QueryResultCount)++;
 		}
-		if (gm_QueryResultCount < g_773d8c) {
+		if (gm_QueryResultCount < gm_ActiveObjectCount) {
 			while (1) {
 				if (*gm_QueryCursor) {
 					break;
@@ -3071,7 +3070,7 @@ int* gm_FindNextQueryItem(void)
 			}
 		}
 	}
-	if (gm_QueryResultCount >= g_773d8c) {
+	if (gm_QueryResultCount >= gm_ActiveObjectCount) {
 		return 0;
 	}
 	if (!gm_QueryFilterFlag1) {
@@ -3098,7 +3097,7 @@ int* gm_FindNextQueryItem(void)
 		}
 	}
 match:
-	if (gm_QueryResultCount >= g_773d8c) {
+	if (gm_QueryResultCount >= gm_ActiveObjectCount) {
 		return 0;
 	}
 	while (1) {
@@ -3143,7 +3142,7 @@ match:
 			if (*gm_QueryCursor) {
 				(gm_QueryResultCount)++;
 			}
-			if (gm_QueryResultCount < g_773d8c) {
+			if (gm_QueryResultCount < gm_ActiveObjectCount) {
 				while (1) {
 					if (*gm_QueryCursor) {
 						break;
@@ -3181,7 +3180,7 @@ match:
 		if (hit) {
 			break;
 		}
-		if (gm_QueryResultCount > g_773d8c) {
+		if (gm_QueryResultCount > gm_ActiveObjectCount) {
 			goto out;
 		}
 		if ((unsigned int) gm_QueryCursor < (unsigned int) ((char*) lpObjekteINST + 0x14f218)) {
