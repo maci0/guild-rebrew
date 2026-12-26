@@ -932,7 +932,7 @@ int gm_NextCyclicShuffledIndex(int a);
 float gm_NextLCGFloat(int* rng);
 int gm_ObjAdjustSkills(char* subject);
 int gm_ObjApplyAction0x5b(char* e, char* action);
-int gm_ObjBefriendOppositeGender(char* ent, int* arg);
+int gm_ObjBefriendSameGender(char* ent, int* arg);
 int gm_ObjBoostOneSkill(unsigned char* e, int* action);
 int gm_ObjBoostTwoSkills(unsigned char* e, int* ctx);
 int gm_ObjCreateMutualRivalry(char* e, char* request);

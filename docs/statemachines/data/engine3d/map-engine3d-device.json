@@ -73,7 +73,7 @@
       "basis": "source"
     },
     {
-      "function": "d3_SetFogEnabled",
+      "function": "d3_SetZEnableMode",
       "module": "GOLDTL",
       "va": "0x00436f70",
       "basis": "source"

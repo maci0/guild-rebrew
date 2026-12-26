@@ -1,6 +1,6 @@
 [
   {
-    "functions": ["cm_ParseChurchDebugArgument"],
+    "functions": ["hst_HandleFaithChange"],
     "verdict": "part-of",
     "machine": "history-command-dispatch"
   },
@@ -151,7 +151,7 @@
     "machine": "history-command-dispatch"
   },
   {
-    "functions": ["he_ScheduleSellObjektForPersons"],
+    "functions": ["hst_HandleMercenaryPlunder"],
     "verdict": "part-of",
     "machine": "history-command-dispatch"
   },

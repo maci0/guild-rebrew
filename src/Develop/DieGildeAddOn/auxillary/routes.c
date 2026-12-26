@@ -43,7 +43,7 @@
 #define ADDR_102CBC8 ((int) d2_RadioGroupItems)
 #endif
 #define POINT_FORM_WINDOW d2_GetFormWindow
-#define POINT_VISIBILITY d2_SetGroupVisibility
+#define POINT_VISIBILITY d2_SetFormControlsEnabled
 #define POINT_CLEAR_SLOT d2_ClearRoutePointSlot
 #define ROUTE_FORM "misc\\routing_choose_good_enhanced"
 #define POINT_CLEAR_GROUP d2_ResetRouteRadioGroup

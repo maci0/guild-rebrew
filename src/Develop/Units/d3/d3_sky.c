@@ -546,7 +546,7 @@ unsigned char d3_UpdateAndRenderSky(SKY_DOME* dome)
 
 /* ADDRESS: GOLD 0x0045d680 */
 /* ADDRESS: GOLDDE 0x0045d690 */
-void d3_ResetSkyDomeNormals(SKY_DOME* dome, char flags)
+void d3_InvalidateSkyGrid(SKY_DOME* dome, char flags)
 {
 	float direction[4];
 	float edges[2][4];
@@ -657,7 +657,7 @@ char d3_UpdateAndRenderSky(SKY_DOME* e)
 
 /* ADDRESS: GOLDTL 0x00459710 */
 /* ADDRESS: GOLDDETL 0x0044eed0 */
-void d3_ResetSkyDomeNormals(SKY_DOME* dome, char flags)
+void d3_InvalidateSkyGrid(SKY_DOME* dome, char flags)
 {
 	float direction[4];
 	float edges[2][4];
@@ -903,7 +903,7 @@ SKY_DOME* d3_CreateSky(float min_height, float fade_height, float fade_scale)
 #ifndef REBREW_GOLD
 		d3_CreateSkyDomeBuffers(dome);
 #endif
-		d3_ResetSkyDomeNormals(dome, 1);
+		d3_InvalidateSkyGrid(dome, 1);
 	}
 	return dome;
 }

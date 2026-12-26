@@ -682,7 +682,7 @@ void d2_SetEventLeisteVisibility(int visible);
 void d2_EqualizeWindowButtonWidths(int win);
 void d2_SetFieldEntryText(int index, int text_index);
 void d2_SetFormVisibilityIfAllowed(int k, int flag);
-void d2_SetGroupVisibility(int k, int flag);
+void d2_SetFormControlsEnabled(int k, int flag);
 void d2_SetProgressPercent(int a, int pct);
 void d2_SetSurfaceClipRect(int x, int y, int w, int h, char* surf);
 void d2_SetValueGaugeFlags(int i, int v);

@@ -99,7 +99,7 @@
     "reason": "Resets and clears the 11 main_CameraBookmarks slots (F1 to F11 scan codes) and runs the building hotkey dialog that saves or clears the selected slot; the hotkeys that use the slots live in app-frame-hotkeys."
   },
   {
-    "functions": ["d2_PromptDuellAcceptDialog", "d2_PromptDuellChoiceDialog", "d2_RunDuellPromptDialog"],
+    "functions": ["d2_PromptDuellCheatDialog", "d2_PromptDuellChoiceDialog", "d2_RunDuellPromptDialog"],
     "verdict": "part-of",
     "machine": "cut-duel-move",
     "reason": "Duel prompt dialogs under a turn timer: the first round asks accept (state[0x94] 1) or refuse (0), later rounds store the chosen move 2, 3 or 4 in state[0x94], which cut-duel-move reads as the choice."
@@ -686,7 +686,7 @@
     "reason": "GOLD: sets each vertex's frustum outside bits for the planes in the mask and marks faces that are not fully outside, with their vertices, as accepted."
   },
   {
-    "functions": ["d3_ClassifySceneLightNode"],
+    "functions": ["d3_ClassifySceneRenderNode"],
     "verdict": "stateless",
     "reason": "Per frame scene visitor that sorts nodes into the visible or culled mesh list, the shadow light list (at most 4), the directional light list or the point light list."
   },
@@ -822,7 +822,7 @@
     "reason": "Scene visitor that lists bk_ (or prefixed) objects that do not lie within 100 units of an existing building."
   },
   {
-    "functions": ["d3_CollectSceneLights"],
+    "functions": ["d3_CollectSceneRenderLists"],
     "verdict": "stateless",
     "reason": "Per frame reset of the active light slots, object and light lists and counters, then classification of every scene node."
   },

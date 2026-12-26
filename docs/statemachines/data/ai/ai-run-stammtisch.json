@@ -96,7 +96,7 @@
         "request = 1"
       ],
       "calls": [
-        "cm_RequestJoinLeaveElection",
+        "cm_RequestRegularsTableAction",
         "cm_RequestChangeBits"
       ],
       "returns": "0x35",
@@ -114,7 +114,7 @@
         "request = 2"
       ],
       "calls": [
-        "cm_RequestJoinLeaveElection",
+        "cm_RequestRegularsTableAction",
         "cm_RequestChangeBits"
       ],
       "returns": "0x35",

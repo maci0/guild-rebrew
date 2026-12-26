@@ -8721,7 +8721,7 @@ extern char* d2_Controls;
 int gm_GetBuildingTechEffect(void*, int, int);
 void d2_SetControlText(int, char*);
 
-void d2_SetGroupVisibility(int, int);
+void d2_SetFormControlsEnabled(int, int);
 void d2_SetElementValue(int, ...);
 
 /* ADDRESS: GOLDTL 0x005c3820 */
@@ -8813,9 +8813,9 @@ void d2_ShowTechTreeEffects(BUILDING_RECORD* building)
 			for (i = 0; table[i] != 0; i++) {
 				if (wins[i] != -1 && d2_CurrentElementId == wins[i]) {
 					io_FormatTextBuffer(buf, (int) "$Z$[%s$]$N%s", table[i] * 2 + 0xf98, table[i] * 2 + 0xf99);
-					d2_SetGroupVisibility(window, 0);
+					d2_SetFormControlsEnabled(window, 0);
 					d2_ShowModalMessageBox((int) buf, 0x10);
-					d2_SetGroupVisibility(window, 1);
+					d2_SetFormControlsEnabled(window, 1);
 				}
 			}
 		}
@@ -13157,7 +13157,7 @@ void d2_OpenPlayerStats(void)
 		if (gebaeude_list_panel != -1 && *&d2_DialogButtonAction != -1) {
 			for (i = 0; i < d2_PlayerStatsBuildingCount; i++) {
 				if (d2_CurrentElementId == *(int*) (ADDR_778900 + i * 4)) {
-					d2_SetGroupVisibility(vars[0], 0);
+					d2_SetFormControlsEnabled(vars[0], 0);
 #if defined(REBREW_GOLD)
 					d2_ShowBuildingStatsDetail(
 						(unsigned char*) (*(int*) (&((D2_CONTROL_GOLD*) d2_Controls)[d2_CurrentElementId].unknown_2e8))
@@ -13168,7 +13168,7 @@ void d2_OpenPlayerStats(void)
 														.associated_object))
 					);
 #endif
-					d2_SetGroupVisibility(vars[0], 1);
+					d2_SetFormControlsEnabled(vars[0], 1);
 					break;
 				}
 			}

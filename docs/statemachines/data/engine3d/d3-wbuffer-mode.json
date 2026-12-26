@@ -5,11 +5,11 @@
   "parent": "map-engine3d-device",
   "subsystem": "engine3d",
   "kind": "fsm",
-  "summary": "Remembers whether render state 7 (depth buffering) is set to W-buffer (2) or plain Z-buffer (1). The setter only talks to the device when one exists, the rasteriser reports W-buffer support and the requested value differs from the remembered one. In TL the setter is d3_SetFogEnabled (a misleading name; it writes render state 7) and the flag is d3_WBufferEnabled; in Gold it is d3_SetZEnable with the flag byte at 0x0063342d.",
+  "summary": "Remembers whether render state 7 (depth buffering) is set to W-buffer (2) or plain Z-buffer (1). The setter only talks to the device when one exists, the rasteriser reports W-buffer support and the requested value differs from the remembered one. In TL the setter is d3_SetZEnableMode (a misleading name; it writes render state 7) and the flag is d3_WBufferEnabled; in Gold it is d3_SetZEnable with the flag byte at 0x0063342d.",
   "stateVar": "d3_WBufferEnabled (TL), *(unsigned char*) 0x0063342d (Gold)",
   "sources": [
     {
-      "function": "d3_SetFogEnabled",
+      "function": "d3_SetZEnableMode",
       "module": "GOLDTL",
       "va": "0x00436f70",
       "basis": "source"
@@ -59,7 +59,7 @@
   "events": [
     {
       "id": "set",
-      "label": "d3_SetFogEnabled(on) / d3_SetZEnable(on)",
+      "label": "d3_SetZEnableMode(on) / d3_SetZEnable(on)",
       "doc": "d3_Init asks for W-buffer, the journal book turns it off while open and back on when closed, and the debug camera hotkey toggles it."
     },
     {
@@ -96,7 +96,7 @@
         "IDirect3DDevice::SetRenderState(7, 2)"
       ],
       "doc": "W-buffering is switched on at the device and remembered.",
-      "src": "d3_SetFogEnabled:5"
+      "src": "d3_SetZEnableMode:5"
     },
     {
       "from": "wbuffer",
@@ -110,14 +110,14 @@
         "IDirect3DDevice::SetRenderState(7, 1)"
       ],
       "doc": "W-buffering is switched off at the device and the plain Z-buffer is used.",
-      "src": "d3_SetFogEnabled:6"
+      "src": "d3_SetZEnableMode:6"
     },
     {
       "from": "*",
       "to": "*",
       "event": "set",
       "doc": "Without a capable device, or when the request equals the remembered mode, nothing is sent and the flag stays.",
-      "src": "d3_SetFogEnabled:3"
+      "src": "d3_SetZEnableMode:3"
     },
     {
       "from": "wbuffer",
@@ -134,7 +134,7 @@
     "Gold d3_SetZEnable also stores the render state value at 0x00fe79a0 (d3_SetZEnable:6) and logs a device error at line 0x2bb of d3d.c when the call fails.",
     "Gold d3d_CreateRenderDevice clears 0x0063342d at its start (d3d_CreateRenderDevice:7; the store was checked in native at 0x00436174).",
     "TL d2_OpenJournalBook (d2_OpenJournalBook:94) and Gold d2_OpenJournalBook (GOLD.d2_OpenJournalBook:62) save the flag in book byte +0x272, switch W-buffering off while the book is open and turn it on again on close when it was on.",
-    "The TL setter is named d3_SetFogEnabled in source, but it writes render state 7 (D3DRS_ZENABLE) and the flag it compares is d3_WBufferEnabled."
+    "The TL setter is named d3_SetZEnableMode in source, but it writes render state 7 (D3DRS_ZENABLE) and the flag it compares is d3_WBufferEnabled."
   ],
   "findings": []
 }

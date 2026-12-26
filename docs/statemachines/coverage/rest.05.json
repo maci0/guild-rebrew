@@ -6,12 +6,6 @@
     "reason": "Posts the feud-ended message (text 0x132f with random gendered phrasing) to a player-kind recipient (state 6 or 7) when ai_UpdateEntityFeud ends a feud."
   },
   {
-    "functions": ["he_NotifyFeudEscalated"],
-    "verdict": "part-of",
-    "machine": "ai-entity-feud",
-    "reason": "Formats the feud-escalation text 0x1343 with a random reason line and posts it to a player-kind recipient when ai_UpdateEntityFeud raises a feud."
-  },
-  {
     "functions": ["he_NotifyFriedhof12"],
     "verdict": "part-of",
     "machine": "action-hauch-des-verfalls",

@@ -678,7 +678,7 @@ extern unsigned char g_773d75;
 extern int g_773da8;
 extern int gm_GenerateLoanOffers(char*, short*, int, int*);
 int gm_GetRangeStatId(int, int);
-void cm_RequestJoinLeaveElection(Small3i* actor);
+void cm_RequestRegularsTableAction(Small3i* actor);
 int ai_EvalRecipePriceRatios(Calc*);
 int amt_CanUpgradeBuildingTier2(char* e);
 void gm_ExecZunftAufruhr(int, int*);
@@ -738,12 +738,12 @@ void am_InitDummyMethodsNoop(void)
 /* ADDRESS: GOLDTL 0x00495960 */
 /* ADDRESS: GOLDDETL 0x00484410 */
 /* ADDRESS: GOLDDE 0x00495fa0 */
-int am_StartDummyRechtschaffenheit(int a1, int a2, int a3)
+int am_StartDummyRechtschaffenheit(int hasTarget, int unusedParam, int phaseFlag)
 {
-	if (a1 != 0) {
+	if (hasTarget != 0) {
 		return 0;
 	}
-	return (a3 != 0) ? 0 : 6;
+	return (phaseFlag != 0) ? 0 : 6;
 }
 
 /* ADDRESS: GOLDTL 0x00495980 */
@@ -2185,7 +2185,7 @@ static const float flt_0_66 = 0.66f;
 /* ADDRESS: GOLDTL 0x00497990 */
 /* ADDRESS: GOLDDETL 0x00486410 */
 /* ADDRESS: GOLDDE 0x00497fa0 */
-int ai_StartWohnsitzKaufen(int a1, char* entityRec, int phaseFlag, char* decisionMsg, int a5)
+int ai_StartWohnsitzKaufen(int unusedParam, char* entityRec, int phaseFlag, char* decisionMsg, int secondaryMsg)
 {
 	int A;
 	int v;
@@ -2284,7 +2284,7 @@ found:
 									(short*) entityRec,
 									(char*) phaseFlag,
 									decisionMsg,
-									(char*) a5
+									(char*) secondaryMsg
 								);
 							}
 							return 0;
@@ -2329,7 +2329,7 @@ found:
 									(short*) entityRec,
 									(char*) phaseFlag,
 									decisionMsg,
-									(char*) a5
+									(char*) secondaryMsg
 								);
 							}
 							return 0;
@@ -2354,21 +2354,21 @@ found:
 /* ADDRESS: GOLDTL 0x00497e60 */
 /* ADDRESS: GOLDDETL 0x004868e0 */
 /* ADDRESS: GOLDDE 0x00498470 */
-int ai_RunWohnsitzKaufen(int a1, char* a2)
+int ai_RunWohnsitzKaufen(int actor, char* request)
 {
 	HE_ACTION_RECORD* t;
 
-	if (*(unsigned char*) a2 != 4) {
+	if (*(unsigned char*) request != 4) {
 		return 0;
 	}
 	t = ((HE_ACTION_RECORD * (*)(int, ...)) he_StartHandlungSearch)(1, 0, 0x1b);
-	while (t != 0 && t->f_ac.s32 != *(int*) (a2 + 4)) {
+	while (t != 0 && t->f_ac.s32 != *(int*) (request + 4)) {
 		t = he_fn_Handlung();
 	}
 	if (t == 0) {
 		return 0;
 	}
-	gm_BuyBuilding(*(int*) (a2 + 4), *(int*) (a1 + 4), t->f_b0, (char*) t, 1);
+	gm_BuyBuilding(*(int*) (request + 4), *(int*) (actor + 4), t->f_b0, (char*) t, 1);
 	return 0x10;
 }
 
@@ -2376,7 +2376,7 @@ int ai_RunWohnsitzKaufen(int a1, char* a2)
 /* ADDRESS: GOLDDETL 0x00486940 */
 /* ADDRESS: GOLDDE 0x004984d0 */
 /* ADDRESS: GOLD 0x004984c0 */
-int ai_StartWohnsitzBauen(int a0, short* entity, int a2, Cmd* request, Cmd* a4)
+int ai_StartWohnsitzBauen(int context, short* entity, int phaseFlag, Cmd* request, Cmd* secondaryRequest)
 {
 	int n;
 	int chain[4] = {7, 6, 5, 4};
@@ -2394,13 +2394,13 @@ int ai_StartWohnsitzBauen(int a0, short* entity, int a2, Cmd* request, Cmd* a4)
 	if (*((char*) entity + 2) == 3) {
 		return 0;
 	}
-	if (a2 == 0) {
+	if (phaseFlag == 0) {
 		if (*(char*) request != 0) {
 			return 0;
 		}
 	}
 	else {
-		if (a2 == 1) {
+		if (phaseFlag == 1) {
 			if (*(char*) request != 5 && *(char*) request != 4) {
 				return 0;
 			}
@@ -2458,7 +2458,7 @@ int ai_StartWohnsitzBauen(int a0, short* entity, int a2, Cmd* request, Cmd* a4)
 								out.kind = 4;
 								out.f1 = *(int*) (q + 1);
 								out.f2 = 1;
-								if (!ai_PrepareBuildSite(a0, entity, a2, &cmd, &out, 0)) {
+								if (!ai_PrepareBuildSite(context, entity, phaseFlag, &cmd, &out, 0)) {
 									return 0;
 								}
 								v = gm_CalcBuildingCost(entity, cmd.f1);
@@ -2466,13 +2466,14 @@ int ai_StartWohnsitzBauen(int a0, short* entity, int a2, Cmd* request, Cmd* a4)
 									if ((float) (v - p) / (float) v < 0.25f) {
 										request->kind = 0x12;
 										request->f2 = v - p;
-										return ((int (*)(int, short*, int, Cmd*, Cmd*))
-													ai_StartKreditNehmen)(0x11, entity, a2, request, a4);
+										return ((
+											int (*)(int, short*, int, Cmd*, Cmd*)
+										) ai_StartKreditNehmen)(0x11, entity, phaseFlag, request, secondaryRequest);
 									}
 									return 0;
 								}
 								*request = cmd;
-								*a4 = out;
+								*secondaryRequest = out;
 								return 0x11;
 							}
 							if (t == 5) {
@@ -2483,26 +2484,26 @@ int ai_StartWohnsitzBauen(int a0, short* entity, int a2, Cmd* request, Cmd* a4)
 					cmd.kind = 5;
 					cmd.f1 = 6;
 					cmd.f2 = 1;
-					if (ai_PrepareBuildSite(a0, entity, a2, &cmd, &out, 1)) {
+					if (ai_PrepareBuildSite(context, entity, phaseFlag, &cmd, &out, 1)) {
 						need = gm_CalcBuildingCost(entity, cmd.f1);
 						if (p < need) {
 							if ((float) (need - p) / (float) need < 0.25f) {
 								request->kind = 0x12;
 								request->f2 = need - p;
 								return ((int (*)(int, short*, int, Cmd*, Cmd*))
-											ai_StartKreditNehmen)(0x11, entity, a2, request, a4);
+											ai_StartKreditNehmen)(0x11, entity, phaseFlag, request, secondaryRequest);
 							}
 						}
 						else {
 							*request = cmd;
-							*a4 = out;
+							*secondaryRequest = out;
 							return 0x11;
 						}
 					}
 					cmd.kind = 5;
 					cmd.f1 = 4;
 					cmd.f2 = 1;
-					if (!ai_PrepareBuildSite(a0, entity, (int) a2, &cmd, &out, 1)) {
+					if (!ai_PrepareBuildSite(context, entity, (int) phaseFlag, &cmd, &out, 1)) {
 						return 0;
 					}
 					need = gm_CalcBuildingCost(entity, cmd.f1);
@@ -2511,7 +2512,7 @@ int ai_StartWohnsitzBauen(int a0, short* entity, int a2, Cmd* request, Cmd* a4)
 							request->kind = 0x12;
 							request->f2 = need - p;
 							return ((int (*)(int, short*, int, Cmd*, Cmd*))
-										ai_StartKreditNehmen)(0x11, entity, a2, request, a4);
+										ai_StartKreditNehmen)(0x11, entity, phaseFlag, request, secondaryRequest);
 						}
 						return 0;
 					}
@@ -2539,7 +2540,7 @@ int ai_StartWohnsitzBauen(int a0, short* entity, int a2, Cmd* request, Cmd* a4)
 					out.f1 = *(int*) (q + 1);
 					out.f2 = 1;
 					v = ((float) gm_GetTypeProductValue(cmd.f1) * 0.3f);
-					if (!ai_PrepareBuildSite(a0, entity, a2, &cmd, &out, 0)) {
+					if (!ai_PrepareBuildSite(context, entity, phaseFlag, &cmd, &out, 0)) {
 						return 0;
 					}
 					if (p < v) {
@@ -2547,19 +2548,19 @@ int ai_StartWohnsitzBauen(int a0, short* entity, int a2, Cmd* request, Cmd* a4)
 							request->kind = 0x12;
 							request->f2 = v - p;
 							return ((int (*)(int, short*, int, Cmd*, Cmd*))
-										ai_StartKreditNehmen)(0x11, entity, a2, request, a4);
+										ai_StartKreditNehmen)(0x11, entity, phaseFlag, request, secondaryRequest);
 						}
 						return 0;
 					}
 					*request = cmd;
-					*a4 = out;
+					*secondaryRequest = out;
 					return 0x11;
 				}
 				else {
 					if (((BLD_PROT_TYPE_VIEW*) lpGebaeudePROT)[request->f1].type != 2) {
 						return 0;
 					}
-					if (!ai_PrepareBuildSite(a0, entity, a2, &cmd, &out, 1)) {
+					if (!ai_PrepareBuildSite(context, entity, phaseFlag, &cmd, &out, 1)) {
 						return 0;
 					}
 					if (*((char*) entity + 2) != 5) {
@@ -2571,7 +2572,7 @@ int ai_StartWohnsitzBauen(int a0, short* entity, int a2, Cmd* request, Cmd* a4)
 							request->kind = 0x12;
 							request->f2 = rem - p;
 							return ((int (*)(int, short*, int, Cmd*, Cmd*))
-										ai_StartKreditNehmen)(0x11, entity, a2, request, a4);
+										ai_StartKreditNehmen)(0x11, entity, phaseFlag, request, secondaryRequest);
 						}
 						return 0;
 					}
@@ -2585,7 +2586,7 @@ int ai_StartWohnsitzBauen(int a0, short* entity, int a2, Cmd* request, Cmd* a4)
 	return 0;
 success_last:
 	*request = cmd;
-	*a4 = out;
+	*secondaryRequest = out;
 	return 0x11;
 }
 
@@ -5001,9 +5002,9 @@ int ai_ScoreUseParfuem(
 /* ADDRESS: GOLDTL 0x0049bba0 */
 /* ADDRESS: GOLDDETL 0x0048a5e0 */
 /* ADDRESS: GOLDDE 0x0049c170 */
-int ai_StartUseParfuem(int a1, int a2, int a3, unsigned char* a4)
+int ai_StartUseParfuem(int unusedParam, int unusedContext, int phaseFlag, unsigned char* state)
 {
-	if (*a4 == 1 && a3 == 3) {
+	if (*state == 1 && phaseFlag == 3) {
 		return 35;
 	}
 	return 0;
@@ -5218,7 +5219,7 @@ int ai_RunSpionage(char* entity, char* request)
 /* ADDRESS: GOLDTL 0x0049c1c0 */
 /* ADDRESS: GOLDDETL 0x0048ac00 */
 /* ADDRESS: GOLDDE 0x0049c790 */
-int ai_StartObjektKaufen(int a1, int a2, int k, char* it, char* out)
+int ai_StartObjektKaufen(int unusedParam, int actor, int k, char* it, char* out)
 {
 	char* g;
 	char* s;
@@ -5229,7 +5230,7 @@ int ai_StartObjektKaufen(int a1, int a2, int k, char* it, char* out)
 		if (g) {
 			s = gm_QueryEntities(((OBJECT_INSTANCE*) g)->children, 1, 0, *(int*) (it + 4));
 			if (s && gm_GetMsgField(g, s) >= 1) {
-				n = gm_GetSeasonTreasury(a2, gm_ActiveTownIndex);
+				n = gm_GetSeasonTreasury((short*) actor, gm_ActiveTownIndex);
 				if (*(float*) (it + 0x14) > 0.0f && *(float*) (it + 0x14) < 1.0f) {
 					n = (n * *(float*) (it + 0x14));
 				}
@@ -5474,7 +5475,7 @@ int ai_ScoreDrohen(
 /* ADDRESS: GOLDTL 0x0049c880 */
 /* ADDRESS: GOLDDETL 0x0048b2c0 */
 /* ADDRESS: GOLDDE 0x0049ce50 */
-int ai_StartDrohen(int a0, unsigned short* a1, int a2, int* a3, int* a4)
+int ai_StartDrohen(int unusedContext, unsigned short* actor, int phaseFlag, int* primaryOut, int* secondaryOut)
 {
 	int secondary_command[6];
 	int primary_command[6];
@@ -5483,9 +5484,9 @@ int ai_StartDrohen(int a0, unsigned short* a1, int a2, int* a3, int* a4)
 	char* p;
 	char kind;
 
-	(void) a0;
-	if (a2 == 0) {
-		p = (char*) a1;
+	(void) unusedContext;
+	if (phaseFlag == 0) {
+		p = (char*) actor;
 		kind = p[2];
 		if (*(char**) (p + 0x170) == 0) {
 			if (kind != 3) {
@@ -5495,10 +5496,10 @@ int ai_StartDrohen(int a0, unsigned short* a1, int a2, int* a3, int* a4)
 				*(unsigned char*) secondary_command = 0;
 				secondary_command[1] = 0;
 				secondary_command[2] = 0;
-				method = ai_SelectBestMethod(0x28, *a1, 1, primary_command, secondary_command);
+				method = ai_SelectBestMethod(0x28, *actor, 1, primary_command, secondary_command);
 				if (method != 0) {
-					memcpy(a3, primary_command, sizeof(primary_command));
-					memcpy(a4, secondary_command, sizeof(secondary_command));
+					memcpy(primaryOut, primary_command, sizeof(primary_command));
+					memcpy(secondaryOut, secondary_command, sizeof(secondary_command));
 				}
 				return method;
 			}
@@ -5522,10 +5523,10 @@ int ai_StartDrohen(int a0, unsigned short* a1, int a2, int* a3, int* a4)
 			*(unsigned char*) secondary_command = 4;
 			secondary_command[1] = *(int*) (*(char**) (p + 0x170) + 1);
 			secondary_command[2] = 1;
-			method = ai_SelectBestMethod(0x28, *a1, 1, primary_command, secondary_command);
+			method = ai_SelectBestMethod(0x28, *actor, 1, primary_command, secondary_command);
 			if (method != 0) {
-				memcpy(a3, primary_command, sizeof(primary_command));
-				memcpy(a4, secondary_command, sizeof(secondary_command));
+				memcpy(primaryOut, primary_command, sizeof(primary_command));
+				memcpy(secondaryOut, secondary_command, sizeof(secondary_command));
 			}
 			return method;
 		}
@@ -5546,15 +5547,15 @@ int ai_StartDrohen(int a0, unsigned short* a1, int a2, int* a3, int* a4)
 			*(unsigned char*) secondary_command = 0;
 			secondary_command[1] = 0;
 			secondary_command[2] = 0;
-			method = ai_SelectBestMethod(0x28, *a1, 0, primary_command, secondary_command);
+			method = ai_SelectBestMethod(0x28, *actor, 0, primary_command, secondary_command);
 			if (method != 0) {
-				memcpy(a3, primary_command, sizeof(primary_command));
-				memcpy(a4, secondary_command, sizeof(secondary_command));
+				memcpy(primaryOut, primary_command, sizeof(primary_command));
+				memcpy(secondaryOut, secondary_command, sizeof(secondary_command));
 			}
 			return method;
 		}
-		memcpy(a3, primary_command, sizeof(primary_command));
-		memcpy(a4, secondary_command, sizeof(secondary_command));
+		memcpy(primaryOut, primary_command, sizeof(primary_command));
+		memcpy(secondaryOut, secondary_command, sizeof(secondary_command));
 		return 0x28;
 	}
 	return 0;
@@ -5576,7 +5577,7 @@ int ai_RunDrohen(int actor, int unused_request, int target_request)
 int ai_ScorePamphlete(
 	float* firstScore,
 	float* secondScore,
-	int a3,
+	int methodIndex,
 	unsigned char* entity,
 	int skip,
 	int* firstResult,
@@ -5594,9 +5595,9 @@ int ai_ScorePamphlete(
 	*secondScore = 0;
 	gm_GetLawEntry(3, &law);
 	if (law.value != 0) {
-		return ai_ComputeActionScore(firstScore, secondScore, a3, (char*) entity, &law);
+		return ai_ComputeActionScore(firstScore, secondScore, methodIndex, (char*) entity, &law);
 	}
-	return ai_ComputeBaseActionScore(firstScore, secondScore, a3, entity, 0, firstResult, secondResult);
+	return ai_ComputeBaseActionScore(firstScore, secondScore, methodIndex, entity, 0, firstResult, secondResult);
 }
 
 /* ADDRESS: GOLDTL 0x0049cb20 */
@@ -5831,7 +5832,7 @@ int ai_RunBeleidigen(int actor, int request, int context)
 int ai_ScoreErpressen(
 	float* firstOut,
 	float* secondOut,
-	int a3,
+	int methodIndex,
 	unsigned char* entity,
 	int flag,
 	int* firstResult,
@@ -5853,9 +5854,9 @@ int ai_ScoreErpressen(
 	*secondScore = 0;
 	gm_GetLawEntry(0x16, &law);
 	if (law.value != 0) {
-		return ai_ComputeActionScore(firstScore, secondScore, a3, (char*) entity, &law);
+		return ai_ComputeActionScore(firstScore, secondScore, methodIndex, (char*) entity, &law);
 	}
-	return ai_ComputeBaseActionScore(firstScore, secondScore, a3, entity, 0, firstResult, secondResult);
+	return ai_ComputeBaseActionScore(firstScore, secondScore, methodIndex, entity, 0, firstResult, secondResult);
 }
 
 /* ADDRESS: GOLDTL 0x0049d0d0 */
@@ -5930,9 +5931,9 @@ int ai_RunUsePrivs(int actor, int request, int context)
 int ai_ScoreBuergermeister(
 	float* scoreFirst,
 	float* scoreSecond,
-	int a2,
+	int methodIndex,
 	unsigned char* candidateRecord,
-	int a4,
+	int skip,
 	int* firstResult,
 	int* secondResult
 )
@@ -5949,14 +5950,30 @@ int ai_ScoreBuergermeister(
 	*scoreSecond = 0.0f;
 	gm_GetCityStatsSummary((char*) buf);
 	if ((float) ((*(float*) (candidateRecord + 0x100) - 2.0) * 0.4f) < buf[3]) {
-		ai_CalculateMatchingMethodEffects(scoreFirst, scoreSecond, a2, candidateRecord, a4, firstResult, secondResult);
+		ai_CalculateMatchingMethodEffects(
+			scoreFirst,
+			scoreSecond,
+			methodIndex,
+			candidateRecord,
+			skip,
+			firstResult,
+			secondResult
+		);
 		t = *scoreFirst;
 		*scoreFirst = t * 3.0f;
 		t = *scoreSecond;
 		*scoreSecond = t * 3.0f;
 		return 1;
 	}
-	return ai_ComputeBaseActionScore(scoreFirst, scoreSecond, a2, candidateRecord, a4, firstResult, secondResult);
+	return ai_ComputeBaseActionScore(
+		scoreFirst,
+		scoreSecond,
+		methodIndex,
+		candidateRecord,
+		skip,
+		firstResult,
+		secondResult
+	);
 }
 
 /* ADDRESS: GOLDTL 0x0049d300 */
@@ -6394,7 +6411,7 @@ int ai_RunBuergermeisterRathaus(unsigned char* rec, unsigned char* obj, unsigned
 /* ADDRESS: GOLD 0x0049e350 */
 /* ADDRESS: GOLDDE 0x0049e350 */
 int ai_StartBuergermeisterKerker(
-	int a0,
+	int hasTarget,
 	unsigned short* actor,
 	int unused_context,
 	Msg_49dd90* primary_method_output,
@@ -6420,7 +6437,7 @@ int ai_StartBuergermeisterKerker(
 	if (unused_context != 0 || *((unsigned char*) actor + 0x166) != 0xf || primary_method_output->type != 0) {
 		return 0;
 	}
-	if (a0 != 0 && (char) ((const ENTITY_RECORD_VIEW*) actor)->current_drive_id != 7 &&
+	if (hasTarget != 0 && (char) ((const ENTITY_RECORD_VIEW*) actor)->current_drive_id != 7 &&
 		(char) ((const ENTITY_RECORD_VIEW*) actor)->current_drive_id != 6) {
 		return 0;
 	}
@@ -6516,7 +6533,7 @@ int ai_StartBuergermeisterKerker(
 
 /* ADDRESS: GOLDDETL 0x0048caf0 */
 /* ADDRESS: GOLDDE 0x0049e680 */
-int ai_RunBuergermeisterKerker(char* actor, char* a2, char* target)
+int ai_RunBuergermeisterKerker(char* actor, char* request, char* target)
 {
 	char msg[0xf8];
 	char* p;
@@ -6528,7 +6545,7 @@ int ai_RunBuergermeisterKerker(char* actor, char* a2, char* target)
 	if (actor[0x166] != 0xf) {
 		return 0;
 	}
-	if (*target != 4 && *(int*) (a2 + 0x10) != 0) {
+	if (*target != 4 && *(int*) (request + 0x10) != 0) {
 		return 0;
 	}
 	memset(msg, 0, sizeof(msg));
@@ -6546,7 +6563,7 @@ int ai_RunBuergermeisterKerker(char* actor, char* a2, char* target)
 		-1,
 		((OBJECT_INSTANCE*) p)->entity_id.s32,
 		(*(char*) &gm_ActiveTownIndex),
-		(gm_GetTypeProductValue(*(int*) (a2 + 4)) * 0.3f)
+		(gm_GetTypeProductValue(*(int*) (request + 4)) * 0.3f)
 	);
 	cm_SendCopyEntityData(msg);
 	cm_SendTraceEnd("upgr_kerker");
@@ -6559,7 +6576,7 @@ int ai_RunBuergermeisterKerker(char* actor, char* a2, char* target)
 /* ADDRESS: GOLDDETL 0x0048cc10 */
 /* ADDRESS: GOLD 0x0049e7a0 */
 /* ADDRESS: GOLDDE 0x0049e7a0 */
-int ai_StartBaumeister(OBJECT_INSTANCE* a1, char* e, int a3, Blk24* o1, Blk24* o2)
+int ai_StartBaumeister(OBJECT_INSTANCE* building, char* e, int phaseFlag, Blk24* o1, Blk24* o2)
 {
 	unsigned char* rec;
 	unsigned char* fr[3];
@@ -6573,21 +6590,21 @@ int ai_StartBaumeister(OBJECT_INSTANCE* a1, char* e, int a3, Blk24* o1, Blk24* o
 	fr[1] = 0;
 	n[0] = 0;
 	n[1] = 0;
-	if (gm_GameTime.a < 4 || a3 != 0 || e[0x166] != 0xa || a1 != 0) {
+	if (gm_GameTime.a < 4 || phaseFlag != 0 || e[0x166] != 0xa || building != 0) {
 		return 0;
 	}
 	q = gm_GetGuildHall(1);
 	if (q == 0) {
 		return 0;
 	}
-	a1 = ((OBJECT_INSTANCE * (*)(int, int, int, int, int) )
-			  gm_QueryEntities)(((BUILDING_RECORD*) q)->object_list_head.s32, 2, 6, 0, 0x115);
-	val = gm_SumQueryEntryValues(a1->children, gm_ActiveTownIndex);
+	building = ((OBJECT_INSTANCE * (*)(int, int, int, int, int) )
+					gm_QueryEntities)(((BUILDING_RECORD*) q)->object_list_head.s32, 2, 6, 0, 0x115);
+	val = gm_SumQueryEntryValues(building->children, gm_ActiveTownIndex);
 	if (val < (gm_RandomMod(3000) + 1000) * 32) {
 		return 0;
 	}
 	rec = lpGebaeudeINST;
-	for (a3 = 0; a3 < 0x100; a3++) {
+	for (phaseFlag = 0; phaseFlag < 0x100; phaseFlag++) {
 		if (rec[0] != 0 && ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[rec[0]].category == 3 && !(rec[0x5a] & 4)) {
 			lvl = rec[0x5c];
 			if (lvl < gm_RandomMod(0x40) + 0x25) {
@@ -6603,7 +6620,7 @@ int ai_StartBaumeister(OBJECT_INSTANCE* a1, char* e, int a3, Blk24* o1, Blk24* o
 				else {
 					b1.d = lvl < 0x42 ? 30 : 10;
 				}
-				b2.a = a1->entity_id.s32;
+				b2.a = building->entity_id.s32;
 				b2.b = val;
 				b2.kind = 1;
 				b2.d = 1;
@@ -7063,7 +7080,7 @@ int ai_RunKreditNehmen(char* actor, char* action, char* terms)
 int ai_ScoreChangeProfession(
 	float* firstScore,
 	float* secondScore,
-	int a3,
+	int methodIndex,
 	unsigned char* e,
 	int skip,
 	int* firstResult,
@@ -7083,11 +7100,27 @@ int ai_ScoreChangeProfession(
 		if (n >= 3) {
 			if (n < 6) {
 				if (gm_RandomMod(n - 1)) {
-					return ai_ComputeBaseActionScore(firstScore, secondScore, a3, e, 0, firstResult, secondResult);
+					return ai_ComputeBaseActionScore(
+						firstScore,
+						secondScore,
+						methodIndex,
+						e,
+						0,
+						firstResult,
+						secondResult
+					);
 				}
 			}
 			else {
-				ai_CalculateMatchingMethodEffects(firstScore, secondScore, a3, e, 0, firstResult, secondResult);
+				ai_CalculateMatchingMethodEffects(
+					firstScore,
+					secondScore,
+					methodIndex,
+					e,
+					0,
+					firstResult,
+					secondResult
+				);
 				*firstScore = *firstScore + *firstScore;
 				*secondScore = *secondScore * 3.0f;
 				return 1;
@@ -7101,7 +7134,7 @@ int ai_ScoreChangeProfession(
 /* ADDRESS: GOLDTL 0x0049f000 */
 /* ADDRESS: GOLDDETL 0x0048da30 */
 /* ADDRESS: GOLDDE 0x0049f5c0 */
-unsigned int ai_StartChangeProfession(int a0, char* a1, int a2, int* a3, int* a4)
+unsigned int ai_StartChangeProfession(int context, char* actor, int phaseFlag, int* primaryOut, int* secondaryOut)
 {
 	int season_treasury;
 	int build_command[6];
@@ -7115,28 +7148,28 @@ unsigned int ai_StartChangeProfession(int a0, char* a1, int a2, int* a3, int* a4
 	int limit;
 	unsigned char* p;
 
-	entity_entry_or_budget_or_stat_id = gm_GetEntityTableEntry((int) a1);
-	if (a1[2] != 5) {
+	entity_entry_or_budget_or_stat_id = (int) gm_GetEntityTableEntry((char*) actor);
+	if (actor[2] != 5) {
 		return 0;
 	}
-	if (*(int*) (a1 + 0x194) < 4) {
+	if (*(int*) (actor + 0x194) < 4) {
 		return 0;
 	}
 	if (entity_entry_or_budget_or_stat_id == 0) {
 		return 0;
 	}
-	season_treasury = gm_GetSeasonTreasury((int) a1, (*(char*) &gm_ActiveTownIndex));
+	season_treasury = gm_GetSeasonTreasury((short*) actor, (*(char*) &gm_ActiveTownIndex));
 	if (season_treasury / 0x20 < 5000) {
 		return 0;
 	}
 	pending_action_or_site_result = ((int (*)(int, int, int)) he_StartHandlungSearch)(1, 0, 0x24);
 	while (pending_action_or_site_result != 0) {
-		if (*(int*) (pending_action_or_site_result + 0xac) == *(int*) (a1 + 4)) {
+		if (*(int*) (pending_action_or_site_result + 0xac) == *(int*) (actor + 4)) {
 			return 0;
 		}
 		pending_action_or_site_result = he_fn_Handlung();
 	}
-	gm_GetOppositeStatIndex(*(unsigned char*) (a1 + 0x164));
+	gm_GetOppositeStatIndex(*(unsigned char*) (actor + 0x164));
 	p = (unsigned char*) (entity_entry_or_budget_or_stat_id + 0x75);
 	memset(&building_count_by_guild_slot[1], 0, 0x3c);
 	i = 0;
@@ -7171,16 +7204,17 @@ unsigned int ai_StartChangeProfession(int a0, char* a1, int a2, int* a3, int* a4
 			*(unsigned char*) site_command = 0;
 			site_command[1] = 0;
 			site_command[2] = 0;
-			pending_action_or_site_result = ai_PrepareBuildSite(a0, (int) a1, a2, build_command, site_command, 1);
+			pending_action_or_site_result =
+				ai_PrepareBuildSite(context, (short*) actor, phaseFlag, (Cmd*) build_command, (Cmd*) site_command, 1);
 			if (pending_action_or_site_result == 0) {
 				return 0;
 			}
 			if (season_treasury < gm_GetTypeProductValue(build_command[1])) {
 				return 0;
 			}
-			memcpy(a3, build_command, 0x18);
-			a3[4] = entity_entry_or_budget_or_stat_id;
-			memcpy(a4, site_command, 0x18);
+			memcpy(primaryOut, build_command, 0x18);
+			primaryOut[4] = entity_entry_or_budget_or_stat_id;
+			memcpy(secondaryOut, site_command, 0x18);
 			return 0x34;
 		}
 		guild_slot_or_building_type = (guild_slot_or_building_type + 1) % 0x10;
@@ -7350,7 +7384,7 @@ int ai_RunStammtisch(char* actor, char* request)
 		msg.actor_entity_id = *(int*) (actor + 4);
 		msg.meeting_entity_id = *(int*) (request + 4);
 		cm_SendLogAction("stammtisch join AI-Plr");
-		cm_RequestJoinLeaveElection(&msg);
+		cm_RequestRegularsTableAction(&msg);
 		cm_RequestChangeBits(*(int*) (actor + 4), 0x1c8, 4, 0x2000000, 0);
 		cm_SendTraceEnd("stammtisch join AI-Plr");
 		return 0x35;
@@ -7360,7 +7394,7 @@ int ai_RunStammtisch(char* actor, char* request)
 		msg.actor_entity_id = *(int*) (actor + 4);
 		msg.meeting_entity_id = *(int*) (request + 4);
 		cm_SendLogAction("stammtisch leave AI-Plr");
-		cm_RequestJoinLeaveElection(&msg);
+		cm_RequestRegularsTableAction(&msg);
 		cm_RequestChangeBits(*(int*) (actor + 4), 0x1c8, 4, 0x2000000, 0);
 		cm_SendTraceEnd("stammtisch leave AI-Plr");
 		return 0x35;
@@ -7646,7 +7680,7 @@ int ai_RunZunftPreismanipulation(int actor, char* e)
 #define max(a, b) ((a) > (b) ? (a) : (b))
 /* ADDRESS: GOLDDETL 0x0048e500 */
 /* ADDRESS: GOLDDE 0x004a0090 */
-int ai_StartZunftAufruhr(int a1, char* e, int a3, char* out)
+int ai_StartZunftAufruhr(int hasTarget, char* e, int phaseFlag, char* out)
 {
 	int v;
 	int targetId;
@@ -7655,10 +7689,10 @@ int ai_StartZunftAufruhr(int a1, char* e, int a3, char* out)
 	int i;
 	ENTITY_FAVOR_FILTER_ai_RunZunftPreismanipulation f;
 
-	if (a3 != 0) {
+	if (phaseFlag != 0) {
 		return 0;
 	}
-	if (a1 != 0) {
+	if (hasTarget != 0) {
 		return 0;
 	}
 	if (amt_CanUpgradeBuildingTier2(e) != 1) {
@@ -7961,16 +7995,16 @@ int ai_SelectZunftPrivilegeGroup(ZUNFT_GROUP_ENTITY* entity)
 /* ADDRESS: GOLDTL 0x004a02d0 */
 /* ADDRESS: GOLDDETL 0x0048ed00 */
 /* ADDRESS: GOLDDE 0x004a0890 */
-int ai_StartZunftLevel3(int a1, char* e, int a3, char* out)
+int ai_StartZunftLevel3(int hasTarget, char* e, int phaseFlag, char* out)
 {
 	char c;
 	char* p;
 	int r;
 
-	if (a3) {
+	if (phaseFlag) {
 		return 0;
 	}
-	if (a1) {
+	if (hasTarget) {
 		return 0;
 	}
 	if (amt_CheckHighOfficeEligibility(e) != 1) {
@@ -8031,7 +8065,7 @@ int ai_ScoreUpgradeZunft(
 	float* o2,
 	int methodIndex,
 	unsigned char* e,
-	int a5,
+	int skip,
 	int* firstResult,
 	int* secondResult
 )
@@ -8061,12 +8095,12 @@ int ai_ScoreUpgradeZunft(
 		return 0;
 	}
 	if (found[0x5c] < gm_RandomMod(0x10) + 0x32) {
-		ai_CalculateMatchingMethodEffects(o1, o2, methodIndex, e, a5, firstResult, secondResult);
+		ai_CalculateMatchingMethodEffects(o1, o2, methodIndex, e, skip, firstResult, secondResult);
 		*o1 = *o1 * 3.0f;
 		*o2 = *o2 * 3.0f;
 		return 1;
 	}
-	return ai_ComputeBaseActionScore(o1, o2, methodIndex, e, a5, firstResult, secondResult);
+	return ai_ComputeBaseActionScore(o1, o2, methodIndex, e, skip, firstResult, secondResult);
 }
 
 /* ADDRESS: GOLDTL 0x004a04b0 */

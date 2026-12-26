@@ -209,8 +209,8 @@ void cm_AppendPacketFieldValue(int, int, int, void*);
 void cm_RequestChangeAttribute(void);
 void cm_RequestCopyEntityData(int, int, int, int);
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
-int he_NotifyFeudDeclared(void*, void*);
-void* he_NotifyFeudEscalated(void*, void*);
+int he_NotifyFeudWarning(void*, void*);
+void* he_NotifyFeudDeclared(void*, void*);
 void he_NotifyFeudEnded(void*, void*);
 extern char* g_889f74;
 extern char* g_7e3f30;
@@ -593,7 +593,7 @@ AI_TURN_ENTITY* ai_UpdateEntityFeud(AI_TURN_ENTITY* entityArg)
 			cm_AppendPacketFieldDelta(1, 1, 0x214, &gm_RelationDeltaMatrix[best][entity->entity_index.u16]);
 			cm_RequestChangeAttribute();
 			cm_RequestCopyEntityData(FEUD_SLOTS[best].entity_id.s32, entity->entity_id.s32, 0, 2);
-			he_NotifyFeudDeclared(entity, &FEUD_SLOTS[best]);
+			he_NotifyFeudWarning(entity, &FEUD_SLOTS[best]);
 		}
 		return 0;
 	}
@@ -674,7 +674,7 @@ AI_TURN_ENTITY* ai_UpdateEntityFeud(AI_TURN_ENTITY* entityArg)
 		}
 		cm_RequestChangeAttribute();
 		if (entity->f_215.u8 + b > 3) {
-			he_NotifyFeudEscalated(entity, other);
+			he_NotifyFeudDeclared(entity, other);
 		}
 		else {
 			other = 0;

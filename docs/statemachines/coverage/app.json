@@ -93,7 +93,7 @@
     "reason": "Directive letter dispatch; the pending article state is in app-io-format-text-article."
   },
   {
-    "functions": ["io_InitDirectInputMouse"],
+    "functions": ["io_InitDirectInput"],
     "verdict": "machine",
     "machine": "app-io-directinput-devices",
     "reason": "Creation and acquisition of the DirectInput mouse and keyboard."

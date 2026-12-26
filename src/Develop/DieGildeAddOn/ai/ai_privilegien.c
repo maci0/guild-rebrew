@@ -580,7 +580,7 @@ int ai_CheckAction02dPredicate(int unused, char* actor)
 /* ADDRESS: GOLDTL 0x004a92c0 */
 /* ADDRESS: GOLDDETL 0x00497600 */
 /* ADDRESS: GOLDDE 0x004a91a0 */
-int ai_PreparePrivBeleidigung(int unused1, char* actor, int ctx, int unused4, char* out)
+int ai_PreparePrivWerbung(int unused1, char* actor, int ctx, int unused4, char* out)
 {
 	unsigned short ids[12];
 	HE_ACTION_RECORD* p;
@@ -710,7 +710,7 @@ int ai_PreparePrivFurchtEinfloessen(int unused1, char* actor, int unused3, int u
 /* ADDRESS: GOLDTL 0x004a9600 */
 /* ADDRESS: GOLDDETL 0x00497940 */
 /* ADDRESS: GOLDDE 0x004a94e0 */
-int ai_PreparePrivWerbung(int unused1, char* actor, int unused3, int unused4, char* out)
+int ai_PreparePrivBeleidigung(int unused1, char* actor, int unused3, int unused4, char* out)
 {
 	int mask;
 	unsigned short targetId;
@@ -1230,7 +1230,7 @@ unsigned int ai_SelectPrivTarget(int unused0, int entity, int unused2, char* req
 	}
 	switch (id) {
 	case 0:
-		r = ai_PreparePrivBeleidigung(unused0, entity, &rec, request, extraOut);
+		r = ai_PreparePrivWerbung(unused0, (char*) entity, (int) &rec, (int) request, (char*) extraOut);
 		break;
 	case 3:
 		r = ai_PreparePriv0x03(unused0, entity, &rec, request, extraOut);
@@ -1242,7 +1242,7 @@ unsigned int ai_SelectPrivTarget(int unused0, int entity, int unused2, char* req
 		r = ai_PreparePrivFurchtEinfloessen(unused0, entity, &rec, request, extraOut);
 		break;
 	case 8:
-		r = ai_PreparePrivWerbung(unused0, entity, &rec, request, extraOut);
+		r = ai_PreparePrivBeleidigung(unused0, (char*) entity, (int) &rec, (int) request, (char*) extraOut);
 		break;
 	}
 	return r;

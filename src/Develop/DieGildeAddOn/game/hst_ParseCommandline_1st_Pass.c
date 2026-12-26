@@ -645,11 +645,11 @@ int hst_HandleStrafeKerker(int*, int, char*);
 int hst_CmdAmtstraegerInventarPlus(int, int, char*);
 int hst_HandleGesetz(int, int, char*);
 int hst_HandleGesetzRel(int, int, char*);
-int cm_ParseChurchDebugArgument(int, int, char*);
+int hst_HandleFaithChange(int, int, char*);
 int hst_HandleAufruhr(void);
 int hst_HandleGildensitzeBrach(int, int, char*);
 int hst_AdjustMarketCategoryPrices(int, int, char*);
-int he_ScheduleSellObjektForPersons(void);
+int hst_HandleMercenaryPlunder(void);
 int hst_CmdSoeldnerMarodieren(void);
 int hst_CmdFernhandelRaubritter(int, int, char*);
 int hst_SendPlayerRoundNotice(void);
@@ -679,11 +679,11 @@ void* hst_CommandCallbacks[27] = {
 	(void*) hst_CmdAmtstraegerInventarPlus,
 	(void*) hst_HandleGesetz,
 	(void*) hst_HandleGesetzRel,
-	(void*) cm_ParseChurchDebugArgument,
+	(void*) hst_HandleFaithChange,
 	(void*) hst_HandleAufruhr,
 	(void*) hst_HandleGildensitzeBrach,
 	(void*) hst_AdjustMarketCategoryPrices,
-	(void*) he_ScheduleSellObjektForPersons,
+	(void*) hst_HandleMercenaryPlunder,
 	(void*) hst_CmdSoeldnerMarodieren,
 	(void*) hst_CmdFernhandelRaubritter,
 	(void*) hst_SendPlayerRoundNotice,

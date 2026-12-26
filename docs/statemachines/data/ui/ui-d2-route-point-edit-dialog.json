@@ -154,7 +154,7 @@
       "event": "frame",
       "guard": "clicked == 3",
       "calls": [
-        "d2_SetGroupVisibility"
+        "d2_SetFormControlsEnabled"
       ],
       "src": "d2_EditRoutePointDialog:169",
       "doc": "An upper slot icon was clicked."
@@ -165,7 +165,7 @@
       "guard": "ware_changed",
       "calls": [
         "d2_DestroyElementTriple",
-        "d2_SetGroupVisibility"
+        "d2_SetFormControlsEnabled"
       ],
       "src": "d2_EditRoutePointDialog:178",
       "doc": "The new ware is stored and the slot's three widgets are destroyed, so the next frame recreates them for the new ware."
@@ -175,7 +175,7 @@
       "to": "open",
       "guard": "!ware_changed",
       "calls": [
-        "d2_SetGroupVisibility"
+        "d2_SetFormControlsEnabled"
       ],
       "src": "d2_EditRoutePointDialog:177",
       "doc": "The same ware was picked; the slot is left as it was."
@@ -186,7 +186,7 @@
       "event": "frame",
       "guard": "clicked == 4",
       "calls": [
-        "d2_SetGroupVisibility"
+        "d2_SetFormControlsEnabled"
       ],
       "src": "d2_EditRoutePointDialog:168",
       "doc": "A lower slot icon was clicked."
@@ -195,7 +195,7 @@
       "from": "choosing-lower",
       "to": "open",
       "calls": [
-        "d2_SetGroupVisibility"
+        "d2_SetFormControlsEnabled"
       ],
       "src": "d2_EditRoutePointDialog:183",
       "doc": "The chosen ware is stored in the lower slot. The slot widgets are not destroyed, so a slot that already had widgets keeps them for the old ware until the dialog is reopened."
@@ -228,7 +228,7 @@
       "calls": [
         "d2_GetControlValue",
         "d2_DestroyForm",
-        "d2_SetGroupVisibility"
+        "d2_SetFormControlsEnabled"
       ],
       "src": "d2_EditRoutePointDialog:217",
       "doc": "Every slot with widgets copies its slider value into the stop's quantity, then the form is destroyed."
@@ -239,7 +239,7 @@
       "event": "closed",
       "calls": [
         "d2_DestroyForm",
-        "d2_SetGroupVisibility"
+        "d2_SetFormControlsEnabled"
       ],
       "src": "d2_EditRoutePointDialog:229",
       "doc": "The freed stop is not written to because route_point is 0 after the marker rebuild loop."

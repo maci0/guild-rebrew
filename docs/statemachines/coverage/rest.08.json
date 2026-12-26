@@ -270,7 +270,7 @@
     "reason": "Hides or shows the trial duel HUD form, forcing hide while cut_SkipMode is set (the 0.0f store writes 0)."
   },
   {
-    "functions": ["d2_SetGroupVisibility"],
+    "functions": ["d2_SetFormControlsEnabled"],
     "verdict": "stateless",
     "reason": "For a used form, sets the disabled flag of every control in each of its windows to the inverse of flag and stores flag in the form record."
   },

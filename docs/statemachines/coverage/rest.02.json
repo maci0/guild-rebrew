@@ -980,7 +980,7 @@
     "reason": "Modal wait registered as frame handler: ends its level through d2_DialogCloseRequested after secs/14 game ticks or on a right click (calling the abort callback), updating floating texts and player names each frame."
   },
   {
-    "functions": ["cut_WaitSeconds"],
+    "functions": ["cut_WaitMilliseconds"],
     "verdict": "part-of",
     "machine": "app-frame-handler-stack",
     "reason": "Modal wait registered as frame handler that requests its level to close after secs/14 game ticks, updating floating texts and player names each frame; skipped in skip mode."

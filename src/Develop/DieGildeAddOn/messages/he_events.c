@@ -912,7 +912,7 @@ void gm_AddTime(void* clock, int arg2, int arg3, int arg4);
 extern char str_empty[];
 char* gm_QueryEntities(int, int, int, int, int);
 int gm_GetElapsedMinutes(pos14_7f4c00*, pos14_7f4c00*);
-void cm_RequestJoinLeaveElection(int*);
+void cm_RequestRegularsTableAction(int*);
 void cm_RequestAllocThemaPredigt(int, struct target7);
 void cm_RequestMoveCredits(int, int, unsigned char, int);
 int ai_SelectThemaPredigt(PredigtEntityRecord*, int);
@@ -1965,7 +1965,7 @@ void he_RunElectionCampaign(char* o)
 		loc[1] = none;
 		loc[2] = *(int*) (action + 1);
 		cm_SendLogAction("stammtisch clear HE");
-		cm_RequestJoinLeaveElection(loc);
+		cm_RequestRegularsTableAction(loc);
 		cm_SendTraceEnd("stammtisch clear HE");
 		*(int*) (o + 0xc0) = *(int*) (o + 0xc0) + 1;
 	}

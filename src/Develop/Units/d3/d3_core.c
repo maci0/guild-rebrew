@@ -7951,7 +7951,7 @@ void d3_SetViewportAndProjection(
 
 /* ADDRESS: GOLDTL 0x00436f70 */
 /* ADDRESS: GOLDDETL 0x00430490 */
-void d3_SetFogEnabled(char on)
+void d3_SetZEnableMode(char on)
 {
 	if (((void**) d3_Direct3DDevice8) != 0 && (d3d_CapsRasterCaps & 0x40000) != 0 &&
 		on != (*(char*) &d3_WBufferEnabled)) {
@@ -11050,7 +11050,7 @@ void d3_InvalidateSceneRenderCache(unsigned char a)
 		(void*) (unsigned int) a
 	);
 	if (*(void**) &d3_ActiveSky != 0) {
-		d3_ResetSkyDomeNormals(*(void**) &d3_ActiveSky, 0);
+		d3_InvalidateSkyGrid(*(void**) &d3_ActiveSky, 0);
 	}
 	if (*(char**) &d3_CurrentFloor != 0) {
 		(*(D3_FLOOR_GOLD**) &d3_CurrentFloor)->renderFlags.c |= 1;
@@ -11082,7 +11082,7 @@ void d3_InvalidateSceneRenderCache(unsigned char a)
 		(void*) (unsigned int) a
 	);
 	if (d3_ActiveSky != 0) {
-		d3_ResetSkyDomeNormals((char*) d3_ActiveSky, 0);
+		d3_InvalidateSkyGrid((char*) d3_ActiveSky, 0);
 	}
 	if (((char*) d3_CurrentFloor) != 0) {
 		((D3_FLOOR_TL*) d3_CurrentFloor)->renderFlags |= 1;
@@ -11167,7 +11167,7 @@ void d3_SetNodeScaleXYZ(int scene_node, int scale_x, int scale_y, int scale_z)
 
 /* ADDRESS: GOLDDETL 0x00431db0 */
 /* ADDRESS: GOLDDE 0x0043b820 */
-void d3_SetObjectPosition(char* o, int* v)
+void d3_SetObjectOffset(char* o, int* v)
 {
 	d3_InvalidateSubTreeFlags((int) o, 1);
 	d3_TraverseSceneObjects((char*) d3_ActiveScene, o, 0xc0, (void (*)(char*)) d3_ClearAuxSlotState);
@@ -11192,7 +11192,7 @@ void d3_SetObjectPositionXYZ(int a, int b, int c, int d)
 	t.a = b;
 	t.b = c;
 	t.c = d;
-	d3_SetObjectPosition((char*) a, (int*) &t);
+	d3_SetObjectOffset((char*) a, (int*) &t);
 }
 
 /* --- d3_SetObjectRotation.c --- */
@@ -11403,7 +11403,7 @@ extern char d3_HardwareAvailable;
 extern char d3_Initialized;
 
 void d3_ResetFloorTileCache(void);
-void d3_ResetSkyDomeNormals(char*, char);
+void d3_InvalidateSkyGrid(char*, char);
 void UpdateSceneLighting(unsigned char);
 
 /* Inferred name; switches between hardware and software scene rendering. */
@@ -11423,7 +11423,7 @@ void d3_SetHardwareRendering(int enabled)
 		}
 		d3_ResetFloorTileCache();
 		if (d3_ActiveSky != 0) {
-			d3_ResetSkyDomeNormals((char*) d3_ActiveSky, 1);
+			d3_InvalidateSkyGrid((char*) d3_ActiveSky, 1);
 		}
 	}
 	else {
@@ -11567,7 +11567,7 @@ extern int g_1042324;
 extern char d3_AnimListEndSentinel[];
 extern char d3_Universes[64][992];
 
-void d3_SetFogEnabled(char on);
+void d3_SetZEnableMode(char on);
 void d3_SetViewport(float, float, float, float, float, float, float, int, int);
 #endif
 
@@ -11882,7 +11882,7 @@ char d3_Init(D3C_52_D3_INIT_CONFIG* cfg, int window, int instance)
 	d3_CurrentTick = 0;
 	d3_InitTextures(d3_InitConfig.a18, d3_InitConfig.a1c);
 	d3_ResetRenderStates((unsigned char*) d3_DefaultRenderStateFlags);
-	d3_SetFogEnabled(1);
+	d3_SetZEnableMode(1);
 	d3_FogColor = 0;
 	d3_TextureMipSkip = d3_InitConfig.b34;
 	d3_SetFloorRenderFlags(d3_InitConfig.b30, d3_InitConfig.b28);
@@ -13877,7 +13877,7 @@ typedef struct D3_ANIM_OBJ {
 /* ADDRESS: GOLDTL 0x0043a720 */
 /* ADDRESS: GOLDDETL 0x004334e0 */
 /* ADDRESS: GOLDDE 0x0043d6c0 */
-char d3_StartChildAnimByName(D3_ANIM_OBJ* o, char* name)
+char d3_AttachChildToParentPoint(D3_ANIM_OBJ* o, char* name)
 {
 	D3_ANIM_OBJ* p;
 	D3_ANIM_LIST* l;
@@ -14857,7 +14857,7 @@ typedef struct Terrain Terrain;
 void d3_RenderFloorTerrain(Terrain* terrain);
 int d3_UpdateFloorVisibility();
 void d3_BeginScenePass(unsigned char fog, int color, char light);
-void d3_CollectSceneLights(int ctx, unsigned char mask);
+void d3_CollectSceneRenderLists(int ctx, unsigned char mask);
 void d3_UpdateSceneLightFlickers(void);
 void d3_SelectActiveObjectLights(float a, float b, char* c, void* d, void* e);
 int d3_RenderPlanarReflections();
@@ -14931,7 +14931,7 @@ void d3_RenderScene(unsigned int pass, int update_animated_materials)
 			d3_UpdateFloorVisibility(*(int*) &d3_CurrentFloor);
 		}
 		*(int*) &d3_PlanarReflectionTarget = 0;
-		d3_CollectSceneLights(*(int*) &d3_ActiveCamera, d3_RenderQualityFlags.shadows != 0);
+		d3_CollectSceneRenderLists(*(int*) &d3_ActiveCamera, d3_RenderQualityFlags.shadows != 0);
 		if ((char) update_animated_materials) {
 			d3_UpdateSceneLightFlickers();
 		}

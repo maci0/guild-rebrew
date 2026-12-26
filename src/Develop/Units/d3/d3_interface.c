@@ -933,7 +933,7 @@ extern int g_fb9904;
 extern int g_fb9908;
 extern int g_6334a0;
 extern int g_fc2dc8;
-extern unsigned int g_6339dc;
+extern unsigned int d3_EvictManagedTexturesCounter;
 void d3_FreeObjectLightNodes(void);
 void* d3sm_CreateMap(int, int, int);
 #endif
@@ -1013,7 +1013,7 @@ char d3_RenderSubViewFlag = 0;
 char d3_SceneContextSwitched = 0;
 
 #if defined(REBREW_GOLD)
-unsigned int g_6339dc = 0;
+unsigned int d3_EvictManagedTexturesCounter = 0;
 #endif
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
@@ -2090,7 +2090,7 @@ char d3_SelectSceneContext(int index, char force)
 		d3_SceneContextSwitched = 0;
 		if (g_633450 != 0) {
 			if (d3d_D3D != 0 && d3_SceneRenderLock <= 0) {
-				if ((g_6339dc++ & 0xf) == 0) {
+				if ((d3_EvictManagedTexturesCounter++ & 0xf) == 0) {
 					d3d_LastResult = (*(int(__stdcall**)(void*))(*(char**) d3d_D3D + 0x2c))(d3d_D3D);
 					if (d3d_LastResult != 0) {
 						d3d_LogResultError(
@@ -3108,7 +3108,7 @@ float d3_ComputeYawToTarget(char* obj, float* target)
 	float s;
 	float c;
 
-	d3_TransformToObjectSpace(obj, d3_UnitAxisVectors, a);
+	d3_TransformToWorldSpace(obj, d3_UnitAxisVectors, a);
 	d3_TransformPoint(obj, obj + 0x4c, pos);
 	a[0] -= pos[0];
 	a[2] -= pos[2];

@@ -26,7 +26,7 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "1 when cm_RequestReduceLifespan was sent in this step."
+      "doc": "1 when cm_RequestFightPoisonDamage was sent in this step."
     },
     {
       "name": "set_value",
@@ -100,7 +100,7 @@
       "calls": [
         "gm_LookupWeaponSpec",
         "cut_RandMod",
-        "cm_RequestReduceLifespan"
+        "cm_RequestFightPoisonDamage"
       ],
       "src": "0x004cf0a7",
       "doc": "A period passed, so the character loses lifespan and the countdown steps down."
@@ -115,7 +115,7 @@
       "calls": [
         "gm_LookupWeaponSpec",
         "cut_RandMod",
-        "cm_RequestReduceLifespan"
+        "cm_RequestFightPoisonDamage"
       ],
       "src": "0x004cf0a7",
       "doc": "A period passed, so the character loses lifespan again and the countdown steps down."
@@ -138,7 +138,7 @@
         "damage = 1"
       ],
       "calls": [
-        "cm_RequestReduceLifespan"
+        "cm_RequestFightPoisonDamage"
       ],
       "doc": "Follows from the code for a start value of 1: stored as 0 and a request with stage 0 is sent.",
       "src": "0x004cf04f"

@@ -30,7 +30,7 @@
       "basis": "native"
     },
     {
-      "function": "ai_RebalanceCityStock",
+      "function": "ai_MeisterTradeFernEinkaufByRecipe",
       "module": "GOLDTL",
       "va": "0x0048cdb0",
       "status": "RELOC",
@@ -197,7 +197,7 @@
     }
   ],
   "notes": [
-    "Gate and increment sites in GOLDTL: ai_MeisterTrade 0x48b190 and 0x48b1b1, ai_MeisterTradeAllgemein 0x48c51a and 0x48c53b, ai_MeisterTradeFernEinkauf 0x48cd49 and 0x48cd74, ai_RebalanceCityStock 0x48d59e and 0x48d5c9. The skip byte is written at 0x48a17b, 0x48b75f, 0x48c707 and 0x48ceff, before the cart is unloaded.",
+    "Gate and increment sites in GOLDTL: ai_MeisterTrade 0x48b190 and 0x48b1b1, ai_MeisterTradeAllgemein 0x48c51a and 0x48c53b, ai_MeisterTradeFernEinkauf 0x48cd49 and 0x48cd74, ai_MeisterTradeFernEinkaufByRecipe 0x48d59e and 0x48d5c9. The skip byte is written at 0x48a17b, 0x48b75f, 0x48c707 and 0x48ceff, before the cart is unloaded.",
     "A byte scan of the GOLDTL image for the address 0x100b0a4 finds only these four reads. No instruction writes ai_MeisterTradeAbortFlag through an absolute address, and the address lies in the zero filled part of .data, so the flag starts at 0. A write through a computed pointer cannot be ruled out and was not searched for.",
     "The other absolute references to ai_DispatchedTradeCount are the read in he_CountActiveTradeActions (0x47d212) and the reset in cm_ExAdvanceGameTick (0x4c94dd).",
     "The skip formula comes from he_CountActiveTradeActions:12 and ai_GetMaxActiveTradeActions, both byte matched. The simulator uses integer arithmetic for the float product population * 0.006.",

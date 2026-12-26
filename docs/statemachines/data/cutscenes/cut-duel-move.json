@@ -9,7 +9,7 @@
   "stateVar": "d[0x94]",
   "sources": [
     {
-      "function": "cut_PlayDuelIntroMove",
+      "function": "cut_RunDuelTurn",
       "module": "GOLDTL",
       "va": "0x004e0210",
       "basis": "source"
@@ -176,7 +176,7 @@
       "to": "done",
       "event": "play",
       "guard": "over",
-      "src": "cut_PlayDuelIntroMove:9",
+      "src": "cut_RunDuelTurn:9",
       "doc": "The duel is already over, so nothing happens."
     },
     {
@@ -186,7 +186,7 @@
       "calls": [
         "gm_FindPlayerById"
       ],
-      "src": "cut_PlayDuelIntroMove:13",
+      "src": "cut_RunDuelTurn:13",
       "doc": "The duellist acts."
     },
     {
@@ -196,7 +196,7 @@
       "calls": [
         "ch_CreateQueuedAction"
       ],
-      "src": "cut_PlayDuelIntroMove:22",
+      "src": "cut_RunDuelTurn:22",
       "doc": "He wants to end it."
     },
     {
@@ -209,14 +209,14 @@
       "calls": [
         "gm_GetEntitySkill"
       ],
-      "src": "cut_PlayDuelIntroMove:38",
+      "src": "cut_RunDuelTurn:38",
       "doc": "He avoids the next bullet."
     },
     {
       "from": "route",
       "to": "dodge",
       "guard": "choice == 3",
-      "src": "cut_PlayDuelIntroMove:45",
+      "src": "cut_RunDuelTurn:45",
       "doc": "He moves clumsily and gains nothing."
     },
     {
@@ -229,20 +229,20 @@
       "calls": [
         "gm_GetEntitySkill"
       ],
-      "src": "cut_PlayDuelIntroMove:75",
+      "src": "cut_RunDuelTurn:75",
       "doc": "The insult hits home and the opponent trembles with rage."
     },
     {
       "from": "route",
       "to": "taunt",
       "guard": "choice == 2",
-      "src": "cut_PlayDuelIntroMove:82",
+      "src": "cut_RunDuelTurn:82",
       "doc": "The opponent only laughs."
     },
     {
       "from": "route",
       "to": "pause",
-      "src": "cut_PlayDuelIntroMove:93",
+      "src": "cut_RunDuelTurn:93",
       "doc": "He made no choice and stands still."
     },
     {
@@ -295,21 +295,21 @@
       "from": "taunt",
       "to": "pause",
       "event": "end",
-      "src": "cut_PlayDuelIntroMove:93",
+      "src": "cut_RunDuelTurn:93",
       "doc": "The words have been said."
     },
     {
       "from": "dodge",
       "to": "pause",
       "event": "end",
-      "src": "cut_PlayDuelIntroMove:93",
+      "src": "cut_RunDuelTurn:93",
       "doc": "He stands still again."
     },
     {
       "from": "pause",
       "to": "done",
       "event": "end",
-      "src": "cut_PlayDuelIntroMove:93",
+      "src": "cut_RunDuelTurn:93",
       "doc": "Four ticks later the next action may begin."
     }
   ],

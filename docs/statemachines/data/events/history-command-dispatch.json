@@ -110,7 +110,7 @@
       "basis": "source"
     },
     {
-      "function": "cm_ParseChurchDebugArgument",
+      "function": "hst_HandleFaithChange",
       "module": "GOLDTL",
       "va": "0x004b0e80",
       "basis": "source"
@@ -134,7 +134,7 @@
       "basis": "source"
     },
     {
-      "function": "he_ScheduleSellObjektForPersons",
+      "function": "hst_HandleMercenaryPlunder",
       "module": "GOLDTL",
       "va": "0x004b1740",
       "basis": "source"
@@ -700,10 +700,10 @@
         "executed = executed + 1"
       ],
       "calls": [
-        "cm_ParseChurchDebugArgument"
+        "hst_HandleFaithChange"
       ],
       "doc": "The word GLAUBENSWECHSEL calls its handler. The text after the name is passed on as its argument.",
-      "src": "cm_ParseChurchDebugArgument:1"
+      "src": "hst_HandleFaithChange:1"
     },
     {
       "from": "lookup",
@@ -752,10 +752,10 @@
         "executed = executed + 1"
       ],
       "calls": [
-        "he_ScheduleSellObjektForPersons"
+        "hst_HandleMercenaryPlunder"
       ],
       "doc": "The word SOELDNER_PLUENDERN calls its handler. The text after the name is passed on as its argument.",
-      "src": "he_ScheduleSellObjektForPersons:1"
+      "src": "hst_HandleMercenaryPlunder:1"
     },
     {
       "from": "lookup",

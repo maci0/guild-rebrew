@@ -12652,7 +12652,7 @@ void d3_UpdateObjectLighting(char*);
 int d2_CreateRenderableForm(int, int, int);
 /* removed conflicting: void d2_CaptureFormPageTextures(int, void*, void*); */
 void d2_RenderFormToTextures(int);
-void d2_SetGroupVisibility(int, int);
+void d2_SetFormControlsEnabled(int, int);
 void d3_SetZEnable(int);
 /* removed dup: SOUND_VOICE* sb_PlayVoice(char*, const char*, int, int, int, int, int); */
 extern int d3snd_BookSampleBank;
@@ -12713,7 +12713,7 @@ char* d2_OpenJournalBook(int model, char* parent, signed char count, ...)
 		d2_CaptureFormPageTextures(((int*) (((char*) book) + 0x228))[i], upper, lower);
 		d2_RenderFormToTextures(((int*) (((char*) book) + 0x228))[i]);
 		if (i > 2) {
-			d2_SetGroupVisibility(((int*) (((char*) book) + 0x228))[i], 0);
+			d2_SetFormControlsEnabled(((int*) (((char*) book) + 0x228))[i], 0);
 		}
 	}
 	va_end(ap);
@@ -12742,7 +12742,7 @@ extern D2_FORM_RECORD d2_Forms[];
 /* removed conflicting: extern void d3_SetObjectVisible(int object, int on); */
 /* removed conflicting: extern int d3_CreateSceneModelObject(int parent, int position, int rotation, int id); */
 extern int d2_CreateRenderableForm(int x, int y, int formName);
-extern void d3_SetFogEnabled(int on);
+extern void d3_SetZEnableMode(int on);
 /* removed conflicting: extern void sb_PlayVoice(int bank, char* name, int loop, int pan, int vol, int fade_in, int repeat_interval); */
 
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x51d530: addresses read from its body (D18) */
@@ -12838,7 +12838,7 @@ int* d2_OpenJournalBook(unsigned int sceneObjectName, int createModelInstance, c
 			}
 			d2_RenderFormToTextures(*formHandleSlot);
 			if (renderedPageIndex > 2) {
-				d2_SetGroupVisibility(*formHandleSlot, 0);
+				d2_SetFormControlsEnabled(*formHandleSlot, 0);
 			}
 			renderedPageIndex = tmp;
 			formHandleSlot = formHandleSlot + 1;
@@ -12847,7 +12847,7 @@ int* d2_OpenJournalBook(unsigned int sceneObjectName, int createModelInstance, c
 finish:
 	if ((unsigned char) (*(int*) &d3_WBufferEnabled) != 0) {
 		*((char*) journalBook + 0x272) = (*(int*) &d3_WBufferEnabled);
-		d3_SetFogEnabled(0);
+		d3_SetZEnableMode(0);
 	}
 	sb_PlayVoice((void*) d3snd_BookSampleBank, "Aufklappen_s", 1, 0x3f, 0x7f, 0, 0);
 	return journalBook;
@@ -12869,7 +12869,7 @@ void d3_UpdateObjectLighting(char*);
 int d2_CreateRenderableForm(int, int, int);
 /* removed conflicting: void d2_CaptureFormPageTextures(int, void*, void*); */
 void d2_RenderFormToTextures(int);
-void d2_SetGroupVisibility(int, int);
+void d2_SetFormControlsEnabled(int, int);
 void d3_SetZEnable(int);
 /* removed dup: SOUND_VOICE* sb_PlayVoice(char*, const char*, int, int, int, int, int); */
 extern int d3snd_BookSampleBank;
@@ -12948,7 +12948,7 @@ void d3_RemoveObjectAnim(char* o);
 /* removed conflicting: void d3_SetObjectVisible(char* o, int v); */
 
 void d2_DestroyForm(int h);
-void d3_SetFogEnabled(int v);
+void d3_SetZEnableMode(int v);
 /* removed conflicting: void sb_PlayVoice(int h, char* s, int a, int b, int c, int d, int e); */
 
 /* ADDRESS: GOLDDETL 0x0051d820 */
@@ -12987,7 +12987,7 @@ void d3_CloseBookPagerDialog(Pager* p)
 			d2_DestroyElement(p->cb_b);
 		}
 		if (p->sound != 0) {
-			d3_SetFogEnabled(1);
+			d3_SetZEnableMode(1);
 		}
 		m_FreeTracked(p);
 		sb_PlayVoice((void*) d3snd_BookSampleBank, "Zuklappen_s", 1, 0x3f, 0x7f, 0, 0);
@@ -13022,7 +13022,7 @@ void d2_UpdatePagedPanel(Panel* panel)
 	}
 	for (i = 0; i < panel->count; i++) {
 		if (i < panel->first || i > panel->first + 1) {
-			d2_SetGroupVisibility(panel->items[i], 0);
+			d2_SetFormControlsEnabled(panel->items[i], 0);
 		}
 	}
 	if (panel->owner1 != -1 && d2_CurrentElementId == panel->owner1 && io_LeftButtonClicked != 0) {
@@ -13165,11 +13165,11 @@ int d2_TurnBookPages(void* book_ptr, signed char dir)
 			sprintf(top, "Buch_Seite%i_oben_ns_nm", (i & 3) + 1);
 			sprintf(bottom, "Buch_Seite%i_unten_ns_nm", (i & 3) + 1);
 			d2_SetFormTextures(book->widgets[i], top, bottom);
-			d2_SetGroupVisibility(book->widgets[i], 1);
+			d2_SetFormControlsEnabled(book->widgets[i], 1);
 		}
 		else {
 			d2_SetFormTextures(book->widgets[i], &(*str_empty), &(*str_empty));
-			d2_SetGroupVisibility(book->widgets[i], 0);
+			d2_SetFormControlsEnabled(book->widgets[i], 0);
 		}
 	}
 	if (dir > 0) {
@@ -13236,11 +13236,11 @@ int d2_TurnBookPages(void* b_ptr, signed char dir)
 			sprintf(top, "Buch_Seite%i_oben_ns_nm", (i & 3) + 1);
 			sprintf(bottom, "Buch_Seite%i_unten_ns_nm", (i & 3) + 1);
 			d2_SetFormTextures(b->widgets[i], top, bottom);
-			d2_SetGroupVisibility(b->widgets[i], 1);
+			d2_SetFormControlsEnabled(b->widgets[i], 1);
 		}
 		else {
 			d2_SetFormTextures(b->widgets[i], &(*str_empty), &(*str_empty));
-			d2_SetGroupVisibility(b->widgets[i], 0);
+			d2_SetFormControlsEnabled(b->widgets[i], 0);
 		}
 	}
 	if (dir > 0) {
@@ -14498,7 +14498,7 @@ extern int d3snd_ThunderSampleBank;
 extern float d3snd_AmbientVolumeScale;
 
 void d3_RenderRainLines();
-void d3_RenderSnowLines();
+void d3_UpdateAndRenderSnow();
 /* removed conflicting: unsigned short gm_RandomMod(int); */
 /* removed conflicting: int sb_PlayVoice(int, char*, int, int, int, int, int); */
 
@@ -14510,7 +14510,7 @@ void d3_UpdateLightningAndThunder(void)
 		d3_RenderRainLines(gm_HourlyWeatherSlots.rain_effect);
 	}
 	if (gm_HourlyWeatherSlots.snow_effect != 0) {
-		d3_RenderSnowLines(gm_HourlyWeatherSlots.snow_effect);
+		d3_UpdateAndRenderSnow(gm_HourlyWeatherSlots.snow_effect);
 	}
 	if (gm_HourlyWeatherSlots.samples.weather_variant_by_hour[(unsigned short) (*(int*) &gm_GameTimeHour)] != 0) {
 		if (gm_RandomMod(300) == 0 ||

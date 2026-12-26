@@ -75,7 +75,7 @@
       "d3_ReleaseSkyDomeBuffers",
       "d3_RemoveSkyLayer",
       "d3_RenderSkyLayer",
-      "d3_ResetSkyDomeNormals",
+      "d3_InvalidateSkyGrid",
       "d3_SetSkyLayerScrollSpeed",
       "d3_SetSkyLayerTexture",
       "d3_SetSkyLayerTransition",
@@ -155,7 +155,7 @@
     "machine": "d3-camera-animation"
   },
   {
-    "functions": ["d3_StartChildAnimByName"],
+    "functions": ["d3_AttachChildToParentPoint"],
     "verdict": "machine",
     "machine": "d3-child-anim-pose"
   },
@@ -231,7 +231,7 @@
       "d3_InitLensFlareParticles",
       "d3_InitSnowMipMaps",
       "d3_RenderRainLines",
-      "d3_RenderSnowLines",
+      "d3_UpdateAndRenderSnow",
       "d3_ResetParticleEmitter",
       "d3_SetRainEffectOptions",
       "d3_SetSnowEffectOptions",

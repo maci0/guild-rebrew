@@ -79,7 +79,7 @@
       "calls": [
         "d3_TraverseSceneObjects(d3_CleanupObjectAuxSlots)",
         "d3_ResetFloorTileCache",
-        "d3_ResetSkyDomeNormals",
+        "d3_InvalidateSkyGrid",
         "d3_InvalidateSceneRenderCache",
         "d3_ReloadAllTextures",
         "UpdateSceneLighting"
@@ -95,7 +95,7 @@
       "calls": [
         "d3_TraverseSceneObjects(d3_CleanupObjectAuxSlots)",
         "d3_ResetFloorTileCache",
-        "d3_ResetSkyDomeNormals"
+        "d3_InvalidateSkyGrid"
       ],
       "doc": "A repeated request still cleans the aux slots and resets the floor tile and sky dome caches, but textures are not reloaded because the value did not change.",
       "src": "d3_SetHardwareRendering:7"

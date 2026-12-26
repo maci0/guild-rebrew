@@ -162,7 +162,7 @@ extern HWND dd_DriverCombo;
 extern HWND dd_DeviceCombo;
 extern DD_DRIVER dd_Drivers[];
 /* bits per pixel */
-extern unsigned int g_14635a4;
+extern unsigned int dd_PixelFormatCode;
 extern void* g_631208;
 extern void* g_631210;
 extern unsigned char g_631220;
@@ -179,17 +179,17 @@ extern unsigned char dd_GreenBits;
 extern unsigned char dd_BlueBits;
 extern unsigned int dd_HalfMaskPair;
 extern unsigned int dd_HalfMaskHigh;
-extern unsigned int g_1463568;
-extern unsigned int g_146357c;
+extern unsigned int dd_BytesPerPixel;
+extern unsigned int dd_SurfacePitchBytes;
 extern unsigned int g_1463588;
-extern unsigned int g_1464fa0;
-extern unsigned int g_1464fb4;
+extern unsigned int dd_ActiveBytesPerPixel;
+extern unsigned int dd_SurfaceBitDepth;
 extern unsigned int g_14661a0;
 extern unsigned int g_14635ac;
-extern void* g_14635a0;
+extern void* dd_BackbufferBottomRow;
 extern void* g_1463590;
 extern void* g_1463584;
-extern int g_1464fac;
+extern int dd_SoftwarePitchBytes;
 extern int g_1463598;
 extern unsigned char g_1464fc4;
 extern unsigned char g_1463581;
@@ -251,13 +251,13 @@ char DialogArgument4 = 0;
 unsigned char dd_HasMode800x600 = 0;
 unsigned char dd_HasMode1024x768 = 0;
 unsigned char dd_HasMode1152x864 = 0;
-unsigned int g_1463568;
+unsigned int dd_BytesPerPixel;
 int dd_ComResult;
 unsigned char dd_RedBits;
 HWND dd_Window;
 unsigned char dd_GreenShift;
 unsigned char dd_RedShift;
-unsigned int g_146357c;
+unsigned int dd_SurfacePitchBytes;
 unsigned char dd_GreenBits;
 unsigned char dd_GreenLoss;
 void* dd_SoftwareBuffer;
@@ -265,19 +265,19 @@ int dd_SurfacePitch;
 int dd_SoftwareBufferSize;
 void* dd_LockedPixels;
 unsigned int dd_BlueMask;
-void* g_14635a0;
-unsigned int g_14635a4;
+void* dd_BackbufferBottomRow;
+unsigned int dd_PixelFormatCode;
 unsigned int dd_HalfMaskHigh;
 int dd_DisplayMode;
 int dd_DriverCount;
 char dd_SoftwareClipRect[16];
 DD_DEVICE dd_Devices[8];
-unsigned int g_1464fa0;
+unsigned int dd_ActiveBytesPerPixel;
 unsigned int dd_RedMask;
 int dd_DeviceCount;
-int g_1464fac;
+int dd_SoftwarePitchBytes;
 unsigned int dd_GreenMask;
-unsigned int g_1464fb4;
+unsigned int dd_SurfaceBitDepth;
 unsigned int dd_HalfMaskPair;
 unsigned char dd_BlueShift;
 unsigned char dd_BlueBits;
@@ -2301,7 +2301,7 @@ char dd_InitDisplayMode(
 	g_1463590 = 0;
 	g_1464fc0 = 0;
 	g_1463584 = 0;
-	g_14635a0 = 0;
+	dd_BackbufferBottomRow = 0;
 	d3_ScreenWidth = width;
 	d3_ScreenHeight = height;
 	dd_RedShift = dd_GreenShift = dd_BlueShift = 0;
@@ -2313,9 +2313,9 @@ char dd_InitDisplayMode(
 	}
 	g_631222 = 0;
 	g_631223 = 0;
-	g_1463568 = rounded_bits / 8;
-	g_1464fac = g_1463568 * width;
-	dd_SoftwareBufferSize = g_1464fac * height;
+	dd_BytesPerPixel = rounded_bits / 8;
+	dd_SoftwarePitchBytes = dd_BytesPerPixel * width;
+	dd_SoftwareBufferSize = dd_SoftwarePitchBytes * height;
 	g_631220 = dd_HasMmx();
 	dd_HasMode800x600 = 0;
 	dd_HasMode1024x768 = 0;
@@ -2711,10 +2711,10 @@ char dd_InitDisplayMode(
 #endif
 		}
 		if (bitmap.bmiHeader.biHeight > 0) {
-			g_14635a0 = (char*) g_1463584 + (height - 1) * g_1464fac;
+			dd_BackbufferBottomRow = (char*) g_1463584 + (height - 1) * dd_SoftwarePitchBytes;
 		}
 		else {
-			g_14635a0 = 0;
+			dd_BackbufferBottomRow = 0;
 		}
 		switch (bits_per_pixel) {
 		case 24:
@@ -2840,7 +2840,7 @@ char dd_InitDisplayMode(
 	}
 	g_1463588 = 0;
 	g_14661a0 = 0;
-	g_14635a4 = (8 - g_14650e4) * 100 + (8 - g_1463581) * 10 + (8 - g_1464fc4);
+	dd_PixelFormatCode = (8 - g_14650e4) * 100 + (8 - g_1463581) * 10 + (8 - g_1464fc4);
 	mask = (((1 << (7 - g_1464fc4)) - 1) << dd_BlueShift) + (((1 << (7 - g_1463581)) - 1) << dd_GreenShift) +
 		   (((1 << (7 - g_14650e4)) - 1) << dd_RedShift);
 	dd_HalfMaskPair = (mask << 16) | mask;
@@ -2873,12 +2873,12 @@ void* dd_LockPrimarySurface(void* surface)
 locked:
 	pixel_depth = surface_desc[21];
 	pitch_bytes = surface_desc[4];
-	g_1464fb4 = pixel_depth;
-	g_146357c = pitch_bytes;
+	dd_SurfaceBitDepth = pixel_depth;
+	dd_SurfacePitchBytes = pitch_bytes;
 	g_1463588 = pitch_bytes;
-	pitch_units = pitch_bytes / g_1463568;
+	pitch_units = pitch_bytes / dd_BytesPerPixel;
 	pixel_depth = pixel_depth >> 3;
-	g_1464fa0 = pixel_depth;
+	dd_ActiveBytesPerPixel = pixel_depth;
 	g_14661a0 = pitch_units;
 	return (void*) surface_desc[9];
 }
@@ -2905,11 +2905,11 @@ void* d3_LockSurface(void* surface, unsigned int flags)
 locked:
 	bits = desc[0x54 / 4];
 	pitch = desc[0x10 / 4];
-	g_1464fb4 = bits;
-	g_146357c = pitch;
+	dd_SurfaceBitDepth = bits;
+	dd_SurfacePitchBytes = pitch;
 	g_1463588 = pitch;
-	g_1464fa0 = bits >> 3;
-	g_14661a0 = pitch / g_1463568;
+	dd_ActiveBytesPerPixel = bits >> 3;
+	g_14661a0 = pitch / dd_BytesPerPixel;
 	return (void*) desc[0x24 / 4];
 }
 
@@ -2924,19 +2924,19 @@ char dd_LockDrawingBuffer(void)
 	case 2:
 	case 4:
 		g_1463590 = g_1463584;
-		g_1463588 = g_1464fac;
+		g_1463588 = dd_SoftwarePitchBytes;
 		g_14661a0 = g_1463598;
 		return 1;
 	case 0:
-		buffer = g_14635a0;
+		buffer = dd_BackbufferBottomRow;
 		if (buffer == 0) {
 			g_1463590 = g_1463584;
-			g_1463588 = g_1464fac;
+			g_1463588 = dd_SoftwarePitchBytes;
 			g_14661a0 = g_1463598;
 		}
 		else {
 			g_1463590 = buffer;
-			g_1463588 = -g_1464fac;
+			g_1463588 = -dd_SoftwarePitchBytes;
 			g_14661a0 = -g_1463598;
 		}
 		return 1;
@@ -2961,19 +2961,19 @@ char dd_LockDrawingBufferWithWait(void)
 	case 2:
 	case 4:
 		g_1463590 = g_1463584;
-		g_1463588 = g_1464fac;
+		g_1463588 = dd_SoftwarePitchBytes;
 		g_14661a0 = g_1463598;
 		return 1;
 	case 0:
-		buffer = g_14635a0;
+		buffer = dd_BackbufferBottomRow;
 		if (buffer == 0) {
 			g_1463590 = g_1463584;
-			g_1463588 = g_1464fac;
+			g_1463588 = dd_SoftwarePitchBytes;
 			g_14661a0 = g_1463598;
 		}
 		else {
 			g_1463590 = buffer;
-			g_1463588 = -g_1464fac;
+			g_1463588 = -dd_SoftwarePitchBytes;
 			g_14661a0 = -g_1463598;
 		}
 		return 1;
@@ -3089,8 +3089,8 @@ void d3_ClearSoftwareViewport(void* clip, unsigned int red, unsigned int green, 
 #endif
 		}
 		else {
-			line = (char*) g_1463584 + rect->left * g_1463568 + rect->top * g_1464fac;
-			width = (rect->right - rect->left) * g_1463568;
+			line = (char*) g_1463584 + rect->left * dd_BytesPerPixel + rect->top * dd_SoftwarePitchBytes;
+			width = (rect->right - rect->left) * dd_BytesPerPixel;
 			for (y = rect->top; y < rect->bottom; y++) {
 #ifdef NOASM
 				{
@@ -3126,7 +3126,7 @@ void d3_ClearSoftwareViewport(void* clip, unsigned int red, unsigned int green, 
 	}
 	/* clang-format on */
 #endif
-				line += g_1464fac;
+				line += dd_SoftwarePitchBytes;
 			}
 		}
 		break;
@@ -3170,9 +3170,9 @@ void d3_ClearSoftwareViewport(void* clip, unsigned int red, unsigned int green, 
 	/* clang-format on */
 #endif
 		}
-		else if (g_14635a0 == 0) {
-			line = (char*) g_1463584 + rect->left * g_1463568 + rect->top * g_1464fac;
-			width = (rect->right - rect->left) * g_1463568;
+		else if (dd_BackbufferBottomRow == 0) {
+			line = (char*) g_1463584 + rect->left * dd_BytesPerPixel + rect->top * dd_SoftwarePitchBytes;
+			width = (rect->right - rect->left) * dd_BytesPerPixel;
 			for (y = rect->top; y < rect->bottom; y++) {
 #ifdef NOASM
 				{
@@ -3208,12 +3208,12 @@ void d3_ClearSoftwareViewport(void* clip, unsigned int red, unsigned int green, 
 	}
 	/* clang-format on */
 #endif
-				line += g_1464fac;
+				line += dd_SoftwarePitchBytes;
 			}
 		}
 		else {
-			line = (char*) g_14635a0 + rect->left * g_1463568 - rect->top * g_1464fac;
-			width = (rect->right - rect->left) * g_1463568;
+			line = (char*) dd_BackbufferBottomRow + rect->left * dd_BytesPerPixel - rect->top * dd_SoftwarePitchBytes;
+			width = (rect->right - rect->left) * dd_BytesPerPixel;
 			for (y = rect->top; y < rect->bottom; y++) {
 #ifdef NOASM
 				{
@@ -3249,7 +3249,7 @@ void d3_ClearSoftwareViewport(void* clip, unsigned int red, unsigned int green, 
 	}
 	/* clang-format on */
 #endif
-				line -= g_1464fac;
+				line -= dd_SoftwarePitchBytes;
 			}
 		}
 		break;

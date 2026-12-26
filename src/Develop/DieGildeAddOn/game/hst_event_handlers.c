@@ -208,7 +208,7 @@ int hst_HandleGesetzRel(int unused1, int unused2, char* text)
 /* ADDRESS: GOLDTL 0x004b0e80 */
 /* ADDRESS: GOLDDETL 0x0049f1a0 */
 /* ADDRESS: GOLDDE 0x004b0d40 */
-int cm_ParseChurchDebugArgument(int unused_arg1, int unused_arg2, char* argumentText)
+int hst_HandleFaithChange(int unused_arg1, int unused_arg2, char* argumentText)
 {
 	char message_bytes[0xf8];
 	char denomination_names[2][16] = {"KATHOLISCH", "EVANGELISCH"};
@@ -489,7 +489,7 @@ int hst_AdjustMarketCategoryPrices(int unused1, int unused2, char* argumentText)
 /* ADDRESS: GOLDDETL 0x0049fa60 */
 /* ADDRESS: GOLDDE 0x004b1600 */
 /* ADDRESS: GOLD 0x004b1600 */
-int he_ScheduleSellObjektForPersons(void)
+int hst_HandleMercenaryPlunder(void)
 {
 	char msg[0xf8];
 	GAME_TIMESTAMP stamp;

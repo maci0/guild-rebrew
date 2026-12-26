@@ -148,7 +148,7 @@
     {
       "id": "lights",
       "label": "Collect lights",
-      "doc": "Planar reflection target cleared, d3_CollectSceneLights. Light flickers are updated when the first argument is set."
+      "doc": "Planar reflection target cleared, d3_CollectSceneRenderLists. Light flickers are updated when the first argument is set."
     },
     {
       "id": "c-shadows",
@@ -290,7 +290,7 @@
       "from": "c-floor-vis",
       "to": "lights",
       "calls": [
-        "d3_CollectSceneLights"
+        "d3_CollectSceneRenderLists"
       ],
       "src": "0x0043adc9",
       "doc": "No terrain in this scene: go straight to gathering the lights."
@@ -300,7 +300,7 @@
       "to": "lights",
       "event": "step",
       "calls": [
-        "d3_CollectSceneLights"
+        "d3_CollectSceneRenderLists"
       ],
       "src": "0x0043adc9",
       "doc": "Floor chunks are marked; next gather the lights that shine on the visible scene."

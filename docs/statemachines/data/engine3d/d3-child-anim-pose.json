@@ -5,10 +5,10 @@
   "parent": "d3-object-spawn",
   "subsystem": "engine3d",
   "kind": "fsm",
-  "summary": "A child object can follow a named attach point of its parent model (for example d3_LeftHand, d3_RightHand, d3_Head). d3_StartChildAnimByName binds the name, and d3_UpdateObjectAnimPose places every bound child from the blended animation tracks or from the rest pose.",
+  "summary": "A child object can follow a named attach point of its parent model (for example d3_LeftHand, d3_RightHand, d3_Head). d3_AttachChildToParentPoint binds the name, and d3_UpdateObjectAnimPose places every bound child from the blended animation tracks or from the rest pose.",
   "sources": [
     {
-      "function": "d3_StartChildAnimByName",
+      "function": "d3_AttachChildToParentPoint",
       "module": "GOLDTL",
       "va": "0x0043a720",
       "basis": "source"
@@ -53,7 +53,7 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value of d3_StartChildAnimByName."
+      "doc": "Return value of d3_AttachChildToParentPoint."
     },
     {
       "name": "pose",
@@ -71,7 +71,7 @@
   "events": [
     {
       "id": "start",
-      "label": "d3_StartChildAnimByName(child, name)",
+      "label": "d3_AttachChildToParentPoint(child, name)",
       "doc": "Game code attaches an item to a named point of a character, for example a tool to the right hand."
     },
     {
@@ -107,7 +107,7 @@
         "d3_BindAnimTrackNodes",
         "d3_UpdateObjectAnimPose"
       ],
-      "src": "d3_StartChildAnimByName:19",
+      "src": "d3_AttachChildToParentPoint:19",
       "doc": "The parent model has an attach point of that name: the child is bound to it and placed at once."
     },
     {
@@ -119,7 +119,7 @@
         "ret = 0"
       ],
       "doc": "The old name is cleared before the lookup.",
-      "src": "d3_StartChildAnimByName:8"
+      "src": "d3_AttachChildToParentPoint:8"
     },
     {
       "from": "unbound",
@@ -128,7 +128,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "d3_StartChildAnimByName:27",
+      "src": "d3_AttachChildToParentPoint:27",
       "doc": "Missing child, name or model data: nothing is bound."
     },
     {
@@ -139,7 +139,7 @@
         "ret = 0"
       ],
       "doc": "Invalid arguments leave the binding untouched.",
-      "src": "d3_StartChildAnimByName:27"
+      "src": "d3_AttachChildToParentPoint:27"
     },
     {
       "from": "bound",
@@ -184,6 +184,6 @@
   "notes": [
     "d3_UpdateObjectAnimPose is RELOC in the four clients (1697 bytes). The GOLDTL bytes 0x004316c0 to 0x00431d60 were compared with d3_UpdateObjectAnimPose instruction by instruction and agree: early exits on a missing object, model data or attach list (+0x40c), the test of byte +0x594, three track slots of 0x7c bytes from +0x41c with their block at +0x68, four lanes each with 0xff as empty, up to four attach point records of 0xa4 bytes, the rest position lookup in the attach list (count byte +0x2a0, entries of 0x58 bytes), the blend factor weight / frame length, the lerped and weighted target, the lerped rotation matrices summed per record and divided by the record count (1.0 at 0x006628a0) before d3_MatrixToEulerAngles, and the two child loops over +0x200 / +0x1f4.",
     "GOLD d3_UpdateObjectAnimPose (0x00431ae0, also GOLDDE) shares the file: its 1697 bytes have the same instruction sequence as GOLDTL 0x004316c0, differing only in the offsets (attach list +0x104, track flag byte +0x288, track slots from +0x110 with block at +0x178, attach count byte +0x208, child list +0x1fc / +0x1f0) and the address of the 1.0 constant (0x005eb780). It is listed as a native source without transitions of its own.",
-    "GOLD 0x0043d6c0 and GOLDDETL 0x004334e0 are RELOC twins of d3_StartChildAnimByName. The attach list holds 4 entries in GOLD and 6 in GOLDTL."
+    "GOLD 0x0043d6c0 and GOLDDETL 0x004334e0 are RELOC twins of d3_AttachChildToParentPoint. The attach list holds 4 entries in GOLD and 6 in GOLDTL."
   ]
 }

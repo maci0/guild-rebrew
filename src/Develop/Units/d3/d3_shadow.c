@@ -661,11 +661,11 @@ extern void* d3_InteriorSupermap;
 extern int g_fb91dc;
 extern void* g_fb9218;
 extern int g_fb9220;
-extern void* g_fb9258;
+extern void* d3s_BuildingPointBuffer;
 extern int g_fb925c;
 extern int g_fb9260;
 extern void* g_633448;
-extern char g_fb91f0;
+extern char d3s_ShadowsInitialized;
 extern int g_fb9240;
 
 #if !defined(REBREW_GOLD)
@@ -760,11 +760,11 @@ float d3_GetShadowPlaneHeight(D3_SHADOW_H_OBJ* node, D3_SHADOW_H_CTX* ctx);
 #endif
 
 #if defined(REBREW_GOLD)
-char d3_UpdateNodeShadowMap(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other, char* a2);
+char d3_UpdateNodeShadowMap(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other, char* grid);
 #endif
 
 #if !defined(REBREW_GOLD)
-char d3_UpdateNodeShadowMap(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other, char* a2, char* a3);
+char d3_UpdateNodeShadowMap(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other, char* grid, char* target);
 char d3_SubmitShadowPatch(void* obj, void* map);
 int d3_BuildShadowPatchFromMap(
 	void* vb,
@@ -813,7 +813,7 @@ unsigned int d3_ShadowMaxTextureSize;
 
 #if defined(REBREW_GOLD)
 char* d3_FlaggedObjects[8];
-char g_fb91f0;
+char d3s_ShadowsInitialized;
 void* d3s_BuildingPolyBuffer;
 #endif
 
@@ -825,7 +825,7 @@ char d3_ShadowFormatFlag[1];
 #if defined(REBREW_GOLD)
 int d3s_BuildingPointCount;
 float d3s_ShadowDecalVectorB[6];
-void* g_fb9258;
+void* d3s_BuildingPointBuffer;
 int d3s_BuildingPolyCount;
 #endif
 
@@ -1007,9 +1007,9 @@ void d3_InitShadowSystem(
 	d3_ShadowSupermapDepth = gridParam;
 	d3s_BuildingPolyBuffer = m_alloc(d3s_ShadowCellCount * 48, (int) "d3s:BuildingPolyBuffer(Shadow)");
 	d3s_BuildingPolyCount = 0;
-	g_fb9258 = m_alloc((d3s_ShadowCellCount >> 4) * 600, (int) "d3s:BuildingPointBuffer(Shadow)");
+	d3s_BuildingPointBuffer = m_alloc((d3s_ShadowCellCount >> 4) * 600, (int) "d3s:BuildingPointBuffer(Shadow)");
 	d3s_BuildingPointCount = 0;
-	g_fb91f0 = 1;
+	d3s_ShadowsInitialized = 1;
 	d3_ShadowMapEnabled = 1;
 	((float*) &d3_RasterHeightParam)[0] = 0.0f;
 	((float*) &d3_RasterHeightParam)[1] = 1.0f;
@@ -1045,8 +1045,8 @@ void d3_ShutdownShadowSystem(void)
 	m_FreeTracked(g_fb9218);
 	g_fb9218 = 0;
 	g_fb9220 = 0;
-	m_FreeTracked(g_fb9258);
-	g_fb9258 = 0;
+	m_FreeTracked(d3s_BuildingPointBuffer);
+	d3s_BuildingPointBuffer = 0;
 	d3s_FreeCache();
 	if (d3_InteriorSupermap != 0) {
 		d3sm_Destroy(d3_InteriorSupermap);
@@ -1080,7 +1080,7 @@ char d3_BuildShadowLodMesh(
 	float u;
 	float v;
 	float u0;
-	float v0;
+	float tv0;
 	float h;
 	unsigned int width;
 	unsigned char* heights;
@@ -1149,7 +1149,7 @@ char d3_BuildShadowLodMesh(
 				}
 				face = &mesh->faces[mesh->faceCount];
 				vert = &mesh->verts[mesh->vertCount];
-				pos = &((ShadowDecalPos*) g_fb9258)[d3s_BuildingPointCount];
+				pos = &((ShadowDecalPos*) d3s_BuildingPointBuffer)[d3s_BuildingPointCount];
 				verts = vert;
 				faceUv = &((ShadowDecalFaceUv*) d3s_BuildingPolyBuffer)[d3s_BuildingPolyCount];
 				start[0] = (float) xStart * sx + origin[0];
@@ -1176,29 +1176,29 @@ char d3_BuildShadowLodMesh(
 				cols = (xEnd - xStart) / step;
 				flags = &flags[zStart / step * rowCells + xStart / step];
 				rowVerts = cols + 1;
-				v0 = v;
+				tv0 = v;
 				for (z = 0; z < rows; z++) {
 					u0 = u;
 					for (x = 0; x < cols; x++) {
 						if (flags[x] & 0x80) {
 							face[0].v[1] = &verts[z * rowVerts + x + 1];
 							face[0].v[2] = &verts[(z + 1) * rowVerts + x];
-							faceUv[0].corner[1].v = v0;
+							faceUv[0].corner[1].v = tv0;
 							face[1].v[0] = &verts[z * rowVerts + x + 1];
 							face[1].v[1] = &verts[(z + 1) * rowVerts + x + 1];
 							face[1].v[2] = &verts[(z + 1) * rowVerts + x];
 							faceUv[1].corner[0].u = u0 + cell.du;
 							faceUv[1].corner[2].u = u0;
-							faceUv[1].corner[1].v = v0 + cell.dv;
+							faceUv[1].corner[1].v = tv0 + cell.dv;
 						}
 						else {
 							face[0].v[1] = &verts[(z + 1) * rowVerts + x + 1];
 							face[0].v[2] = &verts[(z + 1) * rowVerts + x];
-							faceUv[0].corner[1].v = v0 + cell.dv;
+							faceUv[0].corner[1].v = tv0 + cell.dv;
 							face[1].v[0] = &verts[z * rowVerts + x];
 							face[1].v[1] = &verts[z * rowVerts + x + 1];
 							face[1].v[2] = &verts[(z + 1) * rowVerts + x + 1];
-							faceUv[1].corner[1].v = v0;
+							faceUv[1].corner[1].v = tv0;
 							faceUv[1].corner[0].u = u0;
 							faceUv[1].corner[2].u = u0 + cell.du;
 						}
@@ -1209,20 +1209,20 @@ char d3_BuildShadowLodMesh(
 						face[0].f18 = face[1].f18 = -1.0f;
 						face[0].tex = face[1].tex = tex;
 						faceUv[0].corner[0].u = u0;
-						faceUv[0].corner[0].v = v0;
+						faceUv[0].corner[0].v = tv0;
 						faceUv[0].corner[1].u = u0 + cell.du;
 						faceUv[0].corner[2].u = u0;
-						faceUv[0].corner[2].v = v0 + cell.dv;
-						faceUv[1].corner[0].v = v0;
+						faceUv[0].corner[2].v = tv0 + cell.dv;
+						faceUv[1].corner[0].v = tv0;
 						faceUv[1].corner[1].u = u0 + cell.du;
-						faceUv[1].corner[2].v = v0 + cell.dv;
+						faceUv[1].corner[2].v = tv0 + cell.dv;
 						face += 2;
 						faceUv += 2;
 						d3s_BuildingPolyCount += 2;
 						mesh->faceCount += 2;
 						u0 += cell.du;
 					}
-					v0 += cell.dv;
+					tv0 += cell.dv;
 					flags += rowCells;
 				}
 			}
@@ -1273,7 +1273,7 @@ char d3_BuildShadowGridMesh(
 	rows = bounds[3] - bounds[2];
 	face = &mesh->faces[mesh->faceCount];
 	vert = &mesh->verts[mesh->vertCount];
-	pos = &((ShadowDecalPos*) g_fb9258)[d3s_BuildingPointCount];
+	pos = &((ShadowDecalPos*) d3s_BuildingPointBuffer)[d3s_BuildingPointCount];
 	verts = vert;
 	faceUv = &((ShadowDecalFaceUv*) d3s_BuildingPolyBuffer)[d3s_BuildingPolyCount];
 	bias = d3_WBufferEnabled ? 2.0f : 1.0f;
@@ -1391,7 +1391,7 @@ char d3_SubmitShadowDecal(int* decal, D3_FLOOR_GOLD* floor)
 	int z1;
 	float u0;
 	float du;
-	float v0;
+	float tv0;
 	float dv;
 	int w;
 	int h;
@@ -1412,7 +1412,7 @@ char d3_SubmitShadowDecal(int* decal, D3_FLOOR_GOLD* floor)
 	c[0] = (unsigned char) (int) *(float*) (light + 0x64);
 	c[3] = (unsigned char) (int) (*(float*) (light + 0x94) * 0.5f);
 
-	if (g_fb91f0 != 0 && (heights = s->heights) != 0 && (gridSize = s->gridSize) != 0 && s->flat == 0) {
+	if (d3s_ShadowsInitialized != 0 && (heights = s->heights) != 0 && (gridSize = s->gridSize) != 0 && s->flat == 0) {
 		if (s->gridX0 < gridSize && s->gridX1 >= 0 && s->gridZ0 < gridSize && s->gridZ1 >= 0 &&
 			s->gridX1 - s->gridX0 > 0 && s->gridZ1 - s->gridZ0 > 0) {
 			x0 = s->gridX0;
@@ -1420,7 +1420,7 @@ char d3_SubmitShadowDecal(int* decal, D3_FLOOR_GOLD* floor)
 			z0 = s->gridZ0;
 			z1 = s->gridZ1;
 			u0 = 0.0f;
-			v0 = 0.0f;
+			tv0 = 0.0f;
 			du = 1.0f / (float) (x1 - x0);
 			dv = 1.0f / (float) (z1 - z0);
 			if (x0 < 0) {
@@ -1431,7 +1431,7 @@ char d3_SubmitShadowDecal(int* decal, D3_FLOOR_GOLD* floor)
 				x1 = gridSize - 1;
 			}
 			if (z0 < 0) {
-				v0 = (float) (0 - z0) / (float) (z1 - z0);
+				tv0 = (float) (0 - z0) / (float) (z1 - z0);
 				z0 = 0;
 			}
 			if (z1 >= gridSize) {
@@ -1445,7 +1445,7 @@ char d3_SubmitShadowDecal(int* decal, D3_FLOOR_GOLD* floor)
 				if (mesh->vertCount + vertNeed < vertMax) {
 					uv.u = u0;
 					uv.du = du;
-					uv.v = v0;
+					uv.v = tv0;
 					uv.dv = dv;
 					rect[0] = x0;
 					rect[1] = x1;
@@ -1479,7 +1479,7 @@ char d3_SubmitShadowDecal(int* decal, D3_FLOOR_GOLD* floor)
 	else if (mesh->faceCount < (unsigned int) g_633dc4 * 2 - 2) {
 		face = &mesh->faces[mesh->faceCount];
 		vert = &mesh->verts[mesh->vertCount];
-		pos = &((ShadowDecalPos*) g_fb9258)[g_fb9220];
+		pos = &((ShadowDecalPos*) d3s_BuildingPointBuffer)[g_fb9220];
 		face->v[0] = vert;
 		face->v[1] = vert + 1;
 		face->v[2] = vert + 2;
@@ -2433,7 +2433,7 @@ void d3_RenderObjectShadowMap(
 #define d3_SubmitShadowDecal ((char (*)(D3_SHADOW_MAP_ITEM*, int)) d3_SubmitShadowDecal)
 /* ADDRESS: GOLD 0x0045c610 */
 /* ADDRESS: GOLDDE 0x0045c620 */
-char d3_UpdateNodeShadowMap(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other, char* a2)
+char d3_UpdateNodeShadowMap(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other, char* grid)
 {
 	D3_SHADOW_MAP_MASTER* m;
 	D3_SHADOW_MAP_ITEM* rec;
@@ -2552,7 +2552,7 @@ char d3_UpdateNodeShadowMap(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other,
 		}
 		r = CompareVector3WithinTolerance(va, (float*) &rec->f1c, tol);
 		b = (r != 0 && q->f4a0 == 0) ? 0 : 1;
-		if (a2 != 0) {
+		if (grid != 0) {
 			unsigned char mx;
 			unsigned char cv;
 			int x;
@@ -2570,7 +2570,7 @@ char d3_UpdateNodeShadowMap(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other,
 			mx = 0;
 			for (y = rec->f70; y <= rec->f78; y++) {
 				for (x = rec->f74; x <= rec->f7c; x++) {
-					cv = *(unsigned char*) (a2 + GRID_CELL_LEVEL + (y * 8 + x) * GRID_CELL_STRIDE);
+					cv = *(unsigned char*) (grid + GRID_CELL_LEVEL + (y * 8 + x) * GRID_CELL_STRIDE);
 					mx = (mx > cv) ? mx : cv;
 				}
 			}
@@ -2587,7 +2587,7 @@ char d3_UpdateNodeShadowMap(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other,
 			}
 		}
 	submit:
-		d3_RenderObjectShadowMap((char*) node, (char*) q, p1, a2, va, vb, (char*) other, rec);
+		d3_RenderObjectShadowMap((char*) node, (char*) q, p1, grid, va, vb, (char*) other, rec);
 	unchanged:
 		if (d3_SubmitShadowDecal(rec, d3_CurrentFloor)) {
 			((D3_SHADOW_MAP_NODE*) g_633448)->f210 |= 4;
@@ -2623,7 +2623,7 @@ end:
 #define d3_SubmitShadowPatch ((int (*)(D3_SHADOW_MAP_ITEM*, unsigned int)) d3_SubmitShadowPatch)
 /* ADDRESS: GOLDTL 0x00457290 */
 /* ADDRESS: GOLDDETL 0x0044ca50 */
-char d3_UpdateNodeShadowMap(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other, char* a2, char* a3)
+char d3_UpdateNodeShadowMap(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other, char* grid, char* target)
 {
 	D3_SHADOW_MAP_MASTER* m;
 	D3_SHADOW_MAP_ITEM* rec;
@@ -2754,7 +2754,7 @@ char d3_UpdateNodeShadowMap(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other,
 		}
 		r = CompareVector3WithinTolerance(va, (float*) &rec->f1c, tol);
 		b = (r != 0 && q->f4a0 == 0) ? 0 : 1;
-		if (a2 != 0) {
+		if (grid != 0) {
 			unsigned char mx;
 			unsigned char cv;
 			int x;
@@ -2772,7 +2772,7 @@ char d3_UpdateNodeShadowMap(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other,
 			mx = 0;
 			for (y = rec->f70; y <= rec->f78; y++) {
 				for (x = rec->f74; x <= rec->f7c; x++) {
-					cv = *(unsigned char*) (a2 + GRID_CELL_LEVEL + (y * 8 + x) * GRID_CELL_STRIDE);
+					cv = *(unsigned char*) (grid + GRID_CELL_LEVEL + (y * 8 + x) * GRID_CELL_STRIDE);
 					if (mx <= cv) {
 						mx = cv;
 					}
@@ -2792,14 +2792,14 @@ char d3_UpdateNodeShadowMap(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other,
 		}
 	submit:
 #if defined(REBREW_GOLD)
-		d3_RenderObjectShadowMap((char*) node, (char*) q, p1, a2, va, vb, (char*) other, rec);
+		d3_RenderObjectShadowMap((char*) node, (char*) q, p1, grid, va, vb, (char*) other, rec);
 	unchanged:
 		/* Gold submits the decal even when the shadow map was not re-rendered. */
 		if (d3_SubmitShadowDecal(rec, d3_CurrentFloor)) {
 			((D3_SHADOW_MAP_NODE*) g_633448)->f210 |= 4;
 		}
 #else
-		d3_RenderProjectedShadow((char*) node, (char*) q, p1, a2, va, vb, (char*) other, rec, a3);
+		d3_RenderProjectedShadow((char*) node, (char*) q, p1, grid, va, vb, (char*) other, rec, target);
 		d3_SubmitShadowPatch(rec, *(unsigned int*) ((int) &d3_CurrentTick + 0x2f8));
 	unchanged:;
 #endif

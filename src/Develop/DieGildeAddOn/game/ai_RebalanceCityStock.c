@@ -87,7 +87,7 @@ int gm_QueryEntitySum(int, int);
 /* ADDRESS: GOLDTL 0x0048cdb0 */
 /* ADDRESS: GOLDDETL 0x0047bc80 */
 /* ADDRESS: GOLDDE 0x0048d810 */
-int ai_RebalanceCityStock(void* oArg, void* reqArg)
+int ai_MeisterTradeFernEinkaufByRecipe(void* oArg, void* reqArg)
 {
 	ENTITY_SLOT* o = (ENTITY_SLOT*) oArg;
 	OBJECT_INSTANCE* req = (OBJECT_INSTANCE*) reqArg;

@@ -39,7 +39,7 @@ char d3_ApplyBuildingTextureSet(char* obj, unsigned char* ent);
 #endif
 
 #ifndef REBREW_SERVER
-char d3_ClassifySceneLightNode(char* node, char* cam);
+char d3_ClassifySceneRenderNode(char* node, char* cam);
 #endif
 
 #ifndef REBREW_SERVER

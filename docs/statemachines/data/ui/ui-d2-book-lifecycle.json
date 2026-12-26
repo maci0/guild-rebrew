@@ -142,7 +142,7 @@
         "d2_CreateRenderableForm",
         "d2_CaptureFormPageTextures",
         "d2_RenderFormToTextures",
-        "d2_SetGroupVisibility",
+        "d2_SetFormControlsEnabled",
         "d3_SetZEnable",
         "sb_PlayVoice"
       ],

@@ -354,7 +354,7 @@
       "calls": [
         "ai_PreparePrivBeleidigung"
       ],
-      "src": "ai_SelectPrivTarget:99",
+      "src": "ai_SelectPrivTarget:111",
       "doc": "Privilege id 0, Beleidigung (insult): its handler picks the target and fills the request."
     },
     {
@@ -406,7 +406,7 @@
       "calls": [
         "ai_PreparePrivWerbung"
       ],
-      "src": "ai_SelectPrivTarget:111",
+      "src": "ai_SelectPrivTarget:99",
       "doc": "Privilege id 8, Werbung (court or advertise, exact meaning not established): its handler picks the target and fills the request."
     },
     {

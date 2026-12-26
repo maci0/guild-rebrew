@@ -133,7 +133,7 @@
     "machine": "ai-card-game-turn"
   },
   {
-    "functions": ["ai_RebalanceCityStock"],
+    "functions": ["ai_MeisterTradeFernEinkaufByRecipe"],
     "verdict": "machine",
     "machine": "ai-rebalance-city-stock",
     "reason": "Sale led cart loop of the Lager master, read from GOLDTL 0x0048cdb0."
@@ -479,7 +479,7 @@
     "functions": ["ai_CalcMeisterLager"],
     "verdict": "part-of",
     "machine": "ai-meister-trade",
-    "reason": "ai_CalcMeisterLager:75-90 chooses between ai_MeisterTradeFernEinkauf and ai_RebalanceCityStock. Only that choice is used here; the rest belongs to its owner's machine."
+    "reason": "ai_CalcMeisterLager:75-90 chooses between ai_MeisterTradeFernEinkauf and ai_MeisterTradeFernEinkaufByRecipe. Only that choice is used here; the rest belongs to its owner's machine."
   },
   {
     "functions": ["ai_GetMaxActiveTradeActions"],

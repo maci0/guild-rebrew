@@ -2242,12 +2242,12 @@ int d2_UpdateSelectedControlDrag(void)
 /* ADDRESS: GOLDDE 0x00477ed0 */
 int d2_UpdateSelectedControl(void)
 {
-	int v7;
+	int mouseYOrCtrl;
 	int i;
 	int one;
 	int minusOne;
 	int zero;
-	int v8;
+	int ctrlPtr;
 	unsigned int* candidateControl;
 	zero = 0;
 	if (ACTIVE_DRAG && !ACTIVE_DRAG_LOCK) {
@@ -2267,7 +2267,7 @@ int d2_UpdateSelectedControl(void)
 		ACTIVE_RESET();
 	}
 haveSelection:
-	v7 = ACTIVE_MOUSE_Y;
+	mouseYOrCtrl = ACTIVE_MOUSE_Y;
 	if (!ACTIVE_BUTTON) {
 		ACTIVE_BUTTON_LATCH = zero;
 	}
@@ -2278,9 +2278,9 @@ haveSelection:
 	}
 	one = 1;
 	if (ACTIVE_ID != minusOne) {
-		v8 = (int) &ACTIVE_CONTROL(ACTIVE_ID);
-		if (*(int*) (v8 + ACTIVE_CONTROL_KIND) == 0x41) {
-			candidateControl = *(unsigned int**) (v8 + 0xc);
+		ctrlPtr = (int) &ACTIVE_CONTROL(ACTIVE_ID);
+		if (*(int*) (ctrlPtr + ACTIVE_CONTROL_KIND) == 0x41) {
+			candidateControl = *(unsigned int**) (ctrlPtr + 0xc);
 			if (ACTIVE_ID == (int) candidateControl[0x4d]) {
 				if (!ACTIVE_BUTTON) {
 					goto update_repeating_selection;
@@ -2293,17 +2293,17 @@ haveSelection:
 				}
 				ACTIVE_SELECTION = candidateControl;
 				ACTIVE_CONTROL_MARK(candidateControl[0x4d]) = one;
-				ACTIVE_RELATIVE_Y = ACTIVE_BOTTOM - v7;
+				ACTIVE_RELATIVE_Y = ACTIVE_BOTTOM - mouseYOrCtrl;
 				ACTIVE_VALUE = candidateControl[0x4b];
 				ACTIVE_IDLE = zero;
-				v8 = *(int*) &ACTIVE_CONTROL(ACTIVE_SELECTION[0x4d]).parent;
+				ctrlPtr = *(int*) &ACTIVE_CONTROL(ACTIVE_SELECTION[0x4d]).parent;
 				i = zero;
-				if (v8 != zero) {
+				if (ctrlPtr != zero) {
 					while (1) {
-						if (i >= ACTIVE_CHILD_COUNT(v8)) {
+						if (i >= ACTIVE_CHILD_COUNT(ctrlPtr)) {
 							break;
 						}
-						if ((int) (one = ACTIVE_CHILDREN(v8)[i]) == (int) candidateControl[0x4d]) {
+						if ((int) (one = ACTIVE_CHILDREN(ctrlPtr)[i]) == (int) candidateControl[0x4d]) {
 							ACTIVE_CHILD_INDEX = i;
 						}
 						i++;
@@ -2315,25 +2315,25 @@ haveSelection:
 					ACTIVE_SELECTION[0x4b] = minusOne;
 				}
 				if (*(unsigned char*) ((char*) ACTIVE_SELECTION + 0x28) & one) {
-					v8 = ACTIVE_MEASURE((char*) ACTIVE_SELECTION + 0x2c, ACTIVE_SELECTION[0x4e]);
-					v8 += ACTIVE_SELECTION[1];
-					ACTIVE_TEXT_X = v8;
+					ctrlPtr = ACTIVE_MEASURE((char*) ACTIVE_SELECTION + 0x2c, ACTIVE_SELECTION[0x4e]);
+					ctrlPtr += ACTIVE_SELECTION[1];
+					ACTIVE_TEXT_X = ctrlPtr;
 					ACTIVE_TEXT_Y = ACTIVE_SELECTION[2];
 					if (ACTIVE_CURSOR_ID == minusOne) {
 #if defined(REBREW_GOLD)
 						ACTIVE_CURSOR_ID =
-							ACTIVE_CREATE(v8, ACTIVE_TEXT_Y - ACTIVE_TOOLTIP_OFFSET, ACTIVE_TOOLTIP_IMAGE);
+							ACTIVE_CREATE(ctrlPtr, ACTIVE_TEXT_Y - ACTIVE_TOOLTIP_OFFSET, ACTIVE_TOOLTIP_IMAGE);
 #else
-						v7 = ACTIVE_TEXT_Y - ACTIVE_TOOLTIP_OFFSET;
-						ACTIVE_CURSOR_ID = ACTIVE_CREATE((short) v8, (short) v7, ACTIVE_TOOLTIP_IMAGE);
+						mouseYOrCtrl = ACTIVE_TEXT_Y - ACTIVE_TOOLTIP_OFFSET;
+						ACTIVE_CURSOR_ID = ACTIVE_CREATE((short) ctrlPtr, (short) mouseYOrCtrl, ACTIVE_TOOLTIP_IMAGE);
 #endif
 					}
 					else {
 #if defined(REBREW_GOLD)
-						ACTIVE_MOVE(v8, ACTIVE_TEXT_Y - ACTIVE_TOOLTIP_OFFSET, ACTIVE_CURSOR_ID);
+						ACTIVE_MOVE(ctrlPtr, ACTIVE_TEXT_Y - ACTIVE_TOOLTIP_OFFSET, ACTIVE_CURSOR_ID);
 #else
-						v7 = ACTIVE_TEXT_Y - ACTIVE_TOOLTIP_OFFSET;
-						ACTIVE_MOVE(v8, v7, ACTIVE_CURSOR_ID);
+						mouseYOrCtrl = ACTIVE_TEXT_Y - ACTIVE_TOOLTIP_OFFSET;
+						ACTIVE_MOVE(ctrlPtr, mouseYOrCtrl, ACTIVE_CURSOR_ID);
 #endif
 					}
 				}
@@ -2396,8 +2396,8 @@ handle_selection_release:
 #endif
 		if (ACTIVE_SELECTION != zero && (*(unsigned char*) ((char*) ACTIVE_SELECTION + 0x28) & 0x10) &&
 			ACTIVE_ID == (int) ACTIVE_SELECTION[0x4d] && ACTIVE_REPEAT) {
-			v7 = ACTIVE_SELECTION[0x53] + 1;
-			ACTIVE_SELECTION[0x53] = v7;
+			mouseYOrCtrl = ACTIVE_SELECTION[0x53] + 1;
+			ACTIVE_SELECTION[0x53] = mouseYOrCtrl;
 			if ((int) ACTIVE_SELECTION[0x53] > (int) (ACTIVE_SELECTION[0x54] + ACTIVE_SELECTION[0x52] - 1)) {
 				ACTIVE_SELECTION[0x53] = ACTIVE_SELECTION[0x52];
 			}
@@ -2407,9 +2407,9 @@ handle_selection_release:
 handle_slider_and_tooltip:
 	d2_HandleSliderInput();
 	if (ACTIVE_ID != minusOne) {
-		v7 = (int) &ACTIVE_CONTROL(ACTIVE_ID);
-		if (*(unsigned char*) (v7 + ACTIVE_TOOLTIP_FLAG) & 0x40) {
-			d2_SetMouseTooltip((char*) (v7 + ACTIVE_TOOLTIP_TEXT));
+		mouseYOrCtrl = (int) &ACTIVE_CONTROL(ACTIVE_ID);
+		if (*(unsigned char*) (mouseYOrCtrl + ACTIVE_TOOLTIP_FLAG) & 0x40) {
+			d2_SetMouseTooltip((char*) (mouseYOrCtrl + ACTIVE_TOOLTIP_TEXT));
 		}
 	}
 	return 0;
@@ -2578,14 +2578,14 @@ void d2_SelectControl(int slot)
 /* ADDRESS: GOLDDE 0x004784c0 */
 void d2_ProcessMouseInput(void)
 {
-	int v4;
-	int v7;
-	int v6;
-	int v8;
-	int v2;
+	int idxOrCtrl;
+	int ctrlId;
+	int innerIdxOrSpan;
+	int radioIdxOrWin;
+	int radioOrTop;
 	int radio_group_matched;
 	unsigned int* form_record;
-	int* v5;
+	int* hitWindow;
 	MouseRect* rect;
 
 #if !defined(REBREW_GOLD)
@@ -2599,10 +2599,10 @@ void d2_ProcessMouseInput(void)
 	if (MOUSE_HIT_WINDOW != -1) {
 		MOUSE_WINDOW_ID = MOUSE_HIT_WINDOW;
 		MOUSE_CHILD_INDEX = -1;
-		v5 = (int*) &MOUSE_WINDOW(MOUSE_HIT_WINDOW);
-		for (v4 = 0; v4 < MOUSE_DIMENSION((int) v5, 0x1c, 0x2c); v4++) {
-			if (((int*) MOUSE_FIELD((int) v5, 0x18, 0x28))[v4] == MOUSE_CONTROL_ID) {
-				MOUSE_CHILD_INDEX = v4;
+		hitWindow = (int*) &MOUSE_WINDOW(MOUSE_HIT_WINDOW);
+		for (idxOrCtrl = 0; idxOrCtrl < MOUSE_DIMENSION((int) hitWindow, 0x1c, 0x2c); idxOrCtrl++) {
+			if (((int*) MOUSE_FIELD((int) hitWindow, 0x18, 0x28))[idxOrCtrl] == MOUSE_CONTROL_ID) {
+				MOUSE_CHILD_INDEX = idxOrCtrl;
 				break;
 			}
 		}
@@ -2612,14 +2612,14 @@ void d2_ProcessMouseInput(void)
 	}
 	d2_UpdateMouseHoverAndScroll();
 	if (MOUSE_CLICK != 0) {
-		v7 = MOUSE_CONTROL_ID;
+		ctrlId = MOUSE_CONTROL_ID;
 		if (MOUSE_ACTION != -1) {
-			v4 = (int) &MOUSE_CONTROL(MOUSE_CONTROL_ID);
-			if ((MOUSE_FIELD(v4, 0x48, 0x58) != 0 || MOUSE_FIELD(v4, 0x4c, 0x5c) != 0) &&
-				MOUSE_FIELD(v4, 0x18, 0x20) != 0x45) {
+			idxOrCtrl = (int) &MOUSE_CONTROL(MOUSE_CONTROL_ID);
+			if ((MOUSE_FIELD(idxOrCtrl, 0x48, 0x58) != 0 || MOUSE_FIELD(idxOrCtrl, 0x4c, 0x5c) != 0) &&
+				MOUSE_FIELD(idxOrCtrl, 0x18, 0x20) != 0x45) {
 				MOUSE_BUTTON = MOUSE_ACTION;
 				MOUSE_HANDLED = 1;
-				form_record = (unsigned int*) MOUSE_FIELD(v4, 0x40, 0x50);
+				form_record = (unsigned int*) MOUSE_FIELD(idxOrCtrl, 0x40, 0x50);
 				if (form_record != 0) {
 					if (form_record[0x67] != 0 && form_record[0x66] == 0) {
 						MOUSE_FORM_ID = *form_record;
@@ -2628,8 +2628,8 @@ void d2_ProcessMouseInput(void)
 				else {
 					MOUSE_FORM_ID = -1;
 				}
-				if (MOUSE_FIELD(v4, 0x48, 0x58) != 0) {
-					MOUSE_FIELD(v4, 0x28, 0x38) = MOUSE_FIELD(v4, 0x28, 0x38) ^ 1;
+				if (MOUSE_FIELD(idxOrCtrl, 0x48, 0x58) != 0) {
+					MOUSE_FIELD(idxOrCtrl, 0x28, 0x38) = MOUSE_FIELD(idxOrCtrl, 0x28, 0x38) ^ 1;
 					MOUSE_CONTROL_STATE(MOUSE_CONTROL(MOUSE_CONTROL_ID)) =
 						MOUSE_CONTROL_TOGGLE(MOUSE_CONTROL(MOUSE_CONTROL_ID));
 					sb_PlayVoice(MOUSE_SOUND_BANK, MOUSE_CLICK_SOUND, 1, 0x3f, 0x7f, 0, 0);
@@ -2640,39 +2640,39 @@ void d2_ProcessMouseInput(void)
 				else {
 					sb_PlayVoice(MOUSE_SOUND_BANK, MOUSE_CLICK_SOUND, 1, 0x3f, 0x7f, 0, 0);
 				}
-				v7 = MOUSE_CONTROL_ID;
+				ctrlId = MOUSE_CONTROL_ID;
 				radio_group_matched = 0;
-				v4 = 0;
+				idxOrCtrl = 0;
 				do {
 					if (radio_group_matched != 0) {
 						break;
 					}
-					for (v6 = 0; v6 < MOUSE_RADIO[v4].count; v6++) {
-						if (MOUSE_RADIO[v4].ids[v6] == v7) {
-							for (v8 = 0; v8 < MOUSE_RADIO[v4].count; v8++) {
-								v2 = MOUSE_RADIO[v4].ids[v8];
-								if (v2 != v7) {
-									MOUSE_SET_RADIO(v2, 0);
+					for (innerIdxOrSpan = 0; innerIdxOrSpan < MOUSE_RADIO[idxOrCtrl].count; innerIdxOrSpan++) {
+						if (MOUSE_RADIO[idxOrCtrl].ids[innerIdxOrSpan] == ctrlId) {
+							for (radioIdxOrWin = 0; radioIdxOrWin < MOUSE_RADIO[idxOrCtrl].count; radioIdxOrWin++) {
+								radioOrTop = MOUSE_RADIO[idxOrCtrl].ids[radioIdxOrWin];
+								if (radioOrTop != ctrlId) {
+									MOUSE_SET_RADIO(radioOrTop, 0);
 								}
 								else {
-									MOUSE_SET_RADIO(v2, 1);
-									MOUSE_RADIO[v4].sel = v8;
+									MOUSE_SET_RADIO(radioOrTop, 1);
+									MOUSE_RADIO[idxOrCtrl].sel = radioIdxOrWin;
 								}
-								v7 = MOUSE_CONTROL_ID;
+								ctrlId = MOUSE_CONTROL_ID;
 							}
 							radio_group_matched = 1;
 						}
 					}
-					v4 += 1;
-				} while (v4 < 8);
+					idxOrCtrl += 1;
+				} while (idxOrCtrl < 8);
 				if (MOUSE_BUTTON != MOUSE_PREVIOUS_BUTTON) {
 					MOUSE_PREVIOUS_BUTTON = MOUSE_BUTTON;
 				}
 				MOUSE_PRESSED_CHILD = MOUSE_CHILD_INDEX;
 			}
 		}
-		if (v7 != -1) {
-			MOUSE_HOVERED_CONTROL = (int) &MOUSE_CONTROL(v7);
+		if (ctrlId != -1) {
+			MOUSE_HOVERED_CONTROL = (int) &MOUSE_CONTROL(ctrlId);
 		}
 	}
 	else {
@@ -2682,34 +2682,35 @@ void d2_ProcessMouseInput(void)
 	}
 	MOUSE_PRESSED_RECT = -1;
 	MOUSE_HOVERED_RECT = -1;
-	for (v7 = 0; v7 < 32; v7++) {
-		rect = &MOUSE_RECT_TABLE[v7];
+	for (ctrlId = 0; ctrlId < 32; ctrlId++) {
+		rect = &MOUSE_RECT_TABLE[ctrlId];
 		if (MOUSE_X >= rect->a && MOUSE_X <= rect->a + rect->c && MOUSE_Y >= rect->b && MOUSE_Y <= rect->b + rect->d &&
 			rect->used != 0) {
-			MOUSE_HOVERED_RECT = v7;
+			MOUSE_HOVERED_RECT = ctrlId;
 			if (MOUSE_CLICK != 0) {
-				MOUSE_PRESSED_RECT = v7;
+				MOUSE_PRESSED_RECT = ctrlId;
 			}
 			break;
 		}
 	}
-	v8 = MOUSE_WINDOW_ID;
-	if (v8 != -1) {
-		v4 = (int) &MOUSE_WINDOW(v8);
-		if (MOUSE_DOWN != 0 && (((unsigned char) MOUSE_FIELD(v4, 0xc, 0x14)) & 0x20) != 0 &&
-			MOUSE_X > MOUSE_DIMENSION(v4, 8, 0xc) + MOUSE_DIMENSION(v4, 4, 4) - 0xc) {
-			v2 = MOUSE_DIMENSION(v4, 6, 8);
-			if (MOUSE_Y > v2 + 0xa) {
-				if (MOUSE_Y < v2 + MOUSE_DIMENSION(v4, 0xa, 0x10) - 0xa) {
-					v6 = MOUSE_DIMENSION(v4, 0xa, 0x10) - 0x18;
-					v7 = ((MOUSE_Y - v2 - 0xc) * MOUSE_FIELD(v4, 0x244, 0x254)) / v6;
-					MOUSE_FIELD(v4, 0x248, 0x258) = v7 + 4;
-					v7 += 4;
-					v2 = v7 / MOUSE_FONT_HEIGHT;
-					MOUSE_FIELD(v4, 0x238, 0x248) = v2;
-					MOUSE_FIELD(v4, 0x34, 0x44) = MOUSE_FIELD(v4, 0x38 + v2 * 4, 0x48 + v2 * 4);
-					if (v7 != MOUSE_FIELD(v4, 0x24c, 0x25c)) {
-						MOUSE_SCROLL_CHANGED(v8);
+	radioIdxOrWin = MOUSE_WINDOW_ID;
+	if (radioIdxOrWin != -1) {
+		idxOrCtrl = (int) &MOUSE_WINDOW(radioIdxOrWin);
+		if (MOUSE_DOWN != 0 && (((unsigned char) MOUSE_FIELD(idxOrCtrl, 0xc, 0x14)) & 0x20) != 0 &&
+			MOUSE_X > MOUSE_DIMENSION(idxOrCtrl, 8, 0xc) + MOUSE_DIMENSION(idxOrCtrl, 4, 4) - 0xc) {
+			radioOrTop = MOUSE_DIMENSION(idxOrCtrl, 6, 8);
+			if (MOUSE_Y > radioOrTop + 0xa) {
+				if (MOUSE_Y < radioOrTop + MOUSE_DIMENSION(idxOrCtrl, 0xa, 0x10) - 0xa) {
+					innerIdxOrSpan = MOUSE_DIMENSION(idxOrCtrl, 0xa, 0x10) - 0x18;
+					ctrlId = ((MOUSE_Y - radioOrTop - 0xc) * MOUSE_FIELD(idxOrCtrl, 0x244, 0x254)) / innerIdxOrSpan;
+					MOUSE_FIELD(idxOrCtrl, 0x248, 0x258) = ctrlId + 4;
+					ctrlId += 4;
+					radioOrTop = ctrlId / MOUSE_FONT_HEIGHT;
+					MOUSE_FIELD(idxOrCtrl, 0x238, 0x248) = radioOrTop;
+					MOUSE_FIELD(idxOrCtrl, 0x34, 0x44) =
+						MOUSE_FIELD(idxOrCtrl, 0x38 + radioOrTop * 4, 0x48 + radioOrTop * 4);
+					if (ctrlId != MOUSE_FIELD(idxOrCtrl, 0x24c, 0x25c)) {
+						MOUSE_SCROLL_CHANGED(radioIdxOrWin);
 					}
 				}
 			}

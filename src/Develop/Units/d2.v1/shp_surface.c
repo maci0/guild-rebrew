@@ -1465,9 +1465,9 @@ RENDER_QUAD* d2_QueueTexturedQuad(int x, int y, int w, int h, int tex, Rect47bf*
 	int rw;
 	int rh;
 	float u0;
-	float v0;
+	float tv0;
 	float u1;
-	float v1;
+	float tv1;
 	float depth;
 	int i;
 	int quadIndex;
@@ -1518,21 +1518,21 @@ RENDER_QUAD* d2_QueueTexturedQuad(int x, int y, int w, int h, int tex, Rect47bf*
 	}
 	quad->tex = tex;
 	u0 = fu / w;
-	v0 = fv / h;
+	tv0 = fv / h;
 	quad->v[0].u = u0;
-	quad->v[0].v = v0;
+	quad->v[0].v = tv0;
 	u1 = (float) cw / rw + u0;
 	quad->v[1].u = u1;
-	quad->v[1].v = v0;
+	quad->v[1].v = tv0;
 	quad->v[2].u = u0;
-	v1 = (float) ch / rh + v0;
-	quad->v[2].v = v1;
+	tv1 = (float) ch / rh + tv0;
+	quad->v[2].v = tv1;
 	quad->v[3].u = u1;
-	quad->v[3].v = v0;
+	quad->v[3].v = tv0;
 	quad->v[4].u = u1;
-	quad->v[4].v = v1;
+	quad->v[4].v = tv1;
 	quad->v[5].u = u0;
-	quad->v[5].v = v1;
+	quad->v[5].v = tv1;
 	depth = d2_DrawDepthIndex * 0.001f;
 	for (i = 0; i < 6; i++) {
 		quad->v[i].z = 1.0f - depth;

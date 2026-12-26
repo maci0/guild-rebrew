@@ -456,16 +456,16 @@ extern int shp_ShapeBlendMode;
 extern int shp_SuppressDraw;
 
 #if defined(REBREW_GOLD)
-extern int g_f8a64c;
-extern int g_f8a630;
+extern int shp_BlendMode;
+extern int shp_SuppressDraw;
 extern unsigned char g_14650e4;
 extern unsigned char g_1463581;
 extern unsigned char g_1464fc4;
 extern unsigned char dd_RedShift;
 extern unsigned char dd_GreenShift;
 extern unsigned char dd_BlueShift;
-extern unsigned short g_f8a11c;
-extern unsigned int g_f8a640;
+extern unsigned short shp_ColorMask16;
+extern unsigned int shp_ColorMask32;
 #endif
 
 #if !defined(REBREW_GOLDDETL)
@@ -477,12 +477,12 @@ short d2_PackColorForPixelFormat(unsigned char r, unsigned char g, unsigned char
 #endif
 
 #if !defined(REBREW_GOLDDETL)
-extern RGB_COLOR g_100f1a0;
+extern RGB_COLOR shp_TintColor;
 extern unsigned char shp_ActivePalette[1024];
 #endif
 
 #if defined(REBREW_GOLD)
-extern unsigned short* g_6f0460;
+extern unsigned short* shp_ActivePalette16;
 #endif
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
@@ -553,7 +553,7 @@ int d2_ClipLeft = 0;
 int d2_ClipTop = 0;
 
 #if defined(REBREW_GOLD)
-unsigned short* g_6f0460 = 0;
+unsigned short* shp_ActivePalette16 = 0;
 #endif
 int d2_AnimLastTick = 0;
 
@@ -568,7 +568,7 @@ D2_ANIM_SLOT_TL d2_AnimationSlots[48];
 #endif
 
 #if defined(REBREW_GOLD)
-int g_f8a64c;
+int shp_BlendMode;
 #endif
 
 #if !defined(REBREW_GOLD)
@@ -585,11 +585,11 @@ unsigned short shp_LoadedPalette16[256];
 #endif
 
 #if defined(REBREW_GOLD)
-RGB_COLOR g_100f1a0 = {0};
+RGB_COLOR shp_TintColor = {0};
 #endif
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-RGB_COLOR g_100f1a0;
+RGB_COLOR shp_TintColor;
 #endif
 
 #if !defined(REBREW_GOLD)
@@ -695,17 +695,17 @@ int shp_InitRenderState(int suppressDraw, int blendMode)
 	if (suppressDraw == 0) {
 		shp_BuildLightTable(0x30);
 	}
-	g_f8a64c = blendMode;
-	g_f8a630 = suppressDraw;
+	shp_BlendMode = blendMode;
+	shp_SuppressDraw = suppressDraw;
 	blueShift = dd_BlueShift;
 	greenShift = dd_GreenShift;
 	redShift = dd_RedShift;
 	shp_RenderStateReady = 1;
 	mask = (((1U << (7 - g_1464fc4)) - 1) << blueShift) | (((1U << (7 - g_1463581)) - 1) << greenShift) |
 		   (((1U << (7 - g_14650e4)) - 1) << redShift);
-	g_f8a11c = mask;
-	wideMask = g_f8a11c;
-	g_f8a640 = (wideMask << 16) | wideMask;
+	shp_ColorMask16 = mask;
+	wideMask = shp_ColorMask16;
+	shp_ColorMask32 = (wideMask << 16) | wideMask;
 	sprintf(message, "HighBitMask:%i rShift:%i gShift:%i bShift:%i", (int) wideMask, redShift, greenShift, blueShift);
 #elif defined(REBREW_GOLDDETL)
 	shp_ShapeBlendMode = blendMode;
@@ -1079,7 +1079,7 @@ char* shp_EncodeSpriteBlock(
 	((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->f_1c.u16 = maxy;
 	((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->f_0.s32 = 0x32;
 	color = ((unsigned int (*)(unsigned char, unsigned char, unsigned char))
-				 d2_PackColorForPixelFormat)(g_100f1a0.r, g_100f1a0.g, g_100f1a0.b);
+				 d2_PackColorForPixelFormat)(shp_TintColor.r, shp_TintColor.g, shp_TintColor.b);
 	g = (unsigned short*) sourcePixels;
 	for (i = 0; i < ((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->f_a.u16; i++) {
 		block = b + ((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->f_0.s32;
@@ -1213,7 +1213,7 @@ char* shp_EncodeSpriteBlock(
 	((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->f_1c.u16 = maxy;
 	((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->f_0.s32 = 0x32;
 	color = ((unsigned int (*)(unsigned char, unsigned char, unsigned char))
-				 d2_PackColorForPixelFormat)(g_100f1a0.r, g_100f1a0.g, g_100f1a0.b);
+				 d2_PackColorForPixelFormat)(shp_TintColor.r, shp_TintColor.g, shp_TintColor.b);
 	g = (char*) sourcePixels;
 	i = 0;
 	if (i < ((SHP_SHAPE_HEADER_shp_EncodeSpriteBlock*) b)->f_a.u16) {
@@ -1969,7 +1969,7 @@ int d2_DrawScaledRemappedRleSprite(int x, int y, int* surface, char* sprite, int
 				if (emit) {
 					pixels = (unsigned short*) (run + 2);
 					for (n = 0; n < (run[1] + carry) / (unsigned int) divisor; n++) {
-						*output = g_6f0460[*pixels];
+						*output = shp_ActivePalette16[*pixels];
 						output++;
 						pixels += divisor;
 					}
@@ -1995,7 +1995,7 @@ int d2_DrawScaledRemappedRleSprite(int x, int y, int* surface, char* sprite, int
 					pixels = (unsigned short*) (run + 2);
 					for (n = 0; n < (run[1] + carry) / (unsigned int) divisor; n++) {
 						if (row / divisor + y >= d2_ClipTop) {
-							*output = g_6f0460[*pixels];
+							*output = shp_ActivePalette16[*pixels];
 						}
 						pixels += divisor;
 						output++;

@@ -5768,7 +5768,7 @@ void cm_SendCutCommand51(int cutscene_id, void* payload)
 /* ADDRESS: GOLDTL 0x004c6880 */
 /* ADDRESS: GOLDDETL 0x004b4080 */
 /* ADDRESS: GOLDDE 0x004c5d00 */
-void cm_RequestReduceLifespan(int entityId, int amount, int flag)
+void cm_RequestFightPoisonDamage(int entityId, int amount, int flag)
 {
 	char buf[0x9c];
 
@@ -5796,7 +5796,7 @@ void cm_RequestElectionOrTrade(CM_ELECTION_TRADE_BODY* body)
 /* ADDRESS: GOLDTL 0x004c6900 */
 /* ADDRESS: GOLDDETL 0x004b4100 */
 /* ADDRESS: GOLDDE 0x004c5d80 */
-void cm_RequestJoinLeaveElection(CM_JOIN_LEAVE_ELECTION_BODY* data)
+void cm_RequestRegularsTableAction(CM_JOIN_LEAVE_ELECTION_BODY* data)
 {
 	char buf[0x9c];
 
@@ -6066,7 +6066,7 @@ void cm_RequestSlot170Command(int* values)
 /* ADDRESS: GOLDTL 0x004c6de0 */
 /* ADDRESS: GOLDDETL 0x004b45e0 */
 /* ADDRESS: GOLDDE 0x004c6260 */
-void cm_SendAdjustResourceSlots(CM_ADJUST_RESOURCE_SLOTS_BODY* source)
+void cm_SendCannonVolley(CM_ADJUST_RESOURCE_SLOTS_BODY* source)
 {
 	char buf[0x9c];
 

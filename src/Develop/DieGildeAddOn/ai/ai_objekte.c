@@ -1743,7 +1743,7 @@ unsigned int gm_FindFilteredEntity(
 unsigned int gm_FindSimilarEntities(
 	unsigned short* e,
 	unsigned int max,
-	int a2,
+	int flagsOrRank,
 	float lo,
 	float hi,
 	unsigned short* out
@@ -1767,8 +1767,8 @@ unsigned int gm_FindSimilarEntities(
 		ranged = 1;
 	}
 	q.kind = 2;
-	q.flags = a2;
-	a2 = gm_GetEntityOfficeRank(*e, 0);
+	q.flags = flagsOrRank;
+	flagsOrRank = gm_GetEntityOfficeRank(*e, 0);
 	tries = 0x300;
 	cnt = 0;
 	i = gm_RandomMod(0x300);
@@ -1777,7 +1777,7 @@ unsigned int gm_FindSimilarEntities(
 		if (t != 8 && t != 7 && t != 5 && t != 9 && t != 0x14) {
 			job = ((ENTITY_RECORD*) gm_EntitySlotTable)[i].stat_category;
 			if (job != 0 && job != 0x52 && gm_MatchesTargetFilter(*e, i, (unsigned char*) &q, 0) != 0 &&
-				abs(a2 - gm_GetEntityOfficeRank(i, 0)) < 6) {
+				abs(flagsOrRank - gm_GetEntityOfficeRank(i, 0)) < 6) {
 				if (!ranged || (f = gm_CalcEntityFavor(i, *e, 1), !(f < lo) && !(f > hi))) {
 					out[cnt++] = i;
 				}
@@ -1793,7 +1793,7 @@ unsigned int gm_FindSimilarEntities(
 		if (t != 8 && t != 7 && t != 5 && t != 9 && t != 0x14) {
 			if (((ENTITY_RECORD*) gm_EntitySlotTable)[i].stat_category == 0 &&
 				gm_MatchesTargetFilter(*e, i, (unsigned char*) &q, 0) != 0 &&
-				abs(a2 - gm_GetEntityOfficeRank(i, 0)) < 6) {
+				abs(flagsOrRank - gm_GetEntityOfficeRank(i, 0)) < 6) {
 				if (!ranged || (f = gm_CalcEntityFavor(i, *e, 1), !(f < lo) && !(f > hi))) {
 					out[cnt++] = i;
 				}

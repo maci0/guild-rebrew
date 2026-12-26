@@ -200,7 +200,7 @@ void he_NotifyFeudEnded(ENTITY_SLOT* subject, ENTITY_SLOT* recipient)
 
 /* ADDRESS: GOLDDETL 0x00596f60 */
 /* ADDRESS: GOLDDE 0x005a8f90 */
-void he_NotifyFeudDeclared(ENTITY_SLOT* initiator, void* recipient)
+void he_NotifyFeudWarning(ENTITY_SLOT* initiator, void* recipient)
 {
 	char buf[0x200];
 	char t;
@@ -222,7 +222,7 @@ void he_NotifyFeudDeclared(ENTITY_SLOT* initiator, void* recipient)
 
 /* ADDRESS: GOLDDETL 0x00597020 */
 /* ADDRESS: GOLDDE 0x005a9050 */
-void he_NotifyFeudEscalated(ENTITY_SLOT* entity, ENTITY_SLOT* recipient)
+void he_NotifyFeudDeclared(ENTITY_SLOT* entity, ENTITY_SLOT* recipient)
 {
 	char buf[0x200];
 	char t;

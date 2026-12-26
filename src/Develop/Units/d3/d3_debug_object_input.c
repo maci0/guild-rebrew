@@ -38,7 +38,7 @@ extern int d3_DebugObjLastMouseY;
 extern int d3_DebugObjLeftDragActive;
 extern int d3_DebugObjRightDragActive;
 
-void d3_SetFogEnabled(char on);
+void d3_SetZEnableMode(char on);
 void d3_TraverseSceneObjects(int list, char* p, int mask, void (*fn)(char*));
 void d3_InvalidateSceneRenderCache(unsigned char a);
 void io_SetMouseCursorPos(int x, int y);
@@ -144,7 +144,7 @@ char d3_HandleDebugCameraHotkeys(void)
 			d3_NoTextures = !d3_NoTextures;
 			break;
 		case 0x15:
-			d3_SetFogEnabled(!d3_WBufferEnabled);
+			d3_SetZEnableMode(!d3_WBufferEnabled);
 			break;
 		}
 		if (redraw) {

@@ -115,7 +115,7 @@
         "snapped = 1"
       ],
       "calls": [
-        "d3_SetObjectPosition",
+        "d3_SetObjectOffset",
         "d3_SetNodePosition"
       ],
       "doc": "The target vector is reset to d3_ZeroVec4.",
@@ -131,7 +131,7 @@
         "snapped = 0"
       ],
       "calls": [
-        "d3_SetObjectPosition"
+        "d3_SetObjectOffset"
       ],
       "doc": "The budget ran out before the target was reached. The offset stays as it is.",
       "src": "ch_StepToTargetPosition:37"
@@ -145,7 +145,7 @@
       ],
       "calls": [
         "d3_NormalizeVector",
-        "d3_SetObjectPosition"
+        "d3_SetObjectOffset"
       ],
       "src": "ch_StepToTargetPosition:37",
       "doc": "The character slides one step closer and one step of its budget is used up."

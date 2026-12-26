@@ -206,7 +206,7 @@ struct Ent;
 char d3_ReparentObject(struct Ent* e, struct Ent* parent);
 int d3_ApplyGammaRamp(void);
 void d3_SetScaledMaterial(float scale, float* v, unsigned int color, char tint);
-void d3_SetObjectPosition(char* o, int* v);
+void d3_SetObjectOffset(char* o, int* v);
 #endif
 
 /* Client-only callers; declared in server sources these move server code. */
@@ -284,7 +284,7 @@ void d3_CollectCombatArenaMarkers(void);
 void d3_CollectFlaggedObjects(void);
 int d3_CollectMatchingSceneObjects(char* name, int* list);
 char d3_CollectPrefixSceneObjects(char* e, char* pfx);
-void d3_CollectSceneLights(int ctx, unsigned char mask);
+void d3_CollectSceneRenderLists(int ctx, unsigned char mask);
 int d3_CompareLightWeightDesc(float* lhs, float* rhs);
 char d3_ComputeObjectBoundingSphere(char* obj, char* cam, float* center, float* radius);
 char d3_ComputeObjectBounds(char* e, float* lo, float* hi);
@@ -572,7 +572,7 @@ int d3_TestCooperativeLevel(void);
 extern unsigned int d3_TextureBankCount;
 char d3_ToggleObjectHighlightCallback(char* a, char on);
 char d3_ToggleSceneObjFlag(char* e, int flag);
-void d3_TransformToObjectSpace(char* o, float* v, float* out);
+void d3_TransformToWorldSpace(char* o, float* v, float* out);
 void d3_TransposeMatrix4x4(int* src, int* dst);
 char* d3_GetNextSceneNode(char* node);
 void d3_UnlinkFromRenderList(char* node);
@@ -911,7 +911,7 @@ extern int d3_RenderVertexBufferCapacity;
 extern int d3_RenderVertexBufferCursor;
 extern unsigned int d3_RenderVertexFvf;
 extern unsigned int d3_RenderVertexStride;
-void d3_ResetSkyDomeNormals(char* sky, char flags);
+void d3_InvalidateSkyGrid(char* sky, char flags);
 extern char d3_ResolvedAssetPath[];
 extern char d3_ResolvedTexturePathBuf[];
 extern float d3_SavedCameraPosY;

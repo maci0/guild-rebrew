@@ -58,7 +58,7 @@ Offer gm_SpecialObjectOffers[66] = {
 	{0x017c, 1400, 18, 1.5f, 0x00000000, OFFER_017C_CALLBACK, 0x1068, 2},
 	{0x017d, 1440, 18, 1.5f, 0x00010000, gm_UseSkillModifier82Stats0And4, 0x106a, 3},
 	{0x017e, 0, 18, 1.5f, 0x00020000, gm_ObjCureFirstAffliction, 0x106c, 3},
-	{0x0229, 0, -1, 1.5f, 0x00080000, gm_ObjBefriendOppositeGender, 0x106e, 1},
+	{0x0229, 0, -1, 1.5f, 0x00080000, gm_ObjBefriendSameGender, 0x106e, 1},
 	{0x022a, 2880, -1, 1.5f, 0x00000000, 0, 0x1070, 1},
 	{0x022c, 2880, -1, 1.5f, 0x00000000, gm_UseSkillModifier82Stats3And5, 0x1074, 2},
 	{0x022e, 1440, -1, 1.5f, 0x00000000, 0, 0x1078, 3},

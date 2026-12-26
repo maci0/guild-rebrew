@@ -239,10 +239,10 @@
       "actions": [
         "command = 3"
       ],
-      "doc": "No valid owner: logs \"stammtisch clear HE\", sends cm_RequestJoinLeaveElection({'cler', -1, building id}), increments +0xc0 and rearms the timers.",
+      "doc": "No valid owner: logs \"stammtisch clear HE\", sends cm_RequestRegularsTableAction({'cler', -1, building id}), increments +0xc0 and rearms the timers.",
       "calls": [
         "cm_SendLogAction",
-        "cm_RequestJoinLeaveElection",
+        "cm_RequestRegularsTableAction",
         "cm_SendTraceEnd",
         "gm_AddTime",
         "gm_RandomMod",

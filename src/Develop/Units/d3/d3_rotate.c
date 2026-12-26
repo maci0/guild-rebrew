@@ -428,7 +428,7 @@ void d3_TransformPointToRef(char* node, char* ref, Vec3* point, Vec3* out)
 
 /* ADDRESS: GOLDDETL 0x0044adf0 */
 /* ADDRESS: GOLDDE 0x00458c10 */
-void d3_TransformToObjectSpace(char* o, float* v, float* out)
+void d3_TransformToWorldSpace(char* o, float* v, float* out)
 {
 	float t[4];
 	float a;
@@ -492,7 +492,7 @@ void d3_TransformWorldPointToRef(char* node, D3_OBJECT_VIEW_TL* ref, float* poin
 	float t[4];
 
 	if ((node[0x214] & 0x20) == 0 && ref != 0) {
-		d3_TransformToObjectSpace(node, point, t);
+		d3_TransformToWorldSpace(node, point, t);
 		t[0] -= ref->positionX.f32;
 		t[1] -= ref->positionY.f32;
 		t[2] -= ref->positionZ.f32;
@@ -504,7 +504,7 @@ void d3_TransformWorldPointToRef(char* node, D3_OBJECT_VIEW_TL* ref, float* poin
 		out[2] = t[0] * ref->transformXZ + t[1] * ref->transformYZ + t[2] * ref->transformZZ;
 	}
 	else {
-		d3_TransformToObjectSpace(node, point, out);
+		d3_TransformToWorldSpace(node, point, out);
 	}
 }
 

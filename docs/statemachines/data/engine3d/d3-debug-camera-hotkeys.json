@@ -120,7 +120,7 @@
         "fog = !fog"
       ],
       "calls": [
-        "d3_SetFogEnabled"
+        "d3_SetZEnableMode"
       ],
       "doc": "The key with scancode 0x15 turns distance fog off or on.",
       "src": "0x00448c66"

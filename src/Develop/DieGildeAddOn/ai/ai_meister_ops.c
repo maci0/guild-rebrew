@@ -60,7 +60,7 @@ extern int* rd_SupermapSceneSource;
 int ai_GetMaxActiveTradeActions(void);
 int ai_MeisterTradeAllgemein(void* besitzer, void* anfrage);
 void ai_MeisterTradeFernEinkauf(void*, void*);
-void ai_RebalanceCityStock(void*, void*);
+void ai_MeisterTradeFernEinkaufByRecipe(void*, void*);
 void cm_AppendPacketFieldDelta(unsigned char, unsigned char, unsigned short, char*);
 void cm_BeginPacketFieldDelta(char*, int);
 void cm_RequestChangeAttribute(void);

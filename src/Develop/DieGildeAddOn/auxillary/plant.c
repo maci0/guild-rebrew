@@ -919,7 +919,7 @@ int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
 	pos[0] = 0.0f;
 	pos[1] = 0.0f;
 	pos[2] = 0.0f;
-	d3_TransformToObjectSpace((char*) sceneObjectArg, pos, (float*) (ctx + 0x40));
+	d3_TransformToWorldSpace((char*) sceneObjectArg, pos, (float*) (ctx + 0x40));
 	*(int*) (ctx + 0x50) = 0;
 	d3_VisitSceneObjects((char*) d3_ActiveScene, 0, 0x180, d3_MatchObjectByNameAndPos, ctx);
 	if (*(int*) (ctx + 0x50) == 0) {
@@ -1234,7 +1234,7 @@ void rd_ProjectWorldToSupermap(float* ox, float* oy, float* position, char* obje
 {
 	float v[4];
 
-	d3_TransformToObjectSpace(object, position, v);
+	d3_TransformToWorldSpace(object, position, v);
 #ifdef REBREW_GOLD
 	*ox = (v[0] - *(float*) (*ctx + 0x90)) / *(float*) (*ctx + 0xa0);
 	*oy = (v[2] - *(float*) (*ctx + 0x98)) / *(float*) (*ctx + 0xb8);

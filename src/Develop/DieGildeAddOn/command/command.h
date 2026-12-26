@@ -89,7 +89,7 @@ void cm_RequestKillSpieler(int entityId, int flag);
 void cm_RequestLinkEvidence(int evidenceKey, int ownerId);
 void cm_RequestModifyEntityLevel(int entityId, int index, int delta);
 void cm_RequestModifyHealth(int entityId, int delta);
-void cm_RequestReduceLifespan(int entityId, int amount, int flag);
+void cm_RequestFightPoisonDamage(int entityId, int amount, int flag);
 void cm_RequestRemoveCutscene(int cutsceneId);
 void cm_RequestRemoveCutsceneParticipant(int cutsceneId, int participantId);
 int cm_RequestSendCutInfo(int a1, int a2);

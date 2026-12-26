@@ -329,7 +329,7 @@ void cut_RunOfficeSessions(char* event)
 						antragsteller->index,
 						amtsinhaber->index
 					);
-					cut_WaitSeconds(0x9c4);
+					cut_WaitMilliseconds(0x9c4);
 					d2_SetForm(fuss_fenster, 0);
 					d2_ClearWindowChildren(d2_CurrentWindowId, 1);
 					if (stimm_zahl > 0) {
@@ -354,7 +354,7 @@ void cut_RunOfficeSessions(char* event)
 							}
 						}
 					}
-					cut_WaitSeconds(0x9c4);
+					cut_WaitMilliseconds(0x9c4);
 					abwahl.art = 1;
 					abwahl.id = slots[slot_index].id;
 					abwahl.amt = slots[slot_index].mamt;
@@ -362,7 +362,7 @@ void cut_RunOfficeSessions(char* event)
 					abwahl.personen[1] = slots[slot_index].msetter;
 					d2_SetFormVisibility(haupt_fenster, 0);
 					cut_RunTurnRound((unsigned char*) event, (int) &abwahl);
-					cut_WaitSeconds(1000);
+					cut_WaitMilliseconds(1000);
 					d2_SetFormVisibility(haupt_fenster, 1);
 					for (i = 0; i < teilnehmer_zahl; i++) {
 						if ((unsigned int) SITZUNG_REC[i].stimme < 3) {
@@ -372,7 +372,7 @@ void cut_RunOfficeSessions(char* event)
 							ELEMENT_AKTIV(karten[i].element) = 1;
 							io_AppendText(str_dollar_C);
 							io_AppendText((char*) 0x12c7, person->index);
-							cut_WaitSeconds(1000);
+							cut_WaitMilliseconds(1000);
 							d2_SetForm(haupt_fenster, 0);
 							if (SITZUNG_REC[i].stimme == 0) {
 								d3snd_QueueSoundIfAllowed(
@@ -426,9 +426,9 @@ void cut_RunOfficeSessions(char* event)
 								d2_SetForm(kopf_fenster, 2);
 								d2_UpdateVoteTallyIcons(d2_CurrentWindowId, 0, 2);
 							}
-							cut_WaitSeconds(4000);
+							cut_WaitMilliseconds(4000);
 							ELEMENT_AKTIV(karten[i].element) = 0;
-							cut_WaitSeconds(1000);
+							cut_WaitMilliseconds(1000);
 						}
 					}
 					if (stimmen[0] > stimmen[1]) {
@@ -442,7 +442,7 @@ void cut_RunOfficeSessions(char* event)
 						d2_SetForm(haupt_fenster, 0);
 						io_AppendText(str_dollar_C);
 						io_AppendText((char*) 0x12d6, stimmen[0], stimmen[1], amtsinhaber->index);
-						cut_WaitSeconds(4000);
+						cut_WaitMilliseconds(4000);
 						if (IST_MASTER) {
 							for (i = 0; i < teilnehmer_zahl; i++) {
 								if (SITZUNG_REC[i].id != amtsinhaber->id) {
@@ -475,7 +475,7 @@ void cut_RunOfficeSessions(char* event)
 						d2_SetForm(haupt_fenster, 0);
 						io_AppendText(str_dollar_C);
 						io_AppendText((char*) 0x12d7, stimmen[0], stimmen[1], amtsinhaber->index, amtsinhaber->index);
-						cut_WaitSeconds(4000);
+						cut_WaitMilliseconds(4000);
 						if (IST_MASTER) {
 							for (i = 0; i < teilnehmer_zahl; i++) {
 								if (SITZUNG_REC[i].id != amtsinhaber->id) {
@@ -507,7 +507,7 @@ void cut_RunOfficeSessions(char* event)
 					io_AppendText(str_dollar_C);
 					d2_DestroyForm(kopf_fenster);
 					d2_DestroyForm(fuss_fenster);
-					cut_WaitSeconds(1000);
+					cut_WaitMilliseconds(1000);
 					cm_WaitNetworkSyncBanner(str_empty);
 				}
 			}
@@ -625,7 +625,7 @@ void cut_RunOfficeSessions(char* event)
 					for (i = 0; i < kandidaten_zahl; i++) {
 						io_AppendText((char*) 0x12db, kandidaten[i]->index, kandidaten[i]->index);
 					}
-					cut_WaitSeconds(0x9c4);
+					cut_WaitMilliseconds(0x9c4);
 					d2_SetForm(fuss_fenster, 0);
 					d2_ClearWindowChildren(d2_CurrentWindowId, 1);
 					if (waehler_zahl > 0) {
@@ -650,14 +650,14 @@ void cut_RunOfficeSessions(char* event)
 							}
 						}
 					}
-					cut_WaitSeconds(0x9c4);
+					cut_WaitMilliseconds(0x9c4);
 					if (kandidaten_zahl == 1) {
 						d3snd_QueueSoundIfAllowed(-8, amtswahl_bank, "_ERGEBNIS", 0, 100);
 						ELEMENT_AKTIV(kandidaten_karten[0].element) = 1;
 						d2_SetForm(haupt_fenster, 0);
 						io_AppendText(str_dollar_C);
 						io_AppendText((char*) 0x12e0, kandidaten[0]->index, slots[slot_index].mamt + 0x253);
-						cut_WaitSeconds(4000);
+						cut_WaitMilliseconds(4000);
 						if (IST_MASTER) {
 							befehl =
 								amt_SendOfficeCommand(slots[slot_index].id, (unsigned char*) kandidaten[0], 0, 1, 0xff);
@@ -672,10 +672,10 @@ void cut_RunOfficeSessions(char* event)
 						d2_SetForm(haupt_fenster, 0);
 						io_AppendText(str_dollar_C);
 						io_AppendText((char*) 0x12e1);
-						cut_WaitSeconds(1000);
+						cut_WaitMilliseconds(1000);
 						ELEMENT_AKTIV(kandidaten_karten[j].element) = 1;
 						io_AppendText((char*) 0x12e2, kandidaten[j]->index);
-						cut_WaitSeconds(4000);
+						cut_WaitMilliseconds(4000);
 						if (IST_MASTER) {
 							befehl =
 								amt_SendOfficeCommand(slots[slot_index].id, (unsigned char*) kandidaten[j], 0, 1, 0xff);
@@ -687,7 +687,7 @@ void cut_RunOfficeSessions(char* event)
 					else {
 						d2_SetFormVisibility(haupt_fenster, 0);
 						cut_RunTurnRound((unsigned char*) event, (int) &wahl);
-						cut_WaitSeconds(1000);
+						cut_WaitMilliseconds(1000);
 						d2_SetFormVisibility(haupt_fenster, 1);
 						for (i = 0; i < teilnehmer_zahl; i++) {
 							if (SITZUNG_REC[i].stimme != -1) {
@@ -698,13 +698,13 @@ void cut_RunOfficeSessions(char* event)
 										io_AppendText(str_dollar_C);
 										io_AppendText((char*) 0x12de, teilnehmer[i]->index);
 										wahl_stimmen[j]++;
-										cut_WaitSeconds(1000);
+										cut_WaitMilliseconds(1000);
 										ELEMENT_AKTIV(kandidaten_karten[j].element) = 1;
 										d2_SetForm(links_fenster, j + 1);
 										d2_AddCouncilSeatMarker(j + 1, &kandidaten_karten[j]);
 										d2_SetForm(haupt_fenster, 0);
 										io_AppendText((char*) 0x12df, kandidaten[j]->index);
-										cut_WaitSeconds(4000);
+										cut_WaitMilliseconds(4000);
 										ELEMENT_AKTIV(karten[i].element) = 0;
 										ELEMENT_AKTIV(kandidaten_karten[j].element) = 0;
 										break;
@@ -734,7 +734,7 @@ void cut_RunOfficeSessions(char* event)
 									slots[slot_index].mamt + 0x253,
 									kandidaten[sieger]->index
 								);
-								cut_WaitSeconds(4000);
+								cut_WaitMilliseconds(4000);
 								if (IST_MASTER) {
 									befehl = amt_SendOfficeCommand(
 										slots[slot_index].id,
@@ -765,10 +765,10 @@ void cut_RunOfficeSessions(char* event)
 							d2_SetForm(haupt_fenster, 0);
 							io_AppendText(str_dollar_C);
 							io_AppendText((char*) 0x12e3);
-							cut_WaitSeconds(1000);
+							cut_WaitMilliseconds(1000);
 							ELEMENT_AKTIV(kandidaten_karten[sieger].element) = 1;
 							io_AppendText((char*) 0x12e4, kandidaten[sieger]->index);
-							cut_WaitSeconds(4000);
+							cut_WaitMilliseconds(4000);
 							if (IST_MASTER) {
 								befehl = amt_SendOfficeCommand(
 									slots[slot_index].id,
@@ -788,14 +788,14 @@ void cut_RunOfficeSessions(char* event)
 					d2_SetFormVisibility(haupt_fenster, 0);
 					d2_DestroyForm(links_fenster);
 					d2_DestroyForm(fuss_fenster);
-					cut_WaitSeconds(1000);
+					cut_WaitMilliseconds(1000);
 					cm_WaitNetworkSyncBanner(str_empty);
 				}
 			}
 
 			if (szene_aktiv != 0) {
 				cut_FadeToBlack();
-				cut_WaitSeconds(1000);
+				cut_WaitMilliseconds(1000);
 				cut_WaitForScriptExit(evt_StartGfxScript("cutscenes\\sitzungen\\sitzungen_exit.esc", str_empty));
 				cut_CleanupCutscene();
 			}

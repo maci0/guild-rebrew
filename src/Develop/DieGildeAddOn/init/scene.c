@@ -614,7 +614,7 @@ extern short g_fb9070;
 extern short g_fb9072;
 extern unsigned int g_760638;
 extern unsigned char g_6f23f8;
-extern signed char g_76faa0[];
+extern signed char scn_ObjectContextCache[];
 extern char g_fd7ba0[];
 extern float g_5ebba4[];
 extern int g_633738;
@@ -737,7 +737,7 @@ extern char str_empty[];
 extern char* gm_DuelistEquippedItems[];
 char* gm_FindCityItemHolder(int id);
 void init_LoadObjektScene(int object_type);
-extern char* g_7f3b24;
+extern char* scn_ActiveEntity;
 
 #if defined(REBREW_GOLD)
 extern char d3_CurrentSeason;
@@ -1098,10 +1098,10 @@ int d3_FackelSlotCount = 0;
 #endif
 int d3snd_ActiveAmbientVoiceCount = 0;
 signed char d3_BuildingCategorySceneIndices[36];
-char* g_7f3b24;
+char* scn_ActiveEntity;
 
 #if defined(REBREW_GOLD)
-signed char g_76faa0[736];
+signed char scn_ObjectContextCache[736];
 #endif
 
 #if !defined(REBREW_GOLD)
@@ -1471,7 +1471,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 		tb_SetCallbackPaused((int) gm_AdvanceGameClock, 1);
 		clockPausedHere = 1;
 	}
-	if (g_76faa0[objectTypeIndex] == -1) {
+	if (scn_ObjectContextCache[objectTypeIndex] == -1) {
 		contextIndex = d3_FindFreeSceneContext();
 		if (contextIndex == -1) {
 			ReportMessage("init_LoadObjektScene:Could not find a free universe...");
@@ -1483,7 +1483,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 			d3_SelectSceneContext(g_633444, 0);
 			d3_TraverseSceneObjects((int) d3_ActiveScene, 0, 0x1e0, (void*) d3_ResolveSceneObjectProtoId);
 			d3_TraverseSceneObjects((int) d3_ActiveScene, 0, 6, (void*) d3_InitBuildingSceneAnimRates);
-			g_76faa0[objectTypeIndex] = (signed char) contextIndex;
+			scn_ObjectContextCache[objectTypeIndex] = (signed char) contextIndex;
 			d3_SelectSceneContext(savedContext, 0);
 		}
 		if ((g_6f23f8 & 8) != 0 && clockPausedHere != 0) {
@@ -1492,8 +1492,8 @@ void init_LoadObjektScene(int objectTypeIndex)
 		return;
 	}
 	else {
-		if (g_fd7ba0[(signed char) g_76faa0[objectTypeIndex] * 0xf8 * 4 + 0x3d5] != 0) {
-			contextIndex = (signed char) g_76faa0[objectTypeIndex];
+		if (g_fd7ba0[(signed char) scn_ObjectContextCache[objectTypeIndex] * 0xf8 * 4 + 0x3d5] != 0) {
+			contextIndex = (signed char) scn_ObjectContextCache[objectTypeIndex];
 			d3_SelectSceneContext(contextIndex, 0);
 			sprintf(path, "scenes/*ob_%s.ed3", name + 1);
 			strupr(path);
@@ -1533,7 +1533,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 					}
 					characterSlot++;
 				} while ((int) characterSlot < OBJ_SCENE_CHARACTER_END);
-				contextIndex = (signed char) g_76faa0[objectTypeIndex];
+				contextIndex = (signed char) scn_ObjectContextCache[objectTypeIndex];
 				g_fd7ba0[contextIndex * 0xf8 * 4 + 0x3d5] = 0;
 				d3_SelectSceneContext(savedContext, 0);
 			}
@@ -4404,8 +4404,8 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 	slot = 0;
 	id = *(unsigned int*) (record + 0x48) & 0xffffff;
 	k0 = record[0x4b];
-	if (g_7f3b24 != 0) {
-		list = (char*) *(int*) (g_7f3b24 + 0x14);
+	if (scn_ActiveEntity != 0) {
+		list = (char*) *(int*) (scn_ActiveEntity + 0x14);
 	}
 	else {
 		list = (char*) *(int*) (d3_ViewedBuildingRecord + 0x5d);
@@ -4631,8 +4631,8 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 	slot = 0;
 	id = ((SLOT_RECORD_VIEW*) record)->f_48.u32 & 0xffffff;
 	k0 = record[0x4b];
-	if (g_7f3b24 != 0) {
-		list = (char*) *(int*) (g_7f3b24 + 0x14);
+	if (scn_ActiveEntity != 0) {
+		list = (char*) *(int*) (scn_ActiveEntity + 0x14);
 	}
 	else {
 		list = (char*) *(int*) (d3_ViewedBuildingRecord + 0x5d);
@@ -5408,12 +5408,12 @@ void d3_UpdateBuildingView(unsigned char* building, int queryId)
 	entity = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (building + 0x5d), 1, 0, queryId);
 	if (entity != 0 && entity->type.u16 != 0xfd) {
 		type = ((signed char*) init_SceneContextIndices)[entity->type.u16];
-		g_7f3b24 = (char*) entity;
+		scn_ActiveEntity = (char*) entity;
 		d3_SetInteriorLightingDefaults();
 	}
 	else {
 		type = d3_BuildingCategorySceneIndices[((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*building].category];
-		g_7f3b24 = 0;
+		scn_ActiveEntity = 0;
 		d3_SetExteriorLightingDefaults();
 	}
 	if (d3_CurrentContextIndex != type ||

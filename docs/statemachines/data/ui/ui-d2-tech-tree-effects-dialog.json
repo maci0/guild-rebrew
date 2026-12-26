@@ -119,7 +119,7 @@
       "event": "label-click",
       "calls": [
         "io_FormatTextBuffer",
-        "d2_SetGroupVisibility",
+        "d2_SetFormControlsEnabled",
         "d2_ShowModalMessageBox"
       ],
       "doc": "The dialog is hidden and the explanation for the clicked effect is shown.",
@@ -130,7 +130,7 @@
       "to": "open",
       "event": "message-closed",
       "calls": [
-        "d2_SetGroupVisibility"
+        "d2_SetFormControlsEnabled"
       ],
       "doc": "The effects list becomes visible again.",
       "src": "0x005c3bc4"

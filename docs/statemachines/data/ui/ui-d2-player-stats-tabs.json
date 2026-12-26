@@ -262,7 +262,7 @@
       "to": "detail",
       "event": "building-row",
       "calls": [
-        "d2_SetGroupVisibility",
+        "d2_SetFormControlsEnabled",
         "d2_ShowBuildingStatsDetail"
       ],
       "doc": "The player clicks a building row. The panel is hidden and that building's detail statistics open on top.",
@@ -273,7 +273,7 @@
       "to": "tab1",
       "event": "detail-closed",
       "calls": [
-        "d2_SetGroupVisibility"
+        "d2_SetFormControlsEnabled"
       ],
       "doc": "The player closed the building detail view. The statistics panel becomes visible again on the buildings tab.",
       "src": "d2_OpenPlayerStats:91"

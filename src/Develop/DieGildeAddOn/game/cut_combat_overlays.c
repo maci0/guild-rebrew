@@ -484,7 +484,7 @@ void cut_UpdateCombatEffects(void)
 				t = (int) ((double) (cut_RandMod(((unsigned char) d[6] - (unsigned char) d[5])) +
 									 (unsigned char) d[5]) *
 						   *(float*) (e + 0x1c) * 0.01);
-				cm_RequestReduceLifespan(*(int*) (e + 4), t, *(unsigned char*) (e + 8));
+				cm_RequestFightPoisonDamage(*(int*) (e + 4), t, *(unsigned char*) (e + 8));
 			}
 		}
 	}

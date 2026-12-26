@@ -174,7 +174,7 @@ int d2_OpenTaschendiebstahlDialog(int unused, char* e);
 #endif
 
 #ifndef REBREW_SERVER
-void d2_PromptDuellAcceptDialog(char* state);
+void d2_PromptDuellCheatDialog(char* state);
 #endif
 
 #ifndef REBREW_SERVER

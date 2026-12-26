@@ -226,7 +226,7 @@
       "to": "plot-located",
       "event": "next",
       "calls": [
-        "d3_TransformToObjectSpace",
+        "d3_TransformToWorldSpace",
         "d3_VisitSceneObjects",
         "rd_GetBKSize",
         "rd_ProjectWorldToSupermap"

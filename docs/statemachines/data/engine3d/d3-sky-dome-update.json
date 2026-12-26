@@ -26,7 +26,7 @@
       "basis": "native"
     },
     {
-      "function": "d3_ResetSkyDomeNormals",
+      "function": "d3_InvalidateSkyGrid",
       "module": "GOLD",
       "va": "0x0045d680",
       "basis": "native"
@@ -88,7 +88,7 @@
   "events": [
     {
       "id": "invalidate",
-      "label": "GOLD d3_ResetSkyDomeNormals()",
+      "label": "GOLD d3_InvalidateSkyGrid()",
       "doc": "Marks the dome mesh for a rebuild."
     },
     {
@@ -214,7 +214,7 @@
   ],
   "notes": [
     "GOLD d3_UpdateAndRenderSky (0x0045d4f0, RELOC) has the same stages but also requires the device (0x00633418) and hardware flag (0x00633450), wraps the layers in d3d_BeginScene and d3d_EndScene and increments d3_SceneRenderLock while drawing.",
-    "The invalidate event was read from GOLD bytes (d3_ResetSkyDomeNormals): it writes -1 to the vertex count at +0xaa8 and, when its flag argument is nonzero, refills the 6 by 8 grid of screen positions and yaw angles. No GOLDTL address is listed for that function; the GOLDTL dome keeps its count at +0xc.",
+    "The invalidate event was read from GOLD bytes (d3_InvalidateSkyGrid): it writes -1 to the vertex count at +0xaa8 and, when its flag argument is nonzero, refills the 6 by 8 grid of screen positions and yaw angles. No GOLDTL address is listed for that function; the GOLDTL dome keeps its count at +0xc.",
     "d3_RenderSkyLayer was read in the GOLDTL bytes up to the vertex loop: the argument checks at entry, the return of 1 for a layer with alpha 0 at 0x00458e4b, the texture and d3_SetRenderMaterialState calls, and the colour choice at 0x00458e8e. Flag bit 0 of layer+0x26 scales the dome colour bytes +8 to +0xa by the shade byte +0xb (shift right 8); otherwise the vertex colour is the layer alpha (+0x2a) over the dome colour. The vertex fill loop and the draw call were not compared instruction by instruction; they change no state of this machine.",
     "d3_RebuildSkyDomeMesh is not covered by this machine."
   ]

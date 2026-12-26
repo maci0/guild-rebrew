@@ -50,7 +50,7 @@
   "size": 793,
   "verdict": "twin",
   "twin": "GOLDTL 0x00416a20",
-  "function": "d3_RenderSnowLines",
+  "function": "d3_UpdateAndRenderSnow",
   "reason": "Read in full: same count, wind and size ramps, same time step and draw loop. GOLD hands batches of 192 vertices straight to Direct3D, GOLDTL uses a vertex buffer."
  },
  {
@@ -2577,7 +2577,7 @@
   "size": 793,
   "verdict": "twin",
   "twin": "GOLD 0x00415380",
-  "function": "d3_RenderSnowLines",
+  "function": "d3_UpdateAndRenderSnow",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {

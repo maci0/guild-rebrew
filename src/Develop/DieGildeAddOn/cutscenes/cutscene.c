@@ -2405,7 +2405,7 @@ void cut_ResolveDuelShot(char* task);
 /* ADDRESS: GOLDTL 0x004e0210 */
 /* ADDRESS: GOLDDETL 0x004ccc30 */
 /* ADDRESS: GOLDDE 0x004de900 */
-void cut_PlayDuelIntroMove(char* e, char* foe)
+void cut_RunDuelTurn(char* e, char* foe)
 {
 	unsigned char* d;
 	int t;
@@ -2857,12 +2857,12 @@ void cut_MainDuell(char* event_slot)
 			cut_DuelDamageReductionA = 0;
 			cut_DuelDamageReductionB = 0;
 			if (*(unsigned char*) (e + 0x94) == 2 || *(unsigned char*) (e + 0x94) == 3) {
-				((void (*)(char*, char*, char*)) cut_PlayDuelIntroMove)((char*) &sA, (char*) &sB, "B");
-				((void (*)(char*, char*, char*)) cut_PlayDuelIntroMove)((char*) &sB, (char*) &sA, "A");
+				((void (*)(char*, char*, char*)) cut_RunDuelTurn)((char*) &sA, (char*) &sB, "B");
+				((void (*)(char*, char*, char*)) cut_RunDuelTurn)((char*) &sB, (char*) &sA, "A");
 			}
 			else {
-				((void (*)(char*, char*, char*)) cut_PlayDuelIntroMove)((char*) &sB, (char*) &sA, "A");
-				((void (*)(char*, char*, char*)) cut_PlayDuelIntroMove)((char*) &sA, (char*) &sB, "B");
+				((void (*)(char*, char*, char*)) cut_RunDuelTurn)((char*) &sB, (char*) &sA, "A");
+				((void (*)(char*, char*, char*)) cut_RunDuelTurn)((char*) &sA, (char*) &sB, "B");
 			}
 			if ((cut_DuelAccuracyBoostA != 0 || cut_DuelDamageReductionA != 0) &&
 				(cut_DuelAccuracyBoostB != 0 || cut_DuelDamageReductionB != 0)) {
@@ -3126,7 +3126,7 @@ int cut_NotifyDuell(char* event)
 /* ADDRESS: GOLDTL 0x004e15c0 */
 /* ADDRESS: GOLDDETL 0x004cdfe0 */
 /* ADDRESS: GOLDDE 0x004dfcb0 */
-void d2_PromptDuellAcceptDialog(char* state)
+void d2_PromptDuellCheatDialog(char* state)
 {
 	int h;
 	int w;
@@ -3139,7 +3139,7 @@ void d2_PromptDuellAcceptDialog(char* state)
 	state[0x14] = str_empty[0];
 	w = d2_AddWindowValueGauge((DUELL_WIN_WIDTH() - 300) / 2 - 8, 8, 300, 0, 100, 0x75, 0x42, d2_CurrentWindowId);
 	d2_UpdateProgressBar(w, cut_TurnDurationTicks * 75, 1);
-	while (main_RunFrameLoop((int) d2_PromptDuellAcceptDialog, cut_EventLoopFlags) != 0) {
+	while (main_RunFrameLoop((int) d2_PromptDuellCheatDialog, cut_EventLoopFlags) != 0) {
 		if (d2_UpdateProgressBar(w, 0, 0) == 0) {
 			d2_DialogCloseRequested = 1;
 		}
@@ -3222,7 +3222,7 @@ void d2_PromptDuellChoiceDialog(char* state, int* event)
 void d2_RunDuellPromptDialog(void)
 {
 	if (cut_DuelTurnCounter == 0) {
-		((void (*)(void)) d2_PromptDuellAcceptDialog)();
+		((void (*)(void)) d2_PromptDuellCheatDialog)();
 	}
 	else {
 		((void (*)(void)) d2_PromptDuellChoiceDialog)();
@@ -3339,7 +3339,7 @@ void d3_CreateSceneRain(int);
 
 HEAD_SET* gm_FindOrAllocHeadSet(int, int);
 float gm_ApplyEntityHealthDelta(unsigned short, int);
-void cut_WaitSeconds(int);
+void cut_WaitMilliseconds(int);
 void d3_DestroySceneRain(void);
 void d3_DestroySkyLayer(void);
 /* ADDRESS: GOLDTL 0x004e1b00 */
@@ -3440,7 +3440,7 @@ void cut_PlayHinrichtung(char* eventRecord_arg)
 		evt_StartGfxScript("cutscenes\\hinrichtung\\hinrichtung-kanone.esc", str_empty);
 		break;
 	}
-	cut_WaitSeconds(ranges[*(signed char*) (eventRecord + 0x7c)]);
+	cut_WaitMilliseconds(ranges[*(signed char*) (eventRecord + 0x7c)]);
 	cut_FadeToBlack();
 	cut_WaitForScript(evt_StartGfxScript("cutscenes\\hinrichtung\\hinrichtung-exit.esc", str_empty));
 	if (mode != 0) {
@@ -5460,7 +5460,7 @@ int cut_WaitForTimeoutOrInput(int secs, int cb_arg, int arg)
 	if (cut_SkipMode != 0) {
 		return 0;
 	}
-	if (main_RunFrameLoop((int) cut_WaitSeconds, cut_EventLoopFlags | 0x8000) != 0) {
+	if (main_RunFrameLoop((int) cut_WaitMilliseconds, cut_EventLoopFlags | 0x8000) != 0) {
 		do {
 			if (io_RightButtonReleased != 0) {
 				if (cb != 0) {
@@ -5476,7 +5476,7 @@ int cut_WaitForTimeoutOrInput(int secs, int cb_arg, int arg)
 			}
 			d2_UpdateFloatingStatTexts();
 			d2_AppendPendingPlayerNames((unsigned char*) (*(int*) &cut_ActiveCutscene));
-		} while (main_RunFrameLoop((int) cut_WaitSeconds, cut_EventLoopFlags | 0x8000) != 0);
+		} while (main_RunFrameLoop((int) cut_WaitMilliseconds, cut_EventLoopFlags | 0x8000) != 0);
 	}
 	return res;
 }
@@ -5485,7 +5485,7 @@ int cut_WaitForTimeoutOrInput(int secs, int cb_arg, int arg)
 
 /* ADDRESS: GOLDDETL 0x004d1760 */
 /* ADDRESS: GOLDDE 0x004e3570 */
-void cut_WaitSeconds(int secs)
+void cut_WaitMilliseconds(int secs)
 {
 	int start;
 	double end;
@@ -5494,7 +5494,7 @@ void cut_WaitSeconds(int secs)
 	if (cut_SkipMode != 0) {
 		return;
 	}
-	if (main_RunFrameLoop((int) cut_WaitSeconds, cut_EventLoopFlags | 0x8000) == 0) {
+	if (main_RunFrameLoop((int) cut_WaitMilliseconds, cut_EventLoopFlags | 0x8000) == 0) {
 		return;
 	}
 	end = secs * (1.0 / 14.0) + start;
@@ -5504,7 +5504,7 @@ void cut_WaitSeconds(int secs)
 		}
 		d2_UpdateFloatingStatTexts();
 		d2_AppendPendingPlayerNames((unsigned char*) (*(int*) &cut_ActiveCutscene));
-	} while (main_RunFrameLoop((int) cut_WaitSeconds, cut_EventLoopFlags | 0x8000) != 0);
+	} while (main_RunFrameLoop((int) cut_WaitMilliseconds, cut_EventLoopFlags | 0x8000) != 0);
 }
 
 /* --- msx_StartMusicIfAllowed.c --- */
@@ -6318,7 +6318,7 @@ fill_tail:
 		}
 		d3_SelectSceneContext(cut_SavedContextIndex, 0);
 		if (d3_ActiveSky != 0) {
-			d3_ResetSkyDomeNormals((char*) d3_ActiveSky, 1);
+			d3_InvalidateSkyGrid((char*) d3_ActiveSky, 1);
 		}
 		d3_SavedCameraPos[0] = pos.x;
 		d3_SavedCameraPos[1] = pos.y;

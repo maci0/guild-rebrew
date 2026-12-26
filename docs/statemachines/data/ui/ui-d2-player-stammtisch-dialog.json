@@ -269,7 +269,7 @@
       "src": "0x005a2410",
       "calls": [
         "cm_SendLogAction",
-        "cm_RequestJoinLeaveElection",
+        "cm_RequestRegularsTableAction",
         "cm_SendTraceEnd",
         "cm_GetCommandStatus",
         "main_RunFrameLoop",

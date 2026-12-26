@@ -91,7 +91,7 @@
       "to": "right-next",
       "event": "update",
       "calls": [
-        "d2_SetGroupVisibility",
+        "d2_SetFormControlsEnabled",
         "d2_RenderFormToTextures"
       ],
       "doc": "The left page is rendered to its texture and the toggle flips.",
@@ -102,7 +102,7 @@
       "to": "left-next",
       "event": "update",
       "calls": [
-        "d2_SetGroupVisibility",
+        "d2_SetFormControlsEnabled",
         "d2_RenderFormToTextures"
       ],
       "doc": "The right page is rendered, if it exists, and the toggle flips.",

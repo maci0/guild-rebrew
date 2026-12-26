@@ -5,10 +5,10 @@
   "parent": "app-io-input-frame-poll",
   "subsystem": "app",
   "kind": "lifecycle",
-  "summary": "io_InitDirectInputMouse creates the DirectInput object and the mouse and keyboard devices in a fixed order. Any failing step ends the setup with return value 0. Afterwards the devices are released and taken back whenever the game window loses and regains the focus.",
+  "summary": "io_InitDirectInput creates the DirectInput object and the mouse and keyboard devices in a fixed order. Any failing step ends the setup with return value 0. Afterwards the devices are released and taken back whenever the game window loses and regains the focus.",
   "sources": [
     {
-      "function": "io_InitDirectInputMouse",
+      "function": "io_InitDirectInput",
       "module": "GOLDTL",
       "va": "0x00411820",
       "basis": "source",
@@ -63,7 +63,7 @@
       "role": "output",
       "type": "int",
       "init": -1,
-      "doc": "Return value of io_InitDirectInputMouse."
+      "doc": "Return value of io_InitDirectInput."
     }
   ],
   "events": [
@@ -139,7 +139,7 @@
       "event": "step",
       "guard": "ok",
       "doc": "The DirectInput interface is available.",
-      "src": "io_InitDirectInputMouse:12"
+      "src": "io_InitDirectInput:12"
     },
     {
       "from": "none",
@@ -152,7 +152,7 @@
         "io_FormatInputError"
       ],
       "doc": "DirectInput could not be created. The message tells apart a beta version, an invalid parameter, a too old version and out of memory.",
-      "src": "io_InitDirectInputMouse:14"
+      "src": "io_InitDirectInput:14"
     },
     {
       "from": "dinput",
@@ -160,7 +160,7 @@
       "event": "step",
       "guard": "ok",
       "doc": "The mouse device was created and its data format set.",
-      "src": "io_InitDirectInputMouse:32"
+      "src": "io_InitDirectInput:32"
     },
     {
       "from": "dinput",
@@ -173,7 +173,7 @@
         "io_FormatInputError"
       ],
       "doc": "No mouse device or data format.",
-      "src": "io_InitDirectInputMouse:33"
+      "src": "io_InitDirectInput:33"
     },
     {
       "from": "mouse-device",
@@ -181,7 +181,7 @@
       "event": "step",
       "guard": "ok",
       "doc": "The mouse is configured. A failing cooperative level is only reported; setup continues.",
-      "src": "io_InitDirectInputMouse:59"
+      "src": "io_InitDirectInput:59"
     },
     {
       "from": "mouse-device",
@@ -194,7 +194,7 @@
         "io_FormatInputError"
       ],
       "doc": "Event notification or buffer size could not be set.",
-      "src": "io_InitDirectInputMouse:60"
+      "src": "io_InitDirectInput:60"
     },
     {
       "from": "mouse-config",
@@ -205,7 +205,7 @@
         "io_AcquireKeyboard"
       ],
       "doc": "The keyboard device was created.",
-      "src": "io_InitDirectInputMouse:78"
+      "src": "io_InitDirectInput:78"
     },
     {
       "from": "mouse-config",
@@ -219,7 +219,7 @@
         "io_FormatInputError"
       ],
       "doc": "The keyboard could not be opened, so the setup fails. io_AcquireKeyboard(1) and the 200, 200 start cursor were already done before the attempt.",
-      "src": "io_InitDirectInputMouse:79"
+      "src": "io_InitDirectInput:79"
     },
     {
       "from": "keyboard-device",
@@ -227,7 +227,7 @@
       "event": "step",
       "guard": "ok",
       "doc": "The keyboard is set up for the game: data format, cooperative level and event buffer were accepted.",
-      "src": "io_InitDirectInputMouse:83"
+      "src": "io_InitDirectInput:83"
     },
     {
       "from": "keyboard-device",
@@ -240,7 +240,7 @@
         "io_FormatInputError"
       ],
       "doc": "Data format, cooperative level or buffer size failed. The last two fail without a message.",
-      "src": "io_InitDirectInputMouse:94"
+      "src": "io_InitDirectInput:94"
     },
     {
       "from": "keyboard-config",
@@ -254,7 +254,7 @@
         "io_BuildKeyTranslateTable"
       ],
       "doc": "Mouse and keyboard now belong to the game and the player's input is read.",
-      "src": "io_InitDirectInputMouse:105"
+      "src": "io_InitDirectInput:105"
     },
     {
       "from": "acquired",
@@ -309,7 +309,7 @@
     }
   ],
   "notes": [
-    "io_InitDirectInputMouse: GOLD 0x00410770, GOLDDE 0x00410770, GOLDTL 0x00411820 and GOLDDETL 0x00410480, 733 bytes in GOLD and GOLDDE, 738 bytes in GOLDTL and GOLDDETL.",
+    "io_InitDirectInput: GOLD 0x00410770, GOLDDE 0x00410770, GOLDTL 0x00411820 and GOLDDETL 0x00410480, 733 bytes in GOLD and GOLDDE, 738 bytes in GOLDTL and GOLDDETL.",
     "In the reconstructed helpers the names are crossed: io_AcquireKeyboard acquires or unacquires the object stored in io_MouseDevice and io_AcquireMouse the one in io_KeyboardDevice. Both are always called as a pair, so the effect is the same.",
     "No release of the DirectInput objects is part of these files; shutdown is outside this slice.",
     "The cooperative level constants are passed as numbers. In the DirectInput headers 5 is exclusive foreground, 0xa is non-exclusive background and 0x15 adds the no-Windows-key bit to exclusive foreground."

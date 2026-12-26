@@ -57,7 +57,7 @@ char* he_fn_Handlung(void);
 void ai_MeisterCollectTrans(char*);
 void ai_CollectThiefGoodsResources(char*, char*, int);
 void ai_MeisterTradeFernEinkauf(char*, char*);
-void ai_RebalanceCityStock(char*, char*);
+void ai_MeisterTradeFernEinkaufByRecipe(char*, char*);
 
 /* ADDRESS: GOLDDETL 0x00471ed0 */
 /* ADDRESS: GOLDDE 0x00483a60 */
@@ -141,7 +141,7 @@ void ai_CalcMeisterLager(char* meister)
 					ai_MeisterTradeFernEinkauf(meister, warehouse);
 				}
 				else {
-					ai_RebalanceCityStock(meister, warehouse);
+					ai_MeisterTradeFernEinkaufByRecipe(meister, warehouse);
 				}
 			}
 			else {
@@ -149,7 +149,7 @@ void ai_CalcMeisterLager(char* meister)
 			}
 		}
 		else if (ai_ProductionGoodsCount != 0) {
-			ai_RebalanceCityStock(meister, warehouse);
+			ai_MeisterTradeFernEinkaufByRecipe(meister, warehouse);
 		}
 		if (ai_MeisterDebugState.owner == *(char**) (meister + 0x16c)) {
 			for (i = 0; ai_MeisterDebugState.tracked_count < 4 && i < ai_ResourceRequestCount; i++) {

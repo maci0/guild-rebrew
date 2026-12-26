@@ -79,7 +79,7 @@
         "d3_InitLightBuffers",
         "d3_InitTextures",
         "d3_ResetRenderStates",
-        "d3_SetFogEnabled",
+        "d3_SetZEnableMode",
         "d3_SetFloorRenderFlags",
         "d3_SelectShadowTextureFormat",
         "InitColorTable",

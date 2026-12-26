@@ -71,7 +71,7 @@
         "1": "full screen mode value 1, sensitivity 0x50",
         "6": "windowed mode value 6"
       },
-      "doc": "Cooperative mode value given to io_InitDirectInputMouse."
+      "doc": "Cooperative mode value given to io_InitDirectInput."
     },
     {
       "name": "screensaver_disabled",
@@ -229,7 +229,7 @@
       "calls": [
         "main_IsScreensaverActive",
         "main_SetScreensaverActive",
-        "io_InitDirectInputMouse",
+        "io_InitDirectInput",
         "io_SetMouseSensitivity"
       ],
       "doc": "Full screen on Windows 9x with an active screen saver: the saver is switched off so it cannot interrupt the game, then the mouse is taken.",
@@ -243,7 +243,7 @@
         "mouse_mode = 1"
       ],
       "calls": [
-        "io_InitDirectInputMouse",
+        "io_InitDirectInput",
         "io_SetMouseSensitivity"
       ],
       "doc": "Full screen: the mouse is opened with mode value 1 and sensitivity 0x50.",
@@ -256,7 +256,7 @@
         "mouse_mode = 6"
       ],
       "calls": [
-        "io_InitDirectInputMouse"
+        "io_InitDirectInput"
       ],
       "doc": "Windowed: the mouse is opened with mode value 6, so other windows keep working.",
       "src": "main_CreateGameWindowAndDevice:112"

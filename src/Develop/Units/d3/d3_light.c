@@ -376,7 +376,7 @@ extern int d3_SineTableReady;
 extern int g_633b0c;
 extern int g_633b08;
 extern int g_633b10;
-extern float g_fb993c[];
+extern float d3_AcosFalloffLut[];
 #endif
 
 #if !defined(REBREW_GOLD)
@@ -452,7 +452,7 @@ void* d3_ActiveLights = 0;
 
 #if defined(REBREW_GOLD)
 int g_fb9928;
-float g_fb993c[1];
+float d3_AcosFalloffLut[1];
 #endif
 float d3_FloorLightFalloffTable[1024];
 
@@ -1464,7 +1464,7 @@ void d3_InitSineTable(int max_lighting_verts, int max_geometry_verts)
 	int i;
 
 	for (i = 0; i < 0x400; i++) {
-		g_fb993c[i + 1] = 1.0f - (float) acos((float) i * 0.0009765625f) * 0.636619747f;
+		d3_AcosFalloffLut[i + 1] = 1.0f - (float) acos((float) i * 0.0009765625f) * 0.636619747f;
 	}
 
 	d3_MaxLightingUpdateVerts = max_lighting_verts;
@@ -1576,7 +1576,7 @@ void d3_DisableAllLights(void)
 
 #if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDDETL 0x00446890 */
-void d3_CollectSceneLights(int ctx, unsigned char mask)
+void d3_CollectSceneRenderLists(int ctx, unsigned char mask)
 {
 	int i;
 
@@ -1592,12 +1592,12 @@ void d3_CollectSceneLights(int ctx, unsigned char mask)
 	d3_ShadowLightCount = 0;
 	d3_PointLightCount = 0;
 	d3_DirLightCount = 0;
-	d3_VisitSceneObjects(d3_ActiveScene, 0, (mask << 4) | 0x4e, d3_ClassifySceneLightNode, ctx);
+	d3_VisitSceneObjects(d3_ActiveScene, 0, (mask << 4) | 0x4e, d3_ClassifySceneRenderNode, ctx);
 }
 
 /* ADDRESS: GOLDTL 0x00450d40 */
 /* ADDRESS: GOLDDETL 0x00446920 */
-char d3_ClassifySceneLightNode(char* node, char* cam)
+char d3_ClassifySceneRenderNode(char* node, char* cam)
 {
 	if (*(int*) (node + 0x218) == 4) {
 		if (!(d3_UpdateSceneObjectLodAndBounds(node) & 0x40)) {

@@ -134,7 +134,7 @@
     {
       "id": "step",
       "label": "Next blocking step returns",
-      "doc": "A script wait, cut_WaitSeconds, a vote round or a command wait finished."
+      "doc": "A script wait, cut_WaitMilliseconds, a vote round or a command wait finished."
     }
   ],
   "initial": "idle",
@@ -406,7 +406,7 @@
       "to": "motion-vote",
       "event": "step",
       "calls": [
-        "cut_WaitSeconds",
+        "cut_WaitMilliseconds",
         "d2_SetFormVisibility",
         "cut_RunTurnRound"
       ],
@@ -418,7 +418,7 @@
       "to": "motion-result",
       "event": "step",
       "calls": [
-        "cut_WaitSeconds",
+        "cut_WaitMilliseconds",
         "cut_RandMod",
         "d2_UpdateVoteTallyIcons"
       ],
@@ -434,7 +434,7 @@
       ],
       "calls": [
         "cut_RandMod",
-        "cut_WaitSeconds",
+        "cut_WaitMilliseconds",
         "cm_RequestCopyEntityData",
         "amt_SendOfficeCommand",
         "cm_GetCommandStatus"
@@ -450,7 +450,7 @@
       ],
       "calls": [
         "cut_RandMod",
-        "cut_WaitSeconds",
+        "cut_WaitMilliseconds",
         "cm_RequestCopyEntityData",
         "amt_SendOfficeCommand",
         "cm_GetCommandStatus"
@@ -467,7 +467,7 @@
       ],
       "calls": [
         "d2_DestroyForm",
-        "cut_WaitSeconds",
+        "cut_WaitMilliseconds",
         "cm_WaitNetworkSyncBanner"
       ],
       "doc": "The motion forms are removed and the next motion is looked at.",
@@ -482,7 +482,7 @@
       ],
       "calls": [
         "d2_DestroyForm",
-        "cut_WaitSeconds",
+        "cut_WaitMilliseconds",
         "cm_WaitNetworkSyncBanner"
       ],
       "doc": "The motion forms are removed and the next motion is looked at.",
@@ -538,7 +538,7 @@
       "to": "vacancy-route",
       "event": "step",
       "calls": [
-        "cut_WaitSeconds"
+        "cut_WaitMilliseconds"
       ],
       "doc": "The candidates were introduced for about 2.5 s.",
       "src": "0x004dba05"
@@ -588,7 +588,7 @@
         "commands += is_host"
       ],
       "calls": [
-        "cut_WaitSeconds",
+        "cut_WaitMilliseconds",
         "amt_SendOfficeCommand",
         "cm_GetCommandStatus"
       ],
@@ -603,7 +603,7 @@
         "commands += is_host"
       ],
       "calls": [
-        "cut_WaitSeconds",
+        "cut_WaitMilliseconds",
         "amt_SendOfficeCommand",
         "cm_GetCommandStatus"
       ],
@@ -615,7 +615,7 @@
       "to": "tally",
       "event": "step",
       "calls": [
-        "cut_WaitSeconds",
+        "cut_WaitMilliseconds",
         "d2_AddCouncilSeatMarker"
       ],
       "doc": "Each holder's vote is matched against the candidate ids: text 0x12de names the voter for 1 s, the candidate gets a seat marker and text 0x12df names the candidate for 4 s. A voter whose choice is -1 or matches no candidate is skipped.",
@@ -645,7 +645,7 @@
         "commands += is_host"
       ],
       "calls": [
-        "cut_WaitSeconds",
+        "cut_WaitMilliseconds",
         "amt_SendOfficeCommand",
         "cm_GetCommandStatus"
       ],
@@ -660,7 +660,7 @@
         "commands += is_host"
       ],
       "calls": [
-        "cut_WaitSeconds",
+        "cut_WaitMilliseconds",
         "amt_SendOfficeCommand",
         "cm_GetCommandStatus"
       ],
@@ -675,7 +675,7 @@
       ],
       "calls": [
         "d2_DestroyForm",
-        "cut_WaitSeconds",
+        "cut_WaitMilliseconds",
         "cm_WaitNetworkSyncBanner"
       ],
       "doc": "The vote on this office is over. After a short pause its candidate forms are removed and the session looks for the group's next vacant office.",
@@ -687,7 +687,7 @@
       "event": "step",
       "calls": [
         "cut_FadeToBlack",
-        "cut_WaitSeconds",
+        "cut_WaitMilliseconds",
         "evt_StartGfxScript",
         "cut_WaitForScriptExit",
         "cut_CleanupCutscene",
@@ -731,6 +731,6 @@
     "GOLD 0x004d8e20 has 7089 bytes, GOLDTL 0x004da690 has 7057; GOLDDETL is at 0x004c7160. In the GOLDTL listing the order of all 224 calls matches the C body.",
     "Read from the GOLDTL listing: the vote compare (0x004db33a, signed, yes > no), the candidate scan (0x004db87e to 0x004db91b), the voter count (0x004db7dc to 0x004db833), the route on candidates == 1 (0x004dbb07) and voters == 0 (0x004dbbe5), the per voter texts (0x004db0e0 to 0x004db32c and 0x004dbd3a to 0x004dbea5), the maximum and tie search (0x004dbeab to 0x004dbed9) and every amt_SendOfficeCommand call. Still unknown: what the voter record field +4 (values 1 and 2, written by cut_RunTurnRound, which was not read) stands for.",
     "Slot status 2 is a pending dismissal motion (amt_IsCandidateInOffice accepts only status 2) and status 3 an office open for applications. Office command x1 is the new slot status written by amt_ApplyOfficeAssignment (aemter.c, SERVER EXACT): 3 vacates the office (amt_VacateOfficeSlot sends the same 3 with no entity), 1 sets the holder (amt_AssignOfficeHolder sends 1 with the entity as the second argument), 4 is the empty status that function also writes when an office loses its holder or its last applicant.",
-    "cut_WaitSeconds takes milliseconds: it waits until gm_GameTicks reaches start + value / 14 (cut_WaitSeconds:13), and gm_GameTicks advances once per call of the 14 ms periodic timer (tb_StartTimer(0xe, 0) in main_InitRuntime:16, tb_TimerCallback:34). 0x3e8, 0x9c4 and 0xfa0 are 1 s, 2.5 s and 4 s. The wait is skipped when cut_SkipMode is set, and slow motion stretches it 20 times."
+    "cut_WaitMilliseconds takes milliseconds: it waits until gm_GameTicks reaches start + value / 14 (cut_WaitMilliseconds:13), and gm_GameTicks advances once per call of the 14 ms periodic timer (tb_StartTimer(0xe, 0) in main_InitRuntime:16, tb_TimerCallback:34). 0x3e8, 0x9c4 and 0xfa0 are 1 s, 2.5 s and 4 s. The wait is skipped when cut_SkipMode is set, and slow motion stretches it 20 times."
   ]
 }

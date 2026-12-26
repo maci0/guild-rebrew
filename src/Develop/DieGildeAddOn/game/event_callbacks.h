@@ -75,7 +75,7 @@ void cut_RunGfxCutscene(void);
 void cut_SkipCombatCutscene(void* p, void* q);
 void cut_UpdateCombatSelectionBox(int a0);
 void cut_WaitForScriptExit(int script_id);
-void cut_WaitSeconds(int secs);
+void cut_WaitMilliseconds(int secs);
 
 void cut_PlayHitReaction(char* o);
 #ifndef REBREW_SERVER

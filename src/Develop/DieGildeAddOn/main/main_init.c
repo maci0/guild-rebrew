@@ -233,7 +233,7 @@ void main_PumpWindowMessages(void);
 char d3_CreateGraphicsDevice(HWND, void*, unsigned char, unsigned char);
 void ReportMessage(const char*);
 char d3_Init(void*, HWND, int);
-void io_InitDirectInputMouse(HWND, int, int);
+void io_InitDirectInput(HWND, int, int);
 void d2_InitOverlayState(void);
 float eval_ObjektPreis2Credits(int, int);
 void main_PreloadSound(char*);
@@ -1004,11 +1004,11 @@ int main_CreateGameWindowAndDevice(int mode)
 			while (ShowCursor(0) > 0)
 				;
 			if (g.mode == 3) {
-				io_InitDirectInputMouse(main_GameWindow, *(int*) main_AppInstance, 1);
+				io_InitDirectInput(main_GameWindow, *(int*) main_AppInstance, 1);
 				io_SetMouseSensitivity(0x50);
 			}
 			else {
-				io_InitDirectInputMouse(main_GameWindow, *(int*) main_AppInstance, 6);
+				io_InitDirectInput(main_GameWindow, *(int*) main_AppInstance, 6);
 			}
 			gm_ApplyGameSettings();
 			d3_SetTextureRootPath((int) "textures/");
@@ -1143,11 +1143,11 @@ int main_CreateGameWindowAndDevice(int topmost)
 				main_SetScreensaverActive((void*) 0);
 			}
 		}
-		io_InitDirectInputMouse((HWND) main_GameWindow, main_Instance, 1);
+		io_InitDirectInput((HWND) main_GameWindow, main_Instance, 1);
 		io_SetMouseSensitivity(0x50);
 	}
 	else {
-		io_InitDirectInputMouse((HWND) main_GameWindow, main_Instance, 6);
+		io_InitDirectInput((HWND) main_GameWindow, main_Instance, 6);
 	}
 	gm_ApplyGameSettings();
 	d3_SetTextureRootPath((int) "textures/");

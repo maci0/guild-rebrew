@@ -12120,7 +12120,7 @@ char* d2_SelectFont(int id);
 extern int d2_MainHwnd;
 extern GuiObj d2_Forms[];
 extern int g_5fe720;
-extern int g_14635a4;
+extern int dd_PixelFormatCode;
 extern FILE* d2_ResourceFile;
 extern char d2_ResourceFilePath[];
 extern char d2_ResourceBaseDir[];
@@ -12229,7 +12229,7 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 	for (i = 0; i < 0x300; i++) {
 		((D2_CONTROL_GOLD*) d2_Controls)[i].value_000 = i;
 	}
-	g_5fe720 = g_14635a4;
+	g_5fe720 = dd_PixelFormatCode;
 	if (d2_ResourceFile) {
 		return 0;
 	}
@@ -13934,7 +13934,7 @@ extern D2_FORM_RECORD d2_Forms[];
 /* ADDRESS: GOLDTL 0x00471a30 */
 /* ADDRESS: GOLDDETL 0x00464f30 */
 /* ADDRESS: GOLDDE 0x004754d0 */
-void d2_SetGroupVisibility(int formId, int visible)
+void d2_SetFormControlsEnabled(int formId, int visible)
 {
 	D2_110_FORM_WINDOWS* form;
 	D2_GUI_WINDOW* window;

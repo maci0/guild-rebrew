@@ -135,7 +135,7 @@
       "id": "click",
       "label": "Evaluate click",
       "kind": "choice",
-      "doc": "The game works out what the player's click means. The form group is hidden with d2_SetGroupVisibility(dialog, 0) while the click is evaluated, and shown again afterwards."
+      "doc": "The game works out what the player's click means. The form group is hidden with d2_SetFormControlsEnabled(dialog, 0) while the click is evaluated, and shown again afterwards."
     },
     {
       "id": "confirm",
@@ -222,7 +222,7 @@
       "event": "left-click",
       "src": "d2_RunProfessionSelectDialog:108",
       "calls": [
-        "d2_SetGroupVisibility"
+        "d2_SetFormControlsEnabled"
       ],
       "doc": "The player clicked something in the dialog. The buttons are hidden while the click is worked out."
     },
@@ -232,7 +232,7 @@
       "guard": "!is_button",
       "src": "d2_RunProfessionSelectDialog:114",
       "calls": [
-        "d2_SetGroupVisibility"
+        "d2_SetFormControlsEnabled"
       ],
       "doc": "The click was not on a profession button. Nothing happens."
     },
@@ -244,7 +244,7 @@
       "calls": [
         "gm_CheckStatLevel",
         "d2_CheckActionBlocker",
-        "d2_SetGroupVisibility"
+        "d2_SetFormControlsEnabled"
       ],
       "doc": "The player clicked the profession the character already has, or cannot afford the action points. Nothing happens."
     },
@@ -273,7 +273,7 @@
       "calls": [
         "cm_RequestSetEntityLevel",
         "cm_RequestModifyHealth",
-        "d2_SetGroupVisibility"
+        "d2_SetFormControlsEnabled"
       ],
       "doc": "The player confirmed. The new profession and the action point cost are sent to the game and the dialog closes."
     },
@@ -282,7 +282,7 @@
       "to": "open",
       "src": "d2_RunProfessionSelectDialog:134",
       "calls": [
-        "d2_SetGroupVisibility"
+        "d2_SetFormControlsEnabled"
       ],
       "doc": "The player declined. The dialog stays open for another choice."
     },

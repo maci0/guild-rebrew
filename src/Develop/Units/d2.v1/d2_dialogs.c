@@ -508,7 +508,7 @@ int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
 /* ADDRESS: GOLDTL 0x005c99a0 */
 /* ADDRESS: GOLDDETL 0x005ab430 */
 /* ADDRESS: GOLDDE 0x005bd5e0 */
-int d2_DrawPersonCardGrid(int a0, int mode, int filter, int itemCount, D2_PERSON_CARD_ITEM* items, int owner)
+int d2_DrawPersonCardGrid(int window, int mode, int filter, int itemCount, D2_PERSON_CARD_ITEM* items, int owner)
 {
 	D2_PERSON_CARD_ITEM* item;
 	int counts[3];
@@ -1311,7 +1311,7 @@ extern int d2_AddWindowValueGauge(int x, int y, int w, int a, int b, int c, int 
 /* ADDRESS: GOLD 0x005be500 */
 /* ADDRESS: GOLDDE 0x005be3b0 */
 /* ADDRESS: GOLDDETL 0x005ac1d0 */
-int d2_DrawPersonCard(int x, int y, int a2, int textFlags, int* cardRow, int a5)
+int d2_DrawPersonCard(int x, int y, int unusedFlags, int textFlags, int* cardRow, int showStatus)
 {
 	int card_top_y;
 	int card_center_x;
@@ -1321,7 +1321,7 @@ int d2_DrawPersonCard(int x, int y, int a2, int textFlags, int* cardRow, int a5)
 	unsigned char kind;
 	char buf[0x100];
 
-	(void) a2;
+	(void) unusedFlags;
 	card_center_x = ((D2_BILD_GROESSE*) d2_FileObjTable)[0x5da].breite / 2 + x;
 	card_top_y = y + 0x1c;
 	cardRow[1] = d2_AddElementToWindow(x, card_top_y, 0x5da, d2_CurrentWindowId);
@@ -1357,7 +1357,7 @@ int d2_DrawPersonCard(int x, int y, int a2, int textFlags, int* cardRow, int a5)
 			cardRow[10],
 			d2_CurrentWindowId
 		);
-		if (*(unsigned char*) (cardRow[0] + 0xd) != 0 && a5 != 0) {
+		if (*(unsigned char*) (cardRow[0] + 0xd) != 0 && showStatus != 0) {
 			io_FormatTextBuffer(
 				buf,
 				(int) "%s %1N7",
@@ -1999,7 +1999,7 @@ int d2_CollectDynastyCandidates(DLG_16_Ent* subject, unsigned int capacity, DLG_
 /* ADDRESS: GOLDTL 0x005cb670 */
 /* ADDRESS: GOLDDETL 0x005ad100 */
 /* ADDRESS: GOLDDE 0x005bf300 */
-int d2_CollectHighFavorEntities(char* sourceRecord, int n, char* results, int a3)
+int d2_CollectHighFavorEntities(char* sourceRecord, int n, char* results, int filter)
 {
 	char* h;
 	int count;
@@ -2056,7 +2056,7 @@ int d2_CollectHighFavorEntities(char* sourceRecord, int n, char* results, int a3
 		*(int*) (results + i * 0x38 + 0x30) = gm_MatchesTargetFilter(
 			*(unsigned short*) sourceRecord,
 			*(unsigned short*) *(int*) (results + i * 0x38),
-			(unsigned char*) a3,
+			(unsigned char*) filter,
 			0
 		);
 	}
@@ -2069,7 +2069,7 @@ int d2_CollectHighFavorEntities(char* sourceRecord, int n, char* results, int a3
 /* ADDRESS: GOLDTL 0x005cb860 */
 /* ADDRESS: GOLDDETL 0x005ad2f0 */
 /* ADDRESS: GOLDDE 0x005bf4f0 */
-unsigned int d2_CollectHostilePersonList(char* a0, int maxCount, char* a2, unsigned char* a3)
+unsigned int d2_CollectHostilePersonList(char* sourceEntity, int maxCount, char* outList, unsigned char* filter)
 {
 	char* h;
 	int count;
@@ -2081,10 +2081,10 @@ unsigned int d2_CollectHostilePersonList(char* a0, int maxCount, char* a2, unsig
 	if (maxCount == 0) {
 		h = (char*) &gm_EntitySlotTable;
 		while ((int) h < ((int) &gm_EntitySlotTable + 0x65400)) {
-			if (h != a0 && *(unsigned short*) h != 0xffff && *(unsigned char*) (h + 2) >= 2 &&
+			if (h != sourceEntity && *(unsigned short*) h != 0xffff && *(unsigned char*) (h + 2) >= 2 &&
 				*(unsigned char*) (h + 2) <= 7) {
-				d = gm_CalcEntityFavor(*(unsigned short*) a0, *(unsigned short*) h, 1);
-				if (d <= 33.0f || *(int*) (h + 0x210) == *(int*) (a0 + 4)) {
+				d = gm_CalcEntityFavor(*(unsigned short*) sourceEntity, *(unsigned short*) h, 1);
+				if (d <= 33.0f || *(int*) (h + 0x210) == *(int*) (sourceEntity + 4)) {
 					count++;
 				}
 			}
@@ -2092,35 +2092,35 @@ unsigned int d2_CollectHostilePersonList(char* a0, int maxCount, char* a2, unsig
 		}
 		return count;
 	}
-	memset(a2, 0, maxCount * 0x38);
+	memset(outList, 0, maxCount * 0x38);
 	for (i = 0; (unsigned int) i < (unsigned int) maxCount; i++) {
-		*(int*) (a2 + i * 0x38 + 0x2c) = 100;
+		*(int*) (outList + i * 0x38 + 0x2c) = 100;
 	}
 	h = (char*) &gm_EntitySlotTable;
 	while ((int) h < ((int) &gm_EntitySlotTable + 0x65400)) {
-		if (h != a0 && *(unsigned short*) h != 0xffff && *(unsigned char*) (h + 2) >= 2 &&
+		if (h != sourceEntity && *(unsigned short*) h != 0xffff && *(unsigned char*) (h + 2) >= 2 &&
 			*(unsigned char*) (h + 2) <= 7) {
-			if (*(int*) (h + 0x210) == *(int*) (a0 + 4)) {
+			if (*(int*) (h + 0x210) == *(int*) (sourceEntity + 4)) {
 				d = 0.0f;
 			}
 			else {
-				d = gm_CalcEntityFavor(*(unsigned short*) a0, *(unsigned short*) h, 1);
+				d = gm_CalcEntityFavor(*(unsigned short*) sourceEntity, *(unsigned short*) h, 1);
 				if (!(d <= 33.0f)) {
 					goto next;
 				}
 			}
-			if (d < (float) *(int*) (a2 + maxCount * 0x38 - 0xc)) {
-				*(int*) (a2 + maxCount * 0x38 - 0x38) = (int) h;
-				*(int*) (a2 + maxCount * 0x38 - 0xc) = d;
+			if (d < (float) *(int*) (outList + maxCount * 0x38 - 0xc)) {
+				*(int*) (outList + maxCount * 0x38 - 0x38) = (int) h;
+				*(int*) (outList + maxCount * 0x38 - 0xc) = d;
 				count++;
 				for (i = maxCount - 1; i != 0; i--) {
-					if (*(int*) (a2 + (i - 1) * 0x38 + 0x2c) > *(int*) (a2 + i * 0x38 + 0x2c)) {
-						d = *(int*) (a2 + (i - 1) * 0x38 + 0x2c);
-						t = *(int*) (a2 + (i - 1) * 0x38);
-						*(int*) (a2 + (i - 1) * 0x38) = *(int*) (a2 + i * 0x38);
-						*(int*) (a2 + (i - 1) * 0x38 + 0x2c) = *(int*) (a2 + i * 0x38 + 0x2c);
-						*(int*) (a2 + i * 0x38) = t;
-						*(int*) (a2 + i * 0x38 + 0x2c) = d;
+					if (*(int*) (outList + (i - 1) * 0x38 + 0x2c) > *(int*) (outList + i * 0x38 + 0x2c)) {
+						d = *(int*) (outList + (i - 1) * 0x38 + 0x2c);
+						t = *(int*) (outList + (i - 1) * 0x38);
+						*(int*) (outList + (i - 1) * 0x38) = *(int*) (outList + i * 0x38);
+						*(int*) (outList + (i - 1) * 0x38 + 0x2c) = *(int*) (outList + i * 0x38 + 0x2c);
+						*(int*) (outList + i * 0x38) = t;
+						*(int*) (outList + i * 0x38 + 0x2c) = d;
 					}
 				}
 			}
@@ -2132,9 +2132,13 @@ unsigned int d2_CollectHostilePersonList(char* a0, int maxCount, char* a2, unsig
 		count = maxCount;
 	}
 	for (i = 0; i < count; i++) {
-		d2_BuildPersonStatusDesc((DLG_11_Sel*) (a2 + i * 0x38));
-		*(int*) (a2 + i * 0x38 + 0x30) =
-			gm_MatchesTargetFilter(*(unsigned short*) a0, *(unsigned short*) *(int*) (a2 + i * 0x38), a3, 0);
+		d2_BuildPersonStatusDesc((DLG_11_Sel*) (outList + i * 0x38));
+		*(int*) (outList + i * 0x38 + 0x30) = gm_MatchesTargetFilter(
+			*(unsigned short*) sourceEntity,
+			*(unsigned short*) *(int*) (outList + i * 0x38),
+			filter,
+			0
+		);
 	}
 	return count;
 }
@@ -4120,7 +4124,7 @@ void d2_RunTagesordnungDialog(int officeKind, int unused, int level)
 
 /* ADDRESS: GOLDTL 0x005ce110 */
 /* ADDRESS: GOLDDETL 0x005afba0 */
-void d2_RunTagesordnungDialog(int a0, int a1, int level)
+void d2_RunTagesordnungDialog(int officeKind, int unusedParam, int level)
 {
 	char rec[0x90];
 	ENTITY_SLOT* s;
@@ -4128,7 +4132,7 @@ void d2_RunTagesordnungDialog(int a0, int a1, int level)
 	unsigned short* h;
 	unsigned short* pick[4];
 	int dialog;
-	int v9;
+	int titleIdOrMask;
 	int n;
 	int i;
 	int any;
@@ -4137,7 +4141,7 @@ void d2_RunTagesordnungDialog(int a0, int a1, int level)
 	int found;
 	int w;
 
-	n = amt_FindOfficeSlotsByKind(a0, 6, (OFFICE_SLOT*) rec);
+	n = amt_FindOfficeSlotsByKind(officeKind, 6, (OFFICE_SLOT*) rec);
 	if (n <= 0) {
 		return;
 	}
@@ -4152,7 +4156,7 @@ void d2_RunTagesordnungDialog(int a0, int a1, int level)
 	d2_SetForm(dialog, 5);
 	d2_AddWindowScrollButtons(0xffffffff, 0xffffffff, d2_CurrentWindowId, w, 0x767);
 	d2_SetForm(dialog, 1);
-	io_AppendText((char*) (a0 + 0x13a3));
+	io_AppendText((char*) (officeKind + 0x13a3));
 	d2_SetForm(dialog, 2);
 	io_AppendText((char*) (0x139e));
 	found = 0;
@@ -4163,12 +4167,12 @@ void d2_RunTagesordnungDialog(int a0, int a1, int level)
 			if (s != 0 && otherEntity != 0) {
 				found |= 1;
 				if (s->gender.c == 0) {
-					v9 = *(unsigned char*) (rec + i * 0x18 + 8) + 0x253;
+					titleIdOrMask = *(unsigned char*) (rec + i * 0x18 + 8) + 0x253;
 				}
 				else {
-					v9 = *(unsigned char*) (rec + i * 0x18 + 8) + 0x27b;
+					titleIdOrMask = *(unsigned char*) (rec + i * 0x18 + 8) + 0x27b;
 				}
-				io_AppendText((char*) (0x139f), otherEntity->entity_index.u16, s->entity_index.u16, v9);
+				io_AppendText((char*) (0x139f), otherEntity->entity_index.u16, s->entity_index.u16, titleIdOrMask);
 			}
 		}
 	}
@@ -4176,7 +4180,7 @@ void d2_RunTagesordnungDialog(int a0, int a1, int level)
 		io_AppendText((char*) (0x139d));
 	}
 	d2_SetForm(dialog, 3);
-	if (a0 < 8) {
+	if (officeKind < 8) {
 		io_AppendText((char*) (0x13a0));
 		any = 0;
 		for (j = 0; j < n; j++) {
@@ -4205,20 +4209,20 @@ void d2_RunTagesordnungDialog(int a0, int a1, int level)
 	}
 	else {
 		k = amt_GetSpecialOfficeId();
-		v9 = 0;
+		titleIdOrMask = 0;
 		pick[0] = 0;
 		pick[1] = 0;
 		pick[2] = 0;
 		pick[3] = 0;
 		if (k != 0) {
 			if (k == 0x24) {
-				v9 = 0x8000;
+				titleIdOrMask = 0x8000;
 			}
 			else if (k != 0x25) {
-				v9 = 0x4000;
+				titleIdOrMask = 0x4000;
 			}
 			else {
-				v9 = 0x10000;
+				titleIdOrMask = 0x10000;
 			}
 		}
 		i = 0;
@@ -4227,7 +4231,7 @@ void d2_RunTagesordnungDialog(int a0, int a1, int level)
 			if ((int) h >= (int) &ls_DynamicEntitySaveEntries) {
 				break;
 			}
-			if ((*(unsigned int*) ((char*) h + 0x1cc) & v9) != 0) {
+			if ((*(unsigned int*) ((char*) h + 0x1cc) & titleIdOrMask) != 0) {
 				pick[i] = h;
 				i += 1;
 			}
@@ -5665,7 +5669,7 @@ int d2_RunLawTargetSelectDialog(unsigned char* rec, unsigned char* a2, int a3, v
  * earlier in this file. GOLD and GOLDDETL fold it into another zero-return
  * body (GOLD 0x49dee0, GOLDDETL 0x402da0). */
 /* ADDRESS: GOLDTL 0x005cff10 */
-int d2_ReturnEmptyLawTargetSelection(char* s, int a2, int a3, int a4)
+int d2_ReturnEmptyLawTargetSelection(char* s, int filter, int titleTextId, int callback)
 {
 	return 0;
 }
@@ -5719,7 +5723,7 @@ void d2_ClearRadioGroup(int);
 /* ADDRESS: GOLD 0x005c3d00 */
 /* ADDRESS: GOLDDE 0x005c3bb0 */
 /* ADDRESS: GOLDDETL 0x005b1930 */
-int d2_RunLawTargetSelectDialog(unsigned char* rec, unsigned char* a2, int a3, void (*cb)(int, int))
+int d2_RunLawTargetSelectDialog(unsigned char* rec, unsigned char* filter, int titleTextId, void (*cb)(int, int))
 {
 	char _pad_5[12];
 	int _dummy_3;
@@ -5806,9 +5810,9 @@ int d2_RunLawTargetSelectDialog(unsigned char* rec, unsigned char* a2, int a3, v
 	dlg = (int) d2_LoadForm(0, 0, "Gesetze\\Auswahl2");
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
-	if (a3 != 0) {
+	if (titleTextId != 0) {
 		d2_SetForm((int) dlg, 1);
-		io_AppendText((char*) (a3));
+		io_AppendText((char*) (titleTextId));
 	}
 	if (n > 2) {
 		d2_SetForm((int) dlg, 2);
@@ -5828,9 +5832,10 @@ int d2_RunLawTargetSelectDialog(unsigned char* rec, unsigned char* a2, int a3, v
 				for (i = 0; i < n; i++) {
 					flag = 1;
 					shown = 1;
-					if (a2 != 0 && *(int*) (a2 + 4) != 0) {
-						flag = gm_MatchesTargetFilter(gm_LocalPlayerSlot, (unsigned short) slots[i].id, a2, (int) rec);
-						shown = flag | *(int*) a2;
+					if (filter != 0 && *(int*) (filter + 4) != 0) {
+						flag =
+							gm_MatchesTargetFilter(gm_LocalPlayerSlot, (unsigned short) slots[i].id, filter, (int) rec);
+						shown = flag | *(int*) filter;
 					}
 					if (shown != 0) {
 						btn = d2_AddElementToWindow(0x96, y, 0x5db, d2_CurrentWindowId);
@@ -5934,7 +5939,7 @@ int d2_RunLawTargetSelectDialog(unsigned char* rec, unsigned char* a2, int a3, v
 /* ADDRESS: GOLDTL 0x005d0460 */
 /* ADDRESS: GOLDDETL 0x005b1e70 */
 /* ADDRESS: GOLDDE 0x005c4100 */
-int d2_DispatchLawTargetDialog(char* s, int a2, int a3, int a4)
+int d2_DispatchLawTargetDialog(char* s, int filter, int titleTextId, int callback)
 {
 	char* p;
 	int r;
@@ -5944,9 +5949,14 @@ int d2_DispatchLawTargetDialog(char* s, int a2, int a3, int a4)
 	}
 	r = gm_GetBuildingCategorySlot((unsigned char) *s, (int*) &p);
 	if (r != 0) {
-		return d2_ReturnEmptyLawTargetSelection(p, a2, a3, a4);
+		return d2_ReturnEmptyLawTargetSelection(p, filter, titleTextId, callback);
 	}
-	return d2_RunLawTargetSelectDialog((unsigned char*) s, (unsigned char*) a2, a3, (void (*)(int, int)) a4);
+	return d2_RunLawTargetSelectDialog(
+		(unsigned char*) s,
+		(unsigned char*) filter,
+		titleTextId,
+		(void (*)(int, int)) callback
+	);
 }
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL) && !defined(REBREW_SERVER)
@@ -7047,7 +7057,7 @@ int d2_ShowGiftDialog(void* arg2Arg, void* target)
 {
 	ENTITY_SLOT* arg2 = (ENTITY_SLOT*) arg2Arg;
 	unsigned char _mk_26 = -1;
-	int v14 = _mk_26;
+	int minGift = _mk_26;
 	int ebp;
 	int gm_CalcPersonWealth(unsigned short);
 	int gm_ConvertUnitsToAmount(int, unsigned char);
@@ -7060,7 +7070,7 @@ int d2_ShowGiftDialog(void* arg2Arg, void* target)
 	int uv;
 	int slider;
 	slider = -1;
-	v14 = MAX(0x640, (int) (gm_CalcPersonWealth(SHP_ID) * 0.005f));
+	minGift = MAX(0x640, (int) (gm_CalcPersonWealth(SHP_ID) * 0.005f));
 	ebp = MAX(0xc80, (int) MIN((float) (gm_CalcPersonWealth(SHP_ID) * 0.05f), gm_AccumulateTyped2(SHP_REC)));
 	if (ebp <= 0) {
 		return 0;
@@ -7085,9 +7095,9 @@ int d2_ShowGiftDialog(void* arg2Arg, void* target)
 		vc = d2_GetWindowListItem(dlg, 1, hv + 1);
 		d2_SetElementValue(
 			slider,
-			gm_AmountToUnits(v14, *&gm_ActiveTownIndex),
+			gm_AmountToUnits(minGift, *&gm_ActiveTownIndex),
 			gm_AmountToUnits(ebp, *&gm_ActiveTownIndex),
-			gm_AmountToUnits(v14, *&gm_ActiveTownIndex)
+			gm_AmountToUnits(minGift, *&gm_ActiveTownIndex)
 		);
 	}
 	ebp = 0;
@@ -7354,13 +7364,13 @@ typedef struct {
 #define WERBUNG_WINDOW_WIDTH (((int*) d2_CurrentWindow)[3])
 #endif
 
-void d2_SetGroupVisibility(int, int);
+void d2_SetFormControlsEnabled(int, int);
 
 /* ADDRESS: GOLD 0x005c6bf0 */
 /* ADDRESS: GOLDTL 0x005d2ec0 */
 /* ADDRESS: GOLDDETL 0x005b4720 */
 /* ADDRESS: GOLDDE 0x005c6aa0 */
-int d2_RunWerbungSelectDialog(char* a0)
+int d2_RunWerbungSelectDialog(char* sourceEntity)
 {
 	int count;
 	int res;
@@ -7373,7 +7383,7 @@ int d2_RunWerbungSelectDialog(char* a0)
 	int i;
 
 	res = 2;
-	gm_FindWerbungCandidates(a0, &count, ids);
+	gm_FindWerbungCandidates(sourceEntity, &count, ids);
 	dlg = d2_LoadForm(0, 0, "privillegien\\werbung1");
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
@@ -7409,13 +7419,13 @@ int d2_RunWerbungSelectDialog(char* a0)
 		else if (d2_DialogButtonAction != -1 && io_LeftButtonPressed != 0) {
 			for (i = 0; i < count; i++) {
 				if (items[i].btn == d2_CurrentElementId) {
-					d2_SetGroupVisibility(dlg, 0);
+					d2_SetFormControlsEnabled(dlg, 0);
 					if (d2_RunWerbungDialog((unsigned short*) items[i].e) != 0) {
 						res = 0x92;
 						d2_DialogCloseRequested = 1;
 						break;
 					}
-					d2_SetGroupVisibility(dlg, 1);
+					d2_SetFormControlsEnabled(dlg, 1);
 				}
 			}
 		}
@@ -9549,7 +9559,7 @@ extern int io_RightButtonReleased;
 
 /* ADDRESS: GOLD 0x005c9f40 */
 /* ADDRESS: GOLDDE 0x005c9df0 */
-int d2_ShowIntimidationDialog(unsigned short* param_1)
+int d2_ShowIntimidationDialog(unsigned short* targetEntity)
 {
 	int form;
 	Time time;
@@ -9563,7 +9573,7 @@ int d2_ShowIntimidationDialog(unsigned short* param_1)
 	d2_CenterDialogWindows(form);
 	d2_SetForm(form, 1);
 
-	io_AppendText((char*) 0x1d62, *param_1, *param_1, 2, *param_1);
+	io_AppendText((char*) 0x1d62, *targetEntity, *targetEntity, 2, *targetEntity);
 
 	d2_DialogButtonAction = -1;
 	for (;;) {
@@ -9580,7 +9590,7 @@ int d2_ShowIntimidationDialog(unsigned short* param_1)
 					data.field34 = gm_GameTimeTailWord;
 					data.field4 = 0x4b;
 					data.field36 = 2;
-					data.field5c = *(int*) (param_1 + 2);
+					data.field5c = *(int*) (targetEntity + 2);
 					data.fieldc = *(int*) (gm_EntityIdField + (unsigned int) gm_LocalPlayerSlot * 0x21c);
 					data.field58 = *(int*) (gm_EntityIdField + (unsigned int) gm_LocalPlayerSlot * 0x21c);
 
@@ -9592,7 +9602,7 @@ int d2_ShowIntimidationDialog(unsigned short* param_1)
 					time.tail = gm_GameTimeTailWord;
 
 					gm_AddTime((char*) &time, 0x18, 0, 0);
-					io_FormatTextBuffer(buffer, 0x1d63, &time, *param_1);
+					io_FormatTextBuffer(buffer, 0x1d63, &time, *targetEntity);
 					d2_ShowModalMessageBox(buffer, 0);
 
 					d2_DialogCloseRequested = 4;
@@ -11751,7 +11761,7 @@ int gm_HandleWunder(char* e)
 #endif
 
 void d2_SetControlText(int, int);
-void d2_SetGroupVisibility(int, int);
+void d2_SetFormControlsEnabled(int, int);
 int gm_GetRangeStatId(int, int);
 #ifdef REBREW_GOLD
 #include "Develop/Units/d2.v1/gold_window.h"
@@ -11877,7 +11887,7 @@ unsigned int d2_RunProfessionSelectDialog(unsigned short* actor)
 					d2_ShowModalMessageBox(buf, 4);
 				}
 				else {
-					d2_SetGroupVisibility(dialog, 0);
+					d2_SetFormControlsEnabled(dialog, 0);
 					for (idx = 0; idx <= 0xf; idx++) {
 						if (d2_DialogButtonAction == idx + 0x5a2) {
 							break;
@@ -11908,7 +11918,7 @@ unsigned int d2_RunProfessionSelectDialog(unsigned short* actor)
 							}
 						}
 					}
-					d2_SetGroupVisibility(dialog, 1);
+					d2_SetFormControlsEnabled(dialog, 1);
 				}
 			}
 		}
@@ -12276,7 +12286,7 @@ int gm_CollectEntityCrimesByGroup(int* ids, int* b, int* c, unsigned short kind)
 void d2_SetOverlayAnimation(int, int);
 int d2_RunBeweiseDetailsTrialDialog(char* e, char* who);
 /* ADDRESS: GOLD 0x005cdfe0 */
-int d2_RunBeweiseSichtenDialog(char* e, char* a2)
+int d2_RunBeweiseSichtenDialog(char* e, char* targetEntity)
 {
 	int result;
 	int count;
@@ -12297,11 +12307,12 @@ int d2_RunBeweiseSichtenDialog(char* e, char* a2)
 		if (e[0x166] == 0x0d) {
 			return 0x60;
 		}
-		who = gm_LookupEntityRecordById(*(int*) (a2 + 0x214));
+		who = gm_LookupEntityRecordById(*(int*) (targetEntity + 0x214));
 		if (who == 0 || who[0x166] == 0x0d) {
 			return 0x60;
 		}
-		flagCounts[0] = gs_CollectEvidenceIndicesForTarget(*(int*) (a2 + 0x214), groupIds, *(unsigned short*) e);
+		flagCounts[0] =
+			gs_CollectEvidenceIndicesForTarget(*(int*) (targetEntity + 0x214), groupIds, *(unsigned short*) e);
 		if (flagCounts[0] == 0) {
 			return 0x60;
 		}
@@ -12405,7 +12416,7 @@ int d2_RunBeweiseDetailsTrialDialog(char* e, char* who);
 
 /* ADDRESS: GOLDDE 0x005cde90 */
 /* ADDRESS: GOLDDETL 0x005bbab0 */
-int d2_RunBeweiseSichtenDialog(char* e, char* a2)
+int d2_RunBeweiseSichtenDialog(char* e, char* targetEntity)
 {
 	int result;
 	int count;
@@ -12426,11 +12437,11 @@ int d2_RunBeweiseSichtenDialog(char* e, char* a2)
 		if (e[0x166] == 0xd) {
 			return 0x60;
 		}
-		who = gm_LookupEntityRecordById(*(int*) (a2 + 0x214));
+		who = gm_LookupEntityRecordById(*(int*) (targetEntity + 0x214));
 		if (who == 0 || who[0x166] == 0xd) {
 			return 0x60;
 		}
-		b[0] = gs_CollectEvidenceIndicesForTarget(*(int*) (a2 + 0x214), ids, *(short*) e);
+		b[0] = gs_CollectEvidenceIndicesForTarget(*(int*) (targetEntity + 0x214), ids, *(short*) e);
 		if (b[0] == 0) {
 			return 0x60;
 		}

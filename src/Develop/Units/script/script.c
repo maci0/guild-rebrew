@@ -1281,8 +1281,8 @@ unsigned int evt_ParseVarDecl(char* script, unsigned int kind)
 		int status;
 		int data[24];
 	} tok;
-	int v2;
-	int v3;
+	int idxOrScript;
+	int symbol;
 	char* savedTextCursor;
 	char* openingBrace;
 	char* nameDest;
@@ -1295,30 +1295,30 @@ unsigned int evt_ParseVarDecl(char* script, unsigned int kind)
 	if (tok.status) {
 		return 1;
 	}
-	v2 = 0;
+	idxOrScript = 0;
 	do {
-		copiedChar = ((char*) tok.data)[v2];
-		name[v2] = copiedChar;
-		v2++;
+		copiedChar = ((char*) tok.data)[idxOrScript];
+		name[idxOrScript] = copiedChar;
+		idxOrScript++;
 	} while (copiedChar);
 	evt_ReadToken(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p, &tok.status);
-	v2 = (int) script;
+	idxOrScript = (int) script;
 	if (tok.status != 1) {
 		return 1;
 	}
 	if (tok.data[0] == 10) {
-		v3 = (int) evt_FindSymbol(script, name);
-		if (v3) {
+		symbol = (int) evt_FindSymbol(script, name);
+		if (symbol) {
 			return 1;
 		}
-		q = (char*) (evt_AllocVariable((char*) v2, kind, 1) + 4);
+		q = (char*) (evt_AllocVariable((char*) idxOrScript, kind, 1) + 4);
 		strcpy(q, name);
 		return 1;
 	}
 	if (tok.data[0] == 2) {
-		v3 = (int) evt_FindSymbol(script, name);
-		if (!v3) {
-			record = evt_AllocVariable((char*) v2, kind, 1);
+		symbol = (int) evt_FindSymbol(script, name);
+		if (!symbol) {
+			record = evt_AllocVariable((char*) idxOrScript, kind, 1);
 			q = (char*) (record + 4);
 			strcpy(q, name);
 		}
@@ -1348,14 +1348,14 @@ unsigned int evt_ParseVarDecl(char* script, unsigned int kind)
 	}
 	if (tok.data[0] == 0xc) {
 		savedTextCursor = ((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p;
-		v3 = evt_ParseFunctionArgs(script, (int) tok.data);
-		if (!v3) {
+		symbol = evt_ParseFunctionArgs(script, (int) tok.data);
+		if (!symbol) {
 			return 0;
 		}
 		openingBrace = strchr(savedTextCursor, 0x7b);
-		*(char**) (*(int*) (v2 + 0x10c) - 300 + *(int*) (v2 + 0x110) * 0x14c) = openingBrace;
+		*(char**) (*(int*) (idxOrScript + 0x10c) - 300 + *(int*) (idxOrScript + 0x110) * 0x14c) = openingBrace;
 		nameCursor = name;
-		nameDest = (char*) (*(int*) (v2 + 0x10c) - 0x14c + *(int*) (v2 + 0x110) * 0x14c);
+		nameDest = (char*) (*(int*) (idxOrScript + 0x10c) - 0x14c + *(int*) (idxOrScript + 0x110) * 0x14c);
 		do {
 			copiedChar = *nameCursor;
 			nameCursor++;
@@ -1369,28 +1369,28 @@ unsigned int evt_ParseVarDecl(char* script, unsigned int kind)
 		return 1;
 	}
 	evt_ReadToken(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p, &tok.status);
-	v2 = (int) script;
+	idxOrScript = (int) script;
 	if (tok.status == 5) {
-		v3 = tok.data[0];
+		symbol = tok.data[0];
 	}
 	else {
-		v3 = 1;
+		symbol = 1;
 		evt_LogScriptError(
 			script,
 			*(unsigned int*) &(((EVT_SCRIPT_RECORD*) (script))->skript_text_zeiger.p),
 			"Illegal array size..."
 		);
 	}
-	if (!evt_FindSymbol((char*) v2, name)) {
-		v3 = evt_AllocVariable((char*) v2, kind, v3);
-		q = (char*) (v3 + 4);
+	if (!evt_FindSymbol((char*) idxOrScript, name)) {
+		symbol = evt_AllocVariable((char*) idxOrScript, kind, symbol);
+		q = (char*) (symbol + 4);
 		strcpy(q, name);
 	}
 	evt_ReadToken(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p, &tok.status);
 	if (tok.data[0] != 0x1c) {
 		evt_LogScriptError(
-			(char*) v2,
-			*(unsigned int*) &(((EVT_SCRIPT_RECORD*) (v2))->skript_text_zeiger.p),
+			(char*) idxOrScript,
+			*(unsigned int*) &(((EVT_SCRIPT_RECORD*) (idxOrScript))->skript_text_zeiger.p),
 			"Missing ']'!"
 		);
 	}
@@ -1399,8 +1399,8 @@ unsigned int evt_ParseVarDecl(char* script, unsigned int kind)
 		return 1;
 	}
 	evt_LogScriptError(
-		(char*) v2,
-		*(unsigned int*) &(((EVT_SCRIPT_RECORD*) (v2))->skript_text_zeiger.p),
+		(char*) idxOrScript,
+		*(unsigned int*) &(((EVT_SCRIPT_RECORD*) (idxOrScript))->skript_text_zeiger.p),
 		"Expecting ';'"
 	);
 	return 1;

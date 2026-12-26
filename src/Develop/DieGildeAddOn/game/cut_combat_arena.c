@@ -67,7 +67,7 @@ int cm_SendSellObjekt(int targetId, int buildingId, int itemId, int amount, unsi
 int cm_AppendPacketFieldDelta(unsigned char size, unsigned char count, unsigned short off, unsigned char* src);
 void cm_RequestChangeAttribute(void);
 void d3_UpdateWeatherAndSkyBlend(void);
-void d3_ResetSkyDomeNormals(char*, char);
+void d3_InvalidateSkyGrid(char*, char);
 int sb_LoadSampleBank(char*, int);
 unsigned short* gm_StartFilteredEntitySearch(int, ...);
 int cut_GetBuildingCombatType(void*);
@@ -315,7 +315,7 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 			*(int*) CUT_SCENE_CONTEXT_SKY_FIELD_BASE;
 		d3_ActiveSky = *(int*) CUT_SCENE_CONTEXT_SKY_FIELD_BASE;
 		d3_UpdateWeatherAndSkyBlend();
-		d3_ResetSkyDomeNormals((char*) d3_ActiveSky, 1);
+		d3_InvalidateSkyGrid((char*) d3_ActiveSky, 1);
 	}
 	for (p = (int*) ((int) d2_EntityStatusPopupWinIds), i = 0x20; i != 0; i--) {
 		*p++ = -1;
@@ -684,7 +684,7 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 			*(int*) CUT_SCENE_CONTEXT_SKY_FIELD_BASE;
 		d3_ActiveSky = *(int*) CUT_SCENE_CONTEXT_SKY_FIELD_BASE;
 		d3_UpdateWeatherAndSkyBlend();
-		d3_ResetSkyDomeNormals((char*) d3_ActiveSky, 1);
+		d3_InvalidateSkyGrid((char*) d3_ActiveSky, 1);
 	}
 	for (p = (int*) ((int) d2_EntityStatusPopupWinIds), i = 0x20; i != 0; i--) {
 		*p++ = -1;

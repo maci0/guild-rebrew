@@ -332,7 +332,7 @@
     "reason": "Places an object, aligns it to the terrain and restores the requested position when the aligned point ends up lower."
   },
   {
-    "functions": ["d3_SetObjectPosition"],
+    "functions": ["d3_SetObjectOffset"],
     "verdict": "part-of",
     "machine": "d3-object-lod-bounds-refresh",
     "reason": "Marks the object's subtree dirty (bit 0x04 of +0x214), clears the aux slot state below it and stores the new local offset at +0x78."
@@ -340,7 +340,7 @@
   {
     "functions": ["d3_SetObjectPositionXYZ"],
     "verdict": "stateless",
-    "reason": "Packs three coordinates and calls d3_SetObjectPosition."
+    "reason": "Packs three coordinates and calls d3_SetObjectOffset."
   },
   {
     "functions": ["d3_SetObjectRotation"],
@@ -552,7 +552,7 @@
     "reason": "Transforms a point to world space and then into a reference node's frame unless the node is flagged as already in that frame."
   },
   {
-    "functions": ["d3_TransformToObjectSpace"],
+    "functions": ["d3_TransformToWorldSpace"],
     "verdict": "stateless",
     "reason": "Applies an object's own pivot rotation and position to a point and then the parent chain transform."
   },
@@ -747,10 +747,10 @@
     "reason": "Rebuilds the six view frustum planes and four corner rays from the viewport half sizes and projection distance on each call and tests a transformed box against them, returning the outside mask and widening the frame's near and far depth."
   },
   {
-    "functions": ["d3_SetFogEnabled", "d3_SetViewportAndProjection"],
+    "functions": ["d3_SetZEnableMode", "d3_SetViewportAndProjection"],
     "verdict": "machine",
     "machine": "d3-wbuffer-mode",
-    "reason": "The TL d3_SetFogEnabled writes render state 7 and d3_WBufferEnabled only when the request differs and the device supports W-buffering; d3_SetViewportAndProjection in the same file caches the viewport."
+    "reason": "The TL d3_SetZEnableMode writes render state 7 and d3_WBufferEnabled only when the request differs and the device supports W-buffering; d3_SetViewportAndProjection in the same file caches the viewport."
   },
   {
     "functions": ["d3sm_3D2SuperMap"],

@@ -145,7 +145,7 @@
     "machine": "cut-death-cutscene"
   },
   {
-    "functions": ["cut_PlayDuelIntroMove"],
+    "functions": ["cut_RunDuelTurn"],
     "verdict": "machine",
     "machine": "cut-duel-move"
   },

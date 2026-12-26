@@ -652,7 +652,7 @@ void ch_UpdateCharacterObjectPositions(void)
 	do {
 		e = *p;
 		if (e != 0 && (*(unsigned char*) ((char*) e + 0x8c) & 1) != 0 && *(int*) ((char*) e + 0x88) == d3_ActiveScene) {
-			d3_SetObjectPosition((char*) *(int*) ((char*) e + 0x34), (int*) ((char*) e + 0x54));
+			d3_SetObjectOffset((char*) *(int*) ((char*) e + 0x34), (int*) ((char*) e + 0x54));
 		}
 		p++;
 	} while ((int) p < (int) (ch_CharacterSlots + 0x300));
@@ -843,7 +843,7 @@ int strcmpi(const char*, const char*);
 /* ADDRESS: GOLDTL 0x004032b0 */
 /* ADDRESS: GOLDDETL 0x004027e0 */
 /* ADDRESS: GOLDDE 0x00402a70 */
-void* ch_FindCharacterByName(int a1)
+void* ch_FindCharacterByName(int name)
 {
 	int i;
 	void* e;
@@ -852,7 +852,7 @@ void* ch_FindCharacterByName(int a1)
 	do {
 		e = ch_CharacterSlots[i];
 		if (e != 0) {
-			if (strcmpi((char*) *(int*) ((char*) e + 0x34), (char*) a1) == 0) {
+			if (strcmpi((char*) *(int*) ((char*) e + 0x34), (char*) name) == 0) {
 				break;
 			}
 		}
@@ -1435,7 +1435,7 @@ int ch_MoveCharacter2Universe(char* obj, void* universe)
 
 	if (obj != 0 && *(void**) (obj + 0x88) != 0 && universe != 0 &&
 		d3_MoveObjectToScene(*(void**) (obj + 0x34), *(void**) (obj + 0x88), universe)) {
-		d3_SetObjectPosition(*(void**) (obj + 0x34), (int*) d3_ZeroVec4);
+		d3_SetObjectOffset(*(void**) (obj + 0x34), (int*) d3_ZeroVec4);
 		if (*(void***) (obj + 0x124) != 0) {
 			d3_MoveObjectToScene(**(void***) (obj + 0x124), *(void**) (obj + 0x88), universe);
 		}
@@ -2689,7 +2689,7 @@ void ch_GetCameraView(char* obj, int view, float* pos, float* rot)
 	if (obj[0x8c] & 0x10) {
 		pos[1] = (pos[1] - 15.0);
 	}
-	d3_TransformToObjectSpace(*(char**) (obj + 0x34), pos, pos);
+	d3_TransformToWorldSpace(*(char**) (obj + 0x34), pos, pos);
 	rot[0] = *(float*) (*(char**) (obj + 0x34) + 0x84) + rot[0];
 	rot[1] = *(float*) (*(char**) (obj + 0x34) + 0x88) + rot[1];
 	rot[2] = *(float*) (*(char**) (obj + 0x34) + 0x8c) + rot[2];
@@ -2699,12 +2699,12 @@ void ch_GetCameraView(char* obj, int view, float* pos, float* rot)
 
 /* ADDRESS: GOLDDETL 0x00404ab0 */
 /* ADDRESS: GOLDDE 0x00404d80 */
-void ch_SetCameraView(char* a1, int a2)
+void ch_SetCameraView(char* object, int view)
 {
 	float a[3];
 	float b[4];
 
-	ch_GetCameraView(a1, a2, b, a);
+	ch_GetCameraView(object, view, b, a);
 	d3_SetObjectRotation(d3_ActiveCamera, a);
 	d3_SetNodePosition(d3_ActiveCamera, b);
 }
@@ -2763,7 +2763,7 @@ void ch_StepToTargetPosition(unsigned char* e)
 	v[0] += *(float*) (p + 0x78);
 	v[1] += *(float*) (p + 0x7c);
 	v[2] += *(float*) (p + 0x80);
-	d3_SetObjectPosition(p, (int*) v);
+	d3_SetObjectOffset(p, (int*) v);
 	p = *(char**) (e + 0x34);
 	v[0] += *(float*) (p + 0x4c);
 	v[1] += *(float*) (p + 0x50);
@@ -2778,7 +2778,7 @@ void ch_StepToTargetPosition(unsigned char* e)
 	*(float*) (e + 0x114) = d3_ZeroVec4[0];
 	*(float*) (e + 0x118) = d3_ZeroVec4[1];
 	*(float*) (e + 0x11c) = d3_ZeroVec4[2];
-	d3_SetObjectPosition(*(char**) (e + 0x34), (int*) d3_ZeroVec4);
+	d3_SetObjectOffset(*(char**) (e + 0x34), (int*) d3_ZeroVec4);
 	d3_SetNodePosition(*(char**) (e + 0x34), v);
 }
 #endif
@@ -3317,22 +3317,22 @@ int ch_QueuePlayAnimation(char* e, const char* name, int param)
 
 /* ADDRESS: GOLDDETL 0x00405550 */
 /* ADDRESS: GOLDDE 0x00405810 */
-char* ch_NewAnimationAction(int a1, char* s, int a3, float a4)
+char* ch_NewAnimationAction(int actor, char* s, int param, float speed)
 {
 	CH_ACTION_RECORD* e;
 
-	e = (CH_ACTION_RECORD*) ch_NewAction((char*) a1);
+	e = (CH_ACTION_RECORD*) ch_NewAction((char*) actor);
 	if (e == 0) {
 		return (char*) e;
 	}
-	e->parameter = a3;
+	e->parameter = param;
 	e->ausfuehren.vp = (void*) ch_ExecPlayAnimation;
 	e->art.c = 0x2e;
 	e->unbekannt_178 = 1.0f;
 	e->naechste = 0;
 	e->merkmale.c = 0;
 	strcpy(((char*) e) + 0xf0, s);
-	e->unbekannt_178 = a4;
+	e->unbekannt_178 = speed;
 	return (char*) e;
 }
 
@@ -4280,7 +4280,7 @@ int ch_DownsamplePath(char* flags, PairRun* src, PathPt* dst, char* scale)
 }
 
 /* --- ch_SetBodyAttachment.c --- */
-void d3_StartChildAnimByName(char*, char*);
+void d3_AttachChildToParentPoint(char*, char*);
 /* ADDRESS: GOLDTL 0x00407800 */
 /* ADDRESS: GOLDDETL 0x004069a0 */
 /* ADDRESS: GOLD 0x00406c60 */
@@ -4327,13 +4327,13 @@ void ch_SetBodyAttachment(char* e, int mode, char* name)
 		d3_UpdateObjectLighting(*slot);
 #endif
 		if (mode == 1) {
-			d3_StartChildAnimByName(*slot, "d3_LeftHand");
+			d3_AttachChildToParentPoint(*slot, "d3_LeftHand");
 		}
 		else if (mode == 2) {
-			d3_StartChildAnimByName(*slot, "d3_RightHand");
+			d3_AttachChildToParentPoint(*slot, "d3_RightHand");
 		}
 		else if (mode == 3) {
-			d3_StartChildAnimByName(*slot, "d3_Head");
+			d3_AttachChildToParentPoint(*slot, "d3_Head");
 		}
 		d3_SelectSceneContext(previous, 1);
 		return;
@@ -5574,7 +5574,7 @@ unsigned int ch_BuildWalkPath(int rec, int gridContext)
 	int start_column;
 	int obj;
 	int r;
-	void (*fn)(int);
+	void (*callback)(int);
 
 	obj = *(int*) (rec + 0x14);
 	if (*(int*) (obj + 0x7c) != 0) {
@@ -5687,9 +5687,9 @@ unsigned int ch_BuildWalkPath(int rec, int gridContext)
 				m_FreeTracked((void*) *(int*) (rec + 0xf4));
 				*(int*) (rec + 0xf4) = 0;
 			}
-			fn = (void (*)(int)) * (int*) (rec + 0x15c);
-			if (fn != 0) {
-				fn(rec);
+			callback = (void (*)(int)) * (int*) (rec + 0x15c);
+			if (callback != 0) {
+				callback(rec);
 			}
 			ch_RemoveQueueEntry((char*) rec);
 			return 0;

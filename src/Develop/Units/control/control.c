@@ -730,7 +730,7 @@ int io_AcquireMouse(int enable)
 /* ADDRESS: GOLDDETL 0x00410480 */
 /* ADDRESS: GOLD 0x00410770 */
 /* ADDRESS: GOLDDE 0x00410770 */
-int io_InitDirectInputMouse(HWND hwnd, HINSTANCE hinst, int flags)
+int io_InitDirectInput(HWND hwnd, HINSTANCE hinst, int flags)
 {
 	HRESULT hr;
 	PropDword dipdw;

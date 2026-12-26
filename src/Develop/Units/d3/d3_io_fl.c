@@ -259,14 +259,14 @@ void vfs_WriteInt(void*, int);
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x0044f010 */
-int vfs_SeekFastChunkOffset(char* a1)
+int vfs_SeekFastChunkOffset(char* pathOrChunkSize)
 {
 	char* stream;
 	int local[2];
 	int result;
 	int marker;
 
-	stream = vfs_Tfopen(a1, "rb", vfs_RootDir);
+	stream = vfs_Tfopen(pathOrChunkSize, "rb", vfs_RootDir);
 	if (stream == 0) {
 		return -1;
 	}
@@ -275,21 +275,21 @@ int vfs_SeekFastChunkOffset(char* a1)
 		result = vfs_TellStream(stream);
 		marker = vfs_ReadStreamToken(stream);
 		if (marker == 0x2d) {
-			vfs_ReadDwordTL(stream, &a1);
+			vfs_ReadDwordTL(stream, &pathOrChunkSize);
 			vfs_ReadDwordTL(stream, &local[0]);
 			if (local[0] == 0xfab50005) {
 				CloseVfsStream(stream);
 				return result;
 			}
-			vfs_fseek(stream, (int) (a1 - 4), 1);
+			vfs_fseek(stream, (int) (pathOrChunkSize - 4), 1);
 		}
 		else if (marker == 0x2b) {
 			CloseVfsStream(stream);
 			return -1;
 		}
 		else {
-			vfs_ReadDwordTL(stream, &a1);
-			vfs_fseek(stream, (int) a1, 1);
+			vfs_ReadDwordTL(stream, &pathOrChunkSize);
+			vfs_fseek(stream, (int) pathOrChunkSize, 1);
 		}
 	}
 }

@@ -310,7 +310,7 @@
         "round++"
       ],
       "calls": [
-        "cut_PlayDuelIntroMove"
+        "cut_RunDuelTurn"
       ],
       "src": "0x004e0d4e",
       "doc": "Both have chosen."

@@ -576,6 +576,6 @@
     "A horizontal step clears the vertical step and a vertical step clears the horizontal index, so only the five states shown exist.",
     "When the cursor y equals exactly the top or bottom limit the vertical branch leaves the step unchanged, zeroes the horizontal index and replays the glide to the current vertical view, so a left or right view falls back to the main view (d3_UpdateCameraAtScreenEdges:56-68, native 0x0052afed to 0x0052b002). Not modelled.",
     "d2_DrawCameraPanArrows and d2_DrawCameraScrollArrows read both indices to draw the edge arrows.",
-    "d2_EnterObjektInterior saves both indices, sets them to 0 for the visit and restores them afterwards (d2_EnterObjektInterior:48-136)."
+    "d2_EnterObjektInterior saves both indices, sets them to 0 for the visit and restores them afterwards (d2_EnterObjektInterior:49-137)."
   ]
 }

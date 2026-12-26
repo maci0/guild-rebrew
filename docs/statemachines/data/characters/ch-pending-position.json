@@ -187,7 +187,7 @@
       "event": "sync",
       "guard": "in_active_scene",
       "calls": [
-        "d3_SetObjectPosition"
+        "d3_SetObjectOffset"
       ],
       "doc": "The character is drawn a little aside while the push still waits. The offset is written as the node's local offset and is not cleared.",
       "src": "ch_UpdateCharacterObjectPositions:10"

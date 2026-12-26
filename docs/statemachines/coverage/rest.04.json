@@ -134,7 +134,7 @@
     "reason": "Effect handler: picks a target and blocks the character with cm_SendBlockCharacter unless the target's object 0x2c4 protection holds (75 percent), then marks the command done."
   },
   {
-    "functions": ["gm_ObjBefriendOppositeGender"],
+    "functions": ["gm_ObjBefriendSameGender"],
     "verdict": "part-of",
     "machine": "special-object-use",
     "reason": "Effect handler: picks an opposite-gender target and raises its affinity toward the user by 0x19, messaging a dynasty target."

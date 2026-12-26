@@ -563,7 +563,7 @@ char* gm_AddObjekt(void);
 BUILDING_RECORD* gm_FindNextFilteredEntity(void);
 void* ahm_GetWorkshopOwner(unsigned char*);
 char* gm_QueryEntities(int, int, int, ...);
-void cm_RequestJoinLeaveElection(Msg* msg);
+void cm_RequestRegularsTableAction(Msg* msg);
 void cm_RequestElectionOrTrade(Msg_he_ClearDunkleEcke* msg);
 int gm_AccumulateTyped2(ENTITY_RECORD*);
 int cm_RequestMoveCredits(int, int, char, int);
@@ -2492,7 +2492,7 @@ void he_PruneStammtischSeats(void)
 				msg.who = ((BUILDING_RECORD*) e)->entity_id.s32;
 				msg.id = ((int*) (w + 0x1c))[i];
 				cm_SendLogAction("stammtisch supervisor");
-				cm_RequestJoinLeaveElection(&msg);
+				cm_RequestRegularsTableAction(&msg);
 				cm_SendTraceEnd("stammtisch supervisor");
 			}
 		}

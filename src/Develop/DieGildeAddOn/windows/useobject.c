@@ -2046,7 +2046,7 @@ int gm_ObjApplyAction0x5b(char* e, char* action)
 
 /* ADDRESS: GOLDDETL 0x005c01a0 */
 /* ADDRESS: GOLDDE 0x005d2580 */
-int gm_ObjBefriendOppositeGender(char* ent, int* arg)
+int gm_ObjBefriendSameGender(char* ent, int* arg)
 {
 	int tmp;
 	int desc[20];

@@ -190,7 +190,7 @@ void sv_ClearObjectSelection(void);
 void* d2_StartScreenFade(int, int, int, int, int, int, int);
 void d3_SetViewport(float, float, float, float, float, float, float, int, int);
 void d3_SelectSceneContext(int, char);
-void d3_ResetSkyDomeNormals(char*, char);
+void d3_InvalidateSkyGrid(char*, char);
 void d3_ComputeObjectWorldBounds(float*, float*, char*);
 void d3_TransformPoint(char*, float*, float*);
 char* d3_CreateSceneModelObject(int, const float*, float*, char*);
@@ -493,7 +493,7 @@ void d2_RunKanoneUI(BUILDING_RECORD* obj)
 	v[2] = *(float*) ((char*) g + 0x8c);
 	d3_SelectSceneContext(0, 0);
 	if (d3_ActiveSky != 0) {
-		d3_ResetSkyDomeNormals((char*) d3_ActiveSky, 1);
+		d3_InvalidateSkyGrid((char*) d3_ActiveSky, 1);
 	}
 
 	d3_ComputeObjectWorldBounds(f0, f1, (char*) obj->scene_object.s32);
@@ -654,7 +654,7 @@ void d2_RunKanoneUI(BUILDING_RECORD* obj)
 	d2_RestoreHudPanels();
 	d3_SelectSceneContext(g28, 0);
 	if (d3_ActiveSky != 0) {
-		d3_ResetSkyDomeNormals((char*) d3_ActiveSky, 1);
+		d3_InvalidateSkyGrid((char*) d3_ActiveSky, 1);
 	}
 	d3_SetNodePosition((char*) d3_ActiveCamera, p);
 	d3_SetObjectRotation((char*) d3_ActiveCamera, v);

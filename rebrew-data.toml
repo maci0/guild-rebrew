@@ -165866,10 +165866,10 @@ file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 
 ["GOLD.0x0076fa84"]
 type = "char*"
-name = "g_7f3b24"
+name = "scn_ActiveEntity"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-23T10:13:31+00:00"
+updated_at = "2026-12-26T04:28:30+00:00"
 
 ["GOLD.0x00f8a670"]
 type = "char*"
@@ -166299,10 +166299,10 @@ file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 
 ["GOLDDE.0x0076fa84"]
 type = "char*"
-name = "g_7f3b24"
+name = "scn_ActiveEntity"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-23T10:13:37+00:00"
+updated_at = "2026-12-26T04:28:32+00:00"
 
 ["GOLDDE.0x00f8a670"]
 type = "char*"
@@ -167870,9 +167870,11 @@ updated_by = "data"
 updated_at = "2026-12-23T22:52:44+00:00"
 
 ["GOLD.0x006339dc"]
-name = "g_6339dc"
+name = "d3_EvictManagedTexturesCounter"
 type = "unsigned int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:28:30+00:00"
 
 ["GOLD.0x00633b08"]
 name = "d3_SineTableReady"
@@ -170190,11 +170192,13 @@ updated_by = "data"
 updated_at = "2026-12-24T23:27:55+00:00"
 
 ["GOLD.0x00fb91f0"]
-name = "g_fb91f0"
+name = "d3s_ShadowsInitialized"
 storage_kind = "alias"
 backing = "d3_FlaggedObjects"
 type = "char"
 size = 1
+updated_by = "data"
+updated_at = "2026-12-26T04:28:30+00:00"
 
 ["GOLD.0x00fb9218"]
 name = "d3s_BuildingPolyBuffer"
@@ -170221,9 +170225,11 @@ updated_by = "data"
 updated_at = "2026-12-23T22:52:58+00:00"
 
 ["GOLD.0x00fb9258"]
-name = "g_fb9258"
+name = "d3s_BuildingPointBuffer"
 type = "void *"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:28:30+00:00"
 
 ["GOLD.0x00fb925c"]
 name = "d3s_BuildingPolyCount"
@@ -170360,8 +170366,10 @@ type = "int"
 size = 4
 
 ["GOLD.0x00fb993c"]
-name = "g_fb993c"
+name = "d3_AcosFalloffLut"
 type = "float[]"
+updated_by = "data"
+updated_at = "2026-12-26T04:28:30+00:00"
 
 ["GOLD.0x00fbb870"]
 name = "g_fbb870"
@@ -173075,9 +173083,11 @@ type = "int"
 size = 4
 
 ["GOLD.0x01463568"]
-name = "g_1463568"
+name = "dd_BytesPerPixel"
 type = "unsigned int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:28:30+00:00"
 
 ["GOLD.0x01463578"]
 name = "dd_GreenShift"
@@ -173096,9 +173106,11 @@ updated_by = "data"
 updated_at = "2026-12-23T22:53:07+00:00"
 
 ["GOLD.0x0146357c"]
-name = "g_146357c"
+name = "dd_SurfacePitchBytes"
 type = "unsigned int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:28:30+00:00"
 
 ["GOLD.0x01463581"]
 name = "dd_GreenLoss"
@@ -173133,14 +173145,18 @@ updated_by = "data"
 updated_at = "2026-12-23T22:53:07+00:00"
 
 ["GOLD.0x014635a0"]
-name = "g_14635a0"
+name = "dd_BackbufferBottomRow"
 type = "void *"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:28:30+00:00"
 
 ["GOLD.0x014635a4"]
-name = "g_14635a4"
+name = "dd_PixelFormatCode"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:28:30+00:00"
 
 ["GOLD.0x014635ac"]
 name = "dd_DisplayMode"
@@ -173151,19 +173167,25 @@ updated_by = "data"
 updated_at = "2026-12-23T22:53:07+00:00"
 
 ["GOLD.0x01464fa0"]
-name = "g_1464fa0"
+name = "dd_ActiveBytesPerPixel"
 type = "unsigned int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:28:30+00:00"
 
 ["GOLD.0x01464fac"]
-name = "g_1464fac"
+name = "dd_SoftwarePitchBytes"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:28:30+00:00"
 
 ["GOLD.0x01464fb4"]
-name = "g_1464fb4"
+name = "dd_SurfaceBitDepth"
 type = "unsigned int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:28:30+00:00"
 
 ["GOLD.0x01464fbc"]
 name = "dd_BlueShift"
@@ -173198,9 +173220,11 @@ updated_by = "data"
 updated_at = "2026-12-23T22:53:07+00:00"
 
 ["GOLD.0x01466630"]
-name = "g_14ce890"
+name = "d3_SavedCameraRotation"
 type = "float[3]"
 size = 12
+updated_by = "data"
+updated_at = "2026-12-26T04:28:30+00:00"
 
 ["GOLD.0x014673e6"]
 name = "g_14673e6"
@@ -174672,9 +174696,11 @@ backing = "ls_NetSavePeerChecksums"
 type = "char[]"
 
 ["GOLDTL.0x007f3b24"]
-name = "g_7f3b24"
+name = "scn_ActiveEntity"
 type = "char *"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:28:35+00:00"
 
 ["GOLDTL.0x007f3f24"]
 name = "g_7f3f24"
@@ -178442,9 +178468,11 @@ updated_by = "data"
 updated_at = "2026-12-24T02:42:18+00:00"
 
 ["GOLDTL.0x014ce890"]
-name = "g_14ce890"
+name = "d3_SavedCameraRotation"
 type = "float[3]"
 size = 12
+updated_by = "data"
+updated_at = "2026-12-26T04:28:35+00:00"
 
 ["GOLDTL.0x014ce980"]
 name = "io_QueuedInputStates"
@@ -179403,9 +179431,11 @@ updated_by = "data"
 updated_at = "2026-12-23T22:53:48+00:00"
 
 ["GOLDDE.0x006339dc"]
-name = "g_6339dc"
+name = "d3_EvictManagedTexturesCounter"
 type = "unsigned int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:28:32+00:00"
 
 ["GOLDDE.0x00633b08"]
 name = "d3_SineTableReady"
@@ -181715,11 +181745,13 @@ updated_by = "data"
 updated_at = "2026-12-24T23:28:02+00:00"
 
 ["GOLDDE.0x00fb91f0"]
-name = "g_fb91f0"
+name = "d3s_ShadowsInitialized"
 storage_kind = "alias"
 backing = "d3_FlaggedObjects"
 type = "char"
 size = 1
+updated_by = "data"
+updated_at = "2026-12-26T04:28:32+00:00"
 
 ["GOLDDE.0x00fb9218"]
 name = "d3s_BuildingPolyBuffer"
@@ -181746,9 +181778,11 @@ updated_by = "data"
 updated_at = "2026-12-23T22:54:02+00:00"
 
 ["GOLDDE.0x00fb9258"]
-name = "g_fb9258"
+name = "d3s_BuildingPointBuffer"
 type = "void *"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:28:32+00:00"
 
 ["GOLDDE.0x00fb925c"]
 name = "d3s_BuildingPolyCount"
@@ -181885,8 +181919,10 @@ type = "int"
 size = 4
 
 ["GOLDDE.0x00fb993c"]
-name = "g_fb993c"
+name = "d3_AcosFalloffLut"
 type = "float[]"
+updated_by = "data"
+updated_at = "2026-12-26T04:28:32+00:00"
 
 ["GOLDDE.0x00fbb870"]
 name = "g_fbb870"
@@ -184600,9 +184636,11 @@ type = "int"
 size = 4
 
 ["GOLDDE.0x01463568"]
-name = "g_1463568"
+name = "dd_BytesPerPixel"
 type = "unsigned int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:28:32+00:00"
 
 ["GOLDDE.0x01463578"]
 name = "dd_GreenShift"
@@ -184621,9 +184659,11 @@ updated_by = "data"
 updated_at = "2026-12-23T22:54:11+00:00"
 
 ["GOLDDE.0x0146357c"]
-name = "g_146357c"
+name = "dd_SurfacePitchBytes"
 type = "unsigned int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:28:32+00:00"
 
 ["GOLDDE.0x01463581"]
 name = "dd_GreenLoss"
@@ -184658,14 +184698,18 @@ updated_by = "data"
 updated_at = "2026-12-23T22:54:11+00:00"
 
 ["GOLDDE.0x014635a0"]
-name = "g_14635a0"
+name = "dd_BackbufferBottomRow"
 type = "void *"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:28:32+00:00"
 
 ["GOLDDE.0x014635a4"]
-name = "g_14635a4"
+name = "dd_PixelFormatCode"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:28:32+00:00"
 
 ["GOLDDE.0x014635ac"]
 name = "dd_DisplayMode"
@@ -184676,19 +184720,25 @@ updated_by = "data"
 updated_at = "2026-12-23T22:54:11+00:00"
 
 ["GOLDDE.0x01464fa0"]
-name = "g_1464fa0"
+name = "dd_ActiveBytesPerPixel"
 type = "unsigned int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:28:32+00:00"
 
 ["GOLDDE.0x01464fac"]
-name = "g_1464fac"
+name = "dd_SoftwarePitchBytes"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:28:32+00:00"
 
 ["GOLDDE.0x01464fb4"]
-name = "g_1464fb4"
+name = "dd_SurfaceBitDepth"
 type = "unsigned int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:28:32+00:00"
 
 ["GOLDDE.0x01464fbc"]
 name = "dd_BlueShift"
@@ -184723,9 +184773,11 @@ updated_by = "data"
 updated_at = "2026-12-23T22:54:11+00:00"
 
 ["GOLDDE.0x01466630"]
-name = "g_14ce890"
+name = "d3_SavedCameraRotation"
 type = "float[3]"
 size = 12
+updated_by = "data"
+updated_at = "2026-12-26T04:28:32+00:00"
 
 ["GOLDDE.0x014673e6"]
 name = "g_14673e6"
@@ -186208,9 +186260,11 @@ backing = "ls_NetSavePeerChecksums"
 type = "char[]"
 
 ["GOLDDETL.0x0079bc44"]
-name = "g_7f3b24"
+name = "scn_ActiveEntity"
 type = "char *"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:28:38+00:00"
 
 ["GOLDDETL.0x0079bfc4"]
 name = "g_7f3f24"
@@ -190168,9 +190222,11 @@ updated_by = "data"
 updated_at = "2026-12-24T02:42:31+00:00"
 
 ["GOLDDETL.0x01473790"]
-name = "g_14ce890"
+name = "d3_SavedCameraRotation"
 type = "float[3]"
 size = 12
+updated_by = "data"
+updated_at = "2026-12-26T04:28:38+00:00"
 
 ["GOLDDETL.0x01473880"]
 name = "io_QueuedInputStates"

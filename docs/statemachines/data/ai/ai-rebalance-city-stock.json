@@ -5,10 +5,10 @@
   "parent": "ai-meister-trade",
   "subsystem": "ai",
   "kind": "sequence",
-  "summary": "ai_RebalanceCityStock is the sale led trade routine of the Lager (warehouse) master. For every cart in ai_TradeCartList it sells the cart's load, loads the first goods plan and further matching plans as sale lines, lists purchases from the same trade partner, moves credits between town accounts and sends a kind 0x0b trade message.",
+  "summary": "ai_MeisterTradeFernEinkaufByRecipe is the sale led trade routine of the Lager (warehouse) master. For every cart in ai_TradeCartList it sells the cart's load, loads the first goods plan and further matching plans as sale lines, lists purchases from the same trade partner, moves credits between town accounts and sends a kind 0x0b trade message.",
   "sources": [
     {
-      "function": "ai_RebalanceCityStock",
+      "function": "ai_MeisterTradeFernEinkaufByRecipe",
       "module": "GOLDTL",
       "va": "0x0048cdb0",
       "status": "RELOC",
@@ -119,7 +119,7 @@
   "events": [
     {
       "id": "call",
-      "label": "ai_RebalanceCityStock(o, req)",
+      "label": "ai_MeisterTradeFernEinkaufByRecipe(o, req)",
       "doc": "Called from ai_CalcMeisterLager."
     },
     {

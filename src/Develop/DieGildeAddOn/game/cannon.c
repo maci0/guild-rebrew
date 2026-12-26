@@ -270,7 +270,7 @@ void cm_RequestChangeAttribute(void);
 int cm_RequestSlot170Command(int*);
 void cm_RequestTransferCurrencyNoKill(int, int, char, int);
 void gm_ModifyHealth(int, int);
-int cm_SendAdjustResourceSlots(void*);
+int cm_SendCannonVolley(void*);
 int gm_SumQueryEntryValues(int, unsigned char);
 int gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2, int filter_word_3);
 void gm_ApplyCannonImpact(int applyDamage, int impactId, char* projectilePtr, int* resultOut);
@@ -1202,7 +1202,7 @@ int gm_SendCannonVolleys(
 			ok = 0;
 			memcpy(&pkt[3], firstPayload, 0x1a * 4);
 			prio = 0.0f;
-			ret = cm_SendAdjustResourceSlots(pkt);
+			ret = cm_SendCannonVolley(pkt);
 		}
 		if (secondPayload != 0) {
 			if (ok != 0) {
@@ -1215,7 +1215,7 @@ int gm_SendCannonVolleys(
 			pkt[2] = need_start;
 			memcpy(&pkt[3], secondPayload, 0x1a * 4);
 			prio = 0.0f;
-			ret = cm_SendAdjustResourceSlots(pkt);
+			ret = cm_SendCannonVolley(pkt);
 		}
 		if (thirdPayload != 0) {
 			if (ok != 0) {
@@ -1226,7 +1226,7 @@ int gm_SendCannonVolleys(
 			pkt[1] = *(unsigned int*) &prio;
 			pkt[2] = need_start;
 			memcpy(&pkt[3], thirdPayload, 0x1a * 4);
-			ret = cm_SendAdjustResourceSlots(pkt);
+			ret = cm_SendCannonVolley(pkt);
 		}
 		return ret;
 	}

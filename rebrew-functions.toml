@@ -18369,11 +18369,11 @@ updated_by = "test"
 ["GOLD.0x00410770"]
 size = 733
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:25:52+00:00"
 file = "src/Develop/Units/control/control.c"
-name = "io_InitDirectInputMouse"
-symbol = "_io_InitDirectInputMouse"
+name = "io_InitDirectInput"
+symbol = "_io_InitDirectInput"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/io_InitDirectInputMouse.c"
@@ -23106,11 +23106,11 @@ updated_by = "test"
 ["GOLD.0x00415380"]
 size = 793
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:26:08+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_RenderSnowLines"
-symbol = "_d3_RenderSnowLines"
+name = "d3_UpdateAndRenderSnow"
+symbol = "_d3_UpdateAndRenderSnow"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3_tools/d3_RenderSnowLines.c"
@@ -58659,12 +58659,12 @@ measured_at = "2026-12-24T20:27:30+00:00"
 ["GOLD.0x0043b820"]
 size = 64
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:30:18+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-symbol = "_d3_SetObjectPosition"
+symbol = "_d3_SetObjectOffset"
 kind = "FUNCTION"
-name = "d3_SetObjectPosition"
+name = "d3_SetObjectOffset"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_SetObjectPosition.c"
 
@@ -61130,11 +61130,11 @@ measured_at = "2026-12-24T22:14:48+00:00"
 ["GOLD.0x0043d6c0"]
 size = 248
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:30:27+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_StartChildAnimByName"
-symbol = "_d3_StartChildAnimByName"
+name = "d3_AttachChildToParentPoint"
+symbol = "_d3_AttachChildToParentPoint"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_StartChildAnimByName.c"
@@ -83734,12 +83734,12 @@ updated_by = "test"
 ["GOLD.0x00458c00"]
 size = 194
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:29:08+00:00"
 file = "src/Develop/Units/d3/d3_rotate.c"
-symbol = "_d3_TransformToObjectSpace"
+symbol = "_d3_TransformToWorldSpace"
 kind = "FUNCTION"
-name = "d3_TransformToObjectSpace"
+name = "d3_TransformToWorldSpace"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_TransformToObjectSpace.c"
 
@@ -110631,12 +110631,12 @@ updated_by = "test"
 ["GOLD.0x004754c0"]
 size = 187
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:35:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:28:27+00:00"
 file = "src/Develop/Units/d2.v1/d2.c"
-symbol = "_d2_SetGroupVisibility"
+symbol = "_d2_SetFormControlsEnabled"
 kind = "FUNCTION"
-name = "d2_SetGroupVisibility"
+name = "d2_SetFormControlsEnabled"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_SetGroupVisibility.c"
 
@@ -127315,11 +127315,11 @@ kind = "FUNCTION"
 ["GOLD.0x0048d800"]
 size = 2131
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T06:14:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:29:58+00:00"
 file = "src/Develop/DieGildeAddOn/game/ai_RebalanceCityStock.c"
-name = "ai_RebalanceCityStock"
-symbol = "_ai_RebalanceCityStock"
+name = "ai_MeisterTradeFernEinkaufByRecipe"
+symbol = "_ai_MeisterTradeFernEinkaufByRecipe"
 kind = "FUNCTION"
 similarity = 100.0
 
@@ -151569,12 +151569,12 @@ measured_at = "2026-12-24T20:27:33+00:00"
 ["GOLD.0x004a91a0"]
 size = 217
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:29:36+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_privilegien.c"
-symbol = "_ai_PreparePrivBeleidigung"
+symbol = "_ai_PreparePrivWerbung"
 kind = "FUNCTION"
-name = "ai_PreparePrivBeleidigung"
+name = "ai_PreparePrivWerbung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_PreparePrivBeleidigung.c"
 
@@ -151900,11 +151900,11 @@ kind = "FUNCTION"
 ["GOLD.0x004a94e0"]
 size = 230
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:29:28+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_privilegien.c"
-name = "ai_PreparePrivWerbung"
-symbol = "_ai_PreparePrivWerbung"
+name = "ai_PreparePrivBeleidigung"
+symbol = "_ai_PreparePrivBeleidigung"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_PreparePrivWerbung.c"
@@ -159382,11 +159382,11 @@ kind = "FUNCTION"
 ["GOLD.0x004b0d40"]
 size = 645
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T01:24:08+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:30:35+00:00"
 file = "src/Develop/DieGildeAddOn/game/hst_event_handlers.c"
-name = "cm_ParseChurchDebugArgument"
-symbol = "_cm_ParseChurchDebugArgument"
+name = "hst_HandleFaithChange"
+symbol = "_hst_HandleFaithChange"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cm_ParseChurchDebugArgument.c"
@@ -159715,12 +159715,12 @@ kind = "FUNCTION"
 ["GOLD.0x004b1600"]
 size = 213
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T01:24:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:30:42+00:00"
 file = "src/Develop/DieGildeAddOn/game/hst_event_handlers.c"
-name = "he_ScheduleSellObjektForPersons"
+name = "hst_HandleMercenaryPlunder"
 kind = "FUNCTION"
-symbol = "_he_ScheduleSellObjektForPersons"
+symbol = "_hst_HandleMercenaryPlunder"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_ScheduleSellObjektForPersons.c"
 
@@ -183405,12 +183405,12 @@ measured_at = "2026-12-24T22:14:50+00:00"
 ["GOLD.0x004c5d00"]
 size = 61
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:30:49+00:00"
 file = "src/Develop/DieGildeAddOn/command/command.c"
-symbol = "_cm_RequestReduceLifespan"
+symbol = "_cm_RequestFightPoisonDamage"
 kind = "FUNCTION"
-name = "cm_RequestReduceLifespan"
+name = "cm_RequestFightPoisonDamage"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/command/cm_RequestReduceLifespan.c"
 
@@ -183473,12 +183473,12 @@ measured_at = "2026-12-24T22:14:50+00:00"
 ["GOLD.0x004c5d80"]
 size = 55
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:30:58+00:00"
 file = "src/Develop/DieGildeAddOn/command/command.c"
-symbol = "_cm_RequestJoinLeaveElection"
+symbol = "_cm_RequestRegularsTableAction"
 kind = "FUNCTION"
-name = "cm_RequestJoinLeaveElection"
+name = "cm_RequestRegularsTableAction"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/command/cm_RequestJoinLeaveElection.c"
 
@@ -184240,12 +184240,12 @@ measured_at = "2026-12-24T22:14:50+00:00"
 ["GOLD.0x004c6260"]
 size = 53
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:27:15+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:31:07+00:00"
 file = "src/Develop/DieGildeAddOn/command/command.c"
-symbol = "_cm_SendAdjustResourceSlots"
+symbol = "_cm_SendCannonVolley"
 kind = "FUNCTION"
-name = "cm_SendAdjustResourceSlots"
+name = "cm_SendCannonVolley"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/command/cm_SendAdjustResourceSlots.c"
 
@@ -202390,11 +202390,11 @@ updated_by = "test"
 ["GOLD.0x004de900"]
 size = 735
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:30:37+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:31:19+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_PlayDuelIntroMove"
-symbol = "_cut_PlayDuelIntroMove"
+name = "cut_RunDuelTurn"
+symbol = "_cut_RunDuelTurn"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_PlayDuelIntroMove.c"
@@ -202808,11 +202808,11 @@ kind = "FUNCTION"
 ["GOLD.0x004dfcb0"]
 size = 278
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:31:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:31:31+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "d2_PromptDuellAcceptDialog"
-symbol = "_d2_PromptDuellAcceptDialog"
+name = "d2_PromptDuellCheatDialog"
+symbol = "_d2_PromptDuellCheatDialog"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_duell_prompts.c"
@@ -205862,12 +205862,12 @@ measured_at = "2026-12-24T22:14:51+00:00"
 ["GOLD.0x004e3570"]
 size = 162
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:35:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:31:45+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-symbol = "_cut_WaitSeconds"
+symbol = "_cut_WaitMilliseconds"
 kind = "FUNCTION"
-name = "cut_WaitSeconds"
+name = "cut_WaitMilliseconds"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_WaitSeconds.c"
 
@@ -325548,12 +325548,12 @@ measured_at = "2026-12-24T22:14:56+00:00"
 ["GOLD.0x005a90e0"]
 size = 180
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:29:43+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-symbol = "_he_NotifyFeudDeclared"
+symbol = "_he_NotifyFeudWarning"
 kind = "FUNCTION"
-name = "he_NotifyFeudDeclared"
+name = "he_NotifyFeudWarning"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyFeudDeclared.c"
 
@@ -325582,12 +325582,12 @@ measured_at = "2026-12-24T22:14:56+00:00"
 ["GOLD.0x005a91a0"]
 size = 180
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:29:51+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-symbol = "_he_NotifyFeudEscalated"
+symbol = "_he_NotifyFeudDeclared"
 kind = "FUNCTION"
-name = "he_NotifyFeudEscalated"
+name = "he_NotifyFeudDeclared"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyFeudEscalated.c"
 
@@ -346464,12 +346464,12 @@ measured_at = "2026-12-24T22:14:57+00:00"
 ["GOLD.0x005d26d0"]
 size = 402
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:29:00+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-symbol = "_gm_ObjBefriendOppositeGender"
+symbol = "_gm_ObjBefriendSameGender"
 kind = "FUNCTION"
-name = "gm_ObjBefriendOppositeGender"
+name = "gm_ObjBefriendSameGender"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ObjBefriendOppositeGender.c"
 
@@ -378925,12 +378925,12 @@ measured_at = "2026-12-24T20:29:30+00:00"
 ["GOLDDE.0x00410770"]
 size = 733
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:25:52+00:00"
 file = "src/Develop/Units/control/control.c"
-name = "io_InitDirectInputMouse"
+name = "io_InitDirectInput"
 kind = "FUNCTION"
-symbol = "_io_InitDirectInputMouse"
+symbol = "_io_InitDirectInput"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/io_InitDirectInputMouse.c"
 
@@ -380650,12 +380650,12 @@ updated_by = "test"
 ["GOLDDE.0x00415380"]
 size = 793
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:26:08+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_RenderSnowLines"
+name = "d3_UpdateAndRenderSnow"
 kind = "FUNCTION"
-symbol = "_d3_RenderSnowLines"
+symbol = "_d3_UpdateAndRenderSnow"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3_tools/d3_RenderSnowLines.c"
 
@@ -395405,12 +395405,12 @@ measured_at = "2026-12-24T20:29:31+00:00"
 ["GOLDDE.0x0043b820"]
 size = 64
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:30:18+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_SetObjectPosition"
+name = "d3_SetObjectOffset"
 kind = "FUNCTION"
-symbol = "_d3_SetObjectPosition"
+symbol = "_d3_SetObjectOffset"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_SetObjectPosition.c"
 
@@ -396341,12 +396341,12 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x0043d6c0"]
 size = 248
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:30:27+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_StartChildAnimByName"
+name = "d3_AttachChildToParentPoint"
 kind = "FUNCTION"
-symbol = "_d3_StartChildAnimByName"
+symbol = "_d3_AttachChildToParentPoint"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_StartChildAnimByName.c"
 
@@ -405902,12 +405902,12 @@ measured_at = "2026-12-24T21:44:56+00:00"
 ["GOLDDE.0x00458c10"]
 size = 194
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:29:08+00:00"
 file = "src/Develop/Units/d3/d3_rotate.c"
-name = "d3_TransformToObjectSpace"
+name = "d3_TransformToWorldSpace"
 kind = "FUNCTION"
-symbol = "_d3_TransformToObjectSpace"
+symbol = "_d3_TransformToWorldSpace"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_TransformToObjectSpace.c"
 
@@ -407417,15 +407417,13 @@ updated_by = "test"
 
 ["GOLDDE.0x0045d690"]
 size = 358
-status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:47:39+00:00"
-file = "src/Develop/Units/d3/d3_sky.c"
-name = "d3_ResetSkyDomeNormals"
-kind = "FUNCTION"
-symbol = "_d3_ResetSkyDomeNormals"
-similarity = 100.0
+updated_at = "2026-12-26T04:27:21+00:00"
 moved_from = "src/Develop/Units/d3/d3_ResetSkyDomeNormals.c"
+file = "src/Develop/Units/d3/d3_sky.c"
+name = "d3_InvalidateSkyGrid"
+symbol = "_d3_InvalidateSkyGrid"
+kind = "FUNCTION"
 
 ["GOLDDE.0x0045d690".verification]
 source_hash = "0e70aab7b947b8b573146c7da1c1627b47585377b868b5ba4e0f451920f97609"
@@ -407455,6 +407453,48 @@ new_status = "RELOC"
 changed_at = "2026-12-23T22:19:32.643181+00:00"
 updated_by = "test"
 
+[["GOLDDE.0x0045d690".binding_history]]
+action = "rebind"
+reason = "rename second edition definition of d3_ResetSkyDomeNormals to d3_InvalidateSkyGrid"
+changed_at = "2026-12-26T04:27:21.901785+00:00"
+counterpart_va = 0
+
+["GOLDDE.0x0045d690".binding_history.previous]
+size = 358
+status = "RELOC"
+file = "src/Develop/Units/d3/d3_sky.c"
+name = "d3_ResetSkyDomeNormals"
+kind = "FUNCTION"
+symbol = "_d3_ResetSkyDomeNormals"
+similarity = 100.0
+
+["GOLDDE.0x0045d690".binding_history.previous.verification]
+source_hash = "0e70aab7b947b8b573146c7da1c1627b47585377b868b5ba4e0f451920f97609"
+reference_hash = "43bd1c065e926a397467915f5f73cebb7488e4ff62e493a4f2a5bba3c79db576"
+reference_size = "358"
+headers_hash = "5ced9d2587bb388ccac1222123b1124011312e0b7f978b9bfe67907cc6b79334"
+compiler_hash = "a7b2c56886dee939003d5a36f4e5b07b1371ef60eebdf05b268edbe017dab2b4"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDDE"
+va = "0x45d690"
+context_hash = ""
+defines = "REBREW_GOLD\u0000REBREW_GOLDDE"
+input_hash = "c23ec55c763e9b907d6a5c2b0557868c37e885b42a6455dccf322a7039dca921"
+aligned_pairs = 100
+target_instructions = 100
+candidate_instructions = 100
+hunks = 0
+similarity = 100.0
+writer = "verify"
+status = "RELOC"
+measured_at = "2026-12-24T22:16:22+00:00"
+
+["GOLDDE.0x0045d690".binding_history.replacement]
+file = "src/Develop/Units/d3/d3_sky.c"
+name = "d3_InvalidateSkyGrid"
+symbol = "_d3_InvalidateSkyGrid"
+kind = "FUNCTION"
 ["GOLDDE.0x0045d800"]
 size = 124
 status = "RELOC"
@@ -415762,12 +415802,12 @@ updated_by = "test"
 ["GOLDDE.0x004754d0"]
 size = 187
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:35:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:28:27+00:00"
 file = "src/Develop/Units/d2.v1/d2.c"
-name = "d2_SetGroupVisibility"
+name = "d2_SetFormControlsEnabled"
 kind = "FUNCTION"
-symbol = "_d2_SetGroupVisibility"
+symbol = "_d2_SetFormControlsEnabled"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_SetGroupVisibility.c"
 
@@ -421880,12 +421920,12 @@ measured_at = "2026-12-24T20:29:32+00:00"
 ["GOLDDE.0x0048d810"]
 size = 2131
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T09:47:39+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:29:58+00:00"
 file = "src/Develop/DieGildeAddOn/game/ai_RebalanceCityStock.c"
-name = "ai_RebalanceCityStock"
+name = "ai_MeisterTradeFernEinkaufByRecipe"
 kind = "FUNCTION"
-symbol = "_ai_RebalanceCityStock"
+symbol = "_ai_MeisterTradeFernEinkaufByRecipe"
 similarity = 100.0
 
 ["GOLDDE.0x0048d810".verification]
@@ -431882,12 +431922,12 @@ measured_at = "2026-12-24T20:29:32+00:00"
 ["GOLDDE.0x004a91a0"]
 size = 217
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:29:36+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_privilegien.c"
-name = "ai_PreparePrivBeleidigung"
+name = "ai_PreparePrivWerbung"
 kind = "FUNCTION"
-symbol = "_ai_PreparePrivBeleidigung"
+symbol = "_ai_PreparePrivWerbung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_PreparePrivBeleidigung.c"
 
@@ -432018,12 +432058,12 @@ measured_at = "2026-12-24T20:29:32+00:00"
 ["GOLDDE.0x004a94e0"]
 size = 230
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:29:28+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_privilegien.c"
-name = "ai_PreparePrivWerbung"
+name = "ai_PreparePrivBeleidigung"
 kind = "FUNCTION"
-symbol = "_ai_PreparePrivWerbung"
+symbol = "_ai_PreparePrivBeleidigung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_PreparePrivWerbung.c"
 
@@ -435351,12 +435391,12 @@ measured_at = "2026-12-24T20:29:33+00:00"
 ["GOLDDE.0x004b0d40"]
 size = 645
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T01:24:08+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:30:35+00:00"
 file = "src/Develop/DieGildeAddOn/game/hst_event_handlers.c"
-name = "cm_ParseChurchDebugArgument"
+name = "hst_HandleFaithChange"
 kind = "FUNCTION"
-symbol = "_cm_ParseChurchDebugArgument"
+symbol = "_hst_HandleFaithChange"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cm_ParseChurchDebugArgument.c"
 
@@ -435493,12 +435533,12 @@ updated_by = "test"
 ["GOLDDE.0x004b1600"]
 size = 213
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T01:24:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:30:42+00:00"
 file = "src/Develop/DieGildeAddOn/game/hst_event_handlers.c"
-name = "he_ScheduleSellObjektForPersons"
+name = "hst_HandleMercenaryPlunder"
 kind = "FUNCTION"
-symbol = "_he_ScheduleSellObjektForPersons"
+symbol = "_hst_HandleMercenaryPlunder"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_ScheduleSellObjektForPersons.c"
 
@@ -447468,12 +447508,12 @@ measured_at = "2026-12-24T22:16:23+00:00"
 ["GOLDDE.0x004c5d00"]
 size = 61
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:26:04+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:30:49+00:00"
 file = "src/Develop/DieGildeAddOn/command/command.c"
-name = "cm_RequestReduceLifespan"
+name = "cm_RequestFightPoisonDamage"
 kind = "FUNCTION"
-symbol = "_cm_RequestReduceLifespan"
+symbol = "_cm_RequestFightPoisonDamage"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/command/cm_RequestReduceLifespan.c"
 
@@ -447536,12 +447576,12 @@ measured_at = "2026-12-24T22:16:23+00:00"
 ["GOLDDE.0x004c5d80"]
 size = 55
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:26:04+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:30:58+00:00"
 file = "src/Develop/DieGildeAddOn/command/command.c"
-name = "cm_RequestJoinLeaveElection"
+name = "cm_RequestRegularsTableAction"
 kind = "FUNCTION"
-symbol = "_cm_RequestJoinLeaveElection"
+symbol = "_cm_RequestRegularsTableAction"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/command/cm_RequestJoinLeaveElection.c"
 
@@ -448148,12 +448188,12 @@ measured_at = "2026-12-24T22:16:23+00:00"
 ["GOLDDE.0x004c6260"]
 size = 53
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:27:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:31:07+00:00"
 file = "src/Develop/DieGildeAddOn/command/command.c"
-name = "cm_SendAdjustResourceSlots"
+name = "cm_SendCannonVolley"
 kind = "FUNCTION"
-symbol = "_cm_SendAdjustResourceSlots"
+symbol = "_cm_SendCannonVolley"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/command/cm_SendAdjustResourceSlots.c"
 
@@ -457153,12 +457193,12 @@ measured_at = "2026-12-24T22:16:24+00:00"
 ["GOLDDE.0x004de900"]
 size = 735
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:30:37+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:31:19+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_PlayDuelIntroMove"
+name = "cut_RunDuelTurn"
 kind = "FUNCTION"
-symbol = "_cut_PlayDuelIntroMove"
+symbol = "_cut_RunDuelTurn"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_PlayDuelIntroMove.c"
 
@@ -457295,12 +457335,12 @@ measured_at = "2026-12-24T22:16:24+00:00"
 ["GOLDDE.0x004dfcb0"]
 size = 278
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:31:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:31:31+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "d2_PromptDuellAcceptDialog"
+name = "d2_PromptDuellCheatDialog"
 kind = "FUNCTION"
-symbol = "_d2_PromptDuellAcceptDialog"
+symbol = "_d2_PromptDuellCheatDialog"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_duell_prompts.c"
 
@@ -458882,12 +458922,12 @@ measured_at = "2026-12-24T22:16:24+00:00"
 ["GOLDDE.0x004e3570"]
 size = 162
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:35:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:31:45+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_WaitSeconds"
+name = "cut_WaitMilliseconds"
 kind = "FUNCTION"
-symbol = "_cut_WaitSeconds"
+symbol = "_cut_WaitMilliseconds"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_WaitSeconds.c"
 
@@ -520529,12 +520569,12 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x005a8f90"]
 size = 180
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:29:43+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-name = "he_NotifyFeudDeclared"
+name = "he_NotifyFeudWarning"
 kind = "FUNCTION"
-symbol = "_he_NotifyFeudDeclared"
+symbol = "_he_NotifyFeudWarning"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyFeudDeclared.c"
 
@@ -520563,12 +520603,12 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x005a9050"]
 size = 180
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:29:51+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-name = "he_NotifyFeudEscalated"
+name = "he_NotifyFeudDeclared"
 kind = "FUNCTION"
-symbol = "_he_NotifyFeudEscalated"
+symbol = "_he_NotifyFeudDeclared"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyFeudEscalated.c"
 
@@ -529308,12 +529348,12 @@ measured_at = "2026-12-24T22:16:27+00:00"
 ["GOLDDE.0x005d2580"]
 size = 402
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:29:00+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "gm_ObjBefriendOppositeGender"
+name = "gm_ObjBefriendSameGender"
 kind = "FUNCTION"
-symbol = "_gm_ObjBefriendOppositeGender"
+symbol = "_gm_ObjBefriendSameGender"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ObjBefriendOppositeGender.c"
 
@@ -544046,12 +544086,12 @@ updated_by = "test"
 ["GOLDDETL.0x00410480"]
 size = 738
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:25:52+00:00"
 file = "src/Develop/Units/control/control.c"
-name = "io_InitDirectInputMouse"
+name = "io_InitDirectInput"
 kind = "FUNCTION"
-symbol = "_io_InitDirectInputMouse"
+symbol = "_io_InitDirectInput"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/io_InitDirectInputMouse.c"
 
@@ -545916,12 +545956,12 @@ updated_by = "test"
 ["GOLDDETL.0x00414e20"]
 size = 815
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:26:08+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-name = "d3_RenderSnowLines"
+name = "d3_UpdateAndRenderSnow"
 kind = "FUNCTION"
-symbol = "_d3_RenderSnowLines"
+symbol = "_d3_UpdateAndRenderSnow"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3_tools/d3_RenderSnowLines.c"
 
@@ -558905,12 +558945,12 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x00430490"]
 size = 64
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:17+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:30:09+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_SetFogEnabled"
+name = "d3_SetZEnableMode"
 kind = "FUNCTION"
-symbol = "_d3_SetFogEnabled"
+symbol = "_d3_SetZEnableMode"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_d3d.c"
 
@@ -559797,12 +559837,12 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x00431db0"]
 size = 64
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:17+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:30:18+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_SetObjectPosition"
+name = "d3_SetObjectOffset"
 kind = "FUNCTION"
-symbol = "_d3_SetObjectPosition"
+symbol = "_d3_SetObjectOffset"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_SetObjectPosition.c"
 
@@ -560661,12 +560701,12 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x004334e0"]
 size = 248
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:17+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:30:27+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_StartChildAnimByName"
+name = "d3_AttachChildToParentPoint"
 kind = "FUNCTION"
-symbol = "_d3_StartChildAnimByName"
+symbol = "_d3_AttachChildToParentPoint"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_StartChildAnimByName.c"
 
@@ -567378,12 +567418,12 @@ measured_at = "2026-12-24T20:29:52+00:00"
 ["GOLDDETL.0x00446890"]
 size = 139
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:28:43+00:00"
 file = "src/Develop/Units/d3/d3_light.c"
-name = "d3_CollectSceneLights"
+name = "d3_CollectSceneRenderLists"
 kind = "FUNCTION"
-symbol = "_d3_CollectSceneLights"
+symbol = "_d3_CollectSceneRenderLists"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CollectSceneLights.c"
 
@@ -567412,12 +567452,12 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x00446920"]
 size = 321
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:28:53+00:00"
 file = "src/Develop/Units/d3/d3_light.c"
-name = "d3_ClassifySceneLightNode"
+name = "d3_ClassifySceneRenderNode"
 kind = "FUNCTION"
-symbol = "_d3_ClassifySceneLightNode"
+symbol = "_d3_ClassifySceneRenderNode"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ClassifySceneLightNode.c"
 
@@ -569144,12 +569184,12 @@ measured_at = "2026-12-24T21:45:08+00:00"
 ["GOLDDETL.0x0044adf0"]
 size = 194
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:29:08+00:00"
 file = "src/Develop/Units/d3/d3_rotate.c"
-name = "d3_TransformToObjectSpace"
+name = "d3_TransformToWorldSpace"
 kind = "FUNCTION"
-symbol = "_d3_TransformToObjectSpace"
+symbol = "_d3_TransformToWorldSpace"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_TransformToObjectSpace.c"
 
@@ -570563,15 +570603,13 @@ measured_at = "2026-12-24T22:16:39+00:00"
 
 ["GOLDDETL.0x0044eed0"]
 size = 212
-status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:47:47+00:00"
-file = "src/Develop/Units/d3/d3_sky.c"
-name = "d3_ResetSkyDomeNormals"
-kind = "FUNCTION"
-symbol = "_d3_ResetSkyDomeNormals"
-similarity = 100.0
+updated_at = "2026-12-26T04:27:59+00:00"
 moved_from = "src/Develop/Units/d3/d3_ResetSkyDomeNormals.c"
+file = "src/Develop/Units/d3/d3_sky.c"
+name = "d3_InvalidateSkyGrid"
+symbol = "_d3_InvalidateSkyGrid"
+kind = "FUNCTION"
 
 ["GOLDDETL.0x0044eed0".verification]
 source_hash = "0e70aab7b947b8b573146c7da1c1627b47585377b868b5ba4e0f451920f97609"
@@ -570595,6 +570633,48 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-24T22:16:39+00:00"
 
+[["GOLDDETL.0x0044eed0".binding_history]]
+action = "rebind"
+reason = "rename second edition definition of d3_ResetSkyDomeNormals to d3_InvalidateSkyGrid"
+changed_at = "2026-12-26T04:27:59.783803+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x0044eed0".binding_history.previous]
+size = 212
+status = "RELOC"
+file = "src/Develop/Units/d3/d3_sky.c"
+name = "d3_ResetSkyDomeNormals"
+kind = "FUNCTION"
+symbol = "_d3_ResetSkyDomeNormals"
+similarity = 100.0
+
+["GOLDDETL.0x0044eed0".binding_history.previous.verification]
+source_hash = "0e70aab7b947b8b573146c7da1c1627b47585377b868b5ba4e0f451920f97609"
+reference_hash = "183023a7304a6706c1faeaa86942d6f602c59f462b61ec33e531367846b05291"
+reference_size = "212"
+headers_hash = "5ced9d2587bb388ccac1222123b1124011312e0b7f978b9bfe67907cc6b79334"
+compiler_hash = "9925cd31485b54abd5d562e6c473a452dc0432ccfc67057d9ff6816ebfc9c88f"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDDETL"
+va = "0x44eed0"
+context_hash = ""
+defines = "REBREW_GOLDDETL"
+input_hash = "35449ae579df7f82ba45a421792eadcd6e54d38eb1e66107f22c8184573e479d"
+aligned_pairs = 66
+target_instructions = 66
+candidate_instructions = 66
+hunks = 0
+similarity = 100.0
+writer = "verify"
+status = "RELOC"
+measured_at = "2026-12-24T22:16:39+00:00"
+
+["GOLDDETL.0x0044eed0".binding_history.replacement]
+file = "src/Develop/Units/d3/d3_sky.c"
+name = "d3_InvalidateSkyGrid"
+symbol = "_d3_InvalidateSkyGrid"
+kind = "FUNCTION"
 ["GOLDDETL.0x0044efb0"]
 size = 118
 status = "RELOC"
@@ -579279,12 +579359,12 @@ updated_by = "test"
 ["GOLDDETL.0x00464f30"]
 size = 182
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:35:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:28:27+00:00"
 file = "src/Develop/Units/d2.v1/d2.c"
-name = "d2_SetGroupVisibility"
+name = "d2_SetFormControlsEnabled"
 kind = "FUNCTION"
-symbol = "_d2_SetGroupVisibility"
+symbol = "_d2_SetFormControlsEnabled"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_SetGroupVisibility.c"
 
@@ -585799,12 +585879,12 @@ updated_by = "test"
 ["GOLDDETL.0x0047bc80"]
 size = 2131
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T09:47:47+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:29:58+00:00"
 file = "src/Develop/DieGildeAddOn/game/ai_RebalanceCityStock.c"
-name = "ai_RebalanceCityStock"
+name = "ai_MeisterTradeFernEinkaufByRecipe"
 kind = "FUNCTION"
-symbol = "_ai_RebalanceCityStock"
+symbol = "_ai_MeisterTradeFernEinkaufByRecipe"
 similarity = 100.0
 
 ["GOLDDETL.0x0047bc80".verification]
@@ -596209,12 +596289,12 @@ measured_at = "2026-12-24T20:29:53+00:00"
 ["GOLDDETL.0x00497600"]
 size = 217
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:29:36+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_privilegien.c"
-name = "ai_PreparePrivBeleidigung"
+name = "ai_PreparePrivWerbung"
 kind = "FUNCTION"
-symbol = "_ai_PreparePrivBeleidigung"
+symbol = "_ai_PreparePrivWerbung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_PreparePrivBeleidigung.c"
 
@@ -596345,12 +596425,12 @@ measured_at = "2026-12-24T20:29:53+00:00"
 ["GOLDDETL.0x00497940"]
 size = 230
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:29:28+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_privilegien.c"
-name = "ai_PreparePrivWerbung"
+name = "ai_PreparePrivBeleidigung"
 kind = "FUNCTION"
-symbol = "_ai_PreparePrivWerbung"
+symbol = "_ai_PreparePrivBeleidigung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_PreparePrivWerbung.c"
 
@@ -599733,12 +599813,12 @@ measured_at = "2026-12-24T20:29:53+00:00"
 ["GOLDDETL.0x0049f1a0"]
 size = 645
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T01:24:08+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:30:35+00:00"
 file = "src/Develop/DieGildeAddOn/game/hst_event_handlers.c"
-name = "cm_ParseChurchDebugArgument"
+name = "hst_HandleFaithChange"
 kind = "FUNCTION"
-symbol = "_cm_ParseChurchDebugArgument"
+symbol = "_hst_HandleFaithChange"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cm_ParseChurchDebugArgument.c"
 
@@ -599869,12 +599949,12 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x0049fa60"]
 size = 213
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T01:24:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:30:42+00:00"
 file = "src/Develop/DieGildeAddOn/game/hst_event_handlers.c"
-name = "he_ScheduleSellObjektForPersons"
+name = "hst_HandleMercenaryPlunder"
 kind = "FUNCTION"
-symbol = "_he_ScheduleSellObjektForPersons"
+symbol = "_hst_HandleMercenaryPlunder"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_ScheduleSellObjektForPersons.c"
 
@@ -612263,12 +612343,12 @@ measured_at = "2026-12-24T22:16:40+00:00"
 ["GOLDDETL.0x004b4080"]
 size = 61
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:26:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:30:49+00:00"
 file = "src/Develop/DieGildeAddOn/command/command.c"
-name = "cm_RequestReduceLifespan"
+name = "cm_RequestFightPoisonDamage"
 kind = "FUNCTION"
-symbol = "_cm_RequestReduceLifespan"
+symbol = "_cm_RequestFightPoisonDamage"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/command/cm_RequestReduceLifespan.c"
 
@@ -612331,12 +612411,12 @@ measured_at = "2026-12-24T22:16:40+00:00"
 ["GOLDDETL.0x004b4100"]
 size = 55
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:26:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:30:58+00:00"
 file = "src/Develop/DieGildeAddOn/command/command.c"
-name = "cm_RequestJoinLeaveElection"
+name = "cm_RequestRegularsTableAction"
 kind = "FUNCTION"
-symbol = "_cm_RequestJoinLeaveElection"
+symbol = "_cm_RequestRegularsTableAction"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/command/cm_RequestJoinLeaveElection.c"
 
@@ -612949,12 +613029,12 @@ measured_at = "2026-12-24T22:16:40+00:00"
 ["GOLDDETL.0x004b45e0"]
 size = 53
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:27:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:31:07+00:00"
 file = "src/Develop/DieGildeAddOn/command/command.c"
-name = "cm_SendAdjustResourceSlots"
+name = "cm_SendCannonVolley"
 kind = "FUNCTION"
-symbol = "_cm_SendAdjustResourceSlots"
+symbol = "_cm_SendCannonVolley"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/command/cm_SendAdjustResourceSlots.c"
 
@@ -622240,12 +622320,12 @@ updated_by = "test"
 ["GOLDDETL.0x004ccc30"]
 size = 735
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:30:37+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:31:19+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_PlayDuelIntroMove"
+name = "cut_RunDuelTurn"
 kind = "FUNCTION"
-symbol = "_cut_PlayDuelIntroMove"
+symbol = "_cut_RunDuelTurn"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_PlayDuelIntroMove.c"
 
@@ -622394,12 +622474,12 @@ measured_at = "2026-12-24T22:16:41+00:00"
 ["GOLDDETL.0x004cdfe0"]
 size = 278
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:31:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:31:31+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "d2_PromptDuellAcceptDialog"
+name = "d2_PromptDuellCheatDialog"
 kind = "FUNCTION"
-symbol = "_d2_PromptDuellAcceptDialog"
+symbol = "_d2_PromptDuellCheatDialog"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_duell_prompts.c"
 
@@ -624006,12 +624086,12 @@ measured_at = "2026-12-24T22:16:41+00:00"
 ["GOLDDETL.0x004d1760"]
 size = 162
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:35:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:31:45+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_WaitSeconds"
+name = "cut_WaitMilliseconds"
 kind = "FUNCTION"
-symbol = "_cut_WaitSeconds"
+symbol = "_cut_WaitMilliseconds"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_WaitSeconds.c"
 
@@ -688083,12 +688163,12 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x00596f60"]
 size = 180
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:29:43+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-name = "he_NotifyFeudDeclared"
+name = "he_NotifyFeudWarning"
 kind = "FUNCTION"
-symbol = "_he_NotifyFeudDeclared"
+symbol = "_he_NotifyFeudWarning"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyFeudDeclared.c"
 
@@ -688117,12 +688197,12 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x00597020"]
 size = 180
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:29:51+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-name = "he_NotifyFeudEscalated"
+name = "he_NotifyFeudDeclared"
 kind = "FUNCTION"
-symbol = "_he_NotifyFeudEscalated"
+symbol = "_he_NotifyFeudDeclared"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyFeudEscalated.c"
 
@@ -697340,12 +697420,12 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x005c01a0"]
 size = 402
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:29:00+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-name = "gm_ObjBefriendOppositeGender"
+name = "gm_ObjBefriendSameGender"
 kind = "FUNCTION"
-symbol = "_gm_ObjBefriendOppositeGender"
+symbol = "_gm_ObjBefriendSameGender"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ObjBefriendOppositeGender.c"
 
@@ -735685,12 +735765,12 @@ updated_by = "test"
 ["GOLDTL.0x00411820"]
 size = 738
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:25:52+00:00"
 file = "src/Develop/Units/control/control.c"
-symbol = "_io_InitDirectInputMouse"
+symbol = "_io_InitDirectInput"
 kind = "FUNCTION"
-name = "io_InitDirectInputMouse"
+name = "io_InitDirectInput"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/io_InitDirectInputMouse.c"
 
@@ -739035,11 +739115,11 @@ updated_by = "test"
 ["GOLDTL.0x00416a20"]
 size = 815
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:13:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:26:08+00:00"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-symbol = "_d3_RenderSnowLines"
-name = "d3_RenderSnowLines"
+symbol = "_d3_UpdateAndRenderSnow"
+name = "d3_UpdateAndRenderSnow"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3_tools/d3_RenderSnowLines.c"
@@ -761897,12 +761977,12 @@ measured_at = "2026-12-24T22:15:05+00:00"
 ["GOLDTL.0x00436f70"]
 size = 64
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:11+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:30:09+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-symbol = "_d3_SetFogEnabled"
+symbol = "_d3_SetZEnableMode"
 kind = "FUNCTION"
-name = "d3_SetFogEnabled"
+name = "d3_SetZEnableMode"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_d3d.c"
 
@@ -763526,12 +763606,12 @@ updated_by = "verify"
 ["GOLDTL.0x00438c40"]
 size = 64
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:11+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:30:18+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-symbol = "_d3_SetObjectPosition"
+symbol = "_d3_SetObjectOffset"
 kind = "FUNCTION"
-name = "d3_SetObjectPosition"
+name = "d3_SetObjectOffset"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_SetObjectPosition.c"
 
@@ -764690,11 +764770,11 @@ measured_at = "2026-12-24T22:15:05+00:00"
 ["GOLDTL.0x0043a720"]
 size = 248
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:11+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:30:27+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-symbol = "_d3_StartChildAnimByName"
-name = "d3_StartChildAnimByName"
+symbol = "_d3_AttachChildToParentPoint"
+name = "d3_AttachChildToParentPoint"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_StartChildAnimByName.c"
@@ -781770,12 +781850,12 @@ measured_at = "2026-12-24T22:15:05+00:00"
 ["GOLDTL.0x00450cb0"]
 size = 139
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:28:43+00:00"
 file = "src/Develop/Units/d3/d3_light.c"
-symbol = "_d3_CollectSceneLights"
+symbol = "_d3_CollectSceneRenderLists"
 kind = "FUNCTION"
-name = "d3_CollectSceneLights"
+name = "d3_CollectSceneRenderLists"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CollectSceneLights.c"
 
@@ -781804,12 +781884,12 @@ measured_at = "2026-12-24T22:15:05+00:00"
 ["GOLDTL.0x00450d40"]
 size = 321
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:28:53+00:00"
 file = "src/Develop/Units/d3/d3_light.c"
-symbol = "_d3_ClassifySceneLightNode"
+symbol = "_d3_ClassifySceneRenderNode"
 kind = "FUNCTION"
-name = "d3_ClassifySceneLightNode"
+name = "d3_ClassifySceneRenderNode"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ClassifySceneLightNode.c"
 
@@ -784626,12 +784706,12 @@ updated_by = "verify"
 ["GOLDTL.0x00455540"]
 size = 194
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:29:08+00:00"
 file = "src/Develop/Units/d3/d3_rotate.c"
-symbol = "_d3_TransformToObjectSpace"
+symbol = "_d3_TransformToWorldSpace"
 kind = "FUNCTION"
-name = "d3_TransformToObjectSpace"
+name = "d3_TransformToWorldSpace"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_TransformToObjectSpace.c"
 
@@ -786686,15 +786766,13 @@ updated_by = "test"
 
 ["GOLDTL.0x00459710"]
 size = 212
-status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:47:53+00:00"
-file = "src/Develop/Units/d3/d3_sky.c"
-symbol = "_d3_ResetSkyDomeNormals"
-kind = "FUNCTION"
-name = "d3_ResetSkyDomeNormals"
-similarity = 100.0
+updated_at = "2026-12-26T04:28:16+00:00"
 moved_from = "src/Develop/Units/d3/d3_ResetSkyDomeNormals.c"
+file = "src/Develop/Units/d3/d3_sky.c"
+name = "d3_InvalidateSkyGrid"
+symbol = "_d3_InvalidateSkyGrid"
+kind = "FUNCTION"
 
 ["GOLDTL.0x00459710".verification]
 source_hash = "0e70aab7b947b8b573146c7da1c1627b47585377b868b5ba4e0f451920f97609"
@@ -786718,6 +786796,48 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-24T22:15:06+00:00"
 
+[["GOLDTL.0x00459710".binding_history]]
+action = "rebind"
+reason = "rename second edition definition of d3_ResetSkyDomeNormals to d3_InvalidateSkyGrid"
+changed_at = "2026-12-26T04:28:16.014667+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00459710".binding_history.previous]
+size = 212
+status = "RELOC"
+file = "src/Develop/Units/d3/d3_sky.c"
+symbol = "_d3_ResetSkyDomeNormals"
+kind = "FUNCTION"
+name = "d3_ResetSkyDomeNormals"
+similarity = 100.0
+
+["GOLDTL.0x00459710".binding_history.previous.verification]
+source_hash = "0e70aab7b947b8b573146c7da1c1627b47585377b868b5ba4e0f451920f97609"
+reference_hash = "aba86d2fb304f0a1c3c3d07dea957f44d3804e6c2074c10d2a694bad7d318c75"
+reference_size = "212"
+headers_hash = "5ced9d2587bb388ccac1222123b1124011312e0b7f978b9bfe67907cc6b79334"
+compiler_hash = "9925cd31485b54abd5d562e6c473a452dc0432ccfc67057d9ff6816ebfc9c88f"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x459710"
+context_hash = ""
+defines = "(none)"
+input_hash = "e50d63034c378994fc15abfe621b30b1df1616a568104fb0e511bc6c4f424620"
+aligned_pairs = 66
+target_instructions = 66
+candidate_instructions = 66
+hunks = 0
+similarity = 100.0
+writer = "verify"
+status = "RELOC"
+measured_at = "2026-12-24T22:15:06+00:00"
+
+["GOLDTL.0x00459710".binding_history.replacement]
+file = "src/Develop/Units/d3/d3_sky.c"
+name = "d3_InvalidateSkyGrid"
+symbol = "_d3_InvalidateSkyGrid"
+kind = "FUNCTION"
 ["GOLDTL.0x004597f0"]
 size = 118
 status = "RELOC"
@@ -806273,12 +806393,12 @@ updated_by = "test"
 ["GOLDTL.0x00471a30"]
 size = 182
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:35:08+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:28:27+00:00"
 file = "src/Develop/Units/d2.v1/d2.c"
-symbol = "_d2_SetGroupVisibility"
+symbol = "_d2_SetFormControlsEnabled"
 kind = "FUNCTION"
-name = "d2_SetGroupVisibility"
+name = "d2_SetFormControlsEnabled"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_SetGroupVisibility.c"
 
@@ -817333,11 +817453,11 @@ updated_by = "test"
 size = 2131
 status = "RELOC"
 note = "Goal63 native mapping. Role mapping only; original identifier unresolved. Second long-distance trading branch sharing ai_MeisterTradeFernEinkauf diagnostics with 0x48c5b0. Individual original name unresolved. Evidence: 0x48d014 -> 0x67e8c0: ai_MeisterTradeFernEinkauf(): Fake-Verkauf aus Auto in \"%s\" von %li Einheiten %s; 0x48cfae -> 0x67e918: ai_MeisterTradeFernEinkauf(): Von Auto in \"%s\" %li Einheiten %s entladen. See docs/naming_conventions.md (Goal63). No source provider, compilation verdict, storage owner or executable extent is claimed; SIZE retains the native inventory span."
-updated_by = "test"
-updated_at = "2026-12-22T06:19:16+00:00"
-name = "ai_RebalanceCityStock"
+updated_by = "rename"
+updated_at = "2026-12-26T04:29:58+00:00"
+name = "ai_MeisterTradeFernEinkaufByRecipe"
 file = "src/Develop/DieGildeAddOn/game/ai_RebalanceCityStock.c"
-symbol = "_ai_RebalanceCityStock"
+symbol = "_ai_MeisterTradeFernEinkaufByRecipe"
 kind = "FUNCTION"
 similarity = 100.0
 
@@ -830843,12 +830963,12 @@ measured_at = "2026-12-24T20:27:52+00:00"
 ["GOLDTL.0x004a92c0"]
 size = 217
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:15+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:29:36+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_privilegien.c"
-symbol = "_ai_PreparePrivBeleidigung"
+symbol = "_ai_PreparePrivWerbung"
 kind = "FUNCTION"
-name = "ai_PreparePrivBeleidigung"
+name = "ai_PreparePrivWerbung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_PreparePrivBeleidigung.c"
 
@@ -830979,12 +831099,12 @@ measured_at = "2026-12-24T20:27:52+00:00"
 ["GOLDTL.0x004a9600"]
 size = 230
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:15+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:29:28+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_privilegien.c"
-symbol = "_ai_PreparePrivWerbung"
+symbol = "_ai_PreparePrivBeleidigung"
 kind = "FUNCTION"
-name = "ai_PreparePrivWerbung"
+name = "ai_PreparePrivBeleidigung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_PreparePrivWerbung.c"
 
@@ -834777,12 +834897,12 @@ updated_by = "verify"
 ["GOLDTL.0x004b0e80"]
 size = 645
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T01:24:08+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:30:35+00:00"
 file = "src/Develop/DieGildeAddOn/game/hst_event_handlers.c"
-symbol = "_cm_ParseChurchDebugArgument"
+symbol = "_hst_HandleFaithChange"
 kind = "FUNCTION"
-name = "cm_ParseChurchDebugArgument"
+name = "hst_HandleFaithChange"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cm_ParseChurchDebugArgument.c"
 
@@ -834925,11 +835045,11 @@ updated_by = "test"
 ["GOLDTL.0x004b1740"]
 size = 213
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T01:24:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:30:42+00:00"
 file = "src/Develop/DieGildeAddOn/game/hst_event_handlers.c"
-symbol = "_he_ScheduleSellObjektForPersons"
-name = "he_ScheduleSellObjektForPersons"
+symbol = "_hst_HandleMercenaryPlunder"
+name = "hst_HandleMercenaryPlunder"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_ScheduleSellObjektForPersons.c"
@@ -850409,12 +850529,12 @@ measured_at = "2026-12-24T22:15:07+00:00"
 ["GOLDTL.0x004c6880"]
 size = 61
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:25:46+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:30:49+00:00"
 file = "src/Develop/DieGildeAddOn/command/command.c"
-symbol = "_cm_RequestReduceLifespan"
+symbol = "_cm_RequestFightPoisonDamage"
 kind = "FUNCTION"
-name = "cm_RequestReduceLifespan"
+name = "cm_RequestFightPoisonDamage"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/command/cm_RequestReduceLifespan.c"
 
@@ -850477,12 +850597,12 @@ measured_at = "2026-12-24T22:15:07+00:00"
 ["GOLDTL.0x004c6900"]
 size = 55
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:25:46+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:30:58+00:00"
 file = "src/Develop/DieGildeAddOn/command/command.c"
-symbol = "_cm_RequestJoinLeaveElection"
+symbol = "_cm_RequestRegularsTableAction"
 kind = "FUNCTION"
-name = "cm_RequestJoinLeaveElection"
+name = "cm_RequestRegularsTableAction"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/command/cm_RequestJoinLeaveElection.c"
 
@@ -851137,12 +851257,12 @@ measured_at = "2026-12-24T22:15:07+00:00"
 ["GOLDTL.0x004c6de0"]
 size = 53
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:27:09+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:31:07+00:00"
 file = "src/Develop/DieGildeAddOn/command/command.c"
-symbol = "_cm_SendAdjustResourceSlots"
+symbol = "_cm_SendCannonVolley"
 kind = "FUNCTION"
-name = "cm_SendAdjustResourceSlots"
+name = "cm_SendCannonVolley"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/command/cm_SendAdjustResourceSlots.c"
 
@@ -862852,12 +862972,12 @@ updated_by = "test"
 ["GOLDTL.0x004e0210"]
 size = 735
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:30:37+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:31:19+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-symbol = "_cut_PlayDuelIntroMove"
+symbol = "_cut_RunDuelTurn"
 kind = "FUNCTION"
-name = "cut_PlayDuelIntroMove"
+name = "cut_RunDuelTurn"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_PlayDuelIntroMove.c"
 
@@ -863019,12 +863139,12 @@ measured_at = "2026-12-24T22:15:08+00:00"
 ["GOLDTL.0x004e15c0"]
 size = 278
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:31:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:31:31+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-symbol = "_d2_PromptDuellAcceptDialog"
+symbol = "_d2_PromptDuellCheatDialog"
 kind = "FUNCTION"
-name = "d2_PromptDuellAcceptDialog"
+name = "d2_PromptDuellCheatDialog"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_duell_prompts.c"
 
@@ -865000,12 +865120,12 @@ measured_at = "2026-12-24T22:15:08+00:00"
 ["GOLDTL.0x004e4de0"]
 size = 162
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:35:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:31:45+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-symbol = "_cut_WaitSeconds"
+symbol = "_cut_WaitMilliseconds"
 kind = "FUNCTION"
-name = "cut_WaitSeconds"
+name = "cut_WaitMilliseconds"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_WaitSeconds.c"
 
@@ -948640,12 +948760,12 @@ measured_at = "2026-12-24T22:15:11+00:00"
 ["GOLDTL.0x005b2560"]
 size = 180
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:17+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:29:43+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-symbol = "_he_NotifyFeudDeclared"
+symbol = "_he_NotifyFeudWarning"
 kind = "FUNCTION"
-name = "he_NotifyFeudDeclared"
+name = "he_NotifyFeudWarning"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyFeudDeclared.c"
 
@@ -948674,12 +948794,12 @@ measured_at = "2026-12-24T22:15:11+00:00"
 ["GOLDTL.0x005b2620"]
 size = 180
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:17+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:29:51+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-symbol = "_he_NotifyFeudEscalated"
+symbol = "_he_NotifyFeudDeclared"
 kind = "FUNCTION"
-name = "he_NotifyFeudEscalated"
+name = "he_NotifyFeudDeclared"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyFeudEscalated.c"
 
@@ -961110,12 +961230,12 @@ measured_at = "2026-12-24T22:15:11+00:00"
 ["GOLDTL.0x005dec00"]
 size = 402
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:17+00:00"
+updated_by = "rename"
+updated_at = "2026-12-26T04:29:00+00:00"
 file = "src/Develop/DieGildeAddOn/windows/useobject.c"
-symbol = "_gm_ObjBefriendOppositeGender"
+symbol = "_gm_ObjBefriendSameGender"
 kind = "FUNCTION"
-name = "gm_ObjBefriendOppositeGender"
+name = "gm_ObjBefriendSameGender"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ObjBefriendOppositeGender.c"
 
@@ -1382204,7 +1382324,7 @@ source_hash = "504d7f1f5841248aa8fdf5ac4de21299389bbc437a901db8b818f26962770f5c"
 evidence = "Original fixed-EBX inline copy core at GOLDDETL native 0x004e7891..0x004e78b2: the C locals copyInfo[1], copyInfo[0] and copyInfo[2] are homed to [ebp-0x6c], [ebp-0x70] and [ebp-0x68] and reloaded into EDI, ESI and EBX, then LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; JLE and REP MOVSB/MOVSD/MOVSB, the block-copy prelude of docs/handwritten-asm.md. No MSVC 6 memcpy spelling emits this sequence. Rechecked 2026-12-22 after rebrew-sr sweep round 7 statement edits in this file: no __asm instruction changed."
 
 [source.definitions."src/Develop/Units/d3/d3_debug_object_input.c".d3_HandleDebugCameraHotkeys.GOLDTL]
-source_hash = "372cc2c987fb461fb5bdca9112e01b8599806d7922aded0af8c64b0ebcbfb821"
+source_hash = "7d76ee4810f1aeec999f428de76a4023ae1fa128590f79f60fa35eba82d2073a"
 evidence = "Original fixed-EBX inline copy core at GOLDTL native 0x00448b39..0x00448b5d: the C locals dst and count are spilled to [ebp-8]/[ebp-4] and reloaded into EDI and EBX around MOV ESI,0x1052bd0, then LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; JLE and REP MOVSB/MOVSD/MOVSB, the same copy macro reviewed in d3_SelectSceneContext. No MSVC 6 memcpy spelling emits this sequence."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/cut_combat_bombs.c".cut_SpawnBombThrow.GOLD]

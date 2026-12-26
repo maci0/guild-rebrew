@@ -657,8 +657,8 @@ char* d3_CreateParticleSystem(
 	char* assetName,
 	int textureFlags,
 	float particleParameter,
-	int a4,
-	int a5
+	int parentNode,
+	int updateCallback
 )
 {
 	D3_PARTICLE_SYSTEM_d3_CreateParticleSystem* s;
@@ -677,7 +677,7 @@ char* d3_CreateParticleSystem(
 			s->f_d8.s32 = entryCount;
 			s->f_e4.f32 = particleParameter;
 			s->f_e0 = i;
-			s->f_310 = a5;
+			s->f_310 = updateCallback;
 			s->f_28.p = m_alloc(s->f_d8.u32 * 0x54, "d3_par:Particles");
 			s->f_2c = m_alloc(s->f_d8.u32 * 4, "d3_par:TexIndices");
 			s->f_30 = m_alloc(s->f_d8.u32 * 4, "d3_par:PartIndices");
@@ -708,7 +708,7 @@ char* d3_CreateParticleSystem(
 			}
 			s->f_2ff |= 2;
 			d3_InitSceneObject(((char*) s) + 0xe8);
-			s->f_2e4 = a4;
+			s->f_2e4 = parentNode;
 			s->f_2f4 = d3_ActiveScene;
 			s->f_318 = d3_SceneRenderListTail;
 			s->f_314 = d3_SceneRenderListTailSentinel;
@@ -727,10 +727,10 @@ char* d3_CreateParticleSystem(
 char* d3_CreateParticleSystem(
 	unsigned int entryCount,
 	char* assetName,
-	unsigned int a2,
+	unsigned int textureFlags,
 	float initialPointSize,
-	int a4,
-	int a5
+	int parentNode,
+	int updateCallback
 )
 {
 	D3_PARTICLE_SYSTEM_d3_CreateParticleSystem* s;
@@ -740,7 +740,7 @@ char* d3_CreateParticleSystem(
 
 	s = 0;
 	if (initialPointSize > 0.0 && entryCount > 0) {
-		assetHandle = (int) d3_LoadOrReuseTexture(assetName, a2, 0, 0);
+		assetHandle = (int) d3_LoadOrReuseTexture(assetName, textureFlags, 0, 0);
 		if (assetHandle != 0) {
 			d3_LoadTextureSurface((SCENE_RESOURCE*) assetHandle, 0);
 			s = (D3_PARTICLE_SYSTEM_d3_CreateParticleSystem*) m_alloc(0x31c, "d3_par:ParticleSystem");
@@ -749,7 +749,7 @@ char* d3_CreateParticleSystem(
 			s->f_d8 = i;
 			s->f_d0.s32 = entryCount;
 			s->initial_point_size.f32 = initialPointSize;
-			s->f_310 = a5;
+			s->f_310 = updateCallback;
 			s->f_28.p = m_alloc(s->f_d0.u32 * 0x54, "d3_par:Particles");
 			s->particle_points = m_alloc(s->f_d0.u32 * 0x140, "d3_par:ParticlePoints");
 			s->particle_polygons = m_alloc(s->f_d0.u32 * 0x50, "d3_par:ParticlePolys");
@@ -779,7 +779,7 @@ char* d3_CreateParticleSystem(
 			}
 			s->f_2fb |= 8;
 			d3_InitSceneObject(((char*) s) + 0xe8);
-			s->f_2e0 = a4;
+			s->f_2e0 = parentNode;
 			s->f_2f0 = d3_ActiveScene;
 			s->f_318 = d3_SceneRenderListTail;
 			s->f_314 = g_fb9280;
@@ -832,9 +832,9 @@ void d3_UpdateAndRenderEffect(void* arg)
 	EFFECT_OBJECT* obj = arg;
 	EFFECT_PARTICLE* p;
 	EFFECT_VERTEX* v;
-	EFFECT_VERTEX* v1;
-	EFFECT_VERTEX* v2;
-	EFFECT_VERTEX* v3;
+	EFFECT_VERTEX* vertBR;
+	EFFECT_VERTEX* vertBL;
+	EFFECT_VERTEX* vertTR;
 	EFFECT_FACE* face;
 	EFFECT_FACE* face2;
 	char* texture;
@@ -898,18 +898,18 @@ void d3_UpdateAndRenderEffect(void* arg)
 		face2 = face + 1;
 		face->visible = face2->visible = visible;
 		if (visible) {
-			v1 = v + 1;
-			v2 = v + 2;
-			v3 = v + 3;
+			vertBR = v + 1;
+			vertBL = v + 2;
+			vertTR = v + 3;
 			texture = p->variant > 0 ? (char*) d3_FindTextureVariant(obj->texture_index, p->variant) : obj->texture;
 			face->verts[0] = v;
-			face->verts[1] = v1;
-			face->verts[2] = v2;
+			face->verts[1] = vertBR;
+			face->verts[2] = vertBL;
 			face->uvs = &g_fb95a0;
 			face->texture = texture;
 			face2->verts[0] = v;
-			face2->verts[1] = v3;
-			face2->verts[2] = v1;
+			face2->verts[1] = vertTR;
+			face2->verts[2] = vertBR;
 			face2->uvs = &g_fb95c0;
 			face2->texture = texture;
 			if (texture != 0 && (texture[0x6e] & 1)) {
@@ -920,11 +920,11 @@ void d3_UpdateAndRenderEffect(void* arg)
 			else {
 				*(unsigned int*) color = *(unsigned int*) p->color;
 			}
-			v->color.value = v1->color.value = v2->color.value = v3->color.value = *(unsigned int*) color;
-			v->fog = v1->fog = v2->fog = v3->fog = fog_level;
-			v->b4 = v1->b4 = v2->b4 = v3->b4 = 0;
-			v->b5 = v1->b5 = v2->b5 = v3->b5 = 0;
-			v->visible = v1->visible = v2->visible = v3->visible = 1;
+			v->color.value = vertBR->color.value = vertBL->color.value = vertTR->color.value = *(unsigned int*) color;
+			v->fog = vertBR->fog = vertBL->fog = vertTR->fog = fog_level;
+			v->b4 = vertBR->b4 = vertBL->b4 = vertTR->b4 = 0;
+			v->b5 = vertBR->b5 = vertBL->b5 = vertTR->b5 = 0;
+			v->visible = vertBR->visible = vertBL->visible = vertTR->visible = 1;
 
 			v->sx = center_x - half_width;
 			v->sy = center_y - half_height;
@@ -932,35 +932,35 @@ void d3_UpdateAndRenderEffect(void* arg)
 			v->x = pos.x - half;
 			v->y = pos.y + half;
 			v->z = pos.z;
-			v->left = v2->left = v->sx < (float) d3_ViewportRect[0];
-			v->right = v2->right = (float) d3_ViewportRect[2] <= v->sx;
-			v->top = v3->top = (float) d3_ViewportRect[1] > v->sy;
-			v->bottom = v3->bottom = (float) d3_ViewportRect[3] <= v->sy;
+			v->left = vertBL->left = v->sx < (float) d3_ViewportRect[0];
+			v->right = vertBL->right = (float) d3_ViewportRect[2] <= v->sx;
+			v->top = vertTR->top = (float) d3_ViewportRect[1] > v->sy;
+			v->bottom = vertTR->bottom = (float) d3_ViewportRect[3] <= v->sy;
 
-			v1->sx = center_x + half_width;
-			v1->sy = center_y + half_height;
-			v1->inv_z = inv_z;
-			v1->x = pos.x + half;
-			v1->y = pos.y - half;
-			v1->z = pos.z;
-			v1->left = v3->left = v1->sx < (float) d3_ViewportRect[0];
-			v1->right = v3->right = (float) d3_ViewportRect[2] <= v1->sx;
-			v1->top = v2->top = (float) d3_ViewportRect[1] > v1->sy;
-			v1->bottom = v2->bottom = (float) d3_ViewportRect[3] <= v1->sy;
+			vertBR->sx = center_x + half_width;
+			vertBR->sy = center_y + half_height;
+			vertBR->inv_z = inv_z;
+			vertBR->x = pos.x + half;
+			vertBR->y = pos.y - half;
+			vertBR->z = pos.z;
+			vertBR->left = vertTR->left = vertBR->sx < (float) d3_ViewportRect[0];
+			vertBR->right = vertTR->right = (float) d3_ViewportRect[2] <= vertBR->sx;
+			vertBR->top = vertBL->top = (float) d3_ViewportRect[1] > vertBR->sy;
+			vertBR->bottom = vertBL->bottom = (float) d3_ViewportRect[3] <= vertBR->sy;
 
-			v2->sx = center_x - half_width;
-			v2->sy = center_y + half_height;
-			v2->inv_z = inv_z;
-			v2->x = pos.x - half;
-			v2->y = pos.y - half;
-			v2->z = pos.z;
+			vertBL->sx = center_x - half_width;
+			vertBL->sy = center_y + half_height;
+			vertBL->inv_z = inv_z;
+			vertBL->x = pos.x - half;
+			vertBL->y = pos.y - half;
+			vertBL->z = pos.z;
 
-			v3->sx = center_x + half_width;
-			v3->sy = center_y - half_height;
-			v3->inv_z = inv_z;
-			v3->x = pos.x + half;
-			v3->y = pos.y + half;
-			v3->z = pos.z;
+			vertTR->sx = center_x + half_width;
+			vertTR->sy = center_y - half_height;
+			vertTR->inv_z = inv_z;
+			vertTR->x = pos.x + half;
+			vertTR->y = pos.y + half;
+			vertTR->z = pos.z;
 		}
 	}
 	count = MIN(obj->count * 2, g_fe73f8 - g_fc2dcc);

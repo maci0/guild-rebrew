@@ -667,7 +667,7 @@ typedef struct SUNRAY_COLOR {
 	unsigned char d;
 } SUNRAY_COLOR;
 
-extern float g_14ce890[3];
+extern float d3_SavedCameraRotation[3];
 void d3_SetObjectRotation(void* object, void* rotation);
 
 #if !defined(REBREW_GOLD)
@@ -777,7 +777,7 @@ int SonnenstrahlenPhase = 0;
 SNOW_SURFACE_DESC d3_SnowMips8[9];
 #endif
 float d3_CameraTargetPos[3];
-float g_14ce890[3];
+float d3_SavedCameraRotation[3];
 
 #if defined(REBREW_GOLD)
 SNOW_SURFACE_DESC d3_SnowDither[9];
@@ -919,9 +919,9 @@ unsigned int d3_AnimateObjectToTransform(
 		d3_SetObjectRotation(object, wrapped_rotation);
 	}
 	if (object == (char*) d3_ActiveCamera) {
-		g_14ce890[0] = rotation[0];
-		g_14ce890[1] = rotation[1];
-		g_14ce890[2] = rotation[2];
+		d3_SavedCameraRotation[0] = rotation[0];
+		d3_SavedCameraRotation[1] = rotation[1];
+		d3_SavedCameraRotation[2] = rotation[2];
 		d3_CameraTargetPos[0] = targetX;
 		d3_CameraTargetPos[1] = targetY;
 		d3_CameraTargetPos[2] = targetZ;
@@ -1458,19 +1458,19 @@ int d3_ComputeObjectFootprintCorners(
 	t[0] = lo[0];
 	t[1] = lo[1];
 	t[2] = lo[2];
-	d3_TransformToObjectSpace(obj, t, min_x_min_z);
+	d3_TransformToWorldSpace(obj, t, min_x_min_z);
 	t[0] = hi[0];
 	t[1] = lo[1];
 	t[2] = lo[2];
-	d3_TransformToObjectSpace(obj, t, max_x_min_z);
+	d3_TransformToWorldSpace(obj, t, max_x_min_z);
 	t[0] = hi[0];
 	t[1] = lo[1];
 	t[2] = hi[2];
-	d3_TransformToObjectSpace(obj, t, max_x_max_z);
+	d3_TransformToWorldSpace(obj, t, max_x_max_z);
 	t[0] = lo[0];
 	t[1] = lo[1];
 	t[2] = hi[2];
-	d3_TransformToObjectSpace(obj, t, min_x_max_z);
+	d3_TransformToWorldSpace(obj, t, min_x_max_z);
 	return 0;
 }
 #undef MAX
@@ -3921,7 +3921,7 @@ void d3_UpdateSnowFlakes(D3_SNOW* self, float dt)
 /* ADDRESS: GOLDTL 0x00416a20 */
 /* ADDRESS: GOLDDETL 0x00414e20 */
 /* ADDRESS: GOLDDE 0x00415380 */
-void d3_RenderSnowLines(D3_SNOW* l)
+void d3_UpdateAndRenderSnow(D3_SNOW* l)
 {
 	int span;
 	int rem;
@@ -4432,7 +4432,7 @@ unsigned char d3_UpdateParticleEmitter(D3_PARTICLE_EMITTER* obj, int now)
 }
 
 /* ADDRESS: GOLDTL 0x004177d0 */
-int* d3_CreateLensFlareEmitter(int a1, int n)
+int* d3_CreateLensFlareEmitter(int parentNode, int n)
 {
 	Bytes4 f;
 	float v[4];
@@ -4441,7 +4441,7 @@ int* d3_CreateLensFlareEmitter(int a1, int n)
 	memset(&f, 0, sizeof(f));
 	f.c |= 2;
 	f.a = 0x7f;
-	s = d3_CreateParticleSystem(n, "Ref-Map-Linse", f, 7.0f, a1, (void (*)(void)) d3_UpdateLensFlareParticles);
+	s = d3_CreateParticleSystem(n, "Ref-Map-Linse", f, 7.0f, parentNode, (void (*)(void)) d3_UpdateLensFlareParticles);
 	if (s != 0) {
 		v[0] = -37.0f;
 		v[1] = 35.0f;

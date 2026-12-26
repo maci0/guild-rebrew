@@ -49,16 +49,16 @@ int d2_RleSpriteDataOffset;
 int d2_RleSpriteRows;
 
 #if defined(REBREW_GOLD)
-unsigned short g_f8a11c;
+unsigned short shp_ColorMask16;
 #endif
 unsigned char shp_ActivePalette[1024];
 
 #if defined(REBREW_GOLD)
-int g_f8a630;
+int shp_SuppressDraw;
 int d2_DarkenRectWidth;
 unsigned int shp_FillColor32;
 unsigned int shp_BlitHeight;
-unsigned int g_f8a640;
+unsigned int shp_ColorMask32;
 unsigned short* shp_PaletteLookup16;
 unsigned char shp_BlitMode;
 #endif

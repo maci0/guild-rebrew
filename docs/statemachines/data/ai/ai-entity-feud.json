@@ -405,7 +405,7 @@
         "ret = 1"
       ],
       "calls": [
-        "he_NotifyFeudEscalated"
+        "he_NotifyFeudDeclared"
       ],
       "doc": "The build-up is over. The feud escalates, the parties are notified, and the enemy is returned for the first time. Byte +0x217 is copied to +0x218.",
       "src": "0x0047d2a0"
