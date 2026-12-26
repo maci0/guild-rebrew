@@ -12,6 +12,20 @@
 
 #define MAXV(a, b) ((a) > (b) ? (a) : (b))
 
+/* Unreferenced poker hand names table present in all 4 client originals. */
+char ai_PokerHandNames[9][256] = {
+	"H\xf6"
+	"chste Karte",
+	"Paar",
+	"2 Paar",
+	"Dreier",
+	"Strasse",
+	"Fullhouse",
+	"Flush",
+	"Poker",
+	"Royal Flush",
+};
+
 /* SIZE 0x21c */
 typedef struct {
 	char f0[2];
