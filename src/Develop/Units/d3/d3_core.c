@@ -15649,10 +15649,10 @@ __inline static void _mm_empty(void){__asm emms}
 	floor->textureCoords[POINT(r, c)].u = JITTERED(x * floor->floorCellSpan + (c), u);                                 \
 	floor->textureCoords[POINT(r, c)].v = JITTERED(y * floor->floorCellSpan + (r), v)
 #define SET_TEXTURE_COORDS2(r, c, on_u_edge, on_v_edge)                                                                \
-	u2 = (on_u_edge) ? 0 : floor->textureJitter;                                                                       \
-	v2 = (on_v_edge) ? 0 : floor->textureJitter;                                                                       \
-	floor->textureCoords[POINT(r, c)].u = JITTERED(x * floor->floorCellSpan + (c), u2);                                \
-	floor->textureCoords[POINT(r, c)].v = JITTERED(y * floor->floorCellSpan + (r), v2)
+	u_jitter = (on_u_edge) ? 0 : floor->textureJitter;                                                                 \
+	v_jitter = (on_v_edge) ? 0 : floor->textureJitter;                                                                 \
+	floor->textureCoords[POINT(r, c)].u = JITTERED(x * floor->floorCellSpan + (c), u_jitter);                          \
+	floor->textureCoords[POINT(r, c)].v = JITTERED(y * floor->floorCellSpan + (r), v_jitter)
 #endif
 
 #if defined(REBREW_GOLD)
@@ -18812,7 +18812,7 @@ void d3_BuildTerrainTileMeshes(D3_FLOOR_TL* floor)
 	int mask, best_mask, best_score, score, bits;
 	int unique_squares, blend_squares;
 	int top_left, top_right, bottom_left, bottom_right;
-	float u, v, u2, v2;
+	float u, v, u_jitter, v_jitter;
 
 	for (y = 0; y < floor->heightGridSide - 1; y++) {
 		for (x = 0; x < floor->heightGridSide - 1; x++) {
@@ -21284,7 +21284,14 @@ int* d3_LoadFloorPatch(void* floorSpecArg)
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 #pragma optimize("y", off)
 /* ADDRESS: GOLDTL 0x004400b0 */
-int* d3_CreateFloor(int gridSize, char* a1, char* a2, char** a3, float a4, float a5)
+int* d3_CreateFloor(
+	int gridSize,
+	char* primaryName,
+	char* secondaryName,
+	char** textureNames,
+	float cellSize,
+	float heightScale
+)
 {
 	D3_FLOOR_TL* floor;
 	char* p;
@@ -21343,21 +21350,21 @@ int* d3_CreateFloor(int gridSize, char* a1, char* a2, char** a3, float a4, float
 	}
 #endif
 	floor->textureMap.vp = m_alloc(floor->heightGridSide * floor->heightGridSide, "d3_fl:Texture");
-	originX = (float) (-floor->heightGridSide) * a4 * 0.5f;
-	originY = a5 * -64.0f;
-	originZ = (float) floor->heightGridSide * a4 * 0.5f;
+	originX = (float) (-floor->heightGridSide) * cellSize * 0.5f;
+	originY = heightScale * -64.0f;
+	originZ = (float) floor->heightGridSide * cellSize * 0.5f;
 	floor->floorOriginX.f32 = originX;
 	floor->floorOriginY.f32 = originY;
 	floor->floorOriginZ.f32 = originZ;
-	axisZ = -a4;
-	floor->cellXAxisX.f32 = a4;
+	axisZ = -cellSize;
+	floor->cellXAxisX.f32 = cellSize;
 	floor->cellXAxisY = 0;
 	floor->cellXAxisZ = 0;
 	floor->cellYAxisX = 0;
 	floor->cellYAxisY = 0;
 	floor->cellYAxisZ.f32 = axisZ;
 	floor->cellZAxisX = 0;
-	floor->cellZAxisY.f32 = a5;
+	floor->cellZAxisY.f32 = heightScale;
 	floor->cellZAxisZ = 0;
 	floor->floorCellSpan = floor->heightGridSide / 8;
 	floor->mediumLodDistance = 20.0f;
@@ -21365,12 +21372,12 @@ int* d3_CreateFloor(int gridSize, char* a1, char* a2, char** a3, float a4, float
 	floor->renderFlags &= 0xe1;
 	for (i = 0; i < 8; i++) {
 		floor->textureNames[i * 0x40] = str_empty[0];
-		if (a3[i] != 0 && a3[i][0] != 0) {
-			d3_LoadFloorTexture((D3_FLOOR_TL*) floor, a3[i], -1);
+		if (textureNames[i] != 0 && textureNames[i][0] != 0) {
+			d3_LoadFloorTexture((D3_FLOOR_TL*) floor, textureNames[i], -1);
 		}
 	}
-	strncpy(&floor->f_7da4, a1, 0x40);
-	strncpy(&floor->f_7de4, a2, 0x40);
+	strncpy(&floor->f_7da4, primaryName, 0x40);
+	strncpy(&floor->f_7de4, secondaryName, 0x40);
 	d3_InitFloorGrid((Grid*) floor);
 	return (int*) floor;
 }

@@ -529,7 +529,7 @@ char d3_HandleDebugObjectInput(void)
 	unsigned int w;
 	unsigned int ht;
 	float p28[3];
-	float a18[3];
+	float rotation[3];
 	float p34[4];
 	float p44[4];
 
@@ -674,7 +674,7 @@ char d3_HandleDebugObjectInput(void)
 				p34[1] = f04;
 			}
 		}
-		dirty = d3_StepObjectBasisTransform((void*) d3_DebugSelectedNode, p34, p28, (void*) handle, p44, a18);
+		dirty = d3_StepObjectBasisTransform((void*) d3_DebugSelectedNode, p34, p28, (void*) handle, p44, rotation);
 		changed = (u8) dirty >> 1;
 		dirty &= 1;
 		if (dirty != 0) {
@@ -682,7 +682,7 @@ char d3_HandleDebugObjectInput(void)
 		}
 		if (changed != 0 && d3_DebugSelectedNode != d3_TopViewCamera && d3_DebugSelectedNode != d3_FrontViewCamera &&
 			d3_DebugSelectedNode != d3_SideViewCamera) {
-			d3_SetObjectRotation(d3_DebugSelectedNode, a18);
+			d3_SetObjectRotation(d3_DebugSelectedNode, rotation);
 		}
 	}
 	if (d3_DebugObjLeftDragActive != 0 && io_LeftButtonClicked != 0) {
