@@ -12,8 +12,7 @@ function(rebrew_add_client target output source_var)
                                     src/Develop/DieGildeAddOn/game/spiel_data.c
                                     src/Develop/Units/vfs/readonly_strings.c
                                     src/Develop/DieGildeAddOn/game/client_initial_state.c
-                                    src/Develop/Units/d2.v1/d2_initial_state.c
-                                    src/Develop/Units/d3/d3_initial_state.c)
+                                    src/Develop/Units/d2.v1/d2_initial_state.c)
   target_include_directories(${target} PRIVATE "${PROJECT_SOURCE_DIR}/src")
   set_target_properties(${target} PROPERTIES OUTPUT_NAME "${output}" SUFFIX ".exe")
 endfunction()

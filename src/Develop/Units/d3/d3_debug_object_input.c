@@ -17,6 +17,11 @@ static const float DebugScaleBias = 1.0f;
 static const float DebugScaleMax = 3.0f;
 static const float DebugScaleStep = 30.0f;
 
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+char d3_DebugMouseAxisXEnabled = 1;
+char d3_DebugMouseAxisYEnabled = 1;
+#endif
+
 extern unsigned char d3_NoTextures;
 extern char d3_DebugHotkeyLastScancode;
 extern char d3_QuadViewEnabled;
