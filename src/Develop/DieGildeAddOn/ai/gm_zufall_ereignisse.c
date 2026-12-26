@@ -1,13 +1,12 @@
 /* clang-format off */
 
-#if !defined(REBREW_GOLD)
-#define dbl_2_0 dbl_2_0_in_header
-#endif
 #define timeGetTime timeGetTime_in_header
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/gold_client_globals.h"
+#include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
@@ -19,9 +18,6 @@
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 
-#if !defined(REBREW_GOLD)
-#undef dbl_2_0
-#endif
 #undef timeGetTime
 /* clang-format on */
 
@@ -126,15 +122,14 @@ typedef struct {
 /* The handlers read the message through views of their own. */
 typedef int (*GM_ENTITY_MESSAGE_HANDLER)();
 
-ENTITY_SLOT* gm_LookupEntityRecordById(int id);
+void* gm_LookupEntityRecordById(int id);
 unsigned short gm_RandomMod(int n);
 void io_FormatTextBuffer(char*, int, ...);
 void cm_RequestTransferCurrencyNoKill(int, int, char, int);
 void he_PostEntityMessage(int, int, char*, int, int, int);
-extern char gm_SlotTableKindView[];
 int amt_FindOfficeSlotsByKind(int, int, void*);
 void* gm_StartFilteredEntitySearch(int, int, int);
-BUILDING_RECORD* gm_FindNextFilteredEntity(void);
+void* gm_FindNextFilteredEntity(void);
 int gm_HasActiveSpecialObject(void*, int);
 int ai_FindEntityInFavorRange(
 	unsigned short* entity,
@@ -146,34 +141,29 @@ int ai_FindEntityInFavorRange(
 	int* resultId
 );
 unsigned int gm_FindEntityCandidatesInRange(
-	unsigned short* actor,
+	void* actor,
 	unsigned int requestedCount,
 	unsigned int* queryFlags,
 	float minimumScore,
 	float maximumScore,
-	unsigned short* outIds
+	void* outIds
 );
 void cm_RequestCopyEntityData(int, int, int, int);
 unsigned char* gm_AddObjekt(void);
 void gm_ModifyHealth(int, int);
 int gm_ConvertUnitsToAmount(int a, char b);
-char* he_StartHandlungSearch(int, int, int);
-char* he_fn_Handlung(void);
+void* he_StartHandlungSearch(int, int, int);
+void* he_fn_Handlung(void);
 char* gm_FindRecordById(int);
 int gm_CheckEntityType(char*);
 int __ftol(void);
 void cm_AppendPacketFieldDelta(int, int, int, char*);
 void cm_RequestChangeAttribute(void);
-extern pos14_7f4c00 gm_GameTime;
 float eval_ObjektPreis2Credits(int, char);
 void* gm_QueryEntities(int, int, ...);
 void* gm_NextEntityQueryMatch(void);
-
-#if defined(REBREW_GOLD)
-extern unsigned short gm_GameTimeHour;
-#endif
 float gm_CalcEntityFavor(unsigned int firstId, unsigned int secondId, unsigned int flags);
-void cm_SendCopyEntityData(Packet*);
+void cm_SendCopyEntityData(void*);
 char* gm_FindBuildingPrimarySlot(unsigned char*);
 int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, int);
@@ -759,12 +749,7 @@ int gm_HandleEntityMsg0b(void* request)
 {
 	return RandomMoneyTransfer(request, 2.0, 1.0 / 120.0);
 }
-
-#endif
-
-#if !defined(REBREW_GOLD)
-static const double dbl_2_0 = 2.0;
-
+#else
 /* ADDRESS: GOLDDETL 0x004a5350 */
 int gm_HandleMsg0bGrantBonus(void* request)
 {
@@ -779,26 +764,13 @@ int gm_HandleMsg0bGrantBonus(void* request)
 		return 1;
 	}
 	v = gm_RandomMod(3);
-	d = (double) v + *&dbl_2_0;
+	d = (double) v + 2.0;
 	n = (((double) gm_CalcPersonWealth(p->entity_index.u16) * d) * (1.0 / 120.0));
 	io_FormatTextBuffer(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, n);
 	cm_RequestTransferCurrencyNoKill(*(int*) request, -1, *(char*) &gm_ActiveTownIndex, n);
 	he_PostEntityMessage(p->entity_id.s32, p->entity_id.s32, buf, strlen(buf) > 0x100, 0x603, 0);
 	return 0;
 }
-
-#endif
-#if defined(REBREW_GOLD)
-#define gm_EntityMessageNoop gm_HandleUnusedUpdate
-#endif
-#if defined(REBREW_GOLD)
-#define gm_HandleUnusedUpdate ((void (*)(void*)) gm_HandleUnusedUpdate)
-#endif
-#if !defined(REBREW_GOLD)
-#define gm_EntityMessageNoop ((void (*)(void*)) gm_EntityMessageNoop)
-#endif
-#if defined(REBREW_GOLD)
-#define gm_HandleUnusedUpdate ((void (*)(void*)) gm_HandleUnusedUpdate)
 #endif
 /* ADDRESS: GOLDDETL 0x004a5430 */
 /* ADDRESS: GOLDDE 0x004b6fd0 */
@@ -818,7 +790,11 @@ int gm_HandleEntityMsg0c(void* request)
 		return 0x400;
 	}
 	if (gm_HasActiveSpecialObject(p, 0x290) != 0) {
-		gm_EntityMessageNoop(p);
+#if defined(REBREW_GOLD)
+		((void (*)(void*)) gm_HandleUnusedUpdate)(p);
+#else
+		((void (*)(void*)) gm_EntityMessageNoop)(p);
+#endif
 		return 0x400;
 	}
 	v = gm_RandomMod(3);
@@ -829,18 +805,6 @@ int gm_HandleEntityMsg0c(void* request)
 	he_PostEntityMessage(p->entity_id.s32, p->entity_id.s32, buf, strlen(buf) > 0x100, 0x603, 0);
 	return 0;
 }
-#if defined(REBREW_GOLD)
-#undef gm_HandleUnusedUpdate
-#endif
-#if !defined(REBREW_GOLD)
-#undef gm_EntityMessageNoop
-#endif
-#if defined(REBREW_GOLD)
-#undef gm_HandleUnusedUpdate
-#endif
-#if defined(REBREW_GOLD)
-#undef gm_EntityMessageNoop
-#endif
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x004b70f0 */
@@ -848,16 +812,12 @@ int gm_HandleEntityMsg0c(void* request)
 void gm_HandleUnusedUpdate(void)
 {
 }
-
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 /* ADDRESS: GOLDTL 0x004b73a0 */
 /* ADDRESS: GOLDDETL 0x004a5550 */
 void gm_EntityMessageNoop(void)
 {
 }
-
 #endif
 /* ADDRESS: GOLDDETL 0x004a5560 */
 /* ADDRESS: GOLDDE 0x004b7100 */
@@ -1888,11 +1848,11 @@ int gm_HandleMsg24PostHandlungNews(char* request)
 		if (n >= 8) {
 			break;
 		}
-		gm_ResolveEntityById(0, &resolvedObject, 0, it->f_ac.s32);
+		gm_ResolveEntityById(0, (void**) &resolvedObject, 0, it->f_ac.s32);
 		obj = (char*) resolvedObject;
 		if (obj != 0 && *(int*) (obj + 0xa) == e->entity_index.u16) {
-			gm_ResolveEntityById(&resolved_second_participant, 0, 0, it->f_b4.s32);
-			gm_ResolveEntityById(&resolved_first_participant, 0, 0, it->f_b0);
+			gm_ResolveEntityById((void**) &resolved_second_participant, 0, 0, it->f_b4.s32);
+			gm_ResolveEntityById((void**) &resolved_first_participant, 0, 0, it->f_b0);
 			if ((resolved_second_participant != 0 && gm_CheckEntityType((char*) resolved_second_participant) != 0) ||
 				(resolved_first_participant != 0 && gm_CheckEntityType((char*) resolved_first_participant) != 0)) {
 				if ((*(char*) resolved_first_participant == 0x47) || *(char*) resolved_second_participant == 0x47) {
@@ -1910,8 +1870,8 @@ int gm_HandleMsg24PostHandlungNews(char* request)
 	r = (int) gm_RandomMod(n) & 0xffff;
 	obj = cand[r];
 	resolvedObject = ids[r];
-	gm_ResolveEntityById(&resolved_first_participant, 0, 0, *(int*) (obj + 0xb0));
-	gm_ResolveEntityById(&resolved_second_participant, 0, 0, *(int*) (obj + 0xb4));
+	gm_ResolveEntityById((void**) &resolved_first_participant, 0, 0, *(int*) (obj + 0xb0));
+	gm_ResolveEntityById((void**) &resolved_second_participant, 0, 0, *(int*) (obj + 0xb4));
 	o1 = (char*) resolved_first_participant;
 	o2 = (char*) resolved_second_participant;
 	if (*o1 == 0x47) {
@@ -2656,106 +2616,8 @@ int gm_HandleMsg30DamageWorker(unsigned short* request)
 	return 0x400;
 }
 
-#if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x004ba620 */
 /* ADDRESS: GOLDDE 0x004ba630 */
-int gm_DamageRandomBuilding(int* noticeRequest)
-{
-	char buf[0x100];
-	char* ents[16];
-	ENTITY_SLOT* entity;
-	char* chosen;
-	char* found;
-	unsigned char* it;
-	unsigned char* rp;
-	int n;
-	int k;
-	int i;
-	int end;
-	int step;
-	int stride;
-	int cat;
-
-	n = 0;
-	found = 0;
-	k = 0;
-	entity = (ENTITY_SLOT*) gm_LookupEntityRecordById(noticeRequest[0]);
-	if (entity == 0) {
-		return 1;
-	}
-
-	for (it = gm_StartFilteredEntitySearch(1, 3, entity->entity_index.u16); it != 0; it = gm_FindNextFilteredEntity()) {
-		if (n >= 8) {
-			break;
-		}
-		cat = gm_GetBuildingTypeCategory(it[0]);
-		if (cat == 1 || cat == 2) {
-			ents[n++] = (char*) it;
-		}
-	}
-	if (n != 0) {
-		chosen = ents[gm_RandomMod(n)];
-		if (gm_RandomMod(2) != 0) {
-			i = 0;
-			end = 0x180;
-			step = 1;
-			if (gm_RandomMod(2) != 0) {
-				end = 0;
-				i = 0x180;
-				step = -1;
-			}
-		}
-		else {
-			i = 0x180;
-			end = 0x300;
-			step = 1;
-			if (gm_RandomMod(2) != 0) {
-				end = 0;
-				i = 0x180;
-				step = -1;
-			}
-		}
-
-		for (stride = i; stride < end; stride += step) {
-			rp = &((ENTITY_RECORD*) gm_EntitySlotTable)[stride].entity_state;
-			if (rp[0] == 6 || rp[0] == 7 || rp[0] >= 0xa) {
-				continue;
-			}
-			if (*(unsigned short*) (rp - 2) == 0xffff) {
-				continue;
-			}
-			ents[k++] = (char*) (rp - 2);
-			if (k == 0x10) {
-				break;
-			}
-		}
-		if (k != 0) {
-			found = ents[gm_RandomMod(k)];
-		}
-		if (chosen == 0 || found == 0) {
-			return 0x400;
-		}
-		cm_SendSellObjekt(*(int*) (chosen + 1), -1, gm_RandomMod(2) + 0x134, 1, g_773d75, 0);
-		io_FormatTextBuffer(buf, *(unsigned short*) (noticeRequest + 1) + 0x12e7, *(unsigned short*) found);
-		he_MessageBoxQuickjump(
-			entity->entity_id.s32,
-			entity->entity_id.s32,
-			buf,
-			strlen(buf) > 0x100,
-			0x603,
-			*(int*) (chosen + 1),
-			-1,
-			0,
-			0
-		);
-		return 0;
-	}
-	return 0x400;
-}
-
-#endif
-
-#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x004ba9f0 */
 /* ADDRESS: GOLDDETL 0x004a8a90 */
 int gm_DamageRandomBuilding(int* noticeRequest)
@@ -2851,8 +2713,6 @@ int gm_DamageRandomBuilding(int* noticeRequest)
 	}
 	return 0x400;
 }
-
-#endif
 /* ADDRESS: GOLDTL 0x004bac00 */
 /* ADDRESS: GOLDDETL 0x004a8ca0 */
 /* ADDRESS: GOLDDE 0x004ba840 */
@@ -2963,7 +2823,7 @@ int gm_HandleMsg33DeductBuildingGood(GM_MSG33_REQUEST* request)
 		return 1;
 	}
 	if (gm_HasActiveSpecialObject(q, 0x290) == 0) {
-		if (gm_DeductRandomBuildingGood(q, &v, f0) != 0) {
+		if (gm_DeductRandomBuildingGood((unsigned short*) q, &v, f0) != 0) {
 			h = gm_StartFilteredEntitySearch(1, 1, v);
 			if (h != 0) {
 				io_FormatTextBuffer(buf, request->f4 + 0x12e7, h, (int) (f0 * 1e+02f));
@@ -3008,7 +2868,7 @@ int gm_NotifyEntityEventTarget(void* request)
 		return 1;
 	}
 	if (gm_HasActiveSpecialObject(entity, 0x290) == 0) {
-		if (gm_DeductRandomBuildingGood(entity, &target_id, scale) != 0) {
+		if (gm_DeductRandomBuildingGood((unsigned short*) entity, &target_id, scale) != 0) {
 			target = gm_StartFilteredEntitySearch(1, 1, target_id);
 			if (target != 0) {
 				float cur_scale;

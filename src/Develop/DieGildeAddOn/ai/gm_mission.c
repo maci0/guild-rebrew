@@ -18,7 +18,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
-#include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/mission_ids.h"
@@ -26,27 +26,18 @@
 #undef gm_CheckMissionHoldDuration
 /* clang-format on */
 
-#if defined(REBREW_GOLD)
-/* Value of d2_DialogButtonAction for the confirming button. */
-#define DIALOG_ACTION_CONFIRM 0
-#endif
-
-#if !defined(REBREW_GOLD)
-/* Value of d2_DialogButtonAction for the confirming button. */
-#define DIALOG_ACTION_CONFIRM 2
-#endif
 #define MISSION_FORM "special\\CHOOSE_MISSION"
 #define MISSION_TEXT "%ia[%s]$N"
 
 #if defined(REBREW_GOLD)
+/* Value of d2_DialogButtonAction for the confirming button. */
+#define DIALOG_ACTION_CONFIRM 0
 #define MISSION_OBJECT(k) (*(int**) (*(char**) &d2_Controls + (k) * 0x2ec + 0x2e8))
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
+/* Value of d2_DialogButtonAction for the confirming button. */
+#define DIALOG_ACTION_CONFIRM 2
 #define MISSION_OBJECT(k) (*(int**) &((D2_CONTROL_TL*) d2_Controls)[k].associated_object)
 #endif
-#define VA_4B60C0 ((int) d2_DispatchMissionDialog)
-#define VA_4B62C0 ((int) d2_DispatchMissionBriefing)
 
 /* SIZE 0xe */
 typedef struct {
@@ -182,9 +173,6 @@ typedef struct {
 	char pad21[3];
 } rec24_ls_LoadMissionJobs;
 
-extern int gm_FirstMissionEntityId;
-extern int gm_FirstMissionSyncParams;
-extern char gm_FirstMissionStatusFlag;
 int d2_LoadForm(int, int, char*);
 int d2_SetForm(int, int);
 int io_AppendText(char*, ...);
@@ -192,34 +180,30 @@ int d3snd_PlaySoundEffect(int, int, char*, int);
 int main_RunFrameLoop(void*, int);
 int sb_CheckVoicePlaying(int);
 void sb_StopVoice(int, int);
-extern char io_LastKeyScancode;
-extern List8c_102cbc8 d2_RadioGroupItems[];
 int d2_CreateRadioGroup(int n, ...);
 int d2_GetWindowListItem(int, int, int);
 void d2_UpdateRadioGroup(int);
-
-#if defined(REBREW_GOLD)
-extern unsigned char gm_PlayerCount;
 int d2_RunChooseMissionDialogGold(void);
-#endif
-extern int d2_RunChooseMissionDialogGold(void);
 int gm_AmountToUnits(int, char);
 int gm_GetSeasonTreasury(int, char);
-unsigned char* gm_StartFilteredEntitySearch(int, ...);
-unsigned char* gm_FindNextFilteredEntity(void);
+void* gm_StartFilteredEntitySearch(int, ...);
+void* gm_FindNextFilteredEntity(void);
 int gm_GetElapsedMinutes(void*, void*);
 void* gm_QueryEntities(int, int, int, int, int);
 char* gm_AddObjekt(void);
 double gm_GetCityStatsSummary(float*);
-extern GM_SLOT_TABLE_KIND gm_SlotTableKindView[768];
 char* gm_LookupEntityRecordById(int id);
 void main_ExitToFrameHandler(void* handler_fn);
 void main_RunGameLoop(int skipBuildingInit);
+#if defined(REBREW_GOLD)
+extern char io_LastKeyScancode;
+extern unsigned char gm_PlayerCount;
+#endif
 extern int d2_HistoryMissionVoiceBank;
 int cm_RequestSysMessage(int a, void* b);
 void cm_StepCommandQueue(void);
-extern int d2_DispatchMissionBriefing(void);
-extern int d2_DispatchMissionDialog(void);
+int d2_DispatchMissionBriefing(void);
+int d2_DispatchMissionDialog(void);
 void d2_WaitHistoryMissionDialog(int);
 void main_PlayOutroMovie(void);
 /* SIZE 0x24 */
@@ -233,13 +217,7 @@ void gm_SummarizeBuildingOwnership(int kind, stat12* out);
 void d2_RunMissionDialog(int flags);
 #endif
 
-#if defined(REBREW_GOLD)
 signed char gm_SelectedMissionIndex = -2;
-#endif
-
-#if !defined(REBREW_GOLD)
-signed char gm_SelectedMissionIndex = 254;
-#endif
 
 /* ADDRESS: GOLDTL 0x00680bd0 */
 /* ADDRESS: GOLD 0x00601f68 */
@@ -329,7 +307,7 @@ MISSION_RECORD* gm_ResetMissionEntry(int a)
 {
 	MISSION_RECORD* p;
 
-	p = gm_FindMissionByEntityId(a);
+	p = (MISSION_RECORD*) gm_FindMissionByEntityId((int*) a);
 	if (p != 0) {
 		p->when = (*&gm_GameTime);
 		p->f18 = 0;
@@ -442,7 +420,7 @@ void gm_SetFirstMissionJob(int entityId, int missionOp)
 /* ADDRESS: GOLDDE 0x004b3c10 */
 int gm_AllocRandomMissionJob(int a, int b, int c)
 {
-	return ((void* (*)(int, int) ) gm_AllocMissionJob)(a, gm_PickRandomMissionEntry(b), c);
+	return ((int (*)(int, int, int)) gm_AllocMissionJob)(a, gm_PickRandomMissionEntry(b), c);
 }
 
 /* ADDRESS: GOLDTL 0x004b3db0 */
@@ -612,7 +590,7 @@ int d2_RunChooseMissionDialogGold(void)
 	dialog = d2_LoadForm(0, 0, "Menu\\CHOOSEHISTORY");
 	d2_CenterDialogWindows(dialog);
 	d2_SetForm(dialog, 0);
-	list_base_or_mission_four_control = io_AppendText(0x1ac5, 0x1ac7, 0x1ac8, 0x1ac9, 0x1aca, 0x1acb, 0x1acc);
+	list_base_or_mission_four_control = io_AppendText((char*) 0x1ac5, 0x1ac7, 0x1ac8, 0x1ac9, 0x1aca, 0x1acb, 0x1acc);
 	default_mission_control = d2_GetWindowListItem(dialog, 0, list_base_or_mission_four_control);
 	mission_zero_control = d2_GetWindowListItem(dialog, 0, list_base_or_mission_four_control + 1);
 	mission_one_control = d2_GetWindowListItem(dialog, 0, list_base_or_mission_four_control + 2);
@@ -633,7 +611,7 @@ int d2_RunChooseMissionDialogGold(void)
 		list_base_or_mission_four_control
 	);
 	d2_SelectRadioGroup(label_index_or_radio_group, 0);
-	back_control_or_frame_result = io_AppendText(0x7e);
+	back_control_or_frame_result = io_AppendText((char*) 0x7e);
 	back_control_or_frame_result = d2_GetWindowListItem(dialog, 0, back_control_or_frame_result);
 	d2_AddToRadioGroup(label_index_or_radio_group, back_control_or_frame_result);
 	back_control_or_frame_result = main_RunFrameLoop(d2_RunChooseMissionDialogGold, main_LoopFlags);
@@ -683,9 +661,7 @@ int d2_RunChooseMissionDialogGold(void)
 	return selection_result;
 }
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 /* ADDRESS: GOLDTL 0x004b41b0 */
 /* ADDRESS: GOLDDETL 0x004a24a0 */
 int d2_RunChooseMissionDialog(void)
@@ -821,7 +797,7 @@ int d2_RunChooseHistoryLevelDialog(int n)
 		sel = 0;
 	}
 	d2_SelectRadioGroup(list, sel);
-	if (main_RunFrameLoop(((int) d2_RunChooseMissionDialogGold), main_LoopFlags) != 0) {
+	if (main_RunFrameLoop((void*) d2_RunChooseMissionDialogGold, main_LoopFlags) != 0) {
 		do {
 			d2_UpdateRadioGroup(list);
 			if (d2_DialogButtonAction == 0) {
@@ -858,7 +834,7 @@ int d2_RunChooseHistoryLevelDialog(int n)
 					}
 				}
 			}
-		} while (main_RunFrameLoop(((int) d2_RunChooseMissionDialogGold), main_LoopFlags) != 0);
+		} while (main_RunFrameLoop((void*) d2_RunChooseMissionDialogGold, main_LoopFlags) != 0);
 	}
 	d2_ClearRadioGroup(list);
 	d2_DestroyForm(dlg);
@@ -866,9 +842,7 @@ int d2_RunChooseHistoryLevelDialog(int n)
 }
 #undef d2_CreateRadioGroup
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 /* ADDRESS: GOLDTL 0x004b43f0 */
 /* ADDRESS: GOLDDETL 0x004a26e0 */
 int d2_RunChooseHistoryLevelDialog(int n)
@@ -973,7 +947,7 @@ int gm_IncrementMissionActionCount(int entity_id, int kind)
 {
 	GM_ACTION_REC* p;
 
-	p = gm_FindMissionByEntityId(entity_id);
+	p = (GM_ACTION_REC*) gm_FindMissionByEntityId((int*) entity_id);
 	if (p == 0) {
 		return 0;
 	}
@@ -1224,15 +1198,15 @@ int gm_HasEntityTypes13AndOptionalOwnership(int key)
 {
 	stat12 s;
 
-	gm_SummarizeEntityOwnership(key, 0x13, &s);
+	gm_SummarizeEntityOwnership((unsigned short*) key, 0x13, &s);
 	if (s.f < 1.0f) {
 		return 0;
 	}
-	gm_SummarizeEntityOwnership(key, 4, &s);
+	gm_SummarizeEntityOwnership((unsigned short*) key, 4, &s);
 	if (s.n > 0 && s.f < 1.0f) {
 		return 0;
 	}
-	gm_SummarizeEntityOwnership(key, 0x10, &s);
+	gm_SummarizeEntityOwnership((unsigned short*) key, 0x10, &s);
 	if (s.n > 0 && s.f < 1.0f) {
 		return 0;
 	}
@@ -1245,15 +1219,15 @@ int gm_CheckMissionOwnsAllCrafts(int ownerRef)
 {
 	stat12 stats;
 
-	gm_SummarizeEntityOwnership(ownerRef, 0x15, &stats);
+	gm_SummarizeEntityOwnership((unsigned short*) ownerRef, 0x15, &stats);
 	if (stats.n < 3 || stats.f < 1.0f) {
 		return 0;
 	}
-	gm_SummarizeEntityOwnership(ownerRef, 0x14, &stats);
+	gm_SummarizeEntityOwnership((unsigned short*) ownerRef, 0x14, &stats);
 	if (stats.n < 3 || stats.f < 1.0f) {
 		return 0;
 	}
-	gm_SummarizeEntityOwnership(ownerRef, 0x12, &stats);
+	gm_SummarizeEntityOwnership((unsigned short*) ownerRef, 0x12, &stats);
 	if (stats.n < 3 || stats.f < 1.0f) {
 		return 0;
 	}
@@ -1288,32 +1262,32 @@ int gm_HasBuildingGroupMonopoly(int unused_id, char* thr)
 	struct BUILDING_OWNERSHIP_SUMMARY s;
 	int sum;
 
-	gm_SummarizeBuildingOwnership(0x15, &s);
+	gm_SummarizeBuildingOwnership(0x15, (stat12*) &s);
 	if (s.count > 0 && s.ratio < 1.0f) {
 		return 0;
 	}
 	sum = s.value;
-	gm_SummarizeBuildingOwnership(0x14, &s);
+	gm_SummarizeBuildingOwnership(0x14, (stat12*) &s);
 	if (s.count > 0 && s.ratio < 1.0f) {
 		return 0;
 	}
 	sum += s.value;
-	gm_SummarizeBuildingOwnership(0x12, &s);
+	gm_SummarizeBuildingOwnership(0x12, (stat12*) &s);
 	if (s.count > 0 && s.ratio < 1.0f) {
 		return 0;
 	}
 	sum += s.value;
-	gm_SummarizeBuildingOwnership(0x16, &s);
+	gm_SummarizeBuildingOwnership(0x16, (stat12*) &s);
 	if (s.count > 0 && s.ratio < 1.0f) {
 		return 0;
 	}
 	sum += s.value;
-	gm_SummarizeBuildingOwnership(8, &s);
+	gm_SummarizeBuildingOwnership(8, (stat12*) &s);
 	if (s.count > 0 && s.ratio < 1.0f) {
 		return 0;
 	}
 	sum += s.value;
-	gm_SummarizeBuildingOwnership(9, &s);
+	gm_SummarizeBuildingOwnership(9, (stat12*) &s);
 	if (s.count > 0 && s.ratio < 1.0f) {
 		return 0;
 	}
@@ -1329,15 +1303,15 @@ int gm_HasAllCategoryBuildings(int entity, int holder, char* spec)
 {
 	struct BUILDING_OWNERSHIP_STATS stats;
 
-	gm_SummarizeBuildingOwnership(0xb, &stats);
+	gm_SummarizeBuildingOwnership(0xb, (stat12*) &stats);
 	if (stats.count > 0 && stats.ratio < 1.0f) {
 		return gm_CheckMissionHoldDuration((void*) holder, 0, *(int*) (spec + 0x18));
 	}
-	gm_SummarizeBuildingOwnership(0xc, &stats);
+	gm_SummarizeBuildingOwnership(0xc, (stat12*) &stats);
 	if (stats.count > 0 && stats.ratio < 1.0f) {
 		return gm_CheckMissionHoldDuration((void*) holder, 0, *(int*) (spec + 0x18));
 	}
-	gm_SummarizeBuildingOwnership(0xd, &stats);
+	gm_SummarizeBuildingOwnership(0xd, (stat12*) &stats);
 	if (stats.count > 0 && stats.ratio < 1.0f) {
 		return gm_CheckMissionHoldDuration((void*) holder, 0, *(int*) (spec + 0x18));
 	}
@@ -1351,7 +1325,7 @@ int gm_HasMinBuildingOwnershipShare(int unused, char* spec)
 {
 	float v[3];
 
-	gm_SummarizeBuildingOwnership(0, v);
+	gm_SummarizeBuildingOwnership(0, (stat12*) v);
 	if (*(int*) (spec + 0x14) * 0.01f <= v[2]) {
 		return 1;
 	}
@@ -1436,7 +1410,7 @@ int gm_CheckMissionCondition(Cmd* c)
 	Spec* s;
 	char* t;
 
-	s = gm_LookupMissionSpec(c->op);
+	s = (Spec*) gm_LookupMissionSpec(c->op);
 	if (gm_InWorldHud == 0 || s == 0) {
 		return 0;
 	}
@@ -1454,7 +1428,7 @@ int gm_CheckMissionCondition(Cmd* c)
 	case 14:
 	case 22:
 	case 32:
-		return ai_ExceedsEntityGoldThreshold(t, s);
+		return ai_ExceedsEntityGoldThreshold((int) t, (char*) s);
 	case 2:
 	case 7:
 		return ((int (*)(char*, Spec*)) gm_CheckStatRankThreshold)(t, s);
@@ -1468,11 +1442,11 @@ int gm_CheckMissionCondition(Cmd* c)
 	case 30:
 		return gm_CheckMissionPersonWealthMin((short*) t, (char*) s);
 	case gm_MISSION_HAS_MIN_ENTITY_GOLD:
-		return gm_HasMinEntityGold(t, s);
+		return gm_HasMinEntityGold((int) t, (char*) s);
 	case 4:
 	case 9:
 	case 29:
-		return gm_HasSkillThreshold(t, s);
+		return gm_HasSkillThreshold((unsigned char*) t, (char*) s);
 	case 15:
 	case 16:
 	case 17:
@@ -1487,40 +1461,40 @@ int gm_CheckMissionCondition(Cmd* c)
 	case 40:
 		return c->level >= s->need;
 	case gm_MISSION_HAS_MATURE_CATEGORY2_BUILDING:
-		return gm_HasMatureCategory2Building(t, s);
+		return gm_HasMatureCategory2Building((ENTITY_SLOT*) t, (char*) s);
 	case gm_MISSION_HAS_THREE_FULLY_EQUIPPED_BUILDINGS:
 		return ((int (*)(char*, Spec*)) gm_HasThreeFullyEquippedBuildings)(t, s);
 	case 20:
 	case 25:
 	case 36:
-		return gm_CheckCombinedAmountThreshold(t, s);
+		return gm_CheckCombinedAmountThreshold((int) t, (char*) s);
 	case 26:
 	case 37:
-		return gm_CheckPrimaryAmountThreshold(t, s);
+		return gm_CheckPrimaryAmountThreshold((int) t, (char*) s);
 	case gm_MISSION_CHECK_SECONDARY_AMOUNT_THRESHOLD:
-		return gm_CheckSecondaryAmountThreshold(t, s);
+		return gm_CheckSecondaryAmountThreshold((int) t, (char*) s);
 	case gm_MISSION_HAS_MIN_OWNED_ENTITY_PERCENT:
 		return gm_CheckMissionSameFaithPercent((char*) t, (char*) s);
 	case gm_MISSION_HAS_ENTITY_TYPES13_AND_OPTIONAL_OWNERSHIP:
-		return gm_HasEntityTypes13AndOptionalOwnership(t, s);
+		return ((int (*)(char*, Spec*)) gm_HasEntityTypes13AndOptionalOwnership)(t, s);
 	case gm_MISSION_HAS_THREE_ENTITY_HOLDINGS:
 		return ((int (*)(char*, Spec*)) gm_CheckMissionOwnsAllCrafts)(t, s);
 	case gm_MISSION_HAS_THREE_TYPE7_ENTITIES:
-		return gm_HasThreeType7Entities(t, c, s);
+		return gm_HasThreeType7Entities((unsigned short*) t, (int) c, (int) s);
 	case gm_MISSION_HAS_BUILDING_GROUP_MONOPOLY:
-		return gm_HasBuildingGroupMonopoly(t, s);
+		return gm_HasBuildingGroupMonopoly((int) t, (char*) s);
 	case gm_MISSION_HAS_ALL_CATEGORY_BUILDINGS:
-		return gm_HasAllCategoryBuildings(t, c, s);
+		return gm_HasAllCategoryBuildings((int) t, (int) c, (char*) s);
 	case gm_MISSION_CHECK_CITY_STAT_THRESHOLDS:
 		return ((int (*)(char*, Spec*)) gm_CheckCityStatThresholds)(t, s);
 	case gm_MISSION_CHECK_ECONOMY_CANDIDATE_LIMIT:
-		return gm_CheckEconomyCandidateLimit(t, c, s);
+		return gm_CheckEconomyCandidateLimit((int) t, (int) c, (char*) s);
 	case gm_MISSION_HAS_MIN_BUILDING_OWNERSHIP_SHARE:
-		return gm_HasMinBuildingOwnershipShare(t, s);
+		return gm_HasMinBuildingOwnershipShare((int) t, (char*) s);
 	case gm_MISSION_HAS_ZERO_LAW0X11_TO1C_SUM:
 		return gm_HasZeroWeightedLawFactor(t, s);
 	case gm_MISSION_HAS_NO_TYPE5_OWNER:
-		return gm_HasNoType5Owner(t, s);
+		return ((int (*)(char*, Spec*)) gm_HasNoType5Owner)(t, s);
 	}
 	return 0;
 }
@@ -1700,9 +1674,9 @@ void d2_ShowMissionSpecDialog(int mission, int flags)
 void d2_ShowMissionSuccessCongrats(int mission, unsigned loopFlags)
 {
 	char buf[256];
-	void* obj;
+	int obj;
 	int tab;
-	void* node;
+	int node;
 	unsigned i;
 	unsigned tickStart;
 
@@ -1895,7 +1869,7 @@ void d2_RunActiveHistoryMissionDialog(int mode)
 	arena_done = 0;
 	obj = 0;
 	slot = ((ENTITY_SLOT*) (gm_EntitySlotTable + (int) gm_LocalPlayerSlot * 0x21c));
-	h = gm_LookupMissionSpec(((int*) gm_MissionJobs)[0]);
+	h = (int) gm_LookupMissionSpec(((int*) gm_MissionJobs)[0]);
 	for (i = 0; i < 9; i++) {
 		((int*) gm_MissionJobs)[i] = 0;
 	}
@@ -1957,16 +1931,15 @@ void d2_RunActiveHistoryMissionDialog(int mode)
 		main_ExitToGameLoop((void*) flags);
 	}
 	if (d2_HistoryMissionVoiceBank != 0) {
-		sb_ReleaseSampleBank(d2_HistoryMissionVoiceBank);
+		sb_ReleaseSampleBank((char*) d2_HistoryMissionVoiceBank);
 	}
 	d2_HistoryMissionVoiceBank = 0;
 }
 
-#if defined(REBREW_GOLD)
 #define gm_LookupMissionSpec ((Spec_d2_RunMissionDialog * (*)(int) ) gm_LookupMissionSpec)
-
 #define cm_RequestSysMessage ((int (*)(int, Req*)) cm_RequestSysMessage)
 #define gm_AllocRandomMissionJob ((int* (*)(int, int, int) ) gm_AllocRandomMissionJob)
+#if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x004b5c20 */
 /* ADDRESS: GOLDDE 0x004b5c20 */
 void d2_RunMissionDialog(int flags)
@@ -2059,18 +2032,7 @@ void d2_RunMissionDialog(int flags)
 		main_ExitToGameLoop((void*) flags);
 	}
 }
-#undef gm_AllocRandomMissionJob
-#undef cm_RequestSysMessage
-
-#undef gm_LookupMissionSpec
-
-#endif
-
-#if !defined(REBREW_GOLD)
-#define gm_LookupMissionSpec ((Spec_d2_RunMissionDialog * (*)(int) ) gm_LookupMissionSpec)
-
-#define cm_RequestSysMessage ((int (*)(int, Req*)) cm_RequestSysMessage)
-#define gm_AllocRandomMissionJob ((int* (*)(int, int, int) ) gm_AllocRandomMissionJob)
+#else
 /* ADDRESS: GOLDTL 0x004b5df0 */
 /* ADDRESS: GOLDDETL 0x004a4080 */
 void d2_RunMissionDialog(int flags)
@@ -2163,12 +2125,10 @@ void d2_RunMissionDialog(int flags)
 		main_ExitToGameLoop((void*) flags);
 	}
 }
+#endif
 #undef gm_AllocRandomMissionJob
 #undef cm_RequestSysMessage
-
 #undef gm_LookupMissionSpec
-
-#endif
 /* ADDRESS: GOLD 0x004b5ef0 */
 /* ADDRESS: GOLDTL 0x004b60c0 */
 /* ADDRESS: GOLDDETL 0x004a4350 */
@@ -2188,16 +2148,16 @@ int d2_DispatchMissionDialog(void)
 void d2_WaitHistoryMissionDialog(int flags)
 {
 	unsigned short* tab;
-	char* obj;
+	int obj;
 	int tag;
 	int v;
 	int r;
 
 	r = 0;
 	tab = (unsigned short*) ((int) &gm_EntitySlotTable + (unsigned int) gm_LocalPlayerSlot * 0x21c);
-	tag = gm_LookupMissionSpec((*(int*) gm_MissionJobs));
+	tag = (int) gm_LookupMissionSpec((*(int*) gm_MissionJobs));
 	obj = d2_LoadForm(0, 0, "special\\mission");
-	d2_CenterDialogWindows((int) obj);
+	d2_CenterDialogWindows(obj);
 	d2_SetForm(obj, 0);
 	v = (flags & 0xfffffff6) | 0x100;
 	d2_ShowMissionSuccessCongrats(tag, v);
@@ -2214,11 +2174,11 @@ void d2_WaitHistoryMissionDialog(int flags)
 			}
 			d2_DialogCloseRequested = 1;
 		}
-		if (!main_RunFrameLoop((int) d2_WaitHistoryMissionDialog, v | 0x80)) {
+		if (!main_RunFrameLoop((void*) d2_WaitHistoryMissionDialog, v | 0x80)) {
 			break;
 		}
 	}
-	d2_DestroyForm((int) obj);
+	d2_DestroyForm(obj);
 	if (r == 1) {
 		d2_ShowMissionSpecDialog((*(int*) gm_MissionJobs), v);
 		return;
@@ -2242,8 +2202,8 @@ void d2_ShowMissionDialog(int arg)
 	int h;
 
 	mode = 0;
-	p = gm_LookupEntityRecordById(gm_ActiveMissionEntityId);
-	h = d2_LoadForm(mode, mode, &(*(int*) "special\\mission"));
+	p = (unsigned short*) gm_LookupEntityRecordById(gm_ActiveMissionEntityId);
+	h = d2_LoadForm(mode, mode, (char*) &(*(int*) "special\\mission"));
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 1);
 	io_AppendText((char*) (0x1b97), *p, *p);
@@ -2291,7 +2251,7 @@ int d2_FinishHistoryMissionDialog(int flags)
 	ent = &((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot];
 	for (i = 0; i < 128; i++) {
 		if (((Job*) gm_MissionJobs)[i].op != 0 && ((Job*) gm_MissionJobs)[i].id == ent->entity_id) {
-			s = gm_LookupMissionSpec(((Job*) gm_MissionJobs)[i].op);
+			s = (Spec_d2_FinishHistoryMissionDialog*) gm_LookupMissionSpec(((Job*) gm_MissionJobs)[i].op);
 			level = s->level + 1;
 			memset(&((Job*) gm_MissionJobs)[i], 0, sizeof(Job));
 			break;

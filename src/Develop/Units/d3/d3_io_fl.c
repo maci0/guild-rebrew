@@ -3,25 +3,16 @@
 #include "Develop/Units/d3/d3_mesh.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/vfs/vfs.h"
+#include "Develop/Units/d3/client_scene_resources.h"
 #include "Develop/Units/d3/d3_object.h"
 #include <math.h>
 #include <string.h>
 /* clang-format on */
 
-#define FAST_CHUNK_MODE "rb"
-#define FAST_CHUNK_ROOT vfs_RootDir
-
 #if defined(REBREW_GOLD)
 /* Material count of a mesh. */
 #define MESH_MATERIAL_COUNT_OFF 0x1e0
-#endif
 
-#if !defined(REBREW_GOLD)
-/* Material count of a mesh. */
-#define MESH_MATERIAL_COUNT_OFF 0x1e4
-#endif
-
-#if defined(REBREW_GOLD)
 /* SIZE 0x20c */
 typedef struct FAST_CHUNK_MESH {
 	unsigned char pad_0[0x40];
@@ -43,12 +34,10 @@ typedef struct FAST_CHUNK_MESH {
 	char f_2a0;
 	unsigned char pad_209[3];
 } FAST_CHUNK_MESH;
-
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
+/* Material count of a mesh. */
+#define MESH_MATERIAL_COUNT_OFF 0x1e4
 typedef D3_MESH FAST_CHUNK_MESH;
-
 #endif
 typedef struct {
 	unsigned char alpha;
@@ -236,20 +225,18 @@ typedef struct FL_VEC {
 
 int vfs_ReadData(char* buf, int size, int count, char* stream);
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-int vfs_ReadDwordTL(void* a, void* x);
-int vfs_fseek(char* s, int off, int whence);
-#endif
-
-#if !defined(REBREW_GOLD)
+#if defined(REBREW_GOLD)
+#define vfs_ReadDwordTL vfs_ReadDword
+#else
 int vfs_ReadDwordTL(void* stream, void* dst);
+void* d3_LoadOrReuseTexture(void* name, unsigned int style, unsigned char flags, unsigned char control);
 #endif
 
 #if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
 int vfs_fseek(void*, int, int);
+#else
+int vfs_fseek(char* s, int off, int whence);
 #endif
-void* d3_LoadOrReuseTexture(void* name, unsigned int style, unsigned char flags, unsigned char control);
-extern char* d3_TextureBank;
 void d3_LoadFlInfoChunks(void*, void*);
 void vfs_WriteByte(void*, unsigned char);
 void vfs_WriteCString(void*, void*);
@@ -295,9 +282,6 @@ int vfs_SeekFastChunkOffset(char* pathOrChunkSize)
 }
 
 #endif
-#if defined(REBREW_GOLD)
-#define vfs_ReadDwordTL vfs_ReadDword
-#endif
 /* ADDRESS: GOLDDETL 0x00444d00 */
 /* ADDRESS: GOLDDE 0x004506f0 */
 char d3_CheckVfsHeaderFlag(char* name)
@@ -327,16 +311,10 @@ char d3_CheckVfsHeaderFlag(char* name)
 	}
 	return ok;
 }
-#if defined(REBREW_GOLD)
-#undef vfs_ReadDwordTL
-#endif
 
 #if defined(REBREW_GOLD)
 /* GOLD 0x4507dc/0x4507e7/0x45081a call 0x4011d0 (vfs_ReadDword), not 0x4011f0. */
 #define vfs_ReadDwordTL vfs_ReadDword
-#endif
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define vfs_fseek ((int (*)(void*, int, int)) vfs_fseek)
 #endif
 /* ADDRESS: GOLDDETL 0x00444db0 */
 /* ADDRESS: GOLDDE 0x004507a0 */
@@ -348,7 +326,7 @@ void* vfs_OpenFastChunk(char* asset_path)
 	int stream_token;
 	void* stream;
 
-	stream = vfs_Tfopen(asset_path, FAST_CHUNK_MODE, FAST_CHUNK_ROOT);
+	stream = vfs_Tfopen(asset_path, "rb", vfs_RootDir);
 	if (stream == 0) {
 		return 0;
 	}
@@ -373,19 +351,7 @@ void* vfs_OpenFastChunk(char* asset_path)
 		}
 	}
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef vfs_fseek
-#endif
-#if defined(REBREW_GOLD)
-#undef vfs_ReadDwordTL
-#endif
 
-#if defined(REBREW_GOLD)
-#define vfs_ReadDwordTL vfs_ReadDword
-#endif
-#if !defined(REBREW_GOLD)
-#define vfs_ReadDwordTL ((void (*)(void*, void*)) vfs_ReadDwordTL)
-#endif
 /* ADDRESS: GOLDTL 0x0044f250 */
 /* ADDRESS: GOLD 0x00450850 */
 /* ADDRESS: GOLDDE 0x00450860 */
@@ -411,13 +377,13 @@ int d3_LoadFastChunk(
 
 	chunk = 0;
 	uses_shared_texture_names = 0;
-	inputStream = vfs_OpenFastChunk(chunkPath);
+	inputStream = vfs_OpenFastChunk((char*) chunkPath);
 	if (inputStream != 0) {
 		chunk = m_alloc(sizeof(FAST_CHUNK_MESH), "d3_io_fl:LoadFastChunk(obj)");
 		strncpy((char*) chunk, (char*) chunkName, 0x3f);
-		vfs_ReadDwordTL(inputStream, &chunk->f_1e4);
-		vfs_ReadDwordTL(inputStream, &chunk->vertexCount);
-		vfs_ReadDwordTL(inputStream, &chunk->triangleCount);
+		((void (*)(void*, void*)) vfs_ReadDwordTL)(inputStream, &chunk->f_1e4);
+		((void (*)(void*, void*)) vfs_ReadDwordTL)(inputStream, &chunk->vertexCount);
+		((void (*)(void*, void*)) vfs_ReadDwordTL)(inputStream, &chunk->triangleCount);
 		if (chunk->vertexCount > 0) {
 			chunk->f_40 = (int) m_alloc((chunk->vertexCount + 8) * 0x18, "d3_io_fl:LoadFastChunk(poi)");
 			for (i = 0; i < chunk->vertexCount + 8; i++) {
@@ -428,9 +394,12 @@ int d3_LoadFastChunk(
 		vfs_ReadDword(inputStream, &chunk->f_1d4);
 		chunk->f_48 = (int) m_alloc(chunk->triangleCount * 0x38, "d3_io_fl:LoadFastChunk(pol)");
 		for (j = 0; j < chunk->triangleCount; j++) {
-			vfs_ReadDwordTL(inputStream, &((D3_FAST_CHUNK_POLYGON*) chunk->f_48)[j].corner[0]);
-			vfs_ReadDwordTL(inputStream, &((D3_FAST_CHUNK_POLYGON*) chunk->f_48)[j].corner[1]);
-			vfs_ReadDwordTL(inputStream, &((D3_FAST_CHUNK_POLYGON*) chunk->f_48)[j].corner[2]);
+			((void (*)(void*, void*))
+				 vfs_ReadDwordTL)(inputStream, &((D3_FAST_CHUNK_POLYGON*) chunk->f_48)[j].corner[0]);
+			((void (*)(void*, void*))
+				 vfs_ReadDwordTL)(inputStream, &((D3_FAST_CHUNK_POLYGON*) chunk->f_48)[j].corner[1]);
+			((void (*)(void*, void*))
+				 vfs_ReadDwordTL)(inputStream, &((D3_FAST_CHUNK_POLYGON*) chunk->f_48)[j].corner[2]);
 			vfs_ReadVec3(inputStream, vec);
 			((D3_FAST_CHUNK_POLYGON*) chunk->f_48)[j].uv[0][0] = vec[0];
 			((D3_FAST_CHUNK_POLYGON*) chunk->f_48)[j].uv[1][0] = vec[1];
@@ -442,7 +411,8 @@ int d3_LoadFastChunk(
 			vfs_ReadVec3(inputStream, ((D3_FAST_CHUNK_POLYGON*) chunk->f_48)[j].normal);
 			((D3_FAST_CHUNK_POLYGON*) chunk->f_48)[j].texture_bank_index = -1;
 			if (chunk->f_1e4 > 0xfe) {
-				vfs_ReadDwordTL(inputStream, &((D3_FAST_CHUNK_POLYGON*) chunk->f_48)[j].texture_index);
+				((void (*)(void*, void*))
+					 vfs_ReadDwordTL)(inputStream, &((D3_FAST_CHUNK_POLYGON*) chunk->f_48)[j].texture_index);
 			}
 			else {
 				vfs_ReadByte(inputStream, &compact_texture_index);
@@ -499,7 +469,7 @@ int d3_LoadFastChunk(
 						*target++ = c;
 					} while (c != 0);
 				}
-				loaded_texture = d3_LoadOrReuseTexture(
+				loaded_texture = (char*) d3_LoadOrReuseTexture(
 					((char (*)[64]) chunk->f_200)[i],
 					*(unsigned int*) &texture_tint,
 					(unsigned char) ((((texture.flag_bit_6 << 4 | texture.flag_nibble) << 1 | texture.flag_bit_1)
@@ -517,7 +487,7 @@ int d3_LoadFastChunk(
 						*target++ = c;
 					} while (c != 0);
 				}
-				loaded_texture = d3_LoadOrReuseTexture(
+				loaded_texture = (char*) d3_LoadOrReuseTexture(
 					((char (*)[64]) chunk->f_200)[i],
 					*(unsigned int*) &texture_tint,
 					(unsigned char) (((texture.flag_bit_6 << 4 | texture.flag_nibble) << 1 | texture.flag_bit_1) << 1),
@@ -549,7 +519,7 @@ int d3_LoadFastChunk(
 				}
 			}
 		}
-		vfs_ReadDwordTL(inputStream, &count);
+		((void (*)(void*, void*)) vfs_ReadDwordTL)(inputStream, &count);
 		chunk->f_2a0 = (char) count;
 		for (j = 0; j < count; j++) {
 			vfs_ReadCString(inputStream, ((D3_FAST_CHUNK_RECORD*) chunk->pad_74)[j].name);
@@ -560,12 +530,6 @@ int d3_LoadFastChunk(
 	}
 	return (int) chunk;
 }
-#if !defined(REBREW_GOLD)
-#undef vfs_ReadDwordTL
-#endif
-#if defined(REBREW_GOLD)
-#undef vfs_ReadDwordTL
-#endif
 
 /* ADDRESS: GOLDTL 0x0044f7e0 */
 /* ADDRESS: GOLDDETL 0x00445400 */
@@ -581,10 +545,10 @@ void d3_CalculateMeshNormals(char* m)
 	f = *(Face**) (m + 0x48);
 	for (i = 0; i < *(int*) (m + 0x4c); i++) {
 		d3_CalculateTriangleNormal(
-			&(*(Vert**) (m + 0x40))[f[i].idx[0]],
-			&(*(Vert**) (m + 0x40))[f[i].idx[1]],
-			&(*(Vert**) (m + 0x40))[f[i].idx[2]],
-			&f[i].n
+			(float*) &(*(Vert**) (m + 0x40))[f[i].idx[0]],
+			(float*) &(*(Vert**) (m + 0x40))[f[i].idx[1]],
+			(float*) &(*(Vert**) (m + 0x40))[f[i].idx[2]],
+			(float*) &f[i].n
 		);
 	}
 	v = *(Vert**) (m + 0x40);
@@ -600,7 +564,7 @@ void d3_CalculateMeshNormals(char* m)
 				n[2] += f[i].n.z;
 			}
 		}
-		d3_NormalizeVector((Vec3*) n);
+		d3_NormalizeVector(n);
 		v[j].n.x = n[0];
 		v[j].n.y = n[1];
 		v[j].n.z = n[2];
@@ -728,9 +692,6 @@ int d3_CalcMeshBinarySize(char* mesh, char* obj)
 }
 
 #pragma optimize("y", off)
-#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
-#define vfs_fseek ((int (*)(char*, int, int)) vfs_fseek)
-#endif
 /* ADDRESS: GOLD 0x00451240 */
 /* ADDRESS: GOLDTL 0x0044fc70 */
 /* ADDRESS: GOLDDETL 0x00445890 */
@@ -866,13 +827,10 @@ void d3_AddFLChunk(char* name, char flag)
 					}
 				}
 			}
-#define block_dst marker
-#define block_count info.anzahl_mat
-
 #ifdef NOASM
 			{
-				char* fill_dst_ = (char*) (block_dst);
-				int fill_len_ = (int) (block_count);
+				char* fill_dst_ = (char*) (marker);
+				int fill_len_ = (int) (info.anzahl_mat);
 
 				while (fill_len_-- > 0) {
 					*fill_dst_++ = 0;
@@ -886,8 +844,8 @@ void d3_AddFLChunk(char* name, char flag)
 			 * this sequence (docs/handwritten-asm.md). */
 			/* clang-format off */
 	__asm {
-        mov edi, block_dst      ; edi = destination
-        mov ebx, block_count    ; ebx = byte count
+        mov edi, marker         ; edi = destination
+        mov ebx, info.anzahl_mat ; ebx = byte count
         xor eax, eax            ; fill value 0
         lea ecx, [edi+edi*2]    ; ecx = 3 * destination
         and ecx, 3              ; low 2 bits: bytes up to the next 4-byte boundary
@@ -904,8 +862,6 @@ void d3_AddFLChunk(char* name, char flag)
 	}
 	/* clang-format on */
 #endif
-#undef block_dst
-#undef block_count
 			k = info.anzahl_mat;
 			for (i = 0; i < info.anzahl_pol; i++) {
 				if (info.pol[i].material >= 0) {
@@ -935,12 +891,10 @@ void d3_AddFLChunk(char* name, char flag)
 		{
 			int block_count = obj->anzahl_pol * sizeof(FL_POL);
 			void* block_dst = obj->pol;
-#define block_src info.pol
-
 #ifdef NOASM
 			{
 				char* copy_dst_ = (char*) (block_dst);
-				const char* copy_src_ = (const char*) (block_src);
+				const char* copy_src_ = (const char*) (info.pol);
 				int copy_len_ = (int) (block_count);
 
 				while (copy_len_-- > 0) {
@@ -956,7 +910,7 @@ void d3_AddFLChunk(char* name, char flag)
 			/* clang-format off */
 	__asm {
         mov edi, block_dst   ; edi = destination
-        mov esi, block_src   ; esi = source
+        mov esi, info.pol    ; esi = source
         mov ebx, block_count ; ebx = byte count
         lea ecx, [edi+edi*2] ; ecx = 3 * destination
         and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
@@ -973,19 +927,15 @@ void d3_AddFLChunk(char* name, char flag)
 	}
 	/* clang-format on */
 #endif
-#undef block_src
 		}
 		marker = m_alloc(info.anzahl_mat, "d3_io_fs:Materials(bool)");
 		tmpmat = m_alloc(info.anzahl_mat * 0xe0, "d3_io_fs:TempMat[ReOrder]");
 		{
 			int block_count = info.anzahl_mat * sizeof(FL_MAT);
-#define block_src info.mat
-#define block_dst tmpmat
-
 #ifdef NOASM
 			{
-				char* copy_dst_ = (char*) (block_dst);
-				const char* copy_src_ = (const char*) (block_src);
+				char* copy_dst_ = (char*) (tmpmat);
+				const char* copy_src_ = (const char*) (info.mat);
 				int copy_len_ = (int) (block_count);
 
 				while (copy_len_-- > 0) {
@@ -1000,8 +950,8 @@ void d3_AddFLChunk(char* name, char flag)
 			 * (docs/handwritten-asm.md). */
 			/* clang-format off */
 	__asm {
-        mov edi, block_dst    ; edi = destination
-        mov esi, block_src    ; esi = source
+        mov edi, tmpmat       ; edi = destination
+        mov esi, info.mat     ; esi = source
         mov ebx, block_count  ; ebx = byte count
         lea ecx, [edi+edi*2]  ; ecx = 3 * destination
         and ecx, 3            ; low 2 bits: bytes up to the next 4-byte boundary
@@ -1018,8 +968,6 @@ void d3_AddFLChunk(char* name, char flag)
 	}
 	/* clang-format on */
 #endif
-#undef block_src
-#undef block_dst
 		}
 		j = 0;
 		for (i = 0; i < obj->anzahl_pol; i++) {
@@ -1108,7 +1056,7 @@ void d3_AddFLChunk(char* name, char flag)
 		}
 		obj->anzahl_mat = info.anzahl_mat;
 		obj->f1e8 = 0;
-		d3_ComputeBoundsAndBox((char*) obj);
+		d3_ComputeBoundsAndBox((D3_MESH*) obj);
 		d3_CalculateMeshNormals((char*) obj);
 		len = 1;
 	}
@@ -1216,7 +1164,4 @@ void d3_AddFLChunk(char* name, char flag)
 	}
 	m_FreeTracked(obj);
 }
-#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
-#undef vfs_fseek
-#endif
 #pragma optimize("", on)

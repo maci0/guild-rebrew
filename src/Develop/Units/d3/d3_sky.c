@@ -1,7 +1,9 @@
 /* The sky: a dome of 8 by 6 screen samples with a list of moving texture layers. Attested file name. */
 /* clang-format off */
 #include <math.h>
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/client_scene_resources.h"
+#include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/d3/d3_d3d.h"
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
@@ -103,24 +105,17 @@ typedef struct SKY_DOME {
 } SKY_DOME;
 /* SIZE 0xacc (Gold), 0x390 (T&L) */
 
-extern volatile int gm_GameTicks;
 int d3_ActiveSky = 0;
 int d3_SceneLightingColors[6];
 
-extern char* d3_ActiveCamera;
-extern int d3_SceneRenderLock;
-extern int d3_ViewportRect[4];
 extern const float d3_UnitAxisVectors[3];
 extern float d3_FrustumCornerRays[];
 void d3_LerpVec3(float* start, float* end, float t, float* out);
 void d3_NormalizeVector(float* v);
-float d3_SignedPlanarAngle(const float* a, float* b);
 
 #ifdef REBREW_GOLD
 extern unsigned char g_633450;
-extern char d3_FogEnabled;
 extern int d3_SceneBackgroundColor;
-void d3_TransposeMatrix4x4(float* src, float* dst);
 void d3d_BeginScene(unsigned char fog, int color, unsigned char light);
 void d3d_SetBlendAndAlphaState(unsigned char blend, unsigned char additive, unsigned char test);
 
@@ -234,8 +229,6 @@ char d3_RenderSkyLayer(SKY_DOME* dome, SKY_LAYER* layer)
 	return 1;
 }
 #else
-extern unsigned char d3_LightingEnabled;
-extern unsigned char d3_WBufferEnabled;
 extern unsigned long d3_LastReleaseRefCount;
 float* __stdcall D3DXMatrixTranspose(float* out, const float* in);
 void d3_SetRenderMaterialState(
@@ -245,7 +238,6 @@ void d3_SetRenderMaterialState(
 	unsigned char alpha_test,
 	unsigned char cull
 );
-void d3_ReleaseTexture(SKY_TEXTURE* texture);
 SKY_TEXTURE* d3_LoadOrReuseTexture(const char* name, unsigned int style, int flags, int control);
 void d3_LoadTextureSurface(SKY_TEXTURE* texture);
 
@@ -410,11 +402,11 @@ void d3_RebuildSkyDomeMesh(SKY_DOME* dome)
 		   d3_UnitAxisVectors[1] * *(float*) (d3_ActiveCamera + 0x1a4) +
 		   d3_UnitAxisVectors[2] * *(float*) (d3_ActiveCamera + 0x1b4);
 
-	dome->angle = (float) fmod(d3_SignedPlanarAngle(d3_UnitAxisVectors, v), 6.2831854820251465);
+	dome->angle = (float) fmod(d3_SignedPlanarAngle((float*) d3_UnitAxisVectors, v), 6.2831854820251465);
 	dome->vertex_count = SKY_SAMPLES;
 
 #ifdef REBREW_GOLD
-	d3_TransposeMatrix4x4((float*) (d3_ActiveCamera + 0x18c), m);
+	d3_TransposeMatrix4x4((int*) (d3_ActiveCamera + 0x18c), (int*) m);
 #else
 	D3DXMatrixTranspose(m, (float*) (d3_ActiveCamera + 0x18c));
 #endif
@@ -455,11 +447,11 @@ void d3_RebuildSkyDomeMesh(SKY_DOME* dome)
 	for (r = 0; r < SKY_ROWS - 1; r++) {
 		for (c = 0; c < SKY_COLUMNS - 1; c++) {
 #ifdef REBREW_GOLD
-#define SKY_CELL (r * SKY_COLUMNS + c)
-			if (SKY_VISIBLE(dome, SKY_CELL) != 0 && SKY_VISIBLE(dome, SKY_CELL + 1) != 0 &&
-				SKY_VISIBLE(dome, SKY_CELL + 8) != 0 && SKY_VISIBLE(dome, SKY_CELL + 9) != 0 &&
-				(SKY_ALPHA(dome, SKY_CELL) > 0 || SKY_ALPHA(dome, SKY_CELL + 1) > 0 ||
-				 SKY_ALPHA(dome, SKY_CELL + 8) > 0 || SKY_ALPHA(dome, SKY_CELL + 9) > 0)) {
+			if (SKY_VISIBLE(dome, (r * SKY_COLUMNS + c)) != 0 && SKY_VISIBLE(dome, (r * SKY_COLUMNS + c) + 1) != 0 &&
+				SKY_VISIBLE(dome, (r * SKY_COLUMNS + c) + 8) != 0 &&
+				SKY_VISIBLE(dome, (r * SKY_COLUMNS + c) + 9) != 0 &&
+				(SKY_ALPHA(dome, (r * SKY_COLUMNS + c)) > 0 || SKY_ALPHA(dome, (r * SKY_COLUMNS + c) + 1) > 0 ||
+				 SKY_ALPHA(dome, (r * SKY_COLUMNS + c) + 8) > 0 || SKY_ALPHA(dome, (r * SKY_COLUMNS + c) + 9) > 0)) {
 #else
 			sample = r * SKY_COLUMNS + c;
 			/* The last test reads the visible flag, not the alpha, as the native code does. */
@@ -546,8 +538,9 @@ unsigned char d3_UpdateAndRenderSky(SKY_DOME* dome)
 
 /* ADDRESS: GOLD 0x0045d680 */
 /* ADDRESS: GOLDDE 0x0045d690 */
-void d3_InvalidateSkyGrid(SKY_DOME* dome, char flags)
+void d3_InvalidateSkyGrid(char* sky, char flags)
 {
+	SKY_DOME* dome = (SKY_DOME*) sky;
 	float direction[4];
 	float edges[2][4];
 	float row_fraction;
@@ -657,8 +650,9 @@ char d3_UpdateAndRenderSky(SKY_DOME* e)
 
 /* ADDRESS: GOLDTL 0x00459710 */
 /* ADDRESS: GOLDDETL 0x0044eed0 */
-void d3_InvalidateSkyGrid(SKY_DOME* dome, char flags)
+void d3_InvalidateSkyGrid(char* sky, char flags)
 {
+	SKY_DOME* dome = (SKY_DOME*) sky;
 	float direction[4];
 	float edges[2][4];
 	float row_fraction;
@@ -689,8 +683,10 @@ void d3_InvalidateSkyGrid(SKY_DOME* dome, char flags)
 /* ADDRESS: GOLDTL 0x004597f0 */
 /* ADDRESS: GOLDDETL 0x0044efb0 */
 /* ADDRESS: GOLDDE 0x0045d800 */
-void d3_RemoveSkyLayer(SKY_DOME* dome, SKY_LAYER* layer)
+void d3_RemoveSkyLayer(char* owner, char* n)
 {
+	SKY_DOME* dome = (SKY_DOME*) owner;
+	SKY_LAYER* layer = (SKY_LAYER*) n;
 	SKY_LAYER* p;
 
 	if (dome == 0 || layer == 0) {
@@ -708,15 +704,9 @@ void d3_RemoveSkyLayer(SKY_DOME* dome, SKY_LAYER* layer)
 			p->next = layer->next;
 		}
 	}
-	d3_ReleaseTexture(layer->texture);
+	((void (*)(SKY_TEXTURE*)) d3_ReleaseTexture)(layer->texture);
 	m_FreeTracked(layer);
 }
-
-#ifdef REBREW_GOLD
-#define LOAD_TEXTURE_SURFACE(texture) d3_LoadTextureSurface(texture, 0)
-#else
-#define LOAD_TEXTURE_SURFACE(texture) d3_LoadTextureSurface(texture)
-#endif
 
 /* ADDRESS: GOLDTL 0x00459870 */
 /* ADDRESS: GOLDDETL 0x0044f030 */
@@ -752,7 +742,7 @@ SKY_LAYER* d3_CreateSkyLayer(
 			layer->style.value = style;
 			layer->texture = d3_LoadOrReuseTexture(texture_name, style, 0, 0);
 			if (layer->texture != 0) {
-				LOAD_TEXTURE_SURFACE(layer->texture);
+				SKY_LOAD_SURFACE(layer->texture);
 			}
 			if (insert_at_head == 0) {
 				layer->next = 0;
@@ -827,7 +817,7 @@ void d3_SetSkyLayerTexture(void* owner, const char* name)
 	SKY_LAYER* layer = (SKY_LAYER*) owner;
 	SKY_TEXTURE* texture;
 
-	d3_ReleaseTexture(layer->texture);
+	((void (*)(SKY_TEXTURE*)) d3_ReleaseTexture)(layer->texture);
 	texture = d3_LoadOrReuseTexture(name, layer->style.value, 0, 0);
 	layer->texture = texture;
 	if (texture != 0) {
@@ -903,7 +893,7 @@ SKY_DOME* d3_CreateSky(float min_height, float fade_height, float fade_scale)
 #ifndef REBREW_GOLD
 		d3_CreateSkyDomeBuffers(dome);
 #endif
-		d3_InvalidateSkyGrid(dome, 1);
+		d3_InvalidateSkyGrid((char*) dome, 1);
 	}
 	return dome;
 }
@@ -912,13 +902,15 @@ SKY_DOME* d3_CreateSky(float min_height, float fade_height, float fade_scale)
 /* ADDRESS: GOLDDE 0x0045daa0 */
 /* ADDRESS: GOLDTL 0x00459b40 */
 /* ADDRESS: GOLDDETL 0x0044f300 */
-void d3_FreeSkyDome(SKY_DOME* dome)
+void d3_FreeSkyDome(char* owner)
 {
+	SKY_DOME* dome = (SKY_DOME*) owner;
+
 	if (dome == 0) {
 		return;
 	}
 	while (dome->layers != 0) {
-		d3_RemoveSkyLayer(dome, dome->layers);
+		d3_RemoveSkyLayer((char*) dome, (char*) dome->layers);
 	}
 #ifndef REBREW_GOLD
 	d3_ReleaseSkyDomeBuffers(dome);
@@ -954,7 +946,7 @@ void InitColorTable(void)
 void d3_DestroySkySystem(void)
 {
 	if (d3_ActiveSky != 0) {
-		d3_FreeSkyDome((SKY_DOME*) d3_ActiveSky);
+		d3_FreeSkyDome((char*) d3_ActiveSky);
 		d3_ActiveSky = 0;
 	}
 }

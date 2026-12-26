@@ -14,22 +14,12 @@
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
 #include "Develop/DieGildeAddOn/game/gm_torture_multiplier.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
-
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-#endif
 #undef gm_CalcProzessBasePenalty
 /* clang-format on */
 
-#define gm_ValidDiceStages (&gm_ValidDiceStageTable[0][1])
-#define min(a, b) ((a) < (b) ? (a) : (b))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
-
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define ENTITY_SLOT_COUNT 0x300
-#define ENTITY_SLOTS ((ENTITY_SLOT*) gm_EntitySlotTable)
-#endif
 
 typedef struct Deal {
 	int price;
@@ -85,7 +75,6 @@ typedef struct Action {
 	int entity_id;
 } Action;
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 typedef struct AI_LEVEL_TRAINING_MSG {
 	int f0;                     /* 0x00 */
 	unsigned char message_type; /* 0x04 */
@@ -105,8 +94,6 @@ typedef struct AI_LEVEL_TRAINING_MSG {
 	int wealth_score; /* 0x60 */
 	char pad64[0x94];
 } AI_LEVEL_TRAINING_MSG;
-
-#endif
 typedef struct Player {
 	char pad0[0x40];
 	int x;
@@ -153,7 +140,7 @@ double gm_RandomFloat01(void);
 int gm_AmountToUnits(int a, unsigned char k);
 int gm_ConvertUnitsToAmount(int a, unsigned char k);
 void cm_RequestTransferCurrencyNoKill(int, int, char, int);
-char* gm_LookupEntityRecordById(int id);
+void* gm_LookupEntityRecordById(int id);
 int amt_GetRoleTemplate(int kind, int* out);
 int amt_FindOfficeSlotsByKind(int kind, int max, void* out);
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
@@ -170,11 +157,9 @@ void cm_RequestChangeAttribute(void);
 int cut_RandMod(int);
 int gm_HasActiveSpecialObject(char* entity, int objId);
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int, int, int);
 unsigned char gm_GetRangeStatId(int, int);
 void cm_SendCopyEntityData(AI_LEVEL_TRAINING_MSG*);
-#endif
 float gm_GetTileDistance(int x0, int y0, int x1, int y1);
 void cm_RequestCopyEntityData(int targetId, int sourceId, int value, int mode);
 void cm_RequestMoveCredits(int destination_entity_id, int source_entity_id, char slot_kind, int amount);
@@ -394,7 +379,7 @@ int gm_IsDiceStageValid(char* p, int entity, int stage)
 	else {
 		return 0;
 	}
-	for (e = (int) gm_ValidDiceStages; e < (int) gm_ValidDiceStages + 0x48; e += 8) {
+	for (e = (int) (&gm_ValidDiceStageTable[0][1]); e < (int) (&gm_ValidDiceStageTable[0][1]) + 0x48; e += 8) {
 		if (*(int*) (e - 4) == value && *(int*) e == stage) {
 			return 1;
 		}
@@ -624,7 +609,7 @@ void ai_RollWirtshausDice(char* gameContext, char* playerEntity, int initialRoll
 /* ADDRESS: GOLDDE 0x004937a0 */
 int gm_ExecuteDiceStage(int* p, char* q, int kind)
 {
-	if (!gm_IsDiceStageValid((char*) p, q, kind)) {
+	if (!gm_IsDiceStageValid((char*) p, (int) q, kind)) {
 		return 0;
 	}
 	switch (kind) {
@@ -633,26 +618,26 @@ int gm_ExecuteDiceStage(int* p, char* q, int kind)
 			cm_RequestTransferCurrencyNoKill(-1, *(int*) (q + 4), 0, *p);
 		}
 		p[0x15] += *p;
-		ai_RollWirtshausDice(p, q, 1);
-		gm_AdvanceDiceStage((char*) p, q, kind);
+		ai_RollWirtshausDice((char*) p, q, 1);
+		gm_AdvanceDiceStage((char*) p, (int) q, kind);
 		return 1;
 	case 2:
 		if (q[2] == 6) {
 			cm_RequestTransferCurrencyNoKill(-1, *(int*) (q + 4), 0, p[1]);
 		}
 		p[0x15] += p[1];
-		ai_RollWirtshausDice(p, q, 0);
-		gm_AdvanceDiceStage((char*) p, q, kind);
+		ai_RollWirtshausDice((char*) p, q, 0);
+		gm_AdvanceDiceStage((char*) p, (int) q, kind);
 		return 1;
 	case 3:
 		if (q[2] == 6) {
 			cm_RequestTransferCurrencyNoKill(-1, *(int*) (q + 4), 0, p[1]);
 		}
 		p[0x15] += p[1];
-		gm_AdvanceDiceStage((char*) p, q, kind);
+		gm_AdvanceDiceStage((char*) p, (int) q, kind);
 		return 1;
 	case 4:
-		gm_AdvanceDiceStage((char*) p, q, kind);
+		gm_AdvanceDiceStage((char*) p, (int) q, kind);
 		return 1;
 	default:
 		return 0;
@@ -1100,14 +1085,12 @@ int ai_ShouldSpareTrialTorture(TRIAL_EVENT_VIEW* trial)
 	return gm_RandomMod(2);
 }
 
-#define max(a, b) ((a) > (b) ? (a) : (b))
 /* ADDRESS: GOLDDETL 0x00482710 */
 /* ADDRESS: GOLDDE 0x004942a0 */
 int gm_CalcTrialTortureRounds(char* trial)
 {
-	return (int) min(max(*(float*) (trial + 4) * 0.25f, 2.0f), 6.0f);
+	return (int) MIN(MAX(*(float*) (trial + 4) * 0.25f, 2.0f), 6.0f);
 }
-#undef max
 
 /* ADDRESS: GOLDTL 0x00493920 */
 /* ADDRESS: GOLDDETL 0x00482770 */
@@ -1125,7 +1108,7 @@ int cut_EvaluateTortureStep(char* e)
 	char* rec;
 
 	*(int*) (e + 0x48) = 0;
-	rec = gm_LookupTortureRecord(*(int*) (e + 0x38));
+	rec = (char*) gm_LookupTortureRecord(*(int*) (e + 0x38));
 	limit = *(float*) (e + 0xc);
 	lim = limit * 0.33f;
 	i = 0;
@@ -1222,7 +1205,7 @@ int gm_CalcProzessBasePenalty(Action* action)
 	float frac;
 	int n;
 	int mask;
-	int v;
+	char* v;
 	int k;
 
 	n = (int) (action->amount - 1.0f);
@@ -1290,7 +1273,7 @@ int ai_ChooseProzessSentence(unsigned short* judge_entity, char* trial_record)
 	float accused_favor;
 	char* accused_entity;
 
-	sentence = gm_CalcProzessBasePenalty(trial_record);
+	sentence = gm_CalcProzessBasePenalty((Action*) trial_record);
 	gm_GetLawEntry(0, &law_entry);
 	favor_threshold_scale = (5.0f - law_entry.value) * 0.1f + 0.7f;
 	accused_entity = gm_LookupEntityRecordById(*(int*) (trial_record + 0x18));
@@ -1397,7 +1380,7 @@ GM_TORTURE_MULTIPLIER* gm_LookupTortureRecord(int key)
 /* ADDRESS: GOLDTL 0x00493f80 */
 void ai_ScheduleLevelTraining(void)
 {
-	int flags[ENTITY_SLOT_COUNT];
+	int flags[0x300];
 	ENTITY_SLOT* candidates[5];
 	int slot;
 	int i;
@@ -1454,22 +1437,24 @@ void ai_ScheduleLevelTraining(void)
 	}
 	/* clang-format on */
 #endif
-	for (slot = 0; slot < ENTITY_SLOT_COUNT; slot++) {
+	for (slot = 0; slot < 0x300; slot++) {
 		if (flags[slot]) {
 			continue;
 		}
-		if (ENTITY_SLOTS[slot].entity_index.u16 != 0xffff && ENTITY_SLOTS[slot].health.u8 &&
-			ENTITY_SLOTS[slot].entity_state.u8 < 10 && ENTITY_SLOTS[slot].entity_state.u8 != 6 &&
-			ENTITY_SLOTS[slot].entity_state.u8 != 7) {
-			parent = &ENTITY_SLOTS[slot];
-			related_entity = gm_LookupEntityRecordById(ENTITY_SLOTS[slot].spouse_entity_id);
+		if (((ENTITY_SLOT*) gm_EntitySlotTable)[slot].entity_index.u16 != 0xffff &&
+			((ENTITY_SLOT*) gm_EntitySlotTable)[slot].health.u8 &&
+			((ENTITY_SLOT*) gm_EntitySlotTable)[slot].entity_state.u8 < 10 &&
+			((ENTITY_SLOT*) gm_EntitySlotTable)[slot].entity_state.u8 != 6 &&
+			((ENTITY_SLOT*) gm_EntitySlotTable)[slot].entity_state.u8 != 7) {
+			parent = &((ENTITY_SLOT*) gm_EntitySlotTable)[slot];
+			related_entity = gm_LookupEntityRecordById(((ENTITY_SLOT*) gm_EntitySlotTable)[slot].spouse_entity_id);
 			training_blocked = 0;
 			if (related_entity->entity_state.u8 == 6 || related_entity->entity_state.u8 == 7) {
 				training_blocked = 1;
 			}
 			candidate_count = 0;
 			for (i = 0; i < 5; i++) {
-				candidate = gm_LookupEntityRecordById(((int*) ENTITY_SLOTS[slot].pad_68)[i]);
+				candidate = gm_LookupEntityRecordById(((int*) ((ENTITY_SLOT*) gm_EntitySlotTable)[slot].pad_68)[i]);
 				if (!candidate) {
 					continue;
 				}
@@ -1550,7 +1535,7 @@ void ai_ScheduleLevelTraining(void)
 				cm_SendCopyEntityData(&msg);
 			}
 			flags[related_entity->entity_index.u16] = 1;
-			flags[ENTITY_SLOTS[slot].entity_index.u16] = 1;
+			flags[((ENTITY_SLOT*) gm_EntitySlotTable)[slot].entity_index.u16] = 1;
 		}
 		else {
 			flags[slot] = 1;

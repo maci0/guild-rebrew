@@ -1,6 +1,4 @@
 /* clang-format off */
-#define d3_UpdateSoundSourcePan d3_UpdateSoundSourcePan_in_header
-#define d3snd_StopSourceVoice d3snd_StopSourceVoice_in_header
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Error/error.h"
 #include "Develop/Units/Msx/client_sound.h"
@@ -13,24 +11,20 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#undef d3_UpdateSoundSourcePan
-#undef d3snd_StopSourceVoice
 /* clang-format on */
 
 #if defined(REBREW_GOLD)
 #define sound_objekt_link_offset 0x20c
-#endif
-
-#if !defined(REBREW_GOLD)
-#define sound_objekt_link_offset 0x210
-#endif
-
-#if defined(REBREW_GOLD)
 #define D3_AMBIENT_TERRAIN_CELLS_OFFSET 0x19e0
-#endif
-
-#if !defined(REBREW_GOLD)
+enum {
+	d3snd_OBJEKT_SCENE_OFFSET = 0x208
+};
+#else
+#define sound_objekt_link_offset 0x210
 #define D3_AMBIENT_TERRAIN_CELLS_OFFSET 0x7da0
+enum {
+	d3snd_OBJEKT_SCENE_OFFSET = 0x20c
+};
 #endif
 /* Native Gold ambient slots, handles, sample names and direct callees. */
 #define D3_AMBIENT_SLOT_A ((int) d3snd_AmbientVoiceNameA)
@@ -38,20 +32,6 @@
 /* Layout filler only (0x90), not reconstruction: shifts the next source object to its reference VA. */
 #define AMBIENT_SLOTS ((Slot_419990*) &d3snd_AmbientVoiceSlotA)
 #define SLOT_COUNT ((unsigned short) *(int*) &d3sndw_SlotCount)
-
-#if defined(REBREW_GOLD)
-enum {
-	d3snd_OBJEKT_SCENE_OFFSET = 0x208
-};
-
-#endif
-
-#if !defined(REBREW_GOLD)
-enum {
-	d3snd_OBJEKT_SCENE_OFFSET = 0x20c
-};
-
-#endif
 /* Water-flow sound marker ring. Samples world points around the camera,
  * projects them into the grid, and turns the covered water cells into the
  * flowing-water and splash voices of the per-slot target list. */
@@ -89,12 +69,9 @@ typedef struct Slot_419990 {
 	char pad[0x50];
 } Slot_419990;
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-void* sb_PrepareVoice(int a, int b);
-#endif
 void sb_StopVoice(void*, int);
 int sb_CheckVoicePlaying(char*);
-void d3snd_StopSourceVoice(char*);
+
 extern float d3_UnitAxisVectors[3];
 
 #if !defined(REBREW_GOLD)
@@ -104,9 +81,7 @@ void d3_TransformPoint(char*, char*, float*);
 void sb_SetVoicePan(void*, int);
 void sb_SetVoiceVolume(char*, int);
 
-#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
 char* sb_PrepareVoice(int, char*);
-#endif
 void d3snd_PlaySource(char*, int, int, int);
 int sb_StartVoice(char* o, int a, int b);
 int _crt_locked_call4a(void*, int, int, void*);
@@ -115,8 +90,6 @@ unsigned int vfs_FlushStream(int, int);
 void SetSoundControlValue(int, unsigned int);
 int vfs_CloseStream(void*);
 int vfs_ReadUint32BE(int);
-extern char d3snd_AmbientVoiceNameA[52];
-extern char d3snd_AmbientVoiceNameB[52];
 unsigned char d3_GetFloorHeight(
 	int* world,
 	float* pos,
@@ -127,7 +100,6 @@ unsigned char d3_GetFloorHeight(
 );
 float* __stdcall D3DXMatrixTranspose(float* matrix, const float* camera);
 char* sb_PlayVoice(char* bank, char* name, int loop, int pan, int vol, int a, int b);
-void d3_UpdateSoundSourcePan(char* src);
 
 int d3snd_SourceCount = 10;
 float d3snd_AmbientRanges[6] = {0.0f, 30.0f, 25.0f, 20.0f, 15.0f, 10.0f};
@@ -137,21 +109,8 @@ char d3snd_AmbientSampleNames[6][25] =
 SOUND_SOURCE* tp_SoundSources = 0;
 float* d3snd_ProbeSinTable = 0;
 
-#if !defined(REBREW_GOLD)
 char* d3sndw_SlotWaterIds = 0;
-#endif
-
-#if defined(REBREW_GOLD)
-char* d3sndw_SlotWaterIds = 0;
-#endif
-
-#if !defined(REBREW_GOLD)
 char* d3sndw_SlotStates = 0;
-#endif
-
-#if defined(REBREW_GOLD)
-char* d3sndw_SlotStates = 0;
-#endif
 unsigned short d3sndw_SlotCount = 0;
 char d3snd_AmbientVoiceNameA[52] = {0};
 int d3snd_AmbientVoiceSlotA = 0;
@@ -220,9 +179,7 @@ done:
 	return rc;
 }
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 #pragma optimize("y", off)
 /* ADDRESS: GOLDTL 0x00418bc0 */
 /* ADDRESS: GOLDDETL 0x00416950 */
@@ -338,9 +295,9 @@ int d3snd_AttachNamedObjectSound(int sample_name, int object_name, int volume, i
 	int sound_source_handle;
 
 	sound_source_handle = 0;
-	scene_object = d3_FindSceneObject(0, 0x140, 0, object_name);
+	scene_object = d3_FindSceneObject(0, 0x140, 0, (char*) object_name);
 	if (scene_object != 0) {
-		voice = sb_PrepareVoice(0, sample_name);
+		voice = sb_PrepareVoice(0, (char*) sample_name);
 		if (voice != 0) {
 			sound_source_handle =
 				((int (*)(void*, void*, int, int)) d3snd_AttachSoundSource)(voice, scene_object, volume, range_bits);
@@ -354,8 +311,10 @@ int d3snd_AttachNamedObjectSound(int sample_name, int object_name, int volume, i
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x004177b0 */
 /* ADDRESS: GOLDDE 0x004177b0 */
-void d3snd_StopSourceVoice(char* p)
+void d3snd_StopSourceVoice(SOUND_SOURCE* source)
 {
+	char* p = (char*) source;
+
 	if (*(void**) (p + 0x34) != 0) {
 		sb_StopVoice(*(int**) (p + 0x34), 0);
 		*(int*) (*(char**) (p + 0x34) + 0x14) |= 8;
@@ -368,17 +327,17 @@ void d3snd_StopSourceVoice(char* p)
 	}
 }
 
-#endif
-
-#if !defined(REBREW_GOLD)
+#else
 /* ADDRESS: GOLDTL 0x00418d70 */
 /* ADDRESS: GOLDDETL 0x00416ab0 */
-void d3snd_StopSourceVoice(char* p)
+void d3snd_StopSourceVoice(SOUND_SOURCE* source)
 {
+	char* p = (char*) source;
+
 	if (*(char**) (p + 0x34) != 0) {
 		sb_StopVoice(*(char**) (p + 0x34), 0);
 		*(int*) (*(char**) (p + 0x34) + 0x14) |= 8;
-		d3snd_SetVoiceFlag0x10(*(char**) (p + 0x34), 0);
+		d3snd_SetVoiceFlag0x10(*(int**) (p + 0x34), 0);
 		*(char**) (p + 0x34) = 0;
 	}
 	if (*(char**) (p + 0x38) != 0) {
@@ -468,7 +427,7 @@ void d3snd_StopAllObjectSounds(void)
 	for (i = 0; i < d3snd_SourceCount; i++) {
 		source = ((char*) tp_SoundSources) + i * 0x54;
 		if (*(int*) (source + 0x38) != 0) {
-			d3snd_StopSourceVoice(source);
+			d3snd_StopSourceVoice((SOUND_SOURCE*) source);
 		}
 	}
 }
@@ -480,7 +439,7 @@ void d3snd_StopAllObjectSounds(void)
 void d3snd_StopSourceVoiceSafe(char* p)
 {
 	if (p != 0) {
-		d3snd_StopSourceVoice(p);
+		d3snd_StopSourceVoice((SOUND_SOURCE*) p);
 	}
 }
 
@@ -489,8 +448,9 @@ void d3snd_StopSourceVoiceSafe(char* p)
 /* ADDRESS: GOLDTL 0x00418fb0 */
 /* ADDRESS: GOLDDETL 0x00416cf0 */
 /* ADDRESS: GOLDDE 0x004179f0 */
-void d3_UpdateSoundSourcePan(char* src)
+void d3_UpdateSoundSourcePan(SOUND_SOURCE* srcArg)
 {
+	char* src = (char*) srcArg;
 	float pos[4];
 	float fwd[4];
 	float dir[4];
@@ -514,9 +474,6 @@ void d3_UpdateSoundSourcePan(char* src)
 	sb_SetVoicePan(*(void**) (src + 0x34), (sin(d3_SignedPlanarAngle(dir, fwd)) * 63.5 + 63.0));
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define sb_PrepareVoice ((char* (*)(int, char*) ) sb_PrepareVoice)
-#endif
 /* ADDRESS: GOLDDETL 0x00416e10 */
 /* ADDRESS: GOLDDE 0x00417b10 */
 void d3_UpdateSoundSourceVolume(SOUND_SOURCE* source)
@@ -559,7 +516,7 @@ void d3_UpdateSoundSourceVolume(SOUND_SOURCE* source)
 			}
 		}
 		else {
-			source->voice = sb_PrepareVoice(0, (char*) source);
+			source->voice = ((char* (*)(int, char*) ) sb_PrepareVoice)(0, (char*) source);
 			if (source->voice != 0) {
 				d3snd_SetVoiceFlag0x10((int*) source->voice, 1);
 				*(int*) (source->voice + 0xc) = source->playbackControl;
@@ -579,9 +536,6 @@ void d3_UpdateSoundSourceVolume(SOUND_SOURCE* source)
 		}
 	}
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef sb_PrepareVoice
-#endif
 
 /* ADDRESS: GOLDDETL 0x00416ff0 */
 /* ADDRESS: GOLDDE 0x00417cf0 */
@@ -660,7 +614,7 @@ void* d3snd_GetObjectVoiceStatus(char* sound_obj)
 	if (voice == 0) {
 		return 0;
 	}
-	return sb_CheckVoicePlaying(voice);
+	return (void*) sb_CheckVoicePlaying((char*) voice);
 }
 
 /* ADDRESS: GOLDDETL 0x00417130 */
@@ -932,8 +886,7 @@ unsigned int d3snd_AcquireAmbientVoice(int sampleIndex, int* cacheSlot)
 /* Layout filler only (0x90), not reconstruction: shifts the next source object to its reference VA. */
 #pragma data_seg(".text")
 
-#endif
-#if defined(REBREW_GOLD)
+#else
 #define D3DXMatrixTranspose(dst, src) d3_TransposeMatrix4x4((int*) (src), (int*) (dst))
 #endif
 /* ADDRESS: GOLDTL 0x00419990 */
@@ -1162,7 +1115,7 @@ void d3snd_UpdateAmbientSources(void)
 				voice = (Voice_419990*) d3snd_AcquireAmbientVoice(entries[0].id, &which);
 				if (voice != 0) {
 					if (voice->handle != 0) {
-						sb_SetVoiceVolume((int*) voice->handle, entries[0].volume);
+						sb_SetVoiceVolume(voice->handle, entries[0].volume);
 						sb_SetVoicePan((int*) voice->handle, entries[0].pan);
 					}
 					if (d3snd_GetObjectVoiceStatus((char*) voice) == 0) {
@@ -1179,7 +1132,7 @@ void d3snd_UpdateAmbientSources(void)
 					voice = (Voice_419990*) d3snd_AcquireAmbientVoice(entries[slot_or_entry_index].id, &which);
 					if (voice != 0) {
 						if (voice->handle != 0) {
-							sb_SetVoiceVolume((int*) voice->handle, entries[slot_or_entry_index].volume);
+							sb_SetVoiceVolume(voice->handle, entries[slot_or_entry_index].volume);
 							sb_SetVoicePan((int*) voice->handle, entries[slot_or_entry_index].pan);
 						}
 						if (d3snd_GetObjectVoiceStatus((char*) voice) == 0) {

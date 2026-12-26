@@ -1,767 +1,85 @@
 /* clang-format off */
 
+#include <string.h>
+#include "Develop/Units/Error/error.h"
+#include "Develop/DieGildeAddOn/command/command_internal.h"
+#include "Develop/rebrew_globals.h"
+#include "Develop/rebrew_types.h"
 #if !defined(REBREW_SERVER)
 #define flt_inv_255 flt_inv_255_in_header
 #endif
-#include "Develop/Units/Error/error.h"
-#include "Develop/DieGildeAddOn/command/command_internal.h"
-
-#if !defined(REBREW_SERVER)
-#include "Develop/DieGildeAddOn/game/entity_record.h"
-#include "Develop/DieGildeAddOn/game/he_action.h"
-#include "Develop/DieGildeAddOn/game/he_action_record.h"
-#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
-#endif
-#include "Develop/rebrew_globals.h"
-#include "Develop/rebrew_types.h"
-#include "Develop/DieGildeAddOn/command/player_slot.h"
 #include "Develop/DieGildeAddOn/game/entity.h"
+#include "Develop/DieGildeAddOn/game/gv_slot_entry.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
+#include "Develop/Units/net/net.h"
+#include "Develop/DieGildeAddOn/game/friedhof_logic.h"
 
 #if defined(REBREW_SERVERDE)
 #include <winsock2.h>
 #endif
 
-#if !defined(REBREW_SERVER)
-#include "Develop/DieGildeAddOn/command/cm_alloc_client_spieler_cmd.h"
-#include "Develop/DieGildeAddOn/command/cm_alloc_spieler_cmd.h"
-#include "Develop/DieGildeAddOn/command/cm_assign_office_body.h"
-#include "Develop/DieGildeAddOn/command/cm_assign_residence_cmd.h"
-#include "Develop/DieGildeAddOn/command/cm_block_character_cmd.h"
-#include "Develop/DieGildeAddOn/command/cm_cancel_character_actions_cmd.h"
-#include "Develop/DieGildeAddOn/command/cm_change_player_he_cmd.h"
-#include "Develop/DieGildeAddOn/command/cm_change_player_identity_cmd.h"
-#include "Develop/DieGildeAddOn/command/cm_clear_evidence_link_cmd.h"
-#include "Develop/DieGildeAddOn/command/cm_clear_storage_slot_cmd.h"
-#include "Develop/DieGildeAddOn/command/cm_cut_command55.h"
-#include "Develop/DieGildeAddOn/command/cm_cutscene_participant_cmd.h"
-#include "Develop/DieGildeAddOn/command/cm_employ_worker_cmd.h"
-#include "Develop/DieGildeAddOn/command/cm_ex_update_straftat_state_cmd.h"
-#include "Develop/DieGildeAddOn/command/cm_execute_office_body.h"
-#include "Develop/DieGildeAddOn/command/cm_link_evidence_cmd.h"
-#include "Develop/DieGildeAddOn/command/cm_modify_entity_level_cmd.h"
-#include "Develop/DieGildeAddOn/command/cm_modify_health_cmd.h"
-#include "Develop/DieGildeAddOn/command/cm_move_credits_cmd.h"
-#include "Develop/DieGildeAddOn/command/cm_move_object_cmd.h"
-#include "Develop/DieGildeAddOn/command/cm_production_order_cmd.h"
-#include "Develop/DieGildeAddOn/command/cm_recv_scene_init_cmd.h"
-#include "Develop/DieGildeAddOn/command/cm_reduce_lifespan_cmd.h"
-#include "Develop/DieGildeAddOn/command/cm_sell_objekt_cmd.h"
-#include "Develop/DieGildeAddOn/command/cm_set_entity_level_cmd.h"
-#include "Develop/DieGildeAddOn/command/cm_set_geb_besitzer_cmd.h"
-#include "Develop/DieGildeAddOn/command/cm_set_law_body.h"
-#include "Develop/DieGildeAddOn/command/cm_update_residence_decor_cmd.h"
-#include "Develop/DieGildeAddOn/command/cutscene_action_ids.h"
-#endif
-#include "Develop/DieGildeAddOn/game/alchemistry_logic.h"
-
-#if !defined(REBREW_SERVER)
-#include "Develop/DieGildeAddOn/game/alchemy_command_tags.h"
-#endif
-
 #if !defined(REBREW_LEGACY_SERVER_LAYOUT)
+#include <stdlib.h>
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-#endif
-
-#if !defined(REBREW_SERVER)
-#include "Develop/DieGildeAddOn/game/building_record.h"
-#include "Develop/DieGildeAddOn/game/ch_action.h"
-#include "Develop/DieGildeAddOn/game/ch_action_record.h"
-#include "Develop/DieGildeAddOn/game/ch_character_record.h"
-#include "Develop/DieGildeAddOn/game/ch_motion.h"
-#include "Develop/DieGildeAddOn/game/ch_queue.h"
-#include "Develop/DieGildeAddOn/game/client_actions.h"
-#include "Develop/DieGildeAddOn/game/client_table_names.h"
-#include "Develop/DieGildeAddOn/game/cutscene.h"
-#include "Develop/DieGildeAddOn/game/cutscene_record.h"
-#include "Develop/DieGildeAddOn/game/entity_slot.h"
-#include "Develop/DieGildeAddOn/game/entity_table_entry.h"
-#include "Develop/DieGildeAddOn/game/evidence_link.h"
-#include "Develop/DieGildeAddOn/game/evt_script_record.h"
-#include "Develop/DieGildeAddOn/game/game_matrices.h"
-#include "Develop/DieGildeAddOn/game/game_player.h"
-#include "Develop/DieGildeAddOn/game/object_instance.h"
-#include "Develop/DieGildeAddOn/game/object_prototype.h"
-#include "Develop/DieGildeAddOn/game/route_point.h"
-#include "Develop/DieGildeAddOn/game/spiel.h"
-#include "Develop/Units/Error/error_message.h"
-#include "Develop/Units/d2.v1/d2_gui.h"
-#include "Develop/Units/d3/client_scene_transform.h"
-#include "Develop/Units/d3/d3_gold_scene_lookup.h"
-#include "Develop/Units/d3/d3_object.h"
-#include "Develop/Units/net/nt_connection.h"
-#include "Develop/game_common.h"
-#include <stdio.h>
-#endif
-
-#if !defined(REBREW_LEGACY_SERVER_LAYOUT)
-#include "Develop/DieGildeAddOn/command/client_packet_builder.h"
-#include "Develop/DieGildeAddOn/command/client_queued_packet.h"
-#include "Develop/DieGildeAddOn/command/cm_market_slot_delta.h"
 #include "Develop/DieGildeAddOn/command/command.h"
-#include "Develop/DieGildeAddOn/command/command_ids.h"
-#include "Develop/DieGildeAddOn/command/command_status_queue.h"
-#include "Develop/DieGildeAddOn/game/client_straftat.h"
+#include "Develop/DieGildeAddOn/game/game_timestamp.h"
 #endif
-#include "Develop/DieGildeAddOn/game/game_data.h"
 
 #if !defined(REBREW_SERVER)
 #include <math.h>
-#endif
-#include "Develop/DieGildeAddOn/game/gv_slot_entry.h"
-
-#if !defined(REBREW_LEGACY_SERVER_LAYOUT)
-#include "Develop/DieGildeAddOn/game/game_timestamp.h"
-#endif
-#include "Develop/Units/m_alloc/m_alloc.h"
-#include "Develop/Units/net/net.h"
-
-#if !defined(REBREW_LEGACY_SERVER_LAYOUT)
-#include "Develop/client_types.h"
-#include <stdlib.h>
-#endif
-
-#if !defined(REBREW_SERVER)
+#include "Develop/game_common.h"
+#include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/he_action.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/client_actions.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
+#include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/net/nt_connection.h"
 #include "Develop/Units/vfs/txt_text_ids.h"
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 #endif
-#include <string.h>
-#include "Develop/DieGildeAddOn/auxillary/plant.h"
-#include "Develop/DieGildeAddOn/game/friedhof_logic.h"
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #if !defined(REBREW_SERVER)
 #undef flt_inv_255
 #endif
 /* clang-format on */
 
-/* gm_QueryEntitySum keeps its (int, unsigned char) form here by design;
- * see command_internal.h. LogMessageInternal comes from error.h. */
-#define CM_QUERY_ENTITY_SUM ((int (*)(int, unsigned char)) gm_QueryEntitySum)
-#define STAT(off) (*(float*) ((char*) resolved + (off)))
-#define AVATAR_ZERO_2 "\0\0"
-#define AVATAR_ZERO_4 AVATAR_ZERO_2 AVATAR_ZERO_2
-#define AVATAR_ZERO_8 AVATAR_ZERO_4 AVATAR_ZERO_4
-#define AVATAR_ZERO_16 AVATAR_ZERO_8 AVATAR_ZERO_8
-
-#if defined(REBREW_SERVERDE)
-/* The client and server network units use different names for the same fields. */
-#define nt_ConnectionClosed nt_Closed
-#define nt_SendBuffer nt_SendCmd
-#define nt_CloseClientConnection nt_Disconnect
-#define nt_FlushSend nt_Send
-#endif
-
-#if !defined(REBREW_SERVER)
-#define CM_EXEC_EXIT_HANDLER ((int) main_RunGameLoop)
-#define CM_EXEC_DISPATCH_TABLE ((int) cm_CommandDispatchTable)
-/* Packet type 6 (trace end); no cmdt_ constant evidenced in command_ids.h. */
-#define CM_TRACE_END_TYPE 6
-#endif
-
-#if defined(REBREW_SERVERDE)
-/* g_alchemy_one/g_alchemy_half declared in game_data.h. */
-#define ai_DifficultyRate g_alchemy_half
-#define ai_DifficultyFactor g_alchemy_one
-#endif
-
-#if !defined(REBREW_LEGACY_SERVER_LAYOUT)
-#define RAW_PACKET_ALLOC_TAG "tmp"
-#endif
-
-#if defined(REBREW_SERVERDE)
-#define CM_GAME_CLOCK ((pos14_7f4c00*) &gm_CurrentYear)
-#endif
-
-#if !defined(REBREW_SERVER)
-#define CM_GAME_CLOCK (&gm_GameTime)
-#endif
-
-#if defined(REBREW_SERVERDE)
-#define cm_LastCrimeId cm_NextCrimeId
-#endif
-
-#if !defined(REBREW_SERVER)
-/* Dispatch 0x2e -> cm_ExWalkToDummyAction (table at 0x68a9e0+0x2e*4). */
-#define cmdt_EX_WALK_TO_DUMMY_ACTION 0x2e
-/* Dispatch 0x3f -> cm_ExSetMarktSlot (ledger 2323). */
-#define cmdt_EX_SET_MARKT_SLOT 0x3f
-/* Opcode 0x41; cmdt_UPDATE_ECONOMY_STATS belongs in command_ids.h. */
-#define cmdt_UPDATE_ECONOMY_STATS 0x41
-/* Dispatch 0x58 -> cut_RemoveCutsceneCommand (ledger 1897). */
-#define cmdt_REMOVE_CUTSCENE 0x58
-#endif
-
-#if defined(REBREW_SERVERDE)
-/*
- * Ghidra decompilation reference:
- * /+ WARNING: Unknown calling convention -- yet parameter storage is locked * / * / *
- *    Origin: GAME
- *    Size: 6B
- *    CFlags:
- *    Symbol: _RejectCommand
- *    Files: DieGildeAddOn/command/command.c * /
- *
- * int cm_RejectCommand(void)
- *
- * {
- *   return 1;
- * }
- */
-#define CM_LOAD_TAG "cm_LoadBuf"
-#endif
-
-#if !defined(REBREW_SERVER)
-#define CM_LOAD_TAG str_cm_LoadBuf
-/* The native call passes the age as a word; game_data.h declares an int. */
-#define CM_ALLOC_CLIENT_SPIELER                                                                                        \
-	((unsigned short (*)(unsigned int, int, int, unsigned short, int, unsigned int, unsigned int, unsigned int))       \
-		 gm_AllocClientSpieler)
-/* Execution handler: modifies a character's desire/need stat.
- * Resolves the entity, then adds each float delta from the command
- * payload to the corresponding stat slot, clamping to
- * [0.0, 1000.0].
- *
- * Byte-match note: RELOC, 214/214.  Four shapes are load-bearing:
- *   1. Address the slot by byte offset off `resolved` rather than
- *      caching a `float*`.  `resolved` is address-taken, so the target
- *      reloads it per use and addresses as [ecx+reg] with the scaled
- *      offset in ecx (`lea ecx,[eax+eax*2+0x24]` + `shl ecx,2`).
- *   2. Load the payload float into a local before computing the
- *      offset.  That emits `fld [edx]` ahead of `fadd [ecx+eax]`,
- *      matching the target; `STAT(off) += *(float*)src` inline instead
- *      emits `fld [slot]` + `fadds -4(src)` in the other order.
- *   3. Spell the clamp as an explicit goto chain over a `double` join
- *      temp, with the two early tests jumping forward to the shared
- *      min-recheck block and the max-const block placed between them
- *      and the store.  That is the target's own layout: it falls
- *      through the second test into the min recheck and reaches the
- *      1000.0 load only by the `je` taken from that test.
- *   4. Both early tests must branch to the same label.  Any expression
- *      form of the same predicate (`||` with a nested ternary, its De
- *      Morgan dual, `&&` with the bounds negated, `>=` compares,
- *      operand-swapped `||`, if/else with a `float` or `double` join
- *      temp, goto layouts placing the max block last) leaves msvc6 free
- *      to pick its own block order and lands on 188/214 at the exact
- *      214-byte size, with the two branch polarities inverted.  Only
- *      the goto chain below pins the order.
- *
- * Note the symbol names are reversed relative to their values: the
- * constant at 0x10025698 (0.0) is 0.0 and 0x10025690
- * (1000.0) is 1000.0. */
-#define MIN(a, b) ((a) < (b) ? (a) : (b))
-#define MAX(a, b) ((a) < (b) ? (b) : (a))
-#define REL_MAX(a, b) (((a) > (b)) ? (a) : (b))
-#define REL_MIN(a, b) (((a) < (b)) ? (a) : (b))
-#define REL_FLOOR(a, b) (((a) >= (b)) ? (a) : (b))
-/* SIZE 0xf8 */
-/* The text follows the request. */
-#define cm_MessageBoxText ((char*) &cm_IncomingPacketData[sizeof(CM_EVENT_REQUEST)])
-#define ADDR_79CD44 ((int) gm_EntitySlotTable + 0x4)
-#define ADDR_71DA90 ((int) &gm_LocalPlayerSlot)
-#define ADDR_71C1A4 ((int) &main_FrameCountdownTicks)
-#endif
-
-#if defined(REBREW_GOLD)
-#define CHR_DUMMY_SCENE_STRIDE 992
-#endif
-
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
-#define CHR_DUMMY_SCENE_STRIDE 988
-#endif
-
-#if defined(REBREW_GOLD)
-#define PATHGRID_STRIDE 248
-#endif
-
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
-#define PATHGRID_STRIDE 247
-#endif
-
-#if !defined(REBREW_SERVER)
-#define MINF(a, b) ((a) < (b) ? (a) : (b))
-#define MAXF(a, b) ((a) > (b) ? (a) : (b))
-/* 0x100256cc: stat lower bound, 0.0 */
-/* Execution handler: modifies a character stat by index.
- * Reads entity ID, stat index, and delta from the command
- * payload. Applies change with clamping via gm_MapEntityStatRange.
- *
- * RELOC 159/159. The head tests the raw (float)(int)(...) expression and the
- * local is assigned only at the retest; assigning it before the head makes
- * the retest's condition textually identical to the first head test, so the
- * compiler folds the `<` retest away and its mask reads 0x41 (52-58 at obj
- * 167-179 for every `<` spelling tried). Comparing the just-computed value
- * in the head against the local in the retest breaks the identity, and the
- * `<` retest survives with `test ah,1`. A `v >= _g_stat_min` retest scores
- * 159/159 too but compares the wrong global (stores max for min < v < max);
- * the float slots here resolve to the reference's own globals, gm_CharacterStatScale
- * (252.0) and 0.0f (0.0), verified against the .obj relocations.
- * Prior full dead-end log in .scratch/a0_baseline2.c. */
-/* The servers link this constant by name; the clients hold it as a literal. */
-#define gm_CharacterStatScale 252.0f
-/* The servers link these constants by name; the clients hold them as literals. */
-#define g_const_42_0 42.0f
-#endif
+#define gv_SlotWorkerCount(worktype, index) (g_field_worker_count_wt##worktype[(index)])
 
 #if defined(REBREW_SERVER)
 #define gv_BuildingStatCount(e) cm_GetBuildingStatCount((unsigned char*) (e))
-#endif
-
-#if !defined(REBREW_SERVER)
+#define gv_ValidateDispatch(entity, cmd) gv_SpawnEntities((entity), *(int*) ((char*) (cmd) + 0x13))
+#define GV_ADDON_CLIENT 0
+#else
 #define gv_BuildingStatCount(e) cm_GetBuildingSlotCount((unsigned char*) (e))
+#define gv_ValidateDispatch(entity, cmd) gm_AssignBuildingResidents((entity), *(int*) ((char*) (cmd) + 0x13))
+#define GV_ADDON_CLIENT 1
+#define MAXV(a, b) (((a) > (b)) ? (a) : (b))
+#define MINV(a, b) (((a) < (b)) ? (a) : (b))
 #endif
-#define gv_SlotWorkerCount(worktype, index) (g_field_worker_count_wt##worktype[(index)])
 
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)
 #define gv_SlotTable (g_slot_table)
 #define gv_SlotTableEnd ((char*) gm_CityEntity)
-#endif
-
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
-#define gv_SlotTable (gm_EntitySlotTable)
-#define gv_SlotTableEnd (gm_CityEntity)
-#endif
-
-#if defined(REBREW_SERVER) || defined(REBREW_GOLD)
-/* 189 4-byte entries per object type; only the low word of each entry is read. */
-/* Extends a production slot's remaining time: resolves the building's
- * entity, verifies the grave slot, then adds the building's production
- * time to the slot and accumulates the produced goods. */
 #define gv_ExtendValidGrave(grave_id) ((char*) &g_slot_table + (grave_id) * 0x21c != (char*) gm_CityEntity)
 #define gv_ExtendType(field_id) (g_entity_type_table[(field_id) + (field_id) * 588])
-#endif
-
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
-#define gv_ExtendValidGrave(grave_id) (gm_EntitySlotTable + (grave_id) * 0x21c != gm_CityEntity)
-#define gv_ExtendType(field_id) (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(field_id)].category)
-#endif
-
-#if defined(REBREW_SERVER) || defined(REBREW_GOLD)
 #define gv_ValidateValidGrave(grave_id) ((char*) &g_slot_table + (grave_id) * 0x21c != (char*) gm_CityEntity)
 #define gv_ValidateType(field_id) (g_entity_type_table[(field_id) + (field_id) * 588])
-#endif
-
-#if defined(REBREW_SERVER)
-#define gv_ValidateDispatch(entity, cmd) gv_SpawnEntities((entity), *(int*) ((char*) (cmd) + 0x13))
-#endif
-
-#if !defined(REBREW_SERVER)
-#define gv_ValidateDispatch(entity, cmd) gm_AssignBuildingResidents((entity), *(int*) ((char*) (cmd) + 0x13))
-#endif
-
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
+#else
+#define gv_SlotTable (gm_EntitySlotTable)
+#define gv_SlotTableEnd (gm_CityEntity)
+#define gv_ExtendValidGrave(grave_id) (gm_EntitySlotTable + (grave_id) * 0x21c != gm_CityEntity)
+#define gv_ExtendType(field_id) (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(field_id)].category)
 #define gv_ValidateValidGrave(grave_id) (gm_EntitySlotTable + (grave_id) * 0x21c != gm_CityEntity)
 #define gv_ValidateType(field_id) (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(field_id)].category)
-#define GV_ADDON_CLIENT 1
-#endif
-
-#if defined(REBREW_SERVER) || defined(REBREW_GOLD)
-#define GV_ADDON_CLIENT 0
+#define g_entity_slot_table ((unsigned int*) (gm_TownTable + 0x54))
 #endif
 
 #if defined(REBREW_SERVERDE)
 /* The German server compiles it too; LINK counts its relocations. */
 #define flt_0_0 0.0f
-#endif
-
-#if !defined(REBREW_SERVER)
-#define MAXV(a, b) (((a) > (b)) ? (a) : (b))
-#define MINV(a, b) (((a) < (b)) ? (a) : (b))
-#endif
-
-/* SIZE 0x30 */
-typedef struct copy_12_dwords {
-	uint data[12];
-} copy_12_dwords;
-
-/* SIZE 0x10 */
-typedef struct coords_16 {
-	int data[4];
-} coords_16;
-
-typedef int (*dispatch_fn)(unsigned char*);
-
-#pragma pack(push, 1)
-/* SIZE 0x99 */
-typedef struct ChainNode {
-	unsigned char cmd; /* +0x00 */
-	char pad[0x94];
-	struct ChainNode* next; /* +0x95 (unaligned) */
-} ChainNode;
-
-#if !defined(REBREW_SERVER)
-/* Queue links share CLIENT_QUEUED_PACKET offsets 0x91 and 0x95. */
-typedef struct CM_QUEUE_NODE_99 {
-	unsigned char type;
-	char pad[0x90];
-	struct CM_QUEUE_NODE_99* prev;
-	struct CM_QUEUE_NODE_99* next;
-} CM_QUEUE_NODE_99;
-
-#endif
-#pragma pack(pop)
-
-#if !defined(REBREW_LEGACY_SERVER_LAYOUT)
-typedef struct {
-	int v[12];
-} ALLOC_RAUM_BLK;
-
-#endif
-#pragma pack(push, 1)
-
-#if !defined(REBREW_LEGACY_SERVER_LAYOUT)
-typedef struct {
-	unsigned char type;
-	char pad0[0x13];
-	unsigned short id;
-	int value;
-	unsigned short extra;
-	int has_blk;
-	ALLOC_RAUM_BLK blk;
-	char pad2[0x4c];
-} ALLOC_RAUM_MSG;
-
-#endif
-#pragma pack(pop)
-
-#if !defined(REBREW_LEGACY_SERVER_LAYOUT)
-typedef struct PKT99_PAYLOAD {
-	unsigned char b[0x80];
-} PKT99_PAYLOAD;
-
-#endif
-
-#if !defined(REBREW_SERVER)
-typedef struct {
-	int v[6];
-} CM_AHM_COMMAND_BODY;
-
-typedef struct CM_LOAD_CHUNK_BODY {
-	int v[0x20];
-} CM_LOAD_CHUNK_BODY;
-
-typedef struct {
-	short words[7];
-} stamp14;
-
-typedef struct {
-	short s;
-	char c;
-} THEMA_PREDIGT_EXTRA;
-
-/* Position components read as floats by ch_SetPosition on the receive side. */
-typedef struct CM_CHARACTER_POSITION_VEC3 {
-	float x;
-	float y;
-	float z;
-} CM_CHARACTER_POSITION_VEC3;
-
-#endif
-#pragma pack(push, 1)
-
-#if !defined(REBREW_SERVER)
-typedef struct CH_START_MOVEMENT_PACKET {
-	unsigned char type;
-	unsigned short packet_size;
-	unsigned char sender_connection_slot;
-	int status_slot_index;
-	int command_tick;
-	int next_fragment_tick;
-	int who;
-	int key;
-	int target;
-	unsigned char mode;
-	char name[0x20];
-	char text[0x20];
-	char rest[0x3c];
-} CH_START_MOVEMENT_PACKET;
-
-#endif
-#pragma pack(pop)
-
-#if !defined(REBREW_SERVER)
-typedef struct {
-	float v[4];
-} FLOAT4_PACK;
-
-/* SIZE 0x10 */
-typedef struct {
-	float v[3];
-} FLOAT3_PACK;
-
-typedef struct CM_ELECTION_TRADE_BODY {
-	int v[5];
-} CM_ELECTION_TRADE_BODY;
-
-typedef struct {
-	int code;
-	int entity_id;
-	int unknown_8;
-} CM_JOIN_LEAVE_ELECTION_BODY;
-
-typedef struct {
-	int v[0xa];
-} SCHEDULER_STATE_CMD;
-
-typedef struct {
-	int v[0x12];
-} CUTSCENE_READY_BODY;
-
-#endif
-#pragma pack(push, 1)
-
-#if !defined(REBREW_SERVER)
-typedef struct {
-	int entity_id;
-	unsigned char first_office_kind;
-	unsigned char second_office_kind;
-	int cost;
-} OFFICE_SWAP_BODY;
-
-#endif
-#pragma pack(pop)
-
-#if !defined(REBREW_SERVER)
-typedef struct CM_ALLOC_ALCHEMIST_BODY {
-	int payload[9];
-} CM_ALLOC_ALCHEMIST_BODY;
-
-typedef struct CM_ADJUST_RESOURCE_SLOTS_BODY {
-	int v[0x20];
-} CM_ADJUST_RESOURCE_SLOTS_BODY;
-
-#endif
-#pragma pack(push, 1)
-/* SIZE 0xe */
-typedef struct war_event_fields {
-	int f0;
-	int f4;
-	int f8;
-	unsigned short fc;
-} war_event_fields;
-
-#pragma pack(pop)
-
-#if !defined(REBREW_SERVER)
-/* SIZE 0x30 */
-typedef struct {
-	int d[12];
-} CM_GEB_BUILDING_INIT;
-
-typedef struct {
-	char pad[0x10];
-	unsigned short entity_id;
-} CM_FREE_ENTITY_CMD;
-
-#endif
-#pragma pack(push, 1)
-
-#if !defined(REBREW_SERVER)
-typedef struct CM_TRANSFER_CURRENCY_CMD {
-	char packet_header[0x10];
-	int destination_entity_id;
-	int source_entity_id;
-	int next_entity_id;
-	unsigned char slot_kind;
-	int amount;
-} CM_TRANSFER_CURRENCY_CMD;
-
-#endif
-#pragma pack(pop)
-
-#if !defined(REBREW_SERVER)
-typedef struct {
-	float a;
-	float b;
-	float c;
-} tri12;
-
-#endif
-#pragma pack(push, 1)
-
-#if !defined(REBREW_SERVER)
-/* Relation-matrix command body at +0x10: source/target ids, delta, kind,
- * float factor and mode. Offsets and widths are the indexed reads below. */
-typedef struct {
-	char command_prefix[0x10];
-	int source_id;
-	int target_id;
-	int delta;
-	int kind;
-	float factor;
-	int mode;
-} CM_RELATION_MATRIX_CMD;
-
-#endif
-#pragma pack(pop)
-
-#if !defined(REBREW_SERVER)
-typedef Msg_aed340 CM_EVENT_REQUEST;
-
-#endif
-#pragma pack(push, 1)
-
-#if !defined(REBREW_SERVER)
-/* Chain handler: writes the next sequential chain ID at packet offset 0x10, then increments the global counter. */
-typedef struct HE_HDR14 {
-	int x0;
-	int x4;
-	int x8;
-	short xc;
-} HE_HDR14;
-
-#endif
-#pragma pack(pop)
-#pragma pack(push, 2)
-
-#if !defined(REBREW_SERVER)
-/* 14-byte packed time stamp used by the set-time message. */
-typedef struct {
-	int day;
-	int minute;
-	int second;
-	unsigned short hour;
-} Stamp;
-
-#endif
-#pragma pack(pop)
-
-#if !defined(REBREW_SERVER)
-/* SIZE 0x2d */
-typedef struct Straftat {
-	int id;
-	char pad04[0x12];
-	int f16;
-	char pad1a[0x13];
-} Straftat;
-
-/* SIZE 0xc */
-typedef struct Area {
-	unsigned int a;
-	unsigned int b;
-	unsigned int c;
-	unsigned int d;
-} Area;
-
-struct cut_4c9d10 {
-	int f0;
-	int time;
-	int ready;
-	int fc;
-	int id;
-	int rest[210];
-};
-
-#endif
-#pragma pack(push, 1)
-
-#if !defined(REBREW_SERVER)
-/* SIZE 0xb, block copied to a record at +0xf0 */
-typedef struct {
-	int a;
-	int b;
-	short c;
-	char d;
-} TLBLK11;
-
-#endif
-#pragma pack(pop)
-
-#if !defined(REBREW_SERVER)
-/* 18-byte block copied to record at +0xf0. */
-typedef struct {
-	int a;
-	int b;
-	int c;
-	int d;
-	short e;
-} TLBLK18;
-
-struct BUILDING_SLOT_LIMITS {
-	unsigned short capacity;
-	short pad2;
-	int pad4;
-};
-
-typedef struct {
-	unsigned char kind;
-	char name;
-	char unknown002[0x245];
-	unsigned char level, max_level;
-	char unknown249[4];
-} BUILDING_UPGRADE_PROTO;
-
-/* SIZE 0x10 */
-typedef struct CM_WORKPLACE_COORDS {
-	int data[4];
-} CM_WORKPLACE_COORDS;
-
-#endif
-#pragma pack(push, 1)
-
-#if !defined(REBREW_SERVER)
-/* Execution handler: assigns the office described by the command
- * payload at offset 0x10 to the requesting player. Returns 1 on
- * success, 0 on failure. */
-/* Command reply: status bytes at +0/+1, result word at +6 (zeroed here). */
-typedef struct {
-	char code;
-	char subcode;
-	char pad_2[4];
-	int result;
-} CM_COMMAND_REPLY;
-
-#endif
-#pragma pack(pop)
-
-#if !defined(REBREW_SERVER)
-/* Round-536: ascending REF VA decl order (R521/R531–R535 mid-pocket lever; 2-string cluster). */
-struct ALLOC_CHAR_RECORD {
-	char pad0[2];
-	char kind;
-	char pad3;
-	int id;
-	char pad8[0x164];
-	int owner;
-	char pad170[0xac];
-};
-
-#endif
-#pragma pack(push, 1)
-
-#if !defined(REBREW_SERVER)
-/* Sub-record at CH_CHARACTER_RECORD.f_128; only +0xf0/+0xf4 evidenced here. */
-typedef struct CH_SUB_RECORD_VIEW {
-	unsigned char pad_0[0xf0];
-	int count_f0;
-	char* entries_f4;
-} CH_SUB_RECORD_VIEW;
-
-#endif
-#pragma pack(pop)
-
-#if !defined(REBREW_SERVER)
-typedef struct {
-	char pad[0x10];
-	int action;
-	int character_id;
-	int building_id;
-} CM_JOIN_LEAVE_ELECTION_CMD;
-
-typedef struct {
-	char pad[0x10];
-	int action;
-	int buyer_id;
-	int building_id;
-	int good_id;
-	int amount;
-} CM_ELECTION_TRADE_CMD;
-
-/* The war handlers use the complete object layout. */
-/* Command and building declarations. */
-typedef struct {
-	short v[7];
-} CM_WAR_EVENT_STAMP;
-
 #endif
 
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
@@ -778,7 +96,6 @@ typedef struct SCORED_RECORD {
 	unsigned char score_components[5];
 	char tail[0x1b];
 } SCORED_RECORD;
-
 #endif
 
 #if !defined(REBREW_LEGACY_SERVER_LAYOUT)
@@ -787,10 +104,9 @@ typedef struct {
 	int id;
 	char pad[0x40];
 } GV_FIELD_WORKER;
-
 #endif
-#pragma pack(push, 1)
 
+#pragma pack(push, 1)
 #if !defined(REBREW_SERVER)
 /* Slot command, dispatched by its first field: 0 bury, 1 rent, 2 extend,
  * 3 set holder, 4 activate a section, 5 change the condition, 6 add residents. */
@@ -833,406 +149,79 @@ typedef struct PoolEntry5 {
 	int a;
 	char b;
 } PoolEntry5;
-
 #endif
+
 /* 4-byte value plus its trailing flag byte, copied as one 5-byte unit. */
 /* SIZE 0x5 */
 struct slot_tail {
 	int value;
 	char flag;
 };
-
 #pragma pack(pop)
 
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
-struct Figure;
-
-#endif
-
 unsigned short* gm_QueryEntities(int, int, int, ...);
-extern char* txt_TextEntries[];
-ushort gm_AllocSpieler(uint, int, int, ushort, int, uint, uint, uint);
-char* gm_AllocGebaeude(uchar, unsigned short);
 int gm_AddObjekt(int, int, int);
-double eval_ObjektPreis2Credits(uint, int);
-int gm_EntityAccumulate(void*);
 int gm_SubObjectNoKill(int, int, int);
-int gm_RemoveLinkedNodeById(int*, int);
-ushort* sim_StartEntityQueryByType(uchar*);
-int* gm_GetEquippedCombatGear(int);
-int sim_PriorityUpdate(char*, char*);
-int ahm_ResetEntityState(char*);
-int gm_ChangePlayerIdentityImpl(int, int);
-int gm_GetStorageSlotCapacity(char*, int);
-int gm_RemoveObjectWrapper(int, uint);
-int cm_ChkCommandType();
-int cm_MarkAndReturn();
-int cm_RejectCommand();
-int cm_ExAllocRaum();
-int cm_ExAllocSpieler();
-int cm_ExAllocClientSpieler();
-int cm_ExChangePlayerIdentity();
-int cm_ExFree();
-int cm_ExMoveCredits();
-int cm_ExTransferCurrencyNoKill();
-uint cm_ExSellObjekt(char*, uchar*);
-int cm_ExProdObjekt();
-int cm_ExMoveObjekt();
-int cm_ExClearLagerslot();
-int cm_ExAllocObjekt();
-int cm_ExChangeAttribute();
-int cm_ExSetAttribute();
-int cm_ExChangeDesire();
-int cm_ExChangeBits();
-int cm_ExChangeFloat();
-int cm_ExCopyEntityData();
-int cm_ExSetHE();
-int cm_ChainNoop();
-int cm_ExSysMessage();
-int cm_ExRemoveSpieler(char*, char*);
-int cm_ExAddStraftat();
-int cm_ExAllocCutscene();
-int cm_ExRemoveLinkedObject();
-int cm_ChainRecordLookup();
-int cm_ExAllocThemaPredigt();
-int cm_ExSetGebBesitzer();
-int cm_ExSetWohnsitz();
-int cm_ExSetGebUpgrade();
-int cm_ExDestroyBuilding();
-int cm_ExEmployWorker();
-int cm_ExAssignOffice();
-int cm_ExExecuteOffice();
-int cm_ExAllocCharacter();
-int cm_ExKillTransporter();
-int cm_ExCondWrite();
-int cm_ExCreateGeb();
-int cm_InitDefaultResponse();
-int cm_ExElectionOrTrade();
-int cm_ExJoinLeaveElection();
-int cm_ExCondWrite2();
-int cm_ChkEntityLookup();
-int cm_ExCutsceneReady();
-int cm_ExModifyHealth();
-int cm_ExModifyStamina();
-int cm_ExSimCommand();
-int cm_ExModifyStat();
-int cm_ExAllocWarEvent();
-int cm_DispatchProduction();
-int cm_DispatchMoveSlot();
-int cm_ExAllocGraveyardWorker();
-int cm_ExAllocAlchemist();
-int cm_ExSimSpecialAction();
-
-#if !defined(REBREW_LEGACY_SERVER_LAYOUT)
-void cm_RequestSysMessage(char kind, char* data);
-extern void main_RunGameLoop(int skipBuildingInit);
-int gm_CompareGameTime(pos14_7f4c00* first_time, pos14_7f4c00* second_time);
-#endif
-
-#if !defined(REBREW_SERVER)
-void main_ExitToFrameHandler(int);
-int gm_FindAndReserveEntity(int a, int b, int c);
-void* gm_FindAvailableResidence(int a, int b);
-int cm_PollCommandQueue(void);
-void gm_KillSpieler(int entity_id, int flag);
-#endif
-
-#if !defined(REBREW_SERVER)
-int gm_CheckEntityType(char*);
-char* gm_SetupEntityQuery(char*);
-int amt_ValidateOfficeRequest(char*);
-int d2_IsPrivilegeMessageEnabled(int);
-void* evt_FindScriptById(int);
-int evt_RequestScriptExit(char*);
-CUTSCENE_RECORD* cut_FindCutsceneById(int id);
-void d3_SelectSceneContext(int a, int b);
-char* ch_CreateAction(char*, int, ...);
-int ch_FindCharacterByName(void* name);
-int init_EnsureObjektSceneContext(char*);
-int init_AllocateGebaeudeSceneSlot(char*);
-void d3_UpdateEntityTextureVariant(char*);
-void d3_TransformPoint(char*, char*, char*);
-char* init_SpawnBuildingCharacter(int, int, int, int, int);
-int d3_GetContextIndex(int);
-char* ch_UseGate(char*, char*, char*, int, int, int);
-char* d3_FindSceneObjectByPtrOrName(char*, int, int, char*);
-/* tp_ch_PathGrid is a byte array of 0x3dc-byte (GOLD 0x3e0) scene-context slots; slot k is at byte offset k*stride*4, not a char* array. */
-int ch_QueuePlayAnimation(int, char*, int);
-#endif
-void gm_SetBuildingWorkerLimits(uchar*);
-
-#if !defined(REBREW_SERVER)
-void gm_InitBuildingStartingGoods(unsigned char*);
-int vfs_ResolvePath(char* path, int a, int b, char* out);
-int d3_LoadObjectFile(char* path, void* stream, char* parent);
-void d3_TransformDirection(char*, float*, float*);
-void d3_SetNodePosition(int h, void* p);
-void d3_SetObjectRotation(int h, void* p);
-void d3_RemoveSubTreeFromCellTree(int, int*);
-EVT_SCRIPT_RECORD* evt_LoadGfxScript(int);
-void evt_CallScriptFunction(char*, int, ...);
-void d3_CreateEntityFlagPennant(void* p);
-int gm_GetSeason(char*);
-void d3_ApplySeasonTextureSet(int);
-char d3_TraverseSceneObjects(char*, char*, unsigned int, void (*)(char*));
-void d3_VisitSceneObjects(int a, int b, int c, int d, void* out);
-void gm_UpdateBuildingSmokeEffect(char*);
-char* gm_FindBuildingPrimarySlot(ushort*);
-char* d3_CreateSceneModelObject(int, float*, float*, char*);
-void gm_UpdateCityEconomyStats(void*);
-void gm_UpdateResidenceOwnerDecor(unsigned char*);
-void ch_AssignHeadIcon(unsigned short*);
-int* gm_FindOrCreateEntitySlot(char*, char*);
-void he_NotifyPlotSlotPurchase(ENTITY_SLOT*, ENTITY_SLOT*, int, int);
-void gm_HandleAllianceCommand(int a, int b, int c, int d);
-void cut_SyncEntityTransform(ENTITY_SLOT*, float*, float*, int);
-void cut_CancelActorActions(void*);
-int gm_DispatchDisasterCommand(void*);
-int cm_ChkCutsceneReady();
-#endif
-void amt_ReleaseEntityOffices(int, int);
-
-#if !defined(REBREW_SERVER)
-int amt_SwapOfficeOccupants(unsigned char*);
-#endif
-unsigned int gv_ExtendProductionTime(uint32_t*);
-uint ahm_ExAllocAlchemist(void*);
-int ahm_ApplyColorComponent(char*, char*);
-int ahm_AllocateEntitySlot(int obj, int tgt, int src);
-extern int cm_NextCrimeId;
-int cm_ChkMoveCredits();
-int cm_ChkSellObjekt();
-int cm_ChkChangeAttribute();
-int cm_ChkChangeBits();
-int cm_ChkSetGebBesitzer();
-int cm_ChkOfficeCandidate();
-int cm_ValidateGeneric();
-int cm_ChkElectionOrTrade();
-int cm_ChkJoinLeaveElection();
-
-#if !defined(REBREW_SERVER)
-/* The client runs its own handler for each packet. */
-int ahm_DispatchCommand();
-int cm_AllocateLoadBuffer();
-int cm_AppendLoadChunk();
-int cm_ApplyFieldDeltaPacket();
-int cm_ChkClientElectionOrTrade();
-int cm_ChkClientSellObjekt();
-void cm_ChkGraveyardTransfer();
-int cm_ChkOfficeCandidateGold();
-int cm_ClientExAllocAlchemist();
-int cm_ClientExChangeFloat();
-int cm_ClientExElectionOrTrade();
-int cm_ClientExEmployWorker();
-int cm_ClientExExecuteOffice();
-int cm_ClientExJoinLeaveElection();
-int cm_ClientExMoveCredits();
-int cm_CreateGebaeude();
-int cm_DispatchGraveyardCommand();
-int cm_ExAddCutsceneParticipant();
-int cm_ExAdjustResourceSlots();
-int cm_ExAdvanceGameTick();
-int cm_ExAllocObjektCmd();
-int cm_ExAssignResidence();
-int cm_ExBlockCharacter();
-int cm_ExBroadcastChatMessage();
-int cm_ExCancelCharacterActions();
-int cm_ExChangePlayerHe();
-int cm_ExChrGotoBuilding();
-int cm_ExChrGotoSceneObject();
-int cm_ExChrWalkToDummy();
-int cm_ExClearEvidenceLink();
-int cm_ExClearObjektResources();
-int cm_ExClearStorageSlot();
-int cm_ExCreateAction0x38();
-int cm_ExCreateCutsceneCharAction();
-int cm_ExCreateCutsceneEntry();
-int cm_ExCreateEvent();
-int cm_ExDestroyEntityCharacter();
-int cm_ExDisasterCommand();
-int cm_ExDispatchCutsceneAction();
-int cm_ExDispatchSlotNCt();
-int cm_ExExitToFrameLoop();
-int cm_ExExitToMainFrame();
-int cm_ExFreeEntity();
-int cm_ExGebUpgrade();
-int cm_ExLinkEvidence();
-int cm_ExMarktSlotDelta();
-int cm_ExModifyEntityFieldBits();
-int cm_ExModifyEntityLevel();
-int cm_ExPlayCharacterAnimation();
-int cm_ExReduceLifespan();
-int cm_ExRemoveCutsceneParticipant();
-int cm_ExRemoveStraftat();
-int cm_ExReplaceCharacterModel();
-int cm_ExSendCutCommand51();
-int cm_ExSendCutInfo();
-int cm_ExSetCutsceneState();
-int cm_ExSetEntityLevel();
-int cm_ExSetEntityRoute();
-int cm_ExSetLaw();
-int cm_ExSetMarktSlot();
-int cm_ExSpawnBuildingCharacter();
-int cm_ExStopEntityScript();
-int cm_ExSwapEntityModel();
-int cm_ExTransferCurrency();
-int cm_ExUpdateBuildingSmoke();
-int cm_ExUpdateCharacterSubRecord();
-int cm_ExUpdateCityEconomy();
-int cm_ExUpdateCutsceneEntitySlot();
-int cm_ExUpdateRelationMatrix();
-int cm_ExUpdateResidenceDecor();
-int cm_ExUpdateStraftatState();
-int cm_ExUpdateWarEvent();
-int cm_ExUpgradeBuilding();
-int cm_ExUseGate();
-int cm_ExWalkToDummyAction();
-int cm_OrCommandFlags();
-int cm_SetCharacterPosition();
-int cm_ValidateAttributeDelta();
-int cm_ValidateOfficeCandidateCmd();
-int cut_RemoveCutsceneCommand();
-int lb_DispatchLobbyCommand();
-int plt_ExecutePlantSlotCommand();
-#endif
-void gm_AssignBuildingOwner(char*, uint, uint);
-int gm_GetBuildingSlotLimits(int, int*);
-void gm_AllocBuildingDefaults(uchar*);
-int cm_ChkCutsceneReady(char*);
-uint gv_ExAllocGraveyardWorker(void*);
-void ahm_SearchAndSet(void*, void*);
-void ahm_FireEntityAndCleanup(void*, void*, void*);
-void ahm_ClampFloatValue(void*, void*);
-
-#if !defined(REBREW_SERVER)
-char* he_CreateEventFromRequest(CM_EVENT_REQUEST*);
-HE_ACTION* he_StartHandlungSearch(int, ...);
-int tb_IsCallbackPaused(void* fn);
-int tb_SetCallbackPaused(void* fn, int flag);
-void d3sm_Rebuild(int a, int b);
-void d2_ShowStatusBanner(char* a);
-void gm_IncrementMissionActionCount(char*, int);
-void gm_AddNeighborhoodLawEffect(int, char, unsigned int*, unsigned int*);
-void cm_CrimeGridCellToWorld(unsigned int, unsigned int, Area*);
-HE_ACTION* he_fn_Handlung(void);
-void he_NotifyCrimeRecorded(char*, char*);
-/* Execution handler: resolves a building by ID, deallocates its contents with gm_FreeGebaeude and
- * removes it from the game world. */
-void lc_GetBauplatzPrefix(int id, char* dst);
-int lc_GetGebaeudeBauplatz(char* name, void* p);
-int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg);
-#endif
-
-#if defined(REBREW_GOLD)
-/* game_data.h declares this for the other clients only. */
-void d3_UpdateObjectLighting(char*);
-#endif
-
-#if !defined(REBREW_LEGACY_SERVER_LAYOUT)
-void cm_SendCommandQueueInit(void);
-int cm_EnqueueCommand(char* src);
-void cm_RecycleCommandQueueNode(char* node);
-#endif
-int cm_CheckCommandGroup(char* cmd_payload);
-
-#if !defined(REBREW_LEGACY_SERVER_LAYOUT)
-int cm_AllocateLoadBuffer(void* packet, char* reply);
-int cm_AppendLoadChunk(char* src, char* out);
-#endif
-
-#if defined(REBREW_SERVER) || defined(REBREW_GOLD)
-int cm_ExKillSpieler(int cmd);
-#endif
-
-#if !defined(REBREW_SERVER)
-int cm_GetBuildingStatCount(uchar* cmd);
-#endif
-
-extern int (*cm_CommandDispatchTable[106])(unsigned char* pkt, int param);
-
-#if !defined(REBREW_LEGACY_SERVER_LAYOUT)
-extern char* cm_LoadBuf;
-#endif
-
-#if !defined(REBREW_SERVER)
-extern char str_cm_LoadBuf[];
-#endif
-extern const int g_field_worker_count_wt1[4];
-extern const int g_field_worker_count_wt2[4];
-
-#if defined(REBREW_SERVER)
-extern int cm_GetBuildingStatCount(unsigned char* entity);
-#endif
-void* gv_FindSlotEntryFiltered(void* filter_arg, void* entity, void* cursor, void* filter, int type);
 int gm_RandomMod(unsigned short range);
+float gm_RandomFloat01(void);
+int vfs_fwrite(void* buf, int elementSize, int elementCount, void* streamCtx);
+int ls_ReadVfsDataChecked(void* outBuffer, int elementSize, int elementCount, void* streamCtx);
+void* gv_FindSlotEntryFiltered(void* filter_arg, void* entity, void* cursor, void* filter, int type);
+void* gv_GetSlotEntry(void* worker, int worktype, unsigned char job);
 int gv_eval_SlotFrei(void* unused, int* entry);
-
-#if !defined(REBREW_SERVER)
-char* gm_FindOrAllocHeadSet(int gender, int age);
-int gv_EnqueueSlotCommand(void*);
-void cm_RequestMoveSlot(void*);
-int cm_SendAllocGraveyardWorker(GV_WORKER_ALLOC_MSG* m);
-void he_NotifyFriedhofEvent08(char*, void*, void*, int, int, int);
-#endif
-/* Frees a 3-field slot: releases the two tracked pointers at
- * +0x1c and +0x20 (if set), then the slot itself. */
-extern void* gv_GetSlotEntry(void* worker, int worktype, unsigned char job);
-
-#if defined(REBREW_SERVER)
-extern int gv_SpawnEntities(void* building, int count);
-#endif
-extern float gm_RandomFloat01(void);
-
-#if !defined(REBREW_SERVER)
-/* Sends a new worker to a graveyard that has room for one. */
-int gv_CanHireGraveyardWorker(unsigned char* building, int* count);
-#endif
+unsigned int gv_ExtendProductionTime(uint32_t*);
+uint gv_ExAllocGraveyardWorker(void*);
+float gv_CalcDecayReduction(char* graveyard);
 
 #if !defined(REBREW_LEGACY_SERVER_LAYOUT)
 /* The German server compiles it too; LINK counts its relocations. */
 void cm_RequestChangeFloat(int id, int kind, float v);
 #endif
-int vfs_fwrite(void* buf, int elementSize, int elementCount, void* streamCtx);
-int ls_ReadVfsDataChecked(void* outBuffer, int elementSize, int elementCount, void* streamCtx);
 
-#if !defined(REBREW_SERVER)
-extern const float gv_GravePlotProgressDecayByType[4];
-extern int cm_ExecCommand(void);
-extern int gv_SendSetGraveOwner(int* a, char* b, int c, int d);
-extern int cm_RequestCopyEntityData(unsigned int targetId, unsigned int sourceId, int value, int mode);
-extern int gv_SendExtendProductionTime(
-	ENTITY_SLOT* slot,
-	int building,
-	int worktype,
-	int slotIndex,
-	short duration,
-	int cost
-);
-extern int gm_GetSeasonTreasury(char* entity, char season);
-extern int cm_SendCopyEntityData(void* msg);
-extern int gv_SendSpawnEntities(int building, int count);
-extern int gm_IsSlotEntryValid();
+#if defined(REBREW_SERVER)
+extern const int g_field_worker_count_wt1[4];
+extern const int g_field_worker_count_wt2[4];
+int cm_GetBuildingStatCount(unsigned char* entity);
+int gv_SpawnEntities(void* building, int count);
+void d3sm_Destroy(int* slot);
+#else
+struct Figure;
+int cm_PollCommandQueue(void);
+int cm_ExecCommand(void);
+int cm_GetBuildingStatCount(uchar* cmd);
+int gv_CanHireGraveyardWorker(unsigned char* building, int* count);
+int gv_UpgradeField(unsigned char* field);
+int gv_ActivateSection(void* cmd);
+int gv_EnqueueSlotCommand(void*);
+int gv_SendSetGraveOwner(int* a, char* b, int c, int d);
+int gv_SendExtendProductionTime(ENTITY_SLOT* slot, int building, int worktype, int slotIndex, short duration, int cost);
+int gv_SendSpawnEntities(int building, int count);
+void cm_RequestMoveSlot(void*);
+int cm_SendAllocGraveyardWorker(GV_WORKER_ALLOC_MSG* m);
+int cm_RequestCopyEntityData(unsigned int targetId, unsigned int sourceId, int value, int mode);
+int cm_SendCopyEntityData(void* msg);
+void he_NotifyFriedhofEvent08(char*, void*, void*, int, int, int);
+char* gm_FindOrAllocHeadSet(int gender, int age);
+int gm_GetSeasonTreasury(char* entity, char season);
+int gm_IsSlotEntryValid();
 int gm_AmountToUnits(int a, unsigned char k);
 int gm_ConvertUnitsToAmount(int a, unsigned char k);
-#endif
-
+int gm_SameEntityId(int* wanted, int* entry);
+char* init_SpawnBuildingCharacter(int, int, int, int, int);
+void ch_AssignHeadIcon(struct Figure*);
 #if defined(REBREW_GOLD)
 extern unsigned char* lpGebaeudeINST;
 #endif
-
-#if !defined(REBREW_SERVER)
-int gm_SameEntityId(int* wanted, int* entry);
-int gv_UpgradeField(unsigned char* field);
+const float gv_GraveOwnerShare[4] = {0.800000011920929f, 0.699999988079071f, 0.6000000238418579f, 0.5f};
+const float gv_GravePlotProgressDecayByType[4] = {15.0f, 12.5f, 10.0f, 7.5f};
+const int gm_PowerOfTwoMasks[4] = {1, 2, 4, 8};
+const int gv_FieldWorkerCapacity[4] = {0, 12, 20, 30};
+const int gv_FieldEntryCapacity[4] = {0, 16, 32, 64};
+const int g_field_worker_count_wt0[4] = {0, 8, 12, 16};
+const int g_field_worker_count_wt1[4] = {0, 4, 6, 8};
+const int g_field_worker_count_wt2[4] = {0, 0, 2, 4};
+const int g_field_worker_count_wt3[4] = {0, 0, 0, 2};
 #endif
-
-#if defined(REBREW_SERVER)
-void d3sm_Destroy(int* slot);
-#endif
-
-#if !defined(REBREW_SERVER)
-int gv_ActivateSection(void* cmd);
-#endif
-float gv_CalcDecayReduction(char* graveyard);
 
 #if defined(REBREW_SERVER)
 int cm_GetBuildingStatCount(uchar* cmd)
@@ -1281,9 +270,7 @@ int cm_GetBuildingStatCount(uchar* cmd)
 	return stat_count;
 }
 
-#endif
-
-#if !defined(REBREW_SERVER)
+#else
 /* cm_GetBuildingStatCount - client (GOLDTL/GOLD) variant.
  * Field spans differ from the server build: the client's stat_count literals
  * are 0x10/0x18/0x20 with +0x10/+8, the server's 0xc/0x12/0x18 with +4/+2.
@@ -1854,9 +841,7 @@ void* gv_FindSlotEntryFiltered(void* filter_arg, void* entity, void* cursor, voi
 	return 0;
 }
 
-#endif
-
-#if defined(REBREW_GOLD)
+#else
 /* ADDRESS: GOLD 0x004ef7c0 */
 /* ADDRESS: GOLDDE 0x004ef7c0 */
 void* gv_FindSlotEntryFiltered(
@@ -2441,9 +1426,7 @@ fail:
 	return 0;
 }
 
-#endif
-
-#if !defined(REBREW_SERVER)
+#else
 /* Upgrades a graveyard field to the next maturity level: allocates a new field slot via
  * gv_AllocGraveyardField, copies the worker data across, then frees the old allocation. Returns the
  * new field data pointer.
@@ -2860,8 +1843,6 @@ void d3sm_Destroy(int* slot)
 	m_FreeTracked((void*) slot);
 }
 
-#endif
-#if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000fda0 */
 int AssignProductionSlot(void* req)
 {
@@ -2930,9 +1911,6 @@ int AssignProductionSlot(void* req)
 	return 0;
 }
 
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
-#define g_entity_slot_table ((unsigned int*) (gm_TownTable + 0x54))
-#endif
 /* ADDRESS: SERVERDE 0x1000ff90 */
 int gv_HireProductionWorker(void* req)
 {
@@ -2995,13 +1973,7 @@ int gv_HireProductionWorker(void* req)
 	return 0;
 }
 #endif
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
-#undef g_entity_slot_table
-#endif
 
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
-#define g_entity_slot_table ((unsigned int*) (gm_TownTable + 0x54))
-#endif
 /* ADDRESS: SERVERDE 0x10010190 */
 /* ADDRESS: GOLDTL 0x004f2880 */
 /* ADDRESS: GOLDDETL 0x004de940 */
@@ -3082,9 +2054,6 @@ unsigned int gv_ExtendProductionTime(uint32_t* building)
 	}
 	return -1;
 }
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
-#undef g_entity_slot_table
-#endif
 
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x10010320 */
@@ -3136,9 +2105,7 @@ int gv_SetGraveHolder(void* a)
 	return 0;
 }
 
-#endif
-
-#if !defined(REBREW_SERVER)
+#else
 /* ADDRESS: GOLDTL 0x004f2a10 */
 /* ADDRESS: GOLD 0x004f0900 */
 /* ADDRESS: GOLDDETL 0x004dead0 */
@@ -3285,9 +2252,7 @@ int gv_ActivateSection(void* cmd)
 	return -1;
 }
 
-#endif
-
-#if !defined(REBREW_SERVER)
+#else
 /* ADDRESS: GOLDTL 0x004f2ba0 */
 /* ADDRESS: GOLD 0x004f0a90 */
 /* ADDRESS: GOLDDETL 0x004dec60 */
@@ -3539,9 +2504,6 @@ void gv_SendMoveSlotEntry(
 	cm_RequestMoveSlot(&message);
 }
 
-#endif
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
-#define g_entity_slot_table ((unsigned int*) (gm_TownTable + 0x54))
 #endif
 /* Moves a graveyard worker's slot entry into the field it currently works in:
  * resolve the command's entity and the worker entity, reject the empty or
@@ -3897,9 +2859,6 @@ fail7:
 	return -7;
 #endif
 }
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
-#undef g_entity_slot_table
-#endif
 
 #if !defined(REBREW_SERVER)
 /* ADDRESS: GOLDTL 0x004f3280 */
@@ -3930,24 +2889,12 @@ int gv_SendAllocGraveyardWorker(char* obj, int fieldId, int slotIndex, int worke
 }
 
 #endif
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
-#define ch_AssignHeadIcon ((void (*)(struct Figure*)) ch_AssignHeadIcon)
-#endif
 /* ADDRESS: GOLD 0x004f1200 */
 /* ADDRESS: GOLDDETL 0x004df3d0 */
 /* ADDRESS: SERVERDE 0x100109b0 */
 /* ADDRESS: GOLDDE 0x004f1200 */
 uint gv_ExAllocGraveyardWorker(void* req)
 {
-	/* The Gold client has the add-on client body too: no log call, and the
-	 * spawn and head-icon calls at 0x4f1556 and 0x4f155c. */
-#if defined(REBREW_GOLD)
-#undef GV_ADDON_CLIENT
-#define GV_ADDON_CLIENT 1
-	struct Figure;
-	char* init_SpawnBuildingCharacter(int, int, int, int, int);
-	void ch_AssignHeadIcon(struct Figure*);
-#endif
 	void* entry;
 	void* entity;
 	void* slot;
@@ -4242,9 +3189,6 @@ fail_ffff:
 	return 0xffff;
 #endif
 }
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
-#undef ch_AssignHeadIcon
-#endif
 
 #if !defined(REBREW_SERVER)
 /* ADDRESS: GOLDTL 0x004f36f0 */
@@ -4564,26 +3508,9 @@ int gv_CanHireGraveyardWorker(unsigned char* building, int* count)
 
 	proto = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*building];
 	if (proto->category != 0x1d) {
-#if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
-		/* Existing English diagnostic inferred from the server log calls. */
-		LogMessageInternal(
-			"D:\\Develop\\DieGildeAddOn\\game\\friedhof_logic.c",
-			__LINE__,
-			"gv_HasGravediggerRoom(): building is no graveyard",
-			1
-		);
-#endif
 		return -1;
 	}
 	if (*(int*) (building + 0x65) == 0) {
-#if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
-		LogMessageInternal(
-			"D:\\Develop\\DieGildeAddOn\\game\\friedhof_logic.c",
-			__LINE__,
-			"gv_HasGravediggerRoom(): no graveyard data",
-			1
-		);
-#endif
 		return -1;
 	}
 	cap = proto->capacity_232 + proto->capacity_231;
@@ -4964,9 +3891,7 @@ float gv_CalcSeanceBonus(char* p)
 	return v + 0.5f;
 }
 
-#endif
-
-#if defined(REBREW_SERVER)
+#else
 #define lpGebaeudePROT g_entity_type_table
 #define gm_EntitySlotTable ((char*) g_slot_table)
 /* clang-format off */
@@ -5025,11 +3950,9 @@ int gv_CanHireGraveyardWorker(unsigned char* building, int* count)
 #endif
 
 #if defined(REBREW_SERVERDE)
-#if defined(REBREW_SERVERDE)
 /* Compile the consecutive client helpers in the German graveyard unit.
  * LINK counts their relocations before discarding their bodies. */
 #define gm_ConvertUnitsToAmount gm_UnitsToAmount
-#endif
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include <math.h>
@@ -5069,13 +3992,7 @@ int gv_CalcGravePrice(int handle, unsigned char value, int mode, int flag, int* 
 	*out = (r * gv_GraveOwnerShare[mode]);
 	return r;
 }
-#if defined(REBREW_SERVERDE)
 #undef gm_ConvertUnitsToAmount
-#endif
-
-#ifndef REBREW_SERVERDE
-#include "Develop/DieGildeAddOn/game/spiel.h"
-#endif
 
 int gv_CalcGraveUpgradePrice(int entity, int currentTier, int targetTier, int* ownerShareOut)
 {
@@ -5090,11 +4007,7 @@ int gv_CalcGraveUpgradePrice(int entity, int currentTier, int targetTier, int* o
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-#if defined(REBREW_SERVERDE)
 unsigned short* gm_QueryEntities(int container, int count, int first, ...);
-#else
-int gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2, int filter_word_3);
-#endif
 
 float gv_CalcSeanceBonus(char* p)
 {
@@ -5118,26 +4031,11 @@ float gv_CalcSeanceBonus(char* p)
 	return v + 0.5f;
 }
 
-#if defined(REBREW_SERVERDE)
 #define lpGebaeudeINST g_entity_ptr
-#endif
-#if defined(REBREW_SERVERDE)
 #define lpGebaeudePROT g_entity_type_table
-#endif
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 /* clang-format on */
-#ifndef REBREW_SERVERDE
-/* clang-format off */
-#include "Develop/DieGildeAddOn/game/game_data.h"
-/* clang-format on */
-
-void* gv_FindSlotEntryFiltered(void* argument, void* record, void* prev, void* filter, int mask);
-int gm_SameEntityId(int* wanted, int* entry);
-#endif
-#ifdef REBREW_GOLD
-extern unsigned char* lpGebaeudeINST;
-#endif
 
 int gv_FindEntityGraveSlot(int entity, unsigned char** out_building, void** out_slot)
 {
@@ -5160,29 +4058,14 @@ int gv_FindEntityGraveSlot(int entity, unsigned char** out_building, void** out_
 	}
 	return 0;
 }
-#if defined(REBREW_SERVERDE)
 #undef lpGebaeudePROT
-#endif
-#if defined(REBREW_SERVERDE)
 #undef lpGebaeudeINST
-#endif
 
-#if defined(REBREW_SERVERDE)
 #define lpGebaeudeINST g_entity_ptr
-#endif
-#if defined(REBREW_SERVERDE)
 #define lpGebaeudePROT g_entity_type_table
-#endif
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 /* clang-format on */
-#ifndef REBREW_SERVERDE
-/* clang-format off */
-#include "Develop/DieGildeAddOn/game/spiel.h"
-#include "Develop/DieGildeAddOn/game/game_data.h"
-/* clang-format on */
-
-#endif
 
 int gv_FindEntityGraveyardSlot(int entity, unsigned char** out1, void** out2)
 {
@@ -5205,22 +4088,11 @@ int gv_FindEntityGraveyardSlot(int entity, unsigned char** out1, void** out2)
 	}
 	return 0;
 }
-#if defined(REBREW_SERVERDE)
 #undef lpGebaeudePROT
-#endif
-#if defined(REBREW_SERVERDE)
 #undef lpGebaeudeINST
-#endif
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
-#if defined(REBREW_SERVERDE)
 unsigned short* gm_QueryEntities(int container, int arg_count, int first_arg, ...);
-#else
-extern char* gm_CityEntity;
-
-unsigned char* gv_FindSlotEntryFiltered(int a, char* e, unsigned char* prev, void* filter, int mask);
-int gm_IsSlotEntryValid(void);
-#endif
 
 unsigned char* gv_FindLowestCostSlot(BUILDING_RECORD* building, unsigned char lim)
 {
@@ -5244,15 +4116,10 @@ unsigned char* gv_FindLowestCostSlot(BUILDING_RECORD* building, unsigned char li
 	return best;
 }
 
-#if defined(REBREW_SERVERDE)
 /* Compile the consecutive client helpers in the German graveyard unit.
  * LINK counts their relocations before discarding their bodies. */
 #define gm_ConvertUnitsToAmount gm_UnitsToAmount
-#endif
 #include "Develop/DieGildeAddOn/game/game_data.h"
-#if !defined(REBREW_SERVERDE)
-#include "Develop/DieGildeAddOn/game/spiel.h"
-#endif
 
 #define MAXV(a, b) (((a) > (b)) ? (a) : (b))
 #define MINV(a, b) (((a) < (b)) ? (a) : (b))
@@ -5270,8 +4137,6 @@ int gm_CalcScaledWealthValue(unsigned short* e)
 	x = x / (log10(x) + 1.0) * 0.1f;
 	return gm_ConvertUnitsToAmount(x, gm_ActiveTownIndex);
 }
-#if defined(REBREW_SERVERDE)
 #undef gm_ConvertUnitsToAmount
-#endif
 
 #endif

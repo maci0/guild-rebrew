@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/gold_window.h"
 
 typedef struct {
@@ -7,29 +9,20 @@ typedef struct {
 } D2_FORM_TEX_DEF;
 /* SIZE 0x54 */
 
-extern void d2_ClearSurfaceClippedRect(int, int, int, int, int);
-extern void d2_BlitSurfaceToSurface(int, int, int, int, int, int, int, int);
-extern void d2_UnlockSurface(int);
-extern char d3_DrawRotatedTextureQuad(char*, int, int, float, float, float, float);
-extern void d2_LockSurface(int);
-extern void d2_BlitClippedRegion(int, int, int, int, int);
-extern void d2_DrawSurfaceRect(int, int, int, int, unsigned char, unsigned char, unsigned char, int);
-extern void* d2_GetResourceData(int);
-extern int d2_GetResourceBankEntry(int, unsigned int);
-extern void d2_SetClipRect(int, int, int, int);
-extern int d2_DrawSpriteFromSet(int, int, int, char*, unsigned char);
-extern void d2_SetSurfaceClipRect(int, int, int, int, int);
-extern int d2_BlitSurface(int, int, int, int, int, int, int, int, int);
+void d2_ClearSurfaceClippedRect(int, int, int, int, int);
+void d2_BlitSurfaceToSurface(int, int, int, int, int, int, int, int);
+void d2_UnlockSurface(int);
+char d3_DrawRotatedTextureQuad(char*, int, int, float, float, float, float);
+void d2_LockSurface(int);
+void d2_BlitClippedRegion(int, int, int, int, int);
+void d2_DrawSurfaceRect(int, int, int, int, unsigned char, unsigned char, unsigned char, int);
+int d2_GetResourceBankEntry(int, unsigned int);
+void d2_SetClipRect(int, int, int, int);
+int d2_DrawSpriteFromSet(int, int, int, char*, unsigned char);
+int d2_BlitSurface(int, int, int, int, int, int, int, int, int);
 
-extern unsigned char d2_DirectDrawModeFlag;
 extern char* d2_BlackTexture;
-extern int d2_ScreenSurface;
 extern void* g_6ed930;
-extern int d2_ClipLeft;
-extern int d2_ClipTop;
-extern int d2_ClipRight;
-extern int d2_ClipBottom;
-extern char* d2_FileObjTable;
 extern short d2_ScreenHeight;
 extern short d2_ViewportWidth;
 /* ADDRESS: GOLD 0x004713b0 */
@@ -238,7 +231,7 @@ void d2_RenderFormRecord(unsigned char* rec, int surf)
 			*(short*) (rec + 6),
 			*(short*) (rec + 8),
 			*(short*) (rec + 0xa),
-			surf
+			(char*) surf
 		);
 		if (*(int*) (rec + 0x248) >= 0) {
 			tileY = *(short*) (rec + 6) - *(int*) (rec + 0x248) % tileH;
@@ -268,7 +261,7 @@ void d2_RenderFormRecord(unsigned char* rec, int surf)
 				);
 			}
 		}
-		d2_SetSurfaceClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight, surf);
+		d2_SetSurfaceClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight, (char*) surf);
 	}
 
 	if (*(int*) (rec + 0x28) != 0) {

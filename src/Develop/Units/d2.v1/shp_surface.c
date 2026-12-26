@@ -1,12 +1,26 @@
 /* clang-format off */
+#include <stdio.h>
 
-#if !defined(REBREW_GOLD)
-#define d2_DrawBankSpriteScaled d2_DrawBankSpriteScaled_in_header
-#define d2_SetQuadAlpha d2_SetQuadAlpha_in_header
-#define d2_SetQuadVertexColor d2_SetQuadVertexColor_in_header
-#endif
+#if defined(REBREW_GOLD)
+void d2_BlitShape(int a, int b, int c, void* shape);
 
-#if !defined(REBREW_GOLD)
+/* ADDRESS: GOLD 0x0047c6e0 */
+/* ADDRESS: GOLDDE 0x0047c6f0 */
+int d2_DrawSpriteFromSet(int a, int b, int c, char* shape, unsigned char frame)
+{
+	char buf[0x80];
+
+	if (shape == 0) {
+		return 0;
+	}
+	if ((unsigned short) frame > *(unsigned short*) (shape + 0x2a)) {
+		sprintf(buf, "shp_ShowShapeFromBank:Shapenr is invalidate! Bank:%s", shape + 0xa);
+		return 0;
+	}
+	d2_BlitShape(a, b, c, shape + *(int*) (shape + 0x45 + (unsigned int) frame * 4));
+	return 1;
+}
+#else
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/d2.v1/rgb.h"
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
@@ -16,30 +30,13 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/d2.v1/d2_shape_entry.h"
 #include "Develop/Units/d2.v1/d2_surface_record.h"
+#include "Develop/Units/d2.v1/anim_slot.h"
 #include <math.h>
-#endif
-#include <stdio.h>
-
-#if !defined(REBREW_GOLD)
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/render_quad.h"
-#endif
-
-#if !defined(REBREW_GOLD)
-#undef d2_DrawBankSpriteScaled
-#undef d2_SetQuadAlpha
-#undef d2_SetQuadVertexColor
-#endif
 /* clang-format on */
 
-#if !defined(REBREW_GOLD)
-#define MINR(a, b) ((b) < (a) ? (b) : (a))
-#define MAX(a, b) ((a) > (b) ? (a) : (b))
-#define LEVEL(c) ((unsigned char) MAX(MINR((c) * 1.25, 255.0), 16.0))
-#endif
-
-#if !defined(REBREW_GOLD)
 typedef struct {
 	int left, top, right, bottom;
 } SHAPE_PACK_RECT;
@@ -55,10 +52,8 @@ typedef struct {
 	D2_SURFACE_RECORD* surface;
 } SHAPE_PACK_TEXTURE;
 
-#endif
 #pragma pack(push, 1)
 
-#if !defined(REBREW_GOLD)
 /* Shape-bank/list prefixes used below; packed for native widths. */
 typedef struct {
 	unsigned int kind;
@@ -93,10 +88,8 @@ typedef struct {
 	unsigned short f_a;
 } D2_SHAPE_DIMS;
 
-#endif
 #pragma pack(pop)
 
-#if !defined(REBREW_GOLD)
 typedef struct Surface {
 	char pad0[0x10];
 	int pitch;
@@ -417,19 +410,6 @@ typedef struct {
 	int* items;
 } D2_SPRITE_BANK_SET;
 
-typedef struct Anim {
-	void* seq;
-	unsigned char frame;
-	unsigned char b5;
-	unsigned short w6;
-	int looping;
-	char running;
-	char padd;
-	short x;
-	short y;
-	short pad12;
-} Anim;
-
 typedef struct Tint {
 	unsigned char level;                     /* 0x0 */
 	unsigned char pad1;                      /* 0x1 */
@@ -439,34 +419,18 @@ typedef struct Tint {
 	unsigned char pad3;                      /* 0x3 */
 } Tint;
 
-#endif
+extern RGB_COLOR shp_KeyColor;
+extern RGB_COLOR d2_ActiveTextColorRgb;
 
-#if !defined(REBREW_GOLD)
-extern int d2_TextureSurfaceCount;
-extern int d2_TextureMemoryBytes;
 void ReportMessage(char*);
 char* d2_CreateSurface(int*, int);
 int d2_LockSurface(char*);
 void d2_UpdateTextureBytes(char*);
 void d2_ReleaseSurface(char*);
 long __stdcall D3DXLoadSurfaceFromSurface(int, int, int*, int, int, int*, int, unsigned int);
-extern RGB_COLOR shp_KeyColor;
 void d2_BlitSurfaceToSurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
 void d2_ReadSurfacePixel(int, int, Tex*, RGB_COLOR*);
 void d2_WriteSurfacePixel(int, int, unsigned char, unsigned char, unsigned char, Tex*);
-void d2_SetQuadVertexColor(RENDER_QUAD* q, unsigned char r, unsigned char g, unsigned char b);
-extern int tp_d2_QuadVertexBuffer;
-extern int d2_QuadVertexBufferBound;
-#endif
-
-#if defined(REBREW_GOLD)
-void d2_BlitShape(int a, int b, int c, void* shape);
-#endif
-
-#if !defined(REBREW_GOLD)
-/* SIZE 0x1c */
-extern RGB_COLOR d2_ActiveTextColorRgb;
-extern Anim_100e7a0 d2_AnimationSlots[0x30];
 int d3_LoadOrReuseTexture(char* name, Tint tint, int flags, int control);
 void d3_LoadTextureSurface(int texture);
 int d2_GetBankEntry(char* p, int i);
@@ -474,9 +438,7 @@ RENDER_QUAD* d2_QueueTexturedQuad(int x, int y, int w, int h, int tex, Rect47bf*
 RENDER_QUAD* d2_QueueClippedTexturedQuad(float u, float v, int w, int h, Tex_d2_BuildQuadVertices* tex, int x, int y);
 int d2_FlushQueuedQuads(int idx, void* sndArg, char* src);
 int d2_DrawSpriteFromSet(int x, int y, int unused, D2_SPRITE_SET* set, int idx);
-#endif
 
-#if !defined(REBREW_GOLD)
 int d2_DefaultShapeSurfaceFmt = 25;
 int d2_UseDxt5Textures = 1;
 int d2_MaxTextureSize = 1024;
@@ -486,9 +448,7 @@ int d2_TextureSurfaceCount = 0;
 int d2_TextureMemoryBytes = 0;
 int tp_d2_QuadVertexBuffer = 0;
 int d2_QuadVertexBufferBound = 0;
-#endif
 
-#if !defined(REBREW_GOLD)
 /*
  * Number and size of the surfaces that hold shapeCount cells. Stands above
  * d2_BuildShapeBank so that the compiler sees that countOut does not escape.
@@ -609,9 +569,15 @@ int d2_DrawShapeToArgbSurface(int x, int y, char* hdr, Surface* s)
 						unsigned char* px;
 
 						px = &r->rgb[m * 3];
-						buf[m * 4 + 2] = LEVEL(px[0]);
-						buf[m * 4 + 1] = LEVEL(px[1]);
-						buf[m * 4] = LEVEL(px[2]);
+						buf[m * 4 + 2] = ((unsigned char) (((255.0 < px[0] * 1.25) ? 255.0 : px[0] * 1.25) > 16.0
+															   ? ((255.0 < px[0] * 1.25) ? 255.0 : px[0] * 1.25)
+															   : 16.0));
+						buf[m * 4 + 1] = ((unsigned char) (((255.0 < px[1] * 1.25) ? 255.0 : px[1] * 1.25) > 16.0
+															   ? ((255.0 < px[1] * 1.25) ? 255.0 : px[1] * 1.25)
+															   : 16.0));
+						buf[m * 4] = ((unsigned char) (((255.0 < px[2] * 1.25) ? 255.0 : px[2] * 1.25) > 16.0
+														   ? ((255.0 < px[2] * 1.25) ? 255.0 : px[2] * 1.25)
+														   : 16.0));
 					}
 				}
 				memcpy(out, buf, n * 4);
@@ -777,7 +743,7 @@ void d2_ReleaseSurfaceGroup(Group* surfaceGroup)
 		surfaceGroup->items[itemIndex]->refs--;
 		if (surfaceGroup->items[itemIndex]->refs <= 0) {
 			d2_TextureMemoryBytes -= surfaceGroup->items[itemIndex]->size;
-			d2_ReleaseSurface(surfaceGroup->items[itemIndex]);
+			d2_ReleaseSurface((char*) surfaceGroup->items[itemIndex]);
 			d2_TextureSurfaceCount--;
 		}
 	}
@@ -914,7 +880,7 @@ char* d2_BuildShapeBank(char* list)
 			hdr[0xa] = 0x15;
 			surface = (D2_SURFACE_RECORD*) d2_CreateSurface(hdr, 0x20);
 			d2_LockSurface((char*) surface);
-			d2_DrawShapeToArgbSurface(0, 0, (char*) shape, (char*) surface);
+			d2_DrawShapeToArgbSurface(0, 0, (char*) shape, (Surface*) surface);
 			d2_UnlockSurface((char*) surface);
 			y = 0;
 			for (j = 0; j < sheets; j++) {
@@ -987,7 +953,7 @@ char* d2_BuildShapeBank(char* list)
 				d2_TextureMemoryBytes += surf->f_4c;
 				d2_TextureSurfaceCount++;
 			}
-			d2_AppendShapeNode((char*) node, (char*) bank);
+			d2_AppendShapeNode((D2_SHAPE_NODE*) node, (D2_SHAPE_BANK_d2_AppendShapeNode*) bank);
 			for (k = 0; k < node->f_2c; k++) {
 				if (((SHAPE_PACK_TEXTURE*) node->f_30.p)[k].surface == 0) {
 					__asm {
@@ -1034,7 +1000,7 @@ char* d2_BuildShapeBank(char* list)
 
 					shape = (D2_SHAPE_DIMS*) d2_GetShapeListEntry(list, x);
 					if (d2_DefaultShapeSurfaceFmt == 0x15) {
-						d2_DrawShapeToArgbSurface(left, top, (char*) shape, (char*) surface);
+						d2_DrawShapeToArgbSurface(left, top, (char*) shape, (Surface*) surface);
 					}
 					else if (d2_DefaultShapeSurfaceFmt == 0x19) {
 						d2_BlitRgb24ShapeToSurface(left, top, (char*) shape, (char*) surface);
@@ -1050,7 +1016,7 @@ char* d2_BuildShapeBank(char* list)
 					((SHAPE_PACK_TEXTURE*) node->f_30.p)[0].v = (float) top / (float) sz;
 					((SHAPE_PACK_TEXTURE*) node->f_30.p)[0].surface = surface;
 					node->f_34.u32 = shape->f_6;
-					d2_AppendShapeNode((char*) node, (char*) bank);
+					d2_AppendShapeNode((D2_SHAPE_NODE*) node, (D2_SHAPE_BANK_d2_AppendShapeNode*) bank);
 				}
 				d2_UnlockSurface((char*) surface);
 				sprintf(path, "d:\\develop\\d2_test\\textures\\surf%02i.bmp", d2_TextureSurfaceCount);
@@ -1064,7 +1030,7 @@ char* d2_BuildShapeBank(char* list)
 					base = (D2_SURFACE_RECORD*) d2_CreateSurface(hdr, 0);
 					D3DXLoadSurfaceFromSurface(base->f_24.s32, 0, 0, surface->f_24.s32, 0, 0, -1, 0xff000000);
 					for (k = firstShape; k < x; k++) {
-						D2_SHAPE_ENTRY* entry = d2_GetBankEntry((char*) bank, k);
+						D2_SHAPE_ENTRY* entry = (D2_SHAPE_ENTRY*) d2_GetBankEntry((char*) bank, k);
 
 						*entry->f_28.ip = (int) base;
 						(*(int*) (*entry->f_28.ip + 0x48))++;
@@ -1096,7 +1062,7 @@ void d2_FreeAnimTrackList(D2_ANIM_TRACK_LIST* l)
 	int i;
 
 	for (i = 0; i < l->count; i++) {
-		d2_ReleaseSurfaceGroup(l->nodes[i], l);
+		((void (*)(void*, void*)) d2_ReleaseSurfaceGroup)(l->nodes[i], l);
 	}
 	m_FreeTracked(l->nodes);
 	l->nodes = 0;
@@ -1152,13 +1118,13 @@ Tiles* d2_CreateTiledSurface(int x, int y, int w, int h, Img* img, int size)
 		d.w = tile;
 		d.h = tile;
 		d.fmt = img->fmt;
-		t = d2_CreateSurface(&d, 0);
+		t = (Tex*) d2_CreateSurface((int*) &d, 0);
 		d2_TextureSurfaceCount++;
-		d2_BlitSurfaceToSurface(i % cols * tile + x, i / cols * tile + y, tile, tile, img, 0, 0, t);
+		d2_BlitSurfaceToSurface(i % cols * tile + x, i / cols * tile + y, tile, tile, (int) img, 0, 0, (int) t);
 		if (shp_KeyColor.r || shp_KeyColor.g || shp_KeyColor.b) {
 			RGB_COLOR px;
 
-			d2_LockSurface(t);
+			d2_LockSurface((char*) t);
 			for (px_y = 0; px_y < tile; px_y++) {
 				for (px_x = 0; px_x < tile; px_x++) {
 					d2_ReadSurfacePixel(px_x, px_y, t, &px);
@@ -1178,10 +1144,10 @@ Tiles* d2_CreateTiledSurface(int x, int y, int w, int h, Img* img, int size)
 		else {
 			d.fmt = d2_DefaultShapeSurfaceFmt;
 		}
-		t2 = d2_CreateSurface(&d, 0);
-		D3DXLoadSurfaceFromSurface(t2->surf, 0, 0, t->surf, 0, 0, -1, 0xff000000);
-		d2_ReleaseSurface(t);
-		d2_UpdateTextureBytes(t2);
+		t2 = (Tex*) d2_CreateSurface((int*) &d, 0);
+		D3DXLoadSurfaceFromSurface((int) t2->surf, 0, 0, (int) t->surf, 0, 0, -1, 0xff000000);
+		d2_ReleaseSurface((char*) t);
+		d2_UpdateTextureBytes((char*) t2);
 		d2_TextureMemoryBytes += t2->bytes;
 		res->tex[i] = t2;
 	}
@@ -1240,20 +1206,21 @@ int d2_BuildQuadVertices(int x, int y, int w, int h, Vtx* v)
 
 /* ADDRESS: GOLDTL 0x0047b9a0 */
 /* ADDRESS: GOLDDETL 0x0046a990 */
-void d2_SetQuadVertexColor(RENDER_QUAD* q, unsigned char r, unsigned char g, unsigned char b)
+void d2_SetQuadVertexColor(int* qArg, unsigned char r, unsigned char g, unsigned char b)
 {
 	int i;
 
 	for (i = 0; i < 6; i++) {
-		q->v[i].color = 0xff000000 | (r << 16) | (g << 8) | b;
+		((RENDER_QUAD*) qArg)->v[i].color = 0xff000000 | (r << 16) | (g << 8) | b;
 	}
 }
 
 /* SIZE 0x1c */
 /* ADDRESS: GOLDTL 0x0047b9f0 */
 /* ADDRESS: GOLDDETL 0x0046a9e0 */
-void d2_SetQuadAlpha(D2_QUAD_VERTEX* verts, unsigned char alpha)
+void d2_SetQuadAlpha(void* vertsArg, unsigned char alpha)
 {
+	D2_QUAD_VERTEX* verts = (D2_QUAD_VERTEX*) vertsArg;
 	int i;
 
 	for (i = 0; i < 6; i++) {
@@ -1371,7 +1338,7 @@ int d2_QueueScaledQuad(int x, int y, D2_SHAPE_ENTRY* image, float scale)
 		rec->v[5].u = ox + *(float*) image->f_30.ip;
 		rec->v[5].v = fh + ((float*) image->f_30.ip)[1] + oy;
 
-		d2_SetQuadVertexColor(rec, 200, 200, 200);
+		d2_SetQuadVertexColor((int*) rec, 200, 200, 200);
 
 		d2_QueuedQuadCount++;
 		d2_DrawDepthIndex++;
@@ -1393,9 +1360,9 @@ int d2_DrawTintedSprite(int x, int y, D2_SPRITE* sprite, float scale, unsigned c
 
 	count = sprite->count;
 	if (count == 1 && sprite->count2 == 1) {
-		q = (D2_QUAD*) d2_QueueScaledQuad(x, y, (char*) sprite, scale);
+		q = (D2_QUAD*) d2_QueueScaledQuad(x, y, (D2_SHAPE_ENTRY*) sprite, scale);
 		if (q) {
-			d2_SetQuadVertexColor(q, r, g, b);
+			d2_SetQuadVertexColor((int*) q, r, g, b);
 			return (int) q;
 		}
 	}
@@ -1407,7 +1374,7 @@ int d2_DrawTintedSprite(int x, int y, D2_SPRITE* sprite, float scale, unsigned c
 			i = 0;
 			if (count > 0) {
 				do {
-					q = d2_QueueTexturedQuad(
+					q = (D2_QUAD*) d2_QueueTexturedQuad(
 						(i % n) * tile + x,
 						(i / n) * tile + y,
 						tile,
@@ -1416,7 +1383,7 @@ int d2_DrawTintedSprite(int x, int y, D2_SPRITE* sprite, float scale, unsigned c
 						0
 					);
 					if (q) {
-						d2_SetQuadVertexColor(q, r, g, b);
+						d2_SetQuadVertexColor((int*) q, r, g, b);
 					}
 					i++;
 				} while (i < sprite->count);
@@ -1430,17 +1397,17 @@ int d2_DrawTintedSprite(int x, int y, D2_SPRITE* sprite, float scale, unsigned c
 			if (sprite->count2 > 0) {
 				off = 0;
 				do {
-					q = d2_QueueClippedTexturedQuad(
+					q = (D2_QUAD*) d2_QueueClippedTexturedQuad(
 						((D2_SPRITE_CELL*) ((char*) sprite->cells + off))->u,
 						((D2_SPRITE_CELL*) ((char*) sprite->cells + off))->v,
 						sprite->size,
 						sprite->size,
-						((D2_SPRITE_CELL*) ((char*) sprite->cells + off))->tex,
+						(Tex_d2_BuildQuadVertices*) ((D2_SPRITE_CELL*) ((char*) sprite->cells + off))->tex,
 						(i % n) * sprite->size + x,
 						(i / n) * sprite->size + y
 					);
 					if (q) {
-						d2_SetQuadVertexColor(q, r, g, b);
+						d2_SetQuadVertexColor((int*) q, r, g, b);
 					}
 					i++;
 					off += 0xc;
@@ -1513,7 +1480,7 @@ RENDER_QUAD* d2_QueueTexturedQuad(int x, int y, int w, int h, int tex, Rect47bf*
 		ch = d2_ClipBottom - y;
 	}
 	quad = &d2_QueuedQuads[quadIndex];
-	if (d2_BuildQuadVertices(x, y, cw, ch, quad) == 0) {
+	if (d2_BuildQuadVertices(x, y, cw, ch, (Vtx*) quad) == 0) {
 		return 0;
 	}
 	quad->tex = tex;
@@ -1540,7 +1507,7 @@ RENDER_QUAD* d2_QueueTexturedQuad(int x, int y, int w, int h, int tex, Rect47bf*
 	}
 	d2_QueuedQuadCount = quadIndex + 1;
 	d2_DrawDepthIndex++;
-	d2_SetQuadVertexColor(quad, 200, 200, 200);
+	d2_SetQuadVertexColor((int*) quad, 200, 200, 200);
 	return quad;
 }
 
@@ -1614,7 +1581,7 @@ RENDER_QUAD* d2_QueueClippedTexturedQuad(float u, float v, int w, int h, Tex_d2_
 	}
 	d2_QueuedQuadCount++;
 	d2_DrawDepthIndex++;
-	d2_SetQuadVertexColor(q, 200, 200, 200);
+	d2_SetQuadVertexColor((int*) q, 200, 200, 200);
 	return q;
 }
 
@@ -1648,9 +1615,7 @@ int d2_DestroyQuadVertexBuffer(void)
 	return d2_ReleaseQuadVertexBuffer();
 }
 
-#endif
-
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x0047c4c0 */
 int d2_CompareRenderQuadTex(const void* a, const void* b)
 {
@@ -1659,7 +1624,6 @@ int d2_CompareRenderQuadTex(const void* a, const void* b)
 
 #endif
 
-#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0047c4e0 */
 /* ADDRESS: GOLDDETL 0x0046b4b0 */
 void d2_BindQuadVertexBuffer(void)
@@ -1783,7 +1747,7 @@ void d2_DrawSurfaceQuad(int x, int y, int w, int h, Tex_d2_DrawSurfaceQuad* tex,
 	VBVtbl* vt;
 
 	(tex)->vtbl->GetLevelDesc(tex, 0, &desc);
-	if (d2_BuildQuadVertices(x, y, w, h, &q) == 0) {
+	if (d2_BuildQuadVertices(x, y, w, h, (Vtx*) &q) == 0) {
 		return;
 	}
 	d2_SetQuadAlpha(&q, (int) (alpha * 255.0f));
@@ -1882,33 +1846,6 @@ int d2_DrawSprite(void* x, int y, int unused, void* sprite)
 				d2_DrawTintedSprite)(x, y, sprite, 1.0f, 0xc8, 0xc8, 0xc8) != 0;
 }
 
-#endif
-
-#if defined(REBREW_GOLD)
-/* ADDRESS: GOLD 0x0047c6e0 */
-/* ADDRESS: GOLDDE 0x0047c6f0 */
-int d2_DrawSpriteFromSet(int a, int b, int c, char* shape, unsigned char frame)
-{
-	char buf[0x80];
-
-	if (shape == 0) {
-		return 0;
-	}
-	if ((unsigned short) frame > *(unsigned short*) (shape + 0x2a)) {
-		sprintf(buf, "shp_ShowShapeFromBank:Shapenr is invalidate! Bank:%s", shape + 0xa);
-		return 0;
-	}
-	d2_BlitShape(a, b, c, shape + *(int*) (shape + 0x45 + (unsigned int) frame * 4));
-	return 1;
-}
-
-#endif
-
-#if !defined(REBREW_GOLD)
-#if !defined(REBREW_GOLD)
-#define d2_DrawTintedSprite                                                                                            \
-	((int (*)(int, int, int, float, unsigned char, unsigned char, unsigned char)) d2_DrawTintedSprite)
-#endif
 /* ADDRESS: GOLDTL 0x0047cba0 */
 /* ADDRESS: GOLDDETL 0x0046bb70 */
 int d2_DrawSpriteFromSet(int x, int y, int unused, D2_SPRITE_SET* set, int idx)
@@ -1916,9 +1853,9 @@ int d2_DrawSpriteFromSet(int x, int y, int unused, D2_SPRITE_SET* set, int idx)
 	if (set == 0) {
 		return 0;
 	}
-	return d2_DrawTintedSprite(x, y, set->items[idx], 1.0f, 0xc8, 0xc8, 0xc8) != 0;
+	return ((int (*)(int, int, int, float, unsigned char, unsigned char, unsigned char))
+				d2_DrawTintedSprite)(x, y, set->items[idx], 1.0f, 0xc8, 0xc8, 0xc8) != 0;
 }
-#undef d2_DrawTintedSprite
 
 /* ADDRESS: GOLDTL 0x0047cbf0 */
 /* ADDRESS: GOLDDETL 0x0046bbc0 */
@@ -1927,17 +1864,18 @@ int d2_DrawDimmedSpriteFrame(int x, int y, int unusedSurface, D2_SPRITE_FRAME_SE
 	if (set == 0) {
 		return 0;
 	}
-	return d2_DrawTintedSprite(x, y, set->items[idx], 1.0f, 0x80, 0x80, 0x80) != 0;
+	return d2_DrawTintedSprite(x, y, (D2_SPRITE*) set->items[idx], 1.0f, 0x80, 0x80, 0x80) != 0;
 }
 
 /* ADDRESS: GOLDTL 0x0047cc40 */
 /* ADDRESS: GOLDDETL 0x0046bc10 */
-int d2_DrawBankSpriteScaled(int x, int y, int unused, D2_SPRITE_BANK* bank, int idx, float scale)
+int d2_DrawBankSpriteScaled(int x, int y, int unused, void* bankArg, int idx, float scale)
 {
+	D2_SPRITE_BANK* bank = (D2_SPRITE_BANK*) bankArg;
 	if (bank == 0) {
 		return 0;
 	}
-	return d2_DrawTintedSprite(x, y, bank->items[idx], scale, 0xc8, 0xc8, 0xc8);
+	return d2_DrawTintedSprite(x, y, (D2_SPRITE*) bank->items[idx], scale, 0xc8, 0xc8, 0xc8);
 }
 
 /* ADDRESS: GOLDTL 0x0047cc80 */
@@ -1948,7 +1886,7 @@ int d2_DrawScaledSpriteQuad(int x, int y, int surf, void* shapeBank, int idx, fl
 
 	result = d2_DrawBankSpriteScaled(x, y, surf, shapeBank, idx, scale);
 	if (tint != 0) {
-		d2_SetQuadVertexColor(result, 0xff, 0xff, 0xff);
+		d2_SetQuadVertexColor((int*) result, 0xff, 0xff, 0xff);
 	}
 	return 1;
 }
@@ -1960,7 +1898,7 @@ int d2_DrawHighlightSprite(int x, int y, int unusedSurf, D2_HIGHLIGHT_SPRITE_SET
 	if (s == 0) {
 		return 0;
 	}
-	return d2_DrawTintedSprite(x, y, s->items[idx], 1.0f, 0xff, 0xff, 0xff) != 0;
+	return d2_DrawTintedSprite(x, y, (D2_SPRITE*) s->items[idx], 1.0f, 0xff, 0xff, 0xff) != 0;
 }
 
 /* ADDRESS: GOLDTL 0x0047cd20 */
@@ -1973,7 +1911,7 @@ int d2_DrawBankSpriteColored(int x, int y, int surface, D2_SPRITE_BANK_SET* bank
 	return d2_DrawTintedSprite(
 			   x,
 			   y,
-			   bank->items[idx],
+			   (D2_SPRITE*) bank->items[idx],
 			   1.0f,
 			   d2_ActiveTextColorRgb.r,
 			   d2_ActiveTextColorRgb.g,
@@ -1996,11 +1934,17 @@ void d2_DrawAnimationSlot(int i, int tex)
 				x + 6,
 				y + 6,
 				tex,
-				((Anim*) d2_AnimationSlots)[i].seq,
+				(D2_SPRITE_FRAME_SET*) ((Anim*) d2_AnimationSlots)[i].seq,
 				((Anim*) d2_AnimationSlots)[i].w6
 			);
 		}
-		d2_DrawSpriteFromSet(x, y, tex, ((Anim*) d2_AnimationSlots)[i].seq, ((Anim*) d2_AnimationSlots)[i].w6);
+		d2_DrawSpriteFromSet(
+			x,
+			y,
+			tex,
+			(D2_SPRITE_SET*) ((Anim*) d2_AnimationSlots)[i].seq,
+			((Anim*) d2_AnimationSlots)[i].w6
+		);
 	}
 }
 
@@ -2039,9 +1983,7 @@ void d3_SafeReleaseSceneResource(int resource)
 	d3_ReleaseTexture(resource);
 }
 
-#endif
-
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x0047ce70 */
 int d2_ReleaseQuadVertexBufferThunk(void)
 {
@@ -2050,7 +1992,6 @@ int d2_ReleaseQuadVertexBufferThunk(void)
 
 #endif
 
-#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0047ce80 */
 /* ADDRESS: GOLDDETL 0x0046be40 */
 void d2_RebuildQuadVertexBuffer(void)

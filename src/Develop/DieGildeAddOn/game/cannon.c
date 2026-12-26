@@ -15,17 +15,13 @@
 #include <math.h>
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/game_timestamp.h"
+#include "Develop/DieGildeAddOn/game/client_actions.h"
 #undef gm_ApplyCannonImpact
 /* clang-format on */
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
-#define SLOTS ((D3_PROJECTILE_SLOT*) gm_CannonTowers)
-
-#define CANNON_BUILDINGS ((char*) lpGebaeudeINST)
-#define GM_RECORD_CRIME gm_TryRecordCrime
-#define ART_MUL 0.002f
-#define MAXV(a, b) ((a) > (b) ? (a) : (b))
-#define MINV(a, b) ((a) < (b) ? (a) : (b))
+#define MAX(a, b) ((a) > (b) ? (a) : (b))
 
 typedef struct {
 	int id;
@@ -191,7 +187,6 @@ unsigned int vfs_fwrite(void* outBuffer, int elementSize, int elementCount, char
 extern int d2_ActiveCannonUiState[8];
 extern Slot170_7731b8 gm_CannonTowers[8];
 extern Set_ls_LoadRenderSlots gm_CannonTowerSlotStates[8];
-extern pos14_7f4c00 gm_GameTime;
 void d3_SelectSceneContext(int, int);
 int gm_GetElapsedMinutes(char*, char*);
 int d3_StepBallisticProjectile(Sefde0Entry*);
@@ -200,8 +195,6 @@ char* d3_CreateSceneModelObject(int, float*, float*, char*);
 void d3_SetNodePosition(char*, int*);
 
 extern unsigned char* lpGebaeudeINST;
-extern char* gm_CityEntity;
-extern unsigned short gm_GameTimeHour;
 void d3_TransformPoint(char* obj, float* in, float* out);
 int d3_CreateSmokeEmitter(
 	int a1,
@@ -251,6 +244,15 @@ char gm_CannonLastUpdateTime[14] = {0};
 Set_ls_LoadRenderSlots gm_CannonTowerSlotStates[8] = {0};
 Slot170_7731b8 gm_CannonTowers[8] = {0};
 int cm_LastCrimeId = 0;
+#if !defined(REBREW_SERVER)
+const float gm_CannonShotParameters[5][3] = {
+	{2000.0f, 3000.0f, 0.06f},
+	{2450.0f, 3850.0f, 0.065f},
+	{3600.0f, 5950.0f, 0.075f},
+	{4200.0f, 7200.0f, 0.08f},
+	{4800.0f, 8600.0f, 0.085f},
+};
+#endif
 
 /* ADDRESS: GOLDDETL 0x004db5c0 */
 /* ADDRESS: GOLDDE 0x004ed3f0 */
@@ -698,101 +700,119 @@ void d3_UpdateCannonProjectiles(void)
 	save = d3_CurrentContextIndex;
 	d3_SelectSceneContext(0, 1);
 	for (slot = 0; slot < 8; slot++) {
-		if (SLOTS[slot].id != -1) {
+		if (((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].id != -1) {
 			count = 0;
-			SLOTS[slot].x += step;
-			SLOTS[slot].y += step;
-			SLOTS[slot].z += step;
-			SLOTS[slot].x = MIN(SLOTS[slot].x, 1.0f);
-			SLOTS[slot].y = MIN(SLOTS[slot].y, 1.0f);
-			SLOTS[slot].z = MIN(SLOTS[slot].z, 1.0f);
-			if (!(SLOTS[slot].flags & 2)) {
-				if (SLOTS[slot].flags & 4) {
-					d3_ReleaseLightSlot(SLOTS[slot].id);
+			((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].x += step;
+			((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].y += step;
+			((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].z += step;
+			((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].x =
+				MIN(((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].x, 1.0f);
+			((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].y =
+				MIN(((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].y, 1.0f);
+			((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].z =
+				MIN(((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].z, 1.0f);
+			if (!(((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].flags & 2)) {
+				if (((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].flags & 4) {
+					d3_ReleaseLightSlot(((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].id);
 				}
 			}
 			else {
 				for (i = 0; i < 3; i++) {
-					state = SLOTS[slot].entry[i].state;
+					state = ((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].entry[i].state;
 					if (state == 0) {
 						count++;
 						if (count >= 3) {
-							SLOTS[slot].flags &= ~3;
-							if (SLOTS[slot].flags & 4) {
-								d3_ReleaseLightSlot(SLOTS[slot].id);
+							((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].flags &= ~3;
+							if (((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].flags & 4) {
+								d3_ReleaseLightSlot(((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].id);
 							}
 						}
 					}
 					else if (state == 1) {
-						if (SLOTS[slot].mode == 0) {
-							runs = d3_StepBallisticProjectile(&SLOTS[slot].entry[i]);
+						if (((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].mode == 0) {
+							runs = d3_StepBallisticProjectile(&((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].entry[i]);
 						}
 						else {
-							runs = d3_StepProjectileHeun((D3_PROJECTILE_ENTRY*) &SLOTS[slot].entry[i]);
+							runs = d3_StepProjectileHeun(
+								(D3_PROJECTILE_ENTRY*) &((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].entry[i]
+							);
 						}
 						if (runs != 0) {
-							if (SLOTS[slot].objects[i] == 0) {
-								SLOTS[slot].objects[i] = d3_CreateSceneModelObject(
+							if (((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].objects[i] == 0) {
+								((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].objects[i] = d3_CreateSceneModelObject(
 									0,
 									(float*) &d3_ZeroVec4,
 									(float*) &d3_ZeroRotationVec4,
 									"kugel"
 								);
 #if defined(REBREW_GOLD)
-								*(unsigned char*) (SLOTS[slot].objects[i] + 0x211) |= 4;
-								*(unsigned char*) (SLOTS[slot].objects[i] + 0x212) |= 0xc;
-								*(unsigned char*) (SLOTS[slot].objects[i] + 0x211) &= ~8;
+								*(unsigned char*) (((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].objects[i] + 0x211) |=
+									4;
+								*(unsigned char*) (((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].objects[i] + 0x212) |=
+									0xc;
+								*(unsigned char*) (((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].objects[i] + 0x211) &=
+									~8;
 #else
-								*(unsigned char*) (SLOTS[slot].objects[i] + 0x215) |= 1;
-								*(unsigned char*) (SLOTS[slot].objects[i] + 0x216) |= 3;
-								*(unsigned char*) (SLOTS[slot].objects[i] + 0x215) &= ~2;
+								*(unsigned char*) (((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].objects[i] + 0x215) |=
+									1;
+								*(unsigned char*) (((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].objects[i] + 0x216) |=
+									3;
+								*(unsigned char*) (((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].objects[i] + 0x215) &=
+									~2;
 #endif
 							}
-							d3_SetNodePosition(SLOTS[slot].objects[i], &SLOTS[slot].entry[i].obj);
+							d3_SetNodePosition(
+								((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].objects[i],
+								&((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].entry[i].obj
+							);
 						}
-						if (SLOTS[slot].entry[i].state == 3) {
-							if (SLOTS[slot].objects[i] != 0) {
-								d3_DestroyObject(SLOTS[slot].objects[i]);
-								SLOTS[slot].objects[i] = 0;
+						if (((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].entry[i].state == 3) {
+							if (((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].objects[i] != 0) {
+								d3_DestroyObject((D3_OBJECT*) ((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].objects[i]);
+								((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].objects[i] = 0;
 							}
-							if (SLOTS[slot].data != 0) {
-								*SLOTS[slot].data = i;
+							if (((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].data != 0) {
+								*((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].data = i;
 							}
-							SLOTS[slot].data[i * 4 + 2] = -1;
-							if (SLOTS[slot].callback != 0) {
-								SLOTS[slot].callback((int) SLOTS[slot].data);
+							((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].data[i * 4 + 2] = -1;
+							if (((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].callback != 0) {
+								((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].callback(
+									(int) ((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].data
+								);
 							}
-							SLOTS[slot].entry[i].state = 0;
-							SLOTS[slot].active[i] = 0;
+							((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].entry[i].state = 0;
+							((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].active[i] = 0;
 						}
-						else if (SLOTS[slot].entry[i].state == 2) {
+						else if (((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].entry[i].state == 2) {
 							count++;
-							if (SLOTS[slot].objects[i] != 0) {
-								d3_DestroyObject(SLOTS[slot].objects[i]);
-								SLOTS[slot].objects[i] = 0;
+							if (((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].objects[i] != 0) {
+								d3_DestroyObject((D3_OBJECT*) ((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].objects[i]);
+								((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].objects[i] = 0;
 							}
 							gm_ApplyCannonImpact(
-								SLOTS[slot].flags & 1,
-								SLOTS[slot].id,
-								(int) &SLOTS[slot].entry[i],
-								SLOTS[slot].data
+								((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].flags & 1,
+								((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].id,
+								(char*) &((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].entry[i],
+								((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].data
 							);
-							if (SLOTS[slot].data != 0) {
-								*SLOTS[slot].data = i;
+							if (((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].data != 0) {
+								*((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].data = i;
 							}
-							if (SLOTS[slot].callback != 0) {
-								SLOTS[slot].callback((int) SLOTS[slot].data);
+							if (((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].callback != 0) {
+								((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].callback(
+									(int) ((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].data
+								);
 							}
-							SLOTS[slot].entry[i].state = 0;
-							SLOTS[slot].active[i] = 0;
-							*SLOTS[slot].data = -1;
+							((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].entry[i].state = 0;
+							((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].active[i] = 0;
+							*((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].data = -1;
 						}
 					}
 				}
 				if (count >= 3) {
-					SLOTS[slot].flags &= ~3;
-					if (SLOTS[slot].flags & 4) {
-						d3_ReleaseLightSlot(SLOTS[slot].id);
+					((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].flags &= ~3;
+					if (((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].flags & 4) {
+						d3_ReleaseLightSlot(((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].id);
 					}
 				}
 			}
@@ -858,7 +878,7 @@ void gm_ApplyCannonImpact(int applyDamage, int impactId, char* projectilePtr, in
 		type = 0;
 		k = -1;
 		rr = *(float*) (projectilePtr + 0x58) * 0.1f;
-		rec = CANNON_BUILDINGS + off * 0xa9;
+		rec = ((char*) lpGebaeudeINST) + off * 0xa9;
 		if (*(int*) (rec + 1) == -1) {
 			continue;
 		}
@@ -1114,7 +1134,6 @@ int d3_ReleaseSlot170(int id)
 	return 0;
 }
 
-#define gm_TryRecordCrime ((void (*)(int, int, int, int, int)) gm_TryRecordCrime)
 /* ADDRESS: GOLD 0x004eeb70 */
 /* ADDRESS: GOLDTL 0x004f0a30 */
 /* ADDRESS: GOLDDETL 0x004dcd40 */
@@ -1153,7 +1172,7 @@ int gm_SendCannonVolleys(
 		}
 		memset(pkt, 0, sizeof(pkt));
 		if (firstPayload != 0) {
-			GM_RECORD_CRIME(8, 1, *(int*) (payer + 4), -1, -1);
+			((void (*)(int, int, int, int, int)) gm_TryRecordCrime)(8, 1, *(int*) (payer + 4), -1, -1);
 			gm_ModifyHealth(*(int*) (payer + 4), -hpDelta);
 			cm_RequestTransferCurrencyNoKill(-1, *(int*) (payer + 4), gm_ActiveTownIndex, goldCost);
 			pkt[0] = *(unsigned int*) (building + 1);
@@ -1193,7 +1212,6 @@ int gm_SendCannonVolleys(
 bad:
 	return -1;
 }
-#undef gm_TryRecordCrime
 
 /* ADDRESS: GOLD 0x004eedd0 */
 /* ADDRESS: GOLDTL 0x004f0c90 */
@@ -1228,7 +1246,7 @@ int gm_ExecCannonFire(int* a, int flag)
 	x = *(float*) &a[1];
 	k = a[2];
 	blk = *(SLOT170_ACTION_BLK*) &a[3];
-	p = gm_FindSlot170Entry(a[0]);
+	p = (char*) gm_FindSlot170Entry(a[0]);
 	if (p != 0) {
 		for (i = 0; i < 3; i++) {
 			if (*(int*) (p + 0x150 + i * 4) == 0) {
@@ -1300,7 +1318,7 @@ void gm_SetSlotCallback(int id, void* callback, void* ctx)
 	if (id == -1) {
 		return;
 	}
-	slot = gm_FindSlot170Entry(id);
+	slot = (Slot170_gm_SetSlotCallback*) gm_FindSlot170Entry(id);
 	if (slot == 0) {
 		return;
 	}
@@ -1358,7 +1376,7 @@ float gm_CalcArtilleryVolleyCost(int level, int percent, int count)
 		count = 1;
 	}
 	step = k * percent_term;
-	step = step * ART_MUL + 0.1f;
+	step = step * 0.002f + 0.1f;
 	sum = flt_0_0;
 	while (count-- > 0) {
 		sum += step;
@@ -1377,7 +1395,7 @@ void gm_ComputeCannonShotStats(int value, int* out)
 	int i;
 	int v;
 
-	v = MAXV(MINV(value, 4), 0);
+	v = MAX(MIN(value, 4), 0);
 	out[0] = v;
 	out[1] = v + 2;
 

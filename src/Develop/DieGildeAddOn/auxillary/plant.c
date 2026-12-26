@@ -19,15 +19,18 @@
 #endif
 /* clang-format on */
 
+#if !defined(REBREW_SERVER)
 #if defined(REBREW_GOLD)
 #define FLOOR_GRID 0x90 /* grid origin and axis vectors in the floor record */
-#endif
-
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
+#define SUPERMAP_ROAD_NAMES 0x1a64
+#define SUPERMAP_OFFSET_X 0x28
+#define SUPERMAP_OFFSET_Z 0x2e
+#else
 #define FLOOR_GRID 0x50
+#define SUPERMAP_ROAD_NAMES 0x7e24
+#define SUPERMAP_OFFSET_X 0x18
+#define SUPERMAP_OFFSET_Z 0x1e
 #endif
-
-#if !defined(REBREW_SERVER)
 /* Loads the 3D object named by the plant info record, appends the caller's object name and places
  * it on the placement cell's two axes. */
 #define ADDR_6B8300 ((int) &d3_CurrentFloor)
@@ -139,12 +142,9 @@ typedef struct {
 	AI_WALK_CELL* cells;
 } AI_WALK_MAP;
 
-#endif
-
-#if !defined(REBREW_SERVER)
 extern char s_7e1ae0[];
 int d3_LoadObjectFile(char* path, void* stream, char* parent);
-extern void d3_SetNodePosition(void*, float*);
+void d3_SetNodePosition(void*, float*);
 void d3_SetSubtreeVisible(void*, int);
 extern int* rd_SupermapSceneSource;
 extern char d3_Universes[];
@@ -153,13 +153,6 @@ int lc_GetBauplatzPrefix(int key, char* out);
 int d3_TransformPoint(char* object, char* pos, float* result);
 char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (*cb)(char*, char*), char* ctx);
 int d3_CollectUnusedSceneObjects(int, int*);
-#endif
-
-#if defined(REBREW_GOLD)
-void d3_ShowPflanzenMapEntries(void* entries);
-#endif
-
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
 void d3_ShowPflanzenMapEntries(D3_PFLANZEN_MAP_ENTRY* tab);
 #endif
 
@@ -643,7 +636,7 @@ void plt_UpdatePlantStages(void* entries)
 			}
 		}
 	}
-	d3_ShowPflanzenMapEntries(tab);
+	d3_ShowPflanzenMapEntries((D3_PFLANZEN_MAP_ENTRY*) tab);
 }
 
 /* ADDRESS: GOLDTL 0x004bcf20 */
@@ -715,34 +708,8 @@ void init_SetPflanzenMap(char* slot, int mode)
 #endif
 }
 
-#endif
-
-#if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x004bcb90 */
 /* ADDRESS: GOLDDE 0x004bcb90 */
-void d3_ShowPflanzenMapEntries(void* entries)
-{
-	D3_PFLANZEN_MAP_ENTRY* tab = (D3_PFLANZEN_MAP_ENTRY*) entries;
-	int i;
-
-	if (tab != 0) {
-		for (i = 0; i < 64; i++) {
-			if (tab[i].state != 0xff) {
-				if (tab[i].obj == 0) {
-					init_SetPflanzenMap(&tab[i], tab[i].obj);
-					if (tab[i].obj == 0) {
-						continue;
-					}
-				}
-				d3_SetSubtreeVisible(tab[i].obj, 1);
-			}
-		}
-	}
-}
-
-#endif
-
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x004bd150 */
 /* ADDRESS: GOLDDETL 0x004aafd0 */
 void d3_ShowPflanzenMapEntries(D3_PFLANZEN_MAP_ENTRY* tab)
@@ -753,7 +720,7 @@ void d3_ShowPflanzenMapEntries(D3_PFLANZEN_MAP_ENTRY* tab)
 		for (i = 0; i < 64; i++) {
 			if (tab[i].state != 0xff) {
 				if (tab[i].obj == 0) {
-					init_SetPflanzenMap(&tab[i], tab[i].obj);
+					init_SetPflanzenMap((char*) &tab[i], (int) tab[i].obj);
 					if (tab[i].obj == 0) {
 						continue;
 					}
@@ -764,9 +731,6 @@ void d3_ShowPflanzenMapEntries(D3_PFLANZEN_MAP_ENTRY* tab)
 	}
 }
 
-#endif
-
-#if !defined(REBREW_SERVER)
 /* ADDRESS: GOLDTL 0x004bd1a0 */
 /* ADDRESS: GOLDDETL 0x004ab020 */
 /* ADDRESS: GOLDDE 0x004bcbe0 */
@@ -783,9 +747,7 @@ void d3_HideSubtreeEntries(SUBTREE_SLOT_ENTRY* slots)
 	}
 }
 
-#endif
-
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x004bd1e0 */
 char d3_CollectBkBoundingBox(char* name)
 {
@@ -848,7 +810,6 @@ char d3_CollectBkBoundingBox(char* name)
 
 #endif
 
-#if !defined(REBREW_SERVER)
 /* ADDRESS: GOLDTL 0x004bd4e0 */
 /* ADDRESS: GOLDDETL 0x004ab060 */
 /* ADDRESS: GOLDDE 0x004bcc20 */
@@ -892,11 +853,7 @@ int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
 	SUPERMAP->nodeKindA = -1;
 	SUPERMAP->nodeKindB = -1;
 	for (k = 0; k < 8; k++) {
-#if defined(REBREW_GOLD)
-		strcpy(name, (char*) SUPERMAP->scene + 0x1a64 + k * 0x40);
-#else
-		strcpy(name, (char*) SUPERMAP->scene + 0x7e24 + k * 0x40);
-#endif
+		strcpy(name, (char*) SUPERMAP->scene + SUPERMAP_ROAD_NAMES + k * 0x40);
 		strupr(name);
 		if (strstr(name, "EINFACHER_WEG") != 0) {
 			SUPERMAP->nodeKindB = k;
@@ -931,34 +888,18 @@ int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
 		d3sm_Destroy(SUPERMAP->map);
 		return 0;
 	}
-#if defined(REBREW_GOLD)
-	t = *(float*) (SUPERMAP->scene + 0x28) + *(float*) (box + 0x40);
-#else
-	t = *(float*) (SUPERMAP->scene + 0x18) + *(float*) (box + 0x40);
-#endif
+	t = *(float*) (SUPERMAP->scene + SUPERMAP_OFFSET_X) + *(float*) (box + 0x40);
 	pos[0] = t;
 	t = *(float*) (box + 0x44);
 	pos[1] = t;
-#if defined(REBREW_GOLD)
-	t = *(float*) (SUPERMAP->scene + 0x2e) + *(float*) (box + 0x48);
-#else
-	t = *(float*) (SUPERMAP->scene + 0x1e) + *(float*) (box + 0x48);
-#endif
+	t = *(float*) (SUPERMAP->scene + SUPERMAP_OFFSET_Z) + *(float*) (box + 0x48);
 	pos[2] = t;
 	rd_ProjectWorldToSupermap(&oy1, &ox1, pos, *(char**) (ctx + 0x50), (char**) &rd_SupermapScenePtr);
-#if defined(REBREW_GOLD)
-	t = *(float*) (box + 0x50) - *(float*) (SUPERMAP->scene + 0x28);
-#else
-	t = *(float*) (box + 0x50) - *(float*) (SUPERMAP->scene + 0x18);
-#endif
+	t = *(float*) (box + 0x50) - *(float*) (SUPERMAP->scene + SUPERMAP_OFFSET_X);
 	pos[0] = t;
 	t = *(float*) (box + 0x44);
 	pos[1] = t;
-#if defined(REBREW_GOLD)
-	t = *(float*) (SUPERMAP->scene + 0x2e) + *(float*) (box + 0x48);
-#else
-	t = *(float*) (SUPERMAP->scene + 0x1e) + *(float*) (box + 0x48);
-#endif
+	t = *(float*) (SUPERMAP->scene + SUPERMAP_OFFSET_Z) + *(float*) (box + 0x48);
 	pos[2] = t;
 	rd_ProjectWorldToSupermap(&oy2, &ox2, pos, *(char**) (ctx + 0x50), (char**) &rd_SupermapScenePtr);
 	if (ai_FindPathFromNearestWalkable((int) &rd_SupermapScenePtr, oy1, ox1, -1, -1) == 0) {
