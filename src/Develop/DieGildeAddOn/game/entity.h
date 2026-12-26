@@ -62,13 +62,13 @@ typedef struct EntityStruct {
 	char pad_00c[1];
 	char is_active; /* +0x00d  init 1; 2 for types 3/0x10/0x13 */
 	char pad_00e[2];
-	float pos_x;     /* +0x010   */
-	float pos_y;     /* +0x014   */
-	float pos_z;     /* +0x018   */
-	float scale;     /* +0x01c  init 1000.0f */
-	float rotation;  /* +0x020   */
-	int field_24;    /* +0x024  init -1 alongside 0x20 (gm_AllocObjekt 0x1001696b) */
-	int season_born; /* +0x028  4-byte: mov [esi+0x28],edx after dec of g_current_year (0x10016978) */
+	float pos_x;      /* +0x010   */
+	float pos_y;      /* +0x014   */
+	float pos_z;      /* +0x018   */
+	float scale;      /* +0x01c  init 1000.0f */
+	float rotation;   /* +0x020   */
+	int health_bonus; /* +0x024  signed health modifier (gm_ApplyEntityHealthDelta) */
+	int season_born;  /* +0x028  4-byte: mov [esi+0x28],edx after dec of g_current_year (0x10016978) */
 	char pad_02c[36];
 	unsigned short max_hp; /* +0x050  init 0x7fff */
 	char pad_052[10];
@@ -116,39 +116,39 @@ extern unsigned char gm_EntityOccupationCode[1];
 #if !defined(REBREW_SERVER)
 /* SIZE 0xac */
 typedef struct DYNAMIC_ENTITY_RECORD {
-	short unk_000;               /* 0x00: initialized to -1 */
-	unsigned char unk_002[0x10]; /* 0x02: serialized block */
-	unsigned char unk_012[2];    /* 0x12: not covered by save spans */
-	unsigned char unk_014[4];    /* 0x14 */
-	unsigned char unk_018[4];    /* 0x18: not covered by save spans */
-	unsigned char unk_01c[4];    /* 0x1c */
-	unsigned char unk_020[4];    /* 0x20 */
-	unsigned char unk_024[4];    /* 0x24: not covered by save spans */
-	unsigned char unk_028[4];    /* 0x28 */
-	unsigned char unk_02c[4];    /* 0x2c */
-	unsigned char unk_030[4];    /* 0x30 */
-	unsigned char unk_034[4];    /* 0x34 */
-	unsigned char unk_038[4];    /* 0x38 */
-	unsigned char unk_03c[4];    /* 0x3c */
-	unsigned char unk_040[4];    /* 0x40 */
-	unsigned char unk_044[4];    /* 0x44 */
-	unsigned char unk_048[4];    /* 0x48 */
-	unsigned char unk_04c[4];    /* 0x4c */
-	unsigned char unk_050[4];    /* 0x50 */
-	unsigned char unk_054[4];    /* 0x54 */
-	unsigned char unk_058[4];    /* 0x58 */
-	unsigned char unk_05c[4];    /* 0x5c */
-	unsigned char unk_060[4];    /* 0x60: older saves default to 0x3f800000 */
-	unsigned char unk_064[4];    /* 0x64 */
-	unsigned char unk_068[4];    /* 0x68 */
-	unsigned char unk_06c[4];    /* 0x6c */
-	unsigned char unk_070[4];    /* 0x70 */
-	unsigned char unk_074[0x11]; /* 0x74: saved block; older loads may read 14 bytes */
-	unsigned char unk_085[3];    /* 0x85: not covered by save spans */
-	unsigned char unk_088[4];    /* 0x88 */
-	unsigned char unk_08c[0x10]; /* 0x8c */
-	unsigned char unk_09c[0x0c]; /* 0x9c */
-	unsigned char unk_0a8[4];    /* 0xa8 */
+	short family_key;                       /* 0x00: initialized to -1 */
+	unsigned char family_name[0x10];        /* 0x02: serialized block */
+	unsigned char unk_012[2];               /* 0x12: not covered by save spans */
+	unsigned char unk_014[4];               /* 0x14 */
+	unsigned char unk_018[4];               /* 0x18: not covered by save spans */
+	unsigned char unk_01c[4];               /* 0x1c */
+	unsigned char unk_020[4];               /* 0x20 */
+	unsigned char unk_024[4];               /* 0x24: not covered by save spans */
+	unsigned char unk_028[4];               /* 0x28 */
+	unsigned char unk_02c[4];               /* 0x2c */
+	unsigned char unk_030[4];               /* 0x30 */
+	unsigned char unk_034[4];               /* 0x34 */
+	unsigned char unk_038[4];               /* 0x38 */
+	unsigned char unk_03c[4];               /* 0x3c */
+	unsigned char unk_040[4];               /* 0x40 */
+	unsigned char unk_044[4];               /* 0x44 */
+	unsigned char unk_048[4];               /* 0x48 */
+	unsigned char unk_04c[4];               /* 0x4c */
+	unsigned char unk_050[4];               /* 0x50 */
+	unsigned char unk_054[4];               /* 0x54 */
+	unsigned char unk_058[4];               /* 0x58 */
+	unsigned char unk_05c[4];               /* 0x5c */
+	unsigned char unk_060[4];               /* 0x60: older saves default to 0x3f800000 */
+	unsigned char unk_064[4];               /* 0x64 */
+	unsigned char unk_068[4];               /* 0x68 */
+	unsigned char unk_06c[4];               /* 0x6c */
+	unsigned char unk_070[4];               /* 0x70 */
+	unsigned char stat_levels[0x11];        /* 0x74: saved block; older loads may read 14 bytes */
+	unsigned char unk_085[3];               /* 0x85: not covered by save spans */
+	unsigned char camera_pitch_fraction[4]; /* 0x88 */
+	unsigned char camera_position[0x10];    /* 0x8c */
+	unsigned char camera_rotation[0x0c];    /* 0x9c */
+	unsigned char unk_0a8[4];               /* 0xa8 */
 } DYNAMIC_ENTITY_RECORD;
 #endif
 

@@ -484,7 +484,7 @@ int gv_SetGraveHolder(void* a);
 int gv_UpdateGraveCondition(void* building);
 int gv_ValidateEntityAction(void* cmd);
 unsigned short sim_FindAndMatchParents(unsigned int param);
-void sim_SetSyncParams(int target, unsigned char type_id, unsigned int field_6, unsigned int field_10);
+void sim_SetSyncParams(int target, unsigned char hour, unsigned int minute, unsigned int second);
 void srv_SeedRandomWithTime(void);
 
 #ifndef REBREW_SERVER

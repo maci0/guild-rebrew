@@ -322,11 +322,11 @@ void gm_AddTime(GAME_TIMESTAMP* clock, int hours_to_add, int minutes_to_add, int
 /* ADDRESS: GOLD 0x004fe1e0 */
 /* ADDRESS: GOLDDETL 0x004ec3c0 */
 /* ADDRESS: GOLDDE 0x004fe1e0 */
-void sim_SetSyncParams(int target, unsigned char type_id, unsigned int field_6, unsigned int field_10)
+void sim_SetSyncParams(int target, unsigned char hour, unsigned int minute, unsigned int second)
 {
-	*(unsigned int*) (target + 10) = field_10 & 0xff;
-	*(unsigned short*) (target + 4) = (unsigned short) type_id;
-	*(unsigned int*) (target + 6) = field_6 & 0xff;
+	*(unsigned int*) (target + 10) = second & 0xff;
+	*(unsigned short*) (target + 4) = (unsigned short) hour;
+	*(unsigned int*) (target + 6) = minute & 0xff;
 }
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
@@ -2453,7 +2453,7 @@ void gm_UpdateTownSeasonPrices(int town_index, char* time_source)
 		gm_SeasonTable[town_index].unk_00 = ((CurveRow*) gm_TownTable)[town_index].a[0].val;
 	}
 	unscaled_curve_value = gm_SeasonTable[town_index].unk_00;
-	gm_SeasonTable[town_index].unk_00 = gm_SeasonTable[town_index].unk_04 * unscaled_curve_value / 1000;
+	gm_SeasonTable[town_index].unk_00 = gm_SeasonTable[town_index].population_scale * unscaled_curve_value / 1000;
 
 	for (last_curve_index = 0; last_curve_index < 9; last_curve_index++) {
 		if (((CurveRow*) gm_TownTable)[town_index].b[last_curve_index].key >=
@@ -2521,8 +2521,8 @@ void gm_UpdateTownSeasonPrices(int town_index, char* time_source)
 				gm_SeasonTable[town_index].slots[slot_index].production_supply;
 		}
 		gm_SeasonTable[town_index].slots[slot_index].unk_10 = 0;
-		gm_SeasonTable[town_index].slots[slot_index].unk_14 = 0;
-		gm_SeasonTable[town_index].slots[slot_index].unk_1c = 0;
+		gm_SeasonTable[town_index].slots[slot_index].consumed_count = 0;
+		gm_SeasonTable[town_index].slots[slot_index].market_bought_count = 0;
 		gm_SeasonTable[town_index].slots[slot_index].unk_18 = 0;
 	}
 	if (nt_ClientSocket == -1) {
@@ -2544,9 +2544,9 @@ int gm_CalcTownSlotTargetStock(int a, int b)
 		return 0;
 	}
 	if (a == 0) {
-		return (gm_CityPopulation * gm_SeasonTable[0].slots[b].unk_08 * 0.0025 + 0.5);
+		return (gm_CityPopulation * gm_SeasonTable[0].slots[b].demand_factor * 0.0025 + 0.5);
 	}
-	return (gm_SeasonTable[a].unk_00 * gm_SeasonTable[a].slots[b].unk_08 * 0.0005);
+	return (gm_SeasonTable[a].unk_00 * gm_SeasonTable[a].slots[b].demand_factor * 0.0005);
 }
 
 /* ADDRESS: GOLDTL 0x005024e0 */
@@ -13579,7 +13579,7 @@ int gm_DaytimeMinutesBetween(char* from, char* to)
 {
 	int gm_CompareGameTime(char* a, char* b);
 #ifndef __clang__
-	void sim_SetSyncParams(void* target, unsigned char type_id, unsigned int field_6, unsigned int field_10);
+	void sim_SetSyncParams(void* target, unsigned char hour, unsigned int minute, unsigned int second);
 #endif
 	char cur[14];
 	float m;
@@ -17159,9 +17159,9 @@ SeasonKindRecord gm_SeasonKindRecords[10] = {
 
 #define ENTRY(kind, rate) kind, rate
 #define NO_ENTRY 0, 0
-#define PRODUCER(id, rate, field_0c, field_30, target, first, second, third, fourth)                                   \
-	id, 0, rate, field_0c, 0, 0, 0, 0, 0, 0, 0, 0, field_30, 0, 0, target, first, second, third, fourth, 0, 0, 0, 0,   \
-		0, 0, 0, 0
+#define PRODUCER(id, rate, field_0c, supply_stock, target, first, second, third, fourth)                               \
+	id, 0, rate, field_0c, 0, 0, 0, 0, 0, 0, 0, 0, supply_stock, 0, 0, target, first, second, third, fourth, 0, 0, 0,  \
+		0, 0, 0, 0, 0
 unsigned int gm_ProducerInitDataTable[2720] = {
 	PRODUCER(0x1d4, RATE_5, 0, 15, 0x092, ENTRY(18, RATE_12), ENTRY(21, RATE_12), ENTRY(7, RATE_6), NO_ENTRY),
 	PRODUCER(0x155, RATE_6, 0, 0, 0x092, NO_ENTRY, NO_ENTRY, NO_ENTRY, NO_ENTRY),

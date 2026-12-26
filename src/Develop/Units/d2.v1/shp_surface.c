@@ -234,7 +234,7 @@ typedef struct {
 } D2_TEX;
 
 typedef struct {
-	unsigned short field_0;
+	unsigned short min_x;
 	unsigned short tile;
 	char pad_4[0x24 - 4];
 	int count;

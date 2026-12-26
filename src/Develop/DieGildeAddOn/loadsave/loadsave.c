@@ -2173,7 +2173,7 @@ int he_SaveEvents(void* stream)
 			if (vfs_fwrite(action->due_time, 0xe, 1, stream) <= 0) {
 				return 0;
 			}
-			if (vfs_fwrite(action->unk_60, 0xe, 1, stream) <= 0) {
+			if (vfs_fwrite(action->last_update_time, 0xe, 1, stream) <= 0) {
 				return 0;
 			}
 			if (vfs_fwrite(&action->action_state, 4, 1, stream) <= 0) {
@@ -5324,7 +5324,7 @@ int ls_LoadActionsAndEvents(void* S)
 		if (!ls_ReadVfsDataChecked(action->due_time, 0x0e, 1, S)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(action->unk_60, 0x0e, 1, S)) {
+		if (!ls_ReadVfsDataChecked(action->last_update_time, 0x0e, 1, S)) {
 			return 0;
 		}
 		if (!ls_ReadVfsDataChecked(&action->action_state, 4, 1, S)) {

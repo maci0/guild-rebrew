@@ -209,7 +209,7 @@ typedef struct {
 	char pad_38[0x1c];              /* +0x38 */
 	ANIM_ATTACHMENT attachments[4]; /* +0x54 */
 	ANIM_PACKED_POINT* wpoints;     /* +0xb4 */
-	int field_b8;                   /* +0xb8 */
+	int normals;                    /* +0xb8 */
 	ANIM_VEC3* points;              /* +0xbc */
 } ANIM_STREAM_FRAME;
 

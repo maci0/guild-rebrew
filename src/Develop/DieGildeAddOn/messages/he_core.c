@@ -2669,13 +2669,13 @@ void gm_HandleHausbau(char* action_record)
 			owner_kind_or_building_type = *construction_building;
 			if (owner_kind_or_building_type >= 4 && owner_kind_or_building_type <= 7) {
 				if (!((ENTITY_RECORD*) gm_EntitySlotTable)[((BUILDING_RECORD*) construction_building)->slot_index.u16]
-						 .unk_170 ||
+						 .current_building_ptr ||
 					*(unsigned char*) ((
 						ENTITY_RECORD*
 					) gm_EntitySlotTable)[((BUILDING_RECORD*) construction_building)->slot_index.u16]
-							.unk_170 <= owner_kind_or_building_type) {
+							.current_building_ptr <= owner_kind_or_building_type) {
 					((ENTITY_RECORD*) gm_EntitySlotTable)[((BUILDING_RECORD*) construction_building)->slot_index.u16]
-						.unk_170 = (char*) construction_building;
+						.current_building_ptr = (char*) construction_building;
 				}
 			}
 			sim_PriorityUpdate(

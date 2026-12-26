@@ -16,7 +16,7 @@ typedef struct HE_ACTION {
 	int request_params[12];
 	char position[0x0e];
 	char due_time[0x0e];
-	char unk_60[0x0e];
+	char last_update_time[0x0e];
 	char unk_6e[2];
 	int action_state;
 	void* slot;

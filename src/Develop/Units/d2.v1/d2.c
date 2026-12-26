@@ -283,7 +283,7 @@ typedef struct {
 	int lines[0x7f];
 	int line_start;
 	int line_end;
-	int unk_250;
+	int caption_id;
 	int limit;
 	int scroll;
 	char unk_25c[0x20];
@@ -3113,9 +3113,9 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 	/* German operands paired with the native TL body; raw ones have no GOLDDETL
  * owner yet. */
 	typedef struct {
-		unsigned short unk_00;
+		unsigned short min_x;
 		unsigned short w;
-		unsigned short unk_04;
+		unsigned short min_y;
 		unsigned short h;
 	} D2_GAUGE_GLYPH;
 	int page;
@@ -12120,9 +12120,9 @@ typedef struct D2_102_FORM_SLOT {
 	char unk_188[8];
 	int used;         /* 0x190 */
 	int last_control; /* 0x194 */
-	int unk_198;
-	int unk_19c;
-	int unk_1a0;
+	int ready;
+	int shown;
+	int active;
 	char unk_1a4[0x88];
 	char name[0x80]; /* 0x22c */
 } D2_102_FORM_SLOT;  /* 0x2ac */
@@ -12175,9 +12175,9 @@ typedef struct D2_102_FORM_SLOT {
 	char unk_188[8];
 	int used;         /* 0x190 */
 	int last_control; /* 0x194 */
-	int unk_198;
-	int unk_19c;
-	int unk_1a0;
+	int ready;
+	int shown;
+	int active;
 	char unk_1a4[0x90];
 	char name[0x88]; /* 0x234 */
 } D2_102_FORM_SLOT;  /* 0x2bc */
@@ -12460,8 +12460,8 @@ int d2_LoadForm(D2_COORD x, D2_COORD y, char* name)
 		}
 	}
 	((D2_102_FORM_SLOT*) d2_Forms)[slot].used = 1;
-	((D2_102_FORM_SLOT*) d2_Forms)[slot].unk_19c = 1;
-	((D2_102_FORM_SLOT*) d2_Forms)[slot].unk_1a0 = 1;
+	((D2_102_FORM_SLOT*) d2_Forms)[slot].shown = 1;
+	((D2_102_FORM_SLOT*) d2_Forms)[slot].active = 1;
 	((D2_102_FORM_SLOT*) d2_Forms)[slot].index = slot;
 	d2_CurrentFormIndex = slot;
 	d2_LoadFormDirectFlag = 0;

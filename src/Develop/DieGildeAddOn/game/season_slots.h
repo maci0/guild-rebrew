@@ -18,12 +18,12 @@ typedef struct {
 typedef struct {
 	unsigned short objekt_id;
 	unsigned char unk_02[2];
-	unsigned char unk_04[4];
-	float unk_08;
+	unsigned char active[4];
+	float demand_factor;
 	unsigned char unk_0c[4];
-	int unk_10, unk_14, unk_18, unk_1c;
-	float basis_stock, unk_24;
-	unsigned char unk_28[4], unk_2c[4];
+	int unk_10, consumed_count, unk_18, market_bought_count;
+	float basis_stock, price_factor;
+	unsigned char unk_28[4], remainder[4];
 	int supply_stock, production_supply;
 	float price;
 	unsigned char unk_3c[4];
@@ -33,7 +33,7 @@ typedef struct {
 /* SIZE 0x80 */
 
 typedef struct {
-	int unk_00, unk_04, unk_08, unk_0c;
+	int unk_00, population_scale, unk_08, unk_0c;
 	SEASON_SLOT slots[85];
 } SEASON_TABLE;
 /* SIZE 0x2a90 */
@@ -47,7 +47,7 @@ typedef struct MARKET_STOCK_SLOT {
 	int active;               /* 0x04 */
 	unsigned char unk_008[8]; /* 0x08..0x0f */
 	int unk_010;              /* 0x10 */
-	int unk_014;              /* 0x14 */
+	int consumed_count;       /* 0x14 */
 	unsigned char unk_018[8]; /* 0x18..0x1f */
 	float basis;              /* 0x20 */
 	float price_factor;       /* 0x24 */
@@ -57,8 +57,8 @@ typedef struct MARKET_STOCK_SLOT {
 		unsigned char bytes[4];  /* 0x28..0x2b */
 	} unk_028;
 	float remainder;          /* 0x2c */
-	int unk_030;              /* 0x30 */
-	int unk_034;              /* 0x34 */
+	int supply_stock;         /* 0x30 */
+	int production_supply;    /* 0x34 */
 	float price;              /* 0x38 */
 	unsigned short target_id; /* 0x3c */
 	unsigned char unk_03e[2]; /* 0x3e..0x3f */

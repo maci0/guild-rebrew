@@ -88,9 +88,9 @@ unsigned int gm_SeasonHoursAndAfflictionKinds[38] = {
 
 #define ENTRY(kind, rate) kind, rate
 #define NO_ENTRY 0, 0
-#define PRODUCER(id, rate, field_0c, field_30, target, first, second, third, fourth)                                   \
-	id, 0, rate, field_0c, 0, 0, 0, 0, 0, 0, 0, 0, field_30, 0, 0, target, first, second, third, fourth, 0, 0, 0, 0,   \
-		0, 0, 0, 0
+#define PRODUCER(id, rate, field_0c, supply_stock, target, first, second, third, fourth)                               \
+	id, 0, rate, field_0c, 0, 0, 0, 0, 0, 0, 0, 0, supply_stock, 0, 0, target, first, second, third, fourth, 0, 0, 0,  \
+		0, 0, 0, 0, 0
 unsigned int gm_ProducerInitDataTable[2720] = {
 	PRODUCER(0x1d4, RATE_5, 0, 15, 0x092, ENTRY(18, RATE_12), ENTRY(21, RATE_12), ENTRY(7, RATE_6), NO_ENTRY),
 	PRODUCER(0x155, RATE_6, 0, 0, 0x092, NO_ENTRY, NO_ENTRY, NO_ENTRY, NO_ENTRY),

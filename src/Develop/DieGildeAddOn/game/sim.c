@@ -5852,10 +5852,10 @@ void sim_AdvanceGameClock(SIM_CLOCK* clock, int hours_to_add, int minutes_to_add
  * dispatcher. */
 
 /* ADDRESS: SERVERDE 0x100140c0 */
-void sim_SetSyncParams(int target, unsigned char type_id, unsigned int field_6, unsigned int field_10)
+void sim_SetSyncParams(int target, unsigned char hour, unsigned int minute, unsigned int second)
 {
-	*(unsigned int*) (target + 10) = field_10 & 0xff;
-	*(unsigned short*) (target + 4) = (unsigned short) type_id;
-	*(unsigned int*) (target + 6) = field_6 & 0xff;
+	*(unsigned int*) (target + 10) = second & 0xff;
+	*(unsigned short*) (target + 4) = (unsigned short) hour;
+	*(unsigned int*) (target + 6) = minute & 0xff;
 }
 #endif

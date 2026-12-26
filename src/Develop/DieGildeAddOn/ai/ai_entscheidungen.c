@@ -69,7 +69,7 @@ typedef struct Unit {
 } Unit;
 
 typedef struct Action {
-	int field_00;
+	int event_type;
 	float amount;
 	int fields_08[4];
 	int entity_id;

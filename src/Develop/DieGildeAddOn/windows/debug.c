@@ -320,7 +320,7 @@ void d2_ShowLagerInventoryDebug(void)
 					if (*(volatile unsigned short*) (slot_cursor - 0x1c) != 0 && stock_slot->active != 0) {
 						object_id = stock_slot->objekt_id;
 						prototype = (char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[object_id];
-						third_stat = ((SEASON_SLOT*) stock_slot)->unk_1c;
+						third_stat = ((SEASON_SLOT*) stock_slot)->market_bought_count;
 						fourth_stat = ((SEASON_SLOT*) stock_slot)->unk_18;
 
 						io_AppendText(
@@ -331,7 +331,7 @@ void d2_ShowLagerInventoryDebug(void)
 							(int) stock_slot->price,
 							(int) eval_ObjektPreis2Credits(object_id, 100),
 							stock_slot->unk_010,
-							stock_slot->unk_014,
+							stock_slot->consumed_count,
 							third_stat,
 							fourth_stat
 						);

@@ -126,7 +126,7 @@ typedef struct {
 	short width0;
 	short pad0;
 	int a[142];
-	int field_23c;
+	int scroll_content_extent;
 	int b[97];
 } WINMETRICS;
 
@@ -931,7 +931,7 @@ void d2_ShowPokerHandsDialog(void)
 	d2_GoldControlTable[ui_index].width = text_width;
 	d2_SetElementFont(ui_index, 0x54);
 	d2_DialogButtonAction = 1;
-	g_f8f128[d2_CurrentWindowId].field_23c += 8;
+	g_f8f128[d2_CurrentWindowId].scroll_content_extent += 8;
 	do {
 		if (g_14673a0) {
 			d2_DialogCloseRequested = 1;

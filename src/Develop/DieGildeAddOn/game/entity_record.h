@@ -41,8 +41,8 @@ typedef struct ENTITY_RECORD {
 	int entity_id;
 	char health;
 	char gender;
-	unsigned short unk_00a;
-	unsigned char unk_00c;
+	unsigned short age;
+	unsigned char side;
 	unsigned char mode;
 	unsigned char unk_00e[2];
 	float unk_010;
@@ -51,11 +51,11 @@ typedef struct ENTITY_RECORD {
 	float unk_01c;
 	float unk_020;
 	int unk_024;
-	int unk_028;
+	int death_year;
 	unsigned char unk_02c[0x24];
 	unsigned short unk_050;
 	unsigned char unk_052[0x0a];
-	int unk_05c[8];
+	int linked_ids[8];
 	unsigned char unk_07c[0x0c];
 	ENTITY_DRIVE_STATE drives[ENTITY_DRIVE_COUNT]; /* 0x088 */
 	float drive_focus_decay_increment;             /* 0x124 */
@@ -68,21 +68,21 @@ typedef struct ENTITY_RECORD {
 	unsigned char stat_category;
 	unsigned char role_flags[7];
 	char* home_building_ptr;
-	char* unk_170;
+	char* current_building_ptr;
 	unsigned char unk_174[4];
 	void* object_list;
 	unsigned char unk_17c[0x10];
-	int unk_18c;
+	int head_icon_id;
 	int unk_190;
 	int role_threshold;
 	unsigned char unk_198[0x34];
 	int entity_flags;
 	unsigned char unk_1d0[0x14];
-	float unk_1e4;
+	float drive3_increment_scale;
 	unsigned char unk_1e8[8];
 	int unk_1f0;
 	unsigned char unk_1f4[0x18];
-	int unk_20c;
+	int active_cutscene_id;
 	int relationship_id;
 	unsigned char unk_214;
 	unsigned char unk_215;
@@ -113,7 +113,7 @@ typedef struct ENTITY_RECORD_VIEW {
 	float value_01c;             /* 0x01c, 4 bytes: upper interpolated bound in one routine */
 	float value_020;             /* 0x020, 4 bytes: interpolation span in one routine */
 	int value_024;               /* 0x024, 4 bytes: interpolation bonus in one routine */
-	int unk_028;                 /* 0x028, retained existing field */
+	int death_year;              /* 0x028, retained existing field */
 	unsigned char unk_02c[0x4];  /* 0x02c..0x02f */
 	char name_030[16];           /* 0x030, 16 bytes: bounded string copy; wider view also reported */
 	char name_040[16];           /* 0x040, 16 bytes: bounded string copy */
@@ -172,7 +172,7 @@ typedef struct ENTITY_RECORD_VIEW {
 	unsigned int flags_1cc;                /* 0x1cc, 4 bytes: eligibility flags; also accessed as a byte */
 	float value_1d0;                       /* 0x1d0, 4 bytes: float compared with thresholds */
 	unsigned char unk_1d4[0x10];           /* 0x1d4..0x1e3 */
-	float unk_1e4;                         /* 0x1e4, retained existing field */
+	float drive3_increment_scale;          /* 0x1e4, retained existing field */
 	unsigned char unk_1e8[0x4];            /* 0x1e8..0x1eb */
 	int value_1ec;                         /* 0x1ec, 4 bytes: integer masked in item compatibility operation */
 	int value_1f0;                         /* 0x1f0, 4 bytes: flag field */

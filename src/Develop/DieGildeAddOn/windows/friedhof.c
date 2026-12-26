@@ -143,9 +143,9 @@ typedef struct {
 
 #if defined(REBREW_GOLD)
 typedef struct SpinWindow {
-	int field_00;
+	int scroll_position;
 	char pad_04[24];
-	int field_1c;
+	int scroll_step;
 	char pad_20[932];
 } SpinWindow;
 
@@ -604,7 +604,7 @@ void d2_PopulateBuildingSlotList(char* building, DialogState* st, int type)
 
 	saved = 0;
 	if (type == st->type) {
-		saved = g_f8f368[st->slot].field_00;
+		saved = g_f8f368[st->slot].scroll_position;
 	}
 	d2_SetForm(st->handle, 2);
 	io_AppendText("$C");
@@ -654,8 +654,8 @@ void d2_PopulateBuildingSlotList(char* building, DialogState* st, int type)
 			clear_n--;
 		} while (clear_n != 0);
 	}
-	g_f8f368[st->slot].field_00 = saved;
-	g_f8f368[st->slot].field_1c = 0x35;
+	g_f8f368[st->slot].scroll_position = saved;
+	g_f8f368[st->slot].scroll_step = 0x35;
 	d2_UpdateWindowScroll(st->slot);
 }
 
