@@ -26,6 +26,7 @@
 #include "Develop/Units/d3/d3_triangle_neighbors.h"
 #include "Develop/Units/d3/object_kinds.h"
 #include "Develop/Units/d3/d3_camera.h"
+#include "Develop/Units/d3/d3_draw_part_gold.h"
 #include "Develop/Units/d3/d3_object_view_gold.h"
 #include "Develop/Units/d3/d3_object_view_tl.h"
 #include "Develop/Units/d3/d3_draw_part_tl.h"
@@ -8117,6 +8118,137 @@ char d3_TraverseSceneObjects(char* scene, char* node, unsigned int flags, void (
 	return 1;
 }
 
+/* --- d3_ProjectObjectVertices.c --- */
+#if defined(REBREW_GOLD)
+extern char d3_FogEnabled;
+extern unsigned char g_633450;
+extern volatile float g_fc294c;
+extern float d3_FogInvRange;
+extern float d3_FogStart;
+extern float d3_FogStartSquared;
+extern float d3_ProjectionScaleY;
+extern float d3_ProjectionDist;
+extern float d3_ViewportCenterY;
+
+/* ADDRESS: GOLD 0x00438f60 */
+/* ADDRESS: GOLDDE 0x00438f60 */
+void d3_ProjectObjectVertices(char* object)
+{
+	char* mesh;
+	char* vertex;
+	char* face;
+	char* b;
+	char* c;
+	unsigned int count;
+	unsigned int i;
+	unsigned int color;
+	unsigned char flags;
+	double inverse;
+	double fog;
+
+	mesh = *(char**) (object + 0x1cc);
+	count = *(unsigned int*) (mesh + 8);
+	if (g_633450) {
+		if (d3_FogEnabled) {
+			vertex = *(char**) mesh;
+			for (i = count; i > 0; --i, vertex += 0x50) {
+				if ((vertex[0x4c] & 0x80) == 0) {
+					continue;
+				}
+				inverse = 1.0f / *(float*) (vertex + 8);
+				*(float*) (vertex + 0x10) = d3_ProjectionDist * *(float*) vertex * inverse + d3_ViewportCenterX;
+				*(float*) (vertex + 0x14) =
+					*(volatile float*) &d3_ProjectionScaleY * *(float*) (vertex + 4) * inverse + d3_ViewportCenterY;
+				*(int*) (vertex + 0x40) = *(int*) (vertex + 0x44);
+				*(float*) (vertex + 0x1c) = inverse;
+				fog = *(float*) (vertex + 8);
+				g_fc294c =
+					*(float*) (vertex + 4) * *(float*) (vertex + 4) + *(float*) vertex * *(float*) vertex + fog * fog;
+				if (g_fc294c > d3_FogStartSquared) {
+					fog = (sqrt(g_fc294c) - d3_FogStart) * *(float*) &d3_FogInvRange;
+					if (255.0 < fog) {
+						fog = 255.0;
+					}
+					fog = 255.0 - fog;
+				}
+				else {
+					fog = 255.0;
+				}
+				*(unsigned char*) (vertex + 0x4f) = (int) fog;
+			}
+		}
+		else {
+			vertex = *(char**) mesh;
+			for (i = count; i > 0; --i, vertex += 0x50) {
+				if ((vertex[0x4c] & 0x80) == 0) {
+					continue;
+				}
+				inverse = 1.0f / *(float*) (vertex + 8);
+				*(float*) (vertex + 0x10) = d3_ProjectionDist * *(float*) vertex * inverse + d3_ViewportCenterX;
+				*(float*) (vertex + 0x14) =
+					*(volatile float*) &d3_ProjectionScaleY * *(float*) (vertex + 4) * inverse + d3_ViewportCenterY;
+				*(int*) (vertex + 0x40) = *(int*) (vertex + 0x44);
+				*(float*) (vertex + 0x1c) = inverse;
+			}
+		}
+		if (*(int*) (object + 0x218) >= 5) {
+			if (*(int*) (object + 0x218) == 8) {
+				color = 0x1f1fff;
+			}
+			else {
+				color = ((unsigned int) (unsigned char) (int) *(float*) (object + 0x5c) << 16) |
+						((unsigned int) (unsigned char) (int) *(float*) (object + 0x60) << 8) |
+						(unsigned char) (int) *(float*) (object + 0x64);
+			}
+			mesh = *(char**) (object + 0x1cc);
+			vertex = *(char**) mesh;
+			for (; count > 0; --count, vertex += 0x50) {
+				*(unsigned int*) (vertex + 0x40) = color;
+			}
+		}
+	}
+	else {
+		vertex = *(char**) mesh;
+		for (i = count; i > 0; --i, vertex += 0x50) {
+			if ((vertex[0x4c] & 0x80) == 0) {
+				continue;
+			}
+			inverse = 1.0f / *(float*) (vertex + 8);
+			vertex[0x42] = (unsigned char) vertex[0x46] >> 2;
+			*(float*) (vertex + 0x10) = d3_ProjectionDist * *(float*) vertex * inverse + d3_ViewportCenterX;
+			*(float*) (vertex + 0x14) =
+				*(volatile float*) &d3_ProjectionScaleY * *(float*) (vertex + 4) * inverse + d3_ViewportCenterY;
+			*(float*) (vertex + 0x1c) = inverse;
+		}
+	}
+	mesh = *(char**) (object + 0x1cc);
+	i = *(unsigned int*) (mesh + 0xc);
+	face = *(char**) (mesh + 4);
+	for (; i > 0; --i, face += 0x28) {
+		flags = face[0x24];
+		if (flags & 0x80) {
+			vertex = *(char**) face;
+			b = *(char**) (face + 4);
+			c = *(char**) (face + 8);
+			if (flags & 0x10) {
+				flags |= 0x40;
+			}
+			else {
+				if (!((*(float*) (vertex + 0x14) - *(float*) (c + 0x14)) *
+						  (*(float*) (vertex + 0x10) - *(float*) (b + 0x10)) <
+					  (*(float*) (vertex + 0x10) - *(float*) (c + 0x10)) *
+						  (*(float*) (vertex + 0x14) - *(float*) (b + 0x14))) ||
+					(face[0x26] & 4)) {
+					continue;
+				}
+				flags &= 0x7f;
+			}
+			face[0x24] = flags;
+		}
+	}
+}
+#endif
+
 /* --- d3_view_frustum.c --- */
 #if defined(REBREW_GOLD)
 extern float d3_FrustumCornerRays[20];
@@ -8880,6 +9012,97 @@ typedef struct D3_CLIP_VERTEX {
 	unsigned char b4f;
 } D3_CLIP_VERTEX;
 
+/* --- d3_ClassifyMeshClipFlags.c --- */
+#if defined(REBREW_GOLD)
+typedef struct ClipVertex {
+	float x;
+	float y;
+	float z;
+	char pad[0x40];
+	unsigned char outside_left : 1;
+	unsigned char outside_right : 1;
+	unsigned char outside_negative_y : 1;
+	unsigned char outside_positive_y : 1;
+	unsigned char outside_near : 1;
+	unsigned char outside_far : 1;
+	unsigned char unknown_bit_6 : 1;
+	unsigned char accepted : 1;
+	char pad2[3];
+} ClipVertex;
+
+typedef struct ClipVtx {
+	char pad[0x4c];
+	unsigned char flags;
+	char pad2[3];
+} ClipVtx;
+
+typedef struct ClipFace {
+	ClipVtx* vertices[3];
+	char pad[0x18];
+	unsigned char flags;
+	char pad1;
+	unsigned char flags2;
+	char pad2;
+} ClipFace;
+
+/* ADDRESS: GOLD 0x00439a60 */
+/* ADDRESS: GOLDDE 0x00439a60 */
+void d3_ClassifyMeshClipFlags(unsigned char mask, char* vertices, int vertex_count, char* faces, int face_count)
+{
+	ClipVertex* vertex;
+	ClipFace* face;
+	ClipVtx* first_vertex;
+	ClipVtx* second_vertex;
+	ClipVtx* third_vertex;
+
+	vertex = (ClipVertex*) vertices;
+	while (vertex_count > 0) {
+		*((char*) vertex + 0x4c) = 0;
+		if (mask & 1) {
+			vertex->outside_left =
+				d3_FrustumPlanes[0] * vertex->x + d3_FrustumPlanes[2] * vertex->z < d3_FrustumPlanes[3];
+		}
+		if ((mask >> 1) & 1) {
+			vertex->outside_right =
+				d3_FrustumPlanes[4] * vertex->x + d3_FrustumPlanes[6] * vertex->z < d3_FrustumPlanes[7];
+		}
+		if ((mask >> 2) & 1) {
+			vertex->outside_negative_y =
+				d3_FrustumPlanes[9] * vertex->y + d3_FrustumPlanes[10] * vertex->z < d3_FrustumPlanes[11];
+		}
+		if ((mask >> 3) & 1) {
+			vertex->outside_positive_y =
+				d3_FrustumPlanes[13] * vertex->y + d3_FrustumPlanes[14] * vertex->z < d3_FrustumPlanes[15];
+		}
+		if ((mask >> 4) & 1) {
+			vertex->outside_near = vertex->z < d3_ViewportZNear;
+		}
+		if ((mask >> 5) & 1) {
+			vertex->outside_far = vertex->z > d3_ViewportZFar;
+		}
+		vertex++;
+		vertex_count--;
+	}
+	face = (ClipFace*) faces;
+	while (face_count > 0) {
+		first_vertex = face->vertices[0];
+		face->flags = 0;
+		if (first_vertex != 0 && !(face->flags2 & 2)) {
+			second_vertex = face->vertices[1];
+			third_vertex = face->vertices[2];
+			if (!(first_vertex->flags & second_vertex->flags & third_vertex->flags & 0x3f)) {
+				face->flags = ((first_vertex->flags | second_vertex->flags | third_vertex->flags) & 0x3f) | 0x80;
+				first_vertex->flags |= 0x80;
+				second_vertex->flags |= 0x80;
+				third_vertex->flags |= 0x80;
+			}
+		}
+		face++;
+		face_count--;
+	}
+}
+#endif
+
 /* Clips the vertex list in the first list buffer against the planes of a0
  * (Sutherland-Hodgman), alternating the two list buffers at 0xfc4c60. */
 /* ADDRESS: GOLD 0x00439c90 */
@@ -9117,6 +9340,214 @@ int d3_SelectObjectLod(D3_OBJECT_VIEW_TL* obj)
 		}
 	}
 	return (int) entry;
+}
+#endif
+
+/* --- d3_RenderSceneObject.c --- */
+#if defined(REBREW_GOLD)
+extern int d3s_ShadowsDrawn;
+extern D3_CLIP_PLANE_SET d3_FrustumPlaneSets[64];
+
+#define SHADOWS_DRAWN (*(unsigned int*) &d3s_ShadowsDrawn)
+#define MATERIAL_STATES ((char*) d3_FrustumPlaneSets)
+
+/* The state bits at object +0x210. */
+typedef struct OBJECT_STATE_BITS {
+	unsigned char bits01 : 2;
+	unsigned char dirty : 1;
+	unsigned char was_dirty : 1;
+	unsigned char mirrored : 1;
+	unsigned char bit5 : 1;
+	unsigned char lod_switched : 1;
+	unsigned char bit7 : 1;
+} OBJECT_STATE_BITS;
+
+#define OBJECT_FLAGS(o) ((OBJECT_STATE_BITS*) ((o) + 0x210))
+
+char d3_UpdateObjectLighting(char* object);
+void d3_UpdateObjectShadowMaps(char* object);
+void d3_PrepareObjectMaterialClipPlane(char* object, char* context);
+
+extern char* d3_ActiveCamera;
+extern float d3_FrameMinDepth;
+extern float d3_InvViewportZFar;
+extern int d3_MaxLightingUpdateVerts;
+extern int d3_MaxGeometryUpdateVerts;
+extern int d3_FrameUpdatedObjectCount;
+extern unsigned char g_633450;
+extern int g_633494;
+extern int g_633498;
+extern int d3_SineTableReady;
+extern char g_fb9900[];
+extern int g_fc2dc4;
+extern int* g_fc2dc8;
+extern int g_fc2dcc;
+extern int g_fc7b60;
+extern int g_fe73f8;
+extern int g_fe75b0;
+
+/* ADDRESS: GOLD 0x0043a160 */
+/* ADDRESS: GOLDDE 0x0043a160 */
+char d3_RenderSceneObject(char* object, void* context)
+{
+	char* mesh;
+	char* bounds;
+	char* face;
+	char* resource;
+	unsigned char lod_changed;
+	unsigned char mask;
+	int count;
+	int sort_base;
+	float depth;
+	float scale;
+
+	g_633494++;
+	mesh = (char*) d3_SelectObjectLod((D3_OBJECT_VIEW_GOLD*) object);
+	if (mesh) {
+		bounds = *(char**) (object + 0x1ec);
+		g_fc7b60 += *(int*) (mesh + 0xc);
+		g_fc2dc4 += *(int*) (mesh + 8);
+		OBJECT_FLAGS(object)->mirrored = 0;
+		lod_changed = OBJECT_FLAGS(object)->dirty;
+		OBJECT_FLAGS(object)->was_dirty = lod_changed;
+		OBJECT_FLAGS(object)->dirty = 0;
+		if (*(unsigned int*) (bounds + 0xb0) == d3_CurrentTick) {
+			bounds[0x96d] |= 0x40;
+		}
+		else if (lod_changed || OBJECT_FLAGS(object)->lod_switched) {
+			D3C_29_Res frustum_mask = d3_CalcObjectFrustumMask(object, mesh, (int) d3_ActiveCamera);
+			bounds[0x96d] = *(unsigned char*) &frustum_mask;
+		}
+		mask = bounds[0x96d];
+		if (!(mask & 0x40)) {
+			g_fe75b0 += *(int*) (mesh + 8);
+			g_633498++;
+			sort_base = 1;
+			if (OBJECT_FLAGS(object)->lod_switched) {
+				*(char**) (object + 0x1cc) = mesh;
+				lod_changed = 1;
+				OBJECT_FLAGS(object)->dirty = lod_changed;
+				if (*(int*) (object + 0x218) == 4 && object != d3_FrameVertexCount &&
+					(*(unsigned int*) (*(char**) (object + 0x1ec) + 0x95c) < (unsigned int) LightingUpdateCount ||
+					 d3_LightingUpdatePending)) {
+					d3_UpdateObjectLighting(object);
+				}
+				OBJECT_FLAGS(object)->lod_switched = 0;
+			}
+			else if (!OBJECT_FLAGS(object)->dirty) {
+				if (!(*(float*) (bounds + 0x88) > d3_FrameMinDepth)) {
+					depth = *(float*) (bounds + 0x88);
+					d3_FrameMinDepth = depth;
+				}
+				if (!(*(float*) (bounds + 0x8c) < d3_FrameMaxDepth)) {
+					depth = *(float*) (bounds + 0x8c);
+					d3_FrameMaxDepth = depth;
+				}
+			}
+			if (((unsigned char) object[0x211] >> 2) & g_633450 & d3d_AppliedOptions.shadows & 1) {
+				SHADOWS_DRAWN = 0;
+				d3_UpdateObjectShadowMaps(object);
+				if (SHADOWS_DRAWN > 0) {
+					goto project;
+				}
+			}
+			if (lod_changed || mesh[0x194]) {
+			project:
+				if (*(char**) (mesh + 0x10)) {
+					(*(void (**)(char*, char*, char*))(*(char**) (mesh + 0x10) + 0x1f0))(object, mesh, bounds + 0x48);
+				}
+				else {
+					d3_BlendObjectMorphVertices(object, mesh, (float*) (bounds + 0x48));
+				}
+				d3_ClassifyMeshClipFlags(
+					mask,
+					*(char**) mesh,
+					*(int*) (mesh + 8),
+					*(char**) (mesh + 4),
+					*(int*) (mesh + 0xc)
+				);
+				d3_ProjectObjectVertices(object);
+			}
+			if (object != d3_FrameVertexCount && *(int*) (object + 0x218) == 4 &&
+				*(unsigned int*) (bounds + 0x95c) < (unsigned int) LightingUpdateCount &&
+				(unsigned int) d3_FrameUpdatedObjectCount < (unsigned int) d3_MaxLightingUpdateVerts) {
+				d3_FrameUpdatedObjectCount += *(int*) (mesh + 8);
+				d3_UpdateObjectLighting(object);
+			}
+			d3_PrepareObjectMaterialClipPlane(object, g_fb9900);
+			if (object == d3_FrameVertexCount || (unsigned char) mesh[0x190] < 0xff || (mesh[0x192] & 1)) {
+				sort_base = 0x4000;
+			}
+			count = g_fe73f8 - g_fc2dcc;
+			if (*(int*) (mesh + 0xc) < count) {
+				count = *(int*) (mesh + 0xc);
+			}
+			if (g_633450) {
+				face = *(char**) (mesh + 4);
+				for (; count > 0; count--, face += 0x28) {
+					if (!(face[0x24] & 0x80)) {
+						continue;
+					}
+					resource = *(char**) (face + 0x14);
+					g_fc2dc8[1] = (int) face;
+					if (resource) {
+						*g_fc2dc8 = ((SCENE_RESOURCE*) resource - d3_TextureBank) + sort_base;
+						*(unsigned int*) (resource + 0x54) = d3_CurrentTick;
+					}
+					else {
+						*g_fc2dc8 = 0;
+					}
+					*(char**) (face + 0xc) = MATERIAL_STATES + (face[0x24] & 0x3f) * 0x68;
+					g_fc2dc8 += 2;
+					g_fc2dcc++;
+				}
+			}
+			else {
+				face = *(char**) (mesh + 4);
+				for (; count > 0; count--, face += 0x28) {
+					if (!(face[0x24] & 0x80)) {
+						continue;
+					}
+					g_fc2dc8[1] = (int) face;
+					depth = *(float*) (*(char**) face + 8);
+					if (depth < *(float*) (*(char**) (face + 4) + 8)) {
+						depth = *(float*) (*(char**) (face + 4) + 8);
+					}
+					if (depth < *(float*) (*(char**) (face + 8) + 8)) {
+						depth = *(float*) (*(char**) (face + 8) + 8);
+					}
+					scale = d3_InvViewportZFar * 16777216.0f;
+					d3_FloatToInt(g_fc2dc8, scale * depth * 3.0f);
+					resource = *(char**) (face + 0x14);
+					if (resource) {
+						*(unsigned int*) (resource + 0x54) = d3_CurrentTick;
+					}
+					*(char**) (face + 0xc) = MATERIAL_STATES + (face[0x24] & 0x3f) * 0x68;
+					g_fc2dc8 += 2;
+					g_fc2dcc++;
+				}
+			}
+			return 1;
+		}
+		if ((((unsigned char) object[0x213] >> 1) | lod_changed) & ((unsigned char) object[0x211] >> 2) &
+			d3d_AppliedOptions.shadows & g_633450 & 1) {
+			SHADOWS_DRAWN = 0;
+			if (lod_changed) {
+				d3_ProjectNodeShadows(object);
+			}
+			else {
+				d3_UpdateObjectShadowMaps(object);
+			}
+		}
+		if (object != d3_FrameVertexCount && *(int*) (object + 0x218) == 4 &&
+			*(unsigned int*) (bounds + 0x95c) < (unsigned int) LightingUpdateCount &&
+			(unsigned int) d3_SineTableReady < (unsigned int) d3_MaxGeometryUpdateVerts) {
+			d3_SineTableReady += *(int*) (mesh + 8);
+			object[0x210] |= 4;
+			d3_UpdateObjectLighting(object);
+		}
+	}
+	return 1;
 }
 #endif
 
@@ -9455,6 +9886,1016 @@ void d3_SetFog(float fog_start, float fog_end, int fog_color)
 	}
 	d3_FogEnabled = on;
 	d3_FogColor = fog_color;
+}
+#endif
+
+/* --- d3_RenderSortedTrianglesHW.c --- */
+#if defined(REBREW_GOLD)
+/* D3DTLVERTEX, SIZE 0x20 */
+typedef struct D3_SCREEN_VERTEX {
+	float x;
+	float y;
+	float depth;
+	float reciprocal_w;
+	int color;
+	int specular;
+	float u;
+	float v;
+} D3_SCREEN_VERTEX;
+
+typedef int(__stdcall* D3D_SET_TEXTURE)(void*, unsigned int, void*);
+
+extern void* d3d_Device;
+extern int d3d_LastResult;
+extern float d3_FrameMinDepth;
+extern float g_fc5338;
+extern unsigned int g_6334a0;
+extern char d3_FogEnabled;
+extern float d3_TextureScrollUOffsets[32];
+extern float d3_TextureScrollVOffsets[32];
+extern int d3_FrameTextureBytes;
+extern unsigned char d3_TexturingDisabled;
+extern float d3_DepthScale;
+extern float d3_TriangleDepthOffset;
+extern float d3_TriangleOffsetU;
+extern float d3_TriangleOffsetV;
+
+/* Writes one screen vertex with the texture coordinates at uv. Clobbers eax, edx, esi and edi. Asm because the original
+ * is (docs/handwritten-asm.md). */
+__inline static void d3_EmitVertex(D3_SCREEN_VERTEX* out, D3_QUEUE_VERTEX* vertex, float* uv)
+{
+#ifdef NOASM
+	out->x = vertex->screen_x;
+	out->y = vertex->screen_y;
+	*(int*) &out->reciprocal_w = vertex->reciprocal_w;
+	out->color = vertex->color;
+	out->specular = vertex->status.specular;
+	out->depth = (vertex->z + d3_TriangleDepthOffset) * d3_DepthScale;
+	out->u = uv[0] + d3_TriangleOffsetU;
+	out->v = uv[1] + d3_TriangleOffsetV;
+#else
+	/* clang-format off */
+	__asm {
+		mov edi, out
+		mov esi, vertex
+		mov edx, uv
+		mov eax, [esi+16]    ; screen x and y
+		mov [edi], eax
+		mov eax, [esi+20]
+		mov [edi+4], eax
+		mov eax, [esi+28]    ; 1 / w
+		mov [edi+12], eax
+		mov eax, [esi+64]    ; color
+		mov [edi+16], eax
+		mov eax, [esi+76]    ; specular
+		mov [edi+20], eax
+		fld dword ptr [esi+8]
+		fadd d3_TriangleDepthOffset
+		fmul d3_DepthScale
+		fstp dword ptr [edi+8]
+		fld dword ptr [edx]
+		fadd d3_TriangleOffsetU
+		fstp dword ptr [edi+24]
+		fld dword ptr [edx+4]
+		fadd d3_TriangleOffsetV
+		fstp dword ptr [edi+28]
+	}
+	/* clang-format on */
+#endif
+}
+
+/* Draws the sorted queue from the first entry to the last, one batch per texture. */
+/* ADDRESS: GOLD 0x0043a7d0 */
+/* ADDRESS: GOLDDE 0x0043a7d0 */
+void d3_RenderSortedTrianglesHW(void)
+{
+	/* Writes one screen vertex of a clipped triangle; vertex_ names a pointer variable. Clobbers eax, ecx, edx, esi
+	 * and edi. Asm because the original is (docs/handwritten-asm.md). A macro because native reads the caller's
+	 * variable, not a copy. Order: 1 / z starts, then u, v, screen x and y, color and specular move, then 1 / z and the
+	 * depth are stored. */
+#ifdef NOASM
+#define D3_EMIT_CLIPPED_VERTEX(out_, vertex_)                                                                          \
+	do {                                                                                                               \
+		D3_SCREEN_VERTEX* out = (out_);                                                                                \
+		out->reciprocal_w = 1.0f / (vertex_)->z;                                                                       \
+		out->u = (vertex_)->clip_u;                                                                                    \
+		out->v = (vertex_)->clip_v;                                                                                    \
+		out->x = (vertex_)->screen_x;                                                                                  \
+		out->y = (vertex_)->screen_y;                                                                                  \
+		out->color = (vertex_)->color;                                                                                 \
+		out->specular = (vertex_)->status.specular;                                                                    \
+		out->depth = ((vertex_)->z + d3_TriangleDepthOffset) * d3_DepthScale;                                          \
+	} while (0)
+#else
+	/* clang-format off */
+#define D3_EMIT_CLIPPED_VERTEX(out_, vertex_) \
+	do { \
+		float* v = &(vertex_)->clip_v; \
+		float* u = &(vertex_)->clip_u; \
+		D3_SCREEN_VERTEX* out = (out_); \
+		__asm { mov edi, out } \
+		__asm { mov esi, vertex_ } \
+		__asm { mov ecx, u } \
+		__asm { mov edx, v } \
+		__asm { fld1 } \
+		__asm { fdiv dword ptr [esi+8] } \
+		__asm { mov eax, [ecx] } \
+		__asm { mov [edi+24], eax } \
+		__asm { mov eax, [edx] } \
+		__asm { mov [edi+28], eax } \
+		__asm { mov eax, [esi+16] } \
+		__asm { mov [edi], eax } \
+		__asm { mov eax, [esi+20] } \
+		__asm { mov [edi+4], eax } \
+		__asm { mov eax, [esi+64] } \
+		__asm { mov [edi+16], eax } \
+		__asm { mov eax, [esi+76] } \
+		__asm { mov [edi+20], eax } \
+		__asm { fstp dword ptr [edi+12] } \
+		__asm { fld dword ptr [esi+8] } \
+		__asm { fadd d3_TriangleDepthOffset } \
+		__asm { fmul d3_DepthScale } \
+		__asm { fstp dword ptr [edi+8] } \
+	} while (0)
+/* clang-format on */
+#endif
+
+	D3_SCREEN_VERTEX fan;
+	D3_SCREEN_VERTEX* second;
+	D3_SCREEN_VERTEX* third;
+	D3_SCREEN_VERTEX* next;
+	D3_QUEUE_VERTEX** list;
+	D3_QUEUE_VERTEX* vertex;
+	D3_QUEUE_TRIANGLE* triangle;
+	D3_QUEUE_TEXTURE* texture;
+	D3_CLIP_PLANES* planes;
+	void* surface;
+	void* buffer;
+	float* triangle_uv;
+	float near_depth;
+	float reciprocal;
+	int storage;
+	int limit;
+	unsigned int count;
+	unsigned int k;
+	int i;
+	unsigned char environment;
+
+	environment = 0;
+	surface = 0;
+	texture = 0;
+	d3_FrameTextureBytes = 0;
+	d3_TextureSwitchCount = 0;
+	near_depth = d3_FrameMinDepth > 0.0f ? d3_FrameMinDepth : 0.0f;
+	d3_DepthScale = 1.0f / (g_fc5338 + 50.0f - near_depth);
+	d3d_BeginScene(d3_FogEnabled, g_6334a0, 1);
+	storage = d3d_GetVertexBufferStorage(&buffer, &limit);
+	limit -= 0x80;
+	next = (D3_SCREEN_VERTEX*) buffer;
+	count = 0;
+	for (i = 0; i < g_fc2dcc; i++) {
+		triangle = g_fc2de0[i].triangle;
+		planes = triangle->planes;
+		triangle_uv = triangle->uv;
+		if (texture != triangle->texture) {
+			d3d_DrawTriangleList(storage, (int) buffer, count);
+			storage = d3d_GetVertexBufferStorage(&buffer, &limit);
+			limit -= 0x80;
+			next = (D3_SCREEN_VERTEX*) buffer;
+			count = 0;
+			texture = triangle->texture;
+			if (!d3_TexturingDisabled && texture != 0 && texture->surface != surface) {
+				surface = texture->surface;
+				d3d_LastResult = ((D3D_SET_TEXTURE) (*(void***) d3d_Device)[38])(d3d_Device, 0, surface);
+				if (d3d_LastResult != 0) {
+					d3d_LogResultError(
+						"D:\\develop\\Units\\d3\\d3_engine.c",
+						0x4c3,
+						"d3d_Device->lpVtbl->SetTexture(d3d_Device, 0, oldtext)"
+					);
+				}
+				d3_TextureSwitchCount++;
+				if (texture->flags & 8) {
+					d3_FrameTextureBytes +=
+						(unsigned int) (texture->bits_per_pixel * texture->width * texture->width) >> 3;
+				}
+				else {
+					d3_FrameTextureBytes +=
+						(int) ((unsigned int) (texture->bits_per_pixel * texture->width * texture->width) *
+							   (1.0f / 6.0f));
+				}
+			}
+			if (texture != 0) {
+				environment = texture->flags & 1;
+				d3d_SetBlendAndAlphaState(
+					texture->opacity < 0xff,
+					texture->blend_flags & 1,
+					(texture->blend_flags >> 1) & 1
+				);
+			}
+		}
+		if (texture != 0) {
+			float scroll;
+
+			d3_TriangleOffsetU = d3_TextureScrollVOffsets[texture->scroll_u & 0x1f] + triangle->offset_u;
+			scroll = d3_TextureScrollUOffsets[texture->scroll_v & 0x1f];
+			d3_TriangleOffsetV = scroll + triangle->offset_v;
+		}
+		else {
+			d3_TriangleOffsetV = 0.0f;
+			d3_TriangleOffsetU = 0.0f;
+		}
+		d3_TriangleDepthOffset = triangle->depth_offset - near_depth;
+		if (((triangle->vertices[0]->status.clip_flags | triangle->vertices[2]->status.clip_flags |
+			  triangle->vertices[1]->status.clip_flags) &
+			 0x3f) +
+				planes->mirrored ==
+			0) {
+			if (environment) {
+				d3_EmitVertex(next++, triangle->vertices[0], &triangle->vertices[0]->env_u);
+				d3_EmitVertex(next++, triangle->vertices[1], &triangle->vertices[1]->env_u);
+				d3_EmitVertex(next++, triangle->vertices[2], &triangle->vertices[2]->env_u);
+			}
+			else {
+				d3_EmitVertex(next++, triangle->vertices[0], triangle_uv);
+				d3_EmitVertex(next++, triangle->vertices[1], triangle_uv + 2);
+				d3_EmitVertex(next++, triangle->vertices[2], triangle_uv + 4);
+			}
+			count += 3;
+		}
+		else {
+			d3_ClipVertexLists[0][0] = triangle->vertices[0];
+			d3_ClipVertexLists[0][1] = triangle->vertices[1];
+			d3_ClipVertexLists[0][2] = triangle->vertices[2];
+			if (environment) {
+				vertex = triangle->vertices[0];
+				vertex->clip_u = d3_TriangleOffsetU + vertex->env_u;
+				vertex->clip_v = d3_TriangleOffsetV + vertex->env_v;
+				vertex = triangle->vertices[1];
+				vertex->clip_u = d3_TriangleOffsetU + vertex->env_u;
+				vertex->clip_v = d3_TriangleOffsetV + vertex->env_v;
+				vertex = triangle->vertices[2];
+				vertex->clip_u = d3_TriangleOffsetU + vertex->env_u;
+				vertex->clip_v = d3_TriangleOffsetV + vertex->env_v;
+			}
+			else {
+				vertex = triangle->vertices[0];
+				vertex->clip_u = d3_TriangleOffsetU + triangle_uv[0];
+				vertex->clip_v = d3_TriangleOffsetV + triangle_uv[1];
+				vertex = triangle->vertices[1];
+				vertex->clip_u = d3_TriangleOffsetU + triangle_uv[2];
+				vertex->clip_v = d3_TriangleOffsetV + triangle_uv[3];
+				vertex = triangle->vertices[2];
+				vertex->clip_u = d3_TriangleOffsetU + triangle_uv[4];
+				vertex->clip_v = d3_TriangleOffsetV + triangle_uv[5];
+			}
+			d3_ClipInputCount = 3;
+			list = (D3_QUEUE_VERTEX**) d3_ClipVertexList((unsigned int*) planes);
+			if (d3_ClipOutputCount >= 3) {
+				d3_ClippedTriangleCount += d3_ClipOutputCount - 3;
+				for (k = 0; k < d3_ClipOutputCount; k++) {
+					vertex = list[k];
+					if ((vertex->status.clip_flags & 0x80) == 0) {
+						reciprocal = 1.0f / vertex->z;
+						vertex->screen_x = d3_ProjectionDist * vertex->x * reciprocal + d3_ViewportCenterX;
+						vertex->screen_y = d3_ProjectionScaleY * vertex->y * reciprocal + d3_ViewportCenterY;
+					}
+				}
+				vertex = list[0];
+				D3_EMIT_CLIPPED_VERTEX(&fan, vertex);
+				for (k = 1; k < d3_ClipOutputCount - 1; k++) {
+					{
+						int n;
+						char* dst;
+						char* src;
+						n = sizeof(fan);
+						src = (char*) &fan;
+						dst = (char*) next++;
+#ifdef NOASM
+						{
+							char* copy_dst_ = dst;
+							const char* copy_src_ = src;
+							int copy_len_ = (int) n;
+
+							while (copy_len_-- > 0) {
+								*copy_dst_++ = *copy_src_++;
+							}
+						}
+#else
+						/* Block copy: copies ebx bytes from esi to edi, bytewise up to a 4-byte
+						 * destination boundary, then dwords, then the tail. Clobbers ebx, ecx, esi
+						 * and edi. Asm because the original likely used an inline asm copy macro,
+						 * and no MSVC 6 memcpy spelling emits this sequence
+						 * (docs/handwritten-asm.md). */
+						/* clang-format off */
+			__asm {
+				mov edi, dst         ; edi = destination
+				mov esi, src         ; esi = source
+				mov ebx, n           ; ebx = byte count
+				lea ecx, [edi+edi*2] ; ecx = 3 * destination
+				and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+				sub ebx, ecx         ; bytes left after the head
+				jle short L1         ; too short for the aligned path: do it all bytewise
+				rep movsb            ; copy one byte at a time
+				mov ecx, ebx         ; ecx = bytes after the head
+				and ebx, 3           ; ebx = tail bytes
+				shr ecx, 2           ; ecx = whole dwords
+				rep movsd            ; copy four bytes at a time
+			L1:
+				add ecx, ebx         ; ecx = remaining bytes
+				rep movsb            ; copy one byte at a time
+			}
+			/* clang-format on */
+#endif
+					}
+					second = next;
+					vertex = list[k];
+					D3_EMIT_CLIPPED_VERTEX(next++, vertex);
+					third = next;
+					vertex = list[k + 1];
+					D3_EMIT_CLIPPED_VERTEX(next++, vertex);
+					count += 3;
+					if ((int) (triangle->one_sided - triangle->reversed - planes->mirrored) == 1 &&
+						(fan.y - third->y) * (fan.x - second->x) < (fan.y - second->y) * (fan.x - third->x)) {
+						next -= 3;
+						count -= 3;
+					}
+				}
+			}
+		}
+		if (count >= (unsigned int) limit) {
+			d3d_DrawTriangleList(storage, (int) buffer, count);
+			storage = d3d_GetVertexBufferStorage(&buffer, &limit);
+			limit -= 0x80;
+			next = (D3_SCREEN_VERTEX*) buffer;
+			count = 0;
+		}
+	}
+	d3d_DrawTriangleList(storage, (int) buffer, count);
+	d3d_EndScene();
+}
+#endif
+
+/* --- d3_RenderSortedTrianglesSW.c --- */
+#if defined(REBREW_GOLD)
+/* Rasterizer by mode; the renderer uses 3 for blended textures and 4 otherwise. */
+extern void (*d3_SoftwareRasterizers[6])(D3_QUEUE_TRIANGLE* triangle);
+
+char dd_LockDrawingBufferWithWait(void);
+void dd_UnlockDrawingBuffer(void);
+
+/* Draws the sorted queue from the last entry to the first. */
+/* ADDRESS: GOLD 0x0043b080 */
+/* ADDRESS: GOLDDE 0x0043b080 */
+void d3_RenderSortedTrianglesSW(void)
+{
+	float clip_uv[14];
+	D3_QUEUE_TRIANGLE clipped;
+	D3_QUEUE_TRIANGLE* triangle;
+	D3_QUEUE_TEXTURE* texture;
+	D3_CLIP_PLANES* planes;
+	D3_QUEUE_VERTEX** list;
+	D3_QUEUE_VERTEX* vertex;
+	float* uv;
+	float reciprocal;
+	unsigned int k;
+	unsigned char environment;
+	unsigned char clip_flags;
+	int mode;
+	int i;
+
+	d3_TextureSwitchCount = 0;
+	dd_LockDrawingBufferWithWait();
+	for (i = g_fc2dcc - 1; i >= 0; i--) {
+		mode = 4;
+		triangle = g_fc2de0[i].triangle;
+		environment = 0;
+		texture = triangle->texture;
+		planes = triangle->planes;
+		uv = triangle->uv;
+		if (texture != 0) {
+			if (texture->opacity - (texture->blend_flags & 1) < 0xff) {
+				mode = 3;
+			}
+			environment = texture->flags & 1;
+		}
+		clip_flags = triangle->vertices[0]->status.clip_flags | triangle->vertices[1]->status.clip_flags |
+					 triangle->vertices[2]->status.clip_flags;
+		if ((clip_flags & 0x3f) == 0 && planes->mirrored == 0) {
+			if (environment) {
+				vertex = triangle->vertices[0];
+				uv[0] = vertex->env_u;
+				uv[1] = vertex->env_v;
+				vertex = triangle->vertices[1];
+				uv[2] = vertex->env_u;
+				uv[3] = vertex->env_v;
+				vertex = triangle->vertices[2];
+				uv[4] = vertex->env_u;
+				uv[5] = vertex->env_v;
+			}
+			d3_SoftwareRasterizers[mode](triangle);
+			continue;
+		}
+		d3_ClipVertexLists[0][0] = triangle->vertices[0];
+		d3_ClipVertexLists[0][1] = triangle->vertices[1];
+		d3_ClipVertexLists[0][2] = triangle->vertices[2];
+		if (environment) {
+			vertex = triangle->vertices[0];
+			vertex->clip_u = vertex->env_u;
+			vertex->clip_v = vertex->env_v;
+			vertex = triangle->vertices[1];
+			vertex->clip_u = vertex->env_u;
+			vertex->clip_v = vertex->env_v;
+			vertex = triangle->vertices[2];
+			vertex->clip_u = vertex->env_u;
+			vertex->clip_v = vertex->env_v;
+		}
+		else {
+			vertex = triangle->vertices[0];
+			vertex->clip_u = uv[0];
+			vertex->clip_v = uv[1];
+			vertex = triangle->vertices[1];
+			vertex->clip_u = uv[2];
+			vertex->clip_v = uv[3];
+			vertex = triangle->vertices[2];
+			vertex->clip_u = uv[4];
+			vertex->clip_v = uv[5];
+		}
+		d3_ClipInputCount = 3;
+		list = (D3_QUEUE_VERTEX**) d3_ClipVertexList((unsigned int*) planes);
+		if (d3_ClipOutputCount < 3) {
+			continue;
+		}
+		d3_ClippedTriangleCount += d3_ClipOutputCount - 3;
+		for (k = 0; k < d3_ClipOutputCount; k++) {
+			vertex = list[k];
+			if ((vertex->status.clip_flags & 0x80) == 0) {
+				reciprocal = 1.0f / vertex->z;
+				vertex->screen_x = vertex->x * (d3_ProjectionDist * reciprocal) + d3_ViewportCenterX;
+				vertex->screen_y = d3_ProjectionScaleY * vertex->y * reciprocal + d3_ViewportCenterY;
+			}
+		}
+		{
+			int n;
+			char* dst;
+			n = sizeof(clipped);
+			dst = (char*) &clipped;
+#ifdef NOASM
+			{
+				char* copy_dst_ = dst;
+				const char* copy_src_ = (const char*) triangle;
+				int copy_len_ = (int) n;
+
+				while (copy_len_-- > 0) {
+					*copy_dst_++ = *copy_src_++;
+				}
+			}
+#else
+			/* Block copy: copies ebx bytes from esi to edi, bytewise up to a 4-byte destination
+			 * boundary, then dwords, then the tail. Clobbers ebx, ecx, esi and edi. Asm because the
+			 * original likely used an inline asm copy macro, and no MSVC 6 memcpy spelling emits
+			 * this sequence (docs/handwritten-asm.md). */
+			/* clang-format off */
+			__asm {
+				mov edi, dst         ; edi = destination
+				mov esi, triangle    ; esi = source
+				mov ebx, n           ; ebx = byte count
+				lea ecx, [edi+edi*2] ; ecx = 3 * destination
+				and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+				sub ebx, ecx         ; bytes left after the head
+				jle short L1         ; too short for the aligned path: do it all bytewise
+				rep movsb            ; copy one byte at a time
+				mov ecx, ebx         ; ecx = bytes after the head
+				and ebx, 3           ; ebx = tail bytes
+				shr ecx, 2           ; ecx = whole dwords
+				rep movsd            ; copy four bytes at a time
+			L1:
+				add ecx, ebx         ; ecx = remaining bytes
+				rep movsb            ; copy one byte at a time
+			}
+			/* clang-format on */
+#endif
+		}
+		vertex = list[0];
+		clipped.vertices[0] = vertex;
+		clipped.uv = clip_uv;
+		clip_uv[0] = vertex->clip_u;
+		clip_uv[1] = vertex->clip_v;
+		for (k = 0; k < d3_ClipOutputCount - 2; k++) {
+			vertex = list[k + 1];
+			clipped.vertices[1] = vertex;
+			clip_uv[2] = vertex->clip_u;
+			clip_uv[3] = vertex->clip_v;
+			vertex = list[k + 2];
+			clipped.vertices[2] = vertex;
+			clip_uv[4] = vertex->clip_u;
+			clip_uv[5] = vertex->clip_v;
+			d3_SoftwareRasterizers[mode](&clipped);
+		}
+	}
+	dd_UnlockDrawingBuffer();
+}
+#endif
+
+/* --- d3_RadixSortRenderEntries.c --- */
+#if defined(REBREW_GOLD)
+extern unsigned char* d3_RadixSource;
+extern unsigned int d3_RadixHistogram[256];
+extern void* d3_PolyList1;
+extern void* d3_PolyList2;
+extern unsigned char* d3_RadixDestination;
+
+/* ADDRESS: GOLD 0x0043b300 */
+/* ADDRESS: GOLDDE 0x0043b300 */
+void d3_RadixSortRenderEntries(unsigned int count, unsigned char short_keys)
+{
+	if (count <= 1) {
+		return;
+	}
+	d3_RadixSource = d3_PolyList1;
+	d3_RadixDestination = d3_PolyList2;
+	{
+		int n = sizeof(d3_RadixHistogram);
+
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) d3_RadixHistogram;
+			int fill_len_ = (int) n;
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
+		}
+#else
+		/* Block fill: sets the ebx bytes at edi to zero, bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Clobbers eax, ebx, ecx and edi. Asm because the original likely
+		 * used an inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, offset d3_RadixHistogram ; edi = destination
+			mov ebx, n           ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short Fill1         ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		Fill1:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
+	}
+	{
+		int digit = 0;
+
+#ifdef NOASM
+		{
+			unsigned int k;
+			unsigned char* source = d3_RadixSource;
+			unsigned int* from = (unsigned int*) d3_RadixSource;
+			unsigned int* to = (unsigned int*) d3_RadixDestination;
+
+			for (k = 0; k < count; k++) {
+				d3_RadixHistogram[source[k * 8 + digit]]++;
+			}
+			for (k = 0; k < 255; k++) {
+				d3_RadixHistogram[k + 1] += d3_RadixHistogram[k];
+			}
+			for (k = count; k-- > 0;) {
+				unsigned int slot = --d3_RadixHistogram[source[k * 8 + digit]];
+
+				to[slot * 2] = from[k * 2];
+				to[slot * 2 + 1] = from[k * 2 + 1];
+			}
+		}
+#else
+		/* One radix pass over the 8 byte entries, sorted by byte `digit` of the key: count the byte values, sum the counts,
+		 * then place the entries from the last to the first. Clobbers eax, ebx, ecx, edx, esi and edi. Asm because the
+		 * original is (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov ecx, count                        ; ecx = entries left
+			mov edi, digit                        ; edi = byte of the key
+			xor eax, eax                          ; upper bytes of the index
+			mov esi, d3_RadixSource
+			add esi, edi                          ; esi = key byte of the first entry
+		Count1:
+			mov al, [esi]
+			lea ebx, d3_RadixHistogram[eax*4]
+			inc dword ptr [ebx]                   ; one more entry with this value
+			add esi, 8
+			dec ecx
+			jnz Count1
+			mov ecx, 255
+			lea ebx, d3_RadixHistogram
+		Sum1:
+			mov eax, [ebx]
+			add [ebx+4], eax                      ; entries with this value or a lower one
+			add ebx, 4
+			dec ecx
+			jnz Sum1
+			mov ecx, count
+			dec ecx                               ; ecx = last entry
+			mov esi, d3_RadixSource
+			mov edx, esi                          ; edx = entries
+			add esi, edi                          ; esi = key bytes
+			mov edi, d3_RadixDestination
+			xor eax, eax
+		Place1:
+			mov al, [esi+ecx*8]
+			lea ebx, d3_RadixHistogram[eax*4]
+			dec dword ptr [ebx]
+			mov ebx, [ebx]                        ; ebx = place of the entry
+			mov eax, [edx+ecx*8]
+			mov [edi+ebx*8], eax
+			mov eax, [edx+ecx*8+4]
+			mov [edi+ebx*8+4], eax
+			xor eax, eax
+			dec ecx
+			jns Place1
+		}
+		/* clang-format on */
+#endif
+	}
+	d3_RadixSource = d3_PolyList2;
+	d3_RadixDestination = d3_PolyList1;
+	{
+		int n = sizeof(d3_RadixHistogram);
+
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) d3_RadixHistogram;
+			int fill_len_ = (int) n;
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
+		}
+#else
+		/* Block fill: sets the ebx bytes at edi to zero, bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Clobbers eax, ebx, ecx and edi. Asm because the original likely
+		 * used an inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, offset d3_RadixHistogram ; edi = destination
+			mov ebx, n           ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short Fill2         ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		Fill2:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
+	}
+	{
+		int digit = 1;
+
+#ifdef NOASM
+		{
+			unsigned int k;
+			unsigned char* source = d3_RadixSource;
+			unsigned int* from = (unsigned int*) d3_RadixSource;
+			unsigned int* to = (unsigned int*) d3_RadixDestination;
+
+			for (k = 0; k < count; k++) {
+				d3_RadixHistogram[source[k * 8 + digit]]++;
+			}
+			for (k = 0; k < 255; k++) {
+				d3_RadixHistogram[k + 1] += d3_RadixHistogram[k];
+			}
+			for (k = count; k-- > 0;) {
+				unsigned int slot = --d3_RadixHistogram[source[k * 8 + digit]];
+
+				to[slot * 2] = from[k * 2];
+				to[slot * 2 + 1] = from[k * 2 + 1];
+			}
+		}
+#else
+		/* One radix pass over the 8 byte entries, sorted by byte `digit` of the key: count the byte values, sum the counts,
+		 * then place the entries from the last to the first. Clobbers eax, ebx, ecx, edx, esi and edi. Asm because the
+		 * original is (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov ecx, count                        ; ecx = entries left
+			mov edi, digit                        ; edi = byte of the key
+			xor eax, eax                          ; upper bytes of the index
+			mov esi, d3_RadixSource
+			add esi, edi                          ; esi = key byte of the first entry
+		Count2:
+			mov al, [esi]
+			lea ebx, d3_RadixHistogram[eax*4]
+			inc dword ptr [ebx]                   ; one more entry with this value
+			add esi, 8
+			dec ecx
+			jnz Count2
+			mov ecx, 255
+			lea ebx, d3_RadixHistogram
+		Sum2:
+			mov eax, [ebx]
+			add [ebx+4], eax                      ; entries with this value or a lower one
+			add ebx, 4
+			dec ecx
+			jnz Sum2
+			mov ecx, count
+			dec ecx                               ; ecx = last entry
+			mov esi, d3_RadixSource
+			mov edx, esi                          ; edx = entries
+			add esi, edi                          ; esi = key bytes
+			mov edi, d3_RadixDestination
+			xor eax, eax
+		Place2:
+			mov al, [esi+ecx*8]
+			lea ebx, d3_RadixHistogram[eax*4]
+			dec dword ptr [ebx]
+			mov ebx, [ebx]                        ; ebx = place of the entry
+			mov eax, [edx+ecx*8]
+			mov [edi+ebx*8], eax
+			mov eax, [edx+ecx*8+4]
+			mov [edi+ebx*8+4], eax
+			xor eax, eax
+			dec ecx
+			jns Place2
+		}
+		/* clang-format on */
+#endif
+	}
+	if (short_keys) {
+		return;
+	}
+	d3_RadixSource = d3_PolyList1;
+	d3_RadixDestination = d3_PolyList2;
+	{
+		int n = sizeof(d3_RadixHistogram);
+
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) d3_RadixHistogram;
+			int fill_len_ = (int) n;
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
+		}
+#else
+		/* Block fill: sets the ebx bytes at edi to zero, bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Clobbers eax, ebx, ecx and edi. Asm because the original likely
+		 * used an inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, offset d3_RadixHistogram ; edi = destination
+			mov ebx, n           ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short Fill3         ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		Fill3:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
+	}
+	{
+		int digit = 2;
+
+#ifdef NOASM
+		{
+			unsigned int k;
+			unsigned char* source = d3_RadixSource;
+			unsigned int* from = (unsigned int*) d3_RadixSource;
+			unsigned int* to = (unsigned int*) d3_RadixDestination;
+
+			for (k = 0; k < count; k++) {
+				d3_RadixHistogram[source[k * 8 + digit]]++;
+			}
+			for (k = 0; k < 255; k++) {
+				d3_RadixHistogram[k + 1] += d3_RadixHistogram[k];
+			}
+			for (k = count; k-- > 0;) {
+				unsigned int slot = --d3_RadixHistogram[source[k * 8 + digit]];
+
+				to[slot * 2] = from[k * 2];
+				to[slot * 2 + 1] = from[k * 2 + 1];
+			}
+		}
+#else
+		/* One radix pass over the 8 byte entries, sorted by byte `digit` of the key: count the byte values, sum the counts,
+		 * then place the entries from the last to the first. Clobbers eax, ebx, ecx, edx, esi and edi. Asm because the
+		 * original is (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov ecx, count                        ; ecx = entries left
+			mov edi, digit                        ; edi = byte of the key
+			xor eax, eax                          ; upper bytes of the index
+			mov esi, d3_RadixSource
+			add esi, edi                          ; esi = key byte of the first entry
+		Count3:
+			mov al, [esi]
+			lea ebx, d3_RadixHistogram[eax*4]
+			inc dword ptr [ebx]                   ; one more entry with this value
+			add esi, 8
+			dec ecx
+			jnz Count3
+			mov ecx, 255
+			lea ebx, d3_RadixHistogram
+		Sum3:
+			mov eax, [ebx]
+			add [ebx+4], eax                      ; entries with this value or a lower one
+			add ebx, 4
+			dec ecx
+			jnz Sum3
+			mov ecx, count
+			dec ecx                               ; ecx = last entry
+			mov esi, d3_RadixSource
+			mov edx, esi                          ; edx = entries
+			add esi, edi                          ; esi = key bytes
+			mov edi, d3_RadixDestination
+			xor eax, eax
+		Place3:
+			mov al, [esi+ecx*8]
+			lea ebx, d3_RadixHistogram[eax*4]
+			dec dword ptr [ebx]
+			mov ebx, [ebx]                        ; ebx = place of the entry
+			mov eax, [edx+ecx*8]
+			mov [edi+ebx*8], eax
+			mov eax, [edx+ecx*8+4]
+			mov [edi+ebx*8+4], eax
+			xor eax, eax
+			dec ecx
+			jns Place3
+		}
+		/* clang-format on */
+#endif
+	}
+	d3_RadixSource = d3_PolyList2;
+	d3_RadixDestination = d3_PolyList1;
+	{
+		int n = sizeof(d3_RadixHistogram);
+
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) d3_RadixHistogram;
+			int fill_len_ = (int) n;
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
+		}
+#else
+		/* Block fill: sets the ebx bytes at edi to zero, bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Clobbers eax, ebx, ecx and edi. Asm because the original likely
+		 * used an inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, offset d3_RadixHistogram ; edi = destination
+			mov ebx, n           ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short Fill4         ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		Fill4:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
+	}
+	{
+		int digit = 3;
+
+#ifdef NOASM
+		{
+			unsigned int k;
+			unsigned char* source = d3_RadixSource;
+			unsigned int* from = (unsigned int*) d3_RadixSource;
+			unsigned int* to = (unsigned int*) d3_RadixDestination;
+
+			for (k = 0; k < count; k++) {
+				d3_RadixHistogram[source[k * 8 + digit]]++;
+			}
+			for (k = 0; k < 255; k++) {
+				d3_RadixHistogram[k + 1] += d3_RadixHistogram[k];
+			}
+			for (k = count; k-- > 0;) {
+				unsigned int slot = --d3_RadixHistogram[source[k * 8 + digit]];
+
+				to[slot * 2] = from[k * 2];
+				to[slot * 2 + 1] = from[k * 2 + 1];
+			}
+		}
+#else
+		/* One radix pass over the 8 byte entries, sorted by byte `digit` of the key: count the byte values, sum the counts,
+		 * then place the entries from the last to the first. Clobbers eax, ebx, ecx, edx, esi and edi. Asm because the
+		 * original is (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov ecx, count                        ; ecx = entries left
+			mov edi, digit                        ; edi = byte of the key
+			xor eax, eax                          ; upper bytes of the index
+			mov esi, d3_RadixSource
+			add esi, edi                          ; esi = key byte of the first entry
+		Count4:
+			mov al, [esi]
+			lea ebx, d3_RadixHistogram[eax*4]
+			inc dword ptr [ebx]                   ; one more entry with this value
+			add esi, 8
+			dec ecx
+			jnz Count4
+			mov ecx, 255
+			lea ebx, d3_RadixHistogram
+		Sum4:
+			mov eax, [ebx]
+			add [ebx+4], eax                      ; entries with this value or a lower one
+			add ebx, 4
+			dec ecx
+			jnz Sum4
+			mov ecx, count
+			dec ecx                               ; ecx = last entry
+			mov esi, d3_RadixSource
+			mov edx, esi                          ; edx = entries
+			add esi, edi                          ; esi = key bytes
+			mov edi, d3_RadixDestination
+			xor eax, eax
+		Place4:
+			mov al, [esi+ecx*8]
+			lea ebx, d3_RadixHistogram[eax*4]
+			dec dword ptr [ebx]
+			mov ebx, [ebx]                        ; ebx = place of the entry
+			mov eax, [edx+ecx*8]
+			mov [edi+ebx*8], eax
+			mov eax, [edx+ecx*8+4]
+			mov [edi+ebx*8+4], eax
+			xor eax, eax
+			dec ecx
+			jns Place4
+		}
+		/* clang-format on */
+#endif
+	}
+}
+#endif
+
+/* --- d3_FlushRenderQueues.c --- */
+#if defined(REBREW_GOLD)
+extern unsigned char g_633450;
+extern int d3_SoftwareVertexCount;
+extern int g_fc2dcc;
+extern int g_fc7b60;
+extern int g_fc2dc4;
+extern int g_fe75b0;
+extern int* g_fc2dc8;
+
+/* ADDRESS: GOLD 0x0043b600 */
+/* ADDRESS: GOLDDE 0x0043b600 */
+void d3_FlushRenderQueues(void)
+{
+	unsigned char flag = g_633450;
+
+	d3_SoftwareVertexCount = 0;
+	if (flag != 0) {
+		d3_RadixSortRenderEntries(g_fc2dcc, 1);
+		d3_RenderSortedTrianglesHW();
+	}
+	else {
+		d3_RadixSortRenderEntries(g_fc2dcc, 0);
+		d3_RenderSortedTrianglesSW();
+	}
+	g_fc2dcc = 0;
+	g_fc7b60 = 0;
+	g_fc2dc4 = 0;
+	g_fe75b0 = 0;
+	g_fc2dc8 = (int*) g_fc2de0;
 }
 #endif
 
@@ -9942,6 +11383,48 @@ void d3_SetProjectionDistance(float v)
 }
 #endif
 
+/* --- d3_SetHardwareRendering.c --- */
+#if defined(REBREW_GOLD)
+extern unsigned char g_633450;
+
+extern char d3_HardwareAvailable;
+extern char d3_Initialized;
+
+void d3_ResetFloorTileCache(void);
+void d3_ResetSkyDomeNormals(char*, char);
+void UpdateSceneLighting(unsigned char);
+
+/* Inferred name; switches between hardware and software scene rendering. */
+/* ADDRESS: GOLD 0x0043bb70 */
+/* ADDRESS: GOLDDE 0x0043bb70 */
+void d3_SetHardwareRendering(int enabled)
+{
+	unsigned int old;
+	unsigned char active;
+
+	old = *(unsigned int*) &g_633450 & 255;
+	if (d3_HardwareAvailable != 0 && enabled != 0) {
+		active = d3_Initialized;
+		g_633450 = 1;
+		if (active != 0) {
+			d3_TraverseSceneObjects(*(char**) &d3_ActiveScene, 0, 0x40, (void (*)(char*)) d3_CleanupObjectAuxSlots);
+		}
+		d3_ResetFloorTileCache();
+		if (d3_ActiveSky != 0) {
+			d3_ResetSkyDomeNormals((char*) d3_ActiveSky, 1);
+		}
+	}
+	else {
+		g_633450 = 0;
+	}
+	if (old != (*(unsigned int*) &g_633450 & 255) && d3_Initialized != 0) {
+		d3_InvalidateSceneRenderCache(0);
+		d3_ReloadAllTextures(1, 0);
+		UpdateSceneLighting(1);
+	}
+}
+#endif
+
 /* --- d3_Init.c --- */
 #ifdef REBREW_GOLD
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -9949,7 +11432,6 @@ void d3_SetProjectionDistance(float v)
 #include "Develop/Units/d3/d3_floor_gold.h"
 #include "Develop/Units/d3/d3_object.h"
 extern char d3_ClipVertices[];
-extern char d3_SoftwareRasterizers[];
 extern char d3_AnimListTailSentinel[360];
 extern int d3_SceneBackgroundColor;
 extern unsigned int d3s_ShadowCellCount;
@@ -10836,6 +12318,33 @@ void d3_ConfigureSceneRenderQuality(
 }
 #endif
 
+/* --- d3_SetTextureQuality.c --- */
+#if defined(REBREW_GOLD)
+/* Inferred name; sets floor texture options, shadows and texture detail. */
+/* ADDRESS: GOLD 0x0043c4e0 */
+/* ADDRESS: GOLDDE 0x0043c4e0 */
+void d3_SetTextureQuality(
+	int floorMode,
+	unsigned int resolution,
+	unsigned char detail,
+	unsigned char shadows,
+	SCENE_PROGRESS progress
+)
+{
+	if (d3d_AppliedOptions.shadows != shadows || d3_TextureMipSkip != detail) {
+		d3d_AppliedOptions.shadows = shadows;
+		d3_TraverseSceneObjects(*(char**) &d3_ActiveScene, 0, 0xc0, (void (*)(char*)) d3_ClearAuxSlotState);
+	}
+	d3_SetFloorTextureMode(floorMode);
+	d3_SetFloorTextureResolution(resolution & 255);
+	if (d3_TextureMipSkip != detail) {
+		d3_ResetFloorTileCache();
+		d3_TextureMipSkip = detail;
+		d3_ReloadAllTextures(1, progress);
+	}
+}
+#endif
+
 /* --- d3_SpawnObject.c --- */
 #if defined(REBREW_GOLD)
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -11413,6 +12922,37 @@ void d3_SetActiveCamera(char* camera)
 	d3_InvalidateSceneRenderCache(0);
 }
 
+/* --- d3_AllocObjectGeometry.c --- */
+#if defined(REBREW_GOLD)
+/* ADDRESS: GOLD 0x0043cc10 */
+/* ADDRESS: GOLDDE 0x0043cc10 */
+void d3_AllocObjectGeometry(char* p)
+{
+	int a;
+	int n;
+
+	if (*(int*) (p + 8) == 0) {
+		return;
+	}
+	if (*(int*) (p + 0xc) == 0) {
+		return;
+	}
+	a = *(int*) (p + 4);
+	if (a != 0) {
+		m_FreeTracked((void*) a);
+		*(int*) (p + 4) = 0;
+	}
+	*(int*) (p + 4) = (int) m_alloc(*(int*) (p + 0xc) * 40, "d3:AllocObjectPolys");
+	a = *(int*) p;
+	if (a != 0) {
+		m_FreeTracked((void*) a);
+		*(int*) p = 0;
+	}
+	n = *(int*) (p + 8) + 8;
+	*(int*) p = (int) m_alloc(n * 80, "d3:AllocObjectPoints");
+}
+#endif
+
 typedef struct {
 	unsigned char r;
 	unsigned char g;
@@ -11544,6 +13084,36 @@ void d3_ResetMorphExt(char* a, int v)
 		e++;
 	}
 }
+
+/* --- d3_ResetObjectAnimationContext.c --- */
+#if defined(REBREW_GOLD)
+/* ADDRESS: GOLD 0x0043ce10 */
+/* ADDRESS: GOLDDE 0x0043ce10 */
+void d3_ResetObjectAnimationContext(unsigned char* a, int b)
+{
+	unsigned char* p;
+	int i;
+
+	*(int*) (a + 0x190) = 0;
+	a[0x190] = 0xff;
+	*(int*) (a + 0) = 0;
+	*(int*) (a + 8) = 0;
+	*(int*) (a + 4) = 0;
+	*(int*) (a + 0xc) = 0;
+	*(int*) (a + 0x10) = 0;
+	*(int*) (a + 0x18) = b;
+	p = a + 0x20;
+	for (i = 3; i != 0; i--) {
+		p[0x70] &= 0xfd;
+		*(int*) (p + 0x64) = 0;
+		*(int*) (p + 0) = 0;
+		*(int*) (p + 4) = 0;
+		*(int*) (p - 4) = 0;
+		*(int*) (p + 0x68) = 0;
+		p += 0x7c;
+	}
+}
+#endif
 
 /* --- d3_InitSceneObject.c --- */
 typedef struct {
@@ -12324,6 +13894,43 @@ char d3_StartChildAnimByName(D3_ANIM_OBJ* o, char* name)
 	return 0;
 }
 
+/* --- d3_UpdateObjectLodMesh.c --- */
+#if defined(REBREW_GOLD)
+/* ADDRESS: GOLDDE 0x0043d7c0 */
+void d3_UpdateObjectLodMesh(void* obj)
+{
+	void* r;
+	char buf1[0x40];
+	typedef int (*method_t)(void*, void*, void*);
+
+	r = (void*) d3_SelectObjectLod((D3_OBJECT_VIEW_GOLD*) obj);
+	if (r != 0) {
+		if ((int) r != *(int*) ((char*) obj + 0x1cc)) {
+			*(int*) ((char*) obj + 0x1cc) = (int) r;
+		}
+		d3_BuildViewMatrix(
+			(char*) obj,
+			(*(unsigned char*) ((char*) obj + 0x210) & 0x80) ? 0 : (int) d3_ActiveCamera,
+			0,
+			(float*) buf1
+		);
+		((method_t) (*(void**) (((D3_DRAW_PART_GOLD*) r)->f_10 + 0x1f0)))(obj, r, buf1);
+		*(unsigned char*) ((char*) obj + 0x210) |= 4;
+	}
+}
+#endif
+
+/* --- d3_UpdateAllObjectLods.c --- */
+#if defined(REBREW_GOLD)
+/* d3_UpdateAllObjectLods: d3_TraverseSceneObjects(*0x5fb5b0, 0, 0x40, 0x43d7c0). */
+
+/* ADDRESS: GOLDDE 0x0043d840 */
+void d3_UpdateAllObjectLods(void)
+{
+	d3_TraverseSceneObjects((char*) d3_ActiveScene, 0, 0x40, (void (*)(char*)) d3_UpdateObjectLodMesh);
+}
+#endif
+
 /* --- d3_GetObjectBoundingSphere.c --- */
 /* The squared distance goes through dx/dy/dz statements; written as one */
 /* expression c2 orders the CSE'd differences y before x. */
@@ -12521,6 +14128,52 @@ char d3_GetObjectBoundingSphere(D3_BOUNDING_OBJ* o, char* arg, D3_SPHERE_VEC4* o
 }
 #endif
 
+/* --- d3_FreeObjectInflatedBanks.c --- */
+#if defined(REBREW_GOLD)
+char d3_FreeObjectLightNodes(char*, int);
+
+/* Inferred: release the four inflated geometry banks. */
+/* ADDRESS: GOLD 0x0043da00 */
+/* ADDRESS: GOLDDE 0x0043da00 */
+void d3_FreeObjectInflatedBanks(char* object)
+{
+	int i;
+	char* bank;
+	unsigned char changed;
+	V43a3f0 transparency;
+	if (object == 0 || ((D3_OBJECT*) object)->zeichendaten == 0) {
+		return;
+	}
+	changed = 0;
+	for (i = 0; i <= 3; i++) {
+		bank = (char*) ((D3_OBJECT*) object)->zeichendaten + i * 0x198;
+		if (*(int*) (bank + 0xfc) > 0) {
+			changed = 1;
+			if (*(unsigned char*) (bank + 0x284) < 255 || (bank[0x286] & 1)) {
+				memset(&transparency, 0, sizeof(transparency));
+				transparency.f0 = 0;
+				transparency.r = 255;
+				d3_ChangeObjectTransparency(object, bank + 0xf4, transparency);
+			}
+			(*(int*) (i * 0x198 + (unsigned int) ((D3_OBJECT*) object)->zeichendaten + 0x100)) = 0;
+			(*(int*) (i * 0x198 + (unsigned int) ((D3_OBJECT*) object)->zeichendaten + 0xfc)) = 0;
+			if (*(void**) (i * 0x198 + (unsigned int) ((D3_OBJECT*) object)->zeichendaten + 0xf4)) {
+				m_FreeTracked(*(void**) (i * 0x198 + (unsigned int) ((D3_OBJECT*) object)->zeichendaten + 0xf4));
+				(*(int*) (i * 0x198 + (unsigned int) ((D3_OBJECT*) object)->zeichendaten + 0xf4)) = 0;
+			}
+			if (*(void**) (i * 0x198 + (unsigned int) ((D3_OBJECT*) object)->zeichendaten + 0xf8)) {
+				m_FreeTracked(*(void**) (i * 0x198 + (unsigned int) ((D3_OBJECT*) object)->zeichendaten + 0xf8));
+				(*(int*) (i * 0x198 + (unsigned int) ((D3_OBJECT*) object)->zeichendaten + 0xf8)) = 0;
+			}
+		}
+	}
+	((D3_OBJECT*) object)->kontext = 0;
+	if (changed) {
+		d3_VisitSceneObjects((char*) d3_ActiveScene, 0, 0x86, (char (*)(char*, void*)) d3_FreeObjectLightNodes, object);
+	}
+}
+#endif
+
 /* --- d3_DeinitUniverse.c --- */
 
 int sprintf(char*, const char*, ...);
@@ -12567,6 +14220,199 @@ char d3_DeinitUniverse(int flags)
 	d3_UniverseStateFlags = flags;
 	return 1;
 }
+
+/* --- d3_InflateObject.c --- */
+#if defined(REBREW_GOLD)
+typedef struct {
+	char prefix[0x40];
+	unsigned int diffuse;
+	unsigned int specular;
+	char* point;
+	unsigned char flags;
+	unsigned char mode;
+	char tail[2];
+} INFLATED_VERTEX;
+
+typedef struct {
+	INFLATED_VERTEX* vertex[3];
+	int unknown0c;
+	char* source;
+	char* material;
+	int field18;
+	int field1c;
+	int field20;
+	unsigned char field24;
+	unsigned char field25;
+	unsigned char flags;
+	unsigned char field27;
+} INFLATED_FACE;
+
+typedef struct {
+	INFLATED_VERTEX* vertices;
+	INFLATED_FACE* faces;
+	int vertex_count;
+	int face_count;
+	char* source;
+	char** materials;
+} INFLATED_BANK;
+
+typedef union {
+	unsigned int u32;
+	struct {
+		unsigned char b;
+		unsigned char g;
+		unsigned char r;
+		unsigned char a;
+	} bgra;
+} COLOR32;
+
+/* ADDRESS: GOLD 0x0043dbc0 */
+/* ADDRESS: GOLDDE 0x0043dbc0 */
+void d3_InflateObject(char* object)
+{
+	INFLATED_BANK* bank;
+	INFLATED_FACE* face;
+	char* source;
+	SCENE_RESOURCE* material;
+	int* mapping;
+	int group;
+	unsigned char fresh_faces;
+	int count;
+	int i;
+	int j;
+	int material_index;
+	int next_material;
+	COLOR32 color;
+	int fill;
+	int len;
+
+	count = (object == 0 || *(void**) (object + 0x1ec) == 0);
+	if (count) {
+		return;
+	}
+	object[0x210] |= 4;
+	d3_ClearAuxSlotState(object);
+	for (group = 0; group <= 3; group++) {
+		bank = (INFLATED_BANK*) (*(char**) (object + 0x1ec) + 0xf4 + group * 0x198);
+		source = bank->source;
+		if (source == 0) {
+			continue;
+		}
+		fresh_faces = 0;
+		if (bank->faces == 0 && 0 < (count = *(int*) (source + 0x4c))) {
+			bank->face_count = count;
+			bank->faces = m_alloc(count * 0x28, "d3:InflateObject(allpolys)");
+			fresh_faces = 1;
+		}
+		if (bank->vertices == 0 && (count = *(int*) (source + 0x44)) > 0) {
+			bank->vertex_count = count;
+			bank->vertices = m_alloc((count + 8) * 0x50, "d3:InflateObject(allpoints)");
+		}
+		else if (!fresh_faces) {
+			continue;
+		}
+		color.u32 = 0xffffffffU;
+		if (*(int*) (source + 0x44) > 0) {
+			for (i = 0; i < bank->vertex_count + 8; i++) {
+				bank->vertices[i].point = *(char**) (source + 0x40) + i * 0x18;
+				bank->vertices[i].diffuse = color.u32;
+				bank->vertices[i].specular = color.u32;
+			}
+		}
+		mapping = m_alloc(d3_TextureBankCount * 4, "d3:!InflateObject(mat)");
+		fill = -1;
+		len = d3_TextureBankCount * 4;
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (mapping);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = (char) (fill);
+			}
+		}
+#else
+		/* Block fill: sets the ebx bytes at edi to zero (value variant: to the low byte of eax),
+		 * bytewise up to a 4-byte boundary, then dwords, then the tail. Clobbers eax, ebx, ecx and
+		 * edi; the compiler saves the ebx and edi it sees used. Asm because the original likely
+		 * used an inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+        __asm {
+            mov edi, mapping      ; edi = destination
+            mov eax, fill         ; eax = fill value
+            mov ebx, len          ; ebx = byte count
+            mov ah, al            ; replicate the fill byte into ah
+            shl eax, 0x10         ; move the two fill bytes to the high word
+            mov ecx, eax          ; copy them
+            shr ecx, 0x10         ; back down to the low word
+            add eax, ecx          ; eax = fill byte in all four bytes
+            lea ecx, [edi+edi*2]  ; ecx = 3 * destination
+            and ecx, 3            ; low 2 bits: bytes up to the next 4-byte boundary
+            sub ebx, ecx          ; bytes left after the head
+            jle short FillMapTail ; too short for the aligned path: do it all bytewise
+            rep stosb             ; fill one byte at a time
+            mov ecx, ebx          ; ecx = bytes after the head
+            and ebx, 3            ; ebx = tail bytes
+            shr ecx, 2            ; ecx = whole dwords
+            rep stosd             ; fill four bytes at a time
+        FillMapTail:
+            add ecx, ebx          ; ecx = remaining bytes
+            rep stosb             ; fill one byte at a time
+        }
+		/* clang-format on */
+#endif
+		next_material = 0;
+		face = bank->faces;
+		for (i = 0; i < bank->face_count; i++, face++) {
+			face->field20 = 0;
+			face->flags &= 0xfe;
+			face->field1c = 0;
+			face->field18 = face->field1c;
+			face->source = *(char**) (source + 0x48) + i * 0x38;
+			for (j = 0; j < 3; j++) {
+				face->vertex[j] = bank->vertices + *(int*) (face->source + 0x18 + j * 4);
+				face->vertex[j]->flags |= 0x80;
+			}
+			face->field24 = 0;
+			if (*(int*) (face->source + 0x24) >= 0) {
+				material_index = mapping[*(int*) (face->source + 0x24)];
+				if (material_index < 0) {
+					material_index = (SCENE_RESOURCE*) bank->materials[next_material++] - d3_TextureBank;
+					mapping[*(int*) (face->source + 0x24)] = material_index;
+				}
+				face->material = (char*) (d3_TextureBank + material_index);
+				material = (SCENE_RESOURCE*) face->material;
+				if (material->alpha < 0xff || (material->color_flags & 3)) {
+					color.bgra.a = material->alpha;
+					if (material->color_flags & 1) {
+						color.bgra.b = material->alpha;
+						color.bgra.g = material->alpha;
+						color.bgra.r = material->alpha;
+					}
+					else {
+						color.bgra.b = 0xff;
+						color.bgra.g = 0xff;
+						color.bgra.r = 0xff;
+					}
+					for (j = 0; j < 3; j++) {
+						face->vertex[j]->diffuse = color.u32;
+						face->vertex[j]->specular = color.u32;
+					}
+				}
+				face->flags = (face->flags & 0xf7) | ((material->flags & 1) << 3);
+				for (j = 0; j < 3; j++) {
+					face->vertex[j]->mode = material->flags & 1;
+				}
+			}
+			else {
+				face->material = 0;
+			}
+		}
+		m_FreeTracked(mapping);
+	}
+}
+#endif
 
 /* --- d3_InitUniverse.c --- */
 
@@ -12619,6 +14465,64 @@ char d3_InitUniverse(int flags)
 	}
 	return 1;
 }
+
+/* --- d3_RefreshObjectMesh.c --- */
+#if defined(REBREW_GOLD)
+int d3_LoadModel(char* a, char* b);
+void d3_AttachCachedModelParts(char* o, int a, char* name);
+/* ADDRESS: GOLD 0x0043df60 */
+/* ADDRESS: GOLDDE 0x0043df60 */
+char d3_RefreshObjectMesh(char* object, int* state)
+{
+	char acStack_100[256];
+	char* pcVar5;
+	int len;
+	int index;
+
+	if (*(int*) (object + 0x1ec) == 0) {
+		return 1;
+	}
+
+	if (*(int*) (*(int*) (object + 0x1ec) + 0x104) == 0) {
+		return 1;
+	}
+
+	if (((D3_OBJECT_VIEW_GOLD*) object)->scene_kind != state[1]) {
+		return 1;
+	}
+
+	if (*(char*) ((char*) state + 0x10) != 0) {
+		state[2] = state[2] + 1;
+		return 1;
+	}
+
+	if (state[0] != 0) {
+		index = state[3];
+		state[3] = index + 1;
+		((void (*)(int, int, int)) state[0])(0, index, state[2]);
+	}
+
+	strcpy(acStack_100, *(char**) (*(int*) (object + 0x1ec) + 0x104));
+
+	len = (int) strlen(acStack_100);
+	if (len > 2) {
+		pcVar5 = acStack_100 + len - 2;
+		if (strcmp(pcVar5, "_0") == 0 || strcmp(pcVar5, "_1") == 0 || strcmpi(pcVar5, "_S") == 0) {
+			*pcVar5 = '\0';
+		}
+	}
+
+	d3_CleanupObjectResources((D3_OBJECT_VIEW_GOLD*) object);
+
+	if (d3_LoadModel(acStack_100, acStack_100) != 0) {
+		d3_AttachCachedModelParts(object, 0, acStack_100);
+	}
+
+	d3_InvalidateSubTreeFlags((int) object, 1);
+
+	return 1;
+}
+#endif
 
 /* --- d3_ReloadObjectResourcesCallback.c --- */
 
@@ -12751,6 +14655,39 @@ void d3_SetHighlightMode(unsigned char a)
 	);
 	UpdateSceneLighting(1);
 }
+
+/* --- d3_ResetSceneState.c --- */
+#if defined(REBREW_GOLD)
+typedef struct ResetState {
+	unsigned char padding[0xfc];
+	unsigned int field_fc;
+	unsigned int field_100;
+} ResetState;
+
+typedef struct ResetOwner {
+	unsigned char padding[0x1ec];
+	ResetState* state;
+} ResetOwner;
+
+extern void* g_633448;
+extern unsigned char g_633b14;
+extern unsigned int g_fb925c;
+extern unsigned int g_fb9220;
+
+/* ADDRESS: GOLD 0x0043e1b0 */
+/* ADDRESS: GOLDDE 0x0043e1b0 */
+void d3_ResetSceneState(char increment)
+{
+	if (increment != 0) {
+		++d3_CurrentTick;
+	}
+	g_633b14 = 0;
+	((ResetOwner*) g_633448)->state->field_100 = 0;
+	((ResetOwner*) g_633448)->state->field_fc = 0;
+	g_fb925c = 0;
+	g_fb9220 = 0;
+}
+#endif
 
 /* --- d3_IncrementScenePass.c --- */
 
