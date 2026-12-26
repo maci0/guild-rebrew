@@ -1558,7 +1558,7 @@ void msx_StopOutdoorTrackOnSeason(void)
 	if (gm_InWorldHud == 0) {
 		return;
 	}
-	if (!(msx_MusicFrequency > flt_0_0)) {
+	if (!(msx_MusicFrequency > 0.0f)) {
 		return;
 	}
 	if (msx_LastMusicSeason != gm_GetSeason((int*) &gm_GameTime)) {
@@ -1710,7 +1710,7 @@ void msx_OverrideMusicTrack(char* snd)
 		*(char*) &d3snd_AmbientEnabled = 0;
 		msx_MusicOverrideActive = 1;
 	}
-	if (msx_MusicEnabled != 0 && msx_MusicFrequency != flt_0_0) {
+	if (msx_MusicEnabled != 0 && msx_MusicFrequency != 0.0f) {
 		if (snd != 0) {
 			if (tp_msx_CurrentTrack != 0) {
 				msx_StopTrack(tp_msx_CurrentTrack, 1);
@@ -1727,7 +1727,7 @@ void msx_OverrideMusicTrack(char* snd)
 /* ADDRESS: GOLDTL 0x004c2ce0 */
 void msx_PlayOrFadeTrack(char* snd)
 {
-	if (msx_MusicEnabled != 0 && msx_MusicFrequency != flt_0_0) {
+	if (msx_MusicEnabled != 0 && msx_MusicFrequency != 0.0f) {
 		if (snd != 0) {
 			if (tp_msx_CurrentTrack != 0) {
 				msx_StopTrack(tp_msx_CurrentTrack, 1);

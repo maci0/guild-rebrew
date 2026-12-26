@@ -1344,6 +1344,8 @@ struct building {
 	char pad31[0xe3];
 };
 
+extern int gm_NextNonHumanFamilyId;
+
 /* ADDRESS: GOLDDETL 0x00527c60 */
 /* ADDRESS: GOLDDE 0x00539620 */
 void gm_ResetDynastySlot(int idx)

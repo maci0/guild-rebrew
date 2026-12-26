@@ -2276,7 +2276,7 @@ float d3_GetModelRadius(int unused, char* node)
 			return *(float*) (*(int*) (node + NODE_MODEL) + 0x1d4);
 		}
 	}
-	return flt_0_0;
+	return 0.0f;
 }
 
 /* ADDRESS: GOLD 0x0044df40 */

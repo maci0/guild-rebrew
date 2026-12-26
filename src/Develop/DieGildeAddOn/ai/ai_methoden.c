@@ -3657,12 +3657,12 @@ int ai_StartApsSparen(int unused, unsigned short* entity_id, int busy, B18_499cc
 	if (id != 0) {
 		method = &am_Methods[id];
 		for (i = 0; i < 4; i++) {
-			if (method->effects[i].type == 0 && method->effects[i].value < flt_0_0) {
+			if (method->effects[i].type == 0 && method->effects[i].value < 0.0f) {
 				return 0x1a;
 			}
 		}
 		for (i = 0; i < 4; i++) {
-			if (method->other_effects[i].type == 0 && method->other_effects[i].value < flt_0_0) {
+			if (method->other_effects[i].type == 0 && method->other_effects[i].value < 0.0f) {
 				return 0x1a;
 			}
 		}
@@ -6830,7 +6830,7 @@ int ai_StartKreditNehmen(int code, short* target, char* ent, char* out1, char* o
 			score[offer_index + 1] = (float) (law.value - 2) / offer_terms[offer_index * 3 + 2] *
 									 (offer_terms[offer_index * 3 + 1] * 0.14285715f) * offer_terms[offer_index * 3];
 		}
-		best_score = flt_0_0;
+		best_score = 0.0f;
 		best_offer = -1;
 		for (offer_index = 0; offer_index < offer_count; offer_index++) {
 			if (best_score < score[offer_index + 1]) {
@@ -6882,7 +6882,7 @@ int ai_StartKreditNehmen(int code, short* target, char* ent, char* out1, char* o
 										(offer_terms[offer_index * 3 + 1] * 0.14285715f) * offer_terms[offer_index * 3])
 									 : -1.0f;
 	}
-	best_score = flt_0_0;
+	best_score = 0.0f;
 	best_offer = -1;
 	for (offer_index = 0; offer_index < offer_count; offer_index++) {
 		if (best_score < score[offer_index + 1]) {

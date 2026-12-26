@@ -1108,13 +1108,6 @@ void d3_RenderSceneList(void)
 #endif
 #pragma data_seg(".text")
 
-__inline static float d3_RandomUnit(void)
-{
-	return (float) rand() * flt_inv_32767;
-}
-
-#pragma data_seg(".text")
-
 /* ADDRESS: GOLDTL 0x00452c60 */
 /* ADDRESS: GOLD 0x00456340 */
 /* ADDRESS: GOLDDE 0x00456350 */
@@ -1168,20 +1161,20 @@ unsigned char d3_UpdateDirectedEmitter(PARTICLE_EMITTER* emitter, unsigned int t
 				continue;
 			}
 			spawned_count++;
-			particle->positionPhaseX = d3_RandomUnit() * 6.2831855f;
-			particle->positionPhaseY = d3_RandomUnit() * 6.2831855f;
-			particle->positionPhaseZ = d3_RandomUnit() * 6.2831855f;
-			particle->sizePhase = d3_RandomUnit() * 6.2831855f;
-			particle->opacityPhase = d3_RandomUnit() * 6.2831855f;
+			particle->positionPhaseX = RANDOM_PHASE();
+			particle->positionPhaseY = RANDOM_PHASE();
+			particle->positionPhaseZ = RANDOM_PHASE();
+			particle->sizePhase = RANDOM_PHASE();
+			particle->opacityPhase = RANDOM_PHASE();
 			particle->animationFrame = (slot_index % frame_count);
 			particle->red = ((rand() & emitter->colorRandomMask) + emitter->baseRed);
 			particle->green = ((rand() & emitter->colorRandomMask) + emitter->baseGreen);
 			particle->blue = ((rand() & emitter->colorRandomMask) + emitter->baseBlue);
 			particle->alpha = 0;
 			particle->lastUpdateTick = tick;
-			scratch_vector[0] = d3_RandomUnit() - 0.5f;
-			scratch_vector[1] = d3_RandomUnit() - 0.5f;
-			scratch_vector[2] = d3_RandomUnit() - 0.5f;
+			scratch_vector[0] = RANDOM_UNIT() - 0.5f;
+			scratch_vector[1] = RANDOM_UNIT() - 0.5f;
+			scratch_vector[2] = RANDOM_UNIT() - 0.5f;
 			d3_NormalizeVector(scratch_vector);
 			if (!(emitter->animationAndSpawnFlags & 0x60)) {
 				particle->birthTick = tick;
@@ -1190,7 +1183,7 @@ unsigned char d3_UpdateDirectedEmitter(PARTICLE_EMITTER* emitter, unsigned int t
 				particle->positionZ = scratch_vector[2] * (emitter->startRadius * 1.0f);
 			}
 			else {
-				r = d3_RandomUnit();
+				r = RANDOM_UNIT();
 				particle->birthTick = (int) ((double) tick - emitter->lifetimeEndAge * r);
 				min_spawn_radius = MIN(emitter->startRadius, emitter->endRadius);
 				max_spawn_radius = MAX(emitter->startRadius, emitter->endRadius);
@@ -1202,9 +1195,9 @@ unsigned char d3_UpdateDirectedEmitter(PARTICLE_EMITTER* emitter, unsigned int t
 			particle->velocityX = scratch_vector[0] * radial_speed;
 			particle->velocityY = scratch_vector[1] * radial_speed;
 			particle->velocityZ = scratch_vector[2] * radial_speed;
-			scratch_vector[0] = d3_RandomUnit();
-			scratch_vector[1] = d3_RandomUnit();
-			scratch_vector[2] = d3_RandomUnit();
+			scratch_vector[0] = RANDOM_UNIT();
+			scratch_vector[1] = RANDOM_UNIT();
+			scratch_vector[2] = RANDOM_UNIT();
 			scratch_vector[0] *= emitter->initialVelocityRangeX;
 			scratch_vector[1] *= emitter->initialVelocityRangeY;
 			scratch_vector[2] *= emitter->initialVelocityRangeZ;
@@ -1266,8 +1259,8 @@ unsigned char d3_UpdateDirectedEmitter(PARTICLE_EMITTER* emitter, unsigned int t
 			particle->renderPositionZ = scratch_vector[2] * emitter->positionAmplitudeZ + particle->positionZ;
 			particle->pointSize = scratch_vector[3] * emitter->sizeAmplitude + emitter->basePointSize;
 			particle->opacity = (float) sin(particle->opacityPhase) * emitter->opacityAmplitude + emitter->baseOpacity;
-			if ((emitter->positionLimitZ < flt_0_0 && particle->renderPositionZ < emitter->positionLimitZ) ||
-				(emitter->positionLimitZ > flt_0_0 && particle->renderPositionZ > emitter->positionLimitZ)) {
+			if ((emitter->positionLimitZ < 0.0f && particle->renderPositionZ < emitter->positionLimitZ) ||
+				(emitter->positionLimitZ > 0.0f && particle->renderPositionZ > emitter->positionLimitZ)) {
 				particle->renderPositionZ = emitter->positionLimitZ;
 				particle->velocityX *= emitter->limitVelocityScaleX;
 				particle->velocityY *= emitter->limitVelocityScaleY;
@@ -1394,7 +1387,7 @@ char d3_UpdateDriftEmitter(void* emitter_arg, unsigned int tick)
 				((D3_EMITTER_PARTICLE*) particle)->positionX = scratch_vector[0] * spawn_scale;
 				((D3_EMITTER_PARTICLE*) particle)->positionY = scratch_vector[1] * spawn_scale;
 				((D3_EMITTER_PARTICLE*) particle)->positionZ = scratch_vector[2] * spawn_scale;
-				if (((D3_PARTICLE_EMITTER*) emitter)->f_68 != flt_0_0) {
+				if (((D3_PARTICLE_EMITTER*) emitter)->f_68 != 0.0f) {
 					spawn_scale = spawn_scale * ((D3_PARTICLE_EMITTER*) emitter)->f_44;
 				}
 				else {
@@ -1415,7 +1408,7 @@ char d3_UpdateDriftEmitter(void* emitter_arg, unsigned int tick)
 				((D3_EMITTER_PARTICLE*) particle)->velocityZ = scratch_vector[2] * drift_speed;
 			}
 			else {
-				if (((D3_PARTICLE_EMITTER*) emitter)->f_68 != flt_0_0) {
+				if (((D3_PARTICLE_EMITTER*) emitter)->f_68 != 0.0f) {
 					spawn_scale = RANDOM_SCALED(((D3_PARTICLE_EMITTER*) emitter)->f_68);
 					((D3_EMITTER_PARTICLE*) particle)->positionX = scratch_vector[0] * spawn_scale;
 					((D3_EMITTER_PARTICLE*) particle)->positionY = scratch_vector[1] * spawn_scale;

@@ -945,7 +945,7 @@ extern float d3_SceneFogDistance;
 extern int d3_SceneFogFlags;
 extern int d3_SceneFogMode;
 extern const unsigned int d3_TextureFramePeriods[10];
-extern const float d3_TwoPi;
+typedef float D3_RADIANS;
 extern int d3snd_AmbientVolumes[7];
 extern unsigned char d3_SphereEnvMapActive;
 extern float d3_SummerAmbientColorPresets[7][4];

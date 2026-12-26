@@ -71,11 +71,6 @@
 #define g_entity_slot_table ((unsigned int*) (gm_TownTable + 0x54))
 #endif
 
-#if defined(REBREW_SERVERDE)
-/* The German server compiles it too; LINK counts its relocations. */
-#define flt_0_0 0.0f
-#endif
-
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 typedef struct {
 	int id;
@@ -3184,7 +3179,7 @@ int gm_DecayServantHealth(char* entity)
 		decay = *(float*) (entity + 0x14) - gv_CalcDecayReduction(graveyard) * 5.0e1f;
 		remaining = *(float*) (entity + 0x1c) - decay;
 		cm_RequestChangeFloat(*(int*) (entity + 4), 0x1c, -decay);
-		if (!(remaining <= flt_0_0)) {
+		if (!(remaining <= 0.0f)) {
 			return 0;
 		}
 	}

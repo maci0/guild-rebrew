@@ -2712,7 +2712,7 @@ int ob_TransportFromLager(
 							market_index,
 							(unit_price / production_bonus_factor)
 						);
-						if (unit_price != flt_0_0 && production_bonus_factor != 1.0) {
+						if (unit_price != 0.0f && production_bonus_factor != 1.0) {
 							io_FormatTextBuffer(
 								price_message,
 								0xec,
@@ -2807,7 +2807,7 @@ int ob_TransportFromLager(
 							market_index,
 							(unit_price / production_bonus_factor)
 						);
-						if (unit_price != flt_0_0 && production_bonus_factor != 1.0) {
+						if (unit_price != 0.0f && production_bonus_factor != 1.0) {
 							io_FormatTextBuffer(
 								price_message,
 								0xec,

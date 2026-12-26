@@ -11,9 +11,6 @@
 block:
 .zero 0xeffb00
 
-VAR _flt_0_0, 0x5eb788
-VAR _g_5eb788, 0x5eb788
-VAR _g_6628a8, 0x5eb788
 VAR _dbl_0_0, 0x5eb830
 VAR _g_dbl_662950, 0x5eb830
 VAR _g_5ebba4, 0x5ebba4
@@ -700,18 +697,3 @@ VAR _ch_ActionDefinitions, 0x1469700
 VAR _ch_GridBackupLayerA, 0x146aa00
 VAR _ch_GridBackupLayerB, 0x14aaa20
 VAR _ch_FadeSlots, 0x14eaa20
-
-.weak _d3_TwoPi
-.set _d3_TwoPi, __real@40c90fdb
-.weak _flt_inv_32767
-.set _flt_inv_32767, __real@38000100
-.weak _flt_1_0000ep10
-.set _flt_1_0000ep10, __real@501502f9
-.weak _max_price_ratio
-.set _max_price_ratio, __real@4014000000000000
-.weak _dbl_0_01
-.set _dbl_0_01, __real@3f847ae147ae147b
-.weak _dbl_100_0
-.set _dbl_100_0, __real@4059000000000000
-.weak _flt_0_02
-.set _flt_0_02, __real@3ca3d70a

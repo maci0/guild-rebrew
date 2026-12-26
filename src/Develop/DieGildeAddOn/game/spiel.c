@@ -2602,13 +2602,12 @@ int gm_CalcTownSlotProductionSupply(int a, int b)
 		}
 	}
 	sum = (sum * 0.5);
-	if (*(float*) (c + 0x24) != flt_0_0) {
+	if (*(float*) (c + 0x24) != 0.0f) {
 		sum = (*(float*) (c + 0x24) / *(float*) (c + 0x20) * sum);
 	}
 	return sum;
 }
 
-extern const double max_price_ratio;
 /* Slot price of one season slot: stock against the slot's base rate, clamped
  * to 0.25..5 and moved 0.4 of the way from the slot's last price. */
 /* ADDRESS: GOLDTL 0x005025a0 */
@@ -2621,7 +2620,7 @@ float gm_CalcMarketSlotPrice(int season, int slot)
 	int id;
 	float stock;
 	float last;
-	double scale;
+	GM_PRICE_RATIO scale;
 	double price;
 
 	id = ((MARKET_STOCK_TABLE*) gm_SeasonTable)[season].slots[slot].objekt_id;
@@ -2647,8 +2646,8 @@ float gm_CalcMarketSlotPrice(int season, int slot)
 				 ? (float) (((MARKET_STOCK_TABLE*) gm_SeasonTable)[season].slots[slot].basis /
 							(stock < 1.0 ? 1.0 : stock))
 				 : 1.0f);
-		scale = scale > 0.25 ? scale : 0.25;
-		stock = (scale < max_price_ratio ? scale : 5.0);
+		stock = scale > 0.25 ? scale : 0.25;
+		stock = stock < 5.0 ? stock : 5.0;
 		price = (eval_ObjektPreis2Credits(id, 100) * stock - last) * 0.4f +
 				((MARKET_STOCK_TABLE*) gm_SeasonTable)[season].slots[slot].price;
 		if (((MARKET_STOCK_TABLE*) gm_SeasonTable)[season].slots[slot].price <= 0.0f) {
@@ -8994,14 +8993,14 @@ float gm_ApplyPlagueInfection(char* p)
 
 	flags = *(int*) (p + 0x2c);
 	if (flags & 0xf) {
-		return flt_0_0;
+		return 0.0f;
 	}
 	if (!gm_GetKindRecord(1, &s)) {
-		return flt_0_0;
+		return 0.0f;
 	}
 	r = gm_RandomMod(s.flags);
 	if (r == 0) {
-		return flt_0_0;
+		return 0.0f;
 	}
 	nf = ((r ^ flags) & 0xf) ^ flags;
 	cm_BeginPacketFieldDelta(p, *(int*) (p + 4));
@@ -12380,7 +12379,7 @@ float gm_GetTypeWageBase(unsigned char* p, int k, int a, int b)
 	float r;
 	unsigned char* t;
 
-	r = flt_0_0;
+	r = 0.0f;
 	t = (unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[k];
 	if (a != -1) {
 		r = (t[0x229 + a] * 896);
@@ -12427,7 +12426,7 @@ float eval_ObjektPreis2Credits(int id, unsigned char percent)
 	buildingType = ((int*) ((int) gm_RelationDeltaMatrix + 0x90000))[id];
 	building = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[buildingType];
 	if (buildingType) {
-		acc = flt_0_0;
+		acc = 0.0f;
 		for (i = 0; i < 2; i++) {
 			acc += building->price_weight[i] * 896.0f * 0.0013888888888888887;
 		}
@@ -13414,7 +13413,7 @@ int gm_EvalEntityInventoryValue(BUILDING_RECORD* o, int* out)
 	int c;
 
 	rec = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[o->type.u8];
-	v = flt_0_0;
+	v = 0.0f;
 	if (o->slot_index.u16 != 0xffff) {
 		v = gm_CalcPersonWealth(o->slot_index.u16);
 		if (2048000.0f < v) {
@@ -13427,8 +13426,8 @@ int gm_EvalEntityInventoryValue(BUILDING_RECORD* o, int* out)
 	else {
 		v *= 0.03f;
 	}
-	if (flt_0_0 > v) {
-		v = flt_0_0;
+	if (0.0f > v) {
+		v = 0.0f;
 	}
 	out[0] = v;
 	sum = 0;
@@ -14702,7 +14701,7 @@ int gm_CheckAndCollectEntityDebt(DEBT_ENTITY* e, int extra)
 	int got;
 
 	v = (gm_AccumulateTyped2((char*) e) + extra);
-	if (v > flt_0_0) {
+	if (v > 0.0f) {
 		return 0;
 	}
 	d = -v;
@@ -14851,7 +14850,7 @@ int gm_CalcEscortCost(int v, int mode)
 	int r;
 
 	r = 0;
-	if (v > flt_0_0) {
+	if (v > 0.0f) {
 		if (v < 32000) {
 			v = 32000;
 		}
@@ -16649,10 +16648,10 @@ float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned 
 		score = score - (float) (packed_penalty * 3);
 	}
 	if (score < 1e+02f) {
-		if (score > flt_0_0) {
+		if (score > 0.0f) {
 			return score;
 		}
-		return flt_0_0;
+		return 0.0f;
 	}
 	return 1e+02f;
 }

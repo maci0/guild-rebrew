@@ -10400,11 +10400,9 @@ typedef struct {
 } HatredEntity;
 /* SIZE 8 */
 
-int gm_CalcPersonWealth(unsigned short id);
+int gm_CalcPersonWealth(unsigned short);
 int gm_AccumulateTyped2(char* a);
 int gm_GetEntityRelation(int a, int i);
-
-extern const float flt_0_02;
 
 /* ADDRESS: GOLDTL 0x005d78e0 */
 /* ADDRESS: GOLDDETL 0x005b9140 */
@@ -10447,8 +10445,8 @@ int d2_ShowIncitingHatredDialog(char* actor, char* request)
 			return 0x20;
 		}
 		bsum = gm_CalcPersonWealth(secondEntity->id);
-		bsum = bsum + gm_CalcPersonWealth(firstEntity->id);
-		bv = (bsum * flt_0_02);
+		bsum = bsum + gm_CalcPersonWealth(*(volatile unsigned short*) &firstEntity->id);
+		bv = (bsum * 0.02f);
 		if (gm_AccumulateTyped2(actor) < bv) {
 			return 0x20;
 		}
@@ -10486,8 +10484,8 @@ int d2_ShowIncitingHatredDialog(char* actor, char* request)
 		return 0;
 	}
 	sum = gm_CalcPersonWealth(secondEntity->id);
-	sum = sum + gm_CalcPersonWealth(firstEntity->id);
-	v = (sum * flt_0_02);
+	sum = sum + gm_CalcPersonWealth(*(volatile unsigned short*) &firstEntity->id);
+	v = (sum * 0.02f);
 	dialog = d2_LoadForm(0, 0, "privillegien\\hass_erzeugen");
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dialog);

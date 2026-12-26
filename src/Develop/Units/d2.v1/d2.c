@@ -1513,10 +1513,10 @@ void d2_DrawField(int idx, int surf)
 			((void (*)(int, int, int, void*, unsigned char))
 				 d2_DrawSpriteFromSet)(f->x, f->y, surf, font, (unsigned char) d2_ResourceOffset);
 			if (((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent].dimmed != 0 &&
-				((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent].progress == flt_0_0) {
+				((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent].progress == 0.0f) {
 				shp_ShowShapeFromBankMode2(f->x, f->y, surf, font, d2_ResourceOffset);
 			}
-			if (((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent].progress != flt_0_0) {
+			if (((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent].progress != 0.0f) {
 				e = &((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent];
 				bottom = d2_ClipBottom;
 				y = ((dbl_1_0_alt - e->progress) * e->h + f->y);
@@ -1685,13 +1685,13 @@ void d2_DrawField(int idx, int surf)
 			((D2_CONTROL_TL*) d2_Controls)[f->ent].value_1d4 = *(unsigned short*) (font + 6);
 			((D2_CONTROL_TL*) d2_Controls)[f->ent].value_1d8 = *(unsigned short*) (font + 8);
 			if (((D2_CONTROL_TL*) d2_Controls)[f->ent].value_060 != 0 &&
-				((D2_CONTROL_TL*) d2_Controls)[f->ent].value_1f4.real == flt_0_0) {
+				((D2_CONTROL_TL*) d2_Controls)[f->ent].value_1f4.real == 0.0f) {
 				d2_DrawDimmedSpriteFrame(f->x, f->y, surf, font, d2_ResourceOffset);
 			}
 			else {
 				d2_DrawSpriteFromSet(f->x, f->y, surf, font, d2_ResourceOffset);
 			}
-			if (((D2_CONTROL_TL*) d2_Controls)[f->ent].value_1f4.real != flt_0_0) {
+			if (((D2_CONTROL_TL*) d2_Controls)[f->ent].value_1f4.real != 0.0f) {
 				e = (D2_GLYPH_ENT*) &((D2_CONTROL_TL*) d2_Controls)[f->ent];
 				clip = d2_ClipBottom;
 				y = ((1.0 - ((D2_CONTROL_TL*) e)->value_1f4.real) * ((D2_CONTROL_TL*) e)->height + f->y);

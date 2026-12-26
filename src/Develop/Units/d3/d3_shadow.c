@@ -1833,7 +1833,6 @@ void d3_BuildSceneShadows(void)
 }
 
 #endif
-extern const float flt_1_0000ep10;
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0045bcc0 */
@@ -1844,7 +1843,7 @@ float d3_GetShadowPlaneHeight(D3_SHADOW_OBJ* o, D3_SHADOW_CTX* ctx)
 	D3_SHADOW_OV* ov;
 	D3_SHADOW_BOX* b;
 	float res;
-	double m;
+	float m;
 	D3_SHADOW_VEC4 pos;
 	char found;
 	int i;
@@ -1879,9 +1878,9 @@ float d3_GetShadowPlaneHeight(D3_SHADOW_OBJ* o, D3_SHADOW_CTX* ctx)
 			return pos.y - ctx->api->base + o->ov->height;
 		}
 		b = ctx->api->query(o, ctx, (char*) o->ov + 8);
-		m = flt_1_0000ep10;
+		m = 1e10f;
 		for (i = 0; i < 8; i++) {
-			if (!(m < b[i].y)) {
+			if (!(b[i].y > (double) m)) {
 				m = b[i].y;
 			}
 		}
@@ -2054,7 +2053,7 @@ float d3_GetShadowPlaneHeight(D3_SHADOW_H_OBJ* node, D3_SHADOW_H_CTX* ctx)
 	D3_SHADOW_OVERLAY* ov;
 	D3_SHADOW_H_BOX* b;
 	float res;
-	double m;
+	float m;
 	D3_SHADOW_VEC4 pos;
 	char found;
 	int i;
@@ -2089,9 +2088,9 @@ float d3_GetShadowPlaneHeight(D3_SHADOW_H_OBJ* node, D3_SHADOW_H_CTX* ctx)
 			return pos.y - ctx->api->base + node->ov->height;
 		}
 		b = ctx->api->query(node, ctx, (char*) node->ov + 8);
-		m = flt_1_0000ep10;
+		m = 1e10f;
 		for (i = 0; i < 8; i++) {
-			if (!(m < b[i].y)) {
+			if (!(b[i].y > (double) m)) {
 				m = b[i].y;
 			}
 		}

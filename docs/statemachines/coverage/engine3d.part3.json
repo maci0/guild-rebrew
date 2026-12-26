@@ -94,7 +94,7 @@
     "reason": "Primary source of d3-object-teardown. Also a source of d3-object-dispose."
   },
   {
-    "functions": ["d3_RandomUnit", "d3_UpdateDirectedEmitter", "d3_UpdateDriftEmitter"],
+    "functions": ["d3_UpdateDirectedEmitter", "d3_UpdateDriftEmitter"],
     "verdict": "machine",
     "machine": "d3-emitter-particle-life"
   },

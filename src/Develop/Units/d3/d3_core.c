@@ -4102,7 +4102,7 @@ char* d3_SelectBaseMorphSlot(char* a)
 	char* e;
 	int i;
 
-	best = flt_0_0;
+	best = 0.0f;
 	res = 0;
 #ifdef REBREW_GOLD
 	if (a[0x194] != 0) {

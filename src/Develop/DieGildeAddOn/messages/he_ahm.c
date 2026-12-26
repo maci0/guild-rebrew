@@ -159,7 +159,7 @@ void he_StartAhmRefineRecipe(char* u)
 		p = ahm_FindRecipePrototypeByKey(((HE_ACTION_RECORD*) u)->f_b0);
 		if (p != 0) {
 			((HE_ACTION_RECORD*) u)->f_b4.f32 = ahm_CalcResearchStep((char*) h, p, (int*) (u + 0xbc));
-			if (!(((HE_ACTION_RECORD*) u)->f_b4.f32 <= flt_0_0)) {
+			if (!(((HE_ACTION_RECORD*) u)->f_b4.f32 <= 0.0f)) {
 				((HE_ACTION_RECORD*) u)->f_b8 = ((HE_ACTION_RECORD*) u)->f_bc;
 				*(pos14_7f4c00*) (u + 0xc0) = gm_GameTime;
 				*(pos14_7f4c00*) (u + 0x52) = gm_GameTime;
@@ -248,7 +248,7 @@ void he_StartAhmBoostEssence(char* u)
 	if (h != 0) {
 		((HE_ACTION_RECORD*) u)->f_b4.f32 =
 			ahm_ConsumeEssenceCapacity((char*) h, ((HE_ACTION_RECORD*) u)->f_b0, (int*) (u + 0xbc));
-		if (!(((HE_ACTION_RECORD*) u)->f_b4.f32 <= flt_0_0)) {
+		if (!(((HE_ACTION_RECORD*) u)->f_b4.f32 <= 0.0f)) {
 			((HE_ACTION_RECORD*) u)->f_b8 = ((HE_ACTION_RECORD*) u)->f_bc;
 			*(pos14_7f4c00*) (u + 0xc0) = gm_GameTime;
 			*(pos14_7f4c00*) (u + 0x52) = gm_GameTime;

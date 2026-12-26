@@ -1431,8 +1431,8 @@ char* d3_SelectObjectLod(D3_OBJECT_VIEW_GOLD* object)
 			if (index >= count) {
 				level = lod_count - 1.0f;
 			}
-			else if (level < flt_0_0) {
-				level = flt_0_0;
+			else if (level < 0.0f) {
+				level = 0.0f;
 			}
 			index = (int) level;
 			page = model + 0xf4 + index * 0x198;
@@ -1496,8 +1496,8 @@ int d3_SelectObjectLod(D3_OBJECT_VIEW_TL* obj)
 			if (idx >= count) {
 				dist = lod_count - 1.0f;
 			}
-			else if (dist < flt_0_0) {
-				dist = flt_0_0;
+			else if (dist < 0.0f) {
+				dist = 0.0f;
 			}
 			idx = (int) dist;
 			entry = ext + 0xf4 + idx * 0x4a4;

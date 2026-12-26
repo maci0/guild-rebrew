@@ -1796,7 +1796,7 @@ char d3sm_RaycastScreenPoint(char* e, int gx, int gy, int* ox, int* oy)
 	if (fabs(p.x) < 0.0001f && fabs(p.z) < 0.0001f) {
 		ix = (int) o.x;
 		iz = (int) o.z;
-		if (p.y > flt_0_0) {
+		if (p.y > 0.0f) {
 			cell = *(unsigned char*) (*(int*) (e + 0x28) + *(int*) (e + 0x20) * iz + ix);
 			if ((float) cell < o.y) {
 				return 0;
@@ -1810,7 +1810,7 @@ char d3sm_RaycastScreenPoint(char* e, int gx, int gy, int* ox, int* oy)
 	p.x = p.x * t;
 	p.y = p.y * t;
 	p.z = p.z * t;
-	if (!(o.x >= flt_0_0)) {
+	if (!(o.x >= 0.0f)) {
 		return 0;
 	}
 	iw = *(int*) (e + 0x20);
@@ -1819,7 +1819,7 @@ char d3sm_RaycastScreenPoint(char* e, int gx, int gy, int* ox, int* oy)
 		if (!(o.x < t)) {
 			return 0;
 		}
-		if (!(o.z >= flt_0_0)) {
+		if (!(o.z >= 0.0f)) {
 			return 0;
 		}
 		if (!(o.z < t)) {
@@ -1835,7 +1835,7 @@ char d3sm_RaycastScreenPoint(char* e, int gx, int gy, int* ox, int* oy)
 		o.x = o.x + p.x;
 		o.y = o.y + p.y;
 		o.z = o.z + p.z;
-	} while (o.x >= flt_0_0);
+	} while (o.x >= 0.0f);
 	return 0;
 }
 

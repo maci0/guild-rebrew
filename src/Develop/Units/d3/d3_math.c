@@ -19,10 +19,7 @@
 typedef struct {
 	float m[4][4];
 } INV_MATRIX;
-
-extern float g_5eb788;
 #endif
-extern float flt_0_0;
 
 /* Three rows of four: the forward and the right axis, then the up axis, whose three values
  * have their own names. d3_UpdateCannonAimMatrices reads each row as a vector. */
@@ -67,7 +64,7 @@ float d3_SignedPlanarAngle(float* a, float* b)
 	d3_NormalizeVector(first);
 	d3_NormalizeVector(second);
 	if (CompareVector3WithinTolerance(first, second, 1.0e-7f)) {
-		return g_5eb788;
+		return 0.0f;
 	}
 
 	opposite[0] = -second[0];
@@ -81,7 +78,7 @@ float d3_SignedPlanarAngle(float* a, float* b)
 	cr[1] = second[0] * first[2] - second[2] * first[0];
 	cr[2] = second[1] * first[0] - second[0] * first[1];
 	orientation = d3_BasisUpX * cr[0] + d3_BasisUpY * cr[1] + d3_BasisUpZ * cr[2];
-	if (orientation > g_5eb788) {
+	if (orientation > 0.0f) {
 		return -acos(second[0] * first[0] + (second[2] * first[2] + second[1] * first[1]));
 	}
 	return acos(second[0] * first[0] + (second[2] * first[2] + second[1] * first[1])) - 6.2831855f;
@@ -444,7 +441,7 @@ void d3_NormalizeVector(float* v)
 	y = v[1];
 	x = v[0];
 	len = sqrt(x * x + y * y + z * z);
-	if (len != flt_0_0) {
+	if (len != 0.0f) {
 		len = 1.0f / len;
 		v[0] *= len;
 		v[1] *= len;
@@ -619,9 +616,9 @@ void d3_ExtractBoxCenterAndAngles(float* corners, float* centerOut, float* angle
 
 	d3_MatrixToEulerAngles(basis, anglesOut);
 
-	u[0] = flt_0_0;
-	u[1] = flt_0_0;
-	u[2] = flt_0_0;
+	u[0] = 0.0f;
+	u[1] = 0.0f;
+	u[2] = 0.0f;
 	for (i = 0; i < 8; i++) {
 		u[0] += corners[i * 4];
 		u[1] += corners[i * 4 + 1];

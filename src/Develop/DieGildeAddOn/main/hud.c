@@ -6184,15 +6184,15 @@ void d3_EmitOrientedNodeEffect(char* effectNode)
 	level[0] = 0.0f;
 	level[1] = 0.0f;
 	level[2] = -1.0f;
-	s[0] = (((D3_OBJECT_VIEW_TL*) effectNode)->transformYX + ((D3_OBJECT_VIEW_TL*) effectNode)->transformXX) * flt_0_0 +
+	s[0] = (((D3_OBJECT_VIEW_TL*) effectNode)->transformYX + ((D3_OBJECT_VIEW_TL*) effectNode)->transformXX) * 0.0f +
 		   ((D3_OBJECT_VIEW_TL*) effectNode)->transformZX * level[2];
 	angles[0] = 0.0f;
 	angles[1] = 0.0f;
 	angles[2] = 0.0f;
 	dir[1] = 0.0f;
-	s[1] = (((D3_OBJECT_VIEW_TL*) effectNode)->transformYY + ((D3_OBJECT_VIEW_TL*) effectNode)->transformXY) * flt_0_0 +
+	s[1] = (((D3_OBJECT_VIEW_TL*) effectNode)->transformYY + ((D3_OBJECT_VIEW_TL*) effectNode)->transformXY) * 0.0f +
 		   ((D3_OBJECT_VIEW_TL*) effectNode)->transformZY * level[2];
-	s[2] = (((D3_OBJECT_VIEW_TL*) effectNode)->transformYZ + ((D3_OBJECT_VIEW_TL*) effectNode)->transformXZ) * flt_0_0 +
+	s[2] = (((D3_OBJECT_VIEW_TL*) effectNode)->transformYZ + ((D3_OBJECT_VIEW_TL*) effectNode)->transformXZ) * 0.0f +
 		   ((D3_OBJECT_VIEW_TL*) effectNode)->transformZZ * level[2];
 	s[0] *= 600.0f;
 	s[1] *= 600.0f;
@@ -7312,15 +7312,13 @@ void d2_RunTradeRouteEditor(char* e);
 /* removed conflicting char* gm_NextEntityQueryMatch(void); */
 int gm_GetMsgField(int a, int b);
 
-extern const double dbl_0_01;
-extern const double dbl_100_0;
-
 /* ADDRESS: GOLD 0x005293c0 */
 /* ADDRESS: GOLDTL 0x0052ea30 */
 /* ADDRESS: GOLDDETL 0x005173c0 */
 /* ADDRESS: GOLDDE 0x00529380 */
 void d2_UpdateSelectionPanel(void)
 {
+	const volatile int* buildingIconId = &d2_InfoPanelBuildingIconId;
 	char name[256];
 	char buf[0x40];
 	int kinds[8];
@@ -7334,7 +7332,7 @@ void d2_UpdateSelectionPanel(void)
 	char* s;
 	char* p;
 	unsigned char c;
-	float ratio;
+	GM_UNIT_FRACTION ratio;
 	int n;
 	float elapsed;
 
@@ -7342,7 +7340,7 @@ void d2_UpdateSelectionPanel(void)
 	if (d2_InfoPanelFormId == -1) {
 		return;
 	}
-	if (d2_SelectedBuilding != 0 && d2_CurrentValueBar != -1 && d2_InfoPanelBuildingIconId != -1) {
+	if (d2_SelectedBuilding != 0 && d2_CurrentValueBar != -1 && *buildingIconId != -1) {
 		pct = gm_GetEntityMood(d2_SelectedBuilding);
 		d2_SetForm(d2_InfoPanelFormId, 1);
 		io_AppendText(str_dollar_C);
@@ -7376,7 +7374,7 @@ void d2_UpdateSelectionPanel(void)
 			}
 			elapsed = (float) gm_GetElapsedMinutes(e + 0x44, e + 0xb8);
 			ratio = (float) gm_GetElapsedMinutes(e + 0x44, (char*) &gm_GameTime) / elapsed;
-			((D2_CONTROL_TL*) (d2_Controls))[d2_InfoPanelBuildingIconId].SELECTION_PROGRESS.real = ratio;
+			((D2_CONTROL_TL*) (d2_Controls))[*buildingIconId].SELECTION_PROGRESS.real = ratio;
 			if (d2_InfoPanelSlotIconIds[0] == -1) {
 				d2_SetForm(d2_InfoPanelFormId, 0);
 				d2_InfoPanelSlotIconIds[0] = d2_AddElementToWindow(
@@ -7392,7 +7390,7 @@ void d2_UpdateSelectionPanel(void)
 			ratio = 0.05f;
 			if (e != 0) {
 				ratio = *(int*) (e + 0x70) >= 4 ? (float) *(int*) (e + 0xc8) / (float) *(int*) (e + 0xc4) : ratio;
-				ratio = dbl_0_01 > ratio ? dbl_0_01 : ratio;
+				ratio = 0.01 > ratio ? 0.01 : ratio;
 				if (d2_InfoPanelSlotIconIds[0] == -1) {
 					d2_SetForm(d2_InfoPanelFormId, 0);
 					d2_InfoPanelSlotIconIds[0] = d2_AddElementToWindow(
@@ -7403,7 +7401,7 @@ void d2_UpdateSelectionPanel(void)
 					);
 				}
 			}
-			((D2_CONTROL_TL*) (d2_Controls))[d2_InfoPanelBuildingIconId].SELECTION_PROGRESS.real = ratio;
+			((D2_CONTROL_TL*) (d2_Controls))[*buildingIconId].SELECTION_PROGRESS.real = ratio;
 		}
 		else if (flags & 0x40) {
 			e = he_StartHandlungSearch(2, 0, 0x1e, 3, *(int*) (d2_SelectedBuilding + 1));
@@ -7412,7 +7410,7 @@ void d2_UpdateSelectionPanel(void)
 			}
 			elapsed = (float) gm_GetElapsedMinutes(e + 0x44, e + 0x52);
 			ratio = (float) gm_GetElapsedMinutes(e + 0x44, (char*) &gm_GameTime) / elapsed;
-			((D2_CONTROL_TL*) (d2_Controls))[d2_InfoPanelBuildingIconId].SELECTION_PROGRESS.real = ratio;
+			((D2_CONTROL_TL*) (d2_Controls))[*buildingIconId].SELECTION_PROGRESS.real = ratio;
 			if (d2_InfoPanelSlotIconIds[0] == -1) {
 				d2_SetForm(d2_InfoPanelFormId, 0);
 				d2_InfoPanelSlotIconIds[0] = d2_AddElementToWindow(
@@ -7430,7 +7428,7 @@ void d2_UpdateSelectionPanel(void)
 			}
 			elapsed = (float) gm_GetElapsedMinutes(e + 0x44, e + 0x52);
 			ratio = (float) gm_GetElapsedMinutes(e + 0x44, (char*) &gm_GameTime) / elapsed;
-			((D2_CONTROL_TL*) (d2_Controls))[d2_InfoPanelBuildingIconId].SELECTION_PROGRESS.real = ratio;
+			((D2_CONTROL_TL*) (d2_Controls))[*buildingIconId].SELECTION_PROGRESS.real = ratio;
 			if (d2_InfoPanelSlotIconIds[0] == -1) {
 				d2_SetForm(d2_InfoPanelFormId, 0);
 				d2_InfoPanelSlotIconIds[0] = d2_AddElementToWindow(
@@ -7450,7 +7448,7 @@ void d2_UpdateSelectionPanel(void)
 		s = (char*) d2_SelectedPerson;
 		if (sv_SelectedPersonCount < 2 && s != 0) {
 			d2_SetForm(d2_InfoPanelFormId, 1);
-			pct = (gm_GetEntityHealthRatio(s) * dbl_100_0);
+			pct = (gm_GetEntityHealthRatio(s) * 100.0);
 			io_FormatEntityNameMarkup(*(unsigned short*) s, 1, 4, name);
 			io_AppendText("$C%s %i%%", name, pct);
 		}

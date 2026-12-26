@@ -1307,7 +1307,7 @@ char d3_ComputeObjectBoundingSphere(char* obj, char* cam, float* center, float* 
 			c.x *= 0.125f;
 			c.y *= 0.125f;
 			c.z *= 0.125f;
-			c.w = flt_0_0;
+			c.w = 0.0f;
 			for (i = 0; i < 8; i++) {
 				dx = c.x - p[i].x;
 				dy = c.y - p[i].y;
@@ -1579,12 +1579,7 @@ float d3_SampleAverageTerrainHeight(float* pos)
 			return acc;
 		}
 	}
-#if defined(REBREW_GOLD)
-	return *(float*) (&flt_0_0);
-#else
-	/* German twin GOLDDETL 0x4122c0 reads 0x615958 and 0x6157c8 where the English twin reads 0x662a38 and 0x6628a8 (D18) */
-	return *(float*) ((int) &flt_0_0);
-#endif
+	return 0.0f;
 }
 
 #if defined(REBREW_GOLD)

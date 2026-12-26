@@ -1372,7 +1372,7 @@ float gm_CalcArtilleryVolleyCost(int level, int percent, int count)
 	}
 	step = k * percent_term;
 	step = step * 0.002f + 0.1f;
-	sum = flt_0_0;
+	sum = 0.0f;
 	while (count-- > 0) {
 		sum += step;
 		step *= 0.5f;

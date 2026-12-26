@@ -1492,7 +1492,7 @@ float gm_GetBuildingLevelRatio(void)
 	if (s2 != 0) {
 		return (float) s1 / s2;
 	}
-	return flt_0_0;
+	return 0.0f;
 }
 
 /* --- gm_PostPeriodicCityReport.c --- */
@@ -1643,7 +1643,7 @@ void gm_StepCityPopulation(void)
 		gm_LastCityPopTime = (*(Blob14*) &gm_GameTime);
 		return;
 	}
-	if (gm_TargetCityPopulation != flt_0_0 && (*(Blob14*) &gm_GameTime).b > 6 && (*(Blob14*) &gm_GameTime).b < 0x15) {
+	if (gm_TargetCityPopulation != 0.0f && (*(Blob14*) &gm_GameTime).b > 6 && (*(Blob14*) &gm_GameTime).b < 0x15) {
 		gm_CityPopulation += r * gm_CityPopulationSlope;
 		lim = gm_TargetCityPopulation * 0.25;
 		if (gm_CityPopulation < lim) {
@@ -1658,14 +1658,14 @@ void gm_StepCityPopulation(void)
 /* ADDRESS: GOLDTL 0x004fc260 */
 float gm_GetDefaultPopulationFactor(void)
 {
-	return flt_0_0;
+	return 0.0f;
 }
 
 /* --- gm_GetDefaultPopulationDelta.c --- */
 /* ADDRESS: GOLDTL 0x004fc270 */
 float gm_GetDefaultPopulationDelta(void)
 {
-	return flt_0_0;
+	return 0.0f;
 }
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
@@ -1742,7 +1742,7 @@ float gm_GetCityStatsSummary(char* p)
 	float v;
 
 	if (p == 0) {
-		return flt_0_0;
+		return 0.0f;
 	}
 	memcpy(p, gm_CityStatsBuffer, 40);
 	v = *(float*) (p + 0x24);
@@ -2094,8 +2094,8 @@ int gm_ApplyLaw0x0bTaxSlot(unsigned short id, unsigned char* s, unsigned char fl
 	}
 	n = ((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].value_19c;
 	v = n * (info.value * 0.01f);
-	if (!(v > flt_0_0)) {
-		v = flt_0_0;
+	if (!(v > 0.0f)) {
+		v = 0.0f;
 	}
 	amt = (int) v;
 	if (n > 0) {
@@ -3678,7 +3678,7 @@ float gm_AgeAndUpdateEntity(char* entity)
 				}
 			}
 		}
-		return flt_0_0;
+		return 0.0f;
 	}
 	packed_afflictions = *(int*) (entity + 0x2c);
 	if (packed_afflictions != 0) {
@@ -3890,7 +3890,7 @@ float gm_AgeAndUpdateEntity(char* entity)
 				gm_QueuedCommandCount += 1;
 			}
 		}
-		return flt_0_0;
+		return 0.0f;
 	}
 	gm_UpdateEntityPregnancy(entity);
 	if (age_or_effective_health > 0.0) {
@@ -3964,8 +3964,8 @@ int gm_EstimateEntityDeathAge(char* p)
 		n++;
 	}
 	t = *(float*) (p + 0x20) - *(unsigned short*) (p + 0xa);
-	if (!(t > flt_0_0)) {
-		t = flt_0_0;
+	if (!(t > 0.0f)) {
+		t = 0.0f;
 	}
 	return (*(unsigned short*) (p + 0xa) + n + t);
 }
@@ -4162,10 +4162,10 @@ float gm_GetEntityHealthRatio(char* ent)
 {
 	ENTITY_HEALTH_VIEW* bar = (ENTITY_HEALTH_VIEW*) ent;
 	if (bar->id == 0xffff) {
-		return flt_0_0;
+		return 0.0f;
 	}
 	if (bar->active == 0) {
-		return flt_0_0;
+		return 0.0f;
 	}
 	return gm_GetEntityHealth((ENTITY_HEALTH_OBJ*) bar) / gm_GetEntityMaxHealth(bar);
 }
@@ -4182,7 +4182,7 @@ float gm_CalcEntityHealthScore(unsigned short id)
 
 	p = (ENTITY_HEALTH_VIEW*) (((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id]));
 	if (p->active == 1 || p->active == 0) {
-		return flt_0_0;
+		return 0.0f;
 	}
 	v = gm_GetEntityMaxHealth(p);
 	a = (gm_GetEntityHealth((ENTITY_HEALTH_OBJ*) p) / v * 0.8);

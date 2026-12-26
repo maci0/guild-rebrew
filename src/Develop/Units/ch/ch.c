@@ -611,14 +611,14 @@ void ch_ApplyCharacterSeparation(char* character)
 		direction[1] = *(float*) (*(char**) (e + 0x34) + 0x50) - *(float*) (s + 0x50);
 		direction[2] = *(float*) (*(char**) (e + 0x34) + 0x54) - *(float*) (s + 0x54);
 		dist = sqrt(direction[2] * direction[2] + direction[1] * direction[1] + direction[0] * direction[0]);
-		if (dist == flt_0_0) {
+		if (dist == 0.0f) {
 			direction[0] = (rand() % 2 - 1);
 			direction[1] = (rand() % 2 - 1);
 			direction[2] = (rand() % 2 - 1);
 			dist = sqrt(direction[2] * direction[2] + direction[1] * direction[1] + direction[0] * direction[0]);
 		}
 		t = (limit - (dist + dist)) / limit;
-		weight = flt_0_0 > t ? 0.0f : t;
+		weight = 0.0f > t ? 0.0f : t;
 		direction[0] = -direction[0];
 		direction[1] = -direction[1];
 		direction[2] = -direction[2];
@@ -1435,12 +1435,12 @@ void* ch_AttachTransport(char* obj, D3_OBJECT* node_arg)
 
 	link = (struct link_403ce0*) m_alloc(0x18, "ch:ch_AttachTransport");
 	n = *(char**) (obj + 0x34);
-	pos[0] = (*(float*) (n + 0x19c) + *(float*) (n + 0x18c)) * flt_0_0 - *(float*) (n + 0x1ac) * 70.0f +
-			 *(float*) (n + 0x1bc);
-	pos[1] = (*(float*) (n + 0x1a0) + *(float*) (n + 0x190)) * flt_0_0 - *(float*) (n + 0x1b0) * 70.0f +
-			 *(float*) (n + 0x1c0);
-	pos[2] = (*(float*) (n + 0x1a4) + *(float*) (n + 0x194)) * flt_0_0 - *(float*) (n + 0x1b4) * 70.0f +
-			 *(float*) (n + 0x1c4);
+	pos[0] =
+		(*(float*) (n + 0x19c) + *(float*) (n + 0x18c)) * 0.0f - *(float*) (n + 0x1ac) * 70.0f + *(float*) (n + 0x1bc);
+	pos[1] =
+		(*(float*) (n + 0x1a0) + *(float*) (n + 0x190)) * 0.0f - *(float*) (n + 0x1b0) * 70.0f + *(float*) (n + 0x1c0);
+	pos[2] =
+		(*(float*) (n + 0x1a4) + *(float*) (n + 0x194)) * 0.0f - *(float*) (n + 0x1b4) * 70.0f + *(float*) (n + 0x1c4);
 	d3_SetNodePosition(node, pos);
 	d3_SetObjectRotation(node, *(char**) (obj + 0x34) + 0x84);
 	node->moving = 0;
@@ -1505,11 +1505,11 @@ void ch_UpdateAttachedModelPosition(char* obj, unsigned char force)
 	dy = position[1] - *(float*) (*(char**) (obj + 0x124) + 8);
 	dz = position[2] - *(float*) (*(char**) (obj + 0x124) + 12);
 	distance = sqrt(dz * dz + dy * dy + dx * dx);
-	position[0] = (*(float*) (attachment + 0x19c) + *(float*) (attachment + 0x18c)) * flt_0_0 +
+	position[0] = (*(float*) (attachment + 0x19c) + *(float*) (attachment + 0x18c)) * 0.0f +
 				  distance * *(float*) (attachment + 0x1ac);
-	position[1] = (*(float*) (attachment + 0x1a0) + *(float*) (attachment + 0x190)) * flt_0_0 +
+	position[1] = (*(float*) (attachment + 0x1a0) + *(float*) (attachment + 0x190)) * 0.0f +
 				  distance * *(float*) (attachment + 0x1b0);
-	position[2] = (*(float*) (attachment + 0x1a4) + *(float*) (attachment + 0x194)) * flt_0_0 +
+	position[2] = (*(float*) (attachment + 0x1a4) + *(float*) (attachment + 0x194)) * 0.0f +
 				  distance * *(float*) (attachment + 0x1b4);
 	relative[0] = position[0] + *(float*) (attachment + 0x4c);
 	relative[1] = position[1] + *(float*) (attachment + 0x50);
@@ -3153,7 +3153,7 @@ void ch_ExecPlayAnimation(CH_ACTION* t)
 		}
 	}
 	s = *(char**) (e + 0x70);
-	if (s != 0 && t->unbekannt_178 != flt_0_0) {
+	if (s != 0 && t->unbekannt_178 != 0.0f) {
 		*(float*) (s + 0x60) = t->unbekannt_178;
 	}
 }

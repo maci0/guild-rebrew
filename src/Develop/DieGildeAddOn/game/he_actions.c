@@ -7953,7 +7953,7 @@ void he_RunMarktSupervisor(char* action)
 			d = (double) v * 0.016666666666666666;
 			umlauf_faktor = (rec.f34 * 0.0714285746f * d);
 			umlauf_faktor = ((gm_RandomMod(100) & 0xffff) + 80.0f) * umlauf_faktor * 0.01f;
-			if (umlauf_faktor != flt_0_0) {
+			if (umlauf_faktor != 0.0f) {
 				if (1.0f > umlauf_faktor) {
 					umlauf_faktor = 1.0f;
 				}
@@ -8034,7 +8034,7 @@ void he_RunMarktSupervisor(char* action)
 			}
 			gm_RandomMod(10);
 			gewichtung = (rec.f20 * 0.0714285746f * ((double) v * 0.016666666666666666));
-			if (gewichtung != flt_0_0) {
+			if (gewichtung != 0.0f) {
 				rec.f2c = rec.f2c + gewichtung;
 			}
 			if (rec.f2c >= 1.0f) {

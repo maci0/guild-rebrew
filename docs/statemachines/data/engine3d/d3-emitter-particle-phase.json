@@ -86,7 +86,7 @@
       "actions": [
         "phase = rnd"
       ],
-      "src": "d3_UpdateDirectedEmitter:50",
+      "src": "d3_UpdateDirectedEmitter:49",
       "doc": "A new particle starts each of its waves at a random point, so particles do not pulse in step."
     },
     {

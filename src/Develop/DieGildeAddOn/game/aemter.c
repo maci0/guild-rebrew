@@ -5238,7 +5238,7 @@ float amt_GetOfficeAffinityScore(unsigned short* p, int kind)
 
 	sum = 0;
 	if (kind < 1 || kind > 7) {
-		return flt_0_0;
+		return 0.0f;
 	}
 	n = amt_FindOfficeSlotsByKind(kind, 6, recs);
 	count = 0;
