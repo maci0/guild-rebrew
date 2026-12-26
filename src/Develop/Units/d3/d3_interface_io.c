@@ -13,6 +13,9 @@
 #include "Develop/Units/d3/client_scene_loader.h"
 /* clang-format on */
 
+char d3_DebugMouseAxisXEnabled = 1;
+char d3_DebugMouseAxisYEnabled = 1;
+
 void vfs_WriteByte(void* stream, unsigned char val);
 void vfs_WriteCString(void* stream, const char* str);
 void vfs_WriteInt32(void* stream, int val);
