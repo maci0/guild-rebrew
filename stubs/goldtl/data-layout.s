@@ -134,7 +134,7 @@ VAR _d3_LastCameraPanVelY, 0x773df4
 VAR _d3_CamDragLastMouseY, 0x773df8
 VAR _sv_PrevHoveredSceneObject, 0x773dfc
 VAR _d3_CamDragSavedMouseRight, 0x773e00
-VAR _g_773e04, 0x773e04
+VAR _d3_CamDragLastPos, 0x773e04
 VAR _d3_CamLastTrackedPosX, 0x773e14
 VAR _d3_CamLastTrackedPosY, 0x773e18
 VAR _d3_CamLastTrackedPosZ, 0x773e1c
@@ -247,7 +247,7 @@ VAR _main_MessageHook, 0x7747dc
 VAR _main_NetworkModeGateFlag, 0x7747e0
 VAR _main_IniTextureDivider, 0x7747e4
 VAR _gm_TradeRouteInitGateFlag, 0x7747e8
-VAR _g_7747ec, 0x7747ec
+VAR _main_SkipMenuQuickStartFlag, 0x7747ec
 VAR _he_Event0x85Enabled, 0x7747f0
 VAR _gm_BonusStartEnabled, 0x7747f8
 VAR _main_PostInitMenuFlag, 0x7747fc
@@ -289,7 +289,7 @@ VAR _gm_RoundSummaryShown, 0x774978
 VAR _gm_GameSessionRunning, 0x77497c
 VAR _cm_SaveRequestSlot, 0x774980
 VAR _ls_NetworkSaveRequest, 0x774980
-VAR _g_774988, 0x774988
+VAR _cm_SaveRequestTitle, 0x774988
 VAR _d2_SceneLoadProgressLastPct, 0x7749c8
 VAR _gm_BookSceneModelId, 0x7749cc
 VAR _he_TradeCartSearchList, 0x7749f0
@@ -492,8 +492,8 @@ VAR _sv_SelectionClearedFlag, 0x7ea3bc
 VAR _ls_SavePreviewPixels, 0x7ea3c0
 VAR _ls_LoadedHeaderVersion, 0x7f39c0
 VAR _ls_LoadedHeaderFlags, 0x7f39c4
-VAR _g_7f3a30, 0x7f3a30
-VAR _g_7f3a34, 0x7f3a34
+VAR _ls_LoadedBuildingId, 0x7f3a30
+VAR _ls_LoadedObjectId, 0x7f3a34
 VAR _ls_LoadedDifficultyLevel, 0x7f3a58
 VAR _ls_LoadedHeaderTitle, 0x7f3a5c
 VAR _ls_NetSavePeerChecksums, 0x7f3ac0
@@ -796,7 +796,7 @@ VAR _ai_EvaluatedMeisterOwner, 0x100dc2c
 VAR _ai_EvaluatedMeisterBudget, 0x100dc30
 VAR _ai_MeisterHelperCount, 0x100dc34
 VAR _ai_ArmorGoodsIds, 0x100e720
-VAR _g_100e724, 0x100e724
+VAR _ai_ArmorGoodsId1, 0x100e724
 VAR _ai_ArmorGoodsId2, 0x100e728
 VAR _ai_ArmorGoodsId3, 0x100e72c
 VAR _ai_ArmorGoodsEnd, 0x100e730

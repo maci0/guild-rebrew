@@ -325,9 +325,9 @@ extern int evt_CallScriptFunction(void*, ...);
 extern char* evt_FindScriptById(int);
 extern char* evt_LoadGfxScript(const char*);
 extern void evt_RequestScriptExit(void*, ...);
-extern int g_6b5c48;
+extern int ch_SelectedCharacter;
 extern int g_6b8010;
-extern char g_774988[];
+extern char cm_SaveRequestTitle[];
 extern int g_7f4c00;
 extern int g_7f4c04;
 extern char g_7f4cf4[];
@@ -4979,7 +4979,7 @@ typedef struct {
 	float w;
 } DragVector4;
 
-extern DragVector4 g_773e04;
+extern DragVector4 d3_CamDragLastPos;
 
 float* __stdcall D3DXMatrixTranspose(float*, const float*);
 /* removed dup: void d3_SetObjectRotation(char*, float*); */
@@ -5106,7 +5106,7 @@ int d3_UpdateMouseDragCamera(void)
 			v.z = v.z + *(float*) (d3_ActiveCamera + 0x54);
 			v.y = *(float*) (d3_ActiveCamera + 0x50);
 		}
-		r = CompareVector3WithinTolerance((float*) &g_773e04, (float*) &v, 0.1f);
+		r = CompareVector3WithinTolerance((float*) &d3_CamDragLastPos, (float*) &v, 0.1f);
 		if (r == 0) {
 			d3_SetNodePosition(d3_ActiveCamera, (float*) &v);
 			if (main_FrameLoopDepth == main_BaseFrameLoopDepth &&
@@ -5120,7 +5120,7 @@ int d3_UpdateMouseDragCamera(void)
 				*(int*) &d3_SavedCameraPosZ = *(int*) (p + 0x54);
 			}
 		}
-		g_773e04 = v;
+		d3_CamDragLastPos = v;
 		d3_CameraDragLastX = *(short*) io_PolledCursorState;
 		d3_CameraDragLastY = io_PolledCursorY;
 		r = 1;
@@ -6926,7 +6926,7 @@ void d2_OpenTransporterInfoPanel(unsigned short* e)
 			d2_SetElementValue(d2_CurrentValueBar, 0, 0x64, *((unsigned char*) e + 0x12));
 			d2_SetForm(d2_InfoPanelFormId, 2);
 			d2_TransporterPanelWinId = d2_CurrentWindowId;
-			g_6b5c48 = *(int*) ((char*) e + 0x3b);
+			ch_SelectedCharacter = *(int*) ((char*) e + 0x3b);
 		}
 	}
 }
@@ -8598,12 +8598,13 @@ void sv_HandleObjects(void)
 											 (*(unsigned char*) (sv_HoveredCharacter + 0x1b4) & 1) == 0)) {
 					((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*) sv_HoveredCharacter].unk_17c[12] = 1;
 					d2_SelectedPerson = (int) sv_HoveredCharacter;
-					g_6b5c48 = *(int*) &((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*) sv_HoveredCharacter]
-									.unk_17c[8];
+					ch_SelectedCharacter =
+						*(int*) &((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*) sv_HoveredCharacter]
+							 .unk_17c[8];
 					sv_SelectedPersonCount = 1;
 					d3snd_PlayObjectClickSound(sv_HoveredCharacter);
 				}
-				g_6b5c48 =
+				ch_SelectedCharacter =
 					*(int*) &((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*) sv_HoveredCharacter].unk_17c[8];
 			}
 			if (sv_SelectedPersonCount == 0 && sv_SelectionGuardFlag == 0 && sv_HoveredBuilding != 0 &&
@@ -14526,7 +14527,7 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 		tb_SetCallbackPaused((void*) gm_AdvanceGameClock, 0);
 		main_HudOverlayTriggered = 0;
 	}
-	if (g_774988[0] != 0 && !(main_LoopFlags & 0x200000)) {
+	if (cm_SaveRequestTitle[0] != 0 && !(main_LoopFlags & 0x200000)) {
 		if (cm_SaveRequestSlot == 1) {
 			memcpy(save_name, "QUICKSAVE", 10);
 		}
@@ -14538,9 +14539,9 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 		}
 		title_index = 0;
 		do {
-			save_title[title_index] = g_774988[title_index];
-		} while (g_774988[title_index++] != 0);
-		g_774988[0] = 0;
+			save_title[title_index] = cm_SaveRequestTitle[title_index];
+		} while (cm_SaveRequestTitle[title_index++] != 0);
+		cm_SaveRequestTitle[0] = 0;
 		ls_SaveNetworkGame(save_name, save_title);
 	}
 	if (main_FrameCountdownTicks > 0 && !(main_LoopFlags & 0x200000)) {

@@ -114,7 +114,7 @@ void d3_LerpVec3(float* start, float* end, float t, float* out);
 void d3_NormalizeVector(float* v);
 
 #ifdef REBREW_GOLD
-extern unsigned char g_633450;
+extern unsigned char d3_HardwareRendering;
 extern int d3_SceneBackgroundColor;
 void d3d_BeginScene(unsigned char fog, int color, unsigned char light);
 void d3d_SetBlendAndAlphaState(unsigned char blend, unsigned char additive, unsigned char test);
@@ -488,7 +488,7 @@ unsigned char d3_UpdateAndRenderSky(SKY_DOME* dome)
 	int target_alpha;
 	int alpha;
 
-	if (d3d_Device != 0 && g_633450 != 0 && dome != 0) {
+	if (d3d_Device != 0 && d3_HardwareRendering != 0 && dome != 0) {
 		if (dome->vertex_count == -1) {
 			d3_RebuildSkyDomeMesh(dome);
 		}

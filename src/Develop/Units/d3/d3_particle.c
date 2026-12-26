@@ -345,14 +345,14 @@ extern volatile int gm_GameTicks;
 extern char g_fb9280[];
 extern float g_fc5338;
 /* Squared distance of the vertex being fogged. */
-extern float g_fc294c;
-extern unsigned char g_633450;
+extern float d3_FogVertexDistSquared;
+extern unsigned char d3_HardwareRendering;
 /* Vertices, faces and sort entries of the frame, and the face limit. */
-extern int g_fc2dc4;
-extern int g_fc7b60;
-extern int g_fc2dcc;
+extern int d3_FrameSubmittedVertexCount;
+extern int d3_FrameSubmittedFaceCount;
+extern int d3_PolyListCount;
 extern int g_fe73f8;
-extern EFFECT_SORT_ENTRY* g_fc2dc8;
+extern EFFECT_SORT_ENTRY* d3_PolyListWritePtr;
 SCENE_RESOURCE* d3_LoadOrReuseTexture(const char* name, unsigned int style, unsigned char flags, unsigned char control);
 void d3_LoadTextureSurface(SCENE_RESOURCE* resource, int selector);
 int vfs_ReadDword(void* a, void* b);
@@ -776,8 +776,8 @@ void d3_UpdateAndRenderEffect(void* arg)
 		d3_FreeMeshObject((char*) obj);
 		return;
 	}
-	g_fc7b60 += obj->count * 2;
-	g_fc2dc4 += obj->count * 4;
+	d3_FrameSubmittedFaceCount += obj->count * 2;
+	d3_FrameSubmittedVertexCount += obj->count * 4;
 	d3_BuildViewMatrix(obj->matrix, (obj->flags & 0x80) ? 0 : (char*) d3_ActiveCamera, 0, matrix);
 	for (i = 0; i < obj->count; i++) {
 		p = &obj->particles[i];
@@ -791,9 +791,9 @@ void d3_UpdateAndRenderEffect(void* arg)
 			pos.z = matrix[6] * p->y + matrix[10] * p->z + matrix[2] * p->x + matrix[14];
 			inv_z = 1.0f / pos.z;
 			pos.w = matrix[7] * p->y + matrix[11] * p->z + matrix[3] * p->x + matrix[15];
-			g_fc294c = pos.x * pos.x + pos.y * pos.y + pos.z * pos.z;
-			if (g_fc294c > d3_FogStartSquared) {
-				fog = 255.0 - MIN(255.0, (sqrt(g_fc294c) - d3_FogStart) * d3_FogInvRange);
+			d3_FogVertexDistSquared = pos.x * pos.x + pos.y * pos.y + pos.z * pos.z;
+			if (d3_FogVertexDistSquared > d3_FogStartSquared) {
+				fog = 255.0 - MIN(255.0, (sqrt(d3_FogVertexDistSquared) - d3_FogStart) * d3_FogInvRange);
 			}
 			else {
 				fog = 255.0;
@@ -882,23 +882,23 @@ void d3_UpdateAndRenderEffect(void* arg)
 			vertTR->z = pos.z;
 		}
 	}
-	count = MIN(obj->count * 2, g_fe73f8 - g_fc2dcc);
-	if (g_633450) {
+	count = MIN(obj->count * 2, g_fe73f8 - d3_PolyListCount);
+	if (d3_HardwareRendering) {
 		face = obj->faces;
 		for (i = 0; i < count; i++, face++) {
 			if (face->visible) {
 				texture = face->texture;
-				g_fc2dc8->face = face;
+				d3_PolyListWritePtr->face = face;
 				if (texture != 0) {
-					g_fc2dc8->key = ((texture - d3_TextureBank) >> 7) + 0x8000;
+					d3_PolyListWritePtr->key = ((texture - d3_TextureBank) >> 7) + 0x8000;
 					*(int*) (texture + 0x54) = d3_CurrentTick;
 				}
 				else {
-					g_fc2dc8->key = 0;
+					d3_PolyListWritePtr->key = 0;
 				}
 				face->material = &d3_DefaultEffectMaterial;
-				g_fc2dc8++;
-				g_fc2dcc++;
+				d3_PolyListWritePtr++;
+				d3_PolyListCount++;
 			}
 		}
 		return;
@@ -912,11 +912,11 @@ void d3_UpdateAndRenderEffect(void* arg)
 	face = obj->faces;
 	for (i = 0; i < count; i++, face++) {
 		if (face->visible) {
-			g_fc2dc8->face = face;
+			d3_PolyListWritePtr->face = face;
 			face->material = &d3_DefaultEffectMaterial;
-			g_fc2dc8->key = (int) ((d3_InvViewportZFar * 16777216.0f) * face->verts[0]->z * 3.0);
-			g_fc2dc8++;
-			g_fc2dcc++;
+			d3_PolyListWritePtr->key = (int) ((d3_InvViewportZFar * 16777216.0f) * face->verts[0]->z * 3.0);
+			d3_PolyListWritePtr++;
+			d3_PolyListCount++;
 		}
 	}
 }

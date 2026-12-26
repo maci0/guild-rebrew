@@ -307,15 +307,15 @@ char d3_TraverseSceneObjects(char* scene, char* node, unsigned int flags, void (
 /* --- d3_ProjectObjectVertices.c --- */
 #ifdef REBREW_GOLD
 extern char d3_FogEnabled;
-extern unsigned char g_633450;
-extern volatile float g_fc294c;
+extern unsigned char d3_HardwareRendering;
+extern volatile float d3_FogVertexDistSquared;
 extern float d3_FogInvRange;
 extern float d3_FogStart;
 extern float d3_FogStartSquared;
 extern float d3_FrustumCornerRays[20];
 extern float d3_FrustumPlanes[24];
 extern D3_CLIP_PLANE_SET d3_FrustumPlaneSets[64];
-extern char g_fb9900[];
+extern char d3_MirrorClipContext[];
 extern void* d3_PolyList1;
 extern void* d3_PolyList2;
 extern char d3_HardwareAvailable;
@@ -339,7 +339,7 @@ void d3_ProjectObjectVertices(char* object)
 
 	mesh = *(char**) (object + 0x1cc);
 	count = *(unsigned int*) (mesh + 8);
-	if (g_633450) {
+	if (d3_HardwareRendering) {
 		if (d3_FogEnabled) {
 			vertex = *(char**) mesh;
 			for (i = count; i > 0; --i, vertex += 0x50) {
@@ -353,10 +353,10 @@ void d3_ProjectObjectVertices(char* object)
 				*(int*) (vertex + 0x40) = *(int*) (vertex + 0x44);
 				*(float*) (vertex + 0x1c) = inverse;
 				fog = *(float*) (vertex + 8);
-				g_fc294c =
+				d3_FogVertexDistSquared =
 					*(float*) (vertex + 4) * *(float*) (vertex + 4) + *(float*) vertex * *(float*) vertex + fog * fog;
-				if (g_fc294c > d3_FogStartSquared) {
-					fog = (sqrt(g_fc294c) - d3_FogStart) * *(float*) &d3_FogInvRange;
+				if (d3_FogVertexDistSquared > d3_FogStartSquared) {
+					fog = (sqrt(d3_FogVertexDistSquared) - d3_FogStart) * *(float*) &d3_FogInvRange;
 					if (255.0 < fog) {
 						fog = 255.0;
 					}
@@ -1541,14 +1541,14 @@ char d3_UpdateObjectLighting(char* object);
 void d3_UpdateObjectShadowMaps(char* object);
 void d3_PrepareObjectMaterialClipPlane(char* object, char* context);
 
-extern int g_633494;
-extern int g_633498;
+extern int d3_FrameTestedObjectCount;
+extern int d3_FrameVisibleObjectCount;
 extern int d3_SineTableReady;
-extern int g_fc2dc4;
-extern int* g_fc2dc8;
-extern int g_fc7b60;
+extern int d3_FrameSubmittedVertexCount;
+extern int* d3_PolyListWritePtr;
+extern int d3_FrameSubmittedFaceCount;
 extern int g_fe73f8;
-extern int g_fe75b0;
+extern int d3_FrameVisibleVertexCount;
 
 /* ADDRESS: GOLD 0x0043a160 */
 /* ADDRESS: GOLDDE 0x0043a160 */
@@ -1565,12 +1565,12 @@ char d3_RenderSceneObject(char* object, void* context)
 	float depth;
 	float scale;
 
-	g_633494++;
+	d3_FrameTestedObjectCount++;
 	mesh = (char*) d3_SelectObjectLod((D3_OBJECT_VIEW_GOLD*) object);
 	if (mesh) {
 		bounds = *(char**) (object + 0x1ec);
-		g_fc7b60 += *(int*) (mesh + 0xc);
-		g_fc2dc4 += *(int*) (mesh + 8);
+		d3_FrameSubmittedFaceCount += *(int*) (mesh + 0xc);
+		d3_FrameSubmittedVertexCount += *(int*) (mesh + 8);
 		((OBJECT_STATE_BITS*) (object + 0x210))->mirrored = 0;
 		lod_changed = ((OBJECT_STATE_BITS*) (object + 0x210))->dirty;
 		((OBJECT_STATE_BITS*) (object + 0x210))->was_dirty = lod_changed;
@@ -1584,8 +1584,8 @@ char d3_RenderSceneObject(char* object, void* context)
 		}
 		mask = bounds[0x96d];
 		if (!(mask & 0x40)) {
-			g_fe75b0 += *(int*) (mesh + 8);
-			g_633498++;
+			d3_FrameVisibleVertexCount += *(int*) (mesh + 8);
+			d3_FrameVisibleObjectCount++;
 			sort_base = 1;
 			if (((OBJECT_STATE_BITS*) (object + 0x210))->lod_switched) {
 				*(char**) (object + 0x1cc) = mesh;
@@ -1608,7 +1608,7 @@ char d3_RenderSceneObject(char* object, void* context)
 					d3_FrameMaxDepth = depth;
 				}
 			}
-			if (((unsigned char) object[0x211] >> 2) & g_633450 & d3d_AppliedOptions.shadows & 1) {
+			if (((unsigned char) object[0x211] >> 2) & d3_HardwareRendering & d3d_AppliedOptions.shadows & 1) {
 				(*(unsigned int*) &d3s_ShadowsDrawn) = 0;
 				d3_UpdateObjectShadowMaps(object);
 				if ((*(unsigned int*) &d3s_ShadowsDrawn) > 0) {
@@ -1638,32 +1638,32 @@ char d3_RenderSceneObject(char* object, void* context)
 				d3_FrameUpdatedObjectCount += *(int*) (mesh + 8);
 				d3_UpdateObjectLighting(object);
 			}
-			d3_PrepareObjectMaterialClipPlane(object, g_fb9900);
+			d3_PrepareObjectMaterialClipPlane(object, d3_MirrorClipContext);
 			if (object == (char*) d3_FrameVertexCount || (unsigned char) mesh[0x190] < 0xff || (mesh[0x192] & 1)) {
 				sort_base = 0x4000;
 			}
-			count = g_fe73f8 - g_fc2dcc;
+			count = g_fe73f8 - d3_PolyListCount;
 			if (*(int*) (mesh + 0xc) < count) {
 				count = *(int*) (mesh + 0xc);
 			}
-			if (g_633450) {
+			if (d3_HardwareRendering) {
 				face = *(char**) (mesh + 4);
 				for (; count > 0; count--, face += 0x28) {
 					if (!(face[0x24] & 0x80)) {
 						continue;
 					}
 					resource = *(char**) (face + 0x14);
-					g_fc2dc8[1] = (int) face;
+					d3_PolyListWritePtr[1] = (int) face;
 					if (resource) {
-						*g_fc2dc8 = ((SCENE_RESOURCE*) resource - d3_TextureBank) + sort_base;
+						*d3_PolyListWritePtr = ((SCENE_RESOURCE*) resource - d3_TextureBank) + sort_base;
 						*(unsigned int*) (resource + 0x54) = d3_CurrentTick;
 					}
 					else {
-						*g_fc2dc8 = 0;
+						*d3_PolyListWritePtr = 0;
 					}
 					*(char**) (face + 0xc) = ((char*) d3_FrustumPlaneSets) + (face[0x24] & 0x3f) * 0x68;
-					g_fc2dc8 += 2;
-					g_fc2dcc++;
+					d3_PolyListWritePtr += 2;
+					d3_PolyListCount++;
 				}
 			}
 			else {
@@ -1672,7 +1672,7 @@ char d3_RenderSceneObject(char* object, void* context)
 					if (!(face[0x24] & 0x80)) {
 						continue;
 					}
-					g_fc2dc8[1] = (int) face;
+					d3_PolyListWritePtr[1] = (int) face;
 					depth = *(float*) (*(char**) face + 8);
 					if (depth < *(float*) (*(char**) (face + 4) + 8)) {
 						depth = *(float*) (*(char**) (face + 4) + 8);
@@ -1681,20 +1681,20 @@ char d3_RenderSceneObject(char* object, void* context)
 						depth = *(float*) (*(char**) (face + 8) + 8);
 					}
 					scale = d3_InvViewportZFar * 16777216.0f;
-					d3_FloatToInt(g_fc2dc8, scale * depth * 3.0f);
+					d3_FloatToInt(d3_PolyListWritePtr, scale * depth * 3.0f);
 					resource = *(char**) (face + 0x14);
 					if (resource) {
 						*(unsigned int*) (resource + 0x54) = d3_CurrentTick;
 					}
 					*(char**) (face + 0xc) = ((char*) d3_FrustumPlaneSets) + (face[0x24] & 0x3f) * 0x68;
-					g_fc2dc8 += 2;
-					g_fc2dcc++;
+					d3_PolyListWritePtr += 2;
+					d3_PolyListCount++;
 				}
 			}
 			return 1;
 		}
 		if ((((unsigned char) object[0x213] >> 1) | lod_changed) & ((unsigned char) object[0x211] >> 2) &
-			d3d_AppliedOptions.shadows & g_633450 & 1) {
+			d3d_AppliedOptions.shadows & d3_HardwareRendering & 1) {
 			(*(unsigned int*) &d3s_ShadowsDrawn) = 0;
 			if (lod_changed) {
 				d3_ProjectNodeShadows(object);
@@ -1977,7 +1977,7 @@ void d3_SetFog(float fog_start, float fog_end, int fog_color)
 {
 	char on;
 
-	if (g_633450 == 0 || !d3d_UsedCard.info.vertexFog) {
+	if (d3_HardwareRendering == 0 || !d3d_UsedCard.info.vertexFog) {
 		return;
 	}
 	if (fog_start < fog_end) {
@@ -2078,7 +2078,7 @@ void d3_RenderSortedTrianglesSW(void)
 
 	d3_TextureSwitchCount = 0;
 	dd_LockDrawingBufferWithWait();
-	for (i = g_fc2dcc - 1; i >= 0; i--) {
+	for (i = d3_PolyListCount - 1; i >= 0; i--) {
 		mode = 4;
 		triangle = g_fc2de0[i].triangle;
 		environment = 0;
@@ -2680,22 +2680,22 @@ extern int d3_SoftwareVertexCount;
 /* ADDRESS: GOLDDE 0x0043b600 */
 void d3_FlushRenderQueues(void)
 {
-	unsigned char flag = g_633450;
+	unsigned char flag = d3_HardwareRendering;
 
 	d3_SoftwareVertexCount = 0;
 	if (flag != 0) {
-		d3_RadixSortRenderEntries(g_fc2dcc, 1);
+		d3_RadixSortRenderEntries(d3_PolyListCount, 1);
 		d3_RenderSortedTrianglesHW();
 	}
 	else {
-		d3_RadixSortRenderEntries(g_fc2dcc, 0);
+		d3_RadixSortRenderEntries(d3_PolyListCount, 0);
 		d3_RenderSortedTrianglesSW();
 	}
-	g_fc2dcc = 0;
-	g_fc7b60 = 0;
-	g_fc2dc4 = 0;
-	g_fe75b0 = 0;
-	g_fc2dc8 = (int*) g_fc2de0;
+	d3_PolyListCount = 0;
+	d3_FrameSubmittedFaceCount = 0;
+	d3_FrameSubmittedVertexCount = 0;
+	d3_FrameVisibleVertexCount = 0;
+	d3_PolyListWritePtr = (int*) g_fc2de0;
 }
 #endif
 
@@ -2998,7 +2998,7 @@ void d3_SetObjectEulerRotation(int object, int x, int y, int z)
 extern int d3_ViewportBottomFixed16;
 extern char g_631222;
 extern char g_631223;
-extern float g_fc2ddc;
+extern float d3_ViewportAspectScale;
 
 void d3d_SetViewportProjection(float, float, float, float, float, float);
 void d3_UpdateViewFrustum(void);
@@ -3047,7 +3047,7 @@ void d3_SetViewport(float w, float h, float x, float y, float znear, float zfar,
 	}
 	d3_ViewportX = x;
 	d3_ViewportY = y;
-	g_fc2ddc = 1.0f;
+	d3_ViewportAspectScale = 1.0f;
 	d3_ProjectionScaleY = dist * -1.0f;
 	d3_ProjectionDist = dist;
 	d3_UpdateViewFrustum();
@@ -3138,10 +3138,10 @@ void d3_SetHardwareRendering(int enabled)
 	unsigned int old;
 	unsigned char active;
 
-	old = *(unsigned int*) &g_633450 & 255;
+	old = *(unsigned int*) &d3_HardwareRendering & 255;
 	if (d3_HardwareAvailable != 0 && enabled != 0) {
 		active = d3_Initialized;
-		g_633450 = 1;
+		d3_HardwareRendering = 1;
 		if (active != 0) {
 			d3_TraverseSceneObjects(*(char**) &d3_ActiveScene, 0, 0x40, (void (*)(char*)) d3_CleanupObjectAuxSlots);
 		}
@@ -3151,9 +3151,9 @@ void d3_SetHardwareRendering(int enabled)
 		}
 	}
 	else {
-		g_633450 = 0;
+		d3_HardwareRendering = 0;
 	}
-	if (old != (*(unsigned int*) &g_633450 & 255) && d3_Initialized != 0) {
+	if (old != (*(unsigned int*) &d3_HardwareRendering & 255) && d3_Initialized != 0) {
 		d3_InvalidateSceneRenderCache(0);
 		d3_ReloadAllTextures(1, 0);
 		UpdateSceneLighting(1);
@@ -3378,8 +3378,8 @@ char d3_Init(D3C_52_D3_INIT_CONFIG* cfg, int window, int instance)
 	*(void**) ((char*) d3_SoftwareRasterizers + 0x14) = (void*) d2_NoOp;
 	d3_PolyList1 = m_alloc(d3_InitConfig.polyCount * 8, "d3:PolyList1");
 	d3_PolyList2 = m_alloc(d3_InitConfig.polyCount * 8, "d3:PolyList2");
-	*(void**) &g_fc2dc8 = d3_PolyList1;
-	g_fc2dcc = 0;
+	*(void**) &d3_PolyListWritePtr = d3_PolyList1;
+	d3_PolyListCount = 0;
 	*(unsigned char*) ((char*) d3_SceneRootSentinel + 0x213) |= 8;
 	*(unsigned char*) ((char*) &d3_SceneObjectHeadSentinel + 0x213) |= 8;
 	d3_InitSceneObject((char*) &d3_SceneObjectHeadSentinel);
@@ -3832,10 +3832,10 @@ void d3_Shutdown(void)
 	while ((temp = g_fc26e0) != &g_fe7440) {
 		d3_ReleaseAnim(temp, 1);
 	}
-	if (*(int*) g_fb9900 != 0 && (temp = (char*) g_fb9908) != 0) {
+	if (*(int*) d3_MirrorClipContext != 0 && (temp = (char*) g_fb9908) != 0) {
 		m_FreeTracked(temp);
 		g_fb9908 = 0;
-		*(int*) g_fb9900 = 0;
+		*(int*) d3_MirrorClipContext = 0;
 		g_fb9904 = 0;
 	}
 	m_FreeTracked(g_fc2de0);
@@ -4130,12 +4130,12 @@ void d3_CleanupObjectResources(D3_OBJECT_VIEW_GOLD* o)
 		return;
 	}
 	scene = o->f_208;
-	if (*(char**) g_fb9900 == ((char*) o)) {
+	if (*(char**) d3_MirrorClipContext == ((char*) o)) {
 		if (d3_SceneResourceTable != 0) {
 			m_FreeTracked(d3_SceneResourceTable);
 			d3_SceneResourceTable = 0;
 		}
-		*(char**) g_fb9900 = 0;
+		*(char**) d3_MirrorClipContext = 0;
 		d3_SceneResourceCount = 0;
 	}
 	if (o->f_218.s32 == 1 && o->f_21c != 1) {
@@ -4197,7 +4197,7 @@ typedef void (*dispose_fn_4398d0)(char* obj);
 extern int d3_SceneResourceCount;
 extern void* d3_SceneResourceTable;
 extern char d3_Universes[64][992];
-extern char g_fb9900[];
+extern char d3_MirrorClipContext[];
 
 void d3_SelectSceneContext(int a, int b);
 void d3_FreeObjectAnimation(char* obj);
@@ -4241,13 +4241,13 @@ void d3_DisposeObject(D3_OBJECT_VIEW_GOLD* obj)
 	if (obj->f_218.s32 == 1 && obj->f_21c != 1) {
 		obj->f_218.s32 = obj->f_21c;
 	}
-	if (*(char**) g_fb9900 == ((char*) obj)) {
+	if (*(char**) d3_MirrorClipContext == ((char*) obj)) {
 		p = *(char**) &d3_SceneResourceTable;
 		if (p != 0) {
 			m_FreeTracked(p);
 			d3_SceneResourceTable = 0;
 		}
-		*(void**) g_fb9900 = 0;
+		*(void**) d3_MirrorClipContext = 0;
 		*(void**) &d3_SceneResourceCount = 0;
 	}
 	for (p = *(char**) (u + 0xa4); p != (char*) d3_SceneRenderListTailSentinel; p = next) {
@@ -6167,11 +6167,11 @@ void d3_UpdateSceneOverlayObjects(void);
 void d3_FlushRenderQueues(void);
 
 extern unsigned char d3_MirrorRenderFlags;
-extern void* g_63344c;
+extern void* d3_MirrorObject;
 extern unsigned int g_6334a0;
 extern int g_633b08;
 extern float g_fc5338;
-extern int g_633488, g_633478, d3_LastFrameTextureBytes;
+extern int d3_LastFrameVisibleVertexCount, d3_LastFrameShadowFaceCount, d3_LastFrameTextureBytes;
 extern int d3_FrameTextureBytes;
 /* ADDRESS: GOLD 0x0043e200 */
 /* ADDRESS: GOLDDE 0x0043e200 */
@@ -6189,7 +6189,7 @@ void d3_RenderScene(unsigned int pass, int overlay)
 	if (!d3_Initialized || d3_SceneRenderLock || !d3_ActiveCamera) {
 		return;
 	}
-	hardware = g_633450;
+	hardware = d3_HardwareRendering;
 	d3_SceneRenderLock = 1;
 	if (hardware) {
 		((void (*)(void*)) d3_ClearViewport)(d3_ViewportRect);
@@ -6219,10 +6219,10 @@ void d3_RenderScene(unsigned int pass, int overlay)
 		}
 		d3_RenderFloor((FLOOR*) d3_CurrentFloor, overlay);
 	}
-	g_63344c = 0;
+	d3_MirrorObject = 0;
 	d3_CollectFlaggedObjects();
-	g_633498 = 0;
-	g_633494 = 0;
+	d3_FrameVisibleObjectCount = 0;
+	d3_FrameTestedObjectCount = 0;
 	d3_VisitSceneObjects((char*) d3_ActiveScene, 0, pass, d3_RenderSceneObject, 0);
 	object = g_633448;
 	if (*(int*) (*(char**) (object + 0x1ec) + 0x100) > 0 && d3d_AppliedOptions.shadows) {
@@ -6242,18 +6242,18 @@ void d3_RenderScene(unsigned int pass, int overlay)
 	if ((unsigned char) overlay) {
 		d3_UpdateSceneOverlayObjects();
 	}
-	if (d3d_AppliedOptions.mirrors == 1 && g_63344c && g_fb9904 && g_fb9908 && (d3_MirrorRenderFlags & 1)) {
-		d3_VisitSceneObjects((char*) d3_ActiveScene, 0, pass, d3_RenderMirroredObject, g_fb9900);
+	if (d3d_AppliedOptions.mirrors == 1 && d3_MirrorObject && g_fb9904 && g_fb9908 && (d3_MirrorRenderFlags & 1)) {
+		d3_VisitSceneObjects((char*) d3_ActiveScene, 0, pass, d3_RenderMirroredObject, d3_MirrorClipContext);
 	}
 	if (d3_FrameMinDepth == 10000000000.0f) {
 		d3_FrameMinDepth = 0.0f;
 	}
-	d3_LastRenderedFaceCount = g_fc2dcc;
-	g_633488 = g_fe75b0;
-	d3_LastFrameFaceCount = g_fc7b60;
-	d3_LastFrameVertexCount = g_fc2dc4;
+	d3_LastRenderedFaceCount = d3_PolyListCount;
+	d3_LastFrameVisibleVertexCount = d3_FrameVisibleVertexCount;
+	d3_LastFrameFaceCount = d3_FrameSubmittedFaceCount;
+	d3_LastFrameVertexCount = d3_FrameSubmittedVertexCount;
 	object = *(char**) ((char*) g_633448 + 0x1cc);
-	g_633478 = *(int*) (object + 0xc);
+	d3_LastFrameShadowFaceCount = *(int*) (object + 0xc);
 	d3_FlushRenderQueues();
 	d3_LastFrameTextureBytes = d3_FrameTextureBytes;
 	d3_LastFramePolyCount = d3_TextureSwitchCount;

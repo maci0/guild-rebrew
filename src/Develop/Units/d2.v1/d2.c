@@ -78,7 +78,7 @@ int d2_ResourceCount = 0;
 int d2_ResourceCacheBytes = 0;
 int d2_ScreenSurface = 0;
 #ifdef REBREW_GOLD
-void* g_6ed928 = 0;
+void* d2_FrontSurface = 0;
 char* d2_GoldUiDrawingSurface = 0;
 D2_SURFACE* d2_WhiteSurface = 0;
 #endif
@@ -183,7 +183,7 @@ void d2_ReleaseSurface(void* o);
 #if defined(REBREW_GOLD)
 extern int g_f8f3a0[];
 extern int g_fa5d20[];
-extern void* g_6ed928;
+extern void* d2_FrontSurface;
 extern char* d2_GoldUiDrawingSurface;
 extern void* g_6ed930;
 extern void* g_6ed994;
@@ -633,9 +633,9 @@ void vfs_ShutdownResources(void)
 		d2_ReleaseSurface((void*) d2_ScreenSurface);
 		d2_ScreenSurface = 0;
 	}
-	if (g_6ed928 != 0) {
-		d2_ReleaseSurface(g_6ed928);
-		g_6ed928 = 0;
+	if (d2_FrontSurface != 0) {
+		d2_ReleaseSurface(d2_FrontSurface);
+		d2_FrontSurface = 0;
 	}
 	if (g_6ed930 != 0) {
 		d2_ReleaseSurface(g_6ed930);
@@ -11827,8 +11827,8 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 	descriptor[1] = d3_ScreenWidth;
 	descriptor[2] = d3_ScreenHeight;
 	descriptor[8] = g_631210;
-	g_6ed928 = (void*) d2_CreateSurface(descriptor, 6);
-	if (g_6ed928 == 0) {
+	d2_FrontSurface = (void*) d2_CreateSurface(descriptor, 6);
+	if (d2_FrontSurface == 0) {
 		return 0;
 	}
 	d2_QuerySurfaceDesc((char*) d2_ScreenSurface, screen_info);

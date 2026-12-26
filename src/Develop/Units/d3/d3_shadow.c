@@ -660,7 +660,7 @@ void d3_TransformDirection(char*, float*, D3_SHADOW_PROJ_VEC4*);
 unsigned char d3_TestBoxAgainstFrustum(float*, int, int);
 extern int d3s_ShadowsDrawn;
 extern void* dd_LockedPixels;
-extern unsigned char g_633450;
+extern unsigned char d3_HardwareRendering;
 
 #if defined(REBREW_GOLD)
 void dd_FillSurfaceRect(int surf, int a, int b);
@@ -2290,7 +2290,7 @@ void d3_RenderObjectShadowMap(
 		v[4] = (v[0] - minX) * scaleX;
 		v[5] = (v[2] - minZ) * scaleZ;
 	}
-	if (*(int*) (tex + 0x60) == 0 && g_633450 != 0) {
+	if (*(int*) (tex + 0x60) == 0 && d3_HardwareRendering != 0) {
 		((void (*)(int, int, char*)) d3_AcquireCachedSurface)(tex, 2, (char*) d3_ShadowPalette);
 	}
 	if (*(int*) (tex + 0x60) != 0) {

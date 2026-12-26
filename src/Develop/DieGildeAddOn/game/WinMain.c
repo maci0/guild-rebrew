@@ -98,8 +98,8 @@ extern char main_CmdLineScenario[64];
 extern char d2_MenuPlayerSetup[];
 
 extern ScreenSize main_ScreenSizes[3];
-extern int g_7747ec;              /* 0x007747ec */
-extern char nt_ServerDllDir[260]; /* 0x007e25e0 */
+extern int main_SkipMenuQuickStartFlag; /* 0x007747ec */
+extern char nt_ServerDllDir[260];       /* 0x007e25e0 */
 
 /* ADDRESS: GOLDTL 0x00544c50 */
 /* ADDRESS: GOLDDETL 0x0052b320 */
@@ -263,7 +263,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, char* command, int sh
 	}
 
 	do {
-		if (g_7747ec == 0 && server == 0) {
+		if (main_SkipMenuQuickStartFlag == 0 && server == 0) {
 			main_Menue();
 			if (main_PendingGfxApply != 0) {
 				main_ShutdownSubsystems();
@@ -276,7 +276,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, char* command, int sh
 				main_PumpWindowMessages();
 			}
 		}
-		else if (g_7747ec != 0) {
+		else if (main_SkipMenuQuickStartFlag != 0) {
 			Rec6 r;
 
 			n = 0x38;
@@ -315,7 +315,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, char* command, int sh
 				main_RunGameLoop(0);
 			} while (main_QuitAppFlag != 0);
 		}
-		if (g_7747ec != 0 || server != 0) {
+		if (main_SkipMenuQuickStartFlag != 0 || server != 0) {
 			main_QuitRequested = 1;
 		}
 		d2_DialogCloseRequested = 0;

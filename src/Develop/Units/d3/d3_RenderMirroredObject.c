@@ -8,8 +8,8 @@ void* m_alloc(int size, char* tag);
 void m_FreeTracked(void* block);
 unsigned char d3_IsMirroredObjectVisible(char* object, char* context);
 
-extern int* g_fc2dc8;
-extern int g_fc2dcc;
+extern int* d3_PolyListWritePtr;
+extern int d3_PolyListCount;
 extern int g_fe73f8;
 
 /* SIZE 0x50 */
@@ -209,7 +209,7 @@ char d3_RenderMirroredObject(char* object, char* context)
 				d3_FrameMaxDepth = max(d3_FrameMaxDepth, to->z);
 			}
 		}
-		count = g_fe73f8 - g_fc2dcc;
+		count = g_fe73f8 - d3_PolyListCount;
 		if (*(int*) (mesh + 0xc) < count) {
 			count = *(int*) (mesh + 0xc);
 		}
@@ -230,17 +230,17 @@ char d3_RenderMirroredObject(char* object, char* context)
 										(a->screen_y - face->vertices[1]->screen_y) * (a->screen_x - c->screen_x))) {
 				continue;
 			}
-			g_fc2dc8[1] = (int) face;
+			d3_PolyListWritePtr[1] = (int) face;
 			if (resource) {
-				*g_fc2dc8 = resource - d3_TextureBank + 1;
+				*d3_PolyListWritePtr = resource - d3_TextureBank + 1;
 				*(unsigned int*) &resource->pad54[0] = d3_CurrentTick;
 			}
 			else {
-				*g_fc2dc8 = 0;
+				*d3_PolyListWritePtr = 0;
 			}
 			face->material = *(int*) (context + 8);
-			g_fc2dc8 += 2;
-			g_fc2dcc++;
+			d3_PolyListWritePtr += 2;
+			d3_PolyListCount++;
 		}
 	}
 	return 1;

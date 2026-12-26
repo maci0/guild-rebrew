@@ -91,8 +91,8 @@ extern unsigned char ls_SaveSlotIndex;
 extern int main_MultiplayerSyncGateFlag;
 extern int gm_BonusStartEnabled;
 extern int main_PostInitMenuFlag;
-extern int g_7f3a30;
-extern int g_7f3a34;
+extern int ls_LoadedBuildingId;
+extern int ls_LoadedObjectId;
 extern int d2_SceneOverlayModalCount;
 extern int main_RoundEndRequested;
 extern int ai_SysMessageRoundFlag;
@@ -3060,9 +3060,9 @@ void main_RunGameLoop(int skipBuildingInit)
 	);
 	if (gm_ClientModeFlags & 2) {
 		gm_UpdateWeatherAndSky(&gm_GameTime, 0);
-		if (g_7f3a30 != -1) {
-			base = (void*) gm_SearchTable67(g_7f3a30);
-			x = gm_FindRecordById(g_7f3a34);
+		if (ls_LoadedBuildingId != -1) {
+			base = (void*) gm_SearchTable67(ls_LoadedBuildingId);
+			x = gm_FindRecordById(ls_LoadedObjectId);
 			d2_SceneOverlayModalCount = 2;
 			if ((base) && (x != 0)) {
 				init_LoadObjektScene(*(unsigned short*) x);

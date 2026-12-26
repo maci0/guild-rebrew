@@ -73,7 +73,7 @@ typedef struct D3_QUEUE_ENTRY {
 	D3_QUEUE_TRIANGLE* triangle;
 } D3_QUEUE_ENTRY;
 
-extern int g_fc2dcc;
+extern int d3_PolyListCount;
 extern D3_QUEUE_ENTRY* g_fc2de0;
 extern int d3_TextureSwitchCount;
 extern int d3_ClippedTriangleCount;

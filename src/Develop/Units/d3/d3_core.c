@@ -190,7 +190,7 @@ void d3_RenderSortedTrianglesHW(void)
 	limit -= 0x80;
 	next = (D3_SCREEN_VERTEX*) buffer;
 	count = 0;
-	for (i = 0; i < g_fc2dcc; i++) {
+	for (i = 0; i < d3_PolyListCount; i++) {
 		triangle = g_fc2de0[i].triangle;
 		planes = triangle->planes;
 		triangle_uv = triangle->uv;

@@ -118,7 +118,7 @@ extern int d3e_EventHandlerResolver;
 extern char g_7e25a0[];
 
 #if defined(REBREW_GOLD)
-extern unsigned char g_633450;
+extern unsigned char d3_HardwareRendering;
 extern char* d2_GoldUiDrawingSurface;
 extern char g_75e760[];
 
@@ -539,7 +539,7 @@ LRESULT CALLBACK main_WindowProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lPa
 			}
 			while (!dd_RestoreAllSurfacesIfActive()) {
 			}
-			while (g_633450 && !main_ReturnTrue8000()) {
+			while (d3_HardwareRendering && !main_ReturnTrue8000()) {
 			}
 			d2_FlushDirtyRects();
 			if (d2_LockSurface((char*) d2_ScreenSurface)) {

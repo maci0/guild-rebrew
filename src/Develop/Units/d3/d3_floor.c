@@ -581,11 +581,11 @@ extern char str_empty[];
 #if defined(REBREW_GOLD)
 char* vfs_BuildDirPath(void* directory, void* root, char* path);
 extern D3_CLIP_PLANE_SET d3_FrustumPlaneSets[64];
-extern volatile float g_fc294c;
-extern int* g_fc2dc8;
-extern int g_fc2dc4;
-extern int g_fc7b60;
-extern int g_fe75b0;
+extern volatile float d3_FogVertexDistSquared;
+extern int* d3_PolyListWritePtr;
+extern int d3_FrameSubmittedVertexCount;
+extern int d3_FrameSubmittedFaceCount;
+extern int d3_FrameVisibleVertexCount;
 extern int g_fe73f8;
 #endif
 extern VECTOR3 d3_SceneLightingVec;
@@ -609,7 +609,7 @@ unsigned char d3_TestBoxAgainstFrustum(float* box, float* pmin, float* pmax);
 
 #if defined(REBREW_GOLD)
 float* d3_BuildFloorChunkBounds(char* floor, char* chunk, int gridX, int gridY);
-extern unsigned char g_633450;
+extern unsigned char d3_HardwareRendering;
 void d3_UpdateAnimatedFloorMaterials(unsigned int animation_time, unsigned int material_count, char* material);
 char* d3_EnsureTextureSurface(char* texture);
 void* d3_LockSurface(void* surface, unsigned int flags);
@@ -5976,9 +5976,9 @@ void d3_PrepareFloorWaterBatch(D3_FLOOR_GOLD* floor, D3_FLOOR_CHUNK* chunk)
 				fog = vertex->z;
 				scale = vertex->y;
 				intensity = vertex->x;
-				g_fc294c = intensity * intensity + scale * scale + fog * fog;
-				if (g_fc294c > d3_FogStartSquared) {
-					fog = (sqrt(g_fc294c) - d3_FogStart) * d3_FogInvRange;
+				d3_FogVertexDistSquared = intensity * intensity + scale * scale + fog * fog;
+				if (d3_FogVertexDistSquared > d3_FogStartSquared) {
+					fog = (sqrt(d3_FogVertexDistSquared) - d3_FogStart) * d3_FogInvRange;
 					if (255.0 < fog) {
 						fog = 255.0;
 					}
@@ -6002,29 +6002,29 @@ void d3_PrepareFloorWaterBatch(D3_FLOOR_GOLD* floor, D3_FLOOR_CHUNK* chunk)
 			}
 		}
 	}
-	g_fc7b60 += face_count;
-	g_fc2dc4 += count;
-	g_fe75b0 += count;
-	limit = ((face_count) < (g_fe73f8 - g_fc2dcc) ? (face_count) : (g_fe73f8 - g_fc2dcc));
+	d3_FrameSubmittedFaceCount += face_count;
+	d3_FrameSubmittedVertexCount += count;
+	d3_FrameVisibleVertexCount += count;
+	limit = ((face_count) < (g_fe73f8 - d3_PolyListCount) ? (face_count) : (g_fe73f8 - d3_PolyListCount));
 	face = chunk->water_faces;
 	for (i = 0; i < limit; i++, face++) {
 		if (face->flags & 0x80) {
 			material = (D3_FLOOR_MATERIAL*) floor->waterRegions.p + face->material;
 			texture = (char*) material->active_texture;
-			g_fc2dc8[1] = (int) face;
+			d3_PolyListWritePtr[1] = (int) face;
 			if (texture != 0) {
-				g_fc2dc8[0] = ((SCENE_RESOURCE*) texture - d3_TextureBank) + 1;
+				d3_PolyListWritePtr[0] = ((SCENE_RESOURCE*) texture - d3_TextureBank) + 1;
 				*(unsigned int*) (texture + 0x54) = d3_CurrentTick;
 			}
 			else {
-				g_fc2dc8[0] = 0;
+				d3_PolyListWritePtr[0] = 0;
 			}
 			face->texture = texture;
 			face->clip_planes = clip_planes;
 			face->u_scroll = material->u_scroll;
 			face->v_scroll = material->v_scroll;
-			g_fc2dc8 += 2;
-			g_fc2dcc++;
+			d3_PolyListWritePtr += 2;
+			d3_PolyListCount++;
 		}
 	}
 }
@@ -6219,7 +6219,7 @@ void d3_RenderFloor(FLOOR* floor, unsigned char animate)
 	D3_FLOOR_SPLIT* split;
 	D3_CLIP_PLANE_SET* clip_planes;
 
-	if (g_633450 == 0 || d3_ActiveCamera == 0) {
+	if (d3_HardwareRendering == 0 || d3_ActiveCamera == 0) {
 		return;
 	}
 	span = floor->span;
@@ -6739,9 +6739,10 @@ void d3_RenderFloor(FLOOR* floor, unsigned char animate)
 							u += d3_ViewportCenterY;
 							vertex->screen_y = u;
 							vertex->inverse_z = height;
-							g_fc294c = vertex->x * vertex->x + vertex->y * vertex->y + vertex->z * vertex->z;
-							if (g_fc294c > d3_FogStartSquared) {
-								fog = (sqrt(g_fc294c) - d3_FogStart) * d3_FogInvRange;
+							d3_FogVertexDistSquared =
+								vertex->x * vertex->x + vertex->y * vertex->y + vertex->z * vertex->z;
+							if (d3_FogVertexDistSquared > d3_FogStartSquared) {
+								fog = (sqrt(d3_FogVertexDistSquared) - d3_FogStart) * d3_FogInvRange;
 								if (255.0 < fog) {
 									fog = 255.0;
 								}
@@ -6807,10 +6808,10 @@ void d3_RenderFloor(FLOOR* floor, unsigned char animate)
 			clip_planes = (D3_CLIP_PLANE_SET*) &d3_FrustumPlaneSets[chunk->clip_mask & 0x3f];
 			face_count = chunk->face_count;
 			count = chunk->vertex_count;
-			g_fc7b60 += face_count;
-			g_fc2dc4 += count;
-			g_fe75b0 += count;
-			count = g_fe73f8 - g_fc2dcc;
+			d3_FrameSubmittedFaceCount += face_count;
+			d3_FrameSubmittedVertexCount += count;
+			d3_FrameVisibleVertexCount += count;
+			count = g_fe73f8 - d3_PolyListCount;
 			if (face_count < count) {
 				count = face_count;
 			}
@@ -6836,17 +6837,17 @@ void d3_RenderFloor(FLOOR* floor, unsigned char animate)
 							}
 						}
 					}
-					g_fc2dc8[1] = (int) face;
+					d3_PolyListWritePtr[1] = (int) face;
 					if (texture != 0) {
-						g_fc2dc8[0] = ((SCENE_RESOURCE*) texture - d3_TextureBank) + 1;
+						d3_PolyListWritePtr[0] = ((SCENE_RESOURCE*) texture - d3_TextureBank) + 1;
 						*(unsigned int*) (texture + 0x54) = d3_CurrentTick;
 					}
 					else {
-						g_fc2dc8[0] = 0;
+						d3_PolyListWritePtr[0] = 0;
 					}
 					face->clip_planes = clip_planes;
-					g_fc2dc8 += 2;
-					g_fc2dcc++;
+					d3_PolyListWritePtr += 2;
+					d3_PolyListCount++;
 				}
 			}
 			d3_PrepareFloorWaterBatch((D3_FLOOR_GOLD*) floor, chunk);
@@ -6877,7 +6878,7 @@ int d3_BuildFloorTileTextures(D3_FLOOR_GOLD* floor)
 	void* buffer;
 
 	created = 0;
-	if (g_633450 == 0 || *(int*) &d3_ActiveCamera == 0) {
+	if (d3_HardwareRendering == 0 || *(int*) &d3_ActiveCamera == 0) {
 		return 0;
 	}
 	size = floor->floorCellSpan.u32;

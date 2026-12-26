@@ -753,7 +753,7 @@ int gv_ActivateSection(uchar*);
 uint ahm_ExAllocAlchemist(void*);
 int ahm_ApplyColorComponent(char*, char*);
 int ahm_AllocateEntitySlot(int obj, int tgt, int src);
-extern char g_774988[];
+extern char cm_SaveRequestTitle[];
 extern int cm_NextCrimeId;
 int cm_ChkMoveCredits();
 int cm_ChkSellObjekt();
@@ -10543,7 +10543,7 @@ int cm_ExSysMessage(char* pkt, char* out)
 				n = 0;
 				do {
 					c = ((char*) &packet)[0x15 + n];
-					g_774988[n] = c;
+					cm_SaveRequestTitle[n] = c;
 					n++;
 				} while (c != 0);
 			}

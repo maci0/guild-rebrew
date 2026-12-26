@@ -45,7 +45,7 @@ typedef struct ClipContext {
 	ClipFlags flags;
 } ClipContext;
 
-extern void* g_63344c;
+extern void* d3_MirrorObject;
 extern char* g_fc2dec;
 
 void m_FreeTracked(void*);
@@ -75,7 +75,7 @@ Object* d3_PrepareObjectMaterialClipPlane(Object* object, ClipContext* context)
 		goto done;
 	}
 	model = mesh->model;
-	if (model == 0 || g_63344c != 0) {
+	if (model == 0 || d3_MirrorObject != 0) {
 		goto done;
 	}
 
@@ -138,7 +138,7 @@ found_material:
 		}
 	}
 	if (context->buffer != 0) {
-		return g_63344c = object;
+		return d3_MirrorObject = object;
 	}
 done:;
 }

@@ -162,7 +162,7 @@ extern int g_f8a0e0;
 extern int g_f8a0a0;
 extern int g_f8a0a4;
 #elif !defined(REBREW_SERVER)
-extern int g_100e724;
+extern int ai_ArmorGoodsId1;
 #endif
 
 #if !defined(REBREW_SERVER)
@@ -278,7 +278,7 @@ int ai_InitContextAndGoodsLists(void)
 	ai_WeaponGoodsId3 = 0x172;
 	ai_WeaponGoodsId4 = 0x16e;
 	ai_ArmorGoodsIds[0] = 0x174;
-	g_100e724 = 0x176;
+	ai_ArmorGoodsId1 = 0x176;
 	ai_ArmorGoodsId2 = 0x15e;
 	ai_ArmorGoodsId3 = 0x160;
 	return 1;

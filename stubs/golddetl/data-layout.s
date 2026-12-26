@@ -236,7 +236,7 @@ VAR _main_IntroMovieHandle, 0x71d8f4
 VAR _main_NetworkModeGateFlag, 0x71d900
 VAR _main_IniTextureDivider, 0x71d904
 VAR _gm_TradeRouteInitGateFlag, 0x71d908
-VAR _g_7747ec, 0x71d90c
+VAR _main_SkipMenuQuickStartFlag, 0x71d90c
 VAR _he_Event0x85Enabled, 0x71d910
 VAR _gm_BonusStartEnabled, 0x71d918
 VAR _main_PostInitMenuFlag, 0x71d91c
@@ -276,7 +276,7 @@ VAR _gm_RoundSummaryShown, 0x71da98
 VAR _gm_GameSessionRunning, 0x71da9c
 VAR _cm_SaveRequestSlot, 0x71daa0
 VAR _ls_NetworkSaveRequest, 0x71daa0
-VAR _g_774988, 0x71daa8
+VAR _cm_SaveRequestTitle, 0x71daa8
 VAR _d2_SceneLoadProgressLastPct, 0x71dae8
 VAR _gm_BookSceneModelId, 0x71daec
 VAR _he_TradeCartSearchList, 0x71db10
@@ -399,8 +399,8 @@ VAR _sv_SelectionClearedFlag, 0x7924dc
 VAR _ls_SavePreviewPixels, 0x7924e0
 VAR _ls_LoadedHeaderVersion, 0x79bae0
 VAR _ls_LoadedHeaderFlags, 0x79bae4
-VAR _g_7f3a30, 0x79bb50
-VAR _g_7f3a34, 0x79bb54
+VAR _ls_LoadedBuildingId, 0x79bb50
+VAR _ls_LoadedObjectId, 0x79bb54
 VAR _ls_LoadedDifficultyLevel, 0x79bb78
 VAR _ls_LoadedHeaderTitle, 0x79bb7c
 VAR _ls_NetSavePeerChecksums, 0x79bbe0
@@ -618,7 +618,7 @@ VAR _ai_EvaluatedMeisterOwner, 0xfb576c
 VAR _ai_EvaluatedMeisterBudget, 0xfb5770
 VAR _ai_MeisterHelperCount, 0xfb5774
 VAR _ai_ArmorGoodsIds, 0xfb6260
-VAR _g_100e724, 0xfb6264
+VAR _ai_ArmorGoodsId1, 0xfb6264
 VAR _g_100e74c, 0xfb628c
 VAR _dword_100f1dc, 0xfb66d4
 VAR _g_100f1e8, 0xfb66e0

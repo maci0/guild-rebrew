@@ -538,12 +538,12 @@ void d3_ClearViewport(void*);
 void d3_ClearSoftwareViewport(void*, unsigned char, unsigned char, unsigned char);
 void d3_FreeObjectLightNodes(void);
 void* d3sm_CreateMap(int, int, int);
-extern unsigned char g_633450;
-extern int g_fb9900;
+extern unsigned char d3_HardwareRendering;
+extern int d3_MirrorClipContext;
 extern int g_fb9904;
 extern int g_fb9908;
 extern int g_6334a0;
-extern int g_fc2dc8;
+extern int d3_PolyListWritePtr;
 extern char d3_GoldInitialized;
 extern unsigned char g_631222;
 extern int g_fc2930[4];
@@ -1280,7 +1280,7 @@ char d3_InitializeSceneLevel(D3_UNIVERSE_VIEW_GOLD* level)
 	level->f_80 = level->f_84 = level->f_88 = camera;
 	level->f_a4 = ((void*) d3_SceneRenderListTailSentinel);
 	level->f_a8 = (void*) d3_SceneRenderListHeadSentinel;
-	glow = *(char*) &g_633450;
+	glow = *(char*) &d3_HardwareRendering;
 	level->f_3d8 = 0;
 	level->f_3dc = glow;
 	*(int*) (((char*) level) + 0xbc) = 0x43480000;
@@ -1553,10 +1553,10 @@ char d3_SelectSceneContext(int index, char force)
 	}
 	if (index != d3_CurrentContextIndex) {
 #ifdef REBREW_GOLD
-		if (!force && g_fb9900 != 0 && g_fb9908 != 0) {
+		if (!force && d3_MirrorClipContext != 0 && g_fb9908 != 0) {
 			m_FreeTracked((void*) g_fb9908);
 			g_fb9908 = 0;
-			g_fb9900 = 0;
+			d3_MirrorClipContext = 0;
 			g_fb9904 = 0;
 		}
 		((SceneCtx4432d0*) d3_Universes)[d3_CurrentContextIndex].f80 =
@@ -1676,7 +1676,7 @@ char d3_SelectSceneContext(int index, char force)
 		((SceneCtx4432d0*) d3_Universes)[d3_CurrentContextIndex].f3cc = d3_SceneFogMode;
 		((SceneCtx4432d0*) d3_Universes)[d3_CurrentContextIndex].f3d0 = d3_SceneFogFlags;
 #ifdef REBREW_GOLD
-		((SceneCtx4432d0*) d3_Universes)[d3_CurrentContextIndex].f3dc = g_633450;
+		((SceneCtx4432d0*) d3_Universes)[d3_CurrentContextIndex].f3dc = d3_HardwareRendering;
 #endif
 		((SceneCtx4432d0*) d3_Universes)[d3_CurrentContextIndex].f88 = ((int) d3_MegaCamera);
 		if (((int) d3_MegaCamera) != 0) {
@@ -1824,8 +1824,8 @@ char d3_SelectSceneContext(int index, char force)
 				d3_InteriorSupermap = 0;
 			}
 #ifdef REBREW_GOLD
-			g_fc2dc8 = (int) g_fc2de0;
-			g_fc2dcc = 0;
+			d3_PolyListWritePtr = (int) g_fc2de0;
+			d3_PolyListCount = 0;
 #else
 			d3_RenderedFaceCount = 0;
 #endif
@@ -1839,7 +1839,7 @@ char d3_SelectSceneContext(int index, char force)
 	if (force == 0) {
 #ifdef REBREW_GOLD
 		d3_SceneContextSwitched = 0;
-		if (g_633450 != 0) {
+		if (d3_HardwareRendering != 0) {
 			if (d3d_D3D != 0 && d3_SceneRenderLock <= 0) {
 				if ((d3_EvictManagedTexturesCounter++ & 0xf) == 0) {
 					d3d_LastResult = (*(int(__stdcall**)(void*))(*(char**) d3d_D3D + 0x2c))(d3d_D3D);
@@ -2123,7 +2123,7 @@ char d3_DrawRotatedTextureQuad(
 	D3_TEXTURE_QUAD_VERTEX* vertexPointer;
 
 	opacity = (int) (alpha * 255.0);
-	if (!texture || texture->level <= 0 || !d3d_Device || !g_633450 || d3_SceneRenderLock > 0) {
+	if (!texture || texture->level <= 0 || !d3d_Device || !d3_HardwareRendering || d3_SceneRenderLock > 0) {
 		return 0;
 	}
 
@@ -2516,7 +2516,7 @@ void d3_RenderDefaultFrame(void)
 	if (*&d3_SceneRenderLock > 0) {
 		return;
 	}
-	if (g_633450) {
+	if (d3_HardwareRendering) {
 		d3_ClearViewport(g_fc2930);
 	}
 	else if (!g_631222) {

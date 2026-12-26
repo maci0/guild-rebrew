@@ -185,8 +185,8 @@ typedef struct {
 } d3sm_Vec4;
 
 #if defined(REBREW_GOLD)
-extern int* g_fc2dc8;
-extern int g_fc2dcc;
+extern int* d3_PolyListWritePtr;
+extern int d3_PolyListCount;
 extern int g_fe73f8;
 #else
 void d3_UpdateObjectCameraTransform(char* obj, char* cam, int flag);
@@ -530,7 +530,7 @@ char d3_ProjectObjectToSupermap(void* obj, void* smap)
 				((((map->flags & o->hideMask) == 0) | (((((unsigned char*) o)[0x212] & 0x20) == 0x20) << 1)) << 1) |
 				(o->drawHeight == 1);
 		}
-		remaining_faces = g_fe73f8 - g_fc2dcc;
+		remaining_faces = g_fe73f8 - d3_PolyListCount;
 		if (o->mesh->face_count < remaining_faces) {
 			remaining_faces = o->mesh->face_count;
 		}
@@ -558,8 +558,8 @@ char d3_ProjectObjectToSupermap(void* obj, void* smap)
 				a->v < (float) map->width && b->u >= 0.0f && b->u < (float) map->width && b->v >= 0.0f &&
 				b->v < (float) map->width && c->u >= 0.0f && c->u < (float) map->width && c->v >= 0.0f &&
 				c->v < (float) map->width) {
-				g_fc2dc8[1] = (int) face;
-				g_fc2dcc++;
+				d3_PolyListWritePtr[1] = (int) face;
+				d3_PolyListCount++;
 				highest = a->depth;
 				height = b->depth;
 				if (highest <= height) {
@@ -569,8 +569,8 @@ char d3_ProjectObjectToSupermap(void* obj, void* smap)
 				if (highest <= height) {
 					highest = height;
 				}
-				g_fc2dc8[0] = highest * 0x300;
-				g_fc2dc8 += 2;
+				d3_PolyListWritePtr[0] = highest * 0x300;
+				d3_PolyListWritePtr += 2;
 			}
 		}
 	}
@@ -1237,11 +1237,11 @@ void d3sm_Rebuild(int* m, unsigned char* t)
 #endif
 		}
 	}
-	g_fc2dcc = 0;
-	(*(int*) &g_fc2dc8) = g_fc2de0;
+	d3_PolyListCount = 0;
+	(*(int*) &d3_PolyListWritePtr) = g_fc2de0;
 	d3_VisitSceneObjects((int) d3_ActiveScene, 0, 0x40, (void (*)(void)) d3_ProjectObjectToSupermap, m);
-	d3_RadixSortRenderEntries(g_fc2dcc, 0);
-	for (i = 0; i < g_fc2dcc; i++) {
+	d3_RadixSortRenderEntries(d3_PolyListCount, 0);
+	for (i = 0; i < d3_PolyListCount; i++) {
 		face = ((D3SM_ENTRY*) g_fc2de0)[i].face;
 		if (face->flags & 0x40) {
 			/* degenerate triangle: shift the extreme vertex and spread
@@ -1296,8 +1296,8 @@ void d3sm_Rebuild(int* m, unsigned char* t)
 		}
 		d3_RasterizeHeightTriangle(uvs, depths, m[10], m[8], face->verts[0]->draw_flags, m[9], steps);
 	}
-	g_fc2dcc = 0;
-	(*(int*) &g_fc2dc8) = g_fc2de0;
+	d3_PolyListCount = 0;
+	(*(int*) &d3_PolyListWritePtr) = g_fc2de0;
 	if (m[9]) {
 		((void (*)(int*, int, int)) d3_RelabelMatchingCells)(m, 0xb, 0xc);
 		for (i = 0; i < m[8]; i++) {

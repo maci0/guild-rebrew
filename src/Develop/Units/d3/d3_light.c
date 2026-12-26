@@ -188,7 +188,7 @@ typedef struct D3_LIGHT_QUERY_d3_UpdateAnimatedObjectLighting {
 	unsigned char flag;
 } D3_LIGHT_QUERY_d3_UpdateAnimatedObjectLighting;
 
-extern unsigned char g_633450;
+extern unsigned char d3_HardwareRendering;
 void d3_BuildViewMatrix(char* source, char* view, int flags, float* out);
 void d3_TransformPointToRef(char*, char*, float*, float*);
 int d3_TraverseSceneObjects(int, int, int, int);
@@ -398,7 +398,7 @@ void d3_RestoreItemStates(Context* context)
 		if (limit->count < count) {
 			continue;
 		}
-		if (g_633450) {
+		if (d3_HardwareRendering) {
 			entry = node->entries;
 			for (left = count; left > 0; --left) {
 				item = entry->item;
@@ -472,7 +472,7 @@ void d3_ApplyLightFlicker(D3_FLICKER_LIGHT* light)
 			*(char**) (object + 0x1cc) == 0 || *(int*) (*(char**) (object + 0x1cc) + 8) < (int) node->count) {
 			continue;
 		}
-		if (g_633450) {
+		if (d3_HardwareRendering) {
 			entry = node->entries;
 			for (k = node->count; k > 0; k--, entry++) {
 				vertex = entry->vertex;
@@ -815,7 +815,7 @@ char d3_CollectObjectPointLighting(char* object, char* context)
 			color[1] *= factor;
 			color[2] *= factor;
 		}
-		if (g_633450) {
+		if (d3_HardwareRendering) {
 			entry[6] = (int) color[0];
 			entry[5] = (int) color[1];
 			entry[4] = (int) color[2];
@@ -1101,7 +1101,7 @@ char d3_UpdateObjectLighting(char* o)
 		m_FreeTracked(q.list);
 		q.list = 0;
 	}
-	if (g_633450) {
+	if (d3_HardwareRendering) {
 		for (i = 0, p = *(char**) mesh; i < *(int*) (mesh + 8); i++, p += 0x50) {
 			v[0] = *(float*) (p + 0x30);
 			v[1] = *(float*) (p + 0x34);
@@ -1210,7 +1210,7 @@ void d3_UpdateAnimatedObjectLighting(char* object, char* morph_frame)
 		m_FreeTracked(query.list);
 		query.list = 0;
 	}
-	if (g_633450) {
+	if (d3_HardwareRendering) {
 		vertex = *(D3_LIT_VERTEX**) mesh;
 		for (i = 0; i < *(int*) (mesh + 8); i++, vertex++) {
 			color[0] = vertex->color.r;
