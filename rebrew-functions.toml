@@ -560465,26 +560465,26 @@ similarity = 98.943948
 moved_from = "src/Develop/Units/vfs/txt_OpenText.c"
 
 ["GOLDDETL.0x00425eb0".verification]
-source_hash = "02173f38f753ccf3876eb20f7070e3b1a060930e1c02665e0bb89255ae127d9b"
+source_hash = "28c5930a780ad57e46377348d0cc6ba3db2a114c641d451ff81c81d718a00ba2"
 reference_hash = "dac6990bc203db1c95675023ebe54efcdbb88d6cad8913fb8b99736a161645c6"
 reference_size = "5851"
-headers_hash = "9fd1c74969404a6f1ac0dcdabdeea033d34df8bcddf81db940dc1b5bf65ccd1b"
-compiler_hash = "9925cd31485b54abd5d562e6c473a452dc0432ccfc67057d9ff6816ebfc9c88f"
+headers_hash = "42a6500d84026a035df1801ddfaa81c45a19ab4cba8ba0de53a493489d71f5b2"
+compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x425eb0"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "acf6710b0f1f730de204e1befc86bff7b776fd9cdb561e0700d50a8b8f528ce4"
+input_hash = "4f13302fcd31f2941983adf3cdd72028f3e777fb4f4759b7712138abc2b9b660"
 aligned_pairs = 1827
 target_instructions = 1844
 candidate_instructions = 1849
 hunks = 7
 similarity = 98.943948
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-24T22:16:38+00:00"
+writer = "test"
+measured_at = "2026-12-26T14:32:57+00:00"
 
 [["GOLDDETL.0x00425eb0".status_history]]
 old_status = "SIZE_MISMATCH"

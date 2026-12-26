@@ -1216,7 +1216,22 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 		memcpy(path, definitionPath, cursor - definitionPath + 1);
 		strcpy(txt_TextSourceDir, path);
 		strcat(txt_TextSourceDir, "text\\");
+#if defined(REBREW_GOLDDETL)
+		{
+			char* src;
+			int off;
+			char c;
+			src = definitionPath;
+			off = txt_ResourceOutputDir - definitionPath;
+			do {
+				c = *src;
+				*(off + src) = c;
+				src++;
+			} while (c != 0);
+		}
+#else
 		strcpy(txt_ResourceOutputDir, definitionPath);
+#endif
 		cursor = strrchr(txt_ResourceOutputDir, '\\');
 		if (cursor != 0) {
 			*cursor = 0;
