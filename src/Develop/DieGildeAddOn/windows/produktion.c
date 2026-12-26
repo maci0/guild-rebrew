@@ -73,9 +73,9 @@
 #define ADDR_6AA164 "$C %i %ii %s zu$A %1S"
 #define ADDR_6AA17C "$C %i %ii %1s$A %1S ab"
 #define ADDR_6AA194 "$C %i %ii %1s$A %1S"
-#define AMT_BUTTON1 ((int) txt_TextEntries[6664])
-#define AMT_BUTTON2 ((int) txt_TextEntries[6665])
-#define AMT_BUTTON3 ((int) txt_TextEntries[6666])
+#define AMT_BUTTON1 ((int) txt_TextEntries[TXT_AMT_BUTTON1])
+#define AMT_BUTTON2 ((int) txt_TextEntries[TXT_AMT_BUTTON2])
+#define AMT_BUTTON3 ((int) txt_TextEntries[TXT_AMT_BUTTON3])
 #define CAM_VIS_OFF 0x211
 #define CONFIRM_OWNER_ID (((ENTITY_SLOT*) g_slot_table)[((BUILDING_RECORD*) who)->slot_index.u16].entity_id.s32)
 #define CURRENT_WINDOW_WIDTH (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->width)
@@ -157,7 +157,7 @@
 #define WINDOW_Y (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->y)
 #define WIRT_ENTITY_BASE ((int) g_slot_table)
 #define ZUNFT_CURRENT d2_CurrentElementId
-#define ZUNFT_ERROR ((int) txt_TextEntries[5766])
+#define ZUNFT_ERROR ((int) txt_TextEntries[TXT_ACTION_FAILED_MESSAGE])
 #define ZUNFT_GENDER(n) (((ENTITY_SLOT*) gm_EntitySlotTable)[n].gender.u8)
 #define ZUNFT_GRADE(n) (((ENTITY_SLOT*) gm_EntitySlotTable)[n].grade.u8)
 #define d2_NoopTargetPickerCallback am_RunBuergermeisterUpgrade
@@ -2611,7 +2611,7 @@ void d2_UpdateProduktionPanels(int formIdArg, int formTabArg, int panelCountArg,
 				(char*) (0xc9),
 				amount,
 				0x51e,
-				(*(Panel_d2_UpdateProduktionPanels(*)[16]) d2_ProductionPanels)[i].product_id * 2 + 0x9a8
+				(*(Panel_d2_UpdateProduktionPanels(*)[16]) d2_ProductionPanels)[i].product_id * 2 + TXT_OBJEKT_NAMES
 			);
 		}
 		d2_SetForm(formIdArg, formTabArg);
@@ -2843,13 +2843,31 @@ void d2_RenderProduktionStockRows(int windowId, int formId, int rowCount, int fi
 		if (d2_ProductionPanels[i].element_ids[0] < 0) {
 			d2_CurrentWindowId = d2_ProductionPanels[i].detail_window_id;
 			if (mode == 0) {
-				io_AppendText((char*) (ADDR_6AA194), state, 0x51e, 0xb8, d2_ProductionPanels[i].product_id * 2 + 0x9a8);
+				io_AppendText(
+					(char*) (ADDR_6AA194),
+					state,
+					0x51e,
+					0xb8,
+					d2_ProductionPanels[i].product_id * 2 + TXT_OBJEKT_NAMES
+				);
 			}
 			else if (mode == 1) {
-				io_AppendText((char*) (ADDR_6AA17C), state, 0x51e, 0xba, d2_ProductionPanels[i].product_id * 2 + 0x9a8);
+				io_AppendText(
+					(char*) (ADDR_6AA17C),
+					state,
+					0x51e,
+					0xba,
+					d2_ProductionPanels[i].product_id * 2 + TXT_OBJEKT_NAMES
+				);
 			}
 			else {
-				io_AppendText((char*) (ADDR_6AA164), state, 0x51e, 0xbb, d2_ProductionPanels[i].product_id * 2 + 0x9a8);
+				io_AppendText(
+					(char*) (ADDR_6AA164),
+					state,
+					0x51e,
+					0xbb,
+					d2_ProductionPanels[i].product_id * 2 + TXT_OBJEKT_NAMES
+				);
 			}
 		}
 		else if (delta != 0) {
@@ -2861,13 +2879,13 @@ void d2_RenderProduktionStockRows(int windowId, int formId, int rowCount, int fi
 					io_AppendText(
 						(char*) (0xc1),
 						(((OBJECT_PROTOTYPE*) lpObjektePROT)[d2_ProductionPanels[i].product_id]).value_036,
-						d2_ProductionPanels[i].product_id * 2 + 0x9a8
+						d2_ProductionPanels[i].product_id * 2 + TXT_OBJEKT_NAMES
 					);
 					break;
 				case 1:
 					io_AppendText(
 						(char*) (0xc1),
-						d2_ProductionPanels[i].product_id * 2 + 0x9a8,
+						d2_ProductionPanels[i].product_id * 2 + TXT_OBJEKT_NAMES,
 						(((OBJECT_PROTOTYPE*) lpObjektePROT)[d2_ProductionPanels[i].product_id]).value_036
 					);
 					break;
@@ -2879,13 +2897,13 @@ void d2_RenderProduktionStockRows(int windowId, int formId, int rowCount, int fi
 					io_AppendText(
 						(char*) (0xc2),
 						(((OBJECT_PROTOTYPE*) lpObjektePROT)[d2_ProductionPanels[i].product_id]).value_036,
-						d2_ProductionPanels[i].product_id * 2 + 0x9a8
+						d2_ProductionPanels[i].product_id * 2 + TXT_OBJEKT_NAMES
 					);
 					break;
 				case 1:
 					io_AppendText(
 						(char*) (0xc2),
-						d2_ProductionPanels[i].product_id * 2 + 0x9a8,
+						d2_ProductionPanels[i].product_id * 2 + TXT_OBJEKT_NAMES,
 						(((OBJECT_PROTOTYPE*) lpObjektePROT)[d2_ProductionPanels[i].product_id]).value_036
 					);
 					break;
@@ -2895,14 +2913,16 @@ void d2_RenderProduktionStockRows(int windowId, int formId, int rowCount, int fi
 				io_AppendText(
 					(char*) (0xc3),
 					1,
-					d2_ProductionPanels[i].ingredient_item_ids[d2_ProductionPanels[i].element_ids[0]] * 2 + 0x9a8
+					d2_ProductionPanels[i].ingredient_item_ids[d2_ProductionPanels[i].element_ids[0]] * 2 +
+						TXT_OBJEKT_NAMES
 				);
 			}
 			else {
 				io_AppendText(
 					(char*) (0xc4),
 					d2_ProductionPanels[i].ingredient_quantities[d2_ProductionPanels[i].element_ids[0]],
-					d2_ProductionPanels[i].ingredient_item_ids[d2_ProductionPanels[i].element_ids[0]] * 2 + 0x9a8
+					d2_ProductionPanels[i].ingredient_item_ids[d2_ProductionPanels[i].element_ids[0]] * 2 +
+						TXT_OBJEKT_NAMES
 				);
 			}
 			if (delta == 1) {
@@ -2921,13 +2941,13 @@ void d2_RenderProduktionStockRows(int windowId, int formId, int rowCount, int fi
 					io_AppendText(
 						(char*) (0xc1),
 						(((OBJECT_PROTOTYPE*) lpObjektePROT)[d2_ProductionPanels[i].product_id]).value_036,
-						d2_ProductionPanels[i].product_id * 2 + 0x9a8
+						d2_ProductionPanels[i].product_id * 2 + TXT_OBJEKT_NAMES
 					);
 					break;
 				case 1:
 					io_AppendText(
 						(char*) (0xc1),
-						d2_ProductionPanels[i].product_id * 2 + 0x9a8,
+						d2_ProductionPanels[i].product_id * 2 + TXT_OBJEKT_NAMES,
 						(((OBJECT_PROTOTYPE*) lpObjektePROT)[d2_ProductionPanels[i].product_id]).value_036
 					);
 					break;
@@ -2939,13 +2959,13 @@ void d2_RenderProduktionStockRows(int windowId, int formId, int rowCount, int fi
 					io_AppendText(
 						(char*) (0xc2),
 						(((OBJECT_PROTOTYPE*) lpObjektePROT)[d2_ProductionPanels[i].product_id]).value_036,
-						d2_ProductionPanels[i].product_id * 2 + 0x9a8
+						d2_ProductionPanels[i].product_id * 2 + TXT_OBJEKT_NAMES
 					);
 					break;
 				case 1:
 					io_AppendText(
 						(char*) (0xc2),
-						d2_ProductionPanels[i].product_id * 2 + 0x9a8,
+						d2_ProductionPanels[i].product_id * 2 + TXT_OBJEKT_NAMES,
 						(((OBJECT_PROTOTYPE*) lpObjektePROT)[d2_ProductionPanels[i].product_id]).value_036
 					);
 					break;
@@ -2955,14 +2975,16 @@ void d2_RenderProduktionStockRows(int windowId, int formId, int rowCount, int fi
 				io_AppendText(
 					(char*) (0xc3),
 					1,
-					d2_ProductionPanels[i].ingredient_item_ids[d2_ProductionPanels[i].element_ids[0]] * 2 + 0x9a8
+					d2_ProductionPanels[i].ingredient_item_ids[d2_ProductionPanels[i].element_ids[0]] * 2 +
+						TXT_OBJEKT_NAMES
 				);
 			}
 			else {
 				io_AppendText(
 					(char*) (0xc4),
 					d2_ProductionPanels[i].ingredient_quantities[d2_ProductionPanels[i].element_ids[0]],
-					d2_ProductionPanels[i].ingredient_item_ids[d2_ProductionPanels[i].element_ids[0]] * 2 + 0x9a8
+					d2_ProductionPanels[i].ingredient_item_ids[d2_ProductionPanels[i].element_ids[0]] * 2 +
+						TXT_OBJEKT_NAMES
 				);
 			}
 		}
@@ -4834,7 +4856,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 			if (pSuch->type.u8 == gebaeudetyp) {
 				char cFrage[0x400];
 
-				io_FormatTextBuffer(cFrage, 0x17f2, gebaeudetyp * 14 + 0x48e);
+				io_FormatTextBuffer(cFrage, 0x17f2, gebaeudetyp * 14 + TXT_BUILDING_NAMES);
 				if (((int (*)(char*, int)) d2_ShowModalMessageBox)(cFrage, 1) == 0) {
 					goto ret0_5988b0;
 				}
@@ -5096,7 +5118,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 				if (io_LeftButtonClicked != 0 && iFrei != 0) {
 					pRow = &((GebRow_5988b0*) lpGebaeudePROT)[gebaeudetyp];
 					i = gm_CalcBuildingCost((int) (gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c), gebaeudetyp);
-					io_FormatTextBuffer(cText, 0x17ef, i, gebaeudetyp * 14 + 0x48e, *(int*) pRow->preis);
+					io_FormatTextBuffer(cText, 0x17ef, i, gebaeudetyp * 14 + TXT_BUILDING_NAMES, *(int*) pRow->preis);
 					if (((int (*)(char*, int)) d2_ShowModalMessageBox)(cText, 1) != 0) {
 						d2_DialogCloseRequested = 1;
 						iErgebnis = (int) pPrev;
@@ -6020,7 +6042,7 @@ void d2_RunTechTreeDialog(char* building, int category)
 									)) {
 									ok = 1;
 								}
-								io_FormatTextBuffer(buf, 0x1a, amount, building, sel * 2 + 0x9a8);
+								io_FormatTextBuffer(buf, 0x1a, amount, building, sel * 2 + TXT_OBJEKT_NAMES);
 							}
 							else {
 								p = gm_FindBuildingTreasury(building);
@@ -6028,7 +6050,7 @@ void d2_RunTechTreeDialog(char* building, int category)
 										 d2_CheckFundsAndNotify)(p, *(int*) (p + 0x14), amount, gm_ActiveTownIndex)) {
 									ok = 1;
 								}
-								io_FormatTextBuffer(buf, 0x1c, amount, building, sel * 2 + 0x9a8);
+								io_FormatTextBuffer(buf, 0x1c, amount, building, sel * 2 + TXT_OBJEKT_NAMES);
 							}
 
 							if (ok && ((int (*)(char*, int)) d2_ShowModalMessageBox)(buf, 1)) {
@@ -6068,7 +6090,7 @@ void d2_RunTechTreeDialog(char* building, int category)
 							}
 						}
 						else {
-							io_FormatTextBuffer(buf, 0x1b, req, building, sel * 2 + 0x9a8);
+							io_FormatTextBuffer(buf, 0x1b, req, building, sel * 2 + TXT_OBJEKT_NAMES);
 							if (((int (*)(char*, int)) d2_ShowModalMessageBox)(buf, 1)) {
 								if (req > house->f_194.s32) {
 									io_FormatTextBuffer(buf, 0x74, req);
@@ -8404,13 +8426,13 @@ void d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* searchMsg
 			for (i = 0; i < count; (i)++) {
 				d2_SetElementEnabled(handles[i], 1);
 				if (ids[i + 3] == 1) {
-					io_FormatTextBuffer(buf, 0x17ff, ids[i + 3], ids[i] * 2 + 0x9a8);
+					io_FormatTextBuffer(buf, 0x17ff, ids[i + 3], ids[i] * 2 + TXT_OBJEKT_NAMES);
 				}
 				else if (ids[i + 3] > 1) {
-					io_FormatTextBuffer(buf, 0x1800, ids[i + 3], ids[i] * 2 + 0x9a8);
+					io_FormatTextBuffer(buf, 0x1800, ids[i + 3], ids[i] * 2 + TXT_OBJEKT_NAMES);
 				}
 				else {
-					io_FormatTextBuffer(buf, (int) ((int) str_fmt_s), ids[i] * 2 + 0x9a8);
+					io_FormatTextBuffer(buf, (int) ((int) str_fmt_s), ids[i] * 2 + TXT_OBJEKT_NAMES);
 				}
 				d2_SetControlText(handles[i], buf);
 			}
@@ -8570,13 +8592,13 @@ void d2_RunHandelSuchenDialog(int gebaeude, int searchMsg)
 		for (i = 0; i < 3; i++) {
 			d2_SetElementEnabled(handles[i], 1);
 			if (ids[i + 3] == 1) {
-				io_FormatTextBuffer(text, 0x1807, ids[i + 3], (int) ids[i] * 2 + 0x9a8);
+				io_FormatTextBuffer(text, 0x1807, ids[i + 3], (int) ids[i] * 2 + TXT_OBJEKT_NAMES);
 			}
 			else if ((int) ids[i + 3] > 1) {
-				io_FormatTextBuffer(text, 0x1808, ids[i + 3], (int) ids[i] * 2 + 0x9a8);
+				io_FormatTextBuffer(text, 0x1808, ids[i + 3], (int) ids[i] * 2 + TXT_OBJEKT_NAMES);
 			}
 			else {
-				io_FormatTextBuffer(text, (int) ((int) "%s"), (int) ids[i] * 2 + 0x9a8);
+				io_FormatTextBuffer(text, (int) ((int) "%s"), (int) ids[i] * 2 + TXT_OBJEKT_NAMES);
 			}
 			((void (*)(int, char*)) d2_SetControlText)(handles[i], text);
 		}
@@ -8730,13 +8752,13 @@ void d2_RunHandelSuchenDialog(int gebaeude, int searchMsg)
 		for (i = 0; i < 3; i++) {
 			d2_SetElementEnabled(handles[i], 1);
 			if (ids[i + 3] == 1) {
-				io_FormatTextBuffer(text, 0x1807, ids[i + 3], (int) ids[i] * 2 + 0x9a8);
+				io_FormatTextBuffer(text, 0x1807, ids[i + 3], (int) ids[i] * 2 + TXT_OBJEKT_NAMES);
 			}
 			else if ((int) ids[i + 3] > 1) {
-				io_FormatTextBuffer(text, 0x1808, ids[i + 3], (int) ids[i] * 2 + 0x9a8);
+				io_FormatTextBuffer(text, 0x1808, ids[i + 3], (int) ids[i] * 2 + TXT_OBJEKT_NAMES);
 			}
 			else {
-				io_FormatTextBuffer(text, (int) str_fmt_s, (int) ids[i] * 2 + 0x9a8);
+				io_FormatTextBuffer(text, (int) str_fmt_s, (int) ids[i] * 2 + TXT_OBJEKT_NAMES);
 			}
 			d2_SetControlText(handles[i], (int) text);
 		}
@@ -12689,7 +12711,10 @@ void d2_ShowLoanDialog(char* p)
 	((LOAN_WIN*) d2_Windows)[d2_CurrentWindowId].margin[2] = 0x18;
 	((LOAN_WIN*) d2_Windows)[d2_CurrentWindowId].margin[3] = 0x18;
 	d2_SetForm(dialog, 1);
-	io_AppendText((char*) (0x18c9), *(unsigned short*) (gm_TownRegionTable + gm_ActiveTownIndex * 0x2f4) * 2 + 0x9a8);
+	io_AppendText(
+		(char*) (0x18c9),
+		*(unsigned short*) (gm_TownRegionTable + gm_ActiveTownIndex * 0x2f4) * 2 + TXT_OBJEKT_NAMES
+	);
 	d2_SetOverlayAnimation(0, 0);
 	while (main_RunFrameLoop(d2_ShowLoanDialog, 0x677c7) != 0) {
 		if (refresh) {
@@ -12917,7 +12942,10 @@ void d2_RunKreditFreigabeDialog(char* o)
 	io_AppendText((void*) 0x18e5);
 	have = gm_QueryEntitySum(*(int*) (o + 0x5d), gm_ActiveTownIndex);
 	d2_SetForm((int) dlg, 2);
-	txt = io_AppendText((void*) 0x18e6, (void*) (2 * *(u16*) (gm_ActiveTownIndex * 0x2f4 + FREIGABE_REGIONS) + 0x9a8));
+	txt = io_AppendText(
+		(void*) 0x18e6,
+		(void*) (2 * *(u16*) (gm_ActiveTownIndex * 0x2f4 + FREIGABE_REGIONS) + TXT_OBJEKT_NAMES)
+	);
 	it1 = d2_GetWindowListItem((int) dlg, 2, txt);
 	it2 = d2_GetWindowListItem((int) dlg, 2, txt + 1);
 	d2_SetElementValue(it1, 5, 0x28, *(int*) (o + 0x65));
@@ -13058,7 +13086,7 @@ void d2_RunKreditGeberDialog(char* building)
 			d2_SetForm(h, 2);
 			io_AppendText(
 				(char*) (0x18de),
-				*(unsigned short*) (KREDIT_REGIONS + gm_ActiveTownIndex * 0x2f4) * 2 + 0x9a8
+				*(unsigned short*) (KREDIT_REGIONS + gm_ActiveTownIndex * 0x2f4) * 2 + TXT_OBJEKT_NAMES
 			);
 			if (count == 0) {
 				io_AppendText((char*) (0x48d));
@@ -13464,7 +13492,7 @@ void d2_ShowMoneyExchangeDialog(void* exchange_buildingArg)
 	io_AppendText(
 		(char*) (0x18f6),
 		exchange_building->f_69.s32,
-		*(unsigned short*) (gm_ActiveTownIndex * 0x2f4 + ((int) (gm_TownTable + 0x54))) * 2 + 0x9a8,
+		*(unsigned short*) (gm_ActiveTownIndex * 0x2f4 + ((int) (gm_TownTable + 0x54))) * 2 + TXT_OBJEKT_NAMES,
 		exchange_building->f_6d
 	);
 	d2_SetMouseTooltip((*(char**) ((char*) txt_TextEntries + 0x63dc)));
@@ -13497,7 +13525,7 @@ void d2_ShowMoneyExchangeDialog(void* exchange_buildingArg)
 					buf,
 					0x18fa,
 					bank_rows[active_row_index].selected_units,
-					bank_rows[active_row_index].currency_id * 2 + 0x9a8
+					bank_rows[active_row_index].currency_id * 2 + TXT_OBJEKT_NAMES
 				);
 				d2_SetMouseTooltip(buf);
 			}
@@ -13513,7 +13541,7 @@ void d2_ShowMoneyExchangeDialog(void* exchange_buildingArg)
 					buf,
 					0x18f8,
 					player_rows[active_row_index].selected_units,
-					player_rows[active_row_index].currency_id * 2 + 0x9a8
+					player_rows[active_row_index].currency_id * 2 + TXT_OBJEKT_NAMES
 				);
 				d2_SetMouseTooltip(buf);
 			}
@@ -13608,7 +13636,7 @@ void d2_ShowMoneyExchangeDialog(void* exchange_buildingArg)
 						counterpart_currency
 					);
 					if ((float) converted_amount < value) {
-						io_FormatTextBuffer(buf, 0x18fd, counterpart_currency * 2 + 0x9a8);
+						io_FormatTextBuffer(buf, 0x18fd, counterpart_currency * 2 + TXT_OBJEKT_NAMES);
 						d2_SetMouseTooltip(buf);
 					}
 					else {
@@ -13713,7 +13741,7 @@ void d2_ShowMoneyExchangeDialog(void* exchange_buildingArg)
 						io_FormatTextBuffer(
 							buf,
 							0x18fd,
-							player_rows[row_count_or_counterpart_index].currency_id * 2 + 0x9a8
+							player_rows[row_count_or_counterpart_index].currency_id * 2 + TXT_OBJEKT_NAMES
 						);
 						d2_ShowStatusBanner(buf);
 					}
@@ -13848,7 +13876,7 @@ int d2_ConfirmExchangeGoods(char* who, int n, int w, unsigned char k)
 	h = d2_LoadForm(0, 0, "locations\\geldleihe\\geldleihe_WechselGeldbote");
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 1);
-	io_AppendText((char*) (0x1909), w, n * 2 + 0x9a8, &((D2_GOODS_PROTO_ROW*) gm_TownTable)[k], k);
+	io_AppendText((char*) (0x1909), w, n * 2 + TXT_OBJEKT_NAMES, &((D2_GOODS_PROTO_ROW*) gm_TownTable)[k], k);
 	if (main_RunFrameLoop(d2_ConfirmExchangeGoods, 0x677c7) != 0) {
 		do {
 			if (io_RightButtonReleased != 0 || d2_DialogButtonAction == 1) {
@@ -15591,7 +15619,7 @@ int d2_RunAmtsbewerbungDialog(ENTITY_RECORD* who, int id)
 					d2_CenterDialogWindows(d);
 					d2_SetOverlayAnimation(0, 0);
 					d2_SetForm(d, 1);
-					io_AppendText((char*) (0x1a07), id + 0x253);
+					io_AppendText((char*) (0x1a07), id + TXT_OFFICE_NAMES);
 					d2_SetForm(d, 3);
 					((void (*)(int, int, int*, int, ...))
 						 d2_CreateButtonRow)(d2_CurrentWindowId, 0, ids, 3, AMT_BUTTON1, AMT_BUTTON2, AMT_BUTTON3);
@@ -15716,7 +15744,7 @@ void d2_ShowOfficeApplicationDialog(void)
 			d2_ClearWindowChildren(d2_CurrentWindowId, 1);
 			io_AppendText((char*) (0x1a01));
 			for (i = 0; i < n; i++) {
-				btns[i] = d2_GetWindowListItem(dlg, 1, io_AppendText((char*) (0x1a04), list[i].x0 + 0x253));
+				btns[i] = d2_GetWindowListItem(dlg, 1, io_AppendText((char*) (0x1a04), list[i].x0 + TXT_OFFICE_NAMES));
 			}
 			for (i = n; i < 6; i++) {
 				btns[i] = -1;
@@ -15866,7 +15894,7 @@ void d2_RunGildenkasseDialog(unsigned char* p)
 
 		b = io_AppendText(
 			(char*) (0x1a1b),
-			*(unsigned short*) (((char (*)[0x2f4]) gm_TownTable)[gm_ActiveTownIndex] + 0x54) * 2 + 0x9a8
+			*(unsigned short*) (((char (*)[0x2f4]) gm_TownTable)[gm_ActiveTownIndex] + 0x54) * 2 + TXT_OBJEKT_NAMES
 		);
 		d2_ClampAmountToRange(0x640, acc, 0x20, &col);
 		d2_SetElementValue(
@@ -15948,7 +15976,7 @@ int d2_RunZunftLevel2Dialog(int unused, char* target)
 	io_AppendText((char*) (0x165f));
 	d2_SetForm(h, 2);
 	if ((*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].gender) == 0) {
-		name = (*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].grade) + 0x253;
+		name = (*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].grade) + TXT_OFFICE_NAMES;
 	}
 	else {
 		name = (*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].grade) + 0x27b;
@@ -16100,7 +16128,7 @@ void d2_RunZunftPreismanipulationDialog(int menu)
 	d2_SetForm(h, 3);
 	n = (unsigned int) *&gm_LocalPlayerSlot;
 	if (ZUNFT_GENDER(n) == 0) {
-		n = ZUNFT_GRADE(n) + 0x253;
+		n = ZUNFT_GRADE(n) + TXT_OFFICE_NAMES;
 	}
 	else {
 		n = ZUNFT_GRADE(n) + 0x27b;
@@ -16152,7 +16180,7 @@ void d2_RunZunftPreismanipulationDialog(int menu)
 						io_AppendText((char*) ((int) &str_dollar_C));
 						n = (unsigned int) *&gm_LocalPlayerSlot;
 						if (ZUNFT_GENDER(n) == 0) {
-							n = ZUNFT_GRADE(n) + 0x253;
+							n = ZUNFT_GRADE(n) + TXT_OFFICE_NAMES;
 						}
 						else {
 							n = ZUNFT_GRADE(n) + 0x27b;
@@ -16189,7 +16217,7 @@ int d2_RunOfficeDismissalDialog(unsigned short* target)
 	io_AppendText((char*) (0x167c));
 	d2_SetForm(dlg, 2);
 	if (ENTITY_SLOT_TABLE[gm_LocalPlayerSlot].gender.u8 == 0) {
-		v = ENTITY_SLOT_TABLE[gm_LocalPlayerSlot].grade.u8 + 0x253;
+		v = ENTITY_SLOT_TABLE[gm_LocalPlayerSlot].grade.u8 + TXT_OFFICE_NAMES;
 	}
 	else {
 		v = ENTITY_SLOT_TABLE[gm_LocalPlayerSlot].grade.u8 + 0x27b;
@@ -16232,7 +16260,7 @@ void d2_RunOfficeDiscordDialog(int officeKind)
 	io_AppendText((char*) (0x166a));
 	d2_SetForm(dlg, 2);
 	if (ENTITY_SLOT_TABLE[gm_LocalPlayerSlot].gender.u8 == 0) {
-		titleId = ENTITY_SLOT_TABLE[gm_LocalPlayerSlot].grade.u8 + 0x253;
+		titleId = ENTITY_SLOT_TABLE[gm_LocalPlayerSlot].grade.u8 + TXT_OFFICE_NAMES;
 	}
 	else {
 		titleId = ENTITY_SLOT_TABLE[gm_LocalPlayerSlot].grade.u8 + 0x27b;
@@ -16273,7 +16301,7 @@ void d2_RunOfficeFeudDialog(int officeEntity)
 	io_AppendText((char*) (0x1674));
 	d2_SetForm(dlg, 2);
 	if (ENTITY_SLOT_TABLE[gm_LocalPlayerSlot].gender.u8 == 0) {
-		v = ENTITY_SLOT_TABLE[gm_LocalPlayerSlot].grade.u8 + 0x253;
+		v = ENTITY_SLOT_TABLE[gm_LocalPlayerSlot].grade.u8 + TXT_OFFICE_NAMES;
 	}
 	else {
 		v = ENTITY_SLOT_TABLE[gm_LocalPlayerSlot].grade.u8 + 0x27b;
@@ -16484,7 +16512,7 @@ void d2_RunKircheSpendenDialog(char* gebaeude)
 		io_AppendText(
 			(char*) (0x1987),
 			gm_LocalPlayerSlot,
-			*(unsigned short*) (SPEND_REGIONS + gm_ActiveTownIndex * 0x2f4) * 2 + 0x9a8
+			*(unsigned short*) (SPEND_REGIONS + gm_ActiveTownIndex * 0x2f4) * 2 + TXT_OBJEKT_NAMES
 		);
 	}
 	else {
@@ -16493,7 +16521,7 @@ void d2_RunKircheSpendenDialog(char* gebaeude)
 			gm_LocalPlayerSlot,
 			((BUILDING_RECORD*) gebaeude)->slot_index.u16,
 			0x48c,
-			*(unsigned short*) (SPEND_REGIONS + gm_ActiveTownIndex * 0x2f4) * 2 + 0x9a8
+			*(unsigned short*) (SPEND_REGIONS + gm_ActiveTownIndex * 0x2f4) * 2 + TXT_OBJEKT_NAMES
 		);
 		d2_ClampAmountToRange(cnt, donation.work.balance, 0x20, &donation.b);
 		controls.c = d2_GetWindowListItem(controls.dlg, 1, controls.c);

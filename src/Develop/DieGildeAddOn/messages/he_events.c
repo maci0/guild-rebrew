@@ -9691,10 +9691,10 @@ void he_BroadcastLeaderboard(char* o)
 			io_FormatTextBuffer(text, "%s", (e[9] ? 0x11e : 0x114) + (unsigned char) e[0xd]);
 			strncpy(g + 0x51, text, 0x20);
 			g[0x50] = 0;
-			io_FormatTextBuffer(text, "%s", (e[9] ? 0x27b : 0x253) + (unsigned char) e[0x166]);
+			io_FormatTextBuffer(text, "%s", (e[9] ? 0x27b : TXT_OFFICE_NAMES) + (unsigned char) e[0x166]);
 			strncpy(g + 0x71, text, 0x24);
 			g[0x94] = 0;
-			io_FormatTextBuffer(text, "%s", (e[9] ? 0x27b : 0x253) + (unsigned char) e[0x169]);
+			io_FormatTextBuffer(text, "%s", (e[9] ? 0x27b : TXT_OFFICE_NAMES) + (unsigned char) e[0x169]);
 			strncpy(g + 0x95, text, 0x24);
 			g[0xb8] = 0;
 			nt_SendBroadcast(g, *(unsigned short*) (g + 4));
@@ -10820,7 +10820,7 @@ void d2_ShowTitleAward(char* o)
 		d3snd_QueueSound(-7, 0, buf, 0, 100);
 		d3snd_QueueSound(-7, 0, "MausclickLinks_s_01", -1, 0);
 		if (g[9] == 0) {
-			end = 0x253;
+			end = TXT_OFFICE_NAMES;
 		}
 		else {
 			end = ((HE_ACTION_RECORD*) o)->f_c0 + 0x27b;
@@ -10840,7 +10840,7 @@ void d2_ShowTitleAward(char* o)
 			kind = 0x42ae;
 		}
 		if (g[9] == 0) {
-			end = 0x253;
+			end = TXT_OFFICE_NAMES;
 		}
 		else {
 			end = st + 0x27b;

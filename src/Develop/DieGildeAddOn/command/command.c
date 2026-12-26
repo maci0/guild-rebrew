@@ -32,9 +32,9 @@ typedef struct player_slot {
 #include "Develop/DieGildeAddOn/command/command_packets.h"
 #endif
 #include "Develop/DieGildeAddOn/game/alchemistry_logic.h"
+#include "Develop/DieGildeAddOn/game/alchemy_command_tags.h"
 
 #if !defined(REBREW_SERVER)
-#include "Develop/DieGildeAddOn/game/alchemy_command_tags.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/ch_action.h"
@@ -15437,22 +15437,22 @@ int cm_ExSimSpecialAction(int cmd, char* result)
 	action_type = *(uint*) (cmd + 0x10);
 	src = (char*) (cmd + 0x10);
 	switch (action_type) {
-	case 0x61535263:
+	case ahm_SET_MATCHING_SLOT_VALUE:
 		ahm_SearchAndSet(src, *(char**) (*(int*) (record + 0x16c) + 0x65));
 		return 0;
-	case 0x61536d53:
+	case ahm_ACCUMULATE_CLAMPED_VALUE:
 		ahm_ClampFloatValue(src, *(char**) (*(int*) (record + 0x16c) + 0x65));
 		return 0;
-	case 0x46697245:
+	case ahm_FIRE:
 		ahm_FireEntityAndCleanup(src, *(char**) (*(int*) (record + 0x16c) + 0x65), *(char**) (record + 0x16c));
 		return 0;
-	case 0x61437353:
+	case ahm_APPLY_COLOR_COMPONENT:
 		ahm_ApplyColorComponent(src, *(char**) (*(int*) (record + 0x16c) + 0x65));
 		return 0;
-	case 0x61616452:
+	case ahm_ALLOCATE_ENTITY_SLOT:
 		ahm_AllocateEntitySlot((int) src, *(int*) (*(int*) (record + 0x16c) + 0x65), *(int*) (record + 0x16c));
 		return 0;
-	case 0x61736452:
+	case ahm_SLOT_CLEAR_MATCH:
 		ahm_SlotClearMatch(src, *(char**) (*(int*) (record + 0x16c) + 0x65), *(char**) (record + 0x16c));
 		return 0;
 	default:
