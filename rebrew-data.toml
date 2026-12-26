@@ -3082,15 +3082,15 @@ built_va = "0x1cf08d8"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x006f0cf8"]
-file = "src/Develop/DieGildeAddOn/game/cut_ResolveSimpleCombat.c"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "cut_CombatResolved"
 kind = "GLOBAL"
 type = "int"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:31:09+00:00"
 size = 4
-status = "DISPLACED"
+moved_from = "src/Develop/DieGildeAddOn/game/cut_ResolveSimpleCombat.c"
 
 ["GOLD.0x006f0cf8".verification]
 status = "DISPLACED"
@@ -3101,15 +3101,15 @@ built_va = "0x61f72c"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x006f0cfc"]
-file = "src/Develop/DieGildeAddOn/game/cut_ResolveSimpleCombat.c"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "cut_PlunderedAmount"
 kind = "GLOBAL"
 type = "int"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:31:09+00:00"
 size = 4
-status = "DISPLACED"
+moved_from = "src/Develop/DieGildeAddOn/game/cut_ResolveSimpleCombat.c"
 
 ["GOLD.0x006f0cfc".verification]
 status = "DISPLACED"
@@ -7638,14 +7638,15 @@ built_va = "0x87fba4"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x00772ea4"]
-file = "src/Develop/DieGildeAddOn/game/cut_CancelActorActions.c"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "cut_CombatCancelledEntity"
 kind = "GLOBAL"
 type = "int"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:32:11+00:00"
 size = 4
+moved_from = "src/Develop/DieGildeAddOn/game/cut_CancelActorActions.c"
 
 ["GOLDTL.0x00772ea4".verification]
 status = "DISPLACED"
@@ -7656,14 +7657,15 @@ built_va = "0x87fdb8"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x00772ea8"]
-file = "src/Develop/DieGildeAddOn/game/cut_ResolveSimpleCombat.c"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "cut_CombatResolved"
 kind = "GLOBAL"
 type = "int"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:31:09+00:00"
 size = 4
+moved_from = "src/Develop/DieGildeAddOn/game/cut_ResolveSimpleCombat.c"
 
 ["GOLDTL.0x00772ea8".verification]
 status = "DISPLACED"
@@ -7674,14 +7676,15 @@ built_va = "0x87fdbc"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x00772eac"]
-file = "src/Develop/DieGildeAddOn/game/cut_ResolveSimpleCombat.c"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 name = "cut_PlunderedAmount"
 kind = "GLOBAL"
 type = "int"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:31:09+00:00"
 size = 4
+moved_from = "src/Develop/DieGildeAddOn/game/cut_ResolveSimpleCombat.c"
 
 ["GOLDTL.0x00772eac".verification]
 status = "DISPLACED"
@@ -26953,12 +26956,13 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "blk24"
 name = "ch_PickupAnimName"
 section = ".data"
-file = "src/Develop/DieGildeAddOn/game/cut_StartCombatAttack.c"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
 note = "Type conflict canonicalized: majority .c declaration 'blk24' (3 of 4 .c files)."
-updated_by = "data"
-updated_at = "2026-12-19T06:35:45+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:31:40+00:00"
 storage_kind = "object"
 size = 36
+moved_from = "src/Develop/DieGildeAddOn/game/cut_StartCombatAttack.c"
 
 ["GOLDTL.0x0068bef4".verification]
 status = "DISPLACED"
@@ -32369,11 +32373,12 @@ kind = "GLOBAL"
 name = "ch_PickupAnimName"
 type = "blk24"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-19T06:35:50+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:31:40+00:00"
 storage_kind = "object"
 size = 36
-file = "src/Develop/DieGildeAddOn/game/cut_StartCombatAttack.c"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
+moved_from = "src/Develop/DieGildeAddOn/game/cut_StartCombatAttack.c"
 
 ["GOLD.0x0060d27c".verification]
 status = "DISPLACED"
@@ -36023,9 +36028,10 @@ type = "blk24"
 section = ".data"
 storage_kind = "object"
 size = 36
-file = "src/Develop/DieGildeAddOn/game/cut_StartCombatAttack.c"
-updated_by = "data"
-updated_at = "2026-12-19T06:35:55+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:31:40+00:00"
+moved_from = "src/Develop/DieGildeAddOn/game/cut_StartCombatAttack.c"
 
 ["GOLDDETL.0x0071c274"]
 kind = "GLOBAL"
