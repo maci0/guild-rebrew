@@ -38,7 +38,6 @@
 /* clang-format on */
 
 extern char d3_Universes[];
-int d3_ActiveScene = (int) d3_Universes;
 
 #if defined(REBREW_GOLD)
 /* Offsets of the levels of detail of a model, their size and number, and of the part count of a mesh. */
@@ -992,7 +991,6 @@ void d3_TransformWorldToParent(D3_NODE* node, D3_VEC3* in, void* dir, D3_VEC3* o
 #endif
 
 int d3_SceneFogMode = 4;
-int d3_SceneFogFlags = 15;
 
 /* Slot of the last blend. */
 int d3_LastLightingPresetSlot = -1;

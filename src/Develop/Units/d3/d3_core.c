@@ -4755,6 +4755,9 @@ int io_ReadRegistryString(int h, const char* name, char* out);
 D3_DISPLAY_CONFIG d3_RenderQualityFlags;
 #endif
 
+extern char d3_Universes[64][992];
+int d3_ActiveScene = (int) d3_Universes;
+
 /* Flag bits, fill mode and, in Gold, the largest mip filter (D3D_RENDER_OPTIONS). */
 #ifdef REBREW_GOLD
 int d3_DefaultRenderStateFlags[3] = {350, 3, 2};
@@ -4765,6 +4768,7 @@ int d3_DefaultRenderStateFlags[2] = {7, 3};
 /* The smallest edge of a mip level; the Transform and Lighting version no longer uses it. */
 /* ADDRESS: GOLD 0x005f942c */
 unsigned int d3d_MinMipSize = 4;
+int d3_SceneFogFlags = 15;
 
 #if defined(REBREW_GOLD)
 /* Viewport last sent to the device. */
