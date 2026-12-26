@@ -104,7 +104,11 @@ unsigned int g_gzip_magic_8b = 0x8b;
 
 /* clang-format on */
 
+#if !defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
+const char vfs_ArchiveExtensions[] = ".BIN5\0.BIN4\0.BIN3\0.BIN2\0.BIN1\0.BIN0\0.BIN";
+#else
 extern const char vfs_ArchiveExtensions[];
+#endif
 
 /* SIZE 0x18 */
 typedef struct VFS_FILE {
