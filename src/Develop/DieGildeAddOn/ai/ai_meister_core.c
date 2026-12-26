@@ -2065,9 +2065,8 @@ int ai_CalcAngriff(ENTITY_SLOT* attackerRec, int free_hits)
 		fmax = 0.0f;
 		n = 8;
 #if defined(REBREW_GOLD)
-		b = n;
+		b = a = n;
 		row = (unsigned short*) ((int) gm_CrimeGrid + 0x2);
-		a = n;
 #else
 		a = n;
 		row = (unsigned short*) ((int) gm_CrimeGrid + 0x2);

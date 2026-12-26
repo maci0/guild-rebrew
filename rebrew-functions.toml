@@ -203333,26 +203333,26 @@ similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_RunOfficeSessions.c"
 
 ["GOLD.0x004d8e20".verification]
-source_hash = "451038264c494e975641936a9c132ac2130fd102eb7bd43eb7788fdf902c3cf2"
+source_hash = "f757eef2e2416d7352ed06474458f5ab4094b728ed3688f2021fff1a07e58298"
 reference_hash = "5bc55412e76a3be27a4fb1b422d5b8d150ab954a8f226452c97bf163970a0fac"
 reference_size = "7089"
-headers_hash = "702bdcc99a7ac32f58427c4cde5ffc82bae3e7b680876e7060b544d63c807eb6"
-compiler_hash = "a7b2c56886dee939003d5a36f4e5b07b1371ef60eebdf05b268edbe017dab2b4"
+headers_hash = "7a7d5542e14e7ef56643d0d63169b9420febb9ba5975777c4ba6d6d2e6418eb7"
+compiler_hash = "40bafebbc088b210fa1f4d4752e2ea4db5920bdeb2cac7b32b148e3968a47b38"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x4d8e20"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "da6c6cd7dcd204889f508993b85b57625944a17fbd7086897ec3c2a32d80ecd8"
+input_hash = "3792a24122b5db153491e31b9c024e13f16405e4bd41ada6ab874112e992e820"
 aligned_pairs = 1985
 target_instructions = 1985
 candidate_instructions = 1985
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-24T22:14:51+00:00"
+writer = "test"
+measured_at = "2026-12-26T15:21:44+00:00"
 
 [["GOLD.0x004d8e20".binding_history]]
 action = "retire"
@@ -461241,26 +461241,26 @@ similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_RunOfficeSessions.c"
 
 ["GOLDDE.0x004d8e20".verification]
-source_hash = "451038264c494e975641936a9c132ac2130fd102eb7bd43eb7788fdf902c3cf2"
+source_hash = "f757eef2e2416d7352ed06474458f5ab4094b728ed3688f2021fff1a07e58298"
 reference_hash = "b2b895ca063983538bdbeeecdafa0c6c94f1e39d6bf9c126d97819da95991407"
 reference_size = "7089"
-headers_hash = "702bdcc99a7ac32f58427c4cde5ffc82bae3e7b680876e7060b544d63c807eb6"
-compiler_hash = "a7b2c56886dee939003d5a36f4e5b07b1371ef60eebdf05b268edbe017dab2b4"
+headers_hash = "7a7d5542e14e7ef56643d0d63169b9420febb9ba5975777c4ba6d6d2e6418eb7"
+compiler_hash = "40bafebbc088b210fa1f4d4752e2ea4db5920bdeb2cac7b32b148e3968a47b38"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x4d8e20"
 context_hash = ""
-defines = "REBREW_GOLD\u0000REBREW_GOLDDE"
-input_hash = "0831a5c3be7d1e93c7360c43a774b6f5191679588b32a1cf15e28a169cad93cf"
+defines = "REBREW_GOLD\nREBREW_GOLDDE"
+input_hash = "8c79c3425ea31ce1983a861faa5467e9bf460c94e5101ef741122f7a7328a9df"
 aligned_pairs = 1985
 target_instructions = 1985
 candidate_instructions = 1985
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-24T22:16:24+00:00"
+writer = "test"
+measured_at = "2026-12-26T15:21:54+00:00"
 
 [["GOLDDE.0x004d8e20".status_history]]
 old_status = "SIZE_MISMATCH"
