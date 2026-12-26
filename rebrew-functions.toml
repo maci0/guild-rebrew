@@ -267132,13 +267132,14 @@ updated_by = "test"
 ["GOLD.0x005340b0"]
 size = 1199
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-29T11:11:56+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_InitCivicBuildings.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:09:51+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 name = "gm_InitCivicBuildings"
 symbol = "_gm_InitCivicBuildings"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_InitCivicBuildings.c"
 
 ["GOLD.0x005340b0".verification]
 source_hash = "8621294e8508d1934018cc9f85cf02bb1a4dc7f95f1d02308f5ca13a3736788c"
@@ -267231,13 +267232,14 @@ kind = "FUNCTION"
 ["GOLD.0x00534560"]
 size = 273
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T05:24:33+00:00"
-file = "src/Develop/DieGildeAddOn/game/ch_CreateCharacterAtSceneObject.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:09:57+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 name = "ch_CreateCharacterAtSceneObject"
 symbol = "_ch_CreateCharacterAtSceneObject"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ch_CreateCharacterAtSceneObject.c"
 
 ["GOLD.0x00534560".verification]
 source_hash = "594a2466c68a0b4dee5da8455df4aba2ef3e63cd9c0bd4c7ce80e3051e2d00d7"
@@ -267395,13 +267397,14 @@ kind = "FUNCTION"
 ["GOLD.0x00534680"]
 size = 1312
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-18T16:09:50+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunChooseTalentDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:10:02+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 name = "d2_RunChooseTalentDialog"
 symbol = "_d2_RunChooseTalentDialog"
 kind = "FUNCTION"
 similarity = 94.535519
+moved_from = "src/Develop/Units/d2.v1/d2_RunChooseTalentDialog.c"
 
 ["GOLD.0x00534680".verification]
 source_hash = "855db174cd6b3b7b0d57da67164ce072d4b55479442b239ece381dbc569ab52d"
@@ -267500,13 +267503,14 @@ updated_by = "test"
 ["GOLD.0x00534ba0"]
 size = 3768
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T17:22:41+00:00"
-file = "src/Develop/Units/d2.v1/d2_ChooseCharacterModel.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:10:08+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 name = "d2_ChooseCharacterModel"
 symbol = "_d2_ChooseCharacterModel"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ChooseCharacterModel.c"
 
 ["GOLD.0x00534ba0".verification]
 source_hash = "62e34cede7f769152499db3a126a9013f450a1dba239236dbc2596863870b039"
@@ -267611,13 +267615,14 @@ updated_by = "test"
 ["GOLD.0x00535a60"]
 size = 2014
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T01:57:49+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunParentProfessionSelection.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:10:14+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 name = "d2_RunParentProfessionSelection"
 symbol = "_d2_RunParentProfessionSelection"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunParentProfessionSelection.c"
 
 ["GOLD.0x00535a60".verification]
 source_hash = "bb514b2d311ce95f4b112d30d2527f13c731a6d02f6d28c5f8b04398276e24e8"
@@ -267710,13 +267715,14 @@ kind = "FUNCTION"
 ["GOLD.0x00536240"]
 size = 496
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-09T23:52:58+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowChooseProfessionDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:10:19+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 name = "d2_ShowChooseProfessionDialog"
 symbol = "_d2_ShowChooseProfessionDialog"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ShowChooseProfessionDialog.c"
 
 ["GOLD.0x00536240".verification]
 source_hash = "b70e1329f6ea1b4bf767114d1aa228ad3af7bc28caf8478422291066eb17d206"
@@ -267827,13 +267833,14 @@ updated_by = "test"
 ["GOLD.0x00536430"]
 size = 1956
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T20:29:02+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunChoosePlayerDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:10:34+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 name = "d2_RunChoosePlayerDialog"
 symbol = "_d2_RunChoosePlayerDialog"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunChoosePlayerDialog.c"
 
 ["GOLD.0x00536430".verification]
 source_hash = "36a1eae8422a4dd8b46a898464dd00038264e7413555be1a66a7937191da1984"
@@ -267932,13 +267939,14 @@ updated_by = "test"
 ["GOLD.0x00536be0"]
 size = 1015
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T10:54:11+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunChooseHistoryDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:10:40+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 name = "d2_RunChooseHistoryDialog"
 symbol = "_d2_RunChooseHistoryDialog"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunChooseHistoryDialog.c"
 
 ["GOLD.0x00536be0".verification]
 source_hash = "2f97618a13a15fcd4e91d12b3b757007dd15fb85b7eb52fa1b1b01d0b4f053c8"
@@ -268036,13 +268044,14 @@ updated_by = "test"
 ["GOLD.0x00536fe0"]
 size = 249
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-10T17:49:03+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunChooseCharacterIntroDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:11:05+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 name = "d2_RunChooseCharacterIntroDialog"
 symbol = "_d2_RunChooseCharacterIntroDialog"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunChooseCharacterIntroDialog.c"
 
 ["GOLD.0x00536fe0".verification]
 source_hash = "56d3c90b5ebd052eb74ccb1983f871b07406f8e7b4d8a2595afd0944da4c923e"
@@ -268141,13 +268150,14 @@ updated_by = "test"
 ["GOLD.0x005370e0"]
 size = 433
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T13:05:21+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunChooseIntroMenu.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:11:10+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 name = "d2_RunChooseIntroMenu"
 symbol = "_d2_RunChooseIntroMenu"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunChooseIntroMenu.c"
 
 ["GOLD.0x005370e0".verification]
 source_hash = "2ad8506ed1440987a2144b65046f9d161a4e53b7ffff50b118b918b085d38c43"
@@ -268246,13 +268256,14 @@ updated_by = "test"
 ["GOLD.0x005372a0"]
 size = 496
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-17T15:38:57+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunChooseOpponentsDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:11:16+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 name = "d2_RunChooseOpponentsDialog"
 symbol = "_d2_RunChooseOpponentsDialog"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunChooseOpponentsDialog.c"
 
 ["GOLD.0x005372a0".verification]
 source_hash = "88af7020441c59480fc90a8f4e1c454301a69fbad8d3b8c76846a765fa66ce44"
@@ -268351,13 +268362,14 @@ updated_by = "test"
 ["GOLD.0x00537490"]
 size = 1790
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T20:29:14+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunChooseCityDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:11:21+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 name = "d2_RunChooseCityDialog"
 symbol = "_d2_RunChooseCityDialog"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunChooseCityDialog.c"
 
 ["GOLD.0x00537490".verification]
 source_hash = "b77fc87b6a7772fe4408834aed614404f5c19f8b9b6d1749e676c2082b022948"
@@ -268457,12 +268469,13 @@ updated_by = "test"
 size = 73
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:14+00:00"
-file = "src/Develop/Units/d2.v1/d2_StartSinglePlayerChooseCity.c"
+updated_at = "2026-12-26T03:11:26+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 symbol = "_d2_StartSinglePlayerChooseCity"
 kind = "FUNCTION"
 name = "d2_StartSinglePlayerChooseCity"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_StartSinglePlayerChooseCity.c"
 
 ["GOLD.0x00537b90".verification]
 source_hash = "5b8b54eb1eb7baf275bc9d776800a076038eecca52ed3c793bf6a719b6bfda0a"
@@ -268489,13 +268502,14 @@ measured_at = "2026-12-24T22:14:53+00:00"
 ["GOLD.0x00537be0"]
 size = 366
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-08T20:27:23+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowLoadingScreen.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:11:36+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 name = "d2_ShowLoadingScreen"
 symbol = "_d2_ShowLoadingScreen"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ShowLoadingScreen.c"
 
 ["GOLD.0x00537be0".verification]
 source_hash = "e8da15fabed53d2943ac7ddde2b378a145844742550e262b3245a330bda583ea"
@@ -268601,12 +268615,13 @@ updated_by = "test"
 size = 108
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:14+00:00"
-file = "src/Develop/Units/d2.v1/d2_SetProgressPercent.c"
+updated_at = "2026-12-26T03:11:43+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 symbol = "_d2_SetProgressPercent"
 kind = "FUNCTION"
 name = "d2_SetProgressPercent"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_SetProgressPercent.c"
 
 ["GOLD.0x00537d50".verification]
 source_hash = "fc3be31dcc666b46edde5c16c94dba19058257596d0582bb285b6cb6e26702b6"
@@ -268634,12 +268649,13 @@ measured_at = "2026-12-24T21:43:22+00:00"
 size = 113
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateSceneLoadProgress.c"
+updated_at = "2026-12-26T03:11:48+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 symbol = "_d2_UpdateSceneLoadProgress"
 kind = "FUNCTION"
 name = "d2_UpdateSceneLoadProgress"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateSceneLoadProgress.c"
 
 ["GOLD.0x00537dc0".verification]
 source_hash = "63167838190d798f6a69dfc1ffa081eba9d4f9a329c456a1966c3afeb971dedb"
@@ -489313,13 +489329,14 @@ updated_by = "test"
 ["GOLDDE.0x00534040"]
 size = 1199
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_InitCivicBuildings.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:09:51+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 name = "gm_InitCivicBuildings"
 kind = "FUNCTION"
 symbol = "_gm_InitCivicBuildings"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_InitCivicBuildings.c"
 
 ["GOLDDE.0x00534040".verification]
 source_hash = "8621294e8508d1934018cc9f85cf02bb1a4dc7f95f1d02308f5ca13a3736788c"
@@ -489346,13 +489363,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x005344f0"]
 size = 273
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/ch_CreateCharacterAtSceneObject.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:09:57+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 name = "ch_CreateCharacterAtSceneObject"
 kind = "FUNCTION"
 symbol = "_ch_CreateCharacterAtSceneObject"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ch_CreateCharacterAtSceneObject.c"
 
 ["GOLDDE.0x005344f0".verification]
 source_hash = "594a2466c68a0b4dee5da8455df4aba2ef3e63cd9c0bd4c7ce80e3051e2d00d7"
@@ -489379,13 +489397,14 @@ measured_at = "2026-12-24T20:29:35+00:00"
 ["GOLDDE.0x00534610"]
 size = 1312
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunChooseTalentDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:10:02+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 name = "d2_RunChooseTalentDialog"
 kind = "FUNCTION"
 symbol = "_d2_RunChooseTalentDialog"
 similarity = 93.640054
+moved_from = "src/Develop/Units/d2.v1/d2_RunChooseTalentDialog.c"
 
 ["GOLDDE.0x00534610".verification]
 source_hash = "855db174cd6b3b7b0d57da67164ce072d4b55479442b239ece381dbc569ab52d"
@@ -489412,13 +489431,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x00534b30"]
 size = 3768
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T17:23:00+00:00"
-file = "src/Develop/Units/d2.v1/d2_ChooseCharacterModel.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:10:08+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 name = "d2_ChooseCharacterModel"
 kind = "FUNCTION"
 symbol = "_d2_ChooseCharacterModel"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ChooseCharacterModel.c"
 
 ["GOLDDE.0x00534b30".verification]
 source_hash = "62e34cede7f769152499db3a126a9013f450a1dba239236dbc2596863870b039"
@@ -489457,13 +489477,14 @@ updated_by = "test"
 ["GOLDDE.0x005359f0"]
 size = 2014
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T04:20:44+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunParentProfessionSelection.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:10:14+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 name = "d2_RunParentProfessionSelection"
 kind = "FUNCTION"
 symbol = "_d2_RunParentProfessionSelection"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunParentProfessionSelection.c"
 
 ["GOLDDE.0x005359f0".verification]
 source_hash = "bb514b2d311ce95f4b112d30d2527f13c731a6d02f6d28c5f8b04398276e24e8"
@@ -489496,13 +489517,14 @@ updated_by = "test"
 ["GOLDDE.0x005361d0"]
 size = 1956
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T22:17:05+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunChoosePlayerDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:10:34+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 name = "d2_RunChoosePlayerDialog"
 kind = "FUNCTION"
 symbol = "_d2_RunChoosePlayerDialog"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunChoosePlayerDialog.c"
 
 ["GOLDDE.0x005361d0".verification]
 source_hash = "36a1eae8422a4dd8b46a898464dd00038264e7413555be1a66a7937191da1984"
@@ -489535,13 +489557,14 @@ updated_by = "test"
 ["GOLDDE.0x00536980"]
 size = 1015
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T11:40:44+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunChooseHistoryDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:10:40+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 name = "d2_RunChooseHistoryDialog"
 kind = "FUNCTION"
 symbol = "_d2_RunChooseHistoryDialog"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunChooseHistoryDialog.c"
 
 ["GOLDDE.0x00536980".verification]
 source_hash = "2f97618a13a15fcd4e91d12b3b757007dd15fb85b7eb52fa1b1b01d0b4f053c8"
@@ -489573,13 +489596,14 @@ updated_by = "test"
 ["GOLDDE.0x00536d80"]
 size = 249
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T13:24:29+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunChooseCharacterIntroDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:11:05+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 name = "d2_RunChooseCharacterIntroDialog"
 kind = "FUNCTION"
 symbol = "_d2_RunChooseCharacterIntroDialog"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunChooseCharacterIntroDialog.c"
 
 ["GOLDDE.0x00536d80".verification]
 source_hash = "56d3c90b5ebd052eb74ccb1983f871b07406f8e7b4d8a2595afd0944da4c923e"
@@ -489612,13 +489636,14 @@ updated_by = "test"
 ["GOLDDE.0x00536e80"]
 size = 433
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunChooseIntroMenu.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:11:10+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 name = "d2_RunChooseIntroMenu"
 kind = "FUNCTION"
 symbol = "_d2_RunChooseIntroMenu"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunChooseIntroMenu.c"
 
 ["GOLDDE.0x00536e80".verification]
 source_hash = "2ad8506ed1440987a2144b65046f9d161a4e53b7ffff50b118b918b085d38c43"
@@ -489645,13 +489670,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x00537040"]
 size = 496
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunChooseOpponentsDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:11:16+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 name = "d2_RunChooseOpponentsDialog"
 kind = "FUNCTION"
 symbol = "_d2_RunChooseOpponentsDialog"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunChooseOpponentsDialog.c"
 
 ["GOLDDE.0x00537040".verification]
 source_hash = "88af7020441c59480fc90a8f4e1c454301a69fbad8d3b8c76846a765fa66ce44"
@@ -489678,13 +489704,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x00537230"]
 size = 1790
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T22:17:16+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunChooseCityDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:11:21+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 name = "d2_RunChooseCityDialog"
 kind = "FUNCTION"
 symbol = "_d2_RunChooseCityDialog"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunChooseCityDialog.c"
 
 ["GOLDDE.0x00537230".verification]
 source_hash = "b77fc87b6a7772fe4408834aed614404f5c19f8b9b6d1749e676c2082b022948"
@@ -489717,13 +489744,14 @@ updated_by = "test"
 ["GOLDDE.0x00537930"]
 size = 73
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_StartSinglePlayerChooseCity.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:11:26+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 name = "d2_StartSinglePlayerChooseCity"
 kind = "FUNCTION"
 symbol = "_d2_StartSinglePlayerChooseCity"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_StartSinglePlayerChooseCity.c"
 
 ["GOLDDE.0x00537930".verification]
 source_hash = "5b8b54eb1eb7baf275bc9d776800a076038eecca52ed3c793bf6a719b6bfda0a"
@@ -489750,13 +489778,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x00537980"]
 size = 366
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowLoadingScreen.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:11:36+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 name = "d2_ShowLoadingScreen"
 kind = "FUNCTION"
 symbol = "_d2_ShowLoadingScreen"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ShowLoadingScreen.c"
 
 ["GOLDDE.0x00537980".verification]
 source_hash = "e8da15fabed53d2943ac7ddde2b378a145844742550e262b3245a330bda583ea"
@@ -489783,13 +489812,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x00537af0"]
 size = 108
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_SetProgressPercent.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:11:43+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 name = "d2_SetProgressPercent"
 kind = "FUNCTION"
 symbol = "_d2_SetProgressPercent"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_SetProgressPercent.c"
 
 ["GOLDDE.0x00537af0".verification]
 source_hash = "fc3be31dcc666b46edde5c16c94dba19058257596d0582bb285b6cb6e26702b6"
@@ -489816,13 +489846,14 @@ measured_at = "2026-12-24T21:44:59+00:00"
 ["GOLDDE.0x00537b60"]
 size = 113
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateSceneLoadProgress.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:11:48+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 name = "d2_UpdateSceneLoadProgress"
 kind = "FUNCTION"
 symbol = "_d2_UpdateSceneLoadProgress"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateSceneLoadProgress.c"
 
 ["GOLDDE.0x00537b60".verification]
 source_hash = "63167838190d798f6a69dfc1ffa081eba9d4f9a329c456a1966c3afeb971dedb"
@@ -512634,13 +512665,14 @@ updated_by = "test"
 ["GOLDDE.0x0058b880"]
 size = 496
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowChooseProfessionDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:10:19+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 name = "d2_ShowChooseProfessionDialog"
 kind = "FUNCTION"
 symbol = "_d2_ShowChooseProfessionDialog"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ShowChooseProfessionDialog.c"
 
 ["GOLDDE.0x0058b880".verification]
 source_hash = "b70e1329f6ea1b4bf767114d1aa228ad3af7bc28caf8478422291066eb17d206"
@@ -655587,13 +655619,14 @@ updated_by = "test"
 ["GOLDDETL.0x005223e0"]
 size = 1199
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_InitCivicBuildings.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:09:51+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 name = "gm_InitCivicBuildings"
 kind = "FUNCTION"
 symbol = "_gm_InitCivicBuildings"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_InitCivicBuildings.c"
 
 ["GOLDDETL.0x005223e0".verification]
 source_hash = "8621294e8508d1934018cc9f85cf02bb1a4dc7f95f1d02308f5ca13a3736788c"
@@ -655620,13 +655653,14 @@ measured_at = "2026-12-24T22:16:42+00:00"
 ["GOLDDETL.0x00522890"]
 size = 273
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
-file = "src/Develop/DieGildeAddOn/game/ch_CreateCharacterAtSceneObject.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:09:57+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 name = "ch_CreateCharacterAtSceneObject"
 kind = "FUNCTION"
 symbol = "_ch_CreateCharacterAtSceneObject"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ch_CreateCharacterAtSceneObject.c"
 
 ["GOLDDETL.0x00522890".verification]
 source_hash = "594a2466c68a0b4dee5da8455df4aba2ef3e63cd9c0bd4c7ce80e3051e2d00d7"
@@ -655653,13 +655687,14 @@ measured_at = "2026-12-24T20:29:56+00:00"
 ["GOLDDETL.0x005229b0"]
 size = 1280
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T04:21:29+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunChooseTalentDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:10:02+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 name = "d2_RunChooseTalentDialog"
 kind = "FUNCTION"
 symbol = "_d2_RunChooseTalentDialog"
 similarity = 95.211267
+moved_from = "src/Develop/Units/d2.v1/d2_RunChooseTalentDialog.c"
 
 ["GOLDDETL.0x005229b0".verification]
 source_hash = "855db174cd6b3b7b0d57da67164ce072d4b55479442b239ece381dbc569ab52d"
@@ -655716,13 +655751,14 @@ updated_by = "test"
 ["GOLDDETL.0x00522eb0"]
 size = 3759
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T16:04:03+00:00"
-file = "src/Develop/Units/d2.v1/d2_ChooseCharacterModel.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:10:08+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 name = "d2_ChooseCharacterModel"
 kind = "FUNCTION"
 symbol = "_d2_ChooseCharacterModel"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ChooseCharacterModel.c"
 
 ["GOLDDETL.0x00522eb0".verification]
 source_hash = "62e34cede7f769152499db3a126a9013f450a1dba239236dbc2596863870b039"
@@ -655755,13 +655791,14 @@ updated_by = "test"
 ["GOLDDETL.0x00523d60"]
 size = 2012
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T04:21:03+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunParentProfessionSelection.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:10:14+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 name = "d2_RunParentProfessionSelection"
 kind = "FUNCTION"
 symbol = "_d2_RunParentProfessionSelection"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunParentProfessionSelection.c"
 
 ["GOLDDETL.0x00523d60".verification]
 source_hash = "bb514b2d311ce95f4b112d30d2527f13c731a6d02f6d28c5f8b04398276e24e8"
@@ -655794,13 +655831,14 @@ updated_by = "test"
 ["GOLDDETL.0x00524540"]
 size = 493
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowChooseProfessionDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:10:19+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 name = "d2_ShowChooseProfessionDialog"
 kind = "FUNCTION"
 symbol = "_d2_ShowChooseProfessionDialog"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ShowChooseProfessionDialog.c"
 
 ["GOLDDETL.0x00524540".verification]
 source_hash = "b70e1329f6ea1b4bf767114d1aa228ad3af7bc28caf8478422291066eb17d206"
@@ -655827,13 +655865,14 @@ measured_at = "2026-12-24T22:16:42+00:00"
 ["GOLDDETL.0x00524730"]
 size = 1936
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T23:57:55+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunChoosePlayerDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:10:34+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 name = "d2_RunChoosePlayerDialog"
 kind = "FUNCTION"
 symbol = "_d2_RunChoosePlayerDialog"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunChoosePlayerDialog.c"
 
 ["GOLDDETL.0x00524730".verification]
 source_hash = "36a1eae8422a4dd8b46a898464dd00038264e7413555be1a66a7937191da1984"
@@ -655866,13 +655905,14 @@ updated_by = "test"
 ["GOLDDETL.0x00524ec0"]
 size = 1016
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T01:54:41+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunChooseHistoryDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:10:40+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 name = "d2_RunChooseHistoryDialog"
 kind = "FUNCTION"
 symbol = "_d2_RunChooseHistoryDialog"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunChooseHistoryDialog.c"
 
 ["GOLDDETL.0x00524ec0".verification]
 source_hash = "2f97618a13a15fcd4e91d12b3b757007dd15fb85b7eb52fa1b1b01d0b4f053c8"
@@ -655906,12 +655946,13 @@ updated_by = "test"
 size = 247
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T09:08:33+00:00"
-file = "src/Develop/Units/d3/d3_SpawnCityMapMarker.c"
+updated_at = "2026-12-26T03:11:00+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 name = "d3_SpawnCityMapMarker"
 kind = "FUNCTION"
 symbol = "_d3_SpawnCityMapMarker"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_SpawnCityMapMarker.c"
 
 ["GOLDDETL.0x005252c0".verification]
 source_hash = "194be6fc903137d45679684577c861fa9d33afd86592907f6b72a26974324b9f"
@@ -655938,13 +655979,14 @@ measured_at = "2026-12-24T20:29:56+00:00"
 ["GOLDDETL.0x005253c0"]
 size = 250
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunChooseCharacterIntroDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:11:05+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 name = "d2_RunChooseCharacterIntroDialog"
 kind = "FUNCTION"
 symbol = "_d2_RunChooseCharacterIntroDialog"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunChooseCharacterIntroDialog.c"
 
 ["GOLDDETL.0x005253c0".verification]
 source_hash = "56d3c90b5ebd052eb74ccb1983f871b07406f8e7b4d8a2595afd0944da4c923e"
@@ -655972,12 +656014,13 @@ measured_at = "2026-12-24T22:16:42+00:00"
 size = 434
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:34:48+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunChooseIntroMenu.c"
+updated_at = "2026-12-26T03:11:10+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 name = "d2_RunChooseIntroMenu"
 kind = "FUNCTION"
 symbol = "_d2_RunChooseIntroMenu"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunChooseIntroMenu.c"
 
 ["GOLDDETL.0x005254c0".verification]
 source_hash = "2ad8506ed1440987a2144b65046f9d161a4e53b7ffff50b118b918b085d38c43"
@@ -656004,13 +656047,14 @@ measured_at = "2026-12-24T22:16:42+00:00"
 ["GOLDDETL.0x00525680"]
 size = 497
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunChooseOpponentsDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:11:16+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 name = "d2_RunChooseOpponentsDialog"
 kind = "FUNCTION"
 symbol = "_d2_RunChooseOpponentsDialog"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunChooseOpponentsDialog.c"
 
 ["GOLDDETL.0x00525680".verification]
 source_hash = "88af7020441c59480fc90a8f4e1c454301a69fbad8d3b8c76846a765fa66ce44"
@@ -656037,13 +656081,14 @@ measured_at = "2026-12-24T22:16:42+00:00"
 ["GOLDDETL.0x00525880"]
 size = 1778
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T15:48:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunChooseCityDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:11:21+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 name = "d2_RunChooseCityDialog"
 kind = "FUNCTION"
 symbol = "_d2_RunChooseCityDialog"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunChooseCityDialog.c"
 
 ["GOLDDETL.0x00525880".verification]
 source_hash = "b77fc87b6a7772fe4408834aed614404f5c19f8b9b6d1749e676c2082b022948"
@@ -656082,13 +656127,14 @@ updated_by = "test"
 ["GOLDDETL.0x00525f80"]
 size = 73
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
-file = "src/Develop/Units/d2.v1/d2_StartSinglePlayerChooseCity.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:11:26+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 name = "d2_StartSinglePlayerChooseCity"
 kind = "FUNCTION"
 symbol = "_d2_StartSinglePlayerChooseCity"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_StartSinglePlayerChooseCity.c"
 
 ["GOLDDETL.0x00525f80".verification]
 source_hash = "5b8b54eb1eb7baf275bc9d776800a076038eecca52ed3c793bf6a719b6bfda0a"
@@ -656116,12 +656162,13 @@ measured_at = "2026-12-24T22:16:42+00:00"
 size = 355
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:37:59+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowLoadingScreen.c"
+updated_at = "2026-12-26T03:11:36+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 name = "d2_ShowLoadingScreen"
 kind = "FUNCTION"
 symbol = "_d2_ShowLoadingScreen"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ShowLoadingScreen.c"
 
 ["GOLDDETL.0x00525fd0".verification]
 source_hash = "e8da15fabed53d2943ac7ddde2b378a145844742550e262b3245a330bda583ea"
@@ -656148,13 +656195,14 @@ measured_at = "2026-12-24T22:16:42+00:00"
 ["GOLDDETL.0x00526140"]
 size = 108
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
-file = "src/Develop/Units/d2.v1/d2_SetProgressPercent.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:11:43+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 name = "d2_SetProgressPercent"
 kind = "FUNCTION"
 symbol = "_d2_SetProgressPercent"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_SetProgressPercent.c"
 
 ["GOLDDETL.0x00526140".verification]
 source_hash = "fc3be31dcc666b46edde5c16c94dba19058257596d0582bb285b6cb6e26702b6"
@@ -656181,13 +656229,14 @@ measured_at = "2026-12-24T21:45:11+00:00"
 ["GOLDDETL.0x005261b0"]
 size = 113
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateSceneLoadProgress.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:11:48+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 name = "d2_UpdateSceneLoadProgress"
 kind = "FUNCTION"
 symbol = "_d2_UpdateSceneLoadProgress"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateSceneLoadProgress.c"
 
 ["GOLDDETL.0x005261b0".verification]
 source_hash = "63167838190d798f6a69dfc1ffa081eba9d4f9a329c456a1966c3afeb971dedb"
@@ -907790,12 +907839,13 @@ updated_by = "test"
 size = 1199
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_InitCivicBuildings.c"
+updated_at = "2026-12-26T03:09:51+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 symbol = "_gm_InitCivicBuildings"
 name = "gm_InitCivicBuildings"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_InitCivicBuildings.c"
 
 ["GOLDTL.0x0053abe0".verification]
 source_hash = "8621294e8508d1934018cc9f85cf02bb1a4dc7f95f1d02308f5ca13a3736788c"
@@ -907835,12 +907885,13 @@ updated_by = "test"
 size = 273
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
-file = "src/Develop/DieGildeAddOn/game/ch_CreateCharacterAtSceneObject.c"
+updated_at = "2026-12-26T03:09:57+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 symbol = "_ch_CreateCharacterAtSceneObject"
 kind = "FUNCTION"
 name = "ch_CreateCharacterAtSceneObject"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ch_CreateCharacterAtSceneObject.c"
 
 ["GOLDTL.0x0053b090".verification]
 source_hash = "594a2466c68a0b4dee5da8455df4aba2ef3e63cd9c0bd4c7ce80e3051e2d00d7"
@@ -907867,13 +907918,14 @@ measured_at = "2026-12-24T20:27:56+00:00"
 ["GOLDTL.0x0053b1b0"]
 size = 1280
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T02:05:42+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunChooseTalentDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:10:02+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 symbol = "_d2_RunChooseTalentDialog"
 name = "d2_RunChooseTalentDialog"
 kind = "FUNCTION"
 similarity = 94.94382
+moved_from = "src/Develop/Units/d2.v1/d2_RunChooseTalentDialog.c"
 
 ["GOLDTL.0x0053b1b0".verification]
 source_hash = "855db174cd6b3b7b0d57da67164ce072d4b55479442b239ece381dbc569ab52d"
@@ -907936,13 +907988,14 @@ updated_by = "test"
 ["GOLDTL.0x0053b6b0"]
 size = 3759
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T16:03:08+00:00"
-file = "src/Develop/Units/d2.v1/d2_ChooseCharacterModel.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:10:08+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 symbol = "_d2_ChooseCharacterModel"
 name = "d2_ChooseCharacterModel"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ChooseCharacterModel.c"
 
 ["GOLDTL.0x0053b6b0".verification]
 source_hash = "62e34cede7f769152499db3a126a9013f450a1dba239236dbc2596863870b039"
@@ -907981,13 +908034,14 @@ updated_by = "test"
 ["GOLDTL.0x0053c560"]
 size = 2012
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T02:05:58+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunParentProfessionSelection.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:10:14+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 symbol = "_d2_RunParentProfessionSelection"
 name = "d2_RunParentProfessionSelection"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunParentProfessionSelection.c"
 
 ["GOLDTL.0x0053c560".verification]
 source_hash = "bb514b2d311ce95f4b112d30d2527f13c731a6d02f6d28c5f8b04398276e24e8"
@@ -908027,12 +908081,13 @@ updated_by = "test"
 size = 493
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowChooseProfessionDialog.c"
+updated_at = "2026-12-26T03:10:19+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 symbol = "_d2_ShowChooseProfessionDialog"
 kind = "FUNCTION"
 name = "d2_ShowChooseProfessionDialog"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ShowChooseProfessionDialog.c"
 
 ["GOLDTL.0x0053cd40".verification]
 source_hash = "b70e1329f6ea1b4bf767114d1aa228ad3af7bc28caf8478422291066eb17d206"
@@ -908060,12 +908115,13 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 227
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunChooseMissionWarning.c"
+updated_at = "2026-12-26T03:10:23+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 symbol = "_d2_RunChooseMissionWarning"
 kind = "FUNCTION"
 name = "d2_RunChooseMissionWarning"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunChooseMissionWarning.c"
 
 ["GOLDTL.0x0053cf30".verification]
 source_hash = "e60c7a3a912f0c1b3f55ed689c3f9fe342f39afaf235dc6430f63a22a43237e3"
@@ -908092,13 +908148,14 @@ measured_at = "2026-12-24T22:15:10+00:00"
 ["GOLDTL.0x0053d020"]
 size = 1124
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T18:40:37+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowChoosePlayerDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:10:29+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 symbol = "_d2_ShowChoosePlayerDialog"
 name = "d2_ShowChoosePlayerDialog"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ShowChoosePlayerDialog.c"
 
 ["GOLDTL.0x0053d020".verification]
 source_hash = "cd797c7733ace836147b82d3eec8296c53cca5ac826d128417082da00a19355c"
@@ -908143,13 +908200,14 @@ updated_by = "test"
 ["GOLDTL.0x0053d490"]
 size = 1936
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T23:56:54+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunChoosePlayerDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:10:34+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 symbol = "_d2_RunChoosePlayerDialog"
 name = "d2_RunChoosePlayerDialog"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunChoosePlayerDialog.c"
 
 ["GOLDTL.0x0053d490".verification]
 source_hash = "36a1eae8422a4dd8b46a898464dd00038264e7413555be1a66a7937191da1984"
@@ -908188,13 +908246,14 @@ updated_by = "test"
 ["GOLDTL.0x0053dc20"]
 size = 1016
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T21:15:57+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunChooseHistoryDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:10:40+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 symbol = "_d2_RunChooseHistoryDialog"
 name = "d2_RunChooseHistoryDialog"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunChooseHistoryDialog.c"
 
 ["GOLDTL.0x0053dc20".verification]
 source_hash = "2f97618a13a15fcd4e91d12b3b757007dd15fb85b7eb52fa1b1b01d0b4f053c8"
@@ -908234,12 +908293,13 @@ updated_by = "test"
 size = 1009
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunChooseHistoryMenu.c"
+updated_at = "2026-12-26T03:10:45+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 symbol = "_d2_RunChooseHistoryMenu"
 name = "d2_RunChooseHistoryMenu"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunChooseHistoryMenu.c"
 
 ["GOLDTL.0x0053e020".verification]
 source_hash = "98000e03e9b8307cee5b8cde0f682a63f147d623debb83001ba88e3d54c347bb"
@@ -908285,12 +908345,13 @@ updated_by = "test"
 size = 569
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
-file = "src/Develop/Units/d2.v1/d2_ChooseHistory.c"
+updated_at = "2026-12-26T03:10:50+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 symbol = "_d2_ChooseHistory"
 kind = "FUNCTION"
 name = "d2_ChooseHistory"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ChooseHistory.c"
 
 ["GOLDTL.0x0053e420".verification]
 source_hash = "6726340f9a97764d0778391c6d33f090a7aa3e7d922d788c03eeb7a170f190dd"
@@ -908318,12 +908379,13 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 307
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
-file = "src/Develop/Units/d3/d3_CreateMapTableTowerMarker.c"
+updated_at = "2026-12-26T03:10:55+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 symbol = "_d3_CreateMapTableTowerMarker"
 kind = "FUNCTION"
 name = "d3_CreateMapTableTowerMarker"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CreateMapTableTowerMarker.c"
 
 ["GOLDTL.0x0053e660".verification]
 source_hash = "a3c57b3e1ec5abe7ff755438434b0e34eb740448f2bddf5994c3623514a5a41a"
@@ -908351,12 +908413,13 @@ measured_at = "2026-12-24T20:27:56+00:00"
 size = 247
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T09:08:33+00:00"
-file = "src/Develop/Units/d3/d3_SpawnCityMapMarker.c"
+updated_at = "2026-12-26T03:11:00+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 symbol = "_d3_SpawnCityMapMarker"
 kind = "FUNCTION"
 name = "d3_SpawnCityMapMarker"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_SpawnCityMapMarker.c"
 
 ["GOLDTL.0x0053e7a0".verification]
 source_hash = "194be6fc903137d45679684577c861fa9d33afd86592907f6b72a26974324b9f"
@@ -908384,12 +908447,13 @@ measured_at = "2026-12-24T20:27:56+00:00"
 size = 250
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunChooseCharacterIntroDialog.c"
+updated_at = "2026-12-26T03:11:05+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 symbol = "_d2_RunChooseCharacterIntroDialog"
 kind = "FUNCTION"
 name = "d2_RunChooseCharacterIntroDialog"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunChooseCharacterIntroDialog.c"
 
 ["GOLDTL.0x0053e8a0".verification]
 source_hash = "56d3c90b5ebd052eb74ccb1983f871b07406f8e7b4d8a2595afd0944da4c923e"
@@ -908417,12 +908481,13 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 434
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:34:48+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunChooseIntroMenu.c"
+updated_at = "2026-12-26T03:11:10+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 symbol = "_d2_RunChooseIntroMenu"
 kind = "FUNCTION"
 name = "d2_RunChooseIntroMenu"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunChooseIntroMenu.c"
 
 ["GOLDTL.0x0053e9a0".verification]
 source_hash = "2ad8506ed1440987a2144b65046f9d161a4e53b7ffff50b118b918b085d38c43"
@@ -908450,12 +908515,13 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 497
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunChooseOpponentsDialog.c"
+updated_at = "2026-12-26T03:11:16+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 symbol = "_d2_RunChooseOpponentsDialog"
 kind = "FUNCTION"
 name = "d2_RunChooseOpponentsDialog"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunChooseOpponentsDialog.c"
 
 ["GOLDTL.0x0053eb60".verification]
 source_hash = "88af7020441c59480fc90a8f4e1c454301a69fbad8d3b8c76846a765fa66ce44"
@@ -908482,13 +908548,14 @@ measured_at = "2026-12-24T22:15:10+00:00"
 ["GOLDTL.0x0053ed60"]
 size = 1778
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T06:23:46+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunChooseCityDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:11:21+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 symbol = "_d2_RunChooseCityDialog"
 name = "d2_RunChooseCityDialog"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunChooseCityDialog.c"
 
 ["GOLDTL.0x0053ed60".verification]
 source_hash = "b77fc87b6a7772fe4408834aed614404f5c19f8b9b6d1749e676c2082b022948"
@@ -908534,12 +908601,13 @@ updated_by = "test"
 size = 73
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
-file = "src/Develop/Units/d2.v1/d2_StartSinglePlayerChooseCity.c"
+updated_at = "2026-12-26T03:11:26+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 symbol = "_d2_StartSinglePlayerChooseCity"
 kind = "FUNCTION"
 name = "d2_StartSinglePlayerChooseCity"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_StartSinglePlayerChooseCity.c"
 
 ["GOLDTL.0x0053f460".verification]
 source_hash = "5b8b54eb1eb7baf275bc9d776800a076038eecca52ed3c793bf6a719b6bfda0a"
@@ -908579,12 +908647,13 @@ updated_by = "test"
 size = 1
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_LoadingScreenTimerCallback.c"
+updated_at = "2026-12-26T03:11:31+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 name = "d2_LoadingScreenTimerCallback"
 kind = "FUNCTION"
 symbol = "_d2_LoadingScreenTimerCallback"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_LoadingScreenTimerCallback.c"
 
 [["GOLDTL.0x0053f4b0".status_history]]
 old_status = "MISSING_SIZE"
@@ -908618,12 +908687,13 @@ measured_at = "2026-12-24T20:27:56+00:00"
 size = 355
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:37:59+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowLoadingScreen.c"
+updated_at = "2026-12-26T03:11:36+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 symbol = "_d2_ShowLoadingScreen"
 kind = "FUNCTION"
 name = "d2_ShowLoadingScreen"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ShowLoadingScreen.c"
 
 ["GOLDTL.0x0053f4c0".verification]
 source_hash = "e8da15fabed53d2943ac7ddde2b378a145844742550e262b3245a330bda583ea"
@@ -908651,12 +908721,13 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 108
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
-file = "src/Develop/Units/d2.v1/d2_SetProgressPercent.c"
+updated_at = "2026-12-26T03:11:43+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 symbol = "_d2_SetProgressPercent"
 kind = "FUNCTION"
 name = "d2_SetProgressPercent"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_SetProgressPercent.c"
 
 ["GOLDTL.0x0053f630".verification]
 source_hash = "fc3be31dcc666b46edde5c16c94dba19058257596d0582bb285b6cb6e26702b6"
@@ -908684,12 +908755,13 @@ measured_at = "2026-12-24T21:43:38+00:00"
 size = 113
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateSceneLoadProgress.c"
+updated_at = "2026-12-26T03:11:48+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 symbol = "_d2_UpdateSceneLoadProgress"
 kind = "FUNCTION"
 name = "d2_UpdateSceneLoadProgress"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateSceneLoadProgress.c"
 
 ["GOLDTL.0x0053f6a0".verification]
 source_hash = "63167838190d798f6a69dfc1ffa081eba9d4f9a329c456a1966c3afeb971dedb"
