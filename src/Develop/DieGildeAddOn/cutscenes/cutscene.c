@@ -44,6 +44,9 @@
 #include "Develop/Units/d2.v1/control_kinds.h"
 /* clang-format on */
 
+int cut_EventLoopFlags = 0x717c6;
+int cut_TurnDurationTicks = 10;
+int cut_DuelHudFormId = -1;
 int cut_SceneScriptId = -1;
 extern char str_empty[];
 void d2_CenterForm(int, int);
