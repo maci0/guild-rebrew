@@ -11642,13 +11642,13 @@ int cm_ExChrGotoBuilding(char* e, char* out)
 	else {
 		B = A;
 	}
-	if (((CH_CHARACTER_RECORD*) o)->f_2c != -1) {
-		C = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 1, ((CH_CHARACTER_RECORD*) o)->f_2c);
+	if (((CH_CHARACTER_RECORD*) o)->building_entity_id != -1) {
+		C = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 1, ((CH_CHARACTER_RECORD*) o)->building_entity_id);
 	}
 
 	saved = d3_CurrentContextIndex;
 	if (C != 0 && gm_CheckEntityType((char*) C) != 0) {
-		k = d3_GetContextIndex(((CH_CHARACTER_RECORD*) o)->f_88);
+		k = d3_GetContextIndex(((CH_CHARACTER_RECORD*) o)->scene_context_handle);
 		d3_SelectSceneContext(k, 1);
 		if (k < 0) {
 			goto end;
@@ -11719,8 +11719,9 @@ int cm_ExChrGotoBuilding(char* e, char* out)
 		}
 	}
 	else {
-		if (((CH_CHARACTER_RECORD*) o)->f_2c != A->entity_id.s32 && ((CH_CHARACTER_RECORD*) o)->f_2c != -1) {
-			k = d3_GetContextIndex(((CH_CHARACTER_RECORD*) o)->f_88);
+		if (((CH_CHARACTER_RECORD*) o)->building_entity_id != A->entity_id.s32 &&
+			((CH_CHARACTER_RECORD*) o)->building_entity_id != -1) {
+			k = d3_GetContextIndex(((CH_CHARACTER_RECORD*) o)->scene_context_handle);
 			if (k < 0) {
 				goto end;
 			}
@@ -11834,7 +11835,7 @@ int cm_ExChrGotoBuilding(char* e, char* out)
 		}
 	}
 	else {
-		if (B->entity_id.s32 != ((CH_CHARACTER_RECORD*) o)->f_2c) {
+		if (B->entity_id.s32 != ((CH_CHARACTER_RECORD*) o)->building_entity_id) {
 			d3_SelectSceneContext(0, 1);
 			u = d3_FindSceneObject((char*) B->scene_object.s32, 0x100, 0, "dummy_TUER");
 			if (u == 0) {
@@ -11873,7 +11874,7 @@ int cm_ExChrGotoBuilding(char* e, char* out)
 			ch_CreateAction(o, 0x38, 1);
 		}
 		else if (q->type.u16 == 0xfd) {
-			if (B->entity_id.s32 == ((CH_CHARACTER_RECORD*) o)->f_2c) {
+			if (B->entity_id.s32 == ((CH_CHARACTER_RECORD*) o)->building_entity_id) {
 				goto saved_exit;
 			}
 			k = init_AllocateGebaeudeSceneSlot((char*) B);
@@ -13800,7 +13801,7 @@ int cm_ExCreateCutsceneCharAction(char* x, char* out)
 			0x2d,
 			*(int*) (x + 0x28),
 			*(int*) (x + 0x2c),
-			d3_GetContextIndex(((CH_CHARACTER_RECORD*) a)->f_88)
+			d3_GetContextIndex(((CH_CHARACTER_RECORD*) a)->scene_context_handle)
 		);
 		((CH_ACTION_RECORD*) o)->f_160 |= 2;
 		if (b != 0) {
@@ -13817,7 +13818,7 @@ int cm_ExCreateCutsceneCharAction(char* x, char* out)
 		0x3a,
 		*(int*) (x + 0x28),
 		*(int*) (x + 0x2c),
-		d3_GetContextIndex(((CH_CHARACTER_RECORD*) a)->f_88)
+		d3_GetContextIndex(((CH_CHARACTER_RECORD*) a)->scene_context_handle)
 	);
 	return 0;
 }

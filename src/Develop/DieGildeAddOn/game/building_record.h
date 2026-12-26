@@ -78,8 +78,8 @@ typedef struct BUILDING_RECORD {
 		short s16;
 		unsigned short u16;
 	} f_69;
-	int f_6d; /* +0x06d */
-	union {   /* +0x071 */
+	int exchange_fee_percent; /* +0x06d */
+	union {                   /* +0x071 */
 		char* p;
 		int s32;
 		unsigned int u32;

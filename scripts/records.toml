@@ -518,6 +518,7 @@ param_index = 0
 "0x5c" = "condition_percent"
 "0x5d" = "object_list_head"
 "0x61" = "scene_object"
+"0x6d" = "exchange_fee_percent"
 "0x71" = "plant_map"
 "0x95" = "smoke_script_id"
 "0x49" = "trade_price_multiplier"
@@ -2079,6 +2080,11 @@ producer_functions = [
     "ls_ReadCharacterRecord",
 "ch_Create", "ch_CreateAtPosition"]
 seed_locals = ["ch_Create:p"]
+
+[records.ch_character_record.field_names]
+"0x2c" = "building_entity_id"
+"0x34" = "scene_object"
+"0x88" = "scene_context_handle"
 
 [records.d3_draw_part_tl]
 access_views = true

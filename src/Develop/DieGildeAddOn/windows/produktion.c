@@ -13493,7 +13493,7 @@ void d2_ShowMoneyExchangeDialog(void* exchange_buildingArg)
 		(char*) (0x18f6),
 		exchange_building->f_69.s32,
 		*(unsigned short*) (gm_ActiveTownIndex * 0x2f4 + ((int) (gm_TownTable + 0x54))) * 2 + TXT_OBJEKT_NAMES,
-		exchange_building->f_6d
+		exchange_building->exchange_fee_percent
 	);
 	d2_SetMouseTooltip((*(char**) ((char*) txt_TextEntries + 0x63dc)));
 	d2_SetOverlayAnimation(0, 0);
@@ -13619,7 +13619,7 @@ void d2_ShowMoneyExchangeDialog(void* exchange_buildingArg)
 					counterpart_currency = player_rows[row_count_or_counterpart_index].currency_id;
 					source_currency = bank_rows[source_row_index].currency_id;
 					selected_units = bank_rows[source_row_index].selected_units;
-					fee = (exchange_building->f_6d * 0.01);
+					fee = (exchange_building->exchange_fee_percent * 0.01);
 					value = gm_TradeUnitsToAmount(selected_units, source_currency);
 					if (gm_LocalPlayerSlot != exchange_building->slot_index.u16) {
 						fee = value * fee;
@@ -13726,7 +13726,7 @@ void d2_ShowMoneyExchangeDialog(void* exchange_buildingArg)
 										 : player_rows[source_row_index].selected_units;
 					value = gm_TradeUnitsToAmount(exchange_units, counterpart_currency);
 					if (gm_LocalPlayerSlot != exchange_building->slot_index.u16) {
-						fee = ((exchange_building->f_6d * 0.01) * value);
+						fee = ((exchange_building->exchange_fee_percent * 0.01) * value);
 						converted_amount = gm_TradeUnitsToAmount(1, source_currency);
 						if (!((float) converted_amount < fee)) {
 							fee = gm_TradeUnitsToAmount(1, source_currency);
@@ -13835,7 +13835,7 @@ void d2_RunWechselGebuehrenDialog(char* o)
 	w1 = d2_GetWindowListItem((int) dlg, 1, id);
 	w2 = d2_GetWindowListItem((int) dlg, 1, id + 1);
 	d2_SetElementValue(w2, 3, 0xf, ((BUILDING_RECORD*) o)->f_69.s32);
-	d2_SetElementValue(w1, 3, 0xf, ((BUILDING_RECORD*) o)->f_6d);
+	d2_SetElementValue(w1, 3, 0xf, ((BUILDING_RECORD*) o)->exchange_fee_percent);
 
 	while (main_RunFrameLoop((void*) d2_RunWechselGebuehrenDialog, 0x677c7) != 0) {
 		if (io_RightButtonReleased != 0 || d2_DialogButtonAction == 1) {

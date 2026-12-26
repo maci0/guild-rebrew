@@ -7,15 +7,15 @@
 typedef struct CH_CHARACTER_RECORD {
 	int f_0;                   /* +0x000 */
 	unsigned char pad_4[0x28]; /* +0x004 */
-	int f_2c;                  /* +0x02c */
+	int building_entity_id;    /* +0x02c */
 	int f_30;                  /* +0x030 */
 	union {                    /* +0x034 */
 		char* p;
 		int s32;
 		void* vp;
-	} f_34;
+	} scene_object;
 	unsigned char pad_38[0x50]; /* +0x038 */
-	int f_88;                   /* +0x088 */
+	int scene_context_handle;   /* +0x088 */
 	unsigned short f_8c;        /* +0x08c */
 	unsigned char pad_8e[0x96]; /* +0x08e */
 	int f_124;                  /* +0x124 */

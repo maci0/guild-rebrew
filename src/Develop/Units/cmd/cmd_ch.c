@@ -119,14 +119,14 @@ char* CreateCharacterAtDummy(char** file, char** dummy, char** name)
 	ch = ch_CreateAtPosition(*file, pos);
 	if (ch != 0) {
 		strcpy(ch + 8, *name);
-		strcpy(((CH_CHARACTER_RECORD*) ch)->f_34.p, *name);
+		strcpy(((CH_CHARACTER_RECORD*) ch)->scene_object.p, *name);
 		rot[0] = 0.0f;
 		rot[1] = 0.0f;
 		rot[2] = 0.0f;
 		d3_TransformDirection(*dummy, d3_UnitAxisVectors, dir);
 		rot[1] = d3_SignedPlanarAngle(d3_UnitAxisVectors, dir);
-		d3_SetObjectRotation(((CH_CHARACTER_RECORD*) ch)->f_34.vp, rot);
-		d3_SetNodePosition(((CH_CHARACTER_RECORD*) ch)->f_34.vp, pos);
+		d3_SetObjectRotation(((CH_CHARACTER_RECORD*) ch)->scene_object.vp, rot);
+		d3_SetNodePosition(((CH_CHARACTER_RECORD*) ch)->scene_object.vp, pos);
 		((CH_CHARACTER_RECORD*) ch)->f_30 = *(int*) (evt_CurrentScript + 0x104);
 	}
 	else {

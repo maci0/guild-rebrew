@@ -5162,7 +5162,7 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 		geb->f_65.s32 = 0;
 		geb->f_69.u16 = 0;
 		*(unsigned short*) (((char*) geb) + 0x6b) = 0;
-		geb->f_6d = 0;
+		geb->exchange_fee_percent = 0;
 		break;
 	case 0xb:
 	case 0xc:
@@ -5174,7 +5174,7 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 	case 0x10:
 		geb->f_65.s32 = 0xa;
 		geb->f_69.s32 = 3;
-		geb->f_6d = 5;
+		geb->exchange_fee_percent = 5;
 		break;
 	case 0x48:
 	case 0x49:
@@ -6673,7 +6673,7 @@ void gm_RemoveClientEntityLink(char* p)
 	}
 	r = *(char**) (p + 0x3b);
 	if (r != 0) {
-		d3_SelectSceneContext(d3_GetContextIndex(((CH_CHARACTER_RECORD*) r)->f_88), 1);
+		d3_SelectSceneContext(d3_GetContextIndex(((CH_CHARACTER_RECORD*) r)->scene_context_handle), 1);
 		ch_DestroyCharacter(r);
 		d3_SelectSceneContext(save, 1);
 	}
@@ -13194,7 +13194,7 @@ finalize:
 		var += *(int*) (out + 0x34) + *(int*) (out + 0x38);
 	}
 	else if (*row == 0x16) {
-		val = bld->f_6d;
+		val = bld->exchange_fee_percent;
 		*(int*) (out + 0x4c) = val;
 		var += val;
 	}

@@ -1011,7 +1011,7 @@ unsigned int d2_ChooseCharacterModel(int jobCode)
 			character = ch_CreateAtPosition(name, pos);
 			ch_SetToDummy(character, dummy_spieler);
 			ch_SetVisible(character, 0);
-			*(unsigned char*) (((CH_CHARACTER_RECORD*) character)->f_34.s32 + MODEL_SELECTION_FLAG_OFFSET) &=
+			*(unsigned char*) (((CH_CHARACTER_RECORD*) character)->scene_object.s32 + MODEL_SELECTION_FLAG_OFFSET) &=
 				MODEL_SELECTION_FLAG_MASK;
 			((CH_CHARACTER_RECORD*) character)->f_8c |= 8;
 			ch_CreateAction(character, 0x38, 1);
