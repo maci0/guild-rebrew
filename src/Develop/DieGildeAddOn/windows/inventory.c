@@ -54,6 +54,9 @@
 #include "Develop/DieGildeAddOn/game/weapon_spec.h"
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include "Develop/DieGildeAddOn/game/entity.h"
+#if defined(REBREW_GOLD)
+#include "Develop/DieGildeAddOn/command/cm_change_player_identity_cmd.h"
+#endif
 /* clang-format on */
 #if defined(REBREW_GOLD)
 #define ACCEPT_ACTION 0

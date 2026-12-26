@@ -3,6 +3,7 @@
 
 #include <string.h>
 #if defined(REBREW_GOLD)
+#include "Develop/DieGildeAddOn/game/ch_motion.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #else
 #include "Develop/Units/d2.v1/d2_surface.h"

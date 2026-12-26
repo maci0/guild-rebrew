@@ -53,6 +53,9 @@
 #include "Develop/Units/dd_vesa/dd_vesa.h"
 #include "Develop/Units/d3/client_scene_loader.h"
 #include "Develop/DieGildeAddOn/command/cm_cutscene_packet_04.h"
+#if defined(REBREW_GOLD)
+#include "Develop/DieGildeAddOn/command/client_packet_builder.h"
+#endif
 #include "Develop/DieGildeAddOn/command/cm_cutscene_packet_06.h"
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"

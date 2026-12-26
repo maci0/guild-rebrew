@@ -12,6 +12,9 @@ extern char gm_DynastyInitialAttributeBase[];
 #include "../game/entity.h"
 #include "Develop/DieGildeAddOn/auxillary/bk_box.h"
 #include "Develop/DieGildeAddOn/game/friedhof_logic.h"
+#if defined(REBREW_GOLD)
+#include "Develop/DieGildeAddOn/command/command_ids.h"
+#endif
 #include "rebrew_globals.h"
 #include "rebrew_types.h"
 

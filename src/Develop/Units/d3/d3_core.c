@@ -14,7 +14,9 @@
 #include "Develop/DieGildeAddOn/game/client_input.h"
 #include "Develop/Units/d3/d3_d3d.h"
 #include <stdio.h>
+#if !defined(REBREW_GOLD)
 #include "Develop/Units/Error/error_message.h"
+#endif
 #include "Develop/Units/d3/client_d3_dialog.h"
 #include "Develop/Units/d3/d3_d3d_device.h"
 #include "Develop/Units/d3/d3_texture_formats.h"
