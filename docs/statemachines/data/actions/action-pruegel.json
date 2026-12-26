@@ -319,7 +319,7 @@
         "ch_StartMovement"
       ],
       "doc": "Starts the walk to the building +0xd0 and stores the movement command in +0xcc.",
-      "src": "he_RunPruegel:66"
+      "src": "he_RunPruegel:60"
     },
     {
       "from": "s1",
@@ -327,7 +327,7 @@
       "event": "tick",
       "guard": "!dest_found",
       "doc": "No destination building: goes straight to the resolution.",
-      "src": "he_RunPruegel:110"
+      "src": "he_RunPruegel:104"
     },
     {
       "from": "s2",
@@ -346,7 +346,7 @@
       "event": "tick",
       "guard": "!fighter_found",
       "doc": "The thug no longer exists, so the beating is called off.",
-      "src": "he_RunPruegel:74"
+      "src": "he_RunPruegel:68"
     },
     {
       "from": "s2",
@@ -357,7 +357,7 @@
         "gm_AddTime"
       ],
       "doc": "The thug is still walking to the victim. The next check is 4 minutes from now (+0x52).",
-      "src": "he_RunPruegel:81"
+      "src": "he_RunPruegel:75"
     },
     {
       "from": "s2",
@@ -365,7 +365,7 @@
       "event": "tick",
       "guard": "fighter_found && !fighter_moving",
       "doc": "The thug has stopped walking: he is at the victim's building and the patrol check follows.",
-      "src": "he_RunPruegel:84"
+      "src": "he_RunPruegel:78"
     },
     {
       "from": "s7",
@@ -391,7 +391,7 @@
         "gm_TryRecordCrime"
       ],
       "doc": "A patrol saw the thug. Records crime 0x15 (command id to +0xcc), stores the patrol entity id in +0xd4, sets +0x52 to now.",
-      "src": "he_RunPruegel:103"
+      "src": "he_RunPruegel:97"
     },
     {
       "from": "s7",
@@ -399,7 +399,7 @@
       "event": "tick",
       "guard": "!(dest_found && target_found && patrol_detected)",
       "doc": "No patrol nearby, or the building or victim is missing: the thug proceeds to the beating unobserved.",
-      "src": "he_RunPruegel:110"
+      "src": "he_RunPruegel:104"
     },
     {
       "from": "s8",
@@ -418,7 +418,7 @@
       "event": "tick",
       "guard": "cmd_pending",
       "doc": "Crime record command still pending.",
-      "src": "he_RunPruegel:115"
+      "src": "he_RunPruegel:109"
     },
     {
       "from": "s8",
@@ -432,7 +432,7 @@
         "gm_AddTime"
       ],
       "doc": "Links the evidence to the patrol entity if both exist, adds 10 minutes to +0x52.",
-      "src": "he_RunPruegel:126"
+      "src": "he_RunPruegel:120"
     },
     {
       "from": "s8",
@@ -440,7 +440,7 @@
       "event": "tick",
       "guard": "!cmd_pending && !arrest_valid",
       "doc": "The arrest cannot be completed because the building, the patrol or the crime record is gone, so the action is aborted.",
-      "src": "he_RunPruegel:130"
+      "src": "he_RunPruegel:124"
     },
     {
       "from": "s9",
@@ -462,7 +462,7 @@
         "he_StartHandlungSearch"
       ],
       "doc": "The patrol action that held the thug no longer exists, so the action is aborted and the thug removed.",
-      "src": "he_RunPruegel:135"
+      "src": "he_RunPruegel:129"
     },
     {
       "from": "s9",
@@ -473,7 +473,7 @@
         "gm_AddTime"
       ],
       "doc": "The patrol still holds the thug. The next check is 6 minutes later (added to +0x52).",
-      "src": "he_RunPruegel:139"
+      "src": "he_RunPruegel:133"
     },
     {
       "from": "s9",
@@ -485,7 +485,7 @@
         "gm_AddTime"
       ],
       "doc": "Patrol let go: thug walks back to +0x10, +0x52 = now + 4 minutes.",
-      "src": "he_RunPruegel:145"
+      "src": "he_RunPruegel:139"
     },
     {
       "from": "s4",
@@ -504,7 +504,7 @@
       "event": "tick",
       "guard": "!due",
       "doc": "The thug is still waiting for the moment of the beating.",
-      "src": "he_RunPruegel:153"
+      "src": "he_RunPruegel:147"
     },
     {
       "from": "s4",
@@ -512,7 +512,7 @@
       "event": "tick",
       "guard": "due && !target_found",
       "doc": "The victim no longer exists, so the action is aborted.",
-      "src": "he_RunPruegel:159"
+      "src": "he_RunPruegel:153"
     },
     {
       "from": "s4",
@@ -530,7 +530,7 @@
         "he_PostEntityMessage"
       ],
       "doc": "Victim holds object 0x2c0: the house entity loses 1 action point. Messages 0x1012 (to the instigator) and 0x1010 (to the victim) go only to entity types 6 and 7.",
-      "src": "he_RunPruegel:173"
+      "src": "he_RunPruegel:167"
     },
     {
       "from": "s4",
@@ -546,7 +546,7 @@
         "he_PostEntityMessage"
       ],
       "doc": "Victim holds object 0x17c: no damage, message 0xff3 to the instigator.",
-      "src": "he_RunPruegel:181"
+      "src": "he_RunPruegel:175"
     },
     {
       "from": "s4",
@@ -565,7 +565,7 @@
         "cm_RequestCopyEntityData"
       ],
       "doc": "Success: messages 0x173b and 0x173a, victim loses 2 action points (1 with object 0x2b4), crime 0x15 recorded, cm_RequestCopyEntityData(-0x19) unless the victim is type 6 or 7.",
-      "src": "he_RunPruegel:224"
+      "src": "he_RunPruegel:218"
     },
     {
       "from": "s4",
@@ -582,7 +582,7 @@
         "cm_RequestCopyEntityData"
       ],
       "doc": "Failure: messages 0x173d and 0x173c, no damage, crime 0x15 still recorded, and cm_RequestCopyEntityData(-0x19) unless the victim is type 6 or 7, as on success.",
-      "src": "he_RunPruegel:224"
+      "src": "he_RunPruegel:218"
     },
     {
       "from": "s5",
@@ -601,7 +601,7 @@
       "event": "tick",
       "guard": "!fighter_found",
       "doc": "The thug is gone before reaching home; the action ends.",
-      "src": "he_RunPruegel:229"
+      "src": "he_RunPruegel:223"
     },
     {
       "from": "s5",
@@ -612,7 +612,7 @@
         "gm_AddTime"
       ],
       "doc": "The thug is still walking. The next check is 4 minutes from now (+0x52).",
-      "src": "he_RunPruegel:235"
+      "src": "he_RunPruegel:229"
     },
     {
       "from": "s5",
@@ -620,7 +620,7 @@
       "event": "tick",
       "guard": "fighter_found && !fighter_moving",
       "doc": "The thug has stopped moving (home again after a patrol release, or still at the victim after a beating) and his job is done.",
-      "src": "he_RunPruegel:237"
+      "src": "he_RunPruegel:231"
     },
     {
       "from": "sm1",
@@ -634,7 +634,7 @@
         "he_FreeAction"
       ],
       "doc": "The job is over or failed: the hired thug is removed from the game and the record is released.",
-      "src": "he_RunPruegel:244"
+      "src": "he_RunPruegel:238"
     },
     {
       "from": "sm2",
@@ -648,7 +648,7 @@
         "he_FreeAction"
       ],
       "doc": "The action was cancelled: the hired thug is removed from the game and the record is released.",
-      "src": "he_RunPruegel:244"
+      "src": "he_RunPruegel:238"
     },
     {
       "from": "s0",
@@ -708,7 +708,7 @@
     }
   ],
   "notes": [
-    "Case 3 (he_RunPruegel:147) starts the walk back to +0x10 and advances to 4, but nothing in he_RunPruegel writes 3: states 1 and 7 go straight to 4, so only state 9 starts the walk home. State 3 is unreachable and left out of the machine. State 6 has no case.",
+    "Case 3 (he_RunPruegel:141) starts the walk back to +0x10 and advances to 4, but nothing in he_RunPruegel writes 3: states 1 and 7 go straight to 4, so only state 9 starts the walk home. State 3 is unreachable and left out of the machine. State 6 has no case.",
     "States 2, 5 and 9 have no due-time test; they only move +0x52 forward. he_RunDueActions (he_RunDueActions:9) calls a handler only when gm_GameTime is past the record's due time at +0x52, so those writes set the delay until the next tick. That gate is not modelled here.",
     "The pre-switch check treats +0xc8 == 0 as unset but the -1/-2 case only skips cm_RequestKillSpieler for -1, so a 0 id is passed to cm_RequestKillSpieler. fighter_killed approximates this.",
     "he_AllocPruegelAction (creation handler for kind 0x1a) sets +0xc8 = -1, queues the thug allocation and picks the destination building +0xd0.",

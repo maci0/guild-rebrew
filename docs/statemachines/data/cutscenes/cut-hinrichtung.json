@@ -123,7 +123,7 @@
       "to": "done",
       "event": "start",
       "guard": "exists == 0",
-      "src": "cut_PlayHinrichtung:21",
+      "src": "cut_PlayHinrichtung:23",
       "doc": "The condemned person died before the day came."
     },
     {
@@ -135,7 +135,7 @@
         "evt_StartGfxScript",
         "d3_CreateSceneRain"
       ],
-      "src": "cut_PlayHinrichtung:29",
+      "src": "cut_PlayHinrichtung:31",
       "doc": "The crowd gathers. In one of three cases it rains."
     },
     {
@@ -151,7 +151,7 @@
         "gm_ApplyEntityHealthDelta",
         "evt_StartGfxScript"
       ],
-      "src": "cut_PlayHinrichtung:76",
+      "src": "cut_PlayHinrichtung:78",
       "doc": "The host takes all health from the condemned person and the method is shown."
     },
     {
@@ -164,7 +164,7 @@
       "calls": [
         "evt_StartGfxScript"
       ],
-      "src": "cut_PlayHinrichtung:78",
+      "src": "cut_PlayHinrichtung:80",
       "doc": "Other machines only show the scene."
     },
     {
@@ -174,7 +174,7 @@
       "calls": [
         "cut_FadeToBlack"
       ],
-      "src": "cut_PlayHinrichtung:94",
+      "src": "cut_PlayHinrichtung:96",
       "doc": "The player has seen enough."
     },
     {
@@ -185,12 +185,12 @@
         "cut_CleanupCutscene",
         "msx_RestoreMusicIfAllowed"
       ],
-      "src": "cut_PlayHinrichtung:101",
+      "src": "cut_PlayHinrichtung:103",
       "doc": "Music and weather return to normal."
     }
   ],
   "notes": [
     "The order of the actors comes from the trial code, which puts the Catholic and the Protestant judge (gm_RichterKatholisch, gm_RichterEvangelisch) at places two and three. Their parts in this scene are inferred from the script arguments.",
-    "Rain is created only for weather 1 but removed for weather 1 and 2 (cut_PlayHinrichtung:96)."
+    "Rain is created only for weather 1 but removed for weather 1 and 2 (cut_PlayHinrichtung:98)."
   ]
 }

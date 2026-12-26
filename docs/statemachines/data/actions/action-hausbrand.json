@@ -242,7 +242,7 @@
         "cm_RequestPlayAnimation"
       ],
       "doc": "Light stage: sounds and effect script (see child machine), +0x52 = now + 4 minutes, +0x60 = now. On the master instance at stage 1 up to 16 residents of the building are stored at +0xb8 and sent to the nearest kind 3 building (tag str_Brand, animation str_arbeit_schoepfen). Then stage++.",
-      "src": "he_RunHausbrand:144"
+      "src": "he_RunHausbrand:145"
     },
     {
       "from": "s1",
@@ -250,7 +250,7 @@
       "event": "tick",
       "guard": "!master",
       "doc": "Other instances wait for the state change from the master.",
-      "src": "he_RunHausbrand:148"
+      "src": "he_RunHausbrand:149"
     },
     {
       "from": "s1",
@@ -261,7 +261,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Budget used up or building gone: cm_SendSetHE(-1).",
-      "src": "he_RunHausbrand:227"
+      "src": "he_RunHausbrand:228"
     },
     {
       "from": "s1",
@@ -285,7 +285,7 @@
         "ch_StartMovement"
       ],
       "doc": "The same burn step as with three stages lit (condition loss, warning sounds, helpers steered, next call in 4 minutes), but because fewer than 3 stages are lit action_state goes back to 0 and the next call lights another stage.",
-      "src": "he_RunHausbrand:190"
+      "src": "he_RunHausbrand:191"
     },
     {
       "from": "s1",
@@ -307,7 +307,7 @@
         "ch_StartMovement"
       ],
       "doc": "Burn step: condition -= burn, warning sound str_Brand_Zerstoert for the local owner at 25, 10 and 0 percent (at most once per 0x20d timer ticks), next call in 4 minutes. Each idle helper is sent to the building door or, when already within 80 units of it, to the nearest kind 3 building.",
-      "src": "he_RunHausbrand:224"
+      "src": "he_RunHausbrand:225"
     },
     {
       "from": "s1",
@@ -330,7 +330,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Burn step (helpers are still steered when any id is set), then cm_SendSetHE(-1): the budget is used up, or no helper id is set so the building pointer is not reloaded for the final test (see notes).",
-      "src": "he_RunHausbrand:227"
+      "src": "he_RunHausbrand:228"
     },
     {
       "from": "ending",
@@ -347,25 +347,25 @@
         "he_FreeAction"
       ],
       "doc": "On the master instance send every helper back to the building. Request exit of the three brand_he_<serial>_<n> scripts, stop the looped fire voice, free.",
-      "src": "he_RunHausbrand:255"
+      "src": "he_RunHausbrand:256"
     },
     {
       "from": "s0",
       "to": "ending",
       "event": "cancel",
       "doc": "The fire is stopped while it is still taking hold. Other code writes -1 or -2.",
-      "src": "he_RunHausbrand:229"
+      "src": "he_RunHausbrand:230"
     },
     {
       "from": "s1",
       "to": "ending",
       "event": "cancel",
       "doc": "The burning house is put out from outside. Other code writes -1 or -2; the next call sends the helpers back.",
-      "src": "he_RunHausbrand:229"
+      "src": "he_RunHausbrand:230"
     }
   ],
   "notes": [
-    "he_RunHausbrand:187 zeroes the local building pointer after the burn step and reloads it only inside the helper loop when a helper id is not -1. The test at he_RunHausbrand:223 (fuel > 0 and building pointer set) therefore fails when no helper is registered, and the fire ends after one burn step. The C body is status RELOC in GOLDTL, so this is the native behavior.",
+    "he_RunHausbrand:188 zeroes the local building pointer after the burn step and reloads it only inside the helper loop when a helper id is not -1. The test at he_RunHausbrand:224 (fuel > 0 and building pointer set) therefore fails when no helper is registered, and the fire ends after one burn step. The C body is status RELOC in GOLDTL, so this is the native behavior.",
     "cm_SendSetHE(-1, action) is a network command; the machine applies the state at once and folds the wait into blocked.",
     "When the building is not found in state 0 on the master instance with stage 1, the helper search still runs with a null building pointer (he_RunHausbrand:117-121). gm_FindNearestBuildingByKind (RELOC, GOLDTL 0x00504c90) then returns 0 at once, so the loop is skipped and no helper is stored.",
     "he_StartHausbrand resets the 16 helper ids to -1, sets stage 0 and frees the record when the building is not found.",

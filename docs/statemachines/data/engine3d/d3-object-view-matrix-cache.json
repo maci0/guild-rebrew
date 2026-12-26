@@ -80,7 +80,7 @@
         "d3_ComposeObserverMatrix",
         "D3DXMatrixMultiply"
       ],
-      "src": "d3_UpdateObjectCameraTransform:112",
+      "src": "d3_UpdateObjectCameraTransform:108",
       "doc": "The object moved or was never transformed: the missing matrices are computed and marked valid. The world matrix is rebuilt only when mask 0x20 is clear; the camera matrix is always rebuilt on this path."
     },
     {
@@ -103,7 +103,7 @@
         "D3DXMatrixMultiply"
       ],
       "doc": "Forced, or asked for another camera: when forced the world matrix is rebuilt too (d3_ComposeObserverMatrix), and the camera matrix is recomputed for the new camera. Without a camera, or for objects with mask 0x20 of +0x214, the world matrix is copied unchanged.",
-      "src": "d3_UpdateObjectCameraTransform:66"
+      "src": "d3_UpdateObjectCameraTransform:64"
     },
     {
       "from": "cached",

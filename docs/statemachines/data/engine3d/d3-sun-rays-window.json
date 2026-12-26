@@ -92,7 +92,7 @@
         "CreateSonnenstrahlen"
       ],
       "doc": "The weather is clearing and the roll succeeded: the player sees sun rays appear over the town.",
-      "src": "d3_UpdateLightningAndThunder:26"
+      "src": "d3_UpdateLightningAndThunder:34"
     },
     {
       "from": "*",
@@ -100,7 +100,7 @@
       "event": "frame",
       "guard": "town && clearing",
       "doc": "The weather is clearing but no rays were created this frame (roll failed or they exist already). The hour is remembered anyway.",
-      "src": "d3_UpdateLightningAndThunder:28"
+      "src": "d3_UpdateLightningAndThunder:36"
     },
     {
       "from": "marked",
@@ -111,21 +111,21 @@
         "StopSonnenstrahlen"
       ],
       "doc": "An hour has passed since the clearing and the window is closed. If a rays object exists, StopSonnenstrahlen(obj, 1) only starts its fade-out; d3_UpdateSunRays then fades the object (see d3-sun-rays-fade), so rays stays set here.",
-      "src": "d3_UpdateLightningAndThunder:33"
+      "src": "d3_UpdateLightningAndThunder:41"
     },
     {
       "from": "marked",
       "to": "marked",
       "event": "frame",
       "doc": "Still inside the window, or the player is looking at another scene: nothing changes.",
-      "src": "d3_UpdateLightningAndThunder:30"
+      "src": "d3_UpdateLightningAndThunder:38"
     },
     {
       "from": "none",
       "to": "none",
       "event": "frame",
       "doc": "No clearing weather, or not on the town map.",
-      "src": "d3_UpdateLightningAndThunder:18"
+      "src": "d3_UpdateLightningAndThunder:26"
     }
   ],
   "notes": [

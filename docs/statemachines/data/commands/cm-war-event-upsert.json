@@ -65,7 +65,7 @@
       "init": 0,
       "min": 0,
       "max": 100,
-      "doc": "Object byte +0x37: how well the building is scouted, in percent. The AI attacks only when it reaches a random 50 to 99 (ai_CalcAngriff:124), otherwise it spies again; the thieves' guild dialog shows it (d2_RunDiebesgildeInfoDialog:71)."
+      "doc": "Object byte +0x37: how well the building is scouted, in percent. The AI attacks only when it reaches a random 50 to 99 (ai_CalcAngriff:125), otherwise it spies again; the thieves' guild dialog shows it (d2_RunDiebesgildeInfoDialog:71)."
     },
     {
       "name": "ret",

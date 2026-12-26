@@ -109,7 +109,7 @@
         "evt_LoadGfxScript"
       ],
       "doc": "Sound str_Stichflamme_s on the building. For the local owner also the queued sound str_Brand_Betroffen and, when +0x104 is set, message 0x5ed. Effect script at dummy_FAHNE.",
-      "src": "he_RunHausbrand:144"
+      "src": "he_RunHausbrand:145"
     },
     {
       "from": "st1",
@@ -127,7 +127,7 @@
         "ch_StartMovement"
       ],
       "doc": "Looped sound str_Brand_l. Effect script at dummy_RAUCH_0. On the master instance the residents are collected as helpers (the helper block tests the stage before the increment, he_RunHausbrand:119).",
-      "src": "he_RunHausbrand:144"
+      "src": "he_RunHausbrand:145"
     },
     {
       "from": "st2",
@@ -137,7 +137,7 @@
         "evt_LoadGfxScript"
       ],
       "doc": "Effect script at dummy_BRAND.",
-      "src": "he_RunHausbrand:144"
+      "src": "he_RunHausbrand:145"
     }
   ],
   "notes": [

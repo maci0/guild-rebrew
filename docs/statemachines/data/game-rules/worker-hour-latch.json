@@ -90,7 +90,7 @@
         "he_SetEntityScriptFlag"
       ],
       "doc": "At a shift hour the first churchyard helper of the same building is picked and, one time in four, its script flag is set to 0. Its script, not read here, decides what it then does.",
-      "src": "gm_UpdateWorkerArrival:25"
+      "src": "gm_UpdateWorkerArrival:27"
     },
     {
       "from": "armed",

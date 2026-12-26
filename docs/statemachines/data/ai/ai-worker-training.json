@@ -175,7 +175,7 @@
         "gm_RandomMod"
       ],
       "doc": "A fighter is poorly trained, but in one of four cases the master lets it pass.",
-      "src": "ai_FlagIdleWorkersForRecovery:20"
+      "src": "ai_FlagIdleWorkersForRecovery:22"
     },
     {
       "from": "undecided",
@@ -186,7 +186,7 @@
         "marked = idle"
       ],
       "doc": "All idle fighters are chosen for training.",
-      "src": "ai_FlagIdleWorkersForRecovery:27"
+      "src": "ai_FlagIdleWorkersForRecovery:30"
     },
     {
       "from": "decided",
@@ -208,7 +208,7 @@
         "gm_RandomMod"
       ],
       "doc": "A worker is poorly trained, but in three of four cases the master keeps everyone working.",
-      "src": "ai_FlagWorkerTrainingNeeded:23"
+      "src": "ai_FlagWorkerTrainingNeeded:24"
     },
     {
       "from": "undecided",
@@ -219,7 +219,7 @@
         "marked = idle"
       ],
       "doc": "All free or producing workers are chosen for training.",
-      "src": "ai_FlagWorkerTrainingNeeded:32"
+      "src": "ai_FlagWorkerTrainingNeeded:33"
     },
     {
       "from": "undecided",
@@ -322,7 +322,7 @@
   ],
   "notes": [
     "That the bytes are talents follows from the handler of kind 0x16 (actions/he-run-trainieren-skill): it raises the byte at +0x80 plus the requested index, capped at 252. Talent i is byte +0x80+i with name text 0x16b7+i (gm_ObjBoostOneSkill:15-24, ShowPersonTooltip:80; Text_M00_Talente.res _TALENTE): 0 Negotiation, 1 Handicraft, 2 Stealth, 3 Combat, 4 Rhetoric. ai_FlagIdleWorkersForRecovery therefore tests Stealth and Combat, ai_FlagWorkerTrainingNeeded Handicraft, Stealth and Rhetoric.",
-    "When no weak worker was found the code tests the talent bytes of table index 768, one past the last slot (ai_FlagIdleWorkersForRecovery:23, ai_FlagWorkerTrainingNeeded:26), and may return 0 after a random test. Both functions are RELOC matched, so the out of range read is original. The model leaves this branch out.",
+    "When no weak worker was found the code tests the talent bytes of table index 768, one past the last slot (ai_FlagIdleWorkersForRecovery:26, ai_FlagWorkerTrainingNeeded:27), and may return 0 after a random test. Both functions are RELOC matched, so the out of range read is original. The model leaves this branch out.",
     "ai_FlagIdleWorkersForRecovery tests +0x82 and +0x83; ai_FlagWorkerTrainingNeeded tests +0x81, +0x82 and +0x84. Workers chosen by the second routine are sent by ai_SendAction0x8f with action 0x8f, not by ai_DispatchWorkerRecovery.",
     "The mark is removed when the worker is next seen with a running action 0x16. The model removes it when the request is sent, and treats one marked worker as if two had been sent.",
     "ai_DispatchWorkerRecovery also sets bit 4 of f_1c8 on each worker it sends (ai_DispatchWorkerRecovery:76), which prevents choosing the worker again in the same round.",

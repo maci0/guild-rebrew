@@ -60,7 +60,7 @@
     },
     {
       "id": "frame-end",
-      "label": "Frame end (main_RunFrameLoop:537)",
+      "label": "Frame end (main_RunFrameLoop:542)",
       "doc": "The frame loop call ends and one skipped frame is used up."
     },
     {
@@ -121,20 +121,20 @@
         "count = count > 0 ? count - 1 : 0"
       ],
       "doc": "End of frame: one skipped frame is used up.",
-      "src": "main_RunFrameLoop:537"
+      "src": "main_RunFrameLoop:542"
     },
     {
       "from": "settle",
       "to": "clear",
       "guard": "count == 0",
       "doc": "No skipped frames remain; drawing resumes.",
-      "src": "main_RunFrameLoop:537"
+      "src": "main_RunFrameLoop:542"
     },
     {
       "from": "settle",
       "to": "blocking",
       "doc": "More frames are still to be skipped.",
-      "src": "main_RunFrameLoop:537"
+      "src": "main_RunFrameLoop:542"
     },
     {
       "from": "*",

@@ -89,7 +89,7 @@
       "id": "pending",
       "label": "Deferred relight pending",
       "value": "1",
-      "doc": "d3_SelectObjectLod treats every object as needing new lighting even if its detail page did not change (GOLD.d3_SelectObjectLod:53)."
+      "doc": "d3_SelectObjectLod treats every object as needing new lighting even if its detail page did not change (GOLD.d3_SelectObjectLod:55)."
     }
   ],
   "transitions": [

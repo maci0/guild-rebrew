@@ -187,7 +187,7 @@
       "calls": [
         "gm_AddTime"
       ],
-      "src": "cut_UpdateCutscenes:18",
+      "src": "cut_UpdateCutscenes:19",
       "doc": "The old host cannot lead the event any more. A new host was requested, so the event is tried again five minutes later."
     },
     {
@@ -200,7 +200,7 @@
       "calls": [
         "gm_AddTime"
       ],
-      "src": "cut_UpdateCutscenes:25",
+      "src": "cut_UpdateCutscenes:26",
       "doc": "Somebody is still busy in another scene. The event moves by half an hour, plus nine hours if that would be at night."
     },
     {
@@ -210,7 +210,7 @@
       "calls": [
         "cm_RequestRemoveCutscene"
       ],
-      "src": "cut_UpdateCutscenes:32",
+      "src": "cut_UpdateCutscenes:33",
       "doc": "The event has lost its point, for example because the defendant died. It is cancelled on all machines."
     },
     {
@@ -219,7 +219,7 @@
       "actions": [
         "invited = 1"
       ],
-      "src": "cut_UpdateCutscenes:32",
+      "src": "cut_UpdateCutscenes:33",
       "doc": "Everybody can attend, so the event stays on the calendar."
     },
     {
@@ -227,14 +227,14 @@
       "to": "due-check",
       "event": "due",
       "guard": "(flags & 5) == 0",
-      "src": "cut_UpdateCutscenes:44",
+      "src": "cut_UpdateCutscenes:45",
       "doc": "The time has come on a machine that does not host the event, or the host check was never needed."
     },
     {
       "from": "invited-state",
       "to": "due-check",
       "event": "due",
-      "src": "cut_UpdateCutscenes:44",
+      "src": "cut_UpdateCutscenes:45",
       "doc": "The planned time of an announced event is reached."
     },
     {
@@ -244,7 +244,7 @@
       "calls": [
         "cut_ExecuteCutscene"
       ],
-      "src": "cut_UpdateCutscenes:40",
+      "src": "cut_UpdateCutscenes:41",
       "doc": "Event types without a check are always played when their time comes."
     },
     {
@@ -254,7 +254,7 @@
       "calls": [
         "cut_ExecuteCutscene"
       ],
-      "src": "cut_UpdateCutscenes:50",
+      "src": "cut_UpdateCutscenes:51",
       "doc": "The local player is bound to this event and has to watch it."
     },
     {
@@ -264,21 +264,21 @@
       "calls": [
         "cut_ExecuteCutscene"
       ],
-      "src": "cut_UpdateCutscenes:57",
+      "src": "cut_UpdateCutscenes:?",
       "doc": "Nobody here takes part, but the host must work out the result."
     },
     {
       "from": "due-check",
       "to": "invited-state",
       "guard": "locked_elsewhere && invited",
-      "src": "cut_UpdateCutscenes:51",
+      "src": "cut_UpdateCutscenes:52",
       "doc": "The local player belongs to this event but is still bound to another one. Nothing is played or freed; the entry is tried again on the next frame."
     },
     {
       "from": "due-check",
       "to": "planned",
       "guard": "locked_elsewhere",
-      "src": "cut_UpdateCutscenes:51",
+      "src": "cut_UpdateCutscenes:52",
       "doc": "The local player belongs to this event but is still bound to another one. Nothing is played or freed; the entry is tried again on the next frame."
     },
     {
@@ -287,7 +287,7 @@
       "calls": [
         "cut_FreeCutscene"
       ],
-      "src": "cut_UpdateCutscenes:63",
+      "src": "cut_UpdateCutscenes:65",
       "doc": "The local player does not take part with flag 128, and this machine is not the owner of a flag 2 event, so the entry is dropped without being shown."
     },
     {
@@ -297,13 +297,13 @@
       "calls": [
         "cut_FreeCutscene"
       ],
-      "src": "cut_UpdateCutscenes:69",
+      "src": "cut_UpdateCutscenes:72",
       "doc": "The event is over and its calendar entry is released."
     }
   ],
   "notes": [
     "The model shows one entry. The real function handles all 96 entries in one call.",
-    "An entry with field +4 (done) already set starts 60 minutes early, because cut_UpdateCutscenes:66 compares with the shifted time. This field can also be set over the network; that path is not modelled.",
+    "An entry with field +4 (done) already set starts 60 minutes early, because cut_UpdateCutscenes:? compares with the shifted time. This field can also be set over the network; that path is not modelled.",
     "Field +0x28 is set only by cm_ExCutsceneReady (cm_ExCutsceneReady:18, RELOC in GOLDTL 0x004cd590), the handler of the ready command that cut_CutsceneReady sends and waits for. That handler also writes the event id into each participant's cutscene_id. The model sets the field at the end of the successful check, which is when cut_CutsceneReady returns 1. If the server rejects the command (cm_ChkCutsceneReady finds a participant bound to another event) the handler leaves +0x28 at 0, cut_CutsceneReady returns 0 and the event is postponed by 30 minutes."
   ]
 }

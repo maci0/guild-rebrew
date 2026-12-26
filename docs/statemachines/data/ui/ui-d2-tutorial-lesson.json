@@ -598,7 +598,7 @@
         "resume = 5"
       ],
       "doc": "Kind 2 lesson before its cues: the expected input arrived, so the cue chain starts on the next step.",
-      "src": "d2_DispatchTutorialInput:53"
+      "src": "d2_DispatchTutorialInput:54"
     },
     {
       "from": "s4",
@@ -609,7 +609,7 @@
         "resume = 9"
       ],
       "doc": "Kind 2 lesson after its cues: the player began the taught action, the prompt and arrow appear.",
-      "src": "d2_DispatchTutorialInput:106"
+      "src": "d2_DispatchTutorialInput:107"
     },
     {
       "from": "s4",
@@ -770,7 +770,7 @@
         "resume = 10"
       ],
       "doc": "The player used the control the arrow pointed at. The lesson goal is reached.",
-      "src": "d2_DispatchTutorialInput:76"
+      "src": "d2_DispatchTutorialInput:77"
     },
     {
       "from": "s9",
@@ -785,7 +785,7 @@
         "d2_UpdateTutorialArrow"
       ],
       "doc": "The player left the action without finishing it. Prompt and arrow are removed and the lesson waits again.",
-      "src": "d2_DispatchTutorialInput:85"
+      "src": "d2_DispatchTutorialInput:86"
     },
     {
       "from": "s10",
@@ -835,7 +835,7 @@
         "resume = 11"
       ],
       "doc": "The player closed the taught action during the countdown, which ends it early.",
-      "src": "d2_DispatchTutorialInput:98"
+      "src": "d2_DispatchTutorialInput:99"
     },
     {
       "from": "s10",
@@ -937,7 +937,7 @@
     "State 8 has no handler: jump table entry 0x0057e844 points at the common return 0x0057e822, and no code that was read assigns 8. The state list omits it.",
     "d2_StepTutorialStateMachine: GOLD 0x00575b20, GOLDDE 0x00575860, GOLDTL 0x0057e0a0 and GOLDDETL 0x00563e90.",
     "The lesson event filter at lesson +0x3c is called by d2_DispatchTutorialEvent without any state test (only the clock pause blocks it), and the three filters write state 11 to state[0] and state[1] directly. So the completing event ends the lesson from any state while a lesson exists, not only from state 4 as modelled.",
-    "A lesson with an input callback at lesson +0x38 hands every d2_DispatchTutorialInput call to that callback instead of the key, timer and release tests (d2_DispatchTutorialInput:16,46); the input transitions here model lessons without it.",
+    "A lesson with an input callback at lesson +0x38 hands every d2_DispatchTutorialInput call to that callback instead of the key, timer and release tests (d2_DispatchTutorialInput:16,47); the input transitions here model lessons without it.",
     "The refocus test at 0x0057e0dd precedes the d2_TutorialPaused test, so with the page popup focused and no camera flight or building transition the state becomes 3 even while d2_TutorialPaused is 0; that transition's can_run guard is stricter than the code."
   ]
 }

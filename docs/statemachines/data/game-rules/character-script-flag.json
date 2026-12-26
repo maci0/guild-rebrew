@@ -376,7 +376,7 @@
         "he_SetEntityScriptFlag"
       ],
       "doc": "At a shift hour one idling assistant (role 0x1c, kind 0x14) working at the household's home may be put back to work, one time in four.",
-      "src": "gm_UpdateWorkerArrival:25"
+      "src": "gm_UpdateWorkerArrival:27"
     },
     {
       "from": "set",

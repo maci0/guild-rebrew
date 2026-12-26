@@ -202,7 +202,7 @@
         "io_PollMouseInput"
       ],
       "doc": "After drawing, the mouse device is read so the next frame has fresh data.",
-      "src": "main_RunFrameLoop:374"
+      "src": "main_RunFrameLoop:379"
     },
     {
       "from": "mouse-events",
@@ -280,7 +280,7 @@
         "frames++"
       ],
       "doc": "The poll is finished. main_RunFrameLoop then copies the menu mouse position d2_MouseX/Y from the polled state when the Windows cursor is used.",
-      "src": "main_RunFrameLoop:375"
+      "src": "main_RunFrameLoop:380"
     },
     {
       "from": "idle",

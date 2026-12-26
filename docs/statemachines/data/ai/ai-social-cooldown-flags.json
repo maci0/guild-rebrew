@@ -215,6 +215,6 @@
   ],
   "notes": [
     "No code that clears these bits was found. The round change (gm_RunRoundUpdate) resets the words at +0x1c8 and +0x1cc but not +0x1e8, and no cm_RequestChangeBits call clears bits there, so the bits appear to last for the rest of the character's life. A write through another view of the record was not ruled out.",
-    "ai_StartCannonTower sets bit 0x80000000 of the same word (ai_StartCannonTower:39)."
+    "ai_StartCannonTower sets bit 0x80000000 of the same word (ai_StartCannonTower:40)."
   ]
 }

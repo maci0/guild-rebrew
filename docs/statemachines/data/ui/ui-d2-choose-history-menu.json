@@ -276,7 +276,7 @@
         "d2_RunChoosePlayerDialog"
       ],
       "doc": "The player backed out of the creation mode, so the player data wizard reopens. retry_selection makes the next frame rerun the accept path.",
-      "src": "d2_RunChooseHistoryMenu:113"
+      "src": "d2_RunChooseHistoryMenu:114"
     },
     {
       "from": "parents",
@@ -287,7 +287,7 @@
         "ret = 1"
       ],
       "doc": "Both results end here: a failed selection only sets retry_selection and leaves accepted_selection nonzero.",
-      "src": "d2_RunChooseHistoryMenu:119"
+      "src": "d2_RunChooseHistoryMenu:120"
     },
     {
       "from": "profession",
@@ -314,14 +314,14 @@
         "d2_RunChoosePlayerDialog"
       ],
       "doc": "The player backed out of the profession choice.",
-      "src": "d2_RunChooseHistoryMenu:108"
+      "src": "d2_RunChooseHistoryMenu:109"
     }
   ],
   "notes": [
     "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
     "Only GoldTL has this function (0x0053e020).",
     "The unsigned byte 0xff stored for the default item reads back as -1 through the signed gm_SelectedMissionIndex (d2_RunChooseHistoryMenu:73).",
-    "Quirk kept from the code: when d2_RunParentProfessionSelection fails, accepted_selection stays nonzero and the menu still closes as accepted (d2_RunChooseHistoryMenu:96-125).",
+    "Quirk kept from the code: when d2_RunParentProfessionSelection fails, accepted_selection stays nonzero and the menu still closes as accepted (d2_RunChooseHistoryMenu:96-126).",
     "Loop flags 0xc6."
   ]
 }

@@ -180,7 +180,7 @@
         "ch_InsertAction"
       ],
       "doc": "The start time is reset, the found character gets flag 0x4000 and a wait action (kind 0x3b, 0x4b ticks) is inserted in front of this entry.",
-      "src": "ch_UpdateFade:49"
+      "src": "ch_UpdateFade:61"
     },
     {
       "from": "fading",
@@ -197,7 +197,7 @@
         "ch_RemoveQueueEntry"
       ],
       "doc": "Alpha is reset to 0xff on all three models before the final visibility is set.",
-      "src": "ch_UpdateFade:65"
+      "src": "ch_UpdateFade:89"
     },
     {
       "from": "fading",
@@ -206,7 +206,7 @@
       "calls": [
         "d3_ChangeObjectTransparency"
       ],
-      "src": "ch_UpdateFade:57",
+      "src": "ch_UpdateFade:71",
       "doc": "One fade step: the transparency moves toward the target."
     },
     {
@@ -219,6 +219,6 @@
   ],
   "notes": [
     "Alpha is progress for a fade in and 1 - progress for a fade out, clamped to 0..1 and scaled to 255.",
-    "The end test is alpha == 0 or alpha == 255, so a fade in whose computed alpha is exactly 0 would also end and hide the character (ch_UpdateFade:76). The start offset of one tick avoids that on the first call."
+    "The end test is alpha == 0 or alpha == 255, so a fade in whose computed alpha is exactly 0 would also end and hide the character (ch_UpdateFade:112). The start offset of one tick avoids that on the first call."
   ]
 }

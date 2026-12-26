@@ -94,7 +94,7 @@
         "d2_RunBlutracheDialog"
       ],
       "doc": "Key B opens the Zigeuner (fortune teller) curse dialog for the selected building (d2_RunBlutracheDialog, action 0x9d).",
-      "src": "gm_DispatchDebugActionKeys:14"
+      "src": "gm_DispatchDebugActionKeys:15"
     },
     {
       "from": "key",
@@ -104,7 +104,7 @@
         "d2_ShowBlutracheDialog"
       ],
       "doc": "Key C opens the theatre performance dialog for the selected building (d2_ShowBlutracheDialog, action 0xa0).",
-      "src": "gm_DispatchDebugActionKeys:20"
+      "src": "gm_DispatchDebugActionKeys:21"
     },
     {
       "from": "key",
@@ -114,7 +114,7 @@
         "d2_RunEhrerbietungDialog"
       ],
       "doc": "Key D opens the Ehrerbietung (paying respect) dialog for the selected building.",
-      "src": "gm_DispatchDebugActionKeys:26"
+      "src": "gm_DispatchDebugActionKeys:27"
     },
     {
       "from": "key",
@@ -124,7 +124,7 @@
         "d2_OpenBlutracheDialog"
       ],
       "doc": "Key E opens the begging tour dialog for the selected building (d2_OpenBlutracheDialog, action 0xa1).",
-      "src": "gm_DispatchDebugActionKeys:32"
+      "src": "gm_DispatchDebugActionKeys:33"
     },
     {
       "from": "key",
@@ -135,7 +135,7 @@
         "gm_ApplyEntityHealthDelta"
       ],
       "doc": "Key K takes 1000 health from the person whose id is in field +0x60 of the local player's record. gm_AllocClientSpieler writes a parent's id there (+0x60 and +0x64 hold the two parents), so the key kills one parent of the player character.",
-      "src": "gm_DispatchDebugActionKeys:39"
+      "src": "gm_DispatchDebugActionKeys:41"
     },
     {
       "from": "key",
@@ -145,7 +145,7 @@
         "ai_StartGraveyardOwner"
       ],
       "doc": "Key T starts the graveyard owner AI routine for the local player.",
-      "src": "gm_DispatchDebugActionKeys:53"
+      "src": "gm_DispatchDebugActionKeys:56"
     },
     {
       "from": "key",
@@ -157,7 +157,7 @@
         "ai_FireCannonVolley"
       ],
       "doc": "Key U fires a cannon volley from the selected building at the first building of category 0x0f, if a shot solution exists.",
-      "src": "gm_DispatchDebugActionKeys:67"
+      "src": "gm_DispatchDebugActionKeys:70"
     },
     {
       "from": "key",
@@ -167,7 +167,7 @@
         "gm_StartFilteredEntitySearch",
         "gm_ComputeCannonShot"
       ],
-      "src": "gm_DispatchDebugActionKeys:64",
+      "src": "gm_DispatchDebugActionKeys:67",
       "doc": "Key U finds no shot. If a category 0x0f building exists, gm_ComputeCannonShot still ran and discarded any stored firing solution; nothing is fired."
     },
     {
@@ -178,13 +178,13 @@
         "d2_RunKanoneUI"
       ],
       "doc": "Key V opens the Kanone (cannon) interface for the selected building.",
-      "src": "gm_DispatchDebugActionKeys:72"
+      "src": "gm_DispatchDebugActionKeys:75"
     },
     {
       "from": "key",
       "to": "idle",
       "doc": "Other keys, or a key whose selection is missing, do nothing.",
-      "src": "gm_DispatchDebugActionKeys:76"
+      "src": "gm_DispatchDebugActionKeys:79"
     }
   ],
   "notes": [

@@ -201,13 +201,13 @@
       "to": "rejected",
       "guard": "kind3 || (a0 != 0x42 && a0 != 0)",
       "returns": "0",
-      "src": "ai_StartCannonTower:12",
+      "src": "ai_StartCannonTower:13",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-pre",
       "to": "c-building",
-      "src": "ai_StartCannonTower:12",
+      "src": "ai_StartCannonTower:13",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -218,7 +218,7 @@
         "gm_StartFilteredEntitySearch"
       ],
       "returns": "0",
-      "src": "ai_StartCannonTower:19",
+      "src": "ai_StartCannonTower:20",
       "doc": "The actor does not own the building this action needs."
     },
     {
@@ -228,14 +228,14 @@
         "gm_QueryEntities",
         "gm_StartFilteredEntitySearch"
       ],
-      "src": "ai_StartCannonTower:22",
+      "src": "ai_StartCannonTower:23",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
       "from": "c-object",
       "to": "c-buy",
       "guard": "!has_0x256",
-      "src": "ai_StartCannonTower:23",
+      "src": "ai_StartCannonTower:24",
       "doc": "The tower is not built yet, so the actor plans to buy it."
     },
     {
@@ -244,7 +244,7 @@
       "calls": [
         "gm_LookupSlot170ByKey"
       ],
-      "src": "ai_StartCannonTower:38",
+      "src": "ai_StartCannonTower:39",
       "doc": "The residence already has its cannon (object 0x256), so the character need not buy one."
     },
     {
@@ -257,7 +257,7 @@
       "calls": [
         "ai_SelectBestMethod"
       ],
-      "src": "ai_StartCannonTower:30",
+      "src": "ai_StartCannonTower:31",
       "doc": "Another method can provide the prerequisite. That method and its request records are returned in place of this one."
     },
     {
@@ -268,7 +268,7 @@
       ],
       "returns": "0",
       "doc": "No method will buy the cannon object this turn, so the callback returns 0.",
-      "src": "ai_StartCannonTower:36"
+      "src": "ai_StartCannonTower:37"
     },
     {
       "from": "c-slot",
@@ -283,12 +283,12 @@
       ],
       "returns": "0",
       "doc": "The Domizil has no slot entry, so the callback asks the server to set mask 0x80000000 at +0x1e8 and to add the slot, and returns 0 this turn.",
-      "src": "ai_StartCannonTower:39"
+      "src": "ai_StartCannonTower:40"
     },
     {
       "from": "c-slot",
       "to": "c-target",
-      "src": "ai_StartCannonTower:44",
+      "src": "ai_StartCannonTower:45",
       "doc": "The tower is registered and ready."
     },
     {
@@ -301,7 +301,7 @@
         "gm_ResolveEntityById"
       ],
       "returns": "0",
-      "src": "ai_StartCannonTower:47",
+      "src": "ai_StartCannonTower:48",
       "doc": "No building of another owner passed the filter and the favor test, or its id does not resolve, so the plan is dropped."
     },
     {
@@ -312,7 +312,7 @@
         "gm_RandomMod",
         "gm_ResolveEntityById"
       ],
-      "src": "ai_StartCannonTower:47",
+      "src": "ai_StartCannonTower:48",
       "doc": "A target building is chosen."
     },
     {
@@ -323,7 +323,7 @@
         "gm_ComputeCannonShot"
       ],
       "returns": "0",
-      "src": "ai_StartCannonTower:54",
+      "src": "ai_StartCannonTower:55",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -336,11 +336,11 @@
         "gm_ComputeCannonShot"
       ],
       "doc": "The character will fire its cannon at the chosen building of another owner. first = {type 4, tower id}, second = {type 4, target building id}.",
-      "src": "ai_StartCannonTower:57"
+      "src": "ai_StartCannonTower:58"
     }
   ],
   "notes": [
-    "The guard reads bit 0x80000000 at +0x1cc but the request sets it at +0x1e8 (ai_StartCannonTower:38,39). The native code has the same offsets (GOLDTL 0x0048e69e reads [edi+0x1cc], 0x0048e6b4 pushes 0x1e8; RELOC), so this is original behaviour. No C source sets bit 31 of +0x1cc (all cm_RequestChangeBits on 0x1cc and direct writes were checked), and gm_RunRoundUpdate:22 clears it every round (mask 0x3d31ffc7). +0x1e8 is the NPC action flags word (ai_RollNpcActionFlags:19, bits 0x100, 0x200, 0x400 from ai_RunPamphlete, ai_RunAnschwaerzen, ai_RunBestechung) and no C source reads its bit 31. flag_31 is therefore always 0: whenever the building has no slot the routine sends the request again.",
+    "The guard reads bit 0x80000000 at +0x1cc but the request sets it at +0x1e8 (ai_StartCannonTower:39,40). The native code has the same offsets (GOLDTL 0x0048e69e reads [edi+0x1cc], 0x0048e6b4 pushes 0x1e8; RELOC), so this is original behaviour. No C source sets bit 31 of +0x1cc (all cm_RequestChangeBits on 0x1cc and direct writes were checked), and gm_RunRoundUpdate:22 clears it every round (mask 0x3d31ffc7). +0x1e8 is the NPC action flags word (ai_RollNpcActionFlags:19, bits 0x100, 0x200, 0x400 from ai_RunPamphlete, ai_RunAnschwaerzen, ai_RunBestechung) and no C source reads its bit 31. flag_31 is therefore always 0: whenever the building has no slot the routine sends the request again.",
     "The third argument is not tested in this callback."
   ]
 }

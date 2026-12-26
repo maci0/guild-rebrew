@@ -162,7 +162,7 @@
         "he_FreeAction"
       ],
       "doc": "The victim or the kidnapper no longer exists, so the demand is dropped.",
-      "src": "gm_HandleLoesegeld:215"
+      "src": "gm_HandleLoesegeld:218"
     },
     {
       "from": "s0",
@@ -206,7 +206,7 @@
         "cm_AppendPacketFieldValue",
         "gm_GetEntityTableEntry"
       ],
-      "doc": "The player pays: the +0xb0 entity gets message 0x19d4, the money goes to it, the victim is unblocked and walks home when it has a character and a home target. When the guild building exists its fields +0x65 (cleared to -1), +0x69 and +0x4d and the receiver's table entry +0x20 record the ransom. The code writes state 3 and then -1 before it returns (gm_HandleLoesegeld:101,124), so this path never runs state 3.",
+      "doc": "The player pays: the +0xb0 entity gets message 0x19d4, the money goes to it, the victim is unblocked and walks home when it has a character and a home target. When the guild building exists its fields +0x65 (cleared to -1), +0x69 and +0x4d and the receiver's table entry +0x20 record the ransom. The code writes state 3 and then -1 before it returns (gm_HandleLoesegeld:102,126), so this path never runs state 3.",
       "src": "gm_HandleLoesegeld:35"
     },
     {
@@ -222,7 +222,7 @@
         "he_FreeAction"
       ],
       "doc": "The player refuses and the thieves guild building is gone, so the action ends without a message.",
-      "src": "gm_HandleLoesegeld:106"
+      "src": "gm_HandleLoesegeld:108"
     },
     {
       "from": "s1",
@@ -235,7 +235,7 @@
         "he_MessageBoxQuickjump"
       ],
       "doc": "The player refuses to pay (button 1) and the +0xb0 entity gets message box 0x19d5 with a jump to the guild building. Any other button value ends the demand without a message.",
-      "src": "gm_HandleLoesegeld:124"
+      "src": "gm_HandleLoesegeld:126"
     },
     {
       "from": "s2",
@@ -251,7 +251,7 @@
         "he_FreeAction"
       ],
       "doc": "The AI victim would pay, but the thieves guild building is gone. The action ends.",
-      "src": "gm_HandleLoesegeld:130"
+      "src": "gm_HandleLoesegeld:133"
     },
     {
       "from": "s2",
@@ -277,7 +277,7 @@
         "gm_GetEntityTableEntry"
       ],
       "doc": "The AI victim pays (79 of 100 rolls): the +0xb0 entity gets message 0x19d4 and the money, the guild building records the ransom, and the victim is unblocked and walks home when it has a character and a home target.",
-      "src": "gm_HandleLoesegeld:186"
+      "src": "gm_HandleLoesegeld:189"
     },
     {
       "from": "s2",
@@ -293,7 +293,7 @@
         "he_FreeAction"
       ],
       "doc": "The AI victim refuses (21 of 100 rolls). The +0xb0 entity gets refusal message 0x19d5.",
-      "src": "gm_HandleLoesegeld:192"
+      "src": "gm_HandleLoesegeld:195"
     },
     {
       "from": "s3",
@@ -310,7 +310,7 @@
         "he_FreeAction"
       ],
       "doc": "A kidnapping action (type 0x3d) with the same victim exists. The ransom action sends state -1 for itself (cm_SendSetHE(-1, this action)) and is freed in the same call; the kidnapping action is not touched.",
-      "src": "gm_HandleLoesegeld:205"
+      "src": "gm_HandleLoesegeld:208"
     },
     {
       "from": "s3",
@@ -325,7 +325,7 @@
         "he_FreeAction"
       ],
       "doc": "No kidnapping action with the same victim exists. The ransom action is freed without a command.",
-      "src": "gm_HandleLoesegeld:202"
+      "src": "gm_HandleLoesegeld:205"
     },
     {
       "from": "sm1",
@@ -338,13 +338,13 @@
         "he_FreeAction"
       ],
       "doc": "The settled demand is cleaned up.",
-      "src": "gm_HandleLoesegeld:209"
+      "src": "gm_HandleLoesegeld:212"
     }
   ],
   "notes": [
     "For an NPC victim in state 0 or 2 the call returns without change until the due time (gm_HandleLoesegeld:15).",
     "The C names the +0xac entity hostage and the +0xb0 entity ransom_payer. cm_RequestTransferCurrencyNoKill takes the destination first, so the +0xac entity pays and the +0xb0 entity receives.",
     "Gold (0x00561760) was compared with the GoldTL listing after masking absolute addresses: the only difference inside the function is the pay test, test eax, eax at 0x00561855 (button value 0, LOESEGELD_PAY_ACTION) where GoldTL compares with 2 at 0x00569b85. The recorded size of 1376 bytes runs past the function's ret into the code that follows at 0x00561c40.",
-    "A state outside -2..3 returns without freeing (gm_HandleLoesegeld:212)."
+    "A state outside -2..3 returns without freeing (gm_HandleLoesegeld:215)."
   ]
 }

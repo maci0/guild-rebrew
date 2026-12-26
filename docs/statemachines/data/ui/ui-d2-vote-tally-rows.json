@@ -95,7 +95,7 @@
         "d2_SetElementFont"
       ],
       "doc": "The window is cleared, the three labels are written in font 0x54 and all counters return to 0.",
-      "src": "d2_UpdateVoteTallyIcons:6"
+      "src": "d2_UpdateVoteTallyIcons:8"
     },
     {
       "from": "*",
@@ -109,7 +109,7 @@
         "d2_AddElementToWindow"
       ],
       "doc": "A marker is added to the first row at x (count * 5 + 40) * 2.",
-      "src": "d2_UpdateVoteTallyIcons:23"
+      "src": "d2_UpdateVoteTallyIcons:25"
     },
     {
       "from": "*",
@@ -123,7 +123,7 @@
         "d2_AddElementToWindow"
       ],
       "doc": "A marker is added to the second row.",
-      "src": "d2_UpdateVoteTallyIcons:28"
+      "src": "d2_UpdateVoteTallyIcons:30"
     },
     {
       "from": "*",
@@ -137,7 +137,7 @@
         "d2_AddElementToWindow"
       ],
       "doc": "A marker is added to the third row.",
-      "src": "d2_UpdateVoteTallyIcons:33"
+      "src": "d2_UpdateVoteTallyIcons:35"
     }
   ],
   "notes": [

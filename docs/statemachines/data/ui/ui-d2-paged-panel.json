@@ -124,14 +124,14 @@
         "sb_PlayVoice"
       ],
       "doc": "The player leafs back: finished turn animations and a backward turn that is still playing are removed, then the page turns with its sound and the previous pair is shown. A quick second click back therefore cuts the running back turn short.",
-      "src": "d2_TurnBookPages:33"
+      "src": "d2_TurnBookPages:34"
     },
     {
       "from": "*",
       "to": "*",
       "event": "click-back",
       "doc": "The book is at its first pair or a forward turn is still playing, so the click does nothing.",
-      "src": "d2_TurnBookPages:18"
+      "src": "d2_TurnBookPages:19"
     },
     {
       "from": "*",
@@ -149,19 +149,19 @@
         "sb_PlayVoice"
       ],
       "doc": "The player leafs forward: the page turns with its sound and the next pair is shown.",
-      "src": "d2_TurnBookPages:63"
+      "src": "d2_TurnBookPages:64"
     },
     {
       "from": "*",
       "to": "*",
       "event": "click-forward",
       "doc": "The book is at its last pair or a turn in either direction is still playing, so the click does nothing.",
-      "src": "d2_TurnBookPages:14"
+      "src": "d2_TurnBookPages:15"
     }
   ],
   "notes": [
     "The page turn clicks are handled inside the same update call and do not change the render toggle.",
     "The toggle is one global byte shared by all paged panels.",
-    "An unfinished forward animation blocks a turn in either direction (d2_TurnBookPages:25-28,34-35,40-43). An unfinished backward animation blocks only a forward turn: for a backward turn it is removed (d2_TurnBookPages:33-37) and the new turn starts. Finished animations are removed first. While turning, up to five neighbouring pages keep their textures bound."
+    "An unfinished forward animation blocks a turn in either direction (d2_TurnBookPages:26-29,35-36,41-44). An unfinished backward animation blocks only a forward turn: for a backward turn it is removed (d2_TurnBookPages:34-38) and the new turn starts. Finished animations are removed first. While turning, up to five neighbouring pages keep their textures bound."
   ]
 }

@@ -101,7 +101,7 @@
       "to": "closed",
       "event": "timeout",
       "doc": "The time ran out, so the computed preference is used as the vote.",
-      "src": "d2_RunCouncilVoteDialog:24"
+      "src": "d2_RunCouncilVoteDialog:29"
     },
     {
       "from": "voting",
@@ -111,7 +111,7 @@
         "ret = 0"
       ],
       "doc": "The player votes with the first answer.",
-      "src": "d2_RunCouncilVoteDialog:28"
+      "src": "d2_RunCouncilVoteDialog:33"
     },
     {
       "from": "voting",
@@ -121,7 +121,7 @@
         "ret = 2"
       ],
       "doc": "The player votes with the second answer.",
-      "src": "d2_RunCouncilVoteDialog:31"
+      "src": "d2_RunCouncilVoteDialog:36"
     },
     {
       "from": "voting",
@@ -131,7 +131,7 @@
         "ret = 1"
       ],
       "doc": "The player votes with the third answer.",
-      "src": "d2_RunCouncilVoteDialog:31"
+      "src": "d2_RunCouncilVoteDialog:36"
     }
   ],
   "notes": [

@@ -175,7 +175,7 @@
         "d2_GetWindowListItem"
       ],
       "doc": "The player sees a confirmation form whose text 0x1de1 names the price.",
-      "src": "gm_HandleBekehren:52"
+      "src": "gm_HandleBekehren:54"
     },
     {
       "from": "dialog",
@@ -199,7 +199,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The player confirms and can pay: money and 6 action points are spent, characters who fail the roll take the player's faith and message 0x1de2 reports how many converted.",
-      "src": "gm_HandleBekehren:62"
+      "src": "gm_HandleBekehren:64"
     },
     {
       "from": "dialog",
@@ -212,21 +212,21 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The player confirms but has fewer than 6 action points or not enough money: a message box says so (text 0x74 or 0x75), nothing is spent and the form stays open.",
-      "src": "gm_HandleBekehren:66"
+      "src": "gm_HandleBekehren:?"
     },
     {
       "from": "dialog",
       "to": "closed",
       "event": "cancel",
       "doc": "The player backs out with the cancel button. Nothing is spent.",
-      "src": "gm_HandleBekehren:87"
+      "src": "gm_HandleBekehren:90"
     },
     {
       "from": "dialog",
       "to": "closed",
       "event": "right-click",
       "doc": "A right click closes the dialog like cancel. Nothing is spent.",
-      "src": "gm_HandleBekehren:91"
+      "src": "gm_HandleBekehren:94"
     },
     {
       "from": "closed",
@@ -238,11 +238,11 @@
         "d2_DestroyForm"
       ],
       "doc": "The form is removed and the privilege handler learns whether the action was carried out.",
-      "src": "gm_HandleBekehren:95"
+      "src": "gm_HandleBekehren:98"
     }
   ],
   "notes": [
-    "The player path does not exclude kinds 6 and 7 from conversion (gm_HandleBekehren:72), the NPC path does (gm_HandleBekehren:23).",
+    "The player path does not exclude kinds 6 and 7 from conversion (gm_HandleBekehren:75), the NPC path does (gm_HandleBekehren:?).",
     "Both paths loop over all 768 entity slots and only touch kinds below 10."
   ]
 }

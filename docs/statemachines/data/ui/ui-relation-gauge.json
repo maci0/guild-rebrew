@@ -171,7 +171,7 @@
         "d2_AddWindowValueGauge"
       ],
       "doc": "A person is put into the frame: portrait, title and name appear, and the relation bar is added.",
-      "src": "d2_UpdateGauge:7"
+      "src": "d2_UpdateGauge:9"
     },
     {
       "from": "bound",
@@ -189,7 +189,7 @@
         "d2_AddWindowValueGauge"
       ],
       "doc": "The place gets a person again. The old portrait and bar are not removed first, so they stay below the new ones.",
-      "src": "d2_UpdateGauge:7"
+      "src": "d2_UpdateGauge:9"
     },
     {
       "from": "status-text",
@@ -207,7 +207,7 @@
         "d2_SetElementValue"
       ],
       "doc": "The person has an amount (field +0x174) and the owner object holds the building's apprentice job: the line reads the number and text 0x1a39, 'Years as apprentice'.",
-      "src": "d2_UpdateGauge:20"
+      "src": "d2_UpdateGauge:22"
     },
     {
       "from": "status-text",
@@ -224,7 +224,7 @@
         "d2_DrawSegmentedBar",
         "d2_SetElementValue"
       ],
-      "src": "d2_UpdateGauge:23",
+      "src": "d2_UpdateGauge:25",
       "doc": "The person has an amount and the owner object holds the building's journeyman job: the line reads the number and text 0x1a3a, 'Years as journeyman'."
     },
     {
@@ -242,7 +242,7 @@
         "d2_DrawSegmentedBar",
         "d2_SetElementValue"
       ],
-      "src": "d2_UpdateGauge:31",
+      "src": "d2_UpdateGauge:33",
       "doc": "The person has no amount and holds the apprentice job: text 0x1a3b, 'Apprentice', stands alone."
     },
     {
@@ -260,7 +260,7 @@
         "d2_DrawSegmentedBar",
         "d2_SetElementValue"
       ],
-      "src": "d2_UpdateGauge:34",
+      "src": "d2_UpdateGauge:36",
       "doc": "The person has no amount and holds the journeyman job: text 0x1a3c, 'Journeyman', stands alone."
     },
     {
@@ -277,7 +277,7 @@
         "d2_SetElementValue"
       ],
       "doc": "The role is neither of the two, so the status line repeats the person's title and name.",
-      "src": "d2_UpdateGauge:25"
+      "src": "d2_UpdateGauge:27"
     },
     {
       "from": "status-text",
@@ -291,7 +291,7 @@
         "d2_SetElementValue"
       ],
       "doc": "The person is marked (byte +0x164), so no status line is written.",
-      "src": "d2_UpdateGauge:40"
+      "src": "d2_UpdateGauge:42"
     },
     {
       "from": "bound",
@@ -301,7 +301,7 @@
         "d2_DestroyElement"
       ],
       "doc": "The portrait, the relation bar and every element in the two 6 entry id arrays are destroyed and their ids set to -1. The name and status labels keep their last text and byte +0x20 stays 1.",
-      "src": "d2_ClearGauge:5"
+      "src": "d2_ClearGauge:7"
     }
   ],
   "notes": [

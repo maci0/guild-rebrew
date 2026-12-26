@@ -126,7 +126,7 @@
       ],
       "returns": "0",
       "doc": "The command word is written wrongly or the law does not exist.",
-      "src": "hst_HandleGesetz:34"
+      "src": "hst_HandleGesetz:37"
     },
     {
       "from": "parse",
@@ -134,7 +134,7 @@
       "guard": "strict && (n < lo || n > hi)",
       "returns": "0",
       "doc": "The law does not accept values outside its range.",
-      "src": "hst_HandleGesetz:37"
+      "src": "hst_HandleGesetz:40"
     },
     {
       "from": "parse",
@@ -147,7 +147,7 @@
       ],
       "returns": "1",
       "doc": "The town gets the new law value, adjusted to the allowed range if needed.",
-      "src": "hst_HandleGesetz:42"
+      "src": "hst_HandleGesetz:45"
     }
   ],
   "notes": [

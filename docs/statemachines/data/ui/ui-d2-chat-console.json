@@ -98,7 +98,7 @@
     "cm_RequestSendChat"
    ],
    "doc": "The player sends the typed line to the ticked receivers.",
-   "src": "d2_RunChatConsole:47"
+   "src": "d2_RunChatConsole:51"
   },
   {
    "from": "editing",
@@ -112,28 +112,28 @@
     "cm_RequestSendChat"
    ],
    "doc": "The player sends the typed line with Enter.",
-   "src": "d2_RunChatConsole:47"
+   "src": "d2_RunChatConsole:51"
   },
   {
    "from": "editing",
    "to": "closed",
    "event": "key-esc",
    "doc": "The player presses Esc to leave the dialog.",
-   "src": "d2_RunChatConsole:43"
+   "src": "d2_RunChatConsole:47"
   },
   {
    "from": "editing",
    "to": "closed",
    "event": "right-click",
    "doc": "The player right clicks, which dismisses the dialog.",
-   "src": "d2_RunChatConsole:43"
+   "src": "d2_RunChatConsole:47"
   }
  ],
  "notes": [
   "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
-  "The text is prefixed with a colour code built from the sender's field +0x54 minus 0x59a (d2_RunChatConsole:54).",
+  "The text is prefixed with a colour code built from the sender's field +0x54 minus 0x59a (d2_RunChatConsole:58).",
   "Loop flags 0x657c7.",
-  "The receiver array chat.names[8] is a stack local never cleared: only entries of ticked checkboxes are written (d2_RunChatConsole:49-53), the others keep the stack's content. How the server treats them was not traced.",
-  "The checkbox loop scans all 768 entity slots and has no limit of 8 on n, so more than eight slots of kind 7 would write past ids[8] (d2_RunChatConsole:24-32)."
+  "The receiver array chat.names[8] is a stack local never cleared: only entries of ticked checkboxes are written (d2_RunChatConsole:53-57), the others keep the stack's content. How the server treats them was not traced.",
+  "The checkbox loop scans all 768 entity slots and has no limit of 8 on n, so more than eight slots of kind 7 would write past ids[8] (d2_RunChatConsole:24-36)."
  ]
 }

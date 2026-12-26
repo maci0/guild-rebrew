@@ -170,7 +170,7 @@
   ],
   "notes": [
     "This machine follows the body that GOLD and GOLDDE compile: d2_OpenJournalBook (0x0052f390 and 0x0052f360, 452 bytes) and d3_CloseBookPagerDialog (0x0052f560 and 0x0052f530, 208 bytes). GOLDTL and GOLDDETL compile a longer body of both functions; ui-journal-book-open models their d2_OpenJournalBook.",
-    "When the byte at 0x63342d is nonzero the Z buffer is switched off while the book is open and on again in d3_CloseBookPagerDialog (d2_OpenJournalBook:89-92, d3_CloseBookPagerDialog:35-37).",
+    "When the byte at 0x63342d is nonzero the Z buffer is switched off while the book is open and on again in d3_CloseBookPagerDialog (d2_OpenJournalBook:94-97, d3_CloseBookPagerDialog:35-37).",
     "A failed page leaves the page forms created so far allocated (GOLD.d2_OpenJournalBook:47 frees only the record). With a parent the room's own book was already hidden and a copy spawned (GOLD.d2_OpenJournalBook:21-31); a failed page leaves the room book hidden and the copy in the scene."
   ]
 }

@@ -527,7 +527,7 @@
         "cm_RequestTransferCurrencyNoKill"
       ],
       "doc": "The human owner agrees to pay in the dialog. Button 2 of the dialog action (kind 0x63) writes f_b8 = 1 into this record, makes it due now, sets building bit 0x100 and transfers the demand.",
-      "src": "he_RunSchutzgeldDialog:50"
+      "src": "he_RunSchutzgeldDialog:53"
     },
     {
       "from": "s3",
@@ -540,7 +540,7 @@
         "cm_SendSetHE"
       ],
       "doc": "The human owner refuses to pay in the dialog. Button 1 writes f_b8 = 0 and makes this record due now.",
-      "src": "he_RunSchutzgeldDialog:67"
+      "src": "he_RunSchutzgeldDialog:70"
     },
     {
       "from": "s1",
@@ -574,7 +574,7 @@
   "notes": [
     "The GOLDDETL function is at 0x00539840. States, state writes and guards were confirmed in the GOLDTL disassembly (jump table at 0x00553c48 for states 1 to 4) and agree with the C body.",
     "The run handler never compares +0x52 with the game time. It only sets it, so the waits depend on the scheduler honoring +0x52; that scheduler is outside this slice part.",
-    "With answer 1 from the dialog, both he_RunSchutzgeldDialog:53 and state 3 (0x00553875) request the currency transfer and the bit change. The second request has an effect: cm_ExTransferCurrency (RELOC, GOLDTL 0x004c7bb0) has no duplicate check and subtracts the amount from the payer (gm_SubObjectNoKill) and adds it to the receiver, so the owner pays the demand twice and the round value of the home building (+0xbc) grows twice (he_RunSchutzgeldDialog:60-62 and state 3 at 0x00553888-0x0055389e). The cm_SendSetHE(3) of the dialog carries f_b8 = 1 to the driving peer, which then runs state 3. Setting bit 0x100 twice changes nothing.",
+    "With answer 1 from the dialog, both he_RunSchutzgeldDialog:56 and state 3 (0x00553875) request the currency transfer and the bit change. The second request has an effect: cm_ExTransferCurrency (RELOC, GOLDTL 0x004c7bb0) has no duplicate check and subtracts the amount from the payer (gm_SubObjectNoKill) and adds it to the receiver, so the owner pays the demand twice and the round value of the home building (+0xbc) grows twice (he_RunSchutzgeldDialog:63-65 and state 3 at 0x00553888-0x0055389e). The cm_SendSetHE(3) of the dialog carries f_b8 = 1 to the driving peer, which then runs state 3. Setting bit 0x100 twice changes nothing.",
     "If the dialog expires unanswered, f_b8 stays 2 and state 3 posts text 0x1a8f.",
     "Record flag 4 (+0x78) means the record is held back, so the handlers skip it. The meaning of flag 2 is not settled.",
     "he_InitSchutzgeld: GOLD 0x0054b3c0, GOLDDE 0x0054b170, GOLDTL 0x00553420 and GOLDDETL 0x005397d0. he_RunSchutzgeld: GOLD 0x0054b430, GOLDDE 0x0054b1e0, GOLDTL 0x00553490 and GOLDDETL 0x00539840."

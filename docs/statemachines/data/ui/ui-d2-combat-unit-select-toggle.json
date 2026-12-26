@@ -101,7 +101,7 @@
         "d2_SetSlotVisibility"
       ],
       "doc": "Hidden card of a selected unit: both card elements are hidden and the unit is not counted.",
-      "src": "d2_UpdateCombatUnitHud:30"
+      "src": "d2_UpdateCombatUnitHud:?"
     },
     {
       "from": "on",
@@ -130,7 +130,7 @@
         "d2_SetSlotVisibility"
       ],
       "doc": "Hidden card: both card elements are hidden and nothing else is drawn.",
-      "src": "d2_UpdateCombatUnitHud:30"
+      "src": "d2_UpdateCombatUnitHud:?"
     },
     {
       "from": "off",

@@ -179,7 +179,7 @@
     }
   ],
   "notes": [
-    "Callers that seed: cut_ExecuteCutscene:228 (from cutscene record +0x78); cut_RunTurnRound:193 and cut_RunCombatCutscene:66 restore a saved seed.",
+    "Callers that seed: cut_ExecuteCutscene:226 (from cutscene record +0x78); cut_RunTurnRound:193 and cut_RunCombatCutscene:67 restore a saved seed.",
     "Every draw and the seed calls format a debug string with sprintf into a local buffer that is never shown.",
     "cut_SetRandSeed: GOLD 0x004e52a0, GOLDDE 0x004e52a0, GOLDTL 0x004e6c60 and GOLDDETL 0x004d3480."
   ]

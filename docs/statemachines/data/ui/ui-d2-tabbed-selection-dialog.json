@@ -161,13 +161,13 @@
         "d2_SetElementEnabled"
       ],
       "doc": "A tab with rows becomes active and its rows are drawn from the top. A tab that turned out empty is disabled instead.",
-      "src": "d2_ShowTabbedSelectionDialog:139"
+      "src": "d2_ShowTabbedSelectionDialog:143"
     },
     {
       "from": "s2",
       "to": "s0",
       "doc": "The refresh timer is set to 0, which makes the next idle frame rebuild the lists.",
-      "src": "d2_ShowTabbedSelectionDialog:168"
+      "src": "d2_ShowTabbedSelectionDialog:176"
     },
     {
       "from": "s4",
@@ -176,14 +176,14 @@
         "d2_UpdateMatchAttitudeBars"
       ],
       "doc": "The bars show the favour between the reference person and each row.",
-      "src": "d2_ShowTabbedSelectionDialog:165"
+      "src": "d2_ShowTabbedSelectionDialog:169"
     },
     {
       "from": "s0",
       "to": "s1",
       "event": "tab-click",
       "doc": "The player wants another tab.",
-      "src": "d2_ShowTabbedSelectionDialog:208"
+      "src": "d2_ShowTabbedSelectionDialog:216"
     },
     {
       "from": "s0",
@@ -197,7 +197,7 @@
         "d2_DestroyForm"
       ],
       "doc": "No callback was given: the picked entity is the result and the dialog closes.",
-      "src": "d2_ShowTabbedSelectionDialog:218"
+      "src": "d2_ShowTabbedSelectionDialog:226"
     },
     {
       "from": "s0",
@@ -211,7 +211,7 @@
         "d2_SetFormVisibility"
       ],
       "doc": "The dialog hides while the caller's callback handles the picked entity, then shows again and stays open.",
-      "src": "d2_ShowTabbedSelectionDialog:223"
+      "src": "d2_ShowTabbedSelectionDialog:231"
     },
     {
       "from": "s0",
@@ -219,7 +219,7 @@
       "event": "right-hold-row",
       "guard": "row_valid",
       "doc": "The held row's person becomes the reference, so the bars show how everybody stands toward that person.",
-      "src": "d2_ShowTabbedSelectionDialog:184"
+      "src": "d2_ShowTabbedSelectionDialog:192"
     },
     {
       "from": "s0",
@@ -227,21 +227,21 @@
       "event": "right-hold-row",
       "guard": "!row_valid",
       "doc": "No live entity is under the cursor: the reference pointer is cleared to 0 and the bars are not redrawn. While the button stays down the frames go to the normal click handling; the release then restores the local player as reference.",
-      "src": "d2_ShowTabbedSelectionDialog:179"
+      "src": "d2_ShowTabbedSelectionDialog:187"
     },
     {
       "from": "s0",
       "to": "s4",
       "event": "right-release",
       "doc": "The reference returns to the local player and the bars are recomputed.",
-      "src": "d2_ShowTabbedSelectionDialog:197"
+      "src": "d2_ShowTabbedSelectionDialog:205"
     },
     {
       "from": "s0",
       "to": "s3",
       "event": "refresh-due",
       "doc": "Time for the periodic rebuild. The next one is due 0xd8 ticks later.",
-      "src": "d2_ShowTabbedSelectionDialog:235"
+      "src": "d2_ShowTabbedSelectionDialog:243"
     },
     {
       "from": "*",
@@ -254,7 +254,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The dialog closes without a pick.",
-      "src": "d2_ShowTabbedSelectionDialog:173"
+      "src": "d2_ShowTabbedSelectionDialog:181"
     }
   ],
   "notes": [

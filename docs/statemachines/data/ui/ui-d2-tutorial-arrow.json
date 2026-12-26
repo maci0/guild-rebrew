@@ -120,7 +120,7 @@
         "d2_DestroyElement"
       ],
       "doc": "The arrow element is destroyed.",
-      "src": "d2_UpdateTutorialArrow:126"
+      "src": "d2_UpdateTutorialArrow:128"
     },
     {
       "from": "*",
@@ -180,7 +180,7 @@
         "d2_PositionControl"
       ],
       "doc": "The rest at the target is over. The arrow jumps back to the start and the cycle repeats.",
-      "src": "d2_UpdateTutorialArrow:115"
+      "src": "d2_UpdateTutorialArrow:116"
     }
   ],
   "notes": [

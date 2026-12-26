@@ -205,7 +205,7 @@
       "from": "find-object",
       "to": "page-loop",
       "doc": "The pages use the book already standing in the scene, without a copy. +0x04 = 0 and bit 0x08 of byte +0x215 is cleared.",
-      "src": "d2_OpenJournalBook:29"
+      "src": "d2_OpenJournalBook:34"
     },
     {
       "from": "page-loop",
@@ -214,13 +214,13 @@
       "calls": [
         "d2_CreateRenderableForm"
       ],
-      "src": "d2_OpenJournalBook:42",
+      "src": "d2_OpenJournalBook:47",
       "doc": "Create the renderable form for the next page name and store its handle at +0x228 + page * 4."
     },
     {
       "from": "page-loop",
       "to": "finish",
-      "src": "d2_OpenJournalBook:88",
+      "src": "d2_OpenJournalBook:93",
       "doc": "All pages of the book are ready, so the opening is finished with fog and sound."
     },
     {
@@ -231,7 +231,7 @@
         "m_FreeTracked"
       ],
       "doc": "Form creation failed: free the record and return null. Forms created for earlier pages are not destroyed here, and with createInstance the original scene object stays hidden and the new model object stays in the scene.",
-      "src": "d2_OpenJournalBook:45"
+      "src": "d2_OpenJournalBook:50"
     },
     {
       "from": "page-form",
@@ -248,7 +248,7 @@
         "d2_SetGroupVisibility"
       ],
       "doc": "Texture names use page number index + 1. Each material of the book model whose name equals the top or bottom name has its texture (+0x50) saved into the form record (+0x110 or +0x114, stride 700) and replaced by the form's render texture. The form is rendered. Forms with loop index above 2 are hidden.",
-      "src": "d2_OpenJournalBook:49"
+      "src": "d2_OpenJournalBook:54"
     },
     {
       "from": "finish",
@@ -262,7 +262,7 @@
         "d3_SetFogEnabled",
         "sb_PlayVoice"
       ],
-      "src": "d2_OpenJournalBook:89",
+      "src": "d2_OpenJournalBook:94",
       "doc": "W buffer active: remember the flag in byte +0x272, switch fog off, then play the opening sound."
     },
     {
@@ -275,7 +275,7 @@
         "sb_PlayVoice"
       ],
       "doc": "Plays the sample named by str_Aufklappen_s (Aufklappen: opening) from d3snd_BookSampleBank with pan 0x3f and volume 0x7f.",
-      "src": "d2_OpenJournalBook:93"
+      "src": "d2_OpenJournalBook:98"
     }
   ],
   "notes": [

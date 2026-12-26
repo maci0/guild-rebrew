@@ -135,7 +135,7 @@
       "id": "tab2",
       "label": "2 Meister (masters) list visible",
       "value": "2",
-      "doc": "Each frame the wage gauges are compared with their cached values and changes are sent with cm_RequestChangeAttribute (d2_OpenPlayerStats:109-132)."
+      "doc": "Each frame the wage gauges are compared with their cached values and changes are sent with cm_RequestChangeAttribute (d2_OpenPlayerStats:110-130)."
     },
     {
       "id": "detail",
@@ -276,7 +276,7 @@
         "d2_SetGroupVisibility"
       ],
       "doc": "The player closed the building detail view. The statistics panel becomes visible again on the buildings tab.",
-      "src": "d2_OpenPlayerStats:90"
+      "src": "d2_OpenPlayerStats:91"
     },
     {
       "from": "tab2",
@@ -286,7 +286,7 @@
         "d2_ScrollWindow"
       ],
       "doc": "The player presses the scrollbar down arrow. The masters list moves one step down.",
-      "src": "d2_OpenPlayerStats:100"
+      "src": "d2_OpenPlayerStats:101"
     },
     {
       "from": "tab2",
@@ -296,7 +296,7 @@
         "d2_ScrollWindow"
       ],
       "doc": "The player presses the scrollbar up arrow. The masters list moves one step up.",
-      "src": "d2_OpenPlayerStats:104"
+      "src": "d2_OpenPlayerStats:105"
     },
     {
       "from": "tab0",
@@ -342,7 +342,7 @@
         "d2_DispatchTutorialInput"
       ],
       "doc": "The panel closes while the money tab is shown. That tab is remembered for the next opening and the tutorial is told.",
-      "src": "d2_OpenPlayerStats:134"
+      "src": "d2_OpenPlayerStats:132"
     },
     {
       "from": "tab1",
@@ -358,7 +358,7 @@
         "d2_DispatchTutorialInput"
       ],
       "doc": "The panel closes while the buildings tab is shown. That tab is remembered for the next opening and the tutorial is told.",
-      "src": "d2_OpenPlayerStats:134"
+      "src": "d2_OpenPlayerStats:132"
     },
     {
       "from": "tab2",
@@ -374,13 +374,13 @@
         "d2_DispatchTutorialInput"
       ],
       "doc": "The panel closes while the masters tab is shown. That tab is remembered for the next opening and the tutorial is told.",
-      "src": "d2_OpenPlayerStats:134"
+      "src": "d2_OpenPlayerStats:132"
     }
   ],
   "notes": [
     "The row and scroll buttons are tested in every tab while their form exists, but modeled only in the tab where it is visible.",
     "When the masters list form is -1 but the saved tab is 2, tab 2 is still preselected and no sub form is visible (d2_SetFormVisibility is called with -1). The masters button is disabled at d2_OpenPlayerStats:45.",
-    "While the money form exists d2_PopulateInventoryGrid:84-93 refills it every frame, whatever tab is shown. Closing also destroys the three sub forms (d2_OpenPlayerStats:138-146).",
+    "While the money form exists d2_PopulateInventoryGrid:84-93 refills it every frame, whatever tab is shown. Closing also destroys the three sub forms (d2_OpenPlayerStats:136-144).",
     "The file header comment describes a scripted scene driver. The code is the statistics panel described here."
   ]
 }

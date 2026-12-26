@@ -108,7 +108,7 @@
         "flags_1c8 |= 8"
       ],
       "doc": "An AI dynasty bought building slots and may not do so again this round.",
-      "src": "gm_TryAutoUpgradeBuildingSlots:94"
+      "src": "gm_TryAutoUpgradeBuildingSlots:95"
     },
     {
       "from": "latched",
@@ -118,7 +118,7 @@
         "flags_1c8 |= 8"
       ],
       "doc": "Another latch was already set; the slot upgrade bit is added.",
-      "src": "gm_TryAutoUpgradeBuildingSlots:94"
+      "src": "gm_TryAutoUpgradeBuildingSlots:95"
     },
     {
       "from": "latched",

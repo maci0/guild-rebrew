@@ -184,7 +184,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "No request for this building is pending, so the request is sent. Packet: type 7, actor is the local player, target is the building, field +0x5c is 1, field +0x60 is -1 for an entity type record or the selected room id. Then notice text 0x1939 is shown.",
-      "src": "d2_ConfirmMeisterbrief:44"
+      "src": "d2_ConfirmMeisterbrief:45"
     },
     {
       "from": "open",
@@ -198,7 +198,7 @@
         "he_StartHandlungSearch"
       ],
       "doc": "A request for this building is already pending, so the dialog closes without a second packet and without the notice.",
-      "src": "d2_ConfirmMeisterbrief:68"
+      "src": "d2_ConfirmMeisterbrief:69"
     },
     {
       "from": "open",
@@ -209,7 +209,7 @@
         "close_requested = 1"
       ],
       "doc": "The player chooses the decline entry, which exists only in the two entry layout.",
-      "src": "d2_ConfirmMeisterbrief:70"
+      "src": "d2_ConfirmMeisterbrief:71"
     },
     {
       "from": "open",
@@ -220,7 +220,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The request window is removed.",
-      "src": "d2_ConfirmMeisterbrief:75"
+      "src": "d2_ConfirmMeisterbrief:76"
     }
   ],
   "notes": [

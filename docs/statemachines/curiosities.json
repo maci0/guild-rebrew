@@ -53,7 +53,7 @@
     "category": "bug",
     "machine": "ui-d2-equipment-dialog",
     "text": "One click in the equipment dialog can hand a worker two weapons. After handing out a weapon from the building's store, the same click also scans the trade cart slots and hands out a selected cart weapon, without the store path's \"already armed\" test.",
-    "evidence": ["d2_RunEquipmentDialog:79", "d2_RunEquipmentDialog:112"],
+    "evidence": ["d2_RunEquipmentDialog:80", "d2_RunEquipmentDialog:113"],
     "basis": "source"
   },
   {
@@ -149,7 +149,7 @@
     "category": "bug",
     "machine": "ai-start-cannon-tower",
     "text": "When a computer player searches for a target within a favour range, for example a building of someone it likes at most 32 to 63 for a cannon tower shot, the search compares each favour with an uninitialised local variable for both bounds. A candidate passes only if its favour equals that stale value.",
-    "evidence": ["ai_FindEntityInFavorRange:38", "GOLDTL 0x004a5f6d", "ai_StartCannonTower:46"],
+    "evidence": ["ai_FindEntityInFavorRange:38", "GOLDTL 0x004a5f6d", "ai_StartCannonTower:47"],
     "basis": "source"
   },
   {
@@ -438,7 +438,7 @@
     "category": "bug",
     "machine": "loesegeld-action",
     "text": "Accepting the ransom in the player prompt sets state 3, then the shared exit overwrites it with -1. The computer branch returns with state 3 still set.",
-    "evidence": ["GOLDTL 0x00569a90", "gm_HandleLoesegeld:101", "gm_HandleLoesegeld:123", "gm_HandleLoesegeld:186"],
+    "evidence": ["GOLDTL 0x00569a90", "gm_HandleLoesegeld:102", "gm_HandleLoesegeld:125", "gm_HandleLoesegeld:189"],
     "basis": "source"
   },
   {
@@ -448,10 +448,10 @@
     "text": "The divorce prompt displays the sum of an 8% share and a separately rounded 4% share of wealth. The funds check and the actual transfer use only the 8% share.",
     "evidence": [
       "GOLDTL 0x005d52d0",
-      "d2_RunDivorceAction:39",
-      "d2_RunDivorceAction:46",
-      "d2_RunDivorceAction:60",
-      "d2_RunDivorceAction:77"
+      "d2_RunDivorceAction:40",
+      "d2_RunDivorceAction:47",
+      "d2_RunDivorceAction:?",
+      "d2_RunDivorceAction:?"
     ],
     "basis": "source"
   },
@@ -482,7 +482,7 @@
     "category": "dead",
     "machine": "action-pruegel",
     "text": "When the brawl resolves, the handler jumps to state 4. It has a walk-home branch for state 3, but its own transitions never enter it.",
-    "evidence": ["GOLDTL 0x00562ba0", "he_RunPruegel:84", "he_RunPruegel:110", "he_RunPruegel:147"],
+    "evidence": ["GOLDTL 0x00562ba0", "he_RunPruegel:78", "he_RunPruegel:104", "he_RunPruegel:141"],
     "basis": "source"
   },
   {
@@ -531,7 +531,7 @@
     "evidence": [
       "GOLDTL 0x00506ab0",
       "GOLDTL 0x004f57e0",
-      "gm_KillSpieler:40",
+      "gm_KillSpieler:?",
       "gm_KillSpieler:53",
       "cm_FindFreeCrimeSlot:8"
     ],
@@ -651,7 +651,7 @@
     "category": "bug",
     "machine": "action-schutzgeld",
     "text": "Accepting the demand issues a payment and sets the running protection action to state 3 with the accepted outcome. The accepted branch of state 3 requests the same payment again.",
-    "evidence": ["GOLDTL 0x00553110", "GOLDTL 0x00553823", "GOLDTL 0x00553875", "he_RunSchutzgeldDialog:44"],
+    "evidence": ["GOLDTL 0x00553110", "GOLDTL 0x00553823", "GOLDTL 0x00553875", "he_RunSchutzgeldDialog:47"],
     "basis": "native"
   },
   {
@@ -662,8 +662,8 @@
     "evidence": [
       "GOLDTL 0x00553110",
       "GOLDTL 0x00546190",
-      "he_RunSchutzgeldDialog:12",
-      "he_RunSchutzgeldDialog:74",
+      "he_RunSchutzgeldDialog:15",
+      "he_RunSchutzgeldDialog:77",
       "he_FreeAction:37"
     ],
     "basis": "source"
@@ -673,7 +673,7 @@
     "category": "bug",
     "machine": "he-run-schutzgeld-dialog",
     "text": "The protection-money prompt formats the demand only for language indices 0 and 1. It opens the form for other indices and skips the text insertion.",
-    "evidence": ["GOLDTL 0x00553110", "he_RunSchutzgeldDialog:75", "he_RunSchutzgeldDialog:81"],
+    "evidence": ["GOLDTL 0x00553110", "he_RunSchutzgeldDialog:78", "he_RunSchutzgeldDialog:84"],
     "basis": "source"
   },
   {
@@ -1008,7 +1008,7 @@
     "category": "odd",
     "machine": "ch-fade-action",
     "text": "If a figure leaves the current scene or sector before its fade starts, the handler sets its visibility immediately and removes the fade action. Figures in the shown scene normally get a 50-tick transparency ramp.",
-    "evidence": ["GOLDTL 0x0040ba30", "ch_UpdateFade:9", "ch_UpdateFade:14", "ch_UpdateFade:38"],
+    "evidence": ["GOLDTL 0x0040ba30", "ch_UpdateFade:9", "ch_UpdateFade:14", "ch_UpdateFade:50"],
     "basis": "source"
   },
   {
@@ -1199,7 +1199,7 @@
       "GOLDTL 0x004c940b",
       "GOLDTL 0x004c9414",
       "GOLDTL 0x0054da10",
-      "he_DetectNearbyPatrolAction:58",
+      "he_DetectNearbyPatrolAction:59",
       "he_UpdateRobberyAction:50"
     ],
     "basis": "native"
@@ -1302,7 +1302,7 @@
     "category": "bug",
     "machine": "ui-d2-divorce-action",
     "text": "After submitting the settlement, the dialog clears its text, writes the confirmation and requests closure in the same button handler. There is no separate confirmation screen to acknowledge.",
-    "evidence": ["GOLDTL 0x005d52d0", "d2_RunDivorceAction:77", "d2_RunDivorceAction:86"],
+    "evidence": ["GOLDTL 0x005d52d0", "d2_RunDivorceAction:?", "d2_RunDivorceAction:88"],
     "basis": "source"
   },
   {
@@ -1382,7 +1382,7 @@
     "category": "bug",
     "machine": "cut-hochzeit-cutscene",
     "text": "The wedding waits while each voice is reported playing. With no sound driver the voice check always reports playing, so at the first voice the scene can advance only through the input exit.",
-    "evidence": ["GOLDTL 0x004e2090", "GOLDTL 0x00423460", "cut_PlayHochzeitCutscene:57", "sb_CheckVoicePlaying:9"],
+    "evidence": ["GOLDTL 0x004e2090", "GOLDTL 0x00423460", "cut_PlayHochzeitCutscene:59", "sb_CheckVoicePlaying:9"],
     "basis": "source"
   },
   {

@@ -145,7 +145,7 @@
         "d2_GetWindowListItem"
       ],
       "doc": "The human player is asked to confirm the counter espionage.",
-      "src": "gm_HandleGegenspionage:38"
+      "src": "gm_HandleGegenspionage:39"
     },
     {
       "from": "dialog",
@@ -167,7 +167,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The player confirms: 4 points are spent, spying actions against the player end, and a box lists each spy (text 0x1db9) or says none was found (text 0x1dba).",
-      "src": "gm_HandleGegenspionage:48"
+      "src": "gm_HandleGegenspionage:49"
     },
     {
       "from": "dialog",
@@ -179,7 +179,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The player confirms with fewer than 4 action points: message 0x74 says so, nothing is spent and the form stays open.",
-      "src": "gm_HandleGegenspionage:49"
+      "src": "gm_HandleGegenspionage:50"
     },
     {
       "from": "dialog",
@@ -189,7 +189,7 @@
         "ret = 2"
       ],
       "doc": "The player cancels. Nothing is spent.",
-      "src": "gm_HandleGegenspionage:78"
+      "src": "gm_HandleGegenspionage:80"
     },
     {
       "from": "dialog",
@@ -199,11 +199,11 @@
         "ret = 2"
       ],
       "doc": "A right click closes the form like cancel.",
-      "src": "gm_HandleGegenspionage:82"
+      "src": "gm_HandleGegenspionage:84"
     }
   ],
   "notes": [
-    "The player path always returns 2 (gm_HandleGegenspionage:87).",
-    "The two paths end a spying action differently. The AI path sets both time fields +0x52 and +0xc8 of the action to the current game time and sends it with cm_SendSetHE(action +0x70, action) (gm_HandleGegenspionage:29-31); the player path sets only +0x52 and sends cm_SendSetHE(0, action) (gm_HandleGegenspionage:62-64)."
+    "The player path always returns 2 (gm_HandleGegenspionage:89).",
+    "The two paths end a spying action differently. The AI path sets both time fields +0x52 and +0xc8 of the action to the current game time and sends it with cm_SendSetHE(action +0x70, action) (gm_HandleGegenspionage:30-32); the player path sets only +0x52 and sends cm_SendSetHE(0, action) (gm_HandleGegenspionage:64-66)."
   ]
 }

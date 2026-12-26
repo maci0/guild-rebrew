@@ -215,7 +215,7 @@
       "calls": [
         "cut_ShowSessionDialog"
       ],
-      "src": "cut_HandleOfficeSessionStep:33",
+      "src": "cut_HandleOfficeSessionStep:34",
       "doc": "The player elects."
     },
     {
@@ -225,13 +225,13 @@
       "calls": [
         "ai_SelectOfficeCandidate"
       ],
-      "src": "cut_HandleOfficeSessionEvent:47",
+      "src": "cut_HandleOfficeSessionEvent:48",
       "doc": "The computer character elects."
     },
     {
       "from": "entitled",
       "to": "done",
-      "src": "cut_HandleOfficeSessionStep:38",
+      "src": "cut_HandleOfficeSessionStep:39",
       "doc": "Nothing to vote on."
     },
     {
@@ -261,7 +261,7 @@
       "actions": [
         "vote = choice"
       ],
-      "src": "cut_HandleOfficeSessionStep:34",
+      "src": "cut_HandleOfficeSessionStep:35",
       "doc": "The vote is stored and will be read out."
     },
     {
@@ -271,7 +271,7 @@
       "actions": [
         "vote = choice"
       ],
-      "src": "cut_HandleOfficeSessionEvent:48",
+      "src": "cut_HandleOfficeSessionEvent:49",
       "doc": "The vote is stored and will be read out."
     }
   ],

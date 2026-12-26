@@ -179,7 +179,7 @@
   ],
   "notes": [
     "The real length is gm_RandomMod(8) + 8; the simulator uses 8.",
-    "The thunder volume is 127 times d3snd_AmbientVolumeScale (d3_UpdateLightningAndThunder:15).",
+    "The thunder volume is 127 times d3snd_AmbientVolumeScale (d3_UpdateLightningAndThunder:?).",
     "GOLD 0x005306a0 and GOLDDETL 0x0051ea40 are RELOC twins."
   ]
 }

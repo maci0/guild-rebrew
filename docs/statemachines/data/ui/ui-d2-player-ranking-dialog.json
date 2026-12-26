@@ -157,7 +157,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunPlayerRankingDialog:70",
+      "src": "d2_RunPlayerRankingDialog:77",
       "doc": "The player dismisses the ranking with the right mouse button."
     },
     {
@@ -165,7 +165,7 @@
       "to": "closed",
       "event": "frame",
       "guard": "close_requested",
-      "src": "d2_RunPlayerRankingDialog:74",
+      "src": "d2_RunPlayerRankingDialog:81",
       "calls": [
         "d2_DestroyForm",
         "d2_DispatchTutorialInput"
@@ -176,7 +176,7 @@
       "from": "open",
       "to": "open",
       "event": "frame",
-      "src": "d2_RunPlayerRankingDialog:73",
+      "src": "d2_RunPlayerRankingDialog:80",
       "doc": "An idle frame: the ranking stays on screen unchanged."
     }
   ],

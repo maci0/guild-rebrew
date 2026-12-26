@@ -155,7 +155,7 @@
       "actions": [
         "result = 0"
       ],
-      "src": "cut_CutsceneReady:35",
+      "src": "cut_CutsceneReady:37",
       "doc": "An essential player is still in another scene, so this event has to wait."
     },
     {
@@ -165,20 +165,20 @@
       "calls": [
         "cm_RequestRemoveCutsceneParticipant"
       ],
-      "src": "cut_CutsceneReady:16",
+      "src": "cut_CutsceneReady:18",
       "doc": "The event can do without this person, who is missing or busy elsewhere."
     },
     {
       "from": "attendees",
       "to": "host",
-      "src": "cut_CutsceneReady:40",
+      "src": "cut_CutsceneReady:42",
       "doc": "Everybody on the list is available."
     },
     {
       "from": "strike",
       "to": "host",
       "event": "reply",
-      "src": "cut_CutsceneReady:22",
+      "src": "cut_CutsceneReady:24",
       "doc": "The shortened guest list is valid on all machines."
     },
     {
@@ -197,7 +197,7 @@
       "calls": [
         "cm_RequestCutsceneReady"
       ],
-      "src": "cut_CutsceneReady:46",
+      "src": "cut_CutsceneReady:48",
       "doc": "The host is fine, or nobody better was found, and the final confirmation goes out."
     },
     {
@@ -217,7 +217,7 @@
       "actions": [
         "result = status != 2 ? 1 : 0"
       ],
-      "src": "cut_CutsceneReady:51",
+      "src": "cut_CutsceneReady:53",
       "doc": "The session has replied and the scheduler learns whether the event may start."
     }
   ]

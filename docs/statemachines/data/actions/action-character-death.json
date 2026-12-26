@@ -569,7 +569,7 @@
         "gm_AddTime"
       ],
       "doc": "The death cutscene has been created and the estate waits until it has been shown. +0xb0 = cutscene id from the command result. Due time = now + 2 hours.",
-      "src": "he_RunCharacterDeath:154"
+      "src": "he_RunCharacterDeath:155"
     },
     {
       "from": "s7",
@@ -580,7 +580,7 @@
         "he_FreeAction"
       ],
       "doc": "entity+8 (health) > 0: the record is dropped without a kill.",
-      "src": "he_RunCharacterDeath:159"
+      "src": "he_RunCharacterDeath:160"
     },
     {
       "from": "s7",
@@ -588,7 +588,7 @@
       "event": "tick",
       "guard": "!cutscene_running",
       "doc": "The death cutscene is over and the estate can be settled. +0xb4 = -1, +0xb0 = -1, due time = now.",
-      "src": "he_RunCharacterDeath:165"
+      "src": "he_RunCharacterDeath:166"
     },
     {
       "from": "s7",
@@ -598,7 +598,7 @@
         "gm_AddTime"
       ],
       "doc": "Cutscene still exists: due time = now + 2 hours.",
-      "src": "he_RunCharacterDeath:169"
+      "src": "he_RunCharacterDeath:170"
     }
   ],
   "notes": [

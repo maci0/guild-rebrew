@@ -232,13 +232,13 @@
         "extra_seat = 1"
       ],
       "doc": "With more than two charges the holder of office 0x11 gets the fourth seat of the trial.",
-      "src": "gs_StartCourtTrial:61"
+      "src": "gs_StartCourtTrial:63"
     },
     {
       "from": "office-11",
       "to": "jurors",
       "doc": "The holder of office 0x11, if any and not a party, is only excluded from the participant search and gets no seat.",
-      "src": "gs_StartCourtTrial:59"
+      "src": "gs_StartCourtTrial:61"
     },
     {
       "from": "jurors",
@@ -252,7 +252,7 @@
       ],
       "returns": "0x40",
       "doc": "Too few characters are near the accuser to hold a trial.",
-      "src": "gs_StartCourtTrial:70"
+      "src": "gs_StartCourtTrial:72"
     },
     {
       "from": "jurors",
@@ -266,13 +266,13 @@
       ],
       "returns": "0x10",
       "doc": "Two participants were found and the trial request goes out.",
-      "src": "gs_StartCourtTrial:83"
+      "src": "gs_StartCourtTrial:85"
     }
   ],
   "notes": [
     "Callers: d2_RunBeweiseSichtenDialog and d2_RunBeweiseDetailsTrialDialog with mode 0, d2_RunBeweiseSichtenAltDialog and d2_RunBeweiseDetailsAltTrialDialog with mode 1.",
     "Office 0x11 is the jailer (Kerkermeister, 'Dungeon Master' in the English text): d2_RunKerkermeisterBribeDialog looks up the holder of office 0x11 and sends action 0x39, HE_KERKER_MEISTER_BESTECHEN (bribe the jailer) in he_ActionNames (d2_RunKerkermeisterBribeDialog:13-43), and gm_HandleKerkermeisterPrivilege requires office 0x11 (gm_HandleKerkermeisterPrivilege:8). Office 13 presides as judge here, and gm_RichterKatholisch or gm_RichterEvangelisch replaces it when vacant. The displayed office names come from the game text through amt_OfficeNames (text 0x253 + office): 13 is 'Judge' and 0x11 'Dungeon Master', read from the game's text data; what the jailer does during the trial is decided in cut_RunProzess (cutscenes slice).",
-    "The second participant search always excludes the first result: it goes to exclusion list entry 2 when no holder of office 0x11 was entered there, otherwise to entry 3 (gs_StartCourtTrial:72-77).",
+    "The second participant search always excludes the first result: it goes to exclusion list entry 2 when no holder of office 0x11 was entered there, otherwise to entry 3 (gs_StartCourtTrial:74-79).",
     "The trial itself is cut_RunProzess in the cutscenes slice and he-start-court-trial in the actions slice."
   ]
 }

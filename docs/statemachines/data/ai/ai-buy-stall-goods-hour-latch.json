@@ -94,7 +94,7 @@
       "actions": [
         "ran = 0"
       ],
-      "src": "ai_BuyStallGoods:28",
+      "src": "ai_BuyStallGoods:29",
       "doc": "Outside 07:00, 12:00 and 18:00 the latch is released."
     },
     {
@@ -104,7 +104,7 @@
       "actions": [
         "ran = 0"
       ],
-      "src": "ai_BuyStallGoods:31",
+      "src": "ai_BuyStallGoods:32",
       "doc": "The check already ran in this hour."
     },
     {
@@ -114,11 +114,11 @@
       "actions": [
         "ran = 1"
       ],
-      "src": "ai_BuyStallGoods:35",
+      "src": "ai_BuyStallGoods:36",
       "doc": "The first call in a purchase hour runs the check and sets the latch."
     }
   ],
   "notes": [
-    "The bit is set before the owner state and bit 8 checks at ai_BuyStallGoods:37,40, so a call that fails those checks still uses up the hour."
+    "The bit is set before the owner state and bit 8 checks at ai_BuyStallGoods:38,41, so a call that fails those checks still uses up the hour."
   ]
 }

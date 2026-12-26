@@ -327,7 +327,7 @@
         "d2_SweepFadeOverlays"
       ],
       "doc": "With a positive modal count or without bit 0x80 nothing is drawn; d2_SweepFadeOverlays runs instead when inside a building.",
-      "src": "main_RunFrameLoop:325"
+      "src": "main_RunFrameLoop:327"
     },
     {
       "from": "mouse",
@@ -338,7 +338,7 @@
         "d2_UpdateViewportCenter"
       ],
       "doc": "New mouse movement and button events were read from DirectInput for the next frame.",
-      "src": "main_RunFrameLoop:374"
+      "src": "main_RunFrameLoop:379"
     },
     {
       "from": "present",
@@ -351,7 +351,7 @@
         "d3_PresentFrame"
       ],
       "doc": "The frame is complete and is shown to the player.",
-      "src": "main_RunFrameLoop:381"
+      "src": "main_RunFrameLoop:386"
     },
     {
       "from": "present",
@@ -360,7 +360,7 @@
         "presented = 0"
       ],
       "doc": "Drawing was blocked or not requested, so the screen keeps its old picture.",
-      "src": "main_RunFrameLoop:380"
+      "src": "main_RunFrameLoop:385"
     },
     {
       "from": "hotkeys",
@@ -379,7 +379,7 @@
         "main_ProcessGameHotkeys"
       ],
       "doc": "Keyboard shortcuts and HUD button clicks were handled.",
-      "src": "main_RunFrameLoop:384"
+      "src": "main_RunFrameLoop:389"
     },
     {
       "from": "round-end",
@@ -392,7 +392,7 @@
         "d2_HandleMissionTurnEnd"
       ],
       "doc": "The frame counter went up and the checks for round end and mission end ran.",
-      "src": "main_RunFrameLoop:487"
+      "src": "main_RunFrameLoop:492"
     },
     {
       "from": "saves",
@@ -406,12 +406,12 @@
         "cm_SaveGameAndWait"
       ],
       "doc": "Pending saves were written and the caller learns whether its loop goes on.",
-      "src": "main_RunFrameLoop:516"
+      "src": "main_RunFrameLoop:521"
     }
   ],
   "notes": [
     "Addresses: GOLD 0x005309d0, GOLDDE 0x005309a0, GOLDTL 0x005373e0 and GOLDDETL 0x0051ed60. main_RunFrameLoop holds one body with small REBREW_GOLD branches.",
-    "hotkeys_ran also needs d2_HudThemeResourceId != -1 and main_FrameLoopDepth == main_BaseFrameLoopDepth (main_RunFrameLoop:424); the simulator output shows the flag part only.",
-    "The mission overlay check at main_RunFrameLoop:508 runs d2_HandleMissionTurnEnd(0x65fff) once per frame while gm_ActiveMissionEntityId != -1 in the world HUD, guarded against re-entry by main_HudOverlayTriggered."
+    "hotkeys_ran also needs d2_HudThemeResourceId != -1 and main_FrameLoopDepth == main_BaseFrameLoopDepth (main_RunFrameLoop:429); the simulator output shows the flag part only.",
+    "The mission overlay check at main_RunFrameLoop:513 runs d2_HandleMissionTurnEnd(0x65fff) once per frame while gm_ActiveMissionEntityId != -1 in the world HUD, guarded against re-entry by main_HudOverlayTriggered."
   ]
 }

@@ -196,7 +196,7 @@
       "calls": [
         "ch_CreateQueuedAction"
       ],
-      "src": "cut_PlayDuelIntroMove:21",
+      "src": "cut_PlayDuelIntroMove:22",
       "doc": "He wants to end it."
     },
     {
@@ -209,14 +209,14 @@
       "calls": [
         "gm_GetEntitySkill"
       ],
-      "src": "cut_PlayDuelIntroMove:37",
+      "src": "cut_PlayDuelIntroMove:38",
       "doc": "He avoids the next bullet."
     },
     {
       "from": "route",
       "to": "dodge",
       "guard": "choice == 3",
-      "src": "cut_PlayDuelIntroMove:44",
+      "src": "cut_PlayDuelIntroMove:45",
       "doc": "He moves clumsily and gains nothing."
     },
     {
@@ -229,20 +229,20 @@
       "calls": [
         "gm_GetEntitySkill"
       ],
-      "src": "cut_PlayDuelIntroMove:74",
+      "src": "cut_PlayDuelIntroMove:75",
       "doc": "The insult hits home and the opponent trembles with rage."
     },
     {
       "from": "route",
       "to": "taunt",
       "guard": "choice == 2",
-      "src": "cut_PlayDuelIntroMove:81",
+      "src": "cut_PlayDuelIntroMove:82",
       "doc": "The opponent only laughs."
     },
     {
       "from": "route",
       "to": "pause",
-      "src": "cut_PlayDuelIntroMove:92",
+      "src": "cut_PlayDuelIntroMove:93",
       "doc": "He made no choice and stands still."
     },
     {
@@ -266,7 +266,7 @@
       "calls": [
         "gm_CheckDuelKnockout"
       ],
-      "src": "cut_ResolveDuelShot:82",
+      "src": "cut_ResolveDuelShot:83",
       "doc": "The opponent was already below a fifth of his health, so he sinks to the ground and the duel is decided, after a hit or a miss alike. A hit is only added to the doctor's counter; its damage is not taken from his health."
     },
     {
@@ -279,7 +279,7 @@
       "calls": [
         "gm_ApplyEntityHealthDelta"
       ],
-      "src": "cut_ResolveDuelShot:69",
+      "src": "cut_ResolveDuelShot:70",
       "doc": "The opponent is wounded and staggers."
     },
     {
@@ -288,28 +288,28 @@
       "calls": [
         "ch_QueuePlayAnimation"
       ],
-      "src": "cut_ResolveDuelShot:74",
+      "src": "cut_ResolveDuelShot:75",
       "doc": "The bullet misses."
     },
     {
       "from": "taunt",
       "to": "pause",
       "event": "end",
-      "src": "cut_PlayDuelIntroMove:92",
+      "src": "cut_PlayDuelIntroMove:93",
       "doc": "The words have been said."
     },
     {
       "from": "dodge",
       "to": "pause",
       "event": "end",
-      "src": "cut_PlayDuelIntroMove:92",
+      "src": "cut_PlayDuelIntroMove:93",
       "doc": "He stands still again."
     },
     {
       "from": "pause",
       "to": "done",
       "event": "end",
-      "src": "cut_PlayDuelIntroMove:92",
+      "src": "cut_PlayDuelIntroMove:93",
       "doc": "Four ticks later the next action may begin."
     }
   ],

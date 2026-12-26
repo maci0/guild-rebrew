@@ -133,7 +133,7 @@
         "vfs_WriteInt"
       ],
       "doc": "The node is saved. A leading ! in the name of a hidden node is dropped.",
-      "src": "d3_WriteSceneNodeTree:9"
+      "src": "d3_WriteSceneNodeTree:14"
     },
     {
       "from": "header",
@@ -143,7 +143,7 @@
         "vfs_WriteByte"
       ],
       "doc": "The node is not saved. Only a zero byte is written, but its children and siblings are still searched.",
-      "src": "d3_WriteSceneNodeTree:11"
+      "src": "d3_WriteSceneNodeTree:16"
     },
     {
       "from": "kind",
@@ -155,7 +155,7 @@
         "vfs_WriteCString"
       ],
       "doc": "The node shows a 3D model, visible or hidden, so its model data is written.",
-      "src": "d3_WriteSceneNodeTree:31"
+      "src": "d3_WriteSceneNodeTree:36"
     },
     {
       "from": "kind",
@@ -166,7 +166,7 @@
         "vfs_WriteByte"
       ],
       "doc": "Kind 2 nodes and cameras have only a transform.",
-      "src": "d3_WriteSceneNodeTree:56"
+      "src": "d3_WriteSceneNodeTree:61"
     },
     {
       "from": "kind",
@@ -178,7 +178,7 @@
         "vfs_WriteVec3"
       ],
       "doc": "Kind 0 has its own short record.",
-      "src": "d3_WriteSceneNodeTree:70"
+      "src": "d3_WriteSceneNodeTree:75"
     },
     {
       "from": "kind",
@@ -191,7 +191,7 @@
         "vfs_WriteInt"
       ],
       "doc": "Kinds 5 to 8 share the long record with seven sub records.",
-      "src": "d3_WriteSceneNodeTree:77"
+      "src": "d3_WriteSceneNodeTree:82"
     },
     {
       "from": "kind",
@@ -200,7 +200,7 @@
         "ReportMessage"
       ],
       "doc": "Any other kind reports unknown object type.",
-      "src": "d3_WriteSceneNodeTree:102"
+      "src": "d3_WriteSceneNodeTree:107"
     },
     {
       "from": "model",
@@ -210,7 +210,7 @@
         "vfs_WriteByte"
       ],
       "doc": "The model case has no break, so the transform fields follow the model fields.",
-      "src": "d3_WriteSceneNodeTree:58"
+      "src": "d3_WriteSceneNodeTree:63"
     },
     {
       "from": "transform",
@@ -219,7 +219,7 @@
         "vfs_WriteByte"
       ],
       "doc": "Position and rotation of the node are written. Next come its children and siblings.",
-      "src": "d3_WriteSceneNodeTree:107"
+      "src": "d3_WriteSceneNodeTree:112"
     },
     {
       "from": "root",
@@ -228,7 +228,7 @@
         "vfs_WriteByte"
       ],
       "doc": "The short record of the kind 0 node is written. Next come its children and siblings.",
-      "src": "d3_WriteSceneNodeTree:107"
+      "src": "d3_WriteSceneNodeTree:112"
     },
     {
       "from": "light",
@@ -237,7 +237,7 @@
         "vfs_WriteByte"
       ],
       "doc": "The light record is written. Next come its children and siblings.",
-      "src": "d3_WriteSceneNodeTree:107"
+      "src": "d3_WriteSceneNodeTree:112"
     },
     {
       "from": "unknown",
@@ -246,7 +246,7 @@
         "vfs_WriteByte"
       ],
       "doc": "The record continues without a body.",
-      "src": "d3_WriteSceneNodeTree:107"
+      "src": "d3_WriteSceneNodeTree:112"
     },
     {
       "from": "links",
@@ -255,8 +255,8 @@
         "d3_WriteSceneNodeTree",
         "d3_WriteEventTable"
       ],
-      "doc": "The child subtree and then the remaining siblings are written by recursion (d3_WriteSceneNodeTree:111,123), then the event table.",
-      "src": "d3_WriteSceneNodeTree:125"
+      "doc": "The child subtree and then the remaining siblings are written by recursion (d3_WriteSceneNodeTree:116,128), then the event table.",
+      "src": "d3_WriteSceneNodeTree:130"
     }
   ],
   "notes": [

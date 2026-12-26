@@ -71,7 +71,7 @@
         "d2_SetLabelText"
       ],
       "doc": "The building has a running action of the asked type with this slot in use. The label shows the text txt_TextEntries[0x1a24], 'Is being sought.', instead of a name.",
-      "src": "d2_PopulateBookActionGauge:14"
+      "src": "d2_PopulateBookActionGauge:16"
     },
     {
       "from": "empty",
@@ -83,7 +83,7 @@
         "d2_SetLabelText"
       ],
       "doc": "A person is assigned to the slot. The label shows title and name and becomes clickable.",
-      "src": "d2_PopulateBookActionGauge:26"
+      "src": "d2_PopulateBookActionGauge:28"
     },
     {
       "from": "empty",
@@ -94,7 +94,7 @@
         "d2_SetLabelText"
       ],
       "doc": "Nobody is assigned. The gauge is cleared, the label shows the 'no name' text and the icon loses its person.",
-      "src": "d2_PopulateBookActionGauge:34"
+      "src": "d2_PopulateBookActionGauge:36"
     },
     {
       "from": "assigned",
@@ -106,7 +106,7 @@
         "d2_SetLabelText"
       ],
       "doc": "The building has a running action of the asked type with this slot in use. The label shows the text txt_TextEntries[0x1a24], 'Is being sought.', instead of a name.",
-      "src": "d2_PopulateBookActionGauge:14"
+      "src": "d2_PopulateBookActionGauge:16"
     },
     {
       "from": "assigned",
@@ -118,7 +118,7 @@
         "d2_SetLabelText"
       ],
       "doc": "A person is assigned to the slot. The label shows title and name and becomes clickable.",
-      "src": "d2_PopulateBookActionGauge:26"
+      "src": "d2_PopulateBookActionGauge:28"
     },
     {
       "from": "assigned",
@@ -129,7 +129,7 @@
         "d2_SetLabelText"
       ],
       "doc": "Nobody is assigned. The gauge is cleared, the label shows the 'no name' text and the icon loses its person.",
-      "src": "d2_PopulateBookActionGauge:34"
+      "src": "d2_PopulateBookActionGauge:36"
     },
     {
       "from": "busy",
@@ -141,7 +141,7 @@
         "d2_SetLabelText"
       ],
       "doc": "The building has a running action of the asked type with this slot in use. The label shows the text txt_TextEntries[0x1a24], 'Is being sought.', instead of a name.",
-      "src": "d2_PopulateBookActionGauge:14"
+      "src": "d2_PopulateBookActionGauge:16"
     },
     {
       "from": "busy",
@@ -153,7 +153,7 @@
         "d2_SetLabelText"
       ],
       "doc": "A person is assigned to the slot. The label shows title and name and becomes clickable.",
-      "src": "d2_PopulateBookActionGauge:26"
+      "src": "d2_PopulateBookActionGauge:28"
     },
     {
       "from": "busy",
@@ -164,7 +164,7 @@
         "d2_SetLabelText"
       ],
       "doc": "Nobody is assigned. The gauge is cleared, the label shows the 'no name' text and the icon loses its person.",
-      "src": "d2_PopulateBookActionGauge:34"
+      "src": "d2_PopulateBookActionGauge:36"
     }
   ],
   "notes": [

@@ -86,7 +86,7 @@
       "actions": [
         "checked = 0"
       ],
-      "src": "ai_MeisterCollectTrans:234",
+      "src": "ai_MeisterCollectTrans:239",
       "doc": "Even hour: the bit is cleared."
     },
     {
@@ -96,7 +96,7 @@
       "actions": [
         "checked = 0"
       ],
-      "src": "ai_MeisterCollectTrans:234",
+      "src": "ai_MeisterCollectTrans:239",
       "doc": "Even hour: the latch is released so that the next odd hour checks again."
     }
   ],

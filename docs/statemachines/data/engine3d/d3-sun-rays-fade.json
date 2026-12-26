@@ -84,12 +84,12 @@
     {
       "id": "create",
       "label": "CreateSonnenstrahlen()",
-      "doc": "d3_UpdateLightningAndThunder:26 asks for sun rays in the town scene (context 0) between 11 and 17 o'clock after minute 30, when gm_HourlyWeatherSlots.samples.weather_effect_strength_by_hour is nonzero for the previous hour and zero for this hour, no ray object exists and gm_RandomMod(128) is above 96. A new ray model is created at the camera and the fade in starts."
+      "doc": "d3_UpdateLightningAndThunder:34 asks for sun rays in the town scene (context 0) between 11 and 17 o'clock after minute 30, when gm_HourlyWeatherSlots.samples.weather_effect_strength_by_hour is nonzero for the previous hour and zero for this hour, no ray object exists and gm_RandomMod(128) is above 96. A new ray model is created at the camera and the fade in starts."
     },
     {
       "id": "stop",
       "label": "StopSonnenstrahlen()",
-      "doc": "d3_UpdateLightningAndThunder:33 stops the rays after minute 30 of a later hour than the one in which the start condition last held, only while a ray object exists."
+      "doc": "d3_UpdateLightningAndThunder:41 stops the rays after minute 30 of a later hour than the one in which the start condition last held, only while a ray object exists."
     },
     {
       "id": "update",
@@ -240,7 +240,7 @@
   "notes": [
     "Read from GoldTL 0x00418860 (626 bytes). The three way test on SonnenstrahlenAktiv, both fade limits, the destroy call and the alpha product were checked and agree with the C text.",
     "Final alpha byte = fade * smoothstep(-1.178, 0, camera pitch) * smoothstep(1.0996, pi, angle between rays and camera heading) * 128. The rays are invisible when the camera looks along them or down.",
-    "CreateSonnenstrahlen and StopSonnenstrahlen are called from d3_UpdateLightningAndThunder (GOLDTL 0x00537080, RELOC) d3_UpdateLightningAndThunder:26,33. The trigger condition is in the create and stop event docs; d3_LastStormHour remembers the hour of the last start condition.",
+    "CreateSonnenstrahlen and StopSonnenstrahlen are called from d3_UpdateLightningAndThunder (GOLDTL 0x00537080, RELOC) d3_UpdateLightningAndThunder:34,41. The trigger condition is in the create and stop event docs; d3_LastStormHour remembers the hour of the last start condition.",
     "StopSonnenstrahlen itself does not check for a ray object, but its only caller (d3_UpdateLightningAndThunder) calls it only while SonnenstrahlenObjekt is nonzero.",
     "SonnenstrahlenPhase is written by start (0) and stop (the argument) and has no reader in the files of this part.",
     "Gold d3_UpdateSunRays (0x004172e0) and GOLDDETL 0x00416660 were read natively and have the GOLDTL instruction sequence with relocated addresses. GOLD calls d3_FindSceneObject and d3_DestroySunRayObject and compares the fade out limit with a float 0.0 (0x005eb788) where GOLDTL uses a double 0.0; the fade step is 0.002 per tick in both (500 ticks).",

@@ -114,6 +114,6 @@
   "notes": [
     "GOLDDETL twin at 0x00415670. No GOLD address is listed for this callback, although its spawner d3_SpawnBlutEffect has one (GOLD 0x00415e90).",
     "A drop is killed when its next y is below -10.0 (d3_UpdateBloodSprayParticles:31).",
-    "No writer of the request bit other than d3_SpawnBlutEffect was found by grep, so each effect sprays one burst; a new wound creates a new effect (callers cut_ResolveDuelShot:51, cut_TriggerUnitCollapse:6, cut_HandleUnitDefeat:9)."
+    "No writer of the request bit other than d3_SpawnBlutEffect was found by grep, so each effect sprays one burst; a new wound creates a new effect (callers cut_ResolveDuelShot:52, cut_TriggerUnitCollapse:7, cut_HandleUnitDefeat:9)."
   ]
 }

@@ -81,7 +81,7 @@
       "actions": [
         "skipped = 0"
       ],
-      "src": "ai_BuyStallGoods:174",
+      "src": "ai_BuyStallGoods:175",
       "doc": "The master bought a component, or decided it could not."
     },
     {
@@ -116,7 +116,7 @@
     }
   ],
   "notes": [
-    "The same bit is set by ai_CalcMeisterBank:144, ai_MeisterCollectTrans:142,175,231, ai_RequestAusbauUpgrade:43 and gm_TryAutoUpgradeBuildingSlots:94, and tested by ai_CalcMeisterBank:14, ai_MeisterCollectTrans:114,146,203, ai_RequestAusbauUpgrade:8 and gm_TryAutoUpgradeBuildingSlots:17. ai_ManageMeisterWorkers:93 and ai_TryHireWorker:36 also test it, so once it is set the Meister hires no further workers this round. Those functions are not sources of this machine.",
+    "The same bit is set by ai_CalcMeisterBank:144, ai_MeisterCollectTrans:147,180,236, ai_RequestAusbauUpgrade:43 and gm_TryAutoUpgradeBuildingSlots:95, and tested by ai_CalcMeisterBank:14, ai_MeisterCollectTrans:119,151,208, ai_RequestAusbauUpgrade:8 and gm_TryAutoUpgradeBuildingSlots:17. ai_ManageMeisterWorkers:93 and ai_TryHireWorker:36 also test it, so once it is set the Meister hires no further workers this round. Those functions are not sources of this machine.",
     "gm_RunRoundUpdate clears bit 8 of +0x1c8 at each round change (see round-entity-flag-reset), so the purchase happens at most once per round."
   ]
 }

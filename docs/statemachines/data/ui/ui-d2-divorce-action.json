@@ -146,7 +146,7 @@
         "d2_LoadForm"
       ],
       "doc": "The character is a player, so the confirmation dialog opens.",
-      "src": "d2_RunDivorceAction:38"
+      "src": "d2_RunDivorceAction:39"
     },
     {
       "from": "c-ai",
@@ -193,14 +193,14 @@
         "cm_StepCommandQueue"
       ],
       "doc": "The player confirms. 8 points are deducted (not awaited), then the spouse links of both partners are cleared and 8 percent of the wealth goes to the spouse; each of these three requests is awaited before the next.",
-      "src": "d2_RunDivorceAction:63"
+      "src": "d2_RunDivorceAction:65"
     },
     {
       "from": "ask",
       "to": "ask",
       "event": "click-accept",
       "doc": "The player lacks the action points or the money, so nothing happens and the dialog stays.",
-      "src": "d2_RunDivorceAction:60"
+      "src": "d2_RunDivorceAction:?"
     },
     {
       "from": "ask",
@@ -210,7 +210,7 @@
         "ret = 2"
       ],
       "doc": "The player presses the cancel button.",
-      "src": "d2_RunDivorceAction:91"
+      "src": "d2_RunDivorceAction:93"
     },
     {
       "from": "ask",
@@ -220,7 +220,7 @@
         "ret = 2"
       ],
       "doc": "The player right clicks, which dismisses the dialog.",
-      "src": "d2_RunDivorceAction:97"
+      "src": "d2_RunDivorceAction:99"
     }
   ],
   "notes": [

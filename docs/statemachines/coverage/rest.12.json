@@ -440,7 +440,7 @@
     "reason": "snd_PlayMarketAmbient attaches the market place ambience to the market entity once (snd_MarketAmbientVoice 0 to handle) and snd_StopMarketAmbient stops and clears it; the world HUD loop calls both."
   },
   {
-    "functions": ["SaveBMP24", "bmp_padding_after_save"],
+    "functions": ["SaveBMP24"],
     "verdict": "stateless",
     "reason": "Writes a 24-bit BMP file from an RGB buffer, flipping rows and swapping red and blue."
   },

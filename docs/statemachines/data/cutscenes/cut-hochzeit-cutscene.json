@@ -118,7 +118,7 @@
       "to": "idle",
       "event": "play",
       "guard": "!both_found",
-      "src": "cut_PlayHochzeitCutscene:13",
+      "src": "cut_PlayHochzeitCutscene:15",
       "doc": "One of the two entities is gone, so nothing is played."
     },
     {
@@ -135,7 +135,7 @@
         "d2_LoadForm",
         "evt_StartGfxScript"
       ],
-      "src": "cut_PlayHochzeitCutscene:25",
+      "src": "cut_PlayHochzeitCutscene:27",
       "doc": "Entities of kind 6 get mission counter 0x28 increased, both get change bit 0x40000 on field 0x1c8, the event loop flags become 0x702c6 and the overlay is suppressed. When the first entity's byte 9 is set the two are swapped, so the create script gets the names in a fixed order."
     },
     {
@@ -147,7 +147,7 @@
         "io_AppendText",
         "d3snd_PlaySoundEffectIfAllowed"
       ],
-      "src": "cut_PlayHochzeitCutscene:53",
+      "src": "cut_PlayHochzeitCutscene:55",
       "doc": "After the intro wait the subtitle form is shown and the opening words start."
     },
     {
@@ -158,7 +158,7 @@
         "cut_WaitForScriptOrInput",
         "evt_StartGfxScript"
       ],
-      "src": "cut_PlayHochzeitCutscene:77",
+      "src": "cut_PlayHochzeitCutscene:79",
       "doc": "The voice has ended, the subtitle is cleared, the reden1 script has finished and a 1000 unit pause has passed."
     },
     {
@@ -169,7 +169,7 @@
         "cut_WaitForScriptOrInput",
         "evt_StartGfxScript"
       ],
-      "src": "cut_PlayHochzeitCutscene:116",
+      "src": "cut_PlayHochzeitCutscene:118",
       "doc": "Both voices have ended and the reden2 script has finished."
     },
     {
@@ -180,7 +180,7 @@
         "cut_WaitForScriptOrInput",
         "evt_StartGfxScript"
       ],
-      "src": "cut_PlayHochzeitCutscene:161",
+      "src": "cut_PlayHochzeitCutscene:163",
       "doc": "Both voices have ended and the reden3 script has finished."
     },
     {
@@ -191,7 +191,7 @@
         "cut_WaitForScriptOrInput",
         "cut_ReleaseSceneContexts"
       ],
-      "src": "cut_PlayHochzeitCutscene:182",
+      "src": "cut_PlayHochzeitCutscene:184",
       "doc": "The closing voice and the reden4 script have ended; the script handle is set to -1 and the scene is released normally."
     },
     {
@@ -201,7 +201,7 @@
       "calls": [
         "cut_ReleaseSceneContexts"
       ],
-      "src": "cut_PlayHochzeitCutscene:50",
+      "src": "cut_PlayHochzeitCutscene:52",
       "doc": "A right click during the intro wait ends the cutscene."
     },
     {
@@ -211,7 +211,7 @@
       "calls": [
         "cut_ReleaseSceneContexts"
       ],
-      "src": "cut_PlayHochzeitCutscene:59",
+      "src": "cut_PlayHochzeitCutscene:61",
       "doc": "A right click during the opening words ends the cutscene; the running voice is stopped."
     },
     {
@@ -221,7 +221,7 @@
       "calls": [
         "cut_ReleaseSceneContexts"
       ],
-      "src": "cut_PlayHochzeitCutscene:84",
+      "src": "cut_PlayHochzeitCutscene:86",
       "doc": "A right click during the first question ends the cutscene."
     },
     {
@@ -231,7 +231,7 @@
       "calls": [
         "cut_ReleaseSceneContexts"
       ],
-      "src": "cut_PlayHochzeitCutscene:129",
+      "src": "cut_PlayHochzeitCutscene:131",
       "doc": "A right click during the second question ends the cutscene."
     },
     {
@@ -241,7 +241,7 @@
       "calls": [
         "cut_ReleaseSceneContexts"
       ],
-      "src": "cut_PlayHochzeitCutscene:167",
+      "src": "cut_PlayHochzeitCutscene:169",
       "doc": "A right click during the closing words ends the cutscene."
     }
   ],

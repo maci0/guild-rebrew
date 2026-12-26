@@ -51,7 +51,7 @@
       "to": "alive",
       "event": "update",
       "doc": "A burned out particle gets a new random position, velocity, colour and a brightness of 0 to 63 (rand() & 0x3f) so the effect never thins out. It is not moved in this call; at brightness 0 it dies again on the next.",
-      "src": "d3_UpdateParticleEmitter:52"
+      "src": "d3_UpdateParticleEmitter:51"
     },
     {
       "from": "alive",

@@ -282,7 +282,7 @@
     }
   ],
   "notes": [
-    "The frame loop condition is main_RunFrameLoop:508: gm_ActiveMissionEntityId != -1, gm_InWorldHud set and main_HudOverlayTriggered clear; it passes 0x65fff as flags.",
+    "The frame loop condition is main_RunFrameLoop:513: gm_ActiveMissionEntityId != -1, gm_InWorldHud set and main_HudOverlayTriggered clear; it passes 0x65fff as flags.",
     "d2_WaitHistoryMissionDialog clears masks 1 and 8 of the flags and sets 0x100 for the briefing and follow up dialogs (d2_WaitHistoryMissionDialog:15), and adds 0x80 for its own frame loop (d2_WaitHistoryMissionDialog:30).",
     "For mission index 5 d2_DispatchMissionBriefing calls d2_WaitHistoryMissionDialog in every client (GOLD 0x004b5f10, GOLDDE 0x004b5f10, GOLDTL 0x004b60e0 and GOLDDETL 0x004a4370)."
   ]

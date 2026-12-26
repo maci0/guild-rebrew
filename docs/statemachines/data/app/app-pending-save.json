@@ -105,14 +105,14 @@
       "to": "save-pending",
       "event": "request-save",
       "doc": "A command asked for a named save; it will be written at the end of a frame.",
-      "src": "main_RunFrameLoop:516"
+      "src": "main_RunFrameLoop:521"
     },
     {
       "from": "counting",
       "to": "save-pending",
       "event": "request-save",
       "doc": "A named save is requested while a countdown already runs.",
-      "src": "main_RunFrameLoop:516"
+      "src": "main_RunFrameLoop:521"
     },
     {
       "from": "idle",
@@ -159,7 +159,7 @@
         "cm_SaveGameAndWait"
       ],
       "doc": "Saving is allowed: the named save is written and the countdown continues.",
-      "src": "main_RunFrameLoop:517"
+      "src": "main_RunFrameLoop:522"
     },
     {
       "from": "save-pending",
@@ -176,7 +176,7 @@
         "cm_SaveGameAndWait"
       ],
       "doc": "The title is copied and g_774988[0] is zeroed before the save.",
-      "src": "main_RunFrameLoop:517"
+      "src": "main_RunFrameLoop:522"
     },
     {
       "from": "counting",
@@ -191,7 +191,7 @@
         "cm_SaveGameAndWait"
       ],
       "doc": "One more save-and-wait frame; more remain.",
-      "src": "main_RunFrameLoop:534"
+      "src": "main_RunFrameLoop:539"
     },
     {
       "from": "counting",
@@ -206,7 +206,7 @@
         "cm_SaveGameAndWait"
       ],
       "doc": "The last save-and-wait frame ran.",
-      "src": "main_RunFrameLoop:534"
+      "src": "main_RunFrameLoop:539"
     }
   ],
   "notes": [

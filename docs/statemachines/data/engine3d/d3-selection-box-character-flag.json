@@ -86,7 +86,7 @@
         "D3DXVec3Project"
       ],
       "doc": "The player's rectangle covers this character, so it is marked.",
-      "src": "d3_UpdateSelectionBoxCharacters:71"
+      "src": "d3_UpdateSelectionBoxCharacters:78"
     },
     {
       "from": "*",

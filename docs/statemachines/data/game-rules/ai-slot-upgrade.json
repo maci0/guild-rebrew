@@ -164,7 +164,7 @@
         "cm_SendTraceEnd"
       ],
       "doc": "The extension is ordered in each direction that has room. 0x1f40 (8000) is moved from the home owner, the budget drops by 8000 per direction and the round latch is set.",
-      "src": "gm_TryAutoUpgradeBuildingSlots:94"
+      "src": "gm_TryAutoUpgradeBuildingSlots:95"
     }
   ],
   "notes": [

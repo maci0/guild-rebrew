@@ -142,7 +142,7 @@
         "cm_SendSetHE",
         "he_PostEntityMessage"
       ],
-      "src": "he_RunSpyKillerCheck:42",
+      "src": "he_RunSpyKillerCheck:43",
       "doc": "The assassin is next to the spy and wins the skill comparison: the spy's job is cancelled and both houses are told (texts 0x4028 and 0x4029)."
     },
     {
@@ -158,7 +158,7 @@
         "gm_GetEntitySkill"
       ],
       "doc": "Lost the comparison: nothing happens.",
-      "src": "he_RunSpyKillerCheck:41"
+      "src": "he_RunSpyKillerCheck:42"
     },
     {
       "from": "hunting",
@@ -173,7 +173,7 @@
         "ch_StartMovement"
       ],
       "doc": "Too far: if the spy's target (Spionage f_b4) differs from the assassin's f_ac, the assassin is sent there.",
-      "src": "he_RunSpyKillerCheck:51"
+      "src": "he_RunSpyKillerCheck:52"
     }
   ],
   "notes": [

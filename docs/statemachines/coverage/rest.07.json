@@ -922,7 +922,7 @@
     "functions": ["d2_ResetDrawState"],
     "verdict": "part-of",
     "machine": "ui-d2-quad-queue",
-    "reason": "Called once per frame from main_RunFrameLoop:369; resets d2_DrawDepthIndex to 0 and unbinds the quad vertex buffer through d2_ResetQuadDeviceState."
+    "reason": "Called once per frame from main_RunFrameLoop:374; resets d2_DrawDepthIndex to 0 and unbinds the quad vertex buffer through d2_ResetQuadDeviceState."
   },
   {
     "functions": ["d2_ResetFormBackground"],

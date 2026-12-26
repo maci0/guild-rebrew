@@ -333,7 +333,7 @@
       "event": "input",
       "guard": "active && cfg_kind == 2 && has_callback",
       "doc": "The step has its own input handler, which receives the arguments.",
-      "src": "d2_DispatchTutorialInput:47"
+      "src": "d2_DispatchTutorialInput:48"
     },
     {
       "from": "w4",
@@ -345,7 +345,7 @@
         "ticks++"
       ],
       "doc": "The player started the action this mode 1 tutorial step asks for, so it goes on. It remembers a nonzero second argument.",
-      "src": "d2_DispatchTutorialInput:53"
+      "src": "d2_DispatchTutorialInput:54"
     },
     {
       "from": "w4",
@@ -360,7 +360,7 @@
         "d2_UpdateTutorialArrow"
       ],
       "doc": "The player undid or closed the expected action, so this mode 1 step waits for it again. The prompt is hidden and the arrow is updated.",
-      "src": "d2_DispatchTutorialInput:61"
+      "src": "d2_DispatchTutorialInput:62"
     },
     {
       "from": "w4",
@@ -371,7 +371,7 @@
         "ticks++"
       ],
       "doc": "The player did something this mode 1 tutorial step did not ask for, so it keeps waiting. The input is only counted.",
-      "src": "d2_DispatchTutorialInput:67"
+      "src": "d2_DispatchTutorialInput:68"
     },
     {
       "from": "w9",
@@ -379,7 +379,7 @@
       "event": "input",
       "guard": "active && cfg_kind == 2 && has_callback",
       "doc": "The step has its own input handler, which receives the arguments.",
-      "src": "d2_DispatchTutorialInput:47"
+      "src": "d2_DispatchTutorialInput:48"
     },
     {
       "from": "w9",
@@ -391,7 +391,7 @@
         "ticks++"
       ],
       "doc": "The player started the action this mode 1 tutorial step asks for while it was in state 9, so it goes on. It remembers a nonzero second argument.",
-      "src": "d2_DispatchTutorialInput:53"
+      "src": "d2_DispatchTutorialInput:54"
     },
     {
       "from": "w9",
@@ -406,7 +406,7 @@
         "d2_UpdateTutorialArrow"
       ],
       "doc": "The player undid or closed the expected action while this mode 1 step was in state 9, so it waits for it again. The prompt is hidden and the arrow is updated.",
-      "src": "d2_DispatchTutorialInput:61"
+      "src": "d2_DispatchTutorialInput:62"
     },
     {
       "from": "w9",
@@ -417,7 +417,7 @@
         "ticks++"
       ],
       "doc": "The player did something this mode 1 tutorial step did not ask for, so it stays in state 9. The input is only counted.",
-      "src": "d2_DispatchTutorialInput:67"
+      "src": "d2_DispatchTutorialInput:68"
     },
     {
       "from": "w10",
@@ -425,7 +425,7 @@
       "event": "input",
       "guard": "active && cfg_kind == 2 && has_callback",
       "doc": "The step has its own input handler, which receives the arguments.",
-      "src": "d2_DispatchTutorialInput:47"
+      "src": "d2_DispatchTutorialInput:48"
     },
     {
       "from": "w10",
@@ -437,7 +437,7 @@
         "ticks++"
       ],
       "doc": "The player started the action this mode 1 tutorial step asks for while it was in state 10, so it goes on. It remembers a nonzero second argument.",
-      "src": "d2_DispatchTutorialInput:53"
+      "src": "d2_DispatchTutorialInput:54"
     },
     {
       "from": "w10",
@@ -452,7 +452,7 @@
         "d2_UpdateTutorialArrow"
       ],
       "doc": "The player undid or closed the expected action while this mode 1 step was in state 10, so it waits for it again. The prompt is hidden and the arrow is updated.",
-      "src": "d2_DispatchTutorialInput:61"
+      "src": "d2_DispatchTutorialInput:62"
     },
     {
       "from": "w10",
@@ -463,7 +463,7 @@
         "ticks++"
       ],
       "doc": "The player did something this mode 1 tutorial step did not ask for, so it stays in state 10. The input is only counted.",
-      "src": "d2_DispatchTutorialInput:67"
+      "src": "d2_DispatchTutorialInput:68"
     },
     {
       "from": "w9",
@@ -474,7 +474,7 @@
         "ticks++"
       ],
       "doc": "The player used the alternative input of this mode 3 tutorial step while the requested window was open. A close now finishes it.",
-      "src": "d2_DispatchTutorialInput:76"
+      "src": "d2_DispatchTutorialInput:77"
     },
     {
       "from": "w9",
@@ -489,7 +489,7 @@
         "d2_UpdateTutorialArrow"
       ],
       "doc": "The player closed the window this mode 3 step had asked for before using the alternative input, so it waits for it again. The prompt is hidden and the arrow is updated.",
-      "src": "d2_DispatchTutorialInput:85"
+      "src": "d2_DispatchTutorialInput:86"
     },
     {
       "from": "w10",
@@ -500,7 +500,7 @@
         "ticks++"
       ],
       "doc": "The player used the alternative input and then closed the window, so this mode 3 tutorial step is done (state 0xb).",
-      "src": "d2_DispatchTutorialInput:98"
+      "src": "d2_DispatchTutorialInput:99"
     },
     {
       "from": "w4",
@@ -511,7 +511,7 @@
         "ticks++"
       ],
       "doc": "The player opened the window this mode 3 tutorial step asked for. It now waits for the close.",
-      "src": "d2_DispatchTutorialInput:106"
+      "src": "d2_DispatchTutorialInput:107"
     },
     {
       "from": "w4",
@@ -522,7 +522,7 @@
         "ticks++"
       ],
       "doc": "Input that fits no rule of the step is only counted.",
-      "src": "d2_DispatchTutorialInput:111"
+      "src": "d2_DispatchTutorialInput:112"
     },
     {
       "from": "w9",
@@ -533,7 +533,7 @@
         "ticks++"
       ],
       "doc": "Input that fits no rule of the step is only counted.",
-      "src": "d2_DispatchTutorialInput:111"
+      "src": "d2_DispatchTutorialInput:112"
     },
     {
       "from": "w10",
@@ -544,7 +544,7 @@
         "ticks++"
       ],
       "doc": "Input that fits no rule of the step is only counted.",
-      "src": "d2_DispatchTutorialInput:111"
+      "src": "d2_DispatchTutorialInput:112"
     },
     {
       "from": "w5",

@@ -461,7 +461,7 @@
       "calls": [
         "d3_ReleaseAnim"
       ],
-      "src": "d3_ReleaseObjectResources:46",
+      "src": "d3_ReleaseObjectResources:50",
       "doc": "The model is torn down, so its waiting animation is given back."
     },
     {
@@ -471,7 +471,7 @@
       "calls": [
         "d3_ReleaseAnim"
       ],
-      "src": "d3_ReleaseObjectResources:46",
+      "src": "d3_ReleaseObjectResources:50",
       "doc": "The model is torn down, so its frozen animation is given back."
     },
     {
@@ -481,7 +481,7 @@
       "calls": [
         "d3_ReleaseAnim"
       ],
-      "src": "d3_ReleaseObjectResources:46",
+      "src": "d3_ReleaseObjectResources:50",
       "doc": "The model is torn down while the animation plays. The slot is emptied."
     },
     {
@@ -491,7 +491,7 @@
       "calls": [
         "d3_ReleaseAnim"
       ],
-      "src": "d3_ReleaseObjectResources:46",
+      "src": "d3_ReleaseObjectResources:50",
       "doc": "The model is torn down while the animation plays backward. The slot is emptied."
     },
     {
