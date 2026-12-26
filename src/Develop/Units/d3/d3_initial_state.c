@@ -42,10 +42,6 @@ float d3_WinterAmbientColorPresets[7][4] = {
 int d3_LastDaylightPhaseIndex = -1;
 float d3_DaylightPhaseFraction = 0.5f;
 int d3_LastStormHour = -1;
-int d3_ViewportLeft_2 = 0;
-int d3_ViewportTop_2 = 0;
-int d3_ViewportRight_2 = 694;
-int d3_ViewportBottom_2 = 600;
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 
