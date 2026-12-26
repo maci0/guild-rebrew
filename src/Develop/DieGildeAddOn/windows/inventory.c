@@ -5892,7 +5892,6 @@ void d2_RunTalenteDialog(int unused1, int unused2, int broadcastSlot)
 }
 
 /* --- d2_RunSabotageDialog.c --- */
-static const float flt_0_05 = 0.05f;
 
 int gm_CalcPersonWealth(unsigned short id);
 int gm_CalculateGebaeudeValue(void* obj, int n);
@@ -5937,7 +5936,7 @@ int d2_RunSabotageDialog(unsigned short* obj, unsigned char* record)
 	slots[0] = 1;
 	value =
 		((float) gm_CalcPersonWealth(*(unsigned short*) ((int) &gm_EntitySlotTable + idx * 0x21c)) * 0.02f +
-		 (float) gm_CalculateGebaeudeValue(record, 100) * *&flt_0_05);
+		 (float) gm_CalculateGebaeudeValue(record, 100) * 0.05f);
 	if (gm_CheckPrivilege(
 			0x1b,
 			(void*) ((int) &gm_EntitySlotTable + *(unsigned short*) ((int) &gm_LocalPlayerSlot) * 0x21c),

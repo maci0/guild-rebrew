@@ -824,17 +824,6 @@ void d3sndw_Shutdown(void)
 	}
 }
 
-static const float flt_0_0005 = 0.0005f;
-
-static const float flt_63_0 = 63.0f;
-
-#if defined(REBREW_GOLD)
-/* Gold native loads4183d0 onward and cell lookups418586/4187a5. */
-static const float flt_1 = 1.0f;
-
-#endif
-static const float d3snd_PanCenter = 1.0f;
-
 /* ADDRESS: GOLDTL 0x00419640 */
 /* ADDRESS: GOLDDETL 0x00417380 */
 /* ADDRESS: GOLD 0x00418080 */
@@ -1121,7 +1110,7 @@ void d3snd_UpdateAmbientSources(void)
 						  (float) ((unsigned int) d3snd_AmbientVolumes[id] * steps * steps) /
 							  (d3snd_AmbientRanges[id] * d3snd_AmbientRanges[id])) *
 						 (2000 - hint) / 2000.0f);
-					entries[count].pan = ((sum / volume + d3snd_PanCenter) * flt_63_0);
+					entries[count].pan = ((sum / volume + 1.0f) * 63.0f);
 					count++;
 				}
 				else {
@@ -1133,7 +1122,7 @@ void d3snd_UpdateAmbientSources(void)
 							0,
 							d3snd_AmbientSampleNames[id],
 							1,
-							(int) ((sum / volume + d3snd_PanCenter) * flt_63_0),
+							(int) ((sum / volume + 1.0f) * 63.0f),
 							(int) (((float) (unsigned int) d3snd_AmbientVolumes[id] -
 									(float) ((unsigned int) d3snd_AmbientVolumes[id] * steps * steps) /
 										(d3snd_AmbientRanges[id] * d3snd_AmbientRanges[id])) *

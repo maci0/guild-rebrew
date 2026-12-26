@@ -654,7 +654,6 @@ void d3snd_StopAllObjectSounds(void);
 extern float d3snd_AmbientRanges[6];
 extern char* d3sndw_SlotStates;
 extern char* d3sndw_SlotWaterIds;
-extern double dbl_4_0;
 extern int dd_ComResult;
 #if defined(REBREW_GOLD)
 void dd_DrawLine16(int x, int y, int endX, int endY, int color);

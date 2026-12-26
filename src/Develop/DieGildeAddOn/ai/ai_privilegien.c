@@ -195,7 +195,6 @@ char* gm_AddObjekt(void);
 BUILDING_RECORD* gm_FindNextFilteredEntity(void);
 OBJECT_INSTANCE* gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2);
 void gm_ModifyHealth(int id, int v);
-extern const float flt_0_05;
 int gm_AccumulateTyped2(void*);
 int gm_GetStraftatEvidenceOffer(int id, short* referenceId, int* a2, short* outEntityId, int* outCode);
 void cm_RequestElectionOrTrade(void* msg);
@@ -1806,7 +1805,7 @@ int ai_FindDunkleEckeStraftat(unsigned short* subject, AM_METHOD_RESULT* firstMe
 								&out2,
 								&out1
 							) != 0 &&
-							!((float) total * *&flt_0_05 < (float) val)) {
+							!((float) total * 0.05f < (float) val)) {
 							amt_GetRoleTemplate(
 								*(unsigned char*) ((out2 & 0xffff) * 0x21c + ((int) &gm_GameTimeHour + 0x202)),
 								&rec

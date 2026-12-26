@@ -1,5 +1,4 @@
 /* clang-format off */
-#define dbl_4_0 dbl_4_0_in_header
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_animation.h"
 #include "Develop/Units/d3/client_lighting.h"
@@ -28,7 +27,6 @@
 #include <stdlib.h>
 #include "Develop/Units/d3/d3_object_view_gold.h"
 #include "Develop/Units/d3/d3_object_view_tl.h"
-#undef dbl_4_0
 /* clang-format on */
 
 #if defined(REBREW_GOLD)
@@ -754,12 +752,6 @@ float d3_CameraIntroOffsets[4][4] =
 	{{-200.0f, 200.0f, -200.0f}, {-200.0f, 200.0f, 200.0f}, {200.0f, 200.0f, 200.0f}, {200.0f, 200.0f, -200.0f}};
 #endif
 int SonnenstrahlenStartZeit = 0xffffffff;
-const double dbl_4_0 = 4.0;
-const float flt_0_05 = 0.05f;
-
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-static const double dbl_0_25 = 0.25;
-#endif
 
 #if !defined(REBREW_GOLD)
 void* d3_RainVertexBuffer = 0;
@@ -4282,12 +4274,6 @@ void* d3_CreateObjectParticleEffect(
 }
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-static const double dbl_9_6 = 9.6f;
-
-static const double dbl_2_div_9 = 0.2222222222222222;
-
-static const double dbl_2_div_7 = 0.2857142857142857;
-
 /* ADDRESS: GOLDTL 0x00417270 */
 void d3_InitLensFlareParticles(D3_PARTICLE_EMITTER* emitter, float gravity, float alpha_decay_rate, float floor_height)
 {
@@ -4325,7 +4311,7 @@ unsigned char d3_UpdateLensFlareParticles(D3_PARTICLE_EMITTER* emitter, unsigned
 				particle->position[2] = (((float) ((((float) rand()) * 3.051851e-5f) * 4.0)) - 2.0f);
 				particle->velocity[0] = (((float) ((((float) rand()) * 3.051851e-5f) * 10.0)) - 5.0f);
 				particle->velocity[1] = (((((float) rand()) * 3.051851e-5f) * 4.0f) + 0.5f);
-				particle->velocity[2] = ((float) ((((float) rand()) * 3.051851e-5f) * dbl_9_6)) - 4.8f;
+				particle->velocity[2] = ((float) ((((float) rand()) * 3.051851e-5f) * (double) 9.6f)) - 4.8f;
 				particle->direction[0] = ((rand() & 0x7f) + 0x7f);
 				particle->size = ((((float) rand()) * 3.051851e-5f) + 1.0f);
 				particle->flags.all |= 1;
@@ -4408,20 +4394,19 @@ unsigned char d3_UpdateParticleEmitter(D3_PARTICLE_EMITTER* obj, int now)
 				}
 			}
 			else {
+				const double c7 = (2.0 / 7.0);
+				const double c9 = (2.0 / 9.0);
+				const double cq = 0.25;
+
 				*(float*) (rec + 0x38) =
-					(obj->f_e4.f32 * dbl_2_div_7 + obj->f_e4.f32 * dbl_2_div_7) * (rand() * 3.051851e-5f) -
-					obj->f_e4.f32 * dbl_2_div_7;
+					(obj->f_e4.f32 * c7 + obj->f_e4.f32 * c7) * (rand() * 3.051851e-5f) - obj->f_e4.f32 * c7;
 				*(float*) (rec + 0x3c) =
-					(obj->f_e4.f32 * dbl_2_div_9 + obj->f_e4.f32 * dbl_2_div_9) * (rand() * 3.051851e-5f) -
-					obj->f_e4.f32 * dbl_2_div_9;
+					(obj->f_e4.f32 * c9 + obj->f_e4.f32 * c9) * (rand() * 3.051851e-5f) - obj->f_e4.f32 * c9;
 				*(float*) (rec + 0x40) =
-					(obj->f_e4.f32 * dbl_2_div_7 + obj->f_e4.f32 * dbl_2_div_7) * (rand() * 3.051851e-5f) -
-					obj->f_e4.f32 * dbl_2_div_7;
-				*(float*) rec =
-					(obj->f_0 * dbl_0_25 + obj->f_0 * dbl_0_25) * (rand() * 3.051851e-5f) - obj->f_0 * dbl_0_25;
+					(obj->f_e4.f32 * c7 + obj->f_e4.f32 * c7) * (rand() * 3.051851e-5f) - obj->f_e4.f32 * c7;
+				*(float*) rec = (obj->f_0 * cq + obj->f_0 * cq) * (rand() * 3.051851e-5f) - obj->f_0 * cq;
 				*(float*) (rec + 4) = rand() * 3.051851e-5f - 0.5 + obj->f_0;
-				*(float*) (rec + 8) =
-					(obj->f_0 * dbl_0_25 + obj->f_0 * dbl_0_25) * (rand() * 3.051851e-5f) - obj->f_0 * dbl_0_25;
+				*(float*) (rec + 8) = (obj->f_0 * cq + obj->f_0 * cq) * (rand() * 3.051851e-5f) - obj->f_0 * cq;
 				*(unsigned char*) (rec + 0x4e) = rand() & 0x3f;
 				*(unsigned char*) (rec + 0x4d) = rand() & 0x3f;
 				*(unsigned char*) (rec + 0x4c) = rand() & 0x3f;
@@ -5540,8 +5525,6 @@ void d3_UpdateSunRays(char* object)
 #endif
 
 #if !defined(REBREW_GOLD)
-static const float flt_0_002 = 0.002f;
-
 /* ADDRESS: GOLDTL 0x00418860 */
 /* ADDRESS: GOLDDETL 0x00416660 */
 void d3_UpdateSunRays(char* object)

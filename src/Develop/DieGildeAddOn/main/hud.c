@@ -3013,7 +3013,7 @@ void d2_RefreshTownView(unsigned char refreshFlags, int groundplanId)
 #endif
 
 		tmp = CLOCK_HOUR * 0x3c + CLOCK_MINUTE;
-		val = (int) (tmp * dbl_4_0 * 0.016666666666666666) % 0x30;
+		val = (int) (((double) tmp * 4.0) * (1.0 / 60.0)) % 0x30;
 		res = d2_GetResourceData(0x582);
 		d2_DrawSpriteFromSet(d2_ViewportWidth - 0x50, 0x11, d2_ScreenSurface, (D2_SPRITE_SET*) res, val);
 #ifdef REBREW_GOLD
