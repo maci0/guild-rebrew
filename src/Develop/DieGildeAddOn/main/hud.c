@@ -4470,7 +4470,12 @@ void d3_ApplySceneLightingPreset(void)
 }
 
 /* --- gm_UpdateDaylightSchedule.c --- */
-extern const int gm_DaylightScheduleTable[][6];
+const int gm_DaylightScheduleTable[4][6] = {
+	{390, 510, 630, 1050, 1170, 1290},
+	{300, 420, 540, 1140, 1260, 1380},
+	{420, 540, 660, 1020, 1140, 1260},
+	{480, 600, 690, 960, 1020, 1140}
+};
 
 #pragma pack(1)
 /* SIZE 0xa */

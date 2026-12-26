@@ -8,13 +8,6 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
 
-const int gm_DaylightScheduleTable[4][6] = {
-	{390, 510, 630, 1050, 1170, 1290},
-	{300, 420, 540, 1140, 1260, 1380},
-	{420, 540, 660, 1020, 1140, 1260},
-	{480, 600, 690, 960, 1020, 1140}
-};
-
 int hst_HistoryTextSize = -1;
 int hst_HistoryTextCursor = -1;
 int hst_DueEventStartOffset = -1;
