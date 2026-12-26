@@ -1,12 +1,46 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_camera.h"
+#include "Develop/Units/d3/d3_mesh.h"
+#include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/d8_vesa/d3d_device_view.h"
+
+typedef struct {
+	float m[4][4];
+} Mat;
+typedef struct {
+	float a;
+	float b;
+	float c;
+	float d;
+} Plane;
+typedef struct {
+	char p0[0x26c];
+	Plane plane;
+	char p27c[0x25];
+	unsigned char flags;
+} Model;
+typedef struct {
+	char p0[0x318];
+	Model* model;
+} Inst;
+typedef struct {
+	char p0[8];
+	Mat a;
+	Mat b;
+} Xform;
+typedef struct {
+	char p0[0x1cc];
+	Inst* inst;
+	char p1d0[0x1c];
+	Xform* xf;
+	char p1f0[0x26];
+	unsigned char flags;
+} Ent;
 typedef struct SceneMatrix {
 	float m[16];
 } SceneMatrix;
-/* SIZE 0x40 */
-
-#include "Develop/Units/d8_vesa/d3d_device_view.h"
 typedef int(__stdcall* SetTransformFn)(D3D_DEVICE_VIEW*, int, void*);
 typedef int(__stdcall* SetTextureFn)(D3D_DEVICE_VIEW*, int, int);
-
 typedef struct D3MeshObject D3MeshObject;
 typedef struct D3MeshObjectVtbl {
 	void* QueryInterface;
@@ -14,10 +48,6 @@ typedef struct D3MeshObjectVtbl {
 	void* Release;
 	int(__stdcall* DrawSubset)(D3MeshObject* self, int i);
 } D3MeshObjectVtbl;
-struct D3MeshObject {
-	D3MeshObjectVtbl* vtbl;
-};
-
 typedef struct AlphaRenderNode {
 	char* e;
 	char* world;
@@ -31,22 +61,59 @@ typedef struct AlphaRenderNode {
 	struct AlphaRenderNode* prev;
 	struct AlphaRenderNode* next;
 } AlphaRenderNode;
-/* SIZE 0x2c */
 
-#include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/Units/d3/d3_camera.h"
-#include "Develop/Units/d3/d3_mesh.h"
-#include "Develop/Units/d3/d3_object.h"
+void d3_UpdateObjectCameraTransform(void*, char*, int);
+Mat* __stdcall D3DXMatrixInverse(Mat*, float*, Mat*);
+Mat* __stdcall D3DXMatrixTranspose(Mat*, Mat*);
+Plane* __stdcall D3DXPlaneTransform(Plane*, Plane*, Mat*);
+Plane* __stdcall D3DXMatrixReflect(void*, Plane*);
+char d3_VisitRenderSceneNode(char* e, void* parent);
+void d3_VisitSceneObjects(int scene, int node, int flags, char (*callback)(char*, void*), void* context);
+
+struct D3MeshObject {
+	D3MeshObjectVtbl* vtbl;
+};
 
 D3MeshObject* d3_GetObjectMesh(char* o, float* r);
-void d3_UpdateObjectCameraTransform(char* e, char* cam, int force);
 unsigned char d3_TestObjectFrustum(char* e, char* o, char* world);
-void* m_PoolAlloc(int* pool, int size, int grow);
+void* m_PoolAlloc(void* pool, int size, int grow);
 void __stdcall D3DXMatrixMultiply(void* out, void* a, void* b);
 void __stdcall D3DXMatrixTranslation(SceneMatrix* out, float x, float y, float z);
 void d3_SelectActiveObjectLights(float a, float b, char* c, SceneMatrix* d, SceneMatrix* e);
 
+/* ADDRESS: GOLDTL 0x00451df0 */
+/* ADDRESS: GOLDDETL 0x004476a0 */
+void d3_RenderPlanarReflections(Ent* e)
+{
+	Plane p;
+	Mat m;
+	Mat big;
+
+	if (e == 0 || e->inst == 0 || e->inst->model == 0 || !(e->inst->model->flags & 4)) {
+		return;
+	}
+	if (!(e->flags & 0x20) || !(e->flags & 0x40)) {
+		d3_UpdateObjectCameraTransform(e, d3_ActiveCamera, 0);
+	}
+	D3DXMatrixInverse(&m, 0, &e->xf->a);
+	D3DXMatrixTranspose(&m, &m);
+	D3DXPlaneTransform(&p, &e->inst->model->plane, &m);
+	D3DXMatrixReflect(&big, &p);
+	D3DXMatrixInverse(&m, 0, &e->xf->b);
+	D3DXMatrixTranspose(&m, &m);
+	D3DXPlaneTransform(&p, &e->inst->model->plane, &m);
+	D3DXMatrixReflect((Mat*) d3_ReflectionMatrix, &p);
+	D3DXMatrixInverse((Mat*) d3_ReflectionNormalMatrix, 0, (Mat*) d3_ReflectionMatrix);
+	D3DXMatrixTranspose((Mat*) d3_ReflectionNormalMatrix, (Mat*) d3_ReflectionNormalMatrix);
+	((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0x16, 2);
+	d3_ReflectionPassActive = 1;
+	d3_VisitSceneObjects(d3_ActiveScene, 0, 0x40, d3_VisitRenderSceneNode, &big);
+	d3_ReflectionPassActive = 0;
+	((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0x16, 3);
+}
+
 /* ADDRESS: GOLDDETL 0x00447830 */
+/* ADDRESS: GOLDTL 0x00451f80 */
 char d3_VisitRenderSceneNode(char* e, void* parent)
 {
 	char* o;

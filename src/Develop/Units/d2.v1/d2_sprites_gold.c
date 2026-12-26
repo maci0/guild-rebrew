@@ -1,23 +1,23 @@
+#include "Develop/Units/d2.v1/client_sprites.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+
+typedef struct OVERLAY_SPRITE {
+	int flags;
+	int unk_04[0x10];
+	int x;
+	int y;
+	int width;
+	int height;
+	int duration;
+	int start_tick;
+	int last_tick;
+	char* texture;
+} OVERLAY_SPRITE;
 
 extern short d2_ScreenHeight;
 extern short d2_ViewportWidth;
-
 extern int d2_DirtyMaxY;
 extern int d2_DirtyMinX;
-
-typedef struct OVERLAY_SPRITE {
-	int flags;        /* 0x00: 1 fades in, 2 fades out, 4 done, 8 released when done */
-	int unk_04[0x10]; /* 0x04 */
-	int x;            /* 0x44 */
-	int y;            /* 0x48 */
-	int width;        /* 0x4c */
-	int height;       /* 0x50 */
-	int duration;     /* 0x54 */
-	int start_tick;   /* 0x58 */
-	int last_tick;    /* 0x5c */
-	char* texture;    /* 0x60 */
-} OVERLAY_SPRITE;
 
 int d2_LockSurface(char* surface);
 void d2_UnlockSurface(char* surface);
@@ -97,5 +97,33 @@ int d2_DrawAnimatedSprite(void* spriteArg, char* surface)
 			d2_AddDirtyRect(0, d2_DirtyMinY, d2_ViewportWidth, sprite->y + sprite->height - d2_DirtyMinY);
 		}
 		sprite->last_tick = tb_TimerTicks;
+	}
+}
+
+/* ADDRESS: GOLDDE 0x00476b10 */
+/* ADDRESS: GOLD 0x00476b00 */
+void d2_DrawAllSprites(void)
+{
+	int p;
+	for (p = (int) d2_OverlaySprites; p < ((int) d2_OverlaySprites + 0x80); p += 4) {
+		if (*(int*) p != 0) {
+			d2_DrawAnimatedSprite(*(void**) p, (char*) d2_ScreenSurface);
+		}
+	}
+}
+
+/* clang-format on */
+
+/* ADDRESS: GOLDDE 0x00476b40 */
+/* ADDRESS: GOLD 0x00476b30 */
+void d2_ClearOverlaySprites(void)
+{
+	char** p;
+	/* Native comparison treats the cursor addresses as signed 32-bit values. */
+	for (p = d2_OverlaySprites; (int) p < (int) (d2_OverlaySprites + 32); p++) {
+		if (*p != 0) {
+			d2_ReleaseOverlaySprite(*p);
+			*p = 0;
+		}
 	}
 }

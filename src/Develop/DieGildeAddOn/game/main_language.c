@@ -1,12 +1,17 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+
+#include <string.h>
+
 static const char main_LanguageNames[5][64] = {"GERMAN", "ENGLISH", "FRENCH", "ITALIAN", "SPANISH"};
 
-/* clang-format off */
-#include <string.h>
+int main_LanguageId = 65535;
+
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x005072b0 */
 /* ADDRESS: GOLDDE 0x00519010 */
+/* ADDRESS: GOLD 0x00519040 */
+/* ADDRESS: GOLDTL 0x0051dfe0 */
 int main_SetLanguageByName(char* s)
 {
 	char buf[64];
@@ -22,4 +27,13 @@ int main_SetLanguageByName(char* s)
 		}
 	}
 	return 0xffff;
+}
+
+/* ADDRESS: GOLDTL 0x0051e070 */
+/* ADDRESS: GOLDDETL 0x00507340 */
+/* ADDRESS: GOLD 0x005190d0 */
+/* ADDRESS: GOLDDE 0x005190a0 */
+int main_GetLanguage(void)
+{
+	return main_LanguageId;
 }

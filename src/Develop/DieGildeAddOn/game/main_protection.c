@@ -1,10 +1,13 @@
-/* clang-format off */
+#include "Develop/DieGildeAddOn/game/game_data.h"
+
 #include <windows.h>
-/* clang-format on */
 
 typedef unsigned int (*CheckProc)(void);
 
 #pragma optimize("", off)
+__declspec(noreturn) void exit(int);
+
+/* ADDRESS: GOLDTL 0x00544a90 */
 int main_RunRainierProtectionCheck(void)
 {
 	HMODULE hmod;
@@ -61,3 +64,12 @@ int main_RunRainierProtectionCheck(void)
 	return 0;
 }
 #pragma optimize("", on)
+
+/* ADDRESS: GOLDTL 0x00544c30 */
+int main_VerifyMath64Protection(void)
+{
+	if (main_RunRainierProtectionCheck() != 0) {
+		exit(-1);
+	}
+	return 0;
+}

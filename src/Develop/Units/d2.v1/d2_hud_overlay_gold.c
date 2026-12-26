@@ -1,16 +1,7 @@
-/* clang-format off */
-#include "Develop/Units/d2.v1/d2_gui.h"
-#include "Develop/DieGildeAddOn/game/game_data.h"
-/* clang-format on */
-void d2_SelectFont(int);
-unsigned char d3_GetObjectScreenRect(char*, int*);
-void d2_DrawWordWrappedText(int, int, int, int, int, char*, int);
-/* clang-format off */
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
-extern char d2_HoverTooltipEntries[];
-extern int d2_LastTextHeight;
-extern int d2_LastTextWidth;
-/* clang-format on */
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+
 typedef struct {
 	int textId;
 	unsigned int time;
@@ -18,7 +9,21 @@ typedef struct {
 	char text[0x100];
 } MessageSlot;
 
+extern char d2_HoverTooltipEntries[];
+extern int d2_LastTextHeight;
+extern int d2_LastTextWidth;
 extern char* txt_TextEntries[18432];
+extern int d2_LastTextMinX;
+extern int d2_LastTextMinY;
+extern unsigned char io_OptShowCursorTxt;
+
+void d2_SelectFont(int);
+unsigned char d3_GetObjectScreenRect(char*, int*);
+void d2_DrawWordWrappedText(int, int, int, int, int, char*, int);
+
+void d2_SelectFont(int);
+void d2_DrawWordWrappedText(int, int, int, int, int, char*, int);
+void d2_AddDirtyRect(int, int, int, int);
 
 /* ADDRESS: GOLD 0x0052cf20 */
 /* ADDRESS: GOLDDE 0x0052cef0 */
@@ -65,5 +70,24 @@ void d2_RenderFloatingMessages(void)
 			d2_DrawWordWrappedText(x, y, 0xa0, 0x60, d2_ScreenSurface, txt_TextEntries[slots[i].textId], 0x28);
 		}
 		d2_AddDirtyRect(x, y, d2_LastTextWidth, d2_LastTextHeight);
+	}
+}
+
+/* ADDRESS: GOLD 0x0052e080 */
+/* ADDRESS: GOLDDE 0x0052e050 */
+void d2_DrawHoverTooltip(void)
+{
+	if (d2_HoverTextBuffer[0] && *(char*) &io_OptShowCursorTxt) {
+		d2_SelectFont(0x54);
+		d2_DrawWordWrappedText(
+			*(short*) &d2_MouseX - 0x36,
+			*(short*) ((char*) &d2_MouseX + 0x2) + 0x34,
+			0xa0,
+			0x60,
+			d2_ScreenSurface,
+			d2_HoverTextBuffer,
+			0xa8
+		);
+		d2_AddDirtyRect(d2_LastTextMinX, d2_LastTextMinY, d2_LastTextWidth, d2_LastTextHeight);
 	}
 }

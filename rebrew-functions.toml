@@ -83052,7 +83052,7 @@ size = 266
 status = "RELOC"
 updated_by = "rehome"
 updated_at = "2026-12-24T11:10:15+00:00"
-file = "src/Develop/Units/d3/d3_AllocMaterialClipBuffer.c"
+file = "src/Develop/Units/d3/d3_mirror_gold.c"
 name = "d3_CollectHullEdges"
 symbol = "_d3_CollectHullEdges"
 kind = "FUNCTION"
@@ -83152,7 +83152,7 @@ size = 844
 status = "RELOC"
 updated_by = "test"
 updated_at = "2026-12-24T11:22:47+00:00"
-file = "src/Develop/Units/d3/d3_AllocMaterialClipBuffer.c"
+file = "src/Develop/Units/d3/d3_mirror_gold.c"
 name = "d3_CreateOutline"
 symbol = "_d3_CreateOutline"
 kind = "FUNCTION"
@@ -83263,7 +83263,7 @@ size = 721
 status = "RELOC"
 updated_by = "test"
 updated_at = "2026-12-24T04:30:00+00:00"
-file = "src/Develop/Units/d3/d3_AllocMaterialClipBuffer.c"
+file = "src/Develop/Units/d3/d3_mirror_gold.c"
 name = "d3_AllocMaterialClipBuffer"
 symbol = "_d3_AllocMaterialClipBuffer"
 kind = "FUNCTION"
@@ -83380,7 +83380,7 @@ size = 165
 status = "RELOC"
 updated_by = "rehome"
 updated_at = "2026-12-21T08:08:58+00:00"
-file = "src/Develop/Units/d3/d3_ProjectPointsToScreen.c"
+file = "src/Develop/Units/d3/d3_mirror_gold.c"
 name = "d3_ProjectPointsToScreen"
 symbol = "_d3_ProjectPointsToScreen"
 kind = "FUNCTION"
@@ -83480,7 +83480,7 @@ size = 358
 status = "RELOC"
 updated_by = "test"
 updated_at = "2026-12-23T17:22:03+00:00"
-file = "src/Develop/Units/d3/d3_IsMirroredObjectVisible.c"
+file = "src/Develop/Units/d3/d3_mirror_gold.c"
 name = "d3_IsMirroredObjectVisible"
 symbol = "_d3_IsMirroredObjectVisible"
 kind = "FUNCTION"
@@ -83597,7 +83597,7 @@ size = 974
 status = "RELOC"
 updated_by = "test"
 updated_at = "2026-12-24T04:30:36+00:00"
-file = "src/Develop/Units/d3/d3_RenderMirroredObject.c"
+file = "src/Develop/Units/d3/d3_mirror_gold.c"
 name = "d3_RenderMirroredObject"
 symbol = "_d3_RenderMirroredObject"
 kind = "FUNCTION"
@@ -83714,7 +83714,7 @@ size = 369
 status = "RELOC"
 updated_by = "test"
 updated_at = "2026-12-06T09:06:50+00:00"
-file = "src/Develop/Units/d3/d3_PrepareObjectMaterialClipPlane.c"
+file = "src/Develop/Units/d3/d3_mirror_gold.c"
 name = "d3_PrepareObjectMaterialClipPlane"
 symbol = "_d3_PrepareObjectMaterialClipPlane"
 kind = "FUNCTION"
@@ -115517,7 +115517,7 @@ size = 612
 status = "RELOC"
 updated_by = "test"
 updated_at = "2026-12-23T10:03:18+00:00"
-file = "src/Develop/Units/d2.v1/d2_DrawAnimatedSprite.c"
+file = "src/Develop/Units/d2.v1/d2_sprites_gold.c"
 name = "d2_DrawAnimatedSprite"
 symbol = "_d2_DrawAnimatedSprite"
 kind = "FUNCTION"
@@ -115628,7 +115628,7 @@ size = 41
 status = "RELOC"
 updated_by = "rehome"
 updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_DrawAllSprites.c"
+file = "src/Develop/Units/d2.v1/d2_sprites_gold.c"
 symbol = "_d2_DrawAllSprites"
 kind = "FUNCTION"
 name = "d2_DrawAllSprites"
@@ -115661,7 +115661,7 @@ size = 40
 status = "RELOC"
 updated_by = "rehome"
 updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_ClearOverlaySprites.c"
+file = "src/Develop/Units/d2.v1/d2_sprites_gold.c"
 symbol = "_d2_ClearOverlaySprites"
 kind = "FUNCTION"
 name = "d2_ClearOverlaySprites"
@@ -203107,7 +203107,7 @@ size = 54
 status = "RELOC"
 updated_by = "rehome"
 updated_at = "2026-12-08T05:46:23+00:00"
-file = "src/Develop/Units/d2.v1/d2_AddPageCounterElement.c"
+file = "src/Develop/Units/d2.v1/d2_cutscene_ui_gold.c"
 name = "d2_AddPageCounterElement"
 symbol = "_d2_AddPageCounterElement"
 kind = "FUNCTION"
@@ -203205,7 +203205,7 @@ size = 364
 status = "RELOC"
 updated_by = "rehome"
 updated_at = "2026-12-06T09:04:15+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateVoteTallyMarkers.c"
+file = "src/Develop/Units/d2.v1/d2_cutscene_ui_gold.c"
 name = "d2_UpdateVoteTallyMarkers"
 symbol = "_d2_UpdateVoteTallyMarkers"
 kind = "FUNCTION"
@@ -253320,7 +253320,7 @@ size = 144
 status = "RELOC"
 updated_by = "rehome"
 updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_SetLanguageByName.c"
+file = "src/Develop/DieGildeAddOn/game/main_language.c"
 symbol = "_main_SetLanguageByName"
 kind = "FUNCTION"
 name = "main_SetLanguageByName"
@@ -253353,7 +253353,7 @@ size = 6
 status = "RELOC"
 updated_by = "rehome"
 updated_at = "2026-12-24T18:56:43+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_GetLanguage.c"
+file = "src/Develop/DieGildeAddOn/game/main_language.c"
 name = "main_GetLanguage"
 symbol = "_main_GetLanguage"
 kind = "FUNCTION"
@@ -263614,7 +263614,7 @@ size = 284
 status = "RELOC"
 updated_by = "rehome"
 updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_RenderFloatingMessages.c"
+file = "src/Develop/Units/d2.v1/d2_hud_overlay_gold.c"
 symbol = "_d2_RenderFloatingMessages"
 name = "d2_RenderFloatingMessages"
 kind = "FUNCTION"
@@ -264234,7 +264234,7 @@ size = 110
 status = "RELOC"
 updated_by = "rehome"
 updated_at = "2026-12-06T14:58:37+00:00"
-file = "src/Develop/Units/d2.v1/d2_DrawHoverTooltip.c"
+file = "src/Develop/Units/d2.v1/d2_hud_overlay_gold.c"
 name = "d2_DrawHoverTooltip"
 symbol = "_d2_DrawHoverTooltip"
 kind = "FUNCTION"
@@ -340392,7 +340392,7 @@ size = 259
 status = "RELOC"
 updated_by = "test"
 updated_at = "2026-12-02T00:57:44+00:00"
-file = "src/Develop/Units/d2.v1/d2_LayoutAlternatePersonCandidates.c"
+file = "src/Develop/Units/d2.v1/d2_subform_layout_gold.c"
 name = "d2_LayoutAlternatePersonCandidates"
 symbol = "_d2_LayoutAlternatePersonCandidates"
 kind = "FUNCTION"
@@ -340491,7 +340491,7 @@ size = 367
 status = "RELOC"
 updated_by = "rehome"
 updated_at = "2026-12-21T08:03:05+00:00"
-file = "src/Develop/Units/d2.v1/d2_PopulateSubformListA.c"
+file = "src/Develop/Units/d2.v1/d2_subform_layout_gold.c"
 name = "d2_PopulateSubformListA"
 symbol = "_d2_PopulateSubformListA"
 kind = "FUNCTION"
@@ -340591,7 +340591,7 @@ size = 249
 status = "RELOC"
 updated_by = "rehome"
 updated_at = "2026-12-21T08:03:05+00:00"
-file = "src/Develop/Units/d2.v1/d2_PopulateSubformListB.c"
+file = "src/Develop/Units/d2.v1/d2_subform_layout_gold.c"
 name = "d2_PopulateSubformListB"
 symbol = "_d2_PopulateSubformListB"
 kind = "FUNCTION"
@@ -340640,7 +340640,7 @@ size = 312
 status = "RELOC"
 updated_by = "rehome"
 updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_LayoutScrolledItemDialog.c"
+file = "src/Develop/Units/d2.v1/d2_subform_layout_gold.c"
 symbol = "_d2_LayoutScrolledItemDialog"
 kind = "FUNCTION"
 name = "d2_LayoutScrolledItemDialog"
@@ -409101,7 +409101,7 @@ size = 266
 status = "RELOC"
 updated_by = "rehome"
 updated_at = "2026-12-24T11:10:15+00:00"
-file = "src/Develop/Units/d3/d3_AllocMaterialClipBuffer.c"
+file = "src/Develop/Units/d3/d3_mirror_gold.c"
 name = "d3_CollectHullEdges"
 kind = "FUNCTION"
 symbol = "_d3_CollectHullEdges"
@@ -409135,7 +409135,7 @@ size = 844
 status = "RELOC"
 updated_by = "test"
 updated_at = "2026-12-24T11:22:51+00:00"
-file = "src/Develop/Units/d3/d3_AllocMaterialClipBuffer.c"
+file = "src/Develop/Units/d3/d3_mirror_gold.c"
 name = "d3_CreateOutline"
 kind = "FUNCTION"
 symbol = "_d3_CreateOutline"
@@ -409180,7 +409180,7 @@ size = 721
 status = "RELOC"
 updated_by = "test"
 updated_at = "2026-12-24T07:47:10+00:00"
-file = "src/Develop/Units/d3/d3_AllocMaterialClipBuffer.c"
+file = "src/Develop/Units/d3/d3_mirror_gold.c"
 name = "d3_AllocMaterialClipBuffer"
 kind = "FUNCTION"
 symbol = "_d3_AllocMaterialClipBuffer"
@@ -409231,7 +409231,7 @@ size = 165
 status = "RELOC"
 updated_by = "rehome"
 updated_at = "2026-12-21T08:54:27+00:00"
-file = "src/Develop/Units/d3/d3_ProjectPointsToScreen.c"
+file = "src/Develop/Units/d3/d3_mirror_gold.c"
 name = "d3_ProjectPointsToScreen"
 kind = "FUNCTION"
 symbol = "_d3_ProjectPointsToScreen"
@@ -409265,7 +409265,7 @@ size = 358
 status = "RELOC"
 updated_by = "test"
 updated_at = "2026-12-23T17:22:25+00:00"
-file = "src/Develop/Units/d3/d3_IsMirroredObjectVisible.c"
+file = "src/Develop/Units/d3/d3_mirror_gold.c"
 name = "d3_IsMirroredObjectVisible"
 kind = "FUNCTION"
 symbol = "_d3_IsMirroredObjectVisible"
@@ -409316,7 +409316,7 @@ size = 974
 status = "RELOC"
 updated_by = "test"
 updated_at = "2026-12-24T07:47:07+00:00"
-file = "src/Develop/Units/d3/d3_RenderMirroredObject.c"
+file = "src/Develop/Units/d3/d3_mirror_gold.c"
 name = "d3_RenderMirroredObject"
 kind = "FUNCTION"
 symbol = "_d3_RenderMirroredObject"
@@ -409361,7 +409361,7 @@ size = 369
 status = "RELOC"
 updated_by = "verify"
 updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_PrepareObjectMaterialClipPlane.c"
+file = "src/Develop/Units/d3/d3_mirror_gold.c"
 name = "d3_PrepareObjectMaterialClipPlane"
 kind = "FUNCTION"
 symbol = "_d3_PrepareObjectMaterialClipPlane"
@@ -421247,7 +421247,7 @@ size = 612
 status = "RELOC"
 updated_by = "test"
 updated_at = "2026-12-23T10:50:25+00:00"
-file = "src/Develop/Units/d2.v1/d2_DrawAnimatedSprite.c"
+file = "src/Develop/Units/d2.v1/d2_sprites_gold.c"
 name = "d2_DrawAnimatedSprite"
 kind = "FUNCTION"
 symbol = "_d2_DrawAnimatedSprite"
@@ -421286,7 +421286,7 @@ size = 41
 status = "RELOC"
 updated_by = "verify"
 updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_DrawAllSprites.c"
+file = "src/Develop/Units/d2.v1/d2_sprites_gold.c"
 name = "d2_DrawAllSprites"
 kind = "FUNCTION"
 symbol = "_d2_DrawAllSprites"
@@ -421319,7 +421319,7 @@ size = 40
 status = "RELOC"
 updated_by = "verify"
 updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_ClearOverlaySprites.c"
+file = "src/Develop/Units/d2.v1/d2_sprites_gold.c"
 name = "d2_ClearOverlaySprites"
 kind = "FUNCTION"
 symbol = "_d2_ClearOverlaySprites"
@@ -461119,7 +461119,7 @@ size = 54
 status = "RELOC"
 updated_by = "verify"
 updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_AddPageCounterElement.c"
+file = "src/Develop/Units/d2.v1/d2_cutscene_ui_gold.c"
 name = "d2_AddPageCounterElement"
 kind = "FUNCTION"
 symbol = "_d2_AddPageCounterElement"
@@ -461152,7 +461152,7 @@ size = 364
 status = "RELOC"
 updated_by = "verify"
 updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateVoteTallyMarkers.c"
+file = "src/Develop/Units/d2.v1/d2_cutscene_ui_gold.c"
 name = "d2_UpdateVoteTallyMarkers"
 kind = "FUNCTION"
 symbol = "_d2_UpdateVoteTallyMarkers"
@@ -486540,7 +486540,7 @@ size = 144
 status = "RELOC"
 updated_by = "verify"
 updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_SetLanguageByName.c"
+file = "src/Develop/DieGildeAddOn/game/main_language.c"
 name = "main_SetLanguageByName"
 kind = "FUNCTION"
 symbol = "_main_SetLanguageByName"
@@ -486573,7 +486573,7 @@ size = 6
 status = "RELOC"
 updated_by = "rehome"
 updated_at = "2026-12-24T18:56:48+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_GetLanguage.c"
+file = "src/Develop/DieGildeAddOn/game/main_language.c"
 name = "main_GetLanguage"
 kind = "FUNCTION"
 symbol = "_main_GetLanguage"
@@ -491296,7 +491296,7 @@ size = 284
 status = "RELOC"
 updated_by = "verify"
 updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_RenderFloatingMessages.c"
+file = "src/Develop/Units/d2.v1/d2_hud_overlay_gold.c"
 name = "d2_RenderFloatingMessages"
 kind = "FUNCTION"
 symbol = "_d2_RenderFloatingMessages"
@@ -491539,7 +491539,7 @@ size = 110
 status = "RELOC"
 updated_by = "verify"
 updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_DrawHoverTooltip.c"
+file = "src/Develop/Units/d2.v1/d2_hud_overlay_gold.c"
 name = "d2_DrawHoverTooltip"
 kind = "FUNCTION"
 symbol = "_d2_DrawHoverTooltip"
@@ -529841,7 +529841,7 @@ size = 259
 status = "RELOC"
 updated_by = "verify"
 updated_at = "2026-12-21T08:26:21+00:00"
-file = "src/Develop/Units/d2.v1/d2_LayoutAlternatePersonCandidates.c"
+file = "src/Develop/Units/d2.v1/d2_subform_layout_gold.c"
 name = "d2_LayoutAlternatePersonCandidates"
 kind = "FUNCTION"
 symbol = "_d2_LayoutAlternatePersonCandidates"
@@ -529874,7 +529874,7 @@ size = 367
 status = "RELOC"
 updated_by = "rehome"
 updated_at = "2026-12-21T08:54:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_PopulateSubformListA.c"
+file = "src/Develop/Units/d2.v1/d2_subform_layout_gold.c"
 name = "d2_PopulateSubformListA"
 kind = "FUNCTION"
 symbol = "_d2_PopulateSubformListA"
@@ -529908,7 +529908,7 @@ size = 249
 status = "RELOC"
 updated_by = "rehome"
 updated_at = "2026-12-21T08:54:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_PopulateSubformListB.c"
+file = "src/Develop/Units/d2.v1/d2_subform_layout_gold.c"
 name = "d2_PopulateSubformListB"
 kind = "FUNCTION"
 symbol = "_d2_PopulateSubformListB"
@@ -529942,7 +529942,7 @@ size = 312
 status = "RELOC"
 updated_by = "verify"
 updated_at = "2026-12-21T08:26:21+00:00"
-file = "src/Develop/Units/d2.v1/d2_LayoutScrolledItemDialog.c"
+file = "src/Develop/Units/d2.v1/d2_subform_layout_gold.c"
 name = "d2_LayoutScrolledItemDialog"
 kind = "FUNCTION"
 symbol = "_d2_LayoutScrolledItemDialog"
@@ -574096,7 +574096,7 @@ size = 385
 status = "RELOC"
 updated_by = "verify"
 updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/Units/d3/d3_RenderPlanarReflections.c"
+file = "src/Develop/Units/d3/d3_mirror_tl.c"
 name = "d3_RenderPlanarReflections"
 kind = "FUNCTION"
 symbol = "_d3_RenderPlanarReflections"
@@ -574129,7 +574129,7 @@ size = 760
 status = "RELOC"
 updated_by = "rehome"
 updated_at = "2026-12-01T03:52:52+00:00"
-file = "src/Develop/Units/d3/d3_VisitRenderSceneNode.c"
+file = "src/Develop/Units/d3/d3_mirror_tl.c"
 name = "d3_VisitRenderSceneNode"
 kind = "FUNCTION"
 symbol = "_d3_VisitRenderSceneNode"
@@ -654277,7 +654277,7 @@ size = 144
 status = "RELOC"
 updated_by = "verify"
 updated_at = "2026-11-28T15:52:59+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_SetLanguageByName.c"
+file = "src/Develop/DieGildeAddOn/game/main_language.c"
 name = "main_SetLanguageByName"
 kind = "FUNCTION"
 symbol = "_main_SetLanguageByName"
@@ -654310,7 +654310,7 @@ size = 6
 status = "RELOC"
 updated_by = "test"
 updated_at = "2026-12-22T20:08:40+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_GetLanguage.c"
+file = "src/Develop/DieGildeAddOn/game/main_language.c"
 name = "main_GetLanguage"
 kind = "FUNCTION"
 symbol = "_main_GetLanguage"
@@ -790789,7 +790789,7 @@ size = 385
 status = "RELOC"
 updated_by = "rehome"
 updated_at = "2026-11-27T15:55:19+00:00"
-file = "src/Develop/Units/d3/d3_RenderPlanarReflections.c"
+file = "src/Develop/Units/d3/d3_mirror_tl.c"
 symbol = "_d3_RenderPlanarReflections"
 kind = "FUNCTION"
 name = "d3_RenderPlanarReflections"
@@ -790822,7 +790822,7 @@ size = 760
 status = "RELOC"
 updated_by = "rehome"
 updated_at = "2026-12-01T03:52:52+00:00"
-file = "src/Develop/Units/d3/d3_VisitRenderSceneNode.c"
+file = "src/Develop/Units/d3/d3_mirror_tl.c"
 symbol = "_d3_VisitRenderSceneNode"
 kind = "FUNCTION"
 name = "d3_VisitRenderSceneNode"
@@ -905966,7 +905966,7 @@ size = 144
 status = "RELOC"
 updated_by = "rehome"
 updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_SetLanguageByName.c"
+file = "src/Develop/DieGildeAddOn/game/main_language.c"
 symbol = "_main_SetLanguageByName"
 kind = "FUNCTION"
 name = "main_SetLanguageByName"
@@ -905999,7 +905999,7 @@ size = 6
 status = "RELOC"
 updated_by = "test"
 updated_at = "2026-12-22T13:22:06+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_GetLanguage.c"
+file = "src/Develop/DieGildeAddOn/game/main_language.c"
 symbol = "_main_GetLanguage"
 name = "main_GetLanguage"
 kind = "FUNCTION"
@@ -917986,7 +917986,7 @@ size = 411
 status = "RELOC"
 updated_by = "rehome"
 updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_RunRainierProtectionCheck.c"
+file = "src/Develop/DieGildeAddOn/game/main_protection.c"
 symbol = "_main_RunRainierProtectionCheck"
 kind = "FUNCTION"
 name = "main_RunRainierProtectionCheck"
@@ -918031,7 +918031,7 @@ size = 19
 status = "RELOC"
 updated_by = "rehome"
 updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_VerifyMath64Protection.c"
+file = "src/Develop/DieGildeAddOn/game/main_protection.c"
 symbol = "_main_VerifyMath64Protection"
 kind = "FUNCTION"
 name = "main_VerifyMath64Protection"
@@ -1388766,6 +1388766,7 @@ evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+
 [source.definitions."src/Develop/Units/vfs/vfs.c".vfs_AddFile.GOLDDETL]
 source_hash = "8607d5e89c86e6fe98086adf281ebfc1a30a3947a4c612dc43af356031e84898"
 evidence = "The native GOLDDETL body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4283b7, 0x428409, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
 [source.definitions."src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c".hst_ParseCommandline_1st_Pass.GOLD]
 source_hash = "303009dd57bda630344cf99602ac6d1396ea8f1644817520f4f6a0ea605a5daf"
 evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x4b23b7, 0x4b23e9. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md. The later formatting change leaves the reviewed instruction block intact."
@@ -1388821,6 +1388822,7 @@ evidence = "Not compiled for this target: the helper stands in the T&L half of t
 [source.definitions."src/Develop/Units/d2.v1/d2_CreateBitmapElement.c".fill0.GOLDDE]
 source_hash = "6416334db4d2f4ff3d647ee24048a05b18bf1ac444baab51d32f70a150e41881"
 evidence = "Not compiled for this target: the helper stands in the T&L half of the file (#ifndef REBREW_GOLD), and the body of d2_CreateBitmapElement for this target has no fill block. The native T&L bodies have it at 0x4691f8 (GOLDTL) and 0x45cb78 (GOLDDETL)."
+
 [source.definitions."src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c".hst_HandleBuergermeister.GOLD]
 source_hash = "6c98b927268cef5819fd63567460508b1ef5021310c5703ad7dbc86d0bbe14c9"
 evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x4ae21a. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md. The later formatting change leaves the reviewed instruction block intact."
@@ -1388949,26 +1388951,27 @@ evidence = "Inlined fld, mov edx, fistp [edx] beside _ftol calls in the same fun
 source_hash = "6a5936cd7b24a8ed57802b709b6f5593fc81b62aaa2f4281f75657467a4e098a"
 evidence = "Inlined fld, mov edx, fistp [edx] beside _ftol calls in the same functions; no cast or /QIfist produces it (docs/handwritten-asm.md)"
 
-[source.definitions."src/Develop/Units/d3/d3_AllocMaterialClipBuffer.c".d3_CreateOutline.GOLD]
+[source.definitions."src/Develop/Units/d3/d3_mirror_gold.c".d3_CreateOutline.GOLD]
 source_hash = "f03d362f6c5bf27a2045d456730d30d8e1fd1fe04a4e4966fbf6725102e6306f"
 evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x45490e, 0x454b3c, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/Units/d3/d3_AllocMaterialClipBuffer.c".d3_CreateOutline.GOLDDE]
+[source.definitions."src/Develop/Units/d3/d3_mirror_gold.c".d3_CreateOutline.GOLDDE]
 source_hash = "f03d362f6c5bf27a2045d456730d30d8e1fd1fe04a4e4966fbf6725102e6306f"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x45491e, 0x454b4c, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-[source.definitions."src/Develop/Units/d3/d3_AllocMaterialClipBuffer.c".d3_AllocMaterialClipBuffer.GOLD]
+
+[source.definitions."src/Develop/Units/d3/d3_mirror_gold.c".d3_AllocMaterialClipBuffer.GOLD]
 source_hash = "af5593ba2579221e08d8c15b31722944a6390b8c008210a111b664c51d2d5be6"
 evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x454e80, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/Units/d3/d3_AllocMaterialClipBuffer.c".d3_AllocMaterialClipBuffer.GOLDDE]
+[source.definitions."src/Develop/Units/d3/d3_mirror_gold.c".d3_AllocMaterialClipBuffer.GOLDDE]
 source_hash = "af5593ba2579221e08d8c15b31722944a6390b8c008210a111b664c51d2d5be6"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x454e90, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/Units/d3/d3_RenderMirroredObject.c".d3_RenderMirroredObject.GOLD]
+[source.definitions."src/Develop/Units/d3/d3_mirror_gold.c".d3_RenderMirroredObject.GOLD]
 source_hash = "1f76fb3c0cc8f215d75e254a6c03db561b64008e91475f9fb332a98197a1ff00"
 evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x455207, 0x455302, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/Units/d3/d3_RenderMirroredObject.c".d3_RenderMirroredObject.GOLDDE]
+[source.definitions."src/Develop/Units/d3/d3_mirror_gold.c".d3_RenderMirroredObject.GOLDDE]
 source_hash = "1f76fb3c0cc8f215d75e254a6c03db561b64008e91475f9fb332a98197a1ff00"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x455217, 0x455312, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
@@ -1388979,6 +1388982,7 @@ evidence = "The three edge functions store each operand to its stack slot and lo
 [source.definitions."src/Develop/Units/d3/d3_fixed_math.h".imul14.GOLDDE]
 source_hash = "74f23722bb4aec29f519c09f7fa6186bead40f19ca264e7d54d5792a082e5051"
 evidence = "The three edge functions store each operand to its stack slot and load it again before imul edx; shrd eax,edx,0xe (GOLD 0x45a6b1-0x45a6bf; GOLDDE 16 bytes later). C has no spelling for a 64-bit product here except the __allmul call, which the native code lacks. The T&L clients compute the same expression with a macro."
+
 [source.definitions."src/Develop/Units/d3/d3_fixed_math.h".imul16.GOLD]
 source_hash = "69969f54e3cb5bb7005ce40ff84ced8c9f645588b154c8299a8ade2294eca0d6"
 evidence = "As imul14, with shrd eax,edx,0x10 (GOLD 0x45a70a-0x45a71a and 0x45a046-0x45a054; GOLDDE 16 bytes later)."
@@ -1388986,6 +1388990,7 @@ evidence = "As imul14, with shrd eax,edx,0x10 (GOLD 0x45a70a-0x45a71a and 0x45a0
 [source.definitions."src/Develop/Units/d3/d3_fixed_math.h".imul16.GOLDDE]
 source_hash = "69969f54e3cb5bb7005ce40ff84ced8c9f645588b154c8299a8ade2294eca0d6"
 evidence = "As imul14, with shrd eax,edx,0x10 (GOLD 0x45a70a-0x45a71a and 0x45a046-0x45a054; GOLDDE 16 bytes later)."
+
 [source.definitions."src/Develop/Units/d3/d3_fixed_math.h".idiv16.GOLD]
 source_hash = "743ca11d671f8f83fe827d8127d653080a4d1ec0bccbceb8f4cf27aeb28daeb4"
 evidence = "The native code saves ebx around mov eax,x; mov ebx,y; mov edx,eax; sar edx,0x10; shl eax,0x10; idiv ebx (GOLD 0x45a6dc-0x45a6f3; GOLDDE 16 bytes later). MSVC 6 compiles a 64-bit division to a call of __alldiv."
@@ -1388993,6 +1388998,7 @@ evidence = "The native code saves ebx around mov eax,x; mov ebx,y; mov edx,eax; 
 [source.definitions."src/Develop/Units/d3/d3_fixed_math.h".idiv16.GOLDDE]
 source_hash = "743ca11d671f8f83fe827d8127d653080a4d1ec0bccbceb8f4cf27aeb28daeb4"
 evidence = "The native code saves ebx around mov eax,x; mov ebx,y; mov edx,eax; sar edx,0x10; shl eax,0x10; idiv ebx (GOLD 0x45a6dc-0x45a6f3; GOLDDE 16 bytes later). MSVC 6 compiles a 64-bit division to a call of __alldiv."
+
 [source.definitions."src/Develop/Units/d3/d3_interface.c".d3_DrawRotatedTextureQuad.GOLD]
 source_hash = "7c681bcd34386d0740064b857cbbe4fbf910bb6525999ee27328a36a778e6b51"
 evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x448345, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy). Rechecked 2026-12-23 after merging PR #56: the C around the block changed; no __asm instruction changed."
@@ -1389048,6 +1389054,7 @@ evidence = "The native GOLDDETL body has the block copy prelude lea ecx,[edi+edi
 [source.definitions."src/Develop/Units/d3/ts_texture.c".d3_CloneTexture.GOLDTL]
 source_hash = "92ed68409b77f222f9c9f8b68c83b8fc8d0bca4d07e2283ba36b2e29faac33e0"
 evidence = "The native GOLDTL body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x45d21f, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
 [source.definitions."src/Develop/Units/d3/ts_texture.c".d3_CreateHardwareTexture.GOLD]
 source_hash = "968f8052915799f27dba493dcd55a65bad0a1bd01f5c010f2ebfc7e32bd4bcec"
 evidence = "The native GOLD body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4613e2, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
@@ -1389087,6 +1389094,7 @@ evidence = "The native GOLDDETL body has the block fill prelude lea ecx,[edi+edi
 [source.definitions."src/Develop/Units/d3/ts_texture.c".d3_LoadOrReuseTexture.GOLDTL]
 source_hash = "76feec57f9ed41f84c1f7021f6617801d183ee6d7e86ed47f9aa249dad74ae29"
 evidence = "The native GOLDTL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x45c74b, 0x45c940, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
 [source.definitions."src/Develop/Units/d3/ts_texture.c".d3_ShutdownTextures.GOLDTL]
 source_hash = "5fc588c8ce4e57bfaa8ad8d65efd88e6afbce1ed3ce30062544b4b60f066da98"
 evidence = "The native GOLDTL body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x45c165, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
@@ -1389098,6 +1389106,22 @@ evidence = "The native SERVER body has the block fill prelude lea ecx,[edi+edi*2
 [source.definitions."src/Develop/DieGildeAddOn/game/spiel.c".gm_AllocGebaeude.SERVERDE]
 source_hash = "79a00618269173f175a052d52e1aa6e6f71b355a6df5b410cdef83896f72e800"
 evidence = "The native SERVERDE body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x10015d3d, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/DieGildeAddOn/game/spiel.c".gm_AllocGebaeude.GOLDTL]
+source_hash = "79a00618269173f175a052d52e1aa6e6f71b355a6df5b410cdef83896f72e800"
+evidence = "The native GOLDTL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x504509, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/DieGildeAddOn/game/spiel.c".gm_AllocGebaeude.GOLD]
+source_hash = "79a00618269173f175a052d52e1aa6e6f71b355a6df5b410cdef83896f72e800"
+evidence = "The native GOLD body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x5016b9, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/DieGildeAddOn/game/spiel.c".gm_AllocGebaeude.GOLDDE]
+source_hash = "79a00618269173f175a052d52e1aa6e6f71b355a6df5b410cdef83896f72e800"
+evidence = "The native GOLDDE body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x5016b9, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/DieGildeAddOn/game/spiel.c".gm_AllocGebaeude.GOLDDETL]
+source_hash = "79a00618269173f175a052d52e1aa6e6f71b355a6df5b410cdef83896f72e800"
+evidence = "The native GOLDDETL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4ef889, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3_CreateSnowEffect.GOLD]
 source_hash = "d6477483c5528256af1c7f97a4d911340de37f356cabd86bf74aef9591b0db58"
@@ -1389226,6 +1389250,7 @@ evidence = "The native body has the block fill prelude lea ecx,[edi+edi*2]; and 
 [source.definitions."src/Develop/Units/dd_vesa/Dd_vesa.c".d3_ClearSoftwareViewport.GOLDDE]
 source_hash = "e39bb82f0f8b3cd6c1145e62af71591c3aa321eb131edafdc38ba4c1eb48cf93"
 evidence = "The native body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x41e14a, 0x41e1b3, 0x41e215, 0x41e287 and 0x41e301. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
 [source.definitions."src/Develop/Units/dd_vesa/Dd_vesa.c".dd_PresentDrawingBuffer.GOLD]
 source_hash = "8789ff6b218243130b0ef1b578308fb3b18113453c5c196131c66ac7b72a1661"
 evidence = "The native GOLD body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x41e3ff, 0x41e485, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
@@ -1389249,22 +1389274,6 @@ evidence = "Inference: very likely original inline assembly. The native 565 and 
 [source.definitions."src/Develop/Units/d8_vesa/d8_vesa.c".gfx_UnpackPixelRgb.GOLDTL]
 source_hash = "2ef09cc986a924293b178755ec005c3f4ecb3964d7ea25466e4bd1c98ba0de3d"
 evidence = "Inference: very likely original inline assembly. The native 565 and 555 branches each run pushaw (66 60), 16-bit and/shr channel masks into stack byte slots and popaw (66 61) inside a normal compiler frame; MSVC 6 emits pushaw/popaw only for inline pusha/popa. Evidence: docs/handwritten-asm.md."
-
-[source.definitions."src/Develop/DieGildeAddOn/game/spiel.c".gm_AllocGebaeude.GOLDTL]
-source_hash = "79a00618269173f175a052d52e1aa6e6f71b355a6df5b410cdef83896f72e800"
-evidence = "The native GOLDTL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x504509, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/DieGildeAddOn/game/spiel.c".gm_AllocGebaeude.GOLD]
-source_hash = "79a00618269173f175a052d52e1aa6e6f71b355a6df5b410cdef83896f72e800"
-evidence = "The native GOLD body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x5016b9, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/DieGildeAddOn/game/spiel.c".gm_AllocGebaeude.GOLDDE]
-source_hash = "79a00618269173f175a052d52e1aa6e6f71b355a6df5b410cdef83896f72e800"
-evidence = "The native GOLDDE body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x5016b9, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/DieGildeAddOn/game/spiel.c".gm_AllocGebaeude.GOLDDETL]
-source_hash = "79a00618269173f175a052d52e1aa6e6f71b355a6df5b410cdef83896f72e800"
-evidence = "The native GOLDDETL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4ef889, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/DieGildeAddOn/loadsave/loadsave.c".ls_SaveFiguresAndAnimQueue.GOLD]
 source_hash = "6771d2deb2be683b43c8d1fcd565b6a8146eff9b765253ed3a373556e1185449"
@@ -1389433,6 +1389442,7 @@ evidence = "The German GildeGold.exe body at 0x0042ebc0 equals Gold 0x0042ebc0 o
 [source.definitions."src/Develop/Units/trace/trace.c".fill0_42e180.GOLDTL]
 source_hash = "d76ae21468e50a42d3d0bb4ff077d5c073a6d1237a54819b6486b3468b428723"
 evidence = "Reviewed fixed-EBX inline fill/copy core (LEA ECX,[EDI+EDI*2]; AND ECX,3; REP STOSB/STOSD/STOSB or MOVSB/MOVSD/MOVSB with operands homed from locals) at native 0x42e1af..0x42e1d5 and 0x42e1dc..0x42e205, matching the documented original-assembly family (725 native sites). Only this block is assembly; the rest of the definition is C."
+
 [source.definitions."src/Develop/Units/d3/d3_floor.c".copy_43fa10.GOLDDETL]
 source_hash = "479a48fb477f599c2b3391f7f5ea5c9306a6f628a6664ad5618c135d40906659"
 evidence = "Shared definition with GOLDTL (d3_LoadFloorPatch, GOLDDETL 0x00438580 anchor added 2026-12-01). German native body carries same reviewed fixed-EBX inline copy core at 0x438636, 0x4387e8, 0x438952 and 0x4389bd, corresponding to GOLDTL evidence sites 0x43fac6, 0x43fc78, 0x43fde2 and 0x43fe4d. Only this block is assembly; rest of definition is C. Inline __asm block unchanged; surrounding C refreshed after clang-format."
@@ -1389480,6 +1389490,7 @@ evidence = "The native GOLD code has this block in PrepareFloorWater at 0x440660
 [source.definitions."src/Develop/Units/d3/d3_floor.c".copy0.GOLDDE]
 source_hash = "995ab18ca15c78ebbc05b59631b016d0f1f57e90f7447ee46b4f44c797f0c7d5"
 evidence = "The native GOLDDE code has this block in PrepareFloorWater at 0x440660, 0x440a33, 0x440a8a: count in ebx, lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx, then a byte, a dword and a byte rep pass. No MSVC 6 memcpy or memset spelling computes the alignment that way, and the same block stands in unrelated functions of every client (docs/handwritten-asm.md)."
+
 [source.definitions."src/Develop/Units/d3/d3_floor.c".fill_bytes.GOLDDETL]
 source_hash = "caa765c58b1425f5d1dfd22db12b47282bf9cc9dd7a4a2f01e5778633e46b06a"
 evidence = "The native GOLDDETL code has this block in PrepareFloorWater at 0x436cdb: count in ebx, lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx, then a byte, a dword and a byte rep pass. No MSVC 6 memcpy or memset spelling computes the alignment that way, and the same block stands in unrelated functions of every client (docs/handwritten-asm.md)."
@@ -1389495,6 +1389506,7 @@ evidence = "The native GOLD code has this block in PrepareFloorWater at 0x4408e9
 [source.definitions."src/Develop/Units/d3/d3_floor.c".fill_bytes.GOLDDE]
 source_hash = "caa765c58b1425f5d1dfd22db12b47282bf9cc9dd7a4a2f01e5778633e46b06a"
 evidence = "The native GOLDDE code has this block in PrepareFloorWater at 0x4408e9: count in ebx, lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx, then a byte, a dword and a byte rep pass. No MSVC 6 memcpy or memset spelling computes the alignment that way, and the same block stands in unrelated functions of every client (docs/handwritten-asm.md)."
+
 [source.definitions."src/Develop/Units/d3/d3_floor.c".CopyBytes.GOLD]
 source_hash = "602c5aa226d15bbfa7dee04079dd55ea4aec1f4100f93c7b190f9e87f348a007"
 evidence = "The native GOLD body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x442446, 0x4425f8, 0x442762, 0x4427cd, 0x442915, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
@@ -1389534,6 +1389546,7 @@ evidence = "The native GOLDDETL body has the block fill prelude lea ecx,[edi+edi
 [source.definitions."src/Develop/Units/d3/d3_floor.c".fill0_d3_UpdateFloorLighting.GOLDTL]
 source_hash = "e4491986889aef7019154336dbcb6b4801e976157c3c73382c0b7c1fb284341c"
 evidence = "The native GOLDTL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x43ef68, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
 [source.definitions."src/Develop/Units/d3/d3_floor.c".round_to_int.GOLD]
 source_hash = "a663fd8b0f3093776353bec7e3c300ddfad01971c5aa9d64f12b175f5b9989fd"
 evidence = "The native GOLD body stores rounded values with fld; mov edx, address; fistp dword ptr [edx] at 0x441a7f. MSVC 6 converts float to int through _ftol, which truncates; no C spelling emits fistp without it."
@@ -1389549,6 +1389562,7 @@ evidence = "The native GOLDDETL body stores rounded values with fld; mov edx, ad
 [source.definitions."src/Develop/Units/d3/d3_floor.c".round_to_int.GOLDTL]
 source_hash = "a663fd8b0f3093776353bec7e3c300ddfad01971c5aa9d64f12b175f5b9989fd"
 evidence = "The native GOLDTL body stores rounded values with fld; mov edx, address; fistp dword ptr [edx] at 0x43f146, 0x43f291, 0x43f2bf, 0x43f2ed, 0x43f30c, 0x43f33a, 0x43f368, 0x43f4aa, 0x43f4d8, 0x43f506, 0x43f525, 0x43f553, 0x43f581. MSVC 6 converts float to int through _ftol, which truncates; no C spelling emits fistp without it."
+
 [source.definitions."src/Develop/Units/d3/d3_io.c".d3_LoadAGF.GOLDTL]
 source_hash = "dbd910837c0afdd08d19d63c6ba42b40ae7f428911bc65cc362127198b5c7a49"
 evidence = "The native GOLDTL body has the block copy/fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x44b57f, 0x44bab3, 0x44bb25, 0x44bbda, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
@@ -1389584,6 +1389598,7 @@ evidence = "Shared inline helper with GOLDTL. GOLDDETL rows in this file that me
 [source.definitions."src/Develop/Units/d3/d3_io.c".copy0.GOLDTL]
 source_hash = "0ad391b32abd0f2fe4849f747aa9860f51c6214efba251436f809c0403caf0e3"
 evidence = "Inference: very likely original inline assembly at the reviewed native GOLDTL core sites 0x449c6f. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md. The later formatting change leaves the reviewed instruction block intact."
+
 [source.definitions."src/Develop/Units/d3/d3_particle.c".d3_CreateParticleEmitter.GOLDTL]
 source_hash = "476142ca9ea404d625b0710e5b2f22a4c14488a6e1a2fb12ce253ebc9b2b343c"
 evidence = "The native GOLDTL body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x45450c, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
@@ -1389623,6 +1389638,7 @@ evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+ed
 [source.definitions."src/Develop/Units/d3/d3_supermap.c".d3sm_Rebuild.GOLDDE]
 source_hash = "564b961a487c67577776a37c50fa2d1be3b2288d82a3070be33c4705d83d23de"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x45e729, 0x45ea92, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
 [source.definitions."src/Develop/Units/d2.v1/shp.c".d2_DrawScaledSprite16.GOLDTL]
 source_hash = "84b38c58a518b7cb9f9c7c28dda7f42063c7f60c2c509e44f269c2b424420893"
 evidence = "Inline assembly row loops at native GOLDTL 0x478f02-0x478f43 and 0x478f4c-0x478f93 inside an EBP compiler frame: 'cmp ax, 0' (66 3d 00 00) where MSVC 6 C emits test, the 8.8 integer part read through ch and bh ('mov al, ch', 'cmp ch, byte ptr [ebp+0x13]'), 'shl eax, 1' (d1 e0) for the pixel scale and unsigned 'mul dword ptr [ebp+8]', with the loop source pointer reloaded from its frame slot every column. Byte agreement alone is not the claim; docs/handwritten-asm.md."
@@ -1389778,6 +1389794,7 @@ evidence = "Inference: original inline assembly fill macro at the native sites 0
 [source.definitions."src/Develop/DieGildeAddOn/windows/options.c".ls_CaptureSavePreview.GOLDDETL]
 source_hash = "8a37cacd480ef2eaafe17ce19f64a1b2a839a7b6931eec0af5ced813799a8458"
 evidence = "This edition does not compile the assembly: both fills are in the REBREW_GOLD branch of the shared definition. The native T&L body has no block fill and its branch is C only."
+
 [source.definitions."src/Develop/Units/d3_tools/d3snd.c".d3sndw_Init.GOLD]
 source_hash = "3a83ccd6dbd7183188c0a68c9a4a22862f79865b250e7ff8b86c794dd76c9928"
 evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x417f2f, 0x417f81. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md. The later formatting change leaves the reviewed instruction block intact. Rehashed 2026-12-21 after a formatting-only change."
@@ -1389817,6 +1389834,7 @@ evidence = "The native loop carries the fraction with clc, adc eax,ecx after two
 [source.definitions."src/Develop/Units/d3/d3_scan.c".d3_FillHeightSpan.GOLDDE]
 source_hash = "babed3ba30e51f9066a57d5e615048bdaf102c92667ef6edd6c7597ff0be1737"
 evidence = "The native loop carries the fraction with clc, adc eax,ecx after two ror by 16 and reads its four operands from stack slots (GOLD 0x45a080-0x45a099; GOLDDE 16 bytes later). C cannot express the carry chain."
+
 [source.definitions."src/Develop/DieGildeAddOn/ai/ai_domizil.c".ai_RegisterDomizilMethods.GOLD]
 source_hash = "c8b6af2d42f41b2539bd19a424f6ddd6985f5e1da879637d600794bc1f6397cb"
 evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x48fb84, 0x48fc28, 0x48fcc9, 0x48fd76, 0x48fe22. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md. The later formatting change leaves the reviewed instruction block intact."
@@ -1389936,6 +1389954,7 @@ evidence = "The native GOLDDETL body has the block fill prelude lea ecx,[edi+edi
 [source.definitions."src/Develop/Units/a_util/a_util.c".vfs_FillBytes.GOLDTL]
 source_hash = "9a82be35ae4cc22e1a2d1ace5e69cceb318b966bef1fd051a6b1ec15e476cd9a"
 evidence = "The native GOLDTL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x40199f, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
 [source.definitions."src/Develop/Units/bio/bio.c".vfs_CopyBytes.GOLD]
 source_hash = "99fbf81bd38dd2e6a24ad731bb1ec12a7a2e7c8fd62e08533e1abc8025c2cf2e"
 evidence = "The native GOLD body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x401930, 0x401959, 0x40197f, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
@@ -1389967,6 +1389986,7 @@ evidence = "The native GOLDDETL body has the block fill prelude lea ecx,[edi+edi
 [source.definitions."src/Develop/Units/bio/bio.c".vfs_FillBytes.GOLDTL]
 source_hash = "9a82be35ae4cc22e1a2d1ace5e69cceb318b966bef1fd051a6b1ec15e476cd9a"
 evidence = "The native GOLDTL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x40199f, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
 [source.definitions."src/Develop/Units/bmp/bmp.c".vfs_CopyBytes.GOLD]
 source_hash = "99fbf81bd38dd2e6a24ad731bb1ec12a7a2e7c8fd62e08533e1abc8025c2cf2e"
 evidence = "The native GOLD body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x401930, 0x401959, 0x40197f, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
@@ -1390434,6 +1390454,7 @@ evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+ed
 [source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_SetViewportProjection.GOLDDE]
 source_hash = "db91b17ea01ff8896d05324ddd5b666e51547747a39741eef4800778daab6bd7"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x436e5c, 0x436f5c, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
 [source.definitions."src/Develop/Units/d3/d3_d3d.c".d3_BuildTextureMipMaps.GOLD]
 source_hash = "c75f9a36300e85a1e932219770a68e1a480add22902517492acd41eeaceda379"
 evidence = "Gold native 0x437228 to 0x437240 and 0x4372a1 to 0x4372b9 use the reviewed fixed EBX count, LEA(3*EDI)&3 alignment and REP stores. Both inline sequences remain unchanged. Rehashed 2026-12-21 after a formatting-only change. Rechecked 2026-12-22 after rebrew-sr sweep round 7 statement edits in this file: no __asm instruction changed."
@@ -1390489,6 +1390510,7 @@ evidence = "Native Gold d3_Init 0x43bc20 has two inline cores with the same stru
 [source.definitions."src/Develop/Units/d3/d3_objects.c".d3_Init.GOLDDE]
 source_hash = "96fcde1c8b2d023ea8cd78d11a9e8193d82aec1047ee674f21af66b10ae94a0b"
 evidence = "The German GildeGold.exe body at 0x0043bc20 equals Gold 0x0043bc20 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX copy/fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x43bc49, 0x43c140. The reviewed GOLD evidence for this definition applies. Rechecked 2026-12-22 after the Wave 106 Batch 2 branch inversion and store reorder in 4a1417671: no __asm instruction changed."
+
 [source.files."src/crt_region/data_restore.c".SERVER]
 purpose = "Historical raw .data gap blob for the retired postlink experiment; excluded from the current server build."
 
