@@ -5,32 +5,6 @@
 extern int d2_TutorialStateData[32];
 int* const d2_TutorialState = d2_TutorialStateData;
 
-char d2_FormsPath[256] = "forms\\";
-float d2_UiCenterScale = 1.0f;
-#ifdef REBREW_GOLD
-unsigned int d2_ResourceCacheLimit = 0x7a1200;
-#else
-unsigned int d2_ResourceCacheLimit = 0x989680;
-#endif
-int d2_CurrentElementId = -1;
-int d2_HitControlId = -1;
-int d2_CurrentFont = -1;
-int d2_DefaultFontSpaceWidth = 8;
-int d2_DefaultFontSpacing = 2;
-int d2_HitWindowResult = -1;
-int d2_HoverWheelWindow = -1;
-int d2_WinIconsResourceId = -1;
-int d2_SliderInputResourceId = -1;
-int d2_DefaultFontId = -1;
-int d2_ButtonPulldownResourceId = -1;
-int d2_WinBorderResourceId = -1;
-int d2_WinBorderPergaResourceId = -1;
-int d2_MiscResourceId = -1;
-int d2_MouseCursorResourceId = -1;
-int d2_ExtraSymbolsResourceId = -1;
-int d2_HeadlineGoldBigResourceId = -1;
-int d2_RadioGroupCursorInit = 1;
-
 int d2_CombatCommandFormId = -1;
 int d2_CombatTurnTimerGaugeId = -1;
 int d2_CombatSpecialActionBtnId = -1;
@@ -75,8 +49,5 @@ int d2_HistoryMessageBoxForm = -1;
 int d2_CompletedTutorialFlags[5] = {1, 1, 1, 1, 1};
 
 #ifndef REBREW_GOLD
-float d2_SpriteQuadScaleTable[3] = {1.0f, 1.0f, 1.5f};
-int d2_BackdropResourceId = -1;
-
 int d2_HudTopBarXOffsets[3] = {10, 124, 190};
 #endif
