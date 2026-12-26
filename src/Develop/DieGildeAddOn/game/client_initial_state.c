@@ -44,17 +44,6 @@ int ai_TickEnabled = 1;
 int gm_PopulationTickEnabled = 1;
 int he_ActionsTickEnabled = 1;
 int main_AmbientSoundEnabled = 1;
-char main_GfxPath[260] = "\\project\\gfx\\";
-char main_GamePath[260] = "\\project\\game\\";
-char main_MoviePath[260] = "\\project\\movie\\";
-int main_ReservedFlag = 1;
-int gm_ActiveMissionEntityId = -1;
-int d3_ViewportLeft_2 = 0;
-int d3_ViewportTop_2 = 0;
-int d3_ViewportRight_2 = 694;
-int d3_ViewportBottom_2 = 600;
-int gm_BaseGameSpeedStep = 100;
-char main_CitiesDataPath[128] = "gamedata/cities";
 
 #ifdef REBREW_GOLD
 
