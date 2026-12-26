@@ -18,7 +18,9 @@
  * list, 0x300 entries).  Field names come from the functions that use them;
  * padN gaps are unknown. */
 
-typedef struct GuiWin GuiWin;
+#include "Develop/Units/d2.v1/gold_window.h"
+
+typedef GOLD_GUI_WINDOW GuiWin;
 
 typedef struct GuiEnt {
 	int id;
@@ -70,33 +72,6 @@ typedef struct GuiEnt {
 	char pad1e4[0x2ec - 0x1e4];
 } GuiEnt;
 
-struct GuiWin {
-	char pad00[0x4];
-	short x;
-	short y;
-	short width;
-	short height;
-	char pad0c[0x18 - 0xc];
-	int* list;
-	short count;
-	char pad1e[0x28 - 0x1e];
-	int f28;
-	char pad2c[0x248 - 0x2c];
-	short scroll;
-	char pad24a[0x264 - 0x24a];
-	int f264;
-	char pad268[0x26c - 0x268];
-	int id;
-	char pad270[0x27c - 0x270];
-	short font;
-	char pad27e[0x280 - 0x27e];
-	int active;
-	char pad284[0x3a8 - 0x284];
-	int f3a8;
-	int f3ac;
-	char pad3b0[0x3c4 - 0x3b0];
-};
-
 typedef struct GuiObj {
 	int pad0;
 	int wins[0x60];
@@ -137,12 +112,16 @@ typedef struct D2_CONTROL_GOLD {
 	int value_038;                  /* 0x038 */
 	int hidden;                     /* 0x03c */
 	int value_040;                  /* 0x040 */
-	unsigned char unk_044[4];       /* 0x044 */
+	int drop_shadow;                /* 0x044 */
 	int value_048;                  /* 0x048 */
 	int value_04c;                  /* 0x04c */
-	unsigned char unk_050[0x0c];    /* 0x050 */
+	int dimmed;                     /* 0x050 */
+	int value_054;                  /* 0x054 */
+	int value_058;                  /* 0x058 */
 	int value_05c;                  /* 0x05c */
-	unsigned char unk_060[0x0c];    /* 0x060 */
+	int right_aligned;              /* 0x060 */
+	int value_064;                  /* 0x064 */
+	int value_068;                  /* 0x068 */
 	unsigned char value_06c;        /* 0x06c */
 	unsigned char value_06d;        /* 0x06d */
 	unsigned char unk_06e[2];       /* 0x06e */
@@ -170,8 +149,9 @@ typedef struct D2_CONTROL_GOLD {
 	unsigned char direction_2e1;     /* 0x2e1 */
 	unsigned char unknown_2e2[2];    /* 0x2e2 */
 	int value_2e4;                   /* 0x2e4; TL correspondence unproven */
-	unsigned char unknown_2e8[4];    /* 0x2e8 */
+	void* associated_object;         /* 0x2e8 */
 } D2_CONTROL_GOLD;
+typedef char D2_CONTROL_GOLD_size_check[(sizeof(D2_CONTROL_GOLD) == 0x2ec) ? 1 : -1];
 
 /* Existing GOLD table pointer; this declaration does not allocate storage. */
 extern GuiEnt* d2_Controls;

@@ -5476,7 +5476,7 @@ void d2_RenderAllElements(void)
 				if ((win->window_flags & 4) && !e->f_6e) {
 					SHP_SHAPE_HEADER* shape;
 
-					bank = d2_GetResourceData(*(int*) &win->unk_270[8]);
+					bank = d2_GetResourceData(win->border_resource_id);
 					shape = (SHP_SHAPE_HEADER*) d2_GetResourceBankEntry(bank, 4);
 					by = shape->f_a.u16;
 					shape = (SHP_SHAPE_HEADER*) d2_GetResourceBankEntry(bank, 6);
@@ -13023,7 +13023,7 @@ void d2_RenderFormToTextures(int slot)
 							obj->value_02c = 0;
 						}
 					}
-					if (*(int*) obj->unk_044 != 0) {
+					if (obj->drop_shadow != 0) {
 						shp_ShowShapeFromBankMode2(
 							x + 8,
 							y + 8,
@@ -13038,7 +13038,7 @@ void d2_RenderFormToTextures(int slot)
 						d2_DrawShapeFrameHighlighted(x, y, surf, (char*) obj->data, (unsigned char) obj->value_078);
 					}
 					if (obj->parent == 0) {
-						if (*(int*) obj->unk_044 != 0) {
+						if (obj->drop_shadow != 0) {
 							d2_QueueDirtyRect(
 								x,
 								y,
@@ -13062,13 +13062,13 @@ void d2_RenderFormToTextures(int slot)
 					if (obj->value_02c != 0) {
 						flags = 2;
 					}
-					else if (*(int*) obj->unk_050 != 0) {
+					else if (obj->dimmed != 0) {
 						flags = 1;
 					}
 					if (obj->value_05c != 0) {
 						flags |= 8;
 					}
-					if (*(int*) obj->unk_060 != 0) {
+					if (obj->right_aligned != 0) {
 						flags |= 0x10;
 					}
 					d2_QueryElementResourceSize(obj->value_000, &w, &h);
@@ -13100,7 +13100,7 @@ void d2_RenderFormToTextures(int slot)
 						if (obj->value_02c != 0) {
 							flags = 2;
 						}
-						else if (*(int*) obj->unk_050 != 0) {
+						else if (obj->dimmed != 0) {
 							flags = 1;
 						}
 						if (obj->value_05c != 0) {

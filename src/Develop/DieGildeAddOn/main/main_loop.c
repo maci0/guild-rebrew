@@ -75,7 +75,9 @@ extern int d3_ViewportLeft_2;
 extern int d3_ViewportTop_2;
 extern int d3_ViewportRight_2;
 extern int d3_ViewportBottom_2;
+#ifndef REBREW_GOLD
 extern Win_1015f40 d2_Windows[0x60];
+#endif
 extern char* d2_CurrentWindow;
 extern int d2_RoundSummaryPendingFlag;
 extern unsigned short* gm_CityEntity;

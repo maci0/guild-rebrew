@@ -32,13 +32,13 @@ int d2_DestroyElementWindow(int win)
 		w->list = 0;
 	}
 	if (w->window_flags & 0x1000) {
-		d2_BlitSurfaceToSurface(0, 0, w->width, w->height, *(int*) &w->unk_01e[2], 0, 0, (int) d2_GoldUiDrawingSurface);
+		d2_BlitSurfaceToSurface(0, 0, w->width, w->height, w->background_surface, 0, 0, (int) d2_GoldUiDrawingSurface);
 	}
-	if (*(int*) &w->unk_01e[2] != 0) {
-		d2_ReleaseSurface(*(int*) &w->unk_01e[2]);
+	if (w->background_surface != 0) {
+		d2_ReleaseSurface(w->background_surface);
 	}
-	if (*(int*) &w->unk_01e[6] != 0) {
-		d2_ReleaseSurface(*(int*) &w->unk_01e[6]);
+	if (w->overlay_surface != 0) {
+		d2_ReleaseSurface(w->overlay_surface);
 	}
 	if (w->surface != 0) {
 		d2_ReleaseSurface(w->surface);
@@ -60,7 +60,7 @@ int d2_DestroyElementWindow(int win)
 		d2_DestroyElement(w->control[2]);
 	}
 	memset(w, 0, sizeof(GOLD_GUI_WINDOW));
-	*(int*) w = win;
+	w->index = win;
 	w->child[2] = -1;
 	d2_OpenWindowCount--;
 	return 1;

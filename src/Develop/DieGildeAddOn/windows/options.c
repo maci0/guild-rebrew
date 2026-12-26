@@ -409,7 +409,9 @@ struct VFS_DIR* vfs_FindPathNode(char* path, struct VFS_DIR* root);
 extern char* d2_CurrentWindow;
 int d2_CreateRadioGroup(int n, ...);
 void d2_UpdateRadioGroup(int);
+#ifndef REBREW_GOLD
 extern Win_1015f40 d2_Windows[0x60];
+#endif
 void d2_CenterForm(int, int);
 extern char d2_SlotInputArg1[];
 extern char d2_SlotInputArg2[];

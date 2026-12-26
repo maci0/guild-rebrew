@@ -87,7 +87,9 @@ typedef struct TEXT_PERSON {
 
 int sprintf(char*, const char*, ...);
 char* io_SelectDelimitedString(char*, int, int);
+#ifndef REBREW_GOLD
 extern Win_1015f40 d2_Windows[0x60];
+#endif
 void ReportMessage(char*);
 int gm_RandomMod(int);
 void d2_DrawWindow(int, int);

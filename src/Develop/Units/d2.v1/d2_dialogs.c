@@ -130,7 +130,7 @@ void d2_ShowWrappedText(int text, int x, int y, int d, int e)
 
 	idx = d2_ShowTxt(x, y, (char*) text, *(int*) &d2_CurrentWindowId);
 #if defined(REBREW_GOLD)
-	*(int*) ((D2_CONTROL_GOLD*) d2_Controls)[idx].unk_060 = 0;
+	((D2_CONTROL_GOLD*) d2_Controls)[idx].right_aligned = 0;
 	((D2_CONTROL_GOLD*) d2_Controls)[idx].width = d;
 #else
 	((D2_CONTROL_TL*) d2_Controls)[idx].value_070 = 0;
@@ -244,7 +244,7 @@ void d2_PopulateKreditCards(unsigned short* who, int max, DLG_5_Row* rows, int d
 		rows[i].obj = list[i];
 #if defined(REBREW_GOLD)
 		d2_Windows[rows[i].text].font = 0x56;
-		*(short*) &d2_Windows[rows[i].text].unk_010[0] = 0x10;
+		d2_Windows[rows[i].text].text_margin[0] = 0x10;
 #else
 		*(int*) &((D2_WIN*) d2_Windows)[rows[i].text].pad280[12] = 0x56;
 		*(int*) &((D2_WIN*) d2_Windows)[rows[i].text].pad14[4] = 0x10;
@@ -313,7 +313,7 @@ int d2_PopulateOwnerBuildingList(unsigned short* who, int n, int* arr)
 #if defined(REBREW_GOLD)
 			((D2_CONTROL_GOLD*) d2_Controls)[h].value_04c = 1;
 			((D2_CONTROL_GOLD*) d2_Controls)[h].flags_1c0 = 3;
-			*(char**) ((D2_CONTROL_GOLD*) d2_Controls)[h].unknown_2e8 = e;
+			((D2_CONTROL_GOLD*) d2_Controls)[h].associated_object = e;
 #else
 			((D2_CONTROL_TL*) d2_Controls)[h].value_05c = 1;
 			((D2_CONTROL_TL*) d2_Controls)[h].flags_1d0 = 3;
@@ -704,7 +704,7 @@ int d2_DrawPersonCardGrid(int window, int mode, int filter, int itemCount, D2_PE
 #ifdef REBREW_GOLD
 				((D2_CONTROL_GOLD*) d2_Controls)[item->win].value_04c = 1;
 				((D2_CONTROL_GOLD*) d2_Controls)[item->win].flags_1c0 = 3;
-				*(int*) &((D2_CONTROL_GOLD*) d2_Controls)[item->win].unknown_2e8 = (int) item->obj;
+				((D2_CONTROL_GOLD*) d2_Controls)[item->win].associated_object = (void*) item->obj;
 #else
 				((D2_CONTROL_TL*) (*(int*) &d2_Controls))[item->win].value_05c = 1;
 				((D2_CONTROL_TL*) (*(int*) &d2_Controls))[item->win].flags_1d0 = 3;
@@ -938,7 +938,7 @@ int d2_DrawOfficeCandidateGrid(
 #if defined(REBREW_GOLD)
 				((D2_CONTROL_GOLD*) d2_Controls)[item->win].value_04c = 1;
 				((D2_CONTROL_GOLD*) d2_Controls)[item->win].flags_1c0 = 3;
-				*(int*) &((D2_CONTROL_GOLD*) d2_Controls)[item->win].unknown_2e8 = (int) item->obj;
+				((D2_CONTROL_GOLD*) d2_Controls)[item->win].associated_object = (void*) item->obj;
 #else
 				((D2_CONTROL_TL*) (*(int*) &d2_Controls))[item->win].value_05c = 1;
 				((D2_CONTROL_TL*) (*(int*) &d2_Controls))[item->win].flags_1d0 = 3;
@@ -957,7 +957,7 @@ int d2_DrawOfficeCandidateGrid(
 			d2_ShowCenteredText((int) buf, x, item->y, 0xca, 0x56);
 #if defined(REBREW_GOLD)
 			((D2_CONTROL_GOLD*) d2_Controls)[item->win].value_04c = 1;
-			*(int*) &((D2_CONTROL_GOLD*) d2_Controls)[item->win].unknown_2e8 = 0;
+			((D2_CONTROL_GOLD*) d2_Controls)[item->win].associated_object = 0;
 #else
 			((D2_CONTROL_TL*) (*(int*) &d2_Controls))[item->win].value_05c = 1;
 			*(int*) &((D2_CONTROL_TL*) (*(int*) &d2_Controls))[item->win].associated_object = 0;
@@ -1178,7 +1178,7 @@ int d2_DrawOfficeCandidateGrid(
 #if defined(REBREW_GOLD)
 				((D2_CONTROL_GOLD*) d2_Controls)[item->win].value_04c = 1;
 				((D2_CONTROL_GOLD*) d2_Controls)[item->win].flags_1c0 = 3;
-				*(int*) &((D2_CONTROL_GOLD*) d2_Controls)[item->win].unknown_2e8 = (int) item->obj;
+				((D2_CONTROL_GOLD*) d2_Controls)[item->win].associated_object = (void*) item->obj;
 #else
 				((D2_CONTROL_TL*) (*(int*) &d2_Controls))[item->win].value_05c = 1;
 				((D2_CONTROL_TL*) (*(int*) &d2_Controls))[item->win].flags_1d0 = 3;
@@ -1197,7 +1197,7 @@ int d2_DrawOfficeCandidateGrid(
 			d2_ShowCenteredText((int) buf, x, item->y, 0xca, 0x56);
 #if defined(REBREW_GOLD)
 			((D2_CONTROL_GOLD*) d2_Controls)[item->win].value_04c = 1;
-			*(int*) &((D2_CONTROL_GOLD*) d2_Controls)[item->win].unknown_2e8 = 0;
+			((D2_CONTROL_GOLD*) d2_Controls)[item->win].associated_object = 0;
 #else
 			((D2_CONTROL_TL*) (*(int*) &d2_Controls))[item->win].value_05c = 1;
 			*(int*) &((D2_CONTROL_TL*) (*(int*) &d2_Controls))[item->win].associated_object = 0;
@@ -1522,7 +1522,7 @@ int d2_DrawPersonTile(int x, int y, int win, void* tile_selection)
 #if defined(REBREW_GOLD)
 			((D2_CONTROL_GOLD*) d2_Controls)[selection->tile].value_04c = 1;
 			((D2_CONTROL_GOLD*) d2_Controls)[selection->tile].flags_1c0 = 3;
-			*(char**) ((D2_CONTROL_GOLD*) d2_Controls)[selection->tile].unknown_2e8 = selection->e;
+			((D2_CONTROL_GOLD*) d2_Controls)[selection->tile].associated_object = selection->e;
 #else
 			((D2_CONTROL_TL*) d2_Controls)[selection->tile].value_05c = 1;
 			((D2_CONTROL_TL*) d2_Controls)[selection->tile].flags_1d0 = 3;

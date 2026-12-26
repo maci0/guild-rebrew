@@ -12176,7 +12176,7 @@ int d2_RunGeldInfoDialog(void)
 		);
 		lines[i].e = list[i];
 		d2_Windows[lines[i].bar].font = 0x56;
-		*(short*) &((GOLD_GUI_WINDOW*) d2_Windows)[lines[i].bar].unk_010[0] = 0x10;
+		((GOLD_GUI_WINDOW*) d2_Windows)[lines[i].bar].text_margin[0] = 0x10;
 		r = gm_SearchTable67(*(int*) (lines[i].e + 0xac));
 		if (r != 0) {
 			io_AppendText(
@@ -12684,7 +12684,7 @@ void d2_OpenPlayerStats(void)
 					d2_SetFormControlsEnabled(vars[0], 0);
 #if defined(REBREW_GOLD)
 					d2_ShowBuildingStatsDetail(
-						(unsigned char*) (*(int*) (&((D2_CONTROL_GOLD*) d2_Controls)[d2_CurrentElementId].unknown_2e8))
+						(unsigned char*) ((D2_CONTROL_GOLD*) d2_Controls)[d2_CurrentElementId].associated_object
 					);
 #else
 					d2_ShowBuildingStatsDetail(

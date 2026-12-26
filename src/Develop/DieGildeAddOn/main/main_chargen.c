@@ -145,7 +145,9 @@ extern int d2_RadioGroupItems[1];
 int d2_SceneLoadProgressLastPct = 0;
 extern char d2_WindowMetricsView[];
 extern Page_1038144 d2_FormPageWindows[];
+#ifndef REBREW_GOLD
 extern Win_1015f40 d2_Windows[0x60];
+#endif
 extern struct ctlinfo g_1015f50[];
 extern float d3_UnitAxisVectors[3];
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
