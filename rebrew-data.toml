@@ -27642,12 +27642,13 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "struct netinfo"
 name = "nt_LocalSessionInfo"
 section = ".bss"
-file = "src/Develop/Units/d2.v1/d2_StartLocalSessionSetup.c"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 note = "Type conflict canonicalized: majority .c declaration 'struct netinfo' (2 of 3 .c files)."
-updated_by = "data"
-updated_at = "2026-12-11T13:57:03+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:00:35+00:00"
 storage_kind = "object"
 size = 106
+moved_from = "src/Develop/Units/d2.v1/d2_StartLocalSessionSetup.c"
 
 ["GOLDTL.0x007e2520".verification]
 status = "DISPLACED"
@@ -27661,11 +27662,12 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "short"
 name = "nt_ServerPort"
 section = ".bss"
-file = "src/Develop/Units/d2.v1/d2_StartLocalSessionSetup.c"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 note = "Type conflict canonicalized: majority .c declaration 'short' (2 of 3 .c files)."
-updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:00:35+00:00"
 size = 2
+moved_from = "src/Develop/Units/d2.v1/d2_StartLocalSessionSetup.c"
 
 ["GOLDTL.0x007e2510".verification]
 status = "DISPLACED"
@@ -28924,10 +28926,11 @@ kind = "GLOBAL"
 name = "gm_PlayerCount"
 type = "unsigned char"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-24T19:58:32+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:00:28+00:00"
 size = 1
-file = "src/Develop/Units/d2.v1/d2_ChoosePlayerCount.c"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
+moved_from = "src/Develop/Units/d2.v1/d2_ChoosePlayerCount.c"
 
 ["GOLD.0x006248a4".verification]
 status = "DISPLACED"
@@ -152597,9 +152600,10 @@ type = "unsigned char"
 size = 1
 section = ".data"
 kind = "GLOBAL"
-updated_by = "data"
-updated_at = "2026-12-24T19:58:30+00:00"
-file = "src/Develop/Units/d2.v1/d2_ChoosePlayerCount.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:00:28+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
+moved_from = "src/Develop/Units/d2.v1/d2_ChoosePlayerCount.c"
 
 ["GOLDDE.0x006248a0"]
 name = "gm_ActiveMissionEntityId"

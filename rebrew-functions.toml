@@ -265403,12 +265403,13 @@ updated_by = "test"
 size = 166
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:24+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_AdvanceGameClock.c"
+updated_at = "2026-12-26T02:56:52+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 symbol = "_gm_AdvanceGameClock"
 kind = "FUNCTION"
 name = "gm_AdvanceGameClock"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_AdvanceGameClock.c"
 
 ["GOLD.0x005315f0".verification]
 source_hash = "f7afca5369d16e251bbe4356550a984a10adba90bba247ec5a93da9aee295c3d"
@@ -265435,13 +265436,14 @@ measured_at = "2026-12-24T22:14:53+00:00"
 ["GOLD.0x005316a0"]
 size = 31
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T13:21:53+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_DestroyGameWindow.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:57:05+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 symbol = "_main_DestroyGameWindow"
 kind = "FUNCTION"
 name = "main_DestroyGameWindow"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_DestroyGameWindow.c"
 
 ["GOLD.0x005316a0".verification]
 source_hash = "1cbd598b84d6c509c5229db4aa7d291ab92293be03fdcedcea5ec817aa4b377e"
@@ -265474,13 +265476,14 @@ updated_by = "test"
 ["GOLD.0x005316c0"]
 size = 59
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T02:39:02+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_ShutdownSubsystems.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:57:12+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "main_ShutdownSubsystems"
 symbol = "_main_ShutdownSubsystems"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_ShutdownSubsystems.c"
 
 ["GOLD.0x005316c0".verification]
 source_hash = "769da368b267a7fa92dda9b5c4a1db4dcd738b866625e3a02c2f2e39424c4f8e"
@@ -265573,13 +265576,14 @@ kind = "FUNCTION"
 ["GOLD.0x00531700"]
 size = 122
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-29T05:48:25+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_ShutdownGameModules.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:57:19+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "main_ShutdownGameModules"
 symbol = "_main_ShutdownGameModules"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_ShutdownGameModules.c"
 
 ["GOLD.0x00531700".verification]
 source_hash = "b3e509b935cadfd96f593040d30bc3f46df93c768b073705eb16cf69149a8d78"
@@ -265671,13 +265675,14 @@ kind = "FUNCTION"
 ["GOLD.0x00531780"]
 size = 47
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-20T00:59:32+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_ShutdownEngine.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:57:25+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "main_ShutdownEngine"
 symbol = "_main_ShutdownEngine"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_ShutdownEngine.c"
 
 [["GOLD.0x00531780".binding_history]]
 action = "retire"
@@ -265734,13 +265739,14 @@ measured_at = "2026-12-24T22:14:53+00:00"
 ["GOLD.0x005317b0"]
 size = 627
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T21:02:54+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_WindowProc.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:57:30+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "main_WindowProc"
 kind = "FUNCTION"
 symbol = "_main_WindowProc@16"
 similarity = 95.823095
+moved_from = "src/Develop/DieGildeAddOn/game/main_WindowProc.c"
 
 ["GOLD.0x005317b0".verification]
 source_hash = "03d30ca39dd3fe195080bbbffc5fbb8795d4f62106e95fcf334a5ac4bd1c6494"
@@ -265768,12 +265774,13 @@ measured_at = "2026-12-24T22:14:53+00:00"
 size = 371
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_FormatGameVersion.c"
+updated_at = "2026-12-26T02:57:58+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 symbol = "_main_FormatGameVersion"
 kind = "FUNCTION"
 name = "main_FormatGameVersion"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_FormatGameVersion.c"
 
 ["GOLD.0x00531a30".verification]
 source_hash = "499499945a65ef240184395f6296b9044508cb448a5833798499d87739b8cb70"
@@ -265813,12 +265820,13 @@ updated_by = "test"
 size = 48
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_CheckExistingInstance.c"
+updated_at = "2026-12-26T02:58:25+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 symbol = "_main_CheckExistingInstance"
 kind = "FUNCTION"
 name = "main_CheckExistingInstance"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_CheckExistingInstance.c"
 
 ["GOLD.0x00531bb0".verification]
 source_hash = "8591657a3e821e73454955c28fe2ca6f0a1102bf050cc8f7da5c1b8717f9118e"
@@ -265845,13 +265853,14 @@ measured_at = "2026-12-24T20:27:38+00:00"
 ["GOLD.0x00531be0"]
 size = 18
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T21:14:16+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_SetScreensaverActive.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:59:21+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "main_SetScreensaverActive"
 symbol = "_main_SetScreensaverActive"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_SetScreensaverActive.c"
 
 ["GOLD.0x00531be0".verification]
 source_hash = "707de7448dac1e978d2527199d74ebbf8e6bca7e0b011484cb2c5995e64fa760"
@@ -265962,13 +265971,13 @@ kind = "FUNCTION"
 size = 118
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:15:26+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_InitRuntime.c"
+updated_at = "2026-12-26T02:59:44+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 symbol = "_main_InitRuntime"
 kind = "FUNCTION"
 name = "main_InitRuntime"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/main_InitRuntime.c"
+moved_from = "src/Develop/DieGildeAddOn/game/main_InitRuntime.c"
 
 ["GOLD.0x00531c00".verification]
 source_hash = "5424c3ac19beaff51a55ef139bde0a55fd9e4c5bb25ade4c3fa8562ed141db70"
@@ -265996,13 +266005,13 @@ measured_at = "2026-12-24T22:14:53+00:00"
 size = 35
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:15:26+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_ShutdownClientSubsystems.c"
+updated_at = "2026-12-26T02:59:50+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "main_ShutdownClientSubsystems"
 symbol = "_main_ShutdownClientSubsystems"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/main_ShutdownClientSubsystems.c"
+moved_from = "src/Develop/DieGildeAddOn/game/main_ShutdownClientSubsystems.c"
 
 ["GOLD.0x00531c80".verification]
 source_hash = "4c64e785503699b2088be1037b68fd9ca25edbe096b37ab8a7f629caa7af9a10"
@@ -266095,14 +266104,14 @@ kind = "FUNCTION"
 ["GOLD.0x00531cb0"]
 size = 1287
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T22:23:25+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_CreateGameWindowAndDevice.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:00:02+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "main_CreateGameWindowAndDevice"
 symbol = "_main_CreateGameWindowAndDevice"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/main_ShutdownClientSubsystems.c"
+moved_from = "src/Develop/DieGildeAddOn/game/main_CreateGameWindowAndDevice.c"
 
 [["GOLD.0x00531cb0".binding_history]]
 action = "retire"
@@ -266179,12 +266188,13 @@ size = 913
 status = "RELOC"
 blocker = "inline-asm align-up fill/copy prelude kept by decision (docs/codegen-walls.md section 6b): no msvc6 C memset/memcpy form emits the lea ecx,[edi+edi*2] prelude"
 updated_by = "rehome"
-updated_at = "2026-11-27T16:59:49+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_OpenEngine.c"
+updated_at = "2026-12-26T03:00:08+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 symbol = "_main_OpenEngine"
 kind = "FUNCTION"
 name = "main_OpenEngine"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_OpenEngine.c"
 
 ["GOLD.0x005321c0".verification]
 source_hash = "66b9b7d718741ae9b0cf3d21027723ec90b4aa6d511e67aaf0b7bb16f0153d5b"
@@ -266217,13 +266227,14 @@ updated_by = "test"
 ["GOLD.0x00532560"]
 size = 520
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T03:32:36+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_CreateWindow.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:00:13+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "main_CreateWindow"
 symbol = "_main_CreateWindow"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_CreateWindow.c"
 
 ["GOLD.0x00532560".verification]
 source_hash = "30587e6e550c449f172224c0d8e6248f3d883c6271daa59f2dc9964c6ab5d4fc"
@@ -266316,13 +266327,14 @@ kind = "FUNCTION"
 ["GOLD.0x00532770"]
 size = 221
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T21:13:04+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_LoadCitySelectionScene.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:00:20+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "main_LoadCitySelectionScene"
 symbol = "_main_LoadCitySelectionScene"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_LoadCitySelectionScene.c"
 
 ["GOLD.0x00532770".verification]
 source_hash = "9b7d7745cfcf29614292a91d443ae651f49c4a113a055706b41c624742b6c11d"
@@ -266420,13 +266432,14 @@ kind = "FUNCTION"
 ["GOLD.0x00532850"]
 size = 257
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T05:22:54+00:00"
-file = "src/Develop/Units/d2.v1/d2_ChoosePlayerCount.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:00:26+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "d2_ChoosePlayerCount"
 symbol = "_d2_ChoosePlayerCount"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ChoosePlayerCount.c"
 
 ["GOLD.0x00532850".verification]
 source_hash = "479ba2f67232064acfbbcb79f5858a1cfb193bf8475c0ab3c25a7693e74ec1ca"
@@ -266526,13 +266539,13 @@ updated_by = "test"
 size = 370
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:15:05+00:00"
-file = "src/Develop/Units/d2.v1/d2_StartLocalSessionSetup.c"
+updated_at = "2026-12-26T03:00:33+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 symbol = "_d2_StartLocalSessionSetup"
 kind = "FUNCTION"
 name = "d2_StartLocalSessionSetup"
 similarity = 100.0
-moved_from = "src/Develop/Units/d2.v1/d2_HostNetworkGame.c"
+moved_from = "src/Develop/Units/d2.v1/d2_StartLocalSessionSetup.c"
 
 ["GOLD.0x00532960".verification]
 source_hash = "09a80fc3da243808bc65a294de9431a74e916874f0f8cf6f9038a39aa6aefe0b"
@@ -266559,13 +266572,14 @@ measured_at = "2026-12-24T22:14:53+00:00"
 ["GOLD.0x00532ae0"]
 size = 436
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-10T17:48:28+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadNetworkSaveHeader.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:00:40+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "ls_LoadNetworkSaveHeader"
 symbol = "_ls_LoadNetworkSaveHeader"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadNetworkSaveHeader.c"
 
 ["GOLD.0x00532ae0".verification]
 source_hash = "7d418f87c5079b463f3d13bcff8818849342a78b380a8f787e7d3165f7a62f32"
@@ -266665,12 +266679,13 @@ updated_by = "test"
 size = 354
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:14+00:00"
-file = "src/Develop/Units/d2.v1/d2_PromptNetworkHost.c"
+updated_at = "2026-12-26T03:00:46+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 symbol = "_d2_PromptNetworkHost"
 kind = "FUNCTION"
 name = "d2_PromptNetworkHost"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_PromptNetworkHost.c"
 
 ["GOLD.0x00532ca0".verification]
 source_hash = "b63c653d3a2b83f29261962b979fb1d2e83343926eb2b8caa952f121bed4c6ae"
@@ -266697,13 +266712,14 @@ measured_at = "2026-12-24T22:14:53+00:00"
 ["GOLD.0x00532e10"]
 size = 1739
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T06:16:41+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowServerBrowser.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:00:51+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "d2_ShowServerBrowser"
 symbol = "_d2_ShowServerBrowser"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ShowServerBrowser.c"
 
 ["GOLD.0x00532e10".verification]
 source_hash = "4070c2903c667b6a33211c4bd24b44052737f0507ccd4167d2995ad4c4b63ff1"
@@ -266803,12 +266819,13 @@ updated_by = "test"
 size = 309
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:14+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowNetworkLoadDialog.c"
+updated_at = "2026-12-26T03:00:57+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 symbol = "_d2_ShowNetworkLoadDialog"
 kind = "FUNCTION"
 name = "d2_ShowNetworkLoadDialog"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ShowNetworkLoadDialog.c"
 
 ["GOLD.0x005334e0".verification]
 source_hash = "ce0c3c0007fbbeb89752ee1ee59888eaaae61d5838bc70bdf3b6b42014c12f8c"
@@ -266836,12 +266853,13 @@ measured_at = "2026-12-24T22:14:53+00:00"
 size = 396
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:14+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowChooseNetworkDialog.c"
+updated_at = "2026-12-26T03:01:02+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 symbol = "_d2_ShowChooseNetworkDialog"
 kind = "FUNCTION"
 name = "d2_ShowChooseNetworkDialog"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ShowChooseNetworkDialog.c"
 
 ["GOLD.0x00533620".verification]
 source_hash = "e3990bc5547e73e4fbe3106e0af4d4c743db1843b10cdd4978efcedd20f51cd3"
@@ -266869,12 +266887,13 @@ measured_at = "2026-12-24T22:14:53+00:00"
 size = 166
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:14+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowAmountDialog.c"
+updated_at = "2026-12-26T03:01:08+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 symbol = "_d2_ShowAmountDialog"
 kind = "FUNCTION"
 name = "d2_ShowAmountDialog"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ShowAmountDialog.c"
 
 ["GOLD.0x005337b0".verification]
 source_hash = "ece875fc56fff7ec31dcfdd9b6ccf8376afe0bef7f37ac2fac2a4f6b019e2f88"
@@ -266902,12 +266921,13 @@ measured_at = "2026-12-24T22:14:53+00:00"
 size = 88
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-06T14:04:31+00:00"
-file = "src/Develop/Units/d2.v1/d2_AddStatusTextButton.c"
+updated_at = "2026-12-26T03:01:19+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "d2_AddStatusTextButton"
 symbol = "_d2_AddStatusTextButton"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_AddStatusTextButton.c"
 
 ["GOLD.0x00533860".verification]
 source_hash = "d59b6bfbde83486e4af884c8b4088bee5bd130db07d3176d33c38afc5939633e"
@@ -267000,13 +267020,14 @@ kind = "FUNCTION"
 size = 2026
 status = "RELOC"
 blocker = "inline-asm block-fill prelude (codegen-walls 6b): no msvc6 C spelling emits it"
-updated_by = "test"
-updated_at = "2026-12-23T21:03:24+00:00"
-file = "src/Develop/Units/d2.v1/d2_AddStatusTextButton.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:01:19+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "main_Menue"
 symbol = "_main_Menue"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_AddStatusTextButton.c"
 
 ["GOLD.0x005338c0".verification]
 source_hash = "d59b6bfbde83486e4af884c8b4088bee5bd130db07d3176d33c38afc5939633e"
@@ -488380,13 +488401,14 @@ updated_by = "test"
 ["GOLDDE.0x005315c0"]
 size = 166
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_AdvanceGameClock.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:56:52+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "gm_AdvanceGameClock"
 kind = "FUNCTION"
 symbol = "_gm_AdvanceGameClock"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_AdvanceGameClock.c"
 
 ["GOLDDE.0x005315c0".verification]
 source_hash = "f7afca5369d16e251bbe4356550a984a10adba90bba247ec5a93da9aee295c3d"
@@ -488413,13 +488435,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x00531670"]
 size = 31
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T03:02:33+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_DestroyGameWindow.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:57:05+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "main_DestroyGameWindow"
 kind = "FUNCTION"
 symbol = "_main_DestroyGameWindow"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_DestroyGameWindow.c"
 
 ["GOLDDE.0x00531670".verification]
 source_hash = "1cbd598b84d6c509c5229db4aa7d291ab92293be03fdcedcea5ec817aa4b377e"
@@ -488452,13 +488475,14 @@ updated_by = "test"
 ["GOLDDE.0x00531690"]
 size = 59
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_ShutdownSubsystems.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:57:12+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "main_ShutdownSubsystems"
 kind = "FUNCTION"
 symbol = "_main_ShutdownSubsystems"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_ShutdownSubsystems.c"
 
 ["GOLDDE.0x00531690".verification]
 source_hash = "769da368b267a7fa92dda9b5c4a1db4dcd738b866625e3a02c2f2e39424c4f8e"
@@ -488485,13 +488509,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x005316d0"]
 size = 122
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_ShutdownGameModules.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:57:19+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "main_ShutdownGameModules"
 kind = "FUNCTION"
 symbol = "_main_ShutdownGameModules"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_ShutdownGameModules.c"
 
 ["GOLDDE.0x005316d0".verification]
 source_hash = "b3e509b935cadfd96f593040d30bc3f46df93c768b073705eb16cf69149a8d78"
@@ -488518,13 +488543,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x00531750"]
 size = 47
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_ShutdownEngine.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:57:25+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "main_ShutdownEngine"
 kind = "FUNCTION"
 symbol = "_main_ShutdownEngine"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_ShutdownEngine.c"
 
 ["GOLDDE.0x00531750".verification]
 source_hash = "046ed19db3acf2fd4555245e61b43d5b1c657a851ca50c8ad190cfb03f7bc1b3"
@@ -488551,13 +488577,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x00531780"]
 size = 627
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T01:46:09+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_WindowProc.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:57:30+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "main_WindowProc"
 kind = "FUNCTION"
 symbol = "_main_WindowProc@16"
 similarity = 94.348894
+moved_from = "src/Develop/DieGildeAddOn/game/main_WindowProc.c"
 
 ["GOLDDE.0x00531780".verification]
 source_hash = "03d30ca39dd3fe195080bbbffc5fbb8795d4f62106e95fcf334a5ac4bd1c6494"
@@ -488584,13 +488611,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x00531a00"]
 size = 333
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:43:49+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_FormatGameVersion.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:57:58+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "main_FormatGameVersion"
 kind = "FUNCTION"
 symbol = "_main_FormatGameVersion"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_FormatGameVersion.c"
 
 ["GOLDDE.0x00531a00".verification]
 source_hash = "499499945a65ef240184395f6296b9044508cb448a5833798499d87739b8cb70"
@@ -488629,13 +488657,14 @@ updated_by = "verify"
 ["GOLDDE.0x00531b50"]
 size = 48
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_CheckExistingInstance.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:58:25+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "main_CheckExistingInstance"
 kind = "FUNCTION"
 symbol = "_main_CheckExistingInstance"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_CheckExistingInstance.c"
 
 ["GOLDDE.0x00531b50".verification]
 source_hash = "8591657a3e821e73454955c28fe2ca6f0a1102bf050cc8f7da5c1b8717f9118e"
@@ -488662,13 +488691,14 @@ measured_at = "2026-12-24T20:29:35+00:00"
 ["GOLDDE.0x00531b80"]
 size = 18
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_SetScreensaverActive.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:59:21+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "main_SetScreensaverActive"
 kind = "FUNCTION"
 symbol = "_main_SetScreensaverActive"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_SetScreensaverActive.c"
 
 ["GOLDDE.0x00531b80".verification]
 source_hash = "707de7448dac1e978d2527199d74ebbf8e6bca7e0b011484cb2c5995e64fa760"
@@ -488696,13 +488726,13 @@ measured_at = "2026-12-24T20:29:35+00:00"
 size = 118
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:54:27+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_InitRuntime.c"
+updated_at = "2026-12-26T02:59:44+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "main_InitRuntime"
 kind = "FUNCTION"
 symbol = "_main_InitRuntime"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/main_InitRuntime.c"
+moved_from = "src/Develop/DieGildeAddOn/game/main_InitRuntime.c"
 
 ["GOLDDE.0x00531ba0".verification]
 source_hash = "5424c3ac19beaff51a55ef139bde0a55fd9e4c5bb25ade4c3fa8562ed141db70"
@@ -488730,13 +488760,13 @@ measured_at = "2026-12-24T22:16:26+00:00"
 size = 35
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:54:27+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_ShutdownClientSubsystems.c"
+updated_at = "2026-12-26T02:59:50+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "main_ShutdownClientSubsystems"
 kind = "FUNCTION"
 symbol = "_main_ShutdownClientSubsystems"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/main_ShutdownClientSubsystems.c"
+moved_from = "src/Develop/DieGildeAddOn/game/main_ShutdownClientSubsystems.c"
 
 ["GOLDDE.0x00531c20".verification]
 source_hash = "4c64e785503699b2088be1037b68fd9ca25edbe096b37ab8a7f629caa7af9a10"
@@ -488763,14 +488793,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x00531c50"]
 size = 1287
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T22:23:14+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_CreateGameWindowAndDevice.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:00:02+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "main_CreateGameWindowAndDevice"
 kind = "FUNCTION"
 symbol = "_main_CreateGameWindowAndDevice"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/main_ShutdownClientSubsystems.c"
+moved_from = "src/Develop/DieGildeAddOn/game/main_CreateGameWindowAndDevice.c"
 
 ["GOLDDE.0x00531c50".verification]
 source_hash = "478a32cb6b3015640a43ce576c910d8d7f96945fcf9ced9facb0198a19749787"
@@ -488816,13 +488846,14 @@ updated_by = "test"
 size = 911
 status = "RELOC"
 blocker = "inline __asm block-fill prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
-updated_by = "blocker"
-updated_at = "2026-12-24T18:52:04+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_OpenEngine.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:00:08+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "main_OpenEngine"
 kind = "FUNCTION"
 symbol = "_main_OpenEngine"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_OpenEngine.c"
 
 ["GOLDDE.0x00532160".verification]
 source_hash = "66b9b7d718741ae9b0cf3d21027723ec90b4aa6d511e67aaf0b7bb16f0153d5b"
@@ -488855,13 +488886,14 @@ updated_by = "test"
 ["GOLDDE.0x005324f0"]
 size = 520
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T07:01:40+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_CreateWindow.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:00:13+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "main_CreateWindow"
 kind = "FUNCTION"
 symbol = "_main_CreateWindow"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_CreateWindow.c"
 
 ["GOLDDE.0x005324f0".verification]
 source_hash = "30587e6e550c449f172224c0d8e6248f3d883c6271daa59f2dc9964c6ab5d4fc"
@@ -488894,13 +488926,14 @@ updated_by = "test"
 ["GOLDDE.0x00532700"]
 size = 221
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_LoadCitySelectionScene.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:00:20+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "main_LoadCitySelectionScene"
 kind = "FUNCTION"
 symbol = "_main_LoadCitySelectionScene"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_LoadCitySelectionScene.c"
 
 ["GOLDDE.0x00532700".verification]
 source_hash = "9b7d7745cfcf29614292a91d443ae651f49c4a113a055706b41c624742b6c11d"
@@ -488927,13 +488960,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x005327e0"]
 size = 257
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_ChoosePlayerCount.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:00:26+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "d2_ChoosePlayerCount"
 kind = "FUNCTION"
 symbol = "_d2_ChoosePlayerCount"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ChoosePlayerCount.c"
 
 ["GOLDDE.0x005327e0".verification]
 source_hash = "479ba2f67232064acfbbcb79f5858a1cfb193bf8475c0ab3c25a7693e74ec1ca"
@@ -488961,13 +488995,13 @@ measured_at = "2026-12-24T22:16:26+00:00"
 size = 370
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:15:11+00:00"
-file = "src/Develop/Units/d2.v1/d2_StartLocalSessionSetup.c"
+updated_at = "2026-12-26T03:00:33+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "d2_StartLocalSessionSetup"
 kind = "FUNCTION"
 symbol = "_d2_StartLocalSessionSetup"
 similarity = 100.0
-moved_from = "src/Develop/Units/d2.v1/d2_HostNetworkGame.c"
+moved_from = "src/Develop/Units/d2.v1/d2_StartLocalSessionSetup.c"
 
 ["GOLDDE.0x005328f0".verification]
 source_hash = "09a80fc3da243808bc65a294de9431a74e916874f0f8cf6f9038a39aa6aefe0b"
@@ -488994,13 +489028,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x00532a70"]
 size = 436
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadNetworkSaveHeader.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:00:40+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "ls_LoadNetworkSaveHeader"
 kind = "FUNCTION"
 symbol = "_ls_LoadNetworkSaveHeader"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadNetworkSaveHeader.c"
 
 ["GOLDDE.0x00532a70".verification]
 source_hash = "7d418f87c5079b463f3d13bcff8818849342a78b380a8f787e7d3165f7a62f32"
@@ -489027,13 +489062,14 @@ measured_at = "2026-12-24T21:44:59+00:00"
 ["GOLDDE.0x00532c30"]
 size = 354
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_PromptNetworkHost.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:00:46+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "d2_PromptNetworkHost"
 kind = "FUNCTION"
 symbol = "_d2_PromptNetworkHost"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_PromptNetworkHost.c"
 
 ["GOLDDE.0x00532c30".verification]
 source_hash = "b63c653d3a2b83f29261962b979fb1d2e83343926eb2b8caa952f121bed4c6ae"
@@ -489060,13 +489096,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x00532da0"]
 size = 1739
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T09:49:13+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowServerBrowser.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:00:51+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "d2_ShowServerBrowser"
 kind = "FUNCTION"
 symbol = "_d2_ShowServerBrowser"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ShowServerBrowser.c"
 
 ["GOLDDE.0x00532da0".verification]
 source_hash = "4070c2903c667b6a33211c4bd24b44052737f0507ccd4167d2995ad4c4b63ff1"
@@ -489099,13 +489136,14 @@ updated_by = "test"
 ["GOLDDE.0x00533470"]
 size = 309
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowNetworkLoadDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:00:57+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "d2_ShowNetworkLoadDialog"
 kind = "FUNCTION"
 symbol = "_d2_ShowNetworkLoadDialog"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ShowNetworkLoadDialog.c"
 
 ["GOLDDE.0x00533470".verification]
 source_hash = "ce0c3c0007fbbeb89752ee1ee59888eaaae61d5838bc70bdf3b6b42014c12f8c"
@@ -489132,13 +489170,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x005335b0"]
 size = 396
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowChooseNetworkDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:01:02+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "d2_ShowChooseNetworkDialog"
 kind = "FUNCTION"
 symbol = "_d2_ShowChooseNetworkDialog"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ShowChooseNetworkDialog.c"
 
 ["GOLDDE.0x005335b0".verification]
 source_hash = "e3990bc5547e73e4fbe3106e0af4d4c743db1843b10cdd4978efcedd20f51cd3"
@@ -489165,13 +489204,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x00533740"]
 size = 166
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowAmountDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:01:08+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "d2_ShowAmountDialog"
 kind = "FUNCTION"
 symbol = "_d2_ShowAmountDialog"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ShowAmountDialog.c"
 
 ["GOLDDE.0x00533740".verification]
 source_hash = "ece875fc56fff7ec31dcfdd9b6ccf8376afe0bef7f37ac2fac2a4f6b019e2f88"
@@ -489198,13 +489238,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x005337f0"]
 size = 88
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_AddStatusTextButton.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:01:19+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "d2_AddStatusTextButton"
 kind = "FUNCTION"
 symbol = "_d2_AddStatusTextButton"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_AddStatusTextButton.c"
 
 ["GOLDDE.0x005337f0".verification]
 source_hash = "d59b6bfbde83486e4af884c8b4088bee5bd130db07d3176d33c38afc5939633e"
@@ -489232,13 +489273,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 size = 2026
 status = "RELOC"
 blocker = "inline __asm block-fill prelude at 0x533994 (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
-updated_by = "blocker"
-updated_at = "2026-12-24T18:52:04+00:00"
-file = "src/Develop/Units/d2.v1/d2_AddStatusTextButton.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:01:19+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "main_Menue"
 kind = "FUNCTION"
 symbol = "_main_Menue"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_AddStatusTextButton.c"
 
 ["GOLDDE.0x00533850".verification]
 source_hash = "d59b6bfbde83486e4af884c8b4088bee5bd130db07d3176d33c38afc5939633e"
@@ -654541,13 +654583,14 @@ updated_by = "test"
 ["GOLDDETL.0x0051f960"]
 size = 166
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_AdvanceGameClock.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:56:52+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "gm_AdvanceGameClock"
 kind = "FUNCTION"
 symbol = "_gm_AdvanceGameClock"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_AdvanceGameClock.c"
 
 ["GOLDDETL.0x0051f960".verification]
 source_hash = "f7afca5369d16e251bbe4356550a984a10adba90bba247ec5a93da9aee295c3d"
@@ -654574,13 +654617,14 @@ measured_at = "2026-12-24T22:16:42+00:00"
 ["GOLDDETL.0x0051fa10"]
 size = 31
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-04T00:35:34+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_DestroyGameWindow.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:57:05+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "main_DestroyGameWindow"
 kind = "FUNCTION"
 symbol = "_main_DestroyGameWindow"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_DestroyGameWindow.c"
 
 ["GOLDDETL.0x0051fa10".verification]
 source_hash = "1cbd598b84d6c509c5229db4aa7d291ab92293be03fdcedcea5ec817aa4b377e"
@@ -654619,13 +654663,14 @@ updated_by = "test"
 ["GOLDDETL.0x0051fa30"]
 size = 64
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_ShutdownSubsystems.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:57:12+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "main_ShutdownSubsystems"
 kind = "FUNCTION"
 symbol = "_main_ShutdownSubsystems"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_ShutdownSubsystems.c"
 
 ["GOLDDETL.0x0051fa30".verification]
 source_hash = "769da368b267a7fa92dda9b5c4a1db4dcd738b866625e3a02c2f2e39424c4f8e"
@@ -654652,13 +654697,14 @@ measured_at = "2026-12-24T22:16:42+00:00"
 ["GOLDDETL.0x0051fa70"]
 size = 122
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_ShutdownGameModules.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:57:19+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "main_ShutdownGameModules"
 kind = "FUNCTION"
 symbol = "_main_ShutdownGameModules"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_ShutdownGameModules.c"
 
 ["GOLDDETL.0x0051fa70".verification]
 source_hash = "b3e509b935cadfd96f593040d30bc3f46df93c768b073705eb16cf69149a8d78"
@@ -654685,13 +654731,14 @@ measured_at = "2026-12-24T22:16:42+00:00"
 ["GOLDDETL.0x0051faf0"]
 size = 47
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_ShutdownEngine.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:57:25+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "main_ShutdownEngine"
 kind = "FUNCTION"
 symbol = "_main_ShutdownEngine"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_ShutdownEngine.c"
 
 ["GOLDDETL.0x0051faf0".verification]
 source_hash = "046ed19db3acf2fd4555245e61b43d5b1c657a851ca50c8ad190cfb03f7bc1b3"
@@ -654718,13 +654765,14 @@ measured_at = "2026-12-24T22:16:42+00:00"
 ["GOLDDETL.0x0051fb20"]
 size = 551
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_WindowProc.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:57:30+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "main_WindowProc"
 kind = "FUNCTION"
 symbol = "_main_WindowProc@16"
 similarity = 93.175074
+moved_from = "src/Develop/DieGildeAddOn/game/main_WindowProc.c"
 
 ["GOLDDETL.0x0051fb20".verification]
 source_hash = "03d30ca39dd3fe195080bbbffc5fbb8795d4f62106e95fcf334a5ac4bd1c6494"
@@ -654751,13 +654799,14 @@ measured_at = "2026-12-24T22:16:42+00:00"
 ["GOLDDETL.0x0051fd50"]
 size = 333
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-02T22:45:13+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_FormatGameVersion.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:57:58+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "main_FormatGameVersion"
 kind = "FUNCTION"
 symbol = "_main_FormatGameVersion"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_FormatGameVersion.c"
 
 ["GOLDDETL.0x0051fd50".verification]
 source_hash = "499499945a65ef240184395f6296b9044508cb448a5833798499d87739b8cb70"
@@ -654796,13 +654845,14 @@ updated_by = "test"
 ["GOLDDETL.0x0051fea0"]
 size = 48
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_CheckExistingInstance.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:58:25+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "main_CheckExistingInstance"
 kind = "FUNCTION"
 symbol = "_main_CheckExistingInstance"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_CheckExistingInstance.c"
 
 ["GOLDDETL.0x0051fea0".verification]
 source_hash = "8591657a3e821e73454955c28fe2ca6f0a1102bf050cc8f7da5c1b8717f9118e"
@@ -654829,13 +654879,14 @@ measured_at = "2026-12-24T20:29:56+00:00"
 ["GOLDDETL.0x0051fed0"]
 size = 18
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_SetScreensaverActive.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:59:21+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "main_SetScreensaverActive"
 kind = "FUNCTION"
 symbol = "_main_SetScreensaverActive"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_SetScreensaverActive.c"
 
 ["GOLDDETL.0x0051fed0".verification]
 source_hash = "707de7448dac1e978d2527199d74ebbf8e6bca7e0b011484cb2c5995e64fa760"
@@ -654862,13 +654913,14 @@ measured_at = "2026-12-24T20:29:56+00:00"
 ["GOLDDETL.0x0051fef0"]
 size = 32
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_IsScreensaverActive.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:59:32+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "main_IsScreensaverActive"
 kind = "FUNCTION"
 symbol = "_main_IsScreensaverActive"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_IsScreensaverActive.c"
 
 ["GOLDDETL.0x0051fef0".verification]
 source_hash = "1cb920f2475adde8b4f2a39eaffa2151c3a9329cab65c4c33c3be9c621ddd082"
@@ -654896,13 +654948,13 @@ measured_at = "2026-12-24T20:29:56+00:00"
 size = 118
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:15:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_InitRuntime.c"
+updated_at = "2026-12-26T02:59:44+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "main_InitRuntime"
 kind = "FUNCTION"
 symbol = "_main_InitRuntime"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/main_InitRuntime.c"
+moved_from = "src/Develop/DieGildeAddOn/game/main_InitRuntime.c"
 
 ["GOLDDETL.0x0051ff10".verification]
 source_hash = "5424c3ac19beaff51a55ef139bde0a55fd9e4c5bb25ade4c3fa8562ed141db70"
@@ -654930,13 +654982,13 @@ measured_at = "2026-12-24T22:16:42+00:00"
 size = 35
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:15:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_ShutdownClientSubsystems.c"
+updated_at = "2026-12-26T02:59:50+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "main_ShutdownClientSubsystems"
 kind = "FUNCTION"
 symbol = "_main_ShutdownClientSubsystems"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/main_ShutdownClientSubsystems.c"
+moved_from = "src/Develop/DieGildeAddOn/game/main_ShutdownClientSubsystems.c"
 
 ["GOLDDETL.0x0051ff90".verification]
 source_hash = "4c64e785503699b2088be1037b68fd9ca25edbe096b37ab8a7f629caa7af9a10"
@@ -654963,13 +655015,14 @@ measured_at = "2026-12-24T22:16:42+00:00"
 ["GOLDDETL.0x0051ffc0"]
 size = 134
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
-file = "src/Develop/Units/d3/d3_SelectDisplayMode.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:59:56+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "d3_SelectDisplayMode"
 kind = "FUNCTION"
 symbol = "_d3_SelectDisplayMode"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_SelectDisplayMode.c"
 
 ["GOLDDETL.0x0051ffc0".verification]
 source_hash = "889c9a1322b17d51f6ebb1d19d7d2302c140994b4d990dd26733f6bc2b63337d"
@@ -654997,13 +655050,13 @@ measured_at = "2026-12-24T20:29:56+00:00"
 size = 1190
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:15:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_CreateGameWindowAndDevice.c"
+updated_at = "2026-12-26T03:00:02+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "main_CreateGameWindowAndDevice"
 kind = "FUNCTION"
 symbol = "_main_CreateGameWindowAndDevice"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/main_CreateGameWindowAndDevice.c"
+moved_from = "src/Develop/DieGildeAddOn/game/main_CreateGameWindowAndDevice.c"
 
 ["GOLDDETL.0x00520050".verification]
 source_hash = "478a32cb6b3015640a43ce576c910d8d7f96945fcf9ced9facb0198a19749787"
@@ -655049,13 +655102,14 @@ updated_by = "test"
 size = 905
 status = "RELOC"
 blocker = "Shared definition; GOLDTL blocker of the same definition applies: inline-asm align-up fill/copy prelude kept by decision (docs/codegen-walls.md section 6b): no msvc6 C memset/memcpy form emits the lea ecx,[edi+edi*2] prelude"
-updated_by = "test"
-updated_at = "2026-11-30T21:31:09+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_OpenEngine.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:00:08+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "main_OpenEngine"
 kind = "FUNCTION"
 symbol = "_main_OpenEngine"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_OpenEngine.c"
 
 ["GOLDDETL.0x00520500".verification]
 source_hash = "66b9b7d718741ae9b0cf3d21027723ec90b4aa6d511e67aaf0b7bb16f0153d5b"
@@ -655088,13 +655142,14 @@ updated_by = "test"
 ["GOLDDETL.0x00520890"]
 size = 520
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_CreateWindow.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:00:13+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "main_CreateWindow"
 kind = "FUNCTION"
 symbol = "_main_CreateWindow"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_CreateWindow.c"
 
 ["GOLDDETL.0x00520890".verification]
 source_hash = "30587e6e550c449f172224c0d8e6248f3d883c6271daa59f2dc9964c6ab5d4fc"
@@ -655121,13 +655176,14 @@ measured_at = "2026-12-24T22:16:42+00:00"
 ["GOLDDETL.0x00520aa0"]
 size = 221
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_LoadCitySelectionScene.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:00:20+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "main_LoadCitySelectionScene"
 kind = "FUNCTION"
 symbol = "_main_LoadCitySelectionScene"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_LoadCitySelectionScene.c"
 
 ["GOLDDETL.0x00520aa0".verification]
 source_hash = "9b7d7745cfcf29614292a91d443ae651f49c4a113a055706b41c624742b6c11d"
@@ -655154,13 +655210,14 @@ measured_at = "2026-12-24T22:16:42+00:00"
 ["GOLDDETL.0x00520b80"]
 size = 258
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
-file = "src/Develop/Units/d2.v1/d2_ChoosePlayerCount.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:00:26+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "d2_ChoosePlayerCount"
 kind = "FUNCTION"
 symbol = "_d2_ChoosePlayerCount"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ChoosePlayerCount.c"
 
 ["GOLDDETL.0x00520b80".verification]
 source_hash = "479ba2f67232064acfbbcb79f5858a1cfb193bf8475c0ab3c25a7693e74ec1ca"
@@ -655187,13 +655244,14 @@ measured_at = "2026-12-24T22:16:42+00:00"
 ["GOLDDETL.0x00520c90"]
 size = 367
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
-file = "src/Develop/Units/d2.v1/d2_StartLocalSessionSetup.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:00:33+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "d2_StartLocalSessionSetup"
 kind = "FUNCTION"
 symbol = "_d2_StartLocalSessionSetup"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_StartLocalSessionSetup.c"
 
 ["GOLDDETL.0x00520c90".verification]
 source_hash = "09a80fc3da243808bc65a294de9431a74e916874f0f8cf6f9038a39aa6aefe0b"
@@ -655220,13 +655278,14 @@ measured_at = "2026-12-24T22:16:42+00:00"
 ["GOLDDETL.0x00520e00"]
 size = 436
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T21:37:31+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadNetworkSaveHeader.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:00:40+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "ls_LoadNetworkSaveHeader"
 kind = "FUNCTION"
 symbol = "_ls_LoadNetworkSaveHeader"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadNetworkSaveHeader.c"
 
 ["GOLDDETL.0x00520e00".verification]
 source_hash = "7d418f87c5079b463f3d13bcff8818849342a78b380a8f787e7d3165f7a62f32"
@@ -655265,13 +655324,14 @@ updated_by = "test"
 ["GOLDDETL.0x00520fc0"]
 size = 354
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
-file = "src/Develop/Units/d2.v1/d2_PromptNetworkHost.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:00:46+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "d2_PromptNetworkHost"
 kind = "FUNCTION"
 symbol = "_d2_PromptNetworkHost"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_PromptNetworkHost.c"
 
 ["GOLDDETL.0x00520fc0".verification]
 source_hash = "b63c653d3a2b83f29261962b979fb1d2e83343926eb2b8caa952f121bed4c6ae"
@@ -655298,13 +655358,14 @@ measured_at = "2026-12-24T22:16:42+00:00"
 ["GOLDDETL.0x00521130"]
 size = 1771
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T03:04:36+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowServerBrowser.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:00:51+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "d2_ShowServerBrowser"
 kind = "FUNCTION"
 symbol = "_d2_ShowServerBrowser"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ShowServerBrowser.c"
 
 ["GOLDDETL.0x00521130".verification]
 source_hash = "4070c2903c667b6a33211c4bd24b44052737f0507ccd4167d2995ad4c4b63ff1"
@@ -655343,13 +655404,14 @@ updated_by = "test"
 ["GOLDDETL.0x00521820"]
 size = 309
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowNetworkLoadDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:00:57+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "d2_ShowNetworkLoadDialog"
 kind = "FUNCTION"
 symbol = "_d2_ShowNetworkLoadDialog"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ShowNetworkLoadDialog.c"
 
 ["GOLDDETL.0x00521820".verification]
 source_hash = "ce0c3c0007fbbeb89752ee1ee59888eaaae61d5838bc70bdf3b6b42014c12f8c"
@@ -655376,13 +655438,14 @@ measured_at = "2026-12-24T22:16:42+00:00"
 ["GOLDDETL.0x00521960"]
 size = 396
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowChooseNetworkDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:01:02+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "d2_ShowChooseNetworkDialog"
 kind = "FUNCTION"
 symbol = "_d2_ShowChooseNetworkDialog"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ShowChooseNetworkDialog.c"
 
 ["GOLDDETL.0x00521960".verification]
 source_hash = "e3990bc5547e73e4fbe3106e0af4d4c743db1843b10cdd4978efcedd20f51cd3"
@@ -655409,13 +655472,14 @@ measured_at = "2026-12-24T22:16:42+00:00"
 ["GOLDDETL.0x00521af0"]
 size = 166
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowAmountDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:01:08+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "d2_ShowAmountDialog"
 kind = "FUNCTION"
 symbol = "_d2_ShowAmountDialog"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ShowAmountDialog.c"
 
 ["GOLDDETL.0x00521af0".verification]
 source_hash = "ece875fc56fff7ec31dcfdd9b6ccf8376afe0bef7f37ac2fac2a4f6b019e2f88"
@@ -655442,13 +655506,14 @@ measured_at = "2026-12-24T22:16:42+00:00"
 ["GOLDDETL.0x00521ba0"]
 size = 86
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
-file = "src/Develop/Units/d2.v1/d2_AddMainMenuButton.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:01:14+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "d2_AddMainMenuButton"
 kind = "FUNCTION"
 symbol = "_d2_AddMainMenuButton"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_AddMainMenuButton.c"
 
 ["GOLDDETL.0x00521ba0".verification]
 source_hash = "7765ab2a38575f4d2506bb044fe5ebfa5afc96d3f21344f35d2364580edfcfb3"
@@ -655477,13 +655542,13 @@ size = 2014
 status = "RELOC"
 blocker = "inline __asm block-fill prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
 updated_by = "rehome"
-updated_at = "2026-12-19T04:58:35+00:00"
-file = "src/Develop/Units/d2.v1/d2_AddStatusTextButton.c"
+updated_at = "2026-12-26T03:01:19+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "main_Menue"
 kind = "FUNCTION"
 symbol = "_main_Menue"
 similarity = 100.0
-moved_from = "src/Develop/Units/d2.v1/main_Menue.c"
+moved_from = "src/Develop/Units/d2.v1/d2_AddStatusTextButton.c"
 
 ["GOLDDETL.0x00521c00".verification]
 source_hash = "d59b6bfbde83486e4af884c8b4088bee5bd130db07d3176d33c38afc5939633e"
@@ -906436,13 +906501,14 @@ updated_by = "test"
 ["GOLDTL.0x00537fe0"]
 size = 116
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-24T20:27:56+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_FilterMenuMessageHook.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:56:45+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 symbol = "_main_FilterMenuMessageHook@12"
 name = "main_FilterMenuMessageHook"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_FilterMenuMessageHook.c"
 
 ["GOLDTL.0x00537fe0".verification]
 source_hash = "95624e5749f4078bf4065af87586833613920d323e1fa7538d1313ae1495033a"
@@ -906487,12 +906553,13 @@ updated_by = "verify"
 size = 166
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_AdvanceGameClock.c"
+updated_at = "2026-12-26T02:56:52+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 symbol = "_gm_AdvanceGameClock"
 kind = "FUNCTION"
 name = "gm_AdvanceGameClock"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_AdvanceGameClock.c"
 
 ["GOLDTL.0x00538060".verification]
 source_hash = "f7afca5369d16e251bbe4356550a984a10adba90bba247ec5a93da9aee295c3d"
@@ -906519,13 +906586,14 @@ measured_at = "2026-12-24T22:15:09+00:00"
 ["GOLDTL.0x00538110"]
 size = 46
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-24T20:27:56+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_ToggleSiblingWindowCallback.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:56:58+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 symbol = "_main_ToggleSiblingWindowCallback@8"
 kind = "FUNCTION"
 name = "main_ToggleSiblingWindowCallback"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_ToggleSiblingWindowCallback.c"
 
 ["GOLDTL.0x00538110".verification]
 source_hash = "cfd4baee8b24431385f81b495a94da354aa703e7b1a99a87cdc699235d16f35b"
@@ -906557,13 +906625,14 @@ updated_by = "verify"
 ["GOLDTL.0x00538140"]
 size = 31
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-04T00:35:23+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_DestroyGameWindow.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:57:05+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 symbol = "_main_DestroyGameWindow"
 kind = "FUNCTION"
 name = "main_DestroyGameWindow"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_DestroyGameWindow.c"
 
 ["GOLDTL.0x00538140".verification]
 source_hash = "1cbd598b84d6c509c5229db4aa7d291ab92293be03fdcedcea5ec817aa4b377e"
@@ -906597,12 +906666,13 @@ updated_by = "test"
 size = 64
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_ShutdownSubsystems.c"
+updated_at = "2026-12-26T02:57:12+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 symbol = "_main_ShutdownSubsystems"
 kind = "FUNCTION"
 name = "main_ShutdownSubsystems"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_ShutdownSubsystems.c"
 
 ["GOLDTL.0x00538160".verification]
 source_hash = "769da368b267a7fa92dda9b5c4a1db4dcd738b866625e3a02c2f2e39424c4f8e"
@@ -906630,12 +906700,13 @@ measured_at = "2026-12-24T22:15:09+00:00"
 size = 122
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_ShutdownGameModules.c"
+updated_at = "2026-12-26T02:57:19+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 symbol = "_main_ShutdownGameModules"
 kind = "FUNCTION"
 name = "main_ShutdownGameModules"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_ShutdownGameModules.c"
 
 ["GOLDTL.0x005381a0".verification]
 source_hash = "b3e509b935cadfd96f593040d30bc3f46df93c768b073705eb16cf69149a8d78"
@@ -906664,12 +906735,13 @@ size = 47
 status = "RELOC"
 note = "Inferred address-only identity for an inventory start admitted by the coverage repair; the stub body is an unreconstructed work item, not a match."
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
+updated_at = "2026-12-26T02:57:25+00:00"
 kind = "FUNCTION"
-file = "src/Develop/DieGildeAddOn/game/main_ShutdownEngine.c"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "main_ShutdownEngine"
 symbol = "_main_ShutdownEngine"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_ShutdownEngine.c"
 
 [["GOLDTL.0x00538220".status_history]]
 old_status = "MISSING_SIZE"
@@ -906710,12 +906782,13 @@ size = 551
 status = "RELOC"
 note = "Inferred address-only identity for an inventory start admitted by the coverage repair; the stub body is an unreconstructed work item, not a match."
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
+updated_at = "2026-12-26T02:57:30+00:00"
 kind = "FUNCTION"
-file = "src/Develop/DieGildeAddOn/game/main_WindowProc.c"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "main_WindowProc"
 symbol = "_main_WindowProc@16"
 similarity = 96.072507
+moved_from = "src/Develop/DieGildeAddOn/game/main_WindowProc.c"
 
 [["GOLDTL.0x00538250".status_history]]
 old_status = "MISSING_SIZE"
@@ -906761,12 +906834,13 @@ measured_at = "2026-12-24T22:15:09+00:00"
 size = 118
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T08:50:21+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowEndRoundDialog.c"
+updated_at = "2026-12-26T02:57:36+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 symbol = "_d2_ShowEndRoundDialog"
 kind = "FUNCTION"
 name = "d2_ShowEndRoundDialog"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ShowEndRoundDialog.c"
 
 ["GOLDTL.0x00538480".verification]
 source_hash = "a449fe65bf2ada6096b7985a4ed477f22e4d043f8bb6267d3f4afccf1d20a711"
@@ -906794,12 +906868,13 @@ measured_at = "2026-12-24T22:15:09+00:00"
 size = 371
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_FormatGameVersion.c"
+updated_at = "2026-12-26T02:57:58+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 symbol = "_main_FormatGameVersion"
 kind = "FUNCTION"
 name = "main_FormatGameVersion"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_FormatGameVersion.c"
 
 ["GOLDTL.0x00538500".verification]
 source_hash = "499499945a65ef240184395f6296b9044508cb448a5833798499d87739b8cb70"
@@ -906827,12 +906902,13 @@ measured_at = "2026-12-24T22:15:09+00:00"
 size = 48
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_CheckExistingInstance.c"
+updated_at = "2026-12-26T02:58:25+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 symbol = "_main_CheckExistingInstance"
 kind = "FUNCTION"
 name = "main_CheckExistingInstance"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_CheckExistingInstance.c"
 
 ["GOLDTL.0x00538680".verification]
 source_hash = "8591657a3e821e73454955c28fe2ca6f0a1102bf050cc8f7da5c1b8717f9118e"
@@ -906860,12 +906936,13 @@ measured_at = "2026-12-24T20:27:56+00:00"
 size = 12
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T12:57:21+00:00"
-file = "src/Develop/DieGildeAddOn/game/CloseHandleThunk.c"
+updated_at = "2026-12-26T02:58:53+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 symbol = "_CloseHandleThunk"
 name = "CloseHandleThunk"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/CloseHandleThunk.c"
 
 ["GOLDTL.0x005386b0".verification]
 source_hash = "acff9afdf623ad4770ef57269752c85e1c7c0fd132f3b6f31d0f32b8742085cb"
@@ -906899,12 +906976,13 @@ updated_by = "test"
 size = 18
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_SetScreensaverActive.c"
+updated_at = "2026-12-26T02:59:21+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 symbol = "_main_SetScreensaverActive"
 kind = "FUNCTION"
 name = "main_SetScreensaverActive"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_SetScreensaverActive.c"
 
 ["GOLDTL.0x005386c0".verification]
 source_hash = "707de7448dac1e978d2527199d74ebbf8e6bca7e0b011484cb2c5995e64fa760"
@@ -906932,12 +907010,13 @@ measured_at = "2026-12-24T20:27:56+00:00"
 size = 32
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_IsScreensaverActive.c"
+updated_at = "2026-12-26T02:59:32+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 symbol = "_main_IsScreensaverActive"
 kind = "FUNCTION"
 name = "main_IsScreensaverActive"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_IsScreensaverActive.c"
 
 ["GOLDTL.0x005386e0".verification]
 source_hash = "1cb920f2475adde8b4f2a39eaffa2151c3a9329cab65c4c33c3be9c621ddd082"
@@ -906977,12 +907056,13 @@ updated_by = "test"
 size = 1
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_NoopCrashCallback.c"
+updated_at = "2026-12-26T02:59:38+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "main_NoopCrashCallback"
 kind = "FUNCTION"
 symbol = "_main_NoopCrashCallback"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_NoopCrashCallback.c"
 
 [["GOLDTL.0x00538700".status_history]]
 old_status = "MISSING_SIZE"
@@ -907016,13 +907096,13 @@ measured_at = "2026-12-24T20:27:56+00:00"
 size = 118
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:15:22+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_InitRuntime.c"
+updated_at = "2026-12-26T02:59:44+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 symbol = "_main_InitRuntime"
 kind = "FUNCTION"
 name = "main_InitRuntime"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/main_InitRuntime.c"
+moved_from = "src/Develop/DieGildeAddOn/game/main_InitRuntime.c"
 
 ["GOLDTL.0x00538710".verification]
 source_hash = "5424c3ac19beaff51a55ef139bde0a55fd9e4c5bb25ade4c3fa8562ed141db70"
@@ -907050,13 +907130,13 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 35
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:15:22+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_ShutdownClientSubsystems.c"
+updated_at = "2026-12-26T02:59:50+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 symbol = "_main_ShutdownClientSubsystems"
 kind = "FUNCTION"
 name = "main_ShutdownClientSubsystems"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/main_ShutdownClientSubsystems.c"
+moved_from = "src/Develop/DieGildeAddOn/game/main_ShutdownClientSubsystems.c"
 
 ["GOLDTL.0x00538790".verification]
 source_hash = "4c64e785503699b2088be1037b68fd9ca25edbe096b37ab8a7f629caa7af9a10"
@@ -907084,12 +907164,13 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 134
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d3/d3_SelectDisplayMode.c"
+updated_at = "2026-12-26T02:59:56+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 name = "d3_SelectDisplayMode"
 symbol = "_d3_SelectDisplayMode"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_SelectDisplayMode.c"
 
 ["GOLDTL.0x005387c0".verification]
 source_hash = "889c9a1322b17d51f6ebb1d19d7d2302c140994b4d990dd26733f6bc2b63337d"
@@ -907129,13 +907210,13 @@ updated_by = "test"
 size = 1190
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:15:22+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_CreateGameWindowAndDevice.c"
+updated_at = "2026-12-26T03:00:02+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 symbol = "_main_CreateGameWindowAndDevice"
 name = "main_CreateGameWindowAndDevice"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/main_CreateGameWindowAndDevice.c"
+moved_from = "src/Develop/DieGildeAddOn/game/main_CreateGameWindowAndDevice.c"
 
 ["GOLDTL.0x00538850".verification]
 source_hash = "478a32cb6b3015640a43ce576c910d8d7f96945fcf9ced9facb0198a19749787"
@@ -907194,12 +907275,13 @@ size = 907
 status = "RELOC"
 blocker = "inline-asm align-up fill/copy prelude kept by decision (docs/codegen-walls.md section 6b): no msvc6 C memset/memcpy form emits the lea ecx,[edi+edi*2] prelude"
 updated_by = "rehome"
-updated_at = "2026-10-27T08:35:08+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_OpenEngine.c"
+updated_at = "2026-12-26T03:00:08+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 symbol = "_main_OpenEngine"
 kind = "FUNCTION"
 name = "main_OpenEngine"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_OpenEngine.c"
 
 ["GOLDTL.0x00538d00".verification]
 source_hash = "66b9b7d718741ae9b0cf3d21027723ec90b4aa6d511e67aaf0b7bb16f0153d5b"
@@ -907227,12 +907309,13 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 520
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_CreateWindow.c"
+updated_at = "2026-12-26T03:00:13+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 symbol = "_main_CreateWindow"
 kind = "FUNCTION"
 name = "main_CreateWindow"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_CreateWindow.c"
 
 ["GOLDTL.0x00539090".verification]
 source_hash = "30587e6e550c449f172224c0d8e6248f3d883c6271daa59f2dc9964c6ab5d4fc"
@@ -907260,12 +907343,13 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 221
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
-file = "src/Develop/DieGildeAddOn/game/main_LoadCitySelectionScene.c"
+updated_at = "2026-12-26T03:00:20+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 symbol = "_main_LoadCitySelectionScene"
 kind = "FUNCTION"
 name = "main_LoadCitySelectionScene"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/main_LoadCitySelectionScene.c"
 
 ["GOLDTL.0x005392a0".verification]
 source_hash = "9b7d7745cfcf29614292a91d443ae651f49c4a113a055706b41c624742b6c11d"
@@ -907305,12 +907389,13 @@ updated_by = "test"
 size = 258
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
-file = "src/Develop/Units/d2.v1/d2_ChoosePlayerCount.c"
+updated_at = "2026-12-26T03:00:26+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 symbol = "_d2_ChoosePlayerCount"
 kind = "FUNCTION"
 name = "d2_ChoosePlayerCount"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ChoosePlayerCount.c"
 
 ["GOLDTL.0x00539380".verification]
 source_hash = "479ba2f67232064acfbbcb79f5858a1cfb193bf8475c0ab3c25a7693e74ec1ca"
@@ -907338,12 +907423,13 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 367
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:12:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_StartLocalSessionSetup.c"
+updated_at = "2026-12-26T03:00:33+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 symbol = "_d2_StartLocalSessionSetup"
 kind = "FUNCTION"
 name = "d2_StartLocalSessionSetup"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_StartLocalSessionSetup.c"
 
 ["GOLDTL.0x00539490".verification]
 source_hash = "09a80fc3da243808bc65a294de9431a74e916874f0f8cf6f9038a39aa6aefe0b"
@@ -907382,13 +907468,14 @@ updated_by = "verify"
 ["GOLDTL.0x00539600"]
 size = 436
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T21:37:26+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadNetworkSaveHeader.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:00:40+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 symbol = "_ls_LoadNetworkSaveHeader"
 name = "ls_LoadNetworkSaveHeader"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadNetworkSaveHeader.c"
 
 ["GOLDTL.0x00539600".verification]
 source_hash = "7d418f87c5079b463f3d13bcff8818849342a78b380a8f787e7d3165f7a62f32"
@@ -907434,12 +907521,13 @@ updated_by = "test"
 size = 354
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
-file = "src/Develop/Units/d2.v1/d2_PromptNetworkHost.c"
+updated_at = "2026-12-26T03:00:46+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 symbol = "_d2_PromptNetworkHost"
 kind = "FUNCTION"
 name = "d2_PromptNetworkHost"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_PromptNetworkHost.c"
 
 ["GOLDTL.0x005397c0".verification]
 source_hash = "b63c653d3a2b83f29261962b979fb1d2e83343926eb2b8caa952f121bed4c6ae"
@@ -907466,13 +907554,14 @@ measured_at = "2026-12-24T22:15:10+00:00"
 ["GOLDTL.0x00539930"]
 size = 1771
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T06:23:35+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowServerBrowser.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T03:00:51+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 symbol = "_d2_ShowServerBrowser"
 name = "d2_ShowServerBrowser"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ShowServerBrowser.c"
 
 ["GOLDTL.0x00539930".verification]
 source_hash = "4070c2903c667b6a33211c4bd24b44052737f0507ccd4167d2995ad4c4b63ff1"
@@ -907512,12 +907601,13 @@ updated_by = "test"
 size = 309
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowNetworkLoadDialog.c"
+updated_at = "2026-12-26T03:00:57+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 symbol = "_d2_ShowNetworkLoadDialog"
 kind = "FUNCTION"
 name = "d2_ShowNetworkLoadDialog"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ShowNetworkLoadDialog.c"
 
 ["GOLDTL.0x0053a020".verification]
 source_hash = "ce0c3c0007fbbeb89752ee1ee59888eaaae61d5838bc70bdf3b6b42014c12f8c"
@@ -907545,12 +907635,13 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 396
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowChooseNetworkDialog.c"
+updated_at = "2026-12-26T03:01:02+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 symbol = "_d2_ShowChooseNetworkDialog"
 kind = "FUNCTION"
 name = "d2_ShowChooseNetworkDialog"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ShowChooseNetworkDialog.c"
 
 ["GOLDTL.0x0053a160".verification]
 source_hash = "e3990bc5547e73e4fbe3106e0af4d4c743db1843b10cdd4978efcedd20f51cd3"
@@ -907578,12 +907669,13 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 166
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowAmountDialog.c"
+updated_at = "2026-12-26T03:01:08+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 symbol = "_d2_ShowAmountDialog"
 kind = "FUNCTION"
 name = "d2_ShowAmountDialog"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ShowAmountDialog.c"
 
 ["GOLDTL.0x0053a2f0".verification]
 source_hash = "ece875fc56fff7ec31dcfdd9b6ccf8376afe0bef7f37ac2fac2a4f6b019e2f88"
@@ -907611,12 +907703,13 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 86
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_AddMainMenuButton.c"
+updated_at = "2026-12-26T03:01:14+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 symbol = "_d2_AddMainMenuButton"
 kind = "FUNCTION"
 name = "d2_AddMainMenuButton"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_AddMainMenuButton.c"
 
 ["GOLDTL.0x0053a3a0".verification]
 source_hash = "7765ab2a38575f4d2506bb044fe5ebfa5afc96d3f21344f35d2364580edfcfb3"
@@ -907645,13 +907738,13 @@ size = 2014
 status = "RELOC"
 blocker = "inline __asm block-fill prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
 updated_by = "rehome"
-updated_at = "2026-12-19T04:58:31+00:00"
-file = "src/Develop/Units/d2.v1/d2_AddStatusTextButton.c"
+updated_at = "2026-12-26T03:01:19+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 symbol = "_main_Menue"
 name = "main_Menue"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d2.v1/main_Menue.c"
+moved_from = "src/Develop/Units/d2.v1/d2_AddStatusTextButton.c"
 
 ["GOLDTL.0x0053a400".verification]
 source_hash = "d59b6bfbde83486e4af884c8b4088bee5bd130db07d3176d33c38afc5939633e"
