@@ -93926,18 +93926,20 @@ type = "char *[13]"
 name = "d2_TutorialExecStateNames"
 size = 52
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/Units/d2.v1/d2_RenderTutorialDebugInfo.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:22:01+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch4_5.c"
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLDTL.0x006a8238"]
 type = "char *[5]"
 name = "d2_TutorialAnimStateNames"
 size = 20
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/Units/d2.v1/d2_RenderTutorialDebugInfo.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:22:01+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch4_5.c"
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLDTL.0x006a8354"]
 type = "char[14]"
@@ -193039,18 +193041,20 @@ type = "char *[5]"
 name = "d2_TutorialAnimStateNames"
 size = 20
 section = ".data"
-file = "src/Develop/Units/d2.v1/d2_RenderTutorialDebugInfo.c"
-updated_by = "data"
-updated_at = "2026-12-24T21:54:03+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch4_5.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:22:01+00:00"
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLD.0x006291b4"]
 type = "char *[13]"
 name = "d2_TutorialExecStateNames"
 size = 52
 section = ".data"
-file = "src/Develop/Units/d2.v1/d2_RenderTutorialDebugInfo.c"
-updated_by = "data"
-updated_at = "2026-12-24T21:54:03+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch4_5.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:22:01+00:00"
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLD.0x006fa060"]
 type = "int[32]"
@@ -193146,18 +193150,20 @@ type = "char *[5]"
 name = "d2_TutorialAnimStateNames"
 size = 20
 section = ".data"
-file = "src/Develop/Units/d2.v1/d2_RenderTutorialDebugInfo.c"
-updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch4_5.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:22:01+00:00"
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLDDETL.0x00652474"]
 type = "char *[13]"
 name = "d2_TutorialExecStateNames"
 size = 52
 section = ".data"
-file = "src/Develop/Units/d2.v1/d2_RenderTutorialDebugInfo.c"
-updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch4_5.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:22:01+00:00"
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLDDETL.0x00726220"]
 type = "int[32]"
@@ -193251,18 +193257,20 @@ type = "char *[5]"
 name = "d2_TutorialAnimStateNames"
 size = 20
 section = ".data"
-file = "src/Develop/Units/d2.v1/d2_RenderTutorialDebugInfo.c"
-updated_by = "data"
-updated_at = "2026-12-24T21:54:16+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch4_5.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:22:01+00:00"
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLDDE.0x006291b4"]
 type = "char *[13]"
 name = "d2_TutorialExecStateNames"
 size = 52
 section = ".data"
-file = "src/Develop/Units/d2.v1/d2_RenderTutorialDebugInfo.c"
-updated_by = "data"
-updated_at = "2026-12-24T21:54:16+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch4_5.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:22:01+00:00"
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLDDE.0x006fa060"]
 type = "int[32]"

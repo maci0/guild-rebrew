@@ -301448,12 +301448,13 @@ updated_by = "test"
 size = 196
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShutdownTutorial.c"
+updated_at = "2026-12-26T02:21:39+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch1_2.c"
 symbol = "_d2_ShutdownTutorial"
 kind = "FUNCTION"
 name = "d2_ShutdownTutorial"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLD.0x00578630".verification]
 source_hash = "6d01fa0f41ce09d8ede73628ceb28c272259860bdcd5f00abf603897adba4f31"
@@ -301481,13 +301482,13 @@ measured_at = "2026-12-24T22:14:56+00:00"
 size = 82
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:03:05+00:00"
-file = "src/Develop/Units/d2.v1/d2_FreeTutorialNodes.c"
+updated_at = "2026-12-26T02:21:39+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch1_2.c"
 symbol = "_d2_FreeTutorialNodes"
 kind = "FUNCTION"
 name = "d2_FreeTutorialNodes"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d2_FreeTutorialNodes.c"
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLD.0x00578700".verification]
 source_hash = "34e9040679f1c7e70e00325d5b1e2bef2eb9b002bef55d4c8de974568617a710"
@@ -301515,13 +301516,13 @@ measured_at = "2026-12-24T22:14:56+00:00"
 size = 204
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:03:05+00:00"
-file = "src/Develop/Units/d2.v1/d2_InitTutorialMainIntro.c"
+updated_at = "2026-12-26T02:21:39+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch1_2.c"
 name = "d2_InitTutorialMainIntro"
 symbol = "_d2_InitTutorialMainIntro"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d2_InitTutorialMainIntro.c"
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLD.0x00578760".verification]
 source_hash = "b3b95d48342ca10c22f548c9629971a2de5c111fb239fe91b0fa7a0c6fbcbfec"
@@ -301679,13 +301680,13 @@ kind = "FUNCTION"
 size = 2254
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:03:05+00:00"
-file = "src/Develop/Units/d2.v1/d2_CreateTutorialChapter1.c"
+updated_at = "2026-12-26T02:21:39+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch1_2.c"
 symbol = "_d2_CreateTutorialChapter1"
 kind = "FUNCTION"
 name = "d2_CreateTutorialChapter1"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d2_CreateTutorialChapter1.c"
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLD.0x00578830".verification]
 source_hash = "7b88f5c5b86711ed1c6597df0d7423d1c7fe3dfcd97c826c7af13efa026092b7"
@@ -301713,13 +301714,13 @@ measured_at = "2026-12-24T21:43:24+00:00"
 size = 1839
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:03:05+00:00"
-file = "src/Develop/Units/d2.v1/d2_CreateTutorialChapter2.c"
+updated_at = "2026-12-26T02:21:39+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch1_2.c"
 symbol = "_d2_CreateTutorialChapter2"
 kind = "FUNCTION"
 name = "d2_CreateTutorialChapter2"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d2_CreateTutorialChapter2.c"
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLD.0x00579100".verification]
 source_hash = "ea1aca36b392910c072624e38ff5b20686aa8c972b3a0c2690c331a6f33bed0c"
@@ -301760,14 +301761,14 @@ size = 5377
 status = "RELOC"
 blocker = "inline-asm block-fill prelude inherited from GOLDTL twin (codegen-walls 6b): no msvc6 C spelling emits it"
 note = "Goal63 native role counterpart of GOLDTL.0x00581e20. Tutorial chapter3 task-graph construction. Native/Kuna and diagnostic/resource anchors support this pairing; structural score 99.997555 alone does not establish it. Original source/provider/operand proof remains open. See docs/naming_conventions.md (Goal63). No source binding or verification status is claimed; SIZE preserves the native inventory span."
-updated_by = "test"
-updated_at = "2026-12-24T04:48:00+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:21:39+00:00"
 file = "src/Develop/Units/d2.v1/d2_CreateTutorialChapter3.c"
 name = "d2_CreateTutorialChapter3"
 symbol = "_d2_CreateTutorialChapter3"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d2_CreateTutorialChapter3.c"
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLD.0x00579830".verification]
 source_hash = "bcdd7a157f3e075a8cf868bee574a6b7017d97affe0d5dfcc11a14d822c59a30"
@@ -301873,13 +301874,13 @@ updated_by = "test"
 size = 1072
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:03:05+00:00"
-file = "src/Develop/Units/d2.v1/d2_CreateTutorialChapter4.c"
+updated_at = "2026-12-26T02:21:59+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch4_5.c"
 symbol = "_d2_CreateTutorialChapter4"
 kind = "FUNCTION"
 name = "d2_CreateTutorialChapter4"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d2_CreateTutorialChapter4.c"
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLD.0x0057ad40".verification]
 source_hash = "351548937ddcd0813aa103728a1ea95d1264481fb8687434aa5ad5f560e98bc9"
@@ -301908,13 +301909,13 @@ size = 2207
 status = "RELOC"
 blocker = "inline-asm block-fill prelude inherited from GOLDTL twin (codegen-walls 6b): no msvc6 C spelling emits it"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:03:05+00:00"
-file = "src/Develop/Units/d2.v1/d2_CreateTutorialChapter5.c"
+updated_at = "2026-12-26T02:21:59+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch4_5.c"
 name = "d2_CreateTutorialChapter5"
 symbol = "_d2_CreateTutorialChapter5"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d2_CreateTutorialChapter5.c"
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLD.0x0057b170".verification]
 source_hash = "361e9aae56b1e08fc8cac7ea61c3337ac5edaacc7fd2e26f992fc18e35c0894d"
@@ -302014,13 +302015,13 @@ updated_by = "test"
 size = 186
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:03:05+00:00"
-file = "src/Develop/Units/d2.v1/d2_InitTutorialMainOutro.c"
+updated_at = "2026-12-26T02:21:59+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch4_5.c"
 symbol = "_d2_InitTutorialMainOutro"
 kind = "FUNCTION"
 name = "d2_InitTutorialMainOutro"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d2_InitTutorialMainOutro.c"
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLD.0x0057ba10".verification]
 source_hash = "918fac0cc5e4b7adbdb3f0486e6d1a27a775ebf3e5824a7adbe8920c40d2e5bf"
@@ -302047,13 +302048,14 @@ measured_at = "2026-12-24T22:14:56+00:00"
 ["GOLD.0x0057bad0"]
 size = 134
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-29T05:55:11+00:00"
-file = "src/Develop/Units/d2.v1/d2_EvalCubicBezier2D.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:21:59+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch4_5.c"
 name = "d2_EvalCubicBezier2D"
 symbol = "_d2_EvalCubicBezier2D"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLD.0x0057bad0".verification]
 source_hash = "01eb8d7b864ca84ef6efe25fe934418671a16de4265315c26331464ced0093cb"
@@ -302145,13 +302147,14 @@ kind = "FUNCTION"
 ["GOLD.0x0057bb60"]
 size = 910
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-17T16:02:58+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateTutorialArrow.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:21:59+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch4_5.c"
 name = "d2_UpdateTutorialArrow"
 symbol = "_d2_UpdateTutorialArrow"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLD.0x0057bb60".verification]
 source_hash = "766c868c46a4abdefcc815b3da8b988417edcd349d5520a2cc3b8350adee11e5"
@@ -302251,12 +302254,13 @@ updated_by = "test"
 size = 168
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:33:22+00:00"
-file = "src/Develop/Units/d2.v1/d2_InitDefaultMenueProfile.c"
+updated_at = "2026-12-26T02:21:59+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch4_5.c"
 symbol = "_d2_InitDefaultMenueProfile"
 kind = "FUNCTION"
 name = "d2_InitDefaultMenueProfile"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLD.0x0057bef0".verification]
 source_hash = "635edefcbc3cad668047047047fbce195500fa6227c8e7ef236d344ec34020ea"
@@ -302283,13 +302287,14 @@ measured_at = "2026-12-24T20:27:39+00:00"
 ["GOLD.0x0057bfa0"]
 size = 541
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T10:57:11+00:00"
-file = "src/Develop/Units/d2.v1/d2_ChooseTutorial.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:21:59+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch4_5.c"
 name = "d2_ChooseTutorial"
 symbol = "_d2_ChooseTutorial"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLD.0x0057bfa0".verification]
 source_hash = "cdb36877b976c4787f86b0c2521399a0a3eb5356f37a84e2bbe86ad9ac07b016"
@@ -508400,13 +508405,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x00578370"]
 size = 196
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShutdownTutorial.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:21:45+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch1_2.c"
 name = "d2_ShutdownTutorial"
 kind = "FUNCTION"
 symbol = "_d2_ShutdownTutorial"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLDDE.0x00578370".verification]
 source_hash = "6d01fa0f41ce09d8ede73628ceb28c272259860bdcd5f00abf603897adba4f31"
@@ -508434,13 +508440,13 @@ measured_at = "2026-12-24T22:16:26+00:00"
 size = 82
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:54:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_FreeTutorialNodes.c"
+updated_at = "2026-12-26T02:21:45+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch1_2.c"
 name = "d2_FreeTutorialNodes"
 kind = "FUNCTION"
 symbol = "_d2_FreeTutorialNodes"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d2_FreeTutorialNodes.c"
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLDDE.0x00578440".verification]
 source_hash = "34e9040679f1c7e70e00325d5b1e2bef2eb9b002bef55d4c8de974568617a710"
@@ -508468,13 +508474,13 @@ measured_at = "2026-12-24T22:16:26+00:00"
 size = 204
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:54:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_InitTutorialMainIntro.c"
+updated_at = "2026-12-26T02:21:45+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch1_2.c"
 name = "d2_InitTutorialMainIntro"
 kind = "FUNCTION"
 symbol = "_d2_InitTutorialMainIntro"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d2_InitTutorialMainIntro.c"
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLDDE.0x005784a0".verification]
 source_hash = "b3b95d48342ca10c22f548c9629971a2de5c111fb239fe91b0fa7a0c6fbcbfec"
@@ -508502,13 +508508,13 @@ measured_at = "2026-12-24T22:16:26+00:00"
 size = 2254
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:54:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_CreateTutorialChapter1.c"
+updated_at = "2026-12-26T02:21:45+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch1_2.c"
 name = "d2_CreateTutorialChapter1"
 kind = "FUNCTION"
 symbol = "_d2_CreateTutorialChapter1"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d2_CreateTutorialChapter1.c"
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLDDE.0x00578570".verification]
 source_hash = "7b88f5c5b86711ed1c6597df0d7423d1c7fe3dfcd97c826c7af13efa026092b7"
@@ -508536,13 +508542,13 @@ measured_at = "2026-12-24T21:45:00+00:00"
 size = 1839
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:54:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_CreateTutorialChapter2.c"
+updated_at = "2026-12-26T02:21:45+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch1_2.c"
 name = "d2_CreateTutorialChapter2"
 kind = "FUNCTION"
 symbol = "_d2_CreateTutorialChapter2"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d2_CreateTutorialChapter2.c"
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLDDE.0x00578e40".verification]
 source_hash = "ea1aca36b392910c072624e38ff5b20686aa8c972b3a0c2690c331a6f33bed0c"
@@ -508570,14 +508576,14 @@ measured_at = "2026-12-24T21:45:00+00:00"
 size = 5377
 status = "RELOC"
 blocker = "inline __asm block-fill prelude at 0x5795a6, 0x579653, 0x5797af, 0x579a33, 0x579b9e, 0x579f60, 0x57a019, 0x57a6f3, 0x57a7ac, 0x57a9d8 (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
-updated_by = "blocker"
-updated_at = "2026-12-24T18:52:04+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:21:45+00:00"
 file = "src/Develop/Units/d2.v1/d2_CreateTutorialChapter3.c"
 name = "d2_CreateTutorialChapter3"
 kind = "FUNCTION"
 symbol = "_d2_CreateTutorialChapter3"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d2_CreateTutorialChapter3.c"
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLDDE.0x00579570".verification]
 source_hash = "bcdd7a157f3e075a8cf868bee574a6b7017d97affe0d5dfcc11a14d822c59a30"
@@ -508611,13 +508617,13 @@ updated_by = "test"
 size = 1072
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:54:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_CreateTutorialChapter4.c"
+updated_at = "2026-12-26T02:21:59+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch4_5.c"
 name = "d2_CreateTutorialChapter4"
 kind = "FUNCTION"
 symbol = "_d2_CreateTutorialChapter4"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d2_CreateTutorialChapter4.c"
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLDDE.0x0057aa80".verification]
 source_hash = "351548937ddcd0813aa103728a1ea95d1264481fb8687434aa5ad5f560e98bc9"
@@ -508646,13 +508652,13 @@ size = 2207
 status = "RELOC"
 blocker = "Inline __asm block-fill prelude at 0x57aee6, 0x57af93, 0x57b05b, 0x57b123, 0x57b432, 0x57b505, 0x57b5d1, 0x57b6ae (fixed-EBX LEA/AND/SUB, then REP passes; docs/handwritten-asm.md): MSVC 6 memset/memcpy never emit it."
 updated_by = "rehome"
-updated_at = "2026-12-21T08:54:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_CreateTutorialChapter5.c"
+updated_at = "2026-12-26T02:21:59+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch4_5.c"
 name = "d2_CreateTutorialChapter5"
 kind = "FUNCTION"
 symbol = "_d2_CreateTutorialChapter5"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d2_CreateTutorialChapter5.c"
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLDDE.0x0057aeb0".verification]
 source_hash = "361e9aae56b1e08fc8cac7ea61c3337ac5edaacc7fd2e26f992fc18e35c0894d"
@@ -508680,13 +508686,13 @@ measured_at = "2026-12-24T22:16:26+00:00"
 size = 186
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:54:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_InitTutorialMainOutro.c"
+updated_at = "2026-12-26T02:21:59+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch4_5.c"
 name = "d2_InitTutorialMainOutro"
 kind = "FUNCTION"
 symbol = "_d2_InitTutorialMainOutro"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d2_InitTutorialMainOutro.c"
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLDDE.0x0057b750".verification]
 source_hash = "918fac0cc5e4b7adbdb3f0486e6d1a27a775ebf3e5824a7adbe8920c40d2e5bf"
@@ -508713,13 +508719,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x0057b810"]
 size = 134
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_EvalCubicBezier2D.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:21:59+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch4_5.c"
 name = "d2_EvalCubicBezier2D"
 kind = "FUNCTION"
 symbol = "_d2_EvalCubicBezier2D"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLDDE.0x0057b810".verification]
 source_hash = "01eb8d7b864ca84ef6efe25fe934418671a16de4265315c26331464ced0093cb"
@@ -508746,13 +508753,14 @@ measured_at = "2026-12-24T20:29:36+00:00"
 ["GOLDDE.0x0057b8a0"]
 size = 910
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateTutorialArrow.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:21:59+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch4_5.c"
 name = "d2_UpdateTutorialArrow"
 kind = "FUNCTION"
 symbol = "_d2_UpdateTutorialArrow"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLDDE.0x0057b8a0".verification]
 source_hash = "766c868c46a4abdefcc815b3da8b988417edcd349d5520a2cc3b8350adee11e5"
@@ -508779,13 +508787,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x0057bc30"]
 size = 168
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_InitDefaultMenueProfile.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:21:59+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch4_5.c"
 name = "d2_InitDefaultMenueProfile"
 kind = "FUNCTION"
 symbol = "_d2_InitDefaultMenueProfile"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLDDE.0x0057bc30".verification]
 source_hash = "635edefcbc3cad668047047047fbce195500fa6227c8e7ef236d344ec34020ea"
@@ -508812,13 +508821,14 @@ measured_at = "2026-12-24T20:29:36+00:00"
 ["GOLDDE.0x0057bce0"]
 size = 541
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_ChooseTutorial.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:21:59+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch4_5.c"
 name = "d2_ChooseTutorial"
 kind = "FUNCTION"
 symbol = "_d2_ChooseTutorial"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLDDE.0x0057bce0".verification]
 source_hash = "cdb36877b976c4787f86b0c2521399a0a3eb5356f37a84e2bbe86ad9ac07b016"
@@ -675311,13 +675321,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x00566990"]
 size = 196
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:01+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShutdownTutorial.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:21:52+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch1_2.c"
 name = "d2_ShutdownTutorial"
 kind = "FUNCTION"
 symbol = "_d2_ShutdownTutorial"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLDDETL.0x00566990".verification]
 source_hash = "6d01fa0f41ce09d8ede73628ceb28c272259860bdcd5f00abf603897adba4f31"
@@ -675345,13 +675356,13 @@ measured_at = "2026-12-24T22:16:43+00:00"
 size = 82
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:03:09+00:00"
-file = "src/Develop/Units/d2.v1/d2_FreeTutorialNodes.c"
+updated_at = "2026-12-26T02:21:52+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch1_2.c"
 name = "d2_FreeTutorialNodes"
 kind = "FUNCTION"
 symbol = "_d2_FreeTutorialNodes"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d2_FreeTutorialNodes.c"
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLDDETL.0x00566a60".verification]
 source_hash = "34e9040679f1c7e70e00325d5b1e2bef2eb9b002bef55d4c8de974568617a710"
@@ -675380,13 +675391,13 @@ size = 204
 status = "RELOC"
 blocker = "Shared definition; GOLDTL blocker of the same definition applies: inline-asm block-fill prelude (codegen-walls 6b): no msvc6 C spelling emits it"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:03:09+00:00"
-file = "src/Develop/Units/d2.v1/d2_InitTutorialMainIntro.c"
+updated_at = "2026-12-26T02:21:52+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch1_2.c"
 name = "d2_InitTutorialMainIntro"
 kind = "FUNCTION"
 symbol = "_d2_InitTutorialMainIntro"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d2_InitTutorialMainIntro.c"
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLDDETL.0x00566ac0".verification]
 source_hash = "b3b95d48342ca10c22f548c9629971a2de5c111fb239fe91b0fa7a0c6fbcbfec"
@@ -675415,13 +675426,13 @@ size = 2254
 status = "RELOC"
 blocker = "Shared definition; GOLDTL blocker of the same definition applies: inline-asm block-fill prelude (codegen-walls 6b): no msvc6 C spelling emits it"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:03:09+00:00"
-file = "src/Develop/Units/d2.v1/d2_CreateTutorialChapter1.c"
+updated_at = "2026-12-26T02:21:52+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch1_2.c"
 name = "d2_CreateTutorialChapter1"
 kind = "FUNCTION"
 symbol = "_d2_CreateTutorialChapter1"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d2_CreateTutorialChapter1.c"
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLDDETL.0x00566b90".verification]
 source_hash = "7b88f5c5b86711ed1c6597df0d7423d1c7fe3dfcd97c826c7af13efa026092b7"
@@ -675450,13 +675461,13 @@ size = 1839
 status = "RELOC"
 blocker = "Shared definition; GOLDTL blocker of the same definition applies: inline-asm block-fill prelude (codegen-walls 6b): no msvc6 C spelling emits it"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:03:09+00:00"
-file = "src/Develop/Units/d2.v1/d2_CreateTutorialChapter2.c"
+updated_at = "2026-12-26T02:21:52+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch1_2.c"
 name = "d2_CreateTutorialChapter2"
 kind = "FUNCTION"
 symbol = "_d2_CreateTutorialChapter2"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d2_CreateTutorialChapter2.c"
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLDDETL.0x00567460".verification]
 source_hash = "ea1aca36b392910c072624e38ff5b20686aa8c972b3a0c2690c331a6f33bed0c"
@@ -675484,14 +675495,14 @@ measured_at = "2026-12-24T21:45:12+00:00"
 size = 5386
 status = "RELOC"
 blocker = "inline __asm block-fill prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
-updated_by = "blocker"
-updated_at = "2026-12-24T18:52:04+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:21:52+00:00"
 file = "src/Develop/Units/d2.v1/d2_CreateTutorialChapter3.c"
 name = "d2_CreateTutorialChapter3"
 kind = "FUNCTION"
 symbol = "_d2_CreateTutorialChapter3"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d2_CreateTutorialChapter3.c"
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLDDETL.0x00567b90".verification]
 source_hash = "bcdd7a157f3e075a8cf868bee574a6b7017d97affe0d5dfcc11a14d822c59a30"
@@ -675526,13 +675537,13 @@ size = 1072
 status = "RELOC"
 blocker = "Shared definition; GOLDTL blocker of the same definition applies: inline-asm block-fill prelude (codegen-walls 6b): no msvc6 C spelling emits it"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:03:09+00:00"
-file = "src/Develop/Units/d2.v1/d2_CreateTutorialChapter4.c"
+updated_at = "2026-12-26T02:21:59+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch4_5.c"
 name = "d2_CreateTutorialChapter4"
 kind = "FUNCTION"
 symbol = "_d2_CreateTutorialChapter4"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d2_CreateTutorialChapter4.c"
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLDDETL.0x005690a0".verification]
 source_hash = "351548937ddcd0813aa103728a1ea95d1264481fb8687434aa5ad5f560e98bc9"
@@ -675561,13 +675572,13 @@ size = 2209
 status = "RELOC"
 blocker = "Shared definition; GOLDTL blocker of the same definition applies: inline-asm block-fill prelude (codegen-walls 6b): no msvc6 C spelling emits it"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:03:09+00:00"
-file = "src/Develop/Units/d2.v1/d2_CreateTutorialChapter5.c"
+updated_at = "2026-12-26T02:21:59+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch4_5.c"
 name = "d2_CreateTutorialChapter5"
 kind = "FUNCTION"
 symbol = "_d2_CreateTutorialChapter5"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d2_CreateTutorialChapter5.c"
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLDDETL.0x005694d0".verification]
 source_hash = "361e9aae56b1e08fc8cac7ea61c3337ac5edaacc7fd2e26f992fc18e35c0894d"
@@ -675596,13 +675607,13 @@ size = 186
 status = "RELOC"
 blocker = "Shared definition; GOLDTL blocker of the same definition applies: inline-asm block-fill prelude (codegen-walls 6b): no msvc6 C spelling emits it"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:03:09+00:00"
-file = "src/Develop/Units/d2.v1/d2_InitTutorialMainOutro.c"
+updated_at = "2026-12-26T02:21:59+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch4_5.c"
 name = "d2_InitTutorialMainOutro"
 kind = "FUNCTION"
 symbol = "_d2_InitTutorialMainOutro"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d2_InitTutorialMainOutro.c"
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLDDETL.0x00569d80".verification]
 source_hash = "918fac0cc5e4b7adbdb3f0486e6d1a27a775ebf3e5824a7adbe8920c40d2e5bf"
@@ -675629,13 +675640,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x00569e40"]
 size = 134
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:01+00:00"
-file = "src/Develop/Units/d2.v1/d2_EvalCubicBezier2D.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:21:59+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch4_5.c"
 name = "d2_EvalCubicBezier2D"
 kind = "FUNCTION"
 symbol = "_d2_EvalCubicBezier2D"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLDDETL.0x00569e40".verification]
 source_hash = "01eb8d7b864ca84ef6efe25fe934418671a16de4265315c26331464ced0093cb"
@@ -675662,13 +675674,14 @@ measured_at = "2026-12-24T20:29:56+00:00"
 ["GOLDDETL.0x00569ed0"]
 size = 968
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:01+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateTutorialArrow.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:21:59+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch4_5.c"
 name = "d2_UpdateTutorialArrow"
 kind = "FUNCTION"
 symbol = "_d2_UpdateTutorialArrow"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLDDETL.0x00569ed0".verification]
 source_hash = "766c868c46a4abdefcc815b3da8b988417edcd349d5520a2cc3b8350adee11e5"
@@ -675696,12 +675709,13 @@ measured_at = "2026-12-24T22:16:43+00:00"
 size = 168
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:33:22+00:00"
-file = "src/Develop/Units/d2.v1/d2_InitDefaultMenueProfile.c"
+updated_at = "2026-12-26T02:21:59+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch4_5.c"
 name = "d2_InitDefaultMenueProfile"
 kind = "FUNCTION"
 symbol = "_d2_InitDefaultMenueProfile"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLDDETL.0x0056a2a0".verification]
 source_hash = "635edefcbc3cad668047047047fbce195500fa6227c8e7ef236d344ec34020ea"
@@ -675728,13 +675742,14 @@ measured_at = "2026-12-24T20:29:56+00:00"
 ["GOLDDETL.0x0056a350"]
 size = 532
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:01+00:00"
-file = "src/Develop/Units/d2.v1/d2_ChooseTutorial.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:21:59+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch4_5.c"
 name = "d2_ChooseTutorial"
 kind = "FUNCTION"
 symbol = "_d2_ChooseTutorial"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLDDETL.0x0056a350".verification]
 source_hash = "cdb36877b976c4787f86b0c2521399a0a3eb5356f37a84e2bbe86ad9ac07b016"
@@ -933746,12 +933761,13 @@ updated_by = "test"
 size = 196
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShutdownTutorial.c"
+updated_at = "2026-12-26T02:21:33+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch1_2.c"
 symbol = "_d2_ShutdownTutorial"
 kind = "FUNCTION"
 name = "d2_ShutdownTutorial"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLDTL.0x00580c20".verification]
 source_hash = "6d01fa0f41ce09d8ede73628ceb28c272259860bdcd5f00abf603897adba4f31"
@@ -933779,13 +933795,13 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 82
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:03:01+00:00"
-file = "src/Develop/Units/d2.v1/d2_FreeTutorialNodes.c"
+updated_at = "2026-12-26T02:21:33+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch1_2.c"
 symbol = "_d2_FreeTutorialNodes"
 kind = "FUNCTION"
 name = "d2_FreeTutorialNodes"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d2_FreeTutorialNodes.c"
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLDTL.0x00580cf0".verification]
 source_hash = "34e9040679f1c7e70e00325d5b1e2bef2eb9b002bef55d4c8de974568617a710"
@@ -933814,13 +933830,13 @@ size = 204
 status = "RELOC"
 blocker = "inline-asm block-fill prelude (codegen-walls 6b): no msvc6 C spelling emits it"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:03:01+00:00"
-file = "src/Develop/Units/d2.v1/d2_InitTutorialMainIntro.c"
+updated_at = "2026-12-26T02:21:33+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch1_2.c"
 symbol = "_d2_InitTutorialMainIntro"
 kind = "FUNCTION"
 name = "d2_InitTutorialMainIntro"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d2_InitTutorialMainIntro.c"
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLDTL.0x00580d50".verification]
 source_hash = "b3b95d48342ca10c22f548c9629971a2de5c111fb239fe91b0fa7a0c6fbcbfec"
@@ -933849,13 +933865,13 @@ size = 2254
 status = "RELOC"
 blocker = "inline-asm block-fill prelude (codegen-walls 6b): no msvc6 C spelling emits it"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:03:01+00:00"
-file = "src/Develop/Units/d2.v1/d2_CreateTutorialChapter1.c"
+updated_at = "2026-12-26T02:21:33+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch1_2.c"
 symbol = "_d2_CreateTutorialChapter1"
 kind = "FUNCTION"
 name = "d2_CreateTutorialChapter1"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d2_CreateTutorialChapter1.c"
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLDTL.0x00580e20".verification]
 source_hash = "7b88f5c5b86711ed1c6597df0d7423d1c7fe3dfcd97c826c7af13efa026092b7"
@@ -933914,13 +933930,13 @@ size = 1839
 status = "RELOC"
 blocker = "inline-asm block-fill prelude (codegen-walls 6b): no msvc6 C spelling emits it"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:03:01+00:00"
-file = "src/Develop/Units/d2.v1/d2_CreateTutorialChapter2.c"
+updated_at = "2026-12-26T02:21:33+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch1_2.c"
 symbol = "_d2_CreateTutorialChapter2"
 kind = "FUNCTION"
 name = "d2_CreateTutorialChapter2"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d2_CreateTutorialChapter2.c"
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLDTL.0x005816f0".verification]
 source_hash = "ea1aca36b392910c072624e38ff5b20686aa8c972b3a0c2690c331a6f33bed0c"
@@ -933985,14 +934001,14 @@ size = 5386
 status = "RELOC"
 blocker = "inline __asm block-fill prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
 note = "Goal63 native mapping. Tutorial chapter3 task-graph construction. Allocates linked0x74-byte task records for CHAPTER_3_INTRO and steps1..10/outro, assigns callbacks and loads TUTORIAL_CHAPTER_3.sbf. On allocation failure it calls580cf0 on the partial chain. First allocation label FTInitChapter2Intro is inconsistent with the chapter3 graph and must not be copied as this function name. Evidence: 0x581e90 -> CHAPTER_3_INTRO. retain fcn_00581e20; role mapping only. Gold counterpart GOLD.0x00579830, supported by native/Kuna role comparison and diagnostic/resource anchors; structural score 99.997555 is supporting evidence, not bound-operand proof. See docs/naming_conventions.md (Goal63). No source provider, compilation verdict, storage owner or executable extent is claimed; SIZE retains the native inventory span."
-updated_by = "blocker"
-updated_at = "2026-12-24T18:52:04+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:21:33+00:00"
 name = "d2_CreateTutorialChapter3"
 file = "src/Develop/Units/d2.v1/d2_CreateTutorialChapter3.c"
 symbol = "_d2_CreateTutorialChapter3"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d2_CreateTutorialChapter3.c"
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLDTL.0x00581e20".verification]
 source_hash = "bcdd7a157f3e075a8cf868bee574a6b7017d97affe0d5dfcc11a14d822c59a30"
@@ -934039,13 +934055,13 @@ size = 1072
 status = "RELOC"
 blocker = "inline-asm block-fill prelude (codegen-walls 6b): no msvc6 C spelling emits it"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:03:01+00:00"
-file = "src/Develop/Units/d2.v1/d2_CreateTutorialChapter4.c"
+updated_at = "2026-12-26T02:21:59+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch4_5.c"
 symbol = "_d2_CreateTutorialChapter4"
 kind = "FUNCTION"
 name = "d2_CreateTutorialChapter4"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d2_CreateTutorialChapter4.c"
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLDTL.0x00583330".verification]
 source_hash = "351548937ddcd0813aa103728a1ea95d1264481fb8687434aa5ad5f560e98bc9"
@@ -934074,13 +934090,13 @@ size = 2209
 status = "RELOC"
 blocker = "inline-asm block-fill prelude (codegen-walls 6b): no msvc6 C spelling emits it"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:03:01+00:00"
-file = "src/Develop/Units/d2.v1/d2_CreateTutorialChapter5.c"
+updated_at = "2026-12-26T02:21:59+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch4_5.c"
 symbol = "_d2_CreateTutorialChapter5"
 kind = "FUNCTION"
 name = "d2_CreateTutorialChapter5"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d2_CreateTutorialChapter5.c"
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLDTL.0x00583760".verification]
 source_hash = "361e9aae56b1e08fc8cac7ea61c3337ac5edaacc7fd2e26f992fc18e35c0894d"
@@ -934109,13 +934125,13 @@ size = 186
 status = "RELOC"
 blocker = "inline-asm block-fill prelude (codegen-walls 6b): no msvc6 C spelling emits it"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:03:01+00:00"
-file = "src/Develop/Units/d2.v1/d2_InitTutorialMainOutro.c"
+updated_at = "2026-12-26T02:21:59+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch4_5.c"
 symbol = "_d2_InitTutorialMainOutro"
 kind = "FUNCTION"
 name = "d2_InitTutorialMainOutro"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d2_InitTutorialMainOutro.c"
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLDTL.0x00584010".verification]
 source_hash = "918fac0cc5e4b7adbdb3f0486e6d1a27a775ebf3e5824a7adbe8920c40d2e5bf"
@@ -934143,12 +934159,13 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 134
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_EvalCubicBezier2D.c"
+updated_at = "2026-12-26T02:21:59+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch4_5.c"
 symbol = "_d2_EvalCubicBezier2D"
 kind = "FUNCTION"
 name = "d2_EvalCubicBezier2D"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLDTL.0x005840d0".verification]
 source_hash = "01eb8d7b864ca84ef6efe25fe934418671a16de4265315c26331464ced0093cb"
@@ -934176,12 +934193,13 @@ measured_at = "2026-12-24T20:27:57+00:00"
 size = 968
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateTutorialArrow.c"
+updated_at = "2026-12-26T02:21:59+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch4_5.c"
 symbol = "_d2_UpdateTutorialArrow"
 name = "d2_UpdateTutorialArrow"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLDTL.0x00584160".verification]
 source_hash = "766c868c46a4abdefcc815b3da8b988417edcd349d5520a2cc3b8350adee11e5"
@@ -934221,12 +934239,13 @@ updated_by = "test"
 size = 168
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:33:22+00:00"
-file = "src/Develop/Units/d2.v1/d2_InitDefaultMenueProfile.c"
+updated_at = "2026-12-26T02:21:59+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch4_5.c"
 symbol = "_d2_InitDefaultMenueProfile"
 kind = "FUNCTION"
 name = "d2_InitDefaultMenueProfile"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLDTL.0x00584530".verification]
 source_hash = "635edefcbc3cad668047047047fbce195500fa6227c8e7ef236d344ec34020ea"
@@ -934254,12 +934273,13 @@ measured_at = "2026-12-24T20:27:57+00:00"
 size = 532
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
-file = "src/Develop/Units/d2.v1/d2_ChooseTutorial.c"
+updated_at = "2026-12-26T02:21:59+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch4_5.c"
 symbol = "_d2_ChooseTutorial"
 name = "d2_ChooseTutorial"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLDTL.0x005845e0".verification]
 source_hash = "cdb36877b976c4787f86b0c2521399a0a3eb5356f37a84e2bbe86ad9ac07b016"
@@ -934305,12 +934325,13 @@ updated_by = "test"
 size = 164
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_RenderTutorialDebugInfo.c"
+updated_at = "2026-12-26T02:21:59+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_ch4_5.c"
 symbol = "_d2_RenderTutorialDebugInfo"
 kind = "FUNCTION"
 name = "d2_RenderTutorialDebugInfo"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLDTL.0x00584800".verification]
 source_hash = "d9713d7b5a03b03e9b049363681ab45c57da391a642302197af458d4cd1b78c2"
@@ -1380483,70 +1380504,6 @@ evidence = "Gold 0x004b2ce0 compares RELOC 490/490 with this body; its native fi
 source_hash = "e25dfd87545f361eb8ea33bdc8e0d0c6ac2b7245014e15d31ea9104597f4cc8b"
 evidence = "The German GildeGold.exe body at 0x004b2ce0 equals Gold 0x004b2ce0 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x4b2d1a. The reviewed GOLD evidence for this definition applies. Rehashed 2026-12-21 after a formatting-only change."
 
-[source.definitions."src/Develop/Units/d2.v1/d2_CreateTutorialChapter1.c".d2_CreateTutorialChapter1.GOLD]
-source_hash = "0e39b1a6207aee0dd4f7b991eaac37ab3dbc0d76a5e8c3cb2075ac8c4d2e9676"
-evidence = "Native body inlines the alignment-prefixed memset as lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx; rep stosb/stosd/stosb, which MSVC 6 SP5 PP cannot emit from a C memset (docs/codegen-walls.md 6b); the __asm block reproduces that hand-written sequence"
-
-[source.definitions."src/Develop/Units/d2.v1/d2_CreateTutorialChapter1.c".d2_CreateTutorialChapter1.GOLDDETL]
-source_hash = "0e39b1a6207aee0dd4f7b991eaac37ab3dbc0d76a5e8c3cb2075ac8c4d2e9676"
-evidence = "Native body inlines the alignment-prefixed memset as lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx; rep stosb/stosd/stosb, which MSVC 6 SP5 PP cannot emit from a C memset (docs/codegen-walls.md 6b); the __asm block reproduces that hand-written sequence"
-
-[source.definitions."src/Develop/Units/d2.v1/d2_CreateTutorialChapter1.c".d2_CreateTutorialChapter1.GOLDTL]
-source_hash = "0e39b1a6207aee0dd4f7b991eaac37ab3dbc0d76a5e8c3cb2075ac8c4d2e9676"
-evidence = "Native body inlines the alignment-prefixed memset as lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx; rep stosb/stosd/stosb, which MSVC 6 SP5 PP cannot emit from a C memset (docs/codegen-walls.md 6b); the __asm block reproduces that hand-written sequence"
-
-[source.definitions."src/Develop/Units/d2.v1/d2_CreateTutorialChapter1.c".d2_CreateTutorialChapter1.GOLDDE]
-source_hash = "0e39b1a6207aee0dd4f7b991eaac37ab3dbc0d76a5e8c3cb2075ac8c4d2e9676"
-evidence = "The German GildeGold.exe body at 0x00578570 equals Gold 0x00578830 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x5785a8, 0x578651, 0x578715, 0x5787f6, 0x5788d4, 0x5789ac, 0x578a5f, 0x578b2b, 0x578bf7, 0x578cc3, 0x578da4. The reviewed GOLD evidence for this definition applies."
-
-[source.definitions."src/Develop/Units/d2.v1/d2_CreateTutorialChapter2.c".d2_CreateTutorialChapter2.GOLD]
-source_hash = "373d9c48fd83f25bea8b7e49013e3771bb92c51cad7c5372afd005241c6703f6"
-evidence = "Native body inlines the alignment-prefixed memset as lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx; rep stosb/stosd/stosb, which MSVC 6 SP5 PP cannot emit from a C memset (docs/codegen-walls.md 6b); the __asm block reproduces that hand-written sequence. Reviewed 2026-12-16. All nine fills from 0x57912e to 0x57978e retain the same inline EDI and EBX reloads, LEA alignment, three REP passes and residual count as the other two editions. The callback edits leave the fills unchanged. Rechecked 2026-12-17 after the GOLDDETL rename, formatting and the Gold duplicate merges: no __asm instruction changed."
-
-[source.definitions."src/Develop/Units/d2.v1/d2_CreateTutorialChapter2.c".d2_CreateTutorialChapter2.GOLDDETL]
-source_hash = "373d9c48fd83f25bea8b7e49013e3771bb92c51cad7c5372afd005241c6703f6"
-evidence = "Native body inlines the alignment-prefixed memset as lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx; rep stosb/stosd/stosb, which MSVC 6 SP5 PP cannot emit from a C memset (docs/codegen-walls.md 6b); the __asm block reproduces that hand-written sequence. Reviewed 2026-12-16. All nine fills from 0x56748e to 0x567aee retain the same inline EDI and EBX reloads, LEA alignment, three REP passes and residual count as the other two editions. The callback edits leave the fills unchanged. Rechecked 2026-12-17 after the GOLDDETL rename, formatting and the Gold duplicate merges: no __asm instruction changed."
-
-[source.definitions."src/Develop/Units/d2.v1/d2_CreateTutorialChapter2.c".d2_CreateTutorialChapter2.GOLDTL]
-source_hash = "373d9c48fd83f25bea8b7e49013e3771bb92c51cad7c5372afd005241c6703f6"
-evidence = "Native body inlines the alignment-prefixed memset as lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx; rep stosb/stosd/stosb, which MSVC 6 SP5 PP cannot emit from a C memset (docs/codegen-walls.md 6b); the __asm block reproduces that hand-written sequence. Reviewed 2026-12-16. All nine fills from 0x58171e to 0x581d7e retain the same inline EDI and EBX reloads, LEA alignment, three REP passes and residual count as the other two editions. The callback edits leave the fills unchanged. Rechecked 2026-12-17 after the GOLDDE to GOLDDETL rename and formatting: only module names, preprocessor guards, comments and inline qualifier order changed; no __asm instruction changed."
-
-[source.definitions."src/Develop/Units/d2.v1/d2_CreateTutorialChapter2.c".d2_CreateTutorialChapter2.GOLDDE]
-source_hash = "373d9c48fd83f25bea8b7e49013e3771bb92c51cad7c5372afd005241c6703f6"
-evidence = "The German GildeGold.exe body at 0x00578e40 equals Gold 0x00579100 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x578e76, 0x578f22, 0x578fee, 0x5790be, 0x57918e, 0x57925e, 0x579332, 0x579406, 0x5794d6. The reviewed GOLD evidence for this definition applies."
-
-[source.definitions."src/Develop/Units/d2.v1/d2_CreateTutorialChapter4.c".d2_CreateTutorialChapter4.GOLD]
-source_hash = "66588520e99199d960a9a22698c4eeecd520afd3d135fd6696944b440a4af734"
-evidence = "Native body inlines the alignment-prefixed memset as lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx; rep stosb/stosd/stosb, which MSVC 6 SP5 PP cannot emit from a C memset (docs/codegen-walls.md 6b); the __asm block reproduces that hand-written sequence"
-
-[source.definitions."src/Develop/Units/d2.v1/d2_CreateTutorialChapter4.c".d2_CreateTutorialChapter4.GOLDDETL]
-source_hash = "66588520e99199d960a9a22698c4eeecd520afd3d135fd6696944b440a4af734"
-evidence = "Native body inlines the alignment-prefixed memset as lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx; rep stosb/stosd/stosb, which MSVC 6 SP5 PP cannot emit from a C memset (docs/codegen-walls.md 6b); the __asm block reproduces that hand-written sequence"
-
-[source.definitions."src/Develop/Units/d2.v1/d2_CreateTutorialChapter4.c".d2_CreateTutorialChapter4.GOLDTL]
-source_hash = "66588520e99199d960a9a22698c4eeecd520afd3d135fd6696944b440a4af734"
-evidence = "Native body inlines the alignment-prefixed memset as lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx; rep stosb/stosd/stosb, which MSVC 6 SP5 PP cannot emit from a C memset (docs/codegen-walls.md 6b); the __asm block reproduces that hand-written sequence"
-
-[source.definitions."src/Develop/Units/d2.v1/d2_CreateTutorialChapter4.c".d2_CreateTutorialChapter4.GOLDDE]
-source_hash = "66588520e99199d960a9a22698c4eeecd520afd3d135fd6696944b440a4af734"
-evidence = "The German GildeGold.exe body at 0x0057aa80 equals Gold 0x0057ad40 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x57aab6, 0x57ab63, 0x57ac44, 0x57ad25, 0x57ae17. The reviewed GOLD evidence for this definition applies."
-
-[source.definitions."src/Develop/Units/d2.v1/d2_InitTutorialMainIntro.c".d2_InitTutorialMainIntro.GOLD]
-source_hash = "cae4747a95a1fe4a78427a1a2a544d7299df90e83d71c9652a90fbbe164f3593"
-evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x5787a2. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
-
-[source.definitions."src/Develop/Units/d2.v1/d2_InitTutorialMainIntro.c".d2_InitTutorialMainIntro.GOLDDE]
-source_hash = "cae4747a95a1fe4a78427a1a2a544d7299df90e83d71c9652a90fbbe164f3593"
-evidence = "The German GildeGold.exe body at 0x005784a0 equals Gold 0x00578760 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x5784e2. The reviewed GOLD evidence for this definition applies."
-
-[source.definitions."src/Develop/Units/d2.v1/d2_InitTutorialMainOutro.c".d2_InitTutorialMainOutro.GOLD]
-source_hash = "cd9a4e98ec7412621e327b965e81b9097f4bc9491c5d1264d0568472cf67034d"
-evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x57ba52. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
-
-[source.definitions."src/Develop/Units/d2.v1/d2_InitTutorialMainOutro.c".d2_InitTutorialMainOutro.GOLDDE]
-source_hash = "cd9a4e98ec7412621e327b965e81b9097f4bc9491c5d1264d0568472cf67034d"
-evidence = "The German GildeGold.exe body at 0x0057b750 equals Gold 0x0057ba10 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x57b792. The reviewed GOLD evidence for this definition applies."
-
 [source.definitions."src/Develop/DieGildeAddOn/game/ai_MeisterTradeFernEinkauf.c".ai_MeisterTradeFernEinkauf.GOLDDE]
 source_hash = "cf557b2263a869a4be8b29004e0e60237afb57f77054323fd7d090e54834ff24"
 evidence = "Native GOLDDE 0x48d07f is the conditional bare INT3 debug trap (count above 3) that the source's assertion branch emits; VC6 needs __asm { int 3 } for it. No other assembly in the body."
@@ -1381982,6 +1381939,70 @@ evidence = "Inference: very likely original inline assembly at the reviewed nati
 [source.definitions."src/Develop/DieGildeAddOn/game/hst_event_handlers.c".hst_TriggerDueEvent.GOLDDE]
 source_hash = "443b329cd88d9918b0bd2646e9e5d685be8a5eac6e0b227549059cf3f064aa38"
 evidence = "The German GildeGold.exe body at 0x004b1a20 equals Gold 0x004b1a20 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX copy/fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x4b1a6a, 0x4b1aa7, 0x4b1ad6. The reviewed GOLD evidence for this definition applies."
+
+[source.definitions."src/Develop/Units/d2.v1/d2_tutorial_ch1_2.c".d2_CreateTutorialChapter1.GOLDTL]
+source_hash = "0e39b1a6207aee0dd4f7b991eaac37ab3dbc0d76a5e8c3cb2075ac8c4d2e9676"
+evidence = "Native body inlines the alignment-prefixed memset as lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx; rep stosb/stosd/stosb, which MSVC 6 SP5 PP cannot emit from a C memset (docs/codegen-walls.md 6b); the __asm block reproduces that hand-written sequence"
+
+[source.definitions."src/Develop/Units/d2.v1/d2_tutorial_ch1_2.c".d2_CreateTutorialChapter1.GOLD]
+source_hash = "0e39b1a6207aee0dd4f7b991eaac37ab3dbc0d76a5e8c3cb2075ac8c4d2e9676"
+evidence = "Native body inlines the alignment-prefixed memset as lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx; rep stosb/stosd/stosb, which MSVC 6 SP5 PP cannot emit from a C memset (docs/codegen-walls.md 6b); the __asm block reproduces that hand-written sequence"
+
+[source.definitions."src/Develop/Units/d2.v1/d2_tutorial_ch1_2.c".d2_CreateTutorialChapter1.GOLDDE]
+source_hash = "0e39b1a6207aee0dd4f7b991eaac37ab3dbc0d76a5e8c3cb2075ac8c4d2e9676"
+evidence = "The German GildeGold.exe body at 0x00578570 equals Gold 0x00578830 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x5785a8, 0x578651, 0x578715, 0x5787f6, 0x5788d4, 0x5789ac, 0x578a5f, 0x578b2b, 0x578bf7, 0x578cc3, 0x578da4. The reviewed GOLD evidence for this definition applies."
+
+[source.definitions."src/Develop/Units/d2.v1/d2_tutorial_ch1_2.c".d2_CreateTutorialChapter1.GOLDDETL]
+source_hash = "0e39b1a6207aee0dd4f7b991eaac37ab3dbc0d76a5e8c3cb2075ac8c4d2e9676"
+evidence = "Native body inlines the alignment-prefixed memset as lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx; rep stosb/stosd/stosb, which MSVC 6 SP5 PP cannot emit from a C memset (docs/codegen-walls.md 6b); the __asm block reproduces that hand-written sequence"
+
+[source.definitions."src/Develop/Units/d2.v1/d2_tutorial_ch1_2.c".d2_CreateTutorialChapter2.GOLDTL]
+source_hash = "373d9c48fd83f25bea8b7e49013e3771bb92c51cad7c5372afd005241c6703f6"
+evidence = "Native body inlines the alignment-prefixed memset as lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx; rep stosb/stosd/stosb, which MSVC 6 SP5 PP cannot emit from a C memset (docs/codegen-walls.md 6b); the __asm block reproduces that hand-written sequence. Reviewed 2026-12-16. All nine fills from 0x58171e to 0x581d7e retain the same inline EDI and EBX reloads, LEA alignment, three REP passes and residual count as the other two editions. The callback edits leave the fills unchanged. Rechecked 2026-12-17 after the GOLDDE to GOLDDETL rename and formatting: only module names, preprocessor guards, comments and inline qualifier order changed; no __asm instruction changed."
+
+[source.definitions."src/Develop/Units/d2.v1/d2_tutorial_ch1_2.c".d2_CreateTutorialChapter2.GOLD]
+source_hash = "373d9c48fd83f25bea8b7e49013e3771bb92c51cad7c5372afd005241c6703f6"
+evidence = "Native body inlines the alignment-prefixed memset as lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx; rep stosb/stosd/stosb, which MSVC 6 SP5 PP cannot emit from a C memset (docs/codegen-walls.md 6b); the __asm block reproduces that hand-written sequence. Reviewed 2026-12-16. All nine fills from 0x57912e to 0x57978e retain the same inline EDI and EBX reloads, LEA alignment, three REP passes and residual count as the other two editions. The callback edits leave the fills unchanged. Rechecked 2026-12-17 after the GOLDDETL rename, formatting and the Gold duplicate merges: no __asm instruction changed."
+
+[source.definitions."src/Develop/Units/d2.v1/d2_tutorial_ch1_2.c".d2_CreateTutorialChapter2.GOLDDE]
+source_hash = "373d9c48fd83f25bea8b7e49013e3771bb92c51cad7c5372afd005241c6703f6"
+evidence = "The German GildeGold.exe body at 0x00578e40 equals Gold 0x00579100 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x578e76, 0x578f22, 0x578fee, 0x5790be, 0x57918e, 0x57925e, 0x579332, 0x579406, 0x5794d6. The reviewed GOLD evidence for this definition applies."
+
+[source.definitions."src/Develop/Units/d2.v1/d2_tutorial_ch1_2.c".d2_CreateTutorialChapter2.GOLDDETL]
+source_hash = "373d9c48fd83f25bea8b7e49013e3771bb92c51cad7c5372afd005241c6703f6"
+evidence = "Native body inlines the alignment-prefixed memset as lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx; rep stosb/stosd/stosb, which MSVC 6 SP5 PP cannot emit from a C memset (docs/codegen-walls.md 6b); the __asm block reproduces that hand-written sequence. Reviewed 2026-12-16. All nine fills from 0x56748e to 0x567aee retain the same inline EDI and EBX reloads, LEA alignment, three REP passes and residual count as the other two editions. The callback edits leave the fills unchanged. Rechecked 2026-12-17 after the GOLDDETL rename, formatting and the Gold duplicate merges: no __asm instruction changed."
+
+[source.definitions."src/Develop/Units/d2.v1/d2_tutorial_ch1_2.c".d2_InitTutorialMainIntro.GOLD]
+source_hash = "cae4747a95a1fe4a78427a1a2a544d7299df90e83d71c9652a90fbbe164f3593"
+evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x5787a2. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
+
+[source.definitions."src/Develop/Units/d2.v1/d2_tutorial_ch1_2.c".d2_InitTutorialMainIntro.GOLDDE]
+source_hash = "cae4747a95a1fe4a78427a1a2a544d7299df90e83d71c9652a90fbbe164f3593"
+evidence = "The German GildeGold.exe body at 0x005784a0 equals Gold 0x00578760 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x5784e2. The reviewed GOLD evidence for this definition applies."
+
+[source.definitions."src/Develop/Units/d2.v1/d2_tutorial_ch4_5.c".d2_CreateTutorialChapter4.GOLD]
+source_hash = "66588520e99199d960a9a22698c4eeecd520afd3d135fd6696944b440a4af734"
+evidence = "Native body inlines the alignment-prefixed memset as lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx; rep stosb/stosd/stosb, which MSVC 6 SP5 PP cannot emit from a C memset (docs/codegen-walls.md 6b); the __asm block reproduces that hand-written sequence"
+
+[source.definitions."src/Develop/Units/d2.v1/d2_tutorial_ch4_5.c".d2_CreateTutorialChapter4.GOLDDETL]
+source_hash = "66588520e99199d960a9a22698c4eeecd520afd3d135fd6696944b440a4af734"
+evidence = "Native body inlines the alignment-prefixed memset as lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx; rep stosb/stosd/stosb, which MSVC 6 SP5 PP cannot emit from a C memset (docs/codegen-walls.md 6b); the __asm block reproduces that hand-written sequence"
+
+[source.definitions."src/Develop/Units/d2.v1/d2_tutorial_ch4_5.c".d2_CreateTutorialChapter4.GOLDTL]
+source_hash = "66588520e99199d960a9a22698c4eeecd520afd3d135fd6696944b440a4af734"
+evidence = "Native body inlines the alignment-prefixed memset as lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx; rep stosb/stosd/stosb, which MSVC 6 SP5 PP cannot emit from a C memset (docs/codegen-walls.md 6b); the __asm block reproduces that hand-written sequence"
+
+[source.definitions."src/Develop/Units/d2.v1/d2_tutorial_ch4_5.c".d2_CreateTutorialChapter4.GOLDDE]
+source_hash = "66588520e99199d960a9a22698c4eeecd520afd3d135fd6696944b440a4af734"
+evidence = "The German GildeGold.exe body at 0x0057aa80 equals Gold 0x0057ad40 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x57aab6, 0x57ab63, 0x57ac44, 0x57ad25, 0x57ae17. The reviewed GOLD evidence for this definition applies."
+
+[source.definitions."src/Develop/Units/d2.v1/d2_tutorial_ch4_5.c".d2_InitTutorialMainOutro.GOLD]
+source_hash = "cd9a4e98ec7412621e327b965e81b9097f4bc9491c5d1264d0568472cf67034d"
+evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x57ba52. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
+
+[source.definitions."src/Develop/Units/d2.v1/d2_tutorial_ch4_5.c".d2_InitTutorialMainOutro.GOLDDE]
+source_hash = "cd9a4e98ec7412621e327b965e81b9097f4bc9491c5d1264d0568472cf67034d"
+evidence = "The German GildeGold.exe body at 0x0057b750 equals Gold 0x0057ba10 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x57b792. The reviewed GOLD evidence for this definition applies."
 
 [source.files."src/crt_region/data_restore.c".SERVER]
 purpose = "Historical raw .data gap blob for the retired postlink experiment; excluded from the current server build."
