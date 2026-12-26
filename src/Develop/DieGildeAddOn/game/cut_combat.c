@@ -46,7 +46,7 @@
 /* clang-format on */
 
 #if defined(REBREW_GOLD)
-#include "Develop/Units/d3/d3_object_view_gold.h"
+#include "Develop/Units/d3/d3_object_view.h"
 typedef D3_OBJECT_VIEW_GOLD SCENE_OBJECT_VIEW;
 typedef D3_OBJECT_VIEW_GOLD COMBAT_OBJECT_VIEW;
 #define SCENE_PICK_MASK pick_mask
@@ -55,7 +55,7 @@ typedef D3_OBJECT_VIEW_GOLD COMBAT_OBJECT_VIEW;
 #define SCENE_TINT_BIT 2
 #define COMBAT_ACCEPT_ACTION 0
 #else
-#include "Develop/Units/d3/d3_object_view_tl.h"
+#include "Develop/Units/d3/d3_object_view.h"
 typedef D3_OBJECT_VIEW_TL SCENE_OBJECT_VIEW;
 typedef D3_OBJECT_VIEW_TL COMBAT_OBJECT_VIEW;
 #define SCENE_PICK_MASK pick_mask.s32

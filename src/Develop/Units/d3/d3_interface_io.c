@@ -4,8 +4,8 @@
 #include <string.h>
 #include "Develop/Units/d3/object_kinds.h"
 #include "Develop/Units/vfs/vfs.h"
-#include "Develop/Units/d3/d3_floor_gold.h"
-#include "Develop/Units/d3/d3_floor_tl.h"
+#include "Develop/Units/d3/d3_floor.h"
+#include "Develop/Units/d3/d3_floor.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/client_lighting.h"
@@ -937,7 +937,7 @@ void d3_SaveScene(const char* name, void* stream)
 	*(int*) (RD_LIGHTS(object) + (dst) + 0x08) = *(int*) (RD_LIGHTS(object) + (src) + 0x08);
 
 #if defined(REBREW_GOLD)
-#include "Develop/Units/d3/d3_object_view_gold.h"
+#include "Develop/Units/d3/d3_object_view.h"
 int vfs_ReadByte(void* stream, void* dst);
 int vfs_ReadDword(void* stream, void* dst);
 void vfs_ReadVec3(void* stream, void* dst);
@@ -1332,7 +1332,7 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 	return object;
 }
 #else
-#include "Develop/Units/d3/d3_object_view_tl.h"
+#include "Develop/Units/d3/d3_object_view.h"
 void ReportMessage(const char* msg);
 void d3_SetNodePosition(char* object, void* vector);
 void d3_SetObjectRotation(char* object, void* vector);

@@ -47,7 +47,7 @@
 #include "Develop/Units/Msx/msx.h"
 #include "Develop/Units/vfs/txt_text_entries.h"
 #include "Develop/DieGildeAddOn/game/client_placement.h"
-#include "Develop/Units/d3/d3_object_view_tl.h"
+#include "Develop/Units/d3/d3_object_view.h"
 #include "Develop/DieGildeAddOn/game/plant_record.h"
 #include "Develop/Units/d2.v1/d2_win.h"
 #include "Develop/Units/d2.v1/d2_training_rows.h"

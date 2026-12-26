@@ -6823,10 +6823,10 @@ void ch_RunWalkToRandomDummy(char* ev)
 
 /* --- ch_QueueWalkToDummyRotate.c --- */
 #ifdef REBREW_GOLD
-#include "Develop/Units/d3/d3_object_view_gold.h"
+#include "Develop/Units/d3/d3_object_view.h"
 #define SCENE_CONTEXT(object) (((D3_OBJECT_VIEW_GOLD*) (object))->f_208)
 #else
-#include "Develop/Units/d3/d3_object_view_tl.h"
+#include "Develop/Units/d3/d3_object_view.h"
 #define SCENE_CONTEXT(object) (((D3_OBJECT_VIEW_TL*) (object))->f_20c.p)
 #endif
 

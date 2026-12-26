@@ -19,7 +19,7 @@
 #include "Develop/DieGildeAddOn/game/client_straftat.h"
 #include "Develop/DieGildeAddOn/game/game_law.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
-#include "Develop/Units/d3/d3_object_view_tl.h"
+#include "Develop/Units/d3/d3_object_view.h"
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 #include "Develop/Units/d3/client_scene_loader.h"
 #include "Develop/DieGildeAddOn/game/ch_action_record.h"
@@ -2996,10 +2996,10 @@ int cut_TriggerUnitCollapse(char* e)
 
 /* --- gm_CheckDuelKnockout.c --- */
 #if defined(REBREW_GOLD)
-#include "Develop/Units/d3/d3_object_view_gold.h"
+#include "Develop/Units/d3/d3_object_view.h"
 typedef D3_OBJECT_VIEW_GOLD COMBAT_OBJECT_VIEW;
 #else
-#include "Develop/Units/d3/d3_object_view_tl.h"
+#include "Develop/Units/d3/d3_object_view.h"
 typedef D3_OBJECT_VIEW_TL COMBAT_OBJECT_VIEW;
 #endif
 
@@ -5807,13 +5807,13 @@ void d3_FinalizeLodDebugInfoNoop(void)
 /* --- cut_StartSceneCutscene.c --- */
 #ifdef REBREW_GOLD
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
-#include "Develop/Units/d3/d3_floor_gold.h"
+#include "Develop/Units/d3/d3_floor.h"
 #define CUT_FLOOR D3_FLOOR_GOLD
 #define FLOOR_FLAGS renderFlags.u8
 #define CUT_BACK_SURFACE (*(int*) &d2_GoldUiDrawingSurface)
 void d3_SetFloorTextureResolution(unsigned int resolution);
 #else
-#include "Develop/Units/d3/d3_floor_tl.h"
+#include "Develop/Units/d3/d3_floor.h"
 #define CUT_FLOOR D3_FLOOR_TL
 #define FLOOR_FLAGS renderFlags
 #endif

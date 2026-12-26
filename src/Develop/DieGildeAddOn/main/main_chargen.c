@@ -26,7 +26,7 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/vfs/txt_text_ids.h"
 #ifndef REBREW_GOLD
-#include "Develop/Units/d3/d3_object_view_tl.h"
+#include "Develop/Units/d3/d3_object_view.h"
 #include "Develop/Units/vfs/txt_text_entries.h"
 #endif
 #include "Develop/Units/vfs/vfs.h"

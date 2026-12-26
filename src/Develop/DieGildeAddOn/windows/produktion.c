@@ -46,9 +46,9 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 
 #if defined(REBREW_GOLD)
-#include "Develop/Units/d3/d3_object_view_gold.h"
+#include "Develop/Units/d3/d3_object_view.h"
 #else
-#include "Develop/Units/d3/d3_object_view_tl.h"
+#include "Develop/Units/d3/d3_object_view.h"
 #endif
 #include "Develop/Units/d3/client_scene_transform.h"
 #include <math.h>

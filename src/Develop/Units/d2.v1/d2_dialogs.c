@@ -5859,7 +5859,7 @@ void d2_IgnoreLawTargetEvent(void)
 
 /* --- d3_ShowMapTableTowerMarkers.c --- */
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#include "Develop/Units/d3/d3_object_view_tl.h"
+#include "Develop/Units/d3/d3_object_view.h"
 typedef struct {
 	char pad[0x40];
 	int a;

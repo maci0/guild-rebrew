@@ -25,8 +25,8 @@
 #include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include "Develop/Units/d3/d3_object_view_gold.h"
-#include "Develop/Units/d3/d3_object_view_tl.h"
+#include "Develop/Units/d3/d3_object_view.h"
+#include "Develop/Units/d3/d3_object_view.h"
 /* clang-format on */
 
 typedef struct D3_ANIM_KEYFRAME {

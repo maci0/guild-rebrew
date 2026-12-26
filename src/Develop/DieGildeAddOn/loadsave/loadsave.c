@@ -4181,10 +4181,10 @@ Figure* ls_ReadCharacterRecord(void* stream)
 }
 
 #if defined(REBREW_GOLD)
-#include "Develop/Units/d3/d3_object_view_gold.h"
+#include "Develop/Units/d3/d3_object_view.h"
 typedef D3_OBJECT_VIEW_GOLD SCENE_OBJECT_VIEW;
 #else
-#include "Develop/Units/d3/d3_object_view_tl.h"
+#include "Develop/Units/d3/d3_object_view.h"
 typedef D3_OBJECT_VIEW_TL SCENE_OBJECT_VIEW;
 #endif
 #include "Develop/DieGildeAddOn/game/object_instance.h"

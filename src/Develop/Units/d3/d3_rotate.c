@@ -2,8 +2,8 @@
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/Units/d3/client_scene_transform.h"
 #include "Develop/Units/d3/d3_object.h"
-#include "Develop/Units/d3/d3_object_view_gold.h"
-#include "Develop/Units/d3/d3_object_view_tl.h"
+#include "Develop/Units/d3/d3_object_view.h"
+#include "Develop/Units/d3/d3_object_view.h"
 #include <math.h>
 /* clang-format on */
 

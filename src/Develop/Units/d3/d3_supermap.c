@@ -7,9 +7,9 @@
 #include "Develop/Units/d3/d3sm_map_record.h"
 
 #if defined(REBREW_GOLD)
-#include "Develop/Units/d3/d3_floor_gold.h"
+#include "Develop/Units/d3/d3_floor.h"
 #else
-#include "Develop/Units/d3/d3_floor_tl.h"
+#include "Develop/Units/d3/d3_floor.h"
 #include "Develop/Units/d3/d3_camera.h"
 #endif
 #include "Develop/Units/d3/d3_triangle_neighbors.h"

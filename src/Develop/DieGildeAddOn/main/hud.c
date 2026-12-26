@@ -35,7 +35,7 @@
 #include "Develop/Units/d3/d3_scene_visit.h"
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
-#include "Develop/Units/d3/d3_object_view_tl.h"
+#include "Develop/Units/d3/d3_object_view.h"
 #include <stdlib.h>
 #include "Develop/Units/d3/d3_animation.h"
 #include "Develop/DieGildeAddOn/game/client_game_tables.h"
@@ -62,7 +62,7 @@
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 #include "Develop/Units/Msx/msx.h"
 #include "Develop/Units/d2.v1/d2_book_record.h"
-#include "Develop/Units/d3/d3_object_view_gold.h"
+#include "Develop/Units/d3/d3_object_view.h"
 #ifdef REBREW_GOLD
 #include "Develop/Units/d2.v1/d2_gui_legacy.h"
 #include "Develop/Units/d2.v1/d2_window.h"

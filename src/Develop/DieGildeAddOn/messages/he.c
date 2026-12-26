@@ -6,7 +6,7 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 
 #if defined(REBREW_GOLD)
-#include "Develop/Units/d3/d3_object_view_gold.h"
+#include "Develop/Units/d3/d3_object_view.h"
 #endif
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include <stdio.h>

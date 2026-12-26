@@ -3,7 +3,7 @@
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/Units/d3/d3_d3d_device.h"
 #include "Develop/Units/d3/d3_object.h"
-#include "Develop/Units/d3/d3_object_view_tl.h"
+#include "Develop/Units/d3/d3_object_view.h"
 #include "Develop/Units/vfs/vfs.h"
 
 #include <math.h>

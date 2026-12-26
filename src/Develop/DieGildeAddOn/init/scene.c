@@ -10,8 +10,8 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/Units/d3/client_lighting.h"
-#include "Develop/Units/d3/d3_floor_gold.h"
-#include "Develop/Units/d3/d3_floor_tl.h"
+#include "Develop/Units/d3/d3_floor.h"
+#include "Develop/Units/d3/d3_floor.h"
 #include <string.h>
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/vfs/txt_text_ids.h"
@@ -39,7 +39,7 @@
 #include "Develop/Units/vfs/vfs.h"
 
 #if !defined(REBREW_GOLD)
-#include "Develop/Units/d3/d3_object_view_tl.h"
+#include "Develop/Units/d3/d3_object_view.h"
 #include "Develop/DieGildeAddOn/game/client_timer.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 #endif
