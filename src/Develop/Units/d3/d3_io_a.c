@@ -560,8 +560,6 @@ void d3_ParseMatUvwRotate(int unused, int ctx)
 	*(float*) (base + *(int*) (ctx + 8) * 0xe0 + 0xdc) = value;
 }
 
-char str_d3_io_a_AGIMaterialBuffer[] = "d3_io_a:AGIMaterialBuffer";
-
 /* ADDRESS: GOLD 0x0044eb20 */
 /* ADDRESS: GOLDTL 0x0044d390 */
 /* ADDRESS: GOLDDETL 0x00443140 */
@@ -574,7 +572,7 @@ void d3_io_a_AllocateMaterialBuffer(int unused, char* s)
 	*(int*) (s + 0xc) = n;
 	*(int*) (s + 8) = 0;
 	if (n > 0) {
-		*(void**) (s + 0x10) = m_alloc(n * 0xe0, str_d3_io_a_AGIMaterialBuffer);
+		*(void**) (s + 0x10) = m_alloc(n * 0xe0, "d3_io_a:AGIMaterialBuffer");
 	}
 }
 
@@ -671,8 +669,6 @@ void d3_InitAGIPointBuffer(int unused, char* s)
 	}
 }
 
-char d3_AgiPolyBufferTag[] = "d3_io_a:AGIPolyBuffer";
-
 /* ADDRESS: GOLD 0x0044ed30 */
 /* ADDRESS: GOLDTL 0x0044d5f0 */
 /* ADDRESS: GOLDDETL 0x00443380 */
@@ -686,7 +682,7 @@ void d3_InitAGIPolyBuffer(int unused, char* s)
 	if (n > 0 && *(void**) (s + 0x20) == 0) {
 		*(int*) (s + 0x18) = 0;
 		*(int*) (s + 0x1c) = 0;
-		*(void**) (s + 0x20) = m_alloc(0xe0000, d3_AgiPolyBufferTag);
+		*(void**) (s + 0x20) = m_alloc(0xe0000, "d3_io_a:AGIPolyBuffer");
 	}
 }
 
