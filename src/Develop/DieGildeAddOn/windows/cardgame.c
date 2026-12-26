@@ -192,9 +192,12 @@ extern int g_14673a0;
 int d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
 void d2_ShowPokerHandsDialog(void);
 
+#pragma data_seg(".data")
 int d2_CardGameFormId = -1;
 int d2_CardGameButtonIds[5] = {0, 0, 0, 0, 0};
 int d2_CardGameBetGaugeId = 0;
+CARD_ROW_WIN d2_CardGameRowWindows[3] = {0};
+#pragma data_seg()
 CARD_GAME d2_CardGameState;
 
 int d2_CardGameAnte;

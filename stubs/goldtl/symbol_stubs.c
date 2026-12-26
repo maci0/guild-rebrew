@@ -3,10 +3,3 @@
  * These are NOT part of the Rebrew matching pipeline - rebrew test
  * compiles individual files and does not use this file.
  */
-
-/* Global variable stubs */
-const float flt_0_0 = 0.0f;
-int d2_CardGameRowWindows[7] = {0};
-
-/* Special forwarding stubs */
-int ch_MorphFrameValue = -1;

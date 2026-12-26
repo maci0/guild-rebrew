@@ -12,7 +12,3 @@
 unsigned char d2_DirectDrawModeFlag = 1;
 int d2_PixelFormatCode = 655;
 #endif
-
-#ifdef REBREW_GOLDDETL
-int ch_MorphFrameValue = -1;
-#endif

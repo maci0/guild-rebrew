@@ -4983,12 +4983,11 @@ extern float d3_UnitAxisVectors[3];
 
 void d3_TransformDirection(char* node, float* in, float* out);
 
-static const double dbl_11pi_over_8 = 4.319690018892288;
 /* ADDRESS: GOLDTL 0x005bd970 */
 int d3_CollectMapLandmarkNodes(char* node, char* entries)
 {
 	float transformed_unit_axis[4];
-	double angle;
+	float angle;
 
 	if (strstr(node, "ob_BRUECKE_FLUSS") != 0) {
 		d3_TransformDirection(node, d3_UnitAxisVectors, transformed_unit_axis);
@@ -5015,7 +5014,7 @@ int d3_CollectMapLandmarkNodes(char* node, char* entries)
 		if (angle >= 4.319690018892288 && angle < 5.1050882041454315) {
 			*(int*) (entries + 0x200 + *(int*) (entries + 0x400) * 4) = 0x1c;
 		}
-		if (angle >= dbl_11pi_over_8 && angle < 5.890486389398575) {
+		if (angle >= 4.319690018892288 && angle < 5.890486389398575) {
 			*(int*) (entries + 0x200 + *(int*) (entries + 0x400) * 4) = 0x1c;
 		}
 		if (angle >= 5.890486389398575 && angle <= 6.2831854820251465) {

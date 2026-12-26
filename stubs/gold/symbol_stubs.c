@@ -25,7 +25,6 @@ unsigned char srv_ConnectionSlots[22566276] = {0};
 /* String literal globals */
 
 /* Special forwarding stubs */
-int ch_MorphFrameValue = -1;
 
 /* Placeholder for gm_SlotTableKindView. Comparison capacity, not an image owner. */
 

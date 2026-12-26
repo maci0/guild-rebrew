@@ -14,11 +14,9 @@ __declspec(selectany) const double gm_InitialExtraTraitBias = 2.0;
 __declspec(selectany) const float gm_CharacterStatScale = 252.0f;
 
 __declspec(selectany) const float g_const_neg_1_0 = -1.0f;
-#endif
 
 __declspec(selectany) const float g_const_0_0 = 0.0f;
 
-#if defined(REBREW_SERVER)
 __declspec(selectany) const double gm_InitialAttributeScale = 0.001;
 
 __declspec(selectany) const float gm_CannonShotParameters[5][3] = {

@@ -16893,7 +16893,7 @@ float gm_CalcBuildingProductivity(unsigned char* buildingData, int countArg, int
 	avg = 0.0f;
 	i = 0;
 	count = 0;
-	sum = g_const_0_0;
+	sum = 0.0f;
 	bonus = 0.0f;
 	typePrototype = (char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(int) *buildingData];
 	a = gm_GetBuildingTechEffect(buildingData, 1, 1) * 0.01 + 1.0;

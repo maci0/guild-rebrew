@@ -15,7 +15,6 @@ VAR _flt_0_0, 0x6157c8
 VAR _g_6628a8, 0x6157c8
 VAR _dbl_0_0, 0x615870
 VAR _g_dbl_662950, 0x615870
-VAR _d2_CardGameRowWindows, 0x65708c
 VAR _ch_UpdateTime, 0x65ef44
 VAR _d3snd_FootstepSampleBank, 0x65ef4c
 VAR _ch_FootstepVoicesThisFrame, 0x65ef50
