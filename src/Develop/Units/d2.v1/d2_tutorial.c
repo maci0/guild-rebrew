@@ -22,8 +22,6 @@ int* d2_CreateTutorialChapter5(void);
 
 extern int d2_CompletedTutorialFlags[5];
 extern pagefn d2_TutorialChapterInitFns[5];
-extern char* d2_TutorialExecStateNames[13];
-extern char* d2_TutorialAnimStateNames[5];
 
 void d2_SetForm(int, int);
 int io_AppendText(char*, ...);

@@ -67,7 +67,6 @@ Mat* __stdcall D3DXMatrixInverse(Mat*, float*, Mat*);
 Mat* __stdcall D3DXMatrixTranspose(Mat*, Mat*);
 Plane* __stdcall D3DXPlaneTransform(Plane*, Plane*, Mat*);
 Plane* __stdcall D3DXMatrixReflect(void*, Plane*);
-char d3_VisitRenderSceneNode(char* e, void* parent);
 void d3_VisitSceneObjects(int scene, int node, int flags, char (*callback)(char*, void*), void* context);
 
 struct D3MeshObject {

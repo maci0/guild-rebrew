@@ -21,8 +21,6 @@ void d2_SelectFont(int);
 unsigned char d3_GetObjectScreenRect(char*, int*);
 void d2_DrawWordWrappedText(int, int, int, int, int, char*, int);
 
-void d2_SelectFont(int);
-void d2_DrawWordWrappedText(int, int, int, int, int, char*, int);
 void d2_AddDirtyRect(int, int, int, int);
 
 /* ADDRESS: GOLD 0x0052cf20 */

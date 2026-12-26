@@ -22,8 +22,6 @@ typedef struct {
 	int x34;
 } Item;
 
-extern char* txt_TextEntries[];
-extern int d2_CurrentWindowId;
 extern short g_f8f128[];
 extern char g_f8f368[];
 extern int g_f8f384[];

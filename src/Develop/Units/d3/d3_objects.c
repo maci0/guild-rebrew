@@ -4194,12 +4194,8 @@ void d3_CleanupObjectResources(D3_OBJECT_VIEW_TL* o)
 typedef void (*dispose_fn_4398d0)(char* obj);
 
 /* Kept to preserve MSVC6 stack-slot parity in GOLDDETL 0x00433050 (d3_CloneObject). */
-extern int d3_SceneResourceCount;
-extern void* d3_SceneResourceTable;
-extern char d3_Universes[64][992];
 extern char d3_MirrorClipContext[];
 
-void d3_SelectSceneContext(int a, int b);
 void d3_FreeObjectAnimation(char* obj);
 char d3_ClearMatchingAuxSlot(char* this, int id);
 
@@ -4498,8 +4494,6 @@ void d3_AttachSceneNode(D3C_62_D3_SCENE_NODE* a, D3C_62_D3_SCENE_NODE* b)
 }
 
 /* --- d3_SetActiveCamera.c --- */
-
-void d3_InvalidateSceneRenderCache(unsigned char);
 
 /* ADDRESS: GOLDDETL 0x00432b70 */
 /* ADDRESS: GOLDDE 0x0043cbe0 */

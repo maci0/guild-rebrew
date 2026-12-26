@@ -29,7 +29,6 @@
 /* --- d3_RenderSortedTrianglesHW.c --- */
 #if defined(REBREW_GOLD)
 void d3d_BeginScene(unsigned char fog, int color, unsigned char light);
-void d3d_EndScene(void);
 int d3d_GetVertexBufferStorage(void** out_ptr, int* out_count);
 void d3d_DrawTriangleList(int a, int b, unsigned int c);
 void d3d_SetBlendAndAlphaState(unsigned char blend, unsigned char additive, unsigned char test);
