@@ -4753,6 +4753,8 @@ int io_ReadRegistryString(int h, const char* name, char* out);
 D3_DISPLAY_CONFIG d3_RenderQualityFlags;
 #endif
 
+unsigned int d3_AnimCacheBudget = 0x400000;
+
 /* The smallest edge of a mip level; the Transform and Lighting version no longer uses it. */
 /* ADDRESS: GOLD 0x005f942c */
 unsigned int d3d_MinMipSize = 4;

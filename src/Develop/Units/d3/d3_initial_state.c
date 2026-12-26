@@ -7,7 +7,6 @@
 
 const float d3_TwoPi = 6.2831855f;
 
-unsigned int d3_AnimCacheBudget = 0x400000;
 /* Flag bits, fill mode and, in Gold, the largest mip filter (D3D_RENDER_OPTIONS). */
 #ifdef REBREW_GOLD
 int d3_DefaultRenderStateFlags[3] = {350, 3, 2};
