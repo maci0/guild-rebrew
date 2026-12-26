@@ -26894,11 +26894,12 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "char *[32]"
 name = "ch_ContextCharacters"
 section = ".bss"
-file = "src/Develop/DieGildeAddOn/game/cut_UpdateCombatEffects.c"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 note = "Type conflict canonicalized: majority .c declaration 'char *[32]' (17 of 18 .c files)."
-updated_by = "data"
-updated_at = "2026-12-08T01:15:48+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:12:49+00:00"
 size = 128
+moved_from = "src/Develop/DieGildeAddOn/game/cut_UpdateCombatEffects.c"
 
 ["GOLDTL.0x007e4260".verification]
 status = "DISPLACED"

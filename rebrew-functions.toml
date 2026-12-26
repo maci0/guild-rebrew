@@ -193833,12 +193833,13 @@ kind = "FUNCTION"
 size = 113
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_WaitAndCancelScript.c"
+updated_at = "2026-12-26T01:11:52+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 symbol = "_evt_WaitAndCancelScript"
 kind = "FUNCTION"
 name = "evt_WaitAndCancelScript"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_WaitAndCancelScript.c"
 
 ["GOLD.0x004ceb80".verification]
 source_hash = "0b24672846c8c881f7a3cdc462de02f60e166570dfa580abe8bb0f7fcb5c2b84"
@@ -193866,13 +193867,13 @@ measured_at = "2026-12-24T22:14:51+00:00"
 size = 41
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:15:05+00:00"
-file = "src/Develop/Units/d2.v1/d2_CloseAllEntityStatusPopups.c"
+updated_at = "2026-12-26T01:11:58+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 symbol = "_d2_CloseAllEntityStatusPopups"
 kind = "FUNCTION"
 name = "d2_CloseAllEntityStatusPopups"
 similarity = 100.0
-moved_from = "src/Develop/Units/d2.v1/d2_ClearHudWinSlots.c"
+moved_from = "src/Develop/Units/d2.v1/d2_CloseAllEntityStatusPopups.c"
 
 ["GOLD.0x004cec00".verification]
 source_hash = "a5930d9fb783baf87fec017d2cd1d39841aa272a75697e516fc6d90dfce4a890"
@@ -193911,13 +193912,14 @@ updated_by = "test"
 ["GOLD.0x004cec30"]
 size = 324
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-02T22:37:06+00:00"
-file = "src/Develop/Units/d2.v1/d2_OpenEntityStatusPopup.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:12:04+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 name = "d2_OpenEntityStatusPopup"
 symbol = "_d2_OpenEntityStatusPopup"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_OpenEntityStatusPopup.c"
 
 ["GOLD.0x004cec30".verification]
 source_hash = "a231447fb99e95ec1d39e4a55f67b5c385436eb310ebf5962f324cd9eec6ca8a"
@@ -194017,12 +194019,13 @@ updated_by = "test"
 size = 53
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateEntityOverlays.c"
+updated_at = "2026-12-26T01:12:10+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 symbol = "_d2_UpdateEntityOverlays"
 kind = "FUNCTION"
 name = "d2_UpdateEntityOverlays"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateEntityOverlays.c"
 
 ["GOLD.0x004ced80".verification]
 source_hash = "ce579d13a7722dd3847bc40d77131705346034823c2dc50bacb0bfc5d052f9cb"
@@ -194050,13 +194053,13 @@ measured_at = "2026-12-24T21:43:19+00:00"
 size = 91
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-26T00:22:53+00:00"
-file = "src/Develop/Units/d3/d3_action_timers.c"
+updated_at = "2026-12-26T01:12:16+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 symbol = "_d3_ScheduleActionTimer"
 kind = "FUNCTION"
 name = "d3_ScheduleActionTimer"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_ScheduleActionTimer.c"
+moved_from = "src/Develop/Units/d3/d3_action_timers.c"
 
 ["GOLD.0x004cedc0".verification]
 source_hash = "60dbeeb45a9e0cc44ac08a105be2070dd59d985786bff6e44af94ae76e6db973"
@@ -194096,13 +194099,13 @@ updated_by = "test"
 size = 350
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:10:23+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateFloatingStatTexts.c"
+updated_at = "2026-12-26T01:12:22+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 name = "d2_UpdateFloatingStatTexts"
 symbol = "_d2_UpdateFloatingStatTexts"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d2.v1/d2_UpdateFloatingDamagePopups.c"
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateFloatingStatTexts.c"
 
 ["GOLD.0x004cee20".verification]
 source_hash = "f39eb43d895fcc0736907495ea2d6b2f189c10c6af77c625c511a218858a7f3e"
@@ -194202,13 +194205,13 @@ updated_by = "test"
 size = 29
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-26T00:22:59+00:00"
-file = "src/Develop/Units/d3/d3_action_timers.c"
+updated_at = "2026-12-26T01:12:16+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 name = "d3_ResetActionTimers"
 symbol = "_d3_ResetActionTimers"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_ResetActionTimers.c"
+moved_from = "src/Develop/Units/d3/d3_action_timers.c"
 
 ["GOLD.0x004cef80".verification]
 source_hash = "8fa896d83b612b0710a5e8f54100e9a05bf77fe86adf9358c7d96e116bb30f18"
@@ -194312,13 +194315,13 @@ kind = "FUNCTION"
 size = 51
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-26T00:23:04+00:00"
-file = "src/Develop/Units/d3/d3_action_timers.c"
+updated_at = "2026-12-26T01:12:16+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 symbol = "_d3_ClearActionTimers"
 kind = "FUNCTION"
 name = "d3_ClearActionTimers"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_ClearActionTimers.c"
+moved_from = "src/Develop/Units/d3/d3_action_timers.c"
 
 ["GOLD.0x004cefa0".verification]
 source_hash = "550c981a8194de98f49c85294298c341ea72b7933d596b00adcaa0f1aaf78747"
@@ -194346,12 +194349,13 @@ measured_at = "2026-12-24T20:27:35+00:00"
 size = 30
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_DestroyHudForm.c"
+updated_at = "2026-12-26T01:12:40+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 symbol = "_d2_DestroyHudForm"
 kind = "FUNCTION"
 name = "d2_DestroyHudForm"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_DestroyHudForm.c"
 
 ["GOLD.0x004cefe0".verification]
 source_hash = "4e3400390808d0086549456b968811a3ee02274a39ae42b6df1e109441227006"
@@ -194379,13 +194383,13 @@ measured_at = "2026-12-24T20:27:35+00:00"
 size = 877
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:59:11+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_UpdateCombatEffects.c"
+updated_at = "2026-12-26T01:12:46+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 symbol = "_cut_UpdateCombatEffects"
 name = "cut_UpdateCombatEffects"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/game/ch_UpdateContextCharacters.c"
+moved_from = "src/Develop/DieGildeAddOn/game/cut_UpdateCombatEffects.c"
 
 ["GOLD.0x004cf000".verification]
 source_hash = "5c3409e81d597773b2ac525884be5467dfc1e5b5548f649f8a80d33ee524d89b"
@@ -194425,12 +194429,13 @@ updated_by = "test"
 size = 763
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_DrawCameraPanArrows.c"
+updated_at = "2026-12-26T01:12:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 name = "d2_DrawCameraPanArrows"
 symbol = "_d2_DrawCameraPanArrows"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_DrawCameraPanArrows.c"
 
 [["GOLD.0x004cf370".binding_history]]
 action = "retire"
@@ -194487,13 +194492,14 @@ measured_at = "2026-12-24T22:14:51+00:00"
 ["GOLD.0x004cf670"]
 size = 848
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-15T13:54:18+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_UpdateCombatHoverTarget.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:13:00+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 name = "cut_UpdateCombatHoverTarget"
 symbol = "_cut_UpdateCombatHoverTarget"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_UpdateCombatHoverTarget.c"
 
 ["GOLD.0x004cf670".verification]
 source_hash = "23c5ff26475b6f3f005b6f2b9743acf657d027a11acbd8428b86c27ffeb37422"
@@ -200959,7 +200965,7 @@ size = 7089
 status = "RELOC"
 note = "Goal63 native role counterpart of GOLDTL.0x004da690. Council election/removal session cutscene controller. Native/Kuna and diagnostic/resource anchors support this pairing; structural score 99.906471 alone does not establish it. Original source/provider/operand proof remains open. See docs/naming_conventions.md (Goal63). No source binding or verification status is claimed; SIZE preserves the native inventory span."
 updated_by = "rehome"
-updated_at = "2026-12-25T22:43:45+00:00"
+updated_at = "2026-12-26T01:09:55+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_RunOfficeSessions.c"
 name = "cut_RunOfficeSessions"
 symbol = "_cut_RunOfficeSessions"
@@ -453235,13 +453241,14 @@ measured_at = "2026-12-24T22:16:24+00:00"
 ["GOLDDE.0x004ceb80"]
 size = 113
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_WaitAndCancelScript.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:11:52+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 name = "evt_WaitAndCancelScript"
 kind = "FUNCTION"
 symbol = "_evt_WaitAndCancelScript"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_WaitAndCancelScript.c"
 
 ["GOLDDE.0x004ceb80".verification]
 source_hash = "0b24672846c8c881f7a3cdc462de02f60e166570dfa580abe8bb0f7fcb5c2b84"
@@ -453269,13 +453276,13 @@ measured_at = "2026-12-24T22:16:24+00:00"
 size = 41
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:15:11+00:00"
-file = "src/Develop/Units/d2.v1/d2_CloseAllEntityStatusPopups.c"
+updated_at = "2026-12-26T01:11:58+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 name = "d2_CloseAllEntityStatusPopups"
 kind = "FUNCTION"
 symbol = "_d2_CloseAllEntityStatusPopups"
 similarity = 100.0
-moved_from = "src/Develop/Units/d2.v1/d2_ClearHudWinSlots.c"
+moved_from = "src/Develop/Units/d2.v1/d2_CloseAllEntityStatusPopups.c"
 
 ["GOLDDE.0x004cec00".verification]
 source_hash = "a5930d9fb783baf87fec017d2cd1d39841aa272a75697e516fc6d90dfce4a890"
@@ -453314,13 +453321,14 @@ updated_by = "test"
 ["GOLDDE.0x004cec30"]
 size = 324
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_OpenEntityStatusPopup.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:12:04+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 name = "d2_OpenEntityStatusPopup"
 kind = "FUNCTION"
 symbol = "_d2_OpenEntityStatusPopup"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_OpenEntityStatusPopup.c"
 
 ["GOLDDE.0x004cec30".verification]
 source_hash = "a231447fb99e95ec1d39e4a55f67b5c385436eb310ebf5962f324cd9eec6ca8a"
@@ -453347,13 +453355,14 @@ measured_at = "2026-12-24T22:16:24+00:00"
 ["GOLDDE.0x004ced80"]
 size = 53
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateEntityOverlays.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:12:10+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 name = "d2_UpdateEntityOverlays"
 kind = "FUNCTION"
 symbol = "_d2_UpdateEntityOverlays"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateEntityOverlays.c"
 
 ["GOLDDE.0x004ced80".verification]
 source_hash = "ce579d13a7722dd3847bc40d77131705346034823c2dc50bacb0bfc5d052f9cb"
@@ -453381,13 +453390,13 @@ measured_at = "2026-12-24T21:44:57+00:00"
 size = 91
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-26T00:22:53+00:00"
-file = "src/Develop/Units/d3/d3_action_timers.c"
+updated_at = "2026-12-26T01:12:16+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 name = "d3_ScheduleActionTimer"
 kind = "FUNCTION"
 symbol = "_d3_ScheduleActionTimer"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_ScheduleActionTimer.c"
+moved_from = "src/Develop/Units/d3/d3_action_timers.c"
 
 ["GOLDDE.0x004cedc0".verification]
 source_hash = "60dbeeb45a9e0cc44ac08a105be2070dd59d985786bff6e44af94ae76e6db973"
@@ -453415,13 +453424,13 @@ measured_at = "2026-12-24T22:16:24+00:00"
 size = 350
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:10:29+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateFloatingStatTexts.c"
+updated_at = "2026-12-26T01:12:22+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 name = "d2_UpdateFloatingStatTexts"
 kind = "FUNCTION"
 symbol = "_d2_UpdateFloatingStatTexts"
 similarity = 100.0
-moved_from = "src/Develop/Units/d2.v1/d2_UpdateFloatingDamagePopups.c"
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateFloatingStatTexts.c"
 
 ["GOLDDE.0x004cee20".verification]
 source_hash = "f39eb43d895fcc0736907495ea2d6b2f189c10c6af77c625c511a218858a7f3e"
@@ -453449,13 +453458,13 @@ measured_at = "2026-12-24T22:16:24+00:00"
 size = 29
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-26T00:22:59+00:00"
-file = "src/Develop/Units/d3/d3_action_timers.c"
+updated_at = "2026-12-26T01:12:16+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 name = "d3_ResetActionTimers"
 kind = "FUNCTION"
 symbol = "_d3_ResetActionTimers"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_ResetActionTimers.c"
+moved_from = "src/Develop/Units/d3/d3_action_timers.c"
 
 ["GOLDDE.0x004cef80".verification]
 source_hash = "8fa896d83b612b0710a5e8f54100e9a05bf77fe86adf9358c7d96e116bb30f18"
@@ -453488,13 +453497,13 @@ updated_by = "verify"
 size = 51
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-26T00:23:04+00:00"
-file = "src/Develop/Units/d3/d3_action_timers.c"
+updated_at = "2026-12-26T01:12:16+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 name = "d3_ClearActionTimers"
 kind = "FUNCTION"
 symbol = "_d3_ClearActionTimers"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_ClearActionTimers.c"
+moved_from = "src/Develop/Units/d3/d3_action_timers.c"
 
 ["GOLDDE.0x004cefa0".verification]
 source_hash = "550c981a8194de98f49c85294298c341ea72b7933d596b00adcaa0f1aaf78747"
@@ -453521,13 +453530,14 @@ measured_at = "2026-12-24T20:29:33+00:00"
 ["GOLDDE.0x004cefe0"]
 size = 30
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_DestroyHudForm.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:12:40+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 name = "d2_DestroyHudForm"
 kind = "FUNCTION"
 symbol = "_d2_DestroyHudForm"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_DestroyHudForm.c"
 
 ["GOLDDE.0x004cefe0".verification]
 source_hash = "4e3400390808d0086549456b968811a3ee02274a39ae42b6df1e109441227006"
@@ -453555,13 +453565,13 @@ measured_at = "2026-12-24T20:29:33+00:00"
 size = 877
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:59:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_UpdateCombatEffects.c"
+updated_at = "2026-12-26T01:12:46+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 name = "cut_UpdateCombatEffects"
 kind = "FUNCTION"
 symbol = "_cut_UpdateCombatEffects"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/game/ch_UpdateContextCharacters.c"
+moved_from = "src/Develop/DieGildeAddOn/game/cut_UpdateCombatEffects.c"
 
 ["GOLDDE.0x004cf000".verification]
 source_hash = "5c3409e81d597773b2ac525884be5467dfc1e5b5548f649f8a80d33ee524d89b"
@@ -453600,13 +453610,14 @@ updated_by = "test"
 ["GOLDDE.0x004cf370"]
 size = 763
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_DrawCameraPanArrows.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:12:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 name = "d2_DrawCameraPanArrows"
 kind = "FUNCTION"
 symbol = "_d2_DrawCameraPanArrows"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_DrawCameraPanArrows.c"
 
 ["GOLDDE.0x004cf370".verification]
 source_hash = "c8377109346f8e1f539065299ce0e82757bcc477804c92ddf3a84de93ea1c7df"
@@ -453633,13 +453644,14 @@ measured_at = "2026-12-24T22:16:24+00:00"
 ["GOLDDE.0x004cf670"]
 size = 848
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_UpdateCombatHoverTarget.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:13:00+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 name = "cut_UpdateCombatHoverTarget"
 kind = "FUNCTION"
 symbol = "_cut_UpdateCombatHoverTarget"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_UpdateCombatHoverTarget.c"
 
 ["GOLDDE.0x004cf670".verification]
 source_hash = "23c5ff26475b6f3f005b6f2b9743acf657d027a11acbd8428b86c27ffeb37422"
@@ -456317,7 +456329,7 @@ measured_at = "2026-12-24T21:44:58+00:00"
 size = 7089
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-25T22:43:51+00:00"
+updated_at = "2026-12-26T01:10:01+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_RunOfficeSessions.c"
 name = "cut_RunOfficeSessions"
 kind = "FUNCTION"
@@ -617864,13 +617876,14 @@ measured_at = "2026-12-24T22:16:41+00:00"
 ["GOLDDETL.0x004bcee0"]
 size = 113
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_WaitAndCancelScript.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:11:52+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 name = "evt_WaitAndCancelScript"
 kind = "FUNCTION"
 symbol = "_evt_WaitAndCancelScript"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_WaitAndCancelScript.c"
 
 ["GOLDDETL.0x004bcee0".verification]
 source_hash = "0b24672846c8c881f7a3cdc462de02f60e166570dfa580abe8bb0f7fcb5c2b84"
@@ -617897,13 +617910,14 @@ measured_at = "2026-12-24T22:16:41+00:00"
 ["GOLDDETL.0x004bcf60"]
 size = 41
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/Units/d2.v1/d2_CloseAllEntityStatusPopups.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:11:58+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 name = "d2_CloseAllEntityStatusPopups"
 kind = "FUNCTION"
 symbol = "_d2_CloseAllEntityStatusPopups"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CloseAllEntityStatusPopups.c"
 
 ["GOLDDETL.0x004bcf60".verification]
 source_hash = "a5930d9fb783baf87fec017d2cd1d39841aa272a75697e516fc6d90dfce4a890"
@@ -617931,12 +617945,13 @@ measured_at = "2026-12-24T21:45:10+00:00"
 size = 323
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:33:44+00:00"
-file = "src/Develop/Units/d2.v1/d2_OpenEntityStatusPopup.c"
+updated_at = "2026-12-26T01:12:04+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 name = "d2_OpenEntityStatusPopup"
 kind = "FUNCTION"
 symbol = "_d2_OpenEntityStatusPopup"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_OpenEntityStatusPopup.c"
 
 ["GOLDDETL.0x004bcf90".verification]
 source_hash = "a231447fb99e95ec1d39e4a55f67b5c385436eb310ebf5962f324cd9eec6ca8a"
@@ -617969,13 +617984,14 @@ updated_by = "test"
 ["GOLDDETL.0x004bd0e0"]
 size = 53
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateEntityOverlays.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:12:10+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 name = "d2_UpdateEntityOverlays"
 kind = "FUNCTION"
 symbol = "_d2_UpdateEntityOverlays"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateEntityOverlays.c"
 
 ["GOLDDETL.0x004bd0e0".verification]
 source_hash = "ce579d13a7722dd3847bc40d77131705346034823c2dc50bacb0bfc5d052f9cb"
@@ -618003,13 +618019,13 @@ measured_at = "2026-12-24T21:45:10+00:00"
 size = 91
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-26T00:22:53+00:00"
-file = "src/Develop/Units/d3/d3_action_timers.c"
+updated_at = "2026-12-26T01:12:16+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 name = "d3_ScheduleActionTimer"
 kind = "FUNCTION"
 symbol = "_d3_ScheduleActionTimer"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_ScheduleActionTimer.c"
+moved_from = "src/Develop/Units/d3/d3_action_timers.c"
 
 ["GOLDDETL.0x004bd120".verification]
 source_hash = "60dbeeb45a9e0cc44ac08a105be2070dd59d985786bff6e44af94ae76e6db973"
@@ -618037,13 +618053,13 @@ measured_at = "2026-12-24T22:16:41+00:00"
 size = 350
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:03:09+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateFloatingStatTexts.c"
+updated_at = "2026-12-26T01:12:22+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 name = "d2_UpdateFloatingStatTexts"
 kind = "FUNCTION"
 symbol = "_d2_UpdateFloatingStatTexts"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d2_UpdateFloatingStatTexts.c"
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateFloatingStatTexts.c"
 
 ["GOLDDETL.0x004bd180".verification]
 source_hash = "f39eb43d895fcc0736907495ea2d6b2f189c10c6af77c625c511a218858a7f3e"
@@ -618071,13 +618087,13 @@ measured_at = "2026-12-24T22:16:41+00:00"
 size = 29
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-26T00:22:59+00:00"
-file = "src/Develop/Units/d3/d3_action_timers.c"
+updated_at = "2026-12-26T01:12:16+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 name = "d3_ResetActionTimers"
 kind = "FUNCTION"
 symbol = "_d3_ResetActionTimers"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_ResetActionTimers.c"
+moved_from = "src/Develop/Units/d3/d3_action_timers.c"
 
 ["GOLDDETL.0x004bd2e0".verification]
 source_hash = "8fa896d83b612b0710a5e8f54100e9a05bf77fe86adf9358c7d96e116bb30f18"
@@ -618116,13 +618132,13 @@ updated_by = "verify"
 size = 51
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-26T00:23:04+00:00"
-file = "src/Develop/Units/d3/d3_action_timers.c"
+updated_at = "2026-12-26T01:12:16+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 name = "d3_ClearActionTimers"
 kind = "FUNCTION"
 symbol = "_d3_ClearActionTimers"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_ClearActionTimers.c"
+moved_from = "src/Develop/Units/d3/d3_action_timers.c"
 
 ["GOLDDETL.0x004bd300".verification]
 source_hash = "550c981a8194de98f49c85294298c341ea72b7933d596b00adcaa0f1aaf78747"
@@ -618149,13 +618165,14 @@ measured_at = "2026-12-24T20:29:54+00:00"
 ["GOLDDETL.0x004bd340"]
 size = 30
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/Units/d2.v1/d2_DestroyHudForm.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:12:40+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 name = "d2_DestroyHudForm"
 kind = "FUNCTION"
 symbol = "_d2_DestroyHudForm"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_DestroyHudForm.c"
 
 ["GOLDDETL.0x004bd340".verification]
 source_hash = "4e3400390808d0086549456b968811a3ee02274a39ae42b6df1e109441227006"
@@ -618182,13 +618199,14 @@ measured_at = "2026-12-24T20:29:54+00:00"
 ["GOLDDETL.0x004bd360"]
 size = 877
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-17T14:33:46+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_UpdateCombatEffects.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:12:46+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 name = "cut_UpdateCombatEffects"
 kind = "FUNCTION"
 symbol = "_cut_UpdateCombatEffects"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_UpdateCombatEffects.c"
 
 ["GOLDDETL.0x004bd360".verification]
 source_hash = "5c3409e81d597773b2ac525884be5467dfc1e5b5548f649f8a80d33ee524d89b"
@@ -618227,13 +618245,14 @@ updated_by = "test"
 ["GOLDDETL.0x004bd6d0"]
 size = 750
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-07T23:51:31+00:00"
-file = "src/Develop/Units/d2.v1/d2_DrawCameraPanArrows.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:12:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 name = "d2_DrawCameraPanArrows"
 kind = "FUNCTION"
 symbol = "_d2_DrawCameraPanArrows"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_DrawCameraPanArrows.c"
 
 ["GOLDDETL.0x004bd6d0".verification]
 source_hash = "c8377109346f8e1f539065299ce0e82757bcc477804c92ddf3a84de93ea1c7df"
@@ -618272,13 +618291,14 @@ updated_by = "test"
 ["GOLDDETL.0x004bd9c0"]
 size = 848
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-18T00:23:40+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_UpdateCombatHoverTarget.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:13:00+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 name = "cut_UpdateCombatHoverTarget"
 kind = "FUNCTION"
 symbol = "_cut_UpdateCombatHoverTarget"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_UpdateCombatHoverTarget.c"
 
 ["GOLDDETL.0x004bd9c0".verification]
 source_hash = "23c5ff26475b6f3f005b6f2b9743acf657d027a11acbd8428b86c27ffeb37422"
@@ -621128,7 +621148,7 @@ measured_at = "2026-12-24T22:16:41+00:00"
 size = 7057
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-25T22:43:40+00:00"
+updated_at = "2026-12-26T01:10:06+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_RunOfficeSessions.c"
 name = "cut_RunOfficeSessions"
 kind = "FUNCTION"
@@ -857097,12 +857117,13 @@ measured_at = "2026-12-24T22:15:08+00:00"
 size = 113
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_WaitAndCancelScript.c"
+updated_at = "2026-12-26T01:11:52+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 symbol = "_evt_WaitAndCancelScript"
 kind = "FUNCTION"
 name = "evt_WaitAndCancelScript"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_WaitAndCancelScript.c"
 
 ["GOLDTL.0x004cfa00".verification]
 source_hash = "0b24672846c8c881f7a3cdc462de02f60e166570dfa580abe8bb0f7fcb5c2b84"
@@ -857130,12 +857151,13 @@ measured_at = "2026-12-24T22:15:08+00:00"
 size = 41
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_CloseAllEntityStatusPopups.c"
+updated_at = "2026-12-26T01:11:58+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 symbol = "_d2_CloseAllEntityStatusPopups"
 kind = "FUNCTION"
 name = "d2_CloseAllEntityStatusPopups"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CloseAllEntityStatusPopups.c"
 
 ["GOLDTL.0x004cfa80".verification]
 source_hash = "a5930d9fb783baf87fec017d2cd1d39841aa272a75697e516fc6d90dfce4a890"
@@ -857163,12 +857185,13 @@ measured_at = "2026-12-24T21:43:36+00:00"
 size = 323
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:33:44+00:00"
-file = "src/Develop/Units/d2.v1/d2_OpenEntityStatusPopup.c"
+updated_at = "2026-12-26T01:12:04+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 symbol = "_d2_OpenEntityStatusPopup"
 name = "d2_OpenEntityStatusPopup"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_OpenEntityStatusPopup.c"
 
 ["GOLDTL.0x004cfab0".verification]
 source_hash = "a231447fb99e95ec1d39e4a55f67b5c385436eb310ebf5962f324cd9eec6ca8a"
@@ -857208,12 +857231,13 @@ updated_by = "test"
 size = 53
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateEntityOverlays.c"
+updated_at = "2026-12-26T01:12:10+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 symbol = "_d2_UpdateEntityOverlays"
 kind = "FUNCTION"
 name = "d2_UpdateEntityOverlays"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateEntityOverlays.c"
 
 ["GOLDTL.0x004cfc00".verification]
 source_hash = "ce579d13a7722dd3847bc40d77131705346034823c2dc50bacb0bfc5d052f9cb"
@@ -857241,13 +857265,13 @@ measured_at = "2026-12-24T21:43:36+00:00"
 size = 91
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-26T00:22:53+00:00"
-file = "src/Develop/Units/d3/d3_action_timers.c"
+updated_at = "2026-12-26T01:12:16+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 symbol = "_d3_ScheduleActionTimer"
 kind = "FUNCTION"
 name = "d3_ScheduleActionTimer"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_ScheduleActionTimer.c"
+moved_from = "src/Develop/Units/d3/d3_action_timers.c"
 
 ["GOLDTL.0x004cfc40".verification]
 source_hash = "60dbeeb45a9e0cc44ac08a105be2070dd59d985786bff6e44af94ae76e6db973"
@@ -857275,13 +857299,13 @@ measured_at = "2026-12-24T22:15:08+00:00"
 size = 350
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:03:01+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateFloatingStatTexts.c"
+updated_at = "2026-12-26T01:12:22+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 symbol = "_d2_UpdateFloatingStatTexts"
 name = "d2_UpdateFloatingStatTexts"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d2_UpdateFloatingStatTexts.c"
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateFloatingStatTexts.c"
 
 ["GOLDTL.0x004cfca0".verification]
 source_hash = "f39eb43d895fcc0736907495ea2d6b2f189c10c6af77c625c511a218858a7f3e"
@@ -857327,13 +857351,13 @@ updated_by = "test"
 size = 29
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-26T00:22:59+00:00"
-file = "src/Develop/Units/d3/d3_action_timers.c"
+updated_at = "2026-12-26T01:12:16+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 symbol = "_d3_ResetActionTimers"
 kind = "FUNCTION"
 name = "d3_ResetActionTimers"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_ResetActionTimers.c"
+moved_from = "src/Develop/Units/d3/d3_action_timers.c"
 
 ["GOLDTL.0x004cfe00".verification]
 source_hash = "8fa896d83b612b0710a5e8f54100e9a05bf77fe86adf9358c7d96e116bb30f18"
@@ -857366,13 +857390,13 @@ updated_by = "verify"
 size = 51
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-26T00:23:04+00:00"
-file = "src/Develop/Units/d3/d3_action_timers.c"
+updated_at = "2026-12-26T01:12:16+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 symbol = "_d3_ClearActionTimers"
 kind = "FUNCTION"
 name = "d3_ClearActionTimers"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_ClearActionTimers.c"
+moved_from = "src/Develop/Units/d3/d3_action_timers.c"
 
 ["GOLDTL.0x004cfe20".verification]
 source_hash = "550c981a8194de98f49c85294298c341ea72b7933d596b00adcaa0f1aaf78747"
@@ -857400,12 +857424,13 @@ measured_at = "2026-12-24T20:27:53+00:00"
 size = 384
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T08:49:24+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowCombatSlotStatus.c"
+updated_at = "2026-12-26T01:12:28+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 symbol = "_d2_ShowCombatSlotStatus"
 name = "d2_ShowCombatSlotStatus"
 kind = "FUNCTION"
 similarity = 95.238095
+moved_from = "src/Develop/Units/d2.v1/d2_ShowCombatSlotStatus.c"
 
 ["GOLDTL.0x004cfe60".verification]
 source_hash = "2e48d7c91d643dbb88f9c74f2142be15d9ac960b21d6809cccc37d0b5296a5b7"
@@ -857445,12 +857470,13 @@ updated_by = "test"
 size = 101
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T08:49:06+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowCombatCommandForm.c"
+updated_at = "2026-12-26T01:12:34+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 kind = "FUNCTION"
 name = "d2_ShowCombatCommandForm"
 symbol = "_d2_ShowCombatCommandForm"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ShowCombatCommandForm.c"
 
 ["GOLDTL.0x004cffe0".verification]
 source_hash = "8cce314c1017038580dd4bc5a26e917f26c46d476a21a2533eb140ecfc30c4d9"
@@ -857533,12 +857559,13 @@ symbol = "_fcn_004cffe0"
 size = 30
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_DestroyHudForm.c"
+updated_at = "2026-12-26T01:12:40+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 symbol = "_d2_DestroyHudForm"
 kind = "FUNCTION"
 name = "d2_DestroyHudForm"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_DestroyHudForm.c"
 
 ["GOLDTL.0x004d0050".verification]
 source_hash = "4e3400390808d0086549456b968811a3ee02274a39ae42b6df1e109441227006"
@@ -857565,13 +857592,14 @@ measured_at = "2026-12-24T20:27:53+00:00"
 ["GOLDTL.0x004d0070"]
 size = 877
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-17T14:01:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_UpdateCombatEffects.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:12:46+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 symbol = "_cut_UpdateCombatEffects"
 name = "cut_UpdateCombatEffects"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_UpdateCombatEffects.c"
 
 ["GOLDTL.0x004d0070".verification]
 source_hash = "5c3409e81d597773b2ac525884be5467dfc1e5b5548f649f8a80d33ee524d89b"
@@ -857616,13 +857644,14 @@ updated_by = "test"
 ["GOLDTL.0x004d03e0"]
 size = 750
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-07T23:51:08+00:00"
-file = "src/Develop/Units/d2.v1/d2_DrawCameraPanArrows.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:12:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 symbol = "_d2_DrawCameraPanArrows"
 name = "d2_DrawCameraPanArrows"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_DrawCameraPanArrows.c"
 
 ["GOLDTL.0x004d03e0".verification]
 source_hash = "c8377109346f8e1f539065299ce0e82757bcc477804c92ddf3a84de93ea1c7df"
@@ -857667,13 +857696,14 @@ updated_by = "test"
 ["GOLDTL.0x004d06d0"]
 size = 848
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-15T13:59:10+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_UpdateCombatHoverTarget.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:13:00+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_overlays.c"
 symbol = "_cut_UpdateCombatHoverTarget"
 name = "cut_UpdateCombatHoverTarget"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_UpdateCombatHoverTarget.c"
 
 ["GOLDTL.0x004d06d0".verification]
 source_hash = "23c5ff26475b6f3f005b6f2b9743acf657d027a11acbd8428b86c27ffeb37422"
@@ -861291,7 +861321,7 @@ size = 7057
 status = "RELOC"
 note = "Goal63 native mapping. Council election/removal session cutscene controller. Coordinates Sitzung scene creation, AMTSWAHL/ABSETZUNG script resources, chamber votes and result scenes. The six location-specific Sitzung scenes and create/exit cutscenes provide a specific role. Evidence: 0x4dac50 -> cutscenes\\sitzung_main. retain fcn_004da690; role mapping only. Gold counterpart GOLD.0x004d8e20, supported by native/Kuna role comparison and diagnostic/resource anchors; structural score 99.906471 is supporting evidence, not bound-operand proof. See docs/naming_conventions.md (Goal63). No source provider, compilation verdict, storage owner or executable extent is claimed; SIZE retains the native inventory span."
 updated_by = "rehome"
-updated_at = "2026-12-25T22:43:35+00:00"
+updated_at = "2026-12-26T01:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_RunOfficeSessions.c"
 name = "cut_RunOfficeSessions"
 symbol = "_cut_RunOfficeSessions"
