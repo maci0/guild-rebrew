@@ -137,7 +137,6 @@ int ai_SetupSecretRoomMode2(char* actor, char* thresholdOut, char* resultOut);
 int ai_SetupSecretRoomMode3(Ent* e, char* firstOut, char* secondOut);
 
 int gm_LastDomizilActionTick = -1;
-const float flt_1_25 = 1.25f;
 static const float flt_0_015 = 0.015f;
 int gm_DomizilActionCounter = 0;
 

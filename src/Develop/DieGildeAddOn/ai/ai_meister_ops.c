@@ -40,7 +40,6 @@ extern unsigned short* lpObjekteINST;
 extern CRIME_GRID_CELL gm_CrimeGrid[9][8];
 extern char* cm_PacketDeltaBase;
 extern char d3_Universes[];
-extern const float flt_1_25;
 extern float g_100b0e0;
 extern int g_100b0f4;
 extern char g_100b100[];
@@ -4297,7 +4296,7 @@ int ai_MeisterTrade(ENTITY_SLOT* besitzer, OBJECT_INSTANCE* anfrage)
 				else {
 					if ((preis_faktor = eval_ObjektPreis2Credits(TOWN_STOCK[i].object_id, 100) /
 										gm_GetSeasonPrice(TOWN_STOCK[i].object_id, gm_ActiveTownIndex)) < flt_1_0 &&
-						((float (*)(void)) gm_RandomFloat01)() * flt_1_25 + 0.25 >= preis_faktor) {
+						((float (*)(void)) gm_RandomFloat01)() * 1.25f + 0.25 >= preis_faktor) {
 						TOWN_STOCK[i].sell_quantity = TOWN_STOCK[i].available_quantity;
 						if ((char*) besitzer == ai_CurrentMeisterBuilding) {
 							sprintf(

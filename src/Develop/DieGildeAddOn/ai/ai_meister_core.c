@@ -40,7 +40,6 @@ extern unsigned short* lpObjekteINST;
 extern CRIME_GRID_CELL gm_CrimeGrid[9][8];
 extern char* cm_PacketDeltaBase;
 extern char d3_Universes[];
-extern const float flt_1_25;
 extern float g_100b0e0;
 extern int g_100b0f4;
 extern char g_100b100[];
