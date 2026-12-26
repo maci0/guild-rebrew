@@ -2064,9 +2064,15 @@ int ai_CalcAngriff(ENTITY_SLOT* attackerRec, int free_hits)
 	if (attackerRec->ai_target_entity_id == -1) {
 		fmax = 0.0f;
 		n = 8;
+#if defined(REBREW_GOLD)
+		b = n;
+		row = (unsigned short*) ((int) gm_CrimeGrid + 0x2);
+		a = n;
+#else
 		a = n;
 		row = (unsigned short*) ((int) gm_CrimeGrid + 0x2);
 		b = n;
+#endif
 		for (; (int) row < ((int) gm_CrimeGrid + 0xc2); row += 12) {
 			for (n = 8, pc = row; n != 0; n--, pc += 96) {
 				/* pc walks the supply words; demand is pc[-1] */

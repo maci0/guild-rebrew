@@ -70901,16 +70901,28 @@
     ]
   },
   {
-    "va": 5398145,
-    "size": 1,
-    "name": "fcn.00525e81",
+    "va": 5398144,
+    "size": 2,
+    "name": "fcn.00525e80",
     "extent_history": [
       {
         "old_size": null,
-        "new_size": 1,
-        "reason": "Reviewed split: body ends at the ret at 0x525e78; the tail is alignment fill plus 1 leaf stub(s): ret at 0x525e81",
+        "new_size": 2,
+        "reason": "int3;ret (cc c3) starts at 0x525e80 (2 bytes)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
-        "changed_at": "2026-10-29T12:44:25.945669+00:00"
+        "changed_at": "2026-12-26T14:20:59.974962+00:00"
+      },
+      {
+        "old_size": 2,
+        "new_size": 2,
+        "reason": "int3;ret (cc c3) starts at 0x525e80 (2 bytes)",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-26T14:20:59.974962+00:00",
+        "retired": {
+          "va": 5398145,
+          "size": 1,
+          "name": "fcn.00525e81"
+        }
       }
     ]
   },
