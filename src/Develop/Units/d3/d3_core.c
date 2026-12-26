@@ -4501,7 +4501,7 @@ D3_MESH_INTERFACE* d3_CreateObjectMesh(char* e);
 /* Returns the mesh to draw: the blended copy when the object is morphed, else the original. */
 /* ADDRESS: GOLDTL 0x00436930 */
 /* ADDRESS: GOLDDETL 0x0042fe50 */
-void* d3_GetObjectMesh(char* sceneObject, int* out)
+void* d3_GetObjectMesh(char* sceneObject, float* out)
 {
 	D3_MESH* mesh;
 	D3_MESH_VERTEX_INTERFACE* result;
@@ -10070,7 +10070,7 @@ unsigned char d3_RenderRootSceneObjects(int scene_object)
 	if (render_object->mesh == 0 || render_object->mesh->f264 == 0 || *(int*) (scene_object + 0x1ec) == 0) {
 		goto tail;
 	}
-	drawable_mesh = (int) d3_GetObjectMesh((char*) render_object, (int*) &light_radius);
+	drawable_mesh = (int) d3_GetObjectMesh((char*) render_object, &light_radius);
 	alpha_chain_anchor = 0;
 	flag = 0;
 	if (render_object->mesh->f2a1 & 4) {
