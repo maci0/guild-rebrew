@@ -196032,13 +196032,14 @@ kind = "FUNCTION"
 ["GOLD.0x004d0cf0"]
 size = 655
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-12T17:42:14+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_EquipDuelist.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:02:34+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 name = "gm_EquipDuelist"
 symbol = "_gm_EquipDuelist"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_EquipDuelist.c"
 
 ["GOLD.0x004d0cf0".verification]
 source_hash = "2ac0091f65c4123962cd6f1ab7ce3074f34cb4a328208f701a7f391b6f297445"
@@ -196137,13 +196138,14 @@ updated_by = "verify"
 ["GOLD.0x004d0f80"]
 size = 26
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-12T17:42:14+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_ClearBuildingPickMask.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:02:40+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 name = "cut_ClearBuildingPickMask"
 kind = "FUNCTION"
 symbol = "_cut_ClearBuildingPickMask"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_ClearBuildingPickMask.c"
 
 ["GOLD.0x004d0f80".verification]
 source_hash = "5d753df58deecf73c9cbbd560c523a46bf03c297ddf635452ee2da5f8d34f03c"
@@ -196170,13 +196172,14 @@ measured_at = "2026-12-24T22:14:51+00:00"
 ["GOLD.0x004d0fa0"]
 size = 2668
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T10:15:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_SetupBattleArena.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:02:46+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 name = "cut_SetupBattleArena"
 symbol = "_cut_SetupBattleArena"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_SetupBattleArena.c"
 
 ["GOLD.0x004d0fa0".verification]
 source_hash = "b15cb96583a7ac2d58a218be055296ade1b904ddc91582b0d3bb7d528d82d687"
@@ -196305,12 +196308,13 @@ updated_by = "test"
 size = 528
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:45:08+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_CleanupCombatScene.c"
+updated_at = "2026-12-26T01:02:52+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 name = "cut_CleanupCombatScene"
 symbol = "_cut_CleanupCombatScene"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_CleanupCombatScene.c"
 
 ["GOLD.0x004d1a10".verification]
 source_hash = "da510c6686c33faf400137b605a0aabc27a5894b6c7a25ebfb0d43315e6bc2f5"
@@ -196409,13 +196413,14 @@ updated_by = "test"
 ["GOLD.0x004d1c20"]
 size = 473
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-19T22:36:26+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_PlaceCombatTeamAtDummies.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:02:58+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 name = "cut_PlaceCombatTeamAtDummies"
 symbol = "_cut_PlaceCombatTeamAtDummies"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_PlaceCombatTeamAtDummies.c"
 
 ["GOLD.0x004d1c20".verification]
 source_hash = "86c6321da6af8144af9b8fe441fdcc57e05d4eb25bbb92a7910288c26c01575f"
@@ -196515,12 +196520,13 @@ updated_by = "test"
 size = 173
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:14+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_RunGfxCutscene.c"
+updated_at = "2026-12-26T01:03:04+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 symbol = "_cut_RunGfxCutscene"
 kind = "FUNCTION"
 name = "cut_RunGfxCutscene"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_RunGfxCutscene.c"
 
 ["GOLD.0x004d1e00".verification]
 source_hash = "dcea2f480e59b9e5293728fb3830565389a944c076d314c3b16fb965f1563899"
@@ -196548,12 +196554,13 @@ measured_at = "2026-12-24T22:14:51+00:00"
 size = 91
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:41:31+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_RunCombatFlightOutro.c"
+updated_at = "2026-12-26T01:03:10+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 symbol = "_cut_RunCombatFlightOutro"
 kind = "FUNCTION"
 name = "cut_RunCombatFlightOutro"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_RunCombatFlightOutro.c"
 
 ["GOLD.0x004d1eb0".verification]
 source_hash = "b8e867a516325000a429cb9f58932dbe59ac79bc73e92552bd8554ec38318eb5"
@@ -196580,13 +196587,14 @@ measured_at = "2026-12-24T22:14:51+00:00"
 ["GOLD.0x004d1f10"]
 size = 241
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T20:33:24+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_FindCombatTarget.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:03:15+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 name = "cut_FindCombatTarget"
 symbol = "_cut_FindCombatTarget"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_FindCombatTarget.c"
 
 ["GOLD.0x004d1f10".verification]
 source_hash = "69bdf10ff78619a5b5bebf006deb1f7c81e7aba2ca1f2b28777652edb32b4fc9"
@@ -196783,13 +196791,14 @@ updated_by = "test"
 ["GOLD.0x004d2170"]
 size = 352
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-11T23:55:05+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_FindBestBalancedTile.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:03:21+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 name = "gm_FindBestBalancedTile"
 symbol = "_gm_FindBestBalancedTile"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_FindBestBalancedTile.c"
 
 ["GOLD.0x004d2170".verification]
 source_hash = "f2f4b9be9fde736b6187bdd6d6179b5d11a21103299303cc61b47cb7e63b87ec"
@@ -196888,13 +196897,14 @@ updated_by = "test"
 ["GOLD.0x004d22d0"]
 size = 369
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T17:28:44+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_FindBestCombatCell.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:03:27+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 name = "gm_FindBestCombatCell"
 symbol = "_gm_FindBestCombatCell"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_FindBestCombatCell.c"
 
 ["GOLD.0x004d22d0".verification]
 source_hash = "e21a0c9ef6087f527d623bbb9075210f4333566f789864fd1e6861c0b63e3f52"
@@ -454268,13 +454278,14 @@ measured_at = "2026-12-24T20:29:33+00:00"
 ["GOLDDE.0x004d0cf0"]
 size = 655
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_EquipDuelist.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:02:34+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 name = "gm_EquipDuelist"
 kind = "FUNCTION"
 symbol = "_gm_EquipDuelist"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_EquipDuelist.c"
 
 ["GOLDDE.0x004d0cf0".verification]
 source_hash = "2ac0091f65c4123962cd6f1ab7ce3074f34cb4a328208f701a7f391b6f297445"
@@ -454301,13 +454312,14 @@ measured_at = "2026-12-24T22:16:24+00:00"
 ["GOLDDE.0x004d0f80"]
 size = 26
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_ClearBuildingPickMask.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:02:40+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 name = "cut_ClearBuildingPickMask"
 kind = "FUNCTION"
 symbol = "_cut_ClearBuildingPickMask"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_ClearBuildingPickMask.c"
 
 ["GOLDDE.0x004d0f80".verification]
 source_hash = "5d753df58deecf73c9cbbd560c523a46bf03c297ddf635452ee2da5f8d34f03c"
@@ -454334,13 +454346,14 @@ measured_at = "2026-12-24T22:16:24+00:00"
 ["GOLDDE.0x004d0fa0"]
 size = 2668
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T10:15:42+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_SetupBattleArena.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:02:46+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 name = "cut_SetupBattleArena"
 kind = "FUNCTION"
 symbol = "_cut_SetupBattleArena"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_SetupBattleArena.c"
 
 ["GOLDDE.0x004d0fa0".verification]
 source_hash = "b15cb96583a7ac2d58a218be055296ade1b904ddc91582b0d3bb7d528d82d687"
@@ -454384,13 +454397,14 @@ updated_by = "test"
 ["GOLDDE.0x004d1a10"]
 size = 528
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_CleanupCombatScene.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:02:52+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 name = "cut_CleanupCombatScene"
 kind = "FUNCTION"
 symbol = "_cut_CleanupCombatScene"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_CleanupCombatScene.c"
 
 ["GOLDDE.0x004d1a10".verification]
 source_hash = "da510c6686c33faf400137b605a0aabc27a5894b6c7a25ebfb0d43315e6bc2f5"
@@ -454417,13 +454431,14 @@ measured_at = "2026-12-24T22:16:24+00:00"
 ["GOLDDE.0x004d1c20"]
 size = 473
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_PlaceCombatTeamAtDummies.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:02:58+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 name = "cut_PlaceCombatTeamAtDummies"
 kind = "FUNCTION"
 symbol = "_cut_PlaceCombatTeamAtDummies"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_PlaceCombatTeamAtDummies.c"
 
 ["GOLDDE.0x004d1c20".verification]
 source_hash = "86c6321da6af8144af9b8fe441fdcc57e05d4eb25bbb92a7910288c26c01575f"
@@ -454450,13 +454465,14 @@ measured_at = "2026-12-24T22:16:24+00:00"
 ["GOLDDE.0x004d1e00"]
 size = 173
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_RunGfxCutscene.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:03:04+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 name = "cut_RunGfxCutscene"
 kind = "FUNCTION"
 symbol = "_cut_RunGfxCutscene"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_RunGfxCutscene.c"
 
 ["GOLDDE.0x004d1e00".verification]
 source_hash = "dcea2f480e59b9e5293728fb3830565389a944c076d314c3b16fb965f1563899"
@@ -454483,13 +454499,14 @@ measured_at = "2026-12-24T22:16:24+00:00"
 ["GOLDDE.0x004d1eb0"]
 size = 91
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_RunCombatFlightOutro.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:03:10+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 name = "cut_RunCombatFlightOutro"
 kind = "FUNCTION"
 symbol = "_cut_RunCombatFlightOutro"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_RunCombatFlightOutro.c"
 
 ["GOLDDE.0x004d1eb0".verification]
 source_hash = "b8e867a516325000a429cb9f58932dbe59ac79bc73e92552bd8554ec38318eb5"
@@ -454516,13 +454533,14 @@ measured_at = "2026-12-24T22:16:24+00:00"
 ["GOLDDE.0x004d1f10"]
 size = 241
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_FindCombatTarget.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:03:15+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 name = "cut_FindCombatTarget"
 kind = "FUNCTION"
 symbol = "_cut_FindCombatTarget"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_FindCombatTarget.c"
 
 ["GOLDDE.0x004d1f10".verification]
 source_hash = "69bdf10ff78619a5b5bebf006deb1f7c81e7aba2ca1f2b28777652edb32b4fc9"
@@ -454582,13 +454600,14 @@ measured_at = "2026-12-24T22:16:24+00:00"
 ["GOLDDE.0x004d2170"]
 size = 352
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_FindBestBalancedTile.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:03:21+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 name = "gm_FindBestBalancedTile"
 kind = "FUNCTION"
 symbol = "_gm_FindBestBalancedTile"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_FindBestBalancedTile.c"
 
 ["GOLDDE.0x004d2170".verification]
 source_hash = "f2f4b9be9fde736b6187bdd6d6179b5d11a21103299303cc61b47cb7e63b87ec"
@@ -454615,13 +454634,14 @@ measured_at = "2026-12-24T22:16:24+00:00"
 ["GOLDDE.0x004d22d0"]
 size = 369
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_FindBestCombatCell.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:03:27+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 name = "gm_FindBestCombatCell"
 kind = "FUNCTION"
 symbol = "_gm_FindBestCombatCell"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_FindBestCombatCell.c"
 
 ["GOLDDE.0x004d22d0".verification]
 source_hash = "e21a0c9ef6087f527d623bbb9075210f4333566f789864fd1e6861c0b63e3f52"
@@ -618963,13 +618983,14 @@ measured_at = "2026-12-24T20:29:54+00:00"
 ["GOLDDETL.0x004bf030"]
 size = 655
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_EquipDuelist.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:02:34+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 name = "gm_EquipDuelist"
 kind = "FUNCTION"
 symbol = "_gm_EquipDuelist"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_EquipDuelist.c"
 
 ["GOLDDETL.0x004bf030".verification]
 source_hash = "2ac0091f65c4123962cd6f1ab7ce3074f34cb4a328208f701a7f391b6f297445"
@@ -618997,12 +619018,13 @@ measured_at = "2026-12-24T22:16:41+00:00"
 size = 26
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-30T08:27:40+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_ClearBuildingPickMask.c"
+updated_at = "2026-12-26T01:02:40+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 name = "cut_ClearBuildingPickMask"
 kind = "FUNCTION"
 symbol = "_cut_ClearBuildingPickMask"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_ClearBuildingPickMask.c"
 
 ["GOLDDETL.0x004bf2c0".verification]
 source_hash = "5d753df58deecf73c9cbbd560c523a46bf03c297ddf635452ee2da5f8d34f03c"
@@ -619029,13 +619051,14 @@ measured_at = "2026-12-24T22:16:41+00:00"
 ["GOLDDETL.0x004bf2e0"]
 size = 2671
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T07:44:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_SetupBattleArena.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:02:46+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 name = "cut_SetupBattleArena"
 kind = "FUNCTION"
 symbol = "_cut_SetupBattleArena"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_SetupBattleArena.c"
 
 ["GOLDDETL.0x004bf2e0".verification]
 source_hash = "b15cb96583a7ac2d58a218be055296ade1b904ddc91582b0d3bb7d528d82d687"
@@ -619081,12 +619104,13 @@ updated_by = "test"
 size = 531
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:45:08+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_CleanupCombatScene.c"
+updated_at = "2026-12-26T01:02:52+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 name = "cut_CleanupCombatScene"
 kind = "FUNCTION"
 symbol = "_cut_CleanupCombatScene"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_CleanupCombatScene.c"
 
 ["GOLDDETL.0x004bfd50".verification]
 source_hash = "da510c6686c33faf400137b605a0aabc27a5894b6c7a25ebfb0d43315e6bc2f5"
@@ -619113,13 +619137,14 @@ measured_at = "2026-12-24T22:16:41+00:00"
 ["GOLDDETL.0x004bff70"]
 size = 473
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-20T00:24:55+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_PlaceCombatTeamAtDummies.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:02:58+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 name = "cut_PlaceCombatTeamAtDummies"
 kind = "FUNCTION"
 symbol = "_cut_PlaceCombatTeamAtDummies"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_PlaceCombatTeamAtDummies.c"
 
 ["GOLDDETL.0x004bff70".verification]
 source_hash = "86c6321da6af8144af9b8fe441fdcc57e05d4eb25bbb92a7910288c26c01575f"
@@ -619152,13 +619177,14 @@ updated_by = "test"
 ["GOLDDETL.0x004c0150"]
 size = 173
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_RunGfxCutscene.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:03:04+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 name = "cut_RunGfxCutscene"
 kind = "FUNCTION"
 symbol = "_cut_RunGfxCutscene"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_RunGfxCutscene.c"
 
 ["GOLDDETL.0x004c0150".verification]
 source_hash = "dcea2f480e59b9e5293728fb3830565389a944c076d314c3b16fb965f1563899"
@@ -619186,12 +619212,13 @@ measured_at = "2026-12-24T22:16:41+00:00"
 size = 91
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:41:31+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_RunCombatFlightOutro.c"
+updated_at = "2026-12-26T01:03:10+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 name = "cut_RunCombatFlightOutro"
 kind = "FUNCTION"
 symbol = "_cut_RunCombatFlightOutro"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_RunCombatFlightOutro.c"
 
 ["GOLDDETL.0x004c0200".verification]
 source_hash = "b8e867a516325000a429cb9f58932dbe59ac79bc73e92552bd8554ec38318eb5"
@@ -619218,13 +619245,14 @@ measured_at = "2026-12-24T22:16:41+00:00"
 ["GOLDDETL.0x004c0260"]
 size = 241
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_FindCombatTarget.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:03:15+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 name = "cut_FindCombatTarget"
 kind = "FUNCTION"
 symbol = "_cut_FindCombatTarget"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_FindCombatTarget.c"
 
 ["GOLDDETL.0x004c0260".verification]
 source_hash = "69bdf10ff78619a5b5bebf006deb1f7c81e7aba2ca1f2b28777652edb32b4fc9"
@@ -619290,13 +619318,14 @@ updated_by = "test"
 ["GOLDDETL.0x004c04c0"]
 size = 352
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-11T23:43:53+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_FindBestBalancedTile.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:03:21+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 name = "gm_FindBestBalancedTile"
 kind = "FUNCTION"
 symbol = "_gm_FindBestBalancedTile"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_FindBestBalancedTile.c"
 
 ["GOLDDETL.0x004c04c0".verification]
 source_hash = "f2f4b9be9fde736b6187bdd6d6179b5d11a21103299303cc61b47cb7e63b87ec"
@@ -619335,13 +619364,14 @@ updated_by = "test"
 ["GOLDDETL.0x004c0620"]
 size = 369
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T17:28:47+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_FindBestCombatCell.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:03:27+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 name = "gm_FindBestCombatCell"
 kind = "FUNCTION"
 symbol = "_gm_FindBestCombatCell"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_FindBestCombatCell.c"
 
 ["GOLDDETL.0x004c0620".verification]
 source_hash = "e21a0c9ef6087f527d623bbb9075210f4333566f789864fd1e6861c0b63e3f52"
@@ -858441,12 +858471,13 @@ measured_at = "2026-12-24T20:27:53+00:00"
 size = 655
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_EquipDuelist.c"
+updated_at = "2026-12-26T01:02:34+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 symbol = "_gm_EquipDuelist"
 kind = "FUNCTION"
 name = "gm_EquipDuelist"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_EquipDuelist.c"
 
 ["GOLDTL.0x004d1d40".verification]
 source_hash = "2ac0091f65c4123962cd6f1ab7ce3074f34cb4a328208f701a7f391b6f297445"
@@ -858474,12 +858505,13 @@ measured_at = "2026-12-24T22:15:08+00:00"
 size = 26
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-30T08:27:40+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_ClearBuildingPickMask.c"
+updated_at = "2026-12-26T01:02:40+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 symbol = "_cut_ClearBuildingPickMask"
 name = "cut_ClearBuildingPickMask"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_ClearBuildingPickMask.c"
 
 ["GOLDTL.0x004d1fd0".verification]
 source_hash = "5d753df58deecf73c9cbbd560c523a46bf03c297ddf635452ee2da5f8d34f03c"
@@ -858512,13 +858544,14 @@ updated_by = "verify"
 ["GOLDTL.0x004d1ff0"]
 size = 2671
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T05:05:08+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_SetupBattleArena.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:02:46+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 symbol = "_cut_SetupBattleArena"
 name = "cut_SetupBattleArena"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_SetupBattleArena.c"
 
 ["GOLDTL.0x004d1ff0".verification]
 source_hash = "b15cb96583a7ac2d58a218be055296ade1b904ddc91582b0d3bb7d528d82d687"
@@ -858570,12 +858603,13 @@ updated_by = "test"
 size = 531
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:45:08+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_CleanupCombatScene.c"
+updated_at = "2026-12-26T01:02:52+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 symbol = "_cut_CleanupCombatScene"
 name = "cut_CleanupCombatScene"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_CleanupCombatScene.c"
 
 ["GOLDTL.0x004d2a60".verification]
 source_hash = "da510c6686c33faf400137b605a0aabc27a5894b6c7a25ebfb0d43315e6bc2f5"
@@ -858614,13 +858648,14 @@ updated_by = "test"
 ["GOLDTL.0x004d2c80"]
 size = 473
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-19T22:37:51+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_PlaceCombatTeamAtDummies.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:02:58+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 symbol = "_cut_PlaceCombatTeamAtDummies"
 name = "cut_PlaceCombatTeamAtDummies"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_PlaceCombatTeamAtDummies.c"
 
 ["GOLDTL.0x004d2c80".verification]
 source_hash = "86c6321da6af8144af9b8fe441fdcc57e05d4eb25bbb92a7910288c26c01575f"
@@ -858660,12 +858695,13 @@ updated_by = "test"
 size = 173
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_RunGfxCutscene.c"
+updated_at = "2026-12-26T01:03:04+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 symbol = "_cut_RunGfxCutscene"
 kind = "FUNCTION"
 name = "cut_RunGfxCutscene"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_RunGfxCutscene.c"
 
 ["GOLDTL.0x004d2e60".verification]
 source_hash = "dcea2f480e59b9e5293728fb3830565389a944c076d314c3b16fb965f1563899"
@@ -858693,12 +858729,13 @@ measured_at = "2026-12-24T22:15:08+00:00"
 size = 91
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:41:31+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_RunCombatFlightOutro.c"
+updated_at = "2026-12-26T01:03:10+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 symbol = "_cut_RunCombatFlightOutro"
 kind = "FUNCTION"
 name = "cut_RunCombatFlightOutro"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_RunCombatFlightOutro.c"
 
 ["GOLDTL.0x004d2f10".verification]
 source_hash = "b8e867a516325000a429cb9f58932dbe59ac79bc73e92552bd8554ec38318eb5"
@@ -858726,12 +858763,13 @@ measured_at = "2026-12-24T22:15:08+00:00"
 size = 241
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_FindCombatTarget.c"
+updated_at = "2026-12-26T01:03:15+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 symbol = "_cut_FindCombatTarget"
 kind = "FUNCTION"
 name = "cut_FindCombatTarget"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_FindCombatTarget.c"
 
 ["GOLDTL.0x004d2f70".verification]
 source_hash = "69bdf10ff78619a5b5bebf006deb1f7c81e7aba2ca1f2b28777652edb32b4fc9"
@@ -858803,13 +858841,14 @@ updated_by = "test"
 ["GOLDTL.0x004d31d0"]
 size = 352
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-11T23:49:35+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_FindBestBalancedTile.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:03:21+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 symbol = "_gm_FindBestBalancedTile"
 name = "gm_FindBestBalancedTile"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_FindBestBalancedTile.c"
 
 ["GOLDTL.0x004d31d0".verification]
 source_hash = "f2f4b9be9fde736b6187bdd6d6179b5d11a21103299303cc61b47cb7e63b87ec"
@@ -858854,13 +858893,14 @@ updated_by = "test"
 ["GOLDTL.0x004d3330"]
 size = 369
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T17:28:40+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_FindBestCombatCell.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T01:03:27+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_combat_arena.c"
 symbol = "_gm_FindBestCombatCell"
 name = "gm_FindBestCombatCell"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_FindBestCombatCell.c"
 
 ["GOLDTL.0x004d3330".verification]
 source_hash = "e21a0c9ef6087f527d623bbb9075210f4333566f789864fd1e6861c0b63e3f52"
