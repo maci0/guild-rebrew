@@ -43,6 +43,7 @@
 #include "Develop/Units/d3/d3_floor_material.h"
 #include "Develop/Units/d3/d3_floor_spec.h"
 #include "Develop/Units/d3/d3_floor.h"
+#include "Develop/DieGildeAddOn/auxillary/bk_box.h"
 /* clang-format on */
 
 extern char d3_Universes[64][992];
