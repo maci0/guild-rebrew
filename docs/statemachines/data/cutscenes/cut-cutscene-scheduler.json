@@ -264,7 +264,7 @@
       "calls": [
         "cut_ExecuteCutscene"
       ],
-      "src": "cut_UpdateCutscenes:?",
+      "src": "cut_UpdateCutscenes:59",
       "doc": "Nobody here takes part, but the host must work out the result."
     },
     {
@@ -303,7 +303,7 @@
   ],
   "notes": [
     "The model shows one entry. The real function handles all 96 entries in one call.",
-    "An entry with field +4 (done) already set starts 60 minutes early, because cut_UpdateCutscenes:? compares with the shifted time. This field can also be set over the network; that path is not modelled.",
+    "An entry with field +4 (done) already set starts 60 minutes early, because cut_UpdateCutscenes:68 compares with the shifted time. This field can also be set over the network; that path is not modelled.",
     "Field +0x28 is set only by cm_ExCutsceneReady (cm_ExCutsceneReady:18, RELOC in GOLDTL 0x004cd590), the handler of the ready command that cut_CutsceneReady sends and waits for. That handler also writes the event id into each participant's cutscene_id. The model sets the field at the end of the successful check, which is when cut_CutsceneReady returns 1. If the server rejects the command (cm_ChkCutsceneReady finds a participant bound to another event) the handler leaves +0x28 at 0, cut_CutsceneReady returns 0 and the event is postponed by 30 minutes."
   ]
 }

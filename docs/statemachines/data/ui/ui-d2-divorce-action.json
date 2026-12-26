@@ -200,7 +200,7 @@
       "to": "ask",
       "event": "click-accept",
       "doc": "The player lacks the action points or the money, so nothing happens and the dialog stays.",
-      "src": "d2_RunDivorceAction:?"
+      "src": "d2_RunDivorceAction:61"
     },
     {
       "from": "ask",

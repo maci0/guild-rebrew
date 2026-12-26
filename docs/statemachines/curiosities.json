@@ -450,8 +450,8 @@
       "GOLDTL 0x005d52d0",
       "d2_RunDivorceAction:40",
       "d2_RunDivorceAction:47",
-      "d2_RunDivorceAction:?",
-      "d2_RunDivorceAction:?"
+      "d2_RunDivorceAction:61",
+      "d2_RunDivorceAction:79"
     ],
     "basis": "source"
   },
@@ -531,7 +531,7 @@
     "evidence": [
       "GOLDTL 0x00506ab0",
       "GOLDTL 0x004f57e0",
-      "gm_KillSpieler:?",
+      "gm_KillSpieler:40",
       "gm_KillSpieler:53",
       "cm_FindFreeCrimeSlot:8"
     ],
@@ -1302,7 +1302,7 @@
     "category": "bug",
     "machine": "ui-d2-divorce-action",
     "text": "After submitting the settlement, the dialog clears its text, writes the confirmation and requests closure in the same button handler. There is no separate confirmation screen to acknowledge.",
-    "evidence": ["GOLDTL 0x005d52d0", "d2_RunDivorceAction:?", "d2_RunDivorceAction:88"],
+    "evidence": ["GOLDTL 0x005d52d0", "d2_RunDivorceAction:79", "d2_RunDivorceAction:88"],
     "basis": "source"
   },
   {

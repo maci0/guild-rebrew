@@ -212,7 +212,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The player confirms but has fewer than 6 action points or not enough money: a message box says so (text 0x74 or 0x75), nothing is spent and the form stays open.",
-      "src": "gm_HandleBekehren:?"
+      "src": "gm_HandleBekehren:68"
     },
     {
       "from": "dialog",
@@ -242,7 +242,7 @@
     }
   ],
   "notes": [
-    "The player path does not exclude kinds 6 and 7 from conversion (gm_HandleBekehren:75), the NPC path does (gm_HandleBekehren:?).",
+    "The player path does not exclude kinds 6 and 7 from conversion (gm_HandleBekehren:75), the NPC path does (gm_HandleBekehren:24).",
     "Both paths loop over all 768 entity slots and only touch kinds below 10."
   ]
 }

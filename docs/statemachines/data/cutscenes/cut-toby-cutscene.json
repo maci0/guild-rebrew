@@ -91,7 +91,7 @@
       "calls": [
         "cut_RunTurnRound"
       ],
-      "src": "cut_RunTobyCutscene:?",
+      "src": "cut_RunTobyCutscene:4",
       "doc": "First round finished."
     },
     {
@@ -104,7 +104,7 @@
       "calls": [
         "cut_WaitTicks"
       ],
-      "src": "cut_RunTobyCutscene:?",
+      "src": "cut_RunTobyCutscene:5",
       "doc": "Second round finished."
     },
     {
