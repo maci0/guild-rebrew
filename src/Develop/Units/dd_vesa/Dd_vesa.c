@@ -281,7 +281,7 @@ unsigned int dd_SurfaceBitDepth;
 unsigned int dd_HalfMaskPair;
 unsigned char dd_BlueShift;
 unsigned char dd_BlueBits;
-int g_1464fc0;
+int dd_SoftwareInitFlag;
 unsigned char dd_BlueLoss;
 unsigned char dd_GlyphIndexTable[256];
 HBITMAP dd_DibSection;
@@ -2299,7 +2299,7 @@ char dd_InitDisplayMode(
 	}
 	g_14635ac = mode;
 	g_1463590 = 0;
-	g_1464fc0 = 0;
+	dd_SoftwareInitFlag = 0;
 	g_1463584 = 0;
 	dd_BackbufferBottomRow = 0;
 	d3_ScreenWidth = width;

@@ -20,8 +20,8 @@ int ch_UpdateCharactersEnabled = 1;
 
 #ifdef REBREW_GOLD
 
-unsigned char g_5fe71c = 1;
-int g_5fe720 = 655;
+unsigned char d2_DirectDrawModeFlag = 1;
+int d2_PixelFormatCode = 655;
 int main_RenderElementsEnabled = 1;
 #endif
 

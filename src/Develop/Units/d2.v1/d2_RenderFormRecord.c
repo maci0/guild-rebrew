@@ -21,7 +21,7 @@ extern int d2_DrawSpriteFromSet(int, int, int, char*, unsigned char);
 extern void d2_SetSurfaceClipRect(int, int, int, int, int);
 extern int d2_BlitSurface(int, int, int, int, int, int, int, int, int);
 
-extern unsigned char g_5fe71c;
+extern unsigned char d2_DirectDrawModeFlag;
 extern char* d2_BlackTexture;
 extern int d2_ScreenSurface;
 extern void* g_6ed930;
@@ -73,7 +73,7 @@ void d2_RenderFormRecord(unsigned char* rec, int surf)
 		);
 	}
 	flags = *(int*) (rec + 0xc);
-	if ((flags & 0x400) == 0 && (flags & 1) == 0 && g_5fe71c != 1 && *(int*) (rec + 0x270) < 2 &&
+	if ((flags & 0x400) == 0 && (flags & 1) == 0 && d2_DirectDrawModeFlag != 1 && *(int*) (rec + 0x270) < 2 &&
 		(flags & 0x1000) != 0) {
 		d2_BlitSurfaceToSurface(
 			0,
@@ -86,7 +86,7 @@ void d2_RenderFormRecord(unsigned char* rec, int surf)
 			surf
 		);
 	}
-	if (*(int*) (rec + 0x270) == 2 && (*(int*) (rec + 0xc) & 0x1000) != 0 && g_5fe71c != 1) {
+	if (*(int*) (rec + 0x270) == 2 && (*(int*) (rec + 0xc) & 0x1000) != 0 && d2_DirectDrawModeFlag != 1) {
 		d2_BlitSurfaceToSurface(
 			*(short*) (rec + 4),
 			*(short*) (rec + 6),
@@ -104,7 +104,7 @@ void d2_RenderFormRecord(unsigned char* rec, int surf)
 	c = *(short*) (rec + 8) - *(int*) (rec + 0x3a0) - *(int*) (rec + 0x398);
 	d = *(short*) (rec + 0xa) - *(int*) (rec + 0x3a4) - *(int*) (rec + 0x39c);
 
-	if ((*(unsigned char*) (rec + 0xc) & 1) != 0 && *(int*) (rec + 0x270) == 2 && g_5fe71c != 1) {
+	if ((*(unsigned char*) (rec + 0xc) & 1) != 0 && *(int*) (rec + 0x270) == 2 && d2_DirectDrawModeFlag != 1) {
 		if (d2_BlackTexture != 0 && surf == d2_ScreenSurface) {
 			d2_UnlockSurface(d2_ScreenSurface);
 			d3_DrawRotatedTextureQuad(
@@ -141,7 +141,7 @@ void d2_RenderFormRecord(unsigned char* rec, int surf)
 		}
 	}
 
-	if ((*(unsigned char*) (rec + 0xc) & 1) != 0 && g_5fe71c == 1) {
+	if ((*(unsigned char*) (rec + 0xc) & 1) != 0 && d2_DirectDrawModeFlag == 1) {
 		if (d2_BlackTexture != 0 && surf == d2_ScreenSurface) {
 			d2_UnlockSurface(d2_ScreenSurface);
 			d3_DrawRotatedTextureQuad(

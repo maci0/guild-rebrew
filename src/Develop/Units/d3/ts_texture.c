@@ -174,12 +174,12 @@ unsigned int d3_SurfaceCacheUsed;
 unsigned int d3_SurfaceCacheCapacity;
 D3_PALETTE* d3_HiColorTextureBank;
 unsigned int d3_HiColorTextureCount;
-int g_fb91b4;
+int d3_SurfaceCacheCursor;
 
 extern unsigned char g_633450;          /* hardware rendering */
 extern unsigned char d3_TextureMipSkip; /* mip levels to skip */
 extern unsigned int d3_CurrentTick;
-extern int g_6333cc;
+extern volatile int gm_GameTicks;
 
 unsigned int d2_PackColorForPixelFormat(unsigned char r, unsigned char g, unsigned char b);
 void d3d_CreateSquareTexture(
@@ -213,7 +213,7 @@ void d3_InitSurfaceCache(unsigned int capacity)
 
 	zero = 0;
 	d3_SurfaceCacheCapacity = capacity;
-	g_fb91b4 = zero;
+	d3_SurfaceCacheCursor = zero;
 	d3_SurfaceCacheUsed = zero;
 	if (capacity > zero) {
 		d3_SurfaceCacheSlots = m_alloc(capacity * sizeof(SURFACE_CACHE_SLOT), "d3_ts:SurfaceCache");
@@ -483,7 +483,7 @@ void d3_InitTextures(int textures, int hicol, int flags, int mode)
 	memset(d3_TextureScrollUOffsets, 0, sizeof(d3_TextureScrollUOffsets));
 	d3_NextTextureId = zero;
 	memset(d3_TextureScrollVOffsets, 0, sizeof(d3_TextureScrollVOffsets));
-	d3_TextureScrollLastTick = g_6333cc;
+	d3_TextureScrollLastTick = gm_GameTicks;
 	d3_InitSurfaceCache(mode);
 }
 

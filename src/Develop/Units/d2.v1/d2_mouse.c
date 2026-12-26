@@ -767,7 +767,7 @@ extern int d2_HoverLatchedFlag;
 extern int d2_HoverStartTime;
 
 #if defined(REBREW_GOLD)
-extern int g_6333d0;
+extern int tb_AnimationTicks;
 #endif
 extern int d2_HoverPendingFlag;
 
@@ -882,7 +882,7 @@ int d2_GoldSelectionHoverAnchorY = -1;
 int d2_HoverTextEnabled = 1;
 int d2_HoverAnchorX = -1;
 int d2_HoverAnchorY = -1;
-int g_67d8e8 = -1;
+int d2_SelectedControlMouseClip = -1;
 #endif
 int d2_TextCaretElementId = -1;
 
@@ -1375,7 +1375,7 @@ void d2_UpdateMouseHoverAndScroll(void)
 		g_f8a676 < (ay = d2_GoldHoverAnchorY) - 5 || g_f8a674 > d2_GoldHoverAnchorX + 5 || g_f8a676 > ay + 5 ||
 		io_LeftButtonHeld != 0) {
 		d2_HoverLatchedFlag = -1;
-		d2_HoverStartTime = g_6333d0;
+		d2_HoverStartTime = tb_AnimationTicks;
 		d2_HoverPendingFlag = 0;
 		d2_GoldHoverAnchorX = g_f8a674;
 		d2_GoldHoverAnchorY = g_f8a676;
@@ -1394,7 +1394,7 @@ void d2_UpdateMouseHoverAndScroll(void)
 	}
 	if (io_MiddleButtonHeld == 0) {
 		d2_HoverLatchedFlag = -1;
-		d2_HoverStartTime = g_6333d0;
+		d2_HoverStartTime = tb_AnimationTicks;
 		d2_GoldHoverAnchorX = g_f8a674;
 		d2_GoldHoverAnchorY = g_f8a676;
 		d2_HoverPendingFlag = 0;
@@ -1654,8 +1654,8 @@ void d2_ClearSelectedControl(void)
 	if ((*(char**) &tp_d2_SelectedControl) != 0) {
 		((D2_CONTROL_TL*) d2_Controls)[*(int*) ((*(char**) &tp_d2_SelectedControl) + 0x134)].value_03c = 0;
 		(*(char**) &tp_d2_SelectedControl) = 0;
-		if (g_67d8e8 != -1) {
-			g_67d8e8 = -1;
+		if (d2_SelectedControlMouseClip != -1) {
+			d2_SelectedControlMouseClip = -1;
 			io_MouseBottomBound = d2_SavedMouseBottomBound;
 			io_MouseTopBound = d2_SavedMouseTopBound;
 		}

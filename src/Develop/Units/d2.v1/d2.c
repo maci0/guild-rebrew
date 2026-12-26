@@ -5680,10 +5680,10 @@ void d2_RenderAllElements(void)
 			case 0x11:
 				if (e->mode > 0) {
 					d2_NoOp(x, y, d2_ScreenSurface, (char*) e->data.s32);
-					if (e->mode == 2 && g_5fe71c != 1) {
+					if (e->mode == 2 && d2_DirectDrawModeFlag != 1) {
 						d2_NoOp(x, y, (int) d2_GoldUiDrawingSurface, (char*) e->data.s32);
 					}
-					if (g_5fe71c != 1) {
+					if (d2_DirectDrawModeFlag != 1) {
 						e->mode--;
 					}
 				}
@@ -12119,7 +12119,7 @@ char* d2_SelectFont(int id);
 #include "Develop/Units/d2.v1/gold_window.h"
 extern int d2_MainHwnd;
 extern GuiObj d2_Forms[];
-extern int g_5fe720;
+extern int d2_PixelFormatCode;
 extern int dd_PixelFormatCode;
 extern FILE* d2_ResourceFile;
 extern char d2_ResourceFilePath[];
@@ -12229,7 +12229,7 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 	for (i = 0; i < 0x300; i++) {
 		((D2_CONTROL_GOLD*) d2_Controls)[i].value_000 = i;
 	}
-	g_5fe720 = dd_PixelFormatCode;
+	d2_PixelFormatCode = dd_PixelFormatCode;
 	if (d2_ResourceFile) {
 		return 0;
 	}
@@ -13538,7 +13538,7 @@ void d2_RenderFormToTextures(int slot)
 					}
 					break;
 				case 0x11:
-					if (obj->mode > 0 && g_5fe71c != 1) {
+					if (obj->mode > 0 && d2_DirectDrawModeFlag != 1) {
 						obj->mode--;
 					}
 					break;

@@ -171,7 +171,7 @@ PLANT_INFO plt_PlantInfo[4] = {
 };
 
 #if !defined(REBREW_SERVER)
-int g_6f0748 = 0;
+int plt_NextPlantSlotId = 0;
 BK_BOX* g_aux_entity_buffer;
 int* rd_SupermapScenePtr;
 #endif

@@ -783,7 +783,7 @@ void* evt_FindScriptById(int);
 int evt_RequestScriptExit(char*);
 CUTSCENE_RECORD* cut_FindCutsceneById(int id);
 extern int g_633444;
-extern int g_6f0748;
+extern int plt_NextPlantSlotId;
 extern unsigned char* g_7e3f30;
 extern signed char g_76fa60[];
 void d3_SelectSceneContext(int a, int b);
@@ -11443,7 +11443,7 @@ int plt_ExecutePlantSlotCommand(int cmd, char* result)
 	needs_create = 0;
 
 	if (nt_ClientSocket != -1) {
-		g_6f0748 = *(int*) (cmd + 0x10);
+		plt_NextPlantSlotId = *(int*) (cmd + 0x10);
 	}
 	entity = (char*) gm_StartFilteredEntitySearch(1, 1, *(int*) (cmd + 0x14));
 	if (entity != 0) {

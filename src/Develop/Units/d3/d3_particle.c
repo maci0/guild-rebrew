@@ -387,7 +387,7 @@ void d3_LoadTextureSurface(int texture);
 
 #if defined(REBREW_GOLD)
 extern int d3_TextureBank;
-extern int g_6333cc;
+extern volatile int gm_GameTicks;
 extern char g_fb9280[];
 SCENE_RESOURCE* d3_LoadOrReuseTexture(const char* name, unsigned int style, unsigned char flags, unsigned char control);
 void d3_LoadTextureSurface(SCENE_RESOURCE* resource, int selector);
@@ -763,7 +763,7 @@ char* d3_CreateParticleSystem(
 			s->f_1c = 0;
 			s->f_24 = 0;
 			s->f_20 = 0;
-			stamp = g_6333cc;
+			stamp = gm_GameTicks;
 			for (i = 0; i < s->f_d0.s32; i++) {
 				*(int*) (s->f_28.p + i * 0x54 + 0x38) = 0;
 				*(int*) (s->f_28.p + i * 0x54 + 0x3c) = 0;

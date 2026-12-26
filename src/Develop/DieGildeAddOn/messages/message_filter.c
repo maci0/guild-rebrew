@@ -6,13 +6,12 @@
 __declspec(dllimport) unsigned int __stdcall GetPrivateProfileIntA(const char*, const char*, int, const char*);
 extern char main_MessageFilterIniPath[256];
 extern int main_MessageFilterMask;
-extern char g_77df20[];
 __declspec(dllimport) int __stdcall WritePrivateProfileStringA(const char*, const char*, const char*, const char*);
 
 int main_MessageFilterMask = 0;
 /* The tutorial state is reached through the pointer only; its size is the distance to the next variable. */
 int d2_TutorialStateData[32];
-char g_77df20[256];
+char main_MessageFilterIniPath[256];
 
 /* ADDRESS: GOLDDETL 0x00563bf0 */
 /* ADDRESS: GOLD 0x00575880 */
@@ -30,7 +29,7 @@ void io_SaveMessageFilterMask(void)
 	char buf[12];
 
 	sprintf(buf, "%d", main_MessageFilterMask);
-	WritePrivateProfileStringA("Game", "message_filter_mask", buf, g_77df20);
+	WritePrivateProfileStringA("Game", "message_filter_mask", buf, main_MessageFilterIniPath);
 }
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)

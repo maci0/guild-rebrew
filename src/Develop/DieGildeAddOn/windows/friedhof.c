@@ -565,7 +565,7 @@ int ai_FindEntityInFavorRange(
 );
 extern unsigned char g_entity_base[];
 extern int dword_100f1dc;
-extern int dword_14ce8e0;
+extern int io_RightButtonReleased;
 extern unsigned short word_774970;
 extern unsigned char byte_7f4e28[];
 extern unsigned int dword_7e46ac;
@@ -3052,7 +3052,7 @@ void d2_RunAlternLassenDialog(const unsigned char* entity)
 	cancel = d2_GetWindowListItem(dlg, 2, r + 1);
 	dword_100f1dc = -1;
 	do {
-		if (dword_14ce8e0 != 0) {
+		if (io_RightButtonReleased != 0) {
 			dword_774654 = 1;
 		}
 		else if (dword_100f1dc != -1) {

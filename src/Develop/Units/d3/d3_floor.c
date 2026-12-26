@@ -174,15 +174,15 @@ __inline static void _mm_empty(void){__asm emms}
 #endif
 
 #if defined(REBREW_GOLD)
-#define D3_FLOOR_LIGHT_SCALE g_633740
+#define D3_FLOOR_LIGHT_SCALE d3_FloorLightScale
 #endif
 
 #if defined(REBREW_GOLDDETL)
-#define D3_FLOOR_LIGHT_SCALE g_661628
+#define D3_FLOOR_LIGHT_SCALE d3_FloorLightScale
 #endif
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define D3_FLOOR_LIGHT_SCALE g_6b8308
+#define D3_FLOOR_LIGHT_SCALE d3_FloorLightScale
 #endif
 
 #if defined(REBREW_GOLD)
@@ -681,7 +681,7 @@ extern int d3_FloorOutputPitch;
 extern int d3_FloorWeightPitch;
 /* MMX floor-row blitter. Asm because MSVC 6 emits no MMX instructions from C
  * and the body uses ebp as a pointer (docs/handwritten-asm.md). */
-extern unsigned int g_fbb870;
+extern unsigned int d3_FloorTileColumnCount;
 extern unsigned char d3_FloorBlendWeights16[1024];
 extern unsigned char d3_FloorBlendWeights32[4096];
 extern unsigned char d3_FloorBlendWeights64[16384];
@@ -696,7 +696,7 @@ extern void d3_BlitWeightedFloorRows16NoMMX(
 extern unsigned char d3_FloorTextureMipLevel;
 extern unsigned char d3_FloorTileShift;
 extern char d3_Universes[64][992];
-extern unsigned char g_63373c;
+extern unsigned char d3_FloorMipmapEnabled;
 char* d3_FindFloorTileCacheEntry(
 	unsigned char* grid,
 	unsigned int dimension,
@@ -738,15 +738,15 @@ extern void* d3_Direct3DDevice8;
 /* forward decl removed: d3_RebuildFloorMeshes defined above */
 
 #if defined(REBREW_GOLD)
-extern float g_633740;
+extern float d3_FloorLightScale;
 #endif
 
 #if defined(REBREW_GOLDDETL)
-extern float g_661628;
+extern float d3_FloorLightScale;
 #endif
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-extern float g_6b8308;
+extern float d3_FloorLightScale;
 #endif
 void d3_TransformPoint(char* object, float* in, float* out);
 extern float d3_UnitAxisVectors[3];
@@ -862,9 +862,9 @@ float d3_FloorCellProjectedCorners[8][20] = {0};
 int d3_CurrentFloor = 0;
 
 #if defined(REBREW_GOLD)
-unsigned char g_63373c = 0;
+unsigned char d3_FloorMipmapEnabled = 0;
 unsigned char d3_FloorRenderModeFlags = 0;
-float g_633740 = 0;
+float d3_FloorLightScale = 0;
 unsigned int d3_FloorCacheCapacity = 0;
 int d3_FloorTileTexResolution = 0;
 int d3_FloorCacheSlots = 0;
@@ -877,11 +877,11 @@ unsigned char d3_FloorMipmapEnabled = 0;
 #endif
 
 #if defined(REBREW_GOLDDETL)
-float g_661628 = 0;
+float d3_FloorLightScale = 0;
 #endif
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-float g_6b8308 = 0;
+float d3_FloorLightScale = 0;
 #endif
 
 #if defined(REBREW_GOLD)
@@ -889,7 +889,7 @@ unsigned int d3_FloorBlueTable[256];
 unsigned int d3_FloorGreenTable[256];
 unsigned int d3_FloorRedTable[256];
 float d3_FloorLight[4];
-unsigned int g_fbb870;
+unsigned int d3_FloorTileColumnCount;
 int d3_FloorOutputPitch;
 float d3_FloorHighlight[4];
 /* Texture coordinates of the two triangles of a water tile. */
@@ -1000,7 +1000,7 @@ void d3_BlitWeightedFloorRows16(char* output, unsigned char* weights, unsigned c
 		do {
 			a = source;
 			out = (unsigned short*) output;
-			columns = g_fbb870;
+			columns = d3_FloorTileColumnCount;
 			do {
 				blue = *(unsigned int*) a;
 				blue &= 255;
@@ -1025,7 +1025,7 @@ void d3_BlitWeightedFloorRows16(char* output, unsigned char* weights, unsigned c
 		offset = row;
 		w = weights;
 		out = (unsigned short*) output;
-		columns = g_fbb870;
+		columns = d3_FloorTileColumnCount;
 		do {
 			a = sources[0] + offset;
 			b = sources[1] + offset;
@@ -1092,7 +1092,7 @@ void d3_BlitWeightedFloorRows16(char* output, unsigned char* weights, unsigned c
 	CopyRow:
 		push edi
 		push esi
-		mov ebp, dword ptr g_fbb870 ; ebp = columns left
+		mov ebp, dword ptr d3_FloorTileColumnCount ; ebp = columns left
 		align 16
 	CopyPixel:
 		mov eax, [esi]
@@ -1129,7 +1129,7 @@ void d3_BlitWeightedFloorRows16(char* output, unsigned char* weights, unsigned c
 		push edi
 		push edx
 		push ebp
-		mov ecx, dword ptr g_fbb870 ; ecx = columns left
+		mov ecx, dword ptr d3_FloorTileColumnCount ; ecx = columns left
 		align 16
 	BlendPixel:
 		mov eax, [esi]
@@ -1209,7 +1209,7 @@ void d3_BlitFloorTileCells(char* buffer, char* desc)
 	corners[1] = (int*) d3_FloorBlendWeights32;
 	corners[2] = (int*) d3_FloorBlendWeights64;
 	ratio = *(unsigned int*) (desc + 12) / *(unsigned int*) (desc + 16);
-	g_fbb870 = ratio;
+	d3_FloorTileColumnCount = ratio;
 	/* NOLINTNEXTLINE(misc-redundant-expression): the redundant test reproduces the native code */
 	if (ratio >= 16 && ratio > 64) {
 		s = 64;
@@ -1236,7 +1236,7 @@ void d3_BlitFloorTileCells(char* buffer, char* desc)
 			corners[1] = (int*) (lut[m[x]] + off);
 			corners[2] = (int*) (lut[m[x + 4]] + off);
 			corners[3] = (int*) (lut[m[x + 5]] + off);
-			off = g_fbb870;
+			off = d3_FloorTileColumnCount;
 			(*(BLIT_FN*) &d3_BlitWeightedFloorRowsProc)(
 				(short*) buffer + (*(unsigned int*) (desc + 12) * y + x) * off,
 				src,
@@ -1581,12 +1581,12 @@ void d3_SetFloorTextureMode(unsigned char c)
 	int p;
 	int s;
 
-	if (c == g_63373c) {
+	if (c == d3_FloorMipmapEnabled) {
 		return;
 	}
 	d3_ResetFloorTileCache();
 	p = d3_CurrentFloor;
-	g_63373c = c;
+	d3_FloorMipmapEnabled = c;
 	if (p != 0) {
 		d3_RefreshFloorTexturesIfPresent(p);
 	}
@@ -1841,7 +1841,7 @@ int d3_AcquireFloorTileTexture(
 			slot[7] = size;
 			*(int*) &key = 0;
 			key.c[0] = 0xff;
-			slot[0] = (int) d3_CreateHardwareTexture(names[extent], size, key, 0, 0, (*(char*) &g_63373c));
+			slot[0] = (int) d3_CreateHardwareTexture(names[extent], size, key, 0, 0, (*(char*) &d3_FloorMipmapEnabled));
 			((int*) slot[0])[0x16] = 0;
 		}
 		else {
@@ -1871,7 +1871,7 @@ void d3_InitFloorTileRenderer(int count, unsigned int resolution, unsigned char 
 	);
 	d3_InitFloorTileCache(count);
 	d3_SetFloorTextureResolution(resolution);
-	g_63373c = mode;
+	d3_FloorMipmapEnabled = mode;
 	d3_FloorRenderModeFlags = option;
 	d3_FloorWaterLowerUv.u0 = 0.0f;
 	d3_FloorWaterLowerUv.v0 = 0.0f;
@@ -6963,7 +6963,7 @@ void d3_RenderFloor(FLOOR* floor, unsigned char animate)
 							if (buffer != 0) {
 								d3_BlitFloorTileCells(buffer, tile_cells + 0x10);
 								d3_UnlockSurface(*(void**) (texture + 0x60));
-								if (g_63373c) {
+								if (d3_FloorMipmapEnabled) {
 									d3_BuildTextureMipMaps(*(void**) (texture + 0x60), 0);
 								}
 								tile_cells[0x40] = 1;
@@ -7064,7 +7064,7 @@ int d3_BuildFloorTileTextures(D3_FLOOR_GOLD* floor)
 								if (buffer != 0) {
 									d3_BlitFloorTileCells(buffer, description + 0x10);
 									d3_UnlockSurface(*(void**) (resource + 0x60));
-									if (g_63373c != 0) {
+									if (d3_FloorMipmapEnabled != 0) {
 										d3_BuildTextureMipMaps(*(void**) (resource + 0x60), 0);
 									}
 									description[0x40] = 1;

@@ -182,9 +182,9 @@ typedef struct {
 	char pad21[3];
 } rec24_ls_LoadMissionJobs;
 
-extern int g_10069a4;
-extern int g_10069a8;
-extern char g_10069c0;
+extern int gm_FirstMissionEntityId;
+extern int gm_FirstMissionSyncParams;
+extern char gm_FirstMissionStatusFlag;
 int d2_LoadForm(int, int, char*);
 int d2_SetForm(int, int);
 int io_AppendText(char*, ...);
@@ -265,9 +265,9 @@ GM_MISSION_SPEC gm_MissionSpecs[48] = {
 int gm_MissionCheckTriggerFlag = 0;
 int d2_HistoryMissionVoiceBank = 0;
 char gm_MissionJobs[4];
-int g_10069a4;
-int g_10069a8;
-char g_10069c0;
+int gm_FirstMissionEntityId;
+int gm_FirstMissionSyncParams;
+char gm_FirstMissionStatusFlag;
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x004b3b30 */
@@ -430,10 +430,10 @@ int* gm_FindNextMissionSpec(int key, int* previous)
 void gm_SetFirstMissionJob(int entityId, int missionOp)
 {
 	(*(int*) gm_MissionJobs) = missionOp;
-	g_10069a4 = entityId;
-	g_10069a8 = 0;
-	((void (*)(void*, int, int, int)) sim_SetSyncParams)(&g_10069a8, 0, 0, 0);
-	g_10069c0 = 0;
+	gm_FirstMissionEntityId = entityId;
+	gm_FirstMissionSyncParams = 0;
+	((void (*)(void*, int, int, int)) sim_SetSyncParams)(&gm_FirstMissionSyncParams, 0, 0, 0);
+	gm_FirstMissionStatusFlag = 0;
 }
 
 /* ADDRESS: GOLD 0x004b3c10 */

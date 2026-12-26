@@ -2182,7 +2182,7 @@ typedef struct {
 
 extern int d2_RunMetalProduktionDialog(char* building);
 /* SIZE 0x38 */
-extern Pair g_778d48[4];
+extern Pair d2_WareInputLanePairs[4];
 extern Pair d2_WareOutputLanes[2];
 extern int d2_ProduktionCategoryFilter;
 extern Slot d2_WareProdSlots[16];
@@ -2241,7 +2241,7 @@ extern char d2_Forms[];
 #endif
 int d2_PositionControl(D2_COORD x, D2_COORD y, int slot);
 extern Pair d2_WareInputLanes[4];
-extern Lane g_778d4c[4];
+extern Lane d2_WareInputLaneKinds[4];
 int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 int d2_AddWindowField(int, int, int, int, int);
 void d2_CloseWindow(int);
@@ -2567,8 +2567,8 @@ char str_Handel_Handel_Transport[] = "Handel\\Handel_Transport";
 #endif
 int d3_PrefixObjectCount = 0;
 Pair d2_WareInputLanes[4];
-Pair g_778d48[4];
-Lane g_778d4c[4];
+Pair d2_WareInputLanePairs[4];
+Lane d2_WareInputLaneKinds[4];
 Slot_778da0 d2_StockUiSlots[16];
 Pair d2_WareOutputLanes[2];
 char** d3_PrefixObjectList;
@@ -2585,8 +2585,8 @@ void d2_ResetBuildingUiSlots(void)
 	int j;
 
 	for (i = 0; i < 4; i++) {
-		g_778d48[i].x0 = -1;
-		g_778d48[i].x8 = -1;
+		d2_WareInputLanePairs[i].x0 = -1;
+		d2_WareInputLanePairs[i].x8 = -1;
 	}
 	for (i = 0; i < 2; i++) {
 		d2_WareOutputLanes[i].x0 = 0;
@@ -3767,7 +3767,7 @@ int d2_SyncWareProduktionSlotGrid(char* building, char* productionState)
 	cat = gm_GetBuildingTypeCategory(*(unsigned char*) building);
 
 	for (i = 0; i < 4; i++) {
-		g_778d48[i].x4 = tbl1[*(unsigned char*) (productionState + 0x1c)][i];
+		d2_WareInputLanePairs[i].x4 = tbl1[*(unsigned char*) (productionState + 0x1c)][i];
 	}
 	for (i = 0; i < 2; i++) {
 		d2_WareOutputLanes[i].x4 = tbl2[*(unsigned char*) (productionState + 0x1d)][i];
@@ -3922,7 +3922,7 @@ int d2_SyncWareProduktionSlotGrid(char* building, char* productionState)
 	cat = gm_GetBuildingTypeCategory(*(unsigned char*) building);
 
 	for (i = 0; i < 4; i++) {
-		g_778d48[i].x4 = tbl1[*(unsigned char*) (productionState + 0x1c)][i];
+		d2_WareInputLanePairs[i].x4 = tbl1[*(unsigned char*) (productionState + 0x1c)][i];
 	}
 	for (i = 0; i < 2; i++) {
 		d2_WareOutputLanes[i].x4 = tbl2[*(unsigned char*) (productionState + 0x1d)][i];
@@ -4398,7 +4398,7 @@ int d2_BuildProduktionSlotGrid(char* msg, char* src)
 	tbl[16][2] = 4;
 	tbl[16][3] = 4;
 	for (i = 0; i < 4; i++) {
-		g_778d4c[i].kind = tbl[(unsigned char) msg[0x1c]][i];
+		d2_WareInputLaneKinds[i].kind = tbl[(unsigned char) msg[0x1c]][i];
 	}
 	p = gm_QueryEntities(*(int*) (src + 0x14), 1, 5);
 	while (p != 0) {
@@ -4867,7 +4867,7 @@ void d2_UpdateProduktionSlotTile(int dialog, int form, void* rArg, int makeIcon,
 
 #if defined(REBREW_GOLD)
 #define cm_AppendCommandSyncField ((void (*)(int, int, int, void*)) cm_AppendCommandSyncField)
-#define g_778d4c (*(SyncLane(*)[4]) g_778d4c)
+#define d2_WareInputLaneKinds (*(SyncLane(*)[4]) d2_WareInputLaneKinds)
 #define d2_StockUiSlots (*(SyncSlot(*)[16]) d2_StockUiSlots)
 /* ADDRESS: GOLD 0x0058ef10 */
 /* ADDRESS: GOLDDE 0x0058ee30 */
@@ -4885,7 +4885,7 @@ int d2_SyncProduktionSlotGrid(int market_context, char* storage_panel)
 
 	for (i = 0; i < 4; i++) {
 		layoutIndex = *(unsigned char*) (storage_panel + 0x1c);
-		g_778d4c[i].kind = layoutValues[i + layoutIndex * 4];
+		d2_WareInputLaneKinds[i].kind = layoutValues[i + layoutIndex * 4];
 	}
 
 	slot_object = (unsigned short*) gm_QueryEntities(*(int*) (storage_panel + 0x14), 1, 5);
@@ -4986,14 +4986,14 @@ int d2_SyncProduktionSlotGrid(int market_context, char* storage_panel)
 	return hasActiveControl;
 }
 #undef d2_StockUiSlots
-#undef g_778d4c
+#undef d2_WareInputLaneKinds
 #undef cm_AppendCommandSyncField
 
 #endif
 
 #if !defined(REBREW_GOLD)
 #define cm_AppendCommandSyncField ((void (*)(int, int, int, void*)) cm_AppendCommandSyncField)
-#define g_778d4c (*(SyncLane(*)[4]) g_778d4c)
+#define d2_WareInputLaneKinds (*(SyncLane(*)[4]) d2_WareInputLaneKinds)
 #define d2_StockUiSlots (*(SyncSlot(*)[16]) d2_StockUiSlots)
 /* ADDRESS: GOLDTL 0x005974e0 */
 /* ADDRESS: GOLDDETL 0x0057cfa0 */
@@ -5011,7 +5011,7 @@ int d2_SyncProduktionSlotGrid(int market_context, char* storage_panel)
 
 	for (i = 0; i < 4; i++) {
 		layoutIndex = *(unsigned char*) (storage_panel + 0x1c);
-		g_778d4c[i].kind = layoutValues[i + layoutIndex * 4];
+		d2_WareInputLaneKinds[i].kind = layoutValues[i + layoutIndex * 4];
 	}
 
 	slot_object = (unsigned short*) gm_QueryEntities(*(int*) (storage_panel + 0x14), 1, 5);
@@ -5112,7 +5112,7 @@ int d2_SyncProduktionSlotGrid(int market_context, char* storage_panel)
 	return hasActiveControl;
 }
 #undef d2_StockUiSlots
-#undef g_778d4c
+#undef d2_WareInputLaneKinds
 #undef cm_AppendCommandSyncField
 
 #endif
@@ -5381,7 +5381,7 @@ int d2_UpdateProduktionSlotGrid(char* ep)
 
 	for (i = 0; i < 4; i++) {
 		b = *(u8*) (ep + 0x1c);
-		g_778d4c[i].kind = tbl[i + b * 4];
+		d2_WareInputLaneKinds[i].kind = tbl[i + b * 4];
 	}
 
 	q = gm_QueryEntities(*(int*) (ep + 0x14), 1, 5);
@@ -7004,7 +7004,7 @@ void d2_RunWorldHudLoop(void)
 	char c;
 
 	season = gm_GetSeason((char*) &gm_GameTime);
-	g_677508 = -1;
+	d3_ActiveSelectionSlot = -1;
 	d3_ResetWorldSceneState();
 	if (d3_FloorGeometryDirty) {
 		d3_BuildFloorGeometry((int*) d3_CurrentFloor);

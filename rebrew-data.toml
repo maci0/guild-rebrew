@@ -166809,10 +166809,10 @@ updated_at = "2026-12-24T20:51:35+00:00"
 
 ["GOLD.0x0063373c"]
 type = "unsigned char"
-name = "g_63373c"
+name = "d3_FloorMipmapEnabled"
 size = 1
 updated_by = "data"
-updated_at = "2026-12-23T17:40:03+00:00"
+updated_at = "2026-12-26T05:28:53+00:00"
 
 ["GOLD.0x00fc294c"]
 type = "float"
@@ -166902,10 +166902,10 @@ updated_at = "2026-12-24T20:51:38+00:00"
 
 ["GOLDDE.0x0063373c"]
 type = "unsigned char"
-name = "g_63373c"
+name = "d3_FloorMipmapEnabled"
 size = 1
 updated_by = "data"
-updated_at = "2026-12-23T17:40:31+00:00"
+updated_at = "2026-12-26T05:28:55+00:00"
 
 ["GOLDDE.0x00fc294c"]
 type = "float"
@@ -167125,13 +167125,13 @@ name = "g_5f2900"
 type = "char[]"
 
 ["GOLD.0x005f3418"]
-name = "g_677508"
+name = "d3_ActiveSelectionSlot"
 type = "int"
 size = 4
 section = ".data"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "data"
+updated_at = "2026-12-26T05:28:53+00:00"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
 
 ["GOLD.0x005f35ec"]
@@ -167248,22 +167248,22 @@ updated_by = "data"
 updated_at = "2026-12-24T21:54:03+00:00"
 
 ["GOLD.0x005fe71c"]
-name = "g_5fe71c"
+name = "d2_DirectDrawModeFlag"
 type = "unsigned char"
 size = 1
 section = ".data"
 file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:03+00:00"
+updated_at = "2026-12-26T05:28:53+00:00"
 
 ["GOLD.0x005fe720"]
-name = "g_5fe720"
+name = "d2_PixelFormatCode"
 type = "int"
 size = 4
 section = ".data"
 file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:03+00:00"
+updated_at = "2026-12-26T05:28:53+00:00"
 
 ["GOLD.0x005febac"]
 name = "d2_TextCursorOffsetY"
@@ -167841,9 +167841,11 @@ updated_by = "data"
 updated_at = "2026-12-23T22:52:40+00:00"
 
 ["GOLD.0x00633740"]
-name = "g_633740"
+name = "d3_FloorLightScale"
 type = "float"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T05:28:53+00:00"
 
 ["GOLD.0x00633750"]
 name = "d3_FloorTileShift"
@@ -168598,18 +168600,22 @@ updated_by = "data"
 updated_at = "2026-12-23T22:52:49+00:00"
 
 ["GOLD.0x006f4f08"]
-name = "g_778d48"
+name = "d2_WareInputLanePairs"
 storage_kind = "alias"
 backing = "d2_WareInputLanes"
 type = "int[4]"
 size = 16
+updated_by = "data"
+updated_at = "2026-12-26T05:28:53+00:00"
 
 ["GOLD.0x006f4f0c"]
-name = "g_778d4c"
+name = "d2_WareInputLaneKinds"
 storage_kind = "alias"
 backing = "d2_WareInputLanes"
 type = "int[4]"
 size = 16
+updated_by = "data"
+updated_at = "2026-12-26T05:28:53+00:00"
 
 ["GOLD.0x006f52e8"]
 name = "d2_WareOutputLanes"
@@ -169613,19 +169619,25 @@ type = "int *"
 size = 4
 
 ["GOLD.0x00f82324"]
-name = "g_10069a4"
+name = "gm_FirstMissionEntityId"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T05:28:53+00:00"
 
 ["GOLD.0x00f82328"]
-name = "g_10069a8"
+name = "gm_FirstMissionSyncParams"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T05:28:53+00:00"
 
 ["GOLD.0x00f82340"]
-name = "g_10069c0"
+name = "gm_FirstMissionStatusFlag"
 type = "char"
 size = 1
+updated_by = "data"
+updated_at = "2026-12-26T05:28:53+00:00"
 
 ["GOLD.0x00f83668"]
 name = "g_1007ce8"
@@ -170202,14 +170214,14 @@ storage_kind = "object"
 file = "src/Develop/Units/d3/ts_texture.c"
 
 ["GOLD.0x00fb91b4"]
-name = "g_fb91b4"
+name = "d3_SurfaceCacheCursor"
 type = "int"
 size = 4
 storage_kind = "object"
 section = ".bss"
 file = "src/Develop/Units/d3/ts_texture.c"
 updated_by = "data"
-updated_at = "2026-12-24T23:27:55+00:00"
+updated_at = "2026-12-26T05:28:53+00:00"
 
 ["GOLD.0x00fb91f0"]
 name = "d3s_ShadowsInitialized"
@@ -170409,9 +170421,11 @@ type = "float"
 size = 4
 
 ["GOLD.0x00fb9928"]
-name = "g_fb9928"
+name = "d3_MirrorRenderFlags"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T05:28:53+00:00"
 
 ["GOLD.0x00fb993c"]
 name = "d3_AcosFalloffLut"
@@ -170420,9 +170434,11 @@ updated_by = "data"
 updated_at = "2026-12-26T04:28:30+00:00"
 
 ["GOLD.0x00fbb870"]
-name = "g_fbb870"
+name = "d3_FloorTileColumnCount"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T05:28:53+00:00"
 
 ["GOLD.0x00fbb8a0"]
 name = "d3_FloorWaterLowerUv"
@@ -173658,13 +173674,13 @@ name = "g_5f2900"
 type = "char[]"
 
 ["GOLDTL.0x00677508"]
-name = "g_677508"
+name = "d3_ActiveSelectionSlot"
 type = "int"
 size = 4
 section = ".data"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "data"
+updated_at = "2026-12-26T05:28:57+00:00"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
 
 ["GOLDTL.0x006776b8"]
@@ -173745,13 +173761,13 @@ updated_by = "data"
 updated_at = "2026-12-24T21:53:57+00:00"
 
 ["GOLDTL.0x0067d8e8"]
-name = "g_67d8e8"
+name = "d2_SelectedControlMouseClip"
 type = "int"
 size = 4
 section = ".data"
 file = "src/Develop/Units/d2.v1/d2_mouse.c"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "data"
+updated_at = "2026-12-26T05:28:57+00:00"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
 
 ["GOLDTL.0x0067d968"]
@@ -174032,9 +174048,11 @@ type = "int"
 size = 4
 
 ["GOLDTL.0x006b8308"]
-name = "g_6b8308"
+name = "d3_FloorLightScale"
 type = "float"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T05:28:57+00:00"
 
 ["GOLDTL.0x006b86c8"]
 name = "g_6b86c8"
@@ -174479,18 +174497,22 @@ updated_by = "data"
 updated_at = "2026-12-23T22:52:17+00:00"
 
 ["GOLDTL.0x00778d48"]
-name = "g_778d48"
+name = "d2_WareInputLanePairs"
 storage_kind = "alias"
 backing = "d2_WareInputLanes"
 type = "int[4]"
 size = 16
+updated_by = "data"
+updated_at = "2026-12-26T05:28:57+00:00"
 
 ["GOLDTL.0x00778d4c"]
-name = "g_778d4c"
+name = "d2_WareInputLaneKinds"
 storage_kind = "alias"
 backing = "d2_WareInputLanes"
 type = "int[4]"
 size = 16
+updated_by = "data"
+updated_at = "2026-12-26T05:28:57+00:00"
 
 ["GOLDTL.0x00779c6b"]
 name = "g_779c6b"
@@ -175405,19 +175427,25 @@ type = "int[32768]"
 size = 131072
 
 ["GOLDTL.0x010069a4"]
-name = "g_10069a4"
+name = "gm_FirstMissionEntityId"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T05:28:57+00:00"
 
 ["GOLDTL.0x010069a8"]
-name = "g_10069a8"
+name = "gm_FirstMissionSyncParams"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T05:28:57+00:00"
 
 ["GOLDTL.0x010069c0"]
-name = "g_10069c0"
+name = "gm_FirstMissionStatusFlag"
 type = "char"
 size = 1
+updated_by = "data"
+updated_at = "2026-12-26T05:28:57+00:00"
 
 ["GOLDTL.0x01007ce8"]
 name = "g_1007ce8"
@@ -178820,13 +178848,13 @@ name = "g_5f2900"
 type = "char[]"
 
 ["GOLDDE.0x005f3418"]
-name = "g_677508"
+name = "d3_ActiveSelectionSlot"
 type = "int"
 size = 4
 section = ".data"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "data"
+updated_at = "2026-12-26T05:28:55+00:00"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
 
 ["GOLDDE.0x005f35ec"]
@@ -178943,22 +178971,22 @@ updated_by = "data"
 updated_at = "2026-12-24T21:54:16+00:00"
 
 ["GOLDDE.0x005fe71c"]
-name = "g_5fe71c"
+name = "d2_DirectDrawModeFlag"
 type = "unsigned char"
 size = 1
 section = ".data"
 file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:16+00:00"
+updated_at = "2026-12-26T05:28:55+00:00"
 
 ["GOLDDE.0x005fe720"]
-name = "g_5fe720"
+name = "d2_PixelFormatCode"
 type = "int"
 size = 4
 section = ".data"
 file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:16+00:00"
+updated_at = "2026-12-26T05:28:55+00:00"
 
 ["GOLDDE.0x005febcc"]
 name = "d2_TextCursorOffsetY"
@@ -179518,9 +179546,11 @@ updated_by = "data"
 updated_at = "2026-12-23T22:53:43+00:00"
 
 ["GOLDDE.0x00633740"]
-name = "g_633740"
+name = "d3_FloorLightScale"
 type = "float"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T05:28:55+00:00"
 
 ["GOLDDE.0x00633750"]
 name = "d3_FloorTileShift"
@@ -180275,18 +180305,22 @@ updated_by = "data"
 updated_at = "2026-12-23T22:53:52+00:00"
 
 ["GOLDDE.0x006f4f08"]
-name = "g_778d48"
+name = "d2_WareInputLanePairs"
 storage_kind = "alias"
 backing = "d2_WareInputLanes"
 type = "int[4]"
 size = 16
+updated_by = "data"
+updated_at = "2026-12-26T05:28:55+00:00"
 
 ["GOLDDE.0x006f4f0c"]
-name = "g_778d4c"
+name = "d2_WareInputLaneKinds"
 storage_kind = "alias"
 backing = "d2_WareInputLanes"
 type = "int[4]"
 size = 16
+updated_by = "data"
+updated_at = "2026-12-26T05:28:55+00:00"
 
 ["GOLDDE.0x006f52e8"]
 name = "d2_WareOutputLanes"
@@ -181282,19 +181316,25 @@ type = "int *"
 size = 4
 
 ["GOLDDE.0x00f82324"]
-name = "g_10069a4"
+name = "gm_FirstMissionEntityId"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T05:28:55+00:00"
 
 ["GOLDDE.0x00f82328"]
-name = "g_10069a8"
+name = "gm_FirstMissionSyncParams"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T05:28:55+00:00"
 
 ["GOLDDE.0x00f82340"]
-name = "g_10069c0"
+name = "gm_FirstMissionStatusFlag"
 type = "char"
 size = 1
+updated_by = "data"
+updated_at = "2026-12-26T05:28:55+00:00"
 
 ["GOLDDE.0x00f83668"]
 name = "g_1007ce8"
@@ -181871,14 +181911,14 @@ storage_kind = "object"
 file = "src/Develop/Units/d3/ts_texture.c"
 
 ["GOLDDE.0x00fb91b4"]
-name = "g_fb91b4"
+name = "d3_SurfaceCacheCursor"
 type = "int"
 size = 4
 storage_kind = "object"
 section = ".bss"
 file = "src/Develop/Units/d3/ts_texture.c"
 updated_by = "data"
-updated_at = "2026-12-24T23:28:02+00:00"
+updated_at = "2026-12-26T05:28:55+00:00"
 
 ["GOLDDE.0x00fb91f0"]
 name = "d3s_ShadowsInitialized"
@@ -182078,9 +182118,11 @@ type = "float"
 size = 4
 
 ["GOLDDE.0x00fb9928"]
-name = "g_fb9928"
+name = "d3_MirrorRenderFlags"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T05:28:55+00:00"
 
 ["GOLDDE.0x00fb993c"]
 name = "d3_AcosFalloffLut"
@@ -182089,9 +182131,11 @@ updated_by = "data"
 updated_at = "2026-12-26T04:28:32+00:00"
 
 ["GOLDDE.0x00fbb870"]
-name = "g_fbb870"
+name = "d3_FloorTileColumnCount"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T05:28:55+00:00"
 
 ["GOLDDE.0x00fbb8a0"]
 name = "d3_FloorWaterLowerUv"
@@ -185296,13 +185340,13 @@ name = "g_5f2900"
 type = "char[]"
 
 ["GOLDDETL.0x00622408"]
-name = "g_677508"
+name = "d3_ActiveSelectionSlot"
 type = "int"
 size = 4
 section = ".data"
 file = "src/Develop/Units/d3_tools/d3_tools.c"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "data"
+updated_at = "2026-12-26T05:28:59+00:00"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
 
 ["GOLDDETL.0x006225a8"]
@@ -185383,13 +185427,13 @@ updated_at = "2026-12-24T21:54:11+00:00"
 file = "src/Develop/Units/d2.v1/d2_initial_state.c"
 
 ["GOLDDETL.0x0062809c"]
-name = "g_67d8e8"
+name = "d2_SelectedControlMouseClip"
 type = "int"
 size = 4
 section = ".data"
 file = "src/Develop/Units/d2.v1/d2_mouse.c"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "data"
+updated_at = "2026-12-26T05:28:59+00:00"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
 
 ["GOLDDETL.0x00628100"]
@@ -185715,9 +185759,11 @@ type = "int"
 size = 4
 
 ["GOLDDETL.0x00661628"]
-name = "g_661628"
+name = "d3_FloorLightScale"
 type = "float"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T05:28:59+00:00"
 
 ["GOLDDETL.0x006619e8"]
 name = "g_6b86c8"
@@ -186145,18 +186191,22 @@ type = "int[32]"
 size = 128
 
 ["GOLDDETL.0x007210c8"]
-name = "g_778d48"
+name = "d2_WareInputLanePairs"
 storage_kind = "alias"
 backing = "d2_WareInputLanes"
 type = "int[4]"
 size = 16
+updated_by = "data"
+updated_at = "2026-12-26T05:28:59+00:00"
 
 ["GOLDDETL.0x007210cc"]
-name = "g_778d4c"
+name = "d2_WareInputLaneKinds"
 storage_kind = "alias"
 backing = "d2_WareInputLanes"
 type = "int[4]"
 size = 16
+updated_by = "data"
+updated_at = "2026-12-26T05:28:59+00:00"
 
 ["GOLDDETL.0x007214e0"]
 name = "d2_ProductionPanels"
@@ -187153,19 +187203,25 @@ type = "int[32768]"
 size = 131072
 
 ["GOLDDETL.0x00fae4e4"]
-name = "g_10069a4"
+name = "gm_FirstMissionEntityId"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T05:28:59+00:00"
 
 ["GOLDDETL.0x00fae4e8"]
-name = "g_10069a8"
+name = "gm_FirstMissionSyncParams"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T05:28:59+00:00"
 
 ["GOLDDETL.0x00fae500"]
-name = "g_10069c0"
+name = "gm_FirstMissionStatusFlag"
 type = "char"
 size = 1
+updated_by = "data"
+updated_at = "2026-12-26T05:28:59+00:00"
 
 ["GOLDDETL.0x00faf828"]
 name = "g_1007ce8"

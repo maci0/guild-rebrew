@@ -345,7 +345,7 @@ int io_LeftButtonDoubleClicked;
 
 int io_LeftButtonPressed;
 int io_LeftButtonDragLock;
-int dword_14ce8e0;
+int io_RightButtonReleased;
 int io_RightButtonHeld;
 
 int io_MiddleButtonHeld;

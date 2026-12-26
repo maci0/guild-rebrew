@@ -651,7 +651,7 @@ __declspec(dllimport) unsigned int __stdcall GetPrivateProfileStringA(
 extern Byte g_6f35c5;
 extern Byte g_6f35c6;
 extern Byte g_6f35c7;
-extern Byte g_63373c;
+extern Byte d3_FloorMipmapEnabled;
 extern unsigned char g_fd7c4c[];
 #endif
 extern char d3_Universes[];
@@ -2060,7 +2060,7 @@ void d3_ApplyGraphicsOptions(void)
 		d3_SetCameraHeightFraction(d3_CameraPitchFraction);
 	}
 
-	if (g_63373c != d3_OptFloorMipmapping) {
+	if (d3_FloorMipmapEnabled != d3_OptFloorMipmapping) {
 		d3_SetFloorTextureMode(d3_OptFloorMipmapping);
 	}
 

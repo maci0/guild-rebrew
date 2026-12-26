@@ -111,7 +111,6 @@ VAR _g_6f0468, 0x71b93c
 VAR _ai_DispatchedTradeCount, 0x71b940
 VAR _g_772620, 0x71b940
 VAR _hst_HistoryTextActive, 0x71bbf4
-VAR _plt_NextPlantSlotId, 0x71bc18
 VAR _cut_HoveredCombatObject, 0x71c1b0
 VAR _cut_TacticalCombatPaused, 0x71c1b4
 VAR _cut_CombatAttackerEntity, 0x71c1b8

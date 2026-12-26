@@ -745,7 +745,7 @@ void d3_InflateObjectTree(void);
 void d3_DestroySnowEffect(D3_SNOW* snow);
 #endif
 
-int g_677508 = -1;
+int d3_ActiveSelectionSlot = -1;
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 typedef struct D3_INTRO_OFFSET {

@@ -476,7 +476,7 @@ Rec18_68da68 amt_OfficeSlots[42];
 #endif
 
 #if defined(REBREW_GOLDDETL)
-int g_9516d0;
+int amt_UnusedOfficeSlotPad;
 #endif
 
 #if !defined(REBREW_SERVER)

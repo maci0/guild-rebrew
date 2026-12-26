@@ -14741,7 +14741,7 @@ void d3_FlushRenderQueues(void);
 extern unsigned char g_633450, g_6334a2;
 extern char d3_FogEnabled, d3_FloorFogClampEnabled;
 extern char d3_Initialized;
-extern unsigned char g_fb9928;
+extern unsigned char d3_MirrorRenderFlags;
 extern char* d3_SceneRenderListHead;
 extern int d3_ActiveScene;
 extern void *g_633448, *g_63344c;
@@ -14825,7 +14825,7 @@ void d3_RenderScene(unsigned int pass, int overlay)
 	if ((unsigned char) overlay) {
 		d3_UpdateSceneOverlayObjects();
 	}
-	if (d3d_AppliedOptions.mirrors == 1 && g_63344c && g_fb9904 && g_fb9908 && (g_fb9928 & 1)) {
+	if (d3d_AppliedOptions.mirrors == 1 && g_63344c && g_fb9904 && g_fb9908 && (d3_MirrorRenderFlags & 1)) {
 		d3_VisitSceneObjects((char*) d3_ActiveScene, 0, pass, d3_RenderMirroredObject, g_fb9900);
 	}
 	if (d3_FrameMinDepth == 10000000000.0f) {

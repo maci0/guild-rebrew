@@ -451,7 +451,7 @@ void* d3_ActiveLights = 0;
 #endif
 
 #if defined(REBREW_GOLD)
-int g_fb9928;
+int d3_MirrorRenderFlags;
 float d3_AcosFalloffLut[1];
 #endif
 float d3_FloorLightFalloffTable[1024];

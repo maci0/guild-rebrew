@@ -42,8 +42,6 @@ VAR _txt_EntryCount, 0x6333b8
 VAR _txt_LabelCount, 0x6333bc
 VAR _txt_TextBuffer, 0x6333c0
 VAR _txt_TextBufferSize, 0x6333c4
-VAR _gm_GameTicks, 0x6333cc
-VAR _tb_AnimationTicks, 0x6333d0
 VAR _d3_EditorModeEnabled, 0x633438
 VAR _d3_CurrentTick, 0x63343c
 VAR _d3_CurrentContextIndex, 0x633444
@@ -159,7 +157,6 @@ VAR _ai_DispatchedTradeCount, 0x6f046c
 VAR _g_772620, 0x6f046c
 VAR _g_6f0720, 0x6f0720
 VAR _hst_HistoryTextActive, 0x6f0724
-VAR _plt_NextPlantSlotId, 0x6f0748
 VAR _cut_HoveredCombatObject, 0x6f0ce0
 VAR _cut_TacticalCombatPaused, 0x6f0ce4
 VAR _cut_CombatAttackerEntity, 0x6f0ce8

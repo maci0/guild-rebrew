@@ -42,8 +42,8 @@ __declspec(dllimport) unsigned int __stdcall timeEndPeriod(unsigned int);
 int tb_TimerId = 0;
 
 #if defined(REBREW_GOLD)
-int g_6333cc = 0;
-volatile int g_6333d0 = 0;
+volatile int gm_GameTicks = 0;
+volatile int tb_AnimationTicks = 0;
 #endif
 
 #if !defined(REBREW_GOLD)

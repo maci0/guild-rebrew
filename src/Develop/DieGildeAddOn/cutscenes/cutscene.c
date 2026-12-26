@@ -6015,7 +6015,7 @@ extern float d3_ProjectionDist;
 extern int d2_HudVisibleFlag;
 /* The unnamed globals carry their GOLDTL address; the other editions map them to their own. */
 #if defined(REBREW_GOLD)
-#define g_9b0940 g_92c600
+#define cut_SceneScratchBuffer g_92c600
 /* Same functions under their GOLD names. */
 #define cut_DestroyAllActiveCharacters cut_DestroyAllCharacters
 #define cut_PauseWorldAndCharacters gm_PauseGameSimulation
@@ -6025,7 +6025,7 @@ void cut_DestroyAllCharacters(void);
 void gm_PauseGameSimulation(void);
 void gm_ResumeGameSimulation(void);
 #elif defined(REBREW_GOLDDETL)
-#define g_9b0940 g_9587c0
+#define cut_SceneScratchBuffer g_9587c0
 #endif
 #if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
 #define CUT_SCENE_CONTROL_COUNT 0x300
@@ -6034,7 +6034,7 @@ void gm_ResumeGameSimulation(void);
 #endif
 extern int cut_SavedContextIndex;
 unsigned short cut_HiddenControlIndices[CUT_SCENE_CONTROL_COUNT];
-char g_9b0940[0x480];
+char cut_SceneScratchBuffer[0x480];
 extern int cut_SavedEventContextId;
 
 void d2_SetOverlayAnimation(int a, int b);
@@ -6115,7 +6115,7 @@ void cut_ExecuteCutscene(int* event)
 	a = 0x480;
 #ifdef NOASM
 	{
-		char* fill_dst_ = g_9b0940;
+		char* fill_dst_ = cut_SceneScratchBuffer;
 		int fill_len_ = (int) (a);
 
 		while (fill_len_-- > 0) {
@@ -6129,7 +6129,7 @@ void cut_ExecuteCutscene(int* event)
 	 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
 	 * (docs/handwritten-asm.md). */
 	__asm {
-        mov edi, offset g_9b0940     ; edi = destination
+        mov edi, offset cut_SceneScratchBuffer     ; edi = destination
         mov ebx, a                   ; ebx = byte count
         xor eax, eax                 ; fill value 0
         lea ecx, [edi+edi*2]         ; ecx = 3 * destination
