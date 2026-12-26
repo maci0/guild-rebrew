@@ -539,7 +539,7 @@ typedef struct GOLDTL_BufferVtbl_d3_BuildShadowPatchFromMap {
 	GOLDTL_BufferUnlock Unlock; /* 0x30 */
 } GOLDTL_BufferVtbl_d3_BuildShadowPatchFromMap;
 
-typedef struct GOLDTL_TileMap {
+typedef struct D3_TILE_MAP {
 	int stride; /* 0x00, bytes per cell row */
 	char pad_04[0x0c];
 	unsigned char* cells; /* 0x10 */
@@ -554,7 +554,7 @@ typedef struct GOLDTL_TileMap {
 	float cell_z; /* 0x78 */
 	char pad_7c[0x08];
 	float height_scale; /* 0x84 */
-} GOLDTL_TileMap;
+} D3_TILE_MAP;
 
 typedef struct GOLDTL_BufferVtbl_d3_BuildShadowPatchFromHeightGrid {
 	char pad_00[0x2c];
@@ -2956,7 +2956,7 @@ int d3_BuildShadowPatchFromMap(
 	unsigned long diffuse
 )
 {
-	GOLDTL_TileMap* map = (GOLDTL_TileMap*) mapArg;
+	D3_TILE_MAP* map = (D3_TILE_MAP*) mapArg;
 	GOLDTL_TileUv* uv = (GOLDTL_TileUv*) uvArg;
 	float hf;
 	float u2;

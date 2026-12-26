@@ -99,7 +99,7 @@ typedef struct {
  * walks every scanline between them through d3_ScanMapRowMinMax while keeping the lowest and
  * highest terrain height. Each early guard returns 1; on success the two float outputs carry the
  * height range scaled back through the tile map. */
-typedef struct GOLDTL_TileMap {
+typedef struct D3_TILE_MAP {
 	int stride; /* 0x00, cells per row */
 	char pad_04[0x0c];
 	unsigned char* cells; /* 0x10 */
@@ -117,7 +117,7 @@ typedef struct GOLDTL_TileMap {
 	float cell_z; /* 0x78 */
 	char pad_7c[0x08];
 	float height_scale; /* 0x84 */
-} GOLDTL_TileMap;
+} D3_TILE_MAP;
 
 typedef struct D3_MESH_POINT {
 	float x;
@@ -1370,7 +1370,7 @@ int d3_ScanMapRowMinMax(Map* map, int* lo, int* hi, int x0, int x1, int y)
 /* ADDRESS: GOLDDE 0x00412090 */
 int d3_ComputeTriangleHeightRange(void* obj, void* a, void* b, void* c, void* d, void* e)
 {
-	GOLDTL_TileMap* map;
+	D3_TILE_MAP* map;
 	float sx;
 	float sy;
 	float left;
@@ -1395,7 +1395,7 @@ int d3_ComputeTriangleHeightRange(void* obj, void* a, void* b, void* c, void* d,
 	float dx;
 	float dy;
 
-	map = (GOLDTL_TileMap*) obj;
+	map = (D3_TILE_MAP*) obj;
 	sx = 1.0f / map->cell_x;
 	l.ax = (((float*) c)[0] - map->base_x) * sx;
 	sy = 1.0f / map->cell_z;

@@ -264,7 +264,6 @@ void d2_PositionControl(int, int, int);
 #endif
 int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 int d2_RunChooseMissionDialog(void);
-int d2_RunChooseMissionDialogGold(void);
 int d2_RunChooseCharacterIntroDialog(void);
 int d2_RunChooseHistoryMenu(void);
 int d2_ShowChooseProfessionDialog(int flags);
@@ -1968,11 +1967,7 @@ int d2_RunChooseHistoryDialog(void)
 					d2_SelectRadioGroup(radio_group, 1);
 				}
 				d2_SetFormVisibility(obj, 0);
-#if defined(REBREW_GOLD)
-				mission = d2_RunChooseMissionDialogGold();
-#else
 				mission = d2_RunChooseMissionDialog();
-#endif
 				d2_SetFormVisibility(obj, 1);
 			}
 			d2_SetFormVisibility(obj, 0);

@@ -183,7 +183,7 @@ void sb_StopVoice(int, int);
 int d2_CreateRadioGroup(int n, ...);
 int d2_GetWindowListItem(int, int, int);
 void d2_UpdateRadioGroup(int);
-int d2_RunChooseMissionDialogGold(void);
+int d2_RunChooseMissionDialog(void);
 int gm_AmountToUnits(int, char);
 int gm_GetSeasonTreasury(int, char);
 void* gm_StartFilteredEntitySearch(int, ...);
@@ -575,7 +575,7 @@ int d2_ChooseMission(int missionKey)
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x004b4040 */
 /* ADDRESS: GOLDDE 0x004b4040 */
-int d2_RunChooseMissionDialogGold(void)
+int d2_RunChooseMissionDialog(void)
 {
 	int dialog;
 	int list_base_or_mission_four_control;
@@ -618,7 +618,7 @@ int d2_RunChooseMissionDialogGold(void)
 	back_control_or_frame_result = io_AppendText((char*) 0x7e);
 	back_control_or_frame_result = d2_GetWindowListItem(dialog, 0, back_control_or_frame_result);
 	d2_AddToRadioGroup(label_index_or_radio_group, back_control_or_frame_result);
-	back_control_or_frame_result = main_RunFrameLoop(d2_RunChooseMissionDialogGold, main_LoopFlags);
+	back_control_or_frame_result = main_RunFrameLoop(d2_RunChooseMissionDialog, main_LoopFlags);
 	while (back_control_or_frame_result != 0) {
 		d2_UpdateRadioGroup(label_index_or_radio_group);
 		if (((io_RightButtonReleased != 0) || (io_LastKeyScancode == 1)) || (d2_DialogButtonAction == 1)) {
@@ -658,7 +658,7 @@ int d2_RunChooseMissionDialogGold(void)
 			d2_DialogCloseRequested = 1;
 		}
 	next_frame:
-		back_control_or_frame_result = main_RunFrameLoop(d2_RunChooseMissionDialogGold, main_LoopFlags);
+		back_control_or_frame_result = main_RunFrameLoop(d2_RunChooseMissionDialog, main_LoopFlags);
 	}
 	d2_ClearRadioGroup(label_index_or_radio_group);
 	d2_DestroyForm(dialog);
@@ -804,11 +804,7 @@ int d2_RunChooseHistoryLevelDialog(int n)
 		sel = 0;
 	}
 	d2_SelectRadioGroup(list, sel);
-#if defined(REBREW_GOLD)
-	if (main_RunFrameLoop((void*) d2_RunChooseMissionDialogGold, main_LoopFlags) != 0) {
-#else
 	if (main_RunFrameLoop(d2_RunChooseMissionDialog, main_LoopFlags) != 0) {
-#endif
 		do {
 			d2_UpdateRadioGroup(list);
 #if defined(REBREW_GOLD)
@@ -849,11 +845,7 @@ int d2_RunChooseHistoryLevelDialog(int n)
 					}
 				}
 			}
-#if defined(REBREW_GOLD)
-		} while (main_RunFrameLoop((void*) d2_RunChooseMissionDialogGold, main_LoopFlags) != 0);
-#else
 		} while (main_RunFrameLoop(d2_RunChooseMissionDialog, main_LoopFlags) != 0);
-#endif
 	}
 	d2_ClearRadioGroup(list);
 	d2_DestroyForm(dlg);
