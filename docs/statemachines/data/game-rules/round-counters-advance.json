@@ -88,7 +88,7 @@
         "batch = 0"
       ],
       "doc": "The yearly counter step starts.",
-      "src": "gm_AdvanceRoundCounters:12"
+      "src": "gm_AdvanceRoundCounters:13"
     },
     {
       "from": "done",
@@ -98,7 +98,7 @@
         "batch = 0"
       ],
       "doc": "The counter step of the next round starts.",
-      "src": "gm_AdvanceRoundCounters:12"
+      "src": "gm_AdvanceRoundCounters:13"
     },
     {
       "from": "history",
@@ -109,7 +109,7 @@
         "cm_StepCommandQueue"
       ],
       "doc": "The five yearly tax histories (GoldTL 0x0099f6a0 to 0x0099f7f0) are shifted and their newest entry zeroed. Then the taxes of all 768 entity slots are computed; whenever more than 64 commands are queued the queue is flushed.",
-      "src": "gm_AdvanceRoundCounters:26"
+      "src": "gm_AdvanceRoundCounters:31"
     },
     {
       "from": "taxes",
@@ -121,29 +121,29 @@
         "gm_FindNextFilteredEntity"
       ],
       "doc": "With mask 1 of the flag set the faith law runs. The function also collects up to 8 owned buildings of category 7 with their prototype level, but nothing uses that list afterwards.",
-      "src": "gm_AdvanceRoundCounters:39"
+      "src": "gm_AdvanceRoundCounters:44"
     },
     {
       "from": "taxes",
       "to": "buildings",
       "doc": "Without mask 1 the faith law step is skipped.",
-      "src": "gm_AdvanceRoundCounters:60"
+      "src": "gm_AdvanceRoundCounters:66"
     },
     {
       "from": "faith",
       "to": "buildings",
       "doc": "The faith law pass is finished.",
-      "src": "gm_AdvanceRoundCounters:60"
+      "src": "gm_AdvanceRoundCounters:66"
     },
     {
       "from": "buildings",
       "to": "done",
       "doc": "For all 256 buildings the crime takings counter at +0x4d is zeroed. Buildings of type 0x0b to 0x0d also get field +0x69 zeroed.",
-      "src": "gm_AdvanceRoundCounters:62"
+      "src": "gm_AdvanceRoundCounters:68"
     }
   ],
   "notes": [
     "The five history arrays (GoldTL 0x0099f6a0, 0x0099f6e4, 0x0099f728, 0x0099f76c, 0x0099f7b0; the C names g_91b580 and so on are placeholders) hold 17 yearly tax totals each, the newest at the end. During the year the tax functions add to the newest entry when bit 2 of their flag is set: law 9 gm_CollectCityTaxOffers (0x004fc6ea), law 0x0a gm_ApplySteuerLaw0aToSlots (0x004fc7ea), law 0x0d gm_CalcLaw0x0dTaxSlot (0x004fc92d), law 0x0c gm_CalcLaw0x0cTaxSlot (0x004fca51), law 0x0b gm_ApplyLaw0x0bTaxSlot (0x004fcb3d). d2_ShowTaxStatistics (0x004fc490) lists the first array by round, and ls_SaveCityStatsAndCrimeGrid and ls_LoadStatsAndCrimeGrid store them. Building field +0x4d sums the money taken by crimes and fights credited to that building: ransom (gm_HandleLoesegeld:100), robbery (he_RunAngriff:151), burglary (he_RunEinbruch:362), pickpocketing (he_RunTaschendieb:237) and combat loot (d2_ShowCombatEndCutscene:213,415,533).",
-    "The building scan at gm_AdvanceRoundCounters:42-57 fills two local arrays that are never read."
+    "The building scan at gm_AdvanceRoundCounters:47-63 fills two local arrays that are never read."
   ]
 }

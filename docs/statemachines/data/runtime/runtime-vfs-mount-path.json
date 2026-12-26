@@ -160,7 +160,7 @@
         "ret = 0"
       ],
       "doc": "A path arrives, either the data root from vfs_init or a sub path from the recursion.",
-      "src": "vfs_MountPath:19"
+      "src": "vfs_MountPath:22"
     },
     {
       "from": "classify",
@@ -177,7 +177,7 @@
         "unzClose"
       ],
       "doc": "The path is a game archive. Every member with a nonzero size is entered under a directory named like the archive without its extension, with its position in the zip and its DOS date.",
-      "src": "vfs_MountPath:29"
+      "src": "vfs_MountPath:32"
     },
     {
       "from": "classify",
@@ -191,7 +191,7 @@
       "to": "idle",
       "guard": "!ends_with_slash && ext_kind == 2",
       "doc": "A path with some other extension is neither archive nor folder. Nothing is mounted.",
-      "src": "vfs_MountPath:26"
+      "src": "vfs_MountPath:29"
     },
     {
       "from": "classify",
@@ -205,13 +205,13 @@
         "vfs_GetSubDir"
       ],
       "doc": "The path is a folder. Its node is found or created under the parent, named by the last path component (the full path for the root).",
-      "src": "vfs_MountPath:60"
+      "src": "vfs_MountPath:63"
     },
     {
       "from": "classify",
       "to": "idle",
       "doc": "The folder does not exist or is unreadable. No node is returned.",
-      "src": "vfs_MountPath:41"
+      "src": "vfs_MountPath:44"
     },
     {
       "from": "listing",
@@ -219,7 +219,7 @@
       "event": "entry",
       "guard": "entry_kind == 0",
       "doc": "The entries \".\" and \"..\" are skipped.",
-      "src": "vfs_MountPath:62"
+      "src": "vfs_MountPath:65"
     },
     {
       "from": "listing",
@@ -233,7 +233,7 @@
         "vfs_MountPath"
       ],
       "doc": "A sub folder is mounted below this node by a recursive call.",
-      "src": "vfs_MountPath:69"
+      "src": "vfs_MountPath:72"
     },
     {
       "from": "listing",
@@ -247,7 +247,7 @@
         "vfs_MountPath"
       ],
       "doc": "A file with an archive extension is not listed as a file. It is mounted as an archive below this node.",
-      "src": "vfs_MountPath:81"
+      "src": "vfs_MountPath:84"
     },
     {
       "from": "listing",
@@ -262,7 +262,7 @@
         "vfs_AddFile"
       ],
       "doc": "A plain file on disk is added with its last write time packed as a DOS date, which later decides between this copy and a copy inside an archive.",
-      "src": "vfs_MountPath:91"
+      "src": "vfs_MountPath:94"
     },
     {
       "from": "listing",
@@ -277,7 +277,7 @@
         "vfs_FinishFiles"
       ],
       "doc": "The outermost call is done: all pending entry lists in the tree become sorted file tables, so lookups start to work.",
-      "src": "vfs_MountPath:107"
+      "src": "vfs_MountPath:110"
     },
     {
       "from": "listing",
@@ -287,12 +287,12 @@
         "FindClose"
       ],
       "doc": "A nested folder is done. Its entries stay pending until the outermost call finishes the tree.",
-      "src": "vfs_MountPath:103"
+      "src": "vfs_MountPath:106"
     }
   ],
   "notes": [
     "Archive extensions are stored 6 bytes apart in vfs_ArchiveExtensions in the order .BIN5, .BIN4, .BIN3, .BIN2, .BIN1, .BIN0, .BIN. The index in this list is each packed entry's archive number (0 for .BIN5, 6 for .BIN).",
-    "vfs_ScanArchive passes the zip position as the `stamp` argument and the member's DOS date (info[4]) as the `offset` argument of the add call. The loose file branch passes the packed last write time in the same `offset` argument (vfs_MountPath:98, vfs_ScanArchive:34). The field named offset therefore holds a DOS date and time.",
+    "vfs_ScanArchive passes the zip position as the `stamp` argument and the member's DOS date (info[4]) as the `offset` argument of the add call. The loose file branch passes the packed last write time in the same `offset` argument (vfs_MountPath:101, vfs_ScanArchive:34). The field named offset therefore holds a DOS date and time.",
     "The model handles one folder level. Recursive calls are shown as calls on the entry transitions."
   ]
 }

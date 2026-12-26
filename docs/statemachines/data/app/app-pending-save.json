@@ -5,7 +5,7 @@
   "parent": "app-frame-loop",
   "subsystem": "app",
   "kind": "fsm",
-  "summary": "Two save requests are parked until a frame runs without flag 0x200000 in main_LoopFlags. A nonempty title in g_774988 with cm_SaveRequestSlot triggers ls_SaveNetworkGame; a positive main_FrameCountdownTicks triggers cm_SaveGameAndWait once per frame.",
+  "summary": "Two save requests are parked until a frame runs without flag 0x200000 in main_LoopFlags. A nonempty title in cm_SaveRequestTitle with cm_SaveRequestSlot triggers ls_SaveNetworkGame; a positive main_FrameCountdownTicks triggers cm_SaveGameAndWait once per frame.",
   "sources": [
     {
       "function": "main_RunFrameLoop",
@@ -67,8 +67,8 @@
   "events": [
     {
       "id": "request-save",
-      "label": "Title stored in g_774988",
-      "doc": "System message 15 (cm_ExSysMessage:117) stored the save slot in cm_SaveRequestSlot and a save title in g_774988; the frame loop saves at the end of a frame."
+      "label": "Title stored in cm_SaveRequestTitle",
+      "doc": "System message 15 (cm_ExSysMessage:117) stored the save slot in cm_SaveRequestSlot and a save title in cm_SaveRequestTitle; the frame loop saves at the end of a frame."
     },
     {
       "id": "request-wait",
@@ -175,7 +175,7 @@
         "ls_SaveNetworkGame",
         "cm_SaveGameAndWait"
       ],
-      "doc": "The title is copied and g_774988[0] is zeroed before the save.",
+      "doc": "The title is copied and cm_SaveRequestTitle[0] is zeroed before the save.",
       "src": "main_RunFrameLoop:518"
     },
     {
@@ -210,7 +210,7 @@
     }
   ],
   "notes": [
-    "g_774988 and cm_SaveRequestSlot are written by system message 15 and main_FrameCountdownTicks is incremented by system message 17, both in the command dispatcher in command.c.",
+    "cm_SaveRequestTitle and cm_SaveRequestSlot are written by system message 15 and main_FrameCountdownTicks is incremented by system message 17, both in the command dispatcher in command.c.",
     "cm_SaveGameAndWait(flags, txt_TextEntries[0x1cb2]) is called on every counted frame, not only when the countdown ends."
   ]
 }

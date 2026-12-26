@@ -1326,7 +1326,7 @@
     "category": "bug",
     "machine": "ui-d2-kredit-freigabe-dialog",
     "text": "The lending reserve control starts at the money already held in the building, but its maximum comes from the current holder's cash. These are separate balances, so the initial value can be above the maximum.",
-    "evidence": ["GOLDTL 0x005a4bb0", "d2_RunKreditFreigabeDialog:17", "d2_RunKreditFreigabeDialog:23"],
+    "evidence": ["GOLDTL 0x005a4bb0", "d2_RunKreditFreigabeDialog:17", "d2_RunKreditFreigabeDialog:26"],
     "basis": "source"
   },
   {
